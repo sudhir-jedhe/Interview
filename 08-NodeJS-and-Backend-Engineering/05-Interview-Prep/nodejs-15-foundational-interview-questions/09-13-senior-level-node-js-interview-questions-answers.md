@@ -103,9 +103,11 @@ if (cluster.isPrimary) {
     cluster.fork();
   });
 } else {
-  http.createServer((req, res) => {
-    res.end(`Handled by worker ${process.pid}`);
-  }).listen(3000);
+  http
+    .createServer((req, res) => {
+      res.end(`Handled by worker ${process.pid}`);
+    })
+    .listen(3000);
 }
 ```
 
@@ -132,7 +134,7 @@ app.get("/users/:id", async (req, res, next) => {
 
     if (!user) {
       return res.status(404).json({
-        message: "User not found"
+        message: "User not found",
       });
     }
 
@@ -154,9 +156,7 @@ app.use((err, req, res, next) => {
   }
 
   res.status(err.statusCode || 500).json({
-    message: err.statusCode
-      ? err.message
-      : "Internal Server Error"
+    message: err.statusCode ? err.message : "Internal Server Error",
   });
 });
 ```
@@ -222,7 +222,7 @@ There are two important checks:
 ```javascript
 app.get("/health/live", (req, res) => {
   res.status(200).json({
-    status: "alive"
+    status: "alive",
   });
 });
 
@@ -232,11 +232,11 @@ app.get("/health/ready", async (req, res) => {
 
     res.status(200).json({
       status: "ready",
-      database: "connected"
+      database: "connected",
     });
   } catch (error) {
     res.status(503).json({
-      status: "not ready"
+      status: "not ready",
     });
   }
 });
@@ -256,7 +256,7 @@ For example:
 function processRequest() {
   let user = {
     id: 101,
-    name: "John"
+    name: "John",
   };
 
   user = null;
@@ -419,14 +419,14 @@ const multer = require("multer");
 const upload = multer({
   dest: "uploads/",
   limits: {
-    fileSize: 5 * 1024 * 1024
-  }
+    fileSize: 5 * 1024 * 1024,
+  },
 });
 
 app.post("/upload", upload.single("document"), (req, res) => {
   res.json({
     message: "Upload successful",
-    filename: req.file.filename
+    filename: req.file.filename,
   });
 });
 ```
@@ -476,7 +476,7 @@ app.listen(3000);
 
 **Example: React frontend**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Users() {
@@ -568,14 +568,14 @@ function generateToken(user) {
   return jwt.sign(
     {
       userId: user.id,
-      role: user.role
+      role: user.role,
     },
     process.env.JWT_SECRET,
     {
       expiresIn: "15m",
       issuer: "banking-api",
-      audience: "banking-client"
-    }
+      audience: "banking-client",
+    },
   );
 }
 ```
@@ -588,7 +588,7 @@ function authenticate(req, res, next) {
 
   if (!authHeader?.startsWith("Bearer ")) {
     return res.status(401).json({
-      message: "Unauthorized"
+      message: "Unauthorized",
     });
   }
 
@@ -597,13 +597,13 @@ function authenticate(req, res, next) {
   try {
     req.user = jwt.verify(token, process.env.JWT_SECRET, {
       issuer: "banking-api",
-      audience: "banking-client"
+      audience: "banking-client",
     });
 
     next();
   } catch {
     res.status(401).json({
-      message: "Invalid or expired token"
+      message: "Invalid or expired token",
     });
   }
 }
@@ -616,7 +616,7 @@ function authorize(...allowedRoles) {
   return (req, res, next) => {
     if (!allowedRoles.includes(req.user.role)) {
       return res.status(403).json({
-        message: "Forbidden"
+        message: "Forbidden",
       });
     }
 
@@ -624,12 +624,7 @@ function authorize(...allowedRoles) {
   };
 }
 
-app.get(
-  "/api/admin/reports",
-  authenticate,
-  authorize("admin"),
-  getReports
-);
+app.get("/api/admin/reports", authenticate, authorize("admin"), getReports);
 ```
 
 **Important security distinction:**
@@ -672,7 +667,7 @@ const rateLimit = require("express-rate-limit");
 const limiter = rateLimit({
   windowMs: 60 * 1000,
   limit: 100,
-  message: "Too many requests"
+  message: "Too many requests",
 });
 
 app.use("/api", limiter);
@@ -763,4 +758,3 @@ Only when using Express 5
 Submit answers
 
 **Interview tip:** For senior-level Node.js rounds, don't stop at defining a concept. Explain when you would use it, why you would choose it over alternatives, how it behaves under production load, and what failure scenarios you would consider.
-

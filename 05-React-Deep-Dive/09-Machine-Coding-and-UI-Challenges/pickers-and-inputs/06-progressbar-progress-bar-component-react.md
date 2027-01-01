@@ -22,30 +22,23 @@
 
 ✅ Production Ready
 
-***
+---
 
 ## Progress.jsx
 
-```jsx
+```js
 import React from "react";
 
-export default function Progress({
-  value,
-  showValue = false,
-}) {
+export default function Progress({ value, showValue = false }) {
   let clampedValue = value;
 
   if (value < 0) {
-    console.warn(
-      "Progress value cannot be below 0"
-    );
+    console.warn("Progress value cannot be below 0");
     clampedValue = 0;
   }
 
   if (value > 100) {
-    console.warn(
-      "Progress value cannot exceed 100"
-    );
+    console.warn("Progress value cannot exceed 100");
     clampedValue = 100;
   }
 
@@ -53,16 +46,11 @@ export default function Progress({
 
   if (clampedValue >= 70) {
     bgColor = "bg-green-500";
-  } else if (
-    clampedValue >= 30
-  ) {
+  } else if (clampedValue >= 30) {
     bgColor = "bg-yellow-500";
   }
 
-  const textColor =
-    clampedValue > 50
-      ? "white"
-      : "black";
+  const textColor = clampedValue > 50 ? "white" : "black";
 
   return (
     <div
@@ -70,156 +58,105 @@ export default function Progress({
       style={{
         width: "100%",
         height: "30px",
-        background:
-          "#e5e7eb",
-        borderRadius:
-          "8px",
-        overflow:
-          "hidden",
+        background: "#e5e7eb",
+        borderRadius: "8px",
+        overflow: "hidden",
       }}
     >
       <div
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-valuenow={
-          clampedValue
-        }
+        aria-valuenow={clampedValue}
         className={bgColor}
         style={{
           width: `${clampedValue}%`,
           height: "100%",
-          transition:
-            "width 0.3s ease",
+          transition: "width 0.3s ease",
           display: "flex",
-          alignItems:
-            "center",
-          justifyContent:
-            "center",
+          alignItems: "center",
+          justifyContent: "center",
           background:
-            clampedValue >=
-            70
+            clampedValue >= 70
               ? "#22c55e"
-              : clampedValue >=
-                30
-              ? "#eab308"
-              : "#ef4444",
-          color:
-            textColor,
-          fontWeight:
-            "bold",
+              : clampedValue >= 30
+                ? "#eab308"
+                : "#ef4444",
+          color: textColor,
+          fontWeight: "bold",
         }}
       >
-        {showValue &&
-          `${clampedValue}%`}
+        {showValue && `${clampedValue}%`}
       </div>
     </div>
   );
 }
 ```
 
-***
+---
 
 ## App.jsx
 
-```jsx
-import React, {
-  useState,
-} from "react";
+```js
+import React, { useState } from "react";
 
 import Progress from "./Progress";
 
 function randomValue() {
-  return Math.floor(
-    Math.random() * 101
-  );
+  return Math.floor(Math.random() * 101);
 }
 
 export default function App() {
-  const [
-    values,
-    setValues,
-  ] = useState([
+  const [values, setValues] = useState([
     randomValue(),
     randomValue(),
     randomValue(),
     randomValue(),
   ]);
 
-  const generateRandom =
-    () => {
-      setValues([
-        randomValue(),
-        randomValue(),
-        randomValue(),
-        randomValue(),
-      ]);
-    };
+  const generateRandom = () => {
+    setValues([randomValue(), randomValue(), randomValue(), randomValue()]);
+  };
 
   return (
     <div
       style={{
-        maxWidth:
-          "700px",
-        margin:
-          "40px auto",
+        maxWidth: "700px",
+        margin: "40px auto",
       }}
     >
-      <h1>
-        Progress Bar Demo
-      </h1>
+      <h1>Progress Bar Demo</h1>
 
-      <button
-        onClick={
-          generateRandom
-        }
-      >
-        Random
-      </button>
+      <button onClick={generateRandom}>Random</button>
 
       <div
         style={{
-          marginTop:
-            "20px",
-          display:
-            "flex",
-          flexDirection:
-            "column",
+          marginTop: "20px",
+          display: "flex",
+          flexDirection: "column",
           gap: "16px",
         }}
       >
-        <Progress
-          value={values[0]}
-          showValue
-        />
+        <Progress value={values[0]} showValue />
 
-        <Progress
-          value={values[1]}
-          showValue
-        />
+        <Progress value={values[1]} showValue />
 
-        <Progress
-          value={values[2]}
-          showValue
-        />
+        <Progress value={values[2]} showValue />
 
-        <Progress
-          value={values[3]}
-          showValue
-        />
+        <Progress value={values[3]} showValue />
       </div>
     </div>
   );
 }
 ```
 
-***
+---
 
 # Test Cases Covered
 
 ### Clamp Below 0
 
-```jsx
+```js
 <Progress value={-10} />
 ```
 
@@ -230,11 +167,11 @@ Result:
 console.warn()
 ```
 
-***
+---
 
 ### Clamp Above 100
 
-```jsx
+```js
 <Progress value={120} />
 ```
 
@@ -245,7 +182,7 @@ Result:
 console.warn()
 ```
 
-***
+---
 
 ### Colour Rules
 
@@ -257,7 +194,7 @@ console.warn()
 70 → 100   → bg-green-500
 ```
 
-***
+---
 
 ### Text Colour Rules
 
@@ -269,11 +206,11 @@ value <= 50
     black
 ```
 
-***
+---
 
 ### Accessibility
 
-```jsx
+```js
 role="progressbar"
 
 aria-valuemin="0"
@@ -283,7 +220,7 @@ aria-valuemax="100"
 aria-valuenow={clampedValue}
 ```
 
-***
+---
 
 # Senior-Level Enhancements
 

@@ -682,7 +682,7 @@ Browsers commonly require a transient user activation, such as clicking a Copy o
 
 Good:
 
-```jsx
+```js
 function CopyButton() {
   const handleCopy = async () => {
     await navigator.clipboard.writeText("Hello");

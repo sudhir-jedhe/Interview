@@ -1,6 +1,6 @@
 # components/TransactionSummary.tsx
 
-```tsx
+```js
 interface Props {
   amount: number;
   recipient: string;
@@ -28,5 +28,4 @@ export default function TransactionSummary({
 }
 ```
 
-***
-
+---

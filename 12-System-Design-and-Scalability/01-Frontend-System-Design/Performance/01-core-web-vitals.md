@@ -22,7 +22,7 @@ LCP measures how fast the main content becomes visible. In React SPAs, LCP is of
 
 Instead of shipping a single monolithic JavaScript bundle, split your application by routes so users only download code needed for the current screen.
 
-```tsx
+```js
 // src/App.tsx
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
@@ -50,7 +50,7 @@ export const App: React.FC = () => (
 
 Ensure LCP assets (e.g., hero images) are prioritized over non-critical JavaScript.
 
-```tsx
+```js
 // src/components/HeroBanner.tsx
 import React from 'react';
 
@@ -81,14 +81,14 @@ INP measures how quickly the page updates visually after a user interacts with i
 
 Mark non-urgent state updates as low priority transitions so the browser can immediately respond to user input (e.g., typing in an input field) before rendering a heavy list.
 
-```tsx
+```js
 // src/components/FilteredList.tsx
 import React, { useState, useTransition } from 'react';
 
 export const FilteredList: React.FC<{ items: string[] }> = ({ items }) => {
   const [inputValue, setInputValue] = useState('');
   const [filterQuery, setFilterQuery] = useState('');
-  
+
   // React 18+ concurrent hook
   const [isPending, startTransition] = useTransition();
 
@@ -125,7 +125,7 @@ export const FilteredList: React.FC<{ items: string[] }> = ({ items }) => {
 
 Rendering thousands of DOM nodes causes severe INP lags during scrolling or interactions. Virtualization renders **only the items currently visible in the viewport**.
 
-```tsx
+```js
 // src/components/VirtualList.tsx
 import React from 'react';
 import { FixedSizeList as List } from 'react-window';
@@ -162,7 +162,7 @@ CLS measures unexpected movement of visible elements. In React, this often occur
 
 Always define explicit `width`, `height`, or CSS `aspect-ratio` on images and media containers to prevent surrounding content from jumping when the image loads.
 
-```tsx
+```js
 // src/components/ProductCard.tsx
 import React from 'react';
 
@@ -192,7 +192,7 @@ export const ProductCard: React.FC<{ imageSrc: string; title: string }> = ({
 
 When fetching data from an API, use skeleton containers with identical dimensions to the final rendered UI instead of returning `null` or un-dimensioned spinners.
 
-```tsx
+```js
 // src/components/UserProfile.tsx
 import React from 'react';
 
@@ -256,13 +256,13 @@ They matter because they directly impact SEO ranking (Google uses them as a rank
 
 > **Answer:**
 
-FID only measured the *delay* before the browser *started* processing the very first interaction on a page. It completely ignored:
+FID only measured the _delay_ before the browser _started_ processing the very first interaction on a page. It completely ignored:
 
-* The time it took to actually **execute the JavaScript event handler**.
-* The time it took to **draw/paint the next frame** to the screen.
-* All **subsequent interactions** after the first click.
+- The time it took to actually **execute the JavaScript event handler**.
+- The time it took to **draw/paint the next frame** to the screen.
+- All **subsequent interactions** after the first click.
 
-**INP** addresses these limitations by tracking *every* click, tap, and keypress throughout the entire page lifecycle. It measures the total duration from user input to the moment the browser actually paints the updated frame on screen, taking the worst-case (or 98th percentile) score.
+**INP** addresses these limitations by tracking _every_ click, tap, and keypress throughout the entire page lifecycle. It measures the total duration from user input to the moment the browser actually paints the updated frame on screen, taking the worst-case (or 98th percentile) score.
 
 ---
 
@@ -270,8 +270,8 @@ FID only measured the *delay* before the browser *started* processing the very f
 
 > **Answer:**
 
-* **Lab Data (Synthetic):** Collected in a controlled environment with simulated device speeds and throttled networks (e.g., Lighthouse, WebPageTest). Excellent for catching performance regressions during development/CI pipelines, but doesn't reflect real user conditions.
-* **Field Data (RUM - Real User Monitoring):** Collected from actual users interacting with your site in production (e.g., Chrome User Experience Report / CrUX, `web-vitals` library). Google uses 75th percentile ($p75$) Field Data to determine official Core Web Vitals scores and search ranking.
+- **Lab Data (Synthetic):** Collected in a controlled environment with simulated device speeds and throttled networks (e.g., Lighthouse, WebPageTest). Excellent for catching performance regressions during development/CI pipelines, but doesn't reflect real user conditions.
+- **Field Data (RUM - Real User Monitoring):** Collected from actual users interacting with your site in production (e.g., Chrome User Experience Report / CrUX, `web-vitals` library). Google uses 75th percentile ($p75$) Field Data to determine official Core Web Vitals scores and search ranking.
 
 ---
 
@@ -284,15 +284,20 @@ FID only measured the *delay* before the browser *started* processing the very f
 1. **Identification:** Use Chrome DevTools Performance panel or inspect `PerformanceObserver` logs for `largest-contentful-paint`. The LCP element is usually a hero image, background image, video poster, or large text block.
 2. **Optimization Techniques:**
 
-* **Resource Priority:** Add `fetchpriority="high"` and `rel="preload"` to the LCP image.
-* **Modern Image Formats:** Serve images using AVIF/WebP with responsive `srcset` sizes.
-* **Eliminate Render Blocking:** Inline critical CSS and load non-critical JavaScript using `async` or `defer`.
-* **Server-Side Rendering (SSR) / Edge Delivery:** Deliver pre-rendered HTML from a CDN edge node to ensure early DOM construction.
+- **Resource Priority:** Add `fetchpriority="high"` and `rel="preload"` to the LCP image.
+- **Modern Image Formats:** Serve images using AVIF/WebP with responsive `srcset` sizes.
+- **Eliminate Render Blocking:** Inline critical CSS and load non-critical JavaScript using `async` or `defer`.
+- **Server-Side Rendering (SSR) / Edge Delivery:** Deliver pre-rendered HTML from a CDN edge node to ensure early DOM construction.
 
 ```html
 <!-- Example: Preloading and prioritizing LCP Image -->
-<link rel="preload" href="/hero.webp" as="image" type="image/webp" fetchpriority="high" />
-
+<link
+  rel="preload"
+  href="/hero.webp"
+  as="image"
+  type="image/webp"
+  fetchpriority="high"
+/>
 ```
 
 ---
@@ -305,23 +310,22 @@ High INP is caused by long-running synchronous tasks blocking the browser's main
 
 **Solutions:**
 
-* **Yield to Main Thread:** Break long tasks into micro-tasks using `setTimeout()`, `requestAnimationFrame()`, or modern APIs like `scheduler.yield()`.
-* **Concurrent Rendering (`useTransition` / `useDeferredValue` in React):** Separate urgent updates (e.g., typing in an input) from non-urgent state updates (e.g., filtering a 10,000-item list).
-* **Offload Computation:** Move heavy computations (e.g., data transformations, sorting) into a **Web Worker**.
-* **DOM Virtualization:** Use windowing libraries (`react-window`) to reduce the active DOM node count.
+- **Yield to Main Thread:** Break long tasks into micro-tasks using `setTimeout()`, `requestAnimationFrame()`, or modern APIs like `scheduler.yield()`.
+- **Concurrent Rendering (`useTransition` / `useDeferredValue` in React):** Separate urgent updates (e.g., typing in an input) from non-urgent state updates (e.g., filtering a 10,000-item list).
+- **Offload Computation:** Move heavy computations (e.g., data transformations, sorting) into a **Web Worker**.
+- **DOM Virtualization:** Use windowing libraries (`react-window`) to reduce the active DOM node count.
 
-```tsx
+```js
 // React useTransition example to prevent INP spikes
 const [isPending, startTransition] = useTransition();
 
 const handleInputChange = (e) => {
   setInputValue(e.target.value); // Urgent: Update text box immediately
-  
+
   startTransition(() => {
     setFilterQuery(e.target.value); // Low-priority: Deferred list filtering
   });
 };
-
 ```
 
 ---
@@ -344,7 +348,6 @@ CLS occurs when elements shift unexpectedly without user interaction.
   width: 100%;
   aspect-ratio: 16 / 9;
 }
-
 ```
 
 ---
@@ -362,18 +365,17 @@ To track real-world $p75$ metrics across various devices and geographies:
 3. **Alerting & Dashboards:** Group performance metrics by URL routes, device types (Mobile vs. Desktop), and network speed, setting up automated CI/CD alerts when $p75$ threshold regressions occur.
 
 ```typescript
-import { onLCP, onINP, onCLS } from 'web-vitals';
+import { onLCP, onINP, onCLS } from "web-vitals";
 
 function sendToAnalytics(metric) {
   const body = JSON.stringify({ [metric.name]: metric.value, id: metric.id });
   // sendBeacon ensures payload arrives even if user navigates away
-  navigator.sendBeacon('/api/v1/telemetry/cwv', body);
+  navigator.sendBeacon("/api/v1/telemetry/cwv", body);
 }
 
 onLCP(sendToAnalytics);
 onINP(sendToAnalytics);
 onCLS(sendToAnalytics);
-
 ```
 
 ---

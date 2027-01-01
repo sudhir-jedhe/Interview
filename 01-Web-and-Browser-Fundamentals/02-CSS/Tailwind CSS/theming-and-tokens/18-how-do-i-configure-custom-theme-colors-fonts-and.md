@@ -22,10 +22,9 @@ In your main stylesheet (e.g., `src/index.css` or `app/globals.css`), define you
   --font-sans: "Inter Variable", system-ui, sans-serif;
 
   /* 3. Custom Breakpoints */
-  --breakpoint-xs: 30rem;    /* 480px */
-  --breakpoint-3xl: 120rem;  /* 1920px */
+  --breakpoint-xs: 30rem; /* 480px */
+  --breakpoint-3xl: 120rem; /* 1920px */
 }
-
 ```
 
 ---
@@ -34,13 +33,13 @@ In your main stylesheet (e.g., `src/index.css` or `app/globals.css`), define you
 
 Tailwind automatically registers utility classes and variants based on your `@theme` variable names:
 
-* **Colors** (`--color-*`): Generates `bg-brand-primary`, `text-brand-secondary`, `border-brand-accent`, `hover:bg-brand-primary`, etc.
-* **Fonts** (`--font-*`): Generates `font-display`, `font-sans`, etc.
-* **Breakpoints** (`--breakpoint-*`): Generates responsive variant prefixes like `xs:` and `3xl:`.
+- **Colors** (`--color-*`): Generates `bg-brand-primary`, `text-brand-secondary`, `border-brand-accent`, `hover:bg-brand-primary`, etc.
+- **Fonts** (`--font-*`): Generates `font-display`, `font-sans`, etc.
+- **Breakpoints** (`--breakpoint-*`): Generates responsive variant prefixes like `xs:` and `3xl:`.
 
 **Usage in HTML / JSX:**
 
-```jsx
+```js
 export default function HeroSection() {
   return (
     <section className="bg-brand-secondary text-white p-6 xs:p-8 3xl:p-16">
@@ -56,15 +55,14 @@ export default function HeroSection() {
     </section>
   );
 }
-
 ```
 
 ---
 
 ### Overriding vs. Extending Defaults
 
-* **Extending (Default behavior):** Declaring individual properties in `@theme` adds new tokens while keeping all standard Tailwind defaults intact.
-* **Overriding entire namespaces:** To wipe out standard defaults and start from scratch for a namespace, reset the namespace using `--*: initial;`:
+- **Extending (Default behavior):** Declaring individual properties in `@theme` adds new tokens while keeping all standard Tailwind defaults intact.
+- **Overriding entire namespaces:** To wipe out standard defaults and start from scratch for a namespace, reset the namespace using `--*: initial;`:
 
 ```css
 @theme {
@@ -74,5 +72,4 @@ export default function HeroSection() {
   --color-white: #fff;
   --color-primary: #3b82f6;
 }
-
 ```

@@ -172,8 +172,7 @@ Use the document direction dynamically:
 
 ```javascript
 function changeLanguage(language) {
-  const direction =
-    language === "ar" || language === "he" ? "rtl" : "ltr";
+  const direction = language === "ar" || language === "he" ? "rtl" : "ltr";
 
   document.documentElement.lang = language;
   document.documentElement.dir = direction;
@@ -318,7 +317,7 @@ When the user selects a language, I would call `i18n.changeLanguage()`. This upd
 
 ### **Implementation**
 
-```jsx
+```js
 import { useTranslation } from "react-i18next";
 
 function LanguageSwitcher() {
@@ -328,8 +327,9 @@ function LanguageSwitcher() {
     await i18n.changeLanguage(language);
 
     document.documentElement.lang = language;
-    document.documentElement.dir =
-      ["ar", "he"].includes(language) ? "rtl" : "ltr";
+    document.documentElement.dir = ["ar", "he"].includes(language)
+      ? "rtl"
+      : "ltr";
 
     localStorage.setItem("language", language);
   };
@@ -448,7 +448,7 @@ function changeLanguage(language) {
   window.dispatchEvent(
     new CustomEvent("app-language-change", {
       detail: { language },
-    })
+    }),
   );
 }
 ```
@@ -462,16 +462,10 @@ useEffect(() => {
     i18n.changeLanguage(event.detail.language);
   };
 
-  window.addEventListener(
-    "app-language-change",
-    handleLanguageChange
-  );
+  window.addEventListener("app-language-change", handleLanguageChange);
 
   return () => {
-    window.removeEventListener(
-      "app-language-change",
-      handleLanguageChange
-    );
+    window.removeEventListener("app-language-change", handleLanguageChange);
   };
 }, [i18n]);
 ```
@@ -631,11 +625,7 @@ i18n.init({
 
   saveMissing: true,
 
-  missingKeyHandler: (
-    languages,
-    namespace,
-    key
-  ) => {
+  missingKeyHandler: (languages, namespace, key) => {
     reportMissingTranslation({
       languages,
       namespace,
@@ -684,7 +674,7 @@ The CI pipeline should identify this problem before deployment.
 Suppose the Payments team introduces a new key:
 
 ```javascript
-t("paymentSuccessful")
+t("paymentSuccessful");
 ```
 
 But the Hindi translation file has not been updated.
@@ -737,18 +727,16 @@ import { initReactI18next } from "react-i18next";
 async function createI18nInstance(locale, resources) {
   const instance = i18next.createInstance();
 
-  await instance
-    .use(initReactI18next)
-    .init({
-      lng: locale,
-      fallbackLng: "en",
-      resources,
-      ns: ["common", "dashboard"],
-      defaultNS: "common",
-      interpolation: {
-        escapeValue: false,
-      },
-    });
+  await instance.use(initReactI18next).init({
+    lng: locale,
+    fallbackLng: "en",
+    resources,
+    ns: ["common", "dashboard"],
+    defaultNS: "common",
+    interpolation: {
+      escapeValue: false,
+    },
+  });
 
   return instance;
 }
@@ -763,20 +751,14 @@ import { I18nextProvider } from "react-i18next";
 import { renderToString } from "react-dom/server";
 
 async function renderPage(locale) {
-  const resources = await loadTranslations(locale, [
-    "common",
-    "dashboard",
-  ]);
+  const resources = await loadTranslations(locale, ["common", "dashboard"]);
 
-  const i18n = await createI18nInstance(
-    locale,
-    resources
-  );
+  const i18n = await createI18nInstance(locale, resources);
 
   const html = renderToString(
     <I18nextProvider i18n={i18n}>
       <App />
-    </I18nextProvider>
+    </I18nextProvider>,
   );
 
   return {
@@ -797,10 +779,7 @@ Pass the server's initial locale and translation resources to the browser.
 const locale = window.__INITIAL_LOCALE__;
 const resources = window.__INITIAL_TRANSLATIONS__;
 
-const i18n = await createI18nInstance(
-  locale,
-  resources
-);
+const i18n = await createI18nInstance(locale, resources);
 ```
 
 Then hydrate using the same i18n instance:
@@ -813,7 +792,7 @@ hydrateRoot(
   document.getElementById("root"),
   <I18nextProvider i18n={i18n}>
     <App />
-  </I18nextProvider>
+  </I18nextProvider>,
 );
 ```
 
@@ -1031,11 +1010,7 @@ import { useTranslation } from "react-i18next";
 function Notification({ count }) {
   const { t } = useTranslation("common");
 
-  return (
-    <p>
-      {t("notification", { count })}
-    </p>
-  );
+  return <p>{t("notification", { count })}</p>;
 }
 ```
 
@@ -1122,11 +1097,7 @@ i18n
     supportedLngs: ["en", "hi", "fr", "ar"],
 
     detection: {
-      order: [
-        "cookie",
-        "localStorage",
-        "navigator",
-      ],
+      order: ["cookie", "localStorage", "navigator"],
 
       lookupCookie: "app_language",
 
@@ -1158,8 +1129,7 @@ export default i18n;
 async function changeLanguage(language) {
   await i18n.changeLanguage(language);
 
-  document.cookie =
-    `app_language=${language}; Path=/; SameSite=Lax; Secure`;
+  document.cookie = `app_language=${language}; Path=/; SameSite=Lax; Secure`;
 }
 ```
 
@@ -1339,13 +1309,13 @@ test("renders Hindi translation", async () => {
   render(
     <I18nextProvider i18n={i18n}>
       <Welcome />
-    </I18nextProvider>
+    </I18nextProvider>,
   );
 
   expect(
     screen.getByRole("heading", {
       name: "स्वागत है",
-    })
+    }),
   ).toBeInTheDocument();
 });
 ```
@@ -1404,12 +1374,9 @@ import { test, expect } from "@playwright/test";
 test("Arabic dashboard renders in RTL", async ({ page }) => {
   await page.goto("/ar/dashboard");
 
-  await expect(page.locator("html"))
-    .toHaveAttribute("dir", "rtl");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 
-  await expect(page).toHaveScreenshot(
-    "arabic-dashboard.png"
-  );
+  await expect(page).toHaveScreenshot("arabic-dashboard.png");
 });
 ```
 

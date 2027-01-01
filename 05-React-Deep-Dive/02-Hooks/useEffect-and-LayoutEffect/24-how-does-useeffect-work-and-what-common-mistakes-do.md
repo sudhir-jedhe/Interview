@@ -11,7 +11,7 @@ It serves as a bridge between the **React rendering model** and **external side 
 1. An **effect function** containing the side-effect logic (and optionally returning a **cleanup function**).
 2. An optional **dependencies array**.
 
-```tsx
+```js
 useEffect(() => {
   // 1. Setup / Effect Logic
   const subscription = api.subscribe(id);
@@ -21,7 +21,6 @@ useEffect(() => {
     subscription.unsubscribe();
   };
 }, [id]); // 3. Dependencies Array
-
 ```
 
 ### The Lifecycle Phase Sequence
@@ -47,10 +46,10 @@ useEffect(() => {
 
 ### 1. Using `useEffect` to Transform Data for Rendering
 
-* **The Mistake:** Fetching or reading state, calculating a value inside `useEffect`, and saving it to another state variable. This causes **cascading re-renders** (rendering twice for a single state change).
-* **The Fix:** Calculate the value directly during render (or wrap in `useMemo` if expensive).
+- **The Mistake:** Fetching or reading state, calculating a value inside `useEffect`, and saving it to another state variable. This causes **cascading re-renders** (rendering twice for a single state change).
+- **The Fix:** Calculate the value directly during render (or wrap in `useMemo` if expensive).
 
-```tsx
+```js
 // ❌ Bad: Causes extra re-renders
 function OrderSummary({ items }) {
   const [total, setTotal] = useState(0);
@@ -64,37 +63,35 @@ function OrderSummary({ items }) {
 function OrderSummary({ items }) {
   const total = items.reduce((sum, item) => sum + item.price, 0);
 }
-
 ```
 
 ---
 
 ### 2. Forgetting the Cleanup Function
 
-* **The Mistake:** Setting up event listeners, timers (`setInterval`), or WebSocket connections without returning a cleanup function. This leads to **memory leaks** and duplicate handlers.
+- **The Mistake:** Setting up event listeners, timers (`setInterval`), or WebSocket connections without returning a cleanup function. This leads to **memory leaks** and duplicate handlers.
 
-```tsx
+```js
 // ❌ Bad: Multiple event listeners stack up on every prop change
 useEffect(() => {
-  window.addEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
 }, []);
 
 // ✅ Good: Always clean up subscriptions
 useEffect(() => {
-  window.addEventListener('resize', handleResize);
-  return () => window.removeEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
+  return () => window.removeEventListener("resize", handleResize);
 }, []);
-
 ```
 
 ---
 
 ### 3. Omitting Dependencies / Lying to the Linter
 
-* **The Mistake:** Suppressing the `react-hooks/exhaustive-deps` ESLint rule or omitting variables used inside the effect because "you only want it to run once."
-* **The Risk:** This creates **stale closures**, where the effect reads outdated state or prop values.
+- **The Mistake:** Suppressing the `react-hooks/exhaustive-deps` ESLint rule or omitting variables used inside the effect because "you only want it to run once."
+- **The Risk:** This creates **stale closures**, where the effect reads outdated state or prop values.
 
-```tsx
+```js
 // ❌ Bad: Stale closure — `count` will always read as 0 inside the interval!
 useEffect(() => {
   const timer = setInterval(() => {
@@ -110,16 +107,15 @@ useEffect(() => {
   }, 1000);
   return () => clearInterval(timer);
 }, []);
-
 ```
 
 ---
 
 ### 4. Fetching Data Without Abort Controllers or Race Handlers
 
-* **The Mistake:** Fetching data inside `useEffect` without handling component unmounting or fast dependency changes. If the user changes filters quickly, a slower old request might resolve *after* a fast new request, overwriting the UI with stale data (**Race Condition**).
+- **The Mistake:** Fetching data inside `useEffect` without handling component unmounting or fast dependency changes. If the user changes filters quickly, a slower old request might resolve _after_ a fast new request, overwriting the UI with stale data (**Race Condition**).
 
-```tsx
+```js
 // ❌ Bad: Vulnerable to race conditions
 useEffect(() => {
   fetchData(id).then((data) => setData(data));
@@ -137,17 +133,16 @@ useEffect(() => {
     isCurrent = false; // Prevents updating state if `id` changed or unmounted
   };
 }, [id]);
-
 ```
 
 ---
 
 ### 5. Using `useEffect` for User Actions (Event Handlers)
 
-* **The Mistake:** Triggering side effects (like posting data to an API or sending analytics) inside `useEffect` by watching a state variable instead of putting the logic directly inside the button's `onClick` handler.
-* **The Fix:** Place user-intent logic directly in the event handler. Reserved `useEffect` strictly for synchronization that must happen *because the component was displayed to the user*.
+- **The Mistake:** Triggering side effects (like posting data to an API or sending analytics) inside `useEffect` by watching a state variable instead of putting the logic directly inside the button's `onClick` handler.
+- **The Fix:** Place user-intent logic directly in the event handler. Reserved `useEffect` strictly for synchronization that must happen _because the component was displayed to the user_.
 
-```tsx
+```js
 // ❌ Bad: Triggering submission via state change effect
 function Form() {
   const [submitted, setSubmitted] = useState(false);
@@ -165,33 +160,31 @@ function Form() {
     postData();
   };
 }
-
 ```
 
 ---
 
 ### 6. Object / Function Reference Instability as Dependencies
 
-* **The Mistake:** Passing objects or functions created directly in the component body into the dependency array. Because object/function references change on every render, the effect runs continuously in an infinite loop.
+- **The Mistake:** Passing objects or functions created directly in the component body into the dependency array. Because object/function references change on every render, the effect runs continuously in an infinite loop.
 
-```tsx
+```js
 // ❌ Bad: `options` is a new object reference on EVERY render -> Infinite loop
 function Component() {
-  const options = { server: 'https://api.com' };
+  const options = { server: "https://api.com" };
 
   useEffect(() => {
     connect(options);
-  }, [options]); 
+  }, [options]);
 }
 
 // ✅ Good: Move object inside effect or declare outside component
 function Component() {
   useEffect(() => {
-    const options = { server: 'https://api.com' };
+    const options = { server: "https://api.com" };
     connect(options);
   }, []);
 }
-
 ```
 
 ---
@@ -200,8 +193,8 @@ function Component() {
 
 | Scenario                               | Use `useEffect`? | What to Use Instead                           |
 | -------------------------------------- | ---------------- | --------------------------------------------- |
-| Transforming data for display          | ❌ No             | Calculate variable during render / `useMemo`. |
-| Handling user input/clicks             | ❌ No             | Event Handlers (`onClick`, `onSubmit`).       |
-| Resetting form state when props change | ❌ No             | Keying the component (`key={userId}`).        |
-| Synchronizing with external APIs       | ✅ **Yes**        | `useEffect` with cleanup.                     |
-| Subscribing to browser events          | ✅ **Yes**        | `useEffect` with cleanup.                     |
+| Transforming data for display          | ❌ No            | Calculate variable during render / `useMemo`. |
+| Handling user input/clicks             | ❌ No            | Event Handlers (`onClick`, `onSubmit`).       |
+| Resetting form state when props change | ❌ No            | Keying the component (`key={userId}`).        |
+| Synchronizing with external APIs       | ✅ **Yes**       | `useEffect` with cleanup.                     |
+| Subscribing to browser events          | ✅ **Yes**       | `useEffect` with cleanup.                     |

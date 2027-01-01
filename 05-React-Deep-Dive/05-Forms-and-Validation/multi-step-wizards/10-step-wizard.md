@@ -53,7 +53,7 @@ returns to step 2 when going back from step 3 for offline events
 
 ## Overall State
 
-```tsx
+```js
 const [step, setStep] = useState(1);
 
 const [eventData, setEventData] = useState({});
@@ -69,7 +69,7 @@ const [success, setSuccess] = useState(false);
 
 # Step 1 Action
 
-```tsx
+```js
 const eventAction = createStepAction(
   EventSchema,
   async (prevState, formData) => {
@@ -111,7 +111,7 @@ const eventAction = createStepAction(
 
 # Step 2 Action
 
-```tsx
+```js
 const locationAction = createStepAction(
   LocationSchema,
   async (prevState, formData) => {
@@ -153,7 +153,7 @@ const locationAction = createStepAction(
 
 # Step 3 Action
 
-```tsx
+```js
 const settingsAction = createStepAction(
   DateAndSettingsSchema,
   async (prevState, formData) => {
@@ -193,7 +193,7 @@ const settingsAction = createStepAction(
 
 ### Step 1 Submit
 
-```tsx
+```js
 if (eventState.ok) {
   setEventData(eventState.data);
 
@@ -217,7 +217,7 @@ Offline → Step 2
 
 ### Step 2 Submit
 
-```tsx
+```js
 if (locationState.ok) {
   setLocationData(locationState.data);
 
@@ -229,7 +229,7 @@ if (locationState.ok) {
 
 ### Step 3 Submit
 
-```tsx
+```js
 if (settingsState.ok) {
   setSettingsData(settingsState.data);
 
@@ -243,7 +243,7 @@ if (settingsState.ok) {
 
 ### From Step 3
 
-```tsx
+```js
 function handleBack() {
   if (eventData.isOnline) {
     setStep(1);
@@ -267,7 +267,7 @@ Step3 → Step2
 
 ### Step 2 Back
 
-```tsx
+```js
 setStep(1);
 ```
 
@@ -275,7 +275,7 @@ setStep(1);
 
 # Step Rendering
 
-```tsx
+```js
 {
   step === 1 && <EventForm />;
 }
@@ -297,7 +297,7 @@ Only one step visible.
 
 Values are stored separately:
 
-```tsx
+```js
 eventData;
 locationData;
 settingsData;
@@ -305,7 +305,7 @@ settingsData;
 
 Used as:
 
-```tsx
+```js
 defaultValue={
   eventState.values.name
 }
@@ -313,7 +313,7 @@ defaultValue={
 
 or
 
-```tsx
+```js
 defaultValue={
   eventData.name
 }
@@ -333,7 +333,7 @@ previous values remain
 
 # Error Rendering
 
-```tsx
+```js
 <input aria-invalid={!!state.errors.name} />;
 
 {
@@ -347,7 +347,7 @@ Required for all fields.
 
 # Success Screen
 
-```tsx
+```js
 {
   success && (
     <div data-testid="success-message">Event created successfully</div>
@@ -424,10 +424,7 @@ Your note mentions `useActionState`, but doesn't show how it connects to the for
 The React API looks like this:
 
 ```typescript
-const [state, formAction, isPending] = useActionState(
-  action,
-  initialState
-);
+const [state, formAction, isPending] = useActionState(action, initialState);
 ```
 
 Then:
@@ -539,10 +536,7 @@ const LocationSchema = z.object({
   postalCode: z
     .string()
     .trim()
-    .regex(
-      /^\d{5}(-\d{4})?$/,
-      "Enter a valid US ZIP code"
-    ),
+    .regex(/^\d{5}(-\d{4})?$/, "Enter a valid US ZIP code"),
 });
 ```
 
@@ -569,11 +563,9 @@ Therefore, an empty input can accidentally become zero.
 A safer extraction is:
 
 ```typescript
-const capacityValue =
-  formData.get("capacity")?.toString().trim() ?? "";
+const capacityValue = formData.get("capacity")?.toString().trim() ?? "";
 
-const capacity =
-  capacityValue === "" ? NaN : Number(capacityValue);
+const capacity = capacityValue === "" ? NaN : Number(capacityValue);
 ```
 
 Then your Zod schema can validate it:

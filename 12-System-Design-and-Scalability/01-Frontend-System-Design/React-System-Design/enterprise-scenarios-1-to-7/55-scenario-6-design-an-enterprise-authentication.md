@@ -60,7 +60,7 @@ Authentication succeeded; authorization failed.
 
 ## **6.4 Protected routes**
 
-```jsx
+```js
 import { Navigate, Outlet } from "react-router-dom";
 
 function ProtectedRoute({ user }) {
@@ -74,7 +74,7 @@ function ProtectedRoute({ user }) {
 
 Role-based UI route:
 
-```jsx
+```js
 function AdminRoute({ user }) {
   if (!user) {
     return <Navigate to="/login" replace />;
@@ -96,16 +96,9 @@ Instead of hardcoding role checks everywhere, define permissions.
 
 ```js
 const permissions = {
-  ADMIN: [
-    "USER_READ",
-    "USER_WRITE",
-    "REPORT_READ"
-  ],
+  ADMIN: ["USER_READ", "USER_WRITE", "REPORT_READ"],
 
-  CUSTOMER: [
-    "ACCOUNT_READ",
-    "TRANSACTION_READ"
-  ]
+  CUSTOMER: ["ACCOUNT_READ", "TRANSACTION_READ"],
 };
 ```
 
@@ -146,16 +139,14 @@ Avoid putting sensitive authentication tokens in localStorage by default.
 
 ## **6.7 Authentication state in React**
 
-```jsx
+```js
 import { createContext, useContext } from "react";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ user, children }) {
   return (
-    <AuthContext.Provider value={{ user }}>
-      {children}
-    </AuthContext.Provider>
+    <AuthContext.Provider value={{ user }}>{children}</AuthContext.Provider>
   );
 }
 
@@ -178,4 +169,3 @@ In a real application, authentication state should be initialized through a secu
 8. How do you handle logout across multiple applications?
 
 **Senior-level insight:** Centralize identity management, but do not centralize all authorization decisions in React. Every backend service must enforce its own resource-level authorization.
-

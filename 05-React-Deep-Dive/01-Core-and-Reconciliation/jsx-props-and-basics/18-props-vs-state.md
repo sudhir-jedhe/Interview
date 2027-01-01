@@ -14,7 +14,7 @@ In React, **`props`** and **`state`** are both used to manage data, but they ser
 #### **Example of Using Props:**
 
 ```javascript
-import React from 'react';
+import React from "react";
 
 // Parent component
 function Parent() {
@@ -49,11 +49,11 @@ export default Parent;
 
 #### **Example of Using State in a Functional Component:**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function Counter() {
-  const [count, setCount] = useState(0);  // Initial state is 0
+  const [count, setCount] = useState(0); // Initial state is 0
 
   return (
     <div>
@@ -75,15 +75,15 @@ export default Counter;
 
 ### **Props vs State: A Quick Comparison**
 
-| Feature                | **Props**                                | **State**                            |
-|------------------------|------------------------------------------|--------------------------------------|
-| **Purpose**            | Pass data from parent to child component | Manage and track local component data |
-| **Mutability**         | Immutable (cannot be changed by the child) | Mutable (can be changed within the component) |
-| **Scope**              | Data is passed from parent to child       | Data is local to the component itself |
-| **Used by**            | Parent component to customize child component | Component itself to track internal data |
-| **Trigger re-renders** | No (unless passed data changes)          | Yes (when state changes, the component re-renders) |
-| **Default Initialization** | Set by the parent component           | Initialized within the component using `useState` or `this.state` |
-| **Example Usage**      | Dynamic rendering, passing data or callbacks to child components | User interactions, form inputs, visibility toggles |
+| Feature                    | **Props**                                                        | **State**                                                         |
+| -------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **Purpose**                | Pass data from parent to child component                         | Manage and track local component data                             |
+| **Mutability**             | Immutable (cannot be changed by the child)                       | Mutable (can be changed within the component)                     |
+| **Scope**                  | Data is passed from parent to child                              | Data is local to the component itself                             |
+| **Used by**                | Parent component to customize child component                    | Component itself to track internal data                           |
+| **Trigger re-renders**     | No (unless passed data changes)                                  | Yes (when state changes, the component re-renders)                |
+| **Default Initialization** | Set by the parent component                                      | Initialized within the component using `useState` or `this.state` |
+| **Example Usage**          | Dynamic rendering, passing data or callbacks to child components | User interactions, form inputs, visibility toggles                |
 
 ### **When to Use Props vs State**
 
@@ -101,8 +101,8 @@ export default Counter;
 
 Let’s look at a more complex example where we use both props and state.
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 // Parent component
 function Parent() {
@@ -120,7 +120,7 @@ function Parent() {
 function Child(props) {
   const handleChange = () => {
     const newName = prompt("Enter a new name:");
-    props.changeName(newName);  // Update the name in Parent
+    props.changeName(newName); // Update the name in Parent
   };
 
   return (
@@ -150,7 +150,6 @@ Here, the **state** (`userName`) is managed by the **parent**, and the **prop** 
   - Passed **from parent to child**.
   - **Immutable**: Cannot be changed by the child component.
   - Used to customize or configure the child component based on external data.
-  
 - **State**:
   - Managed **within the component**.
   - **Mutable**: Can be changed by the component itself.

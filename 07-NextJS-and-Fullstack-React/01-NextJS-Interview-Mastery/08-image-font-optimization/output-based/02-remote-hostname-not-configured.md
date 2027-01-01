@@ -1,11 +1,13 @@
 ## Why does this image fail to load in production (but the URL works fine in a browser tab)?
 
-```jsx
-import Image from 'next/image';
+```js
+import Image from "next/image";
 
 export default function BlogCover({ post }) {
   // post.coverImage = "https://cdn.contentful.com/assets/xyz/cover.jpg"
-  return <Image src={post.coverImage} alt={post.title} width={1200} height={630} />;
+  return (
+    <Image src={post.coverImage} alt={post.title} width={1200} height={630} />
+  );
 }
 ```
 
@@ -33,7 +35,11 @@ explicitly allow-listed via `images.remotePatterns` (or the older
 module.exports = {
   images: {
     remotePatterns: [
-      { protocol: 'https', hostname: 'cdn.contentful.com', pathname: '/assets/**' },
+      {
+        protocol: "https",
+        hostname: "cdn.contentful.com",
+        pathname: "/assets/**",
+      },
     ],
   },
 };

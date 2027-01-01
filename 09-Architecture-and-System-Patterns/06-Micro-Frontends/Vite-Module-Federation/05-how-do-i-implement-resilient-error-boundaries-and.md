@@ -13,7 +13,7 @@ Create a utility that wraps dynamic `import()` statements with configurable retr
 
 ```typescript
 // src/utils/loadRemoteWithRetry.ts
-import { ComponentType, lazy } from 'react';
+import { ComponentType, lazy } from "react";
 
 interface RetryOptions {
   retries?: number;
@@ -28,7 +28,7 @@ async function retryOperation<T>(
   fn: () => Promise<T>,
   retries = 3,
   interval = 800,
-  backoffFactor = 2
+  backoffFactor = 2,
 ): Promise<T> {
   try {
     return await fn();
@@ -37,10 +37,17 @@ async function retryOperation<T>(
       throw error;
     }
 
-    console.warn(`[ModuleFederation] Remote load failed, retrying in ${interval}ms... (${retries} attempts left)`);
-    
+    console.warn(
+      `[ModuleFederation] Remote load failed, retrying in ${interval}ms... (${retries} attempts left)`,
+    );
+
     await new Promise((resolve) => setTimeout(resolve, interval));
-    return retryOperation(fn, retries - 1, interval * backoffFactor, backoffFactor);
+    return retryOperation(
+      fn,
+      retries - 1,
+      interval * backoffFactor,
+      backoffFactor,
+    );
   }
 }
 
@@ -49,7 +56,7 @@ async function retryOperation<T>(
  */
 export function lazyWithRetry<T extends ComponentType<any>>(
   importFn: () => Promise<{ default: T }>,
-  options?: RetryOptions
+  options?: RetryOptions,
 ) {
   return lazy(() =>
     retryOperation(
@@ -59,23 +66,27 @@ export function lazyWithRetry<T extends ComponentType<any>>(
         } catch (err: any) {
           // If the network or chunk fetch failed, force a fresh request bypassing browser cache
           const isChunkOrNetworkError =
-            err?.name === 'TypeError' ||
-            err?.message?.includes('Failed to fetch dynamically imported module') ||
-            err?.message?.includes('Importing a module script failed');
+            err?.name === "TypeError" ||
+            err?.message?.includes(
+              "Failed to fetch dynamically imported module",
+            ) ||
+            err?.message?.includes("Importing a module script failed");
 
           if (isChunkOrNetworkError) {
-            console.error('[ModuleFederation] Chunk/Network load error detected:', err);
+            console.error(
+              "[ModuleFederation] Chunk/Network load error detected:",
+              err,
+            );
           }
           throw err;
         }
       },
       options?.retries ?? 3,
       options?.interval ?? 1000,
-      options?.backoffFactor ?? 2
-    )
+      options?.backoffFactor ?? 2,
+    ),
   );
 }
-
 ```
 
 ---
@@ -84,7 +95,7 @@ export function lazyWithRetry<T extends ComponentType<any>>(
 
 React's `ErrorBoundary` captures runtime component crashes, initialization failures, or exhausted network retries, preventing the entire host dashboard from going blank.
 
-```tsx
+```js
 // src/components/RemoteErrorBoundary.tsx
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 
@@ -193,12 +204,12 @@ If you are loading remote URLs completely at runtime without declaring them stat
 
 ```typescript
 // src/utils/dynamicFederationLoader.ts
-import { ComponentType } from 'react';
-import { lazyWithRetry } from './loadRemoteWithRetry';
+import { ComponentType } from "react";
+import { lazyWithRetry } from "./loadRemoteWithRetry";
 
 interface DynamicRemoteOptions {
-  remoteUrl: string;       // e.g. "https://cdn.example.com/assets/remoteEntry.js"
-  moduleName: string;      // e.g. "./BillingDashboard"
+  remoteUrl: string; // e.g. "https://cdn.example.com/assets/remoteEntry.js"
+  moduleName: string; // e.g. "./BillingDashboard"
 }
 
 export function importDynamicRemoteWithRetry<T extends ComponentType<any>>({
@@ -211,13 +222,14 @@ export function importDynamicRemoteWithRetry<T extends ComponentType<any>>({
     async () => {
       attempt++;
       // Cache bust after the first failed attempt to prevent browser from returning a cached 404/500
-      const targetUrl = attempt > 1 ? `${remoteUrl}?t=${Date.now()}` : remoteUrl;
+      const targetUrl =
+        attempt > 1 ? `${remoteUrl}?t=${Date.now()}` : remoteUrl;
 
       // 1. Native dynamic import of remote entry script
       const container = await import(/* @vite-ignore */ targetUrl);
 
       // 2. Initialize container via standard Module Federation interface
-      if (typeof container.get === 'function') {
+      if (typeof container.get === "function") {
         const factory = await container.get(moduleName);
         return factory();
       }
@@ -229,10 +241,9 @@ export function importDynamicRemoteWithRetry<T extends ComponentType<any>>({
 
       return container;
     },
-    { retries: 3, interval: 1000, backoffFactor: 2 }
+    { retries: 3, interval: 1000, backoffFactor: 2 },
   );
 }
-
 ```
 
 ---
@@ -241,23 +252,23 @@ export function importDynamicRemoteWithRetry<T extends ComponentType<any>>({
 
 Combine `RemoteErrorBoundary`, `Suspense`, and `lazyWithRetry` inside your view layout:
 
-```tsx
+```js
 // src/App.tsx
-import React, { Suspense, useState } from 'react';
-import { RemoteErrorBoundary } from './components/RemoteErrorBoundary';
-import { lazyWithRetry } from './utils/loadRemoteWithRetry';
-import { importDynamicRemoteWithRetry } from './utils/dynamicFederationLoader';
+import React, { Suspense, useState } from "react";
+import { RemoteErrorBoundary } from "./components/RemoteErrorBoundary";
+import { lazyWithRetry } from "./utils/loadRemoteWithRetry";
+import { importDynamicRemoteWithRetry } from "./utils/dynamicFederationLoader";
 
 // 1. If configured via vite.config.ts (@originjs/vite-plugin-federation)
 const AnalyticsRemote = lazyWithRetry(
-  () => import('analyticsApp/AnalyticsWidget'),
-  { retries: 3, interval: 1000 }
+  () => import("analyticsApp/AnalyticsWidget"),
+  { retries: 3, interval: 1000 },
 );
 
 // 2. If configured purely at runtime via dynamic URL
 const DynamicBilling = importDynamicRemoteWithRetry({
-  remoteUrl: 'http://localhost:5001/assets/remoteEntry.js',
-  moduleName: './BillingDashboard',
+  remoteUrl: "http://localhost:5001/assets/remoteEntry.js",
+  moduleName: "./BillingDashboard",
 });
 
 export function App() {
@@ -266,18 +277,29 @@ export function App() {
   const [billingKey, setBillingKey] = useState(0);
 
   return (
-    <div style={{ padding: '24px', maxWidth: '1000px', margin: '0 auto' }}>
+    <div style={{ padding: "24px", maxWidth: "1000px", margin: "0 auto" }}>
       <h1>Host Application Shell</h1>
       <p>The host remains functional even if isolated remote modules fail.</p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginTop: '24px' }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "20px",
+          marginTop: "24px",
+        }}
+      >
         {/* Module 1: Analytics Micro-Frontend */}
         <RemoteErrorBoundary
           key={analyticsKey}
           fallbackTitle="Failed to load Analytics MFE"
           onReset={() => setAnalyticsKey((prev) => prev + 1)}
         >
-          <Suspense fallback={<div style={{ padding: '16px' }}>Loading Analytics...</div>}>
+          <Suspense
+            fallback={
+              <div style={{ padding: "16px" }}>Loading Analytics...</div>
+            }
+          >
             <AnalyticsRemote />
           </Suspense>
         </RemoteErrorBoundary>
@@ -288,7 +310,9 @@ export function App() {
           fallbackTitle="Failed to load Billing MFE"
           onReset={() => setBillingKey((prev) => prev + 1)}
         >
-          <Suspense fallback={<div style={{ padding: '16px' }}>Loading Billing...</div>}>
+          <Suspense
+            fallback={<div style={{ padding: "16px" }}>Loading Billing...</div>}
+          >
             <DynamicBilling />
           </Suspense>
         </RemoteErrorBoundary>
@@ -298,14 +322,13 @@ export function App() {
 }
 
 export default App;
-
 ```
 
 ---
 
 ### Summary Checklist for Resilient Remotes
 
-* **Exponential Backoff:** Avoid hammering the remote CDN by multiplying intervals ($1\text{s} \to 2\text{s} \to 4\text{s}$).
-* **Cache Busting on Failure:** Append `?t=${Date.now()}` only when a retry occurs so the browser does not reuse an error response from the HTTP cache.
-* **Component Remounting (`key` prop):** In React, updating a `key` prop on the boundary forces a fresh mount lifecycle, triggering the dynamic loader again cleanly without a full page refresh.
-* **Granular Isolation:** Wrap *individual* remote slots in their own `<RemoteErrorBoundary>` rather than wrapping the entire page under one root boundary.
+- **Exponential Backoff:** Avoid hammering the remote CDN by multiplying intervals ($1\text{s} \to 2\text{s} \to 4\text{s}$).
+- **Cache Busting on Failure:** Append `?t=${Date.now()}` only when a retry occurs so the browser does not reuse an error response from the HTTP cache.
+- **Component Remounting (`key` prop):** In React, updating a `key` prop on the boundary forces a fresh mount lifecycle, triggering the dynamic loader again cleanly without a full page refresh.
+- **Granular Isolation:** Wrap _individual_ remote slots in their own `<RemoteErrorBoundary>` rather than wrapping the entire page under one root boundary.

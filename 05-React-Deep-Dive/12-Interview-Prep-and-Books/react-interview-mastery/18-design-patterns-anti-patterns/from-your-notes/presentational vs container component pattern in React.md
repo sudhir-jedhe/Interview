@@ -126,7 +126,7 @@ Presentational components are concerned with **how things look**.
 
 #### The Container Component (Logic & Data)
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 import UserListUI from "./UserListUI";
 
@@ -151,7 +151,7 @@ export default function UserListContainer() {
 
 #### The Presentational Component (UI Only)
 
-```jsx
+```js
 // Presentational: Only cares about rendering what it receives via props
 export default function UserListUI({ users, loading }) {
   if (loading) return <p>Loading users...</p>;

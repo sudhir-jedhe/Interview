@@ -4,7 +4,7 @@ Here is the complete implementation of `useSearchState` matching your specificat
 
 ### Implementation
 
-```tsx
+```js
 import { useState, useEffect, useCallback, useSyncExternalStore } from 'react';
 
 export type SearchStateValues<T extends Record<string, string>> = T;
@@ -119,7 +119,7 @@ export function useSearchState<T extends Record<string, string>>(
 
 ### Usage Example: Filter Bar with Tabs and Search
 
-```tsx
+```js
 import React from 'react';
 import { useSearchState } from './useSearchState';
 import { Search, X } from 'lucide-react';
@@ -205,7 +205,7 @@ export const FilterBar = () => {
 
 ### Key Operational Guarantees
 
-* **`useSyncExternalStore` Integration:** Subscribes synchronously to the location search string without tearing, layout jumps, or extra render cycles.
-* **`replaceState` Guard:** Avoids cluttering the browser's history stack on every keystroke, preventing back-button traps.
-* **URL Sanitization:** Omission rules drop empty strings and baseline values (e.g. `q=""` or `tab="all"`), keeping URLs clean (`/records?q=billing` rather than `/records?q=billing&tab=all&page=1`).
-* **Hash Route Preserved:** Re-attaches `window.location.hash` automatically, making it fully compatible with hash routers (`/#/invoices?q=test`).
+- **`useSyncExternalStore` Integration:** Subscribes synchronously to the location search string without tearing, layout jumps, or extra render cycles.
+- **`replaceState` Guard:** Avoids cluttering the browser's history stack on every keystroke, preventing back-button traps.
+- **URL Sanitization:** Omission rules drop empty strings and baseline values (e.g. `q=""` or `tab="all"`), keeping URLs clean (`/records?q=billing` rather than `/records?q=billing&tab=all&page=1`).
+- **Hash Route Preserved:** Re-attaches `window.location.hash` automatically, making it fully compatible with hash routers (`/#/invoices?q=test`).

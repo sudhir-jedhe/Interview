@@ -2,16 +2,18 @@
 
 **Q: When you attach `ref={myRef}` to a JSX element, when does `myRef.current` actually get set?**
 
-After React commits the DOM changes for that render — specifically, before layout effects (`useLayoutEffect`) and `useEffect` run, but not during the render phase itself. This is why reading `ref.current` synchronously in the middle of the function body (during render) for a DOM ref is unreliable — it reflects the *previous* commit's value, not the current one. DOM access should happen in an effect or an event handler, both of which run after commit.
+After React commits the DOM changes for that render — specifically, before layout effects (`useLayoutEffect`) and `useEffect` run, but not during the render phase itself. This is why reading `ref.current` synchronously in the middle of the function body (during render) for a DOM ref is unreliable — it reflects the _previous_ commit's value, not the current one. DOM access should happen in an effect or an event handler, both of which run after commit.
 
 **Q: Give an example of using `useRef` for something other than DOM access.**
 
 Tracking a previous prop or state value:
 
-```jsx
+```js
 function usePrevious(value) {
   const ref = useRef();
-  useEffect(() => { ref.current = value; });
+  useEffect(() => {
+    ref.current = value;
+  });
   return ref.current;
 }
 ```

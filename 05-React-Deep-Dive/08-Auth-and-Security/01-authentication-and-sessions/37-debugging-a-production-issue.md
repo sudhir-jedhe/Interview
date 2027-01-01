@@ -30,53 +30,53 @@ Here is how to effectively leverage each tool throughout the production debuggin
 
 ### 1. Error Monitoring Tools (Sentry, Datadog, LogRocket)
 
-* **When to use:** **First line of defense.** When a bug happens in the wild, you usually learn about it here before a user reports it.
-* **How to use it:**
-* **Stack Traces:** Inspect the exact line of code that threw the unhandled exception.
-* **Breadcrumbs:** Look at user actions leading up to the error (clicks, console logs, network requests).
-* **Replays (Session Replay):** Watch a video-like recording of the user's screen during the crash.
-* **Tags & Environment:** Filter by browser version, OS, user ID, and release commit hash.
+- **When to use:** **First line of defense.** When a bug happens in the wild, you usually learn about it here before a user reports it.
+- **How to use it:**
+- **Stack Traces:** Inspect the exact line of code that threw the unhandled exception.
+- **Breadcrumbs:** Look at user actions leading up to the error (clicks, console logs, network requests).
+- **Replays (Session Replay):** Watch a video-like recording of the user's screen during the crash.
+- **Tags & Environment:** Filter by browser version, OS, user ID, and release commit hash.
 
 ---
 
 ### 2. Server Logs (Winston, Morgan, AWS CloudWatch, Datadog Logs)
 
-* **When to use:** When the client receives HTTP `5xx` errors, unexpected `4xx` responses, or API requests time out.
-* **How to use it:**
-* **Trace Correlation IDs:** Search logs using a unique `x-request-id` passed from the frontend to trace the exact lifecycle of a failing request.
-* **Uncaught Exceptions / Rejections:** Identify crashes on the backend, database connection drops, or第三方 third-party API rate limits.
+- **When to use:** When the client receives HTTP `5xx` errors, unexpected `4xx` responses, or API requests time out.
+- **How to use it:**
+- **Trace Correlation IDs:** Search logs using a unique `x-request-id` passed from the frontend to trace the exact lifecycle of a failing request.
+- **Uncaught Exceptions / Rejections:** Identify crashes on the backend, database connection drops, or第三方 third-party API rate limits.
 
 ---
 
 ### 3. Network Tab (Browser DevTools)
 
-* **When to use:** For bugs related to missing data, failed API calls, slow response times, or authentication issues.
-* **How to use it:**
-* **Status Codes:** Check for `401 Unauthorized`, `403 Forbidden`, `404 Not Found`, or `500 Internal Server Error`.
-* **Payload & Response:** Verify if the frontend sent correct payload params and if the backend payload matches expected TypeScript interfaces/contracts.
-* **Headers:** Inspect CORS headers, authorization bearer tokens, and cookie headers (`Set-Cookie`).
-* **Copy as cURL:** Right-click a failing request $\rightarrow$ **Copy as cURL** to reproduce and test the endpoint locally or via Postman.
+- **When to use:** For bugs related to missing data, failed API calls, slow response times, or authentication issues.
+- **How to use it:**
+- **Status Codes:** Check for `401 Unauthorized`, `403 Forbidden`, `404 Not Found`, or `500 Internal Server Error`.
+- **Payload & Response:** Verify if the frontend sent correct payload params and if the backend payload matches expected TypeScript interfaces/contracts.
+- **Headers:** Inspect CORS headers, authorization bearer tokens, and cookie headers (`Set-Cookie`).
+- **Copy as cURL:** Right-click a failing request $\rightarrow$ **Copy as cURL** to reproduce and test the endpoint locally or via Postman.
 
 ---
 
 ### 4. Console Logs & Browser DevTools (Sources / Application Tabs)
 
-* **When to use:** Debugging state anomalies, local browser storage issues, or runtime errors directly on a user's machine/reproduced environment.
-* **How to use it:**
-* **Sourcemaps:** Un-minify production code in the **Sources Tab** by enabling production sourcemaps (or uploading private sourcemaps to Sentry/Datadog so production bundles map back to original TypeScript/JSX files).
-* **Conditional Breakpoints:** Right-click line numbers in Sources $\rightarrow$ **Add Conditional Breakpoint** (e.g., `userId === '123'`) to pause execution without freezing production for all paths.
-* **Logpoints:** Add non-intrusive `console.log` statements directly inside the browser Sources tab without altering or redeploying build artifacts.
-* **Storage Checks:** Inspect `Cookies`, `localStorage`, and `sessionStorage` in the **Application Tab** for stale cached states or invalid auth tokens.
+- **When to use:** Debugging state anomalies, local browser storage issues, or runtime errors directly on a user's machine/reproduced environment.
+- **How to use it:**
+- **Sourcemaps:** Un-minify production code in the **Sources Tab** by enabling production sourcemaps (or uploading private sourcemaps to Sentry/Datadog so production bundles map back to original TypeScript/JSX files).
+- **Conditional Breakpoints:** Right-click line numbers in Sources $\rightarrow$ **Add Conditional Breakpoint** (e.g., `userId === '123'`) to pause execution without freezing production for all paths.
+- **Logpoints:** Add non-intrusive `console.log` statements directly inside the browser Sources tab without altering or redeploying build artifacts.
+- **Storage Checks:** Inspect `Cookies`, `localStorage`, and `sessionStorage` in the **Application Tab** for stale cached states or invalid auth tokens.
 
 ---
 
 ### 5. React DevTools Profiler
 
-* **When to use:** When production complaints are about **sluggish UI, laggy input fields, frame drops, or frozen screens** rather than outright crashes.
-* **How to use it:**
-* **Flamegraph Chart:** Identify which specific components re-rendered and how long they took.
-* **Ranked Chart:** Quickly see the most expensive components on the screen.
-* **"Why did this render?":** Enable "Record why each component rendered" in React DevTools settings to detect unnecessary re-renders caused by unstable prop references.
+- **When to use:** When production complaints are about **sluggish UI, laggy input fields, frame drops, or frozen screens** rather than outright crashes.
+- **How to use it:**
+- **Flamegraph Chart:** Identify which specific components re-rendered and how long they took.
+- **Ranked Chart:** Quickly see the most expensive components on the screen.
+- **"Why did this render?":** Enable "Record why each component rendered" in React DevTools settings to detect unnecessary re-renders caused by unstable prop references.
 
 ---
 
@@ -103,21 +103,27 @@ The most important principle is:
 1. **Triage and impact assessment**
 
    Identify affected users, browsers, routes, releases, and business functionality.
+
 2. **Collect evidence**
 
    Check Sentry, Datadog, server logs, request IDs, and error timestamps.
+
 3. **Reproduce the issue**
 
    Use browser DevTools, Network tab, production-like data, and environment settings.
+
 4. **Identify root cause**
 
    Inspect React components, API responses, state updates, and performance profiles.
+
 5. **Implement a fix**
 
    Add regression tests and validate the fix in staging.
+
 6. **Deploy and monitor**
 
    Use a controlled rollout, monitor error rates, and roll back if necessary.
+
 7. **Post-incident review**
 
    Document root cause, impact, corrective actions, and prevention measures.
@@ -169,19 +175,14 @@ async function fetchUser(userId) {
   const requestId = crypto.randomUUID();
 
   try {
-    const response = await fetch(
-      `/api/users/${userId}`,
-      {
-        headers: {
-          "x-request-id": requestId,
-        },
-      }
-    );
+    const response = await fetch(`/api/users/${userId}`, {
+      headers: {
+        "x-request-id": requestId,
+      },
+    });
 
     if (!response.ok) {
-      throw new Error(
-        `HTTP Error: ${response.status}`
-      );
+      throw new Error(`HTTP Error: ${response.status}`);
     }
 
     return await response.json();
@@ -236,18 +237,21 @@ function UserProfile() {
 Production code may look like:
 
 ```javascript
-function a(){let b=null;return b.name}
+function a() {
+  let b = null;
+  return b.name;
+}
 ```
 
 Without source maps, identifying the original source location is harder.
 
 Recommended approach:
 
-* Generate production source maps.
-* Upload them to Sentry or your monitoring provider.
-* Keep source maps private where appropriate.
-* Associate source maps with the exact release and bundle.
-* Avoid exposing source maps publicly unless intended.
+- Generate production source maps.
+- Upload them to Sentry or your monitoring provider.
+- Keep source maps private where appropriate.
+- Associate source maps with the exact release and bundle.
+- Avoid exposing source maps publicly unless intended.
 
 **Senior-level point:** Source maps must match the deployed JavaScript bundle exactly. A mismatched source map can produce misleading stack traces.
 
@@ -264,12 +268,7 @@ Example:
 ```javascript
 import { Profiler } from "react";
 
-function onRender(
-  id,
-  phase,
-  actualDuration,
-  baseDuration
-) {
+function onRender(id, phase, actualDuration, baseDuration) {
   console.log({
     id,
     phase,
@@ -280,18 +279,15 @@ function onRender(
 
 function App() {
   return (
-    <Profiler
-      id="UserDashboard"
-      onRender={onRender}
-    >
+    <Profiler id="UserDashboard" onRender={onRender}>
       <UserDashboard />
     </Profiler>
   );
 }
 ```
 
-* `actualDuration`: Time spent rendering the committed update.
-* `baseDuration`: Estimated rendering cost without memoization optimizations.
+- `actualDuration`: Time spent rendering the committed update.
+- `baseDuration`: Estimated rendering cost without memoization optimizations.
 
 Note: React DevTools profiling capabilities and profiling overhead vary by build. Use appropriate profiling builds or tools for production investigations.
 
@@ -303,11 +299,11 @@ These are especially useful for senior React interviews.
 
 **Possible causes:**
 
-* JavaScript runtime exception.
-* Incorrect environment variables.
-* Failed lazy-loaded chunk.
-* API initialization failure.
-* Missing route configuration.
+- JavaScript runtime exception.
+- Incorrect environment variables.
+- Failed lazy-loaded chunk.
+- API initialization failure.
+- Missing route configuration.
 
 **Debugging approach:**
 
@@ -321,9 +317,7 @@ These are especially useful for senior React interviews.
 Example:
 
 ```javascript
-import {
-  Component,
-} from "react";
+import { Component } from "react";
 
 class ErrorBoundary extends Component {
   state = { hasError: false };
@@ -352,12 +346,12 @@ class ErrorBoundary extends Component {
 
 Possible reasons:
 
-* Incorrect API base URL.
-* CORS configuration.
-* Expired authentication.
-* Missing environment variables.
-* Backend deployment mismatch.
-* Production network restrictions.
+- Incorrect API base URL.
+- CORS configuration.
+- Expired authentication.
+- Missing environment variables.
+- Backend deployment mismatch.
+- Production network restrictions.
 
 Debugging:
 
@@ -369,13 +363,13 @@ console.log({
 
 Then inspect:
 
-* Request URL.
-* HTTP method.
-* Request headers.
-* Request payload.
-* Response status.
-* Response body.
-* CORS-related browser errors.
+- Request URL.
+- HTTP method.
+- Request headers.
+- Request payload.
+- Response status.
+- Response body.
+- CORS-related browser errors.
 
 Avoid logging sensitive request headers or tokens.
 
@@ -387,7 +381,7 @@ This is a race condition.
 
 Solution: Abort the previous request.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Search({ query }) {
@@ -407,7 +401,7 @@ function Search({ query }) {
           `/api/search?q=${encodeURIComponent(query)}`,
           {
             signal: controller.signal,
-          }
+          },
         );
 
         if (!response.ok) {
@@ -443,11 +437,11 @@ function Search({ query }) {
 
 Possible causes:
 
-* Rendering too many DOM nodes.
-* Expensive filtering and sorting.
-* Unnecessary component re-renders.
-* Large API payloads.
-* Expensive calculations.
+- Rendering too many DOM nodes.
+- Expensive filtering and sorting.
+- Unnecessary component re-renders.
+- Large API payloads.
+- Expensive calculations.
 
 Solutions:
 
@@ -536,12 +530,12 @@ Your React application works perfectly in development, but after deployment, som
 
 **Possible causes:**
 
-* JavaScript runtime exceptions.
-* Incorrect production environment variables.
-* Failed JavaScript bundle loading.
-* Incorrect API URLs.
-* Lazy-loaded component failures.
-* Incorrect base URL or routing configuration.
+- JavaScript runtime exceptions.
+- Incorrect production environment variables.
+- Failed JavaScript bundle loading.
+- Incorrect API URLs.
+- Lazy-loaded component failures.
+- Incorrect base URL or routing configuration.
 
 **Debugging approach:**
 
@@ -555,10 +549,10 @@ Step 2: Check Network tab.
 
 Look for:
 
-* JavaScript files returning 404.
-* API requests returning 500.
-* Incorrect bundle paths.
-* CORS errors.
+- JavaScript files returning 404.
+- API requests returning 500.
+- Incorrect bundle paths.
+- CORS errors.
 
 Step 3: Check Sentry for production exceptions.
 
@@ -606,13 +600,13 @@ A customer reports that clicking the Save button sometimes fails, but you cannot
 
 Possible causes:
 
-* Browser-specific behavior.
-* Production-only configuration.
-* Different user permissions.
-* Network latency.
-* Race conditions.
-* Browser cache.
-* Real-world data differences.
+- Browser-specific behavior.
+- Production-only configuration.
+- Different user permissions.
+- Network latency.
+- Race conditions.
+- Browser cache.
+- Real-world data differences.
 
 **Approach:**
 
@@ -656,7 +650,10 @@ function UserProfile() {
 Minified code:
 
 ```javascript
-function a(){let b=null;return b.name}
+function a() {
+  let b = null;
+  return b.name;
+}
 ```
 
 A source map maps generated JavaScript back to its original source files and locations.
@@ -694,11 +691,11 @@ The hidden option generates source maps without adding a sourceMappingURL commen
 
 For secure production debugging:
 
-* Upload source maps privately to Sentry.
-* Associate them with the exact release and bundle.
-* Do not publicly expose source maps unless intended.
-* Restrict access to uploaded maps.
-* Remove source maps from public deployment artifacts if private hosting is intended.
+- Upload source maps privately to Sentry.
+- Associate them with the exact release and bundle.
+- Do not publicly expose source maps unless intended.
+- Restrict access to uploaded maps.
+- Remove source maps from public deployment artifacts if private hosting is intended.
 
 **Interview answer:** Source maps help translate minified production stack traces into original source locations. I prefer uploading them privately to an error-monitoring platform and keeping them out of public static assets.
 
@@ -731,10 +728,10 @@ v1.0.3        0.1%
 
 Useful tools:
 
-* Git history.
-* CI/CD deployment logs.
-* Sentry releases.
-* Datadog dashboards.
+- Git history.
+- CI/CD deployment logs.
+- Sentry releases.
+- Datadog dashboards.
 
 Git commands:
 
@@ -770,14 +767,10 @@ Example Vite configuration:
 const API_URL = import.meta.env.VITE_API_URL;
 
 async function getUsers() {
-  const response = await fetch(
-    `${API_URL}/users`
-  );
+  const response = await fetch(`${API_URL}/users`);
 
   if (!response.ok) {
-    throw new Error(
-      `API failed: ${response.status}`
-    );
+    throw new Error(`API failed: ${response.status}`);
   }
 
   return response.json();
@@ -786,12 +779,12 @@ async function getUsers() {
 
 Production debugging:
 
-* Check the actual request URL.
-* Check HTTP method and payload.
-* Inspect request and response headers.
-* Verify CORS configuration.
-* Check backend logs using the request ID.
-* Compare development and production environment configurations.
+- Check the actual request URL.
+- Check HTTP method and payload.
+- Inspect request and response headers.
+- Verify CORS configuration.
+- Check backend logs using the request ID.
+- Compare development and production environment configurations.
 
 **Important:** Vite environment variables prefixed with `VITE_` are exposed to client-side code. Never store secrets in them.
 
@@ -805,16 +798,16 @@ First, distinguish between a component rendering and a DOM commit. A render does
 
 Common reasons:
 
-* Parent component renders.
-* State changes.
-* Context value changes.
-* Props contain new object or function references.
-* External store updates.
-* Development Strict Mode behavior.
+- Parent component renders.
+- State changes.
+- Context value changes.
+- Props contain new object or function references.
+- External store updates.
+- Development Strict Mode behavior.
 
 Example:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = React.useState(0);
 
@@ -822,9 +815,7 @@ function Parent() {
     name: "Alex",
   };
 
-  return (
-    <Child user={user} />
-  );
+  return <Child user={user} />;
 }
 ```
 
@@ -833,10 +824,7 @@ The `user` object is recreated on each Parent render.
 Possible optimization:
 
 ```javascript
-const user = React.useMemo(
-  () => ({ name: "Alex" }),
-  []
-);
+const user = React.useMemo(() => ({ name: "Alex" }), []);
 ```
 
 Then:
@@ -859,21 +847,18 @@ A memory leak occurs when memory remains retained even though the application no
 
 Common React causes:
 
-* Unremoved event listeners.
-* Uncleaned timers.
-* Unclosed WebSocket connections.
-* Unsubscribed external subscriptions.
-* Large objects retained by closures or caches.
-* Detached DOM nodes.
+- Unremoved event listeners.
+- Uncleaned timers.
+- Unclosed WebSocket connections.
+- Unsubscribed external subscriptions.
+- Large objects retained by closures or caches.
+- Detached DOM nodes.
 
 Example of a problematic effect:
 
 ```javascript
 useEffect(() => {
-  window.addEventListener(
-    "resize",
-    handleResize
-  );
+  window.addEventListener("resize", handleResize);
 }, []);
 ```
 
@@ -883,16 +868,10 @@ Correct implementation:
 
 ```javascript
 useEffect(() => {
-  window.addEventListener(
-    "resize",
-    handleResize
-  );
+  window.addEventListener("resize", handleResize);
 
   return () => {
-    window.removeEventListener(
-      "resize",
-      handleResize
-    );
+    window.removeEventListener("resize", handleResize);
   };
 }, []);
 ```
@@ -911,10 +890,10 @@ useEffect(() => {
 
 **Debugging tools:**
 
-* Chrome DevTools Memory tab.
-* Heap snapshots.
-* Allocation timeline.
-* Performance Monitor.
+- Chrome DevTools Memory tab.
+- Heap snapshots.
+- Allocation timeline.
+- Performance Monitor.
 
 **Investigation approach:**
 
@@ -936,11 +915,11 @@ A financial dashboard loads 10,000 transaction records into a React table, and s
 
 Possible causes:
 
-* Too many DOM nodes.
-* Expensive sorting and filtering.
-* Repeated rendering.
-* Large API responses.
-* Expensive formatting operations.
+- Too many DOM nodes.
+- Expensive sorting and filtering.
+- Repeated rendering.
+- Large API responses.
+- Expensive formatting operations.
 
 **Solution 1: Server-side pagination**
 
@@ -966,19 +945,19 @@ Use TanStack Virtual to render only visible rows.
 
 ```javascript
 const filteredTransactions = useMemo(() => {
-  return transactions.filter((transaction) =>
-    transaction.status === selectedStatus
+  return transactions.filter(
+    (transaction) => transaction.status === selectedStatus,
   );
 }, [transactions, selectedStatus]);
 ```
 
 **Solution 4: Backend optimization**
 
-* Pagination.
-* Filtering.
-* Sorting.
-* Smaller payloads.
-* Appropriate database indexes.
+- Pagination.
+- Filtering.
+- Sorting.
+- Smaller payloads.
+- Appropriate database indexes.
 
 **Senior-level answer:** I would measure the bottleneck first. If DOM rendering is expensive, I would introduce virtualization. If API payloads are too large, I would implement server-side pagination and filtering.
 
@@ -1010,7 +989,7 @@ useEffect(() => {
         `/api/products?q=${encodeURIComponent(query)}`,
         {
           signal: controller.signal,
-        }
+        },
       );
 
       if (!response.ok) {
@@ -1045,9 +1024,7 @@ const latestRequest = useRef(0);
 async function fetchProducts(query) {
   const requestId = ++latestRequest.current;
 
-  const response = await fetch(
-    `/api/products?q=${encodeURIComponent(query)}`
-  );
+  const response = await fetch(`/api/products?q=${encodeURIComponent(query)}`);
 
   const data = await response.json();
 
@@ -1099,9 +1076,9 @@ The database query is the likely bottleneck.
 
 Useful technologies:
 
-* OpenTelemetry.
-* Jaeger.
-* Datadog APM.
+- OpenTelemetry.
+- Jaeger.
+- Datadog APM.
 
 **Senior-level answer:** I would use trace IDs and distributed tracing to follow a request across service boundaries, inspect span durations, and identify which service introduces latency or failure.
 
@@ -1145,12 +1122,12 @@ A date picker works in Chrome but fails in Safari.
 
 Possible causes:
 
-* Browser API compatibility.
-* JavaScript feature support.
-* CSS differences.
-* Date parsing differences.
-* Third-party library compatibility.
-* Cookie behavior differences.
+- Browser API compatibility.
+- JavaScript feature support.
+- CSS differences.
+- Date parsing differences.
+- Third-party library compatibility.
+- Cookie behavior differences.
 
 Approach:
 
@@ -1166,9 +1143,7 @@ Example:
 
 ```javascript
 if (!("IntersectionObserver" in window)) {
-  console.warn(
-    "IntersectionObserver is unavailable"
-  );
+  console.warn("IntersectionObserver is unavailable");
 }
 ```
 
@@ -1186,10 +1161,10 @@ Also remember that date-only strings and local date-time strings have different 
 
 Useful tools:
 
-* BrowserStack.
-* Playwright.
-* Browser developer tools.
-* MDN browser compatibility documentation.
+- BrowserStack.
+- Playwright.
+- Browser developer tools.
+- MDN browser compatibility documentation.
 
 ## **13. How would you investigate a failed lazy-loaded React component?**
 
@@ -1200,18 +1175,16 @@ A user navigates to the Reports page, but the page displays an error because its
 Example:
 
 ```javascript
-const Reports = React.lazy(
-  () => import("./Reports")
-);
+const Reports = React.lazy(() => import("./Reports"));
 ```
 
 Possible causes:
 
-* Chunk file returns 404.
-* Deployment removed an old chunk.
-* Browser cache contains an outdated HTML file.
-* Network failure.
-* Incorrect asset base path.
+- Chunk file returns 404.
+- Deployment removed an old chunk.
+- Browser cache contains an outdated HTML file.
+- Network failure.
+- Incorrect asset base path.
 
 Correct rendering:
 
@@ -1244,12 +1217,12 @@ Login succeeds, but subsequent API requests return `401 Unauthorized`.
 
 Possible causes:
 
-* Cookie was not set.
-* Cookie domain mismatch.
-* Incorrect SameSite configuration.
-* Secure cookie sent over an unsuitable connection.
-* Cookie expired.
-* Cross-origin credentials not enabled.
+- Cookie was not set.
+- Cookie domain mismatch.
+- Incorrect SameSite configuration.
+- Secure cookie sent over an unsuitable connection.
+- Cookie expired.
+- Cross-origin credentials not enabled.
 
 Example cookie configuration:
 
@@ -1280,13 +1253,13 @@ A wildcard origin cannot be used with credentialed CORS requests.
 
 Debugging checklist:
 
-* Inspect Application → Cookies.
-* Verify cookie domain and path.
-* Check expiry.
-* Check `SameSite` and `Secure`.
-* Inspect request headers.
-* Check CORS response headers.
-* Verify backend session state.
+- Inspect Application → Cookies.
+- Verify cookie domain and path.
+- Check expiry.
+- Check `SameSite` and `Secure`.
+- Inspect request headers.
+- Check CORS response headers.
+- Verify backend session state.
 
 **Security note:** `HttpOnly` prevents JavaScript from reading the cookie, but it does not by itself prevent CSRF. Use an appropriate CSRF defense.
 
@@ -1300,9 +1273,7 @@ Example of problematic code:
 
 ```javascript
 function App() {
-  return (
-    <h1>{Math.random()}</h1>
-  );
+  return <h1>{Math.random()}</h1>;
 }
 ```
 
@@ -1310,16 +1281,16 @@ The server and browser generate different values.
 
 Other common causes:
 
-* Using `Date.now()` during rendering.
-* Reading `window` or `localStorage` during server rendering.
-* Different locale or timezone formatting.
-* Invalid HTML nesting.
-* Data changing between server render and hydration.
-* Browser extensions modifying HTML.
+- Using `Date.now()` during rendering.
+- Reading `window` or `localStorage` during server rendering.
+- Different locale or timezone formatting.
+- Invalid HTML nesting.
+- Data changing between server render and hydration.
+- Browser extensions modifying HTML.
 
 Better approach:
 
-```jsx
+```js
 function App() {
   const [time, setTime] = React.useState("");
 
@@ -1341,7 +1312,7 @@ Error Boundaries catch errors during rendering and lifecycle methods of descenda
 
 Example:
 
-```jsx
+```js
 class ErrorBoundary extends React.Component {
   state = { hasError: false };
 
@@ -1359,11 +1330,7 @@ class ErrorBoundary extends React.Component {
       return (
         <div>
           <h2>Something went wrong.</h2>
-          <button
-            onClick={() =>
-              this.setState({ hasError: false })
-            }
-          >
+          <button onClick={() => this.setState({ hasError: false })}>
             Try again
           </button>
         </div>
@@ -1377,18 +1344,18 @@ class ErrorBoundary extends React.Component {
 
 Production recommendations:
 
-* Use boundaries around important application sections.
-* Report errors to Sentry.
-* Display a meaningful fallback.
-* Provide a recovery mechanism.
-* Reset the boundary when appropriate.
+- Use boundaries around important application sections.
+- Report errors to Sentry.
+- Display a meaningful fallback.
+- Provide a recovery mechanism.
+- Reset the boundary when appropriate.
 
 **Important:** Error Boundaries do not catch:
 
-* Event-handler errors.
-* Errors in ordinary asynchronous callbacks.
-* Errors in server-side rendering.
-* Errors thrown by the boundary itself.
+- Event-handler errors.
+- Errors in ordinary asynchronous callbacks.
+- Errors in server-side rendering.
+- Errors thrown by the boundary itself.
 
 Use `try/catch` for asynchronous operations and event handlers.
 
@@ -1400,11 +1367,11 @@ You deploy a new application version, but some users continue loading old JavaSc
 
 Possible causes:
 
-* Browser cache.
-* CDN cache.
-* Service worker cache.
-* Incorrect cache headers.
-* Old HTML referencing deleted assets.
+- Browser cache.
+- CDN cache.
+- Service worker cache.
+- Incorrect cache headers.
+- Old HTML referencing deleted assets.
 
 Recommended caching strategy:
 
@@ -1446,11 +1413,11 @@ Use progressive deployment.
 
 Common strategies:
 
-* Feature flags.
-* Canary releases.
-* Percentage-based rollouts.
-* Blue-green deployments.
-* A/B testing, when experimentation is the goal.
+- Feature flags.
+- Canary releases.
+- Percentage-based rollouts.
+- Blue-green deployments.
+- A/B testing, when experimentation is the goal.
 
 Example rollout:
 
@@ -1488,11 +1455,11 @@ function Checkout({ flags }) {
 
 Monitor:
 
-* JavaScript error rate.
-* API failure rate.
-* Response latency.
-* Conversion or completion rate.
-* User complaints.
+- JavaScript error rate.
+- API failure rate.
+- Response latency.
+- Conversion or completion rate.
+- User complaints.
 
 **Senior-level answer:** I would use a feature flag or canary deployment, monitor key metrics, and gradually increase exposure. If the metrics deteriorate, I would disable the feature or roll back.
 
@@ -1500,19 +1467,19 @@ Monitor:
 
 **Roll back when:**
 
-* A critical user workflow is broken.
-* A security vulnerability is introduced.
-* Error rates increase significantly.
-* A deployment causes widespread API failures.
-* Data integrity is at risk.
-* The root cause is not immediately understood and the impact is high.
+- A critical user workflow is broken.
+- A security vulnerability is introduced.
+- Error rates increase significantly.
+- A deployment causes widespread API failures.
+- Data integrity is at risk.
+- The root cause is not immediately understood and the impact is high.
 
 **Fix forward when:**
 
-* The issue has a clear and low-risk fix.
-* The current release is mostly stable.
-* Rollback would create additional compatibility problems.
-* A database migration cannot safely be reversed.
+- The issue has a clear and low-risk fix.
+- The current release is mostly stable.
+- Rollback would create additional compatibility problems.
+- A database migration cannot safely be reversed.
 
 Example decision:
 
@@ -1546,17 +1513,17 @@ Checkout requests failed following a frontend/backend deployment.
 
 **2. Impact**
 
-* Affected functionality: Checkout.
-* Affected users: Users attempting checkout during the incident.
-* Business impact: Checkout completion was disrupted.
+- Affected functionality: Checkout.
+- Affected users: Users attempting checkout during the incident.
+- Business impact: Checkout completion was disrupted.
 
 **3. Timeline**
 
-* Detection time.
-* Investigation started.
-* Root cause identified.
-* Mitigation deployed.
-* Service restored.
+- Detection time.
+- Investigation started.
+- Root cause identified.
+- Mitigation deployed.
+- Service restored.
 
 **4. Root cause**
 
@@ -1568,10 +1535,10 @@ Rolled back the incompatible release and restored the previous API contract.
 
 **6. Preventive actions**
 
-* Add API contract tests.
-* Introduce backward-compatible API changes.
-* Improve canary monitoring.
-* Add automated deployment checks.
+- Add API contract tests.
+- Introduce backward-compatible API changes.
+- Improve canary monitoring.
+- Add automated deployment checks.
 
 **7. Lessons learned**
 

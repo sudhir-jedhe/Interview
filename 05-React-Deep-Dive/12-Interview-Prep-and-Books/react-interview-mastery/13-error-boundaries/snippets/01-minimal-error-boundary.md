@@ -1,6 +1,6 @@
 # Minimal Error Boundary
 
-```jsx
+```js
 class ErrorBoundary extends React.Component {
   state = { hasError: false };
   static getDerivedStateFromError() {

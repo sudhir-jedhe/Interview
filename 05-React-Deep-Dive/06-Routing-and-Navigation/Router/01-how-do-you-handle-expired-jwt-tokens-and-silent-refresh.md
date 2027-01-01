@@ -6,13 +6,13 @@ Handling expired JWT tokens and silent refresh during route navigation requires 
 
 1. **Short-Lived Access Token (In-Memory) + Long-Lived Refresh Token (HttpOnly Cookie):**
 
-* **Access Token:** Stored in JavaScript memory (React state/context). Expires quickly (e.g., 15 minutes).
-* **Refresh Token:** Stored in a secure `HttpOnly`, `SameSite=Strict`, `Secure` cookie (immune to XSS). Expires in days/weeks.
+- **Access Token:** Stored in JavaScript memory (React state/context). Expires quickly (e.g., 15 minutes).
+- **Refresh Token:** Stored in a secure `HttpOnly`, `SameSite=Strict`, `Secure` cookie (immune to XSS). Expires in days/weeks.
 
 1. **Dual-Layer Interception:**
 
-* **Layer 1 (Pre-route check):** Before rendering a protected route, verify if the access token exists and isn't expired. If missing or expired, attempt a silent refresh before loading the page.
-* **Layer 2 (API Interceptor):** If a background request hits `401 Unauthorized` mid-session, automatically pause failed requests, obtain a new token via refresh endpoint, and retry failed calls seamlessly.
+- **Layer 1 (Pre-route check):** Before rendering a protected route, verify if the access token exists and isn't expired. If missing or expired, attempt a silent refresh before loading the page.
+- **Layer 2 (API Interceptor):** If a background request hits `401 Unauthorized` mid-session, automatically pause failed requests, obtain a new token via refresh endpoint, and retry failed calls seamlessly.
 
 ---
 
@@ -20,10 +20,16 @@ Handling expired JWT tokens and silent refresh during route navigation requires 
 
 Manage token state and implement `checkAuth` / `refreshToken` logic in an Auth Context.
 
-```jsx
+```js
 // src/context/AuthContext.jsx
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import api from '../services/api';
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
+import api from "../services/api";
 
 const AuthContext = createContext(null);
 
@@ -36,9 +42,9 @@ export function AuthProvider({ children }) {
   const refreshToken = useCallback(async () => {
     try {
       // Endpoint expects HttpOnly cookie sent automatically via credentials: 'include'
-      const response = await api.post('/auth/refresh');
+      const response = await api.post("/auth/refresh");
       const { newAccessToken, userDetails } = response.data;
-      
+
       setAccessToken(newAccessToken);
       setUser(userDetails);
       return newAccessToken;
@@ -60,14 +66,21 @@ export function AuthProvider({ children }) {
   }, [refreshToken]);
 
   return (
-    <AuthContext.Provider value={{ user, accessToken, setAccessToken, refreshToken, isInitializing }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        accessToken,
+        setAccessToken,
+        refreshToken,
+        isInitializing,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
 }
 
 export const useAuth = () => useContext(AuthContext);
-
 ```
 
 ---
@@ -78,10 +91,10 @@ When multiple API requests fail simultaneously due to an expired access token, y
 
 ```javascript
 // src/services/api.js
-import axios from 'axios';
+import axios from "axios";
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: "/api",
   withCredentials: true, // Send HttpOnly cookies
 });
 
@@ -113,7 +126,7 @@ api.interceptors.response.use(
           failedQueue.push({ resolve, reject });
         })
           .then((token) => {
-            originalRequest.headers['Authorization'] = `Bearer ${token}`;
+            originalRequest.headers["Authorization"] = `Bearer ${token}`;
             return api(originalRequest);
           })
           .catch((err) => Promise.reject(err));
@@ -123,18 +136,18 @@ api.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        const response = await api.post('/auth/refresh');
+        const response = await api.post("/auth/refresh");
         const { newAccessToken } = response.data;
 
         // Attach new token to retry header
-        originalRequest.headers['Authorization'] = `Bearer ${newAccessToken}`;
+        originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
 
         processQueue(null, newAccessToken);
         return api(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError, null);
         // Redirect to login if refresh token itself is expired or invalid
-        window.location.href = '/login?session=expired';
+        window.location.href = "/login?session=expired";
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
@@ -142,11 +155,10 @@ api.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;
-
 ```
 
 ---
@@ -155,10 +167,10 @@ export default api;
 
 Integrate initialization loading states in your route guard so navigation doesn't prematurely boot users to `/login` before silent refresh finishes.
 
-```jsx
+```js
 // src/components/RequireAuth.jsx
-import { useLocation, Navigate, Outlet } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useLocation, Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 export default function RequireAuth({ allowedRoles }) {
   const { user, isInitializing } = useAuth();
@@ -181,7 +193,6 @@ export default function RequireAuth({ allowedRoles }) {
 
   return <Outlet />;
 }
-
 ```
 
 ---

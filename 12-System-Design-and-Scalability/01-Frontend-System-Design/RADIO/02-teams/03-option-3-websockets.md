@@ -323,7 +323,7 @@ Single payload.
 
 ## Memoization
 
-```jsx
+```js
 export default React.memo(MessageItem);
 ```
 
@@ -349,7 +349,7 @@ Improves perceived performance.
 
 ### Message Input
 
-```jsx
+```js
 <textarea aria-label="Chat message" aria-describedby="message-help" />
 ```
 
@@ -363,7 +363,7 @@ Arrow Keys   → Navigate messages
 
 ### Screen Reader Updates
 
-```jsx
+```js
 <div aria-live="polite">New message received</div>
 ```
 
@@ -847,7 +847,7 @@ Lower user frustration
 
 ## 5. Memoization
 
-```jsx
+```js
 const MessageItem = React.memo(({ message }) => {
   return <div>{message.text}</div>;
 });
@@ -932,7 +932,7 @@ Improves loading speed.
 
 ### Live Updates
 
-```jsx
+```js
 <div aria-live="polite">New message received</div>
 ```
 

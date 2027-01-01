@@ -34,11 +34,11 @@ npm install express jsonwebtoken cookie-parser bcrypt cors body-parser dotenv
 
 ```javascript
 // server.js
-const express = require('express');
-const jwt = require('jsonwebtoken');
-const bcrypt = require('bcrypt');
-const cookieParser = require('cookie-parser');
-require('dotenv').config();
+const express = require("express");
+const jwt = require("jsonwebtoken");
+const bcrypt = require("bcrypt");
+const cookieParser = require("cookie-parser");
+require("dotenv").config();
 
 const app = express();
 const PORT = 5000;
@@ -52,62 +52,67 @@ const users = [];
 
 // Helper Functions
 const generateToken = (user) => {
-  return jwt.sign({ id: user.id, email: user.email }, process.env.JWT_SECRET, { expiresIn: '1h' });
+  return jwt.sign({ id: user.id, email: user.email }, process.env.JWT_SECRET, {
+    expiresIn: "1h",
+  });
 };
 
 // Routes
 // 1. Register
-app.post('/register', async (req, res) => {
+app.post("/register", async (req, res) => {
   const { email, password } = req.body;
-  if (!email || !password) return res.status(400).send('Email and password are required.');
+  if (!email || !password)
+    return res.status(400).send("Email and password are required.");
 
   const hashedPassword = await bcrypt.hash(password, 10);
   const user = { id: Date.now().toString(), email, password: hashedPassword };
   users.push(user);
 
-  res.status(201).send('User registered successfully.');
+  res.status(201).send("User registered successfully.");
 });
 
 // 2. Login
-app.post('/login', async (req, res) => {
+app.post("/login", async (req, res) => {
   const { email, password } = req.body;
   const user = users.find((u) => u.email === email);
   if (!user || !(await bcrypt.compare(password, user.password)))
-    return res.status(401).send('Invalid email or password.');
+    return res.status(401).send("Invalid email or password.");
 
   const token = generateToken(user);
 
   // Set the token as an HttpOnly cookie
-  res.cookie('auth_token', token, {
+  res.cookie("auth_token", token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
   });
 
-  res.status(200).send('Login successful.');
+  res.status(200).send("Login successful.");
 });
 
 // 3. Protected Route
-app.get('/profile', (req, res) => {
+app.get("/profile", (req, res) => {
   const token = req.cookies.auth_token;
-  if (!token) return res.status(401).send('Access denied.');
+  if (!token) return res.status(401).send("Access denied.");
 
   try {
     const user = jwt.verify(token, process.env.JWT_SECRET);
-    res.status(200).json({ message: 'Welcome!', user });
+    res.status(200).json({ message: "Welcome!", user });
   } catch (err) {
-    res.status(403).send('Invalid token.');
+    res.status(403).send("Invalid token.");
   }
 });
 
 // 4. Logout
-app.post('/logout', (req, res) => {
-  res.clearCookie('auth_token');
-  res.status(200).send('Logged out successfully.');
+app.post("/logout", (req, res) => {
+  res.clearCookie("auth_token");
+  res.status(200).send("Logged out successfully.");
 });
 
 // Start Server
-app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
+app.listen(PORT, () =>
+  console.log(`Server running at http://localhost:${PORT}`),
+);
 ```
 
 ---
@@ -126,43 +131,55 @@ npm install axios
 
 Update the `App.js` file:
 
-```jsx
+```js
 // src/App.js
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 
 const App = () => {
   const [user, setUser] = useState(null);
 
   const register = async () => {
-    await axios.post('http://localhost:5000/register', { email: 'test@example.com', password: '123456' });
-    alert('User registered. Now login!');
+    await axios.post("http://localhost:5000/register", {
+      email: "test@example.com",
+      password: "123456",
+    });
+    alert("User registered. Now login!");
   };
 
   const login = async () => {
-    await axios.post('http://localhost:5000/login', { email: 'test@example.com', password: '123456' });
-    alert('Logged in!');
+    await axios.post("http://localhost:5000/login", {
+      email: "test@example.com",
+      password: "123456",
+    });
+    alert("Logged in!");
     fetchProfile();
   };
 
   const fetchProfile = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/profile', { withCredentials: true });
+      const res = await axios.get("http://localhost:5000/profile", {
+        withCredentials: true,
+      });
       setUser(res.data.user);
     } catch (err) {
       console.error(err);
-      alert('You are not logged in.');
+      alert("You are not logged in.");
     }
   };
 
   const logout = async () => {
-    await axios.post('http://localhost:5000/logout', {}, { withCredentials: true });
+    await axios.post(
+      "http://localhost:5000/logout",
+      {},
+      { withCredentials: true },
+    );
     setUser(null);
-    alert('Logged out!');
+    alert("Logged out!");
   };
 
   return (
-    <div style={{ textAlign: 'center', marginTop: '50px' }}>
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
       <h1>Authentication Demo</h1>
       {!user ? (
         <>
@@ -189,10 +206,10 @@ export default App;
 Update the back-end to allow requests from the React front-end:
 
 ```javascript
-const cors = require('cors');
+const cors = require("cors");
 
 // Enable CORS
-app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
+app.use(cors({ origin: "http://localhost:3000", credentials: true }));
 ```
 
 ---

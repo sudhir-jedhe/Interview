@@ -15,7 +15,7 @@ export interface CompressionOptions {
   maxWidth?: number;
   maxHeight?: number;
   quality?: number; // 0.1 to 1.0
-  mimeType?: 'image/webp' | 'image/jpeg';
+  mimeType?: "image/webp" | "image/jpeg";
 }
 
 /**
@@ -23,17 +23,17 @@ export interface CompressionOptions {
  */
 export async function compressImage(
   file: File,
-  options: CompressionOptions = {}
+  options: CompressionOptions = {},
 ): Promise<File> {
   const {
     maxWidth = 1920,
     maxHeight = 1080,
     quality = 0.8,
-    mimeType = 'image/webp',
+    mimeType = "image/webp",
   } = options;
 
   // Skip non-compressible files (e.g. SVGs or PDFs)
-  if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') {
+  if (!file.type.startsWith("image/") || file.type === "image/svg+xml") {
     return file;
   }
 
@@ -58,32 +58,33 @@ export async function compressImage(
           }
         }
 
-        const canvas = document.createElement('canvas');
+        const canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
 
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext("2d");
         if (!ctx) {
-          reject(new Error('Failed to create canvas 2D context'));
+          reject(new Error("Failed to create canvas 2D context"));
           return;
         }
 
         // Optional: Improve downsampling smoothness
         ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
+        ctx.imageSmoothingQuality = "high";
 
         ctx.drawImage(img, 0, 0, width, height);
 
         canvas.toBlob(
           (blob) => {
             if (!blob) {
-              reject(new Error('Canvas toBlob failed'));
+              reject(new Error("Canvas toBlob failed"));
               return;
             }
 
             // Derive target filename with correct extension
-            const originalName = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
-            const extension = mimeType === 'image/webp' ? '.webp' : '.jpg';
+            const originalName =
+              file.name.substring(0, file.name.lastIndexOf(".")) || file.name;
+            const extension = mimeType === "image/webp" ? ".webp" : ".jpg";
             const compressedFileName = `${originalName}${extension}`;
 
             const compressedFile = new File([blob], compressedFileName, {
@@ -94,19 +95,18 @@ export async function compressImage(
             resolve(compressedFile);
           },
           mimeType,
-          quality
+          quality,
         );
       };
 
-      img.onerror = () => reject(new Error('Failed to load image into DOM'));
+      img.onerror = () => reject(new Error("Failed to load image into DOM"));
       img.src = event.target?.result as string;
     };
 
-    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.onerror = () => reject(new Error("Failed to read file"));
     reader.readAsDataURL(file);
   });
 }
-
 ```
 
 ---
@@ -117,59 +117,60 @@ The Server Action receives the compressed file inside `FormData`. The payload is
 
 ```typescript
 // app/actions/upload-avatar.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
+import { z } from "zod";
 
 const AvatarSchema = z.object({
   username: z.string().min(2),
   avatar: z
     .instanceof(File)
-    .refine((file) => file.size <= 2 * 1024 * 1024, 'File must be under 2MB')
+    .refine((file) => file.size <= 2 * 1024 * 1024, "File must be under 2MB")
     .refine(
-      (file) => ['image/webp', 'image/jpeg', 'image/png'].includes(file.type),
-      'Only WebP, JPEG, or PNG formats are supported'
+      (file) => ["image/webp", "image/jpeg", "image/png"].includes(file.type),
+      "Only WebP, JPEG, or PNG formats are supported",
     ),
 });
 
 export type UploadState = {
-  status: 'idle' | 'success' | 'error';
+  status: "idle" | "success" | "error";
   message?: string;
   avatarUrl?: string;
 };
 
 export async function uploadAvatarAction(
   prevState: UploadState,
-  formData: FormData
+  formData: FormData,
 ): Promise<UploadState> {
-  const file = formData.get('avatar') as File;
-  const username = formData.get('username') as string;
+  const file = formData.get("avatar") as File;
+  const username = formData.get("username") as string;
 
   const parsed = AvatarSchema.safeParse({ username, avatar: file });
 
   if (!parsed.success) {
     return {
-      status: 'error',
-      message: parsed.error.issues[0]?.message || 'Validation failed',
+      status: "error",
+      message: parsed.error.issues[0]?.message || "Validation failed",
     };
   }
 
   try {
     // Binary is ready for S3 / Cloudflare R2 / Database storage
-    console.log(`Received file: ${file.name}, size: ${(file.size / 1024).toFixed(1)} KB`);
+    console.log(
+      `Received file: ${file.name}, size: ${(file.size / 1024).toFixed(1)} KB`,
+    );
 
     return {
-      status: 'success',
+      status: "success",
       message: `Successfully uploaded ${file.name} (${(file.size / 1024).toFixed(1)} KB)!`,
     };
   } catch (err: any) {
     return {
-      status: 'error',
-      message: err.message || 'Failed to process file on server',
+      status: "error",
+      message: err.message || "Failed to process file on server",
     };
   }
 }
-
 ```
 
 ---
@@ -178,7 +179,7 @@ export async function uploadAvatarAction(
 
 Intercept form submission to compress the image file in-memory before passing the modified `FormData` to `useActionState`:
 
-```tsx
+```js
 // app/components/CompressedImageUploadForm.tsx
 'use client';
 
@@ -326,7 +327,7 @@ export function CompressedImageUploadForm() {
 
 ### Core Performance & Quality Best Practices
 
-* **Format Selection (WebP):** `image/webp` delivers approximately $25\%\text{--}35\%$ better compression than JPEG at equivalent visual quality across modern browsers.
-* **Canvas Memory Cleanup:** Free object preview URLs when components unmount using `URL.revokeObjectURL(previewUrl)` to avoid browser memory leaks.
-* **OffscreenCanvas in Web Workers (Large Batches):** When compressing multiple images simultaneously, execute canvas operations inside a Web Worker using `OffscreenCanvas` to prevent blocking the browser's main UI thread.
-* **Server-Side Validation Guardrail:** Never rely solely on client-side compression for security. Always validate MIME magic bytes and maximum file sizes on the server.
+- **Format Selection (WebP):** `image/webp` delivers approximately $25\%\text{--}35\%$ better compression than JPEG at equivalent visual quality across modern browsers.
+- **Canvas Memory Cleanup:** Free object preview URLs when components unmount using `URL.revokeObjectURL(previewUrl)` to avoid browser memory leaks.
+- **OffscreenCanvas in Web Workers (Large Batches):** When compressing multiple images simultaneously, execute canvas operations inside a Web Worker using `OffscreenCanvas` to prevent blocking the browser's main UI thread.
+- **Server-Side Validation Guardrail:** Never rely solely on client-side compression for security. Always validate MIME magic bytes and maximum file sizes on the server.

@@ -5,9 +5,9 @@ Use semantic lists for comment collections:
 ```html
 <ul aria-label="Comments">
   {comments.map((comment) => (
-    <li key={comment.id}>
-      <CommentItem comment={comment} />
-    </li>
+  <li key="{comment.id}">
+    <CommentItem comment="{comment}" />
+  </li>
   ))}
 </ul>
 ```
@@ -118,8 +118,8 @@ function commentsReducer(state, action) {
 
 For example, two different events might describe the same comment:
 
-* `COMMENT_CREATED`
-* `COMMENT_UPDATED`
+- `COMMENT_CREATED`
+- `COMMENT_UPDATED`
 
 They have different event IDs but the same comment ID.
 
@@ -129,10 +129,10 @@ Exactly-once delivery across a distributed system is difficult to guarantee. A p
 
 Also consider:
 
-* Persisting processed event IDs when durable replay is required.
-* Handling out-of-order events using entity versions.
-* Reconciling optimistic comments using a client-generated ID or idempotency key.
-* Updating an existing entity rather than blindly appending.
+- Persisting processed event IDs when durable replay is required.
+- Handling out-of-order events using entity versions.
+- Reconciling optimistic comments using a client-generated ID or idempotency key.
+- Updating an existing entity rather than blindly appending.
 
 **Interview answer:** I would use at-least-once delivery with idempotent processing. The UI stores comments by stable ID, while event IDs and versions help handle duplicate and out-of-order events.
 
@@ -244,9 +244,9 @@ Represent comment lifecycle explicitly:
 
 Possible statuses:
 
-* `ACTIVE`
-* `DELETED`
-* `REMOVED_BY_MODERATOR`
+- `ACTIVE`
+- `DELETED`
+- `REMOVED_BY_MODERATOR`
 
 ### **Edit API**
 
@@ -298,10 +298,10 @@ Redis becomes unavailable.
 
 Your API normally uses Redis for:
 
-* Comment caching.
-* Rate limiting.
-* Session or token data.
-* WebSocket pub/sub.
+- Comment caching.
+- Rate limiting.
+- Session or token data.
+- WebSocket pub/sub.
 
 ### **First: identify Redis's responsibility**
 
@@ -421,7 +421,7 @@ useEffect(() => {
     try {
       const response = await fetch(
         `/api/posts/${postId}/comments?sort=${sortMode}&limit=20`,
-        { signal: controller.signal }
+        { signal: controller.signal },
       );
 
       if (!response.ok) {
@@ -456,22 +456,17 @@ This example handles the first page. Subsequent pages should use a separate pagi
 
 ### **Senior-level considerations**
 
-* Reset the cursor when sorting changes.
-* Cancel previous in-flight requests.
-* Prevent stale responses from replacing newer results.
-* Use separate cursors for different sorting modes if caching page data.
-* Include deterministic tie-breakers in backend ordering.
-* Consider preserving scroll position only when it makes sense for the UX.
+- Reset the cursor when sorting changes.
+- Cancel previous in-flight requests.
+- Prevent stale responses from replacing newer results.
+- Use separate cursors for different sorting modes if caching page data.
+- Include deterministic tie-breakers in backend ordering.
+- Consider preserving scroll position only when it makes sense for the UX.
 
 A useful cache key:
 
 ```javascript
-const queryKey = [
-  "comments",
-  postId,
-  sortMode,
-  cursor,
-];
+const queryKey = ["comments", postId, sortMode, cursor];
 ```
 
 **Interview answer:** Pagination is tied to the sort order and query parameters. When sorting changes, I reset the cursor, invalidate the previous result set, cancel stale requests, and fetch the first page again.
@@ -484,10 +479,10 @@ A popular discussion receives 500 new comments while the user is reading an olde
 
 Immediately inserting all 500 comments can:
 
-* Cause unnecessary React renders.
-* Disrupt the user's scroll position.
-* Increase DOM size.
-* Make the discussion difficult to follow.
+- Cause unnecessary React renders.
+- Disrupt the user's scroll position.
+- Increase DOM size.
+- Make the discussion difficult to follow.
 
 ### **Solution: Separate incoming events from displayed comments**
 
@@ -514,22 +509,21 @@ function handleIncomingComment(comment) {
 
 Display a notification:
 
-```jsx
-{pendingComments.length > 0 && (
-  <button onClick={showNewComments}>
-    {pendingComments.length} new comments
-  </button>
-)}
+```js
+{
+  pendingComments.length > 0 && (
+    <button onClick={showNewComments}>
+      {pendingComments.length} new comments
+    </button>
+  );
+}
 ```
 
 When the user chooses to display them:
 
 ```javascript
 function showNewComments() {
-  setComments((previous) => [
-    ...pendingComments,
-    ...previous,
-  ]);
+  setComments((previous) => [...pendingComments, ...previous]);
 
   setPendingComments([]);
 }
@@ -570,9 +564,7 @@ If the user receives thousands of events, use a bounded in-memory buffer and fet
 A normal frontend filter is not suitable:
 
 ```javascript
-comments.filter((comment) =>
-  comment.text.includes(searchText)
-);
+comments.filter((comment) => comment.text.includes(searchText));
 ```
 
 This only searches comments already downloaded to the browser.
@@ -611,7 +603,7 @@ Response:
 
 ### **React implementation**
 
-```jsx
+```js
 function CommentSearch({ postId }) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
@@ -631,7 +623,7 @@ function CommentSearch({ postId }) {
       try {
         const response = await fetch(
           `/api/comments/search?q=${encodeURIComponent(query)}&postId=${postId}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -672,9 +664,7 @@ function CommentSearch({ postId }) {
       {loading && <p>Searching...</p>}
 
       {results.map((comment) => (
-        <article key={comment.id}>
-          {comment.text}
-        </article>
+        <article key={comment.id}>{comment.text}</article>
       ))}
     </section>
   );
@@ -708,12 +698,12 @@ The application connects to a WebSocket server, disconnects, reconnects, and dis
 
 Possible reasons:
 
-* Network instability.
-* Server restart.
-* Authentication expiration.
-* Load balancer timeout.
-* Excessive client connections.
-* Incorrect connection cleanup.
+- Network instability.
+- Server restart.
+- Authentication expiration.
+- Load balancer timeout.
+- Excessive client connections.
+- Incorrect connection cleanup.
 
 ### **Solution: Exponential backoff with jitter**
 
@@ -730,10 +720,7 @@ function getReconnectDelay(attempt) {
   const baseDelay = 1000;
   const maxDelay = 30000;
 
-  const exponentialDelay = Math.min(
-    baseDelay * 2 ** attempt,
-    maxDelay
-  );
+  const exponentialDelay = Math.min(baseDelay * 2 ** attempt, maxDelay);
 
   const jitter = Math.random() * 1000;
 
@@ -840,14 +827,14 @@ The backend returns missed events if they are still available. Otherwise, return
 
 ### **Senior-level considerations**
 
-* Distinguish temporary network failures from authentication failures.
-* Refresh expired credentials before reconnecting, using a safe authentication flow.
-* Avoid unlimited reconnect attempts.
-* Rejoin authorized rooms after reconnecting.
-* Remove duplicate event listeners.
-* Clean up sockets on unmount.
-* Monitor reconnect frequency.
-* Prevent reconnect storms using jitter and server-side connection limits.
+- Distinguish temporary network failures from authentication failures.
+- Refresh expired credentials before reconnecting, using a safe authentication flow.
+- Avoid unlimited reconnect attempts.
+- Rejoin authorized rooms after reconnecting.
+- Remove duplicate event listeners.
+- Clean up sockets on unmount.
+- Monitor reconnect frequency.
+- Prevent reconnect storms using jitter and server-side connection limits.
 
 **Interview answer:** I would use exponential backoff with jitter, controlled retry limits, authentication-aware reconnect handling, and event replay after reconnection. The client must reconcile missed events rather than assuming the connection never lost data.
 

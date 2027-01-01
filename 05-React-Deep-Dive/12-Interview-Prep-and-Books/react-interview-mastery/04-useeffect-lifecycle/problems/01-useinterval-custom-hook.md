@@ -14,11 +14,11 @@ Implement a `useInterval(callback, delay)` custom hook that runs `callback` ever
 
 ## Approach
 
-The classic fix (from the official React docs' `useInterval` recipe) is to store the *latest* `callback` in a `ref`, updated via its own effect that runs on every render — refs don't trigger re-renders or need to be listed as effect dependencies, so updating one doesn't cause the interval-managing effect to re-run. The interval-creating effect itself only depends on `delay`, and its `setInterval` callback always calls `callbackRef.current(...)`, meaning it invokes whatever the *latest* callback is at tick time, without needing `callback` in its own dependency array.
+The classic fix (from the official React docs' `useInterval` recipe) is to store the _latest_ `callback` in a `ref`, updated via its own effect that runs on every render — refs don't trigger re-renders or need to be listed as effect dependencies, so updating one doesn't cause the interval-managing effect to re-run. The interval-creating effect itself only depends on `delay`, and its `setInterval` callback always calls `callbackRef.current(...)`, meaning it invokes whatever the _latest_ callback is at tick time, without needing `callback` in its own dependency array.
 
 ## Solution
 
-```jsx
+```js
 function useInterval(callback, delay) {
   const callbackRef = React.useRef(callback);
 
@@ -48,12 +48,14 @@ function Timer() {
 
   // A brand-new arrow function every render — useInterval handles this correctly.
   useInterval(() => {
-    setSeconds(s => s + 1);
+    setSeconds((s) => s + 1);
   }, delay);
 
   return (
     <div>
-      <p>{seconds}s elapsed (every {delay}ms)</p>
+      <p>
+        {seconds}s elapsed (every {delay}ms)
+      </p>
       <button onClick={() => setDelay(500)}>Speed up</button>
       <button onClick={() => setDelay(null)}>Pause</button>
     </div>

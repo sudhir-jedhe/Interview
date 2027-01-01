@@ -4,7 +4,7 @@ After a new deploy, users who had the app open in a browser tab before the deplo
 
 **Approach:** This is a chunk-loading error, not a "not ready yet" state, so it needs an error boundary above the Suspense boundary. The recovery action should be a hard reload (to fetch the new app shell and asset manifest), not just "try again," since the client-side module reference is permanently broken.
 
-```jsx
+```js
 class ChunkErrorBoundary extends React.Component {
   state = { failed: false };
 

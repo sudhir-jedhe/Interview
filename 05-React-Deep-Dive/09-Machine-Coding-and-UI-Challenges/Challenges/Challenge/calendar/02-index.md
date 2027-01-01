@@ -1,14 +1,19 @@
 ```js
-import { getDaysFragment, getMonthsFragment, getWeekDaysFragment, getYearsFragment } from './helper.js';
+import {
+  getDaysFragment,
+  getMonthsFragment,
+  getWeekDaysFragment,
+  getYearsFragment,
+} from "./helper.js";
 
-const prevBtn = document.querySelector('.prev');
-const monthEl = document.querySelector('.month');
-const yearEl = document.querySelector('.year');
-const nextBtn = document.querySelector('.next');
-const weekDaysEl = document.querySelector('.week-days');
-const daysEl = document.querySelector('.days');
-const todayBtn = document.querySelector('.btn-today');
-const selectedDateEl = document.querySelector('.selected-date');
+const prevBtn = document.querySelector(".prev");
+const monthEl = document.querySelector(".month");
+const yearEl = document.querySelector(".year");
+const nextBtn = document.querySelector(".next");
+const weekDaysEl = document.querySelector(".week-days");
+const daysEl = document.querySelector(".days");
+const todayBtn = document.querySelector(".btn-today");
+const selectedDateEl = document.querySelector(".selected-date");
 
 const date = new Date();
 const calendar = {
@@ -19,7 +24,7 @@ const calendar = {
 };
 const calendarProxy = new Proxy(calendar, {
   set: function (target, key, value) {
-    if (key === 'selectedDate') {
+    if (key === "selectedDate") {
       target[key] = new Date(calendar.year, calendar.month, value);
       updateSelectedDate();
       return true;
@@ -27,7 +32,11 @@ const calendarProxy = new Proxy(calendar, {
 
     target[key] = value;
     updateCalendar();
-    calendar.selectedDate = new Date(calendar.year, calendar.month, calendar.today.getDate());
+    calendar.selectedDate = new Date(
+      calendar.year,
+      calendar.month,
+      calendar.today.getDate(),
+    );
     updateSelectedDate();
     return true;
   },
@@ -44,28 +53,33 @@ const populateControls = (date = calendarProxy.today) => {
 };
 
 const populateWeekDays = () => {
-  weekDaysEl.innerHTML = '';
-  weekDaysEl.appendChild(getWeekDaysFragment('span'));
+  weekDaysEl.innerHTML = "";
+  weekDaysEl.appendChild(getWeekDaysFragment("span"));
 };
 
-const setMonthYear = (month = calendarProxy.month, year = calendarProxy.year) => {
+const setMonthYear = (
+  month = calendarProxy.month,
+  year = calendarProxy.year,
+) => {
   monthEl.selectedIndex = month;
   yearEl.value = year;
 };
 
 const populateDays = (date = calendarProxy.today) => {
   const days = getDaysFragment(calendarProxy.month, calendarProxy.year);
-  daysEl.innerHTML = '';
+  daysEl.innerHTML = "";
   daysEl.appendChild(days);
 
-  const isCurrentMonth = date.getMonth() === monthEl.selectedIndex && date.getFullYear() === +yearEl.value;
+  const isCurrentMonth =
+    date.getMonth() === monthEl.selectedIndex &&
+    date.getFullYear() === +yearEl.value;
   if (isCurrentMonth) {
-    daysEl.classList.add('current-month');
+    daysEl.classList.add("current-month");
   } else {
-    daysEl.classList.remove('current-month');
+    daysEl.classList.remove("current-month");
   }
 
-  daysEl.querySelector(`.date-${date.getDate()}`)?.classList.add('today');
+  daysEl.querySelector(`.date-${date.getDate()}`)?.classList.add("today");
 };
 
 const updateCalendar = () => {
@@ -74,12 +88,14 @@ const updateCalendar = () => {
 };
 
 const updateSelectedDate = () => {
-  daysEl.querySelector('.selected')?.classList.remove('selected');
-  daysEl.querySelector(`.date-${calendarProxy.selectedDate.getDate()}`)?.classList.add('selected');
+  daysEl.querySelector(".selected")?.classList.remove("selected");
+  daysEl
+    .querySelector(`.date-${calendarProxy.selectedDate.getDate()}`)
+    ?.classList.add("selected");
   selectedDateEl.textContent = calendarProxy.selectedDate.toDateString();
 };
 
-prevBtn.addEventListener('click', () => {
+prevBtn.addEventListener("click", () => {
   const prevDate = new Date(calendarProxy.year, calendarProxy.month, 0);
   if (prevDate.getFullYear() < calendarProxy.today.getFullYear() - 100) {
     return;
@@ -91,7 +107,7 @@ prevBtn.addEventListener('click', () => {
   }
 });
 
-nextBtn.addEventListener('click', () => {
+nextBtn.addEventListener("click", () => {
   const nextDate = new Date(calendarProxy.year, calendarProxy.month + 1, 1);
   if (nextDate.getFullYear() >= calendarProxy.today.getFullYear() + 10) {
     return;
@@ -103,14 +119,17 @@ nextBtn.addEventListener('click', () => {
   }
 });
 
-monthEl.addEventListener('change', () => (calendarProxy.month = monthEl.selectedIndex));
-yearEl.addEventListener('change', () => (calendarProxy.year = +yearEl.value));
-todayBtn.addEventListener('click', () => {
+monthEl.addEventListener(
+  "change",
+  () => (calendarProxy.month = monthEl.selectedIndex),
+);
+yearEl.addEventListener("change", () => (calendarProxy.year = +yearEl.value));
+todayBtn.addEventListener("click", () => {
   calendarProxy.month = calendarProxy.today.getMonth();
   calendarProxy.year = calendarProxy.today.getFullYear();
 });
-daysEl.addEventListener('click', (e) => {
-  if (e.target.className.includes('date')) {
+daysEl.addEventListener("click", (e) => {
+  if (e.target.className.includes("date")) {
     calendarProxy.selectedDate = e.target.textContent;
   }
 });
@@ -119,8 +138,6 @@ populateControls();
 populateWeekDays();
 populateDays();
 updateSelectedDate();
-
-
 ```
 
 This is a **vanilla JavaScript calendar application** using `Proxy` to manage calendar state and automatically update the DOM.
@@ -154,7 +171,7 @@ const calendarProxy = new Proxy(calendar, {
     target[key] = value;
     updateCalendar();
     return true;
-  }
+  },
 });
 ```
 
@@ -195,20 +212,15 @@ Calendar
 
 For this implementation, we can keep the calendar logic in a reusable custom hook.
 
-```jsx
-
+```js
 import { useMemo, useState } from "react";
 
 const today = new Date();
 
 function useCalendar() {
-  const [currentMonth, setCurrentMonth] = useState(
-    today.getMonth()
-  );
+  const [currentMonth, setCurrentMonth] = useState(today.getMonth());
 
-  const [currentYear, setCurrentYear] = useState(
-    today.getFullYear()
-  );
+  const [currentYear, setCurrentYear] = useState(today.getFullYear());
 
   const [selectedDate, setSelectedDate] = useState(today);
 
@@ -216,23 +228,15 @@ function useCalendar() {
     () =>
       Array.from(
         { length: 110 },
-        (_, index) => today.getFullYear() - 100 + index
+        (_, index) => today.getFullYear() - 100 + index,
       ),
-    []
+    [],
   );
 
   const days = useMemo(() => {
-    const firstDay = new Date(
-      currentYear,
-      currentMonth,
-      1
-    ).getDay();
+    const firstDay = new Date(currentYear, currentMonth, 1).getDay();
 
-    const totalDays = new Date(
-      currentYear,
-      currentMonth + 1,
-      0
-    ).getDate();
+    const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
 
     const result = [];
 
@@ -249,19 +253,12 @@ function useCalendar() {
   }, [currentMonth, currentYear]);
 
   function changeMonth(offset) {
-    const newDate = new Date(
-      currentYear,
-      currentMonth + offset,
-      1
-    );
+    const newDate = new Date(currentYear, currentMonth + offset, 1);
 
     const minYear = today.getFullYear() - 100;
     const maxYear = today.getFullYear() + 9;
 
-    if (
-      newDate.getFullYear() < minYear ||
-      newDate.getFullYear() > maxYear
-    ) {
+    if (newDate.getFullYear() < minYear || newDate.getFullYear() > maxYear) {
       return;
     }
 
@@ -272,9 +269,7 @@ function useCalendar() {
   function selectDate(day) {
     if (!day) return;
 
-    setSelectedDate(
-      new Date(currentYear, currentMonth, day)
-    );
+    setSelectedDate(new Date(currentYear, currentMonth, day));
   }
 
   function goToToday() {
@@ -293,7 +288,7 @@ function useCalendar() {
     setCurrentYear,
     changeMonth,
     selectDate,
-    goToToday
+    goToToday,
   };
 }
 
@@ -308,41 +303,44 @@ export default function Calendar() {
     setCurrentYear,
     changeMonth,
     selectDate,
-    goToToday
+    goToToday,
   } = useCalendar();
 
   const monthNames = [
-    "January", "February", "March", "April",
-    "May", "June", "July", "August",
-    "September", "October", "November", "December"
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ];
 
   const today = new Date();
 
-  const isToday = day =>
+  const isToday = (day) =>
     day === today.getDate() &&
     currentMonth === today.getMonth() &&
     currentYear === today.getFullYear();
 
-  const isSelected = day =>
+  const isSelected = (day) =>
     day === selectedDate.getDate() &&
     currentMonth === selectedDate.getMonth() &&
     currentYear === selectedDate.getFullYear();
 
   return (
     <div className="calendar">
-
       <div className="calendar-header">
-
-        <button onClick={() => changeMonth(-1)}>
-          Previous
-        </button>
+        <button onClick={() => changeMonth(-1)}>Previous</button>
 
         <select
           value={currentMonth}
-          onChange={e =>
-            setCurrentMonth(Number(e.target.value))
-          }
+          onChange={(e) => setCurrentMonth(Number(e.target.value))}
         >
           {monthNames.map((month, index) => (
             <option key={month} value={index}>
@@ -353,28 +351,22 @@ export default function Calendar() {
 
         <select
           value={currentYear}
-          onChange={e =>
-            setCurrentYear(Number(e.target.value))
-          }
+          onChange={(e) => setCurrentYear(Number(e.target.value))}
         >
-          {years.map(year => (
+          {years.map((year) => (
             <option key={year} value={year}>
               {year}
             </option>
           ))}
         </select>
 
-        <button onClick={() => changeMonth(1)}>
-          Next
-        </button>
-
+        <button onClick={() => changeMonth(1)}>Next</button>
       </div>
 
       <div className="week-days">
-        {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-          .map(day => (
-            <span key={day}>{day}</span>
-          ))}
+        {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
+          <span key={day}>{day}</span>
+        ))}
       </div>
 
       <div className="days">
@@ -385,8 +377,10 @@ export default function Calendar() {
             className={[
               "calendar-day",
               isToday(day) ? "today" : "",
-              isSelected(day) ? "selected" : ""
-            ].filter(Boolean).join(" ")}
+              isSelected(day) ? "selected" : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
             onClick={() => selectDate(day)}
           >
             {day || ""}
@@ -394,18 +388,12 @@ export default function Calendar() {
         ))}
       </div>
 
-      <button onClick={goToToday}>
-        Today
-      </button>
+      <button onClick={goToToday}>Today</button>
 
-      <p>
-        Selected date: {selectedDate.toDateString()}
-      </p>
-
+      <p>Selected date: {selectedDate.toDateString()}</p>
     </div>
   );
 }
-
 ```
 
 **Note:** This example uses Sunday as the first weekday and keeps the same selected day when navigating between months. For a production calendar, you should also handle locale-specific week starts, timezone rules, and date boundaries. The year dropdown can be bounded explicitly to the same permitted range as navigation.
@@ -485,18 +473,11 @@ Use `useMemo` for derived calendar data.
 const calendarDays = useMemo(() => {
   const firstDay = new Date(year, month, 1).getDay();
 
-  const totalDays = new Date(
-    year,
-    month + 1,
-    0
-  ).getDate();
+  const totalDays = new Date(year, month + 1, 0).getDate();
 
   return [
     ...Array(firstDay).fill(null),
-    ...Array.from(
-      { length: totalDays },
-      (_, index) => index + 1
-    )
+    ...Array.from({ length: totalDays }, (_, index) => index + 1),
   ];
 }, [month, year]);
 ```
@@ -541,21 +522,17 @@ function toDateKey(date) {
   return [
     date.getFullYear(),
     String(date.getMonth() + 1).padStart(2, "0"),
-    String(date.getDate()).padStart(2, "0")
+    String(date.getDate()).padStart(2, "0"),
   ].join("-");
 }
 
-const isPastDate = date =>
-  toDateKey(date) < toDateKey(new Date());
+const isPastDate = (date) => toDateKey(date) < toDateKey(new Date());
 ```
 
 Then:
 
-```jsx
-<button
-  disabled={isPastDate(dayDate)}
-  onClick={() => selectDate(dayDate)}
->
+```js
+<button disabled={isPastDate(dayDate)} onClick={() => selectDate(dayDate)}>
   {day}
 </button>
 ```
@@ -569,31 +546,28 @@ Instead of one selected date, maintain a start and end date.
 ```javascript
 const [range, setRange] = useState({
   startDate: null,
-  endDate: null
+  endDate: null,
 });
 
 function selectRangeDate(date) {
-  setRange(previous => {
-    if (
-      !previous.startDate ||
-      previous.endDate
-    ) {
+  setRange((previous) => {
+    if (!previous.startDate || previous.endDate) {
       return {
         startDate: date,
-        endDate: null
+        endDate: null,
       };
     }
 
     if (date < previous.startDate) {
       return {
         startDate: date,
-        endDate: null
+        endDate: null,
       };
     }
 
     return {
       ...previous,
-      endDate: date
+      endDate: date,
     };
   });
 }
@@ -614,7 +588,7 @@ function handleKeyDown(event, currentDate) {
       nextDate = new Date(
         currentDate.getFullYear(),
         currentDate.getMonth(),
-        currentDate.getDate() + 1
+        currentDate.getDate() + 1,
       );
       break;
 
@@ -622,7 +596,7 @@ function handleKeyDown(event, currentDate) {
       nextDate = new Date(
         currentDate.getFullYear(),
         currentDate.getMonth(),
-        currentDate.getDate() - 1
+        currentDate.getDate() - 1,
       );
       break;
 
@@ -630,7 +604,7 @@ function handleKeyDown(event, currentDate) {
       nextDate = new Date(
         currentDate.getFullYear(),
         currentDate.getMonth(),
-        currentDate.getDate() + 7
+        currentDate.getDate() + 7,
       );
       break;
 
@@ -638,7 +612,7 @@ function handleKeyDown(event, currentDate) {
       nextDate = new Date(
         currentDate.getFullYear(),
         currentDate.getMonth(),
-        currentDate.getDate() - 7
+        currentDate.getDate() - 7,
       );
       break;
 
@@ -682,7 +656,7 @@ Example:
 const appointment = {
   startAt: "2026-12-28T04:30:00.000Z",
   endAt: "2026-12-28T05:00:00.000Z",
-  timeZone: "Asia/Kolkata"
+  timeZone: "Asia/Kolkata",
 };
 ```
 
@@ -699,20 +673,21 @@ const [visibleMonths, setVisibleMonths] = useState(2);
 
 const months = Array.from(
   { length: visibleMonths },
-  (_, index) =>
-    new Date(year, month + index, 1)
+  (_, index) => new Date(year, month + index, 1),
 );
 ```
 
 Render reusable components:
 
 ```javascript
-{months.map(date => (
-  <MonthCalendar
-    key={`${date.getFullYear()}-${date.getMonth()}`}
-    date={date}
-  />
-))}
+{
+  months.map((date) => (
+    <MonthCalendar
+      key={`${date.getFullYear()}-${date.getMonth()}`}
+      date={date}
+    />
+  ));
+}
 ```
 
 Each month can share the same appointment availability cache.
@@ -755,27 +730,18 @@ The hook should manage calendar navigation and selection, while the component co
 ```javascript
 function useCalendar(initialDate = new Date()) {
   const [visibleDate, setVisibleDate] = useState(
-    () => new Date(
-      initialDate.getFullYear(),
-      initialDate.getMonth(),
-      1
-    )
+    () => new Date(initialDate.getFullYear(), initialDate.getMonth(), 1),
   );
 
-  const [selectedDate, setSelectedDate] =
-    useState(initialDate);
+  const [selectedDate, setSelectedDate] = useState(initialDate);
 
   const month = visibleDate.getMonth();
   const year = visibleDate.getFullYear();
 
   function navigateMonth(offset) {
     setVisibleDate(
-      current =>
-        new Date(
-          current.getFullYear(),
-          current.getMonth() + offset,
-          1
-        )
+      (current) =>
+        new Date(current.getFullYear(), current.getMonth() + offset, 1),
     );
   }
 
@@ -786,9 +752,7 @@ function useCalendar(initialDate = new Date()) {
   function goToToday() {
     const now = new Date();
 
-    setVisibleDate(
-      new Date(now.getFullYear(), now.getMonth(), 1)
-    );
+    setVisibleDate(new Date(now.getFullYear(), now.getMonth(), 1));
 
     setSelectedDate(now);
   }
@@ -800,7 +764,7 @@ function useCalendar(initialDate = new Date()) {
     selectedDate,
     navigateMonth,
     selectDate,
-    goToToday
+    goToToday,
   };
 }
 ```
@@ -925,28 +889,20 @@ Use TanStack Query for availability.
 ```javascript
 function useAvailability(advisorId, from, to) {
   return useQuery({
-    queryKey: [
-      "availability",
-      advisorId,
-      from,
-      to
-    ],
+    queryKey: ["availability", advisorId, from, to],
 
     queryFn: async ({ signal }) => {
-      const response = await api.get(
-        `/advisors/${advisorId}/availability`,
-        {
-          params: { from, to },
-          signal
-        }
-      );
+      const response = await api.get(`/advisors/${advisorId}/availability`, {
+        params: { from, to },
+        signal,
+      });
 
       return response.data;
     },
 
     enabled: Boolean(advisorId && from && to),
 
-    staleTime: 10_000
+    staleTime: 10_000,
   });
 }
 ```
@@ -1007,16 +963,16 @@ For fixed, non-overlapping slots, create a unique compound index:
 appointmentSchema.index(
   {
     advisorId: 1,
-    slotId: 1
+    slotId: 1,
   },
   {
     unique: true,
     partialFilterExpression: {
       status: {
-        $in: ["CONFIRMED", "HELD"]
-      }
-    }
-  }
+        $in: ["CONFIRMED", "HELD"],
+      },
+    },
+  },
 );
 ```
 
@@ -1035,7 +991,7 @@ async function bookAppointment(data) {
       slotId: data.slotId,
       startAt: data.startAt,
       endAt: data.endAt,
-      status: "CONFIRMED"
+      status: "CONFIRMED",
     });
   } catch (error) {
     if (error.code === 11000) {
@@ -1109,10 +1065,7 @@ useEffect(() => {
 
   function handleSlotBooked(event) {
     queryClient.invalidateQueries({
-      queryKey: [
-        "availability",
-        event.advisorId
-      ]
+      queryKey: ["availability", event.advisorId],
     });
   }
 
@@ -1148,11 +1101,7 @@ Do not allow version 25 to replace version 26.
 
 ```javascript
 function applyAvailability(current, incoming) {
-  if (
-    current &&
-    incoming.availabilityVersion <
-      current.availabilityVersion
-  ) {
+  if (current && incoming.availabilityVersion < current.availabilityVersion) {
     return current;
   }
 

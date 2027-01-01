@@ -12,10 +12,10 @@ $$\text{Higher-Order Component} = \text{Component} \rightarrow \text{New Compone
 
 HOCs allow you to share common functionality across multiple components without duplicating code. Examples of common HOC use cases include:
 
-* **Authentication/Authorization:** Restricting pages based on user roles or login status.
-* **Data Fetching:** Wrapping components to load and pass data automatically.
-* **Logging/Analytics:** Tracking component mounts, renders, or user interactions.
-* **Theming/Styling:** Injecting global theme props or styles into components.
+- **Authentication/Authorization:** Restricting pages based on user roles or login status.
+- **Data Fetching:** Wrapping components to load and pass data automatically.
+- **Logging/Analytics:** Tracking component mounts, renders, or user interactions.
+- **Theming/Styling:** Injecting global theme props or styles into components.
 
 ---
 
@@ -23,7 +23,7 @@ HOCs allow you to share common functionality across multiple components without 
 
 Here is a practical example of an HOC that checks if a user is logged in before rendering a page:
 
-```tsx
+```js
 import React from 'react';
 import { Navigate } from 'react-router';
 
@@ -50,7 +50,7 @@ export function withAuth<P extends object>(
 
 ### Using the HOC
 
-```tsx
+```js
 // 2. Standard Component
 function Dashboard({ username }: { username: string }) {
   return <h1>Welcome to your Dashboard, {username}!</h1>;
@@ -96,7 +96,7 @@ Fetch user data from `/api/user/123`, handle `loading` and `error` states, and p
 
 ### Approach A: Higher-Order Component (`withUserData`)
 
-```tsx
+```js
 // withUserData.tsx (HOC)
 import React, { useEffect, useState } from 'react';
 
@@ -148,7 +148,7 @@ export function withUserData<P extends WithUserProps>(
 
 ### Approach B: Custom React Hook (`useUserData`)
 
-```tsx
+```js
 // useUserData.ts (Custom Hook)
 import { useState, useEffect } from 'react';
 
@@ -188,7 +188,7 @@ export function useUserData() {
 
 The UI component must expect injected props from the HOC wrapper:
 
-```tsx
+```js
 // UserProfile.tsx (HOC Version)
 import React from 'react';
 import { withUserData, WithUserProps } from './withUserData';
@@ -215,10 +215,10 @@ export const UserProfile = withUserData(BaseUserProfile);
 
 The UI component calls the hook directly inside its body:
 
-```tsx
+```js
 // UserProfile.tsx (Custom Hook Version)
-import React from 'react';
-import { useUserData } from './useUserData';
+import React from "react";
+import { useUserData } from "./useUserData";
 
 export function UserProfile() {
   // Call hook inside the component
@@ -234,7 +234,6 @@ export function UserProfile() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -253,5 +252,5 @@ export function UserProfile() {
 
 ## Verdict
 
-* **Use Custom Hooks** for almost all modern stateful/asynchronous logic sharing. They are easier to write, strongly typed, and keep DevTools trees clean.
-* **Use HOCs** primarily for cross-cutting layout or router guards where you want to conditionally prevent a component from rendering or executing entirely (such as auth guards or analytics trackers).
+- **Use Custom Hooks** for almost all modern stateful/asynchronous logic sharing. They are easier to write, strongly typed, and keep DevTools trees clean.
+- **Use HOCs** primarily for cross-cutting layout or router guards where you want to conditionally prevent a component from rendering or executing entirely (such as auth guards or analytics trackers).

@@ -32,7 +32,7 @@ Shadow DOM creates a separate DOM tree with scoped styles and encapsulation boun
 
 ## CSS-in-JS Example
 
-```jsx
+```js
 const Button = styled.button`
   color: white;
   background: blue;
@@ -85,4 +85,3 @@ Separate Query Scope
 Global page styles generally do not penetrate the shadow boundary by default.
 
 ---
-

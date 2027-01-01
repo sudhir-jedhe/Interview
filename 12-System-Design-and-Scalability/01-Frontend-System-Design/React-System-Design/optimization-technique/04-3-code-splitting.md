@@ -20,7 +20,7 @@ Improves:
 
 Using React lazy:
 
-```jsx
+```js
 const Profile = React.lazy(() => import("./Profile"));
 
 function App() {
@@ -52,4 +52,3 @@ Bundler splits chunk automatically.
 - LinkedIn uses component-level splitting
 
 ---
-

@@ -1,6 +1,6 @@
 # Given Nested Protected Routes Using a Layout-Style Guard, What Happens to `/settings/billing` if Unauthenticated?
 
-```jsx
+```js
 function RequireAuth() {
   const { isAuthenticated } = useAuth();
   return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
@@ -12,7 +12,7 @@ function RequireAuth() {
     </Route>
   </Route>
   <Route path="/login" element={<Login />} />
-</Routes>
+</Routes>;
 ```
 
 **Answer:** The user is redirected to `/login`, and neither `SettingsLayout` nor `Billing` ever renders.

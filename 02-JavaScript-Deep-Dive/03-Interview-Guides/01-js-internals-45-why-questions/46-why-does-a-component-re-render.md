@@ -12,7 +12,7 @@ A React component can re-render when:
 
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -23,4 +23,3 @@ function Counter() {
 When `count` changes, React schedules an update and renders the component again.
 
 **Important:** A re-render does not necessarily mean the DOM changes. React compares the rendered result and commits necessary DOM updates.
-

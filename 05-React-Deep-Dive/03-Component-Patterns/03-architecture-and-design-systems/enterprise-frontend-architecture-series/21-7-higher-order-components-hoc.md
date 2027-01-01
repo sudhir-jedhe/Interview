@@ -21,12 +21,9 @@ Examples:
 
 ## **7.1 Basic HOC Example**
 
-```jsx
+```js
 function withLoading(WrappedComponent) {
-  return function EnhancedComponent({
-    loading,
-    ...props
-  }) {
+  return function EnhancedComponent({ loading, ...props }) {
     if (loading) {
       return <p>Loading...</p>;
     }
@@ -42,27 +39,24 @@ Usage:
 function EmployeeList({ employees }) {
   return (
     <ul>
-      {employees.map(employee => (
-        <li key={employee.id}>
-          {employee.name}
-        </li>
+      {employees.map((employee) => (
+        <li key={employee.id}>{employee.name}</li>
       ))}
     </ul>
   );
 }
 
-const EmployeeListWithLoading =
-  withLoading(EmployeeList);
+const EmployeeListWithLoading = withLoading(EmployeeList);
 ```
 
-```jsx
+```js
 function App() {
   return (
     <EmployeeListWithLoading
       loading={false}
       employees={[
         { id: 1, name: "John" },
-        { id: 2, name: "David" }
+        { id: 2, name: "David" },
       ]}
     />
   );
@@ -71,7 +65,7 @@ function App() {
 
 ## **7.2 Authentication HOC Example**
 
-```jsx
+```js
 function withAuthorization(WrappedComponent) {
   return function AuthorizedComponent(props) {
     const isAuthenticated = true;
@@ -88,8 +82,7 @@ function withAuthorization(WrappedComponent) {
 Usage:
 
 ```js
-const ProtectedDashboard =
-  withAuthorization(Dashboard);
+const ProtectedDashboard = withAuthorization(Dashboard);
 ```
 
 **Security note:** This is a UI-level access check only. The backend must independently authenticate users and authorize every protected operation.
@@ -112,4 +105,3 @@ const ProtectedDashboard =
 | Can wrap rendering behavior                    | Used inside function components  |
 | May create wrapper nesting                     | Avoids wrapper nesting           |
 | Useful for cross-cutting component composition | Often simpler for stateful logic |
-

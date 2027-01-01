@@ -15,7 +15,7 @@ Not all HTTP methods are created equal when it comes to idempotency:
 | **`DELETE`**           | **Yes**     | Deleting a resource once removes it. Deleting it again leaves it deleted (subsequent calls might return `404 Not Found` or `204 No Content`, but the core system state doesn't change further). |
 | **`HEAD` / `OPTIONS**` | **Yes**     | Read-only metadata operations that do not modify state.                                                                                                                                         |
 | **`PATCH`**            | **Depends** | If the patch sets an absolute value (`{"status": "active"}`), it is idempotent. If it performs a relative increment (`{"credits": credits + 1}`), it is **not** idempotent.                     |
-| **`POST`**             | **No**      | Each `POST` request is intended to create a *new* unique resource. Sending it twice creates two separate resources (e.g., placing two separate orders).                                         |
+| **`POST`**             | **No**      | Each `POST` request is intended to create a _new_ unique resource. Sending it twice creates two separate resources (e.g., placing two separate orders).                                         |
 
 ---
 
@@ -23,8 +23,8 @@ Not all HTTP methods are created equal when it comes to idempotency:
 
 In real-world distributed systems, networks are unreliable.
 
-* **The Scenario:** A user clicks a "Pay $100" button (`POST /api/payments`). The client sends the request, the server successfully processes the payment, but **the network drops right before the response reaches the client**.
-* **The Danger:** Because the client never received a response, it assumes the request failed and automatically **retries** the request. Without idempotency, the user gets charged a second time.
+- **The Scenario:** A user clicks a "Pay $100" button (`POST /api/payments`). The client sends the request, the server successfully processes the payment, but **the network drops right before the response reaches the client**.
+- **The Danger:** Because the client never received a response, it assumes the request failed and automatically **retries** the request. Without idempotency, the user gets charged a second time.
 
 ---
 
@@ -53,8 +53,8 @@ Content-Type: application/json
 1. **Server Checks Cache/Database:** When the server receives the request, it checks if it has already processed a request with `Idempotency-Key: 9b1deb4d-...` within a given time window (e.g., the last 24 hours).
 2. **Handling Duplicates:**
 
-* *First time seeing the key:* The server processes the payment, saves the response linked to that key in a fast cache (like Redis), and returns it.
-* *If a retry arrives with the same key:* The server recognizes the key, skips processing the payment entirely, and **instantly returns the cached response** from the first attempt.
+- _First time seeing the key:_ The server processes the payment, saves the response linked to that key in a fast cache (like Redis), and returns it.
+- _If a retry arrives with the same key:_ The server recognizes the key, skips processing the payment entirely, and **instantly returns the cached response** from the first attempt.
 
 **API Idempotency** is an architectural pattern ensuring that an API endpoint can be called repeatedly with the same parameters while leaving the server in the exact same state as the initial execution.
 
@@ -71,7 +71,7 @@ Content-Type: application/json
 | **`PATCH`**        | **Conditional** | No               | Idempotent for absolute assignments (`{ "status": "active" }`); non-idempotent for relative operations (`{ "balance": "+10" }`).                       |
 | **`POST`**         | **No**          | No               | Designed for creation or non-deterministic actions. Resending creates duplicate resources unless handled with idempotency keys.                        |
 
-*Note: Idempotency is defined by the **final server state**, not identical HTTP response codes.*
+_Note: Idempotency is defined by the **final server state**, not identical HTTP response codes._
 
 ---
 
@@ -87,7 +87,7 @@ In distributed networks, API calls frequently encounter transient network discon
 
 ```
 
-Without idempotency protections, the client cannot distinguish between a failure *before* server processing and a failure *after* server processing, leading to double billing, duplicate records, or corrupted state.
+Without idempotency protections, the client cannot distinguish between a failure _before_ server processing and a failure _after_ server processing, leading to double billing, duplicate records, or corrupted state.
 
 ---
 
@@ -95,7 +95,7 @@ Without idempotency protections, the client cannot distinguish between a failure
 
 For non-idempotent methods (`POST` and relative `PATCH`), modern APIs (like Stripe, Adyen, and AWS) use client-generated **Idempotency Keys**.
 
-```jsx
+```js
 Client                             API Gateway / Server                       Redis Cache / DB
   |                                          |                                       |
   |--- 1. POST /payments ------------------->|                                       |
@@ -120,18 +120,18 @@ Client                             API Gateway / Server                       Re
 **Production Middleware Pattern (Node.js & Redis)**
 
 ```javascript
-import express from 'express';
-import Redis from 'ioredis';
+import express from "express";
+import Redis from "ioredis";
 
 const redis = new Redis(process.env.REDIS_URL);
 const app = express();
 app.use(express.json());
 
 const idempotencyMiddleware = async (req, res, next) => {
-  const idempotencyKey = req.headers['idempotency-key'];
+  const idempotencyKey = req.headers["idempotency-key"];
 
   // Skip safe methods or requests without an idempotency key
-  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method) || !idempotencyKey) {
+  if (["GET", "HEAD", "OPTIONS"].includes(req.method) || !idempotencyKey) {
     return next();
   }
 
@@ -144,10 +144,11 @@ const idempotencyMiddleware = async (req, res, next) => {
     if (cachedRecord) {
       const parsed = JSON.parse(cachedRecord);
 
-      if (parsed.status === 'PENDING') {
+      if (parsed.status === "PENDING") {
         // Request is currently executing concurrently
         return res.status(409).json({
-          error: 'Concurrent request in progress with the same idempotency key.'
+          error:
+            "Concurrent request in progress with the same idempotency key.",
         });
       }
 
@@ -159,14 +160,14 @@ const idempotencyMiddleware = async (req, res, next) => {
     // 3. Acquire lock with status: PENDING (TTL: 120s for timeouts)
     const acquired = await redis.set(
       cacheKey,
-      JSON.stringify({ status: 'PENDING' }),
-      'NX',
-      'EX',
-      120
+      JSON.stringify({ status: "PENDING" }),
+      "NX",
+      "EX",
+      120,
     );
 
     if (!acquired) {
-      return res.status(409).json({ error: 'Concurrent request conflict.' });
+      return res.status(409).json({ error: "Concurrent request conflict." });
     }
 
     // 4. Intercept response to cache final output
@@ -176,13 +177,13 @@ const idempotencyMiddleware = async (req, res, next) => {
       redis.set(
         cacheKey,
         JSON.stringify({
-          status: 'COMPLETED',
+          status: "COMPLETED",
           statusCode: res.statusCode,
-          headers: { 'Content-Type': res.get('Content-Type') },
-          body: body
+          headers: { "Content-Type": res.get("Content-Type") },
+          body: body,
         }),
-        'EX',
-        86400
+        "EX",
+        86400,
       );
 
       return originalSend(body);
@@ -194,18 +195,19 @@ const idempotencyMiddleware = async (req, res, next) => {
   }
 };
 
-app.post('/api/v1/payments', idempotencyMiddleware, async (req, res) => {
+app.post("/api/v1/payments", idempotencyMiddleware, async (req, res) => {
   // Business logic execution
-  res.status(201).json({ success: true, paymentId: 'pay_9921a', amount: req.body.amount });
+  res
+    .status(201)
+    .json({ success: true, paymentId: "pay_9921a", amount: req.body.amount });
 });
-
 ```
 
 ---
 
 **Critical Engineering Guardrails**
 
-* **Payload Validation:** Validate that the request body matches the original request associated with that key. If a client reuses an idempotency key with a *different* body or URL, return a `422 Unprocessable Entity` or `400 Bad Request` mismatch error.
-* **Scope Key per Tenant/User:** Always namespace the cache key with the authenticated user ID (`idempotency:{userId}:{key}`) to prevent cross-account key collisions or hijacking.
-* **Define Cache TTL:** Retain stored idempotency responses for 24 to 72 hours depending on transaction volume and regulatory requirements.
-* **Atomic Locking:** Always use atomic operations (`SET key value NX EX`) to avoid race conditions when two identical requests arrive simultaneously.
+- **Payload Validation:** Validate that the request body matches the original request associated with that key. If a client reuses an idempotency key with a _different_ body or URL, return a `422 Unprocessable Entity` or `400 Bad Request` mismatch error.
+- **Scope Key per Tenant/User:** Always namespace the cache key with the authenticated user ID (`idempotency:{userId}:{key}`) to prevent cross-account key collisions or hijacking.
+- **Define Cache TTL:** Retain stored idempotency responses for 24 to 72 hours depending on transaction volume and regulatory requirements.
+- **Atomic Locking:** Always use atomic operations (`SET key value NX EX`) to avoid race conditions when two identical requests arrive simultaneously.

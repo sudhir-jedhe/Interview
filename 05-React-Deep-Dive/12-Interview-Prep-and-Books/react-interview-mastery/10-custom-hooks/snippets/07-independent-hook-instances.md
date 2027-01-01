@@ -1,6 +1,6 @@
 # Snippet: Two Independent Calls to the Same Custom Hook Never Share State
 
-```jsx
+```js
 function useCounter(initial = 0) {
   const [count, setCount] = useState(initial);
   return [count, () => setCount((c) => c + 1)];

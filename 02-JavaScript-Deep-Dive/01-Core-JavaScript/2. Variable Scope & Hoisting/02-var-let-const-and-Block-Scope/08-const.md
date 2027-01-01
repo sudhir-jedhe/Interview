@@ -8,13 +8,15 @@ The `const` declaration creates block-scoped local variables. The value of a con
 
 ```javascript
 const name1 = value1;
-const name1 = value1, name2 = value2;
-const name1 = value1, name2 = value2, /* …, */ nameN = valueN;
-
+const name1 = value1,
+  name2 = value2;
+const name1 = value1,
+  name2 = value2,
+  /* …, */ nameN = valueN;
 ```
 
-* **`nameN`**: The name of the variable to declare. Must be a legal JavaScript identifier or a destructuring binding pattern.
-* **`valueN`**: The initial value assigned to the variable. Must be a legal expression.
+- **`nameN`**: The name of the variable to declare. Must be a legal JavaScript identifier or a destructuring binding pattern.
+- **`valueN`**: The initial value assigned to the variable. Must be a legal expression.
 
 ---
 
@@ -28,21 +30,20 @@ The `const` declaration behaves almost identically to `let`, with two critical d
 ```javascript
 // Missing initializer throws a SyntaxError
 const FOO; // SyntaxError: Missing initializer in const declaration
-
 ```
 
 ### Core Characteristics
 
-* **Block Scoped:** Constrained to the nearest block, function, or static initialization block.
-* **Temporal Dead Zone (TDZ):** Accessing a `const` variable before its declaration line throws a `ReferenceError`.
-* **No Global Object Properties:** Declaring `const` at the top level of a script does not create properties on `globalThis` or `window`.
-* **No Redeclarations:** Cannot be redeclared within the same scope by `let`, `var`, `function`, or another `const`.
+- **Block Scoped:** Constrained to the nearest block, function, or static initialization block.
+- **Temporal Dead Zone (TDZ):** Accessing a `const` variable before its declaration line throws a `ReferenceError`.
+- **No Global Object Properties:** Declaring `const` at the top level of a script does not create properties on `globalThis` or `window`.
+- **No Redeclarations:** Cannot be redeclared within the same scope by `let`, `var`, `function`, or another `const`.
 
 ---
 
 ## 2. Immutable Binding vs. Immutable Values
 
-A common misconception is that `const` makes the *value* immutable. In reality, `const` creates an **immutable binding** (the variable reference cannot change), but the underlying value itself can still be mutated if it is an object or array.
+A common misconception is that `const` makes the _value_ immutable. In reality, `const` creates an **immutable binding** (the variable reference cannot change), but the underlying value itself can still be mutated if it is an object or array.
 
 Think of `const` as meaning **"a variable whose identity remains constant"**, not "whose contents remain constant."
 
@@ -57,9 +58,8 @@ const MY_OBJECT = { key: "value" };
 MY_OBJECT = { OTHER_KEY: "value" }; // TypeError: Assignment to constant variable.
 
 // Property mutation works:
-MY_OBJECT.key = "otherValue"; 
+MY_OBJECT.key = "otherValue";
 console.log(MY_OBJECT.key); // "otherValue"
-
 ```
 
 > **Note:** To make an object's properties truly immutable, use `Object.freeze()`.
@@ -75,9 +75,8 @@ const MY_ARRAY = [];
 MY_ARRAY = ["B"]; // TypeError: Assignment to constant variable.
 
 // Array mutation works:
-MY_ARRAY.push("A"); 
+MY_ARRAY.push("A");
 console.log(MY_ARRAY); // ["A"]
-
 ```
 
 ---
@@ -95,11 +94,10 @@ if (MY_FAV === 7) {
   console.log(MY_FAV); // 20
 
   // SyntaxError: var ignores block scope and attempts to redeclare the outer const
-  // var MY_FAV = 20; 
+  // var MY_FAV = 20;
 }
 
 console.log(MY_FAV); // 7
-
 ```
 
 ---
@@ -113,35 +111,32 @@ const result = /(a+)(b+)(c+)/.exec("aaabcc");
 const [, a, b, c] = result;
 
 console.log(a, b, c); // "aaa" "b" "cc"
-
 ```
 
 `const` creates an **immutable binding**, not an **immutable value**.
 
 The difference comes down to how JavaScript manages memory for primitives versus reference types:
 
-* **Primitives (numbers, strings, booleans):** The variable holds the actual value directly in memory. Reassigning changes the stored value, which `const` blocks.
-* **Objects and Arrays (Reference Types):** The variable holds a **memory address (pointer)** pointing to where the object lives in heap memory—not the actual data itself.
+- **Primitives (numbers, strings, booleans):** The variable holds the actual value directly in memory. Reassigning changes the stored value, which `const` blocks.
+- **Objects and Arrays (Reference Types):** The variable holds a **memory address (pointer)** pointing to where the object lives in heap memory—not the actual data itself.
 
 ---
 
 **What `const` Protects vs. Allows**
 
-* **Reassignment (Forbidden):** Pointing the variable to a different memory address throws a `TypeError`.
+- **Reassignment (Forbidden):** Pointing the variable to a different memory address throws a `TypeError`.
 
 ```javascript
 const user = { name: "Alice" };
 user = { name: "Bob" }; // TypeError: Assignment to constant variable.
-
 ```
 
-* **Mutation (Allowed):** Modifying the data inside the object does not alter the variable's memory address pointer.
+- **Mutation (Allowed):** Modifying the data inside the object does not alter the variable's memory address pointer.
 
 ```javascript
 const user = { name: "Alice" };
-user.name = "Bob";      // Allowed: The pointer remains unchanged.
-user.age = 30;          // Allowed: Adding properties modifies the heap object.
-
+user.name = "Bob"; // Allowed: The pointer remains unchanged.
+user.age = 30; // Allowed: Adding properties modifies the heap object.
 ```
 
 ---
@@ -153,16 +148,15 @@ To make an object's contents read-only, use `Object.freeze()`:
 ```javascript
 const config = Object.freeze({
   endpoint: "https://api.example.com",
-  timeout: 5000
+  timeout: 5000,
 });
 
 config.timeout = 10000; // Fails silently in non-strict mode, throws TypeError in strict mode
-
 ```
 
-*(Note: `Object.freeze()` is shallow. Nested objects must be frozen individually or via a recursive deep freeze function.)*
+_(Note: `Object.freeze()` is shallow. Nested objects must be frozen individually or via a recursive deep freeze function.)_
 
-********************
+---
 
 # **2.3 **`const`** – Senior JavaScript / React Developer Interview Preparation**
 
@@ -240,12 +234,15 @@ ReferenceError: Cannot access 'user' before initialization
 1. **Binding creation**
 
    JavaScript creates the lexical binding for `user`.
+
 2. **Temporal Dead Zone**
 
    The binding exists but is uninitialized.
+
 3. **Declaration execution**
 
    `const user = "Sudhir"` initializes the binding.
+
 4. **After initialization**
 
    The binding can be read but cannot be reassigned.
@@ -281,7 +278,7 @@ The binding cannot be reassigned.
 ```js
 const user = {
   name: "Sudhir",
-  age: 30
+  age: 30,
 };
 
 user.name = "Alex";
@@ -305,11 +302,11 @@ This works because we are modifying the object, not reassigning the `user` bindi
 
 ```js
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 user = {
-  name: "Alex"
+  name: "Alex",
 };
 ```
 
@@ -390,7 +387,7 @@ If you want to prevent modifications to an object, you can use `Object.freeze()`
 ```js
 const user = Object.freeze({
   name: "Sudhir",
-  age: 30
+  age: 30,
 });
 
 user.age = 35;
@@ -408,8 +405,8 @@ Consider:
 const user = Object.freeze({
   name: "Sudhir",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 });
 
 user.name = "Alex"; // Cannot change
@@ -443,8 +440,8 @@ function deepFreeze(object) {
 
 const config = deepFreeze({
   api: {
-    endpoint: "/users"
-  }
+    endpoint: "/users",
+  },
 });
 
 config.api.endpoint = "/products"; // Fails in strict mode
@@ -517,7 +514,7 @@ const user = ["Sudhir", 30, "Developer"];
 const [name, age, role] = user;
 
 console.log(name); // Sudhir
-console.log(age);  // 30
+console.log(age); // 30
 console.log(role); // Developer
 ```
 
@@ -527,7 +524,7 @@ console.log(role); // Developer
 const user = {
   name: "Sudhir",
   age: 30,
-  role: "Developer"
+  role: "Developer",
 };
 
 const { name, age, role } = user;
@@ -572,7 +569,7 @@ Each iteration receives a new binding.
 ```js
 const user = {
   name: "John",
-  age: 30
+  age: 30,
 };
 
 for (const key in user) {
@@ -650,13 +647,11 @@ This is a very important React interview question.
 
 Incorrect implementation:
 
-```jsx
+```js
 import { useState } from "react";
 
 function UserList() {
-  const [users, setUsers] = useState([
-    { id: 1, name: "John" }
-  ]);
+  const [users, setUsers] = useState([{ id: 1, name: "John" }]);
 
   function updateUser() {
     users.push({ id: 2, name: "Alex" });
@@ -664,35 +659,26 @@ function UserList() {
     setUsers(users);
   }
 
-  return (
-    <button onClick={updateUser}>
-      Add User
-    </button>
-  );
+  return <button onClick={updateUser}>Add User</button>;
 }
 ```
 
 Problem:
 
-* `push()` mutates the existing array.
-* The state reference remains the same.
-* React may skip rendering because the new state is `Object.is`-equal to the previous state.
+- `push()` mutates the existing array.
+- The state reference remains the same.
+- React may skip rendering because the new state is `Object.is`-equal to the previous state.
 
 Correct implementation:
 
-```jsx
+```js
 import { useState } from "react";
 
 function UserList() {
-  const [users, setUsers] = useState([
-    { id: 1, name: "John" }
-  ]);
+  const [users, setUsers] = useState([{ id: 1, name: "John" }]);
 
   function updateUser() {
-    setUsers((previousUsers) => [
-      ...previousUsers,
-      { id: 2, name: "Alex" }
-    ]);
+    setUsers((previousUsers) => [...previousUsers, { id: 2, name: "Alex" }]);
   }
 
   return (
@@ -701,9 +687,7 @@ function UserList() {
         <p key={user.id}>{user.name}</p>
       ))}
 
-      <button onClick={updateUser}>
-        Add User
-      </button>
+      <button onClick={updateUser}>Add User</button>
     </div>
   );
 }
@@ -737,8 +721,8 @@ setUser((previousUser) => ({
   ...previousUser,
   address: {
     ...previousUser.address,
-    city: "Mumbai"
-  }
+    city: "Mumbai",
+  },
 }));
 ```
 
@@ -749,13 +733,11 @@ Here, both the outer object and nested address object receive new references.
 ```js
 const API_CONFIG = {
   baseURL: "/api",
-  timeout: 5000
+  timeout: 5000,
 };
 
 async function fetchUsers() {
-  const response = await fetch(
-    `${API_CONFIG.baseURL}/users`
-  );
+  const response = await fetch(`${API_CONFIG.baseURL}/users`);
 
   return response.json();
 }
@@ -853,8 +835,8 @@ push mutates the existing array without reassigning the const binding.
 
 const x = 10;\
 {\
-  const x = 20;\
-  console.log(x);\
+ const x = 20;\
+ console.log(x);\
 }\
 console.log(x);
 
@@ -890,7 +872,7 @@ The assignment attempts to replace the constant binding.
 **5. What is the output?**
 
 const user = Object.freeze({\
-  address: { city: 'Pune' }\
+ address: { city: 'Pune' }\
 });\
 user.address.city = 'Mumbai';\
 console.log(user.address.city);
@@ -929,17 +911,17 @@ You can use this response in a senior React developer interview:
 
 ## **14. Final revision checklist**
 
-* `const` is block-scoped.
-* Initialization is mandatory.
-* Reassignment is not allowed.
-* Redeclaration in the same scope is not allowed.
-* `const` is hoisted but has TDZ behavior.
-* Object properties can still be mutated.
-* Arrays can still be mutated.
-* `Object.freeze()` provides shallow immutability.
-* Deep freezing requires additional handling.
-* `const` works with destructuring.
-* `const` works with `for...of` and `for...in`.
-* React state should be updated immutably.
+- `const` is block-scoped.
+- Initialization is mandatory.
+- Reassignment is not allowed.
+- Redeclaration in the same scope is not allowed.
+- `const` is hoisted but has TDZ behavior.
+- Object properties can still be mutated.
+- Arrays can still be mutated.
+- `Object.freeze()` provides shallow immutability.
+- Deep freezing requires additional handling.
+- `const` works with destructuring.
+- `const` works with `for...of` and `for...in`.
+- React state should be updated immutably.
 
 **The key senior-level takeaway:** `const` protects the identity of a binding, not the mutability of the value it references. In React, combine `const` with immutable state-update patterns to build predictable and maintainable components.

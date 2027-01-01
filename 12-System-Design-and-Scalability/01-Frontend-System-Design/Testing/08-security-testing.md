@@ -35,11 +35,11 @@ XSS occurs when malicious JavaScript is injected and executed inside a user's br
 
 Ensure that dynamic user content is sanitized before hitting dangerous browser sinks:
 
-* **Dangerous DOM Sinks:** `innerHTML`, `outerHTML`, `document.write()`, `eval()`, `dangerouslySetInnerHTML` (React).
+- **Dangerous DOM Sinks:** `innerHTML`, `outerHTML`, `document.write()`, `eval()`, `dangerouslySetInnerHTML` (React).
 
 #### Bad Pattern (Vulnerable to XSS)
 
-```tsx
+```js
 // VULNERABLE: Direct HTML injection without sanitization
 export const UserBio = ({ bioHtml }: { bioHtml: string }) => {
   return <div dangerouslySetInnerHTML={{ __html: bioHtml }} />;
@@ -51,7 +51,7 @@ export const UserBio = ({ bioHtml }: { bioHtml: string }) => {
 
 Sanitize dynamic input using libraries like **DOMPurify** before rendering.
 
-```tsx
+```js
 // src/components/UserBio.tsx
 import DOMPurify from 'dompurify';
 
@@ -75,7 +75,7 @@ describe('UserBio Security Sanity Tests', () => {
     render(<UserBio bioHtml={maliciousPayload} />);
 
     const img = screen.getByRole('img', { hidden: true });
-    
+
     // Verify that the dangerous event handler attribute was stripped by DOMPurify
     expect(img).not.toHaveAttribute('onerror');
     expect(screen.getByText('Hello')).toBeInTheDocument();
@@ -105,23 +105,26 @@ Content-Security-Policy: default-src 'self'; script-src 'self' https://trusted.c
 
 ```typescript
 // tests/security-headers.spec.ts
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
 
-test('verify application enforces strict security headers', async ({ page }) => {
-  const response = await page.goto('/');
+test("verify application enforces strict security headers", async ({
+  page,
+}) => {
+  const response = await page.goto("/");
   const headers = response?.headers();
 
   // 1. Assert Strict Content-Security-Policy is set
-  expect(headers?.['content-security-policy']).toBeDefined();
-  expect(headers?.['content-security-policy']).toContain("object-src 'none'");
+  expect(headers?.["content-security-policy"]).toBeDefined();
+  expect(headers?.["content-security-policy"]).toContain("object-src 'none'");
 
   // 2. Prevent Clickjacking Attacks (X-Frame-Options)
-  expect(headers?.['x-frame-options'] || headers?.['content-security-policy']).toMatch(/DENY|SAMEORIGIN|frame-ancestors 'none'/);
+  expect(
+    headers?.["x-frame-options"] || headers?.["content-security-policy"],
+  ).toMatch(/DENY|SAMEORIGIN|frame-ancestors 'none'/);
 
   // 3. Prevent MIME-type Sniffing
-  expect(headers?.['x-content-type-options']).toBe('nosniff');
+  expect(headers?.["x-content-type-options"]).toBe("nosniff");
 });
-
 ```
 
 ---
@@ -149,21 +152,24 @@ Ensure sensitive session variables do not leak into `window` state or local stor
 
 ```typescript
 // tests/session-security.spec.ts
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
 
-test('verify sensitive auth tokens are not exposed in localStorage', async ({ page }) => {
-  await page.goto('/dashboard');
+test("verify sensitive auth tokens are not exposed in localStorage", async ({
+  page,
+}) => {
+  await page.goto("/dashboard");
 
   // Evaluate local and session storage values
   const localStorageKeys = await page.evaluate(() => Object.keys(localStorage));
-  const sessionStorageKeys = await page.evaluate(() => Object.keys(sessionStorage));
+  const sessionStorageKeys = await page.evaluate(() =>
+    Object.keys(sessionStorage),
+  );
 
   // Assert JWT or session secrets are not stored in insecure Web Storage
-  expect(localStorageKeys).not.toContain('jwt');
-  expect(localStorageKeys).not.toContain('access_token');
-  expect(sessionStorageKeys).not.toContain('bearer_token');
+  expect(localStorageKeys).not.toContain("jwt");
+  expect(localStorageKeys).not.toContain("access_token");
+  expect(sessionStorageKeys).not.toContain("bearer_token");
 });
-
 ```
 
 ---
@@ -182,7 +188,7 @@ name: Security Supply Chain Audit
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
 
 jobs:
@@ -194,7 +200,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
 
       # 1. Audit NPM dependencies for known CVEs
       - name: Execute NPM Audit
@@ -205,7 +211,6 @@ jobs:
         uses: snyk/actions/node@master
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-
 ```
 
 ---

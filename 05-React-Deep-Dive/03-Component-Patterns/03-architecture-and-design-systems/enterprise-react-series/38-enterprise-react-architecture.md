@@ -4,7 +4,7 @@
 
 Enterprise React architecture is about organizing an application so that it remains **scalable, maintainable, testable, reusable, and easy to extend** as the number of features and developers increases.
 
-For a senior React developer, the important question is not just *where should a component live?* It is:
+For a senior React developer, the important question is not just _where should a component live?_ It is:
 
 > How do we structure a React application so that business logic, UI, API communication, and state management remain independent and easy to maintain?
 
@@ -142,16 +142,14 @@ REST APIs, HTTP client, storage, external integrations
 
 Displays investment information.
 
-```jsx
+```js
 function InvestmentDashboard() {
   const { investments, loading, error } = useInvestments();
 
   if (loading) return <p>Loading investments...</p>;
   if (error) return <p>Unable to load investments.</p>;
 
-  return (
-    <InvestmentList investments={investments} />
-  );
+  return <InvestmentList investments={investments} />;
 }
 ```
 
@@ -222,7 +220,7 @@ Contains business rules independently of React.
 export function calculateTotalInvestment(investments) {
   return investments.reduce(
     (total, investment) => total + investment.amount,
-    0
+    0,
   );
 }
 ```
@@ -283,7 +281,7 @@ Suppose the business requirement is to calculate the total value of a customer's
 export function calculatePortfolioValue(investments) {
   return investments.reduce(
     (total, investment) => total + investment.currentValue,
-    0
+    0,
   );
 }
 ```
@@ -315,10 +313,7 @@ export class InvestmentRepositoryImpl {
   }
 
   async getInvestments(signal) {
-    const response = await this.apiClient.get(
-      "/investments",
-      { signal }
-    );
+    const response = await this.apiClient.get("/investments", { signal });
 
     return response.data;
   }
@@ -340,11 +335,9 @@ export function createGetInvestments(repository) {
 **Step 5: Connect everything in the application composition root**
 
 ```js
-const investmentRepository =
-  new InvestmentRepositoryImpl(apiClient);
+const investmentRepository = new InvestmentRepositoryImpl(apiClient);
 
-export const getInvestments =
-  createGetInvestments(investmentRepository);
+export const getInvestments = createGetInvestments(investmentRepository);
 ```
 
 The React layer can now call `getInvestments()` without knowing which HTTP client or repository implementation is being used.
@@ -367,13 +360,13 @@ However, enterprise-level reusability is not just about creating a component tha
 
 ### **Example: Reusable Button**
 
-```jsx
+```js
 function Button({
   children,
   variant = "primary",
   disabled = false,
   onClick,
-  type = "button"
+  type = "button",
 }) {
   return (
     <button
@@ -392,7 +385,7 @@ export default Button;
 
 Usage:
 
-```jsx
+```js
 <Button onClick={handleSave}>
   Save Investment
 </Button>
@@ -436,22 +429,18 @@ function DataTable({ columns, data, getRowKey }) {
 
 Usage:
 
-```jsx
+```js
 const columns = [
   { key: "name", label: "Investment Name" },
   { key: "amount", label: "Amount" },
   {
     key: "status",
     label: "Status",
-    render: (status) => <strong>{status}</strong>
-  }
+    render: (status) => <strong>{status}</strong>,
+  },
 ];
 
-<DataTable
-  columns={columns}
-  data={investments}
-  getRowKey={(row) => row.id}
-/>;
+<DataTable columns={columns} data={investments} getRowKey={(row) => row.id} />;
 ```
 
 ### **Component design principles**
@@ -500,7 +489,7 @@ function useApi(url) {
         setError(null);
 
         const response = await fetch(url, {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -535,11 +524,7 @@ Usage:
 
 ```js
 function CustomerList() {
-  const {
-    data: customers,
-    loading,
-    error
-  } = useApi("/api/customers");
+  const { data: customers, loading, error } = useApi("/api/customers");
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Something went wrong.</p>;
@@ -609,7 +594,7 @@ const BASE_URL = "/api";
 export async function apiGet(endpoint, signal) {
   const response = await fetch(`${BASE_URL}${endpoint}`, {
     signal,
-    credentials: "include"
+    credentials: "include",
   });
 
   if (!response.ok) {
@@ -707,15 +692,12 @@ Not every state belongs in Redux or Context. First identify the type of state an
 
 Use when state belongs to one component.
 
-```jsx
+```js
 function InvestmentFilter() {
   const [status, setStatus] = useState("active");
 
   return (
-    <select
-      value={status}
-      onChange={(event) => setStatus(event.target.value)}
-    >
+    <select value={status} onChange={(event) => setStatus(event.target.value)}>
       <option value="active">Active</option>
       <option value="closed">Closed</option>
     </select>
@@ -727,14 +709,14 @@ function InvestmentFilter() {
 
 Use when multiple related state transitions are involved.
 
-```jsx
+```js
 import { useReducer } from "react";
 
 const initialState = {
   step: 1,
   customer: null,
   goals: [],
-  completed: false
+  completed: false,
 };
 
 function wizardReducer(state, action) {
@@ -742,25 +724,25 @@ function wizardReducer(state, action) {
     case "SET_CUSTOMER":
       return {
         ...state,
-        customer: action.payload
+        customer: action.payload,
       };
 
     case "SET_GOALS":
       return {
         ...state,
-        goals: action.payload
+        goals: action.payload,
       };
 
     case "NEXT_STEP":
       return {
         ...state,
-        step: state.step + 1
+        step: state.step + 1,
       };
 
     case "COMPLETE":
       return {
         ...state,
-        completed: true
+        completed: true,
       };
 
     default:
@@ -769,15 +751,10 @@ function wizardReducer(state, action) {
 }
 
 function FinancialWizard() {
-  const [state, dispatch] = useReducer(
-    wizardReducer,
-    initialState
-  );
+  const [state, dispatch] = useReducer(wizardReducer, initialState);
 
   return (
-    <button onClick={() => dispatch({ type: "NEXT_STEP" })}>
-      Next Step
-    </button>
+    <button onClick={() => dispatch({ type: "NEXT_STEP" })}>Next Step</button>
   );
 }
 ```
@@ -788,7 +765,7 @@ Context is useful for sharing values across a component tree without passing pro
 
 Example: theme or authenticated user information.
 
-```jsx
+```js
 import { createContext, useContext } from "react";
 
 const AuthContext = createContext(null);
@@ -796,11 +773,7 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const user = { id: 1, role: "advisor" };
 
-  return (
-    <AuthContext.Provider value={user}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={user}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
@@ -820,7 +793,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const investmentSlice = createSlice({
   name: "investments",
   initialState: {
-    selectedInvestment: null
+    selectedInvestment: null,
   },
   reducers: {
     setSelectedInvestment(state, action) {
@@ -829,14 +802,12 @@ const investmentSlice = createSlice({
 
     clearSelectedInvestment(state) {
       state.selectedInvestment = null;
-    }
-  }
+    },
+  },
 });
 
-export const {
-  setSelectedInvestment,
-  clearSelectedInvestment
-} = investmentSlice.actions;
+export const { setSelectedInvestment, clearSelectedInvestment } =
+  investmentSlice.actions;
 
 export default investmentSlice.reducer;
 ```
@@ -862,11 +833,7 @@ For example, TanStack Query:
 import { useQuery } from "@tanstack/react-query";
 
 function InvestmentList() {
-  const {
-    data,
-    isPending,
-    isError
-  } = useQuery({
+  const { data, isPending, isError } = useQuery({
     queryKey: ["investments"],
     queryFn: async () => {
       const response = await fetch("/api/investments");
@@ -876,7 +843,7 @@ function InvestmentList() {
       }
 
       return response.json();
-    }
+    },
   });
 
   if (isPending) return <p>Loading...</p>;
@@ -922,7 +889,7 @@ The domain layer can independently calculate portfolio values, validate business
 
 ## **9. Choosing the Right State Management Approach**
 
-A common senior-level interview question is: *Why would you choose Redux over Context or useState?*
+A common senior-level interview question is: _Why would you choose Redux over Context or useState?_
 
 Here is a practical comparison:
 
@@ -980,7 +947,7 @@ describe("calculatePortfolioValue", () => {
     const investments = [
       { currentValue: 10000 },
       { currentValue: 20000 },
-      { currentValue: 15000 }
+      { currentValue: 15000 },
     ];
 
     expect(calculatePortfolioValue(investments)).toBe(45000);
@@ -1027,21 +994,27 @@ Use mocked API responses rather than relying on a live backend in ordinary autom
 1. **Understand the existing application**
 
    Identify business features, routes, dependencies, API calls, state ownership, and critical user journeys.
+
 2. **Introduce feature-based modules**
 
    Organize customers, investments, transactions, reports, and authentication separately.
+
 3. **Extract reusable components**
 
    Create common buttons, modals, tables, loaders, and form controls.
+
 4. **Separate business logic**
 
    Move financial calculations and validation rules out of JSX.
+
 5. **Introduce service and application layers**
 
    Centralize API operations and coordinate workflows through hooks or use cases.
+
 6. **Review state management**
 
    Separate local UI state, shared client state, URL state, and server state.
+
 7. **Add automated tests and refactor incrementally**
 
    Protect existing behavior before changing important modules. Measure performance rather than assuming a refactor has improved it.
@@ -1217,4 +1190,3 @@ Components directly access databases
 **Correct answer: Dependencies point toward business rules**
 
 Business rules should not depend on external implementation details.
-

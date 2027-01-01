@@ -2,7 +2,7 @@
 
 If video opens inside a modal:
 
-```jsx
+```js
 <Tab>
 ```
 
@@ -10,11 +10,10 @@ should stay within modal controls.
 
 Use:
 
-```jsx
-focus-trap-react
+```js
+focus - trap - react;
 ```
 
 or custom focus trapping.
 
-***
-
+---

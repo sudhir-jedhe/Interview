@@ -4,8 +4,15 @@ A responsive card built with container queries adapts smoothly whether it is pla
 
 ### Component Implementation (React / JSX)
 
-```jsx
-export function PostCard({ title, category, author, readTime, date, imageSrc }) {
+```js
+export function PostCard({
+  title,
+  category,
+  author,
+  readTime,
+  date,
+  imageSrc,
+}) {
   return (
     /* 1. Establish the container boundary */
     <div className="@container">
@@ -14,7 +21,6 @@ export function PostCard({ title, category, author, readTime, date, imageSrc }) 
              - Side-by-side row at container width ≥ 384px (@sm:)
              - Wide horizontal layout with larger padding at ≥ 576px (@xl:) */}
       <article className="flex flex-col @sm:flex-row gap-4 p-4 @xl:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-        
         {/* Image: fixed aspect square on stacked, fixed size on wide */}
         <div className="w-full @sm:w-36 @xl:w-48 shrink-0 aspect-video @sm:aspect-square overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
           <img
@@ -44,7 +50,8 @@ export function PostCard({ title, category, author, readTime, date, imageSrc }) 
 
             {/* Excerpt appears only when the container is wide enough (≥ 448px) */}
             <p className="hidden @md:block mt-2 text-sm text-slate-600 dark:text-slate-300 line-clamp-2">
-              Learn how to leverage container queries directly in your Tailwind v4 projects to build robust, drop-in components.
+              Learn how to leverage container queries directly in your Tailwind
+              v4 projects to build robust, drop-in components.
             </p>
           </div>
 
@@ -58,7 +65,6 @@ export function PostCard({ title, category, author, readTime, date, imageSrc }) 
     </div>
   );
 }
-
 ```
 
 ---
@@ -67,7 +73,7 @@ export function PostCard({ title, category, author, readTime, date, imageSrc }) 
 
 Because the component manages its own responsiveness, you can reuse the exact same `<PostCard/>` component across varying slot sizes on the same page:
 
-```jsx
+```js
 export default function PageLayout() {
   const post = {
     title: "Building Micro-Layouts with Modern CSS",
@@ -75,7 +81,7 @@ export default function PageLayout() {
     author: "Jane Doe",
     readTime: "4 min read",
     date: "Aug 2026",
-    imageSrc: "/preview.jpg"
+    imageSrc: "/preview.jpg",
   };
 
   return (
@@ -94,13 +100,12 @@ export default function PageLayout() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Takeaways
 
-* **Zero Page-Level Media Queries:** You don't need distinct `<SidebarPostCard/>` and `<FeedPostCard/>` components.
-* **Granular Visibility:** Elements like excerpts and secondary meta can be toggled using `@md:block` or `@md:hidden` relative to parent container space.
-* **Component Encapsulation:** The component handles its own layout transitions without knowing where it will be placed in the DOM hierarchy.
+- **Zero Page-Level Media Queries:** You don't need distinct `<SidebarPostCard/>` and `<FeedPostCard/>` components.
+- **Granular Visibility:** Elements like excerpts and secondary meta can be toggled using `@md:block` or `@md:hidden` relative to parent container space.
+- **Component Encapsulation:** The component handles its own layout transitions without knowing where it will be placed in the DOM hierarchy.

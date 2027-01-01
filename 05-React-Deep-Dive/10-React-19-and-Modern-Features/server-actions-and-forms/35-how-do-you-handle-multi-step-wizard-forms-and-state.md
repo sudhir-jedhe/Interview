@@ -10,9 +10,9 @@ Define a state type that holds the active step, all accumulated form values, and
 
 ```typescript
 // app/actions/wizard.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
+import { z } from "zod";
 
 export interface WizardState {
   currentStep: number;
@@ -30,24 +30,24 @@ export interface WizardState {
 }
 
 const Step1Schema = z.object({
-  fullName: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Invalid email address'),
+  fullName: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
 });
 
 const Step2Schema = z.object({
-  address: z.string().min(5, 'Address is too short'),
-  city: z.string().min(2, 'City is required'),
-  zipCode: z.string().regex(/^\d{5,6}$/, 'Must be a valid zip code'),
+  address: z.string().min(5, "Address is too short"),
+  city: z.string().min(2, "City is required"),
+  zipCode: z.string().regex(/^\d{5,6}$/, "Must be a valid zip code"),
 });
 
 export async function wizardAction(
   prevState: WizardState,
-  formData: FormData
+  formData: FormData,
 ): Promise<WizardState> {
-  const intent = formData.get('intent') as 'next' | 'back' | 'submit';
+  const intent = formData.get("intent") as "next" | "back" | "submit";
 
   // Handle navigating backwards without validation
-  if (intent === 'back') {
+  if (intent === "back") {
     return {
       ...prevState,
       currentStep: Math.max(1, prevState.currentStep - 1),
@@ -58,8 +58,8 @@ export async function wizardAction(
   // Handle Step 1: Account Info
   if (prevState.currentStep === 1) {
     const rawData = {
-      fullName: formData.get('fullName') as string,
-      email: formData.get('email') as string,
+      fullName: formData.get("fullName") as string,
+      email: formData.get("email") as string,
     };
 
     const parsed = Step1Schema.safeParse(rawData);
@@ -80,9 +80,9 @@ export async function wizardAction(
   // Handle Step 2: Shipping & Final Submission
   if (prevState.currentStep === 2) {
     const rawData = {
-      address: formData.get('address') as string,
-      city: formData.get('city') as string,
-      zipCode: formData.get('zipCode') as string,
+      address: formData.get("address") as string,
+      city: formData.get("city") as string,
+      zipCode: formData.get("zipCode") as string,
     };
 
     const parsed = Step2Schema.safeParse(rawData);
@@ -108,7 +108,6 @@ export async function wizardAction(
 
   return prevState;
 }
-
 ```
 
 ---
@@ -117,7 +116,7 @@ export async function wizardAction(
 
 Use `useActionState` to drive step transitions, and sync the state with `sessionStorage` so refreshing the browser preserves the user's progress.
 
-```tsx
+```js
 // app/components/WizardForm.tsx
 'use client';
 
@@ -295,8 +294,7 @@ function WizardFormInner({ initialState }: { initialState: WizardState }) {
 
 ### 3. Key Architecture Highlights
 
-* **Intent-Driven Dispatching:** By giving `<button>` elements `name="intent"` and values like `"next"` or `"back"`, the Server Action knows whether to validate forward or retreat backward without client-side JS event handlers.
-* **Server-Validated Steps:** Intermediate steps are validated on the server before incrementing `currentStep`. Users cannot jump ahead by manipulating HTML.
-* **Accumulated State Retained:** Each step merges new valid values into `prevState.data`, ensuring earlier inputs are never lost when moving between steps.
-* **Automatic Storage Cleanup:** On completion (`state.isCompleted === true`), `sessionStorage` is cleared automatically.
-  
+- **Intent-Driven Dispatching:** By giving `<button>` elements `name="intent"` and values like `"next"` or `"back"`, the Server Action knows whether to validate forward or retreat backward without client-side JS event handlers.
+- **Server-Validated Steps:** Intermediate steps are validated on the server before incrementing `currentStep`. Users cannot jump ahead by manipulating HTML.
+- **Accumulated State Retained:** Each step merges new valid values into `prevState.data`, ensuring earlier inputs are never lost when moving between steps.
+- **Automatic Storage Cleanup:** On completion (`state.isCompleted === true`), `sessionStorage` is cleared automatically.

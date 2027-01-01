@@ -1,9 +1,9 @@
 # A DOM ref used to imperatively focus an input
 
-```tsx
+```js
 // Snippet: useRef<HTMLInputElement>(null) + optional chaining on .current
 function AutoFocusInput() {
-  const ref = useRef<HTMLInputElement>(null);
+  const ref = useRef < HTMLInputElement > null;
 
   useEffect(() => {
     ref.current?.focus();

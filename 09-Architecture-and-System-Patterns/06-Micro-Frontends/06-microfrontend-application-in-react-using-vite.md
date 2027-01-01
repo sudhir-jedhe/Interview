@@ -36,40 +36,39 @@ The Remote MFE exposes specific components (e.g., `Header`, `Button`, or entire 
 
 ```typescript
 // apps/remote-app/vite.config.ts
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import { federation } from '@module-federation/vite';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { federation } from "@module-federation/vite";
 
 export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: 'remote_app',
-      filename: 'remoteEntry.js',
+      name: "remote_app",
+      filename: "remoteEntry.js",
       exposes: {
-        './Header': './src/components/Header.tsx',
-        './UserProfile': './src/components/UserProfile.tsx',
+        "./Header": "./src/components/Header.tsx",
+        "./UserProfile": "./src/components/UserProfile.tsx",
       },
       shared: {
         react: { singleton: true },
-        'react-dom': { singleton: true },
+        "react-dom": { singleton: true },
       },
     }),
   ],
   server: {
     port: 3001,
-    origin: 'http://localhost:3001',
+    origin: "http://localhost:3001",
   },
   build: {
-    target: 'chrome89', // Target modern browsers for top-level await support
+    target: "chrome89", // Target modern browsers for top-level await support
   },
 });
-
 ```
 
 #### The Exposed Component (`apps/remote-app/src/components/Header.tsx`)
 
-```tsx
+```js
 import React from 'react';
 
 export default function Header({ title }: { title: string }) {
@@ -90,29 +89,30 @@ The Host (Shell) app registers remote entry points so it can load components acr
 
 ```typescript
 // apps/host-app/vite.config.ts
-import { defineConfig, loadEnv } from 'vite';
-import react from '@vitejs/plugin-react';
-import { federation } from '@module-federation/vite';
+import { defineConfig, loadEnv } from "vite";
+import react from "@vitejs/plugin-react";
+import { federation } from "@module-federation/vite";
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '');
-  const remoteUrl = env.VITE_REMOTE_APP_URL || 'http://localhost:3001/remoteEntry.js';
+  const env = loadEnv(mode, process.cwd(), "");
+  const remoteUrl =
+    env.VITE_REMOTE_APP_URL || "http://localhost:3001/remoteEntry.js";
 
   return {
     plugins: [
       react(),
       federation({
-        name: 'host_app',
+        name: "host_app",
         remotes: {
           remote_app: {
-            type: 'module',
-            name: 'remote_app',
+            type: "module",
+            name: "remote_app",
             entry: remoteUrl,
           },
         },
         shared: {
           react: { singleton: true },
-          'react-dom': { singleton: true },
+          "react-dom": { singleton: true },
         },
       }),
     ],
@@ -120,11 +120,10 @@ export default defineConfig(({ mode }) => {
       port: 3000,
     },
     build: {
-      target: 'chrome89',
+      target: "chrome89",
     },
   };
 });
-
 ```
 
 ---
@@ -135,16 +134,15 @@ Because the TypeScript compiler in `host-app` doesn't natively know about remote
 
 ```typescript
 // apps/host-app/src/remotes.d.ts
-declare module 'remote_app/Header' {
+declare module "remote_app/Header" {
   const Header: React.ComponentType<{ title: string }>;
   export default Header;
 }
 
-declare module 'remote_app/UserProfile' {
+declare module "remote_app/UserProfile" {
   const UserProfile: React.ComponentType;
   export default UserProfile;
 }
-
 ```
 
 ---
@@ -153,12 +151,12 @@ declare module 'remote_app/UserProfile' {
 
 Use `React.lazy` and `<Suspense>` to load the remote module dynamically.
 
-```tsx
+```js
 // apps/host-app/src/App.tsx
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense } from "react";
 
 // Dynamically import component from Remote MFE
-const RemoteHeader = lazy(() => import('remote_app/Header'));
+const RemoteHeader = lazy(() => import("remote_app/Header"));
 
 export default function App() {
   return (
@@ -170,13 +168,12 @@ export default function App() {
         <RemoteHeader title="Welcome to Micro-Frontend Architecture" />
       </Suspense>
 
-      <main style={{ padding: '2rem' }}>
+      <main style={{ padding: "2rem" }}>
         <p>This section is rendered locally by the Host app.</p>
       </main>
     </div>
   );
 }
-
 ```
 
 ---
@@ -191,8 +188,7 @@ npm run dev
 
 ```
 
-*(Running on `http://localhost:3001`)*
-2. **Start the Host App:**
+_(Running on `http://localhost:3001`)_ 2. **Start the Host App:**
 
 ```bash
 cd apps/host-app
@@ -200,8 +196,7 @@ npm run dev
 
 ```
 
-*(Running on `http://localhost:3000`)*
-3. Open `http://localhost:3000` in your browser. The Host shell will fetch `http://localhost:3001/remoteEntry.js` and render `RemoteHeader` seamlessly.
+_(Running on `http://localhost:3000`)_ 3. Open `http://localhost:3000` in your browser. The Host shell will fetch `http://localhost:3001/remoteEntry.js` and render `RemoteHeader` seamlessly.
 
 ---
 

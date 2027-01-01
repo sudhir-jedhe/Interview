@@ -1,7 +1,7 @@
 In Front-End System Design, protecting against iframe-related security risks revolves around defending against two main vectors:
 
-1. **Clickjacking (UI Redressing):** Preventing malicious third-party websites from embedding *your* application inside an `<iframe>` to trick users into performing unintended actions.
-2. **Untrusted Frame Execution:** Safely embedding *third-party* content inside your application without exposing your domain's cookies, DOM, or local storage to script injection or sandbox escapes.
+1. **Clickjacking (UI Redressing):** Preventing malicious third-party websites from embedding _your_ application inside an `<iframe>` to trick users into performing unintended actions.
+2. **Untrusted Frame Execution:** Safely embedding _third-party_ content inside your application without exposing your domain's cookies, DOM, or local storage to script injection or sandbox escapes.
 
 An end-to-end frontend system design addresses both incoming and outgoing frame protections across multiple layers:
 
@@ -51,8 +51,8 @@ Clickjacking works by overlaying an invisible `<iframe>` of your application ove
 
 Defense headers **must** be set by your infrastructure layer (Nginx, Cloudflare, Next.js Middleware, CDN) on all HTML responses:
 
-* **`Content-Security-Policy: frame-ancestors` (Modern Standard):**
-Defines exactly which origins are allowed to frame your site.
+- **`Content-Security-Policy: frame-ancestors` (Modern Standard):**
+  Defines exactly which origins are allowed to frame your site.
 
 ```http
 # Block ALL framing of your app completely
@@ -66,8 +66,8 @@ Content-Security-Policy: frame-ancestors 'self' https://trustedpartner.com;
 
 ```
 
-* **`X-Frame-Options` (Legacy Browser Fallback):**
-Used for older browsers that do not support CSP level 2/3.
+- **`X-Frame-Options` (Legacy Browser Fallback):**
+  Used for older browsers that do not support CSP level 2/3.
 
 ```http
 # Completely forbid framing
@@ -90,13 +90,15 @@ If your application is served in environments where HTTP headers cannot be modif
 <head>
   <style id="antiClickjack">
     /* Hide the document body by default */
-    body { display: none !important; }
+    body {
+      display: none !important;
+    }
   </style>
   <script>
     // Verify if current window is the top-level browsing context
     if (self === top) {
       // Not framed: reveal the body
-      var style = document.getElementById('antiClickjack');
+      var style = document.getElementById("antiClickjack");
       if (style) style.parentNode.removeChild(style);
     } else {
       // Framed: break out of the frame or clear top window
@@ -104,7 +106,6 @@ If your application is served in environments where HTTP headers cannot be modif
     }
   </script>
 </head>
-
 ```
 
 ---
@@ -125,7 +126,6 @@ Never use an un-sandboxed `<iframe>`. Always apply the `sandbox` attribute, whic
   loading="lazy"
   title="Third Party Widget"
 ></iframe>
-
 ```
 
 ### Critical Sandbox Rules Matrix
@@ -164,7 +164,6 @@ Only delegate access to specific features if strictly required by the iframe com
   sandbox="allow-scripts allow-forms"
   allow="camera 'src'"
 ></iframe>
-
 ```
 
 ---
@@ -178,14 +177,13 @@ When your host page must communicate with an embedded `<iframe>`, enforce strict
 Always pass an explicit `targetOrigin` instead of `*`:
 
 ```javascript
-const iframeEl = document.getElementById('my-frame');
+const iframeEl = document.getElementById("my-frame");
 
 // SAFE: Sends payload ONLY if the iframe matches targetOrigin
 iframeEl.contentWindow.postMessage(
-  { type: 'SET_THEME', theme: 'dark' },
-  'https://trusted-widget.com' // Never pass '*'
+  { type: "SET_THEME", theme: "dark" },
+  "https://trusted-widget.com", // Never pass '*'
 );
-
 ```
 
 ### Host Page (Receiving Messages)
@@ -193,20 +191,22 @@ iframeEl.contentWindow.postMessage(
 Always validate `event.origin` before processing the payload:
 
 ```javascript
-window.addEventListener('message', (event) => {
+window.addEventListener("message", (event) => {
   // 1. Verify message origin
-  if (event.origin !== 'https://trusted-widget.com') {
-    console.warn('Rejected postMessage from unauthorized origin:', event.origin);
+  if (event.origin !== "https://trusted-widget.com") {
+    console.warn(
+      "Rejected postMessage from unauthorized origin:",
+      event.origin,
+    );
     return;
   }
 
   // 2. Validate payload structure
   const { type, data } = event.data;
-  if (type === 'PAYMENT_SUCCESS') {
+  if (type === "PAYMENT_SUCCESS") {
     handlePaymentCompletion(data);
   }
 });
-
 ```
 
 ---
@@ -226,9 +226,9 @@ Designing a micro-frontend (MFE) container using **sandboxed `<iframe>` elements
 
 This architecture guarantees that untrusted micro-frontends (e.g., third-party plugins, isolated vendor modules, multi-tenant apps) cannot:
 
-* Access the host app's DOM, `window`, or global variables.
-* Access sensitive cookies, `localStorage`, or `sessionStorage`.
-* Execute unauthorized API calls using the host's credentials.
+- Access the host app's DOM, `window`, or global variables.
+- Access sensitive cookies, `localStorage`, or `sessionStorage`.
+- Execute unauthorized API calls using the host's credentials.
 
 ---
 
@@ -298,10 +298,12 @@ export class HostMessageBroker {
   }
 
   private initListener() {
-    window.addEventListener('message', (event: MessageEvent<BridgeMessage>) => {
+    window.addEventListener("message", (event: MessageEvent<BridgeMessage>) => {
       // 1. Strict Origin Validation
       if (!this.allowedOrigins.has(event.origin)) {
-        console.warn(`[Host Broker] Blocked message from untrusted origin: ${event.origin}`);
+        console.warn(
+          `[Host Broker] Blocked message from untrusted origin: ${event.origin}`,
+        );
         return;
       }
 
@@ -310,14 +312,14 @@ export class HostMessageBroker {
 
       // 2. Helper to reply back to the specific child frame securely
       const reply = (replyPayload: unknown) => {
-        if (event.source && 'postMessage' in event.source) {
+        if (event.source && "postMessage" in event.source) {
           (event.source as Window).postMessage(
             {
               type: `${type}_RESPONSE`,
               payload: replyPayload,
               transactionId,
             },
-            event.origin // Explicit origin target
+            event.origin, // Explicit origin target
           );
         }
       };
@@ -332,14 +334,13 @@ export class HostMessageBroker {
     this.handlers.set(messageType, handler);
   }
 }
-
 ```
 
 ---
 
 ### B. Micro-Frontend Iframe Container Component (`MicroFrontendContainer.tsx`)
 
-```tsx
+```js
 // host/src/components/MicroFrontendContainer.tsx
 import React, { useEffect, useRef } from 'react';
 import { HostMessageBroker } from '../services/HostMessageBroker';
@@ -374,7 +375,7 @@ export const MicroFrontendContainer: React.FC<MfeContainerProps> = ({
         width="100%"
         height="100%"
         style={{ border: 'none' }}
-        /* 
+        /*
           CRITICAL SECURITY ATTRIBUTES:
           - 'allow-scripts': Runs JS execution inside MFE
           - OMIT 'allow-same-origin': Forces MFE into unique null origin, isolating local storage & cookies
@@ -411,7 +412,10 @@ export class MfeBridgeClient {
   /**
    * Sends a request to the host container and waits for an async response
    */
-  public request<TResponse = unknown>(type: string, payload?: unknown): Promise<TResponse> {
+  public request<TResponse = unknown>(
+    type: string,
+    payload?: unknown,
+  ): Promise<TResponse> {
     return new Promise((resolve) => {
       const transactionId = crypto.randomUUID();
 
@@ -419,15 +423,19 @@ export class MfeBridgeClient {
         // Validate host origin response
         if (event.origin !== this.hostOrigin) return;
 
-        const { type: responseType, payload: responsePayload, transactionId: id } = event.data || {};
+        const {
+          type: responseType,
+          payload: responsePayload,
+          transactionId: id,
+        } = event.data || {};
 
         if (responseType === `${type}_RESPONSE` && id === transactionId) {
-          window.removeEventListener('message', responseHandler);
+          window.removeEventListener("message", responseHandler);
           resolve(responsePayload as TResponse);
         }
       };
 
-      window.addEventListener('message', responseHandler);
+      window.addEventListener("message", responseHandler);
 
       // Post message to Parent Host Shell
       window.parent.postMessage(
@@ -436,20 +444,19 @@ export class MfeBridgeClient {
           payload,
           transactionId,
         },
-        this.hostOrigin // Strict target origin restriction
+        this.hostOrigin, // Strict target origin restriction
       );
     });
   }
 }
 
 // Usage inside child MFE:
-const bridge = new MfeBridgeClient('https://app.yourdomain.com');
+const bridge = new MfeBridgeClient("https://app.yourdomain.com");
 
 // Safely fetch configuration from parent host
-bridge.request<{ theme: string }>('GET_USER_THEME').then((config) => {
-  console.log('Applied theme from Host:', config.theme);
+bridge.request<{ theme: string }>("GET_USER_THEME").then((config) => {
+  console.log("Applied theme from Host:", config.theme);
 });
-
 ```
 
 ---

@@ -1,6 +1,6 @@
 # React Example Combining All Three
 
-```jsx
+```js
 function App() {
 
   const handleClick =
@@ -49,5 +49,4 @@ Effects:
 ✅ Custom logic executed
 ```
 
-***
-
+---

@@ -1,4 +1,4 @@
-When building multi-step forms with dynamic branching, steps and validation rules are not linear. A choice in Step 1 (e.g., *Account Type: Individual vs. Business*) alters the required steps, schemas, and backward navigation history.
+When building multi-step forms with dynamic branching, steps and validation rules are not linear. A choice in Step 1 (e.g., _Account Type: Individual vs. Business_) alters the required steps, schemas, and backward navigation history.
 
 The standard architectural pattern models this as a **Directed Acyclic Graph (DAG) State Machine** within a React 19 Server Action using `useActionState` and Zod discriminated validation.
 
@@ -15,9 +15,9 @@ The standard architectural pattern models this as a **Directed Acyclic Graph (DA
 
 ```
 
-* **Dynamic History Stack:** Going "Back" pops the previous step from an explicit history stack rather than subtracting an index counter.
-* **Orphan Data Pruning:** If a user backtracks and changes a root branching field, stale attributes belonging to abandoned branches are stripped before validation.
-* **Isolated Step Validation:** Intermediate steps validate only their active branch schema, while the final step runs an end-to-end discriminated union.
+- **Dynamic History Stack:** Going "Back" pops the previous step from an explicit history stack rather than subtracting an index counter.
+- **Orphan Data Pruning:** If a user backtracks and changes a root branching field, stale attributes belonging to abandoned branches are stripped before validation.
+- **Isolated Step Validation:** Intermediate steps validate only their active branch schema, while the final step runs an end-to-end discriminated union.
 
 ---
 
@@ -25,45 +25,48 @@ The standard architectural pattern models this as a **Directed Acyclic Graph (DA
 
 ```typescript
 // types/dynamic-branch-wizard.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 export type StepId =
-  | 'ACCOUNT_TYPE'
-  | 'INDIVIDUAL_KYC'
-  | 'BUSINESS_KYC'
-  | 'BUSINESS_OWNERSHIP'
-  | 'REVIEW';
+  | "ACCOUNT_TYPE"
+  | "INDIVIDUAL_KYC"
+  | "BUSINESS_KYC"
+  | "BUSINESS_OWNERSHIP"
+  | "REVIEW";
 
 export const AccountTypeSchema = z.object({
-  accountType: z.enum(['INDIVIDUAL', 'BUSINESS']),
-  email: z.string().email('Valid email is required'),
+  accountType: z.enum(["INDIVIDUAL", "BUSINESS"]),
+  email: z.string().email("Valid email is required"),
 });
 
 export const IndividualKycSchema = z.object({
-  legalFullName: z.string().min(2, 'Full name is required'),
-  nationalIdNumber: z.string().min(4, 'National ID is required'),
+  legalFullName: z.string().min(2, "Full name is required"),
+  nationalIdNumber: z.string().min(4, "National ID is required"),
 });
 
 export const BusinessKycSchema = z.object({
-  legalEntityName: z.string().min(2, 'Entity name is required'),
-  taxIdentificationNumber: z.string().min(4, 'Tax ID is required'),
+  legalEntityName: z.string().min(2, "Entity name is required"),
+  taxIdentificationNumber: z.string().min(4, "Tax ID is required"),
 });
 
 export const BusinessOwnershipSchema = z.object({
-  ultimateBeneficiary: z.string().min(2, 'Beneficiary name is required'),
-  ownershipPercentage: z.coerce.number().min(1).max(100, 'Must be between 1 and 100'),
+  ultimateBeneficiary: z.string().min(2, "Beneficiary name is required"),
+  ownershipPercentage: z.coerce
+    .number()
+    .min(1)
+    .max(100, "Must be between 1 and 100"),
 });
 
 // Final Master Schema (Discriminated Union)
-export const MasterOnboardingSchema = z.discriminatedUnion('accountType', [
+export const MasterOnboardingSchema = z.discriminatedUnion("accountType", [
   z.object({
-    accountType: z.literal('INDIVIDUAL'),
+    accountType: z.literal("INDIVIDUAL"),
     email: z.string().email(),
     legalFullName: z.string().min(2),
     nationalIdNumber: z.string().min(4),
   }),
   z.object({
-    accountType: z.literal('BUSINESS'),
+    accountType: z.literal("BUSINESS"),
     email: z.string().email(),
     legalEntityName: z.string().min(2),
     taxIdentificationNumber: z.string().min(4),
@@ -73,7 +76,7 @@ export const MasterOnboardingSchema = z.discriminatedUnion('accountType', [
 ]);
 
 export type OnboardingData = {
-  accountType?: 'INDIVIDUAL' | 'BUSINESS';
+  accountType?: "INDIVIDUAL" | "BUSINESS";
   email?: string;
   legalFullName?: string;
   nationalIdNumber?: string;
@@ -91,7 +94,6 @@ export interface WizardState {
   fieldErrors?: Record<string, string[]>;
   isComplete?: boolean;
 }
-
 ```
 
 ---
@@ -102,20 +104,22 @@ Encapsulate step routing and cleanup functions:
 
 ```typescript
 // lib/wizard-machine.ts
-import { StepId, OnboardingData } from '@/types/dynamic-branch-wizard';
+import { StepId, OnboardingData } from "@/types/dynamic-branch-wizard";
 
 export function getNextStep(current: StepId, data: OnboardingData): StepId {
   switch (current) {
-    case 'ACCOUNT_TYPE':
-      return data.accountType === 'BUSINESS' ? 'BUSINESS_KYC' : 'INDIVIDUAL_KYC';
-    case 'INDIVIDUAL_KYC':
-      return 'REVIEW';
-    case 'BUSINESS_KYC':
-      return 'BUSINESS_OWNERSHIP';
-    case 'BUSINESS_OWNERSHIP':
-      return 'REVIEW';
-    case 'REVIEW':
-      return 'REVIEW';
+    case "ACCOUNT_TYPE":
+      return data.accountType === "BUSINESS"
+        ? "BUSINESS_KYC"
+        : "INDIVIDUAL_KYC";
+    case "INDIVIDUAL_KYC":
+      return "REVIEW";
+    case "BUSINESS_KYC":
+      return "BUSINESS_OWNERSHIP";
+    case "BUSINESS_OWNERSHIP":
+      return "REVIEW";
+    case "REVIEW":
+      return "REVIEW";
   }
 }
 
@@ -124,7 +128,7 @@ export function getNextStep(current: StepId, data: OnboardingData): StepId {
  */
 export function pruneObsoleteBranchData(
   previousData: OnboardingData,
-  newAccountType: 'INDIVIDUAL' | 'BUSINESS'
+  newAccountType: "INDIVIDUAL" | "BUSINESS",
 ): OnboardingData {
   if (previousData.accountType === newAccountType) {
     return previousData;
@@ -132,13 +136,12 @@ export function pruneObsoleteBranchData(
 
   const { email } = previousData;
 
-  if (newAccountType === 'INDIVIDUAL') {
-    return { accountType: 'INDIVIDUAL', email };
+  if (newAccountType === "INDIVIDUAL") {
+    return { accountType: "INDIVIDUAL", email };
   } else {
-    return { accountType: 'BUSINESS', email };
+    return { accountType: "BUSINESS", email };
   }
 }
-
 ```
 
 ---
@@ -147,7 +150,7 @@ export function pruneObsoleteBranchData(
 
 ```typescript
 // app/actions/dynamic-branch-action.ts
-'use server';
+"use server";
 
 import {
   AccountTypeSchema,
@@ -157,20 +160,20 @@ import {
   MasterOnboardingSchema,
   type WizardState,
   type StepId,
-} from '@/types/dynamic-branch-wizard';
-import { getNextStep, pruneObsoleteBranchData } from '@/lib/wizard-machine';
-import db from '@/lib/db';
+} from "@/types/dynamic-branch-wizard";
+import { getNextStep, pruneObsoleteBranchData } from "@/lib/wizard-machine";
+import db from "@/lib/db";
 
 export async function dynamicBranchWizardAction(
   prevState: WizardState,
-  formData: FormData
+  formData: FormData,
 ): Promise<WizardState> {
-  const intent = formData.get('intent') as 'next' | 'back' | 'submit';
+  const intent = formData.get("intent") as "next" | "back" | "submit";
 
   // 1. Handle Backward Navigation via History Stack
-  if (intent === 'back') {
+  if (intent === "back") {
     const history = [...prevState.history];
-    const previousStep = history.pop() || 'ACCOUNT_TYPE';
+    const previousStep = history.pop() || "ACCOUNT_TYPE";
 
     return {
       ...prevState,
@@ -182,27 +185,30 @@ export async function dynamicBranchWizardAction(
   }
 
   // 2. Validate Step: ACCOUNT_TYPE
-  if (prevState.currentStep === 'ACCOUNT_TYPE') {
+  if (prevState.currentStep === "ACCOUNT_TYPE") {
     const parsed = AccountTypeSchema.safeParse({
-      accountType: formData.get('accountType'),
-      email: formData.get('email'),
+      accountType: formData.get("accountType"),
+      email: formData.get("email"),
     });
 
     if (!parsed.success) {
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please fix the errors before continuing.',
+        error: "Please fix the errors before continuing.",
       };
     }
 
-    const prunedData = pruneObsoleteBranchData(prevState.data, parsed.data.accountType);
+    const prunedData = pruneObsoleteBranchData(
+      prevState.data,
+      parsed.data.accountType,
+    );
     const mergedData = { ...prunedData, ...parsed.data };
-    const next = getNextStep('ACCOUNT_TYPE', mergedData);
+    const next = getNextStep("ACCOUNT_TYPE", mergedData);
 
     return {
       currentStep: next,
-      history: [...prevState.history, 'ACCOUNT_TYPE'],
+      history: [...prevState.history, "ACCOUNT_TYPE"],
       data: mergedData,
       error: null,
       fieldErrors: undefined,
@@ -210,26 +216,26 @@ export async function dynamicBranchWizardAction(
   }
 
   // 3. Validate Step: INDIVIDUAL_KYC
-  if (prevState.currentStep === 'INDIVIDUAL_KYC') {
+  if (prevState.currentStep === "INDIVIDUAL_KYC") {
     const parsed = IndividualKycSchema.safeParse({
-      legalFullName: formData.get('legalFullName'),
-      nationalIdNumber: formData.get('nationalIdNumber'),
+      legalFullName: formData.get("legalFullName"),
+      nationalIdNumber: formData.get("nationalIdNumber"),
     });
 
     if (!parsed.success) {
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please verify personal details.',
+        error: "Please verify personal details.",
       };
     }
 
     const mergedData = { ...prevState.data, ...parsed.data };
-    const next = getNextStep('INDIVIDUAL_KYC', mergedData);
+    const next = getNextStep("INDIVIDUAL_KYC", mergedData);
 
     return {
       currentStep: next,
-      history: [...prevState.history, 'INDIVIDUAL_KYC'],
+      history: [...prevState.history, "INDIVIDUAL_KYC"],
       data: mergedData,
       error: null,
       fieldErrors: undefined,
@@ -237,26 +243,26 @@ export async function dynamicBranchWizardAction(
   }
 
   // 4. Validate Step: BUSINESS_KYC
-  if (prevState.currentStep === 'BUSINESS_KYC') {
+  if (prevState.currentStep === "BUSINESS_KYC") {
     const parsed = BusinessKycSchema.safeParse({
-      legalEntityName: formData.get('legalEntityName'),
-      taxIdentificationNumber: formData.get('taxIdentificationNumber'),
+      legalEntityName: formData.get("legalEntityName"),
+      taxIdentificationNumber: formData.get("taxIdentificationNumber"),
     });
 
     if (!parsed.success) {
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please verify company details.',
+        error: "Please verify company details.",
       };
     }
 
     const mergedData = { ...prevState.data, ...parsed.data };
-    const next = getNextStep('BUSINESS_KYC', mergedData);
+    const next = getNextStep("BUSINESS_KYC", mergedData);
 
     return {
       currentStep: next,
-      history: [...prevState.history, 'BUSINESS_KYC'],
+      history: [...prevState.history, "BUSINESS_KYC"],
       data: mergedData,
       error: null,
       fieldErrors: undefined,
@@ -264,26 +270,26 @@ export async function dynamicBranchWizardAction(
   }
 
   // 5. Validate Step: BUSINESS_OWNERSHIP
-  if (prevState.currentStep === 'BUSINESS_OWNERSHIP') {
+  if (prevState.currentStep === "BUSINESS_OWNERSHIP") {
     const parsed = BusinessOwnershipSchema.safeParse({
-      ultimateBeneficiary: formData.get('ultimateBeneficiary'),
-      ownershipPercentage: formData.get('ownershipPercentage'),
+      ultimateBeneficiary: formData.get("ultimateBeneficiary"),
+      ownershipPercentage: formData.get("ownershipPercentage"),
     });
 
     if (!parsed.success) {
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please verify ownership details.',
+        error: "Please verify ownership details.",
       };
     }
 
     const mergedData = { ...prevState.data, ...parsed.data };
-    const next = getNextStep('BUSINESS_OWNERSHIP', mergedData);
+    const next = getNextStep("BUSINESS_OWNERSHIP", mergedData);
 
     return {
       currentStep: next,
-      history: [...prevState.history, 'BUSINESS_OWNERSHIP'],
+      history: [...prevState.history, "BUSINESS_OWNERSHIP"],
       data: mergedData,
       error: null,
       fieldErrors: undefined,
@@ -291,15 +297,15 @@ export async function dynamicBranchWizardAction(
   }
 
   // 6. Final Step: End-to-End Submission
-  if (intent === 'submit' && prevState.currentStep === 'REVIEW') {
+  if (intent === "submit" && prevState.currentStep === "REVIEW") {
     const masterValidation = MasterOnboardingSchema.safeParse(prevState.data);
 
     if (!masterValidation.success) {
       return {
         ...prevState,
-        currentStep: 'ACCOUNT_TYPE',
+        currentStep: "ACCOUNT_TYPE",
         history: [],
-        error: 'State corruption detected. Please review all steps.',
+        error: "State corruption detected. Please review all steps.",
       };
     }
 
@@ -309,7 +315,7 @@ export async function dynamicBranchWizardAction(
       });
 
       return {
-        currentStep: 'ACCOUNT_TYPE',
+        currentStep: "ACCOUNT_TYPE",
         history: [],
         data: {},
         isComplete: true,
@@ -317,21 +323,20 @@ export async function dynamicBranchWizardAction(
     } catch (err: any) {
       return {
         ...prevState,
-        error: err.message || 'Database error during submission.',
+        error: err.message || "Database error during submission.",
       };
     }
   }
 
   return prevState;
 }
-
 ```
 
 ---
 
 ### Step 4: Client Multi-Step Component (`useActionState`)
 
-```tsx
+```js
 // app/components/DynamicBranchWizardClient.tsx
 'use client';
 
@@ -611,11 +616,11 @@ export function DynamicBranchWizardClient() {
 
 ### Core Principles for Dynamic Step Validation
 
-* **Explicit History Stack over Step Arithmetic:** By tracking `history: StepId[]`, going backwards pops the exact node the user just visited, regardless of whether their branch was 2 steps or 4 steps long.
-* **Orphan Data Stripping:** Pruning inactive branch properties (`pruneObsoleteBranchData`) prevents leftover form values from conflicting with Zod's discriminated union at final submission.
-* **Discriminated Union on Final Submit:** Validating `MasterOnboardingSchema` ensures complete type safety across all branch paths before the payload touches the database.
+- **Explicit History Stack over Step Arithmetic:** By tracking `history: StepId[]`, going backwards pops the exact node the user just visited, regardless of whether their branch was 2 steps or 4 steps long.
+- **Orphan Data Stripping:** Pruning inactive branch properties (`pruneObsoleteBranchData`) prevents leftover form values from conflicting with Zod's discriminated union at final submission.
+- **Discriminated Union on Final Submit:** Validating `MasterOnboardingSchema` ensures complete type safety across all branch paths before the payload touches the database.
 
-*************
+---
 
 # **Principal-level solution: Reliable Kafka consumer recovery**
 
@@ -677,9 +682,9 @@ Create a unique compound index:
 db.inbox.createIndex(
   {
     consumerName: 1,
-    eventId: 1
+    eventId: 1,
   },
-  { unique: true }
+  { unique: true },
 );
 ```
 
@@ -693,8 +698,8 @@ Because different consumers have independent processing responsibilities. The no
 async function processEvent(event: ApprovalEvent) {
   await session.withTransaction(async () => {
     const existing = await Inbox.findOne({
-      consumerName: 'notification-service',
-      eventId: event.eventId
+      consumerName: "notification-service",
+      eventId: event.eventId,
     }).session(session);
 
     if (existing) {
@@ -704,23 +709,27 @@ async function processEvent(event: ApprovalEvent) {
     // Validate and update notification state.
 
     await Notification.create(
-      [{
-        eventId: event.eventId,
-        transactionId: event.transactionId,
-        status: 'APPROVED'
-      }],
-      { session }
+      [
+        {
+          eventId: event.eventId,
+          transactionId: event.transactionId,
+          status: "APPROVED",
+        },
+      ],
+      { session },
     );
 
     await Inbox.create(
-      [{
-        consumerName: 'notification-service',
-        eventId: event.eventId,
-        transactionId: event.transactionId,
-        aggregateVersion: event.aggregateVersion,
-        processedAt: new Date()
-      }],
-      { session }
+      [
+        {
+          consumerName: "notification-service",
+          eventId: event.eventId,
+          transactionId: event.transactionId,
+          aggregateVersion: event.aggregateVersion,
+          processedAt: new Date(),
+        },
+      ],
+      { session },
     );
   });
 }
@@ -823,23 +832,23 @@ The update must be conditional:
 const result = await NotificationState.updateOne(
   {
     transactionId: event.transactionId,
-    latestVersion: { $lt: event.aggregateVersion }
+    latestVersion: { $lt: event.aggregateVersion },
   },
   {
     $set: {
       latestVersion: event.aggregateVersion,
-      status: event.status
-    }
+      status: event.status,
+    },
   },
-  { session }
+  { session },
 );
 ```
 
 If the update matches no document, check the existing state:
 
-* If its version is greater, this event is stale.
-* If its version is equal, this may be a duplicate or conflicting event.
-* If no document exists, create it with an appropriate concurrency-safe upsert strategy.
+- If its version is greater, this event is stale.
+- If its version is equal, this may be a duplicate or conflicting event.
+- If no document exists, create it with an appropriate concurrency-safe upsert strategy.
 
 The inbox record should still be committed for a valid stale event that has been intentionally handled and discarded. Otherwise, Kafka may repeatedly deliver it.
 
@@ -887,7 +896,7 @@ await session.withTransaction(async () => {
   await Notification.create([notification], { session });
 
   await NotificationOutbox.create([outboxEvent], {
-    session
+    session,
   });
 });
 ```
@@ -898,9 +907,9 @@ Without provider-side idempotency or a reliable delivery-status reconciliation m
 
 I would distinguish:
 
-* Exactly-once database state transition within the consumer's database transaction.
-* At-least-once Kafka delivery.
-* Potentially repeated external delivery attempts, controlled through provider idempotency and reconciliation.
+- Exactly-once database state transition within the consumer's database transaction.
+- At-least-once Kafka delivery.
+- Potentially repeated external delivery attempts, controlled through provider idempotency and reconciliation.
 
 ## **6. Step 5 — Retry policy for temporary outages**
 
@@ -929,8 +938,7 @@ function retryDelay(attempt: number) {
   const baseDelay = 1000;
   const maxDelay = 60000;
 
-  const exponential =
-    Math.min(baseDelay * 2 ** attempt, maxDelay);
+  const exponential = Math.min(baseDelay * 2 ** attempt, maxDelay);
 
   return Math.random() * exponential;
 }
@@ -940,11 +948,11 @@ This uses jitter to prevent all consumers from retrying simultaneously.
 
 I would also introduce:
 
-* Maximum attempts or retry age, depending on event criticality.
-* Circuit breaker for persistent dependency failures.
-* Bounded concurrency.
-* Monitoring of consumer lag.
-* Alerts for prolonged processing delays.
+- Maximum attempts or retry age, depending on event criticality.
+- Circuit breaker for persistent dependency failures.
+- Bounded concurrency.
+- Monitoring of consumer lag.
+- Alerts for prolonged processing delays.
 
 For a database outage, I would generally pause consumption or allow controlled retries rather than rapidly moving valid banking events to a dead-letter queue.
 
@@ -994,18 +1002,18 @@ Let's make the scenario more difficult.
 
 For full-state events:
 
-* Apply version 10.
-* Apply version 12.
-* Treat version 11 as stale.
-* Commit its inbox record.
-* Do not overwrite version 12.
+- Apply version 10.
+- Apply version 12.
+- Treat version 11 as stale.
+- Commit its inbox record.
+- Do not overwrite version 12.
 
 For incremental patch events:
 
-* Version 12 may depend on version 11.
-* Detect the gap.
-* Buffer or reconcile using an authoritative snapshot.
-* Do not apply version 12 blindly.
+- Version 12 may depend on version 11.
+- Detect the gap.
+- Buffer or reconcile using an authoritative snapshot.
+- Do not apply version 12 blindly.
 
 This is an important interview distinction.
 
@@ -1074,12 +1082,12 @@ Principal / Distributed architecture
 
 Now suppose two notification consumers process different Kafka partitions.
 
-* Consumer A processes T101 version 12.
-* Consumer B processes T101 version 13.
-* Both attempt to update the same notification state.
-* Consumer B commits first.
-* Consumer A commits afterward.
-* The inbox records are in separate transactions.
+- Consumer A processes T101 version 12.
+- Consumer B processes T101 version 13.
+- Both attempt to update the same notification state.
+- Consumer B commits first.
+- Consumer A commits afterward.
+- The inbox records are in separate transactions.
 
 **How would you guarantee that version 12 cannot overwrite version 13, even when both consumers operate concurrently on different partitions?**
 

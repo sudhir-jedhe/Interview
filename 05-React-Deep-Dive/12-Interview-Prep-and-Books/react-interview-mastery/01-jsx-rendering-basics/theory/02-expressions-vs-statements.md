@@ -2,7 +2,7 @@
 
 Inside `{}` in JSX you can only use **expressions** (things that produce a value), never statements. `if`, `for`, and variable declarations don't work directly:
 
-```jsx
+```js
 // Broken — if is a statement
 function Bad({ loggedIn }) {
   return <div>{ if (loggedIn) { 'Hi' } }</div>; // SyntaxError
@@ -16,13 +16,13 @@ function Good({ loggedIn }) {
 
 If you need statement-level logic, pull it out above the `return`:
 
-```jsx
+```js
 function Good({ loggedIn, role }) {
-  let message = 'Please log in';
-  if (loggedIn && role === 'admin') {
-    message = 'Welcome back, admin';
+  let message = "Please log in";
+  if (loggedIn && role === "admin") {
+    message = "Welcome back, admin";
   } else if (loggedIn) {
-    message = 'Welcome back';
+    message = "Welcome back";
   }
   return <div>{message}</div>;
 }

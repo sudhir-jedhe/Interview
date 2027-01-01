@@ -1,14 +1,20 @@
 ## How many times does `ExpensiveList` re-render after 5 unrelated `themeToggled` dispatches?
 
-```jsx
+```js
 function ExpensiveList() {
   const sortedActiveItems = useSelector((state) =>
     state.items
       .filter((item) => item.active)
-      .sort((a, b) => a.priority - b.priority)
+      .sort((a, b) => a.priority - b.priority),
   );
-  console.log('ExpensiveList rendered');
-  return <ul>{sortedActiveItems.map((i) => <li key={i.id}>{i.name}</li>)}</ul>;
+  console.log("ExpensiveList rendered");
+  return (
+    <ul>
+      {sortedActiveItems.map((i) => (
+        <li key={i.id}>{i.name}</li>
+      ))}
+    </ul>
+  );
 }
 
 // Elsewhere: 5 dispatches of { type: 'ui/themeToggled' }, which only affects state.ui.theme,

@@ -31,15 +31,13 @@ if (Object.is(currentState, nextState)) {
   // Eager Bailout: Exit render phase early without scheduling lanes
   return;
 }
-
 ```
 
 When you write:
 
 ```javascript
 items.push(newItem); // Mutates array in place (reference remains 0x00A1)
-setItems(items);     // Passes 0x00A1
-
+setItems(items); // Passes 0x00A1
 ```
 
 React evaluates:
@@ -54,11 +52,16 @@ React assumes **nothing changed**. The Fiber node is never marked with dirty lan
 
 Even if a parent component forces a re-render through unrelated state (e.g., a counter increment), mutating arrays or objects in-place breaks downstream performance optimizations:
 
-```tsx
+```js
 const ChildList = React.memo(({ items }) => {
-  return <ul>{items.map(i => <li key={i.id}>{i.name}</li>)}</ul>;
+  return (
+    <ul>
+      {items.map((i) => (
+        <li key={i.id}>{i.name}</li>
+      ))}
+    </ul>
+  );
 });
-
 ```
 
 - `React.memo` runs a **shallow comparison** (`prevProps.items === nextProps.items`).
@@ -89,7 +92,7 @@ In Concurrent React (`useTransition`, `<Suspense>`, and double-buffering):
 | **Update Item**    | `arr[index].val = x`           | `arr.map((item, idx) => idx === targetIdx ? { ...item, val: x } : item)`     |
 | **Sort / Reverse** | `arr.sort()` / `arr.reverse()` | `arr.toSorted()` / `arr.toReversed()` or `[...arr].sort()`                   |
 
-*(Note: Modern ECMAScript methods like `toSpliced`, `toSorted`, and `toReversed` return clean, cloned arrays natively).*
+_(Note: Modern ECMAScript methods like `toSpliced`, `toSorted`, and `toReversed` return clean, cloned arrays natively)._
 
 #### Deeply Nested State: Immer or Path Reducers
 
@@ -98,14 +101,13 @@ For deeply nested hierarchies where spreading becomes unwieldy:
 ```typescript
 import { produce } from "immer";
 
-// Immer uses JavaScript Proxies to record changes and construct 
+// Immer uses JavaScript Proxies to record changes and construct
 // a structural-sharing copy without mutating the original reference
 setBoard(
   produce((draft) => {
     draft.columns[0].tasks[2].completed = true;
-  })
+  }),
 );
-
 ```
 
 ### The Takeaway

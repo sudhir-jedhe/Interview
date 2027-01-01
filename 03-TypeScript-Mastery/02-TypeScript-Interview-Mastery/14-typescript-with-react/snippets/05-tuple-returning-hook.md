@@ -1,6 +1,6 @@
 # A custom hook returning a correctly-typed tuple
 
-```tsx
+```js
 // Snippet: `as const` keeps [boolean, () => void] as a tuple, not (boolean | (() => void))[]
 function useToggle(initial = false) {
   const [value, setValue] = useState(initial);

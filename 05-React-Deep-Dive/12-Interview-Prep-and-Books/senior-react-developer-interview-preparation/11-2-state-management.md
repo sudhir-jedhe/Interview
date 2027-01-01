@@ -15,7 +15,7 @@ Neither is universally better. The choice depends on state complexity, update pa
 
 ### **Context example**
 
-```jsx
+```js
 const ThemeContext = createContext(null);
 
 function ThemeProvider({ children }) {
@@ -84,7 +84,7 @@ For example:
 
 ### **Example: Lift state to common parent**
 
-```jsx
+```js
 function Dashboard() {
   const [selectedUser, setSelectedUser] = useState(null);
 
@@ -142,7 +142,7 @@ For deeply nested state, consider:
 
 ### **Example with useReducer**
 
-```jsx
+```js
 function reducer(state, action) {
   switch (action.type) {
     case "UPDATE_CITY":
@@ -220,4 +220,3 @@ TanStack Query helps manage:
 - Cache invalidation
 
 **Interview answer:** "I separate UI state from remote data. I use local state or Redux for client-owned state, and a server-state library for remote data lifecycle, caching and synchronization."
-

@@ -1,6 +1,6 @@
 # A typed component accepting children
 
-```tsx
+```js
 // Snippet: standard props typing with ReactNode children
 interface PanelProps {
   title: string;

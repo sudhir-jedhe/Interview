@@ -17,7 +17,7 @@ Implement a `[slug]` blog route at `app/blog/[slug]/page.tsx` that:
 
 ## Starter shape
 
-```tsx
+```js
 // app/blog/[slug]/page.tsx
 export const dynamicParams = /* fill in */;
 export const revalidate = /* fill in */;

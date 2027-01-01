@@ -2,7 +2,7 @@
 
 ## Example (React)
 
-```jsx
+```js
 function App() {
   return <div>Hello</div>;
 }
@@ -57,7 +57,7 @@ removeChild;
 
 you write:
 
-```jsx
+```js
 return <UserCard />;
 ```
 
@@ -128,4 +128,3 @@ element.textContent = "Done";
 Direct DOM is often faster because there is no reconciliation step. [5](https://www.javaspring.net/blog/javascript-is-the-entire-dom-updated-when-you-make-changes-to-the-dom/)
 
 ---
-

@@ -4,7 +4,7 @@ Your dashboard fetches the current user, then the user's team, then the team's p
 
 **Approach:** Profile the network waterfall first — three sequential 150ms calls is 450ms minimum even though nothing about them is inherently sequential if you already have IDs up front (e.g., team ID comes back with the user, but if `teamId` is available from auth/session data already, you don't need to wait). Restructure to fetch independent data in parallel and only sequence what's a genuine dependency.
 
-```jsx
+```js
 function Dashboard({ userId }) {
   const [state, setState] = useState(null);
 

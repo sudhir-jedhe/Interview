@@ -70,7 +70,7 @@ setAttribute();
 
 ### React Example
 
-```jsx
+```js
 <div>{userInput}</div>
 ```
 
@@ -78,7 +78,7 @@ Frameworks typically escape content before rendering.
 
 Example:
 
-```jsx
+```js
 <script>alert(1)</script>
 ```
 
@@ -86,7 +86,7 @@ renders as text rather than executable code in normal React rendering.
 
 ### Dangerous Exception
 
-```jsx
+```js
 dangerouslySetInnerHTML;
 ```
 
@@ -101,4 +101,3 @@ Very High
 when using normal component rendering.
 
 ---
-

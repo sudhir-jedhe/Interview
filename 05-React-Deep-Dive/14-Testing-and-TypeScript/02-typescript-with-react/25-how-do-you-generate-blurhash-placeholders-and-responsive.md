@@ -26,10 +26,10 @@ This utility downscales images, encodes raw `ImageData` into a compact BlurHash 
 
 ```typescript
 // lib/client-image-processor.ts
-import { encode } from 'blurhash';
+import { encode } from "blurhash";
 
 export interface ResponsiveVariant {
-  name: 'sm' | 'md' | 'lg';
+  name: "sm" | "md" | "lg";
   width: number;
   blob: Blob;
 }
@@ -42,14 +42,17 @@ export interface ProcessedMediaPayload {
   variants: ResponsiveVariant[];
 }
 
-const RESPONSIVE_BREAKPOINTS: Array<{ name: 'sm' | 'md' | 'lg'; width: number }> = [
-  { name: 'sm', width: 640 },
-  { name: 'md', width: 1200 },
-  { name: 'lg', width: 1920 },
+const RESPONSIVE_BREAKPOINTS: Array<{
+  name: "sm" | "md" | "lg";
+  width: number;
+}> = [
+  { name: "sm", width: 640 },
+  { name: "md", width: 1200 },
+  { name: "lg", width: 1920 },
 ];
 
 export async function processImageAndGenerateBlurhash(
-  file: File
+  file: File,
 ): Promise<ProcessedMediaPayload> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -64,9 +67,9 @@ export async function processImageAndGenerateBlurhash(
 
         try {
           // 1. Generate BlurHash using a small 32x32 offscreen canvas
-          const blurCanvas = document.createElement('canvas');
-          const blurCtx = blurCanvas.getContext('2d');
-          if (!blurCtx) throw new Error('2D context failed');
+          const blurCanvas = document.createElement("canvas");
+          const blurCtx = blurCanvas.getContext("2d");
+          if (!blurCtx) throw new Error("2D context failed");
 
           const blurWidth = 32;
           const blurHeight = Math.max(1, Math.round(32 / aspectRatio));
@@ -82,7 +85,7 @@ export async function processImageAndGenerateBlurhash(
             imageData.width,
             imageData.height,
             4,
-            3
+            3,
           );
 
           // 2. Generate Responsive WebP Variants
@@ -93,21 +96,24 @@ export async function processImageAndGenerateBlurhash(
             const targetWidth = Math.min(bp.width, originalWidth);
             const targetHeight = Math.round(targetWidth / aspectRatio);
 
-            const canvas = document.createElement('canvas');
+            const canvas = document.createElement("canvas");
             canvas.width = targetWidth;
             canvas.height = targetHeight;
-            const ctx = canvas.getContext('2d');
+            const ctx = canvas.getContext("2d");
             if (!ctx) continue;
 
             ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = 'high';
+            ctx.imageSmoothingQuality = "high";
             ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
 
             const blob = await new Promise<Blob>((res, rej) => {
               canvas.toBlob(
-                (b) => (b ? res(b) : rej(new Error('Canvas toBlob conversion failed'))),
-                'image/webp',
-                0.8
+                (b) =>
+                  b
+                    ? res(b)
+                    : rej(new Error("Canvas toBlob conversion failed")),
+                "image/webp",
+                0.8,
               );
             });
 
@@ -130,15 +136,14 @@ export async function processImageAndGenerateBlurhash(
         }
       };
 
-      img.onerror = () => reject(new Error('Failed to load image element'));
+      img.onerror = () => reject(new Error("Failed to load image element"));
       img.src = e.target?.result as string;
     };
 
-    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.onerror = () => reject(new Error("Failed to read file"));
     reader.readAsDataURL(file);
   });
 }
-
 ```
 
 ---
@@ -149,12 +154,12 @@ Batch-sign presigned S3 URLs for each responsive tier (`-sm.webp`, `-md.webp`, `
 
 ```typescript
 // app/actions/responsive-upload.ts
-'use server';
+"use server";
 
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { z } from 'zod';
-import db from '@/lib/db';
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { z } from "zod";
+import db from "@/lib/db";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -175,8 +180,8 @@ export async function getResponsiveUploadUrlsAction({
   variantNames: string[];
 }) {
   const assetId = crypto.randomUUID();
-  const baseName = fileName.substring(0, fileName.lastIndexOf('.')) || fileName;
-  const safeBase = baseName.replace(/[^a-zA-Z0-9.-]/g, '_');
+  const baseName = fileName.substring(0, fileName.lastIndexOf(".")) || fileName;
+  const safeBase = baseName.replace(/[^a-zA-Z0-9.-]/g, "_");
 
   const signedTargets = await Promise.all(
     variantNames.map(async (variant) => {
@@ -185,7 +190,7 @@ export async function getResponsiveUploadUrlsAction({
       const command = new PutObjectCommand({
         Bucket: BUCKET_NAME,
         Key: key,
-        ContentType: 'image/webp',
+        ContentType: "image/webp",
       });
 
       const uploadUrl = await getSignedUrl(s3, command, { expiresIn: 300 });
@@ -195,7 +200,7 @@ export async function getResponsiveUploadUrlsAction({
         key,
         uploadUrl,
       };
-    })
+    }),
   );
 
   return { assetId, signedTargets };
@@ -211,10 +216,12 @@ const SaveAssetSchema = z.object({
   variants: z.record(z.string()), // e.g. { sm: "media/...-sm.webp", md: "...", lg: "..." }
 });
 
-export async function saveResponsiveAssetAction(payload: z.infer<typeof SaveAssetSchema>) {
+export async function saveResponsiveAssetAction(
+  payload: z.infer<typeof SaveAssetSchema>,
+) {
   const parsed = SaveAssetSchema.safeParse(payload);
   if (!parsed.success) {
-    throw new Error('Invalid metadata payload');
+    throw new Error("Invalid metadata payload");
   }
 
   const asset = await db.imageAsset.create({
@@ -231,14 +238,13 @@ export async function saveResponsiveAssetAction(payload: z.infer<typeof SaveAsse
 
   return { success: true, asset };
 }
-
 ```
 
 ---
 
 ### Step 4: Client Upload Component with Live BlurHash Preview
 
-```tsx
+```js
 // app/components/ResponsiveImageUploader.tsx
 'use client';
 
@@ -440,7 +446,7 @@ export function ResponsiveImageUploader() {
 
 When rendering the saved image on your website, construct the standard responsive `srcset` and use `react-blurhash` or a lightweight canvas decode to display the placeholder before the WebP image loads:
 
-```tsx
+```js
 // app/components/ResponsiveImage.tsx
 import { Blurhash } from 'react-blurhash';
 import { useState } from 'react';
@@ -513,6 +519,6 @@ export function ResponsiveImage({
 
 ### Key Architectural Advantages
 
-* **No Lambda Image Processing Costs:** The client's hardware encodes the BlurHash and downscales the WebP breakpoint files, eliminating Lambda compute costs and Sharp cold starts.
-* **Instant Placeholder Delivery:** Storing the 20–30 character BlurHash string directly in the database row allows your SSR/Server Component to send zero-layout-shift placeholders inside initial HTML responses.
-* **Saturated Network Uploads:** Uploading all responsive tiers in parallel via `Promise.all` directly to S3 via presigned URLs takes advantage of full client upload bandwidth.
+- **No Lambda Image Processing Costs:** The client's hardware encodes the BlurHash and downscales the WebP breakpoint files, eliminating Lambda compute costs and Sharp cold starts.
+- **Instant Placeholder Delivery:** Storing the 20–30 character BlurHash string directly in the database row allows your SSR/Server Component to send zero-layout-shift placeholders inside initial HTML responses.
+- **Saturated Network Uploads:** Uploading all responsive tiers in parallel via `Promise.all` directly to S3 via presigned URLs takes advantage of full client upload bandwidth.

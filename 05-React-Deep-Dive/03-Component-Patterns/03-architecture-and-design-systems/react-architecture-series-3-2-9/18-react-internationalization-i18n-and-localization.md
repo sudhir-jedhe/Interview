@@ -111,11 +111,11 @@ A simple application could store translated text in JavaScript objects.
 ```js
 const translations = {
   en: {
-    welcome: "Welcome"
+    welcome: "Welcome",
   },
   fr: {
-    welcome: "Bienvenue"
-  }
+    welcome: "Bienvenue",
+  },
 };
 ```
 
@@ -245,42 +245,40 @@ import enCommon from "./locales/en/common.json";
 import frCommon from "./locales/fr/common.json";
 import deCommon from "./locales/de/common.json";
 
-i18n
-  .use(initReactI18next)
-  .init({
-    resources: {
-      en: {
-        common: enCommon
-      },
-      fr: {
-        common: frCommon
-      },
-      de: {
-        common: deCommon
-      }
+i18n.use(initReactI18next).init({
+  resources: {
+    en: {
+      common: enCommon,
     },
-
-    lng: "en",
-
-    fallbackLng: "en",
-
-    defaultNS: "common",
-
-    interpolation: {
-      escapeValue: false
+    fr: {
+      common: frCommon,
     },
+    de: {
+      common: deCommon,
+    },
+  },
 
-    react: {
-      useSuspense: true
-    }
-  });
+  lng: "en",
+
+  fallbackLng: "en",
+
+  defaultNS: "common",
+
+  interpolation: {
+    escapeValue: false,
+  },
+
+  react: {
+    useSuspense: true,
+  },
+});
 
 export default i18n;
 ```
 
 Import the configuration once, before rendering the application.
 
-```jsx
+```js
 // main.jsx
 
 import React from "react";
@@ -290,12 +288,10 @@ import "./i18n/i18n";
 
 import App from "./App";
 
-ReactDOM.createRoot(
-  document.getElementById("root")
-).render(
+ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />
-  </React.StrictMode>
+  </React.StrictMode>,
 );
 ```
 
@@ -393,7 +389,7 @@ Enterprise applications should allow users to change their preferred language wi
 
 Use `i18n.changeLanguage()`.
 
-```jsx
+```js
 import { useTranslation } from "react-i18next";
 
 function LanguageSwitcher() {
@@ -433,8 +429,8 @@ i18n
 
     detection: {
       order: ["localStorage", "navigator"],
-      caches: ["localStorage"]
-    }
+      caches: ["localStorage"],
+    },
   });
 ```
 
@@ -515,11 +511,8 @@ function PaymentsPage() {
 
 ### **Multiple namespaces**
 
-```jsx
-const { t } = useTranslation([
-  "common",
-  "payments"
-]);
+```js
+const { t } = useTranslation(["common", "payments"]);
 
 return (
   <>
@@ -572,17 +565,13 @@ import { useTranslation } from "react-i18next";
 function TransactionCount({ count }) {
   const { t } = useTranslation();
 
-  return (
-    <p>
-      {t("transaction", { count })}
-    </p>
-  );
+  return <p>{t("transaction", { count })}</p>;
 }
 ```
 
 Example:
 
-```jsx
+```js
 <TransactionCount count={1} />
 
 <TransactionCount count={5} />
@@ -640,14 +629,11 @@ Use JavaScript's `Intl.DateTimeFormat`.
 ```js
 const date = new Date("2026-12-22T10:30:00Z");
 
-const formattedDate = new Intl.DateTimeFormat(
-  "en-IN",
-  {
-    day: "2-digit",
-    month: "short",
-    year: "numeric"
-  }
-).format(date);
+const formattedDate = new Intl.DateTimeFormat("en-IN", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+}).format(date);
 
 console.log(formattedDate);
 ```
@@ -661,11 +647,7 @@ Possible output:
 ### **Reusable date formatter**
 
 ```js
-export function formatDate(
-  value,
-  locale = "en-IN",
-  timeZone = "Asia/Kolkata"
-) {
+export function formatDate(value, locale = "en-IN", timeZone = "Asia/Kolkata") {
   if (!value) return "";
 
   const date = new Date(value);
@@ -678,7 +660,7 @@ export function formatDate(
     day: "2-digit",
     month: "short",
     year: "numeric",
-    timeZone
+    timeZone,
   }).format(date);
 }
 ```
@@ -687,11 +669,7 @@ Usage:
 
 ```js
 function TransactionDate({ date, locale }) {
-  return (
-    <span>
-      {formatDate(date, locale)}
-    </span>
-  );
+  return <span>{formatDate(date, locale)}</span>;
 }
 ```
 
@@ -701,7 +679,7 @@ function TransactionDate({ date, locale }) {
 const formatter = new Intl.DateTimeFormat("en-IN", {
   dateStyle: "medium",
   timeStyle: "short",
-  timeZone: "Asia/Kolkata"
+  timeZone: "Asia/Kolkata",
 });
 
 formatter.format(new Date());
@@ -728,21 +706,17 @@ Currency formats differ between countries.
 | `en-US` | USD      | $1,000.00    |
 | `en-GB` | GBP      | £1,000.00    |
 | `de-DE` | EUR      | 1.000,00 €   |
-| `ja-JP` | JPY      | ￥1,000       |
+| `ja-JP` | JPY      | ￥1,000      |
 
 Use `Intl.NumberFormat`.
 
 ### **Currency formatter**
 
 ```js
-export function formatCurrency(
-  amount,
-  locale = "en-IN",
-  currency = "INR"
-) {
+export function formatCurrency(amount, locale = "en-IN", currency = "INR") {
   return new Intl.NumberFormat(locale, {
     style: "currency",
-    currency
+    currency,
   }).format(amount);
 }
 ```
@@ -763,7 +737,7 @@ formatCurrency(1000, "de-DE", "EUR");
 function AccountBalance({ balance, locale, currency }) {
   const formattedBalance = new Intl.NumberFormat(locale, {
     style: "currency",
-    currency
+    currency,
   }).format(balance);
 
   return <h2>{formattedBalance}</h2>;
@@ -789,7 +763,7 @@ Output:
 ```js
 const formatter = new Intl.NumberFormat("en-IN", {
   style: "percent",
-  maximumFractionDigits: 2
+  maximumFractionDigits: 2,
 });
 
 formatter.format(0.125);
@@ -967,16 +941,16 @@ i18n
     defaultNS: "common",
 
     backend: {
-      loadPath: "/locales/{{lng}}/{{ns}}.json"
+      loadPath: "/locales/{{lng}}/{{ns}}.json",
     },
 
     interpolation: {
-      escapeValue: false
+      escapeValue: false,
     },
 
     react: {
-      useSuspense: true
-    }
+      useSuspense: true,
+    },
   });
 
 export default i18n;
@@ -1028,7 +1002,7 @@ With Suspense enabled, `react-i18next` can suspend rendering while required tran
 
 ### **C. Add a fallback UI**
 
-```jsx
+```js
 import { Suspense } from "react";
 
 function App() {
@@ -1137,12 +1111,12 @@ import { z } from "zod";
 
 export const paymentSchema = z.object({
   beneficiary: z.string().min(1, {
-    message: "validation.beneficiaryRequired"
+    message: "validation.beneficiaryRequired",
   }),
 
   amount: z.number().positive({
-    message: "validation.amountMustBePositive"
-  })
+    message: "validation.amountMustBePositive",
+  }),
 });
 ```
 
@@ -1194,7 +1168,7 @@ The frontend can map the code to a localized message:
 
 ```js
 const message = t(`errors.${error.code}`, {
-  defaultValue: t("errors.generic")
+  defaultValue: t("errors.generic"),
 });
 ```
 
@@ -1262,29 +1236,29 @@ export const localeConfig = {
     locale: "en-US",
     direction: "ltr",
     defaultCurrency: "USD",
-    timeZone: "America/New_York"
+    timeZone: "America/New_York",
   },
 
   "en-IN": {
     locale: "en-IN",
     direction: "ltr",
     defaultCurrency: "INR",
-    timeZone: "Asia/Kolkata"
+    timeZone: "Asia/Kolkata",
   },
 
   fr: {
     locale: "fr-FR",
     direction: "ltr",
     defaultCurrency: "EUR",
-    timeZone: "Europe/Paris"
+    timeZone: "Europe/Paris",
   },
 
   ar: {
     locale: "ar-SA",
     direction: "rtl",
     defaultCurrency: "SAR",
-    timeZone: "Asia/Riyadh"
-  }
+    timeZone: "Asia/Riyadh",
+  },
 };
 ```
 
@@ -1295,7 +1269,7 @@ const config = localeConfig["en-IN"];
 
 const amount = new Intl.NumberFormat(config.locale, {
   style: "currency",
-  currency: config.defaultCurrency
+  currency: config.defaultCurrency,
 }).format(125000);
 ```
 
@@ -1370,7 +1344,7 @@ Important considerations:
 ### **A. Set the language attribute**
 
 ```html
-<html lang="en">
+<html lang="en"></html>
 ```
 
 Update it dynamically when the selected language changes.
@@ -1378,7 +1352,7 @@ Update it dynamically when the selected language changes.
 ### **B. Set text direction**
 
 ```html
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl"></html>
 ```
 
 ### **C. Use accessible labels**
@@ -1426,7 +1400,7 @@ Test language switching, formatting, pluralization, RTL layouts, missing transla
 
 A lightweight test can render a component with a test i18n instance.
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import i18next from "i18next";
@@ -1442,21 +1416,19 @@ test("renders translated dashboard heading", async () => {
     resources: {
       en: {
         common: {
-          welcome: "Welcome"
-        }
-      }
-    }
+          welcome: "Welcome",
+        },
+      },
+    },
   });
 
   render(
     <I18nextProvider i18n={testI18n}>
       <DashboardPage />
-    </I18nextProvider>
+    </I18nextProvider>,
   );
 
-  expect(
-    screen.getByText("Welcome")
-  ).toBeInTheDocument();
+  expect(screen.getByText("Welcome")).toBeInTheDocument();
 });
 ```
 
@@ -1515,7 +1487,7 @@ Instead of creating a formatter repeatedly inside every component:
 function AccountBalance({ amount }) {
   const formatter = new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "INR"
+    currency: "INR",
   });
 
   return <p>{formatter.format(amount)}</p>;
@@ -1528,13 +1500,13 @@ Create reusable formatter instances:
 export const formatters = {
   inr: new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "INR"
+    currency: "INR",
   }),
 
   usd: new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD"
-  })
+    currency: "USD",
+  }),
 };
 ```
 
@@ -1739,4 +1711,3 @@ Reset checklist
 **Key takeaway:** Enterprise internationalization is much more than translating labels. It is an architecture that handles language, locale, currency, date, time zone, pluralization, RTL, accessibility, translation delivery, and localization quality.
 
 **Next recommended topic:** React Design System and Component Library Architecture — reusable components, design tokens, Storybook, theming, CSS architecture, accessibility, versioning, and building enterprise UI libraries.
-

@@ -35,48 +35,47 @@ Design Tokens are the atomic sub-particles of your design system (colors, typogr
 export const tokens = {
   colors: {
     primary: {
-      50: '#eef2ff',
-      500: '#6366f1',
-      600: '#4f46e5',
-      700: '#4338ca',
+      50: "#eef2ff",
+      500: "#6366f1",
+      600: "#4f46e5",
+      700: "#4338ca",
     },
     neutral: {
-      50: '#f8fafc',
-      100: '#f1f5f9',
-      800: '#1e293b',
-      900: '#0f172a',
+      50: "#f8fafc",
+      100: "#f1f5f9",
+      800: "#1e293b",
+      900: "#0f172a",
     },
     danger: {
-      500: '#ef4444',
-      600: '#dc2626',
+      500: "#ef4444",
+      600: "#dc2626",
     },
   },
   spacing: {
-    xs: '4px',
-    sm: '8px',
-    md: '16px',
-    lg: '24px',
-    xl: '32px',
+    xs: "4px",
+    sm: "8px",
+    md: "16px",
+    lg: "24px",
+    xl: "32px",
   },
   radii: {
-    sm: '4px',
-    md: '8px',
-    lg: '16px',
-    full: '9999px',
+    sm: "4px",
+    md: "8px",
+    lg: "16px",
+    full: "9999px",
   },
   shadows: {
-    sm: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
-    md: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-    lg: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+    sm: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+    md: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+    lg: "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
   },
   transitions: {
-    fast: '150ms cubic-bezier(0.4, 0, 0.2, 1)',
-    normal: '300ms cubic-bezier(0.4, 0, 0.2, 1)',
+    fast: "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+    normal: "300ms cubic-bezier(0.4, 0, 0.2, 1)",
   },
 } as const;
 
 export type ThemeTokens = typeof tokens;
-
 ```
 
 ---
@@ -87,7 +86,7 @@ Like Material UI's `ThemeProvider`, your design system needs a provider to injec
 
 ### 2.1 Theme Provider (`src/theme/ThemeProvider.tsx`)
 
-```tsx
+```js
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { tokens } from '../tokens/tokens';
 
@@ -108,7 +107,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode; defaultMode?: 
 
   useEffect(() => {
     const root = document.documentElement;
-    
+
     // Inject CSS variables for real-time dynamic brand customizability
     if (mode === 'dark') {
       root.style.setProperty('--bg-primary', tokens.colors.neutral[900]);
@@ -154,13 +153,12 @@ npm install cva clsx tailwind-merge @radix-ui/react-slot
 ### Class Merging Helper (`src/utils/cn.ts`)
 
 ```typescript
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
 ```
 
 ---
@@ -172,44 +170,45 @@ Material Design features iconic interaction effects like **Ripples**, **Elevatio
 ### 4.1 Button Variants (`src/components/Button/Button.variants.ts`)
 
 ```typescript
-import { cva, type VariantProps } from 'cva';
+import { cva, type VariantProps } from "cva";
 
 export const buttonVariants = cva(
-  'relative overflow-hidden inline-flex items-center justify-center font-medium rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]',
+  "relative overflow-hidden inline-flex items-center justify-center font-medium rounded-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
   {
     variants: {
       variant: {
-        filled: 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm hover:shadow-md',
-        outlined: 'border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-gray-800',
-        text: 'bg-transparent text-indigo-600 hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-gray-800',
-        danger: 'bg-red-600 text-white hover:bg-red-700 shadow-sm',
+        filled:
+          "bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm hover:shadow-md",
+        outlined:
+          "border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-gray-800",
+        text: "bg-transparent text-indigo-600 hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-gray-800",
+        danger: "bg-red-600 text-white hover:bg-red-700 shadow-sm",
       },
       size: {
-        sm: 'h-8 px-3 text-xs',
-        md: 'h-10 px-4 text-sm',
-        lg: 'h-12 px-6 text-base',
-        icon: 'h-10 w-10 p-0',
+        sm: "h-8 px-3 text-xs",
+        md: "h-10 px-4 text-sm",
+        lg: "h-12 px-6 text-base",
+        icon: "h-10 w-10 p-0",
       },
       fullWidth: {
-        true: 'w-full',
-        false: 'w-auto',
+        true: "w-full",
+        false: "w-auto",
       },
     },
     defaultVariants: {
-      variant: 'filled',
-      size: 'md',
+      variant: "filled",
+      size: "md",
       fullWidth: false,
     },
-  }
+  },
 );
 
 export type ButtonVariantProps = VariantProps<typeof buttonVariants>;
-
 ```
 
 ### 4.2 Button Component Implementation (`src/components/Button/Button.tsx`)
 
-```tsx
+```js
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { buttonVariants, type ButtonVariantProps } from './Button.variants';
@@ -285,7 +284,7 @@ A design system needs complex compound components that handle portals, focus tra
 
 ### 5.1 Modal Compound Component (`src/components/Dialog/Dialog.tsx`)
 
-```tsx
+```js
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 
@@ -311,9 +310,9 @@ export function DialogContent({ children }: { children: React.ReactNode }) {
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity" 
-        onClick={ctx.close} 
+      <div
+        className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+        onClick={ctx.close}
       />
       {/* Surface */}
       <div className="relative z-10 w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl dark:bg-gray-900 border border-gray-100 dark:border-gray-800">
@@ -340,17 +339,16 @@ Structure your main package entry point so developers can import primitives clea
 
 ```typescript
 // Tokens & Theme
-export * from './tokens/tokens';
-export * from './theme/ThemeProvider';
+export * from "./tokens/tokens";
+export * from "./theme/ThemeProvider";
 
 // Utilities
-export * from './utils/cn';
+export * from "./utils/cn";
 
 // Components
-export * from './components/Button/Button';
-export * from './components/Button/Button.variants';
-export * from './components/Dialog/Dialog';
-
+export * from "./components/Button/Button";
+export * from "./components/Button/Button.variants";
+export * from "./components/Dialog/Dialog";
 ```
 
 ---
@@ -394,13 +392,12 @@ npm install cva clsx tailwind-merge @radix-ui/react-slot @radix-ui/react-tooltip
 ### Class Merging Helper (`src/utils/cn.ts`)
 
 ```typescript
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
 ```
 
 ---
@@ -411,7 +408,7 @@ export function cn(...inputs: ClassValue[]) {
 
 #### `src/components/Button.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'cva';
@@ -481,7 +478,7 @@ export const ButtonGroup: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ cl
 
 #### `src/components/TextField.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -537,7 +534,7 @@ TextField.displayName = 'TextField';
 
 #### `src/components/Autocomplete.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { TextField } from './TextField';
 
@@ -596,7 +593,7 @@ export const Autocomplete: React.FC<{ options: Option[]; label: string; onSelect
 
 #### `src/components/NumberField.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -640,7 +637,7 @@ export const NumberField: React.FC<{ label: string; value?: number; onChange?: (
 
 #### `src/components/Rating.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -686,7 +683,7 @@ export const Rating: React.FC<{ max?: number; value?: number; onChange?: (val: n
 
 #### `src/components/InputsCollection.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -770,7 +767,7 @@ export const ToggleButton: React.FC<{ active?: boolean; onClick?: () => void; ch
 
 #### `src/components/TransferList.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { Button } from './Button';
 
@@ -844,7 +841,7 @@ export const TransferList: React.FC<{ left: string[]; right: string[] }> = ({ le
 
 #### `src/components/DataDisplay.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -885,7 +882,7 @@ export const Chip: React.FC<{ label: string; onDelete?: () => void }> = ({ label
 
 #### `src/components/TypographyAndIcons.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import { cn } from '../utils/cn';
@@ -936,7 +933,7 @@ export const Tooltip: React.FC<{ content: string; children: React.ReactNode }> =
 
 #### `src/components/Table.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -989,13 +986,12 @@ npm install cva clsx tailwind-merge
 ### Class Merging Helper (`src/utils/cn.ts`)
 
 ```typescript
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
 ```
 
 ---
@@ -1006,7 +1002,7 @@ Provides inline banner messaging with contextual variants (`info`, `success`, `w
 
 ### `src/components/Alert.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cva, type VariantProps } from 'cva';
 import { cn } from '../utils/cn';
@@ -1069,7 +1065,7 @@ Renders full-screen dimming overlays and accessible compound modal dialogs using
 
 ### `src/components/Backdrop.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../utils/cn';
@@ -1101,7 +1097,7 @@ export const Backdrop: React.FC<BackdropProps> = ({ open, onClick, className, ch
 
 ### `src/components/Dialog.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { Backdrop } from './Backdrop';
 import { cn } from '../utils/cn';
@@ -1167,7 +1163,7 @@ Shows loading or deterministic progress percentage states.
 
 ### `src/components/Progress.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -1261,7 +1257,7 @@ Pulsing placeholder shape used during data-fetching states.
 
 ### `src/components/Skeleton.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -1294,7 +1290,7 @@ Provides temporary toast notifications with automatic dismissal timer logic and 
 
 ### `src/components/Snackbar.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../utils/cn';
@@ -1358,13 +1354,18 @@ export const Snackbar: React.FC<SnackbarProps> = ({
 
 ## Usage Example
 
-```tsx
-import React, { useState } from 'react';
-import { Alert } from './components/Alert';
-import { Dialog, DialogTitle, DialogDescription, DialogActions } from './components/Dialog';
-import { LinearProgress, CircularProgress } from './components/Progress';
-import { Skeleton } from './components/Skeleton';
-import { Snackbar } from './components/Snackbar';
+```js
+import React, { useState } from "react";
+import { Alert } from "./components/Alert";
+import {
+  Dialog,
+  DialogTitle,
+  DialogDescription,
+  DialogActions,
+} from "./components/Dialog";
+import { LinearProgress, CircularProgress } from "./components/Progress";
+import { Skeleton } from "./components/Skeleton";
+import { Snackbar } from "./components/Snackbar";
 
 export function FeedbackDemo() {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -1373,7 +1374,7 @@ export function FeedbackDemo() {
   return (
     <div className="p-8 max-w-xl space-y-6">
       {/* Alert */}
-      <Alert variant="success" title="Success!" onClose={() => alert('Closed')}>
+      <Alert variant="success" title="Success!" onClose={() => alert("Closed")}>
         Your changes have been saved successfully.
       </Alert>
 
@@ -1439,7 +1440,6 @@ export function FeedbackDemo() {
     </div>
   );
 }
-
 ```
 
 Here is a complete, production-ready React implementation for your **Surfaces** design system components: **Accordion**, **App Bar**, **Card**, and **Paper**.
@@ -1460,13 +1460,12 @@ npm install cva clsx tailwind-merge
 ### Class Merging Helper (`src/utils/cn.ts`)
 
 ```typescript
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
 ```
 
 ---
@@ -1477,7 +1476,7 @@ export function cn(...inputs: ClassValue[]) {
 
 ### `src/components/Surfaces.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cva, type VariantProps } from 'cva';
 import { cn } from '../utils/cn';
@@ -1576,7 +1575,7 @@ Provides top application navigation bars with support for sticky positioning, fi
 
 ### `src/components/AppBar.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cva, type VariantProps } from 'cva';
 import { cn } from '../utils/cn';
@@ -1628,7 +1627,7 @@ Supports expanding/collapsing sections with keyboard navigation (`Enter` / `Spac
 
 ### `src/components/Accordion.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -1776,11 +1775,25 @@ AccordionDetails.displayName = 'AccordionDetails';
 
 ## Usage Example
 
-```tsx
-import React from 'react';
-import { AppBar, Toolbar } from './components/AppBar';
-import { Paper, Card, CardHeader, CardTitle, CardDescription, CardMedia, CardContent, CardActions } from './components/Surfaces';
-import { Accordion, AccordionItem, AccordionSummary, AccordionDetails } from './components/Accordion';
+```js
+import React from "react";
+import { AppBar, Toolbar } from "./components/AppBar";
+import {
+  Paper,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardMedia,
+  CardContent,
+  CardActions,
+} from "./components/Surfaces";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionSummary,
+  AccordionDetails,
+} from "./components/Accordion";
 
 export function SurfacesDemo() {
   return (
@@ -1799,7 +1812,8 @@ export function SurfacesDemo() {
       <Paper elevation={2} className="p-6 space-y-2">
         <h2 className="text-xl font-bold">Paper Elevation Surface</h2>
         <p className="text-sm text-gray-600 dark:text-gray-400">
-          Paper components provide standard container styling and elevated shadow levels.
+          Paper components provide standard container styling and elevated
+          shadow levels.
         </p>
       </Paper>
 
@@ -1814,11 +1828,16 @@ export function SurfacesDemo() {
           <CardDescription>Created by Design System Team</CardDescription>
         </CardHeader>
         <CardContent>
-          This card component demonstrates a complete composite surface layout with structured media, headers, and action areas.
+          This card component demonstrates a complete composite surface layout
+          with structured media, headers, and action areas.
         </CardContent>
         <CardActions>
-          <button className="px-3 py-1.5 text-sm font-medium border rounded-md">Share</button>
-          <button className="px-3 py-1.5 text-sm font-medium bg-indigo-600 text-white rounded-md">Learn More</button>
+          <button className="px-3 py-1.5 text-sm font-medium border rounded-md">
+            Share
+          </button>
+          <button className="px-3 py-1.5 text-sm font-medium bg-indigo-600 text-white rounded-md">
+            Learn More
+          </button>
         </CardActions>
       </Card>
 
@@ -1827,20 +1846,23 @@ export function SurfacesDemo() {
         <AccordionItem value="item-1">
           <AccordionSummary>What is a design system surface?</AccordionSummary>
           <AccordionDetails>
-            Surfaces are background elements (cards, sheets, paper, dialogs) that organize content into distinct visual groups using elevation and boundaries.
+            Surfaces are background elements (cards, sheets, paper, dialogs)
+            that organize content into distinct visual groups using elevation
+            and boundaries.
           </AccordionDetails>
         </AccordionItem>
         <AccordionItem value="item-2">
           <AccordionSummary>Is it accessible?</AccordionSummary>
           <AccordionDetails>
-            Yes, the Accordion includes correct ARIA attributes (`aria-expanded`, `aria-controls`, `role="region"`) and keyboard trigger handlers out of the box.
+            Yes, the Accordion includes correct ARIA attributes
+            (`aria-expanded`, `aria-controls`, `role="region"`) and keyboard
+            trigger handlers out of the box.
           </AccordionDetails>
         </AccordionItem>
       </Accordion>
     </div>
   );
 }
-
 ```
 
 Here is a complete, production-ready React implementation for your **Navigation** design system components: **Drawer** (Sidebar Navigation), **Tabs**, and **Breadcrumbs**.
@@ -1853,7 +1875,7 @@ These components utilize **TypeScript**, **Class Variance Authority (`cva`)**, *
 
 The **Drawer** slides in from screen edges (left, right, top, bottom) to display navigation links or contextual settings, backed by an accessible backdrop portal and escape key handler.
 
-```tsx
+```js
 // src/components/Drawer.tsx
 import * as React from 'react';
 import { createPortal } from 'react-dom';
@@ -1962,7 +1984,7 @@ export const DrawerBody: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ cla
 
 Supports switching views with keyboard arrow navigation (`ArrowRight` / `ArrowLeft`), active indicator states, and full ARIA tabs contract (`role="tablist"`, `role="tab"`, `role="tabpanel"`).
 
-```tsx
+```js
 // src/components/Tabs.tsx
 import * as React from 'react';
 import { cn } from '../utils/cn';
@@ -2128,7 +2150,7 @@ TabsContent.displayName = 'TabsContent';
 
 Displays navigational hierarchy, with customizable separator icons and `aria-label="Breadcrumb"` support for accessibility readers.
 
-```tsx
+```js
 // src/components/Breadcrumbs.tsx
 import * as React from 'react';
 import { cn } from '../utils/cn';
@@ -2201,11 +2223,16 @@ BreadcrumbItem.displayName = 'BreadcrumbItem';
 
 ### 4. Comprehensive Usage Example
 
-```tsx
-import React, { useState } from 'react';
-import { Drawer, DrawerHeader, DrawerTitle, DrawerBody } from './components/Drawer';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from './components/Tabs';
-import { Breadcrumbs, BreadcrumbItem } from './components/Breadcrumbs';
+```js
+import React, { useState } from "react";
+import {
+  Drawer,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerBody,
+} from "./components/Drawer";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "./components/Tabs";
+import { Breadcrumbs, BreadcrumbItem } from "./components/Breadcrumbs";
 
 export function NavigationDemo() {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -2214,7 +2241,9 @@ export function NavigationDemo() {
     <div className="p-8 space-y-8 max-w-4xl mx-auto">
       {/* 1. Breadcrumbs */}
       <div>
-        <h3 className="text-xs uppercase font-semibold text-gray-400 mb-2">Breadcrumbs</h3>
+        <h3 className="text-xs uppercase font-semibold text-gray-400 mb-2">
+          Breadcrumbs
+        </h3>
         <Breadcrumbs separator="›">
           <BreadcrumbItem href="/">Home</BreadcrumbItem>
           <BreadcrumbItem href="/settings">Settings</BreadcrumbItem>
@@ -2224,7 +2253,9 @@ export function NavigationDemo() {
 
       {/* 2. Tabs */}
       <div>
-        <h3 className="text-xs uppercase font-semibold text-gray-400 mb-2">Tabs</h3>
+        <h3 className="text-xs uppercase font-semibold text-gray-400 mb-2">
+          Tabs
+        </h3>
         <Tabs defaultValue="account">
           <TabsList>
             <TabsTrigger value="account">Account</TabsTrigger>
@@ -2232,7 +2263,8 @@ export function NavigationDemo() {
             <TabsTrigger value="notifications">Notifications</TabsTrigger>
           </TabsList>
           <TabsContent value="account">
-            Manage your personal account details, profile picture, and email settings.
+            Manage your personal account details, profile picture, and email
+            settings.
           </TabsContent>
           <TabsContent value="security">
             Configure two-factor authentication (2FA) and update your password.
@@ -2245,7 +2277,9 @@ export function NavigationDemo() {
 
       {/* 3. Drawer */}
       <div>
-        <h3 className="text-xs uppercase font-semibold text-gray-400 mb-2">Drawer</h3>
+        <h3 className="text-xs uppercase font-semibold text-gray-400 mb-2">
+          Drawer
+        </h3>
         <button
           onClick={() => setDrawerOpen(true)}
           className="px-4 py-2 bg-indigo-600 text-white font-medium rounded-md hover:bg-indigo-700"
@@ -2253,7 +2287,12 @@ export function NavigationDemo() {
           Open Navigation Drawer
         </button>
 
-        <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} anchor="left" size="sm">
+        <Drawer
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+          anchor="left"
+          size="sm"
+        >
           <DrawerHeader>
             <DrawerTitle>Navigation Menu</DrawerTitle>
             <button
@@ -2264,13 +2303,22 @@ export function NavigationDemo() {
             </button>
           </DrawerHeader>
           <DrawerBody className="space-y-2">
-            <a href="#dashboard" className="block px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">
+            <a
+              href="#dashboard"
+              className="block px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 font-medium"
+            >
               Dashboard
             </a>
-            <a href="#analytics" className="block px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">
+            <a
+              href="#analytics"
+              className="block px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 font-medium"
+            >
               Analytics
             </a>
-            <a href="#projects" className="block px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 font-medium">
+            <a
+              href="#projects"
+              className="block px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 font-medium"
+            >
               Projects
             </a>
           </DrawerBody>
@@ -2279,7 +2327,6 @@ export function NavigationDemo() {
     </div>
   );
 }
-
 ```
 
 Here is a complete, production-ready React implementation for core **Layout** design system primitives: **Box**, **Stack**, **Grid**, and **Container**.
@@ -2300,13 +2347,12 @@ npm install cva clsx tailwind-merge @radix-ui/react-slot
 #### Class Merging Helper (`src/utils/cn.ts`)
 
 ```typescript
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
 ```
 
 ---
@@ -2315,7 +2361,7 @@ export function cn(...inputs: ClassValue[]) {
 
 `Box` is the foundational primitive of your design system. It handles arbitrary spacing, borders, background fills, and polymorphism (`asChild`) so it can render as any HTML element (`<section>`, `<article>`, `<header>`, `<a>`).
 
-```tsx
+```js
 // src/components/Box.tsx
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
@@ -2341,7 +2387,7 @@ Box.displayName = 'Box';
 
 `Stack` manages 1-dimensional layouts (rows or columns) with consistent spacing between children, alignment control, and flex wrap rules.
 
-```tsx
+```js
 // src/components/Stack.tsx
 import * as React from 'react';
 import { cva, type VariantProps } from 'cva';
@@ -2415,7 +2461,7 @@ Stack.displayName = 'Stack';
 
 `Grid` provides a 2-dimensional grid system supporting fixed column counts (`cols`), auto-responsive fitting (`auto-fit`/`auto-fill`), and responsive grid spans.
 
-```tsx
+```js
 // src/components/Grid.tsx
 import * as React from 'react';
 import { cva, type VariantProps } from 'cva';
@@ -2493,7 +2539,7 @@ GridItem.displayName = 'GridItem';
 
 `Container` centers your page content horizontally and constrains maximum viewport width according to breakpoint scales.
 
-```tsx
+```js
 // src/components/Container.tsx
 import * as React from 'react';
 import { cva, type VariantProps } from 'cva';
@@ -2532,12 +2578,12 @@ Container.displayName = 'Container';
 
 Here is how these layout components combine to build clean, maintainable application structures without custom CSS flex/grid rules:
 
-```tsx
-import React from 'react';
-import { Container } from './components/Container';
-import { Stack } from './components/Stack';
-import { Grid, GridItem } from './components/Grid';
-import { Box } from './components/Box';
+```js
+import React from "react";
+import { Container } from "./components/Container";
+import { Stack } from "./components/Stack";
+import { Grid, GridItem } from "./components/Grid";
+import { Box } from "./components/Box";
 
 export function LayoutDemo() {
   return (
@@ -2546,7 +2592,9 @@ export function LayoutDemo() {
       <Stack gap="xl">
         <Box asChild>
           <header className="border-b pb-4">
-            <h1 className="text-3xl font-bold tracking-tight">Dashboard Overview</h1>
+            <h1 className="text-3xl font-bold tracking-tight">
+              Dashboard Overview
+            </h1>
             <p className="text-gray-500 text-sm">Layout Primitives in Action</p>
           </header>
         </Box>
@@ -2555,30 +2603,41 @@ export function LayoutDemo() {
         <Grid cols={3} gap="lg">
           <Box className="p-6 rounded-xl border bg-white shadow-sm dark:bg-gray-900 dark:border-gray-800">
             <Stack gap="xs">
-              <span className="text-xs font-semibold text-gray-400 uppercase">Total Revenue</span>
+              <span className="text-xs font-semibold text-gray-400 uppercase">
+                Total Revenue
+              </span>
               <span className="text-2xl font-bold">$45,231.89</span>
             </Stack>
           </Box>
 
           <Box className="p-6 rounded-xl border bg-white shadow-sm dark:bg-gray-900 dark:border-gray-800">
             <Stack gap="xs">
-              <span className="text-xs font-semibold text-gray-400 uppercase">Subscriptions</span>
+              <span className="text-xs font-semibold text-gray-400 uppercase">
+                Subscriptions
+              </span>
               <span className="text-2xl font-bold">+2,350</span>
             </Stack>
           </Box>
 
           <Box className="p-6 rounded-xl border bg-white shadow-sm dark:bg-gray-900 dark:border-gray-800">
             <Stack gap="xs">
-              <span className="text-xs font-semibold text-gray-400 uppercase">Active Now</span>
+              <span className="text-xs font-semibold text-gray-400 uppercase">
+                Active Now
+              </span>
               <span className="text-2xl font-bold">+573</span>
             </Stack>
           </Box>
         </Grid>
 
         {/* 3. Horizontal Stack Action Toolbar */}
-        <Stack direction="row" justify="between" align="center" className="p-4 bg-gray-50 rounded-lg dark:bg-gray-800">
+        <Stack
+          direction="row"
+          justify="between"
+          align="center"
+          className="p-4 bg-gray-50 rounded-lg dark:bg-gray-800"
+        >
           <span className="text-sm font-medium">Selected: 3 items</span>
-          
+
           <Stack direction="row" gap="sm">
             <button className="px-3 py-1.5 text-sm border rounded-md bg-white dark:bg-gray-900">
               Export CSV
@@ -2591,12 +2650,18 @@ export function LayoutDemo() {
 
         {/* 4. Grid Spans for Sidebar / Content Split */}
         <Grid cols={12} gap="lg">
-          <GridItem span={4} className="p-6 border rounded-xl bg-white dark:bg-gray-900 dark:border-gray-800">
+          <GridItem
+            span={4}
+            className="p-6 border rounded-xl bg-white dark:bg-gray-900 dark:border-gray-800"
+          >
             <h3 className="font-semibold text-base mb-2">Sidebar Filter</h3>
             <p className="text-xs text-gray-500">Spans 4 of 12 columns</p>
           </GridItem>
 
-          <GridItem span={8} className="p-6 border rounded-xl bg-white dark:bg-gray-900 dark:border-gray-800">
+          <GridItem
+            span={8}
+            className="p-6 border rounded-xl bg-white dark:bg-gray-900 dark:border-gray-800"
+          >
             <h3 className="font-semibold text-base mb-2">Main Content Table</h3>
             <p className="text-xs text-gray-500">Spans 8 of 12 columns</p>
           </GridItem>
@@ -2605,7 +2670,6 @@ export function LayoutDemo() {
     </Container>
   );
 }
-
 ```
 
 Documenting layout primitives in **Storybook** (v8+) requires visual aids (like colored boxes or outline borders) so developers can clearly see padding, spacing gaps, direction changes, and grid column spans.
@@ -2618,7 +2682,7 @@ Here is a complete setup for documenting **Box**, **Stack**, **Grid**, and **Con
 
 Create a helper `Placeholder` component to render inside layout stories so spacing boundaries are immediately visible in the Storybook canvas:
 
-```tsx
+```js
 // src/components/Layout/stories/Placeholder.tsx
 import React from 'react';
 
@@ -2641,7 +2705,7 @@ export const Placeholder: React.FC<{ children?: React.ReactNode; height?: string
 
 Demonstrates polymorphism (`asChild`) and custom styling overrides.
 
-```tsx
+```js
 // src/components/Box/Box.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
 import { Box } from './Box';
@@ -2697,7 +2761,7 @@ export const AsPolymorphicElement: Story = {
 
 Documents 1D directional alignment, custom gaps, and wrap behaviors.
 
-```tsx
+```js
 // src/components/Stack/Stack.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
@@ -2776,7 +2840,7 @@ export const HorizontalRow: Story = {
 
 Documents multi-column grids, auto-responsive fitting, and column spans.
 
-```tsx
+```js
 // src/components/Grid/Grid.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
@@ -2863,7 +2927,7 @@ export const AutoFitResponsive: Story = {
 
 Documents viewport boundary constraints and horizontal centering.
 
-```tsx
+```js
 // src/components/Container/Container.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
@@ -2955,17 +3019,17 @@ Create a `tsup.config.ts` file in the project root. This configuration generates
 
 ```typescript
 // tsup.config.ts
-import { defineConfig } from 'tsup';
+import { defineConfig } from "tsup";
 
 export default defineConfig({
   // 1. Entry point(s) to bundle
-  entry: ['src/index.ts'],
+  entry: ["src/index.ts"],
 
   // 2. Output formats (ESM for modern bundlers, CJS for legacy Node/Webpack)
-  format: ['cjs', 'esm'],
+  format: ["cjs", "esm"],
 
   // 3. Output directory
-  outDir: 'dist',
+  outDir: "dist",
 
   // 4. Generate TypeScript type declaration files (.d.ts)
   dts: true,
@@ -2988,9 +3052,8 @@ export default defineConfig({
   },
 
   // 10. Externalize peer dependencies so react/react-dom aren't duplicated
-  external: ['react', 'react-dom'],
+  external: ["react", "react-dom"],
 });
-
 ```
 
 ---
@@ -3007,12 +3070,12 @@ Your `package.json` must explicitly define the entry points using the **Modern P
   "author": "Your Name <you@example.com>",
   "license": "MIT",
   "private": false,
-  
+
   // Package Entry Points
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  
+
   // Conditional Exports Map (Modern Node/Bundler resolution)
   "exports": {
     ".": {
@@ -3022,24 +3085,22 @@ Your `package.json` must explicitly define the entry points using the **Modern P
     },
     "./dist/index.css": "./dist/index.css"
   },
-  
+
   // Files to include in published NPM package (excludes tests/stories)
-  "files": [
-    "dist"
-  ],
-  
+  "files": ["dist"],
+
   "scripts": {
     "dev": "tsup --watch",
     "build": "tsup",
     "prepublishOnly": "npm run build"
   },
-  
+
   // Peer Dependencies: Consuming app must provide these
   "peerDependencies": {
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
   },
-  
+
   "peerDependenciesMeta": {
     "react": {
       "optional": false
@@ -3048,7 +3109,7 @@ Your `package.json` must explicitly define the entry points using the **Modern P
       "optional": false
     }
   },
-  
+
   "devDependencies": {
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
@@ -3058,7 +3119,6 @@ Your `package.json` must explicitly define the entry points using the **Modern P
     "typescript": "^5.3.0"
   }
 }
-
 ```
 
 ---
@@ -3086,7 +3146,6 @@ Ensure TypeScript is configured for library mode without emitting `.js` files di
   },
   "include": ["src"]
 }
-
 ```
 
 ---
@@ -3104,10 +3163,10 @@ npm run build
 
 This generates:
 
-* `dist/index.js` (ES Module format)
-* `dist/index.cjs` (CommonJS format)
-* `dist/index.d.ts` (TypeScript types)
-* `dist/index.css` (Styles)
+- `dist/index.js` (ES Module format)
+- `dist/index.cjs` (CommonJS format)
+- `dist/index.d.ts` (TypeScript types)
+- `dist/index.css` (Styles)
 
 ### Step 2: Test Locally (`npm pack`)
 
@@ -3136,14 +3195,14 @@ npm login
 
 1. **Publish Package:**
 
-* For standard public package:
+- For standard public package:
 
 ```bash
 npm publish
 
 ```
 
-* For scoped package (e.g., `@my-org/ui`):
+- For scoped package (e.g., `@my-org/ui`):
 
 ```bash
 npm publish --access public
@@ -3156,10 +3215,10 @@ npm publish --access public
 
 Once published, consumers install your design system and import components with full TypeScript support and auto-complete:
 
-```tsx
+```js
 // Consuming App Code
-import { Button, Stack, Container } from '@your-org/design-system';
-import '@your-org/design-system/dist/index.css'; // Optional if CSS is externalized
+import { Button, Stack, Container } from "@your-org/design-system";
+import "@your-org/design-system/dist/index.css"; // Optional if CSS is externalized
 
 export function Dashboard() {
   return (
@@ -3171,7 +3230,6 @@ export function Dashboard() {
     </Container>
   );
 }
-
 ```
 
 Here is a complete, production-ready React implementation for all **Navigation** design system components built from scratch: **Bottom Navigation**, **Breadcrumbs**, **Drawer**, **Link**, **Menu**, **Menubar**, **Pagination**, **Speed Dial**, **Stepper**, and **Tabs**.
@@ -3190,13 +3248,12 @@ npm install cva clsx tailwind-merge @radix-ui/react-slot
 #### Class Merging Helper (`src/utils/cn.ts`)
 
 ```typescript
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
 ```
 
 ---
@@ -3205,7 +3262,7 @@ export function cn(...inputs: ClassValue[]) {
 
 #### `src/components/Link.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'cva';
@@ -3245,7 +3302,7 @@ Link.displayName = 'Link';
 
 #### `src/components/Breadcrumbs.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -3288,7 +3345,7 @@ Breadcrumbs.displayName = 'Breadcrumbs';
 
 #### `src/components/Tabs.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -3357,7 +3414,7 @@ export const TabsContent: React.FC<{ value: string; children: React.ReactNode; c
 
 #### `src/components/BottomNavigation.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -3398,7 +3455,7 @@ export const BottomNavigationAction: React.FC<{
 
 #### `src/components/Drawer.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../utils/cn';
@@ -3434,7 +3491,7 @@ export function Drawer({ open, onClose, children }: DrawerProps) {
 
 #### `src/components/Pagination.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -3496,7 +3553,7 @@ export const Pagination: React.FC<PaginationProps> = ({ count, page, onChange })
 
 #### `src/components/Menu.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -3554,7 +3611,7 @@ export const Menubar: React.FC<{ children: React.ReactNode }> = ({ children }) =
 
 #### `src/components/Stepper.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -3600,7 +3657,7 @@ export const Stepper: React.FC<{ steps: Step[]; activeStep: number }> = ({ steps
 
 #### `src/components/SpeedDial.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from '../utils/cn';
 
@@ -3650,16 +3707,19 @@ export const SpeedDial: React.FC<{ actions: SpeedDialAction[] }> = ({ actions })
 
 ### Comprehensive Usage Showcase
 
-```tsx
-import React, { useState } from 'react';
-import { Link } from './components/Link';
-import { Breadcrumbs } from './components/Breadcrumbs';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from './components/Tabs';
-import { BottomNavigation, BottomNavigationAction } from './components/BottomNavigation';
-import { Pagination } from './components/Pagination';
-import { Menu, MenuItem, Menubar } from './components/Menu';
-import { Stepper } from './components/Stepper';
-import { SpeedDial } from './components/SpeedDial';
+```js
+import React, { useState } from "react";
+import { Link } from "./components/Link";
+import { Breadcrumbs } from "./components/Breadcrumbs";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "./components/Tabs";
+import {
+  BottomNavigation,
+  BottomNavigationAction,
+} from "./components/BottomNavigation";
+import { Pagination } from "./components/Pagination";
+import { Menu, MenuItem, Menubar } from "./components/Menu";
+import { Stepper } from "./components/Stepper";
+import { SpeedDial } from "./components/SpeedDial";
 
 export function NavigationShowcase() {
   const [page, setPage] = useState(1);
@@ -3677,22 +3737,44 @@ export function NavigationShowcase() {
       {/* 2. Stepper */}
       <Stepper
         activeStep={activeStep}
-        steps={[{ label: 'Account' }, { label: 'Payment' }, { label: 'Confirmation' }]}
+        steps={[
+          { label: "Account" },
+          { label: "Payment" },
+          { label: "Confirmation" },
+        ]}
       />
       <div className="flex gap-2">
-        <button onClick={() => setActiveStep((s) => Math.max(0, s - 1))} className="px-3 py-1 border rounded text-xs">Back</button>
-        <button onClick={() => setActiveStep((s) => Math.min(2, s + 1))} className="px-3 py-1 bg-indigo-600 text-white rounded text-xs">Next</button>
+        <button
+          onClick={() => setActiveStep((s) => Math.max(0, s - 1))}
+          className="px-3 py-1 border rounded text-xs"
+        >
+          Back
+        </button>
+        <button
+          onClick={() => setActiveStep((s) => Math.min(2, s + 1))}
+          className="px-3 py-1 bg-indigo-600 text-white rounded text-xs"
+        >
+          Next
+        </button>
       </div>
 
       {/* 3. Menubar & Dropdown Menu */}
       <Menubar>
-        <Menu trigger={<button className="px-3 py-1 text-sm font-medium">File</button>}>
-          <MenuItem onClick={() => alert('New File')}>New File</MenuItem>
-          <MenuItem onClick={() => alert('Save')}>Save</MenuItem>
+        <Menu
+          trigger={
+            <button className="px-3 py-1 text-sm font-medium">File</button>
+          }
+        >
+          <MenuItem onClick={() => alert("New File")}>New File</MenuItem>
+          <MenuItem onClick={() => alert("Save")}>Save</MenuItem>
         </Menu>
-        <Menu trigger={<button className="px-3 py-1 text-sm font-medium">Edit</button>}>
-          <MenuItem onClick={() => alert('Cut')}>Cut</MenuItem>
-          <MenuItem onClick={() => alert('Copy')}>Copy</MenuItem>
+        <Menu
+          trigger={
+            <button className="px-3 py-1 text-sm font-medium">Edit</button>
+          }
+        >
+          <MenuItem onClick={() => alert("Cut")}>Cut</MenuItem>
+          <MenuItem onClick={() => alert("Copy")}>Copy</MenuItem>
         </Menu>
       </Menubar>
 
@@ -3703,7 +3785,9 @@ export function NavigationShowcase() {
           <TabsTrigger value="analytics">Analytics</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">Overview content area.</TabsContent>
-        <TabsContent value="analytics">Analytics dashboard statistics.</TabsContent>
+        <TabsContent value="analytics">
+          Analytics dashboard statistics.
+        </TabsContent>
       </Tabs>
 
       {/* 5. Pagination */}
@@ -3712,8 +3796,8 @@ export function NavigationShowcase() {
       {/* 6. Speed Dial */}
       <SpeedDial
         actions={[
-          { icon: '📝', label: 'New Post', onClick: () => alert('Post') },
-          { icon: '📷', label: 'Upload Photo', onClick: () => alert('Photo') },
+          { icon: "📝", label: "New Post", onClick: () => alert("Post") },
+          { icon: "📷", label: "Upload Photo", onClick: () => alert("Photo") },
         ]}
       />
 
@@ -3726,7 +3810,6 @@ export function NavigationShowcase() {
     </div>
   );
 }
-
 ```
 
 Here is a complete, production-ready React implementation for all **Utils & Low-Level Primitives** built from scratch: **Click-Away Listener**, **CSS Baseline**, **InitColorSchemeScript**, **Modal**, **No SSR**, **Popover**, **Popper**, **Portal**, **Textarea Autosize**, **Transitions**, and **useMediaQuery**.
@@ -3741,13 +3824,12 @@ Ensure you have your class merging helper ready:
 
 ```typescript
 // src/utils/cn.ts
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
 ```
 
 ---
@@ -3756,7 +3838,7 @@ export function cn(...inputs: ClassValue[]) {
 
 #### `src/utils/Portal.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 
@@ -3784,7 +3866,7 @@ export const Portal: React.FC<PortalProps> = ({ children, container }) => {
 
 #### `src/utils/NoSsr.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 
 export interface NoSsrProps {
@@ -3806,7 +3888,7 @@ export const NoSsr: React.FC<NoSsrProps> = ({ children, fallback = null }) => {
 
 #### `src/utils/ClickAwayListener.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 
 export interface ClickAwayListenerProps {
@@ -3869,7 +3951,7 @@ export const ClickAwayListener: React.FC<ClickAwayListenerProps> = ({
 
 #### `src/utils/CssBaseline.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 
 export const CssBaseline: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
@@ -3902,7 +3984,7 @@ export const CssBaseline: React.FC<{ children?: React.ReactNode }> = ({ children
 
 #### `src/utils/InitColorSchemeScript.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 
 export interface InitColorSchemeScriptProps {
@@ -3943,18 +4025,18 @@ export const InitColorSchemeScript: React.FC<InitColorSchemeScriptProps> = ({
 #### `src/utils/useMediaQuery.ts`
 
 ```typescript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       return window.matchMedia(query).matches;
     }
     return false;
   });
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
 
     const mediaQuery = window.matchMedia(query);
     setMatches(mediaQuery.matches);
@@ -3963,18 +4045,17 @@ export function useMediaQuery(query: string): boolean {
       setMatches(event.matches);
     };
 
-    mediaQuery.addEventListener('change', listener);
-    return () => mediaQuery.removeEventListener('change', listener);
+    mediaQuery.addEventListener("change", listener);
+    return () => mediaQuery.removeEventListener("change", listener);
   }, [query]);
 
   return matches;
 }
-
 ```
 
 #### `src/utils/TextareaAutosize.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from './cn';
 
@@ -4046,7 +4127,7 @@ TextareaAutosize.displayName = 'TextareaAutosize';
 
 #### `src/utils/Transitions.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { cn } from './cn';
 
@@ -4105,7 +4186,7 @@ export const Transition: React.FC<TransitionProps> = ({
 
 #### `src/utils/Popper.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { Portal } from './Portal';
 import { cn } from './cn';
@@ -4169,7 +4250,7 @@ export const Popper: React.FC<PopperProps> = ({
 
 #### `src/utils/Popover.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { Popper } from './Popper';
 import { ClickAwayListener } from './ClickAwayListener';
@@ -4212,7 +4293,7 @@ export const Popover: React.FC<PopoverProps> = ({
 
 #### `src/utils/Modal.tsx`
 
-```tsx
+```js
 import * as React from 'react';
 import { Portal } from './Portal';
 import { cn } from './cn';
@@ -4267,35 +4348,38 @@ export const Modal: React.FC<ModalProps> = ({ open, onClose, children, className
 
 ### Comprehensive Showcase Example
 
-```tsx
-import React, { useState, useRef } from 'react';
-import { CssBaseline } from './utils/CssBaseline';
-import { NoSsr } from './utils/NoSsr';
-import { TextareaAutosize } from './utils/TextareaAutosize';
-import { Transition } from './utils/Transitions';
-import { Popover } from './utils/Popover';
-import { Modal } from './utils/Modal';
-import { useMediaQuery } from './utils/useMediaQuery';
+```js
+import React, { useState, useRef } from "react";
+import { CssBaseline } from "./utils/CssBaseline";
+import { NoSsr } from "./utils/NoSsr";
+import { TextareaAutosize } from "./utils/TextareaAutosize";
+import { Transition } from "./utils/Transitions";
+import { Popover } from "./utils/Popover";
+import { Modal } from "./utils/Modal";
+import { useMediaQuery } from "./utils/useMediaQuery";
 
 export function UtilsShowcase() {
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [transitionIn, setTransitionIn] = useState(true);
 
-  const anchorRef = useRef<HTMLButtonElement | null>(null);
-  const isDesktop = useMediaQuery('(min-width: 768px)');
+  const anchorRef = (useRef < HTMLButtonElement) | (null > null);
+  const isDesktop = useMediaQuery("(min-width: 768px)");
 
   return (
     <CssBaseline>
       <div className="p-8 max-w-2xl mx-auto space-y-8">
         <h1 className="text-2xl font-bold">Utility Primitives Showcase</h1>
         <p className="text-sm text-gray-500">
-          Media Query Status: {isDesktop ? 'Desktop View (≥768px)' : 'Mobile View (<768px)'}
+          Media Query Status:{" "}
+          {isDesktop ? "Desktop View (≥768px)" : "Mobile View (<768px)"}
         </p>
 
         {/* 1. Textarea Autosize */}
         <div>
-          <label className="block text-sm font-medium mb-1">Textarea Autosize</label>
+          <label className="block text-sm font-medium mb-1">
+            Textarea Autosize
+          </label>
           <TextareaAutosize
             minRows={2}
             maxRows={6}
@@ -4305,8 +4389,14 @@ export function UtilsShowcase() {
 
         {/* 2. No SSR */}
         <div className="p-4 border rounded-md">
-          <NoSsr fallback={<p className="text-gray-400">Loading Client Component...</p>}>
-            <p className="text-emerald-600 font-medium">Rendered strictly on client side!</p>
+          <NoSsr
+            fallback={
+              <p className="text-gray-400">Loading Client Component...</p>
+            }
+          >
+            <p className="text-emerald-600 font-medium">
+              Rendered strictly on client side!
+            </p>
           </NoSsr>
         </div>
 
@@ -4339,7 +4429,9 @@ export function UtilsShowcase() {
             anchorEl={anchorRef.current}
             onClose={() => setPopoverOpen(false)}
           >
-            <p className="text-sm font-medium">Popover Content (Click away to dismiss)</p>
+            <p className="text-sm font-medium">
+              Popover Content (Click away to dismiss)
+            </p>
           </Popover>
         </div>
 
@@ -4354,7 +4446,8 @@ export function UtilsShowcase() {
         <Modal open={modalOpen} onClose={() => setModalOpen(false)}>
           <h2 className="text-lg font-bold mb-2">Portal Modal</h2>
           <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-            Rendered at root document.body with ESC key support and background scroll locks.
+            Rendered at root document.body with ESC key support and background
+            scroll locks.
           </p>
           <button
             onClick={() => setModalOpen(false)}
@@ -4367,5 +4460,4 @@ export function UtilsShowcase() {
     </CssBaseline>
   );
 }
-
 ```

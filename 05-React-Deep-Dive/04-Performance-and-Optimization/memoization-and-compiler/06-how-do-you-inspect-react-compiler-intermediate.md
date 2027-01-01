@@ -28,14 +28,14 @@ The playground layout is split into two primary panels:
 
 The React Compiler processes your component through a multi-pass pipeline. In the playground tabs, you can view the output of each major internal pass:
 
-* **`BuildHIR` (High-Level Intermediate Representation):**
-Converts the Babel AST into an explicit Control Flow Graph (CFG) of basic blocks with labeled branches (`bb0`, `bb1`, `bb2`).
-* **`SSA` (Static Single Assignment):**
-Assigns every variable write a unique, immutable version (e.g., `x_0`, `x_1`). This allows the compiler to mathematically trace variable lifetimes and track mutations across branches.
-* **`InferMutationEffects`:**
-Annotates each instruction with mutation effects: `Read`, `Mutate`, `Freeze`, or `Capture`. This step detects if a variable mutates an external value or if it is safely frozen.
-* **`BuildReactiveScopeBlocks`:**
-Groups instructions that share dependency lifetimes into **Reactive Scopes** (`scope @0`, `scope @1`). These scopes correspond directly to the cached memoization blocks generated in the final code.
+- **`BuildHIR` (High-Level Intermediate Representation):**
+  Converts the Babel AST into an explicit Control Flow Graph (CFG) of basic blocks with labeled branches (`bb0`, `bb1`, `bb2`).
+- **`SSA` (Static Single Assignment):**
+  Assigns every variable write a unique, immutable version (e.g., `x_0`, `x_1`). This allows the compiler to mathematically trace variable lifetimes and track mutations across branches.
+- **`InferMutationEffects`:**
+  Annotates each instruction with mutation effects: `Read`, `Mutate`, `Freeze`, or `Capture`. This step detects if a variable mutates an external value or if it is safely frozen.
+- **`BuildReactiveScopeBlocks`:**
+  Groups instructions that share dependency lifetimes into **Reactive Scopes** (`scope @0`, `scope @1`). These scopes correspond directly to the cached memoization blocks generated in the final code.
 
 ---
 
@@ -45,7 +45,7 @@ In the **JS Output** tab, look at the generated output to see how the compiler a
 
 #### Source Code (Left Panel)
 
-```tsx
+```js
 export function UserBadge({ name, score }: { name: string; score: number }) {
   const formattedScore = `${score} pts`;
   return (
@@ -55,12 +55,11 @@ export function UserBadge({ name, score }: { name: string; score: number }) {
     </div>
   );
 }
-
 ```
 
 #### Generated JS Output (Right Panel)
 
-```jsx
+```js
 function UserBadge(t0) {
   const $ = _c(6); // Allocates a 6-slot memoization array for this component
   const { name, score } = t0;
@@ -93,15 +92,14 @@ function UserBadge(t0) {
 
   return t2;
 }
-
 ```
 
 #### How to Read the Slot Mapping
 
-* **`_c(6)` (or `useMemoCache(6)`):** Allocates 6 flat indexed slots for this component instance in React's internal fiber memory.
-* **Input Dependency Check:** `$[0] !== score` checks if the dependency changed identity since the last render.
-* **Cache Assignment:** If changed, computes `t1`, writes the dependency to `$[0]`, and writes the result to `$[1]`.
-* **Early Cache Return:** If unchanged, returns the precomputed value stored at `$[1]`.
+- **`_c(6)` (or `useMemoCache(6)`):** Allocates 6 flat indexed slots for this component instance in React's internal fiber memory.
+- **Input Dependency Check:** `$[0] !== score` checks if the dependency changed identity since the last render.
+- **Cache Assignment:** If changed, computes `t1`, writes the dependency to `$[0]`, and writes the result to `$[1]`.
+- **Early Cache Return:** If unchanged, returns the precomputed value stored at `$[1]`.
 
 ---
 
@@ -109,9 +107,9 @@ function UserBadge(t0) {
 
 If the compiler fails to optimize your component, the playground displays a banner or diagnostic warning in the right panel:
 
-* **Purity Violations:** If you mutate props (e.g., `props.items.push(...)`), the right panel highlights the line with an error: *"Mutating a value that was passed as a prop"*.
-* **Ref Access Violations:** Accessing `ref.current` directly in the render body marks the component as skipped/un-memoized.
-* **Control Flow Bailouts:** Unsupported complex patterns or dynamic `eval` calls will produce an explicit bailout reason indicating why optimization was bypassed.
+- **Purity Violations:** If you mutate props (e.g., `props.items.push(...)`), the right panel highlights the line with an error: _"Mutating a value that was passed as a prop"_.
+- **Ref Access Violations:** Accessing `ref.current` directly in the render body marks the component as skipped/un-memoized.
+- **Control Flow Bailouts:** Unsupported complex patterns or dynamic `eval` calls will produce an explicit bailout reason indicating why optimization was bypassed.
 
 ---
 

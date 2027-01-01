@@ -2,7 +2,7 @@ Here is the complete implementation of `useOverlay` matching your exact interfac
 
 ### Hook Implementation
 
-```tsx
+```js
 import React, { useState, useRef, useCallback, ReactNode, ComponentType } from 'react';
 
 export interface OverlayInjectedProps<TResult = unknown> {
@@ -82,7 +82,7 @@ export function useOverlay<TProps extends object = object, TResult = unknown>(
 
 `Overlay` receives all custom props passed to `open()`, plus `isOpen` and `close`:
 
-```tsx
+```js
 import React from 'react';
 import { OverlayInjectedProps } from './useOverlay';
 
@@ -145,24 +145,24 @@ export const ConfirmDialog = ({
 
 #### 2. Trigger and Await inside your Component
 
-```tsx
-import React from 'react';
-import { useOverlay } from './useOverlay';
-import { ConfirmDialog } from './ConfirmDialog';
+```js
+import React from "react";
+import { useOverlay } from "./useOverlay";
+import { ConfirmDialog } from "./ConfirmDialog";
 
 export const AccountSettings = () => {
   const { open, render } = useOverlay(ConfirmDialog);
 
   const handleDeleteAccount = async () => {
     const result = await open({
-      title: 'Delete Profile?',
-      message: 'All your data will be permanently wiped.',
+      title: "Delete Profile?",
+      message: "All your data will be permanently wiped.",
     });
 
-    if (result === 'confirmed') {
-      console.log('Account deleted');
+    if (result === "confirmed") {
+      console.log("Account deleted");
     } else {
-      console.log('Operation dismissed or cancelled');
+      console.log("Operation dismissed or cancelled");
     }
   };
 
@@ -178,16 +178,15 @@ export const AccountSettings = () => {
     </div>
   );
 };
-
 ```
 
 ---
 
 ### Key Architectural Behaviors
 
-* **Keeps DOM Intact for Animations:** When `close()` runs, `isOpen` flips to `false` while the component remains mounted until explicitly unmounted, allowing CSS exit transitions and animations to complete cleanly.
-* **Initial Render Optimization:** `hasOpened` ensures nothing is rendered into the DOM tree before `open()` is called for the first time.
-* **Preemption Safety:** If a secondary `open()` call is fired while a previous overlay was awaiting resolution, the earlier promise automatically resolves with `undefined` to prevent memory leaks or dangling async handlers.
+- **Keeps DOM Intact for Animations:** When `close()` runs, `isOpen` flips to `false` while the component remains mounted until explicitly unmounted, allowing CSS exit transitions and animations to complete cleanly.
+- **Initial Render Optimization:** `hasOpened` ensures nothing is rendered into the DOM tree before `open()` is called for the first time.
+- **Preemption Safety:** If a secondary `open()` call is fired while a previous overlay was awaiting resolution, the earlier promise automatically resolves with `undefined` to prevent memory leaks or dangling async handlers.
 
 How can I update useOverlay to delay unmounting the component until exit animations finish?
 
@@ -204,7 +203,7 @@ Here is the updated `useOverlay` supporting both approaches.
 
 ### Implementation
 
-```tsx
+```js
 import React, {
   useState,
   useRef,
@@ -338,7 +337,7 @@ export function useOverlay<TProps extends object = object, TResult = unknown>(
 
 No hardcoded millisecond numbers needed—the component unmounts as soon as the backdrop/card transition fires `onTransitionEnd`:
 
-```tsx
+```js
 import React from 'react';
 import { OverlayInjectedProps } from './useOverlay';
 
@@ -401,15 +400,15 @@ export const AnimatedDialog = ({
 
 If using keyframe animations where wiring `onTransitionEnd` can be fragile, configure the exit window directly in milliseconds:
 
-```tsx
+```js
 export const DeleteWorkflow = () => {
   // Wait 250ms for CSS fade-out animation before tearing down the DOM node
   const { open, render } = useOverlay(AnimatedDialog, { exitDuration: 250 });
 
   const handleDelete = async () => {
-    const isConfirmed = await open({ title: 'Remove item permanently?' });
+    const isConfirmed = await open({ title: "Remove item permanently?" });
     if (isConfirmed) {
-      console.log('Action confirmed');
+      console.log("Action confirmed");
     }
   };
 
@@ -420,15 +419,14 @@ export const DeleteWorkflow = () => {
     </div>
   );
 };
-
 ```
 
 ---
 
 ### Key Behavioral Safeguards
 
-* **Immediate Promise Resolution:** `close()` resolves the promise on the first tick so downstream asynchronous logic (e.g. initiating a network request or navigation) doesn't have to wait for the visual exit animation to finish.
-* **Rapid Re-open Handling:** If the user re-triggers `open()` while an exit animation is in flight, `clearTimeout(exitTimerRef.current)` cancels the teardown immediately and flips `isOpen: true` back on, preventing animation flickers or unmounting collisions.
+- **Immediate Promise Resolution:** `close()` resolves the promise on the first tick so downstream asynchronous logic (e.g. initiating a network request or navigation) doesn't have to wait for the visual exit animation to finish.
+- **Rapid Re-open Handling:** If the user re-triggers `open()` while an exit animation is in flight, `clearTimeout(exitTimerRef.current)` cancels the teardown immediately and flips `isOpen: true` back on, preventing animation flickers or unmounting collisions.
 
 How can I update useOverlay so that render() automatically outputs into a React Portal attached to document.body?
 
@@ -444,7 +442,7 @@ To ensure stability across SSR frameworks (like Next.js or Remix) and client ren
 
 ### Implementation
 
-```tsx
+```js
 import React, {
   useState,
   useRef,
@@ -574,7 +572,7 @@ export function useOverlay<TProps extends object = object, TResult = unknown>(
 
 The component structure inside your JSX remains unchanged, but the DOM output is automatically telephoned to `document.body` away from `overflow: hidden` containers or parent stacking contexts.
 
-```tsx
+```js
 import React from 'react';
 import { useOverlay, OverlayInjectedProps } from './useOverlay';
 
@@ -652,6 +650,6 @@ export const DeepNestedComponent = () => {
 
 ### Key Architectural Benefits
 
-* **No CSS Clipping:** Renders directly at the body root, preventing parent containers with `overflow: hidden`, `clip-path`, or `transform` from cropping modal popups or skewing fixed positioning.
-* **Preserved React Tree Context:** React Portals preserve React event bubbling and context consumption—even though the DOM node lives on `document.body`, React context providers still reach the modal.
-* **SSR Safety:** The `hasHydrated` guard prevents `document is not defined` errors during server render passes.
+- **No CSS Clipping:** Renders directly at the body root, preventing parent containers with `overflow: hidden`, `clip-path`, or `transform` from cropping modal popups or skewing fixed positioning.
+- **Preserved React Tree Context:** React Portals preserve React event bubbling and context consumption—even though the DOM node lives on `document.body`, React context providers still reach the modal.
+- **SSR Safety:** The `hasHydrated` guard prevents `document is not defined` errors during server render passes.

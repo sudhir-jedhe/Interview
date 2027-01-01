@@ -10,7 +10,7 @@ To implement this **without triggering React re-render cascades** on every arrow
 
 The container provides registration functions and a focus manager via a stable Context. State is not used for tracking focus.
 
-```tsx
+```js
 // RovingContext.tsx
 import React, { createContext, useContext, useRef } from 'react';
 
@@ -37,7 +37,7 @@ export function useRovingFocus() {
 
 The container intercepts `onKeyDown` events once at the root level and updates the DOM attributes (`tabIndex`) directly without triggering React state updates.
 
-```tsx
+```js
 // RovingGroup.tsx
 export function RovingGroup({
   children,
@@ -138,7 +138,7 @@ export function RovingGroup({
 
 The child component registers its DOM node using a callback ref or `useEffect` and defaults to `tabIndex={-1}`.
 
-```tsx
+```js
 // RovingItem.tsx
 export function RovingItem({
   children,
@@ -185,21 +185,20 @@ export function RovingItem({
 
 **Step 4: Usage in Compound Widgets**
 
-```tsx
+```js
 export function ToolbarDemo() {
   return (
     <RovingGroup orientation="horizontal">
-      <RovingItem onClick={() => console.log('Cut')}>Cut</RovingItem>
-      <RovingItem onClick={() => console.log('Copy')}>Copy</RovingItem>
-      <RovingItem onClick={() => console.log('Paste')}>Paste</RovingItem>
-      <RovingItem onClick={() => console.log('Delete')} disabled>
+      <RovingItem onClick={() => console.log("Cut")}>Cut</RovingItem>
+      <RovingItem onClick={() => console.log("Copy")}>Copy</RovingItem>
+      <RovingItem onClick={() => console.log("Paste")}>Paste</RovingItem>
+      <RovingItem onClick={() => console.log("Delete")} disabled>
         Delete
       </RovingItem>
-      <RovingItem onClick={() => console.log('Share')}>Share</RovingItem>
+      <RovingItem onClick={() => console.log("Share")}>Share</RovingItem>
     </RovingGroup>
   );
 }
-
 ```
 
 ---

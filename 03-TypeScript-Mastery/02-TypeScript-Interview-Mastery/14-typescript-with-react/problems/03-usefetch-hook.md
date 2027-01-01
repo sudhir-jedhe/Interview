@@ -14,7 +14,7 @@ Implement `useFetch<T>(url: string)` with:
 
 ## Reference solution
 
-```tsx
+```js
 interface UseFetchResult<T> {
   data: T | null;
   loading: boolean;
@@ -63,7 +63,7 @@ function useFetch<T>(url: string): UseFetchResult<T> {
 
 Usage:
 
-```tsx
+```js
 interface Invoice {
   id: string;
   amountDue: number;
@@ -84,8 +84,8 @@ function InvoiceView({ invoiceId }: { invoiceId: string }) {
 
 **Object return, not tuple:** three logically independent, differently-typed values (`data`, `loading`, `error`) read better with named object destructuring than positional tuple destructuring — there's no natural "primary pair" the way `[value, setValue]` has for `useState`, so an object avoids consumers having to remember argument order.
 
-**`res.json() as Promise<T>` is a deliberate, narrow assertion, not validation:** the hook trusts the caller's `T` the same way `JSON.parse`'s return type is always `any` by default — there's no runtime proof the response actually matches `T`. This is an acceptable, common trade-off for a generic fetch hook (validating every possible `T` would require a schema per call site), but it's worth being explicit in review that this hook provides *type convenience*, not *runtime validation* — matching the caution raised about unchecked assertions in `12-type-inference-assertions`.
+**`res.json() as Promise<T>` is a deliberate, narrow assertion, not validation:** the hook trusts the caller's `T` the same way `JSON.parse`'s return type is always `any` by default — there's no runtime proof the response actually matches `T`. This is an acceptable, common trade-off for a generic fetch hook (validating every possible `T` would require a schema per call site), but it's worth being explicit in review that this hook provides _type convenience_, not _runtime validation_ — matching the caution raised about unchecked assertions in `12-type-inference-assertions`.
 
-**The `cancelled` flag prevents two real bugs:** without it, if the component unmounts before the fetch resolves, calling `setData`/`setError` on an unmounted component logs a React warning (or in older React versions, could cause a memory leak). More subtly, if `url` changes before the *previous* fetch resolves (e.g., a user rapidly switching between two invoice IDs), an out-of-order response could arrive and overwrite the newer request's in-flight state with stale data — the `cancelled` flag set by each effect's own cleanup function ensures only the most recent fetch's result is ever applied.
+**The `cancelled` flag prevents two real bugs:** without it, if the component unmounts before the fetch resolves, calling `setData`/`setError` on an unmounted component logs a React warning (or in older React versions, could cause a memory leak). More subtly, if `url` changes before the _previous_ fetch resolves (e.g., a user rapidly switching between two invoice IDs), an out-of-order response could arrive and overwrite the newer request's in-flight state with stale data — the `cancelled` flag set by each effect's own cleanup function ensures only the most recent fetch's result is ever applied.
 
 **`error instanceof Error ? err.message : "Unknown error"`:** this narrows the `catch` variable (typed `unknown` under `useUnknownInCatchVariables`, part of `strict: true` — see `13-tsconfig-strict-mode`) before accessing `.message`, since JavaScript allows throwing non-`Error` values and assuming otherwise is a common source of `"Cannot read properties of undefined (reading 'message')"` errors inside catch blocks.

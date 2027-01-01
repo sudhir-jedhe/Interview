@@ -264,13 +264,10 @@ enterprise-platform/
 
 `packages/ui-components/src/Button.jsx`
 
-```jsx
+```js
 export function Button({ children, variant = "primary", onClick }) {
   return (
-    <button
-      className={`btn btn-${variant}`}
-      onClick={onClick}
-    >
+    <button className={`btn btn-${variant}`} onClick={onClick}>
       {children}
     </button>
   );
@@ -279,7 +276,7 @@ export function Button({ children, variant = "primary", onClick }) {
 
 Customer portal:
 
-```jsx
+```js
 import { Button } from "@company/ui-components";
 
 export default function CustomerPage() {
@@ -289,7 +286,7 @@ export default function CustomerPage() {
 
 Admin portal:
 
-```jsx
+```js
 import { Button } from "@company/ui-components";
 
 export default function AdminPage() {
@@ -393,7 +390,7 @@ Each team can develop and deploy its frontend independently, subject to agreed i
 
 ### **Example: Shell application**
 
-```jsx
+```js
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import CustomerDashboard from "./CustomerDashboard";
 import InvestmentDashboard from "./InvestmentDashboard";
@@ -471,21 +468,21 @@ module.exports = {
       filename: "remoteEntry.js",
 
       exposes: {
-        "./Dashboard": "./src/Dashboard"
+        "./Dashboard": "./src/Dashboard",
       },
 
       shared: {
         react: {
           singleton: true,
-          requiredVersion: "^18.0.0"
+          requiredVersion: "^18.0.0",
         },
         "react-dom": {
           singleton: true,
-          requiredVersion: "^18.0.0"
-        }
-      }
-    })
-  ]
+          requiredVersion: "^18.0.0",
+        },
+      },
+    }),
+  ],
 };
 ```
 
@@ -501,32 +498,30 @@ module.exports = {
 
       remotes: {
         investment:
-          "investment@https://cdn.example.com/investment/remoteEntry.js"
+          "investment@https://cdn.example.com/investment/remoteEntry.js",
       },
 
       shared: {
         react: {
           singleton: true,
-          requiredVersion: "^18.0.0"
+          requiredVersion: "^18.0.0",
         },
         "react-dom": {
           singleton: true,
-          requiredVersion: "^18.0.0"
-        }
-      }
-    })
-  ]
+          requiredVersion: "^18.0.0",
+        },
+      },
+    }),
+  ],
 };
 ```
 
 ### **Consume remote component**
 
-```jsx
+```js
 import React, { Suspense } from "react";
 
-const InvestmentDashboard = React.lazy(
-  () => import("investment/Dashboard")
-);
+const InvestmentDashboard = React.lazy(() => import("investment/Dashboard"));
 
 export default function App() {
   return (
@@ -613,9 +608,7 @@ const response = await fetch("/api/transactions");
 Use server-side pagination:
 
 ```js
-const response = await fetch(
-  "/api/transactions?page=1&pageSize=50"
-);
+const response = await fetch("/api/transactions?page=1&pageSize=50");
 ```
 
 The backend should perform filtering, sorting, and pagination efficiently.
@@ -713,7 +706,7 @@ export const colors = {
   success: "#16A34A",
   danger: "#DC2626",
   background: "#FFFFFF",
-  text: "#111827"
+  text: "#111827",
 };
 
 export const spacing = {
@@ -721,20 +714,20 @@ export const spacing = {
   sm: "8px",
   md: "16px",
   lg: "24px",
-  xl: "32px"
+  xl: "32px",
 };
 ```
 
 ### **Reusable Button component**
 
-```jsx
+```js
 import "./Button.css";
 
 export function Button({
   children,
   variant = "primary",
   disabled = false,
-  onClick
+  onClick,
 }) {
   return (
     <button
@@ -883,13 +876,12 @@ Each may require different response shapes and data.
 React might need to call several services:
 
 ```js
-const [customer, accounts, portfolio, transactions] =
-  await Promise.all([
-    fetch("/api/customer"),
-    fetch("/api/accounts"),
-    fetch("/api/portfolio"),
-    fetch("/api/transactions")
-  ]);
+const [customer, accounts, portfolio, transactions] = await Promise.all([
+  fetch("/api/customer"),
+  fetch("/api/accounts"),
+  fetch("/api/portfolio"),
+  fetch("/api/transactions"),
+]);
 ```
 
 The frontend coordinates multiple calls and combines the results.
@@ -997,7 +989,7 @@ Modern applications commonly use frameworks such as Next.js rather than manually
 
 A simplified React server rendering example:
 
-```jsx
+```js
 import express from "express";
 import React from "react";
 import { renderToString } from "react-dom/server";
@@ -1033,14 +1025,11 @@ Hydration is the process by which React attaches client-side behavior to HTML th
 
 For a React application using server-rendered HTML:
 
-```jsx
+```js
 import { hydrateRoot } from "react-dom/client";
 import App from "./App";
 
-hydrateRoot(
-  document.getElementById("root"),
-  <App />
-);
+hydrateRoot(document.getElementById("root"), <App />);
 ```
 
 Use `createRoot` for a client-rendered application; use `hydrateRoot` when the initial HTML was produced by React server rendering.
@@ -1116,13 +1105,11 @@ Example:
 
 `app/dashboard/page.jsx`
 
-```jsx
+```js
 import PortfolioSummary from "./PortfolioSummary";
 
 export default async function DashboardPage() {
-  const response = await fetch(
-    "https://api.example.com/portfolio"
-  );
+  const response = await fetch("https://api.example.com/portfolio");
 
   if (!response.ok) {
     throw new Error("Failed to load portfolio");
@@ -1141,7 +1128,7 @@ export default async function DashboardPage() {
 
 `app/dashboard/PortfolioSummary.jsx`
 
-```jsx
+```js
 "use client";
 
 import { useState } from "react";
@@ -1201,7 +1188,7 @@ Filters, sorting, pagination, selected tab
 
 ### **Example: URL state**
 
-```jsx
+```js
 import { useSearchParams } from "react-router-dom";
 
 function TransactionsPage() {
@@ -1538,4 +1525,3 @@ Try designing these systems as a senior React developer:
 **Recommended next topic:**
 
 **2.24 – Advanced React System Design Interview Scenarios: Design a Banking Dashboard, E-commerce Platform, Multi-Tenant SaaS, Real-Time Notification System, Large Data Table, Authentication Platform, and Scalable Component Architecture.**
-

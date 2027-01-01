@@ -4,7 +4,7 @@
 
 **Approach:** Classic infinite-loop signature: an effect that both depends on an object/array and also (directly or indirectly) causes that object to be recreated on every render. Trace the dependency to find where a new reference is being created each render:
 
-```jsx
+```js
 // Bug: `filters` object literal recreated every render -> effect always "changes" -> refetch -> re-render -> loop
 function FilterPanel({ category, sortBy }) {
   const filters = { category, sortBy }; // new reference every render

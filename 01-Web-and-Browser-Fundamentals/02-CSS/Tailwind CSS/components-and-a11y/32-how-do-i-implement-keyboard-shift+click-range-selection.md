@@ -10,16 +10,16 @@ When a user clicks a checkbox with the Shift key held down, the handler selects 
 2. **Standard Click:** Toggle the clicked row's ID in the `Set<string>` and update `lastSelectedIndex` to the current row index.
 3. **Shift + Click:**
 
-* Compute `startIndex = Math.min(lastSelectedIndex, currentIndex)`
-* Compute `endIndex = Math.max(lastSelectedIndex, currentIndex)`
-* Extract all row IDs from `data.slice(startIndex, endIndex + 1)`
-* Add (or remove) that entire batch of IDs to/from the `selectedIds` state.
+- Compute `startIndex = Math.min(lastSelectedIndex, currentIndex)`
+- Compute `endIndex = Math.max(lastSelectedIndex, currentIndex)`
+- Extract all row IDs from `data.slice(startIndex, endIndex + 1)`
+- Add (or remove) that entire batch of IDs to/from the `selectedIds` state.
 
 ---
 
 ### Step 2: Implementation
 
-```tsx
+```js
 // components/ShiftSelectableTable.tsx
 "use client";
 
@@ -91,7 +91,7 @@ export function ShiftSelectableTable({
             next.delete(item.id);
           }
         });
-      } 
+      }
       // Scenario B: Standard Click (toggle single item)
       else {
         if (next.has(id)) {

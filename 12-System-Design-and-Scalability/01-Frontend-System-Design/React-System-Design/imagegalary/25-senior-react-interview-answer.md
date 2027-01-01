@@ -28,7 +28,7 @@ Single API Call
 
 ### Custom Hook
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 export function useDebounce(value, delay = 300) {
@@ -50,7 +50,7 @@ export function useDebounce(value, delay = 300) {
 
 ### Gallery Search
 
-```jsx
+```js
 import { useState } from "react";
 import { useDebounce } from "./useDebounce";
 
@@ -99,4 +99,3 @@ function Gallery({ images }) {
 > Debouncing reduces the frequency of expensive operations by delaying execution until the user stops typing. It improves performance, reduces API traffic, and improves UX in search-heavy applications.
 
 ---
-

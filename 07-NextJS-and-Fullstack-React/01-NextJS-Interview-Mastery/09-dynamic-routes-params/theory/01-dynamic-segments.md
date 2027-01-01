@@ -28,7 +28,7 @@ Double brackets make the catch-all optional, so this single route file matches `
 
 ## Choosing between them
 
-```tsx
+```js
 // app/docs/[...slug]/page.tsx
 export default async function DocsPage({
   params,

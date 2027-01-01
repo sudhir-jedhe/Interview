@@ -2,7 +2,7 @@
 
 This is the most important interview piece.
 
-```tsx
+```js
 function highlightText(
   text: string,
   query: string
@@ -29,5 +29,4 @@ function highlightText(
 }
 ```
 
-***
-
+---

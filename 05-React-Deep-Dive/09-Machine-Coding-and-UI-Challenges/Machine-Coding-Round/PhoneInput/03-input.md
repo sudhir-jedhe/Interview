@@ -1,6 +1,6 @@
 # input
 
-```tsx
+```js
 import React from "react";
 import React, { useEffect, useRef, useState } from "react";
 import React, { useEffect, useRef, useState } from "react";

@@ -1,6 +1,6 @@
-## Why did LCP get *worse* after this "optimization"?
+## Why did LCP get _worse_ after this "optimization"?
 
-```jsx
+```js
 export default function ProductGrid({ products }) {
   return (
     <div className="grid grid-cols-4 gap-4">
@@ -23,12 +23,12 @@ A grid of 40 products, all marked `priority`. LCP got measurably worse after
 this change, not better.
 
 **Answer:** Marking every image `priority` disables lazy loading and adds a
-`<link rel="preload">` hint for *all 40 images*, so the browser now attempts
+`<link rel="preload">` hint for _all 40 images_, so the browser now attempts
 to eagerly fetch every single one at high priority immediately on page
 load — including the 36 that are below the fold and weren't going to be
 visible for a while anyway. This creates network contention: 40 simultaneous
 high-priority requests compete for the same limited bandwidth/connection
-pool that the *actual* LCP-critical resource (probably the first row of
+pool that the _actual_ LCP-critical resource (probably the first row of
 images, or none of them if the LCP element is something else entirely) now
 has to share, slowing everything down including the one image that mattered
 most.
@@ -43,15 +43,17 @@ content in the first place. The fix is applying `priority` only to the
 actual LCP candidate(s) — typically just the first visible row, or often
 just a single hero image:
 
-```jsx
-{products.map((p, i) => (
-  <Image
-    key={p.id}
-    src={p.imageUrl}
-    alt={p.name}
-    width={300}
-    height={300}
-    priority={i < 4} // only the first visible row
-  />
-))}
+```js
+{
+  products.map((p, i) => (
+    <Image
+      key={p.id}
+      src={p.imageUrl}
+      alt={p.name}
+      width={300}
+      height={300}
+      priority={i < 4} // only the first visible row
+    />
+  ));
+}
 ```

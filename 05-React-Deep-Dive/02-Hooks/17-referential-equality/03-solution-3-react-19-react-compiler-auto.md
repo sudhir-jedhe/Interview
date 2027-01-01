@@ -15,7 +15,7 @@ Here are the most common pitfalls and their fixes.
 **The Pitfall:**
 Creating an object or array literal directly in the component body generates a new memory reference on every render.
 
-```jsx
+```js
 function UserProfile({ userId }) {
   const [data, setData] = useState(null);
 
@@ -26,32 +26,28 @@ function UserProfile({ userId }) {
     fetchUser(userId, options).then(setData);
   }, [userId, options]); // ⚠️ Effect runs on EVERY render!
 }
-
 ```
 
 **The Fixes:**
 
-* **Move static objects outside the component:**
+- **Move static objects outside the component:**
 
-```jsx
+```js
 const DEFAULT_OPTIONS = { timeout: 5000, retry: true }; // Module scope
-
 ```
 
-* **Memoize dynamic objects with `useMemo`:**
+- **Memoize dynamic objects with `useMemo`:**
 
-```jsx
+```js
 const options = useMemo(() => ({ timeout: 5000, retry: true }), []);
-
 ```
 
-* **Deconstruct into primitive dependencies:**
+- **Deconstruct into primitive dependencies:**
 
-```jsx
+```js
 useEffect(() => {
   fetchUser(userId, { timeout: 5000, retry: true }).then(setData);
 }, [userId]); // Only track the primitive ID
-
 ```
 
 ---
@@ -61,7 +57,7 @@ useEffect(() => {
 **The Pitfall:**
 Functions declared inside the component are newly instantiated closures on every render pass.
 
-```jsx
+```js
 function SearchBox({ query }) {
   // ❌ Brand-new function reference every render
   const performSearch = () => {
@@ -72,30 +68,27 @@ function SearchBox({ query }) {
     performSearch();
   }, [performSearch]); // ⚠️ Triggers on every single render
 }
-
 ```
 
 **The Fixes:**
 
-* **Move the function inside `useEffect` (Recommended):**
+- **Move the function inside `useEffect` (Recommended):**
 
-```jsx
+```js
 useEffect(() => {
   function performSearch() {
     api.search(query);
   }
   performSearch();
 }, [query]); // Dependent only on the primitive string `query`
-
 ```
 
-* **Wrap with `useCallback` (if reused across handlers/effects):**
+- **Wrap with `useCallback` (if reused across handlers/effects):**
 
-```jsx
+```js
 const performSearch = useCallback(() => {
   api.search(query);
 }, [query]);
-
 ```
 
 ---
@@ -105,7 +98,7 @@ const performSearch = useCallback(() => {
 **The Pitfall:**
 Array transformation methods (`.filter()`, `.map()`, `.slice()`) always return a **new array reference**, even if the elements inside have not changed.
 
-```jsx
+```js
 function ActiveUsers({ users }) {
   // ❌ .filter() creates a new array reference on every render
   const activeUsers = users.filter((u) => u.isActive);
@@ -114,19 +107,14 @@ function ActiveUsers({ users }) {
     logAnalytics(activeUsers);
   }, [activeUsers]); // ⚠️ Triggers continuously
 }
-
 ```
 
 **The Fix:**
 
-* **Memoize derived arrays:**
+- **Memoize derived arrays:**
 
-```jsx
-const activeUsers = useMemo(
-  () => users.filter((u) => u.isActive),
-  [users]
-);
-
+```js
+const activeUsers = useMemo(() => users.filter((u) => u.isActive), [users]);
 ```
 
 ---
@@ -136,24 +124,24 @@ const activeUsers = useMemo(
 **The Pitfall:**
 Even if the child component is well-structured, a parent passing an inlined object, array, or arrow callback breaks referential equality for the child.
 
-```jsx
+```js
 // ❌ Parent creates fresh props on every render
 function Parent() {
-  return <Child config={{ theme: 'dark' }} onClick={() => console.log('click')} />;
+  return (
+    <Child config={{ theme: "dark" }} onClick={() => console.log("click")} />
+  );
 }
-
 ```
 
 **The Fix:**
 
-* Pass primitive props where possible:
+- Pass primitive props where possible:
 
-```jsx
+```js
 <Child theme="dark" />
-
 ```
 
-* If passing an object is required, memoize it in the parent with `useMemo` / `useCallback`.
+- If passing an object is required, memoize it in the parent with `useMemo` / `useCallback`.
 
 ---
 
@@ -161,9 +149,9 @@ function Parent() {
 
 For complex, frequently changing nested objects where you cannot easily memoize upstream:
 
-```jsx
-import { useEffect, useRef } from 'react';
-import isEqual from 'lodash.isequal'; // or deep equal helper
+```js
+import { useEffect, useRef } from "react";
+import isEqual from "lodash.isequal"; // or deep equal helper
 
 function useDeepCompareEffect(callback, dependencies) {
   const prevDepsRef = useRef();
@@ -174,7 +162,6 @@ function useDeepCompareEffect(callback, dependencies) {
 
   useEffect(callback, [prevDepsRef.current]);
 }
-
 ```
 
 ---
@@ -186,5 +173,5 @@ function useDeepCompareEffect(callback, dependencies) {
 | **Primitive (`string`, `number`, `boolean`)** | Safe to pass directly to `[]`.                                  |
 | **Static Object / Array**                     | Move outside component into module scope.                       |
 | **Dynamic Object / Array**                    | Wrap with `useMemo` or pass individual primitive values.        |
-| **Helper Function**                           | Move directly *inside* `useEffect`, or wrap with `useCallback`. |
+| **Helper Function**                           | Move directly _inside_ `useEffect`, or wrap with `useCallback`. |
 | **Default Prop Array/Object**                 | Define a module-level constant (e.g. `const EMPTY = []`).       |

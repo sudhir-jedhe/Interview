@@ -8,7 +8,7 @@ It eliminates the tedious boilerplate of manually managing loading states, error
 
 The hook takes an asynchronous action function and an initial state, and it returns an updated state, a wrapped dispatch function, and a pending boolean:
 
-```jsx
+```js
 const [state, formAction, isPending] = useActionState(
   async (previousState, formData) => {
     // Handle async logic (like a Server Action or API call)
@@ -29,7 +29,7 @@ const [state, formAction, isPending] = useActionState(
 
 Here is how cleanly a form can be handled using `useActionState`:
 
-```jsx
+```js
 "use client";
 import { useActionState } from "react";
 import { updateUsername } from "@/actions"; // Can be a Server Action

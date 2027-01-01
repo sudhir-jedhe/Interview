@@ -21,7 +21,7 @@ The React 19 Way (use):
 
 ### 1. Traditional `useEffect` Data Fetching (The Old Pattern)
 
-```tsx
+```js
 // ❌ Old boilerplate: manual state management, race condition guards
 function UserProfileOld({ userId }: { userId: string }) {
   const [user, setUser] = useState<User | null>(null);
@@ -63,7 +63,7 @@ function UserProfileOld({ userId }: { userId: string }) {
 
 With `use()`, the component unwraps the Promise directly. Loading states are delegated to `<Suspense>` and errors are caught by an Error Boundary.
 
-```tsx
+```js
 'use client';
 
 import { use, Suspense } from 'react';
@@ -110,10 +110,10 @@ export function UserProfile({ userId }: { userId: string }) {
 
 Unlike all other React hooks (`useState`, `useEffect`, `useMemo`), **`use()` is not bound to the strict Rules of Hooks**:
 
-* **Can be called conditionally:** You can safely call `use(promise)` inside `if` statements, `switch` blocks, and loops.
-* **Can be called after early returns:**
+- **Can be called conditionally:** You can safely call `use(promise)` inside `if` statements, `switch` blocks, and loops.
+- **Can be called after early returns:**
 
-```tsx
+```js
 function ConditionalData({
   detailsPromise,
   shouldShowDetails,
@@ -143,7 +143,7 @@ function ConditionalData({
 
 **Pattern A: Pass Promise from a Server Component to a Client Component (Recommended)**
 
-```tsx
+```js
 // Page.server.tsx (Server Component)
 import { UserDetails } from './UserDetails'; // Client Component
 
@@ -162,7 +162,7 @@ export default function Page({ params }: { params: { id: string } }) {
 
 **Pattern B: Cache in a Client-Side Store or Resource Map**
 
-```tsx
+```js
 // lib/userCache.ts
 const cache = new Map<string, Promise<User>>();
 
@@ -184,5 +184,5 @@ export function getUser(id: string): Promise<User> {
 | **Render Phase**               | After initial render (causes layout shifts/flashes).           | **During render** (suspends until data is ready).          |
 | **State Boilerplate**          | Requires manual `useState` for data, loading, and error.       | **Zero boilerplate** (handled by Suspense/Error Boundary). |
 | **Race Conditions**            | Requires cleanup flags (`ignore = true`) or abort controllers. | **Handled natively** by React transitions and promises.    |
-| **Conditional Calling**        | ❌ Forbidden by Rules of Hooks.                                 | ✅ **Allowed** inside `if` blocks and loops.                |
-| **Server-to-Client Streaming** | ❌ No direct integration.                                       | ✅ Streams unresolved promises from RSC to client.          |
+| **Conditional Calling**        | ❌ Forbidden by Rules of Hooks.                                | ✅ **Allowed** inside `if` blocks and loops.               |
+| **Server-to-Client Streaming** | ❌ No direct integration.                                      | ✅ Streams unresolved promises from RSC to client.         |

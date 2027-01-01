@@ -88,7 +88,7 @@ Modern React libraries rely heavily on this pattern.
 
 ## Example
 
-```jsx
+```js
 const TabsContext = createContext();
 
 function Tabs({ children, defaultTab }) {
@@ -129,7 +129,7 @@ export default Tabs;
 
 ## Consumer API
 
-```jsx
+```js
 <Tabs defaultTab="home">
   <Tabs.List>
     <Tabs.Tab tabKey="home">Home</Tabs.Tab>
@@ -179,7 +179,7 @@ A → B → C → D → Component
 
 Wrap the tree in a Provider:
 
-```jsx
+```js
 <Provider>
   <App />
 </Provider>
@@ -211,7 +211,7 @@ Any component can access data directly.
 
 ## Example — Auth Provider
 
-```jsx
+```js
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
@@ -255,7 +255,7 @@ export function useAuth() {
 
 Usage:
 
-```jsx
+```js
 const { user, login } = useAuth();
 ```
 
@@ -285,7 +285,7 @@ const { user, login } = useAuth();
 
 A **function** that takes a component and returns a new one with extra behavior:
 
-```jsx
+```js
 const Enhanced = withAuth(Component);
 ```
 
@@ -323,7 +323,7 @@ Used by:
 
 ## Example — withLoading HOC
 
-```jsx
+```js
 function withLoading(Component) {
   return function Wrapper({ isLoading, ...props }) {
     if (isLoading) {
@@ -337,13 +337,13 @@ function withLoading(Component) {
 
 Usage:
 
-```jsx
+```js
 const UserListWithLoader = withLoading(UserList);
 ```
 
 Then:
 
-```jsx
+```js
 <UserListWithLoader isLoading={true} />
 ```
 
@@ -377,7 +377,7 @@ Then:
 
 A component uses a **function as a prop** to control rendering:
 
-```jsx
+```js
 <Component>{(state) => <Render />}</Component>
 ```
 
@@ -406,7 +406,7 @@ Still used in:
 
 ## Example — MousePosition Render Prop
 
-```jsx
+```js
 class MouseTracker extends React.Component {
   state = {
     x: 0,
@@ -430,7 +430,7 @@ class MouseTracker extends React.Component {
 
 Usage:
 
-```jsx
+```js
 <MouseTracker>
   {({ x, y }) => (
     <p>
@@ -510,7 +510,7 @@ Used by:
 
 ## Example — Controlled + Uncontrolled Tabs
 
-```jsx
+```js
 function Tabs({ children, defaultTab, activeTab: controlledTab, onChange }) {
   const isControlled = controlledTab !== undefined;
 
@@ -541,13 +541,13 @@ function Tabs({ children, defaultTab, activeTab: controlledTab, onChange }) {
 
 Usage — Uncontrolled:
 
-```jsx
+```js
 <Tabs defaultTab="home">
 ```
 
 Usage — Controlled:
 
-```jsx
+```js
 <Tabs
   activeTab={active}
   onChange={setActive}
@@ -593,7 +593,7 @@ Modern React apps combine:
 
 Example:
 
-```jsx
+```js
 <Tabs.Root value={value} onValueChange={setValue}>
   <Tabs.List>
     <Tabs.Trigger value="a" />

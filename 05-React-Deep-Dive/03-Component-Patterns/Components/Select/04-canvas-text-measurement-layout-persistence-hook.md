@@ -11,15 +11,18 @@ This hook provides:
 
 ```typescript
 // utils/columnPersistence.ts
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 
 // Reusable 2D Canvas Context for high-performance off-DOM text measurement
 let canvasContext: CanvasRenderingContext2D | null = null;
 
-function getTextWidth(text: string, font = '13px Inter, system-ui, sans-serif'): number {
+function getTextWidth(
+  text: string,
+  font = "13px Inter, system-ui, sans-serif",
+): number {
   if (!canvasContext) {
-    const canvas = document.createElement('canvas');
-    canvasContext = canvas.getContext('2d');
+    const canvas = document.createElement("canvas");
+    canvasContext = canvas.getContext("2d");
   }
   if (!canvasContext) return text.length * 8; // Fallback estimate
   canvasContext.font = font;
@@ -32,9 +35,12 @@ export function calculateAutoFitWidth<T extends Record<string, any>>(
   data: T[],
   padding = 32, // Padding + borders + sort/kebab icon space
   minWidth = 60,
-  maxWidth = 450
+  maxWidth = 450,
 ): number {
-  let maxContentWidth = getTextWidth(headerText, '600 13px Inter, system-ui, sans-serif');
+  let maxContentWidth = getTextWidth(
+    headerText,
+    "600 13px Inter, system-ui, sans-serif",
+  );
 
   // Sample data up to 100 rows for high-speed measurement
   const sampleSize = Math.min(data.length, 100);
@@ -42,7 +48,10 @@ export function calculateAutoFitWidth<T extends Record<string, any>>(
     const rawVal = data[i]?.[columnId];
     if (rawVal !== undefined && rawVal !== null) {
       const cellText = String(rawVal);
-      const textWidth = getTextWidth(cellText, '400 13px Inter, system-ui, sans-serif');
+      const textWidth = getTextWidth(
+        cellText,
+        "400 13px Inter, system-ui, sans-serif",
+      );
       if (textWidth > maxContentWidth) {
         maxContentWidth = textWidth;
       }
@@ -55,16 +64,18 @@ export function calculateAutoFitWidth<T extends Record<string, any>>(
 
 export function useTableLayoutPersistence(
   tableKey: string,
-  initialWidths: Record<string, number>
+  initialWidths: Record<string, number>,
 ) {
-  const [columnWidths, setColumnWidths] = useState<Record<string, number>>(() => {
-    try {
-      const saved = localStorage.getItem(`tbl_widths_${tableKey}`);
-      return saved ? JSON.parse(saved) : initialWidths;
-    } catch {
-      return initialWidths;
-    }
-  });
+  const [columnWidths, setColumnWidths] = useState<Record<string, number>>(
+    () => {
+      try {
+        const saved = localStorage.getItem(`tbl_widths_${tableKey}`);
+        return saved ? JSON.parse(saved) : initialWidths;
+      } catch {
+        return initialWidths;
+      }
+    },
+  );
 
   const updateWidth = useCallback(
     (colId: string, width: number) => {
@@ -73,12 +84,12 @@ export function useTableLayoutPersistence(
         try {
           localStorage.setItem(`tbl_widths_${tableKey}`, JSON.stringify(next));
         } catch (e) {
-          console.error('Failed to save table layout to localStorage', e);
+          console.error("Failed to save table layout to localStorage", e);
         }
         return next;
       });
     },
-    [tableKey]
+    [tableKey],
   );
 
   const resetLayout = useCallback(() => {
@@ -88,7 +99,6 @@ export function useTableLayoutPersistence(
 
   return { columnWidths, updateWidth, setColumnWidths, resetLayout };
 }
-
 ```
 
 ---
@@ -99,60 +109,72 @@ This module computes sticky table footers that dynamically recalculate functions
 
 ```typescript
 // utils/aggregations.ts
-export type AggregationType = 'SUM' | 'AVG' | 'COUNT' | 'MIN' | 'MAX' | 'MEDIAN' | 'DISTINCT_COUNT';
+export type AggregationType =
+  | "SUM"
+  | "AVG"
+  | "COUNT"
+  | "MIN"
+  | "MAX"
+  | "MEDIAN"
+  | "DISTINCT_COUNT";
 
 export function calculateAggregation<T extends Record<string, any>>(
   data: T[],
   accessorKey: string,
-  type: AggregationType
+  type: AggregationType,
 ): string | number {
   if (!data.length) return 0;
 
-  const rawValues = data.map((row) => row[accessorKey]).filter((val) => val !== undefined && val !== null && val !== '');
+  const rawValues = data
+    .map((row) => row[accessorKey])
+    .filter((val) => val !== undefined && val !== null && val !== "");
 
   switch (type) {
-    case 'COUNT':
+    case "COUNT":
       return rawValues.length;
 
-    case 'DISTINCT_COUNT':
+    case "DISTINCT_COUNT":
       return new Set(rawValues).size;
 
-    case 'SUM': {
+    case "SUM": {
       const nums = rawValues.map(Number).filter((n) => !isNaN(n));
       const sum = nums.reduce((acc, v) => acc + v, 0);
       return Math.round(sum * 100) / 100;
     }
 
-    case 'AVG': {
+    case "AVG": {
       const nums = rawValues.map(Number).filter((n) => !isNaN(n));
       if (!nums.length) return 0;
       const avg = nums.reduce((acc, v) => acc + v, 0) / nums.length;
       return Math.round(avg * 100) / 100;
     }
 
-    case 'MIN': {
+    case "MIN": {
       const nums = rawValues.map(Number).filter((n) => !isNaN(n));
       return nums.length ? Math.min(...nums) : 0;
     }
 
-    case 'MAX': {
+    case "MAX": {
       const nums = rawValues.map(Number).filter((n) => !isNaN(n));
       return nums.length ? Math.max(...nums) : 0;
     }
 
-    case 'MEDIAN': {
-      const nums = rawValues.map(Number).filter((n) => !isNaN(n)).sort((a, b) => a - b);
+    case "MEDIAN": {
+      const nums = rawValues
+        .map(Number)
+        .filter((n) => !isNaN(n))
+        .sort((a, b) => a - b);
       if (!nums.length) return 0;
       const mid = Math.floor(nums.length / 2);
-      const median = nums.length % 2 !== 0 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
+      const median =
+        nums.length % 2 !== 0 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
       return Math.round(median * 100) / 100;
     }
 
     default:
-      return '';
+      return "";
   }
 }
-
 ```
 
 ---
@@ -161,14 +183,14 @@ export function calculateAggregation<T extends Record<string, any>>(
 
 This component implements keyboard interactions:
 
-* `ArrowDown` / `ArrowUp`: Navigate visible tree nodes (skips children of collapsed groups).
-* `ArrowRight`: Expand collapsed group node, or move to first child if already open.
-* `ArrowLeft`: Collapse open group node, or navigate to parent node if already closed.
-* `Space` / `Enter`: Toggle selection of current node (cascades to all descendants).
-* `Home` / `End`: Jump to first / last visible item.
-* `Type-ahead`: Focus moves to matching node on alphanumeric keypress.
+- `ArrowDown` / `ArrowUp`: Navigate visible tree nodes (skips children of collapsed groups).
+- `ArrowRight`: Expand collapsed group node, or move to first child if already open.
+- `ArrowLeft`: Collapse open group node, or navigate to parent node if already closed.
+- `Space` / `Enter`: Toggle selection of current node (cascades to all descendants).
+- `Home` / `End`: Jump to first / last visible item.
+- `Type-ahead`: Focus moves to matching node on alphanumeric keypress.
 
-```tsx
+```js
 // components/AriaAccessibleTreeSelect.tsx
 import React, { useState, useRef, useEffect, useMemo, useId } from 'react';
 import { GroupedOptionNode, getNodeSelectionState, getAllLeafIds, filterGroupTree } from '../types/groupedSelect';
@@ -491,11 +513,11 @@ export const AriaAccessibleTreeSelect: React.FC<AriaAccessibleTreeSelectProps> =
 
 This enterprise table provides:
 
-* **Auto-Fit on Header Double-Click:** Double-clicking any resizer divider measures the rendered text off-DOM and snaps the column width to the exact content size.
-* **LocalStorage Sync:** Auto-saved column widths persist between browser refreshes.
-* **Dynamic Sticky Footer:** Reactive aggregate summaries (`SUM`, `AVG`, `COUNT`, `MAX`) calculated directly from the active rows.
+- **Auto-Fit on Header Double-Click:** Double-clicking any resizer divider measures the rendered text off-DOM and snaps the column width to the exact content size.
+- **LocalStorage Sync:** Auto-saved column widths persist between browser refreshes.
+- **Dynamic Sticky Footer:** Reactive aggregate summaries (`SUM`, `AVG`, `COUNT`, `MAX`) calculated directly from the active rows.
 
-```tsx
+```js
 // components/EnterpriseGridComplete.tsx
 import React, { useState, useMemo } from 'react';
 import { useTableLayoutPersistence, calculateAutoFitWidth } from '../utils/columnPersistence';
@@ -775,7 +797,7 @@ export const EnterpriseGridComplete: React.FC = () => {
 
 Add this story into `src/stories/EnterpriseTable.stories.tsx`:
 
-```tsx
+```js
 // src/stories/EnterpriseTable.stories.tsx (append)
 import { EnterpriseGridComplete } from '../components/EnterpriseGridComplete';
 

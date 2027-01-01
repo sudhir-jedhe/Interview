@@ -1,28 +1,16 @@
 # Traversing Children
 
-```jsx
+```js
 function App() {
+  const listRef = useRef(null);
 
-  const listRef =
-    useRef(null);
+  const showChildren = () => {
+    const children = listRef.current.children;
 
-  const showChildren =
-    () => {
-
-      const children =
-        listRef.current
-          .children;
-
-      [...children].forEach(
-        child => {
-
-          console.log(
-            child.textContent
-          );
-
-        }
-      );
-    };
+    [...children].forEach((child) => {
+      console.log(child.textContent);
+    });
+  };
 
   return (
     <>
@@ -32,17 +20,10 @@ function App() {
         <li>Vue</li>
       </ul>
 
-      <button
-        onClick={
-          showChildren
-        }
-      >
-        Show Children
-      </button>
+      <button onClick={showChildren}>Show Children</button>
     </>
   );
 }
 ```
 
-***
-
+---

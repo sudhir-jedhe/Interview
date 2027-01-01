@@ -16,12 +16,12 @@ By combining **React Hook Form**, **Zod**, and **TypeScript**, you can validate 
 ## 1. Define Step-by-Step Schemas (`schema.ts`)
 
 ```typescript
-import { z } from 'zod';
+import { z } from "zod";
 
 // Step 1: Personal Info
 export const stepOneSchema = z.object({
-  fullName: z.string().min(2, 'Full name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
+  fullName: z.string().min(2, "Full name must be at least 2 characters"),
+  email: z.string().email("Please enter a valid email address"),
 });
 
 // Step 2: Account Security
@@ -29,22 +29,22 @@ export const stepTwoSchema = z
   .object({
     password: z
       .string()
-      .min(8, 'Password must be at least 8 characters')
-      .regex(/[A-Z]/, 'Must contain at least one uppercase letter')
-      .regex(/[0-9]/, 'Must contain at least one number'),
+      .min(8, "Password must be at least 8 characters")
+      .regex(/[A-Z]/, "Must contain at least one uppercase letter")
+      .regex(/[0-9]/, "Must contain at least one number"),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword'],
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
   });
 
 // Step 3: Profile Configuration
 export const stepThreeSchema = z.object({
-  role: z.enum(['developer', 'designer', 'manager'], {
-    errorMap: () => ({ message: 'Please select a role' }),
+  role: z.enum(["developer", "designer", "manager"], {
+    errorMap: () => ({ message: "Please select a role" }),
   }),
-  bio: z.string().max(200, 'Bio cannot exceed 200 characters').optional(),
+  bio: z.string().max(200, "Bio cannot exceed 200 characters").optional(),
   notifications: z.boolean().default(true),
 });
 
@@ -56,7 +56,6 @@ export const wizardSchema = stepOneSchema
 export type WizardFormData = z.infer<typeof stepOneSchema> &
   z.infer<typeof stepTwoSchema> &
   z.infer<typeof stepThreeSchema>;
-
 ```
 
 ---
@@ -66,16 +65,15 @@ export type WizardFormData = z.infer<typeof stepOneSchema> &
 Explicitly list which form keys belong to each step so `trigger()` validates only active fields.
 
 ```typescript
-import { WizardFormData } from './schema';
+import { WizardFormData } from "./schema";
 
 export const STEP_FIELDS: Record<number, (keyof WizardFormData)[]> = {
-  1: ['fullName', 'email'],
-  2: ['password', 'confirmPassword'],
-  3: ['role', 'bio', 'notifications'],
+  1: ["fullName", "email"],
+  2: ["password", "confirmPassword"],
+  3: ["role", "bio", "notifications"],
 };
 
 export const TOTAL_STEPS = 3;
-
 ```
 
 ---
@@ -84,7 +82,7 @@ export const TOTAL_STEPS = 3;
 
 Each step component receives `register`, `errors`, and `control` directly from the parent form context.
 
-```tsx
+```js
 // components/StepOne.tsx
 import React from 'react';
 import { UseFormRegister, FieldErrors } from 'react-hook-form';
@@ -132,7 +130,7 @@ export function StepOne({ register, errors }: StepProps) {
 
 ```
 
-```tsx
+```js
 // components/StepTwo.tsx
 import React from 'react';
 import { UseFormRegister, FieldErrors } from 'react-hook-form';
@@ -175,7 +173,7 @@ export function StepTwo({ register, errors }: StepProps) {
 
 ```
 
-```tsx
+```js
 // components/StepThree.tsx
 import React from 'react';
 import { UseFormRegister, FieldErrors } from 'react-hook-form';
@@ -229,7 +227,7 @@ export function StepThree({ register, errors }: StepProps) {
 
 The main container initializes `useForm` once, renders step indicators, and handles step navigation with target validation.
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -408,4 +406,3 @@ Below are the two primary approaches:
 2. **`URL Query Parameters` Approach:** Best for shareable state, filters, or search wizards where step numbers and non-sensitive options should be deep-linkable.
 
 ---
-

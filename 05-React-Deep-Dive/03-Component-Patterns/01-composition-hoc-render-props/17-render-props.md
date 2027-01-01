@@ -10,12 +10,15 @@ A component with a render prop takes stateful logic and passes its internal stat
 
 ### Simple Syntax
 
-```jsx
+```js
 // A component that exposes its state via a render prop function
-<MouseTracker render={(mouse) => (
-  <h1>The mouse position is ({mouse.x}, {mouse.y})</h1>
-)} />
-
+<MouseTracker
+  render={(mouse) => (
+    <h1>
+      The mouse position is ({mouse.x}, {mouse.y})
+    </h1>
+  )}
+/>
 ```
 
 ---
@@ -28,8 +31,8 @@ Here is a full working example of encapsulation using the Render Props pattern:
 
 The `MouseTracker` component manages the event listener and mouse coordinates state, but delegates the UI rendering to the `render` prop.
 
-```jsx
-import { useState, useEffect } from 'react';
+```js
+import { useState, useEffect } from "react";
 
 function MouseTracker({ render }) {
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -42,21 +45,20 @@ function MouseTracker({ render }) {
       });
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
   // Pass internal state into the render prop function
   return render(position);
 }
-
 ```
 
 ### Step 2: Consume the Logic with Different UI Layouts
 
 Different components can now reuse `MouseTracker` without duplicating mouse listener logic.
 
-```jsx
+```js
 function App() {
   return (
     <div>
@@ -65,7 +67,9 @@ function App() {
       {/* Render layout 1: Text display */}
       <MouseTracker
         render={({ x, y }) => (
-          <p>Mouse Coordinates: <strong>{x}px</strong>, <strong>{y}px</strong></p>
+          <p>
+            Mouse Coordinates: <strong>{x}px</strong>, <strong>{y}px</strong>
+          </p>
         )}
       />
 
@@ -74,14 +78,14 @@ function App() {
         render={({ x, y }) => (
           <div
             style={{
-              position: 'absolute',
+              position: "absolute",
               left: x,
               top: y,
               width: 15,
               height: 15,
-              borderRadius: '50%',
-              backgroundColor: 'red',
-              pointerEvents: 'none',
+              borderRadius: "50%",
+              backgroundColor: "red",
+              pointerEvents: "none",
             }}
           />
         )}
@@ -89,7 +93,6 @@ function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -98,7 +101,7 @@ function App() {
 
 You do not have to name the prop `render`. A popular variation is using React's `children` prop as a function:
 
-```jsx
+```js
 function Toggle({ children }) {
   const [on, setOn] = useState(false);
   const toggle = () => setOn(!on);
@@ -111,14 +114,11 @@ function App() {
   return (
     <Toggle>
       {({ on, toggle }) => (
-        <button onClick={toggle}>
-          {on ? 'Status: ON' : 'Status: OFF'}
-        </button>
+        <button onClick={toggle}>{on ? "Status: ON" : "Status: OFF"}</button>
       )}
     </Toggle>
   );
 }
-
 ```
 
 ---
@@ -137,15 +137,15 @@ In modern React (v16.8+), **Custom Hooks** are generally preferred over Render P
 
 ### Refactoring Render Props to a Custom Hook
 
-```jsx
+```js
 // Modern Equivalent Custom Hook
 function useMouse() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const handleMouseMove = (e) => setPosition({ x: e.clientX, y: e.clientY });
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
   return position;
@@ -154,9 +154,12 @@ function useMouse() {
 // Usage in Component
 function App() {
   const { x, y } = useMouse();
-  return <p>Coordinates: {x}, {y}</p>;
+  return (
+    <p>
+      Coordinates: {x}, {y}
+    </p>
+  );
 }
-
 ```
 
 ---
@@ -164,7 +167,7 @@ function App() {
 ## When Should You Still Use Render Props Today?
 
 1. **Building Flexible UI Libraries:** Libraries like Formik, Downshift, or TanStack Table use render props so consumers have total control over HTML markup and styling.
-2. **Dynamic UI Rendering:** When a component needs to dynamically customize how *individual items* in a list render (e.g., virtualized lists like `react-window`).
+2. **Dynamic UI Rendering:** When a component needs to dynamically customize how _individual items_ in a list render (e.g., virtualized lists like `react-window`).
 
 Both **Render Props** and **Higher-Order Components (HOCs)** are advanced React design patterns used to **share reusable stateful logic** across components without duplicating code.
 
@@ -176,7 +179,7 @@ With the introduction of React Hooks, both patterns have largely been superseded
 
 | Feature                    | Higher-Order Component (HOC)                                           | Render Props                                                |
 | -------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------- |
-| **Definition**             | A **function** that takes a component and returns a *new* component.   | A **component** that accepts a function prop to render UI.  |
+| **Definition**             | A **function** that takes a component and returns a _new_ component.   | A **component** that accepts a function prop to render UI.  |
 | **Syntax**                 | `const EnhancedComp = withLogic(BaseComp)`                             | `<LogicComp render="{(data)"> <UIComp data="{data}"/>} />`  |
 | **Composition Time**       | **Static / Compile Time** (outside render method).                     | **Dynamic / Runtime** (inside JSX render tree).             |
 | **Prop Naming Collisions** | **High Risk** (HOC props can silently overwrite base component props). | **No Risk** (arguments are explicitly destructured/scoped). |
@@ -191,12 +194,12 @@ An HOC is a pure function that wraps a component to inject additional props or b
 
 ### Example: Injecting User Auth Data
 
-```jsx
+```js
 // 1. Define the HOC
 function withAuth(WrappedComponent) {
   return function GuardedComponent(props) {
     const user = { name: "Alice", role: "Admin" }; // Shared state/logic
-    
+
     // Injects 'user' prop into WrappedComponent
     return <WrappedComponent user={user} {...props} />;
   };
@@ -204,12 +207,15 @@ function withAuth(WrappedComponent) {
 
 // 2. Base Component
 function Dashboard({ user, title }) {
-  return <h1>{title} - Welcome, {user.name}</h1>;
+  return (
+    <h1>
+      {title} - Welcome, {user.name}
+    </h1>
+  );
 }
 
 // 3. Enhance Component
 export default withAuth(Dashboard);
-
 ```
 
 ### Disadvantages of HOCs
@@ -226,11 +232,11 @@ Instead of wrapping a component at export time, a component with a render prop d
 
 ### Example: Injecting User Auth Data
 
-```jsx
+```js
 // 1. Define Logic Component
 function AuthProvider({ render }) {
   const user = { name: "Alice", role: "Admin" }; // Shared state/logic
-  
+
   return render(user);
 }
 
@@ -239,12 +245,13 @@ function Dashboard({ title }) {
   return (
     <AuthProvider
       render={(user) => (
-        <h1>{title} - Welcome, {user.name}</h1>
+        <h1>
+          {title} - Welcome, {user.name}
+        </h1>
       )}
     />
   );
 }
-
 ```
 
 ### Advantages of Render Props over HOCs
@@ -259,7 +266,7 @@ function Dashboard({ title }) {
 
 In modern React (v16.8+), both patterns are usually replaced by **Custom Hooks**, which offer clean logic reuse without wrapper components or callback nesting.
 
-```jsx
+```js
 // Custom Hook
 function useAuth() {
   const [user] = useState({ name: "Alice", role: "Admin" });
@@ -269,15 +276,18 @@ function useAuth() {
 // Usage in Component
 function Dashboard({ title }) {
   const user = useAuth(); // Clean, flat, explicit
-  return <h1>{title} - Welcome, {user.name}</h1>;
+  return (
+    <h1>
+      {title} - Welcome, {user.name}
+    </h1>
+  );
 }
-
 ```
 
 ---
 
 ## Summary Checklist for Interviews
 
-* Use **HOCs** when extending third-party legacy components or applying global cross-cutting concerns (e.g., `connect()` in React Redux v7 or `withRouter()` in legacy React Router).
-* Use **Render Props** when building flexible UI components that need to give consumers direct control over rendering internal list items or layout slots (e.g., Formik or TanStack Table).
-* Use **Custom Hooks** for virtually all new logic reuse in modern React applications.
+- Use **HOCs** when extending third-party legacy components or applying global cross-cutting concerns (e.g., `connect()` in React Redux v7 or `withRouter()` in legacy React Router).
+- Use **Render Props** when building flexible UI components that need to give consumers direct control over rendering internal list items or layout slots (e.g., Formik or TanStack Table).
+- Use **Custom Hooks** for virtually all new logic reuse in modern React applications.

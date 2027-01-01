@@ -4,10 +4,10 @@
 
 Instead of wrapping the child definition, the parent component caches the **JSX element tree** (`<Child/>`) using `useMemo`.
 
-```jsx
+```js
 // Standard, un-memoized child component
 function ExpensiveChild({ user, count }) {
-  console.log('[ExpensiveChild Rendered]');
+  console.log("[ExpensiveChild Rendered]");
   return (
     <div>
       <h3>{user.name}</h3>
@@ -17,10 +17,10 @@ function ExpensiveChild({ user, count }) {
 }
 
 function Parent() {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState("dark");
   const [count, setCount] = useState(0);
 
-  const user = useMemo(() => ({ name: 'Alice' }), []);
+  const user = useMemo(() => ({ name: "Alice" }), []);
 
   // Cache the JSX element output directly in the parent
   const memoizedChild = useMemo(() => {
@@ -29,7 +29,7 @@ function Parent() {
 
   return (
     <div>
-      <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+      <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
         Toggle Theme
       </button>
 
@@ -38,7 +38,6 @@ function Parent() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -100,21 +99,20 @@ When a component renders, React checks if the returned React Elements (`JSX`) ar
 
 In a standard parent component, state updates force everything declared inside the render method to re-evaluate, including all children defined inline:
 
-```jsx
+```js
 function BadContainer() {
   const [count, setCount] = useState(0); // State defined in parent
 
   return (
     <div>
       <button onClick={() => setCount(count + 1)}>Count: {count}</button>
-      
+
       {/* ❌ EVERY TIME count updates, <ExpensiveChild /> is re-created as a NEW 
           React Element reference and forced to re-render! */}
-      <ExpensiveChild /> 
+      <ExpensiveChild />
     </div>
   );
 }
-
 ```
 
 ---
@@ -123,19 +121,19 @@ function BadContainer() {
 
 By moving the state into a wrapper component and passing `<ExpensiveChild/>` as `children`, the child component is instantiated **outside** the wrapper's render scope.
 
-```jsx
+```js
 // 1. Wrapper component that owns the state and accepts `children`
 function ColorPickerWrapper({ children }) {
-  const [color, setColor] = useState('#ff0000'); // State isolated here
+  const [color, setColor] = useState("#ff0000"); // State isolated here
 
   return (
     <div style={{ backgroundColor: color }}>
-      <input 
-        type="color" 
-        value={color} 
-        onChange={(e) => setColor(e.target.value)} 
+      <input
+        type="color"
+        value={color}
+        onChange={(e) => setColor(e.target.value)}
       />
-      
+
       {/* Renders whatever JSX element reference was passed into it */}
       {children}
     </div>
@@ -147,11 +145,10 @@ function App() {
   return (
     <ColorPickerWrapper>
       {/* ✅ Created in App's render scope, NOT in ColorPickerWrapper! */}
-      <ExpensiveChild /> 
+      <ExpensiveChild />
     </ColorPickerWrapper>
   );
 }
-
 ```
 
 ---
@@ -206,19 +203,19 @@ Like the `children` pattern, it provides **built-in re-render optimization** thr
 
 The container component accepts JSX elements as props and places them directly into its layout structure:
 
-```jsx
+```js
 function AppLayout({ header, sidebar, content, footer }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   return (
     <div className="layout">
       <header>{header}</header>
-      
+
       <div className="body">
         <button onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
           Toggle Sidebar
         </button>
-        
+
         {isSidebarOpen && <aside>{sidebar}</aside>}
         <main>{content}</main>
       </div>
@@ -227,14 +224,13 @@ function AppLayout({ header, sidebar, content, footer }) {
     </div>
   );
 }
-
 ```
 
 #### 2. The Consumer Component (Fills the "Slots")
 
 The parent creates the UI components and assigns them to the layout's named slot props:
 
-```jsx
+```js
 function Dashboard() {
   return (
     <AppLayout
@@ -245,7 +241,6 @@ function Dashboard() {
     />
   );
 }
-
 ```
 
 ---
@@ -277,7 +272,7 @@ A limitation of basic slot composition is that slot elements are instantiated in
 
 If a slot **needs internal data from the container**, combine slot composition with a function (Render Prop):
 
-```jsx
+```js
 function Modal({ title, body, actions }) {
   const [isOpen, setIsOpen] = useState(false);
   const closeModal = () => setIsOpen(false);
@@ -298,11 +293,8 @@ function Modal({ title, body, actions }) {
 <Modal
   title="Confirm Action"
   body={<p>Are you sure you want to delete this item?</p>}
-  actions={({ closeModal }) => (
-    <button onClick={closeModal}>Cancel</button>
-  )}
+  actions={({ closeModal }) => <button onClick={closeModal}>Cancel</button>}
 />;
-
 ```
 
 ---

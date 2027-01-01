@@ -34,7 +34,7 @@ Used in:
 
 ## Consumer API Goal
 
-```jsx
+```js
 <Tabs activeTab={activeTab} onChange={handleTabChange}>
   <Tabs.List>
     <Tabs.Tab tabKey="posts">Posts</Tabs.Tab>
@@ -56,7 +56,7 @@ Controlled by URL state.
 
 ## Full Example with React Router
 
-```jsx
+```js
 import { useSearchParams } from "react-router-dom";
 
 import Tabs from "./Tabs";
@@ -110,7 +110,7 @@ Perfect for enterprise apps.
 
 ## Full Example with Next.js Router
 
-```jsx
+```js
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
@@ -143,7 +143,7 @@ Enterprise-grade patterns for Next.js App Router.
 
 For persistent settings pages:
 
-```jsx
+```js
 useEffect(() => {
   localStorage.setItem("activeSettingsTab", activeTab);
 }, [activeTab]);
@@ -151,7 +151,7 @@ useEffect(() => {
 
 Or restore from localStorage:
 
-```jsx
+```js
 useEffect(() => {
   const saved = localStorage.getItem("activeSettingsTab");
 
@@ -188,4 +188,3 @@ Real-world engineering used at:
 Used in enterprise dashboards worldwide.
 
 ---
-

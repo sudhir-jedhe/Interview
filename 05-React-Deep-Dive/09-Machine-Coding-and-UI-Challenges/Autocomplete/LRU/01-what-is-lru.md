@@ -549,9 +549,9 @@ function useUsers() {
 
     queryFn: fetchUsers,
 
-    staleTime: 5 *60* 1000,
+    staleTime: 5 _60_ 1000,
 
-    gcTime: 30 *60* 1000,
+    gcTime: 30 _60_ 1000,
 
   });
 
@@ -607,7 +607,7 @@ export const apiCache = new LRUCache({
 
   max: 100,
 
-  ttl: 1000 *60* 5,
+  ttl: 1000 _60_ 5,
 
 });
 
@@ -688,14 +688,14 @@ Based on available React Query documentation and cache lifecycle examples. [[tan
 
 | Feature                      | React Query | LRU |
 | ---------------------------- | ----------- | --- |
-| Automatic Refetch            | ✅           | ❌   |
-| Query Invalidation           | ✅           | ❌   |
-| Mutation Support             | ✅           | ❌   |
-| Background Sync              | ✅           | ❌   |
-| Memory Bound Control         | Limited     | ✅   |
-| Least Recently Used Eviction | ❌           | ✅   |
-| TTL Support                  | ✅           | ✅   |
-| API Management               | ✅           | ❌   |
+| Automatic Refetch            | ✅          | ❌  |
+| Query Invalidation           | ✅          | ❌  |
+| Mutation Support             | ✅          | ❌  |
+| Background Sync              | ✅          | ❌  |
+| Memory Bound Control         | Limited     | ✅  |
+| Least Recently Used Eviction | ❌          | ✅  |
+| TTL Support                  | ✅          | ✅  |
+| API Management               | ✅          | ❌  |
 
 ### Interview Answer
 
@@ -731,7 +731,7 @@ new LRUCache({
 
   max: 500,
 
-  ttl: 1000 *60* 5,
+  ttl: 1000 _60_ 5,
 
 });
 
@@ -873,7 +873,7 @@ Benefits:
 
 React Query handles **freshness**, while LRU handles **memory pressure and eviction**. That's the key distinction interviewers typically look for. [[tanstack.com]](https://tanstack.com/query/v4/docs/framework/react/guides/caching), [[bing.com]](https://bing.com/search?q=React+Query+cache+LRU+caching), [[stackoverflow.com]](https://stackoverflow.com/questions/75783266/wheres-cache-in-react-querytanstack-where-do-they-actually-cache-the-data)
 
-*******************
+---
 
 Let's use your LRU document for **senior React developer interview preparation**, with real-world scenarios and practical coding questions.
 
@@ -969,7 +969,7 @@ class LRUCache {
 
     this.cache.set(key, {
       value,
-      expiry: Date.now() + this.ttl
+      expiry: Date.now() + this.ttl,
     });
   }
 }
@@ -982,7 +982,7 @@ const customerCache = new LRUCache(100);
 
 customerCache.put("customer-101", {
   id: "customer-101",
-  name: "Customer A"
+  name: "Customer A",
 });
 
 const customer = customerCache.get("customer-101");
@@ -1080,7 +1080,7 @@ Only allow the latest request to update the UI.
 
 Example:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -1099,13 +1099,10 @@ function CustomerSearch() {
 
     const timer = setTimeout(async () => {
       try {
-        const response = await axios.get(
-          "/api/customers",
-          {
-            params: { search },
-            signal: controller.signal
-          }
-        );
+        const response = await axios.get("/api/customers", {
+          params: { search },
+          signal: controller.signal,
+        });
 
         if (active) {
           setCustomers(response.data);
@@ -1132,10 +1129,8 @@ function CustomerSearch() {
         placeholder="Search customers"
       />
 
-      {customers.map(customer => (
-        <div key={customer.id}>
-          {customer.name}
-        </div>
+      {customers.map((customer) => (
+        <div key={customer.id}>{customer.name}</div>
       ))}
     </div>
   );
@@ -1170,19 +1165,16 @@ function useCustomers(search) {
   return useQuery({
     queryKey: ["customers", search],
     queryFn: async ({ signal }) => {
-      const response = await axios.get(
-        "/api/customers",
-        {
-          params: { search },
-          signal
-        }
-      );
+      const response = await axios.get("/api/customers", {
+        params: { search },
+        signal,
+      });
 
       return response.data;
     },
     enabled: search.trim().length >= 2,
     staleTime: 5 * 60 * 1000,
-    gcTime: 10 * 60 * 1000
+    gcTime: 10 * 60 * 1000,
   });
 }
 ```
@@ -1263,25 +1255,13 @@ export const customerKeys = {
 
   lists: () => [...customerKeys.all, "list"],
 
-  list: (filters) => [
-    ...customerKeys.lists(),
-    filters
-  ],
+  list: (filters) => [...customerKeys.lists(), filters],
 
-  details: () => [
-    ...customerKeys.all,
-    "detail"
-  ],
+  details: () => [...customerKeys.all, "detail"],
 
-  detail: (id) => [
-    ...customerKeys.details(),
-    id
-  ],
+  detail: (id) => [...customerKeys.details(), id],
 
-  dashboard: () => [
-    ...customerKeys.all,
-    "dashboard"
-  ]
+  dashboard: () => [...customerKeys.all, "dashboard"],
 };
 ```
 
@@ -1304,43 +1284,36 @@ When the backend confirms the update, I would:
 3. Invalidate the dashboard only if its displayed data depends on the changed mobile number.
 
 ```javascript
-import {
-  useMutation,
-  useQueryClient
-} from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 function useUpdateCustomer() {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: async ({ id, mobile }) => {
-      const response = await api.put(
-        `/customers/${id}`,
-        { mobile }
-      );
+      const response = await api.put(`/customers/${id}`, { mobile });
 
       return response.data;
     },
 
     onSuccess: (updatedCustomer) => {
-
       // Update profile cache immediately
       queryClient.setQueryData(
         customerKeys.detail(updatedCustomer.id),
-        updatedCustomer
+        updatedCustomer,
       );
 
       // Refresh search results
       queryClient.invalidateQueries({
-        queryKey: customerKeys.lists()
+        queryKey: customerKeys.lists(),
       });
 
       // Refresh dashboard only if it depends
       // on the changed customer information
       queryClient.invalidateQueries({
-        queryKey: customerKeys.dashboard()
+        queryKey: customerKeys.dashboard(),
       });
-    }
+    },
   });
 }
 ```
@@ -1359,8 +1332,7 @@ Each component uses the same query key for the same customer.
 function CustomerProfile({ id }) {
   const { data } = useQuery({
     queryKey: customerKeys.detail(id),
-    queryFn: ({ signal }) =>
-      getCustomer(id, signal)
+    queryFn: ({ signal }) => getCustomer(id, signal),
   });
 
   return <div>{data?.mobile}</div>;
@@ -1373,13 +1345,12 @@ function CustomerProfile({ id }) {
 function CustomerSearch({ filters }) {
   const { data } = useQuery({
     queryKey: customerKeys.list(filters),
-    queryFn: ({ signal }) =>
-      searchCustomers(filters, signal)
+    queryFn: ({ signal }) => searchCustomers(filters, signal),
   });
 
   return (
     <div>
-      {data?.map(customer => (
+      {data?.map((customer) => (
         <div key={customer.id}>
           {customer.name}: {customer.mobile}
         </div>
@@ -1395,7 +1366,7 @@ function CustomerSearch({ filters }) {
 function CustomerDashboard() {
   const { data } = useQuery({
     queryKey: customerKeys.dashboard(),
-    queryFn: getDashboard
+    queryFn: getDashboard,
   });
 
   return <div>{data?.customerMobile}</div>;
@@ -1440,7 +1411,7 @@ There are two approaches:
 
 ```javascript
 queryClient.invalidateQueries({
-  queryKey: customerKeys.lists()
+  queryKey: customerKeys.lists(),
 });
 ```
 
@@ -1449,18 +1420,15 @@ This is the simpler and safer solution.
 **Approach B: Update matching cached search results**
 
 ```javascript
-queryClient.setQueriesData(
-  { queryKey: customerKeys.lists() },
-  (oldData) => {
-    if (!Array.isArray(oldData)) return oldData;
+queryClient.setQueriesData({ queryKey: customerKeys.lists() }, (oldData) => {
+  if (!Array.isArray(oldData)) return oldData;
 
-    return oldData.map(customer =>
-      customer.id === updatedCustomer.id
-        ? { ...customer, ...updatedCustomer }
-        : customer
-    );
-  }
-);
+  return oldData.map((customer) =>
+    customer.id === updatedCustomer.id
+      ? { ...customer, ...updatedCustomer }
+      : customer,
+  );
+});
 ```
 
 This avoids refetching every search result.
@@ -1601,8 +1569,8 @@ const customerSchema = new mongoose.Schema({
   address: String,
   version: {
     type: Number,
-    default: 1
-  }
+    default: 1,
+  },
 });
 ```
 
@@ -1616,33 +1584,33 @@ async function updateCustomer(req, res) {
   const updatedCustomer = await Customer.findOneAndUpdate(
     {
       _id: id,
-      version: version
+      version: version,
     },
     {
       $set: {
         ...(mobile !== undefined && { mobile }),
-        ...(address !== undefined && { address })
+        ...(address !== undefined && { address }),
       },
       $inc: {
-        version: 1
-      }
+        version: 1,
+      },
     },
     {
       new: true,
-      runValidators: true
-    }
+      runValidators: true,
+    },
   );
 
   if (!updatedCustomer) {
     return res.status(409).json({
       code: "VERSION_CONFLICT",
-      message: "Customer data was modified by another user."
+      message: "Customer data was modified by another user.",
     });
   }
 
   return res.status(200).json({
     message: "Customer updated successfully",
-    data: updatedCustomer
+    data: updatedCustomer,
   });
 }
 ```
@@ -1765,53 +1733,40 @@ When the backend returns `412` or `409`, I would:
 Example:
 
 ```javascript
-import {
-  useMutation,
-  useQueryClient
-} from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 function useUpdateCustomer(id) {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: async ({ changes, etag }) => {
-      const response = await api.patch(
-        `/customers/${id}`,
-        changes,
-        {
-          headers: {
-            "If-Match": etag
-          }
-        }
-      );
+      const response = await api.patch(`/customers/${id}`, changes, {
+        headers: {
+          "If-Match": etag,
+        },
+      });
 
       return {
         customer: response.data,
-        etag: response.headers.etag
+        etag: response.headers.etag,
       };
     },
 
     onSuccess: ({ customer, etag }) => {
-      queryClient.setQueryData(
-        customerKeys.detail(id),
-        { ...customer, etag }
-      );
+      queryClient.setQueryData(customerKeys.detail(id), { ...customer, etag });
 
       queryClient.invalidateQueries({
-        queryKey: customerKeys.lists()
+        queryKey: customerKeys.lists(),
       });
     },
 
     onError: async (error) => {
-      if (
-        error.response?.status === 412 ||
-        error.response?.status === 409
-      ) {
+      if (error.response?.status === 412 || error.response?.status === 409) {
         await queryClient.invalidateQueries({
-          queryKey: customerKeys.detail(id)
+          queryKey: customerKeys.detail(id),
         });
       }
-    }
+    },
   });
 }
 ```
@@ -1820,14 +1775,11 @@ The query function must also return the ETag:
 
 ```javascript
 async function getCustomer(id, signal) {
-  const response = await api.get(
-    `/customers/${id}`,
-    { signal }
-  );
+  const response = await api.get(`/customers/${id}`, { signal });
 
   return {
     ...response.data,
-    etag: response.headers.etag
+    etag: response.headers.etag,
   };
 }
 ```
@@ -1862,15 +1814,14 @@ const mutation = useMutation({
     const key = customerKeys.detail(id);
 
     await queryClient.cancelQueries({
-      queryKey: key
+      queryKey: key,
     });
 
-    const previousCustomer =
-      queryClient.getQueryData(key);
+    const previousCustomer = queryClient.getQueryData(key);
 
-    queryClient.setQueryData(key, old => ({
+    queryClient.setQueryData(key, (old) => ({
       ...old,
-      ...changes
+      ...changes,
     }));
 
     return { previousCustomer, key };
@@ -1878,18 +1829,15 @@ const mutation = useMutation({
 
   onError: (error, variables, context) => {
     if (context?.previousCustomer) {
-      queryClient.setQueryData(
-        context.key,
-        context.previousCustomer
-      );
+      queryClient.setQueryData(context.key, context.previousCustomer);
     }
   },
 
   onSettled: (data, error, variables) => {
     queryClient.invalidateQueries({
-      queryKey: customerKeys.detail(variables.id)
+      queryKey: customerKeys.detail(variables.id),
     });
-  }
+  },
 });
 ```
 
@@ -1904,13 +1852,17 @@ This is an important senior-level design consideration.
 Employee A changes:
 
 ```javascript
-{ mobile: "9999999999" }
+{
+  mobile: "9999999999";
+}
 ```
 
 Employee B changes:
 
 ```javascript
-{ address: "Mumbai" }
+{
+  address: "Mumbai";
+}
 ```
 
 These are different fields.
@@ -2074,7 +2026,7 @@ export const customerKeys = {
 
   detail: (id) => ["customers", "detail", id],
 
-  dashboard: () => ["customers", "dashboard"]
+  dashboard: () => ["customers", "dashboard"],
 };
 ```
 
@@ -2094,10 +2046,7 @@ function useUpdateCustomer(id) {
 
   return useMutation({
     mutationFn: async (changes) => {
-      const response = await api.patch(
-        `/customers/${id}`,
-        changes
-      );
+      const response = await api.patch(`/customers/${id}`, changes);
 
       return response.data;
     },
@@ -2107,52 +2056,42 @@ function useUpdateCustomer(id) {
 
       // Cancel ongoing fetches
       await queryClient.cancelQueries({
-        queryKey
+        queryKey,
       });
 
       // Save previous data
-      const previousCustomer =
-        queryClient.getQueryData(queryKey);
+      const previousCustomer = queryClient.getQueryData(queryKey);
 
       // Optimistically update cache
-      queryClient.setQueryData(
-        queryKey,
-        old => ({
-          ...old,
-          ...changes
-        })
-      );
+      queryClient.setQueryData(queryKey, (old) => ({
+        ...old,
+        ...changes,
+      }));
 
       return {
         previousCustomer,
-        queryKey
+        queryKey,
       };
     },
 
     onError: (error, variables, context) => {
       // Roll back failed optimistic update
       if (context?.previousCustomer) {
-        queryClient.setQueryData(
-          context.queryKey,
-          context.previousCustomer
-        );
+        queryClient.setQueryData(context.queryKey, context.previousCustomer);
       }
     },
 
     onSuccess: (updatedCustomer) => {
       // Replace optimistic data with server data
-      queryClient.setQueryData(
-        customerKeys.detail(id),
-        updatedCustomer
-      );
+      queryClient.setQueryData(customerKeys.detail(id), updatedCustomer);
     },
 
     onSettled: () => {
       // Reconcile related server state
       queryClient.invalidateQueries({
-        queryKey: customerKeys.all
+        queryKey: customerKeys.all,
       });
-    }
+    },
   });
 }
 ```
@@ -2183,13 +2122,13 @@ There are two types of cached data.
 **A. Customer detail cache**
 
 ```javascript
-["customers", "detail", "C101"]
+["customers", "detail", "C101"];
 ```
 
 **B. Customer list cache**
 
 ```javascript
-["customers", "list", { search: "Customer" }]
+["customers", "list", { search: "Customer" }];
 ```
 
 If we only roll back the detail cache, search results might continue displaying the optimistic address.
@@ -2199,20 +2138,17 @@ Therefore, I would handle the cache according to its data structure.
 ```javascript
 onError: (error, changes, context) => {
   if (context?.previousCustomer) {
-    queryClient.setQueryData(
-      customerKeys.detail(id),
-      context.previousCustomer
-    );
+    queryClient.setQueryData(customerKeys.detail(id), context.previousCustomer);
   }
 
   queryClient.invalidateQueries({
-    queryKey: customerKeys.lists()
+    queryKey: customerKeys.lists(),
   });
 
   queryClient.invalidateQueries({
-    queryKey: customerKeys.dashboard()
+    queryKey: customerKeys.dashboard(),
   });
-}
+};
 ```
 
 For a small number of cached views, we could also update and snapshot each affected cache entry. For larger applications, targeted invalidation is often safer.
@@ -2227,19 +2163,17 @@ I would implement a centralized Axios response interceptor or API error handler.
 
 ```javascript
 api.interceptors.response.use(
-  response => response,
+  (response) => response,
 
-  async error => {
+  async (error) => {
     const code = error.response?.data?.code;
 
     if (code === "PERMISSION_REVOKED") {
-      window.dispatchEvent(
-        new CustomEvent("authorization-changed")
-      );
+      window.dispatchEvent(new CustomEvent("authorization-changed"));
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 ```
 
@@ -2252,15 +2186,12 @@ useEffect(() => {
     await refreshCurrentUser();
   };
 
-  window.addEventListener(
-    "authorization-changed",
-    handleAuthorizationChange
-  );
+  window.addEventListener("authorization-changed", handleAuthorizationChange);
 
   return () => {
     window.removeEventListener(
       "authorization-changed",
-      handleAuthorizationChange
+      handleAuthorizationChange,
     );
   };
 }, []);
@@ -2428,10 +2359,7 @@ Consider this sequence:
 If React Query blindly executes:
 
 ```javascript
-queryClient.setQueryData(
-  customerKeys.detail("C101"),
-  response.data
-);
+queryClient.setQueryData(customerKeys.detail("C101"), response.data);
 ```
 
 It replaces version 12 with version 11.
@@ -2446,20 +2374,17 @@ Only accept an incoming response if its version is newer than or equal to the ca
 
 ```javascript
 function updateCustomerCache(queryClient, id, incoming) {
-  queryClient.setQueryData(
-    customerKeys.detail(id),
-    current => {
-      if (!current) {
-        return incoming;
-      }
-
-      if (incoming.version < current.version) {
-        return current;
-      }
-
+  queryClient.setQueryData(customerKeys.detail(id), (current) => {
+    if (!current) {
       return incoming;
     }
-  );
+
+    if (incoming.version < current.version) {
+      return current;
+    }
+
+    return incoming;
+  });
 }
 ```
 
@@ -2515,11 +2440,7 @@ const requestId = nextRequestId(key);
 const response = await updateCustomer();
 
 if (isLatestRequest(key, requestId)) {
-  updateCustomerCache(
-    queryClient,
-    "C101",
-    response
-  );
+  updateCustomerCache(queryClient, "C101", response);
 }
 ```
 
@@ -2541,7 +2462,7 @@ With TanStack Query:
 
 ```javascript
 await queryClient.cancelQueries({
-  queryKey: customerKeys.detail("C101")
+  queryKey: customerKeys.detail("C101"),
 });
 ```
 
@@ -2550,13 +2471,9 @@ For Axios, use AbortController:
 ```javascript
 const controller = new AbortController();
 
-await api.patch(
-  "/customers/C101",
-  changes,
-  {
-    signal: controller.signal
-  }
-);
+await api.patch("/customers/C101", changes, {
+  signal: controller.signal,
+});
 
 // When cancellation is required:
 controller.abort();
@@ -2582,10 +2499,7 @@ The backend maintains:
 {
   "userId": "EMP101",
   "authorizationVersion": 8,
-  "permissions": [
-    "customer:read",
-    "customer:update"
-  ]
+  "permissions": ["customer:read", "customer:update"]
 }
 ```
 
@@ -2605,9 +2519,7 @@ The backend increments:
 ```json
 {
   "authorizationVersion": 9,
-  "permissions": [
-    "customer:read"
-  ]
+  "permissions": ["customer:read"]
 }
 ```
 
@@ -2637,26 +2549,26 @@ Example:
 const updatedCustomer = await Customer.findOneAndUpdate(
   {
     _id: customerId,
-    version: expectedVersion
+    version: expectedVersion,
   },
   {
     $set: {
-      address: newAddress
+      address: newAddress,
     },
     $inc: {
-      version: 1
-    }
+      version: 1,
+    },
   },
   {
     new: true,
-    runValidators: true
-  }
+    runValidators: true,
+  },
 );
 
 if (!updatedCustomer) {
   return res.status(412).json({
     code: "VERSION_CONFLICT",
-    message: "Customer record has changed."
+    message: "Customer record has changed.",
   });
 }
 ```
@@ -2696,13 +2608,13 @@ Example:
 ```javascript
 socket.on("AUTHORIZATION_CHANGED", async () => {
   await queryClient.cancelQueries({
-    queryKey: customerKeys.all
+    queryKey: customerKeys.all,
   });
 
   await refreshCurrentUser();
 
   queryClient.invalidateQueries({
-    queryKey: customerKeys.all
+    queryKey: customerKeys.all,
   });
 });
 ```
@@ -2716,24 +2628,17 @@ Revalidate on reconnect and browser focus as well.
 I would create one centralized cache reconciliation function.
 
 ```javascript
-function reconcileCustomerCache(
-  queryClient,
-  customerId,
-  incomingCustomer
-) {
-  queryClient.setQueryData(
-    customerKeys.detail(customerId),
-    current => {
-      if (!current) return incomingCustomer;
+function reconcileCustomerCache(queryClient, customerId, incomingCustomer) {
+  queryClient.setQueryData(customerKeys.detail(customerId), (current) => {
+    if (!current) return incomingCustomer;
 
-      // Never overwrite newer server data
-      if (incomingCustomer.version < current.version) {
-        return current;
-      }
-
-      return incomingCustomer;
+    // Never overwrite newer server data
+    if (incomingCustomer.version < current.version) {
+      return current;
     }
-  );
+
+    return incomingCustomer;
+  });
 }
 ```
 
@@ -2745,28 +2650,20 @@ function useUpdateCustomer(id) {
 
   return useMutation({
     mutationFn: async ({ changes, version }) => {
-      const response = await api.patch(
-        `/customers/${id}`,
-        changes,
-        {
-          headers: {
-            "If-Match": `"customer-${id}-v${version}"`
-          }
-        }
-      );
+      const response = await api.patch(`/customers/${id}`, changes, {
+        headers: {
+          "If-Match": `"customer-${id}-v${version}"`,
+        },
+      });
 
       return response.data;
     },
 
     onSuccess: (updatedCustomer) => {
-      reconcileCustomerCache(
-        queryClient,
-        id,
-        updatedCustomer
-      );
+      reconcileCustomerCache(queryClient, id, updatedCustomer);
 
       queryClient.invalidateQueries({
-        queryKey: customerKeys.lists()
+        queryKey: customerKeys.lists(),
       });
     },
 
@@ -2775,10 +2672,10 @@ function useUpdateCustomer(id) {
 
       if (status === 403 || status === 412) {
         await queryClient.invalidateQueries({
-          queryKey: customerKeys.detail(id)
+          queryKey: customerKeys.detail(id),
         });
       }
-    }
+    },
   });
 }
 ```

@@ -1,26 +1,28 @@
 ```js
-const userInput = document.getElementById('userInput');
-const chipTemplate = document.getElementById('chipTemplate');
-const chipsDisplay = document.querySelector('.chips-display');
-const form = document.querySelector('form');
+const userInput = document.getElementById("userInput");
+const chipTemplate = document.getElementById("chipTemplate");
+const chipsDisplay = document.querySelector(".chips-display");
+const form = document.querySelector("form");
 
 class Chip {
-  constructor(name = '') {
+  constructor(name = "") {
     const chip = chipTemplate.content.cloneNode(true);
-    this.chip = chip.querySelector('.chip');
-    this.chipName = this.chip.querySelector('.chip-name');
-    this.chip.querySelector('.remove').addEventListener('click', this.onRemove);
+    this.chip = chip.querySelector(".chip");
+    this.chipName = this.chip.querySelector(".chip-name");
+    this.chip.querySelector(".remove").addEventListener("click", this.onRemove);
     chipsDisplay.appendChild(this.chip);
     this.setName(name);
   }
 
   setName(name) {
     this.chipName.textContent = name;
-    name === '' ? (this.chip.style.display = 'none') : (this.chip.style.display = 'inherit');
+    name === ""
+      ? (this.chip.style.display = "none")
+      : (this.chip.style.display = "inherit");
   }
 
   finalizeName() {
-    this.chip.classList.add('finalized');
+    this.chip.classList.add("finalized");
   }
 
   onRemove(e) {
@@ -30,18 +32,16 @@ class Chip {
 
 let chip = new Chip();
 
-userInput.addEventListener('input', e => {
+userInput.addEventListener("input", (e) => {
   chip.setName(e.target.value.trim());
 });
 
-form.addEventListener('submit', e => {
-  userInput.value = '';
+form.addEventListener("submit", (e) => {
+  userInput.value = "";
   chip.finalizeName();
   chip = new Chip();
   e.preventDefault();
 });
-
-
 ```
 
 This is a **Dynamic Chip Input Component** implemented using vanilla JavaScript.
@@ -101,8 +101,7 @@ ChipInput
 
 ### **React implementation**
 
-```jsx
-
+```js
 import React, { useState } from "react";
 import "./ChipInput.css";
 
@@ -123,26 +122,23 @@ export default function ChipInput() {
 
     // Prevent duplicate chips
     const alreadyExists = chips.some(
-      chip =>
-        chip.name.toLowerCase() === value.toLowerCase()
+      (chip) => chip.name.toLowerCase() === value.toLowerCase(),
     );
 
     if (alreadyExists) return;
 
     const newChip = {
       id: crypto.randomUUID(),
-      name: value
+      name: value,
     };
 
-    setChips(previous => [...previous, newChip]);
+    setChips((previous) => [...previous, newChip]);
 
     setInput("");
   }
 
   function removeChip(id) {
-    setChips(previous =>
-      previous.filter(chip => chip.id !== id)
-    );
+    setChips((previous) => previous.filter((chip) => chip.id !== id));
   }
 
   return (
@@ -155,17 +151,13 @@ export default function ChipInput() {
           placeholder="Enter a value and press Enter"
         />
 
-        <button type="submit">
-          Add
-        </button>
+        <button type="submit">Add</button>
       </form>
 
       <div className="chips-display">
-        {chips.map(chip => (
+        {chips.map((chip) => (
           <div className="chip" key={chip.id}>
-            <span className="chip-name">
-              {chip.name}
-            </span>
+            <span className="chip-name">{chip.name}</span>
 
             <button
               type="button"
@@ -181,13 +173,11 @@ export default function ChipInput() {
     </div>
   );
 }
-
 ```
 
 ### **CSS**
 
 ```css
-
 .chip-container {
   max-width: 500px;
 }
@@ -224,7 +214,6 @@ export default function ChipInput() {
   background: transparent;
   font-size: 18px;
 }
-
 ```
 
 ## **3. Important React concepts**
@@ -238,7 +227,7 @@ In React, state describes what the UI should display. When state changes, React 
 **Why use a functional state update?**
 
 ```javascript
-setChips(previous => [...previous, newChip]);
+setChips((previous) => [...previous, newChip]);
 ```
 
 This ensures the update uses the latest queued state, which is particularly useful when multiple updates happen close together.
@@ -434,8 +423,8 @@ function removeRecipient(id) {
 
   controllers.current.delete(id);
 
-  setRecipients(previous =>
-    previous.filter(recipient => recipient.id !== id)
+  setRecipients((previous) =>
+    previous.filter((recipient) => recipient.id !== id),
   );
 }
 ```
@@ -468,9 +457,9 @@ function applyValidationResult(
   recipientId,
   requestVersion,
   requestId,
-  result
+  result,
 ) {
-  return recipients.map(recipient => {
+  return recipients.map((recipient) => {
     if (recipient.id !== recipientId) {
       return recipient;
     }
@@ -486,7 +475,7 @@ function applyValidationResult(
     return {
       ...recipient,
       status: result.valid ? "valid" : "invalid",
-      error: result.valid ? null : result.message
+      error: result.valid ? null : result.message,
     };
   });
 }
@@ -500,8 +489,8 @@ function editRecipient(id, newEmail) {
 
   controllers.current.delete(id);
 
-  setRecipients(previous =>
-    previous.map(recipient =>
+  setRecipients((previous) =>
+    previous.map((recipient) =>
       recipient.id === id
         ? {
             ...recipient,
@@ -509,10 +498,10 @@ function editRecipient(id, newEmail) {
             version: recipient.version + 1,
             validationRequestId: null,
             status: "pending",
-            error: null
+            error: null,
           }
-        : recipient
-    )
+        : recipient,
+    ),
   );
 }
 ```
@@ -559,7 +548,7 @@ async function validateEmail(email) {
   }
 
   const request = api.post("/validate-email", {
-    email: normalized
+    email: normalized,
   });
 
   inFlight.set(normalized, request);
@@ -630,9 +619,8 @@ async function processBatch(items, limit, worker) {
     }
   }
 
-  const workers = Array.from(
-    { length: Math.min(limit, items.length) },
-    () => runWorker()
+  const workers = Array.from({ length: Math.min(limit, items.length) }, () =>
+    runWorker(),
   );
 
   await Promise.all(workers);
@@ -642,10 +630,8 @@ async function processBatch(items, limit, worker) {
 Usage:
 
 ```javascript
-await processBatch(
-  recipientsToValidate,
-  8,
-  recipient => validateRecipient(recipient)
+await processBatch(recipientsToValidate, 8, (recipient) =>
+  validateRecipient(recipient),
 );
 ```
 
@@ -673,16 +659,11 @@ There are two important approaches.
 ```javascript
 const canSave =
   recipients.length > 0 &&
-  recipients.every(
-    recipient => recipient.status === "valid"
-  );
+  recipients.every((recipient) => recipient.status === "valid");
 ```
 
-```jsx
-<button
-  disabled={!canSave}
-  onClick={handleSave}
->
+```js
+<button disabled={!canSave} onClick={handleSave}>
   Save
 </button>
 ```
@@ -708,13 +689,13 @@ async function handleSave() {
 
   try {
     // Prevent editing while this snapshot is being saved.
-    const snapshot = recipientsRef.current.map(
-      recipient => ({ ...recipient })
-    );
+    const snapshot = recipientsRef.current.map((recipient) => ({
+      ...recipient,
+    }));
 
     const pending = snapshot.filter(
-      recipient => recipient.status === "pending" ||
-                   recipient.status === "validating"
+      (recipient) =>
+        recipient.status === "pending" || recipient.status === "validating",
     );
 
     await validatePendingRecipients(pending);
@@ -723,24 +704,19 @@ async function handleSave() {
 
     const allValid =
       latest.length > 0 &&
-      latest.every(
-        recipient => recipient.status === "valid"
-      );
+      latest.every((recipient) => recipient.status === "valid");
 
     if (!allValid) {
-      throw new Error(
-        "Some recipients are invalid or not validated."
-      );
+      throw new Error("Some recipients are invalid or not validated.");
     }
 
-    const payload = latest.map(recipient => ({
-      email: recipient.email
+    const payload = latest.map((recipient) => ({
+      email: recipient.email,
     }));
 
     await api.post("/recipients", {
-      recipients: payload
+      recipients: payload,
     });
-
   } finally {
     setIsSaving(false);
   }

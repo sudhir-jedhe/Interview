@@ -6,9 +6,15 @@
 
 ```html
 <!-- Before: no accessible name on any of these -->
-<button><svg><!-- bold icon --></svg></button>
-<button><svg><!-- italic icon --></svg></button>
-<button><svg><!-- underline icon --></svg></button>
+<button>
+  <svg><!-- bold icon --></svg>
+</button>
+<button>
+  <svg><!-- italic icon --></svg>
+</button>
+<button>
+  <svg><!-- underline icon --></svg>
+</button>
 ```
 
 **Fix:**
@@ -29,7 +35,7 @@ Each button now has a distinct accessible name via `aria-label`, and `aria-hidde
 
 **Preventing recurrence — a reusable icon-button component:**
 
-```jsx
+```js
 function IconButton({ label, icon, onClick }) {
   return (
     <button aria-label={label} onClick={onClick}>
@@ -39,7 +45,7 @@ function IconButton({ label, icon, onClick }) {
 }
 
 // usage — the label is now a REQUIRED prop, not an easy-to-forget attribute
-<IconButton label="Bold" icon={boldIcon} onClick={toggleBold} />
+<IconButton label="Bold" icon={boldIcon} onClick={toggleBold} />;
 ```
 
-**Why this matters at the process level, not just the code level:** the actual bug wasn't "someone forgot an attribute once" — it's that the toolbar's button markup pattern made it *easy* to forget, with no guardrail. Wrapping icon-only buttons in a shared component that requires a `label` prop (and ideally fails a type check or lint rule if omitted) turns "remember to add `aria-label` every time" into "the component literally can't be used without it" — the more durable fix, since audits catching existing violations doesn't prevent the next developer from reintroducing the same bug in a new button six months later.
+**Why this matters at the process level, not just the code level:** the actual bug wasn't "someone forgot an attribute once" — it's that the toolbar's button markup pattern made it _easy_ to forget, with no guardrail. Wrapping icon-only buttons in a shared component that requires a `label` prop (and ideally fails a type check or lint rule if omitted) turns "remember to add `aria-label` every time" into "the component literally can't be used without it" — the more durable fix, since audits catching existing violations doesn't prevent the next developer from reintroducing the same bug in a new button six months later.

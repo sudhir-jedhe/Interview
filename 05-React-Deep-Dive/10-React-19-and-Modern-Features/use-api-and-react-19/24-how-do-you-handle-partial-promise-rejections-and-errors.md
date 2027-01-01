@@ -8,13 +8,13 @@ In React 19, you handle partial rejections using three primary strategies depend
 
 Wrap each parallel data stream in its own `<ErrorBoundary>` alongside its `<Suspense>` boundary. If one promise rejects, `use()` throws the rejection directly into the nearest Error Boundary, leaving sibling components unaffected.
 
-```tsx
+```js
 // app/dashboard/page.tsx (Server Component)
-import { Suspense } from 'react';
-import { ErrorBoundary } from 'react-error-boundary';
-import { AnalyticsWidget } from './AnalyticsWidget';
-import { NotificationsWidget } from './NotificationsWidget';
-import { fetchAnalytics, fetchNotifications } from '@/lib/api';
+import { Suspense } from "react";
+import { ErrorBoundary } from "react-error-boundary";
+import { AnalyticsWidget } from "./AnalyticsWidget";
+import { NotificationsWidget } from "./NotificationsWidget";
+import { fetchAnalytics, fetchNotifications } from "@/lib/api";
 
 export default function DashboardPage() {
   // Fire both promises concurrently on the server
@@ -39,10 +39,9 @@ export default function DashboardPage() {
     </div>
   );
 }
-
 ```
 
-```tsx
+```js
 // app/dashboard/NotificationsWidget.tsx (Client Component)
 'use client';
 
@@ -68,7 +67,7 @@ export function NotificationsWidget({ dataPromise }: { dataPromise: Promise<stri
 
 If a stream is optional and you prefer to handle fallback data without rendering an Error Boundary UI, attach `.catch()` to the Promise on the server before passing it to the client:
 
-```tsx
+```js
 // app/profile/page.tsx (Server Component)
 export default function ProfilePage({ userId }: { userId: string }) {
   const profilePromise = fetchProfile(userId);
@@ -104,11 +103,11 @@ When multiple promises are consumed inside a **single** Client Component and you
 
 #### Server Component
 
-```tsx
+```js
 // app/system-status/page.tsx (Server Component)
-import { Suspense } from 'react';
-import { StatusDashboard } from './StatusDashboard';
-import { checkDbHealth, checkRedisHealth } from '@/lib/health';
+import { Suspense } from "react";
+import { StatusDashboard } from "./StatusDashboard";
+import { checkDbHealth, checkRedisHealth } from "@/lib/health";
 
 export default function Page() {
   // Use Promise.allSettled to guarantee the outer promise never rejects
@@ -123,12 +122,11 @@ export default function Page() {
     </Suspense>
   );
 }
-
 ```
 
 #### Client Component
 
-```tsx
+```js
 // app/system-status/StatusDashboard.tsx
 'use client';
 

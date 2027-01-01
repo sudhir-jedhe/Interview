@@ -5,9 +5,7 @@
 Bad:
 
 ```javascript
-document.querySelector(
-  ".input"
-);
+document.querySelector(".input");
 ```
 
 Why?
@@ -20,40 +18,36 @@ Can Break Re-renders
 
 Prefer:
 
-```jsx
-const inputRef =
-  useRef();
+```js
+const inputRef = useRef();
 ```
 
-***
+---
 
 ## ❌ Mutating DOM Manually
 
 Bad:
 
 ```javascript
-element.innerHTML =
-  "Updated";
+element.innerHTML = "Updated";
 ```
 
 React may overwrite it during the next render.
 
 Prefer:
 
-```jsx
+```js
 setState(...)
 ```
 
-***
+---
 
 ## ❌ Accessing Ref Before Mount
 
 Bad:
 
 ```javascript
-console.log(
-  inputRef.current
-);
+console.log(inputRef.current);
 ```
 
 during initial render.
@@ -61,29 +55,25 @@ during initial render.
 Output:
 
 ```javascript
-null
+null;
 ```
 
 Use:
 
-```jsx
+```js
 useEffect(() => {
-  console.log(
-    inputRef.current
-  );
+  console.log(inputRef.current);
 }, []);
 ```
 
-***
+---
 
 ## ❌ Too Much Parent Traversal
 
 Bad:
 
 ```javascript
-element.parentElement
-  .parentElement
-  .parentElement;
+element.parentElement.parentElement.parentElement;
 ```
 
 Hard to maintain.
@@ -96,20 +86,19 @@ closest(".card");
 
 instead.
 
-***
+---
 
 ## ❌ Mixing React State with Direct DOM Updates
 
 Bad:
 
-```jsx
-inputRef.current.value =
-  "Sudhir";
+```js
+inputRef.current.value = "Sudhir";
 ```
 
 and
 
-```jsx
+```js
 setValue("Sudhir");
 ```
 
@@ -123,33 +112,32 @@ Two Sources of Truth
 
 Prefer controlled components.
 
-***
+---
 
 ## ❌ Ref for Everything
 
 Bad:
 
-```jsx
-useRef()
+```js
+useRef();
 ```
 
 for state management.
 
 Use:
 
-```jsx
-useState()
+```js
+useState();
 ```
 
 for UI state.
 
 Use:
 
-```jsx
-useRef()
+```js
+useRef();
 ```
 
 only for DOM access.
 
-***
-
+---

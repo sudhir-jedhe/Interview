@@ -18,9 +18,9 @@ Building dynamic height measurement from scratch with `ResizeObserver` is comple
 
 #### Implementation
 
-```jsx
-import React, { useState, useRef, useCallback } from 'react';
-import { Virtuoso } from 'react-virtuoso';
+```js
+import React, { useState, useRef, useCallback } from "react";
+import { Virtuoso } from "react-virtuoso";
 
 export function ChatMessageList({ initialMessages, fetchOlderMessages }) {
   const [messages, setMessages] = useState(initialMessages);
@@ -39,29 +39,29 @@ export function ChatMessageList({ initialMessages, fetchOlderMessages }) {
   }, [fetchOlderMessages]);
 
   return (
-    <div style={{ height: '100vh', width: '100%' }}>
+    <div style={{ height: "100vh", width: "100%" }}>
       <Virtuoso
         ref={virtuosoRef}
-        style={{ height: '100%' }}
+        style={{ height: "100%" }}
         // Start index trick for prepend accounting
         firstItemIndex={firstItemIndex}
         data={messages}
         // Automatically scroll to bottom on initial render
         initialTopMostItemIndex={messages.length - 1}
         // Auto-scroll to bottom when new messages arrive if user is already near bottom
-        followOutput={(isAtBottom) => (isAtBottom ? 'smooth' : false)}
+        followOutput={(isAtBottom) => (isAtBottom ? "smooth" : false)}
         // Trigger infinite scroll up when reaching top
         startReached={handleStartReached}
         // Render item callback (Dynamic height measured automatically!)
         itemContent={(index, message) => (
-          <div className="message-item" style={{ padding: '8px 16px' }}>
+          <div className="message-item" style={{ padding: "8px 16px" }}>
             <div className="author">{message.senderName}</div>
             <div className="bubble">{message.text}</div>
             {message.attachmentUrl && (
               <img
                 src={message.attachmentUrl}
                 alt="Attachment"
-                style={{ maxWidth: '300px', display: 'block' }}
+                style={{ maxWidth: "300px", display: "block" }}
                 // Crucial for dynamic media: force remeasure on image load!
                 onLoad={() => virtuosoRef.current?.autoscrollToBottom()}
               />
@@ -72,7 +72,6 @@ export function ChatMessageList({ initialMessages, fetchOlderMessages }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -91,14 +90,13 @@ const resizeObserver = new ResizeObserver((entries) => {
   for (const entry of entries) {
     const id = entry.target.dataset.id;
     const height = entry.borderBoxSize[0].blockSize;
-    
+
     if (heightCache.get(id) !== height) {
       heightCache.set(id, height);
       triggerListRecomputation(); // Notify virtualizer of height change
     }
   }
 });
-
 ```
 
 #### 2. Scroll Anchoring for Prepending Items (The Anti-Jump Trick)
@@ -111,15 +109,14 @@ useLayoutEffect(() => {
   if (isPrependingItems) {
     const container = scrollContainerRef.current;
     const newScrollHeight = container.scrollHeight;
-    
+
     // Adjust scroll position by exact difference in scrollHeight
     const scrollDelta = newScrollHeight - previousScrollHeightRef.current;
     container.scrollTop = container.scrollTop + scrollDelta;
-    
+
     previousScrollHeightRef.current = newScrollHeight;
   }
 }, [messages]);
-
 ```
 
 #### 3. Native CSS `overflow-anchor: auto`
@@ -130,14 +127,14 @@ Modern browsers support native CSS scroll anchoring. Apply `overflow-anchor: aut
 .chat-scroll-container {
   overflow-y: auto;
   /* Instructs browser to anchor scroll position to visible DOM nodes */
-  overflow-anchor: auto; 
+  overflow-anchor: auto;
 }
 
-.typing-indicator, .loading-spinner {
+.typing-indicator,
+.loading-spinner {
   /* Prevent temporary elements from pulling scroll focus */
   overflow-anchor: none;
 }
-
 ```
 
 ---
@@ -146,5 +143,5 @@ Modern browsers support native CSS scroll anchoring. Apply `overflow-anchor: aut
 
 1. **Use `firstItemIndex` offset** when using virtualization libraries like `Virtuoso` so index shifts don't cause layout jumps.
 2. **Attach `onLoad` handlers** to async assets (images/GIFs) to trigger height remeasurement/scroll updates once media loads.
-3. **Use `useLayoutEffect**` for manual DOM `scrollTop` compensation when prepending historical messages.
+3. **Use `useLayoutEffect**`for manual DOM`scrollTop` compensation when prepending historical messages.
 4. **Leverage `overflow-anchor: auto**` in CSS as a browser-native safety net against layout shifts.

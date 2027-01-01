@@ -1,6 +1,6 @@
 # A controlled input with a properly typed change handler
 
-```tsx
+```js
 // Snippet: React.ChangeEvent<HTMLInputElement> for a controlled text input
 function EmailField() {
   const [email, setEmail] = useState("");

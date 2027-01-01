@@ -8,16 +8,16 @@ Both examples you provided demonstrate two different approaches for implementing
 
 ```javascript
 const sum = (x) => {
-    // Return a function that takes the next parameter or returns the sum if no parameter is provided
-    return (y) => {
-        // If y is provided, return a function that takes the next parameter or returns the sum
-        if (typeof y !== 'undefined') {
-            return sum(x + y);
-        } else {
-            // If y is not provided, return the sum
-            return x;
-        }
-    };
+  // Return a function that takes the next parameter or returns the sum if no parameter is provided
+  return (y) => {
+    // If y is provided, return a function that takes the next parameter or returns the sum
+    if (typeof y !== "undefined") {
+      return sum(x + y);
+    } else {
+      // If y is not provided, return the sum
+      return x;
+    }
+  };
 };
 
 // Test cases
@@ -44,12 +44,12 @@ console.log(sum(3)(4)(5)(6)()); // Output: 18
 
 ```javascript
 const curry = (fn, ...args) => {
-    // If all arguments are received, return the result of the function call
-    if (args.length >= fn.length) {
-        return fn(...args);
-    }
-    // If not all arguments are received, return a new function that takes the next argument
-    return (...nextArgs) => curry(fn, ...args, ...nextArgs);
+  // If all arguments are received, return the result of the function call
+  if (args.length >= fn.length) {
+    return fn(...args);
+  }
+  // If not all arguments are received, return a new function that takes the next argument
+  return (...nextArgs) => curry(fn, ...args, ...nextArgs);
 };
 
 // Test case with a sum function
@@ -90,14 +90,14 @@ console.log(curriedSum(3)(4)(5)(6)()); // Output: 18
 ### **Output for Both Approaches:**
 
 ```javascript
-8
-30
-18
+8;
+30;
+18;
 ```
 
 Both approaches will correctly accumulate the numbers and output the expected results. The second approach (`curriedSum`) is more reusable and can handle more complex curried functions, while the first approach is simple and works for a specific case of summing numbers.
 
-*************************
+---
 
 # **4.md – Recursive Currying vs Generic Currying in JavaScript**
 
@@ -126,9 +126,9 @@ const sum = (x) => {
 };
 
 // Test cases
-console.log(sum(1)(2)(5)());       // 8
-console.log(sum(10)(20)());        // 30
-console.log(sum(3)(4)(5)(6)());    // 18
+console.log(sum(1)(2)(5)()); // 8
+console.log(sum(10)(20)()); // 30
+console.log(sum(3)(4)(5)(6)()); // 18
 ```
 
 ### **How does it work?**
@@ -163,16 +163,19 @@ sum(1)(2)(5)();
    `x = 1`
 
    Returns an inner function.
+
 2. **Second call: **`(2)`
 
    `y = 2`
 
    `sum(1 + 2)` becomes `sum(3)`.
+
 3. **Third call: **`(5)`
 
    `x = 3`, `y = 5`
 
    `sum(3 + 5)` becomes `sum(8)`.
+
 4. **Fourth call: **`()`
 
    `y = undefined`
@@ -204,7 +207,7 @@ Each invocation creates a new inner function with its own captured `x`.
 The implementation uses:
 
 ```javascript
-typeof y !== "undefined"
+typeof y !== "undefined";
 ```
 
 This means explicitly passing `undefined` also terminates the chain.
@@ -317,9 +320,9 @@ const sum = (a, b, c) => a + b + c;
 
 const curriedSum = curry(sum);
 
-console.log(curriedSum(1)(2)(5));    // 8
-console.log(curriedSum(10, 20)(5));  // 35
-console.log(curriedSum(3)(4, 5));    // 12
+console.log(curriedSum(1)(2)(5)); // 8
+console.log(curriedSum(10, 20)(5)); // 35
+console.log(curriedSum(3)(4, 5)); // 12
 ```
 
 ### **Execution flow**
@@ -372,14 +375,13 @@ function curryUntilEmpty(fn) {
   return helper([]);
 }
 
-const sum = (...nums) =>
-  nums.reduce((total, num) => total + num, 0);
+const sum = (...nums) => nums.reduce((total, num) => total + num, 0);
 
 const curriedSum = curryUntilEmpty(sum);
 
-console.log(curriedSum(1)(2)(5)());       // 8
-console.log(curriedSum(10)(20)());        // 30
-console.log(curriedSum(3, 4)(5, 6)());    // 18
+console.log(curriedSum(1)(2)(5)()); // 8
+console.log(curriedSum(10)(20)()); // 30
+console.log(curriedSum(3, 4)(5, 6)()); // 18
 ```
 
 Here:
@@ -407,12 +409,12 @@ This implementation supports variable argument counts and avoids mutating shared
 
 Generic currying can be useful when building reusable event handlers.
 
-```jsx
+```js
 function handleChange(fieldName) {
   return function (event) {
     console.log({
       field: fieldName,
-      value: event.target.value
+      value: event.target.value,
     });
   };
 }
@@ -420,15 +422,9 @@ function handleChange(fieldName) {
 function UserForm() {
   return (
     <>
-      <input
-        placeholder="Name"
-        onChange={handleChange("name")}
-      />
+      <input placeholder="Name" onChange={handleChange("name")} />
 
-      <input
-        placeholder="Email"
-        onChange={handleChange("email")}
-      />
+      <input placeholder="Email" onChange={handleChange("email")} />
     </>
   );
 }

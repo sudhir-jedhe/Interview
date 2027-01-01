@@ -16,8 +16,8 @@ You can only use **expressions** within JSX or JavaScript functions (including i
 
 If you want conditional behavior in a **single line**, you can use a **ternary operator**, which is an expression:
 
-```jsx
-console.log(true ? '10' : '20'); // Logs '10'
+```js
+console.log(true ? "10" : "20"); // Logs '10'
 ```
 
 The **ternary operator** works because it's an **expression** that returns a value, which is exactly what `console.log()` expects.
@@ -26,8 +26,8 @@ The **ternary operator** works because it's an **expression** that returns a val
 
 Another common pattern in JavaScript is to use the **logical AND (&&) operator** to conditionally execute expressions. This pattern works when you want to execute something conditionally but don't need an **else** branch:
 
-```jsx
-true && console.log('10'); // Logs '10' because the condition is true
+```js
+true && console.log("10"); // Logs '10' because the condition is true
 ```
 
 Here, **if** the condition before the `&&` is truthy, the **expression** after it will be evaluated (i.e., `console.log('10')`).
@@ -59,14 +59,14 @@ If you are debugging or trying to check why something is invalid in your JSX, th
 
 Let's say you want to debug the following scenario where you are trying to conditionally render something inside `console.log()` or JSX:
 
-```jsx
+```js
 const isLoggedIn = true;
 console.log(isLoggedIn && "User is logged in"); // This will print "User is logged in"
 ```
 
 If you need to add more complex logic, you can use **ternary operators** for **conditional** output:
 
-```jsx
+```js
 console.log(isLoggedIn ? "User is logged in" : "User is logged out");
 ```
 

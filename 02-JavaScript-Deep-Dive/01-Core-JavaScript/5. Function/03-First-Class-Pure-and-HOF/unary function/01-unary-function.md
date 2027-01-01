@@ -3,7 +3,7 @@ Unary functions are a fundamental concept in programming where a function accept
 ### **Example of a Unary Function**
 
 ```javascript
-const unaryFunction = (a) => console.log(a + 10); 
+const unaryFunction = (a) => console.log(a + 10);
 ```
 
 ### **Explanation**
@@ -47,7 +47,7 @@ A unary function is particularly useful with methods like `map`.
 const numbers = [1, 2, 3, 4];
 const addTen = (a) => a + 10;
 
-const updatedNumbers = numbers.map(addTen); 
+const updatedNumbers = numbers.map(addTen);
 console.log(updatedNumbers); // Output: [11, 12, 13, 14]
 ```
 
@@ -65,9 +65,9 @@ Binary Function = 2 Parameters
 Ternary Function = 3 Parameters
 ```
 
-Unary functions are a common topic alongside higher-order functions, callbacks, closures, and functional programming in JavaScript interviews. [\[UI_Intervi..._Questions \| Word\]](https://persistentsystems.sharepoint.com/sites/interviewquestions/_layouts/15/Doc.aspx?sourcedoc=%7B5A47BCB6-A3FC-4EAF-A505-7DD1A0BF3308%7D&file=UI_Interview_Questions.docx&action=default&mobileredirect=true&DefaultItemOpen=1)
+Unary functions are a common topic alongside higher-order functions, callbacks, closures, and functional programming in JavaScript interviews. [\[UI_Intervi...\_Questions \| Word\]](https://persistentsystems.sharepoint.com/sites/interviewquestions/_layouts/15/Doc.aspx?sourcedoc=%7B5A47BCB6-A3FC-4EAF-A505-7DD1A0BF3308%7D&file=UI_Interview_Questions.docx&action=default&mobileredirect=true&DefaultItemOpen=1)
 
-***
+---
 
 # Basic Example
 
@@ -88,20 +88,19 @@ Output:
 Here:
 
 ```javascript
-square(num)
+square(num);
 ```
 
 takes only one parameter.
 
 ✅ Unary Function
 
-***
+---
 
 # Arrow Function Example
 
 ```javascript
-const double =
-  num => num * 2;
+const double = (num) => num * 2;
 
 console.log(double(10));
 ```
@@ -112,15 +111,14 @@ Output:
 20
 ```
 
-***
+---
 
 # Unary vs Binary vs Ternary
 
 ## Unary
 
 ```javascript
-const square =
-  n => n * n;
+const square = (n) => n * n;
 ```
 
 Accepts:
@@ -129,13 +127,12 @@ Accepts:
 1 argument
 ```
 
-***
+---
 
 ## Binary
 
 ```javascript
-const add =
-  (a, b) => a + b;
+const add = (a, b) => a + b;
 ```
 
 Accepts:
@@ -144,14 +141,12 @@ Accepts:
 2 arguments
 ```
 
-***
+---
 
 ## Ternary
 
 ```javascript
-const total =
-  (a, b, c) =>
-    a + b + c;
+const total = (a, b, c) => a + b + c;
 ```
 
 Accepts:
@@ -160,7 +155,7 @@ Accepts:
 3 arguments
 ```
 
-***
+---
 
 # Why Unary Functions Matter?
 
@@ -175,59 +170,48 @@ They are heavily used in:
 ✅ React Event Handling
 ```
 
-***
+---
 
 # Real JavaScript Examples
 
 ## map()
 
 ```javascript
-const numbers =
-  [1,2,3,4];
+const numbers = [1, 2, 3, 4];
 
-const squared =
-  numbers.map(
-    num => num * num
-  );
+const squared = numbers.map((num) => num * num);
 ```
 
 Callback:
 
 ```javascript
-num => num * num
+(num) => num * num;
 ```
 
 is a unary function.
 
-***
+---
 
 ## filter()
 
 ```javascript
-const numbers =
-  [1,2,3,4];
+const numbers = [1, 2, 3, 4];
 
-const even =
-  numbers.filter(
-    num => num % 2 === 0
-  );
+const even = numbers.filter((num) => num % 2 === 0);
 ```
 
 Unary function:
 
 ```javascript
-num => num % 2 === 0
+(num) => num % 2 === 0;
 ```
 
-***
+---
 
 # Currying Example
 
 ```javascript
-const multiply =
-  x =>
-    y =>
-      x * y;
+const multiply = (x) => (y) => x * y;
 ```
 
 Each function:
@@ -256,31 +240,19 @@ Output:
 10
 ```
 
-***
+---
 
 # React Example
 
 ## Event Handler
 
-```jsx
+```js
 function App() {
+  const handleSelect = (id) => {
+    console.log(id);
+  };
 
-  const handleSelect =
-    id => {
-
-      console.log(id);
-
-    };
-
-  return (
-    <button
-      onClick={() =>
-        handleSelect(101)
-      }
-    >
-      Select
-    </button>
-  );
+  return <button onClick={() => handleSelect(101)}>Select</button>;
 }
 ```
 
@@ -292,7 +264,7 @@ id => { ... }
 
 Receives one argument.
 
-***
+---
 
 # Interview Questions
 
@@ -301,19 +273,17 @@ Receives one argument.
 A function that accepts exactly one argument.
 
 ```javascript
-const square =
-  x => x * x;
+const square = (x) => x * x;
 ```
 
-***
+---
 
 ### Difference Between Unary Function and Unary Operator?
 
 ### Unary Function
 
 ```javascript
-const square =
-  x => x * x;
+const square = (x) => x * x;
 ```
 
 Receives:
@@ -322,7 +292,7 @@ Receives:
 One Parameter
 ```
 
-***
+---
 
 ### Unary Operator
 
@@ -336,7 +306,7 @@ Acts on:
 One Operand
 ```
 
-***
+---
 
 ### Why Are Unary Functions Important?
 
@@ -351,13 +321,13 @@ functional programming
 React callbacks
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
-> A unary function is a function that accepts exactly one argument. Unary functions are fundamental to functional programming and are commonly used with array methods such as `map`, `filter`, and `reduce`, as well as in currying and function composition patterns. For example, `const square = x => x * x` is a unary function because it receives only one input. In React, unary functions frequently appear in callbacks, event handlers, selectors, and utility functions. [\[UI_Intervi..._Questions \| Word\]](https://persistentsystems.sharepoint.com/sites/interviewquestions/_layouts/15/Doc.aspx?sourcedoc=%7B5A47BCB6-A3FC-4EAF-A505-7DD1A0BF3308%7D&file=UI_Interview_Questions.docx&action=default&mobileredirect=true&DefaultItemOpen=1)
+> A unary function is a function that accepts exactly one argument. Unary functions are fundamental to functional programming and are commonly used with array methods such as `map`, `filter`, and `reduce`, as well as in currying and function composition patterns. For example, `const square = x => x * x` is a unary function because it receives only one input. In React, unary functions frequently appear in callbacks, event handlers, selectors, and utility functions. [\[UI_Intervi...\_Questions \| Word\]](https://persistentsystems.sharepoint.com/sites/interviewquestions/_layouts/15/Doc.aspx?sourcedoc=%7B5A47BCB6-A3FC-4EAF-A505-7DD1A0BF3308%7D&file=UI_Interview_Questions.docx&action=default&mobileredirect=true&DefaultItemOpen=1)
 
-*******************
+---
 
 # **Unary Function in JavaScript – Complete Interview Explanation**
 
@@ -367,7 +337,7 @@ Your notes are correct overall. Let's consolidate them and cover a few important
 
 A **unary function** is a function designed to accept exactly one argument.
 
-The word *unary* means one.
+The word _unary_ means one.
 
 ```javascript
 function square(number) {
@@ -417,7 +387,7 @@ const getMessage = () => "Hello";
 
 ```javascript
 function calculateDiscount(price) {
-  return price * 0.10;
+  return price * 0.1;
 }
 
 console.log(calculateDiscount(1000)); // 100
@@ -541,7 +511,7 @@ console.log(result);
 Output:
 
 ```javascript
-[10, NaN, 2]
+[10, NaN, 2];
 ```
 
 Why?
@@ -654,9 +624,9 @@ An operator that operates on one operand:
 ```javascript
 const number = 10;
 
-console.log(-number);   // -10
-console.log(+number);   // 10
-console.log(!true);     // false
+console.log(-number); // -10
+console.log(+number); // 10
+console.log(!true); // false
 console.log(typeof 10); // "number"
 ```
 
@@ -745,17 +715,13 @@ Unary functions are frequently used as React callbacks.
 
 ### **Example 1: Event handler**
 
-```jsx
+```js
 function App() {
   const handleSelect = (id) => {
     console.log("Selected ID:", id);
   };
 
-  return (
-    <button onClick={() => handleSelect(101)}>
-      Select User
-    </button>
-  );
+  return <button onClick={() => handleSelect(101)}>Select User</button>;
 }
 ```
 
@@ -810,8 +776,8 @@ function add(a, b) {
   return a + b;
 }
 
-console.log(add(10));       // NaN
-console.log(add(10, 20));   // 30
+console.log(add(10)); // NaN
+console.log(add(10, 20)); // 30
 console.log(add(10, 20, 30)); // 30
 ```
 

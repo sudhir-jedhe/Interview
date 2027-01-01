@@ -25,7 +25,7 @@ Client-Side Rendering (CSR) and Server-Side Rendering (SSR) are two different st
 
 #### **Example of CSR (React App)**
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 const App = () => {
@@ -75,7 +75,7 @@ In the above example, the React app will first render a minimal HTML file with a
 
 In a Next.js application, pages can be server-rendered with the `getServerSideProps` function:
 
-```jsx
+```js
 import React from "react";
 
 const Home = ({ data }) => {

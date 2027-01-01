@@ -1,6 +1,6 @@
 # Output-Based: What happens when a `ref` is passed to a plain function component?
 
-```jsx
+```js
 function ParentA() {
   const ref = useRef(null);
   return <MyComponent ref={ref} />;

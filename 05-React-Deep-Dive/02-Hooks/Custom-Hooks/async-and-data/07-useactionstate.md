@@ -8,15 +8,15 @@ It manages pending states, error handling, and form state return values automati
 
 ## 1. Basic Syntax
 
-```tsx
+```js
 const [state, formAction, isPending] = useActionState(fn, initialState, permalink?);
 
 ```
 
-* **`fn`**: The async action function to execute when the form submits or when `formAction` is invoked. Signature: `(previousState, formData) => nextState`.
-* **`initialState`**: The initial value of the state before any action is executed.
-* **`permalink`** *(Optional)*: A URL string used for progressive enhancement in Server-Rendered frameworks (like Next.js).
-* **Returns:**
+- **`fn`**: The async action function to execute when the form submits or when `formAction` is invoked. Signature: `(previousState, formData) => nextState`.
+- **`initialState`**: The initial value of the state before any action is executed.
+- **`permalink`** _(Optional)_: A URL string used for progressive enhancement in Server-Rendered frameworks (like Next.js).
+- **Returns:**
 
 1. **`state`**: The current value returned by `fn`.
 2. **`formAction`**: A wrapper function passed directly to `<form action={formAction}>` or invoked manually.
@@ -28,7 +28,7 @@ const [state, formAction, isPending] = useActionState(fn, initialState, permalin
 
 Here is a full example of submitting a user profile update form with loading indicators and error handling:
 
-```tsx
+```js
 import React, { useActionState } from 'react';
 
 // 1. Define the action response state interface
@@ -112,8 +112,8 @@ export function ProfileForm() {
 
 If you have deeply nested submit buttons inside sub-components, you can combine `useActionState` with React 19's **`useFormStatus`** hook so child components can read `isPending` without prop drilling:
 
-```tsx
-import { useFormStatus } from 'react-dom';
+```js
+import { useFormStatus } from "react-dom";
 
 function SubmitButton() {
   // Reads pending status from the closest parent <form> automatically!
@@ -121,9 +121,8 @@ function SubmitButton() {
 
   return (
     <button type="submit" disabled={pending}>
-      {pending ? 'Submitting...' : 'Submit'}
+      {pending ? "Submitting..." : "Submit"}
     </button>
   );
 }
-
 ```

@@ -16,7 +16,7 @@ Each framework does this differently.
 - Reconciliation
 - Re-renders components on state change
 
-```jsx
+```js
 setState(...);
 ```
 
@@ -66,4 +66,3 @@ Framework reactivity affects:
 Modern reactivity trend: **fine-grained + compile-time**.
 
 ---
-

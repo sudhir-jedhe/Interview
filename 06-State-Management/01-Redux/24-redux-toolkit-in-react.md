@@ -97,7 +97,7 @@ ReactDOM.render(
 
 Now, create a component `Counter.js` that interacts with the Redux store using `useSelector` and `useDispatch` hooks.
 
-```jsx
+```js
 // src/components/Counter.js
 import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
@@ -215,7 +215,7 @@ export default store;
 
 Now create a component that dispatches the `fetchUsers` action and displays the users.
 
-```jsx
+```js
 // src/components/UserList.js
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -339,7 +339,7 @@ export default store;
 
 You can now access the posts in a normalized form.
 
-```jsx
+```js
 // src/components/PostList.js
 import React, { useEffect } from 'react';
 import { useDispatch, use

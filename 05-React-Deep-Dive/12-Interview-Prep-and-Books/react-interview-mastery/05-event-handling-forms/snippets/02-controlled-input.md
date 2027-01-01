@@ -1,11 +1,15 @@
 # Snippet: Controlled input
 
-```jsx
+```js
 // React state is the single source of truth
 function ControlledInput() {
-  const [value, setValue] = React.useState('');
+  const [value, setValue] = React.useState("");
   return (
-    <input value={value} onChange={e => setValue(e.target.value)} placeholder="Type here" />
+    <input
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      placeholder="Type here"
+    />
   );
 }
 ```

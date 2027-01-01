@@ -11,46 +11,44 @@ Here is a masterclass batch of the most notorious **React anti-patterns and `use
 ❌ **The Bug:**
 You pass an object or array as a dependency to `useEffect`. The effect runs, triggers a state update, the component re-renders, and the browser crashes from an infinite loop.
 
-```jsx
+```js
 function UserProfile({ userId }) {
   const [user, setUser] = useState(null);
 
   // BUG: This object is created brand new on EVERY render
-  const fetchOptions = { method: 'GET', headers: { token: "123" } };
+  const fetchOptions = { method: "GET", headers: { token: "123" } };
 
   useEffect(() => {
     fetch(`/api/users/${userId}`, fetchOptions)
-      .then(res => res.json())
-      .then(data => setUser(data));
-      
-  // React sees fetchOptions is a NEW object memory reference every render. 
-  // It runs the effect again, sets state again, loops forever.
-  }, [userId, fetchOptions]); 
+      .then((res) => res.json())
+      .then((data) => setUser(data));
+
+    // React sees fetchOptions is a NEW object memory reference every render.
+    // It runs the effect again, sets state again, loops forever.
+  }, [userId, fetchOptions]);
 
   return <div>{user?.name}</div>;
 }
-
 ```
 
 ✅ **The Fix:**
 Move static objects **outside** the component, or memoize them using `useMemo` so their memory reference stays perfectly stable across renders.
 
-```jsx
+```js
 // Fix 1: If it doesn't depend on component scope, move it outside!
-const fetchOptions = { method: 'GET', headers: { token: "123" } };
+const fetchOptions = { method: "GET", headers: { token: "123" } };
 
 function UserProfile({ userId }) {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
     fetch(`/api/users/${userId}`, fetchOptions)
-      .then(res => res.json())
-      .then(data => setUser(data));
+      .then((res) => res.json())
+      .then((data) => setUser(data));
   }, [userId]); // fetchOptions is completely removed from deps
 
   return <div>{user?.name}</div>;
 }
-
 ```
 
 ---
@@ -60,43 +58,41 @@ function UserProfile({ userId }) {
 ❌ **The Bug:**
 You set up an event listener or an interval inside a `useEffect` that runs only once on mount. When the callback fires, it uses the state variable, but the state is permanently stuck at its initial value.
 
-```jsx
+```js
 function Timer() {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     const timerId = setInterval(() => {
       // BUG: 'count' is permanently locked at 0 in this closure!
-      setCount(count + 1); 
+      setCount(count + 1);
     }, 1000);
-    
+
     return () => clearInterval(timerId);
   }, []); // Empty dependency array
 
   return <div>{count}</div>;
 }
-
 ```
 
 ✅ **The Fix:**
 Use the **functional state updater** pattern. This bypasses the closure entirely by asking React to inject the most up-to-date state at the exact moment the update runs.
 
-```jsx
+```js
 function Timer() {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     const timerId = setInterval(() => {
       // FIX: prevCount is guaranteed to be accurate by React
-      setCount(prevCount => prevCount + 1); 
+      setCount((prevCount) => prevCount + 1);
     }, 1000);
-    
+
     return () => clearInterval(timerId);
-  }, []); 
+  }, []);
 
   return <div>{count}</div>;
 }
-
 ```
 
 ---
@@ -154,13 +150,12 @@ function TodoList() {
 
   const addTodo = (newTodo) => {
     // BUG: Mutating the existing array reference in memory
-    todos.push(newTodo); 
-    setTodos(todos); 
+    todos.push(newTodo);
+    setTodos(todos);
   };
-  
+
   // ...
 }
-
 ```
 
 ✅ **The Fix:**
@@ -172,12 +167,11 @@ function TodoList() {
 
   const addTodo = (newTodo) => {
     // FIX: Spread operator creates a fresh array reference
-    setTodos([...todos, newTodo]); 
+    setTodos([...todos, newTodo]);
   };
-  
+
   // ...
 }
-
 ```
 
 ---
@@ -194,13 +188,12 @@ function ProfileInfo({ userId }) {
   useEffect(() => {
     // BUG: No cancellation. Whichever request finishes LAST wins.
     fetch(`/api/user/${userId}`)
-      .then(res => res.json())
-      .then(userData => setData(userData));
+      .then((res) => res.json())
+      .then((userData) => setData(userData));
   }, [userId]);
-  
+
   // ...
 }
-
 ```
 
 ✅ **The Fix:**
@@ -214,19 +207,18 @@ function ProfileInfo({ userId }) {
     const controller = new AbortController();
 
     fetch(`/api/user/${userId}`, { signal: controller.signal })
-      .then(res => res.json())
-      .then(userData => setData(userData))
-      .catch(err => {
-        if (err.name === 'AbortError') {
-          console.log('Fetch aborted for stale render');
+      .then((res) => res.json())
+      .then((userData) => setData(userData))
+      .catch((err) => {
+        if (err.name === "AbortError") {
+          console.log("Fetch aborted for stale render");
         }
       });
 
     // FIX: Cleanup runs when userId changes, cancelling the old fetch!
     return () => controller.abort();
   }, [userId]);
-  
+
   // ...
 }
-
 ```

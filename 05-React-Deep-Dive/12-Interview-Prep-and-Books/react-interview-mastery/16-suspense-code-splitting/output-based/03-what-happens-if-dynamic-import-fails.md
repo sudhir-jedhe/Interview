@@ -1,6 +1,6 @@
 # What Happens If the Dynamic Import Fails (e.g., 404 on the Chunk)?
 
-```jsx
+```js
 const Broken = React.lazy(() => import("./DoesNotExist"));
 
 function App() {

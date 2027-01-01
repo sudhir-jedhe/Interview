@@ -5,7 +5,7 @@ Here is a clean, production-ready architecture and implementation for a **Todo A
 ### 1. Data Model & State Schema
 
 ```typescript
-export type TodoStatus = 'YET_TO_START' | 'IN_PROGRESS' | 'COMPLETED';
+export type TodoStatus = "YET_TO_START" | "IN_PROGRESS" | "COMPLETED";
 
 export interface Todo {
   id: string;
@@ -15,7 +15,6 @@ export interface Todo {
   createdAt: number;
   updatedAt: number;
 }
-
 ```
 
 ---
@@ -25,9 +24,9 @@ export interface Todo {
 Encapsulates CRUD logic and local persistence using `localStorage`:
 
 ```typescript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
-const STORAGE_KEY = 'app_todos_v1';
+const STORAGE_KEY = "app_todos_v1";
 
 export function useTodos() {
   const [todos, setTodos] = useState<Todo[]>(() => {
@@ -44,12 +43,12 @@ export function useTodos() {
   }, [todos]);
 
   // 1. CREATE
-  const addTodo = (title: string, description: string = '') => {
+  const addTodo = (title: string, description: string = "") => {
     const newTodo: Todo = {
       id: crypto.randomUUID(),
       title: title.trim(),
       description: description.trim(),
-      status: 'YET_TO_START',
+      status: "YET_TO_START",
       createdAt: Date.now(),
       updatedAt: Date.now(),
     };
@@ -57,16 +56,23 @@ export function useTodos() {
   };
 
   // 2. UPDATE (Content & Title)
-  const updateTodo = (id: string, updates: Partial<Pick<Todo, 'title' | 'description'>>) => {
+  const updateTodo = (
+    id: string,
+    updates: Partial<Pick<Todo, "title" | "description">>,
+  ) => {
     setTodos((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, ...updates, updatedAt: Date.now() } : t))
+      prev.map((t) =>
+        t.id === id ? { ...t, ...updates, updatedAt: Date.now() } : t,
+      ),
     );
   };
 
   // 3. UPDATE STATUS (Yet to Start -> In Progress -> Completed)
   const updateStatus = (id: string, nextStatus: TodoStatus) => {
     setTodos((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, status: nextStatus, updatedAt: Date.now() } : t))
+      prev.map((t) =>
+        t.id === id ? { ...t, status: nextStatus, updatedAt: Date.now() } : t,
+      ),
     );
   };
 
@@ -77,7 +83,6 @@ export function useTodos() {
 
   return { todos, addTodo, updateTodo, updateStatus, deleteTodo };
 }
-
 ```
 
 ---
@@ -86,12 +91,12 @@ export function useTodos() {
 
 This implementation provides:
 
-* **Add form** with modal/inline inputs.
-* **Inline editing** for existing items.
-* **Status switcher** dropdown or direct progress toggle.
-* **Filter tabs / columns** for easy viewing across the three states.
+- **Add form** with modal/inline inputs.
+- **Inline editing** for existing items.
+- **Status switcher** dropdown or direct progress toggle.
+- **Filter tabs / columns** for easy viewing across the three states.
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useTodos, Todo, TodoStatus } from './useTodos';
 
@@ -297,8 +302,8 @@ export default function TodoApp() {
 2. **Read (`filteredTodos`)**: Filterable by `All`, `Yet to Start`, `In Progress`, and `Completed`.
 3. **Update (`updateTodo` & `updateStatus`)**:
 
-* Inline text editing for task title and description.
-* State machine dropdown transition across all three valid lifecycle phases.
+- Inline text editing for task title and description.
+- State machine dropdown transition across all three valid lifecycle phases.
 
 1. **Delete (`deleteTodo`)**: Fast single-click removal by ID.
 2. **Persistence**: Backed by `localStorage` for instant offline state persistence across reloads.
@@ -311,7 +316,7 @@ Here is the complete **3-column Kanban Board** implementation using native HTML5
 
 ### Complete Component (`KanbanBoard.tsx`)
 
-```tsx
+```js
 import React, { useState, useEffect } from 'react';
 
 export type TodoStatus = 'YET_TO_START' | 'IN_PROGRESS' | 'COMPLETED';
@@ -627,7 +632,7 @@ export default function KanbanBoard() {
 
 ### Key Mechanics
 
-* **State Transfer (`dataTransfer`)**: Stores the `id` payload in `onDragStart` and retrieves it cleanly during `onDrop` without losing component state.
-* **Visual Target Feedback**: `activeDropColumn` detects which column is being hovered over during `onDragOver` to render dashed highlight outlines (`dropBg`).
-* **Ghosting Prevention**: `isDragging` adds `opacity-30 scale-95` to the active source card, visually distinguishing source from destination.
-* **Preserved CRUD**: Cards can still be inline-edited, deleted, or added into the first column (`Yet to Start`).
+- **State Transfer (`dataTransfer`)**: Stores the `id` payload in `onDragStart` and retrieves it cleanly during `onDrop` without losing component state.
+- **Visual Target Feedback**: `activeDropColumn` detects which column is being hovered over during `onDragOver` to render dashed highlight outlines (`dropBg`).
+- **Ghosting Prevention**: `isDragging` adds `opacity-30 scale-95` to the active source card, visually distinguishing source from destination.
+- **Preserved CRUD**: Cards can still be inline-edited, deleted, or added into the first column (`Yet to Start`).

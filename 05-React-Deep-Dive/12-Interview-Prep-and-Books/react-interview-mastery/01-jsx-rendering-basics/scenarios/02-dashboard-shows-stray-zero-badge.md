@@ -4,7 +4,7 @@
 
 **Approach:** The render logic is almost certainly `{unreadCount && <Badge count={unreadCount} />}`. When `unreadCount` is `0`, `&&` short-circuits and returns `0` itself, and React renders that number as text. Fix by forcing a real boolean:
 
-```jsx
+```js
 function NotificationIcon({ unreadCount }) {
   return (
     <div className="icon">

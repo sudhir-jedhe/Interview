@@ -34,10 +34,13 @@ export function useCountdown(initialSeconds: number, interval = 1000) {
 
 Here is a flexible, production-ready `useCountdown` React hook that handles start/pause/reset controls, dynamic intervals, and custom completion callbacks.
 
-```jsx
+```js
 import { useState, useEffect, useRef, useCallback } from "react";
 
-export function useCountdown(initialSeconds, { intervalMs = 1000, onEnd } = {}) {
+export function useCountdown(
+  initialSeconds,
+  { intervalMs = 1000, onEnd } = {},
+) {
   const [seconds, setSeconds] = useState(initialSeconds);
   const [isRunning, setIsRunning] = useState(false);
 
@@ -81,7 +84,7 @@ export function useCountdown(initialSeconds, { intervalMs = 1000, onEnd } = {}) 
       setIsRunning(false);
       setSeconds(newSeconds);
     },
-    [initialSeconds]
+    [initialSeconds],
   );
 
   return {
@@ -92,14 +95,13 @@ export function useCountdown(initialSeconds, { intervalMs = 1000, onEnd } = {}) 
     reset,
   };
 }
-
 ```
 
 ### Usage Examples
 
 #### 1. OTP Resend Timer
 
-```jsx
+```js
 function OtpVerification() {
   const { seconds, isRunning, start } = useCountdown(60);
 
@@ -111,12 +113,11 @@ function OtpVerification() {
     </div>
   );
 }
-
 ```
 
 #### 2. Quiz / Game Timer with Callback
 
-```jsx
+```js
 function QuizTimer() {
   const { seconds, isRunning, start, pause, reset } = useCountdown(10, {
     onEnd: () => alert("Time is up!"),
@@ -125,17 +126,20 @@ function QuizTimer() {
   return (
     <div>
       <h2>Time Remaining: {seconds}s</h2>
-      <button onClick={start} disabled={isRunning}>Start</button>
-      <button onClick={pause} disabled={!isRunning}>Pause</button>
+      <button onClick={start} disabled={isRunning}>
+        Start
+      </button>
+      <button onClick={pause} disabled={!isRunning}>
+        Pause
+      </button>
       <button onClick={() => reset()}>Reset</button>
     </div>
   );
 }
-
 ```
 
 ### Key Features
 
-* **Safe Closure Handlers:** Uses `onEndRef` so your `onEnd` callback always sees the latest state without tearing down and recreating the interval.
-* **Full Control API:** Provides `start`, `pause`, and `reset` actions out of the box.
-* **Auto Stop:** Automatically stops running and triggers the completion callback as soon as `seconds` hits `0`.
+- **Safe Closure Handlers:** Uses `onEndRef` so your `onEnd` callback always sees the latest state without tearing down and recreating the interval.
+- **Full Control API:** Provides `start`, `pause`, and `reset` actions out of the box.
+- **Auto Stop:** Automatically stops running and triggers the completion callback as soon as `seconds` hits `0`.

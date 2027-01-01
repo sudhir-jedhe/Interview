@@ -2,13 +2,13 @@
 
 Interview favourite.
 
-```jsx
+```js
 const [search, setSearch] = useState("");
 ```
 
 Filter:
 
-```jsx
+```js
 const filteredImages = images.filter((image) =>
   image.title.toLowerCase().includes(search.toLowerCase()),
 );
@@ -16,7 +16,7 @@ const filteredImages = images.filter((image) =>
 
 Search UI:
 
-```jsx
+```js
 <input
   value={search}
   onChange={(e) => setSearch(e.target.value)}
@@ -25,4 +25,3 @@ Search UI:
 ```
 
 ---
-

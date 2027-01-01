@@ -6,18 +6,18 @@ An accessible file explorer must follow the **WAI-ARIA Treeview Pattern** (`role
 
 ### Key ARIA & Accessibility Requirements
 
-* **`role="tree"`**: Placed on the root list container.
-* **`role="treeitem"`**: Placed on each selectable node (folder or file).
-* **`role="group"`**: Placed on the sub-list container containing children of a folder.
-* **`aria-expanded="true|false"`**: Applied strictly to parent nodes (folders) to convey their open/closed state to screen readers.
-* **`aria-selected="true|false"`**: Indicates the active/focused item.
-* **Roving `tabIndex**`: Only the currently focused node has `tabIndex={0}`; all other items have `tabIndex={-1}` so that Tab moves focus in and out of the widget as a single control.
+- **`role="tree"`**: Placed on the root list container.
+- **`role="treeitem"`**: Placed on each selectable node (folder or file).
+- **`role="group"`**: Placed on the sub-list container containing children of a folder.
+- **`aria-expanded="true|false"`**: Applied strictly to parent nodes (folders) to convey their open/closed state to screen readers.
+- **`aria-selected="true|false"`**: Indicates the active/focused item.
+- **Roving `tabIndex**`: Only the currently focused node has `tabIndex={0}`; all other items have `tabIndex={-1}` so that Tab moves focus in and out of the widget as a single control.
 
 ---
 
 ### Implementation
 
-```tsx
+```js
 import React, { useState, useRef, useEffect, KeyboardEvent } from "react";
 
 export interface FileNode {

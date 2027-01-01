@@ -2,10 +2,7 @@
 
 ```js
 for (var i = 0; i < 3; i++) {
-  setTimeout(
-    console.log.bind(null, i),
-    100
-  );
+  setTimeout(console.log.bind(null, i), 100);
 }
 ```
 
@@ -127,11 +124,9 @@ var accounts = ["Savings", "Current", "Investment"];
 
 for (var i = 0; i < accounts.length; i++) {
   (function (account) {
-    document
-      .getElementById(account)
-      .addEventListener("click", function () {
-        console.log("Selected:", account);
-      });
+    document.getElementById(account).addEventListener("click", function () {
+      console.log("Selected:", account);
+    });
   })(accounts[i]);
 }
 ```
@@ -142,17 +137,14 @@ Without the IIFE, if the callback referred to `accounts[i]`, it could access an 
 
 In modern React, we would generally avoid manually attaching DOM listeners and use event handlers directly:
 
-```jsx
+```js
 function AccountList() {
   const accounts = ["Savings", "Current", "Investment"];
 
   return (
     <div>
       {accounts.map((account) => (
-        <button
-          key={account}
-          onClick={() => console.log("Selected:", account)}
-        >
+        <button key={account} onClick={() => console.log("Selected:", account)}>
           {account}
         </button>
       ))}
@@ -174,9 +166,9 @@ Predict the output before revealing the answers.
 **1. What is printed?**
 
 for (var i = 0; i < 3; i++) {\
-  (function(j) {\
-    console.log(j);\
-  })(i);\
+ (function(j) {\
+ console.log(j);\
+ })(i);\
 }
 
 3, 3, 3
@@ -195,9 +187,9 @@ Each IIFE invocation receives the current value of i as its own parameter j.
 **2. What is printed?**
 
 for (var i = 0; i < 3; i++) {\
-  (function() {\
-    setTimeout(() => console.log(i), 10);\
-  })();\
+ (function() {\
+ setTimeout(() => console.log(i), 10);\
+ })();\
 }
 
 0, 1, 2
@@ -216,12 +208,12 @@ The IIFE does not capture i in a local parameter. Every callback still reads the
 **3. What is printed?**
 
 for (var i = 0; i < 3; i++) {\
-  (function(j) {\
-    setTimeout(() => {\
-      j++;\
-      console.log(j);\
-    }, 10);\
-  })(i);\
+ (function(j) {\
+ setTimeout(() => {\
+ j++;\
+ console.log(j);\
+ }, 10);\
+ })(i);\
 }
 
 0, 1, 2
@@ -240,7 +232,7 @@ Each callback modifies its own captured parameter binding, initially 0, 1, and 2
 **4. What is printed?**
 
 function create(x) {\
-  return function() { return x; };\
+ return function() { return x; };\
 }\
 var a = create(10);\
 var b = create(20);\
@@ -262,9 +254,9 @@ Each create invocation has its own parameter binding.
 **5. What is printed?**
 
 for (var i = 0; i < 2; i++) {\
-  setTimeout(function(x) {\
-    console.log(x);\
-  }, 10, i);\
+ setTimeout(function(x) {\
+ console.log(x);\
+ }, 10, i);\
 }
 
 2, 2

@@ -6,7 +6,7 @@ Implement a toolbar with a "Settings" button that opens a modal. The modal's cod
 
 ## Solution
 
-```jsx
+```js
 import { lazy, Suspense, useState } from "react";
 
 // The import() only executes the first time <SettingsModal /> is rendered,
@@ -65,6 +65,6 @@ export default function SettingsModal({ onClose }) {
 
 ## Things to watch out for
 
-- If `SettingsModal` were imported normally at the top of the file (`import SettingsModal from "./SettingsModal"`), it would ship in the same chunk as `Toolbar`, defeating the purpose — the whole point is that the `import()` call is *inside* the `lazy()` callback, not a static top-level import.
+- If `SettingsModal` were imported normally at the top of the file (`import SettingsModal from "./SettingsModal"`), it would ship in the same chunk as `Toolbar`, defeating the purpose — the whole point is that the `import()` call is _inside_ the `lazy()` callback, not a static top-level import.
 - Give the fallback the same visual shape as the real modal (backdrop + centered box) so there's no layout jump between the loading state and the loaded modal.
 - Pair this with an error boundary (see `03-suspense-error-boundary-retry.md`) in production — a failed chunk load on a rarely-used modal is exactly the kind of thing that can go unnoticed until a user hits it after a deploy.

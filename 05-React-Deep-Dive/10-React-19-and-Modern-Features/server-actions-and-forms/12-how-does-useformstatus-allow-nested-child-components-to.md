@@ -8,7 +8,7 @@ It acts like an implicit React Context subscription created automatically by any
 
 In earlier React versions, disabling a submit button or showing an inline spinner inside a nested field component required lifting `isPending` state up to the form and drilling it down through every intermediate component:
 
-```tsx
+```js
 // ❌ Old Way: Prop drilling `isPending` through layouts to reach the submit button
 <Form isPending={isPending}>
   <FormBody>
@@ -16,7 +16,6 @@ In earlier React versions, disabling a submit button or showing an inline spinne
     <SubmitButton isPending={isPending} />
   </FormBody>
 </Form>
-
 ```
 
 ---
@@ -25,7 +24,7 @@ In earlier React versions, disabling a submit button or showing an inline spinne
 
 With `useFormStatus`, the child component automatically hooks into the nearest parent `<form>`:
 
-```tsx
+```js
 'use client';
 
 import { useFormStatus } from 'react-dom';
@@ -48,23 +47,33 @@ export function SubmitButton({ label = 'Submit' }: { label?: string }) {
 
 ```
 
-```tsx
+```js
 // 2. Parent Form Component
-import { SubmitButton } from './SubmitButton';
-import { updateProfile } from './actions';
+import { SubmitButton } from "./SubmitButton";
+import { updateProfile } from "./actions";
 
 export function ProfileForm() {
   return (
     <form action={updateProfile} className="space-y-4">
-      <input name="username" placeholder="Username" required className="border p-2 rounded" />
-      <input name="email" type="email" placeholder="Email" required className="border p-2 rounded" />
+      <input
+        name="username"
+        placeholder="Username"
+        required
+        className="border p-2 rounded"
+      />
+      <input
+        name="email"
+        type="email"
+        placeholder="Email"
+        required
+        className="border p-2 rounded"
+      />
 
       {/* No props needed! SubmitButton reads the form status automatically */}
       <SubmitButton label="Save Changes" />
     </form>
   );
 }
-
 ```
 
 ---
@@ -73,15 +82,14 @@ export function ProfileForm() {
 
 The hook returns an object containing four properties:
 
-```tsx
+```js
 const { pending, data, method, action } = useFormStatus();
-
 ```
 
-* **`pending` (`boolean`):** `true` if the parent `<form>` is actively executing its async `action` or Server Action; `false` otherwise.
-* **`data` (`FormData | null`):** A `FormData` instance containing the submitted values. If no submission is pending, it evaluates to `null`.
-* **`method` (`string | null`):** The HTTP method used (`"get"` or `"post"`). Defaults to `"get"` for standard forms, or `"post"` for Server Actions.
-* **`action` (`function | string | null`):** A reference to the function or URI passed to the parent `<form action={...}>`.
+- **`pending` (`boolean`):** `true` if the parent `<form>` is actively executing its async `action` or Server Action; `false` otherwise.
+- **`data` (`FormData | null`):** A `FormData` instance containing the submitted values. If no submission is pending, it evaluates to `null`.
+- **`method` (`string | null`):** The HTTP method used (`"get"` or `"post"`). Defaults to `"get"` for standard forms, or `"post"` for Server Actions.
+- **`action` (`function | string | null`):** A reference to the function or URI passed to the parent `<form action={...}>`.
 
 ---
 
@@ -91,7 +99,7 @@ const { pending, data, method, action } = useFormStatus();
 
 You can read `data` to preview the value being submitted inside any child component while the submission is in flight:
 
-```tsx
+```js
 function SubmissionSummary() {
   const { pending, data } = useFormStatus();
 
@@ -110,31 +118,22 @@ function SubmissionSummary() {
 
 If a form contains multiple submit buttons that perform different actions, each button can inspect the active `action`:
 
-```tsx
+```js
 function ActionButtons() {
   const { pending, action } = useFormStatus();
 
   return (
     <div className="flex gap-2">
-      <button
-        type="submit"
-        formAction={publishPost}
-        disabled={pending}
-      >
-        {pending && action === publishPost ? 'Publishing...' : 'Publish'}
+      <button type="submit" formAction={publishPost} disabled={pending}>
+        {pending && action === publishPost ? "Publishing..." : "Publish"}
       </button>
 
-      <button
-        type="submit"
-        formAction={saveDraft}
-        disabled={pending}
-      >
-        {pending && action === saveDraft ? 'Saving Draft...' : 'Save Draft'}
+      <button type="submit" formAction={saveDraft} disabled={pending}>
+        {pending && action === saveDraft ? "Saving Draft..." : "Save Draft"}
       </button>
     </div>
   );
 }
-
 ```
 
 ---
@@ -143,7 +142,7 @@ function ActionButtons() {
 
 > **Important Constraint:** `useFormStatus` will **not** return status information if it is called in the same component that renders the `<form>` tag. It must be called from a component rendered **inside** the form's children.
 
-```tsx
+```js
 // ❌ WRONG: useFormStatus called in the SAME component that renders <form>
 function BadForm() {
   const { pending } = useFormStatus(); // ⚠️ `pending` will ALWAYS be false!
@@ -163,7 +162,6 @@ function GoodForm() {
     </form>
   );
 }
-
 ```
 
 ---

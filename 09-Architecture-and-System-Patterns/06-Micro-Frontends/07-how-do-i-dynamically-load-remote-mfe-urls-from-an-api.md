@@ -19,19 +19,19 @@ Remove the hardcoded `remotes` object from your `vite.config.ts`. The plugin onl
 
 ```typescript
 // apps/host-shell/vite.config.ts
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import { federation } from '@module-federation/vite';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { federation } from "@module-federation/vite";
 
 export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: 'host_shell',
+      name: "host_shell",
       remotes: {}, // 👈 Leave empty! We will register remotes at runtime via API
       shared: {
         react: { singleton: true },
-        'react-dom': { singleton: true },
+        "react-dom": { singleton: true },
       },
     }),
   ],
@@ -39,10 +39,9 @@ export default defineConfig({
     port: 3000,
   },
   build: {
-    target: 'chrome89',
+    target: "chrome89",
   },
 });
-
 ```
 
 ---
@@ -53,8 +52,8 @@ Create a utility service (`src/services/mfeLoader.ts`) that fetches the manifest
 
 ```typescript
 // apps/host-shell/src/services/mfeLoader.ts
-import { init, loadRemote } from '@module-federation/enhanced/runtime';
-import React from 'react';
+import { init, loadRemote } from "@module-federation/enhanced/runtime";
+import React from "react";
 
 interface MfeManifestResponse {
   [key: string]: {
@@ -71,25 +70,25 @@ export const initializeDynamicRemotes = async (): Promise<void> => {
 
   try {
     // Fetch MFE URLs dynamically from your API
-    const response = await fetch('/api/v1/mfe-manifest');
+    const response = await fetch("/api/v1/mfe-manifest");
     const manifest: MfeManifestResponse = await response.json();
 
     // Map manifest API structure to Module Federation remote specs
     const remotes = Object.values(manifest).map((mfe) => ({
       name: mfe.name,
       entry: mfe.entry,
-      type: 'module' as const,
+      type: "module" as const,
     }));
 
     // Initialize Module Federation at runtime
     init({
-      name: 'host_shell',
+      name: "host_shell",
       remotes,
     });
 
     isInitialized = true;
   } catch (error) {
-    console.error('Failed to load MFE manifest from API:', error);
+    console.error("Failed to load MFE manifest from API:", error);
     throw error;
   }
 };
@@ -97,23 +96,24 @@ export const initializeDynamicRemotes = async (): Promise<void> => {
 // 2. Dynamic Component Helper that wraps loadRemote in React.lazy
 export function loadDynamicRemoteComponent<T = React.ComponentType<any>>(
   remoteName: string,
-  exposedModule: string
+  exposedModule: string,
 ): React.LazyExoticComponent<T> {
   return React.lazy(async () => {
     // Ensure manifest is fetched before trying to import remote component
     await initializeDynamicRemotes();
-    
+
     // Dynamically load exposed module from runtime
     const module = await loadRemote<T>(`${remoteName}/${exposedModule}`);
-    
+
     if (!module) {
-      throw new Error(`Failed to load module ${exposedModule} from remote ${remoteName}`);
+      throw new Error(
+        `Failed to load module ${exposedModule} from remote ${remoteName}`,
+      );
     }
 
     return module;
   });
 }
-
 ```
 
 ---
@@ -133,7 +133,6 @@ Your backend endpoint (`/api/v1/mfe-manifest`) should return a JSON response map
     "entry": "https://cdn.example.com/profile/v1/remoteEntry.js"
   }
 }
-
 ```
 
 ---
@@ -142,14 +141,20 @@ Your backend endpoint (`/api/v1/mfe-manifest`) should return a JSON response map
 
 Now consume the dynamic remote inside React using `loadDynamicRemoteComponent` wrapped in `<Suspense>`:
 
-```tsx
+```js
 // apps/host-shell/src/App.tsx
-import React, { Suspense } from 'react';
-import { loadDynamicRemoteComponent } from './services/mfeLoader';
+import React, { Suspense } from "react";
+import { loadDynamicRemoteComponent } from "./services/mfeLoader";
 
 // Pass (remoteName, exposedModule) dynamically
-const DynamicCheckout = loadDynamicRemoteComponent('checkout_mfe', 'CheckoutFlow');
-const DynamicUserProfile = loadDynamicRemoteComponent('profile_mfe', 'UserProfile');
+const DynamicCheckout = loadDynamicRemoteComponent(
+  "checkout_mfe",
+  "CheckoutFlow",
+);
+const DynamicUserProfile = loadDynamicRemoteComponent(
+  "profile_mfe",
+  "UserProfile",
+);
 
 export default function App() {
   return (
@@ -161,7 +166,7 @@ export default function App() {
           <DynamicCheckout />
         </Suspense>
 
-        <hr style={{ margin: '2rem 0' }} />
+        <hr style={{ margin: "2rem 0" }} />
 
         <Suspense fallback={<div>Loading Dynamic Profile...</div>}>
           <DynamicUserProfile />
@@ -170,7 +175,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -181,11 +185,10 @@ Add type declarations in your `remotes.d.ts` file so TypeScript doesn't throw er
 
 ```typescript
 // apps/host-shell/src/remotes.d.ts
-declare module '@module-federation/enhanced/runtime' {
+declare module "@module-federation/enhanced/runtime" {
   export function init(config: any): void;
   export function loadRemote<T = any>(remoteSpec: string): Promise<T>;
 }
-
 ```
 
 ---

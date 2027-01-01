@@ -4,17 +4,19 @@ Plenty of production jobs still run on the Pages Router — either legacy codeba
 
 ## Data fetching: the direct mapping
 
-| Pages Router | App Router equivalent |
-| --- | --- |
-| `getServerSideProps` | `async` Server Component with a `fetch` using `{ cache: 'no-store' }` (or no `next` cache options) |
-| `getStaticProps` | `async` Server Component with a cached `fetch` (`{ next: { revalidate: N } }`) |
-| `getStaticPaths` | `generateStaticParams()` |
-| `getInitialProps` (legacy, both routers) | Generally avoid in both; use `getServerSideProps`-equivalent patterns instead |
+| Pages Router                             | App Router equivalent                                                                              |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `getServerSideProps`                     | `async` Server Component with a `fetch` using `{ cache: 'no-store' }` (or no `next` cache options) |
+| `getStaticProps`                         | `async` Server Component with a cached `fetch` (`{ next: { revalidate: N } }`)                     |
+| `getStaticPaths`                         | `generateStaticParams()`                                                                           |
+| `getInitialProps` (legacy, both routers) | Generally avoid in both; use `getServerSideProps`-equivalent patterns instead                      |
 
-```tsx
+```js
 // Pages Router: pages/posts/[slug].tsx
 export async function getServerSideProps({ params }) {
-  const post = await fetch(`https://api.example.com/posts/${params.slug}`).then((r) => r.json());
+  const post = await fetch(`https://api.example.com/posts/${params.slug}`).then(
+    (r) => r.json(),
+  );
   return { props: { post } };
 }
 export default function PostPage({ post }) {
@@ -22,7 +24,7 @@ export default function PostPage({ post }) {
 }
 ```
 
-```tsx
+```js
 // App Router equivalent: app/posts/[slug]/page.tsx
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -33,11 +35,14 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 }
 ```
 
-```tsx
+```js
 // Pages Router: getStaticProps + getStaticPaths (SSG + ISR)
 export async function getStaticPaths() {
   const posts = await getRecentPosts(5);
-  return { paths: posts.map((p) => ({ params: { slug: p.slug } })), fallback: 'blocking' };
+  return {
+    paths: posts.map((p) => ({ params: { slug: p.slug } })),
+    fallback: "blocking",
+  };
 }
 export async function getStaticProps({ params }) {
   const post = await getPost(params.slug);
@@ -45,7 +50,7 @@ export async function getStaticProps({ params }) {
 }
 ```
 
-```tsx
+```js
 // App Router equivalent
 export async function generateStaticParams() {
   const posts = await getRecentPosts(5);
@@ -70,4 +75,4 @@ The Pages Router's `fallback: 'blocking'` (render on-demand for paths not in `ge
 
 ## When Pages Router knowledge still matters
 
-Beyond legacy maintenance, understanding the Pages Router model deeply is often what makes App Router concepts click faster — `getStaticProps`'s `revalidate` option is the direct conceptual ancestor of `fetch`'s `next: { revalidate }`, and explaining *why* the App Router redesigned data fetching around React Server Components (co-locating fetch calls with the components that use them, rather than a separate top-level function) demonstrates a deeper understanding than just knowing both APIs' syntax in isolation.
+Beyond legacy maintenance, understanding the Pages Router model deeply is often what makes App Router concepts click faster — `getStaticProps`'s `revalidate` option is the direct conceptual ancestor of `fetch`'s `next: { revalidate }`, and explaining _why_ the App Router redesigned data fetching around React Server Components (co-locating fetch calls with the components that use them, rather than a separate top-level function) demonstrates a deeper understanding than just knowing both APIs' syntax in isolation.

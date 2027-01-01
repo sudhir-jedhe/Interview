@@ -8,9 +8,9 @@
 
 ## Solution
 
-```jsx
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+```js
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -30,7 +30,7 @@ function ProtectedRoute({ children }) {
 export default ProtectedRoute;
 ```
 
-```jsx
+```js
 // route setup
 <Routes>
   <Route path="/login" element={<LoginPage />} />
@@ -45,12 +45,12 @@ export default ProtectedRoute;
 </Routes>
 ```
 
-```jsx
+```js
 // LoginPage.jsx — reads back the stashed location and redirects there post-login
 function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname ?? '/dashboard';
+  const from = location.state?.from?.pathname ?? "/dashboard";
 
   async function handleLogin(credentials) {
     await login(credentials);

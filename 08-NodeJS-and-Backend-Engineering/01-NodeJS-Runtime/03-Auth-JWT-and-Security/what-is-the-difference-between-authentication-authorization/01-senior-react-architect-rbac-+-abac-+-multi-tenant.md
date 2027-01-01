@@ -192,7 +192,7 @@ const permissions = {
   CUSTOMER_CREATE: "customer:create",
   CUSTOMER_UPDATE: "customer:update",
   CUSTOMER_DELETE: "customer:delete",
-  TRANSACTION_APPROVE: "transaction:approve"
+  TRANSACTION_APPROVE: "transaction:approve",
 };
 
 const rolePermissions = {
@@ -201,22 +201,14 @@ const rolePermissions = {
     "customer:create",
     "customer:update",
     "customer:delete",
-    "transaction:approve"
+    "transaction:approve",
   ],
 
-  MANAGER: [
-    "customer:read",
-    "customer:update",
-    "transaction:approve"
-  ],
+  MANAGER: ["customer:read", "customer:update", "transaction:approve"],
 
-  EMPLOYEE: [
-    "customer:read"
-  ],
+  EMPLOYEE: ["customer:read"],
 
-  AUDITOR: [
-    "customer:read"
-  ]
+  AUDITOR: ["customer:read"],
 };
 ```
 
@@ -231,8 +223,7 @@ function authorize(permission) {
       return res.sendStatus(403);
     }
 
-    const allowedPermissions =
-      await getPermissionsForMembership(membership.id);
+    const allowedPermissions = await getPermissionsForMembership(membership.id);
 
     if (!allowedPermissions.includes(permission)) {
       return res.sendStatus(403);
@@ -251,7 +242,7 @@ app.get(
   authenticate,
   resolveTenant,
   authorize("customer:read"),
-  getCustomers
+  getCustomers,
 );
 
 app.post(
@@ -259,7 +250,7 @@ app.post(
   authenticate,
   resolveTenant,
   authorize("customer:create"),
-  createCustomer
+  createCustomer,
 );
 ```
 
@@ -290,11 +281,7 @@ A manager can approve transactions only when:
 4. The transaction status is `PENDING`.
 
 ```javascript
-function canApproveTransaction({
-  user,
-  resource,
-  action
-}) {
+function canApproveTransaction({ user, resource, action }) {
   if (action !== "transaction:approve") {
     return false;
   }
@@ -325,7 +312,7 @@ Usage:
 const allowed = canApproveTransaction({
   user: req.userContext,
   resource: transaction,
-  action: "transaction:approve"
+  action: "transaction:approve",
 });
 
 if (!allowed) {
@@ -358,8 +345,8 @@ async function getCustomer(req, res) {
   const customer = await db.customer.findFirst({
     where: {
       id: req.params.id,
-      tenantId: req.membership.tenantId
-    }
+      tenantId: req.membership.tenantId,
+    },
   });
 
   if (!customer) {
@@ -417,30 +404,19 @@ After login, an API can return:
     "name": "ABC Bank"
   },
   "roles": ["MANAGER"],
-  "permissions": [
-    "customer:read",
-    "customer:update",
-    "transaction:approve"
-  ]
+  "permissions": ["customer:read", "customer:update", "transaction:approve"]
 }
 ```
 
 ### **Step 1: Create an authorization context**
 
-```jsx
-import {
-  createContext,
-  useContext
-} from "react";
+```js
+import { createContext, useContext } from "react";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children, auth }) {
-  return (
-    <AuthContext.Provider value={auth}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={auth}>{children}</AuthContext.Provider>;
 }
 
 export function useAuthorization() {
@@ -527,17 +503,12 @@ I would create a centralized authorization function that evaluates all the requi
 The following is the logical design:
 
 ```javascript
-async function authorizeRequest({
-  user,
-  tenant,
-  resource,
-  action
-}) {
+async function authorizeRequest({ user, tenant, resource, action }) {
   // 1. Authentication
   if (!user) return false;
 
   // 2. Tenant membership
-  if (!await isTenantMember(user.id, tenant.id)) {
+  if (!(await isTenantMember(user.id, tenant.id))) {
     return false;
   }
 
@@ -545,7 +516,7 @@ async function authorizeRequest({
   const hasPermission = await checkRolePermission({
     userId: user.id,
     tenantId: tenant.id,
-    action
+    action,
   });
 
   if (!hasPermission) return false;
@@ -555,7 +526,7 @@ async function authorizeRequest({
     subject: user,
     resource,
     action,
-    environment: getTrustedEnvironment()
+    environment: getTrustedEnvironment(),
   });
 
   if (!attributesAllowed) return false;
@@ -576,18 +547,23 @@ This illustrates the authorization decision. In production, load the resource th
 1. **Authenticated?**
 
    No → Deny
+
 2. **Valid tenant membership?**
 
    No → Deny
+
 3. **RBAC permission granted?**
 
    No → Deny
+
 4. **ABAC conditions satisfied?**
 
    No → Deny
+
 5. **Resource belongs to tenant?**
 
    No → Deny
+
 6. Allow
 
    **Execute business operation**
@@ -707,10 +683,11 @@ Treat `tenantId` as a **first-class boundary** across query keys, tags, abort si
 
 ```ts
 export const tenantKeys = {
-  all: (tenantId: string) => ['tenant', tenantId] as const,
+  all: (tenantId: string) => ["tenant", tenantId] as const,
   invoices: (tenantId: string, filters?: InvoiceFilters) =>
-    ['tenant', tenantId, 'invoices', filters ?? {}] as const,
-  permissions: (tenantId: string) => ['tenant', tenantId, 'permissions'] as const,
+    ["tenant", tenantId, "invoices", filters ?? {}] as const,
+  permissions: (tenantId: string) =>
+    ["tenant", tenantId, "permissions"] as const,
 };
 
 export function useInvoices(tenantId: string, filters: InvoiceFilters) {
@@ -721,7 +698,6 @@ export function useInvoices(tenantId: string, filters: InvoiceFilters) {
     staleTime: 30_000,
   });
 }
-
 ```
 
 ### 2. Deterministic Tenant Switch Coordinator
@@ -732,7 +708,7 @@ Run **cancel → purge departing tenant → hydrate target tenant** in a single 
 export async function switchTenant(
   queryClient: QueryClient,
   prevTenantId: string | null,
-  nextTenantId: string
+  nextTenantId: string,
 ) {
   if (prevTenantId === nextTenantId) return;
 
@@ -755,11 +731,11 @@ export async function switchTenant(
     }),
     queryClient.prefetchQuery({
       queryKey: tenantKeys.invoices(nextTenantId, { page: 1 }),
-      queryFn: ({ signal }) => fetchInvoices({ tenantId: nextTenantId, filters: { page: 1 }, signal }),
+      queryFn: ({ signal }) =>
+        fetchInvoices({ tenantId: nextTenantId, filters: { page: 1 }, signal }),
     }),
   ]);
 }
-
 ```
 
 ---
@@ -767,23 +743,23 @@ export async function switchTenant(
 ## RTK Query Pattern (Tag Scoping + Reset)
 
 - **Avoid global `resetApiState()` if you have heavy non-tenant slices** unless you want a clean slate; for strict compliance/PII isolation, `api.util.resetApiState()` is often the safest choice because it guarantees no lingering normalized entities.
-- **Pair with ABAC/AuthZ**: When switching tenants, re-fetch `/api/me/permissions` *before* enabling mutation buttons (`<Can/>`), and treat any `403` from an endpoint as a trigger to invalidate that tenant's `Permissions` tag.
+- **Pair with ABAC/AuthZ**: When switching tenants, re-fetch `/api/me/permissions` _before_ enabling mutation buttons (`<Can/>`), and treat any `403` from an endpoint as a trigger to invalidate that tenant's `Permissions` tag.
 
 ```ts
 export const tenantApi = createApi({
-  reducerPath: 'tenantApi',
+  reducerPath: "tenantApi",
   baseQuery: baseQueryWithTenantGuard,
-  tagTypes: ['Invoices', 'Permissions'],
+  tagTypes: ["Invoices", "Permissions"],
   endpoints: (builder) => ({
     getInvoices: builder.query<Invoice[], { tenantId: string; page: number }>({
-      query: ({ tenantId, page }) => `/tenants/${tenantId}/invoices?page=${page}`,
+      query: ({ tenantId, page }) =>
+        `/tenants/${tenantId}/invoices?page=${page}`,
       providesTags: (_res, _err, { tenantId }) => [
-        { type: 'Invoices', id: `${tenantId}-LIST` },
+        { type: "Invoices", id: `${tenantId}-LIST` },
       ],
     }),
   }),
 });
-
 ```
 
 ---
@@ -794,4 +770,3 @@ export const tenantApi = createApi({
 2. **Respect `gcTime` / `keepUnusedDataFor` on switching**: Leaving `gcTime` at 5+ minutes for a tenant the user just left keeps large datasets in RAM. Explicit `removeQueries` on switch reclaims memory immediately (subject to React/GC timing).
 3. **Watch BroadcastChannel / tab sync**: If cross-tab sync is enabled, broadcast `TENANT_CHANGED` so background tabs don't refetch or overwrite active state with another tenant's payload.
 4. **Virtualization & selectors**: Keep `useMemo`/selectors returning stable references per `tenantId`; avoid storing derived full-table clones inside Redux alongside RTK Query/React Query caches.
-

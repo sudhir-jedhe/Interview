@@ -1,6 +1,6 @@
 # Is `SettingsPage` Code Downloaded When the App First Loads?
 
-```jsx
+```js
 const SettingsPage = React.lazy(() => import("./SettingsPage"));
 
 function App() {

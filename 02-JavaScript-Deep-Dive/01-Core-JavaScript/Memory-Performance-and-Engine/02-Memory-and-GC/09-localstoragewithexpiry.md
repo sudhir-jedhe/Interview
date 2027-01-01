@@ -320,7 +320,7 @@ export function useLocalStorageWithExpiry<T>(
 
 ### Usage Example
 
-```tsx
+```js
 import React from "react";
 import { useLocalStorageWithExpiry } from "./useLocalStorageWithExpiry";
 
@@ -513,7 +513,7 @@ const StorageWithExpiry = {
     try {
       localStorage.setItem(key, JSON.stringify(item));
     } catch (error) {
-      console.error('Error saving to localStorage', error);
+      console.error("Error saving to localStorage", error);
     }
   },
 
@@ -524,7 +524,7 @@ const StorageWithExpiry = {
    */
   getItem(key) {
     const itemStr = localStorage.getItem(key);
-    
+
     // If the item doesn't exist, return null
     if (!itemStr) {
       return null;
@@ -543,7 +543,7 @@ const StorageWithExpiry = {
 
       return item.value;
     } catch (error) {
-      console.error('Error reading from localStorage', error);
+      console.error("Error reading from localStorage", error);
       return null;
     }
   },
@@ -554,11 +554,10 @@ const StorageWithExpiry = {
    */
   removeItem(key) {
     localStorage.removeItem(key);
-  }
+  },
 };
 
 export default StorageWithExpiry;
-
 ```
 
 ---
@@ -567,17 +566,16 @@ export default StorageWithExpiry;
 
 ```javascript
 // 1. Store data that expires in 5 minutes
-StorageWithExpiry.setItem('user_session', { userId: 42, role: 'admin' }, 5);
+StorageWithExpiry.setItem("user_session", { userId: 42, role: "admin" }, 5);
 
 // 2. Retrieve the data (returns the object if valid, or null if expired)
-const sessionData = StorageWithExpiry.getItem('user_session');
+const sessionData = StorageWithExpiry.getItem("user_session");
 
 if (sessionData) {
-  console.log('Active session:', sessionData);
+  console.log("Active session:", sessionData);
 } else {
-  console.log('Session expired or not found.');
+  console.log("Session expired or not found.");
 }
-
 ```
 
 ---
@@ -586,4 +584,4 @@ if (sessionData) {
 
 - **Automatic Cleanup:** If a user requests an expired item, it is automatically purged from `localStorage` on the spot.
 - **JSON Serialization:** Safely handles complex data types like objects and arrays.
-- **Framework Agnostic:** Works seamlessly in vanilla JavaScript, React, Vue, or Angular. *(Note: Swap `localStorage` for `sessionStorage` inside the utility if you want session-only persistence).*
+- **Framework Agnostic:** Works seamlessly in vanilla JavaScript, React, Vue, or Angular. _(Note: Swap `localStorage` for `sessionStorage` inside the utility if you want session-only persistence)._

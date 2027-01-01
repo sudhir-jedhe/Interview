@@ -1,10 +1,13 @@
 # Output-Based: What breaks when a handler rebuilds the value from stale state instead of `e.target.value`?
 
-```jsx
+```js
 function EmailForm() {
-  const [form, setForm] = React.useState({ email: '' });
+  const [form, setForm] = React.useState({ email: "" });
   function handleChange(e) {
-    setForm(prev => ({ ...prev, email: form.email + e.target.value.slice(-1) }));
+    setForm((prev) => ({
+      ...prev,
+      email: form.email + e.target.value.slice(-1),
+    }));
   }
   return <input value={form.email} onChange={handleChange} />;
 }

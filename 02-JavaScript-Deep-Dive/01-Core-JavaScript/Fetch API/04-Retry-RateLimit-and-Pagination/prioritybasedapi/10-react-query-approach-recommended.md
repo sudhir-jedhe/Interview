@@ -2,7 +2,7 @@
 
 In production:
 
-```tsx
+```js
 useQuery({
   queryKey: ["profile"],
   queryFn: fetchProfile,
@@ -11,7 +11,7 @@ useQuery({
 
 High-priority query:
 
-```tsx
+```js
 useQuery({
   queryKey: ["profile"],
   staleTime: 0,
@@ -20,7 +20,7 @@ useQuery({
 
 Low-priority query:
 
-```tsx
+```js
 useQuery({
   queryKey: ["analytics"],
   enabled: profileLoaded,
@@ -33,5 +33,4 @@ Profile
 Then Analytics
 ```
 
-***
-
+---

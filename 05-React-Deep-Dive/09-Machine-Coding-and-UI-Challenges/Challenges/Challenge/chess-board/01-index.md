@@ -1,16 +1,16 @@
 ```js
 const gridSize = 8;
-const board = document.querySelector('.board');
+const board = document.querySelector(".board");
 
 function createBoard(element, rows, cols = rows) {
   var gridDocFragment = document.createDocumentFragment();
   for (let i = 0; i < rows; i++) {
-    var row = document.createElement('div');
+    var row = document.createElement("div");
     for (let j = 0; j < cols; j++) {
-      var col = document.createElement('button');
+      var col = document.createElement("button");
       col.dataset.x = i;
       col.dataset.y = j;
-      col.classList.add('box');
+      col.classList.add("box");
       row.appendChild(col);
     }
     gridDocFragment.appendChild(row);
@@ -22,34 +22,44 @@ function onClick(event) {
   resetChessGrid();
 
   const element = event.target;
-  if (element.classList.contains('box')) {
+  if (element.classList.contains("box")) {
     setColor(element);
     let x = +element.dataset.x;
     let y = +element.dataset.y;
 
     for (let i = x - 1, offset = 1, col = y; i >= 0; i--, offset++) {
-      setColor(board.querySelector(`[data-x='${i}'][data-y='${col - offset}']`));
-      setColor(board.querySelector(`[data-x='${i}'][data-y='${col + offset}']`));
+      setColor(
+        board.querySelector(`[data-x='${i}'][data-y='${col - offset}']`),
+      );
+      setColor(
+        board.querySelector(`[data-x='${i}'][data-y='${col + offset}']`),
+      );
     }
 
     for (let i = x + 1, offset = 1, col = y; i < gridSize; i++, offset++) {
-      setColor(board.querySelector(`[data-x='${i}'][data-y='${col - offset}']`));
-      setColor(board.querySelector(`[data-x='${i}'][data-y='${col + offset}']`));
+      setColor(
+        board.querySelector(`[data-x='${i}'][data-y='${col - offset}']`),
+      );
+      setColor(
+        board.querySelector(`[data-x='${i}'][data-y='${col + offset}']`),
+      );
     }
   }
 }
 
 function setColor(element) {
-  if (element) element.classList.add('selected');
+  if (element) element.classList.add("selected");
 }
 
 function resetChessGrid() {
-  const elements = document.querySelector('.board').getElementsByClassName('selected');
-  while (elements.length !== 0) elements[0].classList.remove('selected');
+  const elements = document
+    .querySelector(".board")
+    .getElementsByClassName("selected");
+  while (elements.length !== 0) elements[0].classList.remove("selected");
 }
 
 createBoard(board, gridSize);
-document.addEventListener('click', onClick);
+document.addEventListener("click", onClick);
 ```
 
 This is a **Chess Queen Diagonal Highlighting Grid** implemented using vanilla JavaScript.
@@ -98,7 +108,7 @@ const directions = [
   [-1, -1],
   [-1, 1],
   [1, -1],
-  [1, 1]
+  [1, 1],
 ];
 
 function getDiagonalCells(row, col, size) {
@@ -108,12 +118,7 @@ function getDiagonalCells(row, col, size) {
     let x = row + dx;
     let y = col + dy;
 
-    while (
-      x >= 0 &&
-      x < size &&
-      y >= 0 &&
-      y < size
-    ) {
+    while (x >= 0 && x < size && y >= 0 && y < size) {
       selected.push([x, y]);
 
       x += dx;
@@ -138,8 +143,7 @@ Instead:
 - JSX renders the grid.
 - Conditional classes highlight squares.
 
-```jsx
-
+```js
 import React, { useMemo, useState } from "react";
 import "./ChessGrid.css";
 
@@ -149,7 +153,7 @@ const DIRECTIONS = [
   [-1, -1],
   [-1, 1],
   [1, -1],
-  [1, 1]
+  [1, 1],
 ];
 
 function getDiagonalCells(row, col) {
@@ -161,12 +165,7 @@ function getDiagonalCells(row, col) {
     let x = row + dx;
     let y = col + dy;
 
-    while (
-      x >= 0 &&
-      x < GRID_SIZE &&
-      y >= 0 &&
-      y < GRID_SIZE
-    ) {
+    while (x >= 0 && x < GRID_SIZE && y >= 0 && y < GRID_SIZE) {
       cells.add(`${x}-${y}`);
 
       x += dx;
@@ -178,16 +177,12 @@ function getDiagonalCells(row, col) {
 }
 
 export default function ChessGrid() {
-  const [selectedCell, setSelectedCell] =
-    useState(null);
+  const [selectedCell, setSelectedCell] = useState(null);
 
   const highlightedCells = useMemo(() => {
     if (!selectedCell) return new Set();
 
-    return getDiagonalCells(
-      selectedCell.row,
-      selectedCell.col
-    );
+    return getDiagonalCells(selectedCell.row, selectedCell.col);
   }, [selectedCell]);
 
   function handleCellClick(row, col) {
@@ -196,52 +191,42 @@ export default function ChessGrid() {
 
   return (
     <div className="board">
-      {Array.from(
-        { length: GRID_SIZE },
-        (_, row) => (
-          <div className="board-row" key={row}>
-            {Array.from(
-              { length: GRID_SIZE },
-              (_, col) => {
-                const key = `${row}-${col}`;
+      {Array.from({ length: GRID_SIZE }, (_, row) => (
+        <div className="board-row" key={row}>
+          {Array.from({ length: GRID_SIZE }, (_, col) => {
+            const key = `${row}-${col}`;
 
-                const isHighlighted =
-                  highlightedCells.has(key);
+            const isHighlighted = highlightedCells.has(key);
 
-                const isDark = (row + col) % 2 === 1;
+            const isDark = (row + col) % 2 === 1;
 
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    className={[
-                      "box",
-                      isDark ? "dark" : "light",
-                      isHighlighted ? "selected" : ""
-                    ].join(" ")}
-                    onClick={() =>
-                      handleCellClick(row, col)
-                    }
-                    aria-label={`Row ${row + 1}, column ${col + 1}`}
-                    aria-pressed={selectedCell?.row === row &&
-                      selectedCell?.col === col}
-                  />
-                );
-              }
-            )}
-          </div>
-        )
-      )}
+            return (
+              <button
+                key={key}
+                type="button"
+                className={[
+                  "box",
+                  isDark ? "dark" : "light",
+                  isHighlighted ? "selected" : "",
+                ].join(" ")}
+                onClick={() => handleCellClick(row, col)}
+                aria-label={`Row ${row + 1}, column ${col + 1}`}
+                aria-pressed={
+                  selectedCell?.row === row && selectedCell?.col === col
+                }
+              />
+            );
+          })}
+        </div>
+      ))}
     </div>
   );
 }
-
 ```
 
 ### **CSS**
 
 ```css
-
 .board {
   display: inline-flex;
   flex-direction: column;
@@ -272,7 +257,6 @@ export default function ChessGrid() {
   outline: 2px solid #256d1b;
   outline-offset: -2px;
 }
-
 ```
 
 ## **4. How the React implementation works**

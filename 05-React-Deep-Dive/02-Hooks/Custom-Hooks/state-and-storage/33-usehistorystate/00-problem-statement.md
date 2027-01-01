@@ -3,7 +3,7 @@
 ### Implementation
 
 ```javascript
-import { useReducer, useCallback, useRef } from 'react';
+import { useReducer, useCallback, useRef } from "react";
 
 const initialState = {
   past: [],
@@ -15,7 +15,7 @@ function reducer(state, action) {
   const { past, present, future } = state;
 
   switch (action.type) {
-    case 'UNDO': {
+    case "UNDO": {
       if (past.length === 0) return state;
       const previous = past[past.length - 1];
       const newPast = past.slice(0, past.length - 1);
@@ -27,7 +27,7 @@ function reducer(state, action) {
       };
     }
 
-    case 'REDO': {
+    case "REDO": {
       if (future.length === 0) return state;
       const next = future[0];
       const newFuture = future.slice(1);
@@ -39,7 +39,7 @@ function reducer(state, action) {
       };
     }
 
-    case 'SET': {
+    case "SET": {
       const { newPresent } = action;
       if (Object.is(newPresent, present)) return state;
 
@@ -50,7 +50,7 @@ function reducer(state, action) {
       };
     }
 
-    case 'CLEAR': {
+    case "CLEAR": {
       return {
         past: [],
         present: action.initialPresent,
@@ -76,22 +76,22 @@ export function useHistoryState(initialPresent = {}) {
 
   const undo = useCallback(() => {
     if (canUndo) {
-      dispatch({ type: 'UNDO' });
+      dispatch({ type: "UNDO" });
     }
   }, [canUndo]);
 
   const redo = useCallback(() => {
     if (canRedo) {
-      dispatch({ type: 'REDO' });
+      dispatch({ type: "REDO" });
     }
   }, [canRedo]);
 
   const set = useCallback((newPresent) => {
-    dispatch({ type: 'SET', newPresent });
+    dispatch({ type: "SET", newPresent });
   }, []);
 
   const clear = useCallback(() => {
-    dispatch({ type: 'CLEAR', initialPresent: initialPresentRef.current });
+    dispatch({ type: "CLEAR", initialPresent: initialPresentRef.current });
   }, []);
 
   return {
@@ -104,19 +104,18 @@ export function useHistoryState(initialPresent = {}) {
     canRedo,
   };
 }
-
 ```
 
 ### Usage Example: Todo List with Undo / Redo / Clear
 
-```jsx
-import { useState } from 'react';
-import { useHistoryState } from '@uidotdev/usehooks'; // or './useHistoryState'
+```js
+import { useState } from "react";
+import { useHistoryState } from "@uidotdev/usehooks"; // or './useHistoryState'
 
 function TodoWithHistory() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
   const { state, set, undo, redo, clear, canUndo, canRedo } = useHistoryState({
-    todos: ['Learn React hooks', 'Build undo/redo'],
+    todos: ["Learn React hooks", "Build undo/redo"],
   });
 
   const handleAddTodo = (e) => {
@@ -126,7 +125,7 @@ function TodoWithHistory() {
     set({
       todos: [...state.todos, text.trim()],
     });
-    setText('');
+    setText("");
   };
 
   const handleRemoveTodo = (indexToRemove) => {
@@ -137,18 +136,14 @@ function TodoWithHistory() {
 
   return (
     <div>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+      <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
         <button type="button" onClick={undo} disabled={!canUndo}>
           Undo
         </button>
         <button type="button" onClick={redo} disabled={!canRedo}>
           Redo
         </button>
-        <button
-          type="button"
-          onClick={clear}
-          disabled={!canUndo && !canRedo}
-        >
+        <button type="button" onClick={clear} disabled={!canUndo && !canRedo}>
           Clear &amp; Reset
         </button>
       </div>
@@ -166,7 +161,7 @@ function TodoWithHistory() {
       <ul>
         {state.todos.map((todo, index) => (
           <li key={`${todo}-${index}`}>
-            {todo}{' '}
+            {todo}{" "}
             <button type="button" onClick={() => handleRemoveTodo(index)}>
               ×
             </button>
@@ -176,14 +171,13 @@ function TodoWithHistory() {
     </div>
   );
 }
-
 ```
 
 ### Key Behaviors & Nuances
 
-* **How `clear()` behaves in `@uidotdev/usehooks`:** Unlike a history-only purge, `clear()` empties both `past` and `future` **and** resets `state` back to the `initialPresent` value captured on mount via `initialPresentRef`.
-* **Direct value replacement (`set(newPresent)`):** In `@uidotdev/usehooks`'s default API, `set` expects the next state value directly (rather than a `prev => next` functional updater), so compute the next state from `state` before passing it into `set(...)`.
-* **Redo branch invalidation:** Calling `set(newValue)` after one or more `undo()` calls clears `future` (`[]`), matching standard undo/redo behavior in text editors and design tools.
+- **How `clear()` behaves in `@uidotdev/usehooks`:** Unlike a history-only purge, `clear()` empties both `past` and `future` **and** resets `state` back to the `initialPresent` value captured on mount via `initialPresentRef`.
+- **Direct value replacement (`set(newPresent)`):** In `@uidotdev/usehooks`'s default API, `set` expects the next state value directly (rather than a `prev => next` functional updater), so compute the next state from `state` before passing it into `set(...)`.
+- **Redo branch invalidation:** Calling `set(newValue)` after one or more `undo()` calls clears `future` (`[]`), matching standard undo/redo behavior in text editors and design tools.
 
 | Property / Function   | Type                      | Description                                                                                       |
 | --------------------- | ------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -200,4 +194,3 @@ Show how to wire global Ctrl+Z and Cmd+Shift+Z keyboard shortcuts to useHistoryS
 Notice a subtle detail in the `@uidotdev/usehooks` version of `useHistoryState`: `undo` and `redo` have `[canUndo]` and `[canRedo]` in their `useCallback` dependency arrays, meaning their function identities change whenever `canUndo` or `canRedo` flips. If you attach a `window.addEventListener('keydown', ...)` without keeping those callbacks fresh, your listener either captures stale `undo`/`redo` references or tears down and re-registers on every state change.
 
 There are two clean ways to wire global `Ctrl+Z` / `Cmd+Z` (undo) and `Ctrl+Shift+Z` / `Cmd+Shift+Z` / `Ctrl+Y` (redo) shortcuts without stale closures or listener churn.
-

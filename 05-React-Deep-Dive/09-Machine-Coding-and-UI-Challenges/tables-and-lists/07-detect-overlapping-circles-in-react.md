@@ -1,6 +1,6 @@
 # detect-overlapping-circles-in-react
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 // helper function to generate a random color

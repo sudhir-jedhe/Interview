@@ -38,7 +38,7 @@ React navigates to the dashboard
 
 Example React component:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Login() {
@@ -1040,7 +1040,7 @@ Because the browser automatically attaches eligible cookies to requests, the ban
 
 Security risk
 
- The application may mistakenly treat the request as legitimate.
+The application may mistakenly treat the request as legitimate.
 
 ## **2. How does a CSRF attack work?**
 

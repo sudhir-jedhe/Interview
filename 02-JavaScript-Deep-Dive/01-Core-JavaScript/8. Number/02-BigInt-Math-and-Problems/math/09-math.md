@@ -23,9 +23,7 @@ function reverseNumber(num) {
   let reversed = 0;
 
   while (num > 0) {
-    reversed =
-      reversed * 10 +
-      (num % 10);
+    reversed = reversed * 10 + (num % 10);
 
     num = Math.floor(num / 10);
   }
@@ -42,7 +40,7 @@ Output:
 54321
 ```
 
-***
+---
 
 # 2. Palindrome Number
 
@@ -59,9 +57,7 @@ function isPalindrome(num) {
   let reversed = 0;
 
   while (num > 0) {
-    reversed =
-      reversed * 10 +
-      num % 10;
+    reversed = reversed * 10 + (num % 10);
 
     num = Math.floor(num / 10);
   }
@@ -70,7 +66,7 @@ function isPalindrome(num) {
 }
 ```
 
-***
+---
 
 # 3. Fibonacci Series
 
@@ -82,14 +78,10 @@ function isPalindrome(num) {
 
 ```javascript
 function fibonacci(n) {
-
   let result = [0, 1];
 
   for (let i = 2; i < n; i++) {
-
-    result[i] =
-      result[i - 1] +
-      result[i - 2];
+    result[i] = result[i - 1] + result[i - 2];
   }
 
   return result;
@@ -98,19 +90,16 @@ function fibonacci(n) {
 console.log(fibonacci(8));
 ```
 
-***
+---
 
 # 4. Factorial
 
 ```javascript
 function factorial(n) {
-
   let result = 1;
 
   for (let i = 2; i <= n; i++) {
-
     result *= i;
-
   }
 
   return result;
@@ -125,22 +114,15 @@ Output:
 120
 ```
 
-***
+---
 
 # 5. Prime Number
 
 ```javascript
 function isPrime(num) {
+  if (num <= 1) return false;
 
-  if (num <= 1)
-    return false;
-
-  for (
-    let i = 2;
-    i <= Math.sqrt(num);
-    i++
-  ) {
-
+  for (let i = 2; i <= Math.sqrt(num); i++) {
     if (num % i === 0) {
       return false;
     }
@@ -158,14 +140,14 @@ Output:
 true
 ```
 
-***
+---
 
 # 6. Find Missing Number
 
 ### Question
 
 ```javascript
-[1,2,3,5]
+[1, 2, 3, 5];
 ```
 
 Output:
@@ -176,60 +158,34 @@ Output:
 
 ```javascript
 function findMissing(arr, n) {
+  const expected = (n * (n + 1)) / 2;
 
-  const expected =
-    (n * (n + 1)) / 2;
-
-  const actual =
-    arr.reduce(
-      (sum, num) =>
-        sum + num,
-      0
-    );
+  const actual = arr.reduce((sum, num) => sum + num, 0);
 
   return expected - actual;
 }
 
-console.log(
-  findMissing(
-    [1, 2, 3, 5],
-    5
-  )
-);
+console.log(findMissing([1, 2, 3, 5], 5));
 ```
 
-***
+---
 
 # 7. Armstrong Number
 
 ```javascript
 function isArmstrong(num) {
+  const digits = num.toString();
 
-  const digits =
-    num.toString();
+  const power = digits.length;
 
-  const power =
-    digits.length;
-
-  const sum =
-    digits
-      .split("")
-      .reduce(
-        (acc, digit) =>
-          acc +
-          Math.pow(
-            Number(digit),
-            power
-          ),
-        0
-      );
+  const sum = digits
+    .split("")
+    .reduce((acc, digit) => acc + Math.pow(Number(digit), power), 0);
 
   return sum === num;
 }
 
-console.log(
-  isArmstrong(153)
-);
+console.log(isArmstrong(153));
 ```
 
 Output:
@@ -238,26 +194,17 @@ Output:
 true
 ```
 
-***
+---
 
 # 8. Power Function
 
 ### Without Math.pow
 
 ```javascript
-function power(
-  base,
-  exponent
-) {
-
+function power(base, exponent) {
   let result = 1;
 
-  for (
-    let i = 0;
-    i < exponent;
-    i++
-  ) {
-
+  for (let i = 0; i < exponent; i++) {
     result *= base;
   }
 
@@ -265,27 +212,20 @@ function power(
 }
 ```
 
-***
+---
 
 # 9. GCD (Greatest Common Divisor)
 
 ```javascript
 function gcd(a, b) {
-
   while (b !== 0) {
-
-    [a, b] = [
-      b,
-      a % b
-    ];
+    [a, b] = [b, a % b];
   }
 
   return a;
 }
 
-console.log(
-  gcd(48, 18)
-);
+console.log(gcd(48, 18));
 ```
 
 Output:
@@ -294,45 +234,34 @@ Output:
 6
 ```
 
-***
+---
 
 # 10. LCM
 
 ```javascript
 function lcm(a, b) {
-
-  return (
-    (a * b) /
-    gcd(a, b)
-  );
+  return (a * b) / gcd(a, b);
 }
 ```
 
-***
+---
 
 # 11. Sum of Digits
 
 ```javascript
 function sumDigits(num) {
-
   let sum = 0;
 
   while (num > 0) {
-
     sum += num % 10;
 
-    num =
-      Math.floor(
-        num / 10
-      );
+    num = Math.floor(num / 10);
   }
 
   return sum;
 }
 
-console.log(
-  sumDigits(1234)
-);
+console.log(sumDigits(1234));
 ```
 
 Output:
@@ -341,28 +270,18 @@ Output:
 10
 ```
 
-***
+---
 
 # 12. Flatten and Sum Nested Array
 
 ```javascript
-const arr =
-  [1, [2, [3, 4]], 5];
+const arr = [1, [2, [3, 4]], 5];
 
 function flattenSum(arr) {
-
-  return arr
-    .flat(Infinity)
-    .reduce(
-      (sum, item) =>
-        sum + item,
-      0
-    );
+  return arr.flat(Infinity).reduce((sum, item) => sum + item, 0);
 }
 
-console.log(
-  flattenSum(arr)
-);
+console.log(flattenSum(arr));
 ```
 
 Output:
@@ -371,89 +290,53 @@ Output:
 15
 ```
 
-***
+---
 
 # Real Interview Scenarios
 
 ## EMI Calculation
 
 ```javascript
-function emi(
-  principal,
-  rate,
-  months
-) {
-
-  const r =
-    rate / 12 / 100;
+function emi(principal, rate, months) {
+  const r = rate / 12 / 100;
 
   return (
-    (principal *
-      r *
-      Math.pow(
-        1 + r,
-        months
-      )) /
-    (Math.pow(
-      1 + r,
-      months
-    ) - 1)
+    (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1)
   );
 }
 ```
 
-***
+---
 
 ## Discount Calculation
 
 ```javascript
-function discount(
-  price,
-  percent
-) {
-
-  return (
-    price -
-    (price * percent) /
-      100
-  );
+function discount(price, percent) {
+  return price - (price * percent) / 100;
 }
 ```
 
-***
+---
 
 ## Percentage
 
 ```javascript
-function percentage(
-  total,
-  value
-) {
-
-  return (
-    (value / total) * 100
-  );
+function percentage(total, value) {
+  return (value / total) * 100;
 }
 ```
 
-***
+---
 
 ## Average
 
 ```javascript
 function average(arr) {
-
-  return (
-    arr.reduce(
-      (sum, n) =>
-        sum + n,
-      0
-    ) / arr.length
-  );
+  return arr.reduce((sum, n) => sum + n, 0) / arr.length;
 }
 ```
 
-***
+---
 
 # Most Asked JavaScript Math Interview Questions
 
@@ -510,7 +393,7 @@ For **Senior React/JavaScript interviews**, pure maths questions are less common
 
 # Top Math Coding Patterns
 
-***
+---
 
 # 1. Prefix Sum Pattern
 
@@ -525,26 +408,24 @@ Used for:
 ### Question
 
 ```javascript
-[1,2,3,4]
+[1, 2, 3, 4];
 ```
 
 Generate:
 
 ```javascript
-[1,3,6,10]
+[1, 3, 6, 10];
 ```
 
 > **Solution:**
 
 ```javascript
 function prefixSum(arr) {
-
   const result = [];
 
   let sum = 0;
 
   for (const num of arr) {
-
     sum += num;
 
     result.push(sum);
@@ -554,7 +435,7 @@ function prefixSum(arr) {
 }
 ```
 
-***
+---
 
 # 2. Sliding Window
 
@@ -571,41 +452,33 @@ Used for:
 Find maximum sum of size 3.
 
 ```javascript
-[1,2,3,4,5]
+[1, 2, 3, 4, 5];
 ```
 
 > **Solution:**
 
 ```javascript
-function maxSum(
-  arr,
-  k
-) {
-
+function maxSum(arr, k) {
   let windowSum = 0;
 
-  for(let i=0;i<k;i++){
+  for (let i = 0; i < k; i++) {
     windowSum += arr[i];
   }
 
   let max = windowSum;
 
-  for(let i=k;i<arr.length;i++){
-
+  for (let i = k; i < arr.length; i++) {
     windowSum += arr[i];
-    windowSum -= arr[i-k];
+    windowSum -= arr[i - k];
 
-    max = Math.max(
-      max,
-      windowSum
-    );
+    max = Math.max(max, windowSum);
   }
 
   return max;
 }
 ```
 
-***
+---
 
 # 3. Two Pointers
 
@@ -622,39 +495,31 @@ Used for:
 Find pair whose sum = 10.
 
 ```javascript
-[1,2,3,4,6,7,8]
+[1, 2, 3, 4, 6, 7, 8];
 ```
 
 > **Solution:**
 
 ```javascript
-function pairSum(arr,target){
-
+function pairSum(arr, target) {
   let left = 0;
   let right = arr.length - 1;
 
-  while(left < right){
+  while (left < right) {
+    const sum = arr[left] + arr[right];
 
-    const sum =
-      arr[left] + arr[right];
-
-    if(sum === target){
-      return [
-        arr[left],
-        arr[right]
-      ];
+    if (sum === target) {
+      return [arr[left], arr[right]];
     }
 
-    sum < target
-      ? left++
-      : right--;
+    sum < target ? left++ : right--;
   }
 
   return null;
 }
 ```
 
-***
+---
 
 # 4. Frequency Counter
 
@@ -671,43 +536,38 @@ Used for:
 Count characters.
 
 ```javascript
-function countChars(str){
-
+function countChars(str) {
   const map = {};
 
-  for(const char of str){
-
-    map[char] =
-      (map[char] || 0) + 1;
+  for (const char of str) {
+    map[char] = (map[char] || 0) + 1;
   }
 
   return map;
 }
 ```
 
-***
+---
 
 # 5. Running Product
 
 ### Question
 
 ```javascript
-[1,2,3,4]
+[1, 2, 3, 4];
 ```
 
 Output:
 
 ```javascript
-[1,2,6,24]
+[1, 2, 6, 24];
 ```
 
 ```javascript
-function runningProduct(arr){
-
+function runningProduct(arr) {
   let product = 1;
 
-  return arr.map(num => {
-
+  return arr.map((num) => {
     product *= num;
 
     return product;
@@ -715,7 +575,7 @@ function runningProduct(arr){
 }
 ```
 
-***
+---
 
 # React Example Using Math Functions
 
@@ -723,27 +583,13 @@ function runningProduct(arr){
 
 Very common frontend scenario.
 
-```jsx
+```js
 function Cart() {
+  const products = [{ price: 100 }, { price: 200 }, { price: 300 }];
 
-  const products = [
-    { price: 100 },
-    { price: 200 },
-    { price: 300 }
-  ];
+  const total = products.reduce((sum, item) => sum + item.price, 0);
 
-  const total =
-    products.reduce(
-      (sum, item) =>
-        sum + item.price,
-      0
-    );
-
-  return (
-    <h2>
-      Total: ₹{total}
-    </h2>
-  );
+  return <h2>Total: ₹{total}</h2>;
 }
 ```
 
@@ -753,22 +599,15 @@ Output:
 Total: ₹600
 ```
 
-***
+---
 
 ## Rating Average
 
-```jsx
+```js
 function Ratings() {
+  const ratings = [4, 5, 3, 5, 4];
 
-  const ratings =
-    [4,5,3,5,4];
-
-  const avg =
-    ratings.reduce(
-      (sum,rating)=>
-        sum + rating,
-      0
-    ) / ratings.length;
+  const avg = ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length;
 
   return (
     <h3>
@@ -779,28 +618,22 @@ function Ratings() {
 }
 ```
 
-***
+---
 
 ## Progress Percentage
 
-```jsx
+```js
 function Progress() {
-
   const completed = 35;
   const total = 50;
 
-  const percentage =
-    (completed / total) * 100;
+  const percentage = (completed / total) * 100;
 
-  return (
-    <div>
-      {percentage.toFixed(0)}%
-    </div>
-  );
+  return <div>{percentage.toFixed(0)}%</div>;
 }
 ```
 
-***
+---
 
 # Top Math Interview Questions for React Developers
 
@@ -815,7 +648,7 @@ function Progress() {
 ✅ Prime Number
 ```
 
-***
+---
 
 ### Medium
 
@@ -829,7 +662,7 @@ function Progress() {
 ✅ Moving Average
 ```
 
-***
+---
 
 ### Real Frontend Scenarios
 
@@ -855,7 +688,7 @@ function Progress() {
 ✅ Meeting Duration
 ```
 
-***
+---
 
 ### DSA Patterns Frequently Asked in React Interviews
 
@@ -878,9 +711,10 @@ For 8–12+ years React roles, expect questions like:
 
 ```javascript
 // Running Sum
-[1,2,3,4]
-// Output
-[1,3,6,10]
+[1, 2, 3, 4][
+  // Output
+  (1, 3, 6, 10)
+];
 
 // Max Subarray Sum
 // Two Sum

@@ -1,6 +1,6 @@
 # Conditionally Rendering a Lazy Modal (Loaded Only on Demand)
 
-```jsx
+```js
 const SettingsModal = React.lazy(() => import("./SettingsModal"));
 
 function Toolbar() {

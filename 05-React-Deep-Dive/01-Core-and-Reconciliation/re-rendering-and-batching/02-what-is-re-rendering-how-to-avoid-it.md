@@ -16,77 +16,72 @@ Re-renders are normal and fast in most cases. However, **unnecessary re-renders*
 
 #### 1. React.memo
 
-* **Concept:** Wraps a functional component to make it a "pure" component. React skips re-rendering the wrapped component if its incoming props have not changed according to a shallow equality check (`===`).
-* **Example:**
+- **Concept:** Wraps a functional component to make it a "pure" component. React skips re-rendering the wrapped component if its incoming props have not changed according to a shallow equality check (`===`).
+- **Example:**
 
-```jsx
+```js
 const UserCard = React.memo(function UserCard({ name }) {
   return <div>{name}</div>;
 });
-
 ```
 
 #### 2. useMemo
 
-* **Concept:** Caches (memoizes) the **result of a calculation** across renders so heavy logic isn't re-run on every render cycle.
-* **Example:**
+- **Concept:** Caches (memoizes) the **result of a calculation** across renders so heavy logic isn't re-run on every render cycle.
+- **Example:**
 
-```jsx
+```js
 // Calculates filteredList ONLY when 'items' or 'filter' changes
 const filteredList = useMemo(() => {
-  return items.filter(item => item.category === filter);
+  return items.filter((item) => item.category === filter);
 }, [items, filter]);
-
 ```
 
 #### 3. useCallback
 
-* **Concept:** Caches a **function instance** across renders. It prevents creating a new function reference on every re-render, keeping prop references stable when passed to child components.
-* **Example:**
+- **Concept:** Caches a **function instance** across renders. It prevents creating a new function reference on every re-render, keeping prop references stable when passed to child components.
+- **Example:**
 
-```jsx
+```js
 const handleClick = useCallback(() => {
-  console.log('Clicked');
+  console.log("Clicked");
 }, []); // Stable function reference across renders
-
 ```
 
 #### 4. Stable Props
 
-* **Concept:** Ensuring that props passed to memoized children maintain the same reference across renders. If a prop reference changes (even if the values inside are identical), `React.memo` will consider it a prop change and re-render.
+- **Concept:** Ensuring that props passed to memoized children maintain the same reference across renders. If a prop reference changes (even if the values inside are identical), `React.memo` will consider it a prop change and re-render.
 
 #### 5. Avoid Inline Functions or Objects
 
-* **Problem:** In React, `{}` and `() => {}` create **new memory references on every single render**.
+- **Problem:** In React, `{}` and `() => {}` create **new memory references on every single render**.
 
-```jsx
+```js
 // BAD: Creates a new object reference on every render
-<Child style={{ color: 'red' }} onClick={() => doSomething()} />
-
+<Child style={{ color: "red" }} onClick={() => doSomething()} />
 ```
 
-* **Solution:** Move objects outside the component (if static) or wrap inline functions/objects with `useCallback` or `useMemo`.
+- **Solution:** Move objects outside the component (if static) or wrap inline functions/objects with `useCallback` or `useMemo`.
 
-```jsx
+```js
 // GOOD: Static object outside component
-const BUTTON_STYLE = { color: 'red' };
+const BUTTON_STYLE = { color: "red" };
 
 function Parent() {
   const handleClick = useCallback(() => doSomething(), []);
   return <Child style={BUTTON_STYLE} onClick={handleClick} />;
 }
-
 ```
 
 #### 6. Split Large Components into Smaller Ones
 
-* **Concept:** Moving rapidly changing state down into small, localized sub-components prevents the parent (and its other sibling components) from re-rendering unnecessarily.
-* **Example:**
+- **Concept:** Moving rapidly changing state down into small, localized sub-components prevents the parent (and its other sibling components) from re-rendering unnecessarily.
+- **Example:**
 
-```jsx
+```js
 // BAD: Typing in input causes the ENTIRE page/tree to re-render
 function Page() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
   return (
     <div>
       <input value={text} onChange={(e) => setText(e.target.value)} />
@@ -98,7 +93,7 @@ function Page() {
 
 // GOOD: Move state down into a self-contained Input component
 function SearchInput() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
   return <input value={text} onChange={(e) => setText(e.target.value)} />;
 }
 
@@ -111,5 +106,4 @@ function Page() {
     </div>
   );
 }
-
 ```

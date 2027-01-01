@@ -2,7 +2,7 @@
 
 `React.lazy` takes a function that returns a dynamic `import()` and returns a component that resolves lazily:
 
-```jsx
+```js
 const SettingsPanel = React.lazy(() => import("./SettingsPanel"));
 ```
 
@@ -12,9 +12,9 @@ The import itself is what triggers the bundler (webpack/Vite/Rollup) to split `S
 
 `React.lazy` only works with default exports — if your module uses named exports, you need a small wrapper:
 
-```jsx
+```js
 const Chart = React.lazy(() =>
-  import("./Chart").then((module) => ({ default: module.Chart }))
+  import("./Chart").then((module) => ({ default: module.Chart })),
 );
 ```
 

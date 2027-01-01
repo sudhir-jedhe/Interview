@@ -270,9 +270,7 @@ describe("Greeting component", () => {
   it("should display the welcome message", () => {
     render(<Greeting name="Sudhir" />);
 
-    expect(
-      screen.getByText("Welcome, Sudhir")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Welcome, Sudhir")).toBeInTheDocument();
   });
 });
 ```
@@ -380,9 +378,7 @@ import { expect, it } from "vitest";
 it("should display Login button", () => {
   render(<LoginButton />);
 
-  expect(
-    screen.getByRole("button", { name: "Login" })
-  ).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Login" })).toBeInTheDocument();
 });
 ```
 
@@ -401,7 +397,7 @@ Suppose your banking application calls an API to retrieve transaction history.
 API:
 
 ```javascript
-GET /api/transactions
+GET / api / transactions;
 ```
 
 Expected response:
@@ -439,7 +435,7 @@ export async function getTransactions() {
 
 ### **Step 2: Create React component**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 import { getTransactions } from "./transactionService";
 
@@ -487,7 +483,7 @@ import TransactionList from "./TransactionList";
 import { getTransactions } from "./transactionService";
 
 vi.mock("./transactionService", () => ({
-  getTransactions: vi.fn()
+  getTransactions: vi.fn(),
 }));
 
 it("should display transactions", async () => {
@@ -495,15 +491,13 @@ it("should display transactions", async () => {
     {
       id: 1,
       description: "Salary Credit",
-      amount: 50000
-    }
+      amount: 50000,
+    },
   ]);
 
   render(<TransactionList />);
 
-  expect(
-    await screen.findByText("Salary Credit: 50000")
-  ).toBeInTheDocument();
+  expect(await screen.findByText("Salary Credit: 50000")).toBeInTheDocument();
 });
 ```
 
@@ -516,4 +510,3 @@ it("should display transactions", async () => {
 API mocking means simulating backend responses without making actual network requests.
 
 There are three common approaches:
-

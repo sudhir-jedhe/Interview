@@ -4,8 +4,8 @@
 
 ## Basic usage
 
-```jsx
-import { useSelector } from 'react-redux';
+```js
+import { useSelector } from "react-redux";
 
 function CartBadge() {
   const itemCount = useSelector((state) => state.cart.items.length);
@@ -17,9 +17,9 @@ function CartBadge() {
 
 ## How the "differs" check works: reference equality by default
 
-By default, `useSelector` compares the previous and new selector results using **strict reference equality** (`===`), the same as `Object.is`. This is fast (`O(1)`, no deep traversal) but means the selector's *return value's identity* matters, not just its logical content.
+By default, `useSelector` compares the previous and new selector results using **strict reference equality** (`===`), the same as `Object.is`. This is fast (`O(1)`, no deep traversal) but means the selector's _return value's identity_ matters, not just its logical content.
 
-```jsx
+```js
 // Fine: primitives compare by value, so this only "changes" when the count actually changes
 const count = useSelector((state) => state.cart.items.length);
 
@@ -30,15 +30,21 @@ const items = useSelector((state) => state.cart.items.map((i) => i.name));
 
 ## The referential-equality gotcha, explained
 
-If a selector returns a **newly constructed object or array** (via `.map`, `.filter`, a spread, an object literal `{...}`), that return value is a *new reference* every time the selector runs — even if its contents are identical to last time. Since `useSelector`'s default comparison is `===`, a new reference always looks "different," so the component re-renders on **every single dispatch anywhere in the app**, not just dispatches relevant to this data. This is one of the most common real-world Redux performance bugs, and it's silent — nothing errors, the component just re-renders far more than it needs to.
+If a selector returns a **newly constructed object or array** (via `.map`, `.filter`, a spread, an object literal `{...}`), that return value is a _new reference_ every time the selector runs — even if its contents are identical to last time. Since `useSelector`'s default comparison is `===`, a new reference always looks "different," so the component re-renders on **every single dispatch anywhere in the app**, not just dispatches relevant to this data. This is one of the most common real-world Redux performance bugs, and it's silent — nothing errors, the component just re-renders far more than it needs to.
 
-```jsx
+```js
 // BAD: derives a new array every render → component re-renders on every dispatch
 function ExpensiveList() {
   const activeItemNames = useSelector((state) =>
-    state.cart.items.filter((i) => i.active).map((i) => i.name)
+    state.cart.items.filter((i) => i.active).map((i) => i.name),
   );
-  return <ul>{activeItemNames.map((name) => <li key={name}>{name}</li>)}</ul>;
+  return (
+    <ul>
+      {activeItemNames.map((name) => (
+        <li key={name}>{name}</li>
+      ))}
+    </ul>
+  );
 }
 ```
 
@@ -47,11 +53,11 @@ function ExpensiveList() {
 1. **Select primitives / already-stable references** where possible — select the raw array (`state.cart.items`) and do filtering/mapping in the component body or via `useMemo`, rather than inside the selector.
 2. **Pass a custom equality function** as `useSelector`'s second argument — commonly `shallowEqual` from `react-redux`, which compares one level deep instead of by reference:
 
-   ```jsx
-   import { useSelector, shallowEqual } from 'react-redux';
+   ```js
+   import { useSelector, shallowEqual } from "react-redux";
    const activeItemNames = useSelector(
      (state) => state.cart.items.filter((i) => i.active).map((i) => i.name),
-     shallowEqual
+     shallowEqual,
    );
    ```
 
@@ -61,7 +67,7 @@ function ExpensiveList() {
 
 It's idiomatic — and often better for performance — to call `useSelector` multiple times for multiple independent pieces of state, rather than one call selecting a large object:
 
-```jsx
+```js
 // Preferred: narrow, independent selections
 const name = useSelector((state) => state.user.name);
 const itemCount = useSelector((state) => state.cart.items.length);

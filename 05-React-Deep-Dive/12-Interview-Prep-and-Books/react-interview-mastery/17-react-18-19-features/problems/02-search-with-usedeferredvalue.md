@@ -6,11 +6,13 @@ Rebuild the same responsive search box from the `useTransition` version, but usi
 
 ## Solution
 
-```jsx
+```js
 import { useState, useDeferredValue, useMemo } from "react";
 
 function expensiveFilter(items, query) {
-  return items.filter((item) => item.toLowerCase().includes(query.toLowerCase()));
+  return items.filter((item) =>
+    item.toLowerCase().includes(query.toLowerCase()),
+  );
 }
 
 export default function SearchWithDeferredValue({ items }) {
@@ -26,7 +28,7 @@ export default function SearchWithDeferredValue({ items }) {
   // deferredQuery (or items) actually changes.
   const filteredItems = useMemo(
     () => expensiveFilter(items, deferredQuery),
-    [items, deferredQuery]
+    [items, deferredQuery],
   );
 
   return (
@@ -36,7 +38,9 @@ export default function SearchWithDeferredValue({ items }) {
         onChange={(e) => setInputValue(e.target.value)}
         placeholder="Search…"
       />
-      {isStale && <span style={{ marginLeft: 8, color: "#888" }}>updating…</span>}
+      {isStale && (
+        <span style={{ marginLeft: 8, color: "#888" }}>updating…</span>
+      )}
       <ul style={{ opacity: isStale ? 0.6 : 1 }}>
         {filteredItems.map((item) => (
           <li key={item}>{item}</li>
@@ -55,11 +59,11 @@ export default function SearchWithDeferredValue({ items }) {
 
 ## useTransition vs. useDeferredValue, compared directly
 
-| Aspect | `useTransition` version | `useDeferredValue` version |
-| --- | --- | --- |
-| What's wrapped | The `setFilteredItems` state update, explicitly | The `inputValue` itself — no second state variable needed |
-| Who must own the state | You need to own and call the setter for the derived state | Works even if the "current" value came from a prop you don't control |
-| Loading signal | `isPending` (built-in boolean) | You derive it yourself (`value !== deferredValue`) |
-| Code shape | Two states (`inputValue`, `filteredItems`) + a transition-wrapped setter | One state (`inputValue`) + one derived value; less state to keep in sync |
+| Aspect                 | `useTransition` version                                                  | `useDeferredValue` version                                               |
+| ---------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| What's wrapped         | The `setFilteredItems` state update, explicitly                          | The `inputValue` itself — no second state variable needed                |
+| Who must own the state | You need to own and call the setter for the derived state                | Works even if the "current" value came from a prop you don't control     |
+| Loading signal         | `isPending` (built-in boolean)                                           | You derive it yourself (`value !== deferredValue`)                       |
+| Code shape             | Two states (`inputValue`, `filteredItems`) + a transition-wrapped setter | One state (`inputValue`) + one derived value; less state to keep in sync |
 
 For this exact scenario — you own the input's state and the setter that drives the expensive work — either works. Reach for `useTransition` when you're the one triggering the update (e.g., in an event handler) and want an explicit pending flag; reach for `useDeferredValue` when the value flows in from somewhere you don't control (a prop, context, or a value from a parent), since there's no setter there to wrap in `startTransition`.

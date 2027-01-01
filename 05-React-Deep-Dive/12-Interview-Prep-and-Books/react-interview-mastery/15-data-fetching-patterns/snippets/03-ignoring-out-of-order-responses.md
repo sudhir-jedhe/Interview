@@ -1,6 +1,6 @@
 # Ignoring Out-of-Order Responses With a Cancelled Flag
 
-```jsx
+```js
 function Price({ symbol }) {
   const [price, setPrice] = useState(null);
 

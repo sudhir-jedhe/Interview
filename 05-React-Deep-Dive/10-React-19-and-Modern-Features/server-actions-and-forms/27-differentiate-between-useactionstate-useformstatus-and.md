@@ -22,7 +22,7 @@ Here is a breakdown of their differences, responsibilities, and use cases.
 
 `useActionState` wraps an async action function. It tracks whether the action is running (`isPending`), automatically passes `FormData` to your action function, and captures whatever return value or error object the action produces (`state`).
 
-```tsx
+```js
 import { useActionState } from 'react';
 
 // Action function receives previous state and submitted FormData
@@ -60,7 +60,7 @@ export function ProfileForm() {
 
 > ⚠️ **Key Rule:** `useFormStatus` must be called in a component that is a **child** of the `<form>`, not in the component that renders the `<form>` tag itself.
 
-```tsx
+```js
 import { useFormStatus } from 'react-dom';
 
 // Child component nested inside a parent <form>
@@ -92,9 +92,9 @@ export function AppForm({ action }: { action: (data: FormData) => Promise<void> 
 
 ### C. `useOptimistic`: Instant UI Updates with Auto-Rollback
 
-`useOptimistic` allows you to immediately reflect user actions in the UI *before* the network request completes. If the server request succeeds, the temporary state transitions smoothly into the real state. If it fails, React automatically **rolls back** the temporary UI change.
+`useOptimistic` allows you to immediately reflect user actions in the UI _before_ the network request completes. If the server request succeeds, the temporary state transitions smoothly into the real state. If it fails, React automatically **rolls back** the temporary UI change.
 
-```tsx
+```js
 import { useOptimistic, useActionState } from 'react';
 
 export function CommentList({ comments, addCommentAction }: { comments: string[]; addCommentAction: any }) {
@@ -106,10 +106,10 @@ export function CommentList({ comments, addCommentAction }: { comments: string[]
 
   const handleSubmit = async (formData: FormData) => {
     const text = formData.get('comment') as string;
-    
+
     // 1. Instantly append to UI before network request finishes
     addOptimisticComment(text);
-    
+
     // 2. Execute actual background action (auto-rolls back if this throws/fails)
     await addCommentAction(formData);
   };

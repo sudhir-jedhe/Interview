@@ -29,9 +29,9 @@ Because they have no memory (no state) and produce the same output every time gi
 
 ### Example
 
-Here is a classic example of a stateless component. It doesn't know *why* the button is clicked or *how* the count changes; it simply receives data and callbacks via props:
+Here is a classic example of a stateless component. It doesn't know _why_ the button is clicked or _how_ the count changes; it simply receives data and callbacks via props:
 
-```jsx
+```js
 // Stateless Component (Presentational)
 function Button({ label, onClick, disabled }) {
   return (
@@ -67,7 +67,7 @@ Because they hold data that changes over time, stateful components handle user i
 
 Here is a classic stateful component that manages its own counter state and passes data down:
 
-```jsx
+```js
 import { useState } from "react";
 import StatelessButton from "./StatelessButton"; // A stateless child component
 
@@ -100,7 +100,7 @@ For modern React applications, **TypeScript** is the absolute gold standard and 
 - **How it works:** You define an `interface` or `type` for your component props, and TypeScript enforces them instantly.
 - **Example:**
 
-```tsx
+```js
 interface UserCardProps {
   username: string;
   age?: number; // Optional prop
@@ -132,7 +132,7 @@ If you are working in a pure JavaScript (`.jsx`) codebase where TypeScript is no
 - **How it works:** You attach a `propTypes` object to your component to specify expected types and requirements.
 - **Example:**
 
-```jsx
+```js
 import PropTypes from "prop-types";
 
 export default function UserCard({ username, age, isActive }) {

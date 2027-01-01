@@ -8,9 +8,9 @@ You're handed this homepage, with a Lighthouse report showing:
 - LCP element: the hero `<Image>`
 - CLS: 0.02 (fine)
 
-```jsx
+```js
 // app/page.jsx — BROKEN
-import Image from 'next/image';
+import Image from "next/image";
 
 export default function HomePage() {
   return (
@@ -24,9 +24,27 @@ export default function HomePage() {
         />
       </div>
       <section className="grid grid-cols-3 gap-4 mt-8">
-        <Image src="/f1.jpg" alt="Feature 1" width={400} height={300} priority />
-        <Image src="/f2.jpg" alt="Feature 2" width={400} height={300} priority />
-        <Image src="/f3.jpg" alt="Feature 3" width={400} height={300} priority />
+        <Image
+          src="/f1.jpg"
+          alt="Feature 1"
+          width={400}
+          height={300}
+          priority
+        />
+        <Image
+          src="/f2.jpg"
+          alt="Feature 2"
+          width={400}
+          height={300}
+          priority
+        />
+        <Image
+          src="/f3.jpg"
+          alt="Feature 3"
+          width={400}
+          height={300}
+          priority
+        />
       </section>
     </main>
   );
@@ -54,9 +72,9 @@ bandwidth with the actual hero image, working against it rather than
 helping, on top of losing their lazy-loading benefit for content the user
 may not scroll to immediately.
 
-```jsx
+```js
 // app/page.jsx — FIXED
-import Image from 'next/image';
+import Image from "next/image";
 
 export default function HomePage() {
   return (

@@ -6,7 +6,7 @@ Build a minimal CMS-like flow: a `/posts` page listing posts fetched with a `'po
 
 ## Solution
 
-```tsx
+```js
 // app/posts/page.tsx
 async function getPosts() {
   const res = await fetch('https://cms.example.com/posts', {
@@ -31,7 +31,7 @@ export default async function PostsPage() {
 }
 ```
 
-```tsx
+```js
 // app/posts/actions.ts
 'use server'
 
@@ -52,7 +52,7 @@ export async function updatePostTitle(postId: string, newTitle: string) {
 }
 ```
 
-```tsx
+```js
 // app/posts/EditTitleForm.tsx
 'use client'
 

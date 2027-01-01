@@ -42,12 +42,12 @@ Styled Components supports dynamic styling through props, but excessive dynamic 
 
 ```javascript
 const Button = styled.button`
-  background: ${props =>
+  background: ${(props) =>
     props.status === "success"
       ? "green"
       : props.status === "error"
-      ? "red"
-      : "gray"};
+        ? "red"
+        : "gray"};
 `;
 ```
 
@@ -61,11 +61,7 @@ const Button = styled.button`
 `;
 
 function MyButton({ color }) {
-  return (
-    <Button style={{ "--button-color": color }}>
-      Submit
-    </Button>
-  );
+  return <Button style={{ "--button-color": color }}>Submit</Button>;
 }
 ```
 
@@ -106,7 +102,7 @@ Example:
 }
 ```
 
-```jsx
+```js
 import styles from "./Dashboard.module.css";
 
 function Dashboard() {
@@ -136,11 +132,7 @@ const TransactionRow = styled.div`
 `;
 
 function Transaction({ transaction }) {
-  return (
-    <TransactionRow>
-      {transaction.description}
-    </TransactionRow>
-  );
+  return <TransactionRow>{transaction.description}</TransactionRow>;
 }
 ```
 
@@ -175,8 +167,8 @@ const theme = {
   colors: {
     primary: "#2563eb",
     background: "#ffffff",
-    text: "#222222"
-  }
+    text: "#222222",
+  },
 };
 
 const Container = styled.div`

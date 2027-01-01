@@ -40,7 +40,7 @@ It avoids main-thread layout thrashing, doesn't require scroll event debouncing,
 This hook abstracts the `IntersectionObserver` logic and cleans up memory automatically to prevent leaks.
 
 ```typescript
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useCallback } from "react";
 
 interface UseInfiniteScrollOptions {
   isLoading: boolean;
@@ -55,7 +55,7 @@ export function useInfiniteScroll({
   hasNextPage,
   onLoadMore,
   threshold = 1.0,
-  rootMargin = '200px', // Pre-fetch 200px before reaching the end for instant loading
+  rootMargin = "200px", // Pre-fetch 200px before reaching the end for instant loading
 }: UseInfiniteScrollOptions) {
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
@@ -72,7 +72,7 @@ export function useInfiniteScroll({
         onLoadMore();
       }
     },
-    [isLoading, hasNextPage, onLoadMore]
+    [isLoading, hasNextPage, onLoadMore],
   );
 
   useEffect(() => {
@@ -104,7 +104,6 @@ export function useInfiniteScroll({
 
   return { sentinelRef };
 }
-
 ```
 
 ---
@@ -113,7 +112,7 @@ export function useInfiniteScroll({
 
 Here is the implementation integrating our custom hook, featuring loading skeletons and an end-of-list indicator.
 
-```tsx
+```js
 import React, { useState, useCallback } from 'react';
 import { useInfiniteScroll } from './useInfiniteScroll';
 
@@ -223,6 +222,6 @@ export const InfiniteList: React.FC = () => {
 
 ## Key Performance Advantages
 
-1. **`rootMargin: '300px'` (Perceived Zero Latency):** Setting a negative or positive `rootMargin` tells `IntersectionObserver` to trigger `onLoadMore()` *before* the user actually scrolls to the very bottom. By pre-fetching 300px ahead, users experience seamless scrolling without seeing loading spinners.
+1. **`rootMargin: '300px'` (Perceived Zero Latency):** Setting a negative or positive `rootMargin` tells `IntersectionObserver` to trigger `onLoadMore()` _before_ the user actually scrolls to the very bottom. By pre-fetching 300px ahead, users experience seamless scrolling without seeing loading spinners.
 2. **Main-Thread Optimization:** Unlike scroll event listeners that execute on every scroll pixel movement (requiring main-thread CPU time), `IntersectionObserver` is managed directly by the browser's render pipeline asynchronously.
 3. **Automatic Cleanup:** Disconnecting the observer on component unmount guarantees no lingering callbacks or memory leaks in React.

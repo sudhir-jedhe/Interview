@@ -11,7 +11,7 @@ Wrapping the reset logic in **`startTransition`** coordinates the boundary reset
 
 #### The Pattern: Synchronized Retry with `startTransition`
 
-```tsx
+```js
 'use client';
 
 import { useState, useTransition, Suspense } from 'react';
@@ -56,8 +56,8 @@ export function ProfileSection({ initialPromise }: { initialPromise: Promise<Use
 
 ```
 
-* **Without `startTransition`:** Resetting the boundary causes it to immediately mount the child, suspend on the pending promise, and aggressively flash the `<Suspense>` skeleton.
-* **With `startTransition`:** React treats the retry as a concurrent transition. The error UI stays visible with `isPending: true` until the new promise resolves, swapping to the fulfilled component seamlessly.
+- **Without `startTransition`:** Resetting the boundary causes it to immediately mount the child, suspend on the pending promise, and aggressively flash the `<Suspense>` skeleton.
+- **With `startTransition`:** React treats the retry as a concurrent transition. The error UI stays visible with `isPending: true` until the new promise resolves, swapping to the fulfilled component seamlessly.
 
 ---
 
@@ -82,7 +82,7 @@ In React 19, error logging is overhauled. Instead of relying on `window.onerror`
 
 #### Root Configuration Setup
 
-```tsx
+```js
 // index.tsx / main.tsx
 import { createRoot } from 'react-dom/client';
 import App from './App';

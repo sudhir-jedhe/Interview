@@ -2,7 +2,7 @@
 
 The App Router collapses data fetching into the component itself: a Server Component can be an `async function` that `await`s whatever it needs and returns JSX, with no separate exported function required. This replaces both the Pages Router's `getServerSideProps`/`getStaticProps` and the classic client-side pattern of `useEffect` + `useState` + a loading flag.
 
-```tsx
+```js
 // app/orders/page.tsx
 export default async function OrdersPage() {
   const res = await fetch('https://api.example.com/orders')
@@ -20,16 +20,18 @@ export default async function OrdersPage() {
 
 Compare this to the `useEffect` pattern it replaces:
 
-```tsx
+```js
 // The old client-side way — no longer necessary for this use case
-'use client'
+"use client";
 function OrdersPage() {
-  const [orders, setOrders] = useState(null)
+  const [orders, setOrders] = useState(null);
   useEffect(() => {
-    fetch('/api/orders').then((r) => r.json()).then(setOrders)
-  }, [])
-  if (!orders) return <p>Loading…</p>
-  return <ul>{/* ... */}</ul>
+    fetch("/api/orders")
+      .then((r) => r.json())
+      .then(setOrders);
+  }, []);
+  if (!orders) return <p>Loading…</p>;
+  return <ul>{/* ... */}</ul>;
 }
 ```
 

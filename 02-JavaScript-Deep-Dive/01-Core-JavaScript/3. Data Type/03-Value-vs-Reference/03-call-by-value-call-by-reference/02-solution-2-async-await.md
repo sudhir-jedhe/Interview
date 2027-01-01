@@ -50,7 +50,7 @@ Remember that `const` prevents reassignment of a variable, not mutation of the o
 
 ```javascript
 const user = {
-  name: "Alex"
+  name: "Alex",
 };
 
 user.name = "John"; // Allowed
@@ -64,17 +64,13 @@ user.name = "John"; // Allowed
 
 Incorrect approach:
 
-```jsx
+```js
 function UserProfile({ user }) {
   const updateCity = () => {
     user.address.city = "Mumbai";
   };
 
-  return (
-    <button onClick={updateCity}>
-      Update City
-    </button>
-  );
+  return <button onClick={updateCity}>Update City</button>;
 }
 ```
 
@@ -82,24 +78,24 @@ This mutates the original object received through props.
 
 Correct approach using immutable updates:
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function UserProfile() {
   const [user, setUser] = useState({
     name: "Alex",
     address: {
-      city: "Pune"
-    }
+      city: "Pune",
+    },
   });
 
   const updateCity = () => {
-    setUser(previousUser => ({
+    setUser((previousUser) => ({
       ...previousUser,
       address: {
         ...previousUser.address,
-        city: "Mumbai"
-      }
+        city: "Mumbai",
+      },
     }));
   };
 
@@ -108,9 +104,7 @@ function UserProfile() {
       <h3>{user.name}</h3>
       <p>{user.address.city}</p>
 
-      <button onClick={updateCity}>
-        Update City
-      </button>
+      <button onClick={updateCity}>Update City</button>
     </div>
   );
 }

@@ -4,9 +4,8 @@ Let's go through both versions of your code and explain the behavior, especially
 
 ```javascript
 function test() {
-  const a = b = c = "Sudhir";
+  const a = (b = c = "Sudhir");
   // Declaring b and c globally (implicitly)
-
 }
 
 test();
@@ -135,9 +134,9 @@ ReferenceError: score is not defined
 To avoid the error, you need to **declare** the `score` variable **before** you use it:
 
 ```javascript
-var score = 100;          // Declare and initialize score first
+var score = 100; // Declare and initialize score first
 var finalScore = 1 + score; // Now `score` is defined, and this will work
-console.log(finalScore);  // Logs 101
+console.log(finalScore); // Logs 101
 ```
 
 ### Key Points
@@ -149,7 +148,7 @@ console.log(finalScore);  // Logs 101
 
 When you try to access a variable that hasn't been declared yet, you get a `ReferenceError` because it doesn't exist in memory. If the variable is declared but not initialized, it will have a value of `undefined`, but in your case, the variable `score` was never declared at all, causing the error.
 
-**********************************
+---
 
 # **2.7 Undeclared Variables in JavaScript – Senior JavaScript / React Interview Preparation**
 
@@ -174,7 +173,7 @@ There are also a few technical inaccuracies in the supplied explanation that are
 
 ```js
 function test() {
-  const a = b = c = "Sudhir";
+  const a = (b = c = "Sudhir");
 }
 
 test();
@@ -199,7 +198,7 @@ string
 Consider this statement:
 
 ```js
-const a = b = c = "Sudhir";
+const a = (b = c = "Sudhir");
 ```
 
 JavaScript evaluates assignment expressions from right to left.
@@ -207,7 +206,7 @@ JavaScript evaluates assignment expressions from right to left.
 Conceptually, it behaves like:
 
 ```js
-const a = (b = (c = "Sudhir"));
+const a = (b = c = "Sudhir");
 ```
 
 Execution:
@@ -358,7 +357,7 @@ Consider:
 "use strict";
 
 function test() {
-  const a = b = c = "Sudhir";
+  const a = (b = c = "Sudhir");
 }
 
 test();
@@ -727,7 +726,7 @@ These check properties of the global object, not all lexical bindings.
 
 Consider a React component:
 
-```jsx
+```js
 function ProductList() {
   function calculateTotal() {
     total = 1000;
@@ -735,11 +734,7 @@ function ProductList() {
     return total;
   }
 
-  return (
-    <button onClick={calculateTotal}>
-      Calculate Total
-    </button>
-  );
+  return <button onClick={calculateTotal}>Calculate Total</button>;
 }
 ```
 
@@ -751,7 +746,7 @@ Modern React application code is generally executed in strict-mode contexts, inc
 
 ### **Correct approach 1: Local variable**
 
-```jsx
+```js
 function ProductList() {
   function calculateTotal() {
     const total = 1000;
@@ -759,11 +754,7 @@ function ProductList() {
     return total;
   }
 
-  return (
-    <button onClick={calculateTotal}>
-      Calculate Total
-    </button>
-  );
+  return <button onClick={calculateTotal}>Calculate Total</button>;
 }
 ```
 
@@ -771,7 +762,7 @@ function ProductList() {
 
 If the total must appear in the UI:
 
-```jsx
+```js
 import { useState } from "react";
 
 function ProductList() {
@@ -785,9 +776,7 @@ function ProductList() {
     <div>
       <p>Total: {total}</p>
 
-      <button onClick={calculateTotal}>
-        Calculate Total
-      </button>
+      <button onClick={calculateTotal}>Calculate Total</button>
     </div>
   );
 }
@@ -855,7 +844,7 @@ No. In classic browser scripts, top-level `var` creates a global object property
 **1. What happens in non-strict classic browser JavaScript?**
 
 function test() {\
-  x = 100;\
+ x = 100;\
 }\
 test();\
 console.log(window\.x);
@@ -894,7 +883,7 @@ The var binding is initialized to undefined before execution, so 1 + undefined e
 
 "use strict";\
 function test() {\
-  x = 100;\
+ x = 100;\
 }\
 test();
 

@@ -16,7 +16,6 @@ In `app/globals.css`, configure responsive height clamps and aspect tokens insid
   --min-h-hero: clamp(26rem, 20rem + 25vw, 42rem); /* 416px to 672px */
   --max-h-hero: clamp(36rem, 30rem + 30vw, 56rem); /* 576px to 896px */
 }
-
 ```
 
 ---
@@ -30,7 +29,7 @@ This component:
 3. Uses relative z-indexed content layers to keep text legible and interactive.
 4. Includes an overlay gradient that protects WCAG contrast ratios.
 
-```tsx
+```js
 // components/HeroVideoBanner.tsx
 import * as React from "react";
 import Image from "next/image";
@@ -56,11 +55,11 @@ export function HeroVideoBanner({
 }: HeroVideoBannerProps) {
   return (
     <section className="relative w-full overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-950 aspect-[21/9] min-h-[var(--min-h-hero)] max-h-[var(--max-h-hero)] flex items-center shadow-2xl">
-      
+
       {/* ------------------------------------------------------------------ */}
       {/* 1. ACCESSIBLE MEDIA LAYER (Video vs Reduced-Motion Poster)          */}
       {/* ------------------------------------------------------------------ */}
-      
+
       {/* Dynamic Video: Hidden when user prefers reduced motion */}
       <video
         autoPlay
@@ -88,16 +87,16 @@ export function HeroVideoBanner({
       </div>
 
       {/* Contrast Overlay Gradients: Guarantees WCAG AAA text contrast */}
-      <div 
-        aria-hidden="true" 
-        className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-transparent dark:from-black/95 dark:via-black/75 dark:to-black/30 pointer-events-none" 
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-transparent dark:from-black/95 dark:via-black/75 dark:to-black/30 pointer-events-none"
       />
 
       {/* ------------------------------------------------------------------ */}
       {/* 2. FOREGROUND CONTENT LAYER                                        */}
       {/* ------------------------------------------------------------------ */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10 py-12 flex flex-col justify-center gap-6">
-        
+
         {/* Category / Release Badge */}
         {badgeText && (
           <div className="inline-flex items-center gap-2 self-start rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-300 backdrop-blur-md">
@@ -143,7 +142,7 @@ export function HeroVideoBanner({
 
 ### Step 3: Implement on an Adaptive Page
 
-```tsx
+```js
 // app/page.tsx
 import { HeroVideoBanner } from "@/components/HeroVideoBanner";
 
@@ -160,7 +159,6 @@ export default function HomePage() {
     </main>
   );
 }
-
 ```
 
 ---
@@ -184,7 +182,9 @@ test.describe("Hero Video Banner Accessibility", () => {
     await expect(video).toHaveAttribute("muted");
   });
 
-  test("hides video and renders fallback poster image when reduced-motion is active", async ({ page }) => {
+  test("hides video and renders fallback poster image when reduced-motion is active", async ({
+    page,
+  }) => {
     // 1. Emulate prefers-reduced-motion: reduce
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
@@ -199,14 +199,13 @@ test.describe("Hero Video Banner Accessibility", () => {
     await expect(poster).toBeVisible();
   });
 });
-
 ```
 
 ---
 
 ### Summary Checklist for Video Hero Banners
 
-* **`aspect-[21/9]` + `min-h`/`max-h`:** Keeps the banner cinematic on desktop while preventing vertical collapsing on narrow mobile viewports.
-* **`motion-reduce:hidden`:** Disables autoplaying visual motion for vestibular motion-sensitive users.
-* **`aria-hidden="true"` & `tabIndex={-1}`:** Keeps purely decorative background video streams out of screen reader reading flows and keyboard navigation order.
-* **Double Contrast Protection:** Combines a directional linear gradient (`bg-gradient-to-r`) with a dark base background (`bg-slate-950`) to keep text readable even before the video loads.
+- **`aspect-[21/9]` + `min-h`/`max-h`:** Keeps the banner cinematic on desktop while preventing vertical collapsing on narrow mobile viewports.
+- **`motion-reduce:hidden`:** Disables autoplaying visual motion for vestibular motion-sensitive users.
+- **`aria-hidden="true"` & `tabIndex={-1}`:** Keeps purely decorative background video streams out of screen reader reading flows and keyboard navigation order.
+- **Double Contrast Protection:** Combines a directional linear gradient (`bg-gradient-to-r`) with a dark base background (`bg-slate-950`) to keep text readable even before the video loads.

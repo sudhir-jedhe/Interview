@@ -4,8 +4,11 @@ You're building a design-system `<TextField>` component (which internally render
 
 **Approach:** Use `forwardRef` + `useImperativeHandle` to expose only a `focus()` method, hiding the internal markup entirely:
 
-```jsx
-const TextField = forwardRef(function TextField({ label, error, ...inputProps }, ref) {
+```js
+const TextField = forwardRef(function TextField(
+  { label, error, ...inputProps },
+  ref,
+) {
   const inputRef = useRef(null);
   useImperativeHandle(ref, () => ({
     focus: () => inputRef.current.focus(),

@@ -1,26 +1,20 @@
 # React Example (Accessible Accordion)
 
-```jsx
+```js
 function Accordion() {
-  const [open, setOpen] =
-    useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
     <>
       <button
         aria-expanded={open}
         aria-controls="panel"
-        onClick={() =>
-          setOpen(!open)
-        }
+        onClick={() => setOpen(!open)}
       >
         Show Details
       </button>
 
-      <div
-        id="panel"
-        hidden={!open}
-      >
+      <div id="panel" hidden={!open}>
         Content Here
       </div>
     </>
@@ -28,5 +22,4 @@ function Accordion() {
 }
 ```
 
-***
-
+---

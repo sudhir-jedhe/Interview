@@ -40,17 +40,16 @@ A production-focused code review guide and refactoring reference addressing arch
 
 **The Problem:** React relies on the `key` prop during the reconciliation algorithm to determine whether an item in an array should be re-rendered, moved, or completely unmounted. When using the array index, adding or removing items shifts the indices of all subsequent elements. Any internal state (input focus, uncontrolled field values, CSS animations) held by child components will stick to the index rather than the logical item, leading to subtle state corruption.
 
-```jsx
+```js
 // ❌ Anti-pattern: Index breaks state on reorder, filter, or delete
-{users.map((user, index) => (
-  <UserCard key={index} user={user} />
-))}
+{
+  users.map((user, index) => <UserCard key={index} user={user} />);
+}
 
 // ✅ Clean pattern: Unique, stable identifier from the data source
-{users.map((user) => (
-  <UserCard key={user.id} user={user} />
-))}
-
+{
+  users.map((user) => <UserCard key={user.id} user={user} />);
+}
 ```
 
 > **Edge-Case Rule:** Array indices are acceptable **only** if the list is strictly static (never reordered, filtered, inserted into, or deleted from) and items carry no local state. If items lack an ID and the list is dynamic, generate unique IDs at data-ingestion time (e.g., using `crypto.randomUUID()`), never inside the render loop.
@@ -61,7 +60,7 @@ A production-focused code review guide and refactoring reference addressing arch
 
 **The Problem:** Storing business logic, sub-views, modal dialogs, and layout markup in a single multi-hundred-line file causes maintainability bottlenecks and severe performance degradation. Every state change inside the file (e.g., typing in a filter field) forces the entire monster component and its un-memoized descendants to re-render.
 
-```jsx
+```js
 // ❌ Anti-pattern: 1200+ line monolith handling layout, data, and presentation
 export default function Dashboard() {
   const [filters, setFilters] = useState({});
@@ -94,8 +93,8 @@ export default function Dashboard() {
 
 **Benefits of Decomposition:**
 
-* **Render Isolation:** Filter keystrokes only re-render `<DashboardFilters/>` and `<DashboardTable/>`, leaving `<DashboardHeader/>` and `<DashboardStats/>` untouched.
-* **Test Isolation:** Unit-test individual features without mocking the entire dashboard environment.
+- **Render Isolation:** Filter keystrokes only re-render `<DashboardFilters/>` and `<DashboardTable/>`, leaving `<DashboardHeader/>` and `<DashboardStats/>` untouched.
+- **Test Isolation:** Unit-test individual features without mocking the entire dashboard environment.
 
 ---
 
@@ -103,11 +102,11 @@ export default function Dashboard() {
 
 **The Problem:** Handling HTTP requests via bare `useEffect` calls introduces significant risks:
 
-* **Race conditions:** Rapidly changing filters can cause responses to return out of order, overwriting newer queries with stale payloads.
-* **Missing cache & deduplication:** Switching tabs or remounting components triggers redundant network requests.
-* **Complex boilerplate:** Developers must manually track `isLoading`, `error`, `data`, and unmounted cleanup flags.
+- **Race conditions:** Rapidly changing filters can cause responses to return out of order, overwriting newer queries with stale payloads.
+- **Missing cache & deduplication:** Switching tabs or remounting components triggers redundant network requests.
+- **Complex boilerplate:** Developers must manually track `isLoading`, `error`, `data`, and unmounted cleanup flags.
 
-```jsx
+```js
 // ❌ Anti-pattern: Imperative fetching prone to memory leaks & race conditions
 useEffect(() => {
   let isMounted = true;
@@ -131,18 +130,17 @@ useEffect(() => {
 }, [query]);
 
 // ✅ Clean pattern: Declarative server-state with TanStack Query
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from "@tanstack/react-query";
 
 const {
   data: users = [],
   isPending,
-  error
+  error,
 } = useQuery({
-  queryKey: ['users', query],
+  queryKey: ["users", query],
   queryFn: () => fetchUsers(query),
   staleTime: 1000 * 60 * 5, // Keep cached for 5 minutes
 });
-
 ```
 
 ---
@@ -159,9 +157,9 @@ Page (has theme) ──▶ Layout ──▶ Dashboard ──▶ Sidebar ──�
 
 **Solution:** Use **Composition** (slots/children) for shallow nesting, and **React Context** or a lightweight store (like **Zustand**) for truly global/cross-cutting concerns (auth sessions, UI themes, notifications).
 
-```jsx
+```js
 // ✅ Clean pattern: Atomic Zustand store for global, cross-cutting state
-import { create } from 'zustand';
+import { create } from "zustand";
 
 export const useUserStore = create((set) => ({
   currentUser: null,
@@ -174,7 +172,6 @@ export function ProfileAvatar() {
   if (!currentUser) return null;
   return <img src={currentUser.avatarUrl} alt={currentUser.name} />;
 }
-
 ```
 
 ---
@@ -183,11 +180,11 @@ export function ProfileAvatar() {
 
 **The Problem:** Storing values in state that can be synchronously computed from existing props or state causes synchronization bugs. Developers must write additional `useEffect` hooks to synchronize state `A` with state `B`, leading to cascading re-renders, race conditions, and inconsistent UI states.
 
-```jsx
+```js
 // ❌ Anti-pattern: Synchronizing derived values across multiple states
-const [firstName, setFirstName] = useState('Jane');
-const [lastName, setLastName] = useState('Doe');
-const [fullName, setFullName] = useState('Jane Doe');
+const [firstName, setFirstName] = useState("Jane");
+const [lastName, setLastName] = useState("Doe");
+const [fullName, setFullName] = useState("Jane Doe");
 
 const handleLastNameChange = (e) => {
   setLastName(e.target.value);
@@ -196,24 +193,20 @@ const handleLastNameChange = (e) => {
 };
 
 // ✅ Clean pattern: Pure derived value computed dynamically during render
-const [firstName, setFirstName] = useState('Jane');
-const [lastName, setLastName] = useState('Doe');
+const [firstName, setFirstName] = useState("Jane");
+const [lastName, setLastName] = useState("Doe");
 
 // Computed on the fly — zero possibility of de-synchronization
 const fullName = `${firstName} ${lastName}`;
-
 ```
 
 > **Performance Rule:** If the derived computation is computationally expensive (e.g., filtering an array of 50,000 items), wrap the derivation in `useMemo`, keyed on its raw dependencies:
 >
-> ```jsx
+> ```js
 > const filteredList = useMemo(() => {
 >   return largeDataset.filter((item) => item.category === selectedCategory);
 > }, [largeDataset, selectedCategory]);
-> 
 > ```
->
->
 
 ---
 
@@ -221,13 +214,13 @@ const fullName = `${firstName} ${lastName}`;
 
 Before approving React pull requests in production repositories, verify:
 
-* [ ] Every `.map()` returning JSX utilizes a stable, domain-level `id` (not the loop index).
-* [ ] No single component exceeds ~200–300 lines of code without justified cohesion.
-* [ ] No manual data fetching (`fetch`/`axios`) sits inside a `useEffect` without request cancellation, caching, and race-condition guards.
-* [ ] Props are not passed through more than two intermediary components without utilizing composition (`children`) or context/store hooks.
-* [ ] `useState` is reserved strictly for independent source-of-truth data, with all dependent calculations derived during render.
+- [ ] Every `.map()` returning JSX utilizes a stable, domain-level `id` (not the loop index).
+- [ ] No single component exceeds ~200–300 lines of code without justified cohesion.
+- [ ] No manual data fetching (`fetch`/`axios`) sits inside a `useEffect` without request cancellation, caching, and race-condition guards.
+- [ ] Props are not passed through more than two intermediary components without utilizing composition (`children`) or context/store hooks.
+- [ ] `useState` is reserved strictly for independent source-of-truth data, with all dependent calculations derived during render.
 
-****************
+---
 
 # **Review: 5 React Mistakes I Still See in Production Code**
 
@@ -259,10 +252,10 @@ React uses keys to identify elements among siblings across renders. An index key
 
 Important clarification:
 
-* Index keys are acceptable for truly static lists whose ordering and membership never change.
-* Generate IDs when creating or ingesting data, not during rendering.
-* A key must be unique among siblings, not necessarily across the entire application.
-* Changing a key intentionally resets that component's state.
+- Index keys are acceptable for truly static lists whose ordering and membership never change.
+- Generate IDs when creating or ingesting data, not during rendering.
+- A key must be unique among siblings, not necessarily across the entire application.
+- Changing a key intentionally resets that component's state.
 
 **Senior interview question:** What happens if two sibling elements have the same key?
 
@@ -334,8 +327,7 @@ However, manual fetching with `useEffect` is not inherently wrong. It becomes pr
 There is also an important bug in the original example:
 
 ```typescript
-fetch(`/api/users?query=${query}`)
-  .then((res) => res.json())
+fetch(`/api/users?query=${query}`).then((res) => res.json());
 ```
 
 `fetch()` does not reject automatically for HTTP errors such as 404 or 500. Check `response.ok`.
@@ -353,7 +345,7 @@ useEffect(() => {
 
       const response = await fetch(
         `/api/users?query=${encodeURIComponent(query)}`,
-        { signal: controller.signal }
+        { signal: controller.signal },
       );
 
       if (!response.ok) {
@@ -363,10 +355,7 @@ useEffect(() => {
       const result = await response.json();
       setUsers(result);
     } catch (error) {
-      if (
-        error instanceof Error &&
-        error.name !== "AbortError"
-      ) {
+      if (error instanceof Error && error.name !== "AbortError") {
         setError(error.message);
       }
     } finally {
@@ -403,7 +392,7 @@ Notice that the query function receives an `AbortSignal`. Pass it to `fetch` if 
 async function fetchUsers(query: string, signal?: AbortSignal) {
   const response = await fetch(
     `/api/users?query=${encodeURIComponent(query)}`,
-    { signal }
+    { signal },
   );
 
   if (!response.ok) {
@@ -541,18 +530,16 @@ For expensive calculations:
 
 ```typescript
 const filteredList = useMemo(() => {
-  return largeDataset.filter(
-    (item) => item.category === selectedCategory
-  );
+  return largeDataset.filter((item) => item.category === selectedCategory);
 }, [largeDataset, selectedCategory]);
 ```
 
 Remember:
 
-* Derive simple values directly during render.
-* Use `useMemo` only when computation or referential stability justifies it.
-* Don't use `useEffect` to synchronize derived state.
-* Keep independently editable values in state.
+- Derive simple values directly during render.
+- Use `useMemo` only when computation or referential stability justifies it.
+- Don't use `useEffect` to synchronize derived state.
+- Keep independently editable values in state.
 
 ## **Additional production mistakes worth adding**
 
@@ -574,10 +561,7 @@ users.push(newUser);
 setUsers(users);
 
 // ✅ Correct
-setUsers((previousUsers) => [
-  ...previousUsers,
-  newUser,
-]);
+setUsers((previousUsers) => [...previousUsers, newUser]);
 ```
 
 Direct mutation can prevent React from detecting the expected change because the array reference remains the same.

@@ -10,10 +10,10 @@ At each branch of the hierarchy, it renders an `<Accordion>` container and wraps
 
 This component inspects the current node:
 
-* If it is an **Array** (leaf), it renders the todo items.
-* If it is an **Object** (branch), it mounts an `<Accordion>` and creates an `<Accordion.Item>` for each group key, computing unique IDs along the path to avoid ID collisions.
+- If it is an **Array** (leaf), it renders the todo items.
+- If it is an **Object** (branch), it mounts an `<Accordion>` and creates an `<Accordion.Item>` for each group key, computing unique IDs along the path to avoid ID collisions.
 
-```tsx
+```js
 import React from 'react';
 import { Accordion } from './Accordion';
 import type { GroupedResult } from './groupByHierarchy';
@@ -166,7 +166,7 @@ export function RecursiveAccordionGroup({
 
 ### 2. Integration Example: User $\rightarrow$ Status $\rightarrow$ Priority
 
-```tsx
+```js
 import React, { useMemo } from 'react';
 import { groupByHierarchy } from './groupByHierarchy';
 import { RecursiveAccordionGroup, Todo } from './RecursiveAccordionGroup';
@@ -222,10 +222,10 @@ export function TodoAccordionDashboard() {
 
 ### Key Highlights of This Setup
 
-* **Compound Dot-Notation Usage:** Directly uses `<Accordion>`, `<Accordion.Item>`, `<Accordion.Trigger>`, and `<Accordion.Content>` without cluttering named imports.
-* **Compound Unique Path Values:** Values are generated via `pathPrefix-${groupKey}` (e.g., `group-u1-InProgress-high`), preventing collisions between different parents that have matching child keys (like `high` priority).
-* **Dynamic Semantic Heading Hierarchy:** Headings step down semantically (`h2` $\rightarrow$ `h3` $\rightarrow$ `h4`) based on the recursive `level` depth, preserving valid WAI-ARIA document outlines.
-* **Lazy DOM Cleanup:** Inherits `unmountOnCollapse={true}` so nested sub-accordions and heavy todo lists are pruned from the DOM when high-level sections are collapsed.
+- **Compound Dot-Notation Usage:** Directly uses `<Accordion>`, `<Accordion.Item>`, `<Accordion.Trigger>`, and `<Accordion.Content>` without cluttering named imports.
+- **Compound Unique Path Values:** Values are generated via `pathPrefix-${groupKey}` (e.g., `group-u1-InProgress-high`), preventing collisions between different parents that have matching child keys (like `high` priority).
+- **Dynamic Semantic Heading Hierarchy:** Headings step down semantically (`h2` $\rightarrow$ `h3` $\rightarrow$ `h4`) based on the recursive `level` depth, preserving valid WAI-ARIA document outlines.
+- **Lazy DOM Cleanup:** Inherits `unmountOnCollapse={true}` so nested sub-accordions and heavy todo lists are pruned from the DOM when high-level sections are collapsed.
 
 How do I add global 'Expand All' and 'Collapse All' buttons to programmatically control this recursive accordion tree?
 
@@ -240,15 +240,15 @@ Because the `<Accordion>` component accepts a controlled `value` and `onValueCha
 Write a recursive helper to traverse the tree and gather every path key that maps to an `<Accordion.Item>`.
 
 ```typescript
-import type { GroupedResult } from './groupByHierarchy';
-import type { Todo } from './RecursiveAccordionGroup';
+import type { GroupedResult } from "./groupByHierarchy";
+import type { Todo } from "./RecursiveAccordionGroup";
 
 /**
  * Traverses the grouped hierarchy to collect every branch key path.
  */
 export function getAllExpandableKeys(
   data: GroupedResult<Todo> | Todo[],
-  pathPrefix = 'group'
+  pathPrefix = "group",
 ): string[] {
   if (Array.isArray(data)) {
     return [];
@@ -266,7 +266,6 @@ export function getAllExpandableKeys(
 
   return keys;
 }
-
 ```
 
 ---
@@ -275,7 +274,7 @@ export function getAllExpandableKeys(
 
 Pass down `expandedKeys` and an updater callback `onToggleKey` so every level of the tree reflects the unified expansion state.
 
-```tsx
+```js
 import React from 'react';
 import { Accordion } from './Accordion';
 import type { GroupedResult } from './groupByHierarchy';
@@ -399,7 +398,7 @@ export function ControlledRecursiveAccordion({
 
 Manage the state using a `Set` or an array, and wire the "Expand All" and "Collapse All" handlers.
 
-```tsx
+```js
 import React, { useState, useMemo, useCallback } from 'react';
 import { groupByHierarchy } from './groupByHierarchy';
 import {
@@ -499,9 +498,9 @@ export function GlobalAccordionDashboard() {
 
 ### Key Technical Considerations
 
-* **Deterministic Key Matching:** By prefixing each level (`group-u1-InProgress-high`), parent keys and nested child keys are guaranteed to be unique and consistent between runs.
-* **Controlled Prop Forwarding:** Passing `value={currentLevelActiveValues}` ensures each nested `<Accordion>` only reacts to the keys that belong to its direct children, avoiding invalid state bleed across branches.
-* **Unmount Performance:** Because `unmountOnCollapse` remains enabled, calling **"Collapse All"** clears the inactive DOM nodes from memory simultaneously across all levels.
+- **Deterministic Key Matching:** By prefixing each level (`group-u1-InProgress-high`), parent keys and nested child keys are guaranteed to be unique and consistent between runs.
+- **Controlled Prop Forwarding:** Passing `value={currentLevelActiveValues}` ensures each nested `<Accordion>` only reacts to the keys that belong to its direct children, avoiding invalid state bleed across branches.
+- **Unmount Performance:** Because `unmountOnCollapse` remains enabled, calling **"Collapse All"** clears the inactive DOM nodes from memory simultaneously across all levels.
 
 How can I add granular controls like 'Expand to Level 1' or 'Expand to Level 2' instead of just all or nothing?
 
@@ -514,8 +513,8 @@ To support granular depth-based controls (e.g., "Collapse All (L0)", "Level 1 (U
 Extend the key collector to index paths by their `0`-based tree level:
 
 ```typescript
-import type { GroupedResult } from './groupByHierarchy';
-import type { Todo } from './RecursiveAccordionGroup';
+import type { GroupedResult } from "./groupByHierarchy";
+import type { Todo } from "./RecursiveAccordionGroup";
 
 export interface KeysByLevel {
   [level: number]: string[];
@@ -529,9 +528,9 @@ export interface KeysByLevel {
  */
 export function getKeysByLevel(
   data: GroupedResult<Todo> | Todo[],
-  pathPrefix = 'group',
+  pathPrefix = "group",
   level = 0,
-  acc: KeysByLevel = {}
+  acc: KeysByLevel = {},
 ): KeysByLevel {
   if (Array.isArray(data)) {
     return acc;
@@ -549,7 +548,6 @@ export function getKeysByLevel(
 
   return acc;
 }
-
 ```
 
 ---
@@ -563,7 +561,10 @@ To expand up to a target depth (inclusive), combine all keys from level `0` thro
  * Returns all keys from level 0 up to targetLevel (inclusive).
  * If targetLevel < 0, returns an empty array (Collapse All).
  */
-export function getKeysUpToLevel(keysByLevel: KeysByLevel, targetLevel: number): string[] {
+export function getKeysUpToLevel(
+  keysByLevel: KeysByLevel,
+  targetLevel: number,
+): string[] {
   const result: string[] = [];
   for (let lvl = 0; lvl <= targetLevel; lvl++) {
     if (keysByLevel[lvl]) {
@@ -572,7 +573,6 @@ export function getKeysUpToLevel(keysByLevel: KeysByLevel, targetLevel: number):
   }
   return result;
 }
-
 ```
 
 ---
@@ -581,7 +581,7 @@ export function getKeysUpToLevel(keysByLevel: KeysByLevel, targetLevel: number):
 
 Build a segmented button group reflecting the grouping schema:
 
-```tsx
+```js
 import React, { useMemo, useState, useCallback } from 'react';
 import { groupByHierarchy } from './groupByHierarchy';
 import { ControlledRecursiveAccordion } from './ControlledRecursiveAccordion';
@@ -682,10 +682,10 @@ export function GranularAccordionDashboard({ todos }: { todos: any[] }) {
 
 ### How It Operates
 
-* **Level `-1` ("Collapse"):** Evaluates `getKeysUpToLevel(keysByLevel, -1)`, returning `[]`. This immediately closes all nodes and triggers `unmountOnCollapse` teardown.
-* **Level `0` ("User"):** Injects only `keysByLevel[0]`. Only the top-level developer headers expand; nested status sections remain closed and unmounted.
-* **Level `1` ("Status"):** Unions `keysByLevel[0]` and `keysByLevel[1]`. Both developer headers and status groups open, keeping priority leaf-groups closed.
-* **Level `2` ("Priority"):** Unrolls every branch down to the terminal items.
+- **Level `-1` ("Collapse"):** Evaluates `getKeysUpToLevel(keysByLevel, -1)`, returning `[]`. This immediately closes all nodes and triggers `unmountOnCollapse` teardown.
+- **Level `0` ("User"):** Injects only `keysByLevel[0]`. Only the top-level developer headers expand; nested status sections remain closed and unmounted.
+- **Level `1` ("Status"):** Unions `keysByLevel[0]` and `keysByLevel[1]`. Both developer headers and status groups open, keeping priority leaf-groups closed.
+- **Level `2` ("Priority"):** Unrolls every branch down to the terminal items.
 
 How do I implement a search filter that automatically expands only the accordion branches containing matching todos?
 
@@ -702,8 +702,8 @@ To implement a search filter that automatically expands matching branches, the s
 This single-pass recursive traversal filters the grouped hierarchy and returns both the **pruned tree** and the **set of ancestor keys** that need expansion.
 
 ```typescript
-import type { GroupedResult } from './groupByHierarchy';
-import type { Todo } from './RecursiveAccordionGroup';
+import type { GroupedResult } from "./groupByHierarchy";
+import type { Todo } from "./RecursiveAccordionGroup";
 
 export interface FilterResult {
   filteredData: GroupedResult<Todo> | Todo[] | null;
@@ -718,7 +718,7 @@ export interface FilterResult {
 export function filterAndCollectMatchingPaths(
   node: GroupedResult<Todo> | Todo[],
   query: string,
-  pathPrefix = 'group'
+  pathPrefix = "group",
 ): FilterResult {
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -729,7 +729,7 @@ export function filterAndCollectMatchingPaths(
     }
 
     const matchedTodos = node.filter((todo) =>
-      todo.title.toLowerCase().includes(normalizedQuery)
+      todo.title.toLowerCase().includes(normalizedQuery),
     );
 
     return {
@@ -750,7 +750,7 @@ export function filterAndCollectMatchingPaths(
     const childResult = filterAndCollectMatchingPaths(
       subData,
       normalizedQuery,
-      currentPath
+      currentPath,
     );
 
     // If any descendant matched, keep this branch and record its key
@@ -766,12 +766,12 @@ export function filterAndCollectMatchingPaths(
   }
 
   return {
-    filteredData: Object.keys(filteredBranch).length > 0 ? filteredBranch : null,
+    filteredData:
+      Object.keys(filteredBranch).length > 0 ? filteredBranch : null,
     matchedKeys,
     totalMatches,
   };
 }
-
 ```
 
 ---
@@ -780,7 +780,7 @@ export function filterAndCollectMatchingPaths(
 
 A small helper component to highlight the matched substring inside the leaf item text:
 
-```tsx
+```js
 import React from 'react';
 
 export function HighlightMatch({ text, query }: { text: string; query: string }) {
@@ -812,7 +812,7 @@ export function HighlightMatch({ text, query }: { text: string; query: string })
 
 This component manages the search state, computes the filtered data via `useMemo`, and automatically overrides `expandedKeys` during an active query.
 
-```tsx
+```js
 import React, { useState, useMemo, useEffect } from 'react';
 import { groupByHierarchy } from './groupByHierarchy';
 import { ControlledRecursiveAccordion } from './ControlledRecursiveAccordion';

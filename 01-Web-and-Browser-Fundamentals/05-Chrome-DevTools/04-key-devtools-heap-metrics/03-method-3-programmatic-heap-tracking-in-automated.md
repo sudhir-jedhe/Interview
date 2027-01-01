@@ -6,7 +6,8 @@ For continuous tracking during automated End-to-End (E2E) testing or user sessio
 // Function to log live heap stats during session testing
 function getMemoryUsage() {
   if (performance.memory) {
-    const { usedJSHeapSize, totalJSHeapSize, jsHeapSizeLimit } = performance.memory;
+    const { usedJSHeapSize, totalJSHeapSize, jsHeapSizeLimit } =
+      performance.memory;
     return {
       usedMB: (usedJSHeapSize / (1024 * 1024)).toFixed(2),
       totalMB: (totalJSHeapSize / (1024 * 1024)).toFixed(2),
@@ -17,18 +18,15 @@ function getMemoryUsage() {
 }
 
 // Example: Log heap usage after repeated UI operations
-console.log('Heap status:', getMemoryUsage());
-
+console.log("Heap status:", getMemoryUsage());
 ```
 
 > **Note:** Chrome imposes security precision limits on `performance.memory` to prevent timing attacks. To enable high-precision memory telemetry during local testing, launch Chrome with the CLI flag:
 >
 > ```bash
 > chrome --enable-precise-memory-info
-> 
+>
 > ```
->
->
 
 ---
 
@@ -56,28 +54,26 @@ When an effect creates subscriptions, global event listeners, intervals, or ongo
 
 **The Bug:** An interval runs every second, holding references to state or variables within its closure. Unmounting the component leaves the timer running indefinitely in the background.
 
-```tsx
+```js
 // ❌ BAD: Interval continues running in memory after unmount
 useEffect(() => {
   setInterval(() => {
-    console.log('Fetching update...');
+    console.log("Fetching update...");
   }, 1000);
 }, []);
-
 ```
 
 **The Fix:** Return a cleanup function that calls `clearInterval` or `clearTimeout`.
 
-```tsx
+```js
 // ✅ GOOD: Interval is properly cleared on unmount/re-render
 useEffect(() => {
   const timerId = setInterval(() => {
-    console.log('Fetching update...');
+    console.log("Fetching update...");
   }, 1000);
 
   return () => clearInterval(timerId); // Memory released
 }, []);
-
 ```
 
 ---
@@ -86,26 +82,24 @@ useEffect(() => {
 
 **The Bug:** Attaching listeners to global targets (`window`, `document`, or RxJS observables) retains a closure reference to the component's scope.
 
-```tsx
+```js
 // ❌ BAD: Adds a new listener every time effect runs, never removes old ones
 useEffect(() => {
   const handleResize = () => setWidth(window.innerWidth);
-  window.addEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
 }, []);
-
 ```
 
 **The Fix:** Remove the exact same event listener callback during cleanup.
 
-```tsx
+```js
 // ✅ GOOD: Removes listener on unmount or dependency change
 useEffect(() => {
   const handleResize = () => setWidth(window.innerWidth);
-  window.addEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
 
-  return () => window.removeEventListener('resize', handleResize);
+  return () => window.removeEventListener("resize", handleResize);
 }, []);
-
 ```
 
 ---
@@ -118,28 +112,31 @@ Unlike `useState`, mutating a `useRef` object does **not** trigger a re-render, 
 
 **The Bug:** Attaching non-React DOM nodes, large data structures, or third-party library instances (like Chart.js, Mapbox, or D3) to a `ref` and failing to call their `.destroy()` / `.cleanup()` methods before setting `.current` to `null`.
 
-```tsx
+```js
 // ❌ BAD: Chart instance maintains internal DOM nodes and listeners
-const chartRef = useRef<Chart | null>(null);
+const chartRef = (useRef < Chart) | (null > null);
 
 useEffect(() => {
   if (canvasRef.current) {
-    chartRef.current = new Chart(canvasRef.current, { /* options */ });
+    chartRef.current = new Chart(canvasRef.current, {
+      /* options */
+    });
   }
   // Missing cleanup: Chart instance stays alive in memory
 }, []);
-
 ```
 
 **The Fix:** Explicitly destroy instances and reset `.current` to `null` in the effect cleanup.
 
-```tsx
+```js
 // ✅ GOOD: Destroys instance and detaches references
-const chartRef = useRef<Chart | null>(null);
+const chartRef = (useRef < Chart) | (null > null);
 
 useEffect(() => {
   if (canvasRef.current) {
-    chartRef.current = new Chart(canvasRef.current, { /* options */ });
+    chartRef.current = new Chart(canvasRef.current, {
+      /* options */
+    });
   }
 
   return () => {
@@ -147,7 +144,6 @@ useEffect(() => {
     chartRef.current = null; // Free reference for GC
   };
 }, []);
-
 ```
 
 ---
@@ -156,7 +152,7 @@ useEffect(() => {
 
 **The Bug:** Storing dynamically generated DOM element references in an array or map ref without clearing removed elements.
 
-```tsx
+```js
 // ❌ BAD: Removed list items remain in the ref object indefinitely
 const itemRefs = useRef<Map<number, HTMLDivElement>>(new Map());
 
@@ -168,57 +164,57 @@ return items.map(item => (
 
 **The Fix:** Ensure elements are cleared when unmounted or re-evaluate ref map keys cleanly.
 
-```tsx
+```js
 // ✅ GOOD: Removes reference when element is unmounted
-return items.map(item => (
-  <div key={item.id} ref={el => {
-    if (el) {
-      itemRefs.current.set(item.id, el);
-    } else {
-      itemRefs.current.delete(item.id); // Clean up detached nodes
-    }
-  }} />
+return items.map((item) => (
+  <div
+    key={item.id}
+    ref={(el) => {
+      if (el) {
+        itemRefs.current.set(item.id, el);
+      } else {
+        itemRefs.current.delete(item.id); // Clean up detached nodes
+      }
+    }}
+  />
 ));
-
 ```
 
 ---
 
 ## Pattern 3: Unmounted Component Updates & Pending Async Tasks
 
-While React 18+ removed the famous warning *("Can't perform a React state update on an unmounted component")*, triggering state updates on unmounted components can still lead to memory leaks if pending promises retain closure scopes, callbacks, or heavy payloads.
+While React 18+ removed the famous warning _("Can't perform a React state update on an unmounted component")_, triggering state updates on unmounted components can still lead to memory leaks if pending promises retain closure scopes, callbacks, or heavy payloads.
 
 ### 1. Uncancelled Fetch Requests
 
 **The Bug:** An asynchronous request resolves after a component has unmounted, holding the response data and component context in memory during the payload processing.
 
-```tsx
+```js
 // ❌ BAD: Fetch completes even if component unmounts mid-request
 useEffect(() => {
-  fetchData().then(data => setData(data));
+  fetchData().then((data) => setData(data));
 }, []);
-
 ```
 
 **The Fix:** Use `AbortController` to cancel in-flight HTTP requests when the component unmounts.
 
-```tsx
+```js
 // ✅ GOOD: Cancels HTTP request on unmount
 useEffect(() => {
   const controller = new AbortController();
 
-  fetch('/api/data', { signal: controller.signal })
-    .then(res => res.json())
-    .then(data => setData(data))
-    .catch(err => {
-      if (err.name !== 'AbortError') {
+  fetch("/api/data", { signal: controller.signal })
+    .then((res) => res.json())
+    .then((data) => setData(data))
+    .catch((err) => {
+      if (err.name !== "AbortError") {
         // Handle actual network errors
       }
     });
 
   return () => controller.abort(); // Cancels the request
 }, []);
-
 ```
 
 ---
@@ -227,12 +223,12 @@ useEffect(() => {
 
 When using async functions or libraries that do not support cancellation (e.g., non-fetch promises), keep track of the component mount status.
 
-```tsx
+```js
 // ✅ GOOD: Prevents state updates and processing after unmount
 useEffect(() => {
   let isMounted = true;
 
-  asyncTask().then(result => {
+  asyncTask().then((result) => {
     if (isMounted) {
       setData(result);
     }
@@ -242,7 +238,6 @@ useEffect(() => {
     isMounted = false;
   };
 }, []);
-
 ```
 
 ---
@@ -304,9 +299,9 @@ Once you are in the **Comparison** view, look for objects that should have been 
 
 When a React component unmounts, its DOM nodes are removed from the main DOM tree. If a JavaScript reference (like a state closure, event listener, or `useRef`) still points to any node, it becomes a **Detached DOM Node**.
 
-* In the class filter search bar at the top, type `Detached`.
-* Look for constructors like `Detached HTMLDivElement`, `Detached HTMLButtonElement`, or `Detached Element`.
-* **Red Flag:** If `# Delta` is positive, DOM nodes were removed from the UI but remain locked in memory.
+- In the class filter search bar at the top, type `Detached`.
+- Look for constructors like `Detached HTMLDivElement`, `Detached HTMLButtonElement`, or `Detached Element`.
+- **Red Flag:** If `# Delta` is positive, DOM nodes were removed from the UI but remain locked in memory.
 
 ```text
 Constructor               | # Distance | # Delta | Freed Size | Alloc. Size
@@ -321,8 +316,8 @@ Detached HTMLDivElement   | 8          | +24     | -1.2 KB    | +3.4 KB  <-- LEA
 
 React internally tracks unmounted components through Fiber nodes. If an effect cleanup was omitted, the Fiber node will remain reachable.
 
-* Search for `FiberNode` or `Fiber` in the class filter.
-* In the **Comparison** view, if the `# Delta` of `FiberNode` is greater than `0` after unmounting, a React component instance is still leaking.
+- Search for `FiberNode` or `Fiber` in the class filter.
+- In the **Comparison** view, if the `# Delta` of `FiberNode` is greater than `0` after unmounting, a React component instance is still leaking.
 
 ---
 
@@ -338,7 +333,7 @@ To find **why** the object is retained in memory:
 ```text
 Object                        | Distance | Retainer Reference
 --------------------------------------------------------------------------------
-Detached HTMLDivElement       | 8        | 
+Detached HTMLDivElement       | 8        |
   └── target in EventListener | 7        | context / window.addEventListener
         └── context in closure| 6        | handleResize() in useEffect
 
@@ -346,9 +341,9 @@ Detached HTMLDivElement       | 8        |
 
 #### Key Retainer Indicators
 
-* **`context in system / Context`**: Indicates a closure retained inside `useEffect`, `setTimeout`, or `setInterval`.
-* **`EventListener`**: Indicates a `window.addEventListener` or document listener wasn't removed with `removeEventListener`.
-* **`BoundFunction` / `Callback**`: Indicates an unresolved promise chain (`.then()`) or an uncancelled network request holding scope.
+- **`context in system / Context`**: Indicates a closure retained inside `useEffect`, `setTimeout`, or `setInterval`.
+- **`EventListener`**: Indicates a `window.addEventListener` or document listener wasn't removed with `removeEventListener`.
+- **`BoundFunction` / `Callback**`: Indicates an unresolved promise chain (`.then()`) or an uncancelled network request holding scope.
 
 Explain how React 18 strict mode double-invoking effects and concurrent rendering affect component lifecycle and memory management.
 
@@ -362,8 +357,8 @@ Prior to React 18, rendering was synchronous and uninterruptible: once React sta
 
 In React 18, **concurrent rendering** allows React to pause, yield, abandon, or restart rendering work based on priority.
 
-* **Interruptible Render Phase:** Render functions can run multiple times for a single UI update if a higher-priority task interrupts the current render.
-* **Resilient Component Lifecycle:** Components can no longer assume a strict linear sequence of `Mount → Render → Unmount`. Instead, React can mount a component, immediately unmount it (or put its DOM nodes into an offscreen state), and remount it later while maintaining its previous state.
+- **Interruptible Render Phase:** Render functions can run multiple times for a single UI update if a higher-priority task interrupts the current render.
+- **Resilient Component Lifecycle:** Components can no longer assume a strict linear sequence of `Mount → Render → Unmount`. Instead, React can mount a component, immediately unmount it (or put its DOM nodes into an offscreen state), and remount it later while maintaining its previous state.
 
 ---
 
@@ -381,26 +376,24 @@ If an effect is missing a cleanup function (or if the cleanup logic is non-symme
 
 **Common Broken Pattern vs. Correct Pattern:**
 
-* ❌ **Broken (Non-resilient side-effect):**
+- ❌ **Broken (Non-resilient side-effect):**
 
 ```javascript
 useEffect(() => {
   // Appends a new listener on every mount without cleanup
-  window.addEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
 }, []);
-
 ```
 
-*In Strict Mode:* Adds two listeners on mount. In production with Offscreen rendering, it leaks listeners every time the UI toggles.
+_In Strict Mode:_ Adds two listeners on mount. In production with Offscreen rendering, it leaks listeners every time the UI toggles.
 
-* ✅ **Fixed (Symmetric Setup/Cleanup):**
+- ✅ **Fixed (Symmetric Setup/Cleanup):**
 
 ```javascript
 useEffect(() => {
-  window.addEventListener('resize', handleResize);
-  return () => window.removeEventListener('resize', handleResize); // Cleans up properly
+  window.addEventListener("resize", handleResize);
+  return () => window.removeEventListener("resize", handleResize); // Cleans up properly
 }, []);
-
 ```
 
 ---
@@ -411,21 +404,22 @@ useEffect(() => {
 
 Memory leaks in React often stem from closures holding references to DOM nodes, state variables, or external resources after a component is discarded.
 
-* **Dangling Subscriptions:** Websockets, event listeners, or timers created in `useEffect` that lack proper cleanup will remain in memory permanently. The Strict Mode double-invocation guarantees that if a cleanup step is missing, duplicate instances (e.g., dual WebSocket connections) immediately break app logic or show up in network logs.
-* **Aborted Async Operations:** Fetching data or triggering promises on mount can lead to memory retention if the promise holds component callbacks in its closure. React 18 encourages using `AbortController` in cleanup functions to cancel pending network requests.
+- **Dangling Subscriptions:** Websockets, event listeners, or timers created in `useEffect` that lack proper cleanup will remain in memory permanently. The Strict Mode double-invocation guarantees that if a cleanup step is missing, duplicate instances (e.g., dual WebSocket connections) immediately break app logic or show up in network logs.
+- **Aborted Async Operations:** Fetching data or triggering promises on mount can lead to memory retention if the promise holds component callbacks in its closure. React 18 encourages using `AbortController` in cleanup functions to cancel pending network requests.
 
 ```javascript
 useEffect(() => {
   const controller = new AbortController();
 
-  fetch('/api/data', { signal: controller.signal })
-    .then(res => res.json())
+  fetch("/api/data", { signal: controller.signal })
+    .then((res) => res.json())
     .then(setData)
-    .catch(err => { if (err.name !== 'AbortError') console.error(err); });
+    .catch((err) => {
+      if (err.name !== "AbortError") console.error(err);
+    });
 
   return () => controller.abort(); // Prevents memory accumulation and state updates on discarded components
 }, []);
-
 ```
 
 #### Removal of the "Unmounted Component State Update" Warning
@@ -447,20 +441,19 @@ Because React mounts, updates, and unmounts components dynamically (and runs `mo
 
 Every time the component re-mounts (or when a dependency changes), a brand-new listener is registered on `window` / `document` / a WebSocket / an `EventEmitter`. The old ones stay alive in memory, holding closures over stale state and props.
 
-```tsx
+```js
 // ❌ BAD: Attaches a new listener on every mount/dependency change and never removes it
 function WindowWidthTracker() {
   const [width, setWidth] = useState(window.innerWidth);
 
   useEffect(() => {
-    window.addEventListener('resize', () => {
+    window.addEventListener("resize", () => {
       setWidth(window.innerWidth);
     });
   }, []);
 
   return <div>Width: {width}px</div>;
 }
-
 ```
 
 Even if you added `removeEventListener`, passing an **anonymous inline arrow function** fails because `removeEventListener` compares function **references** (`fn1 !== fn2`).
@@ -471,7 +464,7 @@ Even if you added `removeEventListener`, passing an **anonymous inline arrow fun
 
 Store the handler in a named reference so `addEventListener` and `removeEventListener` point to the exact same function, and return the cleanup callback from `useEffect`.
 
-```tsx
+```js
 // ✅ GOOD: Exact same function reference added and removed on cleanup
 function WindowWidthTracker() {
   const [width, setWidth] = useState(window.innerWidth);
@@ -479,15 +472,14 @@ function WindowWidthTracker() {
   useEffect(() => {
     const handleResize = () => setWidth(window.innerWidth);
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
   return <div>Width: {width}px</div>;
 }
-
 ```
 
 ---
@@ -496,19 +488,18 @@ function WindowWidthTracker() {
 
 If an effect attaches **several** DOM listeners at once, passing a shared `signal` from `AbortController` lets you tear all of them down in a single line:
 
-```tsx
+```js
 useEffect(() => {
   const controller = new AbortController();
   const { signal } = controller;
 
-  window.addEventListener('resize', handleResize, { signal });
-  window.addEventListener('scroll', handleScroll, { signal });
-  window.addEventListener('keydown', handleKeyDown, { signal });
+  window.addEventListener("resize", handleResize, { signal });
+  window.addEventListener("scroll", handleScroll, { signal });
+  window.addEventListener("keydown", handleKeyDown, { signal });
 
   // Removes all three listeners at once
   return () => controller.abort();
 }, []);
-
 ```
 
 ---
@@ -536,7 +527,7 @@ Continuing from event listeners and timers, **detached DOM nodes** and **lingeri
 
 ### **3. Detached DOM Nodes**
 
-A DOM node becomes **detached** when it is removed from the document tree, yet a JavaScript variable, global cache, `Map`, or `useRef` still holds a reference to it. Because every DOM node keeps pointers to its parent/children/event listeners, holding *one* removed child can keep an entire hidden subtree pinned in memory.
+A DOM node becomes **detached** when it is removed from the document tree, yet a JavaScript variable, global cache, `Map`, or `useRef` still holds a reference to it. Because every DOM node keeps pointers to its parent/children/event listeners, holding _one_ removed child can keep an entire hidden subtree pinned in memory.
 
 #### **Vanilla JavaScript**
 
@@ -545,8 +536,8 @@ A DOM node becomes **detached** when it is removed from the document tree, yet a
 const cache = {};
 
 function openModal() {
-  const modal = document.createElement('div');
-  modal.innerHTML = '<ul>' + '<li>Row</li>'.repeat(5000) + '</ul>';
+  const modal = document.createElement("div");
+  modal.innerHTML = "<ul>" + "<li>Row</li>".repeat(5000) + "</ul>";
   document.body.appendChild(modal);
   cache.activeModal = modal; // Strong reference kept forever
 }
@@ -562,14 +553,13 @@ function closeModal() {
   cache.activeModal.remove();
   cache.activeModal = null; // Now eligible for GC
 }
-
 ```
 
 #### **React**
 
 In React, this usually shows up when a global store, module-level array, or long-lived `useRef` holds onto a conditionally unmounted element—or when a third-party widget (`Chart.js`, `Leaflet`, `Tippy`, etc.) retains the node after unmount.
 
-```tsx
+```js
 // ❌ LEAK: Module-level array collects refs to unmounted nodes
 const mountedNodes: HTMLElement[] = [];
 
@@ -653,7 +643,7 @@ function teardownFeature() {
 
 In React, lingering closures often happen when an async callback, WebSocket listener, or long-lived `useCallback` / `useEffect` captures a huge prop or state array (like a full CSV dataset) that is no longer needed.
 
-```tsx
+```js
 // ❌ LEAK: Subscription closes over the full `rows` array unnecessarily
 function AnalyticsBanner({ rows }: { rows: Record<string, unknown>[] }) {
   useEffect(() => {
@@ -717,22 +707,22 @@ In JavaScript / React (V8 engine in Chrome & Node.js), memory is split between t
 
 1. **Memory tab → Heap snapshot:**
 
-* Click **Take snapshot** to capture everything currently on the heap.
-* Filter by **`Detached`** to find detached DOM nodes that are still retained in JS memory.
-* Open the **Comparison** view between Snapshot 1 (before mounting a component) and Snapshot 2 (after unmounting it) to see which constructors grew and inspect their **Retainers** chain to find what is holding them alive.
+- Click **Take snapshot** to capture everything currently on the heap.
+- Filter by **`Detached`** to find detached DOM nodes that are still retained in JS memory.
+- Open the **Comparison** view between Snapshot 1 (before mounting a component) and Snapshot 2 (after unmounting it) to see which constructors grew and inspect their **Retainers** chain to find what is holding them alive.
 
 1. **Memory tab → Allocation instrumentation on timeline:**
 
-* Click **Start**, interact with your app (mount/unmount modals, trigger fetches), then **Stop**.
-* Blue vertical bars that **stay blue** instead of turning gray indicate memory allocated during that interaction that was never garbage collected.
+- Click **Start**, interact with your app (mount/unmount modals, trigger fetches), then **Stop**.
+- Blue vertical bars that **stay blue** instead of turning gray indicate memory allocated during that interaction that was never garbage collected.
 
 1. **Performance tab (Memory checkbox enabled):**
 
-* Record an interaction with **Memory** checked at the top. You'll see a live timeline graph of **JS Heap**, **Documents**, **Nodes**, and **Listeners**. A steady upward staircase pattern that never drops back down after GC is a classic memory leak signature.
+- Record an interaction with **Memory** checked at the top. You'll see a live timeline graph of **JS Heap**, **Documents**, **Nodes**, and **Listeners**. A steady upward staircase pattern that never drops back down after GC is a classic memory leak signature.
 
 1. **Live monitor (Chrome Task Manager):**
 
-* Press `Shift + Esc` inside Chrome to see real-time **Memory footprint** and **JavaScript memory** per tab (including live vs. total allocated).
+- Press `Shift + Esc` inside Chrome to see real-time **Memory footprint** and **JavaScript memory** per tab (including live vs. total allocated).
 
 #### **B. Programmatically in JavaScript / Node.js**
 
@@ -749,7 +739,6 @@ if (performance.memory) {
 // In Node.js (returns bytes)
 console.log(process.memoryUsage());
 // { rss, heapTotal, heapUsed, external, arrayBuffers }
-
 ```
 
 ---
@@ -760,14 +749,14 @@ console.log(process.memoryUsage());
 
 1. **Manually trigger GC:**
 
-* In the **Memory** or **Performance** tab, click the **trash-can icon** (`Collect garbage`).
-* *Leak test:* Take Snapshot 1 → open/close a React modal 5 times → click the trash-can icon → take Snapshot 2. Anything that remains allocated after a forced GC is likely still referenced somewhere.
+- In the **Memory** or **Performance** tab, click the **trash-can icon** (`Collect garbage`).
+- _Leak test:_ Take Snapshot 1 → open/close a React modal 5 times → click the trash-can icon → take Snapshot 2. Anything that remains allocated after a forced GC is likely still referenced somewhere.
 
 1. **Watch GC events on the timeline:**
 
-* In the **Performance** tab, record with **Memory** checked.
-* Sudden vertical **drops** in the **JS Heap** line represent GC cycles reclaiming memory.
-* Look for yellow/brown **`Minor GC` (Scavenge)** and **`Major GC` (Mark-Sweep-Compact)** blocks in the **Main** thread flame chart to see when GC paused execution and how many milliseconds it took.
+- In the **Performance** tab, record with **Memory** checked.
+- Sudden vertical **drops** in the **JS Heap** line represent GC cycles reclaiming memory.
+- Look for yellow/brown **`Minor GC` (Scavenge)** and **`Major GC` (Mark-Sweep-Compact)** blocks in the **Main** thread flame chart to see when GC paused execution and how many milliseconds it took.
 
 #### **B. In Node.js**
 
@@ -789,7 +778,6 @@ node --expose-gc app.js
 if (global.gc) {
   global.gc(); // Forces a full garbage collection cycle
 }
-
 ```
 
 Here are complete answers covering all three items from your previous message—the **4-leak Markdown cheat sheet**, a **concrete Chrome Heap Snapshot Retainers walkthrough**, and a **3-question practice quiz** with answers.
@@ -832,12 +820,12 @@ The **first line below the leaked node** that belongs to your code (like a `resi
 
 1. **Which memory region holds primitive values and function call frames, and which holds objects, closures, and DOM nodes?**
 
-* **Answer:** **Call Stack** holds primitives (`number`, `string`, `boolean`, etc.), call frames, and pointers. **Memory Heap** holds objects, arrays, functions, closures, DOM nodes, and class instances.
+- **Answer:** **Call Stack** holds primitives (`number`, `string`, `boolean`, etc.), call frames, and pointers. **Memory Heap** holds objects, arrays, functions, closures, DOM nodes, and class instances.
 
 1. **Why doesn't unmounting a React component automatically free its memory if an interval or event listener is still active?**
 
-* **Answer:** Active timers and DOM event listeners act as **GC roots** (or are reachable from them). As long as their callback holds a closure over the component's state, props, or DOM node, the garbage collector cannot reclaim that memory.
+- **Answer:** Active timers and DOM event listeners act as **GC roots** (or are reachable from them). As long as their callback holds a closure over the component's state, props, or DOM node, the garbage collector cannot reclaim that memory.
 
 1. **In Chrome DevTools' Performance tab (with Memory checked), what visual pattern indicates a memory leak vs. normal Garbage Collection?**
 
-* **Answer:** Normal GC shows a **sawtooth** pattern (memory rises, then drops sharply when GC runs). A **memory leak** shows an upward **staircase** where memory keeps climbing and never drops back to its baseline after GC.
+- **Answer:** Normal GC shows a **sawtooth** pattern (memory rises, then drops sharply when GC runs). A **memory leak** shows an upward **staircase** where memory keeps climbing and never drops back to its baseline after GC.

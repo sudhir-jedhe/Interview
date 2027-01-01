@@ -10,13 +10,13 @@ In React, a component re-renders when its **state changes**, its **parent compon
 
 React executes the component function again to compute the new Virtual DOM tree and diff it against the old tree (reconciliation).
 
-```tsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   return (
     <div>
-      <button onClick={() => setCount(c => c + 1)}>Count: {count}</button>
+      <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>
       {/* Child re-renders whenever Parent re-renders, even without props */}
       <Child />
     </div>
@@ -26,7 +26,6 @@ function Parent() {
 function Child() {
   return <div>I re-render whenever Parent re-renders!</div>;
 }
-
 ```
 
 ---
@@ -35,19 +34,18 @@ function Child() {
 
 State updates in React are not executed immediately inline. React schedules state updates to **batch them for performance** and maintain consistency across the component tree. Reading state immediately after calling `setCount` yields the old closure value.
 
-```tsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
   const handleClick = () => {
     setCount(count + 1);
     // ❌ STILL LOGS 0! The closure retains the value from the current render pass.
-    console.log('Count right after setCount:', count);
+    console.log("Count right after setCount:", count);
   };
 
   return <button onClick={handleClick}>Increment</button>;
 }
-
 ```
 
 ---
@@ -56,22 +54,21 @@ function Counter() {
 
 A **stale closure** occurs when an asynchronous callback (`useEffect`, `setTimeout`, event listener) captures state/props from an earlier render pass. If dependencies are missing from hook arrays, the callback executes using out-of-date variable values.
 
-```tsx
+```js
 function StaleTimer() {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
       // ❌ STALE CLOSURE: 'count' is captured as 0 from initial render
-      console.log('Count inside timer:', count);
+      console.log("Count inside timer:", count);
     }, 1000);
 
     return () => clearInterval(timer);
   }, []); // Missing 'count' in dependencies!
 
-  return <button onClick={() => setCount(c => c + 1)}>Count: {count}</button>;
+  return <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>;
 }
-
 ```
 
 ---
@@ -80,7 +77,7 @@ function StaleTimer() {
 
 React **batches state updates** (combines multiple `setState` calls into a single render pass) to avoid unnecessary layout calculations, reconciliation passes, and browser repaints. In React 18+, automatic batching works across timeouts, promises, and native event handlers.
 
-```tsx
+```js
 function BatchingDemo() {
   const [count, setCount] = useState(0);
   const [flag, setFlag] = useState(false);
@@ -88,14 +85,13 @@ function BatchingDemo() {
   const handleAsyncClick = () => {
     setTimeout(() => {
       // React 18 automatically batches both updates into a SINGLE re-render pass
-      setCount(c => c + 1);
-      setFlag(f => !f);
+      setCount((c) => c + 1);
+      setFlag((f) => !f);
     }, 100);
   };
 
   return <button onClick={handleAsyncClick}>Trigger Batch Update</button>;
 }
-
 ```
 
 ---
@@ -104,18 +100,17 @@ function BatchingDemo() {
 
 Keys give items in an array a **stable identity** across renders. React uses keys during the diffing phase to match items between old and new Virtual DOM trees, determining if an item was added, moved, updated, or removed.
 
-```tsx
+```js
 // ✅ Stable unique ID ensures correct node identity during updates
 function UserList({ users }) {
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
   );
 }
-
 ```
 
 ---
@@ -124,10 +119,10 @@ function UserList({ users }) {
 
 Using array indices (`key={index}`) or unstable keys (`key={Math.random()}`) destroys component identity.
 
-* **Random keys:** Cause React to completely unmount and remount nodes on every render, wiping out local state.
-* **Array indices:** Cause UI bugs when items are prepended, inserted, or reordered, because DOM nodes and local state get attached to the wrong array indices.
+- **Random keys:** Cause React to completely unmount and remount nodes on every render, wiping out local state.
+- **Array indices:** Cause UI bugs when items are prepended, inserted, or reordered, because DOM nodes and local state get attached to the wrong array indices.
 
-```tsx
+```js
 // ❌ DANGEROUS: Using index as key causes state corruption on prepend/reorder
 function BadList({ items }) {
   return (
@@ -139,7 +134,6 @@ function BadList({ items }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -148,13 +142,13 @@ function BadList({ items }) {
 
 Memory leaks occur when components subscribe to long-lived resources (event listeners, intervals, RxJS streams, un-aborted fetches) without cleaning them up when the component unmounts.
 
-```tsx
+```js
 function LeakyComponent() {
   const [width, setWidth] = useState(window.innerWidth);
 
   useEffect(() => {
     const handleResize = () => setWidth(window.innerWidth);
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
 
     // ❌ LEAK: Missing cleanup function! Event listener lives on forever.
     // FIX: return () => window.removeEventListener('resize', handleResize);
@@ -162,7 +156,6 @@ function LeakyComponent() {
 
   return <div>Width: {width}</div>;
 }
-
 ```
 
 ---
@@ -171,12 +164,12 @@ function LeakyComponent() {
 
 Whenever a Context Provider's `value` reference changes, **every single subscriber component using `useContext` is forced to re-render**, bypassing `React.memo`.
 
-```tsx
+```js
 const GlobalContext = createContext(null);
 
 function Provider({ children }) {
   const [user, setUser] = useState(null);
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState("light");
 
   // ❌ UNNECESSARY RERENDERS: New object created on EVERY provider render
   return (
@@ -185,7 +178,6 @@ function Provider({ children }) {
     </GlobalContext.Provider>
   );
 }
-
 ```
 
 ---
@@ -196,18 +188,17 @@ function Provider({ children }) {
 
 Rendering thousands of DOM nodes creates massive memory allocations, huge Virtual DOM diffing overhead, and slow DOM layout calculations (reflows). The browser main thread freezes trying to manage thousands of active DOM nodes.
 
-```tsx
+```js
 // ❌ SLOW: Creating 10,000 DOM nodes at once locks the browser thread
 function MassiveList({ items }) {
   return (
     <div>
-      {items.map(item => (
+      {items.map((item) => (
         <div key={item.id}>{item.text}</div>
       ))}
     </div>
   );
 }
-
 ```
 
 ---
@@ -216,8 +207,8 @@ function MassiveList({ items }) {
 
 **DOM Virtualization** (e.g., `react-window` or `react-virtualized`) renders **only the items visible within the current viewport window** (plus a small buffer), dynamically recycling a fixed pool of DOM elements ($20\text{--}30$ nodes instead of $10,000$).
 
-```tsx
-import { FixedSizeList as List } from 'react-window';
+```js
+import { FixedSizeList as List } from "react-window";
 
 // ✅ FAST: Only renders ~15 DOM nodes visible in the 500px window
 function VirtualizedList({ items }) {
@@ -227,7 +218,6 @@ function VirtualizedList({ items }) {
     </List>
   );
 }
-
 ```
 
 ---
@@ -241,30 +231,28 @@ Layout thrashing occurs when JavaScript repeatedly **reads from the DOM and writ
 function thrashElements(elements) {
   for (let i = 0; i < elements.length; i++) {
     // Write
-    elements[i].style.height = '100px';
+    elements[i].style.height = "100px";
     // Read -> FORCES synchronous layout recalculation on every loop iteration!
-    const height = elements[i].offsetHeight; 
+    const height = elements[i].offsetHeight;
   }
 }
-
 ```
 
 ---
 
 #### 12. Why are repaint and reflow expensive?
 
-* **Reflow (Layout):** Computes the exact geometry, position, and dimensions of all elements on the screen. Changing geometry (`width`, `height`, `top`) recalculates ancestor and sibling layouts.
-* **Repaint:** Fills in pixels (colors, shadows, borders) after layout is computed. Both operations consume heavy CPU/GPU resources and lock the main thread.
+- **Reflow (Layout):** Computes the exact geometry, position, and dimensions of all elements on the screen. Changing geometry (`width`, `height`, `top`) recalculates ancestor and sibling layouts.
+- **Repaint:** Fills in pixels (colors, shadows, borders) after layout is computed. Both operations consume heavy CPU/GPU resources and lock the main thread.
 
 ```javascript
 // ❌ Reflow + Repaint: Triggers full geometry recalculation
-element.style.width = '200px';
-element.style.marginTop = '20px';
+element.style.width = "200px";
+element.style.marginTop = "20px";
 
 // ✅ Repaint only: Geometry remains untouched
-element.style.backgroundColor = 'blue';
-element.style.color = 'white';
-
+element.style.backgroundColor = "blue";
+element.style.color = "white";
 ```
 
 ---
@@ -284,7 +272,6 @@ Animations lag when they execute on the **Browser Main Thread** alongside JavaSc
 .box-smooth {
   transition: transform 0.3s ease;
 }
-
 ```
 
 ---
@@ -301,7 +288,6 @@ element.style.left = `${x}px`;
 
 // ✅ Directly manipulates GPU Compositing Matrix (Skipped Layout & Paint)
 element.style.transform = `translate3d(${x}px, 0, 0)`;
-
 ```
 
 ---
@@ -322,7 +308,6 @@ function smoothAnimate() {
 }
 
 requestAnimationFrame(smoothAnimate);
-
 ```
 
 ---
@@ -334,19 +319,20 @@ requestAnimationFrame(smoothAnimate);
 The Event Loop drains the **entire Microtask Queue** (Promises, `queueMicrotask`, `MutationObserver`) immediately after the call stack empties and **before yielding control to rendering or picking the next Macrotask** (`setTimeout`). This guarantees state consistency before the screen repaints.
 
 ```javascript
-setTimeout(() => console.log('1. Macrotask (Timeout)'), 0);
+setTimeout(() => console.log("1. Macrotask (Timeout)"), 0);
 
-Promise.resolve().then(() => {
-  console.log('2. Microtask 1');
-}).then(() => {
-  console.log('3. Microtask 2'); // Completely drains microtasks before running timers!
-});
+Promise.resolve()
+  .then(() => {
+    console.log("2. Microtask 1");
+  })
+  .then(() => {
+    console.log("3. Microtask 2"); // Completely drains microtasks before running timers!
+  });
 
 // Output:
 // 2. Microtask 1
 // 3. Microtask 2
 // 1. Macrotask (Timeout)
-
 ```
 
 ---
@@ -357,12 +343,11 @@ JavaScript is single-threaded. The Event Loop allows JavaScript to handle non-bl
 
 ```javascript
 // Event Loop coordinates non-blocking execution flow
-console.log('Start'); // Call Stack
+console.log("Start"); // Call Stack
 
-fetch('/api/user').then(res => console.log('Async Network Callback')); // Web API -> Microtask
+fetch("/api/user").then((res) => console.log("Async Network Callback")); // Web API -> Microtask
 
-console.log('End'); // Call Stack
-
+console.log("End"); // Call Stack
 ```
 
 ---
@@ -377,7 +362,6 @@ function freezeMainThread() {
   // ❌ Blocks the Call Stack for 3 seconds; user cannot click or scroll!
   while (Date.now() - start < 3000) {}
 }
-
 ```
 
 ---
@@ -394,11 +378,11 @@ Hydration is the process where client-side React attaches event listeners to sta
 
 Hydration mismatches happen when server HTML and client initial render differ due to:
 
-* Reading browser-only globals (`window`, `localStorage`) during initial render.
-* Using non-deterministic values (`Date.now()`, `Math.random()`).
-* Invalid HTML nesting (e.g., placing `<div>` inside `<p>`).
+- Reading browser-only globals (`window`, `localStorage`) during initial render.
+- Using non-deterministic values (`Date.now()`, `Math.random()`).
+- Invalid HTML nesting (e.g., placing `<div>` inside `<p>`).
 
-```tsx
+```js
 // ❌ HYDRATION MISMATCH: Server time differs from Client execution time
 function Clock() {
   // Server renders timestamp X; Client hydrates with timestamp Y -> Mismatch!
@@ -408,15 +392,14 @@ function Clock() {
 
 // ✅ FIX: Render dynamic time only AFTER client mount
 function SafeClock() {
-  const [time, setTime] = useState<string | null>(null);
+  const [time, setTime] = (useState < string) | (null > null);
 
   useEffect(() => {
     setTime(new Date().toLocaleTimeString());
   }, []);
 
-  return <div>{time ?? 'Loading...'}</div>;
+  return <div>{time ?? "Loading..."}</div>;
 }
-
 ```
 
 ---
@@ -431,11 +414,11 @@ Code splitting breaks monolithic JavaScript bundles into smaller chunks. Users d
 
 By using dynamic imports (`import()`) with `React.lazy()`, non-critical components or secondary routes are excluded from the main entrypoint bundle and fetched on demand over the network when needed.
 
-```tsx
-import React, { Suspense, lazy } from 'react';
+```js
+import React, { Suspense, lazy } from "react";
 
 // Chunks dashboard code into a separate JS file downloaded only on route visit
-const HeavyDashboard = lazy(() => import('./HeavyDashboard'));
+const HeavyDashboard = lazy(() => import("./HeavyDashboard"));
 
 function App() {
   return (
@@ -444,7 +427,6 @@ function App() {
     </Suspense>
   );
 }
-
 ```
 
 ---
@@ -455,7 +437,7 @@ function App() {
 
 If `useEffect` mutates a state variable, and that same state variable is listed inside its dependency array without a guarding condition, every effect execution triggers a re-render, which re-runs the effect indefinitely.
 
-```tsx
+```js
 function InfiniteLoop() {
   const [data, setData] = useState({ count: 0 });
 
@@ -466,7 +448,6 @@ function InfiniteLoop() {
 
   return <div>{data.count}</div>;
 }
-
 ```
 
 ---
@@ -475,18 +456,17 @@ function InfiniteLoop() {
 
 When a dependency used inside `useEffect` or `useCallback` is omitted from the dependency array, the effect closed over old state values from an earlier render pass and will never execute with updated state.
 
-```tsx
+```js
 function StaleCallback() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
 
   // ❌ STALE CLOSURE: 'text' is captured as '' forever!
   const handleSubmit = useCallback(() => {
-    console.log('Submitting text:', text);
+    console.log("Submitting text:", text);
   }, []); // Missing 'text' dependency!
 
   return <button onClick={handleSubmit}>Submit</button>;
 }
-
 ```
 
 ---
@@ -495,7 +475,7 @@ function StaleCallback() {
 
 If a network request resolves after its parent component has unmounted, resolving state on the unmounted component wastes CPU cycles and causes memory leaks.
 
-```tsx
+```js
 function UserProfile({ userId }) {
   const [user, setUser] = useState(null);
 
@@ -503,8 +483,8 @@ function UserProfile({ userId }) {
     let isMounted = true; // Cleanup flag
 
     fetch(`/api/user/${userId}`)
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (isMounted) setUser(data); // ✅ Safe state update
       });
 
@@ -515,7 +495,6 @@ function UserProfile({ userId }) {
 
   return <div>{user?.name}</div>;
 }
-
 ```
 
 ---
@@ -524,21 +503,20 @@ function UserProfile({ userId }) {
 
 A race condition occurs when multiple asynchronous requests are initiated in rapid succession, and a **slower earlier request resolves after a faster recent request**, overwriting fresh UI state with stale data.
 
-```tsx
+```js
 // ✅ FIX: Use AbortController to cancel stale in-flight requests
 useEffect(() => {
   const controller = new AbortController();
 
   fetch(`/api/search?q=${query}`, { signal: controller.signal })
-    .then(res => res.json())
+    .then((res) => res.json())
     .then(setData)
-    .catch(err => {
-      if (err.name !== 'AbortError') console.error(err);
+    .catch((err) => {
+      if (err.name !== "AbortError") console.error(err);
     });
 
   return () => controller.abort(); // Cancels previous request on query change
 }, [query]);
-
 ```
 
 ---
@@ -560,7 +538,6 @@ Deeply nested DOM trees increase **style calculation complexity**, slow down **l
     </div>
   </div>
 </div>
-
 ```
 
 ---
@@ -569,13 +546,15 @@ Deeply nested DOM trees increase **style calculation complexity**, slow down **l
 
 `React.memo`, `useMemo`, and `useCallback` carry memory and execution overhead (storing dependency arrays, comparing shallow references on every render). Memoizing cheap calculations or primitive props costs more than letting React re-render naturally.
 
-```tsx
+```js
 // ❌ ANTI-PATTERN: Memoizing simple primitive math creates unnecessary overhead
 const sum = useMemo(() => a + b, [a, b]);
 
 // ✅ GOOD USE CASE: Memoizing expensive calculations or complex references
-const sortedData = useMemo(() => expensiveSortAlgorithm(largeDataset), [largeDataset]);
-
+const sortedData = useMemo(
+  () => expensiveSortAlgorithm(largeDataset),
+  [largeDataset],
+);
 ```
 
 ---
@@ -584,7 +563,7 @@ const sortedData = useMemo(() => expensiveSortAlgorithm(largeDataset), [largeDat
 
 Prop drilling occurs when data is passed through many intermediate layers of components that do not use the data themselves. It creates tight coupling, makes refactoring difficult, and causes intermediate components to re-render unnecessarily.
 
-```tsx
+```js
 // Prop Drilling: ComponentB & ComponentC do not need 'user', but must pass it
 <ComponentA user={user}>
   <ComponentB user={user}>
@@ -593,7 +572,6 @@ Prop drilling occurs when data is passed through many intermediate layers of com
     </ComponentC>
   </ComponentB>
 </ComponentA>
-
 ```
 
 ---
@@ -616,11 +594,11 @@ The old **Stack Reconciler** evaluated Virtual DOM trees recursively and synchro
 
 Concurrent rendering allows React to prepare multiple versions of the UI simultaneously in memory without blocking the main thread. High-priority user interactions (typing, clicking) can **interrupt low-priority background renders** (filtering long lists).
 
-```tsx
-import { useTransition } from 'react';
+```js
+import { useTransition } from "react";
 
 function SearchResults() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [isPending, startTransition] = useTransition();
 
   const handleChange = (e) => {
@@ -635,7 +613,6 @@ function SearchResults() {
 
   return <input type="text" onChange={handleChange} />;
 }
-
 ```
 
 ---
@@ -670,7 +647,7 @@ Caching (HTTP Cache Control, Service Worker Cache, SWR/TanStack Query) eliminate
 
 Using `useEffect` to sync state across components creates **cascade rendering loops**, where a render triggers an effect, which triggers another state update, causing visual flashes and unmaintainable code flow.
 
-```tsx
+```js
 // ❌ BAD: Synchronizing state with useEffect
 useEffect(() => {
   setFullName(`${firstName} ${lastName}`);
@@ -678,7 +655,6 @@ useEffect(() => {
 
 // ✅ GOOD: Derive state directly during render!
 const fullName = `${firstName} ${lastName}`;
-
 ```
 
 ---
@@ -707,8 +683,7 @@ Setting `{ passive: true }` tells the browser that the event listener will **nev
 
 ```javascript
 // ✅ Enables smooth scrolling by eliminating main-thread event wait times
-window.addEventListener('touchstart', onTouchStart, { passive: true });
-
+window.addEventListener("touchstart", onTouchStart, { passive: true });
 ```
 
 ---

@@ -197,7 +197,7 @@ export function useUsers() {
 
 ## pages/UsersPage.jsx
 
-```jsx
+```js
 import { useUsers } from "../hooks/useUsers";
 
 function UsersPage() {
@@ -271,7 +271,7 @@ export function useUsers() {
 
 ## Component
 
-```jsx
+```js
 function UsersPage() {
   const { data, isLoading, error } = useUsers();
 
@@ -616,7 +616,7 @@ export function useUsers() {
 
 # components/Users.jsx
 
-```jsx
+```js
 import { useUsers } from "../hooks/useUsers";
 
 export default function Users() {

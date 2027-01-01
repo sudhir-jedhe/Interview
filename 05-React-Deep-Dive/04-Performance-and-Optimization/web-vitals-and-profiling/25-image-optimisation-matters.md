@@ -26,10 +26,10 @@ The browser spends the vast majority of its time downloading uncompressed, overs
 
 **Problems:**
 
-* ❌ Slow initial page load and high Time to Interactive (TTI)
-* ❌ Excessive mobile data and bandwidth usage
-* ❌ Poor Core Web Vitals (specifically LCP and CLS)
-* ❌ Lower SEO rankings due to poor performance signals
+- ❌ Slow initial page load and high Time to Interactive (TTI)
+- ❌ Excessive mobile data and bandwidth usage
+- ❌ Poor Core Web Vitals (specifically LCP and CLS)
+- ❌ Lower SEO rankings due to poor performance signals
 
 ---
 
@@ -64,9 +64,9 @@ Images directly influence all three Core Web Vitals:
 
 | Metric                                | Impact              | Cause / Mitigation                                                                                        |
 | ------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------- |
-| **LCP** *(Largest Contentful Paint)*  | **Direct Impact**   | The hero image is frequently the largest element above the fold. Heavy images delay LCP.                  |
-| **CLS** *(Cumulative Layout Shift)*   | **Direct Impact**   | Images without explicit `width` and `height` cause content below to jump when the image finishes loading. |
-| **INP** *(Interaction to Next Paint)* | **Indirect Impact** | Large main-thread CPU spikes caused by image decoding can delay event handling.                           |
+| **LCP** _(Largest Contentful Paint)_  | **Direct Impact**   | The hero image is frequently the largest element above the fold. Heavy images delay LCP.                  |
+| **CLS** _(Cumulative Layout Shift)_   | **Direct Impact**   | Images without explicit `width` and `height` cause content below to jump when the image finishes loading. |
+| **INP** _(Interaction to Next Paint)_ | **Indirect Impact** | Large main-thread CPU spikes caused by image decoding can delay event handling.                           |
 
 ---
 
@@ -94,11 +94,7 @@ Allow the browser to choose the optimal file based on screen resolution and layo
 ```html
 <img
   src="product-800.jpg"
-  srcset="
-    product-400.jpg 400w,
-    product-800.jpg 800w,
-    product-1200.jpg 1200w
-  "
+  srcset="product-400.jpg 400w, product-800.jpg 800w, product-1200.jpg 1200w"
   sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 33vw"
   alt="Wireless Noise-Canceling Headphones"
   width="800"
@@ -106,7 +102,6 @@ Allow the browser to choose the optimal file based on screen resolution and layo
   loading="lazy"
   decoding="async"
 />
-
 ```
 
 ---
@@ -123,7 +118,6 @@ Use browser-native lazy loading to delay off-screen image requests until the use
 
 ```html
 <img src="footer-banner.jpg" alt="Special Offer" loading="lazy" />
-
 ```
 
 > ⚠️ **Critical Rule for Engineers:** **NEVER lazy-load your Hero / Above-the-Fold / LCP image!** Doing so delays resource discovery and artificially hurts your LCP metric. Always keep LCP images set to `loading="eager"` (or omit the attribute) and consider using `<link rel="preload">`.
@@ -137,7 +131,6 @@ Use browser-native lazy loading to delay off-screen image requests until the use
 ```html
 <!-- Browser does not know aspect ratio until download finishes -->
 <img src="hero.jpg" alt="Hero Banner" />
-
 ```
 
 ### Good (Reserves Layout Space)
@@ -145,7 +138,6 @@ Use browser-native lazy loading to delay off-screen image requests until the use
 ```html
 <!-- Browser calculates aspect-ratio instantly using height and width attributes -->
 <img src="hero.jpg" alt="Hero Banner" width="1200" height="600" />
-
 ```
 
 ### Modern CSS Aspect Ratio
@@ -156,7 +148,6 @@ img {
   height: auto;
   aspect-ratio: 16 / 9;
 }
-
 ```
 
 ---
@@ -165,33 +156,38 @@ img {
 
 Here is a resilient React component utilizing the `<picture>` tag for modern format fallbacks (`AVIF` → `WebP` → `JPEG`):
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
-export function ProductCard({ imageAlt, srcMap, width, height, isHero = false }) {
+export function ProductCard({
+  imageAlt,
+  srcMap,
+  width,
+  height,
+  isHero = false,
+}) {
   return (
     <picture>
       {/* 1. Try modern AVIF format */}
       <source srcset={srcMap.avif} type="image/avif" />
-      
+
       {/* 2. Fallback to WebP */}
       <source srcset={srcMap.webp} type="image/webp" />
-      
+
       {/* 3. Legacy fallback (JPEG/PNG) */}
       <img
         src={srcMap.fallback}
         alt={imageAlt}
         width={width}
         height={height}
-        loading={isHero ? 'eager' : 'lazy'}
-        fetchpriority={isHero ? 'high' : 'auto'}
+        loading={isHero ? "eager" : "lazy"}
+        fetchpriority={isHero ? "high" : "auto"}
         decoding="async"
-        style={{ width: '100%', height: 'auto', objectFit: 'cover' }}
+        style={{ width: "100%", height: "auto", objectFit: "cover" }}
       />
     </picture>
   );
 }
-
 ```
 
 ---
@@ -200,33 +196,32 @@ export function ProductCard({ imageAlt, srcMap, width, height, isHero = false })
 
 Next.js provides an automated, production-ready image optimization component out of the box:
 
-```jsx
-import Image from 'next/image';
+```js
+import Image from "next/image";
 
 export function ProductBanner() {
   return (
-    <div style={{ position: 'relative', width: '100%', height: '400px' }}>
+    <div style={{ position: "relative", width: "100%", height: "400px" }}>
       <Image
         src="/product-hero.jpg"
         alt="Featured Product"
         fill
         priority // Preloads image & removes lazy loading for LCP hero
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        style={{ objectFit: 'cover' }}
+        style={{ objectFit: "cover" }}
         quality={80}
       />
     </div>
   );
 }
-
 ```
 
 **Automated Benefits of `next/image`:**
 
-* ✅ **Automatic Format Conversion:** Serves WebP/AVIF depending on incoming browser request headers.
-* ✅ **On-Demand Resizing:** Generates multiple `srcset` sizes on the fly via server/edge runtime.
-* ✅ **CLS Prevention:** Enforces width/height or `fill` layouts automatically.
-* ✅ **Native Lazy Loading:** Default `loading="lazy"` on all non-priority images.
+- ✅ **Automatic Format Conversion:** Serves WebP/AVIF depending on incoming browser request headers.
+- ✅ **On-Demand Resizing:** Generates multiple `srcset` sizes on the fly via server/edge runtime.
+- ✅ **CLS Prevention:** Enforces width/height or `fill` layouts automatically.
+- ✅ **Native Lazy Loading:** Default `loading="lazy"` on all non-priority images.
 
 ---
 
@@ -234,31 +229,29 @@ export function ProductBanner() {
 
 ### 1. Network Tab
 
-* Filter by **Img**.
-* Verify `Type` column shows `webp` or `avif`.
-* Check `Size` vs `Resource` size to ensure server-side compression is enabled (Gzip/Brotli or image compression).
-* Check `Priority` column (LCP image should be `High`, off-screen images should be `Low`).
+- Filter by **Img**.
+- Verify `Type` column shows `webp` or `avif`.
+- Check `Size` vs `Resource` size to ensure server-side compression is enabled (Gzip/Brotli or image compression).
+- Check `Priority` column (LCP image should be `High`, off-screen images should be `Low`).
 
 ### 2. Lighthouse Audit Metrics
 
-* **Serve images in next-gen formats:** Alerts if JPEGs/PNGs could be converted to WebP/AVIF.
-* **Properly size images:** Alerts if rendered size is significantly smaller than intrinsic image dimensions.
-* **Defer offscreen images:** Alerts if below-the-fold images lack `loading="lazy"`.
-* **Image elements have explicit width and height:** Prevents CLS penalties.
+- **Serve images in next-gen formats:** Alerts if JPEGs/PNGs could be converted to WebP/AVIF.
+- **Properly size images:** Alerts if rendered size is significantly smaller than intrinsic image dimensions.
+- **Defer offscreen images:** Alerts if below-the-fold images lack `loading="lazy"`.
+- **Image elements have explicit width and height:** Prevents CLS penalties.
 
 ---
 
 ## Senior Frontend Interview Answer
 
-> *"Browsers discover image resources while parsing HTML, downloading, decoding, and rendering them on the GPU. Because images frequently constitute the vast majority of total page weight, optimization is critical for Core Web Vitals.*
-> *My approach to image optimization involves:*
+> _"Browsers discover image resources while parsing HTML, downloading, decoding, and rendering them on the GPU. Because images frequently constitute the vast majority of total page weight, optimization is critical for Core Web Vitals._
+> _My approach to image optimization involves:_
 >
-> 1. *Serving modern compressed formats like **AVIF and WebP** with fallbacks via the `<picture>` element.*
-> 2. *Utilizing **responsive image markup (`srcset` and `sizes`)** so browsers fetch assets matched to the user's viewport density.*
-> 3. *Setting explicit **`width` and `height` dimensions** or CSS `aspect-ratio` to reserve layout space and eliminate Cumulative Layout Shift (CLS).*
-> 4. *Applying **native lazy loading (`loading="lazy"`)** for off-screen media while explicitly prioritizing above-the-fold hero images with `priority` / `fetchpriority="high"` to optimize LCP."*
->
->
+> 1. _Serving modern compressed formats like **AVIF and WebP** with fallbacks via the `<picture>` element._
+> 2. _Utilizing **responsive image markup (`srcset` and `sizes`)** so browsers fetch assets matched to the user's viewport density._
+> 3. _Setting explicit **`width` and `height` dimensions** or CSS `aspect-ratio` to reserve layout space and eliminate Cumulative Layout Shift (CLS)._
+> 4. _Applying **native lazy loading (`loading="lazy"`)** for off-screen media while explicitly prioritizing above-the-fold hero images with `priority` / `fetchpriority="high"` to optimize LCP."_
 
 Your notes are well structured and cover the major image-optimization techniques expected in a Senior React Developer interview. However, a few technical details need correction, especially around **image decoding, lazy loading, **`fetchpriority`**, Next.js **`priority`**, and browser compression**.
 
@@ -288,9 +281,9 @@ Important
 
 Gzip/Brotli and image compression are different.
 
-* JPEG, WebP and AVIF are already compressed image formats.
-* Gzip/Brotli generally provide little additional benefit for these formats.
-* Optimize the image itself through resizing, format selection and quality settings.
+- JPEG, WebP and AVIF are already compressed image formats.
+- Gzip/Brotli generally provide little additional benefit for these formats.
+- Optimize the image itself through resizing, format selection and quality settings.
 
   **4. WebP and AVIF compatibility**
 
@@ -321,17 +314,9 @@ export function ProductImage({
 }) {
   return (
     <picture>
-      <source
-        type="image/avif"
-        srcSet={srcMap.avif}
-        sizes={sizes}
-      />
+      <source type="image/avif" srcSet={srcMap.avif} sizes={sizes} />
 
-      <source
-        type="image/webp"
-        srcSet={srcMap.webp}
-        sizes={sizes}
-      />
+      <source type="image/webp" srcSet={srcMap.webp} sizes={sizes} />
 
       <img
         src={srcMap.fallback}
@@ -356,11 +341,11 @@ export function ProductImage({
 
 **Senior-level considerations:**
 
-* `srcSet` allows multiple candidate image files, but your candidates should be configured with appropriate width descriptors if using responsive width selection.
-* `sizes` tells the browser the expected rendered width, helping it choose a suitable candidate.
-* `fetchPriority` is a hint to the browser, not a guarantee.
-* `decoding="async"` allows image decoding without requiring synchronous decoding in the rendering path.
-* Always provide meaningful alt text for informative images; use `alt=""` for decorative images.
+- `srcSet` allows multiple candidate image files, but your candidates should be configured with appropriate width descriptors if using responsive width selection.
+- `sizes` tells the browser the expected rendered width, helping it choose a suitable candidate.
+- `fetchPriority` is a hint to the browser, not a guarantee.
+- `decoding="async"` allows image decoding without requiring synchronous decoding in the rendering path.
+- Always provide meaningful alt text for informative images; use `alt=""` for decorative images.
 
 # **3. Responsive image example: **`srcSet`** and **`sizes`
 
@@ -369,9 +354,9 @@ Understand the difference between these two attributes.
 ```html
 <img
   src="/images/product-800.webp"
-  srcSet="
-    /images/product-400.webp 400w,
-    /images/product-800.webp 800w,
+  srcset="
+    /images/product-400.webp   400w,
+    /images/product-800.webp   800w,
     /images/product-1200.webp 1200w
   "
   sizes="(max-width: 600px) 100vw, 50vw"
@@ -424,11 +409,11 @@ export default function ProductBanner() {
 
 Remember:
 
-* `fill` requires a positioned parent, such as `position: relative`.
-* `sizes` is important for responsive image selection.
-* `preload` is intended for a critical image that should be discovered early.
-* Next.js Image optimization depends on the configured loader and image configuration. It is not guaranteed to happen in every deployment setup.
-* Remote images need appropriate configuration in `next.config.js`.
+- `fill` requires a positioned parent, such as `position: relative`.
+- `sizes` is important for responsive image selection.
+- `preload` is intended for a critical image that should be discovered early.
+- Next.js Image optimization depends on the configured loader and image configuration. It is not guaranteed to happen in every deployment setup.
+- Remote images need appropriate configuration in `next.config.js`.
 
 # **5. Real-world senior React interview scenarios**
 

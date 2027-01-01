@@ -9,7 +9,7 @@ Material Design 3 (M3) sliders differ significantly from legacy sliders. Key M3 
 
 ### Complete Implementation (React + CSS/Tailwind)
 
-```tsx
+```js
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 
 interface M3SliderProps {
@@ -53,7 +53,7 @@ export const Material3Slider: React.FC<M3SliderProps> = ({
       const rect = trackRef.current.getBoundingClientRect();
       const rawRatio = (clientX - rect.left) / rect.width;
       const clampedRatio = Math.max(0, Math.min(1, rawRatio));
-      
+
       const rawVal = min + clampedRatio * (max - min);
       const steppedVal = Math.round((rawVal - min) / step) * step + min;
       const finalVal = Math.min(max, Math.max(min, Number(steppedVal.toFixed(4))));
@@ -248,7 +248,7 @@ Material Design 3 (M3) sliders differ significantly from legacy sliders. Key M3 
 
 ### Complete Implementation (React + CSS/Tailwind)
 
-```tsx
+```js
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 
 interface M3SliderProps {
@@ -292,7 +292,7 @@ export const Material3Slider: React.FC<M3SliderProps> = ({
       const rect = trackRef.current.getBoundingClientRect();
       const rawRatio = (clientX - rect.left) / rect.width;
       const clampedRatio = Math.max(0, Math.min(1, rawRatio));
-      
+
       const rawVal = min + clampedRatio * (max - min);
       const steppedVal = Math.round((rawVal - min) / step) * step + min;
       const finalVal = Math.min(max, Math.max(min, Number(steppedVal.toFixed(4))));
@@ -489,7 +489,7 @@ In M3 Range Sliders:
 
 ### Complete Component (`Material3RangeSlider.tsx`)
 
-```tsx
+```js
 import React, { useState, useRef, useCallback } from 'react';
 
 export interface M3RangeSliderProps {
@@ -572,7 +572,7 @@ export const Material3RangeSlider: React.FC<M3RangeSliderProps> = ({
   const handlePointerDown = (e: React.PointerEvent) => {
     if (disabled) return;
     const clickVal = getValueFromPointer(e.clientX);
-    
+
     // Choose the closest thumb to the click position
     const distToStart = Math.abs(clickVal - startVal);
     const distToEnd = Math.abs(clickVal - endVal);
@@ -791,6 +791,6 @@ export const Material3RangeSlider: React.FC<M3RangeSliderProps> = ({
 
 ### Key Behavioral Enhancements
 
-* **Smart Click Target Routing**: When tapping anywhere on the track, the slider calculates `distToStart` vs `distToEnd` and binds pointer capture to the closest handle.
-* **Dual Gap Offset**: The active segment uses `left: calc(start% + 6px)` and `width: calc((end% - start%) - 12px)` to maintain the Material 3 gap standard on both ends.
-* **Collision Constraint**: Ensures `startVal <= endVal - minDistance` so handles never invert positions.
+- **Smart Click Target Routing**: When tapping anywhere on the track, the slider calculates `distToStart` vs `distToEnd` and binds pointer capture to the closest handle.
+- **Dual Gap Offset**: The active segment uses `left: calc(start% + 6px)` and `width: calc((end% - start%) - 12px)` to maintain the Material 3 gap standard on both ends.
+- **Collision Constraint**: Ensures `startVal <= endVal - minDistance` so handles never invert positions.

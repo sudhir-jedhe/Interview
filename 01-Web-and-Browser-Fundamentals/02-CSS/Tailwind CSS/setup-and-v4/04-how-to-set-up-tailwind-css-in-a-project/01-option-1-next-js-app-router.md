@@ -1,7 +1,7 @@
 ### Option 1: Next.js (App Router)
 
 1. **Install Tailwind CSS & PostCSS plugin:**
-Run the following command in your project root:
+   Run the following command in your project root:
 
 ```bash
 npm install tailwindcss @tailwindcss/postcss postcss
@@ -9,7 +9,7 @@ npm install tailwindcss @tailwindcss/postcss postcss
 ```
 
 1. **Configure PostCSS:**
-Create a `postcss.config.mjs` file in your root directory:
+   Create a `postcss.config.mjs` file in your root directory:
 
 ```javascript
 export default {
@@ -17,21 +17,19 @@ export default {
     "@tailwindcss/postcss": {},
   },
 };
-
 ```
 
 1. **Import Tailwind in your CSS:**
-Add the `@import` directive to `app/globals.css`:
+   Add the `@import` directive to `app/globals.css`:
 
 ```css
 @import "tailwindcss";
-
 ```
 
 1. **Start using Tailwind classes:**
-Use Tailwind utility classes directly in your React components:
+   Use Tailwind utility classes directly in your React components:
 
-```tsx
+```js
 export default function Page() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-900 text-white">
@@ -39,8 +37,6 @@ export default function Page() {
     </main>
   );
 }
-
 ```
 
 ---
-

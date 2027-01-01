@@ -7,22 +7,22 @@ Here is a complete, production-ready configuration covering **custom code splitt
 ### Complete `vite.config.js` Setup
 
 ```javascript
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import path from 'path';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import path from "path";
 
 export default defineConfig({
   plugins: [react()],
 
   build: {
     // 1. Output directory
-    outDir: 'dist',
+    outDir: "dist",
 
     // 2. Target modern browsers for smaller, faster bundles
-    target: 'es2022',
+    target: "es2022",
 
     // 3. Minification strategy ('esbuild' is faster, 'terser' provides slightly smaller builds)
-    minify: 'terser',
+    minify: "terser",
     terserOptions: {
       compress: {
         drop_console: true, // Remove console.log in production
@@ -42,41 +42,48 @@ export default defineConfig({
         // A. Custom Manual Chunking Strategy
         manualChunks(id) {
           // Vendor Chunking: Group heavy npm dependencies separately
-          if (id.includes('node_modules')) {
+          if (id.includes("node_modules")) {
             // Group React core together
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router')) {
-              return 'vendor-react';
+            if (
+              id.includes("react") ||
+              id.includes("react-dom") ||
+              id.includes("react-router")
+            ) {
+              return "vendor-react";
             }
             // Group Redux / State management together
-            if (id.includes('@reduxjs') || id.includes('redux')) {
-              return 'vendor-redux';
+            if (id.includes("@reduxjs") || id.includes("redux")) {
+              return "vendor-redux";
             }
             // Group heavy UI or chart libraries separately
-            if (id.includes('chart.js') || id.includes('recharts') || id.includes('d3')) {
-              return 'vendor-charts';
+            if (
+              id.includes("chart.js") ||
+              id.includes("recharts") ||
+              id.includes("d3")
+            ) {
+              return "vendor-charts";
             }
             // Default chunk for all other node_modules
-            return 'vendor-others';
+            return "vendor-others";
           }
         },
 
         // B. Consistent & Clean Asset File Naming
-        entryFileNames: 'assets/js/[name]-[hash].js',
-        chunkFileNames: 'assets/js/[name]-[hash].js',
+        entryFileNames: "assets/js/[name]-[hash].js",
+        chunkFileNames: "assets/js/[name]-[hash].js",
         assetFileNames: ({ name }) => {
-          if (/\.(gif|jpe?g|png|svg|webp)$/.test(name ?? '')) {
-            return 'assets/images/[name]-[hash][extname]';
+          if (/\.(gif|jpe?g|png|svg|webp)$/.test(name ?? "")) {
+            return "assets/images/[name]-[hash][extname]";
           }
-          if (/\.css$/.test(name ?? '')) {
-            return 'assets/css/[name]-[hash][extname]';
+          if (/\.css$/.test(name ?? "")) {
+            return "assets/css/[name]-[hash][extname]";
           }
-          return 'assets/[name]-[hash][extname]';
+          return "assets/[name]-[hash][extname]";
         },
       },
     },
   },
 });
-
 ```
 
 ---
@@ -87,7 +94,7 @@ export default defineConfig({
 
 By default, Rollup bundles node modules based on how components import them. By defining a custom `manualChunks` function, you can isolate core vendor packages (like `react` or `redux`) into dedicated `.js` files.
 
-* **Why?** Vendor libraries rarely change compared to your application code. Separate vendor chunks allow browsers to **cache them long-term**, reducing download times on subsequent site visits.
+- **Why?** Vendor libraries rarely change compared to your application code. Separate vendor chunks allow browsers to **cache them long-term**, reducing download times on subsequent site visits.
 
 #### 2. Minification with Terser (`drop_console`)
 
@@ -97,10 +104,8 @@ Setting `minify: 'terser'` allows you to pass custom compression rules via `ters
 >
 > ```bash
 > npm install -D terser
-> 
+>
 > ```
->
->
 
 #### 3. Structured Asset File Naming
 
@@ -112,18 +117,18 @@ By default, Vite dumps all generated CSS, JS, and image assets into a single `di
 
 `vite.config.js` handles **vendor chunking**, but application-level route/feature code-splitting requires **dynamic imports** (`import()`) and `React.lazy()` inside your application code.
 
-```jsx
+```js
 // src/app/router.tsx
-import { lazy, Suspense } from 'react';
-import { createBrowserRouter } from 'react-router-dom';
+import { lazy, Suspense } from "react";
+import { createBrowserRouter } from "react-router-dom";
 
 // These components will automatically be split into separate route chunks by Vite
-const Dashboard = lazy(() => import('../features/dashboard/DashboardPage'));
-const Analytics = lazy(() => import('../features/analytics/AnalyticsPage'));
+const Dashboard = lazy(() => import("../features/dashboard/DashboardPage"));
+const Analytics = lazy(() => import("../features/analytics/AnalyticsPage"));
 
 export const router = createBrowserRouter([
   {
-    path: '/dashboard',
+    path: "/dashboard",
     element: (
       <Suspense fallback={<div>Loading Dashboard...</div>}>
         <Dashboard />
@@ -131,7 +136,7 @@ export const router = createBrowserRouter([
     ),
   },
   {
-    path: '/analytics',
+    path: "/analytics",
     element: (
       <Suspense fallback={<div>Loading Analytics...</div>}>
         <Analytics />
@@ -139,7 +144,6 @@ export const router = createBrowserRouter([
     ),
   },
 ]);
-
 ```
 
 ---
@@ -158,15 +162,15 @@ npm install -D rollup-plugin-visualizer
 1. **Add to `vite.config.js`:**
 
 ```javascript
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import { visualizer } from 'rollup-plugin-visualizer';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { visualizer } from "rollup-plugin-visualizer";
 
 export default defineConfig({
   plugins: [
     react(),
     visualizer({
-      filename: 'dist/stats.html',
+      filename: "dist/stats.html",
       open: true, // Automatically opens the visualizer chart in your browser after build
       gzipSize: true,
       brotliSize: true,
@@ -174,10 +178,9 @@ export default defineConfig({
   ],
   // ... build config
 });
-
 ```
 
-1. **Run `npm run build**` to generate `stats.html` and inspect your chunks visually.
+1. **Run `npm run build**`to generate`stats.html` and inspect your chunks visually.
 
 Managing assets, environment configurations, caching, and source maps cleanly requires a structured strategy across your project architecture and build configuration (e.g., using **Vite** or **Webpack**).
 
@@ -222,7 +225,6 @@ During build/development, read the active client from an environment variable:
 ```html
 <!-- index.html -->
 <link rel="icon" href="/clients/%VITE_CLIENT_APP%/favicon.ico" />
-
 ```
 
 In your React components, construct asset paths cleanly using an asset helper utility:
@@ -247,35 +249,40 @@ Load white-label theme configurations (colors, font families) dynamically via CS
 ```typescript
 // config/themes/clientA.ts
 export const clientATheme = {
-  primaryColor: '#0052CC',
+  primaryColor: "#0052CC",
   fontFamily: "'Roboto', sans-serif",
-  fontUrl: 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap',
+  fontUrl:
+    "https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap",
 };
-
 ```
 
 Inject fonts and CSS variables dynamically on application mount:
 
 ```typescript
 // hooks/useWhiteLabelTheme.ts
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 export const useWhiteLabelTheme = (themeConfig) => {
   useEffect(() => {
     // 1. Inject CSS variables
-    document.documentElement.style.setProperty('--primary-color', themeConfig.primaryColor);
-    document.documentElement.style.setProperty('--main-font', themeConfig.fontFamily);
+    document.documentElement.style.setProperty(
+      "--primary-color",
+      themeConfig.primaryColor,
+    );
+    document.documentElement.style.setProperty(
+      "--main-font",
+      themeConfig.fontFamily,
+    );
 
     // 2. Inject Font stylesheet dynamically
     if (themeConfig.fontUrl) {
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
       link.href = themeConfig.fontUrl;
       document.head.appendChild(link);
     }
   }, [themeConfig]);
 };
-
 ```
 
 ---
@@ -310,12 +317,12 @@ Never read `import.meta.env` or `process.env` directly inside application compon
 
 ```typescript
 // config/env.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 const envSchema = z.object({
   clientApp: z.string(),
   apiBaseUrl: z.string().url(),
-  enableAnalytics: z.string().transform((val) => val === 'true'),
+  enableAnalytics: z.string().transform((val) => val === "true"),
 });
 
 export const config = envSchema.parse({
@@ -323,7 +330,6 @@ export const config = envSchema.parse({
   apiBaseUrl: import.meta.env.VITE_API_BASE_URL,
   enableAnalytics: import.meta.env.VITE_ENABLE_ANALYTICS,
 });
-
 ```
 
 ### C. Build Scripts (`package.json`)
@@ -355,14 +361,13 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        entryFileNames: 'assets/js/[name]-[hash].js',
-        chunkFileNames: 'assets/js/[name]-[hash].js',
-        assetFileNames: 'assets/[ext]/[name]-[hash].[ext]',
+        entryFileNames: "assets/js/[name]-[hash].js",
+        chunkFileNames: "assets/js/[name]-[hash].js",
+        assetFileNames: "assets/[ext]/[name]-[hash].[ext]",
       },
     },
   },
 });
-
 ```
 
 ### B. Server Cache-Control Headers (Nginx / Cloudflare / AWS S3)
@@ -370,7 +375,7 @@ export default defineConfig({
 Configure your web server or CDN with two distinct caching policies:
 
 1. **Immutable Assets (`/assets/*`) - Cache Forever:**
-Since JS/CSS files contain unique `[hash]` values in their filenames, instruct the browser to cache them indefinitely.
+   Since JS/CSS files contain unique `[hash]` values in their filenames, instruct the browser to cache them indefinitely.
 
 ```http
 Cache-Control: public, max-age=31536000, immutable
@@ -378,7 +383,7 @@ Cache-Control: public, max-age=31536000, immutable
 ```
 
 1. **Entry Document (`index.html`) - Never Cache:**
-`index.html` points to the hashed assets. It must **never** be cached permanently so users instantly receive references to new asset hashes upon deployment.
+   `index.html` points to the hashed assets. It must **never** be cached permanently so users instantly receive references to new asset hashes upon deployment.
 
 ```http
 Cache-Control: no-cache, no-store, must-revalidate
@@ -400,13 +405,11 @@ Use cheap, high-speed source maps that update instantly during development:
 export default defineConfig({
   css: { devSourcemap: true },
   build: {
-    sourcemap: 'eval', // Fast dev rebuilding
+    sourcemap: "eval", // Fast dev rebuilding
   },
 });
-
 ```
 
 ### B. Production Source Maps (Secure Debugging)
 
 Exposing public `.map` files in production allows anyone to inspect your raw source code. Use one of these two secure strategies:
-

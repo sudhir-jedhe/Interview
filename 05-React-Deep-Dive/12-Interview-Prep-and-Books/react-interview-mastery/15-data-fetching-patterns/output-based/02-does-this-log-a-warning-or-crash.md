@@ -1,11 +1,13 @@
 # Does This Log a Warning or Crash?
 
-```jsx
+```js
 function Widget() {
   const [data, setData] = useState(null);
 
   useEffect(() => {
-    fetch("/api/data").then((r) => r.json()).then(setData);
+    fetch("/api/data")
+      .then((r) => r.json())
+      .then(setData);
   }, []);
 
   return <p>{data?.value}</p>;

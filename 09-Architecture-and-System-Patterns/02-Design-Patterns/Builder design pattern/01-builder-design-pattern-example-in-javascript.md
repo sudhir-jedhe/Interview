@@ -8,7 +8,7 @@ In JavaScript, you can implement the Builder pattern by creating a "builder" cla
 
 ```javascript
 class Payment {
-  constructor(currency = '₹', amount = 0) {
+  constructor(currency = "₹", amount = 0) {
     this.currency = currency;
     this.amount = amount;
   }
@@ -16,13 +16,13 @@ class Payment {
   // Method to add amount to the current amount
   addAmount(value) {
     this.amount += value;
-    return this;  // Returning the current instance for method chaining
+    return this; // Returning the current instance for method chaining
   }
 
   // Method to change the currency
   addCurrency(currency) {
     this.currency = currency;
-    return this;  // Returning the current instance for method chaining
+    return this; // Returning the current instance for method chaining
   }
 
   // Method to make the payment and log the final result
@@ -33,10 +33,10 @@ class Payment {
 
 // Example usage:
 const p1 = new Payment();
-p1.addAmount(100).addAmount(200).addAmount(200).pay();  // "₹ 500"
+p1.addAmount(100).addAmount(200).addAmount(200).pay(); // "₹ 500"
 
 const p2 = new Payment();
-p2.addAmount(200).addCurrency('$').pay();  // "$ 200"
+p2.addAmount(200).addCurrency("$").pay(); // "$ 200"
 ```
 
 #### **Explanation of the Code:**
@@ -57,7 +57,7 @@ In JavaScript, you can also use an object literal to implement the builder patte
 
 ```javascript
 const payment = {
-  currency: '₹',
+  currency: "₹",
   amount: 0,
 
   addAmount: function (value) {
@@ -76,8 +76,8 @@ const payment = {
 };
 
 // Example usage:
-payment.addAmount(100).addAmount(200).addAmount(200).pay();  // "₹ 500"
-payment.addAmount(200).addCurrency('$').pay();  // "$ 200"
+payment.addAmount(100).addAmount(200).addAmount(200).pay(); // "₹ 500"
+payment.addAmount(200).addCurrency("$").pay(); // "$ 200"
 ```
 
 #### **Explanation:**
@@ -95,10 +95,8 @@ payment.addAmount(200).addCurrency('$').pay();  // "$ 200"
 
 - **Flexible Object Creation**:
   You can create the object step-by-step, modifying individual parts of it without having to pass all parameters at once to the constructor.
-  
 - **Cleaner Code**:
   Instead of having constructors with many parameters, the builder pattern allows for method chaining, which leads to more readable code.
-  
 - **Customization**:
   You can create objects with only the properties you need, avoiding the need for many different constructors or complex object creation logic.
 
@@ -110,7 +108,7 @@ For example:
 
 ```javascript
 class Payment {
-  constructor(currency = '₹', amount = 0) {
+  constructor(currency = "₹", amount = 0) {
     this.currency = currency;
     this.amount = amount;
     this.tip = 0;
@@ -145,7 +143,12 @@ class Payment {
 
 // Usage example:
 const p = new Payment();
-p.addAmount(100).addAmount(200).addCurrency('$').addTip(10).addDiscount(20).pay();  // "$ 290"
+p.addAmount(100)
+  .addAmount(200)
+  .addCurrency("$")
+  .addTip(10)
+  .addDiscount(20)
+  .pay(); // "$ 290"
 ```
 
 ### 5. **Conclusion:**
@@ -165,7 +168,7 @@ const employee = {
   role: "Project Lead",
   department: "Frontend",
   salary: 100000,
-  location: "Pune"
+  location: "Pune",
 };
 ```
 
@@ -180,7 +183,7 @@ const employee = new EmployeeBuilder()
   .build();
 ```
 
-***
+---
 
 # Problem Without Builder
 
@@ -193,7 +196,7 @@ const user = {
   age: 35,
   role: "Admin",
   department: "Frontend",
-  manager: "Apoorva"
+  manager: "Apoorva",
 };
 ```
 
@@ -207,7 +210,7 @@ As fields grow:
 
 Object creation becomes messy.
 
-***
+---
 
 # Basic Builder Pattern
 
@@ -221,7 +224,7 @@ class Employee {
 }
 ```
 
-***
+---
 
 ## Step 2: Builder
 
@@ -247,24 +250,21 @@ class EmployeeBuilder {
   }
 
   build() {
-    return new Employee(
-      this.employee
-    );
+    return new Employee(this.employee);
   }
 }
 ```
 
-***
+---
 
 ## Usage
 
 ```javascript
-const employee =
-  new EmployeeBuilder()
-    .setName("Sudhir")
-    .setRole("Project Lead")
-    .setSalary(100000)
-    .build();
+const employee = new EmployeeBuilder()
+  .setName("Sudhir")
+  .setRole("Project Lead")
+  .setSalary(100000)
+  .build();
 
 console.log(employee);
 ```
@@ -279,17 +279,14 @@ Output:
 }
 ```
 
-***
+---
 
 # Fluent Interface
 
 Builder often uses fluent chaining.
 
 ```javascript
-builder
-  .setName("Sudhir")
-  .setAge(35)
-  .setRole("Lead");
+builder.setName("Sudhir").setAge(35).setRole("Lead");
 ```
 
 Each method returns:
@@ -298,7 +295,7 @@ Each method returns:
 return this;
 ```
 
-***
+---
 
 # Advanced Builder Example
 
@@ -308,29 +305,22 @@ return this;
 class RequestBuilder {
   constructor() {
     this.request = {
-      headers: {}
+      headers: {},
     };
   }
 
   setMethod(method) {
-    this.request.method =
-      method;
+    this.request.method = method;
     return this;
   }
 
   setURL(url) {
-    this.request.url =
-      url;
+    this.request.url = url;
     return this;
   }
 
-  setHeader(
-    key,
-    value
-  ) {
-    this.request.headers[
-      key
-    ] = value;
+  setHeader(key, value) {
+    this.request.headers[key] = value;
     return this;
   }
 
@@ -343,18 +333,14 @@ class RequestBuilder {
 Usage:
 
 ```javascript
-const request =
-  new RequestBuilder()
-    .setMethod("GET")
-    .setURL("/users")
-    .setHeader(
-      "Authorization",
-      "Bearer Token"
-    )
-    .build();
+const request = new RequestBuilder()
+  .setMethod("GET")
+  .setURL("/users")
+  .setHeader("Authorization", "Bearer Token")
+  .build();
 ```
 
-***
+---
 
 # Builder Pattern in React
 
@@ -370,7 +356,7 @@ Very common in:
 
 ✅ Query Builders
 
-***
+---
 
 # React Form Builder
 
@@ -382,27 +368,21 @@ class FormBuilder {
     this.fields = [];
   }
 
-  addTextField(
-    label,
-    name
-  ) {
+  addTextField(label, name) {
     this.fields.push({
       type: "text",
       label,
-      name
+      name,
     });
 
     return this;
   }
 
-  addEmailField(
-    label,
-    name
-  ) {
+  addEmailField(label, name) {
     this.fields.push({
       type: "email",
       label,
-      name
+      name,
     });
 
     return this;
@@ -414,22 +394,15 @@ class FormBuilder {
 }
 ```
 
-***
+---
 
 ## Usage
 
 ```javascript
-const formConfig =
-  new FormBuilder()
-    .addTextField(
-      "Name",
-      "name"
-    )
-    .addEmailField(
-      "Email",
-      "email"
-    )
-    .build();
+const formConfig = new FormBuilder()
+  .addTextField("Name", "name")
+  .addEmailField("Email", "email")
+  .build();
 ```
 
 Output:
@@ -438,36 +411,28 @@ Output:
 [
   {
     type: "text",
-    label: "Name"
+    label: "Name",
   },
   {
     type: "email",
-    label: "Email"
-  }
-]
+    label: "Email",
+  },
+];
 ```
 
-***
+---
 
 ## React Component
 
-```jsx
-function DynamicForm({
-  fields
-}) {
+```js
+function DynamicForm({ fields }) {
   return (
     <form>
-      {fields.map(field => (
-        <div
-          key={field.name}
-        >
-          <label>
-            {field.label}
-          </label>
+      {fields.map((field) => (
+        <div key={field.name}>
+          <label>{field.label}</label>
 
-          <input
-            type={field.type}
-          />
+          <input type={field.type} />
         </div>
       ))}
     </form>
@@ -477,13 +442,11 @@ function DynamicForm({
 
 Usage:
 
-```jsx
-<DynamicForm
-  fields={formConfig}
-/>
+```js
+<DynamicForm fields={formConfig} />
 ```
 
-***
+---
 
 # React Query Builder Pattern
 
@@ -501,15 +464,13 @@ class QueryBuilder {
   }
 
   pageSize(size) {
-    this.query.pageSize =
-      size;
+    this.query.pageSize = size;
 
     return this;
   }
 
   search(text) {
-    this.query.search =
-      text;
+    this.query.search = text;
 
     return this;
   }
@@ -523,12 +484,7 @@ class QueryBuilder {
 Usage:
 
 ```javascript
-const filters =
-  new QueryBuilder()
-    .page(1)
-    .pageSize(20)
-    .search("React")
-    .build();
+const filters = new QueryBuilder().page(1).pageSize(20).search("React").build();
 ```
 
 Output:
@@ -541,80 +497,68 @@ Output:
 }
 ```
 
-***
+---
 
 # Modern JavaScript Functional Builder
 
 Instead of classes:
 
 ```javascript
-const createUser =
-  () => {
-    const user = {};
+const createUser = () => {
+  const user = {};
 
-    return {
-      name(value) {
-        user.name = value;
-        return this;
-      },
+  return {
+    name(value) {
+      user.name = value;
+      return this;
+    },
 
-      role(value) {
-        user.role = value;
-        return this;
-      },
+    role(value) {
+      user.role = value;
+      return this;
+    },
 
-      build() {
-        return user;
-      }
-    };
+    build() {
+      return user;
+    },
   };
+};
 
-const user =
-  createUser()
-    .name("Sudhir")
-    .role("Lead")
-    .build();
+const user = createUser().name("Sudhir").role("Lead").build();
 ```
 
-***
+---
 
 # React Hook Builder Example
 
-```jsx
+```js
 function useUserBuilder() {
-  const buildUser = ({
-    name,
-    role,
-    age
-  }) => ({
+  const buildUser = ({ name, role, age }) => ({
     name,
     role,
     age,
-    createdAt:
-      new Date()
+    createdAt: new Date(),
   });
 
   return {
-    buildUser
+    buildUser,
   };
 }
 ```
 
 Usage:
 
-```jsx
-const { buildUser } =
-  useUserBuilder();
+```js
+const { buildUser } = useUserBuilder();
 
-const user =
-  buildUser({
-    name: "Sudhir",
-    role: "Lead",
-    age: 35
-  });
+const user = buildUser({
+  name: "Sudhir",
+  role: "Lead",
+  age: 35,
+});
 ```
 
-***
+---
 
 # Interview Comparison
 
@@ -626,41 +570,41 @@ const user =
 | Prototype        | Clone object                       |
 | Abstract Factory | Create family of objects           |
 
-***
+---
 
 # Real React Use Cases
 
 ### Form Builder
 
 ```javascript
-FormBuilder
+FormBuilder;
 ```
 
 ### Query Builder
 
 ```javascript
-QueryBuilder
+QueryBuilder;
 ```
 
 ### Table Configuration
 
 ```javascript
-ColumnBuilder
+ColumnBuilder;
 ```
 
 ### UI Builder
 
 ```javascript
-CardBuilder
+CardBuilder;
 ```
 
 ### API Request Builder
 
 ```javascript
-RequestBuilder
+RequestBuilder;
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -677,25 +621,25 @@ In large React applications (like dashboards, admin portals, design systems), Bu
 - API Queries
 - Page Layouts
 
-***
+---
 
 # Example 1: Card Builder
 
 ## Without Builder
 
-```jsx
+```js
 const card = {
   title: "React Dashboard",
   subtitle: "Frontend Metrics",
   showFooter: true,
   footerText: "Updated Today",
-  variant: "primary"
+  variant: "primary",
 };
 ```
 
 As properties grow, object creation becomes messy.
 
-***
+---
 
 ## Builder Implementation
 
@@ -732,18 +676,17 @@ class CardBuilder {
 }
 ```
 
-***
+---
 
 ## Build Card Config
 
 ```javascript
-const cardConfig =
-  new CardBuilder()
-    .setTitle("React Dashboard")
-    .setSubtitle("Frontend Metrics")
-    .setVariant("primary")
-    .setFooter("Updated Today")
-    .build();
+const cardConfig = new CardBuilder()
+  .setTitle("React Dashboard")
+  .setSubtitle("Frontend Metrics")
+  .setVariant("primary")
+  .setFooter("Updated Today")
+  .build();
 ```
 
 Result:
@@ -758,28 +701,19 @@ Result:
 }
 ```
 
-***
+---
 
 ## React Component
 
-```jsx
-function Card({
-  title,
-  subtitle,
-  variant,
-  footerText
-}) {
+```js
+function Card({ title, subtitle, variant, footerText }) {
   return (
     <div className={variant}>
       <h2>{title}</h2>
 
       <p>{subtitle}</p>
 
-      {footerText && (
-        <footer>
-          {footerText}
-        </footer>
-      )}
+      {footerText && <footer>{footerText}</footer>}
     </div>
   );
 }
@@ -787,11 +721,11 @@ function Card({
 
 Usage:
 
-```jsx
+```js
 <Card {...cardConfig} />
 ```
 
-***
+---
 
 # Example 2: Dynamic Form Builder
 
@@ -805,42 +739,32 @@ class FormBuilder {
     this.fields = [];
   }
 
-  addTextField(
-    name,
-    label
-  ) {
+  addTextField(name, label) {
     this.fields.push({
       type: "text",
       name,
-      label
+      label,
     });
 
     return this;
   }
 
-  addEmailField(
-    name,
-    label
-  ) {
+  addEmailField(name, label) {
     this.fields.push({
       type: "email",
       name,
-      label
+      label,
     });
 
     return this;
   }
 
-  addSelectField(
-    name,
-    label,
-    options
-  ) {
+  addSelectField(name, label, options) {
     this.fields.push({
       type: "select",
       name,
       label,
-      options
+      options,
     });
 
     return this;
@@ -852,74 +776,39 @@ class FormBuilder {
 }
 ```
 
-***
+---
 
 ## Usage
 
 ```javascript
-const employeeForm =
-  new FormBuilder()
-    .addTextField(
-      "name",
-      "Employee Name"
-    )
-    .addEmailField(
-      "email",
-      "Email"
-    )
-    .addSelectField(
-      "role",
-      "Role",
-      [
-        "Admin",
-        "User"
-      ]
-    )
-    .build();
+const employeeForm = new FormBuilder()
+  .addTextField("name", "Employee Name")
+  .addEmailField("email", "Email")
+  .addSelectField("role", "Role", ["Admin", "User"])
+  .build();
 ```
 
-***
+---
 
 ## Dynamic React Form
 
-```jsx
-function DynamicForm({
-  fields
-}) {
+```js
+function DynamicForm({ fields }) {
   return (
     <form>
-      {fields.map(field => (
+      {fields.map((field) => (
         <div key={field.name}>
-          <label>
-            {field.label}
-          </label>
+          <label>{field.label}</label>
 
-          {field.type ===
-            "text" && (
-            <input
-              type="text"
-            />
-          )}
+          {field.type === "text" && <input type="text" />}
 
-          {field.type ===
-            "email" && (
-            <input
-              type="email"
-            />
-          )}
+          {field.type === "email" && <input type="email" />}
 
-          {field.type ===
-            "select" && (
+          {field.type === "select" && (
             <select>
-              {field.options.map(
-                option => (
-                  <option
-                    key={option}
-                  >
-                    {option}
-                  </option>
-                )
-              )}
+              {field.options.map((option) => (
+                <option key={option}>{option}</option>
+              ))}
             </select>
           )}
         </div>
@@ -929,7 +818,7 @@ function DynamicForm({
 }
 ```
 
-***
+---
 
 # Example 3: Table Configuration Builder
 
@@ -941,13 +830,10 @@ class TableBuilder {
     this.columns = [];
   }
 
-  addColumn(
-    key,
-    title
-  ) {
+  addColumn(key, title) {
     this.columns.push({
       key,
-      title
+      title,
     });
 
     return this;
@@ -962,24 +848,14 @@ class TableBuilder {
 Usage:
 
 ```javascript
-const columns =
-  new TableBuilder()
-    .addColumn(
-      "name",
-      "Employee Name"
-    )
-    .addColumn(
-      "role",
-      "Role"
-    )
-    .addColumn(
-      "salary",
-      "Salary"
-    )
-    .build();
+const columns = new TableBuilder()
+  .addColumn("name", "Employee Name")
+  .addColumn("role", "Role")
+  .addColumn("salary", "Salary")
+  .build();
 ```
 
-***
+---
 
 # Benefits in Large React Projects
 
@@ -1001,49 +877,34 @@ createUser(
 Builder
 
 ```javascript
-new UserBuilder()
-  .setName("Sudhir")
-  .setRole("Lead")
-  .setLocation("Pune")
-  .build();
+new UserBuilder().setName("Sudhir").setRole("Lead").setLocation("Pune").build();
 ```
 
 Much clearer.
 
-***
+---
 
 ## ✅ Supports Optional Fields
 
 ```javascript
-new EmployeeBuilder()
-  .setName("Sudhir")
-  .setRole("Lead")
-  .build();
+new EmployeeBuilder().setName("Sudhir").setRole("Lead").build();
 ```
 
 No need to pass 20 parameters.
 
-***
+---
 
 ## ✅ Avoids Constructor Hell
 
 Bad:
 
 ```javascript
-new Employee(
-  id,
-  name,
-  role,
-  age,
-  salary,
-  city,
-  manager
-);
+new Employee(id, name, role, age, salary, city, manager);
 ```
 
 Hard to remember order.
 
-***
+---
 
 ## ✅ Better Reusability
 
@@ -1058,21 +919,17 @@ Queries
 API Requests
 ```
 
-***
+---
 
 ## ✅ Fluent API
 
 ```javascript
-builder
- .setTitle()
- .setDescription()
- .setTheme()
- .build();
+builder.setTitle().setDescription().setTheme().build();
 ```
 
 Easy to read.
 
-***
+---
 
 # Builder Pattern Interview Questions
 
@@ -1082,59 +939,47 @@ Easy to read.
 
 It solves construction of complex objects with many optional properties.
 
-***
+---
 
 ## Q2: Difference Between Factory and Builder?
 
 ### Factory
 
 ```javascript
-UserFactory.create()
+UserFactory.create();
 ```
 
 Returns complete object immediately.
 
-***
+---
 
 ### Builder
 
 ```javascript
-new UserBuilder()
- .setName()
- .setRole()
- .build()
+new UserBuilder().setName().setRole().build();
 ```
 
 Creates object step-by-step.
 
-***
+---
 
 ## Q3: Why use Builder instead of constructors?
 
 Constructor:
 
 ```javascript
-new User(
-  id,
-  name,
-  role,
-  city,
-  manager
-);
+new User(id, name, role, city, manager);
 ```
 
 Builder:
 
 ```javascript
-new UserBuilder()
- .setName(name)
- .setRole(role)
- .build();
+new UserBuilder().setName(name).setRole(role).build();
 ```
 
 More readable.
 
-***
+---
 
 ## Q4: Where is Builder useful in React?
 
@@ -1149,15 +994,12 @@ Design Systems
 Theme Configurations
 ```
 
-***
+---
 
 ## Q5: What is Fluent Interface?
 
 ```javascript
-builder
- .setName()
- .setRole()
- .setAge()
+builder.setName().setRole().setAge();
 ```
 
 Each method returns:
@@ -1168,7 +1010,7 @@ return this;
 
 allowing chaining.
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1178,7 +1020,7 @@ allowing chaining.
 
 Let's build a more realistic enterprise-level table.
 
-***
+---
 
 # Enhanced ColumnBuilder
 
@@ -1191,7 +1033,7 @@ class ColumnBuilder {
       sortable: false,
       filterable: false,
       width: 150,
-      align: "left"
+      align: "left",
     };
   }
 
@@ -1238,7 +1080,7 @@ class ColumnBuilder {
 }
 ```
 
-***
+---
 
 # Column Configuration
 
@@ -1250,22 +1092,18 @@ const columns = [
     .filterable()
     .build(),
 
-  new ColumnBuilder("role")
-    .title("Role")
-    .sortable()
-    .filterable()
-    .build(),
+  new ColumnBuilder("role").title("Role").sortable().filterable().build(),
 
   new ColumnBuilder("salary")
     .title("Salary")
     .sortable()
     .customSort((a, b) => a - b)
-    .render(value => `₹${value}`)
-    .build()
+    .render((value) => `₹${value}`)
+    .build(),
 ];
 ```
 
-***
+---
 
 # Sample Data
 
@@ -1275,110 +1113,72 @@ const employees = [
     id: 1,
     name: "Sudhir",
     role: "Project Lead",
-    salary: 120000
+    salary: 120000,
   },
   {
     id: 2,
     name: "John",
     role: "Developer",
-    salary: 80000
+    salary: 80000,
   },
   {
     id: 3,
     name: "Sam",
     role: "Architect",
-    salary: 150000
-  }
+    salary: 150000,
+  },
 ];
 ```
 
-***
+---
 
 # React Table
 
-```jsx
-import React, {
-  useState,
-  useMemo
-} from "react";
+```js
+import React, { useState, useMemo } from "react";
 
-function EmployeeTable({
-  columns,
-  data
-}) {
-  const [sortKey, setSortKey] =
-    useState("");
+function EmployeeTable({ columns, data }) {
+  const [sortKey, setSortKey] = useState("");
 
-  const [direction, setDirection] =
-    useState("asc");
+  const [direction, setDirection] = useState("asc");
 
-  const [search, setSearch] =
-    useState("");
+  const [search, setSearch] = useState("");
 
-  const processedData =
-    useMemo(() => {
-      let result = [...data];
+  const processedData = useMemo(() => {
+    let result = [...data];
 
-      // Filtering
-      if (search) {
-        result = result.filter(row =>
-          Object.values(row)
-            .join(" ")
-            .toLowerCase()
-            .includes(
-              search.toLowerCase()
-            )
-        );
-      }
+    // Filtering
+    if (search) {
+      result = result.filter((row) =>
+        Object.values(row)
+          .join(" ")
+          .toLowerCase()
+          .includes(search.toLowerCase()),
+      );
+    }
 
-      // Sorting
-      if (sortKey) {
-        const column =
-          columns.find(
-            c => c.key === sortKey
-          );
+    // Sorting
+    if (sortKey) {
+      const column = columns.find((c) => c.key === sortKey);
 
-        result.sort((a, b) => {
-
-          if (column?.sortFn) {
-            return direction === "asc"
-              ? column.sortFn(
-                  a[sortKey],
-                  b[sortKey]
-                )
-              : column.sortFn(
-                  b[sortKey],
-                  a[sortKey]
-                );
-          }
-
+      result.sort((a, b) => {
+        if (column?.sortFn) {
           return direction === "asc"
-            ? String(a[sortKey])
-                .localeCompare(
-                  String(b[sortKey])
-                )
-            : String(b[sortKey])
-                .localeCompare(
-                  String(a[sortKey])
-                );
-        });
-      }
+            ? column.sortFn(a[sortKey], b[sortKey])
+            : column.sortFn(b[sortKey], a[sortKey]);
+        }
 
-      return result;
-    }, [
-      data,
-      search,
-      sortKey,
-      direction,
-      columns
-    ]);
+        return direction === "asc"
+          ? String(a[sortKey]).localeCompare(String(b[sortKey]))
+          : String(b[sortKey]).localeCompare(String(a[sortKey]));
+      });
+    }
 
-  const handleSort = key => {
-    setDirection(prev =>
-      prev === "asc"
-        ? "desc"
-        : "asc"
-    );
+    return result;
+  }, [data, search, sortKey, direction, columns]);
+
+  const handleSort = (key) => {
+    setDirection((prev) => (prev === "asc" ? "desc" : "asc"));
 
     setSortKey(key);
   };
@@ -1388,25 +1188,16 @@ function EmployeeTable({
       <input
         placeholder="Search..."
         value={search}
-        onChange={e =>
-          setSearch(
-            e.target.value
-          )
-        }
+        onChange={(e) => setSearch(e.target.value)}
       />
 
       <table border="1">
         <thead>
           <tr>
-            {columns.map(col => (
+            {columns.map((col) => (
               <th
                 key={col.key}
-                onClick={() =>
-                  col.sortable &&
-                  handleSort(
-                    col.key
-                  )
-                }
+                onClick={() => col.sortable && handleSort(col.key)}
               >
                 {col.title}
               </th>
@@ -1415,33 +1206,15 @@ function EmployeeTable({
         </thead>
 
         <tbody>
-          {processedData.map(
-            row => (
-              <tr
-                key={row.id}
-              >
-                {columns.map(
-                  col => (
-                    <td
-                      key={
-                        col.key
-                      }
-                    >
-                      {col.render
-                        ? col.render(
-                            row[
-                              col.key
-                            ]
-                          )
-                        : row[
-                            col.key
-                          ]}
-                    </td>
-                  )
-                )}
-              </tr>
-            )
-          )}
+          {processedData.map((row) => (
+            <tr key={row.id}>
+              {columns.map((col) => (
+                <td key={col.key}>
+                  {col.render ? col.render(row[col.key]) : row[col.key]}
+                </td>
+              ))}
+            </tr>
+          ))}
         </tbody>
       </table>
     </>
@@ -1449,13 +1222,13 @@ function EmployeeTable({
 }
 ```
 
-***
+---
 
 # Extending Builder Pattern for Pagination
 
 Pagination is usually **table-level configuration**, not column-level, but can still be built using a Builder.
 
-***
+---
 
 ## PaginationBuilder
 
@@ -1464,25 +1237,22 @@ class PaginationBuilder {
   constructor() {
     this.pagination = {
       page: 1,
-      pageSize: 10
+      pageSize: 10,
     };
   }
 
   page(page) {
-    this.pagination.page =
-      page;
+    this.pagination.page = page;
     return this;
   }
 
   pageSize(size) {
-    this.pagination.pageSize =
-      size;
+    this.pagination.pageSize = size;
     return this;
   }
 
   serverSide() {
-    this.pagination.serverSide =
-      true;
+    this.pagination.serverSide = true;
     return this;
   }
 
@@ -1492,17 +1262,16 @@ class PaginationBuilder {
 }
 ```
 
-***
+---
 
 ## Usage
 
 ```javascript
-const pagination =
-  new PaginationBuilder()
-    .page(1)
-    .pageSize(20)
-    .serverSide()
-    .build();
+const pagination = new PaginationBuilder()
+  .page(1)
+  .pageSize(20)
+  .serverSide()
+  .build();
 ```
 
 Output:
@@ -1515,7 +1284,7 @@ Output:
 }
 ```
 
-***
+---
 
 # Enterprise Table Builder
 
@@ -1528,20 +1297,17 @@ class TableBuilder {
       columns: [],
       pagination: {},
       sorting: true,
-      filtering: true
+      filtering: true,
     };
   }
 
   addColumn(column) {
-    this.config.columns.push(
-      column
-    );
+    this.config.columns.push(column);
     return this;
   }
 
   pagination(config) {
-    this.config.pagination =
-      config;
+    this.config.pagination = config;
     return this;
   }
 
@@ -1551,8 +1317,7 @@ class TableBuilder {
   }
 
   enableFiltering() {
-    this.config.filtering =
-      true;
+    this.config.filtering = true;
     return this;
   }
 
@@ -1565,29 +1330,14 @@ class TableBuilder {
 Usage:
 
 ```javascript
-const tableConfig =
-  new TableBuilder()
-    .addColumn(
-      new ColumnBuilder("name")
-        .title("Name")
-        .sortable()
-        .build()
-    )
-    .addColumn(
-      new ColumnBuilder("salary")
-        .title("Salary")
-        .sortable()
-        .build()
-    )
-    .pagination(
-      new PaginationBuilder()
-        .pageSize(20)
-        .build()
-    )
-    .build();
+const tableConfig = new TableBuilder()
+  .addColumn(new ColumnBuilder("name").title("Name").sortable().build())
+  .addColumn(new ColumnBuilder("salary").title("Salary").sortable().build())
+  .pagination(new PaginationBuilder().pageSize(20).build())
+  .build();
 ```
 
-***
+---
 
 # Why Builder Pattern Improves Maintainability
 
@@ -1613,7 +1363,7 @@ Repeated properties
 Hard to maintain
 ```
 
-***
+---
 
 ### With Builder
 
@@ -1622,7 +1372,7 @@ new ColumnBuilder("salary")
   .title("Salary")
   .sortable()
   .filterable()
-  .render(v => `₹${v}`)
+  .render((v) => `₹${v}`)
   .build();
 ```
 
@@ -1642,7 +1392,7 @@ Benefits:
 
 ✅ Reduces configuration mistakes
 
-***
+---
 
 # Senior React Interview Answer
 

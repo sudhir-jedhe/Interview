@@ -6,32 +6,35 @@ Build a small todo-app store using Context + `useReducer` — centralized state 
 
 ## Solution
 
-```jsx
-import { createContext, useContext, useReducer, useCallback } from 'react';
+```js
+import { createContext, useContext, useReducer, useCallback } from "react";
 
 const TodosStateContext = createContext(undefined);
 const TodosDispatchContext = createContext(undefined);
 
-const initialState = { todos: [], filter: 'all' };
+const initialState = { todos: [], filter: "all" };
 
 function todosReducer(state, action) {
   switch (action.type) {
-    case 'ADD_TODO':
+    case "ADD_TODO":
       return {
         ...state,
-        todos: [...state.todos, { id: action.payload.id, text: action.payload.text, done: false }],
+        todos: [
+          ...state.todos,
+          { id: action.payload.id, text: action.payload.text, done: false },
+        ],
       };
-    case 'TOGGLE_TODO':
+    case "TOGGLE_TODO":
       return {
         ...state,
         todos: state.todos.map((t) =>
-          t.id === action.payload.id ? { ...t, done: !t.done } : t
+          t.id === action.payload.id ? { ...t, done: !t.done } : t,
         ),
       };
-    case 'SET_FILTER':
+    case "SET_FILTER":
       return { ...state, filter: action.payload.filter };
     default:
-      if (process.env.NODE_ENV !== 'production') {
+      if (process.env.NODE_ENV !== "production") {
         throw new Error(`Unknown todos action: ${action.type}`);
       }
       return state;
@@ -40,9 +43,12 @@ function todosReducer(state, action) {
 
 // Action creators — the sanctioned, typo-proof way to build actions.
 const todosActions = {
-  addTodo: (text) => ({ type: 'ADD_TODO', payload: { id: crypto.randomUUID(), text } }),
-  toggleTodo: (id) => ({ type: 'TOGGLE_TODO', payload: { id } }),
-  setFilter: (filter) => ({ type: 'SET_FILTER', payload: { filter } }),
+  addTodo: (text) => ({
+    type: "ADD_TODO",
+    payload: { id: crypto.randomUUID(), text },
+  }),
+  toggleTodo: (id) => ({ type: "TOGGLE_TODO", payload: { id } }),
+  setFilter: (filter) => ({ type: "SET_FILTER", payload: { filter } }),
 };
 
 function TodosProvider({ children }) {
@@ -58,13 +64,15 @@ function TodosProvider({ children }) {
 
 function useTodosState() {
   const ctx = useContext(TodosStateContext);
-  if (ctx === undefined) throw new Error('useTodosState must be used within TodosProvider');
+  if (ctx === undefined)
+    throw new Error("useTodosState must be used within TodosProvider");
   return ctx;
 }
 
 function useTodosDispatch() {
   const ctx = useContext(TodosDispatchContext);
-  if (ctx === undefined) throw new Error('useTodosDispatch must be used within TodosProvider');
+  if (ctx === undefined)
+    throw new Error("useTodosDispatch must be used within TodosProvider");
   return ctx;
 }
 
@@ -75,7 +83,7 @@ function AddTodoForm() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    const text = new FormData(e.target).get('text');
+    const text = new FormData(e.target).get("text");
     if (!text) return;
     dispatch(todosActions.addTodo(text));
     e.target.reset();
@@ -94,9 +102,11 @@ function TodoList() {
   const dispatch = useTodosDispatch();
 
   const visible =
-    filter === 'active' ? todos.filter((t) => !t.done) :
-    filter === 'done' ? todos.filter((t) => t.done) :
-    todos;
+    filter === "active"
+      ? todos.filter((t) => !t.done)
+      : filter === "done"
+        ? todos.filter((t) => t.done)
+        : todos;
 
   return (
     <ul>
@@ -108,7 +118,9 @@ function TodoList() {
               checked={todo.done}
               onChange={() => dispatch(todosActions.toggleTodo(todo.id))}
             />
-            <span style={{ textDecoration: todo.done ? 'line-through' : 'none' }}>
+            <span
+              style={{ textDecoration: todo.done ? "line-through" : "none" }}
+            >
               {todo.text}
             </span>
           </label>
@@ -123,7 +135,7 @@ function FilterBar() {
   const dispatch = useTodosDispatch();
   return (
     <div>
-      {['all', 'active', 'done'].map((f) => (
+      {["all", "active", "done"].map((f) => (
         <button
           key={f}
           onClick={() => dispatch(todosActions.setFilter(f))}

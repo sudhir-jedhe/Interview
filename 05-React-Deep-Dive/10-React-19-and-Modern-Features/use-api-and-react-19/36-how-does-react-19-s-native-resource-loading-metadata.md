@@ -10,27 +10,29 @@ React 19 solves this by introducing **native document metadata hoisting** and **
 
 React 19 allows you to render `<title>`, `<meta>`, and `<link>` tags anywhere inside deep child components. React automatically hoists these tags into the document `<head>`.
 
-```tsx
+```js
 function ProductPage({ product }) {
   return (
     <article>
       {/* React 19 automatically hoists these into <head>! */}
       <title>{product.name} | MyStore</title>
       <meta name="description" content={product.summary} />
-      <link rel="canonical" href={`https://mystore.com/products/${product.id}`} />
+      <link
+        rel="canonical"
+        href={`https://mystore.com/products/${product.id}`}
+      />
 
       <h1>{product.name}</h1>
       <p>{product.description}</p>
     </article>
   );
 }
-
 ```
 
 ### Performance Benefits
 
-* **Zero JavaScript Overhead:** Eliminates heavy third-party metadata management libraries from your client bundle size.
-* **Eliminates Late Discoverability:** In older SPAs, metadata scripts updated the DOM *after* component mounting and layout passes. React 19 streams and renders metadata during the primary render phase.
+- **Zero JavaScript Overhead:** Eliminates heavy third-party metadata management libraries from your client bundle size.
+- **Eliminates Late Discoverability:** In older SPAs, metadata scripts updated the DOM _after_ component mounting and layout passes. React 19 streams and renders metadata during the primary render phase.
 
 ---
 
@@ -43,7 +45,7 @@ React 19 changes how stylesheets are handled:
 1. **Automatic Deduplication:** If multiple components request the same stylesheet URL, React ensures it is inserted into the document `<head>` only once.
 2. **Suspense-Aware Rendering:** If a component depending on a stylesheet is wrapped in `<Suspense>`, React **waits for the stylesheet to finish loading in the browser before revealing the suspended component**.
 
-```tsx
+```js
 function HeavyChartComponent() {
   return (
     <div>
@@ -53,13 +55,12 @@ function HeavyChartComponent() {
     </div>
   );
 }
-
 ```
 
 ### Performance Benefits
 
-* **Eliminates FOUT & CLS:** Ensures components arrive fully styled on first render, dramatically improving Core Web Vitals scores.
-* **Smart Precedence Ordering:** You can specify `precedence="high"` or `precedence="default"` to control CSS cascade ordering dynamically.
+- **Eliminates FOUT & CLS:** Ensures components arrive fully styled on first render, dramatically improving Core Web Vitals scores.
+- **Smart Precedence Ordering:** You can specify `precedence="high"` or `precedence="default"` to control CSS cascade ordering dynamically.
 
 ---
 
@@ -67,7 +68,7 @@ function HeavyChartComponent() {
 
 React 19 introduces native support for script hoisting with a `async` prop. When you render `<script async src="..." />` inside a component, React hoists it into `<head>` and deduplicates it automatically so it executes only once, even if the component renders multiple times.
 
-```tsx
+```js
 function AnalyticsWidget() {
   return (
     <div>
@@ -77,7 +78,6 @@ function AnalyticsWidget() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -86,31 +86,30 @@ function AnalyticsWidget() {
 
 React 19 introduces imperative resource preloading functions from `react-dom`. These functions inform the browser about critical assets **before** the browser's parser encounters them in the component tree.
 
-```tsx
-import { prefetchDNS, preconnect, preload, preinit } from 'react-dom';
+```js
+import { prefetchDNS, preconnect, preload, preinit } from "react-dom";
 
 function App() {
   // 1. Warm up DNS lookup for external domains
-  prefetchDNS('https://api.example.com');
+  prefetchDNS("https://api.example.com");
 
   // 2. Establish early TCP/TLS connection
-  preconnect('https://cdn.example.com');
+  preconnect("https://cdn.example.com");
 
   // 3. High-priority preload for critical hero image or font
-  preload('https://cdn.example.com/hero.webp', { as: 'image' });
+  preload("https://cdn.example.com/hero.webp", { as: "image" });
 
   // 4. Preload and execute a critical script immediately
-  preinit('https://cdn.example.com/analytics.js', { as: 'script' });
+  preinit("https://cdn.example.com/analytics.js", { as: "script" });
 
   return <Dashboard />;
 }
-
 ```
 
 ### Performance Benefits
 
-* **Breaks Render Waterfalls:** Instead of waiting for a deeply nested component to mount before starting an asset request, React preloads assets during initial routing or top-level rendering.
-* **Optimal Resource Prioritization:** Tells the browser's preload scanner exactly which fonts, scripts, and image assets are required for the upcoming route transition.
+- **Breaks Render Waterfalls:** Instead of waiting for a deeply nested component to mount before starting an asset request, React preloads assets during initial routing or top-level rendering.
+- **Optimal Resource Prioritization:** Tells the browser's preload scanner exactly which fonts, scripts, and image assets are required for the upcoming route transition.
 
 ---
 

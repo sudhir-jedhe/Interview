@@ -1,8 +1,16 @@
 # Anti-Pattern: Deeply Nested Ternaries in JSX
 
-```jsx
+```js
 // Before
-return status === "loading" ? <Spinner /> : status === "error" ? <ErrorMsg /> : status === "empty" ? <EmptyState /> : <List items={items} />;
+return status === "loading" ? (
+  <Spinner />
+) : status === "error" ? (
+  <ErrorMsg />
+) : status === "empty" ? (
+  <EmptyState />
+) : (
+  <List items={items} />
+);
 
 // After
 if (status === "loading") return <Spinner />;
@@ -13,7 +21,7 @@ return <List items={items} />;
 
 Nested ternaries are hard to scan and easy to get the precedence wrong on. Early returns, or a small lookup object, read far better:
 
-```jsx
+```js
 const STATUS_VIEWS = {
   loading: <Spinner />,
   error: <ErrorMsg />,

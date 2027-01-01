@@ -4,7 +4,7 @@ Here is a complete, production-ready, zero-dependency implementation of the **St
 
 ### 1. Types & Context Engine
 
-```tsx
+```js
 // types/stepper.ts
 import React from 'react';
 
@@ -36,26 +36,26 @@ export interface StepContextValue {
 
 ```
 
-```tsx
+```js
 // context/StepperContext.tsx
-import React, { createContext, useContext } from 'react';
-import { StepperContextValue, StepContextValue } from '../types/stepper';
+import React, { createContext, useContext } from "react";
+import { StepperContextValue, StepContextValue } from "../types/stepper";
 
-export const StepperContext = createContext<StepperContextValue | null>(null);
-export const StepContext = createContext<StepContextValue | null>(null);
+export const StepperContext =
+  (createContext < StepperContextValue) | (null > null);
+export const StepContext = (createContext < StepContextValue) | (null > null);
 
 export const useStepper = () => {
   const context = useContext(StepperContext);
-  if (!context) throw new Error('useStepper must be used within a <Stepper />');
+  if (!context) throw new Error("useStepper must be used within a <Stepper />");
   return context;
 };
 
 export const useStep = () => {
   const context = useContext(StepContext);
-  if (!context) throw new Error('useStep must be used within a <Step />');
+  if (!context) throw new Error("useStep must be used within a <Step />");
   return context;
 };
-
 ```
 
 ---
@@ -64,7 +64,7 @@ export const useStep = () => {
 
 #### StepIcon & StepConnector
 
-```tsx
+```js
 // components/StepPrimitives.tsx
 import React from 'react';
 import { useStepper, useStep } from '../context/StepperContext';
@@ -148,7 +148,7 @@ export const StepConnector: React.FC<{ style?: React.CSSProperties }> = ({ style
 
 #### StepLabel, StepButton, Step & Stepper
 
-```tsx
+```js
 // components/Stepper.tsx
 import React, { Children, isValidElement, cloneElement } from 'react';
 import { StepperContext, StepContext, useStepper, useStep } from '../context/StepperContext';
@@ -395,7 +395,7 @@ export const StepButton: React.FC<
 
 ### 3. StepContent (Vertical Collapse Transition & Search Performance)
 
-```tsx
+```js
 // components/StepContent.tsx
 import React, { useRef } from 'react';
 import { useStep, useStepper } from '../context/StepperContext';
@@ -458,7 +458,7 @@ export const StepContent: React.FC<StepContentProps> = ({
 
 ### 4. MobileStepper (Text, Dots, Progress)
 
-```tsx
+```js
 // components/MobileStepper.tsx
 import React from 'react';
 import { MobileStepperVariant } from '../types/stepper';
@@ -568,7 +568,7 @@ export const MobileStepper: React.FC<MobileStepperProps> = ({
 
 ### 5. Interactive Demo Showcase (All Features)
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { Stepper, Step, StepLabel, StepButton } from './components/Stepper';

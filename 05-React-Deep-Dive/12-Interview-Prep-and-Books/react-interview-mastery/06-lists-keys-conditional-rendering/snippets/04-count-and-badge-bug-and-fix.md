@@ -1,6 +1,6 @@
 # Snippet: The `count && <Badge/>` bug and its fix
 
-```jsx
+```js
 function CartBadge({ itemCount }) {
   return (
     <div>

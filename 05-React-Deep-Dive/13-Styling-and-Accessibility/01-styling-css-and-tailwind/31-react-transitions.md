@@ -1,6 +1,6 @@
 In React, **Transitions** provide a mechanism to distinguish between **urgent updates** (e.g., typing into an input, clicking a button, dragging a slider) and **non-urgent transition updates** (e.g., filtering a list, switching tabs, rendering a heavy chart).
 
-By marking an update as a transition, you tell React: *"Keep the UI responsive to user input—if a new update comes in while processing this transition, interrupt it."*
+By marking an update as a transition, you tell React: _"Keep the UI responsive to user input—if a new update comes in while processing this transition, interrupt it."_
 
 ---
 
@@ -26,12 +26,12 @@ User types 'a' ──► Urgent State updates (Input reflects 'a')
 
 The `useTransition` hook returns two values:
 
-* `isPending`: A boolean indicating whether the transition state update is currently processing.
-* `startTransition`: A function that wraps low-priority state updates.
+- `isPending`: A boolean indicating whether the transition state update is currently processing.
+- `startTransition`: A function that wraps low-priority state updates.
 
 ### Complete Example: Responsive Search Filter
 
-```tsx
+```js
 import React, { useState, useTransition, ChangeEvent } from 'react';
 
 // Generates 10,000 items to simulate a heavy component
@@ -92,7 +92,7 @@ export function FilterList() {
 
 React 19 expands `startTransition` to support **async functions**. This enables handling loading states, optimistic updates, and form submissions natively without needing manual `isSubmitting` or `isLoading` states.
 
-```tsx
+```js
 import React, { useState, useTransition } from 'react';
 
 async function updateUsernameApi(newName: string): Promise<string> {
@@ -154,25 +154,24 @@ Both hooks work with concurrent rendering priorities, but they apply to differen
 
 ### `useDeferredValue` Example
 
-```tsx
-import React, { useState, useDeferredValue } from 'react';
+```js
+import React, { useState, useDeferredValue } from "react";
 
 export function ParentComponent() {
-  const [text, setText] = useState('');
-  
+  const [text, setText] = useState("");
+
   // Defers updating the heavy list child until user stops typing rapidly
   const deferredText = useDeferredValue(text);
 
   return (
     <div>
       <input value={text} onChange={(e) => setText(e.target.value)} />
-      
+
       {/* Pass deferred text value to heavy child */}
       <HeavyList query={deferredText} />
     </div>
   );
 }
-
 ```
 
 ---
@@ -193,16 +192,16 @@ It manages form state, handles loading/pending flags, catches errors, and proces
 
 ## 1. Syntax & Signature
 
-```tsx
+```js
 const [state, formAction, isPending] = useActionState(actionFn, initialState, permalink?);
 
 ```
 
-* **`actionFn`**: An async function executed when the form is submitted: `(previousState, formData) => nextState`.
-* **`initialState`**: The starting value for `state` before the first submission.
-* **`state`**: The current result returned by the last run of `actionFn`.
-* **`formAction`**: The wrapped function passed directly into a `<form action={formAction}>` or `<button formAction={formAction}>`.
-* **`isPending`**: A boolean indicating if the action transition is actively processing.
+- **`actionFn`**: An async function executed when the form is submitted: `(previousState, formData) => nextState`.
+- **`initialState`**: The starting value for `state` before the first submission.
+- **`state`**: The current result returned by the last run of `actionFn`.
+- **`formAction`**: The wrapped function passed directly into a `<form action={formAction}>` or `<button formAction={formAction}>`.
+- **`isPending`**: A boolean indicating if the action transition is actively processing.
 
 ---
 
@@ -210,7 +209,7 @@ const [state, formAction, isPending] = useActionState(actionFn, initialState, pe
 
 This example shows a profile update form with validation, server simulation, loading states, and error handling.
 
-```tsx
+```js
 import React, { useActionState } from 'react';
 
 // Form State Interface
@@ -375,8 +374,8 @@ function FormContainer({
 
 Child components nested inside a `<form>` can access the parent form's submission state using the **`useFormStatus`** hook without needing to pass `isPending` down through props:
 
-```tsx
-import { useFormStatus } from 'react-dom';
+```js
+import { useFormStatus } from "react-dom";
 
 function SubmitButton() {
   // Automatically reads status from parent <form>
@@ -384,11 +383,10 @@ function SubmitButton() {
 
   return (
     <button type="submit" disabled={pending}>
-      {pending ? 'Submitting...' : 'Submit'}
+      {pending ? "Submitting..." : "Submit"}
     </button>
   );
 }
-
 ```
 
 ---
@@ -427,7 +425,7 @@ User Submits Form
 
 In this example, when a user submits a new comment, it immediately appears in the comment list with a "Sending..." badge. Once the server responds, the permanent comment replaces it.
 
-```tsx
+```js
 import React, { useActionState, useOptimistic, useRef } from 'react';
 
 export interface Comment {

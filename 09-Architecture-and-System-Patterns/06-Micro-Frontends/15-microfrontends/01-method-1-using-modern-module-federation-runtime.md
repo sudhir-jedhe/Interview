@@ -90,7 +90,7 @@ export async function setupMicroFrontends() {
 
 #### Consume in React components
 
-```tsx
+```js
 // shell/src/App.tsx
 import React, { useEffect, useState, Suspense } from "react";
 import { loadRemote } from "@module-federation/enhanced/runtime";
@@ -122,4 +122,3 @@ export default function App() {
 ```
 
 ---
-

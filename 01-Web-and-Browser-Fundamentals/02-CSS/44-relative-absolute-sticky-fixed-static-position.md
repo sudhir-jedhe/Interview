@@ -7,7 +7,7 @@ In CSS, the `position` property is used to specify how an element is positioned 
 - **Important properties**:
   - You **cannot** use `top`, `right`, `bottom`, or `left` to move the element.
   - It **does not** respond to the `z-index` property.
-  
+
   **Use case**: Typically used when you want the element to follow the regular document flow.
 
   ```css
@@ -27,7 +27,7 @@ In CSS, the `position` property is used to specify how an element is positioned 
 - **Important properties**:
   - You can use `top`, `right`, `bottom`, and `left` to adjust its position **relative to where it would normally be**.
   - It **does not** affect the positioning of other elements.
-  
+
   **Use case**: Often used when you want to adjust an element's position without affecting other elements around it.
 
   ```css
@@ -48,7 +48,6 @@ In CSS, the `position` property is used to specify how an element is positioned 
 - **How it works**: An element with `position: absolute` is positioned relative to the nearest **positioned ancestor** (i.e., an ancestor element that has a position other than `static`), or if none exists, it will be positioned relative to the **document body**.
   - It **removes itself from the normal document flow**, meaning it does not occupy space in the layout and does not affect the positioning of other elements.
   - The element is positioned using `top`, `right`, `bottom`, and `left` properties with respect to its closest positioned ancestor.
-  
 - **Important properties**:
   - The element is **removed from the normal flow**.
   - You can use `top`, `right`, `bottom`, and `left` to specify the exact position.
@@ -76,7 +75,6 @@ In CSS, the `position` property is used to specify how an element is positioned 
 
 - **How it works**: An element with `position: fixed` is positioned relative to the **viewport** (the visible area of the browser window) and stays fixed in place even when the page is scrolled. The element is **removed from the normal document flow**.
   - It **does not move when the page is scrolled**.
-  
 - **Important properties**:
   - The element can be positioned using `top`, `right`, `bottom`, and `left` properties.
   - It remains in the same position on the screen even when the page is scrolled.
@@ -104,7 +102,6 @@ In CSS, the `position` property is used to specify how an element is positioned 
 - **How it works**: An element with `position: sticky` is treated as `relative` until it reaches a certain point during scrolling, at which point it becomes **fixed** (sticky) relative to its nearest scrolling ancestor.
   - The element is **positioned relative** to its normal flow until the page is scrolled to a certain point. At that point, it becomes **fixed** until it reaches the bottom of its container.
   - `top`, `right`, `bottom`, or `left` can be used to specify when the element should become sticky.
-  
 - **Important properties**:
   - The element behaves like a **relative** element until it reaches the specified threshold (e.g., `top: 0`).
   - Once the threshold is reached, the element becomes **fixed** to the viewport.
@@ -701,7 +698,7 @@ These values are a project convention, not browser-defined priorities.
 
 **Notification.jsx**
 
-```jsx
+```js
 import styles from "./Notification.module.css";
 
 function Notification({ count = 0 }) {

@@ -7,7 +7,7 @@ This method divides an array into chunks of a specified size. If the array canno
 ```javascript
 const chunk = (arr, size) =>
   Array.from({ length: Math.ceil(arr.length / size) }, (v, i) =>
-    arr.slice(i * size, i * size + size)
+    arr.slice(i * size, i * size + size),
   );
 
 console.log(chunk([1, 2, 3, 4, 5], 2)); // [[1, 2], [3, 4], [5]]
@@ -25,7 +25,7 @@ This method divides an array into a specified number of chunks. The size of each
 const chunkIntoN = (arr, n) => {
   const size = Math.ceil(arr.length / n);
   return Array.from({ length: n }, (v, i) =>
-    arr.slice(i * size, i * size + size)
+    arr.slice(i * size, i * size + size),
   );
 };
 
@@ -122,10 +122,9 @@ Your original implementation:
 
 ```javascript
 const chunk = (arr, size) =>
-    Array.from(
-        { length: Math.ceil(arr.length / size) },
-        (_, i) => arr.slice(i * size, i * size + size)
-    );
+  Array.from({ length: Math.ceil(arr.length / size) }, (_, i) =>
+    arr.slice(i * size, i * size + size),
+  );
 ```
 
 This works for positive integer sizes, but it needs input validation.
@@ -134,17 +133,17 @@ This works for positive integer sizes, but it needs input validation.
 
 ```javascript
 function chunk(arr, size) {
-    if (!Array.isArray(arr) || !Number.isInteger(size) || size <= 0) {
-        throw new Error("Invalid input");
-    }
+  if (!Array.isArray(arr) || !Number.isInteger(size) || size <= 0) {
+    throw new Error("Invalid input");
+  }
 
-    const result = [];
+  const result = [];
 
-    for (let i = 0; i < arr.length; i += size) {
-        result.push(arr.slice(i, i + size));
-    }
+  for (let i = 0; i < arr.length; i += size) {
+    result.push(arr.slice(i, i + size));
+  }
 
-    return result;
+  return result;
 }
 
 console.log(chunk([1, 2, 3, 4, 5], 2));
@@ -156,16 +155,16 @@ console.log(chunk([1, 2, 3, 4, 5], 2));
 
 ```javascript
 function chunk(arr, size) {
-    if (!Array.isArray(arr) || !Number.isInteger(size) || size <= 0) {
-        throw new Error("Invalid input");
-    }
+  if (!Array.isArray(arr) || !Number.isInteger(size) || size <= 0) {
+    throw new Error("Invalid input");
+  }
 
-    const count = Math.ceil(arr.length / size);
+  const count = Math.ceil(arr.length / size);
 
-    return Array.from({ length: count }, (_, i) => {
-        const start = i * size;
-        return arr.slice(start, start + size);
-    });
+  return Array.from({ length: count }, (_, i) => {
+    const start = i * size;
+    return arr.slice(start, start + size);
+  });
 }
 ```
 
@@ -173,21 +172,21 @@ function chunk(arr, size) {
 
 ```javascript
 function chunk(arr, size) {
-    if (!Array.isArray(arr) || !Number.isInteger(size) || size <= 0) {
-        throw new Error("Invalid input");
+  if (!Array.isArray(arr) || !Number.isInteger(size) || size <= 0) {
+    throw new Error("Invalid input");
+  }
+
+  return arr.reduce((result, value, index) => {
+    const groupIndex = Math.floor(index / size);
+
+    if (!result[groupIndex]) {
+      result[groupIndex] = [];
     }
 
-    return arr.reduce((result, value, index) => {
-        const groupIndex = Math.floor(index / size);
+    result[groupIndex].push(value);
 
-        if (!result[groupIndex]) {
-            result[groupIndex] = [];
-        }
-
-        result[groupIndex].push(value);
-
-        return result;
-    }, []);
+    return result;
+  }, []);
 }
 ```
 
@@ -199,11 +198,11 @@ Your original implementation:
 
 ```javascript
 const chunkIntoN = (arr, n) => {
-    const size = Math.ceil(arr.length / n);
+  const size = Math.ceil(arr.length / n);
 
-    return Array.from({ length: n }, (_, i) =>
-        arr.slice(i * size, i * size + size)
-    );
+  return Array.from({ length: n }, (_, i) =>
+    arr.slice(i * size, i * size + size),
+  );
 };
 ```
 
@@ -220,23 +219,13 @@ chunkIntoN([1, 2, 3, 4, 5, 6, 7], 4);
 Your implementation produces:
 
 ```javascript
-[
-    [1, 2],
-    [3, 4],
-    [5, 6],
-    [7]
-]
+[[1, 2], [3, 4], [5, 6], [7]];
 ```
 
 This is valid, but the best-balanced distribution is also:
 
 ```javascript
-[
-    [1, 2],
-    [3, 4],
-    [5, 6],
-    [7]
-]
+[[1, 2], [3, 4], [5, 6], [7]];
 ```
 
 Now consider 10 elements and 4 groups.
@@ -244,49 +233,44 @@ Now consider 10 elements and 4 groups.
 The original approach produces:
 
 ```javascript
-[
-    [1, 2, 3],
-    [4, 5, 6],
-    [7, 8, 9],
-    [10]
-]
+[[1, 2, 3], [4, 5, 6], [7, 8, 9], [10]];
 ```
 
 A more balanced distribution is:
 
 ```javascript
 [
-    [1, 2, 3],
-    [4, 5, 6],
-    [7, 8],
-    [9, 10]
-]
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8],
+  [9, 10],
+];
 ```
 
 ### **Recommended implementation: Quotient and remainder**
 
 ```javascript
 function chunkIntoN(arr, n) {
-    if (!Array.isArray(arr) || !Number.isInteger(n) || n <= 0) {
-        throw new Error("Invalid input");
-    }
+  if (!Array.isArray(arr) || !Number.isInteger(n) || n <= 0) {
+    throw new Error("Invalid input");
+  }
 
-    const result = [];
+  const result = [];
 
-    const baseSize = Math.floor(arr.length / n);
-    const remainder = arr.length % n;
+  const baseSize = Math.floor(arr.length / n);
+  const remainder = arr.length % n;
 
-    let start = 0;
+  let start = 0;
 
-    for (let i = 0; i < n; i++) {
-        const currentSize = baseSize + (i < remainder ? 1 : 0);
+  for (let i = 0; i < n; i++) {
+    const currentSize = baseSize + (i < remainder ? 1 : 0);
 
-        result.push(arr.slice(start, start + currentSize));
+    result.push(arr.slice(start, start + currentSize));
 
-        start += currentSize;
-    }
+    start += currentSize;
+  }
 
-    return result;
+  return result;
 }
 
 console.log(chunkIntoN([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 4));
@@ -312,13 +296,13 @@ If `n` is greater than the number of elements, this implementation returns some 
 Your third implementation has an important bug:
 
 ```javascript
-arr.slice(-remainder)
+arr.slice(-remainder);
 ```
 
 When `remainder` is `0`, `-0` is still `0`, so:
 
 ```javascript
-arr.slice(-0)
+arr.slice(-0);
 ```
 
 returns the entire array.
@@ -333,35 +317,35 @@ The intended behavior is to merge an undersized final chunk into the preceding c
 
 ```javascript
 function chunkWithMinSize(arr, chunkSize, minChunkSize = 0) {
-    if (
-        !Array.isArray(arr) ||
-        !Number.isInteger(chunkSize) ||
-        chunkSize <= 0 ||
-        !Number.isInteger(minChunkSize) ||
-        minChunkSize < 0 ||
-        minChunkSize > chunkSize
-    ) {
-        throw new Error("Invalid input");
-    }
+  if (
+    !Array.isArray(arr) ||
+    !Number.isInteger(chunkSize) ||
+    chunkSize <= 0 ||
+    !Number.isInteger(minChunkSize) ||
+    minChunkSize < 0 ||
+    minChunkSize > chunkSize
+  ) {
+    throw new Error("Invalid input");
+  }
 
-    if (arr.length === 0) {
-        return [];
-    }
+  if (arr.length === 0) {
+    return [];
+  }
 
-    const result = [];
+  const result = [];
 
-    for (let i = 0; i < arr.length; i += chunkSize) {
-        result.push(arr.slice(i, i + chunkSize));
-    }
+  for (let i = 0; i < arr.length; i += chunkSize) {
+    result.push(arr.slice(i, i + chunkSize));
+  }
 
-    const last = result[result.length - 1];
+  const last = result[result.length - 1];
 
-    if (result.length > 1 && last.length < minChunkSize) {
-        result[result.length - 2].push(...last);
-        result.pop();
-    }
+  if (result.length > 1 && last.length < minChunkSize) {
+    result[result.length - 2].push(...last);
+    result.pop();
+  }
 
-    return result;
+  return result;
 }
 ```
 
@@ -397,29 +381,29 @@ Your original implementation is correct for positive integer sizes, but should v
 
 ```javascript
 function* chunkify(iterable, size) {
-    if (
-        iterable == null ||
-        typeof iterable[Symbol.iterator] !== "function" ||
-        !Number.isInteger(size) ||
-        size <= 0
-    ) {
-        throw new Error("Invalid iterable or chunk size");
+  if (
+    iterable == null ||
+    typeof iterable[Symbol.iterator] !== "function" ||
+    !Number.isInteger(size) ||
+    size <= 0
+  ) {
+    throw new Error("Invalid iterable or chunk size");
+  }
+
+  let chunk = [];
+
+  for (const value of iterable) {
+    chunk.push(value);
+
+    if (chunk.length === size) {
+      yield chunk;
+      chunk = [];
     }
+  }
 
-    let chunk = [];
-
-    for (const value of iterable) {
-        chunk.push(value);
-
-        if (chunk.length === size) {
-            yield chunk;
-            chunk = [];
-        }
-    }
-
-    if (chunk.length > 0) {
-        yield chunk;
-    }
+  if (chunk.length > 0) {
+    yield chunk;
+  }
 }
 ```
 
@@ -464,9 +448,9 @@ Strings are iterated by Unicode code points, not necessarily by user-perceived c
 
 ```javascript
 const users = new Map([
-    ["user1", "Sudhir"],
-    ["user2", "Alex"],
-    ["user3", "John"]
+  ["user1", "Sudhir"],
+  ["user2", "Alex"],
+  ["user3", "John"],
 ]);
 
 console.log([...chunkify(users, 2)]);
@@ -574,7 +558,7 @@ Suppose you have 1,000 records and the backend accepts only 100 records per requ
 
 ```javascript
 for (const batch of chunkify(records, 100)) {
-    await sendBatchToAPI(batch);
+  await sendBatchToAPI(batch);
 }
 ```
 
@@ -582,21 +566,21 @@ for (const batch of chunkify(records, 100)) {
 
 Display products in rows of four:
 
-```jsx
+```js
 function ProductGrid({ products }) {
-    const rows = chunk(products, 4);
+  const rows = chunk(products, 4);
 
-    return (
-        <div>
-            {rows.map((row, index) => (
-                <div key={index} className="product-row">
-                    {row.map(product => (
-                        <ProductCard key={product.id} product={product} />
-                    ))}
-                </div>
-            ))}
+  return (
+    <div>
+      {rows.map((row, index) => (
+        <div key={index} className="product-row">
+          {row.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
-    );
+      ))}
+    </div>
+  );
 }
 ```
 

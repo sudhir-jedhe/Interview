@@ -604,9 +604,7 @@ This is a particularly useful distinction:
 
 ```js
 function ProductList({ products }) {
-  const filteredProducts = products.filter(
-    (product) => product.active
-  );
+  const filteredProducts = products.filter((product) => product.active);
 
   return (
     <ul>
@@ -638,7 +636,7 @@ function calculateTotal(products) {
 
 ### **Scenario C: Does changing a let variable trigger a React re-render?**
 
-```jsx
+```js
 function Counter() {
   let count = 0;
 
@@ -655,7 +653,7 @@ No. React does not track ordinary local variable changes.
 
 Use state instead:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -696,8 +694,8 @@ function Counter() {
 
 var x = 10;\
 if (true) {\
-  var x = 20;\
-  let y = 30;\
+ var x = 20;\
+ let y = 30;\
 }\
 console.log(x);
 
@@ -716,7 +714,7 @@ var inside the block refers to the same outer binding, so x becomes 20.
 **Q2. What happens?**
 
 for (const i = 0; i < 2; i++) {\
-  console.log(i);\
+ console.log(i);\
 }
 
 0, 1
@@ -752,8 +750,8 @@ const prevents reassignment of obj, not mutation of its properties.
 **Q4. What happens?**
 
 function test() {\
-  console.log(typeof value);\
-  let value = 10;\
+ console.log(typeof value);\
+ let value = 10;\
 }\
 test();
 
@@ -772,7 +770,7 @@ typeof does not bypass the TDZ of an existing lexical binding.
 **Q5. What is the output?**
 
 for (let i = 0; i < 3; i++) {\
-  setTimeout(() => console.log(i), 0);\
+ setTimeout(() => console.log(i), 0);\
 }
 
 3, 3, 3
@@ -788,4 +786,3 @@ ReferenceError
 The loop creates a new per-iteration lexical binding for i.
 
 Submit answers
-

@@ -23,7 +23,7 @@ Imagine a list of three checkboxes with items: `[Apple, Banana, Orange]`.
 
 When you provide a unique, stable `key` to each element (like a database ID), React creates a map of your items based on those keys rather than their array positions.
 
-```jsx
+```js
 <ul>
   {items.map((item) => (
     // Using a unique ID as the key
@@ -42,7 +42,7 @@ Now, when you reorder, insert, or delete items:
 
 ### Three Rules of Keys
 
-1. **Keys must be unique among siblings:** Two different items in the *same* list cannot share the same key. (Keys don't need to be globally unique across your entire app, just within that specific array).
+1. **Keys must be unique among siblings:** Two different items in the _same_ list cannot share the same key. (Keys don't need to be globally unique across your entire app, just within that specific array).
 2. **Keys must be stable:** Never use random numbers generated on every render (like `Math.random()`) as a key. If the key changes every time the component renders, React will destroy and recreate the DOM node from scratch on every tick, destroying component state and killing performance.
 3. **Avoid using array indices as keys:** While passing the `index` argument from `.map((item, index) => ...)` as `key={index}` stops React from throwing warnings, it is considered an **anti-pattern** if your list can ever change order, filter, or have items inserted/deleted. Only use indices if the list is static and will never reorder.
 
@@ -84,14 +84,14 @@ React executes its diffing loop linearly:
 2. It compares old Index `1` (Node B) with new Index `1` (Node A). It mutates Index `1` to match Node A.
 3. It appends the new node at the end.
 
-**The Architectural Failure:** React did not realize that Node A was *moved*. It mistakenly mutated existing DOM nodes in place based purely on their position. If Node A contained a focused text input or local state, that state was forcefully overwritten or shifted to a completely different item.
+**The Architectural Failure:** React did not realize that Node A was _moved_. It mistakenly mutated existing DOM nodes in place based purely on their position. If Node A contained a focused text input or local state, that state was forcefully overwritten or shifted to a completely different item.
 
 ### With Keys (Identity Hash Mapping)
 
 When you provide unique, stable keys, React abandons strict positional matching for an **identity-based hash map strategy**:
 
 1. **Building the Map:** React iterates through the old child array and builds a lookup map using the keys as identifiers: `Map { "id-1" => FiberA, "id-2" => FiberB }`.
-2. **Looking Up:** When processing the new child array, React doesn't ask *"What is at index 0?"* Instead, it asks: *"Does `id-1` exist in my old map?"*
+2. **Looking Up:** When processing the new child array, React doesn't ask _"What is at index 0?"_ Instead, it asks: _"Does `id-1` exist in my old map?"_
 3. **Reordering vs. Recreating:** If it finds `"id-1"` in the map, it realizes the item hasn't been created or destroyed—it has just **moved** to a new position. React leaves the underlying DOM node completely untouched, simply shifting its physical placement in the browser DOM tree.
 
 ---
@@ -111,7 +111,7 @@ This explains why using `Math.random()` or unstable identifiers as keys is catas
 
 ## 4. The Array Index Anti-Pattern Analyzed
 
-Developers often ask: *"If the index is a number, and arrays are ordered by numbers, why is using the array index (`index`) as a key considered an anti-pattern?"*
+Developers often ask: _"If the index is a number, and arrays are ordered by numbers, why is using the array index (`index`) as a key considered an anti-pattern?"_
 
 Using an index as a key essentially **disables identity tracking** and forces React back into positional reconciliation.
 
@@ -120,10 +120,10 @@ If your list is completely **static** (never reordered, never filtered, never mu
 However, the moment you introduce sorting, filtering, or item deletion:
 
 - The items change positions, but their index keys remain static (`0, 1, 2`).
-- React looks up `key="0"`, sees it in the old map, and assumes the item at index `0` is the *same* item, even though the underlying data has completely changed.
+- React looks up `key="0"`, sees it in the old map, and assumes the item at index `0` is the _same_ item, even though the underlying data has completely changed.
 - This creates subtle, hard-to-debug UI bugs where components hold onto the wrong state, animations glitch out, and form inputs mismatch with their labels.
 
-Using array indices as keys in React creates a mismatch between **identity** and **position**. Because an index only tells React *where* an item sits in an array (0, 1, 2) rather than *what* the item actually is, it leads to two major consequences:
+Using array indices as keys in React creates a mismatch between **identity** and **position**. Because an index only tells React _where_ an item sits in an array (0, 1, 2) rather than _what_ the item actually is, it leads to two major consequences:
 
 ---
 
@@ -161,7 +161,7 @@ To fix the index-as-a-key bug, you must replace the array index with a **stable,
 
 In this example, each item maintains its own internal state (like a text input or a toggle). If you delete the first item, the index values shift, causing the input text or state to stick to the wrong row.
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function TodoList() {
@@ -197,7 +197,7 @@ export default function TodoList() {
 
 To fix this, pass the item's unique database `id` into the `key` prop instead of the index.
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function TodoList() {

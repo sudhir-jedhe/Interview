@@ -53,12 +53,14 @@ export const buttonVariants = cva(
       {
         intent: "primary",
         appearance: "outline",
-        className: "border-indigo-600 text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50",
+        className:
+          "border-indigo-600 text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50",
       },
       {
         intent: "primary",
         appearance: "ghost",
-        className: "text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50",
+        className:
+          "text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50",
       },
 
       /* 2. Danger Combinations */
@@ -70,7 +72,8 @@ export const buttonVariants = cva(
       {
         intent: "danger",
         appearance: "outline",
-        className: "border-red-600 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50",
+        className:
+          "border-red-600 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50",
       },
       {
         intent: "danger",
@@ -82,7 +85,8 @@ export const buttonVariants = cva(
       {
         intent: "secondary",
         appearance: ["outline", "ghost"],
-        className: "border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800",
+        className:
+          "border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800",
       },
     ],
 
@@ -91,9 +95,8 @@ export const buttonVariants = cva(
       appearance: "solid",
       size: "md",
     },
-  }
+  },
 );
-
 ```
 
 ---
@@ -110,8 +113,7 @@ compoundVariants: [
     appearance: ["outline", "ghost"],
     className: "border-px shadow-none",
   },
-]
-
+];
 ```
 
 ---
@@ -120,7 +122,7 @@ compoundVariants: [
 
 For compound components with multiple sub-parts (like an Alert with an icon, title, and container), you can combine CVA variant definitions:
 
-```tsx
+```js
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
@@ -168,6 +170,6 @@ export function Alert({ status, prominent, className, children, ...props }: Aler
 
 ### Key Advantages of `compoundVariants`
 
-* **Prevents Class Collisions:** Keeps base variants focused on geometry or broad properties, delegating situational intersections to dedicated rules.
-* **Declarative Multi-Axis State:** Handles scenarios like `variant="danger"` + `variant="ghost"` cleanly without messy nested ternary operators in JSX.
-* **Full TypeScript Checking:** Every variant key inside `compoundVariants` is strictly validated against the types declared in `variants`.
+- **Prevents Class Collisions:** Keeps base variants focused on geometry or broad properties, delegating situational intersections to dedicated rules.
+- **Declarative Multi-Axis State:** Handles scenarios like `variant="danger"` + `variant="ghost"` cleanly without messy nested ternary operators in JSX.
+- **Full TypeScript Checking:** Every variant key inside `compoundVariants` is strictly validated against the types declared in `variants`.

@@ -1,6 +1,6 @@
 # Output-Based: What does `ref.current` print when the child uses `useImperativeHandle`?
 
-```jsx
+```js
 const Fancy = forwardRef(function Fancy(props, ref) {
   const innerRef = useRef(null);
   useImperativeHandle(ref, () => ({

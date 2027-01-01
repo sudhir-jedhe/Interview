@@ -6,14 +6,14 @@ The idiomatic way to reset a component's state in React depends on whether you w
 
 When you change a component's `key`, React treats it as a completely new component instance. It tears down the old Fiber node (running cleanup effects) and recreates it with fresh initial state and DOM nodes.
 
-```jsx
+```js
 export function ProfileManager() {
-  const [userId, setUserId] = useState('user-1');
+  const [userId, setUserId] = useState("user-1");
 
   return (
     <div>
-      <button onClick={() => setUserId('user-2')}>Switch User</button>
-      
+      <button onClick={() => setUserId("user-2")}>Switch User</button>
+
       {/* Changing `key` completely resets all state inside UserProfile */}
       <UserProfile key={userId} userId={userId} />
     </div>
@@ -22,8 +22,8 @@ export function ProfileManager() {
 
 function UserProfile({ userId }) {
   // Reset automatically when `key` changes
-  const [comment, setComment] = useState('');
-  const [draftPost, setDraftPost] = useState('');
+  const [comment, setComment] = useState("");
+  const [draftPost, setDraftPost] = useState("");
 
   return (
     <div>
@@ -31,11 +31,10 @@ function UserProfile({ userId }) {
     </div>
   );
 }
-
 ```
 
-* **Best used for:** Resetting state when an entity ID changes (e.g., user profile, active edit item, document ID).
-* **Advantage:** Avoids `useEffect` anti-patterns; handles multi-state resets and child component states automatically.
+- **Best used for:** Resetting state when an entity ID changes (e.g., user profile, active edit item, document ID).
+- **Advantage:** Avoids `useEffect` anti-patterns; handles multi-state resets and child component states automatically.
 
 ---
 
@@ -45,8 +44,8 @@ If you want to reset state in response to an action (like a "Clear" or "Reset Fo
 
 **With a Single State / Object:**
 
-```jsx
-const initialFormState = { username: '', email: '', bio: '' };
+```js
+const initialFormState = { username: "", email: "", bio: "" };
 
 function EditForm() {
   const [form, setForm] = useState(initialFormState);
@@ -57,27 +56,30 @@ function EditForm() {
 
   return (
     <form>
-      <input 
-        value={form.username} 
-        onChange={(e) => setForm(prev => ({ ...prev, username: e.target.value }))} 
+      <input
+        value={form.username}
+        onChange={(e) =>
+          setForm((prev) => ({ ...prev, username: e.target.value }))
+        }
       />
-      <button type="button" onClick={handleReset}>Reset</button>
+      <button type="button" onClick={handleReset}>
+        Reset
+      </button>
     </form>
   );
 }
-
 ```
 
 **With `useReducer`:**
 
-```jsx
-const initialState = { count: 0, text: '' };
+```js
+const initialState = { count: 0, text: "" };
 
 function reducer(state, action) {
   switch (action.type) {
-    case 'increment':
+    case "increment":
       return { ...state, count: state.count + 1 };
-    case 'RESET':
+    case "RESET":
       return initialState;
     default:
       return state;
@@ -90,11 +92,10 @@ function Counter() {
   return (
     <div>
       <p>{state.count}</p>
-      <button onClick={() => dispatch({ type: 'RESET' })}>Reset All</button>
+      <button onClick={() => dispatch({ type: "RESET" })}>Reset All</button>
     </div>
   );
 }
-
 ```
 
 ---
@@ -103,16 +104,16 @@ function Counter() {
 
 If a parent needs to trigger a reset inside a child without forcing a key remount:
 
-```jsx
-import { forwardRef, useImperativeHandle, useState } from 'react';
+```js
+import { forwardRef, useImperativeHandle, useState } from "react";
 
 export const SearchInput = forwardRef((props, ref) => {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
 
   useImperativeHandle(ref, () => ({
     reset() {
-      setQuery('');
-    }
+      setQuery("");
+    },
   }));
 
   return <input value={query} onChange={(e) => setQuery(e.target.value)} />;
@@ -129,7 +130,6 @@ function Parent() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -138,18 +138,17 @@ function Parent() {
 
 Do **not** use `useEffect` to watch prop changes and reset state:
 
-```jsx
+```js
 // ❌ BAD: Causes an extra unnecessary render cycle and visual lag
 function UserProfile({ userId }) {
-  const [comment, setComment] = useState('');
+  const [comment, setComment] = useState("");
 
   useEffect(() => {
-    setComment(''); // Triggered AFTER paint, causes second render
+    setComment(""); // Triggered AFTER paint, causes second render
   }, [userId]);
 }
 
 // ✅ GOOD: Pass `key={userId}` at the call site instead
-
 ```
 
 ---

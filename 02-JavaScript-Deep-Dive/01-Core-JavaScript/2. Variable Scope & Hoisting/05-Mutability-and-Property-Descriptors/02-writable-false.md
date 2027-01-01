@@ -11,18 +11,17 @@ const user = {};
 
 Object.defineProperty(user, "id", {
   value: 101,
-  writable: false,     // Cannot be overwritten
-  configurable: true,  // Can still be deleted or reconfigured
-  enumerable: true     // Shows up in loops/keys
+  writable: false, // Cannot be overwritten
+  configurable: true, // Can still be deleted or reconfigured
+  enumerable: true, // Shows up in loops/keys
 });
 
 console.log(user.id); // 101
 
 // Attempting to overwrite
-user.id = 999; 
+user.id = 999;
 
 console.log(user.id); // 101 (reassignment was ignored)
-
 ```
 
 > **Strict Mode Behavior:** In standard non-strict mode, reassigning a `writable: false` property fails silently. In **strict mode** (`"use strict";`), it throws a `TypeError: Cannot assign to read-only property 'id' of object`.
@@ -31,24 +30,23 @@ console.log(user.id); // 101 (reassignment was ignored)
 
 **Key Use Cases**
 
-* **Constants on Objects:** Protecting critical metadata (like unique IDs, version numbers, or API endpoints) from accidental modification.
-* **Libraries and APIs:** Safeguarding internal framework properties or prototype methods from being overwritten by external code.
-* **Targeted Immutability:** Unlike `Object.freeze()` (which locks the *entire* object), `writable: false` lets you freeze specific properties while leaving others mutable:
+- **Constants on Objects:** Protecting critical metadata (like unique IDs, version numbers, or API endpoints) from accidental modification.
+- **Libraries and APIs:** Safeguarding internal framework properties or prototype methods from being overwritten by external code.
+- **Targeted Immutability:** Unlike `Object.freeze()` (which locks the _entire_ object), `writable: false` lets you freeze specific properties while leaving others mutable:
 
 ```javascript
 const account = {
-  balance: 500
+  balance: 500,
 };
 
 // Lock the account number, but leave balance mutable
 Object.defineProperty(account, "accountNumber", {
   value: "ACC-987654",
-  writable: false
+  writable: false,
 });
 
-account.balance += 100;    // Works! (balance is 600)
+account.balance += 100; // Works! (balance is 600)
 account.accountNumber = "ACC-000000"; // Blocked!
-
 ```
 
 ---
@@ -60,9 +58,9 @@ account.accountNumber = "ACC-000000"; // Blocked!
 | **`writable`**     | The property's value              | You cannot change the value via assignment (`obj.prop = val`).                   |
 | **`configurable`** | The property's setup and deletion | You cannot `delete obj.prop` and cannot modify its property descriptor settings. |
 
-*(Note: If `writable: false` but `configurable: true`, someone can still delete the property or change `writable` back to `true` using `Object.defineProperty`.)*
+_(Note: If `writable: false` but `configurable: true`, someone can still delete the property or change `writable` back to `true` using `Object.defineProperty`.)_
 
-*******************
+---
 
 # **2.3.2 **`writable: false`** – Senior JavaScript / React Developer Interview Preparation**
 
@@ -72,8 +70,8 @@ Your notes are correct. Let's go deeper into how `writable: false` works, how it
 
 `writable` is a property descriptor attribute that determines whether the value of an object's **data property can be changed through assignment**.
 
-* `writable: true`: The property value can be changed.
-* `writable: false`: The property value cannot be changed through normal assignment.
+- `writable: true`: The property value can be changed.
+- `writable: false`: The property value cannot be changed through normal assignment.
 
 ```js
 const user = {};
@@ -82,7 +80,7 @@ Object.defineProperty(user, "id", {
   value: 101,
   writable: false,
   enumerable: true,
-  configurable: true
+  configurable: true,
 });
 
 user.id = 999;
@@ -103,7 +101,7 @@ const user = {};
 
 Object.defineProperty(user, "id", {
   value: 101,
-  writable: false
+  writable: false,
 });
 
 user.id = 999;
@@ -122,7 +120,7 @@ const user = {};
 
 Object.defineProperty(user, "id", {
   value: 101,
-  writable: false
+  writable: false,
 });
 
 user.id = 999; // TypeError
@@ -140,14 +138,12 @@ One of the most important interview concepts is that omitted descriptor attribut
 const employee = {};
 
 Object.defineProperty(employee, "name", {
-  value: "Sudhir"
+  value: "Sudhir",
 });
 
 console.log(employee.name); // Sudhir
 
-console.log(
-  Object.getOwnPropertyDescriptor(employee, "name")
-);
+console.log(Object.getOwnPropertyDescriptor(employee, "name"));
 ```
 
 Output:
@@ -165,12 +161,10 @@ Compare this with normal object properties:
 
 ```js
 const employee = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
-console.log(
-  Object.getOwnPropertyDescriptor(employee, "name")
-);
+console.log(Object.getOwnPropertyDescriptor(employee, "name"));
 ```
 
 Output:
@@ -206,7 +200,7 @@ const user = {};
 Object.defineProperty(user, "id", {
   value: 101,
   writable: false,
-  configurable: true
+  configurable: true,
 });
 
 // Assignment is blocked
@@ -228,7 +222,7 @@ const user = {};
 Object.defineProperty(user, "id", {
   value: 101,
   writable: true,
-  configurable: false
+  configurable: false,
 });
 
 user.id = 999;
@@ -250,7 +244,7 @@ const user = {};
 Object.defineProperty(user, "id", {
   value: 101,
   writable: false,
-  configurable: false
+  configurable: false,
 });
 
 user.id = 999;
@@ -273,11 +267,11 @@ const account = {};
 Object.defineProperty(account, "accountNumber", {
   value: "ACC-101",
   writable: false,
-  configurable: true
+  configurable: true,
 });
 
 Object.defineProperty(account, "accountNumber", {
-  writable: true
+  writable: true,
 });
 
 account.accountNumber = "ACC-999";
@@ -293,11 +287,11 @@ const account = {};
 Object.defineProperty(account, "accountNumber", {
   value: "ACC-101",
   writable: false,
-  configurable: false
+  configurable: false,
 });
 
 Object.defineProperty(account, "accountNumber", {
-  writable: true
+  writable: true,
 }); // TypeError
 ```
 
@@ -312,12 +306,12 @@ This is especially important when working with API responses and React state.
 ```js
 const account = {
   details: {
-    balance: 500
-  }
+    balance: 500,
+  },
 };
 
 Object.defineProperty(account, "details", {
-  writable: false
+  writable: false,
 });
 
 account.details = {}; // Blocked
@@ -349,11 +343,11 @@ Example:
 ```js
 const account = {
   accountNumber: "ACC-101",
-  balance: 500
+  balance: 500,
 };
 
 Object.defineProperty(account, "accountNumber", {
-  writable: false
+  writable: false,
 });
 
 account.balance = 1000; // Allowed
@@ -372,7 +366,7 @@ Array elements are also object properties.
 const numbers = [10, 20, 30];
 
 Object.defineProperty(numbers, "0", {
-  writable: false
+  writable: false,
 });
 
 numbers[0] = 100;
@@ -390,7 +384,7 @@ However, array methods can behave differently depending on which properties they
 const numbers = [10, 20, 30];
 
 Object.defineProperty(numbers, "0", {
-  writable: false
+  writable: false,
 });
 
 numbers.push(40);
@@ -418,7 +412,7 @@ Suppose a banking application receives account information from an API. The acco
 function protectAccountMetadata(account) {
   Object.defineProperty(account, "accountId", {
     writable: false,
-    configurable: false
+    configurable: false,
   });
 
   return account;
@@ -426,7 +420,7 @@ function protectAccountMetadata(account) {
 
 const account = {
   accountId: "ACC-101",
-  balance: 5000
+  balance: 5000,
 };
 
 protectAccountMetadata(account);
@@ -441,12 +435,12 @@ This protects against accidental mutation inside trusted application code. It is
 
 Consider this example:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Account() {
   const [account, setAccount] = useState({
-    balance: 5000
+    balance: 5000,
   });
 
   function updateBalance() {
@@ -458,9 +452,7 @@ function Account() {
   return (
     <div>
       <p>Balance: {account.balance}</p>
-      <button onClick={updateBalance}>
-        Update Balance
-      </button>
+      <button onClick={updateBalance}>Update Balance</button>
     </div>
   );
 }
@@ -472,9 +464,9 @@ This mutates the existing state object and passes the same reference back to Rea
 
 ```js
 function updateBalance() {
-  setAccount(previous => ({
+  setAccount((previous) => ({
     ...previous,
-    balance: 6000
+    balance: 6000,
   }));
 }
 ```
@@ -580,9 +572,9 @@ Predict the output
 
 const obj = {};\
 Object.defineProperty(obj, 'x', {\
-  value: 10,\
-  writable: false,\
-  configurable: true\
+ value: 10,\
+ writable: false,\
+ configurable: true\
 });\
 console.log(delete obj.x);\
 console.log(obj.x);

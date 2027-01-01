@@ -49,12 +49,12 @@ A core principle of React architecture is keeping components lightweight and sin
 
 Separate **UI Rendering** from **Business Logic**.
 
-- **Presentational Components (UI Only):** Dumb components that receive data via props and render JSX. They don't know *where* the data comes from or *how* state changes.
+- **Presentational Components (UI Only):** Dumb components that receive data via props and render JSX. They don't know _where_ the data comes from or _how_ state changes.
 - **Custom Hooks / Containers (Logic Only):** Encapsulate fetch calls, state management, and event handlers inside custom hooks.
 
 #### Example
 
-```tsx
+```js
 // 1. Logic Layer (Custom Hook)
 function useUserProfile(userId: string) {
   const [user, setUser] = useState<User | null>(null);
@@ -119,7 +119,7 @@ Not all state belongs in a global store. A well-architected React app separates 
 
 Isolate all API logic from components using a centralized HTTP client.
 
-```tsx
+```js
 // src/services/apiClient.ts
 import axios from "axios";
 
@@ -145,7 +145,7 @@ apiClient.interceptors.request.use((config) => {
 
 - **Code Splitting (Lazy Loading):** Break large bundle sizes using React's `lazy` and `Suspense` for routes:
 
-```tsx
+```js
 const Dashboard = lazy(() => import("./features/dashboard"));
 
 function AppRoutes() {

@@ -1,8 +1,8 @@
 When a user types in a search box and an API call fires on every keystroke, it creates several severe issues:
 
-* **Network & Server Flooding:** Typing "react" quickly sends 5 parallel network requests (`r`, `re`, `rea`, `reac`, `react`).
-* **Race Conditions:** Late responses from earlier, shorter queries (e.g., `rea`) might resolve *after* the final query (`react`), displaying stale or incorrect results to the user.
-* **UI Lag & Jank:** Unnecessary re-renders block the main thread.
+- **Network & Server Flooding:** Typing "react" quickly sends 5 parallel network requests (`r`, `re`, `rea`, `reac`, `react`).
+- **Race Conditions:** Late responses from earlier, shorter queries (e.g., `rea`) might resolve _after_ the final query (`react`), displaying stale or incorrect results to the user.
+- **UI Lag & Jank:** Unnecessary re-renders block the main thread.
 
 Here is a step-by-step strategy to optimize search box API calls from frontend throttling to request cancellation.
 
@@ -30,8 +30,8 @@ Here is a step-by-step strategy to optimize search box API calls from frontend t
 
 #### Option A: Custom `useDebounce` Hook Implementation
 
-```jsx
-import { useState, useEffect } from 'react';
+```js
+import { useState, useEffect } from "react";
 
 // Custom Hook to debounce any value
 function useDebounce(value, delay = 300) {
@@ -52,7 +52,7 @@ function useDebounce(value, delay = 300) {
 
 // Search Component Usage
 export function SearchBox() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const debouncedQuery = useDebounce(query, 300);
 
   useEffect(() => {
@@ -71,20 +71,19 @@ export function SearchBox() {
     />
   );
 }
-
 ```
 
 ---
 
 ### 2. Preventing Race Conditions with `AbortController`
 
-Even with debouncing, a slow network response for an earlier search query could arrive *after* a faster response for a newer query. You must cancel any in-flight API request when a new search query is issued.
+Even with debouncing, a slow network response for an earlier search query could arrive _after_ a faster response for a newer query. You must cancel any in-flight API request when a new search query is issued.
 
-```jsx
-import { useState, useEffect } from 'react';
+```js
+import { useState, useEffect } from "react";
 
 export function SearchBoxWithAbort() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const debouncedQuery = useDebounce(query, 300);
 
   useEffect(() => {
@@ -95,14 +94,17 @@ export function SearchBoxWithAbort() {
 
     async function search() {
       try {
-        const response = await fetch(`/api/search?q=${encodeURIComponent(debouncedQuery)}`, {
-          signal: controller.signal, // Pass abort signal
-        });
+        const response = await fetch(
+          `/api/search?q=${encodeURIComponent(debouncedQuery)}`,
+          {
+            signal: controller.signal, // Pass abort signal
+          },
+        );
         const data = await response.json();
         // Update state with search results
       } catch (error) {
-        if (error.name !== 'AbortError') {
-          console.error('Search failed:', error);
+        if (error.name !== "AbortError") {
+          console.error("Search failed:", error);
         }
       }
     }
@@ -121,7 +123,6 @@ export function SearchBoxWithAbort() {
     />
   );
 }
-
 ```
 
 ---
@@ -130,19 +131,19 @@ export function SearchBoxWithAbort() {
 
 If you want the input box to remain 100% responsive while keeping the search filtering operation non-blocking, React 18's `useDeferredValue` hook marks the search result processing as a lower-priority background update:
 
-```jsx
-import { useState, useDeferredValue, useMemo } from 'react';
+```js
+import { useState, useDeferredValue, useMemo } from "react";
 
 export function DeferredSearch({ largeDataList }) {
-  const [query, setQuery] = useState('');
-  
+  const [query, setQuery] = useState("");
+
   // Marks deferredQuery as non-urgent
   const deferredQuery = useDeferredValue(query);
 
   // Filtering is deferred so input typing never stutters
   const filteredResults = useMemo(() => {
     return largeDataList.filter((item) =>
-      item.name.toLowerCase().includes(deferredQuery.toLowerCase())
+      item.name.toLowerCase().includes(deferredQuery.toLowerCase()),
     );
   }, [largeDataList, deferredQuery]);
 
@@ -153,7 +154,6 @@ export function DeferredSearch({ largeDataList }) {
     </div>
   );
 }
-
 ```
 
 ---

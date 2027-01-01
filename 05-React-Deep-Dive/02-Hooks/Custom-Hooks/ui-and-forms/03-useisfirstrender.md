@@ -3,7 +3,7 @@
 ### Implementation
 
 ```javascript
-import { useRef } from 'react';
+import { useRef } from "react";
 
 export function useIsFirstRender() {
   const isFirst = useRef(true);
@@ -15,15 +15,14 @@ export function useIsFirstRender() {
 
   return isFirst.current;
 }
-
 ```
 
-*(Note: Because `isFirst.current` is flipped immediately on first read, any subsequent render sees `false`. If you are running React 18+ `<StrictMode>` in development—which intentionally invokes component bodies twice on mount—updating the ref inside `useEffect` keeps both initial render passes consistent as `true` before flipping to `false` on the second committed render.)*
+_(Note: Because `isFirst.current` is flipped immediately on first read, any subsequent render sees `false`. If you are running React 18+ `<StrictMode>` in development—which intentionally invokes component bodies twice on mount—updating the ref inside `useEffect` keeps both initial render passes consistent as `true` before flipping to `false` on the second committed render.)_
 
 ### Strict-Mode-Safe Implementation
 
 ```javascript
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect } from "react";
 
 export function useIsFirstRender() {
   const isFirst = useRef(true);
@@ -34,20 +33,19 @@ export function useIsFirstRender() {
 
   return isFirst.current;
 }
-
 ```
 
 ### Usage Example
 
 `useIsFirstRender` is commonly paired with `useEffect` to skip running an effect on mount (effectively creating a `componentDidUpdate`-style hook) or to apply initial entrance animations only once:
 
-```jsx
-import { useState, useEffect } from 'react';
-import { useIsFirstRender } from './useIsFirstRender';
+```js
+import { useState, useEffect } from "react";
+import { useIsFirstRender } from "./useIsFirstRender";
 
 function SearchFilter({ query }) {
   const isFirstRender = useIsFirstRender();
-  const [statusMessage, setStatusMessage] = useState('Ready');
+  const [statusMessage, setStatusMessage] = useState("Ready");
 
   useEffect(() => {
     // Skip analytics tracking on initial mount; only log actual query updates
@@ -58,12 +56,11 @@ function SearchFilter({ query }) {
 
   return (
     <div>
-      <p>Is first render: {isFirstRender ? 'Yes' : 'No'}</p>
+      <p>Is first render: {isFirstRender ? "Yes" : "No"}</p>
       <p>{statusMessage}</p>
     </div>
   );
 }
-
 ```
 
 ### Comparison of the Two Variants

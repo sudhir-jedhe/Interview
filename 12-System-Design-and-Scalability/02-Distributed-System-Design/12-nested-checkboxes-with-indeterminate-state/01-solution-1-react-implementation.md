@@ -2,7 +2,7 @@
 
 #### 1. Recursive Data Structure & Tree Component
 
-```tsx
+```js
 import React, { useEffect, useRef } from 'react';
 
 export interface TreeNode {
@@ -58,7 +58,7 @@ const Checkbox: React.FC<IndeterminateCheckboxProps> = ({
 
 #### 2. Tree Traversal & State Computation Engine
 
-```tsx
+```js
 // Helper: Collect all descendant IDs under a node (including itself)
 function getAllDescendantIds(node: TreeNode): string[] {
   const ids: string[] = [node.id];
@@ -113,7 +113,7 @@ function getNodeStatus(
 
 #### 3. Main Recursive Tree View
 
-```tsx
+```js
 interface NestedCheckboxesProps {
   data: TreeNode[];
 }
@@ -163,4 +163,3 @@ export const NestedCheckboxes: React.FC<NestedCheckboxesProps> = ({ data }) => {
 ```
 
 ---
-

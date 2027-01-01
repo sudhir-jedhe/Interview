@@ -2,7 +2,7 @@
 
 If you're using `createBrowserRouter` and want to guarantee the HTTP `DELETE` finishes (or let the user confirm) **before** the new route fetches fresh data, use `useBlocker` instead of fire-and-forget `fetch(..., { keepalive: true })`:
 
-```jsx
+```js
 import { useEffect } from "react";
 import { useBlocker } from "react-router-dom";
 
@@ -11,7 +11,7 @@ const hasPendingDeletes = undoToasts.length > 0;
 
 const blocker = useBlocker(
   ({ currentLocation, nextLocation }) =>
-    hasPendingDeletes && currentLocation.pathname !== nextLocation.pathname
+    hasPendingDeletes && currentLocation.pathname !== nextLocation.pathname,
 );
 
 useEffect(() => {
@@ -21,7 +21,6 @@ useEffect(() => {
     blocker.proceed();
   }
 }, [blocker, flushAll]);
-
 ```
 
 This keeps the next route from rendering stale server state if the user navigates straight to a dashboard or count summary right after deleting an item.

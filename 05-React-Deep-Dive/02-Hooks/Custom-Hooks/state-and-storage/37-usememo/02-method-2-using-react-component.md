@@ -1,10 +1,10 @@
 ## Method 2: Using React `<Profiler>` Component
 
-React provides a built-in `<Profiler>` component that measures how long a subtree takes to render and *why* it rendered.
+React provides a built-in `<Profiler>` component that measures how long a subtree takes to render and _why_ it rendered.
 
 ### Example: Profiling Render Duration
 
-```tsx
+```js
 import React, { useState, Profiler, ProfilerOnRenderCallback } from 'react';
 
 // Callback function executed on every render of the profiled subtree
@@ -55,4 +55,3 @@ function DataList({ items, query }: { items: string[]; query: string }) {
 ```
 
 ---
-

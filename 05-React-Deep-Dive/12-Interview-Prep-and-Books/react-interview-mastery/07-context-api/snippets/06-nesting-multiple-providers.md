@@ -1,6 +1,6 @@
 # Snippet: Nesting multiple providers cleanly
 
-```jsx
+```js
 function AppProviders({ children }) {
   return (
     <AuthProvider>

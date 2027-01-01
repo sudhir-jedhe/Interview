@@ -1,6 +1,6 @@
 # Output-Based: Does a conditionally rendered `Timer` resume from where it left off?
 
-```jsx
+```js
 function Toggle() {
   const [show, setShow] = useState(true);
   return (

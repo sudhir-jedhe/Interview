@@ -4,7 +4,7 @@
 
 **Approach:** Read initial/server-rendered filter state from `searchParams` in the Server Component page, and use `useRouter` + `usePathname` in a Client Component filter control to update the URL (via `router.push` with the new query string) without a full page reload — the Server Component re-runs its data fetch automatically because the URL (and therefore `searchParams`) genuinely changed.
 
-```tsx
+```js
 // app/products/page.tsx (Server Component)
 export default async function ProductsPage({
   searchParams,

@@ -6,7 +6,7 @@ React 19’s root configuration options (`onCaughtError`, `onUncaughtError`, and
 
 Sentry captures rich context via `Sentry.captureException()`. You can attach the `componentStack` via `extra` or `contexts` and set the `handled` flag accordingly.
 
-```tsx
+```js
 // main.tsx / entry.client.tsx
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import * as Sentry from '@sentry/react';
@@ -81,7 +81,7 @@ createRoot(container, rootOptions).render(<App />);
 
 Datadog Real User Monitoring (RUM) accepts errors via `datadogRum.addError()`. You can pass custom contexts and component stacks directly to your RUM session:
 
-```tsx
+```js
 // main.tsx / entry.client.tsx
 import { createRoot } from 'react-dom/client';
 import { datadogRum } from '@datadog/browser-rum';
@@ -139,9 +139,9 @@ createRoot(container, {
 
 In Next.js (App Router), `createRoot` is managed internally by the framework. To capture errors with Sentry or Datadog in Next.js applications:
 
-* **Unhandled / Caught Boundary Errors:** Next.js routes these through `app/global-error.tsx` (for root crashes) and `app/error.tsx` (for segment crashes):
+- **Unhandled / Caught Boundary Errors:** Next.js routes these through `app/global-error.tsx` (for root crashes) and `app/error.tsx` (for segment crashes):
 
-```tsx
+```js
 // app/error.tsx
 'use client';
 
@@ -177,26 +177,25 @@ export default function ErrorBoundarySegment({
 
 ```
 
-* **Instrumentation Hook:** Configure `instrumentation.ts` in your Next.js root for server and edge runtime telemetry:
+- **Instrumentation Hook:** Configure `instrumentation.ts` in your Next.js root for server and edge runtime telemetry:
 
 ```typescript
 // instrumentation.ts
 export async function register() {
-  if (process.env.NEXT_RUNTIME === 'nodejs') {
-    await import('./sentry.server.config');
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    await import("./sentry.server.config");
   }
 
-  if (process.env.NEXT_RUNTIME === 'edge') {
-    await import('./sentry.edge.config');
+  if (process.env.NEXT_RUNTIME === "edge") {
+    await import("./sentry.edge.config");
   }
 }
-
 ```
 
 ---
 
 ### Key Best Practices for Telemetry Pipelines
 
-* **Fingerprinting on `componentStack`:** By default, minified production errors might group together under a generic name (e.g., `Minified React error #418`). Provide custom fingerprinting in Sentry using the `componentStack` string to group identical component failures accurately.
-* **Filter Transient Network Retries:** If you use transition-based retries on stream errors, consider tagging caught stream errors with `{ streamRetry: true }` so non-fatal, transient connection drops don't trigger urgent alert pages.
-* **Track Hydration Mismatch Trends:** Send `onRecoverableError` events with a lower severity (e.g., `info` or `warning`). Spikes in these events indicate deployment divergences between server-rendered HTML and client bundles.
+- **Fingerprinting on `componentStack`:** By default, minified production errors might group together under a generic name (e.g., `Minified React error #418`). Provide custom fingerprinting in Sentry using the `componentStack` string to group identical component failures accurately.
+- **Filter Transient Network Retries:** If you use transition-based retries on stream errors, consider tagging caught stream errors with `{ streamRetry: true }` so non-fatal, transient connection drops don't trigger urgent alert pages.
+- **Track Hydration Mismatch Trends:** Send `onRecoverableError` events with a lower severity (e.g., `info` or `warning`). Spikes in these events indicate deployment divergences between server-rendered HTML and client bundles.

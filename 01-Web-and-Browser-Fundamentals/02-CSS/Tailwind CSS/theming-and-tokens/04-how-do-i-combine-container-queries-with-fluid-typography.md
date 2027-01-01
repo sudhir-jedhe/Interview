@@ -2,8 +2,8 @@ Combining container queries with fluid typography means text scales smoothly bas
 
 In modern CSS, this is achieved using `clamp()` paired with Container Query Units:
 
-* **`1cqi`** = 1% of the query container's inline size (width in horizontal writing modes).
-* **`1cqw`** = 1% of the query container's total width.
+- **`1cqi`** = 1% of the query container's inline size (width in horizontal writing modes).
+- **`1cqw`** = 1% of the query container's total width.
 
 ---
 
@@ -22,7 +22,6 @@ In your main CSS file (`globals.css` / `index.css`), configure custom fluid font
   --font-size-fluid-xl: clamp(1.5rem, 1.1rem + 3cqi, 2.5rem);
   --font-size-fluid-display: clamp(2rem, 1.25rem + 4.5cqi, 4.5rem);
 }
-
 ```
 
 ---
@@ -31,13 +30,12 @@ In your main CSS file (`globals.css` / `index.css`), configure custom fluid font
 
 To make container units work, wrap the component in an `@container` parent element. The child typography will fluidly interpolate between the minimum and maximum boundaries without step-jumping.
 
-```jsx
+```js
 export function FluidHeroCard({ tag, title, description, ctaText }) {
   return (
     /* 1. Mark parent as container */
     <div className="@container w-full">
       <div className="bg-slate-900 text-white rounded-3xl p-6 @md:p-10 border border-slate-800 shadow-xl flex flex-col items-start gap-4">
-        
         {/* Small Fluid Tag */}
         <span className="text-fluid-sm font-semibold tracking-wide uppercase text-indigo-400 bg-indigo-950/60 px-3 py-1 rounded-full border border-indigo-800/50">
           {tag}
@@ -57,12 +55,10 @@ export function FluidHeroCard({ tag, title, description, ctaText }) {
         <button className="mt-2 text-fluid-sm font-medium px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-all w-full @sm:w-auto">
           {ctaText}
         </button>
-
       </div>
     </div>
   );
 }
-
 ```
 
 ---
@@ -78,7 +74,6 @@ For one-off scenarios without defining variables in `@theme`, apply `clamp()` di
     Direct Inline Fluid Title
   </h1>
 </div>
-
 ```
 
 ---

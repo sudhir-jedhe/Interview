@@ -6,8 +6,8 @@ A **stale closure bug** happens in React when a hook callback (like inside `useE
 
 **The Problem: How the Stale Closure Occurs**
 
-```tsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function StaleTimer() {
   const [count, setCount] = useState(0);
@@ -16,7 +16,7 @@ function StaleTimer() {
     // ❌ The effect runs ONCE on mount (empty dependency array [])
     // It captures `count` from the initial render, where count === 0
     const interval = setInterval(() => {
-      console.log('Current captured count:', count);
+      console.log("Current captured count:", count);
       setCount(count + 1); // 0 + 1 => Always sets state to 1
     }, 1000);
 
@@ -25,10 +25,9 @@ function StaleTimer() {
 
   return <h1>Count: {count}</h1>; // UI gets stuck at 1
 }
-
 ```
 
-* **Why it breaks:** The interval callback preserves the lexical scope of the **initial render**. Every second, it evaluates `0 + 1` and calls `setCount(1)`.
+- **Why it breaks:** The interval callback preserves the lexical scope of the **initial render**. Every second, it evaluates `0 + 1` and calls `setCount(1)`.
 
 ---
 
@@ -37,7 +36,7 @@ function StaleTimer() {
 **1. Functional State Updates (Best for State Setters)**
 When you only need the latest state to compute the next state, pass an updater function:
 
-```tsx
+```js
 useEffect(() => {
   const interval = setInterval(() => {
     // ✅ Always receives the most recent state value at execution time
@@ -46,14 +45,13 @@ useEffect(() => {
 
   return () => clearInterval(interval);
 }, []); // Safe to keep empty because no external state is read directly
-
 ```
 
 **2. Synchronize with `useRef` (Best for Event Listeners / Timers needing Latest Values)**
 Refs provide a mutable object container whose `.current` property updates without triggering re-renders or recreating callbacks:
 
-```tsx
-import React, { useState, useEffect, useRef } from 'react';
+```js
+import React, { useState, useEffect, useRef } from "react";
 
 function NotificationTracker() {
   const [count, setCount] = useState(0);
@@ -67,30 +65,30 @@ function NotificationTracker() {
   useEffect(() => {
     const handleGlobalClick = () => {
       // ✅ Reads the latest count from the ref without recreating the listener
-      console.log('Action performed at count:', countRef.current);
+      console.log("Action performed at count:", countRef.current);
     };
 
-    window.addEventListener('click', handleGlobalClick);
-    return () => window.removeEventListener('click', handleGlobalClick);
+    window.addEventListener("click", handleGlobalClick);
+    return () => window.removeEventListener("click", handleGlobalClick);
   }, []); // Listener remains stable throughout component lifecycle
 
-  return <button onClick={() => setCount((c) => c + 1)}>Increment: {count}</button>;
+  return (
+    <button onClick={() => setCount((c) => c + 1)}>Increment: {count}</button>
+  );
 }
-
 ```
 
 **3. Include All Dependencies (Standard React Contract)**
 Let the effect re-run whenever its dependencies change:
 
-```tsx
+```js
 useEffect(() => {
   const timeoutId = setTimeout(() => {
-    console.log('Updated count:', count);
+    console.log("Updated count:", count);
   }, 2000);
 
   return () => clearTimeout(timeoutId); // Clean up previous timer before next run
 }, [count]); // ✅ Captures a fresh closure whenever `count` changes
-
 ```
 
 ---

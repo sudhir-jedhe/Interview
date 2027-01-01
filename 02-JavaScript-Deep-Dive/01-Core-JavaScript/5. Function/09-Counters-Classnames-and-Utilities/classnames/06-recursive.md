@@ -20,7 +20,7 @@ Both versions of the `classNames` function you provided are effectively similar,
 ### Example Walkthrough
 
 ```typescript
-classNames('foo', { bar: true }, ['baz', { qux: true }]);
+classNames("foo", { bar: true }, ["baz", { qux: true }]);
 ```
 
 - **'foo'** is a string, so it's added directly to the `classes` array.
@@ -32,20 +32,22 @@ classNames('foo', { bar: true }, ['baz', { qux: true }]);
 Final result:
 
 ```typescript
-'foo bar baz qux'
+"foo bar baz qux";
 ```
 
 ### Example Outputs
 
 ```javascript
-console.log(classNames('foo', 'bar')); // 'foo bar'
-console.log(classNames('foo', { bar: true })); // 'foo bar'
-console.log(classNames({ 'foo-bar': true })); // 'foo-bar'
-console.log(classNames({ 'foo-bar': false })); // ''
+console.log(classNames("foo", "bar")); // 'foo bar'
+console.log(classNames("foo", { bar: true })); // 'foo bar'
+console.log(classNames({ "foo-bar": true })); // 'foo-bar'
+console.log(classNames({ "foo-bar": false })); // ''
 console.log(classNames({ foo: true }, { bar: true })); // 'foo bar'
-console.log(classNames('a', ['b', { c: true, d: false }])); // 'a b c'
-console.log(classNames('foo', { bar: true, duck: false }, 'baz', { quux: true })); // 'foo bar baz quux'
-console.log(classNames(null, false, 'bar', undefined, { baz: null }, '')); // 'bar'
+console.log(classNames("a", ["b", { c: true, d: false }])); // 'a b c'
+console.log(
+  classNames("foo", { bar: true, duck: false }, "baz", { quux: true }),
+); // 'foo bar baz quux'
+console.log(classNames(null, false, "bar", undefined, { baz: null }, "")); // 'bar'
 ```
 
 ### Breakdown of Code Flow
@@ -64,7 +66,7 @@ console.log(classNames(null, false, 'bar', undefined, { baz: null }, '')); // 'b
 
 This is a clean and efficient way to conditionally join class names in JavaScript and TypeScript, especially when dealing with dynamic class names based on conditions.
 
-********************************************
+---
 
 # `recursive.md`** – Recursive **`classNames()`** Implementation**
 
@@ -199,11 +201,7 @@ Return final class string
 Consider:
 
 ```javascript
-const result = classNames(
-  "foo",
-  { bar: true },
-  ["baz", { qux: true }]
-);
+const result = classNames("foo", { bar: true }, ["baz", { qux: true }]);
 
 console.log(result);
 ```
@@ -229,7 +227,7 @@ const classes = [];
 ### **Step 2: Process the string**
 
 ```javascript
-"foo"
+"foo";
 ```
 
 It is a string, so:
@@ -241,19 +239,21 @@ classes.push("foo");
 Current array:
 
 ```javascript
-["foo"]
+["foo"];
 ```
 
 ### **Step 3: Process the object**
 
 ```javascript
-{ bar: true }
+{
+  bar: true;
+}
 ```
 
 The object has one own property:
 
 ```javascript
-bar: true
+bar: true;
 ```
 
 Since the value is truthy:
@@ -265,13 +265,13 @@ classes.push("bar");
 Current array:
 
 ```javascript
-["foo", "bar"]
+["foo", "bar"];
 ```
 
 ### **Step 4: Process the nested array**
 
 ```javascript
-["baz", { qux: true }]
+["baz", { qux: true }];
 ```
 
 The function executes:
@@ -296,7 +296,7 @@ The recursive invocation processes both elements.
 Current shared array:
 
 ```javascript
-["foo", "bar", "baz", "qux"]
+["foo", "bar", "baz", "qux"];
 ```
 
 ### **Step 5: Return the result**
@@ -394,7 +394,7 @@ const values: ClassValue[] = [
   true,
   null,
   { disabled: false },
-  ["primary", ["large"]]
+  ["primary", ["large"]],
 ];
 ```
 
@@ -411,15 +411,7 @@ One limitation: `ClassValue` does not include `bigint`, `symbol`, or function va
 ### **A. Falsy values**
 
 ```javascript
-classNames(
-  null,
-  undefined,
-  false,
-  0,
-  NaN,
-  "",
-  "active"
-);
+classNames(null, undefined, false, 0, NaN, "", "active");
 ```
 
 Output:
@@ -441,10 +433,7 @@ Remember that empty arrays and empty objects are truthy in JavaScript.
 ### **B. Nested arrays**
 
 ```javascript
-classNames(
-  "button",
-  ["primary", ["large", ["rounded"]]]
-);
+classNames("button", ["primary", ["large", ["rounded"]]]);
 ```
 
 Output:
@@ -458,10 +447,7 @@ Recursion handles arrays at any nesting depth, subject to the JavaScript call-st
 ### **C. Duplicate class names**
 
 ```javascript
-classNames(
-  "active",
-  ["active", "primary"]
-);
+classNames("active", ["active", "primary"]);
 ```
 
 Output:
@@ -476,7 +462,7 @@ The implementation uses an array, not a `Set`. Therefore, duplicates remain.
 
 ```javascript
 const parent = {
-  inherited: true
+  inherited: true,
 };
 
 const child = Object.create(parent);
@@ -528,23 +514,19 @@ For normal UI class-name inputs, this is generally sufficient. For very deeply n
 
 Imagine a reusable table component where classes depend on row state.
 
-```jsx
+```js
 function TableRow({ selected, disabled, error, children }) {
   const className = classNames(
     "table-row",
     {
       "table-row-selected": selected,
       "table-row-disabled": disabled,
-      "table-row-error": error
+      "table-row-error": error,
     },
-    ["table-row-hoverable"]
+    ["table-row-hoverable"],
   );
 
-  return (
-    <tr className={className}>
-      {children}
-    </tr>
-  );
+  return <tr className={className}>{children}</tr>;
 }
 ```
 

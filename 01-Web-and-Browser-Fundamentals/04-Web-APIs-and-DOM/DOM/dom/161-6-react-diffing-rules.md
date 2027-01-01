@@ -6,13 +6,13 @@ Different element types:
 
 ### Before
 
-```jsx
+```js
 <div />
 ```
 
 ### After
 
-```jsx
+```js
 <span />
 ```
 
@@ -31,13 +31,13 @@ Same element type:
 
 ### Before
 
-```jsx
+```js
 <div className="red" />
 ```
 
 ### After
 
-```jsx
+```js
 <div className="blue" />
 ```
 
@@ -53,7 +53,7 @@ Update Attribute Only
 
 Lists Need Keys
 
-```jsx
+```js
 users.map((user) => <Row key={user.id} />);
 ```
 
@@ -68,4 +68,3 @@ Moved Items
 efficiently. [8](https://github.com/SuryaSahh/-Virtual-DOM-Reconciliation-and-React-Fiber)
 
 ---
-

@@ -24,7 +24,7 @@ const user = {
   getDetails() {
     console.log(this.name);
     console.log(this.age);
-  }
+  },
 };
 
 user.getDetails();
@@ -67,7 +67,7 @@ const user = {
     };
 
     arrow();
-  }
+  },
 };
 
 user.show();
@@ -91,11 +91,11 @@ const user = {
 
   arrowFunction: () => {
     console.log(this.name);
-  }
+  },
 };
 
 user.regularFunction(); // Sudhir
-user.arrowFunction();   // undefined (in a typical browser environment)
+user.arrowFunction(); // undefined (in a typical browser environment)
 ```
 
 Why?
@@ -154,13 +154,13 @@ When called with `new`, `this` refers to the newly created object.
 
 In React class components, `this` refers to the component instance.
 
-```jsx
+```js
 class User extends React.Component {
   constructor(props) {
     super(props);
 
     this.state = {
-      name: "Sudhir"
+      name: "Sudhir",
     };
 
     this.handleClick = this.handleClick.bind(this);
@@ -188,7 +188,7 @@ const user = {
 
   getName() {
     return this.name;
-  }
+  },
 };
 
 const getUserName = user.getName;
@@ -246,7 +246,7 @@ const employee = {
 
     showDepartment();
     showSalary();
-  }
+  },
 };
 
 employee.getDetails();
@@ -277,12 +277,12 @@ To fix the nested regular function, you can use an arrow function or capture `th
 
 const employee1 = {
   name: "Sudhir",
-  role: "Frontend Developer"
+  role: "Frontend Developer",
 };
 
 const employee2 = {
   name: "Rahul",
-  role: "Backend Developer"
+  role: "Backend Developer",
 };
 
 const company = {
@@ -296,25 +296,21 @@ const company = {
       City: ${city}
       Country: ${country}
     `);
-  }
+  },
 };
 
 // Method borrowing using call()
-company.showEmployeeDetails.call(
-  employee1,
-  "Pune",
-  "India"
-);
+company.showEmployeeDetails.call(employee1, "Pune", "India");
 
 // Method borrowing using apply()
-company.showEmployeeDetails.apply(
-  employee2,
-  ["Mumbai", "India"]
-);
+company.showEmployeeDetails.apply(employee2, ["Mumbai", "India"]);
 
 // Method borrowing using bind()
-const employeeDetails =
-  company.showEmployeeDetails.bind(employee1, "Pune", "India");
+const employeeDetails = company.showEmployeeDetails.bind(
+  employee1,
+  "Pune",
+  "India",
+);
 
 employeeDetails();
 ```
@@ -349,14 +345,10 @@ const calculator = {
   display() {
     console.log("Result:", this.result);
     return this;
-  }
+  },
 };
 
-calculator
-  .add(100)
-  .subtract(20)
-  .multiply(2)
-  .display();
+calculator.add(100).subtract(20).multiply(2).display();
 ```
 
 Output:
@@ -382,7 +374,7 @@ const user = {
 
   showName() {
     console.log(this.name);
-  }
+  },
 };
 
 setTimeout(user.showName, 1000);
@@ -427,12 +419,12 @@ const person = {
 
     arrow: () => {
       console.log("2:", this.name);
-    }
+    },
   },
 
   getName() {
     return this.name;
-  }
+  },
 };
 
 person.details.regular();

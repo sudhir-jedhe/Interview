@@ -23,7 +23,7 @@ Here's a simple example to illustrate the concept:
 
 **Client-side hydration:** When the HTML is sent to the client, React hydrates it with the following code:
 
-```jsx
+```js
 import { hydrateRoot } from "react-dom/client";
 
 function App() {
@@ -61,7 +61,7 @@ function Page() {
 **Stable IDs across server and client**
 Generating IDs (e.g. for aria-labelledby or form htmlFor) with Math.random() or counters causes hydration mismatches because the server and client produce different values. Use the useId hook to get a stable, deterministic ID that matches on both sides.
 
-```jsx
+```js
 import { useId } from "react";
 
 function Field() {

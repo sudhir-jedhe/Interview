@@ -21,7 +21,6 @@ Define reusable video aspect ratios and dimensional bounds in `globals.css`:
   --min-h-video-embed: clamp(180px, 150px + 10vw, 240px);
   --max-h-video-embed: clamp(480px, 400px + 20vw, 720px);
 }
-
 ```
 
 ---
@@ -30,7 +29,7 @@ Define reusable video aspect ratios and dimensional bounds in `globals.css`:
 
 This component handles YouTube, Vimeo, Loom, or custom HTML5 `<video>` elements. It constrains the aspect ratio, clips iframe corners safely with `overflow-hidden`, and sets `w-full h-full` on the inner iframe.
 
-```tsx
+```js
 // components/FluidVideoEmbed.tsx
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -116,7 +115,7 @@ export function FluidVideoEmbed({
 
 Pairing responsive video embeds with `@container` allows an embed to switch from a cinematic `21/9` or `16/9` ratio to a square or portrait ratio when placed in narrow columns or sidebars:
 
-```tsx
+```js
 // components/VideoShowcase.tsx
 import { FluidVideoEmbed } from "./FluidVideoEmbed";
 
@@ -165,7 +164,6 @@ export function VideoShowcase() {
     </section>
   );
 }
-
 ```
 
 ---

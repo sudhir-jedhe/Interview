@@ -2,7 +2,7 @@ Here is an implementation of `useConfirm` that matches your exact syntax and usa
 
 ### Custom Hook Implementation
 
-```tsx
+```js
 import React, { useState, useRef, useCallback } from 'react';
 
 export interface ConfirmOptions {
@@ -15,7 +15,7 @@ export interface ConfirmOptions {
 export const useConfirm = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [options, setOptions] = useState<ConfirmOptions>({});
-  
+
   // Store the Promise resolver so it persists across renders
   const resolverRef = useRef<((value: boolean) => void) | null>(null);
 
@@ -129,7 +129,7 @@ Here is how to refactor confirmation dialogs into a single global **Context Prov
 
 This module defines the context, hosts the state and Promise resolution logic, and renders the Radix Dialog at the top level of your application.
 
-```tsx
+```js
 import React, {
   createContext,
   useContext,
@@ -245,10 +245,10 @@ export const useConfirm = () => {
 
 Add the provider near the root of your application tree (e.g., in `App.tsx` or `layout.tsx`):
 
-```tsx
-import React from 'react';
-import { ConfirmProvider } from './ConfirmContext';
-import { UserList } from './UserList';
+```js
+import React from "react";
+import { ConfirmProvider } from "./ConfirmContext";
+import { UserList } from "./UserList";
 
 export default function App() {
   return (
@@ -260,7 +260,6 @@ export default function App() {
     </ConfirmProvider>
   );
 }
-
 ```
 
 ---
@@ -269,7 +268,7 @@ export default function App() {
 
 No `<render />` or local modal mounting required. The hook directly exposes the `confirm` async function:
 
-```tsx
+```js
 import React from 'react';
 import { useConfirm } from './ConfirmContext';
 
@@ -309,9 +308,9 @@ export const Row = ({ id, onDelete }: { id: string; onDelete: (id: string) => vo
 
 ### Why This Is Cleaner
 
-* **No Per-Row Overhead:** If you render a table with 500 rows, you mount zero modals per row instead of 500 distinct Radix dialog instances.
-* **Stable Identity:** `confirm` is wrapped in `useCallback` with empty dependencies, meaning consuming components never re-render just because the provider's open/closed state changes.
-* **Unified Design System:** Confirmation dialog styling, transitions, and accessibility behaviors are configured once in `ConfirmProvider`.
+- **No Per-Row Overhead:** If you render a table with 500 rows, you mount zero modals per row instead of 500 distinct Radix dialog instances.
+- **Stable Identity:** `confirm` is wrapped in `useCallback` with empty dependencies, meaning consuming components never re-render just because the provider's open/closed state changes.
+- **Unified Design System:** Confirmation dialog styling, transitions, and accessibility behaviors are configured once in `ConfirmProvider`.
 
 Show me how to update ConfirmProvider to support an async onConfirm callback that displays a loading spinner before resolving.
 
@@ -327,7 +326,7 @@ To support an async `onConfirm` action directly inside the confirmation dialog, 
 
 ### 1. Updated `ConfirmContext.tsx`
 
-```tsx
+```js
 import React, {
   createContext,
   useContext,
@@ -515,7 +514,7 @@ This setup allows you to use either an inline async executor or standard boolean
 
 The dialog stays open while the network request is running and shows a spinner. The promise resolves `true` only after `deleteWorkspaceApi` finishes:
 
-```tsx
+```js
 import React from 'react';
 import { useConfirm } from './ConfirmContext';
 
@@ -556,16 +555,15 @@ export const WorkspaceCard = ({ id }: { id: string }) => {
 
 Omitting `onConfirm` keeps the original behavior:
 
-```tsx
+```js
 const isConfirmed = await confirm({
-  title: 'Discard draft?',
-  confirmText: 'Discard',
+  title: "Discard draft?",
+  confirmText: "Discard",
 });
 
 if (isConfirmed) {
   resetForm();
 }
-
 ```
 
 How can I update the ConfirmProvider to support queueing multiple modal requests without them conflicting?
@@ -578,7 +576,7 @@ Each incoming request is pushed into a queue with its options and promise resolv
 
 ### Updated `ConfirmContext.tsx` with Request Queue
 
-```tsx
+```js
 import React, {
   createContext,
   useContext,
@@ -785,9 +783,9 @@ export const useConfirm = () => {
 
 You can fire multiple prompts in an asynchronous pipeline or batch operation without worrying about race conditions or state overwrite:
 
-```tsx
-import React from 'react';
-import { useConfirm } from './ConfirmContext';
+```js
+import React from "react";
+import { useConfirm } from "./ConfirmContext";
 
 export const BatchActionToolbar = () => {
   const confirm = useConfirm();
@@ -795,25 +793,25 @@ export const BatchActionToolbar = () => {
   const handleRunBatch = async () => {
     // Step 1 prompt
     const stepOneConfirmed = await confirm({
-      title: 'Archive 12 stale projects?',
-      description: 'These projects will be moved to the archive workspace.',
-      confirmText: 'Archive Projects',
-      variant: 'primary',
+      title: "Archive 12 stale projects?",
+      description: "These projects will be moved to the archive workspace.",
+      confirmText: "Archive Projects",
+      variant: "primary",
     });
 
     if (!stepOneConfirmed) return;
 
     // Step 2 prompt - cleanly queued after Step 1 is resolved
     const stepTwoConfirmed = await confirm({
-      title: 'Notify assigned members?',
-      description: 'Send an automated email notification to 8 collaborators?',
-      confirmText: 'Send Notifications',
-      cancelText: 'Skip Notification',
-      variant: 'primary',
+      title: "Notify assigned members?",
+      description: "Send an automated email notification to 8 collaborators?",
+      confirmText: "Send Notifications",
+      cancelText: "Skip Notification",
+      variant: "primary",
     });
 
     if (stepTwoConfirmed) {
-      console.log('Archived and notified members');
+      console.log("Archived and notified members");
     }
   };
 
@@ -827,7 +825,6 @@ export const BatchActionToolbar = () => {
     </button>
   );
 };
-
 ```
 
 Show me how to add a cancelAll or clearQueue method to the ConfirmContext to drop all pending queued modals at once.
@@ -843,7 +840,7 @@ To add `cancelAll` or `clearQueue`, the context needs to:
 
 ### Updated `ConfirmContext.tsx`
 
-```tsx
+```js
 import React, {
   createContext,
   useContext,
@@ -1089,10 +1086,10 @@ export const useConfirm = () => {
 
 When navigating away from a page or resetting a workflow, clear all unresolved modals so the UI returns to an empty baseline:
 
-```tsx
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { useConfirm } from './ConfirmContext';
+```js
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useConfirm } from "./ConfirmContext";
 
 export const RouteGuard = () => {
   const { cancelAll } = useConfirm();
@@ -1105,14 +1102,13 @@ export const RouteGuard = () => {
 
   return null;
 };
-
 ```
 
 #### 2. Handling Cancelled Sequences in Multi-Step Flows
 
 Because `cancelAll()` iterates through the queue and resolves each item with `false`, chained or loop-based flows cleanly bail out:
 
-```tsx
+```js
 const { confirm, cancelAll } = useConfirm();
 
 const runBatchProcess = async (selectedIds: string[]) => {
@@ -1144,7 +1140,7 @@ This setup introduces a `prompt()` method alongside `confirm()`, supports input 
 
 ### 1. Updated `DialogContext.tsx`
 
-```tsx
+```js
 import React, {
   createContext,
   useContext,
@@ -1505,7 +1501,7 @@ export const useDialog = () => {
 
 Pressing `Enter` or clicking confirm returns the typed string; pressing `Esc`, clicking outside, or clicking cancel returns `null`.
 
-```tsx
+```js
 import React from 'react';
 import { useDialog } from './DialogContext';
 
@@ -1541,7 +1537,7 @@ export const RenameButton = ({ currentName }: { currentName: string }) => {
 
 #### Pattern 2: Destructive Action with Phrase Match (e.g., Type "DELETE")
 
-```tsx
+```js
 export const DeleteRepoButton = ({ repoName }: { repoName: string }) => {
   const { prompt } = useDialog();
 
@@ -1573,32 +1569,31 @@ export const DeleteRepoButton = ({ repoName }: { repoName: string }) => {
 
 Because both types share the unified FIFO queue, they can be chained seamlessly:
 
-```tsx
+```js
 const { confirm, prompt } = useDialog();
 
 const handleDuplicateWorkflow = async () => {
   // 1. First queued dialog (confirm)
   const agreed = await confirm({
-    title: 'Duplicate environment?',
-    description: 'This will spawn cloned cloud resources.',
-    confirmText: 'Proceed',
-    variant: 'primary',
+    title: "Duplicate environment?",
+    description: "This will spawn cloned cloud resources.",
+    confirmText: "Proceed",
+    variant: "primary",
   });
 
   if (!agreed) return;
 
   // 2. Second queued dialog (prompt)
   const envName = await prompt({
-    title: 'New Environment Suffix',
-    placeholder: 'staging-2',
-    validate: (v) => (!v ? 'Required' : null),
+    title: "New Environment Suffix",
+    placeholder: "staging-2",
+    validate: (v) => (!v ? "Required" : null),
   });
 
   if (envName) {
-    console.log('Creating env with suffix:', envName);
+    console.log("Creating env with suffix:", envName);
   }
 };
-
 ```
 
 How can I expand the PromptOptions interface to support password inputs, number pickers, or select options instead of just text?
@@ -1613,7 +1608,7 @@ This allows TypeScript to enforce type-specific configurations (such as `min`/`m
 
 Add union variants for `text`, `password`, `number`, and `select`:
 
-```tsx
+```js
 import { ReactNode } from 'react';
 
 interface BasePromptOptions {
@@ -1669,7 +1664,7 @@ export type PromptOptions =
 
 Here is how the provider handles rendering dynamic controls and resolving the matching value:
 
-```tsx
+```js
 import React, {
   createContext,
   useContext,
@@ -2035,44 +2030,42 @@ Because of TypeScript function overloads, `prompt(...)` infers the return type d
 
 #### Password Prompt (`string | null`)
 
-```tsx
+```js
 const password = await prompt({
-  inputType: 'password',
-  title: 'Confirm sudo password',
-  placeholder: 'Enter account password',
-  validate: (val) => (!val ? 'Password is required' : null),
+  inputType: "password",
+  title: "Confirm sudo password",
+  placeholder: "Enter account password",
+  validate: (val) => (!val ? "Password is required" : null),
 });
 
 if (password !== null) {
   // password is typed as string
   await authenticateAdmin(password);
 }
-
 ```
 
 #### Number Picker (`number | null`)
 
-```tsx
+```js
 const seatCount = await prompt({
-  inputType: 'number',
-  title: 'Allocate Additional Seats',
+  inputType: "number",
+  title: "Allocate Additional Seats",
   defaultValue: 5,
   min: 1,
   max: 100,
   step: 1,
-  validate: (val) => (val > 50 ? 'Maximum 50 seats allowed per batch.' : null),
+  validate: (val) => (val > 50 ? "Maximum 50 seats allowed per batch." : null),
 });
 
 if (seatCount !== null) {
   // seatCount is typed as number
   await updateSubscriptionSeats(seatCount);
 }
-
 ```
 
 #### Select Dropdown (`T | null`)
 
-```tsx
+```js
 type Role = 'viewer' | 'editor' | 'admin';
 
 const role = await prompt({
@@ -2110,7 +2103,7 @@ Key considerations for a smooth implementation:
 
 Add `autoDismissTimeout` and `autoDismissAction` to `BaseDialogOptions`:
 
-```tsx
+```js
 interface BaseDialogOptions {
   title?: string;
   description?: string;
@@ -2131,7 +2124,7 @@ interface BaseDialogOptions {
 
 Here is the complete implementation with a pause-on-hover countdown, progress bar, and queue handling:
 
-```tsx
+```js
 import React, {
   createContext,
   useContext,
@@ -2625,38 +2618,36 @@ export const useDialog = () => {
 
 Useful for session warnings or security confirmations where inaction should cancel:
 
-```tsx
+```js
 const isConfirmed = await confirm({
-  title: 'Session about to expire',
-  description: 'You will be logged out unless you choose to stay.',
-  confirmText: 'Stay signed in',
-  cancelText: 'Log out now',
+  title: "Session about to expire",
+  description: "You will be logged out unless you choose to stay.",
+  confirmText: "Stay signed in",
+  cancelText: "Log out now",
   autoDismissTimeout: 15, // Dismisses after 15s
-  autoDismissAction: 'cancel', // Resolves false on timeout
+  autoDismissAction: "cancel", // Resolves false on timeout
 });
 
 if (!isConfirmed) {
   logout();
 }
-
 ```
 
 #### Auto-Confirm on Timeout (Opt-out Prompts)
 
 Useful for non-destructive, default-approved system updates:
 
-```tsx
+```js
 const proceed = await confirm({
-  title: 'Auto-saving changed files',
-  description: 'Unsaved edits will automatically sync in 10 seconds.',
-  confirmText: 'Save Now',
-  cancelText: 'Pause Sync',
+  title: "Auto-saving changed files",
+  description: "Unsaved edits will automatically sync in 10 seconds.",
+  confirmText: "Save Now",
+  cancelText: "Pause Sync",
   autoDismissTimeout: 10,
-  autoDismissAction: 'confirm', // Resolves true on timeout
+  autoDismissAction: "confirm", // Resolves true on timeout
 });
 
 if (proceed) {
   syncWorkspace();
 }
-
 ```

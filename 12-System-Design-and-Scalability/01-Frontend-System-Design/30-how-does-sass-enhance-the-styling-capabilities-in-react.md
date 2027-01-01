@@ -45,10 +45,14 @@ Sass allows us to nest CSS selectors, making styles easier to organize.
 **Traditional CSS:**
 
 ```css
-.card {}
-.card .title {}
-.card .description {}
-.card .button {}
+.card {
+}
+.card .title {
+}
+.card .description {
+}
+.card .button {
+}
 ```
 
 **Sass:**
@@ -213,15 +217,11 @@ $primary-color: blue;
 
 Import it into the React component:
 
-```jsx
+```js
 import "./Button.scss";
 
 function Button() {
-  return (
-    <button className="button">
-      Submit
-    </button>
-  );
+  return <button className="button">Submit</button>;
 }
 
 export default Button;

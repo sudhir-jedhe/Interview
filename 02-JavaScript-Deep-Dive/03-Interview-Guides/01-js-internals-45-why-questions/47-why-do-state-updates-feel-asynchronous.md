@@ -6,7 +6,7 @@ React state behaves as a snapshot for each render.
 
 Calling a state setter requests another render; it doesn't change the state variable inside the currently executing function.
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -29,4 +29,3 @@ setCount((previous) => previous + 1);
 ```
 
 This is particularly important when several updates are queued.
-

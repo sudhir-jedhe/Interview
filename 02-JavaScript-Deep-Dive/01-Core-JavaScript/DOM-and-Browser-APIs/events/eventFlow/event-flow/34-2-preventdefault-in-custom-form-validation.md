@@ -4,9 +4,8 @@ Most common React usage.
 
 ## Without preventDefault
 
-```jsx
+```js
 function LoginForm() {
-
   const handleSubmit = () => {
     console.log("Submit");
   };
@@ -29,52 +28,37 @@ Page Reloads
 
 Browser performs default form action.
 
-***
+---
 
 ## With Custom Validation
 
-```jsx
+```js
 function LoginForm() {
-
   const handleSubmit = (e) => {
-
     e.preventDefault();
 
     const email = "";
 
     if (!email) {
-
-      alert(
-        "Email Required"
-      );
+      alert("Email Required");
 
       return;
     }
 
-    console.log(
-      "Valid Form"
-    );
+    console.log("Valid Form");
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-    >
+    <form onSubmit={handleSubmit}>
+      <input placeholder="Email" />
 
-      <input
-        placeholder="Email"
-      />
-
-      <button>
-        Submit
-      </button>
-
+      <button>Submit</button>
     </form>
   );
 }
 ```
 
-***
+---
 
 ### Flow
 
@@ -98,22 +82,20 @@ Submit
 Browser Reload
 ```
 
-***
+---
 
 ## Interview Example
 
-```jsx
-const handleSubmit =
-  async (e) => {
+```js
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    e.preventDefault();
+  if (!isValid()) {
+    return;
+  }
 
-    if (!isValid()) {
-      return;
-    }
-
-    await loginUser();
-  };
+  await loginUser();
+};
 ```
 
 Used in:
@@ -126,5 +108,4 @@ Used in:
 ✅ Multi-Step Wizards
 ```
 
-***
-
+---

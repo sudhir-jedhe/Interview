@@ -8,9 +8,9 @@ It handles the classic 6-guess $\times$ 5-letter grid, physical and on-screen ke
 
 A common bug in Wordle clones is incorrect yellow highlighting when a guess contains duplicate letters.
 
-* Target: `ROBIN`
-* Guess: `BOBBY`
-* If the second `B` is green (`index 2`), the first `B` (`index 0`) must **not** be yellow if the target only contains one `B`.
+- Target: `ROBIN`
+- Guess: `BOBBY`
+- If the second `B` is green (`index 2`), the first `B` (`index 0`) must **not** be yellow if the target only contains one `B`.
 
 The evaluation requires a **two-pass frequency balance**:
 
@@ -19,15 +19,15 @@ The evaluation requires a **two-pass frequency balance**:
 
 ```typescript
 // wordleEngine.ts
-export type LetterStatus = 'correct' | 'present' | 'absent' | 'empty';
+export type LetterStatus = "correct" | "present" | "absent" | "empty";
 
 export const WORD_LENGTH = 5;
 export const MAX_GUESSES = 6;
 
 export function evaluateGuess(guess: string, target: string): LetterStatus[] {
-  const result: LetterStatus[] = new Array(WORD_LENGTH).fill('absent');
-  const targetChars = target.toUpperCase().split('');
-  const guessChars = guess.toUpperCase().split('');
+  const result: LetterStatus[] = new Array(WORD_LENGTH).fill("absent");
+  const targetChars = target.toUpperCase().split("");
+  const guessChars = guess.toUpperCase().split("");
 
   // Frequency map of available letters in the solution
   const letterCounts: Record<string, number> = {};
@@ -38,34 +38,33 @@ export function evaluateGuess(guess: string, target: string): LetterStatus[] {
   // Pass 1: Identify all exact matches (Green)
   for (let i = 0; i < WORD_LENGTH; i++) {
     if (guessChars[i] === targetChars[i]) {
-      result[i] = 'correct';
+      result[i] = "correct";
       letterCounts[guessChars[i]] -= 1;
     }
   }
 
   // Pass 2: Identify partial matches (Yellow) and absences (Gray)
   for (let i = 0; i < WORD_LENGTH; i++) {
-    if (result[i] === 'correct') continue;
+    if (result[i] === "correct") continue;
 
     const char = guessChars[i];
     if (letterCounts[char] && letterCounts[char] > 0) {
-      result[i] = 'present';
+      result[i] = "present";
       letterCounts[char] -= 1;
     } else {
-      result[i] = 'absent';
+      result[i] = "absent";
     }
   }
 
   return result;
 }
-
 ```
 
 ---
 
 ### 2. State & Component Implementation
 
-```tsx
+```js
 // Wordle.tsx
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { evaluateGuess, LetterStatus, WORD_LENGTH, MAX_GUESSES } from './wordleEngine';
@@ -255,7 +254,9 @@ body {
   margin: 0;
   background-color: var(--color-empty);
   color: #ffffff;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
 }
 
 .wordle-container {
@@ -308,17 +309,17 @@ header h1 {
   border-color: var(--color-border-active);
 }
 
-.cell[data-status='correct'] {
+.cell[data-status="correct"] {
   background-color: var(--color-correct);
   border-color: var(--color-correct);
 }
 
-.cell[data-status='present'] {
+.cell[data-status="present"] {
   background-color: var(--color-present);
   border-color: var(--color-present);
 }
 
-.cell[data-status='absent'] {
+.cell[data-status="absent"] {
   background-color: var(--color-absent);
   border-color: var(--color-absent);
 }
@@ -329,9 +330,15 @@ header h1 {
 }
 
 @keyframes pop {
-  0% { transform: scale(0.85); }
-  50% { transform: scale(1.1); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(0.85);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .shake {
@@ -339,9 +346,18 @@ header h1 {
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-6px); }
-  40%, 80% { transform: translateX(6px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
 }
 
 /* Virtual Keyboard */
@@ -380,9 +396,15 @@ header h1 {
   font-size: 11px;
 }
 
-.key-btn[data-status='correct'] { background-color: var(--color-correct); }
-.key-btn[data-status='present'] { background-color: var(--color-present); }
-.key-btn[data-status='absent'] { background-color: var(--color-absent); }
+.key-btn[data-status="correct"] {
+  background-color: var(--color-correct);
+}
+.key-btn[data-status="present"] {
+  background-color: var(--color-present);
+}
+.key-btn[data-status="absent"] {
+  background-color: var(--color-absent);
+}
 
 /* Screen Reader Utility */
 .sr-only {
@@ -395,5 +417,4 @@ header h1 {
   clip: rect(0, 0, 0, 0);
   border: 0;
 }
-
 ```

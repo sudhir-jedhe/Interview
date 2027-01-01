@@ -1,6 +1,6 @@
 # Fixing a Nested Ternary with a Status-to-Component Map
 
-```jsx
+```js
 const STATUS_VIEWS = {
   loading: <Spinner />,
   error: <ErrorMsg />,

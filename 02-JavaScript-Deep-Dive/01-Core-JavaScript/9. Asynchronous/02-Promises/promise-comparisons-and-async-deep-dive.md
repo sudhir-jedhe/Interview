@@ -84,10 +84,9 @@ try {
 } finally {
   clearTimeout(timeoutId); // Must manually clear to prevent timer leaks
 }
-
 ```
 
-* **Drawbacks**: Requires declaring a controller, setting a timer, manually clearing the timer inside `finally` to avoid memory retention/unnecessary aborts, and rejects with a generic `AbortError`.
+- **Drawbacks**: Requires declaring a controller, setting a timer, manually clearing the timer inside `finally` to avoid memory retention/unnecessary aborts, and rejects with a generic `AbortError`.
 
 #### `AbortSignal.timeout(ms)`
 
@@ -95,16 +94,15 @@ try {
 try {
   const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
 } catch (err) {
-  if (err.name === 'TimeoutError') {
+  if (err.name === "TimeoutError") {
     // Explicitly timed out by the browser
   }
 }
-
 ```
 
-* **Advantages**:
-* Self-contained factory method with native browser timer cleanup.
-* Rejects with a distinct **`TimeoutError`** `DOMException` rather than a generic `AbortError`, allowing clear differentiation between an intentional user abort and an elapsed deadline.
+- **Advantages**:
+- Self-contained factory method with native browser timer cleanup.
+- Rejects with a distinct **`TimeoutError`** `DOMException` rather than a generic `AbortError`, allowing clear differentiation between an intentional user abort and an elapsed deadline.
 
 ---
 
@@ -124,8 +122,8 @@ function raceSignals(userSignal, timeoutSignal) {
   };
 
   function cleanup() {
-    userSignal.removeEventListener('abort', onUserAbort);
-    timeoutSignal.removeEventListener('abort', onTimeoutAbort);
+    userSignal.removeEventListener("abort", onUserAbort);
+    timeoutSignal.removeEventListener("abort", onTimeoutAbort);
   }
 
   const onUserAbort = () => onAbort(userSignal);
@@ -134,15 +132,14 @@ function raceSignals(userSignal, timeoutSignal) {
   if (userSignal.aborted) return userSignal;
   if (timeoutSignal.aborted) return timeoutSignal;
 
-  userSignal.addEventListener('abort', onUserAbort);
-  timeoutSignal.addEventListener('abort', onTimeoutAbort);
+  userSignal.addEventListener("abort", onUserAbort);
+  timeoutSignal.addEventListener("abort", onTimeoutAbort);
 
   return controller.signal;
 }
-
 ```
 
-* Requires managing manual listeners, handling pre-aborted signals, preventing memory leaks on settled requests, and forwarding `reason`.
+- Requires managing manual listeners, handling pre-aborted signals, preventing memory leaks on settled requests, and forwarding `reason`.
 
 #### `AbortSignal.any()` (Modern Standard)
 
@@ -156,7 +153,6 @@ const combinedSignal = AbortSignal.any([
 // Automatically triggers if ANY of the input signals trigger,
 // adopting the first triggered signal's abort reason.
 await fetch(url, { signal: combinedSignal });
-
 ```
 
 ---
@@ -166,7 +162,7 @@ await fetch(url, { signal: combinedSignal });
 | Dimension               | `signal.aborted` (Boolean Check)                                                                                         | `signal.addEventListener('abort', fn)`                                                                                                |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
 | **Check Mechanism**     | **Synchronous, point-in-time check**. Inspects whether the signal is already in an aborted state at that exact tick.     | **Asynchronous event listener**. Subscribes to future abort transitions.                                                              |
-| **The Pre-Abort Trap**  | Won't notify you if the abort happens later during an in-flight operation.                                               | **Will never fire** if the signal was *already aborted* before the listener was registered.                                           |
+| **The Pre-Abort Trap**  | Won't notify you if the abort happens later during an in-flight operation.                                               | **Will never fire** if the signal was _already aborted_ before the listener was registered.                                           |
 | **Best Practice Usage** | Polling loops, start-of-function bailouts, or prior to kicking off heavy sync computation: `if (signal.aborted) return;` | Bridging async operations or non-native async workflows: registering teardown callbacks, closing sockets, or terminating Web Workers. |
 
 #### Robust Pattern (Covering Both)
@@ -179,25 +175,26 @@ function executeTask(signal) {
   }
 
   return new Promise((resolve, reject) => {
-    const cleanup = () => { /* free resources */ };
+    const cleanup = () => {
+      /* free resources */
+    };
 
     // 2. Listen for future aborts
     signal.addEventListener(
-      'abort',
+      "abort",
       () => {
         cleanup();
         reject(signal.reason);
       },
-      { once: true }
+      { once: true },
     );
 
     runOperation((data) => {
-      signal.removeEventListener('abort', cleanup);
+      signal.removeEventListener("abort", cleanup);
       resolve(data);
     });
   });
 }
-
 ```
 
 ---
@@ -211,15 +208,14 @@ try {
   await fetch(url, { signal: controller.signal });
 } catch (error) {
   // WRONG: Treats intentional cancellations, timeouts, and network drops identically
-  toast.error('Failed to save data. Please try again.');
+  toast.error("Failed to save data. Please try again.");
 }
-
 ```
 
-* **Failure Modes**:
-* Suppresses genuine network or DNS failures.
-* Shows misleading error alerts to users who simply clicked "Cancel" or typed into an autocompleting search box.
-* Masks actual runtime `TypeError` bugs occurring inside downstream response handlers.
+- **Failure Modes**:
+- Suppresses genuine network or DNS failures.
+- Shows misleading error alerts to users who simply clicked "Cancel" or typed into an autocompleting search box.
+- Masks actual runtime `TypeError` bugs occurring inside downstream response handlers.
 
 #### Discriminating via `error.name`
 
@@ -230,24 +226,23 @@ try {
   return data;
 } catch (error) {
   // 1. User / component intentional cancellation
-  if (error.name === 'AbortError') {
+  if (error.name === "AbortError") {
     // Normal lifecycle event (e.g. component unmount, debounce supersession)
     // Silent return or debug log only
     return null;
   }
 
   // 2. Gateway / client deadline exceeded
-  if (error.name === 'TimeoutError') {
-    toast.error('The request took too long. Please check your connection.');
+  if (error.name === "TimeoutError") {
+    toast.error("The request took too long. Please check your connection.");
     return null;
   }
 
   // 3. Genuine network errors or code execution failures
   reportToMonitoring(error);
-  toast.error('Something went wrong. Please try again.');
+  toast.error("Something went wrong. Please try again.");
   throw error;
 }
-
 ```
 
 ### 1. Individual Event Listeners vs Event Delegation
@@ -261,17 +256,16 @@ try {
 
 ```javascript
 // Event Delegation Pattern
-const list = document.querySelector('ul#task-list');
+const list = document.querySelector("ul#task-list");
 
-list.addEventListener('click', (event) => {
+list.addEventListener("click", (event) => {
   // Handle nested clicks inside <button><span>Delete</span></button>
-  const deleteBtn = event.target.closest('.delete-btn');
+  const deleteBtn = event.target.closest(".delete-btn");
   if (!deleteBtn || !list.contains(deleteBtn)) return;
 
   const taskId = deleteBtn.dataset.id;
   deleteTask(taskId);
 });
-
 ```
 
 ---
@@ -324,16 +318,14 @@ Phase     │      │ Phase
   <svg><path d="..." /></svg>
   <span>Submit</span>
 </button>
-
 ```
 
 ```javascript
-document.getElementById('card-btn').addEventListener('click', (event) => {
+document.getElementById("card-btn").addEventListener("click", (event) => {
   // If the user clicks on the SVG icon:
-  console.log(event.target);        // <path> or <svg> (where the pointer actually hit)
+  console.log(event.target); // <path> or <svg> (where the pointer actually hit)
   console.log(event.currentTarget); // <button id="card-btn"> (the element listening)
 });
-
 ```
 
 ---
@@ -354,10 +346,8 @@ document.getElementById('card-btn').addEventListener('click', (event) => {
 
 > **`stopPropagation()` vs `stopImmediatePropagation()**`:
 >
-> * `stopPropagation()` stops ancestor listeners from firing, but other listeners registered on the *same current element* will still execute.
-> * `stopImmediatePropagation()` stops ancestor listeners **and** immediately halts execution of any subsequent listeners bound to that same node.
->
->
+> - `stopPropagation()` stops ancestor listeners from firing, but other listeners registered on the _same current element_ will still execute.
+> - `stopImmediatePropagation()` stops ancestor listeners **and** immediately halts execution of any subsequent listeners bound to that same node.
 
 ---
 
@@ -366,19 +356,18 @@ document.getElementById('card-btn').addEventListener('click', (event) => {
 #### The Legacy Pattern: `removeEventListener()`
 
 ```javascript
-const handleResize = () => console.log('Resized');
+const handleResize = () => console.log("Resized");
 
 // Must hold a stable, identical function reference
-window.addEventListener('resize', handleResize);
+window.addEventListener("resize", handleResize);
 
 // Teardown
-window.removeEventListener('resize', handleResize);
-
+window.removeEventListener("resize", handleResize);
 ```
 
-* **Failure Modes**:
-* Passing anonymous or arrow functions (`() => {}`) or `.bind(this)` directly inline makes cleanup impossible because reference equality fails.
-* Cleaning up 5 different listeners requires 5 separate `removeEventListener` invocations.
+- **Failure Modes**:
+- Passing anonymous or arrow functions (`() => {}`) or `.bind(this)` directly inline makes cleanup impossible because reference equality fails.
+- Cleaning up 5 different listeners requires 5 separate `removeEventListener` invocations.
 
 #### The Modern Standard: `AbortController` + `signal`
 
@@ -387,13 +376,12 @@ const controller = new AbortController();
 const { signal } = controller;
 
 // Bind multiple events using the same signal
-window.addEventListener('resize', () => console.log('Resized'), { signal });
-window.addEventListener('scroll', () => console.log('Scrolled'), { signal });
-document.addEventListener('keydown', (e) => console.log(e.key), { signal });
+window.addEventListener("resize", () => console.log("Resized"), { signal });
+window.addEventListener("scroll", () => console.log("Scrolled"), { signal });
+document.addEventListener("keydown", (e) => console.log(e.key), { signal });
 
 // Teardown: cancels ALL listeners bound to this signal in one step
 controller.abort();
-
 ```
 
 | Dimension                   | `removeEventListener`                                                       | `AbortController` (`{ signal }`)                                                                 |
@@ -437,9 +425,9 @@ Native Anchor Positioning (CSS Engine):
 
 ```
 
-* **DOM & Context Isolation:** Portals lift DOM nodes to document root (`document.body`) to escape parent `overflow: hidden`, `clip-path`, and stacking context traps. However, this breaks CSS inheritance (custom properties, font scaling, directional context) and complicates outside-click handling.
-* **Layout Thrashing vs. Compositor Performance:** Portals rely on JavaScript layout observers (e.g., Floating UI or Popper.js calling `getBoundingClientRect()`) on window resize and parent container scroll, triggering main-thread reflows. Anchor positioning delegates coordinate alignment directly to the browser layout engine.
-* **Top Layer vs. `z-index` Battles:** Portals remain inside the standard document flow, requiring arbitrary `z-index: 9999` escalations. Native popover/base-select elements project directly into the browser's native **Top Layer**, rendering above all standard document stacking contexts without `z-index` intervention.
+- **DOM & Context Isolation:** Portals lift DOM nodes to document root (`document.body`) to escape parent `overflow: hidden`, `clip-path`, and stacking context traps. However, this breaks CSS inheritance (custom properties, font scaling, directional context) and complicates outside-click handling.
+- **Layout Thrashing vs. Compositor Performance:** Portals rely on JavaScript layout observers (e.g., Floating UI or Popper.js calling `getBoundingClientRect()`) on window resize and parent container scroll, triggering main-thread reflows. Anchor positioning delegates coordinate alignment directly to the browser layout engine.
+- **Top Layer vs. `z-index` Battles:** Portals remain inside the standard document flow, requiring arbitrary `z-index: 9999` escalations. Native popover/base-select elements project directly into the browser's native **Top Layer**, rendering above all standard document stacking contexts without `z-index` intervention.
 
 ---
 
@@ -447,10 +435,10 @@ Native Anchor Positioning (CSS Engine):
 
 **Manual Value Rendering (Custom Dropdown):**
 
-* Requires state management to map selected identifiers to display nodes:
+- Requires state management to map selected identifiers to display nodes:
 
-```tsx
-const selectedItem = items.find(i => i.value === value);
+```js
+const selectedItem = items.find((i) => i.value === value);
 
 <button type="button" className="trigger">
   {selectedItem ? (
@@ -460,15 +448,14 @@ const selectedItem = items.find(i => i.value === value);
   ) : (
     <span className="placeholder">Select an option</span>
   )}
-</button>
-
+</button>;
 ```
 
-* Custom markup duplicated inside the trigger does not automatically sync if an option's inner markup changes dynamically, leading to state-sync latency or redundant renders.
+- Custom markup duplicated inside the trigger does not automatically sync if an option's inner markup changes dynamically, leading to state-sync latency or redundant renders.
 
 **`<selectedcontent>` (`base-select` Primitive):**
 
-* The browser clones the inner content of the active `<option>` directly into the `<selectedcontent>` outlet:
+- The browser clones the inner content of the active `<option>` directly into the `<selectedcontent>` outlet:
 
 ```html
 <select>
@@ -486,10 +473,9 @@ const selectedItem = items.find(i => i.value === value);
     </option>
   </datalist>
 </select>
-
 ```
 
-* Preserves rich markup (icons, secondary descriptions, badges) from the selected option inside the trigger without maintaining separate state or rendering duplicative React nodes.
+- Preserves rich markup (icons, secondary descriptions, badges) from the selected option inside the trigger without maintaining separate state or rendering duplicative React nodes.
 
 ---
 
@@ -497,9 +483,9 @@ const selectedItem = items.find(i => i.value === value);
 
 **A Selected Class (`.is-selected` / `.active`):**
 
-* Requires imperative or declarative conditional styling:
+- Requires imperative or declarative conditional styling:
 
-```tsx
+```js
 <li
   role="option"
   aria-selected={isSelected}
@@ -508,14 +494,13 @@ const selectedItem = items.find(i => i.value === value);
   {label}
   {isSelected && <CheckmarkIcon aria-hidden="true" />}
 </li>
-
 ```
 
-* **Failure Modes:** Styling and state can desynchronize if `aria-selected` updates but class logic lags, or vice versa. High-contrast modes (Windows High Contrast / Forced Colors) do not recognize custom CSS classes and may strip arbitrary pseudo-elements or background SVGs used as checkmarks.
+- **Failure Modes:** Styling and state can desynchronize if `aria-selected` updates but class logic lags, or vice versa. High-contrast modes (Windows High Contrast / Forced Colors) do not recognize custom CSS classes and may strip arbitrary pseudo-elements or background SVGs used as checkmarks.
 
 **Native `:checked` and Built-in Affordances:**
 
-* Targets semantic CSS pseudo-classes directly:
+- Targets semantic CSS pseudo-classes directly:
 
 ```css
 ::picker(select) option:checked {
@@ -528,10 +513,9 @@ const selectedItem = items.find(i => i.value === value);
   content: "✓";
   color: var(--color-primary);
 }
-
 ```
 
-* Automatically harmonizes with browser accessibility trees and system forced-color modes (`ForcedColors: active`), preserving checkmark visibility and inverted color contrast without manual media-query overrides.
+- Automatically harmonizes with browser accessibility trees and system forced-color modes (`ForcedColors: active`), preserving checkmark visibility and inverted color contrast without manual media-query overrides.
 
 ### 1. Architectural Overview
 
@@ -587,7 +571,7 @@ Customizable Select (`base-select` / Native OpenUI Spec)
 
 #### Custom Headless Dropdown (React)
 
-```tsx
+```js
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useFloating, offset, flip } from "@floating-ui/react";
@@ -650,17 +634,20 @@ export function CustomSelect({ options, value, onChange, name }) {
                 >
                   <img src={option.icon} alt="" className="size-4" />
                   <span>{option.label}</span>
-                  {isSelected && <span className="checkmark" aria-hidden="true">✓</span>}
+                  {isSelected && (
+                    <span className="checkmark" aria-hidden="true">
+                      ✓
+                    </span>
+                  )}
                 </li>
               );
             })}
           </ul>,
-          document.body
+          document.body,
         )}
     </>
   );
 }
-
 ```
 
 #### Native Customizable Select (`base-select` syntax)
@@ -687,7 +674,6 @@ export function CustomSelect({ options, value, onChange, name }) {
     </option>
   </datalist>
 </select>
-
 ```
 
 ```css
@@ -724,7 +710,6 @@ select.custom-select option::checkmark {
   margin-left: auto;
   color: var(--color-primary);
 }
-
 ```
 
 ### 1. Manual Query String vs. `URLSearchParams`
@@ -740,49 +725,46 @@ params.set('q', "C&A")         ───▶ `?q=C%26A&status=active` (escapes de
 
 ```
 
-* **Delimiter Injection:** Manual template string interpolation (`?q=${query}&filter=${filter}`) breaks when user input contains query delimiters (`&`, `=`, `+`, or `#`). An input like `"Tom & Jerry"` creates an extra key/value pair in your backend parser instead of a single string value.
-* **Character Encoding Guarantees:** `URLSearchParams` automatically follows application/x-www-form-urlencoded rules (e.g., converting spaces to `+` or `%20`, escaping non-ASCII characters). Manual concatenation leaves unescaped Unicode or characters that break RFC 3986 compliance.
-* **Leading Delimiter Ergonomics:** Manual strings require defensive logic to handle empty states (avoiding trailing `?` or `?&`), while `URLSearchParams.toString()` handles dynamic parameters cleanly and omits unnecessary separators.
+- **Delimiter Injection:** Manual template string interpolation (`?q=${query}&filter=${filter}`) breaks when user input contains query delimiters (`&`, `=`, `+`, or `#`). An input like `"Tom & Jerry"` creates an extra key/value pair in your backend parser instead of a single string value.
+- **Character Encoding Guarantees:** `URLSearchParams` automatically follows application/x-www-form-urlencoded rules (e.g., converting spaces to `+` or `%20`, escaping non-ASCII characters). Manual concatenation leaves unescaped Unicode or characters that break RFC 3986 compliance.
+- **Leading Delimiter Ergonomics:** Manual strings require defensive logic to handle empty states (avoiding trailing `?` or `?&`), while `URLSearchParams.toString()` handles dynamic parameters cleanly and omits unnecessary separators.
 
 ---
 
 ### 2. `URLSearchParams` with an Object vs. `.append()`
 
-* **The Object Literal Trap (Overwriting vs. Array Coercion):** Passing a plain object to `new URLSearchParams()` does not handle duplicate keys or arrays out of the box:
+- **The Object Literal Trap (Overwriting vs. Array Coercion):** Passing a plain object to `new URLSearchParams()` does not handle duplicate keys or arrays out of the box:
 
 ```typescript
 // ❌ Bug: Arrays are stringified directly via Object.entries()
-const params = new URLSearchParams({ tag: ['react', 'node'] as any });
+const params = new URLSearchParams({ tag: ["react", "node"] as any });
 params.toString(); // "tag=react%2Cnode" (comma-separated string, NOT multi-key)
 
 // ❌ Bug: Duplicate keys in object literals overwrite each other
-const broken = new URLSearchParams({ tag: 'react', tag: 'node' }); 
+const broken = new URLSearchParams({ tag: "react", tag: "node" });
 broken.toString(); // "tag=node"
-
 ```
 
-* **Preserving Multi-value Keys via `.append()`:** When building filters where one key holds multiple values (e.g., `?tag=react&tag=node`), you must use `.append()`:
+- **Preserving Multi-value Keys via `.append()`:** When building filters where one key holds multiple values (e.g., `?tag=react&tag=node`), you must use `.append()`:
 
 ```typescript
 //  Correct: Multi-value keys preserved
 const params = new URLSearchParams();
-['react', 'node'].forEach(tag => params.append('tag', tag));
+["react", "node"].forEach((tag) => params.append("tag", tag));
 params.toString(); // "tag=react&tag=node"
 
 // Reading multi-value keys:
-params.getAll('tag'); // ['react', 'node']
-params.get('tag');    // 'react' (only returns the first value)
-
+params.getAll("tag"); // ['react', 'node']
+params.get("tag"); // 'react' (only returns the first value)
 ```
 
-* **Object vs. Map/Tuple Inputs:** If instantiating directly, pass an array of tuples to retain duplicate keys without chaining `.append()`:
+- **Object vs. Map/Tuple Inputs:** If instantiating directly, pass an array of tuples to retain duplicate keys without chaining `.append()`:
 
 ```typescript
 const params = new URLSearchParams([
-  ['tag', 'react'],
-  ['tag', 'node'],
+  ["tag", "react"],
+  ["tag", "node"],
 ]);
-
 ```
 
 ---
@@ -794,34 +776,33 @@ const params = new URLSearchParams([
 | **`encodeURI`**          | Complete URI                  | `; , / ? : @ & = + $ #` plus alphanumeric and `- _ . ! ~ * ' ( )` | Passing query parameters: if a search query contains `&`, `=`, or `+`, `encodeURI` will **not** encode them, splitting your parameter across key boundaries. |
 | **`encodeURIComponent`** | Individual Query Key or Value | Alphanumeric and `- _ . ! ~ * ' ( )`                              | Passing an entire URL: it converts `:` and `/` into `%3A` and `%2F`, destroying the protocol and pathname structure.                                         |
 
-* **The Rule of Thumb:** Use `encodeURI` only on full target strings where delimiters are structurally valid. Use `encodeURIComponent` strictly around isolated keys and individual values before manual concatenation.
+- **The Rule of Thumb:** Use `encodeURI` only on full target strings where delimiters are structurally valid. Use `encodeURIComponent` strictly around isolated keys and individual values before manual concatenation.
 
 ---
 
 ### 4. `new URL` vs. `new URLSearchParams`
 
-* **Scope and Structural Awareness:**
-* `new URL(input, [base])` validates, parses, and exposes complete URI components: `protocol`, `hostname`, `port`, `pathname`, `search`, and `hash`. It throws a `TypeError` if given a relative path without a valid base URL.
-* `new URLSearchParams(init)` operates exclusively on query string serialization and deserialization. It does not parse or validate hosts or pathnames.
+- **Scope and Structural Awareness:**
+- `new URL(input, [base])` validates, parses, and exposes complete URI components: `protocol`, `hostname`, `port`, `pathname`, `search`, and `hash`. It throws a `TypeError` if given a relative path without a valid base URL.
+- `new URLSearchParams(init)` operates exclusively on query string serialization and deserialization. It does not parse or validate hosts or pathnames.
 
-* **The `?` Stripping Hazard:**
+- **The `?` Stripping Hazard:**
 
 ```typescript
 // ❌ Bug: new URLSearchParams treats pathname/host as part of the first key
-const params = new URLSearchParams('/api/search?q=term');
-params.get('q'); // 'term'
+const params = new URLSearchParams("/api/search?q=term");
+params.get("q"); // 'term'
 params.toString(); // "%2Fapi%2Fsearch%3Fq=term" (the path became key 1)
 
 //  Correct: new URL isolates searchParams automatically
-const url = new URL('/api/search?q=term', 'https://example.com');
-url.searchParams.get('q'); // 'term'
-url.searchParams.set('page', '2');
+const url = new URL("/api/search?q=term", "https://example.com");
+url.searchParams.get("q"); // 'term'
+url.searchParams.set("page", "2");
 url.pathname; // '/api/search'
 url.toString(); // "https://example.com/api/search?q=term&page=2"
-
 ```
 
-* **Mutation Workflow:** Prefer `new URL()` whenever dealing with full endpoints or browser routes. Mutating `url.searchParams` instantly updates `url.search` and `url.href` under the hood.
+- **Mutation Workflow:** Prefer `new URL()` whenever dealing with full endpoints or browser routes. Mutating `url.searchParams` instantly updates `url.search` and `url.href` under the hood.
 
 ---
 
@@ -840,17 +821,17 @@ Clicking 'Back' goes: [Filter 2] ──▶ [Page A] (Clean, expected navigation)
 
 ```
 
-* **History Stack Mutation:**
-* `history.pushState(state, unused, url)` adds a brand new entry to the browser's session history stack.
-* `history.replaceState(state, unused, url)` overwrites the current history entry in place without incrementing `history.length`.
+- **History Stack Mutation:**
+- `history.pushState(state, unused, url)` adds a brand new entry to the browser's session history stack.
+- `history.replaceState(state, unused, url)` overwrites the current history entry in place without incrementing `history.length`.
 
-* **When `pushState` Breaks UX:**
-* **Debounced live search or sliders:** Pushing state on every keystroke or slider shift fills the history stack with dozens of micro-states, forcing the user to hit the browser "Back" button 30 times to return to the prior page.
-* **Tab switches or transient accordions:** Generating separate history entries for trivial local UI changes makes the back button counter-intuitive.
+- **When `pushState` Breaks UX:**
+- **Debounced live search or sliders:** Pushing state on every keystroke or slider shift fills the history stack with dozens of micro-states, forcing the user to hit the browser "Back" button 30 times to return to the prior page.
+- **Tab switches or transient accordions:** Generating separate history entries for trivial local UI changes makes the back button counter-intuitive.
 
-* **Production Rule:**
-* Use **`pushState`** when transitioning between distinct logical views, major category pages, or when the user explicitly expects "Back" to undo an entire discrete journey step.
-* Use **`replaceState`** for search filters, sorting orders, pagination in place, URL query normalizations, or syncing transient UI state to the URL.
+- **Production Rule:**
+- Use **`pushState`** when transitioning between distinct logical views, major category pages, or when the user explicitly expects "Back" to undo an entire discrete journey step.
+- Use **`replaceState`** for search filters, sorting orders, pagination in place, URL query normalizations, or syncing transient UI state to the URL.
 
 ### 1. `requestAnimationFrame` vs. `setTimeout`
 
@@ -862,16 +843,16 @@ Event Loop Step:
 
 ```
 
-* **Execution Timing:** `requestAnimationFrame` (rAF) fires immediately before the browser calculates styles, layout, and repaints a frame. `setTimeout` fires from the general macrotask queue whenever its timer expires, completely unsynchronized with display refresh cycles.
-* **Frame Jitter & Tearing:** Running visual updates inside `setTimeout` causes skipped frames or stutter. If a 10 ms timer finishes mid-frame, it forces layout recalculations out of sync with V-Sync. rAF aligns work directly to monitor refresh rates (60 Hz, 120 Hz, ProMotion).
-* **Power & Background Throttling:** rAF pauses execution when a browser tab is minimized or hidden in the background, consuming zero GPU/CPU cycles. `setTimeout` continues to fire (though throttled to ~1000 ms intervals).
+- **Execution Timing:** `requestAnimationFrame` (rAF) fires immediately before the browser calculates styles, layout, and repaints a frame. `setTimeout` fires from the general macrotask queue whenever its timer expires, completely unsynchronized with display refresh cycles.
+- **Frame Jitter & Tearing:** Running visual updates inside `setTimeout` causes skipped frames or stutter. If a 10 ms timer finishes mid-frame, it forces layout recalculations out of sync with V-Sync. rAF aligns work directly to monitor refresh rates (60 Hz, 120 Hz, ProMotion).
+- **Power & Background Throttling:** rAF pauses execution when a browser tab is minimized or hidden in the background, consuming zero GPU/CPU cycles. `setTimeout` continues to fire (though throttled to ~1000 ms intervals).
 
 ---
 
 ### 2. `setTimeout` vs. `setInterval`
 
-* **Drift & Execution Overlap:** `setInterval(fn, delay)` schedules executions at fixed intervals regardless of how long `fn` takes to run. If `fn` takes longer than `delay` (e.g., an expensive compute or slow network call), invocations stack back-to-back with zero gap.
-* **Predictable Cadence (Recursive Timeout):** Chained `setTimeout` calls guarantee an exact minimum delay *after* the previous execution finishes:
+- **Drift & Execution Overlap:** `setInterval(fn, delay)` schedules executions at fixed intervals regardless of how long `fn` takes to run. If `fn` takes longer than `delay` (e.g., an expensive compute or slow network call), invocations stack back-to-back with zero gap.
+- **Predictable Cadence (Recursive Timeout):** Chained `setTimeout` calls guarantee an exact minimum delay _after_ the previous execution finishes:
 
 ```typescript
 // ❌ setInterval: Can trigger consecutive executions if work takes >= 100ms
@@ -887,19 +868,18 @@ function scheduleNext() {
   }, 100);
 }
 scheduleNext();
-
 ```
 
 ---
 
 ### 3. `queueMicrotask` vs. `setTimeout(fn, 0)`
 
-* **Event Loop Priority:**
-* `queueMicrotask` enqueues a callback into the **Microtask Queue** (processed immediately at the end of the current synchronous execution turn, before returning control to rendering or macrotasks).
-* `setTimeout(fn, 0)` enqueues a callback into the **Macrotask Queue**, which runs on a future turn of the event loop after the current task, all pending microtasks, and any intermediate rendering cycles.
+- **Event Loop Priority:**
+- `queueMicrotask` enqueues a callback into the **Microtask Queue** (processed immediately at the end of the current synchronous execution turn, before returning control to rendering or macrotasks).
+- `setTimeout(fn, 0)` enqueues a callback into the **Macrotask Queue**, which runs on a future turn of the event loop after the current task, all pending microtasks, and any intermediate rendering cycles.
 
-* **The 4ms HTML Spec Clamp:** Nested `setTimeout` calls beyond 5 levels are clamped to a minimum artificial delay of **4ms**. Microtasks carry no artificial delay.
-* **UI Starvation Warning:** An infinite microtask loop (`function loop() { queueMicrotask(loop); }`) will freeze the page, locking out rendering, animations, and user inputs completely. An infinite `setTimeout` loop yields to the browser between iterations, allowing the UI to remain responsive.
+- **The 4ms HTML Spec Clamp:** Nested `setTimeout` calls beyond 5 levels are clamped to a minimum artificial delay of **4ms**. Microtasks carry no artificial delay.
+- **UI Starvation Warning:** An infinite microtask loop (`function loop() { queueMicrotask(loop); }`) will freeze the page, locking out rendering, animations, and user inputs completely. An infinite `setTimeout` loop yields to the browser between iterations, allowing the UI to remain responsive.
 
 ---
 
@@ -914,21 +894,23 @@ scheduleNext();
 
 ```typescript
 // Safe idle work dispatching
-requestIdleCallback((deadline) => {
-  while (deadline.timeRemaining() > 0 || deadline.didTimeout) {
-    if (analyticsQueue.length === 0) break;
-    sendTelemetry(analyticsQueue.shift());
-  }
-}, { timeout: 2000 }); // timeout ensures it eventually runs even under heavy load
-
+requestIdleCallback(
+  (deadline) => {
+    while (deadline.timeRemaining() > 0 || deadline.didTimeout) {
+      if (analyticsQueue.length === 0) break;
+      sendTelemetry(analyticsQueue.shift());
+    }
+  },
+  { timeout: 2000 },
+); // timeout ensures it eventually runs even under heavy load
 ```
 
 ---
 
 ### 5. Debounce vs. Throttle
 
-* **Debounce:** Delays execution until a period of inactivity passes. Every new trigger resets the countdown timer. Ideal for typeahead search inputs, window resize listeners, and auto-save drafts.
-* **Throttle:** Enforces a maximum execution frequency. Guarantees the function fires at most once per defined time window ($X\text{ ms}$). Ideal for scroll position trackers, drag-and-drop coordinates, and game loop controllers.
+- **Debounce:** Delays execution until a period of inactivity passes. Every new trigger resets the countdown timer. Ideal for typeahead search inputs, window resize listeners, and auto-save drafts.
+- **Throttle:** Enforces a maximum execution frequency. Guarantees the function fires at most once per defined time window ($X\text{ ms}$). Ideal for scroll position trackers, drag-and-drop coordinates, and game loop controllers.
 
 ```text
 Incoming Events:  | | | | |                 | | |
@@ -947,7 +929,7 @@ Throttle (300ms): [Fire]--------[Fire]----  [Fire]--------
 export function debounce<T extends (...args: any[]) => void>(
   fn: T,
   wait: number,
-  immediate = false
+  immediate = false,
 ): ((...args: Parameters<T>) => void) & { cancel: () => void } {
   let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
@@ -986,7 +968,7 @@ export function debounce<T extends (...args: any[]) => void>(
  */
 export function throttle<T extends (...args: any[]) => void>(
   fn: T,
-  limit: number
+  limit: number,
 ): ((...args: Parameters<T>) => void) & { cancel: () => void } {
   let inThrottle = false;
   let lastArgs: Parameters<T> | null = null;
@@ -1025,7 +1007,6 @@ export function throttle<T extends (...args: any[]) => void>(
 
   return throttled;
 }
-
 ```
 
 #### Practical Usage
@@ -1038,41 +1019,39 @@ const handleSearch = debounce((query: string) => {
 
 // Throttle scroll progress calculations (runs at most once every 100ms)
 const handleScroll = throttle(() => {
-  const scrollRatio = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  const scrollRatio =
+    window.scrollY / (document.body.scrollHeight - window.innerHeight);
   updateProgressBar(scrollRatio);
 }, 100);
 
 // Cleanup on unmount / teardown
 // handleSearch.cancel();
 // handleScroll.cancel();
-
 ```
 
 ### 1. `setState(value)` vs. `setState(updater)`
 
-* **Direct Value (`setState(nextValue)`):** Evaluates `nextValue` against the state snapshot captured in the current render pass. If multiple updates occur within the same tick or an asynchronous closure, every call reads the exact same stale value:
+- **Direct Value (`setState(nextValue)`):** Evaluates `nextValue` against the state snapshot captured in the current render pass. If multiple updates occur within the same tick or an asynchronous closure, every call reads the exact same stale value:
 
-```tsx
+```js
 // ❌ Stale Closure: if count is 0, both calls resolve to setScore(0 + 1)
 const handleScore = () => {
   setScore(score + 1);
   setScore(score + 1); // Final count after render: 1
 };
-
 ```
 
-* **Updater Function (`setState(prev => next)`):** Pushes a pure transformation function into React's update queue. React guarantees each updater receives the most recent pending state processed from the prior updater:
+- **Updater Function (`setState(prev => next)`):** Pushes a pure transformation function into React's update queue. React guarantees each updater receives the most recent pending state processed from the prior updater:
 
-```tsx
+```js
 //  Deterministic Queue: React threads the latest return value through
 const handleScore = () => {
   setScore((prev) => prev + 1);
   setScore((prev) => prev + 1); // Final count after render: 2
 };
-
 ```
 
-* **Rule of Thumb:** Use direct values for independent, declarative assignments (`setIsOpen(false)`, `setInputText(e.target.value)`). Use updaters whenever the next state depends on current state or executes inside an async boundary/interval where closures capture stale snapshots.
+- **Rule of Thumb:** Use direct values for independent, declarative assignments (`setIsOpen(false)`, `setInputText(e.target.value)`). Use updaters whenever the next state depends on current state or executes inside an async boundary/interval where closures capture stale snapshots.
 
 ---
 
@@ -1084,9 +1063,9 @@ State Change committed to DOM         ──▶ useEffect     (Declarative / Syn
 
 ```
 
-* **Event Handlers (Causality):** Triggered by explicit user interaction. Code here knows *why* an action happened (e.g., "the user clicked the buy button" $\rightarrow$ show a toast and fire a tracking POST).
-* **`useEffect` (Synchronization):** Runs *after* render and paint to synchronize the component with an external non-React system (e.g., establishing a WebSocket subscription, initializing a Leaflet map, syncing with browser window sizing).
-* **The Antipattern:** Placing user-action logic into an effect (`useEffect(() => { if (submitted) sendData(); }, [submitted])`). This causes cascading re-renders, race conditions, and requires defensive flag variables. If code runs because the user performed a distinct action, it belongs directly in the event handler.
+- **Event Handlers (Causality):** Triggered by explicit user interaction. Code here knows _why_ an action happened (e.g., "the user clicked the buy button" $\rightarrow$ show a toast and fire a tracking POST).
+- **`useEffect` (Synchronization):** Runs _after_ render and paint to synchronize the component with an external non-React system (e.g., establishing a WebSocket subscription, initializing a Leaflet map, syncing with browser window sizing).
+- **The Antipattern:** Placing user-action logic into an effect (`useEffect(() => { if (submitted) sendData(); }, [submitted])`). This causes cascading re-renders, race conditions, and requires defensive flag variables. If code runs because the user performed a distinct action, it belongs directly in the event handler.
 
 ---
 
@@ -1099,31 +1078,30 @@ State Change committed to DOM         ──▶ useEffect     (Declarative / Syn
 | **Linter / Engine Rules** | Can be called conditionally, inside loops, or anywhere in JS code.          | Strictly governed by the Rules of Hooks (top-level only, never inside conditions or loops).   |
 | **Mental Model**          | Data transformation / Pure business logic (`calculateTax(amount)`).         | State lifecycle encapsulation and reusable reactive subscriptions (`useWindowSize()`).        |
 
-* **Decision Metric:** If your logic only operates on inputs and returns an output, write a **plain function**. Only turn it into a **custom hook** if it needs to preserve state, access React Context, read refs, or schedule effects across re-renders.
+- **Decision Metric:** If your logic only operates on inputs and returns an output, write a **plain function**. Only turn it into a **custom hook** if it needs to preserve state, access React Context, read refs, or schedule effects across re-renders.
 
 ---
 
 ### 4. Suspense vs. Error Boundary
 
-* **Suspense (Handling Pending Data):**
-* Catches thrown **Promises** (or reads from a Suspense-enabled resource cache).
-* Coordinates loading states declaratively, swapping children with a fallback UI while avoiding layout shifts.
-* Resumes automatically once the thrown promise resolves without remounting the subtree from scratch.
+- **Suspense (Handling Pending Data):**
+- Catches thrown **Promises** (or reads from a Suspense-enabled resource cache).
+- Coordinates loading states declaratively, swapping children with a fallback UI while avoiding layout shifts.
+- Resumes automatically once the thrown promise resolves without remounting the subtree from scratch.
 
-* **Error Boundary (Handling Runtime Failures):**
-* Catches thrown **Errors** (`throw new Error()`) that occur during rendering, in lifecycle methods, or constructors of child components.
-* Implemented via class components (`componentDidCatch`, `getDerivedStateFromError`) or wrappers like `react-error-boundary`.
-* Protects the application from unmounting completely (white screen) when unexpected exceptions occur.
+- **Error Boundary (Handling Runtime Failures):**
+- Catches thrown **Errors** (`throw new Error()`) that occur during rendering, in lifecycle methods, or constructors of child components.
+- Implemented via class components (`componentDidCatch`, `getDerivedStateFromError`) or wrappers like `react-error-boundary`.
+- Protects the application from unmounting completely (white screen) when unexpected exceptions occur.
 
-* **Coexistence Pattern:**
+- **Coexistence Pattern:**
 
-```tsx
+```js
 <ErrorBoundary fallback={<ErrorBanner />}>
   <Suspense fallback={<SkeletonLoader />}>
     <UserProfile userId={id} />
   </Suspense>
 </ErrorBoundary>
-
 ```
 
 ---
@@ -1141,16 +1119,16 @@ Standard Unmount / Mount:
 
 ```
 
-* **Standard Unmounting (`{isOpen && <TabContent/>}`):**
-* Destroys DOM elements, tears down layout trees, and discards all internal component state (scroll offsets, form inputs, local state).
-* Executes all cleanup functions in `useEffect`.
-* Returning to the tab requires re-instantiating state, refetching queries, and running browser layout calculations.
+- **Standard Unmounting (`{isOpen && <TabContent/>}`):**
+- Destroys DOM elements, tears down layout trees, and discards all internal component state (scroll offsets, form inputs, local state).
+- Executes all cleanup functions in `useEffect`.
+- Returning to the tab requires re-instantiating state, refetching queries, and running browser layout calculations.
 
-* **`<Activity>` (formerly React Offscreen API):**
-* Hides the component visually using `display: none` without destroying its DOM nodes.
-* **Preserves State & DOM:** Input fields, scroll positions, and local component states remain fully intact in memory.
-* **De-prioritizes Work:** Pauses layout effects and throttles background rendering tasks inside the hidden tree so they do not steal frame budget from active UI interactions.
-* **Use Case:** Multi-tab dashboards, persistent chat drawers, and step-based wizards where tearing down and rebuilding state creates poor UX.
+- **`<Activity>` (formerly React Offscreen API):**
+- Hides the component visually using `display: none` without destroying its DOM nodes.
+- **Preserves State & DOM:** Input fields, scroll positions, and local component states remain fully intact in memory.
+- **De-prioritizes Work:** Pauses layout effects and throttles background rendering tasks inside the hidden tree so they do not steal frame budget from active UI interactions.
+- **Use Case:** Multi-tab dashboards, persistent chat drawers, and step-based wizards where tearing down and rebuilding state creates poor UX.
 
 ### 1. JPEG vs. WebP
 
@@ -1166,51 +1144,57 @@ Standard Unmount / Mount:
 
 ### 2. SVG vs. PNG
 
-* **SVG (Vector / XML DOM):**
-* **Resolution Independence:** Infinitely scalable via mathematical primitives (paths, lines, polygons) without loss of sharpness or increase in file weight.
-* **Runtime Control & CSS:** Exposes DOM nodes that accept CSS variables, fill styling, theme changes (dark/light mode), and JavaScript interactions.
-* **Ideal Scope:** Icons, company logotypes, UI geometric accents, and simple line charts.
-* **Performance Trap:** Embedding heavy complex paths (e.g., highly detailed artwork or thousands of geometric coordinates) causes high CPU DOM parsing and layout costs.
+- **SVG (Vector / XML DOM):**
+- **Resolution Independence:** Infinitely scalable via mathematical primitives (paths, lines, polygons) without loss of sharpness or increase in file weight.
+- **Runtime Control & CSS:** Exposes DOM nodes that accept CSS variables, fill styling, theme changes (dark/light mode), and JavaScript interactions.
+- **Ideal Scope:** Icons, company logotypes, UI geometric accents, and simple line charts.
+- **Performance Trap:** Embedding heavy complex paths (e.g., highly detailed artwork or thousands of geometric coordinates) causes high CPU DOM parsing and layout costs.
 
-* **PNG (Raster / Lossless Bitmap):**
-* **Pixel Fixed:** Bounded by discrete pixel dimensions ($W \times H$). Scaling upwards causes visible pixelation.
-* **Photographic Lossless Detail:** Encodes exact color fidelity with lossless alpha transparency.
-* **Ideal Scope:** Screenshots containing sharp text, UI mockups where vector paths are unviable, or raster artwork requiring crisp pixel boundaries.
+- **PNG (Raster / Lossless Bitmap):**
+- **Pixel Fixed:** Bounded by discrete pixel dimensions ($W \times H$). Scaling upwards causes visible pixelation.
+- **Photographic Lossless Detail:** Encodes exact color fidelity with lossless alpha transparency.
+- **Ideal Scope:** Screenshots containing sharp text, UI mockups where vector paths are unviable, or raster artwork requiring crisp pixel boundaries.
 
 ---
 
 ### 3. `<img>` vs. `<picture>`
 
 ```html
-<img> (Resolution Switching / Same Crop, Different Displays):
-<img 
-  srcset="avatar-1x.webp 1x, avatar-2x.webp 2x" 
-  src="avatar-1x.jpg" 
-  alt="User avatar" 
+<img /> (Resolution Switching / Same Crop, Different Displays):
+<img
+  srcset="avatar-1x.webp 1x, avatar-2x.webp 2x"
+  src="avatar-1x.jpg"
+  alt="User avatar"
 />
 
-<picture> (Art Direction / Content Cropping / Format Fallbacks):
 <picture>
-  <!-- Format Negotiation -->
-  <source type="image/avif" srcset="hero.avif" />
-  <source type="image/webp" srcset="hero.webp" />
+  (Art Direction / Content Cropping / Format Fallbacks):
+  <picture>
+    <!-- Format Negotiation -->
+    <source type="image/avif" srcset="hero.avif" />
+    <source type="image/webp" srcset="hero.webp" />
 
-  <!-- Art Direction (Different crop for mobile screens) -->
-  <source media="(max-width: 640px)" srcset="hero-mobile-square.jpg" />
-  
-  <!-- Fallback / Layout Anchor -->
-  <img src="hero-desktop-landscape.jpg" alt="Conference Banner" width="1200" height="600" />
+    <!-- Art Direction (Different crop for mobile screens) -->
+    <source media="(max-width: 640px)" srcset="hero-mobile-square.jpg" />
+
+    <!-- Fallback / Layout Anchor -->
+    <img
+      src="hero-desktop-landscape.jpg"
+      alt="Conference Banner"
+      width="1200"
+      height="600"
+    />
+  </picture>
 </picture>
-
 ```
 
-* **`<img>`:** The universal base anchor for any image. It handles simple resolution switching via `srcset` and `sizes` (letting the browser choose the best density based on viewport and DPR).
-* **`<picture>`:** A wrapper wrapper element that enables:
+- **`<img>`:** The universal base anchor for any image. It handles simple resolution switching via `srcset` and `sizes` (letting the browser choose the best density based on viewport and DPR).
+- **`<picture>`:** A wrapper wrapper element that enables:
 
 1. **Art Direction:** Serving entirely different crops or aspect ratios across viewport breakpoints (e.g., tight square crop on mobile, panoramic banner on desktop).
 2. **Format Negotiation:** Progressively serving modern formats (`image/avif`, `image/webp`) with fallback to standard raster (`image/jpeg`).
 
-* **Critical Architectural Detail:** The nested `<img>` is not optional—it provides the actual DOM rendering element, sets aspect-ratio dimensions (`width`/`height`), and handles accessibility (`alt`).
+- **Critical Architectural Detail:** The nested `<img>` is not optional—it provides the actual DOM rendering element, sets aspect-ratio dimensions (`width`/`height`), and handles accessibility (`alt`).
 
 ---
 
@@ -1237,21 +1221,21 @@ object-fit: contain
 
 ```
 
-* **`cover`:** Scales the image while preserving its aspect ratio until the entire content box is filled. If proportions mismatch, the image is clipped along the excess axis. Standard choice for card thumbnails, avatar avatars, and full-screen backgrounds.
-* **`contain`:** Scales the image while preserving its aspect ratio until the entire asset fits inside the content box without clipping. Leaves letterboxing (empty margins) if dimensions do not match. Standard choice for product showcases, brand logos, and document previews where zero pixel cropping is acceptable.
+- **`cover`:** Scales the image while preserving its aspect ratio until the entire content box is filled. If proportions mismatch, the image is clipped along the excess axis. Standard choice for card thumbnails, avatar avatars, and full-screen backgrounds.
+- **`contain`:** Scales the image while preserving its aspect ratio until the entire asset fits inside the content box without clipping. Leaves letterboxing (empty margins) if dimensions do not match. Standard choice for product showcases, brand logos, and document previews where zero pixel cropping is acceptable.
 
 ---
 
 ### 5. `loading="lazy"` vs. `loading="eager"`
 
-* **`loading="lazy"`:**
-* Defers network requests until the image reaches a calculated distance threshold from the user's active viewport.
-* Preserves network bandwidth and memory footprint on initial page payload.
-* **Production Pitfall:** Placing `loading="lazy"` on the Largest Contentful Paint (LCP) element (such as hero images) directly damages Core Web Vitals, delaying asset discovery by waiting for the rendering engine to calculate layout bounds.
+- **`loading="lazy"`:**
+- Defers network requests until the image reaches a calculated distance threshold from the user's active viewport.
+- Preserves network bandwidth and memory footprint on initial page payload.
+- **Production Pitfall:** Placing `loading="lazy"` on the Largest Contentful Paint (LCP) element (such as hero images) directly damages Core Web Vitals, delaying asset discovery by waiting for the rendering engine to calculate layout bounds.
 
-* **`loading="eager"`:**
-* Instructs the browser engine and preload scanner to dispatch network fetch requests immediately upon discovering the tag, regardless of where the element resides relative to the viewport.
-* **LCP Best Practice:** Pair `loading="eager"` with `fetchpriority="high"` for primary hero assets to maximize LCP throughput:
+- **`loading="eager"`:**
+- Instructs the browser engine and preload scanner to dispatch network fetch requests immediately upon discovering the tag, regardless of where the element resides relative to the viewport.
+- **LCP Best Practice:** Pair `loading="eager"` with `fetchpriority="high"` for primary hero assets to maximize LCP throughput:
 
 ```html
 <!-- High-priority Hero (LCP candidate): Eagerly loaded and prioritized -->
@@ -1274,7 +1258,6 @@ object-fit: contain
   loading="lazy"
   decoding="async"
 />
-
 ```
 
 ### 1. `disabled` vs. `readonly`
@@ -1287,29 +1270,29 @@ object-fit: contain
 | **Applicable Elements** | Universal across `<button>`, `<input>`, `<select>`, `<textarea>`, `<fieldset>`.          | Strictly for text entry controls (`<input type="text                                  |
 | **CSS Pseudo-classes**  | Matches `:disabled`.                                                                     | Matches `:read-only` (and `:enabled`).                                                |
 
-* **Production Pitfall:** Using `disabled` on a form input whose value still needs to reach your backend payload (e.g., an uneditable Account ID). When submitted, `disabled` drops the field completely, forcing developers into redundant hidden input workarounds.
+- **Production Pitfall:** Using `disabled` on a form input whose value still needs to reach your backend payload (e.g., an uneditable Account ID). When submitted, `disabled` drops the field completely, forcing developers into redundant hidden input workarounds.
 
 ---
 
 ### 2. `placeholder` vs. `<label>`
 
-* **`<label>` (Identity & Semantics):**
-* Provides the accessible name for assistive technology (`accName`). Screen readers announce the label upon control focus.
-* Extends the hit target area: clicking the `<label>` automatically transfers focus to its linked `<input>` (via `for`/`id` or nesting).
-* Persists on screen at all times, preserving cognitive orientation.
+- **`<label>` (Identity & Semantics):**
+- Provides the accessible name for assistive technology (`accName`). Screen readers announce the label upon control focus.
+- Extends the hit target area: clicking the `<label>` automatically transfers focus to its linked `<input>` (via `for`/`id` or nesting).
+- Persists on screen at all times, preserving cognitive orientation.
 
-* **`placeholder` (Transient Formatting Hint):**
-* Disappears the instant the user starts typing, depriving users of context if they need to verify what the field asks for.
-* Defaults to low-contrast styling (violating WCAG 1.4.3 minimum 4.5:1 ratio without explicit CSS overrides).
-* Inconsistent screen reader support: many assistive tools omit placeholders once a field contains a value.
+- **`placeholder` (Transient Formatting Hint):**
+- Disappears the instant the user starts typing, depriving users of context if they need to verify what the field asks for.
+- Defaults to low-contrast styling (violating WCAG 1.4.3 minimum 4.5:1 ratio without explicit CSS overrides).
+- Inconsistent screen reader support: many assistive tools omit placeholders once a field contains a value.
 
-* **Accessibility Rule:** A placeholder is never a substitute for a label. Use `<label>` to declare *what* the field is (`"Card Expiry"`), and `placeholder` only to demonstrate *format* (`"MM/YY"`).
+- **Accessibility Rule:** A placeholder is never a substitute for a label. Use `<label>` to declare _what_ the field is (`"Card Expiry"`), and `placeholder` only to demonstrate _format_ (`"MM/YY"`).
 
 ---
 
 ### 3. `<button>` vs. Clickable `<div>`
 
-```jsx
+```js
 Native <button>:
 - role="button" automatically declared in accessibility tree
 - Focusable by default (tabIndex = 0)
@@ -1325,16 +1308,16 @@ Clickable <div onClick={...}>:
 
 ```
 
-* **Keyboard Emulation Cost:** To turn a `<div>` into an accessible button equivalent, you must manually implement:
+- **Keyboard Emulation Cost:** To turn a `<div>` into an accessible button equivalent, you must manually implement:
 
-```tsx
+```js
 // What a native <button> gives you in 0 lines:
 <div
   role="button"
   tabIndex={0}
   onClick={handleClick}
   onKeyDown={(e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
+    if (e.key === "Enter" || e.key === " ") {
       e.preventDefault(); // Prevent Space from scrolling down the page
       handleClick();
     }
@@ -1342,23 +1325,22 @@ Clickable <div onClick={...}>:
 >
   Submit
 </div>
-
 ```
 
-* **Form Context:** An unadorned `<button>` defaults to `type="submit"` inside a `<form>`, automatically triggering form validation and submission. A `<div>` never integrates with the form lifecycle.
+- **Form Context:** An unadorned `<button>` defaults to `type="submit"` inside a `<form>`, automatically triggering form validation and submission. A `<div>` never integrates with the form lifecycle.
 
 ---
 
 ### 4. `input` vs. `change` Events
 
-* **`input` (Real-time Value Mutation):**
-* Fires synchronously on every atomic value modification: every keystroke, speech-to-text input, drag-and-drop text drop, and autofill paste.
-* Ideal for character counters, typeahead filtering, password strength meters, and real-time input masking.
+- **`input` (Real-time Value Mutation):**
+- Fires synchronously on every atomic value modification: every keystroke, speech-to-text input, drag-and-drop text drop, and autofill paste.
+- Ideal for character counters, typeahead filtering, password strength meters, and real-time input masking.
 
-* **`change` (Committed Mutation):**
-* For text inputs: fires only when the element **loses focus (blurs)** *and* its value has changed since receiving focus.
-* For checkboxes, radio buttons, and `<select>` controls: fires immediately upon user selection.
-* Ideal for coarse field validation, sending single-field patch requests on blur, or resetting downstream dirty state.
+- **`change` (Committed Mutation):**
+- For text inputs: fires only when the element **loses focus (blurs)** _and_ its value has changed since receiving focus.
+- For checkboxes, radio buttons, and `<select>` controls: fires immediately upon user selection.
+- Ideal for coarse field validation, sending single-field patch requests on blur, or resetting downstream dirty state.
 
 ---
 
@@ -1375,13 +1357,13 @@ Keyboard Tab:
 
 ```
 
-* **`:focus`:**
-* Matches whenever an element holds focus, regardless of the input modality (mouse click, touch tap, screen reader traversal, or keyboard `Tab`).
-* Often leads developers to apply `outline: none`, creating severe accessibility barriers for keyboard users because focus indicators disappear globally.
+- **`:focus`:**
+- Matches whenever an element holds focus, regardless of the input modality (mouse click, touch tap, screen reader traversal, or keyboard `Tab`).
+- Often leads developers to apply `outline: none`, creating severe accessibility barriers for keyboard users because focus indicators disappear globally.
 
-* **`:focus-visible`:**
-* Applies browser heuristics to evaluate *how* focus was initiated. It displays outlines only when keyboard navigation is detected or when an input naturally requires typing (like `<input type="text">`).
-* Keeps the UI free of focus rings on mouse clicks while guaranteeing compliant, visible focus rings for keyboard and switch-device navigation.
+- **`:focus-visible`:**
+- Applies browser heuristics to evaluate _how_ focus was initiated. It displays outlines only when keyboard navigation is detected or when an input naturally requires typing (like `<input type="text">`).
+- Keeps the UI free of focus rings on mouse clicks while guaranteeing compliant, visible focus rings for keyboard and switch-device navigation.
 
 ```css
 /* ❌ Anti-pattern: Destroys keyboard navigation */
@@ -1398,7 +1380,6 @@ button:focus-visible {
   outline: 2px solid var(--focus-ring-color);
   outline-offset: 2px;
 }
-
 ```
 
 ### 1. `querySelectorAll` vs. `getElementsByClassName`
@@ -1411,30 +1392,29 @@ button:focus-visible {
 | **Array Utilities**     | Has built-in `.forEach()`.                                                               | No `.forEach()`; must convert via `Array.from()` to iterate with array methods.      |
 | **Performance**         | Slightly higher parsing overhead per invocation.                                         | Faster direct lookups against the engine's internal class index.                     |
 
-* **The Infinite Loop Trap:** Because `getElementsByClassName` returns a live collection, mutating elements within a standard loop changes its index and length dynamically:
+- **The Infinite Loop Trap:** Because `getElementsByClassName` returns a live collection, mutating elements within a standard loop changes its index and length dynamically:
 
 ```javascript
-const cards = document.getElementsByClassName('card');
+const cards = document.getElementsByClassName("card");
 // ⚠️ Mutating classes inside this loop shifts elements and corrupts iteration indices:
 for (let i = 0; i < cards.length; i++) {
-  cards[i].classList.remove('card'); // cards.length drops immediately!
+  cards[i].classList.remove("card"); // cards.length drops immediately!
 }
-
 ```
 
 ---
 
 ### 2. `innerHTML` vs. `textContent`
 
-* **`innerHTML` (HTML Parser Invocation):**
-* Parses strings into full DOM elements, processing HTML tags and entities.
-* **Security Vulnerability:** Exposes applications to Cross-Site Scripting (XSS) if unsanitized user-generated strings are assigned.
-* **Performance Cost:** Destroys and completely re-creates child DOM trees, invalidating existing event listeners and triggering HTML parser pipelines.
+- **`innerHTML` (HTML Parser Invocation):**
+- Parses strings into full DOM elements, processing HTML tags and entities.
+- **Security Vulnerability:** Exposes applications to Cross-Site Scripting (XSS) if unsanitized user-generated strings are assigned.
+- **Performance Cost:** Destroys and completely re-creates child DOM trees, invalidating existing event listeners and triggering HTML parser pipelines.
 
-* **`textContent` (Raw String Assignment):**
-* Reads or sets raw text inside a node and all of its descendants, treating markup tags literally (e.g., `<b>hi</b>` renders as text, not bold).
-* **Safe by Default:** Immune to script injection; requires zero HTML parser overhead.
-* Preserves line breaks and ignores CSS layout (unlike `innerText`, which forces an expensive synchronous layout/reflow calculation to check visibility and formatting).
+- **`textContent` (Raw String Assignment):**
+- Reads or sets raw text inside a node and all of its descendants, treating markup tags literally (e.g., `<b>hi</b>` renders as text, not bold).
+- **Safe by Default:** Immune to script injection; requires zero HTML parser overhead.
+- Preserves line breaks and ignores CSS layout (unlike `innerText`, which forces an expensive synchronous layout/reflow calculation to check visibility and formatting).
 
 ---
 
@@ -1447,21 +1427,17 @@ for (let i = 0; i < cards.length; i++) {
   <span>Item</span>
 </div>
 
-childNodes (Length = 5):
-[0] TextNode ("\n  ")
-[1] Comment (" A comment ")
-[2] TextNode ("\n  Hello World\n  ")
-[3] HTMLElement (<span>)
-[4] TextNode ("\n")
-
-children (Length = 1):
-[0] HTMLElement (<span>)
-
+childNodes (Length = 5): [0] TextNode ("\n ") [1] Comment (" A comment ") [2]
+TextNode ("\n Hello World\n ") [3] HTMLElement (<span
+  >) [4] TextNode ("\n") children (Length = 1): [0] HTMLElement (<span
+    >)
+  </span></span
+>
 ```
 
-* **`children`:** Returns an `HTMLCollection` containing **only Element nodes** (`nodeType === 1`). Whitespace, line breaks, text nodes, and HTML comments are completely excluded.
-* **`childNodes`:** Returns a `NodeList` containing **every type of DOM node**: Elements, `TextNode` (including unintentional whitespace between tags), `Comment` nodes, and `DocumentType`.
-* **Rule of Thumb:** Use `children` when traversing and manipulating layout structures. Use `childNodes` only when building text processors, rich-text markdown editors, or AST parsers where raw text and comments must be preserved.
+- **`children`:** Returns an `HTMLCollection` containing **only Element nodes** (`nodeType === 1`). Whitespace, line breaks, text nodes, and HTML comments are completely excluded.
+- **`childNodes`:** Returns a `NodeList` containing **every type of DOM node**: Elements, `TextNode` (including unintentional whitespace between tags), `Comment` nodes, and `DocumentType`.
+- **Rule of Thumb:** Use `children` when traversing and manipulating layout structures. Use `childNodes` only when building text processors, rich-text markdown editors, or AST parsers where raw text and comments must be preserved.
 
 ---
 
@@ -1475,16 +1451,15 @@ children (Length = 1):
 | **Origin**         | Modern DOM Level 4 standard (`Element` / `DocumentFragment`).          | Legacy DOM Level 1 standard (`Node`).               |
 
 ```javascript
-const parent = document.createElement('div');
-const child = document.createElement('span');
+const parent = document.createElement("div");
+const child = document.createElement("span");
 
 // append accepts multiple nodes and strings at once:
-parent.append(child, 'Plain text', document.createElement('em'));
+parent.append(child, "Plain text", document.createElement("em"));
 
 // appendChild requires individual, node-only calls:
 parent.appendChild(child);
 // parent.appendChild("Plain text"); // ❌ Uncaught TypeError: Failed to execute 'appendChild'
-
 ```
 
 ---
@@ -1492,25 +1467,22 @@ parent.appendChild(child);
 ### 5. `element.style` vs. `getComputedStyle(element)`
 
 ```html
-HTML:  <div class="box" style="color: red;"></div>
-CSS:   .box { width: 100px; padding: 10px; }
-
-element.style.color        ──▶ "red"
-element.style.width        ──▶ ""      (Blank! Not set in inline style attribute)
-
+HTML:
+<div class="box" style="color: red;"></div>
+CSS: .box { width: 100px; padding: 10px; } element.style.color ──▶ "red"
+element.style.width ──▶ "" (Blank! Not set in inline style attribute)
 getComputedStyle(el).width ──▶ "100px" (Resolved CSS Cascade)
-
 ```
 
-* **`element.style` (Inline Styles Only):**
-* Reads and writes *exclusively* to the element's inline `style=""` attribute.
-* Returns an empty string `""` for any CSS rule defined in external stylesheets, `<style>` tags, or default browser user-agent sheets.
-* **Mutable:** Used to imperatively apply or remove styles (`element.style.transform = 'translateY(10px)'`).
+- **`element.style` (Inline Styles Only):**
+- Reads and writes _exclusively_ to the element's inline `style=""` attribute.
+- Returns an empty string `""` for any CSS rule defined in external stylesheets, `<style>` tags, or default browser user-agent sheets.
+- **Mutable:** Used to imperatively apply or remove styles (`element.style.transform = 'translateY(10px)'`).
 
-* **`getComputedStyle(element)` (The CSS Cascade Truth):**
-* Traverses the entire CSS cascade, stylesheets, inheritance, and user-agent defaults to return a read-only `CSSStyleDeclaration`.
-* Always resolves values to absolute, computed formats (e.g., converts relative units like `rem`, `vw`, and percentages to absolute `px`, and color names to `rgb(...)`).
-* **Performance Warning:** Calling `getComputedStyle()` forces the browser engine to perform an immediate synchronous layout calculation (reflow) if DOM/CSS mutations are pending, leading to layout thrashing if used inside animation loops.
+- **`getComputedStyle(element)` (The CSS Cascade Truth):**
+- Traverses the entire CSS cascade, stylesheets, inheritance, and user-agent defaults to return a read-only `CSSStyleDeclaration`.
+- Always resolves values to absolute, computed formats (e.g., converts relative units like `rem`, `vw`, and percentages to absolute `px`, and color names to `rgb(...)`).
+- **Performance Warning:** Calling `getComputedStyle()` forces the browser engine to perform an immediate synchronous layout calculation (reflow) if DOM/CSS mutations are pending, leading to layout thrashing if used inside animation loops.
 
 ### 1. `display: none` vs. `visibility: hidden`
 
@@ -1518,9 +1490,9 @@ getComputedStyle(el).width ──▶ "100px" (Resolved CSS Cascade)
 | ------------------------ | -------------------------------------------------------------------------------------- | -------------------- |
 | **Render Tree & Layout** | Stripped from the Render Tree completely; occupies **zero geometric space** on screen. |
 
- | Retained in the Render Tree as an **empty box**; preserves original width, height, and flow position.
+| Retained in the Render Tree as an **empty box**; preserves original width, height, and flow position.
 
- |
+|
 | **Accessibility Tree** | Omitted from the accessibility tree; inaccessible to screen readers and keyboard tab navigation. | Inaccessible to assistive tech by default, but child nodes can override this. |
 | **Inheritance & Children** | Absolute override: children cannot un-hide themselves. | CSS-inherited: a child can set `visibility: visible` and render even if its parent is hidden. |
 | **Transitions / Animations** | Cannot be smoothly animated (discrete property). | Supports smooth transitions (e.g., interpolating `visibility` with a delay alongside `opacity`). |
@@ -1546,35 +1518,35 @@ border-box (W = 100px, P = 10px, B = 2px):
 
 ```
 
-* **`content-box` (Browser Default):**
-* `width` and `height` apply **only** to the content area.
-* Adding `padding` and `border` increases the element's actual rendered footprint:
+- **`content-box` (Browser Default):**
+- `width` and `height` apply **only** to the content area.
+- Adding `padding` and `border` increases the element's actual rendered footprint:
 
 $$\text{Rendered Width} = \text{width} + \text{padding-left} + \text{padding-right} + \text{border-left} + \text{border-right}$$
 
-* Unpredictable for responsive layouts; setting `width: 50%` with `padding: 16px` will overflow parent containers.
+- Unpredictable for responsive layouts; setting `width: 50%` with `padding: 16px` will overflow parent containers.
 
-* **`border-box` (Production Standard):**
-* `width` and `height` define the **outermost boundary** of the box (including content, padding, and border).
-* The browser automatically shrinks the internal content space to absorb padding and borders:
+- **`border-box` (Production Standard):**
+- `width` and `height` define the **outermost boundary** of the box (including content, padding, and border).
+- The browser automatically shrinks the internal content space to absorb padding and borders:
 
 $$\text{Inner Content Width} = \text{width} - (\text{padding} + \text{border})$$
 
-* Makes responsive grids and component composition mathematically deterministic.
+- Makes responsive grids and component composition mathematically deterministic.
 
 ---
 
 ### 3. `position: relative` vs. `position: absolute`
 
-* **`position: relative`:**
-* **In-Flow:** The element remains in the normal document layout; surrounding siblings behave as if it never moved.
-* Offsets (`top`, `left`, `right`, `bottom`) visually shift the rendered element relative to its **original static position** without affecting neighboring nodes.
-* Establishes a **containing block** (coordinate anchor) and stacking context for nested absolute children.
+- **`position: relative`:**
+- **In-Flow:** The element remains in the normal document layout; surrounding siblings behave as if it never moved.
+- Offsets (`top`, `left`, `right`, `bottom`) visually shift the rendered element relative to its **original static position** without affecting neighboring nodes.
+- Establishes a **containing block** (coordinate anchor) and stacking context for nested absolute children.
 
-* **`position: absolute`:**
-* **Out-of-Flow:** Completely removed from normal document flow; surrounding elements collapse into the vacated space.
-* Offsets position the element relative to its **nearest positioned ancestor** (any ancestor where `position` is not `static`, or an ancestor establishing a formatting context via `transform`, `filter`, or `contain`).
-* If no positioned ancestor exists, it positions relative to the Initial Containing Block (the viewport).
+- **`position: absolute`:**
+- **Out-of-Flow:** Completely removed from normal document flow; surrounding elements collapse into the vacated space.
+- Offsets position the element relative to its **nearest positioned ancestor** (any ancestor where `position` is not `static`, or an ancestor establishing a formatting context via `transform`, `filter`, or `contain`).
+- If no positioned ancestor exists, it positions relative to the Initial Containing Block (the viewport).
 
 ---
 
@@ -1582,34 +1554,37 @@ $$\text{Inner Content Width} = \text{width} - (\text{padding} + \text{border})$$
 
 ```css
 /* Specifying identical targets */
-:is(header, main, footer) p { color: blue; }
-:where(header, main, footer) p { color: blue; }
-
+:is(header, main, footer) p {
+  color: blue;
+}
+:where(header, main, footer) p {
+  color: blue;
+}
 ```
 
-* **Specificity Score:**
-* **`:is()` takes the highest specificity** of the arguments inside its selector list.
-`:is(#header, .nav)` always resolves to an ID-level specificity $(1, 0, 0)$, even when matching `.nav`.
-* **`:where()` has ZERO specificity $(0, 0, 0)$**, regardless of how many IDs, classes, or attributes are passed into it.
+- **Specificity Score:**
+- **`:is()` takes the highest specificity** of the arguments inside its selector list.
+  `:is(#header, .nav)` always resolves to an ID-level specificity $(1, 0, 0)$, even when matching `.nav`.
+- **`:where()` has ZERO specificity $(0, 0, 0)$**, regardless of how many IDs, classes, or attributes are passed into it.
 
-* **Primary Use Case:**
-* Use `:is()` for DRY selector grouping in application code where you want standard cascade priority.
-* Use `:where()` in CSS resets, design-system base layers, and utility libraries so consumers can easily override styles with a single basic class without triggering specificity wars.
+- **Primary Use Case:**
+- Use `:is()` for DRY selector grouping in application code where you want standard cascade priority.
+- Use `:where()` in CSS resets, design-system base layers, and utility libraries so consumers can easily override styles with a single basic class without triggering specificity wars.
 
 ---
 
 ### 5. `em` vs. `rem`
 
-* **`rem` (Root EM):**
-* Relative strictly to the `font-size` of the **root element** (`<html>`).
-* Predictable and uniform across the entire DOM tree: if `html` is `16px`, `1rem` is universally `16px` anywhere on the page.
-* Standard choice for spacing scales (`margin`, `padding`), layout widths, and base typography hierarchies.
+- **`rem` (Root EM):**
+- Relative strictly to the `font-size` of the **root element** (`<html>`).
+- Predictable and uniform across the entire DOM tree: if `html` is `16px`, `1rem` is universally `16px` anywhere on the page.
+- Standard choice for spacing scales (`margin`, `padding`), layout widths, and base typography hierarchies.
 
-* **`em`:**
-* When used on `font-size`: relative to the `font-size` of its **immediate parent element**.
-* When used on other properties (`padding`, `width`, `margin`): relative to the **computed `font-size` of the current element itself**.
-* **The Compounding Problem:** Nesting elements using `em` font sizes compounds exponentially (`1.2em` inside `1.2em` inside `1.2em` becomes $1.2^3 = 1.728\times$).
-* **Ideal Scope:** Self-scaling UI components. Adding `padding: 0.5em 1em` to a button ensures its internal padding scales automatically if you change only that button's `font-size` (e.g., small, medium, large variants).
+- **`em`:**
+- When used on `font-size`: relative to the `font-size` of its **immediate parent element**.
+- When used on other properties (`padding`, `width`, `margin`): relative to the **computed `font-size` of the current element itself**.
+- **The Compounding Problem:** Nesting elements using `em` font sizes compounds exponentially (`1.2em` inside `1.2em` inside `1.2em` becomes $1.2^3 = 1.728\times$).
+- **Ideal Scope:** Self-scaling UI components. Adding `padding: 0.5em 1em` to a button ensures its internal padding scales automatically if you change only that button's `font-size` (e.g., small, medium, large variants).
 
 ---
 
@@ -1659,49 +1634,52 @@ Server-Sent Events (SSE)           WebSockets (WS)                   WebTranspor
 
 #### Choose Server-Sent Events (SSE) when
 
-* **Your flow is strictly or mostly downstream:** Real-time AI chat completions / LLM token streaming, dashboard metrics, stock tickers, order status updates, sports live scores.
-* **Infrastructure simplicity is critical:** SSE runs over standard HTTP. It preserves authentication headers (`Authorization`, custom tokens via `fetch` streaming), traverses reverse proxies (NGINX, Cloudflare, AWS ALB) without special protocol upgrades, and handles network dropouts with zero client-side reconnection code:
+- **Your flow is strictly or mostly downstream:** Real-time AI chat completions / LLM token streaming, dashboard metrics, stock tickers, order status updates, sports live scores.
+- **Infrastructure simplicity is critical:** SSE runs over standard HTTP. It preserves authentication headers (`Authorization`, custom tokens via `fetch` streaming), traverses reverse proxies (NGINX, Cloudflare, AWS ALB) without special protocol upgrades, and handles network dropouts with zero client-side reconnection code:
 
 ```typescript
 // SSE Client
-const eventSource = new EventSource('/api/v1/metrics');
-eventSource.onmessage = (event) => console.log('Update:', JSON.parse(event.data));
-eventSource.onerror = () => console.log('Browser auto-reconnecting...');
-
+const eventSource = new EventSource("/api/v1/metrics");
+eventSource.onmessage = (event) =>
+  console.log("Update:", JSON.parse(event.data));
+eventSource.onerror = () => console.log("Browser auto-reconnecting...");
 ```
 
 #### Choose WebSockets when
 
-* **You need low-latency, bidirectional textual/binary interaction:** Collaborative whiteboards (Figma-like canvases), real-time multiplayer chat applications, multiplayer cursor syncing, or legacy environments where UDP/QUIC is blocked.
-* **Broad compatibility is required today:** WebSocket (RFC 6455) is universally supported by every modern browser, runtime (Node.js, Deno, Bun), and API gateway.
+- **You need low-latency, bidirectional textual/binary interaction:** Collaborative whiteboards (Figma-like canvases), real-time multiplayer chat applications, multiplayer cursor syncing, or legacy environments where UDP/QUIC is blocked.
+- **Broad compatibility is required today:** WebSocket (RFC 6455) is universally supported by every modern browser, runtime (Node.js, Deno, Bun), and API gateway.
 
 ```typescript
 // WebSocket Client
-const socket = new WebSocket('wss://api.example.com/socket');
-socket.onopen = () => socket.send(JSON.stringify({ type: 'SUBSCRIBE', channel: 'room-1' }));
-socket.onmessage = (event) => console.log('Message:', event.data);
-
+const socket = new WebSocket("wss://api.example.com/socket");
+socket.onopen = () =>
+  socket.send(JSON.stringify({ type: "SUBSCRIBE", channel: "room-1" }));
+socket.onmessage = (event) => console.log("Message:", event.data);
 ```
 
 #### Choose WebTransport when
 
-* **You require raw throughput, media streaming, or gaming:** Cloud gaming, real-time audio/video processing, IoT sensor arrays, or high-cadence state synchronization where dropped packets should be discarded rather than stalling downstream frames.
-* **You need unreliable datagrams (UDP):** If a packet arriving 100ms late is useless (e.g., player position at $t=12$), WebTransport datagrams drop the packet instantly without TCP retransmission delays.
-* **You need multiple concurrent streams without connection overhead:** You can open an ephemeral unidirectional stream for an image upload, another for metadata, and send player coordinates over unreliable datagrams—all sharing a single QUIC connection.
+- **You require raw throughput, media streaming, or gaming:** Cloud gaming, real-time audio/video processing, IoT sensor arrays, or high-cadence state synchronization where dropped packets should be discarded rather than stalling downstream frames.
+- **You need unreliable datagrams (UDP):** If a packet arriving 100ms late is useless (e.g., player position at $t=12$), WebTransport datagrams drop the packet instantly without TCP retransmission delays.
+- **You need multiple concurrent streams without connection overhead:** You can open an ephemeral unidirectional stream for an image upload, another for metadata, and send player coordinates over unreliable datagrams—all sharing a single QUIC connection.
 
 ```typescript
 // WebTransport Client (Modern browsers over HTTP/3)
-const transport = new WebTransport('https://api.example.com:443/wt');
+const transport = new WebTransport("https://api.example.com:443/wt");
 await transport.ready;
 
 // 1. Unreliable Datagrams (Loss-tolerant, lowest latency)
 const writer = transport.datagrams.writable.getWriter();
-writer.write(new Uint8Array([/* player x, y, z coordinates */]));
+writer.write(
+  new Uint8Array([
+    /* player x, y, z coordinates */
+  ]),
+);
 
 // 2. Reliable Stream (Loss-intolerant, ordered)
 const stream = await transport.createBidirectionalStream();
 // stream.writable and stream.readable standard Web Streams
-
 ```
 
 ---
@@ -1736,13 +1714,13 @@ defer:          ====== [Fetch] =================> [Exec]
 
 ```
 
-* **`async`**: Executes the millisecond it finishes downloading, pausing HTML parsing right where it stands.
-* **Order:** Unpredictable (whichever script finishes downloading first executes first).
-* **Use for:** Completely independent third-party scripts that don't touch the DOM or depend on other scripts (e.g., Google Analytics, ad tags, tracking pixels).
+- **`async`**: Executes the millisecond it finishes downloading, pausing HTML parsing right where it stands.
+- **Order:** Unpredictable (whichever script finishes downloading first executes first).
+- **Use for:** Completely independent third-party scripts that don't touch the DOM or depend on other scripts (e.g., Google Analytics, ad tags, tracking pixels).
 
-* **`defer`**: Executes only **after** the HTML document is fully parsed, right before `DOMContentLoaded`.
-* **Order:** Preserved according to appearance in the document.
-* **Use for:** Essential application code that needs the complete DOM or depends on other scripts (e.g., UI libraries, component bundles).
+- **`defer`**: Executes only **after** the HTML document is fully parsed, right before `DOMContentLoaded`.
+- **Order:** Preserved according to appearance in the document.
+- **Use for:** Essential application code that needs the complete DOM or depends on other scripts (e.g., UI libraries, component bundles).
 
 ---
 
@@ -1752,18 +1730,23 @@ Both tell the browser to grab a file ahead of the standard parser queue, but for
 
 ```html
 <!-- Current navigation -->
-<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link
+  rel="preload"
+  href="/fonts/inter.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
 
 <!-- Future navigation -->
-<link rel="prefetch" href="/js/checkout-chunk.js" as="script">
-
+<link rel="prefetch" href="/js/checkout-chunk.js" as="script" />
 ```
 
-* **`preload` (Current Page):** High-priority declarative fetch. It forces the browser to request a critical asset needed for the **current** page before the parser discovers it (e.g., web fonts in CSS, hero images inside CSS backgrounds, critical CSS chunks).
-* *Trap:* Preloading resources that aren't consumed within ~3 seconds of page load triggers a browser console warning about unused preloaded resources.
+- **`preload` (Current Page):** High-priority declarative fetch. It forces the browser to request a critical asset needed for the **current** page before the parser discovers it (e.g., web fonts in CSS, hero images inside CSS backgrounds, critical CSS chunks).
+- _Trap:_ Preloading resources that aren't consumed within ~3 seconds of page load triggers a browser console warning about unused preloaded resources.
 
-* **`prefetch` (Next Page):** Low-priority fetch executed during browser idle time. It downloads an asset needed for a **subsequent** user navigation and stores it in the HTTP cache.
-* *Trap:* Consumes the user's data plan on mobile for pages they might never visit.
+- **`prefetch` (Next Page):** Low-priority fetch executed during browser idle time. It downloads an asset needed for a **subsequent** user navigation and stores it in the HTTP cache.
+- _Trap:_ Consumes the user's data plan on mobile for pages they might never visit.
 
 ---
 
@@ -1771,11 +1754,11 @@ Both tell the browser to grab a file ahead of the standard parser queue, but for
 
 Controls when browsers instantiate a network request for media and iframes relative to the viewport.
 
-* **`loading="eager"` (Default):** Fetches the resource immediately, regardless of where it sits on the page.
-* **Use for:** Above-the-fold media, specifically the **LCP candidate**.
+- **`loading="eager"` (Default):** Fetches the resource immediately, regardless of where it sits on the page.
+- **Use for:** Above-the-fold media, specifically the **LCP candidate**.
 
-* **`loading="lazy"`:** Defers downloading the resource until it reaches a calculated distance from the viewport (via internal browser IntersectionObserver heuristics).
-* *Trap:* Putting `loading="lazy"` on an above-the-fold hero image destroys LCP by adding an unnecessary delay while layout is calculated.
+- **`loading="lazy"`:** Defers downloading the resource until it reaches a calculated distance from the viewport (via internal browser IntersectionObserver heuristics).
+- _Trap:_ Putting `loading="lazy"` on an above-the-fold hero image destroys LCP by adding an unnecessary delay while layout is calculated.
 
 ---
 
@@ -1790,9 +1773,9 @@ DNS Lookup -> TCP Handshake -> TLS Negotiation
 
 ```
 
-* **`dns-prefetch`:** Resolves only the domain name to an IP address (DNS lookup). It is cheap, low-overhead, and has virtually universal browser support.
-* **`preconnect`:** Performs the full round-trip handshake: DNS lookup + TCP handshake + TLS negotiation.
-* *Trap:* Sockets take up server/client resources. If the browser opens a `preconnect` socket and doesn't send a request through it within ~10 seconds, the browser closes the socket, wasting CPU and bandwidth. Limit `preconnect` to 2–3 origins maximum.
+- **`dns-prefetch`:** Resolves only the domain name to an IP address (DNS lookup). It is cheap, low-overhead, and has virtually universal browser support.
+- **`preconnect`:** Performs the full round-trip handshake: DNS lookup + TCP handshake + TLS negotiation.
+- _Trap:_ Sockets take up server/client resources. If the browser opens a `preconnect` socket and doesn't send a request through it within ~10 seconds, the browser closes the socket, wasting CPU and bandwidth. Limit `preconnect` to 2–3 origins maximum.
 
 ---
 
@@ -1803,13 +1786,12 @@ The browser automatically computes initial priority based on asset type (CSS/fon
 ```html
 <!-- Elevates a low-priority image into a high-priority network tier -->
 <img src="/hero.webp" fetchpriority="high" alt="Hero banner" />
-
 ```
 
-* **Default (`auto`):** The browser uses its internal priority matrix. An `<img>` tag initially starts at `Low` priority until layout completes and confirms it sits inside the initial viewport, at which point it shifts to `High`.
-* **`fetchpriority="high"`:** Tells the browser to skip the wait and assign `High` priority immediately during early HTML scanning.
-* **Use for:** Above-the-fold hero images or critical API fetches (`fetch(url, { priority: 'high' })`).
-* *Trap:* Marking more than 1–2 elements as `high` crowds out critical CSS and parser-blocking JavaScript, nullifying the optimization.
+- **Default (`auto`):** The browser uses its internal priority matrix. An `<img>` tag initially starts at `Low` priority until layout completes and confirms it sits inside the initial viewport, at which point it shifts to `High`.
+- **`fetchpriority="high"`:** Tells the browser to skip the wait and assign `High` priority immediately during early HTML scanning.
+- **Use for:** Above-the-fold hero images or critical API fetches (`fetch(url, { priority: 'high' })`).
+- _Trap:_ Marking more than 1–2 elements as `high` crowds out critical CSS and parser-blocking JavaScript, nullifying the optimization.
 
 ---
 

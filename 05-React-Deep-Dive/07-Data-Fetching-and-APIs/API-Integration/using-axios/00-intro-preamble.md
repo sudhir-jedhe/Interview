@@ -4,25 +4,25 @@ Here is a complete, production-ready example of how to perform asynchronous API 
 
 This file configures a custom Axios instance.
 
-* **Request Interceptor:** Automatically attaches an auth token (e.g., Bearer token from `localStorage`) to outgoing headers.
-* **Response Interceptor:** Globally intercepts errors (such as `401 Unauthorized` or network failures) so you don't have to handle them repeatedly in every component.
+- **Request Interceptor:** Automatically attaches an auth token (e.g., Bearer token from `localStorage`) to outgoing headers.
+- **Response Interceptor:** Globally intercepts errors (such as `401 Unauthorized` or network failures) so you don't have to handle them repeatedly in every component.
 
 ```javascript
-import axios from 'axios';
+import axios from "axios";
 
 // Create a customized Axios instance
 export const api = axios.create({
-  baseURL: 'https://jsonplaceholder.typicode.com',
+  baseURL: "https://jsonplaceholder.typicode.com",
   timeout: 10000, // 10 seconds timeout
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
 // 1. Request Interceptor: Attach Auth Token dynamically
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('app_auth_token');
+    const token = localStorage.getItem("app_auth_token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -30,7 +30,7 @@ api.interceptors.request.use(
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
 // 2. Response Interceptor: Handle Global Errors & Responses
@@ -42,14 +42,15 @@ api.interceptors.response.use(
   (error) => {
     // Global error handling (e.g., auto logout on 401 Unauthorized)
     if (error.response && error.response.status === 401) {
-      console.warn('Unauthorized access - clearing token or redirecting to login.');
-      localStorage.removeItem('app_auth_token');
+      console.warn(
+        "Unauthorized access - clearing token or redirecting to login.",
+      );
+      localStorage.removeItem("app_auth_token");
       // window.location.href = '/login'; // Optional redirect
     }
     return Promise.reject(error);
-  }
+  },
 );
-
 ```
 
 ---
@@ -58,9 +59,9 @@ api.interceptors.response.use(
 
 This component uses `useState` and `useEffect` to call your configured Axios instance asynchronously, managing loading, error states, and rendering.
 
-```jsx
-import React, { useState, useEffect } from 'react';
-import { api } from './axiosInstance';
+```js
+import React, { useState, useEffect } from "react";
+import { api } from "./axiosInstance";
 
 export default function UserDirectory() {
   const [users, setUsers] = useState([]);
@@ -74,14 +75,14 @@ export default function UserDirectory() {
         setError(null);
 
         // Call the endpoint using our custom Axios instance
-        const response = await api.get('/users');
+        const response = await api.get("/users");
 
         setUsers(response.data);
       } catch (err) {
-        console.error('API call failed:', err);
+        console.error("API call failed:", err);
         // Extract error message provided by Axios or fallback
         const errorMessage =
-          err.response?.data?.message || err.message || 'Failed to fetch data.';
+          err.response?.data?.message || err.message || "Failed to fetch data.";
         setError(errorMessage);
       } finally {
         setLoading(false);
@@ -96,7 +97,9 @@ export default function UserDirectory() {
     return (
       <div className="flex justify-center items-center min-h-[200px]">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-        <span className="ml-3 text-sm text-gray-500 font-medium">Loading via Axios interceptor...</span>
+        <span className="ml-3 text-sm text-gray-500 font-medium">
+          Loading via Axios interceptor...
+        </span>
       </div>
     );
   }
@@ -114,24 +117,29 @@ export default function UserDirectory() {
   // Render: Success Data State
   return (
     <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg border border-gray-100 font-sans">
-      <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">User Directory (Axios)</h1>
-      
+      <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">
+        User Directory (Axios)
+      </h1>
+
       <ul className="space-y-3 max-h-80 overflow-y-auto pr-1">
         {users.map((user) => (
           <li
             key={user.id}
             className="p-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors flex flex-col"
           >
-            <span className="text-sm font-semibold text-gray-800">{user.name}</span>
+            <span className="text-sm font-semibold text-gray-800">
+              {user.name}
+            </span>
             <span className="text-xs text-gray-500">{user.email}</span>
-            <span className="text-xs text-blue-600 mt-1">{user.company.name}</span>
+            <span className="text-xs text-blue-600 mt-1">
+              {user.company.name}
+            </span>
           </li>
         ))}
       </ul>
     </div>
   );
 }
-
 ```
 
 Here is a curated set of interview questions based on your **`useState` + `useEffect` + Axios (`axiosInstance.js` & `UserDirectory.jsx`)** implementation, progressing from **fundamentals** to **advanced React/Axios scenarios** and **security**.
@@ -142,17 +150,17 @@ Here is a curated set of interview questions based on your **`useState` + `useEf
 
 ### Q1. Why create a custom Axios instance (`axios.create(...)`) instead of using the global `axios` default?
 
-* **Answer:** A custom instance isolates configuration (`baseURL`, `timeout`, default headers, and interceptors) for a specific backend API.
-* **Why it matters:** If your app talks to multiple services (e.g., your own REST API + a public third-party API like Stripe or Maps), global `axios` interceptors would apply to *all* of them—accidentally sending your auth headers or wrong `baseURL` to external domains.
+- **Answer:** A custom instance isolates configuration (`baseURL`, `timeout`, default headers, and interceptors) for a specific backend API.
+- **Why it matters:** If your app talks to multiple services (e.g., your own REST API + a public third-party API like Stripe or Maps), global `axios` interceptors would apply to _all_ of them—accidentally sending your auth headers or wrong `baseURL` to external domains.
 
 ### Q2. In `axiosInstance.js`, what is the difference between a Request Interceptor and a Response Interceptor?
 
-* **Request Interceptor:** Runs *before* the HTTP request leaves the browser. Commonly used to attach `Authorization` headers, correlation/trace IDs, or transform outgoing payloads.
-* **Response Interceptor:** Runs *after* the HTTP response (or error) arrives, *before* it reaches your component's `try/catch` or `.then()/.catch()`. Commonly used for global error handling (`401`, `403`, `5xx`), unwrapping `response.data`, or silent token refresh.
+- **Request Interceptor:** Runs _before_ the HTTP request leaves the browser. Commonly used to attach `Authorization` headers, correlation/trace IDs, or transform outgoing payloads.
+- **Response Interceptor:** Runs _after_ the HTTP response (or error) arrives, _before_ it reaches your component's `try/catch` or `.then()/.catch()`. Commonly used for global error handling (`401`, `403`, `5xx`), unwrapping `response.data`, or silent token refresh.
 
-### Q3. Why is the `async` function defined *inside* `useEffect` instead of writing `useEffect(async () => { ... }, [])`?
+### Q3. Why is the `async` function defined _inside_ `useEffect` instead of writing `useEffect(async () => { ... }, [])`?
 
-* **Answer:** An `async` function always returns a `Promise`. However, `useEffect` expects its callback to return either `undefined` or a synchronous **cleanup function** (to run on unmount or before the next effect). Returning a Promise breaks React's cleanup contract and triggers a React warning/TypeScript error.
+- **Answer:** An `async` function always returns a `Promise`. However, `useEffect` expects its callback to return either `undefined` or a synchronous **cleanup function** (to run on unmount or before the next effect). Returning a Promise breaks React's cleanup contract and triggers a React warning/TypeScript error.
 
 ---
 
@@ -160,8 +168,8 @@ Here is a curated set of interview questions based on your **`useState` + `useEf
 
 ### Q4. In `UserDirectory.jsx`, what happens if the user navigates away before `api.get('/users')` resolves?
 
-* **Answer:** The HTTP request continues in the background, and when it settles, `setUsers`, `setError`, or `setLoading` is called for an unmounted component (a wasted network request and potential race condition if the user navigates back quickly).
-* **How to fix it:** Pass an `AbortController` signal to Axios and abort it in the `useEffect` cleanup function:
+- **Answer:** The HTTP request continues in the background, and when it settles, `setUsers`, `setError`, or `setLoading` is called for an unmounted component (a wasted network request and potential race condition if the user navigates back quickly).
+- **How to fix it:** Pass an `AbortController` signal to Axios and abort it in the `useEffect` cleanup function:
 
 ```javascript
 useEffect(() => {
@@ -171,11 +179,13 @@ useEffect(() => {
     try {
       setLoading(true);
       setError(null);
-      const response = await api.get('/users', { signal: controller.signal });
+      const response = await api.get("/users", { signal: controller.signal });
       setUsers(response.data);
     } catch (err) {
       if (axios.isCancel(err)) return; // Ignore intentional abort
-      setError(err.response?.data?.message || err.message || 'Failed to fetch data.');
+      setError(
+        err.response?.data?.message || err.message || "Failed to fetch data.",
+      );
     } finally {
       if (!controller.signal.aborted) setLoading(false);
     }
@@ -184,20 +194,19 @@ useEffect(() => {
   fetchUsers();
   return () => controller.abort();
 }, []);
-
 ```
 
 ### Q5. In React 18 Strict Mode (development), `useEffect` runs twice on mount. What happens in your `UserDirectory` component?
 
-* **Answer:** `api.get('/users')` fires twice. Without an `AbortController` cleanup (or a boolean `ignore` flag), the first request could resolve *after* the second one and overwrite newer state with stale data.
+- **Answer:** `api.get('/users')` fires twice. Without an `AbortController` cleanup (or a boolean `ignore` flag), the first request could resolve _after_ the second one and overwrite newer state with stale data.
 
 ### Q6. Look at your `finally` block: `setLoading(false)`. What happens if you add `AbortController` without checking `controller.signal.aborted`?
 
-* **Answer:** When the first request is aborted, execution enters `catch` (where you ignore the cancel error), and then still runs `finally { setLoading(false) }`. If a *second* request is already in flight, `setLoading(false)` prematurely turns off the loading spinner while data is still fetching.
+- **Answer:** When the first request is aborted, execution enters `catch` (where you ignore the cancel error), and then still runs `finally { setLoading(false) }`. If a _second_ request is already in flight, `setLoading(false)` prematurely turns off the loading spinner while data is still fetching.
 
 ### Q7. In your Response Interceptor, you kept `return response;` and `return Promise.reject(error);`. Why is preserving the full `error` object better than rejecting with just a string?
 
-* **Answer:** Rejecting with the full `error` preserves `error.response.status` (e.g., `404` vs `500`), headers, and Axios metadata (`error.code === 'ERR_CANCELED'`, `ECONNABORTED` for timeouts). Your component or interceptor can then make smart decisions—like ignoring cancellations or retrying `503` errors.
+- **Answer:** Rejecting with the full `error` preserves `error.response.status` (e.g., `404` vs `500`), headers, and Axios metadata (`error.code === 'ERR_CANCELED'`, `ECONNABORTED` for timeouts). Your component or interceptor can then make smart decisions—like ignoring cancellations or retrying `503` errors.
 
 ---
 
@@ -205,7 +214,7 @@ useEffect(() => {
 
 ### Q8. Scenario: Your access token expires (`401`), and 4 components mount at the same time and all get `401`. How do you handle silent token refresh without firing 4 refresh requests?
 
-* **Answer:** In `axiosInstance.js`, implement a refresh lock and a pending queue:
+- **Answer:** In `axiosInstance.js`, implement a refresh lock and a pending queue:
 
 1. Keep `let isRefreshing = false;` and `let failedQueue = [];` at module scope.
 2. Mark the retried request with `originalRequest._retry = true` so a second `401` doesn't cause an infinite loop.
@@ -215,17 +224,17 @@ useEffect(() => {
 
 ### Q9. Scenario: What happens if a `GET /users` request times out after 10 seconds (`timeout: 10000`)? What does `error.response` equal?
 
-* **Answer:** When a timeout (or offline network failure) occurs, the server never sent a response, so `error.response` is **`undefined`**.
-* Notice your interceptor checks `if (error.response && error.response.status === 401)`—that safely avoids a `TypeError`.
-* In `UserDirectory.jsx`, `err.response?.data?.message` is `undefined`, so it falls back to `err.message` (e.g., `"timeout of 10000ms exceeded"`).
+- **Answer:** When a timeout (or offline network failure) occurs, the server never sent a response, so `error.response` is **`undefined`**.
+- Notice your interceptor checks `if (error.response && error.response.status === 401)`—that safely avoids a `TypeError`.
+- In `UserDirectory.jsx`, `err.response?.data?.message` is `undefined`, so it falls back to `err.message` (e.g., `"timeout of 10000ms exceeded"`).
 
 ### Q10. Why might a team replace this `useState` + `useEffect` + Axios pattern with TanStack Query (React Query) or RTK Query in production?
 
-* **Answer:** Manual `useState`/`useEffect` doesn't give you:
-* Request deduplication (if two components mount and both call `/users`, two requests fire).
-* Caching and stale-while-revalidate background updates.
-* Automatic retries with exponential backoff.
-* Built-in pagination, polling, and window-focus refetching.
+- **Answer:** Manual `useState`/`useEffect` doesn't give you:
+- Request deduplication (if two components mount and both call `/users`, two requests fire).
+- Caching and stale-while-revalidate background updates.
+- Automatic retries with exponential backoff.
+- Built-in pagination, polling, and window-focus refetching.
 
 ---
 
@@ -233,22 +242,22 @@ useEffect(() => {
 
 ### Q11. Storing `app_auth_token` in `localStorage` exposes your app to which major vulnerability?
 
-* **Answer:** **XSS (Cross-Site Scripting)**. Any malicious script running on your origin can read `localStorage.getItem('app_auth_token')` and steal the token.
-* **Better approach:** Store session/refresh tokens in **`HttpOnly`, `Secure`, `SameSite=Lax/Strict` cookies** set by the backend. JavaScript cannot read `HttpOnly` cookies, and Axios can send them automatically with `withCredentials: true`.
+- **Answer:** **XSS (Cross-Site Scripting)**. Any malicious script running on your origin can read `localStorage.getItem('app_auth_token')` and steal the token.
+- **Better approach:** Store session/refresh tokens in **`HttpOnly`, `Secure`, `SameSite=Lax/Strict` cookies** set by the backend. JavaScript cannot read `HttpOnly` cookies, and Axios can send them automatically with `withCredentials: true`.
 
-### Q12. If you switch to `HttpOnly` cookies with `withCredentials: true`, what *new* vulnerability must you defend against?
+### Q12. If you switch to `HttpOnly` cookies with `withCredentials: true`, what _new_ vulnerability must you defend against?
 
-* **Answer:** **CSRF (Cross-Site Request Forgery)**, since browsers automatically attach cookies to cross-origin requests.
-* **Mitigation:** Configure `SameSite=Lax` or `Strict` cookies on the backend and use a **CSRF token** (e.g., double-submit cookie pattern sent in a custom header by your Axios request interceptor).
+- **Answer:** **CSRF (Cross-Site Request Forgery)**, since browsers automatically attach cookies to cross-origin requests.
+- **Mitigation:** Configure `SameSite=Lax` or `Strict` cookies on the backend and use a **CSRF token** (e.g., double-submit cookie pattern sent in a custom header by your Axios request interceptor).
 
 ### Q13. Your request interceptor attaches `Authorization: Bearer ${token}` unconditionally. How can this accidentally leak your user's token?
 
-* **Answer:** If any code calls `api.get('[https://external-api.com/data](https://external-api.com/data)')`, Axios overrides `baseURL` with the external domain—but your interceptor **still runs and sends your user's Bearer token** to that third-party server.
-* **Fix:** Validate that the request URL is relative (or matches your trusted `baseURL` origin) before attaching the `Authorization` header.
+- **Answer:** If any code calls `api.get('[https://external-api.com/data](https://external-api.com/data)')`, Axios overrides `baseURL` with the external domain—but your interceptor **still runs and sends your user's Bearer token** to that third-party server.
+- **Fix:** Validate that the request URL is relative (or matches your trusted `baseURL` origin) before attaching the `Authorization` header.
 
-### Q14. In `UserDirectory.jsx`, you display `{error}` directly in the UI. Is this an XSS risk? What *is* the real risk?
+### Q14. In `UserDirectory.jsx`, you display `{error}` directly in the UI. Is this an XSS risk? What _is_ the real risk?
 
-* **Answer:** React escapes text inside `{error}` by default, so raw HTML/JS won't execute (low direct XSS risk). However, rendering raw `err.response?.data?.message` creates an **Information Disclosure** risk if the backend accidentally returns stack traces, database errors, or internal paths on `5xx` errors. Best practice is to show a generic user-friendly message for unexpected `5xx` responses and log details only to your monitoring tool (e.g., Sentry).
+- **Answer:** React escapes text inside `{error}` by default, so raw HTML/JS won't execute (low direct XSS risk). However, rendering raw `err.response?.data?.message` creates an **Information Disclosure** risk if the backend accidentally returns stack traces, database errors, or internal paths on `5xx` errors. Best practice is to show a generic user-friendly message for unexpected `5xx` responses and log details only to your monitoring tool (e.g., Sentry).
 
 ---
 
@@ -276,12 +285,12 @@ Use cleanup with `AbortController`, or use a query library that supports request
 
 The refresh lock and queue approach is valid, but a production implementation should also handle:
 
-* Refresh endpoint returning 401.
-* Refresh token expiration.
-* Rejecting all queued requests if refresh fails.
-* Retrying each original request only once.
-* Preventing the refresh request itself from entering the refresh interceptor loop.
-* Multiple browser tabs refreshing simultaneously.
+- Refresh endpoint returning 401.
+- Refresh token expiration.
+- Rejecting all queued requests if refresh fails.
+- Retrying each original request only once.
+- Preventing the refresh request itself from entering the refresh interceptor loop.
+- Multiple browser tabs refreshing simultaneously.
 
 For multiple tabs, consider backend-managed refresh-token rotation and cross-tab coordination.
 
@@ -299,10 +308,7 @@ A safer interceptor should attach the token only to the trusted API origin.
 
 ```javascript
 api.interceptors.request.use((config) => {
-  const targetUrl = new URL(
-    config.url,
-    config.baseURL
-  );
+  const targetUrl = new URL(config.url, config.baseURL);
 
   const trustedOrigin = new URL(api.defaults.baseURL).origin;
 
@@ -345,9 +351,9 @@ Senior-level · Scenario 15
 
 Your React application has three components:
 
-* Header
-* UserProfile
-* AccountSummary
+- Header
+- UserProfile
+- AccountSummary
 
 All three components call:
 
@@ -363,11 +369,11 @@ Currently, the browser sends three identical HTTP requests.
 
 Consider:
 
-* In-flight request deduplication.
-* Promise caching.
-* Error cleanup.
-* Component unmounting.
-* Cache expiration and stale data.
+- In-flight request deduplication.
+- Promise caching.
+- Error cleanup.
+- Component unmounting.
+- Cache expiration and stale data.
 
 Try answering this as you would in a senior developer interview. I'll evaluate your answer out of 10 and provide an improved implementation.
 
@@ -381,15 +387,14 @@ The objective is to ensure that when Header, UserProfile and AccountSummary requ
 
 Maintain a `Map` where:
 
-* Key = API URL + HTTP method + relevant parameters.
-* Value = In-flight Promise.
-* If the same request is already running, return the existing Promise.
-* Otherwise, create a new Axios request and store its Promise.
+- Key = API URL + HTTP method + relevant parameters.
+- Value = In-flight Promise.
+- If the same request is already running, return the existing Promise.
+- Otherwise, create a new Axios request and store its Promise.
 
 **apiRequestManager.js**
 
 ```javascript
-
 import { api } from "./axiosInstance";
 
 const requestCache = new Map();
@@ -414,15 +419,13 @@ export function getUser(userId) {
 
   return requestPromise;
 }
-
 ```
 
 ### **2. Use the centralized function in all components**
 
 **Header.jsx**
 
-```jsx
-
+```js
 import { useEffect, useState } from "react";
 import { getUser } from "./apiRequestManager";
 
@@ -437,13 +440,11 @@ function Header() {
 }
 
 export default Header;
-
 ```
 
 **UserProfile.jsx**
 
-```jsx
-
+```js
 import { useEffect, useState } from "react";
 import { getUser } from "./apiRequestManager";
 
@@ -458,7 +459,6 @@ function UserProfile() {
 }
 
 export default UserProfile;
-
 ```
 
 **AccountSummary.jsx** follows the same pattern.
@@ -547,7 +547,7 @@ export async function getUser(userId) {
 
   responseCache.set(key, {
     data: response,
-    expiry: Date.now() + CACHE_TTL
+    expiry: Date.now() + CACHE_TTL,
   });
 
   return response;
@@ -560,9 +560,9 @@ Here, `getDeduplicatedUser()` represents the in-flight Promise manager from the 
 
 For enterprise applications, I would distinguish:
 
-* Fresh data: Return cached data.
-* Stale data: Return cached data immediately and trigger a background refresh.
-* Missing data: Make a new API request.
+- Fresh data: Return cached data.
+- Stale data: Return cached data immediately and trigger a background refresh.
+- Missing data: Make a new API request.
 
 For banking applications, account balances and transaction statuses require more careful freshness rules. I would not rely on a generic 30-second cache for financial information without defining the consistency requirements.
 
@@ -612,9 +612,9 @@ Interceptors · Authorization · Error handling
 
 Three components share the same API request for customer `101`.
 
-* Header is still mounted.
-* AccountSummary is still mounted.
-* UserProfile gets unmounted.
+- Header is still mounted.
+- AccountSummary is still mounted.
+- UserProfile gets unmounted.
 
 **How would you implement cancellation so that the Axios request is aborted only when all three components have stopped needing the data?**
 
@@ -630,12 +630,12 @@ The key principle is:
 
 In this scenario:
 
-* Header subscribes → subscriber count = 1.
-* AccountSummary subscribes → subscriber count = 2.
-* UserProfile subscribes → subscriber count = 3.
-* UserProfile unmounts → subscriber count = 2.
-* Header unmounts → subscriber count = 1.
-* AccountSummary unmounts → subscriber count = 0 → abort request.
+- Header subscribes → subscriber count = 1.
+- AccountSummary subscribes → subscriber count = 2.
+- UserProfile subscribes → subscriber count = 3.
+- UserProfile unmounts → subscriber count = 2.
+- Header unmounts → subscriber count = 1.
+- AccountSummary unmounts → subscriber count = 0 → abort request.
 
 ### **1. Centralized request manager**
 
@@ -654,7 +654,6 @@ Maintain a Map containing:
 **sharedRequestManager.js**
 
 ```javascript
-
 import { api } from "./axiosInstance";
 
 const requestRegistry = new Map();
@@ -672,14 +671,14 @@ export function subscribeToCustomer(customerId, callback) {
       controller,
       subscribers: new Set(),
       status: "pending",
-      promise: null
+      promise: null,
     };
 
     requestRegistry.set(key, request);
 
     request.promise = api
       .get(`/customers/${customerId}`, {
-        signal: controller.signal
+        signal: controller.signal,
       })
       .then((response) => {
         request.status = "success";
@@ -724,16 +723,12 @@ export function subscribeToCustomer(customerId, callback) {
     request.subscribers.delete(subscriptionId);
 
     // Cancel only when nobody needs this request
-    if (
-      request.subscribers.size === 0 &&
-      request.status === "pending"
-    ) {
+    if (request.subscribers.size === 0 && request.status === "pending") {
       requestRegistry.delete(key);
       request.controller.abort();
     }
   };
 }
-
 ```
 
 ### **3. Integrate with React components**
@@ -743,7 +738,6 @@ Create a reusable custom hook.
 **useCustomer.js**
 
 ```javascript
-
 import { useEffect, useState } from "react";
 import { subscribeToCustomer } from "./sharedRequestManager";
 
@@ -758,20 +752,17 @@ export function useCustomer(customerId) {
     setLoading(true);
     setError(null);
 
-    const unsubscribe = subscribeToCustomer(
-      customerId,
-      (err, data) => {
-        if (!active) return;
+    const unsubscribe = subscribeToCustomer(customerId, (err, data) => {
+      if (!active) return;
 
-        if (err) {
-          setError(err.message);
-        } else {
-          setCustomer(data);
-        }
-
-        setLoading(false);
+      if (err) {
+        setError(err.message);
+      } else {
+        setCustomer(data);
       }
-    );
+
+      setLoading(false);
+    });
 
     return () => {
       active = false;
@@ -781,7 +772,6 @@ export function useCustomer(customerId) {
 
   return { customer, loading, error };
 }
-
 ```
 
 Now all three components use the same hook:
@@ -807,16 +797,19 @@ function Header() {
    3 subscribers
 
    One Axios request starts.
+
 2. **UserProfile unmounts**
 
    2 subscribers
 
    Request continues. Header and AccountSummary still need it.
+
 3. **Header unmounts**
 
    1 subscriber
 
    Request continues.
+
 4. **AccountSummary unmounts**
 
    0 subscribers
@@ -842,10 +835,10 @@ Also, React Strict Mode can run an effect cleanup followed by another setup in d
 
 For a production banking application, I would also ensure that:
 
-* Cancellation is not treated as a business failure.
-* An aborted request cannot update component state.
-* A new subscriber never joins an already-aborted request.
-* Server-side operations are independently idempotent; aborting a browser request does not guarantee the server stopped processing it.
+- Cancellation is not treated as a business failure.
+- An aborted request cannot update component state.
+- A new subscriber never joins an already-aborted request.
+- Server-side operations are independently idempotent; aborting a browser request does not guarantee the server stopped processing it.
 
 ## **Interview-ready conclusion**
 
@@ -907,14 +900,14 @@ function createCustomerRequest(customerId) {
     controller,
     subscribers: new Set(),
     status: "pending",
-    promise: null
+    promise: null,
   };
 
   requestRegistry.set(key, request);
 
   request.promise = api
     .get(`/customers/${customerId}`, {
-      signal: controller.signal
+      signal: controller.signal,
     })
     .then((response) => {
       request.status = "success";
@@ -987,12 +980,12 @@ This prevents an older asynchronous operation from modifying a newer request's s
 
 I would also consider:
 
-* **Unique request IDs:** Use `Symbol()` or a monotonically increasing ID.
-* **Abort cleanup:** Remove the old registry entry immediately when the final subscriber unsubscribes.
-* **Fresh request creation:** Never allow new subscribers to join an aborted request.
-* **Idempotent unsubscribe:** Repeated cleanup must not decrement subscriber counts twice.
-* **Error handling:** Ensure rejected requests are removed without creating unhandled Promise rejections.
-* **Subscriber isolation:** Old request callbacks must not update state belonging to new subscribers.
+- **Unique request IDs:** Use `Symbol()` or a monotonically increasing ID.
+- **Abort cleanup:** Remove the old registry entry immediately when the final subscriber unsubscribes.
+- **Fresh request creation:** Never allow new subscribers to join an aborted request.
+- **Idempotent unsubscribe:** Repeated cleanup must not decrement subscriber counts twice.
+- **Error handling:** Ensure rejected requests are removed without creating unhandled Promise rejections.
+- **Subscriber isolation:** Old request callbacks must not update state belonging to new subscribers.
 
 ### **Interview-ready conclusion**
 
@@ -1006,8 +999,8 @@ Three components call the same endpoint:
 api.get("/customers", {
   params: {
     page: 1,
-    limit: 10
-  }
+    limit: 10,
+  },
 });
 ```
 
@@ -1017,8 +1010,8 @@ But another component calls:
 api.get("/customers", {
   params: {
     page: 2,
-    limit: 10
-  }
+    limit: 10,
+  },
 });
 ```
 
@@ -1026,11 +1019,11 @@ api.get("/customers", {
 
 Consider:
 
-* HTTP method and URL.
-* Query parameter normalization.
-* Request headers and user/tenant context.
-* Request body for mutations.
-* Stable cache keys.
+- HTTP method and URL.
+- Query parameter normalization.
+- Request headers and user/tenant context.
+- Request body for mutations.
+- Stable cache keys.
 
 For a senior-level React application, I would design a **centralized request deduplication manager** that generates a deterministic key from the complete identity of a request.
 
@@ -1057,11 +1050,11 @@ Consider these requests:
 
 ```javascript
 api.get("/customers", {
-  params: { page: 1, limit: 10 }
+  params: { page: 1, limit: 10 },
 });
 
 api.get("/customers", {
-  params: { limit: 10, page: 1 }
+  params: { limit: 10, page: 1 },
 });
 ```
 
@@ -1071,7 +1064,7 @@ However:
 
 ```javascript
 api.get("/customers", {
-  params: { page: 2, limit: 10 }
+  params: { page: 2, limit: 10 },
 });
 ```
 
@@ -1094,24 +1087,18 @@ function stableStringify(value) {
   const sortedKeys = Object.keys(value).sort();
 
   return `{${sortedKeys
-    .map(
-      key =>
-        `${JSON.stringify(key)}:${stableStringify(value[key])}`
-    )
+    .map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`)
     .join(",")}}`;
 }
 
 function generateRequestKey(config, context) {
   const method = (config.method || "GET").toUpperCase();
 
-  const url = new URL(
-    config.url,
-    config.baseURL || window.location.origin
-  );
+  const url = new URL(config.url, config.baseURL || window.location.origin);
 
   const params = {
     ...Object.fromEntries(url.searchParams.entries()),
-    ...(config.params || {})
+    ...(config.params || {}),
   };
 
   const normalizedParams = stableStringify(params);
@@ -1120,12 +1107,10 @@ function generateRequestKey(config, context) {
     accept: config.headers?.Accept || config.headers?.accept,
     language:
       config.headers?.["Accept-Language"] ||
-      config.headers?.["accept-language"]
+      config.headers?.["accept-language"],
   };
 
-  const body = config.data
-    ? stableStringify(config.data)
-    : "";
+  const body = config.data ? stableStringify(config.data) : "";
 
   return stableStringify({
     method,
@@ -1134,19 +1119,19 @@ function generateRequestKey(config, context) {
     headers: relevantHeaders,
     userId: context.userId,
     tenantId: context.tenantId,
-    body
+    body,
   });
 }
 ```
 
 **Important production considerations:**
 
-* Use the same parameter serialization rules as Axios. The example above is illustrative; it does not fully handle nested parameters or repeated query parameters.
-* Preserve array ordering unless the API explicitly treats array values as unordered.
-* Include only headers that affect the response.
-* Never put raw access tokens or sensitive credentials into cache keys.
-* Include stable authenticated user and tenant identifiers to prevent cross-user data leakage.
-* Do not generically deduplicate mutations. Use explicit idempotency keys for operations such as payments.
+- Use the same parameter serialization rules as Axios. The example above is illustrative; it does not fully handle nested parameters or repeated query parameters.
+- Preserve array ordering unless the API explicitly treats array values as unordered.
+- Include only headers that affect the response.
+- Never put raw access tokens or sensitive credentials into cache keys.
+- Include stable authenticated user and tenant identifiers to prevent cross-user data leakage.
+- Do not generically deduplicate mutations. Use explicit idempotency keys for operations such as payments.
 
 ## **4. Use the key in a centralized Promise registry**
 
@@ -1162,7 +1147,7 @@ async function deduplicatedRequest(config, context) {
   }
 
   const requestPromise = api(config)
-    .then(response => response.data)
+    .then((response) => response.data)
     .finally(() => {
       // Delete only this request's entry.
       if (inFlightRequests.get(key) === requestPromise) {
@@ -1236,7 +1221,7 @@ One component updates the customer:
 ```javascript
 await api.put("/customers/101", {
   name: "Rahul",
-  city: "Pune"
+  city: "Pune",
 });
 ```
 
@@ -1252,14 +1237,14 @@ The objective is to ensure that when one component updates customer `101`, all c
 
 Suppose three components share the same customer data:
 
-* Header
-* Customer Profile
-* Account Summary
+- Header
+- Customer Profile
+- Account Summary
 
 Initially, all three use:
 
 ```javascript
-GET /customers/101
+GET / customers / 101;
 ```
 
 The API response is cached:
@@ -1277,7 +1262,7 @@ The Profile component updates the customer:
 ```javascript
 await api.put("/customers/101", {
   name: "Rahul",
-  city: "Pune"
+  city: "Pune",
 });
 ```
 
@@ -1319,13 +1304,13 @@ const inFlightRequests = new Map();
 function notifySubscribers(key, data) {
   const listeners = subscribers.get(key);
 
-  listeners?.forEach(callback => callback(data));
+  listeners?.forEach((callback) => callback(data));
 }
 
 function setCache(key, data) {
   cache.set(key, {
     data,
-    updatedAt: Date.now()
+    updatedAt: Date.now(),
   });
 
   notifySubscribers(key, data);
@@ -1377,7 +1362,7 @@ async function getCustomer(customerId) {
 
   const request = api
     .get(`/customers/${customerId}`)
-    .then(response => {
+    .then((response) => {
       setCache(key, response.data);
       return response.data;
     })
@@ -1403,10 +1388,7 @@ This is the important part.
 async function updateCustomer(customerId, payload) {
   const key = `customer:${customerId}`;
 
-  const response = await api.put(
-    `/customers/${customerId}`,
-    payload
-  );
+  const response = await api.put(`/customers/${customerId}`, payload);
 
   // Update shared cache with authoritative server response.
   setCache(key, response.data);
@@ -1448,7 +1430,7 @@ const previous = cache.get(key);
 
 setCache(key, {
   ...previous.data,
-  ...payload
+  ...payload,
 });
 ```
 
@@ -1470,7 +1452,7 @@ function useCustomer(customerId) {
       const response = await api.get(`/customers/${customerId}`);
       return response.data;
     },
-    staleTime: 30_000
+    staleTime: 30_000,
   });
 }
 ```
@@ -1482,21 +1464,15 @@ function useUpdateCustomer(customerId) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async payload => {
-      const response = await api.put(
-        `/customers/${customerId}`,
-        payload
-      );
+    mutationFn: async (payload) => {
+      const response = await api.put(`/customers/${customerId}`, payload);
 
       return response.data;
     },
 
-    onSuccess: updatedCustomer => {
-      queryClient.setQueryData(
-        ["customer", customerId],
-        updatedCustomer
-      );
-    }
+    onSuccess: (updatedCustomer) => {
+      queryClient.setQueryData(["customer", customerId], updatedCustomer);
+    },
   });
 }
 ```
@@ -1536,11 +1512,11 @@ For concurrent updates, I would consider HTTP ETags and `If-Match` to prevent on
 
 Two components update the same customer almost simultaneously.
 
-* Component A changes the city to Pune.
-* Component B changes the phone number.
-* Both requests start before either response returns.
-* Component B's response arrives first.
-* Component A's response arrives later with an older customer representation.
+- Component A changes the city to Pune.
+- Component B changes the phone number.
+- Both requests start before either response returns.
+- Component B's response arrives first.
+- Component A's response arrives later with an older customer representation.
 
 **How would you prevent the older response from overwriting the latest customer data in the shared cache?**
 
@@ -1575,16 +1551,19 @@ Two components update the same customer.
    Updates city to Pune.
 
    Request A
+
 2. **Component B starts**
 
    Updates phone number.
 
    Request B
+
 3. **Request B returns first**
 
    Returns updated phone number.
 
    Response B received
+
 4. **Request A returns later**
 
    Returns an older customer representation.
@@ -1618,10 +1597,7 @@ function updateCustomerCache(customerId, incomingData) {
   const key = `customer:${customerId}`;
   const existing = cache.get(key);
 
-  if (
-    !existing ||
-    incomingData.version > existing.data.version
-  ) {
+  if (!existing || incomingData.version > existing.data.version) {
     setCache(key, incomingData);
   }
 }
@@ -1669,8 +1645,8 @@ This prevents lost updates at the database level.
 
 **Important distinction:**
 
-* Version comparison protects the frontend cache from stale responses.
-* ETag / `If-Match` protects the backend from conflicting writes.
+- Version comparison protects the frontend cache from stale responses.
+- ETag / `If-Match` protects the backend from conflicting writes.
 
 Ideally, I would use both.
 
@@ -1682,8 +1658,7 @@ I can also assign a sequence number to each mutation.
 const mutationSequence = new Map();
 
 function nextSequence(customerId) {
-  const next =
-    (mutationSequence.get(customerId) || 0) + 1;
+  const next = (mutationSequence.get(customerId) || 0) + 1;
 
   mutationSequence.set(customerId, next);
 
@@ -1697,10 +1672,7 @@ When a mutation starts:
 async function updateCustomer(customerId, payload) {
   const sequence = nextSequence(customerId);
 
-  const response = await api.put(
-    `/customers/${customerId}`,
-    payload
-  );
+  const response = await api.put(`/customers/${customerId}`, payload);
 
   // Ignore responses from older requests.
   if (mutationSequence.get(customerId) !== sequence) {
@@ -1740,36 +1712,29 @@ Example mutation using ETags:
 ```javascript
 async function updateCustomer(customerId, payload, etag) {
   try {
-    const response = await api.patch(
-      `/customers/${customerId}`,
-      payload,
-      {
-        headers: {
-          "If-Match": etag
-        }
-      }
-    );
+    const response = await api.patch(`/customers/${customerId}`, payload, {
+      headers: {
+        "If-Match": etag,
+      },
+    });
 
     const updatedCustomer = response.data;
 
     updateCustomerCache(customerId, {
       ...updatedCustomer,
-      version: updatedCustomer.version
+      version: updatedCustomer.version,
     });
 
     return updatedCustomer;
-
   } catch (error) {
     if (error.response?.status === 412) {
       // Another update changed the record.
-      const latest = await api.get(
-        `/customers/${customerId}`
-      );
+      const latest = await api.get(`/customers/${customerId}`);
 
       updateCustomerCache(customerId, latest.data);
 
       throw new Error(
-        "Customer data changed. Please review the latest information."
+        "Customer data changed. Please review the latest information.",
       );
     }
 
@@ -1801,11 +1766,11 @@ The backend should atomically check the ETag/version and apply the update. A con
 
 Two components update different fields of the same customer:
 
-* Component A updates `city`.
-* Component B updates `phone`.
-* Both optimistically update the shared cache.
-* Component A's API request fails.
-* Component B's API request succeeds.
+- Component A updates `city`.
+- Component B updates `phone`.
+- Both optimistically update the shared cache.
+- Component A's API request fails.
+- Component B's API request succeeds.
 
 **How would you roll back Component A's failed update without accidentally removing Component B's successful update?**
 
@@ -1864,7 +1829,7 @@ const previousData = cache.get("customer:101");
 
 setCache("customer:101", {
   ...previousData,
-  city: "Pune"
+  city: "Pune",
 });
 ```
 
@@ -1873,7 +1838,7 @@ Component B then updates the phone:
 ```javascript
 setCache("customer:101", {
   ...cache.get("customer:101"),
-  phone: "8888888888"
+  phone: "8888888888",
 });
 ```
 
@@ -1892,18 +1857,14 @@ This is called a **stale snapshot rollback problem**.
 Instead of restoring the entire object, update only the field associated with the failed mutation.
 
 ```javascript
-function rollbackCustomerField(
-  customerId,
-  field,
-  previousValue
-) {
+function rollbackCustomerField(customerId, field, previousValue) {
   const key = `customer:${customerId}`;
 
   const currentData = cache.get(key).data;
 
   setCache(key, {
     ...currentData,
-    [field]: previousValue
+    [field]: previousValue,
   });
 }
 ```
@@ -1919,27 +1880,19 @@ async function updateCity(customerId, city) {
   // Optimistic update.
   setCache(key, {
     ...cache.get(key).data,
-    city
+    city,
   });
 
   try {
-    const response = await api.patch(
-      `/customers/${customerId}`,
-      { city }
-    );
+    const response = await api.patch(`/customers/${customerId}`, { city });
 
     setCache(key, {
       ...cache.get(key).data,
-      city: response.data.city
+      city: response.data.city,
     });
-
   } catch (error) {
     // Roll back only city.
-    rollbackCustomerField(
-      customerId,
-      "city",
-      previousCity
-    );
+    rollbackCustomerField(customerId, "city", previousCity);
 
     throw error;
   }
@@ -1978,19 +1931,19 @@ function applyOptimisticUpdate(customerId, field, value) {
   pendingMutations.get(key)[field] = {
     mutationId,
     previousValue,
-    optimisticValue: value
+    optimisticValue: value,
   };
 
   setCache(key, {
     ...current,
-    [field]: value
+    [field]: value,
   });
 
   return {
     key,
     field,
     mutationId,
-    previousValue
+    previousValue,
   };
 }
 ```
@@ -1999,15 +1952,9 @@ Rollback:
 
 ```javascript
 function rollbackOptimisticUpdate(operation) {
-  const {
-    key,
-    field,
-    mutationId,
-    previousValue
-  } = operation;
+  const { key, field, mutationId, previousValue } = operation;
 
-  const fieldMutation =
-    pendingMutations.get(key)?.[field];
+  const fieldMutation = pendingMutations.get(key)?.[field];
 
   // Roll back only if this mutation still owns the field.
   if (fieldMutation?.mutationId !== mutationId) {
@@ -2018,7 +1965,7 @@ function rollbackOptimisticUpdate(operation) {
 
   setCache(key, {
     ...current,
-    [field]: previousValue
+    [field]: previousValue,
   });
 
   delete pendingMutations.get(key)[field];
@@ -2043,10 +1990,9 @@ function useUpdateCustomerField(customerId) {
 
   return useMutation({
     mutationFn: async ({ field, value }) => {
-      const response = await api.patch(
-        `/customers/${customerId}`,
-        { [field]: value }
-      );
+      const response = await api.patch(`/customers/${customerId}`, {
+        [field]: value,
+      });
 
       return response.data;
     },
@@ -2055,38 +2001,34 @@ function useUpdateCustomerField(customerId) {
       const queryKey = ["customer", customerId];
 
       await queryClient.cancelQueries({
-        queryKey
+        queryKey,
       });
 
-      const previousValue =
-        queryClient.getQueryData(queryKey)?.[field];
+      const previousValue = queryClient.getQueryData(queryKey)?.[field];
 
-      queryClient.setQueryData(queryKey, old => ({
+      queryClient.setQueryData(queryKey, (old) => ({
         ...old,
-        [field]: value
+        [field]: value,
       }));
 
       return {
         field,
-        previousValue
+        previousValue,
       };
     },
 
     onError: (_error, _variables, context) => {
-      queryClient.setQueryData(
-        ["customer", customerId],
-        current => ({
-          ...current,
-          [context.field]: context.previousValue
-        })
-      );
+      queryClient.setQueryData(["customer", customerId], (current) => ({
+        ...current,
+        [context.field]: context.previousValue,
+      }));
     },
 
     onSettled: () => {
       queryClient.invalidateQueries({
-        queryKey: ["customer", customerId]
+        queryKey: ["customer", customerId],
       });
-    }
+    },
   });
 }
 ```
@@ -2097,9 +2039,9 @@ This illustrates the idea, but it is not fully concurrency-safe for overlapping 
 
 For complex enterprise applications, I prefer separating:
 
-* **Confirmed state:** Last authoritative server response.
-* **Pending operations:** Optimistic changes not yet confirmed.
-* **Visible state:** Confirmed state with pending operations applied.
+- **Confirmed state:** Last authoritative server response.
+- **Pending operations:** Optimistic changes not yet confirmed.
+- **Visible state:** Confirmed state with pending operations applied.
 
 For example:
 
@@ -2188,7 +2130,7 @@ The user updates the city:
 
 ```javascript
 {
-  city: "Pune"
+  city: "Pune";
 }
 ```
 
@@ -2199,17 +2141,21 @@ Expected sequence:
    Shared cache immediately displays Pune.
 
    Optimistic update
+
 2. **API request starts**
 
    Mutation manager tracks the operation.
+
 3. **User navigates away**
 
    React component unmounts. The API mutation continues.
+
 4. **API returns an error**
 
    Mutation manager restores Mumbai in the shared cache.
 
    Rollback
+
 5. **Another component reads customer data**
 
    It receives the corrected value: Mumbai.
@@ -2227,7 +2173,7 @@ function CustomerProfile() {
 
     try {
       await api.patch("/customers/101", {
-        city: "Pune"
+        city: "Pune",
       });
     } catch {
       setCity("Mumbai");
@@ -2238,10 +2184,10 @@ function CustomerProfile() {
 
 Problems:
 
-* The component owns the optimistic state.
-* When it unmounts, its local state is no longer available.
-* Other components may continue displaying stale shared data.
-* Rollback logic is coupled to the component lifecycle.
+- The component owns the optimistic state.
+- When it unmounts, its local state is no longer available.
+- Other components may continue displaying stale shared data.
+- Rollback logic is coupled to the component lifecycle.
 
 I would move this responsibility into a centralized service or query-cache layer.
 
@@ -2249,11 +2195,11 @@ I would move this responsibility into a centralized service or query-cache layer
 
 The mutation manager should maintain:
 
-* Shared customer cache.
-* Pending mutation records.
-* Previous values for rollback.
-* Mutation IDs.
-* API request lifecycle.
+- Shared customer cache.
+- Pending mutation records.
+- Previous values for rollback.
+- Mutation IDs.
+- API request lifecycle.
 
 Example:
 
@@ -2277,26 +2223,22 @@ async function updateCustomerCity(customerId, city) {
   pendingMutations.set(mutationId, {
     customerId,
     previousCity: previousData.city,
-    optimisticCity: city
+    optimisticCity: city,
   });
 
   // Apply optimistic update.
   setCustomerCache(customerId, {
     ...previousData,
-    city
+    city,
   });
 
   try {
-    const response = await api.patch(
-      `/customers/${customerId}`,
-      { city }
-    );
+    const response = await api.patch(`/customers/${customerId}`, { city });
 
     // Reconcile using the server response.
     setCustomerCache(customerId, response.data);
 
     return response.data;
-
   } catch (error) {
     const mutation = pendingMutations.get(mutationId);
 
@@ -2307,13 +2249,12 @@ async function updateCustomerCity(customerId, city) {
       if (currentData.city === mutation.optimisticCity) {
         setCustomerCache(customerId, {
           ...currentData,
-          city: mutation.previousCity
+          city: mutation.previousCity,
         });
       }
     }
 
     throw error;
-
   } finally {
     pendingMutations.delete(mutationId);
   }
@@ -2322,20 +2263,15 @@ async function updateCustomerCity(customerId, city) {
 
 The component simply calls:
 
-```jsx
+```js
 function CustomerProfile() {
   const handleUpdate = () => {
-    updateCustomerCity(101, "Pune")
-      .catch(error => {
-        console.error("Customer update failed", error);
-      });
+    updateCustomerCity(101, "Pune").catch((error) => {
+      console.error("Customer update failed", error);
+    });
   };
 
-  return (
-    <button onClick={handleUpdate}>
-      Update City
-    </button>
-  );
+  return <button onClick={handleUpdate}>Update City</button>;
 }
 ```
 
@@ -2355,10 +2291,7 @@ function useUpdateCustomer() {
 
   return useMutation({
     mutationFn: async ({ customerId, city }) => {
-      const response = await api.patch(
-        `/customers/${customerId}`,
-        { city }
-      );
+      const response = await api.patch(`/customers/${customerId}`, { city });
 
       return response.data;
     },
@@ -2368,12 +2301,11 @@ function useUpdateCustomer() {
 
       await queryClient.cancelQueries({ queryKey });
 
-      const previousCustomer =
-        queryClient.getQueryData(queryKey);
+      const previousCustomer = queryClient.getQueryData(queryKey);
 
-      queryClient.setQueryData(queryKey, old => ({
+      queryClient.setQueryData(queryKey, (old) => ({
         ...old,
-        city
+        city,
       }));
 
       return { queryKey, previousCustomer };
@@ -2381,25 +2313,22 @@ function useUpdateCustomer() {
 
     onError: (_error, _variables, context) => {
       if (context?.previousCustomer) {
-        queryClient.setQueryData(
-          context.queryKey,
-          context.previousCustomer
-        );
+        queryClient.setQueryData(context.queryKey, context.previousCustomer);
       }
     },
 
     onSuccess: (updatedCustomer, variables) => {
       queryClient.setQueryData(
         ["customer", variables.customerId],
-        updatedCustomer
+        updatedCustomer,
       );
     },
 
     onSettled: (_data, _error, variables) => {
       queryClient.invalidateQueries({
-        queryKey: ["customer", variables.customerId]
+        queryKey: ["customer", variables.customerId],
       });
-    }
+    },
   });
 }
 ```
@@ -2497,7 +2426,7 @@ The payment may have succeeded even though the frontend never received the respo
 
    SUCCESS
 
-    or the appropriate final status.
+   or the appropriate final status.
 
 ## **2. Frontend: Generate an idempotency key**
 
@@ -2518,9 +2447,9 @@ async function initiatePayment(amount) {
     { amount },
     {
       headers: {
-        "Idempotency-Key": idempotencyKey
-      }
-    }
+        "Idempotency-Key": idempotencyKey,
+      },
+    },
   );
 }
 ```
@@ -2569,10 +2498,10 @@ For example:
 
 If the same idempotency key arrives again:
 
-* Same payload: Return the existing payment attempt.
-* Different payload: Reject the request with a conflict response.
-* Existing successful payment: Return its existing successful result.
-* Existing processing payment: Return its current status.
+- Same payload: Return the existing payment attempt.
+- Different payload: Reject the request with a conflict response.
+- Existing successful payment: Return its existing successful result.
+- Existing processing payment: Return its current status.
 
 This prevents a retry from creating a second payment.
 
@@ -2581,13 +2510,16 @@ This prevents a retry from creating a second payment.
 The backend should pass a stable idempotency key to the payment provider when supported.
 
 ```javascript
-const providerResponse = await paymentProvider.createPayment({
-  amount: 5000,
-  currency: "INR",
-  customerId: 101
-}, {
-  idempotencyKey: payment.idempotencyKey
-});
+const providerResponse = await paymentProvider.createPayment(
+  {
+    amount: 5000,
+    currency: "INR",
+    customerId: 101,
+  },
+  {
+    idempotencyKey: payment.idempotencyKey,
+  },
+);
 ```
 
 This provides another layer of protection.
@@ -2631,23 +2563,18 @@ function usePaymentStatus(paymentId) {
     queryKey: ["payment", paymentId],
 
     queryFn: async () => {
-      const response = await api.get(
-        `/payments/${paymentId}`
-      );
+      const response = await api.get(`/payments/${paymentId}`);
 
       return response.data;
     },
 
     enabled: Boolean(paymentId),
 
-    refetchInterval: query => {
+    refetchInterval: (query) => {
       const status = query.state.data?.status;
 
-      return status === "PROCESSING" ||
-        status === "UNKNOWN"
-        ? 3000
-        : false;
-    }
+      return status === "PROCESSING" || status === "UNKNOWN" ? 3000 : false;
+    },
   });
 }
 ```
@@ -2684,12 +2611,12 @@ All components receive the latest status
 
 The webhook handler should:
 
-* Verify the provider's webhook signature.
-* Deduplicate webhook events using the provider event ID.
-* Verify the provider payment reference and amount.
-* Apply valid state transitions transactionally.
-* Record the event for auditing.
-* Handle duplicate and out-of-order webhook delivery safely.
+- Verify the provider's webhook signature.
+- Deduplicate webhook events using the provider event ID.
+- Verify the provider payment reference and amount.
+- Apply valid state transitions transactionally.
+- Record the event for auditing.
+- Handle duplicate and out-of-order webhook delivery safely.
 
 A scheduled reconciliation job should periodically inspect payments that remain in `PROCESSING` or `UNKNOWN` beyond an expected duration.
 
@@ -2736,4 +2663,3 @@ I would never show `Payment Successful` just because the frontend optimistically
 PROCESSING
 
 **Payment is being processed**
-

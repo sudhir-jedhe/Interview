@@ -5,26 +5,26 @@ Redux Saga uses generator functions (`function*`) to handle side effects (like a
 ### 1. Axios Instance with Interceptors (`api.js`)
 
 ```javascript
-import axios from 'axios';
+import axios from "axios";
 
 export const api = axios.create({
-  baseURL: 'https://jsonplaceholder.typicode.com',
+  baseURL: "https://jsonplaceholder.typicode.com",
   timeout: 10000,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
 // Request Interceptor: Inject Auth Token
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('app_auth_token');
+    const token = localStorage.getItem("app_auth_token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // Response Interceptor: Global Error Handling
@@ -32,13 +32,12 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      console.warn('Session expired. Clearing token.');
-      localStorage.removeItem('app_auth_token');
+      console.warn("Session expired. Clearing token.");
+      localStorage.removeItem("app_auth_token");
     }
     return Promise.reject(error.response?.data?.message || error.message);
-  }
+  },
 );
-
 ```
 
 ---
@@ -48,16 +47,16 @@ api.interceptors.response.use(
 This file sets up the state machine, the generator worker/watcher sagas for asynchronous handling, and the Redux middleware connection.
 
 ```javascript
-import { legacy_createStore as createStore, applyMiddleware } from 'redux';
-import createSagaMiddleware from 'redux-saga';
-import { call, put, takeEvery } from 'redux-saga/effects';
-import { api } from './api';
+import { legacy_createStore as createStore, applyMiddleware } from "redux";
+import createSagaMiddleware from "redux-saga";
+import { call, put, takeEvery } from "redux-saga/effects";
+import { api } from "./api";
 
 // 1. Action Types
 const TYPES = {
-  FETCH_USERS_REQUEST: 'FETCH_USERS_REQUEST',
-  FETCH_USERS_SUCCESS: 'FETCH_USERS_SUCCESS',
-  FETCH_USERS_FAILURE: 'FETCH_USERS_FAILURE',
+  FETCH_USERS_REQUEST: "FETCH_USERS_REQUEST",
+  FETCH_USERS_SUCCESS: "FETCH_USERS_SUCCESS",
+  FETCH_USERS_FAILURE: "FETCH_USERS_FAILURE",
 };
 
 // Action Creator
@@ -67,7 +66,7 @@ export const fetchUsersRequest = () => ({ type: TYPES.FETCH_USERS_REQUEST });
 function* handleFetchUsers() {
   try {
     // call() invokes the promise-based Axios method safely
-    const response = yield call(api.get, '/users');
+    const response = yield call(api.get, "/users");
     // put() dispatches a successful action to the Redux store
     yield put({ type: TYPES.FETCH_USERS_SUCCESS, payload: response.data });
   } catch (err) {
@@ -107,17 +106,16 @@ export const store = createStore(userReducer, applyMiddleware(sagaMiddleware));
 
 // Run the root saga
 sagaMiddleware.run(rootSaga);
-
 ```
 
 ---
 
 ### 3. React Component (`UserDirectorySaga.jsx`)
 
-```jsx
-import React, { useEffect } from 'react';
-import { Provider, useSelector, useDispatch } from 'react-redux';
-import { store, fetchUsersRequest } from './store';
+```js
+import React, { useEffect } from "react";
+import { Provider, useSelector, useDispatch } from "react-redux";
+import { store, fetchUsersRequest } from "./store";
 
 function UserList() {
   const dispatch = useDispatch();
@@ -132,7 +130,9 @@ function UserList() {
     return (
       <div className="flex justify-center items-center min-h-[200px]">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-        <span className="ml-3 text-sm text-gray-500 font-medium">Loading via Redux Saga & Axios...</span>
+        <span className="ml-3 text-sm text-gray-500 font-medium">
+          Loading via Redux Saga & Axios...
+        </span>
       </div>
     );
   }
@@ -150,17 +150,23 @@ function UserList() {
   // Render: Success Data State
   return (
     <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg border border-gray-100 font-sans">
-      <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">User Directory (Redux Saga)</h1>
-      
+      <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">
+        User Directory (Redux Saga)
+      </h1>
+
       <ul className="space-y-3 max-h-80 overflow-y-auto pr-1">
         {users.map((user) => (
           <li
             key={user.id}
             className="p-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors flex flex-col"
           >
-            <span className="text-sm font-semibold text-gray-800">{user.name}</span>
+            <span className="text-sm font-semibold text-gray-800">
+              {user.name}
+            </span>
             <span className="text-xs text-gray-500">{user.email}</span>
-            <span className="text-xs text-blue-600 mt-1">{user.company.name}</span>
+            <span className="text-xs text-blue-600 mt-1">
+              {user.company.name}
+            </span>
           </li>
         ))}
       </ul>
@@ -176,7 +182,6 @@ export default function UserDirectorySaga() {
     </Provider>
   );
 }
-
 ```
 
 Here is a curated set of interview questions based on your exact **Redux Saga + Axios + React** implementation, progressing from **fundamentals** to **advanced architecture, edge-case scenarios, and security**.
@@ -187,24 +192,27 @@ Here is a curated set of interview questions based on your exact **Redux Saga + 
 
 ### Q1. Why use `call(api.get, '/users')` instead of `yield api.get('/users')`?
 
-* **Answer:** Both work at runtime, because Redux Saga awaits promises yielded directly. However, `call()` is declarative—it returns a plain JavaScript effect description object (`{ type: 'CALL', payload: ... }`) rather than immediately executing the HTTP request.
-* **Why it matters:** In unit tests, you can step through the generator (`gen.next()`) and assert `expect(gen.next().value).toEqual(call(api.get, '/users'))` without making real network calls or mocking Axios.
+- **Answer:** Both work at runtime, because Redux Saga awaits promises yielded directly. However, `call()` is declarative—it returns a plain JavaScript effect description object (`{ type: 'CALL', payload: ... }`) rather than immediately executing the HTTP request.
+- **Why it matters:** In unit tests, you can step through the generator (`gen.next()`) and assert `expect(gen.next().value).toEqual(call(api.get, '/users'))` without making real network calls or mocking Axios.
 
 ### Q2. What is the difference between `takeEvery`, `takeLatest`, and `takeLeading`?
 
 In your `rootSaga`, you used `takeEvery`.
 
-* **`takeEvery`**: Runs a new worker saga for *every* dispatched action concurrently (risk of race conditions).
-* **`takeLatest`**: Cancels any previously running worker saga of the same type and only keeps the latest one (ideal for **search autocomplete** or **filter dropdowns**).
-* **`takeLeading`**: Ignores new actions while one is already running (ideal for preventing double-clicks on **payment/form submit** buttons).
+- **`takeEvery`**: Runs a new worker saga for _every_ dispatched action concurrently (risk of race conditions).
+- **`takeLatest`**: Cancels any previously running worker saga of the same type and only keeps the latest one (ideal for **search autocomplete** or **filter dropdowns**).
+- **`takeLeading`**: Ignores new actions while one is already running (ideal for preventing double-clicks on **payment/form submit** buttons).
 
 ### Q3. Why is `legacy_createStore` imported in `store.js`, and how would this look in modern Redux Toolkit (RTK)?
 
-* **Answer:** Redux v4.2+ deprecated `createStore` in favor of `configureStore` from `@reduxjs/toolkit`. RTK comes with `redux-thunk` by default, so to use Saga with RTK, you disable thunk and append saga middleware:
+- **Answer:** Redux v4.2+ deprecated `createStore` in favor of `configureStore` from `@reduxjs/toolkit`. RTK comes with `redux-thunk` by default, so to use Saga with RTK, you disable thunk and append saga middleware:
 
 ```javascript
-configureStore({ reducer: userReducer, middleware: (getDefault) => getDefault({ thunk: false }).concat(sagaMiddleware) })
-
+configureStore({
+  reducer: userReducer,
+  middleware: (getDefault) =>
+    getDefault({ thunk: false }).concat(sagaMiddleware),
+});
 ```
 
 ---
@@ -213,33 +221,35 @@ configureStore({ reducer: userReducer, middleware: (getDefault) => getDefault({ 
 
 ### Q4. Look closely at `useSelector((state) => state)` in `UserList`. What is the performance issue here?
 
-* **Answer:** Selecting the entire Redux state means `UserList` re-renders whenever *any* slice of the store changes (even unrelated slices you add later). In a larger app, you should select only what you need (`state.list`, `state.loading`, `state.error`) or use memoized selectors via `reselect` (`createSelector`).
+- **Answer:** Selecting the entire Redux state means `UserList` re-renders whenever _any_ slice of the store changes (even unrelated slices you add later). In a larger app, you should select only what you need (`state.list`, `state.loading`, `state.error`) or use memoized selectors via `reselect` (`createSelector`).
 
 ### Q5. In your Response Interceptor, you wrote: `return Promise.reject(error.response?.data?.message || error.message);`. What subtle problem does this cause?
 
-* **Answer:** You are rejecting with a **string** instead of an **Error object** or structured response.
-* You lose the HTTP `status` code (e.g., `404` vs `500` vs `403`).
-* In `catch (err)` inside the saga, you cannot inspect `err.response.status` to decide whether to retry, redirect to a "Not Found" page, or show a toast.
-* *Best practice:* Reject with a normalized object `{ message, status, code }` or the original `error`.
+- **Answer:** You are rejecting with a **string** instead of an **Error object** or structured response.
+- You lose the HTTP `status` code (e.g., `404` vs `500` vs `403`).
+- In `catch (err)` inside the saga, you cannot inspect `err.response.status` to decide whether to retry, redirect to a "Not Found" page, or show a toast.
+- _Best practice:_ Reject with a normalized object `{ message, status, code }` or the original `error`.
 
 ### Q6. Notice your `userReducer` receives `payload: err`. What if `err` is an Error object?
 
-* **Answer:** If the interceptor didn't stringify it, storing a raw `Error` instance in Redux violates Redux's **serializability principle**, breaking Redux DevTools time-travel debugging and state persistence.
+- **Answer:** If the interceptor didn't stringify it, storing a raw `Error` instance in Redux violates Redux's **serializability principle**, breaking Redux DevTools time-travel debugging and state persistence.
 
 ---
 
 ## 3. Advanced / Real-World Scenarios
 
-### Q7. Scenario: The user navigates away from `UserList` *before* `/users` finishes loading. What happens?
+### Q7. Scenario: The user navigates away from `UserList` _before_ `/users` finishes loading. What happens?
 
-* **Answer:** The Axios request continues in the background, and when it resolves, the saga still dispatches `FETCH_USERS_SUCCESS` to the store.
-* **How to cancel the HTTP request properly:** Axios supports `AbortController`. You can wire Saga's `finally` + `cancelled()` effect to abort the underlying TCP request:
+- **Answer:** The Axios request continues in the background, and when it resolves, the saga still dispatches `FETCH_USERS_SUCCESS` to the store.
+- **How to cancel the HTTP request properly:** Axios supports `AbortController`. You can wire Saga's `finally` + `cancelled()` effect to abort the underlying TCP request:
 
 ```javascript
 function* handleFetchUsers() {
   const controller = new AbortController();
   try {
-    const response = yield call(api.get, '/users', { signal: controller.signal });
+    const response = yield call(api.get, "/users", {
+      signal: controller.signal,
+    });
     yield put({ type: TYPES.FETCH_USERS_SUCCESS, payload: response.data });
   } catch (err) {
     if (axios.isCancel(err)) return; // Silently ignore cancellation
@@ -250,12 +260,11 @@ function* handleFetchUsers() {
     }
   }
 }
-
 ```
 
 ### Q8. Scenario: Your access token expires (401), and 3 simultaneous API calls fail at the exact same moment. How do you handle silent token refresh without triggering 3 refresh requests?
 
-* **Answer:** In your Axios Response Interceptor:
+- **Answer:** In your Axios Response Interceptor:
 
 1. Maintain a module-level flag `isRefreshing = false` and a `failedQueue = []` array.
 2. When the first `401` arrives, set `isRefreshing = true` and call `/auth/refresh`.
@@ -265,11 +274,11 @@ function* handleFetchUsers() {
 
 ### Q9. Scenario: React 18 Strict Mode runs `useEffect` twice in development. What happens in your `UserDirectorySaga.jsx`?
 
-* **Answer:** `fetchUsersRequest()` dispatches twice on mount. With `takeEvery`, two identical `GET /users` requests fire. Switching to `takeLatest` (or using `AbortController` cleanup in `useEffect` / `cancel` action on unmount) prevents stale data overwrites.
+- **Answer:** `fetchUsersRequest()` dispatches twice on mount. With `takeEvery`, two identical `GET /users` requests fire. Switching to `takeLatest` (or using `AbortController` cleanup in `useEffect` / `cancel` action on unmount) prevents stale data overwrites.
 
 ### Q10. Scenario: How would you implement exponential backoff retries in Redux Saga for flaky networks (e.g., 502/503 errors)?
 
-* **Answer:** Use Redux Saga's built-in `retry` effect (or a custom `for` loop with `delay`):
+- **Answer:** Use Redux Saga's built-in `retry` effect (or a custom `for` loop with `delay`):
 
 ```javascript
 import { retry } from 'redux-saga/effects';
@@ -284,26 +293,26 @@ const response = yield retry(3, 1000, api.get, '/users');
 
 ### Q11. Your Request Interceptor reads the JWT from `localStorage.getItem('app_auth_token')`. What is the primary security risk here?
 
-* **Answer:** **XSS (Cross-Site Scripting)**. Any JavaScript executing in your origin (via a malicious npm package, unescaped user input, or compromised CDN) can read `localStorage` and exfiltrate the auth token.
-* **Mitigation:** Store tokens in **`HttpOnly`, `Secure`, `SameSite=Strict/Lax` cookies** set by the backend. The browser attaches them automatically, and JavaScript cannot read them (`document.cookie` won't expose them).
+- **Answer:** **XSS (Cross-Site Scripting)**. Any JavaScript executing in your origin (via a malicious npm package, unescaped user input, or compromised CDN) can read `localStorage` and exfiltrate the auth token.
+- **Mitigation:** Store tokens in **`HttpOnly`, `Secure`, `SameSite=Strict/Lax` cookies** set by the backend. The browser attaches them automatically, and JavaScript cannot read them (`document.cookie` won't expose them).
 
-### Q12. If you switch to `HttpOnly` cookies for security, what *new* vulnerability do you expose yourself to?
+### Q12. If you switch to `HttpOnly` cookies for security, what _new_ vulnerability do you expose yourself to?
 
-* **Answer:** **CSRF (Cross-Site Request Forgery)**—because browsers automatically attach cookies on cross-origin requests.
-* **Mitigation:** Use `SameSite=Lax` or `Strict` cookies and implement **CSRF tokens** (Double Submit Cookie or Synchronizer Token pattern) sent in a custom header via Axios.
+- **Answer:** **CSRF (Cross-Site Request Forgery)**—because browsers automatically attach cookies on cross-origin requests.
+- **Mitigation:** Use `SameSite=Lax` or `Strict` cookies and implement **CSRF tokens** (Double Submit Cookie or Synchronizer Token pattern) sent in a custom header via Axios.
 
-### Q13. In `api.js`, your interceptor blindly attaches `Authorization: Bearer ${token}` to *every* request made with `api`. When can this leak tokens?
+### Q13. In `api.js`, your interceptor blindly attaches `Authorization: Bearer ${token}` to _every_ request made with `api`. When can this leak tokens?
 
-* **Answer:** If a developer ever passes a full external URL to `api.get('[https://third-party.com/data](https://third-party.com/data)')`, Axios overrides `baseURL`, **but the request interceptor still runs and sends your user's Bearer token to the third-party domain**.
-* **Fix:** Guard the interceptor by checking that the target URL is relative or matches your trusted `baseURL` origin before attaching the header.
+- **Answer:** If a developer ever passes a full external URL to `api.get('[https://third-party.com/data](https://third-party.com/data)')`, Axios overrides `baseURL`, **but the request interceptor still runs and sends your user's Bearer token to the third-party domain**.
+- **Fix:** Guard the interceptor by checking that the target URL is relative or matches your trusted `baseURL` origin before attaching the header.
 
-### Q14. In `UserList`, you render `{error}` directly in JSX. Is this safe from XSS, and what *is* the risk?
+### Q14. In `UserList`, you render `{error}` directly in JSX. Is this safe from XSS, and what _is_ the risk?
 
-* **Answer:** React escapes strings inside `{error}` by default, so raw `<script>` tags won't execute (no direct XSS). **However**, it introduces an **Information Disclosure** risk: if your backend accidentally leaks stack traces, SQL errors, or internal service URLs in `error.response.data.message`, you render them straight to the end user. Always map server errors to safe, user-friendly messages on the frontend for `5xx` responses.
+- **Answer:** React escapes strings inside `{error}` by default, so raw `<script>` tags won't execute (no direct XSS). **However**, it introduces an **Information Disclosure** risk: if your backend accidentally leaks stack traces, SQL errors, or internal service URLs in `error.response.data.message`, you render them straight to the end user. Always map server errors to safe, user-friendly messages on the frontend for `5xx` responses.
 
 ---
 
-*******************************
+---
 
 Your **Redux Saga + Axios implementation** is a good foundation for Senior React Developer interview preparation. It covers fundamentals, debugging, concurrency, cancellation, performance, and security.
 
@@ -326,30 +335,28 @@ However, there are a few important technical corrections worth making before tre
 One important improvement is to abort the actual Axios request when Saga cancels the worker.
 
 ```javascript
-import axios from 'axios';
-import { call, put, cancelled } from 'redux-saga/effects';
-import { api } from './api';
+import axios from "axios";
+import { call, put, cancelled } from "redux-saga/effects";
+import { api } from "./api";
 
 function* handleFetchUsers() {
   const controller = new AbortController();
 
   try {
-    const response = yield call(api.get, '/users', {
+    const response = yield call(api.get, "/users", {
       signal: controller.signal,
     });
 
     yield put({
-      type: 'FETCH_USERS_SUCCESS',
+      type: "FETCH_USERS_SUCCESS",
       payload: response.data,
     });
   } catch (error) {
     if (!controller.signal.aborted) {
       yield put({
-        type: 'FETCH_USERS_FAILURE',
+        type: "FETCH_USERS_FAILURE",
         payload: {
-          message:
-            error.response?.data?.message ||
-            'Unable to fetch users',
+          message: error.response?.data?.message || "Unable to fetch users",
           status: error.response?.status ?? null,
           code: error.code ?? null,
         },
@@ -395,9 +402,9 @@ You are developing a banking dashboard using React, Redux Saga, and Axios.
 
 Three components request the same customer information:
 
-* Header component requests customer details.
-* Profile component requests customer details.
-* Account summary component requests customer details.
+- Header component requests customer details.
+- Profile component requests customer details.
+- Account summary component requests customer details.
 
 All three components dispatch `FETCH_CUSTOMER_REQUEST` when mounted.
 
@@ -413,4 +420,3 @@ Explain:
 4. How you would handle a new request if the customer ID changes.
 
 Write your answer as if you were explaining it to a senior React interviewer. I'll evaluate it out of 10 and provide an ideal answer before moving to the next question.
-

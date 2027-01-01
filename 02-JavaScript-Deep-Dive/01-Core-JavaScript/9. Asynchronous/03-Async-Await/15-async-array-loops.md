@@ -11,23 +11,23 @@ Using a `for` or `for...of` loop with `await` is one of the most reliable ways t
 Here's your example, with slight improvements:
 
 ```javascript
-const asyncUppercase = item =>
-  new Promise(resolve =>
+const asyncUppercase = (item) =>
+  new Promise((resolve) =>
     setTimeout(
       () => resolve(item.toUpperCase()),
-      Math.floor(Math.random() * 1000)
-    )
+      Math.floor(Math.random() * 1000),
+    ),
   );
 
 const uppercaseItems = async () => {
-  const items = ['a', 'b', 'c'];
+  const items = ["a", "b", "c"];
 
   for (const item of items) {
     const uppercaseItem = await asyncUppercase(item);
     console.log(uppercaseItem);
   }
 
-  console.log('Items processed');
+  console.log("Items processed");
 };
 
 uppercaseItems();
@@ -44,25 +44,25 @@ uppercaseItems();
 When you want all asynchronous operations to run in parallel (not waiting for each one to finish before starting the next), `Promise.all()` is a great choice. However, as you pointed out, this means that the operations will complete in an unpredictable order because they are executed concurrently.
 
 ```javascript
-const asyncUppercase = item =>
-  new Promise(resolve =>
+const asyncUppercase = (item) =>
+  new Promise((resolve) =>
     setTimeout(
       () => resolve(item.toUpperCase()),
-      Math.floor(Math.random() * 1000)
-    )
+      Math.floor(Math.random() * 1000),
+    ),
   );
 
 const uppercaseItems = () => {
-  const items = ['a', 'b', 'c'];
+  const items = ["a", "b", "c"];
 
   return Promise.all(
-    items.map(item =>
-      asyncUppercase(item).then(uppercaseItem => {
+    items.map((item) =>
+      asyncUppercase(item).then((uppercaseItem) => {
         console.log(uppercaseItem);
-      })
-    )
+      }),
+    ),
   ).then(() => {
-    console.log('Items processed');
+    console.log("Items processed");
   });
 };
 
@@ -83,16 +83,16 @@ If any promise in the `Promise.all()` array fails, the entire `Promise.all()` wi
 `Array.prototype.forEach()` does not work well with `async/await` because it doesn't wait for promises to resolve. This results in the rest of the code executing before the asynchronous operations finish. You correctly noted that this is a problem.
 
 ```javascript
-const asyncUppercase = item =>
-  new Promise(resolve =>
+const asyncUppercase = (item) =>
+  new Promise((resolve) =>
     setTimeout(
       () => resolve(item.toUpperCase()),
-      Math.floor(Math.random() * 1000)
-    )
+      Math.floor(Math.random() * 1000),
+    ),
   );
 
 const uppercaseItems = async () => {
-  const items = ['a', 'b', 'c'];
+  const items = ["a", "b", "c"];
 
   // This won't work as expected because forEach doesn't handle async properly
   await items.forEach(async (item) => {
@@ -100,7 +100,7 @@ const uppercaseItems = async () => {
     console.log(uppercaseItem);
   });
 
-  console.log('Items processed'); // This will likely run before async operations are completed
+  console.log("Items processed"); // This will likely run before async operations are completed
 };
 
 uppercaseItems();
@@ -116,25 +116,25 @@ uppercaseItems();
 If you want to use `forEach` but need to ensure that promises are handled correctly, you can use `Promise.all()` like so:
 
 ```javascript
-const asyncUppercase = item =>
-  new Promise(resolve =>
+const asyncUppercase = (item) =>
+  new Promise((resolve) =>
     setTimeout(
       () => resolve(item.toUpperCase()),
-      Math.floor(Math.random() * 1000)
-    )
+      Math.floor(Math.random() * 1000),
+    ),
   );
 
 const uppercaseItems = async () => {
-  const items = ['a', 'b', 'c'];
+  const items = ["a", "b", "c"];
 
   await Promise.all(
     items.map(async (item) => {
       const uppercaseItem = await asyncUppercase(item);
       console.log(uppercaseItem);
-    })
+    }),
   );
 
-  console.log('Items processed');
+  console.log("Items processed");
 };
 
 uppercaseItems();
@@ -155,9 +155,9 @@ uppercaseItems();
 
    ```javascript
    try {
-     await Promise.all(items.map(item => asyncUppercase(item)));
+     await Promise.all(items.map((item) => asyncUppercase(item)));
    } catch (error) {
-     console.error('Error processing items:', error);
+     console.error("Error processing items:", error);
    }
    ```
 
@@ -174,7 +174,7 @@ uppercaseItems();
 
 These are some of the best practices when working with asynchronous loops in JavaScript.
 
-********************
+---
 
 # **Asynchronous Array Loops in JavaScript – Senior Interview Preparation**
 
@@ -187,26 +187,26 @@ There are a few important corrections and additional concepts worth understandin
 Use this when each operation must finish before the next one starts.
 
 ```javascript
-const asyncUppercase = item =>
-    new Promise(resolve => {
-        setTimeout(() => {
-            resolve(item.toUpperCase());
-        }, 500);
-    });
+const asyncUppercase = (item) =>
+  new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(item.toUpperCase());
+    }, 500);
+  });
 
 async function processItems() {
-    const items = ["a", "b", "c"];
-    const results = [];
+  const items = ["a", "b", "c"];
+  const results = [];
 
-    for (const item of items) {
-        const result = await asyncUppercase(item);
-        results.push(result);
+  for (const item of items) {
+    const result = await asyncUppercase(item);
+    results.push(result);
 
-        console.log(result);
-    }
+    console.log(result);
+  }
 
-    console.log("All items processed");
-    return results;
+  console.log("All items processed");
+  return results;
 }
 
 processItems();
@@ -244,16 +244,14 @@ Use this when operations are independent and can run concurrently.
 
 ```javascript
 async function processItems() {
-    const items = ["a", "b", "c"];
+  const items = ["a", "b", "c"];
 
-    const results = await Promise.all(
-        items.map(item => asyncUppercase(item))
-    );
+  const results = await Promise.all(items.map((item) => asyncUppercase(item)));
 
-    console.log(results);
-    console.log("All items processed");
+  console.log(results);
+  console.log("All items processed");
 
-    return results;
+  return results;
 }
 
 processItems();
@@ -272,16 +270,16 @@ For example:
 
 ```javascript
 const results = await Promise.all([
-    asyncUppercase("a"),
-    asyncUppercase("b"),
-    asyncUppercase("c")
+  asyncUppercase("a"),
+  asyncUppercase("b"),
+  asyncUppercase("c"),
 ]);
 ```
 
 The promises may finish in the order C, A, B, but `results` remains:
 
 ```javascript
-["A", "B", "C"]
+["A", "B", "C"];
 ```
 
 If you log inside each promise callback, however, the log order can differ.
@@ -295,14 +293,14 @@ Your example:
 
 ```javascript
 async function processItems() {
-    const items = ["a", "b", "c"];
+  const items = ["a", "b", "c"];
 
-    await items.forEach(async item => {
-        const result = await asyncUppercase(item);
-        console.log(result);
-    });
+  await items.forEach(async (item) => {
+    const result = await asyncUppercase(item);
+    console.log(result);
+  });
 
-    console.log("All items processed");
+  console.log("All items processed");
 }
 ```
 
@@ -311,8 +309,8 @@ The issue is that `forEach()` returns `undefined`.
 Therefore:
 
 ```javascript
-const result = items.forEach(async item => {
-    await asyncUppercase(item);
+const result = items.forEach(async (item) => {
+  await asyncUppercase(item);
 });
 
 console.log(result);
@@ -327,11 +325,11 @@ The callback itself returns a Promise, but `forEach()` ignores those return valu
 
 ```javascript
 await Promise.all(
-    items.map(async item => {
-        const result = await asyncUppercase(item);
-        console.log(result);
-        return result;
-    })
+  items.map(async (item) => {
+    const result = await asyncUppercase(item);
+    console.log(result);
+    return result;
+  }),
 );
 ```
 
@@ -357,23 +355,23 @@ If any promise rejects, `Promise.all()` rejects with that error.
 
 ```javascript
 async function processItems() {
-    const items = ["a", "b", "c"];
+  const items = ["a", "b", "c"];
 
-    try {
-        const results = await Promise.all(
-            items.map(async item => {
-                if (item === "b") {
-                    throw new Error("Failed to process B");
-                }
+  try {
+    const results = await Promise.all(
+      items.map(async (item) => {
+        if (item === "b") {
+          throw new Error("Failed to process B");
+        }
 
-                return asyncUppercase(item);
-            })
-        );
+        return asyncUppercase(item);
+      }),
+    );
 
-        console.log(results);
-    } catch (error) {
-        console.error(error.message);
-    }
+    console.log(results);
+  } catch (error) {
+    console.error(error.message);
+  }
 }
 ```
 
@@ -385,19 +383,19 @@ Use this when you want the result of every operation, including failures.
 
 ```javascript
 async function processItems() {
-    const items = ["a", "b", "c"];
+  const items = ["a", "b", "c"];
 
-    const results = await Promise.allSettled(
-        items.map(async item => {
-            if (item === "b") {
-                throw new Error("Failed to process B");
-            }
+  const results = await Promise.allSettled(
+    items.map(async (item) => {
+      if (item === "b") {
+        throw new Error("Failed to process B");
+      }
 
-            return asyncUppercase(item);
-        })
-    );
+      return asyncUppercase(item);
+    }),
+  );
 
-    console.log(results);
+  console.log(results);
 }
 ```
 
@@ -405,10 +403,10 @@ Example result structure:
 
 ```javascript
 [
-    { status: "fulfilled", value: "A" },
-    { status: "rejected", reason: Error("Failed to process B") },
-    { status: "fulfilled", value: "C" }
-]
+  { status: "fulfilled", value: "A" },
+  { status: "rejected", reason: Error("Failed to process B") },
+  { status: "fulfilled", value: "C" },
+];
 ```
 
 | Method                 | Behavior                                                         |
@@ -428,31 +426,30 @@ A concurrency limit is a better solution.
 
 ```javascript
 async function asyncMapLimit(items, limit, callback) {
-    if (!Number.isInteger(limit) || limit < 1) {
-        throw new RangeError("Limit must be a positive integer");
+  if (!Number.isInteger(limit) || limit < 1) {
+    throw new RangeError("Limit must be a positive integer");
+  }
+
+  const results = new Array(items.length);
+  let nextIndex = 0;
+
+  async function worker() {
+    while (true) {
+      const index = nextIndex++;
+
+      if (index >= items.length) return;
+
+      results[index] = await callback(items[index], index);
     }
+  }
 
-    const results = new Array(items.length);
-    let nextIndex = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, () =>
+    worker(),
+  );
 
-    async function worker() {
-        while (true) {
-            const index = nextIndex++;
+  await Promise.all(workers);
 
-            if (index >= items.length) return;
-
-            results[index] = await callback(items[index], index);
-        }
-    }
-
-    const workers = Array.from(
-        { length: Math.min(limit, items.length) },
-        () => worker()
-    );
-
-    await Promise.all(workers);
-
-    return results;
+  return results;
 }
 ```
 
@@ -461,17 +458,13 @@ Usage:
 ```javascript
 const employees = [1, 2, 3, 4, 5, 6];
 
-const results = await asyncMapLimit(
-    employees,
-    2,
-    async employeeId => {
-        const response = await fetch(`/api/employees/${employeeId}`);
-        if (!response.ok) {
-            throw new Error(`Request failed: ${employeeId}`);
-        }
-        return response.json();
-    }
-);
+const results = await asyncMapLimit(employees, 2, async (employeeId) => {
+  const response = await fetch(`/api/employees/${employeeId}`);
+  if (!response.ok) {
+    throw new Error(`Request failed: ${employeeId}`);
+  }
+  return response.json();
+});
 ```
 
 Only two requests are processed concurrently.
@@ -504,60 +497,60 @@ Note: If one worker rejects, `Promise.all()` rejects, but other already-running 
 
 ### **Scenario A: Fetch multiple APIs concurrently**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Dashboard() {
-    const [data, setData] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-    useEffect(() => {
-        const controller = new AbortController();
+  useEffect(() => {
+    const controller = new AbortController();
 
-        async function loadDashboard() {
-            try {
-                const [users, products, orders] = await Promise.all([
-                    fetch("/api/users", { signal: controller.signal }),
-                    fetch("/api/products", { signal: controller.signal }),
-                    fetch("/api/orders", { signal: controller.signal })
-                ]);
+    async function loadDashboard() {
+      try {
+        const [users, products, orders] = await Promise.all([
+          fetch("/api/users", { signal: controller.signal }),
+          fetch("/api/products", { signal: controller.signal }),
+          fetch("/api/orders", { signal: controller.signal }),
+        ]);
 
-                if (!users.ok || !products.ok || !orders.ok) {
-                    throw new Error("Failed to load dashboard");
-                }
-
-                const result = await Promise.all([
-                    users.json(),
-                    products.json(),
-                    orders.json()
-                ]);
-
-                setData({
-                    users: result[0],
-                    products: result[1],
-                    orders: result[2]
-                });
-            } catch (err) {
-                if (err.name !== "AbortError") {
-                    setError(err.message);
-                }
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
-            }
+        if (!users.ok || !products.ok || !orders.ok) {
+          throw new Error("Failed to load dashboard");
         }
 
-        loadDashboard();
+        const result = await Promise.all([
+          users.json(),
+          products.json(),
+          orders.json(),
+        ]);
 
-        return () => controller.abort();
-    }, []);
+        setData({
+          users: result[0],
+          products: result[1],
+          orders: result[2],
+        });
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
 
-    if (loading) return <p>Loading...</p>;
-    if (error) return <p>{error}</p>;
+    loadDashboard();
 
-    return <div>Dashboard loaded</div>;
+    return () => controller.abort();
+  }, []);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>{error}</p>;
+
+  return <div>Dashboard loaded</div>;
 }
 ```
 
@@ -567,23 +560,21 @@ Suppose the second API requires an ID returned by the first API.
 
 ```javascript
 async function loadUserOrders() {
-    const userResponse = await fetch("/api/user");
+  const userResponse = await fetch("/api/user");
 
-    if (!userResponse.ok) {
-        throw new Error("Unable to load user");
-    }
+  if (!userResponse.ok) {
+    throw new Error("Unable to load user");
+  }
 
-    const user = await userResponse.json();
+  const user = await userResponse.json();
 
-    const orderResponse = await fetch(
-        `/api/orders/${user.id}`
-    );
+  const orderResponse = await fetch(`/api/orders/${user.id}`);
 
-    if (!orderResponse.ok) {
-        throw new Error("Unable to load orders");
-    }
+  if (!orderResponse.ok) {
+    throw new Error("Unable to load orders");
+  }
 
-    return orderResponse.json();
+  return orderResponse.json();
 }
 ```
 
@@ -650,13 +641,13 @@ First, one reusable helper for API requests:
 
 ```javascript
 async function fetchJSON(url, options = {}) {
-    const response = await fetch(url, options);
+  const response = await fetch(url, options);
 
-    if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${url}`);
-    }
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${url}`);
+  }
 
-    return response.json();
+  return response.json();
 }
 ```
 
@@ -668,28 +659,26 @@ This helper handles HTTP errors because `fetch()` does not automatically reject 
 
 ```javascript
 async function fetchSequentially(urls) {
-    const results = [];
+  const results = [];
 
-    for (const url of urls) {
-        const result = await fetchJSON(url);
-        results.push(result);
-    }
+  for (const url of urls) {
+    const result = await fetchJSON(url);
+    results.push(result);
+  }
 
-    return results;
+  return results;
 }
 
 // Usage
 const urls = [
-    "/api/users/1",
-    "/api/users/2",
-    "/api/users/3",
-    "/api/users/4",
-    "/api/users/5"
+  "/api/users/1",
+  "/api/users/2",
+  "/api/users/3",
+  "/api/users/4",
+  "/api/users/5",
 ];
 
-fetchSequentially(urls)
-    .then(console.log)
-    .catch(console.error);
+fetchSequentially(urls).then(console.log).catch(console.error);
 ```
 
 **Execution flow:**
@@ -714,23 +703,23 @@ The function rejects, and requests 4 and 5 are not started. If you want to conti
 
 ```javascript
 async function fetchSequentiallySafe(urls) {
-    const results = [];
+  const results = [];
 
-    for (const url of urls) {
-        try {
-            results.push({
-                status: "fulfilled",
-                value: await fetchJSON(url)
-            });
-        } catch (error) {
-            results.push({
-                status: "rejected",
-                reason: error.message
-            });
-        }
+  for (const url of urls) {
+    try {
+      results.push({
+        status: "fulfilled",
+        value: await fetchJSON(url),
+      });
+    } catch (error) {
+      results.push({
+        status: "rejected",
+        reason: error.message,
+      });
     }
+  }
 
-    return results;
+  return results;
 }
 ```
 
@@ -740,15 +729,13 @@ async function fetchSequentiallySafe(urls) {
 
 ```javascript
 async function fetchConcurrently(urls) {
-    const promises = urls.map(url => fetchJSON(url));
+  const promises = urls.map((url) => fetchJSON(url));
 
-    return Promise.all(promises);
+  return Promise.all(promises);
 }
 
 // Usage
-fetchConcurrently(urls)
-    .then(console.log)
-    .catch(console.error);
+fetchConcurrently(urls).then(console.log).catch(console.error);
 ```
 
 **Execution flow:**
@@ -771,11 +758,11 @@ Even if request 5 completes first and request 2 completes last, the returned arr
 
 ```javascript
 const results = await Promise.all([
-    fetchJSON("/api/users/1"),
-    fetchJSON("/api/users/2"),
-    fetchJSON("/api/users/3"),
-    fetchJSON("/api/users/4"),
-    fetchJSON("/api/users/5")
+  fetchJSON("/api/users/1"),
+  fetchJSON("/api/users/2"),
+  fetchJSON("/api/users/3"),
+  fetchJSON("/api/users/4"),
+  fetchJSON("/api/users/5"),
 ]);
 ```
 
@@ -791,25 +778,23 @@ Use `Promise.allSettled()`.
 
 ```javascript
 async function fetchAllResults(urls) {
-    const results = await Promise.allSettled(
-        urls.map(url => fetchJSON(url))
-    );
+  const results = await Promise.allSettled(urls.map((url) => fetchJSON(url)));
 
-    return results.map((result, index) => {
-        if (result.status === "fulfilled") {
-            return {
-                url: urls[index],
-                status: "success",
-                data: result.value
-            };
-        }
+  return results.map((result, index) => {
+    if (result.status === "fulfilled") {
+      return {
+        url: urls[index],
+        status: "success",
+        data: result.value,
+      };
+    }
 
-        return {
-            url: urls[index],
-            status: "failed",
-            error: result.reason.message
-        };
-    });
+    return {
+      url: urls[index],
+      status: "failed",
+      error: result.reason.message,
+    };
+  });
 }
 ```
 
@@ -817,22 +802,22 @@ Example output:
 
 ```javascript
 [
-    {
-        url: "/api/users/1",
-        status: "success",
-        data: { id: 1 }
-    },
-    {
-        url: "/api/users/2",
-        status: "failed",
-        error: "HTTP 500"
-    },
-    {
-        url: "/api/users/3",
-        status: "success",
-        data: { id: 3 }
-    }
-]
+  {
+    url: "/api/users/1",
+    status: "success",
+    data: { id: 1 },
+  },
+  {
+    url: "/api/users/2",
+    status: "failed",
+    error: "HTTP 500",
+  },
+  {
+    url: "/api/users/3",
+    status: "success",
+    data: { id: 3 },
+  },
+];
 ```
 
 **Difference between Promise.all and Promise.allSettled:**
@@ -852,11 +837,11 @@ Example output:
 
 ```javascript
 async function asyncMap(arr, callback) {
-    const promises = arr.map((item, index) => {
-        return callback(item, index, arr);
-    });
+  const promises = arr.map((item, index) => {
+    return callback(item, index, arr);
+  });
 
-    return Promise.all(promises);
+  return Promise.all(promises);
 }
 ```
 
@@ -866,7 +851,7 @@ Usage:
 const numbers = [1, 2, 3, 4, 5];
 
 const results = await asyncMap(numbers, async (num) => {
-    return num * 2;
+  return num * 2;
 });
 
 console.log(results);
@@ -878,9 +863,8 @@ You can also perform API requests:
 ```javascript
 const employeeIds = [1, 2, 3];
 
-const employees = await asyncMap(
-    employeeIds,
-    async id => fetchJSON(`/api/employees/${id}`)
+const employees = await asyncMap(employeeIds, async (id) =>
+  fetchJSON(`/api/employees/${id}`),
 );
 ```
 
@@ -905,7 +889,7 @@ Normal JavaScript `filter()` does not wait for asynchronous callbacks.
 Incorrect:
 
 ```javascript
-const result = numbers.filter(async num => num > 2);
+const result = numbers.filter(async (num) => num > 2);
 ```
 
 Why is this incorrect?
@@ -916,11 +900,11 @@ An async callback returns a Promise. A Promise is truthy, so the filter callback
 
 ```javascript
 async function asyncFilter(arr, predicate) {
-    const decisions = await Promise.all(
-        arr.map((item, index) => predicate(item, index, arr))
-    );
+  const decisions = await Promise.all(
+    arr.map((item, index) => predicate(item, index, arr)),
+  );
 
-    return arr.filter((item, index) => decisions[index]);
+  return arr.filter((item, index) => decisions[index]);
 }
 ```
 
@@ -929,12 +913,9 @@ Usage:
 ```javascript
 const numbers = [1, 2, 3, 4, 5];
 
-const result = await asyncFilter(
-    numbers,
-    async num => {
-        return num > 2;
-    }
-);
+const result = await asyncFilter(numbers, async (num) => {
+  return num > 2;
+});
 
 console.log(result);
 // [3, 4, 5]
@@ -944,23 +925,18 @@ console.log(result);
 
 ```javascript
 const employees = [
-    { id: 1, name: "John" },
-    { id: 2, name: "Alice" },
-    { id: 3, name: "David" }
+  { id: 1, name: "John" },
+  { id: 2, name: "Alice" },
+  { id: 3, name: "David" },
 ];
 
 async function isEmployeeActive(employee) {
-    const response = await fetchJSON(
-        `/api/employees/${employee.id}/status`
-    );
+  const response = await fetchJSON(`/api/employees/${employee.id}/status`);
 
-    return response.active;
+  return response.active;
 }
 
-const activeEmployees = await asyncFilter(
-    employees,
-    isEmployeeActive
-);
+const activeEmployees = await asyncFilter(employees, isEmployeeActive);
 ```
 
 - Time: approximately the slowest predicate.
@@ -975,44 +951,42 @@ const activeEmployees = await asyncFilter(
 
 ```javascript
 async function runTaskQueue(tasks, limit) {
-    if (!Number.isInteger(limit) || limit < 1) {
-        throw new RangeError("Limit must be a positive integer");
+  if (!Number.isInteger(limit) || limit < 1) {
+    throw new RangeError("Limit must be a positive integer");
+  }
+
+  const results = new Array(tasks.length);
+  let nextIndex = 0;
+
+  async function worker() {
+    while (true) {
+      const index = nextIndex++;
+
+      if (index >= tasks.length) {
+        return;
+      }
+
+      try {
+        const value = await tasks[index]();
+
+        results[index] = {
+          status: "fulfilled",
+          value,
+        };
+      } catch (error) {
+        results[index] = {
+          status: "rejected",
+          reason: error,
+        };
+      }
     }
+  }
 
-    const results = new Array(tasks.length);
-    let nextIndex = 0;
+  const workerCount = Math.min(limit, tasks.length);
 
-    async function worker() {
-        while (true) {
-            const index = nextIndex++;
+  await Promise.all(Array.from({ length: workerCount }, () => worker()));
 
-            if (index >= tasks.length) {
-                return;
-            }
-
-            try {
-                const value = await tasks[index]();
-
-                results[index] = {
-                    status: "fulfilled",
-                    value
-                };
-            } catch (error) {
-                results[index] = {
-                    status: "rejected",
-                    reason: error
-                };
-            }
-        }
-    }
-
-    const workerCount = Math.min(limit, tasks.length);
-
-    await Promise.all(
-        Array.from({ length: workerCount }, () => worker())
-    );
-
-    return results;
+  return results;
 }
 ```
 
@@ -1020,12 +994,12 @@ Usage:
 
 ```javascript
 const tasks = [
-    () => fetchJSON("/api/users/1"),
-    () => fetchJSON("/api/users/2"),
-    () => fetchJSON("/api/users/3"),
-    () => fetchJSON("/api/users/4"),
-    () => fetchJSON("/api/users/5"),
-    () => fetchJSON("/api/users/6")
+  () => fetchJSON("/api/users/1"),
+  () => fetchJSON("/api/users/2"),
+  () => fetchJSON("/api/users/3"),
+  () => fetchJSON("/api/users/4"),
+  () => fetchJSON("/api/users/5"),
+  () => fetchJSON("/api/users/6"),
 ];
 
 const results = await runTaskQueue(tasks, 2);
@@ -1071,42 +1045,33 @@ Complexity: O(n) scheduling overhead, O(n) result storage, and at most `limit` a
 Here, three retries means up to **four total attempts**: one initial attempt plus three retries.
 
 ```javascript
-const delay = ms =>
-    new Promise(resolve => setTimeout(resolve, ms));
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function retryRequest(
-    requestFn,
-    retries = 3,
-    delayMs = 1000
-) {
-    let lastError;
+async function retryRequest(requestFn, retries = 3, delayMs = 1000) {
+  let lastError;
 
-    for (let attempt = 0; attempt <= retries; attempt++) {
-        try {
-            return await requestFn();
-        } catch (error) {
-            lastError = error;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await requestFn();
+    } catch (error) {
+      lastError = error;
 
-            if (attempt === retries) {
-                break;
-            }
+      if (attempt === retries) {
+        break;
+      }
 
-            await delay(delayMs * (2 ** attempt));
-        }
+      await delay(delayMs * 2 ** attempt);
     }
+  }
 
-    throw lastError;
+  throw lastError;
 }
 ```
 
 Usage:
 
 ```javascript
-const user = await retryRequest(
-    () => fetchJSON("/api/users/1"),
-    3,
-    1000
-);
+const user = await retryRequest(() => fetchJSON("/api/users/1"), 3, 1000);
 ```
 
 Retry delays:
@@ -1135,25 +1100,25 @@ Also, retrying a POST request can create duplicate operations unless the API sup
 
 ```javascript
 async function fetchWithTimeout(url, timeoutMs = 5000) {
-    const controller = new AbortController();
+  const controller = new AbortController();
 
-    const timer = setTimeout(() => {
-        controller.abort();
-    }, timeoutMs);
+  const timer = setTimeout(() => {
+    controller.abort();
+  }, timeoutMs);
 
-    try {
-        return await fetchJSON(url, {
-            signal: controller.signal
-        });
-    } catch (error) {
-        if (controller.signal.aborted) {
-            throw new Error(`Request timed out after ${timeoutMs}ms`);
-        }
-
-        throw error;
-    } finally {
-        clearTimeout(timer);
+  try {
+    return await fetchJSON(url, {
+      signal: controller.signal,
+    });
+  } catch (error) {
+    if (controller.signal.aborted) {
+      throw new Error(`Request timed out after ${timeoutMs}ms`);
     }
+
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 ```
 
@@ -1161,14 +1126,11 @@ Usage:
 
 ```javascript
 try {
-    const user = await fetchWithTimeout(
-        "/api/users/1",
-        5000
-    );
+  const user = await fetchWithTimeout("/api/users/1", 5000);
 
-    console.log(user);
+  console.log(user);
 } catch (error) {
-    console.error(error.message);
+  console.error(error.message);
 }
 ```
 
@@ -1184,7 +1146,7 @@ Start timeout timer
 Does API finish before timeout?
        |
    Yes | No
-       | 
+       |
        v
  Return   AbortController.abort()
  result          |
@@ -1207,48 +1169,37 @@ Complexity: O(1) additional space per request, excluding response data.
 
 ```javascript
 async function processInBatches(items, batchSize, callback) {
-    if (!Number.isInteger(batchSize) || batchSize < 1) {
-        throw new RangeError("Batch size must be positive");
-    }
+  if (!Number.isInteger(batchSize) || batchSize < 1) {
+    throw new RangeError("Batch size must be positive");
+  }
 
-    const results = [];
+  const results = [];
 
-    for (let i = 0; i < items.length; i += batchSize) {
-        const batch = items.slice(i, i + batchSize);
+  for (let i = 0; i < items.length; i += batchSize) {
+    const batch = items.slice(i, i + batchSize);
 
-        const batchResults = await Promise.allSettled(
-            batch.map((item, index) =>
-                callback(item, i + index)
-            )
-        );
+    const batchResults = await Promise.allSettled(
+      batch.map((item, index) => callback(item, i + index)),
+    );
 
-        results.push(...batchResults);
-    }
+    results.push(...batchResults);
+  }
 
-    return results;
+  return results;
 }
 ```
 
 Usage:
 
 ```javascript
-const employees = Array.from(
-    { length: 100 },
-    (_, index) => ({
-        id: index + 1,
-        name: `Employee ${index + 1}`
-    })
-);
+const employees = Array.from({ length: 100 }, (_, index) => ({
+  id: index + 1,
+  name: `Employee ${index + 1}`,
+}));
 
-const results = await processInBatches(
-    employees,
-    10,
-    async employee => {
-        return fetchJSON(
-            `/api/employees/${employee.id}/process`
-        );
-    }
-);
+const results = await processInBatches(employees, 10, async (employee) => {
+  return fetchJSON(`/api/employees/${employee.id}/process`);
+});
 
 console.log(results);
 ```
@@ -1324,21 +1275,19 @@ Real-world example:
 
 ```javascript
 async function fetchUserOrders() {
-    // First API request
-    const user = await fetchJSON("/api/user");
+  // First API request
+  const user = await fetchJSON("/api/user");
 
-    // Extract user ID
-    const userId = user.id;
+  // Extract user ID
+  const userId = user.id;
 
-    // Second API request depends on first response
-    const orders = await fetchJSON(
-        `/api/users/${userId}/orders`
-    );
+  // Second API request depends on first response
+  const orders = await fetchJSON(`/api/users/${userId}/orders`);
 
-    return {
-        user,
-        orders
-    };
+  return {
+    user,
+    orders,
+  };
 }
 ```
 

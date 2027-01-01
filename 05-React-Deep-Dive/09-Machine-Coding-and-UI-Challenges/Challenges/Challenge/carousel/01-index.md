@@ -1,16 +1,16 @@
 ```js
-import img1 from './images/1.jpg';
-import img2 from './images/2.jpg';
-import img3 from './images/3.jpg';
-import img4 from './images/4.jpg';
-import img5 from './images/5.jpg';
+import img1 from "./images/1.jpg";
+import img2 from "./images/2.jpg";
+import img3 from "./images/3.jpg";
+import img4 from "./images/4.jpg";
+import img5 from "./images/5.jpg";
 
-const carouselEl = document.getElementById('carousel');
-const leftHandleEl = document.getElementById('leftHandle');
-const rightHandleEl = document.getElementById('rightHandle');
-const infiniteEl = document.getElementById('infinite');
-const autoPlayEl = document.getElementById('autoplay');
-const autoPlayIntervalEl = document.getElementById('autoplayInterval');
+const carouselEl = document.getElementById("carousel");
+const leftHandleEl = document.getElementById("leftHandle");
+const rightHandleEl = document.getElementById("rightHandle");
+const infiniteEl = document.getElementById("infinite");
+const autoPlayEl = document.getElementById("autoplay");
+const autoPlayIntervalEl = document.getElementById("autoplayInterval");
 
 class Carousel {
   constructor(
@@ -23,7 +23,7 @@ class Carousel {
       autoPlay = false,
       autoPlayInterval = 5000,
       selected = 0,
-    }
+    },
   ) {
     this.carousel = carousel;
     this.images = images;
@@ -63,9 +63,9 @@ class Carousel {
   }
 
   addListeners() {
-    this.leftHandle.addEventListener('click', this.swipeLeft);
-    this.rightHandle.addEventListener('click', this.swipeRight);
-    this.dotHolder.addEventListener('click', this.dotSelect);
+    this.leftHandle.addEventListener("click", this.swipeLeft);
+    this.rightHandle.addEventListener("click", this.swipeRight);
+    this.dotHolder.addEventListener("click", this.dotSelect);
   }
 
   swipeLeft = () => {
@@ -88,7 +88,7 @@ class Carousel {
   };
 
   dotSelect = (event) => {
-    if (!event.target.classList.contains('dot')) {
+    if (!event.target.classList.contains("dot")) {
       return;
     }
 
@@ -97,12 +97,12 @@ class Carousel {
   };
 
   setSelection() {
-    const imageHolder = this.carousel.querySelector('.img-holder');
+    const imageHolder = this.carousel.querySelector(".img-holder");
     const dot = this.dotHolder.querySelector(`[data-index='${this.selected}']`);
 
     imageHolder.style.transform = `translateX(${256 * -this.selected}px)`;
-    this.dotHolder.querySelector('.selected')?.classList.remove('selected');
-    dot.classList.add('selected');
+    this.dotHolder.querySelector(".selected")?.classList.remove("selected");
+    dot.classList.add("selected");
     this.setHandles();
   }
 
@@ -126,12 +126,12 @@ class Carousel {
   }
 
   placeImages() {
-    const imageFrame = document.createElement('div');
-    imageFrame.classList.add('img-frame');
-    const imageHolder = document.createElement('div');
-    imageHolder.classList.add('img-holder');
+    const imageFrame = document.createElement("div");
+    imageFrame.classList.add("img-frame");
+    const imageHolder = document.createElement("div");
+    imageHolder.classList.add("img-holder");
     this.images.forEach((image) => {
-      const img = document.createElement('img');
+      const img = document.createElement("img");
       img.src = image;
       imageHolder.appendChild(img);
     });
@@ -140,18 +140,18 @@ class Carousel {
   }
 
   createProgress() {
-    const dotHolder = document.createElement('ul');
-    dotHolder.classList.add('dot-holder');
+    const dotHolder = document.createElement("ul");
+    dotHolder.classList.add("dot-holder");
 
     this.images.forEach((_, idx) => {
-      const li = document.createElement('li');
-      li.role = 'presentation';
+      const li = document.createElement("li");
+      li.role = "presentation";
 
-      const button = document.createElement('button');
-      button.role = 'tab';
+      const button = document.createElement("button");
+      button.role = "tab";
 
       button.dataset.index = idx;
-      button.classList.add('dot');
+      button.classList.add("dot");
 
       li.appendChild(button);
       dotHolder.appendChild(li);
@@ -169,20 +169,18 @@ const carousel = new Carousel(carouselEl, {
   isInfinite: false,
 });
 
-infiniteEl.addEventListener('change', () => {
+infiniteEl.addEventListener("change", () => {
   carousel.setInfinite(infiniteEl.checked);
 });
 
-autoPlayEl.addEventListener('change', () => {
+autoPlayEl.addEventListener("change", () => {
   autoPlayIntervalEl.disabled = !autoPlayEl.checked;
   carousel.setAutoPlay(autoPlayEl.checked, autoPlayIntervalEl.value);
 });
 
-autoPlayIntervalEl.addEventListener('change', () => {
+autoPlayIntervalEl.addEventListener("change", () => {
   carousel.setAutoPlay(autoPlayEl.checked, autoPlayIntervalEl.value);
 });
-
-
 ```
 
 This is a **vanilla JavaScript image carousel** implemented using a JavaScript class.
@@ -237,10 +235,7 @@ Arrow functions preserve the lexical `this` binding.
 ### **C. Timer management**
 
 ```javascript
-this.intervalId = setInterval(
-  this.swipeRight,
-  this.autoPlayInterval
-);
+this.intervalId = setInterval(this.swipeRight, this.autoPlayInterval);
 ```
 
 The carousel automatically changes images after the configured interval.
@@ -250,8 +245,7 @@ In React, timer setup and cleanup belong in `useEffect`.
 ### **D. Direct DOM manipulation**
 
 ```javascript
-imageHolder.style.transform =
-  `translateX(${256 * -this.selected}px)`;
+imageHolder.style.transform = `translateX(${256 * -this.selected}px)`;
 ```
 
 React can calculate this style directly from the selected index.
@@ -286,13 +280,8 @@ The following implementation uses:
 - `useRef` for timer-related lifecycle management.
 - CSS transitions for image movement.
 
-```jsx
-
-import {
-  useState,
-  useEffect,
-  useCallback
-} from "react";
+```js
+import { useState, useEffect, useCallback } from "react";
 
 import img1 from "./images/1.jpg";
 import img2 from "./images/2.jpg";
@@ -305,23 +294,18 @@ const images = [img1, img2, img3, img4, img5];
 export default function ImageCarousel() {
   const [selected, setSelected] = useState(0);
 
-  const [isInfinite, setIsInfinite] =
-    useState(false);
+  const [isInfinite, setIsInfinite] = useState(false);
 
-  const [autoPlay, setAutoPlay] =
-    useState(false);
+  const [autoPlay, setAutoPlay] = useState(false);
 
-  const [autoPlayInterval, setAutoPlayInterval] =
-    useState(5000);
+  const [autoPlayInterval, setAutoPlayInterval] = useState(5000);
 
   const totalImages = images.length;
 
   const swipeLeft = useCallback(() => {
-    setSelected(current => {
+    setSelected((current) => {
       if (current === 0) {
-        return isInfinite
-          ? totalImages - 1
-          : 0;
+        return isInfinite ? totalImages - 1 : 0;
       }
 
       return current - 1;
@@ -329,7 +313,7 @@ export default function ImageCarousel() {
   }, [isInfinite, totalImages]);
 
   const swipeRight = useCallback(() => {
-    setSelected(current => {
+    setSelected((current) => {
       if (current === totalImages - 1) {
         return isInfinite ? 0 : current;
       }
@@ -338,7 +322,7 @@ export default function ImageCarousel() {
     });
   }, [isInfinite, totalImages]);
 
-  const selectImage = index => {
+  const selectImage = (index) => {
     setSelected(index);
   };
 
@@ -348,7 +332,7 @@ export default function ImageCarousel() {
     }
 
     const intervalId = setInterval(() => {
-      setSelected(current => {
+      setSelected((current) => {
         if (current === totalImages - 1) {
           return isInfinite ? 0 : current;
         }
@@ -358,24 +342,15 @@ export default function ImageCarousel() {
     }, autoPlayInterval);
 
     return () => clearInterval(intervalId);
-  }, [
-    autoPlay,
-    autoPlayInterval,
-    isInfinite,
-    totalImages
-  ]);
+  }, [autoPlay, autoPlayInterval, isInfinite, totalImages]);
 
-  const leftDisabled =
-    !isInfinite && selected === 0;
+  const leftDisabled = !isInfinite && selected === 0;
 
-  const rightDisabled =
-    !isInfinite && selected === totalImages - 1;
+  const rightDisabled = !isInfinite && selected === totalImages - 1;
 
   return (
     <div className="carousel">
-
       <div className="carousel-controls">
-
         <button
           onClick={swipeLeft}
           disabled={leftDisabled}
@@ -391,14 +366,13 @@ export default function ImageCarousel() {
         >
           Next
         </button>
-
       </div>
 
       <div className="img-frame">
         <div
           className="img-holder"
           style={{
-            transform: `translateX(-${selected * 256}px)`
+            transform: `translateX(-${selected * 256}px)`,
           }}
         >
           {images.map((image, index) => (
@@ -416,27 +390,20 @@ export default function ImageCarousel() {
         {images.map((_, index) => (
           <button
             key={index}
-            className={
-              selected === index ? "dot selected" : "dot"
-            }
+            className={selected === index ? "dot selected" : "dot"}
             onClick={() => selectImage(index)}
             aria-label={`Go to image ${index + 1}`}
-            aria-current={
-              selected === index ? "true" : undefined
-            }
+            aria-current={selected === index ? "true" : undefined}
           />
         ))}
       </div>
 
       <div className="carousel-settings">
-
         <label>
           <input
             type="checkbox"
             checked={isInfinite}
-            onChange={e =>
-              setIsInfinite(e.target.checked)
-            }
+            onChange={(e) => setIsInfinite(e.target.checked)}
           />
           Infinite
         </label>
@@ -445,42 +412,33 @@ export default function ImageCarousel() {
           <input
             type="checkbox"
             checked={autoPlay}
-            onChange={e =>
-              setAutoPlay(e.target.checked)
-            }
+            onChange={(e) => setAutoPlay(e.target.checked)}
           />
           Autoplay
         </label>
 
         <label>
           Autoplay interval (ms)
-
           <input
             type="number"
             min="500"
             step="500"
             disabled={!autoPlay}
             value={autoPlayInterval}
-            onChange={e =>
-              setAutoPlayInterval(
-                Math.max(500, Number(e.target.value) || 500)
-              )
+            onChange={(e) =>
+              setAutoPlayInterval(Math.max(500, Number(e.target.value) || 500))
             }
           />
         </label>
-
       </div>
-
     </div>
   );
 }
-
 ```
 
 ## **5. CSS implementation**
 
 ```css
-
 .carousel {
   width: 256px;
   margin: 30px auto;
@@ -534,7 +492,6 @@ export default function ImageCarousel() {
   flex-direction: column;
   gap: 12px;
 }
-
 ```
 
 **Important production improvements:** This example preserves the original fixed-width layout. For responsive carousels, calculate slide width from the viewport using `ResizeObserver` or use CSS scroll snapping. Also consider pausing autoplay when the carousel is hovered, focused, or the browser tab is hidden.
@@ -694,14 +651,12 @@ For example:
 ```javascript
 const [filters, setFilters] = useState({
   category: "electronics",
-  sort: "price-asc"
+  sort: "price-asc",
 });
 
-const [activeProductId, setActiveProductId] =
-  useState(null);
+const [activeProductId, setActiveProductId] = useState(null);
 
-const [isAutoplay, setIsAutoplay] =
-  useState(true);
+const [isAutoplay, setIsAutoplay] = useState(true);
 ```
 
 The product collection should not be duplicated in multiple state systems.
@@ -750,18 +705,17 @@ function useProducts(filters) {
       const response = await api.get("/products", {
         params: {
           ...filters,
-          cursor: pageParam
+          cursor: pageParam,
         },
-        signal
+        signal,
       });
 
       return response.data;
     },
 
-    getNextPageParam: lastPage =>
-      lastPage.nextCursor ?? undefined,
+    getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
 
-    staleTime: 30_000
+    staleTime: 30_000,
   });
 }
 ```
@@ -808,11 +762,11 @@ Recommended techniques:
 
 Example:
 
-```jsx
+```js
 const ProductCard = React.memo(function ProductCard({
   product,
   isWishlisted,
-  onToggleWishlist
+  onToggleWishlist,
 }) {
   return (
     <article>
@@ -848,12 +802,7 @@ The main problem with autoplay is creating multiple intervals or allowing stale 
 Use one effect whose lifecycle follows the autoplay configuration.
 
 ```javascript
-function useCarouselAutoplay({
-  enabled,
-  interval,
-  onNext,
-  paused
-}) {
+function useCarouselAutoplay({ enabled, interval, onNext, paused }) {
   useEffect(() => {
     if (!enabled || paused) return;
 
@@ -882,26 +831,18 @@ A visibility hook:
 ```javascript
 function usePageVisibility() {
   const [visible, setVisible] = useState(
-    () => document.visibilityState === "visible"
+    () => document.visibilityState === "visible",
   );
 
   useEffect(() => {
     const update = () => {
-      setVisible(
-        document.visibilityState === "visible"
-      );
+      setVisible(document.visibilityState === "visible");
     };
 
-    document.addEventListener(
-      "visibilitychange",
-      update
-    );
+    document.addEventListener("visibilitychange", update);
 
     return () => {
-      document.removeEventListener(
-        "visibilitychange",
-        update
-      );
+      document.removeEventListener("visibilitychange", update);
     };
   }, []);
 
@@ -935,34 +876,31 @@ The frontend should update only the affected product, rather than replacing the 
 Conceptually:
 
 ```javascript
-queryClient.setQueriesData(
-  { queryKey: ["products"] },
-  oldData => {
-    if (!oldData) return oldData;
+queryClient.setQueriesData({ queryKey: ["products"] }, (oldData) => {
+  if (!oldData) return oldData;
 
-    return {
-      ...oldData,
-      pages: oldData.pages.map(page => ({
-        ...page,
-        products: page.products.map(product => {
-          if (product.id !== event.productId) {
-            return product;
-          }
+  return {
+    ...oldData,
+    pages: oldData.pages.map((page) => ({
+      ...page,
+      products: page.products.map((product) => {
+        if (product.id !== event.productId) {
+          return product;
+        }
 
-          if (event.version <= product.version) {
-            return product;
-          }
+        if (event.version <= product.version) {
+          return product;
+        }
 
-          return {
-            ...product,
-            ...event.changes,
-            version: event.version
-          };
-        })
-      }))
-    };
-  }
-);
+        return {
+          ...product,
+          ...event.changes,
+          version: event.version,
+        };
+      }),
+    })),
+  };
+});
 ```
 
 This is illustrative: production code should validate event schemas, deduplicate event IDs, and update every relevant cache shape consistently.
@@ -1010,7 +948,7 @@ function useAddToWishlist() {
     mutationFn: async ({ productId, operationId }) => {
       const response = await api.post("/wishlist/items", {
         productId,
-        operationId
+        operationId,
       });
 
       return response.data;
@@ -1018,9 +956,9 @@ function useAddToWishlist() {
 
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["wishlist"]
+        queryKey: ["wishlist"],
       });
-    }
+    },
   });
 }
 ```
@@ -1034,17 +972,17 @@ const channel = new BroadcastChannel("wishlist");
 
 channel.postMessage({
   type: "WISHLIST_UPDATED",
-  productId: "p101"
+  productId: "p101",
 });
 ```
 
 Other tabs listen:
 
 ```javascript
-channel.onmessage = event => {
+channel.onmessage = (event) => {
   if (event.data.type === "WISHLIST_UPDATED") {
     queryClient.invalidateQueries({
-      queryKey: ["wishlist"]
+      queryKey: ["wishlist"],
     });
   }
 };
@@ -1078,9 +1016,9 @@ Use query keys containing the complete filter parameters:
   "products",
   {
     category: "electronics",
-    sort: "price-asc"
-  }
-]
+    sort: "price-asc",
+  },
+];
 ```
 
 TanStack Query keeps the results in separate cache entries.
@@ -1109,8 +1047,8 @@ For product images:
 
 ```html
 <img
-  src={product.image}
-  alt={product.name}
+  src="{product.image}"
+  alt="{product.name}"
   loading="lazy"
   decoding="async"
 />
@@ -1161,21 +1099,13 @@ Otherwise select the first available product.
 Suppose the original list is:
 
 ```javascript
-[
-  { id: "P001" },
-  { id: "P002" },
-  { id: "P003" },
-  { id: "P004" }
-]
+[{ id: "P001" }, { id: "P002" }, { id: "P003" }, { id: "P004" }];
 ```
 
 After filtering:
 
 ```javascript
-[
-  { id: "P002" },
-  { id: "P004" }
-]
+[{ id: "P002" }, { id: "P004" }];
 ```
 
 Index 1 previously represented P002, but now represents P004.
@@ -1188,11 +1118,10 @@ Therefore, maintain the active product ID as the logical selection.
 
 ```javascript
 function useProductCarousel(products) {
-  const [activeProductId, setActiveProductId] =
-    useState(null);
+  const [activeProductId, setActiveProductId] = useState(null);
 
   const activeIndex = products.findIndex(
-    product => product.id === activeProductId
+    (product) => product.id === activeProductId,
   );
 
   useEffect(() => {
@@ -1202,7 +1131,7 @@ function useProductCarousel(products) {
     }
 
     const stillExists = products.some(
-      product => product.id === activeProductId
+      (product) => product.id === activeProductId,
     );
 
     if (!stillExists) {
@@ -1214,11 +1143,10 @@ function useProductCarousel(products) {
     if (products.length === 0) return;
 
     const currentIndex = products.findIndex(
-      product => product.id === activeProductId
+      (product) => product.id === activeProductId,
     );
 
-    const nextIndex =
-      (currentIndex + 1) % products.length;
+    const nextIndex = (currentIndex + 1) % products.length;
 
     setActiveProductId(products[nextIndex].id);
   }, [products, activeProductId]);
@@ -1227,12 +1155,11 @@ function useProductCarousel(products) {
     if (products.length === 0) return;
 
     const currentIndex = products.findIndex(
-      product => product.id === activeProductId
+      (product) => product.id === activeProductId,
     );
 
     const previousIndex =
-      (currentIndex - 1 + products.length) %
-      products.length;
+      (currentIndex - 1 + products.length) % products.length;
 
     setActiveProductId(products[previousIndex].id);
   }, [products, activeProductId]);
@@ -1242,7 +1169,7 @@ function useProductCarousel(products) {
     activeIndex,
     next,
     previous,
-    setActiveProductId
+    setActiveProductId,
   };
 }
 ```
@@ -1255,10 +1182,10 @@ Derive a safe active ID synchronously:
 
 ```javascript
 const safeActiveProductId = products.some(
-  product => product.id === activeProductId
+  (product) => product.id === activeProductId,
 )
   ? activeProductId
-  : products[0]?.id ?? null;
+  : (products[0]?.id ?? null);
 ```
 
 Use `safeActiveProductId` for rendering and navigation. An effect can then synchronize the stored selection.
@@ -1271,17 +1198,15 @@ The timer should always use the latest filtered product collection.
 
 ```javascript
 const next = useCallback(() => {
-  setActiveProductId(currentId => {
+  setActiveProductId((currentId) => {
     const currentIndex = products.findIndex(
-      product => product.id === currentId
+      (product) => product.id === currentId,
     );
 
     if (products.length === 0) return null;
 
     const nextIndex =
-      currentIndex < 0
-        ? 0
-        : (currentIndex + 1) % products.length;
+      currentIndex < 0 ? 0 : (currentIndex + 1) % products.length;
 
     return products[nextIndex].id;
   });

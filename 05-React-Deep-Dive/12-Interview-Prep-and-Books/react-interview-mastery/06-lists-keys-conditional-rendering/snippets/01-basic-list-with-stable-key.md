@@ -1,10 +1,10 @@
 # Snippet: Basic list rendering with a stable key
 
-```jsx
+```js
 function Fruits() {
   const fruits = [
-    { id: 'a1', name: 'Apple' },
-    { id: 'a2', name: 'Banana' },
+    { id: "a1", name: "Apple" },
+    { id: "a2", name: "Banana" },
   ];
   return (
     <ul>

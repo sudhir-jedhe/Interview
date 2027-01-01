@@ -47,54 +47,55 @@ Attempting to pass any of the following as a prop to a Client Component results 
 
 #### 1. Regular Client Functions & Event Handlers
 
-```jsx
+```js
 // ❌ FAILS: Server Component cannot pass closures/event handlers to Client Components
-import { ClientButton } from './ClientButton';
+import { ClientButton } from "./ClientButton";
 
 export default function ServerPage() {
-  const handleClick = () => console.log('Clicked!'); // Cannot serialize JS closure
-  
+  const handleClick = () => console.log("Clicked!"); // Cannot serialize JS closure
+
   return <ClientButton onClick={handleClick} />;
 }
-
 ```
 
-* **Why:** Functions carry closures and lexical environments that cannot be serialized across network boundaries.
-* **Exception:** Server Actions defined with `'use server'` can be passed because React serializes them as remote callable endpoint IDs rather than transmitting the function body.
+- **Why:** Functions carry closures and lexical environments that cannot be serialized across network boundaries.
+- **Exception:** Server Actions defined with `'use server'` can be passed because React serializes them as remote callable endpoint IDs rather than transmitting the function body.
 
 #### 2. Class Instances with Prototype Methods
 
-```jsx
+```js
 class UserEntity {
-  constructor(name) { this.name = name; }
-  getFullName() { return `User: ${this.name}`; }
+  constructor(name) {
+    this.name = name;
+  }
+  getFullName() {
+    return `User: ${this.name}`;
+  }
 }
 
 // ❌ FAILS: Prototype methods are lost in serialization
-<ClientCard user={new UserEntity('Alice')} />
-
+<ClientCard user={new UserEntity("Alice")} />;
 ```
 
-* **Why:** Flight does not reconstruct prototype chains (`user.getFullName()` will be `undefined` on the client). Convert class instances to plain JavaScript objects (`{ name: 'Alice' }`) before passing them.
+- **Why:** Flight does not reconstruct prototype chains (`user.getFullName()` will be `undefined` on the client). Convert class instances to plain JavaScript objects (`{ name: 'Alice' }`) before passing them.
 
 #### 3. DOM Nodes or Browser-Only Objects
 
-```jsx
+```js
 // ❌ FAILS: DOM nodes, Window, Canvas elements, WebSockets
 <ClientViewer windowRef={globalThis.window} />
-
 ```
 
 ---
 
 ### Passing Children: The "Hole" Slot Optimization
 
-A major pattern in RSC architecture is passing a Server Component *as the `children` prop* to a Client Component:
+A major pattern in RSC architecture is passing a Server Component _as the `children` prop_ to a Client Component:
 
-```jsx
+```js
 // ServerPage.server.jsx
-import { ClientContainer } from './ClientContainer'; // 'use client'
-import { ServerFeed } from './ServerFeed';           // Server Component
+import { ClientContainer } from "./ClientContainer"; // 'use client'
+import { ServerFeed } from "./ServerFeed"; // Server Component
 
 export default function ServerPage() {
   return (
@@ -104,7 +105,6 @@ export default function ServerPage() {
     </ClientContainer>
   );
 }
-
 ```
 
 #### How Flight handles this
@@ -119,9 +119,9 @@ export default function ServerPage() {
 
 You can pass an unresolved Promise from a Server Component directly to a Client Component without awaiting it on the server:
 
-```jsx
+```js
 // 1. Server Component: Creates promise and passes it immediately (non-blocking)
-import { ClientProfile } from './ClientProfile';
+import { ClientProfile } from "./ClientProfile";
 
 export default function ServerPage() {
   // Promise starts executing immediately in Node.js
@@ -129,13 +129,12 @@ export default function ServerPage() {
 
   return <ClientProfile userPromise={userDataPromise} />;
 }
-
 ```
 
-```jsx
+```js
 // 2. Client Component ('use client'): Unwraps the streamed promise
-'use client';
-import { use } from 'react';
+"use client";
+import { use } from "react";
 
 export function ClientProfile({ userPromise }) {
   // Reads the promise directly; suspends until resolved over the Flight stream
@@ -143,7 +142,6 @@ export function ClientProfile({ userPromise }) {
 
   return <div>Welcome, {user.name}</div>;
 }
-
 ```
 
-* **How Flight handles this:** The server sends a stream reference ID for the prop. When the promise resolves on the server, it streams the resolved value in a subsequent Flight chunk. The client's `use()` hook automatically receives the resolved data.
+- **How Flight handles this:** The server sends a stream reference ID for the prop. When the promise resolves on the server, it streams the resolved value in a subsequent Flight chunk. The client's `use()` hook automatically receives the resolved data.

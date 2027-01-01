@@ -2,7 +2,7 @@
 
 If the object depends on internal state or props, stabilize its reference using `useMemo`:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -16,8 +16,6 @@ function Parent() {
     </>
   );
 }
-
 ```
 
 ---
-

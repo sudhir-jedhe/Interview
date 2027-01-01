@@ -4,10 +4,10 @@
 
 A "stale closure" — if the memoized function/computation reads a variable that isn't listed in the dependency array, the cached result (or function) keeps using the old value from whenever it was last recomputed, silently ignoring subsequent updates to that variable.
 
-```jsx
+```js
 const total = useMemo(
   () => items.reduce((s, i) => s + i.price, 0) * (1 + taxRate),
-  [items] // BUG: taxRate is used but missing — total goes stale when taxRate changes
+  [items], // BUG: taxRate is used but missing — total goes stale when taxRate changes
 );
 ```
 
@@ -19,8 +19,11 @@ The `eslint-plugin-react-hooks` `exhaustive-deps` rule catches most of these aut
 
 The memoization is effectively defeated, because the object is a new reference on every render, so the dependency comparison always reports "changed," forcing recomputation every time regardless of whether the object's actual contents changed.
 
-```jsx
-const results = useMemo(() => search(query, { caseSensitive: false }), [query, { caseSensitive: false }]);
+```js
+const results = useMemo(
+  () => search(query, { caseSensitive: false }),
+  [query, { caseSensitive: false }],
+);
 // the inline object dependency is new every render — useMemo never actually caches anything
 ```
 

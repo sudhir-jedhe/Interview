@@ -14,19 +14,15 @@ Based on recent React masterclass material in your organisation, API integration
 
 ```js
 useEffect(() => {
+  const fetchUsers = async () => {
+    const res = await fetch("/api/users");
 
-  const fetchUsers = async () => {
+    const data = await res.json();
 
-    const res = await fetch('/api/users');
+    setUsers(data);
+  };
 
-    const data = await res.json();
-
-    setUsers(data);
-
-  };
-
-  fetchUsers();
-
+  fetchUsers();
 }, []);
 ```
 
@@ -36,10 +32,10 @@ useEffect(() => {
 
 | Feature              | Fetch           | Axios            |
 | -------------------- | --------------- | ---------------- |
-| Built-in             | ✅               | ❌                |
+| Built-in             | ✅              | ❌               |
 | JSON Parsing         | Manual          | Automatic        |
 | Error Handling       | Limited         | Better           |
-| Interceptors         | ❌               | ✅                |
+| Interceptors         | ❌              | ✅               |
 | Request Cancellation | AbortController | Built-in support |
 
 **When asked in interviews:**
@@ -54,9 +50,7 @@ useEffect(() => {
 
 ```js
 useEffect(() => {
-
-  loadData();
-
+  loadData();
 }, []);
 ```
 
@@ -67,7 +61,7 @@ Move API logic into service layer:
 ```js
 // userService.js
 
-export const getUsers = () => axios.get('/users');
+export const getUsers = () => axios.get("/users");
 ```
 
 Benefits:
@@ -86,19 +80,13 @@ const [loading, setLoading] = useState(false);
 const [error, setError] = useState(null);
 
 try {
+  setLoading(true);
 
-  setLoading(true);
-
-  const users = await getUsers();
-
+  const users = await getUsers();
 } catch (err) {
-
-  setError(err);
-
+  setError(err);
 } finally {
-
-  setLoading(false);
-
+  setLoading(false);
 }
 ```
 
@@ -121,13 +109,10 @@ User navigates away before API completion.
 
 ```js
 useEffect(() => {
+  fetch("/users")
+    .then((res) => res.json())
 
-  fetch('/users')
-
-    .then(res => res.json())
-
-    .then(setUsers);
-
+    .then(setUsers);
 }, []);
 ```
 
@@ -135,17 +120,13 @@ useEffect(() => {
 
 ```js
 useEffect(() => {
+  const controller = new AbortController();
 
-  const controller = new AbortController();
+  fetch("/users", {
+    signal: controller.signal,
+  });
 
-  fetch('/users', {
-
-    signal: controller.signal
-
-  });
-
-  return () => controller.abort();
-
+  return () => controller.abort();
 }, []);
 ```
 
@@ -157,11 +138,9 @@ useEffect(() => {
 
 ```js
 const { data } = useQuery({
+  queryKey: ["users"],
 
-  queryKey: ['users'],
-
-  queryFn: fetchUsers
-
+  queryFn: fetchUsers,
 });
 ```
 
@@ -186,21 +165,16 @@ React Query manages:
 
 ```js
 const {
+  data,
 
-  data,
+  isLoading,
 
-  isLoading,
-
-  error
-
+  error,
 } = useQuery({
+  queryKey: ["users"],
 
-  queryKey: ['users'],
-
-  queryFn: fetchUsers
-
+  queryFn: fetchUsers,
 });
-
 ```
 
 ### Architect Answer
@@ -214,16 +188,11 @@ React Query eliminates boilerplate code around API state management.
 ### Axios Interceptor
 
 ```js
-axios.interceptors.request.use(config => {
+axios.interceptors.request.use((config) => {
+  config.headers.Authorization = `Bearer ${localStorage.getItem("token")}`;
 
-  config.headers.Authorization =
-
-    `Bearer ${localStorage.getItem('token')}`;
-
-  return config;
-
+  return config;
 });
-
 ```
 
 ### Follow-Up
@@ -241,28 +210,23 @@ Where should token be stored?
 ### Parallel
 
 ```js
-const [users, products] = await Promise.all([
-
-  fetchUsers(),
-
-  fetchProducts()
-
-]);
+const [users, products] = await Promise.all([fetchUsers(), fetchProducts()]);
 ```
 
 ```js
 // Parallel execution with Promise.allSettled
 async function loadDashboard() {
   const [userRes, statsRes, notificationsRes] = await Promise.allSettled([
-    fetch('/api/user'),
-    fetch('/api/stats'),
-    fetch('/api/notifications')
+    fetch("/api/user"),
+    fetch("/api/stats"),
+    fetch("/api/notifications"),
   ]);
 
-  const userData = userRes.status === 'fulfilled' ? await userRes.value.json() : null;
-  const statsData = statsRes.status === 'fulfilled' ? await statsRes.value.json() : null;
+  const userData =
+    userRes.status === "fulfilled" ? await userRes.value.json() : null;
+  const statsData =
+    statsRes.status === "fulfilled" ? await statsRes.value.json() : null;
 }
-
 ```
 
 ### Benefit
@@ -354,17 +318,16 @@ If widgets make granular, individual requests (e.g., separate endpoints for `/wi
 To prevent blowing past browser network limits, bound maximum active concurrent requests:
 
 ```javascript
-import pLimit from 'p-limit';
+import pLimit from "p-limit";
 
 // Limit concurrent API requests to 4 at a time
-const limit = pLimit(4); 
+const limit = pLimit(4);
 
-const widgetFetchPromises = widgetUrls.map(url => 
-  limit(() => fetch(url).then(res => res.json()))
+const widgetFetchPromises = widgetUrls.map((url) =>
+  limit(() => fetch(url).then((res) => res.json())),
 );
 
 const results = await Promise.allSettled(widgetFetchPromises);
-
 ```
 
 ### D. Smart Caching & Request Deduplication
@@ -421,15 +384,12 @@ React Query:
 
 ```js
 useQuery({
+  queryKey: ["users"],
 
-  queryKey: ['users'],
+  queryFn: fetchUsers,
 
-  queryFn: fetchUsers,
-
-  staleTime: 60000
-
+  staleTime: 60000,
 });
-
 ```
 
 Use:
@@ -456,16 +416,15 @@ Trigger a manual refresh when an action occurs (e.g., after a mutation or button
 
 ```javascript
 // React Query example
-import { useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from "@tanstack/react-query";
 
 const queryClient = useQueryClient();
 
 const handleUpdate = async () => {
   await updateUserData();
   // Invalidates the cache and automatically refetches in the background
-  queryClient.invalidateQueries({ queryKey: ['userData'] });
+  queryClient.invalidateQueries({ queryKey: ["userData"] });
 };
-
 ```
 
 ### B. Configure Automatic Polling or Focus Refetching
@@ -477,11 +436,10 @@ Keep data fresh without user intervention:
 
 ```javascript
 const { data } = useQuery({
-  queryKey: ['liveStats'],
+  queryKey: ["liveStats"],
   queryFn: fetchStats,
   refetchInterval: 5000, // Refetch every 5 seconds
 });
-
 ```
 
 ---
@@ -495,14 +453,13 @@ Browsers often cache `GET` requests aggressively based on response headers or lo
 If using standard `fetch` or `axios`, pass headers to instruct the browser to bypass local caches:
 
 ```javascript
-fetch('/api/user-data', {
+fetch("/api/user-data", {
   headers: {
-    'Cache-Control': 'no-cache, no-store, must-revalidate',
-    'Pragma': 'no-cache',
-    'Expires': '0',
+    "Cache-Control": "no-cache, no-store, must-revalidate",
+    Pragma: "no-cache",
+    Expires: "0",
   },
 });
-
 ```
 
 ### B. Cache-Busting Query Parameters (Fallback Technique)
@@ -512,7 +469,6 @@ Append a unique timestamp or random string to the URL to force the browser to tr
 ```javascript
 const freshUrl = `/api/user-data?_t=${Date.now()}`;
 fetch(freshUrl);
-
 ```
 
 ---
@@ -543,12 +499,11 @@ When a write operation occurs on your backend (e.g., a database `UPDATE`), send 
 
 ```javascript
 // Example: Cloudflare Cache Purge API
-await fetch('https://api.cloudflare.com/client/v4/zones/ZONE_ID/purge_cache', {
-  method: 'POST',
-  headers: { 'Authorization': `Bearer ${process.env.CF_API_TOKEN}` },
-  body: JSON.stringify({ files: ['https://example.com/api/data'] }),
+await fetch("https://api.cloudflare.com/client/v4/zones/ZONE_ID/purge_cache", {
+  method: "POST",
+  headers: { Authorization: `Bearer ${process.env.CF_API_TOKEN}` },
+  body: JSON.stringify({ files: ["https://example.com/api/data"] }),
 });
-
 ```
 
 ---
@@ -563,7 +518,7 @@ When a `POST`, `PUT`, or `DELETE` request modifies data, explicitly delete or up
 
 ```javascript
 // Node.js Express route example
-app.post('/api/user/update', async (req, res) => {
+app.post("/api/user/update", async (req, res) => {
   await updateUserInDatabase(req.body);
 
   // Invalidate stale cache key
@@ -571,7 +526,6 @@ app.post('/api/user/update', async (req, res) => {
 
   res.json({ success: true });
 });
-
 ```
 
 ### B. Short TTL (Time-To-Live)
@@ -581,7 +535,6 @@ Always assign an expiration time to cached keys so stale data automatically expi
 ```javascript
 // Store in Redis with a 60-second expiration
 await redisClient.setEx(`user:${userId}`, 60, JSON.stringify(userData));
-
 ```
 
 ---
@@ -601,7 +554,7 @@ If stale data is critical to prevent (e.g., financial tickers, real-time chats, 
 
 ---
 
-Race conditions caused by rapid clicking occur when an earlier, slower API request finishes *after* a later, faster request—overwriting the UI with stale data.
+Race conditions caused by rapid clicking occur when an earlier, slower API request finishes _after_ a later, faster request—overwriting the UI with stale data.
 
 Here are the primary ways to solve this on both the **frontend** and **backend**.
 
@@ -630,24 +583,23 @@ async function handleFilterChange(newFilter) {
       signal: currentController.signal,
     });
     const data = await response.json();
-    
+
     // 3. Update UI state only if request completed successfully
     setProducts(data);
   } catch (error) {
-    if (error.name !== 'AbortError') {
-      console.error('Fetch error:', error);
+    if (error.name !== "AbortError") {
+      console.error("Fetch error:", error);
     }
     // AbortErrors are ignored because they are intentionally cancelled
   }
 }
-
 ```
 
 ### React Hook with Cleanup (`useEffect`)
 
 If filter changes trigger a state update:
 
-```jsx
+```js
 useEffect(() => {
   const controller = new AbortController();
 
@@ -655,13 +607,12 @@ useEffect(() => {
     .then((res) => res.json())
     .then((data) => setProducts(data))
     .catch((err) => {
-      if (err.name !== 'AbortError') setError(err);
+      if (err.name !== "AbortError") setError(err);
     });
 
   // Cleanup runs automatically when activeFilter changes or component unmounts
   return () => controller.abort();
 }, [activeFilter]);
-
 ```
 
 ---
@@ -673,16 +624,15 @@ Modern data-fetching libraries handle race conditions automatically out of the b
 - **Automatic Abort:** If the `queryKey` changes (e.g., from `['products', 'shoes']` to `['products', 'shirts']`), React Query cancels the previous fetch request automatically.
 - **Deduplication:** Repeated fast clicks on the exact same filter won't trigger duplicate network calls.
 
-```jsx
+```js
 // React Query automatically cancels stale queries when activeFilter updates
 const { data, isLoading } = useQuery({
-  queryKey: ['products', activeFilter],
+  queryKey: ["products", activeFilter],
   queryFn: ({ signal }) =>
     fetch(`/api/products?filter=${activeFilter}`, { signal }).then((res) =>
-      res.json()
+      res.json(),
     ),
 });
-
 ```
 
 ---
@@ -705,7 +655,6 @@ async function handleFilterChange(newFilter) {
     setProducts(data);
   }
 }
-
 ```
 
 ---
@@ -816,7 +765,7 @@ Do **not** allow each MFE team to build their own HTTP client logic. Instead, pu
 
 ### B. MFE Inter-Communication (Event Bus)
 
-To communicate state changes between isolated MFEs (e.g., *Cart MFE* updating when a user clicks "Add to Cart" inside *Product MFE*):
+To communicate state changes between isolated MFEs (e.g., _Cart MFE_ updating when a user clicks "Add to Cart" inside _Product MFE_):
 
 - Use **Custom Browser Events / Window Event Bus** or lightweight libraries like `pubsub-js` for pure client-side pub/sub messaging.
 - **Rule:** Never pass large API response payloads through custom events; pass minimalist event notifications/IDs (e.g., `{ type: 'CART_UPDATED', cartId: '123' }`), allowing the listening MFE to query its own cached API layer.
@@ -858,7 +807,7 @@ When a user loads a dashboard with components owned by 5 different MFE teams, le
 
 ### C. Circuit Breakers & Fallbacks
 
-If an upstream microservice fails (e.g., *Recommendations Service* goes down):
+If an upstream microservice fails (e.g., _Recommendations Service_ goes down):
 
 - The API Gateway / BFF short-circuits the request and returns a fallback/empty state.
 - The corresponding MFE renders a graceful UI fallback without crashing the entire Shell application.
@@ -867,9 +816,9 @@ If an upstream microservice fails (e.g., *Recommendations Service* goes down):
 
 ## 5. Senior Engineering Interview Answer (Condensed Summary)
 
-> *"To architect API communication for a micro-frontend app serving 1M users, I implement a **BFF (Backend-For-Frontend) / API Gateway pattern** behind an Edge CDN.
+> _"To architect API communication for a micro-frontend app serving 1M users, I implement a **BFF (Backend-For-Frontend) / API Gateway pattern** behind an Edge CDN.
 > On the frontend, we use a **centralized lightweight HTTP SDK** across all MFEs to enforce consistent interceptors, request deduplication, and auth sync. Cross-MFE state updates are handled via an asynchronous **Browser Event Bus** passing minimal event IDs rather than large payloads.
-> To protect backend systems at scale, we enforce**edge caching with `stale-while-revalidate**`, client-side caching using TanStack Query, unified sub-domain routing to eliminate CORS preflights, and circuit-breaker fallbacks so an individual MFE failure never takes down the entire application."*
+> To protect backend systems at scale, we enforce**edge caching with `stale-while-revalidate**`, client-side caching using TanStack Query, unified sub-domain routing to eliminate CORS preflights, and circuit-breaker fallbacks so an individual MFE failure never takes down the entire application."_
 
 Architect-Level Answer
 Question:
@@ -1077,7 +1026,7 @@ or
 React Window
 AG Grid Virtualization
 
- 1. Real-Time Widgets
+1.  Real-Time Widgets
 
 Avoid:
 
@@ -1090,7 +1039,7 @@ Server-Sent Events (SSE)
 
 Only changed data is pushed.
 
- 1. Fault Isolation
+1.  Fault Isolation
 
 One widget failure should not crash dashboard.
 
@@ -1104,7 +1053,7 @@ Revenue widget fails
 ↓
 Other 19 widgets work
 
- 1. Monitoring
+1.  Monitoring
 
 Track:
 
@@ -2298,13 +2247,13 @@ Track:
 
 | Feature             | Datadog | New Relic |
 | ------------------- | ------- | --------- |
-| APM                 | ✅       | ✅         |
-| RUM                 | ✅       | ✅         |
-| Logs                | ✅       | ✅         |
-| Infra Monitoring    | ✅       | ✅         |
-| Distributed Tracing | ✅       | ✅         |
-| Dashboards          | ✅       | ✅         |
-| OpenTelemetry       | ✅       | ✅         |
+| APM                 | ✅      | ✅        |
+| RUM                 | ✅      | ✅        |
+| Logs                | ✅      | ✅        |
+| Infra Monitoring    | ✅      | ✅        |
+| Distributed Tracing | ✅      | ✅        |
+| Dashboards          | ✅      | ✅        |
+| OpenTelemetry       | ✅      | ✅        |
 
 Both are commonly used enterprise observability platforms. Internal observability guidance also lists Datadog and New Relic as commercial APM options alongside OpenTelemetry-based stacks. [[persistent...epoint.com]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/Propeller%20Program/Batch%2023/Propeller%20group%204/Propeller_Team4/L-D/cloud-native-design/08-Observability.md?web=1), [[Persistent...P_20260306 | Word]](https://persistentsystems.sharepoint.com/sites/EIS-SE-UserExperience/_layouts/15/Doc.aspx?sourcedoc=%7B21E7DD10-27FE-46E8-A412-5F30413CDDF6%7D&file=Persistent%20Proposal%20for%20Garuda%20Aerospace%20RFP_20260306.docx&action=default&mobileredirect=true&DefaultItemOpen=1)
 
@@ -3336,13 +3285,13 @@ Here is a comprehensive breakdown of the key concepts, code implementations, and
 | **Environment**          | Built-in (Browsers, Node 18+)                                                  | Third-party library (`npm install axios`)          |
 | **JSON Parsing**         | Manual (`res.json()`)                                                          | Automatic (`res.data`)                             |
 | **HTTP Error Handling**  | Rejects **only** on network failure (404/500 are treated as resolved promises) | Rejects on any status code outside the `2xx` range |
-| **Interceptors**         | ❌ Requires custom wrapper functions                                            | ✅ Native request and response interceptors         |
+| **Interceptors**         | ❌ Requires custom wrapper functions                                           | ✅ Native request and response interceptors        |
 | **Request Cancellation** | Manual via `AbortController`                                                   | Built-in via `AbortController` / `CancelToken`     |
 | **Progress Monitoring**  | Native streams (Complex)                                                       | Native `onUploadProgress` / `onDownloadProgress`   |
 
 **Interview Script:**
 
-> *"While `fetch` works well for lightweight apps or Next.js server components, enterprise React applications prefer Axios because of request/response interceptors, automatic JSON transformation, centralized error handling, and simpler request cancellation."*
+> _"While `fetch` works well for lightweight apps or Next.js server components, enterprise React applications prefer Axios because of request/response interceptors, automatic JSON transformation, centralized error handling, and simpler request cancellation."_
 
 ---
 
@@ -3352,7 +3301,7 @@ When a component unmounts or a user rapidly changes filter parameters, pending H
 
 #### Using Native `AbortController` in `useEffect`
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -3396,7 +3345,7 @@ export function UserProfile({ userId }) {
 
 For live search inputs, combine **debouncing** with **request cancellation** to ensure only the latest search query reaches the UI.
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -3570,7 +3519,7 @@ export default apiClient;
 ### Scenario 1: "Dashboard with 20 Widgets calling APIs simultaneously"
 
 > **How to Answer in an Interview:**
-> *"For a dashboard with 20 widgets, I address network congestion, browser connection limits (max 6 connections per domain), and backend load using a six-part architecture strategy:"*
+> _"For a dashboard with 20 widgets, I address network congestion, browser connection limits (max 6 connections per domain), and backend load using a six-part architecture strategy:"_
 
 ```text
                              ┌───────────────────────────────┐
@@ -3613,7 +3562,7 @@ export default apiClient;
 >
 > 1. **Strict Timeouts:** Set request timeouts on individual widgets (e.g., 5 seconds) via `AbortController`.
 > 2. **Partial Rendering:** Render widgets as their respective promises resolve rather than waiting for `Promise.all()`.
-> 3. **Stale-While-Revalidate Fallback:** If an API call times out or fails, serve cached data from `localStorage` or TanStack Query cache while displaying a subtle *"Updated 10m ago"* indicator.
+> 3. **Stale-While-Revalidate Fallback:** If an API call times out or fails, serve cached data from `localStorage` or TanStack Query cache while displaying a subtle _"Updated 10m ago"_ indicator.
 > 4. **Circuit Breaker:** If a downstream service fails repeatedly, open the circuit immediately so subsequent requests fail fast without clogging network pipelines.
 
 ---
@@ -3622,7 +3571,7 @@ export default apiClient;
 
 ### 1. Azure Application Insights React Integration
 
-```tsx
+```js
 import { useEffect } from "react";
 import { ApplicationInsights } from "@microsoft/applicationinsights-web";
 import { ReactPlugin } from "@microsoft/applicationinsights-react-js";

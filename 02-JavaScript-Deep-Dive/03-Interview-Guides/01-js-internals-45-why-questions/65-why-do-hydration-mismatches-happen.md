@@ -26,7 +26,7 @@ The initial HTML differs.
 
 Better: Render deterministic initial content and move browser-only behavior into an effect when appropriate.
 
-```jsx
+```js
 function Component() {
   const [isBrowser, setIsBrowser] = useState(false);
 
@@ -37,4 +37,3 @@ function Component() {
   return <p>{isBrowser ? "Browser" : "Loading"}</p>;
 }
 ```
-

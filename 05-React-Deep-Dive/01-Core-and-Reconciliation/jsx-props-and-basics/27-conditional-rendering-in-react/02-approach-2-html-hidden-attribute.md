@@ -1,7 +1,7 @@
 ### **Approach 2: HTML **`hidden`** attribute**
 
 ```html
-<div hidden={!show}>
+<div hidden="{!show}">
   <UserForm />
 </div>
 ```
@@ -25,20 +25,15 @@ React uses component type, tree position, and keys to determine whether componen
 
 Example:
 
-```jsx
+```js
 function App() {
   const [role, setRole] = useState("admin");
 
   return (
     <>
-      {role === "admin"
-        ? <AdminDashboard />
-        : <UserDashboard />
-      }
+      {role === "admin" ? <AdminDashboard /> : <UserDashboard />}
 
-      <button onClick={() => setRole("user")}>
-        Switch Role
-      </button>
+      <button onClick={() => setRole("user")}>Switch Role</button>
     </>
   );
 }
@@ -53,7 +48,7 @@ When switching from `AdminDashboard` to `UserDashboard`:
 
 Now consider:
 
-```jsx
+```js
 function App() {
   const [role, setRole] = useState("admin");
 
@@ -61,9 +56,7 @@ function App() {
     <>
       <Dashboard role={role} />
 
-      <button onClick={() => setRole("user")}>
-        Switch Role
-      </button>
+      <button onClick={() => setRole("user")}>Switch Role</button>
     </>
   );
 }
@@ -88,7 +81,7 @@ We need to handle four states:
 
 ### **Implementation**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function ProductPage() {
@@ -105,7 +98,7 @@ function ProductPage() {
         setError(null);
 
         const response = await fetch("/api/products", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -149,10 +142,8 @@ function ProductPage() {
 
   return (
     <div>
-      {products.map(product => (
-        <div key={product.id}>
-          {product.name}
-        </div>
+      {products.map((product) => (
+        <div key={product.id}>{product.name}</div>
       ))}
     </div>
   );
@@ -195,13 +186,15 @@ Use `switch` when there are multiple mutually exclusive conditions.
 **Nested ternary:**
 
 ```javascript
-const content = loading
-  ? <Loader />
-  : error
-    ? <Error />
-    : empty
-      ? <Empty />
-      : <ProductList />;
+const content = loading ? (
+  <Loader />
+) : error ? (
+  <Error />
+) : empty ? (
+  <Empty />
+) : (
+  <ProductList />
+);
 ```
 
 This becomes difficult to maintain as conditions grow.
@@ -238,10 +231,10 @@ const [status, setStatus] = useState("loading");
 Instead of maintaining multiple Boolean variables such as:
 
 ```javascript
-isLoading
-isError
-isEmpty
-isSuccess
+isLoading;
+isError;
+isEmpty;
+isSuccess;
 ```
 
 This reduces the possibility of contradictory states, such as `isLoading === true` and `isSuccess === true`.
@@ -262,7 +255,7 @@ We can use a permission-based approach.
 const permissions = {
   admin: ["view", "edit", "delete"],
   manager: ["view", "edit"],
-  employee: ["view"]
+  employee: ["view"],
 };
 
 function ProductActions({ role }) {
@@ -270,17 +263,11 @@ function ProductActions({ role }) {
 
   return (
     <div>
-      {allowedPermissions.includes("view") && (
-        <button>View</button>
-      )}
+      {allowedPermissions.includes("view") && <button>View</button>}
 
-      {allowedPermissions.includes("edit") && (
-        <button>Edit</button>
-      )}
+      {allowedPermissions.includes("edit") && <button>Edit</button>}
 
-      {allowedPermissions.includes("delete") && (
-        <button>Delete</button>
-      )}
+      {allowedPermissions.includes("delete") && <button>Delete</button>}
     </div>
   );
 }
@@ -331,11 +318,7 @@ function App() {
 function App() {
   const isVisible = false;
 
-  return (
-    <div>
-      {isVisible && <UserProfile />}
-    </div>
-  );
+  return <div>{isVisible && <UserProfile />}</div>;
 }
 ```
 
@@ -362,7 +345,7 @@ Consider:
 function UserList({ users }) {
   return (
     <div>
-      {users.map(user => (
+      {users.map((user) => (
         <UserCard key={user.id} user={user} />
       ))}
     </div>
@@ -380,8 +363,8 @@ Suppose the list contains:
 [
   { id: 1, name: "A" },
   { id: 2, name: "B" },
-  { id: 3, name: "C" }
-]
+  { id: 3, name: "C" },
+];
 ```
 
 If user B is removed:
@@ -394,9 +377,7 @@ If user B is removed:
 ### **What happens when using array indexes as keys?**
 
 ```javascript
-users.map((user, index) => (
-  <UserCard key={index} user={user} />
-))
+users.map((user, index) => <UserCard key={index} user={user} />);
 ```
 
 Suppose the first user is removed.

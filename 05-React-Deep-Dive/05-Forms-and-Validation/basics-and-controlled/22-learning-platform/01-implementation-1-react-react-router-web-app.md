@@ -37,7 +37,11 @@ export const DOCS_SECTIONS = [
         name: "React & State",
         items: [
           { slug: "react-guide", title: "React Guide", readTime: "45 min" },
-          { slug: "react-performance", title: "React Performance & Internals", readTime: "50 min" },
+          {
+            slug: "react-performance",
+            title: "React Performance & Internals",
+            readTime: "50 min",
+          },
           {
             slug: "react-19-patterns",
             title: "React — React 19 & Patterns",
@@ -50,7 +54,7 @@ export const DOCS_SECTIONS = [
               "React Performance & Internals",
               "React 19 & Patterns",
               "React Interview Questions",
-              "React Tricky Questions"
+              "React Tricky Questions",
             ],
             sections: [
               {
@@ -62,19 +66,19 @@ export const DOCS_SECTIONS = [
                   {
                     id: "compound-components",
                     title: "15.1 Compound Components",
-                    body: "A compound component is a set of components used together, like <select> and <option> in HTML. The parent (Tabs) holds the state and shares it through Context, so the caller never passes activeTab around and can arrange Tabs.Tab and Tabs.Panel in any markup."
+                    body: "A compound component is a set of components used together, like <select> and <option> in HTML. The parent (Tabs) holds the state and shares it through Context, so the caller never passes activeTab around and can arrange Tabs.Tab and Tabs.Panel in any markup.",
                   },
                   {
                     id: "render-props",
                     title: "15.2 Render Props",
-                    body: "A technique for sharing code between React components using a prop whose value is a function."
+                    body: "A technique for sharing code between React components using a prop whose value is a function.",
                   },
                   {
                     id: "custom-hooks",
                     title: "15.3 Custom Hook Pattern",
-                    body: "Extract component logic into reusable functions that can call other built-in React hooks."
-                  }
-                ]
+                    body: "Extract component logic into reusable functions that can call other built-in React hooks.",
+                  },
+                ],
               },
               {
                 id: "react-19-features",
@@ -84,33 +88,44 @@ export const DOCS_SECTIONS = [
                   {
                     id: "react-compiler",
                     title: "16.1 React Compiler (stable)",
-                    body: "An optimizing compiler that automatically memoizes values and functions without manual useMemo/useCallback."
+                    body: "An optimizing compiler that automatically memoizes values and functions without manual useMemo/useCallback.",
                   },
                   {
                     id: "actions-useactionstate",
                     title: "16.2 Actions and useActionState",
-                    body: "Simplifies asynchronous transitions and pending state management for forms and mutative operations."
-                  }
-                ]
-              }
-            ]
+                    body: "Simplifies asynchronous transitions and pending state management for forms and mutative operations.",
+                  },
+                ],
+              },
+            ],
           },
-          { slug: "react-interview-questions", title: "React Interview Questions", readTime: "35 min" },
-          { slug: "react-tricky-questions", title: "React Tricky Questions", readTime: "40 min" },
+          {
+            slug: "react-interview-questions",
+            title: "React Interview Questions",
+            readTime: "35 min",
+          },
+          {
+            slug: "react-tricky-questions",
+            title: "React Tricky Questions",
+            readTime: "40 min",
+          },
           { slug: "nextjs-rsc", title: "Next.js & RSC", readTime: "55 min" },
           { slug: "react-router", title: "React Router", readTime: "30 min" },
-          { slug: "global-state", title: "Global State Management", readTime: "45 min" }
-        ]
-      }
-    ]
-  }
+          {
+            slug: "global-state",
+            title: "Global State Management",
+            readTime: "45 min",
+          },
+        ],
+      },
+    ],
+  },
 ];
-
 ```
 
 #### 4. Shared Shell Layout (`src/components/Layout.jsx`)
 
-```jsx
+```js
 import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
@@ -121,7 +136,10 @@ export default function Layout() {
   return (
     <div className="flex h-screen w-full bg-[#fcfbf7] text-[#2c3330] antialiased overflow-hidden">
       {/* Dark Navigation Sidebar */}
-      <Sidebar isOpen={isSidebarOpen} onToggle={() => setSidebarOpen(!isSidebarOpen)} />
+      <Sidebar
+        isOpen={isSidebarOpen}
+        onToggle={() => setSidebarOpen(!isSidebarOpen)}
+      />
 
       {/* Main Content Area */}
       <main className="flex-1 overflow-y-auto flex justify-center px-6 lg:px-12 py-10">
@@ -132,15 +150,21 @@ export default function Layout() {
     </div>
   );
 }
-
 ```
 
 #### 5. Sidebar Navigation Component (`src/components/Sidebar.jsx`)
 
-```jsx
+```js
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { BookOpen, Search, ChevronDown, ChevronRight, LogIn, ExternalLink } from "lucide-react";
+import {
+  BookOpen,
+  Search,
+  ChevronDown,
+  ChevronRight,
+  LogIn,
+  ExternalLink,
+} from "lucide-react";
 import { DOCS_SECTIONS } from "../data/docsData";
 
 export default function Sidebar({ isOpen, onToggle }) {
@@ -163,7 +187,11 @@ export default function Sidebar({ isOpen, onToggle }) {
           <div className="w-7 h-7 rounded bg-[#234338] text-[#9ae6b4] flex items-center justify-center font-bold text-sm">
             P
           </div>
-          {isOpen && <span className="font-serif font-bold text-lg text-[#f4efe6]">PrepHub</span>}
+          {isOpen && (
+            <span className="font-serif font-bold text-lg text-[#f4efe6]">
+              PrepHub
+            </span>
+          )}
         </div>
         <button
           onClick={onToggle}
@@ -218,11 +246,15 @@ export default function Sidebar({ isOpen, onToggle }) {
                   <div className="pl-2 space-y-3">
                     {sec.subcategories.map((sub) => (
                       <div key={sub.name}>
-                        <div className="px-3 py-1 text-xs text-[#5e746c] font-medium">{sub.name}</div>
+                        <div className="px-3 py-1 text-xs text-[#5e746c] font-medium">
+                          {sub.name}
+                        </div>
                         <ul className="space-y-0.5">
                           {sub.items
                             .filter((item) =>
-                              item.title.toLowerCase().includes(searchQuery.toLowerCase())
+                              item.title
+                                .toLowerCase()
+                                .includes(searchQuery.toLowerCase()),
                             )
                             .map((item) => (
                               <li key={item.slug}>
@@ -257,8 +289,12 @@ export default function Sidebar({ isOpen, onToggle }) {
             <div className="flex justify-between px-2 pt-1 border-t border-[#14201b]">
               <span>v2.0.4</span>
               <div className="space-x-2">
-                <a href="#privacy" className="hover:underline">Privacy</a>
-                <a href="#terms" className="hover:underline">Terms</a>
+                <a href="#privacy" className="hover:underline">
+                  Privacy
+                </a>
+                <a href="#terms" className="hover:underline">
+                  Terms
+                </a>
               </div>
             </div>
           </div>
@@ -267,12 +303,11 @@ export default function Sidebar({ isOpen, onToggle }) {
     </aside>
   );
 }
-
 ```
 
 #### 6. Table of Contents Component (`src/components/TableOfContents.jsx`)
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 export default function TableOfContents({ sections }) {
@@ -286,7 +321,7 @@ export default function TableOfContents({ sections }) {
           setActiveId(visible.target.id);
         }
       },
-      { rootMargin: "0px 0px -60% 0px" }
+      { rootMargin: "0px 0px -60% 0px" },
     );
 
     sections.forEach((sec) => {
@@ -303,7 +338,9 @@ export default function TableOfContents({ sections }) {
 
   return (
     <div className="sticky top-10 space-y-3 text-xs w-64 pl-6 border-l border-[#e7e3d8]">
-      <div className="font-semibold text-xs tracking-wider text-[#54625b] uppercase">On this page</div>
+      <div className="font-semibold text-xs tracking-wider text-[#54625b] uppercase">
+        On this page
+      </div>
       <ul className="space-y-1.5 text-[#6c7d75]">
         {sections.map((sec) => (
           <React.Fragment key={sec.id}>
@@ -322,7 +359,9 @@ export default function TableOfContents({ sections }) {
                 <a
                   href={`#${sub.id}`}
                   className={`block truncate hover:text-[#183127] ${
-                    activeId === sub.id ? "font-bold text-[#183127] border-l-2 border-[#183127] pl-1.5" : ""
+                    activeId === sub.id
+                      ? "font-bold text-[#183127] border-l-2 border-[#183127] pl-1.5"
+                      : ""
                   }`}
                 >
                   {sub.title}
@@ -335,12 +374,11 @@ export default function TableOfContents({ sections }) {
     </div>
   );
 }
-
 ```
 
 #### 7. Dynamic Doc Viewer Page (`src/pages/DocViewer.jsx`)
 
-```jsx
+```js
 import React, { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Clock, CheckCircle, ExternalLink } from "lucide-react";
@@ -353,14 +391,17 @@ export default function DocViewer() {
 
   // Flatten and lookup active document
   const currentDoc = DOCS_SECTIONS.flatMap((c) =>
-    c.subcategories.flatMap((s) => s.items)
+    c.subcategories.flatMap((s) => s.items),
   ).find((item) => item.slug === slug);
 
   if (!currentDoc) {
     return (
       <div className="py-16 text-center">
         <h2 className="text-xl font-bold">Document not found</h2>
-        <Link to="/docs/react-19-patterns" className="text-emerald-700 underline mt-2 block">
+        <Link
+          to="/docs/react-19-patterns"
+          className="text-emerald-700 underline mt-2 block"
+        >
           Return to React 19 Patterns
         </Link>
       </div>
@@ -374,7 +415,8 @@ export default function DocViewer() {
         {/* Breadcrumb & Metadata */}
         <div className="space-y-3">
           <div className="text-xs text-[#72857e]">
-            <span>Front End</span> / <span className="text-[#3b4742]">React & State</span>
+            <span>Front End</span> /{" "}
+            <span className="text-[#3b4742]">React & State</span>
           </div>
 
           <div className="flex items-center gap-4 text-xs text-[#72857e]">
@@ -385,7 +427,9 @@ export default function DocViewer() {
               onClick={() => setCompleted(!completed)}
               className="flex items-center gap-1 hover:text-[#183127]"
             >
-              <CheckCircle className={`w-3.5 h-3.5 ${completed ? "text-emerald-600 fill-emerald-100" : ""}`} />
+              <CheckCircle
+                className={`w-3.5 h-3.5 ${completed ? "text-emerald-600 fill-emerald-100" : ""}`}
+              />
               <span>{completed ? "Completed" : "Mark Complete"}</span>
             </button>
             {currentDoc.officialDocs && (
@@ -407,13 +451,17 @@ export default function DocViewer() {
         </h1>
 
         {currentDoc.subtitle && (
-          <p className="text-base text-[#52635c] leading-relaxed">{currentDoc.subtitle}</p>
+          <p className="text-base text-[#52635c] leading-relaxed">
+            {currentDoc.subtitle}
+          </p>
         )}
 
         {/* Series Nav links */}
         {currentDoc.series && (
           <div className="text-xs text-[#72857e] pt-1">
-            <span className="font-medium text-[#404f49]">Part of the React series:</span>{" "}
+            <span className="font-medium text-[#404f49]">
+              Part of the React series:
+            </span>{" "}
             {currentDoc.series.map((title, i) => (
               <span key={title}>
                 <a href="#series" className="text-[#2d594b] hover:underline">
@@ -430,13 +478,21 @@ export default function DocViewer() {
         {/* Render Doc Sections */}
         {currentDoc.sections?.map((section) => (
           <section key={section.id} id={section.id} className="space-y-4 pt-4">
-            <h2 className="text-2xl font-serif font-bold text-[#1f2d27]">{section.title}</h2>
-            <p className="text-sm text-[#46544e] leading-relaxed">{section.content}</p>
+            <h2 className="text-2xl font-serif font-bold text-[#1f2d27]">
+              {section.title}
+            </h2>
+            <p className="text-sm text-[#46544e] leading-relaxed">
+              {section.content}
+            </p>
 
             {section.subsections?.map((sub) => (
               <div key={sub.id} id={sub.id} className="space-y-2 pt-3">
-                <h3 className="text-lg font-serif font-semibold text-[#24362f]">{sub.title}</h3>
-                <p className="text-sm text-[#4b5953] leading-relaxed">{sub.body}</p>
+                <h3 className="text-lg font-serif font-semibold text-[#24362f]">
+                  {sub.title}
+                </h3>
+                <p className="text-sm text-[#4b5953] leading-relaxed">
+                  {sub.body}
+                </p>
               </div>
             ))}
           </section>
@@ -452,12 +508,11 @@ export default function DocViewer() {
     </div>
   );
 }
-
 ```
 
 #### 8. Application Router Root (`src/App.jsx`)
 
-```jsx
+```js
 import React from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
@@ -468,15 +523,16 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route index element={<Navigate to="/docs/react-19-patterns" replace />} />
+          <Route
+            index
+            element={<Navigate to="/docs/react-19-patterns" replace />}
+          />
           <Route path="docs/:slug" element={<DocViewer />} />
         </Route>
       </Routes>
     </BrowserRouter>
   );
 }
-
 ```
 
 ---
-

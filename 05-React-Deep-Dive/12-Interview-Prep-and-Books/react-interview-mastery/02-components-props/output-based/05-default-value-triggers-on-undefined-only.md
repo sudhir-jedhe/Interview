@@ -1,7 +1,7 @@
 # What Happens Here?
 
-```jsx
-function Card({ title = 'Untitled' }) {
+```js
+function Card({ title = "Untitled" }) {
   return <h2>{title}</h2>;
 }
 

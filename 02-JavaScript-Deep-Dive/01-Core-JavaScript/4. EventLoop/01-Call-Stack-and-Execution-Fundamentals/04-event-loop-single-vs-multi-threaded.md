@@ -353,7 +353,7 @@ After await
 
 Each of these approaches is designed to handle asynchronous tasks, and their interaction with the event loop ensures that JavaScript remains non-blocking and responsive.
 
-********************************
+---
 
 # **JavaScript Event Loop — Complete Review and Senior Interview Notes**
 
@@ -775,7 +775,7 @@ Why?
 
 ### **Real-world React API example**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function UserList() {
@@ -909,8 +909,8 @@ Synchronous code runs first, followed by Promise microtasks, then the timer task
 **Question 2. What is the output?**
 
 Promise.resolve().then(() => {\
-  console.log("A");\
-  Promise.resolve().then(() => console.log("B"));\
+ console.log("A");\
+ Promise.resolve().then(() => console.log("B"));\
 });\
 \
 Promise.resolve().then(() => console.log("C"));
@@ -924,8 +924,8 @@ The first Promise callback queues B behind the already queued C microtask.
 console.log("Start");\
 \
 async function test() {\
-  console.log("Inside");\
-  return "Done";\
+ console.log("Inside");\
+ return "Done";\
 }\
 \
 test().then(console.log);\
@@ -940,8 +940,8 @@ The async function body runs synchronously until completion. Its returned Promis
 console.log("A");\
 \
 queueMicrotask(() => {\
-  console.log("B");\
-  queueMicrotask(() => console.log("C"));\
+ console.log("B");\
+ queueMicrotask(() => console.log("C"));\
 });\
 \
 queueMicrotask(() => console.log("D"));\
@@ -980,4 +980,4 @@ Reset answers
 6. React state batching and asynchronous API updates.
 7. Web Workers and main-thread performance.
 
-**Final recommendation:** Your `event loop.md` is a good fundamentals chapter. Keep it as the introductory explanation and use your previous `custom event loop simulation.md` as the advanced implementation chapter. Together, they cover both conceptual understanding and practical implementation. 
+**Final recommendation:** Your `event loop.md` is a good fundamentals chapter. Keep it as the introductory explanation and use your previous `custom event loop simulation.md` as the advanced implementation chapter. Together, they cover both conceptual understanding and practical implementation.

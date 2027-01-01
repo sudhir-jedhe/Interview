@@ -1,35 +1,25 @@
 # Event Delegation Example (Table Rows)
 
-```jsx
+```js
 function UserTable() {
-
   const users = [
     { id: 1, name: "Sudhir" },
-    { id: 2, name: "John" }
+    { id: 2, name: "John" },
   ];
 
-  const handleTableClick =
-    (e) => {
+  const handleTableClick = (e) => {
+    const row = e.target.closest("tr");
 
-      const row =
-        e.target.closest("tr");
+    if (!row) return;
 
-      if (!row) return;
-
-      console.log(
-        "Selected:",
-        row.dataset.userid
-      );
-    };
+    console.log("Selected:", row.dataset.userid);
+  };
 
   return (
     <table onClick={handleTableClick}>
       <tbody>
-        {users.map(user => (
-          <tr
-            key={user.id}
-            data-userid={user.id}
-          >
+        {users.map((user) => (
+          <tr key={user.id} data-userid={user.id}>
             <td>{user.name}</td>
           </tr>
         ))}
@@ -39,5 +29,4 @@ function UserTable() {
 }
 ```
 
-***
-
+---

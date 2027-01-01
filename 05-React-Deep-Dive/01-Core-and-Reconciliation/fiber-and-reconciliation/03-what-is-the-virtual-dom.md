@@ -31,8 +31,8 @@ The **Virtual DOM** works by comparing its in-memory representation with the act
 
 Here’s a simple example of how the Virtual DOM works in React:
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function Counter() {
   const [count, setCount] = useState(0);
@@ -82,13 +82,13 @@ export default Counter;
 
 ### Virtual DOM vs Real DOM
 
-| **Feature**                | **Virtual DOM**                          | **Real DOM**                            |
-|----------------------------|------------------------------------------|-----------------------------------------|
-| **Representation**          | In-memory representation of the DOM     | Actual DOM on the browser              |
-| **Performance**             | More efficient, only updates changed parts| Can be slower due to frequent re-renders|
-| **Update Frequency**        | Updates only when necessary (diffing)    | Updates the whole DOM even for small changes |
-| **Re-rendering**            | Minimizes re-rendering, applying only the minimal changes | Can lead to full re-renders of the page |
-| **Libraries/Frameworks**    | Used by React, Vue, etc.                 | Native browser DOM manipulation        |
+| **Feature**              | **Virtual DOM**                                           | **Real DOM**                                 |
+| ------------------------ | --------------------------------------------------------- | -------------------------------------------- |
+| **Representation**       | In-memory representation of the DOM                       | Actual DOM on the browser                    |
+| **Performance**          | More efficient, only updates changed parts                | Can be slower due to frequent re-renders     |
+| **Update Frequency**     | Updates only when necessary (diffing)                     | Updates the whole DOM even for small changes |
+| **Re-rendering**         | Minimizes re-rendering, applying only the minimal changes | Can lead to full re-renders of the page      |
+| **Libraries/Frameworks** | Used by React, Vue, etc.                                  | Native browser DOM manipulation              |
 
 ### Conclusion
 

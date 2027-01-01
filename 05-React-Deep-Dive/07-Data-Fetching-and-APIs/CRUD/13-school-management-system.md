@@ -2,13 +2,13 @@ Here is a complete, production-structured **Full-Stack School Management System*
 
 ### Implemented Architecture & Capabilities
 
-* **FR-1 RBAC & Authentication:** 4-role login (**Admin**, **Teacher**, **Student**, **Parent**) with one-click demo accounts, protected role-based views, and NFR-1 automatic inactivity session timeout (15 minutes).
-* **FR-2 Student Information System (SIS):** Admin student enrollment, editing, archiving, class/section allocation, and NFR-1 role-based data masking (medical notes, guardian phone numbers, and fee balances are hidden from unauthorized student accounts).
-* **FR-3 Attendance Management:** Teacher interactive roll-call checklist (`Present`, `Absent`, `Late`, `Excused`) and Student/Parent monthly calendar attendance heatmap with percentage analytics.
-* **FR-4 Academics, Timetables & Gradebook:** Interactive period timetable grid, Assignment posting & submission tracking, Teacher exam marks entry with automatic GPA/percentage calculation, NFR-4 `localStorage` offline draft resilience, and NFR-3 `@media print` A4 Report Card / Fee Receipt generation.
-* **FR-5 Fee & Finance Management:** Admin fee invoice generation (`Tuition`, `Transport`, `Lab`) and Parent/Student due tracking with one-click payment settlement and printable receipts.
-* **FR-6 Notice Board & Direct Messaging:** Role/grade-filtered circulars with XSS input sanitization and a Teacher–Parent progress messaging portal.
-* **NFR-2 Scalability:** `React.lazy` + `Suspense` code splitting per role module and paginated student/ledger directories.
+- **FR-1 RBAC & Authentication:** 4-role login (**Admin**, **Teacher**, **Student**, **Parent**) with one-click demo accounts, protected role-based views, and NFR-1 automatic inactivity session timeout (15 minutes).
+- **FR-2 Student Information System (SIS):** Admin student enrollment, editing, archiving, class/section allocation, and NFR-1 role-based data masking (medical notes, guardian phone numbers, and fee balances are hidden from unauthorized student accounts).
+- **FR-3 Attendance Management:** Teacher interactive roll-call checklist (`Present`, `Absent`, `Late`, `Excused`) and Student/Parent monthly calendar attendance heatmap with percentage analytics.
+- **FR-4 Academics, Timetables & Gradebook:** Interactive period timetable grid, Assignment posting & submission tracking, Teacher exam marks entry with automatic GPA/percentage calculation, NFR-4 `localStorage` offline draft resilience, and NFR-3 `@media print` A4 Report Card / Fee Receipt generation.
+- **FR-5 Fee & Finance Management:** Admin fee invoice generation (`Tuition`, `Transport`, `Lab`) and Parent/Student due tracking with one-click payment settlement and printable receipts.
+- **FR-6 Notice Board & Direct Messaging:** Role/grade-filtered circulars with XSS input sanitization and a Teacher–Parent progress messaging portal.
+- **NFR-2 Scalability:** `React.lazy` + `Suspense` code splitting per role module and paginated student/ledger directories.
 
 ---
 
@@ -62,233 +62,334 @@ school-management-system/
     "jsonwebtoken": "^9.0.2"
   }
 }
-
 ```
 
 #### 2. `backend/server.js`
 
 ```javascript
-import express from 'express';
-import cors from 'cors';
-import crypto from 'crypto';
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
+import express from "express";
+import cors from "cors";
+import crypto from "crypto";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 const app = express();
 const PORT = 5000;
-const JWT_SECRET = process.env.JWT_SECRET || 'edusphere-sms-jwt-secret-2026';
+const JWT_SECRET = process.env.JWT_SECRET || "edusphere-sms-jwt-secret-2026";
 
 app.use(cors());
 app.use(express.json());
 
 // Basic XSS sanitizer (NFR-1)
 const clean = (val) =>
-  typeof val === 'string' ? val.replace(/[<>]/g, '').trim() : val;
+  typeof val === "string" ? val.replace(/[<>]/g, "").trim() : val;
 
 // Seeded Users across all 4 RBAC roles (FR-1)
-const passwordHash = bcrypt.hashSync('School@123', 10);
+const passwordHash = bcrypt.hashSync("School@123", 10);
 const users = [
-  { id: 'u-admin', name: 'Dr. Meera Deshmukh', email: 'admin@school.edu', role: 'Admin', passwordHash },
-  { id: 'u-teacher', name: 'Prof. Rajesh Kulkarni', email: 'teacher@school.edu', role: 'Teacher', passwordHash, subject: 'Mathematics' },
-  { id: 'u-student', name: 'Aarav Sharma', email: 'student@school.edu', role: 'Student', passwordHash, studentId: 'stu-1' },
-  { id: 'u-parent', name: 'Vikram Sharma', email: 'parent@school.edu', role: 'Parent', passwordHash, childStudentId: 'stu-1' },
+  {
+    id: "u-admin",
+    name: "Dr. Meera Deshmukh",
+    email: "admin@school.edu",
+    role: "Admin",
+    passwordHash,
+  },
+  {
+    id: "u-teacher",
+    name: "Prof. Rajesh Kulkarni",
+    email: "teacher@school.edu",
+    role: "Teacher",
+    passwordHash,
+    subject: "Mathematics",
+  },
+  {
+    id: "u-student",
+    name: "Aarav Sharma",
+    email: "student@school.edu",
+    role: "Student",
+    passwordHash,
+    studentId: "stu-1",
+  },
+  {
+    id: "u-parent",
+    name: "Vikram Sharma",
+    email: "parent@school.edu",
+    role: "Parent",
+    passwordHash,
+    childStudentId: "stu-1",
+  },
 ];
 
 // Student Information System records (FR-2)
 let students = [
   {
-    id: 'stu-1',
-    rollNo: '10A-01',
-    name: 'Aarav Sharma',
-    grade: 'Grade 10',
-    section: 'A',
-    academicYear: '2026-2027',
-    guardianName: 'Vikram Sharma',
-    guardianPhone: '+91 98220 11402',
-    emergencyContact: '+91 98220 11409',
-    address: '402 Green Park, Wakad, Pune',
-    medicalNotes: 'Mild peanut allergy; carries antihistamine.',
-    documents: ['Birth_Certificate.pdf', 'Transfer_Cert.pdf'],
+    id: "stu-1",
+    rollNo: "10A-01",
+    name: "Aarav Sharma",
+    grade: "Grade 10",
+    section: "A",
+    academicYear: "2026-2027",
+    guardianName: "Vikram Sharma",
+    guardianPhone: "+91 98220 11402",
+    emergencyContact: "+91 98220 11409",
+    address: "402 Green Park, Wakad, Pune",
+    medicalNotes: "Mild peanut allergy; carries antihistamine.",
+    documents: ["Birth_Certificate.pdf", "Transfer_Cert.pdf"],
     archived: false,
   },
   {
-    id: 'stu-2',
-    rollNo: '10A-02',
-    name: 'Diya Nair',
-    grade: 'Grade 10',
-    section: 'A',
-    academicYear: '2026-2027',
-    guardianName: 'Suresh Nair',
-    guardianPhone: '+91 97654 88921',
-    emergencyContact: '+91 97654 88922',
-    address: '14 Palm Meadows, Baner, Pune',
-    medicalNotes: 'None',
-    documents: ['ID_Proof.pdf'],
+    id: "stu-2",
+    rollNo: "10A-02",
+    name: "Diya Nair",
+    grade: "Grade 10",
+    section: "A",
+    academicYear: "2026-2027",
+    guardianName: "Suresh Nair",
+    guardianPhone: "+91 97654 88921",
+    emergencyContact: "+91 97654 88922",
+    address: "14 Palm Meadows, Baner, Pune",
+    medicalNotes: "None",
+    documents: ["ID_Proof.pdf"],
     archived: false,
   },
   {
-    id: 'stu-3',
-    rollNo: '10B-01',
-    name: 'Kabir Joshi',
-    grade: 'Grade 10',
-    section: 'B',
-    academicYear: '2026-2027',
-    guardianName: 'Anil Joshi',
-    guardianPhone: '+91 99210 44312',
-    emergencyContact: '+91 99210 44315',
-    address: '88 Riverdale, Aundh, Pune',
-    medicalNotes: 'Asthma inhaler during sports.',
-    documents: ['Medical_Clearance.pdf'],
+    id: "stu-3",
+    rollNo: "10B-01",
+    name: "Kabir Joshi",
+    grade: "Grade 10",
+    section: "B",
+    academicYear: "2026-2027",
+    guardianName: "Anil Joshi",
+    guardianPhone: "+91 99210 44312",
+    emergencyContact: "+91 99210 44315",
+    address: "88 Riverdale, Aundh, Pune",
+    medicalNotes: "Asthma inhaler during sports.",
+    documents: ["Medical_Clearance.pdf"],
     archived: false,
   },
 ];
 
 // Attendance Records (FR-3)
 let attendance = [
-  { id: 'att-1', studentId: 'stu-1', date: '2026-12-01', status: 'Present' },
-  { id: 'att-2', studentId: 'stu-1', date: '2026-12-02', status: 'Present' },
-  { id: 'att-3', studentId: 'stu-1', date: '2026-12-03', status: 'Late' },
-  { id: 'att-4', studentId: 'stu-1', date: '2026-12-04', status: 'Present' },
-  { id: 'att-5', studentId: 'stu-1', date: '2026-12-05', status: 'Absent' },
-  { id: 'att-6', studentId: 'stu-1', date: '2026-12-08', status: 'Present' },
-  { id: 'att-7', studentId: 'stu-1', date: '2026-12-09', status: 'Present' },
-  { id: 'att-8', studentId: 'stu-1', date: '2026-12-10', status: 'Excused' },
-  { id: 'att-9', studentId: 'stu-1', date: '2026-12-11', status: 'Present' },
-  { id: 'att-10', studentId: 'stu-1', date: '2026-12-14', status: 'Present' },
+  { id: "att-1", studentId: "stu-1", date: "2026-12-01", status: "Present" },
+  { id: "att-2", studentId: "stu-1", date: "2026-12-02", status: "Present" },
+  { id: "att-3", studentId: "stu-1", date: "2026-12-03", status: "Late" },
+  { id: "att-4", studentId: "stu-1", date: "2026-12-04", status: "Present" },
+  { id: "att-5", studentId: "stu-1", date: "2026-12-05", status: "Absent" },
+  { id: "att-6", studentId: "stu-1", date: "2026-12-08", status: "Present" },
+  { id: "att-7", studentId: "stu-1", date: "2026-12-09", status: "Present" },
+  { id: "att-8", studentId: "stu-1", date: "2026-12-10", status: "Excused" },
+  { id: "att-9", studentId: "stu-1", date: "2026-12-11", status: "Present" },
+  { id: "att-10", studentId: "stu-1", date: "2026-12-14", status: "Present" },
 ];
 
 // Timetable, Assignments & Grades (FR-4)
 const timetable = [
-  { id: 'tt-1', day: 'Monday', period: '09:00 - 09:50', subject: 'Mathematics', room: 'Room 204', teacher: 'Prof. Rajesh Kulkarni', grade: 'Grade 10' },
-  { id: 'tt-2', day: 'Monday', period: '10:00 - 10:50', subject: 'Physics', room: 'Lab 2', teacher: 'Dr. Kavita Rao', grade: 'Grade 10' },
-  { id: 'tt-3', day: 'Tuesday', period: '09:00 - 09:50', subject: 'Computer Science', room: 'IT Lab 1', teacher: 'Mr. Siddharth Menon', grade: 'Grade 10' },
-  { id: 'tt-4', day: 'Wednesday', period: '11:00 - 11:50', subject: 'English Literature', room: 'Room 108', teacher: 'Ms. Neha Verma', grade: 'Grade 10' },
+  {
+    id: "tt-1",
+    day: "Monday",
+    period: "09:00 - 09:50",
+    subject: "Mathematics",
+    room: "Room 204",
+    teacher: "Prof. Rajesh Kulkarni",
+    grade: "Grade 10",
+  },
+  {
+    id: "tt-2",
+    day: "Monday",
+    period: "10:00 - 10:50",
+    subject: "Physics",
+    room: "Lab 2",
+    teacher: "Dr. Kavita Rao",
+    grade: "Grade 10",
+  },
+  {
+    id: "tt-3",
+    day: "Tuesday",
+    period: "09:00 - 09:50",
+    subject: "Computer Science",
+    room: "IT Lab 1",
+    teacher: "Mr. Siddharth Menon",
+    grade: "Grade 10",
+  },
+  {
+    id: "tt-4",
+    day: "Wednesday",
+    period: "11:00 - 11:50",
+    subject: "English Literature",
+    room: "Room 108",
+    teacher: "Ms. Neha Verma",
+    grade: "Grade 10",
+  },
 ];
 
 let assignments = [
   {
-    id: 'asg-1',
-    title: 'Quadratic Equations Problem Set #4',
-    subject: 'Mathematics',
-    grade: 'Grade 10',
-    dueDate: '2026-12-20',
-    attachmentName: 'Quadratics_Worksheet.pdf',
-    submissions: [{ studentId: 'stu-2', fileName: 'Diya_Sol.pdf', submittedAt: '2026-12-13' }],
+    id: "asg-1",
+    title: "Quadratic Equations Problem Set #4",
+    subject: "Mathematics",
+    grade: "Grade 10",
+    dueDate: "2026-12-20",
+    attachmentName: "Quadratics_Worksheet.pdf",
+    submissions: [
+      {
+        studentId: "stu-2",
+        fileName: "Diya_Sol.pdf",
+        submittedAt: "2026-12-13",
+      },
+    ],
   },
 ];
 
 let grades = [
-  { id: 'gr-1', studentId: 'stu-1', examName: 'Mid-Term 2026', subject: 'Mathematics', marksObtained: 92, maxMarks: 100 },
-  { id: 'gr-2', studentId: 'stu-1', examName: 'Mid-Term 2026', subject: 'Physics', marksObtained: 86, maxMarks: 100 },
-  { id: 'gr-3', studentId: 'stu-1', examName: 'Mid-Term 2026', subject: 'Computer Science', marksObtained: 95, maxMarks: 100 },
-  { id: 'gr-4', studentId: 'stu-2', examName: 'Mid-Term 2026', subject: 'Mathematics', marksObtained: 88, maxMarks: 100 },
+  {
+    id: "gr-1",
+    studentId: "stu-1",
+    examName: "Mid-Term 2026",
+    subject: "Mathematics",
+    marksObtained: 92,
+    maxMarks: 100,
+  },
+  {
+    id: "gr-2",
+    studentId: "stu-1",
+    examName: "Mid-Term 2026",
+    subject: "Physics",
+    marksObtained: 86,
+    maxMarks: 100,
+  },
+  {
+    id: "gr-3",
+    studentId: "stu-1",
+    examName: "Mid-Term 2026",
+    subject: "Computer Science",
+    marksObtained: 95,
+    maxMarks: 100,
+  },
+  {
+    id: "gr-4",
+    studentId: "stu-2",
+    examName: "Mid-Term 2026",
+    subject: "Mathematics",
+    marksObtained: 88,
+    maxMarks: 100,
+  },
 ];
 
 // Fees & Invoices (FR-5)
 let invoices = [
   {
-    id: 'INV-2026-001',
-    studentId: 'stu-1',
-    studentName: 'Aarav Sharma',
+    id: "INV-2026-001",
+    studentId: "stu-1",
+    studentName: "Aarav Sharma",
     breakdown: { tuition: 28000, transport: 6500, lab: 3500 },
     totalAmount: 38000,
-    dueDate: '2026-12-30',
-    status: 'Pending',
+    dueDate: "2026-12-30",
+    status: "Pending",
     paidAt: null,
     receiptNo: null,
   },
   {
-    id: 'INV-2026-002',
-    studentId: 'stu-1',
-    studentName: 'Aarav Sharma',
+    id: "INV-2026-002",
+    studentId: "stu-1",
+    studentName: "Aarav Sharma",
     breakdown: { tuition: 28000, transport: 6500, lab: 0 },
     totalAmount: 34500,
-    dueDate: '2026-08-15',
-    status: 'Paid',
-    paidAt: '2026-08-10',
-    receiptNo: 'RCPT-88412',
+    dueDate: "2026-08-15",
+    status: "Paid",
+    paidAt: "2026-08-10",
+    receiptNo: "RCPT-88412",
   },
 ];
 
 // Notices & Messages (FR-6)
 let notices = [
   {
-    id: 'not-1',
-    title: 'Annual Science & Robotics Exhibition',
-    content: 'All Grade 9 & 10 students must submit project abstracts by December 22.',
-    targetRole: 'All',
-    category: 'Event',
-    date: '2026-12-14',
+    id: "not-1",
+    title: "Annual Science & Robotics Exhibition",
+    content:
+      "All Grade 9 & 10 students must submit project abstracts by December 22.",
+    targetRole: "All",
+    category: "Event",
+    date: "2026-12-14",
   },
   {
-    id: 'not-2',
-    title: 'Winter Break Holiday Calendar',
-    content: 'School remains closed from December 25, 2026 to January 3, 2027.',
-    targetRole: 'All',
-    category: 'Holiday',
-    date: '2026-12-12',
+    id: "not-2",
+    title: "Winter Break Holiday Calendar",
+    content: "School remains closed from December 25, 2026 to January 3, 2027.",
+    targetRole: "All",
+    category: "Holiday",
+    date: "2026-12-12",
   },
 ];
 
 let messages = [
   {
-    id: 'msg-1',
-    senderName: 'Prof. Rajesh Kulkarni',
-    senderRole: 'Teacher',
-    recipientRole: 'Parent',
-    studentId: 'stu-1',
-    text: 'Aarav showed great analytical improvement in Calculus this week.',
-    timestamp: '2026-12-13T16:20:00Z',
+    id: "msg-1",
+    senderName: "Prof. Rajesh Kulkarni",
+    senderRole: "Teacher",
+    recipientRole: "Parent",
+    studentId: "stu-1",
+    text: "Aarav showed great analytical improvement in Calculus this week.",
+    timestamp: "2026-12-13T16:20:00Z",
   },
 ];
 
 // RBAC Auth Middleware
-const requireAuth = (roles = []) => (req, res, next) => {
-  const header = req.headers.authorization;
-  if (!header?.startsWith('Bearer ')) return res.status(401).json({ message: 'Unauthorized' });
+const requireAuth =
+  (roles = []) =>
+  (req, res, next) => {
+    const header = req.headers.authorization;
+    if (!header?.startsWith("Bearer "))
+      return res.status(401).json({ message: "Unauthorized" });
 
-  try {
-    const decoded = jwt.verify(header.slice(7), JWT_SECRET);
-    req.user = decoded;
-    if (roles.length && !roles.includes(decoded.role)) {
-      return res.status(403).json({ message: 'Forbidden for your role.' });
+    try {
+      const decoded = jwt.verify(header.slice(7), JWT_SECRET);
+      req.user = decoded;
+      if (roles.length && !roles.includes(decoded.role)) {
+        return res.status(403).json({ message: "Forbidden for your role." });
+      }
+      next();
+    } catch {
+      res.status(401).json({ message: "Token expired or invalid." });
     }
-    next();
-  } catch {
-    res.status(401).json({ message: 'Token expired or invalid.' });
-  }
-};
+  };
 
 // NFR-1 Data Masking Helper
 const maskStudentForRole = (student, role) => {
-  if (role === 'Admin' || role === 'Teacher' || role === 'Parent') return student;
+  if (role === "Admin" || role === "Teacher" || role === "Parent")
+    return student;
   return {
     ...student,
-    guardianPhone: '•••-•••-MASKED',
-    emergencyContact: '•••-•••-MASKED',
-    address: 'Restricted',
-    medicalNotes: 'Restricted to Staff/Guardians',
+    guardianPhone: "•••-•••-MASKED",
+    emergencyContact: "•••-•••-MASKED",
+    address: "Restricted",
+    medicalNotes: "Restricted to Staff/Guardians",
   };
 };
 
 // --- AUTH ROUTES ---
-app.post('/api/auth/login', async (req, res) => {
+app.post("/api/auth/login", async (req, res) => {
   const { email, password } = req.body;
-  const user = users.find((u) => u.email.toLowerCase() === email?.toLowerCase());
-  if (!user || !(await bcrypt.compare(password || '', user.passwordHash))) {
-    return res.status(401).json({ message: 'Invalid credentials.' });
+  const user = users.find(
+    (u) => u.email.toLowerCase() === email?.toLowerCase(),
+  );
+  if (!user || !(await bcrypt.compare(password || "", user.passwordHash))) {
+    return res.status(401).json({ message: "Invalid credentials." });
   }
   const { passwordHash: _, ...safeUser } = user;
-  const token = jwt.sign(safeUser, JWT_SECRET, { expiresIn: '2h' });
+  const token = jwt.sign(safeUser, JWT_SECRET, { expiresIn: "2h" });
   res.json({ token, user: safeUser });
 });
 
 // --- BOOTSTRAP WORKSPACE DATA ---
-app.get('/api/bootstrap', requireAuth(), (req, res) => {
+app.get("/api/bootstrap", requireAuth(), (req, res) => {
   const { role } = req.user;
   const maskedStudents = students.map((s) => maskStudentForRole(s, role));
-  const visibleInvoices = role === 'Student' ? [] : invoices; // NFR-1 Mask fee ledgers from peer students
-  const visibleNotices = notices.filter((n) => n.targetRole === 'All' || n.targetRole === role || role === 'Admin');
+  const visibleInvoices = role === "Student" ? [] : invoices; // NFR-1 Mask fee ledgers from peer students
+  const visibleNotices = notices.filter(
+    (n) => n.targetRole === "All" || n.targetRole === role || role === "Admin",
+  );
 
   res.json({
     students: maskedStudents,
@@ -303,19 +404,19 @@ app.get('/api/bootstrap', requireAuth(), (req, res) => {
 });
 
 // --- SIS ROUTES (Admin Only for mutations) ---
-app.post('/api/students', requireAuth(['Admin']), (req, res) => {
+app.post("/api/students", requireAuth(["Admin"]), (req, res) => {
   const newStudent = {
     id: crypto.randomUUID(),
     rollNo: clean(req.body.rollNo),
     name: clean(req.body.name),
     grade: clean(req.body.grade),
     section: clean(req.body.section),
-    academicYear: clean(req.body.academicYear || '2026-2027'),
+    academicYear: clean(req.body.academicYear || "2026-2027"),
     guardianName: clean(req.body.guardianName),
     guardianPhone: clean(req.body.guardianPhone),
     emergencyContact: clean(req.body.emergencyContact),
     address: clean(req.body.address),
-    medicalNotes: clean(req.body.medicalNotes || 'None'),
+    medicalNotes: clean(req.body.medicalNotes || "None"),
     documents: req.body.documents || [],
     archived: false,
   };
@@ -323,58 +424,71 @@ app.post('/api/students', requireAuth(['Admin']), (req, res) => {
   res.status(201).json(newStudent);
 });
 
-app.put('/api/students/:id', requireAuth(['Admin']), (req, res) => {
+app.put("/api/students/:id", requireAuth(["Admin"]), (req, res) => {
   const idx = students.findIndex((s) => s.id === req.params.id);
-  if (idx === -1) return res.status(404).json({ message: 'Student not found' });
+  if (idx === -1) return res.status(404).json({ message: "Student not found" });
   students[idx] = { ...students[idx], ...req.body, id: req.params.id };
   res.json(students[idx]);
 });
 
 // --- ATTENDANCE ROUTES ---
-app.post('/api/attendance/bulk', requireAuth(['Admin', 'Teacher']), (req, res) => {
-  const { date, records } = req.body; // records: [{ studentId, status }]
-  records.forEach(({ studentId, status }) => {
-    const existingIdx = attendance.findIndex((a) => a.studentId === studentId && a.date === date);
-    if (existingIdx !== -1) {
-      attendance[existingIdx].status = status;
-    } else {
-      attendance.push({ id: crypto.randomUUID(), studentId, date, status });
-    }
-  });
-  res.json(attendance);
-});
+app.post(
+  "/api/attendance/bulk",
+  requireAuth(["Admin", "Teacher"]),
+  (req, res) => {
+    const { date, records } = req.body; // records: [{ studentId, status }]
+    records.forEach(({ studentId, status }) => {
+      const existingIdx = attendance.findIndex(
+        (a) => a.studentId === studentId && a.date === date,
+      );
+      if (existingIdx !== -1) {
+        attendance[existingIdx].status = status;
+      } else {
+        attendance.push({ id: crypto.randomUUID(), studentId, date, status });
+      }
+    });
+    res.json(attendance);
+  },
+);
 
 // --- ACADEMICS ROUTES ---
-app.post('/api/assignments', requireAuth(['Admin', 'Teacher']), (req, res) => {
+app.post("/api/assignments", requireAuth(["Admin", "Teacher"]), (req, res) => {
   const created = {
     id: crypto.randomUUID(),
     title: clean(req.body.title),
     subject: clean(req.body.subject),
     grade: clean(req.body.grade),
     dueDate: req.body.dueDate,
-    attachmentName: clean(req.body.attachmentName || 'Instructions.pdf'),
+    attachmentName: clean(req.body.attachmentName || "Instructions.pdf"),
     submissions: [],
   };
   assignments.unshift(created);
   res.status(201).json(created);
 });
 
-app.post('/api/assignments/:id/submit', requireAuth(['Student']), (req, res) => {
-  const asg = assignments.find((a) => a.id === req.params.id);
-  if (!asg) return res.status(404).json({ message: 'Assignment not found' });
-  asg.submissions.push({
-    studentId: req.user.studentId,
-    fileName: clean(req.body.fileName),
-    submittedAt: new Date().toISOString().slice(0, 10),
-  });
-  res.json(asg);
-});
+app.post(
+  "/api/assignments/:id/submit",
+  requireAuth(["Student"]),
+  (req, res) => {
+    const asg = assignments.find((a) => a.id === req.params.id);
+    if (!asg) return res.status(404).json({ message: "Assignment not found" });
+    asg.submissions.push({
+      studentId: req.user.studentId,
+      fileName: clean(req.body.fileName),
+      submittedAt: new Date().toISOString().slice(0, 10),
+    });
+    res.json(asg);
+  },
+);
 
-app.post('/api/grades/bulk', requireAuth(['Admin', 'Teacher']), (req, res) => {
+app.post("/api/grades/bulk", requireAuth(["Admin", "Teacher"]), (req, res) => {
   const { entries } = req.body; // [{ studentId, examName, subject, marksObtained, maxMarks }]
   entries.forEach((entry) => {
     const idx = grades.findIndex(
-      (g) => g.studentId === entry.studentId && g.examName === entry.examName && g.subject === entry.subject
+      (g) =>
+        g.studentId === entry.studentId &&
+        g.examName === entry.examName &&
+        g.subject === entry.subject,
     );
     if (idx !== -1) {
       grades[idx] = { ...grades[idx], ...entry };
@@ -386,7 +500,7 @@ app.post('/api/grades/bulk', requireAuth(['Admin', 'Teacher']), (req, res) => {
 });
 
 // --- FINANCE ROUTES ---
-app.post('/api/invoices', requireAuth(['Admin']), (req, res) => {
+app.post("/api/invoices", requireAuth(["Admin"]), (req, res) => {
   const student = students.find((s) => s.id === req.body.studentId);
   const tuition = Number(req.body.tuition || 0);
   const transport = Number(req.body.transport || 0);
@@ -394,11 +508,11 @@ app.post('/api/invoices', requireAuth(['Admin']), (req, res) => {
   const invoice = {
     id: `INV-2026-${Math.floor(100 + Math.random() * 900)}`,
     studentId: req.body.studentId,
-    studentName: student?.name || 'Student',
+    studentName: student?.name || "Student",
     breakdown: { tuition, transport, lab },
     totalAmount: tuition + transport + lab,
     dueDate: req.body.dueDate,
-    status: 'Pending',
+    status: "Pending",
     paidAt: null,
     receiptNo: null,
   };
@@ -406,36 +520,40 @@ app.post('/api/invoices', requireAuth(['Admin']), (req, res) => {
   res.status(201).json(invoice);
 });
 
-app.post('/api/invoices/:id/pay', requireAuth(['Admin', 'Parent']), (req, res) => {
-  const inv = invoices.find((i) => i.id === req.params.id);
-  if (!inv) return res.status(404).json({ message: 'Invoice not found' });
-  inv.status = 'Paid';
-  inv.paidAt = new Date().toISOString().slice(0, 10);
-  inv.receiptNo = `RCPT-${Math.floor(10000 + Math.random() * 90000)}`;
-  res.json(inv);
-});
+app.post(
+  "/api/invoices/:id/pay",
+  requireAuth(["Admin", "Parent"]),
+  (req, res) => {
+    const inv = invoices.find((i) => i.id === req.params.id);
+    if (!inv) return res.status(404).json({ message: "Invoice not found" });
+    inv.status = "Paid";
+    inv.paidAt = new Date().toISOString().slice(0, 10);
+    inv.receiptNo = `RCPT-${Math.floor(10000 + Math.random() * 90000)}`;
+    res.json(inv);
+  },
+);
 
 // --- COMMUNICATION ROUTES ---
-app.post('/api/notices', requireAuth(['Admin', 'Teacher']), (req, res) => {
+app.post("/api/notices", requireAuth(["Admin", "Teacher"]), (req, res) => {
   const notice = {
     id: crypto.randomUUID(),
     title: clean(req.body.title),
     content: clean(req.body.content),
-    targetRole: req.body.targetRole || 'All',
-    category: req.body.category || 'Circular',
+    targetRole: req.body.targetRole || "All",
+    category: req.body.category || "Circular",
     date: new Date().toISOString().slice(0, 10),
   };
   notices.unshift(notice);
   res.status(201).json(notice);
 });
 
-app.post('/api/messages', requireAuth(['Teacher', 'Parent']), (req, res) => {
+app.post("/api/messages", requireAuth(["Teacher", "Parent"]), (req, res) => {
   const msg = {
     id: crypto.randomUUID(),
     senderName: req.user.name,
     senderRole: req.user.role,
-    recipientRole: req.user.role === 'Teacher' ? 'Parent' : 'Teacher',
-    studentId: req.body.studentId || 'stu-1',
+    recipientRole: req.user.role === "Teacher" ? "Parent" : "Teacher",
+    studentId: req.body.studentId || "stu-1",
     text: clean(req.body.text),
     timestamp: new Date().toISOString(),
   };
@@ -443,8 +561,9 @@ app.post('/api/messages', requireAuth(['Teacher', 'Parent']), (req, res) => {
   res.status(201).json(msg);
 });
 
-app.listen(PORT, () => console.log(`EduSphere SMS API running on http://localhost:${PORT}`));
-
+app.listen(PORT, () =>
+  console.log(`EduSphere SMS API running on http://localhost:${PORT}`),
+);
 ```
 
 ---
@@ -477,14 +596,13 @@ app.listen(PORT, () => console.log(`EduSphere SMS API running on http://localhos
     "vite": "^6.0.0"
   }
 }
-
 ```
 
 #### 2. TypeScript Interfaces (`src/types/index.ts`)
 
 ```typescript
-export type UserRole = 'Admin' | 'Teacher' | 'Student' | 'Parent';
-export type AttendanceStatus = 'Present' | 'Absent' | 'Late' | 'Excused';
+export type UserRole = "Admin" | "Teacher" | "Student" | "Parent";
+export type AttendanceStatus = "Present" | "Absent" | "Late" | "Excused";
 
 export interface AuthUser {
   id: string;
@@ -554,7 +672,7 @@ export interface FeeInvoice {
   breakdown: { tuition: number; transport: number; lab: number };
   totalAmount: number;
   dueDate: string;
-  status: 'Pending' | 'Paid';
+  status: "Pending" | "Paid";
   paidAt: string | null;
   receiptNo: string | null;
 }
@@ -563,7 +681,7 @@ export interface Notice {
   id: string;
   title: string;
   content: string;
-  targetRole: 'All' | UserRole;
+  targetRole: "All" | UserRole;
   category: string;
   date: string;
 }
@@ -577,17 +695,16 @@ export interface DirectMessage {
   text: string;
   timestamp: string;
 }
-
 ```
 
 #### 3. Redux Store & Slices (`src/store/authSlice.ts`, `src/store/schoolSlice.ts`, `src/store/store.ts`)
 
 ```typescript
 // src/store/authSlice.ts
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { AuthUser } from '../types';
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { AuthUser } from "../types";
 
-const API = 'http://localhost:5000/api/auth';
+const API = "http://localhost:5000/api/auth";
 
 interface AuthState {
   user: AuthUser | null;
@@ -597,46 +714,49 @@ interface AuthState {
 }
 
 const initialState: AuthState = {
-  user: JSON.parse(localStorage.getItem('sms_user') || 'null'),
-  token: localStorage.getItem('sms_token'),
+  user: JSON.parse(localStorage.getItem("sms_user") || "null"),
+  token: localStorage.getItem("sms_token"),
   loading: false,
   error: null,
 };
 
 export const loginUser = createAsyncThunk(
-  'auth/login',
+  "auth/login",
   async (creds: { email: string; password: string }, { rejectWithValue }) => {
     const res = await fetch(`${API}/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(creds),
     });
     const data = await res.json();
     if (!res.ok) return rejectWithValue(data.message);
     return data as { token: string; user: AuthUser };
-  }
+  },
 );
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     logout: (state) => {
       state.user = null;
       state.token = null;
-      localStorage.removeItem('sms_user');
-      localStorage.removeItem('sms_token');
+      localStorage.removeItem("sms_user");
+      localStorage.removeItem("sms_token");
     },
   },
   extraReducers: (builder) => {
     builder
-      .addCase(loginUser.pending, (state) => { state.loading = true; state.error = null; })
+      .addCase(loginUser.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.loading = false;
         state.user = action.payload.user;
         state.token = action.payload.token;
-        localStorage.setItem('sms_user', JSON.stringify(action.payload.user));
-        localStorage.setItem('sms_token', action.payload.token);
+        localStorage.setItem("sms_user", JSON.stringify(action.payload.user));
+        localStorage.setItem("sms_token", action.payload.token);
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
@@ -647,12 +767,11 @@ const authSlice = createSlice({
 
 export const { logout } = authSlice.actions;
 export default authSlice.reducer;
-
 ```
 
 ```typescript
 // src/store/schoolSlice.ts
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import {
   Student,
   AttendanceRecord,
@@ -663,9 +782,9 @@ import {
   Notice,
   DirectMessage,
   AttendanceStatus,
-} from '../types';
+} from "../types";
 
-const API = 'http://localhost:5000/api';
+const API = "http://localhost:5000/api";
 
 interface SchoolState {
   students: Student[];
@@ -695,151 +814,200 @@ const initialState: SchoolState = {
 
 const authHeaders = (getState: () => unknown) => {
   const token = (getState() as { auth: { token: string | null } }).auth.token;
-  return { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` };
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+  };
 };
 
-export const fetchBootstrap = createAsyncThunk('school/bootstrap', async (_, { getState }) => {
-  const res = await fetch(`${API}/bootstrap`, { headers: authHeaders(getState) });
-  return res.json();
-});
+export const fetchBootstrap = createAsyncThunk(
+  "school/bootstrap",
+  async (_, { getState }) => {
+    const res = await fetch(`${API}/bootstrap`, {
+      headers: authHeaders(getState),
+    });
+    return res.json();
+  },
+);
 
-export const enrollStudent = createAsyncThunk('school/enroll', async (payload: Partial<Student>, { getState }) => {
-  const res = await fetch(`${API}/students`, {
-    method: 'POST',
-    headers: authHeaders(getState),
-    body: JSON.stringify(payload),
-  });
-  return (await res.json()) as Student;
-});
+export const enrollStudent = createAsyncThunk(
+  "school/enroll",
+  async (payload: Partial<Student>, { getState }) => {
+    const res = await fetch(`${API}/students`, {
+      method: "POST",
+      headers: authHeaders(getState),
+      body: JSON.stringify(payload),
+    });
+    return (await res.json()) as Student;
+  },
+);
 
 export const updateStudent = createAsyncThunk(
-  'school/updateStudent',
-  async ({ id, updates }: { id: string; updates: Partial<Student> }, { getState }) => {
+  "school/updateStudent",
+  async (
+    { id, updates }: { id: string; updates: Partial<Student> },
+    { getState },
+  ) => {
     const res = await fetch(`${API}/students/${id}`, {
-      method: 'PUT',
+      method: "PUT",
       headers: authHeaders(getState),
       body: JSON.stringify(updates),
     });
     return (await res.json()) as Student;
-  }
+  },
 );
 
 export const saveBulkAttendance = createAsyncThunk(
-  'school/saveAttendance',
-  async (payload: { date: string; records: { studentId: string; status: AttendanceStatus }[] }, { getState }) => {
+  "school/saveAttendance",
+  async (
+    payload: {
+      date: string;
+      records: { studentId: string; status: AttendanceStatus }[];
+    },
+    { getState },
+  ) => {
     const res = await fetch(`${API}/attendance/bulk`, {
-      method: 'POST',
+      method: "POST",
       headers: authHeaders(getState),
       body: JSON.stringify(payload),
     });
     return (await res.json()) as AttendanceRecord[];
-  }
+  },
 );
 
 export const createAssignment = createAsyncThunk(
-  'school/createAssignment',
+  "school/createAssignment",
   async (payload: Partial<Assignment>, { getState }) => {
     const res = await fetch(`${API}/assignments`, {
-      method: 'POST',
+      method: "POST",
       headers: authHeaders(getState),
       body: JSON.stringify(payload),
     });
     return (await res.json()) as Assignment;
-  }
+  },
 );
 
 export const submitAssignment = createAsyncThunk(
-  'school/submitAssignment',
+  "school/submitAssignment",
   async ({ id, fileName }: { id: string; fileName: string }, { getState }) => {
     const res = await fetch(`${API}/assignments/${id}/submit`, {
-      method: 'POST',
+      method: "POST",
       headers: authHeaders(getState),
       body: JSON.stringify({ fileName }),
     });
     return (await res.json()) as Assignment;
-  }
+  },
 );
 
 export const saveBulkGrades = createAsyncThunk(
-  'school/saveGrades',
-  async (entries: Omit<GradeEntry, 'id'>[], { getState, rejectWithValue }) => {
+  "school/saveGrades",
+  async (entries: Omit<GradeEntry, "id">[], { getState, rejectWithValue }) => {
     try {
       const res = await fetch(`${API}/grades/bulk`, {
-        method: 'POST',
+        method: "POST",
         headers: authHeaders(getState),
         body: JSON.stringify({ entries }),
       });
       if (!res.ok) throw new Error();
       return (await res.json()) as GradeEntry[];
     } catch {
-      return rejectWithValue('Network unavailable. Marks saved locally in draft cache.');
+      return rejectWithValue(
+        "Network unavailable. Marks saved locally in draft cache.",
+      );
     }
-  }
+  },
 );
 
 export const generateInvoice = createAsyncThunk(
-  'school/generateInvoice',
-  async (payload: { studentId: string; tuition: number; transport: number; lab: number; dueDate: string }, { getState }) => {
+  "school/generateInvoice",
+  async (
+    payload: {
+      studentId: string;
+      tuition: number;
+      transport: number;
+      lab: number;
+      dueDate: string;
+    },
+    { getState },
+  ) => {
     const res = await fetch(`${API}/invoices`, {
-      method: 'POST',
+      method: "POST",
       headers: authHeaders(getState),
       body: JSON.stringify(payload),
     });
     return (await res.json()) as FeeInvoice;
-  }
+  },
 );
 
-export const payInvoice = createAsyncThunk('school/payInvoice', async (id: string, { getState }) => {
-  const res = await fetch(`${API}/invoices/${id}/pay`, {
-    method: 'POST',
-    headers: authHeaders(getState),
-  });
-  return (await res.json()) as FeeInvoice;
-});
+export const payInvoice = createAsyncThunk(
+  "school/payInvoice",
+  async (id: string, { getState }) => {
+    const res = await fetch(`${API}/invoices/${id}/pay`, {
+      method: "POST",
+      headers: authHeaders(getState),
+    });
+    return (await res.json()) as FeeInvoice;
+  },
+);
 
-export const postNotice = createAsyncThunk('school/postNotice', async (payload: Partial<Notice>, { getState }) => {
-  const res = await fetch(`${API}/notices`, {
-    method: 'POST',
-    headers: authHeaders(getState),
-    body: JSON.stringify(payload),
-  });
-  return (await res.json()) as Notice;
-});
+export const postNotice = createAsyncThunk(
+  "school/postNotice",
+  async (payload: Partial<Notice>, { getState }) => {
+    const res = await fetch(`${API}/notices`, {
+      method: "POST",
+      headers: authHeaders(getState),
+      body: JSON.stringify(payload),
+    });
+    return (await res.json()) as Notice;
+  },
+);
 
 export const sendMessage = createAsyncThunk(
-  'school/sendMessage',
+  "school/sendMessage",
   async (payload: { studentId: string; text: string }, { getState }) => {
     const res = await fetch(`${API}/messages`, {
-      method: 'POST',
+      method: "POST",
       headers: authHeaders(getState),
       body: JSON.stringify(payload),
     });
     return (await res.json()) as DirectMessage;
-  }
+  },
 );
 
 const schoolSlice = createSlice({
-  name: 'school',
+  name: "school",
   initialState,
   reducers: {
-    clearOfflineNotice: (state) => { state.offlineNotice = null; },
+    clearOfflineNotice: (state) => {
+      state.offlineNotice = null;
+    },
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchBootstrap.pending, (state) => { state.loading = true; })
+      .addCase(fetchBootstrap.pending, (state) => {
+        state.loading = true;
+      })
       .addCase(fetchBootstrap.fulfilled, (state, action) => {
         state.loading = false;
         Object.assign(state, action.payload);
       })
-      .addCase(enrollStudent.fulfilled, (state, action) => { state.students.unshift(action.payload); })
+      .addCase(enrollStudent.fulfilled, (state, action) => {
+        state.students.unshift(action.payload);
+      })
       .addCase(updateStudent.fulfilled, (state, action) => {
         const idx = state.students.findIndex((s) => s.id === action.payload.id);
         if (idx !== -1) state.students[idx] = action.payload;
       })
-      .addCase(saveBulkAttendance.fulfilled, (state, action) => { state.attendance = action.payload; })
-      .addCase(createAssignment.fulfilled, (state, action) => { state.assignments.unshift(action.payload); })
+      .addCase(saveBulkAttendance.fulfilled, (state, action) => {
+        state.attendance = action.payload;
+      })
+      .addCase(createAssignment.fulfilled, (state, action) => {
+        state.assignments.unshift(action.payload);
+      })
       .addCase(submitAssignment.fulfilled, (state, action) => {
-        const idx = state.assignments.findIndex((a) => a.id === action.payload.id);
+        const idx = state.assignments.findIndex(
+          (a) => a.id === action.payload.id,
+        );
         if (idx !== -1) state.assignments[idx] = action.payload;
       })
       .addCase(saveBulkGrades.fulfilled, (state, action) => {
@@ -849,26 +1017,31 @@ const schoolSlice = createSlice({
       .addCase(saveBulkGrades.rejected, (state, action) => {
         state.offlineNotice = action.payload as string;
       })
-      .addCase(generateInvoice.fulfilled, (state, action) => { state.invoices.unshift(action.payload); })
+      .addCase(generateInvoice.fulfilled, (state, action) => {
+        state.invoices.unshift(action.payload);
+      })
       .addCase(payInvoice.fulfilled, (state, action) => {
         const idx = state.invoices.findIndex((i) => i.id === action.payload.id);
         if (idx !== -1) state.invoices[idx] = action.payload;
       })
-      .addCase(postNotice.fulfilled, (state, action) => { state.notices.unshift(action.payload); })
-      .addCase(sendMessage.fulfilled, (state, action) => { state.messages.push(action.payload); });
+      .addCase(postNotice.fulfilled, (state, action) => {
+        state.notices.unshift(action.payload);
+      })
+      .addCase(sendMessage.fulfilled, (state, action) => {
+        state.messages.push(action.payload);
+      });
   },
 });
 
 export const { clearOfflineNotice } = schoolSlice.actions;
 export default schoolSlice.reducer;
-
 ```
 
 ```typescript
 // src/store/store.ts
-import { configureStore } from '@reduxjs/toolkit';
-import authReducer from './authSlice';
-import schoolReducer from './schoolSlice';
+import { configureStore } from "@reduxjs/toolkit";
+import authReducer from "./authSlice";
+import schoolReducer from "./schoolSlice";
 
 export const store = configureStore({
   reducer: { auth: authReducer, school: schoolReducer },
@@ -876,14 +1049,13 @@ export const store = configureStore({
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
-
 ```
 
 ---
 
 #### 4. RBAC Login & Route Protection (`src/components/LoginPortal.tsx` & `src/components/ProtectedRoute.tsx`)
 
-```tsx
+```js
 // src/components/ProtectedRoute.tsx (FR-1 Permission Routing)
 import React from 'react';
 import { UserRole } from '../types';
@@ -905,7 +1077,7 @@ export const ProtectedRoute: React.FC<{
 
 ```
 
-```tsx
+```js
 // src/components/LoginPortal.tsx (FR-1 Multi-Role Login)
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -996,7 +1168,7 @@ export const LoginPortal: React.FC = () => {
 
 #### 5. Student Information System Module (`src/components/SisModule.tsx` — FR-2 & NFR-1/2)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '../store/store';
@@ -1133,7 +1305,7 @@ export const SisModule: React.FC = () => {
 
 #### 6. Attendance Module (`src/components/AttendanceModule.tsx` — FR-3 Roll Call & Calendar Heatmap)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '../store/store';
@@ -1266,7 +1438,7 @@ export const AttendanceModule: React.FC = () => {
 
 #### 7. Academics, Timetable & Printable Report Card (`src/components/AcademicsModule.tsx` — FR-4 & NFR-3/4)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '../store/store';
@@ -1455,7 +1627,7 @@ export const AcademicsModule: React.FC = () => {
 
 #### 8. Finance & Communication Modules (`src/components/FinanceModule.tsx` & `src/components/CommsModule.tsx`)
 
-```tsx
+```js
 // src/components/FinanceModule.tsx (FR-5 Fee Invoicing, Payment & Receipt)
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -1538,7 +1710,7 @@ export const FinanceModule: React.FC = () => {
 
 ```
 
-```tsx
+```js
 // src/components/CommsModule.tsx (FR-6 Notice Board & Direct Messaging)
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -1642,7 +1814,7 @@ export const CommsModule: React.FC = () => {
 
 #### 9. Lazy-Loaded Workspace & Print CSS (`src/App.tsx`)
 
-```tsx
+```js
 import React, { useEffect, useState, Suspense, lazy } from 'react';
 import { Provider, useDispatch, useSelector } from 'react-redux';
 import { store, RootState, AppDispatch } from './store/store';
@@ -1815,7 +1987,7 @@ export default function App() {
 1. **Backend:** `cd backend && npm install && npm start` (runs on `http://localhost:5000`).
 2. **Frontend:** `cd frontend && npm install && npm run dev`.
 3. Sign in with any of the 4 role buttons (`admin@school.edu`, `teacher@school.edu`, `student@school.edu`, `parent@school.edu` — password `School@123`) to test RBAC permissions, data masking, attendance heatmaps, offline-safe grading, fee receipts, and A4 print formatting.
-Here are all three production upgrades for your **EduSphere School Management System**:
+   Here are all three production upgrades for your **EduSphere School Management System**:
 
 4. **PostgreSQL + Prisma Schema & Seed Script** (replacing the in-memory store).
 5. **Razorpay Fee Payment Gateway Flow** (order creation, cryptographic HMAC-SHA256 signature verification, idempotent webhook handler, and React checkout trigger).
@@ -1853,7 +2025,6 @@ Here are all three production upgrades for your **EduSphere School Management Sy
     "supertest": "^7.0.0"
   }
 }
-
 ```
 
 #### 2. `backend/prisma/schema.prisma`
@@ -2039,73 +2210,94 @@ model DirectMessage {
 #### 3. `backend/prisma/seed.js`
 
 ```javascript
-import { PrismaClient } from '@prisma/client';
-import bcrypt from 'bcryptjs';
+import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const passwordHash = await bcrypt.hash('School@123', 10);
+  const passwordHash = await bcrypt.hash("School@123", 10);
 
   await prisma.user.upsert({
-    where: { email: 'admin@school.edu' },
+    where: { email: "admin@school.edu" },
     update: {},
-    create: { name: 'Dr. Meera Deshmukh', email: 'admin@school.edu', role: 'Admin', passwordHash },
+    create: {
+      name: "Dr. Meera Deshmukh",
+      email: "admin@school.edu",
+      role: "Admin",
+      passwordHash,
+    },
   });
 
   await prisma.user.upsert({
-    where: { email: 'teacher@school.edu' },
+    where: { email: "teacher@school.edu" },
     update: {},
-    create: { name: 'Prof. Rajesh Kulkarni', email: 'teacher@school.edu', role: 'Teacher', subject: 'Mathematics', passwordHash },
+    create: {
+      name: "Prof. Rajesh Kulkarni",
+      email: "teacher@school.edu",
+      role: "Teacher",
+      subject: "Mathematics",
+      passwordHash,
+    },
   });
 
   const parentUser = await prisma.user.upsert({
-    where: { email: 'parent@school.edu' },
+    where: { email: "parent@school.edu" },
     update: {},
-    create: { name: 'Vikram Sharma', email: 'parent@school.edu', role: 'Parent', passwordHash },
+    create: {
+      name: "Vikram Sharma",
+      email: "parent@school.edu",
+      role: "Parent",
+      passwordHash,
+    },
   });
 
   const studentUser = await prisma.user.upsert({
-    where: { email: 'student@school.edu' },
+    where: { email: "student@school.edu" },
     update: {},
-    create: { name: 'Aarav Sharma', email: 'student@school.edu', role: 'Student', passwordHash },
+    create: {
+      name: "Aarav Sharma",
+      email: "student@school.edu",
+      role: "Student",
+      passwordHash,
+    },
   });
 
   const aarav = await prisma.student.upsert({
-    where: { rollNo: '10A-01' },
+    where: { rollNo: "10A-01" },
     update: {},
     create: {
-      rollNo: '10A-01',
-      name: 'Aarav Sharma',
-      grade: 'Grade 10',
-      section: 'A',
-      guardianName: 'Vikram Sharma',
-      guardianPhone: '+91 98220 11402',
-      emergencyContact: '+91 98220 11409',
-      address: '402 Green Park, Wakad, Pune',
-      medicalNotes: 'Mild peanut allergy; carries antihistamine.',
-      documents: ['Birth_Certificate.pdf'],
+      rollNo: "10A-01",
+      name: "Aarav Sharma",
+      grade: "Grade 10",
+      section: "A",
+      guardianName: "Vikram Sharma",
+      guardianPhone: "+91 98220 11402",
+      emergencyContact: "+91 98220 11409",
+      address: "402 Green Park, Wakad, Pune",
+      medicalNotes: "Mild peanut allergy; carries antihistamine.",
+      documents: ["Birth_Certificate.pdf"],
       userId: studentUser.id,
       parentId: parentUser.id,
     },
   });
 
   await prisma.feeInvoice.upsert({
-    where: { id: 'INV-2026-001' },
+    where: { id: "INV-2026-001" },
     update: {},
     create: {
-      id: 'INV-2026-001',
+      id: "INV-2026-001",
       studentId: aarav.id,
       tuition: 28000,
       transport: 6500,
       lab: 3500,
       totalAmount: 38000,
-      dueDate: '2026-12-30',
-      status: 'Pending',
+      dueDate: "2026-12-30",
+      status: "Pending",
     },
   });
 
-  console.log('Database seeded successfully.');
+  console.log("Database seeded successfully.");
 }
 
 main()
@@ -2114,7 +2306,6 @@ main()
     process.exit(1);
   })
   .finally(() => prisma.$disconnect());
-
 ```
 
 ---
@@ -2126,21 +2317,23 @@ Separating `app.js` from `server.js` allows Supertest to mount the Express app d
 #### 1. `backend/src/app.js`
 
 ```javascript
-import express from 'express';
-import cors from 'cors';
-import crypto from 'crypto';
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
-import Razorpay from 'razorpay';
-import { PrismaClient } from '@prisma/client';
+import express from "express";
+import cors from "cors";
+import crypto from "crypto";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import Razorpay from "razorpay";
+import { PrismaClient } from "@prisma/client";
 
 export const prisma = new PrismaClient();
 export const app = express();
 
-const JWT_SECRET = process.env.JWT_SECRET || 'edusphere-sms-jwt-secret-2026';
-const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_placeholder';
-const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'rzp_test_secret_placeholder';
-const RAZORPAY_WEBHOOK_SECRET = process.env.RAZORPAY_WEBHOOK_SECRET || 'whsec_test_placeholder';
+const JWT_SECRET = process.env.JWT_SECRET || "edusphere-sms-jwt-secret-2026";
+const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || "rzp_test_placeholder";
+const RAZORPAY_KEY_SECRET =
+  process.env.RAZORPAY_KEY_SECRET || "rzp_test_secret_placeholder";
+const RAZORPAY_WEBHOOK_SECRET =
+  process.env.RAZORPAY_WEBHOOK_SECRET || "whsec_test_placeholder";
 
 const razorpay = new Razorpay({
   key_id: RAZORPAY_KEY_ID,
@@ -2155,60 +2348,65 @@ app.use(
     verify: (req, _res, buf) => {
       req.rawBody = buf;
     },
-  })
+  }),
 );
 
-const clean = (val) => (typeof val === 'string' ? val.replace(/[<>]/g, '').trim() : val);
+const clean = (val) =>
+  typeof val === "string" ? val.replace(/[<>]/g, "").trim() : val;
 
 // --- RBAC Middleware ---
-export const requireAuth = (allowedRoles = []) => (req, res, next) => {
-  const header = req.headers.authorization;
-  if (!header?.startsWith('Bearer ')) {
-    return res.status(401).json({ message: 'Missing or invalid token' });
-  }
-  try {
-    const decoded = jwt.verify(header.slice(7), JWT_SECRET);
-    req.user = decoded;
-    if (allowedRoles.length > 0 && !allowedRoles.includes(decoded.role)) {
-      return res.status(403).json({ message: 'Forbidden: insufficient role permissions' });
+export const requireAuth =
+  (allowedRoles = []) =>
+  (req, res, next) => {
+    const header = req.headers.authorization;
+    if (!header?.startsWith("Bearer ")) {
+      return res.status(401).json({ message: "Missing or invalid token" });
     }
-    next();
-  } catch {
-    return res.status(401).json({ message: 'Invalid or expired token' });
-  }
-};
+    try {
+      const decoded = jwt.verify(header.slice(7), JWT_SECRET);
+      req.user = decoded;
+      if (allowedRoles.length > 0 && !allowedRoles.includes(decoded.role)) {
+        return res
+          .status(403)
+          .json({ message: "Forbidden: insufficient role permissions" });
+      }
+      next();
+    } catch {
+      return res.status(401).json({ message: "Invalid or expired token" });
+    }
+  };
 
 // --- Data Masking Policy (NFR-1) ---
 export const maskStudentForRole = (student, user) => {
-  if (user.role === 'Admin' || user.role === 'Teacher') return student;
-  if (user.role === 'Parent' && student.parentId === user.id) return student;
-  if (user.role === 'Student' && student.userId === user.id) {
+  if (user.role === "Admin" || user.role === "Teacher") return student;
+  if (user.role === "Parent" && student.parentId === user.id) return student;
+  if (user.role === "Student" && student.userId === user.id) {
     // Student sees own contact info, but medical/emergency guardian notes remain staff/parent restricted
     return {
       ...student,
-      medicalNotes: 'Restricted to Staff/Guardians',
+      medicalNotes: "Restricted to Staff/Guardians",
     };
   }
   return {
     ...student,
-    guardianPhone: '•••-•••-MASKED',
-    emergencyContact: '•••-•••-MASKED',
-    address: 'Restricted',
-    medicalNotes: 'Restricted to Staff/Guardians',
+    guardianPhone: "•••-•••-MASKED",
+    emergencyContact: "•••-•••-MASKED",
+    address: "Restricted",
+    medicalNotes: "Restricted to Staff/Guardians",
     documents: [],
   };
 };
 
 // --- AUTH ---
-app.post('/api/auth/login', async (req, res) => {
+app.post("/api/auth/login", async (req, res) => {
   const { email, password } = req.body;
   const user = await prisma.user.findUnique({
-    where: { email: email?.toLowerCase() || '' },
+    where: { email: email?.toLowerCase() || "" },
     include: { studentProfile: true, children: true },
   });
 
-  if (!user || !(await bcrypt.compare(password || '', user.passwordHash))) {
-    return res.status(401).json({ message: 'Invalid credentials' });
+  if (!user || !(await bcrypt.compare(password || "", user.passwordHash))) {
+    return res.status(401).json({ message: "Invalid credentials" });
   }
 
   const payload = {
@@ -2220,17 +2418,17 @@ app.post('/api/auth/login', async (req, res) => {
     childStudentId: user.children[0]?.id,
   };
 
-  const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '2h' });
+  const token = jwt.sign(payload, JWT_SECRET, { expiresIn: "2h" });
   res.json({ token, user: payload });
 });
 
 // --- SIS ROUTES ---
-app.get('/api/students', requireAuth(), async (req, res) => {
-  const list = await prisma.student.findMany({ orderBy: { rollNo: 'asc' } });
+app.get("/api/students", requireAuth(), async (req, res) => {
+  const list = await prisma.student.findMany({ orderBy: { rollNo: "asc" } });
   res.json(list.map((s) => maskStudentForRole(s, req.user)));
 });
 
-app.post('/api/students', requireAuth(['Admin']), async (req, res) => {
+app.post("/api/students", requireAuth(["Admin"]), async (req, res) => {
   const created = await prisma.student.create({
     data: {
       rollNo: clean(req.body.rollNo),
@@ -2239,144 +2437,176 @@ app.post('/api/students', requireAuth(['Admin']), async (req, res) => {
       section: clean(req.body.section),
       guardianName: clean(req.body.guardianName),
       guardianPhone: clean(req.body.guardianPhone),
-      emergencyContact: clean(req.body.emergencyContact || ''),
-      address: clean(req.body.address || ''),
-      medicalNotes: clean(req.body.medicalNotes || 'None'),
+      emergencyContact: clean(req.body.emergencyContact || ""),
+      address: clean(req.body.address || ""),
+      medicalNotes: clean(req.body.medicalNotes || "None"),
     },
   });
   res.status(201).json(created);
 });
 
 // --- GRADES ROUTE ---
-app.post('/api/grades/bulk', requireAuth(['Admin', 'Teacher']), async (req, res) => {
-  const { entries } = req.body;
-  const ops = entries.map((e) =>
-    prisma.gradeEntry.upsert({
-      where: {
-        studentId_examName_subject: {
+app.post(
+  "/api/grades/bulk",
+  requireAuth(["Admin", "Teacher"]),
+  async (req, res) => {
+    const { entries } = req.body;
+    const ops = entries.map((e) =>
+      prisma.gradeEntry.upsert({
+        where: {
+          studentId_examName_subject: {
+            studentId: e.studentId,
+            examName: e.examName,
+            subject: e.subject,
+          },
+        },
+        update: {
+          marksObtained: Number(e.marksObtained),
+          maxMarks: Number(e.maxMarks || 100),
+        },
+        create: {
           studentId: e.studentId,
           examName: e.examName,
           subject: e.subject,
+          marksObtained: Number(e.marksObtained),
+          maxMarks: Number(e.maxMarks || 100),
         },
-      },
-      update: { marksObtained: Number(e.marksObtained), maxMarks: Number(e.maxMarks || 100) },
-      create: {
-        studentId: e.studentId,
-        examName: e.examName,
-        subject: e.subject,
-        marksObtained: Number(e.marksObtained),
-        maxMarks: Number(e.maxMarks || 100),
-      },
-    })
-  );
-  const saved = await prisma.$transaction(ops);
-  res.json(saved);
-});
+      }),
+    );
+    const saved = await prisma.$transaction(ops);
+    res.json(saved);
+  },
+);
 
 // --- INVOICES & RAZORPAY PAYMENT GATEWAY FLOW (FR-5) ---
-app.get('/api/invoices', requireAuth(), async (req, res) => {
-  if (req.user.role === 'Student') {
-    return res.status(403).json({ message: 'Students cannot access financial ledgers' });
+app.get("/api/invoices", requireAuth(), async (req, res) => {
+  if (req.user.role === "Student") {
+    return res
+      .status(403)
+      .json({ message: "Students cannot access financial ledgers" });
   }
-  const where = req.user.role === 'Parent' ? { student: { parentId: req.user.id } } : {};
+  const where =
+    req.user.role === "Parent" ? { student: { parentId: req.user.id } } : {};
   const list = await prisma.feeInvoice.findMany({
     where,
     include: { student: { select: { name: true, rollNo: true } } },
-    orderBy: { createdAt: 'desc' },
+    orderBy: { createdAt: "desc" },
   });
   res.json(list);
 });
 
 // Step 1: Create Razorpay Order for a Pending Invoice
-app.post('/api/payments/create-order', requireAuth(['Admin', 'Parent']), async (req, res) => {
-  const { invoiceId } = req.body;
-  const invoice = await prisma.feeInvoice.findUnique({
-    where: { id: invoiceId },
-    include: { student: true },
-  });
+app.post(
+  "/api/payments/create-order",
+  requireAuth(["Admin", "Parent"]),
+  async (req, res) => {
+    const { invoiceId } = req.body;
+    const invoice = await prisma.feeInvoice.findUnique({
+      where: { id: invoiceId },
+      include: { student: true },
+    });
 
-  if (!invoice) return res.status(404).json({ message: 'Invoice not found' });
-  if (req.user.role === 'Parent' && invoice.student.parentId !== req.user.id) {
-    return res.status(403).json({ message: 'Cannot initiate payment for another family invoice' });
-  }
-  if (invoice.status === 'Paid') {
-    return res.status(400).json({ message: 'Invoice is already paid' });
-  }
+    if (!invoice) return res.status(404).json({ message: "Invoice not found" });
+    if (
+      req.user.role === "Parent" &&
+      invoice.student.parentId !== req.user.id
+    ) {
+      return res
+        .status(403)
+        .json({
+          message: "Cannot initiate payment for another family invoice",
+        });
+    }
+    if (invoice.status === "Paid") {
+      return res.status(400).json({ message: "Invoice is already paid" });
+    }
 
-  // Create Razorpay order (amount in paise)
-  const order = await razorpay.orders.create({
-    amount: invoice.totalAmount * 100,
-    currency: 'INR',
-    receipt: invoice.id,
-    notes: { invoiceId: invoice.id, studentId: invoice.studentId },
-  });
+    // Create Razorpay order (amount in paise)
+    const order = await razorpay.orders.create({
+      amount: invoice.totalAmount * 100,
+      currency: "INR",
+      receipt: invoice.id,
+      notes: { invoiceId: invoice.id, studentId: invoice.studentId },
+    });
 
-  await prisma.feeInvoice.update({
-    where: { id: invoice.id },
-    data: { razorpayOrderId: order.id },
-  });
+    await prisma.feeInvoice.update({
+      where: { id: invoice.id },
+      data: { razorpayOrderId: order.id },
+    });
 
-  res.json({
-    keyId: RAZORPAY_KEY_ID,
-    orderId: order.id,
-    amount: order.amount,
-    currency: order.currency,
-    invoiceId: invoice.id,
-    studentName: invoice.student.name,
-  });
-});
+    res.json({
+      keyId: RAZORPAY_KEY_ID,
+      orderId: order.id,
+      amount: order.amount,
+      currency: order.currency,
+      invoiceId: invoice.id,
+      studentName: invoice.student.name,
+    });
+  },
+);
 
 // Step 2: Verify Client Checkout Payment Signature (HMAC-SHA256)
-app.post('/api/payments/verify', requireAuth(['Admin', 'Parent']), async (req, res) => {
-  const { invoiceId, razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+app.post(
+  "/api/payments/verify",
+  requireAuth(["Admin", "Parent"]),
+  async (req, res) => {
+    const {
+      invoiceId,
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature,
+    } = req.body;
 
-  const expectedSignature = crypto
-    .createHmac('sha256', RAZORPAY_KEY_SECRET)
-    .update(`${razorpay_order_id}|${razorpay_payment_id}`)
-    .digest('hex');
+    const expectedSignature = crypto
+      .createHmac("sha256", RAZORPAY_KEY_SECRET)
+      .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+      .digest("hex");
 
-  if (expectedSignature !== razorpay_signature) {
-    return res.status(400).json({ message: 'Invalid payment signature' });
-  }
+    if (expectedSignature !== razorpay_signature) {
+      return res.status(400).json({ message: "Invalid payment signature" });
+    }
 
-  const receiptNo = `RCPT-${Date.now().toString().slice(-6)}`;
-  const updated = await prisma.feeInvoice.update({
-    where: { id: invoiceId },
-    data: {
-      status: 'Paid',
-      razorpayPayId: razorpay_payment_id,
-      receiptNo,
-      paidAt: new Date().toISOString().slice(0, 10),
-    },
-  });
+    const receiptNo = `RCPT-${Date.now().toString().slice(-6)}`;
+    const updated = await prisma.feeInvoice.update({
+      where: { id: invoiceId },
+      data: {
+        status: "Paid",
+        razorpayPayId: razorpay_payment_id,
+        receiptNo,
+        paidAt: new Date().toISOString().slice(0, 10),
+      },
+    });
 
-  res.json({ verified: true, invoice: updated });
-});
+    res.json({ verified: true, invoice: updated });
+  },
+);
 
 // Step 3: Asynchronous Razorpay Webhook (Handles browser drop-offs / UPI callbacks)
-app.post('/api/payments/webhook', async (req, res) => {
-  const signature = req.headers['x-razorpay-signature'];
+app.post("/api/payments/webhook", async (req, res) => {
+  const signature = req.headers["x-razorpay-signature"];
   const expected = crypto
-    .createHmac('sha256', RAZORPAY_WEBHOOK_SECRET)
+    .createHmac("sha256", RAZORPAY_WEBHOOK_SECRET)
     .update(req.rawBody || JSON.stringify(req.body))
-    .digest('hex');
+    .digest("hex");
 
   if (signature !== expected) {
-    return res.status(400).json({ message: 'Invalid webhook signature' });
+    return res.status(400).json({ message: "Invalid webhook signature" });
   }
 
   const event = req.body;
-  if (event.event === 'payment.captured') {
+  if (event.event === "payment.captured") {
     const payment = event.payload.payment.entity;
     const orderId = payment.order_id;
 
     // Idempotent update: only mark Paid if not already settled
-    const existing = await prisma.feeInvoice.findUnique({ where: { razorpayOrderId: orderId } });
-    if (existing && existing.status !== 'Paid') {
+    const existing = await prisma.feeInvoice.findUnique({
+      where: { razorpayOrderId: orderId },
+    });
+    if (existing && existing.status !== "Paid") {
       await prisma.feeInvoice.update({
         where: { id: existing.id },
         data: {
-          status: 'Paid',
+          status: "Paid",
           razorpayPayId: payment.id,
           receiptNo: `RCPT-WH-${Date.now().toString().slice(-5)}`,
           paidAt: new Date().toISOString().slice(0, 10),
@@ -2387,17 +2617,17 @@ app.post('/api/payments/webhook', async (req, res) => {
 
   res.json({ received: true });
 });
-
 ```
 
 #### 2. `backend/src/server.js`
 
 ```javascript
-import { app } from './app.js';
+import { app } from "./app.js";
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`EduSphere SMS API listening on http://localhost:${PORT}`));
-
+app.listen(PORT, () =>
+  console.log(`EduSphere SMS API listening on http://localhost:${PORT}`),
+);
 ```
 
 #### 3. Frontend Razorpay Checkout Handler (`frontend/src/utils/razorpayCheckout.ts`)
@@ -2409,21 +2639,24 @@ export async function launchRazorpayCheckout(
   invoiceId: string,
   jwtToken: string,
   parentEmail: string,
-  onSuccess: () => void
+  onSuccess: () => void,
 ) {
   // 1. Request order from backend
-  const orderRes = await fetch('http://localhost:5000/api/payments/create-order', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${jwtToken}`,
+  const orderRes = await fetch(
+    "http://localhost:5000/api/payments/create-order",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${jwtToken}`,
+      },
+      body: JSON.stringify({ invoiceId }),
     },
-    body: JSON.stringify({ invoiceId }),
-  });
+  );
 
   if (!orderRes.ok) {
     const err = await orderRes.json();
-    throw new Error(err.message || 'Could not initialize payment order');
+    throw new Error(err.message || "Could not initialize payment order");
   }
 
   const orderData = await orderRes.json();
@@ -2433,41 +2666,47 @@ export async function launchRazorpayCheckout(
     key: orderData.keyId,
     amount: orderData.amount,
     currency: orderData.currency,
-    name: 'EduSphere International School',
+    name: "EduSphere International School",
     description: `Fee Settlement — ${orderData.invoiceId}`,
     order_id: orderData.orderId,
     prefill: { email: parentEmail },
-    theme: { color: '#2563eb' },
+    theme: { color: "#2563eb" },
     handler: async (response: {
       razorpay_order_id: string;
       razorpay_payment_id: string;
       razorpay_signature: string;
     }) => {
       // 3. Verify cryptographic signature on backend
-      const verifyRes = await fetch('http://localhost:5000/api/payments/verify', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${jwtToken}`,
+      const verifyRes = await fetch(
+        "http://localhost:5000/api/payments/verify",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${jwtToken}`,
+          },
+          body: JSON.stringify({
+            invoiceId,
+            ...response,
+          }),
         },
-        body: JSON.stringify({
-          invoiceId,
-          ...response,
-        }),
-      });
+      );
 
       if (verifyRes.ok) {
         onSuccess();
       } else {
-        alert('Payment verification failed. Contact school accounts.');
+        alert("Payment verification failed. Contact school accounts.");
       }
     },
   };
 
-  const rzp = new (window as unknown as { Razorpay: new (opts: unknown) => { open: () => void } }).Razorpay(options);
+  const rzp = new (
+    window as unknown as {
+      Razorpay: new (opts: unknown) => { open: () => void };
+    }
+  ).Razorpay(options);
   rzp.open();
 }
-
 ```
 
 ---
@@ -2480,17 +2719,17 @@ This test suite verifies:
 2. **RBAC Enforcement:** Students and Parents receive `403 Forbidden` when attempting to enroll students (`POST /api/students`) or publish grades (`POST /api/grades/bulk`).
 3. **Data Masking (NFR-1):**
 
-* `Student` role receives masked guardian phone numbers (`•••-•••-MASKED`), masked addresses (`Restricted`), and masked medical notes (`Restricted to Staff/Guardians`) for peer students, and receives `403` on `/api/invoices`.
-* `Parent` role sees unmasked records for their own child, while peer student records remain masked.
-* `Admin` and `Teacher` roles receive unmasked student data.
+- `Student` role receives masked guardian phone numbers (`•••-•••-MASKED`), masked addresses (`Restricted`), and masked medical notes (`Restricted to Staff/Guardians`) for peer students, and receives `403` on `/api/invoices`.
+- `Parent` role sees unmasked records for their own child, while peer student records remain masked.
+- `Admin` and `Teacher` roles receive unmasked student data.
 
 1. **Razorpay Cryptographic Verification & Webhook Idempotency:** Valid HMAC-SHA256 signatures transition an invoice from `Pending` to `Paid` with a receipt number; tampered signatures return `400`.
 
 ```javascript
-import request from 'supertest';
-import crypto from 'crypto';
-import bcrypt from 'bcryptjs';
-import { app, prisma } from '../src/app.js';
+import request from "supertest";
+import crypto from "crypto";
+import bcrypt from "bcryptjs";
+import { app, prisma } from "../src/app.js";
 
 let adminToken;
 let teacherToken;
@@ -2505,32 +2744,52 @@ beforeAll(async () => {
   await prisma.student.deleteMany();
   await prisma.user.deleteMany();
 
-  const passwordHash = await bcrypt.hash('Test@1234', 10);
+  const passwordHash = await bcrypt.hash("Test@1234", 10);
 
   await prisma.user.create({
-    data: { name: 'Admin User', email: 'admin@test.edu', role: 'Admin', passwordHash },
+    data: {
+      name: "Admin User",
+      email: "admin@test.edu",
+      role: "Admin",
+      passwordHash,
+    },
   });
   await prisma.user.create({
-    data: { name: 'Teacher User', email: 'teacher@test.edu', role: 'Teacher', passwordHash },
+    data: {
+      name: "Teacher User",
+      email: "teacher@test.edu",
+      role: "Teacher",
+      passwordHash,
+    },
   });
   const parent = await prisma.user.create({
-    data: { name: 'Parent User', email: 'parent@test.edu', role: 'Parent', passwordHash },
+    data: {
+      name: "Parent User",
+      email: "parent@test.edu",
+      role: "Parent",
+      passwordHash,
+    },
   });
   const studentUser = await prisma.user.create({
-    data: { name: 'Aarav Student', email: 'student@test.edu', role: 'Student', passwordHash },
+    data: {
+      name: "Aarav Student",
+      email: "student@test.edu",
+      role: "Student",
+      passwordHash,
+    },
   });
 
   const aarav = await prisma.student.create({
     data: {
-      rollNo: '10A-01',
-      name: 'Aarav Sharma',
-      grade: 'Grade 10',
-      section: 'A',
-      guardianName: 'Vikram Sharma',
-      guardianPhone: '+91 98220 11402',
-      emergencyContact: '+91 98220 11409',
-      address: '402 Green Park, Wakad, Pune',
-      medicalNotes: 'Severe peanut allergy',
+      rollNo: "10A-01",
+      name: "Aarav Sharma",
+      grade: "Grade 10",
+      section: "A",
+      guardianName: "Vikram Sharma",
+      guardianPhone: "+91 98220 11402",
+      emergencyContact: "+91 98220 11409",
+      address: "402 Green Park, Wakad, Pune",
+      medicalNotes: "Severe peanut allergy",
       userId: studentUser.id,
       parentId: parent.id,
     },
@@ -2539,178 +2798,189 @@ beforeAll(async () => {
 
   const peer = await prisma.student.create({
     data: {
-      rollNo: '10A-02',
-      name: 'Diya Nair',
-      grade: 'Grade 10',
-      section: 'A',
-      guardianName: 'Suresh Nair',
-      guardianPhone: '+91 97654 88921',
-      emergencyContact: '+91 97654 88922',
-      address: '14 Palm Meadows, Baner, Pune',
-      medicalNotes: 'Asthma inhaler',
+      rollNo: "10A-02",
+      name: "Diya Nair",
+      grade: "Grade 10",
+      section: "A",
+      guardianName: "Suresh Nair",
+      guardianPhone: "+91 97654 88921",
+      emergencyContact: "+91 97654 88922",
+      address: "14 Palm Meadows, Baner, Pune",
+      medicalNotes: "Asthma inhaler",
     },
   });
   peerStudentId = peer.id;
 
   await prisma.feeInvoice.create({
     data: {
-      id: 'INV-TEST-001',
+      id: "INV-TEST-001",
       studentId: aarav.id,
       tuition: 20000,
       transport: 5000,
       lab: 2000,
       totalAmount: 27000,
-      dueDate: '2026-12-31',
-      status: 'Pending',
-      razorpayOrderId: 'order_test_999',
+      dueDate: "2026-12-31",
+      status: "Pending",
+      razorpayOrderId: "order_test_999",
     },
   });
 
   const login = async (email) => {
-    const res = await request(app).post('/api/auth/login').send({ email, password: 'Test@1234' });
+    const res = await request(app)
+      .post("/api/auth/login")
+      .send({ email, password: "Test@1234" });
     return res.body.token;
   };
 
-  adminToken = await login('admin@test.edu');
-  teacherToken = await login('teacher@test.edu');
-  studentToken = await login('student@test.edu');
-  parentToken = await login('parent@test.edu');
+  adminToken = await login("admin@test.edu");
+  teacherToken = await login("teacher@test.edu");
+  studentToken = await login("student@test.edu");
+  parentToken = await login("parent@test.edu");
 });
 
 afterAll(async () => {
   await prisma.$disconnect();
 });
 
-describe('1. RBAC Access Control Boundaries', () => {
-  test('rejects unauthenticated requests with 401', async () => {
-    const res = await request(app).get('/api/students');
+describe("1. RBAC Access Control Boundaries", () => {
+  test("rejects unauthenticated requests with 401", async () => {
+    const res = await request(app).get("/api/students");
     expect(res.status).toBe(401);
   });
 
-  test('blocks Student and Teacher from enrolling new students (403)', async () => {
+  test("blocks Student and Teacher from enrolling new students (403)", async () => {
     const payload = {
-      rollNo: '10A-99',
-      name: 'Unauthorized Student',
-      grade: 'Grade 10',
-      section: 'A',
-      guardianName: 'Test',
-      guardianPhone: '9999999999',
+      rollNo: "10A-99",
+      name: "Unauthorized Student",
+      grade: "Grade 10",
+      section: "A",
+      guardianName: "Test",
+      guardianPhone: "9999999999",
     };
 
     const studentRes = await request(app)
-      .post('/api/students')
-      .set('Authorization', `Bearer ${studentToken}`)
+      .post("/api/students")
+      .set("Authorization", `Bearer ${studentToken}`)
       .send(payload);
     expect(studentRes.status).toBe(403);
 
     const teacherRes = await request(app)
-      .post('/api/students')
-      .set('Authorization', `Bearer ${teacherToken}`)
+      .post("/api/students")
+      .set("Authorization", `Bearer ${teacherToken}`)
       .send(payload);
     expect(teacherRes.status).toBe(403);
   });
 
-  test('allows Admin to enroll new student (201)', async () => {
+  test("allows Admin to enroll new student (201)", async () => {
     const res = await request(app)
-      .post('/api/students')
-      .set('Authorization', `Bearer ${adminToken}`)
+      .post("/api/students")
+      .set("Authorization", `Bearer ${adminToken}`)
       .send({
-        rollNo: '10B-01',
-        name: 'Kabir Joshi',
-        grade: 'Grade 10',
-        section: 'B',
-        guardianName: 'Anil Joshi',
-        guardianPhone: '+91 99210 44312',
+        rollNo: "10B-01",
+        name: "Kabir Joshi",
+        grade: "Grade 10",
+        section: "B",
+        guardianName: "Anil Joshi",
+        guardianPhone: "+91 99210 44312",
       });
     expect(res.status).toBe(201);
-    expect(res.body.rollNo).toBe('10B-01');
+    expect(res.body.rollNo).toBe("10B-01");
   });
 
-  test('blocks Parent from publishing exam grades (403) while allowing Teacher (200)', async () => {
+  test("blocks Parent from publishing exam grades (403) while allowing Teacher (200)", async () => {
     const gradePayload = {
-      entries: [{ studentId: aaravStudentId, examName: 'Finals', subject: 'Math', marksObtained: 94, maxMarks: 100 }],
+      entries: [
+        {
+          studentId: aaravStudentId,
+          examName: "Finals",
+          subject: "Math",
+          marksObtained: 94,
+          maxMarks: 100,
+        },
+      ],
     };
 
     const parentRes = await request(app)
-      .post('/api/grades/bulk')
-      .set('Authorization', `Bearer ${parentToken}`)
+      .post("/api/grades/bulk")
+      .set("Authorization", `Bearer ${parentToken}`)
       .send(gradePayload);
     expect(parentRes.status).toBe(403);
 
     const teacherRes = await request(app)
-      .post('/api/grades/bulk')
-      .set('Authorization', `Bearer ${teacherToken}`)
+      .post("/api/grades/bulk")
+      .set("Authorization", `Bearer ${teacherToken}`)
       .send(gradePayload);
     expect(teacherRes.status).toBe(200);
     expect(teacherRes.body[0].marksObtained).toBe(94);
   });
 });
 
-describe('2. Sensitive Data Masking (NFR-1)', () => {
-  test('masks peer PII and medical records when queried by a Student', async () => {
+describe("2. Sensitive Data Masking (NFR-1)", () => {
+  test("masks peer PII and medical records when queried by a Student", async () => {
     const res = await request(app)
-      .get('/api/students')
-      .set('Authorization', `Bearer ${studentToken}`);
+      .get("/api/students")
+      .set("Authorization", `Bearer ${studentToken}`);
 
     expect(res.status).toBe(200);
     const peerRecord = res.body.find((s) => s.id === peerStudentId);
-    expect(peerRecord.guardianPhone).toBe('•••-•••-MASKED');
-    expect(peerRecord.address).toBe('Restricted');
-    expect(peerRecord.medicalNotes).toBe('Restricted to Staff/Guardians');
+    expect(peerRecord.guardianPhone).toBe("•••-•••-MASKED");
+    expect(peerRecord.address).toBe("Restricted");
+    expect(peerRecord.medicalNotes).toBe("Restricted to Staff/Guardians");
   });
 
-  test('unmasks own child record for Parent while keeping peer records masked', async () => {
+  test("unmasks own child record for Parent while keeping peer records masked", async () => {
     const res = await request(app)
-      .get('/api/students')
-      .set('Authorization', `Bearer ${parentToken}`);
+      .get("/api/students")
+      .set("Authorization", `Bearer ${parentToken}`);
 
     const ownChild = res.body.find((s) => s.id === aaravStudentId);
     const peerRecord = res.body.find((s) => s.id === peerStudentId);
 
-    expect(ownChild.guardianPhone).toBe('+91 98220 11402');
-    expect(ownChild.medicalNotes).toBe('Severe peanut allergy');
-    expect(peerRecord.guardianPhone).toBe('•••-•••-MASKED');
+    expect(ownChild.guardianPhone).toBe("+91 98220 11402");
+    expect(ownChild.medicalNotes).toBe("Severe peanut allergy");
+    expect(peerRecord.guardianPhone).toBe("•••-•••-MASKED");
   });
 
-  test('blocks Student role from viewing fee invoices (403)', async () => {
+  test("blocks Student role from viewing fee invoices (403)", async () => {
     const res = await request(app)
-      .get('/api/invoices')
-      .set('Authorization', `Bearer ${studentToken}`);
+      .get("/api/invoices")
+      .set("Authorization", `Bearer ${studentToken}`);
     expect(res.status).toBe(403);
   });
 });
 
-describe('3. Razorpay Signature Verification & Settlement Flow', () => {
-  const SECRET = process.env.RAZORPAY_KEY_SECRET || 'rzp_test_secret_placeholder';
+describe("3. Razorpay Signature Verification & Settlement Flow", () => {
+  const SECRET =
+    process.env.RAZORPAY_KEY_SECRET || "rzp_test_secret_placeholder";
 
-  test('rejects forged payment signature with 400', async () => {
+  test("rejects forged payment signature with 400", async () => {
     const res = await request(app)
-      .post('/api/payments/verify')
-      .set('Authorization', `Bearer ${parentToken}`)
+      .post("/api/payments/verify")
+      .set("Authorization", `Bearer ${parentToken}`)
       .send({
-        invoiceId: 'INV-TEST-001',
-        razorpay_order_id: 'order_test_999',
-        razorpay_payment_id: 'pay_fake_123',
-        razorpay_signature: 'invalid_hmac_signature',
+        invoiceId: "INV-TEST-001",
+        razorpay_order_id: "order_test_999",
+        razorpay_payment_id: "pay_fake_123",
+        razorpay_signature: "invalid_hmac_signature",
       });
 
     expect(res.status).toBe(400);
     expect(res.body.message).toMatch(/Invalid payment signature/i);
   });
 
-  test('verifies valid HMAC-SHA256 signature and settles invoice with receipt', async () => {
-    const orderId = 'order_test_999';
-    const paymentId = 'pay_valid_777';
+  test("verifies valid HMAC-SHA256 signature and settles invoice with receipt", async () => {
+    const orderId = "order_test_999";
+    const paymentId = "pay_valid_777";
     const validSignature = crypto
-      .createHmac('sha256', SECRET)
+      .createHmac("sha256", SECRET)
       .update(`${orderId}|${paymentId}`)
-      .digest('hex');
+      .digest("hex");
 
     const res = await request(app)
-      .post('/api/payments/verify')
-      .set('Authorization', `Bearer ${parentToken}`)
+      .post("/api/payments/verify")
+      .set("Authorization", `Bearer ${parentToken}`)
       .send({
-        invoiceId: 'INV-TEST-001',
+        invoiceId: "INV-TEST-001",
         razorpay_order_id: orderId,
         razorpay_payment_id: paymentId,
         razorpay_signature: validSignature,
@@ -2718,11 +2988,10 @@ describe('3. Razorpay Signature Verification & Settlement Flow', () => {
 
     expect(res.status).toBe(200);
     expect(res.body.verified).toBe(true);
-    expect(res.body.invoice.status).toBe('Paid');
+    expect(res.body.invoice.status).toBe("Paid");
     expect(res.body.invoice.receiptNo).toMatch(/^RCPT-/);
   });
 });
-
 ```
 
 ---
@@ -2753,7 +3022,7 @@ Here are all three final production deliverables for **EduSphere SMS**:
 
 1. **Docker Compose & GitHub Actions CI** (PostgreSQL 16 + API containers + automated Prisma migrations & Jest integration test pipeline).
 2. **Backend A4 PDF Generation API** using `pdfkit` for streaming official **Fee Receipts** and **Student Report Cards** with RBAC checks.
-3. **Updated `FinanceModule.tsx**` wired directly to `launchRazorpayCheckout`, complete with loading states, error handling, automatic Redux state refresh, and authenticated PDF receipt downloads.
+3. **Updated `FinanceModule.tsx**`wired directly to`launchRazorpayCheckout`, complete with loading states, error handling, automatic Redux state refresh, and authenticated PDF receipt downloads.
 
 ---
 
@@ -2826,7 +3095,6 @@ services:
 
 volumes:
   pgdata:
-
 ```
 
 #### 3. `.github/workflows/ci.yml`
@@ -2876,8 +3144,8 @@ jobs:
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
+          node-version: "22"
+          cache: "npm"
           cache-dependency-path: backend/package-lock.json
 
       - name: Install Backend Dependencies
@@ -2905,8 +3173,8 @@ jobs:
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
+          node-version: "22"
+          cache: "npm"
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install Frontend Dependencies
@@ -2916,7 +3184,6 @@ jobs:
       - name: TypeScript Check & Production Bundle
         working-directory: ./frontend
         run: npm run build
-
 ```
 
 ---
@@ -2933,127 +3200,164 @@ cd backend && npm install pdfkit
 Create `backend/src/pdfRoutes.js` and mount it in `backend/src/app.js` via `app.use('/api/pdf', pdfRouter);`:
 
 ```javascript
-import express from 'express';
-import PDFDocument from 'pdfkit';
-import { prisma, requireAuth } from './app.js';
+import express from "express";
+import PDFDocument from "pdfkit";
+import { prisma, requireAuth } from "./app.js";
 
 export const pdfRouter = express.Router();
 
 // Helper to draw clean institutional header on A4 PDF
 const renderSchoolHeader = (doc, documentTitle) => {
   doc
-    .fillColor('#0f172a')
+    .fillColor("#0f172a")
     .fontSize(20)
-    .font('Helvetica-Bold')
-    .text('EDUSPHERE INTERNATIONAL SCHOOL', { align: 'center' })
+    .font("Helvetica-Bold")
+    .text("EDUSPHERE INTERNATIONAL SCHOOL", { align: "center" })
     .fontSize(10)
-    .font('Helvetica')
-    .fillColor('#475569')
-    .text('Wakad Academic Campus, Pune, Maharashtra • Affiliation No. 1130892', { align: 'center' })
+    .font("Helvetica")
+    .fillColor("#475569")
+    .text(
+      "Wakad Academic Campus, Pune, Maharashtra • Affiliation No. 1130892",
+      { align: "center" },
+    )
     .moveDown(0.6);
 
   doc
     .moveTo(50, doc.y)
     .lineTo(545, doc.y)
-    .strokeColor('#cbd5e1')
+    .strokeColor("#cbd5e1")
     .stroke()
     .moveDown(0.8);
 
   doc
-    .fillColor('#1e40af')
+    .fillColor("#1e40af")
     .fontSize(14)
-    .font('Helvetica-Bold')
-    .text(documentTitle, { align: 'center' })
+    .font("Helvetica-Bold")
+    .text(documentTitle, { align: "center" })
     .moveDown(1);
 };
 
 // 1. Download Official Fee Receipt PDF (GET /api/pdf/receipt/:invoiceId)
-pdfRouter.get('/receipt/:invoiceId', requireAuth(['Admin', 'Parent']), async (req, res) => {
-  const invoice = await prisma.feeInvoice.findUnique({
-    where: { id: req.params.invoiceId },
-    include: { student: true },
-  });
+pdfRouter.get(
+  "/receipt/:invoiceId",
+  requireAuth(["Admin", "Parent"]),
+  async (req, res) => {
+    const invoice = await prisma.feeInvoice.findUnique({
+      where: { id: req.params.invoiceId },
+      include: { student: true },
+    });
 
-  if (!invoice) {
-    return res.status(404).json({ message: 'Invoice not found' });
-  }
-  if (req.user.role === 'Parent' && invoice.student.parentId !== req.user.id) {
-    return res.status(403).json({ message: 'Forbidden: cannot access another family receipt' });
-  }
-  if (invoice.status !== 'Paid') {
-    return res.status(400).json({ message: 'Receipt is only available for Paid invoices' });
-  }
+    if (!invoice) {
+      return res.status(404).json({ message: "Invoice not found" });
+    }
+    if (
+      req.user.role === "Parent" &&
+      invoice.student.parentId !== req.user.id
+    ) {
+      return res
+        .status(403)
+        .json({ message: "Forbidden: cannot access another family receipt" });
+    }
+    if (invoice.status !== "Paid") {
+      return res
+        .status(400)
+        .json({ message: "Receipt is only available for Paid invoices" });
+    }
 
-  res.setHeader('Content-Type', 'application/pdf');
-  res.setHeader('Content-Disposition', `attachment; filename="${invoice.receiptNo || invoice.id}.pdf"`);
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="${invoice.receiptNo || invoice.id}.pdf"`,
+    );
 
-  const doc = new PDFDocument({ size: 'A4', margin: 50 });
-  doc.pipe(res);
+    const doc = new PDFDocument({ size: "A4", margin: 50 });
+    doc.pipe(res);
 
-  renderSchoolHeader(doc, 'OFFICIAL FEE PAYMENT RECEIPT');
+    renderSchoolHeader(doc, "OFFICIAL FEE PAYMENT RECEIPT");
 
-  // Metadata Block
-  doc.fillColor('#0f172a').fontSize(10).font('Helvetica-Bold');
-  doc.text(`Receipt No: ${invoice.receiptNo}`, 50, doc.y);
-  doc.text(`Invoice ID: ${invoice.id}`, 340, doc.y - 12);
-  doc.moveDown(0.4);
+    // Metadata Block
+    doc.fillColor("#0f172a").fontSize(10).font("Helvetica-Bold");
+    doc.text(`Receipt No: ${invoice.receiptNo}`, 50, doc.y);
+    doc.text(`Invoice ID: ${invoice.id}`, 340, doc.y - 12);
+    doc.moveDown(0.4);
 
-  doc.font('Helvetica');
-  doc.text(`Student Name: ${invoice.student.name}`, 50, doc.y);
-  doc.text(`Payment Date: ${invoice.paidAt}`, 340, doc.y - 12);
-  doc.moveDown(0.4);
+    doc.font("Helvetica");
+    doc.text(`Student Name: ${invoice.student.name}`, 50, doc.y);
+    doc.text(`Payment Date: ${invoice.paidAt}`, 340, doc.y - 12);
+    doc.moveDown(0.4);
 
-  doc.text(`Roll No & Class: ${invoice.student.rollNo} (${invoice.student.grade} - ${invoice.student.section})`, 50, doc.y);
-  doc.text(`Gateway Txn ID: ${invoice.razorpayPayId || 'MANUAL-SETTLEMENT'}`, 340, doc.y - 12);
-  doc.moveDown(1.5);
+    doc.text(
+      `Roll No & Class: ${invoice.student.rollNo} (${invoice.student.grade} - ${invoice.student.section})`,
+      50,
+      doc.y,
+    );
+    doc.text(
+      `Gateway Txn ID: ${invoice.razorpayPayId || "MANUAL-SETTLEMENT"}`,
+      340,
+      doc.y - 12,
+    );
+    doc.moveDown(1.5);
 
-  // Fee Breakdown Table Header
-  const tableTop = doc.y;
-  doc.rect(50, tableTop, 495, 24).fill('#f1f5f9');
-  doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(10);
-  doc.text('Fee Component', 60, tableTop + 7);
-  doc.text('Amount (INR)', 430, tableTop + 7, { width: 100, align: 'right' });
+    // Fee Breakdown Table Header
+    const tableTop = doc.y;
+    doc.rect(50, tableTop, 495, 24).fill("#f1f5f9");
+    doc.fillColor("#0f172a").font("Helvetica-Bold").fontSize(10);
+    doc.text("Fee Component", 60, tableTop + 7);
+    doc.text("Amount (INR)", 430, tableTop + 7, { width: 100, align: "right" });
 
-  const rows = [
-    ['Academic Tuition Fee', invoice.tuition],
-    ['School Transport Facility', invoice.transport],
-    ['Science & Computer Laboratory Fee', invoice.lab],
-  ];
+    const rows = [
+      ["Academic Tuition Fee", invoice.tuition],
+      ["School Transport Facility", invoice.transport],
+      ["Science & Computer Laboratory Fee", invoice.lab],
+    ];
 
-  let y = tableTop + 32;
-  doc.font('Helvetica').fontSize(10);
-  rows.forEach(([label, amount]) => {
-    doc.fillColor('#334155').text(label, 60, y);
-    doc.text(`INR ${amount.toLocaleString('en-IN')}.00`, 430, y, { width: 100, align: 'right' });
-    y += 22;
-  });
+    let y = tableTop + 32;
+    doc.font("Helvetica").fontSize(10);
+    rows.forEach(([label, amount]) => {
+      doc.fillColor("#334155").text(label, 60, y);
+      doc.text(`INR ${amount.toLocaleString("en-IN")}.00`, 430, y, {
+        width: 100,
+        align: "right",
+      });
+      y += 22;
+    });
 
-  doc.moveTo(50, y + 4).lineTo(545, y + 4).strokeColor('#94a3b8').stroke();
-  y += 14;
+    doc
+      .moveTo(50, y + 4)
+      .lineTo(545, y + 4)
+      .strokeColor("#94a3b8")
+      .stroke();
+    y += 14;
 
-  doc.font('Helvetica-Bold').fontSize(11).fillColor('#0f172a');
-  doc.text('Total Amount Paid', 60, y);
-  doc.text(`INR ${invoice.totalAmount.toLocaleString('en-IN')}.00`, 430, y, { width: 100, align: 'right' });
+    doc.font("Helvetica-Bold").fontSize(11).fillColor("#0f172a");
+    doc.text("Total Amount Paid", 60, y);
+    doc.text(`INR ${invoice.totalAmount.toLocaleString("en-IN")}.00`, 430, y, {
+      width: 100,
+      align: "right",
+    });
 
-  // Verified Stamp & Footer
-  doc.moveDown(3);
-  doc
-    .fillColor('#15803d')
-    .fontSize(11)
-    .font('Helvetica-Bold')
-    .text('STATUS: VERIFIED & SETTLED', 50, doc.y);
-  doc
-    .moveDown(0.4)
-    .fillColor('#64748b')
-    .fontSize(9)
-    .font('Helvetica')
-    .text('This is a computer-generated receipt and does not require a physical signature.');
+    // Verified Stamp & Footer
+    doc.moveDown(3);
+    doc
+      .fillColor("#15803d")
+      .fontSize(11)
+      .font("Helvetica-Bold")
+      .text("STATUS: VERIFIED & SETTLED", 50, doc.y);
+    doc
+      .moveDown(0.4)
+      .fillColor("#64748b")
+      .fontSize(9)
+      .font("Helvetica")
+      .text(
+        "This is a computer-generated receipt and does not require a physical signature.",
+      );
 
-  doc.end();
-});
+    doc.end();
+  },
+);
 
 // 2. Download Official Student Report Card PDF (GET /api/pdf/report-card/:studentId)
-pdfRouter.get('/report-card/:studentId', requireAuth(), async (req, res) => {
+pdfRouter.get("/report-card/:studentId", requireAuth(), async (req, res) => {
   const { studentId } = req.params;
   const student = await prisma.student.findUnique({
     where: { id: studentId },
@@ -3061,83 +3365,94 @@ pdfRouter.get('/report-card/:studentId', requireAuth(), async (req, res) => {
   });
 
   if (!student) {
-    return res.status(404).json({ message: 'Student not found' });
+    return res.status(404).json({ message: "Student not found" });
   }
 
   // RBAC Ownership Check
-  if (req.user.role === 'Student' && student.userId !== req.user.id) {
-    return res.status(403).json({ message: 'Forbidden: cannot view peer report cards' });
+  if (req.user.role === "Student" && student.userId !== req.user.id) {
+    return res
+      .status(403)
+      .json({ message: "Forbidden: cannot view peer report cards" });
   }
-  if (req.user.role === 'Parent' && student.parentId !== req.user.id) {
-    return res.status(403).json({ message: 'Forbidden: cannot view other family report cards' });
+  if (req.user.role === "Parent" && student.parentId !== req.user.id) {
+    return res
+      .status(403)
+      .json({ message: "Forbidden: cannot view other family report cards" });
   }
 
-  res.setHeader('Content-Type', 'application/pdf');
-  res.setHeader('Content-Disposition', `attachment; filename="ReportCard_${student.rollNo}.pdf"`);
+  res.setHeader("Content-Type", "application/pdf");
+  res.setHeader(
+    "Content-Disposition",
+    `attachment; filename="ReportCard_${student.rollNo}.pdf"`,
+  );
 
-  const doc = new PDFDocument({ size: 'A4', margin: 50 });
+  const doc = new PDFDocument({ size: "A4", margin: 50 });
   doc.pipe(res);
 
   renderSchoolHeader(doc, `ACADEMIC PROGRESS REPORT (${student.academicYear})`);
 
   // Student Details
-  doc.fillColor('#0f172a').fontSize(10).font('Helvetica-Bold');
+  doc.fillColor("#0f172a").fontSize(10).font("Helvetica-Bold");
   doc.text(`Student Name: ${student.name}`, 50, doc.y);
   doc.text(`Roll Number: ${student.rollNo}`, 360, doc.y - 12);
   doc.moveDown(0.4);
-  doc.font('Helvetica');
+  doc.font("Helvetica");
   doc.text(`Class & Section: ${student.grade} - ${student.section}`, 50, doc.y);
   doc.text(`Guardian: ${student.guardianName}`, 360, doc.y - 12);
   doc.moveDown(1.5);
 
   // Grades Table
   const tableTop = doc.y;
-  doc.rect(50, tableTop, 495, 24).fill('#f1f5f9');
-  doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(10);
-  doc.text('Examination', 60, tableTop + 7);
-  doc.text('Subject', 200, tableTop + 7);
-  doc.text('Marks', 360, tableTop + 7);
-  doc.text('Percentage', 450, tableTop + 7, { width: 85, align: 'right' });
+  doc.rect(50, tableTop, 495, 24).fill("#f1f5f9");
+  doc.fillColor("#0f172a").font("Helvetica-Bold").fontSize(10);
+  doc.text("Examination", 60, tableTop + 7);
+  doc.text("Subject", 200, tableTop + 7);
+  doc.text("Marks", 360, tableTop + 7);
+  doc.text("Percentage", 450, tableTop + 7, { width: 85, align: "right" });
 
   let y = tableTop + 32;
   let totalObtained = 0;
   let totalMax = 0;
 
-  doc.font('Helvetica').fontSize(10);
+  doc.font("Helvetica").fontSize(10);
   student.grades.forEach((g) => {
     const pct = Math.round((g.marksObtained / g.maxMarks) * 100);
     totalObtained += g.marksObtained;
     totalMax += g.maxMarks;
 
-    doc.fillColor('#334155');
+    doc.fillColor("#334155");
     doc.text(g.examName, 60, y);
     doc.text(g.subject, 200, y);
     doc.text(`${g.marksObtained} / ${g.maxMarks}`, 360, y);
-    doc.text(`${pct}%`, 450, y, { width: 85, align: 'right' });
+    doc.text(`${pct}%`, 450, y, { width: 85, align: "right" });
     y += 22;
   });
 
-  const overallPct = totalMax > 0 ? Math.round((totalObtained / totalMax) * 100) : 0;
+  const overallPct =
+    totalMax > 0 ? Math.round((totalObtained / totalMax) * 100) : 0;
   const gpa = (overallPct / 25).toFixed(2);
 
-  doc.moveTo(50, y + 6).lineTo(545, y + 6).strokeColor('#94a3b8').stroke();
+  doc
+    .moveTo(50, y + 6)
+    .lineTo(545, y + 6)
+    .strokeColor("#94a3b8")
+    .stroke();
   y += 16;
 
-  doc.font('Helvetica-Bold').fontSize(11).fillColor('#0f172a');
+  doc.font("Helvetica-Bold").fontSize(11).fillColor("#0f172a");
   doc.text(`Aggregate Percentage: ${overallPct}%`, 60, y);
   doc.text(`Cumulative GPA: ${gpa} / 4.00`, 360, y);
 
   doc.moveDown(4);
-  doc.fontSize(10).font('Helvetica').fillColor('#475569');
-  doc.text('_________________________', 60, doc.y);
-  doc.text('_________________________', 380, doc.y - 12);
+  doc.fontSize(10).font("Helvetica").fillColor("#475569");
+  doc.text("_________________________", 60, doc.y);
+  doc.text("_________________________", 380, doc.y - 12);
   doc.moveDown(0.3);
-  doc.text('Class Teacher Signature', 60, doc.y);
-  doc.text('Principal Signature', 380, doc.y - 12);
+  doc.text("Class Teacher Signature", 60, doc.y);
+  doc.text("Principal Signature", 380, doc.y - 12);
 
   doc.end();
 });
-
 ```
 
 ---
@@ -3146,7 +3461,7 @@ pdfRouter.get('/report-card/:studentId', requireAuth(), async (req, res) => {
 
 This replaces `frontend/src/components/FinanceModule.tsx`. It integrates `launchRazorpayCheckout`, manages per-invoice processing spinners, displays payment errors, dispatches `fetchBootstrap()` to sync Redux state immediately after signature verification, and downloads the server-generated PDF receipt using the user's JWT.
 
-```tsx
+```js
 // frontend/src/components/FinanceModule.tsx
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -3440,7 +3755,7 @@ docker compose exec api npm run prisma:seed
 
 Here is the updated `frontend/src/components/AcademicsModule.tsx`. It integrates an authenticated PDF blob download handler connected to `GET /api/pdf/report-card/:studentId`, allows Admins and Teachers to select any active student's report card, automatically resolves the student ID for Student and Parent accounts, and handles loading and error states cleanly alongside the existing timetable, assignments, and offline-resilient gradebook.
 
-```tsx
+```js
 // frontend/src/components/AcademicsModule.tsx
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -3894,8 +4209,8 @@ Here is the production multi-stage Dockerfile and Nginx reverse-proxy setup for 
 
 ### Architecture Overview
 
-* **Single-Origin Reverse Proxy:** Nginx serves the compiled Vite static bundle on port `80`, routes client-side paths cleanly via `try_files`, and forwards `/api/*` traffic over Docker's internal bridge network to the Express container (`http://api:5000`), eliminating cross-origin preflight overhead.
-* **Security & Caching:** Includes security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`), Gzip compression, immutable 1-year caching for Vite's content-hashed `/assets/*` files, and `no-cache` headers on `index.html` so new deployments take effect immediately.
+- **Single-Origin Reverse Proxy:** Nginx serves the compiled Vite static bundle on port `80`, routes client-side paths cleanly via `try_files`, and forwards `/api/*` traffic over Docker's internal bridge network to the Express container (`http://api:5000`), eliminating cross-origin preflight overhead.
+- **Security & Caching:** Includes security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`), Gzip compression, immutable 1-year caching for Vite's content-hashed `/assets/*` files, and `no-cache` headers on `index.html` so new deployments take effect immediately.
 
 ---
 
@@ -4052,8 +4367,8 @@ server {
 Use a centralized base URL constant across `authSlice.ts`, `schoolSlice.ts`, `FinanceModule.tsx`, `AcademicsModule.tsx`, and `razorpayCheckout.ts` so local Vite dev (`http://localhost:5000/api`) and Docker Nginx (`/api`) work seamlessly without code edits:
 
 ```typescript
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
-
+export const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 ```
 
 ---
@@ -4112,7 +4427,6 @@ services:
 
 volumes:
   pgdata:
-
 ```
 
 ### Build & Launch Commands
@@ -4135,9 +4449,9 @@ Here is the hardened Express + Redis + Prisma authentication layer for **EduSphe
 
 ### Security Architecture Implemented
 
-* **Dual-Token Model:** Short-lived **15-minute Access JWT** held in Redux memory (`Authorization: Bearer <token>`) paired with a **7-day opaque Refresh Token** stored in an `HttpOnly`, `SameSite=Strict` cookie scoped to `/api/auth`.
-* **Refresh Token Rotation & Reuse Detection:** Every `/api/auth/refresh` call invalidates the consumed token family entry in Redis (`DEL`) and issues a fresh pair. If a previously rotated token is replayed (indicating theft), the entire token family for that user is immediately revoked across all sessions.
-* **Redis-Backed Rate Limiting & Progressive Lockout:** Tracks failed attempts per `(IP + normalized email)` in Redis via atomic `INCR` + `EXPIRE` pipelines, enforcing progressive lockouts (e.g., 5 failures → 60s lock; 10+ failures → 15m lock) and returning `429 Too Many Requests` with a `Retry-After` header.
+- **Dual-Token Model:** Short-lived **15-minute Access JWT** held in Redux memory (`Authorization: Bearer <token>`) paired with a **7-day opaque Refresh Token** stored in an `HttpOnly`, `SameSite=Strict` cookie scoped to `/api/auth`.
+- **Refresh Token Rotation & Reuse Detection:** Every `/api/auth/refresh` call invalidates the consumed token family entry in Redis (`DEL`) and issues a fresh pair. If a previously rotated token is replayed (indicating theft), the entire token family for that user is immediately revoked across all sessions.
+- **Redis-Backed Rate Limiting & Progressive Lockout:** Tracks failed attempts per `(IP + normalized email)` in Redis via atomic `INCR` + `EXPIRE` pipelines, enforcing progressive lockouts (e.g., 5 failures → 60s lock; 10+ failures → 15m lock) and returning `429 Too Many Requests` with a `Retry-After` header.
 
 ---
 
@@ -4155,26 +4469,29 @@ cd backend && npm install cookie-parser ioredis
 ### 2. Redis Client & Rate-Limiter Middleware (`backend/src/security/authSecurity.js`)
 
 ```javascript
-import Redis from 'ioredis';
-import crypto from 'crypto';
+import Redis from "ioredis";
+import crypto from "crypto";
 
-export const redis = new Redis(process.env.REDIS_URL || 'redis://localhost:6379', {
-  maxRetriesPerRequest: 3,
-  enableReadyCheck: true,
-});
+export const redis = new Redis(
+  process.env.REDIS_URL || "redis://localhost:6379",
+  {
+    maxRetriesPerRequest: 3,
+    enableReadyCheck: true,
+  },
+);
 
 const REFRESH_TTL_SECONDS = 7 * 24 * 60 * 60; // 7 days
 
 // --- 1. REDIS RATE LIMITER & PROGRESSIVE LOCKOUT ---
 export const loginRateLimiter = async (req, res, next) => {
-  const email = (req.body?.email || 'unknown').toLowerCase().trim();
-  const ip = req.ip || req.headers['x-forwarded-for'] || 'unknown';
+  const email = (req.body?.email || "unknown").toLowerCase().trim();
+  const ip = req.ip || req.headers["x-forwarded-for"] || "unknown";
   const failKey = `auth:fail:${ip}:${email}`;
   const lockKey = `auth:lock:${ip}:${email}`;
 
   const lockTtl = await redis.ttl(lockKey);
   if (lockTtl > 0) {
-    res.setHeader('Retry-After', String(lockTtl));
+    res.setHeader("Retry-After", String(lockTtl));
     return res.status(429).json({
       message: `Too many failed login attempts. Try again in ${lockTtl} seconds.`,
       retryAfterSeconds: lockTtl,
@@ -4193,9 +4510,9 @@ export const recordFailedLogin = async ({ failKey, lockKey }) => {
 
   // Progressive lockout thresholds
   if (attempts >= 10) {
-    await redis.set(lockKey, '1', 'EX', 15 * 60); // 15-minute lockout
+    await redis.set(lockKey, "1", "EX", 15 * 60); // 15-minute lockout
   } else if (attempts >= 5) {
-    await redis.set(lockKey, '1', 'EX', 60); // 60-second cooldown
+    await redis.set(lockKey, "1", "EX", 60); // 60-second cooldown
   }
 };
 
@@ -4204,17 +4521,20 @@ export const clearLoginFailures = async ({ failKey, lockKey }) => {
 };
 
 // --- 2. REFRESH TOKEN ROTATION & FAMILY REUSE DETECTION ---
-export const issueRefreshToken = async (userId, familyId = crypto.randomUUID()) => {
-  const rawToken = crypto.randomBytes(48).toString('hex');
-  const tokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
+export const issueRefreshToken = async (
+  userId,
+  familyId = crypto.randomUUID(),
+) => {
+  const rawToken = crypto.randomBytes(48).toString("hex");
+  const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
 
   const pipeline = redis.pipeline();
   // Active token -> { userId, familyId }
   pipeline.set(
     `auth:rt:${tokenHash}`,
     JSON.stringify({ userId, familyId }),
-    'EX',
-    REFRESH_TTL_SECONDS
+    "EX",
+    REFRESH_TTL_SECONDS,
   );
   // Track active token hash under familyId for instant revocation on compromise
   pipeline.sadd(`auth:family:${familyId}`, tokenHash);
@@ -4227,7 +4547,10 @@ export const issueRefreshToken = async (userId, familyId = crypto.randomUUID()) 
 export const rotateRefreshToken = async (incomingRawToken) => {
   if (!incomingRawToken) return null;
 
-  const incomingHash = crypto.createHash('sha256').update(incomingRawToken).digest('hex');
+  const incomingHash = crypto
+    .createHash("sha256")
+    .update(incomingRawToken)
+    .digest("hex");
   const recordRaw = await redis.get(`auth:rt:${incomingHash}`);
 
   // Check if token was already rotated (reuse detection)
@@ -4250,7 +4573,12 @@ export const rotateRefreshToken = async (incomingRawToken) => {
   const pipeline = redis.pipeline();
   pipeline.del(`auth:rt:${incomingHash}`);
   pipeline.srem(`auth:family:${familyId}`, incomingHash);
-  pipeline.set(`auth:rt:used:${incomingHash}`, familyId, 'EX', REFRESH_TTL_SECONDS);
+  pipeline.set(
+    `auth:rt:used:${incomingHash}`,
+    familyId,
+    "EX",
+    REFRESH_TTL_SECONDS,
+  );
   await pipeline.exec();
 
   // Issue replacement refresh token in the same family
@@ -4260,7 +4588,10 @@ export const rotateRefreshToken = async (incomingRawToken) => {
 
 export const revokeRefreshToken = async (incomingRawToken) => {
   if (!incomingRawToken) return;
-  const hash = crypto.createHash('sha256').update(incomingRawToken).digest('hex');
+  const hash = crypto
+    .createHash("sha256")
+    .update(incomingRawToken)
+    .digest("hex");
   const recordRaw = await redis.get(`auth:rt:${hash}`);
   if (recordRaw) {
     const { familyId } = JSON.parse(recordRaw);
@@ -4268,7 +4599,6 @@ export const revokeRefreshToken = async (incomingRawToken) => {
     await redis.srem(`auth:family:${familyId}`, hash);
   }
 };
-
 ```
 
 ---
@@ -4278,10 +4608,10 @@ export const revokeRefreshToken = async (incomingRawToken) => {
 Mount in `backend/src/app.js` with `app.use(cookieParser());` and `app.use('/api/auth', authRouter);`.
 
 ```javascript
-import express from 'express';
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
-import { prisma } from './app.js';
+import express from "express";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import { prisma } from "./app.js";
 import {
   loginRateLimiter,
   recordFailedLogin,
@@ -4289,23 +4619,23 @@ import {
   issueRefreshToken,
   rotateRefreshToken,
   revokeRefreshToken,
-} from './security/authSecurity.js';
+} from "./security/authSecurity.js";
 
 export const authRouter = express.Router();
 
-const JWT_SECRET = process.env.JWT_SECRET || 'edusphere-sms-jwt-secret-2026';
-const IS_PROD = process.env.NODE_ENV === 'production';
+const JWT_SECRET = process.env.JWT_SECRET || "edusphere-sms-jwt-secret-2026";
+const IS_PROD = process.env.NODE_ENV === "production";
 
 const REFRESH_COOKIE_OPTIONS = {
   httpOnly: true,
   secure: IS_PROD, // true over HTTPS in production
-  sameSite: 'strict',
-  path: '/api/auth', // Sent only to /api/auth/refresh and /api/auth/logout
+  sameSite: "strict",
+  path: "/api/auth", // Sent only to /api/auth/refresh and /api/auth/logout
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
 
 const signAccessToken = (userPayload) =>
-  jwt.sign(userPayload, JWT_SECRET, { expiresIn: '15m' });
+  jwt.sign(userPayload, JWT_SECRET, { expiresIn: "15m" });
 
 const buildUserPayload = (user) => ({
   id: user.id,
@@ -4317,16 +4647,16 @@ const buildUserPayload = (user) => ({
 });
 
 // POST /api/auth/login (Rate-Limited + Sets HttpOnly Refresh Cookie)
-authRouter.post('/login', loginRateLimiter, async (req, res) => {
+authRouter.post("/login", loginRateLimiter, async (req, res) => {
   const { email, password } = req.body;
   const user = await prisma.user.findUnique({
-    where: { email: email?.toLowerCase().trim() || '' },
+    where: { email: email?.toLowerCase().trim() || "" },
     include: { studentProfile: true, children: true },
   });
 
-  if (!user || !(await bcrypt.compare(password || '', user.passwordHash))) {
+  if (!user || !(await bcrypt.compare(password || "", user.passwordHash))) {
     await recordFailedLogin(req.authThrottleKeys);
-    return res.status(401).json({ message: 'Invalid email or password.' });
+    return res.status(401).json({ message: "Invalid email or password." });
   }
 
   await clearLoginFailures(req.authThrottleKeys);
@@ -4335,18 +4665,22 @@ authRouter.post('/login', loginRateLimiter, async (req, res) => {
   const accessToken = signAccessToken(userPayload);
   const { rawToken } = await issueRefreshToken(user.id);
 
-  res.cookie('edusphere_rt', rawToken, REFRESH_COOKIE_OPTIONS);
+  res.cookie("edusphere_rt", rawToken, REFRESH_COOKIE_OPTIONS);
   res.json({ accessToken, user: userPayload });
 });
 
 // POST /api/auth/refresh (Rotates Refresh Cookie & Issues Fresh 15m Access JWT)
-authRouter.post('/refresh', async (req, res) => {
+authRouter.post("/refresh", async (req, res) => {
   const incomingCookie = req.cookies?.edusphere_rt;
   const rotated = await rotateRefreshToken(incomingCookie);
 
   if (!rotated) {
-    res.clearCookie('edusphere_rt', { path: '/api/auth' });
-    return res.status(401).json({ message: 'Session expired or compromised. Please sign in again.' });
+    res.clearCookie("edusphere_rt", { path: "/api/auth" });
+    return res
+      .status(401)
+      .json({
+        message: "Session expired or compromised. Please sign in again.",
+      });
   }
 
   const user = await prisma.user.findUnique({
@@ -4355,24 +4689,23 @@ authRouter.post('/refresh', async (req, res) => {
   });
 
   if (!user) {
-    res.clearCookie('edusphere_rt', { path: '/api/auth' });
-    return res.status(401).json({ message: 'User account not found.' });
+    res.clearCookie("edusphere_rt", { path: "/api/auth" });
+    return res.status(401).json({ message: "User account not found." });
   }
 
   const userPayload = buildUserPayload(user);
   const accessToken = signAccessToken(userPayload);
 
-  res.cookie('edusphere_rt', rotated.rawToken, REFRESH_COOKIE_OPTIONS);
+  res.cookie("edusphere_rt", rotated.rawToken, REFRESH_COOKIE_OPTIONS);
   res.json({ accessToken, user: userPayload });
 });
 
 // POST /api/auth/logout (Revokes Server-Side Redis Token & Clears Cookie)
-authRouter.post('/logout', async (req, res) => {
+authRouter.post("/logout", async (req, res) => {
   await revokeRefreshToken(req.cookies?.edusphere_rt);
-  res.clearCookie('edusphere_rt', { path: '/api/auth' });
+  res.clearCookie("edusphere_rt", { path: "/api/auth" });
   res.json({ loggedOut: true });
 });
-
 ```
 
 ---
@@ -4382,17 +4715,17 @@ authRouter.post('/logout', async (req, res) => {
 Because the Access JWT lives strictly in Redux memory (`15m` TTL) rather than `localStorage`, this wrapper intercepts `401` responses, deduplicates concurrent `/api/auth/refresh` calls with a shared promise lock, updates Redux with the rotated token, and replays the original request transparently.
 
 ```typescript
-import { store } from '../store/store';
-import { setCredentials, logout } from '../store/authSlice';
-import { API_BASE_URL } from '../config/api';
+import { store } from "../store/store";
+import { setCredentials, logout } from "../store/authSlice";
+import { API_BASE_URL } from "../config/api";
 
 let refreshPromise: Promise<string | null> | null = null;
 
 async function refreshAccessToken(): Promise<string | null> {
   if (!refreshPromise) {
     refreshPromise = fetch(`${API_BASE_URL}/auth/refresh`, {
-      method: 'POST',
-      credentials: 'include', // Sends HttpOnly edusphere_rt cookie
+      method: "POST",
+      credentials: "include", // Sends HttpOnly edusphere_rt cookie
     })
       .then(async (res) => {
         if (!res.ok) {
@@ -4400,7 +4733,9 @@ async function refreshAccessToken(): Promise<string | null> {
           return null;
         }
         const data = await res.json();
-        store.dispatch(setCredentials({ token: data.accessToken, user: data.user }));
+        store.dispatch(
+          setCredentials({ token: data.accessToken, user: data.user }),
+        );
         return data.accessToken as string;
       })
       .catch(() => {
@@ -4414,32 +4749,34 @@ async function refreshAccessToken(): Promise<string | null> {
   return refreshPromise;
 }
 
-export async function authFetch(endpoint: string, init: RequestInit = {}): Promise<Response> {
+export async function authFetch(
+  endpoint: string,
+  init: RequestInit = {},
+): Promise<Response> {
   const token = store.getState().auth.token;
   const headers = new Headers(init.headers);
-  if (token) headers.set('Authorization', `Bearer ${token}`);
+  if (token) headers.set("Authorization", `Bearer ${token}`);
 
   let response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...init,
     headers,
-    credentials: 'include',
+    credentials: "include",
   });
 
   if (response.status === 401) {
     const newToken = await refreshAccessToken();
     if (newToken) {
-      headers.set('Authorization', `Bearer ${newToken}`);
+      headers.set("Authorization", `Bearer ${newToken}`);
       response = await fetch(`${API_BASE_URL}${endpoint}`, {
         ...init,
         headers,
-        credentials: 'include',
+        credentials: "include",
       });
     }
   }
 
   return response;
 }
-
 ```
 
 ---
@@ -4516,5 +4853,4 @@ services:
 volumes:
   pgdata:
   redisdata:
-
 ```

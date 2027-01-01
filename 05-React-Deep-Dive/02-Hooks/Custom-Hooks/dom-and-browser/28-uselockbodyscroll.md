@@ -5,17 +5,17 @@
 Using `useLayoutEffect` instead of `useEffect` ensures the scroll lock is applied synchronously before the browser paints the modal or overlay—preventing a brief flash where the background remains scrollable or jumps visually:
 
 ```javascript
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect } from "react";
 
 export function useLockBodyScroll(locked = true) {
   useLayoutEffect(() => {
-    if (!locked || typeof document === 'undefined') return;
+    if (!locked || typeof document === "undefined") return;
 
     // Capture the exact inline or computed overflow value before mutating it
     const originalStyle = window.getComputedStyle(document.body).overflow;
 
     // Disable scrolling on the document body
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 
     // Restore original overflow style on unmount or when `locked` becomes false
     return () => {
@@ -23,16 +23,15 @@ export function useLockBodyScroll(locked = true) {
     };
   }, [locked]);
 }
-
 ```
 
 ### Usage Example: Modal Dialog
 
 Because `useLockBodyScroll` ties directly to component mount/unmount (or the optional `locked` boolean), rendering a modal conditionally automatically locks background scrolling and unlocks it the moment the modal closes:
 
-```jsx
-import { useState } from 'react';
-import { useLockBodyScroll } from '@uidotdev/usehooks'; // or './useLockBodyScroll'
+```js
+import { useState } from "react";
+import { useLockBodyScroll } from "@uidotdev/usehooks"; // or './useLockBodyScroll'
 
 function Modal({ title, children, onClose }) {
   // Locks body scroll for the entire lifetime of this Modal component
@@ -44,16 +43,21 @@ function Modal({ title, children, onClose }) {
       aria-modal="true"
       aria-labelledby="modal-title"
       style={{
-        position: 'fixed',
+        position: "fixed",
         inset: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-        display: 'grid',
-        placeItems: 'center',
+        backgroundColor: "rgba(0, 0, 0, 0.5)",
+        display: "grid",
+        placeItems: "center",
       }}
       onClick={onClose}
     >
       <div
-        style={{ background: '#fff', padding: 24, borderRadius: 8, maxWidth: 420 }}
+        style={{
+          background: "#fff",
+          padding: 24,
+          borderRadius: 8,
+          maxWidth: 420,
+        }}
         onClick={(e) => e.stopPropagation()}
       >
         <h2 id="modal-title">{title}</h2>
@@ -70,26 +74,27 @@ export function App() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div style={{ height: '200vh', padding: 24 }}>
+    <div style={{ height: "200vh", padding: 24 }}>
       <button type="button" onClick={() => setIsOpen(true)}>
         Open Modal
       </button>
       {isOpen && (
         <Modal title="Focus Mode" onClose={() => setIsOpen(false)}>
-          <p>Background page scrolling is locked until you close this dialog.</p>
+          <p>
+            Background page scrolling is locked until you close this dialog.
+          </p>
         </Modal>
       )}
     </div>
   );
 }
-
 ```
 
 ### Real-World Edge Cases & Nuances
 
-* **Layout shift from disappearing scrollbars:** On desktop browsers with classic visible scrollbars (Windows/Linux), setting `overflow: hidden` removes the ~15–17px scrollbar gutter, causing centered page content to jump horizontally. Compensating with `padding-right` equal to `window.innerWidth - document.documentElement.clientWidth` (or CSS `scrollbar-gutter: stable`) prevents that shift.
-* **Nested / stacked modals:** If Modal A opens Modal B, and Modal B closes first, a naive single-instance `useLockBodyScroll` would restore `overflow` to `'visible'`/`'auto'` while Modal A is still open—unless you track active lock depth with a reference counter.
-* **iOS Safari rubber-band scrolling:** Mobile Safari historically ignores `overflow: hidden` on `<body>` for touch-drag gestures unless paired with `position: fixed; width: 100%` (preserving `window.scrollY`) or CSS `overscroll-behavior: none`.
+- **Layout shift from disappearing scrollbars:** On desktop browsers with classic visible scrollbars (Windows/Linux), setting `overflow: hidden` removes the ~15–17px scrollbar gutter, causing centered page content to jump horizontally. Compensating with `padding-right` equal to `window.innerWidth - document.documentElement.clientWidth` (or CSS `scrollbar-gutter: stable`) prevents that shift.
+- **Nested / stacked modals:** If Modal A opens Modal B, and Modal B closes first, a naive single-instance `useLockBodyScroll` would restore `overflow` to `'visible'`/`'auto'` while Modal A is still open—unless you track active lock depth with a reference counter.
+- **iOS Safari rubber-band scrolling:** Mobile Safari historically ignores `overflow: hidden` on `<body>` for touch-drag gestures unless paired with `position: fixed; width: 100%` (preserving `window.scrollY`) or CSS `overscroll-behavior: none`.
 
 | Aspect               | Behavior                                                                  |
 | -------------------- | ------------------------------------------------------------------------- |
@@ -105,7 +110,7 @@ To solve both horizontal layout shift (when the scrollbar disappears) and premat
 ### Production-Hardened Implementation (`useLockBodyScroll.js`)
 
 ```javascript
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect } from "react";
 
 // Module-level state shared across all mounted instances of the hook
 let lockCount = 0;
@@ -129,7 +134,7 @@ function applyScrollLock() {
     body.style.paddingRight = `${computedPaddingRight + scrollbarWidth}px`;
   }
 
-  body.style.overflow = 'hidden';
+  body.style.overflow = "hidden";
 }
 
 function releaseScrollLock() {
@@ -143,7 +148,7 @@ function releaseScrollLock() {
 
 export function useLockBodyScroll(locked = true) {
   useLayoutEffect(() => {
-    if (!locked || typeof document === 'undefined') return;
+    if (!locked || typeof document === "undefined") return;
 
     // Acquire lock: apply DOM mutations only on the 0 -> 1 transition
     if (lockCount === 0) {
@@ -160,16 +165,15 @@ export function useLockBodyScroll(locked = true) {
     };
   }, [locked]);
 }
-
 ```
 
 ### Usage Example: Stacked Modals Without Layout Shift
 
 In this example, opening a confirmation dialog on top of an already-open settings modal increments `lockCount` to `2`. Closing the confirmation dialog decrements `lockCount` to `1`—keeping the background page locked and free of scrollbar jump until the base modal also closes:
 
-```jsx
-import { useState } from 'react';
-import { useLockBodyScroll } from './useLockBodyScroll';
+```js
+import { useState } from "react";
+import { useLockBodyScroll } from "./useLockBodyScroll";
 
 function ConfirmDialog({ onConfirm, onCancel }) {
   useLockBodyScroll(); // lockCount: 1 -> 2
@@ -179,15 +183,15 @@ function ConfirmDialog({ onConfirm, onCancel }) {
       role="alertdialog"
       aria-modal="true"
       style={{
-        position: 'fixed',
+        position: "fixed",
         inset: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.65)',
-        display: 'grid',
-        placeItems: 'center',
+        backgroundColor: "rgba(0, 0, 0, 0.65)",
+        display: "grid",
+        placeItems: "center",
         zIndex: 20,
       }}
     >
-      <div style={{ background: '#fff', padding: 20, borderRadius: 8 }}>
+      <div style={{ background: "#fff", padding: 20, borderRadius: 8 }}>
         <h3>Discard unsaved changes?</h3>
         <button type="button" onClick={onConfirm}>
           Yes, Discard
@@ -209,17 +213,22 @@ function SettingsModal({ onClose }) {
       role="dialog"
       aria-modal="true"
       style={{
-        position: 'fixed',
+        position: "fixed",
         inset: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.45)',
-        display: 'grid',
-        placeItems: 'center',
+        backgroundColor: "rgba(0, 0, 0, 0.45)",
+        display: "grid",
+        placeItems: "center",
         zIndex: 10,
       }}
     >
-      <div style={{ background: '#fff', padding: 24, borderRadius: 8, width: 380 }}>
+      <div
+        style={{ background: "#fff", padding: 24, borderRadius: 8, width: 380 }}
+      >
         <h2>Account Settings</h2>
-        <p>Background scrolling stays locked even when nested dialogs open and close.</p>
+        <p>
+          Background scrolling stays locked even when nested dialogs open and
+          close.
+        </p>
         <button type="button" onClick={() => setShowConfirm(true)}>
           Close Settings
         </button>
@@ -234,14 +243,13 @@ function SettingsModal({ onClose }) {
     </div>
   );
 }
-
 ```
 
 ### How Edge Cases Are Handled
 
-* **Preserving existing inline vs. stylesheet styles:** Saving `body.style.overflow` (inline) rather than `getComputedStyle(body).overflow` avoids leaving a hardcoded `overflow: visible` inline style on `<body>` after cleanup, while still computing `parseFloat(getComputedStyle(body).paddingRight)` so any existing CSS padding on `<body>` is added to `scrollbarWidth` rather than overwritten.
-* **React 18+ `<StrictMode>` compatibility:** During Strict Mode's simulated mount/unmount cycle (`lockCount` goes `0 → 1 → 0 → 1`), the reference counter stays balanced and re-acquires the exact same lock state before paint.
-* **`position: fixed` header compensation (optional extension):** If your layout includes a `position: fixed; width: 100%` top navbar, `body` padding alone will not shift fixed elements—setting a CSS custom property like `--scrollbar-width: ${scrollbarWidth}px` on `document.documentElement.style` lets fixed headers apply `padding-right: var(--scrollbar-width, 0px)` automatically.
+- **Preserving existing inline vs. stylesheet styles:** Saving `body.style.overflow` (inline) rather than `getComputedStyle(body).overflow` avoids leaving a hardcoded `overflow: visible` inline style on `<body>` after cleanup, while still computing `parseFloat(getComputedStyle(body).paddingRight)` so any existing CSS padding on `<body>` is added to `scrollbarWidth` rather than overwritten.
+- **React 18+ `<StrictMode>` compatibility:** During Strict Mode's simulated mount/unmount cycle (`lockCount` goes `0 → 1 → 0 → 1`), the reference counter stays balanced and re-acquires the exact same lock state before paint.
+- **`position: fixed` header compensation (optional extension):** If your layout includes a `position: fixed; width: 100%` top navbar, `body` padding alone will not shift fixed elements—setting a CSS custom property like `--scrollbar-width: ${scrollbarWidth}px` on `document.documentElement.style` lets fixed headers apply `padding-right: var(--scrollbar-width, 0px)` automatically.
 
 | Transition                      | `lockCount` | DOM Effect                                                             |
 | ------------------------------- | ----------- | ---------------------------------------------------------------------- |

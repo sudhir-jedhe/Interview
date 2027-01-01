@@ -43,16 +43,16 @@ Slow build times stall developer feedback loops and delay CI/CD deployment pipel
 
 Legacy JavaScript-based bundlers (like standard Babel/Webpack) perform transpilation and parsing on Node’s single-threaded event loop. Modern front-end architectures utilize native compilers written in Go or Rust, achieving **10x to 100x faster compilation speeds**.
 
-* **Esbuild (Go):** Used by Vite for rapid dependency pre-bundling.
-* **SWC (Rust):** Replaces Babel in Next.js and Webpack workflows for super-fast JavaScript/TypeScript compilation.
-* **Rolldown / Rolldown-Vite (Rust):** Rust-based bundler designed to combine Rollup's advanced code-splitting capability with Esbuild's raw speed.
+- **Esbuild (Go):** Used by Vite for rapid dependency pre-bundling.
+- **SWC (Rust):** Replaces Babel in Next.js and Webpack workflows for super-fast JavaScript/TypeScript compilation.
+- **Rolldown / Rolldown-Vite (Rust):** Rust-based bundler designed to combine Rollup's advanced code-splitting capability with Esbuild's raw speed.
 
 ### B. Persistent & Distributed Build Caching
 
 Avoid re-compiling code that hasn't changed across builds or CI/CD pipelines.
 
-* **FileSystem Caching:** Tools like Vite or Webpack's persistent disk caching (`type: 'filesystem'`) store AST transform results locally between restarts.
-* **Remote / Monorepo Caching (Turborepo / Nx):** In enterprise monorepos, remote caching uploads build artifacts to a shared cloud cache. If a developer or CI job builds a package with identical inputs, it downloads the cached output instantly instead of re-running the build.
+- **FileSystem Caching:** Tools like Vite or Webpack's persistent disk caching (`type: 'filesystem'`) store AST transform results locally between restarts.
+- **Remote / Monorepo Caching (Turborepo / Nx):** In enterprise monorepos, remote caching uploads build artifacts to a shared cloud cache. If a developer or CI job builds a package with identical inputs, it downloads the cached output instantly instead of re-running the build.
 
 ### C. No-Bundle Development Environments (Vite Architecture)
 
@@ -68,7 +68,7 @@ To achieve fast initial paints and responsive interaction scores (LCP, INP), bui
 
 Tree shaking statically analyzes the ES Module dependency graph (`import` / `export`) to detect unused exports and remove them from the final production bundle.
 
-* **Side-Effects Annotation:** Mark package manifests with `"sideEffects": false` in `package.json` to instruct the bundler that unused module exports can be safely pruned.
+- **Side-Effects Annotation:** Mark package manifests with `"sideEffects": false` in `package.json` to instruct the bundler that unused module exports can be safely pruned.
 
 ```json
 // package.json in a utility or component library
@@ -77,10 +77,9 @@ Tree shaking statically analyzes the ES Module dependency graph (`import` / `exp
   "version": "1.0.0",
   "sideEffects": false
 }
-
 ```
 
-* **Avoid CommonJS:** Avoid `require()` and `module.exports`, as they hinder static analysis and prevent bundlers from safely shaking unused code paths.
+- **Avoid CommonJS:** Avoid `require()` and `module.exports`, as they hinder static analysis and prevent bundlers from safely shaking unused code paths.
 
 ---
 
@@ -92,18 +91,19 @@ Shipping a single `app.js` bundle forces users to download your entire applicati
 
 Divide code into dynamic chunks loaded on demand when the user navigates to a specific view using `import()`.
 
-```tsx
+```js
 // React route-level dynamic chunking
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense } from "react";
 
-const AdminPanel = lazy(() => import(/* webpackChunkName: "admin-view" */ './AdminPanel'));
+const AdminPanel = lazy(
+  () => import(/* webpackChunkName: "admin-view" */ "./AdminPanel"),
+);
 
 export const App = () => (
   <Suspense fallback={<div className="skeleton" />}>
     <AdminPanel />
   </Suspense>
 );
-
 ```
 
 #### 2. Deterministic Vendor Split Chunks
@@ -117,37 +117,36 @@ export default {
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom')) {
-              return 'vendor-react';
+          if (id.includes("node_modules")) {
+            if (id.includes("react") || id.includes("react-dom")) {
+              return "vendor-react";
             }
-            if (id.includes('chart.js') || id.includes('d3')) {
-              return 'vendor-charts';
+            if (id.includes("chart.js") || id.includes("d3")) {
+              return "vendor-charts";
             }
-            return 'vendor-core';
+            return "vendor-core";
           }
         },
       },
     },
   },
 };
-
 ```
 
 ---
 
 ### C. Advanced Minification & Scope Hoisting
 
-* **Mangle & Compress:** Minifiers (Terser / SWC) rewrite variable names, strip whitespace, evaluate constant expressions, and remove unreachable `if (false)` code blocks.
-* **Scope Hoisting:** Bundlers hoist functions into a single closure scope rather than wrapping every module in individual function wrappers, reducing memory overhead and file size.
+- **Mangle & Compress:** Minifiers (Terser / SWC) rewrite variable names, strip whitespace, evaluate constant expressions, and remove unreachable `if (false)` code blocks.
+- **Scope Hoisting:** Bundlers hoist functions into a single closure scope rather than wrapping every module in individual function wrappers, reducing memory overhead and file size.
 
 ---
 
 ### D. CSS & Asset Optimization
 
-* **Critical CSS Extraction:** Extract and inline the minimum CSS required to render above-the-fold content into the HTML document head, while deferring the remaining stylesheet bundle.
-* **Unused CSS Removal (PurgeCSS / Tailwind):** Scan templates for active CSS class usage and strip unreferenced CSS utility classes from production stylesheets.
-* **Automated Image Optimization:** Convert legacy PNG/JPEG assets during the build into modern formats (**AVIF** and **WebP**) and generate responsive `srcset` resolution variants automatically.
+- **Critical CSS Extraction:** Extract and inline the minimum CSS required to render above-the-fold content into the HTML document head, while deferring the remaining stylesheet bundle.
+- **Unused CSS Removal (PurgeCSS / Tailwind):** Scan templates for active CSS class usage and strip unreferenced CSS utility classes from production stylesheets.
+- **Automated Image Optimization:** Convert legacy PNG/JPEG assets during the build into modern formats (**AVIF** and **WebP**) and generate responsive `srcset` resolution variants automatically.
 
 ---
 
@@ -167,23 +166,23 @@ Here is a production-grade `vite.config.ts` setup designed for large-scale Enter
 ## Complete Production Config (`vite.config.ts`)
 
 ```typescript
-import { defineConfig, type PluginOption } from 'vite';
-import react from '@vitejs/plugin-react-swc'; // Native SWC plugin for ultra-fast transforms
-import path from 'path';
-import { visualizer } from 'rollup-plugin-visualizer'; // Bundle analysis graph
-import compression from 'vite-plugin-compression2'; // Pre-compress static assets (Brotli/Gzip)
+import { defineConfig, type PluginOption } from "vite";
+import react from "@vitejs/plugin-react-swc"; // Native SWC plugin for ultra-fast transforms
+import path from "path";
+import { visualizer } from "rollup-plugin-visualizer"; // Bundle analysis graph
+import compression from "vite-plugin-compression2"; // Pre-compress static assets (Brotli/Gzip)
 
 export default defineConfig(({ mode }) => {
-  const isProd = mode === 'production';
+  const isProd = mode === "production";
 
   return {
     // Path aliases for clean, decoupled architecture imports
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, './src'),
-        '@components': path.resolve(__dirname, './src/components'),
-        '@security': path.resolve(__dirname, './src/security'),
-        '@services': path.resolve(__dirname, './src/services'),
+        "@": path.resolve(__dirname, "./src"),
+        "@components": path.resolve(__dirname, "./src/components"),
+        "@security": path.resolve(__dirname, "./src/security"),
+        "@services": path.resolve(__dirname, "./src/services"),
       },
     },
 
@@ -196,12 +195,12 @@ export default defineConfig(({ mode }) => {
 
       // Generates pre-compressed Brotli & Gzip files for instant CDN edge serving
       compression({
-        algorithm: 'brotliCompress',
+        algorithm: "brotliCompress",
         exclude: [/\.(br)$/i, /\.(gz)$/i],
         threshold: 1024, // Only compress assets larger than 1KB
       }),
       compression({
-        algorithm: 'gzip',
+        algorithm: "gzip",
         exclude: [/\.(br)$/i, /\.(gz)$/i],
         threshold: 1024,
       }),
@@ -209,7 +208,7 @@ export default defineConfig(({ mode }) => {
       // Generates interactive stats.html bundle map during build
       isProd &&
         (visualizer({
-          filename: './dist/bundle-stats.html',
+          filename: "./dist/bundle-stats.html",
           open: false,
           gzipSize: true,
           brotliSize: true,
@@ -218,18 +217,18 @@ export default defineConfig(({ mode }) => {
 
     // 2. BUILD ENGINE & ASSET HARDENING
     build: {
-      target: 'es2022', // Targets modern ECMAScript features (smaller output, zero legacy polyfills)
-      outDir: 'dist',
-      assetsDir: 'assets',
+      target: "es2022", // Targets modern ECMAScript features (smaller output, zero legacy polyfills)
+      outDir: "dist",
+      assetsDir: "assets",
 
       // Inline small assets (under 4KB) as Base64 data URLs to reduce HTTP request overhead
       assetsInlineLimit: 4096,
 
       // Generate sourcemaps as hidden files for production telemetry (Sentry/Datadog)
-      sourcemap: 'hidden',
+      sourcemap: "hidden",
 
       // ESbuild minification options (SWC transpiles; ESbuild minifies at C++ native speeds)
-      minify: 'esbuild',
+      minify: "esbuild",
       cssMinify: true,
 
       // Report bundle size warnings if a single chunk exceeds 500KB
@@ -238,48 +237,68 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         output: {
           // Deterministic asset naming formats with content hashes for permanent HTTP caching
-          entryFileNames: 'assets/js/[name].[hash].js',
-          chunkFileNames: 'assets/js/[name].[hash].js',
+          entryFileNames: "assets/js/[name].[hash].js",
+          chunkFileNames: "assets/js/[name].[hash].js",
           assetFileNames: (assetInfo) => {
-            const extType = assetInfo.name?.split('.').pop() || '';
+            const extType = assetInfo.name?.split(".").pop() || "";
             if (/png|jpe?g|svg|gif|tiff|bmp|webp|avif/i.test(extType)) {
-              return 'assets/img/[name].[hash].[ext]';
+              return "assets/img/[name].[hash].[ext]";
             }
             if (/woff|woff2|eot|ttf|otf/i.test(extType)) {
-              return 'assets/fonts/[name].[hash].[ext]';
+              return "assets/fonts/[name].[hash].[ext]";
             }
-            if (extType === 'css') {
-              return 'assets/css/[name].[hash].[ext]';
+            if (extType === "css") {
+              return "assets/css/[name].[hash].[ext]";
             }
-            return 'assets/[name].[hash].[ext]';
+            return "assets/[name].[hash].[ext]";
           },
 
           // 3. ADVANCED MANUAL CHUNKING STRATEGY
           manualChunks(id) {
             // Isolate heavy third-party vendor dependencies into immutable, long-term cached chunks
-            if (id.includes('node_modules')) {
+            if (id.includes("node_modules")) {
               // React Core Engine
-              if (id.includes('react/') || id.includes('react-dom/') || id.includes('react-router')) {
-                return 'vendor-react';
+              if (
+                id.includes("react/") ||
+                id.includes("react-dom/") ||
+                id.includes("react-router")
+              ) {
+                return "vendor-react";
               }
               // Heavy Visualization & Charting Libraries
-              if (id.includes('chart.js') || id.includes('d3') || id.includes('recharts')) {
-                return 'vendor-charts';
+              if (
+                id.includes("chart.js") ||
+                id.includes("d3") ||
+                id.includes("recharts")
+              ) {
+                return "vendor-charts";
               }
               // Complex Form & Data Validation Libraries
-              if (id.includes('zod') || id.includes('react-hook-form') || id.includes('yup')) {
-                return 'vendor-forms';
+              if (
+                id.includes("zod") ||
+                id.includes("react-hook-form") ||
+                id.includes("yup")
+              ) {
+                return "vendor-forms";
               }
               // UI Component Icon sets or Heavy Design System primitives
-              if (id.includes('@radix-ui') || id.includes('lucide-react') || id.includes('@framer')) {
-                return 'vendor-ui-primitives';
+              if (
+                id.includes("@radix-ui") ||
+                id.includes("lucide-react") ||
+                id.includes("@framer")
+              ) {
+                return "vendor-ui-primitives";
               }
               // Utility collections
-              if (id.includes('lodash') || id.includes('axios') || id.includes('date-fns')) {
-                return 'vendor-utils';
+              if (
+                id.includes("lodash") ||
+                id.includes("axios") ||
+                id.includes("date-fns")
+              ) {
+                return "vendor-utils";
               }
               // Fallback for remaining Node Modules
-              return 'vendor-core';
+              return "vendor-core";
             }
           },
         },
@@ -288,8 +307,8 @@ export default defineConfig(({ mode }) => {
 
     // 4. ESBUILD MINIFICATION CONFIGURATION
     esbuild: {
-      drop: isProd ? ['console', 'debugger'] : [], // Strips console.log and debuggers in production
-      legalComments: 'none', // Strips licensing comments to save file size
+      drop: isProd ? ["console", "debugger"] : [], // Strips console.log and debuggers in production
+      legalComments: "none", // Strips licensing comments to save file size
     },
 
     // 5. DEV SERVER OPTIMIZATIONS
@@ -298,12 +317,11 @@ export default defineConfig(({ mode }) => {
       strictPort: true,
       // Pre-bundle dynamic dependencies during cold-start development
       warmup: {
-        clientFiles: ['./src/main.tsx', './src/App.tsx'],
+        clientFiles: ["./src/main.tsx", "./src/App.tsx"],
       },
     },
   };
 });
-
 ```
 
 ---
@@ -382,15 +400,14 @@ To enable incremental builds, you must explicitly declare the inputs (files that
     }
   }
 }
-
 ```
 
 ### Key Directive Explanations
 
-* **`dependsOn: ["^build"]`**: Topologically orders task execution. The `^` symbol instructs Turborepo to build a package's internal dependencies *first* before building the package itself (e.g., build `packages/ui` before `apps/web-app`).
-* **`inputs`**: Array of file patterns that define the task hash. Turborepo calculates a SHA-256 fingerprint based on these files. If these files don't change, Turborepo skips execution.
-* **`outputs`**: Directory paths generated by the task. When a cache hit occurs, Turborepo restores these exact folders onto the filesystem.
-* **`globalDependencies`**: Changes to these files (e.g., global environment variables or root TypeScript configs) invalidate the entire monorepo cache.
+- **`dependsOn: ["^build"]`**: Topologically orders task execution. The `^` symbol instructs Turborepo to build a package's internal dependencies _first_ before building the package itself (e.g., build `packages/ui` before `apps/web-app`).
+- **`inputs`**: Array of file patterns that define the task hash. Turborepo calculates a SHA-256 fingerprint based on these files. If these files don't change, Turborepo skips execution.
+- **`outputs`**: Directory paths generated by the task. When a cache hit occurs, Turborepo restores these exact folders onto the filesystem.
+- **`globalDependencies`**: Changes to these files (e.g., global environment variables or root TypeScript configs) invalidate the entire monorepo cache.
 
 ---
 
@@ -400,15 +417,15 @@ When you run `pnpm turbo build`:
 
 1. **Fingerprinting:** Turborepo generates a single hash for each workspace task based on:
 
-* Source code files specified in `inputs`.
-* Environment variables referenced in the task.
-* Lockfile dependency versions (`pnpm-lock.yaml`).
-* Hash of internal dependencies (`packages/ui`).
+- Source code files specified in `inputs`.
+- Environment variables referenced in the task.
+- Lockfile dependency versions (`pnpm-lock.yaml`).
+- Hash of internal dependencies (`packages/ui`).
 
 1. **Cache Check:** Turborepo checks `.turbo/cache` locally.
 
-* **Cache Hit:** Restores the output folder (`dist/`, `.next/`) and replays the cached terminal logs instantly.
-* **Cache Miss:** Executes the build script, captures the output, and writes it to `.turbo/cache`.
+- **Cache Hit:** Restores the output folder (`dist/`, `.next/`) and replays the cached terminal logs instantly.
+- **Cache Miss:** Executes the build script, captures the output, and writes it to `.turbo/cache`.
 
 ---
 
@@ -476,9 +493,9 @@ name: Monorepo CI Pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main, develop ]
+    branches: [main, develop]
 
 jobs:
   build-and-test:
@@ -506,8 +523,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'pnpm'
+          node-version: "20"
+          cache: "pnpm"
 
       - name: Install Monorepo Dependencies
         run: pnpm install --frozen-lockfile
@@ -518,7 +535,6 @@ jobs:
 
       - name: Execute Tests
         run: pnpm turbo test
-
 ```
 
 ---

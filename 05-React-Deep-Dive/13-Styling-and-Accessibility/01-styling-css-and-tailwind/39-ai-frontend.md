@@ -27,23 +27,22 @@ Configure `tailwind.config.js`:
 ```javascript
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
-  darkMode: 'class',
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
         brand: {
-          50: '#f5f3ff',
-          500: '#8b5cf6',
-          600: '#7c3aed',
-          700: '#6d28d9',
+          50: "#f5f3ff",
+          500: "#8b5cf6",
+          600: "#7c3aed",
+          700: "#6d28d9",
         },
       },
     },
   },
   plugins: [],
 };
-
 ```
 
 Add Tailwind directives to `src/index.css`:
@@ -58,7 +57,6 @@ Add Tailwind directives to `src/index.css`:
     @apply bg-slate-950 text-slate-100 antialiased selection:bg-purple-500 selection:text-white;
   }
 }
-
 ```
 
 ---
@@ -66,18 +64,18 @@ Add Tailwind directives to `src/index.css`:
 ### 1. Types & Models (`src/types/ai.ts`)
 
 ```typescript
-export type ParadigmTab = 
-  | 'chat' 
-  | 'search' 
-  | 'recommendations' 
-  | 'generator' 
-  | 'multimodal' 
-  | 'tools' 
-  | 'generative-ui';
+export type ParadigmTab =
+  | "chat"
+  | "search"
+  | "recommendations"
+  | "generator"
+  | "multimodal"
+  | "tools"
+  | "generative-ui";
 
 export interface Message {
   id: string;
-  role: 'user' | 'assistant' | 'system' | 'tool';
+  role: "user" | "assistant" | "system" | "tool";
   content: string;
   timestamp: string;
   isStreaming?: boolean;
@@ -88,7 +86,7 @@ export interface Message {
 
 export interface Attachment {
   name: string;
-  type: 'image' | 'document' | 'audio';
+  type: "image" | "document" | "audio";
   url: string;
   size: string;
 }
@@ -97,24 +95,42 @@ export interface ToolInvocation {
   id: string;
   toolName: string;
   args: Record<string, any>;
-  state: 'pending-approval' | 'executing' | 'completed' | 'failed';
+  state: "pending-approval" | "executing" | "completed" | "failed";
   result?: any;
 }
 
-export type GenerativeUIComponent = 
-  | { type: 'metric-card'; title: string; value: string; change: string; isPositive: boolean }
-  | { type: 'data-table'; columns: string[]; rows: Array<Record<string, string | number>> }
-  | { type: 'action-checklist'; title: string; items: { id: string; label: string; done: boolean }[] }
-  | { type: 'bar-chart'; title: string; data: { label: string; value: number }[] };
+export type GenerativeUIComponent =
+  | {
+      type: "metric-card";
+      title: string;
+      value: string;
+      change: string;
+      isPositive: boolean;
+    }
+  | {
+      type: "data-table";
+      columns: string[];
+      rows: Array<Record<string, string | number>>;
+    }
+  | {
+      type: "action-checklist";
+      title: string;
+      items: { id: string; label: string; done: boolean }[];
+    }
+  | {
+      type: "bar-chart";
+      title: string;
+      data: { label: string; value: number }[];
+    };
 
 export interface Recommendation {
   id: string;
-  category: 'workflow' | 'cost' | 'security' | 'growth';
+  category: "workflow" | "cost" | "security" | "growth";
   title: string;
   description: string;
   confidenceScore: number;
   actionLabel: string;
-  impact: 'High' | 'Medium' | 'Low';
+  impact: "High" | "Medium" | "Low";
 }
 
 export interface SearchResult {
@@ -125,14 +141,13 @@ export interface SearchResult {
   relevanceScore: number;
   category: string;
 }
-
 ```
 
 ---
 
 ### 2. Generative UI Renderer (`src/components/GenerativeUIRenderer.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { GenerativeUIComponent } from '../types/ai';
 import { CheckCircle2, Circle, TrendingUp, TrendingDown, Table, BarChart2 } from 'lucide-react';
@@ -263,7 +278,7 @@ const InteractiveChecklist: React.FC<{ title: string; initialItems: { id: string
 
 ### 3. Tool Calling & Safe Execution Component (`src/components/ToolCallRenderer.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import { ToolInvocation } from '../types/ai';
 import { Wrench, Check, Clock, AlertTriangle, Play, ShieldAlert } from 'lucide-react';
@@ -366,7 +381,7 @@ const StateBadge: React.FC<{ state: ToolInvocation['state'] }> = ({ state }) => 
 
 ### 4. Paradigm 1: AI Chat Interface (`src/components/views/ChatView.tsx`)
 
-```tsx
+```js
 import React, { useState, useRef, useEffect } from 'react';
 import { Message, GenerativeUIComponent, ToolInvocation } from '../../types/ai';
 import { GenerativeUIRenderer } from '../GenerativeUIRenderer';
@@ -615,7 +630,7 @@ export const ChatView: React.FC = () => {
 
 ### 5. Paradigm 2: AI-Powered Search (`src/components/views/SearchView.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { SearchResult } from '../../types/ai';
 import { Search, Sparkles, BookOpen, Layers, ArrowRight } from 'lucide-react';
@@ -745,7 +760,7 @@ export const SearchView: React.FC = () => {
 
 ### 6. Paradigm 3 & 4: AI Recommendations & Content Generation (`src/components/views/GeneratorView.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { Sparkles, Copy, Check, FileText, Zap, ArrowUpRight } from 'lucide-react';
 import { Recommendation } from '../../types/ai';
@@ -907,7 +922,7 @@ export const GeneratorView: React.FC = () => {
 
 ### 7. Paradigm 5: Multimodal Experiences (`src/components/views/MultimodalView.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { UploadCloud, Image, FileText, Mic, Sparkles, CheckCircle2 } from 'lucide-react';
 
@@ -1034,7 +1049,7 @@ export const MultimodalView: React.FC = () => {
 
 ### 8. Paradigm 6: In-App Context-Aware Copilot (`src/components/CopilotDrawer.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { Bot, X, Sparkles, ArrowRight, CornerDownLeft } from 'lucide-react';
 import { ParadigmTab } from '../types/ai';
@@ -1127,7 +1142,7 @@ export const CopilotDrawer: React.FC<CopilotProps> = ({ activeTab, isOpen, onClo
 
 ### 9. Main Application Root (`src/App.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { ParadigmTab } from './types/ai';
 import { ChatView } from './components/views/ChatView';
@@ -1253,7 +1268,7 @@ const TabButton: React.FC<{ active: boolean; onClick: () => void; icon: React.Re
 | **Multimodal Inputs**       | `MultimodalView.tsx` manages structured handlers for images, documents, and real-time audio capture.                                                                  |
 | **Context-Aware Copilots**  | `CopilotDrawer.tsx` maintains active awareness of the current screen/state and supplies contextual actions.                                                           |
 
-*******************************
+---
 
 # **Review: AI Frontend React Application**
 
@@ -1319,23 +1334,23 @@ for (const token of tokens) {
     const timer = setTimeout(resolve, 60);
 
     controller.signal.addEventListener(
-      'abort',
+      "abort",
       () => {
         clearTimeout(timer);
-        reject(new DOMException('Aborted', 'AbortError'));
+        reject(new DOMException("Aborted", "AbortError"));
       },
-      { once: true }
+      { once: true },
     );
   });
 
   if (controller.signal.aborted) break;
 
-  setMessages(prev =>
-    prev.map(msg =>
+  setMessages((prev) =>
+    prev.map((msg) =>
       msg.id === assistantId
-        ? { ...msg, content: msg.content + token + ' ' }
-        : msg
-    )
+        ? { ...msg, content: msg.content + token + " " }
+        : msg,
+    ),
   );
 }
 ```
@@ -1376,10 +1391,28 @@ The current renderer uses a TypeScript union:
 
 ```typescript
 type GenerativeUIComponent =
-  | { type: 'metric-card'; title: string; value: string; change: string; isPositive: boolean }
-  | { type: 'data-table'; columns: string[]; rows: Array<Record<string, string | number>> }
-  | { type: 'action-checklist'; title: string; items: { id: string; label: string; done: boolean }[] }
-  | { type: 'bar-chart'; title: string; data: { label: string; value: number }[] };
+  | {
+      type: "metric-card";
+      title: string;
+      value: string;
+      change: string;
+      isPositive: boolean;
+    }
+  | {
+      type: "data-table";
+      columns: string[];
+      rows: Array<Record<string, string | number>>;
+    }
+  | {
+      type: "action-checklist";
+      title: string;
+      items: { id: string; label: string; done: boolean }[];
+    }
+  | {
+      type: "bar-chart";
+      title: string;
+      data: { label: string; value: number }[];
+    };
 ```
 
 This gives compile-time type checking for trusted TypeScript values. It does not validate JSON received from an API at runtime.
@@ -1387,11 +1420,11 @@ This gives compile-time type checking for trusted TypeScript values. It does not
 Use a runtime schema validator such as Zod:
 
 ```typescript
-import { z } from 'zod';
+import { z } from "zod";
 
-const GenerativeUISchema = z.discriminatedUnion('type', [
+const GenerativeUISchema = z.discriminatedUnion("type", [
   z.object({
-    type: z.literal('metric-card'),
+    type: z.literal("metric-card"),
     title: z.string(),
     value: z.string(),
     change: z.string(),
@@ -1399,13 +1432,13 @@ const GenerativeUISchema = z.discriminatedUnion('type', [
   }),
 
   z.object({
-    type: z.literal('bar-chart'),
+    type: z.literal("bar-chart"),
     title: z.string(),
     data: z.array(
       z.object({
         label: z.string(),
         value: z.number().finite(),
-      })
+      }),
     ),
   }),
 ]);
@@ -1475,7 +1508,7 @@ This effect runs whenever messages change:
 
 ```typescript
 useEffect(() => {
-  scrollAnchorRef.current?.scrollIntoView({ behavior: 'smooth' });
+  scrollAnchorRef.current?.scrollIntoView({ behavior: "smooth" });
 }, [messages, isStreaming]);
 ```
 
@@ -1493,9 +1526,9 @@ A better design:
 You have:
 
 ```typescript
-const [tone, setTone] = useState<
-  'professional' | 'persuasive' | 'technical'
->('technical');
+const [tone, setTone] = useState<"professional" | "persuasive" | "technical">(
+  "technical",
+);
 ```
 
 But `tone` is never used when generating the output.
@@ -1519,7 +1552,7 @@ The backend should generate the requested format and validate its response.
 This code:
 
 ```typescript
-handleSimulatedUpload('image')
+handleSimulatedUpload("image");
 ```
 
 does not upload an image. It selects a hardcoded filename and preview URL.
@@ -1785,9 +1818,9 @@ const response = await fetch("/api/ai/chat", {
   method: "POST",
   body: JSON.stringify({ prompt }),
   headers: {
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
   },
-  signal: controller.signal
+  signal: controller.signal,
 });
 ```
 
@@ -1833,10 +1866,10 @@ const sendPrompt = async (prompt: string) => {
     const response = await fetch("/api/ai/chat", {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
       },
       body: JSON.stringify({ prompt }),
-      signal: controller.signal
+      signal: controller.signal,
     });
 
     if (!response.ok) {
@@ -1864,9 +1897,7 @@ const requestIdRef = useRef(0);
 const search = async (query: string) => {
   const requestId = ++requestIdRef.current;
 
-  const response = await fetch(
-    `/api/search?q=${encodeURIComponent(query)}`
-  );
+  const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
 
   if (!response.ok) {
     throw new Error("Search failed");
@@ -1944,21 +1975,21 @@ type ChatStore = {
   addMessage: (message: Message) => void;
 };
 
-export const useChatStore = create<ChatStore>(set => ({
+export const useChatStore = create<ChatStore>((set) => ({
   messages: [],
 
-  addMessage: message =>
-    set(state => ({
-      messages: [...state.messages, message]
-    }))
+  addMessage: (message) =>
+    set((state) => ({
+      messages: [...state.messages, message],
+    })),
 }));
 ```
 
 Use it in ChatView:
 
 ```typescript
-const messages = useChatStore(state => state.messages);
-const addMessage = useChatStore(state => state.addMessage);
+const messages = useChatStore((state) => state.messages);
+const addMessage = useChatStore((state) => state.addMessage);
 ```
 
 ### **Approach C: React Activity**
@@ -2100,12 +2131,10 @@ type ToolRequest = {
 
 ```typescript
 async function approveTool(tool: ToolRequest) {
-  setTools(prev =>
-    prev.map(item =>
-      item.id === tool.id
-        ? { ...item, status: "executing" }
-        : item
-    )
+  setTools((prev) =>
+    prev.map((item) =>
+      item.id === tool.id ? { ...item, status: "executing" } : item,
+    ),
   );
 
   try {
@@ -2114,12 +2143,12 @@ async function approveTool(tool: ToolRequest) {
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          approved: true
-        })
-      }
+          approved: true,
+        }),
+      },
     );
 
     if (!response.ok) {
@@ -2128,22 +2157,18 @@ async function approveTool(tool: ToolRequest) {
 
     const result = await response.json();
 
-    setTools(prev =>
-      prev.map(item =>
-        item.id === tool.id
-          ? { ...item, status: "completed" }
-          : item
-      )
+    setTools((prev) =>
+      prev.map((item) =>
+        item.id === tool.id ? { ...item, status: "completed" } : item,
+      ),
     );
 
     return result;
   } catch (error) {
-    setTools(prev =>
-      prev.map(item =>
-        item.id === tool.id
-          ? { ...item, status: "failed" }
-          : item
-      )
+    setTools((prev) =>
+      prev.map((item) =>
+        item.id === tool.id ? { ...item, status: "failed" } : item,
+      ),
     );
 
     throw error;
@@ -2229,11 +2254,11 @@ await fetch("/api/tools/execute", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
-    "Idempotency-Key": idempotencyKey
+    "Idempotency-Key": idempotencyKey,
   },
   body: JSON.stringify({
-    toolId: tool.id
-  })
+    toolId: tool.id,
+  }),
 });
 ```
 
@@ -2342,9 +2367,7 @@ This is a simplified fixed-height example. For real chat messages, height varies
 ```typescript
 const [file, setFile] = useState<File | null>(null);
 
-const handleFileChange = (
-  event: React.ChangeEvent<HTMLInputElement>
-) => {
+const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
   const selected = event.target.files?.[0];
 
   if (!selected) return;
@@ -2354,7 +2377,7 @@ const handleFileChange = (
     "image/jpeg",
     "application/pdf",
     "audio/mpeg",
-    "audio/wav"
+    "audio/wav",
   ];
 
   if (!allowedTypes.includes(selected.type)) {
@@ -2385,7 +2408,7 @@ const uploadFile = async () => {
 
   const response = await fetch("/api/ai/analyze-file", {
     method: "POST",
-    body: formData
+    body: formData,
   });
 
   if (!response.ok) {
@@ -2453,17 +2476,14 @@ const [requests, setRequests] = useState<RequestState[]>([]);
 Create a request:
 
 ```typescript
-const addRequest = (
-  id: string,
-  type: RequestState["type"]
-) => {
-  setRequests(prev => [
+const addRequest = (id: string, type: RequestState["type"]) => {
+  setRequests((prev) => [
     ...prev,
     {
       id,
       type,
-      status: "pending"
-    }
+      status: "pending",
+    },
   ]);
 };
 ```
@@ -2471,16 +2491,11 @@ const addRequest = (
 Update a specific request:
 
 ```typescript
-const updateRequest = (
-  id: string,
-  status: RequestState["status"]
-) => {
-  setRequests(prev =>
-    prev.map(request =>
-      request.id === id
-        ? { ...request, status }
-        : request
-    )
+const updateRequest = (id: string, status: RequestState["status"]) => {
+  setRequests((prev) =>
+    prev.map((request) =>
+      request.id === id ? { ...request, status } : request,
+    ),
   );
 };
 ```
@@ -2502,7 +2517,7 @@ Example:
 const results = await Promise.allSettled([
   generateChatResponse(),
   summarizeDocument(),
-  searchKnowledgeBase()
+  searchKnowledgeBase(),
 ]);
 ```
 
@@ -2528,7 +2543,7 @@ A good design distinguishes between retryable and non-retryable errors.
 ```typescript
 async function retryRequest<T>(
   request: () => Promise<T>,
-  maxRetries = 3
+  maxRetries = 3,
 ): Promise<T> {
   let attempt = 0;
 
@@ -2542,14 +2557,9 @@ async function retryRequest<T>(
         throw error;
       }
 
-      const delay = Math.min(
-        1000 * 2 ** (attempt - 1),
-        8000
-      );
+      const delay = Math.min(1000 * 2 ** (attempt - 1), 8000);
 
-      await new Promise(resolve =>
-        setTimeout(resolve, delay)
-      );
+      await new Promise((resolve) => setTimeout(resolve, delay));
     }
   }
 }
@@ -2673,17 +2683,16 @@ type UIStore = {
   toggleCopilot: () => void;
 };
 
-export const useUIStore = create<UIStore>(set => ({
+export const useUIStore = create<UIStore>((set) => ({
   activeTab: "chat",
   copilotOpen: false,
 
-  setActiveTab: tab =>
-    set({ activeTab: tab }),
+  setActiveTab: (tab) => set({ activeTab: tab }),
 
   toggleCopilot: () =>
-    set(state => ({
-      copilotOpen: !state.copilotOpen
-    }))
+    set((state) => ({
+      copilotOpen: !state.copilotOpen,
+    })),
 }));
 ```
 
@@ -2784,7 +2793,7 @@ type StreamEvent =
 async function streamAIResponse(
   prompt: string,
   signal: AbortSignal,
-  onToken: (token: string) => void
+  onToken: (token: string) => void,
 ) {
   const response = await fetch("/api/chat/stream", {
     method: "POST",
@@ -2875,16 +2884,12 @@ const handleSend = async (prompt: string) => {
   abortRef.current = controller;
 
   try {
-    await streamAIResponse(
-      prompt,
-      controller.signal,
-      (token) => {
-        setMessages(prev => {
-          // Update the matching assistant message here.
-          return prev;
-        });
-      }
-    );
+    await streamAIResponse(prompt, controller.signal, (token) => {
+      setMessages((prev) => {
+        // Update the matching assistant message here.
+        return prev;
+      });
+    });
   } catch (error) {
     if ((error as Error).name === "AbortError") {
       console.log("Response cancelled");
@@ -2927,16 +2932,13 @@ If both responses update the same message or shared state without request identi
 Use **request IDs**, and associate every response with its own assistant message.
 
 ```typescript
-const updateAssistantMessage = (
-  messageId: string,
-  token: string
-) => {
-  setMessages(prev =>
-    prev.map(message =>
+const updateAssistantMessage = (messageId: string, token: string) => {
+  setMessages((prev) =>
+    prev.map((message) =>
       message.id === messageId
         ? { ...message, content: message.content + token }
-        : message
-    )
+        : message,
+    ),
   );
 };
 ```
@@ -2987,9 +2989,7 @@ For example, move messages into a shared store:
 ```typescript
 interface ChatState {
   messages: Message[];
-  setMessages: React.Dispatch<
-    React.SetStateAction<Message[]>
-  >;
+  setMessages: React.Dispatch<React.SetStateAction<Message[]>>;
 }
 ```
 
@@ -3088,15 +3088,12 @@ async function approveTool(toolId: string) {
   setToolState(toolId, "executing");
 
   try {
-    const response = await fetch(
-      `/api/tools/${toolId}/approve`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
-    );
+    const response = await fetch(`/api/tools/${toolId}/approve`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
 
     if (!response.ok) {
       throw new Error("Tool execution failed");
@@ -3198,12 +3195,12 @@ function queueToken(token: string, messageId: string) {
     pendingTokens.current = "";
     flushTimer.current = null;
 
-    setMessages(prev =>
-      prev.map(message =>
+    setMessages((prev) =>
+      prev.map((message) =>
         message.id === messageId
           ? { ...message, content: message.content + batch }
-          : message
-      )
+          : message,
+      ),
     );
   }, 40);
 }
@@ -3226,10 +3223,7 @@ A good production architecture is:
 Basic frontend example:
 
 ```typescript
-const handleFileUpload = async (
-  file: File,
-  signal?: AbortSignal
-) => {
+const handleFileUpload = async (file: File, signal?: AbortSignal) => {
   const allowedTypes = [
     "image/png",
     "image/jpeg",
@@ -3291,17 +3285,13 @@ interface ActiveRequest {
   status: RequestStatus;
 }
 
-const [requests, setRequests] = useState<
-  Record<string, ActiveRequest>
->({});
+const [requests, setRequests] = useState<Record<string, ActiveRequest>>({});
 ```
 
 Maintain one `AbortController` per request:
 
 ```typescript
-const controllers = useRef(
-  new Map<string, AbortController>()
-);
+const controllers = useRef(new Map<string, AbortController>());
 
 function startRequest(requestId: string) {
   const controller = new AbortController();
@@ -3350,10 +3340,7 @@ function retryDelay(attempt: number) {
   const baseDelay = 500;
   const maxDelay = 10000;
 
-  const exponential = Math.min(
-    baseDelay * 2 ** attempt,
-    maxDelay
-  );
+  const exponential = Math.min(baseDelay * 2 ** attempt, maxDelay);
 
   return exponential * (0.5 + Math.random());
 }

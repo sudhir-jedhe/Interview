@@ -1,6 +1,6 @@
 ## Why is this image invisible (zero height) on the page?
 
-```jsx
+```js
 export default function CardImage({ src, alt }) {
   return (
     <div className="card-image-wrapper">
@@ -24,7 +24,7 @@ but it renders as a zero-height sliver, effectively invisible.
 **Answer:** `fill` makes the `<Image>` absolutely positioned relative to its
 nearest positioned ancestor. `.card-image-wrapper` has no `position:
 relative` (so the image ends up positioned relative to some further-up
-ancestor instead of this wrapper) *and* has no explicit height, so even if
+ancestor instead of this wrapper) _and_ has no explicit height, so even if
 positioning were correct, there's no space for the absolutely-positioned
 image to fill — an element with `height: auto` and only an absolutely
 positioned child (which is taken out of normal document flow) collapses to
@@ -32,7 +32,7 @@ zero height.
 
 **Why:** `fill` deliberately does not carry its own intrinsic size the way
 `width`/`height` mode does — it's designed to defer sizing entirely to the
-parent container, which means the parent *must* both establish a positioning
+parent container, which means the parent _must_ both establish a positioning
 context and have a real height for the image to have anywhere to render
 into. The fix addresses both:
 

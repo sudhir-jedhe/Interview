@@ -1,18 +1,18 @@
 # What's Logged, and in What Order?
 
-```jsx
+```js
 function Child({ value }) {
-  console.log('Child render', value);
+  console.log("Child render", value);
   return <span>{value}</span>;
 }
 
 function Parent() {
   const [count, setCount] = React.useState(0);
-  console.log('Parent render', count);
+  console.log("Parent render", count);
   return (
     <div>
       <Child value={count} />
-      <button onClick={() => setCount(c => c + 1)}>+</button>
+      <button onClick={() => setCount((c) => c + 1)}>+</button>
     </div>
   );
 }

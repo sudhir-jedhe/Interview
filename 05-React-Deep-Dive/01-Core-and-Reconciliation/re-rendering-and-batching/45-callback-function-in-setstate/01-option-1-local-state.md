@@ -1,10 +1,10 @@
 ### **Option 1: Local state**
 
-```jsx
+```js
 function BookingPage() {
   const [booking, setBooking] = useState({
     status: "pending",
-    confirmationId: null
+    confirmationId: null,
   });
 
   return <BookingDetails booking={booking} />;
@@ -12,4 +12,3 @@ function BookingPage() {
 ```
 
 Use when booking information is limited to the booking page.
-

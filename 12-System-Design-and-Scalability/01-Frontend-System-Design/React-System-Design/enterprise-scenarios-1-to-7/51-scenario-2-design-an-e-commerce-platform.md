@@ -67,7 +67,7 @@ GET /api/products?page=1&pageSize=20&category=electronics
 
 React component:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 export default function ProductListing() {
@@ -81,7 +81,7 @@ export default function ProductListing() {
     async function loadProducts() {
       try {
         const response = await fetch("/api/products", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -111,7 +111,7 @@ export default function ProductListing() {
 
   return (
     <div className="product-grid">
-      {products.map(product => (
+      {products.map((product) => (
         <article key={product.id}>
           <h3>{product.name}</h3>
           <p>{product.price}</p>
@@ -142,15 +142,13 @@ Example reducer:
 function cartReducer(state, action) {
   switch (action.type) {
     case "ADD_ITEM": {
-      const existing = state.find(
-        item => item.id === action.product.id
-      );
+      const existing = state.find((item) => item.id === action.product.id);
 
       if (existing) {
-        return state.map(item =>
+        return state.map((item) =>
           item.id === action.product.id
             ? { ...item, quantity: item.quantity + 1 }
-            : item
+            : item,
         );
       }
 
@@ -158,13 +156,11 @@ function cartReducer(state, action) {
     }
 
     case "REMOVE_ITEM":
-      return state.filter(item => item.id !== action.id);
+      return state.filter((item) => item.id !== action.id);
 
     case "UPDATE_QUANTITY":
-      return state.map(item =>
-        item.id === action.id
-          ? { ...item, quantity: action.quantity }
-          : item
+      return state.map((item) =>
+        item.id === action.id ? { ...item, quantity: action.quantity } : item,
       );
 
     default:
@@ -196,4 +192,3 @@ function cartReducer(state, action) {
 5. How would you design optimistic updates for cart operations?
 
 A strong answer should mention server-side validation, idempotency for payment operations, cache invalidation, URL state, and failure recovery.
-

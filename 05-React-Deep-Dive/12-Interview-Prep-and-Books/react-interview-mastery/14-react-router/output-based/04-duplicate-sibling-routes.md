@@ -1,6 +1,6 @@
 # Two Sibling Routes Are Defined for the Same Path. Which One Renders?
 
-```jsx
+```js
 <Routes>
   <Route path="/report" element={<ReportA />} />
   <Route path="/report" element={<ReportB />} />

@@ -16,8 +16,7 @@ export default function App() {
 }
 
 // Main.jsx (Importing)
-import App, { Header } from './Component';
-
+import App, { Header } from "./Component";
 ```
 
 ---
@@ -26,7 +25,7 @@ import App, { Header } from './Component';
 
 Arrow functions provide a shorter syntax for writing functions and automatically bind the lexical `this` context.
 
-```jsx
+```js
 // Standard function
 function UserGreeting(props) {
   return <h2>Hello, {props.name}</h2>;
@@ -34,7 +33,6 @@ function UserGreeting(props) {
 
 // ES6 Arrow Function Component
 const UserGreeting = ({ name }) => <h2>Hello, {name}</h2>;
-
 ```
 
 ---
@@ -43,20 +41,27 @@ const UserGreeting = ({ name }) => <h2>Hello, {name}</h2>;
 
 Destructuring allows you to unpack values from arrays or properties from objects into distinct variables. This is heavily used in React for **props** and **state**.
 
-```jsx
+```js
 // Without destructuring
 function Profile(props) {
-  return <h1>{props.user.name} ({props.user.role})</h1>;
+  return (
+    <h1>
+      {props.user.name} ({props.user.role})
+    </h1>
+  );
 }
 
 // With ES6 destructuring directly in arguments
 function Profile({ user: { name, role } }) {
-  return <h1>{name} ({role})</h1>;
+  return (
+    <h1>
+      {name} ({role})
+    </h1>
+  );
 }
 
 // Destructuring arrays (e.g., React Hooks)
 const [count, setCount] = useState(0);
-
 ```
 
 ---
@@ -68,24 +73,26 @@ The spread operator copies properties from an existing object or array into a ne
 ### Updating Object State Immutably
 
 ```javascript
-const [user, setUser] = useState({ name: 'Sudhir', role: 'Developer' });
+const [user, setUser] = useState({ name: "Sudhir", role: "Developer" });
 
 // Updating role without mutating original object
 setUser((prevUser) => ({
   ...prevUser,
-  role: 'Tech Lead',
+  role: "Tech Lead",
 }));
-
 ```
 
 ### Passing Props
 
-```jsx
-const buttonProps = { type: 'submit', disabled: false, className: 'btn-primary' };
+```js
+const buttonProps = {
+  type: "submit",
+  disabled: false,
+  className: "btn-primary",
+};
 
 // Spreading props onto a JSX element
 return <button {...buttonProps}>Click Me</button>;
-
 ```
 
 ---
@@ -94,10 +101,10 @@ return <button {...buttonProps}>Click Me</button>;
 
 React uses declarative array transformations (mainly `.map()`) to render lists of elements instead of traditional `for` loops.
 
-```jsx
+```js
 const todoItems = [
-  { id: 1, text: 'Configure ESLint', completed: true },
-  { id: 2, text: 'Set up Redux Toolkit', completed: false },
+  { id: 1, text: "Configure ESLint", completed: true },
+  { id: 2, text: "Set up Redux Toolkit", completed: false },
 ];
 
 function TodoList() {
@@ -111,7 +118,6 @@ function TodoList() {
     </ul>
   );
 }
-
 ```
 
 ---
@@ -120,15 +126,14 @@ function TodoList() {
 
 Template literals allow multi-line strings and string interpolation using `${}` syntax. In React, they are commonly used for dynamic class names or URLs.
 
-```jsx
+```js
 function StatusBadge({ isOnline }) {
   return (
-    <span className={`badge ${isOnline ? 'badge-success' : 'badge-danger'}`}>
-      {isOnline ? 'Online' : 'Offline'}
+    <span className={`badge ${isOnline ? "badge-success" : "badge-danger"}`}>
+      {isOnline ? "Online" : "Offline"}
     </span>
   );
 }
-
 ```
 
 ---
@@ -139,8 +144,8 @@ ES6 introduced class syntax (`class App extends React.Component`), which was ori
 
 ### ES6 Class Component (Legacy)
 
-```jsx
-import React, { Component } from 'react';
+```js
+import React, { Component } from "react";
 
 class Counter extends Component {
   constructor(props) {
@@ -156,19 +161,17 @@ class Counter extends Component {
     return <button onClick={this.increment}>Count: {this.state.count}</button>;
   }
 }
-
 ```
 
 ### Equivalent ES6 Arrow Function Component (Modern)
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const Counter = () => {
   const [count, setCount] = useState(0);
-  return <button onClick={() => setCount(c => c + 1)}>Count: {count}</button>;
+  return <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>;
 };
-
 ```
 
 ---
@@ -200,38 +203,45 @@ Optional chaining allows you to safely read properties nested deep within an obj
 
 ### Common React Use Cases
 
-* Fetching asynchronous API data where nested objects/arrays may initially be `null` or `undefined`.
-* Accessing optional props or conditional callbacks.
+- Fetching asynchronous API data where nested objects/arrays may initially be `null` or `undefined`.
+- Accessing optional props or conditional callbacks.
 
 #### ❌ Before ES2020 (Verbose Guards)
 
-```tsx
-function UserProfile({ user }: { user?: { profile?: { avatarUrl?: string } } }) {
+```js
+function UserProfile({
+  user,
+}: {
+  user?: { profile?: { avatarUrl?: string } };
+}) {
   // Required manual nested checks or ternary operations
-  const avatar = user && user.profile && user.profile.avatarUrl 
-    ? user.profile.avatarUrl 
-    : '/default-avatar.png';
+  const avatar =
+    user && user.profile && user.profile.avatarUrl
+      ? user.profile.avatarUrl
+      : "/default-avatar.png";
 
   return <img src={avatar} alt="User Avatar" />;
 }
-
 ```
 
 #### ✅ Modern React with Optional Chaining (`?.`)
 
-```tsx
-function UserProfile({ user }: { user?: { profile?: { avatarUrl?: string } } }) {
+```js
+function UserProfile({
+  user,
+}: {
+  user?: { profile?: { avatarUrl?: string } };
+}) {
   // Short-circuits safely if user or profile is undefined
-  const avatar = user?.profile?.avatarUrl ?? '/default-avatar.png';
+  const avatar = user?.profile?.avatarUrl ?? "/default-avatar.png";
 
   return <img src={avatar} alt="User Avatar" />;
 }
-
 ```
 
 ### Optional Callbacks & Array Indexing
 
-```tsx
+```js
 // 1. Safe optional function/callback calls
 function CustomButton({ onClick }: { onClick?: () => void }) {
   return <button onClick={() => onClick?.()}>Click Me</button>;
@@ -239,9 +249,8 @@ function CustomButton({ onClick }: { onClick?: () => void }) {
 
 // 2. Safe array element access
 function FirstComment({ comments }: { comments?: string[] }) {
-  return <p>{comments?.[0] ?? 'No comments yet'}</p>;
+  return <p>{comments?.[0] ?? "No comments yet"}</p>;
 }
-
 ```
 
 ---
@@ -260,26 +269,24 @@ Rendering default values or fallback UI when `0` or `false` are valid, intention
 
 #### ❌ The Logical OR (`||`) Bug in React
 
-```tsx
+```js
 function CounterBadge({ count }: { count?: number }) {
   // BUG: If count is 0, (0 || 10) evaluates to 10 because 0 is falsy in JavaScript!
   const displayCount = count || 10;
 
   return <span>Badge Count: {displayCount}</span>;
 }
-
 ```
 
 #### ✅ Modern React with Nullish Coalescing (`??`)
 
-```tsx
+```js
 function CounterBadge({ count }: { count?: number }) {
   // Correct: Displays 0 when count = 0. Only falls back to 10 if count is null or undefined.
   const displayCount = count ?? 10;
 
   return <span>Badge Count: {displayCount}</span>;
 }
-
 ```
 
 ---
@@ -290,22 +297,26 @@ function CounterBadge({ count }: { count?: number }) {
 
 Combines logical operators with assignment. In React, **`??=` (Nullish Logical Assignment)** is useful when mutating draft objects (e.g., in event handlers or reducers) to apply fallback defaults without overwriting existing falsy values.
 
-```tsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 interface FormConfig {
   theme?: string;
   maxAttempts?: number;
 }
 
-export function SettingsForm({ initialConfig }: { initialConfig?: FormConfig }) {
+export function SettingsForm({
+  initialConfig,
+}: {
+  initialConfig?: FormConfig;
+}) {
   const [config, setConfig] = useState<FormConfig>(() => {
     const draft = { ...initialConfig };
-    
+
     // Assigns default values ONLY if properties are null or undefined
-    draft.theme ??= 'dark';
+    draft.theme ??= "dark";
     draft.maxAttempts ??= 3; // Leaves 0 untouched if passed
-    
+
     return draft;
   });
 
@@ -316,7 +327,6 @@ export function SettingsForm({ initialConfig }: { initialConfig?: FormConfig }) 
     </div>
   );
 }
-
 ```
 
 ---
@@ -325,32 +335,36 @@ export function SettingsForm({ initialConfig }: { initialConfig?: FormConfig }) 
 
 ### What it does
 
-Unlike `Promise.all()` (which fails fast as soon as *one* promise rejects), `Promise.allSettled()` waits for all promises to resolve or reject and returns an array of objects describing the outcome of each.
+Unlike `Promise.all()` (which fails fast as soon as _one_ promise rejects), `Promise.allSettled()` waits for all promises to resolve or reject and returns an array of objects describing the outcome of each.
 
 ### Common React Use Case
 
 Loading multiple independent dashboard widgets or API feeds simultaneously without letting one API failure crash the rest of the page.
 
-```tsx
-import React, { useEffect, useState } from 'react';
+```js
+import React, { useEffect, useState } from "react";
 
 export function Dashboard() {
-  const [data, setData] = useState<{ user: any; metrics: any }>({ user: null, metrics: null });
+  const [data, setData] = useState<{ user: any; metrics: any }>({
+    user: null,
+    metrics: null,
+  });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadDashboardData() {
       // Execute both requests concurrently
       const results = await Promise.allSettled([
-        fetch('/api/user/profile').then((res) => res.json()),
-        fetch('/api/analytics/metrics').then((res) => res.json()),
+        fetch("/api/user/profile").then((res) => res.json()),
+        fetch("/api/analytics/metrics").then((res) => res.json()),
       ]);
 
       const [userResult, metricsResult] = results;
 
       setData({
-        user: userResult.status === 'fulfilled' ? userResult.value : null,
-        metrics: metricsResult.status === 'fulfilled' ? metricsResult.value : null,
+        user: userResult.status === "fulfilled" ? userResult.value : null,
+        metrics:
+          metricsResult.status === "fulfilled" ? metricsResult.value : null,
       });
 
       setLoading(false);
@@ -363,12 +377,19 @@ export function Dashboard() {
 
   return (
     <div>
-      {data.user ? <h1>Welcome, {data.user.name}</h1> : <p>Failed to load profile</p>}
-      {data.metrics ? <p>Views: {data.metrics.views}</p> : <p>Failed to load analytics</p>}
+      {data.user ? (
+        <h1>Welcome, {data.user.name}</h1>
+      ) : (
+        <p>Failed to load profile</p>
+      )}
+      {data.metrics ? (
+        <p>Views: {data.metrics.views}</p>
+      ) : (
+        <p>Failed to load analytics</p>
+      )}
     </div>
   );
 }
-
 ```
 
 ---
@@ -383,8 +404,8 @@ Provides a native browser function for **deep cloning** complex JavaScript objec
 
 Creating deep immutable copies of complex state objects before updating them.
 
-```tsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 interface Task {
   id: number;
@@ -393,28 +414,25 @@ interface Task {
 
 export function TaskManager() {
   const [tasks, setTasks] = useState<Task[]>([
-    { id: 1, tags: ['react', 'frontend'] },
+    { id: 1, tags: ["react", "frontend"] },
   ]);
 
   const addTag = (taskId: number, newTag: string) => {
     setTasks((prevTasks) => {
       // Native deep copy of the array and all nested task objects/arrays
       const clonedTasks = structuredClone(prevTasks);
-      
+
       const targetTask = clonedTasks.find((t) => t.id === taskId);
       if (targetTask) {
         targetTask.tags.push(newTag);
       }
-      
+
       return clonedTasks;
     });
   };
 
-  return (
-    <button onClick={() => addTag(1, 'javascript')}>Add Tag</button>
-  );
+  return <button onClick={() => addTag(1, "javascript")}>Add Tag</button>;
 }
-
 ```
 
 ---
@@ -445,7 +463,7 @@ Destructuring allows you to unpack values from arrays or properties from objects
 
 Instead of writing `props.title` or `props.user.name` repeatedly, you can unpack props right inside the function parameters, including setting default fallback values.
 
-```tsx
+```js
 interface UserCardProps {
   name: string;
   role?: string; // Optional prop
@@ -455,8 +473,8 @@ interface UserCardProps {
 // Unpacking props directly with default fallback values
 export function UserCard({
   name,
-  role = 'Member', // Default parameter
-  avatarUrl = '/default-avatar.png',
+  role = "Member", // Default parameter
+  avatarUrl = "/default-avatar.png",
 }: UserCardProps) {
   return (
     <div className="card">
@@ -466,15 +484,14 @@ export function UserCard({
     </div>
   );
 }
-
 ```
 
 ### B. Array Destructuring with Hooks
 
 React Hooks like `useState` return a two-element array: the current state value and the state setter function. Array destructuring gives them custom names cleanly.
 
-```tsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function Counter() {
   // Unpacking the 2-element array returned by useState
@@ -482,7 +499,6 @@ export function Counter() {
 
   return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
 }
-
 ```
 
 ---
@@ -495,8 +511,8 @@ The spread operator expands arrays or object properties. In React, it is the pri
 
 React relies on shallow equality checks to detect state changes. You must **never mutate existing state directly** (`user.name = 'New Name'`); instead, use the spread operator to create a new object reference while copying existing fields.
 
-```tsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 interface UserProfile {
   name: string;
@@ -506,47 +522,47 @@ interface UserProfile {
 
 export function ProfileEditor() {
   const [profile, setProfile] = useState<UserProfile>({
-    name: 'Sudhir',
-    email: 'sudhir@example.com',
-    role: 'Developer',
+    name: "Sudhir",
+    email: "sudhir@example.com",
+    role: "Developer",
   });
 
   const updateRole = () => {
     setProfile((prevProfile) => ({
       ...prevProfile, // 1. Copy all existing properties (name, email)
-      role: 'Tech Lead', // 2. Override specific property
+      role: "Tech Lead", // 2. Override specific property
     }));
   };
 
   return (
     <div>
-      <p>{profile.name} — {profile.role}</p>
+      <p>
+        {profile.name} — {profile.role}
+      </p>
       <button onClick={updateRole}>Promote</button>
     </div>
   );
 }
-
 ```
 
 ### B. Immutable Array State Updates
 
 Similarly, to add, remove, or modify items in an array state, spread existing items into a new array.
 
-```tsx
+```js
 // Adding an item to array state
-const [items, setItems] = useState<string[]>(['Apple', 'Banana']);
+const [items, setItems] = useState<string[]>(["Apple", "Banana"]);
 
 const addItem = (newItem: string) => {
   setItems((prevItems) => [...prevItems, newItem]);
 };
-
 ```
 
 ### C. Forwarding Props (`{...rest}`)
 
 When wrapping native HTML elements or third-party UI components, spread allows you to pass along any remaining props effortlessly.
 
-```tsx
+```js
 interface CustomInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label: string;
 }
@@ -560,7 +576,6 @@ export function CustomInput({ label, ...inputProps }: CustomInputProps) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -571,22 +586,27 @@ Arrow functions provide a compact syntax and preserve the lexical `this` context
 
 ### A. Functional Component Definitions
 
-```tsx
+```js
 // Concise arrow function component
 export const Header = ({ title }: { title: string }) => (
   <header>
     <h1>{title}</h1>
   </header>
 );
-
 ```
 
 ### B. Passing Arguments to Event Handlers
 
 When an event handler needs custom parameters (e.g., an item ID), wrap the function call in an inline arrow function to prevent it from firing automatically during render.
 
-```tsx
-export function ItemList({ items, onDelete }: { items: string[]; onDelete: (id: number) => void }) {
+```js
+export function ItemList({
+  items,
+  onDelete,
+}: {
+  items: string[];
+  onDelete: (id: number) => void;
+}) {
   return (
     <ul>
       {items.map((item, index) => (
@@ -599,15 +619,14 @@ export function ItemList({ items, onDelete }: { items: string[]; onDelete: (id: 
     </ul>
   );
 }
-
 ```
 
 ### C. List Rendering with Implicit Return
 
 Arrow functions with parenthesized expressions `() => (...)` implicitly return JSX without needing an explicit `return` keyword.
 
-```tsx
-const tasks = ['Design UI', 'Write Tests', 'Deploy'];
+```js
+const tasks = ["Design UI", "Write Tests", "Deploy"];
 
 export const TaskList = () => (
   <ul>
@@ -616,7 +635,6 @@ export const TaskList = () => (
     ))}
   </ul>
 );
-
 ```
 
 ---
@@ -625,19 +643,19 @@ export const TaskList = () => (
 
 Here is how all three features work together in a realistic form component:
 
-```tsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 export function RegistrationForm() {
   // Destructuring state
-  const [formData, setFormData] = useState({ username: '', email: '' });
+  const [formData, setFormData] = useState({ username: "", email: "" });
 
   // Arrow function with dynamic key update using spread operator
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target; // Destructuring e.target
 
     setFormData((prev) => ({
-      ...prev,     // Spread existing fields
+      ...prev, // Spread existing fields
       [name]: value, // Dynamically update specific field
     }));
   };
@@ -656,11 +674,12 @@ export function RegistrationForm() {
         onChange={handleChange}
         placeholder="Email"
       />
-      <p>Preview: {formData.username} ({formData.email})</p>
+      <p>
+        Preview: {formData.username} ({formData.email})
+      </p>
     </form>
   );
 }
-
 ```
 
 ---

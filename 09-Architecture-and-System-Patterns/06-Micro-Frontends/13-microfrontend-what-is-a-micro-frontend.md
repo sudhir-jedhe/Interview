@@ -8,9 +8,9 @@ In a monolithic architecture, a single team (or multiple teams working in one re
 
 With Micro-Frontends:
 
-* **Domain Ownership:** Team A owns the *Product Catalog* MFE, Team B owns the *Checkout* MFE, and Team C owns the *User Account* MFE.
-* **Independent Deployments:** Team B can deploy a fix to the Checkout MFE in 2 minutes without re-compiling or re-deploying Team A's Product Catalog.
-* **Autonomous Tech Stack (Optional):** While usually kept consistent, different MFEs *can* technically run on different React versions or even different frameworks (e.g., React alongside Vue).
+- **Domain Ownership:** Team A owns the _Product Catalog_ MFE, Team B owns the _Checkout_ MFE, and Team C owns the _User Account_ MFE.
+- **Independent Deployments:** Team B can deploy a fix to the Checkout MFE in 2 minutes without re-compiling or re-deploying Team A's Product Catalog.
+- **Autonomous Tech Stack (Optional):** While usually kept consistent, different MFEs _can_ technically run on different React versions or even different frameworks (e.g., React alongside Vue).
 
 ---
 
@@ -38,29 +38,29 @@ There are four primary patterns for implementing Micro-Frontends. Choosing the r
 
 This is the modern industry standard for React SPAs. **Module Federation** allows a host application to dynamically import compiled React components from a remote server at runtime via a lightweight `remoteEntry.js` file.
 
-* **Pros:** Dynamic runtime loading, shared singletons (e.g., loaded once across all apps: `react`, `react-dom`, `tanstack-query`), instant deployment updates without re-building the host shell.
-* **Cons:** Requires bundler-level configuration and disciplined shared dependency management.
+- **Pros:** Dynamic runtime loading, shared singletons (e.g., loaded once across all apps: `react`, `react-dom`, `tanstack-query`), instant deployment updates without re-building the host shell.
+- **Cons:** Requires bundler-level configuration and disciplined shared dependency management.
 
 #### 2. Web Components (Custom Elements)
 
 Each micro-frontend is wrapped inside a native browser Custom Element (`<checkout-mfe />`).
 
-* **Pros:** Framework-agnostic hard encapsulation; uses native browser Shadow DOM for total CSS and style isolation.
-* **Cons:** Harder to share React contexts (Theme, Auth) across boundaries; slightly higher runtime overhead if multiple React instances are mounted.
+- **Pros:** Framework-agnostic hard encapsulation; uses native browser Shadow DOM for total CSS and style isolation.
+- **Cons:** Harder to share React contexts (Theme, Auth) across boundaries; slightly higher runtime overhead if multiple React instances are mounted.
 
 #### 3. Build-Time Integration (NPM Packages / Workspaces)
 
 Micro-frontends are published as separate private NPM packages and installed as dependencies into a main container app.
 
-* **Pros:** Simple, type-safe, low setup complexity.
-* **Cons:** **Not a true MFE in spirit.** Updating a child component requires re-building, re-testing, and re-deploying the entire host application.
+- **Pros:** Simple, type-safe, low setup complexity.
+- **Cons:** **Not a true MFE in spirit.** Updating a child component requires re-building, re-testing, and re-deploying the entire host application.
 
 #### 4. Server-Side Integration (e.g., Next.js Multi-Zones)
 
 Routing happens at the reverse proxy or CDN level (e.g., Nginx, Cloudflare Workers). Requests to `/catalog/*` route to Server A, while requests to `/checkout/*` route to Server B.
 
-* **Pros:** Great for SEO, fast initial page loads, simple operational isolation.
-* **Cons:** Navigating between zones triggers a full browser page refresh unless using complex cross-zone routing setups.
+- **Pros:** Great for SEO, fast initial page loads, simple operational isolation.
+- **Cons:** Navigating between zones triggers a full browser page refresh unless using complex cross-zone routing setups.
 
 ---
 
@@ -73,29 +73,32 @@ Here is how a Host app (Shell) imports a Remote app (`checkout`) using Webpack M
 Expose components so the host can fetch them.
 
 ```javascript
-const { ModuleFederationPlugin } = require('webpack').container;
+const { ModuleFederationPlugin } = require("webpack").container;
 
 module.exports = {
-  name: 'checkoutApp',
-  filename: 'remoteEntry.js',
+  name: "checkoutApp",
+  filename: "remoteEntry.js",
   exposes: {
-    './CartWidget': './src/components/CartWidget.tsx', // Expose the component
+    "./CartWidget": "./src/components/CartWidget.tsx", // Expose the component
   },
   plugins: [
     new ModuleFederationPlugin({
-      name: 'checkoutApp',
-      filename: 'remoteEntry.js',
+      name: "checkoutApp",
+      filename: "remoteEntry.js",
       exposes: {
-        './CartWidget': './src/components/CartWidget.tsx',
+        "./CartWidget": "./src/components/CartWidget.tsx",
       },
       shared: {
-        react: { singleton: true, eager: true, requiredVersion: '^18.0.0' },
-        'react-dom': { singleton: true, eager: true, requiredVersion: '^18.0.0' },
+        react: { singleton: true, eager: true, requiredVersion: "^18.0.0" },
+        "react-dom": {
+          singleton: true,
+          eager: true,
+          requiredVersion: "^18.0.0",
+        },
       },
     }),
   ],
 };
-
 ```
 
 #### Step B: Host Configuration (`shell-app/webpack.config.js`)
@@ -103,33 +106,37 @@ module.exports = {
 Define remote URLs.
 
 ```javascript
-const { ModuleFederationPlugin } = require('webpack').container;
+const { ModuleFederationPlugin } = require("webpack").container;
 
 module.exports = {
-  name: 'shell',
+  name: "shell",
   plugins: [
     new ModuleFederationPlugin({
-      name: 'shell',
+      name: "shell",
       remotes: {
-        checkoutApp: 'checkoutApp@https://checkout.mycompany.com/remoteEntry.js',
+        checkoutApp:
+          "checkoutApp@https://checkout.mycompany.com/remoteEntry.js",
       },
       shared: {
-        react: { singleton: true, eager: true, requiredVersion: '^18.0.0' },
-        'react-dom': { singleton: true, eager: true, requiredVersion: '^18.0.0' },
+        react: { singleton: true, eager: true, requiredVersion: "^18.0.0" },
+        "react-dom": {
+          singleton: true,
+          eager: true,
+          requiredVersion: "^18.0.0",
+        },
       },
     }),
   ],
 };
-
 ```
 
 #### Step C: Consuming the Remote Component in Host (`shell-app/src/App.tsx`)
 
-```tsx
-import React, { Suspense, lazy } from 'react';
+```js
+import React, { Suspense, lazy } from "react";
 
 // Dynamically import from remote entry at runtime
-const RemoteCartWidget = lazy(() => import('checkoutApp/CartWidget'));
+const RemoteCartWidget = lazy(() => import("checkoutApp/CartWidget"));
 
 export function App() {
   return (
@@ -143,7 +150,6 @@ export function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -155,35 +161,34 @@ export function App() {
 **Anti-Pattern:** Sharing a single global Redux/Zustand store across micro-frontends. This tightly couples apps and breaks independent deployments.
 **Best Practice:**
 
-* **Custom Browser Events:** Use native event targets (`window.dispatchEvent(new CustomEvent('cart:updated', { detail: { items: 3 } }))`).
-* **URL Search Params:** Pass lightweight state via query strings (`/checkout?step=payment&userId=123`).
+- **Custom Browser Events:** Use native event targets (`window.dispatchEvent(new CustomEvent('cart:updated', { detail: { items: 3 } }))`).
+- **URL Search Params:** Pass lightweight state via query strings (`/checkout?step=payment&userId=123`).
 
 #### 2. CSS & Style Bleed
 
 When multiple MFEs run on the same page, CSS rule collisions can break layouts across teams.
 
-* Use **Tailwind CSS** with team-specific prefixes (`prefix: 'checkout-'` in `tailwind.config.js`).
-* Use **CSS Modules** or **Scoped CSS-in-JS** (Styled Components / Emotion).
+- Use **Tailwind CSS** with team-specific prefixes (`prefix: 'checkout-'` in `tailwind.config.js`).
+- Use **CSS Modules** or **Scoped CSS-in-JS** (Styled Components / Emotion).
 
 #### 3. Error Isolation (Resilience)
 
 If a remote MFE server crashes or returns a 500 error, it must not take down the entire page.
 
-* Wrap all remote imports in **React Error Boundaries**:
+- Wrap all remote imports in **React Error Boundaries**:
 
-```tsx
+```js
 <ErrorBoundary fallback={<FallbackCartWidget />}>
   <Suspense fallback={<CartSkeleton />}>
     <RemoteCartWidget />
   </Suspense>
 </ErrorBoundary>
-
 ```
 
 #### 4. Repo Organization: Monorepo vs. Multi-Repo
 
-* **Monorepo (Turborepo / Nx):** Recommended for small-to-medium orgs. All MFEs live in one repo for shared TypeScript configs and easy local debugging, but deploy independently.
-* **Multi-Repo:** Best for large enterprises with strict access controls where teams cannot share access to source code.
+- **Monorepo (Turborepo / Nx):** Recommended for small-to-medium orgs. All MFEs live in one repo for shared TypeScript configs and easy local debugging, but deploy independently.
+- **Multi-Repo:** Best for large enterprises with strict access controls where teams cannot share access to source code.
 
 ---
 
@@ -191,15 +196,15 @@ If a remote MFE server crashes or returns a 500 error, it must not take down the
 
 #### ✅ Good Fits
 
-* Large engineering organizations (50+ developers) divided into distinct domain teams.
-* Applications where different sub-domains need completely separate release cycles.
-* Enterprise migration strategy (e.g., slowly replacing a legacy React 16 app with React 19 micro-apps slice by slice).
+- Large engineering organizations (50+ developers) divided into distinct domain teams.
+- Applications where different sub-domains need completely separate release cycles.
+- Enterprise migration strategy (e.g., slowly replacing a legacy React 16 app with React 19 micro-apps slice by slice).
 
 #### ❌ Bad Fits
 
-* Small or medium teams (< 20 developers).
-* Startups building MVP products where requirements change rapidly across all domains.
-* Applications requiring ultra-tight UI integration where micro-frontend boundaries create unnecessary infrastructure overhead.
+- Small or medium teams (< 20 developers).
+- Startups building MVP products where requirements change rapidly across all domains.
+- Applications requiring ultra-tight UI integration where micro-frontend boundaries create unnecessary infrastructure overhead.
 
 Setting up **Turborepo** with **Webpack Module Federation** gives you the best of both worlds: local developer velocity with shared TypeScript types and linting in a single repository, alongside independent, runtime-decoupled deployments for production.
 
@@ -250,10 +255,7 @@ Configure pnpm or npm workspaces at the root level.
 {
   "name": "mfe-monorepo",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev --parallel",
@@ -266,7 +268,6 @@ Configure pnpm or npm workspaces at the root level.
     "node": ">=18.0.0"
   }
 }
-
 ```
 
 #### `turbo.json` (Root)
@@ -290,7 +291,6 @@ Configure task caching and execution pipelines. We set `persistent: true` for de
     }
   }
 }
-
 ```
 
 ---
@@ -302,60 +302,59 @@ The Remote application exposes its internal `Header` component for runtime consu
 #### `apps/remote-header/webpack.config.js`
 
 ```javascript
-const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const { ModuleFederationPlugin } = require('webpack').container;
-const deps = require('./package.json').dependencies;
+const path = require("path");
+const HtmlWebpackPlugin = require("html-webpack-plugin");
+const { ModuleFederationPlugin } = require("webpack").container;
+const deps = require("./package.json").dependencies;
 
 module.exports = {
-  entry: './src/index.ts',
-  mode: 'development',
+  entry: "./src/index.ts",
+  mode: "development",
   devServer: {
     port: 3001,
     historyApiFallback: true,
     headers: {
-      'Access-Control-Allow-Origin': '*', // Required for cross-origin dynamic loading
+      "Access-Control-Allow-Origin": "*", // Required for cross-origin dynamic loading
     },
   },
   output: {
-    publicPath: 'auto',
+    publicPath: "auto",
   },
   resolve: {
-    extensions: ['.tsx', '.ts', '.js'],
+    extensions: [".tsx", ".ts", ".js"],
   },
   module: {
     rules: [
       {
         test: /\.(ts|tsx)$/,
-        loader: 'swc-loader', // Fast compilation
+        loader: "swc-loader", // Fast compilation
         exclude: /node_modules/,
       },
     ],
   },
   plugins: [
     new ModuleFederationPlugin({
-      name: 'remoteHeader',
-      filename: 'remoteEntry.js',
+      name: "remoteHeader",
+      filename: "remoteEntry.js",
       exposes: {
-        './Header': './src/Header.tsx', // Expose Header component
+        "./Header": "./src/Header.tsx", // Expose Header component
       },
       shared: {
         ...deps,
         react: { singleton: true, requiredVersion: deps.react },
-        'react-dom': { singleton: true, requiredVersion: deps['react-dom'] },
+        "react-dom": { singleton: true, requiredVersion: deps["react-dom"] },
       },
     }),
     new HtmlWebpackPlugin({
-      template: './public/index.html',
+      template: "./public/index.html",
     }),
   ],
 };
-
 ```
 
 #### `apps/remote-header/src/Header.tsx`
 
-```tsx
+```js
 import React from 'react';
 
 export interface HeaderProps {
@@ -383,24 +382,22 @@ Module Federation requires asynchronous loading of shared dependencies before ex
 `src/index.ts`:
 
 ```typescript
-import('./bootstrap');
+import("./bootstrap");
 export {};
-
 ```
 
 `src/bootstrap.tsx`:
 
-```tsx
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import Header from './Header';
+```js
+import React from "react";
+import { createRoot } from "react-dom/client";
+import Header from "./Header";
 
-const container = document.getElementById('root');
+const container = document.getElementById("root");
 if (container) {
   const root = createRoot(container);
   root.render(<Header title="Standalone Remote Header Mode" />);
 }
-
 ```
 
 ---
@@ -412,52 +409,51 @@ The Host imports `remoteHeader` dynamically at runtime.
 #### `apps/host/webpack.config.js`
 
 ```javascript
-const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const { ModuleFederationPlugin } = require('webpack').container;
-const deps = require('./package.json').dependencies;
+const path = require("path");
+const HtmlWebpackPlugin = require("html-webpack-plugin");
+const { ModuleFederationPlugin } = require("webpack").container;
+const deps = require("./package.json").dependencies;
 
 module.exports = {
-  entry: './src/index.ts',
-  mode: 'development',
+  entry: "./src/index.ts",
+  mode: "development",
   devServer: {
     port: 3000,
     historyApiFallback: true,
   },
   output: {
-    publicPath: 'auto',
+    publicPath: "auto",
   },
   resolve: {
-    extensions: ['.tsx', '.ts', '.js'],
+    extensions: [".tsx", ".ts", ".js"],
   },
   module: {
     rules: [
       {
         test: /\.(ts|tsx)$/,
-        loader: 'swc-loader',
+        loader: "swc-loader",
         exclude: /node_modules/,
       },
     ],
   },
   plugins: [
     new ModuleFederationPlugin({
-      name: 'host',
+      name: "host",
       remotes: {
         // Point to the local dev server running the remote
-        remoteHeader: 'remoteHeader@http://localhost:3001/remoteEntry.js',
+        remoteHeader: "remoteHeader@http://localhost:3001/remoteEntry.js",
       },
       shared: {
         ...deps,
         react: { singleton: true, requiredVersion: deps.react },
-        'react-dom': { singleton: true, requiredVersion: deps['react-dom'] },
+        "react-dom": { singleton: true, requiredVersion: deps["react-dom"] },
       },
     }),
     new HtmlWebpackPlugin({
-      template: './public/index.html',
+      template: "./public/index.html",
     }),
   ],
 };
-
 ```
 
 #### TypeScript Types Declaration (`apps/host/src/decl.d.ts`)
@@ -465,9 +461,9 @@ module.exports = {
 Provide type definitions for remote modules so TypeScript doesn't throw `Cannot find module` errors.
 
 ```typescript
-declare module 'remoteHeader/Header' {
-  import React from 'react';
-  
+declare module "remoteHeader/Header" {
+  import React from "react";
+
   export interface HeaderProps {
     title?: string;
     user?: { name: string };
@@ -476,14 +472,13 @@ declare module 'remoteHeader/Header' {
   const Header: React.ComponentType<HeaderProps>;
   export default Header;
 }
-
 ```
 
 #### Consuming the Remote (`apps/host/src/App.tsx`)
 
 Wrap the dynamic remote component in `React.lazy` and a robust `ErrorBoundary`.
 
-```tsx
+```js
 import React, { Suspense, lazy } from 'react';
 
 // Lazy-load from the remote entry
@@ -538,8 +533,8 @@ pnpm dev
 
 Turborepo will execute `npm run dev` across all apps in parallel:
 
-* **Remote Header:** Runs at `http://localhost:3001` (Exposes `http://localhost:3001/remoteEntry.js`)
-* **Host Shell:** Runs at `http://localhost:3000` (Fetches remote header assets automatically)
+- **Remote Header:** Runs at `http://localhost:3001` (Exposes `http://localhost:3001/remoteEntry.js`)
+- **Host Shell:** Runs at `http://localhost:3000` (Fetches remote header assets automatically)
 
 ---
 
@@ -608,10 +603,7 @@ Configure pnpm or npm workspaces at the root level.
 {
   "name": "mfe-monorepo",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev --parallel",
@@ -624,7 +616,6 @@ Configure pnpm or npm workspaces at the root level.
     "node": ">=18.0.0"
   }
 }
-
 ```
 
 #### `turbo.json` (Root)
@@ -648,7 +639,6 @@ Configure task caching and execution pipelines. We set `persistent: true` for de
     }
   }
 }
-
 ```
 
 ---
@@ -660,60 +650,59 @@ The Remote application exposes its internal `Header` component for runtime consu
 #### `apps/remote-header/webpack.config.js`
 
 ```javascript
-const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const { ModuleFederationPlugin } = require('webpack').container;
-const deps = require('./package.json').dependencies;
+const path = require("path");
+const HtmlWebpackPlugin = require("html-webpack-plugin");
+const { ModuleFederationPlugin } = require("webpack").container;
+const deps = require("./package.json").dependencies;
 
 module.exports = {
-  entry: './src/index.ts',
-  mode: 'development',
+  entry: "./src/index.ts",
+  mode: "development",
   devServer: {
     port: 3001,
     historyApiFallback: true,
     headers: {
-      'Access-Control-Allow-Origin': '*', // Required for cross-origin dynamic loading
+      "Access-Control-Allow-Origin": "*", // Required for cross-origin dynamic loading
     },
   },
   output: {
-    publicPath: 'auto',
+    publicPath: "auto",
   },
   resolve: {
-    extensions: ['.tsx', '.ts', '.js'],
+    extensions: [".tsx", ".ts", ".js"],
   },
   module: {
     rules: [
       {
         test: /\.(ts|tsx)$/,
-        loader: 'swc-loader', // Fast compilation
+        loader: "swc-loader", // Fast compilation
         exclude: /node_modules/,
       },
     ],
   },
   plugins: [
     new ModuleFederationPlugin({
-      name: 'remoteHeader',
-      filename: 'remoteEntry.js',
+      name: "remoteHeader",
+      filename: "remoteEntry.js",
       exposes: {
-        './Header': './src/Header.tsx', // Expose Header component
+        "./Header": "./src/Header.tsx", // Expose Header component
       },
       shared: {
         ...deps,
         react: { singleton: true, requiredVersion: deps.react },
-        'react-dom': { singleton: true, requiredVersion: deps['react-dom'] },
+        "react-dom": { singleton: true, requiredVersion: deps["react-dom"] },
       },
     }),
     new HtmlWebpackPlugin({
-      template: './public/index.html',
+      template: "./public/index.html",
     }),
   ],
 };
-
 ```
 
 #### `apps/remote-header/src/Header.tsx`
 
-```tsx
+```js
 import React from 'react';
 
 export interface HeaderProps {
@@ -741,24 +730,22 @@ Module Federation requires asynchronous loading of shared dependencies before ex
 `src/index.ts`:
 
 ```typescript
-import('./bootstrap');
+import("./bootstrap");
 export {};
-
 ```
 
 `src/bootstrap.tsx`:
 
-```tsx
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import Header from './Header';
+```js
+import React from "react";
+import { createRoot } from "react-dom/client";
+import Header from "./Header";
 
-const container = document.getElementById('root');
+const container = document.getElementById("root");
 if (container) {
   const root = createRoot(container);
   root.render(<Header title="Standalone Remote Header Mode" />);
 }
-
 ```
 
 ---
@@ -770,52 +757,51 @@ The Host imports `remoteHeader` dynamically at runtime.
 #### `apps/host/webpack.config.js`
 
 ```javascript
-const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const { ModuleFederationPlugin } = require('webpack').container;
-const deps = require('./package.json').dependencies;
+const path = require("path");
+const HtmlWebpackPlugin = require("html-webpack-plugin");
+const { ModuleFederationPlugin } = require("webpack").container;
+const deps = require("./package.json").dependencies;
 
 module.exports = {
-  entry: './src/index.ts',
-  mode: 'development',
+  entry: "./src/index.ts",
+  mode: "development",
   devServer: {
     port: 3000,
     historyApiFallback: true,
   },
   output: {
-    publicPath: 'auto',
+    publicPath: "auto",
   },
   resolve: {
-    extensions: ['.tsx', '.ts', '.js'],
+    extensions: [".tsx", ".ts", ".js"],
   },
   module: {
     rules: [
       {
         test: /\.(ts|tsx)$/,
-        loader: 'swc-loader',
+        loader: "swc-loader",
         exclude: /node_modules/,
       },
     ],
   },
   plugins: [
     new ModuleFederationPlugin({
-      name: 'host',
+      name: "host",
       remotes: {
         // Point to the local dev server running the remote
-        remoteHeader: 'remoteHeader@http://localhost:3001/remoteEntry.js',
+        remoteHeader: "remoteHeader@http://localhost:3001/remoteEntry.js",
       },
       shared: {
         ...deps,
         react: { singleton: true, requiredVersion: deps.react },
-        'react-dom': { singleton: true, requiredVersion: deps['react-dom'] },
+        "react-dom": { singleton: true, requiredVersion: deps["react-dom"] },
       },
     }),
     new HtmlWebpackPlugin({
-      template: './public/index.html',
+      template: "./public/index.html",
     }),
   ],
 };
-
 ```
 
 #### TypeScript Types Declaration (`apps/host/src/decl.d.ts`)
@@ -823,9 +809,9 @@ module.exports = {
 Provide type definitions for remote modules so TypeScript doesn't throw `Cannot find module` errors.
 
 ```typescript
-declare module 'remoteHeader/Header' {
-  import React from 'react';
-  
+declare module "remoteHeader/Header" {
+  import React from "react";
+
   export interface HeaderProps {
     title?: string;
     user?: { name: string };
@@ -834,14 +820,13 @@ declare module 'remoteHeader/Header' {
   const Header: React.ComponentType<HeaderProps>;
   export default Header;
 }
-
 ```
 
 #### Consuming the Remote (`apps/host/src/App.tsx`)
 
 Wrap the dynamic remote component in `React.lazy` and a robust `ErrorBoundary`.
 
-```tsx
+```js
 import React, { Suspense, lazy } from 'react';
 
 // Lazy-load from the remote entry
@@ -896,8 +881,8 @@ pnpm dev
 
 Turborepo will execute `npm run dev` across all apps in parallel:
 
-* **Remote Header:** Runs at `http://localhost:3001` (Exposes `http://localhost:3001/remoteEntry.js`)
-* **Host Shell:** Runs at `http://localhost:3000` (Fetches remote header assets automatically)
+- **Remote Header:** Runs at `http://localhost:3001` (Exposes `http://localhost:3001/remoteEntry.js`)
+- **Host Shell:** Runs at `http://localhost:3000` (Fetches remote header assets automatically)
 
 ---
 

@@ -37,7 +37,6 @@ Create a `db.json` file in your root folder. Each top-level key represents a RES
     { "id": "2", "name": "Bob Smith", "email": "bob@example.com" }
   ]
 }
-
 ```
 
 ---
@@ -52,7 +51,6 @@ Add startup scripts to your `package.json` to configure the port and artificial 
     "server": "json-server db.json --port 5000 --delay 500"
   }
 }
-
 ```
 
 Start the mock server:
@@ -72,21 +70,21 @@ The server will be live at `http://localhost:5000`.
 
 **Standard CRUD Routes**
 
-* `GET    /posts` — Fetch all posts
-* `GET    /posts/1` — Fetch single post by ID
-* `POST   /posts` — Create a post (auto-assigns new `id`)
-* `PUT    /posts/1` — Replace post
-* `PATCH  /posts/1` — Partially update post
-* `DELETE /posts/1` — Delete post
+- `GET    /posts` — Fetch all posts
+- `GET    /posts/1` — Fetch single post by ID
+- `POST   /posts` — Create a post (auto-assigns new `id`)
+- `PUT    /posts/1` — Replace post
+- `PATCH  /posts/1` — Partially update post
+- `DELETE /posts/1` — Delete post
 
 **Filtering, Sorting & Pagination**
 
-* **Filter by value:** `GET /posts?userId=1`
-* **Full-text search:** `GET /posts?q=React`
-* **Sort:** `GET /posts?_sort=views&_order=desc`
-* **Pagination:** `GET /posts?_page=1&_limit=2` (includes `Link` and `X-Total-Count` headers)
-* **Range queries:** `GET /posts?views_gte=100&views_lte=300`
-* **Nested resources:** `GET /posts/1/comments`
+- **Filter by value:** `GET /posts?userId=1`
+- **Full-text search:** `GET /posts?q=React`
+- **Sort:** `GET /posts?_sort=views&_order=desc`
+- **Pagination:** `GET /posts?_page=1&_limit=2` (includes `Link` and `X-Total-Count` headers)
+- **Range queries:** `GET /posts?views_gte=100&views_lte=300`
+- **Nested resources:** `GET /posts/1/comments`
 
 ---
 
@@ -94,14 +92,14 @@ The server will be live at `http://localhost:5000`.
 
 Example showing complete `GET` and `POST` operations against the mock server:
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
-const API_URL = 'http://localhost:5000/posts';
+const API_URL = "http://localhost:5000/posts";
 
 export default function App() {
   const [posts, setPosts] = useState([]);
-  const [title, setTitle] = useState('');
+  const [title, setTitle] = useState("");
   const [loading, setLoading] = useState(false);
 
   // 1. Fetch Posts (GET)
@@ -119,56 +117,69 @@ export default function App() {
     if (!title.trim()) return;
 
     const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         title,
         views: 0,
-        userId: '1',
+        userId: "1",
       }),
     });
 
     const newPost = await response.json();
     setPosts((prev) => [newPost, ...prev]);
-    setTitle('');
+    setTitle("");
   };
 
   // 3. Delete Post (DELETE)
   const handleDelete = async (id) => {
-    await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+    await fetch(`${API_URL}/${id}`, { method: "DELETE" });
     setPosts((prev) => prev.filter((p) => p.id !== id));
   };
 
   return (
-    <div style={{ maxWidth: '480px', margin: '40px auto', fontFamily: 'sans-serif' }}>
+    <div
+      style={{
+        maxWidth: "480px",
+        margin: "40px auto",
+        fontFamily: "sans-serif",
+      }}
+    >
       <h2>Mock Backend Posts</h2>
 
-      <form onSubmit={handleAddPost} style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
+      <form
+        onSubmit={handleAddPost}
+        style={{ display: "flex", gap: "8px", marginBottom: "20px" }}
+      >
         <input
           type="text"
           placeholder="New post title..."
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          style={{ flexGrow: 1, padding: '8px' }}
+          style={{ flexGrow: 1, padding: "8px" }}
         />
-        <button type="submit" style={{ padding: '8px 16px' }}>Add</button>
+        <button type="submit" style={{ padding: "8px 16px" }}>
+          Add
+        </button>
       </form>
 
       {loading ? (
         <p>Loading from mock server...</p>
       ) : (
-        <ul style={{ listStyle: 'none', padding: 0 }}>
+        <ul style={{ listStyle: "none", padding: 0 }}>
           {posts.map((post) => (
             <li
               key={post.id}
               style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                padding: '8px 0',
-                borderBottom: '1px solid #ddd',
+                display: "flex",
+                justifyContent: "space-between",
+                padding: "8px 0",
+                borderBottom: "1px solid #ddd",
               }}
             >
-              <span>{post.title} (👁 {post.views})</span>
+              <span>
+                {post.title} (👁 {post.views})
+              </span>
               <button onClick={() => handleDelete(post.id)}>Delete</button>
             </li>
           ))}
@@ -177,7 +188,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 Your `json-server` guide is a good starting point for building a mock REST API for React development and interview practice. The setup, database structure, CRUD routes, and React integration are clear.
@@ -221,8 +231,7 @@ Your original example has one important weakness: it doesn't check HTTP errors. 
 
 Here is a more robust version:
 
-```jsx
-
+```js
 import { useEffect, useState } from "react";
 
 const API_URL = "http://localhost:5000/posts";
@@ -243,10 +252,9 @@ export default function App() {
         setLoading(true);
         setError("");
 
-        const response = await fetch(
-          `${API_URL}?_sort=id&_order=desc`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`${API_URL}?_sort=id&_order=desc`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error(`HTTP error: ${response.status}`);
@@ -351,9 +359,7 @@ export default function App() {
           {posts.map((post) => (
             <li key={post.id}>
               {post.title}
-              <button onClick={() => handleDelete(post.id)}>
-                Delete
-              </button>
+              <button onClick={() => handleDelete(post.id)}>Delete</button>
             </li>
           ))}
         </ul>
@@ -361,7 +367,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 This is still a learning example. A production application would also need stronger request coordination, authentication, authorization, and backend validation.
@@ -424,11 +429,11 @@ db.json
 
 **Separation of responsibilities:**
 
-* `postApi.js`: API calls and HTTP error handling.
-* `usePosts.js`: loading, error, and data state.
-* `PostList.jsx`: displays posts.
-* `PostForm.jsx`: handles post creation.
-* `PostsPage.jsx`: coordinates the page.
+- `postApi.js`: API calls and HTTP error handling.
+- `usePosts.js`: loading, error, and data state.
+- `PostList.jsx`: displays posts.
+- `PostForm.jsx`: handles post creation.
+- `PostsPage.jsx`: coordinates the page.
 
 **Senior-level takeaway:** `json-server` is useful for frontend development, prototyping, and interview exercises. But it is not a production backend: it does not provide real authentication, authorization, business validation, or production-grade concurrency guarantees.
 
@@ -444,13 +449,12 @@ Use a loading state to track the API request. Display skeleton components while 
 
 There are two common states:
 
-* Initial loading: Show skeleton UI.
-* Background refetching: Keep existing data visible and show a small loading indicator.
+- Initial loading: Show skeleton UI.
+- Background refetching: Keep existing data visible and show a small loading indicator.
 
 **Example:**
 
-```jsx
-
+```js
 import { useEffect, useState } from "react";
 
 function PostSkeleton() {
@@ -471,9 +475,7 @@ function Posts() {
     async function fetchPosts() {
       try {
         setLoading(true);
-        const response = await fetch(
-          "http://localhost:5000/posts"
-        );
+        const response = await fetch("http://localhost:5000/posts");
 
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
@@ -505,22 +507,21 @@ function Posts() {
 
   return (
     <ul>
-      {posts.map(post => (
+      {posts.map((post) => (
         <li key={post.id}>{post.title}</li>
       ))}
     </ul>
   );
 }
-
 ```
 
 **Senior-level considerations:**
 
-* Use CSS animations for skeleton placeholders.
-* Maintain consistent dimensions to reduce layout shifts.
-* Avoid displaying skeletons for extremely fast requests if that causes flicker.
-* Use separate `isLoading` and `isFetching` states when supporting background refetching.
-* Consider TanStack Query for caching and request lifecycle management.
+- Use CSS animations for skeleton placeholders.
+- Maintain consistent dimensions to reduce layout shifts.
+- Avoid displaying skeletons for extremely fast requests if that causes flicker.
+- Use separate `isLoading` and `isFetching` states when supporting background refetching.
+- Consider TanStack Query for caching and request lifecycle management.
 
 ## **2. The user searches for React, then quickly searches for JavaScript. How do you prevent an older response from overwriting the latest results?**
 
@@ -541,8 +542,7 @@ Without protection, the old React response could overwrite the JavaScript result
 
 Cancel the previous request when the search term changes.
 
-```jsx
-
+```js
 import { useEffect, useState } from "react";
 
 function SearchPosts() {
@@ -561,7 +561,7 @@ function SearchPosts() {
       try {
         const response = await fetch(
           `http://localhost:5000/posts?q=${encodeURIComponent(search)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -587,24 +587,23 @@ function SearchPosts() {
     <>
       <input
         value={search}
-        onChange={e => setSearch(e.target.value)}
+        onChange={(e) => setSearch(e.target.value)}
         placeholder="Search posts"
       />
 
-      {posts.map(post => (
+      {posts.map((post) => (
         <p key={post.id}>{post.title}</p>
       ))}
     </>
   );
 }
-
 ```
 
 **Why does this work?**
 
-* `AbortController` cancels the previous fetch when the effect cleans up.
-* `clearTimeout` cancels an outdated scheduled search.
-* The 300 ms debounce avoids unnecessary requests while typing.
+- `AbortController` cancels the previous fetch when the effect cleans up.
+- `clearTimeout` cancels an outdated scheduled search.
+- The 300 ms debounce avoids unnecessary requests while typing.
 
 **Alternative:** Use a request ID or sequence number to ignore stale responses. This is useful when the underlying operation cannot be cancelled.
 
@@ -626,8 +625,7 @@ Use three layers of protection:
 2. Use a synchronous `useRef` guard.
 3. Use backend idempotency for real applications.
 
-```jsx
-
+```js
 import { useRef, useState } from "react";
 
 function AddPost() {
@@ -647,19 +645,16 @@ function AddPost() {
     setSubmitting(true);
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/posts",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            title: title.trim(),
-            views: 0,
-          }),
-        }
-      );
+      const response = await fetch("http://localhost:5000/posts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          title: title.trim(),
+          views: 0,
+        }),
+      });
 
       if (!response.ok) {
         throw new Error("Unable to create post");
@@ -679,18 +674,12 @@ function AddPost() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <input
-        value={title}
-        onChange={e => setTitle(e.target.value)}
-      />
+      <input value={title} onChange={(e) => setTitle(e.target.value)} />
 
-      <button disabled={submitting}>
-        {submitting ? "Adding..." : "Add"}
-      </button>
+      <button disabled={submitting}>{submitting ? "Adding..." : "Add"}</button>
     </form>
   );
 }
-
 ```
 
 **Why useRef instead of only useState?**
@@ -707,11 +696,11 @@ A ref changes synchronously and can act as an immediate request lock.
 
 Consider this situation:
 
-* React sends a POST request.
-* Backend creates the record successfully.
-* Network connection fails before React receives the response.
-* React cannot tell whether the operation succeeded.
-* User clicks Add again.
+- React sends a POST request.
+- Backend creates the record successfully.
+- Network connection fails before React receives the response.
+- React cannot tell whether the operation succeeded.
+- User clicks Add again.
 
 A duplicate record may be created.
 
@@ -768,8 +757,7 @@ If the API fails, the UI and backend become inconsistent.
 
 **Solution: Save the previous state and rollback.**
 
-```jsx
-
+```js
 import { useState } from "react";
 
 function PostList({ initialPosts }) {
@@ -780,15 +768,12 @@ function PostList({ initialPosts }) {
     const previousPosts = posts;
 
     // Optimistic update
-    setPosts(current =>
-      current.filter(post => post.id !== id)
-    );
+    setPosts((current) => current.filter((post) => post.id !== id));
 
     try {
-      const response = await fetch(
-        `http://localhost:5000/posts/${id}`,
-        { method: "DELETE" }
-      );
+      const response = await fetch(`http://localhost:5000/posts/${id}`, {
+        method: "DELETE",
+      });
 
       if (!response.ok) {
         throw new Error("Delete failed");
@@ -804,18 +789,15 @@ function PostList({ initialPosts }) {
     <>
       {error && <p role="alert">{error}</p>}
 
-      {posts.map(post => (
+      {posts.map((post) => (
         <div key={post.id}>
           {post.title}
-          <button onClick={() => handleDelete(post.id)}>
-            Delete
-          </button>
+          <button onClick={() => handleDelete(post.id)}>Delete</button>
         </div>
       ))}
     </>
   );
 }
-
 ```
 
 **Important senior-level edge case:**
@@ -846,18 +828,17 @@ In a real paginated or sorted list, restore the item at its correct position or 
 
 **Problem:**
 
-* User opens page 1.
-* Page 1 request starts.
-* User quickly opens page 2.
-* Page 2 request finishes first.
-* Page 1 request finishes later.
+- User opens page 1.
+- Page 1 request starts.
+- User quickly opens page 2.
+- Page 2 request finishes first.
+- Page 1 request finishes later.
 
 The page 1 response must not overwrite page 2.
 
 **Solution: AbortController with page dependency.**
 
-```jsx
-
+```js
 import { useEffect, useState } from "react";
 
 function PaginatedPosts() {
@@ -871,7 +852,7 @@ function PaginatedPosts() {
       try {
         const response = await fetch(
           `http://localhost:5000/posts?_page=${page}&_limit=5`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -895,25 +876,19 @@ function PaginatedPosts() {
   return (
     <>
       <ul>
-        {posts.map(post => (
+        {posts.map((post) => (
           <li key={post.id}>{post.title}</li>
         ))}
       </ul>
 
-      <button
-        disabled={page === 1}
-        onClick={() => setPage(p => p - 1)}
-      >
+      <button disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
         Previous
       </button>
 
-      <button onClick={() => setPage(p => p + 1)}>
-        Next
-      </button>
+      <button onClick={() => setPage((p) => p + 1)}>Next</button>
     </>
   );
 }
-
 ```
 
 **Alternative: Request sequencing**
@@ -938,16 +913,15 @@ GET /posts?_page=1&_limit=10&userId=1&_sort=views&_order=desc
 
 The backend handles:
 
-* Pagination
-* Filtering
-* Sorting
+- Pagination
+- Filtering
+- Sorting
 
 React maintains the selected page, filter, and sort order.
 
 **Example implementation:**
 
-```jsx
-
+```js
 import { useEffect, useState } from "react";
 
 function Posts() {
@@ -979,10 +953,9 @@ function Posts() {
           params.set("userId", userId);
         }
 
-        const response = await fetch(
-          `http://localhost:5000/posts?${params}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`http://localhost:5000/posts?${params}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Failed to load posts");
@@ -1017,7 +990,7 @@ function Posts() {
     <>
       <select
         value={userId}
-        onChange={e => {
+        onChange={(e) => {
           setUserId(e.target.value);
           setPage(1);
         }}
@@ -1029,7 +1002,7 @@ function Posts() {
 
       <select
         value={sortOrder}
-        onChange={e => {
+        onChange={(e) => {
           setSortOrder(e.target.value);
           setPage(1);
         }}
@@ -1040,14 +1013,11 @@ function Posts() {
 
       {loading && <p>Loading...</p>}
 
-      {posts.map(post => (
+      {posts.map((post) => (
         <p key={post.id}>{post.title}</p>
       ))}
 
-      <button
-        disabled={page <= 1}
-        onClick={() => setPage(p => p - 1)}
-      >
+      <button disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
         Previous
       </button>
 
@@ -1057,28 +1027,27 @@ function Posts() {
 
       <button
         disabled={page >= totalPages}
-        onClick={() => setPage(p => p + 1)}
+        onClick={() => setPage((p) => p + 1)}
       >
         Next
       </button>
     </>
   );
 }
-
 ```
 
 This example uses the `json-server` v0.x query and header conventions discussed earlier. Check the documentation for your installed version before using it.
 
 **Senior-level considerations:**
 
-* Reset the page to 1 when filters change.
-* Debounce text-based search.
-* Cancel stale requests.
-* Handle empty results.
-* Handle deletion of the last record on the last page.
-* Use stable sorting with a secondary key when necessary.
-* Use URL query parameters to preserve shareable filter and pagination state.
-* Use backend-generated total counts rather than assuming the current page length represents the total.
+- Reset the page to 1 when filters change.
+- Debounce text-based search.
+- Cancel stale requests.
+- Handle empty results.
+- Handle deletion of the last record on the last page.
+- Use stable sorting with a secondary key when necessary.
+- Use URL query parameters to preserve shareable filter and pagination state.
+- Use backend-generated total counts rather than assuming the current page length represents the total.
 
 ## **8. How would you handle a 404 response differently from a network failure?**
 
@@ -1100,12 +1069,9 @@ A 404 is an HTTP response from the server. A network failure means the client di
 **Example:**
 
 ```javascript
-
 async function getPost(id) {
   try {
-    const response = await fetch(
-      `http://localhost:5000/posts/${id}`
-    );
+    const response = await fetch(`http://localhost:5000/posts/${id}`);
 
     if (response.status === 404) {
       return {
@@ -1129,7 +1095,6 @@ async function getPost(id) {
     };
   }
 }
-
 ```
 
 **Important:** A 500 response is not a network failure. Fetch resolves with a Response object for HTTP errors, so check `response.ok` or `response.status`.
@@ -1153,9 +1118,7 @@ Retries should depend on the HTTP method and the type of failure.
 **Example: Retry GET with exponential backoff**
 
 ```javascript
-
-const sleep = (ms) =>
-  new Promise(resolve => setTimeout(resolve, ms));
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function fetchWithRetry(url, maxRetries = 3) {
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
@@ -1175,10 +1138,7 @@ async function fetchWithRetry(url, maxRetries = 3) {
         throw new Error(`HTTP ${response.status}`);
       }
 
-      const delay = Math.min(
-        1000 * 2 ** attempt,
-        8000
-      );
+      const delay = Math.min(1000 * 2 ** attempt, 8000);
 
       await sleep(delay);
     } catch (error) {
@@ -1191,25 +1151,21 @@ async function fetchWithRetry(url, maxRetries = 3) {
         throw error;
       }
 
-      const delay = Math.min(
-        1000 * 2 ** attempt,
-        8000
-      );
+      const delay = Math.min(1000 * 2 ** attempt, 8000);
 
       await sleep(delay);
     }
   }
 }
-
 ```
 
 This is a simplified GET retry example. A production retry utility should also support:
 
-* Random jitter to prevent many clients retrying simultaneously.
-* `Retry-After` for HTTP 429 and applicable 503 responses.
-* Request cancellation during backoff.
-* A maximum elapsed time.
-* Clear classification of network and HTTP errors.
+- Random jitter to prevent many clients retrying simultaneously.
+- `Retry-After` for HTTP 429 and applicable 503 responses.
+- Request cancellation during backoff.
+- A maximum elapsed time.
+- Clear classification of network and HTTP errors.
 
 **What about POST?**
 
@@ -1254,15 +1210,12 @@ Production backend
 `src/api/postApi.js`
 
 ```javascript
-
 const API_URL = import.meta.env.VITE_API_URL;
 
 export async function getPosts(params = {}) {
   const query = new URLSearchParams(params);
 
-  const response = await fetch(
-    `${API_URL}/posts?${query}`
-  );
+  const response = await fetch(`${API_URL}/posts?${query}`);
 
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`);
@@ -1296,7 +1249,6 @@ export async function deletePost(id) {
     throw new Error(`HTTP ${response.status}`);
   }
 }
-
 ```
 
 **Step 2: Configure environment variables**
@@ -1319,9 +1271,7 @@ VITE_API_URL=https://api.example.com
 import { getPosts } from "./api/postApi";
 
 useEffect(() => {
-  getPosts()
-    .then(setPosts)
-    .catch(console.error);
+  getPosts().then(setPosts).catch(console.error);
 }, []);
 ```
 

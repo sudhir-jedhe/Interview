@@ -8,20 +8,19 @@ It prevents expensive computations from running on every single render unless on
 
 `useMemo` takes two arguments: a calculation function and a dependency array.
 
-```tsx
-import { useMemo } from 'react';
+```js
+import { useMemo } from "react";
 
 const cachedValue = useMemo(() => {
   // 1. Expensive calculation logic
   return computeExpensiveValue(a, b);
 }, [a, b]); // 2. Dependency array
-
 ```
 
-* **On initial render:** React calls the calculation function and returns its result.
-* **On subsequent renders:**
-* If dependencies (`a` or `b`) **have not changed**, React skips the function and returns the cached result from the previous render.
-* If dependencies **have changed**, React re-runs the calculation function and caches the new result.
+- **On initial render:** React calls the calculation function and returns its result.
+- **On subsequent renders:**
+- If dependencies (`a` or `b`) **have not changed**, React skips the function and returns the cached result from the previous render.
+- If dependencies **have changed**, React re-runs the calculation function and caches the new result.
 
 ---
 
@@ -31,8 +30,8 @@ const cachedValue = useMemo(() => {
 
 If you have an operation that processes large arrays or performs heavy filtering/sorting, wrapping it in `useMemo` keeps your component responsive.
 
-```tsx
-import { useState, useMemo } from 'react';
+```js
+import { useState, useMemo } from "react";
 
 function ProductList({ products, filterText }) {
   const [count, setCount] = useState(0);
@@ -52,7 +51,6 @@ function ProductList({ products, filterText }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -63,14 +61,14 @@ In JavaScript, `{}` or `[]` creates a **new object reference** in memory on ever
 
 Wrapping the object in `useMemo` preserves its reference across renders:
 
-```tsx
-import { useMemo } from 'react';
+```js
+import { useMemo } from "react";
 
 function Dashboard({ userId, theme }) {
   // ✅ Keeps the same object reference in memory unless `theme` changes
   const chartOptions = useMemo(() => {
     return {
-      color: theme === 'dark' ? '#fff' : '#000',
+      color: theme === "dark" ? "#fff" : "#000",
       showGrid: true,
     };
   }, [theme]);
@@ -78,7 +76,6 @@ function Dashboard({ userId, theme }) {
   // HeavyChart wrapped in React.memo will now skip re-renders if `userId` changes!
   return <HeavyChart options={chartOptions} />;
 }
-
 ```
 
 ---
@@ -132,8 +129,8 @@ Here is a comprehensive breakdown of its API, usage patterns, and troubleshootin
 
 ### `const cachedValue = useMemo(calculateValue, dependencies)`
 
-* **`calculateValue`**: A function that calculates the value you want to cache. It should take no arguments, be **pure** (return the exact same output given the same inputs), and return any type of value. React will call this function during initial render.
-* **`dependencies`**: An array of all reactive values (props, state, and local variables) referenced inside `calculateValue`.
+- **`calculateValue`**: A function that calculates the value you want to cache. It should take no arguments, be **pure** (return the exact same output given the same inputs), and return any type of value. React will call this function during initial render.
+- **`dependencies`**: An array of all reactive values (props, state, and local variables) referenced inside `calculateValue`.
 
 **Returns:**
 On initial render, it returns the result of calling `calculateValue`. On subsequent renders, it will either return the already cached value from the last render (if dependencies haven't changed) or call `calculateValue` again and return the new result.
@@ -146,54 +143,54 @@ On initial render, it returns the result of calling `calculateValue`. On subsequ
 
 If you are filtering or transforming a massive dataset, you can wrap the calculation in `useMemo` so it only runs when the data or search query actually changes.
 
-```jsx
-import { useState, useMemo } from 'react';
+```js
+import { useState, useMemo } from "react";
 
 function TodoList({ todos, filter }) {
   // This expensive filter will ONLY re-run if 'todos' or 'filter' changes.
   // Typing in an unrelated local input will not trigger this calculation.
   const visibleTodos = useMemo(() => {
-    console.log('Calculating expensive filtered todos...');
-    return todos.filter(todo => todo.status === filter);
+    console.log("Calculating expensive filtered todos...");
+    return todos.filter((todo) => todo.status === filter);
   }, [todos, filter]);
 
   return (
     <ul>
-      {visibleTodos.map(todo => <li key={todo.id}>{todo.text}</li>)}
+      {visibleTodos.map((todo) => (
+        <li key={todo.id}>{todo.text}</li>
+      ))}
     </ul>
   );
 }
-
 ```
 
 ### Skipping re-rendering of components
 
 Just like `useCallback` caches function references, `useMemo` can cache **object references**. When you pass an object prop to a child component wrapped in `React.memo`, you must memoize that object, or a new object literal (`{}`), created on every render, will break memoization.
 
-```jsx
-import { useMemo, memo } from 'react';
+```js
+import { useMemo, memo } from "react";
 
 const Chart = memo(function Chart({ data }) {
   return <div>Rendering heavy chart...</div>;
 });
 
 function ParentComponent({ userId }) {
-  // Without useMemo, this object is recreated every render, 
+  // Without useMemo, this object is recreated every render,
   // forcing the memoized Chart component to re-render needlessly.
   const chartConfig = useMemo(() => {
-    return { theme: 'dark', endpoint: `/api/users/${userId}/stats` };
+    return { theme: "dark", endpoint: `/api/users/${userId}/stats` };
   }, [userId]);
 
   return <Chart data={chartConfig} />;
 }
-
 ```
 
 ### Preventing an Effect from firing too often
 
 If your `useEffect` depends on an object or array, placing that object directly in the dependency array will cause the Effect to re-run on every render (because object references change every time). You can use `useMemo` to stabilize the object reference.
 
-```jsx
+```js
 function ShippingModal({ address }) {
   // Stabilize the options object so the Effect doesn't infinite loop
   const shippingOptions = useMemo(() => {
@@ -204,7 +201,6 @@ function ShippingModal({ address }) {
     analytics.logShippingView(shippingOptions);
   }, [shippingOptions]); // Safe to use as a dependency now
 }
-
 ```
 
 ### Memoizing a dependency of another Hook
@@ -215,11 +211,10 @@ If you have a custom Hook or another Hook that depends on a calculated object or
 
 While `useCallback` is designed specifically for caching functions, `useMemo` can actually achieve the exact same result. In fact, under the hood, `useCallback(fn, deps)` is strictly equivalent to `useMemo(() => fn, deps)`.
 
-```jsx
+```js
 // These two lines do the exact same thing:
 const handleClick = useCallback(() => doSomething(id), [id]);
 const handleClick = useMemo(() => () => doSomething(id), [id]);
-
 ```
 
 ---
@@ -235,17 +230,19 @@ const handleClick = useMemo(() => () => doSomething(id), [id]);
 
 **Cause:** You used curly braces `{}` inside your arrow function without an explicit `return` statement. In JavaScript arrow functions, `{}` signifies a function block, not an object literal, unless wrapped in parentheses.
 
-```jsx
+```js
 // ❌ BAD: Returns undefined because {} is treated as a function body
-const badObj = useMemo(() => { 
-  name: 'John' 
+const badObj = useMemo(() => {
+  name: "John";
 }, []);
 
 // ✅ GOOD: Wrap the object literal in parentheses
-const goodObj = useMemo(() => ({ 
-  name: 'John' 
-}), []);
-
+const goodObj = useMemo(
+  () => ({
+    name: "John",
+  }),
+  [],
+);
 ```
 
 ### Every time my component renders, the calculation in `useMemo` re-runs

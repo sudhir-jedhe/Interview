@@ -20,7 +20,7 @@ This is one of the most common **Senior React / Frontend System Design** intervi
 
 ✅ Virtualization Ready
 
-***
+---
 
 # Architecture
 
@@ -43,7 +43,7 @@ Append Results
 Render List
 ```
 
-***
+---
 
 # API Response
 
@@ -60,13 +60,13 @@ interface UsersResponse {
 }
 ```
 
-***
+---
 
 # Custom Hook
 
 ## useInfiniteScroll.ts
 
-```tsx
+```js
 import {
   useCallback,
   useEffect,
@@ -182,13 +182,13 @@ export function useInfiniteScroll<T>(
 }
 ```
 
-***
+---
 
 # Mock API
 
 ## api.ts
 
-```tsx
+```js
 export async function fetchUsers(
   page: number
 ) {
@@ -224,94 +224,56 @@ export async function fetchUsers(
 }
 ```
 
-***
+---
 
 # Infinite Scroll Component
 
 ## UsersList.tsx
 
-```tsx
-import {
-  useInfiniteScroll,
-} from "./useInfiniteScroll";
+```js
+import { useInfiniteScroll } from "./useInfiniteScroll";
 
-import { fetchUsers }
-  from "./api";
+import { fetchUsers } from "./api";
 
 export default function UsersList() {
-  const {
-    items,
-    loading,
-    error,
-    hasMore,
-    lastElementRef,
-  } =
-    useInfiniteScroll(
-      fetchUsers
-    );
+  const { items, loading, error, hasMore, lastElementRef } =
+    useInfiniteScroll(fetchUsers);
 
   return (
     <div className="container">
-      <h2>
-        Infinite Scroll
-      </h2>
+      <h2>Infinite Scroll</h2>
 
       <ul>
-        {items.map(
-          (
-            user,
-            index
-          ) => {
-            const isLast =
-              index ===
-              items.length - 1;
+        {items.map((user, index) => {
+          const isLast = index === items.length - 1;
 
-            return (
-              <li
-                key={
-                  user.id
-                }
-                ref={
-                  isLast
-                    ? lastElementRef
-                    : null
-                }
-                className="user"
-              >
-                {
-                  user.name
-                }
-              </li>
-            );
-          }
-        )}
+          return (
+            <li
+              key={user.id}
+              ref={isLast ? lastElementRef : null}
+              className="user"
+            >
+              {user.name}
+            </li>
+          );
+        })}
       </ul>
 
-      {loading && (
-        <p>
-          Loading...
-        </p>
-      )}
+      {loading && <p>Loading...</p>}
 
-      {error && (
-        <p>{error}</p>
-      )}
+      {error && <p>{error}</p>}
 
-      {!hasMore && (
-        <p>
-          End of List
-        </p>
-      )}
+      {!hasMore && <p>End of List</p>}
     </div>
   );
 }
 ```
 
-***
+---
 
 # App.tsx
 
-```tsx
+```js
 import UsersList from "./UsersList";
 
 export default function App() {
@@ -319,7 +281,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # CSS
 
@@ -337,39 +299,35 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # Production Version Improvements
 
 ## 1. Prevent Duplicate Calls
 
-```tsx
-const fetchingRef =
-  useRef(false);
+```js
+const fetchingRef = useRef(false);
 
-if (fetchingRef.current)
-  return;
+if (fetchingRef.current) return;
 
 fetchingRef.current = true;
 ```
 
-***
+---
 
 ## 2. AbortController
 
-```tsx
-const controller =
-  new AbortController();
+```js
+const controller = new AbortController();
 
 fetch(url, {
-  signal:
-    controller.signal,
+  signal: controller.signal,
 });
 ```
 
 Cancel when component unmounts.
 
-***
+---
 
 ## 3. Virtualisation
 
@@ -385,57 +343,50 @@ Use:
 npm install react-window
 ```
 
-```tsx
+```js
 <FixedSizeList />
 ```
 
 Render only visible rows.
 
-***
+---
 
 ## 4. React Query Infinite Query
 
 Production approach:
 
-```tsx
+```js
 useInfiniteQuery({
   queryKey: ["users"],
-  queryFn:
-    fetchUsers,
-  getNextPageParam:
-    lastPage =>
-      lastPage.page <
-      lastPage.totalPages
-        ? lastPage.page + 1
-        : undefined,
+  queryFn: fetchUsers,
+  getNextPageParam: (lastPage) =>
+    lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
 });
 ```
 
 Benefits:
 
-* Cache
-* Retry
-* Background refresh
-* Deduplication
-* Optimistic updates
+- Cache
+- Retry
+- Background refresh
+- Deduplication
+- Optimistic updates
 
-***
+---
 
 # Senior Frontend Interview Discussion
 
 ### Why not use Scroll Event?
 
-```tsx
-window.addEventListener(
-  "scroll"
-);
+```js
+window.addEventListener("scroll");
 ```
 
 Problems:
 
-* Fires frequently
-* Expensive calculations
-* Layout thrashing
+- Fires frequently
+- Expensive calculations
+- Layout thrashing
 
 ### Why use IntersectionObserver?
 
@@ -447,7 +398,7 @@ Problems:
 
 ✅ Less CPU usage
 
-***
+---
 
 # Complexity
 
@@ -465,7 +416,7 @@ Render = O(visible items)
 Memory = O(visible items)
 ```
 
-***
+---
 
 # Interview-Level Architecture
 
@@ -501,7 +452,7 @@ Below is a **production-ready Infinite Scroll Pagination implementation in React
 ✅ TypeScript  
 ✅ Virtualisation Ready
 
-***
+---
 
 # Folder Structure
 
@@ -520,7 +471,7 @@ src/
 └── styles.css
 ```
 
-***
+---
 
 # types/user.ts
 
@@ -538,7 +489,7 @@ export interface PaginatedResponse<T> {
 }
 ```
 
-***
+---
 
 # services/userService.ts
 
@@ -549,44 +500,22 @@ import { PaginatedResponse, User } from "../types/user";
 
 export async function fetchUsers(
   page: number,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ): Promise<PaginatedResponse<User>> {
-  await new Promise((resolve) =>
-    setTimeout(resolve, 1000)
-  );
+  await new Promise((resolve) => setTimeout(resolve, 1000));
 
   if (signal?.aborted) {
-    throw new DOMException(
-      "Aborted",
-      "AbortError"
-    );
+    throw new DOMException("Aborted", "AbortError");
   }
 
   const PAGE_SIZE = 20;
   const TOTAL_PAGES = 10;
 
-  const users: User[] = Array.from(
-    { length: PAGE_SIZE },
-    (_, index) => ({
-      id:
-        (page - 1) *
-          PAGE_SIZE +
-        index +
-        1,
-      name: `User ${
-        (page - 1) *
-          PAGE_SIZE +
-        index +
-        1
-      }`,
-      email: `user${
-        (page - 1) *
-          PAGE_SIZE +
-        index +
-        1
-      }@example.com`,
-    })
-  );
+  const users: User[] = Array.from({ length: PAGE_SIZE }, (_, index) => ({
+    id: (page - 1) * PAGE_SIZE + index + 1,
+    name: `User ${(page - 1) * PAGE_SIZE + index + 1}`,
+    email: `user${(page - 1) * PAGE_SIZE + index + 1}@example.com`,
+  }));
 
   return {
     data: users,
@@ -596,17 +525,12 @@ export async function fetchUsers(
 }
 ```
 
-***
+---
 
 # hooks/useInfiniteScroll.ts
 
 ```ts
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface InfiniteResponse<T> {
   data: T[];
@@ -617,90 +541,56 @@ interface InfiniteResponse<T> {
 export function useInfiniteScroll<T>(
   fetchFunction: (
     page: number,
-    signal?: AbortSignal
-  ) => Promise<InfiniteResponse<T>>
+    signal?: AbortSignal,
+  ) => Promise<InfiniteResponse<T>>,
 ) {
-  const [items, setItems] =
-    useState<T[]>([]);
+  const [items, setItems] = useState<T[]>([]);
 
-  const [page, setPage] =
-    useState(1);
+  const [page, setPage] = useState(1);
 
-  const [loading, setLoading] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const [error, setError] =
-    useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const [hasMore, setHasMore] =
-    useState(true);
+  const [hasMore, setHasMore] = useState(true);
 
-  const observerRef =
-    useRef<IntersectionObserver>();
+  const observerRef = useRef<IntersectionObserver>();
 
-  const fetchingRef =
-    useRef(false);
+  const fetchingRef = useRef(false);
 
-  const controllerRef =
-    useRef<AbortController>();
+  const controllerRef = useRef<AbortController>();
 
-  const loadPage =
-    useCallback(async () => {
-      if (
-        fetchingRef.current ||
-        !hasMore
-      ) {
-        return;
+  const loadPage = useCallback(async () => {
+    if (fetchingRef.current || !hasMore) {
+      return;
+    }
+
+    fetchingRef.current = true;
+
+    controllerRef.current?.abort();
+
+    const controller = new AbortController();
+
+    controllerRef.current = controller;
+
+    try {
+      setLoading(true);
+      setError(null);
+
+      const response = await fetchFunction(page, controller.signal);
+
+      setItems((prev) => [...prev, ...response.data]);
+
+      setHasMore(response.page < response.totalPages);
+    } catch (error: any) {
+      if (error.name !== "AbortError") {
+        setError("Failed to fetch data");
       }
-
-      fetchingRef.current = true;
-
-      controllerRef.current?.abort();
-
-      const controller =
-        new AbortController();
-
-      controllerRef.current =
-        controller;
-
-      try {
-        setLoading(true);
-        setError(null);
-
-        const response =
-          await fetchFunction(
-            page,
-            controller.signal
-          );
-
-        setItems(prev => [
-          ...prev,
-          ...response.data,
-        ]);
-
-        setHasMore(
-          response.page <
-            response.totalPages
-        );
-      } catch (error: any) {
-        if (
-          error.name !==
-          "AbortError"
-        ) {
-          setError(
-            "Failed to fetch data"
-          );
-        }
-      } finally {
-        fetchingRef.current =
-          false;
-        setLoading(false);
-      }
-    }, [
-      page,
-      hasMore,
-      fetchFunction,
-    ]);
+    } finally {
+      fetchingRef.current = false;
+      setLoading(false);
+    }
+  }, [page, hasMore, fetchFunction]);
 
   useEffect(() => {
     loadPage();
@@ -712,54 +602,33 @@ export function useInfiniteScroll<T>(
     };
   }, []);
 
-  const lastElementRef =
-    useCallback(
-      (
-        node: HTMLElement | null
-      ) => {
-        if (
-          loading ||
-          !hasMore
-        ) {
-          return;
-        }
+  const lastElementRef = useCallback(
+    (node: HTMLElement | null) => {
+      if (loading || !hasMore) {
+        return;
+      }
 
-        if (
-          observerRef.current
-        ) {
-          observerRef.current.disconnect();
-        }
+      if (observerRef.current) {
+        observerRef.current.disconnect();
+      }
 
-        observerRef.current =
-          new IntersectionObserver(
-            entries => {
-              if (
-                entries[0]
-                  .isIntersecting
-              ) {
-                setPage(
-                  prev =>
-                    prev + 1
-                );
-              }
-            },
-            {
-              rootMargin:
-                "100px",
-            }
-          );
+      observerRef.current = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) {
+            setPage((prev) => prev + 1);
+          }
+        },
+        {
+          rootMargin: "100px",
+        },
+      );
 
-        if (node) {
-          observerRef.current.observe(
-            node
-          );
-        }
-      },
-      [
-        loading,
-        hasMore,
-      ]
-    );
+      if (node) {
+        observerRef.current.observe(node);
+      }
+    },
+    [loading, hasMore],
+  );
 
   const retry = () => {
     setError(null);
@@ -777,11 +646,11 @@ export function useInfiniteScroll<T>(
 }
 ```
 
-***
+---
 
 # components/UserCard.tsx
 
-```tsx
+```js
 import { User } from "../types/user";
 
 interface Props {
@@ -800,11 +669,11 @@ export default function UserCard({
 }
 ```
 
-***
+---
 
 # components/UserList.tsx
 
-```tsx
+```js
 import UserCard from "./UserCard";
 import { useInfiniteScroll } from "../hooks/useInfiniteScroll";
 import { fetchUsers } from "../services/userService";
@@ -886,11 +755,11 @@ export default function UserList() {
 }
 ```
 
-***
+---
 
 # App.tsx
 
-```tsx
+```js
 import UserList from "./components/UserList";
 import "./styles.css";
 
@@ -903,14 +772,13 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # styles.css
 
 ```css
 body {
-  font-family: Arial,
-    sans-serif;
+  font-family: Arial, sans-serif;
   background: #f5f5f5;
 }
 
@@ -940,7 +808,7 @@ button {
 }
 ```
 
-***
+---
 
 # Senior Frontend Interview Enhancements
 
@@ -952,7 +820,7 @@ If this comes up in an interview, mention additional production improvements:
 npm install react-window
 ```
 
-```tsx
+```js
 <FixedSizeList />
 ```
 
@@ -962,23 +830,20 @@ For:
 100,000+ records
 ```
 
-***
+---
 
 ### React Query Version
 
-```tsx
+```js
 useInfiniteQuery({
   queryKey: ["users"],
   queryFn: fetchUsers,
-  getNextPageParam: lastPage =>
-    lastPage.page <
-    lastPage.totalPages
-      ? lastPage.page + 1
-      : undefined,
+  getNextPageParam: (lastPage) =>
+    lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
 });
 ```
 
-***
+---
 
 ### Optimisations
 
@@ -995,7 +860,7 @@ useInfiniteQuery({
 ✅ Analytics Tracking
 ```
 
-***
+---
 
 # Complexity
 

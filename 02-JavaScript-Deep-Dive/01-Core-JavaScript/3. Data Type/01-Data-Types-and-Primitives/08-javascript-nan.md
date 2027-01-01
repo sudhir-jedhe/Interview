@@ -4,7 +4,6 @@ Despite its name ("Not-a-Number"), the `typeof` `NaN` is actually `"number"`:
 
 ```javascript
 console.log(typeof NaN); // Output: "number"
-
 ```
 
 ---
@@ -24,19 +23,17 @@ console.log(Math.sqrt(-1)); // Output: NaN
 
 // Example 3: Subtracting non-numeric strings
 console.log("hello" - "world"); // Output: NaN
-
 ```
 
 ### B. Failed Type Conversions
 
 ```javascript
 // Example 1: Parsing non-numeric strings
-console.log(Number("abc"));      // Output: NaN
-console.log(parseInt("hello"));  // Output: NaN
+console.log(Number("abc")); // Output: NaN
+console.log(parseInt("hello")); // Output: NaN
 
 // Example 2: Math operations with undefined
-console.log(5 + undefined);      // Output: NaN
-
+console.log(5 + undefined); // Output: NaN
 ```
 
 ---
@@ -46,10 +43,9 @@ console.log(5 + undefined);      // Output: NaN
 `NaN` is the **only value in JavaScript that is not equal to itself**. Neither loose equality (`==`) nor strict equality (`===`) will evaluate to `true` when comparing `NaN` to anything, including another `NaN`.
 
 ```javascript
-console.log(NaN === NaN);        // Output: false
-console.log(NaN == NaN);         // Output: false
+console.log(NaN === NaN); // Output: false
+console.log(NaN == NaN); // Output: false
 console.log(Number.NaN === NaN); // Output: false
-
 ```
 
 ---
@@ -63,13 +59,12 @@ Because equality comparisons (`===`) fail, checking for `NaN` requires specific 
 `Number.isNaN()` checks whether a value is **strictly `NaN**` without converting types.
 
 ```javascript
-console.log(Number.isNaN(NaN));         // Output: true
-console.log(Number.isNaN(0 / 0));       // Output: true
+console.log(Number.isNaN(NaN)); // Output: true
+console.log(Number.isNaN(0 / 0)); // Output: true
 
 // Non-NaN values return false (even invalid numeric strings)
-console.log(Number.isNaN("hello"));     // Output: false
-console.log(Number.isNaN(undefined));   // Output: false
-
+console.log(Number.isNaN("hello")); // Output: false
+console.log(Number.isNaN(undefined)); // Output: false
 ```
 
 ### B. The Global `isNaN()` (Legacy / Coercive)
@@ -77,10 +72,9 @@ console.log(Number.isNaN(undefined));   // Output: false
 The global `isNaN()` function converts the argument to a number **first** before checking. This causes unexpected false positives.
 
 ```javascript
-console.log(isNaN(NaN));        // Output: true
-console.log(isNaN("hello"));    // Output: true  (Coerces "hello" to NaN first!)
-console.log(isNaN(undefined));  // Output: true  (Coerces undefined to NaN first!)
-
+console.log(isNaN(NaN)); // Output: true
+console.log(isNaN("hello")); // Output: true  (Coerces "hello" to NaN first!)
+console.log(isNaN(undefined)); // Output: true  (Coerces undefined to NaN first!)
 ```
 
 ### C. Self-Comparison Trick (`x !== x`)
@@ -92,10 +86,9 @@ function isItNaN(val) {
   return val !== val;
 }
 
-console.log(isItNaN(NaN));     // Output: true
-console.log(isItNaN(123));     // Output: false
+console.log(isItNaN(NaN)); // Output: true
+console.log(isItNaN(123)); // Output: false
 console.log(isItNaN("hello")); // Output: false
-
 ```
 
 ---
@@ -105,10 +98,9 @@ console.log(isItNaN("hello")); // Output: false
 When `NaN` is used in any arithmetic operation, the result will almost always propagate to `NaN`:
 
 ```javascript
-console.log(5 + NaN);      // Output: NaN
-console.log(10 * NaN);     // Output: NaN
-console.log("hello" / 2);  // Output: NaN
-
+console.log(5 + NaN); // Output: NaN
+console.log(10 * NaN); // Output: NaN
+console.log("hello" / 2); // Output: NaN
 ```
 
 **The One Exception (Exponentiation with 0):**
@@ -116,7 +108,6 @@ In IEEE 754 arithmetic standards, raising any base to the power of `0` returns `
 
 ```javascript
 console.log(NaN ** 0); // Output: 1
-
 ```
 
 ---
@@ -130,7 +121,7 @@ console.log(NaN ** 0); // Output: 1
 | **Best Way to Test** | `Number.isNaN(val)`                            |
 | **Falsy Value?**     | Yes, `NaN` is falsy (`Boolean(NaN) === false`) |
 
-********************
+---
 
 # **3.7.1. JavaScript **`NaN`
 
@@ -446,10 +437,10 @@ if (Number.isNaN(value)) {
 | `Number.isNaN()` | True                   | False                  | False               | False                  |
 
 ```javascript
-console.log(Number.isNaN(NaN));       // true
+console.log(Number.isNaN(NaN)); // true
 console.log(Number.isNaN(undefined)); // false
-console.log(Number.isNaN(null));      // false
-console.log(Number.isNaN(Infinity));  // false
+console.log(Number.isNaN(null)); // false
+console.log(Number.isNaN(Infinity)); // false
 ```
 
 ## **8. Important JavaScript edge cases**
@@ -501,7 +492,7 @@ One important edge case:
 ```javascript
 const data = {
   price: NaN,
-  quantity: 10
+  quantity: 10,
 };
 
 console.log(JSON.stringify(data));
@@ -517,7 +508,7 @@ console.log(JSON.stringify([NaN]));
 
 **Scenario:** You are building a financial application where users enter an investment amount and expected return rate. Invalid input must not produce misleading calculations or break the UI.
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function InvestmentCalculator() {
@@ -533,9 +524,7 @@ function InvestmentCalculator() {
     Number.isFinite(investment) &&
     Number.isFinite(interestRate);
 
-  const result = isValid
-    ? investment * (interestRate / 100)
-    : null;
+  const result = isValid ? investment * (interestRate / 100) : null;
 
   return (
     <div>
@@ -545,14 +534,14 @@ function InvestmentCalculator() {
         type="number"
         placeholder="Investment amount"
         value={amount}
-        onChange={event => setAmount(event.target.value)}
+        onChange={(event) => setAmount(event.target.value)}
       />
 
       <input
         type="number"
         placeholder="Expected return (%)"
         value={rate}
-        onChange={event => setRate(event.target.value)}
+        onChange={(event) => setRate(event.target.value)}
       />
 
       {result !== null ? (
@@ -601,10 +590,10 @@ function isValidNumber(value) {
   return typeof value === "number" && Number.isFinite(value);
 }
 
-console.log(isValidNumber(100));      // true
-console.log(isValidNumber(NaN));      // false
+console.log(isValidNumber(100)); // true
+console.log(isValidNumber(NaN)); // false
 console.log(isValidNumber(Infinity)); // false
-console.log(isValidNumber("100"));    // false
+console.log(isValidNumber("100")); // false
 ```
 
 **Q6. What is the difference between **`Number.isNaN()`** and **`Number.isFinite()`**?**

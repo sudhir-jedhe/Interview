@@ -6,7 +6,7 @@ Reading or writing DOM state via refs when the same thing could be expressed wit
 
 A callback ref (`ref={(el) => {...}}`) is invoked by React with the DOM node (or class instance) when it's attached, and called again with `null` when it's detached (unmount, or the ref itself changes identity between renders). This makes callback refs useful for tracking dynamic collections of elements (e.g., a list of item refs keyed by id) where a single ref object wouldn't work, since you need per-item ref slots:
 
-```jsx
+```js
 function List({ items }) {
   const itemRefs = useRef([]);
   itemRefs.current = []; // reset every render so removed items don't leave stale entries

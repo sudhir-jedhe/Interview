@@ -1,6 +1,6 @@
 # 03-ref-accessed-before-mount
 
-```tsx
+```js
 function VideoPlayer({ src }: { src: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 

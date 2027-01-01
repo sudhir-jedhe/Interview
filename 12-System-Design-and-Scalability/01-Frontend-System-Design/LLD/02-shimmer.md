@@ -22,24 +22,18 @@ A Shimmer effect is achieved by animating a semi-transparent linear gradient acr
 }
 
 .shimmer-base {
-  background: linear-gradient(
-    90deg,
-    #e0e0e0 25%,
-    #f5f5f5 50%,
-    #e0e0e0 75%
-  );
+  background: linear-gradient(90deg, #e0e0e0 25%, #f5f5f5 50%, #e0e0e0 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite linear;
   border-radius: 4px;
 }
-
 ```
 
 ### B. Primitives Construction Kit (`SkeletonPrimitives.tsx`)
 
 Rather than creating monolithic skeletons, build **composable atomic primitives** (`SkeletonText`, `SkeletonRect`, `SkeletonCircle`).
 
-```tsx
+```js
 import React from 'react';
 import './shimmer.css';
 
@@ -89,34 +83,47 @@ Skeletons must be specialized into **domain-specific composites** mirroring targ
 
 ### A. Card Skeleton
 
-```tsx
+```js
 export const CardSkeleton = () => (
-  <div style={{ border: '1px solid #eee', padding: '16px', borderRadius: '8px', width: '300px' }}>
-    <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '12px' }}>
+  <div
+    style={{
+      border: "1px solid #eee",
+      padding: "16px",
+      borderRadius: "8px",
+      width: "300px",
+    }}
+  >
+    <div
+      style={{
+        display: "flex",
+        gap: "12px",
+        alignItems: "center",
+        marginBottom: "12px",
+      }}
+    >
       <SkeletonCircle size={48} />
       <div style={{ flex: 1 }}>
         <SkeletonRect height="16px" width="70%" />
-        <div style={{ height: '6px' }} />
+        <div style={{ height: "6px" }} />
         <SkeletonRect height="12px" width="40%" />
       </div>
     </div>
     <SkeletonText lines={2} />
   </div>
 );
-
 ```
 
 ### B. Table Skeleton
 
-```tsx
+```js
 export const TableSkeleton = ({ rows = 5, cols = 4 }) => (
-  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+  <table style={{ width: "100%", borderCollapse: "collapse" }}>
     <tbody>
       {Array.from({ length: rows }).map((_, r) => (
-        <tr key={r} style={{ borderBottom: '1px solid #eee' }}>
+        <tr key={r} style={{ borderBottom: "1px solid #eee" }}>
           {Array.from({ length: cols }).map((_, c) => (
-            <td key={c} style={{ padding: '12px' }}>
-              <SkeletonRect height="18px" width={c === 0 ? '80%' : '50%'} />
+            <td key={c} style={{ padding: "12px" }}>
+              <SkeletonRect height="18px" width={c === 0 ? "80%" : "50%"} />
             </td>
           ))}
         </tr>
@@ -124,18 +131,16 @@ export const TableSkeleton = ({ rows = 5, cols = 4 }) => (
     </tbody>
   </table>
 );
-
 ```
 
 ### C. Input & Button Indicator
 
 For buttons and inputs, replace text with an inline shimmer bar rather than a full spinner to preserve button dimensions.
 
-```tsx
-export const ButtonSkeleton = ({ width = '120px', height = '36px' }) => (
+```js
+export const ButtonSkeleton = ({ width = "120px", height = "36px" }) => (
   <SkeletonRect width={width} height={height} borderRadius="6px" />
 );
-
 ```
 
 ---
@@ -149,7 +154,6 @@ export const ButtonSkeleton = ({ width = '120px', height = '36px' }) => (
 const [isLoading, setIsLoading] = useState(false);
 const [isError, setIsError] = useState(false);
 const [data, setData] = useState(null);
-
 ```
 
 ### Recommended: Tagged Union / Discriminated Types
@@ -194,7 +198,6 @@ Layout shift occurs when the rendered element has a different height or aspect r
   aspect-ratio: 16 / 9;
   width: 100%;
 }
-
 ```
 
 ### B. Preventing Flash of Loading State (Flicker)
@@ -203,12 +206,12 @@ If an API request resolves in 30ms, rendering a skeleton for 30ms creates a jarr
 
 ```typescript
 // useSmoothLoading.ts
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 
 export function useSmoothLoading(
   isLoading: boolean,
-  delay = 200,      // Wait 200ms before showing loader
-  minDuration = 400 // Keep loader visible for at least 400ms once shown
+  delay = 200, // Wait 200ms before showing loader
+  minDuration = 400, // Keep loader visible for at least 400ms once shown
 ): boolean {
   const [showLoading, setShowLoading] = useState(false);
   const startTimeRef = useRef<number | null>(null);
@@ -245,7 +248,6 @@ export function useSmoothLoading(
 
   return showLoading;
 }
-
 ```
 
 ---
@@ -254,7 +256,7 @@ export function useSmoothLoading(
 
 In React, break loading boundaries down into **granular sub-tree components** using **React Suspense** rather than a top-level page spinner.
 
-```tsx
+```js
 // Page Layout with Granular Suspense Boundaries
 export default function DashboardPage() {
   return (
@@ -274,11 +276,10 @@ export default function DashboardPage() {
     </div>
   );
 }
-
 ```
 
 ### Summary of Architectural Benefits
 
-* **Suspense Boundaries:** Isolates network delays to specific DOM nodes so slow APIs don't block fast APIs.
-* **Component-Mirror Skeletons:** Preserves DOM geometry, maintaining a zero Cumulative Layout Shift score.
-* **Discriminated Unions:** Eliminates impossible state bugs.
+- **Suspense Boundaries:** Isolates network delays to specific DOM nodes so slow APIs don't block fast APIs.
+- **Component-Mirror Skeletons:** Preserves DOM geometry, maintaining a zero Cumulative Layout Shift score.
+- **Discriminated Unions:** Eliminates impossible state bugs.

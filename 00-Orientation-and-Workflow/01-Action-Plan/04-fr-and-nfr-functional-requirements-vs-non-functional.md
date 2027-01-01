@@ -23,12 +23,12 @@ They define the features, business logic and behavior expected from the applicat
 
 **React implementation example:**
 
-```jsx
+```js
 function Login() {
   const handleLogin = async () => {
     const response = await loginAPI({
       username: "user",
-      password: "password"
+      password: "password",
     });
 
     if (response.success) {

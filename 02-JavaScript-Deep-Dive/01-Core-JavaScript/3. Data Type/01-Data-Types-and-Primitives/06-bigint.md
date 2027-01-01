@@ -16,7 +16,6 @@ console.log(9007199254740991 + 2); // 9007199254740992 (Wrong! Precision loss)
 
 // With BigInt:
 console.log(9007199254740991n + 2n); // 9007199254740993n (Exact!)
-
 ```
 
 ---
@@ -34,7 +33,6 @@ const big2 = BigInt("9007199254740991999999999");
 
 // 3. From hex, octal, or binary literals
 const hexBig = 0x1fffffffffffffn;
-
 ```
 
 > **Warning:** Avoid passing large numbers to `BigInt(number)` directly (e.g., `BigInt(9007199254740991999)`), because the number loses precision **before** reaching the constructor. Always pass a **string** or use the `n` suffix.
@@ -49,27 +47,25 @@ const hexBig = 0x1fffffffffffffn;
 const a = 20n;
 const b = 6n;
 
-console.log(a + b);   // 26n
-console.log(a - b);   // 14n
-console.log(a * b);   // 120n
+console.log(a + b); // 26n
+console.log(a - b); // 14n
+console.log(a * b); // 120n
 console.log(a ** 2n); // 400n
 
 // Integer Division: Rounds towards zero (truncates decimals)
-console.log(a / b);   // 3n (not 3.333...)
-console.log(a % b);   // 2n
+console.log(a / b); // 3n (not 3.333...)
+console.log(a % b); // 2n
 
 // Bitwise operations
-console.log(a & b);   // 4n
+console.log(a & b); // 4n
 console.log(a << 1n); // 40n
-
 ```
 
 ---
 
 ### Key Rules & Constraints
 
-**1. No Implicit Type Coercion with `Number**`
-You cannot mix `BigInt` and standard `Number` in arithmetic operations—it throws a `TypeError`. You must explicitly cast one to the other:
+**1. No Implicit Type Coercion with `Number**`You cannot mix`BigInt`and standard`Number`in arithmetic operations—it throws a`TypeError`. You must explicitly cast one to the other:
 
 ```javascript
 const num = 10;
@@ -79,17 +75,15 @@ const big = 20n;
 
 console.log(big + BigInt(num)); // 30n
 console.log(Number(big) + num); // 30
-
 ```
 
 **2. Comparisons Work Across Types**
 Comparison operators (`<`, `>`, `<=`, `>=`) and loose equality (`==`) work seamlessly between `BigInt` and `Number`, but strict equality (`===`) checks the type:
 
 ```javascript
-console.log(10n == 10);   // true
-console.log(10n === 10);  // false (bigint vs number)
-console.log(20n > 15);    // true
-
+console.log(10n == 10); // true
+console.log(10n === 10); // false (bigint vs number)
+console.log(20n > 15); // true
 ```
 
 **3. Math Object Incompatibility**
@@ -97,7 +91,6 @@ Methods on the global `Math` object (e.g., `Math.max()`, `Math.sqrt()`, `Math.ro
 
 ```javascript
 // Math.max(10n, 20n); // ❌ TypeError: Cannot convert a BigInt value to a number
-
 ```
 
 **4. JSON Serialization Failure**
@@ -112,7 +105,6 @@ BigInt.prototype.toJSON = function () {
   return this.toString();
 };
 console.log(JSON.stringify(data)); // '{"id":"100"}'
-
 ```
 
 ---
@@ -121,26 +113,25 @@ console.log(JSON.stringify(data)); // '{"id":"100"}'
 
 Used for low-level 64-bit / fixed-width integer wrapping (e.g., WebAssembly bindings or cryptography):
 
-* **`BigInt.asIntN(bits, bigint)`:** Clamps a BigInt to a signed integer of $N$ bits.
-* **`BigInt.asUintN(bits, bigint)`:** Clamps a BigInt to an unsigned integer of $N$ bits.
+- **`BigInt.asIntN(bits, bigint)`:** Clamps a BigInt to a signed integer of $N$ bits.
+- **`BigInt.asUintN(bits, bigint)`:** Clamps a BigInt to an unsigned integer of $N$ bits.
 
 ```javascript
 const max64 = 2n ** 64n - 1n;
 
-console.log(BigInt.asIntN(64, max64));  // -1n (signed 64-bit wrap)
+console.log(BigInt.asIntN(64, max64)); // -1n (signed 64-bit wrap)
 console.log(BigInt.asUintN(64, max64)); // 18446744073709551615n (unsigned 64-bit wrap)
-
 ```
 
 ---
 
 ### Common Real-World Use Cases
 
-* **Database 64-bit/128-bit Primary Keys:** Storing SQL `BIGINT`, Twitter/Snowflake IDs, or UUIDs without string conversion.
-* **Cryptography & Hashing:** High-precision math required for RSA, elliptic curves, and blockchain smart contracts (e.g., Ethereum Wei calculations: $10^{18}$).
-* **Nanosecond Timestamps:** Handling high-resolution hardware timers and profiling APIs.
+- **Database 64-bit/128-bit Primary Keys:** Storing SQL `BIGINT`, Twitter/Snowflake IDs, or UUIDs without string conversion.
+- **Cryptography & Hashing:** High-precision math required for RSA, elliptic curves, and blockchain smart contracts (e.g., Ethereum Wei calculations: $10^{18}$).
+- **Nanosecond Timestamps:** Handling high-resolution hardware timers and profiling APIs.
 
-**********************************
+---
 
 Your BigInt explanation is comprehensive and covers most senior-level JavaScript interview concepts. Below are some additional important clarifications, practical examples, and interview questions.
 
@@ -206,7 +197,7 @@ You can also use binary, hexadecimal and octal integer literals.
 
 ```javascript
 const binary = 0b1010n;
-const hexadecimal = 0xFFn;
+const hexadecimal = 0xffn;
 const octal = 0o755n;
 ```
 
@@ -218,18 +209,18 @@ const octal = 0o755n;
 const a = 20n;
 const b = 6n;
 
-console.log(a + b);  // 26n
-console.log(a - b);  // 14n
-console.log(a * b);  // 120n
-console.log(a / b);  // 3n
-console.log(a % b);  // 2n
+console.log(a + b); // 26n
+console.log(a - b); // 14n
+console.log(a * b); // 120n
+console.log(a / b); // 3n
+console.log(a % b); // 2n
 console.log(a ** 2n); // 400n
 ```
 
 **Important interview point:** BigInt division truncates the fractional portion towards zero.
 
 ```javascript
-console.log(10n / 3n);  // 3n
+console.log(10n / 3n); // 3n
 console.log(-10n / 3n); // -3n
 ```
 
@@ -265,11 +256,11 @@ Be careful when converting BigInt to Number because precision may be lost.
 ### **B. Comparison operators**
 
 ```javascript
-console.log(10n == 10);  // true
+console.log(10n == 10); // true
 console.log(10n === 10); // false
 
-console.log(20n > 15);   // true
-console.log(10n < 20);   // true
+console.log(20n > 15); // true
+console.log(10n < 20); // true
 ```
 
 Loose equality compares numeric values, whereas strict equality also checks the data type.
@@ -297,7 +288,7 @@ console.log(max); // 20n
 
 ```javascript
 const user = {
-  id: 100n
+  id: 100n,
 };
 
 // JSON.stringify(user); // TypeError
@@ -307,11 +298,11 @@ A practical solution is converting BigInt into a string:
 
 ```javascript
 const user = {
-  id: 100n
+  id: 100n,
 };
 
 const json = JSON.stringify(user, (key, value) =>
-  typeof value === "bigint" ? value.toString() : value
+  typeof value === "bigint" ? value.toString() : value,
 );
 
 console.log(json);
@@ -373,8 +364,8 @@ Handling nanosecond-based timestamps and high-resolution timing values.
 
 **Q1. What is the difference between Number.MAX_VALUE and Number.MAX_SAFE_INTEGER?**
 
-* `Number.MAX_VALUE`: Largest finite representable Number.
-* `Number.MAX_SAFE_INTEGER`: Largest integer that can be represented safely without losing integer precision.
+- `Number.MAX_VALUE`: Largest finite representable Number.
+- `Number.MAX_SAFE_INTEGER`: Largest integer that can be represented safely without losing integer precision.
 
 **Q2. Can BigInt store decimal values?**
 
@@ -412,7 +403,7 @@ Not directly. Convert it to a string through a replacer function or custom seria
 
 Yes.
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -422,9 +413,7 @@ function Counter() {
     <div>
       <h2>{count.toString()}</h2>
 
-      <button onClick={() => setCount(prev => prev + 1n)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((prev) => prev + 1n)}>Increment</button>
     </div>
   );
 }
@@ -438,14 +427,14 @@ Notice that we use `toString()` when rendering the value.
 
 ## **BigInt — Remember these points**
 
-* Introduced in ES2020.
-* Represents arbitrary-precision integers.
-* Uses the `n` suffix or `BigInt()` function.
-* Cannot directly mix with Number in arithmetic.
-* Supports comparisons between Number and BigInt.
-* Division truncates towards zero.
-* Cannot directly use standard Math methods.
-* JSON serialization requires conversion.
-* Useful for large IDs and exact integer calculations.
+- Introduced in ES2020.
+- Represents arbitrary-precision integers.
+- Uses the `n` suffix or `BigInt()` function.
+- Cannot directly mix with Number in arithmetic.
+- Supports comparisons between Number and BigInt.
+- Division truncates towards zero.
+- Cannot directly use standard Math methods.
+- JSON serialization requires conversion.
+- Useful for large IDs and exact integer calculations.
 
 **Senior-level interview tip:** BigInt solves integer precision problems, not decimal precision problems. For financial applications involving decimal currency, consider integer minor units or a suitable decimal arithmetic library rather than assuming BigInt alone solves all monetary calculations.

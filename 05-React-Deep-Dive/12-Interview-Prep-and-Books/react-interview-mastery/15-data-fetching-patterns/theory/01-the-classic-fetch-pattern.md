@@ -2,7 +2,7 @@
 
 Fetching in a function component almost always starts as `useEffect` that fires a request and stores the result in state:
 
-```jsx
+```js
 function UserProfile({ userId }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -34,12 +34,14 @@ Fetching during render runs on every render, including re-renders caused by unre
 
 ## A subtle dependency-array trap
 
-```jsx
+```js
 function Orders({ userId }) {
   const options = { headers: { Authorization: `Bearer ${token}` } };
 
   useEffect(() => {
-    fetch(`/api/orders?user=${userId}`, options).then((r) => r.json()).then(setOrders);
+    fetch(`/api/orders?user=${userId}`, options)
+      .then((r) => r.json())
+      .then(setOrders);
   }, [userId, options]);
   // ...
 }

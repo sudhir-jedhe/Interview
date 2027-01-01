@@ -27,7 +27,7 @@ Consider the following example:
 
 ```javascript
 function outerFunction() {
-  let outerVar = 'I am from the outer function';
+  let outerVar = "I am from the outer function";
 
   // Inner function is a closure
   function innerFunction() {
@@ -57,16 +57,16 @@ Here’s a more detailed example using closures with function scope:
 
 ```javascript
 function createCounter() {
-  let count = 0;  // This is a private variable
+  let count = 0; // This is a private variable
 
   // The returned function is a closure that has access to 'count'
-  return function() {
-    count++;  // Increment the count
+  return function () {
+    count++; // Increment the count
     return count;
   };
 }
 
-const counter = createCounter();  // 'counter' is now a closure
+const counter = createCounter(); // 'counter' is now a closure
 
 console.log(counter()); // Output: 1
 console.log(counter()); // Output: 2
@@ -87,30 +87,30 @@ You can simulate private variables using closures. This is a common pattern in J
 
 ```javascript
 function createPerson(name, age) {
-  let _name = name;  // private variable
-  let _age = age;    // private variable
+  let _name = name; // private variable
+  let _age = age; // private variable
 
   // Public methods (closure)
   return {
-    getName: function() {
+    getName: function () {
       return _name;
     },
-    getAge: function() {
+    getAge: function () {
       return _age;
     },
-    setAge: function(newAge) {
+    setAge: function (newAge) {
       _age = newAge;
-    }
+    },
   };
 }
 
-const person = createPerson('Alice', 30);
+const person = createPerson("Alice", 30);
 
-console.log(person.getName());  // Output: Alice
-console.log(person.getAge());   // Output: 30
+console.log(person.getName()); // Output: Alice
+console.log(person.getAge()); // Output: 30
 
 person.setAge(31);
-console.log(person.getAge());   // Output: 31
+console.log(person.getAge()); // Output: 31
 ```
 
 #### **Explanation**
@@ -129,12 +129,12 @@ Closures are particularly useful when working with asynchronous code (e.g., `set
 function countdown(seconds) {
   let count = seconds;
 
-  const timer = setInterval(function() {
+  const timer = setInterval(function () {
     console.log(count);
     count--;
 
     if (count < 0) {
-      clearInterval(timer);  // Stop the countdown when it reaches 0
+      clearInterval(timer); // Stop the countdown when it reaches 0
     }
   }, 1000);
 }
@@ -163,15 +163,15 @@ countdown(5);
 
    ```javascript
    function multiplier(factor) {
-     return function(number) {
+     return function (number) {
        return number * factor;
      };
    }
 
    const double = multiplier(2);
-   console.log(double(5));  // Output: 10
+   console.log(double(5)); // Output: 10
    const triple = multiplier(3);
-   console.log(triple(5));  // Output: 15
+   console.log(triple(5)); // Output: 15
    ```
 
    In this example, `double` and `triple` are closures created by the `multiplier` function, each of which remembers the `factor` provided when they were created.
@@ -186,7 +186,7 @@ countdown(5);
   - Data encapsulation and privacy.
   - Maintaining state between function calls.
   - Implementing function factories and event handlers.
-  
+
 Closures are one of the fundamental concepts that give JavaScript its powerful functional programming capabilities, allowing for cleaner, more maintainable, and more flexible code.
 
 Closures are one of the **most important JavaScript interview topics**, especially for intermediate and senior roles. Below are common interview questions, from basic to advanced.
@@ -203,12 +203,12 @@ Example:
 
 ```javascript
 function outer() {
-    let count = 0;
+  let count = 0;
 
-    return function () {
-        count++;
-        console.log(count);
-    };
+  return function () {
+    count++;
+    console.log(count);
+  };
 }
 
 const counter = outer();
@@ -239,13 +239,13 @@ Closures are commonly used for:
 
 ```javascript
 function outer() {
-    let x = 10;
+  let x = 10;
 
-    function inner() {
-        console.log(x);
-    }
+  function inner() {
+    console.log(x);
+  }
 
-    return inner;
+  return inner;
 }
 
 const fn = outer();
@@ -267,11 +267,11 @@ The inner function remembers `x`.
 
 ```javascript
 function outer() {
-    let x = 10;
+  let x = 10;
 
-    return function () {
-        console.log(++x);
-    };
+  return function () {
+    console.log(++x);
+  };
 }
 
 const fn = outer();
@@ -297,11 +297,11 @@ The closure preserves the state of `x`.
 
 ```javascript
 function test() {
-    var x = 10;
+  var x = 10;
 
-    return function () {
-        console.log(x);
-    };
+  return function () {
+    console.log(x);
+  };
 }
 
 test()();
@@ -319,9 +319,9 @@ test()();
 
 ```javascript
 for (var i = 0; i < 3; i++) {
-    setTimeout(function () {
-        console.log(i);
-    }, 0);
+  setTimeout(function () {
+    console.log(i);
+  }, 0);
 }
 ```
 
@@ -341,9 +341,9 @@ All callbacks share the same `i`.
 
 ```javascript
 for (let i = 0; i < 3; i++) {
-    setTimeout(function () {
-        console.log(i);
-    }, 0);
+  setTimeout(function () {
+    console.log(i);
+  }, 0);
 }
 ```
 
@@ -361,11 +361,11 @@ for (let i = 0; i < 3; i++) {
 
 ```javascript
 for (var i = 0; i < 3; i++) {
-    (function (x) {
-        setTimeout(function () {
-            console.log(x);
-        }, 0);
-    })(i);
+  (function (x) {
+    setTimeout(function () {
+      console.log(x);
+    }, 0);
+  })(i);
 }
 ```
 
@@ -383,13 +383,13 @@ for (var i = 0; i < 3; i++) {
 
 ```javascript
 function outer() {
-    let x = 10;
+  let x = 10;
 
-    return function inner() {
-        x++;
+  return function inner() {
+    x++;
 
-        console.log(x);
-    };
+    console.log(x);
+  };
 }
 
 const a = outer();
@@ -418,17 +418,17 @@ Each call to `outer()` creates a **new closure**.
 
 ```javascript
 function outer() {
-    let x = 10;
+  let x = 10;
 
-    return {
-        increment() {
-            x++;
-        },
+  return {
+    increment() {
+      x++;
+    },
 
-        print() {
-            console.log(x);
-        }
-    };
+    print() {
+      console.log(x);
+    },
+  };
 }
 
 const obj = outer();
@@ -451,17 +451,17 @@ obj.print();
 
 ```javascript
 function counter() {
-    let count = 0;
+  let count = 0;
 
-    return {
-        increment() {
-            return ++count;
-        },
+  return {
+    increment() {
+      return ++count;
+    },
 
-        decrement() {
-            return --count;
-        }
-    };
+    decrement() {
+      return --count;
+    },
+  };
 }
 
 const c = counter();
@@ -485,11 +485,11 @@ console.log(c.decrement());
 
 ```javascript
 function test() {
-    var x = 10;
+  var x = 10;
 
-    return function () {
-        console.log(x);
-    };
+  return function () {
+    console.log(x);
+  };
 }
 
 var x = 20;
@@ -511,15 +511,15 @@ Closures use **lexical scope**, not where the function is called.
 
 ```javascript
 function outer() {
-    let x = 10;
+  let x = 10;
+
+  return function () {
+    let y = 20;
 
     return function () {
-        let y = 20;
-
-        return function () {
-            console.log(x, y);
-        };
+      console.log(x, y);
     };
+  };
 }
 
 outer()()();
@@ -537,15 +537,15 @@ outer()()();
 
 ```javascript
 function outer() {
-    let x = 10;
+  let x = 10;
 
-    function inner() {
-        console.log(x);
-    }
+  function inner() {
+    console.log(x);
+  }
 
-    x = 20;
+  x = 20;
 
-    return inner;
+  return inner;
 }
 
 const fn = outer();
@@ -577,9 +577,9 @@ Yes. If a closure keeps references to objects that are no longer needed, those o
 
 ```javascript
 function multiply(x) {
-    return function (y) {
-        return x * y;
-    };
+  return function (y) {
+    return x * y;
+  };
 }
 
 const double = multiply(2);
@@ -595,17 +595,17 @@ console.log(triple(5)); // 15
 
 ```javascript
 function memoize(fn) {
-    const cache = {};
+  const cache = {};
 
-    return function (n) {
-        if (cache[n]) {
-            return cache[n];
-        }
+  return function (n) {
+    if (cache[n]) {
+      return cache[n];
+    }
 
-        cache[n] = fn(n);
+    cache[n] = fn(n);
 
-        return cache[n];
-    };
+    return cache[n];
+  };
 }
 ```
 
@@ -617,13 +617,13 @@ The `cache` variable remains available because of the closure.
 
 ```javascript
 function User() {
-    let password = "123";
+  let password = "123";
 
-    return {
-        login(pass) {
-            return pass === password;
-        }
-    };
+  return {
+    login(pass) {
+      return pass === password;
+    },
+  };
 }
 
 const user = User();
@@ -645,13 +645,13 @@ undefined
 
 ```javascript
 function outer() {
-    let x = 10;
+  let x = 10;
 
-    return function () {
-        console.log(x);
+  return function () {
+    console.log(x);
 
-        x++;
-    };
+    x++;
+  };
 }
 
 const a = outer();
@@ -675,15 +675,15 @@ a();
 
 ```javascript
 function createFunctions() {
-    let arr = [];
+  let arr = [];
 
-    for (var i = 0; i < 3; i++) {
-        arr.push(function () {
-            console.log(i);
-        });
-    }
+  for (var i = 0; i < 3; i++) {
+    arr.push(function () {
+      console.log(i);
+    });
+  }
 
-    return arr;
+  return arr;
 }
 
 const funcs = createFunctions();
@@ -711,9 +711,9 @@ or
 
 ```javascript
 for (var i = 0; i < 3; i++) {
-    ((x) => {
-        arr.push(() => console.log(x));
-    })(i);
+  ((x) => {
+    arr.push(() => console.log(x));
+  })(i);
 }
 ```
 
@@ -723,17 +723,17 @@ for (var i = 0; i < 3; i++) {
 
 ```javascript
 function once(fn) {
-    let called = false;
-    let result;
+  let called = false;
+  let result;
 
-    return function (...args) {
-        if (!called) {
-            called = true;
-            result = fn(...args);
-        }
+  return function (...args) {
+    if (!called) {
+      called = true;
+      result = fn(...args);
+    }
 
-        return result;
-    };
+    return result;
+  };
 }
 
 const greet = once(() => "Hello");
@@ -757,11 +757,11 @@ The wrapped function executes only once.
 
 ```javascript
 function createCounter() {
-    let count = 0;
+  let count = 0;
 
-    return function () {
-        return ++count;
-    };
+  return function () {
+    return ++count;
+  };
 }
 
 const counter = createCounter();
@@ -787,10 +787,10 @@ console.log(counter());
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | What is a closure?                            | A function with access to its lexical scope even after the outer function has returned.                                                           |
 | Where are closures used?                      | Callbacks, event handlers, React Hooks, module pattern, memoization, function factories.                                                          |
-| Do closures copy variables?                   | ❌ No, they capture references to variables.                                                                                                       |
-| Can closures maintain state?                  | ✅ Yes.                                                                                                                                            |
-| Can closures cause memory leaks?              | ✅ Yes, if they retain unnecessary references.                                                                                                     |
-| Does each function call create a new closure? | ✅ Yes.                                                                                                                                            |
+| Do closures copy variables?                   | ❌ No, they capture references to variables.                                                                                                      |
+| Can closures maintain state?                  | ✅ Yes.                                                                                                                                           |
+| Can closures cause memory leaks?              | ✅ Yes, if they retain unnecessary references.                                                                                                    |
+| Does each function call create a new closure? | ✅ Yes.                                                                                                                                           |
 | How do closures differ from scope?            | Scope determines visibility during execution; closures allow functions to retain access to their lexical scope after the outer function finishes. |
 
 These questions cover the closure concepts most frequently tested in JavaScript interviews, from fundamental behavior to advanced coding patterns.
@@ -809,21 +809,21 @@ An ATM shouldn't allow you to directly modify the account balance.
 
 ```javascript
 function createAccount(initialBalance) {
-    let balance = initialBalance;
+  let balance = initialBalance;
 
-    return {
-        deposit(amount) {
-            balance += amount;
-        },
+  return {
+    deposit(amount) {
+      balance += amount;
+    },
 
-        withdraw(amount) {
-            balance -= amount;
-        },
+    withdraw(amount) {
+      balance -= amount;
+    },
 
-        getBalance() {
-            return balance;
-        }
-    };
+    getBalance() {
+      return balance;
+    },
+  };
 }
 
 const account = createAccount(1000);
@@ -857,12 +857,11 @@ Users shouldn't be able to access the PIN directly.
 
 ```javascript
 function createUser(pin) {
-
-    return {
-        login(inputPin) {
-            return inputPin === pin;
-        }
-    };
+  return {
+    login(inputPin) {
+      return inputPin === pin;
+    },
+  };
 }
 
 const user = createUser("1234");
@@ -885,19 +884,18 @@ A function factory creates customized functions.
 Instead of writing separate functions:
 
 ```javascript
-calculate10Percent()
-calculate20Percent()
-calculate30Percent()
+calculate10Percent();
+calculate20Percent();
+calculate30Percent();
 ```
 
 Use a factory:
 
 ```javascript
 function createDiscount(discount) {
-
-    return function(price) {
-        return price - (price * discount) / 100;
-    };
+  return function (price) {
+    return price - (price * discount) / 100;
+  };
 }
 
 const studentDiscount = createDiscount(20);
@@ -919,14 +917,13 @@ The returned functions remember the `discount` value.
 
 ```javascript
 function clickCounter() {
+  let count = 0;
 
-    let count = 0;
+  return function () {
+    count++;
 
-    return function() {
-        count++;
-
-        console.log("Clicked", count, "times");
-    };
+    console.log("Clicked", count, "times");
+  };
 }
 
 const handleClick = clickCounter();
@@ -962,10 +959,9 @@ The click count persists because of the closure.
 
 ```javascript
 function fetchUser(userId) {
-
-    setTimeout(function() {
-        console.log("Fetched user:", userId);
-    }, 2000);
+  setTimeout(function () {
+    console.log("Fetched user:", userId);
+  }, 2000);
 }
 
 fetchUser(101);
@@ -1004,22 +1000,20 @@ With memoization:
 
 ```javascript
 function memoize(fn) {
+  const cache = {};
 
-    const cache = {};
+  return function (num) {
+    if (cache[num]) {
+      console.log("From Cache");
+      return cache[num];
+    }
 
-    return function(num) {
+    console.log("Calculated");
 
-        if (cache[num]) {
-            console.log("From Cache");
-            return cache[num];
-        }
+    cache[num] = fn(num);
 
-        console.log("Calculated");
-
-        cache[num] = fn(num);
-
-        return cache[num];
-    };
+    return cache[num];
+  };
 }
 
 const square = memoize((n) => n * n);
@@ -1056,23 +1050,21 @@ Before ES6 modules, closures were commonly used to hide implementation details.
 
 ```javascript
 function ShoppingCart() {
+  let items = [];
 
-    let items = [];
+  return {
+    add(item) {
+      items.push(item);
+    },
 
-    return {
+    remove() {
+      items.pop();
+    },
 
-        add(item) {
-            items.push(item);
-        },
-
-        remove() {
-            items.pop();
-        },
-
-        getItems() {
-            return [...items];
-        }
-    };
+    getItems() {
+      return [...items];
+    },
+  };
 }
 
 const cart = ShoppingCart();
@@ -1103,13 +1095,12 @@ Closures are heavily used in React.
 
 ```javascript
 function Counter() {
+  let count = 0;
 
-    let count = 0;
-
-    return function() {
-        count++;
-        console.log(count);
-    };
+  return function () {
+    count++;
+    console.log(count);
+  };
 }
 
 const increment = Counter();
@@ -1129,10 +1120,9 @@ React Hooks like `useState` rely on closures to preserve state between renders.
 
 ```javascript
 function greet(name) {
-
-    setTimeout(function() {
-        console.log(name);
-    }, 1000);
+  setTimeout(function () {
+    console.log(name);
+  }, 1000);
 }
 
 greet("Rahul");
@@ -1152,12 +1142,11 @@ Even though `greet()` has finished, the callback remembers `name`.
 
 ```javascript
 function createSession(token) {
-
-    return {
-        request() {
-            console.log("Using Token:", token);
-        }
-    };
+  return {
+    request() {
+      console.log("Using Token:", token);
+    },
+  };
 }
 
 const session = createSession("abc123");
@@ -1215,7 +1204,7 @@ Here are the most common **real-world React examples**.
 
 ### Real-world: Like Button
 
-```jsx
+```js
 import { useState } from "react";
 
 function LikeButton() {
@@ -1225,11 +1214,7 @@ function LikeButton() {
     setLikes(likes + 1);
   }
 
-  return (
-    <button onClick={handleClick}>
-      Likes: {likes}
-    </button>
-  );
+  return <button onClick={handleClick}>Likes: {likes}</button>;
 }
 ```
 
@@ -1238,8 +1223,8 @@ function LikeButton() {
 `handleClick` closes over (remembers):
 
 ```javascript
-likes
-setLikes
+likes;
+setLikes;
 ```
 
 Every render creates a new `handleClick` function that remembers the latest `likes` value.
@@ -1250,7 +1235,7 @@ Every render creates a new `handleClick` function that remembers the latest `lik
 
 Suppose you want to show an alert after 3 seconds.
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
@@ -1262,13 +1247,9 @@ function App() {
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
 
-      <button onClick={handleClick}>
-        Show Count
-      </button>
+      <button onClick={handleClick}>Show Count</button>
     </>
   );
 }
@@ -1297,7 +1278,7 @@ This is known as a **stale closure**.
 
 # 3. useEffect
 
-```jsx
+```js
 useEffect(() => {
   console.log(count);
 }, [count]);
@@ -1311,7 +1292,7 @@ React runs that callback after rendering.
 
 # 4. Missing Dependency (Classic Interview Question)
 
-```jsx
+```js
 useEffect(() => {
   console.log(count);
 }, []);
@@ -1331,19 +1312,15 @@ This is another example of a stale closure.
 
 # 5. Fetch API
 
-```jsx
+```js
 function User({ id }) {
-
   useEffect(() => {
-
     fetch(`/users/${id}`)
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         console.log(id);
       });
-
   }, [id]);
-
 }
 ```
 
@@ -1353,7 +1330,7 @@ The `.then()` callback remembers the `id` from the render that initiated the req
 
 # 6. useCallback
 
-```jsx
+```js
 const increment = useCallback(() => {
   setCount(count + 1);
 }, [count]);
@@ -1367,18 +1344,17 @@ Without updating the dependencies, it may use an outdated value.
 
 # 7. Custom Hook
 
-```jsx
+```js
 function useCounter() {
-
   const [count, setCount] = useState(0);
 
   function increment() {
-    setCount(c => c + 1);
+    setCount((c) => c + 1);
   }
 
   return {
     count,
-    increment
+    increment,
   };
 }
 ```
@@ -1393,15 +1369,13 @@ Whenever you call `increment()`, it still has access to that setter.
 
 Real-world: Amazon Search
 
-```jsx
+```js
 const handleSearch = (text) => {
-
   clearTimeout(timer);
 
   timer = setTimeout(() => {
     search(text);
   }, 500);
-
 };
 ```
 
@@ -1411,9 +1385,9 @@ The timeout callback remembers the `text` that was entered when it was scheduled
 
 # 9. React Context
 
-```jsx
+```js
 const login = () => {
-    setUser(userData);
+  setUser(userData);
 };
 ```
 
@@ -1423,25 +1397,17 @@ Every component consuming this function gets a version that closes over the rele
 
 # 10. Stale Closure (Most Asked React Interview Question)
 
-```jsx
+```js
 function App() {
-
   const [count, setCount] = useState(0);
 
   function increment() {
-
     setTimeout(() => {
       setCount(count + 1);
     }, 3000);
-
   }
 
-  return (
-    <button onClick={increment}>
-      Click
-    </button>
-  );
-
+  return <button onClick={increment}>Click</button>;
 }
 ```
 
@@ -1479,9 +1445,9 @@ All update the state to `1`.
 
 ### Correct solution
 
-```jsx
+```js
 setTimeout(() => {
-  setCount(c => c + 1);
+  setCount((c) => c + 1);
 }, 3000);
 ```
 
@@ -1497,8 +1463,8 @@ because the functional updater receives the latest state each time.
 
 # 11. Why Functional Updates Work
 
-```jsx
-setCount(c => c + 1);
+```js
+setCount((c) => c + 1);
 ```
 
 React passes the latest state (`c`) to the updater function, so it doesn't rely on the closed-over `count` value.
@@ -1509,21 +1475,15 @@ This avoids stale closure issues when multiple updates are queued.
 
 # 12. Real-world Example: Shopping Cart
 
-```jsx
+```js
 function Cart() {
-
   const [cart, setCart] = useState([]);
 
   function addItem(product) {
-      setCart(prev => [...prev, product]);
+    setCart((prev) => [...prev, product]);
   }
 
-  return (
-      <button onClick={() => addItem("Laptop")}>
-          Add
-      </button>
-  );
-
+  return <button onClick={() => addItem("Laptop")}>Add</button>;
 }
 ```
 
@@ -1549,9 +1509,9 @@ function Cart() {
 
 Why does this code only increment once when clicked multiple times?
 
-```jsx
+```js
 setTimeout(() => {
-    setCount(count + 1);
+  setCount(count + 1);
 }, 1000);
 ```
 
@@ -1559,9 +1519,9 @@ setTimeout(() => {
 
 The timeout callback closes over the `count` value from the render in which it was created. Every callback uses that same captured value. The fix is to use a functional state update:
 
-```jsx
+```js
 setTimeout(() => {
-    setCount(prev => prev + 1);
+  setCount((prev) => prev + 1);
 }, 1000);
 ```
 

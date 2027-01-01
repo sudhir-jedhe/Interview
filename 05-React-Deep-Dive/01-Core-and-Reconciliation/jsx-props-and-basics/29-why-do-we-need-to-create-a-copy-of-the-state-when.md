@@ -20,27 +20,27 @@ In React, **state is immutable**, meaning you should never directly modify the s
 
 ### Example of mutating state directly (which is incorrect)
 
-```jsx
+```js
 const [numbers, setNumbers] = useState([1, 2, 3]);
 
 // Incorrect way: Directly mutating the state
 numbers.push(4);
-setNumbers(numbers);  // React won't detect change properly
+setNumbers(numbers); // React won't detect change properly
 ```
 
 ### Correct way: Creating a copy of the state when updating it
 
-```jsx
+```js
 const [numbers, setNumbers] = useState([1, 2, 3]);
 
 // Correct way: Creating a copy of the state before updating it
 const newNumbers = [...numbers, 4];
-setNumbers(newNumbers);  // React detects change and re-renders properly
+setNumbers(newNumbers); // React detects change and re-renders properly
 ```
 
 ### Example with objects (shallow copy)
 
-```jsx
+```js
 const [user, setUser] = useState({ name: "John", age: 30 });
 
 // Incorrect: Directly modifying the object

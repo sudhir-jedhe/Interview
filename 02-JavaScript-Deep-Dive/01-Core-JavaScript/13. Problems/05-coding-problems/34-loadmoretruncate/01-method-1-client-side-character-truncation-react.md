@@ -4,7 +4,7 @@
 
 This component truncates long strings at a specific character limit (e.g., 150 characters) and toggles between expanded and collapsed states.
 
-```tsx
+```js
 import React, { useState } from "react";
 
 interface ReadMoreProps {
@@ -51,7 +51,7 @@ export const ReadMoreText: React.FC<ReadMoreProps> = ({
 
 #### Usage
 
-```tsx
+```js
 <ReadMoreText
   text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
   maxLength={100}
@@ -59,4 +59,3 @@ export const ReadMoreText: React.FC<ReadMoreProps> = ({
 ```
 
 ---
-

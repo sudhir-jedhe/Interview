@@ -35,12 +35,11 @@ console.log(uniqueValues); // [1, 2, 3, 4, 5, 6, 7, 8, 9]
 // Get the unique values in all arrays, using a function that returns the square of the value as the iteratee.
 const uniqueSquaredValues = getUniqueValuesInAllArrays(
   arrays,
-  (value) => value * value
+  (value) => value * value,
 );
 
 // Print the unique squared values.
 console.log(uniqueSquaredValues); // [1, 4, 9, 16, 25, 36, 49, 64, 81]
-
 ```
 
 ```js
@@ -69,14 +68,13 @@ console.log(outputArray);
 
 const numbers = [1, 2, 34, 1, 6, 8, 2, 3, 9];
 const unique = [...new Set(numbers)];
-
 ```
 
 ## Unique Values in JavaScript
 
 Removing duplicates from an array is a very common interview question.
 
-***
+---
 
 # 1. Using `Set` (Recommended)
 
@@ -91,7 +89,7 @@ console.log(unique);
 > **Output:**
 
 ```javascript
-[1, 2, 3, 4, 5]
+[1, 2, 3, 4, 5];
 ```
 
 ✅ Simplest
@@ -100,17 +98,14 @@ console.log(unique);
 
 ✅ Most commonly used
 
-***
+---
 
 # 2. Using `filter()`
 
 ```javascript
 const arr = [1, 2, 2, 3, 4, 4, 5];
 
-const unique = arr.filter(
-  (item, index) =>
-    arr.indexOf(item) === index
-);
+const unique = arr.filter((item, index) => arr.indexOf(item) === index);
 
 console.log(unique);
 ```
@@ -118,45 +113,35 @@ console.log(unique);
 > **Output:**
 
 ```javascript
-[1, 2, 3, 4, 5]
+[1, 2, 3, 4, 5];
 ```
 
-***
+---
 
 # 3. Using `reduce()`
 
 ```javascript
 const arr = [1, 2, 2, 3, 4, 4, 5];
 
-const unique = arr.reduce(
-  (acc, item) => {
-    if (!acc.includes(item)) {
-      acc.push(item);
-    }
+const unique = arr.reduce((acc, item) => {
+  if (!acc.includes(item)) {
+    acc.push(item);
+  }
 
-    return acc;
-  },
-  []
-);
+  return acc;
+}, []);
 
 console.log(unique);
 ```
 
-***
+---
 
 # 4. Unique Strings
 
 ```javascript
-const names = [
-  "React",
-  "Node",
-  "React",
-  "TypeScript"
-];
+const names = ["React", "Node", "React", "TypeScript"];
 
-const uniqueNames = [
-  ...new Set(names)
-];
+const uniqueNames = [...new Set(names)];
 
 console.log(uniqueNames);
 ```
@@ -164,14 +149,10 @@ console.log(uniqueNames);
 > **Output:**
 
 ```javascript
-[
-  "React",
-  "Node",
-  "TypeScript"
-]
+["React", "Node", "TypeScript"];
 ```
 
-***
+---
 
 # 5. Unique Objects by ID
 
@@ -181,16 +162,16 @@ console.log(uniqueNames);
 const users = [
   {
     id: 1,
-    name: "Sudhir"
+    name: "Sudhir",
   },
   {
     id: 2,
-    name: "John"
+    name: "John",
   },
   {
     id: 1,
-    name: "Sudhir"
-  }
+    name: "Sudhir",
+  },
 ];
 ```
 
@@ -198,12 +179,7 @@ const users = [
 
 ```javascript
 const uniqueUsers = Array.from(
-  new Map(
-    users.map(user => [
-      user.id,
-      user
-    ])
-  ).values()
+  new Map(users.map((user) => [user.id, user])).values(),
 );
 
 console.log(uniqueUsers);
@@ -215,61 +191,49 @@ console.log(uniqueUsers);
 [
   {
     id: 1,
-    name: "Sudhir"
+    name: "Sudhir",
   },
   {
     id: 2,
-    name: "John"
-  }
-]
+    name: "John",
+  },
+];
 ```
 
-***
+---
 
 # 6. Unique Objects Using `filter()`
 
 ```javascript
-const uniqueUsers =
-  users.filter(
-    (user, index, self) =>
-      index ===
-      self.findIndex(
-        item => item.id === user.id
-      )
-  );
+const uniqueUsers = users.filter(
+  (user, index, self) =>
+    index === self.findIndex((item) => item.id === user.id),
+);
 
 console.log(uniqueUsers);
 ```
 
-***
+---
 
 # React Example
 
 Suppose an API returns duplicate skills.
 
-```jsx
-const skills = [
-  "React",
-  "Node",
-  "React",
-  "Redux"
-];
+```js
+const skills = ["React", "Node", "React", "Redux"];
 
-const uniqueSkills =
-  [...new Set(skills)];
+const uniqueSkills = [...new Set(skills)];
 
 return (
   <ul>
-    {uniqueSkills.map(skill => (
-      <li key={skill}>
-        {skill}
-      </li>
+    {uniqueSkills.map((skill) => (
+      <li key={skill}>{skill}</li>
     ))}
   </ul>
 );
 ```
 
-***
+---
 
 # Custom `uniq()` Function
 
@@ -278,44 +242,32 @@ function uniq(arr) {
   return [...new Set(arr)];
 }
 
-console.log(
-  uniq([
-    1,
-    2,
-    2,
-    3,
-    3,
-    4
-  ])
-);
+console.log(uniq([1, 2, 2, 3, 3, 4]));
 ```
 
 Output:
 
 ```javascript
-[1, 2, 3, 4]
+[1, 2, 3, 4];
 ```
 
-***
+---
 
 # Interview Favorite: Count Unique Values
 
 ```javascript
-const arr =
-  [1,2,2,3,3,3,4];
+const arr = [1, 2, 2, 3, 3, 3, 4];
 
-console.log(
-  new Set(arr).size
-);
+console.log(new Set(arr).size);
 ```
 
 Output:
 
 ```javascript
-4
+4;
 ```
 
-***
+---
 
 # Complexity Comparison
 
@@ -326,7 +278,7 @@ Output:
 | reduce + includes | O(n²) | O(n)  |
 | Map (objects)     | O(n)  | O(n)  |
 
-***
+---
 
 ## Interview One-Liner
 
@@ -346,18 +298,14 @@ const unique = [...new Set(arr)];
 const users = [
   { id: 1, name: "Sudhir" },
   { id: 2, name: "John" },
-  { id: 1, name: "Sudhir Updated" }
+  { id: 1, name: "Sudhir Updated" },
 ];
 ```
 
 ### Solution (Map)
 
 ```javascript
-const uniqueUsers = [
-  ...new Map(
-    users.map(user => [user.id, user])
-  ).values()
-];
+const uniqueUsers = [...new Map(users.map((user) => [user.id, user])).values()];
 
 console.log(uniqueUsers);
 ```
@@ -367,13 +315,13 @@ console.log(uniqueUsers);
 ```javascript
 [
   { id: 1, name: "Sudhir Updated" },
-  { id: 2, name: "John" }
-]
+  { id: 2, name: "John" },
+];
 ```
 
 **Note:** The last duplicate wins.
 
-***
+---
 
 ## Unique by `email`
 
@@ -381,35 +329,33 @@ console.log(uniqueUsers);
 const users = [
   {
     name: "Sudhir",
-    email: "sudhir@test.com"
+    email: "sudhir@test.com",
   },
   {
     name: "John",
-    email: "john@test.com"
+    email: "john@test.com",
   },
   {
     name: "Sudhir Duplicate",
-    email: "sudhir@test.com"
-  }
+    email: "sudhir@test.com",
+  },
 ];
 
 const uniqueUsers = [
-  ...new Map(
-    users.map(user => [user.email, user])
-  ).values()
+  ...new Map(users.map((user) => [user.email, user])).values(),
 ];
 
 console.log(uniqueUsers);
 ```
 
-***
+---
 
 ## Unique by Multiple Keys
 
 Suppose uniqueness depends on:
 
 ```javascript
-country + city
+country + city;
 ```
 
 ### Input
@@ -418,16 +364,16 @@ country + city
 const locations = [
   {
     country: "India",
-    city: "Pune"
+    city: "Pune",
   },
   {
     country: "India",
-    city: "Mumbai"
+    city: "Mumbai",
   },
   {
     country: "India",
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 ];
 ```
 
@@ -436,11 +382,8 @@ const locations = [
 ```javascript
 const uniqueLocations = [
   ...new Map(
-    locations.map(item => [
-      `${item.country}-${item.city}`,
-      item
-    ])
-  ).values()
+    locations.map((item) => [`${item.country}-${item.city}`, item]),
+  ).values(),
 ];
 
 console.log(uniqueLocations);
@@ -452,24 +395,23 @@ console.log(uniqueLocations);
 [
   {
     country: "India",
-    city: "Pune"
+    city: "Pune",
   },
   {
     country: "India",
-    city: "Mumbai"
-  }
-]
+    city: "Mumbai",
+  },
+];
 ```
 
-***
+---
 
 # 2. Set vs Filter Performance
 
 ## Using Set
 
 ```javascript
-const unique =
-  [...new Set(arr)];
+const unique = [...new Set(arr)];
 ```
 
 ### Complexity
@@ -481,18 +423,15 @@ Space: O(n)
 
 Because:
 
-* Set lookup ≈ O(1)
-* Each value processed once
+- Set lookup ≈ O(1)
+- Each value processed once
 
-***
+---
 
 ## Using Filter + indexOf
 
 ```javascript
-const unique = arr.filter(
-  (item, index) =>
-    arr.indexOf(item) === index
-);
+const unique = arr.filter((item, index) => arr.indexOf(item) === index);
 ```
 
 ### Complexity
@@ -507,27 +446,23 @@ Why?
 For every element:
 
 ```javascript
-indexOf()
+indexOf();
 ```
 
 scans the array again.
 
-***
+---
 
 ## Example
 
 ```javascript
-const arr =
-  Array.from(
-    { length: 100000 },
-    (_, i) => i % 1000
-  );
+const arr = Array.from({ length: 100000 }, (_, i) => i % 1000);
 ```
 
 ### Set
 
 ```javascript
-[...new Set(arr)]
+[...new Set(arr)];
 ```
 
 Fast:
@@ -536,15 +471,12 @@ Fast:
 ~ O(100000)
 ```
 
-***
+---
 
 ### Filter
 
 ```javascript
-arr.filter(
-  (item, index) =>
-    arr.indexOf(item) === index
-);
+arr.filter((item, index) => arr.indexOf(item) === index);
 ```
 
 Potentially:
@@ -555,7 +487,7 @@ Potentially:
 
 Much slower for large datasets.
 
-***
+---
 
 ## Interview Answer
 
@@ -568,7 +500,7 @@ Much slower for large datasets.
 
 ✅ Prefer `Set` or `Map`.
 
-***
+---
 
 # 3. React Example: Filtering Unique User Input
 
@@ -576,23 +508,16 @@ Suppose users enter skills and duplicates should be removed.
 
 ### Component
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function SkillsInput() {
-  const [skill, setSkill] =
-    useState("");
+  const [skill, setSkill] = useState("");
 
-  const [skills, setSkills] =
-    useState([]);
+  const [skills, setSkills] = useState([]);
 
   const addSkill = () => {
-    setSkills(prev => [
-      ...new Set([
-        ...prev,
-        skill.trim()
-      ])
-    ]);
+    setSkills((prev) => [...new Set([...prev, skill.trim()])]);
 
     setSkill("");
   };
@@ -601,21 +526,15 @@ export default function SkillsInput() {
     <div>
       <input
         value={skill}
-        onChange={e =>
-          setSkill(e.target.value)
-        }
+        onChange={(e) => setSkill(e.target.value)}
         placeholder="Enter skill"
       />
 
-      <button onClick={addSkill}>
-        Add
-      </button>
+      <button onClick={addSkill}>Add</button>
 
       <ul>
-        {skills.map(skill => (
-          <li key={skill}>
-            {skill}
-          </li>
+        {skills.map((skill) => (
+          <li key={skill}>{skill}</li>
         ))}
       </ul>
     </div>
@@ -623,7 +542,7 @@ export default function SkillsInput() {
 }
 ```
 
-***
+---
 
 ### User Actions
 
@@ -638,87 +557,60 @@ Node
 ### State
 
 ```javascript
-[
-  "React",
-  "Node",
-  "Redux"
-]
+["React", "Node", "Redux"];
 ```
 
 Duplicates are automatically removed.
 
-***
+---
 
 # React Example: Unique Users by ID
 
-```jsx
+```js
 const users = [
   {
     id: 1,
-    name: "Sudhir"
+    name: "Sudhir",
   },
   {
     id: 2,
-    name: "John"
+    name: "John",
   },
   {
     id: 1,
-    name: "Sudhir Updated"
-  }
+    name: "Sudhir Updated",
+  },
 ];
 
-const uniqueUsers = [
-  ...new Map(
-    users.map(user => [
-      user.id,
-      user
-    ])
-  ).values()
-];
+const uniqueUsers = [...new Map(users.map((user) => [user.id, user])).values()];
 
 return (
   <ul>
-    {uniqueUsers.map(user => (
-      <li key={user.id}>
-        {user.name}
-      </li>
+    {uniqueUsers.map((user) => (
+      <li key={user.id}>{user.name}</li>
     ))}
   </ul>
 );
 ```
 
-***
+---
 
 # Reusable Utility
 
 ```javascript
 function uniqueBy(arr, keyFn) {
-  return [
-    ...new Map(
-      arr.map(item => [
-        keyFn(item),
-        item
-      ])
-    ).values()
-  ];
+  return [...new Map(arr.map((item) => [keyFn(item), item])).values()];
 }
 ```
 
 ### Usage
 
 ```javascript
-uniqueBy(users, user => user.id);
+uniqueBy(users, (user) => user.id);
 
-uniqueBy(
-  users,
-  user => user.email
-);
+uniqueBy(users, (user) => user.email);
 
-uniqueBy(
-  locations,
-  item =>
-    `${item.country}-${item.city}`
-);
+uniqueBy(locations, (item) => `${item.country}-${item.city}`);
 ```
 
 ### Senior Interview One-Liner
@@ -736,21 +628,21 @@ const users = [
   {
     id: 1,
     profile: {
-      email: "sudhir@test.com"
-    }
+      email: "sudhir@test.com",
+    },
   },
   {
     id: 2,
     profile: {
-      email: "john@test.com"
-    }
+      email: "john@test.com",
+    },
   },
   {
     id: 3,
     profile: {
-      email: "sudhir@test.com"
-    }
-  }
+      email: "sudhir@test.com",
+    },
+  },
 ];
 ```
 
@@ -758,12 +650,7 @@ const users = [
 
 ```javascript
 const uniqueUsers = [
-  ...new Map(
-    users.map(user => [
-      user.profile.email,
-      user
-    ])
-  ).values()
+  ...new Map(users.map((user) => [user.profile.email, user])).values(),
 ];
 
 console.log(uniqueUsers);
@@ -776,19 +663,19 @@ console.log(uniqueUsers);
   {
     id: 3,
     profile: {
-      email: "sudhir@test.com"
-    }
+      email: "sudhir@test.com",
+    },
   },
   {
     id: 2,
     profile: {
-      email: "john@test.com"
-    }
-  }
-]
+      email: "john@test.com",
+    },
+  },
+];
 ```
 
-***
+---
 
 ## 2. Uniqueness with Complex Keys
 
@@ -801,33 +688,33 @@ const employees = [
   {
     firstName: "Sudhir",
     lastName: "Jedhe",
-    city: "Pune"
+    city: "Pune",
   },
   {
     firstName: "John",
     lastName: "Smith",
-    city: "London"
+    city: "London",
   },
   {
     firstName: "Sudhir",
     lastName: "Jedhe",
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 ];
 ```
 
-***
+---
 
 ### Composite Key
 
 ```javascript
 const uniqueEmployees = [
   ...new Map(
-    employees.map(emp => [
+    employees.map((emp) => [
       `${emp.firstName}-${emp.lastName}-${emp.city}`,
-      emp
-    ])
-  ).values()
+      emp,
+    ]),
+  ).values(),
 ];
 
 console.log(uniqueEmployees);
@@ -840,30 +727,23 @@ console.log(uniqueEmployees);
   {
     firstName: "Sudhir",
     lastName: "Jedhe",
-    city: "Pune"
+    city: "Pune",
   },
   {
     firstName: "John",
     lastName: "Smith",
-    city: "London"
-  }
-]
+    city: "London",
+  },
+];
 ```
 
-***
+---
 
 ## Generic `uniqueBy` Utility
 
 ```javascript
 function uniqueBy(arr, keyFn) {
-  return [
-    ...new Map(
-      arr.map(item => [
-        keyFn(item),
-        item
-      ])
-    ).values()
-  ];
+  return [...new Map(arr.map((item) => [keyFn(item), item])).values()];
 }
 ```
 
@@ -871,20 +751,13 @@ function uniqueBy(arr, keyFn) {
 
 ```javascript
 // By nested email
-uniqueBy(
-  users,
-  user => user.profile.email
-);
+uniqueBy(users, (user) => user.profile.email);
 
 // By multiple fields
-uniqueBy(
-  employees,
-  emp =>
-    `${emp.firstName}-${emp.lastName}-${emp.city}`
-);
+uniqueBy(employees, (emp) => `${emp.firstName}-${emp.lastName}-${emp.city}`);
 ```
 
-***
+---
 
 ## Handling Deep Objects
 
@@ -892,12 +765,7 @@ If you want uniqueness based on the entire object structure:
 
 ```javascript
 const uniqueItems = [
-  ...new Map(
-    data.map(item => [
-      JSON.stringify(item),
-      item
-    ])
-  ).values()
+  ...new Map(data.map((item) => [JSON.stringify(item), item])).values(),
 ];
 ```
 
@@ -907,7 +775,7 @@ const uniqueItems = [
 const data = [
   { a: 1, b: 2 },
   { a: 1, b: 2 },
-  { a: 2, b: 3 }
+  { a: 2, b: 3 },
 ];
 
 console.log(uniqueItems);
@@ -918,19 +786,19 @@ Output:
 ```javascript
 [
   { a: 1, b: 2 },
-  { a: 2, b: 3 }
-]
+  { a: 2, b: 3 },
+];
 ```
 
 ⚠️ For very large objects, `JSON.stringify()` can be expensive.
 
-***
+---
 
 # React Example: Remove Duplicates from Form Input
 
 ### Add Unique Skills
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function SkillsForm() {
@@ -942,12 +810,7 @@ export default function SkillsForm() {
 
     if (!newSkill) return;
 
-    setSkills(prev => [
-      ...new Set([
-        ...prev,
-        newSkill
-      ])
-    ]);
+    setSkills((prev) => [...new Set([...prev, newSkill])]);
 
     setSkill("");
   };
@@ -956,21 +819,15 @@ export default function SkillsForm() {
     <div>
       <input
         value={skill}
-        onChange={e =>
-          setSkill(e.target.value)
-        }
+        onChange={(e) => setSkill(e.target.value)}
         placeholder="Enter skill"
       />
 
-      <button onClick={addSkill}>
-        Add Skill
-      </button>
+      <button onClick={addSkill}>Add Skill</button>
 
       <ul>
-        {skills.map(item => (
-          <li key={item}>
-            {item}
-          </li>
+        {skills.map((item) => (
+          <li key={item}>{item}</li>
         ))}
       </ul>
     </div>
@@ -991,72 +848,58 @@ Node
 ### Final State
 
 ```javascript
-[
-  "React",
-  "Node",
-  "Redux"
-]
+["React", "Node", "Redux"];
 ```
 
-***
+---
 
 ## React Example: Remove Duplicate Users by Email
 
-```jsx
+```js
 const users = [
   {
     name: "Sudhir",
-    email: "sudhir@test.com"
+    email: "sudhir@test.com",
   },
   {
     name: "John",
-    email: "john@test.com"
+    email: "john@test.com",
   },
   {
     name: "Sudhir Copy",
-    email: "sudhir@test.com"
-  }
+    email: "sudhir@test.com",
+  },
 ];
 
 const uniqueUsers = useMemo(
-  () =>
-    [
-      ...new Map(
-        users.map(user => [
-          user.email,
-          user
-        ])
-      ).values()
-    ],
-  [users]
+  () => [...new Map(users.map((user) => [user.email, user])).values()],
+  [users],
 );
 ```
 
 ### Render
 
-```jsx
+```js
 <ul>
-  {uniqueUsers.map(user => (
-    <li key={user.email}>
-      {user.name}
-    </li>
+  {uniqueUsers.map((user) => (
+    <li key={user.email}>{user.name}</li>
   ))}
 </ul>
 ```
 
-***
+---
 
 ## Performance Notes
 
 ### Primitive Values
 
 ```javascript
-[...new Set(arr)]
+[...new Set(arr)];
 ```
 
 **Time:** `O(n)`
 
-***
+---
 
 ### Objects with Custom Key
 
@@ -1066,19 +909,19 @@ new Map(...)
 
 **Time:** `O(n)`
 
-***
+---
 
 ### Deep Object Comparison
 
 ```javascript
-JSON.stringify(object)
+JSON.stringify(object);
 ```
 
 **Time:** Depends on object size and structure.
 
 Avoid for very large datasets if possible.
 
-***
+---
 
 ## Interview One-Liner
 
@@ -1088,7 +931,7 @@ Avoid for very large datasets if possible.
 
 When objects contain nested structures, you can create uniqueness based on deeply nested properties.
 
-***
+---
 
 # Example 1: Unique by Nested Email
 
@@ -1100,26 +943,26 @@ const users = [
     id: 1,
     profile: {
       contact: {
-        email: "sudhir@test.com"
-      }
-    }
+        email: "sudhir@test.com",
+      },
+    },
   },
   {
     id: 2,
     profile: {
       contact: {
-        email: "john@test.com"
-      }
-    }
+        email: "john@test.com",
+      },
+    },
   },
   {
     id: 3,
     profile: {
       contact: {
-        email: "sudhir@test.com"
-      }
-    }
-  }
+        email: "sudhir@test.com",
+      },
+    },
+  },
 ];
 ```
 
@@ -1127,12 +970,7 @@ const users = [
 
 ```javascript
 const uniqueUsers = [
-  ...new Map(
-    users.map(user => [
-      user.profile.contact.email,
-      user
-    ])
-  ).values()
+  ...new Map(users.map((user) => [user.profile.contact.email, user])).values(),
 ];
 
 console.log(uniqueUsers);
@@ -1146,22 +984,22 @@ console.log(uniqueUsers);
     id: 3,
     profile: {
       contact: {
-        email: "sudhir@test.com"
-      }
-    }
+        email: "sudhir@test.com",
+      },
+    },
   },
   {
     id: 2,
     profile: {
       contact: {
-        email: "john@test.com"
-      }
-    }
-  }
-]
+        email: "john@test.com",
+      },
+    },
+  },
+];
 ```
 
-***
+---
 
 # Example 2: Unique by Multiple Deep Keys
 
@@ -1173,35 +1011,35 @@ const employees = [
     profile: {
       personal: {
         firstName: "Sudhir",
-        lastName: "Jedhe"
+        lastName: "Jedhe",
       },
       location: {
-        city: "Pune"
-      }
-    }
+        city: "Pune",
+      },
+    },
   },
   {
     profile: {
       personal: {
         firstName: "John",
-        lastName: "Smith"
+        lastName: "Smith",
       },
       location: {
-        city: "London"
-      }
-    }
+        city: "London",
+      },
+    },
   },
   {
     profile: {
       personal: {
         firstName: "Sudhir",
-        lastName: "Jedhe"
+        lastName: "Jedhe",
       },
       location: {
-        city: "Pune"
-      }
-    }
-  }
+        city: "Pune",
+      },
+    },
+  },
 ];
 ```
 
@@ -1210,24 +1048,24 @@ const employees = [
 ```javascript
 const uniqueEmployees = [
   ...new Map(
-    employees.map(emp => [
+    employees.map((emp) => [
       `${emp.profile.personal.firstName}-${emp.profile.personal.lastName}-${emp.profile.location.city}`,
-      emp
-    ])
-  ).values()
+      emp,
+    ]),
+  ).values(),
 ];
 
 console.log(uniqueEmployees);
 ```
 
-***
+---
 
 # Example 3: Generic Deep Path Utility
 
 Instead of hardcoding:
 
 ```javascript
-user.profile.contact.email
+user.profile.contact.email;
 ```
 
 Create a reusable helper.
@@ -1236,12 +1074,7 @@ Create a reusable helper.
 
 ```javascript
 function getValue(obj, path) {
-  return path
-    .split(".")
-    .reduce(
-      (acc, key) => acc?.[key],
-      obj
-    );
+  return path.split(".").reduce((acc, key) => acc?.[key], obj);
 }
 ```
 
@@ -1249,30 +1082,19 @@ function getValue(obj, path) {
 
 ```javascript
 function uniqueByPath(arr, path) {
-  return [
-    ...new Map(
-      arr.map(item => [
-        getValue(item, path),
-        item
-      ])
-    ).values()
-  ];
+  return [...new Map(arr.map((item) => [getValue(item, path), item])).values()];
 }
 ```
 
 ### Usage
 
 ```javascript
-const uniqueUsers =
-  uniqueByPath(
-    users,
-    "profile.contact.email"
-  );
+const uniqueUsers = uniqueByPath(users, "profile.contact.email");
 
 console.log(uniqueUsers);
 ```
 
-***
+---
 
 # Example 4: Deep Nested Array Data
 
@@ -1283,40 +1105,36 @@ const projects = [
   {
     team: {
       lead: {
-        email: "lead1@test.com"
-      }
-    }
+        email: "lead1@test.com",
+      },
+    },
   },
   {
     team: {
       lead: {
-        email: "lead2@test.com"
-      }
-    }
+        email: "lead2@test.com",
+      },
+    },
   },
   {
     team: {
       lead: {
-        email: "lead1@test.com"
-      }
-    }
-  }
+        email: "lead1@test.com",
+      },
+    },
+  },
 ];
 ```
 
 ### Unique by Lead Email
 
 ```javascript
-const uniqueProjects =
-  uniqueByPath(
-    projects,
-    "team.lead.email"
-  );
+const uniqueProjects = uniqueByPath(projects, "team.lead.email");
 
 console.log(uniqueProjects);
 ```
 
-***
+---
 
 # Example 5: Full Object Uniqueness
 
@@ -1327,30 +1145,25 @@ const data = [
   {
     profile: {
       city: "Pune",
-      role: "React"
-    }
+      role: "React",
+    },
   },
   {
     profile: {
       city: "Pune",
-      role: "React"
-    }
+      role: "React",
+    },
   },
   {
     profile: {
       city: "Mumbai",
-      role: "React"
-    }
-  }
+      role: "React",
+    },
+  },
 ];
 
 const unique = [
-  ...new Map(
-    data.map(item => [
-      JSON.stringify(item),
-      item
-    ])
-  ).values()
+  ...new Map(data.map((item) => [JSON.stringify(item), item])).values(),
 ];
 
 console.log(unique);
@@ -1363,84 +1176,69 @@ console.log(unique);
   {
     profile: {
       city: "Pune",
-      role: "React"
-    }
+      role: "React",
+    },
   },
   {
     profile: {
       city: "Mumbai",
-      role: "React"
-    }
-  }
-]
+      role: "React",
+    },
+  },
+];
 ```
 
-***
+---
 
 # React Example
 
 ### Remove Duplicate Users by Deep Email
 
-```jsx
+```js
 import { useMemo } from "react";
 
 function UsersList({ users }) {
   const uniqueUsers = useMemo(() => {
     return [
       ...new Map(
-        users.map(user => [
-          user.profile.contact.email,
-          user
-        ])
-      ).values()
+        users.map((user) => [user.profile.contact.email, user]),
+      ).values(),
     ];
   }, [users]);
 
   return (
     <ul>
-      {uniqueUsers.map(user => (
-        <li key={user.id}>
-          {user.profile.contact.email}
-        </li>
+      {uniqueUsers.map((user) => (
+        <li key={user.id}>{user.profile.contact.email}</li>
       ))}
     </ul>
   );
 }
 ```
 
-***
+---
 
 # Interview Utility Function
 
 ```javascript
 function uniqueBy(arr, selector) {
-  return [
-    ...new Map(
-      arr.map(item => [
-        selector(item),
-        item
-      ])
-    ).values()
-  ];
+  return [...new Map(arr.map((item) => [selector(item), item])).values()];
 }
 ```
 
 ### Usage
 
 ```javascript
-uniqueBy(
-  users,
-  user => user.profile.contact.email
-);
+uniqueBy(users, (user) => user.profile.contact.email);
 
 uniqueBy(
   employees,
-  emp =>
-    `${emp.profile.personal.firstName}-${emp.profile.personal.lastName}-${emp.profile.location.city}`
+  (emp) =>
+    `${emp.profile.personal.firstName}-${emp.profile.personal.lastName}-${emp.profile.location.city}`,
 );
 ```
 
-***
+---
 
 ## Complexity
 
@@ -1472,37 +1270,37 @@ const users = [
     id: 1,
     profile: {
       contact: {
-        email: "sudhir@test.com"
-      }
-    }
+        email: "sudhir@test.com",
+      },
+    },
   },
   {
     id: 2,
-    profile: null
+    profile: null,
   },
   {
     id: 3,
     profile: {
       contact: {
-        email: "john@test.com"
-      }
-    }
+        email: "john@test.com",
+      },
+    },
   },
   {
     id: 4,
     profile: {
       contact: {
-        email: "sudhir@test.com"
-      }
-    }
-  }
+        email: "sudhir@test.com",
+      },
+    },
+  },
 ];
 ```
 
 Direct access:
 
 ```javascript
-user.profile.contact.email
+user.profile.contact.email;
 ```
 
 can throw:
@@ -1511,7 +1309,7 @@ can throw:
 Cannot read properties of null
 ```
 
-***
+---
 
 # Null-Safe Unique by Nested Email
 
@@ -1520,12 +1318,11 @@ Using optional chaining:
 ```javascript
 const uniqueUsers = [
   ...new Map(
-    users.map(user => [
-      user.profile?.contact?.email ??
-        `missing-${user.id}`,
-      user
-    ])
-  ).values()
+    users.map((user) => [
+      user.profile?.contact?.email ?? `missing-${user.id}`,
+      user,
+    ]),
+  ).values(),
 ];
 
 console.log(uniqueUsers);
@@ -1539,26 +1336,26 @@ console.log(uniqueUsers);
     id: 4,
     profile: {
       contact: {
-        email: "sudhir@test.com"
-      }
-    }
+        email: "sudhir@test.com",
+      },
+    },
   },
   {
     id: 2,
-    profile: null
+    profile: null,
   },
   {
     id: 3,
     profile: {
       contact: {
-        email: "john@test.com"
-      }
-    }
-  }
-]
+        email: "john@test.com",
+      },
+    },
+  },
+];
 ```
 
-***
+---
 
 # Generic Deep Path Helper
 
@@ -1566,12 +1363,7 @@ console.log(uniqueUsers);
 
 ```javascript
 function getValue(obj, path) {
-  return path
-    .split(".")
-    .reduce(
-      (acc, key) => acc?.[key],
-      obj
-    );
+  return path.split(".").reduce((acc, key) => acc?.[key], obj);
 }
 ```
 
@@ -1582,9 +1374,7 @@ function uniqueByPath(arr, path) {
   const map = new Map();
 
   for (const item of arr) {
-    const key =
-      getValue(item, path) ??
-      Symbol();
+    const key = getValue(item, path) ?? Symbol();
 
     map.set(key, item);
   }
@@ -1596,35 +1386,23 @@ function uniqueByPath(arr, path) {
 ### Usage
 
 ```javascript
-const uniqueUsers =
-  uniqueByPath(
-    users,
-    "profile.contact.email"
-  );
+const uniqueUsers = uniqueByPath(users, "profile.contact.email");
 ```
 
-***
+---
 
 # Optimising `uniqueBy` for Large Nested Datasets
 
 Imagine:
 
 ```javascript
-100,000+
-500,000+
-records
+(100, 000 + 500, 000 + records);
 ```
 
 ### ❌ Slow Approach
 
 ```javascript
-arr.filter(
-  (item, index) =>
-    index ===
-    arr.findIndex(
-      x => x.id === item.id
-    )
-);
+arr.filter((item, index) => index === arr.findIndex((x) => x.id === item.id));
 ```
 
 Complexity:
@@ -1633,22 +1411,16 @@ Complexity:
 O(n²)
 ```
 
-***
+---
 
 ### ✅ Fast Approach
 
 ```javascript
-function uniqueBy(
-  arr,
-  selector
-) {
+function uniqueBy(arr, selector) {
   const seen = new Map();
 
   for (const item of arr) {
-    seen.set(
-      selector(item),
-      item
-    );
+    seen.set(selector(item), item);
   }
 
   return [...seen.values()];
@@ -1662,17 +1434,12 @@ Time:  O(n)
 Space: O(n)
 ```
 
-***
+---
 
 ### Large Dataset Example
 
 ```javascript
-const uniqueUsers =
-  uniqueBy(
-    users,
-    user =>
-      user.profile?.contact?.email
-  );
+const uniqueUsers = uniqueBy(users, (user) => user.profile?.contact?.email);
 ```
 
 Benefits:
@@ -1685,20 +1452,19 @@ Benefits:
 
 ✅ Suitable for large API responses
 
-***
+---
 
 # React Example: Filter Unique Nested Users
 
-```jsx
+```js
 import { useMemo } from "react";
 
 function UsersList({ users }) {
   const uniqueUsers = useMemo(() => {
     const map = new Map();
 
-    users.forEach(user => {
-      const email =
-        user.profile?.contact?.email;
+    users.forEach((user) => {
+      const email = user.profile?.contact?.email;
 
       if (email) {
         map.set(email, user);
@@ -1713,10 +1479,8 @@ function UsersList({ users }) {
       <h2>Unique Users</h2>
 
       <ul>
-        {uniqueUsers.map(user => (
-          <li key={user.id}>
-            {user.profile.contact.email}
-          </li>
+        {uniqueUsers.map((user) => (
+          <li key={user.id}>{user.profile.contact.email}</li>
         ))}
       </ul>
     </div>
@@ -1724,7 +1488,7 @@ function UsersList({ users }) {
 }
 ```
 
-***
+---
 
 ## Example Data
 
@@ -1734,29 +1498,26 @@ const users = [
     id: 1,
     profile: {
       contact: {
-        email:
-          "sudhir@test.com"
-      }
-    }
+        email: "sudhir@test.com",
+      },
+    },
   },
   {
     id: 2,
     profile: {
       contact: {
-        email:
-          "john@test.com"
-      }
-    }
+        email: "john@test.com",
+      },
+    },
   },
   {
     id: 3,
     profile: {
       contact: {
-        email:
-          "sudhir@test.com"
-      }
-    }
-  }
+        email: "sudhir@test.com",
+      },
+    },
+  },
 ];
 ```
 
@@ -1769,15 +1530,12 @@ john@test.com
 
 Duplicate email removed.
 
-***
+---
 
 # Reusable Production Utility
 
 ```javascript
-function uniqueBy(
-  arr,
-  selector
-) {
+function uniqueBy(arr, selector) {
   const map = new Map();
 
   for (const item of arr) {
@@ -1795,20 +1553,16 @@ function uniqueBy(
 ### Usage
 
 ```javascript
-uniqueBy(
-  users,
-  user =>
-    user.profile?.contact?.email
-);
+uniqueBy(users, (user) => user.profile?.contact?.email);
 
 uniqueBy(
   users,
-  user =>
-    `${user.profile?.personal?.firstName}-${user.profile?.personal?.lastName}`
+  (user) =>
+    `${user.profile?.personal?.firstName}-${user.profile?.personal?.lastName}`,
 );
 ```
 
-***
+---
 
 ## Senior Interview Answer
 

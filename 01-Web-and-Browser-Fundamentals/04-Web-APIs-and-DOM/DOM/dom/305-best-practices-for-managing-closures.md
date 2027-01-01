@@ -100,7 +100,7 @@ Uncleared timers are a common production memory leak source.
 
 Bad:
 
-```jsx
+```js
 const handler = useCallback(() => {
   // captures 20 props
   // captures huge data
@@ -112,4 +112,3 @@ The callback may unintentionally keep large objects alive.
 Capture only what is necessary.
 
 ---
-

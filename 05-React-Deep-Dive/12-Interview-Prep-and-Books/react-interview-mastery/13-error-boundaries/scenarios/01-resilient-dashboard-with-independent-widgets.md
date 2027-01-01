@@ -4,7 +4,7 @@ Weather, stock ticker, news, calendar, todo list. Currently one buggy widget cra
 
 **Approach:** Wrap each widget individually in its own error boundary, plus keep one global boundary at the app root as a last resort for anything outside the widget grid (routing errors, layout bugs).
 
-```jsx
+```js
 function Widget({ title, children }) {
   return (
     <ErrorBoundary
@@ -25,11 +25,21 @@ function Widget({ title, children }) {
 function Dashboard() {
   return (
     <div className="grid">
-      <Widget title="Weather"><WeatherWidget /></Widget>
-      <Widget title="Stocks"><StockTicker /></Widget>
-      <Widget title="News"><NewsFeed /></Widget>
-      <Widget title="Calendar"><CalendarWidget /></Widget>
-      <Widget title="Todo"><TodoList /></Widget>
+      <Widget title="Weather">
+        <WeatherWidget />
+      </Widget>
+      <Widget title="Stocks">
+        <StockTicker />
+      </Widget>
+      <Widget title="News">
+        <NewsFeed />
+      </Widget>
+      <Widget title="Calendar">
+        <CalendarWidget />
+      </Widget>
+      <Widget title="Todo">
+        <TodoList />
+      </Widget>
     </div>
   );
 }

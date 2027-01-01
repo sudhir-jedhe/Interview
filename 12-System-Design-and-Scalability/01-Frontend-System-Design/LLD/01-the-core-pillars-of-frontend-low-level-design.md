@@ -10,22 +10,19 @@ While High-Level Design focuses on the broader system architecture (e.g., SSR vs
 
 Designing modular, reusable, and extendable UI components requires explicitly defining their **Props, State, Events, and Composition models**.
 
-* **Atomic Design Principle:** Structuring UI elements into Atoms (Buttons, Inputs), Molecules (Search Inputs), Organisms (Headers), Templates, and Pages.
-* **Component Interface (API) Design:** Defining clean prop interfaces, controlled vs. uncontrolled state behaviors, and composition slots.
+- **Atomic Design Principle:** Structuring UI elements into Atoms (Buttons, Inputs), Molecules (Search Inputs), Organisms (Headers), Templates, and Pages.
+- **Component Interface (API) Design:** Defining clean prop interfaces, controlled vs. uncontrolled state behaviors, and composition slots.
 
 > **Example:** Designing the API for a flexible `<Accordion/>` component:
 >
-> ```jsx
+> ```js
 > <Accordion allowMultiple={false} defaultExpandedIndex={0}>
 >   <Accordion.Item id="item1">
 >     <Accordion.Header>Section 1 Title</Accordion.Header>
 >     <Accordion.Content>Section 1 Body Content</Accordion.Content>
 >   </Accordion.Item>
 > </Accordion>
-> 
 > ```
->
->
 
 ---
 
@@ -33,9 +30,9 @@ Designing modular, reusable, and extendable UI components requires explicitly de
 
 LLD defines how data flows unidirectionally across UI layers and how mutations are handled:
 
-* **Local vs. Global State:** Deciding whether state belongs inside the component (`useState`) or inside a global store (Redux, Zustand, Context API).
-* **State Normalization:** Converting nested, complex API responses into normalized relational lookup tables (Hash Maps) to make updates $O(1)$ fast.
-* **Immutability:** Ensuring state changes create new reference copies rather than mutating existing memory locations directly.
+- **Local vs. Global State:** Deciding whether state belongs inside the component (`useState`) or inside a global store (Redux, Zustand, Context API).
+- **State Normalization:** Converting nested, complex API responses into normalized relational lookup tables (Hash Maps) to make updates $O(1)$ fast.
+- **Immutability:** Ensuring state changes create new reference copies rather than mutating existing memory locations directly.
 
 ---
 
@@ -57,10 +54,10 @@ Applying proven software design patterns to solve recurring frontend problems:
 
 Many frontend LLD problems require selecting the optimal algorithm or data structure to maintain high frame rates (60fps) and low memory footprints:
 
-* **Virtualized List (Windowing):** Rendering only visible DOM nodes to prevent DOM node bloat during rendering of large lists (10,000+ items).
-* **Autocomplete / Search Suggestions:** Using a **Trie** data structure for fast $O(k)$ prefix matches.
-* **Undo / Redo Action Queue:** Implementing **Two Stacks** or the **Command Pattern** to navigate user history state.
-* **Nested Comments / File Tree View:** Using **Recursive Component Rendering** and tree traversals.
+- **Virtualized List (Windowing):** Rendering only visible DOM nodes to prevent DOM node bloat during rendering of large lists (10,000+ items).
+- **Autocomplete / Search Suggestions:** Using a **Trie** data structure for fast $O(k)$ prefix matches.
+- **Undo / Redo Action Queue:** Implementing **Two Stacks** or the **Command Pattern** to navigate user history state.
+- **Nested Comments / File Tree View:** Using **Recursive Component Rendering** and tree traversals.
 
 ---
 
@@ -68,10 +65,10 @@ Many frontend LLD problems require selecting the optimal algorithm or data struc
 
 Fine-tuning the runtime execution performance of client-side code:
 
-* **Debouncing & Throttling:** Limiting execution frequencies for user inputs, window resizes, and scroll listeners.
-* **Memory Leak Prevention:** Cleaning up asynchronous subscriptions, timers, and event listeners on unmount (`AbortController`, cleanup functions).
-* **DOM Event Delegation:** Attaching a single event listener to a common parent node rather than dozens to child nodes.
-* **Browser Observers:** Using `IntersectionObserver` for lazy loading, `ResizeObserver` for dynamic layouts, or `MutationObserver` for DOM monitoring.
+- **Debouncing & Throttling:** Limiting execution frequencies for user inputs, window resizes, and scroll listeners.
+- **Memory Leak Prevention:** Cleaning up asynchronous subscriptions, timers, and event listeners on unmount (`AbortController`, cleanup functions).
+- **DOM Event Delegation:** Attaching a single event listener to a common parent node rather than dozens to child nodes.
+- **Browser Observers:** Using `IntersectionObserver` for lazy loading, `ResizeObserver` for dynamic layouts, or `MutationObserver` for DOM monitoring.
 
 ---
 
@@ -112,18 +109,17 @@ interface AutocompleteProps {
   onSelect: (value: string) => void;
   maxSuggestions?: number;
 }
-
 ```
 
 ### 2. Internal State Model
 
-* `query` (string): The current input field value.
-* `suggestions` (string[]): The array of returned matching strings.
-* `selectedIndex` (number): The currently highlighted item when navigating using Keyboard Arrows.
-* `isLoading` (boolean): Controls loading indicator display.
+- `query` (string): The current input field value.
+- `suggestions` (string[]): The array of returned matching strings.
+- `selectedIndex` (number): The currently highlighted item when navigating using Keyboard Arrows.
+- `isLoading` (boolean): Controls loading indicator display.
 
 ### 3. Concrete Implementation Logic
 
-* **Debouncing:** Implement a custom `useDebounce` hook (e.g., 300ms) to throttle API calls.
-* **Cancellation:** Use `AbortController` to cancel pending in-flight requests if a user keeps typing.
-* **Accessibility (a11y):** Add ARIA tags (`aria-expanded`, `aria-activedescendant`, `role="combobox"`) for full keyboard and screen-reader support.
+- **Debouncing:** Implement a custom `useDebounce` hook (e.g., 300ms) to throttle API calls.
+- **Cancellation:** Use `AbortController` to cancel pending in-flight requests if a user keeps typing.
+- **Accessibility (a11y):** Add ARIA tags (`aria-expanded`, `aria-activedescendant`, `role="combobox"`) for full keyboard and screen-reader support.

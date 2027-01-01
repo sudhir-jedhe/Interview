@@ -13,23 +13,22 @@ React binds component state to a specific **Fiber node at a specific position in
 
 **Common Use Cases & Patterns**
 
-* **Switching Between Profiles / Entities**
-If a detail view maintains draft input text, switching between items without changing `key` would leave the previous user's draft in the inputs. Adding a dynamic `key` resets the form instantly:
+- **Switching Between Profiles / Entities**
+  If a detail view maintains draft input text, switching between items without changing `key` would leave the previous user's draft in the inputs. Adding a dynamic `key` resets the form instantly:
 
-```jsx
+```js
 // ✅ Clean: State resets automatically when userId changes
 <UserProfileForm key={user.id} userId={user.id} />
-
 ```
 
-* **Resetting a Multistep Form or Game**
-Instead of writing manual reset functions that set 10 different state variables back to defaults:
+- **Resetting a Multistep Form or Game**
+  Instead of writing manual reset functions that set 10 different state variables back to defaults:
 
-```jsx
+```js
 function App() {
   const [formId, setFormId] = useState(0);
 
-  const handleReset = () => setFormId(prev => prev + 1);
+  const handleReset = () => setFormId((prev) => prev + 1);
 
   return (
     <>
@@ -38,7 +37,6 @@ function App() {
     </>
   );
 }
-
 ```
 
 ---
@@ -52,7 +50,7 @@ function App() {
 
 > **Best Practice:** If all internal state inside a component should be discarded when a specific prop changes, pass that prop as a `key` rather than syncing state inside `useEffect`.
 
-****************************
+---
 
 Your explanation is correct overall. This is an important **senior React interview topic: Resetting component state using **`key`.
 
@@ -64,15 +62,13 @@ React component identity is determined by its **type, key, and position in the p
 
 Imagine a banking dashboard where an administrator switches between customers.
 
-```jsx
+```js
 function CustomerDashboard() {
   const [customerId, setCustomerId] = useState("101");
 
   return (
     <>
-      <button onClick={() => setCustomerId("102")}>
-        Switch Customer
-      </button>
+      <button onClick={() => setCustomerId("102")}>Switch Customer</button>
 
       <CustomerDetails key={customerId} customerId={customerId} />
     </>
@@ -89,10 +85,7 @@ function CustomerDetails({ customerId }) {
 
       <p>Selected tab: {tab}</p>
 
-      <input
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
-      />
+      <input value={draft} onChange={(e) => setDraft(e.target.value)} />
     </div>
   );
 }
@@ -150,4 +143,3 @@ When `customerId` changes:
 3. The old component's state is discarded.
 4. The previous API request continues running unless explicitly cancelled.
 5. Its response may still arrive after the new component mounts.
-

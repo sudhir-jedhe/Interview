@@ -4,16 +4,16 @@ Here is a production-ready, highly accessible **Autocomplete / Typeahead compone
 
 ### `Autocomplete.jsx`
 
-```jsx
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import './Autocomplete.css';
+```js
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import "./Autocomplete.css";
 
-export default function Autocomplete({ 
-  placeholder = "Search...", 
-  delay = 300, 
-  minChars = 2 
+export default function Autocomplete({
+  placeholder = "Search...",
+  delay = 300,
+  minChars = 2,
 }) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -42,18 +42,18 @@ export default function Autocomplete({
         // Replace with your endpoint (e.g., https://api.example.com/search?q=${query})
         const response = await fetch(
           `https://jsonplaceholder.typicode.com/users?name_like=${encodeURIComponent(query)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
-        
-        if (!response.ok) throw new Error('Failed to fetch suggestions');
-        
+
+        if (!response.ok) throw new Error("Failed to fetch suggestions");
+
         const data = await response.json();
         setSuggestions(data);
         setIsOpen(true);
         setHighlightedIndex(-1);
       } catch (err) {
-        if (err.name !== 'AbortError') {
-          setError('Something went wrong. Please try again.');
+        if (err.name !== "AbortError") {
+          setError("Something went wrong. Please try again.");
           setSuggestions([]);
         }
       } finally {
@@ -74,37 +74,41 @@ export default function Autocomplete({
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // 3. Keyboard Navigation Handler (Accessibility standard)
   const handleKeyDown = (e) => {
-    if (!isOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && suggestions.length > 0) {
+    if (
+      !isOpen &&
+      (e.key === "ArrowDown" || e.key === "ArrowUp") &&
+      suggestions.length > 0
+    ) {
       setIsOpen(true);
       return;
     }
 
     switch (e.key) {
-      case 'ArrowDown':
+      case "ArrowDown":
         e.preventDefault();
-        setHighlightedIndex((prev) => 
-          prev < suggestions.length - 1 ? prev + 1 : 0
+        setHighlightedIndex((prev) =>
+          prev < suggestions.length - 1 ? prev + 1 : 0,
         );
         break;
-      case 'ArrowUp':
+      case "ArrowUp":
         e.preventDefault();
-        setHighlightedIndex((prev) => 
-          prev > 0 ? prev - 1 : suggestions.length - 1
+        setHighlightedIndex((prev) =>
+          prev > 0 ? prev - 1 : suggestions.length - 1,
         );
         break;
-      case 'Enter':
+      case "Enter":
         e.preventDefault();
         if (highlightedIndex >= 0 && highlightedIndex < suggestions.length) {
           handleSelect(suggestions[highlightedIndex]);
         }
         break;
-      case 'Escape':
+      case "Escape":
         setIsOpen(false);
         setHighlightedIndex(-1);
         inputRef.current?.blur();
@@ -121,7 +125,8 @@ export default function Autocomplete({
     inputRef.current?.focus();
   };
 
-  const activeDescendantId = highlightedIndex >= 0 ? `suggestion-item-${highlightedIndex}` : undefined;
+  const activeDescendantId =
+    highlightedIndex >= 0 ? `suggestion-item-${highlightedIndex}` : undefined;
 
   return (
     <div className="autocomplete-wrapper" ref={wrapperRef}>
@@ -132,7 +137,9 @@ export default function Autocomplete({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleKeyDown}
-          onFocus={() => { if (suggestions.length > 0) setIsOpen(true); }}
+          onFocus={() => {
+            if (suggestions.length > 0) setIsOpen(true);
+          }}
           placeholder={placeholder}
           // Accessibility Attributes (WAI-ARIA Combobox)
           role="combobox"
@@ -142,49 +149,55 @@ export default function Autocomplete({
           aria-activedescendant={activeDescendantId}
           aria-haspopup="listbox"
         />
-        {isLoading && <span className="loader-spinner" aria-hidden="true">⏳</span>}
+        {isLoading && (
+          <span className="loader-spinner" aria-hidden="true">
+            ⏳
+          </span>
+        )}
       </div>
 
       {/* Screen Reader Live Announcements */}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
-        {isLoading ? "Loading suggestions..." : `${suggestions.length} results available.`}
+        {isLoading
+          ? "Loading suggestions..."
+          : `${suggestions.length} results available.`}
       </div>
 
       {isOpen && (
-        <ul 
+        <ul
           ref={listboxRef}
-          id="autocomplete-listbox" 
-          role="listbox" 
+          id="autocomplete-listbox"
+          role="listbox"
           className="suggestions-list"
         >
           {error && <li className="suggestion-error">{error}</li>}
-          
+
           {!error && suggestions.length === 0 && !isLoading && (
             <li className="no-results">No matches found</li>
           )}
 
-          {!error && suggestions.map((item, index) => {
-            const isHighlighted = index === highlightedIndex;
-            return (
-              <li
-                key={item.id || index}
-                id={`suggestion-item-${index}`}
-                role="option"
-                aria-selected={isHighlighted}
-                className={`suggestion-item ${isHighlighted ? 'highlighted' : ''}`}
-                onMouseEnter={() => setHighlightedIndex(index)}
-                onClick={() => handleSelect(item)}
-              >
-                {item.name}
-              </li>
-            );
-          })}
+          {!error &&
+            suggestions.map((item, index) => {
+              const isHighlighted = index === highlightedIndex;
+              return (
+                <li
+                  key={item.id || index}
+                  id={`suggestion-item-${index}`}
+                  role="option"
+                  aria-selected={isHighlighted}
+                  className={`suggestion-item ${isHighlighted ? "highlighted" : ""}`}
+                  onMouseEnter={() => setHighlightedIndex(index)}
+                  onClick={() => handleSelect(item)}
+                >
+                  {item.name}
+                </li>
+              );
+            })}
         </ul>
       )}
     </div>
   );
 }
-
 ```
 
 ---
@@ -239,7 +252,7 @@ export default function Autocomplete({
   border-radius: 6px;
   max-height: 240px;
   overflow-y: auto;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   z-index: 1000;
 }
 
@@ -255,7 +268,8 @@ export default function Autocomplete({
   color: #0066cc;
 }
 
-.no-results, .suggestion-error {
+.no-results,
+.suggestion-error {
   padding: 10px 14px;
   color: #666;
   font-size: 14px;
@@ -274,7 +288,6 @@ export default function Autocomplete({
   white-space: nowrap;
   border: 0;
 }
-
 ```
 
 ---
@@ -285,8 +298,8 @@ export default function Autocomplete({
 2. **Race-Condition & Stale State Defense (`AbortController`)**: Cancels any unresolved, outdated API requests if a user types a new character before the previous fetch resolves.
 3. **Accessibility (WAI-ARIA Combobox Pattern)**:
 
-* Uses `role="combobox"`, `aria-expanded`, `aria-autocomplete="list"`, and `aria-controls`.
-* Dynamic active descendant tracking via `aria-activedescendant` allows screen readers to natively read the focused keyboard option.
-* Includes an `aria-live="polite"` region to announce state updates (e.g., results count) automatically.
+- Uses `role="combobox"`, `aria-expanded`, `aria-autocomplete="list"`, and `aria-controls`.
+- Dynamic active descendant tracking via `aria-activedescendant` allows screen readers to natively read the focused keyboard option.
+- Includes an `aria-live="polite"` region to announce state updates (e.g., results count) automatically.
 
 1. **Full Keyboard Control**: Arrow Up/Down to navigate items, Enter to select the highlighted row, and Escape to dismiss the menu.

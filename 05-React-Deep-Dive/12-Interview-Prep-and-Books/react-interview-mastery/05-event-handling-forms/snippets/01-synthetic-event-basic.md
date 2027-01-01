@@ -1,6 +1,6 @@
 # Snippet: Basic SyntheticEvent usage
 
-```jsx
+```js
 // Same shape as a native event
 function ClickLogger() {
   function handleClick(event) {

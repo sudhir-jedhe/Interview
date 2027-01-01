@@ -24,7 +24,6 @@ mapWithChunksAsync(array, asyncMapper, chunkSize)
   .catch((error) => {
     console.error(error);
   });
-
 ```
 
 ```js
@@ -59,7 +58,7 @@ const mapLimit = (arr, limit, fn) => {
     // chop the input array into the subarray of limit
     // [[1, 2, 3], [1, 2, 3]]
     let chopped = arr.chop(limit);
-    
+
     // for all the subarrays of chopped
     // run it in series
     // that is one after another
@@ -73,14 +72,13 @@ const mapLimit = (arr, limit, fn) => {
         // after all the tasks are executed
         // merge the output with the previous one and resolve
         return new Promise((resolve, reject) => {
-
           const results = [];
           let tasksCompleted = 0;
           b.forEach((e) => {
             fn(e, (error, value) => {
-              if(error){
+              if (error) {
                 reject(error);
-              }else{
+              } else {
                 results.push(value);
                 tasksCompleted++;
                 if (tasksCompleted >= b.length) {
@@ -90,11 +88,10 @@ const mapLimit = (arr, limit, fn) => {
             });
           });
         });
-
       });
     }, Promise.resolve([]));
 
-    // based on final promise state 
+    // based on final promise state
     // invoke the final promise.
     final
       .then((result) => {
@@ -142,14 +139,14 @@ let numPromise = mapLimit([1, 2, 3, 4, 5], 3, function (num, callback) {
   setTimeout(function () {
     num = num * 2;
     console.log(num);
-    
+
     // throw error
     if(num === 6){
       callback(true);
     }else{
       callback(null, num);
     }
-    
+
   }, 2000);
 });
 
@@ -167,7 +164,7 @@ Output:
 
 A **chunk-based `mapLimit`** processes items in batches of size `limit`. Each batch runs in parallel using `Promise.all()`, and the next batch starts only after the current batch completes.
 
-***
+---
 
 # Chunk-Based `mapLimit`
 
@@ -178,9 +175,7 @@ async function mapLimit(items, limit, asyncMapper) {
   for (let i = 0; i < items.length; i += limit) {
     const chunk = items.slice(i, i + limit);
 
-    const chunkResults = await Promise.all(
-      chunk.map(asyncMapper)
-    );
+    const chunkResults = await Promise.all(chunk.map(asyncMapper));
 
     results.push(...chunkResults);
   }
@@ -189,15 +184,13 @@ async function mapLimit(items, limit, asyncMapper) {
 }
 ```
 
-***
+---
 
 # Example
 
 ```javascript
 async function square(num) {
-  await new Promise(resolve =>
-    setTimeout(resolve, 1000)
-  );
+  await new Promise((resolve) => setTimeout(resolve, 1000));
 
   console.log(`Processing ${num}`);
 
@@ -205,11 +198,7 @@ async function square(num) {
 }
 
 (async () => {
-  const result = await mapLimit(
-    [1, 2, 3, 4, 5, 6],
-    2,
-    square
-  );
+  const result = await mapLimit([1, 2, 3, 4, 5, 6], 2, square);
 
   console.log(result);
 })();
@@ -231,10 +220,10 @@ Batch 3:
 > **Output:**
 
 ```javascript
-[1, 4, 9, 16, 25, 36]
+[1, 4, 9, 16, 25, 36];
 ```
 
-***
+---
 
 # Visual Flow
 
@@ -258,7 +247,7 @@ Promise.all([3,4])
 Promise.all([5,6])
 ```
 
-***
+---
 
 # Error Handling Version
 
@@ -269,18 +258,16 @@ async function mapLimit(items, limit, asyncMapper) {
   for (let i = 0; i < items.length; i += limit) {
     const chunk = items.slice(i, i + limit);
 
-    const chunkResults = await Promise.allSettled(
-      chunk.map(asyncMapper)
-    );
+    const chunkResults = await Promise.allSettled(chunk.map(asyncMapper));
 
     results.push(
-      ...chunkResults.map(result =>
+      ...chunkResults.map((result) =>
         result.status === "fulfilled"
           ? result.value
           : {
-              error: result.reason.message
-            }
-      )
+              error: result.reason.message,
+            },
+      ),
     );
   }
 
@@ -299,11 +286,7 @@ async function task(num) {
   return num * 2;
 }
 
-const result = await mapLimit(
-  [1, 2, 3, 4, 5],
-  2,
-  task
-);
+const result = await mapLimit([1, 2, 3, 4, 5], 2, task);
 
 console.log(result);
 ```
@@ -311,27 +294,17 @@ console.log(result);
 > **Output:**
 
 ```javascript
-[
-  2,
-  4,
-  6,
-  { error: "Failed" },
-  10
-]
+[2, 4, 6, { error: "Failed" }, 10];
 ```
 
-***
+---
 
 # React Example
 
-```jsx
+```js
 useEffect(() => {
   async function loadUsers() {
-    const users = await mapLimit(
-      [1, 2, 3, 4, 5],
-      2,
-      fetchUser
-    );
+    const users = await mapLimit([1, 2, 3, 4, 5], 2, fetchUser);
 
     setUsers(users);
   }
@@ -342,7 +315,7 @@ useEffect(() => {
 
 This prevents firing all requests simultaneously.
 
-***
+---
 
 # Chunk Approach vs Worker Pool Approach
 
@@ -365,7 +338,7 @@ await
 
 ❌ If one task in a chunk is slow, the entire next chunk waits
 
-***
+---
 
 ## Worker Pool Approach
 
@@ -380,7 +353,7 @@ Worker2: 2 → 4 → 6
 
 ✅ Production-ready solution
 
-***
+---
 
 # Interview Answer
 
@@ -393,11 +366,7 @@ async function mapLimit(items, limit, mapper) {
   for (let i = 0; i < items.length; i += limit) {
     const chunk = items.slice(i, i + limit);
 
-    result.push(
-      ...(await Promise.all(
-        chunk.map(mapper)
-      ))
-    );
+    result.push(...(await Promise.all(chunk.map(mapper))));
   }
 
   return result;
@@ -406,38 +375,29 @@ async function mapLimit(items, limit, mapper) {
 
 **Complexity**
 
-* Time: **O(n)**
-* Space: **O(n)**
-* Concurrency: **`limit` parallel operations per batch**
+- Time: **O(n)**
+- Space: **O(n)**
+- Concurrency: **`limit` parallel operations per batch**
 
 ## 1. Chunk-Based `mapLimit()` with Progress Reporting
 
 ```javascript
-async function mapLimit(
-  items,
-  limit,
-  asyncMapper,
-  onProgress
-) {
+async function mapLimit(items, limit, asyncMapper, onProgress) {
   const results = [];
   let completed = 0;
 
   for (let i = 0; i < items.length; i += limit) {
     const chunk = items.slice(i, i + limit);
 
-    const chunkResults = await Promise.allSettled(
-      chunk.map(asyncMapper)
-    );
+    const chunkResults = await Promise.allSettled(chunk.map(asyncMapper));
 
-    chunkResults.forEach(result => {
+    chunkResults.forEach((result) => {
       completed++;
 
       onProgress?.({
         completed,
         total: items.length,
-        percent: Math.round(
-          (completed / items.length) * 100
-        )
+        percent: Math.round((completed / items.length) * 100),
       });
 
       results.push(result);
@@ -451,14 +411,9 @@ async function mapLimit(
 ### Usage
 
 ```javascript
-await mapLimit(
-  [1, 2, 3, 4, 5],
-  2,
-  asyncTask,
-  ({ percent }) => {
-    console.log(`${percent}%`);
-  }
-);
+await mapLimit([1, 2, 3, 4, 5], 2, asyncTask, ({ percent }) => {
+  console.log(`${percent}%`);
+});
 ```
 
 > **Output:**
@@ -471,7 +426,7 @@ await mapLimit(
 100%
 ```
 
-***
+---
 
 # 2. React Example with Error Handling
 
@@ -479,39 +434,29 @@ await mapLimit(
 
 ```javascript
 async function fetchUser(id) {
-  const response = await fetch(
-    `/api/users/${id}`
-  );
+  const response = await fetch(`/api/users/${id}`);
 
   if (!response.ok) {
-    throw new Error(
-      `Failed User ${id}`
-    );
+    throw new Error(`Failed User ${id}`);
   }
 
   return response.json();
 }
 ```
 
-***
+---
 
 ### Component
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
 function UsersPage() {
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
-  const [errors, setErrors] =
-    useState([]);
+  const [errors, setErrors] = useState([]);
 
-  const [progress, setProgress] =
-    useState(0);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -525,22 +470,18 @@ function UsersPage() {
           if (!cancelled) {
             setProgress(percent);
           }
-        }
+        },
       );
 
       if (cancelled) return;
 
       const success = result
-        .filter(
-          r => r.status === "fulfilled"
-        )
-        .map(r => r.value);
+        .filter((r) => r.status === "fulfilled")
+        .map((r) => r.value);
 
       const failures = result
-        .filter(
-          r => r.status === "rejected"
-        )
-        .map(r => r.reason.message);
+        .filter((r) => r.status === "rejected")
+        .map((r) => r.reason.message);
 
       setUsers(success);
       setErrors(failures);
@@ -555,31 +496,25 @@ function UsersPage() {
 
   return (
     <>
-      <h3>
-        Progress: {progress}%
-      </h3>
+      <h3>Progress: {progress}%</h3>
 
       <h4>Users</h4>
 
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
 
       <h4>Errors</h4>
 
       {errors.map((error, idx) => (
-        <div key={idx}>
-          {error}
-        </div>
+        <div key={idx}>{error}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # 3. Chunk-Based vs Worker-Pool `mapLimit`
 
@@ -633,7 +568,7 @@ Task 2 = 10 seconds
 
 Chunk 2 must wait 10 seconds before starting.
 
-***
+---
 
 ## Worker Pool Approach
 
@@ -681,7 +616,7 @@ async function worker() {
 
 ❌ Progress tracking needs extra logic
 
-***
+---
 
 # Performance Example
 
@@ -717,7 +652,7 @@ Total:
 ≈ 11 seconds
 ```
 
-***
+---
 
 ## Worker Pool
 
@@ -737,36 +672,36 @@ Total:
 
 Worker A stays busy instead of waiting.
 
-***
+---
 
 # Senior Front-End Interview Answer
 
 ### Choose Chunk-Based When
 
-* Simplicity matters
-* Small to moderate workloads
-* Batch processing APIs
-* Interview coding rounds
+- Simplicity matters
+- Small to moderate workloads
+- Batch processing APIs
+- Interview coding rounds
 
 ```javascript
 await Promise.all(chunk);
 ```
 
-***
+---
 
 ### Choose Worker Pool When
 
-* Thousands of items
-* API rate limiting
-* File uploads
-* Web scraping
-* Playwright automation
-* Enterprise applications
+- Thousands of items
+- API rate limiting
+- File uploads
+- Web scraping
+- Playwright automation
+- Enterprise applications
 
 ```javascript
-worker()
-worker()
-worker()
+worker();
+worker();
+worker();
 ```
 
 The worker-pool model is generally considered the **production-grade solution** because it maximises concurrency utilisation while respecting the configured limit.
@@ -781,36 +716,27 @@ This example demonstrates:
 ✅ React state updates  
 ✅ File upload / API request style implementation
 
-***
+---
 
 ### Chunk-Based `mapLimit`
 
 ```javascript
-async function mapLimit(
-  items,
-  limit,
-  asyncMapper,
-  onProgress
-) {
+async function mapLimit(items, limit, asyncMapper, onProgress) {
   const results = [];
   let completed = 0;
 
   for (let i = 0; i < items.length; i += limit) {
     const chunk = items.slice(i, i + limit);
 
-    const chunkResults = await Promise.allSettled(
-      chunk.map(asyncMapper)
-    );
+    const chunkResults = await Promise.allSettled(chunk.map(asyncMapper));
 
-    chunkResults.forEach(result => {
+    chunkResults.forEach((result) => {
       completed++;
 
       onProgress?.({
         completed,
         total: items.length,
-        percent: Math.round(
-          (completed / items.length) * 100
-        )
+        percent: Math.round((completed / items.length) * 100),
       });
 
       results.push(result);
@@ -821,53 +747,39 @@ async function mapLimit(
 }
 ```
 
-***
+---
 
 ## React Component
 
-```jsx
+```js
 import React, { useState } from "react";
 
 async function simulateApi(id) {
-  await new Promise(resolve =>
-    setTimeout(resolve, 1000)
-  );
+  await new Promise((resolve) => setTimeout(resolve, 1000));
 
   if (id === 5) {
-    throw new Error(
-      `Request ${id} failed`
-    );
+    throw new Error(`Request ${id} failed`);
   }
 
   return `Data-${id}`;
 }
 
-async function mapLimit(
-  items,
-  limit,
-  mapper,
-  onProgress
-) {
+async function mapLimit(items, limit, mapper, onProgress) {
   const results = [];
   let completed = 0;
 
   for (let i = 0; i < items.length; i += limit) {
     const chunk = items.slice(i, i + limit);
 
-    const chunkResults =
-      await Promise.allSettled(
-        chunk.map(mapper)
-      );
+    const chunkResults = await Promise.allSettled(chunk.map(mapper));
 
-    chunkResults.forEach(result => {
+    chunkResults.forEach((result) => {
       completed++;
 
       onProgress?.({
         completed,
         total: items.length,
-        percent: Math.round(
-          (completed / items.length) * 100
-        )
+        percent: Math.round((completed / items.length) * 100),
       });
 
       results.push(result);
@@ -878,26 +790,21 @@ async function mapLimit(
 }
 
 export default function App() {
-  const [progress, setProgress] =
-    useState(0);
+  const [progress, setProgress] = useState(0);
 
-  const [loading, setLoading] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const [results, setResults] =
-    useState([]);
+  const [results, setResults] = useState([]);
 
   async function startProcessing() {
     setLoading(true);
 
-    const response =
-      await mapLimit(
-        [1,2,3,4,5,6,7,8,9],
-        3,
-        simulateApi,
-        ({ percent }) =>
-          setProgress(percent)
-      );
+    const response = await mapLimit(
+      [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      3,
+      simulateApi,
+      ({ percent }) => setProgress(percent),
+    );
 
     setResults(response);
 
@@ -908,20 +815,15 @@ export default function App() {
     <div
       style={{
         maxWidth: "500px",
-        margin: "20px auto"
+        margin: "20px auto",
       }}
     >
-      <button
-        onClick={startProcessing}
-        disabled={loading}
-      >
+      <button onClick={startProcessing} disabled={loading}>
         Start Processing
       </button>
 
       {/* Progress Label */}
-      <p>
-        Progress: {progress}%
-      </p>
+      <p>Progress: {progress}%</p>
 
       {/* Progress Bar */}
       <div
@@ -930,7 +832,7 @@ export default function App() {
           height: "25px",
           border: "1px solid #ccc",
           borderRadius: "6px",
-          overflow: "hidden"
+          overflow: "hidden",
         }}
       >
         <div
@@ -938,8 +840,7 @@ export default function App() {
             width: `${progress}%`,
             height: "100%",
             backgroundColor: "#4caf50",
-            transition:
-              "width 0.3s ease"
+            transition: "width 0.3s ease",
           }}
         />
       </div>
@@ -947,31 +848,28 @@ export default function App() {
       <h3>Results</h3>
 
       <ul>
-        {results.map(
-          (result, index) => (
-            <li key={index}>
-              {result.status ===
-              "fulfilled"
-                ? result.value
-                : `❌ ${result.reason.message}`}
-            </li>
-          )
-        )}
+        {results.map((result, index) => (
+          <li key={index}>
+            {result.status === "fulfilled"
+              ? result.value
+              : `❌ ${result.reason.message}`}
+          </li>
+        ))}
       </ul>
     </div>
   );
 }
 ```
 
-***
+---
 
 ## Progress Flow
 
 For:
 
 ```javascript
-items = [1,2,3,4,5,6,7,8,9]
-limit = 3
+items = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+limit = 3;
 ```
 
 Execution:
@@ -993,13 +891,13 @@ Chunk 3
 100%
 ```
 
-***
+---
 
 ## Production Enhancement
 
 Show detailed progress:
 
-```jsx
+```js
 <p>
   {completed} of {total} items processed
 </p>
@@ -1014,7 +912,7 @@ Example:
 9 of 9 items processed
 ```
 
-***
+---
 
 ## Interview Answer
 
@@ -1038,48 +936,30 @@ Current Batch: 2 / 4
 Progress: 60%
 ```
 
-***
+---
 
 ## Enhanced Chunk-Based `mapLimit`
 
 ```javascript
-async function mapLimit(
-  items,
-  limit,
-  asyncMapper,
-  onProgress
-) {
+async function mapLimit(items, limit, asyncMapper, onProgress) {
   const results = [];
 
   let completed = 0;
   let successCount = 0;
   let failureCount = 0;
 
-  const totalChunks = Math.ceil(
-    items.length / limit
-  );
+  const totalChunks = Math.ceil(items.length / limit);
 
-  for (
-    let chunkIndex = 0;
-    chunkIndex < totalChunks;
-    chunkIndex++
-  ) {
+  for (let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++) {
     const start = chunkIndex * limit;
-    const chunk = items.slice(
-      start,
-      start + limit
-    );
+    const chunk = items.slice(start, start + limit);
 
-    const chunkResults = await Promise.allSettled(
-      chunk.map(asyncMapper)
-    );
+    const chunkResults = await Promise.allSettled(chunk.map(asyncMapper));
 
-    chunkResults.forEach(result => {
+    chunkResults.forEach((result) => {
       completed++;
 
-      if (
-        result.status === "fulfilled"
-      ) {
+      if (result.status === "fulfilled") {
         successCount++;
       } else {
         failureCount++;
@@ -1090,14 +970,9 @@ async function mapLimit(
         total: items.length,
         successCount,
         failureCount,
-        currentChunk:
-          chunkIndex + 1,
+        currentChunk: chunkIndex + 1,
         totalChunks,
-        percent: Math.round(
-          (completed /
-            items.length) *
-            100
-        )
+        percent: Math.round((completed / items.length) * 100),
       });
 
       results.push(result);
@@ -1108,34 +983,29 @@ async function mapLimit(
 }
 ```
 
-***
+---
 
 # React Component
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function App() {
-  const [progress, setProgress] =
-    useState({
-      completed: 0,
-      total: 0,
-      successCount: 0,
-      failureCount: 0,
-      currentChunk: 0,
-      totalChunks: 0,
-      percent: 0
-    });
+  const [progress, setProgress] = useState({
+    completed: 0,
+    total: 0,
+    successCount: 0,
+    failureCount: 0,
+    currentChunk: 0,
+    totalChunks: 0,
+    percent: 0,
+  });
 
   async function fakeApi(id) {
-    await new Promise(resolve =>
-      setTimeout(resolve, 1000)
-    );
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     if (id === 5 || id === 8) {
-      throw new Error(
-        `Failed ${id}`
-      );
+      throw new Error(`Failed ${id}`);
     }
 
     return `Success ${id}`;
@@ -1143,24 +1013,20 @@ export default function App() {
 
   async function start() {
     await mapLimit(
-      [1,2,3,4,5,6,7,8,9,10],
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
       3,
       fakeApi,
       (progressInfo) => {
         setProgress(progressInfo);
-      }
+      },
     );
   }
 
   return (
     <div>
-      <button onClick={start}>
-        Start Import
-      </button>
+      <button onClick={start}>Start Import</button>
 
-      <h3>
-        Progress: {progress.percent}%
-      </h3>
+      <h3>Progress: {progress.percent}%</h3>
 
       <div
         style={{
@@ -1168,50 +1034,36 @@ export default function App() {
           height: "30px",
           border: "1px solid #ccc",
           borderRadius: "6px",
-          overflow: "hidden"
+          overflow: "hidden",
         }}
       >
         <div
           style={{
             width: `${progress.percent}%`,
             height: "100%",
-            background:
-              "#4caf50",
-            transition:
-              "width 0.2s ease"
+            background: "#4caf50",
+            transition: "width 0.2s ease",
           }}
         />
       </div>
 
       <div
         style={{
-          marginTop: "10px"
+          marginTop: "10px",
         }}
       >
         <p>
-          Processed:
-          {" "}
-          {progress.completed}
+          Processed: {progress.completed}
           {" / "}
           {progress.total}
         </p>
 
-        <p>
-          Success:
-          {" "}
-          {progress.successCount}
-        </p>
+        <p>Success: {progress.successCount}</p>
+
+        <p>Failed: {progress.failureCount}</p>
 
         <p>
-          Failed:
-          {" "}
-          {progress.failureCount}
-        </p>
-
-        <p>
-          Current Batch:
-          {" "}
-          {progress.currentChunk}
+          Current Batch: {progress.currentChunk}
           {" / "}
           {progress.totalChunks}
         </p>
@@ -1221,7 +1073,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # Sample UI During Execution
 
@@ -1236,7 +1088,7 @@ Failed: 0
 Current Batch: 1 / 4
 ```
 
-***
+---
 
 ### After Second Batch
 
@@ -1249,7 +1101,7 @@ Failed: 1
 Current Batch: 2 / 4
 ```
 
-***
+---
 
 ### Completed
 
@@ -1262,26 +1114,20 @@ Failed: 2
 Current Batch: 4 / 4
 ```
 
-***
+---
 
 ## Senior React Interview Enhancement
 
 Add estimated remaining items:
 
 ```javascript
-remaining:
-total - completed
+remaining: total - completed;
 ```
 
 Display:
 
-```jsx
-<p>
-  Remaining:
-  {" "}
-  {progress.total -
-   progress.completed}
-</p>
+```js
+<p>Remaining: {progress.total - progress.completed}</p>
 ```
 
 Final detailed dashboard:
@@ -1305,13 +1151,7 @@ This is the kind of progress reporting commonly used in bulk uploads, CSV import
 The simplest approach is to use an `AbortController`.
 
 ```javascript
-async function mapLimit(
-  items,
-  limit,
-  asyncMapper,
-  onProgress,
-  signal
-) {
+async function mapLimit(items, limit, asyncMapper, onProgress, signal) {
   const results = [];
 
   let completed = 0;
@@ -1325,20 +1165,16 @@ async function mapLimit(
     const chunk = items.slice(i, i + limit);
 
     const chunkResults = await Promise.allSettled(
-      chunk.map(item =>
-        asyncMapper(item, signal)
-      )
+      chunk.map((item) => asyncMapper(item, signal)),
     );
 
-    chunkResults.forEach(result => {
+    chunkResults.forEach((result) => {
       completed++;
 
       onProgress?.({
         completed,
         total: items.length,
-        percent: Math.round(
-          (completed / items.length) * 100
-        )
+        percent: Math.round((completed / items.length) * 100),
       });
 
       results.push(result);
@@ -1349,89 +1185,61 @@ async function mapLimit(
 }
 ```
 
-***
+---
 
 ## Async Function Supporting Cancellation
 
 ```javascript
-async function fetchData(
-  id,
-  signal
-) {
-  const response = await fetch(
-    `/api/users/${id}`,
-    { signal }
-  );
+async function fetchData(id, signal) {
+  const response = await fetch(`/api/users/${id}`, { signal });
 
   return response.json();
 }
 ```
 
-***
+---
 
 # React Example with Cancellation + Detailed Errors
 
-```jsx
-import {
-  useState,
-  useEffect
-} from "react";
+```js
+import { useState, useEffect } from "react";
 
 export default function UsersPage() {
-  const [progress, setProgress] =
-    useState(0);
+  const [progress, setProgress] = useState(0);
 
-  const [errors, setErrors] =
-    useState([]);
+  const [errors, setErrors] = useState([]);
 
-  const [results, setResults] =
-    useState([]);
+  const [results, setResults] = useState([]);
 
   useEffect(() => {
-    const controller =
-      new AbortController();
+    const controller = new AbortController();
 
     async function load() {
       try {
-        const response =
-          await mapLimit(
-            [1,2,3,4,5,6,7],
-            3,
-            fetchUser,
-            ({ percent }) => {
-              setProgress(percent);
-            },
-            controller.signal
-          );
+        const response = await mapLimit(
+          [1, 2, 3, 4, 5, 6, 7],
+          3,
+          fetchUser,
+          ({ percent }) => {
+            setProgress(percent);
+          },
+          controller.signal,
+        );
 
-        const success =
-          response
-            .filter(
-              r =>
-                r.status ===
-                "fulfilled"
-            )
-            .map(r => r.value);
+        const success = response
+          .filter((r) => r.status === "fulfilled")
+          .map((r) => r.value);
 
-        const failed =
-          response
-            .filter(
-              r =>
-                r.status ===
-                "rejected"
-            )
-            .map(r => ({
-              message:
-                r.reason.message
-            }));
+        const failed = response
+          .filter((r) => r.status === "rejected")
+          .map((r) => ({
+            message: r.reason.message,
+          }));
 
         setResults(success);
         setErrors(failed);
       } catch (error) {
-        if (
-          error.message !==
-          "Operation cancelled"
-        ) {
+        if (error.message !== "Operation cancelled") {
           console.error(error);
         }
       }
@@ -1446,9 +1254,7 @@ export default function UsersPage() {
 
   return (
     <>
-      <h2>
-        Progress: {progress}%
-      </h2>
+      <h2>Progress: {progress}%</h2>
 
       <h3>Errors</h3>
 
@@ -1456,13 +1262,9 @@ export default function UsersPage() {
         <p>No failures</p>
       ) : (
         <ul>
-          {errors.map(
-            (error, index) => (
-              <li key={index}>
-                {error.message}
-              </li>
-            )
-          )}
+          {errors.map((error, index) => (
+            <li key={index}>{error.message}</li>
+          ))}
         </ul>
       )}
     </>
@@ -1470,7 +1272,7 @@ export default function UsersPage() {
 }
 ```
 
-***
+---
 
 # Detailed Error Report UI
 
@@ -1482,7 +1284,7 @@ Failed: 3
 
 Show:
 
-```jsx
+```js
 <div>
   <h3>Error Summary</h3>
 
@@ -1495,7 +1297,7 @@ Show:
     </thead>
 
     <tbody>
-      {errors.map(error => (
+      {errors.map((error) => (
         <tr key={error.id}>
           <td>{error.id}</td>
           <td>{error.message}</td>
@@ -1518,7 +1320,7 @@ Example:
 +------+-------------------+
 ```
 
-***
+---
 
 # Performance Impact of Chunk Size
 
@@ -1527,7 +1329,7 @@ This is a common senior frontend interview topic.
 ## Chunk Size = 1
 
 ```javascript
-limit = 1
+limit = 1;
 ```
 
 Execution:
@@ -1548,12 +1350,12 @@ Characteristics:
 
 ❌ Slowest
 
-***
+---
 
 ## Chunk Size = 5
 
 ```javascript
-limit = 5
+limit = 5;
 ```
 
 Execution:
@@ -1572,12 +1374,12 @@ Characteristics:
 
 ⚠️ Moderate memory usage
 
-***
+---
 
 ## Chunk Size = 100
 
 ```javascript
-limit = 100
+limit = 100;
 ```
 
 Characteristics:
@@ -1590,7 +1392,7 @@ Characteristics:
 
 ❌ Risk of browser/network congestion
 
-***
+---
 
 # Example
 
@@ -1608,7 +1410,7 @@ Each request = 1 second
 ≈ 100 seconds
 ```
 
-***
+---
 
 ### limit = 10
 
@@ -1617,7 +1419,7 @@ Each request = 1 second
 ≈ 10 seconds
 ```
 
-***
+---
 
 ### limit = 100
 
@@ -1634,7 +1436,7 @@ But:
 
 which some APIs won't allow.
 
-***
+---
 
 # Recommended Chunk Sizes
 
@@ -1647,7 +1449,7 @@ which some APIs won't allow.
 | Playwright Automation | 2-5           |
 | Local CPU Work        | CPU cores × 2 |
 
-***
+---
 
 # Chunk-Based vs Worker-Pool Performance
 
@@ -1666,7 +1468,7 @@ If one operation in a batch is slow:
 everything waits
 ```
 
-***
+---
 
 ### Worker Pool
 
@@ -1686,7 +1488,7 @@ Benefits:
 
 ✅ Preferred for large workloads
 
-***
+---
 
 ## Senior Interview Answer
 

@@ -28,7 +28,6 @@ Configure semantic aspect ratios and multi-line clamps in `app/globals.css` usin
   --min-h-media-lg: 240px;
   --max-h-media-lg: 420px;
 }
-
 ```
 
 ---
@@ -37,7 +36,7 @@ Configure semantic aspect ratios and multi-line clamps in `app/globals.css` usin
 
 The most common cause of text blowouts in flex and grid layouts is the default `min-width: auto` rule on flex children. Adding **`min-w-0`** to parent containers is required for `line-clamp-*` and `truncate` to activate properly without overflowing parent boundaries.
 
-```tsx
+```js
 // components/FluidMediaCard.tsx
 import * as React from "react";
 import Image from "next/image";
@@ -64,7 +63,7 @@ export function FluidMediaCard({
   return (
     // 'min-w-0' enables line-clamp inside CSS Grid/Flex children
     <article className="group relative flex flex-col min-w-0 w-full overflow-hidden rounded-2xl bg-surface border border-border shadow-sm transition-all hover:shadow-md">
-      
+
       {/* ------------------------------------------------------------------ */}
       /* 1. FLUID MEDIA WRAPPER: Aspect ratio with min/max height safeguards */
       /* ------------------------------------------------------------------ */}
@@ -123,23 +122,27 @@ export function FluidMediaCard({
 
 When rendering variable-length editorial content inside responsive grids, combine `@container` queries with fluid aspect wrappers so cards adjust automatically across narrow sidebars and full-width main feeds:
 
-```tsx
+```js
 // components/CardGrid.tsx
 import { FluidMediaCard } from "./FluidMediaCard";
 
 const DEMO_ITEMS = [
   {
-    imageSrc: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80",
-    imageAlt: "Abstract 3D render with geometric shapes and soft pastel gradients",
+    imageSrc:
+      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80",
+    imageAlt:
+      "Abstract 3D render with geometric shapes and soft pastel gradients",
     category: "Design Systems",
-    title: "Deep Dive into OKLCH Color Interpolation and Wide-Gamut Visual Regression Strategies for Enterprise Web Apps",
+    title:
+      "Deep Dive into OKLCH Color Interpolation and Wide-Gamut Visual Regression Strategies for Enterprise Web Apps",
     description:
       "Modern web browsers support wide-gamut displays through the OKLCH color space. This guide explores how to prevent clipped text nodes, avoid layout shift in dynamic typography engines, and ensure perceptually uniform dark variations across custom design system tokens.",
     author: "Elena Rostova, Principal Design Technologist",
     date: "Aug 21, 2026",
   },
   {
-    imageSrc: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80",
+    imageSrc:
+      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80",
     imageAlt: "Retro computer monitor glowing in a dim room",
     category: "Architecture",
     title: "Container Queries in Action",
@@ -160,7 +163,6 @@ export function EditorialGrid() {
     </section>
   );
 }
-
 ```
 
 ---

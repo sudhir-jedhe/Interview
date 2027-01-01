@@ -1,8 +1,8 @@
 # What Happens on the Second Click?
 
-```jsx
+```js
 function Form() {
-  const [values, setValues] = React.useState({ name: '', email: '' });
+  const [values, setValues] = React.useState({ name: "", email: "" });
   function handleNameChange(e) {
     values.name = e.target.value; // direct mutation
     setValues(values);

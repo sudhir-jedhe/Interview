@@ -4,7 +4,7 @@
 
 Include the state variable in `useEffect`'s dependency array so React re-subscribes with a fresh closure when the variable changes:
 
-```jsx
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     setSeconds(seconds + 1);
@@ -22,7 +22,7 @@ If you want a function/timer to access a value that changes **without requiring 
 
 `useRef` returns a mutable object whose `.current` property persists across renders without being trapped by old closure snapshots:
 
-```jsx
+```js
 function FreshValueTimer() {
   const [seconds, setSeconds] = useState(0);
   const secondsRef = useRef(seconds);
@@ -77,7 +77,7 @@ Here are the **4 most common custom hook scenarios** where stale closures happen
 
 #### ❌ The Stale Closure Bug
 
-```jsx
+```js
 // BUGGY CUSTOM HOOK
 function useEventListener(eventType, handler) {
   useEffect(() => {
@@ -103,13 +103,13 @@ function KeyTracker() {
 ```
 
 - **Why it fails:** The effect only runs once on mount because `eventType` doesn't change. When the user presses Enter, the callback still references `count = 0` from the first render.
-- **Why adding `handler` to `[eventType, handler]` is problematic:** If the inline arrow function in the component is recreated on every render, the event listener will be removed and re-added on *every single re-render*, causing performance drag and potential listener flicker.
+- **Why adding `handler` to `[eventType, handler]` is problematic:** If the inline arrow function in the component is recreated on every render, the event listener will be removed and re-added on _every single re-render_, causing performance drag and potential listener flicker.
 
 #### ✅ The Fix: "Latest Ref" Pattern (`useRef`)
 
 Store the latest callback inside a mutable `useRef` so the event listener always executes the newest function without re-subscribing:
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function useEventListener(eventType, handler) {
@@ -138,7 +138,7 @@ function useEventListener(eventType, handler) {
 
 #### ❌ The Stale Closure Bug
 
-```jsx
+```js
 // BUGGY CUSTOM HOOK
 function useInterval(callback, delay) {
   useEffect(() => {
@@ -170,7 +170,7 @@ function AutoSaveForm() {
 
 Keep the active callback inside a `useRef` so the interval timer never needs to be torn down and recreated, while still reading updated component state:
 
-```jsx
+```js
 function useInterval(callback, delay) {
   const savedCallback = useRef(callback);
 
@@ -198,7 +198,7 @@ function useInterval(callback, delay) {
 
 #### ❌ The Stale Closure Bug
 
-```jsx
+```js
 // BUGGY CUSTOM HOOK
 function useDebouncedCallback(callback, delay) {
   const timerRef = useRef(null);
@@ -218,7 +218,7 @@ function useDebouncedCallback(callback, delay) {
 
 Combine a `useRef` (for saving the latest callback) with `useCallback` (to return a stable debounced trigger function across renders):
 
-```jsx
+```js
 import { useRef, useCallback, useEffect } from "react";
 
 function useDebouncedCallback(callback, delay) {
@@ -253,7 +253,7 @@ function useDebouncedCallback(callback, delay) {
 
 #### ❌ The Stale Closure Bug
 
-```jsx
+```js
 // BUGGY CUSTOM HOOK
 function useFetch(url) {
   const [data, setData] = useState(null);
@@ -281,7 +281,7 @@ function useFetch(url) {
 
 Pass `url` to `useEffect`'s dependency array and cancel network calls via `AbortController` when dependencies change:
 
-```jsx
+```js
 function useFetch(url) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);

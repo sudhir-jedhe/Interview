@@ -20,7 +20,7 @@
 
 Production forms should disable submission until validation passes and provide clear validation feedback to users. Accessibility improvements such as ARIA attributes and error announcements are also recommended. [\[codegenes.net\]](https://www.codegenes.net/blog/how-to-conditionally-disable-the-submit-button-with-react-hook-form/), [\[react-hook-form.com\]](https://react-hook-form.com/advanced-usage)
 
-***
+---
 
 # Architecture
 
@@ -39,7 +39,7 @@ App
        useForm
 ```
 
-***
+---
 
 # Folder Structure
 
@@ -57,7 +57,7 @@ src/
 └── validators.js
 ```
 
-***
+---
 
 # Validation Rules
 
@@ -65,107 +65,75 @@ src/
 // validators.js
 
 export const validators = {
-  name: value => {
-    if (!value.trim())
-      return "Name is required";
+  name: (value) => {
+    if (!value.trim()) return "Name is required";
 
-    if (value.length < 3)
-      return "Minimum 3 characters";
+    if (value.length < 3) return "Minimum 3 characters";
 
     return "";
   },
 
-  email: value => {
-    if (!value.trim())
-      return "Email is required";
+  email: (value) => {
+    if (!value.trim()) return "Email is required";
 
-    const regex =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    return regex.test(value)
-      ? ""
-      : "Invalid email";
+    return regex.test(value) ? "" : "Invalid email";
   },
 
-  password: value => {
-    if (!value)
-      return "Password required";
+  password: (value) => {
+    if (!value) return "Password required";
 
-    if (value.length < 8)
-      return "Minimum 8 characters";
+    if (value.length < 8) return "Minimum 8 characters";
 
     return "";
-  }
+  },
 };
 ```
 
-***
+---
 
 # Custom Hook
 
 ## useForm.js
 
-```jsx
-import { useMemo, useState }
-from "react";
+```js
+import { useMemo, useState } from "react";
 
-export default function useForm(
-  initialValues,
-  validators
-) {
-  const [
-    values,
-    setValues
-  ] = useState(initialValues);
+export default function useForm(initialValues, validators) {
+  const [values, setValues] = useState(initialValues);
 
-  const [
-    touched,
-    setTouched
-  ] = useState({});
+  const [touched, setTouched] = useState({});
 
   const errors = useMemo(() => {
     const result = {};
 
-    Object.keys(values)
-      .forEach(field => {
-        const error =
-          validators[field]?.(
-            values[field]
-          );
+    Object.keys(values).forEach((field) => {
+      const error = validators[field]?.(values[field]);
 
-        if (error)
-          result[field] =
-            error;
-      });
+      if (error) result[field] = error;
+    });
 
     return result;
   }, [values, validators]);
 
-  const isValid =
-    Object.keys(errors)
-      .length === 0;
+  const isValid = Object.keys(errors).length === 0;
 
-  const handleChange =
-    e => {
-      const {
-        name,
-        value
-      } = e.target;
+  const handleChange = (e) => {
+    const { name, value } = e.target;
 
-      setValues(prev => ({
-        ...prev,
-        [name]: value
-      }));
-    };
+    setValues((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
-  const handleBlur =
-    e => {
-      setTouched(prev => ({
-        ...prev,
-        [e.target.name]:
-          true
-      }));
-    };
+  const handleBlur = (e) => {
+    setTouched((prev) => ({
+      ...prev,
+      [e.target.name]: true,
+    }));
+  };
 
   return {
     values,
@@ -173,18 +141,18 @@ export default function useForm(
     touched,
     handleChange,
     handleBlur,
-    isValid
+    isValid,
   };
 }
 ```
 
-***
+---
 
 # Reusable Input Component
 
 ## FormField.jsx
 
-```jsx
+```js
 function FormField({
   label,
   name,
@@ -193,15 +161,11 @@ function FormField({
   error,
   touched,
   onChange,
-  onBlur
+  onBlur,
 }) {
   return (
     <div className="field">
-      <label
-        htmlFor={name}
-      >
-        {label}
-      </label>
+      <label htmlFor={name}>{label}</label>
 
       <input
         id={name}
@@ -210,18 +174,11 @@ function FormField({
         value={value}
         onChange={onChange}
         onBlur={onBlur}
-        aria-invalid={
-          error
-            ? "true"
-            : "false"
-        }
+        aria-invalid={error ? "true" : "false"}
       />
 
       {touched && error && (
-        <span
-          role="alert"
-          className="error"
-        >
+        <span role="alert" className="error">
           {error}
         </span>
       )}
@@ -234,128 +191,74 @@ export default FormField;
 
 Using `aria-invalid` and `role="alert"` improves accessibility and error announcements for assistive technologies. [\[react-hook-form.com\]](https://react-hook-form.com/advanced-usage)
 
-***
+---
 
 # Main Form
 
 ## RegistrationForm.jsx
 
-```jsx
+```js
 import FormField from "./FormField";
 
 import useForm from "../hooks/useForm";
 
-import {
-  validators
-} from "../validators";
+import { validators } from "../validators";
 
 export default function RegistrationForm() {
-  const {
-    values,
-    errors,
-    touched,
-    handleChange,
-    handleBlur,
-    isValid
-  } = useForm(
-    {
-      name: "",
-      email: "",
-      password: ""
-    },
-    validators
-  );
+  const { values, errors, touched, handleChange, handleBlur, isValid } =
+    useForm(
+      {
+        name: "",
+        email: "",
+        password: "",
+      },
+      validators,
+    );
 
-  const handleSubmit =
-    e => {
-      e.preventDefault();
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-      if (!isValid)
-        return;
+    if (!isValid) return;
 
-      console.log(
-        "Submitted",
-        values
-      );
+    console.log("Submitted", values);
 
-      alert(
-        "Form Submitted"
-      );
-    };
+    alert("Form Submitted");
+  };
 
   return (
-    <form
-      onSubmit={
-        handleSubmit
-      }
-    >
+    <form onSubmit={handleSubmit}>
       <FormField
         label="Name"
         name="name"
-        value={
-          values.name
-        }
-        error={
-          errors.name
-        }
-        touched={
-          touched.name
-        }
-        onChange={
-          handleChange
-        }
-        onBlur={
-          handleBlur
-        }
+        value={values.name}
+        error={errors.name}
+        touched={touched.name}
+        onChange={handleChange}
+        onBlur={handleBlur}
       />
 
       <FormField
         label="Email"
         name="email"
-        value={
-          values.email
-        }
-        error={
-          errors.email
-        }
-        touched={
-          touched.email
-        }
-        onChange={
-          handleChange
-        }
-        onBlur={
-          handleBlur
-        }
+        value={values.email}
+        error={errors.email}
+        touched={touched.email}
+        onChange={handleChange}
+        onBlur={handleBlur}
       />
 
       <FormField
         label="Password"
         type="password"
         name="password"
-        value={
-          values.password
-        }
-        error={
-          errors.password
-        }
-        touched={
-          touched.password
-        }
-        onChange={
-          handleChange
-        }
-        onBlur={
-          handleBlur
-        }
+        value={values.password}
+        error={errors.password}
+        touched={touched.password}
+        onChange={handleChange}
+        onBlur={handleBlur}
       />
 
-      <button
-        type="submit"
-        disabled={
-          !isValid
-        }
-      >
+      <button type="submit" disabled={!isValid}>
         Submit
       </button>
     </form>
@@ -365,20 +268,17 @@ export default function RegistrationForm() {
 
 The common production pattern is to derive a form validity state and bind it to the button's `disabled` attribute so the button only becomes active when validation passes. [\[coreui.io\]](https://coreui.io/answers/how-to-disable-submit-button-in-react-until-form-is-valid/), [\[codegenes.net\]](https://www.codegenes.net/blog/how-to-conditionally-disable-the-submit-button-with-react-hook-form/)
 
-***
+---
 
 # App.jsx
 
-```jsx
-import RegistrationForm
-from "./components/RegistrationForm";
+```js
+import RegistrationForm from "./components/RegistrationForm";
 
 export default function App() {
   return (
     <div>
-      <h1>
-        Registration Form
-      </h1>
+      <h1>Registration Form</h1>
 
       <RegistrationForm />
     </div>
@@ -386,7 +286,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # CSS
 
@@ -426,7 +326,7 @@ button:disabled {
 }
 ```
 
-***
+---
 
 # Senior-Level Discussion
 
@@ -435,8 +335,7 @@ button:disabled {
 Bad:
 
 ```js
-const [isValid, setIsValid] =
-  useState(false);
+const [isValid, setIsValid] = useState(false);
 ```
 
 Because:
@@ -447,7 +346,7 @@ Derived State
 
 Calculate from errors instead.
 
-***
+---
 
 ### 2. Large Forms
 
@@ -468,23 +367,23 @@ Final Form
 
 React Hook Form is widely used because it provides performant form state management and built-in validation features. [\[codegenes.net\]](https://www.codegenes.net/blog/how-to-conditionally-disable-the-submit-button-with-react-hook-form/), [\[react-hook-form.com\]](https://react-hook-form.com/advanced-usage)
 
-***
+---
 
 ### 3. Prevent Expensive Re-renders
 
 Use:
 
-```jsx
-React.memo()
+```js
+React.memo();
 ```
 
 for fields.
 
-```jsx
+```js
 <FormField />
 ```
 
-***
+---
 
 ### 4. Async Validation
 
@@ -495,7 +394,7 @@ Check Username Availability
 ```
 
 ```js
-validateUsername()
+validateUsername();
 ```
 
 Use:
@@ -505,7 +404,7 @@ Debounce
 AbortController
 ```
 
-***
+---
 
 ### 5. Multi-Step Forms
 
@@ -522,7 +421,7 @@ Payment
 
 Store data centrally and validate per step. Multi-step ("wizard") forms commonly use shared state across pages or sections. [\[react-hook-form.com\]](https://react-hook-form.com/advanced-usage)
 
-***
+---
 
 # Interview Answer (Senior Level)
 
@@ -552,7 +451,7 @@ This implementation demonstrates:
 
 ✅ Production Architecture
 
-***
+---
 
 # Project Structure
 
@@ -576,77 +475,58 @@ src/
 └── styles.css
 ```
 
-***
+---
 
 # validators.js
 
-```jsx
+```js
 export const validators = {
-  firstName: value => {
-    if (!value.trim())
-      return "First name is required";
+  firstName: (value) => {
+    if (!value.trim()) return "First name is required";
 
-    if (value.length < 3)
-      return "Must be at least 3 characters";
+    if (value.length < 3) return "Must be at least 3 characters";
 
     return "";
   },
 
-  email: value => {
-    if (!value.trim())
-      return "Email is required";
+  email: (value) => {
+    if (!value.trim()) return "Email is required";
 
-    const emailRegex =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    return emailRegex.test(value)
-      ? ""
-      : "Invalid email address";
+    return emailRegex.test(value) ? "" : "Invalid email address";
   },
 
-  password: value => {
-    if (!value)
-      return "Password required";
+  password: (value) => {
+    if (!value) return "Password required";
 
-    if (value.length < 8)
-      return "Minimum 8 characters";
+    if (value.length < 8) return "Minimum 8 characters";
 
-    if (!/[A-Z]/.test(value))
-      return "Must contain uppercase";
+    if (!/[A-Z]/.test(value)) return "Must contain uppercase";
 
-    if (!/\d/.test(value))
-      return "Must contain number";
+    if (!/\d/.test(value)) return "Must contain number";
 
     return "";
   },
 
-  confirmPassword: (
-    value,
-    values
-  ) => {
-    if (!value)
-      return "Confirm Password";
+  confirmPassword: (value, values) => {
+    if (!value) return "Confirm Password";
 
-    if (
-      value !== values.password
-    ) {
+    if (value !== values.password) {
       return "Passwords must match";
     }
 
     return "";
-  }
+  },
 };
 ```
 
-***
+---
 
 # debounce.js
 
-```jsx
-export function debounce(
-  fn,
-  delay
-) {
+```js
+export function debounce(fn, delay) {
   let timer;
 
   return (...args) => {
@@ -659,35 +539,19 @@ export function debounce(
 }
 ```
 
-***
+---
 
 # useForm.js
 
-```jsx
-import {
-  useMemo,
-  useState,
-  useCallback
-} from "react";
+```js
+import { useMemo, useState, useCallback } from "react";
 
-export default function useForm(
-  initialValues,
-  validators
-) {
-  const [
-    values,
-    setValues
-  ] = useState(initialValues);
+export default function useForm(initialValues, validators) {
+  const [values, setValues] = useState(initialValues);
 
-  const [
-    touched,
-    setTouched
-  ] = useState({});
+  const [touched, setTouched] = useState({});
 
-  const [
-    loadingFields,
-    setLoadingFields
-  ] = useState({});
+  const [loadingFields, setLoadingFields] = useState({});
 
   /*
    * Errors are DERIVED.
@@ -696,55 +560,38 @@ export default function useForm(
   const errors = useMemo(() => {
     const result = {};
 
-    Object.keys(values).forEach(
-      field => {
-        const validator =
-          validators[field];
+    Object.keys(values).forEach((field) => {
+      const validator = validators[field];
 
-        if (!validator)
-          return;
+      if (!validator) return;
 
-        const error =
-          validator(
-            values[field],
-            values
-          );
+      const error = validator(values[field], values);
 
-        if (error) {
-          result[field] =
-            error;
-        }
+      if (error) {
+        result[field] = error;
       }
-    );
+    });
 
     return result;
   }, [values, validators]);
 
-  const isValid =
-    Object.keys(errors)
-      .length === 0;
+  const isValid = Object.keys(errors).length === 0;
 
-  const handleChange =
-    useCallback(e => {
-      const {
-        name,
-        value
-      } = e.target;
+  const handleChange = useCallback((e) => {
+    const { name, value } = e.target;
 
-      setValues(prev => ({
-        ...prev,
-        [name]: value
-      }));
-    }, []);
+    setValues((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  }, []);
 
-  const handleBlur =
-    useCallback(e => {
-      setTouched(prev => ({
-        ...prev,
-        [e.target.name]:
-          true
-      }));
-    }, []);
+  const handleBlur = useCallback((e) => {
+    setTouched((prev) => ({
+      ...prev,
+      [e.target.name]: true,
+    }));
+  }, []);
 
   return {
     values,
@@ -755,37 +602,27 @@ export default function useForm(
     setLoadingFields,
     handleChange,
     handleBlur,
-    setValues
+    setValues,
   };
 }
 ```
 
-***
+---
 
 # FormField.jsx
 
-```jsx
+```js
 import React from "react";
 
-function FormField({
-  label,
-  error,
-  touched,
-  children
-}) {
+function FormField({ label, error, touched, children }) {
   return (
     <div className="field">
-      <label>
-        {label}
-      </label>
+      <label>{label}</label>
 
       {children}
 
       {touched && error && (
-        <span
-          role="alert"
-          className="error"
-        >
+        <span role="alert" className="error">
           {error}
         </span>
       )}
@@ -793,50 +630,36 @@ function FormField({
   );
 }
 
-export default React.memo(
-  FormField
-);
+export default React.memo(FormField);
 ```
 
-***
+---
 
 # TextInput.jsx
 
-```jsx
+```js
 import React from "react";
 
-function TextInput({
-  name,
-  value,
-  onChange,
-  onBlur,
-  error
-}) {
+function TextInput({ name, value, onChange, onBlur, error }) {
   return (
     <input
       name={name}
       value={value}
       onChange={onChange}
       onBlur={onBlur}
-      aria-invalid={
-        error
-          ? "true"
-          : "false"
-      }
+      aria-invalid={error ? "true" : "false"}
     />
   );
 }
 
-export default React.memo(
-  TextInput
-);
+export default React.memo(TextInput);
 ```
 
-***
+---
 
 # EmailInput.jsx
 
-```jsx
+```js
 import React from "react";
 
 function EmailInput(props) {
@@ -844,56 +667,41 @@ function EmailInput(props) {
     <input
       type="email"
       {...props}
-      aria-invalid={
-        props.error
-          ? "true"
-          : "false"
-      }
+      aria-invalid={props.error ? "true" : "false"}
     />
   );
 }
 
-export default React.memo(
-  EmailInput
-);
+export default React.memo(EmailInput);
 ```
 
-***
+---
 
 # PasswordInput.jsx
 
-```jsx
+```js
 import React from "react";
 
-function PasswordInput(
-  props
-) {
+function PasswordInput(props) {
   return (
     <input
       type="password"
       {...props}
-      aria-invalid={
-        props.error
-          ? "true"
-          : "false"
-      }
+      aria-invalid={props.error ? "true" : "false"}
     />
   );
 }
 
-export default React.memo(
-  PasswordInput
-);
+export default React.memo(PasswordInput);
 ```
 
-***
+---
 
 # RegistrationForm.jsx
 
-```jsx
+```js
 import useForm from "../form/useForm";
-import { validators }
-  from "../form/validators";
+import { validators } from "../form/validators";
 
 import FormField from "./FormField";
 import TextInput from "./TextInput";
@@ -901,153 +709,82 @@ import EmailInput from "./EmailInput";
 import PasswordInput from "./PasswordInput";
 
 export default function RegistrationForm() {
+  const { values, errors, touched, handleChange, handleBlur, isValid } =
+    useForm(
+      {
+        firstName: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+      },
+      validators,
+    );
 
-  const {
-    values,
-    errors,
-    touched,
-    handleChange,
-    handleBlur,
-    isValid
-  } = useForm(
-    {
-      firstName: "",
-      email: "",
-      password: "",
-      confirmPassword:
-        ""
-    },
-    validators
-  );
-
-  const submit = e => {
+  const submit = (e) => {
     e.preventDefault();
 
     if (!isValid) return;
 
-    console.log(
-      "Submitting...",
-      values
-    );
+    console.log("Submitting...", values);
 
-    alert(
-      "Registration Successful"
-    );
+    alert("Registration Successful");
   };
 
   return (
-    <form
-      onSubmit={submit}
-      noValidate
-    >
+    <form onSubmit={submit} noValidate>
       <FormField
         label="First Name"
-        error={
-          errors.firstName
-        }
-        touched={
-          touched.firstName
-        }
+        error={errors.firstName}
+        touched={touched.firstName}
       >
         <TextInput
           name="firstName"
-          value={
-            values.firstName
-          }
-          onChange={
-            handleChange
-          }
-          onBlur={
-            handleBlur
-          }
-          error={
-            errors.firstName
-          }
+          value={values.firstName}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={errors.firstName}
         />
       </FormField>
 
-      <FormField
-        label="Email"
-        error={
-          errors.email
-        }
-        touched={
-          touched.email
-        }
-      >
+      <FormField label="Email" error={errors.email} touched={touched.email}>
         <EmailInput
           name="email"
-          value={
-            values.email
-          }
-          onChange={
-            handleChange
-          }
-          onBlur={
-            handleBlur
-          }
-          error={
-            errors.email
-          }
+          value={values.email}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={errors.email}
         />
       </FormField>
 
       <FormField
         label="Password"
-        error={
-          errors.password
-        }
-        touched={
-          touched.password
-        }
+        error={errors.password}
+        touched={touched.password}
       >
         <PasswordInput
           name="password"
-          value={
-            values.password
-          }
-          onChange={
-            handleChange
-          }
-          onBlur={
-            handleBlur
-          }
-          error={
-            errors.password
-          }
+          value={values.password}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={errors.password}
         />
       </FormField>
 
       <FormField
         label="Confirm Password"
-        error={
-          errors.confirmPassword
-        }
-        touched={
-          touched.confirmPassword
-        }
+        error={errors.confirmPassword}
+        touched={touched.confirmPassword}
       >
         <PasswordInput
           name="confirmPassword"
-          value={
-            values.confirmPassword
-          }
-          onChange={
-            handleChange
-          }
-          onBlur={
-            handleBlur
-          }
-          error={
-            errors.confirmPassword
-          }
+          value={values.confirmPassword}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={errors.confirmPassword}
         />
       </FormField>
 
-      <button
-        type="submit"
-        disabled={!isValid}
-      >
+      <button type="submit" disabled={!isValid}>
         Submit
       </button>
     </form>
@@ -1055,20 +792,17 @@ export default function RegistrationForm() {
 }
 ```
 
-***
+---
 
 # App.jsx
 
-```jsx
-import RegistrationForm
-  from "./components/RegistrationForm";
+```js
+import RegistrationForm from "./components/RegistrationForm";
 
 export default function App() {
   return (
     <div className="container">
-      <h1>
-        Enterprise Form
-      </h1>
+      <h1>Enterprise Form</h1>
 
       <RegistrationForm />
     </div>
@@ -1076,7 +810,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # styles.css
 
@@ -1126,23 +860,19 @@ button:disabled {
 }
 ```
 
-***
+---
 
 # Enterprise Enhancements (What Staff/Principal Engineers Discuss)
 
 ### Async Username Validation
 
-```jsx
-const checkUsername =
-  debounce(async value => {
-    const available =
-      await api.check(
-        value
-      );
-  }, 500);
+```js
+const checkUsername = debounce(async (value) => {
+  const available = await api.check(value);
+}, 500);
 ```
 
-***
+---
 
 ### Multi-Step Forms
 
@@ -1158,13 +888,13 @@ Step 4 → Review
 
 Store centrally using:
 
-```jsx
+```js
 Context API
 Redux Toolkit
 Zustand
 ```
 
-***
+---
 
 ### Schema-Based Validation
 
@@ -1172,20 +902,18 @@ Zustand
 npm install zod
 ```
 
-```jsx
+```js
 import { z } from "zod";
 ```
 
-```jsx
+```js
 const schema = z.object({
-  email:
-    z.string().email(),
-  password:
-    z.string().min(8)
+  email: z.string().email(),
+  password: z.string().min(8),
 });
 ```
 
-***
+---
 
 ### React Hook Form (Enterprise Standard)
 
@@ -1204,7 +932,7 @@ Benefits:
 ✅ Easy Zod/Yup Integration
 ```
 
-***
+---
 
 # Senior Interview Answer
 
@@ -1230,8 +958,8 @@ The standard React pattern is to manage the entire form as a **single object sta
 
 This example handles **text inputs**, **emails**, **checkboxes**, and **select dropdowns** using a single change handler and state object.
 
-```tsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 interface FormData {
   username: string;
@@ -1243,33 +971,31 @@ interface FormData {
 export function MultiInputForm() {
   // 1. Initialize all form fields in a single state object
   const [formData, setFormData] = useState<FormData>({
-    username: '',
-    email: '',
-    role: 'developer',
+    username: "",
+    email: "",
+    role: "developer",
     subscribeNewsletter: false,
   });
 
   // 2. Single dynamic change handler for all fields
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value, type } = e.target;
 
     // Handle checkboxes differently since their value lives in 'checked', not 'value'
     const fieldValue =
-      type === 'checkbox'
-        ? (e.target as HTMLInputElement).checked
-        : value;
+      type === "checkbox" ? (e.target as HTMLInputElement).checked : value;
 
     setFormData((prevData) => ({
-      ...prevData,          // 1. Spread existing form fields
-      [name]: fieldValue,   // 2. Override specific field using computed property name
+      ...prevData, // 1. Spread existing form fields
+      [name]: fieldValue, // 2. Override specific field using computed property name
     }));
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log('Form Submitted Payload:', formData);
+    console.log("Form Submitted Payload:", formData);
     alert(`User ${formData.username} registered successfully!`);
   };
 
@@ -1277,19 +1003,19 @@ export function MultiInputForm() {
     <form
       onSubmit={handleSubmit}
       style={{
-        maxWidth: '400px',
-        margin: '20px auto',
-        padding: '24px',
-        border: '1px solid #e2e8f0',
-        borderRadius: '8px',
-        fontFamily: 'sans-serif',
+        maxWidth: "400px",
+        margin: "20px auto",
+        padding: "24px",
+        border: "1px solid #e2e8f0",
+        borderRadius: "8px",
+        fontFamily: "sans-serif",
       }}
     >
       <h2>User Profile Setup</h2>
 
       {/* Text Input */}
-      <div style={{ marginBottom: '16px' }}>
-        <label htmlFor="username" style={{ display: 'block', fontWeight: 600 }}>
+      <div style={{ marginBottom: "16px" }}>
+        <label htmlFor="username" style={{ display: "block", fontWeight: 600 }}>
           Username:
         </label>
         <input
@@ -1299,13 +1025,13 @@ export function MultiInputForm() {
           value={formData.username}
           onChange={handleChange}
           placeholder="e.g. jessica_dev"
-          style={{ width: '100%', padding: '8px', marginTop: '4px' }}
+          style={{ width: "100%", padding: "8px", marginTop: "4px" }}
         />
       </div>
 
       {/* Email Input */}
-      <div style={{ marginBottom: '16px' }}>
-        <label htmlFor="email" style={{ display: 'block', fontWeight: 600 }}>
+      <div style={{ marginBottom: "16px" }}>
+        <label htmlFor="email" style={{ display: "block", fontWeight: 600 }}>
           Email Address:
         </label>
         <input
@@ -1315,13 +1041,13 @@ export function MultiInputForm() {
           value={formData.email}
           onChange={handleChange}
           placeholder="e.g. jessica@example.com"
-          style={{ width: '100%', padding: '8px', marginTop: '4px' }}
+          style={{ width: "100%", padding: "8px", marginTop: "4px" }}
         />
       </div>
 
       {/* Select Dropdown */}
-      <div style={{ marginBottom: '16px' }}>
-        <label htmlFor="role" style={{ display: 'block', fontWeight: 600 }}>
+      <div style={{ marginBottom: "16px" }}>
+        <label htmlFor="role" style={{ display: "block", fontWeight: 600 }}>
           Role:
         </label>
         <select
@@ -1329,7 +1055,7 @@ export function MultiInputForm() {
           name="role" // Must match state object key 'role'
           value={formData.role}
           onChange={handleChange}
-          style={{ width: '100%', padding: '8px', marginTop: '4px' }}
+          style={{ width: "100%", padding: "8px", marginTop: "4px" }}
         >
           <option value="developer">Developer</option>
           <option value="designer">Designer</option>
@@ -1338,7 +1064,14 @@ export function MultiInputForm() {
       </div>
 
       {/* Checkbox */}
-      <div style={{ marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div
+        style={{
+          marginBottom: "20px",
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
+        }}
+      >
         <input
           id="subscribeNewsletter"
           type="checkbox"
@@ -1346,7 +1079,7 @@ export function MultiInputForm() {
           checked={formData.subscribeNewsletter}
           onChange={handleChange}
         />
-        <label htmlFor="subscribeNewsletter" style={{ fontSize: '14px' }}>
+        <label htmlFor="subscribeNewsletter" style={{ fontSize: "14px" }}>
           Subscribe to product updates
         </label>
       </div>
@@ -1355,28 +1088,38 @@ export function MultiInputForm() {
       <button
         type="submit"
         style={{
-          width: '100%',
-          padding: '10px',
-          backgroundColor: '#2563eb',
-          color: '#ffffff',
-          border: 'none',
-          borderRadius: '4px',
+          width: "100%",
+          padding: "10px",
+          backgroundColor: "#2563eb",
+          color: "#ffffff",
+          border: "none",
+          borderRadius: "4px",
           fontWeight: 600,
-          cursor: 'pointer',
+          cursor: "pointer",
         }}
       >
         Save Profile
       </button>
 
       {/* Live State Output Preview */}
-      <div style={{ marginTop: '20px', padding: '12px', background: '#f8fafc', borderRadius: '4px' }}>
-        <small style={{ color: '#64748b', fontWeight: 600 }}>LIVE STATE PREVIEW:</small>
-        <pre style={{ margin: '4px 0 0', fontSize: '12px' }}>{JSON.stringify(formData, null, 2)}</pre>
+      <div
+        style={{
+          marginTop: "20px",
+          padding: "12px",
+          background: "#f8fafc",
+          borderRadius: "4px",
+        }}
+      >
+        <small style={{ color: "#64748b", fontWeight: 600 }}>
+          LIVE STATE PREVIEW:
+        </small>
+        <pre style={{ margin: "4px 0 0", fontSize: "12px" }}>
+          {JSON.stringify(formData, null, 2)}
+        </pre>
       </div>
     </form>
   );
 }
-
 ```
 
 ---

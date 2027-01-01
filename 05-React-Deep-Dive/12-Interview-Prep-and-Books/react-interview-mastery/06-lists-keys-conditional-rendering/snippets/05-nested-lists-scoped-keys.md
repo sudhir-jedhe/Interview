@@ -1,6 +1,6 @@
 # Snippet: Nested lists each need their own key scoped to their own siblings
 
-```jsx
+```js
 function Categories({ categories }) {
   return (
     <div>

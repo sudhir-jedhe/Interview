@@ -57,7 +57,7 @@ A → B → C → D → Component
 
 You wrap the tree with:
 
-```jsx
+```js
 <AppProvider>
   <ComponentTree />
 </AppProvider>
@@ -137,7 +137,7 @@ Passing props everywhere is fragile.
 
 # 3. Basic Structure
 
-```jsx
+```js
 Context = createContext();
 
 function Provider({ children }) {
@@ -162,7 +162,7 @@ function Provider({ children }) {
 
 Then:
 
-```jsx
+```js
 const { state } = useContext(Context);
 ```
 
@@ -172,7 +172,7 @@ const { state } = useContext(Context);
 
 ## ThemeContext.js
 
-```jsx
+```js
 import { createContext, useContext, useState } from "react";
 
 const ThemeContext = createContext();
@@ -203,7 +203,7 @@ export function useTheme() {
 
 ## Usage
 
-```jsx
+```js
 <ThemeProvider>
   <App />
 </ThemeProvider>
@@ -211,7 +211,7 @@ export function useTheme() {
 
 Consume anywhere:
 
-```jsx
+```js
 const { theme, toggle } = useTheme();
 
 return (
@@ -237,7 +237,7 @@ ChakraUI
 
 Handles login, logout, refresh token, user state.
 
-```jsx
+```js
 export const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
@@ -297,7 +297,7 @@ export function useAuth() {
 
 Usage:
 
-```jsx
+```js
 const { user, login } = useAuth();
 ```
 
@@ -316,7 +316,7 @@ Slack
 
 React apps often combine many providers:
 
-```jsx
+```js
 <ThemeProvider>
   <AuthProvider>
     <CartProvider>
@@ -332,7 +332,7 @@ This is called **Provider Composition**.
 
 Convert to a clean helper:
 
-```jsx
+```js
 function Providers({ children }) {
   return (
     <ThemeProvider>
@@ -348,7 +348,7 @@ function Providers({ children }) {
 
 Usage:
 
-```jsx
+```js
 <Providers>
   <App />
 </Providers>
@@ -360,7 +360,7 @@ Clean and enterprise-friendly.
 
 # 7. Example 4: Provider for API Data (React Query Style)
 
-```jsx
+```js
 const QueryContext = createContext();
 
 function QueryProvider({ children }) {
@@ -392,7 +392,7 @@ function QueryProvider({ children }) {
 
 Consumer:
 
-```jsx
+```js
 const { query } = useContext(QueryContext);
 ```
 
@@ -406,7 +406,7 @@ Modern React apps use composition to structure providers.
 
 ### Pattern 1: Central Root Provider
 
-```jsx
+```js
 <Providers>
   <App />
 </Providers>
@@ -416,7 +416,7 @@ Modern React apps use composition to structure providers.
 
 For domain isolation:
 
-```jsx
+```js
 <CartProvider>
   <CartPage />
 </CartProvider>
@@ -426,7 +426,7 @@ For domain isolation:
 
 Only wrap specific subtrees:
 
-```jsx
+```js
 <ModalProvider>
   <ModalStack />
 </ModalProvider>
@@ -452,7 +452,7 @@ Even components using **only part** of context.
 
 Instead of:
 
-```jsx
+```js
 {
   (user, theme, cart, notifications);
 }
@@ -460,7 +460,7 @@ Instead of:
 
 Split into:
 
-```jsx
+```js
 <UserContext.Provider>
 <ThemeContext.Provider>
 <CartContext.Provider>
@@ -472,7 +472,7 @@ Reduces re-renders significantly.
 
 ### ✅ 2. Memoize Provider Value
 
-```jsx
+```js
 const value = useMemo(
   () => ({
     user,
@@ -508,7 +508,7 @@ Use:
 
 Example:
 
-```jsx
+```js
 <AuthStateContext.Provider>
 <AuthDispatchContext.Provider>
 ```
@@ -526,7 +526,7 @@ Prevents unnecessary re-renders.
 
 Libraries like Zustand use:
 
-```jsx
+```js
 useAuthStore((state) => state.user);
 ```
 
@@ -540,7 +540,7 @@ Never let consumers call `useContext(...)` directly.
 
 Instead, expose:
 
-```jsx
+```js
 export function useAuth() {
   return useContext(AuthContext);
 }
@@ -558,7 +558,7 @@ Advantages:
 
 Example error boundary:
 
-```jsx
+```js
 export function useAuth() {
   const ctx = useContext(AuthContext);
 
@@ -646,7 +646,7 @@ app.jsx
 
 Central `AppProviders`:
 
-```jsx
+```js
 <AppProviders>
   <App />
 </AppProviders>
@@ -665,7 +665,7 @@ Powering apps like:
 
 ## Wrap with Provider
 
-```jsx
+```js
 render(
   <AuthProvider>
     <Profile />
@@ -679,7 +679,7 @@ Simulates real state.
 
 ## Mock Context
 
-```jsx
+```js
 render(
   <AuthContext.Provider value={{ user: mockUser }}>
     <Profile />
@@ -693,7 +693,7 @@ Perfect for isolated tests.
 
 ## Testing Hooks
 
-```jsx
+```js
 import { renderHook } from "@testing-library/react";
 
 const { result } = renderHook(() => useAuth(), {
@@ -713,7 +713,7 @@ Applications like Notion pass tenant/org info via provider.
 
 ### ✅ 2. Feature Flag Provider
 
-```jsx
+```js
 <FlagProvider>
   {isEnabled("new_ui") && ...}
 </FlagProvider>
@@ -723,13 +723,13 @@ Applications like Notion pass tenant/org info via provider.
 
 Role-based rendering:
 
-```jsx
+```js
 useRole().includes("admin");
 ```
 
 ### ✅ 4. Localization Provider
 
-```jsx
+```js
 <LocaleProvider language="en">
   <App />
 </LocaleProvider>

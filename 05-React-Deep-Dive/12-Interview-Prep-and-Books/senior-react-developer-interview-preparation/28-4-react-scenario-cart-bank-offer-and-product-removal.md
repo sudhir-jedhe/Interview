@@ -127,7 +127,7 @@ export const selectFinalTotal = (state) =>
 
 ### **Step 4: Use actions in components**
 
-```jsx
+```js
 function ProductCard({ product }) {
   const dispatch = useDispatch();
 
@@ -137,7 +137,7 @@ function ProductCard({ product }) {
 }
 ```
 
-```jsx
+```js
 function Cart() {
   const items = useSelector((state) => state.cart.items);
   const dispatch = useDispatch();
@@ -170,7 +170,7 @@ function Cart() {
 
 ### **Example**
 
-```jsx
+```js
 import { createContext, useContext, useState } from "react";
 
 const CartContext = createContext(null);
@@ -256,7 +256,7 @@ However, Context itself does not implement a special two-way binding mechanism.
 
 ### **Example**
 
-```jsx
+```js
 const ThemeContext = createContext(null);
 
 function ThemeProvider({ children }) {
@@ -272,7 +272,7 @@ function ThemeProvider({ children }) {
 
 Consumer:
 
-```jsx
+```js
 function ThemeButton() {
   const { theme, setTheme } = useContext(ThemeContext);
 
@@ -297,4 +297,3 @@ Owns state and update functions
 Provider state changes and consumers receive the updated value.
 
 **Interview answer:** Context provides shared values to consumers. If we include setter functions or dispatch functions in the Context value, consumers can request updates to the shared state. Therefore, it supports bidirectional data flow through state and actions, but it is not two-way data binding.
-

@@ -136,13 +136,10 @@ A replacement implementation should not silently change its expected behavior, s
 
 Example:
 
-```jsx
+```js
 function PaymentButton({ onPay, disabled = false }) {
   return (
-    <button
-      disabled={disabled}
-      onClick={onPay}
-    >
+    <button disabled={disabled} onClick={onPay}>
       Pay Now
     </button>
   );
@@ -151,7 +148,7 @@ function PaymentButton({ onPay, disabled = false }) {
 
 Both UPI and card implementations should follow the expected callback contract.
 
-```jsx
+```js
 function UpiPayment({ amount }) {
   function handlePayment() {
     console.log(`UPI payment: ${amount}`);
@@ -181,4 +178,3 @@ Both components can be substituted wherever the common payment-button behavior i
 | Exceptions     | A subtype should not introduce unexpected failures that violate the contract. |
 
 **Senior-level point:** JavaScript does not enforce class contracts or interface compatibility at runtime. TypeScript interfaces, discriminated unions, and careful behavioral tests can help enforce these contracts.
-

@@ -9,7 +9,7 @@ metric `next/image`'s `priority` prop is designed to protect.
 By default, every `<Image>` is lazy-loaded — it doesn't start downloading
 until it's near the viewport, using the browser's native `loading="lazy"`
 mechanism (plus Next's own optimization pipeline). This is the right default
-for the *majority* of images on a typical page, most of which are below the
+for the _majority_ of images on a typical page, most of which are below the
 fold. But it's actively harmful for the one image that's usually the LCP
 candidate: a large hero/banner image visible immediately on page load.
 Lazy-loading it means the browser doesn't even start the download until its
@@ -17,9 +17,9 @@ own layout/intersection logic decides it's "near enough" — which, for an
 image that's already in the initial viewport, adds unnecessary delay before
 the download even begins.
 
-```jsx
+```js
 // app/page.jsx
-import Image from 'next/image';
+import Image from "next/image";
 
 export default function HomePage() {
   return (
@@ -45,7 +45,7 @@ browser to fetch it as early as possible in the page load sequence — even
 before the browser's HTML parser would otherwise discover the `<img>` tag
 deep in the body. This preload hint is often the larger of the two effects
 in practice, since it can shave meaningful time off when the download
-*starts*, not just whether it's eager vs. lazy.
+_starts_, not just whether it's eager vs. lazy.
 
 **The common mistake in both directions**: marking every image `priority`
 (defeats the purpose — if everything is high-priority, nothing is,

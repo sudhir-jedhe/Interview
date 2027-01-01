@@ -49,7 +49,7 @@ components/
 │
 │ └── styles.css
 
-```jsx
+```js
 Core State
 const [
 selectedDate,
@@ -310,7 +310,7 @@ Custom date validation is a common feature highlighted in date picker implementa
 
 React Hook Form Integration
 
-```jsx
+```js
 <Controller
   name="joiningDate"
   control={control}
@@ -372,23 +372,17 @@ function handleKeyDown(event) {
 // Accessibility
 
 ```html
-<div
- role="grid"
- aria-label="Date Calendar"
->
-
-<button
-role="gridcell"
-
-aria-selected={
-selected
-}
-
-aria-label={
-formattedDate
-}
-
->
+<div role="grid" aria-label="Date Calendar">
+  <button
+    role="gridcell"
+    aria-selected="{"
+    selected
+    }
+    aria-label="{"
+    formattedDate
+    }
+  ></button>
+</div>
 ```
 
 // ARIA labels and keyboard navigation are commonly recommended accessibility practices.
@@ -510,7 +504,7 @@ Enterprise-grade picker implementations typically support validation, keyboard i
    });
    ```
 
-```jsx
+```js
 const [isOpen, setIsOpen] = useState(false);
 
 // TimeField
@@ -529,7 +523,7 @@ function TimeField({ value, onClick }) {
 
 // Hour List
 
-```jsx
+```js
 const hours =
 Array.from(
 { length: 12 },
@@ -559,7 +553,7 @@ Array.from(
 
 // Minute List
 
-```jsx
+```js
 const minutes =
 Array.from(
 { length: 60 },
@@ -591,7 +585,7 @@ Array.from(
 
 // AM / PM Selector
 
-```jsx
+```js
 <select
   value={time.meridiem}
   onChange={(e) =>
@@ -633,7 +627,7 @@ function isHoliday(date) {
 }
 ```
 
-```jsx
+```js
 // Disable Holiday
 function isDisabledDate(
 date
@@ -755,7 +749,7 @@ rowHeight
 }
 ```
 
-```jsx
+```js
 //Year Picker
 function YearPicker() {
   const [scrollTop, setScrollTop] = useState(0);
@@ -924,7 +918,7 @@ export function useTimePicker({ minTime = "09:00", maxTime = "18:00" }) {
 
 Component
 
-```jsx
+```js
 function CustomTimePicker() {
 const {
 value,
@@ -1050,7 +1044,7 @@ function getHoliday(date) {
 
 // Calendar Cell
 
-```jsx
+```js
 function DayCell({
 date
 }) {
@@ -1194,7 +1188,7 @@ rowHeight
 
 // Month Picker
 
-```jsx
+```js
 function MonthPicker() {
   const [scrollTop, setScrollTop] = useState(0);
 
@@ -1349,16 +1343,9 @@ validationError
 }, [value]);
 ```
 
-```jsx
-
+```js
 // Visual Error State
-<input
-className={
-error
-? "invalid"
-: ""
-}
-/>
+<input className={error ? "invalid" : ""} />
 ```
 
 ```css
@@ -1423,7 +1410,7 @@ const holidays = {
 
 // Cell Component
 
-```jsx
+```js
 function HolidayCell({ date }) {
   const holiday = holidays[formatDate(date)];
 

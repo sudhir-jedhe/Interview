@@ -7,7 +7,7 @@ A production-ready global top progress bar (similar to NProgress, YouTube, or Gi
 The lifecycle of the progress bar transitions across four distinct states:
 
 ```text
-  [IDLE] 
+  [IDLE]
      │ (1st request starts)
      ▼
  [PENDING] ──(exceeds 100ms threshold)──► [TRICKLING]
@@ -21,10 +21,10 @@ The lifecycle of the progress bar transitions across four distinct states:
 
 #### State Definitions
 
-* **`IDLE`**: Hidden, width $0\%$, opacity $0$.
-* **`PENDING`**: Request received, but waiting out a brief delay (e.g., $100\text{ms}$) to prevent UI flickering on fast requests.
-* **`TRICKLING`**: Active progress bar visible; increments asymptotically toward a maximum cap (e.g., $90\%$).
-* **`COMPLETING`**: Reaches $100\%$, transitions to error styling (red) if any request failed, then fades out and resets to `IDLE`.
+- **`IDLE`**: Hidden, width $0\%$, opacity $0$.
+- **`PENDING`**: Request received, but waiting out a brief delay (e.g., $100\text{ms}$) to prevent UI flickering on fast requests.
+- **`TRICKLING`**: Active progress bar visible; increments asymptotically toward a maximum cap (e.g., $90\%$).
+- **`COMPLETING`**: Reaches $100\%$, transitions to error styling (red) if any request failed, then fades out and resets to `IDLE`.
 
 ---
 
@@ -34,20 +34,20 @@ The lifecycle of the progress bar transitions across four distinct states:
 
 Tracking individual percentages across heterogeneous endpoints is impractical because individual request durations and sizes are rarely known in advance. Instead, use an **active request counter**:
 
-* Every request increment: `activeRequests++`. If transitioning `0 -> 1`, start the timer.
-* Every response/error/cancellation: `activeRequests--`. When count reaches `0`, complete the bar.
+- Every request increment: `activeRequests++`. If transitioning `0 -> 1`, start the timer.
+- Every response/error/cancellation: `activeRequests--`. When count reaches `0`, complete the bar.
 
 #### 2. Fast vs. Slow Requests (Debounce & Trickle)
 
-* **Micro-requests ($<100\text{ms}$)**: If an API completes within $100\text{ms}$, the user should never see the progress bar. Showing a flash of $0\to100\%$ causes cognitive distraction.
-* **Asymptotic Trickle**: Real APIs don't emit uniform progress events. Use an asymptotic decay curve so progress moves quickly from $0\% \to 30\%$, slows down around $70\%$, and asymptotically caps at $90\text{–}95\%$ until the final response resolves:
+- **Micro-requests ($<100\text{ms}$)**: If an API completes within $100\text{ms}$, the user should never see the progress bar. Showing a flash of $0\to100\%$ causes cognitive distraction.
+- **Asymptotic Trickle**: Real APIs don't emit uniform progress events. Use an asymptotic decay curve so progress moves quickly from $0\% \to 30\%$, slows down around $70\%$, and asymptotically caps at $90\text{–}95\%$ until the final response resolves:
 
 $$\Delta \text{progress} = \frac{100 - \text{currentProgress}}{k}$$
 
 #### 3. Error Handling & Timeout Recovery
 
-* **Network Error / 5xx**: If an active request errors out, flash the bar **red** before completing to give instant visual feedback.
-* **Hung Requests / Zombie Timers**: Set a fallback global safety timeout (e.g., $15\text{–}20\text{s}$) that forces `activeRequests = 0` and terminates the bar to prevent a permanently stuck UI.
+- **Network Error / 5xx**: If an active request errors out, flash the bar **red** before completing to give instant visual feedback.
+- **Hung Requests / Zombie Timers**: Set a fallback global safety timeout (e.g., $15\text{–}20\text{s}$) that forces `activeRequests = 0` and terminates the bar to prevent a permanently stuck UI.
 
 #### 4. Request Cancellation (`AbortController`)
 
@@ -67,7 +67,7 @@ class GlobalProgressBar {
       minimum: 8,
       latencyThreshold: 100, // Do not show if request resolves faster than this
       trickleRate: 0.05,
-      ...options
+      ...options,
     };
 
     this.activeRequests = 0;
@@ -80,11 +80,11 @@ class GlobalProgressBar {
   }
 
   _mountUI() {
-    this.el = document.createElement('div');
-    this.el.className = 'global-progress-bar';
+    this.el = document.createElement("div");
+    this.el.className = "global-progress-bar";
     this.el.innerHTML = '<div class="bar"><div class="peg"></div></div>';
     document.body.appendChild(this.el);
-    this.bar = this.el.querySelector('.bar');
+    this.bar = this.el.querySelector(".bar");
   }
 
   start() {
@@ -112,7 +112,7 @@ class GlobalProgressBar {
 
   _set(n) {
     this.status = Math.min(100, Math.max(0, n));
-    this.el.classList.add('active');
+    this.el.classList.add("active");
     this.bar.style.transform = `translate3d(${this.status - 100}%, 0, 0)`;
   }
 
@@ -133,15 +133,15 @@ class GlobalProgressBar {
       if (this.status === 0) return; // Finished before latencyThreshold; never rendered
 
       if (this.hasError) {
-        this.el.classList.add('error');
+        this.el.classList.add("error");
       }
 
       this._set(100);
 
       setTimeout(() => {
-        this.el.classList.remove('active');
+        this.el.classList.remove("active");
         setTimeout(() => {
-          this.el.classList.remove('error');
+          this.el.classList.remove("error");
           this._set(0);
           this.status = 0;
         }, 300); // Wait for CSS opacity fade out
@@ -151,7 +151,6 @@ class GlobalProgressBar {
 }
 
 export const progressBar = new GlobalProgressBar();
-
 ```
 
 ---
@@ -192,7 +191,9 @@ Avoid modifying `width` directly, which triggers CPU-bound browser reflows (Layo
   right: 0;
   width: 70px;
   height: 100%;
-  box-shadow: 0 0 10px #2563eb, 0 0 5px #2563eb;
+  box-shadow:
+    0 0 10px #2563eb,
+    0 0 5px #2563eb;
   opacity: 1;
   transform: rotate(3deg) translate(0px, -4px);
 }
@@ -202,9 +203,10 @@ Avoid modifying `width` directly, which triggers CPU-bound browser reflows (Layo
   background: #ef4444;
 }
 .global-progress-bar.error .peg {
-  box-shadow: 0 0 10px #ef4444, 0 0 5px #ef4444;
+  box-shadow:
+    0 0 10px #ef4444,
+    0 0 5px #ef4444;
 }
-
 ```
 
 ---
@@ -214,8 +216,8 @@ Avoid modifying `width` directly, which triggers CPU-bound browser reflows (Layo
 **Axios Interceptor:**
 
 ```javascript
-import axios from 'axios';
-import { progressBar } from './ProgressBar';
+import axios from "axios";
+import { progressBar } from "./ProgressBar";
 
 axios.interceptors.request.use(
   (config) => {
@@ -228,7 +230,7 @@ axios.interceptors.request.use(
   (error) => {
     progressBar.done();
     return Promise.reject(error);
-  }
+  },
 );
 
 axios.interceptors.response.use(
@@ -246,9 +248,8 @@ axios.interceptors.response.use(
       progressBar.done();
     }
     return Promise.reject(error);
-  }
+  },
 );
-
 ```
 
 **Global `window.fetch` Wrapper:**
@@ -269,7 +270,7 @@ window.fetch = async function (...args) {
     }
     return response;
   } catch (err) {
-    if (err.name !== 'AbortError' && !skip) {
+    if (err.name !== "AbortError" && !skip) {
       progressBar.error();
     }
     throw err;
@@ -277,7 +278,6 @@ window.fetch = async function (...args) {
     if (!skip) progressBar.done();
   }
 };
-
 ```
 
 ---
@@ -306,8 +306,8 @@ When an API exposes byte counts (via `Content-Length` or `XMLHttpRequest.upload`
 
 To handle cases where some requests have known sizes while others run concurrently in the background, assign a **weight pool** where:
 
-* Deterministic requests drive an absolute fraction of the bar ($0\text{–}100\%$).
-* Multiple concurrent deterministic streams calculate an aggregate average: $\frac{\sum \text{loadedBytes}}{\sum \text{totalBytes}}$.
+- Deterministic requests drive an absolute fraction of the bar ($0\text{–}100\%$).
+- Multiple concurrent deterministic streams calculate an aggregate average: $\frac{\sum \text{loadedBytes}}{\sum \text{totalBytes}}$.
 
 ```javascript
 class ExtendedProgressBar extends GlobalProgressBar {
@@ -320,7 +320,7 @@ class ExtendedProgressBar extends GlobalProgressBar {
   updateStreamProgress(id, loaded, total) {
     if (total > 0) {
       this.trackedStreams.set(id, { loaded, total });
-      
+
       let sumLoaded = 0;
       let sumTotal = 0;
       for (const stream of this.trackedStreams.values()) {
@@ -330,7 +330,9 @@ class ExtendedProgressBar extends GlobalProgressBar {
 
       const aggregatePercentage = (sumLoaded / sumTotal) * 100;
       // Clamp between minimum and 99% until complete signal
-      this._set(Math.max(this.options.minimum, Math.min(99, aggregatePercentage)));
+      this._set(
+        Math.max(this.options.minimum, Math.min(99, aggregatePercentage)),
+      );
     }
   }
 
@@ -338,20 +340,19 @@ class ExtendedProgressBar extends GlobalProgressBar {
     this.trackedStreams.delete(id);
   }
 }
-
 ```
 
 #### Fetch API with `ReadableStream` (Download Progress)
 
 ```javascript
 async function fetchWithProgress(url, options = {}) {
-  const streamId = Symbol('stream_id');
+  const streamId = Symbol("stream_id");
   progressBar.start();
 
   try {
     const response = await fetch(url, options);
-    const contentLength = response.headers.get('content-length');
-    
+    const contentLength = response.headers.get("content-length");
+
     if (!contentLength || !response.body) {
       // Fallback: No content-length header -> standard trickle handles it
       return response;
@@ -373,7 +374,7 @@ async function fetchWithProgress(url, options = {}) {
           progressBar.updateStreamProgress(streamId, loaded, total);
           controller.enqueue(value);
         }
-      }
+      },
     });
 
     return new Response(stream, {
@@ -382,54 +383,53 @@ async function fetchWithProgress(url, options = {}) {
       statusText: response.statusText,
     });
   } catch (err) {
-    if (err.name !== 'AbortError') progressBar.error();
+    if (err.name !== "AbortError") progressBar.error();
     throw err;
   } finally {
     progressBar.clearStream(streamId);
     progressBar.done();
   }
 }
-
 ```
 
 #### Axios Upload Progress
 
 ```javascript
-import axios from 'axios';
+import axios from "axios";
 
 function uploadFile(url, file) {
-  const streamId = Symbol('upload_id');
+  const streamId = Symbol("upload_id");
   const formData = new FormData();
-  formData.append('file', file);
+  formData.append("file", file);
 
   progressBar.start();
 
-  return axios.post(url, formData, {
-    skipProgressBar: true, // Bypass generic interceptor to avoid double-counting
-    onUploadProgress: (progressEvent) => {
-      if (progressEvent.total) {
-        progressBar.updateStreamProgress(
-          streamId,
-          progressEvent.loaded,
-          progressEvent.total
-        );
-      }
-    }
-  })
-  .then((res) => {
-    progressBar.done();
-    return res;
-  })
-  .catch((err) => {
-    if (!axios.isCancel(err)) progressBar.error();
-    progressBar.done();
-    throw err;
-  })
-  .finally(() => {
-    progressBar.clearStream(streamId);
-  });
+  return axios
+    .post(url, formData, {
+      skipProgressBar: true, // Bypass generic interceptor to avoid double-counting
+      onUploadProgress: (progressEvent) => {
+        if (progressEvent.total) {
+          progressBar.updateStreamProgress(
+            streamId,
+            progressEvent.loaded,
+            progressEvent.total,
+          );
+        }
+      },
+    })
+    .then((res) => {
+      progressBar.done();
+      return res;
+    })
+    .catch((err) => {
+      if (!axios.isCancel(err)) progressBar.error();
+      progressBar.done();
+      throw err;
+    })
+    .finally(() => {
+      progressBar.clearStream(streamId);
+    });
 }
-
 ```
 
 ---
@@ -440,7 +440,7 @@ function uploadFile(url, file) {
 
 In modern Next.js, traditional router events (like `routeChangeStart`) are replaced with link interception and `usePathname`/`useSearchParams` tracking.
 
-```tsx
+```js
 'use client';
 
 import { useEffect, useTransition } from 'react';
@@ -490,25 +490,24 @@ export function NavigationProgressBar() {
 
 React Router exposes a top-level `useNavigation` hook where `navigation.state` flips to `'loading'` or `'submitting'` during async loaders and actions.
 
-```tsx
-import { useEffect } from 'react';
-import { useNavigation } from 'react-router-dom';
-import { progressBar } from './ProgressBar';
+```js
+import { useEffect } from "react";
+import { useNavigation } from "react-router-dom";
+import { progressBar } from "./ProgressBar";
 
 export function RouteProgressBar() {
   const navigation = useNavigation();
 
   useEffect(() => {
-    if (navigation.state === 'loading' || navigation.state === 'submitting') {
+    if (navigation.state === "loading" || navigation.state === "submitting") {
       progressBar.start();
-    } else if (navigation.state === 'idle') {
+    } else if (navigation.state === "idle") {
       progressBar.done();
     }
   }, [navigation.state]);
 
   return null;
 }
-
 ```
 
 ---
@@ -526,28 +525,28 @@ _mountUI() {
   // Container wrapper
   this.el = document.createElement('div');
   this.el.className = 'global-progress-bar';
-  
+
   // Visual bar with ARIA attributes
   this.el.innerHTML = `
-    <div 
-      class="bar" 
-      role="progressbar" 
+    <div
+      class="bar"
+      role="progressbar"
       aria-label="Page loading progress"
-      aria-valuemin="0" 
-      aria-valuemax="100" 
+      aria-valuemin="0"
+      aria-valuemax="100"
       aria-valuenow="0"
     >
       <div class="peg"></div>
     </div>
     <!-- Off-screen live region for screen reader alerts -->
-    <div 
-      class="sr-only" 
-      aria-live="polite" 
+    <div
+      class="sr-only"
+      aria-live="polite"
       aria-atomic="true"
       id="global-progress-announcer"
     ></div>
   `;
-  
+
   document.body.appendChild(this.el);
   this.bar = this.el.querySelector('.bar');
   this.announcer = this.el.querySelector('#global-progress-announcer');
@@ -608,15 +607,19 @@ this._announce('Content loaded.');
     /* Disable smooth slide animations; step discretely or use an opacity pulse */
     transition: none !important;
   }
-  
+
   .global-progress-bar.active {
     animation: simple-pulse 1.5s infinite ease-in-out;
   }
 }
 
 @keyframes simple-pulse {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
 }
-
 ```

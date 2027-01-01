@@ -448,7 +448,7 @@ src
 
 # Employee Form Validation (Zod)
 
-```jsx
+```js
 import { z } from "zod";
 
 export const EmployeeSchema = z.object({
@@ -495,7 +495,7 @@ Department
 Designation
 ```
 
-```jsx
+```js
 const searchResult = employees.filter(
   (employee) =>
     employee.firstName.toLowerCase().includes(search.toLowerCase()) ||
@@ -507,7 +507,7 @@ const searchResult = employees.filter(
 
 # Filter By Department
 
-```jsx
+```js
 <select value={department} onChange={(e) => setDepartment(e.target.value)}>
   <option>All</option>
   <option>IT</option>
@@ -516,7 +516,7 @@ const searchResult = employees.filter(
 </select>
 ```
 
-```jsx
+```js
 if (department !== "All") {
   employees = employees.filter(
     (employee) => employee.department === department,
@@ -534,7 +534,7 @@ Inactive
 On Leave
 ```
 
-```jsx
+```js
 employees.filter((employee) => employee.status === selectedStatus);
 ```
 
@@ -542,7 +542,7 @@ employees.filter((employee) => employee.status === selectedStatus);
 
 # Sort By Name
 
-```jsx
+```js
 employees.sort((a, b) => a.firstName.localeCompare(b.firstName));
 ```
 
@@ -552,13 +552,13 @@ employees.sort((a, b) => a.firstName.localeCompare(b.firstName));
 
 Newest First
 
-```jsx
+```js
 employees.sort((a, b) => new Date(b.joiningDate) - new Date(a.joiningDate));
 ```
 
 Oldest First
 
-```jsx
+```js
 employees.sort((a, b) => new Date(a.joiningDate) - new Date(b.joiningDate));
 ```
 
@@ -566,7 +566,7 @@ employees.sort((a, b) => new Date(a.joiningDate) - new Date(b.joiningDate));
 
 # Pagination
 
-```jsx
+```js
 const PAGE_SIZE = 10;
 
 const start = (page - 1) * PAGE_SIZE;
@@ -584,17 +584,17 @@ Next
 
 # Upload Profile Picture
 
-```jsx
+```js
 <input type="file" accept="image/*" />
 ```
 
 Preview
 
-```jsx
+```js
 const imageUrl = URL.createObjectURL(file);
 ```
 
-```jsx
+```js
 <img src={imageUrl} alt="Employee" />
 ```
 
@@ -602,7 +602,7 @@ const imageUrl = URL.createObjectURL(file);
 
 # Export CSV
 
-```jsx
+```js
 function exportCSV(data) {
   const csv = data.map((row) => Object.values(row).join(",")).join("\n");
 
@@ -621,7 +621,7 @@ function exportCSV(data) {
 
 Button
 
-```jsx
+```js
 <button onClick={() => exportCSV(employees)}>Export CSV</button>
 ```
 
@@ -631,7 +631,7 @@ Button
 
 Track every action.
 
-```jsx
+```js
 {
   id: 1,
   action:
@@ -645,13 +645,13 @@ Track every action.
 
 Store in state:
 
-```jsx
+```js
 const [auditLogs, setAuditLogs] = useState([]);
 ```
 
 On Create
 
-```jsx
+```js
 setAuditLogs((prev) => [
   ...prev,
   {
@@ -720,7 +720,7 @@ Export
 
 # React Hook Form
 
-```jsx
+```js
 const {
   register,
   handleSubmit,
@@ -732,7 +732,7 @@ const {
 
 Input
 
-```jsx
+```js
 <input {...register("firstName")} />;
 
 {

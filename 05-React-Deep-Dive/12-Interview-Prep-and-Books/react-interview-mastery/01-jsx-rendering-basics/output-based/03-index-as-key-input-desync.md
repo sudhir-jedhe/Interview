@@ -1,14 +1,14 @@
 # What Happens on Click?
 
-```jsx
+```js
 function Toggle() {
-  const [items, setItems] = React.useState(['a', 'b']);
+  const [items, setItems] = React.useState(["a", "b"]);
   return (
     <div>
       {items.map((item, i) => (
         <input key={i} defaultValue={item} />
       ))}
-      <button onClick={() => setItems(['c', ...items])}>Prepend</button>
+      <button onClick={() => setItems(["c", ...items])}>Prepend</button>
     </div>
   );
 }

@@ -17,13 +17,14 @@ Create a reusable utility that races an incoming promise against a fallback valu
 export async function withStreamTimeout<T>(
   promise: Promise<T>,
   timeoutMs: number,
-  fallbackValue: T
+  fallbackValue: T,
 ): Promise<{ data: T; isFallback: boolean }> {
   // Create a timeout promise that resolves with the fallback payload
-  const timeoutPromise = new Promise<{ data: T; isFallback: boolean }>((resolve) =>
-    setTimeout(() => {
-      resolve({ data: fallbackValue, isFallback: true });
-    }, timeoutMs)
+  const timeoutPromise = new Promise<{ data: T; isFallback: boolean }>(
+    (resolve) =>
+      setTimeout(() => {
+        resolve({ data: fallbackValue, isFallback: true });
+      }, timeoutMs),
   );
 
   // Wrap the real data promise to identify fresh data
@@ -35,7 +36,6 @@ export async function withStreamTimeout<T>(
   // Promise.race resolves with whichever settles first
   return Promise.race([dataPromise, timeoutPromise]);
 }
-
 ```
 
 ---
@@ -44,7 +44,7 @@ export async function withStreamTimeout<T>(
 
 Wrap the raced promise in component state and consume it via `use()`. Provide a manual retry trigger if the fallback was rendered:
 
-```tsx
+```js
 // app/components/LiveRatesClient.tsx
 'use client';
 
@@ -129,11 +129,11 @@ export function LiveRatesClient({
 
 Pass the raw unresolved promise from the server into the client component wrapped in `<Suspense>`:
 
-```tsx
+```js
 // app/rates/page.tsx (Server Component)
-import { Suspense } from 'react';
-import { LiveRatesClient } from '@/app/components/LiveRatesClient';
-import { fetchLiveRates } from '@/lib/api';
+import { Suspense } from "react";
+import { LiveRatesClient } from "@/app/components/LiveRatesClient";
+import { fetchLiveRates } from "@/lib/api";
 
 export default function RatesPage() {
   // Fire the stream on the server without awaiting
@@ -158,7 +158,6 @@ function RatesSkeleton() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -170,17 +169,16 @@ If no sensible fallback data exists and you prefer to show a dedicated retry UI 
 ```typescript
 export async function withStreamTimeoutOrReject<T>(
   promise: Promise<T>,
-  timeoutMs: number
+  timeoutMs: number,
 ): Promise<T> {
   const timeoutPromise = new Promise<never>((_, reject) =>
     setTimeout(() => {
       reject(new Error(`Stream exceeded timeout threshold of ${timeoutMs}ms`));
-    }, timeoutMs)
+    }, timeoutMs),
   );
 
   return Promise.race([promise, timeoutPromise]);
 }
-
 ```
 
 When this timeout fires:
@@ -193,6 +191,6 @@ When this timeout fires:
 
 ### Core Best Practices
 
-* **Instantiate the Race in Initial State:** Initialize the `Promise.race` inside a lazy initializer (`useState(() => withStreamTimeout(...))`) or a parent wrapper. Never create a new `Promise.race` directly inside the render body to avoid infinite re-render loops.
-* **Keep Fallback Data Lightweight:** Ensure fallback objects are static, pre-calculated, or read synchronously from local cache to prevent the timeout branch from suspending.
-* **Transition Retries:** Always wrap re-fetch assignments (`setRacedPromise`) in `startTransition` to keep the current UI responsive and prevent sudden layout shifts while reconnecting.
+- **Instantiate the Race in Initial State:** Initialize the `Promise.race` inside a lazy initializer (`useState(() => withStreamTimeout(...))`) or a parent wrapper. Never create a new `Promise.race` directly inside the render body to avoid infinite re-render loops.
+- **Keep Fallback Data Lightweight:** Ensure fallback objects are static, pre-calculated, or read synchronously from local cache to prevent the timeout branch from suspending.
+- **Transition Retries:** Always wrap re-fetch assignments (`setRacedPromise`) in `startTransition` to keep the current UI responsive and prevent sudden layout shifts while reconnecting.

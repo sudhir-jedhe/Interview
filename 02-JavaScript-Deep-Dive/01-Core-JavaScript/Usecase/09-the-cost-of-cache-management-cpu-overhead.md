@@ -11,7 +11,7 @@ Memoization is not free—it trades **memory and compute overhead** upfront in e
 Before a memoized function can execute its body, it must run lookup and comparison logic:
 
 - **Arguments Equality Checks:** Every function call forces the memoization wrapper to compare incoming arguments against cached keys. Deep object comparisons (`JSON.stringify(args)` or recursive equality checks) consume far more CPU cycles than simple, cheap function bodies.
-- **Cache Miss Overhead:** On every cache miss, your application incurs a **double penalty**: it pays the CPU overhead of key hashing and cache lookup, *plus* the execution cost of running the actual function anyway.
+- **Cache Miss Overhead:** On every cache miss, your application incurs a **double penalty**: it pays the CPU overhead of key hashing and cache lookup, _plus_ the execution cost of running the actual function anyway.
 - **Garbage Collection (GC) Pressure:** Frequently allocating small key objects or wrapper arrays for memoization lookups creates short-lived objects. This triggers frequent garbage collection pauses, spiking CPU usage.
 
 ```js
@@ -52,7 +52,7 @@ function memoizedCompute(userObject) {
 
 In React, memoization hooks (`useMemo`, `useCallback`, `React.memo`) evaluate dependency arrays using `Object.is` (shallow comparison). Re-creating inline objects or function references breaks memoization entirely:
 
-```jsx
+```js
 function ParentComponent({ userId }) {
   // Creating an inline object on every render...
   const options = { priority: "high" };
@@ -70,7 +70,7 @@ function ParentComponent({ userId }) {
 **Why this spikes CPU and Memory:**
 
 1. **100% Cache Miss Rate:** The dependency check runs on every single render and always evaluates to `false`.
-2. **Double Work:** You pay for the React hook dependency comparison overhead *and* execute the underlying function every single time.
+2. **Double Work:** You pay for the React hook dependency comparison overhead _and_ execute the underlying function every single time.
 3. **Allocation Churn:** New instances of memoized functions and return values are continually instantiated and abandoned for GC.
 
 ---

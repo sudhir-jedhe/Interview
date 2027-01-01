@@ -12,7 +12,7 @@ Here is a comprehensive breakdown of how to structure this in a clean, productio
 
 When making async network requests inside component handlers or custom hooks, always wrap the call in a `try/catch/finally` block to keep track of **loading**, **data**, and **error** states.
 
-```jsx
+```js
 import React, { useState } from "react";
 import { fetchUserProfile } from "../api/userApi";
 
@@ -142,7 +142,7 @@ apiClient.interceptors.response.use(
 
 #### Step 2: Triggering Contextual Toasts in Component Mutations
 
-```jsx
+```js
 import { toast } from "sonner";
 
 const handleSaveSettings = async (formData) => {

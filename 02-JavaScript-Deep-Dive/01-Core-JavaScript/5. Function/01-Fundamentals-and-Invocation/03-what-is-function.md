@@ -13,7 +13,6 @@ A function is a reusable block of code designed to perform a specific task. They
 function greet() {
   console.log("Hello, welcome to JavaScript!");
 }
-
 ```
 
 ### 2. Calling (Invoking) Functions
@@ -22,7 +21,6 @@ You execute a function by appending parentheses `()` to its name.
 
 ```javascript
 greet(); // Executes the function and logs: "Hello, welcome to JavaScript!"
-
 ```
 
 ### 3. Function Parameters
@@ -30,10 +28,10 @@ greet(); // Executes the function and logs: "Hello, welcome to JavaScript!"
 Parameters act as named placeholders defined in the function signature to receive input data.
 
 ```javascript
-function greetUser(userName) { // 'userName' is a parameter
+function greetUser(userName) {
+  // 'userName' is a parameter
   console.log(`Hello, ${userName}!`);
 }
-
 ```
 
 ### 4. Function Return Values
@@ -46,7 +44,6 @@ function add(a, b) {
 }
 
 const sum = add(5, 10); // sum holds the value 15
-
 ```
 
 ---
@@ -55,16 +52,16 @@ const sum = add(5, 10); // sum holds the value 15
 
 ### 5. Function Parameters vs. Arguments
 
-* **Parameters:** The variable names listed in the function definition signature (`a`, `b`).
-* **Arguments:** The actual values passed into the function when invoking it (`5`, `10`).
+- **Parameters:** The variable names listed in the function definition signature (`a`, `b`).
+- **Arguments:** The actual values passed into the function when invoking it (`5`, `10`).
 
 ```javascript
-function multiply(x, y) { // x, y are Parameters
+function multiply(x, y) {
+  // x, y are Parameters
   return x * y;
 }
 
 multiply(4, 3); // 4, 3 are Arguments
-
 ```
 
 ### 6. Function Expressions
@@ -72,12 +69,11 @@ multiply(4, 3); // 4, 3 are Arguments
 A function can be defined and assigned to a variable. Unlike function declarations, function expressions are **not hoisted** (cannot be called before their definition line).
 
 ```javascript
-const calculateArea = function(width, height) {
+const calculateArea = function (width, height) {
   return width * height;
 };
 
 console.log(calculateArea(5, 4)); // 20
-
 ```
 
 ### 7. Arrow Functions
@@ -91,10 +87,9 @@ const double = (num) => {
 };
 
 // 2. Concise Syntax (Omitting curly braces & implicit return for single expressions)
-const doubleConcise = num => num * 2;
+const doubleConcise = (num) => num * 2;
 
 console.log(doubleConcise(5)); // 10
-
 ```
 
 ---
@@ -105,18 +100,17 @@ console.log(doubleConcise(5)); // 10
 
 JavaScript provides four main ways to define functions:
 
-| Definition Type    | Syntax Example                                        | Hoisted? | Has Own `this`?  |
-| ------------------ | ----------------------------------------------------- | -------- | ---------------- |
-| **Declaration**    | `function foo() {}`                                   | ✅ Yes    | ✅ Yes            |
-| **Expression**     | `const foo = function() {};`                          | ❌ No     | ✅ Yes            |
-| **Arrow Function** | `const foo = () => {};`                               | ❌ No     | ❌ Lexical `this` |
-| **Constructor**    | `const foo = new Function('a', 'b', 'return a + b');` | ❌ No     | ✅ Yes            |
+| Definition Type    | Syntax Example                                        | Hoisted? | Has Own `this`?   |
+| ------------------ | ----------------------------------------------------- | -------- | ----------------- |
+| **Declaration**    | `function foo() {}`                                   | ✅ Yes   | ✅ Yes            |
+| **Expression**     | `const foo = function() {};`                          | ❌ No    | ✅ Yes            |
+| **Arrow Function** | `const foo = () => {};`                               | ❌ No    | ❌ Lexical `this` |
+| **Constructor**    | `const foo = new Function('a', 'b', 'return a + b');` | ❌ No    | ✅ Yes            |
 
 ```javascript
 // Function Constructor Example (Rarely used in practice)
 const addNumbers = new Function("a", "b", "return a + b");
 console.log(addNumbers(2, 3)); // 5
-
 ```
 
 ---
@@ -137,7 +131,6 @@ function fetchData(callback) {
 fetchData((user) => {
   console.log("Data received for:", user.name);
 });
-
 ```
 
 ---
@@ -160,12 +153,11 @@ const user = {
   // Arrow method: 'this' inherits from outer scope (Window/Global)
   greetArrow: () => {
     console.log(`Hi, I'm ${this.name}`);
-  }
+  },
 };
 
 user.greetStandard(); // "Hi, I'm Bob"
-user.greetArrow();    // "Hi, I'm undefined"
-
+user.greetArrow(); // "Hi, I'm undefined"
 ```
 
 ---
@@ -182,18 +174,17 @@ function introduce(greeting, punctuation) {
 const person = { name: "Charlie" };
 
 // 1. call(): Invokes function immediately with arguments passed INDIVIDUALLY
-introduce.call(person, "Hello", "!"); 
+introduce.call(person, "Hello", "!");
 // Output: "Hello, I'm Charlie!"
 
 // 2. apply(): Invokes function immediately with arguments passed as an ARRAY
-introduce.apply(person, ["Hey", "."]); 
+introduce.apply(person, ["Hey", "."]);
 // Output: "Hey, I'm Charlie."
 
 // 3. bind(): Returns a NEW function with 'this' permanently bound for LATER invocation
 const boundIntroduce = introduce.bind(person, "Welcome");
-boundIntroduce("!!!"); 
+boundIntroduce("!!!");
 // Output: "Welcome, I'm Charlie!!!"
-
 ```
 
 ---
@@ -203,13 +194,12 @@ boundIntroduce("!!!");
 An **Immediately Invoked Function Expression (IIFE)** executes as soon as it is defined. It creates a private lexical scope, avoiding global namespace pollution.
 
 ```javascript
-(function() {
+(function () {
   const privateSecret = "12345";
   console.log("IIFE executed immediately!");
 })();
 
 // console.log(privateSecret); // ReferenceError: privateSecret is not defined
-
 ```
 
 ---
@@ -222,7 +212,7 @@ A **closure** is a function that retains access to variables from its outer (enc
 function createCounter() {
   let count = 0; // Private outer variable
 
-  return function() {
+  return function () {
     count++; // Accesses 'count' from outer lexical scope
     return count;
   };
@@ -233,7 +223,6 @@ const counter = createCounter();
 console.log(counter()); // 1
 console.log(counter()); // 2
 console.log(counter()); // 3
-
 ```
 
 ---
@@ -246,13 +235,12 @@ In JavaScript, **functions are First-Class Objects**. They can be assigned to va
 function sampleFunction(a, b, c) {}
 
 // Properties
-console.log(sampleFunction.name);   // "sampleFunction" (Function name string)
+console.log(sampleFunction.name); // "sampleFunction" (Function name string)
 console.log(sampleFunction.length); // 3 (Number of expected parameters)
 
 // Methods inherited from Function.prototype
 console.log(typeof sampleFunction.toString); // "function"
-console.log(sampleFunction.toString());     // "function sampleFunction(a, b, c) {}"
-
+console.log(sampleFunction.toString()); // "function sampleFunction(a, b, c) {}"
 ```
 
 Your overview covers the fundamental pillars of JavaScript functions clearly and accurately.
@@ -289,7 +277,6 @@ function getGreeting() {
 
 let result = getGreeting(); // Executed! 'result' stores the string "Hello!"
 let reference = getGreeting; // NOT executed! 'reference' stores the getGreeting function object
-
 ```
 
 ### 2. Default Return Value (`undefined`)
@@ -303,25 +290,23 @@ function logMessage(msg) {
 }
 
 let output = logMessage("Test"); // Logs "Test"
-console.log(output);            // Output: undefined
-
+console.log(output); // Output: undefined
 ```
 
 ### 3. Missing Arguments vs. Extra Arguments
 
 JavaScript does not throw an error if you pass fewer or more arguments than defined parameters:
 
-* **Fewer arguments:** Unsupplied parameters default to `undefined`.
-* **Extra arguments:** Additional inputs are accepted without error and can be accessed via the `arguments` object or rest parameters (`...args`).
+- **Fewer arguments:** Unsupplied parameters default to `undefined`.
+- **Extra arguments:** Additional inputs are accepted without error and can be accessed via the `arguments` object or rest parameters (`...args`).
 
 ```javascript
 function add(a, b) {
   return a + b;
 }
 
-console.log(add(5));       // NaN (because 5 + undefined = NaN)
+console.log(add(5)); // NaN (because 5 + undefined = NaN)
 console.log(add(5, 5, 20)); // 10 (ignores 20)
-
 ```
 
 What is the difference between Function Declarations and Function Expressions in JavaScript, especially regarding hoisting?
@@ -340,7 +325,6 @@ A Function Declaration is a standalone statement that uses the `function` keywor
 function greet() {
   return "Hello!";
 }
-
 ```
 
 ### Function Expression
@@ -348,10 +332,9 @@ function greet() {
 A Function Expression creates a function inside an expression (typically by assigning an anonymous or named function to a variable).
 
 ```javascript
-const greet = function() {
+const greet = function () {
   return "Hello!";
 };
-
 ```
 
 ---
@@ -371,7 +354,6 @@ console.log(sayHello()); // Output: "Hello World"
 function sayHello() {
   return "Hello World";
 }
-
 ```
 
 **How JS interprets it:**
@@ -384,7 +366,6 @@ function sayHello() {
 
 // During execution phase:
 console.log(sayHello());
-
 ```
 
 ---
@@ -399,12 +380,11 @@ Variables declared with `const` or `let` stay in the **Temporal Dead Zone (TDZ)*
 
 ```javascript
 // ❌ ReferenceError: Cannot access 'sayHello' before initialization
-console.log(sayHello()); 
+console.log(sayHello());
 
-const sayHello = function() {
+const sayHello = function () {
   return "Hello World";
 };
-
 ```
 
 #### With `var`
@@ -413,12 +393,11 @@ Variables declared with `var` are hoisted with an initial value of `undefined`. 
 
 ```javascript
 // ❌ TypeError: sayHello is not a function
-console.log(sayHello()); 
+console.log(sayHello());
 
-var sayHello = function() {
+var sayHello = function () {
   return "Hello World";
 };
-
 ```
 
 ---
@@ -436,21 +415,19 @@ if (true) {
 
 // In strict mode / ES6 environment, block-scoped declarations aren't accessible outside
 console.log(doSomething()); // Works in some legacy non-strict browsers, but throws ReferenceError in strict mode
-
 ```
 
 Function Expressions assigned to `let` or `const` strictly adhere to block scoping rules without ambiguity:
 
 ```javascript
 if (true) {
-  const doSomething = function() {
+  const doSomething = function () {
     return "Inside block";
   };
 }
 
 // ❌ ReferenceError: doSomething is not defined
-console.log(doSomething()); 
-
+console.log(doSomething());
 ```
 
 ---
@@ -469,8 +446,8 @@ console.log(doSomething());
 
 ## Which Should You Use?
 
-* **Use Function Declarations** when writing primary, top-level utility functions or helper functions that you want available throughout your module or script regardless of declaration order.
-* **Use Function Expressions (or Arrow Functions)** when assigning callbacks, passing functions as arguments to higher-order functions (`map`, `filter`), or enforcing strict top-to-bottom variable initialization order.
+- **Use Function Declarations** when writing primary, top-level utility functions or helper functions that you want available throughout your module or script regardless of declaration order.
+- **Use Function Expressions (or Arrow Functions)** when assigning callbacks, passing functions as arguments to higher-order functions (`map`, `filter`), or enforcing strict top-to-bottom variable initialization order.
 
 What are the key differences between standard Function Expressions and Arrow Functions in JavaScript?
 
@@ -479,7 +456,7 @@ The primary difference between standard function expressions and arrow functions
 | Feature                  | Function Expression                                  | Arrow Function                                                   |
 | ------------------------ | ---------------------------------------------------- | ---------------------------------------------------------------- |
 | **Syntax**               | Verbose (`function() {}`)                            | Concisions (`() => {}`), implicit returns for single expressions |
-| **`this` Binding**       | **Dynamic**: Defined by *how* the function is called | **Lexical**: Inherits `this` from surrounding scope              |
+| **`this` Binding**       | **Dynamic**: Defined by _how_ the function is called | **Lexical**: Inherits `this` from surrounding scope              |
 | **`arguments` Object**   | Available natively inside function                   | Not available (use rest parameters `...args` instead)            |
 | **Constructor Usage**    | Can be used with `new`                               | Cannot be used with `new` (throws `TypeError`)                   |
 | **`prototype` Property** | Has a `prototype` property                           | Does not have a `prototype` property                             |
@@ -497,25 +474,24 @@ Standard function expressions create their own `this` context depending on execu
 // Standard Function: 'this' changes based on caller
 const obj = {
   count: 10,
-  incrementLater: function() {
-    setTimeout(function() {
+  incrementLater: function () {
+    setTimeout(function () {
       // 'this' refers to Timeout/Window, not 'obj'
       console.log(this.count); // undefined
     }, 100);
-  }
+  },
 };
 
 // Arrow Function: Lexical 'this' captured from surrounding scope
 const objArrow = {
   count: 10,
-  incrementLater: function() {
+  incrementLater: function () {
     setTimeout(() => {
       // 'this' inherits directly from objArrow
       console.log(this.count); // 10
     }, 100);
-  }
+  },
 };
-
 ```
 
 #### 2. Constructor & Prototype Behavior
@@ -523,12 +499,11 @@ const objArrow = {
 Function expressions can act as constructors using the `new` keyword. Arrow functions cannot be instantiated and lack a `prototype` property.
 
 ```javascript
-const Standard = function() {};
+const Standard = function () {};
 const instance = new Standard(); // Works
 
 const Arrow = () => {};
 const failedInstance = new Arrow(); // TypeError: Arrow is not a constructor
-
 ```
 
 #### 3. Arguments Object
@@ -547,7 +522,6 @@ const showArgsArrow = (...args) => {
   console.log(args[0]); // 1
 };
 showArgsArrow(1, 2);
-
 ```
 
 #### 4. Implicit Returns
@@ -556,7 +530,7 @@ Arrow functions allow concise single-expression returns without using the `retur
 
 ```javascript
 // Standard
-const add = function(a, b) {
+const add = function (a, b) {
   return a + b;
 };
 
@@ -565,15 +539,14 @@ const addArrow = (a, b) => a + b;
 
 // Arrow returning an object implicitly requires parentheses
 const makeObj = (key, val) => ({ [key]: val });
-
 ```
 
 ---
 
 ### When to Use Which?
 
-* **Use Arrow Functions for:** Callbacks (`map`, `filter`, `reduce`), inline event handlers where you want lexical `this`, array methods, and short utility functions.
-* **Use Function Expressions for:** Object methods requiring dynamic `this`, constructor functions/classes, dynamic function scoping, and functions requiring standard `arguments` access.
+- **Use Arrow Functions for:** Callbacks (`map`, `filter`, `reduce`), inline event handlers where you want lexical `this`, array methods, and short utility functions.
+- **Use Function Expressions for:** Object methods requiring dynamic `this`, constructor functions/classes, dynamic function scoping, and functions requiring standard `arguments` access.
 
 Are there performance differences between standard function expressions and arrow functions in V8?
 
@@ -587,37 +560,35 @@ V8 compiles both syntax constructs into the same underlying bytecode representat
 
 #### 1. Execution Speed & Micro-benchmarks
 
-* **In-line execution:** Simple function calls perform identically whether written as `function() {}` or `() => {}`.
-* **Method invocation:** A method called on an object executes at the same speed regardless of how it was declared.
+- **In-line execution:** Simple function calls perform identically whether written as `function() {}` or `() => {}`.
+- **Method invocation:** A method called on an object executes at the same speed regardless of how it was declared.
 
 #### 2. Creation / Allocation Overhead
 
-* **Creation cost:** Instantiating an arrow function vs. a standard function expression in a tight loop takes virtually the same amount of CPU time and memory allocation.
-* **Prototype allocation:** Standard function expressions automatically allocate a `prototype` object property upon creation, whereas arrow functions do not. While this makes arrow functions *negligibly* smaller in object allocation footprint, TurboFan and V8's memory allocators make this difference completely unnoticeable in practice.
+- **Creation cost:** Instantiating an arrow function vs. a standard function expression in a tight loop takes virtually the same amount of CPU time and memory allocation.
+- **Prototype allocation:** Standard function expressions automatically allocate a `prototype` object property upon creation, whereas arrow functions do not. While this makes arrow functions _negligibly_ smaller in object allocation footprint, TurboFan and V8's memory allocators make this difference completely unnoticeable in practice.
 
 ```javascript
 // Creates a function + prototype object
-const fn = function() {}; 
+const fn = function () {};
 console.log(fn.prototype); // { constructor: f }
 
 // Creates ONLY a function (no prototype property)
-const arrow = () => {}; 
+const arrow = () => {};
 console.log(arrow.prototype); // undefined
-
 ```
 
 #### 3. Scope & `this` Overhead
 
-* **Lexical Scope Resolution:** An arrow function closes over `this` lexically. In V8, accessing a closed-over `this` inside an arrow function uses standard context lookup—the same mechanism as closing over any regular variable (`const self = this`).
-* **Explicit Binding:** Standard function expressions bound via `.bind(this)` are actually **slower** than equivalent arrow functions because `.bind()` creates a bound function exotic object and adds an extra layer of invocation overhead in V8.
+- **Lexical Scope Resolution:** An arrow function closes over `this` lexically. In V8, accessing a closed-over `this` inside an arrow function uses standard context lookup—the same mechanism as closing over any regular variable (`const self = this`).
+- **Explicit Binding:** Standard function expressions bound via `.bind(this)` are actually **slower** than equivalent arrow functions because `.bind()` creates a bound function exotic object and adds an extra layer of invocation overhead in V8.
 
 ```javascript
 // SLOWER: .bind() creates extra wrapper object & function overhead
-element.addEventListener('click', this.handleClick.bind(this));
+element.addEventListener("click", this.handleClick.bind(this));
 
 // FASTER / PREFERRED: Lexical arrow function is lighter than .bind()
-element.addEventListener('click', (e) => this.handleClick(e));
-
+element.addEventListener("click", (e) => this.handleClick(e));
 ```
 
 ---
@@ -648,7 +619,6 @@ function sayHello() {
 
 // Invocation (executes the code)
 sayHello();
-
 ```
 
 ---
@@ -665,7 +635,6 @@ The presence of parentheses `()` determines whether you are running the function
 ```javascript
 let result = sayHello(); // Stores "Hello World"
 let reference = sayHello; // Stores the function definition itself
-
 ```
 
 ---
@@ -674,9 +643,9 @@ let reference = sayHello; // Stores the function definition itself
 
 A function's `return` value is lost unless you explicitly use it:
 
-* **Store in a variable:** `let greeting = sayHello();`
-* **Log to console:** `console.log(sayHello());`
-* **Render to HTML:** `document.getElementById("demo").innerHTML = sayHello();`
+- **Store in a variable:** `let greeting = sayHello();`
+- **Log to console:** `console.log(sayHello());`
+- **Render to HTML:** `document.getElementById("demo").innerHTML = sayHello();`
 
 ---
 
@@ -687,23 +656,22 @@ A function's `return` value is lost unless you explicitly use it:
 let temp = toCelsius(77);
 
 // 2. Event Listener / Trigger
-<button onclick="sayHello()">Click Me</button>
+<button onclick="sayHello()">Click Me</button>;
 
 // 3. Called from another function
 function showHello() {
   let msg = sayHello();
   console.log(msg);
 }
-
 ```
 
 ---
 
 ### Pitfalls to Avoid
 
-* **Forgetting `()`:** Writing `let x = sayHello;` sets `x` to the function body, not its return value.
-* **Expecting implicit output:** Returning a value inside a function does not automatically display it on screen or in the console—you must explicitly log or insert it into the DOM.
-* **Expecting implicit returns:** Functions without a `return` statement return `undefined` by default when invoked.
+- **Forgetting `()`:** Writing `let x = sayHello;` sets `x` to the function body, not its return value.
+- **Expecting implicit output:** Returning a value inside a function does not automatically display it on screen or in the console—you must explicitly log or insert it into the DOM.
+- **Expecting implicit returns:** Functions without a `return` statement return `undefined` by default when invoked.
 
 Explain self-invoked functions (IIFEs) in JavaScript with examples.
 An **IIFE** (Immediately Invoked Function Expression) — often referred to as a self-invoked function — is a JavaScript function that runs automatically as soon as it is defined.
@@ -715,10 +683,9 @@ An **IIFE** (Immediately Invoked Function Expression) — often referred to as a
 To make a function run immediately upon definition, wrap the function inside grouping parentheses `()` to convert it into an expression, then append invocation parentheses `()` to call it instantly:
 
 ```javascript
-(function() {
+(function () {
   console.log("I run immediately!");
 })();
-
 ```
 
 #### Why the grouping parentheses `()` are required
@@ -737,7 +704,6 @@ Modern JavaScript lets you write concise IIFEs using ES6 arrow functions:
 (() => {
   console.log("Arrow function IIFE executed!");
 })();
-
 ```
 
 #### 2. Passing Arguments to an IIFE
@@ -745,11 +711,10 @@ Modern JavaScript lets you write concise IIFEs using ES6 arrow functions:
 You can pass values into an IIFE via the trailing invocation parentheses:
 
 ```javascript
-(function(appName, version) {
+(function (appName, version) {
   console.log(`Initializing ${appName} v${version}`);
 })("MyDashboard", "2.1.0");
 // Output: Initializing MyDashboard v2.1.0
-
 ```
 
 #### 3. Assigning the Return Value
@@ -764,7 +729,6 @@ const result = (() => {
 })();
 
 console.log(result); // 30
-
 ```
 
 ---
@@ -784,7 +748,6 @@ Variables declared inside an IIFE exist only within its inner execution scope an
 
 // Attempting to access 'counter' outside throws an error:
 // console.log(counter); // ReferenceError: counter is not defined
-
 ```
 
 #### 2. The Module Pattern (Private Variables & Public API)
@@ -798,7 +761,7 @@ const CounterModule = (() => {
   return {
     increment: () => ++count,
     decrement: () => --count,
-    getCount: () => count
+    getCount: () => count,
   };
 })();
 
@@ -806,7 +769,6 @@ console.log(CounterModule.getCount()); // 0
 CounterModule.increment();
 console.log(CounterModule.getCount()); // 1
 // CounterModule.count is undefined (protected from outside modification)
-
 ```
 
 #### 3. Top-Level `async` Setup
@@ -819,7 +781,6 @@ Before top-level `await` was supported across environments, IIFEs were standard 
   const data = await response.json();
   console.log(data.name);
 })();
-
 ```
 
 ---
@@ -829,10 +790,8 @@ Before top-level `await` was supported across environments, IIFEs were standard 
 > ```javascript
 > const name = "Alice" // Missing semicolon here will break the script!
 > (function() { ... })(); // TypeError: "Alice" is not a function
-> 
+>
 > ```
->
->
 
 Both **ES6 Modules (ESM)** and **Immediately Invoked Function Expressions (IIFEs)** are techniques used in JavaScript to encapsulate scope and manage state, but they belong to different eras of JavaScript development and operate at different structural levels.
 
@@ -873,17 +832,16 @@ const CounterModule = (function () {
     },
     getCount() {
       return count;
-    }
+    },
   };
 })();
 
 CounterModule.increment(); // 1
 console.log(CounterModule.count); // undefined (private)
-
 ```
 
-* **Pros:** Works in every JavaScript engine ever created; doesn't require build tools or specific script attributes.
-* **Cons:** Managing dependencies between multiple IIFEs requires careful order of `<script>` tags, making large-scale state architecture prone to `ReferenceError`s and global namespace pollution (e.g., hanging `CounterModule` on `window`).
+- **Pros:** Works in every JavaScript engine ever created; doesn't require build tools or specific script attributes.
+- **Cons:** Managing dependencies between multiple IIFEs requires careful order of `<script>` tags, making large-scale state architecture prone to `ReferenceError`s and global namespace pollution (e.g., hanging `CounterModule` on `window`).
 
 ---
 
@@ -905,20 +863,18 @@ export function increment() {
 export function getCount() {
   return count;
 }
-
 ```
 
 ```javascript
 // main.js
-import { increment, getCount } from './counter.js';
+import { increment, getCount } from "./counter.js";
 
 increment(); // 1
 console.log(count); // ReferenceError: count is not defined
-
 ```
 
-* **Live Bindings:** Unlike IIFE object returns (which return copies of primitive values), ESM exports **live bindings**. If internal state changes inside `counter.js`, importing modules see the updated value in real-time.
-* **Singleton State:** A module is loaded and executed only **once**. Multiple imports across an application share the same underlying state within that module file.
+- **Live Bindings:** Unlike IIFE object returns (which return copies of primitive values), ESM exports **live bindings**. If internal state changes inside `counter.js`, importing modules see the updated value in real-time.
+- **Singleton State:** A module is loaded and executed only **once**. Multiple imports across an application share the same underlying state within that module file.
 
 ---
 
@@ -927,9 +883,9 @@ console.log(count); // ReferenceError: count is not defined
 1. **Architecture & Bundling:** Modern Web development (Node.js, React, Vite, Webpack) relies entirely on **ES6 Modules**. Tree-shaking, code-splitting, and static dependency analysis are only possible with ESM's static `import`/`export` syntax.
 2. **Where IIFEs Still Exist:**
 
-* **Bundler Output Target:** Tools like Rollup or Esbuild often compile ESM source code down to IIFEs when generating a single, standalone `<script>` file for browsers that need zero external dependency lookups.
-* **Bookmarklets & Injected Scripts:** When executing isolated code snippets (e.g., via browser extensions or browser console scripts) without polluting the host page's global namespace.
-* **Top-Level `async` Workarounds:** Before top-level `await` was natively supported in ESM, developers wrapped asynchronous setup logic inside `(async () => { ... })()`.
+- **Bundler Output Target:** Tools like Rollup or Esbuild often compile ESM source code down to IIFEs when generating a single, standalone `<script>` file for browsers that need zero external dependency lookups.
+- **Bookmarklets & Injected Scripts:** When executing isolated code snippets (e.g., via browser extensions or browser console scripts) without polluting the host page's global namespace.
+- **Top-Level `async` Workarounds:** Before top-level `await` was natively supported in ESM, developers wrapped asynchronous setup logic inside `(async () => { ... })()`.
 
 **Summary:** Use **ES6 Modules** as your default approach for organizing applications, sharing state across files, and writing maintainable code. Reserve **IIFEs** for specific runtime utility scripts, legacy browser targets, or isolated inline execution blocks.
 
@@ -947,12 +903,11 @@ Here is a breakdown of how JavaScript handles function parameters, arguments, mi
 ```javascript
 // 'fahrenheit' is the PARAMETER
 function toCelsius(fahrenheit) {
-  return (5/9) * (fahrenheit - 32);
+  return (5 / 9) * (fahrenheit - 32);
 }
 
 // 77 is the ARGUMENT
 let temp = toCelsius(77);
-
 ```
 
 ---
@@ -971,13 +926,12 @@ If a parameter is omitted during invocation, its value inside the function defau
 
 ```javascript
 function toCelsius(fahrenheit) {
-  return (5/9) * (fahrenheit - 32);
+  return (5 / 9) * (fahrenheit - 32);
 }
 
 // Missing argument -> fahrenheit is undefined
 // (undefined - 32) evaluates to NaN
 let result = toCelsius(); // returns NaN
-
 ```
 
 ---
@@ -989,12 +943,11 @@ Introduced in ECMAScript 2015, default parameters allow you to set fallback valu
 ```javascript
 // Set a default value of 32 for fahrenheit
 function toCelsius(fahrenheit = 32) {
-  return (5/9) * (fahrenheit - 32);
+  return (5 / 9) * (fahrenheit - 32);
 }
 
-console.log(toCelsius());   // 0 (uses default 32)
+console.log(toCelsius()); // 0 (uses default 32)
 console.log(toCelsius(77)); // 25 (uses provided argument 77)
-
 ```
 
 #### Handling Multiple Default Parameters
@@ -1004,10 +957,9 @@ function greet(name = "Guest", greeting = "Hello") {
   return `${greeting}, ${name}!`;
 }
 
-console.log(greet());               // "Hello, Guest!"
-console.log(greet("Alice"));        // "Hello, Alice!"
+console.log(greet()); // "Hello, Guest!"
+console.log(greet("Alice")); // "Hello, Alice!"
 console.log(greet("Bob", "Welcome")); // "Welcome, Bob!"
-
 ```
 
 Here is a clear breakdown of the rules and common behaviors of the `return` statement in JavaScript, along with the answer to the quiz question in your notes:
@@ -1038,7 +990,6 @@ let name = fullName("John", "Doe"); // "John Doe"
 
 // Used directly in an expression
 let total = multiply(2, 3) * 10; // 6 * 10 = 60
-
 ```
 
 ---
@@ -1050,13 +1001,12 @@ As soon as JavaScript encounters a `return` statement, **execution stops immedia
 ```javascript
 function multiply(a, b) {
   return "Done";
-  
+
   // Unreachable code (never runs)
-  return a * b; 
+  return a * b;
 }
 
 console.log(multiply(4, 3)); // "Done"
-
 ```
 
 ---
@@ -1070,10 +1020,9 @@ function checkAge(age) {
   if (age < 18) {
     return "Too young"; // Exits here if under 18
   }
-  
+
   return "Access granted"; // Only reached if 18 or older
 }
-
 ```
 
 ---
@@ -1110,7 +1059,7 @@ An **impure function** relies on or modifies state outside its local scope, or p
 
 ### Key Requirements of Pure Functions
 
-1. **Deterministic:** Given the inputs `(a, b)`, the output will *always* be identical regardless of how many times or when it is called.
+1. **Deterministic:** Given the inputs `(a, b)`, the output will _always_ be identical regardless of how many times or when it is called.
 2. **No Side Effects:** It does not alter external variables, mutate input parameters, log to the console, write to a database, or modify the DOM.
 
 ---
@@ -1127,7 +1076,6 @@ function add(a, b) {
 
 add(2, 3); // Always returns 5
 add(2, 3); // Always returns 5
-
 ```
 
 #### Example 2: Non-mutating Array Transformation
@@ -1142,8 +1090,7 @@ const originalList = [1, 2, 3];
 const updatedList = addElementPure(originalList, 4);
 
 console.log(originalList); // [1, 2, 3] (unmodified)
-console.log(updatedList);  // [1, 2, 3, 4]
-
+console.log(updatedList); // [1, 2, 3, 4]
 ```
 
 ---
@@ -1157,14 +1104,13 @@ let taxRate = 0.08; // External variable
 
 // Impure: Result changes if external 'taxRate' is modified elsewhere
 function calculateTotal(subtotal) {
-  return subtotal + (subtotal * taxRate);
+  return subtotal + subtotal * taxRate;
 }
 
 calculateTotal(100); // Returns 108
 
-taxRate = 0.10; // State change elsewhere in the app
+taxRate = 0.1; // State change elsewhere in the app
 calculateTotal(100); // Returns 110 (Same input '100', different output)
-
 ```
 
 #### Example 2: Mutating External State or Parameters
@@ -1179,7 +1125,6 @@ function addToCart(item) {
 }
 
 addToCart("Orange");
-
 ```
 
 #### Example 3: Non-deterministic Built-in API Dependencies
@@ -1192,10 +1137,9 @@ function generateUser(name) {
   return {
     id: Math.random(), // Non-deterministic
     createdAt: new Date(), // Depends on external system clock
-    name: name
+    name: name,
   };
 }
-
 ```
 
 #### Example 4: Performing I/O Side Effects
@@ -1207,7 +1151,6 @@ Modifying DOM elements, logging to the console, writing files, or making HTTP AP
 function updateGreeting(name) {
   document.getElementById("heading").textContent = `Hello, ${name}`;
 }
-
 ```
 
 ---
@@ -1226,9 +1169,9 @@ function updateGreeting(name) {
 
 ### Why Pure Functions Matter in Web Development
 
-* **Predictable State Management:** Modern UI frameworks like React, Redux, and Vue rely heavily on pure functions (e.g., Redux reducers, React functional components) to reliably detect state changes via immutable updates.
-* **Refactoring & Debugging:** Pure functions are isolated units of code; you can move or debug them without worrying about hidden system dependencies.
-* **Optimization (Memoization):** Because pure functions always produce the same output for a given input, expensive calculations can be cached (memoized) automatically.
+- **Predictable State Management:** Modern UI frameworks like React, Redux, and Vue rely heavily on pure functions (e.g., Redux reducers, React functional components) to reliably detect state changes via immutable updates.
+- **Refactoring & Debugging:** Pure functions are isolated units of code; you can move or debug them without worrying about hidden system dependencies.
+- **Optimization (Memoization):** Because pure functions always produce the same output for a given input, expensive calculations can be cached (memoized) automatically.
 
 Show how to implement a memoization wrapper function in JavaScript for pure functions.
 
@@ -1239,7 +1182,7 @@ Here is a generic memoization wrapper function designed for pure functions in Ja
 ```javascript
 /**
  * Wraps a pure function with a memoization layer to cache computed results.
- * 
+ *
  * @param {Function} fn - The pure function to memoize.
  * @param {Function} [keyGenerator] - Optional custom strategy to compute cache keys.
  * @returns {Function} Memoized version of the function.
@@ -1260,7 +1203,6 @@ function memoize(fn, keyGenerator) {
     return result;
   };
 }
-
 ```
 
 ---
@@ -1284,7 +1226,6 @@ console.timeEnd("First Execution"); // ~100-200ms
 console.time("Cached Execution");
 console.log(memoizedFib(40)); // Fetches directly from cache
 console.timeEnd("Cached Execution"); // ~0.01ms
-
 ```
 
 ---
@@ -1296,13 +1237,12 @@ By default, `JSON.stringify(args)` handles basic primitives and arrays well. How
 ```javascript
 const getUserFullName = memoize(
   (user) => `${user.firstName} ${user.lastName}`,
-  (user) => user.id // Custom key based on unique ID instead of full object serialization
+  (user) => user.id, // Custom key based on unique ID instead of full object serialization
 );
 
 const user = { id: 101, firstName: "Ada", lastName: "Lovelace" };
 console.log(getUserFullName(user)); // Computes
 console.log(getUserFullName(user)); // Cache hit
-
 ```
 
 ---
@@ -1323,8 +1263,8 @@ Here are three key modern updates and nuances that expand on what you've compile
 
 While the built-in `arguments` object is essential legacy knowledge, modern JavaScript (ES6+) heavily favors **Rest Parameters** (`...args`):
 
-* **`arguments`** is an *array-like object* (it lacks standard array methods like `.map()`, `.filter()`, or `.reduce()`) and is **not available inside arrow functions**.
-* **Rest parameters** (`...args`) create a **real Array**, allowing you to use array methods directly:
+- **`arguments`** is an _array-like object_ (it lacks standard array methods like `.map()`, `.filter()`, or `.reduce()`) and is **not available inside arrow functions**.
+- **Rest parameters** (`...args`) create a **real Array**, allowing you to use array methods directly:
 
 ```javascript
 // Modern way using Rest Parameters & reduce
@@ -1333,7 +1273,6 @@ function sumAll(...numbers) {
 }
 
 sumAll(1, 123, 500, 115, 44, 88); // 871
-
 ```
 
 ---
@@ -1342,22 +1281,20 @@ sumAll(1, 123, 500, 115, 44, 88); // 871
 
 JavaScript is **always pass-by-value**. When passing an object, the "value" being passed is the **copy of the memory reference**.
 
-* **Mutating a property** alters the original object:
+- **Mutating a property** alters the original object:
 
 ```javascript
 function updateName(obj) {
   obj.name = "Alice"; // Modifies original object
 }
-
 ```
 
-* **Reassigning the object parameter** severs the link and does **not** change the outer variable:
+- **Reassigning the object parameter** severs the link and does **not** change the outer variable:
 
 ```javascript
 function replaceObject(obj) {
   obj = { name: "Bob" }; // Does NOT change the original variable outside
 }
-
 ```
 
 ---
@@ -1372,9 +1309,8 @@ function createUser({ name, role = "User", age }) {
   return `${name} (${role}) is ${age} years old.`;
 }
 
-createUser({ age: 28, name: "Sarah" }); 
+createUser({ age: 28, name: "Sarah" });
 // Output: "Sarah (User) is 28 years old."
-
 ```
 
 JavaScript Function Expressions
@@ -1383,15 +1319,15 @@ A function expression is a function stored in a variable.
 
 // Standard Function
 function multiply(a, b) {
-  return a * b;
+return a \* b;
 }
 
 // Function Expression
 const multiply = function(a, b) {
-  return a *b;
+return a _b;
 };
 Example
-const multiply = function (a, b) {return a* b};
+const multiply = function (a, b) {return a_ b};
 After a function expression has been stored in a variable, the variable can be used as a function:
 
 Example
@@ -1416,7 +1352,7 @@ That is why it usually ends with a semicolon.
 
 Example
 const add = function(a, b) {
-  return a + b;
+return a + b;
 };
 Functions Stored in Variables
 Because a function expression is stored in a variable, it can be used like a value.
@@ -1426,11 +1362,11 @@ A function expression can be assigned to a variable, passed as an argument to an
 
 Example
 function run(fn) {
-  return fn();
+return fn();
 }
 
 const sayHello = function() {
-  return "Hello";
+return "Hello";
 };
 
 run(sayHello);
@@ -1461,7 +1397,7 @@ A code block brackets
 const add = function(a, b) {return a + b;};
 Example
 const sayHello = function() {
-  return "Hello World";
+return "Hello World";
 };
 
 sayHello();
@@ -1494,7 +1430,7 @@ Function declarations are hoisted. Function expressions are not.
 Flexibility:
 Function declarations offer more flexibility in how and where they are used.x
 
-*********************
+---
 
 # **JavaScript Functions – Complete Explanation and Interview Preparation**
 
@@ -1542,8 +1478,8 @@ multiply(10, 20);
 
 Here:
 
-* `a` and `b` are parameters.
-* `10` and `20` are arguments.
+- `a` and `b` are parameters.
+- `10` and `20` are arguments.
 
 ### **Missing and extra arguments**
 
@@ -1554,13 +1490,13 @@ function add(a, b) {
   return a + b;
 }
 
-console.log(add(10));       // NaN
-console.log(add(10, 20));   // 30
+console.log(add(10)); // NaN
+console.log(add(10, 20)); // 30
 console.log(add(10, 20, 5)); // 30
 ```
 
-* Missing arguments become `undefined` unless a default parameter applies.
-* Extra arguments are accepted but ignored unless the function uses them.
+- Missing arguments become `undefined` unless a default parameter applies.
+- Extra arguments are accepted but ignored unless the function uses them.
 
 ## **3. Function declaration vs. function expression**
 
@@ -1581,7 +1517,7 @@ console.log(greet());
 A function expression creates a function and assigns it to a variable.
 
 ```javascript
-const greet = function() {
+const greet = function () {
   return "Hello";
 };
 
@@ -1592,7 +1528,7 @@ console.log(greet());
 
 ```javascript
 // Anonymous function expression
-const add = function(a, b) {
+const add = function (a, b) {
   return a + b;
 };
 
@@ -1625,7 +1561,7 @@ Function expressions follow the hoisting behavior of the variable used to store 
 ```javascript
 console.log(add(10, 20)); // ReferenceError
 
-const add = function(a, b) {
+const add = function (a, b) {
   return a + b;
 };
 ```
@@ -1635,7 +1571,7 @@ const add = function(a, b) {
 ```javascript
 console.log(add); // undefined
 
-var add = function(a, b) {
+var add = function (a, b) {
   return a + b;
 };
 
@@ -1644,9 +1580,9 @@ var add = function(a, b) {
 
 The important distinction:
 
-* The `var` variable is initialized to `undefined`.
-* `let` and `const` are in the Temporal Dead Zone until initialized.
-* The function expression itself is created when execution reaches the assignment.
+- The `var` variable is initialized to `undefined`.
+- `let` and `const` are in the Temporal Dead Zone until initialized.
+- The function expression itself is created when execution reaches the assignment.
 
 ### **Comparison**
 
@@ -1666,7 +1602,7 @@ Arrow functions were introduced in ES6.
 
 ```javascript
 // Standard function expression
-const add = function(a, b) {
+const add = function (a, b) {
   return a + b;
 };
 
@@ -1704,17 +1640,17 @@ const user = {
 
   arrowMethod: () => {
     console.log(this.name);
-  }
+  },
 };
 
 user.standardMethod(); // John
-user.arrowMethod();    // Usually undefined in a typical module
+user.arrowMethod(); // Usually undefined in a typical module
 ```
 
 Why?
 
-* `standardMethod()` is called as `user.standardMethod()`, so `this` refers to `user`.
-* `arrowMethod` does not create its own `this`. It inherits `this` from the surrounding scope.
+- `standardMethod()` is called as `user.standardMethod()`, so `this` refers to `user`.
+- `arrowMethod` does not create its own `this`. It inherits `this` from the surrounding scope.
 
 ### **B. Callback example**
 
@@ -1726,7 +1662,7 @@ const user = {
     setTimeout(() => {
       console.log(this.name);
     }, 1000);
-  }
+  },
 };
 
 user.greet(); // John
@@ -1737,7 +1673,7 @@ The arrow function inherits `this` from `greet()`.
 ### **C. Constructor behavior**
 
 ```javascript
-const Person = function(name) {
+const Person = function (name) {
   this.name = name;
 };
 
@@ -1759,7 +1695,7 @@ const person = new PersonArrow("John"); // TypeError
 ### **D. Implicit return**
 
 ```javascript
-const square = number => number * number;
+const square = (number) => number * number;
 
 console.log(square(5)); // 25
 ```
@@ -1767,16 +1703,16 @@ console.log(square(5)); // 25
 When returning an object implicitly, wrap it in parentheses:
 
 ```javascript
-const createUser = name => ({
+const createUser = (name) => ({
   name: name,
-  active: true
+  active: true,
 });
 ```
 
 ### **When should you use each?**
 
-* Arrow functions: callbacks, array methods, short utility functions, lexical `this`.
-* Standard functions: object methods, constructors, and functions that need their own `this` or `arguments`.
+- Arrow functions: callbacks, array methods, short utility functions, lexical `this`.
+- Standard functions: object methods, constructors, and functions that need their own `this` or `arguments`.
 
 # **5. Are arrow functions faster than standard functions?**
 
@@ -1784,16 +1720,16 @@ There is no reliable general rule that arrow functions are faster than standard 
 
 Performance depends on:
 
-* How often the function is created.
-* How often it is invoked.
-* Whether it is optimized by the engine.
-* Closure and allocation behavior.
-* The surrounding application code.
+- How often the function is created.
+- How often it is invoked.
+- Whether it is optimized by the engine.
+- Closure and allocation behavior.
+- The surrounding application code.
 
 For example:
 
 ```javascript
-const standard = function(a, b) {
+const standard = function (a, b) {
   return a + b;
 };
 
@@ -1838,7 +1774,7 @@ function greet() {
 const result = greet();
 const reference = greet;
 
-console.log(result);    // Hello
+console.log(result); // Hello
 console.log(reference); // Function reference
 console.log(reference()); // Hello
 ```
@@ -1852,17 +1788,13 @@ console.log(reference()); // Hello
 
 ### **Real-world React example**
 
-```jsx
+```js
 function Button() {
   function handleClick() {
     console.log("Button clicked");
   }
 
-  return (
-    <button onClick={handleClick}>
-      Click me
-    </button>
-  );
+  return <button onClick={handleClick}>Click me</button>;
 }
 ```
 
@@ -1872,10 +1804,8 @@ Incorrect: `onClick={handleClick()}` executes the function during rendering and 
 
 If you need to pass arguments:
 
-```jsx
-<button onClick={() => handleClick(10)}>
-  Click me
-</button>
+```js
+<button onClick={() => handleClick(10)}>Click me</button>
 ```
 
 # **7. Callback functions**
@@ -1885,13 +1815,13 @@ A callback is a function passed as an argument to another function.
 ```javascript
 function processUser(callback) {
   const user = {
-    name: "John"
+    name: "John",
   };
 
   callback(user);
 }
 
-processUser(function(user) {
+processUser(function (user) {
   console.log(user.name);
 });
 ```
@@ -1903,7 +1833,7 @@ function fetchData(callback) {
   setTimeout(() => {
     const data = {
       id: 1,
-      name: "John"
+      name: "John",
     };
 
     callback(data);
@@ -1940,7 +1870,7 @@ A function returning another function:
 
 ```javascript
 function multiplyBy(number) {
-  return function(value) {
+  return function (value) {
     return value * number;
   };
 }
@@ -1952,11 +1882,11 @@ console.log(double(5)); // 10
 
 Common JavaScript higher-order functions include:
 
-* `map()`
-* `filter()`
-* `reduce()`
-* `forEach()`
-* `sort()`
+- `map()`
+- `filter()`
+- `reduce()`
+- `forEach()`
+- `sort()`
 
 **Interview distinction:** A callback is the function being passed. A higher-order function is the function receiving or returning another function.
 
@@ -1970,7 +1900,7 @@ function introduce(greeting, punctuation) {
 }
 
 const user = {
-  name: "John"
+  name: "John",
 };
 ```
 
@@ -1979,9 +1909,7 @@ const user = {
 Invokes immediately and accepts arguments individually.
 
 ```javascript
-console.log(
-  introduce.call(user, "Hello", "!")
-);
+console.log(introduce.call(user, "Hello", "!"));
 
 // Hello, I am John!
 ```
@@ -1991,9 +1919,7 @@ console.log(
 Invokes immediately and accepts arguments as an array (or array-like object).
 
 ```javascript
-console.log(
-  introduce.apply(user, ["Hello", "!"])
-);
+console.log(introduce.apply(user, ["Hello", "!"]));
 
 // Hello, I am John!
 ```
@@ -2022,7 +1948,7 @@ console.log(boundIntroduce("!"));
 An IIFE is a function expression that is invoked immediately after it is defined.
 
 ```javascript
-(function() {
+(function () {
   console.log("IIFE executed");
 })();
 ```
@@ -2042,7 +1968,7 @@ Parentheses make the function parse as an expression rather than a declaration.
 ### **Passing arguments**
 
 ```javascript
-(function(name) {
+(function (name) {
   console.log(`Hello ${name}`);
 })("John");
 ```
@@ -2075,14 +2001,14 @@ const counter = (() => {
 
     getCount() {
       return count;
-    }
+    },
   };
 })();
 
 counter.increment();
 
 console.log(counter.getCount()); // 1
-console.log(counter.count);      // undefined
+console.log(counter.count); // undefined
 ```
 
 The returned methods retain access to `count` through closures.
@@ -2149,7 +2075,7 @@ A closure is created when a function retains access to variables from its lexica
 function createCounter() {
   let count = 0;
 
-  return function() {
+  return function () {
     count++;
     return count;
   };
@@ -2184,7 +2110,7 @@ function createBankAccount(initialBalance) {
 
     getBalance() {
       return balance;
-    }
+    },
   };
 }
 
@@ -2193,17 +2119,17 @@ const account = createBankAccount(1000);
 account.deposit(500);
 
 console.log(account.getBalance()); // 1500
-console.log(account.balance);      // undefined
+console.log(account.balance); // undefined
 ```
 
 Closures are commonly used in:
 
-* Data privacy.
-* Function factories.
-* Memoization.
-* Event handlers.
-* Custom hooks and callbacks.
-* Debouncing and throttling.
+- Data privacy.
+- Function factories.
+- Memoization.
+- Event handlers.
+- Custom hooks and callbacks.
+- Debouncing and throttling.
 
 # **13. Function properties and methods**
 
@@ -2214,7 +2140,7 @@ function sample(a, b, c) {
   return a + b + c;
 }
 
-console.log(sample.name);   // "sample"
+console.log(sample.name); // "sample"
 console.log(sample.length); // 3
 console.log(typeof sample.toString); // "function"
 ```
@@ -2247,15 +2173,15 @@ function greet(name = "Guest") {
   return `Hello ${name}`;
 }
 
-console.log(greet());          // Hello Guest
+console.log(greet()); // Hello Guest
 console.log(greet(undefined)); // Hello Guest
-console.log(greet(null));      // Hello null
+console.log(greet(null)); // Hello null
 ```
 
 Important distinction:
 
-* `undefined` triggers the default.
-* `null` does not trigger the default.
+- `undefined` triggers the default.
+- `null` does not trigger the default.
 
 ### **Multiple defaults**
 
@@ -2263,7 +2189,7 @@ Important distinction:
 function createUser(name = "Guest", role = "User") {
   return {
     name,
-    role
+    role,
   };
 }
 
@@ -2312,7 +2238,7 @@ When you pass an object, the value copied into the parameter is a reference to t
 
 ```javascript
 const user = {
-  name: "John"
+  name: "John",
 };
 
 function updateUser(obj) {
@@ -2330,12 +2256,12 @@ The original object is changed because both references point to the same object.
 
 ```javascript
 const user = {
-  name: "John"
+  name: "John",
 };
 
 function replaceUser(obj) {
   obj = {
-    name: "Alice"
+    name: "Alice",
   };
 }
 
@@ -2351,21 +2277,17 @@ Reassigning the local parameter does not change the outer variable.
 JavaScript does not have native named arguments like some other languages. A common alternative is to pass an object and destructure it.
 
 ```javascript
-function createEmployee({
-  name,
-  role = "Developer",
-  salary = 50000
-}) {
+function createEmployee({ name, role = "Developer", salary = 50000 }) {
   return {
     name,
     role,
-    salary
+    salary,
   };
 }
 
 const employee = createEmployee({
   salary: 80000,
-  name: "John"
+  name: "John",
 });
 
 console.log(employee);
@@ -2376,10 +2298,7 @@ This is especially useful when a function has many optional parameters.
 If the entire argument can be omitted, provide a default object:
 
 ```javascript
-function createEmployee({
-  name = "Guest",
-  role = "Developer"
-} = {}) {
+function createEmployee({ name = "Guest", role = "Developer" } = {}) {
   return { name, role };
 }
 
@@ -2447,10 +2366,10 @@ Incorrect:
 
 ```javascript
 function getUser() {
-  return
+  return;
   {
-    name: "John"
-  };
+    name: "John";
+  }
 }
 
 console.log(getUser()); // undefined
@@ -2463,7 +2382,7 @@ Correct:
 ```javascript
 function getUser() {
   return {
-    name: "John"
+    name: "John",
   };
 }
 ```
@@ -2531,7 +2450,7 @@ Memoization caches the result of a function so repeated calls with the same inpu
 function memoize(fn) {
   const cache = new Map();
 
-  return function(...args) {
+  return function (...args) {
     const key = JSON.stringify(args);
 
     if (cache.has(key)) {
@@ -2565,11 +2484,11 @@ console.log(memoizedSquare(6)); // Calculates: 36
 
 **Important limitations of this basic implementation:**
 
-* `JSON.stringify()` can produce collisions for certain values.
-* Circular objects cannot be serialized.
-* Object identity and deep equality are different concepts.
-* Functions, symbols, `undefined`, and special object types need careful key handling.
-* Cache invalidation and memory growth must be considered.
+- `JSON.stringify()` can produce collisions for certain values.
+- Circular objects cannot be serialized.
+- Object identity and deep equality are different concepts.
+- Functions, symbols, `undefined`, and special object types need careful key handling.
+- Cache invalidation and memory growth must be considered.
 
 For a simple memoizer, this implementation is useful for learning. For production, use a cache-key strategy suited to the function's inputs.
 
@@ -2621,7 +2540,7 @@ What is the output?
 ```javascript
 sayHello();
 
-var sayHello = function() {
+var sayHello = function () {
   console.log("Hello");
 };
 ```
@@ -2655,7 +2574,7 @@ const employee = {
 
   getName: () => {
     return this.name;
-  }
+  },
 };
 
 console.log(employee.getName());
@@ -2665,10 +2584,8 @@ Why does this not return `"John"`?
 
 **Scenario 5: Function reference in React**
 
-```jsx
-<button onClick={handleSubmit()}>
-  Submit
-</button>
+```js
+<button onClick={handleSubmit()}>Submit</button>
 ```
 
 Why is this incorrect, and how would you fix it?
@@ -2677,18 +2594,18 @@ Why is this incorrect, and how would you fix it?
 
 You have a function that calculates a large report from thousands of records. The same input is passed repeatedly.
 
-* How would you optimize it?
-* How would you design the cache key?
-* How would you handle cache invalidation?
-* How would you prevent memory growth?
+- How would you optimize it?
+- How would you design the cache key?
+- How would you handle cache invalidation?
+- How would you prevent memory growth?
 
 **Scenario 7: Pure functions**
 
 A React component sorts an array received through props using `.sort()`.
 
-* What is the problem?
-* Why can this cause bugs?
-* How would you fix it?
+- What is the problem?
+- Why can this cause bugs?
+- How would you fix it?
 
 ```javascript
 const sortedProducts = products.sort((a, b) => a.price - b.price);
@@ -2697,17 +2614,13 @@ const sortedProducts = products.sort((a, b) => a.price - b.price);
 Correct approach:
 
 ```javascript
-const sortedProducts = [...products].sort(
-  (a, b) => a.price - b.price
-);
+const sortedProducts = [...products].sort((a, b) => a.price - b.price);
 ```
 
 Or, in environments supporting it:
 
 ```javascript
-const sortedProducts = products.toSorted(
-  (a, b) => a.price - b.price
-);
+const sortedProducts = products.toSorted((a, b) => a.price - b.price);
 ```
 
 ## **Recommended learning order**

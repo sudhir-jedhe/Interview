@@ -33,11 +33,11 @@ Streaming SSR + Selective Hydration:
 
 Instead of waiting for slow database queries or external microservices to finish before sending the initial HTML, the server streams the layout shell immediately:
 
-```tsx
-import { Suspense } from 'react';
-import { Header } from './Header';
-import { Sidebar } from './Sidebar';
-import { Comments } from './Comments'; // Slow data fetch
+```js
+import { Suspense } from "react";
+import { Header } from "./Header";
+import { Sidebar } from "./Sidebar";
+import { Comments } from "./Comments"; // Slow data fetch
 
 export default function Page() {
   return (
@@ -52,7 +52,6 @@ export default function Page() {
     </div>
   );
 }
-
 ```
 
 #### What Happens Over the HTTP Stream
@@ -66,8 +65,8 @@ export default function Page() {
 
 With Selective Hydration, React does not wait for all JavaScript or all HTML to load before beginning hydration:
 
-* **Hydrate Before Everything Loads:** If the JavaScript bundle for `<Header>` and `<Sidebar>` has loaded, React hydrates those components **immediately**, even while `<Comments>` is still streaming HTML or downloading its bundle.
-* **Non-Blocking Work:** A heavy or slow component wrapped in `<Suspense>` will not block the rest of the application from becoming interactive (**Lower Time to Interactive / TTI**).
+- **Hydrate Before Everything Loads:** If the JavaScript bundle for `<Header>` and `<Sidebar>` has loaded, React hydrates those components **immediately**, even while `<Comments>` is still streaming HTML or downloading its bundle.
+- **Non-Blocking Work:** A heavy or slow component wrapped in `<Suspense>` will not block the rest of the application from becoming interactive (**Lower Time to Interactive / TTI**).
 
 ---
 

@@ -44,7 +44,7 @@ The action prop on <form> should point to the function returned by useActionStat
 
 ## App.jsx
 
-```jsx
+```js
 import React, { useActionState } from "react";
 
 const initialState = {
@@ -275,7 +275,7 @@ export default function App() {
 
 # Production Version with Reusable Validation
 
-```jsx
+```js
 const validators = {
   name: (value) => (value ? "" : "Name is required"),
 
@@ -337,7 +337,7 @@ Prevents re-rendering every keystroke
 
 ### Why disable button?
 
-```jsx
+```js
 disabled = { isPending };
 ```
 
@@ -357,7 +357,7 @@ Race Conditions
 
 **How would you support field-level validation errors?**
 
-```jsx
+```js
 {
   errors: {
     name:
@@ -371,7 +371,7 @@ Race Conditions
 
 Render:
 
-```jsx
+```js
 {
   state.errors?.name && <span>{state.errors.name}</span>;
 }

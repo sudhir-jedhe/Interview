@@ -1,47 +1,34 @@
 # Notifications List
 
-```tsx
+```js
 function NotificationsList() {
-  const [
-    notifications,
-    setNotifications,
-  ] = useState([]);
+  const [notifications, setNotifications] = useState([]);
 
-  const markAsRead = id => {
-    setNotifications(prev =>
-      prev.map(
-        notification =>
-          notification.id === id
-            ? {
-                ...notification,
-                isRead: true,
-              }
-            : notification
-      )
+  const markAsRead = (id) => {
+    setNotifications((prev) =>
+      prev.map((notification) =>
+        notification.id === id
+          ? {
+              ...notification,
+              isRead: true,
+            }
+          : notification,
+      ),
     );
   };
 
   return (
     <div>
-      {notifications.map(
-        notification => (
-          <NotificationItem
-            key={
-              notification.id
-            }
-            notification={
-              notification
-            }
-            onRead={
-              markAsRead
-            }
-          />
-        )
-      )}
+      {notifications.map((notification) => (
+        <NotificationItem
+          key={notification.id}
+          notification={notification}
+          onRead={markAsRead}
+        />
+      ))}
     </div>
   );
 }
 ```
 
-***
-
+---

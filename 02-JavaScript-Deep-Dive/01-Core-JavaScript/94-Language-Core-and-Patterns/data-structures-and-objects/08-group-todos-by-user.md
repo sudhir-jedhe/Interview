@@ -10,11 +10,11 @@ Here are clean, idiomatic patterns to group a flat list of todos by user across 
 
 ```javascript
 const todos = [
-  { id: 1, userId: 'u1', title: 'Setup CI/CD pipeline', completed: false },
-  { id: 2, userId: 'u2', title: 'Write unit tests', completed: true },
-  { id: 3, userId: 'u1', title: 'Configure ESLint', completed: true },
-  { id: 4, userId: 'u3', title: 'Update README', completed: false },
-  { id: 5, userId: 'u2', title: 'Deploy staging build', completed: false },
+  { id: 1, userId: "u1", title: "Setup CI/CD pipeline", completed: false },
+  { id: 2, userId: "u2", title: "Write unit tests", completed: true },
+  { id: 3, userId: "u1", title: "Configure ESLint", completed: true },
+  { id: 4, userId: "u3", title: "Update README", completed: false },
+  { id: 5, userId: "u2", title: "Deploy staging build", completed: false },
 ];
 
 const todosByUser = Object.groupBy(todos, (todo) => todo.userId);
@@ -36,7 +36,6 @@ Output:
   ]
 }
 */
-
 ```
 
 ---
@@ -48,24 +47,22 @@ Use `reduce` for older Node.js/browser environments or when grouping keys might 
 ```javascript
 // Plain object accumulator
 const todosByUser = todos.reduce((acc, todo) => {
-  const key = todo.userId ?? 'unassigned';
+  const key = todo.userId ?? "unassigned";
   (acc[key] ??= []).push(todo);
   return acc;
 }, {});
-
 ```
 
 ```javascript
 // Map accumulator (preserves object identity or insertion order)
 const todosByUserMap = todos.reduce((map, todo) => {
-  const key = todo.userId ?? 'unassigned';
+  const key = todo.userId ?? "unassigned";
   if (!map.has(key)) {
     map.set(key, []);
   }
   map.get(key).push(todo);
   return map;
 }, new Map());
-
 ```
 
 ---
@@ -100,7 +97,7 @@ export interface UserTodoGroup {
 
 export function groupTodosWithUsers(
   todos: Todo[],
-  users: User[]
+  users: User[],
 ): UserTodoGroup[] {
   const userMap = new Map<string, User>(users.map((u) => [u.id, u]));
   const todoGroups = new Map<string, Todo[]>();
@@ -129,7 +126,6 @@ export function groupTodosWithUsers(
     };
   });
 }
-
 ```
 
 ---
@@ -138,7 +134,7 @@ export function groupTodosWithUsers(
 
 When grouping in React, compute the grouping inside `useMemo` so re-renders don't re-traverse the list on unrelated state changes:
 
-```tsx
+```js
 import React, { useMemo } from 'react';
 
 interface Todo {

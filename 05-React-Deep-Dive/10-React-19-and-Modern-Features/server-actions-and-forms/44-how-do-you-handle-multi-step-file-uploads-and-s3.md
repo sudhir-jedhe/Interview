@@ -36,22 +36,22 @@ Server Action commits DB transaction (associates metadata + permanent S3 key)
 
 ```typescript
 // types/upload-wizard.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 export const Step1Schema = z.object({
-  title: z.string().min(3, 'Title must be at least 3 characters'),
-  category: z.enum(['documents', 'images', 'reports']),
+  title: z.string().min(3, "Title must be at least 3 characters"),
+  category: z.enum(["documents", "images", "reports"]),
 });
 
 export const Step2Schema = z.object({
-  fileKey: z.string().min(1, 'File upload is required'),
+  fileKey: z.string().min(1, "File upload is required"),
   fileName: z.string().min(1),
-  fileSize: z.coerce.number().max(50 * 1024 * 1024, 'Max size 50MB'),
+  fileSize: z.coerce.number().max(50 * 1024 * 1024, "Max size 50MB"),
 });
 
 export type WizardData = {
   title?: string;
-  category?: 'documents' | 'images' | 'reports';
+  category?: "documents" | "images" | "reports";
   fileKey?: string;
   fileName?: string;
   fileSize?: number;
@@ -64,7 +64,6 @@ export type WizardState = {
   fieldErrors?: Record<string, string[]>;
   isComplete?: boolean;
 };
-
 ```
 
 ---
@@ -75,12 +74,16 @@ Keep presigned URL generation as a targeted helper action, while the master wiza
 
 ```typescript
 // app/actions/upload-wizard.ts
-'use server';
+"use server";
 
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { Step1Schema, Step2Schema, type WizardState } from '@/types/upload-wizard';
-import db from '@/lib/db';
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import {
+  Step1Schema,
+  Step2Schema,
+  type WizardState,
+} from "@/types/upload-wizard";
+import db from "@/lib/db";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -91,8 +94,11 @@ const s3 = new S3Client({
 });
 
 // 1. Standalone Action: Generates presigned S3 PUT URL
-export async function getPresignedUploadUrlAction(fileName: string, fileType: string) {
-  const cleanFileName = fileName.replace(/[^a-zA-Z0-9.-]/g, '_');
+export async function getPresignedUploadUrlAction(
+  fileName: string,
+  fileType: string,
+) {
+  const cleanFileName = fileName.replace(/[^a-zA-Z0-9.-]/g, "_");
   const fileKey = `uploads/temp/${crypto.randomUUID()}-${cleanFileName}`;
 
   const command = new PutObjectCommand({
@@ -110,11 +116,11 @@ export async function getPresignedUploadUrlAction(fileName: string, fileType: st
 // 2. Master Wizard Action for useActionState
 export async function uploadWizardAction(
   prevState: WizardState,
-  formData: FormData
+  formData: FormData,
 ): Promise<WizardState> {
-  const intent = formData.get('intent') as 'next' | 'back' | 'submit';
+  const intent = formData.get("intent") as "next" | "back" | "submit";
 
-  if (intent === 'back') {
+  if (intent === "back") {
     return {
       ...prevState,
       currentStep: Math.max(1, prevState.currentStep - 1) as 1 | 2 | 3,
@@ -126,15 +132,15 @@ export async function uploadWizardAction(
   // Step 1: Validate Basic Details
   if (prevState.currentStep === 1) {
     const parsed = Step1Schema.safeParse({
-      title: formData.get('title'),
-      category: formData.get('category'),
+      title: formData.get("title"),
+      category: formData.get("category"),
     });
 
     if (!parsed.success) {
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please fix validation errors.',
+        error: "Please fix validation errors.",
       };
     }
 
@@ -149,16 +155,16 @@ export async function uploadWizardAction(
   // Step 2: Validate File Metadata
   if (prevState.currentStep === 2) {
     const parsed = Step2Schema.safeParse({
-      fileKey: formData.get('fileKey'),
-      fileName: formData.get('fileName'),
-      fileSize: formData.get('fileSize'),
+      fileKey: formData.get("fileKey"),
+      fileName: formData.get("fileName"),
+      fileSize: formData.get("fileSize"),
     });
 
     if (!parsed.success) {
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please complete the file upload before proceeding.',
+        error: "Please complete the file upload before proceeding.",
       };
     }
 
@@ -171,7 +177,7 @@ export async function uploadWizardAction(
   }
 
   // Step 3: Final Commit
-  if (intent === 'submit' && prevState.currentStep === 3) {
+  if (intent === "submit" && prevState.currentStep === 3) {
     try {
       await db.uploadRecord.create({
         data: {
@@ -191,14 +197,13 @@ export async function uploadWizardAction(
     } catch (err: any) {
       return {
         ...prevState,
-        error: err.message || 'Failed to save final submission.',
+        error: err.message || "Failed to save final submission.",
       };
     }
   }
 
   return prevState;
 }
-
 ```
 
 ---
@@ -207,7 +212,7 @@ export async function uploadWizardAction(
 
 Create a dedicated client component for Step 2 that obtains the presigned URL, performs the direct `fetch` PUT request with upload progress, and populates hidden fields for the parent form action:
 
-```tsx
+```js
 // app/components/S3DirectUploadField.tsx
 'use client';
 
@@ -272,7 +277,7 @@ export function S3DirectUploadField({
   return (
     <div className="space-y-3">
       <label className="block text-sm font-medium">Attachment (Max 50MB)</label>
-      
+
       <input
         type="file"
         onChange={handleFileChange}
@@ -313,7 +318,7 @@ export function S3DirectUploadField({
 
 Assemble the wizard, rendering the file upload field in Step 2:
 
-```tsx
+```js
 // app/components/UploadWizard.tsx
 'use client';
 
@@ -453,6 +458,6 @@ export function UploadWizard() {
 
 ### Key Production Considerations
 
-* **S3 Lifecycle Rules for Temporary Uploads:** Save files initially under `uploads/temp/*`. Configure an S3 Bucket Lifecycle Policy to auto-delete objects in `uploads/temp/` after 24 hours. During Step 3 finalization, move the file to `uploads/permanent/*` so abandoned multi-step uploads are cleaned up without manual cron jobs.
-* **CORS Configuration on S3:** Configure the S3 Bucket CORS configuration to accept `PUT` methods from your domain and expose standard headers (`ETag`, `Content-Type`).
-* **Content-Type Locking:** Sign the presigned URL with the exact `ContentType` header. If the browser attempts to change the MIME type during the `fetch(uploadUrl, ...)` call, S3 rejects the upload with a `403 Forbidden` signature mismatch.
+- **S3 Lifecycle Rules for Temporary Uploads:** Save files initially under `uploads/temp/*`. Configure an S3 Bucket Lifecycle Policy to auto-delete objects in `uploads/temp/` after 24 hours. During Step 3 finalization, move the file to `uploads/permanent/*` so abandoned multi-step uploads are cleaned up without manual cron jobs.
+- **CORS Configuration on S3:** Configure the S3 Bucket CORS configuration to accept `PUT` methods from your domain and expose standard headers (`ETag`, `Content-Type`).
+- **Content-Type Locking:** Sign the presigned URL with the exact `ContentType` header. If the browser attempts to change the MIME type during the `fetch(uploadUrl, ...)` call, S3 rejects the upload with a `403 Forbidden` signature mismatch.

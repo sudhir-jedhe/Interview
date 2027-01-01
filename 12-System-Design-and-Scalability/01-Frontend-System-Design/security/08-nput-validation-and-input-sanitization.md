@@ -1,7 +1,7 @@
 In Front-End System Design, **Input Validation** and **Input Sanitization** serve two completely different security and operational purposes:
 
-* **Input Validation:** Checks whether the user's input matches expected criteria (data type, length, format, allowed characters). Its primary role on the front end is **UX feedback**, reducing unnecessary network traffic, and enforcing data integrity before sending requests.
-* **Output Sanitization / DOM Cleaning:** Removes or encodes potentially dangerous executable code (like `<script>` tags, inline event handlers like `onload`, or `javascript:` pseudoprotocols) **before** data is rendered into the DOM. This is your primary client-side defense against Cross-Site Scripting (XSS).
+- **Input Validation:** Checks whether the user's input matches expected criteria (data type, length, format, allowed characters). Its primary role on the front end is **UX feedback**, reducing unnecessary network traffic, and enforcing data integrity before sending requests.
+- **Output Sanitization / DOM Cleaning:** Removes or encodes potentially dangerous executable code (like `<script>` tags, inline event handlers like `onload`, or `javascript:` pseudoprotocols) **before** data is rendered into the DOM. This is your primary client-side defense against Cross-Site Scripting (XSS).
 
 > **Golden Rule of Front-End Security:** Client-side validation is a **usability control, not a security boundary**. Attackers can easily bypass front-end validation using tools like cURL, Postman, or Burp Suite. True input validation must always be enforced on the backend server. However, **front-end output sanitization and DOM context encoding are mandatory** to protect users when rendering data.
 
@@ -54,32 +54,31 @@ Use schema validation libraries like **Zod** to validate structures, formats, an
 
 ```typescript
 // src/schemas/userSchema.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 export const commentFormSchema = z.object({
   username: z
     .string()
     .trim()
-    .min(2, 'Username must be at least 2 characters')
-    .max(30, 'Username cannot exceed 30 characters')
-    .regex(/^[a-zA-Z0-9_-]+$/, 'Username contains invalid characters'),
-  
+    .min(2, "Username must be at least 2 characters")
+    .max(30, "Username cannot exceed 30 characters")
+    .regex(/^[a-zA-Z0-9_-]+$/, "Username contains invalid characters"),
+
   email: z
     .string()
     .trim()
-    .email('Invalid email address format')
-    .max(100, 'Email too long'),
+    .email("Invalid email address format")
+    .max(100, "Email too long"),
 
   // Allow rich text content, but validate length
   commentText: z
     .string()
     .trim()
-    .min(5, 'Comment must be at least 5 characters')
-    .max(2000, 'Comment exceeds maximum length'),
+    .min(5, "Comment must be at least 5 characters")
+    .max(2000, "Comment exceeds maximum length"),
 });
 
 export type CommentFormInput = z.infer<typeof commentFormSchema>;
-
 ```
 
 ---
@@ -90,19 +89,22 @@ When rendering dynamic user content (like Markdown or rich text comments), pass 
 
 ```typescript
 // src/security/trustedSanitizer.ts
-import DOMPurify from 'dompurify';
+import DOMPurify from "dompurify";
 
 // Initialize a Trusted Types policy for safe DOM assignments
-export const domSanitizerPolicy = window.trustedTypes?.createPolicy('appSanitizer', {
-  createHTML: (rawHtml: string) => {
-    // Strip malicious tags, attributes, and script protocols
-    return DOMPurify.sanitize(rawHtml, {
-      ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'p', 'a', 'code', 'pre'],
-      ALLOWED_ATTR: ['href', 'title', 'target'],
-      ALLOW_DATA_ATTR: false, // Disallow data-* attributes to prevent attribute injection
-    });
+export const domSanitizerPolicy = window.trustedTypes?.createPolicy(
+  "appSanitizer",
+  {
+    createHTML: (rawHtml: string) => {
+      // Strip malicious tags, attributes, and script protocols
+      return DOMPurify.sanitize(rawHtml, {
+        ALLOWED_TAGS: ["b", "i", "em", "strong", "p", "a", "code", "pre"],
+        ALLOWED_ATTR: ["href", "title", "target"],
+        ALLOW_DATA_ATTR: false, // Disallow data-* attributes to prevent attribute injection
+      });
+    },
   },
-});
+);
 
 export const sanitizeContent = (rawContent: string): string => {
   if (domSanitizerPolicy) {
@@ -111,14 +113,13 @@ export const sanitizeContent = (rawContent: string): string => {
   // Fallback for browsers without native Trusted Types support
   return DOMPurify.sanitize(rawContent);
 };
-
 ```
 
 ---
 
 ### Step C: React Component Integration (`CommentComponent.tsx`)
 
-```tsx
+```js
 // src/components/CommentComponent.tsx
 import React, { useState } from 'react';
 import { commentFormSchema, CommentFormInput } from '../schemas/userSchema';
@@ -130,7 +131,7 @@ export const CommentComponent: React.FC = () => {
     email: '',
     commentText: '',
   });
-  
+
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [postedComments, setPostedComments] = useState<Array<{ username: string; html: string }>>([]);
 

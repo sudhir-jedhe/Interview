@@ -30,7 +30,7 @@ Fullscreen Preview
 
 # State
 
-```jsx
+```js
 const [selectedImage, setSelectedImage] = useState(null);
 ```
 
@@ -44,7 +44,7 @@ selectedImage = null
 
 # Click Thumbnail
 
-```jsx
+```js
 {image.url} =>
     setSelectedImage(image)
   }
@@ -52,4 +52,3 @@ selectedImage = null
 ```
 
 ---
-

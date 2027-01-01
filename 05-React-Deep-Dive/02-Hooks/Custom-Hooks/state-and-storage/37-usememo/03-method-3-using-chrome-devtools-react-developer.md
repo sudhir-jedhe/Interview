@@ -8,16 +8,16 @@ For visual analysis across your entire application without adding benchmark code
 4. Perform interactions in your app (e.g., click buttons, type in inputs).
 5. Stop recording and inspect the **Flamegraph**:
 
-* **Yellow/Orange bars:** Components that took a long time to render.
-* **Green bars:** Fast components.
-* **Grey bars:** Components that were skipped or did not re-render.
+- **Yellow/Orange bars:** Components that took a long time to render.
+- **Green bars:** Fast components.
+- **Grey bars:** Components that were skipped or did not re-render.
 
 ---
 
 ## The Rule of Thumb Decision Matrix
 
-| Measured Duration | Action Required                          | Reason                                                                                                                    |
-| ----------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Measured Duration | Action Required                           | Reason                                                                                                                    |
+| ----------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | **< 1 ms**        | ❌ **Do NOT use `useMemo**`               | The operation is near-instant. Adding `useMemo` increases memory consumption and dependency array checking cost.          |
 | **1 ms – 10 ms**  | ⚠️ **Use `useMemo` if called frequently** | Acceptable for occasional renders, but will drop frames if triggered by high-frequency events (like scrolling or typing). |
 | **> 16 ms**       | ✅ **Use `useMemo` immediately**          | Exceeds the 16.6ms threshold required to maintain 60 FPS animation smoothness, causing visible UI lag.                    |
@@ -34,7 +34,7 @@ By analyzing your code with strict JavaScript and React rules, the compiler auto
 
 Before React 19 and the React Compiler, developers had to manually optimize performance by wrapping functions, calculations, and components in memoization hooks:
 
-```tsx
+```js
 // ❌ Traditional Manual Approach (Verbose & Error-Prone)
 function UserList({ users, filterQuery, onSelectUser }) {
   // 1. Manual useMemo for calculations
@@ -47,19 +47,18 @@ function UserList({ users, filterQuery, onSelectUser }) {
     (id) => {
       onSelectUser(id);
     },
-    [onSelectUser]
+    [onSelectUser],
   );
 
   return <List items={filteredUsers} onItemClick={handleSelect} />;
 }
-
 ```
 
 ### Why Manual Memoization Failed
 
-* **Developer Overhead:** Developers constantly had to decide *what* and *when* to memoize.
-* **Dependency Array Bugs:** Missing dependencies led to subtle stale closure bugs, while extra dependencies broke memoization.
-* **Coarse Granularity:** `useMemo` and `useCallback` only memoized individual variables or functions—not the actual rendering steps or JSX elements.
+- **Developer Overhead:** Developers constantly had to decide _what_ and _when_ to memoize.
+- **Dependency Array Bugs:** Missing dependencies led to subtle stale closure bugs, while extra dependencies broke memoization.
+- **Coarse Granularity:** `useMemo` and `useCallback` only memoized individual variables or functions—not the actual rendering steps or JSX elements.
 
 ---
 
@@ -77,7 +76,7 @@ It analyzes data flow and dependencies across your entire component function and
 
 You write clean, idiomatic React without any manual memoization hooks:
 
-```tsx
+```js
 // ✅ You write clean JavaScript/React
 function UserList({ users, filterQuery, onSelectUser }) {
   const filteredUsers = users.filter((u) => u.name.includes(filterQuery));
@@ -88,7 +87,6 @@ function UserList({ users, filterQuery, onSelectUser }) {
 
   return <List items={filteredUsers} onItemClick={handleSelect} />;
 }
-
 ```
 
 ### 2. What the Compiler Generates (Mental Model)
@@ -137,7 +135,6 @@ function UserList(props) {
 
   return jsx;
 }
-
 ```
 
 ---

@@ -243,7 +243,6 @@ Imagine a financial dashboard containing investment summary cards. The same card
 Instead of passing viewport-specific props from React, we can let CSS adapt the component based on its available width.
 
 ```css
-
 .investment-card-wrapper {
   container-type: inline-size;
   container-name: investment-card;
@@ -273,13 +272,11 @@ Instead of passing viewport-specific props from React, we can let CSS adapt the 
     padding: 32px;
   }
 }
-
 ```
 
 React component:
 
-```jsx
-
+```js
 function InvestmentCard({ title, amount, percentage }) {
   return (
     <div className="investment-card-wrapper">
@@ -298,7 +295,6 @@ function InvestmentCard({ title, amount, percentage }) {
 }
 
 export default InvestmentCard;
-
 ```
 
 **Why this approach?**
@@ -319,7 +315,6 @@ I use container queries when a reusable component needs to respond to its availa
 Yes. We can define a container using `container-name` and reference it inside `@container`.
 
 ```css
-
 .card-wrapper {
   container-type: inline-size;
   container-name: card;
@@ -330,7 +325,6 @@ Yes. We can define a container using `container-name` and reference it inside `@
     display: flex;
   }
 }
-
 ```
 
 This is useful when multiple nested containers exist and we want to target a specific named ancestor.
@@ -372,7 +366,6 @@ These are useful for senior developer interview rounds:
 CSS provides container-relative units that are useful for fluid component styling.
 
 ```css
-
 .card-wrapper {
   container-type: inline-size;
 }
@@ -384,7 +377,6 @@ CSS provides container-relative units that are useful for fluid component stylin
 .card-content {
   padding: 4cqi;
 }
-
 ```
 
 Here, `cqi` represents 1% of the query container's inline size. This lets typography and spacing scale with the component rather than the viewport.
@@ -407,8 +399,7 @@ For example, the same investment card might appear horizontally in the main dash
 
 **Implementation:**
 
-```jsx
-
+```js
 function InvestmentCard({ title, amount, change }) {
   return (
     <div className="card-container">
@@ -426,11 +417,9 @@ function InvestmentCard({ title, amount, change }) {
     </div>
   );
 }
-
 ```
 
 ```css
-
 .card-container {
   container-type: inline-size;
 }
@@ -451,7 +440,6 @@ function InvestmentCard({ title, amount, change }) {
     align-items: center;
   }
 }
-
 ```
 
 **Key considerations:**
@@ -483,7 +471,6 @@ My investigation would involve:
 **Example fix:**
 
 ```css
-
 .sidebar {
   width: 280px;
   min-width: 0;
@@ -507,13 +494,11 @@ My investigation would involve:
     align-items: center;
   }
 }
-
 ```
 
 I would also verify that the parent grid allows its children to shrink:
 
 ```css
-
 .dashboard {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
@@ -523,7 +508,6 @@ I would also verify that the parent grid allows its children to shrink:
 .dashboard-content {
   min-width: 0;
 }
-
 ```
 
 **Key point:** I would fix the actual sizing issue instead of adding more viewport media-query breakpoints.
@@ -547,7 +531,6 @@ My approach would be:
 **Example shared component styling:**
 
 ```css
-
 .profile-card-container {
   container: profile-card / inline-size;
 }
@@ -572,7 +555,6 @@ My approach would be:
     padding: 24px;
   }
 }
-
 ```
 
 **Additional enterprise considerations:**
@@ -598,7 +580,6 @@ I would use each technology for its intended responsibility.
 For example, consider a financial dashboard with a sidebar, investment summary, portfolio cards and transaction widgets.
 
 ```css
-
 .dashboard {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
@@ -640,7 +621,6 @@ For example, consider a financial dashboard with a sidebar, investment summary, 
     grid-template-columns: 1fr;
   }
 }
-
 ```
 
 **Architecture explanation:**
@@ -676,7 +656,6 @@ I would give each responsive component its own named container where necessary.
 **Example:**
 
 ```css
-
 .dashboard-widget {
   container: widget / inline-size;
 }
@@ -703,7 +682,6 @@ I would give each responsive component its own named container where necessary.
     gap: 12px;
   }
 }
-
 ```
 
 **Important points:**
@@ -736,7 +714,6 @@ I would cover:
 **Example Playwright test:**
 
 ```js
-
 import { test, expect } from "@playwright/test";
 
 test("investment card adapts to container width", async ({ page }) => {
@@ -759,25 +736,20 @@ test("investment card adapts to container width", async ({ page }) => {
 
   await expect(card).toHaveCSS("flex-direction", "row");
 });
-
 ```
 
 **Additional test:**
 
 ```js
-
 test("card does not overflow its container", async ({ page }) => {
   await page.goto("/dashboard");
 
-  const result = await page.locator(".card-container").evaluate(
-    (element) => {
-      return element.scrollWidth <= element.clientWidth;
-    }
-  );
+  const result = await page.locator(".card-container").evaluate((element) => {
+    return element.scrollWidth <= element.clientWidth;
+  });
 
   expect(result).toBeTruthy();
 });
-
 ```
 
 I would also use Playwright screenshots for visual regression testing and run tests at representative viewport sizes.
@@ -821,7 +793,6 @@ Migrate one component or feature at a time, monitor issues and gradually expand 
 Before:
 
 ```css
-
 .card {
   display: block;
 }
@@ -831,13 +802,11 @@ Before:
     display: flex;
   }
 }
-
 ```
 
 After:
 
 ```css
-
 .card-wrapper {
   container-type: inline-size;
 }
@@ -851,7 +820,6 @@ After:
     display: flex;
   }
 }
-
 ```
 
 **My approach:** I would use a gradual, measurable migration rather than a complete rewrite. This helps maintain existing functionality while improving component reusability.

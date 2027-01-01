@@ -32,7 +32,7 @@ function useEmployees() {
     async function fetchEmployees() {
       try {
         const response = await fetch("/api/employees", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -61,7 +61,7 @@ function useEmployees() {
   return {
     employees,
     loading,
-    error
+    error,
   };
 }
 
@@ -72,11 +72,7 @@ export default useEmployees;
 
 ```js
 function EmployeeDashboard() {
-  const {
-    employees,
-    loading,
-    error
-  } = useEmployees();
+  const { employees, loading, error } = useEmployees();
 
   if (loading) return <p>Loading...</p>;
 
@@ -84,10 +80,8 @@ function EmployeeDashboard() {
 
   return (
     <div>
-      {employees.map(employee => (
-        <p key={employee.id}>
-          {employee.name}
-        </p>
+      {employees.map((employee) => (
+        <p key={employee.id}>{employee.name}</p>
       ))}
     </div>
   );
@@ -98,18 +92,11 @@ Another component can reuse the same hook:
 
 ```js
 function EmployeeReport() {
-  const {
-    employees,
-    loading
-  } = useEmployees();
+  const { employees, loading } = useEmployees();
 
   if (loading) return <p>Loading...</p>;
 
-  return (
-    <h2>
-      Total Employees: {employees.length}
-    </h2>
-  );
+  return <h2>Total Employees: {employees.length}</h2>;
 }
 ```
 
@@ -152,7 +139,7 @@ function useDebounce(value, delay = 500) {
 
 Usage:
 
-```jsx
+```js
 function EmployeeSearch() {
   const [search, setSearch] = useState("");
 
@@ -167,7 +154,7 @@ function EmployeeSearch() {
   return (
     <input
       value={search}
-      onChange={event => setSearch(event.target.value)}
+      onChange={(event) => setSearch(event.target.value)}
       placeholder="Search employees"
     />
   );
@@ -186,4 +173,3 @@ This reduces unnecessary API requests when users type quickly.
 6. A custom Hook does not need to return JSX.
 
 **Senior interview point:** Custom Hooks share logic, not automatically shared state. Use context, a state store, or a server-state cache when multiple components need the same state instance.
-

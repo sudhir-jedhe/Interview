@@ -2,8 +2,8 @@
 
 Wraps a component in a class-based error boundary. Error boundaries must be class components — `static getDerivedStateFromError` and `componentDidCatch` have no hook equivalent — so this is one of the few cases where reaching for a HOC (rather than a hook) is still the right call today. See `13-error-boundaries` for the full treatment of error boundary mechanics.
 
-```jsx
-import { Component } from 'react';
+```js
+import { Component } from "react";
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -23,7 +23,7 @@ class ErrorBoundary extends Component {
     if (this.props.onError) {
       this.props.onError(error, errorInfo);
     } else {
-      console.error('Uncaught error in component tree:', error, errorInfo);
+      console.error("Uncaught error in component tree:", error, errorInfo);
     }
   }
 
@@ -57,7 +57,7 @@ function withErrorBoundary(WrappedComponent, options = {}) {
   }
 
   WithErrorBoundary.displayName = `withErrorBoundary(${
-    WrappedComponent.displayName || WrappedComponent.name || 'Component'
+    WrappedComponent.displayName || WrappedComponent.name || "Component"
   })`;
 
   return WithErrorBoundary;
@@ -66,7 +66,7 @@ function withErrorBoundary(WrappedComponent, options = {}) {
 
 ## Usage
 
-```jsx
+```js
 function ProductWidget({ productId }) {
   const product = getProductSync(productId); // throws if productId is invalid
   return <p>{product.name}</p>;
@@ -101,4 +101,4 @@ There is no `useErrorBoundary` hook in React — catching a render-phase error t
 
 ## Isolating failures per-widget, not per-page
 
-Notice each `SafeProductWidget` in `ProductGrid` gets its *own* `ErrorBoundary` instance (because `withErrorBoundary` wraps each render individually). This means one product failing to render only replaces that single widget with its fallback — it does not take down the entire grid, which is what would happen if a single `ErrorBoundary` wrapped the whole `ProductGrid` instead. This granularity (per-widget vs per-page boundaries) is a key design decision when placing error boundaries, covered further in `13-error-boundaries`.
+Notice each `SafeProductWidget` in `ProductGrid` gets its _own_ `ErrorBoundary` instance (because `withErrorBoundary` wraps each render individually). This means one product failing to render only replaces that single widget with its fallback — it does not take down the entire grid, which is what would happen if a single `ErrorBoundary` wrapped the whole `ProductGrid` instead. This granularity (per-widget vs per-page boundaries) is a key design decision when placing error boundaries, covered further in `13-error-boundaries`.

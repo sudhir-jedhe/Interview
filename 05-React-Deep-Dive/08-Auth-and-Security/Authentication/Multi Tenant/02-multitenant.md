@@ -35,7 +35,7 @@ const getTenantFromSubdomain = () => {
 - **Answer:** If your app uses path-based tenancy (`/tenant-a/dashboard`, `/tenant-b/dashboard`), you use a layout wrapper route with a parameter slot (`/:tenantId/*`) to capture the tenant context across all nested routes.
 - **Code Example:**
 
-```jsx
+```js
 import { Routes, Route, useParams, Outlet } from "react-router-dom";
 
 const TenantLayout = () => {
@@ -76,7 +76,7 @@ export default function App() {
 
 - **Code Example:**
 
-```jsx
+```js
 import { useEffect } from "react";
 
 const useTenantTheme = (themeConfig) => {
@@ -124,7 +124,7 @@ export const TenantApiContext = React.createContext(null);
 - **Answer:** Combine the tenant configuration payload fetched on boot with a React Higher-Order Component (HOC) or custom feature-flag hook.
 - **Code Example:**
 
-```jsx
+```js
 const useFeatureFlag = (featureKey) => {
   const { features } = useTenantContext(); // Provided by Tenant Provider
   return !!features?.[featureKey];
@@ -143,7 +143,7 @@ const BetaAnalyticsWidget = () => {
 
 #### Q: What are the security risks of caching data in a client-side state manager (like Redux or React Query) in a shared multi-tenant device or public terminal?
 
-- **Answer:** If a user logs out and another user from a *different* tenant logs into the same browser instance, cached queries in memory or persistent client storage (localStorage/IndexedDB) can leak sensitive cross-tenant data.
+- **Answer:** If a user logs out and another user from a _different_ tenant logs into the same browser instance, cached queries in memory or persistent client storage (localStorage/IndexedDB) can leak sensitive cross-tenant data.
 - **Mitigation:**
 
 1. Implement a complete cache purge function (`queryClient.clear()` or Redux store reset) inside your global logout handler.
@@ -188,7 +188,7 @@ const getTenantFromSubdomain = () => {
 - **Answer:** If your app uses path-based tenancy (`/tenant-a/dashboard`, `/tenant-b/dashboard`), you use a layout wrapper route with a parameter slot (`/:tenantId/*`) to capture the tenant context across all nested routes.
 - **Code Example:**
 
-```jsx
+```js
 import { Routes, Route, useParams, Outlet } from "react-router-dom";
 
 const TenantLayout = () => {
@@ -229,7 +229,7 @@ export default function App() {
 
 - **Code Example:**
 
-```jsx
+```js
 import { useEffect } from "react";
 
 const useTenantTheme = (themeConfig) => {
@@ -277,7 +277,7 @@ export const TenantApiContext = React.createContext(null);
 - **Answer:** Combine the tenant configuration payload fetched on boot with a React Higher-Order Component (HOC) or custom feature-flag hook.
 - **Code Example:**
 
-```jsx
+```js
 const useFeatureFlag = (featureKey) => {
   const { features } = useTenantContext(); // Provided by Tenant Provider
   return !!features?.[featureKey];
@@ -296,7 +296,7 @@ const BetaAnalyticsWidget = () => {
 
 #### Q: What are the security risks of caching data in a client-side state manager (like Redux or React Query) in a shared multi-tenant device or public terminal?
 
-- **Answer:** If a user logs out and another user from a *different* tenant logs into the same browser instance, cached queries in memory or persistent client storage (localStorage/IndexedDB) can leak sensitive cross-tenant data.
+- **Answer:** If a user logs out and another user from a _different_ tenant logs into the same browser instance, cached queries in memory or persistent client storage (localStorage/IndexedDB) can leak sensitive cross-tenant data.
 - **Mitigation:**
 
 1. Implement a complete cache purge function (`queryClient.clear()` or Redux store reset) inside your global logout handler.
@@ -399,7 +399,7 @@ app.listen(5000, () =>
 
 Resolves the tenant on initialization, injects CSS variables for custom branding, and provides tenant feature flags.
 
-```jsx
+```js
 import React, { createContext, useContext, useState, useEffect } from "react";
 import axios from "axios";
 
@@ -477,7 +477,7 @@ export default createTenantApi;
 
 Handles path-based or subdomain-based routing blocks safely.
 
-```jsx
+```js
 import React from "react";
 import {
   BrowserRouter,
@@ -530,7 +530,7 @@ export default function App() {
 Imagine you are building a B2B SaaS Helpdesk platform (like Zendesk).
 
 - **Tenant A** (`acme.helpdesk.com`) is a retail store. Their brand color is **Blue**, and they have a custom feature flag enabled for "Live Chat".
-- **Tenant B** (`globex.helpdesk.com`) is a tech enterprise. Their brand color is **Green**, and they *do not* have live chat enabled; instead, they require strict AI ticket summarization.
+- **Tenant B** (`globex.helpdesk.com`) is a tech enterprise. Their brand color is **Green**, and they _do not_ have live chat enabled; instead, they require strict AI ticket summarization.
 - **The Goal:** A single React frontend and a single Node.js backend must dynamically brand themselves, isolate ticket data strictly between tenants, and conditionally render features based entirely on which subdomain or tenant slug the user accesses.
 
 ---
@@ -670,7 +670,7 @@ mongoose
 
 #### 1. Tenant Provider (`context/TenantContext.jsx`)
 
-```jsx
+```js
 import React, { createContext, useContext, useState, useEffect } from "react";
 import axios from "axios";
 
@@ -746,7 +746,7 @@ export const createTenantClient = (tenantSlug) => {
 
 #### 3. Helpdesk Dashboard Component (`pages/Dashboard.jsx`)
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 import { useTenant } from "../context/TenantContext";
 import { createTenantClient } from "../api/axiosInstance";
@@ -868,7 +868,7 @@ export default function Dashboard() {
 > 2. **Isolated Schema (Shared DB, Separate Schemas/Namespaces):** Tenants share the same database instance, but each enterprise tenant has their own isolated namespace/schema (e.g., PostgreSQL schemas) to satisfy strict regulatory compliance.
 > 3. **Isolated Database (Dedicated DB instance):** Enterprise VIP tenants get their own completely dedicated physical database cluster.
 >
-> *How do you architect your Node.js backend data access layer (ORM/ODM routing) and your React frontend state management/routing pipeline to handle this transparently without rewriting application logic for every tier?*
+> _How do you architect your Node.js backend data access layer (ORM/ODM routing) and your React frontend state management/routing pipeline to handle this transparently without rewriting application logic for every tier?_
 
 ---
 
@@ -975,7 +975,7 @@ On the frontend, the UI must abstract away how data is stored on the backend whi
 
 #### 1. Enterprise Tenant Context & Feature Registry (`context/EnterpriseTenantContext.jsx`)
 
-```jsx
+```js
 import React, { createContext, useContext, useState, useEffect } from "react";
 import axios from "axios";
 
@@ -1107,8 +1107,7 @@ The backend should verify that the authenticated user is actually a member of th
 Your middleware currently does this:
 
 ```javascript
-const tenantSlug =
-  req.headers["x-tenant-id"] || req.subdomains[0];
+const tenantSlug = req.headers["x-tenant-id"] || req.subdomains[0];
 ```
 
 This is risky because a caller can manipulate the custom header.
@@ -1131,19 +1130,19 @@ const resolveTenant = async (req, res, next) => {
 
     const tenant = await Tenant.findOne({
       verifiedDomains: hostname,
-      status: "ACTIVE"
+      status: "ACTIVE",
     });
 
     if (!tenant) {
       return res.status(404).json({
-        code: "TENANT_NOT_FOUND"
+        code: "TENANT_NOT_FOUND",
       });
     }
 
     req.tenant = {
       id: tenant._id.toString(),
       slug: tenant.slug,
-      isolationTier: tenant.isolationTier
+      isolationTier: tenant.isolationTier,
     };
 
     next();
@@ -1183,7 +1182,7 @@ Your controller uses:
 
 ```javascript
 const resources = await Resource.find({
-  tenantId: req.tenant._id
+  tenantId: req.tenant._id,
 });
 ```
 
@@ -1202,7 +1201,7 @@ A safer query is:
 ```javascript
 Resource.findOne({
   _id: resourceId,
-  tenantId: req.tenant.id
+  tenantId: req.tenant.id,
 });
 ```
 
@@ -1241,10 +1240,7 @@ The strongest approach is layered:
 Your CSS variable approach is a good solution:
 
 ```javascript
-root.style.setProperty(
-  "--primary-color",
-  themeConfig.primaryColor
-);
+root.style.setProperty("--primary-color", themeConfig.primaryColor);
 ```
 
 However, tenant theme values are external configuration. Validate them before applying them.
@@ -1252,13 +1248,12 @@ However, tenant theme values are external configuration. Validate them before ap
 For example:
 
 ```javascript
-const isValidHexColor = (value) =>
-  /^#[0-9A-Fa-f]{6}$/.test(value);
+const isValidHexColor = (value) => /^#[0-9A-Fa-f]{6}$/.test(value);
 
 if (isValidHexColor(themeConfig.primaryColor)) {
   document.documentElement.style.setProperty(
     "--primary-color",
-    themeConfig.primaryColor
+    themeConfig.primaryColor,
   );
 }
 ```
@@ -1296,7 +1291,7 @@ The backend must independently enforce:
 ```javascript
 if (!tenant.features.fundTransfer) {
   return res.status(403).json({
-    code: "FEATURE_NOT_ENABLED"
+    code: "FEATURE_NOT_ENABLED",
   });
 }
 ```
@@ -1323,12 +1318,8 @@ Use tenant-aware query keys:
 
 ```javascript
 useQuery({
-  queryKey: [
-    "customers",
-    tenant.id,
-    customerId
-  ],
-  queryFn: () => fetchCustomer(customerId)
+  queryKey: ["customers", tenant.id, customerId],
+  queryFn: () => fetchCustomer(customerId),
 });
 ```
 
@@ -1641,7 +1632,7 @@ import axios from "axios";
 
 export const api = axios.create({
   baseURL: "/api",
-  withCredentials: true
+  withCredentials: true,
 });
 
 let activeTenant = null;
@@ -1651,7 +1642,7 @@ let tenantController = new AbortController();
 
 export const getTenantContext = () => ({
   tenantId: activeTenant,
-  tenantVersion: activeTenantVersion
+  tenantVersion: activeTenantVersion,
 });
 
 export const switchTenantContext = (tenantId) => {
@@ -1673,8 +1664,7 @@ api.interceptors.request.use((config) => {
   }
 
   config.headers["X-Tenant-ID"] = activeTenant;
-  config.headers["X-Tenant-Version"] =
-    String(activeTenantVersion);
+  config.headers["X-Tenant-Version"] = String(activeTenantVersion);
 
   config.tenantVersion = activeTenantVersion;
 
@@ -1704,9 +1694,7 @@ api.interceptors.response.use(
     const requestVersion = response.config.tenantVersion;
 
     if (requestVersion !== activeTenantVersion) {
-      return Promise.reject(
-        new Error("STALE_TENANT_RESPONSE")
-      );
+      return Promise.reject(new Error("STALE_TENANT_RESPONSE"));
     }
 
     return response;
@@ -1718,13 +1706,11 @@ api.interceptors.response.use(
       requestVersion !== undefined &&
       requestVersion !== activeTenantVersion
     ) {
-      return Promise.reject(
-        new Error("STALE_TENANT_RESPONSE")
-      );
+      return Promise.reject(new Error("STALE_TENANT_RESPONSE"));
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 ```
 
@@ -1737,14 +1723,10 @@ A safer pattern is to create a client bound to an immutable tenant session:
 ```javascript
 import axios from "axios";
 
-export const createTenantApi = ({
-  tenantId,
-  tenantVersion,
-  signal
-}) => {
+export const createTenantApi = ({ tenantId, tenantVersion, signal }) => {
   const client = axios.create({
     baseURL: "/api",
-    withCredentials: true
+    withCredentials: true,
   });
 
   client.interceptors.request.use((config) => {
@@ -1776,7 +1758,7 @@ export const fetchAccounts = createAsyncThunk(
     const api = createTenantApi({
       tenantId,
       tenantVersion,
-      signal
+      signal,
     });
 
     const response = await api.get("/accounts");
@@ -1784,9 +1766,9 @@ export const fetchAccounts = createAsyncThunk(
     return {
       tenantId,
       tenantVersion,
-      data: response.data
+      data: response.data,
     };
-  }
+  },
 );
 ```
 
@@ -1800,7 +1782,7 @@ const accountsSlice = createSlice({
     activeTenantId: null,
     activeTenantVersion: 0,
     data: [],
-    loading: false
+    loading: false,
   },
 
   reducers: {
@@ -1811,7 +1793,7 @@ const accountsSlice = createSlice({
       // Remove previous tenant data immediately.
       state.data = [];
       state.loading = false;
-    }
+    },
   },
 
   extraReducers: (builder) => {
@@ -1855,7 +1837,7 @@ const accountsSlice = createSlice({
 
       state.loading = false;
     });
-  }
+  },
 });
 ```
 
@@ -1878,7 +1860,7 @@ export const fetchAccounts = createAsyncThunk(
     const api = createTenantApi({
       tenantId,
       tenantVersion,
-      signal: thunkAPI.signal
+      signal: thunkAPI.signal,
     });
 
     const response = await api.get("/accounts");
@@ -1886,9 +1868,9 @@ export const fetchAccounts = createAsyncThunk(
     return {
       tenantId,
       tenantVersion,
-      data: response.data
+      data: response.data,
     };
-  }
+  },
 );
 ```
 
@@ -1903,7 +1885,7 @@ Incorrect:
 ```javascript
 useQuery({
   queryKey: ["accounts"],
-  queryFn: fetchAccounts
+  queryFn: fetchAccounts,
 });
 ```
 
@@ -1918,7 +1900,7 @@ useQuery({
     return response.data;
   },
 
-  enabled: Boolean(tenantId)
+  enabled: Boolean(tenantId),
 });
 ```
 
@@ -1929,15 +1911,12 @@ useQuery({
   queryKey: ["account", tenantId, accountId],
 
   queryFn: async ({ signal }) => {
-    const response = await api.get(
-      `/accounts/${accountId}`,
-      { signal }
-    );
+    const response = await api.get(`/accounts/${accountId}`, { signal });
 
     return response.data;
   },
 
-  enabled: Boolean(tenantId && accountId)
+  enabled: Boolean(tenantId && accountId),
 });
 ```
 
@@ -1958,8 +1937,8 @@ const switchTenant = async (newTenantId) => {
     type: "tenant/tenantSwitched",
     payload: {
       tenantId: newTenantId,
-      tenantVersion: nextTenantVersion
-    }
+      tenantVersion: nextTenantVersion,
+    },
   });
 
   // Update the active tenant context.
@@ -2010,8 +1989,8 @@ Example:
 
 ```javascript
 api.interceptors.response.use(
-  response => response,
-  async error => {
+  (response) => response,
+  async (error) => {
     const requestVersion = error.config?.tenantVersion;
 
     if (
@@ -2031,7 +2010,7 @@ api.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 ```
 
@@ -2059,12 +2038,12 @@ const authorizeTenant = async (req, res, next) => {
   const membership = await TenantMembership.findOne({
     tenantId,
     userId,
-    status: "ACTIVE"
+    status: "ACTIVE",
   });
 
   if (!membership) {
     return res.status(403).json({
-      code: "TENANT_ACCESS_DENIED"
+      code: "TENANT_ACCESS_DENIED",
     });
   }
 
@@ -2078,12 +2057,12 @@ And always scope database queries:
 ```javascript
 const account = await Account.findOne({
   _id: req.params.accountId,
-  tenantId: req.tenant.id
+  tenantId: req.tenant.id,
 });
 
 if (!account) {
   return res.status(404).json({
-    code: "ACCOUNT_NOT_FOUND"
+    code: "ACCOUNT_NOT_FOUND",
   });
 }
 ```
@@ -2099,21 +2078,27 @@ Here is the sequence I would implement.
 1. **User initiates tenant switch**
 
    Immediately hide or unmount Tenant A's sensitive UI.
+
 2. **Advance tenant version**
 
    Increment the version so old responses are immediately considered stale.
+
 3. **Cancel previous requests**
 
    Abort Tenant A's Axios requests and Redux thunks.
+
 4. **Clear previous tenant state**
 
    Clear tenant-specific Redux slices and React Query caches.
+
 5. **Resolve Tenant B**
 
    Validate membership and fetch Tenant B's configuration from the backend.
+
 6. **Initialize new tenant context**
 
    Apply branding, feature flags and API configuration.
+
 7. **Load Tenant B dashboard**
 
    Accept only responses matching Tenant B's current tenant ID and version.
@@ -2215,13 +2200,13 @@ Instead, each tab maintains its own tenant context:
 // Tab 1
 const tenantContext = {
   tenantId: "ACME",
-  tenantVersion: 1
+  tenantVersion: 1,
 };
 
 // Tab 2
 const tenantContext = {
   tenantId: "GLOBEX",
-  tenantVersion: 1
+  tenantVersion: 1,
 };
 ```
 
@@ -2257,39 +2242,36 @@ The lock ensures only one tab performs the refresh operation at a time.
 
 ```javascript
 async function refreshAccessToken() {
-  return navigator.locks.request(
-    "auth-refresh-lock",
-    async () => {
-      // Another tab may already have refreshed the session.
-      if (await isAccessTokenFresh()) {
-        return getAccessTokenFromMemory();
-      }
-
-      const response = await fetch("/api/auth/refresh", {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json"
-        }
-      });
-
-      if (!response.ok) {
-        throw new Error("SESSION_REFRESH_FAILED");
-      }
-
-      const data = await response.json();
-
-      setAccessToken(data.accessToken);
-
-      // Notify other tabs that authentication was refreshed.
-      authChannel.postMessage({
-        type: "TOKEN_REFRESHED",
-        expiresAt: data.expiresAt
-      });
-
-      return data.accessToken;
+  return navigator.locks.request("auth-refresh-lock", async () => {
+    // Another tab may already have refreshed the session.
+    if (await isAccessTokenFresh()) {
+      return getAccessTokenFromMemory();
     }
-  );
+
+    const response = await fetch("/api/auth/refresh", {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error("SESSION_REFRESH_FAILED");
+    }
+
+    const data = await response.json();
+
+    setAccessToken(data.accessToken);
+
+    // Notify other tabs that authentication was refreshed.
+    authChannel.postMessage({
+      type: "TOKEN_REFRESHED",
+      expiresAt: data.expiresAt,
+    });
+
+    return data.accessToken;
+  });
 }
 ```
 
@@ -2360,7 +2342,7 @@ When one tab refreshes successfully:
 ```javascript
 authChannel.postMessage({
   type: "TOKEN_REFRESHED",
-  expiresAt: Date.now() + 10 * 60 * 1000
+  expiresAt: Date.now() + 10 * 60 * 1000,
 });
 ```
 
@@ -2368,7 +2350,7 @@ When a user logs out:
 
 ```javascript
 authChannel.postMessage({
-  type: "SESSION_REVOKED"
+  type: "SESSION_REVOKED",
 });
 ```
 
@@ -2481,7 +2463,7 @@ For example:
 async function getFreshAccessToken() {
   const response = await fetch("/api/auth/access-token", {
     method: "POST",
-    credentials: "include"
+    credentials: "include",
   });
 
   if (!response.ok) {
@@ -2508,28 +2490,24 @@ Example:
 
 ```javascript
 // Tab 1
-["accounts", "ACME", "123"]
-
-// Tab 2
-["accounts", "GLOBEX", "456"]
+["accounts", "ACME", "123"][
+  // Tab 2
+  ("accounts", "GLOBEX", "456")
+];
 ```
 
 React Query:
 
 ```javascript
 useQuery({
-  queryKey: [
-    "accounts",
-    tenantId,
-    accountId
-  ],
+  queryKey: ["accounts", tenantId, accountId],
   queryFn: ({ signal }) =>
     fetchAccount({
       tenantId,
       accountId,
-      signal
+      signal,
     }),
-  enabled: Boolean(tenantId)
+  enabled: Boolean(tenantId),
 });
 ```
 
@@ -2567,10 +2545,7 @@ Only authentication events such as session revocation or account logout should b
 The Axios interceptor should retry a failed request at most once:
 
 ```javascript
-if (
-  error.response?.status === 401 &&
-  !originalRequest._retry
-) {
+if (error.response?.status === 401 && !originalRequest._retry) {
   originalRequest._retry = true;
 
   try {
@@ -2611,17 +2586,17 @@ const authorizeTenant = async (req, res, next) => {
   const membership = await TenantMembership.findOne({
     userId,
     tenantId,
-    status: "ACTIVE"
+    status: "ACTIVE",
   });
 
   if (!membership) {
     return res.status(403).json({
-      code: "TENANT_ACCESS_DENIED"
+      code: "TENANT_ACCESS_DENIED",
     });
   }
 
   req.tenant = {
-    id: tenantId
+    id: tenantId,
   };
 
   next();
@@ -2842,18 +2817,18 @@ const authorizeTenant = async (req, res, next) => {
     const membership = await TenantMembership.findOne({
       userId,
       tenantId,
-      status: "ACTIVE"
+      status: "ACTIVE",
     });
 
     if (!membership) {
       return res.status(403).json({
-        code: "TENANT_ACCESS_REVOKED"
+        code: "TENANT_ACCESS_REVOKED",
       });
     }
 
     req.tenant = {
       id: tenantId,
-      membershipVersion: membership.version
+      membershipVersion: membership.version,
     };
 
     next();
@@ -2968,7 +2943,7 @@ function switchTenant(newTenantId) {
 
   setActiveTenant({
     tenantId: newTenantId,
-    generation: tenantGeneration
+    generation: tenantGeneration,
   });
 }
 ```
@@ -2979,8 +2954,8 @@ Capture the generation when making a request:
 async function fetchAccounts(tenantId, generation) {
   const response = await api.get("/accounts", {
     headers: {
-      "X-Tenant-ID": tenantId
-    }
+      "X-Tenant-ID": tenantId,
+    },
   });
 
   // Reject responses belonging to an old tenant context.
@@ -2997,10 +2972,7 @@ Usage:
 ```javascript
 const currentGeneration = tenantGeneration;
 
-const accounts = await fetchAccounts(
-  activeTenant.tenantId,
-  currentGeneration
-);
+const accounts = await fetchAccounts(activeTenant.tenantId, currentGeneration);
 
 if (currentGeneration === tenantGeneration) {
   dispatch(setAccounts(accounts));
@@ -3014,7 +2986,7 @@ For Redux Toolkit, store `tenantId` and `tenantVersion` in the action payload an
 For React Query, include tenant identity in query keys:
 
 ```javascript
-["accounts", tenantId, tenantVersion]
+["accounts", tenantId, tenantVersion];
 ```
 
 On membership revocation or tenant switching, cancel and remove the affected tenant's queries.
@@ -3047,16 +3019,15 @@ function handleMembershipRevoked(event) {
   clearTenantData(event.tenantId);
 
   queryClient.removeQueries({
-    predicate: query =>
-      query.queryKey.includes(event.tenantId)
+    predicate: (query) => query.queryKey.includes(event.tenantId),
   });
 
   dispatch({
     type: "tenant/membershipRevoked",
     payload: {
       tenantId: event.tenantId,
-      membershipVersion: event.membershipVersion
-    }
+      membershipVersion: event.membershipVersion,
+    },
   });
 
   // Navigate to an authorized tenant or access-denied page.

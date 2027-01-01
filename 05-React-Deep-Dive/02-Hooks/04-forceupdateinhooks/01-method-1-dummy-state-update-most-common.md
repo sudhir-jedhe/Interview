@@ -1,6 +1,6 @@
 ### Method 1: Dummy State Update (Most Common)
 
-```jsx id="y5qrzc"
+```js id="y5qrzc"
 import { useState } from "react";
 
 function MyComponent() {
@@ -17,4 +17,3 @@ function MyComponent() {
 Every time the state changes, React re-renders the component.
 
 ---
-

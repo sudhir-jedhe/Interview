@@ -128,7 +128,7 @@ Redux Thunk is a middleware that allows you to write action creators that return
 5. **Dispatching the Async Action**:
    In your component, use `useDispatch` to dispatch the async action.
 
-   ```jsx
+   ```js
    // src/components/UserList.js
    import React, { useEffect } from "react";
    import { useDispatch, useSelector } from "react-redux";

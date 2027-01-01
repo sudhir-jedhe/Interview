@@ -16,7 +16,7 @@ When a user requests a page, the server breaks page generation into independent 
        │
        ├── 2. Background Processing: Slow Server Components continue fetching data on server
        │
-       └── 3. Progressive Stream: As component data resolves, HTML chunks + inline scripts 
+       └── 3. Progressive Stream: As component data resolves, HTML chunks + inline scripts
               are pushed down the open HTTP connection to replace fallbacks in real-time.
 
 ```
@@ -31,7 +31,7 @@ Here is a complete example of a product detail page containing fast data (produc
 
 These components execute data fetches directly on the server:
 
-```tsx
+```js
 // Reviews.tsx (Server Component — Takes 2 seconds)
 import { db } from '@/lib/db';
 
@@ -71,7 +71,7 @@ export async function Recommendations({ category }: { category: string }) {
 
 By wrapping slow Server Components in `<Suspense>`, we tell React **not to block the entire page render**.
 
-```tsx
+```js
 // ProductPage.tsx (Server Component)
 import { Suspense } from 'react';
 import { Reviews } from './Reviews';
@@ -130,7 +130,6 @@ The server immediately sends the static shell HTML along with placeholder templa
   <div id="S:1"><div class="skeleton">⏳ Loading Reviews...</div></div>
   <div id="S:2"><div class="skeleton">⏳ Loading Recommendations...</div></div>
 </main>
-
 ```
 
 ### Step 2: Second Chunk (Time: 2000ms)
@@ -147,9 +146,8 @@ When `Reviews` finishes fetching on the server, React pushes a new HTML snippet 
 </div>
 <script>
   // Inlined React runtime replaces skeleton S:1 with content B:1
-  $RC('S:1', 'B:1');
+  $RC("S:1", "B:1");
 </script>
-
 ```
 
 ### Step 3: Final Chunk (Time: 3500ms)
@@ -161,8 +159,9 @@ When `Recommendations` finishes, the server streams the last chunk and closes th
 <div hidden id="B:2">
   <div class="recommendations">...</div>
 </div>
-<script>$RC('S:2', 'B:2');</script>
-
+<script>
+  $RC("S:2", "B:2");
+</script>
 ```
 
 ---

@@ -2,17 +2,13 @@
 
 Required for accessibility.
 
-```jsx
+```js
 <video controls>
-
   {videoUrl}
-
   captions.vtt
-
 </video>
 ```
 
 Screen readers and deaf users can access the content.
 
-***
-
+---

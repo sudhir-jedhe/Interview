@@ -148,7 +148,7 @@ export default Example;
 ];
 ```
 
-****************
+---
 
 This is a good Senior React machine-coding question. It tests **batch processing, Promise.all, sequential execution, timers, useEffect cleanup, and asynchronous lifecycle management**.
 
@@ -194,8 +194,7 @@ This implementation provides:
 - Requests can be cancelled on unmount.
 - React Strict Mode is handled through effect cleanup.
 
-```jsx
-
+```js
 import React, { useEffect, useState } from "react";
 
 // Simulated API request
@@ -211,7 +210,7 @@ const asyncTask = (id, signal) => {
         clearTimeout(timer);
         reject(new DOMException("Aborted", "AbortError"));
       },
-      { once: true }
+      { once: true },
     );
 
     if (signal?.aborted) {
@@ -237,10 +236,7 @@ const Example = () => {
   const [batchIndex, setBatchIndex] = useState(0);
   const [status, setStatus] = useState("Waiting");
 
-  const apiIds = Array.from(
-    { length: 20 },
-    (_, index) => index + 1
-  );
+  const apiIds = Array.from({ length: 20 }, (_, index) => index + 1);
 
   const batches = chop(apiIds, 5);
 
@@ -255,9 +251,7 @@ const Example = () => {
         const currentBatch = batches[batchIndex];
 
         const response = await Promise.all(
-          currentBatch.map((id) =>
-            asyncTask(id, controller.signal)
-          )
+          currentBatch.map((id) => asyncTask(id, controller.signal)),
         );
 
         if (controller.signal.aborted) return;
@@ -310,7 +304,6 @@ const Example = () => {
 };
 
 export default Example;
-
 ```
 
 **One important limitation of this example:** It resets the batch index but retains previous results. Also, the final batch's completion causes the next cycle to wait another five seconds, which matches the interpretation that every new cycle starts with a five-second delay.
@@ -324,6 +317,7 @@ export default Example;
    5-second wait
 
    No API calls execute during this period.
+
 2. **Batch 1**
 
    Parallel execution
@@ -331,21 +325,25 @@ export default Example;
    `1, 2, 3, 4, 5`
 
    All five execute concurrently.
+
 3. **Batch 2**
 
    `6, 7, 8, 9, 10`
 
    Starts after batch 1 completes.
+
 4. **Batch 3**
 
    `11, 12, 13, 14, 15`
 
    Starts after batch 2 completes.
+
 5. **Batch 4**
 
    `16, 17, 18, 19, 20`
 
    Starts after batch 3 completes.
+
 6. **Reset**
 
    Repeat cycle
@@ -383,9 +381,7 @@ Alternative:
 
 ```javascript
 const response = await Promise.allSettled(
-  currentBatch.map((id) =>
-    asyncTask(id, controller.signal)
-  )
+  currentBatch.map((id) => asyncTask(id, controller.signal)),
 );
 ```
 
@@ -410,7 +406,7 @@ For actual HTTP requests:
 
 ```javascript
 const response = await fetch(`/api/data/${id}`, {
-  signal: controller.signal
+  signal: controller.signal,
 });
 ```
 

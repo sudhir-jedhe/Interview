@@ -2,7 +2,7 @@ You only need to implement the two TODOs.
 
 > **Solution:**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const OMITTED_WORDS = ["a", "the", "and", "or", "but"];
@@ -31,12 +31,7 @@ function WordOmitter() {
 
     return inputText
       .split(/\s+/)
-      .filter(
-        (word) =>
-          !OMITTED_WORDS.includes(
-            word.toLowerCase()
-          )
-      )
+      .filter((word) => !OMITTED_WORDS.includes(word.toLowerCase()))
       .join(" ");
   };
 
@@ -50,19 +45,11 @@ function WordOmitter() {
       />
 
       <div>
-        <button
-          onClick={toggleOmitWords}
-          data-testid="action-btn"
-        >
-          {omitWords
-            ? "Show All Words"
-            : "Omit Words"}
+        <button onClick={toggleOmitWords} data-testid="action-btn">
+          {omitWords ? "Show All Words" : "Omit Words"}
         </button>
 
-        <button
-          onClick={clearFields}
-          data-testid="clear-btn"
-        >
+        <button onClick={clearFields} data-testid="clear-btn">
           Clear
         </button>
       </div>
@@ -70,9 +57,7 @@ function WordOmitter() {
       <div>
         <h2>Output:</h2>
 
-        <p data-testid="output-text">
-          {getProcessedText()}
-        </p>
+        <p data-testid="output-text">{getProcessedText()}</p>
       </div>
     </div>
   );

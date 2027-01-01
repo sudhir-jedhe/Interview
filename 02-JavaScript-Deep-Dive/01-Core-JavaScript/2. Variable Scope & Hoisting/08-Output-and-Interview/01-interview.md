@@ -9,10 +9,9 @@ When the JavaScript engine compiles your code, it allocates memory for `var` dec
 ```javascript
 console.log(greeting); // Output: undefined
 
-var greeting = 'Hello, JavaScript!';
+var greeting = "Hello, JavaScript!";
 
 console.log(greeting); // Output: "Hello, JavaScript!"
-
 ```
 
 #### How the engine interprets it
@@ -20,9 +19,8 @@ console.log(greeting); // Output: "Hello, JavaScript!"
 ```javascript
 var greeting; // Hoisted & initialized with undefined
 console.log(greeting);
-greeting = 'Hello, JavaScript!';
+greeting = "Hello, JavaScript!";
 console.log(greeting);
-
 ```
 
 ---
@@ -34,8 +32,7 @@ Variables declared with `let` and `const` are hoisted to the top of their enclos
 ```javascript
 console.log(username); // Throws ReferenceError: Cannot access 'username' before initialization
 
-let username = 'Sudhir';
-
+let username = "Sudhir";
 ```
 
 ---
@@ -52,7 +49,6 @@ console.log(result); // Output: 180
 function calculateTax(amount) {
   return amount * 0.18;
 }
-
 ```
 
 ---
@@ -71,7 +67,6 @@ try {
 var sum = function (a, b) {
   return a + b;
 };
-
 ```
 
 ---
@@ -81,18 +76,17 @@ var sum = function (a, b) {
 When a local `var` uses the same identifier as a global variable, the local `var` declaration is hoisted to the top of the function scope and initialized to `undefined`. During execution prior to assignment, reads of that variable resolve to the local `undefined` rather than falling back to the global value.
 
 ```javascript
-var mode = 'DARK';
+var mode = "DARK";
 
 function setMode() {
   // Local 'mode' is hoisted to top of function, hiding global 'mode'
   console.log(mode); // Output: undefined (NOT "DARK")
 
-  var mode = 'LIGHT';
+  var mode = "LIGHT";
   console.log(mode); // Output: "LIGHT"
 }
 
 setMode();
-
 ```
 
 ---
@@ -114,7 +108,6 @@ try {
 } catch (error) {
   console.error(error.message);
 }
-
 ```
 
 ---
@@ -129,7 +122,6 @@ console.log(typeof age); // Output: "undefined"
 var age = 30;
 
 console.log(typeof age); // Output: "number"
-
 ```
 
 ---
@@ -147,7 +139,6 @@ try {
 }
 
 let score = 100;
-
 ```
 
 ---
@@ -163,7 +154,6 @@ if (true) {
 
 // 'isMember' leaks outside the if block!
 console.log(isMember); // Output: true
-
 ```
 
 ---
@@ -183,7 +173,6 @@ try {
 } catch (error) {
   console.error(error.message);
 }
-
 ```
 
 ---
@@ -193,19 +182,18 @@ try {
 JavaScript uses **lexical scope resolution**. When a variable is accessed inside a function, JS checks the immediate local scope first. If a local `var` with that name exists anywhere in the function, it is hoisted to the top, occupying the local binding. Scope lookup stops at the local level and never reaches the global outer scope.
 
 ```javascript
-var token = 'GLOBAL_123';
+var token = "GLOBAL_123";
 
 function authenticate() {
   // Local 'token' is hoisted here as 'var token = undefined;'
   // JS finds 'token' in local scope, so it does NOT look up to global.
   if (!token) {
-    console.log('Token is currently:', token); // Output: "Token is currently: undefined"
+    console.log("Token is currently:", token); // Output: "Token is currently: undefined"
   }
-  var token = 'LOCAL_456';
+  var token = "LOCAL_456";
 }
 
 authenticate();
-
 ```
 
 ---
@@ -218,13 +206,12 @@ When multiple function declarations share the exact same identifier in the same 
 render(); // Output: "Render Version 2"
 
 function render() {
-  console.log('Render Version 1');
+  console.log("Render Version 1");
 }
 
 function render() {
-  console.log('Render Version 2'); // Overwrites Version 1 during hoisting
+  console.log("Render Version 2"); // Overwrites Version 1 during hoisting
 }
-
 ```
 
 ---
@@ -236,14 +223,13 @@ During the Creation Phase, **function declarations are hoisted before variable d
 ```javascript
 console.log(typeof item); // Output: "function" (Function declaration wins during creation)
 
-var item = 'Shirt'; // Execution Phase: 'item' is reassigned to a string
+var item = "Shirt"; // Execution Phase: 'item' is reassigned to a string
 
 console.log(typeof item); // Output: "string"
 
 function item() {
-  return 'I am a function';
+  return "I am a function";
 }
-
 ```
 
 ---
@@ -257,7 +243,7 @@ function parentFunction() {
   console.log(nestedFunction()); // Output: "Inside nested function"
 
   function nestedFunction() {
-    return 'Inside nested function';
+    return "Inside nested function";
   }
 }
 
@@ -268,21 +254,20 @@ try {
 } catch (error) {
   console.error(error.message);
 }
-
 ```
 
 ---
 
 ### 15. How is a function expression different from a function declaration?
 
-* **Function Declaration:** Fully hoisted (both identifier and body). Can be invoked before its appearance in code.
-* **Function Expression:** Only the variable container is hoisted (as `undefined` for `var` or uninitialized TDZ for `let`/`const`). The function assignment occurs strictly when execution reaches that line.
+- **Function Declaration:** Fully hoisted (both identifier and body). Can be invoked before its appearance in code.
+- **Function Expression:** Only the variable container is hoisted (as `undefined` for `var` or uninitialized TDZ for `let`/`const`). The function assignment occurs strictly when execution reaches that line.
 
 ```javascript
 // Declaration
 console.log(declaredFn()); // Output: "I am declared"
 function declaredFn() {
-  return 'I am declared';
+  return "I am declared";
 }
 
 // Expression
@@ -293,9 +278,8 @@ try {
 }
 
 var expressedFn = function () {
-  return 'I am expressed';
+  return "I am expressed";
 };
-
 ```
 
 ---
@@ -306,11 +290,10 @@ var expressedFn = function () {
 
 ```javascript
 {
-  var blockVariable = 'Leaked outside block';
+  var blockVariable = "Leaked outside block";
 }
 
 console.log(blockVariable); // Output: "Leaked outside block"
-
 ```
 
 ---
@@ -323,13 +306,12 @@ It fails because of the **Temporal Dead Zone (TDZ)** design choice in ECMAScript
 function tdzDemo() {
   // --- TDZ Starts for 'status' ---
   // console.log(status); // ReferenceError
-  
-  let status = 'ACTIVE'; // --- TDZ Ends for 'status' ---
+
+  let status = "ACTIVE"; // --- TDZ Ends for 'status' ---
   console.log(status); // Output: "ACTIVE"
 }
 
 tdzDemo();
-
 ```
 
 ---
@@ -343,15 +325,14 @@ tdzDemo();
 var config; // Ignored in creation phase because function 'config' exists
 
 function config() {
-  return 'App Config';
+  return "App Config";
 }
 
 console.log(typeof config); // Output: "function"
 
-config = { env: 'production' }; // Reassigned during execution
+config = { env: "production" }; // Reassigned during execution
 
 console.log(typeof config); // Output: "object"
-
 ```
 
 ---
@@ -360,8 +341,8 @@ console.log(typeof config); // Output: "object"
 
 **No.** Arrow functions are syntactically function expressions assigned to variables (`const`, `let`, or `var`). They follow the exact hoisting rules of their variable declaration type:
 
-* If declared with `var`: Hoisted as `undefined` (invoking causes `TypeError`).
-* If declared with `let`/`const`: Hoisted into the TDZ (invoking causes `ReferenceError`).
+- If declared with `var`: Hoisted as `undefined` (invoking causes `TypeError`).
+- If declared with `let`/`const`: Hoisted into the TDZ (invoking causes `ReferenceError`).
 
 ```javascript
 try {
@@ -371,9 +352,8 @@ try {
 }
 
 var arrowFn = () => {
-  return 'Arrow function response';
+  return "Arrow function response";
 };
-
 ```
 
 ---
@@ -383,20 +363,19 @@ var arrowFn = () => {
 An **Immediately Invoked Function Expression (IIFE)** creates a completely isolated, new execution context. If a variable inside the IIFE shares a name with a global variable, the local variable is hoisted to the top of the IIFE scope as `undefined`, temporarily shadowing the global variable within that IIFE.
 
 ```javascript
-var theme = 'DARK_THEME';
+var theme = "DARK_THEME";
 
 (function () {
   // Local 'theme' hoisted to top of IIFE scope as undefined
-  console.log('Inside IIFE (before declaration):', theme); // Output: undefined
+  console.log("Inside IIFE (before declaration):", theme); // Output: undefined
 
-  var theme = 'LIGHT_THEME';
+  var theme = "LIGHT_THEME";
 
-  console.log('Inside IIFE (after declaration):', theme); // Output: "LIGHT_THEME"
+  console.log("Inside IIFE (after declaration):", theme); // Output: "LIGHT_THEME"
 })();
 
 // Global scope remains untouched
-console.log('Global Scope:', theme); // Output: "DARK_THEME"
-
+console.log("Global Scope:", theme); // Output: "DARK_THEME"
 ```
 
 ---
@@ -412,7 +391,7 @@ console.log('Global Scope:', theme); // Output: "DARK_THEME"
 | **Function Expression (`var`)**    | Yes      | `undefined`         | Function / Global | `TypeError`                   |
 | **Arrow Function (`let`/`const`)** | Yes      | Uninitialized (TDZ) | Block             | `ReferenceError`              |
 
-*********************
+---
 
 # **2.10 Interview – JavaScript Hoisting and Scope: 20 Questions**
 
@@ -478,7 +457,7 @@ function calculate() {
 }
 
 console.log(typeof calculate); // "number"
-console.log(calculate);        // 100
+console.log(calculate); // 100
 ```
 
 **Explanation:**
@@ -510,9 +489,9 @@ var expression = function () {
 
 **Explanation:**
 
-* Function declaration: initialized during declaration instantiation.
-* Function expression: assigned only when execution reaches the assignment.
-* Before assignment, `expression` contains `undefined`.
+- Function declaration: initialized during declaration instantiation.
+- Function expression: assigned only when execution reaches the assignment.
+- Before assignment, `expression` contains `undefined`.
 
 ### **Scenario 3: **`let`** shadowing and TDZ**
 
@@ -557,8 +536,8 @@ test();
 
 **Explanation:**
 
-* `a` belongs to the function scope.
-* `b` belongs to the `if` block's lexical scope.
+- `a` belongs to the function scope.
+- `b` belongs to the `if` block's lexical scope.
 
 ### **Scenario 5: **`typeof`** and TDZ**
 
@@ -576,9 +555,9 @@ let user = "Sudhir";
 
 Remember:
 
-* Undeclared identifier: `typeof` returns `"undefined"`.
-* Declared `var` before assignment: `typeof` returns `"undefined"`.
-* Lexical binding in TDZ: `typeof` throws `ReferenceError`.
+- Undeclared identifier: `typeof` returns `"undefined"`.
+- Declared `var` before assignment: `typeof` returns `"undefined"`.
+- Lexical binding in TDZ: `typeof` throws `ReferenceError`.
 
 ### **Scenario 6: Function declaration inside a block**
 
@@ -668,7 +647,7 @@ function UserProfile() {
 
 ### **Scenario 2: Why does this event handler fail?**
 
-```jsx
+```js
 function ProductList() {
   handleClick();
 
@@ -684,7 +663,7 @@ function ProductList() {
 
 Correct implementation:
 
-```jsx
+```js
 function ProductList() {
   const handleClick = () => {
     console.log("Product clicked");
@@ -750,8 +729,8 @@ No. Hoisting is a conceptual explanation of declaration instantiation. JavaScrip
 
 The variable declaration is hoisted, but the function value is assigned during execution. The result depends on the declaration type:
 
-* `var`: initialized to `undefined`.
-* `let` / `const`: uninitialized during TDZ.
+- `var`: initialized to `undefined`.
+- `let` / `const`: uninitialized during TDZ.
 
 **Q4. Can we access a variable before declaration using **`typeof`**?**
 
@@ -763,7 +742,7 @@ No. `const` prevents reassignment of the binding, not mutation of the referenced
 
 ```js
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 user.name = "Developer"; // Allowed
@@ -781,10 +760,10 @@ Within its scope, ordinary function declarations are generally initialized durin
 
 **Q8. What is the difference between scope and execution context?**
 
-* Scope determines where a variable can be accessed.
-* Execution context represents the runtime evaluation state of code.
-* Lexical environments hold bindings and references to outer environments.
-* The call stack tracks active execution contexts.
+- Scope determines where a variable can be accessed.
+- Execution context represents the runtime evaluation state of code.
+- Lexical environments hold bindings and references to outer environments.
+- The call stack tracks active execution contexts.
 
 ## **6. Final revision cheat sheet**
 

@@ -18,35 +18,39 @@ A single `useState` object holds all fields across all steps (`{ name: '', email
 
 ## Solution
 
-```jsx
+```js
 const STEPS = [
-  { id: 'account', title: 'Account', fields: ['name', 'email'] },
-  { id: 'plan', title: 'Plan', fields: ['plan'] },
-  { id: 'review', title: 'Review', fields: [] },
+  { id: "account", title: "Account", fields: ["name", "email"] },
+  { id: "plan", title: "Plan", fields: ["plan"] },
+  { id: "review", title: "Review", fields: [] },
 ];
 
 function FormWizard({ onSubmit }) {
   const [stepIndex, setStepIndex] = React.useState(0);
-  const [formData, setFormData] = React.useState({ name: '', email: '', plan: '' });
+  const [formData, setFormData] = React.useState({
+    name: "",
+    email: "",
+    plan: "",
+  });
 
   const currentStep = STEPS[stepIndex];
   const isLastStep = stepIndex === STEPS.length - 1;
 
   function updateField(field, value) {
-    setFormData(prev => ({ ...prev, [field]: value })); // immutable update, single source of truth
+    setFormData((prev) => ({ ...prev, [field]: value })); // immutable update, single source of truth
   }
 
   function isStepValid(step) {
-    return step.fields.every(field => formData[field].trim() !== '');
+    return step.fields.every((field) => formData[field].trim() !== "");
   }
 
   function handleNext() {
     if (!isStepValid(currentStep)) return; // block advancing on invalid step
-    setStepIndex(prev => Math.min(prev + 1, STEPS.length - 1));
+    setStepIndex((prev) => Math.min(prev + 1, STEPS.length - 1));
   }
 
   function handleBack() {
-    setStepIndex(prev => Math.max(prev - 1, 0)); // always allowed, no validation
+    setStepIndex((prev) => Math.max(prev - 1, 0)); // always allowed, no validation
   }
 
   function handleSubmit() {
@@ -55,32 +59,37 @@ function FormWizard({ onSubmit }) {
 
   return (
     <div>
-      <h2>Step {stepIndex + 1} of {STEPS.length}: {currentStep.title}</h2>
+      <h2>
+        Step {stepIndex + 1} of {STEPS.length}: {currentStep.title}
+      </h2>
 
-      {currentStep.id === 'account' && (
+      {currentStep.id === "account" && (
         <>
           <input
             placeholder="Name"
             value={formData.name}
-            onChange={e => updateField('name', e.target.value)}
+            onChange={(e) => updateField("name", e.target.value)}
           />
           <input
             placeholder="Email"
             value={formData.email}
-            onChange={e => updateField('email', e.target.value)}
+            onChange={(e) => updateField("email", e.target.value)}
           />
         </>
       )}
 
-      {currentStep.id === 'plan' && (
-        <select value={formData.plan} onChange={e => updateField('plan', e.target.value)}>
+      {currentStep.id === "plan" && (
+        <select
+          value={formData.plan}
+          onChange={(e) => updateField("plan", e.target.value)}
+        >
           <option value="">Select a plan…</option>
           <option value="basic">Basic</option>
           <option value="pro">Pro</option>
         </select>
       )}
 
-      {currentStep.id === 'review' && (
+      {currentStep.id === "review" && (
         <pre>{JSON.stringify(formData, null, 2)}</pre>
       )}
 

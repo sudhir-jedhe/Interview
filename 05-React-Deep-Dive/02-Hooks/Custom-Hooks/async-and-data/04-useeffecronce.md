@@ -1,6 +1,6 @@
 To call a loading function **only once when the component mounts**, use `useEffect` with an **empty dependency array (`[]`)**.
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function UserList() {
@@ -19,7 +19,7 @@ function UserList() {
 
 ### Real-world example
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 function Dashboard() {
@@ -52,7 +52,7 @@ In **React Strict Mode (development only)**, `useEffect` may appear to run twice
 
 If you need to guarantee a function executes only once even in Strict Mode, you can use `useRef`:
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function App() {

@@ -8,8 +8,8 @@ It is the cornerstone of React's concurrent architecture, seamlessly handling as
 
 ### `<Suspense fallback="{<Loading"/>}>...</Suspense>`
 
-* **`fallback`**: A React node (like a loading spinner, placeholder card, or skeleton screen) to display while the children are suspended.
-* **`children`**: The component tree that you want to render. If any component inside this tree throws a Promise (suspends), React will pause rendering and display the fallback instead.
+- **`fallback`**: A React node (like a loading spinner, placeholder card, or skeleton screen) to display while the children are suspended.
+- **`children`**: The component tree that you want to render. If any component inside this tree throws a Promise (suspends), React will pause rendering and display the fallback instead.
 
 ---
 
@@ -29,10 +29,10 @@ A component "suspends" when it is not yet ready to render. Currently, three main
 
 Wrap any asynchronous or lazy-loaded component in `<Suspense>` to automatically swap it out for a fallback until it resolves.
 
-```jsx
-import { lazy, Suspense } from 'react';
+```js
+import { lazy, Suspense } from "react";
 
-const HeavyDashboard = lazy(() => import('./HeavyDashboard'));
+const HeavyDashboard = lazy(() => import("./HeavyDashboard"));
 
 function App() {
   return (
@@ -41,7 +41,6 @@ function App() {
     </Suspense>
   );
 }
-
 ```
 
 ### Revealing content together at once
@@ -52,14 +51,13 @@ If you place multiple components inside a **single** Suspense boundary, React wi
 
 If you nest multiple Suspense boundaries, React will stream and reveal them independently. The outer shell appears instantly, and inner sections fill in as their specific data resolves.
 
-```jsx
+```js
 <Suspense fallback={<PageSkeleton />}>
   <Sidebar />
   <Suspense fallback={<FeedSkeleton />}>
     <Feed />
   </Suspense>
 </Suspense>
-
 ```
 
 ### Showing stale content while fresh content is loading
@@ -76,5 +74,5 @@ Once a Suspense boundary has successfully resolved and shown its content, subseq
 
 ### How do I prevent the UI from being replaced by a fallback during an update?
 
-* **Cause:** If you update state or navigate in a way that triggers a Suspense boundary *after* initial mount, React might unmount the content and show the fallback spinner again.
-* **Fix:** Wrap your state update or navigation logic in `startTransition()` (from `useTransition`). Transitions tell React that the update is non-urgent, instructing it to keep the current UI on screen until the new data is fully ready, entirely skipping the fallback flash.
+- **Cause:** If you update state or navigate in a way that triggers a Suspense boundary _after_ initial mount, React might unmount the content and show the fallback spinner again.
+- **Fix:** Wrap your state update or navigation logic in `startTransition()` (from `useTransition`). Transitions tell React that the update is non-urgent, instructing it to keep the current UI on screen until the new data is fully ready, entirely skipping the fallback flash.

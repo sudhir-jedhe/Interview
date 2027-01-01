@@ -150,7 +150,7 @@ src/
 
 This is a fake API simulation. In production, replace this with Axios/fetch API calls.
 
-```jsx
+```js
 const MOCK_COMMENTS = Array.from({ length: 50 }, (_, index) => ({
   id: String(index + 1),
   text: `This is comment number ${index + 1}`,
@@ -207,7 +207,7 @@ export async function fetchCommentsByCursor({
 
 This is the reusable custom hook.
 
-```jsx
+```js
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export function useInfiniteCursorScroll({
@@ -349,7 +349,7 @@ export function useInfiniteCursorScroll({
 
 ## `src/components/CommentFeed.jsx`
 
-```jsx
+```js
 import { useInfiniteCursorScroll } from "../hooks/useInfiniteCursorScroll";
 import { fetchCommentsByCursor } from "../api/commentsApi";
 
@@ -426,7 +426,7 @@ export default function CommentFeed() {
 
 ## `src/App.jsx`
 
-```jsx
+```js
 import CommentFeed from "./components/CommentFeed";
 import "./styles.css";
 
@@ -548,7 +548,7 @@ body {
 
 The hook exposes:
 
-```jsx
+```js
 {
   (items,
     isLoading,
@@ -563,7 +563,7 @@ The hook exposes:
 
 The important part is this:
 
-```jsx
+```js
 ref={isLastItem ? lastElementRef : null}
 ```
 
@@ -667,7 +667,7 @@ For your previous infinite nested comments system, use the same hook inside `Com
 
 Example:
 
-```jsx
+```js
 const {
   items: replies,
   isLoading,
@@ -687,7 +687,7 @@ const {
 
 Then render replies:
 
-```jsx
+```js
 {
   replies.map((reply, index) => {
     const isLastReply = index === replies.length - 1;
@@ -709,7 +709,7 @@ For recursive components, you may need `forwardRef`.
 
 # 11. `forwardRef` Version for Recursive CommentNode
 
-```jsx
+```js
 import { forwardRef } from "react";
 
 const CommentNode = forwardRef(function CommentNode({ comment }, ref) {
@@ -815,7 +815,7 @@ Loading/error state management
 
 # 13. React Query Alternative
 
-```jsx
+```js
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 function useCommentsInfiniteQuery() {
@@ -834,7 +834,7 @@ function useCommentsInfiniteQuery() {
 
 Usage:
 
-```jsx
+```js
 const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
   useCommentsInfiniteQuery();
 
@@ -899,7 +899,7 @@ export async function fetchPosts({ cursor, limit, signal }) {
 
 ## Component
 
-```jsx
+```js
 import { useInfiniteCursorScroll } from "../hooks/useInfiniteCursorScroll";
 import { fetchPosts } from "../api/postsApi";
 
@@ -1097,7 +1097,7 @@ setTimeout(() => {
 
 Even with auto retry, users should retry manually.
 
-```jsx
+```js
 {
   error && (
     <div className="error-box">
@@ -1167,7 +1167,7 @@ Entire list rerenders
 
 ---
 
-```jsx
+```js
 const PostCard = React.memo(function PostCard({ post }) {
   return (
     <div>
@@ -1181,7 +1181,7 @@ const PostCard = React.memo(function PostCard({ post }) {
 
 ## Optimisation 2: Stable Functions
 
-```jsx
+```js
 const handleClick = useCallback(() => {
   doSomething();
 }, []);
@@ -1214,7 +1214,7 @@ npm install react-window
 
 Example:
 
-```jsx
+```js
 import { FixedSizeList } from "react-window";
 ```
 
@@ -1442,7 +1442,7 @@ This:
 
 Create a reusable retry helper:
 
-```jsx
+```js
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -1452,7 +1452,7 @@ function sleep(ms) {
 
 # Generic Exponential Backoff Function
 
-```jsx
+```js
 async function retryWithBackoff(apiCall, maxRetries = 3) {
   let retries = 0;
 
@@ -1493,7 +1493,7 @@ retries = 3 => 8000ms
 
 Current code:
 
-```jsx
+```js
 const response = await fetchData({
   cursor,
   limit,
@@ -1503,7 +1503,7 @@ const response = await fetchData({
 
 Replace with:
 
-```jsx
+```js
 const response = await retryWithBackoff(
   () =>
     fetchData({
@@ -1519,7 +1519,7 @@ const response = await retryWithBackoff(
 
 # Production Version With AbortController Support
 
-```jsx
+```js
 async function retryWithBackoff(
   apiCall,
   { retries = 3, baseDelay = 1000, signal } = {},
@@ -1556,7 +1556,7 @@ async function retryWithBackoff(
 
 # Full Hook Example
 
-```jsx
+```js
 const loadMore = useCallback(async () => {
   if (isLoading || !hasMore) {
     return;
@@ -1603,19 +1603,19 @@ const loadMore = useCallback(async () => {
 
 # Add Retry Count To UI
 
-```jsx
+```js
 const [retryAttempt, setRetryAttempt] = useState(0);
 ```
 
 Inside retry logic:
 
-```jsx
+```js
 setRetryAttempt(attempt + 1);
 ```
 
 Display:
 
-```jsx
+```js
 {
   retryAttempt > 0 && <p>Retrying... Attempt {retryAttempt}</p>;
 }
@@ -1649,7 +1649,7 @@ User C → 1340ms
 
 ## Jitter Formula
 
-```jsx
+```js
 const delay = baseDelay * Math.pow(2, attempt);
 
 const jitter = Math.random() * 500;
@@ -1691,7 +1691,7 @@ Network Failure
 
 Example:
 
-```jsx
+```js
 const retryableStatusCodes = [429, 500, 502, 503, 504];
 
 if (error.response && !retryableStatusCodes.includes(error.response.status)) {
@@ -1721,7 +1721,7 @@ Below is the **full updated `useInfiniteCursorScroll` hook** with:
 
 # `src/hooks/useInfiniteCursorScroll.js`
 
-```jsx
+```js
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
@@ -2046,7 +2046,7 @@ export function useInfiniteCursorScroll({
 
 Your API function should throw errors properly so the hook can retry only the correct failures.
 
-```jsx
+```js
 export async function fetchPosts({ cursor, limit, signal }) {
   const queryParams = new URLSearchParams();
 
@@ -2086,7 +2086,7 @@ Expected response:
 
 # Example Component Usage
 
-```jsx
+```js
 import { useInfiniteCursorScroll } from "../hooks/useInfiniteCursorScroll";
 import { fetchPosts } from "../api/postsApi";
 
@@ -2180,7 +2180,7 @@ Show final error
 
 The delay is calculated here:
 
-```jsx
+```js
 const exponentialDelay = baseDelay * Math.pow(2, attempt);
 
 const jitterDelay = Math.floor(Math.random() * 500);
@@ -2265,7 +2265,7 @@ Dropdown Component
 
 # 3. State Design
 
-```jsx
+```js
 const [query, setQuery] = useState("");
 
 const [suggestions, setSuggestions] = useState([]);
@@ -2347,7 +2347,7 @@ Gets selected.
 
 ## Keyboard Handler
 
-```jsx
+```js
 function handleKeyDown(event) {
   switch (event.key) {
     case "ArrowDown":
@@ -2388,7 +2388,7 @@ function handleKeyDown(event) {
 
 # 5. Visual Highlight
 
-```jsx
+```js
 <li
   className={
     activeIndex === index
@@ -2447,7 +2447,7 @@ Wasteful.
 
 Store results.
 
-```jsx
+```js
 const cacheRef = useRef({});
 ```
 
@@ -2473,7 +2473,7 @@ const cacheRef = useRef({});
 
 ## Before API Call
 
-```jsx
+```js
 if (cacheRef.current[query]) {
   setSuggestions(cacheRef.current[query]);
 
@@ -2485,7 +2485,7 @@ if (cacheRef.current[query]) {
 
 ## After Response
 
-```jsx
+```js
 cacheRef.current[query] = response;
 ```
 
@@ -2515,7 +2515,7 @@ Modern applications maintain search history.
 
 ## Store Last Searches
 
-```jsx
+```js
 const [recentSearches, setRecentSearches] = useState([]);
 ```
 
@@ -2523,7 +2523,7 @@ const [recentSearches, setRecentSearches] = useState([]);
 
 ## Save On Select
 
-```jsx
+```js
 function saveRecentSearch(query) {
   setRecentSearches((prev) => {
     const unique = [query, ...prev.filter((item) => item !== query)];
@@ -2547,7 +2547,7 @@ Next
 
 Show when input is empty:
 
-```jsx
+```js
 {
   !query && recentSearches.map((search) => <li key={search}>{search}</li>);
 }
@@ -2563,7 +2563,7 @@ So searches survive refresh.
 
 ## Save
 
-```jsx
+```js
 useEffect(() => {
   localStorage.setItem("recent-searches", JSON.stringify(recentSearches));
 }, [recentSearches]);
@@ -2573,7 +2573,7 @@ useEffect(() => {
 
 ## Load
 
-```jsx
+```js
 useEffect(() => {
   const saved = localStorage.getItem("recent-searches");
 
@@ -2603,7 +2603,7 @@ Close Dropdown
 
 ## Create Ref
 
-```jsx
+```js
 const containerRef = useRef(null);
 ```
 
@@ -2611,7 +2611,7 @@ const containerRef = useRef(null);
 
 ## Detect Outside Click
 
-```jsx
+```js
 useEffect(() => {
   function handleOutsideClick(event) {
     if (containerRef.current && !containerRef.current.contains(event.target)) {
@@ -2631,7 +2631,7 @@ useEffect(() => {
 
 ## Attach Ref
 
-```jsx
+```js
 <div ref={containerRef}>
 ```
 
@@ -2692,7 +2692,7 @@ Old results overwrite new results.
 
 ## Fix With AbortController
 
-```jsx
+```js
 const abortRef = useRef(null);
 ```
 
@@ -2700,7 +2700,7 @@ const abortRef = useRef(null);
 
 Before new request:
 
-```jsx
+```js
 abortRef.current?.abort();
 ```
 
@@ -2708,7 +2708,7 @@ abortRef.current?.abort();
 
 Create new controller:
 
-```jsx
+```js
 const controller = new AbortController();
 
 abortRef.current = controller;
@@ -2718,7 +2718,7 @@ abortRef.current = controller;
 
 API Call:
 
-```jsx
+```js
 fetch(url, {
   signal: controller.signal,
 });
@@ -2764,19 +2764,19 @@ Results    API Call
 
 Input:
 
-```jsx
+```js
 <input role="combobox" aria-expanded={isOpen} aria-autocomplete="list" />
 ```
 
 Dropdown:
 
-```jsx
+```js
 <ul role="listbox">
 ```
 
 Option:
 
-```jsx
+```js
 <li role="option">
 ```
 
@@ -2788,7 +2788,7 @@ This improves screen reader support.
 
 ### 1. Debouncing
 
-```jsx
+```js
 useDebounce(query, 300);
 ```
 
@@ -2798,7 +2798,7 @@ Reduce API calls.
 
 ### 2. Request Cancellation
 
-```jsx
+```js
 AbortController;
 ```
 
@@ -2808,7 +2808,7 @@ Prevent stale data.
 
 ### 3. Cache
 
-```jsx
+```js
 cacheRef.current;
 ```
 
@@ -2818,7 +2818,7 @@ O(1) lookup.
 
 ### 4. Memoized Components
 
-```jsx
+```js
 React.memo();
 ```
 
@@ -2894,7 +2894,7 @@ Prevent race conditions.
 
 ## Why use refs for cache?
 
-```jsx
+```js
 useRef();
 ```
 
@@ -3040,7 +3040,7 @@ Interview tip:
 
 Before writing code think about states.
 
-```jsx
+```js
 const [query, setQuery] = useState("");
 
 const [suggestions, setSuggestions] = useState([]);
@@ -3229,7 +3229,7 @@ we get:
 
 After debounce:
 
-```jsx
+```js
 GET /search?q=react
 ```
 
@@ -3294,7 +3294,7 @@ AbortController
 
 Before new request:
 
-```jsx
+```js
 abortController.abort();
 ```
 
@@ -3302,7 +3302,7 @@ Cancel previous request.
 
 Start new request.
 
-```jsx
+```js
 const controller = new AbortController();
 ```
 
@@ -3362,7 +3362,7 @@ Instant response.
 
 ### Cache Structure
 
-```jsx
+```js
 const cacheRef = useRef({});
 ```
 
@@ -3408,7 +3408,7 @@ Netflix
 
 Store latest searches:
 
-```jsx
+```js
 ["React", "Redux", "TypeScript"];
 ```
 
@@ -3434,7 +3434,7 @@ TypeScript
 
 Persist using:
 
-```jsx
+```js
 localStorage;
 ```
 
@@ -3446,7 +3446,7 @@ So searches survive refresh.
 
 When suggestions arrive:
 
-```jsx
+```js
 <ul>
   <li>React</li>
   <li>Redux</li>
@@ -3509,7 +3509,7 @@ React Query
 
 Implementation:
 
-```jsx
+```js
 setActiveIndex((prev) => Math.min(prev + 1, suggestions.length - 1));
 ```
 
@@ -3519,7 +3519,7 @@ setActiveIndex((prev) => Math.min(prev + 1, suggestions.length - 1));
 
 Move upward.
 
-```jsx
+```js
 setActiveIndex((prev) => Math.max(prev - 1, 0));
 ```
 
@@ -3610,7 +3610,7 @@ Hide Dropdown
 
 Create ref.
 
-```jsx
+```js
 const containerRef = useRef(null);
 ```
 
@@ -3618,7 +3618,7 @@ const containerRef = useRef(null);
 
 Add event listener.
 
-```jsx
+```js
 document.addEventListener("mousedown", handleClick);
 ```
 
@@ -3626,7 +3626,7 @@ document.addEventListener("mousedown", handleClick);
 
 Check:
 
-```jsx
+```js
 containerRef.current.contains(event.target);
 ```
 
@@ -3634,7 +3634,7 @@ containerRef.current.contains(event.target);
 
 If false:
 
-```jsx
+```js
 setIsOpen(false);
 ```
 
@@ -3661,7 +3661,7 @@ Senior-level discussion.
 
 Input:
 
-```jsx
+```js
 <input role="combobox" aria-expanded={isOpen} aria-autocomplete="list" />
 ```
 
@@ -3669,7 +3669,7 @@ Input:
 
 List:
 
-```jsx
+```js
 <ul role="listbox">
 ```
 
@@ -3677,7 +3677,7 @@ List:
 
 Items:
 
-```jsx
+```js
 <li role="option">
 ```
 
@@ -3727,7 +3727,7 @@ lookup.
 
 Avoid rerendering suggestion rows.
 
-```jsx
+```js
 export default React.memo(SuggestionItem);
 ```
 
@@ -3737,7 +3737,7 @@ export default React.memo(SuggestionItem);
 
 Avoid recreating handlers.
 
-```jsx
+```js
 const handleSelect =
  useCallback(...)
 ```
@@ -3852,7 +3852,7 @@ src/
 
 ## api/searchApi.js
 
-```jsx
+```js
 const DATA = [
   "React",
   "Redux",
@@ -3895,7 +3895,7 @@ export async function searchProducts(query, signal) {
 
 ## hooks/useDebounce.js
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 export function useDebounce(value, delay = 300) {
@@ -3919,7 +3919,7 @@ export function useDebounce(value, delay = 300) {
 
 ## hooks/useAutocomplete.js
 
-```jsx
+```js
 import { useState, useEffect, useRef } from "react";
 
 import { useDebounce } from "./useDebounce";
@@ -4042,7 +4042,7 @@ export function useAutocomplete() {
 
 ## components/SearchAutocomplete.jsx
 
-```jsx
+```js
 import { useRef, useEffect } from "react";
 
 import { useAutocomplete } from "../hooks/useAutocomplete";
@@ -4171,7 +4171,7 @@ export default function SearchAutocomplete() {
 
 ## App.jsx
 
-```jsx
+```js
 import SearchAutocomplete from "./components/SearchAutocomplete";
 
 import "./styles.css";
@@ -4315,7 +4315,7 @@ Support:
 
 # Updated `SearchAutocomplete.jsx` with Full ARIA Support
 
-```jsx
+```js
 import { useRef, useEffect } from "react";
 
 import { useAutocomplete } from "../hooks/useAutocomplete";
@@ -4514,7 +4514,7 @@ export default function SearchAutocomplete() {
 
 ## Input
 
-```jsx
+```js
 role = "combobox";
 ```
 
@@ -4529,7 +4529,7 @@ Combo box
 
 ## List
 
-```jsx
+```js
 role = "listbox";
 ```
 
@@ -4543,7 +4543,7 @@ Suggestions list
 
 ## Suggestion
 
-```jsx
+```js
 role = "option";
 ```
 
@@ -4553,7 +4553,7 @@ Each item becomes a selectable option.
 
 ## Active Item
 
-```jsx
+```js
 aria - activedescendant;
 ```
 
@@ -4571,7 +4571,7 @@ Redux
 
 Input:
 
-```jsx
+```js
 aria-activedescendant="option-1"
 ```
 
@@ -4585,7 +4585,7 @@ Redux selected
 
 ## Expanded State
 
-```jsx
+```js
 aria-expanded="true"
 ```
 
@@ -4597,7 +4597,7 @@ Expanded
 
 When dropdown closes:
 
-```jsx
+```js
 aria-expanded="false"
 ```
 
@@ -4605,7 +4605,7 @@ aria-expanded="false"
 
 ## Loading State
 
-```jsx
+```js
 role="status"
 aria-live="polite"
 ```
@@ -4622,7 +4622,7 @@ without interrupting the user.
 
 ## Error State
 
-```jsx
+```js
 role = "alert";
 ```
 

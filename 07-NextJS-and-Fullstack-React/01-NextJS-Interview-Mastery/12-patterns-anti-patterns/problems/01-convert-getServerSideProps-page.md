@@ -4,21 +4,21 @@
 
 Convert the following Pages Router page to an equivalent App Router Server Component, preserving identical behavior.
 
-```tsx
+```js
 // pages/orders/[id].tsx
 export async function getServerSideProps(context) {
   const { id } = context.params;
   const authHeader = context.req.headers.authorization;
 
   const res = await fetch(`https://api.example.com/orders/${id}`, {
-    headers: { Authorization: authHeader ?? '' },
+    headers: { Authorization: authHeader ?? "" },
   });
 
   if (res.status === 404) {
     return { notFound: true };
   }
   if (res.status === 401) {
-    return { redirect: { destination: '/login', permanent: false } };
+    return { redirect: { destination: "/login", permanent: false } };
   }
 
   const order = await res.json();

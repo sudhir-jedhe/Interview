@@ -44,9 +44,9 @@ Using native browser events (`CustomEvent`) is the most decoupled approach. It a
 // Auth Micro Frontend emits an event when user logs in
 export function loginUser(userData, token) {
   // Store auth token securely (or in memory)
-  sessionStorage.setItem('token', token);
+  sessionStorage.setItem("token", token);
 
-  const event = new CustomEvent('app:auth-change', {
+  const event = new CustomEvent("app:auth-change", {
     detail: {
       isAuthenticated: true,
       user: userData,
@@ -56,13 +56,12 @@ export function loginUser(userData, token) {
 
   window.dispatchEvent(event);
 }
-
 ```
 
 #### Subscriber (Header / Cart MFE in React)
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 export function HeaderUserProfile() {
   const [user, setUser] = useState(null);
@@ -74,16 +73,15 @@ export function HeaderUserProfile() {
       setUser(isAuthenticated ? user : null);
     };
 
-    window.addEventListener('app:auth-change', handleAuthChange);
+    window.addEventListener("app:auth-change", handleAuthChange);
 
     return () => {
-      window.removeEventListener('app:auth-change', handleAuthChange);
+      window.removeEventListener("app:auth-change", handleAuthChange);
     };
   }, []);
 
   return user ? <div>Welcome, {user.name}!</div> : <button>Login</button>;
 }
-
 ```
 
 ---
@@ -95,10 +93,10 @@ In a Shell + Remote architecture, the **Host App (Shell)** owns global applicati
 #### Defining the Shared Auth Store (`sharedStore.js` exposed by Host)
 
 ```javascript
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject } from "rxjs";
 
 // Initialize with stored state or default null
-const initialUser = JSON.parse(localStorage.getItem('user_profile') || 'null');
+const initialUser = JSON.parse(localStorage.getItem("user_profile") || "null");
 
 export const userSubject$ = new BehaviorSubject(initialUser);
 
@@ -109,23 +107,22 @@ export const authStore = {
   // Update user state across all MFE subscribers
   setUser: (user) => {
     if (user) {
-      localStorage.setItem('user_profile', JSON.stringify(user));
+      localStorage.setItem("user_profile", JSON.stringify(user));
     } else {
-      localStorage.removeItem('user_profile');
+      localStorage.removeItem("user_profile");
     }
     userSubject$.next(user);
   },
 
   getUser: () => userSubject$.getValue(),
 };
-
 ```
 
 #### Consuming in Remote MFE (React Custom Hook)
 
-```jsx
-import { useState, useEffect } from 'react';
-import { authStore } from 'hostApp/sharedStore'; // Imported via Module Federation
+```js
+import { useState, useEffect } from "react";
+import { authStore } from "hostApp/sharedStore"; // Imported via Module Federation
 
 export function useAuthUser() {
   const [user, setUser] = useState(authStore.getUser());
@@ -140,7 +137,6 @@ export function useAuthUser() {
 
   return { user, setUser: authStore.setUser };
 }
-
 ```
 
 ---
@@ -153,34 +149,32 @@ For persisting authentication tokens across page reloads and synchronizing state
 
 ```javascript
 export function setAuthToken(token) {
-  localStorage.setItem('auth_token', token);
+  localStorage.setItem("auth_token", token);
   // Manual dispatch for same-window sync (native 'storage' event fires across OTHER tabs)
-  window.dispatchEvent(new Event('storage'));
+  window.dispatchEvent(new Event("storage"));
 }
-
 ```
 
 #### Reading & Syncing Auth State in Any MFE
 
 ```javascript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useAuthToken() {
-  const [token, setToken] = useState(() => localStorage.getItem('auth_token'));
+  const [token, setToken] = useState(() => localStorage.getItem("auth_token"));
 
   useEffect(() => {
     const handleStorageChange = () => {
-      setToken(localStorage.getItem('auth_token'));
+      setToken(localStorage.getItem("auth_token"));
     };
 
     // Syncs across browser tabs
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
   }, []);
 
   return token;
 }
-
 ```
 
 ---
@@ -198,19 +192,18 @@ module.exports = {
     new ModuleFederationPlugin({
       shared: {
         react: { singleton: true },
-        'react-dom': { singleton: true },
-        './src/store/useAuthStore': { singleton: true }, // Ensures single store instance in memory
+        "react-dom": { singleton: true },
+        "./src/store/useAuthStore": { singleton: true }, // Ensures single store instance in memory
       },
     }),
   ],
 };
-
 ```
 
 #### Step 2: Create Zustand Shared Store (`useAuthStore.js`)
 
 ```javascript
-import { create } from 'zustand';
+import { create } from "zustand";
 
 export const useAuthStore = create((set) => ({
   user: null,
@@ -218,13 +211,12 @@ export const useAuthStore = create((set) => ({
   setAuth: (user, token) => set({ user, token }),
   logout: () => set({ user: null, token: null }),
 }));
-
 ```
 
 #### Step 3: Consume Seamlessly in Any MFE
 
-```jsx
-import { useAuthStore } from 'hostApp/useAuthStore';
+```js
+import { useAuthStore } from "hostApp/useAuthStore";
 
 export function NavigationBar() {
   const { user, logout } = useAuthStore();
@@ -239,7 +231,6 @@ export function NavigationBar() {
     </nav>
   );
 }
-
 ```
 
 ---

@@ -17,7 +17,7 @@ The key question is:
 
 > "How would you design a Video Player component that will be used by millions of users and dozens of teams?"
 
-***
+---
 
 # 1. Functional Requirements
 
@@ -47,7 +47,7 @@ Keyboard Shortcuts
 Custom Controls
 ```
 
-***
+---
 
 # 2. Non-Functional Requirements
 
@@ -61,7 +61,7 @@ Mobile Support
 Extensibility
 ```
 
-***
+---
 
 # 3. High Level Architecture
 
@@ -86,13 +86,13 @@ VideoPlayer
 └── Plugin System
 ```
 
-***
+---
 
 # 4. Component API Design
 
 Bad API:
 
-```jsx
+```js
 <VideoPlayer
  play={true}
  pause={true}
@@ -105,11 +105,11 @@ Bad API:
 
 Too many props.
 
-***
+---
 
 Better API:
 
-```jsx
+```js
 {videoUrl}
   <VideoPlayer.Controls />
 
@@ -127,7 +127,7 @@ Compound Components provide:
 ✅ Good DX
 ```
 
-***
+---
 
 # 5. State Management
 
@@ -150,38 +150,34 @@ Volume
 Playback Rate
 ```
 
-***
+---
 
 Example Store
 
 ```ts
 {
- currentTime,
- duration,
- volume,
- isPlaying,
- isFullscreen
+  (currentTime, duration, volume, isPlaying, isFullscreen);
 }
 ```
 
-***
+---
 
 # 6. Avoid Re-renders
 
 Bad:
 
-```jsx
+```js
 currentTime
 updates every 100ms
 
 Entire player rerenders
 ```
 
-***
+---
 
 Better:
 
-```jsx
+```js
 VideoContext
 
 SeekBar subscribes only
@@ -198,13 +194,13 @@ Redux Toolkit
 
 Large-scale apps should prevent unnecessary re-renders.
 
-***
+---
 
 # 7. Accessibility (Very Important)
 
 Most candidates forget this.
 
-***
+---
 
 ### Keyboard Support
 
@@ -220,17 +216,15 @@ M = Mute
 F = Fullscreen
 ```
 
-***
+---
 
 ### Screen Readers
 
-```jsx
-<button
-  aria-label="Play video"
-/>
+```js
+<button aria-label="Play video" />
 ```
 
-***
+---
 
 ### Captions
 
@@ -240,7 +234,7 @@ WebVTT Support
 Multiple Languages
 ```
 
-***
+---
 
 ### Focus Management
 
@@ -248,24 +242,24 @@ Multiple Languages
 Tab Navigation
 ```
 
-***
+---
 
 # 8. Theming Strategy
 
 Bad:
 
-```jsx
+```js
 playButtonColor
 seekBarColor
 volumeColor
 ...
 ```
 
-***
+---
 
 Better:
 
-```jsx
+```js
 <ThemeProvider theme={theme}>
   <VideoPlayer />
 </ThemeProvider>
@@ -282,41 +276,38 @@ Theme:
 }
 ```
 
-***
+---
 
 # 9. Performance Optimisations
 
-***
+---
 
 ## Lazy Load Controls
 
-```jsx
-const SettingsPanel =
- lazy(() =>
-   import("./Settings")
- );
+```js
+const SettingsPanel = lazy(() => import("./Settings"));
 ```
 
-***
+---
 
 ## Avoid Time Updates Causing Renders
 
 Bad:
 
-```jsx
+```js
 setCurrentTime
 every 50ms
 ```
 
-***
+---
 
 Better:
 
-```jsx
-requestAnimationFrame()
+```js
+requestAnimationFrame();
 ```
 
-***
+---
 
 ## Virtualise Comments
 
@@ -331,7 +322,7 @@ react-window
 react-virtualized
 ```
 
-***
+---
 
 # 10. Video Streaming Considerations
 
@@ -343,7 +334,7 @@ HLS
 DASH
 ```
 
-***
+---
 
 ### Adaptive Bitrate
 
@@ -364,7 +355,7 @@ Bandwidth
 CPU
 ```
 
-***
+---
 
 # 11. Analytics Architecture
 
@@ -372,13 +363,13 @@ Never attach analytics to components.
 
 Bad:
 
-```jsx
+```js
 PlayButton
   ↓
 Analytics
 ```
 
-***
+---
 
 Better:
 
@@ -391,9 +382,7 @@ Player Event Bus
 Example:
 
 ```js
-eventBus.emit(
- "VIDEO_PLAY"
-);
+eventBus.emit("VIDEO_PLAY");
 ```
 
 Benefits:
@@ -403,7 +392,7 @@ Decoupled
 Reusable
 ```
 
-***
+---
 
 # 12. Plugin Architecture
 
@@ -419,19 +408,15 @@ Annotations
 
 Do not hardcode.
 
-***
+---
 
 ```ts
-VideoPlayer.use(
-  AnalyticsPlugin
-);
+VideoPlayer.use(AnalyticsPlugin);
 
-VideoPlayer.use(
-  AdsPlugin
-);
+VideoPlayer.use(AdsPlugin);
 ```
 
-***
+---
 
 # 13. Mobile Considerations
 
@@ -445,7 +430,7 @@ Double Tap Seek
 Orientation Changes
 ```
 
-***
+---
 
 Example:
 
@@ -457,7 +442,7 @@ Double Tap Right
 = +10 Seconds
 ```
 
-***
+---
 
 # 14. Failure Handling
 
@@ -473,13 +458,11 @@ DRM Failure
 
 API:
 
-```jsx
-<VideoPlayer
- onError={handleError}
-/>
+```js
+<VideoPlayer onError={handleError} />
 ```
 
-***
+---
 
 # 15. Scalability for Multiple Teams
 
@@ -501,21 +484,21 @@ Solution:
 Headless Architecture
 ```
 
-***
+---
 
-```jsx
-useVideoPlayer()
+```js
+useVideoPlayer();
 
-PlayButton
+PlayButton;
 
-SeekBar
+SeekBar;
 
-Timeline
+Timeline;
 ```
 
 Teams build custom UIs while sharing the same engine.
 
-***
+---
 
 # Trade-Off Discussion
 
@@ -528,7 +511,7 @@ Teams build custom UIs while sharing the same engine.
 | Plugin System        | Extensible | More Architecture     |
 | Headless Components  | Reusable   | Higher Learning Curve |
 
-***
+---
 
 # Senior Interview Answer (2-Minute Version)
 
@@ -560,7 +543,7 @@ Below is a **production-grade scalable React Video Player** with:
 
 ✅ Extensible Architecture
 
-***
+---
 
 # Folder Structure
 
@@ -581,31 +564,23 @@ src/
 └── index.js
 ```
 
-***
+---
 
 # VideoContext.js
 
-```jsx
-import {
-  createContext,
-  useContext,
-} from "react";
+```js
+import { createContext, useContext } from "react";
 
-export const VideoContext =
-  createContext(null);
+export const VideoContext = createContext(null);
 
-export const useVideo =
-  () =>
-    useContext(
-      VideoContext
-    );
+export const useVideo = () => useContext(VideoContext);
 ```
 
-***
+---
 
 # VideoPlayer.jsx
 
-```jsx
+```js
 import React,
 {
   useRef,
@@ -795,55 +770,36 @@ export default function VideoPlayer({
 }
 ```
 
-***
+---
 
 # PlayButton.jsx
 
-```jsx
-import {
-  useVideo
-} from "./VideoContext";
+```js
+import { useVideo } from "./VideoContext";
 
 export default function PlayButton() {
-  const {
-    playing,
-    togglePlay
-  } = useVideo();
+  const { playing, togglePlay } = useVideo();
 
   return (
     <button
-      aria-label={
-        playing
-          ? "Pause Video"
-          : "Play Video"
-      }
-      onClick={
-        togglePlay
-      }
+      aria-label={playing ? "Pause Video" : "Play Video"}
+      onClick={togglePlay}
     >
-      {playing
-        ? "⏸"
-        : "▶"}
+      {playing ? "⏸" : "▶"}
     </button>
   );
 }
 ```
 
-***
+---
 
 # ProgressBar.jsx
 
-```jsx
-import {
-  useVideo
-} from "./VideoContext";
+```js
+import { useVideo } from "./VideoContext";
 
 export default function ProgressBar() {
-  const {
-    duration,
-    currentTime,
-    seek
-  } = useVideo();
+  const { duration, currentTime, seek } = useVideo();
 
   return (
     <input
@@ -851,33 +807,21 @@ export default function ProgressBar() {
       min={0}
       max={duration}
       value={currentTime}
-      onChange={e =>
-        seek(
-          Number(
-            e.target
-              .value
-          )
-        )
-      }
+      onChange={(e) => seek(Number(e.target.value))}
     />
   );
 }
 ```
 
-***
+---
 
 # VolumeControl.jsx
 
-```jsx
-import {
-  useVideo
-} from "./VideoContext";
+```js
+import { useVideo } from "./VideoContext";
 
 export default function VolumeControl() {
-  const {
-    volume,
-    changeVolume
-  } = useVideo();
+  const { volume, changeVolume } = useVideo();
 
   return (
     <input
@@ -886,71 +830,41 @@ export default function VolumeControl() {
       max="1"
       step="0.1"
       value={volume}
-      onChange={e =>
-        changeVolume(
-          Number(
-            e.target
-              .value
-          )
-        )
-      }
+      onChange={(e) => changeVolume(Number(e.target.value))}
     />
   );
 }
 ```
 
-***
+---
 
 # SpeedSelector.jsx
 
-```jsx
-import {
-  useVideo
-} from "./VideoContext";
+```js
+import { useVideo } from "./VideoContext";
 
 export default function SpeedSelector() {
-  const {
-    speed,
-    changeSpeed
-  } = useVideo();
+  const { speed, changeSpeed } = useVideo();
 
   return (
-    <select
-      value={speed}
-      onChange={e =>
-        changeSpeed(
-          Number(
-            e.target
-              .value
-          )
-        )
-      }
-    >
-      <option value="0.5">
-        0.5x
-      </option>
+    <select value={speed} onChange={(e) => changeSpeed(Number(e.target.value))}>
+      <option value="0.5">0.5x</option>
 
-      <option value="1">
-        1x
-      </option>
+      <option value="1">1x</option>
 
-      <option value="1.5">
-        1.5x
-      </option>
+      <option value="1.5">1.5x</option>
 
-      <option value="2">
-        2x
-      </option>
+      <option value="2">2x</option>
     </select>
   );
 }
 ```
 
-***
+---
 
 # Controls.jsx
 
-```jsx
+```js
 import PlayButton from "./PlayButton";
 
 import ProgressBar from "./ProgressBar";
@@ -959,14 +873,10 @@ import VolumeControl from "./VolumeControl";
 
 import SpeedSelector from "./SpeedSelector";
 
-import {
-  useVideo
-} from "./VideoContext";
+import { useVideo } from "./VideoContext";
 
 export default function Controls() {
-  const {
-    fullscreen
-  } = useVideo();
+  const { fullscreen } = useVideo();
 
   return (
     <div className="controls">
@@ -978,19 +888,13 @@ export default function Controls() {
 
       <SpeedSelector />
 
-      <button
-        onClick={
-          fullscreen
-        }
-      >
-        ⛶
-      </button>
+      <button onClick={fullscreen}>⛶</button>
     </div>
   );
 }
 ```
 
-***
+---
 
 # styles.css
 
@@ -1021,11 +925,11 @@ input[type="range"] {
 }
 ```
 
-***
+---
 
 # App.jsx
 
-```jsx
+```js
 import VideoPlayer from "./VideoPlayer/VideoPlayer";
 
 export default function App() {
@@ -1052,36 +956,27 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # How This Scales to Millions of Users
 
 ### 1. Plugin Architecture
 
-```jsx
-<VideoPlayer
-  plugins={[
-    AnalyticsPlugin,
-    AdsPlugin,
-    DRMPlugin
-  ]}
-/>
+```js
+<VideoPlayer plugins={[AnalyticsPlugin, AdsPlugin, DRMPlugin]} />
 ```
 
-***
+---
 
 ### 2. Headless Hook
 
-```jsx
-const {
-  playing,
-  togglePlay
-} = useVideoPlayer();
+```js
+const { playing, togglePlay } = useVideoPlayer();
 ```
 
 Teams build their own UI.
 
-***
+---
 
 ### 3. Streaming Support
 
@@ -1090,45 +985,37 @@ HLS.js
 DASH.js
 ```
 
-```jsx
-stream.m3u8
+```js
+stream.m3u8;
 ```
 
-***
+---
 
 ### 4. Theme Support
 
-```jsx
-<VideoPlayer
-  theme="dark"
-/>
+```js
+<VideoPlayer theme="dark" />
 ```
 
 or
 
-```jsx
+```js
 <ThemeProvider>
 ```
 
-***
+---
 
 ### 5. Analytics Event Bus
 
 ```js
-eventBus.emit(
-  "VIDEO_PLAY"
-);
+eventBus.emit("VIDEO_PLAY");
 
-eventBus.emit(
-  "VIDEO_PAUSE"
-);
+eventBus.emit("VIDEO_PAUSE");
 
-eventBus.emit(
-  "SEEK"
-);
+eventBus.emit("SEEK");
 ```
 
-***
+---
 
 ### 6. Accessibility
 
@@ -1140,7 +1027,7 @@ Focus Management
 Screen Reader Support
 ```
 
-***
+---
 
 ### Senior-Level Enhancements Expected in FAANG Interviews
 

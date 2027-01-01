@@ -212,7 +212,7 @@ If an interviewer asks, "Which approach would you follow?", I would answer:
 
 Each component calling a custom hook gets its own independent state.
 
-```jsx
+```js
 function useCounter() {
   const [count, setCount] = useState(0);
 
@@ -242,7 +242,7 @@ Here:
 
 Use Context API with a custom hook.
 
-```jsx
+```js
 const CounterContext = createContext(null);
 
 function CounterProvider({ children }) {
@@ -377,7 +377,7 @@ Depending on composition order, one HOC can overwrite the other's `user` prop.
 
 **Yes.** A custom hook can return JSX because JSX is simply a JavaScript expression.
 
-```jsx
+```js
 function useModal() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -402,7 +402,7 @@ function useModal() {
 
 Usage:
 
-```jsx
+```js
 function App() {
   const { open, Modal } = useModal();
 
@@ -445,7 +445,7 @@ However, HOCs can:
 
 Example:
 
-```jsx
+```js
 function withLogger(Component) {
   return function WrappedComponent(props) {
     useEffect(() => {
@@ -567,7 +567,7 @@ They work very well together.
 
 Example:
 
-```jsx
+```js
 const AuthContext = createContext(null);
 
 function AuthProvider({ children }) {

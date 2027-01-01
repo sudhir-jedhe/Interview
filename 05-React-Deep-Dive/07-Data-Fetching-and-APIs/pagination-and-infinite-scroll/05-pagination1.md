@@ -4,7 +4,7 @@ An accessible, production-ready React pagination component includes page numbers
 
 ### Implementation
 
-```tsx
+```js
 import React, { useMemo } from 'react';
 
 interface PaginationProps {
@@ -159,9 +159,9 @@ export const Pagination: React.FC<PaginationProps> = ({
 
 ### Usage Example with Client-Side Slicing
 
-```tsx
-import React, { useState } from 'react';
-import { Pagination } from './Pagination';
+```js
+import React, { useState } from "react";
+import { Pagination } from "./Pagination";
 
 const dummyData = Array.from({ length: 95 }, (_, i) => `Item #${i + 1}`);
 const PAGE_SIZE = 10;
@@ -177,10 +177,19 @@ export const App = () => {
   }, [currentPage]);
 
   return (
-    <div style={{ maxWidth: '400px', margin: '20px auto', fontFamily: 'sans-serif' }}>
+    <div
+      style={{
+        maxWidth: "400px",
+        margin: "20px auto",
+        fontFamily: "sans-serif",
+      }}
+    >
       <ul>
-        {currentTableData.map(item => (
-          <li key={item} style={{ padding: '8px 0', borderBottom: '1px solid #eee' }}>
+        {currentTableData.map((item) => (
+          <li
+            key={item}
+            style={{ padding: "8px 0", borderBottom: "1px solid #eee" }}
+          >
             {item}
           </li>
         ))}
@@ -191,19 +200,18 @@ export const App = () => {
         totalCount={dummyData.length}
         pageSize={PAGE_SIZE}
         siblingCount={1}
-        onPageChange={page => setCurrentPage(page)}
+        onPageChange={(page) => setCurrentPage(page)}
       />
     </div>
   );
 };
-
 ```
 
 ---
 
 ### Accessibility Checklist
 
-* **`<nav aria-label="Pagination Navigation">`**: Informs assistive tech of the landmark region.
-* **`aria-current="page"`**: Explicitly denotes the active page button.
-* **`aria-label` on buttons**: Provides screen readers descriptive text (e.g., `"Go to previous page"` instead of `"«"`).
-* **`aria-hidden="true"` on dots**: Prevents screen readers from announcing non-interactive ellipsis markers.
+- **`<nav aria-label="Pagination Navigation">`**: Informs assistive tech of the landmark region.
+- **`aria-current="page"`**: Explicitly denotes the active page button.
+- **`aria-label` on buttons**: Provides screen readers descriptive text (e.g., `"Go to previous page"` instead of `"«"`).
+- **`aria-hidden="true"` on dots**: Prevents screen readers from announcing non-interactive ellipsis markers.

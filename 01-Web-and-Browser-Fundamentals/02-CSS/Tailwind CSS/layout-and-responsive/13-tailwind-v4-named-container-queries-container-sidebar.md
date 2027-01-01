@@ -14,14 +14,13 @@ Container size tokens are configured using the `--container-*` namespace in `glo
 
 @theme {
   /* Custom container query breakpoint tokens */
-  --container-xs: 20rem;   /* 320px */
-  --container-sm: 24rem;   /* 384px */
-  --container-md: 28rem;   /* 448px */
-  --container-lg: 32rem;   /* 512px */
-  --container-xl: 36rem;   /* 576px */
-  --container-2xl: 42rem;  /* 672px */
+  --container-xs: 20rem; /* 320px */
+  --container-sm: 24rem; /* 384px */
+  --container-md: 28rem; /* 448px */
+  --container-lg: 32rem; /* 512px */
+  --container-xl: 36rem; /* 576px */
+  --container-2xl: 42rem; /* 672px */
 }
-
 ```
 
 ---
@@ -36,7 +35,6 @@ To name a container, apply `@container/{name}` to the parent container. This set
 
 <!-- Named container for the main content area -->
 <main class="@container/main flex-1">...</main>
-
 ```
 
 ---
@@ -45,12 +43,12 @@ To name a container, apply `@container/{name}` to the parent container. This set
 
 Target a specific named container using the `@<size>/{name}:<utility>` or `@{name}:<utility>` syntax:
 
-```tsx
+```js
 // components/ComplexLayout.tsx
 export function ComplexLayout() {
   return (
     <div className="flex flex-col md:flex-row min-h-screen bg-background text-foreground">
-      
+
       {/* 1. SIDEBAR CONTAINER */}
       <aside className="@container/sidebar w-full md:w-80 border-r border-border p-4">
         <h2 className="text-xs uppercase font-bold text-muted-foreground tracking-wider mb-4">
@@ -124,11 +122,12 @@ If you need a one-off inline threshold for a named container without registering
 ```html
 <!-- Triggers flex-row when @container/sidebar is wider than 350px -->
 <div class="flex flex-col @[350px]/sidebar:flex-row gap-4">
-  <button class="w-full @[350px]/sidebar:w-auto px-4 py-2 bg-primary text-primary-foreground rounded-lg">
+  <button
+    class="w-full @[350px]/sidebar:w-auto px-4 py-2 bg-primary text-primary-foreground rounded-lg"
+  >
     Submit
   </button>
 </div>
-
 ```
 
 ---

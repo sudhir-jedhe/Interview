@@ -1,6 +1,6 @@
 # 1. useBoolean
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useBoolean(initial = false) {
@@ -21,14 +21,14 @@ Here are a few quick notes on its design and potential improvements depending on
 
 ### Key Highlights
 
-* **Functional toggle state updates:** Using `setValue((v) => !v)` in `toggle` avoids stale closures, which is the correct pattern.
-* **Readable API:** Returning named functions (`setTrue`, `setFalse`, `toggle`) makes consumer code much cleaner than manually calling `setValue(true)`.
+- **Functional toggle state updates:** Using `setValue((v) => !v)` in `toggle` avoids stale closures, which is the correct pattern.
+- **Readable API:** Returning named functions (`setTrue`, `setFalse`, `toggle`) makes consumer code much cleaner than manually calling `setValue(true)`.
 
 ### Production Recommendations
 
 If you plan to use this in a component where child components depend on these callbacks via `React.memo` or inside `useEffect` dependencies, you should memoize the return object or callbacks with `useCallback` and `useMemo` so their references remain stable between renders:
 
-```jsx
+```js
 import { useState, useCallback, useMemo } from "react";
 
 export function useBoolean(initial = false) {
@@ -46,13 +46,12 @@ export function useBoolean(initial = false) {
       setFalse,
       toggle,
     }),
-    [value, setTrue, setFalse, toggle]
+    [value, setTrue, setFalse, toggle],
   );
 }
-
 ```
 
-*Added features in this version:*
+_Added features in this version:_
 
 1. **`useCallback` / `useMemo`:** Keeps function references stable to prevent unnecessary re-renders in children.
 2. **`setValue` exposed:** Exposing the raw setter provides a fallback if a consumer needs to pass a dynamic boolean value.
@@ -73,7 +72,7 @@ import {
   useMemo,
   type Dispatch,
   type SetStateAction,
-} from 'react';
+} from "react";
 
 export interface UseBooleanReturn {
   value: boolean;
@@ -83,9 +82,11 @@ export interface UseBooleanReturn {
   toggle: () => void;
 }
 
-export function useBoolean(initial: boolean | (() => boolean) = false): UseBooleanReturn {
+export function useBoolean(
+  initial: boolean | (() => boolean) = false,
+): UseBooleanReturn {
   const [value, setValue] = useState<boolean>(() =>
-    typeof initial === 'function' ? Boolean(initial()) : Boolean(initial)
+    typeof initial === "function" ? Boolean(initial()) : Boolean(initial),
   );
 
   const setTrue = useCallback(() => setValue(true), []);
@@ -94,15 +95,14 @@ export function useBoolean(initial: boolean | (() => boolean) = false): UseBoole
 
   return useMemo(
     () => ({ value, setValue, setTrue, setFalse, toggle }),
-    [value, setTrue, setFalse, toggle]
+    [value, setTrue, setFalse, toggle],
   );
 }
-
 ```
 
 ### **2. `useBoolean` vs. `useToggle` (for `react-use-kit`)**
 
 Since `react-use-kit` already exports **`useToggle`** (`[value, toggle]`), it helps to note the distinction in your docs:
 
-* **`useToggle`:** Tuple API `[value, toggle]` — ideal when renaming multiple booleans in one component (e.g., `const [isOpen, toggleOpen] = useToggle()`).
-* **`useBoolean`:** Object API `{ value, setTrue, setFalse, toggle, setValue }` — ideal when passing explicit `onOpen={setTrue}` / `onClose={setFalse}` handlers to modals, drawers, or popovers.
+- **`useToggle`:** Tuple API `[value, toggle]` — ideal when renaming multiple booleans in one component (e.g., `const [isOpen, toggleOpen] = useToggle()`).
+- **`useBoolean`:** Object API `{ value, setTrue, setFalse, toggle, setValue }` — ideal when passing explicit `onOpen={setTrue}` / `onClose={setFalse}` handlers to modals, drawers, or popovers.

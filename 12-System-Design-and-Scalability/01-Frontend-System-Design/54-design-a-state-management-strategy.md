@@ -33,22 +33,22 @@ When adding a piece of state to a component, follow this decision matrix to dete
 
 1. **Does the data originate from an external API or database?**
 
-* **Yes:** Treat as **Server State**. Use an asynchronous cache library. Do *not* copy this into Redux or local state unless mutating offline.
-* **No:** Proceed to step 2.
+- **Yes:** Treat as **Server State**. Use an asynchronous cache library. Do _not_ copy this into Redux or local state unless mutating offline.
+- **No:** Proceed to step 2.
 
 1. **Should the current view be bookmarkable or shareable via URL?**
 
-* **Yes:** Treat as **URL State**. Sync state with search params (e.g., `?page=2&filter=active`).
-* **No:** Proceed to step 3.
+- **Yes:** Treat as **URL State**. Sync state with search params (e.g., `?page=2&filter=active`).
+- **No:** Proceed to step 3.
 
 1. **Is this state consumed by multiple components in unrelated DOM branches?**
 
-* **Yes:** Treat as **Global State**. Place in a lightweight global store or context.
-* **No:** Proceed to step 4.
+- **Yes:** Treat as **Global State**. Place in a lightweight global store or context.
+- **No:** Proceed to step 4.
 
 1. **Is this state used strictly by this component or its immediate children?**
 
-* **Yes:** Treat as **Local State**. Keep it inside the component or lift it up one parent level max.
+- **Yes:** Treat as **Local State**. Keep it inside the component or lift it up one parent level max.
 
 ---
 
@@ -58,8 +58,8 @@ When adding a piece of state to a component, follow this decision matrix to dete
 
 Manually dispatching actions to put API responses into a global Redux or Zustand store forces you to manually manage cache invalidation, loading states, and race conditions.
 
-* **Anti-Pattern:** `fetchUser().then(data => dispatch(setUserData(data)))`
-* **Best Practice:** Use a dedicated server state manager that keys cache entries automatically (e.g., `useQuery({ queryKey: ['user', id], queryFn: fetchUser })`).
+- **Anti-Pattern:** `fetchUser().then(data => dispatch(setUserData(data)))`
+- **Best Practice:** Use a dedicated server state manager that keys cache entries automatically (e.g., `useQuery({ queryKey: ['user', id], queryFn: fetchUser })`).
 
 ### Rule 2: Derive State Instead of Duplicating It
 
@@ -76,17 +76,16 @@ const [selectedId, setSelectedId] = useState<string | null>(null);
 
 const selectedItem = useMemo(
   () => items.find((item) => item.id === selectedId) ?? null,
-  [items, selectedId]
+  [items, selectedId],
 );
-
 ```
 
 ### Rule 3: Minimize React Context for High-Velocity Global State
 
 React Context is a dependency injection mechanism, not a full-fledged state management engine. Updating a Context value causes **every consuming component to re-render**, regardless of whether they use the modified property.
 
-* **Use Context for:** Low-velocity data (Theme, Current Locale, Auth User Profile).
-* **Use Atomic/Selector Stores for:** High-velocity data (Audio playback position, canvas cursors, complex real-time forms).
+- **Use Context for:** Low-velocity data (Theme, Current Locale, Auth User Profile).
+- **Use Atomic/Selector Stores for:** High-velocity data (Audio playback position, canvas cursors, complex real-time forms).
 
 ---
 
@@ -123,7 +122,7 @@ In this scenario, a **UserProfileEditor** component fetches user data from an AP
 
 ### Implementation Example
 
-```tsx
+```js
 import React, { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
@@ -374,18 +373,18 @@ export const UserProfileEditor: React.FC<UserProfileEditorProps> = ({ userId }) 
 
 1. **Local Isolation vs. Server Synchronization:**
 
-* `user` (Server State) is fetched via `useUser` and treated as immutable read-only cache data.
-* `formData` (Local State) holds editable text fields. Editing a text field does **not** cause re-fetches or prematurely mutate the shared server cache.
+- `user` (Server State) is fetched via `useUser` and treated as immutable read-only cache data.
+- `formData` (Local State) holds editable text fields. Editing a text field does **not** cause re-fetches or prematurely mutate the shared server cache.
 
 1. **Explicit Lift-Off:**
 
-* Clicking **Cancel** discards `formData` and resets it back to `user` (Server State).
-* Submitting passes `formData` down to `useUpdateUser`, transitioning local edits into server updates.
+- Clicking **Cancel** discards `formData` and resets it back to `user` (Server State).
+- Submitting passes `formData` down to `useUpdateUser`, transitioning local edits into server updates.
 
 1. **Optimistic Updates & Resilience:**
 
-* `onMutate` instantly writes draft changes into TanStack Query's cache so UI elements outside this form reflect the updated user data without waiting for network round-trips.
-* `onError` rolls back the server cache to its `previousUser` snapshot if the request fails.
+- `onMutate` instantly writes draft changes into TanStack Query's cache so UI elements outside this form reflect the updated user data without waiting for network round-trips.
+- `onError` rolls back the server cache to its `previousUser` snapshot if the request fails.
 
 Show how to integrate URL State (search params) alongside TanStack Query for filtering and paginated API requests.
 
@@ -397,7 +396,7 @@ Instead of duplicating search inputs and page numbers in local `useState`, the U
 
 ### Implementation Example (React Router + TanStack Query)
 
-```tsx
+```js
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
@@ -593,10 +592,10 @@ export const ProductList: React.FC = () => {
 ### Key System Architecture Patterns Used
 
 1. **`queryKey` Driven Invalidation:**
-By passing the derived `filters` object inside `queryKey: ['products', filters]`, TanStack Query treats every URL parameter change as a distinct cache key. When `updateFilters` changes the URL, the component re-renders, recalculates `filters`, and automatically fires a new request.
+   By passing the derived `filters` object inside `queryKey: ['products', filters]`, TanStack Query treats every URL parameter change as a distinct cache key. When `updateFilters` changes the URL, the component re-renders, recalculates `filters`, and automatically fires a new request.
 2. **`placeholderData: keepPreviousData`:**
-Prevents jarring UI blankouts or loader flashes when flipping pages. The UI keeps displaying Page 1 results slightly dimmed (`isPlaceholderData`) until Page 2 finishes loading in the background.
+   Prevents jarring UI blankouts or loader flashes when flipping pages. The UI keeps displaying Page 1 results slightly dimmed (`isPlaceholderData`) until Page 2 finishes loading in the background.
 3. **Smart Reset Logic:**
-Changing search input or category resets `page=1` inside `updateFilters`. This prevents users from getting stuck on `page=10` when a filter reduces total results to 1 page.
+   Changing search input or category resets `page=1` inside `updateFilters`. This prevents users from getting stuck on `page=10` when a filter reduces total results to 1 page.
 4. **URL Cleanliness:**
-Default or empty filter parameters (e.g., `q=""` or `category="all"`) are automatically scrubbed from the URL bar to keep links clean (`/products?page=2`).
+   Default or empty filter parameters (e.g., `q=""` or `category="all"`) are automatically scrubbed from the URL bar to keep links clean (`/products?page=2`).

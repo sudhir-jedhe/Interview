@@ -12,9 +12,9 @@ Given an array of meeting time intervals `[start, end]`, find the minimum number
 
 ### Input / Output
 
-* **Input:** `minMeetingRooms([[0, 30], [5, 10], [15, 20]])`
+- **Input:** `minMeetingRooms([[0, 30], [5, 10], [15, 20]])`
 
-* **Output:** `2`
+- **Output:** `2`
 
 ### Solution (JS)
 
@@ -53,9 +53,9 @@ Given `n` nodes labeled `0` to `n - 1` and a list of undirected `edges`, return 
 
 ### Input / Output
 
-* **Input:** `countComponents(5, [[0, 1], [1, 2], [3, 4]])`
+- **Input:** `countComponents(5, [[0, 1], [1, 2], [3, 4]])`
 
-* **Output:** `2`
+- **Output:** `2`
 
 ### Solution (JS)
 
@@ -95,9 +95,9 @@ Given `n` nodes and a list of undirected `edges`, determine whether these edges 
 
 ### Input / Output
 
-* **Input:** `validTree(5, [[0, 1], [0, 2], [0, 3], [1, 4]])`
+- **Input:** `validTree(5, [[0, 1], [0, 2], [0, 3], [1, 4]])`
 
-* **Output:** `true`
+- **Output:** `true`
 
 ### Solution (JS)
 
@@ -137,9 +137,9 @@ Given an array of meeting time intervals `[start, end]`, determine if a person c
 
 ### Input / Output
 
-* **Input:** `canAttendMeetings([[0, 30], [5, 10], [15, 20]])`
+- **Input:** `canAttendMeetings([[0, 30], [5, 10], [15, 20]])`
 
-* **Output:** `false`
+- **Output:** `false`
 
 ### Solution (JS)
 
@@ -163,9 +163,9 @@ Given an unsorted array of integers `nums`, return the length of the longest con
 
 ### Input / Output
 
-* **Input:** `longestConsecutive([100, 4, 200, 1, 3, 2])`
+- **Input:** `longestConsecutive([100, 4, 200, 1, 3, 2])`
 
-* **Output:** `4` (`[1, 2, 3, 4]`)
+- **Output:** `4` (`[1, 2, 3, 4]`)
 
 ### Solution (JS)
 
@@ -198,9 +198,9 @@ Given `numCourses` and a list of prerequisite pairs `[course, prereq]`, determin
 
 ### Input / Output
 
-* **Input:** `canFinish(2, [[1, 0]])`
+- **Input:** `canFinish(2, [[1, 0]])`
 
-* **Output:** `true`
+- **Output:** `true`
 
 ### Solution (JS)
 
@@ -242,9 +242,9 @@ Given a reference of a node in a connected undirected graph, return a deep copy 
 
 ### Input / Output
 
-* **Input:** `node: { val: number, neighbors: Node[] }`
+- **Input:** `node: { val: number, neighbors: Node[] }`
 
-* **Output:** Deeply cloned `Node`
+- **Output:** Deeply cloned `Node`
 
 ### Solution (JS)
 
@@ -284,9 +284,9 @@ Given an `m x n` height matrix where the Pacific ocean borders the top/left and 
 
 ### Input / Output
 
-* **Input:** `heights = [[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]`
+- **Input:** `heights = [[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]`
 
-* **Output:** `[[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]`
+- **Output:** `[[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]`
 
 ### Solution (JS)
 
@@ -299,8 +299,12 @@ export function pacificAtlantic(heights) {
 
   function dfs(r, c, visited, prevHeight) {
     if (
-      r < 0 || c < 0 || r >= rows || c >= cols ||
-      visited[r][c] || heights[r][c] < prevHeight
+      r < 0 ||
+      c < 0 ||
+      r >= rows ||
+      c >= cols ||
+      visited[r][c] ||
+      heights[r][c] < prevHeight
     ) {
       return;
     }
@@ -341,9 +345,9 @@ Given an `m x n` 2D binary grid representing `'1'`s (land) and `'0'`s (water), r
 
 ### Input / Output
 
-* **Input:** `numIslands([['1','1','0'],['0','1','0'],['0','0','1']])`
+- **Input:** `numIslands([['1','1','0'],['0','1','0'],['0','0','1']])`
 
-* **Output:** `2`
+- **Output:** `2`
 
 ### Solution (JS)
 
@@ -355,10 +359,10 @@ export function numIslands(grid) {
   let count = 0;
 
   function dfs(r, c) {
-    if (r < 0 || c < 0 || r >= rows || c >= cols || grid[r][c] === '0') {
+    if (r < 0 || c < 0 || r >= rows || c >= cols || grid[r][c] === "0") {
       return;
     }
-    grid[r][c] = '0';
+    grid[r][c] = "0";
     dfs(r + 1, c);
     dfs(r - 1, c);
     dfs(r, c + 1);
@@ -367,7 +371,7 @@ export function numIslands(grid) {
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      if (grid[r][c] === '1') {
+      if (grid[r][c] === "1") {
         count++;
         dfs(r, c);
       }
@@ -388,9 +392,9 @@ Given an array `nums` where each element represents the maximum jump length from
 
 ### Input / Output
 
-* **Input:** `canJump([2, 3, 1, 1, 4])`
+- **Input:** `canJump([2, 3, 1, 1, 4])`
 
-* **Output:** `true`
+- **Output:** `true`
 
 ### Solution (JS)
 
@@ -416,9 +420,9 @@ Given an array of non-negative integers representing the amount of money in each
 
 ### Input / Output
 
-* **Input:** `rob([2, 7, 9, 3, 1])`
+- **Input:** `rob([2, 7, 9, 3, 1])`
 
-* **Output:** `12` (`2 + 9 + 1`)
+- **Output:** `12` (`2 + 9 + 1`)
 
 ### Solution (JS)
 
@@ -447,9 +451,9 @@ Same as Neighborhood Theft, except the houses are arranged in a circle so the fi
 
 ### Input / Output
 
-* **Input:** `robCircular([2, 3, 2])`
+- **Input:** `robCircular([2, 3, 2])`
 
-* **Output:** `3`
+- **Output:** `3`
 
 ### Solution (JS)
 
@@ -483,21 +487,21 @@ Given a numeric string `s` where `'1'`–`'26'` map to `'A'`–`'Z'`, return the
 
 ### Input / Output
 
-* **Input:** `numDecodings('226')`
+- **Input:** `numDecodings('226')`
 
-* **Output:** `3` (`'BZ'`, `'VF'`, `'BBF'`)
+- **Output:** `3` (`'BZ'`, `'VF'`, `'BBF'`)
 
 ### Solution (JS)
 
 ```javascript
 export function numDecodings(s) {
-  if (!s || s[0] === '0') return 0;
+  if (!s || s[0] === "0") return 0;
   let prev = 1;
   let curr = 1;
 
   for (let i = 1; i < s.length; i++) {
     let next = 0;
-    if (s[i] !== '0') next += curr;
+    if (s[i] !== "0") next += curr;
     const twoDigit = Number(s.slice(i - 1, i + 1));
     if (twoDigit >= 10 && twoDigit <= 26) next += prev;
     prev = curr;
@@ -518,9 +522,9 @@ Calculate the number of unique paths for a robot starting at the top-left corner
 
 ### Input / Output
 
-* **Input:** `uniquePaths(3, 7)`
+- **Input:** `uniquePaths(3, 7)`
 
-* **Output:** `28`
+- **Output:** `28`
 
 ### Solution (JS)
 
@@ -548,9 +552,9 @@ Given an array of distinct positive integers `nums` and a `target`, return the n
 
 ### Input / Output
 
-* **Input:** `combinationSum4([1, 2, 3], 4)`
+- **Input:** `combinationSum4([1, 2, 3], 4)`
 
-* **Output:** `7`
+- **Output:** `7`
 
 ### Solution (JS)
 
@@ -581,9 +585,9 @@ Given a string `s` and a dictionary of strings `wordDict`, return `true` if `s` 
 
 ### Input / Output
 
-* **Input:** `wordBreak('leetcode', ['leet', 'code'])`
+- **Input:** `wordBreak('leetcode', ['leet', 'code'])`
 
-* **Output:** `true`
+- **Output:** `true`
 
 ### Solution (JS)
 
@@ -616,14 +620,14 @@ Build a two-player Connect Four game where players take turns dropping colored d
 
 ### Input / Output
 
-* **Input:** User clicks on columns `0..6`.
+- **Input:** User clicks on columns `0..6`.
 
-* **Output:** Interactive React Connect Four board with turn indicator and winner banner.
+- **Output:** Interactive React Connect Four board with turn indicator and winner banner.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 const ROWS = 6;
 const COLS = 7;
@@ -633,13 +637,24 @@ function createBoard() {
 }
 
 function checkWin(board, r, c, player) {
-  const dirs = [[0, 1], [1, 0], [1, 1], [1, -1]];
+  const dirs = [
+    [0, 1],
+    [1, 0],
+    [1, 1],
+    [1, -1],
+  ];
   for (const [dr, dc] of dirs) {
     let count = 1;
     for (const sign of [1, -1]) {
       let nr = r + dr * sign;
       let nc = c + dc * sign;
-      while (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && board[nr][nc] === player) {
+      while (
+        nr >= 0 &&
+        nr < ROWS &&
+        nc >= 0 &&
+        nc < COLS &&
+        board[nr][nc] === player
+      ) {
         count++;
         nr += dr * sign;
         nc += dc * sign;
@@ -652,7 +667,7 @@ function checkWin(board, r, c, player) {
 
 export function ConnectFour() {
   const [board, setBoard] = useState(createBoard);
-  const [player, setPlayer] = useState('R');
+  const [player, setPlayer] = useState("R");
   const [winner, setWinner] = useState(null);
 
   function dropDisc(col) {
@@ -673,20 +688,32 @@ export function ConnectFour() {
     if (checkWin(next, row, col, player)) {
       setWinner(player);
     } else {
-      setPlayer(player === 'R' ? 'Y' : 'R');
+      setPlayer(player === "R" ? "Y" : "R");
     }
   }
 
   function reset() {
     setBoard(createBoard());
-    setPlayer('R');
+    setPlayer("R");
     setWinner(null);
   }
 
   return (
     <div>
-      <div>{winner ? `Winner: ${winner === 'R' ? 'Red' : 'Yellow'}` : `Turn: ${player === 'R' ? 'Red' : 'Yellow'}`}</div>
-      <div style={{ display: 'inline-grid', gridTemplateColumns: `repeat(${COLS}, 40px)`, gap: 4, background: '#2563eb', padding: 8 }}>
+      <div>
+        {winner
+          ? `Winner: ${winner === "R" ? "Red" : "Yellow"}`
+          : `Turn: ${player === "R" ? "Red" : "Yellow"}`}
+      </div>
+      <div
+        style={{
+          display: "inline-grid",
+          gridTemplateColumns: `repeat(${COLS}, 40px)`,
+          gap: 4,
+          background: "#2563eb",
+          padding: 8,
+        }}
+      >
         {board.map((row, r) =>
           row.map((cell, c) => (
             <button
@@ -695,13 +722,14 @@ export function ConnectFour() {
               style={{
                 width: 40,
                 height: 40,
-                borderRadius: '50%',
-                border: 'none',
-                background: cell === 'R' ? '#ef4444' : cell === 'Y' ? '#eab308' : '#fff',
-                cursor: 'pointer',
+                borderRadius: "50%",
+                border: "none",
+                background:
+                  cell === "R" ? "#ef4444" : cell === "Y" ? "#eab308" : "#fff",
+                cursor: "pointer",
               }}
             />
-          ))
+          )),
         )}
       </div>
       <div>
@@ -722,14 +750,14 @@ Build a dice roller app where the user specifies the number of 6-sided dice (1�
 
 ### Input / Output
 
-* **Input:** Numeric input for number of dice + Roll button click.
+- **Input:** Numeric input for number of dice + Roll button click.
 
-* **Output:** Interactive React dice roller component.
+- **Output:** Interactive React dice roller component.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function DiceRoller() {
   const [numDice, setNumDice] = useState(1);
@@ -737,7 +765,10 @@ export function DiceRoller() {
 
   function handleRoll(e) {
     e.preventDefault();
-    const rolls = Array.from({ length: numDice }, () => Math.floor(Math.random() * 6) + 1);
+    const rolls = Array.from(
+      { length: numDice },
+      () => Math.floor(Math.random() * 6) + 1,
+    );
     setResults(rolls);
   }
 
@@ -745,30 +776,39 @@ export function DiceRoller() {
     <div>
       <form onSubmit={handleRoll}>
         <label>
-          Number of Dice:{' '}
+          Number of Dice:{" "}
           <input
             type="number"
             min={1}
             max={12}
             value={numDice}
-            onChange={(e) => setNumDice(Math.min(12, Math.max(1, Number(e.target.value))))}
+            onChange={(e) =>
+              setNumDice(Math.min(12, Math.max(1, Number(e.target.value))))
+            }
           />
         </label>
         <button type="submit">Roll</button>
       </form>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 48px)', gap: 8, marginTop: 12 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 48px)",
+          gap: 8,
+          marginTop: 12,
+        }}
+      >
         {results.map((val, i) => (
           <div
             key={i}
             style={{
               width: 48,
               height: 48,
-              border: '1px solid #333',
+              border: "1px solid #333",
               borderRadius: 6,
-              display: 'grid',
-              placeItems: 'center',
+              display: "grid",
+              placeItems: "center",
               fontSize: 20,
-              fontWeight: 'bold',
+              fontWeight: "bold",
             }}
           >
             {val}
@@ -790,9 +830,9 @@ Given two strings `text1` and `text2`, return the length of their longest common
 
 ### Input / Output
 
-* **Input:** `longestCommonSubsequence('abcde', 'ace')`
+- **Input:** `longestCommonSubsequence('abcde', 'ace')`
 
-* **Output:** `3` (`'ace'`)
+- **Output:** `3` (`'ace'`)
 
 ### Solution (JS)
 
@@ -826,9 +866,9 @@ You are climbing a staircase with `n` steps. Each time you can climb 1 or 2 step
 
 ### Input / Output
 
-* **Input:** `climbStairs(5)`
+- **Input:** `climbStairs(5)`
 
-* **Output:** `8`
+- **Output:** `8`
 
 ### Solution (JS)
 

@@ -199,7 +199,7 @@ Here are two approaches: a **Vanilla JavaScript** solution and a **React Hook** 
 
 If you are building a React application, manage the state using `useState` and `useRef` for the interval reference:
 
-```jsx
+```js
 import React, { useState, useRef, useEffect } from "react";
 
 export function Timer() {

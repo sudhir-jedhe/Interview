@@ -10,7 +10,7 @@ Create `src/useTodos.ts`. This hook manages all state, derived filtering, inline
 
 ```typescript
 // src/useTodos.ts
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from "react";
 
 export interface Todo {
   id: string;
@@ -19,14 +19,14 @@ export interface Todo {
   createdAt: number;
 }
 
-export type Filter = 'all' | 'active' | 'completed';
+export type Filter = "all" | "active" | "completed";
 
-const LOCAL_STORAGE_KEY = 'react_custom_hook_todos';
+const LOCAL_STORAGE_KEY = "react_custom_hook_todos";
 
 export function useTodos() {
   // 1. State initialized from localStorage
   const [todos, setTodos] = useState<Todo[]>(() => {
-    if (typeof window === 'undefined') return [];
+    if (typeof window === "undefined") return [];
     try {
       const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
       return saved ? JSON.parse(saved) : [];
@@ -35,9 +35,9 @@ export function useTodos() {
     }
   });
 
-  const [filter, setFilter] = useState<Filter>('all');
+  const [filter, setFilter] = useState<Filter>("all");
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editText, setEditText] = useState('');
+  const [editText, setEditText] = useState("");
 
   // 2. Persist to localStorage
   useEffect(() => {
@@ -49,14 +49,19 @@ export function useTodos() {
     const trimmed = text.trim();
     if (!trimmed) return;
     setTodos((prev) => [
-      { id: Date.now().toString(), text: trimmed, completed: false, createdAt: Date.now() },
+      {
+        id: Date.now().toString(),
+        text: trimmed,
+        completed: false,
+        createdAt: Date.now(),
+      },
       ...prev,
     ]);
   };
 
   const toggleTodo = (id: string) => {
     setTodos((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
+      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)),
     );
   };
 
@@ -73,7 +78,7 @@ export function useTodos() {
     const trimmed = editText.trim();
     if (trimmed) {
       setTodos((prev) =>
-        prev.map((t) => (t.id === id ? { ...t, text: trimmed } : t))
+        prev.map((t) => (t.id === id ? { ...t, text: trimmed } : t)),
       );
     } else {
       deleteTodo(id);
@@ -92,8 +97,8 @@ export function useTodos() {
   // 4. Derived state using useMemo for optimal performance
   const filteredTodos = useMemo(() => {
     return todos.filter((todo) => {
-      if (filter === 'active') return !todo.completed;
-      if (filter === 'completed') return todo.completed;
+      if (filter === "active") return !todo.completed;
+      if (filter === "completed") return todo.completed;
       return true;
     });
   }, [todos, filter]);
@@ -123,7 +128,6 @@ export function useTodos() {
     clearCompleted,
   };
 }
-
 ```
 
 ---
@@ -141,7 +145,10 @@ Create `src/TodoApp.module.css`:
   border-radius: 12px;
   border: 1px solid #e2e8f0;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   color: #0f172a;
 }
 
@@ -289,7 +296,6 @@ Create `src/TodoApp.module.css`:
   padding: 24px;
   color: #94a3b8;
 }
-
 ```
 
 ---
@@ -298,7 +304,7 @@ Create `src/TodoApp.module.css`:
 
 `App.tsx` calls `useTodos()` and renders the UI using the state and methods returned by the custom hook:
 
-```tsx
+```js
 // src/App.tsx
 import React, { useState } from 'react';
 import { useTodos, Filter } from './useTodos';

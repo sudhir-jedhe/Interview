@@ -6,31 +6,31 @@ A complete, production-grade `throttle` utility with `{ leading, trailing }` opt
 
 1. **`leading: true, trailing: true` (Default):**
 
-* The first call fires immediately on the leading edge.
-* If calls occur while throttled, the timer runs for the remaining cooldown.
-* Once the timeout expires, the trailing call executes with the most recent arguments and context.
+- The first call fires immediately on the leading edge.
+- If calls occur while throttled, the timer runs for the remaining cooldown.
+- Once the timeout expires, the trailing call executes with the most recent arguments and context.
 
 1. **`leading: false, trailing: true`:**
 
-* The first call does **not** fire immediately; it schedules a timer.
-* At the end of the wait interval, the function fires once with the latest invocation's parameters.
+- The first call does **not** fire immediately; it schedules a timer.
+- At the end of the wait interval, the function fires once with the latest invocation's parameters.
 
 1. **`leading: true, trailing: false`:**
 
-* Fires immediately on the leading edge.
-* Any invocations during the cooldown window are discarded. No trailing call fires when the timer elapses.
+- Fires immediately on the leading edge.
+- Any invocations during the cooldown window are discarded. No trailing call fires when the timer elapses.
 
 1. **`leading: false, trailing: false`:**
 
-* A no-op state; both edges are disabled. Calls should simply return `undefined`.
+- A no-op state; both edges are disabled. Calls should simply return `undefined`.
 
 1. **`.cancel()`:**
 
-* Clears pending timers and purges queued arguments/contexts without invoking the callback.
+- Clears pending timers and purges queued arguments/contexts without invoking the callback.
 
 1. **`.flush()`:**
 
-* Immediately executes any queued trailing call on demand, resets pending state, and returns the result.
+- Immediately executes any queued trailing call on demand, resets pending state, and returns the result.
 
 ---
 
@@ -51,10 +51,12 @@ export interface ThrottledFunction<T extends (...args: any[]) => any> {
 export function throttle<T extends (...args: any[]) => any>(
   fn: T,
   wait: number,
-  options: ThrottleOptions = {}
+  options: ThrottleOptions = {},
 ): ThrottledFunction<T> {
-  const leading = options.leading !== undefined ? Boolean(options.leading) : true;
-  const trailing = options.trailing !== undefined ? Boolean(options.trailing) : true;
+  const leading =
+    options.leading !== undefined ? Boolean(options.leading) : true;
+  const trailing =
+    options.trailing !== undefined ? Boolean(options.trailing) : true;
 
   let timerId: ReturnType<typeof setTimeout> | null = null;
   let lastCallTime: number | null = null;
@@ -95,7 +97,10 @@ export function throttle<T extends (...args: any[]) => any>(
     }
   }
 
-  const throttled = function (this: any, ...args: Parameters<T>): ReturnType<T> | undefined {
+  const throttled = function (
+    this: any,
+    ...args: Parameters<T>
+  ): ReturnType<T> | undefined {
     // Edge case: if both options are disabled, throttle is a no-op
     if (!leading && !trailing) {
       return undefined;
@@ -170,14 +175,13 @@ export function throttle<T extends (...args: any[]) => any>(
 
   return throttled;
 }
-
 ```
 
 ---
 
 ### React Hook Integration Example
 
-```tsx
+```js
 import { useEffect, useRef, useCallback } from 'react';
 
 export function useThrottledCallback<T extends (...args: any[]) => any>(

@@ -1,8 +1,8 @@
 # Snippet: HOC Passing Through Extra Props With `...rest`
 
-```jsx
+```js
 function withBorder(Wrapped) {
-  return function WithBorder({ borderColor = 'black', ...rest }) {
+  return function WithBorder({ borderColor = "black", ...rest }) {
     return (
       <div style={{ border: `1px solid ${borderColor}` }}>
         <Wrapped {...rest} />

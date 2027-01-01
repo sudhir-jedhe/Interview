@@ -4,7 +4,7 @@ Here is the complete implementation of `useList` matching your specification, pr
 
 ### Implementation
 
-```tsx
+```js
 import { useState, useCallback, Dispatch, SetStateAction } from 'react';
 
 export type ListItem = { id: string };
@@ -115,7 +115,7 @@ export function useList<T extends ListItem>(
 
 ### Usage Example: Attendee & Stage Manager
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useList } from './useList';
 import { ArrowUp, ArrowDown, Trash2, Plus, Edit2, Check } from 'lucide-react';
@@ -278,9 +278,9 @@ export const AttendeeList = () => {
 
 ### Key Operational Guarantees
 
-* **Dual-Format `update`:** Accepts either a partial patch (`update(id, { role: 'Lead' })`) or an updater function (`update(id, (prev) => ({ ...prev, count: prev.count + 1 }))`), mirroring React's functional updater pattern.
-* **Safe Index Reordering:** `move` validates boundary conditions ($0 \le \text{fromIndex}, \text{toIndex} < \text{length}$) and returns the unmodified previous array when out-of-bounds inputs occur, eliminating invalid splice mutations.
-* **Strict ID Contract:** The constraint `T extends { id: string }` ensures all item manipulations rely on stable identities rather than fragile array indices.
+- **Dual-Format `update`:** Accepts either a partial patch (`update(id, { role: 'Lead' })`) or an updater function (`update(id, (prev) => ({ ...prev, count: prev.count + 1 }))`), mirroring React's functional updater pattern.
+- **Safe Index Reordering:** `move` validates boundary conditions ($0 \le \text{fromIndex}, \text{toIndex} < \text{length}$) and returns the unmodified previous array when out-of-bounds inputs occur, eliminating invalid splice mutations.
+- **Strict ID Contract:** The constraint `T extends { id: string }` ensures all item manipulations rely on stable identities rather than fragile array indices.
 
 Show me how to pair useList with HTML5 drag-and-drop or @dnd-kit for reordering list items.
 
@@ -290,4 +290,3 @@ Here are the two industry-standard approaches to pair `useList` with drag-and-dr
 2. **HTML5 Native Drag-and-Drop:** Zero dependencies, lightweight, and ideal for straightforward desktop lists.
 
 ---
-

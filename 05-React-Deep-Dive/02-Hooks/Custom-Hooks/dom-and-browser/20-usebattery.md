@@ -2,7 +2,7 @@ Here is a production-ready `useBattery` React hook using the Battery Status API 
 
 It tracks battery level, charging state, charging time, and discharging time in real time, handles vendor event listeners cleanly, and includes SSR guards and browser compatibility detection.
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 /**
@@ -57,33 +57,42 @@ export function useBattery() {
       }
     };
 
-    navigator.getBattery().then((battery) => {
-      batteryInstance = battery;
-      updateBatteryInfo(battery);
+    navigator
+      .getBattery()
+      .then((battery) => {
+        batteryInstance = battery;
+        updateBatteryInfo(battery);
 
-      // Attach event listeners for real-time updates
-      battery.addEventListener("chargingchange", handleChange);
-      battery.addEventListener("levelchange", handleChange);
-      battery.addEventListener("chargingtimechange", handleChange);
-      battery.addEventListener("dischargingtimechange", handleChange);
-    }).catch((error) => {
-      console.warn("Battery Status API failed to resolve:", error);
-      setBatteryState((prev) => ({ ...prev, isSupported: false, isLoading: false }));
-    });
+        // Attach event listeners for real-time updates
+        battery.addEventListener("chargingchange", handleChange);
+        battery.addEventListener("levelchange", handleChange);
+        battery.addEventListener("chargingtimechange", handleChange);
+        battery.addEventListener("dischargingtimechange", handleChange);
+      })
+      .catch((error) => {
+        console.warn("Battery Status API failed to resolve:", error);
+        setBatteryState((prev) => ({
+          ...prev,
+          isSupported: false,
+          isLoading: false,
+        }));
+      });
 
     return () => {
       if (batteryInstance) {
         batteryInstance.removeEventListener("chargingchange", handleChange);
         batteryInstance.removeEventListener("levelchange", handleChange);
         batteryInstance.removeEventListener("chargingtimechange", handleChange);
-        batteryInstance.removeEventListener("dischargingtimechange", handleChange);
+        batteryInstance.removeEventListener(
+          "dischargingtimechange",
+          handleChange,
+        );
       }
     };
   }, []);
 
   return batteryState;
 }
-
 ```
 
 ---
@@ -92,7 +101,7 @@ export function useBattery() {
 
 #### 1. Power-Saving Mode Indicator
 
-```jsx
+```js
 function BatteryStatusWidget() {
   const { isSupported, isLoading, level, charging } = useBattery();
 
@@ -108,10 +117,13 @@ function BatteryStatusWidget() {
   const isLowBattery = batteryPercentage <= 20 && !charging;
 
   return (
-    <div style={{ padding: "12px", border: "1px solid #ccc", borderRadius: "8px" }}>
+    <div
+      style={{ padding: "12px", border: "1px solid #ccc", borderRadius: "8px" }}
+    >
       <h4>Device Power Status</h4>
       <p>
-        Level: <strong>{batteryPercentage}%</strong> {charging ? "⚡ (Charging)" : "🔋"}
+        Level: <strong>{batteryPercentage}%</strong>{" "}
+        {charging ? "⚡ (Charging)" : "🔋"}
       </p>
 
       {isLowBattery && (
@@ -122,12 +134,11 @@ function BatteryStatusWidget() {
     </div>
   );
 }
-
 ```
 
 #### 2. Detailed Battery Telemetry Card
 
-```jsx
+```js
 function BatteryTelemetry() {
   const { level, charging, chargingTime, dischargingTime } = useBattery();
 
@@ -140,21 +151,28 @@ function BatteryTelemetry() {
 
   return (
     <ul>
-      <li>Battery Percentage: {level !== null ? `${Math.round(level * 100)}%` : "N/A"}</li>
+      <li>
+        Battery Percentage:{" "}
+        {level !== null ? `${Math.round(level * 100)}%` : "N/A"}
+      </li>
       <li>Charging Status: {charging ? "Plugged in" : "On Battery"}</li>
-      <li>Time to Full Charge: {charging ? formatTime(chargingTime) : "N/A"}</li>
-      <li>Remaining Battery Life: {!charging ? formatTime(dischargingTime) : "N/A"}</li>
+      <li>
+        Time to Full Charge: {charging ? formatTime(chargingTime) : "N/A"}
+      </li>
+      <li>
+        Remaining Battery Life:{" "}
+        {!charging ? formatTime(dischargingTime) : "N/A"}
+      </li>
     </ul>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Real-time Event Subscriptions:** Subscribes to `chargingchange`, `levelchange`, `chargingtimechange`, and `dischargingtimechange` events on the `BatteryManager` instance to trigger instantaneous React state updates.
-* **Feature Detection & Fallbacks:** Gracefully identifies browsers without `navigator.getBattery` support (such as iOS Safari or desktop Firefox) and sets `isSupported: false` without throwing errors.
-* **SSR Safe:** Guards against `window` and `navigator` availability during server-side rendering (Next.js, Remix, etc.).
-* **Clean Event Teardown:** Unbinds listeners from the resolved `batteryInstance` when the host component unmounts.
+- **Real-time Event Subscriptions:** Subscribes to `chargingchange`, `levelchange`, `chargingtimechange`, and `dischargingtimechange` events on the `BatteryManager` instance to trigger instantaneous React state updates.
+- **Feature Detection & Fallbacks:** Gracefully identifies browsers without `navigator.getBattery` support (such as iOS Safari or desktop Firefox) and sets `isSupported: false` without throwing errors.
+- **SSR Safe:** Guards against `window` and `navigator` availability during server-side rendering (Next.js, Remix, etc.).
+- **Clean Event Teardown:** Unbinds listeners from the resolved `batteryInstance` when the host component unmounts.

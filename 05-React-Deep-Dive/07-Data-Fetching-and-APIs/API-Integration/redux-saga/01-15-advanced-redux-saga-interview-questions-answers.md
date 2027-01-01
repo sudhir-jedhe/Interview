@@ -12,49 +12,44 @@ I would implement request deduplication using a combination of Redux state and S
 
 Before making an API request, check whether:
 
-* Customer data is already available.
-* A request for the same customer is already in progress.
-* The cached data is still valid.
+- Customer data is already available.
+- A request for the same customer is already in progress.
+- The cached data is still valid.
 
 Example:
 
 ```javascript
-import { call, put, select, takeEvery } from 'redux-saga/effects';
+import { call, put, select, takeEvery } from "redux-saga/effects";
 
 function* fetchCustomerSaga(action) {
   const customerId = action.payload;
 
-  const customer = yield select(
-    state => state.customers.byId[customerId]
-  );
+  const customer = yield select((state) => state.customers.byId[customerId]);
 
   const loading = yield select(
-    state => state.customers.loadingById[customerId]
+    (state) => state.customers.loadingById[customerId],
   );
 
   if (customer || loading) return;
 
   try {
     yield put({
-      type: 'CUSTOMER_LOADING',
+      type: "CUSTOMER_LOADING",
       payload: customerId,
     });
 
-    const response = yield call(
-      api.get,
-      `/customers/${customerId}`
-    );
+    const response = yield call(api.get, `/customers/${customerId}`);
 
     yield put({
-      type: 'CUSTOMER_SUCCESS',
+      type: "CUSTOMER_SUCCESS",
       payload: response.data,
     });
   } catch (error) {
     yield put({
-      type: 'CUSTOMER_FAILURE',
+      type: "CUSTOMER_FAILURE",
       payload: {
         customerId,
-        message: 'Unable to fetch customer',
+        message: "Unable to fetch customer",
       },
     });
   }
@@ -82,18 +77,15 @@ function* fetchCustomer(action) {
   inFlightRequests.set(customerId, true);
 
   try {
-    const response = yield call(
-      api.get,
-      `/customers/${customerId}`
-    );
+    const response = yield call(api.get, `/customers/${customerId}`);
 
     yield put({
-      type: 'CUSTOMER_SUCCESS',
+      type: "CUSTOMER_SUCCESS",
       payload: response.data,
     });
   } catch (error) {
     yield put({
-      type: 'CUSTOMER_FAILURE',
+      type: "CUSTOMER_FAILURE",
       payload: error.message,
     });
   } finally {
@@ -115,10 +107,10 @@ function* fetchCustomer(action) {
 Example:
 
 ```javascript
-import { call, fork, spawn } from 'redux-saga/effects';
+import { call, fork, spawn } from "redux-saga/effects";
 
 function* workerSaga() {
-  console.log('Worker started');
+  console.log("Worker started");
 }
 
 function* rootSaga() {
@@ -135,9 +127,9 @@ function* rootSaga() {
 
 **Interview tip:**
 
-* `call` = wait.
-* `fork` = start and manage.
-* `spawn` = start independently.
+- `call` = wait.
+- `fork` = start and manage.
+- `spawn` = start independently.
 
 A forked task's errors can propagate to its parent and its cancellation is linked to the parent task. A spawned task is detached from that parent lifecycle.
 
@@ -148,18 +140,18 @@ A forked task's errors can propagate to its parent and its cancellation is linke
 These APIs are independent, so they can execute simultaneously.
 
 ```javascript
-import { all, call, put } from 'redux-saga/effects';
+import { all, call, put } from "redux-saga/effects";
 
 function* fetchDashboard() {
   try {
     const [customer, accounts, transactions] = yield all([
-      call(api.get, '/customer'),
-      call(api.get, '/accounts'),
-      call(api.get, '/transactions'),
+      call(api.get, "/customer"),
+      call(api.get, "/accounts"),
+      call(api.get, "/transactions"),
     ]);
 
     yield put({
-      type: 'DASHBOARD_SUCCESS',
+      type: "DASHBOARD_SUCCESS",
       payload: {
         customer: customer.data,
         accounts: accounts.data,
@@ -168,7 +160,7 @@ function* fetchDashboard() {
     });
   } catch (error) {
     yield put({
-      type: 'DASHBOARD_FAILURE',
+      type: "DASHBOARD_FAILURE",
       payload: error.message,
     });
   }
@@ -177,9 +169,9 @@ function* fetchDashboard() {
 
 **Benefits:**
 
-* Reduces total waiting time.
-* Executes independent API calls concurrently.
-* Makes the code easier to maintain.
+- Reduces total waiting time.
+- Executes independent API calls concurrently.
+- Makes the code easier to maintain.
 
 **Senior-level point:** If one request fails, the normal `all` effect rejects and cancels the other running Saga effects. If individual widgets should succeed or fail independently, catch errors inside each worker instead.
 
@@ -195,27 +187,21 @@ function* fetchDashboard() {
 ```javascript
 function* fetchCustomerDetails() {
   try {
-    const customerResponse = yield call(
-      api.get,
-      '/customer'
-    );
+    const customerResponse = yield call(api.get, "/customer");
 
     const customerId = customerResponse.data.id;
 
-    const accountResponse = yield call(
-      api.get,
-      `/accounts/${customerId}`
-    );
+    const accountResponse = yield call(api.get, `/accounts/${customerId}`);
 
     const accountId = accountResponse.data[0].id;
 
     const transactionResponse = yield call(
       api.get,
-      `/transactions/${accountId}`
+      `/transactions/${accountId}`,
     );
 
     yield put({
-      type: 'CUSTOMER_DETAILS_SUCCESS',
+      type: "CUSTOMER_DETAILS_SUCCESS",
       payload: {
         customer: customerResponse.data,
         accounts: accountResponse.data,
@@ -224,7 +210,7 @@ function* fetchCustomerDetails() {
     });
   } catch (error) {
     yield put({
-      type: 'CUSTOMER_DETAILS_FAILURE',
+      type: "CUSTOMER_DETAILS_FAILURE",
       payload: error.message,
     });
   }
@@ -233,8 +219,8 @@ function* fetchCustomerDetails() {
 
 **Key difference:**
 
-* Parallel API calls: use `all`.
-* Dependent API calls: use sequential `call`.
+- Parallel API calls: use `all`.
+- Dependent API calls: use sequential `call`.
 
 ## **6. How would you handle pagination and infinite scrolling using Redux Saga?**
 
@@ -245,13 +231,10 @@ function* fetchTransactions(action) {
   const { page } = action.payload;
 
   try {
-    const response = yield call(
-      api.get,
-      `/transactions?page=${page}&limit=20`
-    );
+    const response = yield call(api.get, `/transactions?page=${page}&limit=20`);
 
     yield put({
-      type: 'TRANSACTIONS_SUCCESS',
+      type: "TRANSACTIONS_SUCCESS",
       payload: {
         items: response.data.items,
         page,
@@ -260,7 +243,7 @@ function* fetchTransactions(action) {
     });
   } catch (error) {
     yield put({
-      type: 'TRANSACTIONS_FAILURE',
+      type: "TRANSACTIONS_FAILURE",
       payload: error.message,
     });
   }
@@ -279,10 +262,10 @@ const initialState = {
 
 function transactionReducer(state = initialState, action) {
   switch (action.type) {
-    case 'TRANSACTIONS_REQUEST':
+    case "TRANSACTIONS_REQUEST":
       return { ...state, loading: true };
 
-    case 'TRANSACTIONS_SUCCESS':
+    case "TRANSACTIONS_SUCCESS":
       return {
         ...state,
         loading: false,
@@ -291,7 +274,7 @@ function transactionReducer(state = initialState, action) {
         hasMore: action.payload.hasMore,
       };
 
-    case 'TRANSACTIONS_FAILURE':
+    case "TRANSACTIONS_FAILURE":
       return { ...state, loading: false };
 
     default:
@@ -302,11 +285,11 @@ function transactionReducer(state = initialState, action) {
 
 **Important considerations:**
 
-* Prevent duplicate page requests.
-* Track the current page.
-* Stop requesting when `hasMore` is false.
-* Avoid appending the same records twice.
-* Consider virtual scrolling for large lists.
+- Prevent duplicate page requests.
+- Track the current page.
+- Stop requesting when `hasMore` is false.
+- Avoid appending the same records twice.
+- Consider virtual scrolling for large lists.
 
 ## **7. How would you implement optimistic updates with rollback?**
 
@@ -318,28 +301,22 @@ If the API fails, restore the previous value.
 function* updateProfileSaga(action) {
   const { userId, newName } = action.payload;
 
-  const previousProfile = yield select(
-    state => state.profile.data
-  );
+  const previousProfile = yield select((state) => state.profile.data);
 
   try {
     yield put({
-      type: 'PROFILE_OPTIMISTIC_UPDATE',
+      type: "PROFILE_OPTIMISTIC_UPDATE",
       payload: { name: newName },
     });
 
-    yield call(
-      api.put,
-      `/profile/${userId}`,
-      { name: newName }
-    );
+    yield call(api.put, `/profile/${userId}`, { name: newName });
 
     yield put({
-      type: 'PROFILE_UPDATE_SUCCESS',
+      type: "PROFILE_UPDATE_SUCCESS",
     });
   } catch (error) {
     yield put({
-      type: 'PROFILE_ROLLBACK',
+      type: "PROFILE_ROLLBACK",
       payload: previousProfile,
     });
   }
@@ -358,41 +335,38 @@ Optimistic updates improve perceived performance because the UI responds immedia
 
 A user searches for:
 
-* `John`
-* `John Smith`
-* `John Smith Banking`
+- `John`
+- `John Smith`
+- `John Smith Banking`
 
 The first request completes last and overwrites the latest search results.
 
 **Solution:** Use `takeLatest` and cancellation.
 
 ```javascript
-import { takeLatest, call, put } from 'redux-saga/effects';
+import { takeLatest, call, put } from "redux-saga/effects";
 
 function* searchCustomerSaga(action) {
   try {
     const response = yield call(
       api.get,
-      `/customers?q=${encodeURIComponent(action.payload)}`
+      `/customers?q=${encodeURIComponent(action.payload)}`,
     );
 
     yield put({
-      type: 'SEARCH_SUCCESS',
+      type: "SEARCH_SUCCESS",
       payload: response.data,
     });
   } catch (error) {
     yield put({
-      type: 'SEARCH_FAILURE',
+      type: "SEARCH_FAILURE",
       payload: error.message,
     });
   }
 }
 
 function* rootSaga() {
-  yield takeLatest(
-    'SEARCH_REQUEST',
-    searchCustomerSaga
-  );
+  yield takeLatest("SEARCH_REQUEST", searchCustomerSaga);
 }
 ```
 
@@ -417,42 +391,32 @@ case 'SEARCH_SUCCESS':
 **Scenario:** A banking dashboard checks transaction status every five seconds.
 
 ```javascript
-import {
-  call,
-  put,
-  delay,
-  take,
-  fork,
-  cancel,
-} from 'redux-saga/effects';
+import { call, put, delay, take, fork, cancel } from "redux-saga/effects";
 
 function* pollTransactions() {
   try {
     while (true) {
-      const response = yield call(
-        api.get,
-        '/transactions/status'
-      );
+      const response = yield call(api.get, "/transactions/status");
 
       yield put({
-        type: 'TRANSACTION_STATUS_SUCCESS',
+        type: "TRANSACTION_STATUS_SUCCESS",
         payload: response.data,
       });
 
       yield delay(5000);
     }
   } finally {
-    console.log('Polling stopped');
+    console.log("Polling stopped");
   }
 }
 
 function* watchPolling() {
   while (true) {
-    yield take('START_POLLING');
+    yield take("START_POLLING");
 
     const task = yield fork(pollTransactions);
 
-    yield take('STOP_POLLING');
+    yield take("STOP_POLLING");
 
     yield cancel(task);
   }
@@ -461,9 +425,9 @@ function* watchPolling() {
 
 **Benefits:**
 
-* Avoids unnecessary background requests.
-* Prevents polling after leaving the page.
-* Gives control over starting and stopping polling.
+- Avoids unnecessary background requests.
+- Prevents polling after leaving the page.
+- Gives control over starting and stopping polling.
 
 For production, also consider request cancellation, polling failures, exponential backoff, and preventing multiple polling tasks from starting.
 
@@ -474,26 +438,18 @@ For production, also consider request cancellation, polling failures, exponentia
 Redux Saga can manage the WebSocket lifecycle.
 
 ```javascript
-import {
-  eventChannel,
-} from 'redux-saga';
+import { eventChannel } from "redux-saga";
 
-import {
-  call,
-  put,
-  take,
-  fork,
-  cancel,
-} from 'redux-saga/effects';
+import { call, put, take, fork, cancel } from "redux-saga/effects";
 
 function createSocketChannel(socket) {
-  return eventChannel(emit => {
-    socket.onmessage = event => {
+  return eventChannel((emit) => {
+    socket.onmessage = (event) => {
       emit(JSON.parse(event.data));
     };
 
-    socket.onerror = error => {
-      emit({ type: 'SOCKET_ERROR', error: true });
+    socket.onerror = (error) => {
+      emit({ type: "SOCKET_ERROR", error: true });
     };
 
     return () => socket.close();
@@ -501,21 +457,16 @@ function createSocketChannel(socket) {
 }
 
 function* watchSocket() {
-  const socket = new WebSocket(
-    'wss://example.com/prices'
-  );
+  const socket = new WebSocket("wss://example.com/prices");
 
-  const channel = yield call(
-    createSocketChannel,
-    socket
-  );
+  const channel = yield call(createSocketChannel, socket);
 
   try {
     while (true) {
       const message = yield take(channel);
 
       yield put({
-        type: 'PRICE_UPDATE',
+        type: "PRICE_UPDATE",
         payload: message,
       });
     }
@@ -527,10 +478,10 @@ function* watchSocket() {
 
 **Interview points:**
 
-* `eventChannel` connects external event sources to Redux Saga.
-* Saga listens to incoming messages.
-* `put` updates Redux state.
-* Channel cleanup closes the connection.
+- `eventChannel` connects external event sources to Redux Saga.
+- Saga listens to incoming messages.
+- `put` updates Redux state.
+- Channel cleanup closes the connection.
 
 Production implementations should also handle reconnection, heartbeat/ping-pong, authentication expiry, and subscription cleanup.
 
@@ -540,22 +491,22 @@ Production implementations should also handle reconnection, heartbeat/ping-pong,
 
 If a worker throws an error and does not catch it:
 
-* The current Saga task fails.
-* With an attached `fork`, the error can propagate to the parent Saga and cancel its attached tasks.
-* With `spawn`, the task is detached from the parent.
-* An uncaught error in the root Saga can terminate the root task.
+- The current Saga task fails.
+- With an attached `fork`, the error can propagate to the parent Saga and cancel its attached tasks.
+- With `spawn`, the task is detached from the parent.
+- An uncaught error in the root Saga can terminate the root task.
 
 **Solution:** Use `try/catch` inside workers and implement a root-level supervisor for critical long-running tasks.
 
 ```javascript
 function* safeWorker() {
   try {
-    yield call(api.get, '/users');
+    yield call(api.get, "/users");
   } catch (error) {
     yield put({
-      type: 'API_FAILURE',
+      type: "API_FAILURE",
       payload: {
-        message: 'Something went wrong',
+        message: "Something went wrong",
       },
     });
   }
@@ -571,43 +522,39 @@ Use generator step testing or integration testing with mocked HTTP requests.
 Example using Jest:
 
 ```javascript
-import { call, put } from 'redux-saga/effects';
-import { api } from './api';
+import { call, put } from "redux-saga/effects";
+import { api } from "./api";
 
 function* fetchUsersSaga() {
   try {
-    const response = yield call(api.get, '/users');
+    const response = yield call(api.get, "/users");
 
     yield put({
-      type: 'FETCH_USERS_SUCCESS',
+      type: "FETCH_USERS_SUCCESS",
       payload: response.data,
     });
   } catch (error) {
     yield put({
-      type: 'FETCH_USERS_FAILURE',
+      type: "FETCH_USERS_FAILURE",
       payload: error.message,
     });
   }
 }
 
-test('fetchUsersSaga calls API', () => {
+test("fetchUsersSaga calls API", () => {
   const generator = fetchUsersSaga();
 
-  expect(generator.next().value).toEqual(
-    call(api.get, '/users')
-  );
+  expect(generator.next().value).toEqual(call(api.get, "/users"));
 
   const mockResponse = {
-    data: [{ id: 1, name: 'John' }],
+    data: [{ id: 1, name: "John" }],
   };
 
-  expect(
-    generator.next(mockResponse).value
-  ).toEqual(
+  expect(generator.next(mockResponse).value).toEqual(
     put({
-      type: 'FETCH_USERS_SUCCESS',
+      type: "FETCH_USERS_SUCCESS",
       payload: mockResponse.data,
-    })
+    }),
   );
 
   expect(generator.next().done).toBe(true);
@@ -616,10 +563,10 @@ test('fetchUsersSaga calls API', () => {
 
 Other testing tools:
 
-* Jest
-* React Testing Library
-* MSW (Mock Service Worker)
-* `runSaga` for executing Saga tasks in tests
+- Jest
+- React Testing Library
+- MSW (Mock Service Worker)
+- `runSaga` for executing Saga tasks in tests
 
 **Senior-level point:** Generator tests verify the effects yielded by the Saga. Integration tests with MSW verify the complete behavior without depending on a real backend.
 
@@ -641,15 +588,15 @@ Other testing tools:
 Example communication:
 
 ```javascript
-const authChannel = new BroadcastChannel('auth');
+const authChannel = new BroadcastChannel("auth");
 
 authChannel.postMessage({
-  type: 'TOKEN_REFRESHED',
+  type: "TOKEN_REFRESHED",
 });
 
-authChannel.onmessage = event => {
-  if (event.data.type === 'TOKEN_REFRESHED') {
-    console.log('Another tab refreshed authentication');
+authChannel.onmessage = (event) => {
+  if (event.data.type === "TOKEN_REFRESHED") {
+    console.log("Another tab refreshed authentication");
   }
 };
 ```
@@ -666,54 +613,52 @@ Use frontend button disabling, Saga concurrency control, and backend idempotency
 
 React:
 
-```jsx
+```js
 <button
   disabled={loading}
-  onClick={() => dispatch({
-    type: 'PAYMENT_REQUEST',
-    payload: paymentData,
-  })}
+  onClick={() =>
+    dispatch({
+      type: "PAYMENT_REQUEST",
+      payload: paymentData,
+    })
+  }
 >
-  {loading ? 'Processing...' : 'Pay Now'}
+  {loading ? "Processing..." : "Pay Now"}
 </button>
 ```
 
 Saga:
 
 ```javascript
-import { takeLeading, call, put } from 'redux-saga/effects';
+import { takeLeading, call, put } from "redux-saga/effects";
 
 function* paymentSaga(action) {
   try {
-    const response = yield call(
-      api.post,
-      '/payments',
-      action.payload
-    );
+    const response = yield call(api.post, "/payments", action.payload);
 
     yield put({
-      type: 'PAYMENT_SUCCESS',
+      type: "PAYMENT_SUCCESS",
       payload: response.data,
     });
   } catch (error) {
     yield put({
-      type: 'PAYMENT_FAILURE',
+      type: "PAYMENT_FAILURE",
       payload: error.message,
     });
   }
 }
 
 function* rootSaga() {
-  yield takeLeading('PAYMENT_REQUEST', paymentSaga);
+  yield takeLeading("PAYMENT_REQUEST", paymentSaga);
 }
 ```
 
 **Most important:** Frontend protection alone is not enough. The backend must support idempotency keys so duplicate submissions cannot create duplicate payments.
 
 ```javascript
-api.post('/payments', paymentData, {
+api.post("/payments", paymentData, {
   headers: {
-    'Idempotency-Key': paymentRequestId,
+    "Idempotency-Key": paymentRequestId,
   },
 });
 ```
@@ -739,9 +684,9 @@ I would choose based on the application's requirements.
 
 **My senior-level approach:**
 
-* Use Redux Toolkit for global client-side state.
-* Use RTK Query or TanStack Query for server state.
-* Use Redux Saga when the application needs complex side-effect orchestration, such as multi-step banking workflows, WebSocket coordination, or long-running background processes.
+- Use Redux Toolkit for global client-side state.
+- Use RTK Query or TanStack Query for server state.
+- Use Redux Saga when the application needs complex side-effect orchestration, such as multi-step banking workflows, WebSocket coordination, or long-running background processes.
 
 Redux Saga is not automatically the best choice for every API integration. For standard CRUD applications, RTK Query or TanStack Query often requires less boilerplate.
 
@@ -753,24 +698,25 @@ Redux Saga is not automatically the best choice for every API integration. For s
 
 **Real-world architecture**
 
-* Request deduplication
-* API cancellation
-* Token refresh queues
-* Error normalization
-* Optimistic updates
-* Pagination
-* Polling
-* WebSocket integration
-* Idempotency
-* Cross-tab authentication
+- Request deduplication
+- API cancellation
+- Token refresh queues
+- Error normalization
+- Optimistic updates
+- Pagination
+- Polling
+- WebSocket integration
+- Idempotency
+- Cross-tab authentication
 
   **Testing and performance**
-* Jest
-* React Testing Library
-* MSW
-* Redux DevTools
-* Memoized selectors
-* Race-condition handling
+
+- Jest
+- React Testing Library
+- MSW
+- Redux DevTools
+- Memoized selectors
+- Race-condition handling
 
 **My recommendation:** For a senior React interview, don't just memorize Saga effects. Be ready to explain why you would choose `takeLatest` instead of `takeEvery`, how you cancel the underlying HTTP request, and when you would avoid Redux Saga altogether.
 
@@ -786,9 +732,9 @@ I would use a centralized Saga worker with an in-flight request registry.
 
 The registry tracks which customer IDs are currently being fetched.
 
-* If the customer data is already available, don't call the API again.
-* If a request for the same customer ID is already in progress, don't start another request.
-* Otherwise, make the API call.
+- If the customer data is already available, don't call the API again.
+- If a request for the same customer ID is already in progress, don't start another request.
+- Otherwise, make the API call.
 
 ### **2. Redux state structure**
 
@@ -809,8 +755,8 @@ This makes it easy to cache multiple customers independently.
 ### **3. Redux Saga implementation**
 
 ```javascript
-import { call, put, select, takeEvery } from 'redux-saga/effects';
-import { api } from './api';
+import { call, put, select, takeEvery } from "redux-saga/effects";
+import { api } from "./api";
 
 const inFlightRequests = new Map();
 
@@ -818,9 +764,7 @@ function* fetchCustomerSaga(action) {
   const customerId = action.payload;
 
   // Check whether customer data already exists
-  const customer = yield select(
-    state => state.customers.byId[customerId]
-  );
+  const customer = yield select((state) => state.customers.byId[customerId]);
 
   if (customer) return;
 
@@ -831,43 +775,35 @@ function* fetchCustomerSaga(action) {
 
   try {
     yield put({
-      type: 'CUSTOMER_LOADING',
+      type: "CUSTOMER_LOADING",
       payload: customerId,
     });
 
-    const response = yield call(
-      api.get,
-      `/customers/${customerId}`
-    );
+    const response = yield call(api.get, `/customers/${customerId}`);
 
     yield put({
-      type: 'CUSTOMER_SUCCESS',
+      type: "CUSTOMER_SUCCESS",
       payload: {
         customerId,
         data: response.data,
       },
     });
-
   } catch (error) {
     yield put({
-      type: 'CUSTOMER_FAILURE',
+      type: "CUSTOMER_FAILURE",
       payload: {
         customerId,
-        message: error.response?.data?.message ||
-          'Unable to fetch customer details',
+        message:
+          error.response?.data?.message || "Unable to fetch customer details",
       },
     });
-
   } finally {
     inFlightRequests.delete(customerId);
   }
 }
 
 export function* customerSaga() {
-  yield takeEvery(
-    'FETCH_CUSTOMER_REQUEST',
-    fetchCustomerSaga
-  );
+  yield takeEvery("FETCH_CUSTOMER_REQUEST", fetchCustomerSaga);
 }
 ```
 
@@ -884,7 +820,7 @@ const initialState = {
 
 function customerReducer(state = initialState, action) {
   switch (action.type) {
-    case 'CUSTOMER_LOADING':
+    case "CUSTOMER_LOADING":
       return {
         ...state,
         loadingById: {
@@ -897,7 +833,7 @@ function customerReducer(state = initialState, action) {
         },
       };
 
-    case 'CUSTOMER_SUCCESS': {
+    case "CUSTOMER_SUCCESS": {
       const { customerId, data } = action.payload;
 
       return {
@@ -913,7 +849,7 @@ function customerReducer(state = initialState, action) {
       };
     }
 
-    case 'CUSTOMER_FAILURE': {
+    case "CUSTOMER_FAILURE": {
       const { customerId, message } = action.payload;
 
       return {
@@ -942,25 +878,19 @@ All three components read from the same Redux store.
 **Header component**
 
 ```javascript
-const customer = useSelector(
-  state => state.customers.byId[customerId]
-);
+const customer = useSelector((state) => state.customers.byId[customerId]);
 ```
 
 **Profile component**
 
 ```javascript
-const customer = useSelector(
-  state => state.customers.byId[customerId]
-);
+const customer = useSelector((state) => state.customers.byId[customerId]);
 ```
 
 **Account Summary component**
 
 ```javascript
-const customer = useSelector(
-  state => state.customers.byId[customerId]
-);
+const customer = useSelector((state) => state.customers.byId[customerId]);
 ```
 
 Each component dispatches the same request action, but the shared cache and request coordinator prevent unnecessary API calls.
@@ -968,13 +898,9 @@ Each component dispatches the same request action, but the shared cache and requ
 ### **6. Handle loading and error states**
 
 ```javascript
-const loading = useSelector(
-  state => state.customers.loadingById[customerId]
-);
+const loading = useSelector((state) => state.customers.loadingById[customerId]);
 
-const error = useSelector(
-  state => state.customers.errorById[customerId]
-);
+const error = useSelector((state) => state.customers.errorById[customerId]);
 ```
 
 Rendering:
@@ -1000,7 +926,7 @@ I would dispatch the request with the new ID.
 ```javascript
 useEffect(() => {
   dispatch({
-    type: 'FETCH_CUSTOMER_REQUEST',
+    type: "FETCH_CUSTOMER_REQUEST",
     payload: customerId,
   });
 }, [customerId, dispatch]);
@@ -1008,9 +934,9 @@ useEffect(() => {
 
 The Saga checks the cache for customer `102`.
 
-* If cached, use existing data.
-* If already loading, share the in-flight request.
-* Otherwise, make a new API request.
+- If cached, use existing data.
+- If already loading, share the in-flight request.
+- Otherwise, make a new API request.
 
 Because data is stored by customer ID, the response for customer `101` cannot overwrite customer `102`'s record.
 
@@ -1048,8 +974,8 @@ Instead of ignoring the second and third requests, all three components should u
 
 Maintain a JavaScript `Map` where:
 
-* Key = Customer ID.
-* Value = Promise representing the ongoing API request.
+- Key = Customer ID.
+- Value = Promise representing the ongoing API request.
 
 When three components request customer `101`:
 
@@ -1064,7 +990,7 @@ When three components request customer `101`:
 **customerService.js**
 
 ```javascript
-import { api } from './api';
+import { api } from "./api";
 
 const inFlightRequests = new Map();
 
@@ -1077,7 +1003,7 @@ export function fetchCustomer(customerId) {
   // Create a new API request
   const request = api
     .get(`/customers/${customerId}`)
-    .then(response => response.data)
+    .then((response) => response.data)
     .finally(() => {
       inFlightRequests.delete(customerId);
     });
@@ -1092,29 +1018,25 @@ export function fetchCustomer(customerId) {
 **customerSaga.js**
 
 ```javascript
-import { call, put, takeEvery } from 'redux-saga/effects';
-import { fetchCustomer } from './customerService';
+import { call, put, takeEvery } from "redux-saga/effects";
+import { fetchCustomer } from "./customerService";
 
 function* handleFetchCustomer(action) {
   const customerId = action.payload;
 
   try {
-    const customer = yield call(
-      fetchCustomer,
-      customerId
-    );
+    const customer = yield call(fetchCustomer, customerId);
 
     yield put({
-      type: 'CUSTOMER_SUCCESS',
+      type: "CUSTOMER_SUCCESS",
       payload: {
         customerId,
         data: customer,
       },
     });
-
   } catch (error) {
     yield put({
-      type: 'CUSTOMER_FAILURE',
+      type: "CUSTOMER_FAILURE",
       payload: {
         customerId,
         message: error.message,
@@ -1124,10 +1046,7 @@ function* handleFetchCustomer(action) {
 }
 
 export function* customerSaga() {
-  yield takeEvery(
-    'FETCH_CUSTOMER_REQUEST',
-    handleFetchCustomer
-  );
+  yield takeEvery("FETCH_CUSTOMER_REQUEST", handleFetchCustomer);
 }
 ```
 
@@ -1171,12 +1090,12 @@ Same result
 
 ## **4. Important senior-level considerations**
 
-* **Promise cleanup:** Use `finally()` so failed requests are also removed from the registry.
-* **Caching:** Store successful responses in Redux so future requests don't need another API call.
-* **Errors:** All waiting workers receive the same rejection and can dispatch failure actions.
-* **Request identity:** Include relevant parameters in the registry key, not just customer ID, if filters or permissions change the response.
-* **Cancellation:** One component unmounting should not cancel the shared request while other components still need it. Shared requests require subscriber-aware cancellation.
-* **Freshness:** Add a cache expiration or invalidation strategy so outdated customer data isn't reused indefinitely.
+- **Promise cleanup:** Use `finally()` so failed requests are also removed from the registry.
+- **Caching:** Store successful responses in Redux so future requests don't need another API call.
+- **Errors:** All waiting workers receive the same rejection and can dispatch failure actions.
+- **Request identity:** Include relevant parameters in the registry key, not just customer ID, if filters or permissions change the response.
+- **Cancellation:** One component unmounting should not cancel the shared request while other components still need it. Shared requests require subscriber-aware cancellation.
+- **Freshness:** Add a cache expiration or invalidation strategy so outdated customer data isn't reused indefinitely.
 
 **One important distinction:** This implementation shares the HTTP Promise, but each Saga worker still dispatches its own success action. In a refined design, I would centralize the success/failure dispatch in the request coordinator or use a shared cache to avoid redundant Redux actions.
 
@@ -1244,18 +1163,18 @@ Delivered to all remaining subscribers
 
 I would maintain a `Map` containing:
 
-* Customer ID.
-* Shared Promise.
-* AbortController.
-* Subscriber count.
-* Request lifecycle.
+- Customer ID.
+- Shared Promise.
+- AbortController.
+- Subscriber count.
+- Request lifecycle.
 
 The retry sequence runs inside the shared request, not inside each Saga worker.
 
 **customerService.js**
 
 ```javascript
-import { api } from './api';
+import { api } from "./api";
 
 const requests = new Map();
 
@@ -1265,16 +1184,13 @@ const BASE_DELAY = 1000;
 function isRetryable(error) {
   const status = error.response?.status;
 
-  return (
-    !error.response || 
-    [408, 429, 500, 502, 503, 504].includes(status)
-  );
+  return !error.response || [408, 429, 500, 502, 503, 504].includes(status);
 }
 
 function sleep(ms, signal) {
   return new Promise((resolve, reject) => {
     if (signal.aborted) {
-      reject(new Error('Request cancelled'));
+      reject(new Error("Request cancelled"));
       return;
     }
 
@@ -1286,14 +1202,14 @@ function sleep(ms, signal) {
     function onAbort() {
       clearTimeout(timer);
       cleanup();
-      reject(new Error('Request cancelled'));
+      reject(new Error("Request cancelled"));
     }
 
     function cleanup() {
-      signal.removeEventListener('abort', onAbort);
+      signal.removeEventListener("abort", onAbort);
     }
 
-    signal.addEventListener('abort', onAbort, {
+    signal.addEventListener("abort", onAbort, {
       once: true,
     });
   });
@@ -1302,23 +1218,15 @@ function sleep(ms, signal) {
 async function fetchWithRetry(customerId, signal) {
   for (let attempt = 0; ; attempt++) {
     if (signal.aborted) {
-      throw new Error('Request cancelled');
+      throw new Error("Request cancelled");
     }
 
     try {
-      const response = await api.get(
-        `/customers/${customerId}`,
-        { signal }
-      );
+      const response = await api.get(`/customers/${customerId}`, { signal });
 
       return response.data;
-
     } catch (error) {
-      if (
-        signal.aborted ||
-        attempt >= MAX_RETRIES ||
-        !isRetryable(error)
-      ) {
+      if (signal.aborted || attempt >= MAX_RETRIES || !isRetryable(error)) {
         throw error;
       }
 
@@ -1346,14 +1254,13 @@ export function acquireCustomer(customerId) {
 
     requests.set(customerId, entry);
 
-    entry.promise = fetchWithRetry(
-      customerId,
-      controller.signal
-    ).finally(() => {
-      if (requests.get(customerId) === entry) {
-        requests.delete(customerId);
-      }
-    });
+    entry.promise = fetchWithRetry(customerId, controller.signal).finally(
+      () => {
+        if (requests.get(customerId) === entry) {
+          requests.delete(customerId);
+        }
+      },
+    );
   }
 
   entry.subscribers++;
@@ -1369,10 +1276,7 @@ export function acquireCustomer(customerId) {
 
       entry.subscribers--;
 
-      if (
-        entry.subscribers === 0 &&
-        requests.get(customerId) === entry
-      ) {
+      if (entry.subscribers === 0 && requests.get(customerId) === entry) {
         // Abort current API request or backoff delay.
         entry.controller.abort();
       }
@@ -1401,44 +1305,34 @@ Note that `429` may include a `Retry-After` header. In production, I would respe
 Each Saga worker subscribes to the shared Promise.
 
 ```javascript
-import {
-  call,
-  put,
-  cancelled,
-} from 'redux-saga/effects';
+import { call, put, cancelled } from "redux-saga/effects";
 
-import { acquireCustomer } from './customerService';
+import { acquireCustomer } from "./customerService";
 
 function* fetchCustomerWorker(action) {
   const customerId = action.payload.customerId;
 
-  const subscription = yield call(
-    acquireCustomer,
-    customerId
-  );
+  const subscription = yield call(acquireCustomer, customerId);
 
   try {
     yield put({
-      type: 'CUSTOMER_LOADING',
+      type: "CUSTOMER_LOADING",
       payload: customerId,
     });
 
-    const customer = yield call(
-      () => subscription.promise
-    );
+    const customer = yield call(() => subscription.promise);
 
     yield put({
-      type: 'CUSTOMER_SUCCESS',
+      type: "CUSTOMER_SUCCESS",
       payload: {
         customerId,
         data: customer,
       },
     });
-
   } catch (error) {
     if (!subscription.controllerAborted) {
       yield put({
-        type: 'CUSTOMER_FAILURE',
+        type: "CUSTOMER_FAILURE",
         payload: {
           customerId,
           message: error.message,
@@ -1453,10 +1347,10 @@ function* fetchCustomerWorker(action) {
 
 The important lifecycle is:
 
-* Three Saga workers acquire the same Promise.
-* All three wait for the same result.
-* Each worker releases its subscription when finished or cancelled.
-* Only the last release aborts the shared request.
+- Three Saga workers acquire the same Promise.
+- All three wait for the same result.
+- Each worker releases its subscription when finished or cancelled.
+- Only the last release aborts the shared request.
 
 The example above illustrates the Saga integration; the `controllerAborted` property would need to be exposed by the service if used. A more reliable implementation uses a dedicated cancellation error type or checks the shared signal.
 
@@ -1469,7 +1363,7 @@ useEffect(() => {
   const subscriptionId = crypto.randomUUID();
 
   dispatch({
-    type: 'FETCH_CUSTOMER_REQUEST',
+    type: "FETCH_CUSTOMER_REQUEST",
     payload: {
       customerId,
       subscriptionId,
@@ -1478,7 +1372,7 @@ useEffect(() => {
 
   return () => {
     dispatch({
-      type: 'CANCEL_CUSTOMER_SUBSCRIPTION',
+      type: "CANCEL_CUSTOMER_SUBSCRIPTION",
       payload: { subscriptionId },
     });
   };
@@ -1575,7 +1469,7 @@ How would you ensure that:
 2. Customer 102 starts fetching immediately.
 3. A late response for customer 101 cannot overwrite customer 102's data.
 4. The shared request for customer 101 continues if another component still needs it?
-This tests request isolation, cancellation, reference counting, and stale-response protection.
+   This tests request isolation, cancellation, reference counting, and stale-response protection.
 
 I would implement a **centralized request scheduler** between Redux Saga and Axios.
 
@@ -1602,4 +1496,3 @@ Off-screen cards
 Normal priority
 
 **Concurrency limiter**
-

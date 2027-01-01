@@ -18,7 +18,7 @@ It combines:
 
 Event-driven systems typically use a publish-subscribe (Pub/Sub) or observer pattern where subscribers listen for changes and are notified when events occur. [\[skilled.dev\]](https://skilled.dev/course/pub-sub-and-event-driven-programming), [\[javascript...english.io\]](https://javascript.plainenglish.io/building-resilient-frontend-systems-with-event-driven-javascript-1bda090b9620), [\[medium.com\]](https://medium.com/@ignatovich.dm/implementing-the-pub-sub-pattern-in-javascript-a-guide-for-beginners-44714a76d8c7)
 
-***
+---
 
 # Problem Statement
 
@@ -44,7 +44,7 @@ Output
 Sudhir John
 ```
 
-***
+---
 
 # Expected API
 
@@ -62,7 +62,7 @@ store.on(key, callback);
 store.off(key, callback);
 ```
 
-***
+---
 
 # Data Structure
 
@@ -79,7 +79,7 @@ Store
 
 A common implementation stores values separately from event subscribers/listeners. [\[javascript...english.io\]](https://javascript.plainenglish.io/big-tech-interview-question-build-a-key-value-store-with-listeners-abe34c15b93a), [\[medium.com\]](https://medium.com/@ignatovich.dm/implementing-the-pub-sub-pattern-in-javascript-a-guide-for-beginners-44714a76d8c7)
 
-***
+---
 
 # Basic Solution
 
@@ -88,8 +88,7 @@ class EventStore {
   constructor() {
     this.data = new Map();
 
-    this.listeners =
-      new Map();
+    this.listeners = new Map();
   }
 
   get(key) {
@@ -101,118 +100,64 @@ class EventStore {
   }
 
   set(key, value) {
-    const oldValue =
-      this.data.get(key);
+    const oldValue = this.data.get(key);
 
-    this.data.set(
-      key,
-      value
-    );
+    this.data.set(key, value);
 
-    this.emit(
-      key,
-      oldValue,
-      value
-    );
+    this.emit(key, oldValue, value);
   }
 
   delete(key) {
-    const oldValue =
-      this.data.get(key);
+    const oldValue = this.data.get(key);
 
-    this.data.delete(
-      key
-    );
+    this.data.delete(key);
 
-    this.emit(
-      key,
-      oldValue,
-      undefined
-    );
+    this.emit(key, oldValue, undefined);
   }
 
   on(key, callback) {
-    if (
-      !this.listeners.has(
-        key
-      )
-    ) {
-      this.listeners.set(
-        key,
-        new Set()
-      );
+    if (!this.listeners.has(key)) {
+      this.listeners.set(key, new Set());
     }
 
-    this.listeners
-      .get(key)
-      .add(callback);
+    this.listeners.get(key).add(callback);
   }
 
   off(key, callback) {
-    this.listeners
-      .get(key)
-      ?.delete(
-        callback
-      );
+    this.listeners.get(key)?.delete(callback);
   }
 
-  emit(
-    key,
-    oldVal,
-    newVal
-  ) {
-    const handlers =
-      this.listeners.get(
-        key
-      );
+  emit(key, oldVal, newVal) {
+    const handlers = this.listeners.get(key);
 
     if (!handlers) {
       return;
     }
 
-    handlers.forEach(
-      callback =>
-        callback(
-          oldVal,
-          newVal
-        )
-    );
+    handlers.forEach((callback) => callback(oldVal, newVal));
   }
 }
 ```
 
-***
+---
 
 # Usage
 
 ```js
-const store =
-  new EventStore();
+const store = new EventStore();
 
-store.on(
-  "name",
-  (
-    oldValue,
-    newValue
-  ) => {
-    console.log(
-      `Changed:
+store.on("name", (oldValue, newValue) => {
+  console.log(
+    `Changed:
       ${oldValue}
       ->
-      ${newValue}`
-    );
-  }
-);
+      ${newValue}`,
+  );
+});
 
-store.set(
-  "name",
-  "Sudhir"
-);
+store.set("name", "Sudhir");
 
-store.set(
-  "name",
-  "John"
-);
+store.set("name", "John");
 ```
 
 Output
@@ -225,7 +170,7 @@ Changed:
 Sudhir -> John
 ```
 
-***
+---
 
 # Improve: Avoid Duplicate Events
 
@@ -260,19 +205,14 @@ set(key, value) {
 
 Avoiding unnecessary notifications when values do not change is a commonly discussed design improvement for listener-based stores. [\[javascript...english.io\]](https://javascript.plainenglish.io/big-tech-interview-question-build-a-key-value-store-with-listeners-abe34c15b93a)
 
-***
+---
 
 # Global Change Events
 
 ```js
-store.on(
-  "*",
-  event => {
-    console.log(
-      event
-    );
-  }
-);
+store.on("*", (event) => {
+  console.log(event);
+});
 ```
 
 Event:
@@ -285,7 +225,7 @@ Event:
 }
 ```
 
-***
+---
 
 # Unsubscribe Support
 
@@ -304,46 +244,29 @@ on(key, callback) {
 Usage:
 
 ```js
-const unsubscribe =
-  store.on(
-    "name",
-    callback
-  );
+const unsubscribe = store.on("name", callback);
 
 unsubscribe();
 ```
 
 Returning an unsubscribe handler is a common Pub/Sub design pattern. [\[javascript...english.io\]](https://javascript.plainenglish.io/big-tech-interview-question-build-a-key-value-store-with-listeners-abe34c15b93a), [\[medium.com\]](https://medium.com/@ignatovich.dm/implementing-the-pub-sub-pattern-in-javascript-a-guide-for-beginners-44714a76d8c7)
 
-***
+---
 
 # React Store Version
 
 ```js
-const store =
-  new EventStore();
+const store = new EventStore();
 ```
 
-```tsx
+```js
 function useStore(key) {
-  const [value,
-    setValue] =
-      useState(
-        store.get(key)
-      );
+  const [value, setValue] = useState(store.get(key));
 
   useEffect(() => {
-    return store.on(
-      key,
-      (
-        _,
-        newValue
-      ) => {
-        setValue(
-          newValue
-        );
-      }
-    );
+    return store.on(key, (_, newValue) => {
+      setValue(newValue);
+    });
   }, [key]);
 
   return value;
@@ -352,35 +275,25 @@ function useStore(key) {
 
 Usage:
 
-```tsx
-const name =
-  useStore("name");
+```js
+const name = useStore("name");
 ```
 
-***
+---
 
 # Advanced Version
 
 Support namespaced events:
 
 ```js
-store.on(
-  "user:name",
-  callback
-);
+store.on("user:name", callback);
 
-store.on(
-  "user:*",
-  callback
-);
+store.on("user:*", callback);
 
-store.on(
-  "*",
-  callback
-);
+store.on("*", callback);
 ```
 
-***
+---
 
 # Complexity
 
@@ -412,7 +325,7 @@ O(1)
 
 (using `Set`)
 
-***
+---
 
 # Senior Interview Answer
 
@@ -476,8 +389,8 @@ class EventStore {
    * @returns {Function} Unsubscribe cleanup function
    */
   on(keyPattern, callback) {
-    if (typeof callback !== 'function') {
-      throw new TypeError('Listener callback must be a function');
+    if (typeof callback !== "function") {
+      throw new TypeError("Listener callback must be a function");
     }
 
     if (!this.listeners.has(keyPattern)) {
@@ -511,26 +424,28 @@ class EventStore {
 
     // 1. Exact Key Matching
     if (this.listeners.has(key)) {
-      this.listeners.get(key).forEach(cb => matchedCallbacks.add(cb));
+      this.listeners.get(key).forEach((cb) => matchedCallbacks.add(cb));
     }
 
     // 2. Namespaced Wildcards (e.g. 'user:name' matches 'user:*')
-    if (key.includes(':')) {
-      const namespace = key.split(':')[0];
+    if (key.includes(":")) {
+      const namespace = key.split(":")[0];
       const namespacePattern = `${namespace}:*`;
       if (this.listeners.has(namespacePattern)) {
-        this.listeners.get(namespacePattern).forEach(cb => matchedCallbacks.add(cb));
+        this.listeners
+          .get(namespacePattern)
+          .forEach((cb) => matchedCallbacks.add(cb));
       }
     }
 
     // 3. Global Wildcard '*'
-    if (this.listeners.has('*')) {
-      this.listeners.get('*').forEach(cb => matchedCallbacks.add(cb));
+    if (this.listeners.has("*")) {
+      this.listeners.get("*").forEach((cb) => matchedCallbacks.add(cb));
     }
 
     // 4. Safely execute callbacks (Isolate subscriber errors)
     const eventPayload = { key, oldValue, newValue };
-    matchedCallbacks.forEach(callback => {
+    matchedCallbacks.forEach((callback) => {
       try {
         callback(oldValue, newValue, eventPayload);
       } catch (error) {
@@ -539,7 +454,6 @@ class EventStore {
     });
   }
 }
-
 ```
 
 ---
@@ -550,8 +464,8 @@ In modern React (React 18+), building state subscriptions via `useEffect` + `use
 
 The correct pattern is **`useSyncExternalStore`**:
 
-```tsx
-import { useSyncExternalStore, useCallback } from 'react';
+```js
+import { useSyncExternalStore, useCallback } from "react";
 
 const globalStore = new EventStore();
 
@@ -565,7 +479,7 @@ export function useStore(key) {
       // Subscribe to key changes and notify React
       return globalStore.on(key, () => onStoreChange());
     },
-    [key]
+    [key],
   );
 
   // 2. Define snapshot getter
@@ -576,7 +490,6 @@ export function useStore(key) {
   // 3. React manages synchronization safely across concurrent transitions
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 }
-
 ```
 
 ---
@@ -655,7 +568,7 @@ class PriorityAsyncEventStore {
     const queue = this.listeners.get(key);
 
     // Insert subscriber in sorted position (higher priority first)
-    const insertIndex = queue.findIndex(sub => sub.priority < priority);
+    const insertIndex = queue.findIndex((sub) => sub.priority < priority);
     if (insertIndex === -1) {
       queue.push(subscriber);
     } else {
@@ -666,7 +579,10 @@ class PriorityAsyncEventStore {
     return () => {
       const currentQueue = this.listeners.get(key);
       if (currentQueue) {
-        this.listeners.set(key, currentQueue.filter(sub => sub.callback !== callback));
+        this.listeners.set(
+          key,
+          currentQueue.filter((sub) => sub.callback !== callback),
+        );
       }
     };
   }
@@ -674,7 +590,7 @@ class PriorityAsyncEventStore {
   /**
    * Set a key and queue an asynchronous change event
    */
-  async set(key, value, mode = 'waterfall') {
+  async set(key, value, mode = "waterfall") {
     const oldValue = this.data.get(key);
 
     if (this.data.has(key) && Object.is(oldValue, value)) {
@@ -685,7 +601,14 @@ class PriorityAsyncEventStore {
 
     // Enqueue event for processing
     return new Promise((resolve, reject) => {
-      this.eventQueue.push({ key, oldValue, newValue: value, mode, resolve, reject });
+      this.eventQueue.push({
+        key,
+        oldValue,
+        newValue: value,
+        mode,
+        resolve,
+        reject,
+      });
       this.processQueue();
     });
   }
@@ -704,7 +627,10 @@ class PriorityAsyncEventStore {
         await this.dispatchAsync(event);
         event.resolve(true);
       } catch (err) {
-        console.error(`[EventStore] Failed to process event for key "${event.key}":`, err);
+        console.error(
+          `[EventStore] Failed to process event for key "${event.key}":`,
+          err,
+        );
         event.reject(err);
       }
     }
@@ -727,25 +653,26 @@ class PriorityAsyncEventStore {
       isCancelled: false,
       stopPropagation() {
         this.isCancelled = true;
-      }
+      },
     };
 
-    if (mode === 'waterfall') {
+    if (mode === "waterfall") {
       // MODE 1: Waterfall / Sequential (High priority completes BEFORE lower priority runs)
       for (const { callback } of subscribers) {
         if (eventContext.isCancelled) break; // Stop pipeline if cancelled
         await callback(oldValue, newValue, eventContext);
       }
-    } else if (mode === 'parallel') {
+    } else if (mode === "parallel") {
       // MODE 2: Parallel (All listeners start concurrently, but priority sorted invocation)
       const promises = subscribers.map(({ callback }) =>
-        Promise.resolve().then(() => callback(oldValue, newValue, eventContext))
+        Promise.resolve().then(() =>
+          callback(oldValue, newValue, eventContext),
+        ),
       );
       await Promise.allSettled(promises);
     }
   }
 }
-
 ```
 
 ---
@@ -764,39 +691,50 @@ We have three listeners with different priorities:
 const store = new PriorityAsyncEventStore();
 
 // Low Priority Listener (Analytics)
-store.on('user', async (oldVal, newVal) => {
-  console.log('[Analytics] Logging login for:', newVal.name);
-}, { priority: 0 });
+store.on(
+  "user",
+  async (oldVal, newVal) => {
+    console.log("[Analytics] Logging login for:", newVal.name);
+  },
+  { priority: 0 },
+);
 
 // High Priority Listener (Validation / Guard)
-store.on('user', async (oldVal, newVal, ctx) => {
-  console.log('[Auth Guard] Validating user session...');
-  
-  // Simulate async API validation delay
-  await new Promise(r => setTimeout(r, 100));
+store.on(
+  "user",
+  async (oldVal, newVal, ctx) => {
+    console.log("[Auth Guard] Validating user session...");
 
-  if (!newVal.token) {
-    console.log('[Auth Guard] Invalid token! Cancelling event pipeline.');
-    ctx.stopPropagation(); // Prevents lower priority listeners from running!
-  }
-}, { priority: 100 });
+    // Simulate async API validation delay
+    await new Promise((r) => setTimeout(r, 100));
+
+    if (!newVal.token) {
+      console.log("[Auth Guard] Invalid token! Cancelling event pipeline.");
+      ctx.stopPropagation(); // Prevents lower priority listeners from running!
+    }
+  },
+  { priority: 100 },
+);
 
 // Medium Priority Listener (UI Sync)
-store.on('user', async (oldVal, newVal) => {
-  console.log('[UI Sync] Rendering user dashboard for:', newVal.name);
-}, { priority: 50 });
+store.on(
+  "user",
+  async (oldVal, newVal) => {
+    console.log("[UI Sync] Rendering user dashboard for:", newVal.name);
+  },
+  { priority: 50 },
+);
 
 // --- EXECUTION TEST ---
 async function run() {
-  console.log('--- TEST 1: Valid Login ---');
-  await store.set('user', { name: 'Alice', token: 'valid-secret-123' });
+  console.log("--- TEST 1: Valid Login ---");
+  await store.set("user", { name: "Alice", token: "valid-secret-123" });
 
-  console.log('\n--- TEST 2: Invalid Login (Pipeline Cancelled) ---');
-  await store.set('user', { name: 'Bob', token: null });
+  console.log("\n--- TEST 2: Invalid Login (Pipeline Cancelled) ---");
+  await store.set("user", { name: "Bob", token: null });
 }
 
 run();
-
 ```
 
 #### Output Log
@@ -889,7 +827,7 @@ class PriorityAsyncEventStore {
     const queue = this.listeners.get(key);
 
     // Insert subscriber in sorted position (higher priority first)
-    const insertIndex = queue.findIndex(sub => sub.priority < priority);
+    const insertIndex = queue.findIndex((sub) => sub.priority < priority);
     if (insertIndex === -1) {
       queue.push(subscriber);
     } else {
@@ -900,7 +838,10 @@ class PriorityAsyncEventStore {
     return () => {
       const currentQueue = this.listeners.get(key);
       if (currentQueue) {
-        this.listeners.set(key, currentQueue.filter(sub => sub.callback !== callback));
+        this.listeners.set(
+          key,
+          currentQueue.filter((sub) => sub.callback !== callback),
+        );
       }
     };
   }
@@ -908,7 +849,7 @@ class PriorityAsyncEventStore {
   /**
    * Set a key and queue an asynchronous change event
    */
-  async set(key, value, mode = 'waterfall') {
+  async set(key, value, mode = "waterfall") {
     const oldValue = this.data.get(key);
 
     if (this.data.has(key) && Object.is(oldValue, value)) {
@@ -919,7 +860,14 @@ class PriorityAsyncEventStore {
 
     // Enqueue event for processing
     return new Promise((resolve, reject) => {
-      this.eventQueue.push({ key, oldValue, newValue: value, mode, resolve, reject });
+      this.eventQueue.push({
+        key,
+        oldValue,
+        newValue: value,
+        mode,
+        resolve,
+        reject,
+      });
       this.processQueue();
     });
   }
@@ -938,7 +886,10 @@ class PriorityAsyncEventStore {
         await this.dispatchAsync(event);
         event.resolve(true);
       } catch (err) {
-        console.error(`[EventStore] Failed to process event for key "${event.key}":`, err);
+        console.error(
+          `[EventStore] Failed to process event for key "${event.key}":`,
+          err,
+        );
         event.reject(err);
       }
     }
@@ -961,25 +912,26 @@ class PriorityAsyncEventStore {
       isCancelled: false,
       stopPropagation() {
         this.isCancelled = true;
-      }
+      },
     };
 
-    if (mode === 'waterfall') {
+    if (mode === "waterfall") {
       // MODE 1: Waterfall / Sequential (High priority completes BEFORE lower priority runs)
       for (const { callback } of subscribers) {
         if (eventContext.isCancelled) break; // Stop pipeline if cancelled
         await callback(oldValue, newValue, eventContext);
       }
-    } else if (mode === 'parallel') {
+    } else if (mode === "parallel") {
       // MODE 2: Parallel (All listeners start concurrently, but priority sorted invocation)
       const promises = subscribers.map(({ callback }) =>
-        Promise.resolve().then(() => callback(oldValue, newValue, eventContext))
+        Promise.resolve().then(() =>
+          callback(oldValue, newValue, eventContext),
+        ),
       );
       await Promise.allSettled(promises);
     }
   }
 }
-
 ```
 
 ---
@@ -998,39 +950,50 @@ We have three listeners with different priorities:
 const store = new PriorityAsyncEventStore();
 
 // Low Priority Listener (Analytics)
-store.on('user', async (oldVal, newVal) => {
-  console.log('[Analytics] Logging login for:', newVal.name);
-}, { priority: 0 });
+store.on(
+  "user",
+  async (oldVal, newVal) => {
+    console.log("[Analytics] Logging login for:", newVal.name);
+  },
+  { priority: 0 },
+);
 
 // High Priority Listener (Validation / Guard)
-store.on('user', async (oldVal, newVal, ctx) => {
-  console.log('[Auth Guard] Validating user session...');
-  
-  // Simulate async API validation delay
-  await new Promise(r => setTimeout(r, 100));
+store.on(
+  "user",
+  async (oldVal, newVal, ctx) => {
+    console.log("[Auth Guard] Validating user session...");
 
-  if (!newVal.token) {
-    console.log('[Auth Guard] Invalid token! Cancelling event pipeline.');
-    ctx.stopPropagation(); // Prevents lower priority listeners from running!
-  }
-}, { priority: 100 });
+    // Simulate async API validation delay
+    await new Promise((r) => setTimeout(r, 100));
+
+    if (!newVal.token) {
+      console.log("[Auth Guard] Invalid token! Cancelling event pipeline.");
+      ctx.stopPropagation(); // Prevents lower priority listeners from running!
+    }
+  },
+  { priority: 100 },
+);
 
 // Medium Priority Listener (UI Sync)
-store.on('user', async (oldVal, newVal) => {
-  console.log('[UI Sync] Rendering user dashboard for:', newVal.name);
-}, { priority: 50 });
+store.on(
+  "user",
+  async (oldVal, newVal) => {
+    console.log("[UI Sync] Rendering user dashboard for:", newVal.name);
+  },
+  { priority: 50 },
+);
 
 // --- EXECUTION TEST ---
 async function run() {
-  console.log('--- TEST 1: Valid Login ---');
-  await store.set('user', { name: 'Alice', token: 'valid-secret-123' });
+  console.log("--- TEST 1: Valid Login ---");
+  await store.set("user", { name: "Alice", token: "valid-secret-123" });
 
-  console.log('\n--- TEST 2: Invalid Login (Pipeline Cancelled) ---');
-  await store.set('user', { name: 'Bob', token: null });
+  console.log("\n--- TEST 2: Invalid Login (Pipeline Cancelled) ---");
+  await store.set("user", { name: "Bob", token: null });
 }
 
 run();
-
 ```
 
 #### Output Log

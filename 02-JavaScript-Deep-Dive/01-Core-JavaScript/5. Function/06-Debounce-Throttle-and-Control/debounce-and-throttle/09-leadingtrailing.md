@@ -40,7 +40,7 @@ function debounce(func, wait, leading = false, trailing = true) {
 
     // Clear the timeout (if any) and set a new one
     clearTimeout(timeout);
-    
+
     timeout = setTimeout(() => {
       if (trailing) {
         invokeFunc();
@@ -62,9 +62,9 @@ const logMessage = (message) => {
 const debouncedLog = debounce(logMessage, 1000, true, true);
 
 // Simulating rapid function calls
-debouncedLog('Hello!');
-debouncedLog('How are you?');
-debouncedLog('Good morning!');
+debouncedLog("Hello!");
+debouncedLog("How are you?");
+debouncedLog("Good morning!");
 
 // Output:
 // "Hello!" (Immediately after first call due to leading = true)
@@ -152,7 +152,10 @@ const onChange = (e) => {
   console.log("Input value:", e.target.value);
 };
 
-const debouncedSearch = debounce(onChange, 1000, { leading: true, trailing: true });
+const debouncedSearch = debounce(onChange, 1000, {
+  leading: true,
+  trailing: true,
+});
 
 // Attach to an input element
 const input = document.getElementById("search");
@@ -182,15 +185,15 @@ input.addEventListener("keyup", debouncedSearch);
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Debounce Example</title>
-</head>
-<body>
-  <input type="text" id="search" placeholder="Type something...">
-  <script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Debounce Example</title>
+  </head>
+  <body>
+    <input type="text" id="search" placeholder="Type something..." />
+    <script src="script.js"></script>
+  </body>
 </html>
 ```
 
@@ -201,7 +204,7 @@ input.addEventListener("keyup", debouncedSearch);
 
 This implementation ensures flexibility and covers all edge cases while remaining easy to integrate into real-world applications.
 
-******************
+---
 
 # **Debounce with Leading and Trailing Options**
 
@@ -291,11 +294,7 @@ A better approach is to explicitly track whether there are pending arguments for
 This implementation supports all three modes and also provides `cancel()` and `flush()`.
 
 ```javascript
-function debounce(
-  fn,
-  wait,
-  { leading = false, trailing = true } = {}
-) {
+function debounce(fn, wait, { leading = false, trailing = true } = {}) {
   let timeout = null;
   let lastArgs;
   let lastThis;
@@ -415,25 +414,22 @@ function logMessage(message) {
 }
 
 // Leading only
-const leadingDebounce = debounce(
-  logMessage,
-  1000,
-  { leading: true, trailing: false }
-);
+const leadingDebounce = debounce(logMessage, 1000, {
+  leading: true,
+  trailing: false,
+});
 
 // Trailing only
-const trailingDebounce = debounce(
-  logMessage,
-  1000,
-  { leading: false, trailing: true }
-);
+const trailingDebounce = debounce(logMessage, 1000, {
+  leading: false,
+  trailing: true,
+});
 
 // Leading + trailing
-const bothDebounce = debounce(
-  logMessage,
-  1000,
-  { leading: true, trailing: true }
-);
+const bothDebounce = debounce(logMessage, 1000, {
+  leading: true,
+  trailing: true,
+});
 ```
 
 Test the leading + trailing version:
@@ -469,7 +465,7 @@ There is no second trailing execution because no additional call occurred during
 
 For React, create the debounced function once and clean it up when the component unmounts.
 
-```jsx
+```js
 import { useEffect, useMemo, useState } from "react";
 
 function Search() {
@@ -482,9 +478,9 @@ function Search() {
           console.log("Searching:", value);
         },
         500,
-        { leading: false, trailing: true }
+        { leading: false, trailing: true },
       ),
-    []
+    [],
   );
 
   useEffect(() => {
@@ -501,11 +497,7 @@ function Search() {
   }
 
   return (
-    <input
-      value={query}
-      onChange={handleChange}
-      placeholder="Search..."
-    />
+    <input value={query} onChange={handleChange} placeholder="Search..." />
   );
 }
 ```

@@ -2,7 +2,7 @@
 
 For multi-level headers:
 
-```jsx
+```js
 <th id="employee">
   Employee
 </th>
@@ -14,5 +14,4 @@ For multi-level headers:
 
 This explicitly connects cells with headers.
 
-***
-
+---

@@ -10,11 +10,11 @@ Features:
 ✅ Auto-play selected video  
 ✅ Accessible controls
 
-***
+---
 
 ## App.jsx
 
-```jsx
+```js
 import { useState } from "react";
 import CustomVideoPlayer from "./CustomVideoPlayer";
 
@@ -103,5 +103,4 @@ export default function App() {
 }
 ```
 
-***
-
+---

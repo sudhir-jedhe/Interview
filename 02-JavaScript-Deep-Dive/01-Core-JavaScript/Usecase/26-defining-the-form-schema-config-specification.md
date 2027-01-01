@@ -131,7 +131,7 @@ export function buildDynamicZodSchema(fields: FieldConfig[]) {
 
 Now build a generic engine component (`ConfigForm`) that receives the JSON spec, evaluates conditional visibility dynamically via `useWatch`, and renders input controls accordingly.
 
-```tsx
+```js
 // components/ConfigForm.tsx
 import React, { useMemo } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -293,7 +293,7 @@ export function ConfigForm({ config, onSubmit }: ConfigFormProps) {
 
 Now you can build complex forms purely by defining or fetching JSON objects:
 
-```tsx
+```js
 // App.tsx
 import React from "react";
 import { ConfigForm } from "./components/ConfigForm";

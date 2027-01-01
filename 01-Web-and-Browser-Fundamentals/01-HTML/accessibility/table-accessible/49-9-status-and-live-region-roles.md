@@ -2,18 +2,14 @@
 
 ### Status
 
-```jsx
-<div role="status">
-  Profile saved successfully
-</div>
+```js
+<div role="status">Profile saved successfully</div>
 ```
 
 ### Alert
 
-```jsx
-<div role="alert">
-  Network Error
-</div>
+```js
+<div role="alert">Network Error</div>
 ```
 
 Difference:
@@ -23,5 +19,4 @@ Difference:
 | `status` | Polite announcement    |
 | `alert`  | Immediate announcement |
 
-***
-
+---

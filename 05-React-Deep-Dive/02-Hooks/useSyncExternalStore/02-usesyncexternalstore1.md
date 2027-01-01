@@ -35,22 +35,21 @@ export const scoreStore = {
     return () => listeners.delete(listener);
   },
 };
-
 ```
 
 ---
 
 **Step 2: Consume the store with `useSyncExternalStore**`
 
-```jsx
-import React, { useSyncExternalStore } from 'react';
-import { scoreStore } from './store';
+```js
+import React, { useSyncExternalStore } from "react";
+import { scoreStore } from "./store";
 
 function ScoreBoard() {
   // useSyncExternalStore(subscribe, getSnapshot)
   const score = useSyncExternalStore(
     scoreStore.subscribe,
-    scoreStore.getSnapshot
+    scoreStore.getSnapshot,
   );
 
   const handleIncrement = () => {
@@ -66,7 +65,6 @@ function ScoreBoard() {
 }
 
 export default ScoreBoard;
-
 ```
 
 ---
@@ -81,24 +79,24 @@ export default ScoreBoard;
 
 **Key Advantages of `useSyncExternalStore**`
 
-* **Prevents Tearing:** Guarantees consistent state reads during Concurrent React rendering without UI mismatches.
-* **Decoupled Architecture:** Keeps mutable state logic entirely outside React component lifecycles in plain JavaScript.
+- **Prevents Tearing:** Guarantees consistent state reads during Concurrent React rendering without UI mismatches.
+- **Decoupled Architecture:** Keeps mutable state logic entirely outside React component lifecycles in plain JavaScript.
 
 **1. Subscribing to Browser Online/Offline Status**
 
 Instead of using `useEffect` with `useState` and manual event listener management, `useSyncExternalStore` provides a clean, declarative connection to browser APIs.
 
-```tsx
-import React, { useSyncExternalStore } from 'react';
+```js
+import React, { useSyncExternalStore } from "react";
 
 // Subscribe to browser network events
 function subscribe(callback: () => void) {
-  window.addEventListener('online', callback);
-  window.addEventListener('offline', callback);
+  window.addEventListener("online", callback);
+  window.addEventListener("offline", callback);
 
   return () => {
-    window.removeEventListener('online', callback);
-    window.removeEventListener('offline', callback);
+    window.removeEventListener("online", callback);
+    window.removeEventListener("offline", callback);
   };
 }
 
@@ -116,13 +114,8 @@ export function useOnlineStatus() {
 export function NetworkIndicator() {
   const isOnline = useOnlineStatus();
 
-  return (
-    <div>
-      Status: {isOnline ? '🟢 Connected' : '🔴 Disconnected'}
-    </div>
-  );
+  return <div>Status: {isOnline ? "🟢 Connected" : "🔴 Disconnected"}</div>;
 }
-
 ```
 
 ---
@@ -131,15 +124,15 @@ export function NetworkIndicator() {
 
 Track screen size or theme changes without layout shifts or extra state hooks.
 
-```tsx
-import React, { useSyncExternalStore } from 'react';
+```js
+import React, { useSyncExternalStore } from "react";
 
 function useMediaQuery(query: string) {
   const subscribe = (callback: () => void) => {
     const matchMedia = window.matchMedia(query);
-    matchMedia.addEventListener('change', callback);
+    matchMedia.addEventListener("change", callback);
 
-    return () => matchMedia.removeEventListener('change', callback);
+    return () => matchMedia.removeEventListener("change", callback);
   };
 
   const getSnapshot = () => window.matchMedia(query).matches;
@@ -152,15 +145,18 @@ function useMediaQuery(query: string) {
 
 // Usage in Component
 export function ResponsiveNav() {
-  const isMobile = useMediaQuery('(max-width: 768px)');
+  const isMobile = useMediaQuery("(max-width: 768px)");
 
   return (
     <nav>
-      {isMobile ? <button>☰ Menu</button> : <div>Desktop Navigation Links</div>}
+      {isMobile ? (
+        <button>☰ Menu</button>
+      ) : (
+        <div>Desktop Navigation Links</div>
+      )}
     </nav>
   );
 }
-
 ```
 
 ---
@@ -169,8 +165,8 @@ export function ResponsiveNav() {
 
 Synchronize local storage changes across tabs and local updates within the same component tree.
 
-```tsx
-import React, { useSyncExternalStore } from 'react';
+```js
+import React, { useSyncExternalStore } from "react";
 
 const listeners = new Set<() => void>();
 
@@ -192,11 +188,11 @@ export const localStore = {
     const handleStorage = (event: StorageEvent) => {
       listener();
     };
-    window.addEventListener('storage', handleStorage);
+    window.addEventListener("storage", handleStorage);
 
     return () => {
       listeners.delete(listener);
-      window.removeEventListener('storage', handleStorage);
+      window.removeEventListener("storage", handleStorage);
     };
   },
 };
@@ -205,27 +201,31 @@ export const localStore = {
 export function ThemeSwitcher() {
   const theme = useSyncExternalStore(
     localStore.subscribe,
-    () => localStore.getItem('app_theme') ?? 'light'
+    () => localStore.getItem("app_theme") ?? "light",
   );
 
   const toggleTheme = () => {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    localStore.setItem('app_theme', nextTheme);
+    const nextTheme = theme === "light" ? "dark" : "light";
+    localStore.setItem("app_theme", nextTheme);
   };
 
   return (
-    <div style={{ background: theme === 'dark' ? '#222' : '#fff', color: theme === 'dark' ? '#fff' : '#000' }}>
+    <div
+      style={{
+        background: theme === "dark" ? "#222" : "#fff",
+        color: theme === "dark" ? "#fff" : "#000",
+      }}
+    >
       <p>Active Theme: {theme}</p>
       <button onClick={toggleTheme}>Toggle Theme</button>
     </div>
   );
 }
-
 ```
 
 ---
 
 **Critical Rule: Stable `getSnapshot` References**
 
-* **Primitives (Numbers, Booleans, Strings):** Can be returned directly.
-* **Objects/Arrays:** `getSnapshot` must return the **same object reference** if the underlying data has not changed. Returning a new object reference (e.g., `() => ({ user: store.user })`) on every call triggers an infinite re-render loop.
+- **Primitives (Numbers, Booleans, Strings):** Can be returned directly.
+- **Objects/Arrays:** `getSnapshot` must return the **same object reference** if the underlying data has not changed. Returning a new object reference (e.g., `() => ({ user: store.user })`) on every call triggers an infinite re-render loop.

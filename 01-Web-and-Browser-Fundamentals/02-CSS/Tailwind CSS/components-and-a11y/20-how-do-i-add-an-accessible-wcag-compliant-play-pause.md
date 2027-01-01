@@ -20,7 +20,7 @@ npm install lucide-react
 
 ### Step 2: Build the Accessible Video Hero Component
 
-```tsx
+```js
 // components/AccessibleVideoHero.tsx
 "use client";
 
@@ -90,8 +90,8 @@ export function AccessibleVideoHero({
   };
 
   return (
-    <section 
-      aria-label="Featured Introduction" 
+    <section
+      aria-label="Featured Introduction"
       className="relative w-full overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-950 aspect-[21/9] min-h-[420px] max-h-[720px] flex items-center shadow-2xl"
     >
       {/* ------------------------------------------------------------------ */}
@@ -128,16 +128,16 @@ export function AccessibleVideoHero({
       )}
 
       {/* WCAG Contrast Gradient Overlay */}
-      <div 
-        aria-hidden="true" 
-        className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-transparent dark:from-black/95 dark:via-black/75 dark:to-black/35 pointer-events-none" 
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-transparent dark:from-black/95 dark:via-black/75 dark:to-black/35 pointer-events-none"
       />
 
       {/* ------------------------------------------------------------------ */}
       {/* 2. FOREGROUND CONTENT LAYER                                        */}
       {/* ------------------------------------------------------------------ */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10 py-12 flex flex-col justify-center gap-6">
-        
+
         {badgeText && (
           <div className="inline-flex items-center gap-2 self-start rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-300 backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-indigo-400 animate-pulse motion-reduce:animate-none" />
@@ -229,12 +229,18 @@ import { test, expect } from "@playwright/test";
 
 test.describe("Background Video Controls Accessibility", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/iframe.html?id=components-accessiblevideohero--default&viewMode=story");
+    await page.goto(
+      "/iframe.html?id=components-accessiblevideohero--default&viewMode=story",
+    );
     await page.waitForLoadState("networkidle");
   });
 
-  test("toggles video play and pause states with keyboard navigation", async ({ page }) => {
-    const pauseBtn = page.getByRole("button", { name: /pause background video/i });
+  test("toggles video play and pause states with keyboard navigation", async ({
+    page,
+  }) => {
+    const pauseBtn = page.getByRole("button", {
+      name: /pause background video/i,
+    });
     await expect(pauseBtn).toBeVisible();
 
     // 1. Focus button via keyboard
@@ -245,7 +251,9 @@ test.describe("Background Video Controls Accessibility", () => {
     await page.keyboard.press("Enter");
 
     // Button label and aria-pressed update
-    const playBtn = page.getByRole("button", { name: /play background video/i });
+    const playBtn = page.getByRole("button", {
+      name: /play background video/i,
+    });
     await expect(playBtn).toBeVisible();
     await expect(playBtn).toHaveAttribute("aria-pressed", "true");
 
@@ -254,14 +262,17 @@ test.describe("Background Video Controls Accessibility", () => {
     await expect(liveRegion).toHaveText(/background video paused/i);
 
     // Verify video DOM element is paused
-    const isPaused = await page.locator("video").evaluate((v: HTMLVideoElement) => v.paused);
+    const isPaused = await page
+      .locator("video")
+      .evaluate((v: HTMLVideoElement) => v.paused);
     expect(isPaused).toBe(true);
 
     // 3. Press Space to resume playback
     await page.keyboard.press("Space");
-    await expect(page.getByRole("button", { name: /pause background video/i })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /pause background video/i }),
+    ).toBeVisible();
     await expect(liveRegion).toHaveText(/background video playing/i);
   });
 });
-
 ```

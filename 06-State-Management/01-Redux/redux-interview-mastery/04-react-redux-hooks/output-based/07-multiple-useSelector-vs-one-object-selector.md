@@ -1,12 +1,16 @@
 # Output: Two separate `useSelector` calls vs one combined object selector
 
-```jsx
+```js
 // Version A: two separate calls
 function StatsA() {
   const count = useSelector((state) => state.cart.items.length);
   const total = useSelector((state) => state.cart.total);
-  console.log('A render');
-  return <span>{count} items, ${total}</span>;
+  console.log("A render");
+  return (
+    <span>
+      {count} items, ${total}
+    </span>
+  );
 }
 
 // Version B: one combined object selector
@@ -15,13 +19,17 @@ function StatsB() {
     count: state.cart.items.length,
     total: state.cart.total,
   }));
-  console.log('B render');
-  return <span>{count} items, ${total}</span>;
+  console.log("B render");
+  return (
+    <span>
+      {count} items, ${total}
+    </span>
+  );
 }
 
 // A single dispatch happens that changes state.user.name, touching
 // neither state.cart.items nor state.cart.total.
-dispatch({ type: 'user/nameChanged', payload: 'Ada' });
+dispatch({ type: "user/nameChanged", payload: "Ada" });
 ```
 
 **Answer:** `'A render'` does **not** log again (both of `StatsA`'s selectors return unchanged primitive values). `'B render'` **does** log again, with the same displayed content as before.

@@ -180,7 +180,7 @@ npm install @company/accounts
 
 Then imports it:
 
-```jsx
+```js
 import Accounts from "@company/accounts";
 
 function App() {
@@ -250,9 +250,9 @@ remoteEntry.js
 
 React · React DOM · Approved shared libraries
 
-The host loads a remote container and requests an exposed module from it. Loading is asynchronous; the remote module is then evaluated and used by the host. 
+The host loads a remote container and requests an exposed module from it. Loading is asynchronous; the remote module is then evaluated and used by the host.
 
-[image](https://www.google.com/s2/favicons?domain=https://webpack.js.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://webpack.js.org&sz=32)
 
 webpack+1
 
@@ -288,8 +288,7 @@ Install Webpack 5 and the required React dependencies in the remote project. In 
 ```js
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 
-const { ModuleFederationPlugin } =
-  require("webpack").container;
+const { ModuleFederationPlugin } = require("webpack").container;
 
 const deps = require("./package.json").dependencies;
 
@@ -301,13 +300,13 @@ module.exports = {
   devServer: {
     port: 3002,
     headers: {
-      "Access-Control-Allow-Origin": "*"
-    }
+      "Access-Control-Allow-Origin": "*",
+    },
   },
 
   output: {
     publicPath: "auto",
-    uniqueName: "payments"
+    uniqueName: "payments",
   },
 
   plugins: [
@@ -317,26 +316,26 @@ module.exports = {
       filename: "remoteEntry.js",
 
       exposes: {
-        "./PaymentsApp": "./src/PaymentsApp"
+        "./PaymentsApp": "./src/PaymentsApp",
       },
 
       shared: {
         react: {
           singleton: true,
-          requiredVersion: deps.react
+          requiredVersion: deps.react,
         },
 
         "react-dom": {
           singleton: true,
-          requiredVersion: deps["react-dom"]
-        }
-      }
+          requiredVersion: deps["react-dom"],
+        },
+      },
     }),
 
     new HtmlWebpackPlugin({
-      template: "./public/index.html"
-    })
-  ]
+      template: "./public/index.html",
+    }),
+  ],
 };
 ```
 
@@ -366,9 +365,7 @@ function PaymentsApp() {
 
       <p>Manage your payments here.</p>
 
-      <button type="button">
-        Make Payment
-      </button>
+      <button type="button">Make Payment</button>
     </div>
   );
 }
@@ -393,8 +390,7 @@ The exposed module can be imported by a host at runtime.
 ```js
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 
-const { ModuleFederationPlugin } =
-  require("webpack").container;
+const { ModuleFederationPlugin } = require("webpack").container;
 
 const deps = require("./package.json").dependencies;
 
@@ -404,12 +400,12 @@ module.exports = {
   entry: "./src/index.js",
 
   devServer: {
-    port: 3000
+    port: 3000,
   },
 
   output: {
     publicPath: "auto",
-    uniqueName: "bankingShell"
+    uniqueName: "bankingShell",
   },
 
   plugins: [
@@ -417,27 +413,26 @@ module.exports = {
       name: "bankingShell",
 
       remotes: {
-        payments:
-          "payments@http://localhost:3002/remoteEntry.js"
+        payments: "payments@http://localhost:3002/remoteEntry.js",
       },
 
       shared: {
         react: {
           singleton: true,
-          requiredVersion: deps.react
+          requiredVersion: deps.react,
         },
 
         "react-dom": {
           singleton: true,
-          requiredVersion: deps["react-dom"]
-        }
-      }
+          requiredVersion: deps["react-dom"],
+        },
+      },
     }),
 
     new HtmlWebpackPlugin({
-      template: "./public/index.html"
-    })
-  ]
+      template: "./public/index.html",
+    }),
+  ],
 };
 ```
 
@@ -458,12 +453,10 @@ Use `React.lazy()` and `Suspense`.
 
 `shell/src/App.jsx`
 
-```jsx
+```js
 import React, { Suspense } from "react";
 
-const PaymentsApp = React.lazy(
-  () => import("payments/PaymentsApp")
-);
+const PaymentsApp = React.lazy(() => import("payments/PaymentsApp"));
 
 function App() {
   return (
@@ -514,9 +507,9 @@ When the user opens the shell, it loads the Payments remote when React renders t
 
 **Important:** These snippets demonstrate the Webpack 5 Module Federation approach. They are not a complete production starter project; each application also needs compatible Webpack, Babel or TypeScript, HTML, and development-server configuration.
 
-Official reference: [Webpack Module Federation documentation](https://webpack.js.org/concepts/module-federation/?utm_source=chatgpt.com). 
+Official reference: [Webpack Module Federation documentation](https://webpack.js.org/concepts/module-federation/?utm_source=chatgpt.com).
 
-[image](https://www.google.com/s2/favicons?domain=https://webpack.js.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://webpack.js.org&sz=32)
 
 webpack
 
@@ -524,9 +517,9 @@ webpack
 
 Many React applications use Vite rather than Webpack.
 
-Module Federation is not limited to Webpack. The current Module Federation ecosystem provides build integrations for Vite, Rspack, Webpack, and other tools. 
+Module Federation is not limited to Webpack. The current Module Federation ecosystem provides build integrations for Vite, Rspack, Webpack, and other tools.
 
-[image](https://www.google.com/s2/favicons?domain=https://module-federation.io\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://module-federation.io&sz=32)
 
 Module federation+1
 
@@ -549,18 +542,18 @@ export default createModuleFederationConfig({
   filename: "remoteEntry.js",
 
   exposes: {
-    "./PaymentsApp": "./src/PaymentsApp.tsx"
+    "./PaymentsApp": "./src/PaymentsApp.tsx",
   },
 
   shared: {
     react: {
-      singleton: true
+      singleton: true,
     },
 
     "react/": {
-      singleton: true
-    }
-  }
+      singleton: true,
+    },
+  },
 });
 ```
 
@@ -573,25 +566,23 @@ import { federation } from "@module-federation/vite";
 import mfConfig from "./module-federation.config";
 
 export default defineConfig({
-  plugins: [
-    federation(mfConfig)
-  ],
+  plugins: [federation(mfConfig)],
 
   server: {
-    port: 3002
+    port: 3002,
   },
 
   build: {
-    target: "chrome89"
-  }
+    target: "chrome89",
+  },
 });
 ```
 
 This is an illustrative configuration; exact options and output formats should be aligned with the installed plugin version and the host's remote format.
 
-Official documentation: [Module Federation Vite integration](https://module-federation.io/integrations/build-tool/vite?utm_source=chatgpt.com). 
+Official documentation: [Module Federation Vite integration](https://module-federation.io/integrations/build-tool/vite?utm_source=chatgpt.com).
 
-[image](https://www.google.com/s2/favicons?domain=https://module-federation.io\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://module-federation.io&sz=32)
 
 Module federation+1
 
@@ -666,9 +657,9 @@ However, `singleton: true` does not automatically guarantee that every version c
 
 Avoid sharing every dependency. Excessive sharing creates tight runtime coupling and makes upgrades harder.
 
-The Module Federation documentation explains shared modules, version requirements, singleton behavior, and share scopes. 
+The Module Federation documentation explains shared modules, version requirements, singleton behavior, and share scopes.
 
-[image](https://www.google.com/s2/favicons?domain=https://webpack.js.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://webpack.js.org&sz=32)
 
 webpack+1
 
@@ -798,26 +789,16 @@ npm install react-router-dom
 
 The following example uses the familiar React Router v6/v7 DOM package import convention.
 
-```jsx
+```js
 import React, { Suspense } from "react";
 
-import {
-  BrowserRouter,
-  Routes,
-  Route
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-const AccountsApp = React.lazy(
-  () => import("accounts/AccountsApp")
-);
+const AccountsApp = React.lazy(() => import("accounts/AccountsApp"));
 
-const PaymentsApp = React.lazy(
-  () => import("payments/PaymentsApp")
-);
+const PaymentsApp = React.lazy(() => import("payments/PaymentsApp"));
 
-const InvestmentsApp = React.lazy(
-  () => import("investments/InvestmentsApp")
-);
+const InvestmentsApp = React.lazy(() => import("investments/InvestmentsApp"));
 
 function App() {
   return (
@@ -825,20 +806,11 @@ function App() {
       <MainLayout>
         <Suspense fallback={<p>Loading feature...</p>}>
           <Routes>
-            <Route
-              path="/accounts/*"
-              element={<AccountsApp />}
-            />
+            <Route path="/accounts/*" element={<AccountsApp />} />
 
-            <Route
-              path="/payments/*"
-              element={<PaymentsApp />}
-            />
+            <Route path="/payments/*" element={<PaymentsApp />} />
 
-            <Route
-              path="/investments/*"
-              element={<InvestmentsApp />}
-            />
+            <Route path="/investments/*" element={<InvestmentsApp />} />
           </Routes>
         </Suspense>
       </MainLayout>
@@ -853,29 +825,17 @@ The `/*` allows the remote to handle its nested route paths.
 
 The Payments remote can define its own nested routes using the existing router context.
 
-```jsx
-import {
-  Routes,
-  Route
-} from "react-router-dom";
+```js
+import { Routes, Route } from "react-router-dom";
 
 function PaymentsApp() {
   return (
     <Routes>
-      <Route
-        index
-        element={<PaymentsDashboard />}
-      />
+      <Route index element={<PaymentsDashboard />} />
 
-      <Route
-        path="history"
-        element={<PaymentHistory />}
-      />
+      <Route path="history" element={<PaymentHistory />} />
 
-      <Route
-        path="beneficiaries"
-        element={<BeneficiaryList />}
-      />
+      <Route path="beneficiaries" element={<BeneficiaryList />} />
     </Routes>
   );
 }
@@ -1038,31 +998,27 @@ Custom events allow independent modules to communicate without importing each ot
 
 **Accounts remote:**
 
-```jsx
+```js
 function AccountSelector() {
   const selectAccount = (accountId) => {
     window.dispatchEvent(
       new CustomEvent("account:selected", {
         detail: {
-          accountId
-        }
-      })
+          accountId,
+        },
+      }),
     );
   };
 
   return (
-    <button
-      onClick={() => selectAccount("ACC-101")}
-    >
-      Select Account
-    </button>
+    <button onClick={() => selectAccount("ACC-101")}>Select Account</button>
   );
 }
 ```
 
 **Payments remote:**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function PaymentsPage() {
@@ -1073,24 +1029,14 @@ function PaymentsPage() {
       setAccountId(event.detail.accountId);
     };
 
-    window.addEventListener(
-      "account:selected",
-      handleAccountSelected
-    );
+    window.addEventListener("account:selected", handleAccountSelected);
 
     return () => {
-      window.removeEventListener(
-        "account:selected",
-        handleAccountSelected
-      );
+      window.removeEventListener("account:selected", handleAccountSelected);
     };
   }, []);
 
-  return (
-    <div>
-      Selected Account: {accountId || "None"}
-    </div>
-  );
+  return <div>Selected Account: {accountId || "None"}</div>;
 }
 ```
 
@@ -1115,7 +1061,7 @@ For example, using Redux Toolkit:
 
 ```js
 const initialState = {
-  selectedAccount: null
+  selectedAccount: null,
 };
 ```
 
@@ -1231,20 +1177,13 @@ Secure application session
 
 ### **Example authentication context**
 
-```jsx
-import {
-  createContext,
-  useContext
-} from "react";
+```js
+import { createContext, useContext } from "react";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children, value }) {
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
@@ -1294,13 +1233,13 @@ class RemoteErrorBoundary extends React.Component {
     super(props);
 
     this.state = {
-      hasError: false
+      hasError: false,
     };
   }
 
   static getDerivedStateFromError() {
     return {
-      hasError: true
+      hasError: true,
     };
   }
 
@@ -1310,11 +1249,7 @@ class RemoteErrorBoundary extends React.Component {
 
   render() {
     if (this.state.hasError) {
-      return (
-        <div role="alert">
-          This feature is temporarily unavailable.
-        </div>
-      );
+      return <div role="alert">This feature is temporarily unavailable.</div>;
     }
 
     return this.props.children;
@@ -1326,7 +1261,7 @@ export default RemoteErrorBoundary;
 
 ### **B. Wrap each remote independently**
 
-```jsx
+```js
 <RemoteErrorBoundary>
   <Suspense fallback={<p>Loading accounts...</p>}>
     <AccountsApp />
@@ -1357,12 +1292,8 @@ function loadPaymentsRemote() {
 
     return {
       default: function PaymentsUnavailable() {
-        return (
-          <div role="alert">
-            Payments is temporarily unavailable.
-          </div>
-        );
-      }
+        return <div role="alert">Payments is temporarily unavailable.</div>;
+      },
     };
   });
 }
@@ -1412,15 +1343,11 @@ If two remotes define `.button`, one can unintentionally affect the other.
 }
 ```
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button() {
-  return (
-    <button className={styles.button}>
-      Submit
-    </button>
-  );
+  return <button className={styles.button}>Submit</button>;
 }
 ```
 
@@ -1502,9 +1429,7 @@ Potential issues:
 ### **Lazy-load remote applications**
 
 ```js
-const PaymentsApp = React.lazy(
-  () => import("payments/PaymentsApp")
-);
+const PaymentsApp = React.lazy(() => import("payments/PaymentsApp"));
 ```
 
 The Payments code is loaded when the component is rendered.
@@ -1601,9 +1526,7 @@ For example:
 export interface PaymentsRemoteProps {
   customerId: string;
 
-  onPaymentCompleted?: (
-    paymentId: string
-  ) => void;
+  onPaymentCompleted?: (paymentId: string) => void;
 }
 ```
 
@@ -1700,7 +1623,7 @@ A remote exposes a smaller component rather than a complete page.
 
 Example:
 
-```jsx
+```js
 function Dashboard() {
   return (
     <>
@@ -2057,9 +1980,9 @@ Share only the state that genuinely belongs to the overall application, such as 
 | Monitoring                 | Sentry / OpenTelemetry-compatible tooling |
 | Versioning                 | Semantic Versioning / Changesets          |
 
-For current Module Federation integrations, consult the official [integration guide](https://module-federation.io/integrations/index.html?utm_source=chatgpt.com). It lists supported build-tool integrations and distinguishes build plugins from runtime-only integration. 
+For current Module Federation integrations, consult the official [integration guide](https://module-federation.io/integrations/index.html?utm_source=chatgpt.com). It lists supported build-tool integrations and distinguishes build plugins from runtime-only integration.
 
-[image](https://www.google.com/s2/favicons?domain=https://module-federation.io\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://module-federation.io&sz=32)
 
 Module federation
 
@@ -2143,4 +2066,3 @@ It requires clear boundaries and contracts for:
 For a senior React developer, the most important architectural judgment is knowing when a modular monolith is sufficient and when organizational scale genuinely justifies micro frontends.
 
 **Next recommended topic:** React Enterprise State Management Architecture — Redux Toolkit, Context API, Zustand, TanStack Query, server state vs client state, caching, normalization, and cross-feature state management.
-

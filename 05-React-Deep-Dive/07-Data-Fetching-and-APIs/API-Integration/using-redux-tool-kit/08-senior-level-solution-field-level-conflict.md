@@ -215,40 +215,29 @@ Now let's implement the frontend integration.
 ### **Step 1: Customer API**
 
 ```javascript
-import {
-  createApi,
-  fetchBaseQuery,
-} from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const customerApi = createApi({
-  reducerPath: 'customerApi',
+  reducerPath: "customerApi",
 
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api',
-    credentials: 'include',
+    baseUrl: "/api",
+    credentials: "include",
   }),
 
-  tagTypes: ['Customer'],
+  tagTypes: ["Customer"],
 
   endpoints: (builder) => ({
-
     getCustomer: builder.query({
       query: (customerId) => `/customers/${customerId}`,
 
-      providesTags: (result, error, id) => [
-        { type: 'Customer', id },
-      ],
+      providesTags: (result, error, id) => [{ type: "Customer", id }],
     }),
 
     updateCustomerField: builder.mutation({
-      query: ({
-        customerId,
-        field,
-        value,
-        expectedVersion,
-      }) => ({
+      query: ({ customerId, field, value, expectedVersion }) => ({
         url: `/customers/${customerId}`,
-        method: 'PATCH',
+        method: "PATCH",
 
         body: {
           [field]: value,
@@ -261,41 +250,37 @@ export const customerApi = createApi({
       // Refresh authoritative profile data after success or conflict.
       invalidatesTags: (result, error, { customerId }) =>
         result || error?.status === 409
-          ? [{ type: 'Customer', id: customerId }]
+          ? [{ type: "Customer", id: customerId }]
           : [],
     }),
   }),
 });
 
-export const {
-  useGetCustomerQuery,
-  useUpdateCustomerFieldMutation,
-} = customerApi;
+export const { useGetCustomerQuery, useUpdateCustomerFieldMutation } =
+  customerApi;
 ```
 
 ### **Step 2: Update a specific field**
 
-```jsx
+```js
 function CustomerProfile({ customerId }) {
   const { data: customer } = useGetCustomerQuery(customerId);
 
-  const [updateField, { isLoading }] =
-    useUpdateCustomerFieldMutation();
+  const [updateField, { isLoading }] = useUpdateCustomerFieldMutation();
 
   const handleNicknameUpdate = async () => {
     try {
       await updateField({
         customerId,
-        field: 'nickname',
-        value: 'Savings',
+        field: "nickname",
+        value: "Savings",
         expectedVersion: customer.fieldVersions.nickname,
       }).unwrap();
-
     } catch (error) {
       if (error.status === 409) {
-        alert('Nickname was changed by another user.');
+        alert("Nickname was changed by another user.");
       } else {
-        alert('Unable to update customer profile.');
+        alert("Unable to update customer profile.");
       }
     }
   };
@@ -304,10 +289,7 @@ function CustomerProfile({ customerId }) {
     <div>
       <h3>{customer?.nickname}</h3>
 
-      <button
-        disabled={isLoading}
-        onClick={handleNicknameUpdate}
-      >
+      <button disabled={isLoading} onClick={handleNicknameUpdate}>
         Update Nickname
       </button>
     </div>
@@ -434,4 +416,3 @@ The Profile Service successfully updates the email, but the Notification Service
 **Question:** How would you design reliable synchronization across these services without using a distributed database transaction?
 
 This tests the Saga pattern, transactional outbox, Kafka, retries, idempotency, eventual consistency and compensation.
-

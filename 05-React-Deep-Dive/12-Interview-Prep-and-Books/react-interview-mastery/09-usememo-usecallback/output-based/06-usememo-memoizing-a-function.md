@@ -1,8 +1,8 @@
 # Output-Based: useMemo Memoizing a Function
 
-```jsx
+```js
 function Form() {
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
   const validate = useMemo(() => (value) => value.trim().length > 0, []);
 
   return <input value={name} onChange={(e) => setName(e.target.value)} />;

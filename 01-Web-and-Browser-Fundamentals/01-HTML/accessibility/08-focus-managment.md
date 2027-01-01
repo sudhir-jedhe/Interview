@@ -46,7 +46,9 @@ When navigating between views, use JavaScript to ensure focus is placed on a mea
 ```javascript
 function handlePageChange(newPageId) {
   // Focus on the first element of the new page
-  const firstFocusableElement = document.querySelector(`#${newPageId} .first-focusable-element`);
+  const firstFocusableElement = document.querySelector(
+    `#${newPageId} .first-focusable-element`,
+  );
   if (firstFocusableElement) {
     firstFocusableElement.focus();
   }
@@ -64,8 +66,8 @@ Here’s how to ensure focus is managed properly when opening and closing a moda
 ```javascript
 function openModal(modalId) {
   const modal = document.getElementById(modalId);
-  const firstFocusableElement = modal.querySelector('button, input, select, a');
-  const closeButton = modal.querySelector('.close-button');
+  const firstFocusableElement = modal.querySelector("button, input, select, a");
+  const closeButton = modal.querySelector(".close-button");
 
   // Focus on the first element inside the modal
   if (firstFocusableElement) {
@@ -73,37 +75,39 @@ function openModal(modalId) {
   }
 
   // Trap focus within the modal
-  document.addEventListener('keydown', trapFocus);
+  document.addEventListener("keydown", trapFocus);
 
   // Close modal logic
-  closeButton.addEventListener('click', () => closeModal(modalId));
+  closeButton.addEventListener("click", () => closeModal(modalId));
 }
 
 function closeModal(modalId) {
   const modal = document.getElementById(modalId);
-  modal.style.display = 'none'; // Hide the modal
+  modal.style.display = "none"; // Hide the modal
 
   // Focus back to the element that triggered the modal
-  const triggerElement = document.getElementById('modal-trigger');
+  const triggerElement = document.getElementById("modal-trigger");
   triggerElement.focus();
 
   // Remove focus trap
-  document.removeEventListener('keydown', trapFocus);
+  document.removeEventListener("keydown", trapFocus);
 }
 
 function trapFocus(event) {
-  const modal = document.querySelector('.modal');
-  const focusableElements = modal.querySelectorAll('button, input, select, a');
+  const modal = document.querySelector(".modal");
+  const focusableElements = modal.querySelectorAll("button, input, select, a");
   const firstFocusableElement = focusableElements[0];
   const lastFocusableElement = focusableElements[focusableElements.length - 1];
 
-  if (event.key === 'Tab') {
-    if (event.shiftKey) { // Shift + Tab
+  if (event.key === "Tab") {
+    if (event.shiftKey) {
+      // Shift + Tab
       if (document.activeElement === firstFocusableElement) {
         lastFocusableElement.focus();
         event.preventDefault();
       }
-    } else { // Tab
+    } else {
+      // Tab
       if (document.activeElement === lastFocusableElement) {
         firstFocusableElement.focus();
         event.preventDefault();
@@ -112,7 +116,7 @@ function trapFocus(event) {
   }
 
   // Close the modal on Escape
-  if (event.key === 'Escape') {
+  if (event.key === "Escape") {
     closeModal(modal.id);
   }
 }
@@ -147,7 +151,7 @@ Proper **focus management** in SPAs is essential to ensure a smooth, accessible,
 
 This is one of the most important WCAG accessibility topics and is frequently asked in React interviews.
 
-***
+---
 
 # Why Focus Management Matters
 
@@ -173,7 +177,7 @@ Good accessibility requires:
 
 ✅ Focus restored when UI closes
 
-***
+---
 
 # 1. Auto-Focus After Component Renders
 
@@ -181,7 +185,7 @@ Good accessibility requires:
 
 Focus first input when form opens.
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function LoginForm() {
@@ -193,20 +197,15 @@ function LoginForm() {
 
   return (
     <>
-      <input
-        ref={emailRef}
-        placeholder="Email"
-      />
+      <input ref={emailRef} placeholder="Email" />
 
-      <input
-        placeholder="Password"
-      />
+      <input placeholder="Password" />
     </>
   );
 }
 ```
 
-***
+---
 
 # 2. Focus After Modal Opens
 
@@ -222,10 +221,9 @@ Focus remains on background button
 
 Move focus inside modal.
 
-```jsx
+```js
 function Modal({ open }) {
-  const closeButtonRef =
-    useRef(null);
+  const closeButtonRef = useRef(null);
 
   useEffect(() => {
     if (open) {
@@ -236,25 +234,16 @@ function Modal({ open }) {
   if (!open) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-    >
-      <h2>
-        Delete User
-      </h2>
+    <div role="dialog" aria-modal="true">
+      <h2>Delete User</h2>
 
-      <button
-        ref={closeButtonRef}
-      >
-        Close
-      </button>
+      <button ref={closeButtonRef}>Close</button>
     </div>
   );
 }
 ```
 
-***
+---
 
 # 3. Restore Focus After Modal Closes
 
@@ -272,22 +261,15 @@ Focus returns to Open Button
 
 ### Example
 
-```jsx
+```js
 function App() {
-  const [open, setOpen] =
-    React.useState(false);
+  const [open, setOpen] = React.useState(false);
 
-  const openButtonRef =
-    React.useRef(null);
+  const openButtonRef = React.useRef(null);
 
   return (
     <>
-      <button
-        ref={openButtonRef}
-        onClick={() =>
-          setOpen(true)
-        }
-      >
+      <button ref={openButtonRef} onClick={() => setOpen(true)}>
         Open Modal
       </button>
 
@@ -305,7 +287,7 @@ function App() {
 }
 ```
 
-***
+---
 
 # 4. Focus Trap in Modal
 
@@ -340,15 +322,15 @@ react-focus-lock
 
 Example:
 
-```jsx
+```js
 import FocusLock from "react-focus-lock";
 
 <FocusLock>
   <Modal />
-</FocusLock>
+</FocusLock>;
 ```
 
-***
+---
 
 # 5. Focus After Pagination
 
@@ -366,35 +348,27 @@ Focus Lost
 
 > **Solution:**
 
-```jsx
-const firstRowRef =
-  useRef(null);
+```js
+const firstRowRef = useRef(null);
 
 useEffect(() => {
   firstRowRef.current?.focus();
 }, [page]);
 ```
 
-```jsx
-<td
-  ref={
-    index === 0
-      ? firstRowRef
-      : null
-  }
-  tabIndex={0}
->
+```js
+<td ref={index === 0 ? firstRowRef : null} tabIndex={0}>
   {employee.name}
 </td>
 ```
 
-***
+---
 
 # 6. Focus After Form Validation Error
 
 ### Move Focus to First Error
 
-```jsx
+```js
 const emailRef = useRef();
 
 const handleSubmit = () => {
@@ -406,20 +380,17 @@ const handleSubmit = () => {
 };
 ```
 
-```jsx
-<input
-  ref={emailRef}
-  aria-invalid={true}
-/>
+```js
+<input ref={emailRef} aria-invalid={true} />
 ```
 
-***
+---
 
 # 7. Skip Navigation Link
 
 Useful for screen-reader and keyboard users.
 
-```jsx
+```js
 #main-content
   Skip to Content
 </a>
@@ -441,13 +412,13 @@ ENTER
 Main Content
 ```
 
-***
+---
 
 # 8. Focus Management in Tabs
 
 ### Move Focus to Active Tab
 
-```jsx
+```js
 <button
   role="tab"
   aria-selected={true}
@@ -467,13 +438,13 @@ Main Content
 
 Only current tab:
 
-```jsx
+```js
 tabIndex={0}
 ```
 
 receives keyboard focus.
 
-***
+---
 
 # 9. Roving Tab Index Pattern
 
@@ -486,41 +457,27 @@ Used in:
 
 ### Example
 
-```jsx
+```js
 const activeIndex = 0;
 
 items.map((item, index) => (
-  <button
-    tabIndex={
-      index === activeIndex
-        ? 0
-        : -1
-    }
-  >
-    {item}
-  </button>
+  <button tabIndex={index === activeIndex ? 0 : -1}>{item}</button>
 ));
 ```
 
 Only one item is in tab order.
 
-***
+---
 
 # 10. Focus with Tree View
 
-```jsx
+```js
 <ul role="tree">
-  <li
-    role="treeitem"
-    tabIndex={0}
-  >
+  <li role="treeitem" tabIndex={0}>
     Frontend
   </li>
 
-  <li
-    role="treeitem"
-    tabIndex={-1}
-  >
+  <li role="treeitem" tabIndex={-1}>
     Backend
   </li>
 </ul>
@@ -528,27 +485,25 @@ Only one item is in tab order.
 
 Arrow keys move focus.
 
-***
+---
 
 # 11. Live Region + Focus
 
 After saving:
 
-```jsx
-<div role="status">
-  Saved Successfully
-</div>
+```js
+<div role="status">Saved Successfully</div>
 ```
 
 Screen readers hear the update without moving focus.
 
-***
+---
 
 # Common Focus Management Mistakes
 
 ## ❌ Using Divs Without Focusability
 
-```jsx
+```js
 <div onClick={handleClick}>
 ```
 
@@ -556,13 +511,13 @@ Not keyboard accessible.
 
 ### ✅
 
-```jsx
+```js
 <button
   onClick={handleClick}
 >
 ```
 
-***
+---
 
 ## ❌ Losing Focus After Render
 
@@ -576,11 +531,11 @@ Focus Disappears
 
 Move focus back:
 
-```jsx
+```js
 sortButtonRef.current.focus();
 ```
 
-***
+---
 
 ## ❌ Hiding Focus Indicators
 
@@ -600,18 +555,18 @@ Avoid this.
 }
 ```
 
-***
+---
 
 # React Hooks Commonly Used
 
-```jsx
-useRef()
-useEffect()
+```js
+useRef();
+useEffect();
 ```
 
 Example:
 
-```jsx
+```js
 const inputRef = useRef();
 
 useEffect(() => {
@@ -619,7 +574,7 @@ useEffect(() => {
 }, []);
 ```
 
-***
+---
 
 # Interview Cheat Sheet
 
@@ -643,7 +598,7 @@ useEffect(() => {
 
 ✅ Error message appears
 
-***
+---
 
 ### Senior React Interview Answer
 

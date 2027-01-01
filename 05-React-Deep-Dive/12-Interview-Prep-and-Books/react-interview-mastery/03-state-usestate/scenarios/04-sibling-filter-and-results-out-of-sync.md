@@ -4,18 +4,22 @@
 
 **Approach:** Sibling components can't directly share `useState` — each has its own independent copy, so there's no way for one to "know" the other changed. The fix is to lift the shared state up to their common parent and pass it down as props:
 
-```jsx
+```js
 function ProductPage() {
-  const [selectedCategory, setSelectedCategory] = React.useState('all');
+  const [selectedCategory, setSelectedCategory] = React.useState("all");
   const [products] = React.useState(allProducts);
 
-  const filtered = selectedCategory === 'all'
-    ? products
-    : products.filter(p => p.category === selectedCategory);
+  const filtered =
+    selectedCategory === "all"
+      ? products
+      : products.filter((p) => p.category === selectedCategory);
 
   return (
     <div className="page">
-      <FilterSidebar selected={selectedCategory} onSelect={setSelectedCategory} />
+      <FilterSidebar
+        selected={selectedCategory}
+        onSelect={setSelectedCategory}
+      />
       <ResultsList products={filtered} />
     </div>
   );
@@ -23,7 +27,7 @@ function ProductPage() {
 
 function FilterSidebar({ selected, onSelect }) {
   return (
-    <select value={selected} onChange={e => onSelect(e.target.value)}>
+    <select value={selected} onChange={(e) => onSelect(e.target.value)}>
       <option value="all">All</option>
       <option value="shoes">Shoes</option>
     </select>
@@ -31,7 +35,13 @@ function FilterSidebar({ selected, onSelect }) {
 }
 
 function ResultsList({ products }) {
-  return <ul>{products.map(p => <li key={p.id}>{p.name}</li>)}</ul>;
+  return (
+    <ul>
+      {products.map((p) => (
+        <li key={p.id}>{p.name}</li>
+      ))}
+    </ul>
+  );
 }
 ```
 

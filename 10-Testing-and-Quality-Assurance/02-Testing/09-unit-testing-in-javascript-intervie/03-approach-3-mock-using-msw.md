@@ -11,10 +11,10 @@ export const handlers = [
       {
         id: 1,
         description: "Salary",
-        amount: 50000
-      }
+        amount: 50000,
+      },
     ]);
-  })
+  }),
 ];
 ```
 
@@ -104,7 +104,7 @@ React Testing Library provides asynchronous queries and utilities.
 
 ### **Example**
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import { it, expect } from "vitest";
 
@@ -125,9 +125,7 @@ it("should display user name asynchronously", async () => {
 
   expect(screen.getByText("Loading...")).toBeInTheDocument();
 
-  expect(
-    await screen.findByText("Sudhir")
-  ).toBeInTheDocument();
+  expect(await screen.findByText("Sudhir")).toBeInTheDocument();
 });
 ```
 
@@ -173,19 +171,15 @@ it("should show loading and then transactions", async () => {
     {
       id: 1,
       description: "Salary Credit",
-      amount: 50000
-    }
+      amount: 50000,
+    },
   ]);
 
   render(<TransactionList />);
 
-  expect(
-    screen.getByText("Loading...")
-  ).toBeInTheDocument();
+  expect(screen.getByText("Loading...")).toBeInTheDocument();
 
-  expect(
-    await screen.findByText("Salary Credit: 50000")
-  ).toBeInTheDocument();
+  expect(await screen.findByText("Salary Credit: 50000")).toBeInTheDocument();
 });
 ```
 
@@ -193,14 +187,12 @@ it("should show loading and then transactions", async () => {
 
 ```javascript
 it("should show error when API fails", async () => {
-  getTransactions.mockRejectedValue(
-    new Error("Network error")
-  );
+  getTransactions.mockRejectedValue(new Error("Network error"));
 
   render(<TransactionList />);
 
   expect(
-    await screen.findByText("Unable to load transactions")
+    await screen.findByText("Unable to load transactions"),
   ).toBeInTheDocument();
 });
 ```
@@ -213,9 +205,7 @@ it("should show empty message", async () => {
 
   render(<TransactionList />);
 
-  expect(
-    await screen.findByText("No transactions found")
-  ).toBeInTheDocument();
+  expect(await screen.findByText("No transactions found")).toBeInTheDocument();
 });
 ```
 
@@ -229,7 +219,7 @@ Components that depend on global state need their providers during testing.
 
 Context:
 
-```jsx
+```js
 import { createContext, useContext } from "react";
 
 export const AuthContext = createContext(null);
@@ -252,12 +242,10 @@ it("should display logged-in user", () => {
   render(
     <AuthContext.Provider value={{ name: "Sudhir" }}>
       <UserProfile />
-    </AuthContext.Provider>
+    </AuthContext.Provider>,
   );
 
-  expect(
-    screen.getByText("Welcome Sudhir")
-  ).toBeInTheDocument();
+  expect(screen.getByText("Welcome Sudhir")).toBeInTheDocument();
 });
 ```
 
@@ -272,30 +260,26 @@ import { render, screen } from "@testing-library/react";
 
 const store = configureStore({
   reducer: {
-    transactions: transactionReducer
+    transactions: transactionReducer,
   },
   preloadedState: {
     transactions: {
-      items: [
-        { id: 1, description: "Salary" }
-      ]
-    }
-  }
+      items: [{ id: 1, description: "Salary" }],
+    },
+  },
 });
 
 render(
   <Provider store={store}>
     <TransactionComponent />
-  </Provider>
+  </Provider>,
 );
 ```
 
 Then verify the rendered output:
 
 ```javascript
-expect(
-  screen.getByText("Salary")
-).toBeInTheDocument();
+expect(screen.getByText("Salary")).toBeInTheDocument();
 ```
 
 **Senior-level point:** Prefer testing Redux components with a real test store and controlled initial state rather than mocking every `useSelector` and `useDispatch` call.
@@ -363,9 +347,9 @@ export default defineConfig({
   test: {
     coverage: {
       provider: "v8",
-      reporter: ["text", "html"]
-    }
-  }
+      reporter: ["text", "html"],
+    },
+  },
 });
 ```
 
@@ -421,7 +405,7 @@ function TransactionTable({ transactions }) {
 function TransactionPage() {
   const transactions = [
     { id: 1, description: "Salary Credit" },
-    { id: 2, description: "Electricity Bill" }
+    { id: 2, description: "Electricity Bill" },
   ];
 
   return (
@@ -442,17 +426,11 @@ import { it, expect } from "vitest";
 it("should render summary and transaction list", () => {
   render(<TransactionPage />);
 
-  expect(
-    screen.getByText("Total: ₹2")
-  ).toBeInTheDocument();
+  expect(screen.getByText("Total: ₹2")).toBeInTheDocument();
 
-  expect(
-    screen.getByText("Salary Credit")
-  ).toBeInTheDocument();
+  expect(screen.getByText("Salary Credit")).toBeInTheDocument();
 
-  expect(
-    screen.getByText("Electricity Bill")
-  ).toBeInTheDocument();
+  expect(screen.getByText("Electricity Bill")).toBeInTheDocument();
 });
 ```
 

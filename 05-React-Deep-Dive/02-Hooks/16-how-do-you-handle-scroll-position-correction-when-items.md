@@ -17,8 +17,14 @@ $$\text{scrollTop}_{\text{corrected}} = \text{newAnchorTop} + \text{anchorOffset
 
 ### Full Implementation
 
-```jsx
-import React, { useState, useRef, useLayoutEffect, useCallback, useMemo } from 'react';
+```js
+import React, {
+  useState,
+  useRef,
+  useLayoutEffect,
+  useCallback,
+  useMemo,
+} from "react";
 
 const ESTIMATED_HEIGHT = 60;
 const OVERSCAN = 3;
@@ -45,7 +51,7 @@ function findStartIndex(positions, targetY) {
 
 export function ScrollAnchoredVirtualList({ items, renderItem }) {
   const [scrollTop, setScrollTop] = useState(0);
-  
+
   const measuredHeights = useRef(new Map());
   const itemElementsRef = useRef(new Map());
   const containerRef = useRef(null);
@@ -113,14 +119,15 @@ export function ScrollAnchoredVirtualList({ items, renderItem }) {
       let hasMutated = false;
 
       for (const entry of entries) {
-        const index = Number(entry.target.getAttribute('data-index'));
+        const index = Number(entry.target.getAttribute("data-index"));
         if (isNaN(index)) continue;
 
         const measuredHeight =
           entry.borderBoxSize?.[0]?.blockSize ??
           entry.target.getBoundingClientRect().height;
 
-        const oldHeight = measuredHeights.current.get(index) || ESTIMATED_HEIGHT;
+        const oldHeight =
+          measuredHeights.current.get(index) || ESTIMATED_HEIGHT;
         const diff = measuredHeight - oldHeight;
 
         if (Math.abs(diff) > 0.5) {
@@ -161,13 +168,13 @@ export function ScrollAnchoredVirtualList({ items, renderItem }) {
       onScroll={handleScroll}
       style={{
         height: CONTAINER_HEIGHT,
-        overflowY: 'auto',
-        position: 'relative',
-        border: '1px solid #ddd',
-        overflowAnchor: 'none', // Disable browser default to prevent conflicting corrections
+        overflowY: "auto",
+        position: "relative",
+        border: "1px solid #ddd",
+        overflowAnchor: "none", // Disable browser default to prevent conflicting corrections
       }}
     >
-      <div style={{ height: totalHeight, width: '100%', position: 'relative' }}>
+      <div style={{ height: totalHeight, width: "100%", position: "relative" }}>
         {visibleSlice.map(({ index, data, position }) => (
           <div
             key={data.id ?? index}
@@ -177,12 +184,12 @@ export function ScrollAnchoredVirtualList({ items, renderItem }) {
               else itemElementsRef.current.delete(index);
             }}
             style={{
-              position: 'absolute',
+              position: "absolute",
               top: 0,
               left: 0,
-              width: '100%',
+              width: "100%",
               transform: `translateY(${position.top}px)`,
-              boxSizing: 'border-box',
+              boxSizing: "border-box",
             }}
           >
             {renderItem(data, index)}
@@ -192,7 +199,6 @@ export function ScrollAnchoredVirtualList({ items, renderItem }) {
     </div>
   );
 }
-
 ```
 
 ---

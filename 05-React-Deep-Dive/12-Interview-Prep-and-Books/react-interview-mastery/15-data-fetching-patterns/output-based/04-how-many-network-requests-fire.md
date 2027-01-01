@@ -1,6 +1,6 @@
 # How Many Network Requests Fire?
 
-```jsx
+```js
 function App() {
   return (
     <>
@@ -13,7 +13,9 @@ function App() {
 function UserCard({ id }) {
   const [user, setUser] = useState(null);
   useEffect(() => {
-    fetch(`/api/users/${id}`).then((r) => r.json()).then(setUser);
+    fetch(`/api/users/${id}`)
+      .then((r) => r.json())
+      .then(setUser);
   }, [id]);
   return <p>{user?.name}</p>;
 }

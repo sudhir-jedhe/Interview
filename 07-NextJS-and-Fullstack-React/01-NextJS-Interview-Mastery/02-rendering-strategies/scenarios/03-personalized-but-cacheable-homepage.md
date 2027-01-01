@@ -4,15 +4,15 @@ Your app's homepage shows a mostly-identical hero section and featured content g
 
 **Approach:** The mistake is letting one small personalized fragment force the entire route into dynamic rendering. The fix is to isolate the cookie-dependent piece into its own component and either render it client-side or wrap it in a `<Suspense>` boundary so the rest of the page can stay static (this composition, more fully supported with Partial Prerendering in newer Next.js versions, is good practice even without PPR enabled).
 
-```tsx
+```js
 // app/page.tsx — static/ISR again, no dynamic function at this level
-import { Suspense } from 'react'
-import { PersonalizedGreeting } from './PersonalizedGreeting'
+import { Suspense } from "react";
+import { PersonalizedGreeting } from "./PersonalizedGreeting";
 
-export const revalidate = 3600
+export const revalidate = 3600;
 
 export default async function HomePage() {
-  const featured = await getFeaturedContent()
+  const featured = await getFeaturedContent();
 
   return (
     <div>
@@ -22,20 +22,20 @@ export default async function HomePage() {
       <Hero />
       <FeaturedGrid items={featured} />
     </div>
-  )
+  );
 }
 ```
 
-```tsx
+```js
 // app/PersonalizedGreeting.tsx — isolated dynamic piece
-import { cookies } from 'next/headers'
+import { cookies } from "next/headers";
 
 export async function PersonalizedGreeting() {
-  const sessionId = cookies().get('session')?.value
-  if (!sessionId) return null
+  const sessionId = cookies().get("session")?.value;
+  if (!sessionId) return null;
 
-  const user = await getUserBySession(sessionId)
-  return <p>Welcome back, {user.name}</p>
+  const user = await getUserBySession(sessionId);
+  return <p>Welcome back, {user.name}</p>;
 }
 ```
 

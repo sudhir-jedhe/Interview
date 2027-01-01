@@ -47,46 +47,43 @@ Refetch
 ```javascript
 // customerApi.js
 
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const customerApi = createApi({
-  reducerPath: 'customerApi',
+  reducerPath: "customerApi",
 
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://api.example.com',
-    credentials: 'include',
+    baseUrl: "https://api.example.com",
+    credentials: "include",
   }),
 
-  tagTypes: ['Customer'],
+  tagTypes: ["Customer"],
 
   endpoints: (builder) => ({
-
     // Customer Profile
     getCustomer: builder.query({
       query: (customerId) => `/customers/${customerId}`,
 
       providesTags: (result, error, customerId) => [
-        { type: 'Customer', id: customerId },
+        { type: "Customer", id: customerId },
       ],
     }),
 
     // Account Summary
     getAccountSummary: builder.query({
-      query: (customerId) =>
-        `/customers/${customerId}/account-summary`,
+      query: (customerId) => `/customers/${customerId}/account-summary`,
 
       providesTags: (result, error, customerId) => [
-        { type: 'Customer', id: customerId },
+        { type: "Customer", id: customerId },
       ],
     }),
 
     // Transaction Dashboard
     getTransactions: builder.query({
-      query: (customerId) =>
-        `/customers/${customerId}/transactions`,
+      query: (customerId) => `/customers/${customerId}/transactions`,
 
       providesTags: (result, error, customerId) => [
-        { type: 'Customer', id: customerId },
+        { type: "Customer", id: customerId },
       ],
     }),
 
@@ -94,14 +91,12 @@ export const customerApi = createApi({
     updateCustomer: builder.mutation({
       query: ({ customerId, ...body }) => ({
         url: `/customers/${customerId}`,
-        method: 'PUT',
+        method: "PUT",
         body,
       }),
 
       invalidatesTags: (result, error, { customerId }) =>
-        result
-          ? [{ type: 'Customer', id: customerId }]
-          : [],
+        result ? [{ type: "Customer", id: customerId }] : [],
     }),
   }),
 });
@@ -132,8 +127,7 @@ function CustomerProfile({ customerId }) {
 
 ```javascript
 function AccountSummary({ customerId }) {
-  const { data, isLoading } =
-    useGetAccountSummaryQuery(customerId);
+  const { data, isLoading } = useGetAccountSummaryQuery(customerId);
 
   if (isLoading) return <p>Loading account...</p>;
 
@@ -145,17 +139,14 @@ function AccountSummary({ customerId }) {
 
 ```javascript
 function TransactionDashboard({ customerId }) {
-  const { data, isLoading } =
-    useGetTransactionsQuery(customerId);
+  const { data, isLoading } = useGetTransactionsQuery(customerId);
 
   if (isLoading) return <p>Loading transactions...</p>;
 
   return (
     <ul>
       {data?.map((transaction) => (
-        <li key={transaction.id}>
-          {transaction.description}
-        </li>
+        <li key={transaction.id}>{transaction.description}</li>
       ))}
     </ul>
   );
@@ -164,22 +155,21 @@ function TransactionDashboard({ customerId }) {
 
 ### **Step 3: Update the customer**
 
-```jsx
+```js
 function EditCustomer({ customerId }) {
-  const [updateCustomer, { isLoading }] =
-    useUpdateCustomerMutation();
+  const [updateCustomer, { isLoading }] = useUpdateCustomerMutation();
 
   const handleUpdate = async () => {
     try {
       await updateCustomer({
         customerId,
-        name: 'Sudhir',
-        email: 'sudhir@example.com',
+        name: "Sudhir",
+        email: "sudhir@example.com",
       }).unwrap();
 
-      console.log('Customer updated successfully');
+      console.log("Customer updated successfully");
     } catch (error) {
-      console.error('Customer update failed', error);
+      console.error("Customer update failed", error);
     }
   };
 
@@ -276,4 +266,3 @@ This avoids refetching the transaction history when it has not changed.
 **Next challenge:** A customer updates their account nickname. The UI must update instantly without waiting for the API response. If the API fails, the UI must restore the previous nickname.
 
 How would you implement this using RTK Query's `onQueryStarted`, `updateQueryData`, and `undo()`?
-

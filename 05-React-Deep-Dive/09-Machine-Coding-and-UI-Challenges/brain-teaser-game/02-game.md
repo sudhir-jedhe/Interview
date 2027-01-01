@@ -1,6 +1,6 @@
 # Game
 
-```jsx
+```js
 import "./Game.css";
 import React, { useEffect, useState } from "react";
 

@@ -4,7 +4,7 @@ In React, `stopImmediatePropagation()` is available through the **native DOM eve
 
 ## Example
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 export default function App() {
@@ -56,7 +56,7 @@ Handler 3 ❌
 Because:
 
 ```javascript
-stopImmediatePropagation()
+stopImmediatePropagation();
 ```
 
 stops:
@@ -65,5 +65,4 @@ stops:
 
 ✅ Further bubbling
 
-***
-
+---

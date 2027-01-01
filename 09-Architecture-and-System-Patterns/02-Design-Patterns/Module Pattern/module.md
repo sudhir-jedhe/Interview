@@ -1,4 +1,4 @@
-***module.md***
+**_module.md_**
 
 # Module Pattern in JavaScript
 
@@ -11,7 +11,7 @@ The **Module Pattern** is a design pattern used to:
 
 Before ES6 modules, this was one of the most common patterns in JavaScript.
 
-***
+---
 
 # Problem Without Module Pattern
 
@@ -35,7 +35,7 @@ count = 1000;
 
 Anyone can modify it.
 
-***
+---
 
 # Module Pattern Using IIFE
 
@@ -43,7 +43,6 @@ Anyone can modify it.
 
 ```javascript
 const Counter = (function () {
-
   let count = 0;
 
   function increment() {
@@ -61,13 +60,12 @@ const Counter = (function () {
   return {
     increment,
     decrement,
-    getCount
+    getCount,
   };
-
 })();
 ```
 
-***
+---
 
 # Usage
 
@@ -75,48 +73,43 @@ const Counter = (function () {
 Counter.increment();
 Counter.increment();
 
-console.log(
-  Counter.getCount()
-);
+console.log(Counter.getCount());
 ```
 
 Output:
 
 ```javascript
-2
+2;
 ```
 
-***
+---
 
 # Private Variables
 
 ```javascript
-console.log(
-  Counter.count
-);
+console.log(Counter.count);
 ```
 
 Output:
 
 ```javascript
-undefined
+undefined;
 ```
 
 Because:
 
 ```javascript
-count
+count;
 ```
 
 is private.
 
-***
+---
 
 # Private Methods
 
 ```javascript
 const UserModule = (function () {
-
   function validateUser() {
     return true;
   }
@@ -128,9 +121,8 @@ const UserModule = (function () {
   }
 
   return {
-    login
+    login,
   };
-
 })();
 ```
 
@@ -155,10 +147,10 @@ UserModule.validateUser();
 Output:
 
 ```javascript
-undefined
+undefined;
 ```
 
-***
+---
 
 # Shopping Cart Example
 
@@ -166,7 +158,6 @@ Interview Favourite ⭐
 
 ```javascript
 const Cart = (function () {
-
   let items = [];
 
   function addItem(item) {
@@ -174,10 +165,7 @@ const Cart = (function () {
   }
 
   function removeItem(id) {
-    items =
-      items.filter(
-        item => item.id !== id
-      );
+    items = items.filter((item) => item.id !== id);
   }
 
   function getItems() {
@@ -187,9 +175,8 @@ const Cart = (function () {
   return {
     addItem,
     removeItem,
-    getItems
+    getItems,
   };
-
 })();
 ```
 
@@ -198,43 +185,34 @@ Usage:
 ```javascript
 Cart.addItem({
   id: 1,
-  name: "Laptop"
+  name: "Laptop",
 });
 
 Cart.addItem({
   id: 2,
-  name: "Phone"
+  name: "Phone",
 });
 
-console.log(
-  Cart.getItems()
-);
+console.log(Cart.getItems());
 ```
 
-***
+---
 
 # React-Like API Module
 
 ```javascript
 const ApiModule = (function () {
-
-  const BASE_URL =
-    "https://api.com";
+  const BASE_URL = "https://api.com";
 
   async function getUsers() {
-
-    const response =
-      await fetch(
-        `${BASE_URL}/users`
-      );
+    const response = await fetch(`${BASE_URL}/users`);
 
     return response.json();
   }
 
   return {
-    getUsers
+    getUsers,
   };
-
 })();
 ```
 
@@ -244,7 +222,7 @@ Usage:
 ApiModule.getUsers();
 ```
 
-***
+---
 
 # Modern ES6 Module Pattern
 
@@ -255,9 +233,7 @@ Instead of IIFE:
 ```javascript
 let users = [];
 
-export function addUser(
-  user
-) {
+export function addUser(user) {
   users.push(user);
 }
 
@@ -266,105 +242,81 @@ export function getUsers() {
 }
 ```
 
-***
+---
 
 ## App.js
 
 ```javascript
-import {
-  addUser,
-  getUsers
-} from "./userService";
+import { addUser, getUsers } from "./userService";
 
 addUser({
-  name: "Sudhir"
+  name: "Sudhir",
 });
 
-console.log(
-  getUsers()
-);
+console.log(getUsers());
 ```
 
-***
+---
 
 # React Example
 
 ## userStore.js
 
 ```javascript
-const UserStore =
-  (function () {
+const UserStore = (function () {
+  let users = [];
 
-    let users = [];
+  return {
+    addUser(user) {
+      users.push(user);
+    },
 
-    return {
-
-      addUser(user) {
-        users.push(user);
-      },
-
-      getUsers() {
-        return users;
-      }
-
-    };
-
-  })();
+    getUsers() {
+      return users;
+    },
+  };
+})();
 
 export default UserStore;
 ```
 
-***
+---
 
 ## React Component
 
-```jsx
-import UserStore
-  from "./userStore";
+```js
+import UserStore from "./userStore";
 
 function Users() {
-
   UserStore.addUser({
-    name: "Sudhir"
+    name: "Sudhir",
   });
 
-  return (
-    <pre>
-      {JSON.stringify(
-        UserStore.getUsers()
-      )}
-    </pre>
-  );
+  return <pre>{JSON.stringify(UserStore.getUsers())}</pre>;
 }
 ```
 
-***
+---
 
 # Revealing Module Pattern
 
 A variation of Module Pattern.
 
 ```javascript
-const Calculator =
-  (function () {
+const Calculator = (function () {
+  function add(a, b) {
+    return a + b;
+  }
 
-    function add(a, b) {
-      return a + b;
-    }
+  function subtract(a, b) {
+    return a - b;
+  }
 
-    function subtract(
-      a,
-      b
-    ) {
-      return a - b;
-    }
-
-    return {
-      add,
-      subtract
-    };
-
-  })();
+  return {
+    add,
+    subtract,
+  };
+})();
 ```
 
 Usage:
@@ -376,10 +328,10 @@ Calculator.add(10, 20);
 Output:
 
 ```javascript
-30
+30;
 ```
 
-***
+---
 
 # Benefits
 
@@ -390,32 +342,32 @@ private variables
 private functions
 ```
 
-***
+---
 
 ### Avoid Global Scope Pollution
 
 Instead of:
 
 ```javascript
-window.user
-window.count
-window.items
+window.user;
+window.count;
+window.items;
 ```
 
 Everything stays inside module.
 
-***
+---
 
 ### Better Maintainability
 
 ```javascript
-AuthModule
-CartModule
-PaymentModule
-ApiModule
+AuthModule;
+CartModule;
+PaymentModule;
+ApiModule;
 ```
 
-***
+---
 
 ### Reusability
 
@@ -426,20 +378,19 @@ import
 
 across components.
 
-***
+---
 
 # Module Pattern vs Singleton
 
 ### Module
 
 ```javascript
-const CartModule =
-  (function () {})();
+const CartModule = (function () {})();
 ```
 
 Encapsulation focus.
 
-***
+---
 
 ### Singleton
 
@@ -451,7 +402,7 @@ class Database {
 
 Single instance focus.
 
-***
+---
 
 # Interview Questions
 
@@ -459,17 +410,17 @@ Single instance focus.
 
 A pattern that encapsulates data and exposes a public API while hiding implementation details.
 
-***
+---
 
 ### Q2: Why use IIFE?
 
 ```javascript
-(function() {})();
+(function () {})();
 ```
 
 Creates a private scope immediately.
 
-***
+---
 
 ### Q3: How do you create private variables?
 
@@ -479,15 +430,15 @@ let count = 0;
 
 inside the module closure.
 
-***
+---
 
 ### Q4: Difference Between Module Pattern and ES6 Modules?
 
 **Module Pattern**
 
 ```javascript
-IIFE
-Closure
+IIFE;
+Closure;
 ```
 
 **ES6 Module**
@@ -499,7 +450,7 @@ export
 
 Modern approach.
 
-***
+---
 
 ### Q5: What is Revealing Module Pattern?
 
@@ -508,11 +459,11 @@ A variation where private functions are defined internally and returned in a pub
 ```javascript
 return {
   add,
-  subtract
-}
+  subtract,
+};
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -526,7 +477,6 @@ Before ES6, developers used closures and IIFEs to create private members.
 
 ```javascript
 const UserModule = (function () {
-
   let users = [];
 
   function addUser(user) {
@@ -539,9 +489,8 @@ const UserModule = (function () {
 
   return {
     addUser,
-    getUsers
+    getUsers,
   };
-
 })();
 ```
 
@@ -549,12 +498,10 @@ const UserModule = (function () {
 
 ```javascript
 UserModule.addUser({
-  name: "Sudhir"
+  name: "Sudhir",
 });
 
-console.log(
-  UserModule.getUsers()
-);
+console.log(UserModule.getUsers());
 ```
 
 ### Benefits
@@ -565,7 +512,7 @@ console.log(
 
 ✅ No global pollution
 
-***
+---
 
 ## 2. ES6 Modules (Modern Approach)
 
@@ -583,39 +530,34 @@ export function getUsers() {
 }
 ```
 
-***
+---
 
 ### App.js
 
 ```javascript
-import {
-  addUser,
-  getUsers
-} from "./userService";
+import { addUser, getUsers } from "./userService";
 
 addUser({
-  name: "Sudhir"
+  name: "Sudhir",
 });
 
-console.log(
-  getUsers()
-);
+console.log(getUsers());
 ```
 
-***
+---
 
 # Comparison
 
-| Feature         | Module Pattern | ES6 Modules      |
-| --------------- | -------------- | ---------------- |
-| Private State   | ✅              | ✅ (module scope) |
-| import/export   | ❌              | ✅                |
-| Tree Shaking    | ❌              | ✅                |
+| Feature         | Module Pattern | ES6 Modules       |
+| --------------- | -------------- | ----------------- |
+| Private State   | ✅             | ✅ (module scope) |
+| import/export   | ❌             | ✅                |
+| Tree Shaking    | ❌             | ✅                |
 | Bundler Support | Limited        | ✅                |
-| React Standard  | ❌              | ✅                |
-| Code Splitting  | ❌              | ✅                |
+| React Standard  | ❌             | ✅                |
+| Code Splitting  | ❌             | ✅                |
 
-***
+---
 
 # React Example Using ES6 Modules
 
@@ -624,69 +566,49 @@ console.log(
 ### services/userService.js
 
 ```javascript
-const BASE_URL =
-  "/api/users";
+const BASE_URL = "/api/users";
 
 export async function getUsers() {
-
-  const response =
-    await fetch(BASE_URL);
+  const response = await fetch(BASE_URL);
 
   return response.json();
 }
 
-export async function createUser(
-  user
-) {
-
+export async function createUser(user) {
   return fetch(BASE_URL, {
     method: "POST",
-    body: JSON.stringify(user)
+    body: JSON.stringify(user),
   });
 }
 ```
 
-***
+---
 
 ### React Component
 
-```jsx
-import {
-  getUsers
-} from "./services/userService";
+```js
+import { getUsers } from "./services/userService";
 
-import {
-  useEffect,
-  useState
-} from "react";
+import { useEffect, useState } from "react";
 
 function Users() {
-
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-
-    getUsers()
-      .then(setUsers);
-
+    getUsers().then(setUsers);
   }, []);
 
   return (
     <>
-      {users.map(user => (
-        <div
-          key={user.id}
-        >
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # Module Pattern Benefits in React Apps
 
@@ -695,13 +617,12 @@ function Users() {
 Keep implementation details hidden.
 
 ```javascript
-const API_KEY =
-  "private-key";
+const API_KEY = "private-key";
 ```
 
 Not exposed directly.
 
-***
+---
 
 ## 2. Separation of Concerns
 
@@ -723,7 +644,7 @@ PaymentService
 
 Each module has one responsibility.
 
-***
+---
 
 ## 3. Reusability
 
@@ -734,12 +655,12 @@ import { getUsers }
 Use anywhere.
 
 ```javascript
-Dashboard
-UsersPage
-AdminPage
+Dashboard;
+UsersPage;
+AdminPage;
 ```
 
-***
+---
 
 ## 4. Testability
 
@@ -750,12 +671,10 @@ export function calculateTax() {}
 Easy to test.
 
 ```javascript
-import {
-  calculateTax
-} from "./tax";
+import { calculateTax } from "./tax";
 ```
 
-***
+---
 
 ## 5. Maintainability
 
@@ -770,15 +689,15 @@ single file.
 With modules:
 
 ```javascript
-UserService.js
-AuthService.js
-TableUtils.js
-DateUtils.js
+UserService.js;
+AuthService.js;
+TableUtils.js;
+DateUtils.js;
 ```
 
 Easy to maintain.
 
-***
+---
 
 ## 6. Tree Shaking
 
@@ -792,20 +711,17 @@ import {
 
 Unused exports removed from bundle.
 
-***
+---
 
 ## 7. Code Splitting
 
 ```javascript
-const Dashboard =
-  lazy(() =>
-    import("./Dashboard")
-  );
+const Dashboard = lazy(() => import("./Dashboard"));
 ```
 
 Loads only when needed.
 
-***
+---
 
 # Real Enterprise React Structure
 
@@ -830,7 +746,7 @@ src/
 
 Every folder is essentially a module.
 
-***
+---
 
 # Module Pattern Interview Questions
 
@@ -838,13 +754,9 @@ Every folder is essentially a module.
 
 > **Answer:**
 
-
 A design pattern that encapsulates data and exposes a public API while hiding implementation details through closures.
 
-
-
-
-***
+---
 
 ## Q2. Why was Module Pattern used before ES6?
 
@@ -860,51 +772,47 @@ support.
 Developers used:
 
 ```javascript
-IIFE
+IIFE;
 ```
 
 and closures for privacy.
 
-***
+---
 
 ## Q3. What is an IIFE?
 
 ```javascript
-(function () {
-
-})();
+(function () {})();
 ```
 
 Immediately Invoked Function Expression.
 
 Creates private scope.
 
-***
+---
 
 ## Q4. How are private variables created?
 
 ```javascript
 const Module = (function () {
-
   let secret = 123;
-
 })();
 ```
 
 Only functions inside the closure can access `secret`.
 
-***
+---
 
 ## Q5. Difference Between Module Pattern and ES6 Modules?
 
 ### Module Pattern
 
 ```javascript
-IIFE
-Closure
+IIFE;
+Closure;
 return {
- publicMethods
-}
+  publicMethods,
+};
 ```
 
 ### ES6 Module
@@ -916,7 +824,7 @@ import
 
 Modern solution.
 
-***
+---
 
 ## Q6. Why Prefer ES6 Modules Today?
 
@@ -930,7 +838,7 @@ Modern solution.
 
 ✅ Better TypeScript support
 
-***
+---
 
 ## Q7. Difference Between Module and Singleton?
 
@@ -950,7 +858,7 @@ Focus:
 Single Instance
 ```
 
-***
+---
 
 ## Q8. How Does React Use Modules?
 
@@ -968,7 +876,7 @@ export function helper() {}
 
 is an ES6 module.
 
-***
+---
 
 ## Q9. Give Real React Examples
 
@@ -981,7 +889,7 @@ Redux Slices
 Custom Hooks
 ```
 
-***
+---
 
 ## Q10. What are the benefits of modules in large React projects?
 
@@ -999,7 +907,7 @@ Custom Hooks
 
 ✅ Team Scalability
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1009,13 +917,12 @@ Custom Hooks
 
 One of the biggest advantages of the Module Pattern is **private state** using closures.
 
-***
+---
 
 ## Example: Counter Module
 
 ```javascript
 const CounterModule = (function () {
-
   let count = 0; // Private State
 
   function increment() {
@@ -1033,13 +940,12 @@ const CounterModule = (function () {
   return {
     increment,
     decrement,
-    getCount
+    getCount,
   };
-
 })();
 ```
 
-***
+---
 
 ## Usage
 
@@ -1047,42 +953,38 @@ const CounterModule = (function () {
 CounterModule.increment();
 CounterModule.increment();
 
-console.log(
-  CounterModule.getCount()
-);
+console.log(CounterModule.getCount());
 ```
 
 Output:
 
 ```javascript
-2
+2;
 ```
 
-***
+---
 
 ## Private Data Access
 
 ```javascript
-console.log(
-  CounterModule.count
-);
+console.log(CounterModule.count);
 ```
 
 Output:
 
 ```javascript
-undefined
+undefined;
 ```
 
 Because:
 
 ```javascript
-count
+count;
 ```
 
 exists only inside the closure.
 
-***
+---
 
 # Shopping Cart Module Example
 
@@ -1090,7 +992,6 @@ A very common interview example.
 
 ```javascript
 const CartModule = (function () {
-
   let items = [];
 
   function addItem(item) {
@@ -1098,9 +999,7 @@ const CartModule = (function () {
   }
 
   function removeItem(id) {
-    items = items.filter(
-      item => item.id !== id
-    );
+    items = items.filter((item) => item.id !== id);
   }
 
   function getItems() {
@@ -1115,43 +1014,38 @@ const CartModule = (function () {
     addItem,
     removeItem,
     getItems,
-    getTotalItems
+    getTotalItems,
   };
-
 })();
 ```
 
-***
+---
 
 ## Usage
 
 ```javascript
 CartModule.addItem({
   id: 1,
-  name: "Laptop"
+  name: "Laptop",
 });
 
 CartModule.addItem({
   id: 2,
-  name: "Phone"
+  name: "Phone",
 });
 
-console.log(
-  CartModule.getItems()
-);
+console.log(CartModule.getItems());
 
-console.log(
-  CartModule.getTotalItems()
-);
+console.log(CartModule.getTotalItems());
 ```
 
-***
+---
 
 # Organising React Services Using Modules
 
 In large React applications (like the enterprise dashboards and React projects you're preparing for), services are usually organised as ES6 modules.
 
-***
+---
 
 # Recommended Folder Structure
 
@@ -1174,133 +1068,95 @@ src/
 └── utils/
 ```
 
-***
+---
 
 # apiClient Module
 
 ## services/apiClient.js
 
 ```javascript
-const BASE_URL =
-  "https://api.company.com";
+const BASE_URL = "https://api.company.com";
 
 export async function get(url) {
-
-  const response =
-    await fetch(
-      `${BASE_URL}${url}`
-    );
+  const response = await fetch(`${BASE_URL}${url}`);
 
   return response.json();
 }
 
-export async function post(
-  url,
-  body
-) {
-
-  const response =
-    await fetch(
-      `${BASE_URL}${url}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type":
-            "application/json"
-        },
-        body: JSON.stringify(body)
-      }
-    );
+export async function post(url, body) {
+  const response = await fetch(`${BASE_URL}${url}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
 
   return response.json();
 }
 ```
 
-***
+---
 
 # User Service Module
 
 ## services/userService.js
 
 ```javascript
-import {
-  get,
-  post
-} from "./apiClient";
+import { get, post } from "./apiClient";
 
 export function getUsers() {
   return get("/users");
 }
 
 export function createUser(user) {
-  return post(
-    "/users",
-    user
-  );
+  return post("/users", user);
 }
 ```
 
-***
+---
 
 # React Hook
 
 ## hooks/useUsers.js
 
 ```javascript
-import {
-  useEffect,
-  useState
-} from "react";
+import { useEffect, useState } from "react";
 
-import {
-  getUsers
-} from "../services/userService";
+import { getUsers } from "../services/userService";
 
 export function useUsers() {
-
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-
-    getUsers()
-      .then(setUsers);
-
+    getUsers().then(setUsers);
   }, []);
 
   return users;
 }
 ```
 
-***
+---
 
 # React Component
 
-```jsx
-import {
-  useUsers
-} from "../hooks/useUsers";
+```js
+import { useUsers } from "../hooks/useUsers";
 
 function UsersPage() {
-
-  const users =
-    useUsers();
+  const users = useUsers();
 
   return (
     <>
-      {users.map(user => (
-        <div
-          key={user.id}
-        >
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # Enterprise Service Module Pattern
 
@@ -1322,7 +1178,7 @@ export const UserService = {
   getUsers,
   createUser,
   deleteUser,
-  updateUser
+  updateUser,
 };
 ```
 
@@ -1332,7 +1188,7 @@ Usage:
 UserService.getUsers();
 ```
 
-***
+---
 
 # Why This Improves React Applications
 
@@ -1350,7 +1206,7 @@ API
 
 Clean architecture.
 
-***
+---
 
 ### ✅ Reusability
 
@@ -1362,19 +1218,17 @@ Admin Page
 Reports Page
 ```
 
-***
+---
 
 ### ✅ Testability
 
 ```javascript
-jest.mock(
-  "../services/userService"
-);
+jest.mock("../services/userService");
 ```
 
 Easy mocking.
 
-***
+---
 
 ### ✅ Maintainability
 
@@ -1387,12 +1241,12 @@ fetch(...)
 inside every component:
 
 ```javascript
-UserService.getUsers()
+UserService.getUsers();
 ```
 
 Centralised logic.
 
-***
+---
 
 ### ✅ Scalability
 
@@ -1407,7 +1261,7 @@ Payment Module
 
 without conflicts.
 
-***
+---
 
 # Common Interview Questions
 
@@ -1415,13 +1269,9 @@ without conflicts.
 
 > **Answer:**
 
-
 A design pattern that uses closures to encapsulate private state and expose a controlled public API.
 
-
-
-
-***
+---
 
 ### Q2. How is private state achieved?
 
@@ -1431,7 +1281,7 @@ let count = 0;
 
 inside an IIFE or module scope.
 
-***
+---
 
 ### Q3. Why use modules in React?
 
@@ -1443,14 +1293,14 @@ Testability
 Scalability
 ```
 
-***
+---
 
 ### Q4. Difference Between Module Pattern and ES6 Modules?
 
 **Module Pattern**
 
 ```javascript
-(function() {})();
+(function () {})();
 ```
 
 Uses closures and IIFEs.
@@ -1464,7 +1314,7 @@ export
 
 Native JavaScript module system.
 
-***
+---
 
 ### Q5. Real-World React Examples?
 
@@ -1478,7 +1328,7 @@ Custom Hooks
 Redux Slices
 ```
 
-***
+---
 
 # Senior React Interview Answer
 

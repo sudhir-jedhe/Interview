@@ -46,7 +46,7 @@ export default function countBy(array, iteratee) {
 console.log(countBy([6.1, 4.2, 6.3], Math.floor));
 // => { '4': 1, '6': 2 }
 
-console.log(countBy(['one', 'two', 'three'], 'length'));
+console.log(countBy(["one", "two", "three"], "length"));
 // => { '3': 2, '5': 1 }
 ```
 
@@ -61,8 +61,8 @@ export default function countBy(array, iteratee) {
 
   for (const element of array) {
     const key =
-      typeof iteratee === 'function' ? iteratee(element) : element[iteratee];
-    result[key] ??= 0;  // If key does not exist, initialize it to 0
+      typeof iteratee === "function" ? iteratee(element) : element[iteratee];
+    result[key] ??= 0; // If key does not exist, initialize it to 0
     result[key]++;
   }
 
@@ -96,7 +96,7 @@ The same usage examples as before work here:
 console.log(countBy([6.1, 4.2, 6.3], Math.floor));
 // => { '4': 1, '6': 2 }
 
-console.log(countBy(['one', 'two', 'three'], 'length'));
+console.log(countBy(["one", "two", "three"], "length"));
 // => { '3': 2, '5': 1 }
 ```
 
@@ -131,7 +131,7 @@ function countBy<T>(
 
   for (const item of array) {
     const key = typeof iteratee === 'function' ? iteratee(item) : String(item[iteratee]);
-    
+
     if (customEquals) {
       let found = false;
       for (const [mapKey, count] of map.entries()) {
@@ -147,7 +147,7 @@ function countBy<T>(
     } else {
       map.set(item, (map.get(item) || 0) + 1);
     }
-    
+
     result[key] = (result[key] || 0) + 1;
   }
 
@@ -166,7 +166,7 @@ function countBy(array, iteratee, customEquals) {
 
   for (const item of array) {
     const key = typeof iteratee === 'function' ? iteratee(item) : String(item[iteratee]);
-    
+
     if (customEquals) {
       let found = false;
       for (const [mapKey, count] of map.entries()) {
@@ -182,7 +182,7 @@ function countBy(array, iteratee, customEquals) {
     } else {
       map.set(item, (map.get(item) || 0) + 1);
     }
-    
+
     result[key] = (result[key] || 0) + 1;
   }
 
@@ -223,7 +223,7 @@ console.log("Counting complex objects:", countBy(complexObjects, obj => String(o
 
 `countBy()` is a very common interview question and is available in **Lodash**. It groups items and returns the count for each group.
 
-***
+---
 
 ## Implementing `countBy()`
 
@@ -246,10 +246,7 @@ function countBy(arr, callback) {
   }, {});
 }
 
-const result = countBy(
-  numbers,
-  num => num % 2 === 0 ? "even" : "odd"
-);
+const result = countBy(numbers, (num) => (num % 2 === 0 ? "even" : "odd"));
 
 console.log(result);
 ```
@@ -263,23 +260,14 @@ console.log(result);
 }
 ```
 
-***
+---
 
 # Count By String Length
 
 ```javascript
-const skills = [
-  "React",
-  "Node",
-  "Angular",
-  "Vue",
-  "JavaScript"
-];
+const skills = ["React", "Node", "Angular", "Vue", "JavaScript"];
 
-const result = countBy(
-  skills,
-  item => item.length
-);
+const result = countBy(skills, (item) => item.length);
 
 console.log(result);
 ```
@@ -296,23 +284,14 @@ console.log(result);
 }
 ```
 
-***
+---
 
 # Count By First Letter
 
 ```javascript
-const names = [
-  "Sudhir",
-  "Sam",
-  "John",
-  "Jack",
-  "Steve"
-];
+const names = ["Sudhir", "Sam", "John", "Jack", "Steve"];
 
-const result = countBy(
-  names,
-  name => name[0]
-);
+const result = countBy(names, (name) => name[0]);
 
 console.log(result);
 ```
@@ -326,7 +305,7 @@ console.log(result);
 }
 ```
 
-***
+---
 
 # Count Objects by Property
 
@@ -336,26 +315,23 @@ console.log(result);
 const employees = [
   {
     name: "Sudhir",
-    department: "Frontend"
+    department: "Frontend",
   },
   {
     name: "John",
-    department: "Backend"
+    department: "Backend",
   },
   {
     name: "Sam",
-    department: "Frontend"
-  }
+    department: "Frontend",
+  },
 ];
 ```
 
 > **Solution:**
 
 ```javascript
-const result = countBy(
-  employees,
-  employee => employee.department
-);
+const result = countBy(employees, (employee) => employee.department);
 
 console.log(result);
 ```
@@ -369,73 +345,58 @@ console.log(result);
 }
 ```
 
-***
+---
 
 # Generic Reusable `countBy`
 
 ```javascript
 function countBy(array, iteratee) {
-  return array.reduce(
-    (acc, item) => {
-      const key = iteratee(item);
+  return array.reduce((acc, item) => {
+    const key = iteratee(item);
 
-      acc[key] =
-        (acc[key] || 0) + 1;
+    acc[key] = (acc[key] || 0) + 1;
 
-      return acc;
-    },
-    {}
-  );
+    return acc;
+  }, {});
 }
 ```
 
-***
+---
 
 # React Example
 
-```jsx
+```js
 import { useMemo } from "react";
 
 function App() {
   const users = [
     {
       name: "Sudhir",
-      role: "Admin"
+      role: "Admin",
     },
     {
       name: "John",
-      role: "User"
+      role: "User",
     },
     {
       name: "Mike",
-      role: "Admin"
-    }
+      role: "Admin",
+    },
   ];
 
-  const roleCounts =
-    useMemo(() => {
-      return users.reduce(
-        (acc, user) => {
-          acc[user.role] =
-            (acc[user.role] || 0) + 1;
+  const roleCounts = useMemo(() => {
+    return users.reduce((acc, user) => {
+      acc[user.role] = (acc[user.role] || 0) + 1;
 
-          return acc;
-        },
-        {}
-      );
-    }, [users]);
+      return acc;
+    }, {});
+  }, [users]);
 
   return (
     <div>
       <h3>Role Counts</h3>
 
-      <pre>
-        {JSON.stringify(
-          roleCounts,
-          null,
-          2
-        )}
-      </pre>
+      <pre>{JSON.stringify(roleCounts, null, 2)}</pre>
     </div>
   );
 }
@@ -450,18 +411,12 @@ function App() {
 }
 ```
 
-***
+---
 
 # Lodash Version
 
 ```javascript
-_.countBy(
-  [1, 2, 3, 4, 5, 6],
-  num =>
-    num % 2 === 0
-      ? "even"
-      : "odd"
-);
+_.countBy([1, 2, 3, 4, 5, 6], (num) => (num % 2 === 0 ? "even" : "odd"));
 ```
 
 Output:
@@ -473,7 +428,7 @@ Output:
 }
 ```
 
-***
+---
 
 # Interview Variations
 
@@ -482,16 +437,11 @@ Output:
 ```javascript
 const str = "javascript";
 
-const result =
-  [...str].reduce(
-    (acc, char) => {
-      acc[char] =
-        (acc[char] || 0) + 1;
+const result = [...str].reduce((acc, char) => {
+  acc[char] = (acc[char] || 0) + 1;
 
-      return acc;
-    },
-    {}
-  );
+  return acc;
+}, {});
 
 console.log(result);
 ```
@@ -512,25 +462,14 @@ Output:
 }
 ```
 
-***
+---
 
 ### Count Users by Age Group
 
 ```javascript
-const users = [
-  { age: 22 },
-  { age: 35 },
-  { age: 27 },
-  { age: 45 }
-];
+const users = [{ age: 22 }, { age: 35 }, { age: 27 }, { age: 45 }];
 
-const result = countBy(
-  users,
-  user =>
-    user.age < 30
-      ? "Young"
-      : "Adult"
-);
+const result = countBy(users, (user) => (user.age < 30 ? "Young" : "Adult"));
 
 console.log(result);
 ```
@@ -544,7 +483,7 @@ Output:
 }
 ```
 
-***
+---
 
 ## Time Complexity
 

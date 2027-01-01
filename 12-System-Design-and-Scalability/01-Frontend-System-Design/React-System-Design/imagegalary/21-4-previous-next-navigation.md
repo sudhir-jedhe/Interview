@@ -8,7 +8,7 @@ Interviewers usually ask:
 
 ## State
 
-```jsx
+```js
 const [currentIndex, setCurrentIndex] = useState(0);
 ```
 
@@ -16,7 +16,7 @@ const [currentIndex, setCurrentIndex] = useState(0);
 
 ## Previous
 
-```jsx
+```js
 function previousImage() {
   setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
 }
@@ -26,7 +26,7 @@ function previousImage() {
 
 ## Next
 
-```jsx
+```js
 function nextImage() {
   setCurrentIndex((prev) => (prev + 1) % images.length);
 }
@@ -36,7 +36,7 @@ function nextImage() {
 
 ## Buttons
 
-```jsx
+```js
 <button
   onClick={previousImage}
 >
@@ -51,4 +51,3 @@ function nextImage() {
 ```
 
 ---
-

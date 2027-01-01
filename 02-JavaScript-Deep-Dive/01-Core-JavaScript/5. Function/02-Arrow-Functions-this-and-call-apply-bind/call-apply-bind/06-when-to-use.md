@@ -19,8 +19,8 @@ function greet(name) {
   console.log(`Hello, ${name}. My name is ${this.name}`);
 }
 
-const person = { name: 'John' };
-greet.call(person, 'Alice');  // Output: Hello, Alice. My name is John
+const person = { name: "John" };
+greet.call(person, "Alice"); // Output: Hello, Alice. My name is John
 ```
 
 **Use case scenario**:
@@ -46,11 +46,13 @@ greet.call(person, 'Alice');  // Output: Hello, Alice. My name is John
 
 ```javascript
 function greet(age, job) {
-  console.log(`Hello, ${this.name}. I am ${age} years old and work as a ${job}`);
+  console.log(
+    `Hello, ${this.name}. I am ${age} years old and work as a ${job}`,
+  );
 }
 
-const person = { name: 'John' };
-greet.apply(person, [25, 'developer']);  // Output: Hello, John. I am 25 years old and work as a developer
+const person = { name: "John" };
+greet.apply(person, [25, "developer"]); // Output: Hello, John. I am 25 years old and work as a developer
 ```
 
 **Use case scenario**:
@@ -77,13 +79,15 @@ greet.apply(person, [25, 'developer']);  // Output: Hello, John. I am 25 years o
 
 ```javascript
 function greet(age, job) {
-  console.log(`Hello, ${this.name}. I am ${age} years old and work as a ${job}`);
+  console.log(
+    `Hello, ${this.name}. I am ${age} years old and work as a ${job}`,
+  );
 }
 
-const person = { name: 'John' };
-const boundGreet = greet.bind(person, 30);  // Bind the `this` to `person` and pass `30` as the first argument.
+const person = { name: "John" };
+const boundGreet = greet.bind(person, 30); // Bind the `this` to `person` and pass `30` as the first argument.
 
-boundGreet('developer');  // Output: Hello, John. I am 30 years old and work as a developer
+boundGreet("developer"); // Output: Hello, John. I am 30 years old and work as a developer
 ```
 
 **Use case scenario**:
@@ -112,35 +116,35 @@ function showInfo(age, job) {
   console.log(`Name: ${this.name}, Age: ${age}, Job: ${job}`);
 }
 
-const person = { name: 'Alice' };
+const person = { name: "Alice" };
 
 // Using call
-showInfo.call(person, 30, 'Engineer');  // Output: Name: Alice, Age: 30, Job: Engineer
+showInfo.call(person, 30, "Engineer"); // Output: Name: Alice, Age: 30, Job: Engineer
 
 // Using apply
-showInfo.apply(person, [30, 'Engineer']);  // Output: Name: Alice, Age: 30, Job: Engineer
+showInfo.apply(person, [30, "Engineer"]); // Output: Name: Alice, Age: 30, Job: Engineer
 
 // Using bind (returns a new function)
 const boundShowInfo = showInfo.bind(person, 30);
-boundShowInfo('Engineer');  // Output: Name: Alice, Age: 30, Job: Engineer
+boundShowInfo("Engineer"); // Output: Name: Alice, Age: 30, Job: Engineer
 ```
 
 #### 2. **Use in Event Handlers**
 
 ```javascript
-const button = document.querySelector('button');
-const person = { name: 'John' };
+const button = document.querySelector("button");
+const person = { name: "John" };
 
 function showAlert() {
   console.log(`Hello, ${this.name}`);
 }
 
 // Without bind, `this` inside showAlert will be undefined or refer to the button element.
-button.addEventListener('click', showAlert);
+button.addEventListener("click", showAlert);
 
 // With bind, bind `this` to `person`
 const boundShowAlert = showAlert.bind(person);
-button.addEventListener('click', boundShowAlert);  // Output: Hello, John (on button click)
+button.addEventListener("click", boundShowAlert); // Output: Hello, John (on button click)
 ```
 
 ### **When to use `call`, `apply`, or `bind` in practice**
@@ -151,7 +155,7 @@ button.addEventListener('click', boundShowAlert);  // Output: Hello, John (on bu
 
 Each of these methods plays an important role in managing the context (`this`) and is widely used in scenarios like event handling, working with classes, and function borrowing.
 
-**********************************
+---
 
 # **When to Use **`call()`**, **`apply()`**, and **`bind()`** in JavaScript**
 
@@ -190,12 +194,12 @@ Imagine a banking application where multiple customer objects need the same acco
 ```js
 const customer1 = {
   name: "Alex",
-  balance: 50000
+  balance: 50000,
 };
 
 const customer2 = {
   name: "John",
-  balance: 75000
+  balance: 75000,
 };
 
 function getAccountSummary(currency) {
@@ -225,11 +229,11 @@ const employee = {
 
   getDetails() {
     return `Employee: ${this.name}`;
-  }
+  },
 };
 
 const manager = {
-  name: "John"
+  name: "John",
 };
 
 console.log(employee.getDetails.call(manager));
@@ -244,7 +248,7 @@ function updateStatus(status) {
 }
 
 const order = {
-  id: 101
+  id: 101,
 };
 
 updateStatus.call(order, "Approved");
@@ -301,7 +305,7 @@ function displayUser(name, role) {
 const userData = {
   0: "Alex",
   1: "Developer",
-  length: 2
+  length: 2,
 };
 
 displayUser.apply(null, userData);
@@ -329,16 +333,13 @@ const buttonHandler = {
 
   handleClick() {
     console.log(`Clicked: ${this.name}`);
-  }
+  },
 };
 
 const button = document.querySelector("button");
 
 // Bind the object context
-button.addEventListener(
-  "click",
-  buttonHandler.handleClick.bind(buttonHandler)
-);
+button.addEventListener("click", buttonHandler.handleClick.bind(buttonHandler));
 ```
 
 When the button is clicked:
@@ -369,7 +370,7 @@ const user = {
 
   showName() {
     console.log(this.name);
-  }
+  },
 };
 
 setTimeout(user.showName, 1000);
@@ -389,7 +390,7 @@ Suppose you have a reusable tax calculator.
 
 ```js
 function calculateTax(rate, amount) {
-  return amount * rate / 100;
+  return (amount * rate) / 100;
 }
 
 const calculateGST = calculateTax.bind(null, 18);
@@ -411,13 +412,13 @@ Here:
 
 In legacy React class components, `bind()` is commonly used to preserve the component instance as `this`.
 
-```jsx
+```js
 class PaymentForm extends React.Component {
   constructor(props) {
     super(props);
 
     this.state = {
-      amount: 1000
+      amount: 1000,
     };
 
     this.handlePayment = this.handlePayment.bind(this);
@@ -428,11 +429,7 @@ class PaymentForm extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handlePayment}>
-        Pay Now
-      </button>
-    );
+    return <button onClick={this.handlePayment}>Pay Now</button>;
   }
 }
 ```
@@ -441,10 +438,10 @@ Without binding, the method may lose its component-instance context when used as
 
 Modern alternative: class-field arrow functions.
 
-```jsx
+```js
 class PaymentForm extends React.Component {
   state = {
-    amount: 1000
+    amount: 1000,
   };
 
   handlePayment = () => {
@@ -452,11 +449,7 @@ class PaymentForm extends React.Component {
   };
 
   render() {
-    return (
-      <button onClick={this.handlePayment}>
-        Pay Now
-      </button>
-    );
+    return <button onClick={this.handlePayment}>Pay Now</button>;
   }
 }
 ```
@@ -469,13 +462,11 @@ Consider a generic function that displays employee information.
 
 ```js
 function showEmployee(department, location) {
-  console.log(
-    `${this.name} works in ${department}, ${location}`
-  );
+  console.log(`${this.name} works in ${department}, ${location}`);
 }
 
 const employee = {
-  name: "Alex"
+  name: "Alex",
 };
 ```
 
@@ -608,7 +599,7 @@ console.log(addTen(20, 30));
 
 ```js
 // Currying
-const addCurried = a => b => c => a + b + c;
+const addCurried = (a) => (b) => (c) => a + b + c;
 
 console.log(addCurried(10)(20)(30));
 // 60
@@ -624,17 +615,13 @@ These are related but different techniques.
 
 Generally, no. Functional components use closures, props, and hooks instead of class-instance `this`.
 
-```jsx
+```js
 function Employee({ employee }) {
   const handleClick = () => {
     console.log(employee.name);
   };
 
-  return (
-    <button onClick={handleClick}>
-      View Employee
-    </button>
-  );
+  return <button onClick={handleClick}>View Employee</button>;
 }
 ```
 
@@ -701,7 +688,7 @@ function display(name, role) {
 const employee = {
   0: "Alex",
   1: "Developer",
-  length: 2
+  length: 2,
 };
 
 display.apply(null, employee);
@@ -715,7 +702,7 @@ An array-like object can also be:
 const values = {
   0: 10,
   1: 20,
-  length: 2
+  length: 2,
 };
 
 function add(a, b) {
@@ -805,7 +792,7 @@ function Employee(name, role) {
 }
 
 const company = {
-  name: "ABC"
+  name: "ABC",
 };
 
 const BoundEmployee = Employee.bind(company, "Alex");
@@ -843,7 +830,7 @@ No
 
 ```js
 const user = {
-  name: "Alex"
+  name: "Alex",
 };
 
 const arrow = () => {
@@ -931,12 +918,11 @@ console.log(calculate(10)(20)(30));
 
 ```js
 function calculateDiscount(discount, price) {
-  return price - (price * discount / 100);
+  return price - (price * discount) / 100;
 }
 
 // Partial application
-const calculateFestivalDiscount =
-  calculateDiscount.bind(null, 20);
+const calculateFestivalDiscount = calculateDiscount.bind(null, 20);
 
 console.log(calculateFestivalDiscount(1000));
 // 800
@@ -945,8 +931,8 @@ console.log(calculateFestivalDiscount(1000));
 Currying version:
 
 ```js
-const calculateDiscountCurried =
-  discount => price => price - (price * discount / 100);
+const calculateDiscountCurried = (discount) => (price) =>
+  price - (price * discount) / 100;
 
 const festivalDiscount = calculateDiscountCurried(20);
 

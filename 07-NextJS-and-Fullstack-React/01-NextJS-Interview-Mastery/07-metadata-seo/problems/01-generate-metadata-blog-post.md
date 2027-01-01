@@ -24,16 +24,16 @@ Implement `app/blog/[slug]/page.jsx` with:
 
 ## Solution
 
-```jsx
+```js
 // app/blog/[slug]/page.jsx
-import { notFound } from 'next/navigation';
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }) {
   const post = await getPost(params.slug);
 
   if (!post) {
     return {
-      title: 'Post Not Found',
+      title: "Post Not Found",
       robots: { index: false, follow: false },
     };
   }
@@ -44,14 +44,14 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      type: 'article',
+      type: "article",
       publishedTime: post.publishedAt,
       images: [
         { url: post.coverImage, width: 1200, height: 630, alt: post.title },
       ],
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
       images: [post.coverImage],
@@ -79,7 +79,7 @@ async function getPost(slug) {
     next: { revalidate: 3600 },
   });
   if (res.status === 404) return null;
-  if (!res.ok) throw new Error('Failed to fetch post');
+  if (!res.ok) throw new Error("Failed to fetch post");
   return res.json();
 }
 ```

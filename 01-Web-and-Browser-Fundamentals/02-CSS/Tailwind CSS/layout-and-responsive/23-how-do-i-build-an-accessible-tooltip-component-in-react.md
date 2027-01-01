@@ -58,7 +58,6 @@ export function useIsTruncated<T extends HTMLElement>() {
 
   return { ref, isTruncated, checkTruncation };
 }
-
 ```
 
 ---
@@ -67,7 +66,7 @@ export function useIsTruncated<T extends HTMLElement>() {
 
 Wrap Radix's `Tooltip` primitive. When `isTruncated` is `false`, the component sets `open={false}` to disable tooltip triggers, hover cards, and screen reader announcements for text that is already fully visible.
 
-```tsx
+```js
 // components/TruncatedTooltip.tsx
 "use client";
 
@@ -156,7 +155,7 @@ export function TruncatedTooltip({
 
 ### Step 4: Practical Usage in Responsive Cards
 
-```tsx
+```js
 // components/ArticleCard.tsx
 import { TruncatedTooltip } from "@/components/TruncatedTooltip";
 
@@ -183,13 +182,12 @@ export function ArticleCard() {
     </article>
   );
 }
-
 ```
 
 ---
 
 ### Accessibility & Performance Highlights
 
-* **Keyboard Accessible Focus (`tabIndex={0}`):** Truncated paragraphs receive keyboard focus and display focus rings so non-mouse users can access the full content via keyboard navigation.
-* **No Redundant Screen Reader Clutter:** When text fits comfortably on screen, standard `<p>` tags render without adding extraneous tooltip nodes to the accessibility tree.
-* **`ResizeObserver` Accuracy:** Recalculates dynamically when container cards resize via CSS Grid or viewport shifts without needing window `scroll` or `resize` polling.
+- **Keyboard Accessible Focus (`tabIndex={0}`):** Truncated paragraphs receive keyboard focus and display focus rings so non-mouse users can access the full content via keyboard navigation.
+- **No Redundant Screen Reader Clutter:** When text fits comfortably on screen, standard `<p>` tags render without adding extraneous tooltip nodes to the accessibility tree.
+- **`ResizeObserver` Accuracy:** Recalculates dynamically when container cards resize via CSS Grid or viewport shifts without needing window `scroll` or `resize` polling.

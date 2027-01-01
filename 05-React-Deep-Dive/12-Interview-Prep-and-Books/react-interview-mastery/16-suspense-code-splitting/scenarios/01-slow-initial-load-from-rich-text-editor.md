@@ -4,7 +4,7 @@ You're building a CMS. The article editor page bundles a large WYSIWYG library t
 
 **Approach:** Split the editor out with `React.lazy`, loaded only when the user actually enters edit mode, and wrap it in `Suspense` with an error boundary for failed chunk loads (e.g., a stale deploy where the chunk hash no longer exists).
 
-```jsx
+```js
 const RichTextEditor = React.lazy(() => import("./RichTextEditor"));
 
 function ArticlePage({ article }) {
@@ -15,7 +15,9 @@ function ArticlePage({ article }) {
       <ArticleView article={article} />
       <button onClick={() => setEditing(true)}>Edit</button>
       {editing && (
-        <ErrorBoundary fallback={<EditorLoadError onRetry={() => setEditing(false)} />}>
+        <ErrorBoundary
+          fallback={<EditorLoadError onRetry={() => setEditing(false)} />}
+        >
           <Suspense fallback={<p>Loading editor...</p>}>
             <RichTextEditor initialContent={article.body} />
           </Suspense>

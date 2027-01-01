@@ -18,11 +18,11 @@ class User {
   }
 
   saveUser() {
-    console.log('Saving user to the database...');
+    console.log("Saving user to the database...");
   }
 
   logUserAction() {
-    console.log('Logging user action...');
+    console.log("Logging user action...");
   }
 }
 
@@ -35,13 +35,13 @@ class User {
 
 class UserRepository {
   saveUser(user) {
-    console.log('Saving user to the database...');
+    console.log("Saving user to the database...");
   }
 }
 
 class UserLogger {
   logUserAction(user) {
-    console.log('Logging user action...');
+    console.log("Logging user action...");
   }
 }
 ```
@@ -85,7 +85,7 @@ class Rectangle extends Shape {
     this.width = width;
     this.height = height;
   }
-  
+
   calculateArea() {
     return this.width * this.height;
   }
@@ -107,7 +107,6 @@ class AreaCalculator {
     return shape.calculateArea();
   }
 }
-
 ```
 
 **Bad Example:** The AreaCalculator needs to be modified every time a new shape is added.
@@ -123,32 +122,32 @@ Example:
 // Bad Example - Violates LSP
 class Bird {
   fly() {
-    console.log('Flying...');
+    console.log("Flying...");
   }
 }
 
 class Ostrich extends Bird {
   fly() {
-    throw new Error('Ostriches can\'t fly!');
+    throw new Error("Ostriches can't fly!");
   }
 }
 
 // Good Example - Follows LSP
 class Bird {
   move() {
-    console.log('Moving...');
+    console.log("Moving...");
   }
 }
 
 class Sparrow extends Bird {
   move() {
-    console.log('Flying...');
+    console.log("Flying...");
   }
 }
 
 class Ostrich extends Bird {
   move() {
-    console.log('Running...');
+    console.log("Running...");
   }
 }
 ```
@@ -168,11 +167,11 @@ class Printer {
   print() {
     console.log('Printing...');
   }
-  
+
   scan() {
     console.log('Scanning...');
   }
-  
+
   fax() {
     console.log('Faxing...');
   }
@@ -271,19 +270,19 @@ class FileProcessor {
 // Good Example - Follows DIP
 class FileReader {
   readFile() {
-    throw new Error('Not implemented');
+    throw new Error("Not implemented");
   }
 }
 
 class TextFileReader extends FileReader {
   readFile() {
-    console.log('Reading text file...');
+    console.log("Reading text file...");
   }
 }
 
 class PDFFileReader extends FileReader {
   readFile() {
-    console.log('Reading PDF file...');
+    console.log("Reading PDF file...");
   }
 }
 
@@ -299,8 +298,7 @@ class FileProcessor {
 
 const textFileReader = new TextFileReader();
 const fileProcessor = new FileProcessor(textFileReader);
-fileProcessor.process();  // Output: Reading text file...
-
+fileProcessor.process(); // Output: Reading text file...
 ```
 
 **Bad Example:** FileProcessor directly depends on FileReader, a low-level class.
@@ -329,27 +327,25 @@ The SOLID principles help developers write clean, maintainable, and flexible cod
 
 ✅ Clean React Applications
 
-***
+---
 
 # S → Single Responsibility Principle (SRP)
 
 > A component should have only one reason to change.
 
-***
+---
 
 ## ❌ Bad
 
 One component doing everything.
 
-```jsx
+```js
 function UsersPage() {
-
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
     fetch("/users")
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(setUsers);
   }, []);
 
@@ -359,13 +355,9 @@ function UsersPage() {
 
   return (
     <>
-      <button
-        onClick={exportUsers}
-      >
-        Export
-      </button>
+      <button onClick={exportUsers}>Export</button>
 
-      {users.map(user => (
+      {users.map((user) => (
         <div>{user.name}</div>
       ))}
     </>
@@ -381,7 +373,7 @@ UI Rendering
 Export Logic
 ```
 
-***
+---
 
 ## ✅ Good
 
@@ -389,18 +381,14 @@ Separate responsibilities.
 
 ### Hook
 
-```jsx
+```js
 function useUsers() {
-
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-
     fetch("/users")
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(setUsers);
-
   }, []);
 
   return users;
@@ -409,27 +397,21 @@ function useUsers() {
 
 ### Component
 
-```jsx
+```js
 function UsersPage() {
-
-  const users =
-    useUsers();
+  const users = useUsers();
 
   return (
     <>
-      {users.map(user => (
-        <div
-          key={user.id}
-        >
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # O → Open/Closed Principle (OCP)
 
@@ -437,11 +419,11 @@ function UsersPage() {
 
 You should add new functionality without modifying existing code.
 
-***
+---
 
 ## ❌ Bad
 
-```jsx
+```js
 if(type === "admin"){
  ...
 }
@@ -453,73 +435,55 @@ if(type === "manager"){
 
 Adding a new role requires editing existing code.
 
-***
+---
 
 ## ✅ Good
 
-```jsx
+```js
 const roleComponents = {
   admin: AdminPanel,
   manager: ManagerPanel,
-  user: UserPanel
+  user: UserPanel,
 };
 
-const Component =
-  roleComponents[type];
+const Component = roleComponents[type];
 ```
 
 Adding a role:
 
 ```javascript
-guest: GuestPanel
+guest: GuestPanel;
 ```
 
 No existing code changes.
 
-***
+---
 
 # L → Liskov Substitution Principle (LSP)
 
 > Child components should be replaceable with parent components.
 
-***
+---
 
 ## Good Example
 
-```jsx
-function Button({
-  children,
-  onClick
-}) {
-
-  return (
-    <button
-      onClick={onClick}
-    >
-      {children}
-    </button>
-  );
+```js
+function Button({ children, onClick }) {
+  return <button onClick={onClick}>{children}</button>;
 }
 ```
 
-***
+---
 
-```jsx
-function PrimaryButton(
-  props
-) {
-
-  return (
-    <Button
-      {...props}
-    />
-  );
+```js
+function PrimaryButton(props) {
+  return <Button {...props} />;
 }
 ```
 
 Usage:
 
-```jsx
+```js
 <Button />
 
 <PrimaryButton />
@@ -527,17 +491,17 @@ Usage:
 
 Both behave correctly.
 
-***
+---
 
 # I → Interface Segregation Principle (ISP)
 
 > Don't force consumers to depend on things they don't use.
 
-***
+---
 
 ## ❌ Bad
 
-```jsx
+```js
 function DataTable({
   sorting,
   filtering,
@@ -552,13 +516,13 @@ function DataTable({
 
 Every page must know about every feature.
 
-***
+---
 
 ## ✅ Good
 
 Break into small components.
 
-```jsx
+```js
 <Table />
 
 <TableFilter />
@@ -570,17 +534,17 @@ Break into small components.
 
 Use only what is needed.
 
-***
+---
 
 # D → Dependency Inversion Principle (DIP)
 
 > Depend on abstractions, not concrete implementations.
 
-***
+---
 
 ## ❌ Bad
 
-```jsx
+```js
 function UsersPage() {
 
   useEffect(() => {
@@ -594,7 +558,7 @@ function UsersPage() {
 
 Component depends directly on API.
 
-***
+---
 
 ## ✅ Good
 
@@ -602,39 +566,26 @@ Component depends directly on API.
 
 ```javascript
 class UserService {
-
   async getUsers() {
-
-    return fetch("/users")
-      .then(res =>
-        res.json()
-      );
+    return fetch("/users").then((res) => res.json());
   }
 }
 
 export default new UserService();
 ```
 
-***
+---
 
 ### Hook
 
-```jsx
-import UserService
-from "./UserService";
+```js
+import UserService from "./UserService";
 
 function useUsers() {
-
-  const [users,
-         setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-
-    UserService
-      .getUsers()
-      .then(setUsers);
-
+    UserService.getUsers().then(setUsers);
   }, []);
 
   return users;
@@ -655,7 +606,7 @@ API
 
 Much easier to test.
 
-***
+---
 
 # Complete Enterprise Architecture Using SOLID
 
@@ -681,7 +632,7 @@ Small Interfaces
 Abstraction-Based Dependencies
 ```
 
-***
+---
 
 # SOLID + React Examples
 
@@ -693,7 +644,7 @@ Abstraction-Based Dependencies
 | ISP       | Small Focused Components             |
 | DIP       | Service Layer + API Client           |
 
-***
+---
 
 # Real React Folder Structure
 
@@ -719,7 +670,7 @@ src/
 
 This structure naturally supports SOLID.
 
-***
+---
 
 # Common React Interview Question
 
@@ -736,7 +687,7 @@ Because it helps:
 ✅ Support team collaboration
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -744,7 +695,7 @@ Because it helps:
 
 Because you're preparing for **Senior React / Project Lead interviews**, here's the **SOLID principles explained with React Hooks**, common anti-patterns, and a scalable folder structure.
 
-***
+---
 
 # S - Single Responsibility Principle (SRP)
 
@@ -752,13 +703,13 @@ Because you're preparing for **Senior React / Project Lead interviews**, here's 
 
 ## ❌ Bad
 
-```jsx
+```js
 function UsersPage() {
   const [users, setUsers] = useState([]);
 
   useEffect(() => {
     fetch("/users")
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(setUsers);
   }, []);
 
@@ -768,13 +719,9 @@ function UsersPage() {
 
   return (
     <>
-      <button onClick={exportUsers}>
-        Export
-      </button>
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      <button onClick={exportUsers}>Export</button>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
@@ -789,20 +736,19 @@ Rendering
 Export Logic
 ```
 
-***
+---
 
 ## ✅ Good
 
 ### useUsers Hook
 
-```jsx
+```js
 function useUsers() {
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
     fetch("/users")
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(setUsers);
   }, []);
 
@@ -812,23 +758,21 @@ function useUsers() {
 
 ### Component
 
-```jsx
+```js
 function UsersPage() {
   const users = useUsers();
 
   return (
     <>
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # O - Open/Closed Principle (OCP)
 
@@ -836,7 +780,7 @@ function UsersPage() {
 
 ## ❌ Bad
 
-```jsx
+```js
 if (type === "user") {
   return <UserCard />;
 }
@@ -852,32 +796,31 @@ if (type === "order") {
 
 Every new type means modifying code.
 
-***
+---
 
 ## ✅ Good
 
-```jsx
+```js
 const components = {
   user: UserCard,
   product: ProductCard,
-  order: OrderCard
+  order: OrderCard,
 };
 
-const Component =
-  components[type];
+const Component = components[type];
 
 return <Component />;
 ```
 
 Add:
 
-```jsx
-invoice: InvoiceCard
+```js
+invoice: InvoiceCard;
 ```
 
 No existing code changes.
 
-***
+---
 
 # L - Liskov Substitution Principle (LSP)
 
@@ -885,40 +828,25 @@ No existing code changes.
 
 ## Base Component
 
-```jsx
-function Button({
-  children,
-  onClick
-}) {
-  return (
-    <button
-      onClick={onClick}
-    >
-      {children}
-    </button>
-  );
+```js
+function Button({ children, onClick }) {
+  return <button onClick={onClick}>{children}</button>;
 }
 ```
 
-***
+---
 
 ## Extended Component
 
-```jsx
-function PrimaryButton(
-  props
-) {
-  return (
-    <Button
-      {...props}
-    />
-  );
+```js
+function PrimaryButton(props) {
+  return <Button {...props} />;
 }
 ```
 
 Usage:
 
-```jsx
+```js
 <Button />
 
 <PrimaryButton />
@@ -926,7 +854,7 @@ Usage:
 
 Both behave consistently.
 
-***
+---
 
 # I - Interface Segregation Principle (ISP)
 
@@ -934,24 +862,17 @@ Both behave consistently.
 
 ## ❌ Bad
 
-```jsx
-<DataTable
-  sorting
-  filtering
-  pagination
-  grouping
-  exporting
-  charts
-/>
+```js
+<DataTable sorting filtering pagination grouping exporting charts />
 ```
 
 Most pages use only 1-2 features.
 
-***
+---
 
 ## ✅ Good
 
-```jsx
+```js
 <Table />
 
 <TableFilter />
@@ -961,7 +882,7 @@ Most pages use only 1-2 features.
 
 Use only what you need.
 
-***
+---
 
 # D - Dependency Inversion Principle (DIP)
 
@@ -969,28 +890,26 @@ Use only what you need.
 
 ## ❌ Bad
 
-```jsx
+```js
 function UsersPage() {
   useEffect(() => {
-    fetch("/users")
-      .then(res => res.json());
+    fetch("/users").then((res) => res.json());
   }, []);
 }
 ```
 
 Component directly depends on API.
 
-***
+---
 
 ## ✅ Good
 
 ### Service
 
-```jsx
+```js
 class UserService {
   async getUsers() {
-    const response =
-      await fetch("/users");
+    const response = await fetch("/users");
 
     return response.json();
   }
@@ -1001,18 +920,14 @@ export default new UserService();
 
 ### Hook
 
-```jsx
-import UserService
-from "./UserService";
+```js
+import UserService from "./UserService";
 
 function useUsers() {
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-    UserService
-      .getUsers()
-      .then(setUsers);
+    UserService.getUsers().then(setUsers);
   }, []);
 
   return users;
@@ -1021,31 +936,28 @@ function useUsers() {
 
 ### Component
 
-```jsx
+```js
 function UsersPage() {
-  const users =
-    useUsers();
+  const users = useUsers();
 
   return (
     <>
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # Common SOLID Anti-Patterns in React
 
 ## ❌ God Component
 
-```jsx
-UsersPage
+```js
+UsersPage;
 ```
 
 contains:
@@ -1060,23 +972,23 @@ UI Rendering
 
 500+ lines.
 
-***
+---
 
 ## ❌ Direct API Calls in Components
 
-```jsx
-fetch("/users")
+```js
+fetch("/users");
 ```
 
 inside every component.
 
 Use services/hooks.
 
-***
+---
 
 ## ❌ Massive Custom Hooks
 
-```jsx
+```js
 useUsers(
   caching,
   retry,
@@ -1089,29 +1001,21 @@ useUsers(
 
 Too many responsibilities.
 
-***
+---
 
 ## ❌ Huge Prop Interfaces
 
-```jsx
-<Table
-  sorting
-  filtering
-  pagination
-  export
-  print
-  charts
-  grouping
-/>
+```js
+<Table sorting filtering pagination export print charts grouping />
 ```
 
 Violates ISP.
 
-***
+---
 
 ## ❌ Switching Everywhere
 
-```jsx
+```js
 if(role==="admin")
 if(role==="manager")
 if(role==="user")
@@ -1121,11 +1025,11 @@ Violates OCP.
 
 Use configuration maps.
 
-***
+---
 
 ## ❌ Duplicate Business Logic
 
-```jsx
+```js
 validation copied
 API calls copied
 formatting copied
@@ -1133,7 +1037,7 @@ formatting copied
 
 Violates SRP and DRY.
 
-***
+---
 
 # SOLID Folder Structure for React
 
@@ -1176,17 +1080,17 @@ src/
 └── App.jsx
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
 > SOLID principles help structure React applications into reusable, scalable, and maintainable layers. SRP is achieved through focused hooks and components, OCP through extensible component registries and configuration-driven UI, LSP through interchangeable component contracts, ISP through small focused props and APIs, and DIP through service layers and custom hooks that abstract implementation details. A common enterprise architecture is Component → Hook → Service → API Client, which naturally aligns with SOLID and improves testing, maintainability, and scalability.
->
+
 # SOLID Principles with React Components – Complete Example
 
 Let's build a **Users Dashboard** that follows SOLID principles.
 
-***
+---
 
 # Project Structure
 
@@ -1211,7 +1115,7 @@ src/
 │   └── UsersPage.jsx
 ```
 
-***
+---
 
 # S - Single Responsibility Principle
 
@@ -1219,7 +1123,7 @@ Each component should do one thing.
 
 ## UserCard.jsx
 
-```jsx
+```js
 function UserCard({ user }) {
   return (
     <div className="card">
@@ -1240,21 +1144,18 @@ Display User
 
 Only one reason to change.
 
-***
+---
 
 ## UserList.jsx
 
-```jsx
+```js
 import UserCard from "./UserCard";
 
 function UserList({ users }) {
   return (
     <>
-      {users.map(user => (
-        <UserCard
-          key={user.id}
-          user={user}
-        />
+      {users.map((user) => (
+        <UserCard key={user.id} user={user} />
       ))}
     </>
   );
@@ -1269,21 +1170,20 @@ Responsibility:
 Render List
 ```
 
-***
+---
 
 # D - Dependency Inversion Principle
 
 UI should depend on abstractions.
 
-***
+---
 
 ## apiClient.js
 
 ```javascript
 class ApiClient {
   async get(url) {
-    const response =
-      await fetch(url);
+    const response = await fetch(url);
 
     return response.json();
   }
@@ -1292,66 +1192,52 @@ class ApiClient {
 export default new ApiClient();
 ```
 
-***
+---
 
 ## UserService.js
 
 ```javascript
-import apiClient
-  from "../api/apiClient";
+import apiClient from "../api/apiClient";
 
 class UserService {
   getUsers() {
-    return apiClient.get(
-      "/users"
-    );
+    return apiClient.get("/users");
   }
 }
 
 export default new UserService();
 ```
 
-***
+---
 
 ## useUsers.js
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
-import UserService
-  from "../services/UserService";
+import UserService from "../services/UserService";
 
 export function useUsers() {
-
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-    UserService
-      .getUsers()
-      .then(setUsers);
+    UserService.getUsers().then(setUsers);
   }, []);
 
   return users;
 }
 ```
 
-***
+---
 
 # UsersPage.jsx
 
-```jsx
-import UserList
-  from "../components/UserList";
+```js
+import UserList from "../components/UserList";
 
-import { useUsers }
-  from "../hooks/useUsers";
+import { useUsers } from "../hooks/useUsers";
 
 function UsersPage() {
-
   const users = useUsers();
 
   return (
@@ -1378,17 +1264,17 @@ UserService
 ApiClient
 ```
 
-***
+---
 
 # O - Open Closed Principle
 
 Suppose we need to support multiple card types.
 
-***
+---
 
 ## ❌ Bad
 
-```jsx
+```js
 if (type === "user") {
   return <UserCard />;
 }
@@ -1398,78 +1284,59 @@ if (type === "admin") {
 }
 ```
 
-***
+---
 
 ## ✅ Good
 
-```jsx
+```js
 const cards = {
   user: UserCard,
   admin: AdminCard,
-  manager: ManagerCard
+  manager: ManagerCard,
 };
 
-const Card =
-  cards[type];
+const Card = cards[type];
 
-return (
-  <Card data={data} />
-);
+return <Card data={data} />;
 ```
 
 Adding:
 
-```jsx
-guest: GuestCard
+```js
+guest: GuestCard;
 ```
 
 requires no modification.
 
-***
+---
 
 # L - Liskov Substitution Principle
 
 Components should be interchangeable.
 
-***
+---
 
 ## Base Button
 
-```jsx
-function Button({
-  children,
-  onClick
-}) {
-
-  return (
-    <button
-      onClick={onClick}
-    >
-      {children}
-    </button>
-  );
+```js
+function Button({ children, onClick }) {
+  return <button onClick={onClick}>{children}</button>;
 }
 ```
 
-***
+---
 
 ## Primary Button
 
-```jsx
-function PrimaryButton(
-  props
-) {
-  return (
-    <Button
-      {...props}
-    />
-  );
+```js
+function PrimaryButton(props) {
+  return <Button {...props} />;
 }
 ```
 
 Usage:
 
-```jsx
+```js
 <Button>
   Save
 </Button>
@@ -1481,34 +1348,27 @@ Usage:
 
 Both work identically.
 
-***
+---
 
 # I - Interface Segregation Principle
 
 Don't pass unnecessary props.
 
-***
+---
 
 ## ❌ Bad
 
-```jsx
-<DataTable
-  sorting
-  filtering
-  pagination
-  grouping
-  export
-  charts
-/>
+```js
+<DataTable sorting filtering pagination grouping export charts />
 ```
 
 50 props.
 
-***
+---
 
 ## ✅ Good
 
-```jsx
+```js
 <Table />
 
 <TablePagination />
@@ -1518,7 +1378,7 @@ Don't pass unnecessary props.
 
 Small focused interfaces.
 
-***
+---
 
 # Real Enterprise Example
 
@@ -1531,11 +1391,11 @@ Prudential
 Microsoft Dashboard
 ```
 
-***
+---
 
 ## Bad Architecture
 
-```jsx
+```js
 UsersPage.jsx
 
 800 Lines
@@ -1548,7 +1408,7 @@ UI Rendering
 Validation
 ```
 
-***
+---
 
 ## SOLID Architecture
 
@@ -1574,13 +1434,13 @@ Testable
 Maintainable
 ```
 
-***
+---
 
 # Common SOLID Anti-Patterns
 
 ## God Component
 
-```jsx
+```js
 Dashboard.jsx
 
 1500 lines
@@ -1588,31 +1448,31 @@ Dashboard.jsx
 
 Handles everything.
 
-***
+---
 
 ## Direct API Calls
 
-```jsx
+```js
 fetch(...)
 ```
 
 inside every component.
 
-***
+---
 
 ## Large Hooks
 
-```jsx
-useDashboardEverything()
+```js
+useDashboardEverything();
 ```
 
 1000+ lines.
 
-***
+---
 
 ## Huge Components
 
-```jsx
+```js
 <DataTable
   sorting
   filtering
@@ -1625,11 +1485,11 @@ useDashboardEverything()
 
 Too many responsibilities.
 
-***
+---
 
 ## Tight Coupling
 
-```jsx
+```js
 Component
      ↓
 fetch()
@@ -1637,7 +1497,7 @@ fetch()
 
 No service layer.
 
-***
+---
 
 # Senior React Interview Answer
 

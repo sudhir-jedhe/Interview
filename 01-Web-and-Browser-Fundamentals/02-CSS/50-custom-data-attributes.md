@@ -19,7 +19,7 @@ This allows you to store extra information (`user-id`) on the `div` element, and
 <button id="fetchData">Fetch User Data</button>
 
 <script>
-  document.getElementById("fetchData").addEventListener("click", function() {
+  document.getElementById("fetchData").addEventListener("click", function () {
     const userElement = document.querySelector(".user-item");
     const userId = userElement.dataset.userId; // Access custom data attribute
     alert(`Fetching data for user with ID: ${userId}`);
@@ -40,7 +40,7 @@ In React, you can also use custom data attributes to store data on elements. Whi
 
 Let's create a simple autocomplete dropdown where we use custom data attributes to store additional information for each suggestion (like an `id` or a `category`).
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const Autocomplete = () => {
@@ -61,8 +61,8 @@ const Autocomplete = () => {
     if (value) {
       setFilteredSuggestions(
         suggestions.filter((item) =>
-          item.name.toLowerCase().includes(value.toLowerCase())
-        )
+          item.name.toLowerCase().includes(value.toLowerCase()),
+        ),
       );
     } else {
       setFilteredSuggestions([]);
@@ -86,7 +86,7 @@ const Autocomplete = () => {
           {filteredSuggestions.map((suggestion) => (
             <li
               key={suggestion.id}
-              data-id={suggestion.id}           // Custom data attribute
+              data-id={suggestion.id} // Custom data attribute
               data-category={suggestion.category} // Custom data attribute
               onClick={() =>
                 handleSuggestionClick(suggestion.id, suggestion.category)

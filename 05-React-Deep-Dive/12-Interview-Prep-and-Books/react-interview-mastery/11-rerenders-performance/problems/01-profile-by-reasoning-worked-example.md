@@ -1,12 +1,12 @@
 # Problem 1: Profile-by-Reasoning a Component Tree
 
-This is a worked example — reasoning through which components re-render on a given state change *without* opening the actual DevTools Profiler, the way you'd need to on a whiteboard or in a code review.
+This is a worked example — reasoning through which components re-render on a given state change _without_ opening the actual DevTools Profiler, the way you'd need to on a whiteboard or in a code review.
 
 ## The tree
 
-```jsx
+```js
 function App() {
-  const [user, setUser] = useState({ name: 'Ada', id: 1 });
+  const [user, setUser] = useState({ name: "Ada", id: 1 });
   const [cartCount, setCartCount] = useState(0);
 
   return (
@@ -32,31 +32,31 @@ function Header({ user, cartCount }) {
 
 function Nav({ user }) {
   // Not memoized.
-  console.log('Nav render');
+  console.log("Nav render");
   return <p>Welcome, {user.name}</p>;
 }
 
 const CartBadge = React.memo(function CartBadge({ count }) {
   // Memoized — count is a primitive, so memo works cleanly here.
-  console.log('CartBadge render');
+  console.log("CartBadge render");
   return <span className="badge">{count}</span>;
 });
 
 function Main() {
   // Not memoized. Renders a large, expensive ProductList.
-  console.log('Main render');
+  console.log("Main render");
   return <ProductList />;
 }
 
 const ProductList = React.memo(function ProductList() {
   // Memoized, and takes no props at all — its own render is fully
   // decoupled from anything in App's state.
-  console.log('ProductList render');
+  console.log("ProductList render");
   return <ul>{/* ...expensive list... */}</ul>;
 });
 
 const Footer = React.memo(function Footer() {
-  console.log('Footer render');
+  console.log("Footer render");
   return <footer>© 2026</footer>;
 });
 ```
@@ -68,7 +68,7 @@ Walk the tree top-down, applying the three re-render triggers (own state, parent
 - **`App`** — its own state (`cartCount`) changed → **re-renders**.
 - **`Header`** — not memoized, and its parent (`App`) just re-rendered → **re-renders**, regardless of the fact that its `user` prop didn't change. This is the classic "parent re-renders, child follows by default" rule.
 - **`Nav`** — not memoized, and its parent (`Header`) just re-rendered → **re-renders**, even though `user` is the exact same object reference as before. `Nav render` logs again despite nothing relevant to `Nav` having changed — this is "wasted" work, though cheap here.
-- **`CartBadge`** — memoized, parent (`Header`) re-rendered, but its own prop `count` is a primitive that *did* change (`0` → `1`) → `memo`'s shallow comparison correctly says "different" → **re-renders**. This is the one component that needed to update, and it did.
+- **`CartBadge`** — memoized, parent (`Header`) re-rendered, but its own prop `count` is a primitive that _did_ change (`0` → `1`) → `memo`'s shallow comparison correctly says "different" → **re-renders**. This is the one component that needed to update, and it did.
 - **`Main`** — not memoized, but `App`'s re-render doesn't reach `Main` any differently than always — `Main` is a sibling of `Header`, also a direct child of `App`, so it re-renders for the exact same reason `Header` does: its parent re-rendered → **re-renders**, even though nothing about the product list changed at all.
 - **`ProductList`** — memoized, receives no props → `memo`'s comparison trivially passes (no props to compare, nothing changed) → **does not re-render**. This is `memo` doing real, useful work: it absorbs the re-render that cascaded from `App` and stops it here.
 - **`Footer`** — memoized, receives no props → same as `ProductList` → **does not re-render**.
@@ -81,8 +81,8 @@ Walk the tree top-down, applying the three re-render triggers (own state, parent
 
 - **`App`** — own state changed → **re-renders**.
 - **`Header`** — parent re-rendered → **re-renders**.
-- **`Nav`** — parent re-rendered, and this time `user` *did* legitimately change → **re-renders** — this one is necessary work.
+- **`Nav`** — parent re-rendered, and this time `user` _did_ legitimately change → **re-renders** — this one is necessary work.
 - **`CartBadge`** — memoized, parent re-rendered, but `count` prop is unchanged (still whatever it was) → `memo` **skips** it. This is the payoff of memoizing `CartBadge`: it doesn't care that `Header` re-rendered, only that its own prop changed.
 - **`Main`** / **`ProductList`** / **`Footer`** — identical reasoning to Scenario A: `Main` re-renders (unmemoized, parent re-rendered), `ProductList` and `Footer` don't (memoized, no props).
 
-**Key takeaway from comparing A and B:** the *set* of components that "needed" to update is different in each scenario (`CartBadge` in A, `Nav` in B), but without memoization on `Nav`/`Main`, both scenarios cause identical, blanket re-render cascades through the unmemoized parts of the tree regardless of which state actually changed. This is exactly the reasoning process the Profiler's "why did this render" panel automates — you're doing it by hand here.
+**Key takeaway from comparing A and B:** the _set_ of components that "needed" to update is different in each scenario (`CartBadge` in A, `Nav` in B), but without memoization on `Nav`/`Main`, both scenarios cause identical, blanket re-render cascades through the unmemoized parts of the tree regardless of which state actually changed. This is exactly the reasoning process the Profiler's "why did this render" panel automates — you're doing it by hand here.

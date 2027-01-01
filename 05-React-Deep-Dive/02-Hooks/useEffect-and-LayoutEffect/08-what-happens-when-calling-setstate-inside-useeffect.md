@@ -5,46 +5,42 @@ An **infinite re-render loop** occurs, eventually crashing the component when Re
 **The Lifecycle Breakdown**
 
 1. **Initial Render:** The component evaluates its JSX and commits it to the DOM.
-2. **Effect Execution:** Because `useEffect` lacks a dependency array, it executes after *every* completed render.
+2. **Effect Execution:** Because `useEffect` lacks a dependency array, it executes after _every_ completed render.
 3. **State Mutation:** `setState` triggers an asynchronous state update and queues a new render.
 4. **Subsequent Render:** React re-renders the component with the new state.
 5. **Loop Repeats:** The post-render cycle triggers `useEffect` again, invoking `setState` and locking the application into an endless cycle.
 
-```jsx
+```js
 // ❌ Anti-pattern: Triggers an infinite loop
 useEffect(() => {
   setCount(count + 1);
 }); // Missing dependency array
-
 ```
 
 ---
 
 **Common Fixes**
 
-* **Run once on mount:** Add an empty dependency array `[]`.
+- **Run once on mount:** Add an empty dependency array `[]`.
 
-```jsx
+```js
 useEffect(() => {
   fetchInitialData();
 }, []);
-
 ```
 
-* **Run conditionally:** Track specific primitive/memoized dependencies.
+- **Run conditionally:** Track specific primitive/memoized dependencies.
 
-```jsx
+```js
 useEffect(() => {
   setCount(userId * 2);
 }, [userId]);
-
 ```
 
-* **Derive state during render:** If the value depends purely on existing props or state, compute it directly rather than synchronizing it via an effect.
+- **Derive state during render:** If the value depends purely on existing props or state, compute it directly rather than synchronizing it via an effect.
 
-```jsx
+```js
 const doubleCount = count * 2; // No useEffect needed
-
 ```
 
 It triggers an **infinite render loop** that eventually crashes the application with a React error: `Too many re-renders. React limits the number of renders to prevent an infinite loop.`
@@ -57,40 +53,37 @@ It triggers an **infinite render loop** that eventually crashes the application 
 4. **Re-render:** React renders the component again with the updated state.
 5. **Cycle Repeats:** Post-render, `useEffect` executes immediately, calls `setState`, and restarts the cycle endlessly.
 
-```jsx
+```js
 // ❌ Bug: Infinite loop
 useEffect(() => {
   setCount(count + 1);
 }); // No dependency array -> runs on every single render
-
 ```
 
 ---
 
 **How to Fix It**
 
-* **Run on Mount Only:** Pass an empty dependency array `[]`.
+- **Run on Mount Only:** Pass an empty dependency array `[]`.
 
-```jsx
+```js
 useEffect(() => {
   fetchUserData();
 }, []); // Runs once after initial mount
-
 ```
 
-* **Run on Value Change:** Add specific reactive values to the array.
+- **Run on Value Change:** Add specific reactive values to the array.
 
-```jsx
+```js
 useEffect(() => {
   setFormattedName(user.name.trim());
 }, [user.name]); // Runs only when user.name changes
-
 ```
 
-* **Derive Values Directly:** If the state can be computed from existing props or state, calculate it inline without `useEffect` or `setState`.
+- **Derive Values Directly:** If the state can be computed from existing props or state, calculate it inline without `useEffect` or `setState`.
 
-```jsx
+````js
 const fullName = `${firstName} ${lastName}`; // No effect needed
 ```<FollowUp label="Want to see how to properly handle data fetching with cleanup in useEffect?" query="How do I properly handle data fetching with an AbortController cleanup in useEffect?"/>
 
-```
+````

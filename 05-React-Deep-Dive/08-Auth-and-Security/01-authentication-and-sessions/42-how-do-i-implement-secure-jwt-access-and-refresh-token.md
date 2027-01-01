@@ -1,8 +1,8 @@
 Implementing secure JWT authentication with **Refresh Token Rotation (RTR)** requires a split-token architecture:
 
-* **Access Token (Short-lived, ~10–15 min):** Kept exclusively in JavaScript memory (React state/closure) to prevent Cross-Site Scripting (XSS) extraction.
-* **Refresh Token (Long-lived, ~7–30 days):** Stored in a strict `HttpOnly`, `Secure`, `SameSite` cookie, scoped strictly to the `/api/auth/refresh` endpoint.
-* **Rotation & Reuse Detection:** Every time the refresh endpoint is hit, the current refresh token is invalidated and replaced with a new one. If an invalidated/old token is presented again (indicating token theft), all refresh tokens belonging to that user family are revoked immediately.
+- **Access Token (Short-lived, ~10–15 min):** Kept exclusively in JavaScript memory (React state/closure) to prevent Cross-Site Scripting (XSS) extraction.
+- **Refresh Token (Long-lived, ~7–30 days):** Stored in a strict `HttpOnly`, `Secure`, `SameSite` cookie, scoped strictly to the `/api/auth/refresh` endpoint.
+- **Rotation & Reuse Detection:** Every time the refresh endpoint is hit, the current refresh token is invalidated and replaced with a new one. If an invalidated/old token is presented again (indicating token theft), all refresh tokens belonging to that user family are revoked immediately.
 
 ---
 
@@ -50,11 +50,11 @@ CREATE INDEX idx_refresh_token_lookup ON refresh_tokens (user_id, token_hash);
 #### Token Utilities (`authUtils.ts`)
 
 ```typescript
-import jwt from 'jsonwebtoken';
-import crypto from 'crypto';
+import jwt from "jsonwebtoken";
+import crypto from "crypto";
 
-const ACCESS_SECRET = process.env.JWT_ACCESS_SECRET || 'access_secret_123';
-const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'refresh_secret_123';
+const ACCESS_SECRET = process.env.JWT_ACCESS_SECRET || "access_secret_123";
+const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || "refresh_secret_123";
 
 export interface TokenPayload {
   userId: string;
@@ -62,17 +62,21 @@ export interface TokenPayload {
 }
 
 export function generateAccessToken(payload: TokenPayload): string {
-  return jwt.sign(payload, ACCESS_SECRET, { expiresIn: '15m' });
+  return jwt.sign(payload, ACCESS_SECRET, { expiresIn: "15m" });
 }
 
-export function generateRefreshToken(payload: TokenPayload, familyId: string): string {
-  return jwt.sign({ ...payload, familyId }, REFRESH_SECRET, { expiresIn: '7d' });
+export function generateRefreshToken(
+  payload: TokenPayload,
+  familyId: string,
+): string {
+  return jwt.sign({ ...payload, familyId }, REFRESH_SECRET, {
+    expiresIn: "7d",
+  });
 }
 
 export function hashToken(token: string): string {
-  return crypto.createHash('sha256').update(token).digest('hex');
+  return crypto.createHash("sha256").update(token).digest("hex");
 }
-
 ```
 
 ---
@@ -81,20 +85,28 @@ export function hashToken(token: string): string {
 
 ```typescript
 // authController.ts
-import { FastifyRequest, FastifyReply } from 'fastify';
-import jwt from 'jsonwebtoken';
-import crypto from 'crypto';
-import { generateAccessToken, generateRefreshToken, hashToken, TokenPayload } from './authUtils';
+import { FastifyRequest, FastifyReply } from "fastify";
+import jwt from "jsonwebtoken";
+import crypto from "crypto";
+import {
+  generateAccessToken,
+  generateRefreshToken,
+  hashToken,
+  TokenPayload,
+} from "./authUtils";
 
 // Mock DB adapter (Replace with Prisma / Drizzle / TypeORM)
-import { db } from './db';
+import { db } from "./db";
 
-const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'refresh_secret_123';
-const isProd = process.env.NODE_ENV === 'production';
+const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || "refresh_secret_123";
+const isProd = process.env.NODE_ENV === "production";
 
-export async function loginHandler(request: FastifyRequest, reply: FastifyReply) {
+export async function loginHandler(
+  request: FastifyRequest,
+  reply: FastifyReply,
+) {
   const { email, password } = request.body as any;
-  
+
   // 1. Authenticate user credentials...
   const user = await db.users.findUnique({ where: { email } });
   // Verify password hash...
@@ -116,11 +128,11 @@ export async function loginHandler(request: FastifyRequest, reply: FastifyReply)
   });
 
   // 3. Set HttpOnly Cookie (Scoped strictly to refresh path)
-  reply.setCookie('refreshToken', refreshToken, {
+  reply.setCookie("refreshToken", refreshToken, {
     httpOnly: true,
     secure: isProd,
-    sameSite: 'strict',
-    path: '/api/auth/refresh',
+    sameSite: "strict",
+    path: "/api/auth/refresh",
     maxAge: 7 * 24 * 60 * 60, // 7 days in seconds
   });
 
@@ -128,15 +140,21 @@ export async function loginHandler(request: FastifyRequest, reply: FastifyReply)
   return reply.send({ accessToken, user: { id: user.id, email: user.email } });
 }
 
-export async function refreshHandler(request: FastifyRequest, reply: FastifyReply) {
+export async function refreshHandler(
+  request: FastifyRequest,
+  reply: FastifyReply,
+) {
   const incomingRefreshToken = request.cookies.refreshToken;
 
   if (!incomingRefreshToken) {
-    return reply.status(401).send({ error: 'No refresh token provided' });
+    return reply.status(401).send({ error: "No refresh token provided" });
   }
 
   try {
-    const decoded = jwt.verify(incomingRefreshToken, REFRESH_SECRET) as TokenPayload & {
+    const decoded = jwt.verify(
+      incomingRefreshToken,
+      REFRESH_SECRET,
+    ) as TokenPayload & {
       familyId: string;
     };
 
@@ -154,8 +172,10 @@ export async function refreshHandler(request: FastifyRequest, reply: FastifyRepl
         data: { isRevoked: true },
       });
 
-      reply.clearCookie('refreshToken', { path: '/api/auth/refresh' });
-      return reply.status(403).send({ error: 'Compromised token detected. Please log in again.' });
+      reply.clearCookie("refreshToken", { path: "/api/auth/refresh" });
+      return reply
+        .status(403)
+        .send({ error: "Compromised token detected. Please log in again." });
     }
 
     // ── ROTATION ──
@@ -166,7 +186,10 @@ export async function refreshHandler(request: FastifyRequest, reply: FastifyRepl
     });
 
     // 2. Generate new pair maintaining the same familyId
-    const newPayload: TokenPayload = { userId: decoded.userId, role: decoded.role };
+    const newPayload: TokenPayload = {
+      userId: decoded.userId,
+      role: decoded.role,
+    };
     const newAccessToken = generateAccessToken(newPayload);
     const newRefreshToken = generateRefreshToken(newPayload, decoded.familyId);
 
@@ -181,22 +204,27 @@ export async function refreshHandler(request: FastifyRequest, reply: FastifyRepl
     });
 
     // 4. Set updated HttpOnly Cookie
-    reply.setCookie('refreshToken', newRefreshToken, {
+    reply.setCookie("refreshToken", newRefreshToken, {
       httpOnly: true,
       secure: isProd,
-      sameSite: 'strict',
-      path: '/api/auth/refresh',
+      sameSite: "strict",
+      path: "/api/auth/refresh",
       maxAge: 7 * 24 * 60 * 60,
     });
 
     return reply.send({ accessToken: newAccessToken });
   } catch (err) {
-    reply.clearCookie('refreshToken', { path: '/api/auth/refresh' });
-    return reply.status(401).send({ error: 'Invalid or expired refresh token' });
+    reply.clearCookie("refreshToken", { path: "/api/auth/refresh" });
+    return reply
+      .status(401)
+      .send({ error: "Invalid or expired refresh token" });
   }
 }
 
-export async function logoutHandler(request: FastifyRequest, reply: FastifyReply) {
+export async function logoutHandler(
+  request: FastifyRequest,
+  reply: FastifyReply,
+) {
   const incomingRefreshToken = request.cookies.refreshToken;
   if (incomingRefreshToken) {
     const tokenHash = hashToken(incomingRefreshToken);
@@ -206,10 +234,9 @@ export async function logoutHandler(request: FastifyRequest, reply: FastifyReply
     });
   }
 
-  reply.clearCookie('refreshToken', { path: '/api/auth/refresh' });
-  return reply.send({ message: 'Logged out successfully' });
+  reply.clearCookie("refreshToken", { path: "/api/auth/refresh" });
+  return reply.send({ message: "Logged out successfully" });
 }
-
 ```
 
 ---
@@ -222,7 +249,7 @@ An Axios interceptor catches `401 Unauthorized` responses and queues concurrent 
 
 ```typescript
 // src/api/apiClient.ts
-import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 
 let inMemoryAccessToken: string | null = null;
 
@@ -233,8 +260,8 @@ export const setAccessToken = (token: string | null) => {
 export const getAccessToken = () => inMemoryAccessToken;
 
 export const api = axios.create({
-  baseURL: 'https://api.example.com',
-  headers: { 'Content-Type': 'application/json' },
+  baseURL: "https://api.example.com",
+  headers: { "Content-Type": "application/json" },
 });
 
 // Attach in-memory token to outgoing requests
@@ -267,7 +294,9 @@ const processQueue = (error: any, token: string | null = null) => {
 api.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
-    const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean };
+    const originalRequest = error.config as InternalAxiosRequestConfig & {
+      _retry?: boolean;
+    };
 
     // If error is not 401 or request has already been retried once, pass through
     if (error.response?.status !== 401 || originalRequest._retry) {
@@ -292,9 +321,9 @@ api.interceptors.response.use(
     try {
       // Call refresh endpoint with credentials: 'include' (sends HttpOnly cookie)
       const res = await axios.post(
-        'https://api.example.com/api/auth/refresh',
+        "https://api.example.com/api/auth/refresh",
         {},
-        { withCredentials: true }
+        { withCredentials: true },
       );
 
       const newAccessToken = res.data.accessToken;
@@ -308,16 +337,15 @@ api.interceptors.response.use(
     } catch (refreshError) {
       processQueue(refreshError, null);
       setAccessToken(null);
-      
+
       // Dispatch logout event or redirect to login
-      window.dispatchEvent(new Event('auth:session-expired'));
+      window.dispatchEvent(new Event("auth:session-expired"));
       return Promise.reject(refreshError);
     } finally {
       isRefreshing = false;
     }
-  }
+  },
 );
-
 ```
 
 ---
@@ -326,7 +354,7 @@ api.interceptors.response.use(
 
 When the user refreshes the page (`F5`), the in-memory access token is lost. The `AuthProvider` executes a silent refresh during initial app mount before rendering protected routes.
 
-```tsx
+```js
 // src/context/AuthContext.tsx
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
@@ -413,6 +441,6 @@ export const useAuth = () => {
 
 ### Security Guardrails Checklist
 
-* **Path Scoping (`Path=/api/auth/refresh`):** Restricts the browser from transmitting the heavy refresh token on standard API requests (`/api/orders`, `/api/profile`), preventing unnecessary cookie exposure and saving bandwidth.
-* **Hash Tokens Before Storage:** Always store `SHA-256` hashes of refresh tokens in the database. If your database leaks or is dumped via SQL injection, active session tokens cannot be extracted.
-* **Family ID Tracking for Rapid Revocation:** If an attacker steals a refresh token and uses it, the legitimate user will eventually attempt to use the same token. The backend detects this duplicate use, flags the `familyId`, and immediately revokes all descendant tokens in that session family.
+- **Path Scoping (`Path=/api/auth/refresh`):** Restricts the browser from transmitting the heavy refresh token on standard API requests (`/api/orders`, `/api/profile`), preventing unnecessary cookie exposure and saving bandwidth.
+- **Hash Tokens Before Storage:** Always store `SHA-256` hashes of refresh tokens in the database. If your database leaks or is dumped via SQL injection, active session tokens cannot be extracted.
+- **Family ID Tracking for Rapid Revocation:** If an attacker steals a refresh token and uses it, the legitimate user will eventually attempt to use the same token. The backend detects this duplicate use, flags the `familyId`, and immediately revokes all descendant tokens in that session family.

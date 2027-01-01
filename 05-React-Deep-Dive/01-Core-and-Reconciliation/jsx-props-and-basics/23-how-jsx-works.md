@@ -10,7 +10,7 @@ When you write code in your editor, your build tool (such as Vite, Next.js, Webp
 
 ### What you write (JSX)
 
-```jsx
+```js
 const element = <h1 className="greeting">Hello, world!</h1>;
 ```
 
@@ -27,7 +27,7 @@ const element = _jsx("h1", {
 });
 ```
 
-*(Note: In older versions of React before 17, this compiled to `React.createElement("h1", { className: "greeting" }, "Hello, world!")`)*
+_(Note: In older versions of React before 17, this compiled to `React.createElement("h1", { className: "greeting" }, "Hello, world!")`)_
 
 ---
 
@@ -51,7 +51,7 @@ That object looks roughly like this in memory:
 
 ```
 
-This is a lightweight, descriptive blueprint of what the UI *should* look like.
+This is a lightweight, descriptive blueprint of what the UI _should_ look like.
 
 ---
 
@@ -60,7 +60,7 @@ This is a lightweight, descriptive blueprint of what the UI *should* look like.
 Once React has generated this tree of JavaScript objects, it hands them over to the renderer (like `react-dom`):
 
 1. **Initial Mount:** React takes the JavaScript object tree, converts them into actual real DOM nodes (using `document.createElement`, etc.), and appends them to the browser's document so the user can see them.
-2. **Re-renders (Diffing):** When state or props change, your component runs again and generates a *new* tree of React Elements. React compares this new tree against the previous tree (a process called **Reconciliation** or "diffing") to figure out exactly what changed.
+2. **Re-renders (Diffing):** When state or props change, your component runs again and generates a _new_ tree of React Elements. React compares this new tree against the previous tree (a process called **Reconciliation** or "diffing") to figure out exactly what changed.
 3. **Surgical DOM Updates:** Instead of wiping out the entire page and redrawing it, React updates **only** the specific DOM nodes that actually changed (e.g., changing just the text inside the `<h1>`).
 
 JSX is translated into standard JavaScript through a parsing and transformation process performed by compilers like **Babel**, **TypeScript (tsc)**, or build tools like **Vite** and **Next.js** (using SWC or esbuild).
@@ -126,7 +126,7 @@ _jsxs("div", {
 });
 ```
 
-*(Note: It uses `jsxs` when there are multiple children, and `jsx` for a single child).*
+_(Note: It uses `jsxs` when there are multiple children, and `jsx` for a single child)._
 
 #### 2. The Classic Transform (React 16 and older)
 
@@ -172,14 +172,14 @@ Most developers don't configure Babel and Webpack manually anymore. Modern React
 
 When people talk about **new tools** handling JSX and compilation in modern React (especially with React 19 and the React Compiler), the landscape has shifted heavily toward automated optimization and Rust/Go-powered speed.
 
-The newest tools change *how* and *when* your code is translated and optimized:
+The newest tools change _how_ and _when_ your code is translated and optimized:
 
 ## 1. The React Compiler (babel-plugin-react-compiler)
 
 This is the biggest shift in React tooling. Previously, developers had to manually use hooks like `useMemo` and `useCallback` to prevent unnecessary re-renders.
 
 - **What it is:** A build-time compiler tool (integrated via a Babel plugin or bundler plugin) that automatically analyzes your JSX and components.
-- **How it works during transpilation:** As it translates your JSX into JavaScript, it *automatically* inserts memoization where needed. You write clean, standard components, and the tool optimizes them under the hood so you never have to write `useMemo` again.
+- **How it works during transpilation:** As it translates your JSX into JavaScript, it _automatically_ inserts memoization where needed. You write clean, standard components, and the tool optimizes them under the hood so you never have to write `useMemo` again.
 
 ## 2. Vite + SWC / Rolldown
 

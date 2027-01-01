@@ -1,16 +1,16 @@
 ## What's inefficient about this font setup?
 
-```jsx
+```js
 // components/Hero.jsx
-import { Inter } from 'next/font/google';
-const inter = Inter({ subsets: ['latin'] });
+import { Inter } from "next/font/google";
+const inter = Inter({ subsets: ["latin"] });
 export function Hero() {
   return <h1 className={inter.className}>Welcome</h1>;
 }
 
 // components/Footer.jsx
-import { Inter } from 'next/font/google';
-const inter = Inter({ subsets: ['latin'] });
+import { Inter } from "next/font/google";
+const inter = Inter({ subsets: ["latin"] });
 export function Footer() {
   return <footer className={inter.className}>© 2026</footer>;
 }
@@ -35,26 +35,26 @@ mirroring how you'd centralize any other shared design-system primitive
 
 ```js
 // lib/fonts.js
-import { Inter } from 'next/font/google';
+import { Inter } from "next/font/google";
 
 export const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
 });
 ```
 
-```jsx
+```js
 // components/Hero.jsx
-import { inter } from '@/lib/fonts';
+import { inter } from "@/lib/fonts";
 export function Hero() {
   return <h1 className={inter.className}>Welcome</h1>;
 }
 ```
 
-```jsx
+```js
 // components/Footer.jsx
-import { inter } from '@/lib/fonts';
+import { inter } from "@/lib/fonts";
 export function Footer() {
   return <footer className={inter.className}>© 2026</footer>;
 }

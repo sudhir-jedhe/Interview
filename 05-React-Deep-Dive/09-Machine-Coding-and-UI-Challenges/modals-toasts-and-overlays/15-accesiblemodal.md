@@ -24,7 +24,7 @@ This is one of the most common accessibility-focused React interview questions.
 
 # App.jsx
 
-```jsx
+```js
 import React, { useRef, useState } from "react";
 
 import Modal from "./Modal";
@@ -60,7 +60,7 @@ export default function App() {
 
 # Modal.jsx
 
-```jsx
+```js
 import React, { useEffect, useRef } from "react";
 
 export default function Modal({ onClose }) {
@@ -175,7 +175,7 @@ export default function Modal({ onClose }) {
 
 ## ESC Close
 
-```jsx
+```js
 if (e.key === "Escape") {
   onClose();
 }
@@ -226,7 +226,7 @@ Button2 ✅
 
 # Accessibility
 
-```jsx
+```js
 role="dialog"
 aria-modal="true"
 aria-labelledby="modal-title"
@@ -302,7 +302,7 @@ Required for accessibility.
 
 ### Why use Portal?
 
-```jsx
+```js
 ReactDOM.createPortal(modal, document.body);
 ```
 
@@ -392,7 +392,7 @@ src
 
 # 1. Modal Context
 
-```jsx
+```js
 import { createContext, useContext } from "react";
 
 export const ModalContext = createContext();
@@ -406,7 +406,7 @@ export const useModal = () => useContext(ModalContext);
 
 Global modal management.
 
-```jsx
+```js
 import { useState } from "react";
 
 import { ModalContext } from "./ModalContext";
@@ -439,7 +439,7 @@ export default function ModalProvider({ children }) {
 
 # 3. Portal Layer
 
-```jsx
+```js
 import { createPortal } from "react-dom";
 
 import Modal from "./Modal";
@@ -474,7 +474,7 @@ Render above page
 
 Accessibility requirement.
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 export default function FocusTrap({ children }) {
@@ -524,7 +524,7 @@ export default function FocusTrap({ children }) {
 
 Handles all modal keyboard interactions.
 
-```jsx
+```js
 import { useEffect } from "react";
 
 export default function KeyboardManager({ onClose }) {
@@ -553,7 +553,7 @@ export default function KeyboardManager({ onClose }) {
 
 # 6. Modal Component
 
-```jsx
+```js
 import { useModal } from "./ModalContext";
 
 import FocusTrap from "./FocusTrap";
@@ -587,7 +587,7 @@ export default function Modal({ children }) {
 
 # Example Usage
 
-```jsx
+```js
 import { useModal } from "./modal/ModalContext";
 
 function UserModal() {
@@ -607,7 +607,7 @@ function UserModal() {
 
 # Open Modal Anywhere
 
-```jsx
+```js
 function Dashboard() {
   const { openModal } = useModal();
 
@@ -649,7 +649,7 @@ Supported via stack.
 
 ## Animation Layer
 
-```jsx
+```js
 AnimatePresence;
 motion.div;
 ```
@@ -660,7 +660,7 @@ Framer Motion integration.
 
 ## Body Scroll Lock
 
-```jsx
+```js
 useEffect(() => {
   document.body.style.overflow = "hidden";
 
@@ -723,7 +723,7 @@ implementing them
 
 > A scalable modal system separates modal state management, rendering, accessibility, and keyboard interactions into independent layers. A `ModalProvider` manages the modal stack, a Portal handles rendering outside the DOM hierarchy, a FocusTrap enforces accessibility, a Keyboard Manager centralises shortcut handling, and the Modal component remains a simple presentation layer. This architecture supports nested modals, global modal orchestration, animations, and enterprise-scale applications.
 
-******************
+---
 
 Your notes have a good structure and cover the main requirements expected in a Senior React machine-coding interview. However, **the implementation is not yet fully accessible or production-ready**.
 
@@ -757,8 +757,7 @@ For a production application, a mature dialog primitive is usually preferable to
 
 ## **App.jsx**
 
-```jsx
-
+```js
 import { useRef, useState } from "react";
 import Modal from "./Modal";
 
@@ -770,35 +769,24 @@ export default function App() {
     <main>
       <h1>Accessible Modal</h1>
 
-      <button
-        ref={buttonRef}
-        onClick={() => setOpen(true)}
-      >
+      <button ref={buttonRef} onClick={() => setOpen(true)}>
         Open Modal
       </button>
 
       {open && (
-        <Modal
-          onClose={() => setOpen(false)}
-          returnFocusRef={buttonRef}
-        />
+        <Modal onClose={() => setOpen(false)} returnFocusRef={buttonRef} />
       )}
     </main>
   );
 }
-
 ```
 
 ## **Modal.jsx**
 
-```jsx
-
+```js
 import { useEffect, useRef } from "react";
 
-export default function Modal({
-  onClose,
-  returnFocusRef,
-}) {
+export default function Modal({ onClose, returnFocusRef }) {
   const dialogRef = useRef(null);
 
   useEffect(() => {
@@ -809,7 +797,7 @@ export default function Modal({
 
     // Move focus into the dialog.
     const initialFocus = dialog.querySelector(
-      "[data-autofocus], button, input, select, textarea, a[href]"
+      "[data-autofocus], button, input, select, textarea, a[href]",
     );
 
     (initialFocus || dialog).focus();
@@ -817,12 +805,12 @@ export default function Modal({
     function getFocusableElements() {
       return Array.from(
         dialog.querySelectorAll(
-          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
       ).filter(
         (element) =>
           !element.hasAttribute("hidden") &&
-          element.getAttribute("aria-hidden") !== "true"
+          element.getAttribute("aria-hidden") !== "true",
       );
     }
 
@@ -889,10 +877,7 @@ export default function Modal({
   }
 
   return (
-    <div
-      className="backdrop"
-      onMouseDown={handleBackdropClick}
-    >
+    <div className="backdrop" onMouseDown={handleBackdropClick}>
       <div
         ref={dialogRef}
         role="dialog"
@@ -904,13 +889,9 @@ export default function Modal({
       >
         <h2 id="modal-title">Confirm Action</h2>
 
-        <p id="modal-description">
-          Are you sure you want to continue?
-        </p>
+        <p id="modal-description">Are you sure you want to continue?</p>
 
-        <button onClick={onClose}>
-          Cancel
-        </button>
+        <button onClick={onClose}>Cancel</button>
 
         <button
           onClick={() => {
@@ -924,7 +905,6 @@ export default function Modal({
     </div>
   );
 }
-
 ```
 
 **Note:** This is an interview-level foundation, not a complete implementation of the WAI-ARIA dialog pattern. A robust focus trap must also account for dynamically disabled or hidden controls, radio groups, shadow DOM, and programmatic focus changes. For production, use a tested dialog primitive.
@@ -956,10 +936,7 @@ const handleClose = useCallback(() => {
 Then:
 
 ```javascript
-<Modal
-  onClose={handleClose}
-  returnFocusRef={buttonRef}
-/>
+<Modal onClose={handleClose} returnFocusRef={buttonRef} />
 ```
 
 This is a useful interview discussion about **Effect dependencies and focus-management side effects**.
@@ -973,8 +950,7 @@ Your architecture is a good starting point, but some details need improvement.
 Instead of:
 
 ```javascript
-const openModal = (modal) =>
-  setModals((prev) => [...prev, modal]);
+const openModal = (modal) => setModals((prev) => [...prev, modal]);
 ```
 
 Consider storing descriptors:
@@ -1031,7 +1007,7 @@ The modal manager should route keyboard events to the topmost active dialog.
 This selector:
 
 ```javascript
-"button,input,select,textarea,a[href]"
+"button,input,select,textarea,a[href]";
 ```
 
 does not cover every possible focusable element.

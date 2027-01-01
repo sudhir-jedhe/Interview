@@ -2,7 +2,7 @@
 
 ## SearchPage.tsx
 
-```tsx
+```js
 import React, {
   useMemo,
   useState,
@@ -89,5 +89,4 @@ export default function SearchPage() {
 }
 ```
 
-***
-
+---

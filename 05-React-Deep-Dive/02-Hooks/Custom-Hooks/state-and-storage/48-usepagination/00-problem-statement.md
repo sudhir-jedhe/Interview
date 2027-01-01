@@ -4,7 +4,7 @@ Here is the complete implementation of `usePagination` matching your exact API s
 
 ### Implementation
 
-```tsx
+```js
 import { useState, useMemo, useCallback } from 'react';
 
 export interface UsePaginationProps {
@@ -108,18 +108,18 @@ export const usePagination = ({
 
 ### Usage Example
 
-```tsx
-import React, { useState } from 'react';
-import { usePagination } from './usePagination';
+```js
+import React, { useState } from "react";
+import { usePagination } from "./usePagination";
 
 const ALL_ITEMS = Array.from({ length: 95 }, (_, i) => `Item #${i + 1}`);
 
 export const PaginatedList = () => {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
 
   // Example filtering: list can shrink dynamically
   const filteredItems = ALL_ITEMS.filter((item) =>
-    item.toLowerCase().includes(query.toLowerCase())
+    item.toLowerCase().includes(query.toLowerCase()),
   );
 
   const pager = usePagination({
@@ -130,7 +130,7 @@ export const PaginatedList = () => {
 
   const visibleItems = filteredItems.slice(
     pager.offset,
-    pager.offset + pager.pageSize
+    pager.offset + pager.pageSize,
   );
 
   return (
@@ -162,13 +162,16 @@ export const PaginatedList = () => {
             </li>
           ))
         ) : (
-          <li className="p-4 text-sm text-gray-400 text-center">No matching items</li>
+          <li className="p-4 text-sm text-gray-400 text-center">
+            No matching items
+          </li>
         )}
       </ul>
 
       <div className="flex items-center justify-between text-xs text-gray-500 pt-2 border-t">
         <span>
-          Page {pager.page} of {pager.pageCount} · offset {pager.offset} (Total {pager.total})
+          Page {pager.page} of {pager.pageCount} · offset {pager.offset} (Total{" "}
+          {pager.total})
         </span>
 
         <div className="flex gap-2">
@@ -193,16 +196,15 @@ export const PaginatedList = () => {
     </div>
   );
 };
-
 ```
 
 ---
 
 ### Key Architectural Behaviors
 
-* **Render-Time Clamping Without `useEffect`:** If an active search query slashes `total` from 100 to 10 while the user is on page 8, computing `page` during the render phase snaps it immediately to page 1 ($10 / 10 = 1$), avoiding a 1-frame flash of an empty table.
-* **`total = 0` Boundary Safety:** `Math.max(1, Math.ceil(...))` ensures `pageCount` is always at least `1`, keeping `page = 1`, `offset = 0`, and disabling `canNext`/`canPrev` gracefully.
-* **Page Size Reset:** Calling `setPageSize()` resets the position directly to `1` as specified, preventing out-of-bounds offsets when transitioning to larger page sizes.
+- **Render-Time Clamping Without `useEffect`:** If an active search query slashes `total` from 100 to 10 while the user is on page 8, computing `page` during the render phase snaps it immediately to page 1 ($10 / 10 = 1$), avoiding a 1-frame flash of an empty table.
+- **`total = 0` Boundary Safety:** `Math.max(1, Math.ceil(...))` ensures `pageCount` is always at least `1`, keeping `page = 1`, `offset = 0`, and disabling `canNext`/`canPrev` gracefully.
+- **Page Size Reset:** Calling `setPageSize()` resets the position directly to `1` as specified, preventing out-of-bounds offsets when transitioning to larger page sizes.
 
 Show me how to add a page range generator with ellipses to usePagination for rendering numeric pagination buttons.
 
@@ -212,7 +214,7 @@ To generate numeric pagination buttons with ellipses (e.g., `[1, '...', 4, 5, 6,
 
 ### 1. Updated `usePagination.ts`
 
-```tsx
+```js
 import { useState, useMemo, useCallback } from 'react';
 
 export const ELLIPSIS = '...';
@@ -356,7 +358,7 @@ export const usePagination = ({
 
 Render `range` by checking whether each item is a number or the ellipsis string:
 
-```tsx
+```js
 import React from 'react';
 import { usePagination, ELLIPSIS } from './usePagination';
 
@@ -438,9 +440,9 @@ export const PaginationBar = ({ total, pageSize = 10 }: PaginationBarProps) => {
 
 ### Edge Cases Handled
 
-* **Fixed Slot Calculation:** The threshold `siblingCount * 2 + 5` prevents UI layout shifting—the button list maintains a consistent width rather than expanding and contracting as you click across pages.
-* **No Redundant Dots:** When `page` is near the boundaries (e.g., page 2 of 10), it displays `[1, 2, 3, 4, 5, '...', 10]` rather than awkward patterns like `[1, 2, '...', 4, ...]`.
-* **Zero or Single-Page Sets:** If `total = 0`, `pageCount` defaults safely to `1`, and `range` returns `[1]` with `canNext` and `canPrev` disabled.
+- **Fixed Slot Calculation:** The threshold `siblingCount * 2 + 5` prevents UI layout shifting—the button list maintains a consistent width rather than expanding and contracting as you click across pages.
+- **No Redundant Dots:** When `page` is near the boundaries (e.g., page 2 of 10), it displays `[1, 2, 3, 4, 5, '...', 10]` rather than awkward patterns like `[1, 2, '...', 4, ...]`.
+- **Zero or Single-Page Sets:** If `total = 0`, `pageCount` defaults safely to `1`, and `range` returns `[1]` with `canNext` and `canPrev` disabled.
 
 Show me how to adapt usePagination to synchronize page and pageSize with URL search parameters using React Router or window.location.
 
@@ -454,4 +456,3 @@ To do this cleanly without infinite re-renders or layout jumps:
 4. **History Management:** Use `replace` mode for pagination updates so users don't have to hit the back button 20 times to leave the page.
 
 ---
-

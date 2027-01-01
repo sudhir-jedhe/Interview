@@ -32,14 +32,14 @@ It helps to understand the distinct responsibilities of both systems:
 
 ```
 
-* **Lanes** answer: *"Which specific pieces of state/fiber work should be computed in this render pass?"*
-* **Scheduler** answers: *"When should JavaScript execute this function on the browser's main thread so the UI remains responsive?"*
+- **Lanes** answer: _"Which specific pieces of state/fiber work should be computed in this render pass?"_
+- **Scheduler** answers: _"When should JavaScript execute this function on the browser's main thread so the UI remains responsive?"_
 
 ---
 
 ## 2. React Lanes: Bitmask-Based Work Tracking
 
-Before React 17, React used **Expiration Times** (integers representing future timestamps) to prioritize work. Higher numbers meant higher priority. However, Expiration Times had a critical limitation: they forced priorities into a linear waterfall model. You couldn't easily say, *"Perform Task A and Task C, but skip Task B for now."*
+Before React 17, React used **Expiration Times** (integers representing future timestamps) to prioritize work. Higher numbers meant higher priority. However, Expiration Times had a critical limitation: they forced priorities into a linear waterfall model. You couldn't easily say, _"Perform Task A and Task C, but skip Task B for now."_
 
 React 18+ introduced **Lanes**, which represent priority levels as a 32-bit integer bitmask.
 
@@ -47,14 +47,13 @@ React 18+ introduced **Lanes**, which represent priority levels as a 32-bit inte
 
 ```typescript
 // Simplified view of React's bitmask definitions
-export const NoLanes: Lanes               = 0b0000000000000000000000000000000;
-export const SyncLane: Lane               = 0b0000000000000000000000000000001; // Discrete user events (click, keypress)
-export const InputContinuousLane: Lane    = 0b0000000000000000000000000000010; // Continuous events (mousemove, scroll)
-export const DefaultLane: Lane            = 0b0000000000000000000000000010000; // Normal updates (setTimeout, fetch)
-export const TransitionLanes: Lanes       = 0b0000000001111111111111100000000; // startTransition / useDeferredValue
-export const RetryLanes: Lanes            = 0b0111100000000000000000000000000; // Suspense retries
-export const IdleLane: Lane               = 0b1000000000000000000000000000000; // Offscreen / low priority
-
+export const NoLanes: Lanes = 0b0000000000000000000000000000000;
+export const SyncLane: Lane = 0b0000000000000000000000000000001; // Discrete user events (click, keypress)
+export const InputContinuousLane: Lane = 0b0000000000000000000000000000010; // Continuous events (mousemove, scroll)
+export const DefaultLane: Lane = 0b0000000000000000000000000010000; // Normal updates (setTimeout, fetch)
+export const TransitionLanes: Lanes = 0b0000000001111111111111100000000; // startTransition / useDeferredValue
+export const RetryLanes: Lanes = 0b0111100000000000000000000000000; // Suspense retries
+export const IdleLane: Lane = 0b1000000000000000000000000000000; // Offscreen / low priority
 ```
 
 ### Why Bitmasks Make Lanes Superior
@@ -105,7 +104,7 @@ function workLoop(hasTimeRemaining, initialTime) {
       // 5ms budget expired! Break loop and yield control back to the browser
       break;
     }
-    
+
     const performWork = currentTask.callback;
     const hasMoreWork = performWork(); // Runs React's Fiber WorkLoop
 
@@ -118,7 +117,6 @@ function workLoop(hasTimeRemaining, initialTime) {
     currentTask = peek(taskQueue);
   }
 }
-
 ```
 
 ---
@@ -127,14 +125,14 @@ function workLoop(hasTimeRemaining, initialTime) {
 
 To see how Lanes and Scheduler collaborate in real life, consider a **search filter** using `startTransition`:
 
-```jsx
+```js
 function SearchApp() {
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
   const [list, setList] = useState([]);
 
   const handleChange = (e) => {
     // 1. High-Priority Update (SyncLane / ImmediatePriority)
-    setInput(e.target.value); 
+    setInput(e.target.value);
 
     // 2. Low-Priority Update (TransitionLane / NormalPriority)
     startTransition(() => {
@@ -149,7 +147,6 @@ function SearchApp() {
     </div>
   );
 }
-
 ```
 
 ### Execution Timeline
@@ -205,8 +202,8 @@ Together, they allow React to pause low-priority work (like rendering long lists
 
 It is crucial to distinguish between how React categorizes work internally vs. how it schedules tasks in the browser event loop:
 
-* **Lanes (Inside React Fiber):** Represent **what** needs to be updated and **which state changes belong together**. A Lane is a 32-bit integer bitmask assigned to Fibers, Hooks, and Update objects.
-* **Scheduler (`scheduler` package):** Controls **when** work runs relative to browser rendering frames. It manages a Min-Heap priority queue of tasks and uses browser APIs (`MessageChannel`) to yield control to the main thread.
+- **Lanes (Inside React Fiber):** Represent **what** needs to be updated and **which state changes belong together**. A Lane is a 32-bit integer bitmask assigned to Fibers, Hooks, and Update objects.
+- **Scheduler (`scheduler` package):** Controls **when** work runs relative to browser rendering frames. It manages a Min-Heap priority queue of tasks and uses browser APIs (`MessageChannel`) to yield control to the main thread.
 
 ```text
   React State Update (e.g. onClick or startTransition)
@@ -300,8 +297,8 @@ To prevent long-running JavaScript execution from locking the browser thread, Sc
 2. It executes a chunk of React reconciliation.
 3. After ~5ms, Scheduler checks `shouldYieldToHost()`:
 
-* **If `shouldYieldToHost()` returns `true`:** React pauses reconciliation, saves its current position in the WorkInProgress Fiber tree, and yields control back to the browser.
-* **How Control is Yielded:** Scheduler uses `MessageChannel.port.postMessage()` to schedule a macro-task. This allows the browser to perform layout, paint, and process user input before the next 5ms slice continues.
+- **If `shouldYieldToHost()` returns `true`:** React pauses reconciliation, saves its current position in the WorkInProgress Fiber tree, and yields control back to the browser.
+- **How Control is Yielded:** Scheduler uses `MessageChannel.port.postMessage()` to schedule a macro-task. This allows the browser to perform layout, paint, and process user input before the next 5ms slice continues.
 
 ```javascript
 // Simplified view of Scheduler's frame yielding
@@ -327,7 +324,6 @@ function workLoop(hasTimeRemaining, initialTime) {
     currentTask = peek(taskQueue);
   }
 }
-
 ```
 
 ---
@@ -340,8 +336,8 @@ The primary advantage of combining Lanes and Scheduler is **Interruptible Render
 2. **High-Priority Event Interrupts:** Mid-render, the user types into a text input (`SyncLane` / `ImmediatePriority`).
 3. **React Yields & Bails Out:**
 
-* React checks the new update's Lane. Because `SyncLane` has higher priority than `TransitionLane`, React **pauses or discards** the in-progress transition work.
-* React switches context immediately to process the `SyncLane` input update, updating the screen instantly.
+- React checks the new update's Lane. Because `SyncLane` has higher priority than `TransitionLane`, React **pauses or discards** the in-progress transition work.
+- React switches context immediately to process the `SyncLane` input update, updating the screen instantly.
 
 1. **Resuming Work:** Once the `SyncLane` update commits to the DOM, React restarts or resumes rendering the lower-priority `TransitionLane` from where it left off.
 

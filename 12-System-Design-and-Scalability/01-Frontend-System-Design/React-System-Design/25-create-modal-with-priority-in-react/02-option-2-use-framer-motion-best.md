@@ -8,7 +8,7 @@ npm install framer-motion
 
 Example:
 
-```jsx
+```js
 import { motion, AnimatePresence } from "framer-motion";
 
 <AnimatePresence>
@@ -62,4 +62,3 @@ import { motion, AnimatePresence } from "framer-motion";
 ✅ Reduced motion accessibility
 
 ---
-

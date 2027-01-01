@@ -1,6 +1,6 @@
 # What Does the Button Show After One Click?
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = React.useState(0);
   function handleClick() {

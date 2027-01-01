@@ -3,7 +3,7 @@
 **Q: How do you implement a protected/private route?**
 Wrap the protected route's element in a component that checks auth state and either renders the children (or `<Outlet />` for a nested-route guard) or renders `<Navigate to="/login" replace />` to redirect. For multiple protected routes, put the check on a shared parent/layout route rather than repeating it on every leaf route.
 
-```jsx
+```js
 function RequireAuth() {
   const { isAuthenticated } = useAuth();
   return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;

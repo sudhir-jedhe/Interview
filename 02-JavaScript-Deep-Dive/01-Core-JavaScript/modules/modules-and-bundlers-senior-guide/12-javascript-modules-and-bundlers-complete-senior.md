@@ -87,10 +87,7 @@ export function getEmployee() {
 `app.js`
 
 ```js
-import {
-  employeeName,
-  getEmployee
-} from "./employee.js";
+import { employeeName, getEmployee } from "./employee.js";
 
 console.log(employeeName);
 console.log(getEmployee());
@@ -136,7 +133,7 @@ export const age = 30;
 export function getEmployee() {
   return {
     name,
-    age
+    age,
   };
 }
 ```
@@ -144,11 +141,7 @@ export function getEmployee() {
 Import:
 
 ```js
-import {
-  name,
-  age,
-  getEmployee
-} from "./employee.js";
+import { name, age, getEmployee } from "./employee.js";
 
 console.log(name);
 console.log(age);
@@ -175,7 +168,7 @@ A module can have one default export.
 export default function getEmployee() {
   return {
     name: "John",
-    age: 30
+    age: 30,
   };
 }
 ```
@@ -340,7 +333,7 @@ function getEmployee() {
 
 module.exports = {
   employeeName,
-  getEmployee
+  getEmployee,
 };
 ```
 
@@ -509,12 +502,12 @@ Example HTML:
 ```html
 <!DOCTYPE html>
 <html>
-<head>
-  <title>ES Module Example</title>
-</head>
-<body>
-  <script type="module" src="./app.js"></script>
-</body>
+  <head>
+    <title>ES Module Example</title>
+  </head>
+  <body>
+    <script type="module" src="./app.js"></script>
+  </body>
 </html>
 ```
 
@@ -720,11 +713,7 @@ If CSS or specific initialization files have side effects, specify them:
 
 ```json
 {
-  "sideEffects": [
-    "*.css",
-    "./src/polyfills.js",
-    "./src/register.js"
-  ]
+  "sideEffects": ["*.css", "./src/polyfills.js", "./src/register.js"]
 }
 ```
 
@@ -791,7 +780,7 @@ The application can load additional chunks when required.
 
 React provides `lazy()` for lazy-loading components.
 
-```jsx
+```js
 import { lazy, Suspense } from "react";
 
 const Reports = lazy(() => import("./Reports"));
@@ -815,13 +804,9 @@ The `Reports` component is loaded when React attempts to render it.
 
 In enterprise applications, route-based code splitting is a common optimization.
 
-```jsx
+```js
 import { lazy, Suspense } from "react";
-import {
-  BrowserRouter,
-  Routes,
-  Route
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Reports = lazy(() => import("./pages/Reports"));
@@ -850,7 +835,7 @@ Now the reports and settings modules can be loaded on demand.
 
 You can also split large components that are used only in particular situations.
 
-```jsx
+```js
 import { lazy, Suspense, useState } from "react";
 
 const Chart = lazy(() => import("./Chart"));
@@ -860,9 +845,7 @@ function Dashboard() {
 
   return (
     <>
-      <button onClick={() => setShowChart(true)}>
-        Load Chart
-      </button>
+      <button onClick={() => setShowChart(true)}>Load Chart</button>
 
       {showChart && (
         <Suspense fallback={<p>Loading chart...</p>}>
@@ -942,7 +925,7 @@ module.exports = {
   output: {
     path: path.resolve(__dirname, "dist"),
     filename: "bundle.js",
-    clean: true
+    clean: true,
   },
 
   module: {
@@ -951,15 +934,15 @@ module.exports = {
         test: /\.jsx?$/,
         exclude: /node_modules/,
         use: {
-          loader: "babel-loader"
-        }
-      }
-    ]
+          loader: "babel-loader",
+        },
+      },
+    ],
   },
 
   resolve: {
-    extensions: [".js", ".jsx"]
-  }
+    extensions: [".js", ".jsx"],
+  },
 };
 ```
 
@@ -969,10 +952,7 @@ Create Babel configuration:
 
 ```json
 {
-  "presets": [
-    "@babel/preset-env",
-    "@babel/preset-react"
-  ]
+  "presets": ["@babel/preset-env", "@babel/preset-react"]
 }
 ```
 
@@ -1141,13 +1121,13 @@ export default defineConfig({
 
   server: {
     port: 3000,
-    open: true
+    open: true,
   },
 
   build: {
     outDir: "dist",
-    sourcemap: false
-  }
+    sourcemap: false,
+  },
 });
 ```
 
@@ -1296,8 +1276,7 @@ payment-app/
 ### **13.3 Remote Webpack Configuration**
 
 ```js
-const ModuleFederationPlugin =
-  require("webpack/lib/container/ModuleFederationPlugin");
+const ModuleFederationPlugin = require("webpack/lib/container/ModuleFederationPlugin");
 
 const packageJson = require("./package.json");
 
@@ -1305,7 +1284,7 @@ module.exports = {
   mode: "production",
 
   output: {
-    publicPath: "auto"
+    publicPath: "auto",
   },
 
   plugins: [
@@ -1315,23 +1294,22 @@ module.exports = {
       filename: "remoteEntry.js",
 
       exposes: {
-        "./PaymentDashboard":
-          "./src/PaymentDashboard.jsx"
+        "./PaymentDashboard": "./src/PaymentDashboard.jsx",
       },
 
       shared: {
         react: {
           singleton: true,
-          requiredVersion: packageJson.dependencies.react
+          requiredVersion: packageJson.dependencies.react,
         },
 
         "react-dom": {
           singleton: true,
-          requiredVersion: packageJson.dependencies["react-dom"]
-        }
-      }
-    })
-  ]
+          requiredVersion: packageJson.dependencies["react-dom"],
+        },
+      },
+    }),
+  ],
 };
 ```
 
@@ -1340,8 +1318,7 @@ This exposes `PaymentDashboard` through the remote application's federation entr
 ### **13.4 Host Webpack Configuration**
 
 ```js
-const ModuleFederationPlugin =
-  require("webpack/lib/container/ModuleFederationPlugin");
+const ModuleFederationPlugin = require("webpack/lib/container/ModuleFederationPlugin");
 
 const packageJson = require("./package.json");
 
@@ -1353,34 +1330,31 @@ module.exports = {
       name: "bankingShell",
 
       remotes: {
-        paymentApp:
-          "paymentApp@https://payments.example.com/remoteEntry.js"
+        paymentApp: "paymentApp@https://payments.example.com/remoteEntry.js",
       },
 
       shared: {
         react: {
           singleton: true,
-          requiredVersion: packageJson.dependencies.react
+          requiredVersion: packageJson.dependencies.react,
         },
 
         "react-dom": {
           singleton: true,
-          requiredVersion: packageJson.dependencies["react-dom"]
-        }
-      }
-    })
-  ]
+          requiredVersion: packageJson.dependencies["react-dom"],
+        },
+      },
+    }),
+  ],
 };
 ```
 
 ### **13.5 Consuming the Remote Component**
 
-```jsx
+```js
 import { lazy, Suspense } from "react";
 
-const PaymentDashboard = lazy(
-  () => import("paymentApp/PaymentDashboard")
-);
+const PaymentDashboard = lazy(() => import("paymentApp/PaymentDashboard"));
 
 function App() {
   return (
@@ -1486,21 +1460,27 @@ A typical production pipeline:
 1. **Source code**
 
    React components, JavaScript, TypeScript, CSS and assets.
+
 2. **Dependency analysis**
 
    Resolve imports and construct the dependency graph.
+
 3. **Transformation**
 
    Process JSX, TypeScript, CSS and other resources.
+
 4. **Optimization**
 
    Tree shaking, minification and dead-code elimination.
+
 5. **Code splitting**
 
    Generate initial and asynchronous chunks.
+
 6. **Production output**
 
    JavaScript, CSS, HTML, images, fonts and other assets.
+
 7. **Deployment**
 
    Serve static assets through a web server or CDN.
@@ -1526,7 +1506,7 @@ import { jsx as _jsx } from "react/jsx-runtime";
 
 function Welcome() {
   return _jsx("h1", {
-    children: "Hello World"
+    children: "Hello World",
   });
 }
 ```
@@ -1545,7 +1525,7 @@ interface Employee {
 
 const employee: Employee = {
   id: 1,
-  name: "John"
+  name: "John",
 };
 ```
 
@@ -1556,7 +1536,7 @@ Resulting JavaScript:
 ```js
 const employee = {
   id: 1,
-  name: "John"
+  name: "John",
 };
 ```
 
@@ -1579,7 +1559,9 @@ function calculateTotal(price, quantity) {
 After a possible minification:
 
 ```js
-function calculateTotal(a,b){return a*b}
+function calculateTotal(a, b) {
+  return a * b;
+}
 ```
 
 Actual minifiers may also perform other optimizations.
@@ -1720,20 +1702,13 @@ These techniques can improve loading behavior when used appropriately.
 Example:
 
 ```html
-<link
-  rel="preload"
-  href="/assets/hero-image.webp"
-  as="image"
-/>
+<link rel="preload" href="/assets/hero-image.webp" as="image" />
 ```
 
 Example module preload:
 
 ```html
-<link
-  rel="modulepreload"
-  href="/assets/main.js"
-/>
+<link rel="modulepreload" href="/assets/main.js" />
 ```
 
 **Important:** Overusing preload can compete with more important resources. Prioritize critical assets rather than preloading everything.
@@ -1955,4 +1930,3 @@ Submit answers
 - Monorepos with Nx and Turborepo
 
 This will connect JavaScript modules, bundlers, React, and enterprise application design into one practical senior-level architecture topic.
-

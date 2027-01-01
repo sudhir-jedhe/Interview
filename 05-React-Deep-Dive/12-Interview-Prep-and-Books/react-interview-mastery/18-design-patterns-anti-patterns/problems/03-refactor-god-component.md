@@ -6,7 +6,7 @@ The `UserDashboard` component below fetches three unrelated pieces of data, mana
 
 ## Starting point (the anti-pattern)
 
-```jsx
+```js
 function UserDashboard({ userId }) {
   const [profile, setProfile] = useState(null);
   const [posts, setPosts] = useState([]);
@@ -51,7 +51,10 @@ function UserDashboard({ userId }) {
         <h1>{profile.name}</h1>
         {isEditingBio ? (
           <div>
-            <textarea value={bioDraft} onChange={(e) => setBioDraft(e.target.value)} />
+            <textarea
+              value={bioDraft}
+              onChange={(e) => setBioDraft(e.target.value)}
+            />
             <button onClick={saveBio}>Save</button>
             <button onClick={() => setIsEditingBio(false)}>Cancel</button>
           </div>
@@ -70,14 +73,19 @@ function UserDashboard({ userId }) {
         {notificationsOpen && (
           <ul>
             {notifications.map((n) => (
-              <li key={n.id} className={n.read ? "read" : "unread"}>{n.text}</li>
+              <li key={n.id} className={n.read ? "read" : "unread"}>
+                {n.text}
+              </li>
             ))}
           </ul>
         )}
       </div>
 
       <div className="posts">
-        <select value={postFilter} onChange={(e) => setPostFilter(e.target.value)}>
+        <select
+          value={postFilter}
+          onChange={(e) => setPostFilter(e.target.value)}
+        >
           <option value="all">All</option>
           <option value="article">Articles</option>
           <option value="photo">Photos</option>
@@ -95,7 +103,7 @@ function UserDashboard({ userId }) {
 
 ## Refactored solution
 
-```jsx
+```js
 // --- Data hooks: one per concern, each independently reusable/testable ---
 
 function useProfile(userId) {
@@ -139,7 +147,10 @@ function ProfileHeader({ profile, onSaveBio }) {
       <h1>{profile.name}</h1>
       {isEditing ? (
         <div>
-          <textarea value={bioDraft} onChange={(e) => setBioDraft(e.target.value)} />
+          <textarea
+            value={bioDraft}
+            onChange={(e) => setBioDraft(e.target.value)}
+          />
           <button onClick={handleSave}>Save</button>
           <button onClick={() => setIsEditing(false)}>Cancel</button>
         </div>
@@ -165,7 +176,9 @@ function NotificationsPanel({ notifications }) {
       {open && (
         <ul>
           {notifications.map((n) => (
-            <li key={n.id} className={n.read ? "read" : "unread"}>{n.text}</li>
+            <li key={n.id} className={n.read ? "read" : "unread"}>
+              {n.text}
+            </li>
           ))}
         </ul>
       )}
@@ -175,7 +188,8 @@ function NotificationsPanel({ notifications }) {
 
 function PostsList({ posts }) {
   const [filter, setFilter] = useState("all");
-  const visiblePosts = filter === "all" ? posts : posts.filter((p) => p.type === filter);
+  const visiblePosts =
+    filter === "all" ? posts : posts.filter((p) => p.type === filter);
 
   return (
     <div className="posts">
@@ -219,7 +233,7 @@ function UserDashboard({ userId }) {
 ## Why this is better
 
 - Each custom hook (`useProfile`, `usePosts`, `useNotifications`) owns exactly one fetch and its own piece of state — any of them can be reused on a different page or tested independently of the dashboard's JSX.
-- Each presentational component (`ProfileHeader`, `NotificationsPanel`, `PostsList`) now owns its *own* local UI state (bio-editing mode, panel-open state, post filter) instead of `UserDashboard` holding seven unrelated `useState` calls — a change to how notifications toggle open no longer risks touching bio-editing logic, because they're no longer in the same function.
+- Each presentational component (`ProfileHeader`, `NotificationsPanel`, `PostsList`) now owns its _own_ local UI state (bio-editing mode, panel-open state, post filter) instead of `UserDashboard` holding seven unrelated `useState` calls — a change to how notifications toggle open no longer risks touching bio-editing logic, because they're no longer in the same function.
 - `UserDashboard` itself is now a thin composition layer: it fetches the three pieces of top-level data and renders three components, nothing more. Reading it tells you the page's overall shape at a glance, without wading through implementation details of any one section.
 - A PR that changes only the notifications panel now touches only `NotificationsPanel` (and maybe `useNotifications`), producing a small, focused diff instead of a risky edit inside a 150-line function.
 

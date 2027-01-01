@@ -21,7 +21,7 @@ Imagine a banking application with a customer registration form containing:
 
 You can manage the form state in a parent component and share it with nested components.
 
-```jsx
+```js
 import { useState } from "react";
 
 function CustomerForm() {
@@ -30,31 +30,25 @@ function CustomerForm() {
     email: "",
     address: {
       city: "",
-      country: ""
-    }
+      country: "",
+    },
   });
 
   const handleChange = (section, field, value) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [section]: {
         ...prev[section],
-        [field]: value
-      }
+        [field]: value,
+      },
     }));
   };
 
   return (
     <>
-      <PersonalDetails
-        name={formData.name}
-        email={formData.email}
-      />
+      <PersonalDetails name={formData.name} email={formData.email} />
 
-      <AddressDetails
-        address={formData.address}
-        onChange={handleChange}
-      />
+      <AddressDetails address={formData.address} onChange={handleChange} />
     </>
   );
 }
@@ -73,17 +67,13 @@ function AddressDetails({ address, onChange }) {
     <>
       <input
         value={address.city}
-        onChange={e =>
-          onChange("address", "city", e.target.value)
-        }
+        onChange={(e) => onChange("address", "city", e.target.value)}
         placeholder="City"
       />
 
       <input
         value={address.country}
-        onChange={e =>
-          onChange("address", "country", e.target.value)
-        }
+        onChange={(e) => onChange("address", "country", e.target.value)}
         placeholder="Country"
       />
     </>

@@ -27,7 +27,7 @@ Before Hooks, developers primarily used class components for local state and lif
 
 Example:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -37,9 +37,7 @@ function Counter() {
     <div>
       <h2>{count}</h2>
 
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
     </div>
   );
 }
@@ -60,7 +58,7 @@ This is the most important internal concept.
 
 Consider:
 
-```jsx
+```js
 function UserProfile() {
   const [name, setName] = useState("Sudhir");
   const [age, setAge] = useState(30);
@@ -126,7 +124,7 @@ const hook = {
   baseState: null,
   baseQueue: null,
   queue: null,
-  next: null
+  next: null,
 };
 ```
 
@@ -172,7 +170,7 @@ React depends on Hook call order to associate each Hook call with the correct Ho
 
 Consider this incorrect example:
 
-```jsx
+```js
 function UserProfile({ isAdmin }) {
   const [name, setName] = useState("Sudhir");
 
@@ -223,7 +221,7 @@ This violates the Rules of Hooks and can cause React to throw a Hook ordering er
 
 Call Hooks unconditionally at the top level.
 
-```jsx
+```js
 function UserProfile({ isAdmin }) {
   const [name, setName] = useState("Sudhir");
   const [role, setRole] = useState("User");
@@ -260,7 +258,7 @@ Do not call Hooks inside:
 
 Valid:
 
-```jsx
+```js
 function UserProfile() {
   const [name, setName] = useState("Sudhir");
 
@@ -328,10 +326,10 @@ const hook = {
 
   queue: {
     pending: null,
-    dispatch: setCount
+    dispatch: setCount,
   },
 
-  next: null
+  next: null,
 };
 ```
 
@@ -353,7 +351,7 @@ This is illustrative pseudocode, not the exact current implementation.
 
 Consider:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -394,7 +392,7 @@ React processes the queued updates, resulting in one.
 
 Now consider:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -481,7 +479,7 @@ React function components also use closures.
 
 ### **React state and closures**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -495,13 +493,9 @@ function Counter() {
     <>
       <h2>{count}</h2>
 
-      <button onClick={handleClick}>
-        Log Count
-      </button>
+      <button onClick={handleClick}>Log Count</button>
 
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
     </>
   );
 }
@@ -532,7 +526,7 @@ A stale closure occurs when a callback uses values captured from an earlier rend
 
 ### **Example: Stale state with setInterval**
 
-```jsx
+```js
 function Timer() {
   const [count, setCount] = useState(0);
 
@@ -561,4 +555,3 @@ setCount(0 + 1);
 ```
 
 Therefore, the count reaches one and remains there.
-

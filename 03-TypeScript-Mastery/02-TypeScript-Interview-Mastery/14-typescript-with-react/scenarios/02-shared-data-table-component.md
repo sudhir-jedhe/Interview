@@ -4,9 +4,9 @@ Your team has near-identical table components for displaying users, orders, and 
 
 **Approach:**
 
-This is a direct application of generic components. The key design decision is how much of the "column" concept to make generic alongside the row type, since columns need to know both the row shape *and* which specific field of that row they render.
+This is a direct application of generic components. The key design decision is how much of the "column" concept to make generic alongside the row type, since columns need to know both the row shape _and_ which specific field of that row they render.
 
-```tsx
+```js
 interface Column<T> {
   header: string;
   accessor: (row: T) => React.ReactNode;
@@ -45,7 +45,7 @@ function DataTable<T>({ rows, columns, getRowId }: DataTableProps<T>) {
 
 Each domain then defines its own typed columns without touching `DataTable` itself:
 
-```tsx
+```js
 interface Order {
   id: string;
   customerName: string;

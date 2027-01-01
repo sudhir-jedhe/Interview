@@ -19,8 +19,7 @@ let countries = [
 ];
 let countriesWithContinent = addContinentProperty(countries, "North America");
 console.log(countriesWithContinent);
-
-````
+```
 
 To **create a new array with modified objects**, use `map()` and the **spread operator (`...`)**.
 
@@ -33,22 +32,22 @@ const users = [
   {
     id: 1,
     name: "Sudhir",
-    active: false
+    active: false,
   },
   {
     id: 2,
     name: "John",
-    active: false
-  }
+    active: false,
+  },
 ];
 ```
 
 ### Create New Array
 
 ```javascript
-const updatedUsers = users.map(user => ({
+const updatedUsers = users.map((user) => ({
   ...user,
-  active: true
+  active: true,
 }));
 
 console.log(updatedUsers);
@@ -61,30 +60,30 @@ console.log(updatedUsers);
   {
     id: 1,
     name: "Sudhir",
-    active: true
+    active: true,
   },
   {
     id: 2,
     name: "John",
-    active: true
-  }
-]
+    active: true,
+  },
+];
 ```
 
 ✅ Original array remains unchanged.
 
-***
+---
 
 ## Example 2: Modify One Object Only
 
 ```javascript
-const updatedUsers = users.map(user =>
+const updatedUsers = users.map((user) =>
   user.id === 1
     ? {
         ...user,
-        active: true
+        active: true,
       }
-    : user
+    : user,
 );
 
 console.log(updatedUsers);
@@ -97,24 +96,24 @@ console.log(updatedUsers);
   {
     id: 1,
     name: "Sudhir",
-    active: true
+    active: true,
   },
   {
     id: 2,
     name: "John",
-    active: false
-  }
-]
+    active: false,
+  },
+];
 ```
 
-***
+---
 
 ## Example 3: Add New Property
 
 ```javascript
-const updatedUsers = users.map(user => ({
+const updatedUsers = users.map((user) => ({
   ...user,
-  role: "React Developer"
+  role: "React Developer",
 }));
 
 console.log(updatedUsers);
@@ -128,18 +127,18 @@ console.log(updatedUsers);
     id: 1,
     name: "Sudhir",
     active: false,
-    role: "React Developer"
+    role: "React Developer",
   },
   {
     id: 2,
     name: "John",
     active: false,
-    role: "React Developer"
-  }
-]
+    role: "React Developer",
+  },
+];
 ```
 
-***
+---
 
 ## Example 4: Modify Nested Object
 
@@ -148,17 +147,17 @@ const users = [
   {
     id: 1,
     profile: {
-      city: "Pune"
-    }
-  }
+      city: "Pune",
+    },
+  },
 ];
 
-const updatedUsers = users.map(user => ({
+const updatedUsers = users.map((user) => ({
   ...user,
   profile: {
     ...user.profile,
-    city: "Mumbai"
-  }
+    city: "Mumbai",
+  },
 }));
 
 console.log(updatedUsers);
@@ -171,37 +170,37 @@ console.log(updatedUsers);
   {
     id: 1,
     profile: {
-      city: "Mumbai"
-    }
-  }
-]
+      city: "Mumbai",
+    },
+  },
+];
 ```
 
 ✅ Nested object updated immutably.
 
-***
+---
 
 ## React State Example
 
-```jsx
+```js
 const [users, setUsers] = useState([
   {
     id: 1,
     name: "Sudhir",
-    active: false
-  }
+    active: false,
+  },
 ]);
 
-const activateUser = id => {
-  setUsers(prev =>
-    prev.map(user =>
+const activateUser = (id) => {
+  setUsers((prev) =>
+    prev.map((user) =>
       user.id === id
         ? {
             ...user,
-            active: true
+            active: true,
           }
-        : user
-    )
+        : user,
+    ),
   );
 };
 ```
@@ -212,9 +211,9 @@ const activateUser = id => {
 [
   {
     id: 1,
-    active: false
-  }
-]
+    active: false,
+  },
+];
 ```
 
 ### After
@@ -223,19 +222,19 @@ const activateUser = id => {
 [
   {
     id: 1,
-    active: true
-  }
-]
+    active: true,
+  },
+];
 ```
 
-***
+---
 
 ## Interview One-Liner
 
 ```javascript
-const newArray = oldArray.map(item => ({
+const newArray = oldArray.map((item) => ({
   ...item,
-  property: newValue
+  property: newValue,
 }));
 ```
 
@@ -253,32 +252,32 @@ const newArray = oldArray.map(item => ({
 
 When working with React state, **never mutate nested objects directly**. Always create new references for every level that changes.
 
-***
+---
 
 # Example 1: Update Nested Address Object
 
 ### State
 
-```jsx
+```js
 const [user, setUser] = useState({
   id: 1,
   name: "Sudhir",
   address: {
     city: "Pune",
-    country: "India"
-  }
+    country: "India",
+  },
 });
 ```
 
 ### ✅ Update City Immutably
 
-```jsx
-setUser(prev => ({
+```js
+setUser((prev) => ({
   ...prev,
   address: {
     ...prev.address,
-    city: "Mumbai"
-  }
+    city: "Mumbai",
+  },
 }));
 ```
 
@@ -295,72 +294,72 @@ setUser(prev => ({
 }
 ```
 
-***
+---
 
 # Example 2: Update Object Inside Array
 
 ### State
 
-```jsx
+```js
 const [users, setUsers] = useState([
   {
     id: 1,
     profile: {
       city: "Pune",
-      role: "React Developer"
-    }
+      role: "React Developer",
+    },
   },
   {
     id: 2,
     profile: {
       city: "Delhi",
-      role: "Angular Developer"
-    }
-  }
+      role: "Angular Developer",
+    },
+  },
 ]);
 ```
 
 ### ✅ Update User Profile
 
-```jsx
-setUsers(prev =>
-  prev.map(user =>
+```js
+setUsers((prev) =>
+  prev.map((user) =>
     user.id === 1
       ? {
           ...user,
           profile: {
             ...user.profile,
-            city: "Mumbai"
-          }
+            city: "Mumbai",
+          },
         }
-      : user
-  )
+      : user,
+  ),
 );
 ```
 
-***
+---
 
 # Example 3: Deeply Nested Object
 
 ### State
 
-```jsx
+```js
 const [employee, setEmployee] = useState({
   profile: {
     personalInfo: {
       address: {
         city: "Pune",
-        pinCode: "411057"
-      }
-    }
-  }
+        pinCode: "411057",
+      },
+    },
+  },
 });
 ```
 
 ### ✅ Update Address
 
-```jsx
-setEmployee(prev => ({
+```js
+setEmployee((prev) => ({
   ...prev,
   profile: {
     ...prev.profile,
@@ -368,18 +367,18 @@ setEmployee(prev => ({
       ...prev.profile.personalInfo,
       address: {
         ...prev.profile.personalInfo.address,
-        city: "Mumbai"
-      }
-    }
-  }
+        city: "Mumbai",
+      },
+    },
+  },
 }));
 ```
 
-***
+---
 
 # ❌ Wrong Approach (Mutation)
 
-```jsx
+```js
 const copy = { ...user };
 
 copy.address.city = "Mumbai";
@@ -390,24 +389,23 @@ setUser(copy);
 Problem:
 
 ```javascript
-copy.address === user.address
+copy.address === user.address;
 // true
 ```
 
 The nested object is still shared.
 
-***
+---
 
 # Using Immer (Cleaner for Deep Updates)
 
-```jsx
+```js
 import { produce } from "immer";
 
-setEmployee(prev =>
-  produce(prev, draft => {
-    draft.profile.personalInfo.address.city =
-      "Mumbai";
-  })
+setEmployee((prev) =>
+  produce(prev, (draft) => {
+    draft.profile.personalInfo.address.city = "Mumbai";
+  }),
 );
 ```
 
@@ -421,12 +419,12 @@ setEmployee(prev =>
 
 ✅ Used heavily with Redux Toolkit
 
-***
+---
 
 # React Interview Pattern
 
-```jsx
-setState(prev => ({
+```js
+setState((prev) => ({
   ...prev,
 
   level1: {
@@ -435,9 +433,9 @@ setState(prev => ({
     level2: {
       ...prev.level1.level2,
 
-      property: newValue
-    }
-  }
+      property: newValue,
+    },
+  },
 }));
 ```
 

@@ -29,7 +29,7 @@ npm install react-intl
 
 **Example**:
 
-```jsx
+```js
 import { FormattedNumber, FormattedDate } from 'react-intl';
 
 <FormattedNumber value={1000} style="currency" currency="USD" />
@@ -44,7 +44,7 @@ You can use `FormattedMessage` to handle dynamic placeholders in strings.
 
 **Example**:
 
-```jsx
+```js
 import { FormattedMessage } from "react-intl";
 
 const message = <FormattedMessage id="greeting" values={{ name: "John" }} />;
@@ -58,7 +58,7 @@ You can access the current locale by using `injectIntl` or the `useIntl` hook in
 
 **Example**:
 
-```jsx
+```js
 import { useIntl } from "react-intl";
 
 const LocaleDisplay = () => {
@@ -75,7 +75,7 @@ You can use the `FormattedDate` component to format dates.
 
 **Example**:
 
-```jsx
+```js
 import { FormattedDate } from "react-intl";
 
 <FormattedDate value={Date.now()} year="numeric" month="long" day="2-digit" />;
@@ -91,7 +91,7 @@ The Shallow Renderer is used for testing a component in isolation, without rende
 
 **Example**:
 
-```jsx
+```js
 import { shallow } from "enzyme";
 const wrapper = shallow(<MyComponent />);
 expect(wrapper.find("button").text()).toBe("Click me");

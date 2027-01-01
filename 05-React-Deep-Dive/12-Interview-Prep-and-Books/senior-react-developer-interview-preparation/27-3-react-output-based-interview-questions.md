@@ -4,7 +4,7 @@ These questions test how well you understand React rendering, closures, state ba
 
 ## **Question 1: State updates inside an event handler**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -53,7 +53,7 @@ Now the result is `3`.
 
 ## **Question 2: State update with setTimeout**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -90,7 +90,7 @@ Now each callback increments the latest state.
 
 ## **Question 3: **`useEffect`** dependency**
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
@@ -120,7 +120,7 @@ Now it runs after mounting and after each committed change to `count`.
 
 ## **Question 4: Object state mutation**
 
-```jsx
+```js
 function App() {
   const [user, setUser] = useState({
     name: "John",
@@ -151,7 +151,7 @@ setUser((prev) => ({
 
 ## **Question 5: Parent and child rendering**
 
-```jsx
+```js
 const Child = React.memo(function Child({ name }) {
   console.log("Child rendered");
   return <h2>{name}</h2>;
@@ -179,7 +179,7 @@ function Parent() {
 
 ## **Question 6: Function identity**
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -243,7 +243,7 @@ setCount(c => c + 1);
 **3. When does useEffect(() => {}, []) run?**
 
 useEffect(() => {\
-  console.log('Effect');\
+ console.log('Effect');\
 }, []);
 
 After every render
@@ -263,4 +263,3 @@ No
 Only in StrictMode
 
 Reset quiz
-

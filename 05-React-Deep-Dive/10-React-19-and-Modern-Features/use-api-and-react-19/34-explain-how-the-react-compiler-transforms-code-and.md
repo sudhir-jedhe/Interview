@@ -1,4 +1,4 @@
-The **React Compiler** (formerly codenamed *React Forget*) transforms React code from developer-friendly, unoptimized JavaScript into low-level, highly optimized execution code. It automates memoization at build time, eliminating the need to manually write `useMemo`, `useCallback`, or `React.memo`.
+The **React Compiler** (formerly codenamed _React Forget_) transforms React code from developer-friendly, unoptimized JavaScript into low-level, highly optimized execution code. It automates memoization at build time, eliminating the need to manually write `useMemo`, `useCallback`, or `React.memo`.
 
 ---
 
@@ -33,10 +33,10 @@ The compiler acts as an intermediate build step (via Babel, Vite, or Next.js plu
 
 You write clean, unmemoized React code without dependency arrays:
 
-```tsx
+```js
 function Dashboard({ user, query, onSelect }) {
   // Calculation
-  const filteredItems = user.items.filter(item => item.includes(query));
+  const filteredItems = user.items.filter((item) => item.includes(query));
 
   // Function
   const handleSelect = (id) => {
@@ -46,7 +46,6 @@ function Dashboard({ user, query, onSelect }) {
   // JSX Element Tree
   return <ItemList items={filteredItems} onSelect={handleSelect} />;
 }
-
 ```
 
 #### 2. Transformed Output (Compiler Output)
@@ -62,7 +61,7 @@ function Dashboard(props) {
   // 2. Auto-memoize the calculation (re-run ONLY if user or query changes)
   let filteredItems;
   if ($[0] !== user || $[1] !== query) {
-    filteredItems = user.items.filter(item => item.includes(query));
+    filteredItems = user.items.filter((item) => item.includes(query));
     $[0] = user;
     $[1] = query;
     $[2] = filteredItems;
@@ -73,7 +72,9 @@ function Dashboard(props) {
   // 3. Auto-memoize the callback (re-create ONLY if onSelect changes)
   let handleSelect;
   if ($[3] !== onSelect) {
-    handleSelect = (id) => { onSelect(id); };
+    handleSelect = (id) => {
+      onSelect(id);
+    };
     $[3] = onSelect;
     $[4] = handleSelect;
   } else {
@@ -93,7 +94,6 @@ function Dashboard(props) {
 
   return jsx;
 }
-
 ```
 
 ---
@@ -106,9 +106,9 @@ The compiler executes three main phases during build time:
 
 Before optimizing, the compiler verifies that the component adheres to the **Rules of React**:
 
-* Components must be pure functions (same inputs produce same JSX).
-* Props and state must be treated as immutable (no direct mutations like `props.user.name = 'Alex'`).
-* Side effects are isolated from the render path (confined to event handlers or `useEffect`).
+- Components must be pure functions (same inputs produce same JSX).
+- Props and state must be treated as immutable (no direct mutations like `props.user.name = 'Alex'`).
+- Side effects are isolated from the render path (confined to event handlers or `useEffect`).
 
 > **Safety Guarantee:** If a component violates the Rules of React, the compiler automatically **skips optimizing that specific component** and leaves it uncompiled to prevent breaking runtime behavior.
 
@@ -116,16 +116,16 @@ Before optimizing, the compiler verifies that the component adheres to the **Rul
 
 The compiler builds a Control Flow Graph (CFG) to track how data flows through variables:
 
-* It determines which variables depend on props, state, or context.
-* It calculates the exact **reactive scope**—grouping statements that share the same dependencies so they can be cached together.
-* It automatically infers dependency arrays with 100% precision, eliminating stale closure bugs.
+- It determines which variables depend on props, state, or context.
+- It calculates the exact **reactive scope**—grouping statements that share the same dependencies so they can be cached together.
+- It automatically infers dependency arrays with 100% precision, eliminating stale closure bugs.
 
 ### Phase 3: Fine-Grained JSX Slot Caching
 
 Traditional `React.memo` performs coarse-grained checks at the top level of a component. The React Compiler caches individual **JSX nodes**:
 
-* If 1 out of 5 sub-elements in a large component updates, React re-renders *only* that single sub-element.
-* Unaffected JSX nodes are returned directly from the `useMemoCache` array, bypassing virtual DOM diffing entirely.
+- If 1 out of 5 sub-elements in a large component updates, React re-renders _only_ that single sub-element.
+- Unaffected JSX nodes are returned directly from the `useMemoCache` array, bypassing virtual DOM diffing entirely.
 
 ---
 

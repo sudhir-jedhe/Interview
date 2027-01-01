@@ -6,7 +6,7 @@ What is the difference between controlled and uncontrolled React components?
 Controlled components
 A controlled input passes both value (or checked) and onChange to the element. React state holds the truth; every keystroke flows through a setter.
 
-```jsx
+```js
 import { useState } from "react";
 
 function ControlledForm() {
@@ -36,7 +36,7 @@ function ControlledForm() {
 Uncontrolled components
 An uncontrolled input keeps its value in the DOM. Seed the initial value with defaultValue (or defaultChecked for checkboxes/radios), and read the current value through a ref when you need it.
 
-```jsx
+```js
 import { useRef } from "react";
 
 function UncontrolledForm() {
@@ -64,7 +64,7 @@ defaultValue is only consulted on the initial render — changing it later does 
 <input type="file"> is always uncontrolled
 File inputs cannot be controlled — their value is read-only for security reasons (a page must not be able to set the user's chosen file). Always read files via a ref or from the change/submit event, even in an otherwise controlled form.
 
-````jsx
+````js
 function FileForm() {
   const fileRef = useRef(null);
 

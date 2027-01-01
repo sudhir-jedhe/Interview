@@ -1,6 +1,6 @@
 In production, React 19 component stacks can become heavily minified, causing generic errors (like minified invariant codes or generic `TypeError` exceptions) to group into a single misleading Sentry issue.
 
-To resolve this, you must configure **automated Source Map uploads** (via Vite, Webpack, or Next.js plugins) and implement **custom fingerprinting via `beforeSend**` using React 19's `componentStack`.
+To resolve this, you must configure **automated Source Map uploads** (via Vite, Webpack, or Next.js plugins) and implement **custom fingerprinting via `beforeSend**`using React 19's`componentStack`.
 
 ---
 
@@ -14,7 +14,7 @@ Next.js handles source maps and server/client bundle symbolication automatically
 
 ```javascript
 // next.config.mjs
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from "@sentry/nextjs";
 
 const nextConfig = {
   productionBrowserSourceMaps: true, // Optional: keeps maps on disk during build
@@ -29,20 +29,19 @@ export default withSentryConfig(nextConfig, {
   hideSourceMaps: true, // Strips sourcemap URLs from client bundles for security
   disableLogger: true,
 });
-
 ```
 
 #### For Vite (`@sentry/vite-plugin`)
 
 ```typescript
 // vite.config.ts
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import { sentryVitePlugin } from '@sentry/vite-plugin';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { sentryVitePlugin } from "@sentry/vite-plugin";
 
 export default defineConfig({
   build: {
-    sourcemap: 'hidden', // Generates maps for Sentry without exposing them publicly
+    sourcemap: "hidden", // Generates maps for Sentry without exposing them publicly
   },
   plugins: [
     react(),
@@ -51,12 +50,11 @@ export default defineConfig({
       project: process.env.SENTRY_PROJECT,
       authToken: process.env.SENTRY_AUTH_TOKEN,
       sourcemaps: {
-        filesToDeleteAfterUpload: ['dist/**/*.map'], // Cleans up local maps after uploading
+        filesToDeleteAfterUpload: ["dist/**/*.map"], // Cleans up local maps after uploading
       },
     }),
   ],
 });
-
 ```
 
 ---
@@ -69,11 +67,11 @@ A component stack string contains the tree hierarchy (e.g., `\n in OrderSummary 
 // lib/sentry-utils.ts
 
 export function parseTopComponentFromStack(componentStack?: string): string {
-  if (!componentStack) return 'UnknownComponent';
+  if (!componentStack) return "UnknownComponent";
 
   // Matches component identifiers: "in ComponentName" or "at ComponentName"
   const match = componentStack.match(/(?:at|in)\s+([A-Za-z0-9_$]+)/);
-  return match ? match[1] : 'RootComponent';
+  return match ? match[1] : "RootComponent";
 }
 
 export function extractComponentHierarchy(componentStack?: string): string[] {
@@ -82,7 +80,6 @@ export function extractComponentHierarchy(componentStack?: string): string[] {
   const matches = [...componentStack.matchAll(/(?:at|in)\s+([A-Za-z0-9_$]+)/g)];
   return matches.slice(0, 3).map((m) => m[1]); // Take top 3 ancestor components
 }
-
 ```
 
 ---
@@ -93,8 +90,11 @@ Configure `Sentry.init` to inspect the `extra.componentStack` attached by React 
 
 ```typescript
 // sentry.client.config.ts / main.tsx
-import * as Sentry from '@sentry/react';
-import { extractComponentHierarchy, parseTopComponentFromStack } from '@/lib/sentry-utils';
+import * as Sentry from "@sentry/react";
+import {
+  extractComponentHierarchy,
+  parseTopComponentFromStack,
+} from "@/lib/sentry-utils";
 
 Sentry.init({
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
@@ -108,30 +108,30 @@ Sentry.init({
     if (componentStack) {
       const topComponent = parseTopComponentFromStack(componentStack);
       const hierarchy = extractComponentHierarchy(componentStack);
-      const errorMessage = error instanceof Error ? error.message : 'UnknownError';
+      const errorMessage =
+        error instanceof Error ? error.message : "UnknownError";
 
       // Attach high-value tags for dashboard filtering
       event.tags = {
         ...event.tags,
         failing_component: topComponent,
-        component_hierarchy: hierarchy.join(' > '),
+        component_hierarchy: hierarchy.join(" > "),
       };
 
       // ── Custom Fingerprinting Rule ──
       // Default: Sentry groups by {{ default }} (stack trace)
       // Custom: Group by Error Name + Top Component + Hierarchy
       event.fingerprint = [
-        '{{ default }}',
+        "{{ default }}",
         topComponent,
         ...hierarchy,
-        errorMessage.replace(/0x[a-fA-F0-9]+/g, '<HEX>'), // Normalize memory/hash addresses
+        errorMessage.replace(/0x[a-fA-F0-9]+/g, "<HEX>"), // Normalize memory/hash addresses
       ];
     }
 
     return event;
   },
 });
-
 ```
 
 ---
@@ -140,7 +140,7 @@ Sentry.init({
 
 Pass the raw `errorInfo.componentStack` directly into Sentry's capture pipeline from `createRoot` or `hydrateRoot`:
 
-```tsx
+```js
 // entry.client.tsx
 import { createRoot } from 'react-dom/client';
 import * as Sentry from '@sentry/react';
@@ -206,6 +206,6 @@ createRoot(container, {
 
 ### Best Practices
 
-* **Normalize Dynamic Identifiers:** Strip dynamic runtime numbers (e.g., user IDs, UUIDs, timestamp hashes) from error messages before pushing them into the `fingerprint` array to avoid issue fragmentation.
-* **Keep `{{ default }}` in the Fingerprint:** Prepending `'{{ default }}'` preserves Sentry’s core stack-trace grouping heuristic while narrowing it with component boundaries.
-* **Use Hidden Source Maps in Production:** Always use `sourcemap: 'hidden'` (or `hideSourceMaps: true`) so sourcemap comments (`//# sourceMappingURL=...`) are not exposed to the public browser client.
+- **Normalize Dynamic Identifiers:** Strip dynamic runtime numbers (e.g., user IDs, UUIDs, timestamp hashes) from error messages before pushing them into the `fingerprint` array to avoid issue fragmentation.
+- **Keep `{{ default }}` in the Fingerprint:** Prepending `'{{ default }}'` preserves Sentry’s core stack-trace grouping heuristic while narrowing it with component boundaries.
+- **Use Hidden Source Maps in Production:** Always use `sourcemap: 'hidden'` (or `hideSourceMaps: true`) so sourcemap comments (`//# sourceMappingURL=...`) are not exposed to the public browser client.

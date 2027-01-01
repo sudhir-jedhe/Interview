@@ -11,7 +11,7 @@ npm install @dnd-kit/core @dnd-kit/sortable @dnd-kit/utilities lucide-react
 
 #### 2. Reorderable List Component
 
-```tsx
+```js
 import React from 'react';
 import {
   DndContext,
@@ -161,4 +161,3 @@ const SortableItem = ({ task, onRemove }: { task: Task; onRemove: () => void }) 
 ```
 
 ---
-

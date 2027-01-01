@@ -79,14 +79,14 @@ The **Browser Object Model (BOM)** is a collection of objects provided by the br
 
 ### **Summary of BOM Objects and Their Uses**
 
-| **BOM Object**  | **Description**                                                                 | **Example Methods/Properties**                                                                                                                                                                   |
-|-----------------|---------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **`window`**     | Represents the browser window. It is the global object in JavaScript.           | `window.alert()`, `window.location`, `window.setTimeout()`, `window.document`                                                                                                                     |
-| **`navigator`**  | Provides information about the browser and system.                              | `navigator.userAgent`, `navigator.platform`, `navigator.language`                                                                                                                                 |
-| **`history`**    | Allows interaction with the browser's history.                                  | `history.back()`, `history.forward()`, `history.pushState()`, `history.replaceState()`                                                                                                            |
-| **`location`**   | Represents the current URL and provides methods to change the browser's URL.    | `location.href`, `location.assign()`, `location.reload()`, `location.pathname`, `location.search`                                                                                                 |
-| **`screen`**     | Provides information about the user's screen.                                  | `screen.width`, `screen.height`, `screen.availWidth`, `screen.availHeight`                                                                                                                       |
-| **`document`**   | Represents the loaded HTML or XML document in the browser. (Part of DOM but used in BOM context) | `document.title`, `document.querySelector()`, `document.createElement()`                                                                                                                           |
+| **BOM Object**  | **Description**                                                                                  | **Example Methods/Properties**                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| **`window`**    | Represents the browser window. It is the global object in JavaScript.                            | `window.alert()`, `window.location`, `window.setTimeout()`, `window.document`                     |
+| **`navigator`** | Provides information about the browser and system.                                               | `navigator.userAgent`, `navigator.platform`, `navigator.language`                                 |
+| **`history`**   | Allows interaction with the browser's history.                                                   | `history.back()`, `history.forward()`, `history.pushState()`, `history.replaceState()`            |
+| **`location`**  | Represents the current URL and provides methods to change the browser's URL.                     | `location.href`, `location.assign()`, `location.reload()`, `location.pathname`, `location.search` |
+| **`screen`**    | Provides information about the user's screen.                                                    | `screen.width`, `screen.height`, `screen.availWidth`, `screen.availHeight`                        |
+| **`document`**  | Represents the loaded HTML or XML document in the browser. (Part of DOM but used in BOM context) | `document.title`, `document.querySelector()`, `document.createElement()`                          |
 
 ---
 
@@ -96,18 +96,18 @@ Here’s a practical example using some of the BOM objects to interact with the 
 
 ```javascript
 // 1. Using the location object to get the current URL and reload the page
-console.log("Current URL: " + location.href);  // Logs the current URL
-location.reload();  // Reloads the page
+console.log("Current URL: " + location.href); // Logs the current URL
+location.reload(); // Reloads the page
 
 // 2. Using the screen object to get the screen width and height
-console.log("Screen Width: " + screen.width);  // Logs the screen width
-console.log("Screen Height: " + screen.height);  // Logs the screen height
+console.log("Screen Width: " + screen.width); // Logs the screen width
+console.log("Screen Height: " + screen.height); // Logs the screen height
 
 // 3. Using the history object to navigate backward
-history.back();  // Goes to the previous page in history
+history.back(); // Goes to the previous page in history
 
 // 4. Using the navigator object to get the browser's user agent
-console.log("Browser User Agent: " + navigator.userAgent);  // Logs the user agent string
+console.log("Browser User Agent: " + navigator.userAgent); // Logs the user agent string
 ```
 
 ### **Conclusion:**
@@ -136,7 +136,7 @@ Window
  ├── Timers
 ```
 
-***
+---
 
 # BOM vs DOM
 
@@ -145,11 +145,11 @@ Window
 Interacts with Browser
 
 ```javascript
-window
-location
-history
-navigator
-screen
+window;
+location;
+history;
+navigator;
+screen;
 ```
 
 Example:
@@ -158,14 +158,14 @@ Example:
 window.alert("Hello");
 ```
 
-***
+---
 
 ## DOM
 
 Interacts with HTML Elements
 
 ```javascript
-document.getElementById()
+document.getElementById();
 ```
 
 Example:
@@ -174,21 +174,21 @@ Example:
 document.querySelector("button");
 ```
 
-***
+---
 
 # 1. Window Object
 
 Everything in browser JavaScript lives under:
 
 ```javascript
-window
+window;
 ```
 
 ```javascript
 console.log(window);
 ```
 
-***
+---
 
 ### Example
 
@@ -205,12 +205,12 @@ alert("Welcome");
 Because:
 
 ```javascript
-window.alert()
+window.alert();
 ```
 
 is global.
 
-***
+---
 
 # 2. Location Object
 
@@ -228,24 +228,24 @@ Example URL:
 https://example.com/products?id=10
 ```
 
-***
+---
 
 ### Properties
 
 ```javascript
-location.href
+location.href;
 ```
 
 ```javascript
-location.hostname
+location.hostname;
 ```
 
 ```javascript
-location.pathname
+location.pathname;
 ```
 
 ```javascript
-location.search
+location.search;
 ```
 
 Example:
@@ -260,16 +260,15 @@ Output:
 https://example.com/products?id=10
 ```
 
-***
+---
 
 ### Redirect
 
 ```javascript
-location.href =
-  "https://google.com";
+location.href = "https://google.com";
 ```
 
-***
+---
 
 ### Reload Page
 
@@ -277,7 +276,7 @@ location.href =
 location.reload();
 ```
 
-***
+---
 
 # 3. History Object
 
@@ -295,7 +294,7 @@ Equivalent:
 Browser Back Button
 ```
 
-***
+---
 
 ### Go Forward
 
@@ -303,7 +302,7 @@ Browser Back Button
 history.forward();
 ```
 
-***
+---
 
 ### Navigate History
 
@@ -317,26 +316,24 @@ Move back:
 2 pages
 ```
 
-***
+---
 
 # React Example
 
-```jsx
+```js
 const goBack = () => {
   window.history.back();
 };
 ```
 
-***
+---
 
 # 4. Navigator Object
 
 Browser Information.
 
 ```javascript
-console.log(
-  navigator.userAgent
-);
+console.log(navigator.userAgent);
 ```
 
 Example:
@@ -348,32 +345,32 @@ Edge
 Safari
 ```
 
-***
+---
 
 ### Online Status
 
 ```javascript
-navigator.onLine
+navigator.onLine;
 ```
 
 Output:
 
 ```javascript
-true
+true;
 ```
 
 or
 
 ```javascript
-false
+false;
 ```
 
-***
+---
 
 ### Language
 
 ```javascript
-navigator.language
+navigator.language;
 ```
 
 Output:
@@ -382,11 +379,11 @@ Output:
 en-GB
 ```
 
-***
+---
 
 # React Example
 
-```jsx
+```js
 function BrowserInfo() {
   return (
     <div>
@@ -397,7 +394,7 @@ function BrowserInfo() {
 }
 ```
 
-***
+---
 
 # 5. Screen Object
 
@@ -407,48 +404,46 @@ Information about display.
 console.log(screen);
 ```
 
-***
+---
 
 ### Width
 
 ```javascript
-screen.width
+screen.width;
 ```
 
-***
+---
 
 ### Height
 
 ```javascript
-screen.height
+screen.height;
 ```
 
 Example:
 
 ```javascript
-console.log(
-  screen.width
-);
+console.log(screen.width);
 ```
 
 Output:
 
 ```javascript
-1920
+1920;
 ```
 
-***
+---
 
 # React Example
 
-```jsx
+```js
 <div>
   Screen Width:
   {screen.width}
 </div>
 ```
 
-***
+---
 
 # 6. Local Storage
 
@@ -457,69 +452,54 @@ Persistent browser storage.
 Store data:
 
 ```javascript
-localStorage.setItem(
-  "user",
-  "Sudhir"
-);
+localStorage.setItem("user", "Sudhir");
 ```
 
 Read data:
 
 ```javascript
-localStorage.getItem(
-  "user"
-);
+localStorage.getItem("user");
 ```
 
 Output:
 
 ```javascript
-Sudhir
+Sudhir;
 ```
 
 Remove:
 
 ```javascript
-localStorage.removeItem(
-  "user"
-);
+localStorage.removeItem("user");
 ```
 
-***
+---
 
 # React Example
 
-```jsx
+```js
 useEffect(() => {
-  localStorage.setItem(
-    "theme",
-    "dark"
-  );
+  localStorage.setItem("theme", "dark");
 }, []);
 ```
 
-***
+---
 
 # 7. Session Storage
 
 Data survives only until tab closes.
 
 ```javascript
-sessionStorage.setItem(
-  "token",
-  "123"
-);
+sessionStorage.setItem("token", "123");
 ```
 
 Read:
 
 ```javascript
-sessionStorage.getItem(
-  "token"
-);
+sessionStorage.getItem("token");
 ```
 
-***
+---
 
 # 8. Timers
 
@@ -537,7 +517,7 @@ Runs after:
 2 seconds
 ```
 
-***
+---
 
 ### clearTimeout
 
@@ -548,7 +528,7 @@ const timer =
 clearTimeout(timer);
 ```
 
-***
+---
 
 ### setInterval
 
@@ -560,7 +540,7 @@ setInterval(() => {
 
 Every second.
 
-***
+---
 
 ### clearInterval
 
@@ -568,23 +548,21 @@ Every second.
 clearInterval(intervalId);
 ```
 
-***
+---
 
 # React Timer Example
 
-```jsx
+```js
 useEffect(() => {
-  const timer =
-    setInterval(() => {
-      console.log("Running");
-    }, 1000);
+  const timer = setInterval(() => {
+    console.log("Running");
+  }, 1000);
 
-  return () =>
-    clearInterval(timer);
+  return () => clearInterval(timer);
 }, []);
 ```
 
-***
+---
 
 # 9. Alert, Confirm, Prompt
 
@@ -594,67 +572,59 @@ useEffect(() => {
 alert("Saved");
 ```
 
-***
+---
 
 ### Confirm
 
 ```javascript
-const result =
-  confirm(
-    "Delete Item?"
-  );
+const result = confirm("Delete Item?");
 ```
 
 Result:
 
 ```javascript
-true
+true;
 ```
 
 or
 
 ```javascript
-false
+false;
 ```
 
-***
+---
 
 ### Prompt
 
 ```javascript
-const name =
-  prompt(
-    "Enter name"
-  );
+const name = prompt("Enter name");
 ```
 
-***
+---
 
 # 10. Fetch API (Window)
 
 ```javascript
-fetch(
-  "https://api.example.com"
-);
+fetch("https://api.example.com");
 ```
 
 Belongs to:
 
 ```javascript
-window.fetch
+window.fetch;
 ```
 
-***
+---
 
 # Common BOM Interview Questions
 
 ## Get Current URL
 
 ```javascript
-location.href
+location.href;
 ```
 
-***
+---
 
 ## Reload Page
 
@@ -662,7 +632,7 @@ location.href
 location.reload();
 ```
 
-***
+---
 
 ## Browser Back
 
@@ -670,32 +640,32 @@ location.reload();
 history.back();
 ```
 
-***
+---
 
 ## Screen Size
 
 ```javascript
-screen.width
-screen.height
+screen.width;
+screen.height;
 ```
 
-***
+---
 
 ## Check Internet
 
 ```javascript
-navigator.onLine
+navigator.onLine;
 ```
 
-***
+---
 
 ## Store User Data
 
 ```javascript
-localStorage
+localStorage;
 ```
 
-***
+---
 
 # BOM Hierarchy
 
@@ -718,12 +688,12 @@ window
 # Senior Interview Answer
 
 > The Browser Object Model (BOM) provides JavaScript APIs to interact with the browser environment. The `window` object is the root BOM object and exposes APIs such as `location` for URL management, `history` for navigation, `navigator` for browser information, `screen` for display information, `localStorage` and `sessionStorage` for client-side storage, and timer APIs like `setTimeout` and `setInterval`. Unlike the DOM, which manipulates HTML elements, the BOM deals with browser-level functionality.
->
+
 # BOM Objects in Detail with React Examples
 
 The **Browser Object Model (BOM)** provides browser-specific APIs. As a React developer, you'll use BOM objects regularly for routing, storage, browser events, responsive design, geolocation, notifications, and history management.
 
-***
+---
 
 # BOM Architecture
 
@@ -746,7 +716,7 @@ window
 └── MatchMedia
 ```
 
-***
+---
 
 # 1. Window Object
 
@@ -766,53 +736,41 @@ alert("Hello");
 
 Both work.
 
-***
+---
 
 # React Example: Window Resize
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function WindowSize() {
-  const [width, setWidth] =
-    useState(window.innerWidth);
+  const [width, setWidth] = useState(window.innerWidth);
 
   useEffect(() => {
     const handleResize = () => {
       setWidth(window.innerWidth);
     };
 
-    window.addEventListener(
-      "resize",
-      handleResize
-    );
+    window.addEventListener("resize", handleResize);
 
-    return () =>
-      window.removeEventListener(
-        "resize",
-        handleResize
-      );
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  return (
-    <h2>
-      Width: {width}
-    </h2>
-  );
+  return <h2>Width: {width}</h2>;
 }
 ```
 
-***
+---
 
 # 2. History Object
 
 Controls browser navigation.
 
 ```javascript
-window.history
+window.history;
 ```
 
-***
+---
 
 ## Available Methods
 
@@ -822,53 +780,33 @@ history.forward();
 history.go(-1);
 ```
 
-***
+---
 
 ## React Example: Back Button
 
-```jsx
+```js
 function BackButton() {
-  return (
-    <button
-      onClick={() =>
-        window.history.back()
-      }
-    >
-      Go Back
-    </button>
-  );
+  return <button onClick={() => window.history.back()}>Go Back</button>;
 }
 ```
 
-***
+---
 
 ## React Example: Navigation History
 
-```jsx
+```js
 function Navigation() {
   return (
     <>
-      <button
-        onClick={() =>
-          history.go(-1)
-        }
-      >
-        Previous Page
-      </button>
+      <button onClick={() => history.go(-1)}>Previous Page</button>
 
-      <button
-        onClick={() =>
-          history.go(1)
-        }
-      >
-        Next Page
-      </button>
+      <button onClick={() => history.go(1)}>Next Page</button>
     </>
   );
 }
 ```
 
-***
+---
 
 # 3. Location Object
 
@@ -880,19 +818,19 @@ Sample URL:
 https://example.com/products?id=100
 ```
 
-***
+---
 
 ## Properties
 
 ```javascript
-location.href
-location.hostname
-location.pathname
-location.search
-location.protocol
+location.href;
+location.hostname;
+location.pathname;
+location.search;
+location.protocol;
 ```
 
-***
+---
 
 ## Example
 
@@ -906,11 +844,11 @@ Output:
 https://example.com/products?id=100
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 function CurrentUrl() {
   return (
     <p>
@@ -921,50 +859,49 @@ function CurrentUrl() {
 }
 ```
 
-***
+---
 
 ## Redirect
 
 ```javascript
-window.location.href =
-  "https://google.com";
+window.location.href = "https://google.com";
 ```
 
-***
+---
 
 # 4. Navigator Object
 
 Provides browser information.
 
-***
+---
 
 ## Browser Details
 
 ```javascript
-navigator.userAgent
+navigator.userAgent;
 ```
 
-***
+---
 
 ## Online Status
 
 ```javascript
-navigator.onLine
+navigator.onLine;
 ```
 
-***
+---
 
 ## Language
 
 ```javascript
-navigator.language
+navigator.language;
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 function BrowserInfo() {
   return (
     <>
@@ -982,81 +919,54 @@ function BrowserInfo() {
 }
 ```
 
-***
+---
 
 # 5. Geolocation API
 
 Very common React interview question.
 
-***
+---
 
 ## Get Current Location
 
 ```javascript
-navigator.geolocation
-  .getCurrentPosition(
-    position => {
-      console.log(
-        position.coords.latitude
-      );
+navigator.geolocation.getCurrentPosition((position) => {
+  console.log(position.coords.latitude);
 
-      console.log(
-        position.coords.longitude
-      );
-    }
-  );
+  console.log(position.coords.longitude);
+});
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 import { useState } from "react";
 
 function LocationTracker() {
-  const [location, setLocation] =
-    useState(null);
+  const [location, setLocation] = useState(null);
 
   const getLocation = () => {
-    navigator.geolocation
-      .getCurrentPosition(
-        position => {
-          setLocation({
-            lat:
-              position.coords
-                .latitude,
-            lng:
-              position.coords
-                .longitude
-          });
-        }
-      );
+    navigator.geolocation.getCurrentPosition((position) => {
+      setLocation({
+        lat: position.coords.latitude,
+        lng: position.coords.longitude,
+      });
+    });
   };
 
   return (
     <>
-      <button
-        onClick={getLocation}
-      >
-        Get Location
-      </button>
+      <button onClick={getLocation}>Get Location</button>
 
-      {location && (
-        <pre>
-          {JSON.stringify(
-            location,
-            null,
-            2
-          )}
-        </pre>
-      )}
+      {location && <pre>{JSON.stringify(location, null, 2)}</pre>}
     </>
   );
 }
 ```
 
-***
+---
 
 # 6. Screen Object
 
@@ -1067,11 +977,11 @@ screen.width;
 screen.height;
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 function ScreenInfo() {
   return (
     <>
@@ -1089,126 +999,97 @@ function ScreenInfo() {
 }
 ```
 
-***
+---
 
 # 7. Local Storage
 
 Persists data after browser close.
 
-***
+---
 
 ## Save
 
 ```javascript
-localStorage.setItem(
-  "theme",
-  "dark"
-);
+localStorage.setItem("theme", "dark");
 ```
 
-***
+---
 
 ## Read
 
 ```javascript
-localStorage.getItem(
-  "theme"
-);
+localStorage.getItem("theme");
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function ThemeStore() {
   useEffect(() => {
-    localStorage.setItem(
-      "theme",
-      "dark"
-    );
+    localStorage.setItem("theme", "dark");
   }, []);
 
   return null;
 }
 ```
 
-***
+---
 
 # 8. Session Storage
 
 Lives only for current tab.
 
 ```javascript
-sessionStorage.setItem(
-  "token",
-  "abc123"
-);
+sessionStorage.setItem("token", "abc123");
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 function Login() {
   const login = () => {
-    sessionStorage.setItem(
-      "token",
-      "123"
-    );
+    sessionStorage.setItem("token", "123");
   };
 
-  return (
-    <button onClick={login}>
-      Login
-    </button>
-  );
+  return <button onClick={login}>Login</button>;
 }
 ```
 
-***
+---
 
 # 9. MatchMedia API
 
 Used heavily for responsive React apps.
 
-***
+---
 
 ## Example
 
 ```javascript
-window.matchMedia(
-  "(max-width: 768px)"
-);
+window.matchMedia("(max-width: 768px)");
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 function MobileCheck() {
-  const [mobile, setMobile] =
-    useState(
-      window.matchMedia(
-        "(max-width:768px)"
-      ).matches
-    );
-
-  return (
-    <div>
-      {mobile
-        ? "Mobile"
-        : "Desktop"}
-    </div>
+  const [mobile, setMobile] = useState(
+    window.matchMedia("(max-width:768px)").matches,
   );
+
+  return <div>{mobile ? "Mobile" : "Desktop"}</div>;
 }
 ```
 
-***
+---
 
 # 10. Notification API
 
@@ -1218,41 +1099,25 @@ Browser notifications.
 Notification.requestPermission();
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 function Notify() {
-  const showNotification =
-    async () => {
-      const permission =
-        await Notification
-          .requestPermission();
+  const showNotification = async () => {
+    const permission = await Notification.requestPermission();
 
-      if (
-        permission ===
-        "granted"
-      ) {
-        new Notification(
-          "Welcome!"
-        );
-      }
-    };
+    if (permission === "granted") {
+      new Notification("Welcome!");
+    }
+  };
 
-  return (
-    <button
-      onClick={
-        showNotification
-      }
-    >
-      Notify
-    </button>
-  );
+  return <button onClick={showNotification}>Notify</button>;
 }
 ```
 
-***
+---
 
 # 11. Timer APIs
 
@@ -1264,23 +1129,21 @@ setTimeout(() => {
 }, 2000);
 ```
 
-***
+---
 
 ### React Example
 
-```jsx
+```js
 useEffect(() => {
-  const timer =
-    setTimeout(() => {
-      console.log("Loaded");
-    }, 2000);
+  const timer = setTimeout(() => {
+    console.log("Loaded");
+  }, 2000);
 
-  return () =>
-    clearTimeout(timer);
+  return () => clearTimeout(timer);
 }, []);
 ```
 
-***
+---
 
 # 12. Fetch API
 
@@ -1292,17 +1155,15 @@ window.fetch(...)
 
 ### React Example
 
-```jsx
+```js
 useEffect(() => {
-  fetch(
-    "https://jsonplaceholder.typicode.com/users"
-  )
-    .then(res => res.json())
+  fetch("https://jsonplaceholder.typicode.com/users")
+    .then((res) => res.json())
     .then(console.log);
 }, []);
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1352,14 +1213,14 @@ document.getElementById()
 
 As a React/Frontend Developer, these are the **most important BOM objects and their properties** that are frequently asked in interviews.
 
-***
+---
 
 # 1. Window Object
 
 The root object of the Browser Object Model.
 
 ```javascript
-window
+window;
 ```
 
 Everything below belongs to window.
@@ -1370,7 +1231,7 @@ window.setTimeout();
 window.localStorage;
 ```
 
-***
+---
 
 ## Important Window Properties
 
@@ -1385,22 +1246,18 @@ console.log(window.innerWidth);
 Output:
 
 ```javascript
-1366
+1366;
 ```
 
 ### React Example
 
-```jsx
+```js
 function Width() {
-  return (
-    <h2>
-      Width: {window.innerWidth}
-    </h2>
-  );
+  return <h2>Width: {window.innerWidth}</h2>;
 }
 ```
 
-***
+---
 
 ### 2. `window.innerHeight`
 
@@ -1410,7 +1267,7 @@ Viewport height.
 console.log(window.innerHeight);
 ```
 
-***
+---
 
 ### 3. `window.scrollX`
 
@@ -1420,7 +1277,7 @@ Horizontal scroll.
 console.log(window.scrollX);
 ```
 
-***
+---
 
 ### 4. `window.scrollY`
 
@@ -1432,39 +1289,29 @@ console.log(window.scrollY);
 
 ### React Example
 
-```jsx
+```js
 useEffect(() => {
   const handleScroll = () => {
     console.log(window.scrollY);
   };
 
-  window.addEventListener(
-    "scroll",
-    handleScroll
-  );
+  window.addEventListener("scroll", handleScroll);
 
-  return () =>
-    window.removeEventListener(
-      "scroll",
-      handleScroll
-    );
+  return () => window.removeEventListener("scroll", handleScroll);
 }, []);
 ```
 
-***
+---
 
 ### 5. `window.open()`
 
 Open new tab/window.
 
 ```javascript
-window.open(
-  "https://google.com",
-  "_blank"
-);
+window.open("https://google.com", "_blank");
 ```
 
-***
+---
 
 # 2. Location Object
 
@@ -1476,16 +1323,14 @@ Suppose URL:
 https://www.example.com/products/mobile?id=100#section
 ```
 
-***
+---
 
 ## location.href
 
 Complete URL.
 
 ```javascript
-console.log(
-  location.href
-);
+console.log(location.href);
 ```
 
 Output:
@@ -1494,16 +1339,14 @@ Output:
 https://www.example.com/products/mobile?id=100#section
 ```
 
-***
+---
 
 ## location.hostname
 
 Domain name.
 
 ```javascript
-console.log(
-  location.hostname
-);
+console.log(location.hostname);
 ```
 
 Output:
@@ -1512,16 +1355,14 @@ Output:
 www.example.com
 ```
 
-***
+---
 
 ## location.pathname
 
 Route path.
 
 ```javascript
-console.log(
-  location.pathname
-);
+console.log(location.pathname);
 ```
 
 Output:
@@ -1530,16 +1371,14 @@ Output:
 /products/mobile
 ```
 
-***
+---
 
 ## location.protocol
 
 Protocol.
 
 ```javascript
-console.log(
-  location.protocol
-);
+console.log(location.protocol);
 ```
 
 Output:
@@ -1548,16 +1387,14 @@ Output:
 https:
 ```
 
-***
+---
 
 ## location.search
 
 Query parameters.
 
 ```javascript
-console.log(
-  location.search
-);
+console.log(location.search);
 ```
 
 Output:
@@ -1566,16 +1403,14 @@ Output:
 ?id=100
 ```
 
-***
+---
 
 ## location.hash
 
 Fragment.
 
 ```javascript
-console.log(
-  location.hash
-);
+console.log(location.hash);
 ```
 
 Output:
@@ -1584,11 +1419,11 @@ Output:
 #section
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 function UrlInfo() {
   return (
     <>
@@ -1606,31 +1441,29 @@ function UrlInfo() {
 }
 ```
 
-***
+---
 
 # 3. History Object
 
 Browser navigation history.
 
-***
+---
 
 ## history.length
 
 Number of entries.
 
 ```javascript
-console.log(
-  history.length
-);
+console.log(history.length);
 ```
 
 Output:
 
 ```javascript
-12
+12;
 ```
 
-***
+---
 
 ## history.back()
 
@@ -1640,7 +1473,7 @@ history.back();
 
 Same as browser back button.
 
-***
+---
 
 ## history.forward()
 
@@ -1648,7 +1481,7 @@ Same as browser back button.
 history.forward();
 ```
 
-***
+---
 
 ## history.go()
 
@@ -1664,34 +1497,26 @@ Forward 3 pages.
 history.go(3);
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
-<button
-  onClick={() =>
-    history.back()
-  }
->
-  Go Back
-</button>
+```js
+<button onClick={() => history.back()}>Go Back</button>
 ```
 
-***
+---
 
 # 4. Navigator Object
 
 Information about browser/device.
 
-***
+---
 
 ## navigator.userAgent
 
 ```javascript
-console.log(
-  navigator.userAgent
-);
+console.log(navigator.userAgent);
 ```
 
 Output:
@@ -1700,14 +1525,12 @@ Output:
 Mozilla/5.0 Chrome...
 ```
 
-***
+---
 
 ## navigator.language
 
 ```javascript
-console.log(
-  navigator.language
-);
+console.log(navigator.language);
 ```
 
 Output:
@@ -1716,99 +1539,83 @@ Output:
 en-GB
 ```
 
-***
+---
 
 ## navigator.onLine
 
 ```javascript
-console.log(
-  navigator.onLine
-);
+console.log(navigator.onLine);
 ```
 
 Output:
 
 ```javascript
-true
+true;
 ```
 
-***
+---
 
 ## React Online Status Example
 
-```jsx
+```js
 function OnlineStatus() {
-  return (
-    <p>
-      {
-        navigator.onLine
-          ? "Online"
-          : "Offline"
-      }
-    </p>
-  );
+  return <p>{navigator.onLine ? "Online" : "Offline"}</p>;
 }
 ```
 
-***
+---
 
 # 5. Screen Object
 
 Information about monitor/screen.
 
-***
+---
 
 ## screen.width
 
 ```javascript
-console.log(
-  screen.width
-);
+console.log(screen.width);
 ```
 
 Output:
 
 ```javascript
-1920
+1920;
 ```
 
-***
+---
 
 ## screen.height
 
 ```javascript
-console.log(
-  screen.height
-);
+console.log(screen.height);
 ```
 
 Output:
 
 ```javascript
-1080
+1080;
 ```
 
-***
+---
 
 ## screen.colorDepth
 
 ```javascript
-console.log(
-  screen.colorDepth
-);
+console.log(screen.colorDepth);
 ```
 
 Output:
 
 ```javascript
-24
+24;
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 function ScreenInfo() {
   return (
     <>
@@ -1826,31 +1633,26 @@ function ScreenInfo() {
 }
 ```
 
-***
+---
 
 # 6. Local Storage
 
 Persistent storage.
 
-***
+---
 
 ## setItem()
 
 ```javascript
-localStorage.setItem(
-  "user",
-  "Sudhir"
-);
+localStorage.setItem("user", "Sudhir");
 ```
 
-***
+---
 
 ## getItem()
 
 ```javascript
-localStorage.getItem(
-  "user"
-);
+localStorage.getItem("user");
 ```
 
 Output:
@@ -1859,17 +1661,15 @@ Output:
 Sudhir
 ```
 
-***
+---
 
 ## removeItem()
 
 ```javascript
-localStorage.removeItem(
-  "user"
-);
+localStorage.removeItem("user");
 ```
 
-***
+---
 
 ## clear()
 
@@ -1877,20 +1677,17 @@ localStorage.removeItem(
 localStorage.clear();
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 useEffect(() => {
-  localStorage.setItem(
-    "theme",
-    "dark"
-  );
+  localStorage.setItem("theme", "dark");
 }, []);
 ```
 
-***
+---
 
 # 7. Session Storage
 
@@ -1899,17 +1696,14 @@ Same API as localStorage.
 Only survives until tab closes.
 
 ```javascript
-sessionStorage.setItem(
-  "token",
-  "abc123"
-);
+sessionStorage.setItem("token", "abc123");
 ```
 
-***
+---
 
 # 8. Timers
 
-***
+---
 
 ## setTimeout
 
@@ -1925,7 +1719,7 @@ Runs once after:
 3s
 ```
 
-***
+---
 
 ## clearTimeout
 
@@ -1936,7 +1730,7 @@ const timer =
 clearTimeout(timer);
 ```
 
-***
+---
 
 ## setInterval
 
@@ -1948,7 +1742,7 @@ setInterval(() => {
 
 Every second.
 
-***
+---
 
 ## clearInterval
 
@@ -1956,67 +1750,55 @@ Every second.
 clearInterval(id);
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 useEffect(() => {
-  const id =
-    setInterval(() => {
-      console.log(
-        "Running"
-      );
-    }, 1000);
+  const id = setInterval(() => {
+    console.log("Running");
+  }, 1000);
 
-  return () =>
-    clearInterval(id);
+  return () => clearInterval(id);
 }, []);
 ```
 
-***
+---
 
 # 9. Geolocation
 
-***
+---
 
 ## Current Position
 
 ```javascript
-navigator.geolocation.getCurrentPosition(
-  position => {
-    console.log(
-      position.coords.latitude
-    );
+navigator.geolocation.getCurrentPosition((position) => {
+  console.log(position.coords.latitude);
 
-    console.log(
-      position.coords.longitude
-    );
-  }
-);
+  console.log(position.coords.longitude);
+});
 ```
 
 ### Properties
 
 ```javascript
-position.coords.latitude
-position.coords.longitude
-position.coords.accuracy
+position.coords.latitude;
+position.coords.longitude;
+position.coords.accuracy;
 ```
 
-***
+---
 
 # 10. MatchMedia
 
 Used for responsive apps.
 
 ```javascript
-window.matchMedia(
-  "(max-width:768px)"
-);
+window.matchMedia("(max-width:768px)");
 ```
 
-***
+---
 
 ## Property
 
@@ -2027,10 +1809,7 @@ window.matchMedia(
 Example:
 
 ```javascript
-const mobile =
-  window.matchMedia(
-    "(max-width:768px)"
-  ).matches;
+const mobile = window.matchMedia("(max-width:768px)").matches;
 
 console.log(mobile);
 ```
@@ -2038,19 +1817,19 @@ console.log(mobile);
 Output:
 
 ```javascript
-true
+true;
 ```
 
-***
+---
 
 # 11. Notification
 
-***
+---
 
 ## Permission
 
 ```javascript
-Notification.permission
+Notification.permission;
 ```
 
 Output:
@@ -2061,7 +1840,7 @@ denied
 default
 ```
 
-***
+---
 
 ## Request Permission
 
@@ -2069,21 +1848,19 @@ default
 Notification.requestPermission();
 ```
 
-***
+---
 
 ## Create Notification
 
 ```javascript
-new Notification(
-  "New Message"
-);
+new Notification("New Message");
 ```
 
-***
+---
 
 # 12. Console Object
 
-***
+---
 
 ## log()
 
@@ -2091,84 +1868,79 @@ new Notification(
 console.log("Hello");
 ```
 
-***
+---
 
 ## error()
 
 ```javascript
-console.error(
-  "Something failed"
-);
+console.error("Something failed");
 ```
 
-***
+---
 
 ## table()
 
 ```javascript
-console.table([
-  { name: "Sudhir" },
-  { name: "John" }
-]);
+console.table([{ name: "Sudhir" }, { name: "John" }]);
 ```
 
-***
+---
 
 # Frequently Asked BOM Interview Questions
 
 ### Current URL
 
 ```javascript
-location.href
+location.href;
 ```
 
 ### Current Route
 
 ```javascript
-location.pathname
+location.pathname;
 ```
 
 ### Go Back
 
 ```javascript
-history.back()
+history.back();
 ```
 
 ### Browser Name
 
 ```javascript
-navigator.userAgent
+navigator.userAgent;
 ```
 
 ### Internet Status
 
 ```javascript
-navigator.onLine
+navigator.onLine;
 ```
 
 ### Screen Size
 
 ```javascript
-screen.width
-screen.height
+screen.width;
+screen.height;
 ```
 
 ### Save Data
 
 ```javascript
-localStorage.setItem()
+localStorage.setItem();
 ```
 
 ### Responsive Check
 
 ```javascript
-matchMedia().matches
+matchMedia().matches;
 ```
 
 ### Show Notification
 
 ```javascript
-new Notification()
+new Notification();
 ```
 
 # Senior Interview Answer

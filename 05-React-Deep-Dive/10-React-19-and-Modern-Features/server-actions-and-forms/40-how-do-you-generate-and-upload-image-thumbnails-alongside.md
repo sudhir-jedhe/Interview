@@ -37,7 +37,7 @@ export interface ThumbnailResult {
 export async function generateClientThumbnail(
   file: File,
   maxDimension = 300,
-  quality = 0.8
+  quality = 0.8,
 ): Promise<ThumbnailResult> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -61,28 +61,29 @@ export async function generateClientThumbnail(
           }
         }
 
-        const canvas = document.createElement('canvas');
+        const canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
 
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext("2d");
         if (!ctx) {
-          reject(new Error('Canvas 2D context creation failed'));
+          reject(new Error("Canvas 2D context creation failed"));
           return;
         }
 
         ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
+        ctx.imageSmoothingQuality = "high";
         ctx.drawImage(img, 0, 0, width, height);
 
         canvas.toBlob(
           (blob) => {
             if (!blob) {
-              reject(new Error('Canvas toBlob conversion failed'));
+              reject(new Error("Canvas toBlob conversion failed"));
               return;
             }
 
-            const baseName = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+            const baseName =
+              file.name.substring(0, file.name.lastIndexOf(".")) || file.name;
             const thumbnailFileName = `${baseName}-thumb.webp`;
 
             resolve({
@@ -92,20 +93,19 @@ export async function generateClientThumbnail(
               height,
             });
           },
-          'image/webp',
-          quality
+          "image/webp",
+          quality,
         );
       };
 
-      img.onerror = () => reject(new Error('Failed to load image file'));
+      img.onerror = () => reject(new Error("Failed to load image file"));
       img.src = e.target?.result as string;
     };
 
-    reader.onerror = () => reject(new Error('Failed to read image file'));
+    reader.onerror = () => reject(new Error("Failed to read image file"));
     reader.readAsDataURL(file);
   });
 }
-
 ```
 
 ---
@@ -114,12 +114,12 @@ export async function generateClientThumbnail(
 
 ```typescript
 // app/actions/dual-image-upload.ts
-'use server';
+"use server";
 
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { z } from 'zod';
-import db from '@/lib/db';
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { z } from "zod";
+import db from "@/lib/db";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -133,19 +133,22 @@ const BUCKET_NAME = process.env.AWS_S3_BUCKET_NAME!;
 
 const DualPresignSchema = z.object({
   fileName: z.string().min(1),
-  fileType: z.string().startsWith('image/'),
+  fileType: z.string().startsWith("image/"),
 });
 
 // 1. Generate Presigned PUT URLs for both full-size image and thumbnail
-export async function getDualPresignedUrlsAction(fileName: string, fileType: string) {
+export async function getDualPresignedUrlsAction(
+  fileName: string,
+  fileType: string,
+) {
   const parsed = DualPresignSchema.safeParse({ fileName, fileType });
   if (!parsed.success) {
-    throw new Error('Invalid file parameters');
+    throw new Error("Invalid file parameters");
   }
 
   const fileId = crypto.randomUUID();
-  const safeName = fileName.replace(/[^a-zA-Z0-9.-]/g, '_');
-  const baseName = safeName.substring(0, safeName.lastIndexOf('.')) || safeName;
+  const safeName = fileName.replace(/[^a-zA-Z0-9.-]/g, "_");
+  const baseName = safeName.substring(0, safeName.lastIndexOf(".")) || safeName;
 
   const originalKey = `images/original/${fileId}-${safeName}`;
   const thumbnailKey = `images/thumbnails/${fileId}-${baseName}-thumb.webp`;
@@ -161,7 +164,7 @@ export async function getDualPresignedUrlsAction(fileName: string, fileType: str
   const thumbnailCommand = new PutObjectCommand({
     Bucket: BUCKET_NAME,
     Key: thumbnailKey,
-    ContentType: 'image/webp',
+    ContentType: "image/webp",
   });
 
   const [originalUploadUrl, thumbnailUploadUrl] = await Promise.all([
@@ -201,14 +204,13 @@ export async function saveMediaRecordAction({
 
   return { success: true, record };
 }
-
 ```
 
 ---
 
 ### Step 3: Client Dual-Upload Component
 
-```tsx
+```js
 // app/components/DualImageUploader.tsx
 'use client';
 
@@ -376,6 +378,6 @@ export function DualImageUploader() {
 
 ### Core Principles
 
-* **Atomic Parallel Uploads:** `Promise.all([uploadOriginal, uploadThumbnail])` saturates client bandwidth and cuts total upload time roughly in half compared to sequential requests.
-* **Deterministic Thumbnail Encoding:** Standardizing thumbnails on `'image/webp'` guarantees modern compression savings and simplifies storage keys regardless of whether the source image was PNG, JPEG, or HEIC.
-* **Zero Server Compute:** Generating the thumbnail client-side and using presigned URLs ensures your Next.js server handles zero image decoding, resizing, or memory buffering.
+- **Atomic Parallel Uploads:** `Promise.all([uploadOriginal, uploadThumbnail])` saturates client bandwidth and cuts total upload time roughly in half compared to sequential requests.
+- **Deterministic Thumbnail Encoding:** Standardizing thumbnails on `'image/webp'` guarantees modern compression savings and simplifies storage keys regardless of whether the source image was PNG, JPEG, or HEIC.
+- **Zero Server Compute:** Generating the thumbnail client-side and using presigned URLs ensures your Next.js server handles zero image decoding, resizing, or memory buffering.

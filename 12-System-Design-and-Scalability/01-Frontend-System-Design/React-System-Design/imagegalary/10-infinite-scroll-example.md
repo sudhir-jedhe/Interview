@@ -2,7 +2,7 @@
 
 Using Intersection Observer:
 
-```jsx
+```js
 useEffect(() => {
   const observer = new IntersectionObserver((entries) => {
     if (entries[0].isIntersecting) {
@@ -17,4 +17,3 @@ useEffect(() => {
 ```
 
 ---
-

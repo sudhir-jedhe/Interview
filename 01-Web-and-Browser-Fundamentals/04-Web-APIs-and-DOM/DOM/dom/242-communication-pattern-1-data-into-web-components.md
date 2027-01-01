@@ -24,13 +24,13 @@ class UserCard extends HTMLElement {
 
 ## React
 
-```jsx
+```js
 <user-card user-id="101" />
 ```
 
 or
 
-```jsx
+```js
 ref.current.user = user;
 ```
 
@@ -55,4 +55,3 @@ Angular supports custom elements through the Custom Elements API. [2](https://bi
 All frameworks can pass data through standard DOM properties and attributes.
 
 ---
-

@@ -4,7 +4,7 @@
 
 # Basic Implementation
 
-```tsx
+```js
 import { useEffect, useRef } from "react";
 
 export function useDidUpdate(callback: () => void, dependencies: any[]) {
@@ -29,7 +29,7 @@ export function useDidUpdate(callback: () => void, dependencies: any[]) {
 
 Runs on mount + updates
 
-```tsx
+```js
 useEffect(() => {
   console.log("API Call");
 }, [searchText]);
@@ -48,7 +48,7 @@ Subsequent Updates ✅
 
 Runs only on updates
 
-```tsx
+```js
 useDidUpdate(() => {
   console.log("API Call");
 }, [searchText]);
@@ -65,7 +65,7 @@ Subsequent Updates ✅
 
 # Example: Search Component
 
-```tsx
+```js
 import { useState } from "react";
 import { useDidUpdate } from "./useDidUpdate";
 
@@ -106,7 +106,7 @@ Type "reactjs"
 
 # Production Version (Supports Cleanup)
 
-```tsx
+```js
 import { useEffect, useRef } from "react";
 
 type EffectCallback = () => void | (() => void);
@@ -132,7 +132,7 @@ export function useDidUpdate(
 
 # TypeScript Generic Version
 
-```tsx
+```js
 import { DependencyList, EffectCallback, useEffect, useRef } from "react";
 
 export const useDidUpdate = (effect: EffectCallback, deps?: DependencyList) => {
@@ -154,7 +154,7 @@ export const useDidUpdate = (effect: EffectCallback, deps?: DependencyList) => {
 
 ### 1. API Call on Filter Change
 
-```tsx
+```js
 useDidUpdate(() => {
   fetchProducts(filters);
 }, [filters]);
@@ -166,7 +166,7 @@ Avoids unnecessary API call on page load.
 
 ### 2. Form Autosave
 
-```tsx
+```js
 useDidUpdate(() => {
   saveDraft(formData);
 }, [formData]);
@@ -178,7 +178,7 @@ Only save after user changes something.
 
 ### 3. Analytics Tracking
 
-```tsx
+```js
 useDidUpdate(() => {
   analytics.track("Selected Category");
 }, [selectedCategory]);
@@ -190,7 +190,7 @@ Don't fire analytics on initial render.
 
 # Advanced Version Using Previous Values
 
-```tsx
+```js
 import { useEffect, useRef } from "react";
 
 export function useDidUpdate<T>(
@@ -214,7 +214,7 @@ export function useDidUpdate<T>(
 
 ### Usage
 
-```tsx
+```js
 useDidUpdate(count, (prev, current) => {
   console.log(`Count changed from ${prev} to ${current}`);
 });
@@ -228,8 +228,8 @@ When asked **"Why not use useEffect?"**, explain:
 
 | Hook           | Initial Render | Updates |
 | -------------- | -------------- | ------- |
-| `useEffect`    | ✅              | ✅       |
-| `useDidUpdate` | ❌              | ✅       |
+| `useEffect`    | ✅             | ✅      |
+| `useDidUpdate` | ❌             | ✅      |
 
 `useDidUpdate` is useful when:
 

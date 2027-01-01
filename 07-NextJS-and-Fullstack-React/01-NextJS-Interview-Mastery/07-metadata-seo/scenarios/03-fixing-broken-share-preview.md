@@ -14,10 +14,10 @@ cause:
 relying on a static `metadata` export (or nothing, inheriting the root
 layout's generic values entirely):
 
-```jsx
+```js
 // If this is what's there — the bug is immediately visible
 export const metadata = {
-  title: 'Acme Store', // static, same for every product
+  title: "Acme Store", // static, same for every product
 };
 ```
 
@@ -28,7 +28,7 @@ product.
 **2. If `generateMetadata()` exists, check whether `openGraph` is actually
 being set**, distinct from just `title`/`description`:
 
-```jsx
+```js
 export async function generateMetadata({ params }) {
   const product = await getProduct(params.slug);
   return {
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }) {
 }
 ```
 
-Setting `title`/`description` alone does *not* automatically populate
+Setting `title`/`description` alone does _not_ automatically populate
 `og:title`/`og:image` — Open Graph tags are a distinct object that must be
 set explicitly (they don't magically derive from the plain `title`/
 `description` fields, though they often duplicate the same values).
@@ -64,10 +64,10 @@ work.
 
 The final, corrected version:
 
-```jsx
+```js
 export async function generateMetadata({ params }) {
   const product = await getProduct(params.slug);
-  if (!product) return { title: 'Product Not Found' };
+  if (!product) return { title: "Product Not Found" };
 
   return {
     title: product.name,
@@ -75,9 +75,11 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: product.name,
       description: product.shortDescription,
-      images: [{ url: product.image, width: 1200, height: 630, alt: product.name }],
-      siteName: 'Acme Store',
-      type: 'website',
+      images: [
+        { url: product.image, width: 1200, height: 630, alt: product.name },
+      ],
+      siteName: "Acme Store",
+      type: "website",
     },
   };
 }

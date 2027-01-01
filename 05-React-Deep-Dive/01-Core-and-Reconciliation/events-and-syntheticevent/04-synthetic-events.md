@@ -19,7 +19,7 @@ React introduced Synthetic Events to provide:
 
 Example:
 
-```jsx
+```js
 function App() {
   function handleClick(event) {
     console.log(event);
@@ -46,7 +46,7 @@ Here, `event` is a React SyntheticEvent.
 
 Example:
 
-```jsx
+```js
 function App() {
   function handleClick(event) {
     console.log("Synthetic:", event);
@@ -122,7 +122,7 @@ Event delegation means React can handle events through shared listeners rather t
 
 For example:
 
-```jsx
+```js
 function App() {
   return (
     <div onClick={(event) => console.log(event.target)}>
@@ -144,7 +144,7 @@ React also uses event delegation internally for many supported events.
 
 Very important interview question.
 
-```jsx
+```js
 function App() {
   function handleClick(event) {
     console.log("Target:", event.target);
@@ -177,7 +177,7 @@ If the user clicks the span:
 
 Stops the event from bubbling to parent elements.
 
-```jsx
+```js
 function Parent() {
   return (
     <div onClick={() => console.log("Parent")}>
@@ -204,7 +204,7 @@ Button
 
 Prevents the browser's default behavior.
 
-```jsx
+```js
 function App() {
   function handleSubmit(event) {
     event.preventDefault();
@@ -242,7 +242,7 @@ function App() {
 
 React supports both event phases.
 
-```jsx
+```js
 function App() {
   return (
     <div
@@ -291,7 +291,7 @@ Different browsers historically had differences in event implementations. React 
 
 Example:
 
-```jsx
+```js
 function App() {
   const handleClick = (event) => {
     console.log(event.type);
@@ -326,7 +326,7 @@ Here, `event` is a React SyntheticEvent.
 
 Example:
 
-```jsx
+```js
 function App() {
   function handleClick(event) {
     console.log("React event:", event);
@@ -367,7 +367,7 @@ After an event handler completed, React cleared the event properties.
 
 Example:
 
-```jsx
+```js
 function App() {
   function handleClick(event) {
     setTimeout(() => {
@@ -437,7 +437,7 @@ Event delegation means handling events through a shared ancestor listener instea
 
 Example:
 
-```jsx
+```js
 function App() {
   function handleClick(event) {
     if (event.target.tagName === "BUTTON") {
@@ -515,7 +515,7 @@ React manages delegated events at the root container.
 
 This is a frequently asked JavaScript and React interview question.
 
-```jsx
+```js
 function App() {
   function handleClick(event) {
     console.log("Target:", event.target);
@@ -565,7 +565,7 @@ function handleClick(event) {
 
 Stops the event from propagating further through the event path.
 
-```jsx
+```js
 function App() {
   return (
     <div onClick={() => console.log("Parent")}>
@@ -596,7 +596,7 @@ Prevents the browser's default action.
 
 Example:
 
-```jsx
+```js
 function App() {
   function handleSubmit(event) {
     event.preventDefault();
@@ -626,7 +626,7 @@ This prevents the browser's normal form submission behavior.
 
 Consider:
 
-```jsx
+```js
 function App() {
   return (
     <div onClick={() => console.log("Parent")}>
@@ -657,7 +657,7 @@ React executes handlers according to the event propagation path:
 
 ### **Multiple state updates in one handler**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -701,7 +701,7 @@ React supports capture and bubbling handlers.
 
 Example:
 
-```jsx
+```js
 function App() {
   return (
     <div
@@ -748,7 +748,7 @@ Capturing is useful when you want to observe an event before it reaches the targ
 
 Example:
 
-```jsx
+```js
 <div
   onClickCapture={() => {
     console.log("Track interaction");

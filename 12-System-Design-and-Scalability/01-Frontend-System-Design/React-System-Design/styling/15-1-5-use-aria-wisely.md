@@ -27,7 +27,7 @@
 
 ### Example — Tabs Component
 
-```jsx
+```js
 <button
   role="tab"
   aria-selected={
@@ -55,4 +55,3 @@
 Everything is announced correctly by screen readers.
 
 ---
-

@@ -26,7 +26,6 @@ Define a keyframe rule that animates `transform: scaleX(...)` from `1` (100% wid
   animation-timing-function: linear;
   animation-fill-mode: forwards;
 }
-
 ```
 
 ---
@@ -35,7 +34,7 @@ Define a keyframe rule that animates `transform: scaleX(...)` from `1` (100% wid
 
 Extract the individual toast into its own component. Pass the duration directly via an inline CSS variable (`animationDuration`) so each toast runs independently.
 
-```tsx
+```js
 // app/components/UndoToastItem.tsx
 'use client';
 
@@ -87,7 +86,7 @@ export function UndoToastItem({
 
 Render the toast list, passing the exact matching duration constant (`GRACE_PERIOD_MS`) to both the JavaScript `setTimeout` and the CSS progress bar:
 
-```tsx
+```js
 // app/components/ToastStack.tsx
 'use client';
 
@@ -135,10 +134,9 @@ To let users pause the countdown by hovering over the toast, use `animation-play
 .group:hover .toast-progress-bar {
   animation-play-state: paused;
 }
-
 ```
 
-```tsx
+```js
 // Pausing the JS timer logic in the parent component
 const handleMouseEnter = (itemId: string) => {
   // Clear the existing timeout and calculate remaining time

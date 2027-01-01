@@ -1,18 +1,18 @@
 ```js
-import { Evaluator } from './evaluator.js';
+import { Evaluator } from "./evaluator.js";
 
 const evaluators = [];
-const methodListElement = document.getElementById('methodList');
+const methodListElement = document.getElementById("methodList");
 
 function addNewMethod(event, dropdownValue, inputValue) {
   const evaluator = new Evaluator(dropdownValue, inputValue);
 
-  const methodHolder = document.createElement('div');
-  const userInput = document.createElement('div');
+  const methodHolder = document.createElement("div");
+  const userInput = document.createElement("div");
   userInput.appendChild(evaluator.dropdown);
   userInput.appendChild(evaluator.input);
 
-  const userOutput = document.createElement('div');
+  const userOutput = document.createElement("div");
   userOutput.appendChild(evaluator.output);
 
   methodHolder.appendChild(userInput);
@@ -22,7 +22,9 @@ function addNewMethod(event, dropdownValue, inputValue) {
 }
 
 function onEvaluation() {
-  const array = convertStringToArray(document.querySelector('[name="array_values"]').value);
+  const array = convertStringToArray(
+    document.querySelector('[name="array_values"]').value,
+  );
 
   evaluators.reduce((array, evaluator) => {
     const result = evaluator.evaluate(array);
@@ -32,17 +34,15 @@ function onEvaluation() {
 }
 
 function convertStringToArray(string) {
-  return string.split(',');
+  return string.split(",");
 }
 
-document.getElementById('add').addEventListener('click', addNewMethod);
-document.getElementById('evaluate').addEventListener('click', onEvaluation);
+document.getElementById("add").addEventListener("click", addNewMethod);
+document.getElementById("evaluate").addEventListener("click", onEvaluation);
 
 // code
-addNewMethod(null, 'filter', 'index > 3');
-addNewMethod(null, 'map', 'value / 5');
-
-
+addNewMethod(null, "filter", "index > 3");
+addNewMethod(null, "map", "value / 5");
 ```
 
 This JavaScript code implements a **Dynamic Array Method Evaluator**.
@@ -95,7 +95,7 @@ Output: `[10, 12]`
 Your code imports:
 
 ```javascript
-import { Evaluator } from './evaluator.js';
+import { Evaluator } from "./evaluator.js";
 ```
 
 The implementation of `evaluator.js` was not included, so I'll define a safe React-friendly equivalent.
@@ -125,8 +125,7 @@ ArrayEvaluator
 
 ```
 
-```jsx
-
+```js
 import React, { useState } from "react";
 
 const initialMethods = [
@@ -134,44 +133,40 @@ const initialMethods = [
     id: crypto.randomUUID(),
     method: "filter",
     expression: "index > 3",
-    output: null
+    output: null,
   },
   {
     id: crypto.randomUUID(),
     method: "map",
     expression: "value / 5",
-    output: null
-  }
+    output: null,
+  },
 ];
 
 function ArrayEvaluator() {
-  const [input, setInput] = useState(
-    "10,20,30,40,50,60"
-  );
+  const [input, setInput] = useState("10,20,30,40,50,60");
 
   const [methods, setMethods] = useState(initialMethods);
 
   const [finalResult, setFinalResult] = useState(null);
 
   const addMethod = () => {
-    setMethods(prev => [
+    setMethods((prev) => [
       ...prev,
       {
         id: crypto.randomUUID(),
         method: "filter",
         expression: "",
-        output: null
-      }
+        output: null,
+      },
     ]);
   };
 
   const updateMethod = (id, field, value) => {
-    setMethods(prev =>
-      prev.map(item =>
-        item.id === id
-          ? { ...item, [field]: value, output: null }
-          : item
-      )
+    setMethods((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, [field]: value, output: null } : item,
+      ),
     );
 
     setFinalResult(null);
@@ -187,16 +182,16 @@ function ArrayEvaluator() {
           return array.filter((value, index) => index > 3);
         }
         if (expression === "value > 30") {
-          return array.filter(value => value > 30);
+          return array.filter((value) => value > 30);
         }
         throw new Error("Unsupported filter expression");
 
       case "map":
         if (expression === "value / 5") {
-          return array.map(value => value / 5);
+          return array.map((value) => value / 5);
         }
         if (expression === "value * 2") {
-          return array.map(value => value * 2);
+          return array.map((value) => value * 2);
         }
         throw new Error("Unsupported map expression");
 
@@ -207,22 +202,18 @@ function ArrayEvaluator() {
 
   const evaluate = () => {
     try {
-      let currentArray = input
-        .split(",")
-        .map(value => Number(value.trim()));
+      let currentArray = input.split(",").map((value) => Number(value.trim()));
 
-      if (
-        currentArray.some(value => !Number.isFinite(value))
-      ) {
+      if (currentArray.some((value) => !Number.isFinite(value))) {
         throw new Error("Enter valid numbers");
       }
 
-      const updatedMethods = methods.map(item => {
+      const updatedMethods = methods.map((item) => {
         currentArray = executeMethod(currentArray, item);
 
         return {
           ...item,
-          output: [...currentArray]
+          output: [...currentArray],
         };
       });
 
@@ -240,21 +231,14 @@ function ArrayEvaluator() {
 
       <label>Input Array</label>
 
-      <input
-        value={input}
-        onChange={event => setInput(event.target.value)}
-      />
+      <input value={input} onChange={(event) => setInput(event.target.value)} />
 
-      {methods.map(item => (
+      {methods.map((item) => (
         <div key={item.id} className="method-holder">
           <select
             value={item.method}
-            onChange={event =>
-              updateMethod(
-                item.id,
-                "method",
-                event.target.value
-              )
+            onChange={(event) =>
+              updateMethod(item.id, "method", event.target.value)
             }
           >
             <option value="filter">Filter</option>
@@ -263,29 +247,19 @@ function ArrayEvaluator() {
 
           <input
             value={item.expression}
-            onChange={event =>
-              updateMethod(
-                item.id,
-                "expression",
-                event.target.value
-              )
+            onChange={(event) =>
+              updateMethod(item.id, "expression", event.target.value)
             }
             placeholder="Enter expression"
           />
 
-          <div>
-            Output: {JSON.stringify(item.output)}
-          </div>
+          <div>Output: {JSON.stringify(item.output)}</div>
         </div>
       ))}
 
-      <button onClick={addMethod}>
-        Add Method
-      </button>
+      <button onClick={addMethod}>Add Method</button>
 
-      <button onClick={evaluate}>
-        Evaluate
-      </button>
+      <button onClick={evaluate}>Evaluate</button>
 
       <h3>Final Result</h3>
       <pre>{JSON.stringify(finalResult)}</pre>
@@ -294,7 +268,6 @@ function ArrayEvaluator() {
 }
 
 export default ArrayEvaluator;
-
 ```
 
 # **4. Important differences between vanilla JavaScript and React**
@@ -431,8 +404,8 @@ const initialPipeline = [
     config: {
       field: "amount",
       operator: "greaterThan",
-      value: 1000
-    }
+      value: 1000,
+    },
   },
   {
     id: "operation-2",
@@ -440,17 +413,17 @@ const initialPipeline = [
     config: {
       field: "amount",
       operation: "multiply",
-      value: 2
-    }
+      value: 2,
+    },
   },
   {
     id: "operation-3",
     type: "sort",
     config: {
       field: "amount",
-      direction: "ascending"
-    }
-  }
+      direction: "ascending",
+    },
+  },
 ];
 ```
 
@@ -463,72 +436,61 @@ This makes the pipeline easier to validate, serialize, cache, audit, and execute
 The hook manages adding, removing, editing, and reordering operations.
 
 ```javascript
-
 import { useCallback, useState } from "react";
 
 function usePipeline(initialPipeline = []) {
-  const [operations, setOperations] =
-    useState(initialPipeline);
+  const [operations, setOperations] = useState(initialPipeline);
 
   const addOperation = useCallback((type) => {
     const operation = {
       id: crypto.randomUUID(),
       type,
-      config: {}
+      config: {},
     };
 
-    setOperations(previous => [
-      ...previous,
-      operation
-    ]);
+    setOperations((previous) => [...previous, operation]);
   }, []);
 
   const removeOperation = useCallback((id) => {
-    setOperations(previous =>
-      previous.filter(item => item.id !== id)
+    setOperations((previous) => previous.filter((item) => item.id !== id));
+  }, []);
+
+  const updateOperation = useCallback((id, config) => {
+    setOperations((previous) =>
+      previous.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              config: {
+                ...item.config,
+                ...config,
+              },
+            }
+          : item,
+      ),
     );
   }, []);
 
-  const updateOperation = useCallback(
-    (id, config) => {
-      setOperations(previous =>
-        previous.map(item =>
-          item.id === id
-            ? { ...item, config: {
-                ...item.config,
-                ...config
-              }}
-            : item
-        )
-      );
-    },
-    []
-  );
+  const reorderOperations = useCallback((sourceIndex, targetIndex) => {
+    setOperations((previous) => {
+      const next = [...previous];
 
-  const reorderOperations = useCallback(
-    (sourceIndex, targetIndex) => {
-      setOperations(previous => {
-        const next = [...previous];
+      const [moved] = next.splice(sourceIndex, 1);
 
-        const [moved] = next.splice(sourceIndex, 1);
+      next.splice(targetIndex, 0, moved);
 
-        next.splice(targetIndex, 0, moved);
-
-        return next;
-      });
-    },
-    []
-  );
+      return next;
+    });
+  }, []);
 
   return {
     operations,
     addOperation,
     removeOperation,
     updateOperation,
-    reorderOperations
+    reorderOperations,
   };
 }
-
 ```
 
 Because each update creates a new array and new changed operation object, React can identify which parts of the configuration changed.
@@ -544,43 +506,34 @@ Running those operations on the main thread can freeze the UI.
 A Web Worker moves the computation to another thread.
 
 ```javascript
-
 // pipeline.worker.js
 
 self.onmessage = async (event) => {
-  const {
-    executionId,
-    operations,
-    data
-  } = event.data;
+  const { executionId, operations, data } = event.data;
 
   try {
     let result = data;
 
     for (const operation of operations) {
-      result = executeOperation(
-        result,
-        operation
-      );
+      result = executeOperation(result, operation);
 
       self.postMessage({
         executionId,
         type: "PROGRESS",
-        operationId: operation.id
+        operationId: operation.id,
       });
     }
 
     self.postMessage({
       executionId,
       type: "SUCCESS",
-      result
+      result,
     });
-
   } catch (error) {
     self.postMessage({
       executionId,
       type: "ERROR",
-      error: error.message
+      error: error.message,
     });
   }
 };
@@ -588,19 +541,13 @@ self.onmessage = async (event) => {
 function executeOperation(data, operation) {
   switch (operation.type) {
     case "filter":
-      return data.filter(item =>
-        applyFilter(item, operation.config)
-      );
+      return data.filter((item) => applyFilter(item, operation.config));
 
     case "map":
-      return data.map(item =>
-        applyMap(item, operation.config)
-      );
+      return data.map((item) => applyMap(item, operation.config));
 
     case "sort":
-      return [...data].sort(
-        createComparator(operation.config)
-      );
+      return [...data].sort(createComparator(operation.config));
 
     case "group":
       return groupData(data, operation.config);
@@ -609,12 +556,9 @@ function executeOperation(data, operation) {
       return aggregateData(data, operation.config);
 
     default:
-      throw new Error(
-        `Unsupported operation: ${operation.type}`
-      );
+      throw new Error(`Unsupported operation: ${operation.type}`);
   }
 }
-
 ```
 
 `applyFilter`, `applyMap`, `createComparator`, `groupData`, and `aggregateData` are trusted functions implemented by the application. They must validate configuration and handle data types correctly.
@@ -646,7 +590,7 @@ async function runPipeline() {
   const result = await executeInWorker(
     inputData,
     pipelineSnapshot,
-    executionId
+    executionId,
   );
 
   // Ignore results from older executions.
@@ -728,23 +672,23 @@ I would maintain execution results per operation.
 const executionResults = {
   "operation-1": {
     status: "success",
-    result: []
+    result: [],
   },
 
   "operation-2": {
     status: "success",
-    result: []
+    result: [],
   },
 
   "operation-3": {
     status: "success",
-    result: []
+    result: [],
   },
 
   "operation-4": {
     status: "error",
-    error: "Invalid grouping field"
-  }
+    error: "Invalid grouping field",
+  },
 };
 ```
 
@@ -784,15 +728,12 @@ I would cache the output of each operation using a key derived from:
 Conceptually:
 
 ```javascript
-function createCacheKey(
-  inputHash,
-  operation
-) {
+function createCacheKey(inputHash, operation) {
   return hash({
     inputHash,
     type: operation.type,
     config: operation.config,
-    engineVersion: "1"
+    engineVersion: "1",
   });
 }
 ```
@@ -836,7 +777,7 @@ I would maintain three immutable history states:
 const history = {
   past: [],
   present: [],
-  future: []
+  future: [],
 };
 ```
 
@@ -914,13 +855,7 @@ The backend must independently validate any transformation that affects banking 
 This hook coordinates worker execution, cancellation, execution IDs, and stale-result protection.
 
 ```javascript
-
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState
-} from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 function usePipelineExecution() {
   const workerRef = useRef(null);
@@ -939,7 +874,7 @@ function usePipelineExecution() {
 
     const worker = new Worker(
       new URL("./pipeline.worker.js", import.meta.url),
-      { type: "module" }
+      { type: "module" },
     );
 
     workerRef.current = worker;
@@ -990,7 +925,7 @@ function usePipelineExecution() {
     worker.postMessage({
       executionId,
       data,
-      operations
+      operations,
     });
 
     return executionId;
@@ -1019,12 +954,11 @@ function usePipelineExecution() {
     result,
     error,
     progress,
-    status
+    status,
   };
 }
 
 export default usePipelineExecution;
-
 ```
 
 This is a simplified dedicated-worker implementation. A production implementation should also handle worker startup failures, execution timeouts, result validation, and preserving previous successful results when a new run fails.
@@ -1049,34 +983,20 @@ I would use these optimizations:
 For example, processing data in chunks:
 
 ```javascript
-async function processInChunks(
-  data,
-  chunkSize,
-  transform,
-  isCancelled
-) {
+async function processInChunks(data, chunkSize, transform, isCancelled) {
   const output = [];
 
-  for (
-    let start = 0;
-    start < data.length;
-    start += chunkSize
-  ) {
+  for (let start = 0; start < data.length; start += chunkSize) {
     if (isCancelled()) {
       throw new Error("Execution cancelled");
     }
 
-    const chunk = data.slice(
-      start,
-      start + chunkSize
-    );
+    const chunk = data.slice(start, start + chunkSize);
 
     output.push(...transform(chunk));
 
     // Yield so the worker can process messages.
-    await new Promise(resolve =>
-      setTimeout(resolve, 0)
-    );
+    await new Promise((resolve) => setTimeout(resolve, 0));
   }
 
   return output;

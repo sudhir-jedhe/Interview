@@ -374,9 +374,9 @@ For a pure SPA:
 
 A browser-based application is a public client. It cannot safely keep a client secret in its JavaScript bundle.
 
-The current OAuth security guidance emphasizes PKCE, protection against token replay, and secure refresh-token handling. 
+The current OAuth security guidance emphasizes PKCE, protection against token replay, and secure refresh-token handling.
 
-[image](https://www.google.com/s2/favicons?domain=https://www.rfc-editor.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://www.rfc-editor.org&sz=32)
 
 rfc-editor.org+1
 
@@ -396,13 +396,8 @@ For example:
 
 ### **AuthContext example**
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState
-} from "react";
+```js
+import { createContext, useContext, useEffect, useState } from "react";
 
 const AuthContext = createContext(null);
 
@@ -416,7 +411,7 @@ export function AuthProvider({ children }) {
     async function loadSession() {
       try {
         const response = await fetch("/api/session", {
-          credentials: "include"
+          credentials: "include",
         });
 
         if (!response.ok) {
@@ -450,16 +445,14 @@ export function AuthProvider({ children }) {
   async function logout() {
     await fetch("/api/logout", {
       method: "POST",
-      credentials: "include"
+      credentials: "include",
     });
 
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider
-      value={{ user, loading, logout }}
-    >
+    <AuthContext.Provider value={{ user, loading, logout }}>
       {children}
     </AuthContext.Provider>
   );
@@ -495,7 +488,7 @@ Example:
 
 ### **ProtectedRoute component**
 
-```jsx
+```js
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
@@ -508,13 +501,7 @@ function ProtectedRoute() {
   }
 
   if (!user) {
-    return (
-      <Navigate
-        to="/login"
-        replace
-        state={{ from: location }}
-      />
-    );
+    return <Navigate to="/login" replace state={{ from: location }} />;
   }
 
   return <Outlet />;
@@ -525,7 +512,7 @@ export default ProtectedRoute;
 
 ### **Route configuration**
 
-```jsx
+```js
 import { Routes, Route } from "react-router-dom";
 
 function AppRoutes() {
@@ -547,7 +534,7 @@ function AppRoutes() {
 
 If the user originally requested `/accounts`, redirect them there after successful login instead of always sending them to the dashboard.
 
-```jsx
+```js
 import { useLocation, useNavigate } from "react-router-dom";
 
 function LoginPage() {
@@ -560,7 +547,7 @@ function LoginPage() {
     const destination = location.state?.from?.pathname;
 
     navigate(destination || "/dashboard", {
-      replace: true
+      replace: true,
     });
   }
 
@@ -595,25 +582,13 @@ A simple role-based configuration:
 
 ```js
 const rolePermissions = {
-  CUSTOMER: [
-    "accounts:read",
-    "payments:create"
-  ],
+  CUSTOMER: ["accounts:read", "payments:create"],
 
-  SUPPORT: [
-    "customers:read"
-  ],
+  SUPPORT: ["customers:read"],
 
-  MANAGER: [
-    "transactions:read",
-    "transactions:approve"
-  ],
+  MANAGER: ["transactions:read", "transactions:approve"],
 
-  ADMIN: [
-    "users:read",
-    "users:manage",
-    "settings:manage"
-  ]
+  ADMIN: ["users:read", "users:manage", "settings:manage"],
 };
 ```
 
@@ -695,7 +670,7 @@ function Can({ permission, user, children, fallback = null }) {
 
 Usage:
 
-```jsx
+```js
 function TransactionPage() {
   const { user } = useAuth();
 
@@ -767,7 +742,7 @@ import axios from "axios";
 
 export const apiClient = axios.create({
   baseURL: "/api",
-  timeout: 15000
+  timeout: 15000,
 });
 ```
 
@@ -787,7 +762,7 @@ export const tokenStore = {
 
   clear() {
     accessToken = null;
-  }
+  },
 };
 ```
 
@@ -882,9 +857,9 @@ The previous refresh token is invalidated according to the provider's rotation p
 
 If an old refresh token is reused, the authorization server can detect potential token theft and revoke the associated token family or session, depending on its policy.
 
-RFC 9700 requires refresh-token protection for public clients through sender-constraining or rotation. 
+RFC 9700 requires refresh-token protection for public clients through sender-constraining or rotation.
 
-[image](https://www.google.com/s2/favicons?domain=https://www.rfc-editor.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://www.rfc-editor.org&sz=32)
 
 rfc-editor.org+1
 
@@ -923,9 +898,13 @@ let refreshPromise = null;
 async function refreshAccessToken() {
   if (!refreshPromise) {
     refreshPromise = apiClient
-      .post("/auth/refresh", {}, {
-        withCredentials: true
-      })
+      .post(
+        "/auth/refresh",
+        {},
+        {
+          withCredentials: true,
+        },
+      )
       .then((response) => {
         const token = response.data.accessToken;
 
@@ -964,23 +943,20 @@ apiClient.interceptors.response.use(
       try {
         const newToken = await refreshAccessToken();
 
-        originalRequest.headers.Authorization =
-          `Bearer ${newToken}`;
+        originalRequest.headers.Authorization = `Bearer ${newToken}`;
 
         return apiClient(originalRequest);
       } catch (refreshError) {
         tokenStore.clear();
 
-        window.dispatchEvent(
-          new Event("auth:session-expired")
-        );
+        window.dispatchEvent(new Event("auth:session-expired"));
 
         return Promise.reject(refreshError);
       }
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 ```
 
@@ -1010,18 +986,23 @@ Session management determines how long users remain authenticated and how sessio
 1. **Login**
 
    Credentials, MFA, or federated identity
+
 2. **Session creation**
 
    Server creates a session or issues tokens
+
 3. **Authenticated usage**
 
    Requests are authenticated and authorized
+
 4. **Session renewal**
 
    Refresh token or session renewal, when permitted
+
 5. **Session expiration**
 
    Idle timeout, absolute timeout, or revocation
+
 6. **Logout**
 
    Invalidate server session and clear client state
@@ -1047,7 +1028,7 @@ async function logout() {
   try {
     await fetch("/api/logout", {
       method: "POST",
-      credentials: "include"
+      credentials: "include",
     });
   } finally {
     tokenStore.clear();
@@ -1063,9 +1044,9 @@ async function logout() {
 
 A production logout must invalidate the server-side session, expire the browser cookie, and clear client-side user data. For an OIDC application, consider the provider's logout or end-session mechanism as well.
 
-Clearing a cookie only in the browser does not invalidate a copied session identifier. Server-side invalidation is essential. 
+Clearing a cookie only in the browser does not invalidate a copied session identifier. Server-side invalidation is essential.
 
-[image](https://www.google.com/s2/favicons?domain=https://cheatsheetseries.owasp.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://cheatsheetseries.owasp.org&sz=32)
 
 OWASP Cheat Sheet Series+1
 
@@ -1123,9 +1104,9 @@ The `__Host-` prefix requires Secure, Path=/, and no Domain attribute.
 
 For cross-site cookie usage, `SameSite=None; Secure` may be required, together with explicit CSRF protections and careful CORS configuration.
 
-OWASP recommends Secure and HttpOnly attributes and deliberate SameSite configuration for session cookies. 
+OWASP recommends Secure and HttpOnly attributes and deliberate SameSite configuration for session cookies.
 
-[image](https://www.google.com/s2/favicons?domain=https://cheatsheetseries.owasp.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://cheatsheetseries.owasp.org&sz=32)
 
 OWASP Cheat Sheet Series
 
@@ -1236,7 +1217,7 @@ Authentication needs more than ordinary component testing.
 
 ### **Example: Protected route test**
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./AuthContext";
@@ -1250,20 +1231,17 @@ test("redirects unauthenticated users from protected pages", async () => {
           <Route path="/login" element={<h1>Login Page</h1>} />
 
           <Route element={<ProtectedRoute />}>
-            <Route
-              path="/dashboard"
-              element={<h1>Dashboard</h1>}
-            />
+            <Route path="/dashboard" element={<h1>Dashboard</h1>} />
           </Route>
         </Routes>
       </MemoryRouter>
-    </AuthProvider>
+    </AuthProvider>,
   );
 
   expect(
     await screen.findByRole("heading", {
-      name: "Login Page"
-    })
+      name: "Login Page",
+    }),
   ).toBeInTheDocument();
 });
 ```
@@ -1520,4 +1498,3 @@ Reset checklist
 **Senior developer takeaway:** Authentication is not simply a login page or JWT implementation. It is an end-to-end security architecture involving identity verification, token lifecycle, session management, authorization policies, backend enforcement, and security monitoring.
 
 **Next recommended topic:** React Routing Architecture — React Router, nested routes, dynamic routes, lazy loading, route guards, layouts, data loaders, navigation, and scalable routing in enterprise applications.
-

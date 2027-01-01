@@ -1,4 +1,4 @@
-```jsx
+```js
 //index.js
 import React, { Component } from "react";
 import styles from "./index.module.css";
@@ -242,8 +242,7 @@ The overall approach is good, but there are some important issues to fix before 
 
 I would keep the class component for an interview exercise if the goal is to understand legacy React code, but for a new component library, I would use a functional component.
 
-```jsx
-
+```js
 // Button.jsx
 
 import React from "react";
@@ -276,7 +275,7 @@ const Button = ({
       [disabledClassName]: disabled && disabledClassName,
       [styles.fullWidth]: fullWidth,
       [styles.loading]: loading,
-    }
+    },
   );
 
   const handleClick = (event) => {
@@ -342,7 +341,6 @@ Button.defaultProps = {
 };
 
 export default Button;
-
 ```
 
 ### **Why use **`...rest`**?**
@@ -352,7 +350,7 @@ It allows the reusable component to accept native button attributes without defi
 For example:
 
 ```html
-<Button
+<button
   label="Save"
   variant="primary"
   type="submit"
@@ -367,7 +365,6 @@ Be careful not to spread props after controlled properties such as `disabled`, `
 ## **3. Improved CSS Module**
 
 ```css
-
 /* Button.module.css */
 
 .button {
@@ -529,13 +526,11 @@ Be careful not to spread props after controlled properties such as `disabled`, `
     animation: none;
   }
 }
-
 ```
 
 ## **4. Usage examples**
 
-```jsx
-
+```js
 import Button from "./Button";
 
 function App() {
@@ -573,7 +568,6 @@ function App() {
 }
 
 export default App;
-
 ```
 
 ## **5. Important senior-level concepts**
@@ -594,10 +588,8 @@ This class can conflict with another `.button` class elsewhere.
 
 With CSS Modules:
 
-```jsx
-<button className={styles.button}>
-  Save
-</button>
+```js
+<button className={styles.button}>Save</button>
 ```
 
 The build system generates a locally scoped class name.
@@ -609,9 +601,7 @@ It makes conditional class handling easier.
 Without `classnames`:
 
 ```javascript
-const className =
-  styles.button +
-  (disabled ? " " + styles.disabled : "");
+const className = styles.button + (disabled ? " " + styles.disabled : "");
 ```
 
 With `classnames`:
@@ -629,12 +619,7 @@ It also supports conditional combinations and arrays of classes.
 This restricts the allowed values.
 
 ```javascript
-variant: PropTypes.oneOf([
-  "basic",
-  "primary",
-  "secondary",
-  "danger",
-])
+variant: PropTypes.oneOf(["basic", "primary", "secondary", "danger"]);
 ```
 
 It provides runtime development warnings when an unsupported variant is passed.
@@ -655,18 +640,14 @@ type ButtonVariant =
 
 Compare:
 
-```jsx
-<button className={styles.disabled}>
-  Save
-</button>
+```js
+<button className={styles.disabled}>Save</button>
 ```
 
 This only changes appearance.
 
 ```html
-<button disabled>
-  Save
-</button>
+<button disabled>Save</button>
 ```
 
 This actually prevents normal interaction, removes the button from the tab order, and exposes its disabled state to assistive technology.
@@ -735,12 +716,8 @@ A screen reader may announce this simply as "button" without explaining its purp
 
 Solution:
 
-```jsx
-<button
-  type="button"
-  aria-label="Delete customer"
-  onClick={handleDelete}
->
+```js
+<button type="button" aria-label="Delete customer" onClick={handleDelete}>
   <TrashIcon aria-hidden="true" />
 </button>
 ```
@@ -767,7 +744,7 @@ For a reusable component:
 
 Solution:
 
-```jsx
+```js
 function PaymentForm() {
   const [loading, setLoading] = React.useState(false);
 
@@ -784,11 +761,7 @@ function PaymentForm() {
   };
 
   return (
-    <Button
-      loading={loading}
-      disabled={loading}
-      onClick={handlePayment}
-    >
+    <Button loading={loading} disabled={loading} onClick={handlePayment}>
       Submit Payment
     </Button>
   );
@@ -825,15 +798,11 @@ For important operations such as payments, use backend idempotency keys and appr
 
 Incorrect:
 
-```jsx
+```js
 <form onSubmit={handleSubmit}>
-  <button onClick={handleCancel}>
-    Cancel
-  </button>
+  <button onClick={handleCancel}>Cancel</button>
 
-  <button onClick={handleSubmit}>
-    Save
-  </button>
+  <button onClick={handleSubmit}>Save</button>
 </form>
 ```
 
@@ -841,19 +810,15 @@ The default button type is `submit`, so Cancel can accidentally submit the form.
 
 Correct:
 
-```jsx
+```js
 <form onSubmit={handleSubmit}>
   <button type="button" onClick={handleCancel}>
     Cancel
   </button>
 
-  <button type="submit">
-    Save
-  </button>
+  <button type="submit">Save</button>
 
-  <button type="reset">
-    Reset
-  </button>
+  <button type="reset">Reset</button>
 </form>
 ```
 
@@ -873,18 +838,14 @@ Button.defaultProps = {
 
 Incorrect:
 
-```jsx
-<button onClick={() => navigate("/profile")}>
-  View Profile
-</button>
+```js
+<button onClick={() => navigate("/profile")}>View Profile</button>
 ```
 
 Better:
 
 ```html
-<a href="/profile">
-  View Profile
-</a>
+<a href="/profile"> View Profile </a>
 ```
 
 For React Router:
@@ -892,9 +853,7 @@ For React Router:
 ```javascript
 import { Link } from "react-router-dom";
 
-<Link to="/profile">
-  View Profile
-</Link>
+<Link to="/profile">View Profile</Link>;
 ```
 
 Why?
@@ -916,10 +875,8 @@ A link should not be made to look disabled using only CSS if navigation must be 
 
 Incorrect:
 
-```jsx
-<button className={disabled ? "disabled" : ""}>
-  Save
-</button>
+```js
+<button className={disabled ? "disabled" : ""}>Save</button>
 ```
 
 This button still receives interaction.
@@ -927,9 +884,7 @@ This button still receives interaction.
 Correct:
 
 ```html
-<button disabled={disabled}>
-  Save
-</button>
+<button disabled="{disabled}">Save</button>
 ```
 
 For custom interactive elements, additional logic may be required, but prefer native buttons whenever possible.
@@ -1009,17 +964,11 @@ export const BUTTON_SIZES = {
 Usage:
 
 ```html
-<Button variant={BUTTON_VARIANTS.PRIMARY}>
-  Save
-</Button>
+<button variant="{BUTTON_VARIANTS.PRIMARY}">Save</button>
 
-<Button variant={BUTTON_VARIANTS.DANGER}>
-  Delete
-</Button>
+<button variant="{BUTTON_VARIANTS.DANGER}">Delete</button>
 
-<Button size={BUTTON_SIZES.LARGE}>
-  Continue
-</Button>
+<button size="{BUTTON_SIZES.LARGE}">Continue</button>
 ```
 
 You can also centralize design tokens:

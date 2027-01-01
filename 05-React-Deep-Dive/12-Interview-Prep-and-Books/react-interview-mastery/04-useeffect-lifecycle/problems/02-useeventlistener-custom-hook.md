@@ -18,7 +18,7 @@ Same latest-ref pattern as `useInterval`: store `handler` in a ref, updated ever
 
 ## Solution
 
-```jsx
+```js
 function useEventListener(eventName, handler, target) {
   const handlerRef = React.useRef(handler);
 
@@ -29,7 +29,8 @@ function useEventListener(eventName, handler, target) {
 
   React.useEffect(() => {
     // Resolve the actual DOM node: a ref object, a raw node, or default to window.
-    const resolvedTarget = target && 'current' in target ? target.current : target ?? window;
+    const resolvedTarget =
+      target && "current" in target ? target.current : (target ?? window);
 
     if (!resolvedTarget || !resolvedTarget.addEventListener) {
       return; // nothing to attach to yet (e.g. ref not mounted) — effect re-runs when target changes
@@ -48,24 +49,36 @@ function useEventListener(eventName, handler, target) {
 function MousePosition() {
   const [pos, setPos] = React.useState({ x: 0, y: 0 });
 
-  useEventListener('mousemove', (e) => {
+  useEventListener("mousemove", (e) => {
     setPos({ x: e.clientX, y: e.clientY }); // fresh closure every render, no problem
   });
 
-  return <p>Mouse: {pos.x}, {pos.y}</p>;
+  return (
+    <p>
+      Mouse: {pos.x}, {pos.y}
+    </p>
+  );
 }
 
 // --- usage 2: listening on a specific element via ref ---
 function ClickOutsideBox({ onOutsideClick }) {
   const boxRef = React.useRef(null);
 
-  useEventListener('mousedown', (e) => {
-    if (boxRef.current && !boxRef.current.contains(e.target)) {
-      onOutsideClick();
-    }
-  }, document); // listen on the whole document to detect outside clicks
+  useEventListener(
+    "mousedown",
+    (e) => {
+      if (boxRef.current && !boxRef.current.contains(e.target)) {
+        onOutsideClick();
+      }
+    },
+    document,
+  ); // listen on the whole document to detect outside clicks
 
-  return <div ref={boxRef} className="box">Click outside me</div>;
+  return (
+    <div ref={boxRef} className="box">
+      Click outside me
+    </div>
+  );
 }
 
 // --- verification (conceptual) ---
@@ -77,4 +90,4 @@ function ClickOutsideBox({ onOutsideClick }) {
 
 **Why this works:** Resolving `target` once per effect run (unwrapping a ref via `'current' in target`) lets the same hook support both `window`/plain DOM nodes and React refs without the caller needing to branch. As with `useInterval`, decoupling "track latest handler" (no deps, runs every render) from "manage the listener" (`[eventName, target]` deps only) means the listener's actual `addEventListener`/`removeEventListener` calls only happen when they structurally need to — not every time the caller's inline handler closure changes identity, which would otherwise mean removing and re-adding a listener on every single render.
 
-**Known limitation:** this version resolves `target.current` only inside the effect at the time it runs — if a ref's `.current` becomes non-null *after* this effect already ran and bailed out early (e.g., attaching to a conditionally-rendered element mounted later without a `target`/`eventName` change to re-trigger the effect), the listener won't retroactively attach. A more robust version would accept a `deps` array to force re-evaluation, or use a callback-ref pattern instead of a plain ref to react to the DOM node itself changing.
+**Known limitation:** this version resolves `target.current` only inside the effect at the time it runs — if a ref's `.current` becomes non-null _after_ this effect already ran and bailed out early (e.g., attaching to a conditionally-rendered element mounted later without a `target`/`eventName` change to re-trigger the effect), the listener won't retroactively attach. A more robust version would accept a `deps` array to force re-evaluation, or use a callback-ref pattern instead of a plain ref to react to the DOM node itself changing.

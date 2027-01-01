@@ -1,6 +1,6 @@
 # Optimistic Update With Rollback on Failure
 
-```jsx
+```js
 function LikeButton({ postId, initialLiked }) {
   const [liked, setLiked] = useState(initialLiked);
 

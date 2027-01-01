@@ -37,7 +37,7 @@ Without `useMemo`, filtering and sorting run again on every parent render.
 
 ### **Without useMemo**
 
-```jsx
+```js
 import { useState } from "react";
 
 function ProductDashboard({ products }) {
@@ -45,10 +45,8 @@ function ProductDashboard({ products }) {
   const [text, setText] = useState("");
 
   const filteredProducts = products
-    .filter(product =>
-      product.name.toLowerCase().includes(
-        search.toLowerCase()
-      )
+    .filter((product) =>
+      product.name.toLowerCase().includes(search.toLowerCase()),
     )
     .sort((a, b) => a.price - b.price);
 
@@ -56,13 +54,13 @@ function ProductDashboard({ products }) {
     <>
       <input
         value={text}
-        onChange={e => setText(e.target.value)}
+        onChange={(e) => setText(e.target.value)}
         placeholder="Enter notes"
       />
 
       <input
         value={search}
-        onChange={e => setSearch(e.target.value)}
+        onChange={(e) => setSearch(e.target.value)}
         placeholder="Search products"
       />
 
@@ -76,7 +74,7 @@ Typing into the notes input causes the component to render again and repeats the
 
 ### **With useMemo**
 
-```jsx
+```js
 import { useMemo, useState } from "react";
 
 function ProductDashboard({ products }) {
@@ -87,10 +85,8 @@ function ProductDashboard({ products }) {
     console.log("Filtering products");
 
     return products
-      .filter(product =>
-        product.name.toLowerCase().includes(
-          search.toLowerCase()
-        )
+      .filter((product) =>
+        product.name.toLowerCase().includes(search.toLowerCase()),
       )
       .sort((a, b) => a.price - b.price);
   }, [products, search]);
@@ -99,13 +95,13 @@ function ProductDashboard({ products }) {
     <>
       <input
         value={text}
-        onChange={e => setText(e.target.value)}
+        onChange={(e) => setText(e.target.value)}
         placeholder="Enter notes"
       />
 
       <input
         value={search}
-        onChange={e => setSearch(e.target.value)}
+        onChange={(e) => setSearch(e.target.value)}
         placeholder="Search products"
       />
 
@@ -132,7 +128,7 @@ Consider a parent passing an event handler to a child.
 
 Without `useCallback`:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -142,9 +138,7 @@ function Parent() {
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>
 
       <Child onClick={handleClick} />
     </>
@@ -165,7 +159,7 @@ console.log(first === second); // false
 
 ### **With useCallback**
 
-```jsx
+```js
 import { useCallback, useState } from "react";
 
 function Parent() {
@@ -177,9 +171,7 @@ function Parent() {
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>
 
       <Child onClick={handleClick} />
     </>
@@ -199,23 +191,19 @@ Also, `useCallback` does not automatically prevent a child from rendering. It is
 
 `React.memo` is a higher-order component that creates a memoized version of a component.
 
-```jsx
+```js
 import React from "react";
 
 const Child = React.memo(({ onClick }) => {
   console.log("Child rendered");
 
-  return (
-    <button onClick={onClick}>
-      Click Child
-    </button>
-  );
+  return <button onClick={onClick}>Click Child</button>;
 });
 ```
 
 Parent:
 
-```jsx
+```js
 import { useCallback, useState } from "react";
 
 function Parent() {
@@ -229,9 +217,7 @@ function Parent() {
     <>
       <p>Count: {count}</p>
 
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
 
       <Child onClick={handleClick} />
     </>
@@ -260,10 +246,13 @@ A new object is created every render. Therefore, the props are not shallowly equ
 
 A better approach:
 
-```jsx
-const user = useMemo(() => ({
-  name: "John"
-}), []);
+```js
+const user = useMemo(
+  () => ({
+    name: "John",
+  }),
+  [],
+);
 
 return <Child user={user} />;
 ```
@@ -271,4 +260,3 @@ return <Child user={user} />;
 Or define a stable object outside the component if it does not depend on component state or props.
 
 **Another important interview point:** `React.memo` does not prevent a component from rendering when its own state changes or when a context it consumes changes.
-

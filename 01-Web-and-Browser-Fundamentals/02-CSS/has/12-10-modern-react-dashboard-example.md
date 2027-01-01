@@ -2,15 +2,11 @@
 
 ### JSX
 
-```jsx
+```js
 <div className="widget">
-  <input
-    type="checkbox"
-  />
+  <input type="checkbox" />
 
-  <div className="content">
-    Dashboard Widget
-  </div>
+  <div className="content">Dashboard Widget</div>
 </div>
 ```
 
@@ -22,13 +18,10 @@
   border: 1px solid #ddd;
 }
 
-.widget:has(
-  input:checked
-) {
+.widget:has(input:checked) {
   border-color: green;
   background: #f0fdf4;
 }
 ```
 
-***
-
+---

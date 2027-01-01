@@ -1,8 +1,8 @@
 # Output-Based: Inline `onClick` in `.map()` Defeats memo for Every Row
 
-```jsx
+```js
 const Row = React.memo(({ id, onClick }) => {
-  console.log('Row', id);
+  console.log("Row", id);
   return <li onClick={onClick}>{id}</li>;
 });
 function List() {
@@ -10,7 +10,7 @@ function List() {
   const [selected, setSelected] = useState(null);
   return (
     <ul>
-      {items.map(id => (
+      {items.map((id) => (
         <Row key={id} id={id} onClick={() => setSelected(id)} />
       ))}
     </ul>

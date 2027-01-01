@@ -1,10 +1,14 @@
 # Problem 2: Implement `useFetch(url)` With Loading/Error/Data State and Abort-on-Unmount
 
-```jsx
-import { useState, useEffect } from 'react';
+```js
+import { useState, useEffect } from "react";
 
 function useFetch(url) {
-  const [state, setState] = useState({ data: null, loading: true, error: null });
+  const [state, setState] = useState({
+    data: null,
+    loading: true,
+    error: null,
+  });
 
   useEffect(() => {
     if (!url) {
@@ -26,7 +30,7 @@ function useFetch(url) {
       .catch((error) => {
         // AbortError fires when we cancel on purpose (unmount or url change) —
         // it's not a real failure, so don't surface it as one.
-        if (error.name !== 'AbortError') {
+        if (error.name !== "AbortError") {
           setState({ data: null, loading: false, error });
         }
       });
@@ -54,13 +58,13 @@ function UserProfile({ userId }) {
 Two scenarios this protects against:
 
 1. **Component unmounts while the request is in flight** (e.g., the user navigates away). Without `controller.abort()` in the cleanup, the fetch would still resolve later and call `setState` on an unmounted component — wasted work, and in React versions/setups that warn about it, a console warning about updating state on an unmounted component.
-2. **`url` changes before the previous request resolves** (e.g., `userId` prop changes quickly). The cleanup fires for the *previous* effect before the new one runs, aborting the stale request. Combined with the `AbortError` check in `.catch`, this guarantees a slower, earlier response can never overwrite a faster, later one — a classic fetch race condition.
+2. **`url` changes before the previous request resolves** (e.g., `userId` prop changes quickly). The cleanup fires for the _previous_ effect before the new one runs, aborting the stale request. Combined with the `AbortError` check in `.catch`, this guarantees a slower, earlier response can never overwrite a faster, later one — a classic fetch race condition.
 
 ## Composing with `useDebounce`
 
 `useFetch` composes cleanly with `useDebounce` (see `theory/03-real-custom-hook-implementations.md` and `snippets/05-composing-usedebouncedfetch.md`) to build a debounced search-as-you-type experience without duplicating any fetch logic:
 
-```jsx
+```js
 function useDebouncedFetch(url, delay = 300) {
   const debouncedUrl = useDebounce(url, delay);
   return useFetch(debouncedUrl);

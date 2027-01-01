@@ -1,7 +1,7 @@
 ```js
-const rowsEl = document.querySelector('#rows');
-const columnsEl = document.querySelector('#columns');
-const tableBodyEl = document.querySelector('.table-body');
+const rowsEl = document.querySelector("#rows");
+const columnsEl = document.querySelector("#columns");
+const tableBodyEl = document.querySelector(".table-body");
 
 let rows = +rowsEl.value;
 let columns = +columnsEl.value;
@@ -33,11 +33,11 @@ function generateTable(rows, columns) {
   const fragment = document.createDocumentFragment();
 
   for (let i = 0; i < rows; i++) {
-    const row = document.createElement('tr');
+    const row = document.createElement("tr");
     for (let j = 0; j < columns; j++) {
-      const cell = document.createElement('td');
+      const cell = document.createElement("td");
       cell.textContent = matrix[i][j];
-      cell.classList.add('cell');
+      cell.classList.add("cell");
       row.appendChild(cell);
     }
     fragment.appendChild(row);
@@ -50,20 +50,17 @@ function updateTable() {
   tableBodyEl.replaceChildren(generateTable(rows, columns));
 }
 
-rowsEl.addEventListener('change', () => {
+rowsEl.addEventListener("change", () => {
   rows = +rowsEl.value;
   updateTable();
 });
 
-columnsEl.addEventListener('change', () => {
+columnsEl.addEventListener("change", () => {
   columns = +columnsEl.value;
   updateTable();
 });
 
 updateTable();
-
-
-
 ```
 
 # **React interview preparation: Zigzag Matrix Generator**
@@ -154,15 +151,11 @@ In React:
 - JSX renders the table.
 - Controlled inputs replace direct DOM event listeners.
 
-```jsx
-
+```js
 import React, { useMemo, useState } from "react";
 
 function createMatrix(rows, columns) {
-  const matrix = Array.from(
-    { length: rows },
-    () => Array(columns).fill(0)
-  );
+  const matrix = Array.from({ length: rows }, () => Array(columns).fill(0));
 
   let count = 1;
   let direction = 1;
@@ -170,10 +163,7 @@ function createMatrix(rows, columns) {
   let columnIndex = 0;
 
   while (columnIndex < columns) {
-    while (
-      rowIndex >= 0 &&
-      rowIndex < rows
-    ) {
+    while (rowIndex >= 0 && rowIndex < rows) {
       matrix[rowIndex][columnIndex] = count++;
 
       rowIndex += direction;
@@ -207,9 +197,7 @@ export default function ZigzagMatrix() {
             min="1"
             max="100"
             value={rows}
-            onChange={event =>
-              setRows(Number(event.target.value))
-            }
+            onChange={(event) => setRows(Number(event.target.value))}
           />
         </label>
 
@@ -220,9 +208,7 @@ export default function ZigzagMatrix() {
             min="1"
             max="100"
             value={columns}
-            onChange={event =>
-              setColumns(Number(event.target.value))
-            }
+            onChange={(event) => setColumns(Number(event.target.value))}
           />
         </label>
       </div>
@@ -232,9 +218,7 @@ export default function ZigzagMatrix() {
           {matrix.map((row, rowIndex) => (
             <tr key={rowIndex}>
               {row.map((value, columnIndex) => (
-                <td key={columnIndex}>
-                  {value}
-                </td>
+                <td key={columnIndex}>{value}</td>
               ))}
             </tr>
           ))}
@@ -243,13 +227,11 @@ export default function ZigzagMatrix() {
     </div>
   );
 }
-
 ```
 
 ### **CSS**
 
 ```css
-
 .controls {
   display: flex;
   gap: 16px;
@@ -273,7 +255,6 @@ export default function ZigzagMatrix() {
   text-align: center;
   font-weight: 600;
 }
-
 ```
 
 ## **4. Important React concepts tested**
@@ -283,10 +264,7 @@ export default function ZigzagMatrix() {
 The matrix is derived from `rows` and `columns`.
 
 ```javascript
-const matrix = useMemo(
-  () => createMatrix(rows, columns),
-  [rows, columns]
-);
+const matrix = useMemo(() => createMatrix(rows, columns), [rows, columns]);
 ```
 
 It avoids recalculating the matrix on unrelated renders. For small matrices, it is optional; use it when computation or profiling justifies it.
@@ -298,8 +276,9 @@ React owns the row and column values. The displayed input values always reflect 
 **Why use stable keys?**
 
 ```html
-<tr key={rowIndex}>
-  <td key={columnIndex}>
+<tr key="{rowIndex}">
+  <td key="{columnIndex}"></td>
+</tr>
 ```
 
 These indexes are acceptable for this particular generated matrix because positions have fixed identities during a render. If rows or columns become reorderable entities, use stable IDs instead.
@@ -324,11 +303,7 @@ Validate before generating the matrix.
 
 ```javascript
 function isValidDimension(value) {
-  return (
-    Number.isInteger(value) &&
-    value >= 1 &&
-    value <= 100
-  );
+  return Number.isInteger(value) && value >= 1 && value <= 100;
 }
 ```
 

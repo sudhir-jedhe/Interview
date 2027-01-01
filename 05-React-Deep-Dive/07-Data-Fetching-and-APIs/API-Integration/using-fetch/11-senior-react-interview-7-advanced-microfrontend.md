@@ -6,9 +6,9 @@ These are important senior-level follow-up questions because they test productio
 
 **Scenario:**
 
-* Customer Profile uses React 18.
-* Payments uses React 19.
-* Both are loaded inside the same Banking Shell.
+- Customer Profile uses React 18.
+- Payments uses React 19.
+- Both are loaded inside the same Banking Shell.
 
 ### **Problem**
 
@@ -16,10 +16,10 @@ If both applications share the same React runtime incorrectly, compatibility iss
 
 For example:
 
-* Invalid hook call errors.
-* React and React DOM version mismatches.
-* Runtime rendering problems.
-* Shared dependency resolution conflicts.
+- Invalid hook call errors.
+- React and React DOM version mismatches.
+- Runtime rendering problems.
+- Shared dependency resolution conflicts.
 
 ### **Solution**
 
@@ -51,9 +51,9 @@ This helps prevent incompatible dependency versions from being silently accepted
 
 If Payments absolutely requires React 19 while the shell uses React 18, I would consider:
 
-* Web Components with Shadow DOM.
-* An iframe.
-* A separately mounted application with its own React runtime.
+- Web Components with Shadow DOM.
+- An iframe.
+- A separately mounted application with its own React runtime.
 
 The application would communicate through an explicit interface instead of sharing React components or hooks.
 
@@ -89,10 +89,10 @@ If I pass tokens directly to every microfrontend:
 
 There are risks:
 
-* Tokens can be exposed through component props.
-* Microfrontends may accidentally log tokens.
-* Multiple applications may implement token refresh differently.
-* Refresh-token handling becomes difficult to control.
+- Tokens can be exposed through component props.
+- Microfrontends may accidentally log tokens.
+- Multiple applications may implement token refresh differently.
+- Refresh-token handling becomes difficult to control.
 
 ### **Solution: Centralized authentication service**
 
@@ -122,7 +122,7 @@ const authService = {
 
   hasPermission(permission) {},
 
-  logout() {}
+  logout() {},
 };
 ```
 
@@ -183,18 +183,16 @@ I would also implement CSRF protection for cookie-authenticated state-changing r
 The Banking Shell loads Payments using:
 
 ```javascript
-const Payments = React.lazy(
-  () => import("payments/PaymentsApp")
-);
+const Payments = React.lazy(() => import("payments/PaymentsApp"));
 ```
 
 But the remote entry file is unavailable because:
 
-* CDN outage.
-* Deployment issue.
-* Network failure.
-* Incorrect remote URL.
-* Version mismatch.
+- CDN outage.
+- Deployment issue.
+- Network failure.
+- Incorrect remote URL.
+- Version mismatch.
 
 ### **Problem**
 
@@ -229,10 +227,7 @@ class RemoteErrorBoundary extends React.Component {
   render() {
     if (this.state.failed) {
       return (
-        <div>
-          Payments is temporarily unavailable.
-          Please try again later.
-        </div>
+        <div>Payments is temporarily unavailable. Please try again later.</div>
       );
     }
 
@@ -302,10 +297,7 @@ I want to avoid making duplicate requests.
 I would create the QueryClient in the Banking Shell and share the same runtime instance with compatible microfrontends.
 
 ```javascript
-import {
-  QueryClient,
-  QueryClientProvider
-} from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const queryClient = new QueryClient();
 
@@ -348,14 +340,12 @@ export function useCustomer(customerId) {
     queryKey: ["customer", customerId],
 
     queryFn: async () => {
-      const response = await apiClient.get(
-        `/customers/${customerId}`
-      );
+      const response = await apiClient.get(`/customers/${customerId}`);
 
       return response.data;
     },
 
-    staleTime: 60000
+    staleTime: 60000,
   });
 }
 ```
@@ -382,12 +372,12 @@ React Query can share the cached response and deduplicate simultaneous in-flight
 
 ### **Important production considerations**
 
-* Use the same QueryClient instance.
-* Use compatible React Query versions.
-* Establish consistent query-key conventions.
-* Configure cache invalidation centrally.
-* Clear sensitive cached data on logout.
-* Avoid exposing one customer's data to another customer.
+- Use the same QueryClient instance.
+- Use compatible React Query versions.
+- Establish consistent query-key conventions.
+- Configure cache invalidation centrally.
+- Clear sensitive cached data on logout.
+- Avoid exposing one customer's data to another customer.
 
 **What if the microfrontends are completely independent applications?**
 
@@ -395,10 +385,10 @@ Then I would not assume they share memory.
 
 Each application has its own JavaScript runtime and cache. I would consider:
 
-* A BFF to reduce duplicate backend work.
-* BroadcastChannel for cross-tab notifications.
-* Server-side caching.
-* Explicit cache synchronization events.
+- A BFF to reduce duplicate backend work.
+- BroadcastChannel for cross-tab notifications.
+- Server-side caching.
+- Explicit cache synchronization events.
 
 Interview takeaway
 
@@ -411,10 +401,7 @@ Sharing the React Query package is not the same as sharing the QueryClient insta
 Payments registers an event listener:
 
 ```javascript
-window.addEventListener(
-  "customer:updated",
-  handleCustomerUpdate
-);
+window.addEventListener("customer:updated", handleCustomerUpdate);
 ```
 
 The user navigates away from Payments.
@@ -427,15 +414,15 @@ If the user repeatedly opens Payments, multiple listeners may accumulate.
 
 This can cause:
 
-* Duplicate event processing.
-* Unexpected state updates.
-* Increased memory usage.
-* Performance degradation.
-* Updates after component unmounting.
+- Duplicate event processing.
+- Unexpected state updates.
+- Increased memory usage.
+- Performance degradation.
+- Updates after component unmounting.
 
 ### **Solution: Cleanup using useEffect**
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function PaymentsApp() {
@@ -444,16 +431,10 @@ function PaymentsApp() {
       console.log(event.detail);
     };
 
-    window.addEventListener(
-      "customer:updated",
-      handleCustomerUpdate
-    );
+    window.addEventListener("customer:updated", handleCustomerUpdate);
 
     return () => {
-      window.removeEventListener(
-        "customer:updated",
-        handleCustomerUpdate
-      );
+      window.removeEventListener("customer:updated", handleCustomerUpdate);
     };
   }, []);
 
@@ -480,11 +461,9 @@ For example, an AbortController can also simplify event-listener cleanup:
 useEffect(() => {
   const controller = new AbortController();
 
-  window.addEventListener(
-    "customer:updated",
-    handleCustomerUpdate,
-    { signal: controller.signal }
-  );
+  window.addEventListener("customer:updated", handleCustomerUpdate, {
+    signal: controller.signal,
+  });
 
   return () => {
     controller.abort();
@@ -552,18 +531,18 @@ Communication should use validated `postMessage` contracts:
 iframe.contentWindow.postMessage(
   {
     type: "PAYMENT_COMPLETED",
-    paymentId: "PAY123"
+    paymentId: "PAY123",
   },
-  "https://payments.bank.com"
+  "https://payments.bank.com",
 );
 ```
 
 The receiver should validate:
 
-* `event.origin`
-* `event.source`
-* Message structure
-* Allowed message types
+- `event.origin`
+- `event.source`
+- Message structure
+- Allowed message types
 
 Never trust a payment-completed message as proof that a payment succeeded. The backend must verify the transaction independently.
 
@@ -605,15 +584,10 @@ The shell or deployment platform assigns a user to a release cohort.
 For example:
 
 ```javascript
-function selectPaymentsVersion(
-  userId,
-  canaryPercentage
-) {
+function selectPaymentsVersion(userId, canaryPercentage) {
   const hash = stableHash(userId) % 100;
 
-  return hash < canaryPercentage
-    ? "canary"
-    : "stable";
+  return hash < canaryPercentage ? "canary" : "stable";
 }
 ```
 
@@ -626,18 +600,23 @@ Using a stable user assignment ensures that the same customer does not randomly 
 1. **Deploy version 2.0**
 
    Publish the new remote to a versioned CDN path without changing the stable release.
+
 2. **Internal testing**
 
    Route employees and QA users to version 2.0.
+
 3. **10% canary**
 
    Route a controlled group of customers to version 2.0.
+
 4. **Monitor production metrics**
 
    Monitor JavaScript errors, remote load failures, API failures, latency and business-critical payment metrics.
+
 5. **Gradual rollout**
 
    Increase to 25%, 50%, and finally 100% if release health remains acceptable.
+
 6. **Rollback if necessary**
 
    Change the manifest back to version 1.0.
@@ -668,14 +647,13 @@ The shell loads the previously approved version for new sessions or page loads.
 
 ### **Important production considerations**
 
-* Keep previous remote versions available.
-* Use immutable, versioned CDN assets.
-* Use cache-controlled manifests so rollback propagates promptly.
-* Monitor canary and stable cohorts separately.
-* Define automatic rollback thresholds.
-* Ensure API contracts remain backward-compatible.
-* Do not roll back database changes blindly; use backward-compatible schema migrations.
-* Treat in-progress payments carefully: a frontend rollback must never repeat or reverse a financial operation.
+- Keep previous remote versions available.
+- Use immutable, versioned CDN assets.
+- Use cache-controlled manifests so rollback propagates promptly.
+- Monitor canary and stable cohorts separately.
+- Define automatic rollback thresholds.
+- Ensure API contracts remain backward-compatible.
+- Do not roll back database changes blindly; use backward-compatible schema migrations.
+- Treat in-progress payments carefully: a frontend rollback must never repeat or reverse a financial operation.
 
 **Interview takeaway:** Canary deployment reduces release risk by exposing a new remote to a controlled user group before full rollout.
-

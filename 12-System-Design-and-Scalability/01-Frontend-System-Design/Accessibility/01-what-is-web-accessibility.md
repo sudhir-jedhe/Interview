@@ -46,45 +46,40 @@ Implementing web accessibility in modern front-end architecture relies on severa
 
 Using native HTML elements provides built-in accessibility behavior out-of-the-box:
 
-* Use `<button>` instead of `<div onClick={...}>` (buttons are natively keyboard-accessible and announced correctly by screen readers).
-* Use structural landmarks like `<header>`, `<nav>`, `<main>`, `<aside>`, and `<footer>` so screen reader users can jump directly to key sections.
+- Use `<button>` instead of `<div onClick={...}>` (buttons are natively keyboard-accessible and announced correctly by screen readers).
+- Use structural landmarks like `<header>`, `<nav>`, `<main>`, `<aside>`, and `<footer>` so screen reader users can jump directly to key sections.
 
 ### B. Keyboard Navigation & Visible Focus
 
-* Ensure every interactive element (links, buttons, form fields, modals) can be navigated using the `Tab`, `Shift + Tab`, `Enter`, and `Space` keys.
-* Never remove focus rings using CSS (`outline: none`) without providing a visible focus indicator (`:focus-visible`).
+- Ensure every interactive element (links, buttons, form fields, modals) can be navigated using the `Tab`, `Shift + Tab`, `Enter`, and `Space` keys.
+- Never remove focus rings using CSS (`outline: none`) without providing a visible focus indicator (`:focus-visible`).
 
 ### C. Color Contrast & Visual Indicators
 
-* Text must meet minimum color contrast ratios against its background under WCAG standards ($\ge 4.5:1$ for normal text, $\ge 3:1$ for large text).
-* Never use color as the *only* indicator for state or information (e.g., an error input field should display a red border *and* an error icon or text message).
+- Text must meet minimum color contrast ratios against its background under WCAG standards ($\ge 4.5:1$ for normal text, $\ge 3:1$ for large text).
+- Never use color as the _only_ indicator for state or information (e.g., an error input field should display a red border _and_ an error icon or text message).
 
 ### D. Form Labels & Accessible Names
 
-* Form controls must be explicitly associated with readable labels using `<label htmlFor="email-input">` or `aria-label`.
-* Non-text elements like images must include descriptive text (`<img alt="Company logo" />`).
+- Form controls must be explicitly associated with readable labels using `<label htmlFor="email-input">` or `aria-label`.
+- Non-text elements like images must include descriptive text (`<img alt="Company logo" />`).
 
 ### E. Accessible Rich Internet Applications (ARIA)
 
 When custom, complex UI components are built (like custom accordions, tabs, or modals), native HTML may be insufficient. **ARIA attributes** communicate dynamic states and roles to screen readers:
 
-```tsx
+```js
 // Modal dialog with appropriate ARIA roles and states
-<div 
-  role="dialog" 
-  aria-modal="true" 
-  aria-labelledby="modal-title"
->
+<div role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <h2 id="modal-title">Terms of Service</h2>
   <button aria-label="Close modal">✕</button>
 </div>
-
 ```
 
 ---
 
 ## Why Web Accessibility Matters
 
-* **Human Rights & Inclusivity:** The web is a fundamental utility for education, employment, healthcare, commerce, and public services. Accessibility ensures equal opportunity for everyone.
-* **Legal & Regulatory Compliance:** Many jurisdictions enforce accessibility legally under laws such as the **Americans with Disabilities Act (ADA)** in the US, the **European Accessibility Act (EAA)** in the EU, and **Section 508**.
-* **Better Overall UX:** Accessible design benefits *all* users—improving usability on mobile screens, enhancing SEO indexing, and simplifying user interface flows.
+- **Human Rights & Inclusivity:** The web is a fundamental utility for education, employment, healthcare, commerce, and public services. Accessibility ensures equal opportunity for everyone.
+- **Legal & Regulatory Compliance:** Many jurisdictions enforce accessibility legally under laws such as the **Americans with Disabilities Act (ADA)** in the US, the **European Accessibility Act (EAA)** in the EU, and **Section 508**.
+- **Better Overall UX:** Accessible design benefits _all_ users—improving usability on mobile screens, enhancing SEO indexing, and simplifying user interface flows.

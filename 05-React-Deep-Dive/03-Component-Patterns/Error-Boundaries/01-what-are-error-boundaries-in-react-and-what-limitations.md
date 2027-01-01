@@ -11,7 +11,7 @@ A class component becomes an Error Boundary if it implements either (or both) of
 1. **`static getDerivedStateFromError(error)`**: Renders a fallback UI synchronously after an error is thrown in a descendant component.
 2. **`componentDidCatch(error, errorInfo)`**: Used for logging error details to external monitoring services (like Sentry, LogRocket, or Datadog).
 
-```tsx
+```js
 import React, { Component, ReactNode, ErrorInfo } from 'react';
 
 interface Props {
@@ -51,7 +51,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
 Wrap specific sections of your app so that an isolated component crash doesn't break the rest of the layout:
 
-```tsx
+```js
 export function App() {
   return (
     <Layout>
@@ -66,7 +66,6 @@ export function App() {
     </Layout>
   );
 }
-
 ```
 
 ---
@@ -79,18 +78,17 @@ While Error Boundaries are critical for app stability, **they do not catch error
 
 Error Boundaries only catch errors thrown during rendering and lifecycle phases. Errors inside event handlers (e.g., `onClick`, `onSubmit`) happen outside the render cycle.
 
-* **Why:** React does not need an Error Boundary to recover from event handler errors; the component tree is already rendered and stable.
-* **Solution:** Use standard JavaScript `try/catch` blocks inside event handlers.
+- **Why:** React does not need an Error Boundary to recover from event handler errors; the component tree is already rendered and stable.
+- **Solution:** Use standard JavaScript `try/catch` blocks inside event handlers.
 
-```tsx
+```js
 // ❌ Error Boundary WON'T catch this:
 function Button() {
   const handleClick = () => {
-    throw new Error('Crash!'); // Must be caught with try/catch inside handler
+    throw new Error("Crash!"); // Must be caught with try/catch inside handler
   };
   return <button onClick={handleClick}>Click Me</button>;
 }
-
 ```
 
 ---
@@ -99,17 +97,16 @@ function Button() {
 
 Errors occurring inside asynchronous callbacks (e.g., `setTimeout`, `requestAnimationFrame`, or raw Promises) bypass Error Boundaries.
 
-```tsx
+```js
 // ❌ Error Boundary WON'T catch this:
 useEffect(() => {
   setTimeout(() => {
-    throw new Error('Async crash!');
+    throw new Error("Async crash!");
   }, 1000);
 }, []);
-
 ```
 
-> **Note on React 19:** In React 19, if an uncaught error is thrown inside a **Transition** (`startTransition`, `useActionState`), React *will* forward that rejection to the nearest Error Boundary. However, raw `setTimeout` or untracked Promises still require manual error handling.
+> **Note on React 19:** In React 19, if an uncaught error is thrown inside a **Transition** (`startTransition`, `useActionState`), React _will_ forward that rejection to the nearest Error Boundary. However, raw `setTimeout` or untracked Promises still require manual error handling.
 
 ---
 
@@ -135,10 +132,10 @@ As of current React versions, Error Boundaries **must be Class Components**. The
 
 | Scenario                                    | Caught by Error Boundary? | Recommended Handling Strategy                     |
 | ------------------------------------------- | ------------------------- | ------------------------------------------------- |
-| **JSX Render phase errors**                 | ✅ **Yes**                 | Error Boundary fallback UI.                       |
-| **Lifecycle methods (`componentDidMount`)** | ✅ **Yes**                 | Error Boundary fallback UI.                       |
-| **Errors in Child Components**              | ✅ **Yes**                 | Error Boundary fallback UI.                       |
-| **Event Handlers (`onClick`)**              | ❌ **No**                  | Use `try / catch` blocks.                         |
-| **Async Callbacks (`setTimeout`)**          | ❌ **No**                  | Use `try / catch` or Promise `.catch()`.          |
-| **React 19 Actions / Transitions**          | ✅ **Yes**                 | Error Boundary (or `useActionState` error state). |
-| **Server-Side Rendering (SSR)**             | ❌ **No**                  | Server `try / catch` / HTTP error status pages.   |
+| **JSX Render phase errors**                 | ✅ **Yes**                | Error Boundary fallback UI.                       |
+| **Lifecycle methods (`componentDidMount`)** | ✅ **Yes**                | Error Boundary fallback UI.                       |
+| **Errors in Child Components**              | ✅ **Yes**                | Error Boundary fallback UI.                       |
+| **Event Handlers (`onClick`)**              | ❌ **No**                 | Use `try / catch` blocks.                         |
+| **Async Callbacks (`setTimeout`)**          | ❌ **No**                 | Use `try / catch` or Promise `.catch()`.          |
+| **React 19 Actions / Transitions**          | ✅ **Yes**                | Error Boundary (or `useActionState` error state). |
+| **Server-Side Rendering (SSR)**             | ❌ **No**                 | Server `try / catch` / HTTP error status pages.   |

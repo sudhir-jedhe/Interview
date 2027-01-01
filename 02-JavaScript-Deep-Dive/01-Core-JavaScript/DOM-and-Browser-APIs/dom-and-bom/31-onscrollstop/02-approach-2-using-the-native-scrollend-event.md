@@ -4,11 +4,11 @@
 
 Modern browsers (Chrome, Edge, Firefox, Safari 17+) now natively support the `scrollend` event. Since React doesn't yet have an `onScrollEnd` prop in synthetic events, you can attach an event listener directly using a React `ref`.
 
-```tsx
+```js
 import React, { useEffect, useRef, useState } from "react";
 
 export function NativeScrollEndExample() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const containerRef = (useRef < HTMLDivElement) | (null > null);
   const [scrollStatus, setScrollStatus] = useState("Idle");
 
   useEffect(() => {

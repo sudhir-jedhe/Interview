@@ -10,18 +10,18 @@
 
 ✅ Survey questions
 
-***
+---
 
 ### Use ARIA Grouping Only When Necessary
 
-```jsx
-role="group"
-aria-labelledby
+```js
+role = "group";
+aria - labelledby;
 ```
 
 Use when HTML structure doesn't allow `fieldset`.
 
-***
+---
 
 ### Use `<optgroup>` For
 
@@ -29,5 +29,4 @@ Use when HTML structure doesn't allow `fieldset`.
 
 ✅ Large select lists
 
-***
-
+---

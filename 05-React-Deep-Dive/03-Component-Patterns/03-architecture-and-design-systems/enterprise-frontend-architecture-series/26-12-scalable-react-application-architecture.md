@@ -175,10 +175,8 @@ A server-state library can manage these concerns more effectively than manually 
 
 A scalable route setup can separate route definitions by feature.
 
-```jsx
-import {
-  createBrowserRouter
-} from "react-router-dom";
+```js
+import { createBrowserRouter } from "react-router-dom";
 
 import AppLayout from "./AppLayout";
 
@@ -193,18 +191,18 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Dashboard />
+        element: <Dashboard />,
       },
       {
         path: "payments",
-        element: <Payments />
+        element: <Payments />,
       },
       {
         path: "accounts",
-        element: <Accounts />
-      }
-    ]
-  }
+        element: <Accounts />,
+      },
+    ],
+  },
 ]);
 ```
 
@@ -237,4 +235,3 @@ import { usePayments } from "@/features/payments/hooks/internal/usePayments";
 ```
 
 This helps maintain feature boundaries and makes future refactoring easier.
-

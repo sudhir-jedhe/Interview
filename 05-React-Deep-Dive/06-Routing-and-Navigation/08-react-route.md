@@ -24,7 +24,7 @@ Let's set up a basic React app with React Router to navigate between different "
 
 #### 1. **Create Components for Each Page**
 
-```jsx
+```js
 // HomePage.js
 import React from 'react';
 
@@ -57,14 +57,14 @@ export default ContactPage;
 
 Next, you'll use `BrowserRouter`, `Route`, and `Switch` to create the routing system.
 
-```jsx
+```js
 // App.js
-import React from 'react';
-import { BrowserRouter as Router, Route, Switch, Link } from 'react-router-dom';
+import React from "react";
+import { BrowserRouter as Router, Route, Switch, Link } from "react-router-dom";
 
-import HomePage from './HomePage';
-import AboutPage from './AboutPage';
-import ContactPage from './ContactPage';
+import HomePage from "./HomePage";
+import AboutPage from "./AboutPage";
+import ContactPage from "./ContactPage";
 
 const App = () => {
   return (
@@ -123,10 +123,10 @@ You can also create routes that are dynamic, meaning they change based on parame
 
 #### Example
 
-```jsx
+```js
 // ProfilePage.js
-import React from 'react';
-import { useParams } from 'react-router-dom';
+import React from "react";
+import { useParams } from "react-router-dom";
 
 const ProfilePage = () => {
   const { userId } = useParams(); // This will extract the userId from the URL
@@ -136,13 +136,13 @@ const ProfilePage = () => {
 export default ProfilePage;
 ```
 
-```jsx
+```js
 // App.js
-import React from 'react';
-import { BrowserRouter as Router, Route, Switch, Link } from 'react-router-dom';
+import React from "react";
+import { BrowserRouter as Router, Route, Switch, Link } from "react-router-dom";
 
-import HomePage from './HomePage';
-import ProfilePage from './ProfilePage';
+import HomePage from "./HomePage";
+import ProfilePage from "./ProfilePage";
 
 const App = () => {
   return (
@@ -184,15 +184,15 @@ export default App;
 
 If you want to display a "404 Page Not Found" when a user navigates to a URL that doesn't match any defined routes, you can add a fallback route at the end of your `Switch`.
 
-```jsx
+```js
 // App.js
-import React from 'react';
-import { BrowserRouter as Router, Route, Switch, Link } from 'react-router-dom';
+import React from "react";
+import { BrowserRouter as Router, Route, Switch, Link } from "react-router-dom";
 
-import HomePage from './HomePage';
-import AboutPage from './AboutPage';
-import ContactPage from './ContactPage';
-import NotFoundPage from './NotFoundPage'; // Create this page for 404
+import HomePage from "./HomePage";
+import AboutPage from "./AboutPage";
+import ContactPage from "./ContactPage";
+import NotFoundPage from "./NotFoundPage"; // Create this page for 404
 
 const App = () => {
   return (
@@ -216,7 +216,8 @@ const App = () => {
           <Route exact path="/" component={HomePage} />
           <Route path="/about" component={AboutPage} />
           <Route path="/contact" component={ContactPage} />
-          <Route component={NotFoundPage} /> {/* This will match for all non-defined routes */}
+          <Route component={NotFoundPage} />{" "}
+          {/* This will match for all non-defined routes */}
         </Switch>
       </div>
     </Router>

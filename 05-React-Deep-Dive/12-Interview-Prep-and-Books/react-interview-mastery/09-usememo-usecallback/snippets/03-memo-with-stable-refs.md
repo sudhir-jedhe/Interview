@@ -1,17 +1,21 @@
 # Snippet: React.memo Only Pays Off Paired With Stable Prop References
 
-```jsx
+```js
 const Row = React.memo(function Row({ label, onSelect }) {
-  console.log('Row render:', label);
+  console.log("Row render:", label);
   return <li onClick={onSelect}>{label}</li>;
 });
 
 function RowList({ items }) {
-  const handleSelect = useCallback((id) => console.log('selected', id), []);
+  const handleSelect = useCallback((id) => console.log("selected", id), []);
   return (
     <ul>
       {items.map((item) => (
-        <Row key={item.id} label={item.label} onSelect={() => handleSelect(item.id)} />
+        <Row
+          key={item.id}
+          label={item.label}
+          onSelect={() => handleSelect(item.id)}
+        />
       ))}
     </ul>
   );

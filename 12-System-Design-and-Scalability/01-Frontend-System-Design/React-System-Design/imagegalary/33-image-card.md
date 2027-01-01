@@ -1,6 +1,6 @@
 # Image Card
 
-```jsx
+```js
 import React from "react";
 
 function ImageCard({
@@ -21,4 +21,3 @@ export default React.memo(
 ```
 
 ---
-

@@ -52,7 +52,7 @@ Returns a new component with extra behavior
 
 Formally:
 
-```jsx
+```js
 const EnhancedComponent = withSomething(OriginalComponent);
 ```
 
@@ -120,7 +120,7 @@ Even in modern apps, HOCs are used where hooks alone can't solve the problem —
 
 Basic structure:
 
-```jsx
+```js
 function withEnhancement(Wrapped) {
   return function Enhanced(props) {
     // Extra logic here
@@ -132,7 +132,7 @@ function withEnhancement(Wrapped) {
 
 Use:
 
-```jsx
+```js
 const NewComponent = withEnhancement(OriginalComponent);
 ```
 
@@ -142,7 +142,7 @@ const NewComponent = withEnhancement(OriginalComponent);
 
 Adds logging.
 
-```jsx
+```js
 function withLogger(Wrapped) {
   return function Logger(props) {
     console.log("Rendered:", Wrapped.name, props);
@@ -154,7 +154,7 @@ function withLogger(Wrapped) {
 
 Usage:
 
-```jsx
+```js
 function Button({ label }) {
   return <button>{label}</button>;
 }
@@ -170,7 +170,7 @@ Now every render is logged.
 
 Restrict access to authenticated users.
 
-```jsx
+```js
 function withAuth(Wrapped) {
   return function Auth(props) {
     const user = useUser();
@@ -186,7 +186,7 @@ function withAuth(Wrapped) {
 
 Usage:
 
-```jsx
+```js
 const Profile = withAuth(ProfilePage);
 ```
 
@@ -210,7 +210,7 @@ Used in enterprise apps for:
 
 Adds spinner to any component.
 
-```jsx
+```js
 function withLoading(Wrapped) {
   return function Loading({ isLoading, ...rest }) {
     if (isLoading) {
@@ -224,13 +224,13 @@ function withLoading(Wrapped) {
 
 Usage:
 
-```jsx
+```js
 const ProductListWithLoader = withLoading(ProductList);
 ```
 
 Then:
 
-```jsx
+```js
 <ProductListWithLoader isLoading={loading} products={products} />
 ```
 
@@ -248,7 +248,7 @@ Now:
 
 Track user actions.
 
-```jsx
+```js
 function withAnalytics(Wrapped, eventName) {
   return function Wrapper(props) {
     function handleClick(event) {
@@ -269,7 +269,7 @@ function withAnalytics(Wrapped, eventName) {
 
 Usage:
 
-```jsx
+```js
 const TrackedButton = withAnalytics(Button, "BUTTON_CLICKED");
 ```
 
@@ -281,7 +281,7 @@ Analytics is centralized.
 
 Fetch API data before rendering.
 
-```jsx
+```js
 function withData(Wrapped, url) {
   return function DataWrapper(props) {
     const [data, setData] = useState(null);
@@ -303,7 +303,7 @@ function withData(Wrapped, url) {
 
 Usage:
 
-```jsx
+```js
 const UsersList = withData(UsersTable, "/api/users");
 ```
 
@@ -313,7 +313,7 @@ const UsersList = withData(UsersTable, "/api/users");
 
 You can combine multiple HOCs:
 
-```jsx
+```js
 const Enhanced = withAuth(
   withLoading(withAnalytics(ProductList, "PRODUCT_CLICKED")),
 );
@@ -321,7 +321,7 @@ const Enhanced = withAuth(
 
 Or clean composition:
 
-```jsx
+```js
 const enhance = compose(
   withAuth,
   withLoading,
@@ -348,7 +348,7 @@ Used in Redux, Formik, MobX.
 
 ## ✅ Always spread props
 
-```jsx
+```js
 <Wrapped {...props} />
 ```
 
@@ -358,7 +358,7 @@ Otherwise props are lost.
 
 ## ✅ Set displayName for debugging
 
-```jsx
+```js
 Enhanced.displayName = `withAuth(${Wrapped.displayName || Wrapped.name})`;
 ```
 
@@ -376,7 +376,7 @@ Always return a NEW component.
 
 Bad:
 
-```jsx
+```js
 function App() {
   const Enhanced = withAuth(Profile);
 
@@ -392,7 +392,7 @@ React remounts the tree.
 
 For ref-based components:
 
-```jsx
+```js
 function withEnhance(Wrapped) {
   return React.forwardRef((props, ref) => <Wrapped {...props} ref={ref} />);
 }
@@ -472,7 +472,7 @@ For:
 
 Combines everything.
 
-```jsx
+```js
 const enhance = compose(withAuth, withLoading, withAnalytics("PROFILE_VIEWED"));
 
 const ProfilePage = enhance(ProfileScreen);
@@ -552,7 +552,7 @@ Hooks are usually the winner today.
 
 Take arguments to customize:
 
-```jsx
+```js
 function withAnalytics(eventName) {
   return function (Wrapped) {
     return function (props) {
@@ -570,7 +570,7 @@ function withAnalytics(eventName) {
 
 Usage:
 
-```jsx
+```js
 const TrackedButton = withAnalytics("BTN_CLICK")(Button);
 ```
 
@@ -580,7 +580,7 @@ const TrackedButton = withAnalytics("BTN_CLICK")(Button);
 
 Test the enhanced component:
 
-```jsx
+```js
 render(<ProfileWithAuth />);
 ```
 
@@ -693,7 +693,7 @@ Instead of writing giant components with mixed logic, HOCs allow composing behav
 
 Without composition:
 
-```jsx
+```js
 withAuth(
   withLoading(
     withData(withAnalytics(ProductPage, "PRODUCT_VIEWED"), "/api/products"),
@@ -707,7 +707,7 @@ Ugly, but works.
 
 ## Clean Composition Using `compose`
 
-```jsx
+```js
 const compose =
   (...fns) =>
   (x) =>
@@ -718,7 +718,7 @@ const compose =
 
 ## Usage
 
-```jsx
+```js
 const enhance = compose(
   withAuth,
   withLoading,
@@ -757,7 +757,7 @@ The **execution order** flows outside → inside.
 
 If you write:
 
-```jsx
+```js
 withAuth(
   withData(...)
 )
@@ -799,7 +799,7 @@ Good composition = right order.
 
 ## Sample Combined Example
 
-```jsx
+```js
 function withAuth(Wrapped) {
   return function Auth(props) {
     const user = useUser();
@@ -851,7 +851,7 @@ function withData(url) {
 
 Composition:
 
-```jsx
+```js
 const enhance = compose(
   withAuth,
   withAnalytics("PRODUCT_VIEW"),
@@ -909,7 +909,7 @@ Focus on:
 
 The presentational component is easy to test:
 
-```jsx
+```js
 render(<ProductPage data={mockData} user={mockUser} />);
 ```
 
@@ -925,7 +925,7 @@ Best practice.
 
 If you must test the wrapped version:
 
-```jsx
+```js
 const EnhancedProduct = withAuth(withLoading(ProductPage));
 ```
 
@@ -936,4 +936,3 @@ Test:
 - Prop injection
 
 ---
-

@@ -13,19 +13,18 @@ export interface CommandAction {
   id: string;
   title: string;
   subtitle?: string;
-  category: 'Navigation' | 'Actions' | 'System';
+  category: "Navigation" | "Actions" | "System";
   shortcut?: string[]; // e.g. ['G', 'D']
   icon?: string;
   onSelect: () => void;
 }
-
 ```
 
 ---
 
 ### 2. The Command Palette Component (`components/CommandPalette.tsx`)
 
-```tsx
+```js
 import React, { useState, useEffect, useRef, useMemo, useId } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -341,7 +340,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 Listens across the window for `Cmd+K` (macOS) or `Ctrl+K` (Windows/Linux) and manages open/close state.
 
 ```typescript
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 
 export function useCommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
@@ -353,19 +352,18 @@ export function useCommandPalette() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Check for Cmd+K (Mac) or Ctrl+K (Windows/Linux)
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault(); // Prevent default browser search focus
         toggle();
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [toggle]);
 
   return { isOpen, open, close, toggle };
 }
-
 ```
 
 ---
@@ -374,7 +372,7 @@ export function useCommandPalette() {
 
 Combines navigation actions, route transitions, and theme toggling into a single command list:
 
-```tsx
+```js
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCommandPalette } from './hooks/useCommandPalette';
@@ -472,6 +470,6 @@ export default function App() {
 
 ### Core Architectural Considerations
 
-* **React Portal:** Renders directly into `document.body`, escaping any parent `overflow: hidden`, `z-index`, or transform stacking contexts.
-* **Scroll Locking:** Body scroll is disabled during mount and restored on cleanup, preventing secondary background scrolling while navigating results.
-* **Full Keyboard Accessibility:** Uses `role="combobox"` on the search input and `role="listbox"` / `role="option"` with `aria-selected` to comply with WAI-ARIA combobox standards.
+- **React Portal:** Renders directly into `document.body`, escaping any parent `overflow: hidden`, `z-index`, or transform stacking contexts.
+- **Scroll Locking:** Body scroll is disabled during mount and restored on cleanup, preventing secondary background scrolling while navigating results.
+- **Full Keyboard Accessibility:** Uses `role="combobox"` on the search input and `role="listbox"` / `role="option"` with `aria-selected` to comply with WAI-ARIA combobox standards.

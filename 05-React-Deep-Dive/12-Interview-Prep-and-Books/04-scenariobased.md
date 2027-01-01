@@ -6,7 +6,7 @@ I found these questions on LinkedIn and thought, why not share the solutions to 
 
 For this question, fetching some fake product data from an API is a good approach. Here’s the complete solution:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 export default function DynamicData() {
@@ -47,7 +47,7 @@ For simplicity, let's render product data from an array of objects. Below is the
 
 ### **Parent Component**
 
-```jsx
+```js
 import Product from "./Product";
 
 export default function SendDataFromParentToChild() {
@@ -72,7 +72,7 @@ export default function SendDataFromParentToChild() {
 
 ### **Child Component (Product.js)**
 
-```jsx
+```js
 export default function Product({ data }) {
   return <p>{data.title}</p>;
 }
@@ -86,7 +86,7 @@ Here, we pass each product as props and display the product title.
 
 ### **Parent Component**
 
-```jsx
+```js
 import { useState } from "react";
 import ChildComponent from "./ChildComponent";
 
@@ -111,7 +111,7 @@ export default function CallParentComponentMethod() {
 
 ### **Child Component**
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function ChildComponent({ sendDataToParent }) {
@@ -140,7 +140,7 @@ The child component calls the parent’s function to send data.
 
 ## Q4. How do you access the DOM element in React?
 
-```jsx
+```js
 import { useRef } from "react";
 
 export default function AccessDomElement() {
@@ -165,7 +165,7 @@ export default function AccessDomElement() {
 
 ### **Using an Array**
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Dropdowns() {
@@ -190,7 +190,7 @@ export default function Dropdowns() {
 
 ### **Using an Array of Objects**
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function DropdownsWithArrayOfObjects() {
@@ -223,7 +223,7 @@ export default function DropdownsWithArrayOfObjects() {
 
 ### **Component Rendering the Lazy Loaded Component**
 
-```jsx
+```js
 import React, { Suspense } from "react";
 
 const LazyLoadedComponent = React.lazy(() => import("./LazyLoadedComponent"));
@@ -239,7 +239,7 @@ export default function Question6() {
 
 ### **Lazy Loaded Component**
 
-```jsx
+```js
 export default function LazyLoadedComponent() {
   return <h1>This is a lazy-loaded component</h1>;
 }
@@ -249,7 +249,7 @@ export default function LazyLoadedComponent() {
 
 ## Q7. How to display data entered by the user in another textbox?
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Question7() {
@@ -277,7 +277,7 @@ export default function Question7() {
 
 ### How to loop over array in React?
 
-```jsx
+```js
 export default function Question8() {
   return (
     <>
@@ -292,7 +292,7 @@ export default function Question8() {
 
 ### How to loop over array of objects in React?
 
-```jsx
+```js
 export default function Question8b() {
   const users = [
     {
@@ -329,7 +329,7 @@ export default function Question8b() {
 
 ## Q9. How to conditionally render an element or text in react ?
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Question9() {
@@ -353,7 +353,7 @@ export default function Question9() {
 
 ## Q10. How to change styles based on condition in react ?
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Question10() {
@@ -383,7 +383,7 @@ export default function Question10() {
 
 ## Q11. How to show and hide data based on condition in react ?
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Question11() {
@@ -415,7 +415,7 @@ export default function Question11() {
 
 ## Q12a. Bind array to radio button in react ?
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function Question12() {
@@ -451,7 +451,7 @@ export default Question12;
 
 ## Q12b. Bind array of objects to radio button in react ?
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Question12b() {
@@ -504,7 +504,7 @@ export default function Question12b() {
 
 ## Q13. Display radio button data selected by user in another textbox ?
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Question13() {
@@ -565,7 +565,7 @@ export default function Question13() {
 
 ## Q14. How to call a method when component is rendered for the first time in react ?
 
-```jsx
+```js
 import { useEffect } from "react";
 
 export default function Question14() {
@@ -592,7 +592,7 @@ export default function Question14() {
 
 ## Q15. Display keys and values of objects in a loop in react?
 
-```jsx
+```js
 export default function Question15() {
   const data = {
     name: "Rumaisa",
@@ -621,7 +621,7 @@ export default function Question15() {
 
 ## Q16. How to render a component on value change in react ?
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Counter() {
@@ -644,7 +644,7 @@ export default function Counter() {
 
 ## Q17. How to call a method on every re-render of a component in React?
 
-```jsx
+```js
 import { useState, useMemo } from "react";
 
 export default function Question17() {
@@ -672,7 +672,7 @@ export default function Question17() {
 
 ## Q18. How to add data into useState array in functional component in react ?
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Question18() {

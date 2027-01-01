@@ -1,30 +1,12 @@
 # 4. React Example: HOF Event Handler
 
-```jsx
+```js
 function App() {
+  const createClickHandler = (id) => () => {
+    console.log("Clicked:", id);
+  };
 
-  const createClickHandler =
-    id =>
-      () => {
-
-        console.log(
-          "Clicked:",
-          id
-        );
-
-      };
-
-  return (
-    <button
-      onClick={
-        createClickHandler(
-          101
-        )
-      }
-    >
-      Edit
-    </button>
-  );
+  return <button onClick={createClickHandler(101)}>Edit</button>;
 }
 ```
 
@@ -37,10 +19,9 @@ Clicked: 101
 Here:
 
 ```javascript
-createClickHandler()
+createClickHandler();
 ```
 
 returns another function.
 
-***
-
+---

@@ -1,6 +1,6 @@
 # Fragments Avoid an Unnecessary Wrapper `<div>`
 
-```jsx
+```js
 function Pair() {
   return (
     <>

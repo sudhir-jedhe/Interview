@@ -141,7 +141,7 @@ AWS_S3_BUCKET_NAME=your-bucket-name
 
 1. **Create a React component** to handle the file upload:
 
-```jsx
+```js
 // FileUpload.js (React component)
 
 import React, { useState } from "react";
@@ -197,7 +197,7 @@ export default FileUpload;
 
 1. **Use the `FileUpload` component** in your main `App.js`:
 
-```jsx
+```js
 // App.js (React)
 
 import React from "react";
@@ -241,7 +241,7 @@ Once the file is uploaded, you can access the file from the S3 bucket via the UR
 Example of how to display the uploaded image:
 
 ```html
-<img src={uploadedFileUrl} alt="Uploaded" />
+<img src="{uploadedFileUrl}" alt="Uploaded" />
 ```
 
 ---

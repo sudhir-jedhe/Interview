@@ -10,8 +10,8 @@ JavaScript **Explicit Resource Management** (standardized in ES2025/ES2026 and s
 
 An object becomes **disposable** by implementing one of two well-known symbol methods:
 
-* **`[Symbol.dispose]()`:** Synchronous cleanup (releasing locks, revoking object URLs, closing sync handles, unsubscribing listeners).
-* **`[Symbol.asyncDispose]()`:** Asynchronous cleanup returning a `Promise` (flushing streams, closing database connections, committing/rolling back transactions).
+- **`[Symbol.dispose]()`:** Synchronous cleanup (releasing locks, revoking object URLs, closing sync handles, unsubscribing listeners).
+- **`[Symbol.asyncDispose]()`:** Asynchronous cleanup returning a `Promise` (flushing streams, closing database connections, committing/rolling back transactions).
 
 ```typescript
 function acquireMutex(name: string): Disposable {
@@ -23,7 +23,9 @@ function acquireMutex(name: string): Disposable {
   };
 }
 
-async function openDbConnection(url: string): Promise<AsyncDisposable & { query: (sql: string) => Promise<string[]> }> {
+async function openDbConnection(
+  url: string,
+): Promise<AsyncDisposable & { query: (sql: string) => Promise<string[]> }> {
   console.log(`Connected to ${url}`);
   return {
     async query(sql: string) {
@@ -35,7 +37,6 @@ async function openDbConnection(url: string): Promise<AsyncDisposable & { query:
     },
   };
 }
-
 ```
 
 #### B. `using` & `await using` Block-Scoped Declarations
@@ -46,17 +47,16 @@ When execution exits the block—whether normally, via `return`, `break`, `conti
 
 ```typescript
 async function syncUserData() {
-  using _lock = acquireMutex('user-sync');               // Registered 1st -> Disposed 2nd
-  await using db = await openDbConnection('postgres://'); // Registered 2nd -> Disposed 1st
+  using _lock = acquireMutex("user-sync"); // Registered 1st -> Disposed 2nd
+  await using db = await openDbConnection("postgres://"); // Registered 2nd -> Disposed 1st
 
-  const rows = await db.query('SELECT * FROM users');
+  const rows = await db.query("SELECT * FROM users");
   return rows;
   // Block exits here:
   // 1. `await db[Symbol.asyncDispose]()` runs first
   // 2. `_lock[Symbol.dispose]()` runs second
   // 3. `rows` is returned to caller
 }
-
 ```
 
 ---
@@ -70,14 +70,14 @@ async function fetchWithManagedResources(url: string) {
   await using stack = new AsyncDisposableStack();
 
   // 1. Register an arbitrary cleanup callback with `.defer()`
-  const timerId = setInterval(() => console.log('Heartbeat...'), 1000);
+  const timerId = setInterval(() => console.log("Heartbeat..."), 1000);
   stack.defer(() => clearInterval(timerId));
 
   // 2. Adapt a non-disposable object with `.adopt(resource, onDispose)`
   const controller = stack.adopt(new AbortController(), (ctrl) => ctrl.abort());
 
   // 3. Push an existing Disposable / AsyncDisposable with `.use()`
-  const lock = stack.use(acquireMutex('fetch-lock'));
+  const lock = stack.use(acquireMutex("fetch-lock"));
 
   const res = await fetch(url, { signal: controller.signal });
   return res.json();
@@ -86,23 +86,22 @@ async function fetchWithManagedResources(url: string) {
   // 2. `controller.abort()`
   // 3. `clearInterval(timerId)`
 }
-
 ```
 
 ---
 
 ### 3. How `SuppressedError` Solves `try / finally`'s Error-Swallowing Trap
 
-Remember how `try / finally` handles Completion Records: if the `try` block throws `Error A`, and the `finally` cleanup block *also* throws `Error B`, **`Error B` completely overwrites `Error A**`, destroying the original root cause.
+Remember how `try / finally` handles Completion Records: if the `try` block throws `Error A`, and the `finally` cleanup block _also_ throws `Error B`, **`Error B` completely overwrites `Error A**`, destroying the original root cause.
 
 Explicit Resource Management fixes this with **`SuppressedError`**:
 
-* **If the body succeeds and a disposer throws:** That disposal error is thrown normally.
-* **If the body throws `PrimaryError` AND a disposer throws `CleanupError`:** Neither error is lost! The engine wraps both into a **`SuppressedError`** where:
-* `err.error` = the **newly thrown disposal error** (`CleanupError`)
-* `err.suppressed` = the **earlier error that was being propagated** (`PrimaryError`)
+- **If the body succeeds and a disposer throws:** That disposal error is thrown normally.
+- **If the body throws `PrimaryError` AND a disposer throws `CleanupError`:** Neither error is lost! The engine wraps both into a **`SuppressedError`** where:
+- `err.error` = the **newly thrown disposal error** (`CleanupError`)
+- `err.suppressed` = the **earlier error that was being propagated** (`PrimaryError`)
 
-* **If multiple disposers throw during cascading LIFO cleanup:** They chain recursively (`SuppressedError` wrapping the previous `SuppressedError` in `.suppressed`), preserving the entire chain of failures!
+- **If multiple disposers throw during cascading LIFO cleanup:** They chain recursively (`SuppressedError` wrapping the previous `SuppressedError` in `.suppressed`), preserving the entire chain of failures!
 
 ```typescript
 class BrokenResource implements Disposable {
@@ -113,10 +112,10 @@ class BrokenResource implements Disposable {
 }
 
 function runWithFailures() {
-  using first = new BrokenResource('first');   // Disposed 2nd
-  using second = new BrokenResource('second'); // Disposed 1st
+  using first = new BrokenResource("first"); // Disposed 2nd
+  using second = new BrokenResource("second"); // Disposed 1st
 
-  throw new Error('Primary business logic failure');
+  throw new Error("Primary business logic failure");
 }
 
 try {
@@ -124,20 +123,19 @@ try {
 } catch (err) {
   if (err instanceof SuppressedError) {
     // Outermost error: thrown by `first` (disposed last)
-    console.log('Top error:', err.error.message);
+    console.log("Top error:", err.error.message);
     // -> "Cleanup failed for first"
 
     // Previous SuppressedError: thrown by `second` (disposed first)
     const inner = err.suppressed as SuppressedError;
-    console.log('Middle error:', inner.error.message);
+    console.log("Middle error:", inner.error.message);
     // -> "Cleanup failed for second"
 
     // Original root cause from the function body!
-    console.log('Root cause:', inner.suppressed.message);
+    console.log("Root cause:", inner.suppressed.message);
     // -> "Primary business logic failure"
   }
 }
-
 ```
 
 ---
@@ -152,7 +150,7 @@ try {
 | **Early `return` / `break` / `continue**` | Runs `finally`, but `return` inside `finally` hijacks return value       | Disposers run automatically; return values & jumps cannot be hijacked          |
 | **Conditional / Dynamic Resources**       | Requires `let res; try { if (cond) res = ... } finally { res?.close() }` | `using res = cond ? acquire() : null` (`null`/`undefined` are safely ignored!) |
 
-*(Notice that final detail: passing `null` or `undefined` to `using x = maybeResource` is explicitly allowed by the spec and treated as a safe no-op, eliminating `if (resource) { ... }` boilerplate.)*
+_(Notice that final detail: passing `null` or `undefined` to `using x = maybeResource` is explicitly allowed by the spec and treated as a safe no-op, eliminating `if (resource) { ... }` boilerplate.)_
 
 # **JavaScript Explicit Resource Management – Senior Developer Interview Preparation**
 
@@ -259,14 +257,14 @@ With Explicit Resource Management:
 ```ts
 class DatabaseConnection implements Disposable {
   [Symbol.dispose]() {
-    throw new Error('Database cleanup failed');
+    throw new Error("Database cleanup failed");
   }
 }
 
 function processOrder() {
   using db = new DatabaseConnection();
 
-  throw new Error('Payment processing failed');
+  throw new Error("Payment processing failed");
 }
 
 try {
@@ -303,17 +301,14 @@ function runTask() {
   using stack = new DisposableStack();
 
   const timer = setInterval(() => {
-    console.log('Running task...');
+    console.log("Running task...");
   }, 1000);
 
   stack.defer(() => clearInterval(timer));
 
-  const controller = stack.adopt(
-    new AbortController(),
-    (item) => item.abort()
-  );
+  const controller = stack.adopt(new AbortController(), (item) => item.abort());
 
-  const lock = stack.use(acquireMutex('task-lock'));
+  const lock = stack.use(acquireMutex("task-lock"));
 
   // Perform work using controller and lock.
 }
@@ -333,14 +328,14 @@ Use `AsyncDisposableStack` when at least one cleanup operation needs to be async
 
 A WebSocket connection is a resource that must be closed when no longer needed. In React, `useEffect` is usually the correct lifecycle mechanism:
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 function LivePrices() {
   const [prices, setPrices] = useState([]);
 
   useEffect(() => {
-    const socket = new WebSocket('wss://example.com/prices');
+    const socket = new WebSocket("wss://example.com/prices");
 
     socket.onmessage = (event) => {
       setPrices(JSON.parse(event.data));
@@ -386,8 +381,8 @@ It solves the problem of reliably releasing resources such as file handles, data
 
 **Q2. What is the difference between **`using`** and **`await using`**?**
 
-* `using` invokes synchronous disposal through `Symbol.dispose`.
-* `await using` invokes asynchronous disposal through `Symbol.asyncDispose` and waits for it to complete.
+- `using` invokes synchronous disposal through `Symbol.dispose`.
+- `await using` invokes asynchronous disposal through `Symbol.asyncDispose` and waits for it to complete.
 
 **Q3. What happens if a resource does not implement **`Symbol.dispose`**?**
 
@@ -411,9 +406,9 @@ No. Asynchronous disposal requires an asynchronous execution context, such as an
 
 **Q8. What is the difference between **`DisposableStack.use()`** and **`.adopt()`**?**
 
-* `.use(resource)` registers an object that already implements the disposable protocol.
-* `.adopt(value, callback)` registers a value with a custom disposal callback.
-* `.defer(callback)` registers a cleanup callback without needing a resource value.
+- `.use(resource)` registers an object that already implements the disposable protocol.
+- `.adopt(value, callback)` registers a value with a custom disposal callback.
+- `.defer(callback)` registers a cleanup callback without needing a resource value.
 
 **Q9. Does Explicit Resource Management replace garbage collection?**
 

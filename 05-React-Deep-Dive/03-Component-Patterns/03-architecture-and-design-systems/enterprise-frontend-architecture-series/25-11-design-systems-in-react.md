@@ -93,13 +93,8 @@ Usage:
 
 Button:
 
-```jsx
-function Button({
-  variant = "primary",
-  children,
-  disabled = false,
-  ...props
-}) {
+```js
+function Button({ variant = "primary", children, disabled = false, ...props }) {
   return (
     <button
       className={`button button--${variant}`}
@@ -115,17 +110,11 @@ function Button({
 Usage:
 
 ```html
-<Button variant="primary">
-  Save
-</Button>
+<button variant="primary">Save</button>
 
-<Button variant="danger">
-  Delete
-</Button>
+<button variant="danger">Delete</button>
 
-<Button variant="secondary">
-  Cancel
-</Button>
+<button variant="secondary">Cancel</button>
 ```
 
 A real design-system component should also provide accessible focus styles, disabled behavior, consistent sizing, loading states where applicable, and a documented API.
@@ -141,21 +130,21 @@ import Button from "./Button";
 
 export default {
   title: "Components/Button",
-  component: Button
+  component: Button,
 };
 
 export const Primary = {
   args: {
     variant: "primary",
-    children: "Save"
-  }
+    children: "Save",
+  },
 };
 
 export const Danger = {
   args: {
     variant: "danger",
-    children: "Delete"
-  }
+    children: "Delete",
+  },
 };
 ```
 
@@ -178,4 +167,3 @@ Storybook helps teams:
 | Defines visual consistency        | Implements UI functionality        |
 
 A component library can be part of a design system, but the two are not the same thing.
-

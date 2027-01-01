@@ -15,25 +15,24 @@ export type FieldErrors<T> = Partial<Record<keyof T, string[]>>;
 
 export type ActionState<TData = unknown, TFields = unknown> =
   | {
-      status: 'idle';
+      status: "idle";
       data?: null;
       error?: null;
       fieldErrors?: null;
     }
   | {
-      status: 'success';
+      status: "success";
       data: TData;
       message?: string;
       error?: null;
       fieldErrors?: null;
     }
   | {
-      status: 'error';
+      status: "error";
       data?: null;
       error: string; // General error (e.g., "Unauthorized", "Database offline")
       fieldErrors?: FieldErrors<TFields>; // Specific validation issues
     };
-
 ```
 
 ---
@@ -44,34 +43,34 @@ Use a validation library to safely parse and type incoming `FormData`. Return fi
 
 ```typescript
 // app/actions/update-profile.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
-import type { ActionState } from '@/types/actions';
+import { z } from "zod";
+import type { ActionState } from "@/types/actions";
 
 const ProfileSchema = z.object({
-  username: z.string().trim().min(3, 'Username must be at least 3 characters'),
-  email: z.string().email('Invalid email address'),
+  username: z.string().trim().min(3, "Username must be at least 3 characters"),
+  email: z.string().email("Invalid email address"),
 });
 
 type ProfileFields = z.infer<typeof ProfileSchema>;
 
 export async function updateProfileAction(
   prevState: ActionState<{ id: string; username: string }, ProfileFields>,
-  formData: FormData
+  formData: FormData,
 ): Promise<ActionState<{ id: string; username: string }, ProfileFields>> {
   // 1. Extract raw data
   const rawData = {
-    username: formData.get('username'),
-    email: formData.get('email'),
+    username: formData.get("username"),
+    email: formData.get("email"),
   };
 
   // 2. Validate input schema
   const parsed = ProfileSchema.safeParse(rawData);
   if (!parsed.success) {
     return {
-      status: 'error',
-      error: 'Please fix the errors below.',
+      status: "error",
+      error: "Please fix the errors below.",
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
@@ -84,19 +83,18 @@ export async function updateProfileAction(
     });
 
     return {
-      status: 'success',
+      status: "success",
       data: { id: user.id, username: user.username },
-      message: 'Profile updated successfully!',
+      message: "Profile updated successfully!",
     };
   } catch (err: any) {
     // Expected business logic / db failures
     return {
-      status: 'error',
-      error: err.message || 'Something went wrong while saving your profile.',
+      status: "error",
+      error: err.message || "Something went wrong while saving your profile.",
     };
   }
 }
-
 ```
 
 ---
@@ -105,7 +103,7 @@ export async function updateProfileAction(
 
 Connect the structured state directly to input elements and error alerts:
 
-```tsx
+```js
 // app/components/ProfileForm.tsx
 'use client';
 
@@ -182,8 +180,8 @@ export function ProfileForm() {
 
 ### 4. Best Practices Summary
 
-* **Return Errors, Don't Throw:** Only throw unexpected/fatal runtime errors (which trigger `<ErrorBoundary>`). For expected user errors (e.g., validation, email already in use, bad password), return a `{ status: 'error' }` response object.
-* **Flatten Validation Maps:** Use structures like `Record<string, string[]>` for `fieldErrors`. This simplifies rendering directly under `<input>` elements.
-* **Maintain Signature Alignment:** The Server Action function must match the `(prevState: State, formData: FormData) => Promise<State>` signature expected by `useActionState`.
-* **Include Accessibility Attributes:** When returning field errors, bind `aria-invalid={true}` and `aria-describedby` to make form validation accessible to screen readers.
-* **Keep Initial State Serializable:** Ensure `initialState` is a clean, plain JSON object (e.g., `{ status: 'idle' }`) to avoid serialization overhead across the Flight protocol.
+- **Return Errors, Don't Throw:** Only throw unexpected/fatal runtime errors (which trigger `<ErrorBoundary>`). For expected user errors (e.g., validation, email already in use, bad password), return a `{ status: 'error' }` response object.
+- **Flatten Validation Maps:** Use structures like `Record<string, string[]>` for `fieldErrors`. This simplifies rendering directly under `<input>` elements.
+- **Maintain Signature Alignment:** The Server Action function must match the `(prevState: State, formData: FormData) => Promise<State>` signature expected by `useActionState`.
+- **Include Accessibility Attributes:** When returning field errors, bind `aria-invalid={true}` and `aria-describedby` to make form validation accessible to screen readers.
+- **Keep Initial State Serializable:** Ensure `initialState` is a clean, plain JSON object (e.g., `{ status: 'idle' }`) to avoid serialization overhead across the Flight protocol.

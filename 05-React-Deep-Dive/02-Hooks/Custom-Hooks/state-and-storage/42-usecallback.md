@@ -6,14 +6,13 @@ It prevents React from recreating a new function instance on every single render
 
 ## 1. Syntax
 
-```tsx
+```js
 const cachedFn = useCallback(fn, dependencies);
-
 ```
 
-* **`fn`**: The function you want to cache across renders.
-* **`dependencies`**: An array of reactive values (props, state, or variables declared inside the component body) that `fn` references.
-* **Returns**: The exact same function instance on subsequent renders until a value in `dependencies` changes.
+- **`fn`**: The function you want to cache across renders.
+- **`dependencies`**: An array of reactive values (props, state, or variables declared inside the component body) that `fn` references.
+- **Returns**: The exact same function instance on subsequent renders until a value in `dependencies` changes.
 
 ---
 
@@ -21,18 +20,17 @@ const cachedFn = useCallback(fn, dependencies);
 
 In JavaScript, functions are objects. Every time a component renders, all functions defined inside its body are **re-created with new memory references**:
 
-```tsx
+```js
 function Parent() {
   // ❌ A NEW handleSave function object is created on EVERY render!
   const handleSave = () => {
-    console.log('Saved');
+    console.log("Saved");
   };
 
   // Because handleSave has a new memory reference each render,
   // MemoizedChild will re-render EVERY single time, ruining React.memo!
   return <MemoizedChild onSave={handleSave} />;
 }
-
 ```
 
 By wrapping `handleSave` in `useCallback`, you ensure the function keeps the **exact same memory reference** across renders.
@@ -45,7 +43,7 @@ By wrapping `handleSave` in `useCallback`, you ensure the function keeps the **e
 
 If you pass an inline callback to a child component wrapped in `React.memo`, the child will re-render anyway unless the callback reference stays stable.
 
-```tsx
+```js
 import React, { useState, useCallback } from 'react';
 
 // Child wrapped in React.memo
@@ -67,7 +65,7 @@ export function Parent() {
     <div>
       <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type here..." />
       <p>Count: {count}</p>
-      
+
       {/* FastButton will NOT re-render when typing in the input! */}
       <FastButton onClick={handleIncrement}>Increment</FastButton>
     </div>
@@ -82,7 +80,7 @@ export function Parent() {
 
 When a function is listed as a dependency in `useEffect` (or custom hooks), missing `useCallback` triggers infinite re-render loops or unnecessary effect execution:
 
-```tsx
+```js
 import { useState, useEffect, useCallback } from 'react';
 
 export function UserProfile({ userId }: { userId: string }) {
@@ -126,13 +124,13 @@ export function UserProfile({ userId }: { userId: string }) {
 
 ### Rule of Thumb
 
-* **Use `useCallback` if:**
-* The function is passed as a prop to a component wrapped in `React.memo`.
-* The function is a dependency of `useEffect`, `useMemo`, or another hook.
-* You are writing a custom hook that returns functions to consumer components.
+- **Use `useCallback` if:**
+- The function is passed as a prop to a component wrapped in `React.memo`.
+- The function is a dependency of `useEffect`, `useMemo`, or another hook.
+- You are writing a custom hook that returns functions to consumer components.
 
-* **Skip `useCallback` for:**
-* Standard event handlers on raw DOM elements (e.g., `<button onClick={() => ...}>`).
+- **Skip `useCallback` for:**
+- Standard event handlers on raw DOM elements (e.g., `<button onClick={() => ...}>`).
 
 Show a detailed example of using React.memo and useCallback together to prevent child component re-renders.
 
@@ -149,14 +147,14 @@ We have a parent component managing two independent pieces of state:
 
 Inside the parent, we render two child components:
 
-* `<ExpensiveList/>`: A component wrapped in `React.memo` that receives an item array and an `onDeleteItem` callback.
-* `<CountDisplay/>`: A simple component showing the current count.
+- `<ExpensiveList/>`: A component wrapped in `React.memo` that receives an item array and an `onDeleteItem` callback.
+- `<CountDisplay/>`: A simple component showing the current count.
 
 ---
 
 ## 1. Complete Example Code
 
-```tsx
+```js
 import React, { useState, useCallback } from 'react';
 
 // ==========================================
@@ -262,7 +260,7 @@ If you use `React.memo` without `useCallback`—or `useCallback` without `React.
 
 If `handleDeleteItem` is written as a standard inline function:
 
-```tsx
+```js
 const handleDeleteItem = (indexToDelete: number) => {
   setItems((prev) => prev.filter((_, i) => i !== indexToDelete));
 };
@@ -298,11 +296,11 @@ Parent Re-renders (Count changed)
 
 Try running the application and observe the browser console logs:
 
-| Action                        | Without `useCallback`                                      | With `React.memo` + `useCallback`                                                                 |
-| ----------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **Click "Increment Counter"** | 🟢 `<ParentApp/>` RERENDERED🔴 `<ExpensiveList/>` RERENDERED | 🟢 `<ParentApp/>` RERENDERED*(ExpensiveList skipped!)*                                             |
-| **Type in text input**        | 🟢 `<ParentApp/>` RERENDERED🔴 `<ExpensiveList/>` RERENDERED | 🟢 `<ParentApp/>` RERENDERED*(ExpensiveList skipped!)*                                             |
-| **Add or Delete a Task**      | 🟢 `<ParentApp/>` RERENDERED🔴 `<ExpensiveList/>` RERENDERED | 🟢 `<ParentApp/>` RERENDERED🔴 `<ExpensiveList/>` RERENDERED *(Expected, because `items` changed!)* |
+| Action                        | Without `useCallback`                                        | With `React.memo` + `useCallback`                                                                   |
+| ----------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| **Click "Increment Counter"** | 🟢 `<ParentApp/>` RERENDERED🔴 `<ExpensiveList/>` RERENDERED | 🟢 `<ParentApp/>` RERENDERED*(ExpensiveList skipped!)*                                              |
+| **Type in text input**        | 🟢 `<ParentApp/>` RERENDERED🔴 `<ExpensiveList/>` RERENDERED | 🟢 `<ParentApp/>` RERENDERED*(ExpensiveList skipped!)*                                              |
+| **Add or Delete a Task**      | 🟢 `<ParentApp/>` RERENDERED🔴 `<ExpensiveList/>` RERENDERED | 🟢 `<ParentApp/>` RERENDERED🔴 `<ExpensiveList/>` RERENDERED _(Expected, because `items` changed!)_ |
 
 ---
 
@@ -319,9 +317,9 @@ Since you're maintaining this for a modern React 18/19 repository, here are thre
 
 ### **1. Three Subtle Details in the Example**
 
-* **`key={index}` in `ExpensiveList`:** In a list that supports deletion (`handleDeleteItem`), using array `index` as the `key` can cause subtle state/DOM bugs (if list items ever hold local state or inputs). Switching to a stable item `id` (e.g., `{ id: string; text: string }`) keeps the example aligned with production best practices.
-* **`AbortController` note in `Case 2` (`UserProfile`):** The `useCallback` + `useEffect` fetch pattern cleanly prevents infinite loops, though adding a brief comment noting that real fetches should also pass an `AbortController` `signal` (or handle race conditions when `userId` changes rapidly) matches the standard you set in `useFetch` and `purpose of useState Use Effect.md`.
-* **React Compiler note (React 19):** If a project enables the React Compiler (`babel-plugin-react-compiler`), the compiler automatically memoizes callbacks and components—so manual `useCallback` + `React.memo` is mainly needed when the compiler isn't enabled or inside published libraries like `react-use-kit` that can't assume consumer build configs.
+- **`key={index}` in `ExpensiveList`:** In a list that supports deletion (`handleDeleteItem`), using array `index` as the `key` can cause subtle state/DOM bugs (if list items ever hold local state or inputs). Switching to a stable item `id` (e.g., `{ id: string; text: string }`) keeps the example aligned with production best practices.
+- **`AbortController` note in `Case 2` (`UserProfile`):** The `useCallback` + `useEffect` fetch pattern cleanly prevents infinite loops, though adding a brief comment noting that real fetches should also pass an `AbortController` `signal` (or handle race conditions when `userId` changes rapidly) matches the standard you set in `useFetch` and `purpose of useState Use Effect.md`.
+- **React Compiler note (React 19):** If a project enables the React Compiler (`babel-plugin-react-compiler`), the compiler automatically memoizes callbacks and components—so manual `useCallback` + `React.memo` is mainly needed when the compiler isn't enabled or inside published libraries like `react-use-kit` that can't assume consumer build configs.
 
 ---
 
@@ -333,7 +331,7 @@ Here is the updated **`ExpensiveList` + `ParentApp`** example for **`useCallback
 
 ---
 
-```tsx
+```js
 import React, { useState, useCallback } from 'react';
 
 interface TaskItem {
@@ -459,14 +457,14 @@ If your app enables the **React Compiler** (`babel-plugin-react-compiler`), it a
 
 Manual `useCallback` and `React.memo` remain valuable when:
 
-* You're working in a codebase that doesn't have the React Compiler enabled.
-* You're authoring a **published hook library** like `react-use-kit`, where you can't assume consumers run the compiler and want stable action references out of the box.
+- You're working in a codebase that doesn't have the React Compiler enabled.
+- You're authoring a **published hook library** like `react-use-kit`, where you can't assume consumers run the compiler and want stable action references out of the box.
 
 Here is the updated **`ExpensiveList` + `ParentApp`** example for **`useCallback.md`**, refactored to use stable item IDs (`crypto.randomUUID()`) instead of array index keys, along with a concise **React 19 Compiler** note.
 
 ---
 
-```tsx
+```js
 import React, { useState, useCallback } from 'react';
 
 interface TaskItem {
@@ -592,5 +590,5 @@ If your app enables the **React Compiler** (`babel-plugin-react-compiler`), it a
 
 Manual `useCallback` and `React.memo` remain valuable when:
 
-* You're working in a codebase that doesn't have the React Compiler enabled.
-* You're authoring a **published hook library** like `react-use-kit`, where you can't assume consumers run the compiler and want stable action references out of the box.
+- You're working in a codebase that doesn't have the React Compiler enabled.
+- You're authoring a **published hook library** like `react-use-kit`, where you can't assume consumers run the compiler and want stable action references out of the box.

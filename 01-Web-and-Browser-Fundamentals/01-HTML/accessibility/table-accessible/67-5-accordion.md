@@ -7,27 +7,21 @@ aria-expanded
 aria-controls
 ```
 
-```jsx
+```js
 function Accordion() {
-  const [open, setOpen] =
-    React.useState(false);
+  const [open, setOpen] = React.useState(false);
 
   return (
     <>
       <button
         aria-expanded={open}
         aria-controls="panel1"
-        onClick={() =>
-          setOpen(!open)
-        }
+        onClick={() => setOpen(!open)}
       >
         Show Details
       </button>
 
-      <div
-        id="panel1"
-        hidden={!open}
-      >
+      <div id="panel1" hidden={!open}>
         React Accessibility
       </div>
     </>
@@ -35,5 +29,4 @@ function Accordion() {
 }
 ```
 
-***
-
+---

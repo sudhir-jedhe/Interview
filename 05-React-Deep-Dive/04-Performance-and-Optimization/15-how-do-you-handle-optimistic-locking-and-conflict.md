@@ -36,11 +36,11 @@ The Server Action performs an atomic compare-and-swap (CAS) check against the cu
 
 ```typescript
 // app/actions/draft-locking.ts
-'use server';
+"use server";
 
-import { auth } from '@/lib/auth';
-import { Redis } from '@upstash/redis';
-import { z } from 'zod';
+import { auth } from "@/lib/auth";
+import { Redis } from "@upstash/redis";
+import { z } from "zod";
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL!,
@@ -57,21 +57,26 @@ const DraftUpdateSchema = z.object({
 export type DraftPayload = z.infer<typeof DraftUpdateSchema>;
 
 export type SaveResponse =
-  | { status: 'success'; version: number; updatedAt: number }
+  | { status: "success"; version: number; updatedAt: number }
   | {
-      status: 'conflict';
-      serverDraft: { title: string; content: string; version: number; updatedAt: number };
+      status: "conflict";
+      serverDraft: {
+        title: string;
+        content: string;
+        version: number;
+        updatedAt: number;
+      };
     }
-  | { status: 'error'; message: string };
+  | { status: "error"; message: string };
 
 export async function saveDraftWithOptimisticLockAction(
-  payload: DraftPayload
+  payload: DraftPayload,
 ): Promise<SaveResponse> {
   const session = await auth();
-  if (!session?.user?.id) return { status: 'error', message: 'Unauthorized' };
+  if (!session?.user?.id) return { status: "error", message: "Unauthorized" };
 
   const parsed = DraftUpdateSchema.safeParse(payload);
-  if (!parsed.success) return { status: 'error', message: 'Invalid payload' };
+  if (!parsed.success) return { status: "error", message: "Invalid payload" };
 
   const { id, title, content, expectedVersion } = parsed.data;
   const draftKey = `draft:${session.user.id}:${id}`;
@@ -89,7 +94,7 @@ export async function saveDraftWithOptimisticLockAction(
     // ── Version Check: Detect Optimistic Lock Conflict ──
     if (currentDraft && currentVersion !== expectedVersion) {
       return {
-        status: 'conflict',
+        status: "conflict",
         serverDraft: currentDraft,
       };
     }
@@ -109,16 +114,18 @@ export async function saveDraftWithOptimisticLockAction(
     await redis.set(draftKey, newDraft, { ex: 60 * 60 * 24 * 7 });
 
     return {
-      status: 'success',
+      status: "success",
       version: nextVersion,
       updatedAt,
     };
   } catch (err: any) {
-    console.error('Optimistic lock save failed:', err);
-    return { status: 'error', message: 'Internal server error while saving draft' };
+    console.error("Optimistic lock save failed:", err);
+    return {
+      status: "error",
+      message: "Internal server error while saving draft",
+    };
   }
 }
-
 ```
 
 ---
@@ -129,17 +136,24 @@ Use the Web `BroadcastChannel` API to notify sibling tabs when a save succeeds, 
 
 ```typescript
 // hooks/useDraftSyncChannel.ts
-'use client';
+"use client";
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 export type ChannelMessage =
-  | { type: 'DRAFT_SAVED_REMOTELY'; id: string; version: number; updatedAt: number }
-  | { type: 'TAB_ACQUIRED_FOCUS'; id: string };
+  | {
+      type: "DRAFT_SAVED_REMOTELY";
+      id: string;
+      version: number;
+      updatedAt: number;
+    }
+  | { type: "TAB_ACQUIRED_FOCUS"; id: string };
 
 export function useDraftSyncChannel(
   draftId: string,
-  onRemoteSave?: (msg: Extract<ChannelMessage, { type: 'DRAFT_SAVED_REMOTELY' }>) => void
+  onRemoteSave?: (
+    msg: Extract<ChannelMessage, { type: "DRAFT_SAVED_REMOTELY" }>,
+  ) => void,
 ) {
   const channelRef = useRef<BroadcastChannel | null>(null);
 
@@ -151,7 +165,7 @@ export function useDraftSyncChannel(
     channel.onmessage = (event: MessageEvent<ChannelMessage>) => {
       if (event.data.id !== draftId) return;
 
-      if (event.data.type === 'DRAFT_SAVED_REMOTELY' && onRemoteSave) {
+      if (event.data.type === "DRAFT_SAVED_REMOTELY" && onRemoteSave) {
         onRemoteSave(event.data);
       }
     };
@@ -163,7 +177,7 @@ export function useDraftSyncChannel(
 
   const broadcastSave = (version: number, updatedAt: number) => {
     channelRef.current?.postMessage({
-      type: 'DRAFT_SAVED_REMOTELY',
+      type: "DRAFT_SAVED_REMOTELY",
       id: draftId,
       version,
       updatedAt,
@@ -172,7 +186,6 @@ export function useDraftSyncChannel(
 
   return { broadcastSave };
 }
-
 ```
 
 ---
@@ -181,7 +194,7 @@ export function useDraftSyncChannel(
 
 When a conflict occurs, present the user with a direct resolution modal allowing them to **Overwrite with their current tab**, **Accept remote server version**, or **Review a side-by-side diff**:
 
-```tsx
+```js
 // app/components/ConflictResolutionModal.tsx
 'use client';
 
@@ -264,7 +277,7 @@ export function ConflictResolutionModal({
 
 ### Step 4: Multi-Tab Synchronized Editor Container
 
-```tsx
+```js
 // app/components/SynchronizedDraftEditor.tsx
 'use client';
 
@@ -429,6 +442,6 @@ export function SynchronizedDraftEditor({ initialDraft }: SynchronizedDraftEdito
 
 ### Core Resilience Principles
 
-* **Atomic Check-and-Set:** Always compare `expectedVersion === currentVersion` inside a single database transaction or Redis script to avoid race conditions between two concurrent POST requests.
-* **Proactive `BroadcastChannel` Alignment:** Using `BroadcastChannel` informs passive tabs of updates immediately without waiting for them to save and collide.
-* **Dirty State Protection:** If a passive tab has unmodified text (`isDirtyRef.current === false`), it can automatically adopt the bumped version number so subsequent edits branch off the new head revision cleanly.
+- **Atomic Check-and-Set:** Always compare `expectedVersion === currentVersion` inside a single database transaction or Redis script to avoid race conditions between two concurrent POST requests.
+- **Proactive `BroadcastChannel` Alignment:** Using `BroadcastChannel` informs passive tabs of updates immediately without waiting for them to save and collide.
+- **Dirty State Protection:** If a passive tab has unmodified text (`isDirtyRef.current === false`), it can automatically adopt the bumped version number so subsequent edits branch off the new head revision cleanly.

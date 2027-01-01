@@ -31,7 +31,7 @@ Separate raw primitives from semantic tokens. Semantic tokens point to CSS custo
 /* TIER 1: GLOBAL PRIMITIVES (Raw color palettes, scales, base constants)      */
 /* -------------------------------------------------------------------------- */
 :root {
-  --color-slate-50:  oklch(0.98 0.005 240);
+  --color-slate-50: oklch(0.98 0.005 240);
   --color-slate-100: oklch(0.94 0.01 240);
   --color-slate-800: oklch(0.24 0.02 240);
   --color-slate-900: oklch(0.16 0.02 240);
@@ -98,7 +98,6 @@ Separate raw primitives from semantic tokens. Semantic tokens point to CSS custo
   --radius-component-md: 0.5rem;
   --radius-component-lg: 0.75rem;
 }
-
 ```
 
 ---
@@ -107,7 +106,7 @@ Separate raw primitives from semantic tokens. Semantic tokens point to CSS custo
 
 Components consume semantic utilities created by `@theme` (`bg-primary`, `text-foreground`, `rounded-component-md`) rather than raw utilities like `bg-indigo-600` or `text-slate-900`.
 
-```tsx
+```js
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
@@ -175,6 +174,6 @@ Button.displayName = "Button";
 
 ### Core Principles for Scalability
 
-* **Never Hardcode Theme-Specific Colors in CVA:** Avoid utility classes like `dark:bg-slate-900` or `bg-indigo-600` inside your variant files. Instead, bind them to semantic tokens like `bg-surface` or `bg-primary`.
-* **Centralize Typography Hierarchies:** Set font sizing, line heights, and letter-spacings in `@theme` so text scales proportionally across headings, cards, and buttons.
-* **Preserve the `cn()` Passthrough:** Always merge CVA variants with the incoming `className` prop using `twMerge(clsx(...))` so consumer layout adjustments override component defaults without specificity bugs.
+- **Never Hardcode Theme-Specific Colors in CVA:** Avoid utility classes like `dark:bg-slate-900` or `bg-indigo-600` inside your variant files. Instead, bind them to semantic tokens like `bg-surface` or `bg-primary`.
+- **Centralize Typography Hierarchies:** Set font sizing, line heights, and letter-spacings in `@theme` so text scales proportionally across headings, cards, and buttons.
+- **Preserve the `cn()` Passthrough:** Always merge CVA variants with the incoming `className` prop using `twMerge(clsx(...))` so consumer layout adjustments override component defaults without specificity bugs.

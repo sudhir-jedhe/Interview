@@ -35,7 +35,7 @@ During the render phase, React calls component functions to calculate what the U
 
 Example:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -47,9 +47,7 @@ function Counter() {
     <div>
       <h2>{count}</h2>
 
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
     </div>
   );
 }
@@ -98,16 +96,14 @@ After React determines the changes required, it commits them.
 
 For example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
   return (
     <>
       <h2>{count}</h2>
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
     </>
   );
 }
@@ -161,4 +157,3 @@ useLayoutEffect(() => {
 Suppose a tooltip needs to calculate its position based on the dimensions of a DOM element.
 
 Use `useLayoutEffect` if measuring and positioning after the browser paints would cause a visible jump.
-

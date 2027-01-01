@@ -43,13 +43,13 @@ const [state, formAction, isPending] = useActionState(actionFunction, initialSta
 
 ```
 
-* **`state`:** The value returned by the last execution of `actionFunction`.
-* **`formAction`:** A wrapped action handler passed to `<form action={formAction}>` or `startTransition`.
-* **`isPending`:** A boolean indicating whether the asynchronous action is currently executing.
+- **`state`:** The value returned by the last execution of `actionFunction`.
+- **`formAction`:** A wrapped action handler passed to `<form action={formAction}>` or `startTransition`.
+- **`isPending`:** A boolean indicating whether the asynchronous action is currently executing.
 
 ### Code Example
 
-```tsx
+```js
 "use client";
 
 import { useActionState } from "react";
@@ -71,11 +71,12 @@ export function ProfileForm() {
       </button>
 
       {state?.error && <p className="error">{state.error}</p>}
-      {state?.success && <p className="success">Profile updated successfully!</p>}
+      {state?.success && (
+        <p className="success">Profile updated successfully!</p>
+      )}
     </form>
   );
 }
-
 ```
 
 ---
@@ -88,12 +89,12 @@ Passing `isPending` or `loading` props deep into nested child components (like c
 
 ### Key Rules
 
-* Must be called inside a component **rendered as a child of a `<form>**`.
-* Reads the parent form's status, pending state, submitted form data, method, and action.
+- Must be called inside a component **rendered as a child of a `<form>**`.
+- Reads the parent form's status, pending state, submitted form data, method, and action.
 
 ### Code Example
 
-```tsx
+```js
 "use client";
 
 import { useFormStatus } from "react-dom";
@@ -119,14 +120,17 @@ export function SubmitButton() {
 // Parent Form
 export function SettingsForm() {
   return (
-    <form action={async (formData) => { /* Server Action */ }}>
+    <form
+      action={async (formData) => {
+        /* Server Action */
+      }}
+    >
       <input type="text" name="username" />
       {/* Zero props required! */}
-      <SubmitButton /> 
+      <SubmitButton />
     </form>
   );
 }
-
 ```
 
 ---
@@ -144,13 +148,15 @@ In modern web applications, waiting for a network round-trip to update the UI fe
 ### Signature
 
 ```javascript
-const [optimisticState, addOptimistic] = useOptimistic(passthroughState, updateFn);
-
+const [optimisticState, addOptimistic] = useOptimistic(
+  passthroughState,
+  updateFn,
+);
 ```
 
 ### Code Example
 
-```tsx
+```js
 "use client";
 
 import { useOptimistic, useRef } from "react";
@@ -215,7 +221,7 @@ export function CommentThread({ comments }: { comments: Comment[] }) {
 
 Combining all three hooks establishes an end-to-end, zero-latency form workflow:
 
-```tsx
+```js
 "use client";
 
 import { useActionState, useOptimistic } from "react";
@@ -250,7 +256,7 @@ export function LikeButton({ initialLikes }: { initialLikes: number }) {
     >
       <p>Total Likes: {optimisticLikes}</p>
       {/* 3. Prop-free submit button pending state */}
-      <LikeSubmitButton /> 
+      <LikeSubmitButton />
     </form>
   );
 }

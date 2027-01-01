@@ -2,7 +2,7 @@
 
 Suppose a senior interviewer gives you this code:
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const Child = React.memo(({ user }) => {
@@ -15,14 +15,12 @@ function Parent() {
   const [count, setCount] = useState(0);
 
   const user = {
-    name: "John"
+    name: "John",
   };
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>
 
       <Child user={user} />
     </>
@@ -38,7 +36,7 @@ Every time `Parent` renders, this expression creates a new object:
 
 ```javascript
 const user = {
-  name: "John"
+  name: "John",
 };
 ```
 
@@ -46,11 +44,8 @@ The object reference changes, so React.memo's shallow comparison detects a chang
 
 ### **Solution**
 
-```jsx
-import React, {
-  useMemo,
-  useState
-} from "react";
+```js
+import React, { useMemo, useState } from "react";
 
 const Child = React.memo(({ user }) => {
   console.log("Child rendered");
@@ -61,15 +56,16 @@ const Child = React.memo(({ user }) => {
 function Parent() {
   const [count, setCount] = useState(0);
 
-  const user = useMemo(() => ({
-    name: "John"
-  }), []);
+  const user = useMemo(
+    () => ({
+      name: "John",
+    }),
+    [],
+  );
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>
 
       <Child user={user} />
     </>
@@ -78,4 +74,3 @@ function Parent() {
 ```
 
 Now the object reference remains stable across ordinary parent renders.
-

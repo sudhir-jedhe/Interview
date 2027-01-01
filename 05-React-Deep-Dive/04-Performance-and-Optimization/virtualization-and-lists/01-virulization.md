@@ -36,7 +36,7 @@ Let’s look at a simple example using the `react-window` library, which is one 
 
 Here’s a basic example of how to create a virtualized list with the `FixedSizeList` component from `react-window`:
 
-```jsx
+```js
 import React from "react";
 import { FixedSizeList as List } from "react-window";
 

@@ -4,9 +4,9 @@
 
 ### Why it Matters
 
-* **User Experience (UX):** Eliminates the default browser "No Internet Connection" screen, replacing it with cached content or custom offline views.
-* **Data Integrity:** Prevents data loss when users submit forms or trigger actions while losing connection.
-* **Performance:** Served assets directly from a local cache load significantly faster.
+- **User Experience (UX):** Eliminates the default browser "No Internet Connection" screen, replacing it with cached content or custom offline views.
+- **Data Integrity:** Prevents data loss when users submit forms or trigger actions while losing connection.
+- **Performance:** Served assets directly from a local cache load significantly faster.
 
 ### Core Architecture Components
 
@@ -44,11 +44,11 @@ A **Service Worker** is a specialized, event-driven Web Worker that acts as a cl
 
 ### Key Characteristics
 
-* **Separate Thread:** Runs in a background thread independent of the DOM and main JavaScript execution thread.
-* **Non-Blocking:** Operates asynchronously without impacting UI rendering or blocking page interactions.
-* **Network Proxy:** Can intercept, inspect, modify, or mock incoming and outgoing HTTP/HTTPS requests.
-* **Independent Lifecycle:** Can wake up and execute background tasks (like sync or push notifications) even when the main website tab is closed.
-* **Security:** Requires an HTTPS secure context (or `localhost` for development).
+- **Separate Thread:** Runs in a background thread independent of the DOM and main JavaScript execution thread.
+- **Non-Blocking:** Operates asynchronously without impacting UI rendering or blocking page interactions.
+- **Network Proxy:** Can intercept, inspect, modify, or mock incoming and outgoing HTTP/HTTPS requests.
+- **Independent Lifecycle:** Can wake up and execute background tasks (like sync or push notifications) even when the main website tab is closed.
+- **Security:** Requires an HTTPS secure context (or `localhost` for development).
 
 ---
 
@@ -60,52 +60,50 @@ Offline support is built in three phases: **Registration**, **Caching Strategy I
 
 ```javascript
 // main.js
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', async () => {
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
     try {
-      const registration = await navigator.serviceWorker.register('/sw.js');
-      console.log('ServiceWorker registered with scope:', registration.scope);
+      const registration = await navigator.serviceWorker.register("/sw.js");
+      console.log("ServiceWorker registered with scope:", registration.scope);
     } catch (error) {
-      console.error('ServiceWorker registration failed:', error);
+      console.error("ServiceWorker registration failed:", error);
     }
   });
 }
-
 ```
 
 ### Step 2: Cache Critical Shell Assets (Inside Service Worker)
 
 ```javascript
 // sw.js
-const CACHE_NAME = 'app-cache-v1';
+const CACHE_NAME = "app-cache-v1";
 const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/app.js',
-  '/offline.html'
+  "/",
+  "/index.html",
+  "/styles.css",
+  "/app.js",
+  "/offline.html",
 ];
 
 // Install Event: Pre-cache core application shell
-self.addEventListener('install', (event) => {
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE)),
   );
 });
 
 // Activate Event: Cleanup old caches
-self.addEventListener('activate', (event) => {
+self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
         keys.map((key) => {
           if (key !== CACHE_NAME) return caches.delete(key);
-        })
-      )
-    )
+        }),
+      ),
+    ),
   );
 });
-
 ```
 
 ### Step 3: Intercept Fetch Requests with a Strategy
@@ -113,24 +111,25 @@ self.addEventListener('activate', (event) => {
 ```javascript
 // sw.js
 // Stale-While-Revalidate Caching Strategy Example
-self.addEventListener('fetch', (event) => {
+self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       const fetchPromise = fetch(event.request)
         .then((networkResponse) => {
           if (networkResponse.status === 200) {
             const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+            caches
+              .open(CACHE_NAME)
+              .then((cache) => cache.put(event.request, responseClone));
           }
           return networkResponse;
         })
-        .catch(() => caches.match('/offline.html')); // Fallback on complete network failure
+        .catch(() => caches.match("/offline.html")); // Fallback on complete network failure
 
       return cachedResponse || fetchPromise;
-    })
+    }),
   );
 });
-
 ```
 
 ---
@@ -160,26 +159,28 @@ When the user submits data while offline:
 async function sendData(data) {
   if (navigator.onLine) {
     try {
-      await fetch('/api/submit', { method: 'POST', body: JSON.stringify(data) });
+      await fetch("/api/submit", {
+        method: "POST",
+        body: JSON.stringify(data),
+      });
       return;
     } catch (err) {
-      console.log('Network failed, switching to offline fallback...');
+      console.log("Network failed, switching to offline fallback...");
     }
   }
 
   // 1. Persist payload locally in IndexedDB
-  await saveToIndexedDB('outboxQueue', data);
+  await saveToIndexedDB("outboxQueue", data);
 
   // 2. Register a sync event with the Service Worker
-  if ('serviceWorker' in navigator && 'SyncManager' in window) {
+  if ("serviceWorker" in navigator && "SyncManager" in window) {
     const registration = await navigator.serviceWorker.ready;
-    await registration.sync.register('sync-outbox');
-    console.log('Sync registered successfully!');
+    await registration.sync.register("sync-outbox");
+    console.log("Sync registered successfully!");
   } else {
     // Fallback logic for unsupported browsers
   }
 }
-
 ```
 
 #### 2. Handle the `sync` Event inside the Service Worker
@@ -188,27 +189,27 @@ When the network returns, the browser triggers the `sync` event:
 
 ```javascript
 // sw.js
-self.addEventListener('sync', (event) => {
-  if (event.tag === 'sync-outbox') {
+self.addEventListener("sync", (event) => {
+  if (event.tag === "sync-outbox") {
     // Keep the service worker alive until the async operations resolve
     event.waitUntil(flushOutboxQueue());
   }
 });
 
 async function flushOutboxQueue() {
-  const pendingItems = await getItemsFromIndexedDB('outboxQueue');
+  const pendingItems = await getItemsFromIndexedDB("outboxQueue");
 
   for (const item of pendingItems) {
     try {
-      const response = await fetch('/api/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(item.payload)
+      const response = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(item.payload),
       });
 
       if (response.ok) {
         // Remove successfully processed item from IndexedDB
-        await removeItemFromIndexedDB('outboxQueue', item.id);
+        await removeItemFromIndexedDB("outboxQueue", item.id);
       }
     } catch (err) {
       // Re-throw error to signal browser that sync failed
@@ -217,7 +218,6 @@ async function flushOutboxQueue() {
     }
   }
 }
-
 ```
 
 ---
@@ -242,49 +242,49 @@ Resolving these conflicts requires deliberate strategy selection based on data c
 
 ### 1. Last Write Wins (LWW) / Timestamp-Based
 
-* **How it Works:** The server compares incoming local mutation timestamps against current server timestamps. The write with the latest timestamp overwrites all previous states.
-* **Pros:** Simple to implement, low overhead, deterministic.
-* **Cons:** Prone to **data loss**. Clock skew between user client devices and servers can overwrite more recent intent with stale data if device clocks aren't synchronized (e.g., via Network Time Protocol).
-* **Best Used For:** Simple status updates, settings/preferences toggles, or single-user applications where concurrent multi-device editing is rare.
+- **How it Works:** The server compares incoming local mutation timestamps against current server timestamps. The write with the latest timestamp overwrites all previous states.
+- **Pros:** Simple to implement, low overhead, deterministic.
+- **Cons:** Prone to **data loss**. Clock skew between user client devices and servers can overwrite more recent intent with stale data if device clocks aren't synchronized (e.g., via Network Time Protocol).
+- **Best Used For:** Simple status updates, settings/preferences toggles, or single-user applications where concurrent multi-device editing is rare.
 
 ---
 
 ### 2. Client-Wins vs. Server-Wins (Static Strategy)
 
-* **Server-Wins:** The server rejects incoming offline mutations if the underlying resource version has changed since the client went offline. Local client state is overwritten by current server state.
-* **Client-Wins:** Local mutations force-overwrite server records without checking resource revision states.
-* **Pros:** Standardized rules; easy to reason about programmatically.
-* **Cons:** One side always loses data completely without nuanced merging.
-* **Best Used For:**
-* *Server-Wins:* Critical financial records, stock inventory, or permission systems where server authority is absolute.
-* *Client-Wins:* Draft posts, personal workspace updates, or user profile bio fields.
+- **Server-Wins:** The server rejects incoming offline mutations if the underlying resource version has changed since the client went offline. Local client state is overwritten by current server state.
+- **Client-Wins:** Local mutations force-overwrite server records without checking resource revision states.
+- **Pros:** Standardized rules; easy to reason about programmatically.
+- **Cons:** One side always loses data completely without nuanced merging.
+- **Best Used For:**
+- _Server-Wins:_ Critical financial records, stock inventory, or permission systems where server authority is absolute.
+- _Client-Wins:_ Draft posts, personal workspace updates, or user profile bio fields.
 
 ---
 
 ### 3. Manual / Interactive User Resolution
 
-* **How it Works:** When a mutation conflict occurs, the system preserves both client-side and server-side states. The client UI renders a two-way or three-way diff modal, forcing the user to manually choose which values to retain.
-* **Pros:** Zero unexpected data loss; gives complete control to the human user.
-* **Cons:** Poor user experience if conflicts occur frequently; interrupts workflow.
-* **Best Used For:** High-value text documents (e.g., Git merge conflicts), complex form submissions, or multi-field records where field-by-field selection is necessary.
+- **How it Works:** When a mutation conflict occurs, the system preserves both client-side and server-side states. The client UI renders a two-way or three-way diff modal, forcing the user to manually choose which values to retain.
+- **Pros:** Zero unexpected data loss; gives complete control to the human user.
+- **Cons:** Poor user experience if conflicts occur frequently; interrupts workflow.
+- **Best Used For:** High-value text documents (e.g., Git merge conflicts), complex form submissions, or multi-field records where field-by-field selection is necessary.
 
 ---
 
 ### 4. Operational Transformation (OT)
 
-* **How it Works:** Deconstructs edits into sequence operations (e.g., `insert(index, text)`, `delete(index, length)`). Operations from the client and server are mathematically transformed against each other so that both apply cleanly without invalidating positional indices.
-* **Pros:** Real-time collaboration support; preserves intent for sequential character/array manipulations.
-* **Cons:** High algorithmic complexity; requires a centralized server to order incoming operations.
-* **Best Used For:** Collaborative rich text editors (e.g., Google Docs).
+- **How it Works:** Deconstructs edits into sequence operations (e.g., `insert(index, text)`, `delete(index, length)`). Operations from the client and server are mathematically transformed against each other so that both apply cleanly without invalidating positional indices.
+- **Pros:** Real-time collaboration support; preserves intent for sequential character/array manipulations.
+- **Cons:** High algorithmic complexity; requires a centralized server to order incoming operations.
+- **Best Used For:** Collaborative rich text editors (e.g., Google Docs).
 
 ---
 
 ### 5. Conflict-free Replicated Data Types (CRDTs)
 
-* **How it Works:** Uses specialized client-side data structures (such as State-based or Operation-based CRDTs) that mathematically guarantee convergence across nodes regardless of network delay, out-of-order execution, or concurrent modifications.
-* **Pros:** Entirely decentralized; resolves conflicts automatically without centralized lockouts or user prompts; ideal for offline-first design.
-* **Cons:** Memory footprint overhead (requires metadata tracking for deletions/tombstones and operation history); steep learning curve.
-* **Best Used For:** Offline-first collaborative tools (e.g., Figma canvas, Yjs/Automerge document trees, local-first note-taking apps).
+- **How it Works:** Uses specialized client-side data structures (such as State-based or Operation-based CRDTs) that mathematically guarantee convergence across nodes regardless of network delay, out-of-order execution, or concurrent modifications.
+- **Pros:** Entirely decentralized; resolves conflicts automatically without centralized lockouts or user prompts; ideal for offline-first design.
+- **Cons:** Memory footprint overhead (requires metadata tracking for deletions/tombstones and operation history); steep learning curve.
+- **Best Used For:** Offline-first collaborative tools (e.g., Figma canvas, Yjs/Automerge document trees, local-first note-taking apps).
 
 ---
 
@@ -355,23 +355,22 @@ Set up an IndexedDB store with two object stores: `items` (local cache) and `out
 
 ```javascript
 // db.js
-import { openDB } from 'idb';
+import { openDB } from "idb";
 
 export const initDB = async () => {
-  return openDB('OfflineAppDB', 1, {
+  return openDB("OfflineAppDB", 1, {
     upgrade(db) {
       // Store cached items: { id, data, version }
-      if (!db.objectStoreNames.contains('items')) {
-        db.createObjectStore('items', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains("items")) {
+        db.createObjectStore("items", { keyPath: "id" });
       }
       // Store outbox queue: { id, itemId, payload, baseVersion, timestamp }
-      if (!db.objectStoreNames.contains('outbox')) {
-        db.createObjectStore('outbox', { keyPath: 'id', autoIncrement: true });
+      if (!db.objectStoreNames.contains("outbox")) {
+        db.createObjectStore("outbox", { keyPath: "id", autoIncrement: true });
       }
     },
   });
 };
-
 ```
 
 ---
@@ -382,7 +381,7 @@ This custom React hook optimistically updates local IndexedDB storage and queues
 
 ```javascript
 // useOptimisticMutation.js
-import { initDB } from './db';
+import { initDB } from "./db";
 
 export function useOptimisticMutation() {
   const saveItem = async (itemId, newData, currentVersion) => {
@@ -392,7 +391,7 @@ export function useOptimisticMutation() {
       id: itemId,
       data: newData,
       version: currentVersion, // Preserve current base version locally
-      syncState: 'pending',
+      syncState: "pending",
     };
 
     const outboxEntry = {
@@ -403,9 +402,9 @@ export function useOptimisticMutation() {
     };
 
     // Transactionally update local view and append to queue
-    const tx = db.transaction(['items', 'outbox'], 'readwrite');
-    await tx.objectStore('items').put(updatedItem);
-    await tx.objectStore('outbox').add(outboxEntry);
+    const tx = db.transaction(["items", "outbox"], "readwrite");
+    await tx.objectStore("items").put(updatedItem);
+    await tx.objectStore("outbox").add(outboxEntry);
     await tx.done;
 
     // Trigger sync process if online
@@ -416,7 +415,6 @@ export function useOptimisticMutation() {
 
   return { saveItem };
 }
-
 ```
 
 ---
@@ -427,17 +425,17 @@ The sync processor reads from the `outbox` queue and sends payloads containing t
 
 ```javascript
 // syncService.js
-import { initDB } from './db';
+import { initDB } from "./db";
 
 export async function triggerBackgroundSync() {
   const db = await initDB();
-  const pendingItems = await db.getAll('outbox');
+  const pendingItems = await db.getAll("outbox");
 
   for (const item of pendingItems) {
     try {
       const response = await fetch(`/api/items/${item.itemId}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           data: item.payload,
           baseVersion: item.baseVersion, // Optimistic concurrency token
@@ -448,23 +446,22 @@ export async function triggerBackgroundSync() {
         const updatedRecord = await response.json();
 
         // Server update successful: Update local cache with server's new version
-        const tx = db.transaction(['items', 'outbox'], 'readwrite');
-        await tx.objectStore('items').put({
+        const tx = db.transaction(["items", "outbox"], "readwrite");
+        await tx.objectStore("items").put({
           id: updatedRecord.id,
           data: updatedRecord.data,
           version: updatedRecord.version, // Server incremented version
-          syncState: 'synced',
+          syncState: "synced",
         });
-        await tx.objectStore('outbox').delete(item.id);
+        await tx.objectStore("outbox").delete(item.id);
         await tx.done;
-
       } else if (response.status === 409) {
         // CONFLICT DETECTED: Server has newer changes
         const serverState = await response.json();
         await handleConflictResolution(item, serverState);
       }
     } catch (err) {
-      console.warn('Sync delayed. Will retry when connection stabilizes.', err);
+      console.warn("Sync delayed. Will retry when connection stabilizes.", err);
       break;
     }
   }
@@ -472,7 +469,7 @@ export async function triggerBackgroundSync() {
 
 async function handleConflictResolution(outboxItem, serverState) {
   const db = await initDB();
-  
+
   // Strategy: Store conflict state locally to prompt user in UI
   const conflictRecord = {
     id: outboxItem.itemId,
@@ -480,15 +477,14 @@ async function handleConflictResolution(outboxItem, serverState) {
     serverData: serverState.currentData,
     baseVersion: outboxItem.baseVersion,
     serverVersion: serverState.currentVersion,
-    syncState: 'conflict',
+    syncState: "conflict",
   };
 
-  const tx = db.transaction(['items', 'outbox'], 'readwrite');
-  await tx.objectStore('items').put(conflictRecord);
-  await tx.objectStore('outbox').delete(outboxItem.id); // Remove failed entry from outbox
+  const tx = db.transaction(["items", "outbox"], "readwrite");
+  await tx.objectStore("items").put(conflictRecord);
+  await tx.objectStore("outbox").delete(outboxItem.id); // Remove failed entry from outbox
   await tx.done;
 }
-
 ```
 
 ---
@@ -497,10 +493,10 @@ async function handleConflictResolution(outboxItem, serverState) {
 
 When a `409 Conflict` status updates IndexedDB state to `syncState: 'conflict'`, render a resolution UI for the user.
 
-```jsx
+```js
 // ItemEditor.jsx
-import React, { useEffect, useState } from 'react';
-import { initDB } from './db';
+import React, { useEffect, useState } from "react";
+import { initDB } from "./db";
 
 export function ItemEditor({ itemId }) {
   const [item, setItem] = useState(null);
@@ -508,7 +504,7 @@ export function ItemEditor({ itemId }) {
   useEffect(() => {
     async function loadItem() {
       const db = await initDB();
-      const record = await db.get('items', itemId);
+      const record = await db.get("items", itemId);
       setItem(record);
     }
     loadItem();
@@ -516,13 +512,13 @@ export function ItemEditor({ itemId }) {
 
   const resolveConflict = async (chosenData, targetVersion) => {
     const db = await initDB();
-    
+
     // Replace local record with resolved data and update version to latest server version
-    await db.put('items', {
+    await db.put("items", {
       id: itemId,
       data: chosenData,
       version: targetVersion,
-      syncState: 'synced',
+      syncState: "synced",
     });
 
     // Queue fresh write back to server using the updated serverVersion
@@ -532,17 +528,21 @@ export function ItemEditor({ itemId }) {
 
   if (!item) return <div>Loading...</div>;
 
-  if (item.syncState === 'conflict') {
+  if (item.syncState === "conflict") {
     return (
       <div className="conflict-modal">
         <h3>Version Conflict Detected</h3>
         <p>This item was modified on another device while you were offline.</p>
-        
+
         <div className="diff-view">
           <div>
             <h4>Your Local Changes</h4>
             <pre>{JSON.stringify(item.localData, null, 2)}</pre>
-            <button onClick={() => resolveConflict(item.localData, item.serverVersion)}>
+            <button
+              onClick={() =>
+                resolveConflict(item.localData, item.serverVersion)
+              }
+            >
               Keep My Version
             </button>
           </div>
@@ -550,7 +550,11 @@ export function ItemEditor({ itemId }) {
           <div>
             <h4>Server Version (v{item.serverVersion})</h4>
             <pre>{JSON.stringify(item.serverData, null, 2)}</pre>
-            <button onClick={() => resolveConflict(item.serverData, item.serverVersion)}>
+            <button
+              onClick={() =>
+                resolveConflict(item.serverData, item.serverVersion)
+              }
+            >
               Accept Server Version
             </button>
           </div>
@@ -561,7 +565,6 @@ export function ItemEditor({ itemId }) {
 
   return <div>Item Content: {JSON.stringify(item.data)}</div>;
 }
-
 ```
 
 ---

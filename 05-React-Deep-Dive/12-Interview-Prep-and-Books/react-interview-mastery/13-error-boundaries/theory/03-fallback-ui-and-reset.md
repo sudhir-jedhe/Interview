@@ -2,10 +2,12 @@
 
 Keep fallback UI simple and self-contained (don't rely on the same data/context that may have caused the crash — remember, a boundary can't catch errors thrown by its own fallback). Common patterns: a static "Something went wrong" message with a reload button, a "Try again" button that resets the boundary's state, or a more specific per-section message ("Couldn't load your recent orders") that doesn't take down the whole page.
 
-```jsx
+```js
 class ErrorBoundary extends React.Component {
   state = { hasError: false };
-  static getDerivedStateFromError() { return { hasError: true }; }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
   handleReset = () => this.setState({ hasError: false });
   render() {
     if (this.state.hasError) {

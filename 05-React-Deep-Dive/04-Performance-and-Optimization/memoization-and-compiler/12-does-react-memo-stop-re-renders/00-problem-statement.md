@@ -51,8 +51,8 @@ Even though `Child` is wrapped in `React.memo()`, it will still re-render on eve
 
 # Recreated Code Example
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const Child = React.memo(({ user }) => {
   console.log("Rendered");
@@ -69,7 +69,6 @@ function Parent() {
     </>
   );
 }
-
 ```
 
 ---
@@ -82,9 +81,8 @@ function Parent() {
 2. State changes in `Parent`, forcing `Parent` to re-render.
 3. As `Parent` executes its render function again, it encounters:
 
-```jsx
+```js
 <Child user={{ name: "Priya" }} />
-
 ```
 
 1. `Parent` creates a **brand-new inline object literal** in memory: `{ name: "Priya" }`.
@@ -97,17 +95,15 @@ function Parent() {
 
 ```javascript
 // Shallow comparison executed internally by React.memo:
-prevProps.user === nextProps.user
-
+prevProps.user === nextProps.user;
 ```
 
-* In JavaScript, **objects are compared by reference, not by value**.
-* Every time `Parent` renders, the expression `user={{ name: "Priya" }}` evaluates to a **new object in memory with a brand-new reference address**.
-* Because `prevProps.user !== nextProps.user` evaluates to `false`, `React.memo()` concludes that the props have changed and allows `Child` to re-render.
+- In JavaScript, **objects are compared by reference, not by value**.
+- Every time `Parent` renders, the expression `user={{ name: "Priya" }}` evaluates to a **new object in memory with a brand-new reference address**.
+- Because `prevProps.user !== nextProps.user` evaluates to `false`, `React.memo()` concludes that the props have changed and allows `Child` to re-render.
 
 ---
 
 # How to Fix It
 
 To make `React.memo()` actually work in this scenario, you must keep the reference of the `user` object stable across re-renders. Here are the three standard solutions:
-

@@ -1,6 +1,6 @@
 # 4. useWindowSize
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 export function useWindowSize() {
@@ -29,7 +29,7 @@ export function useWindowSize() {
 
 # 5. useBreakpoint
 
-```jsx
+```js
 import { useWindowSize } from "./useWindowSize";
 
 export function useBreakpoint() {
@@ -47,7 +47,7 @@ export function useBreakpoint() {
 
 # 6. useClickAnywhere
 
-```jsx
+```js
 import { useEffect } from "react";
 
 export function useClickAnywhere(callback) {
@@ -63,7 +63,7 @@ export function useClickAnywhere(callback) {
 
 # 7. useEventListener
 
-```jsx
+```js
 import { useEffect } from "react";
 
 export function useEventListener(event, handler, element = window) {
@@ -79,7 +79,7 @@ export function useEventListener(event, handler, element = window) {
 
 # 8. useInputControl
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useInputControl(initial = "") {
@@ -101,7 +101,7 @@ export function useInputControl(initial = "") {
 
 # 9. useInterval
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 export function useInterval(callback, delay) {
@@ -127,7 +127,7 @@ export function useInterval(callback, delay) {
 
 # 10. useKeyPress
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 export function useKeyPress(targetKey) {
@@ -165,7 +165,7 @@ export function useKeyPress(targetKey) {
 
 # 11. usePreviousState
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 export function usePreviousState(value) {
@@ -183,7 +183,7 @@ export function usePreviousState(value) {
 
 # 12. useSet
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useSet(initialValue = new Set()) {
@@ -216,7 +216,7 @@ export function useSet(initialValue = new Set()) {
 
 # 13. useThrottle
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 export function useThrottle(value, delay) {
@@ -287,7 +287,7 @@ These hooks are frequently asked in Senior Frontend and React interview rounds b
 
 Delays updating a value until the user stops changing it.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 export function useDebounce(value, delay = 500) {
@@ -307,7 +307,7 @@ export function useDebounce(value, delay = 500) {
 
 ### Usage
 
-```jsx
+```js
 const [search, setSearch] = useState("");
 
 const debouncedSearch = useDebounce(search, 500);
@@ -319,7 +319,7 @@ const debouncedSearch = useDebounce(search, 500);
 
 Handles async operations.
 
-```jsx
+```js
 import { useCallback, useState } from "react";
 
 export function useAsync(asyncFunction) {
@@ -363,7 +363,7 @@ export function useAsync(asyncFunction) {
 
 # 3. `useFetch`
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 export function useFetch(url) {
@@ -411,7 +411,7 @@ export function useFetch(url) {
 
 # 4. `useLocalStorage`
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useLocalStorage(key, initialValue) {
@@ -435,7 +435,7 @@ export function useLocalStorage(key, initialValue) {
 
 # 5. `useUndoRedo`
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useUndoRedo(initial) {
@@ -473,7 +473,7 @@ export function useUndoRedo(initial) {
 
 # 6. `useHover`
 
-```jsx
+```js
 import { useRef, useState, useEffect } from "react";
 
 export function useHover() {
@@ -509,7 +509,7 @@ export function useHover() {
 
 # 7. `useLongPress`
 
-```jsx
+```js
 import { useRef } from "react";
 
 export function useLongPress(callback, delay = 500) {
@@ -534,7 +534,7 @@ export function useLongPress(callback, delay = 500) {
 
 ### Usage
 
-```jsx
+```js
 const longPress = useLongPress(() => {
   console.log("Long pressed");
 });
@@ -544,7 +544,7 @@ const longPress = useLongPress(() => {
 
 # 8. `useVirtualizedList`
 
-```jsx
+```js
 import { useMemo } from "react";
 
 export function useVirtualizedList({
@@ -573,7 +573,7 @@ export function useVirtualizedList({
 
 # 9. `useIntersectionObserver`
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 export function useIntersectionObserver(ref) {
@@ -599,7 +599,7 @@ export function useIntersectionObserver(ref) {
 
 # 10. `useInfiniteScroll`
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 export function useInfiniteScroll(callback) {
@@ -625,7 +625,7 @@ export function useInfiniteScroll(callback) {
 
 ### Usage
 
-```jsx
+```js
 const loadMoreRef = useInfiniteScroll(fetchNextPage);
 
 return (
@@ -696,7 +696,7 @@ Features:
 ✅ Stale State
 ```
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 const cache = new Map();
@@ -752,7 +752,7 @@ Delete
 POST API
 ```
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useMutation(mutationFn) {
@@ -783,7 +783,7 @@ export function useMutation(mutationFn) {
 
 ### Usage
 
-```jsx
+```js
 const { mutate } = useMutation(createEmployee);
 
 mutate(employeeData);
@@ -793,7 +793,7 @@ mutate(employeeData);
 
 # 3. `useWebSocket`
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 export function useWebSocket(url) {
@@ -828,7 +828,7 @@ export function useWebSocket(url) {
 
 React's official external-store subscription hook.
 
-```jsx
+```js
 import { useSyncExternalStore } from "react";
 
 const store = {
@@ -863,7 +863,7 @@ export function useCounterStore() {
 
 ### Usage
 
-```jsx
+```js
 const count = useCounterStore();
 ```
 
@@ -880,7 +880,7 @@ Editor
 Drawing App
 ```
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useCommandPattern() {
@@ -913,7 +913,7 @@ export function useCommandPattern() {
 
 # 6. `useStateMachine`
 
-```jsx
+```js
 import { useReducer } from "react";
 
 const machine = {
@@ -948,7 +948,7 @@ export function useStateMachine() {
 
 ### Usage
 
-```jsx
+```js
 send("START");
 
 send("SUCCESS");
@@ -960,7 +960,7 @@ send("SUCCESS");
 
 Inspired by XState.
 
-```jsx
+```js
 import { useReducer } from "react";
 
 function actorReducer(state, event) {
@@ -1007,7 +1007,7 @@ Like/Unlike
 Shopping Cart
 ```
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useOptimisticCache(initialData) {
@@ -1034,7 +1034,7 @@ export function useOptimisticCache(initialData) {
 
 ### Usage
 
-```jsx
+```js
 updateOptimistically(
   (users) =>
     users.map((user) =>
@@ -1126,7 +1126,7 @@ Here are **more advanced custom hooks** frequently discussed in **Senior React /
 
 ## `useCounter`
 
-```jsx
+```js
 export function useCounter(initial = 0) {
   const [count, setCount] = useState(initial);
 
@@ -1143,7 +1143,7 @@ export function useCounter(initial = 0) {
 
 ## `useList`
 
-```jsx
+```js
 export function useList(initial = []) {
   const [list, setList] = useState(initial);
 
@@ -1160,7 +1160,7 @@ export function useList(initial = []) {
 
 ## `useQueue`
 
-```jsx
+```js
 export function useQueue(initial = []) {
   const [queue, setQueue] = useState(initial);
 
@@ -1188,7 +1188,7 @@ export function useQueue(initial = []) {
 
 ## `useClipboard`
 
-```jsx
+```js
 export function useClipboard() {
   const [copied, setCopied] = useState(false);
 
@@ -1208,7 +1208,7 @@ export function useClipboard() {
 
 ## `useOnlineStatus`
 
-```jsx
+```js
 export function useOnlineStatus() {
   const [online, setOnline] = useState(navigator.onLine);
 
@@ -1236,7 +1236,7 @@ export function useOnlineStatus() {
 
 ## `useDocumentTitle`
 
-```jsx
+```js
 export function useDocumentTitle(title) {
   useEffect(() => {
     document.title = title;
@@ -1252,7 +1252,7 @@ export function useDocumentTitle(title) {
 
 Avoid stale closures.
 
-```jsx
+```js
 import { useRef } from "react";
 
 export function useLatest(value) {
@@ -1268,7 +1268,7 @@ export function useLatest(value) {
 
 ## `useMemoizedFn`
 
-```jsx
+```js
 import { useRef, useCallback } from "react";
 
 export function useMemoizedFn(fn) {
@@ -1286,7 +1286,7 @@ export function useMemoizedFn(fn) {
 
 ## `useSessionStorage`
 
-```jsx
+```js
 export function useSessionStorage(key, initial) {
   const [value, setValue] = useState(() => {
     const stored = sessionStorage.getItem(key);
@@ -1308,7 +1308,7 @@ export function useSessionStorage(key, initial) {
 
 ## `useForm`
 
-```jsx
+```js
 export function useForm(initialValues) {
   const [values, setValues] = useState(initialValues);
 
@@ -1337,7 +1337,7 @@ export function useForm(initialValues) {
 
 ## `useMediaQuery`
 
-```jsx
+```js
 export function useMediaQuery(query) {
   const [matches, setMatches] = useState(window.matchMedia(query).matches);
 
@@ -1363,7 +1363,7 @@ export function useMediaQuery(query) {
 
 (requestAnimationFrame)
 
-```jsx
+```js
 export function useRaf(callback) {
   useEffect(() => {
     let frameId;
@@ -1387,7 +1387,7 @@ export function useRaf(callback) {
 
 ## `usePermission`
 
-```jsx
+```js
 const permissions = {
   ADMIN: ["CREATE", "EDIT", "DELETE"],
 
@@ -1403,7 +1403,7 @@ export function usePermission(role) {
 
 ## `useFeatureFlag`
 
-```jsx
+```js
 export function useFeatureFlag(feature) {
   const flags = {
     darkMode: true,
@@ -1466,7 +1466,7 @@ These are **Architect-Level React Hooks** commonly used in large-scale applicati
 
 Feature Toggles / A-B Testing
 
-```jsx
+```js
 import { useMemo } from "react";
 
 const flags = {
@@ -1482,7 +1482,7 @@ export function useFeatureFlag(flagName) {
 
 ### Usage
 
-```jsx
+```js
 const isNewDashboard = useFeatureFlag("newDashboard");
 
 return isNewDashboard ? <NewDashboard /> : <LegacyDashboard />;
@@ -1494,7 +1494,7 @@ return isNewDashboard ? <NewDashboard /> : <LegacyDashboard />;
 
 Role-Based Access Control (RBAC)
 
-```jsx
+```js
 const permissions = {
   ADMIN: ["CREATE", "EDIT", "DELETE", "VIEW"],
 
@@ -1512,7 +1512,7 @@ export function usePermission(role) {
 
 ### Usage
 
-```jsx
+```js
 const { can } = usePermission("ADMIN");
 
 {
@@ -1524,7 +1524,7 @@ const { can } = usePermission("ADMIN");
 
 # 3. `useQuery` (Enterprise Cache)
 
-```jsx
+```js
 const cache = new Map();
 
 export function useQuery(key, fetcher) {
@@ -1561,7 +1561,7 @@ export function useQuery(key, fetcher) {
 
 # 4. `useMutation`
 
-```jsx
+```js
 export function useMutation(apiCall) {
   const [loading, setLoading] = useState(false);
 
@@ -1584,7 +1584,7 @@ export function useMutation(apiCall) {
 
 ### Usage
 
-```jsx
+```js
 const { mutate } = useMutation(createEmployee);
 
 mutate(data);
@@ -1596,7 +1596,7 @@ mutate(data);
 
 React Query style optimistic updates.
 
-```jsx
+```js
 export function useOptimisticCache(initialData) {
   const [data, setData] = useState(initialData);
 
@@ -1623,7 +1623,7 @@ export function useOptimisticCache(initialData) {
 
 ### Usage
 
-```jsx
+```js
 optimisticUpdate(
   (users) =>
     users.map((user) =>
@@ -1645,7 +1645,7 @@ optimisticUpdate(
 
 Redux/Zustand Internals
 
-```jsx
+```js
 import { useSyncExternalStore } from "react";
 
 const store = {
@@ -1675,7 +1675,7 @@ export function useCounterStore() {
 
 # 7. `useStateMachine`
 
-```jsx
+```js
 const machine = {
   idle: {
     START: "loading",
@@ -1723,7 +1723,7 @@ success
 
 Inspired by XState.
 
-```jsx
+```js
 function reducer(state, event) {
   switch (event.type) {
     case "INCREMENT":
@@ -1755,7 +1755,7 @@ export function useActorModel() {
 
 ### Usage
 
-```jsx
+```js
 send({
   type: "INCREMENT",
 });
@@ -1775,7 +1775,7 @@ Workflow
 Editor
 ```
 
-```jsx
+```js
 export function useCommandPattern() {
   const [history, setHistory] = useState([]);
 
@@ -1804,7 +1804,7 @@ export function useCommandPattern() {
 
 # 10. Offline-First Hook
 
-```jsx
+```js
 export function useOfflineQueue() {
   const [queue, setQueue] = useState([]);
 
@@ -1840,7 +1840,7 @@ export function useOfflineQueue() {
 
 Instead of storing state, store events.
 
-```jsx
+```js
 export function useEventSourcing() {
   const [events, setEvents] = useState([]);
 
@@ -1862,7 +1862,7 @@ export function useEventSourcing() {
 
 ### Example Events
 
-```jsx
+```js
 [
   {
     type: "EMPLOYEE_CREATED",
@@ -1882,7 +1882,7 @@ export function useEventSourcing() {
 
 Separate Reads and Writes.
 
-```jsx
+```js
 export function useCQRS(queryFn, commandFn) {
   const query = async (params) => queryFn(params);
 
@@ -1897,7 +1897,7 @@ export function useCQRS(queryFn, commandFn) {
 
 ### Usage
 
-```jsx
+```js
 const { query, command } = useCQRS(getEmployees, createEmployee);
 
 await query();
@@ -1980,7 +1980,7 @@ These are **behaviour hooks** used in design systems (Material UI, Radix UI, Hea
 
 Manages tab navigation logic.
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useTab(tabs, initialIndex = 0) {
@@ -2002,7 +2002,7 @@ export function useTab(tabs, initialIndex = 0) {
 
 ### Usage
 
-```jsx
+```js
 const { activeIndex, setActiveIndex } = useTab([
   "Profile",
   "Settings",
@@ -2016,7 +2016,7 @@ const { activeIndex, setActiveIndex } = useTab([
 
 Single Accordion
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useAccordion(initial = false) {
@@ -2033,7 +2033,7 @@ export function useAccordion(initial = false) {
 
 ### Multiple Accordion
 
-```jsx
+```js
 export function useAccordionGroup() {
   const [openId, setOpenId] = useState(null);
 
@@ -2054,7 +2054,7 @@ export function useAccordionGroup() {
 
 Accessibility + Keyboard Support
 
-```jsx
+```js
 export function useButton(onClick) {
   const handleKeyDown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -2073,7 +2073,7 @@ export function useButton(onClick) {
 
 ### Usage
 
-```jsx
+```js
 const buttonProps = useButton(() => {
   console.log("clicked");
 });
@@ -2087,7 +2087,7 @@ const buttonProps = useButton(() => {
 
 Controlled input abstraction.
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useInput(initial = "") {
@@ -2110,7 +2110,7 @@ export function useInput(initial = "") {
 
 # 5. useRadioGroup
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useRadioGroup(initial) {
@@ -2128,7 +2128,7 @@ export function useRadioGroup(initial) {
 
 # 6. useCheckboxGroup
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useCheckboxGroup() {
@@ -2161,7 +2161,7 @@ Dropdown
 Tooltip
 ```
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useDisclosure(initial = false) {
@@ -2183,7 +2183,7 @@ export function useDisclosure(initial = false) {
 
 # 8. useDropdown
 
-```jsx
+```js
 export function useDropdown() {
   const [open, setOpen] = useState(false);
 
@@ -2202,7 +2202,7 @@ export function useDropdown() {
 
 Keyboard Accessible Menu
 
-```jsx
+```js
 export function useMenu(items) {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -2225,7 +2225,7 @@ export function useMenu(items) {
 
 Autocomplete / Search Dropdown
 
-```jsx
+```js
 export function useCombobox(items) {
   const [query, setQuery] = useState("");
 
@@ -2247,7 +2247,7 @@ export function useCombobox(items) {
 
 Enterprise Form Hook
 
-```jsx
+```js
 export function useFormField(initial) {
   const [value, setValue] = useState(initial);
 
@@ -2274,7 +2274,7 @@ export function useFormField(initial) {
 
 # 12. useStepper
 
-```jsx
+```js
 export function useStepper(total) {
   const [step, setStep] = useState(1);
 
@@ -2393,7 +2393,7 @@ Supports:
 ✅ Accessibility
 ```
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useTab(totalTabs) {
@@ -2433,7 +2433,7 @@ export function useTab(totalTabs) {
 
 Single Expand
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useAccordion() {
@@ -2450,7 +2450,7 @@ export function useAccordion() {
 
 # Multi Accordion
 
-```jsx
+```js
 export function useAccordionGroup() {
   const [openIds, setOpenIds] = useState([]);
 
@@ -2473,7 +2473,7 @@ export function useAccordionGroup() {
 
 Accessible menu navigation.
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useMenu(items) {
@@ -2502,7 +2502,7 @@ export function useMenu(items) {
 
 # 4. useDropdown
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useDropdown() {
@@ -2521,7 +2521,7 @@ export function useDropdown() {
 
 # 5. useStepper
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useStepper(total) {
@@ -2556,7 +2556,7 @@ Dropdown
 Accordion
 ```
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useDisclosure(initial = false) {
@@ -2578,7 +2578,7 @@ export function useDisclosure(initial = false) {
 
 # 7. useModal
 
-```jsx
+```js
 export function useModal() {
   const { isOpen, open, close } = useDisclosure();
 
@@ -2596,7 +2596,7 @@ export function useModal() {
 
 Adds accessibility.
 
-```jsx
+```js
 export function useDialog() {
   return {
     role: "dialog",
@@ -2609,7 +2609,7 @@ export function useDialog() {
 
 # 9. usePopover
 
-```jsx
+```js
 export function usePopover() {
   const { isOpen, open, close, toggle } = useDisclosure();
 
@@ -2626,7 +2626,7 @@ export function usePopover() {
 
 # 10. useTooltip
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useTooltip() {
@@ -2648,7 +2648,7 @@ export function useTooltip() {
 
 Accessibility-friendly button.
 
-```jsx
+```js
 export function useButton(onClick) {
   const onKeyDown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -2671,7 +2671,7 @@ export function useButton(onClick) {
 
 Modal Accessibility.
 
-```jsx
+```js
 import { useEffect } from "react";
 
 export function useFocusTrap(ref) {
@@ -2713,7 +2713,7 @@ export function useFocusTrap(ref) {
 
 Global Keyboard Shortcuts
 
-```jsx
+```js
 import { useEffect } from "react";
 
 export function useKeyboard(key, callback) {
@@ -2733,7 +2733,7 @@ export function useKeyboard(key, callback) {
 
 ### Usage
 
-```jsx
+```js
 useKeyboard("Escape", closeModal);
 ```
 
@@ -2741,7 +2741,7 @@ useKeyboard("Escape", closeModal);
 
 # 14. useAriaLabel
 
-```jsx
+```js
 export function useAriaLabel(label) {
   return {
     "aria-label": label,
@@ -2755,7 +2755,7 @@ export function useAriaLabel(label) {
 
 Show focus ring only for keyboard users.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 export function useFocusVisible() {
@@ -2904,7 +2904,7 @@ Toolbar
 
 ## Hook
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useRovingTabIndex(count) {
@@ -2962,7 +2962,7 @@ Banana highlighted
 
 ## Hook
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 export function useTypeAheadSearch(items) {
@@ -3012,7 +3012,7 @@ Vertical
 
 ## Hook
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useCompositeNavigation(rows, cols) {
@@ -3076,7 +3076,7 @@ Categories
 
 ## Hook
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useTreeView() {
@@ -3119,7 +3119,7 @@ Slack
 
 ## Hook
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useCommandPalette(commands) {
@@ -3163,7 +3163,7 @@ Figma
 
 ## Hook
 
-```jsx
+```js
 import { useEffect } from "react";
 
 export function useHotkeys(shortcut, callback) {
@@ -3188,7 +3188,7 @@ export function useHotkeys(shortcut, callback) {
 
 ### Usage
 
-```jsx
+```js
 useHotkeys("Ctrl+K", openPalette);
 
 useHotkeys("Ctrl+S", saveDocument);
@@ -3208,7 +3208,7 @@ Excel Clone
 
 ## Hook
 
-```jsx
+```js
 export function useAccessibleGrid(rows, cols) {
   const [cell, setCell] = useState({
     row: 0,
@@ -3255,7 +3255,7 @@ Task Management
 
 ## Hook
 
-```jsx
+```js
 import { useState } from "react";
 
 export function useDragAndDrop() {
@@ -3328,44 +3328,43 @@ Before you finalize `additionalHooks.md` in your repo, here is a focused **code 
 
 ### **1. High-Impact Bugs to Fix in Your Reference**
 
-* **`useThrottle` is actually `useDebounce`:**
-In `#13 useThrottle`, the `useEffect` cleanup clears `timer` on every change of `value`, so the value only updates *after* the user stops changing it for `delay` ms. That is **debouncing**, not throttling. A real `useThrottle` tracks `lastRanRef = useRef(Date.now())` and only updates once per interval (`delay - (Date.now() - lastRanRef.current)`).
-* **`useFetch` has no `response.ok` check, `AbortController`, or `mounted` guard in `catch`/`finally`:**
-* `fetch()` does not reject on `404`/`500`—check `if (!response.ok) throw new Error(response.statusText)`.
-* Guard `setError` and `setLoading(false)` with `if (mounted)` (or better yet, pass an `AbortController` `signal` to `fetch` and ignore `AbortError`).
+- **`useThrottle` is actually `useDebounce`:**
+  In `#13 useThrottle`, the `useEffect` cleanup clears `timer` on every change of `value`, so the value only updates _after_ the user stops changing it for `delay` ms. That is **debouncing**, not throttling. A real `useThrottle` tracks `lastRanRef = useRef(Date.now())` and only updates once per interval (`delay - (Date.now() - lastRanRef.current)`).
+- **`useFetch` has no `response.ok` check, `AbortController`, or `mounted` guard in `catch`/`finally`:**
+- `fetch()` does not reject on `404`/`500`—check `if (!response.ok) throw new Error(response.statusText)`.
+- Guard `setError` and `setLoading(false)` with `if (mounted)` (or better yet, pass an `AbortController` `signal` to `fetch` and ignore `AbortError`).
 
-* **`useWindowSize`, `useLocalStorage`, `useMediaQuery`, and `useOnlineStatus` lack SSR guards:**
-Calling `window.innerWidth`, `localStorage`, `window.matchMedia`, or `navigator.onLine` directly during initial state throws a `ReferenceError` in Next.js / SSR. Guard with `typeof window === "undefined"` (or use `useSyncExternalStore` with a `getServerSnapshot` argument).
-* **`useEventListener` & `useClickAnywhere` tear down listeners on inline callbacks:**
-If a consumer passes an inline arrow function, `[callback]` / `[handler]` changes every render and repeatedly removes/re-adds the DOM listener. Storing the latest handler in a `useRef` (just like you did in `useInterval`) keeps the listener attached once.
-* **`useOptimisticCache` closes over stale `data`:**
+- **`useWindowSize`, `useLocalStorage`, `useMediaQuery`, and `useOnlineStatus` lack SSR guards:**
+  Calling `window.innerWidth`, `localStorage`, `window.matchMedia`, or `navigator.onLine` directly during initial state throws a `ReferenceError` in Next.js / SSR. Guard with `typeof window === "undefined"` (or use `useSyncExternalStore` with a `getServerSnapshot` argument).
+- **`useEventListener` & `useClickAnywhere` tear down listeners on inline callbacks:**
+  If a consumer passes an inline arrow function, `[callback]` / `[handler]` changes every render and repeatedly removes/re-adds the DOM listener. Storing the latest handler in a `useRef` (just like you did in `useInterval`) keeps the listener attached once.
+- **`useOptimisticCache` closes over stale `data`:**
 
-```jsx
+```js
 const oldData = data; // Stale if two optimistic updates fire back-to-back!
-
 ```
 
-If a user clicks "Like" on two items quickly and the first request fails, `setData(previous)` wipes out the second like too. In production, roll back by *inverting the specific item* or using a functional reducer/queue keyed by mutation ID.
+If a user clicks "Like" on two items quickly and the first request fails, `setData(previous)` wipes out the second like too. In production, roll back by _inverting the specific item_ or using a functional reducer/queue keyed by mutation ID.
 
-* **`useUndoRedo` loses history on rapid updates:**
-`set(newValue)` reads closed-over `history` and `index`. Combining `{ history, index }` into a single state object with a functional updater `setState((prev) => ...)` eliminates stale-closure drift—matching the pattern we used in `useList`.
-* **`useFocusTrap` has three subtle accessibility bugs:**
+- **`useUndoRedo` loses history on rapid updates:**
+  `set(newValue)` reads closed-over `history` and `index`. Combining `{ history, index }` into a single state object with a functional updater `setState((prev) => ...)` eliminates stale-closure drift—matching the pattern we used in `useList`.
+- **`useFocusTrap` has three subtle accessibility bugs:**
 
 1. `elements` is queried once on mount (misses dynamically added inputs/buttons).
 2. The selector `"button,input,a[href]"` skips `<select>`, `<textarea>`, and `[tabindex]:not([tabindex="-1"])`, and doesn't exclude `[disabled]`.
 3. It doesn't restore focus to the trigger element when the modal closes.
 
-* **`useQueue.dequeue()` mutates/reads stale `queue[0]`:**
-Reading `const first = queue[0]` before `setQueue` can return a stale item on back-to-back calls.
-* **`useLocalStorage` & `useSessionStorage` missing `try/catch`:**
-Quota errors or restricted privacy modes will crash the app unless `getItem` / `setItem` / `JSON.parse` are wrapped in `try/catch`.
+- **`useQueue.dequeue()` mutates/reads stale `queue[0]`:**
+  Reading `const first = queue[0]` before `setQueue` can return a stale item on back-to-back calls.
+- **`useLocalStorage` & `useSessionStorage` missing `try/catch`:**
+  Quota errors or restricted privacy modes will crash the app unless `getItem` / `setItem` / `JSON.parse` are wrapped in `try/catch`.
 
 ---
 
 ### **2. Quick Architecture Note on `useHotkeys` & `useButton`**
 
-* **`useHotkeys`:** Currently only parses `"Ctrl+..."` and ignores `metaKey` (macOS `Cmd`), `shiftKey`, and `altKey`. Also consider skipping the handler when `e.target` is an `<input>`, `<textarea>`, or `contentEditable` element unless explicitly allowed.
-* **`useButton`:** When handling `Enter` or `" "` on a non-`<button>` element, call `e.preventDefault()` on `" "` so the browser doesn't scroll the page downward.
+- **`useHotkeys`:** Currently only parses `"Ctrl+..."` and ignores `metaKey` (macOS `Cmd`), `shiftKey`, and `altKey`. Also consider skipping the handler when `e.target` is an `<input>`, `<textarea>`, or `contentEditable` element unless explicitly allowed.
+- **`useButton`:** When handling `Enter` or `" "` on a non-`<button>` element, call `e.preventDefault()` on `" "` so the browser doesn't scroll the page downward.
 
 Rewrite useThrottle (true interval throttling), useFetch (with AbortController and response.ok), useEventListener (with latest-handler ref), and useFocusTrap (dynamic query + disabled exclusion + focus restore) as production-ready hooks.
 
@@ -3378,7 +3377,7 @@ Here are drop-in, production-ready JavaScript rewrites for **`useThrottle`**, **
 Unlike `useDebounce` (which resets the timer on every change), this version tracks `lastRanRef` so `throttledValue` updates **at most once every `delay` ms**, with a trailing update queued if `value` changed mid-interval.
 
 ```javascript
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 export function useThrottle(value, delay = 300) {
   const [throttledValue, setThrottledValue] = useState(value);
@@ -3403,20 +3402,19 @@ export function useThrottle(value, delay = 300) {
 
   return throttledValue;
 }
-
 ```
 
 ---
 
 ### 2. `useFetch.js` (`AbortController` + `response.ok` + Stale-Request Protection)
 
-* Aborts in-flight requests on URL change or unmount using `AbortController`.
-* Checks `response.ok` so HTTP `404`/`500` responses properly surface as errors.
-* Ignores `AbortError` and guards state updates so stale requests never overwrite newer data.
-* Supports `null`/`undefined` URLs for conditional fetching.
+- Aborts in-flight requests on URL change or unmount using `AbortController`.
+- Checks `response.ok` so HTTP `404`/`500` responses properly surface as errors.
+- Ignores `AbortError` and guards state updates so stale requests never overwrite newer data.
+- Supports `null`/`undefined` URLs for conditional fetching.
 
 ```javascript
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export function useFetch(url, options) {
   const [data, setData] = useState(null);
@@ -3453,7 +3451,7 @@ export function useFetch(url, options) {
           setData(json);
         }
       } catch (err) {
-        if (err.name === 'AbortError') return;
+        if (err.name === "AbortError") return;
         if (isActive) {
           setError(err);
         }
@@ -3475,19 +3473,18 @@ export function useFetch(url, options) {
 
   return { data, loading, error };
 }
-
 ```
 
 ---
 
 ### 3. `useEventListener.js` (Latest-Handler Ref + SSR Safe)
 
-* Keeps the latest `handler` inside `savedHandlerRef` so passing inline arrow functions does **not** tear down and re-attach the DOM listener on every render.
-* Accepts either a raw DOM element (`window`, `document`) or a React `ref` object (`ref.current`).
-* Guards against `typeof window === 'undefined'` for SSR safety.
+- Keeps the latest `handler` inside `savedHandlerRef` so passing inline arrow functions does **not** tear down and re-attach the DOM listener on every render.
+- Accepts either a raw DOM element (`window`, `document`) or a React `ref` object (`ref.current`).
+- Guards against `typeof window === 'undefined'` for SSR safety.
 
 ```javascript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 export function useEventListener(eventName, handler, element, options) {
   const savedHandlerRef = useRef(handler);
@@ -3499,9 +3496,9 @@ export function useEventListener(eventName, handler, element, options) {
 
   useEffect(() => {
     const targetElement =
-      element && 'current' in element
+      element && "current" in element
         ? element.current
-        : element ?? (typeof window !== 'undefined' ? window : null);
+        : (element ?? (typeof window !== "undefined" ? window : null));
 
     if (!targetElement?.addEventListener) return;
 
@@ -3516,33 +3513,32 @@ export function useEventListener(eventName, handler, element, options) {
     };
   }, [eventName, element, options]);
 }
-
 ```
 
 ---
 
 ### 4. `useFocusTrap.js` (Dynamic Query + Disabled Exclusion + Focus Restore)
 
-* Queries focusable elements **dynamically on every `Tab` press** so newly added inputs/buttons inside a modal are always included.
-* Covers all standard interactive controls while excluding `disabled`, `tabindex="-1"`, and hidden elements (`offsetParent === null`).
-* Moves focus into the container when `isActive` becomes `true`, and **restores focus to the previously focused trigger element** on deactivate/unmount.
+- Queries focusable elements **dynamically on every `Tab` press** so newly added inputs/buttons inside a modal are always included.
+- Covers all standard interactive controls while excluding `disabled`, `tabindex="-1"`, and hidden elements (`offsetParent === null`).
+- Moves focus into the container when `isActive` becomes `true`, and **restores focus to the previously focused trigger element** on deactivate/unmount.
 
 ```javascript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 const FOCUSABLE_SELECTOR = [
-  'a[href]',
-  'button:not([disabled])',
+  "a[href]",
+  "button:not([disabled])",
   'input:not([disabled]):not([type="hidden"])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
+  "select:not([disabled])",
+  "textarea:not([disabled])",
   '[tabindex]:not([tabindex="-1"])',
-].join(', ');
+].join(", ");
 
 function getFocusableElements(container) {
   if (!container) return [];
   return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
-    (el) => el.offsetParent !== null || el === document.activeElement
+    (el) => el.offsetParent !== null || el === document.activeElement,
   );
 }
 
@@ -3550,7 +3546,7 @@ export function useFocusTrap(containerRef, isActive = true) {
   const previousFocusRef = useRef(null);
 
   useEffect(() => {
-    if (!isActive || typeof document === 'undefined') return;
+    if (!isActive || typeof document === "undefined") return;
 
     const container = containerRef.current;
     if (!container) return;
@@ -3567,7 +3563,7 @@ export function useFocusTrap(containerRef, isActive = true) {
     }
 
     const handleKeyDown = (e) => {
-      if (e.key !== 'Tab') return;
+      if (e.key !== "Tab") return;
 
       const focusable = getFocusableElements(container);
       if (focusable.length === 0) {
@@ -3597,19 +3593,18 @@ export function useFocusTrap(containerRef, isActive = true) {
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown);
       // Restore focus back to the trigger element if it's still in the DOM
       if (
         previousFocusRef.current &&
-        typeof previousFocusRef.current.focus === 'function'
+        typeof previousFocusRef.current.focus === "function"
       ) {
         previousFocusRef.current.focus();
       }
     };
   }, [containerRef, isActive]);
 }
-
 ```

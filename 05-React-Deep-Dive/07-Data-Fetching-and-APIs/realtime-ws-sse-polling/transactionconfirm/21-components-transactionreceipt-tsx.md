@@ -1,6 +1,6 @@
 # components/TransactionReceipt.tsx
 
-```tsx
+```js
 interface Props {
   transactionId: string;
   amount: number;
@@ -42,5 +42,4 @@ export default function TransactionReceipt({
 }
 ```
 
-***
-
+---

@@ -4,8 +4,8 @@ The simplest way to implement slots in React is by defining props that accept `R
 
 #### Component: `Card.jsx`
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 export function Card({ header, footer, children }) {
   return (
@@ -21,25 +21,24 @@ export function Card({ header, footer, children }) {
     </div>
   );
 }
-
 ```
 
 #### Usage
 
-```jsx
+```js
 <Card
   header={<h2 className="text-xl font-bold">Card Title</h2>}
   footer={
     <div className="flex justify-end gap-2">
       <button className="px-3 py-1 bg-gray-200 rounded">Cancel</button>
-      <button className="px-3 py-1 bg-blue-600 text-white rounded">Submit</button>
+      <button className="px-3 py-1 bg-blue-600 text-white rounded">
+        Submit
+      </button>
     </div>
   }
 >
   <p>This is the main body content passed via the default children slot.</p>
 </Card>
-
 ```
 
 ---
-

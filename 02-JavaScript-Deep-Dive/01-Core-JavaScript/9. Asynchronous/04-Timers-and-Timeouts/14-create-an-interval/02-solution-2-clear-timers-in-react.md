@@ -2,7 +2,7 @@
 
 ### **Solution 2: Clear timers in React**
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function Dashboard() {
@@ -21,4 +21,3 @@ function Dashboard() {
 ```
 
 The cleanup runs when the component unmounts and before the effect is set up again when its dependencies change.
-

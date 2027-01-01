@@ -9,13 +9,15 @@
 
 ## The bug being fixed
 
-```jsx
+```js
 // BROKEN: no cancellation — a slow response for the old url can
 // overwrite a fast response for the new url.
 function useFetchBroken(url) {
   const [data, setData] = useState(null);
   useEffect(() => {
-    fetch(url).then((r) => r.json()).then(setData);
+    fetch(url)
+      .then((r) => r.json())
+      .then(setData);
   }, [url]);
   return data;
 }
@@ -25,11 +27,15 @@ If `url` changes from `/api/users/1` (slow, 500ms) to `/api/users/2` (fast, 50ms
 
 ## Solution
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 function useFetch(url) {
-  const [state, setState] = useState({ data: null, loading: true, error: null });
+  const [state, setState] = useState({
+    data: null,
+    loading: true,
+    error: null,
+  });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -44,7 +50,7 @@ function useFetch(url) {
       } catch (err) {
         // an aborted request is not a real error — it means a newer
         // request superseded this one (url changed) or we unmounted
-        if (err.name !== 'AbortError') {
+        if (err.name !== "AbortError") {
           setState({ data: null, loading: false, error: err });
         }
       }
@@ -65,7 +71,7 @@ export default useFetch;
 
 ## Usage
 
-```jsx
+```js
 function UserProfile({ userId }) {
   const { data: user, loading, error } = useFetch(`/api/users/${userId}`);
 
@@ -78,5 +84,5 @@ function UserProfile({ userId }) {
 **Notes:**
 
 - The same `controller` created inside the effect is used for both the fetch call and the cleanup function — this is what ties "this specific request" to "this specific effect run."
-- Because the cleanup runs synchronously before the *next* effect run, there is never a moment where two requests for two different `url`s are both un-aborted — only the latest one survives.
+- Because the cleanup runs synchronously before the _next_ effect run, there is never a moment where two requests for two different `url`s are both un-aborted — only the latest one survives.
 - `err.name !== 'AbortError'` is the key line that prevents a cancellation from being displayed as a failure.

@@ -6,10 +6,10 @@ The behavior of `this` depends on whether code is running in **Script mode** vs 
 
 In the global scope (outside of any functions or classes), `this` always refers to the **global object** corresponding to the execution environment—regardless of whether strict mode is enabled.
 
-* **In Web Browsers:** `this` refers to `window`.
-* **In Node.js (CommonJS modules):** `this` in the top-level file scope refers to `module.exports` (an empty object `{}` initially).
-* **In Node.js (REPL or standalone script):** `this` refers to `globalThis` / `global`.
-* **In ES Modules (`<script type="module">` or `.mjs` files):** Top-level `this` is explicitly `undefined`.
+- **In Web Browsers:** `this` refers to `window`.
+- **In Node.js (CommonJS modules):** `this` in the top-level file scope refers to `module.exports` (an empty object `{}` initially).
+- **In Node.js (REPL or standalone script):** `this` refers to `globalThis` / `global`.
+- **In ES Modules (`<script type="module">` or `.mjs` files):** Top-level `this` is explicitly `undefined`.
 
 ```javascript
 // Running in a standard browser script tag:
@@ -18,7 +18,6 @@ console.log(this === window); // true
 // Modifying properties:
 this.appName = "MyApp";
 console.log(window.appName); // "MyApp"
-
 ```
 
 ---
@@ -31,24 +30,22 @@ Inside a regular function declaration or expression, `this` is **dynamically bou
 
 When a function is called standalone (without an attached object context):
 
-* **In Non-Strict Mode (Default):** `this` automatically defaults ("falls back") to the **global object** (`window` or `globalThis`).
-* **In Strict Mode (`'use strict'`):** Default binding is disabled. `this` remains **`undefined`**.
+- **In Non-Strict Mode (Default):** `this` automatically defaults ("falls back") to the **global object** (`window` or `globalThis`).
+- **In Strict Mode (`'use strict'`):** Default binding is disabled. `this` remains **`undefined`**.
 
 ```javascript
 // --- Non-Strict Mode ---
 function showThisNonStrict() {
-  console.log(this); 
+  console.log(this);
 }
 showThisNonStrict(); // Logs: Window / globalThis
 
-
 // --- Strict Mode ---
 function showThisStrict() {
-  'use strict';
-  console.log(this); 
+  "use strict";
+  console.log(this);
 }
 showThisStrict(); // Logs: undefined
-
 ```
 
 ---
@@ -59,10 +56,10 @@ When a regular function is invoked as a property/method of an object, `this` poi
 
 ```javascript
 const user = {
-  name: 'Alice',
+  name: "Alice",
   greet() {
     console.log(this.name); // 'this' points to 'user'
-  }
+  },
 };
 
 user.greet(); // Logs: "Alice"
@@ -70,7 +67,6 @@ user.greet(); // Logs: "Alice"
 // ⚠️ Beware of losing context when detaching methods:
 const detachedGreet = user.greet;
 detachedGreet(); // Logs: undefined (in strict mode) or throws Error
-
 ```
 
 ---
@@ -81,23 +77,22 @@ Arrow functions (`() => {}`) do **not** have their own `this` binding. Instead, 
 
 ```javascript
 const obj = {
-  name: 'Bob',
-  regularFunc: function() {
-    console.log('Regular:', this.name); // 'this' is obj
-    
+  name: "Bob",
+  regularFunc: function () {
+    console.log("Regular:", this.name); // 'this' is obj
+
     const arrowFunc = () => {
-      console.log('Arrow:', this.name); // Inherits 'this' from regularFunc (obj)
+      console.log("Arrow:", this.name); // Inherits 'this' from regularFunc (obj)
     };
-    
+
     arrowFunc();
-  }
+  },
 };
 
-obj.regularFunc(); 
+obj.regularFunc();
 // Output:
 // Regular: Bob
 // Arrow: Bob
-
 ```
 
 If an arrow function is declared directly in the global scope, its lexical `this` will point to the global object (or `undefined` in ES modules).
@@ -126,9 +121,9 @@ While regular function invocations bind `this` based on how or where the functio
 
 | Method        | Executes Function Immediately? | Argument Passing Format                            | Return Value             |
 | ------------- | ------------------------------ | -------------------------------------------------- | ------------------------ |
-| **`call()`**  | ✅ **Yes**                      | Arguments passed individually (`arg1, arg2, ...`)  | The function's output    |
-| **`apply()`** | ✅ **Yes**                      | Arguments passed as an array (`[arg1, arg2, ...]`) | The function's output    |
-| **`bind()`**  | ❌ **No**                       | Arguments passed individually or partially         | A **new bound function** |
+| **`call()`**  | ✅ **Yes**                     | Arguments passed individually (`arg1, arg2, ...`)  | The function's output    |
+| **`apply()`** | ✅ **Yes**                     | Arguments passed as an array (`[arg1, arg2, ...]`) | The function's output    |
+| **`bind()`**  | ❌ **No**                      | Arguments passed individually or partially         | A **new bound function** |
 
 ---
 
@@ -149,24 +144,23 @@ You can use `call()` to borrow a method from one object and run it in the contex
 
 ```javascript
 const user1 = {
-  firstName: 'Alice',
-  lastName: 'Smith',
+  firstName: "Alice",
+  lastName: "Smith",
   getFullName(greeting, punctuation) {
     return `${greeting}, ${this.firstName} ${this.lastName}${punctuation}`;
-  }
+  },
 };
 
 const user2 = {
-  firstName: 'Bob',
-  lastName: 'Jones'
+  firstName: "Bob",
+  lastName: "Jones",
   // user2 does not have a getFullName method
 };
 
 // Borrow user1's getFullName method for user2
-const result = user1.getFullName.call(user2, 'Hello', '!');
+const result = user1.getFullName.call(user2, "Hello", "!");
 
 console.log(result); // Output: "Hello, Bob Jones!"
-
 ```
 
 ---
@@ -198,7 +192,6 @@ console.log(maxNumber); // Output: 8
 /* Note: In modern JS (ES6+), the spread operator achieves this cleanly:
    Math.max(...numbers) 
    However, apply() remains important for dynamic array argument binding. */
-
 ```
 
 ---
@@ -220,21 +213,20 @@ When passing object methods as callbacks (such as in `setTimeout` or DOM event l
 
 ```javascript
 const buttonHandler = {
-  label: 'Save Changes',
+  label: "Save Changes",
   click() {
     console.log(`Action triggered for: ${this.label}`);
-  }
+  },
 };
 
 // ❌ DETACHED CONTEXT PROBLEM:
-// setTimeout(buttonHandler.click, 500); 
+// setTimeout(buttonHandler.click, 500);
 // Output: "Action triggered for: undefined" (this points to global/window)
 
 // ✅ FIXED WITH BIND:
 const boundClick = buttonHandler.click.bind(buttonHandler);
-setTimeout(boundClick, 500); 
+setTimeout(boundClick, 500);
 // Output: "Action triggered for: Save Changes"
-
 ```
 
 ---
@@ -251,9 +243,8 @@ function multiply(a, b) {
 // Create a reusable 'double' function by pre-filling the first parameter (a = 2)
 const double = multiply.bind(null, 2);
 
-console.log(double(5));  // 10 (2 * 5)
+console.log(double(5)); // 10 (2 * 5)
 console.log(double(10)); // 20 (2 * 10)
-
 ```
 
 ---
@@ -262,20 +253,20 @@ console.log(double(10)); // 20 (2 * 10)
 
 When deciding which method to use, remember this mnemonic:
 
-* `c`all $\rightarrow$ **C**omma-separated parameters (invokes immediately).
-* `a`pply $\rightarrow$ **A**rray of parameters (invokes immediately).
-* `b`ind $\rightarrow$ **B**inds for later execution (returns a new function).
+- `c`all $\rightarrow$ **C**omma-separated parameters (invokes immediately).
+- `a`pply $\rightarrow$ **A**rray of parameters (invokes immediately).
+- `b`ind $\rightarrow$ **B**inds for later execution (returns a new function).
 
-*****************************
+---
 
 # **JavaScript **`this`** vs Global Object, Script Mode vs ES Modules, and **`call()`** / **`apply()`** / **`bind()`
 
 Your notes are mostly correct. The most important distinction to remember is:
 
-* **Global object:** An object representing the global environment, such as `window` in browsers or `global` in Node.js.
-* **Global **`this`**:** The value of `this` at the top level of a particular execution environment.
-* **Function **`this`**:** For regular functions, determined by how the function is invoked.
-* **Arrow-function **`this`**:** Inherited lexically from the surrounding environment.
+- **Global object:** An object representing the global environment, such as `window` in browsers or `global` in Node.js.
+- **Global **`this`**:** The value of `this` at the top level of a particular execution environment.
+- **Function **`this`**:** For regular functions, determined by how the function is invoked.
+- **Arrow-function **`this`**:** Inherited lexically from the surrounding environment.
 
 One correction is particularly important: **global **`this`** and the global object are not always the same thing.** This is why ES modules and Node.js CommonJS modules need separate explanations.
 
@@ -295,13 +286,13 @@ The following comparison assumes standard browser scripts and Node.js execution 
 ### **A. Browser classic script**
 
 ```js
-console.log(this === window);     // true
+console.log(this === window); // true
 console.log(this === globalThis); // true
 
 this.appName = "MyApp";
 
-console.log(window.appName);      // MyApp
-console.log(globalThis.appName);  // MyApp
+console.log(window.appName); // MyApp
+console.log(globalThis.appName); // MyApp
 ```
 
 Even if strict mode is enabled:
@@ -320,10 +311,10 @@ Because strict mode changes the default `this` behavior of regular function call
 
 ```html
 <script type="module">
-  console.log(this);                  // undefined
+  console.log(this); // undefined
   console.log(globalThis === window); // true
 
-  console.log(this === globalThis);   // false
+  console.log(this === globalThis); // false
 </script>
 ```
 
@@ -338,9 +329,9 @@ Consider `app.js`:
 ```js
 console.log(this === module.exports); // true
 
-console.log(this === exports);        // true initially
+console.log(this === exports); // true initially
 
-console.log(this === globalThis);     // false
+console.log(this === globalThis); // false
 ```
 
 Node.js wraps CommonJS modules in a function conceptually similar to:
@@ -459,7 +450,7 @@ const user = {
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet();
@@ -479,8 +470,8 @@ const company = {
 
     showName() {
       console.log(this.name);
-    }
-  }
+    },
+  },
 };
 
 company.department.showName();
@@ -499,7 +490,7 @@ const user = {
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 const detachedGreet = user.greet;
@@ -540,7 +531,7 @@ function introduce(city) {
 }
 
 const user = {
-  name: "Alice"
+  name: "Alice",
 };
 
 introduce.call(user, "Pune");
@@ -557,9 +548,9 @@ boundIntroduce();
 
 The important distinction:
 
-* `call()` invokes immediately.
-* `apply()` invokes immediately.
-* `bind()` returns a new bound function.
+- `call()` invokes immediately.
+- `apply()` invokes immediately.
+- `bind()` returns a new bound function.
 
 ## **4. Arrow functions and lexical **`this`
 
@@ -581,7 +572,7 @@ const user = {
     };
 
     arrowFunction();
-  }
+  },
 };
 
 user.regularFunction();
@@ -611,7 +602,7 @@ const user = {
 
   greet: () => {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet();
@@ -623,8 +614,8 @@ Its `this` comes from the surrounding environment where the object and arrow wer
 
 For example:
 
-* In a browser classic script, it inherits the global `this`.
-* In an ES module, it inherits `undefined`.
+- In a browser classic script, it inherits the global `this`.
+- In an ES module, it inherits `undefined`.
 
 ### **C. Arrow function declared at the global scope**
 
@@ -654,7 +645,7 @@ arrow();
 
 ```js
 const user = {
-  name: "Alice"
+  name: "Alice",
 };
 
 const arrow = () => {
@@ -709,17 +700,15 @@ const user1 = {
 
   getFullName(greeting) {
     return `${greeting}, ${this.firstName} ${this.lastName}`;
-  }
+  },
 };
 
 const user2 = {
   firstName: "Bob",
-  lastName: "Jones"
+  lastName: "Jones",
 };
 
-console.log(
-  user1.getFullName.call(user2, "Hello")
-);
+console.log(user1.getFullName.call(user2, "Hello"));
 
 // Hello, Bob Jones
 ```
@@ -766,8 +755,8 @@ console.log(double(10));
 
 Strictly speaking, this example demonstrates **partial application**, not full currying.
 
-* Partial application: pre-fills one or more arguments.
-* Currying: transforms a multi-argument function into a sequence of single-argument functions.
+- Partial application: pre-fills one or more arguments.
+- Currying: transforms a multi-argument function into a sequence of single-argument functions.
 
 For example:
 
@@ -781,7 +770,7 @@ console.log(double(5));
 // 10
 
 // Currying
-const curriedMultiply = a => b => a * b;
+const curriedMultiply = (a) => (b) => a * b;
 
 console.log(curriedMultiply(2)(5));
 // 10
@@ -797,7 +786,7 @@ function Employee(name) {
 }
 
 const company = {
-  name: "ABC"
+  name: "ABC",
 };
 
 const BoundEmployee = Employee.bind(company);
@@ -856,7 +845,7 @@ function Employee(name) {
 }
 
 const user = {
-  name: "Alice"
+  name: "Alice",
 };
 
 const BoundEmployee = Employee.bind(user);
@@ -880,7 +869,7 @@ Understanding `this` is useful when working with legacy JavaScript, class compon
 
 Incorrect:
 
-```jsx
+```js
 class Login extends React.Component {
   constructor(props) {
     super(props);
@@ -891,11 +880,7 @@ class Login extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleLogin}>
-        Login
-      </button>
-    );
+    return <button onClick={this.handleLogin}>Login</button>;
   }
 }
 ```
@@ -904,7 +889,7 @@ When React invokes the handler, the method is not automatically bound to the com
 
 Solution 1: Bind in constructor.
 
-```jsx
+```js
 class Login extends React.Component {
   constructor(props) {
     super(props);
@@ -917,29 +902,21 @@ class Login extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleLogin}>
-        Login
-      </button>
-    );
+    return <button onClick={this.handleLogin}>Login</button>;
   }
 }
 ```
 
 Solution 2: Use a class field arrow function.
 
-```jsx
+```js
 class Login extends React.Component {
   handleLogin = () => {
     console.log(this.props);
   };
 
   render() {
-    return (
-      <button onClick={this.handleLogin}>
-        Login
-      </button>
-    );
+    return <button onClick={this.handleLogin}>Login</button>;
   }
 }
 ```
@@ -950,7 +927,7 @@ The arrow function captures the component instance's `this`.
 
 Functional components generally don't need `this` because they use props, state, and hooks.
 
-```jsx
+```js
 function Login({ user }) {
   const handleLogin = () => {
     console.log(user.name);
@@ -970,15 +947,12 @@ const buttonHandler = {
 
   handleClick() {
     console.log(this.label);
-  }
+  },
 };
 
 const button = document.querySelector("button");
 
-button.addEventListener(
-  "click",
-  buttonHandler.handleClick.bind(buttonHandler)
-);
+button.addEventListener("click", buttonHandler.handleClick.bind(buttonHandler));
 ```
 
 Binding ensures the handler uses `buttonHandler` as its `this`.
@@ -1083,7 +1057,7 @@ const user = {
 
   show() {
     console.log(this.name);
-  }
+  },
 };
 
 user.show();

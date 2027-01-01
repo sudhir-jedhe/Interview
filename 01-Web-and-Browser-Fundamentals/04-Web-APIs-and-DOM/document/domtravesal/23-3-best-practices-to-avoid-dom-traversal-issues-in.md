@@ -5,95 +5,81 @@
 ❌ Bad
 
 ```javascript
-element.innerHTML =
-  "Hello";
+element.innerHTML = "Hello";
 ```
 
 ✅ Good
 
-```jsx
+```js
 setMessage("Hello");
 ```
 
 React updates the DOM.
 
-***
+---
 
 ### ✅ Prefer useRef Over querySelector
 
 ❌ Bad
 
 ```javascript
-document.querySelector(
-  ".input"
-);
+document.querySelector(".input");
 ```
 
 ✅ Good
 
-```jsx
-const inputRef =
-  useRef();
+```js
+const inputRef = useRef();
 ```
 
-***
+---
 
 ### ✅ Use closest() Instead of Multiple parentElement Calls
 
 ❌ Bad
 
 ```javascript
-event.target
-  .parentElement
-  .parentElement
-  .parentElement;
+event.target.parentElement.parentElement.parentElement;
 ```
 
 ✅ Good
 
 ```javascript
-event.target.closest(
-  ".card"
-);
+event.target.closest(".card");
 ```
 
-***
+---
 
 ### ✅ Access Refs After Mount
 
 ❌ Bad
 
-```jsx
-console.log(
-  inputRef.current
-);
+```js
+console.log(inputRef.current);
 ```
 
 During render:
 
 ```javascript
-null
+null;
 ```
 
 ✅ Good
 
-```jsx
+```js
 useEffect(() => {
-  console.log(
-    inputRef.current
-  );
+  console.log(inputRef.current);
 }, []);
 ```
 
-***
+---
 
 ### ✅ Avoid Mixing DOM Updates with React State
 
 ❌ Bad
 
-```jsx
-inputRef.current.value =
-  "Sudhir";
+```js
+inputRef.current.value = "Sudhir";
 
 setName("Sudhir");
 ```
@@ -102,26 +88,26 @@ Two sources of truth.
 
 ✅ Good
 
-```jsx
+```js
 setName("Sudhir");
 ```
 
 Controlled component.
 
-***
+---
 
 ### ✅ Use Event Delegation for Large Lists
 
 Instead of:
 
-```jsx
+```js
 1000 buttons
 1000 listeners
 ```
 
 Use:
 
-```jsx
+```js
 1 parent listener
 ```
 
@@ -133,7 +119,7 @@ Less Memory
 Cleaner Code
 ```
 
-***
+---
 
 ### ✅ Use Refs Only For DOM Access
 
@@ -159,14 +145,13 @@ API Data
 
 Use:
 
-```jsx
-useState
-useReducer
-Context
-Redux
+```js
+useState;
+useReducer;
+Context;
+Redux;
 ```
 
 instead.
 
-***
-
+---

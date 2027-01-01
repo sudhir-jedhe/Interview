@@ -12,7 +12,7 @@ Here is a complete, production-ready React implementation that fulfills all requ
 
 ### Implementation
 
-```jsx
+```js
 import React, { useState, useEffect, useRef } from "react";
 
 // Standard PokeAPI endpoint (the destination of the shortened link)
@@ -43,7 +43,9 @@ export default function PokemonSelector() {
         setListLoading(true);
         const res = await fetch(POKEMON_LIST_URL);
         if (!res.ok) {
-          throw new Error(`Failed to fetch Pokémon list (Status: ${res.status})`);
+          throw new Error(
+            `Failed to fetch Pokémon list (Status: ${res.status})`,
+          );
         }
         const data = await res.json();
         if (isMounted) {
@@ -80,7 +82,9 @@ export default function PokemonSelector() {
 
     // Check if the data is already in cache
     if (cacheRef.current[url]) {
-      console.log(`[Cache Hit]: Serving ${cacheRef.current[url].name} from cache`);
+      console.log(
+        `[Cache Hit]: Serving ${cacheRef.current[url].name} from cache`,
+      );
       setSelectedDetails(cacheRef.current[url]);
       setDetailsError(null);
       return;
@@ -160,8 +164,12 @@ export default function PokemonSelector() {
             )}
 
             <div style={styles.info}>
-              <p><strong>Height:</strong> {selectedDetails.height}</p>
-              <p><strong>Weight:</strong> {selectedDetails.weight}</p>
+              <p>
+                <strong>Height:</strong> {selectedDetails.height}
+              </p>
+              <p>
+                <strong>Weight:</strong> {selectedDetails.weight}
+              </p>
               <p>
                 <strong>Types:</strong>{" "}
                 {selectedDetails.types.map((t) => t.type.name).join(", ")}
@@ -247,13 +255,12 @@ const styles = {
     color: "#d32f2f",
   },
 };
-
 ```
 
 ---
 
 ### Architectural Highlights
 
-* **Caching with `useRef`:** `cacheRef.current` holds a key-value hash map where the key is the Pokémon's unique `url` and the value is the parsed JSON payload. Using a `ref` ensures that reading or writing to the cache does not trigger unnecessary component re-renders.
-* **Dropdown Selection State:** Setting the selected `<option>` value to the Pokémon's `url` prevents having to search through the array again to find the corresponding endpoint.
-* **Race Condition Prevention:** An `isMounted` flag inside the initial `useEffect` cleans up on unmount to prevent state updates on unmounted trees.
+- **Caching with `useRef`:** `cacheRef.current` holds a key-value hash map where the key is the Pokémon's unique `url` and the value is the parsed JSON payload. Using a `ref` ensures that reading or writing to the cache does not trigger unnecessary component re-renders.
+- **Dropdown Selection State:** Setting the selected `<option>` value to the Pokémon's `url` prevents having to search through the array again to find the corresponding endpoint.
+- **Race Condition Prevention:** An `isMounted` flag inside the initial `useEffect` cleans up on unmount to prevent state updates on unmounted trees.

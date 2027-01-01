@@ -1,12 +1,12 @@
 # What Logs When the Count Button Is Clicked, Using This Effect?
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = React.useState(0);
   React.useEffect(() => {
-    console.log('effect ran, count =', count);
+    console.log("effect ran, count =", count);
   }, []);
-  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;
+  return <button onClick={() => setCount((c) => c + 1)}>{count}</button>;
 }
 ```
 

@@ -39,7 +39,7 @@ class AppConfig {
   getConfig() {
     return {
       apiUrl: this.apiUrl,
-      environment: this.environment
+      environment: this.environment,
     };
   }
 }
@@ -117,9 +117,7 @@ class ApiClient {
   }
 
   async get(endpoint) {
-    const response = await fetch(
-      `${this.baseURL}${endpoint}`
-    );
+    const response = await fetch(`${this.baseURL}${endpoint}`);
 
     if (!response.ok) {
       throw new Error("API request failed");
@@ -134,7 +132,7 @@ const apiClient = new ApiClient();
 export default apiClient;
 ```
 
-```jsx
+```js
 // UserList.jsx
 
 import { useEffect, useState } from "react";
@@ -148,12 +146,12 @@ function UserList() {
 
     apiClient
       .get("/users")
-      .then(data => {
+      .then((data) => {
         if (active) {
           setUsers(data);
         }
       })
-      .catch(error => console.error(error));
+      .catch((error) => console.error(error));
 
     return () => {
       active = false;
@@ -162,7 +160,7 @@ function UserList() {
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -184,4 +182,3 @@ export default UserList;
 **Senior-level interview point:** A module-level singleton is shared within its module graph, not necessarily across browser tabs, workers, server requests, or separate JavaScript runtimes.
 
 In server-side rendering, be careful with singleton objects containing user-specific data. They can accidentally share information between requests.
-

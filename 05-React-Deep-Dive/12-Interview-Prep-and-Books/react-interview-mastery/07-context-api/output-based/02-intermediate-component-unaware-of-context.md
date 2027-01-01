@@ -1,7 +1,7 @@
 # Output-Based: Does an intermediate component need to know about a context it doesn't consume?
 
-```jsx
-const ThemeContext = createContext('light');
+```js
+const ThemeContext = createContext("light");
 
 function Page() {
   return (

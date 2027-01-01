@@ -2,7 +2,7 @@
 
 ## Slow Approach
 
-```jsx
+```js
 setState({
   x: x + 1,
 });
@@ -47,4 +47,3 @@ Physics Engines
 ```
 
 ---
-

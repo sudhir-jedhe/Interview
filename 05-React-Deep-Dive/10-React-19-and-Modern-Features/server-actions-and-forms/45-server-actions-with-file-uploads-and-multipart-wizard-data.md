@@ -39,23 +39,25 @@ Server Action promotes file from temp to permanent storage and creates DB record
 
 ```typescript
 // types/multipart-wizard.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 export const Step1Schema = z.object({
-  applicantName: z.string().min(2, 'Name is required'),
-  department: z.enum(['ENGINEERING', 'DESIGN', 'MARKETING']),
+  applicantName: z.string().min(2, "Name is required"),
+  department: z.enum(["ENGINEERING", "DESIGN", "MARKETING"]),
 });
 
 export const Step2FileMetaSchema = z.object({
-  fileKey: z.string().startsWith('uploads/temp/', 'Valid file attachment is required'),
-  fileName: z.string().min(1, 'File name missing'),
-  fileSize: z.coerce.number().positive('File size must be greater than 0'),
-  mimeType: z.string().min(1, 'MIME type missing'),
+  fileKey: z
+    .string()
+    .startsWith("uploads/temp/", "Valid file attachment is required"),
+  fileName: z.string().min(1, "File name missing"),
+  fileSize: z.coerce.number().positive("File size must be greater than 0"),
+  mimeType: z.string().min(1, "MIME type missing"),
 });
 
 export type WizardData = {
   applicantName?: string;
-  department?: 'ENGINEERING' | 'DESIGN' | 'MARKETING';
+  department?: "ENGINEERING" | "DESIGN" | "MARKETING";
   fileKey?: string;
   fileName?: string;
   fileSize?: number;
@@ -69,7 +71,6 @@ export type WizardState = {
   fieldErrors?: Record<string, string[]>;
   isComplete?: boolean;
 };
-
 ```
 
 ---
@@ -78,12 +79,21 @@ export type WizardState = {
 
 ```typescript
 // app/actions/multipart-wizard.ts
-'use server';
+"use server";
 
-import { S3Client, PutObjectCommand, CopyObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { Step1Schema, Step2FileMetaSchema, type WizardState } from '@/types/multipart-wizard';
-import db from '@/lib/db';
+import {
+  S3Client,
+  PutObjectCommand,
+  CopyObjectCommand,
+  DeleteObjectCommand,
+} from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import {
+  Step1Schema,
+  Step2FileMetaSchema,
+  type WizardState,
+} from "@/types/multipart-wizard";
+import db from "@/lib/db";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -96,8 +106,11 @@ const s3 = new S3Client({
 const BUCKET_NAME = process.env.AWS_S3_BUCKET_NAME!;
 
 // 1. Presigned Upload URL Generator
-export async function getPresignedUploadUrlAction(fileName: string, mimeType: string) {
-  const safeName = fileName.replace(/[^a-zA-Z0-9.-]/g, '_');
+export async function getPresignedUploadUrlAction(
+  fileName: string,
+  mimeType: string,
+) {
+  const safeName = fileName.replace(/[^a-zA-Z0-9.-]/g, "_");
   const tempKey = `uploads/temp/${crypto.randomUUID()}-${safeName}`;
 
   const command = new PutObjectCommand({
@@ -113,12 +126,12 @@ export async function getPresignedUploadUrlAction(fileName: string, mimeType: st
 // 2. Master Wizard Navigation Action
 export async function multipartWizardAction(
   prevState: WizardState,
-  formData: FormData
+  formData: FormData,
 ): Promise<WizardState> {
-  const intent = formData.get('intent') as 'next' | 'back' | 'submit';
+  const intent = formData.get("intent") as "next" | "back" | "submit";
 
   // Backward navigation
-  if (intent === 'back') {
+  if (intent === "back") {
     return {
       ...prevState,
       currentStep: Math.max(1, prevState.currentStep - 1) as 1 | 2 | 3,
@@ -130,15 +143,15 @@ export async function multipartWizardAction(
   // Step 1: Validate Basic Details
   if (prevState.currentStep === 1) {
     const parsed = Step1Schema.safeParse({
-      applicantName: formData.get('applicantName'),
-      department: formData.get('department'),
+      applicantName: formData.get("applicantName"),
+      department: formData.get("department"),
     });
 
     if (!parsed.success) {
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please resolve form errors in Step 1.',
+        error: "Please resolve form errors in Step 1.",
       };
     }
 
@@ -153,17 +166,17 @@ export async function multipartWizardAction(
   // Step 2: Validate File Metadata
   if (prevState.currentStep === 2) {
     const parsed = Step2FileMetaSchema.safeParse({
-      fileKey: formData.get('fileKey'),
-      fileName: formData.get('fileName'),
-      fileSize: formData.get('fileSize'),
-      mimeType: formData.get('mimeType'),
+      fileKey: formData.get("fileKey"),
+      fileName: formData.get("fileName"),
+      fileSize: formData.get("fileSize"),
+      mimeType: formData.get("mimeType"),
     });
 
     if (!parsed.success) {
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please upload a valid document before proceeding.',
+        error: "Please upload a valid document before proceeding.",
       };
     }
 
@@ -176,31 +189,41 @@ export async function multipartWizardAction(
   }
 
   // Step 3: Promote S3 Object and Commit Database Record
-  if (intent === 'submit' && prevState.currentStep === 3) {
+  if (intent === "submit" && prevState.currentStep === 3) {
     try {
-      const { applicantName, department, fileKey, fileName, fileSize, mimeType } = prevState.data;
+      const {
+        applicantName,
+        department,
+        fileKey,
+        fileName,
+        fileSize,
+        mimeType,
+      } = prevState.data;
 
       if (!fileKey || !applicantName) {
-        throw new Error('Incomplete wizard submission.');
+        throw new Error("Incomplete wizard submission.");
       }
 
       // Promote file from temporary staging to permanent directory
-      const permanentKey = fileKey.replace('uploads/temp/', 'documents/permanent/');
+      const permanentKey = fileKey.replace(
+        "uploads/temp/",
+        "documents/permanent/",
+      );
 
       await s3.send(
         new CopyObjectCommand({
           Bucket: BUCKET_NAME,
           CopySource: `${BUCKET_NAME}/${encodeURIComponent(fileKey)}`,
           Key: permanentKey,
-          MetadataDirective: 'COPY',
-        })
+          MetadataDirective: "COPY",
+        }),
       );
 
       await s3.send(
         new DeleteObjectCommand({
           Bucket: BUCKET_NAME,
           Key: fileKey,
-        })
+        }),
       );
 
       // Persist record
@@ -223,21 +246,20 @@ export async function multipartWizardAction(
     } catch (err: any) {
       return {
         ...prevState,
-        error: err.message || 'Failed to finalize submission.',
+        error: err.message || "Failed to finalize submission.",
       };
     }
   }
 
   return prevState;
 }
-
 ```
 
 ---
 
 ### Step 3: Direct Upload Input Component
 
-```tsx
+```js
 // app/components/S3DirectUploadField.tsx
 'use client';
 
@@ -347,7 +369,7 @@ export function S3DirectUploadField({
 
 ### Step 4: Multi-Step Client Wizard (`useActionState`)
 
-```tsx
+```js
 // app/components/MultipartWizard.tsx
 'use client';
 
@@ -493,6 +515,6 @@ export function MultipartWizard() {
 
 ### Core Resilience Patterns
 
-* **Zero Binary Forwarding:** S3 keys (`uploads/temp/...`) flow through form transitions as lightweight strings rather than raw byte buffers, eliminating Server Action body size limit crashes.
-* **Orphan Cleanup via S3 Lifecycle:** Configure an S3 Bucket Lifecycle Rule on prefix `uploads/temp/` with a 24-hour expiration. Abandoned wizard sessions are purged by AWS without requiring custom cron jobs.
-* **Strict Bucket Separation:** Validate that incoming `fileKey` fields strictly begin with `uploads/temp/` inside the final Server Action before copying to prevent directory traversal or unauthorized file overwrites.
+- **Zero Binary Forwarding:** S3 keys (`uploads/temp/...`) flow through form transitions as lightweight strings rather than raw byte buffers, eliminating Server Action body size limit crashes.
+- **Orphan Cleanup via S3 Lifecycle:** Configure an S3 Bucket Lifecycle Rule on prefix `uploads/temp/` with a 24-hour expiration. Abandoned wizard sessions are purged by AWS without requiring custom cron jobs.
+- **Strict Bucket Separation:** Validate that incoming `fileKey` fields strictly begin with `uploads/temp/` inside the final Server Action before copying to prevent directory traversal or unauthorized file overwrites.

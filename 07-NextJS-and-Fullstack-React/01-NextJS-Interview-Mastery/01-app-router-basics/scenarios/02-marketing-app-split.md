@@ -5,21 +5,18 @@ Your startup has a marketing site (`/`, `/pricing`, `/about`, `/blog`) built wit
 **Approach:** This is the textbook case for route groups with multiple root layouts. Split the two sections into `(marketing)` and `(app)` route groups, each with its own root layout defining its own `<html>`/`<body>`, and delete the root `app/layout.tsx` entirely (Next.js requires each route to resolve to exactly one root layout, so once you have per-group root layouts you can't also keep a top-level one).
 
 ```html
-app/
-  (marketing)/
-    layout.tsx     <- <html>, light theme, MarketingNav, MarketingFooter
-    page.tsx
-    pricing/page.tsx
-    about/page.tsx
-    blog/page.tsx
-  (app)/
-    layout.tsx     <- <html>, dark theme, AppSidebar, no footer
-    dashboard/page.tsx
-    settings/page.tsx
+app/ (marketing)/ layout.tsx <-
+<html>
+  , light theme, MarketingNav, MarketingFooter page.tsx pricing/page.tsx
+  about/page.tsx blog/page.tsx (app)/ layout.tsx <-
+  <html>
+    , dark theme, AppSidebar, no footer dashboard/page.tsx settings/page.tsx
     billing/page.tsx
+  </html>
+</html>
 ```
 
-```tsx
+```js
 // app/(marketing)/layout.tsx
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -34,7 +31,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
 }
 ```
 
-```tsx
+```js
 // app/(app)/layout.tsx
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (

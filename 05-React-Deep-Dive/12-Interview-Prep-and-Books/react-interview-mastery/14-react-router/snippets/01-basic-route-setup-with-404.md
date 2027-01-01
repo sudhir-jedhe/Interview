@@ -1,7 +1,7 @@
 # Basic Route Setup With a Catch-All 404
 
-```jsx
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+```js
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 function App() {
   return (
     <BrowserRouter>

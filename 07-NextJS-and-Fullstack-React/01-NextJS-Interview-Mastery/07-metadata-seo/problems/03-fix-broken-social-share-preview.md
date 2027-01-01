@@ -6,11 +6,11 @@ You're given this broken page. Diagnose and fix every issue so that sharing
 `/products/wireless-mouse` on Slack shows the correct product name,
 description, and image.
 
-```jsx
+```js
 // app/products/[slug]/page.jsx — BROKEN
 export const metadata = {
-  title: 'Acme Store',
-  description: 'Shop the best products at Acme Store.',
+  title: "Acme Store",
+  description: "Shop the best products at Acme Store.",
 };
 
 export default async function ProductPage({ params }) {
@@ -51,15 +51,15 @@ There are three separate problems here, and the fix addresses each:
 3. **No handling for a missing product** — both a metadata generation crash
    risk and an unhandled render crash on `product.name`.
 
-```jsx
+```js
 // app/products/[slug]/page.jsx — FIXED
-import { notFound } from 'next/navigation';
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }) {
   const product = await getProduct(params.slug);
 
   if (!product) {
-    return { title: 'Product Not Found', robots: { index: false } };
+    return { title: "Product Not Found", robots: { index: false } };
   }
 
   return {
@@ -68,12 +68,14 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: product.name,
       description: product.description,
-      images: [{ url: product.image, width: 1200, height: 630, alt: product.name }],
-      siteName: 'Acme Store',
-      type: 'website',
+      images: [
+        { url: product.image, width: 1200, height: 630, alt: product.name },
+      ],
+      siteName: "Acme Store",
+      type: "website",
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: product.name,
       description: product.description,
       images: [product.image],
@@ -102,7 +104,7 @@ async function getProduct(slug) {
     next: { revalidate: 1800 },
   });
   if (res.status === 404) return null;
-  if (!res.ok) throw new Error('Failed to fetch product');
+  if (!res.ok) throw new Error("Failed to fetch product");
   return res.json();
 }
 ```

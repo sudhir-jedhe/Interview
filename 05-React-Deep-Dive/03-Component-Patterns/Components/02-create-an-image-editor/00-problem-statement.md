@@ -289,7 +289,7 @@ This component handles:
 - Export.
 - Download.
 
-```jsx
+```js
 import React, { useEffect, useRef, useState } from "react";
 
 import { useImageProcessor } from "./hooks/useImageProcessor";
@@ -875,7 +875,7 @@ This is an important senior-level concept.
 
 Expected benefit
 
- Large image transformations won't occupy the main thread while the worker is processing.
+Large image transformations won't occupy the main thread while the worker is processing.
 
 ## **10. Important interview questions**
 
@@ -1428,7 +1428,7 @@ function handlePointerUp() {
 }
 ```
 
-```jsx
+```js
 <div
   className="crop-area"
   onPointerMove={handlePointerMove}
@@ -1721,7 +1721,7 @@ worker.onmessage = (event) => {
 Display progress:
 
 ```html
-<progress value={progress} max="100" />
+<progress value="{progress}" max="100" />
 
 <p>{progress}% completed</p>
 ```
@@ -1986,4 +1986,3 @@ Use caching and request deduplication.
 **Real-world scenario:**
 
 The user uploads an image, applies a rotation, then selects the same transformation again. We don't want to repeat expensive processing unnecessarily.
-

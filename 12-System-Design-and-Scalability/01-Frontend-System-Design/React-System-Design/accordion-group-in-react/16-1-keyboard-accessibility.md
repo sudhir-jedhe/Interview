@@ -42,7 +42,7 @@ Add:
 
 Store all accordion header refs.
 
-```jsx
+```js
 const headerRefs = useRef([]);
 ```
 
@@ -50,7 +50,7 @@ const headerRefs = useRef([]);
 
 ## Update AccordionGroup
 
-```jsx
+```js
 function handleKeyNavigation(event, index) {
   switch (event.key) {
     case "ArrowDown":
@@ -93,7 +93,7 @@ function focusItem(index) {
 
 Add keyboard support:
 
-```jsx
+```js
 <button
   ref={(el) => (headerRefs.current[index] = el)}
   className="accordion-header"
@@ -171,4 +171,3 @@ Focus jumps to Last item
 Visible focus is critical for accessibility.
 
 ---
-

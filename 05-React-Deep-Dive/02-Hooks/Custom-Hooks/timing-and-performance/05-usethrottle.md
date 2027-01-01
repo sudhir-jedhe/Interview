@@ -16,7 +16,7 @@
 
 // Also, we will wrap the logic inside the useCallback() to avoid needless re-renderings as the callback function returns a memoized function that only change when one of the dependency changes.
 
-```jsx
+```js
 const useThrottle = (fn, wait, option = { leading: true, trailing: true }) => {
     const timerId = useRef(); // track the timer
     const lastArgs = useRef(); // track the args
@@ -103,7 +103,7 @@ Here are production-ready, clean implementations of both `useDebounce` and `useT
 
 Debouncing delays invoking a function or updating a state value until after a specified delay has elapsed since the last call.
 
-```jsx
+```js
 import { useEffect, useState, useRef, useCallback } from "react";
 
 /**
@@ -154,17 +154,16 @@ export function useDebounce(callback, delay = 500) {
         }
       }, delay);
     },
-    [delay]
+    [delay],
   );
 
   return debouncedCallback;
 }
-
 ```
 
 ### Usage Examples
 
-```jsx
+```js
 // Example 1: Debouncing Search Input Value
 function SearchInput() {
   const [query, setQuery] = useState("");
@@ -194,7 +193,6 @@ function SaveButton() {
 
   return <button onClick={() => handleSave({ id: 1 })}>Save</button>;
 }
-
 ```
 
 ---
@@ -203,7 +201,7 @@ function SaveButton() {
 
 Throttling enforces a maximum number of times a function or value update can execute over time (e.g., at most once every `limit` milliseconds).
 
-```jsx
+```js
 import { useEffect, useState, useRef, useCallback } from "react";
 
 /**
@@ -214,12 +212,15 @@ export function useThrottleValue(value, limit = 300) {
   const lastExecutedRef = useRef(Date.now());
 
   useEffect(() => {
-    const handler = setTimeout(() => {
-      if (Date.now() - lastExecutedRef.current >= limit) {
-        setThrottledValue(value);
-        lastExecutedRef.current = Date.now();
-      }
-    }, limit - (Date.now() - lastExecutedRef.current));
+    const handler = setTimeout(
+      () => {
+        if (Date.now() - lastExecutedRef.current >= limit) {
+          setThrottledValue(value);
+          lastExecutedRef.current = Date.now();
+        }
+      },
+      limit - (Date.now() - lastExecutedRef.current),
+    );
 
     return () => clearTimeout(handler);
   }, [value, limit]);
@@ -266,17 +267,16 @@ export function useThrottle(callback, limit = 300) {
         }, timeRemaining);
       }
     },
-    [limit]
+    [limit],
   );
 
   return throttledCallback;
 }
-
 ```
 
 ### Usage Examples
 
-```jsx
+```js
 // Example: Infinite Scroll Tracker
 function ScrollTracker() {
   const handleScroll = useThrottle((event) => {
@@ -290,16 +290,15 @@ function ScrollTracker() {
 
   return <div style={{ height: "300vh" }}>Scroll down to observe</div>;
 }
-
 ```
 
 ---
 
 ### Key Highlights & Features
 
-* **Stale Closure Safety:** Callbacks are kept in `useRef` to prevent old state snapshots from being called inside delayed timeouts.
-* **Trailing Execution Support:** `useThrottle` ensures that the final trailing event call isn't dropped when rapid events cease.
-* **Memory Leak Prevention:** All timers are cleaned up when the calling component unmounts.
+- **Stale Closure Safety:** Callbacks are kept in `useRef` to prevent old state snapshots from being called inside delayed timeouts.
+- **Trailing Execution Support:** `useThrottle` ensures that the final trailing event call isn't dropped when rapid events cease.
+- **Memory Leak Prevention:** All timers are cleaned up when the calling component unmounts.
 
 Here is a production-ready implementation of both `useThrottle` (for values) and `useThrottleCallback` (for functions).
 
@@ -309,7 +308,7 @@ They support trailing and leading execution controls, immediate cleanup on unmou
 
 ### 1. `useThrottleCallback` (Rate-Limits Function Execution)
 
-```jsx
+```js
 import { useRef, useCallback, useEffect } from "react";
 
 /**
@@ -372,19 +371,18 @@ export function useThrottleCallback(callback, delay = 200, options = {}) {
         timeoutRef.current = setTimeout(execute, remaining);
       }
     },
-    [delay, leading, trailing]
+    [delay, leading, trailing],
   );
 
   return throttledCallback;
 }
-
 ```
 
 ---
 
 ### 2. `useThrottle` (Rate-Limits State / Values)
 
-```jsx
+```js
 import { useState, useEffect, useRef } from "react";
 
 /**
@@ -417,7 +415,6 @@ export function useThrottle(value, delay = 200) {
 
   return throttledValue;
 }
-
 ```
 
 ---
@@ -426,7 +423,7 @@ export function useThrottle(value, delay = 200) {
 
 #### 1. Rate-Limiting Scroll / Mouse Events (`useThrottleCallback`)
 
-```jsx
+```js
 function ScrollTracker() {
   const [scrollPosition, setScrollPosition] = useState(0);
 
@@ -436,7 +433,7 @@ function ScrollTracker() {
       setScrollPosition(window.scrollY);
     },
     100,
-    { leading: true, trailing: true }
+    { leading: true, trailing: true },
   );
 
   useEffect(() => {
@@ -446,12 +443,11 @@ function ScrollTracker() {
 
   return <div>Scroll Y: {scrollPosition}px</div>;
 }
-
 ```
 
 #### 2. Throttling Rapid UI Input Value Changes (`useThrottle`)
 
-```jsx
+```js
 function RealtimeSearch({ query }) {
   // Throttles search query updates sent down to heavy search components
   const throttledQuery = useThrottle(query, 300);
@@ -464,14 +460,13 @@ function RealtimeSearch({ query }) {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Leading & Trailing Controls:** Offers options to run code immediately upon the first trigger (`leading: true`) and run a final catch-up invocation when triggers stop (`trailing: true`).
-* **Stale Closure Protection:** Stores callback functions in mutable `useRef` instances so callbacks always execute with fresh component state and props.
-* **Leak-Free Timer Management:** Safely clears active `setTimeout` operations when components unmount or parameters update.
-* **Completely Uncoupled:** `useThrottle` handles state synchronization, while `useThrottleCallback` handles high-frequency event handlers.
+- **Leading & Trailing Controls:** Offers options to run code immediately upon the first trigger (`leading: true`) and run a final catch-up invocation when triggers stop (`trailing: true`).
+- **Stale Closure Protection:** Stores callback functions in mutable `useRef` instances so callbacks always execute with fresh component state and props.
+- **Leak-Free Timer Management:** Safely clears active `setTimeout` operations when components unmount or parameters update.
+- **Completely Uncoupled:** `useThrottle` handles state synchronization, while `useThrottleCallback` handles high-frequency event handlers.

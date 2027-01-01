@@ -8,8 +8,8 @@ It is overridden by **`Number`**, **`Date`**, **`Array`**, and **`BigInt`**.
 
 $$\text{value}\text{.toLocaleString([locales], [options])}$$
 
-* **`locales`** *(Optional)*: A BCP 47 language tag string or array of tags (e.g., `"en-US"`, `"de-DE"`, `"hi-IN"`, `"ja-JP"`).
-* **`options`** *(Optional)*: An object configuring formatting rules (e.g., currency, digit grouping, month formatting, time zone).
+- **`locales`** _(Optional)_: A BCP 47 language tag string or array of tags (e.g., `"en-US"`, `"de-DE"`, `"hi-IN"`, `"ja-JP"`).
+- **`options`** _(Optional)_: An object configuring formatting rules (e.g., currency, digit grouping, month formatting, time zone).
 
 ---
 
@@ -23,17 +23,22 @@ Formats numbers for currency, percentages, units, or standard regional digit gro
 const price = 1234567.89;
 
 // US Dollars
-console.log(price.toLocaleString("en-US", { style: "currency", currency: "USD" }));
+console.log(
+  price.toLocaleString("en-US", { style: "currency", currency: "USD" }),
+);
 // Output: "$1,234,567.89"
 
 // Euros (German formatting uses '.' for thousands and ',' for decimals)
-console.log(price.toLocaleString("de-DE", { style: "currency", currency: "EUR" }));
+console.log(
+  price.toLocaleString("de-DE", { style: "currency", currency: "EUR" }),
+);
 // Output: "1.234.567,89 €"
 
 // Indian Rupees (Uses lakh/crore grouping: 12,34,567.89)
-console.log(price.toLocaleString("en-IN", { style: "currency", currency: "INR" }));
+console.log(
+  price.toLocaleString("en-IN", { style: "currency", currency: "INR" }),
+);
 // Output: "₹12,34,567.89"
-
 ```
 
 ### B. Formatting Percentages & Units
@@ -44,9 +49,10 @@ console.log(ratio.toLocaleString("en-US", { style: "percent" }));
 // Output: "75%"
 
 const speed = 120;
-console.log(speed.toLocaleString("en-US", { style: "unit", unit: "kilometer-per-hour" }));
+console.log(
+  speed.toLocaleString("en-US", { style: "unit", unit: "kilometer-per-hour" }),
+);
 // Output: "120 km/h"
-
 ```
 
 ### C. Controlling Significant Digits & Decimals
@@ -54,9 +60,13 @@ console.log(speed.toLocaleString("en-US", { style: "unit", unit: "kilometer-per-
 ```javascript
 const num = 12.34567;
 
-console.log(num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+console.log(
+  num.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }),
+);
 // Output: "12.35"
-
 ```
 
 ---
@@ -81,7 +91,6 @@ console.log(now.toLocaleString("en-GB"));
 // Japanese Format (YYYY/MM/DD)
 console.log(now.toLocaleString("ja-JP"));
 // Output: "2026/8/7 15:30:00"
-
 ```
 
 ### B. Customizing Date Components & Time Zones
@@ -97,12 +106,11 @@ const options = {
   hour: "2-digit",
   minute: "2-digit",
   timeZoneName: "short",
-  timeZone: "America/New_York"
+  timeZone: "America/New_York",
 };
 
 console.log(event.toLocaleString("en-US", options));
 // Output: "Friday, August 7, 2026 at 11:30 AM EDT"
-
 ```
 
 ---
@@ -113,7 +121,10 @@ Calls `toLocaleString()` on **every element** inside the array and joins them in
 
 ```javascript
 const prices = [1000, 25000, 500000];
-const formattedPrices = prices.toLocaleString("en-US", { style: "currency", currency: "USD" });
+const formattedPrices = prices.toLocaleString("en-US", {
+  style: "currency",
+  currency: "USD",
+});
 
 console.log(formattedPrices);
 // Output: "$1,000.00, $25,000.00, $500,000.00"
@@ -121,7 +132,6 @@ console.log(formattedPrices);
 const mixedDates = [new Date("2026-01-01"), new Date("2026-12-31")];
 console.log(mixedDates.toLocaleString("de-DE"));
 // Output: "1.1.2026, 00:00:00, 31.12.2026, 00:00:00"
-
 ```
 
 ---
@@ -140,7 +150,6 @@ console.log(hugeNumber.toLocaleString("en-US"));
 // German
 console.log(hugeNumber.toLocaleString("de-DE"));
 // Output: "900.719.925.474.099.123.456.789"
-
 ```
 
 ---
@@ -151,16 +160,18 @@ If you are calling `toLocaleString()` thousands of times in a loop (e.g., format
 
 ```javascript
 // Faster for repeated formatting
-const formatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const formatter = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+});
 
 const items = [10, 20, 30];
-const results = items.map(price => formatter.format(price));
+const results = items.map((price) => formatter.format(price));
 console.log(results);
 // Output: ["$10.00", "$20.00", "$30.00"]
-
 ```
 
-********************
+---
 
 # **3.8. JavaScript **`toLocaleString()`
 
@@ -172,11 +183,11 @@ The `toLocaleString()` method returns a locale-sensitive string representation o
 
 It formats values according to language and regional conventions, including:
 
-* Number grouping and decimal separators.
-* Currency symbols and placement.
-* Percentage and measurement units.
-* Date and time formats.
-* Calendar and time-zone conventions.
+- Number grouping and decimal separators.
+- Currency symbols and placement.
+- Percentage and measurement units.
+- Date and time formats.
+- Calendar and time-zone conventions.
 
 **Important:** `toLocaleString()` does not change the original value. It returns a formatted string.
 
@@ -196,8 +207,8 @@ console.log(amount); // 1234567.89
 value.toLocaleString(locales, options);
 ```
 
-* `locales`: Optional locale identifier, such as `"en-US"`, `"en-IN"`, or `"de-DE"`.
-* `options`: Optional formatting configuration object.
+- `locales`: Optional locale identifier, such as `"en-US"`, `"en-IN"`, or `"de-DE"`.
+- `options`: Optional formatting configuration object.
 
 If the locale is omitted, the runtime's default locale is generally used. Therefore, exact output can vary between environments.
 
@@ -213,34 +224,34 @@ const price = 1234567.89;
 console.log(
   price.toLocaleString("en-US", {
     style: "currency",
-    currency: "USD"
-  })
+    currency: "USD",
+  }),
 );
 // "$1,234,567.89"
 
 console.log(
   price.toLocaleString("de-DE", {
     style: "currency",
-    currency: "EUR"
-  })
+    currency: "EUR",
+  }),
 );
 // "1.234.567,89 €"
 
 console.log(
   price.toLocaleString("en-IN", {
     style: "currency",
-    currency: "INR"
-  })
+    currency: "INR",
+  }),
 );
 // "₹12,34,567.89"
 ```
 
 **Important interview points:**
 
-* `style: "currency"` enables currency formatting.
-* `currency` is required when using currency style.
-* Currency formatting automatically applies the currency's usual fraction-digit rules.
-* The currency symbol and its position depend on the locale.
+- `style: "currency"` enables currency formatting.
+- `currency` is required when using currency style.
+- Currency formatting automatically applies the currency's usual fraction-digit rules.
+- The currency symbol and its position depend on the locale.
 
 ### **B. Percentage formatting**
 
@@ -249,8 +260,8 @@ const ratio = 0.754;
 
 console.log(
   ratio.toLocaleString("en-US", {
-    style: "percent"
-  })
+    style: "percent",
+  }),
 );
 // "75%"
 ```
@@ -263,8 +274,8 @@ const ratio = 0.754;
 console.log(
   ratio.toLocaleString("en-US", {
     style: "percent",
-    maximumFractionDigits: 1
-  })
+    maximumFractionDigits: 1,
+  }),
 );
 // "75.4%"
 ```
@@ -277,8 +288,8 @@ const speed = 120;
 console.log(
   speed.toLocaleString("en-US", {
     style: "unit",
-    unit: "kilometer-per-hour"
-  })
+    unit: "kilometer-per-hour",
+  }),
 );
 // "120 km/h"
 ```
@@ -293,8 +304,8 @@ const num = 12.34567;
 console.log(
   num.toLocaleString("en-US", {
     minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  })
+    maximumFractionDigits: 2,
+  }),
 );
 // "12.35"
 ```
@@ -306,8 +317,8 @@ const value = 12345.6789;
 
 console.log(
   value.toLocaleString("en-US", {
-    maximumSignificantDigits: 4
-  })
+    maximumSignificantDigits: 4,
+  }),
 );
 // "12,350"
 ```
@@ -325,22 +336,22 @@ const date = new Date("2026-08-07T15:30:00Z");
 
 console.log(
   date.toLocaleString("en-US", {
-    timeZone: "UTC"
-  })
+    timeZone: "UTC",
+  }),
 );
 // Example: "8/7/2026, 3:30:00 PM"
 
 console.log(
   date.toLocaleString("en-GB", {
-    timeZone: "UTC"
-  })
+    timeZone: "UTC",
+  }),
 );
 // Example: "07/08/2026, 15:30:00"
 
 console.log(
   date.toLocaleString("ja-JP", {
-    timeZone: "UTC"
-  })
+    timeZone: "UTC",
+  }),
 );
 // Example: "2026/8/7 15:30:00"
 ```
@@ -366,7 +377,7 @@ const options = {
   hour: "2-digit",
   minute: "2-digit",
   timeZoneName: "short",
-  timeZone: "America/New_York"
+  timeZone: "America/New_York",
 };
 
 console.log(event.toLocaleString("en-US", options));
@@ -398,7 +409,7 @@ const prices = [1000, 25000, 500000];
 
 const result = prices.toLocaleString("en-US", {
   style: "currency",
-  currency: "USD"
+  currency: "USD",
 });
 
 console.log(result);
@@ -410,16 +421,12 @@ console.log(result);
 ### **Mixed data types**
 
 ```javascript
-const values = [
-  1000,
-  new Date("2026-01-01T00:00:00Z"),
-  2500
-];
+const values = [1000, new Date("2026-01-01T00:00:00Z"), 2500];
 
 console.log(
   values.toLocaleString("en-US", {
-    timeZone: "UTC"
-  })
+    timeZone: "UTC",
+  }),
 );
 ```
 
@@ -453,12 +460,12 @@ When formatting many values, create a formatter once and reuse it instead of rep
 ```javascript
 const formatter = new Intl.NumberFormat("en-US", {
   style: "currency",
-  currency: "USD"
+  currency: "USD",
 });
 
 const prices = [10, 20, 30];
 
-const results = prices.map(price => formatter.format(price));
+const results = prices.map((price) => formatter.format(price));
 
 console.log(results);
 // ["$10.00", "$20.00", "$30.00"]
@@ -470,15 +477,15 @@ console.log(results);
 const formatter = new Intl.DateTimeFormat("en-IN", {
   dateStyle: "medium",
   timeStyle: "short",
-  timeZone: "Asia/Kolkata"
+  timeZone: "Asia/Kolkata",
 });
 
 const dates = [
   new Date("2026-08-07T10:00:00Z"),
-  new Date("2026-08-08T10:00:00Z")
+  new Date("2026-08-08T10:00:00Z"),
 ];
 
-const results = dates.map(date => formatter.format(date));
+const results = dates.map((date) => formatter.format(date));
 
 console.log(results);
 ```
@@ -511,10 +518,10 @@ console.log(amount.toLocaleString("en-IN"));
 
 Formatting can differ because of:
 
-* Browser and JavaScript engine.
-* Operating-system internationalization data.
-* Locale configuration.
-* Time-zone configuration.
+- Browser and JavaScript engine.
+- Operating-system internationalization data.
+- Locale configuration.
+- Time-zone configuration.
 
 Some formatted strings contain non-breaking spaces or bidirectional control characters. Avoid relying on exact string equality for formatting tests unless you control the environment.
 
@@ -546,7 +553,7 @@ By default, it delegates to the object's `toString()` method. Built-in types can
 
 Use `Intl.NumberFormat` and `Intl.DateTimeFormat` to format the values consistently.
 
-```jsx
+```js
 import React, { useMemo } from "react";
 
 function TransactionList({ transactions, locale }) {
@@ -554,9 +561,9 @@ function TransactionList({ transactions, locale }) {
     () =>
       new Intl.NumberFormat(locale, {
         style: "currency",
-        currency: "INR"
+        currency: "INR",
       }),
-    [locale]
+    [locale],
   );
 
   const dateFormatter = useMemo(
@@ -564,26 +571,20 @@ function TransactionList({ transactions, locale }) {
       new Intl.DateTimeFormat(locale, {
         dateStyle: "medium",
         timeStyle: "short",
-        timeZone: "Asia/Kolkata"
+        timeZone: "Asia/Kolkata",
       }),
-    [locale]
+    [locale],
   );
 
   return (
     <div>
-      {transactions.map(transaction => (
+      {transactions.map((transaction) => (
         <div key={transaction.id}>
           <h4>{transaction.description}</h4>
 
-          <p>
-            Amount: {currencyFormatter.format(transaction.amount)}
-          </p>
+          <p>Amount: {currencyFormatter.format(transaction.amount)}</p>
 
-          <p>
-            Date: {dateFormatter.format(
-              new Date(transaction.date)
-            )}
-          </p>
+          <p>Date: {dateFormatter.format(new Date(transaction.date))}</p>
         </div>
       ))}
     </div>
@@ -615,8 +616,8 @@ const amount = 2500000;
 console.log(
   amount.toLocaleString("en-IN", {
     style: "currency",
-    currency: "INR"
-  })
+    currency: "INR",
+  }),
 );
 // "₹25,00,000.00"
 ```
@@ -628,8 +629,8 @@ const date = new Date();
 
 console.log(
   date.toLocaleString("en-IN", {
-    timeZone: "Asia/Kolkata"
-  })
+    timeZone: "Asia/Kolkata",
+  }),
 );
 ```
 
@@ -647,8 +648,8 @@ No. It is intended for presentation. Financial calculations should use numeric o
 
 **Q7. What is the difference between **`minimumFractionDigits`** and **`maximumFractionDigits`**?**
 
-* `minimumFractionDigits`: Minimum number of decimal places displayed.
-* `maximumFractionDigits`: Maximum number of decimal places displayed.
+- `minimumFractionDigits`: Minimum number of decimal places displayed.
+- `maximumFractionDigits`: Maximum number of decimal places displayed.
 
 **Q8. How would you avoid locale-related hydration mismatches in React SSR?**
 

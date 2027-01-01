@@ -10,71 +10,68 @@ Here is a detailed guide on how to implement Strict Mode with `hydrateRoot` and 
 
 To enable Strict Mode for your entire application, wrap your root component (usually `<App/>`) with `<StrictMode>` when calling `hydrateRoot`.
 
-```jsx
-import { hydrateRoot } from 'react-dom/client';
-import { StrictMode } from 'react';
-import App from './App.js';
+```js
+import { hydrateRoot } from "react-dom/client";
+import { StrictMode } from "react";
+import App from "./App.js";
 
-const rootElement = document.getElementById('root');
+const rootElement = document.getElementById("root");
 
 // Hydrate the server-rendered HTML and enable Strict Mode
 hydrateRoot(
   rootElement,
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 );
-
 ```
 
 ### Enabling Strict Mode for a part of the app
 
 If you are maintaining a large, legacy codebase with many warnings, fixing everything at once might be impossible. You can enable Strict Mode for only specific parts of your application to ensure new features are written correctly.
 
-```jsx
-import { StrictMode } from 'react';
+```js
+import { StrictMode } from "react";
 
 function Dashboard() {
   return (
     <div>
       <Sidebar /> {/* Not in Strict Mode */}
       <StrictMode>
-        <AnalyticsWidget /> {/* Strict Mode enabled for this component and its children */}
+        <AnalyticsWidget />{" "}
+        {/* Strict Mode enabled for this component and its children */}
       </StrictMode>
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Fixing bugs found by double rendering in development
 
-React assumes that every component's render phase is **pure**. It should only calculate the UI based on props and state, and should *never* mutate variables or outside state during render. To help you find pure-function violations, Strict Mode renders every component **twice** in development.
+React assumes that every component's render phase is **pure**. It should only calculate the UI based on props and state, and should _never_ mutate variables or outside state during render. To help you find pure-function violations, Strict Mode renders every component **twice** in development.
 
 **The Bug:** Mutating an external variable or state directly during render. Because Strict Mode renders twice, you will see the mutation happen twice (e.g., an array gets two items instead of one).
 
-```jsx
+```js
 // ❌ BAD: Mutating an array during render
 let guestList = [];
 
 function GuestTracker({ guestName }) {
   // Strict mode will run this twice, adding the guest twice!
-  guestList.push(guestName); 
+  guestList.push(guestName);
   return <li>{guestName}</li>;
 }
-
 ```
 
 **The Fix:** Make the render function pure. Move side effects into event handlers or `useEffect`, or use immutable state updates.
 
-```jsx
+```js
 // ✅ GOOD: Render is pure. No external mutation.
 function GuestTracker({ guestName }) {
   return <li>{guestName}</li>;
 }
-
 ```
 
 ---
@@ -85,27 +82,25 @@ To ensure your `useEffect` hooks are resilient and clean up properly, Strict Mod
 
 **The Bug:** If you forget to write a cleanup function, things like event listeners will be added twice, or third-party libraries will initialize twice on the same DOM node.
 
-```jsx
+```js
 // ❌ BAD: Missing cleanup function
 useEffect(() => {
   // Strict mode will run this twice, creating TWO event listeners
-  window.addEventListener('scroll', handleScroll);
+  window.addEventListener("scroll", handleScroll);
 }, []);
-
 ```
 
 **The Fix:** Always return a cleanup function that undoes whatever the setup function did.
 
-```jsx
+```js
 // ✅ GOOD: Proper cleanup handles the double-execution flawlessly
 useEffect(() => {
-  window.addEventListener('scroll', handleScroll);
-  
+  window.addEventListener("scroll", handleScroll);
+
   return () => {
-    window.removeEventListener('scroll', handleScroll);
+    window.removeEventListener("scroll", handleScroll);
   };
 }, []);
-
 ```
 
 ---
@@ -118,29 +113,31 @@ Sequence in Strict Mode: **Node → `null` → Node**.
 
 **The Bug:** Assuming the ref callback is only called once with the node, and failing to handle the `null` case or clean up previous references.
 
-```jsx
+```js
 // ❌ BAD: Doesn't handle the null cleanup pass
-<div ref={(node) => {
-  node.addEventListener('click', handleClick); // Will crash when node is null
-}} />
-
+<div
+  ref={(node) => {
+    node.addEventListener("click", handleClick); // Will crash when node is null
+  }}
+/>
 ```
 
 **The Fix:** Check if the node exists, and if your callback attaches things (like event listeners or third-party libraries), return a cleanup function directly from the callback (a feature introduced in React 19) or handle the `null` state explicitly.
 
-```jsx
+```js
 // ✅ GOOD: Returning a cleanup function from the callback ref
-<div ref={(node) => {
-  if (!node) return;
-  
-  node.addEventListener('click', handleClick);
-  
-  // Clean up when the node unmounts
-  return () => {
-    node.removeEventListener('click', handleClick);
-  };
-}} />
+<div
+  ref={(node) => {
+    if (!node) return;
 
+    node.addEventListener("click", handleClick);
+
+    // Clean up when the node unmounts
+    return () => {
+      node.removeEventListener("click", handleClick);
+    };
+  }}
+/>
 ```
 
 ---
@@ -153,16 +150,16 @@ Strict Mode actively scans your component tree for older React APIs that are dep
 
 1. **Legacy String Refs (`ref="myInput"`):**
 
-* *Fix:* Replace with the `useRef` hook or callback refs.
+- _Fix:_ Replace with the `useRef` hook or callback refs.
 
 1. **Legacy Context API (`childContextTypes`):**
 
-* *Fix:* Replace with the modern `createContext` and `useContext`.
+- _Fix:_ Replace with the modern `createContext` and `useContext`.
 
 1. **Deprecated Lifecycle Methods (`UNSAFE_componentWillMount`, etc.):**
 
-* *Fix:* Migrate class components to functional components with `useEffect`, or move logic to `componentDidMount`.
+- _Fix:_ Migrate class components to functional components with `useEffect`, or move logic to `componentDidMount`.
 
 1. **`findDOMNode` usage:**
 
-* *Fix:* Pass refs directly to the DOM elements instead of searching the tree.
+- _Fix:_ Pass refs directly to the DOM elements instead of searching the tree.

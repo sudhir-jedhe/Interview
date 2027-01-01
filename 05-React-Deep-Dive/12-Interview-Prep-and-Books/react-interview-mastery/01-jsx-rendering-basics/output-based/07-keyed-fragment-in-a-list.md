@@ -1,10 +1,10 @@
 # What's Rendered in the DOM After This List Renders?
 
-```jsx
+```js
 function List({ names }) {
   return (
     <ul>
-      {names.map(name => (
+      {names.map((name) => (
         <React.Fragment key={name}>
           <li>{name}</li>
           <li className="sep">—</li>

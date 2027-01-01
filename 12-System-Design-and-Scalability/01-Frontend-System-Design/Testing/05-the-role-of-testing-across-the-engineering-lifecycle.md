@@ -51,30 +51,30 @@ A balanced front-end testing strategy distributes effort across multiple testing
 
 ### Tier 1: Static Analysis & Type Systems (Foundation)
 
-* **Tools:** TypeScript, ESLint (`eslint-plugin-security`, `eslint-plugin-jsx-a11y`).
-* **Role:** Catches syntax errors, type mismatches, null pointers, security sinks (`eval`), and accessibility violations *before* code is compiled or executed.
+- **Tools:** TypeScript, ESLint (`eslint-plugin-security`, `eslint-plugin-jsx-a11y`).
+- **Role:** Catches syntax errors, type mismatches, null pointers, security sinks (`eval`), and accessibility violations _before_ code is compiled or executed.
 
 ### Tier 2: Unit Testing (Logic & Utilities)
 
-* **Tools:** Vitest, Jest.
-* **Role:** Verifies pure functions, custom hooks, business utility logic, state reducers, and data transformers in complete isolation.
-* **Focus:** High speed, high coverage, zero DOM rendering.
+- **Tools:** Vitest, Jest.
+- **Role:** Verifies pure functions, custom hooks, business utility logic, state reducers, and data transformers in complete isolation.
+- **Focus:** High speed, high coverage, zero DOM rendering.
 
 ### Tier 3: Component & Integration Testing (UI Behavior)
 
-* **Tools:** Testing Library (`@testing-library/react`), Storybook Component Testing.
-* **Role:** Tests how components render, handle user interactions (clicks, keyboard input), manage local state, and interact with mock API networks.
-* **Core Philosophy:** *Test components the way users interact with them* (querying by accessibility roles/labels rather than brittle CSS selectors).
+- **Tools:** Testing Library (`@testing-library/react`), Storybook Component Testing.
+- **Role:** Tests how components render, handle user interactions (clicks, keyboard input), manage local state, and interact with mock API networks.
+- **Core Philosophy:** _Test components the way users interact with them_ (querying by accessibility roles/labels rather than brittle CSS selectors).
 
 ### Tier 4: Visual Regression Testing (Pixel Integrity)
 
-* **Tools:** Playwright Visual Comparisons, Chromatic, Percy.
-* **Role:** Takes snapshot screenshots of component variants across browsers and viewports, flagging unintended layout shifts (CLS), broken CSS, or design system regressions.
+- **Tools:** Playwright Visual Comparisons, Chromatic, Percy.
+- **Role:** Takes snapshot screenshots of component variants across browsers and viewports, flagging unintended layout shifts (CLS), broken CSS, or design system regressions.
 
 ### Tier 5: End-to-End (E2E) & System Testing
 
-* **Tools:** Playwright, Cypress.
-* **Role:** Simulates complete real-user journeys across real browser engines (Chromium, Firefox, WebKit) running against live or staged backend environments (e.g., authentication flows, checkout pipelines).
+- **Tools:** Playwright, Cypress.
+- **Role:** Simulates complete real-user journeys across real browser engines (Chromium, Firefox, WebKit) running against live or staged backend environments (e.g., authentication flows, checkout pipelines).
 
 ---
 
@@ -88,54 +88,52 @@ Decouple front-end tests from real backend microservices during component/integr
 
 ```typescript
 // src/mocks/handlers.ts - MSW Mock Handler
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from "msw";
 
 export const handlers = [
-  http.get('/api/v1/user/profile', () => {
+  http.get("/api/v1/user/profile", () => {
     return HttpResponse.json({
-      id: 'usr_123',
-      name: 'Jane Doe',
-      role: 'admin',
+      id: "usr_123",
+      name: "Jane Doe",
+      role: "admin",
     });
   }),
 ];
-
 ```
 
 ### B. Accessibility (a11y) Automated Auditing
 
 Incorporate automated accessibility assertions into unit and E2E suites using **axe-core**. This ensures every rendered route complies with WCAG guidelines (aria labels, keyboard navigation, color contrast) automatically.
 
-```tsx
+```js
 // Component accessibility test using vitest + axe
-import { render } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
-import { Button } from './Button';
+import { render } from "@testing-library/react";
+import { axe, toHaveNoViolations } from "jest-axe";
+import { Button } from "./Button";
 
 expect.extend(toHaveNoViolations);
 
-test('Button component should have zero accessibility violations', async () => {
+test("Button component should have zero accessibility violations", async () => {
   const { container } = render(<Button label="Submit Form" />);
   const results = await axe(container);
   expect(results).toHaveNoViolations();
 });
-
 ```
 
 ### C. Testing User Interactions, Not Implementation Details
 
 Avoid testing internal component state or private methods. If you refactor a component from `useState` to `useReducer` or switch from Redux to Zustand, your tests **should not fail** as long as the user-visible behavior remains identical.
 
-* ❌ **Bad (Testing Implementation):** `expect(wrapper.state('isOpen')).toBe(true)`
-* ✅ **Good (Testing User Behavior):** `expect(screen.getByRole('dialog')).toBeVisible()`
+- ❌ **Bad (Testing Implementation):** `expect(wrapper.state('isOpen')).toBe(true)`
+- ✅ **Good (Testing User Behavior):** `expect(screen.getByRole('dialog')).toBeVisible()`
 
 ### D. Flakiness Elimination & Deterministic Environments
 
 Flaky E2E tests destroy developer trust in CI/CD pipelines. Eliminate flakiness by:
 
-* Avoiding arbitrary sleep statements (`await sleep(3000)`). Use explicit auto-waiting assertions (`await page.waitForSelector()`).
-* Seeding deterministic data states before running E2E suites.
-* Isolating test runs with clean browser contexts.
+- Avoiding arbitrary sleep statements (`await sleep(3000)`). Use explicit auto-waiting assertions (`await page.waitForSelector()`).
+- Seeding deterministic data states before running E2E suites.
+- Isolating test runs with clean browser contexts.
 
 ### E. Performance Budget & Regression Testing in CI
 
@@ -184,8 +182,8 @@ Here is the complete roadmap and execution strategy for testing React components
 
 Never test internal component state, private instance methods, or internal class names (`.btn-primary`). Test what the user experiences:
 
-* ❌ **Bad:** `expect(wrapper.state('isOpen')).toBe(true)`
-* ✅ **Good:** `expect(screen.getByRole('dialog')).toBeVisible()`
+- ❌ **Bad:** `expect(wrapper.state('isOpen')).toBe(true)`
+- ✅ **Good:** `expect(screen.getByRole('dialog')).toBeVisible()`
 
 ### Principle 2: Use Accessible Queries
 
@@ -194,7 +192,7 @@ Find elements using accessibility roles and labels. This ensures your components
 1. `getByRole` (e.g., `'button'`, `'heading'`, `'dialog'`, `'alert'`)
 2. `getByLabelText` (form inputs with associated `<label>`)
 3. `getByText` / `getByPlaceholderText`
-4. `getByTestId` (*Last resort only*)
+4. `getByTestId` (_Last resort only_)
 
 ---
 
@@ -204,7 +202,7 @@ Find elements using accessibility roles and labels. This ensures your components
 
 Always use `@testing-library/user-event` instead of `fireEvent`. `userEvent` simulates complete, realistic browser event sequences (focus, keydown, input, keyup, blur).
 
-```tsx
+```js
 // src/components/Counter.tsx
 import React, { useState } from 'react';
 
@@ -220,27 +218,26 @@ export const Counter = ({ initialCount = 0 }: { initialCount?: number }) => {
 
 ```
 
-```tsx
+```js
 // src/components/__tests__/Counter.test.tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, it, expect } from 'vitest';
-import { Counter } from '../Counter';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, it, expect } from "vitest";
+import { Counter } from "../Counter";
 
-describe('Counter Component', () => {
-  it('increments count when user clicks button', async () => {
+describe("Counter Component", () => {
+  it("increments count when user clicks button", async () => {
     const user = userEvent.setup();
     render(<Counter initialCount={5} />);
 
-    expect(screen.getByText('Count: 5')).toBeInTheDocument();
+    expect(screen.getByText("Count: 5")).toBeInTheDocument();
 
-    const button = screen.getByRole('button', { name: /increment/i });
+    const button = screen.getByRole("button", { name: /increment/i });
     await user.click(button);
 
-    expect(screen.getByText('Count: 6')).toBeInTheDocument();
+    expect(screen.getByText("Count: 6")).toBeInTheDocument();
   });
 });
-
 ```
 
 ---
@@ -249,49 +246,48 @@ describe('Counter Component', () => {
 
 Do not mock `fetch` or `axios` functions manually. Use **Mock Service Worker (MSW)** to intercept requests at the network layer. This allows your React component to execute its actual request and payload-parsing logic.
 
-```tsx
+```js
 // src/components/__tests__/UserProfile.test.tsx
-import { render, screen } from '@testing-library/react';
-import { http, HttpResponse } from 'msw';
-import { setupServer } from 'msw/node';
-import { describe, it, expect, beforeAll, afterEach, afterAll } from 'vitest';
-import { UserProfile } from '../UserProfile';
+import { render, screen } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+import { describe, it, expect, beforeAll, afterEach, afterAll } from "vitest";
+import { UserProfile } from "../UserProfile";
 
 const server = setupServer(
-  http.get('/api/v1/user', () => {
-    return HttpResponse.json({ name: 'Alex Developer' });
-  })
+  http.get("/api/v1/user", () => {
+    return HttpResponse.json({ name: "Alex Developer" });
+  }),
 );
 
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-describe('UserProfile Integration', () => {
-  it('fetches and displays user data asynchronously', async () => {
+describe("UserProfile Integration", () => {
+  it("fetches and displays user data asynchronously", async () => {
     render(<UserProfile />);
 
     // Initial loading indicator
     expect(screen.getByText(/loading/i)).toBeInTheDocument();
 
     // Async waiting for API payload to paint on screen
-    const heading = await screen.findByRole('heading', { level: 1 });
-    expect(heading).toHaveTextContent('Alex Developer');
+    const heading = await screen.findByRole("heading", { level: 1 });
+    expect(heading).toHaveTextContent("Alex Developer");
   });
 
-  it('handles server 500 errors gracefully', async () => {
+  it("handles server 500 errors gracefully", async () => {
     // Override handler for error scenario
     server.use(
-      http.get('/api/v1/user', () => new HttpResponse(null, { status: 500 }))
+      http.get("/api/v1/user", () => new HttpResponse(null, { status: 500 })),
     );
 
     render(<UserProfile />);
 
-    const alert = await screen.findByRole('alert');
+    const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent(/failed to load user/i);
   });
 });
-
 ```
 
 ---
@@ -302,12 +298,12 @@ When logic lives inside complex custom hooks, test them using `renderHook` and w
 
 ```typescript
 // src/hooks/__tests__/useCounter.test.ts
-import { renderHook, act } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
-import { useCounter } from '../useCounter';
+import { renderHook, act } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { useCounter } from "../useCounter";
 
-describe('useCounter Custom Hook', () => {
-  it('increments counter value', () => {
+describe("useCounter Custom Hook", () => {
+  it("increments counter value", () => {
     const { result } = renderHook(() => useCounter(10));
 
     expect(result.current.count).toBe(10);
@@ -319,7 +315,6 @@ describe('useCounter Custom Hook', () => {
     expect(result.current.count).toBe(11);
   });
 });
-
 ```
 
 ---

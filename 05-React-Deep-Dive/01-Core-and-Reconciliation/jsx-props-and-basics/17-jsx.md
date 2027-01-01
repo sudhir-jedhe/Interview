@@ -8,7 +8,7 @@ A React component can only return one single element. You cannot return multiple
 
 **Invalid (Throws an error):**
 
-```jsx
+```js
 // This fails because two root elements are returned
 return (
   <h1>Hello</h1>
@@ -19,7 +19,7 @@ return (
 
 **Valid (Wrapped in a parent):**
 
-```jsx
+```js
 // Solution A: Wrap in a div
 return (
   <div>
@@ -33,7 +33,7 @@ If you don't want to add extra `<div>` elements to your final HTML (which can br
 
 **Valid (Using Fragments):**
 
-```jsx
+```js
 // Solution B: Wrap in a React Fragment
 return (
   <>
@@ -49,7 +49,7 @@ In standard HTML, some tags are "self-closing" and don't require a closing slash
 
 **Invalid:**
 
-```jsx
+```js
 <img src="photo.jpg">
 <input type="text">
 <br>
@@ -58,7 +58,7 @@ In standard HTML, some tags are "self-closing" and don't require a closing slash
 
 **Valid:**
 
-```jsx
+```js
 <img src="photo.jpg" />
 <input type="text" />
 <br />
@@ -77,7 +77,7 @@ Since JSX turns into JavaScript, attributes that conflict with JavaScript reserv
 
 **Invalid:**
 
-```jsx
+```js
 <div class="card" onclick={handleClick}>
   <label for="name">Name</label>
 </div>
@@ -85,7 +85,7 @@ Since JSX turns into JavaScript, attributes that conflict with JavaScript reserv
 
 **Valid:**
 
-```jsx
+```js
 <div className="card" onClick={handleClick}>
   <label htmlFor="name">Name</label>
 </div>
@@ -97,7 +97,7 @@ _(Exception: `aria-_`and`data-_` attributes are kept as lowercase with dashes, j
 
 To write JavaScript logic or use variables inside your JSX, you must wrap the code in curly braces `{}`. This tells the compiler, "Stop reading this as HTML and evaluate it as JavaScript."
 
-```jsx
+```js
 const username = "Jane";
 const imagePath = "/avatar.png";
 
@@ -127,7 +127,7 @@ In HTML, the `style` attribute accepts a plain text string. In JSX, you must pas
 
 **JSX (Object):**
 
-```jsx
+```js
 // Notice the double curly braces:
 // The outer {} enters JavaScript land.
 // The inner {} creates a JavaScript object.
@@ -142,7 +142,7 @@ Here are the three standard ways to handle conditional rendering in React.
 
 When you need an "if/else" behavior directly inside your JSX, the ternary operator (`condition ? trueValue : falseValue`) is the standard tool. It acts as an inline `if/else` expression.
 
-```jsx
+```js
 export default function UserProfile({ isLoggedIn }) {
   return (
     <div>
@@ -159,7 +159,7 @@ When you only want to render something if a condition is true, but render _nothi
 
 In JavaScript, a `true && expression` always evaluates to the `expression`. A `false && expression` evaluates to `false`, and React completely ignores `false` when rendering.
 
-```jsx
+```js
 export default function Notifications({ messages }) {
   return (
     <div>
@@ -182,7 +182,7 @@ If your conditional logic is complex, nested, or requires calculating multiple v
 
 You can assign JSX to standard variables, or return entirely different component trees based on the condition.
 
-```jsx
+```js
 export default function Dashboard({ userRole }) {
   // 1. Handle standard if/else BEFORE returning JSX
   let dashboardContent;

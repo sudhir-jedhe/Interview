@@ -98,7 +98,7 @@ function UserDashboard() {
 
 Better design:
 
-```jsx
+```js
 function UserDashboard() {
   return (
     <DashboardLayout>
@@ -114,7 +114,7 @@ function UserDashboard() {
 
 Use composition to build flexible components.
 
-```jsx
+```js
 function Card({ title, children, actions }) {
   return (
     <section className="card">
@@ -123,9 +123,7 @@ function Card({ title, children, actions }) {
         {actions}
       </header>
 
-      <div className="card__body">
-        {children}
-      </div>
+      <div className="card__body">{children}</div>
     </section>
   );
 }
@@ -146,15 +144,12 @@ Usage:
 
 Controlled component:
 
-```jsx
+```js
 function SearchInput() {
   const [search, setSearch] = useState("");
 
   return (
-    <input
-      value={search}
-      onChange={event => setSearch(event.target.value)}
-    />
+    <input value={search} onChange={(event) => setSearch(event.target.value)} />
   );
 }
 ```
@@ -163,7 +158,7 @@ The parent or component state controls the input value.
 
 Uncontrolled component:
 
-```jsx
+```js
 function SearchInput() {
   const inputRef = useRef(null);
 
@@ -188,7 +183,7 @@ The DOM maintains the value, and React reads it when needed.
 function useToggle(initialValue = false) {
   const [value, setValue] = useState(initialValue);
 
-  const toggle = () => setValue(previous => !previous);
+  const toggle = () => setValue((previous) => !previous);
 
   return [value, toggle];
 }
@@ -196,7 +191,7 @@ function useToggle(initialValue = false) {
 
 Usage:
 
-```jsx
+```js
 function ModalExample() {
   const [isOpen, toggle] = useToggle();
 
@@ -216,7 +211,7 @@ A reusable component should have a predictable, consistent API.
 
 Example:
 
-```jsx
+```js
 <Button
   variant="primary"
   size="medium"
@@ -245,7 +240,7 @@ Consider:
 
 A reusable component should be tested independently.
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Button } from "./Button";
@@ -254,15 +249,9 @@ test("calls onClick when clicked", async () => {
   const user = userEvent.setup();
   const handleClick = vi.fn();
 
-  render(
-    <Button onClick={handleClick}>
-      Submit
-    </Button>
-  );
+  render(<Button onClick={handleClick}>Submit</Button>);
 
-  await user.click(
-    screen.getByRole("button", { name: "Submit" })
-  );
+  await user.click(screen.getByRole("button", { name: "Submit" }));
 
   expect(handleClick).toHaveBeenCalledTimes(1);
 });
@@ -282,4 +271,3 @@ This example uses Vitest and React Testing Library.
 8. How would you distribute components across multiple applications?
 
 **Senior-level insight:** Reusability is not the same as making one component handle every possible requirement. Prefer small, composable components with clear contracts over components containing dozens of unrelated props.
-

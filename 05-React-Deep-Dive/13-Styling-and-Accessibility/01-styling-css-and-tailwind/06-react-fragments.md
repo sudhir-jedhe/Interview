@@ -6,7 +6,7 @@ A **React Fragment** is a built-in React component that lets you group a list of
 
 In React, a component's JSX must return a **single root element**. If you try to return adjacent elements, React will throw a syntax error:
 
-```jsx
+```js
 // ❌ Syntax Error: Adjacent JSX elements must be wrapped in an enclosing tag
 function Menu() {
   return (
@@ -22,7 +22,7 @@ function Menu() {
 
 Before Fragments, developers solved this by wrapping elements in a `<div>`:
 
-```jsx
+```js
 // ⚠️ Problem: Adds an unnecessary <div> to the DOM
 function Menu() {
   return (
@@ -33,7 +33,6 @@ function Menu() {
     </div>
   );
 }
-
 ```
 
 ### Why Wrapper `<div>`s Are Bad
@@ -52,7 +51,7 @@ React provides two syntaxes for Fragments:
 
 This is the most common and concise syntax:
 
-```jsx
+```js
 function Menu() {
   return (
     <>
@@ -62,7 +61,6 @@ function Menu() {
     </>
   );
 }
-
 ```
 
 ---
@@ -71,8 +69,8 @@ function Menu() {
 
 You must use the explicit `<React.Fragment>` syntax **when mapping over a list and you need to pass a `key` prop**:
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 function Glossary({ items }) {
   return (
@@ -87,7 +85,6 @@ function Glossary({ items }) {
     </dl>
   );
 }
-
 ```
 
 > **Note:** The short syntax `<>...</>` does **not** support attributes or the `key` prop.
@@ -96,9 +93,9 @@ function Glossary({ items }) {
 
 ## 3. Summary Comparison
 
-| Feature                             | Short Syntax (`<>...</>`) | Full Syntax (`<React.Fragment>`) | Wrapper `<div>`     |
-| ----------------------------------- | ------------------------- | -------------------------------- | ------------------- |
-| **Creates Extra DOM Node?**         | ❌ No                      | ❌ No                             | ✅ Yes               |
-| **Supports `key` prop?**            | ❌ No                      | ✅ Yes                            | ✅ Yes               |
-| **Preserves CSS Grid/Flex?**        | ✅ Yes                     | ✅ Yes                            | ❌ May break layouts |
-| **Valid HTML inside tables/lists?** | ✅ Yes                     | ✅ Yes                            | ❌ Invalid HTML      |
+| Feature                             | Short Syntax (`<>...</>`) | Full Syntax (`<React.Fragment>`) | Wrapper `<div>`      |
+| ----------------------------------- | ------------------------- | -------------------------------- | -------------------- |
+| **Creates Extra DOM Node?**         | ❌ No                     | ❌ No                            | ✅ Yes               |
+| **Supports `key` prop?**            | ❌ No                     | ✅ Yes                           | ✅ Yes               |
+| **Preserves CSS Grid/Flex?**        | ✅ Yes                    | ✅ Yes                           | ❌ May break layouts |
+| **Valid HTML inside tables/lists?** | ✅ Yes                    | ✅ Yes                           | ❌ Invalid HTML      |

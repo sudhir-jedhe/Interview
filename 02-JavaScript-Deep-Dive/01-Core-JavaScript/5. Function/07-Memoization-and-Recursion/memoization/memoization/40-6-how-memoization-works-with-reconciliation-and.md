@@ -4,26 +4,16 @@ Now let's connect the concepts.
 
 Suppose we have a parent with a counter and a product list.
 
-```jsx
-import React, {
-  useState,
-  useMemo,
-  useCallback
-} from "react";
+```js
+import React, { useState, useMemo, useCallback } from "react";
 
-const ProductList = React.memo(function ProductList({
-  products,
-  onSelect
-}) {
+const ProductList = React.memo(function ProductList({ products, onSelect }) {
   console.log("ProductList rendered");
 
   return (
     <div>
-      {products.map(product => (
-        <button
-          key={product.id}
-          onClick={() => onSelect(product)}
-        >
+      {products.map((product) => (
+        <button key={product.id} onClick={() => onSelect(product)}>
           {product.name}
         </button>
       ))}
@@ -38,10 +28,8 @@ function ProductDashboard({ products }) {
   const filteredProducts = useMemo(() => {
     console.log("Filtering products");
 
-    return products.filter(product =>
-      product.name.toLowerCase().includes(
-        search.toLowerCase()
-      )
+    return products.filter((product) =>
+      product.name.toLowerCase().includes(search.toLowerCase()),
     );
   }, [products, search]);
 
@@ -51,19 +39,11 @@ function ProductDashboard({ products }) {
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        Counter: {count}
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Counter: {count}</button>
 
-      <input
-        value={search}
-        onChange={e => setSearch(e.target.value)}
-      />
+      <input value={search} onChange={(e) => setSearch(e.target.value)} />
 
-      <ProductList
-        products={filteredProducts}
-        onSelect={handleSelect}
-      />
+      <ProductList products={filteredProducts} onSelect={handleSelect} />
     </>
   );
 }
@@ -135,4 +115,3 @@ ProductList renders
 ```
 
 This is the intended behavior.
-

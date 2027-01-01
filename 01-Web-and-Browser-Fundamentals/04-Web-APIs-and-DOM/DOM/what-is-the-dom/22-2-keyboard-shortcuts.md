@@ -2,54 +2,36 @@
 
 YouTube style.
 
-```jsx
+```js
 useEffect(() => {
+  const handleKeyDown = (e) => {
+    switch (e.code) {
+      case "Space":
+        togglePlay();
+        break;
 
-  const handleKeyDown =
-    e => {
+      case "ArrowRight":
+        videoRef.current.currentTime += 10;
 
-      switch (e.code) {
+        break;
 
-        case "Space":
-          togglePlay();
-          break;
+      case "ArrowLeft":
+        videoRef.current.currentTime -= 10;
 
-        case "ArrowRight":
+        break;
 
-          videoRef.current
-            .currentTime += 10;
+      case "KeyM":
+        videoRef.current.muted = !videoRef.current.muted;
 
-          break;
-
-        case "ArrowLeft":
-
-          videoRef.current
-            .currentTime -= 10;
-
-          break;
-
-        case "KeyM":
-
-          videoRef.current.muted =
-            !videoRef.current
-              .muted;
-
-          break;
-      }
-    };
-
-  window.addEventListener(
-    "keydown",
-    handleKeyDown
-  );
-
-  return () => {
-    window.removeEventListener(
-      "keydown",
-      handleKeyDown
-    );
+        break;
+    }
   };
 
+  window.addEventListener("keydown", handleKeyDown);
+
+  return () => {
+    window.removeEventListener("keydown", handleKeyDown);
+  };
 }, []);
 ```
 
@@ -62,5 +44,4 @@ M → Mute
 F → Fullscreen
 ```
 
-***
-
+---

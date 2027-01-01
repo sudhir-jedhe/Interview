@@ -1,11 +1,11 @@
 # Snippet: One handler for multiple named fields via the `name` attribute
 
-```jsx
+```js
 function AddressForm() {
-  const [form, setForm] = React.useState({ street: '', city: '', zip: '' });
+  const [form, setForm] = React.useState({ street: "", city: "", zip: "" });
   function handleChange(e) {
     const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
+    setForm((prev) => ({ ...prev, [name]: value }));
   }
   return (
     <>

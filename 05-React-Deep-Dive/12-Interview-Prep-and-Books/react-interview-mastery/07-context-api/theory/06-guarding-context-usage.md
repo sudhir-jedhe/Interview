@@ -2,13 +2,13 @@
 
 Wrap `useContext` in a custom hook that throws a descriptive error if the value is the sentinel default (commonly `undefined`), instead of letting consumers silently receive `undefined` and fail later with a confusing error deep in a render:
 
-```jsx
+```js
 const AuthContext = createContext(undefined);
 
 function useAuth() {
   const ctx = useContext(AuthContext);
   if (ctx === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
   return ctx;
 }

@@ -13,7 +13,7 @@
 
 - **Code (`UserList.jsx`):**
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 export default function UserList() {
@@ -80,7 +80,7 @@ export default function UserList() {
 
 - **`UserList.jsx` (Component — Only UI & Composition):**
 
-```jsx
+```js
 import { useUserList } from "../hooks/useUserList";
 import UserListView from "../components/UserListView";
 
@@ -174,7 +174,7 @@ export function filterUsers(users, query) {
 
 - **Code (`UserProfile.jsx`):**
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -257,7 +257,7 @@ export default function UserProfile() {
 
 - **Code (`UserProfile.jsx`):**
 
-```jsx
+```js
 import React from "react";
 import { useUserProfile } from "@/hooks/useUserProfile";
 import {
@@ -596,7 +596,7 @@ export function useUserProfile() {
 
 ### **C. UI component**
 
-```jsx
+```js
 // UserProfile.jsx
 
 export default function UserProfile() {
@@ -710,7 +710,7 @@ A custom hook shares logic, not rendering boundaries.
 
 ### **Example**
 
-```jsx
+```js
 function useCounter() {
   const [count, setCount] = useState(0);
 
@@ -741,7 +741,7 @@ Extracting `useCounter()` doesn't isolate the state update.
 
 **Option 1: Move state closer to its consumer.**
 
-```jsx
+```js
 function Counter() {
   const { count, setCount } = useCounter();
 
@@ -770,7 +770,7 @@ Now a counter update doesn't cause `Parent` or its sibling `Child` to render.
 
 Example:
 
-```jsx
+```js
 function useCounter() {
   const [count, setCount] = useState(0);
 
@@ -1095,4 +1095,3 @@ Response 1 arrives later.
 ```
 
 Without protection, the older React search result could overwrite the newer Redux result.
-

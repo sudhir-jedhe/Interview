@@ -4,7 +4,7 @@ After upgrading from React 17 to React 18, a team notices a feature that increme
 
 **Approach:** Explain that this is expected: React 18's automatic batching now applies inside `setTimeout` (previously only event handlers were batched), so both `setState` calls commit together in one render instead of two separate ones. The intermediate DOM state the test asserted on no longer exists because there's no render in between the two updates. Fix the test to assert on the final state, or if an intermediate render is genuinely required for correctness (rare), force it with `flushSync`.
 
-```jsx
+```js
 import { flushSync } from "react-dom";
 
 function recordAnalyticsBatch() {

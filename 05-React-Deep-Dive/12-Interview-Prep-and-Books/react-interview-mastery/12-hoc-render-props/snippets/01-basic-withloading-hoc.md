@@ -1,6 +1,6 @@
 # Snippet: Basic HOC That Injects a Loading Gate
 
-```jsx
+```js
 function withLoading(Wrapped) {
   return function WithLoading({ isLoading, ...rest }) {
     return isLoading ? <p>Loading...</p> : <Wrapped {...rest} />;

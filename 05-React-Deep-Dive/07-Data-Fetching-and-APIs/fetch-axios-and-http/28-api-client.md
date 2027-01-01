@@ -199,7 +199,7 @@ export const userService = {
 
 # React Usage
 
-```tsx
+```js
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -337,7 +337,6 @@ A good API client must support both:
 Here is a stronger TypeScript foundation. It includes caller cancellation, timeout handling, normalized errors, HTTP status handling, and response parsing.
 
 ```typescript
-
 // apiClient.ts
 
 type ApiRequestOptions = Omit<RequestInit, "signal"> & {
@@ -349,7 +348,7 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public status: number,
-    public data?: unknown
+    public data?: unknown,
   ) {
     super(message);
     this.name = "ApiError";
@@ -361,7 +360,7 @@ class ApiClient {
 
   async request<T>(
     endpoint: string,
-    options: ApiRequestOptions = {}
+    options: ApiRequestOptions = {},
   ): Promise<T> {
     const {
       timeout = 10_000,
@@ -397,7 +396,7 @@ class ApiClient {
           headers,
           signal,
           credentials: "include",
-        }
+        },
       );
 
       const contentType = response.headers.get("content-type") ?? "";
@@ -416,7 +415,7 @@ class ApiClient {
         throw new ApiError(
           `Request failed with status ${response.status}`,
           response.status,
-          data
+          data,
         );
       }
 
@@ -443,11 +442,7 @@ class ApiClient {
     });
   }
 
-  post<T>(
-    url: string,
-    body: unknown,
-    options: ApiRequestOptions = {}
-  ) {
+  post<T>(url: string, body: unknown, options: ApiRequestOptions = {}) {
     return this.request<T>(url, {
       ...options,
       method: "POST",
@@ -455,11 +450,7 @@ class ApiClient {
     });
   }
 
-  put<T>(
-    url: string,
-    body: unknown,
-    options: ApiRequestOptions = {}
-  ) {
+  put<T>(url: string, body: unknown, options: ApiRequestOptions = {}) {
     return this.request<T>(url, {
       ...options,
       method: "PUT",
@@ -476,7 +467,6 @@ class ApiClient {
 }
 
 export const api = new ApiClient("/api");
-
 ```
 
 **Important implementation notes:**
@@ -522,10 +512,7 @@ function getRetryDelay(attempt: number) {
   const baseDelay = 500;
   const maxDelay = 10_000;
 
-  const exponentialDelay = Math.min(
-    baseDelay * 2 ** attempt,
-    maxDelay
-  );
+  const exponentialDelay = Math.min(baseDelay * 2 ** attempt, maxDelay);
 
   const jitter = Math.random() * 300;
 
@@ -585,7 +572,6 @@ A production implementation should also prevent multiple simultaneous requests f
 Keep endpoint-specific business operations outside the API client.
 
 ```typescript
-
 // userService.ts
 
 import { api } from "./apiClient";
@@ -609,7 +595,6 @@ export const userService = {
     return api.post<User>("/users", user);
   },
 };
-
 ```
 
 This gives you three clear responsibilities:

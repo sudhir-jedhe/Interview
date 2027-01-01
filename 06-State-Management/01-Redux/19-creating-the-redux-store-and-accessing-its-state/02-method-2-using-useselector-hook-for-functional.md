@@ -4,7 +4,7 @@ The `useSelector()` hook is part of `react-redux` and allows React functional co
 
 Example using `useSelector`:
 
-```jsx
+```js
 // src/components/Counter.js
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
@@ -31,4 +31,3 @@ In this example:
 
 - `useSelector((state) => state.count)` accesses the `count` value from the Redux store’s state.
 - The `useDispatch()` hook gives access to the `dispatch` function, which is used to dispatch actions (like `increment()` and `decrement()`).
-

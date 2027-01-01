@@ -1,6 +1,6 @@
 Here is a production-ready `useLongPress` React hook for press-and-hold actions. It supports both mouse and touch events, configurable thresholds, cancellation on drag/move, and distinct callbacks for when a long press succeeds versus when a short tap/click occurs.
 
-```jsx
+```js
 import { useCallback, useRef } from "react";
 
 /**
@@ -81,7 +81,7 @@ export function useLongPress(onLongPress, options = {}) {
         }
       }, threshold);
     },
-    [threshold]
+    [threshold],
   );
 
   const clearTimer = useCallback(() => {
@@ -102,12 +102,16 @@ export function useLongPress(onLongPress, options = {}) {
         callbacksRef.current.onCancel(event);
       }
     },
-    [clearTimer]
+    [clearTimer],
   );
 
   const move = useCallback(
     (event) => {
-      if (!cancelOnMovement || !isPressedRef.current || isLongPressActiveRef.current) {
+      if (
+        !cancelOnMovement ||
+        !isPressedRef.current ||
+        isLongPressActiveRef.current
+      ) {
         return;
       }
 
@@ -120,7 +124,7 @@ export function useLongPress(onLongPress, options = {}) {
         cancel(event);
       }
     },
-    [cancelOnMovement, movementLimit, cancel]
+    [cancelOnMovement, movementLimit, cancel],
   );
 
   const end = useCallback(
@@ -142,7 +146,7 @@ export function useLongPress(onLongPress, options = {}) {
       isPressedRef.current = false;
       isLongPressActiveRef.current = false;
     },
-    [clearTimer]
+    [clearTimer],
   );
 
   return {
@@ -155,7 +159,6 @@ export function useLongPress(onLongPress, options = {}) {
     onMouseLeave: cancel,
   };
 }
-
 ```
 
 ---
@@ -164,7 +167,7 @@ export function useLongPress(onLongPress, options = {}) {
 
 #### 1. Long Press Context Menu / Action Sheet
 
-```jsx
+```js
 function QuickActionButton() {
   const longPressHandlers = useLongPress(
     (e) => {
@@ -173,7 +176,7 @@ function QuickActionButton() {
     {
       threshold: 600,
       onClick: () => console.log("Short tap: open default view"),
-    }
+    },
   );
 
   return (
@@ -182,12 +185,11 @@ function QuickActionButton() {
     </button>
   );
 }
-
 ```
 
 #### 2. Press and Hold to Increment Counter
 
-```jsx
+```js
 function HoldCounter() {
   const [count, setCount] = useState(0);
 
@@ -199,7 +201,7 @@ function HoldCounter() {
     {
       threshold: 500,
       onClick: () => setCount((c) => c + 1), // Standard click increments by 1
-    }
+    },
   );
 
   return (
@@ -209,14 +211,13 @@ function HoldCounter() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Cross-Device Support:** Handles both Touch (`touchstart`, `touchend`, `touchmove`) and Mouse events (`mousedown`, `mouseup`, `mouseleave`) seamlessly.
-* **Scroll & Drag Protection (`cancelOnMovement`):** Cancels the long press timer if the user moves their finger or mouse beyond `movementLimit` pixels, preventing accidental triggers while scrolling down a list.
-* **Separation of Click vs. Hold (`onClick`):** Short taps trigger `onClick`, while presses sustained beyond the `threshold` trigger `onLongPress`.
-* **Ref-Stabilized Callbacks:** Uses mutable callback refs to ensure state changes inside your handlers never cause event listeners to tear down or misfire.
+- **Cross-Device Support:** Handles both Touch (`touchstart`, `touchend`, `touchmove`) and Mouse events (`mousedown`, `mouseup`, `mouseleave`) seamlessly.
+- **Scroll & Drag Protection (`cancelOnMovement`):** Cancels the long press timer if the user moves their finger or mouse beyond `movementLimit` pixels, preventing accidental triggers while scrolling down a list.
+- **Separation of Click vs. Hold (`onClick`):** Short taps trigger `onClick`, while presses sustained beyond the `threshold` trigger `onLongPress`.
+- **Ref-Stabilized Callbacks:** Uses mutable callback refs to ensure state changes inside your handlers never cause event listeners to tear down or misfire.

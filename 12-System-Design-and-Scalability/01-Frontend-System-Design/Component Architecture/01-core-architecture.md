@@ -8,18 +8,18 @@ Component architecture forms the backbone of scaleable front-end systems design.
 
 Atomic Design breaks UIs down into five distinct hierarchy levels:
 
-* **Atoms:** Unbreakable base elements (Buttons, Inputs, Icons, Typography). They hold no application business logic or state.
-* **Molecules:** Simple groups of atoms functioning as a unit (e.g., a `SearchInput` composed of an `Input` atom, `Icon` atom, and `Button` atom).
-* **Organisms:** Complex UI sections composed of molecules and/or atoms (e.g., `Header`, `ProductCardGrid`, `FilterSidebar`).
-* **Templates:** Wireframe-level layouts that arrange organisms into a cohesive structure without concrete content.
-* **Pages:** Templates populated with real dynamic data, handling route-level state and rendering.
+- **Atoms:** Unbreakable base elements (Buttons, Inputs, Icons, Typography). They hold no application business logic or state.
+- **Molecules:** Simple groups of atoms functioning as a unit (e.g., a `SearchInput` composed of an `Input` atom, `Icon` atom, and `Button` atom).
+- **Organisms:** Complex UI sections composed of molecules and/or atoms (e.g., `Header`, `ProductCardGrid`, `FilterSidebar`).
+- **Templates:** Wireframe-level layouts that arrange organisms into a cohesive structure without concrete content.
+- **Pages:** Templates populated with real dynamic data, handling route-level state and rendering.
 
 ### Container / Presentational Pattern
 
 Separating data fetching from UI rendering prevents tight coupling:
 
-* **Presentational (Dumb) Components:** Focus purely on *how things look*. Receive data and callbacks via props, hold minimal state (UI state only), and are highly reusable.
-* **Container (Smart) Components:** Focus on *how things work*. Fetch data, manage complex application state, and pass data down to presentational components.
+- **Presentational (Dumb) Components:** Focus purely on _how things look_. Receive data and callbacks via props, hold minimal state (UI state only), and are highly reusable.
+- **Container (Smart) Components:** Focus on _how things work_. Fetch data, manage complex application state, and pass data down to presentational components.
 
 ---
 
@@ -27,12 +27,12 @@ Separating data fetching from UI rendering prevents tight coupling:
 
 To ensure components remain isolated and robust:
 
-1. **Single Responsibility Principle (SRP):** Each component should do one thing well. If a component manages data fetching, complex form validation, *and* layout styling, split it up.
+1. **Single Responsibility Principle (SRP):** Each component should do one thing well. If a component manages data fetching, complex form validation, _and_ layout styling, split it up.
 2. **Loose Coupling & High Cohesion:** Minimize direct dependencies between components. Communication should flow predictably down via props and up via events/callbacks.
 3. **Controlled vs. Uncontrolled:**
 
-* *Controlled:* Parent completely manages the component state via props (e.g., `<TextInput onChange="{setVal}" value="{val}"/>`).
-* *Uncontrolled:* Component manages its own internal state via DOM refs or internal hooks, exposing key events to the parent.
+- _Controlled:_ Parent completely manages the component state via props (e.g., `<TextInput onChange="{setVal}" value="{val}"/>`).
+- _Uncontrolled:_ Component manages its own internal state via DOM refs or internal hooks, exposing key events to the parent.
 
 1. **Composition Over Inheritance:** Utilize slots or child components (`children` prop) rather than heavy config objects to build complex layouts.
 
@@ -62,10 +62,10 @@ To ensure components remain isolated and robust:
 
 ## 4. Key Considerations for Design Systems
 
-* **Prop Interface API:** Keep prop APIs intuitive and standardized (e.g., consistent naming for `variant`, `size`, `isDisabled`).
-* **Accessibility (a11y):** Build keyboard navigation, ARIA attributes, and focus management directly into low-level Atoms and Molecules so all derivative components inherit them.
-* **Styling Architecture:** Standardize design tokens (spacing, colors, typography) using CSS-in-JS, Tailwind, or CSS Modules to prevent style leakage.
-* **Testing Strategy:** Unit test low-level Atoms for rendering variants, integration test Molecules/Organisms for interactions, and visual regression test components in isolated environments like Storybook.
+- **Prop Interface API:** Keep prop APIs intuitive and standardized (e.g., consistent naming for `variant`, `size`, `isDisabled`).
+- **Accessibility (a11y):** Build keyboard navigation, ARIA attributes, and focus management directly into low-level Atoms and Molecules so all derivative components inherit them.
+- **Styling Architecture:** Standardize design tokens (spacing, colors, typography) using CSS-in-JS, Tailwind, or CSS Modules to prevent style leakage.
+- **Testing Strategy:** Unit test low-level Atoms for rendering variants, integration test Molecules/Organisms for interactions, and visual regression test components in isolated environments like Storybook.
 
 Here is a complete, production-ready React implementation built from scratch that brings every principle in your architecture guide together—**Atomic Design**, **Container/Presentational separation**, **Controlled vs. Uncontrolled patterns**, **Composition via slots/children**, **Design Tokens**, and **Built-in Accessibility (a11y)**.
 
@@ -145,7 +145,6 @@ body {
   color: var(--color-text-main);
   line-height: 1.5;
 }
-
 ```
 
 ---
@@ -156,38 +155,38 @@ Atoms enforce standardized prop APIs (`variant`, `size`, `isDisabled`) and bake 
 
 #### `Button.jsx`
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 export const Button = ({
   children,
-  variant = 'primary', // 'primary' | 'secondary' | 'ghost'
-  size = 'md',         // 'sm' | 'md'
+  variant = "primary", // 'primary' | 'secondary' | 'ghost'
+  size = "md", // 'sm' | 'md'
   isDisabled = false,
   onClick,
-  type = 'button',
+  type = "button",
   ariaLabel,
 }) => {
   const styles = {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 'var(--space-xs)',
-    borderRadius: 'var(--radius-sm)',
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "var(--space-xs)",
+    borderRadius: "var(--radius-sm)",
     fontWeight: 600,
-    cursor: isDisabled ? 'not-allowed' : 'pointer',
+    cursor: isDisabled ? "not-allowed" : "pointer",
     opacity: isDisabled ? 0.5 : 1,
-    border: variant === 'secondary' ? '1px solid var(--color-border)' : 'none',
-    padding: size === 'sm' ? '0.35rem 0.75rem' : '0.5rem 1rem',
-    fontSize: size === 'sm' ? '0.875rem' : '1rem',
+    border: variant === "secondary" ? "1px solid var(--color-border)" : "none",
+    padding: size === "sm" ? "0.35rem 0.75rem" : "0.5rem 1rem",
+    fontSize: size === "sm" ? "0.875rem" : "1rem",
     backgroundColor:
-      variant === 'primary'
-        ? 'var(--color-primary)'
-        : variant === 'secondary'
-        ? 'var(--color-secondary)'
-        : 'transparent',
-    color: variant === 'primary' ? '#ffffff' : 'var(--color-text-main)',
-    transition: 'all 0.15s ease',
+      variant === "primary"
+        ? "var(--color-primary)"
+        : variant === "secondary"
+          ? "var(--color-secondary)"
+          : "transparent",
+    color: variant === "primary" ? "#ffffff" : "var(--color-text-main)",
+    transition: "all 0.15s ease",
   };
 
   return (
@@ -203,108 +202,123 @@ export const Button = ({
     </button>
   );
 };
-
 ```
 
 #### `Input.jsx`
 
-```jsx
-import React, { forwardRef } from 'react';
+```js
+import React, { forwardRef } from "react";
 
 // Supports both Controlled (value/onChange) and Uncontrolled (defaultValue/ref)
-export const Input = forwardRef(({
-  id,
-  value,
-  defaultValue,
-  onChange,
-  placeholder,
-  isDisabled = false,
-  ariaLabel,
-  type = 'text',
-}, ref) => {
-  const styles = {
-    width: '100%',
-    padding: '0.5rem 0.75rem',
-    borderRadius: 'var(--radius-sm)',
-    border: '1px solid var(--color-border)',
-    fontSize: '0.95rem',
-    backgroundColor: isDisabled ? 'var(--color-secondary)' : 'var(--color-surface)',
-    color: 'var(--color-text-main)',
-    outline: 'none',
-  };
+export const Input = forwardRef(
+  (
+    {
+      id,
+      value,
+      defaultValue,
+      onChange,
+      placeholder,
+      isDisabled = false,
+      ariaLabel,
+      type = "text",
+    },
+    ref,
+  ) => {
+    const styles = {
+      width: "100%",
+      padding: "0.5rem 0.75rem",
+      borderRadius: "var(--radius-sm)",
+      border: "1px solid var(--color-border)",
+      fontSize: "0.95rem",
+      backgroundColor: isDisabled
+        ? "var(--color-secondary)"
+        : "var(--color-surface)",
+      color: "var(--color-text-main)",
+      outline: "none",
+    };
 
-  return (
-    <input
-      ref={ref}
-      id={id}
-      type={type}
-      value={value}
-      defaultValue={defaultValue}
-      onChange={onChange}
-      placeholder={placeholder}
-      disabled={isDisabled}
-      aria-label={ariaLabel}
-      style={styles}
-    />
-  );
-});
+    return (
+      <input
+        ref={ref}
+        id={id}
+        type={type}
+        value={value}
+        defaultValue={defaultValue}
+        onChange={onChange}
+        placeholder={placeholder}
+        disabled={isDisabled}
+        aria-label={ariaLabel}
+        style={styles}
+      />
+    );
+  },
+);
 
-Input.displayName = 'Input';
-
+Input.displayName = "Input";
 ```
 
 #### `Avatar.jsx` & `Text.jsx`
 
 ```js
 // src/components/atoms/Avatar.jsx
-import React from 'react';
+import React from "react";
 
-export const Avatar = ({ src, alt, fallbackInitials, size = 'md' }) => {
-  const dimension = size === 'sm' ? '36px' : size === 'lg' ? '64px' : '48px';
+export const Avatar = ({ src, alt, fallbackInitials, size = "md" }) => {
+  const dimension = size === "sm" ? "36px" : size === "lg" ? "64px" : "48px";
 
   const style = {
     width: dimension,
     height: dimension,
-    borderRadius: 'var(--radius-full)',
-    backgroundColor: 'var(--color-primary)',
-    color: '#fff',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderRadius: "var(--radius-full)",
+    backgroundColor: "var(--color-primary)",
+    color: "#fff",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
     fontWeight: 700,
-    fontSize: size === 'sm' ? '0.8rem' : '1rem',
-    overflow: 'hidden',
+    fontSize: size === "sm" ? "0.8rem" : "1rem",
+    overflow: "hidden",
     flexShrink: 0,
   };
 
   return (
     <div style={style} role="img" aria-label={alt}>
       {src ? (
-        <img src={src} alt={alt} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <img
+          src={src}
+          alt={alt}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
       ) : (
         <span>{fallbackInitials}</span>
       )}
     </div>
   );
 };
-
 ```
 
 ```js
 // src/components/atoms/Text.jsx
-import React from 'react';
+import React from "react";
 
-export const Text = ({ as: Component = 'p', variant = 'body', children }) => {
+export const Text = ({ as: Component = "p", variant = "body", children }) => {
   const styles = {
-    h1: { fontSize: '1.5rem', fontWeight: 700, color: 'var(--color-text-main)' },
-    h2: { fontSize: '1.125rem', fontWeight: 600, color: 'var(--color-text-main)' },
-    body: { fontSize: '0.95rem', color: 'var(--color-text-main)' },
-    caption: { fontSize: '0.825rem', color: 'var(--color-text-muted)' },
+    h1: {
+      fontSize: "1.5rem",
+      fontWeight: 700,
+      color: "var(--color-text-main)",
+    },
+    h2: {
+      fontSize: "1.125rem",
+      fontWeight: 600,
+      color: "var(--color-text-main)",
+    },
+    body: { fontSize: "0.95rem", color: "var(--color-text-main)" },
+    caption: { fontSize: "0.825rem", color: "var(--color-text-muted)" },
   }[variant];
 
   return <Component style={styles}>{children}</Component>;
 };
-
 ```
 
 ---
@@ -315,23 +329,23 @@ Molecules combine Atoms into focused, single-responsibility units.
 
 #### `SearchInput.jsx` (Demonstrates Controlled vs. Uncontrolled Hybrid)
 
-```jsx
-import React, { useRef } from 'react';
-import { Input } from '../atoms/Input';
-import { Button } from '../atoms/Button';
+```js
+import React, { useRef } from "react";
+import { Input } from "../atoms/Input";
+import { Button } from "../atoms/Button";
 
 export const SearchInput = ({
-  value,            // Provided if Controlled
-  onChange,         // Provided if Controlled
-  onSearchSubmit,   // Fired when search button or Enter is pressed
-  placeholder = 'Search...',
+  value, // Provided if Controlled
+  onChange, // Provided if Controlled
+  onSearchSubmit, // Fired when search button or Enter is pressed
+  placeholder = "Search...",
 }) => {
   const internalRef = useRef(null);
   const isControlled = value !== undefined;
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const currentVal = isControlled ? value : internalRef.current?.value || '';
+    const currentVal = isControlled ? value : internalRef.current?.value || "";
     onSearchSubmit?.(currentVal);
   };
 
@@ -339,7 +353,12 @@ export const SearchInput = ({
     <form
       onSubmit={handleSubmit}
       role="search"
-      style={{ display: 'flex', gap: 'var(--space-sm)', width: '100%', maxWidth: '400px' }}
+      style={{
+        display: "flex",
+        gap: "var(--space-sm)",
+        width: "100%",
+        maxWidth: "400px",
+      }}
     >
       <Input
         ref={isControlled ? null : internalRef}
@@ -354,59 +373,64 @@ export const SearchInput = ({
     </form>
   );
 };
-
 ```
 
 #### `UserIdentity.jsx` & `ActionGroup.jsx` (Practical Composition Model)
 
 ```js
 // src/components/molecules/UserIdentity.jsx
-import React from 'react';
-import { Avatar } from '../atoms/Avatar';
-import { Text } from '../atoms/Text';
+import React from "react";
+import { Avatar } from "../atoms/Avatar";
+import { Text } from "../atoms/Text";
 
 export const UserIdentity = ({ name, role, avatarUrl }) => {
   const initials = name
-    .split(' ')
+    .split(" ")
     .map((n) => n[0])
-    .join('')
+    .join("")
     .toUpperCase();
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-md)' }}>
-      <Avatar src={avatarUrl} alt={`${name}'s avatar`} fallbackInitials={initials} />
+    <div
+      style={{ display: "flex", alignItems: "center", gap: "var(--space-md)" }}
+    >
+      <Avatar
+        src={avatarUrl}
+        alt={`${name}'s avatar`}
+        fallbackInitials={initials}
+      />
       <div>
-        <Text as="h3" variant="h2">{name}</Text>
+        <Text as="h3" variant="h2">
+          {name}
+        </Text>
         <Text variant="caption">{role}</Text>
       </div>
     </div>
   );
 };
-
 ```
 
 ```js
 // src/components/molecules/ActionGroup.jsx
-import React from 'react';
+import React from "react";
 
 // Composition over inheritance: renders any passed Atom buttons via children
-export const ActionGroup = ({ children, align = 'flex-end' }) => {
+export const ActionGroup = ({ children, align = "flex-end" }) => {
   return (
     <div
       role="group"
       aria-label="Item actions"
       style={{
-        display: 'flex',
-        gap: 'var(--space-sm)',
+        display: "flex",
+        gap: "var(--space-sm)",
         justifyContent: align,
-        flexWrap: 'wrap',
+        flexWrap: "wrap",
       }}
     >
       {children}
     </div>
   );
 };
-
 ```
 
 ---
@@ -417,12 +441,12 @@ Organisms are **Presentational (Dumb)** components. They receive data and callba
 
 #### `UserProfileCard.jsx`
 
-```jsx
-import React from 'react';
-import { UserIdentity } from '../molecules/UserIdentity';
-import { ActionGroup } from '../molecules/ActionGroup';
-import { Button } from '../atoms/Button';
-import { Text } from '../atoms/Text';
+```js
+import React from "react";
+import { UserIdentity } from "../molecules/UserIdentity";
+import { ActionGroup } from "../molecules/ActionGroup";
+import { Button } from "../atoms/Button";
+import { Text } from "../atoms/Text";
 
 export const UserProfileCard = ({
   user,
@@ -433,17 +457,29 @@ export const UserProfileCard = ({
   return (
     <article
       style={{
-        backgroundColor: 'var(--color-surface)',
-        border: '1px solid var(--color-border)',
-        borderRadius: 'var(--radius-md)',
-        padding: 'var(--space-lg)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 'var(--space-md)',
+        backgroundColor: "var(--color-surface)",
+        border: "1px solid var(--color-border)",
+        borderRadius: "var(--radius-md)",
+        padding: "var(--space-lg)",
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--space-md)",
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
-        <UserIdentity name={user.name} role={user.role} avatarUrl={user.avatarUrl} />
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-start",
+          gap: "1rem",
+          flexWrap: "wrap",
+        }}
+      >
+        <UserIdentity
+          name={user.name}
+          role={user.role}
+          avatarUrl={user.avatarUrl}
+        />
 
         <ActionGroup>
           <Button
@@ -454,11 +490,11 @@ export const UserProfileCard = ({
             Message
           </Button>
           <Button
-            variant={isFollowing ? 'secondary' : 'primary'}
+            variant={isFollowing ? "secondary" : "primary"}
             size="sm"
             onClick={() => onToggleFollow(user.id)}
           >
-            {isFollowing ? 'Following' : 'Follow'}
+            {isFollowing ? "Following" : "Follow"}
           </Button>
         </ActionGroup>
       </div>
@@ -467,39 +503,39 @@ export const UserProfileCard = ({
     </article>
   );
 };
-
 ```
 
 #### `Header.jsx`
 
 ```js
-import React from 'react';
-import { Text } from '../atoms/Text';
+import React from "react";
+import { Text } from "../atoms/Text";
 
 // Uses slot props (actions) instead of rigid configuration objects
 export const Header = ({ title, subtitle, actions }) => {
   return (
     <header
       style={{
-        backgroundColor: 'var(--color-surface)',
-        borderBottom: '1px solid var(--color-border)',
-        padding: 'var(--space-md) var(--space-xl)',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: 'var(--space-md)',
+        backgroundColor: "var(--color-surface)",
+        borderBottom: "1px solid var(--color-border)",
+        padding: "var(--space-md) var(--space-xl)",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: "var(--space-md)",
       }}
     >
       <div>
-        <Text as="h1" variant="h1">{title}</Text>
+        <Text as="h1" variant="h1">
+          {title}
+        </Text>
         {subtitle && <Text variant="caption">{subtitle}</Text>}
       </div>
       {actions && <div>{actions}</div>}
     </header>
   );
 };
-
 ```
 
 ---
@@ -511,32 +547,36 @@ Templates define spatial structure and responsive grids using slots, remaining c
 #### `DashboardTemplate.jsx`
 
 ```js
-import React from 'react';
+import React from "react";
 
 export const DashboardTemplate = ({ headerSlot, toolbarSlot, contentSlot }) => {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div
+      style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}
+    >
       {headerSlot}
 
       <main
         style={{
-          width: '100%',
-          maxWidth: '1024px',
-          margin: '0 auto',
-          padding: 'var(--space-xl) var(--space-md)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 'var(--space-lg)',
+          width: "100%",
+          maxWidth: "1024px",
+          margin: "0 auto",
+          padding: "var(--space-xl) var(--space-md)",
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--space-lg)",
         }}
       >
-        {toolbarSlot && <section aria-label="Filters and search">{toolbarSlot}</section>}
+        {toolbarSlot && (
+          <section aria-label="Filters and search">{toolbarSlot}</section>
+        )}
 
         <section
           aria-label="Main content"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-            gap: 'var(--space-md)',
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
+            gap: "var(--space-md)",
           }}
         >
           {contentSlot}
@@ -545,7 +585,6 @@ export const DashboardTemplate = ({ headerSlot, toolbarSlot, contentSlot }) => {
     </div>
   );
 };
-
 ```
 
 ---
@@ -554,14 +593,14 @@ export const DashboardTemplate = ({ headerSlot, toolbarSlot, contentSlot }) => {
 
 Pages act as **Container (Smart)** components. They handle asynchronous data fetching, state transitions, and business logic, passing clean props down into the Template and Organisms.
 
-```jsx
-import React, { useState, useEffect, useMemo } from 'react';
-import { DashboardTemplate } from '../components/templates/DashboardTemplate';
-import { Header } from '../components/organisms/Header';
-import { UserProfileCard } from '../components/organisms/UserProfileCard';
-import { SearchInput } from '../components/molecules/SearchInput';
-import { Button } from '../components/atoms/Button';
-import { Text } from '../components/atoms/Text';
+```js
+import React, { useState, useEffect, useMemo } from "react";
+import { DashboardTemplate } from "../components/templates/DashboardTemplate";
+import { Header } from "../components/organisms/Header";
+import { UserProfileCard } from "../components/organisms/UserProfileCard";
+import { SearchInput } from "../components/molecules/SearchInput";
+import { Button } from "../components/atoms/Button";
+import { Text } from "../components/atoms/Text";
 
 // Simulated API call
 const fetchTeamMembers = () =>
@@ -569,22 +608,22 @@ const fetchTeamMembers = () =>
     setTimeout(() => {
       resolve([
         {
-          id: 'u1',
-          name: 'Aarav Patel',
-          role: 'Principal Systems Architect',
-          bio: 'Designing scalable micro-frontends and resilient design systems.',
+          id: "u1",
+          name: "Aarav Patel",
+          role: "Principal Systems Architect",
+          bio: "Designing scalable micro-frontends and resilient design systems.",
         },
         {
-          id: 'u2',
-          name: 'Meera Nair',
-          role: 'Staff Accessibility Engineer',
-          bio: 'Focused on WCAG compliance, keyboard navigation, and inclusive UI primitives.',
+          id: "u2",
+          name: "Meera Nair",
+          role: "Staff Accessibility Engineer",
+          bio: "Focused on WCAG compliance, keyboard navigation, and inclusive UI primitives.",
         },
         {
-          id: 'u3',
-          name: 'Rohan Deshmukh',
-          role: 'Frontend Platform Lead',
-          bio: 'Maintaining build tooling, component testing pipelines, and design tokens.',
+          id: "u3",
+          name: "Rohan Deshmukh",
+          role: "Frontend Platform Lead",
+          bio: "Maintaining build tooling, component testing pipelines, and design tokens.",
         },
       ]);
     }, 400);
@@ -593,8 +632,8 @@ const fetchTeamMembers = () =>
 export const TeamDirectoryPage = () => {
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState(''); // Controlled state
-  const [followedIds, setFollowedIds] = useState(new Set(['u2']));
+  const [searchQuery, setSearchQuery] = useState(""); // Controlled state
+  const [followedIds, setFollowedIds] = useState(new Set(["u2"]));
 
   useEffect(() => {
     let active = true;
@@ -604,7 +643,9 @@ export const TeamDirectoryPage = () => {
         setIsLoading(false);
       }
     });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Derived filtered list
@@ -612,7 +653,8 @@ export const TeamDirectoryPage = () => {
     const q = searchQuery.toLowerCase().trim();
     if (!q) return users;
     return users.filter(
-      (u) => u.name.toLowerCase().includes(q) || u.role.toLowerCase().includes(q)
+      (u) =>
+        u.name.toLowerCase().includes(q) || u.role.toLowerCase().includes(q),
     );
   }, [users, searchQuery]);
 
@@ -637,7 +679,11 @@ export const TeamDirectoryPage = () => {
           title="Engineering Directory"
           subtitle={`Following ${followedIds.size} team members`}
           actions={
-            <Button variant="secondary" size="sm" onClick={() => setSearchQuery('')}>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setSearchQuery("")}
+            >
               Reset Filters
             </Button>
           }
@@ -670,7 +716,6 @@ export const TeamDirectoryPage = () => {
     />
   );
 };
-
 ```
 
 ---
@@ -678,21 +723,20 @@ export const TeamDirectoryPage = () => {
 ### 7. Entry Point (`src/App.jsx`)
 
 ```js
-import React from 'react';
-import './tokens/theme.css';
-import { TeamDirectoryPage } from './pages/TeamDirectoryPage';
+import React from "react";
+import "./tokens/theme.css";
+import { TeamDirectoryPage } from "./pages/TeamDirectoryPage";
 
 export default function App() {
   return <TeamDirectoryPage />;
 }
-
 ```
 
 ### Architectural Highlights in This Implementation
 
-* **Strict Dependency Flow:** `Pages` import `Templates`, `Organisms`, `Molecules`, and `Atoms`. Low-level `Atoms` never import anything from higher layers, preventing circular dependencies.
-* **Slot Composition:** `DashboardTemplate`, `Header`, and `ActionGroup` accept `children` or named JSX slots (`headerSlot`, `toolbarSlot`, `actions`) rather than brittle configuration props.
-* **Testability Alignment:**
-* **Atoms (`Button`, `Input`)** can be unit-tested in isolation for `isDisabled` and ARIA attributes.
-* **Organisms (`UserProfileCard`)** can be rendered directly in Storybook with mock JSON objects without mocking network requests.
-* **Pages (`TeamDirectoryPage`)** can be integration-tested end-to-end by mocking `fetchTeamMembers`.
+- **Strict Dependency Flow:** `Pages` import `Templates`, `Organisms`, `Molecules`, and `Atoms`. Low-level `Atoms` never import anything from higher layers, preventing circular dependencies.
+- **Slot Composition:** `DashboardTemplate`, `Header`, and `ActionGroup` accept `children` or named JSX slots (`headerSlot`, `toolbarSlot`, `actions`) rather than brittle configuration props.
+- **Testability Alignment:**
+- **Atoms (`Button`, `Input`)** can be unit-tested in isolation for `isDisabled` and ARIA attributes.
+- **Organisms (`UserProfileCard`)** can be rendered directly in Storybook with mock JSON objects without mocking network requests.
+- **Pages (`TeamDirectoryPage`)** can be integration-tested end-to-end by mocking `fetchTeamMembers`.

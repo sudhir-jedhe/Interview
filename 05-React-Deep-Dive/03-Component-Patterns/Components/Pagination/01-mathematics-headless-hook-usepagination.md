@@ -8,16 +8,16 @@ This algorithm calculates visible page ranges (`boundaryCount`, `siblingCount`),
 
 ```typescript
 // hooks/usePagination.ts
-import { useState, useMemo } from 'react';
+import { useState, useMemo } from "react";
 
 export type PaginationItemType =
-  | 'page'
-  | 'first'
-  | 'last'
-  | 'next'
-  | 'previous'
-  | 'start-ellipsis'
-  | 'end-ellipsis';
+  | "page"
+  | "first"
+  | "last"
+  | "next"
+  | "previous"
+  | "start-ellipsis"
+  | "end-ellipsis";
 
 export interface UsePaginationProps {
   count?: number; // Total number of pages
@@ -39,8 +39,8 @@ export interface PaginationItemInfo {
   selected: boolean;
   disabled: boolean;
   onClick: (event: React.SyntheticEvent) => void;
-  'aria-current'?: 'page' | undefined;
-  'aria-label': string;
+  "aria-current"?: "page" | undefined;
+  "aria-label": string;
 }
 
 export function usePagination(props: UsePaginationProps) {
@@ -76,37 +76,40 @@ export function usePagination(props: UsePaginationProps) {
 
   const itemsList = useMemo(() => {
     const startPages = range(1, Math.min(boundaryCount, count));
-    const endPages = range(Math.max(count - boundaryCount + 1, boundaryCount + 1), count);
+    const endPages = range(
+      Math.max(count - boundaryCount + 1, boundaryCount + 1),
+      count,
+    );
 
     const siblingsStart = Math.max(
       Math.min(
         currentPage - siblingCount,
-        count - boundaryCount - siblingCount * 2 - 1
+        count - boundaryCount - siblingCount * 2 - 1,
       ),
-      boundaryCount + 2
+      boundaryCount + 2,
     );
 
     const siblingsEnd = Math.min(
       Math.max(
         currentPage + siblingCount,
-        boundaryCount + siblingCount * 2 + 2
+        boundaryCount + siblingCount * 2 + 2,
       ),
-      endPages.length > 0 ? endPages[0] - 2 : count - 1
+      endPages.length > 0 ? endPages[0] - 2 : count - 1,
     );
 
     const itemList: (number | PaginationItemType)[] = [];
 
     // First button
-    if (showFirstButton) itemList.push('first');
+    if (showFirstButton) itemList.push("first");
     // Previous button
-    if (!hidePrevButton) itemList.push('previous');
+    if (!hidePrevButton) itemList.push("previous");
 
     // Start boundaries
     itemList.push(...startPages);
 
     // Start Ellipsis
     if (siblingsStart > boundaryCount + 2) {
-      itemList.push('start-ellipsis');
+      itemList.push("start-ellipsis");
     } else if (boundaryCount + 1 < count - boundaryCount) {
       itemList.push(boundaryCount + 1);
     }
@@ -116,7 +119,7 @@ export function usePagination(props: UsePaginationProps) {
 
     // End Ellipsis
     if (siblingsEnd < count - boundaryCount - 1) {
-      itemList.push('end-ellipsis');
+      itemList.push("end-ellipsis");
     } else if (count - boundaryCount > boundaryCount) {
       itemList.push(count - boundaryCount);
     }
@@ -125,22 +128,31 @@ export function usePagination(props: UsePaginationProps) {
     itemList.push(...endPages);
 
     // Next button
-    if (!hideNextButton) itemList.push('next');
+    if (!hideNextButton) itemList.push("next");
     // Last button
-    if (showLastButton) itemList.push('last');
+    if (showLastButton) itemList.push("last");
 
     return itemList;
-  }, [count, currentPage, boundaryCount, siblingCount, showFirstButton, showLastButton, hidePrevButton, hideNextButton]);
+  }, [
+    count,
+    currentPage,
+    boundaryCount,
+    siblingCount,
+    showFirstButton,
+    showLastButton,
+    hidePrevButton,
+    hideNextButton,
+  ]);
 
   const items: PaginationItemInfo[] = itemsList.map((item) => {
-    if (typeof item === 'number') {
+    if (typeof item === "number") {
       return {
-        type: 'page',
+        type: "page",
         page: item,
         selected: item === currentPage,
         disabled: disabled,
-        'aria-current': item === currentPage ? 'page' : undefined,
-        'aria-label': `Go to page ${item}`,
+        "aria-current": item === currentPage ? "page" : undefined,
+        "aria-label": `Go to page ${item}`,
         onClick: (e: React.SyntheticEvent) => handleClick(e, item),
       };
     }
@@ -150,28 +162,28 @@ export function usePagination(props: UsePaginationProps) {
       previous: Math.max(currentPage - 1, 1),
       next: Math.min(currentPage + 1, count),
       last: count,
-      'start-ellipsis': null,
-      'end-ellipsis': null,
+      "start-ellipsis": null,
+      "end-ellipsis": null,
       page: null,
     };
 
     const targetPage = mapTypeToPage[item];
     const isNavigationDisabled =
       disabled ||
-      (item === 'first' && currentPage <= 1) ||
-      (item === 'previous' && currentPage <= 1) ||
-      (item === 'next' && currentPage >= count) ||
-      (item === 'last' && currentPage >= count) ||
-      item.includes('ellipsis');
+      (item === "first" && currentPage <= 1) ||
+      (item === "previous" && currentPage <= 1) ||
+      (item === "next" && currentPage >= count) ||
+      (item === "last" && currentPage >= count) ||
+      item.includes("ellipsis");
 
     const labels: Record<PaginationItemType, string> = {
-      first: 'Go to first page',
-      previous: 'Go to previous page',
-      next: 'Go to next page',
-      last: 'Go to last page',
-      'start-ellipsis': 'Previous pages ellipsis',
-      'end-ellipsis': 'Next pages ellipsis',
-      page: '',
+      first: "Go to first page",
+      previous: "Go to previous page",
+      next: "Go to next page",
+      last: "Go to last page",
+      "start-ellipsis": "Previous pages ellipsis",
+      "end-ellipsis": "Next pages ellipsis",
+      page: "",
     };
 
     return {
@@ -179,7 +191,7 @@ export function usePagination(props: UsePaginationProps) {
       page: targetPage,
       selected: false,
       disabled: isNavigationDisabled,
-      'aria-label': labels[item],
+      "aria-label": labels[item],
       onClick: (e: React.SyntheticEvent) => {
         if (!isNavigationDisabled && targetPage !== null) {
           handleClick(e, targetPage);
@@ -193,14 +205,13 @@ export function usePagination(props: UsePaginationProps) {
     currentPage,
   };
 }
-
 ```
 
 ---
 
 ### 2. Core Pagination Item & master `Pagination` Component
 
-```tsx
+```js
 // components/Pagination.tsx
 import React, { forwardRef } from 'react';
 import { usePagination, UsePaginationProps, PaginationItemInfo } from '../hooks/usePagination';
@@ -394,7 +405,7 @@ export const Pagination: React.FC<PaginationProps> = ({
 
 ### 3. Integrated Table Pagination Component
 
-```tsx
+```js
 // components/TablePagination.tsx
 import React from 'react';
 
@@ -542,7 +553,7 @@ const tableNavBtnStyle = (disabled: boolean): React.CSSProperties => ({
 
 Passes router query params (`?page=N`) to render real link anchors for SEO while retaining single-page app behavior.
 
-```tsx
+```js
 // adapters/RouterPagination.tsx
 import React from 'react';
 import { Pagination, PaginationProps } from '../components/Pagination';
@@ -608,7 +619,7 @@ export const RouterPagination: React.FC<{
 
 ### 5. Interactive Demo Showcase (All Features)
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { Pagination } from './components/Pagination';

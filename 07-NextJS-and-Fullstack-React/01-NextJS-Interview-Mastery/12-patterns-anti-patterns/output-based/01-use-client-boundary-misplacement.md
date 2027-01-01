@@ -1,6 +1,6 @@
 # What's wrong with this "fix" for a hydration mismatch warning?
 
-```tsx
+```js
 // app/layout.tsx
 'use client';
 
@@ -23,7 +23,7 @@ A developer got a hydration warning from `ThemeProvider` (a context provider tha
 
 **Why:** The actual problem — `ThemeProvider` reading `localStorage`, which doesn't exist during server rendering — only requires **`ThemeProvider` itself** (and nothing else) to be a Client Component. The correct fix is far narrower:
 
-```tsx
+```js
 // app/theme-provider.tsx
 'use client';
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

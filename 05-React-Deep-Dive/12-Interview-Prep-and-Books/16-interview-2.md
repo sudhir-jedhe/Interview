@@ -1,50 +1,50 @@
 1. Implement Infinite Scroll Component.
- Implement an infinite scroll component in React that handles data fetching and error handling.
+   Implement an infinite scroll component in React that handles data fetching and error handling.
 
 2. Create Debounced Search Functionality.
- Create a debounced search functionality in a React application.
+   Create a debounced search functionality in a React application.
 
 3. Design Responsive Grid Layout.
- Design a responsive grid layout using CSS Grid or Flexbox.
+   Design a responsive grid layout using CSS Grid or Flexbox.
 
 🔎 𝐒𝐞𝐜𝐨𝐧𝐝 𝐑𝐨𝐮𝐧𝐝 (𝐂𝐨𝐝𝐢𝐧𝐠):
 
 1. Implement Custom useDebounce Hook.
- Implement a custom `useDebounce` hook from scratch for a React application.
+   Implement a custom `useDebounce` hook from scratch for a React application.
 
 2. Optimize Rendering for Large Lists.
- How would you optimize rendering for a list of 10,000+ items in a React application?
+   How would you optimize rendering for a list of 10,000+ items in a React application?
 
 3. Build Real-Time Order Tracker.
- How would you build a real-time order tracker using WebSockets?
+   How would you build a real-time order tracker using WebSockets?
 
 🔎 𝐓𝐡𝐢𝐫𝐝 𝐑𝐨𝐮𝐧𝐝 (𝐂𝐨𝐝𝐢𝐧𝐠):
 
 1. Display List of Restaurants.
- Display a list of restaurants with filtering and sorting capabilities.
+   Display a list of restaurants with filtering and sorting capabilities.
 
 2. Implement Cart System.
- Implement a cart system with real-time price updates.
+   Implement a cart system with real-time price updates.
 
 3. Add Error Boundaries.
- Add error boundaries and loading states to improve the user experience.
+   Add error boundaries and loading states to improve the user experience.
 
 4. Make Application Responsive.
- Make the application responsive for mobile devices.
+   Make the application responsive for mobile devices.
 
 🔎 𝐅𝐨𝐮𝐫𝐭𝐡 𝐑𝐨𝐮𝐧𝐝 (𝐒𝐲𝐬𝐭𝐞𝐦 𝐃𝐞𝐬𝐢𝐠𝐧):
 
 1. Design Restaurant Page Architecture.
- Design the frontend architecture for Swiggy’s Restaurant Page with Real-Time Order Updates.
+   Design the frontend architecture for Swiggy’s Restaurant Page with Real-Time Order Updates.
 
 2. Explain Component Architecture.
- Explain the component architecture and code-splitting strategy for a large scale application.
+   Explain the component architecture and code-splitting strategy for a large scale application.
 
 3. Discuss State Management Approaches.
- Discuss state management, data fetching, and caching approaches for a frontend application.
+   Discuss state management, data fetching, and caching approaches for a frontend application.
 
 4. Describe Performance Optimization Techniques.
- Describe performance optimization techniques and error handling strategies applied in your projects.
+   Describe performance optimization techniques and error handling strategies applied in your projects.
 
 Here is a complete, production-ready breakdown of solutions across all four interview rounds, including architectural designs, custom React hooks, state management strategies, and frontend system design for Swiggy-scale applications.
 
@@ -60,7 +60,7 @@ Here is a comprehensive breakdown covering all four coding and system design rou
 
 This component uses the **IntersectionObserver API** with an invisible "sentinel" DOM element, pre-fetching buffer margins (`rootMargin`), and retry logic for failed fetches.
 
-```tsx
+```js
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 interface Item {
@@ -193,7 +193,7 @@ export const InfiniteScrollList: React.FC = () => {
 
 This component delays triggering search network calls until the user pauses typing for `400ms`, preventing API rate limits.
 
-```tsx
+```js
 import React, { useState, useEffect } from 'react';
 
 export const DebouncedSearch: React.FC = () => {
@@ -210,10 +210,10 @@ export const DebouncedSearch: React.FC = () => {
     // Delay execution until 400ms after user stops typing
     const handler = setTimeout(async () => {
       setIsSearching(true);
-      
+
       // Simulated API response delay
       await new Promise((res) => setTimeout(res, 300));
-      
+
       setResults([
         `${searchTerm} Pizza`,
         `${searchTerm} Burger`,
@@ -279,7 +279,9 @@ Responsive auto-fit layout requiring **zero media queries**. Columns dynamically
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .restaurant-card:hover {
@@ -299,7 +301,6 @@ Responsive auto-fit layout requiring **zero media queries**. Columns dynamically
   flex-direction: column;
   flex-grow: 1;
 }
-
 ```
 
 ---
@@ -309,7 +310,7 @@ Responsive auto-fit layout requiring **zero media queries**. Columns dynamically
 ## 1. Custom `useDebounce` Hook From Scratch
 
 ```typescript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 /**
  * Custom hook to debounce any rapidly changing value.
@@ -333,7 +334,6 @@ export function useDebounce<T>(value: T, delay: number = 300): T {
 
   return debouncedValue;
 }
-
 ```
 
 ---
@@ -342,7 +342,7 @@ export function useDebounce<T>(value: T, delay: number = 300): T {
 
 To render 10,000+ items without freezing the browser DOM tree, we use **Windowing / Virtualization**. Only items currently positioned within the visible viewport window are mounted as DOM elements.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 interface ListProps {
@@ -419,7 +419,7 @@ export const VirtualizedList: React.FC<ListProps> = ({
 
 ## 3. Real-Time Order Tracker using WebSockets
 
-```tsx
+```js
 import React, { useEffect, useState, useRef } from 'react';
 
 type OrderStatus = 'PLACED' | 'PREPARING' | 'OUT_FOR_DELIVERY' | 'DELIVERED';
@@ -500,7 +500,7 @@ export const RealTimeOrderTracker: React.FC<{ orderId: string }> = ({ orderId })
 
 Below is an integrated React application featuring **Restaurant Listings, Cart Management, Error Boundaries, and Responsive Layouts**.
 
-```tsx
+```js
 import React, { Component, ErrorInfo, useState, useMemo } from 'react';
 
 // ==========================================
@@ -760,17 +760,17 @@ Below is the client-side system architecture for high-concurrency restaurant pag
 
 To keep initial First Contentful Paint (FCP) under $1.5\text{s}$, separate critical path code from secondary bundles:
 
-```tsx
-import React, { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+```js
+import React, { lazy, Suspense } from "react";
+import { Routes, Route } from "react-router-dom";
 
 // 1. Static Import for Above-The-Fold Critical Path
-import HomePage from './pages/HomePage';
+import HomePage from "./pages/HomePage";
 
 // 2. Dynamic Lazy Imports for Secondary Routes
-const RestaurantDetailPage = lazy(() => import('./pages/RestaurantDetailPage'));
-const OrderCheckoutPage = lazy(() => import('./pages/OrderCheckoutPage'));
-const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const RestaurantDetailPage = lazy(() => import("./pages/RestaurantDetailPage"));
+const OrderCheckoutPage = lazy(() => import("./pages/OrderCheckoutPage"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 
 export const AppRoutes = () => (
   <Suspense fallback={<div className="page-spinner">Loading module...</div>}>
@@ -782,7 +782,6 @@ export const AppRoutes = () => (
     </Routes>
   </Suspense>
 );
-
 ```
 
 ---
@@ -796,18 +795,18 @@ export const AppRoutes = () => (
 | **Form / Input State**   | React Hook Form              | Manages un-controlled form inputs without triggering component re-renders on keystrokes. |
 
 ```typescript
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from "@tanstack/react-query";
 
 export const useRestaurantMenu = (restaurantId: string) => {
   return useQuery({
-    queryKey: ['restaurant-menu', restaurantId],
-    queryFn: () => fetch(`/api/v1/menu/${restaurantId}`).then((res) => res.json()),
+    queryKey: ["restaurant-menu", restaurantId],
+    queryFn: () =>
+      fetch(`/api/v1/menu/${restaurantId}`).then((res) => res.json()),
     staleTime: 1000 * 60 * 5, // Data remains fresh for 5 minutes
-    gcTime: 1000 * 60 * 30,    // Preserves cache in memory for 30 minutes
+    gcTime: 1000 * 60 * 30, // Preserves cache in memory for 30 minutes
     refetchOnWindowFocus: false,
   });
 };
-
 ```
 
 ---
@@ -822,5 +821,5 @@ export const useRestaurantMenu = (restaurantId: string) => {
 
 ### Error Handling Strategy
 
-* **Granular Error Boundaries:** Wrap isolated modules (e.g., Cart Sidebar, Reviews Section) in separate Error Boundaries so a failure in user reviews doesn't crash the ordering flow.
-* **Global HTTP Interceptors:** Intercept HTTP $401$ Unauthorized status codes to execute automatic token refresh cycles, and display offline fallback states when network connections drop.
+- **Granular Error Boundaries:** Wrap isolated modules (e.g., Cart Sidebar, Reviews Section) in separate Error Boundaries so a failure in user reviews doesn't crash the ordering flow.
+- **Global HTTP Interceptors:** Intercept HTTP $401$ Unauthorized status codes to execute automatic token refresh cycles, and display offline fallback states when network connections drop.

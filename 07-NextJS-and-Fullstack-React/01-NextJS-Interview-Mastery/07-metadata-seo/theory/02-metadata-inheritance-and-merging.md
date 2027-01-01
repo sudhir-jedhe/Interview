@@ -11,16 +11,16 @@ field, and a page two levels deep only sets `title`, the page inherits
 `icons` from the root untouched — but its own `title` value wins over the
 root's for that field.
 
-```jsx
+```js
 // app/layout.jsx
 export const metadata = {
-  title: { default: 'Acme Inc', template: '%s | Acme Inc' },
-  description: 'The default site description.',
-  icons: { icon: '/favicon.ico' },
+  title: { default: "Acme Inc", template: "%s | Acme Inc" },
+  description: "The default site description.",
+  icons: { icon: "/favicon.ico" },
 };
 ```
 
-```jsx
+```js
 // app/blog/[slug]/page.jsx
 export async function generateMetadata({ params }) {
   const post = await getPost(params.slug);
@@ -47,7 +47,7 @@ name suffix.
 Some fields don't merge shallowly at all — they're **fully replaced**, not
 combined, when redefined at a deeper level. `openGraph` and `twitter` are the
 most commonly misunderstood examples here: if a child page defines its own
-`openGraph` object, it does *not* merge individual OG properties with the
+`openGraph` object, it does _not_ merge individual OG properties with the
 parent's `openGraph` object field-by-field the way top-level metadata keys
 merge with each other — the child's `openGraph` object entirely replaces the
 parent's. This means if the root layout's `openGraph` includes a default
@@ -57,15 +57,15 @@ entirely, because it redefined `openGraph` as a whole object rather than
 extending it. The practical fix: when overriding `openGraph` at a deeper
 level, spread in what you still want:
 
-```jsx
+```js
 export async function generateMetadata({ params }) {
   const post = await getPost(params.slug);
   return {
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      images: [post.coverImage ?? '/default-og-image.png'], // must be re-specified
-      siteName: 'Acme Inc', // must be re-specified — not auto-inherited into this object
+      images: [post.coverImage ?? "/default-og-image.png"], // must be re-specified
+      siteName: "Acme Inc", // must be re-specified — not auto-inherited into this object
     },
   };
 }

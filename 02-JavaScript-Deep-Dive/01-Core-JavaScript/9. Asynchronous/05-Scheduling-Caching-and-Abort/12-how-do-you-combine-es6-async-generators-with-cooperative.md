@@ -10,7 +10,7 @@ Combining **ES6 Async Generators (`async function*`)** with cooperative time-sli
 
 ```javascript
 const yieldToMain = () => {
-  if ('scheduler' in window && 'yield' in window.scheduler) {
+  if ("scheduler" in window && "yield" in window.scheduler) {
     return window.scheduler.yield();
   }
   return new Promise((resolve) => {
@@ -19,7 +19,6 @@ const yieldToMain = () => {
     channel.port2.postMessage(null);
   });
 };
-
 ```
 
 ---
@@ -43,14 +42,14 @@ The generator processes items in batches within a given millisecond budget (defa
 async function* timeSlicedProgressGenerator(
   items,
   transformFn,
-  { budgetMs = 5, signal } = {}
+  { budgetMs = 5, signal } = {},
 ) {
   const total = items.length;
   let lastYieldTime = performance.now();
 
   for (let i = 0; i < total; i++) {
     if (signal?.aborted) {
-      throw new DOMException('Task was aborted', 'AbortError');
+      throw new DOMException("Task was aborted", "AbortError");
     }
 
     const result = transformFn(items[i], i);
@@ -72,7 +71,6 @@ async function* timeSlicedProgressGenerator(
     }
   }
 }
-
 ```
 
 ---
@@ -81,19 +79,19 @@ async function* timeSlicedProgressGenerator(
 
 Use `for await...of` inside a component to consume progress events as they arrive, keeping the progress bar and UI responsive.
 
-```jsx
-import React, { useState, useRef } from 'react';
+```js
+import React, { useState, useRef } from "react";
 
 export function HeavyTaskRunner() {
   const [progress, setProgress] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
-  const [statusText, setStatusText] = useState('Idle');
+  const [statusText, setStatusText] = useState("Idle");
   const abortControllerRef = useRef(null);
 
   const startTask = async () => {
     setIsRunning(true);
     setProgress(0);
-    setStatusText('Processing...');
+    setStatusText("Processing...");
 
     abortControllerRef.current = new AbortController();
 
@@ -104,19 +102,21 @@ export function HeavyTaskRunner() {
       const generator = timeSlicedProgressGenerator(
         dataset,
         (num) => Math.sqrt(num) * Math.sin(num), // CPU-bound calculation
-        { budgetMs: 6, signal: abortControllerRef.current.signal }
+        { budgetMs: 6, signal: abortControllerRef.current.signal },
       );
 
       // Consume generator progress snapshots
       for await (const update of generator) {
         setProgress(update.progress);
-        setStatusText(`Processed ${update.processed.toLocaleString()} / ${update.total.toLocaleString()}`);
+        setStatusText(
+          `Processed ${update.processed.toLocaleString()} / ${update.total.toLocaleString()}`,
+        );
       }
 
-      setStatusText('Complete!');
+      setStatusText("Complete!");
     } catch (err) {
-      if (err.name === 'AbortError') {
-        setStatusText('Task cancelled.');
+      if (err.name === "AbortError") {
+        setStatusText("Task cancelled.");
       } else {
         setStatusText(`Error: ${err.message}`);
       }
@@ -130,26 +130,40 @@ export function HeavyTaskRunner() {
   };
 
   return (
-    <div style={{ maxWidth: 450, padding: 20, border: '1px solid #ddd', borderRadius: 8 }}>
+    <div
+      style={{
+        maxWidth: 450,
+        padding: 20,
+        border: "1px solid #ddd",
+        borderRadius: 8,
+      }}
+    >
       <h3>Cooperative Task with Progress</h3>
-      
+
       {/* Progress Bar */}
-      <div style={{ background: '#eee', height: 20, borderRadius: 4, overflow: 'hidden' }}>
+      <div
+        style={{
+          background: "#eee",
+          height: 20,
+          borderRadius: 4,
+          overflow: "hidden",
+        }}
+      >
         <div
           style={{
             width: `${progress}%`,
-            background: '#2563eb',
-            height: '100%',
-            transition: 'width 0.1s ease-out',
+            background: "#2563eb",
+            height: "100%",
+            transition: "width 0.1s ease-out",
           }}
         />
       </div>
 
-      <p style={{ margin: '10px 0' }}>
+      <p style={{ margin: "10px 0" }}>
         <strong>Status:</strong> {statusText} ({progress}%)
       </p>
 
-      <div style={{ display: 'flex', gap: 10 }}>
+      <div style={{ display: "flex", gap: 10 }}>
         <button onClick={startTask} disabled={isRunning}>
           Start 100k Items
         </button>
@@ -160,13 +174,12 @@ export function HeavyTaskRunner() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Why Async Generators Fit This Pattern
 
-* **Pull-Based Flow Control:** The consumer controls iteration with `for await...of`. If the UI is unmounted or paused, iteration halts without orphan background execution.
-* **Separation of Concerns:** The generator contains zero UI logic or state setters; it acts purely as a stream of progress ticks.
-* **Non-Blocking Renders:** React receives state updates in small, batched intervals coinciding with browser paint cycles rather than thousands of immediate setter calls.
+- **Pull-Based Flow Control:** The consumer controls iteration with `for await...of`. If the UI is unmounted or paused, iteration halts without orphan background execution.
+- **Separation of Concerns:** The generator contains zero UI logic or state setters; it acts purely as a stream of progress ticks.
+- **Non-Blocking Renders:** React receives state updates in small, batched intervals coinciding with browser paint cycles rather than thousands of immediate setter calls.

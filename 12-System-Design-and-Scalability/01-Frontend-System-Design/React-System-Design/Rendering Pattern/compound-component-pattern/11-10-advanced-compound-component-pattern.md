@@ -6,7 +6,7 @@ Modern React libraries use variants for even more flexibility.
 
 Consumer can control tabs manually.
 
-```jsx
+```js
 <Tabs activeTab={active} onChange={setActive}>
   ...
 </Tabs>
@@ -20,7 +20,7 @@ Great for enterprise apps.
 
 React 18 allows slot components:
 
-```jsx
+```js
 <Tabs.Tab as="a" href="/home">
   Home
 </Tabs.Tab>
@@ -34,7 +34,7 @@ For customization.
 
 Deep nested APIs like:
 
-```jsx
+```js
 <Menu>
   <Menu.Items>
     <Menu.Item>
@@ -53,11 +53,10 @@ Used in Radix UI.
 
 Change underlying HTML tag:
 
-```jsx
+```js
 <Tabs.Tab as="button">Home</Tabs.Tab>
 ```
 
 Enterprise-grade libraries do this heavily.
 
 ---
-

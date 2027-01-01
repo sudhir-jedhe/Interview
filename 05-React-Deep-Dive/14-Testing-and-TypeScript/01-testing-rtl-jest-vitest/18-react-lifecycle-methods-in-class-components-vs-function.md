@@ -28,47 +28,47 @@ In **class components**, lifecycle methods are built-in methods you can use to m
 #### Example of **Class Component** Lifecycle Methods
 
 ```javascript
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
 class MyComponent extends Component {
   constructor(props) {
     super(props);
     this.state = { count: 0 };
-    console.log('Constructor');
+    console.log("Constructor");
   }
 
   static getDerivedStateFromProps(nextProps, nextState) {
-    console.log('getDerivedStateFromProps');
-    return null;  // Or update state based on props
+    console.log("getDerivedStateFromProps");
+    return null; // Or update state based on props
   }
 
   shouldComponentUpdate(nextProps, nextState) {
-    console.log('shouldComponentUpdate');
-    return true;  // Return false to prevent re-render
+    console.log("shouldComponentUpdate");
+    return true; // Return false to prevent re-render
   }
 
   componentDidMount() {
-    console.log('componentDidMount');
+    console.log("componentDidMount");
     // Perform side effects like data fetching
   }
 
   getSnapshotBeforeUpdate(prevProps, prevState) {
-    console.log('getSnapshotBeforeUpdate');
-    return null;  // Optionally return a snapshot value
+    console.log("getSnapshotBeforeUpdate");
+    return null; // Optionally return a snapshot value
   }
 
   componentDidUpdate(prevProps, prevState, snapshot) {
-    console.log('componentDidUpdate');
+    console.log("componentDidUpdate");
     // Handle updates based on prop or state changes
   }
 
   componentWillUnmount() {
-    console.log('componentWillUnmount');
+    console.log("componentWillUnmount");
     // Cleanup tasks like timers or subscriptions
   }
 
   render() {
-    console.log('render');
+    console.log("render");
     return <div>{this.state.count}</div>;
   }
 }
@@ -93,22 +93,22 @@ In **function components**, lifecycle methods are handled using **React Hooks**.
 
 #### Example of **Function Component** Lifecycle Using Hooks
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function MyComponent() {
   const [count, setCount] = useState(0);
 
   // Equivalent of componentDidMount and componentDidUpdate
   useEffect(() => {
-    console.log('Component Mounted or Updated');
+    console.log("Component Mounted or Updated");
     // Fetch data or perform other side effects here
 
     // Cleanup (equivalent to componentWillUnmount)
     return () => {
-      console.log('Cleanup before component unmount');
+      console.log("Cleanup before component unmount");
     };
-  }, [count]);  // Runs whenever "count" changes (similar to componentDidUpdate)
+  }, [count]); // Runs whenever "count" changes (similar to componentDidUpdate)
 
   return (
     <div>

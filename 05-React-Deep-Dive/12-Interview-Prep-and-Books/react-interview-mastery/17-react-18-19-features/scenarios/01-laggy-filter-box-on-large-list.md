@@ -4,14 +4,14 @@ You're building a table with 10,000 rows and a text filter above it. Users repor
 
 **Approach:** The filtering/re-render of the large list is happening synchronously in the same update as the input's own state change, blocking the input's repaint. Split them: keep the input's own state update urgent, and mark the derived, expensive list update as a transition (or use `useDeferredValue` on the filter text feeding the list).
 
-```jsx
+```js
 function FilterableTable({ rows }) {
   const [filterText, setFilterText] = useState("");
   const deferredFilter = useDeferredValue(filterText);
 
   const visibleRows = useMemo(
     () => rows.filter((r) => r.name.includes(deferredFilter)),
-    [rows, deferredFilter]
+    [rows, deferredFilter],
   );
 
   const isStale = filterText !== deferredFilter;

@@ -4,7 +4,7 @@ You're building a file upload form and initially tried to control the `<input ty
 
 **Approach:** File inputs are a case where you must use the uncontrolled pattern — read the selected file via `ref` or directly from the change event, and never attempt to set `value` on it:
 
-```jsx
+```js
 function AvatarUpload({ onUpload }) {
   const fileInputRef = React.useRef(null);
   const [preview, setPreview] = React.useState(null);
@@ -23,7 +23,12 @@ function AvatarUpload({ onUpload }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <input type="file" ref={fileInputRef} accept="image/*" onChange={handleFileChange} />
+      <input
+        type="file"
+        ref={fileInputRef}
+        accept="image/*"
+        onChange={handleFileChange}
+      />
       {preview && <img src={preview} alt="preview" width={100} />}
       <button type="submit">Upload</button>
     </form>

@@ -1,13 +1,13 @@
 ### Question 80: What is an Action in modern React?
 
-* **Category:** Concept | **Level:** Advanced
-* **Direct Answer:** In React 19+, an **Action** is any async function executed inside `startTransition` (or passed to `<form action={fn}>`) that performs a data mutation while React automatically coordinates `isPending` state, optimistic updates (`useOptimistic`), and error boundaries.
-* **Detailed Explanation:**
-* Eliminates manual `isLoading`, `error`, and `try/catch` boilerplate around async form submissions and mutations.
+- **Category:** Concept | **Level:** Advanced
+- **Direct Answer:** In React 19+, an **Action** is any async function executed inside `startTransition` (or passed to `<form action={fn}>`) that performs a data mutation while React automatically coordinates `isPending` state, optimistic updates (`useOptimistic`), and error boundaries.
+- **Detailed Explanation:**
+- Eliminates manual `isLoading`, `error`, and `try/catch` boilerplate around async form submissions and mutations.
 
-* **Example:**
+- **Example:**
 
-```jsx
+```js
 function RenameButton({ saveName }) {
   const [isPending, startTransition] = useTransition();
 
@@ -17,12 +17,14 @@ function RenameButton({ saveName }) {
     });
   }
 
-  return <button disabled={isPending} onClick={handleRename}>Rename</button>;
+  return (
+    <button disabled={isPending} onClick={handleRename}>
+      Rename
+    </button>
+  );
 }
-
 ```
 
-* **Naming Nuance:** Every Server Action is a React Action, but client-side async transition functions are also React Actions.
+- **Naming Nuance:** Every Server Action is a React Action, but client-side async transition functions are also React Actions.
 
 ---
-

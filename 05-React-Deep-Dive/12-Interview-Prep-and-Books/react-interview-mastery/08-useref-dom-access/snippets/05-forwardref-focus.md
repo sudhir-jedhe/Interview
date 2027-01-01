@@ -1,6 +1,6 @@
 # Snippet: forwardRef so a parent can focus a custom input component
 
-```jsx
+```js
 const CustomInput = forwardRef(function CustomInput(props, ref) {
   return <input ref={ref} {...props} className="custom-input" />;
 });

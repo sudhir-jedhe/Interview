@@ -31,9 +31,9 @@ Start by creating the core UI components of your library, like buttons, modals, 
 
 **React Button Component:**
 
-```jsx
+```js
 // Button.js
-import React from 'react';
+import React from "react";
 
 const Button = ({ label, onClick, style }) => {
   return (
@@ -51,10 +51,10 @@ export default Button;
 ```js
 // button.js
 function createButton({ label, onClick, style }) {
-  const button = document.createElement('button');
+  const button = document.createElement("button");
   button.textContent = label;
   Object.assign(button.style, style);
-  button.addEventListener('click', onClick);
+  button.addEventListener("click", onClick);
   return button;
 }
 ```
@@ -63,9 +63,9 @@ function createButton({ label, onClick, style }) {
 
 **React Modal Component:**
 
-```jsx
+```js
 // Modal.js
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 const Modal = ({ isOpen, onClose, children }) => {
   if (!isOpen) return null;
@@ -90,20 +90,20 @@ export default Modal;
 function createModal({ isOpen, onClose, content }) {
   if (!isOpen) return;
 
-  const modal = document.createElement('div');
-  modal.classList.add('modal');
-  
-  const modalContent = document.createElement('div');
-  modalContent.classList.add('modal-content');
+  const modal = document.createElement("div");
+  modal.classList.add("modal");
+
+  const modalContent = document.createElement("div");
+  modalContent.classList.add("modal-content");
   modalContent.innerHTML = content;
 
-  const closeButton = document.createElement('button');
-  closeButton.textContent = 'Close';
-  closeButton.addEventListener('click', onClose);
-  
+  const closeButton = document.createElement("button");
+  closeButton.textContent = "Close";
+  closeButton.addEventListener("click", onClose);
+
   modalContent.appendChild(closeButton);
   modal.appendChild(modalContent);
-  
+
   return modal;
 }
 ```
@@ -112,16 +112,12 @@ function createModal({ isOpen, onClose, content }) {
 
 **React Tooltip Component:**
 
-```jsx
+```js
 // Tooltip.js
-import React from 'react';
+import React from "react";
 
 const Tooltip = ({ text, position }) => {
-  return (
-    <div className={`tooltip tooltip-${position}`}>
-      {text}
-    </div>
-  );
+  return <div className={`tooltip tooltip-${position}`}>{text}</div>;
 };
 
 export default Tooltip;
@@ -132,8 +128,8 @@ export default Tooltip;
 ```js
 // tooltip.js
 function createTooltip({ text, position }) {
-  const tooltip = document.createElement('div');
-  tooltip.classList.add('tooltip', `tooltip-${position}`);
+  const tooltip = document.createElement("div");
+  tooltip.classList.add("tooltip", `tooltip-${position}`);
   tooltip.textContent = text;
   return tooltip;
 }
@@ -173,8 +169,10 @@ Ensure components follow accessibility best practices, like using `aria` attribu
 
 Example for accessible button:
 
-```jsx
-<button aria-label="Close modal" onClick={onClose}>Close</button>
+```js
+<button aria-label="Close modal" onClick={onClose}>
+  Close
+</button>
 ```
 
 ---
@@ -189,18 +187,18 @@ Example for accessible button:
 Example Rollup setup (`rollup.config.js`):
 
 ```js
-import babel from 'rollup-plugin-babel';
+import babel from "rollup-plugin-babel";
 
 export default {
-  input: 'src/index.js',
+  input: "src/index.js",
   output: {
-    file: 'dist/bundle.js',
-    format: 'umd',
-    name: 'MyUILibrary',
+    file: "dist/bundle.js",
+    format: "umd",
+    name: "MyUILibrary",
   },
   plugins: [
     babel({
-      exclude: 'node_modules/**',
+      exclude: "node_modules/**",
     }),
   ],
 };
@@ -251,14 +249,14 @@ Example:
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>My UI Library Demo</title>
-</head>
-<body>
-  <button>Test Button</button>
-  <script src="dist/bundle.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>My UI Library Demo</title>
+  </head>
+  <body>
+    <button>Test Button</button>
+    <script src="dist/bundle.js"></script>
+  </body>
 </html>
 ```
 
@@ -311,9 +309,9 @@ Now, you can start creating the core components like Buttons, Modals, and Toolti
 
 Create a `Button.js` component inside the `src` folder:
 
-```jsx
+```js
 // src/components/Button.js
-import React from 'react';
+import React from "react";
 
 const Button = ({ label, onClick, style }) => {
   return (
@@ -330,9 +328,9 @@ export default Button;
 
 Create a `Modal.js` component:
 
-```jsx
+```js
 // src/components/Modal.js
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 const Modal = ({ isOpen, onClose, children }) => {
   if (!isOpen) return null;
@@ -354,16 +352,12 @@ export default Modal;
 
 Create a `Tooltip.js` component:
 
-```jsx
+```js
 // src/components/Tooltip.js
-import React from 'react';
+import React from "react";
 
 const Tooltip = ({ text, position }) => {
-  return (
-    <div className={`tooltip tooltip-${position}`}>
-      {text}
-    </div>
-  );
+  return <div className={`tooltip tooltip-${position}`}>{text}</div>;
 };
 
 export default Tooltip;
@@ -377,13 +371,13 @@ You’ll need to create stories for each of your components in Storybook. This a
 
 Create a new story for your `Button.js` component inside the `src/stories` folder:
 
-```jsx
+```js
 // src/stories/Button.stories.js
-import React from 'react';
-import Button from '../components/Button';
+import React from "react";
+import Button from "../components/Button";
 
 export default {
-  title: 'Components/Button',
+  title: "Components/Button",
   component: Button,
 };
 
@@ -391,15 +385,15 @@ const Template = (args) => <Button {...args} />;
 
 export const Default = Template.bind({});
 Default.args = {
-  label: 'Click Me',
+  label: "Click Me",
 };
 
 export const CustomStyle = Template.bind({});
 CustomStyle.args = {
-  label: 'Styled Button',
+  label: "Styled Button",
   style: {
-    backgroundColor: 'blue',
-    color: 'white',
+    backgroundColor: "blue",
+    color: "white",
   },
 };
 ```
@@ -408,13 +402,13 @@ CustomStyle.args = {
 
 Create a new story for your `Modal.js` component:
 
-```jsx
+```js
 // src/stories/Modal.stories.js
-import React, { useState } from 'react';
-import Modal from '../components/Modal';
+import React, { useState } from "react";
+import Modal from "../components/Modal";
 
 export default {
-  title: 'Components/Modal',
+  title: "Components/Modal",
   component: Modal,
 };
 
@@ -433,13 +427,13 @@ Default.args = {
 
 Create a story for your `Tooltip.js` component:
 
-```jsx
+```js
 // src/stories/Tooltip.stories.js
-import React from 'react';
-import Tooltip from '../components/Tooltip';
+import React from "react";
+import Tooltip from "../components/Tooltip";
 
 export default {
-  title: 'Components/Tooltip',
+  title: "Components/Tooltip",
   component: Tooltip,
 };
 
@@ -447,14 +441,14 @@ const Template = (args) => <Tooltip {...args} />;
 
 export const TopPosition = Template.bind({});
 TopPosition.args = {
-  text: 'This is a tooltip',
-  position: 'top',
+  text: "This is a tooltip",
+  position: "top",
 };
 
 export const BottomPosition = Template.bind({});
 BottomPosition.args = {
-  text: 'This is a tooltip',
-  position: 'bottom',
+  text: "This is a tooltip",
+  position: "bottom",
 };
 ```
 
@@ -488,18 +482,18 @@ Once your components are complete and tested in Storybook, you can bundle your l
 To bundle your code, you can use **Rollup** or **Webpack**. Here's an example Rollup configuration (`rollup.config.js`):
 
 ```js
-import babel from 'rollup-plugin-babel';
+import babel from "rollup-plugin-babel";
 
 export default {
-  input: 'src/index.js',
+  input: "src/index.js",
   output: {
-    file: 'dist/bundle.js',
-    format: 'umd',
-    name: 'MyUILibrary',
+    file: "dist/bundle.js",
+    format: "umd",
+    name: "MyUILibrary",
   },
   plugins: [
     babel({
-      exclude: 'node_modules/**',
+      exclude: "node_modules/**",
     }),
   ],
 };
@@ -525,29 +519,30 @@ You can create a **README.md** file with documentation, usage instructions, and 
 
 Example:
 
-```md
+````md
 # My UI Library
 
 ## Button
 
 ### Usage
 
-```jsx
-import { Button } from 'my-ui-library';
+```js
+import { Button } from "my-ui-library";
 
-<Button label="Click Me" onClick={handleClick} />
+<Button label="Click Me" onClick={handleClick} />;
 ```
+````
 
 ## Modal
 
 ### Usage
 
-```jsx
-import { Modal } from 'my-ui-library';
+```js
+import { Modal } from "my-ui-library";
 
 <Modal isOpen={isOpen} onClose={handleClose}>
   <p>This is a modal content</p>
-</Modal>
+</Modal>;
 ```
 
 ```
@@ -559,30 +554,31 @@ import { Modal } from 'my-ui-library';
 By following this process, you’ve created a UI component library with React and Storybook. You’ve also learned how to package and publish your library for reuse across multiple projects. Storybook provides an excellent environment for UI component development and testing, ensuring you maintain quality components throughout the development process.
 
 
-**𝗪𝗵𝗮𝘁 𝗶𝘀 𝗮 𝗖𝗼𝗺𝗽𝗼𝗻𝗲𝗻𝘁 𝗟𝗶𝗯𝗿𝗮𝗿𝘆?** 
- 
-A 𝗰𝗼𝗺𝗽𝗼𝗻𝗲𝗻𝘁 𝗹𝗶𝗯𝗿𝗮𝗿𝘆 is a collection of reusable UI elements designed to streamline the development of websites and applications. Think 𝗯𝘂𝘁𝘁𝗼𝗻𝘀, 𝗳𝗼𝗿𝗺𝘀, 𝗻𝗮𝘃𝗶𝗴𝗮𝘁𝗶𝗼𝗻 𝗺𝗲𝗻𝘂𝘀 —all pre-built to save time and ensure design consistency. 
- 
-**𝗪𝗵𝘆 𝗨𝘀𝗲 𝗧𝗵𝗲𝗺?** 
- 
-🚀 𝗘𝗳𝗳𝗶𝗰𝗶𝗲𝗻𝗰𝘆 & 𝗦𝗽𝗲𝗲𝗱 
-No need to design components from scratch. Use pre-built elements and focus on building features. 
- 
-🎨 𝗖𝗼𝗻𝘀𝗶𝘀𝘁𝗲𝗻𝗰𝘆 
-A uniform design across projects enhances user experience, even with multiple developers involved. 
- 
-🔧 𝗖𝘂𝘀𝘁𝗼𝗺𝗶𝘇𝗮𝘁𝗶𝗼𝗻 
-Tailor components to meet your project’s unique needs. 
- 
-📈 𝗦𝗰𝗮𝗹𝗮𝗯𝗶𝗹𝗶𝘁𝘆 
-As your project grows, scale easily with reusable components. 
- 
-𝗣𝗼𝗽𝘂𝗹𝗮𝗿 𝗖𝗼𝗺𝗽𝗼𝗻𝗲𝗻𝘁 𝗟𝗶𝗯𝗿𝗮𝗿𝗶𝗲𝘀: 
-🔹 𝗠𝗮𝘁𝗲𝗿𝗶𝗮𝗹-𝗨𝗜 
-🔹 𝗔𝗻𝘁 𝗗𝗲𝘀𝗶𝗴𝗻 
-🔹 𝗕𝗼𝗼𝘁𝘀𝘁𝗿𝗮𝗽 
-🔹 𝗖𝗵𝗮𝗸𝗿𝗮 𝗨𝗜 
-🔹 𝗦𝗵𝗮𝗱𝗰𝗻 
- 
-𝗖𝗼𝗻𝗰𝗹𝘂𝘀𝗶𝗼𝗻 
+**𝗪𝗵𝗮𝘁 𝗶𝘀 𝗮 𝗖𝗼𝗺𝗽𝗼𝗻𝗲𝗻𝘁 𝗟𝗶𝗯𝗿𝗮𝗿𝘆?**
+
+A 𝗰𝗼𝗺𝗽𝗼𝗻𝗲𝗻𝘁 𝗹𝗶𝗯𝗿𝗮𝗿𝘆 is a collection of reusable UI elements designed to streamline the development of websites and applications. Think 𝗯𝘂𝘁𝘁𝗼𝗻𝘀, 𝗳𝗼𝗿𝗺𝘀, 𝗻𝗮𝘃𝗶𝗴𝗮𝘁𝗶𝗼𝗻 𝗺𝗲𝗻𝘂𝘀 —all pre-built to save time and ensure design consistency.
+
+**𝗪𝗵𝘆 𝗨𝘀𝗲 𝗧𝗵𝗲𝗺?**
+
+🚀 𝗘𝗳𝗳𝗶𝗰𝗶𝗲𝗻𝗰𝘆 & 𝗦𝗽𝗲𝗲𝗱
+No need to design components from scratch. Use pre-built elements and focus on building features.
+
+🎨 𝗖𝗼𝗻𝘀𝗶𝘀𝘁𝗲𝗻𝗰𝘆
+A uniform design across projects enhances user experience, even with multiple developers involved.
+
+🔧 𝗖𝘂𝘀𝘁𝗼𝗺𝗶𝘇𝗮𝘁𝗶𝗼𝗻
+Tailor components to meet your project’s unique needs.
+
+📈 𝗦𝗰𝗮𝗹𝗮𝗯𝗶𝗹𝗶𝘁𝘆
+As your project grows, scale easily with reusable components.
+
+𝗣𝗼𝗽𝘂𝗹𝗮𝗿 𝗖𝗼𝗺𝗽𝗼𝗻𝗲𝗻𝘁 𝗟𝗶𝗯𝗿𝗮𝗿𝗶𝗲𝘀:
+🔹 𝗠𝗮𝘁𝗲𝗿𝗶𝗮𝗹-𝗨𝗜
+🔹 𝗔𝗻𝘁 𝗗𝗲𝘀𝗶𝗴𝗻
+🔹 𝗕𝗼𝗼𝘁𝘀𝘁𝗿𝗮𝗽
+🔹 𝗖𝗵𝗮𝗸𝗿𝗮 𝗨𝗜
+🔹 𝗦𝗵𝗮𝗱𝗰𝗻
+
+𝗖𝗼𝗻𝗰𝗹𝘂𝘀𝗶𝗼𝗻
 Component libraries are essential tools in modern frontend development, ensuring 𝘀𝗽𝗲𝗲𝗱, 𝗰𝗼𝗻𝘀𝗶𝘀𝘁𝗲𝗻𝗰𝘆, and 𝘀𝗰𝗮𝗹𝗮𝗯𝗶𝗹𝗶𝘁𝘆 in your UI projects.
+```

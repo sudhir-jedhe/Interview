@@ -4,7 +4,7 @@ Here is a fully accessible, reusable **Multi-Select Dropdown with Search** in Re
 
 ### 1. The Multi-Select Component (`MultiSelectDropdown.tsx`)
 
-```tsx
+```js
 import React, { useState, useRef, useEffect, useMemo, useId } from 'react';
 
 export interface Option {
@@ -394,7 +394,7 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
 
 ### 2. Usage Example (`App.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { MultiSelectDropdown, Option } from './MultiSelectDropdown';
 
@@ -414,7 +414,7 @@ export default function App() {
   return (
     <div style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <h2>Tech Stack Selector</h2>
-      
+
       <MultiSelectDropdown
         options={FRAMEWORKS}
         value={selectedFrameworks}
@@ -436,7 +436,7 @@ export default function App() {
 
 ### Key Architectural Highlights
 
-* **Accessible ARIA Patterns:** Implements `role="combobox"` and `role="listbox"` with `aria-multiselectable`, `aria-expanded`, and `aria-selected` attributes.
-* **Full Keyboard Support:** `ArrowUp`/`ArrowDown` navigates options, `Enter` toggles selection, and `Escape` closes the menu.
-* **Auto-Scrolling:** Scrolls active list items smoothly into view using `scrollIntoView({ block: 'nearest' })`.
-* **Zero Extra Dependencies:** Operates using native HTML and React state hooks without requiring external UI libraries.
+- **Accessible ARIA Patterns:** Implements `role="combobox"` and `role="listbox"` with `aria-multiselectable`, `aria-expanded`, and `aria-selected` attributes.
+- **Full Keyboard Support:** `ArrowUp`/`ArrowDown` navigates options, `Enter` toggles selection, and `Escape` closes the menu.
+- **Auto-Scrolling:** Scrolls active list items smoothly into view using `scrollIntoView({ block: 'nearest' })`.
+- **Zero Extra Dependencies:** Operates using native HTML and React state hooks without requiring external UI libraries.

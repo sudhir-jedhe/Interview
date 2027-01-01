@@ -48,7 +48,7 @@ When you assign an object to another variable, the reference value is copied.
 ```js
 const user1 = {
   name: "Sudhir",
-  age: 30
+  age: 30,
 };
 
 const user2 = user1;
@@ -121,7 +121,7 @@ function updateUser(user) {
 }
 
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 updateUser(user);
@@ -140,12 +140,12 @@ Now consider this example:
 ```js
 function updateUser(user) {
   user = {
-    name: "Rahul"
+    name: "Rahul",
   };
 }
 
 const original = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 updateUser(original);
@@ -178,9 +178,9 @@ JavaScript compares primitives by value and objects by identity.
 ### **Primitive comparison**
 
 ```js
-console.log(10 === 10);             // true
-console.log("React" === "React");   // true
-console.log(true === true);         // true
+console.log(10 === 10); // true
+console.log("React" === "React"); // true
+console.log(true === true); // true
 ```
 
 ### **Object comparison**
@@ -234,13 +234,13 @@ Example:
 
 ```js
 const user1 = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const user2 = user1;
 
 const user3 = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 console.log(user1 === user2); // true
@@ -256,11 +256,11 @@ This concept is heavily used in React performance optimization.
 
 ```js
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const updatedUser = {
-  ...user
+  ...user,
 };
 
 console.log(user === updatedUser); // false
@@ -282,18 +282,18 @@ Example:
 const obj1 = {
   name: "Sudhir",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const obj2 = {
   name: "Sudhir",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
-console.log(obj1.name === obj2.name);       // true
+console.log(obj1.name === obj2.name); // true
 console.log(obj1.address === obj2.address); // false
 ```
 
@@ -308,17 +308,17 @@ Therefore, the objects are not shallowly equal.
 
 ```js
 const address = {
-  city: "Pune"
+  city: "Pune",
 };
 
 const obj1 = {
   name: "Sudhir",
-  address
+  address,
 };
 
 const obj2 = {
   name: "Sudhir",
-  address
+  address,
 };
 
 console.log(obj1.address === obj2.address); // true
@@ -351,10 +351,7 @@ function shallowEqual(obj1, obj2) {
   }
 
   for (const key of keys1) {
-    if (
-      !Object.hasOwn(obj2, key) ||
-      !Object.is(obj1[key], obj2[key])
-    ) {
+    if (!Object.hasOwn(obj2, key) || !Object.is(obj1[key], obj2[key])) {
       return false;
     }
   }
@@ -369,20 +366,20 @@ Test:
 const a = {
   name: "Sudhir",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const b = {
   name: "Sudhir",
-  address: a.address
+  address: a.address,
 };
 
 const c = {
   name: "Sudhir",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 console.log(shallowEqual(a, b)); // true
@@ -412,7 +409,7 @@ Let's understand each one with practical examples.
 
 ### **Without React.memo()**
 
-```jsx
+```js
 import { useState } from "react";
 
 function UserProfile({ name }) {
@@ -426,9 +423,7 @@ function App() {
 
   return (
     <div>
-      <button onClick={() => setCount(count + 1)}>
-        Increment: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment: {count}</button>
 
       <UserProfile name="Sudhir" />
     </div>
@@ -440,7 +435,7 @@ Every time the parent renders, `UserProfile` renders again.
 
 ### **With React.memo()**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const UserProfile = React.memo(function UserProfile({ name }) {
@@ -454,9 +449,7 @@ function App() {
 
   return (
     <div>
-      <button onClick={() => setCount(count + 1)}>
-        Increment: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment: {count}</button>
 
       <UserProfile name="Sudhir" />
     </div>
@@ -495,7 +488,7 @@ This is a very important interview scenario.
 
 Consider:
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const UserProfile = React.memo(function UserProfile({ user }) {
@@ -509,9 +502,7 @@ function App() {
 
   return (
     <div>
-      <button onClick={() => setCount(count + 1)}>
-        Increment: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment: {count}</button>
 
       <UserProfile user={{ name: "Sudhir" }} />
     </div>
@@ -540,7 +531,7 @@ Therefore, React.memo's shallow comparison detects a changed prop.
 
 ### **Solution: useMemo()**
 
-```jsx
+```js
 import React, { useMemo, useState } from "react";
 
 const UserProfile = React.memo(function UserProfile({ user }) {
@@ -554,15 +545,13 @@ function App() {
 
   const user = useMemo(() => {
     return {
-      name: "Sudhir"
+      name: "Sudhir",
     };
   }, []);
 
   return (
     <div>
-      <button onClick={() => setCount(count + 1)}>
-        Increment: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment: {count}</button>
 
       <UserProfile user={user} />
     </div>
@@ -590,7 +579,7 @@ const memoizedValue = useMemo(() => {
 
 Imagine you have 10,000 transactions.
 
-```jsx
+```js
 import { useMemo, useState } from "react";
 
 function TransactionList({ transactions }) {
@@ -600,9 +589,7 @@ function TransactionList({ transactions }) {
     console.log("Filtering transactions");
 
     return transactions.filter((transaction) =>
-      transaction.description
-        .toLowerCase()
-        .includes(search.toLowerCase())
+      transaction.description.toLowerCase().includes(search.toLowerCase()),
     );
   }, [transactions, search]);
 
@@ -615,9 +602,7 @@ function TransactionList({ transactions }) {
       />
 
       {filteredTransactions.map((transaction) => (
-        <p key={transaction.id}>
-          {transaction.description}
-        </p>
+        <p key={transaction.id}>{transaction.description}</p>
       ))}
     </div>
   );
@@ -637,7 +622,7 @@ If an unrelated state changes, React can reuse the memoized result.
 const options = useMemo(() => {
   return {
     sortBy: "date",
-    order: "descending"
+    order: "descending",
   };
 }, []);
 ```
@@ -652,7 +637,7 @@ Every time a function component executes, a function declared inside it is gener
 
 Example:
 
-```jsx
+```js
 function App() {
   const handleClick = () => {
     console.log("Clicked");
@@ -673,7 +658,7 @@ console.log(fn1 === fn2); // false
 
 ### **Problem with React.memo()**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const Child = React.memo(function Child({ onClick }) {
@@ -691,9 +676,7 @@ function App() {
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Increment: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment: {count}</button>
 
       <Child onClick={handleClick} />
     </>
@@ -707,7 +690,7 @@ React.memo detects a changed function prop and renders the child again.
 
 ### **Solution: useCallback()**
 
-```jsx
+```js
 import React, { useCallback, useState } from "react";
 
 const Child = React.memo(function Child({ onClick }) {
@@ -725,9 +708,7 @@ function App() {
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Increment: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment: {count}</button>
 
       <Child onClick={handleClick} />
     </>
@@ -772,7 +753,7 @@ This is another common senior React interview question.
 
 Consider:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -780,11 +761,7 @@ function Counter() {
     console.log(count);
   }, []);
 
-  return (
-    <button onClick={handleClick}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={handleClick}>Count: {count}</button>;
 }
 ```
 
@@ -793,4 +770,3 @@ What happens?
 The callback captures the initial `count` value. Because the dependency array is empty, the callback is not recreated when count changes.
 
 It can therefore log a stale value.
-

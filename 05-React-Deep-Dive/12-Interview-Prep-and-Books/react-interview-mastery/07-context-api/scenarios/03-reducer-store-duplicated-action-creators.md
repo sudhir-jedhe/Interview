@@ -4,18 +4,21 @@ You're building a cart feature with Context + `useReducer`. Multiple components 
 
 **Approach:** Two improvements: centralize action creators as functions exported alongside the context, and make the reducer loud about unknown actions in development.
 
-```jsx
+```js
 const CartContext = createContext();
 const CartDispatchContext = createContext();
 
 function cartReducer(state, action) {
   switch (action.type) {
-    case 'ADD_ITEM':
+    case "ADD_ITEM":
       return { ...state, items: [...state.items, action.payload] };
-    case 'REMOVE_ITEM':
-      return { ...state, items: state.items.filter((i) => i.id !== action.payload.id) };
+    case "REMOVE_ITEM":
+      return {
+        ...state,
+        items: state.items.filter((i) => i.id !== action.payload.id),
+      };
     default:
-      if (process.env.NODE_ENV !== 'production') {
+      if (process.env.NODE_ENV !== "production") {
         throw new Error(`Unknown cart action: ${action.type}`);
       }
       return state;
@@ -24,13 +27,14 @@ function cartReducer(state, action) {
 
 // Action creators — the only sanctioned way to dispatch, so typos are caught by imports, not strings
 export const cartActions = {
-  addItem: (item) => ({ type: 'ADD_ITEM', payload: item }),
-  removeItem: (id) => ({ type: 'REMOVE_ITEM', payload: { id } }),
+  addItem: (item) => ({ type: "ADD_ITEM", payload: item }),
+  removeItem: (id) => ({ type: "REMOVE_ITEM", payload: { id } }),
 };
 
 function useCartDispatch() {
   const dispatch = useContext(CartDispatchContext);
-  if (!dispatch) throw new Error('useCartDispatch must be used within CartProvider');
+  if (!dispatch)
+    throw new Error("useCartDispatch must be used within CartProvider");
   return dispatch;
 }
 

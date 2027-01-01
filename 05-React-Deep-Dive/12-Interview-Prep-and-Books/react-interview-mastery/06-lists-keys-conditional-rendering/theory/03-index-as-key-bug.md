@@ -1,6 +1,6 @@
 # The index-as-key bug, concretely
 
-```jsx
+```js
 function TodoList({ todos }) {
   return (
     <ul>
@@ -21,7 +21,7 @@ function TodoRow({ todo }) {
 }
 ```
 
-Say you click row 2 to edit it (`editing` becomes `true` for the component instance at index `2`). Now the user deletes row 0. Every item shifts up by one index. React sees "index 2 still exists" and reuses that same component instance — including its `editing === true` state — but now it's rendering a *different todo's* text in edit mode. The edit UI appears to have jumped to the wrong row. This is the single most common key-related bug in React interviews and real code.
+Say you click row 2 to edit it (`editing` becomes `true` for the component instance at index `2`). Now the user deletes row 0. Every item shifts up by one index. React sees "index 2 still exists" and reuses that same component instance — including its `editing === true` state — but now it's rendering a _different todo's_ text in edit mode. The edit UI appears to have jumped to the wrong row. This is the single most common key-related bug in React interviews and real code.
 
 The fix: key by something stable and unique to the data, like `todo.id` from your database, not the array position.
 
@@ -29,7 +29,7 @@ The fix: key by something stable and unique to the data, like `todo.id` from you
 
 Keys only need to be unique **among siblings** — not globally across the whole app. Two different `.map()` calls in two different lists can reuse the same key values without conflict, because React compares keys within a single parent's children, not across the whole tree.
 
-```jsx
+```js
 // fine — these are two separate sibling groups
 <div>
   {users.map((u) => <UserCard key={u.id} user={u} />)}

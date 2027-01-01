@@ -1962,10 +1962,10 @@ class VersionedEventBus {
 
 1. **Handling Non-Breaking vs. Breaking Changes:**
 
-   | Change Type | Rule | Strategy |
-   | --- | --- | --- |
-   | **Non-Breaking** | Adding optional fields | Keep version same (`cart:item-added:v1`). Consumer ignores unknown/optional fields. |
-   | **Breaking** | Renaming/removing required fields | Bump version (`cart:item-added:v2`). Producer publishes **both** `v1` and `v2` concurrently during transition. |
+   | Change Type      | Rule                              | Strategy                                                                                                       |
+   | ---------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+   | **Non-Breaking** | Adding optional fields            | Keep version same (`cart:item-added:v1`). Consumer ignores unknown/optional fields.                            |
+   | **Breaking**     | Renaming/removing required fields | Bump version (`cart:item-added:v2`). Producer publishes **both** `v1` and `v2` concurrently during transition. |
 
 2. **Deprecation Pipeline:**
 
@@ -2254,7 +2254,7 @@ useEffect(() => {
 
 Never allow an outage in an independently deployed remote module to crash the entire page. Wrap every remote MFE in a dedicated wrapper component combining `React.Suspense` and an `ErrorBoundary`.
 
-```tsx
+```js
 import React, { Component, ReactNode, Suspense } from "react";
 
 interface ErrorBoundaryProps {
@@ -2409,7 +2409,7 @@ export default defineConfig({
 
 ### 2. Expose a Component (`src/components/Button.tsx`)
 
-```tsx
+```js
 import React from "react";
 
 export default function Button({ label }: { label: string }) {
@@ -2470,7 +2470,7 @@ export default defineConfig({
 
 Use `React.lazy` and `React.Suspense` to load the remote component asynchronously:
 
-```tsx
+```js
 // host/src/App.tsx
 import React, { Suspense } from "react";
 
@@ -2697,7 +2697,7 @@ export function loadDynamicRemoteComponent<T = any>(
 
 #### Consume in React
 
-```tsx
+```js
 import React, { Suspense, useMemo } from "react";
 import { loadDynamicRemoteComponent } from "./utils/loadRemote";
 

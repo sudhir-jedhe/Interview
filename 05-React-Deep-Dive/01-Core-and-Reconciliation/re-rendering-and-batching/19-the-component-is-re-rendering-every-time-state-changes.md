@@ -21,9 +21,9 @@ React follows a **declarative programming paradigm**: `UI = f(state)`.
 
 However, a re-render becomes an **unnecessary re-render** (performance bug) if:
 
-* A parent component's state changes, forcing a heavy child component to re-render even though the child's props haven't changed.
-* A component re-renders due to a state variable that isn't actually used anywhere in the JSX or render logic.
-* State updates occur at a high frequency (e.g., on every mouse movement or keystroke) without debouncing or concurrency controls.
+- A parent component's state changes, forcing a heavy child component to re-render even though the child's props haven't changed.
+- A component re-renders due to a state variable that isn't actually used anywhere in the JSX or render logic.
+- State updates occur at a high frequency (e.g., on every mouse movement or keystroke) without debouncing or concurrency controls.
 
 ---
 
@@ -35,44 +35,42 @@ If a re-render is causing performance bottlenecks, you can optimize it using fou
 
 If only a small sub-part of your UI cares about a piece of state, isolate that state inside its own child component.
 
-* **Problem:** Placing `const [text, setText] = useState('')` at the top level of a heavy dashboard component causes the entire dashboard to re-render on every keypress.
-* **Solution:** Extract the text input and its state into a separate `<SearchInput/>` component. Typing will now only re-render `<SearchInput/>`, leaving the rest of the dashboard untouched.
+- **Problem:** Placing `const [text, setText] = useState('')` at the top level of a heavy dashboard component causes the entire dashboard to re-render on every keypress.
+- **Solution:** Extract the text input and its state into a separate `<SearchInput/>` component. Typing will now only re-render `<SearchInput/>`, leaving the rest of the dashboard untouched.
 
 #### Strategy B: Use `useRef` for Mutable Values That Don't Drive the UI
 
 If you need to track a value across renders, but that value does **not** need to be rendered in the JSX (e.g., timer IDs, previous prop values, DOM nodes, hit counters):
 
-```jsx
+```js
 // ❌ Bad: Triggers a component re-render every time clickCount updates
 const [clickCount, setClickCount] = useState(0);
 
 // ✅ Good: Updates value silently without triggering a re-render
 const clickCountRef = useRef(0);
 clickCountRef.current += 1;
-
 ```
 
 #### Strategy C: Memoize Child Components with `React.memo`
 
 When a parent re-renders, React re-renders all of its children by default. Wrap pure child components in `React.memo` to skip re-rendering if their props haven't changed:
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 // ChildComponent will skip re-renders if 'title' remains identical
 const ChildComponent = React.memo(({ title }) => {
   return <h1>{title}</h1>;
 });
-
 ```
 
-*(Note: Remember to stabilize object props with `useMemo` and function props with `useCallback` when using `React.memo`)*.
+_(Note: Remember to stabilize object props with `useMemo` and function props with `useCallback` when using `React.memo`)_.
 
 #### Strategy D: Component Composition via `children`
 
 Pass heavy, non-state-dependent sub-trees as `children` to parent wrapper components that hold frequent state updates:
 
-```jsx
+```js
 function ScrollContainer({ children }) {
   const [scrollTop, setScrollTop] = useState(0);
 
@@ -83,16 +81,15 @@ function ScrollContainer({ children }) {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Summary Checklist
 
-| Question | Action |
-| --- | --- |
-| **Does the value need to be displayed in JSX?** | **Yes** $\rightarrow$ Use `useState`. <br>
+| Question                                        | Action                                     |
+| ----------------------------------------------- | ------------------------------------------ |
+| **Does the value need to be displayed in JSX?** | **Yes** $\rightarrow$ Use `useState`. <br> |
 
 <br>**No** $\rightarrow$ Use `useRef`. |
 | **Does the state affect the entire tree or just a small input?** | Split the input state into its own smaller component (**Lift State Down**). |

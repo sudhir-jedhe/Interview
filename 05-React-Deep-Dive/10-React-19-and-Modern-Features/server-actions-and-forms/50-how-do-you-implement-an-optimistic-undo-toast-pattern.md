@@ -32,21 +32,20 @@ The Server Action performs the actual database deletion and invalidates the rout
 
 ```typescript
 // app/actions/items.ts
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import db from '@/lib/db';
+import { revalidatePath } from "next/cache";
+import db from "@/lib/db";
 
 export async function deleteItemPermanentlyAction(itemId: string) {
   try {
     await db.item.delete({ where: { id: itemId } });
-    revalidatePath('/dashboard');
+    revalidatePath("/dashboard");
   } catch (error) {
-    console.error('Failed to delete item:', error);
-    throw new Error('Database deletion failed');
+    console.error("Failed to delete item:", error);
+    throw new Error("Database deletion failed");
   }
 }
-
 ```
 
 ---
@@ -55,7 +54,7 @@ export async function deleteItemPermanentlyAction(itemId: string) {
 
 Use a combination of `useOptimistic` for instantaneous UI removal, a local `pendingDeletions` queue to track in-flight items, and `setTimeout` refs to allow cancellation:
 
-```tsx
+```js
 // app/components/ItemListClient.tsx
 'use client';
 
@@ -76,7 +75,7 @@ interface ToastState {
 export function ItemListClient({ initialItems }: { initialItems: Item[] }) {
   const [, startTransition] = useTransition();
   const [activeToast, setActiveToast] = useState<ToastState | null>(null);
-  
+
   // Track IDs marked for deletion on the client before server commits
   const [deletedIds, setDeletedIds] = useState<string[]>([]);
 
@@ -188,9 +187,9 @@ export function ItemListClient({ initialItems }: { initialItems: Item[] }) {
 
 ### Edge Cases and Best Practices
 
-* **Flush Pending Deletes on Navigation / Window Close:**
-If a user navigates away or closes the tab while an undo timer is running, use the `beforeunload` or `navigator.sendBeacon` lifecycle to commit the final delete immediately so the mutation isn't silently lost.
-* **Queueing Multiple Deletes:**
-If the user deletes multiple items in rapid succession, maintain a Map of active timers (`useRef<Map<string, NodeJS.Timeout>>(new Map())`) so each item tracks its own independent 5-second countdown.
-* **Network Failures on Delayed Commit:**
-If the network fails when the timer eventually fires, catching the rejection and filtering the ID out of `deletedIds` restores the item to the screen while showing an error alert.
+- **Flush Pending Deletes on Navigation / Window Close:**
+  If a user navigates away or closes the tab while an undo timer is running, use the `beforeunload` or `navigator.sendBeacon` lifecycle to commit the final delete immediately so the mutation isn't silently lost.
+- **Queueing Multiple Deletes:**
+  If the user deletes multiple items in rapid succession, maintain a Map of active timers (`useRef<Map<string, NodeJS.Timeout>>(new Map())`) so each item tracks its own independent 5-second countdown.
+- **Network Failures on Delayed Commit:**
+  If the network fails when the timer eventually fires, catching the rejection and filtering the ID out of `deletedIds` restores the item to the screen while showing an error alert.

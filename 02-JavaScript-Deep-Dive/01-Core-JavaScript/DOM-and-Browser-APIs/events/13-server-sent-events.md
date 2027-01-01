@@ -65,7 +65,7 @@ In your React application, you'll need to establish a connection to the SSE endp
 
 Here’s an example of how to handle SSE in a React component:
 
-```jsx
+```js
 // SSEComponent.js
 import React, { useEffect, useState } from "react";
 

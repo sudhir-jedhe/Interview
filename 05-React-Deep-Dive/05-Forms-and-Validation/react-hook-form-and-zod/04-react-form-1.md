@@ -8,7 +8,7 @@ It combines **React Hook Form** (uncontrolled performance & scalable state) with
 
 This wrapper handles **labels, inputs, error messages, and ARIA attributes** cleanly. Placing `aria-invalid` and `aria-describedby` here ensures every field in your app is screen-reader accessible out of the box.
 
-```tsx
+```js
 import React, { useId } from 'react';
 
 interface FormFieldProps {
@@ -70,46 +70,45 @@ export function FormField({ label, error, hint, children }: FormFieldProps) {
 Using **Zod**, we define strict validation rules. Real-time validation, string trimming, and cross-field matches (e.g., password confirmation) are declared declaratively outside component render cycles.
 
 ```typescript
-import { z } from 'zod';
+import { z } from "zod";
 
 export const userRegistrationSchema = z
   .object({
     fullName: z
       .string()
       .trim()
-      .min(2, 'Full name must be at least 2 characters')
-      .max(50, 'Full name cannot exceed 50 characters'),
+      .min(2, "Full name must be at least 2 characters")
+      .max(50, "Full name cannot exceed 50 characters"),
 
     email: z
       .string()
       .trim()
-      .min(1, 'Email is required')
-      .email('Please enter a valid email address'),
+      .min(1, "Email is required")
+      .email("Please enter a valid email address"),
 
-    role: z.enum(['developer', 'designer', 'manager', 'other'], {
-      errorMap: () => ({ message: 'Please select a valid role' }),
+    role: z.enum(["developer", "designer", "manager", "other"], {
+      errorMap: () => ({ message: "Please select a valid role" }),
     }),
 
     password: z
       .string()
-      .min(8, 'Password must be at least 8 characters')
-      .regex(/[A-Z]/, 'Must contain at least one uppercase letter')
-      .regex(/[0-9]/, 'Must contain at least one number'),
+      .min(8, "Password must be at least 8 characters")
+      .regex(/[A-Z]/, "Must contain at least one uppercase letter")
+      .regex(/[0-9]/, "Must contain at least one number"),
 
-    confirmPassword: z.string().min(1, 'Please confirm your password'),
+    confirmPassword: z.string().min(1, "Please confirm your password"),
 
     termsAccepted: z.boolean().refine((val) => val === true, {
-      message: 'You must accept the terms to proceed',
+      message: "You must accept the terms to proceed",
     }),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword'], // Attach error to confirmPassword field
+    message: "Passwords do not match",
+    path: ["confirmPassword"], // Attach error to confirmPassword field
   });
 
 // Single Source of Truth TypeScript Type
 export type UserRegistrationFormData = z.infer<typeof userRegistrationSchema>;
-
 ```
 
 ---
@@ -118,7 +117,7 @@ export type UserRegistrationFormData = z.infer<typeof userRegistrationSchema>;
 
 By setting `mode: 'onChange'` inside `useForm`, validation triggers in **real-time as the user types**. The submit button automatically disables until all fields pass validation (`!isValid`) or while a submission is in flight (`isSubmitting`).
 
-```tsx
+```js
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -290,10 +289,10 @@ export function RegistrationForm() {
 ## Architectural Breakdown of the 6 Features
 
 | Requirement                       | Implementation Detail                                                                                                                           |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --- | -------- | --- | --------------- |
 | **1. Multiple Input Fields**      | Demonstrates text, email, password, dropdown select, and checkbox fields bound seamlessly in one form state.                                    |
 | **2. Real-time Validation**       | `useForm({ mode: 'onChange' })` re-runs Zod checks instantly on every keystroke/touch without blocking the UI thread.                           |
-| **3. Disable Submit Until Valid** | Driven by React Hook Form's `isValid` & `isDirty` state flags: `disabled={!isDirty                                                              |  | !isValid |  | isSubmitting}`. |
+| **3. Disable Submit Until Valid** | Driven by React Hook Form's `isValid` & `isDirty` state flags: `disabled={!isDirty                                                              |     | !isValid |     | isSubmitting}`. |
 | **4. Reusable Architecture**      | `FormField` uses the render-prop pattern to inject dynamic `id`, `aria-invalid`, and `aria-describedby` props into any child input element.     |
 | **5. Accessibility (A11y)**       | Direct label-to-input binding (`htmlFor`/`id`), error notifications via `role="alert"`, and explicit `aria-invalid` / `aria-describedby` links. |
 | **6. Scalable for Large Forms**   | React Hook Form uses **uncontrolled inputs under the hood**, avoiding main-thread keystroke re-renders across parent containers.                |

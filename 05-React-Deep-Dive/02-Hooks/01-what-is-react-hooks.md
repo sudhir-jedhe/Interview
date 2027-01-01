@@ -31,7 +31,7 @@ To ensure React can reliably preserve state between multiple hook calls on every
 
 ### Quick Example: State and Lifecycle Hook
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 export default function Counter() {
@@ -61,13 +61,13 @@ These hooks manage component memory and local data that changes over time.
 
 - **`useState`**: Declares a state variable and a setter function to update it. Triggers a re-render when the state changes.
 
-```jsx
+```js
 const [count, setCount] = useState(0);
 ```
 
 - **`useReducer`**: An alternative to `useState` for complex state logic involving multiple sub-values or state transitions driven by specific actions (similar to Redux).
 
-```jsx
+```js
 const [state, dispatch] = reducer(reducerFunction, initialState);
 ```
 
@@ -79,7 +79,7 @@ These hooks allow you to read and subscribe to React Context without wrapping yo
 
 - **`useContext`**: Accepts a context object (created by `React.createContext`) and returns the current context value, enabling seamless prop-drilling bypass.
 
-```jsx
+```js
 const theme = useContext(ThemeContext);
 ```
 
@@ -91,7 +91,7 @@ Ref hooks let you hold onto values that don't trigger a re-render when changed, 
 
 - **`useRef`**: Returns a mutable object with a `.current` property. Commonly used to access DOM elements directly or store mutable instance variables.
 
-```jsx
+```js
 const inputRef = useRef(null);
 // Usage: inputRef.current.focus();
 ```
@@ -106,7 +106,7 @@ These hooks handle side effects (like data fetching, manual DOM manipulation, su
 
 - **`useEffect`**: Runs a side-effect after the component renders. You can control _when_ it runs using the dependency array.
 
-```jsx
+```js
 useEffect(() => {
   // Effect logic here
   return () => {
@@ -126,13 +126,13 @@ These hooks help optimize performance by caching values or skipping unnecessary 
 
 - **`useMemo`**: Caches the **result** of an expensive calculation between re-renders.
 
-```jsx
+```js
 const cachedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
 ```
 
 - **`useCallback`**: Caches a **function definition** between re-renders, preventing child components from re-rendering unnecessarily when passed down as props.
 
-```jsx
+```js
 const memoizedCallback = useCallback(() => {
   doSomething(a, b);
 }, [a, b]);
@@ -141,7 +141,7 @@ const memoizedCallback = useCallback(() => {
 - **`useDeferredValue`**: Lets you defer updating a non-urgent part of the UI to keep critical typing/animations smooth.
 - **`useTransition`**: Lets you update state without blocking the UI, marking updates as non-urgent transitions.
 
-```jsx
+```js
 const [isPending, startTransition] = useTransition();
 ```
 

@@ -25,15 +25,11 @@ CSS Modules allow us to write CSS in separate `.module.css` files. Class names a
 
 `Button.jsx`
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button() {
-  return (
-    <button className={styles.button}>
-      Submit
-    </button>
-  );
+  return <button className={styles.button}>Submit</button>;
 }
 
 export default Button;
@@ -94,8 +90,7 @@ export default Button;
 
 ```javascript
 const Button = styled.button`
-  background-color: ${(props) =>
-    props.primary ? "blue" : "gray"};
+  background-color: ${(props) => (props.primary ? "blue" : "gray")};
 
   color: white;
   padding: 10px 20px;
@@ -179,8 +174,8 @@ const theme = {
   colors: {
     primary: "#0052cc",
     success: "#008000",
-    danger: "#cc0000"
-  }
+    danger: "#cc0000",
+  },
 };
 
 function App() {
@@ -228,15 +223,11 @@ Example:
 }
 ```
 
-```jsx
+```js
 import styles from "./UserCard.module.css";
 
 function UserCard({ user }) {
-  return (
-    <div className={styles.card}>
-      {user.name}
-    </div>
-  );
+  return <div className={styles.card}>{user.name}</div>;
 }
 ```
 
@@ -309,7 +300,7 @@ Each card contains:
 
 ### **CSS Modules approach**
 
-```jsx
+```js
 import styles from "./Customer.module.css";
 
 function Customer({ customer }) {
@@ -317,9 +308,7 @@ function Customer({ customer }) {
     <div className={styles.card}>
       <h3>{customer.name}</h3>
 
-      <span className={styles.status}>
-        {customer.status}
-      </span>
+      <span className={styles.status}>{customer.status}</span>
     </div>
   );
 }
@@ -338,8 +327,7 @@ const Card = styled.div`
 `;
 
 const Status = styled.span`
-  color: ${(props) =>
-    props.active ? "green" : "red"};
+  color: ${(props) => (props.active ? "green" : "red")};
 `;
 
 function Customer({ customer }) {
@@ -347,9 +335,7 @@ function Customer({ customer }) {
     <Card>
       <h3>{customer.name}</h3>
 
-      <Status active={customer.active}>
-        {customer.status}
-      </Status>
+      <Status active={customer.active}>{customer.status}</Status>
     </Card>
   );
 }
@@ -379,10 +365,7 @@ Use predefined variants:
 
 ```javascript
 const Card = styled.div`
-  background: ${(props) =>
-    props.variant === "success"
-      ? "green"
-      : "gray"};
+  background: ${(props) => (props.variant === "success" ? "green" : "gray")};
 `;
 ```
 
@@ -390,11 +373,8 @@ const Card = styled.div`
 
 For frequently changing state, consider CSS classes or data attributes rather than generating a different style for every value.
 
-```jsx
-<div
-  className={styles.card}
-  data-status={customer.status}
->
+```js
+<div className={styles.card} data-status={customer.status}>
   {customer.name}
 </div>
 ```
@@ -442,7 +422,7 @@ Only render the visible rows and a small overscan region.
 
 My recommendation
 
- CSS Modules for large, static and highly repeated component collections.
+CSS Modules for large, static and highly repeated component collections.
 
 | Requirement                             | Preferred approach                  |
 | --------------------------------------- | ----------------------------------- |

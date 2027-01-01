@@ -4,9 +4,9 @@ Given how many layers are involved, most real-world "why is my data stale" or "w
 
 **Forgetting that `fetch()` defaults to cached, not fresh.** Developers coming from a plain `fetch()`/Express background often assume every network call is naturally "live" — in the App Router, the opposite is true by default. A `fetch()` with no options caches indefinitely (Data Cache) and can make its route static (Full Route Cache). If you need per-request freshness and don't add `cache: 'no-store'` or a short `revalidate`, you'll see stale data silently, often not noticed until a demo where someone updates data and the change doesn't show up.
 
-```tsx
+```js
 // Silently cached forever — likely NOT what was intended for live inventory
-const res = await fetch('https://api.example.com/inventory')
+const res = await fetch("https://api.example.com/inventory");
 ```
 
 **Mixing dynamic functions with static assumptions.** As covered in the rendering-strategies topic, using `cookies()`/`headers()` anywhere in a route's render path forces the whole route dynamic — a `revalidate` export elsewhere in the same file has no effect once that happens. This is a frequent source of confusion: someone sets `revalidate = 60` expecting ISR, not realizing a nearby `cookies()` call already opted the whole route out of caching.
@@ -19,7 +19,7 @@ const res = await fetch('https://api.example.com/inventory')
 
 **Diagnosing a stale-data bug — a practical checklist:**
 
-1. Is any dynamic function (`cookies()`, `headers()`) present anywhere in this route's Server Component tree? If so, the route is dynamic — "staleness" here likely means the *external* API/DB itself is returning old data, not a Next.js caching issue.
+1. Is any dynamic function (`cookies()`, `headers()`) present anywhere in this route's Server Component tree? If so, the route is dynamic — "staleness" here likely means the _external_ API/DB itself is returning old data, not a Next.js caching issue.
 2. What's the `cache`/`next.revalidate` option on the specific `fetch()` in question? No options means `force-cache` (indefinite).
 3. Is there a route-level `export const revalidate`? Does it conflict with a per-fetch option?
 4. After the data-changing action, is `revalidatePath`/`revalidateTag` being called, with a tag/path that actually matches what's cached?

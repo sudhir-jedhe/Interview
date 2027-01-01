@@ -1,20 +1,22 @@
 # Output: Is `dispatch` from `useDispatch` a stable reference across renders?
 
-```jsx
+```js
 function Counter() {
   const dispatch = useDispatch();
   const renderCount = useRef(0);
   renderCount.current += 1;
 
   useEffect(() => {
-    console.log('effect ran, render #', renderCount.current);
+    console.log("effect ran, render #", renderCount.current);
   }, [dispatch]);
 
   const [, forceRerender] = useState(0);
 
   return (
     <div>
-      <button onClick={() => forceRerender((n) => n + 1)}>Force re-render</button>
+      <button onClick={() => forceRerender((n) => n + 1)}>
+        Force re-render
+      </button>
     </div>
   );
 }

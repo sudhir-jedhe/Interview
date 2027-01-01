@@ -16,7 +16,7 @@ Here is a complete, production-ready guide and zero-dependency implementation of
 
 This component handles **sizes**, **custom colors**, **label placement** (`start`, `end`, `top`, `bottom`), **controlled/uncontrolled modes**, and **full WAI-ARIA switch accessibility**.
 
-```tsx
+```js
 // components/Switch.tsx
 import React, { useId } from 'react';
 
@@ -218,7 +218,7 @@ export const Switch: React.FC<SwitchProps> = ({
 
 A `FormGroup` handles structured settings groups, fieldset semantics, group descriptions, error messages, and orientation (vertical vs. horizontal inline).
 
-```tsx
+```js
 // components/FormGroup.tsx
 import React from 'react';
 
@@ -295,7 +295,7 @@ export const FormGroup: React.FC<FormGroupProps> = ({
 
 ### 3. Custom Themed Switches (iOS Style, Dark/Light Mode Theme Toggle)
 
-```tsx
+```js
 // components/ThemedSwitches.tsx
 import React from 'react';
 import { Switch } from './Switch';
@@ -354,7 +354,7 @@ export const IOSSwitch: React.FC<{ label: string; checked: boolean; onChange: (e
 
 This showcase demonstrates every feature: **Basic, Controlled, Sizes, Colors, Label Placements, FormGroups, and Loading States**.
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { Switch } from './components/Switch';
@@ -537,20 +537,20 @@ const titleStyle: React.CSSProperties = {
 
 1. **Semantic HTML & Screen Readers:**
 
-* Uses a native `<input type="checkbox" role="switch" />`.
-* Screen readers announce it as *"switch, on/off"* rather than a generic checkbox.
-* `aria-checked` mirrors the current boolean state.
+- Uses a native `<input type="checkbox" role="switch" />`.
+- Screen readers announce it as _"switch, on/off"_ rather than a generic checkbox.
+- `aria-checked` mirrors the current boolean state.
 
 1. **Accessible Label Association:**
 
-* Wrapping in a `<label>` or pairing with `htmlFor={inputId}` ensures clicking the label toggles the switch.
-* `aria-describedby` links helper/description text directly to the switch input.
+- Wrapping in a `<label>` or pairing with `htmlFor={inputId}` ensures clicking the label toggles the switch.
+- `aria-describedby` links helper/description text directly to the switch input.
 
 1. **Keyboard Controls:**
 
-* Standard `Tab` key brings visible focus to the switch track via `:focus-visible` outline.
-* `Space` or `Enter` toggles the switch.
+- Standard `Tab` key brings visible focus to the switch track via `:focus-visible` outline.
+- `Space` or `Enter` toggles the switch.
 
 1. **Target Size & Reduced Motion:**
 
-* Target padding guarantees a touch target that complies with WCAG standards ($\ge 44 \times 44\text{px}$ on touch surfaces).
+- Target padding guarantees a touch target that complies with WCAG standards ($\ge 44 \times 44\text{px}$ on touch surfaces).

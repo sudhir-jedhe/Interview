@@ -8,8 +8,8 @@ It lets you extract **non-reactive logic** into a dedicated event function that 
 
 In standard React:
 
-* **Reactive values** (props, state, and variables derived from them) change over time and are part of the data flow.
-* **Effects synchronize** with these reactive values. If you use a reactive value inside an effect, the linter forces you to declare it as a dependency, causing the effect to re-execute whenever that value changes.
+- **Reactive values** (props, state, and variables derived from them) change over time and are part of the data flow.
+- **Effects synchronize** with these reactive values. If you use a reactive value inside an effect, the linter forces you to declare it as a dependency, causing the effect to re-execute whenever that value changes.
 
 However, sometimes an effect needs to run in response to **one specific trigger**, but needs to read **another changing value** solely as metadata (like analytics, notification preferences, or current themes).
 
@@ -21,20 +21,19 @@ Consider a chat component that connects to a room and shows a notification using
 
 #### Without `useEffectEvent` (The Flawed Approaches)
 
-```tsx
+```js
 function ChatRoom({ roomId, theme }) {
   // ❌ Problem 1: `theme` in dependencies causes re-connection on every theme toggle!
   useEffect(() => {
     const connection = createConnection(roomId);
-    connection.on('connected', () => {
-      showNotification('Connected!', theme);
+    connection.on("connected", () => {
+      showNotification("Connected!", theme);
     });
     connection.connect();
 
     return () => connection.disconnect();
   }, [roomId, theme]); // 👈 Changing theme drops & reconnects WebSocket!
 }
-
 ```
 
 If you omit `theme` to prevent reconnections, the linter warns you, and you risk a **stale closure** (reading an outdated `theme` value).
@@ -45,20 +44,20 @@ If you omit `theme` to prevent reconnections, the linter warns you, and you risk
 
 `useEffectEvent` separates the **reactive synchronization trigger** (`roomId`) from the **non-reactive side-effect logic** (`theme`).
 
-```tsx
-import { useEffect, useEffectEvent } from 'react';
+```js
+import { useEffect, useEffectEvent } from "react";
 
 function ChatRoom({ roomId, theme }) {
   // 1. Extract non-reactive logic into an Effect Event
   const onConnected = useEffectEvent(() => {
-    showNotification('Connected!', theme); // Always reads the latest `theme`
+    showNotification("Connected!", theme); // Always reads the latest `theme`
   });
 
   // 2. The Effect only synchronizes with `roomId`
   useEffect(() => {
     const connection = createConnection(roomId);
 
-    connection.on('connected', () => {
+    connection.on("connected", () => {
       onConnected(); // Call the Effect Event here
     });
 
@@ -67,7 +66,6 @@ function ChatRoom({ roomId, theme }) {
     return () => connection.disconnect();
   }, [roomId]); // 👈 Only re-runs when `roomId` changes, NOT when `theme` changes!
 }
-
 ```
 
 ---
@@ -93,10 +91,10 @@ function ChatRoom({ roomId, theme }) {
 
 To maintain predictability and prevent race conditions, React enforces strict usage constraints:
 
-* **Call only inside `useEffect`:** You cannot call an Effect Event during rendering, in event handlers (like `onClick`), or pass it to other components as a prop.
-* **Do not pass around:** Treat Effect Events as private, internal helpers for the specific component's effects.
+- **Call only inside `useEffect`:** You cannot call an Effect Event during rendering, in event handlers (like `onClick`), or pass it to other components as a prop.
+- **Do not pass around:** Treat Effect Events as private, internal helpers for the specific component's effects.
 
-```tsx
+```js
 function Form({ onSubmit }) {
   const onSave = useEffectEvent(() => {
     onSubmit();
@@ -116,7 +114,6 @@ function Form({ onSubmit }) {
     return () => clearTimeout(timer);
   }, []);
 }
-
 ```
 
 ---
@@ -130,7 +127,7 @@ function Form({ onSubmit }) {
 | **`useCallback`**    | Memoizing functions passed as props to children.                   | **Yes** (Its own deps)       | Only if in deps         |
 | **`useRef` Hack**    | Storing mutable values across renders.                             | **No**                       | Yes (Manual `.current`) |
 
- Your explanation is largely correct and is a good senior-level React interview answer. However, there are **3 important technical clarifications** worth knowing.
+Your explanation is largely correct and is a good senior-level React interview answer. However, there are **3 important technical clarifications** worth knowing.
 
 ## **1. Important clarification: **`useEffectEvent`** is not a stable function reference**
 
@@ -150,7 +147,7 @@ You correctly mentioned this restriction.
 
 For example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -159,17 +156,13 @@ function Counter() {
   });
 
   // ❌ Don't use as a regular event handler
-  return (
-    <button onClick={logCount}>
-      Log Count
-    </button>
-  );
+  return <button onClick={logCount}>Log Count</button>;
 }
 ```
 
 Instead, use it from an Effect-managed callback:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -207,8 +200,8 @@ The important question is:
 
 **Does changing this value require synchronizing the external system again, or do I just need its latest value when something happens?**
 
-* If synchronization is required, use an effect dependency.
-* If you only need its latest value inside effect-triggered logic, consider `useEffectEvent`.
+- If synchronization is required, use an effect dependency.
+- If you only need its latest value inside effect-triggered logic, consider `useEffectEvent`.
 
 ## **4. Senior React interview: **`useEffectEvent`** vs **`useCallback`** vs **`useRef`
 

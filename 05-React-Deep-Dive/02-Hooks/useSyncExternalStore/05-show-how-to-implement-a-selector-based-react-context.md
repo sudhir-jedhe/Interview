@@ -39,7 +39,6 @@ export function createStore<T>(initialState: T): Store<T> {
     },
   };
 }
-
 ```
 
 ---
@@ -102,33 +101,34 @@ export function useStoreSelector<Selected>(
 
 Each consuming component re-renders **only** when its specific selector output changes by reference (`Object.is`).
 
-```tsx
+```js
 // CounterDisplay.tsx
 export function CounterDisplay() {
   // Subscribes ONLY to state.count
   const [count, setState] = useStoreSelector((state) => state.count);
 
-  console.log('CounterDisplay rendered');
+  console.log("CounterDisplay rendered");
 
   return (
     <div>
       <h3>Count: {count}</h3>
-      <button onClick={() => setState((prev) => ({ ...prev, count: prev.count + 1 }))}>
+      <button
+        onClick={() => setState((prev) => ({ ...prev, count: prev.count + 1 }))}
+      >
         Increment Count
       </button>
     </div>
   );
 }
-
 ```
 
-```tsx
+```js
 // TextInputDisplay.tsx
 export function TextInputDisplay() {
   // Subscribes ONLY to state.text
   const [text, setState] = useStoreSelector((state) => state.text);
 
-  console.log('TextInputDisplay rendered');
+  console.log("TextInputDisplay rendered");
 
   return (
     <div>
@@ -136,18 +136,19 @@ export function TextInputDisplay() {
       <input
         type="text"
         value={text}
-        onChange={(e) => setState((prev) => ({ ...prev, text: e.target.value }))}
+        onChange={(e) =>
+          setState((prev) => ({ ...prev, text: e.target.value }))
+        }
       />
     </div>
   );
 }
-
 ```
 
 ---
 
 **How This Eliminates Unnecessary Re-renders**
 
-* **Context Value Never Changes:** The `StoreContext.Provider` value is the stable `store` object reference, so the Context mechanism itself never triggers consumer re-renders.
-* **Granular Fiber Updates:** When `setState` fires, `useSyncExternalStore` evaluates the component's `selector(store.getState())`. If the selected slice is strictly equal (`===`) to the previous snapshot, React skips rendering that component entirely.
-* Typing into `TextInputDisplay` re-renders **only** `TextInputDisplay`; `CounterDisplay` does not re-render at all.
+- **Context Value Never Changes:** The `StoreContext.Provider` value is the stable `store` object reference, so the Context mechanism itself never triggers consumer re-renders.
+- **Granular Fiber Updates:** When `setState` fires, `useSyncExternalStore` evaluates the component's `selector(store.getState())`. If the selected slice is strictly equal (`===`) to the previous snapshot, React skips rendering that component entirely.
+- Typing into `TextInputDisplay` re-renders **only** `TextInputDisplay`; `CounterDisplay` does not re-render at all.

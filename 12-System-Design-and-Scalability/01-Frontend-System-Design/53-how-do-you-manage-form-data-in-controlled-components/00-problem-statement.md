@@ -10,21 +10,21 @@ React state becomes the single source of truth for the form data.
 
 ## **1. Basic example using useState**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function LoginForm() {
   const [formData, setFormData] = useState({
     username: "",
-    password: ""
+    password: "",
   });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
 
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -87,15 +87,15 @@ const [formData, setFormData] = useState({
   name: "",
   email: "",
   phone: "",
-  city: ""
+  city: "",
 });
 
 const handleChange = (e) => {
   const { name, value } = e.target;
 
-  setFormData(prev => ({
+  setFormData((prev) => ({
     ...prev,
-    [name]: value
+    [name]: value,
   }));
 };
 ```
@@ -205,16 +205,11 @@ Updating state triggers a re-render of the component that owns that state.
 
 **Example:**
 
-```jsx
+```js
 function LoginForm() {
   const [email, setEmail] = useState("");
 
-  return (
-    <input
-      value={email}
-      onChange={(e) => setEmail(e.target.value)}
-    />
-  );
+  return <input value={email} onChange={(e) => setEmail(e.target.value)} />;
 }
 ```
 
@@ -264,16 +259,16 @@ For large forms, I focus on reducing unnecessary renders, optimizing validation,
 
 ### **Example using React Hook Form**
 
-```jsx
+```js
 import { useForm } from "react-hook-form";
 
 function LoanApplication() {
   const {
     register,
     handleSubmit,
-    formState: { errors }
+    formState: { errors },
   } = useForm({
-    mode: "onBlur"
+    mode: "onBlur",
   });
 
   const onSubmit = (data) => {
@@ -284,17 +279,15 @@ function LoanApplication() {
     <form onSubmit={handleSubmit(onSubmit)}>
       <input
         {...register("customerName", {
-          required: "Name is required"
+          required: "Name is required",
         })}
       />
 
-      {errors.customerName && (
-        <p>{errors.customerName.message}</p>
-      )}
+      {errors.customerName && <p>{errors.customerName.message}</p>}
 
       <input
         {...register("email", {
-          required: "Email is required"
+          required: "Email is required",
         })}
       />
 
@@ -342,7 +335,7 @@ When the parent dropdown changes, I reset the child dropdown and load the releva
 
 ### **Example: Country and State dropdown**
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 function LocationForm() {
@@ -359,9 +352,7 @@ function LocationForm() {
     }
 
     const fetchStates = async () => {
-      const response = await fetch(
-        `/api/states?country=${country}`
-      );
+      const response = await fetch(`/api/states?country=${country}`);
 
       const data = await response.json();
       setStates(data);
@@ -372,10 +363,7 @@ function LocationForm() {
 
   return (
     <>
-      <select
-        value={country}
-        onChange={(e) => setCountry(e.target.value)}
-      >
+      <select value={country} onChange={(e) => setCountry(e.target.value)}>
         <option value="">Select Country</option>
         <option value="IN">India</option>
         <option value="US">USA</option>
@@ -388,7 +376,7 @@ function LocationForm() {
       >
         <option value="">Select State</option>
 
-        {states.map(item => (
+        {states.map((item) => (
           <option key={item.id} value={item.id}>
             {item.name}
           </option>
@@ -435,69 +423,54 @@ In React, we can manage dynamic fields using arrays in state.
 
 ### **Example using useState**
 
-```jsx
+```js
 import { useState } from "react";
 
 function BeneficiaryForm() {
   const [beneficiaries, setBeneficiaries] = useState([
-    { id: 1, name: "", accountNumber: "" }
+    { id: 1, name: "", accountNumber: "" },
   ]);
 
   const addBeneficiary = () => {
-    setBeneficiaries(prev => [
+    setBeneficiaries((prev) => [
       ...prev,
       {
         id: crypto.randomUUID(),
         name: "",
-        accountNumber: ""
-      }
+        accountNumber: "",
+      },
     ]);
   };
 
   const removeBeneficiary = (id) => {
-    setBeneficiaries(prev =>
-      prev.filter(item => item.id !== id)
-    );
+    setBeneficiaries((prev) => prev.filter((item) => item.id !== id));
   };
 
   const handleChange = (id, field, value) => {
-    setBeneficiaries(prev =>
-      prev.map(item =>
-        item.id === id
-          ? { ...item, [field]: value }
-          : item
-      )
+    setBeneficiaries((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, [field]: value } : item)),
     );
   };
 
   return (
     <>
-      {beneficiaries.map(item => (
+      {beneficiaries.map((item) => (
         <div key={item.id}>
           <input
             value={item.name}
             placeholder="Beneficiary Name"
-            onChange={e =>
-              handleChange(item.id, "name", e.target.value)
-            }
+            onChange={(e) => handleChange(item.id, "name", e.target.value)}
           />
 
           <input
             value={item.accountNumber}
             placeholder="Account Number"
-            onChange={e =>
-              handleChange(
-                item.id,
-                "accountNumber",
-                e.target.value
-              )
+            onChange={(e) =>
+              handleChange(item.id, "accountNumber", e.target.value)
             }
           />
 
-          <button
-            type="button"
-            onClick={() => removeBeneficiary(item.id)}
-          >
+          <button type="button" onClick={() => removeBeneficiary(item.id)}>
             Remove
           </button>
         </div>
@@ -515,21 +488,19 @@ function BeneficiaryForm() {
 
 For complex dynamic forms, `useFieldArray` is a useful approach.
 
-```jsx
+```js
 import { useForm, useFieldArray } from "react-hook-form";
 
 function BeneficiaryForm() {
   const { control, register, handleSubmit } = useForm({
     defaultValues: {
-      beneficiaries: [
-        { name: "", accountNumber: "" }
-      ]
-    }
+      beneficiaries: [{ name: "", accountNumber: "" }],
+    },
   });
 
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "beneficiaries"
+    name: "beneficiaries",
   });
 
   return (
@@ -542,16 +513,11 @@ function BeneficiaryForm() {
           />
 
           <input
-            {...register(
-              `beneficiaries.${index}.accountNumber`
-            )}
+            {...register(`beneficiaries.${index}.accountNumber`)}
             placeholder="Account Number"
           />
 
-          <button
-            type="button"
-            onClick={() => remove(index)}
-          >
+          <button type="button" onClick={() => remove(index)}>
             Remove
           </button>
         </div>
@@ -559,10 +525,12 @@ function BeneficiaryForm() {
 
       <button
         type="button"
-        onClick={() => append({
-          name: "",
-          accountNumber: ""
-        })}
+        onClick={() =>
+          append({
+            name: "",
+            accountNumber: "",
+          })
+        }
       >
         Add Beneficiary
       </button>
@@ -593,16 +561,16 @@ It supports:
 
 ### **Example**
 
-```jsx
+```js
 import { useForm } from "react-hook-form";
 
 function RegistrationForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting }
+    formState: { errors, isSubmitting },
   } = useForm({
-    mode: "onBlur"
+    mode: "onBlur",
   });
 
   const onSubmit = async (data) => {
@@ -616,15 +584,13 @@ function RegistrationForm() {
           required: "Email is required",
           pattern: {
             value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-            message: "Invalid email address"
-          }
+            message: "Invalid email address",
+          },
         })}
         placeholder="Email"
       />
 
-      {errors.email && (
-        <p>{errors.email.message}</p>
-      )}
+      {errors.email && <p>{errors.email.message}</p>}
 
       <input
         type="password"
@@ -632,15 +598,13 @@ function RegistrationForm() {
           required: "Password is required",
           minLength: {
             value: 8,
-            message: "Minimum 8 characters required"
-          }
+            message: "Minimum 8 characters required",
+          },
         })}
         placeholder="Password"
       />
 
-      {errors.password && (
-        <p>{errors.password.message}</p>
-      )}
+      {errors.password && <p>{errors.password.message}</p>}
 
       <button disabled={isSubmitting}>
         {isSubmitting ? "Submitting..." : "Register"}
@@ -671,11 +635,11 @@ import { useForm } from "react-hook-form";
 
 const schema = z.object({
   email: z.string().email(),
-  amount: z.number().positive()
+  amount: z.number().positive(),
 });
 
 const { register, handleSubmit } = useForm({
-  resolver: zodResolver(schema)
+  resolver: zodResolver(schema),
 });
 ```
 
@@ -700,16 +664,11 @@ Both are used to provide initial or displayed values to form inputs, but their b
 
 ### **Using value – Controlled component**
 
-```jsx
+```js
 function NameInput() {
   const [name, setName] = useState("Sudhir");
 
-  return (
-    <input
-      value={name}
-      onChange={(e) => setName(e.target.value)}
-    />
-  );
+  return <input value={name} onChange={(e) => setName(e.target.value)} />;
 }
 ```
 
@@ -719,9 +678,7 @@ React controls the input value.
 
 ```javascript
 function NameInput() {
-  return (
-    <input defaultValue="Sudhir" />
-  );
+  return <input defaultValue="Sudhir" />;
 }
 ```
 
@@ -744,4 +701,3 @@ Changing `defaultValue` does not automatically update the current value of an un
 When users type in a search field, calling an API on every keystroke can create unnecessary network requests.
 
 I generally use **debouncing**, request cancellation, and caching.
-

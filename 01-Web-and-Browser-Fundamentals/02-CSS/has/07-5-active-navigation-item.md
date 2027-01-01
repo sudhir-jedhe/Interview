@@ -2,13 +2,10 @@
 
 ### React
 
-```jsx
+```js
 <nav>
   <a href="/">Home</a>
-  <a
-    href="/">
-    About
-  </a>
+  <a href="/">About</a>
 </nav>
 ```
 
@@ -16,10 +13,8 @@
 
 ```css
 nav:has(.active) {
-  border-bottom:
-    3px solid blue;
+  border-bottom: 3px solid blue;
 }
 ```
 
-***
-
+---

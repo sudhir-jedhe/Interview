@@ -77,7 +77,7 @@ How quickly the page responds to user interactions such as:
 
 User clicks:
 
-```jsx
+```js
 <button onClick={handleCheckout}>Checkout</button>
 ```
 
@@ -162,13 +162,13 @@ Good: < 800 ms
 
 React projects created with Create React App traditionally included:
 
-```jsx
+```js
 reportWebVitals();
 ```
 
 Example:
 
-```jsx
+```js
 import reportWebVitals from "./reportWebVitals";
 
 reportWebVitals(console.log);
@@ -293,7 +293,7 @@ CLS measures unexpected layout movements during page loading.
 
 Example:
 
-```jsx
+```js
 const Dashboard = React.lazy(() => import("./Dashboard"));
 ```
 
@@ -327,7 +327,7 @@ When:
 
 > **Answer:**
 
-```jsx
+```js
 export default React.memo(UserCard);
 ```
 
@@ -377,7 +377,7 @@ You fetch 10,000 records and render them in a table. Scrolling becomes sluggish.
 
 Use virtualization libraries:
 
-```jsx
+```js
 react - window;
 react - virtualized;
 ```
@@ -390,13 +390,13 @@ A search box updates a large product list on every keystroke. Typing feels delay
 
 > **Answer:**
 
-```jsx
+```js
 const deferredValue = useDeferredValue(searchTerm);
 ```
 
 or
 
-```jsx
+```js
 startTransition(() => {
   setSearch(term);
 });
@@ -425,7 +425,7 @@ LCP better reflects actual user experience.
 
 Using the `web-vitals` package:
 
-```jsx
+```js
 import { onLCP, onCLS, onINP } from "web-vitals";
 
 onLCP(console.log);
@@ -516,7 +516,7 @@ What improvements would you suggest?
 
 Send metrics to analytics:
 
-```jsx
+```js
 onLCP((metric) => {
   sendToAnalytics(metric);
 });
@@ -530,4 +530,3 @@ Common tools:
 - [Sentry Performance](https://sentry.io/product/performance-monitoring/?utm_source=chatgpt.com)
 
 These scenario-based questions are commonly asked in React interviews for developers with 3–10+ years of experience because they test both React optimization skills and real-world performance troubleshooting.
-

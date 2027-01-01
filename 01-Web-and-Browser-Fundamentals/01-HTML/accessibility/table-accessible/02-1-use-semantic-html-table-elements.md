@@ -2,7 +2,7 @@
 
 ✅ Good
 
-```jsx
+```js
 <table>
   <thead>
     <tr>
@@ -22,7 +22,7 @@
 
 ❌ Bad
 
-```jsx
+```js
 <div className="table">
   <div className="row">
     <div>Name</div>
@@ -37,5 +37,4 @@ tabletheadtbodytrthtd![Visualization](../../../../Assets/images/extracted/02-1-u
 
 automatically.
 
-***
-
+---

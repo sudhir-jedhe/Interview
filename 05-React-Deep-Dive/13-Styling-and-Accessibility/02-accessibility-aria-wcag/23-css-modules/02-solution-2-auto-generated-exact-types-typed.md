@@ -13,7 +13,6 @@ This generates a `.module.css.d.ts` file alongside every `.module.css` file:
 // Button.module.css.d.ts (auto-generated)
 export const button: string;
 export const danger: string;
-
 ```
 
 ---
@@ -44,7 +43,7 @@ Both solutions execute at **zero runtime cost** and extract static CSS at build 
 
 ## High-Level Paradigm Comparison
 
-```jsx
+```js
 CSS Modules (Scoped Standard CSS)
   JSX/TSX Component <-------- Imports --------> Button.module.css
   <button className={styles.primary}>           .primary {
@@ -64,17 +63,17 @@ Tailwind CSS (Utility-First Atomic Engine)
 
 ### CSS Modules
 
-* **Mental Context-Switching:** You maintain two files per component (`Button.tsx` and `Button.module.css`). You must switch files to adjust padding, change colors, or modify hover states.
-* **Familiar Syntax:** Uses standard CSS, SCSS, or PostCSS syntax. Developers don't need to learn a framework-specific utility vocabulary or class name shorthand.
-* **Naming Fatigue:** You must invent class names for every wrapper, container, and text node (`.buttonWrapper`, `.buttonContent`, `.iconContainer`).
-* **Tooling:** Requires ambient declaration setup (`*.module.css.d.ts`) to get TypeScript autocompletion for class names.
+- **Mental Context-Switching:** You maintain two files per component (`Button.tsx` and `Button.module.css`). You must switch files to adjust padding, change colors, or modify hover states.
+- **Familiar Syntax:** Uses standard CSS, SCSS, or PostCSS syntax. Developers don't need to learn a framework-specific utility vocabulary or class name shorthand.
+- **Naming Fatigue:** You must invent class names for every wrapper, container, and text node (`.buttonWrapper`, `.buttonContent`, `.iconContainer`).
+- **Tooling:** Requires ambient declaration setup (`*.module.css.d.ts`) to get TypeScript autocompletion for class names.
 
 ### Tailwind CSS
 
-* **Single-File Ergonomics:** Styles live directly inside the JSX template. You adjust layout, typography, and states without leaving your component file.
-* **Strict Design Tokens Out-of-the-Box:** Tailwind enforces predefined scales for spacing (`p-4`), colors (`bg-indigo-600`), and typography (`text-sm`), eliminating arbitrary pixel guessing.
-* **Auto-completion via IDE Extensions:** The official Tailwind IntelliSense plugin provides instant inline previewing of colors, computed CSS values, and class suggestions.
-* **Initial Syntax Shock:** Long string literals inside `className="..."` can feel chaotic or visually noisy to developers new to utility CSS.
+- **Single-File Ergonomics:** Styles live directly inside the JSX template. You adjust layout, typography, and states without leaving your component file.
+- **Strict Design Tokens Out-of-the-Box:** Tailwind enforces predefined scales for spacing (`p-4`), colors (`bg-indigo-600`), and typography (`text-sm`), eliminating arbitrary pixel guessing.
+- **Auto-completion via IDE Extensions:** The official Tailwind IntelliSense plugin provides instant inline previewing of colors, computed CSS values, and class suggestions.
+- **Initial Syntax Shock:** Long string literals inside `className="..."` can feel chaotic or visually noisy to developers new to utility CSS.
 
 ---
 
@@ -82,15 +81,15 @@ Tailwind CSS (Utility-First Atomic Engine)
 
 ### CSS Modules
 
-* **Dead Code Cleanliness:** When you delete a React component (`Card.tsx`), you delete its accompanying `Card.module.css` file. Styles do not leak globally.
-* **Refactoring Risk:** Modifying CSS inside `Button.module.css` only affects `Button.tsx`. However, because CSS properties inside a selector grow organically over time, large component modules often accumulate redundant or conflicting rules.
-* **Refactoring Abstractions:** If you decide to change a site-wide button padding from `12px 24px` to `16px 24px`, you must either rely on shared CSS variables or manually update multiple `.module.css` files.
+- **Dead Code Cleanliness:** When you delete a React component (`Card.tsx`), you delete its accompanying `Card.module.css` file. Styles do not leak globally.
+- **Refactoring Risk:** Modifying CSS inside `Button.module.css` only affects `Button.tsx`. However, because CSS properties inside a selector grow organically over time, large component modules often accumulate redundant or conflicting rules.
+- **Refactoring Abstractions:** If you decide to change a site-wide button padding from `12px 24px` to `16px 24px`, you must either rely on shared CSS variables or manually update multiple `.module.css` files.
 
 ### Tailwind CSS
 
-* **No Unused CSS Creep:** Tailwind extracts classes at build time using Just-In-Time (JIT) compilation. Whether your app has 10 components or 10,000, your final CSS bundle size stays flat (~10KB-20KB compressed).
-* **Global Design System Updates:** Changing a design token (e.g., updating `primary` color in `tailwind.config.js`) updates every component across the entire codebase instantly.
-* **Refactoring via React Components:** Instead of creating CSS classes for abstraction, you build React component abstractions (`<Button variant="primary">`) to encapsulate reusable utility strings.
+- **No Unused CSS Creep:** Tailwind extracts classes at build time using Just-In-Time (JIT) compilation. Whether your app has 10 components or 10,000, your final CSS bundle size stays flat (~10KB-20KB compressed).
+- **Global Design System Updates:** Changing a design token (e.g., updating `primary` color in `tailwind.config.js`) updates every component across the entire codebase instantly.
+- **Refactoring via React Components:** Instead of creating CSS classes for abstraction, you build React component abstractions (`<Button variant="primary">`) to encapsulate reusable utility strings.
 
 ---
 
@@ -118,7 +117,7 @@ Tailwind CSS (Utility-First Atomic Engine)
   padding: var(--spacing-lg);
   background-color: var(--color-surface-light);
   border-radius: var(--radius-md);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 @media (min-width: 768px) {
@@ -130,22 +129,20 @@ Tailwind CSS (Utility-First Atomic Engine)
 :global(.dark) .card {
   background-color: var(--color-surface-dark);
 }
-
 ```
 
-```tsx
+```js
 // Card.tsx
-import styles from './Card.module.css';
+import styles from "./Card.module.css";
 
 export function Card({ children }) {
   return <div className={styles.card}>{children}</div>;
 }
-
 ```
 
 #### Tailwind CSS
 
-```tsx
+```js
 // Card.tsx (Self-contained, no separate CSS file needed)
 export function Card({ children }) {
   return (
@@ -154,20 +151,19 @@ export function Card({ children }) {
     </div>
   );
 }
-
 ```
 
 ---
 
 ## Summary Recommendation
 
-* **Choose Tailwind CSS if:**
-* You are building a new modern web application with React/Next.js/Vite.
-* You want strict design system consistency and token enforcement out of the box.
-* You want to keep CSS bundle size minimal regardless of application scale.
-* You plan to use headless component libraries like Shadcn UI or Radix UI.
+- **Choose Tailwind CSS if:**
+- You are building a new modern web application with React/Next.js/Vite.
+- You want strict design system consistency and token enforcement out of the box.
+- You want to keep CSS bundle size minimal regardless of application scale.
+- You plan to use headless component libraries like Shadcn UI or Radix UI.
 
-* **Choose CSS Modules if:**
-* Your team strongly prefers writing standard, native CSS or SASS/SCSS.
-* You are migrating or integrating with legacy codebases or non-utility design systems.
-* You want zero framework lock-in and complete separation of styling logic from component markup.
+- **Choose CSS Modules if:**
+- Your team strongly prefers writing standard, native CSS or SASS/SCSS.
+- You are migrating or integrating with legacy codebases or non-utility design systems.
+- You want zero framework lock-in and complete separation of styling logic from component markup.

@@ -5,11 +5,12 @@ Here is a complete, custom polyfill for React's `useMemo` built using `useRef`.
 ### Implementation
 
 ```javascript
-import { useRef } from 'react';
+import { useRef } from "react";
 
 function areEqual(prevDeps, nextDeps) {
   if (prevDeps === nextDeps) return true;
-  if (!prevDeps || !nextDeps || prevDeps.length !== nextDeps.length) return false;
+  if (!prevDeps || !nextDeps || prevDeps.length !== nextDeps.length)
+    return false;
 
   for (let i = 0; i < prevDeps.length; i++) {
     // Standard Object.is comparison (same as React's shallow dependency comparison)
@@ -42,7 +43,6 @@ export function useCustomMemo(cb, deps) {
 
   return memoRef.current.value;
 }
-
 ```
 
 ---
@@ -81,16 +81,15 @@ function renderComponent(Component) {
   hookIndex = 0;
   return Component();
 }
-
 ```
 
 ---
 
 ### Usage Example
 
-```jsx
-import React, { useState } from 'react';
-import { useCustomMemo } from './useCustomMemo';
+```js
+import React, { useState } from "react";
+import { useCustomMemo } from "./useCustomMemo";
 
 export const Demo = () => {
   const [count, setCount] = useState(0);
@@ -98,7 +97,7 @@ export const Demo = () => {
 
   // Re-runs only when `count` changes
   const squaredValue = useCustomMemo(() => {
-    console.log('Computing expensive square...');
+    console.log("Computing expensive square...");
     return count * count;
   }, [count]);
 
@@ -106,21 +105,22 @@ export const Demo = () => {
     <div>
       <p>Count: {count}</p>
       <p>Squared Value: {squaredValue}</p>
-      <button onClick={() => setCount(c => c + 1)}>Increment Count</button>
-      <button onClick={() => setOtherState(s => !s)}>Toggle Other State</button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment Count</button>
+      <button onClick={() => setOtherState((s) => !s)}>
+        Toggle Other State
+      </button>
     </div>
   );
 };
-
 ```
 
 ---
 
 ### Key Mechanics
 
-* **`useRef` Persistence**: Holds data across component renders without triggering unnecessary re-renders when mutated.
-* **`Object.is` Shallow Comparison**: Accurately handles edge cases like `NaN === NaN` (`true`) and `-0 === +0` (`false`).
-* **Cache Invalidation**: Re-evaluates `cb()` only when `deps` is missing, changes size, or encounters a modified reference/value.
+- **`useRef` Persistence**: Holds data across component renders without triggering unnecessary re-renders when mutated.
+- **`Object.is` Shallow Comparison**: Accurately handles edge cases like `NaN === NaN` (`true`) and `-0 === +0` (`false`).
+- **Cache Invalidation**: Re-evaluates `cb()` only when `deps` is missing, changes size, or encounters a modified reference/value.
 
 React's `useMemo` solves a fundamental performance problem: avoiding expensive recalculations on every component render when inputs have not changed.
 
@@ -133,8 +133,8 @@ React's `useMemo` solves a fundamental performance problem: avoiding expensive r
 1. **First Render (Mount):** Invokes the factory function `cb()`, saves the resulting value along with its dependency array `deps`, and returns the computed value.
 2. **Subsequent Renders (Update):** Compares the previous dependency array with the current one element-by-element using shallow comparison (`Object.is`).
 
-* **Dependencies Unchanged:** Skips `cb()` entirely and returns the cached `value`.
-* **Dependencies Changed:** Calls `cb()`, updates the stored cache with the new `value` and `deps`, and returns the new value.
+- **Dependencies Unchanged:** Skips `cb()` entirely and returns the cached `value`.
+- **Dependencies Changed:** Calls `cb()`, updates the stored cache with the new `value` and `deps`, and returns the new value.
 
 ---
 
@@ -150,7 +150,8 @@ function areEqual(prevDeps, nextDeps) {
   if (prevDeps === nextDeps) return true;
 
   // Handle undefined/null or mismatched array lengths
-  if (!prevDeps || !nextDeps || prevDeps.length !== nextDeps.length) return false;
+  if (!prevDeps || !nextDeps || prevDeps.length !== nextDeps.length)
+    return false;
 
   for (let i = 0; i < prevDeps.length; i++) {
     // Object.is handles NaN and signed zeros (+0 vs -0) correctly
@@ -160,10 +161,9 @@ function areEqual(prevDeps, nextDeps) {
   }
   return true;
 }
-
 ```
 
-* **Why not `===`?** `NaN === NaN` is `false`, which would cause infinite re-evaluations if `NaN` appears in dependencies. `Object.is(NaN, NaN)` correctly returns `true`.
+- **Why not `===`?** `NaN === NaN` is `false`, which would cause infinite re-evaluations if `NaN` appears in dependencies. `Object.is(NaN, NaN)` correctly returns `true`.
 
 ---
 
@@ -171,8 +171,8 @@ function areEqual(prevDeps, nextDeps) {
 
 A custom hook needs to preserve values across render cycles without causing infinite render loops:
 
-* `useState`: Causes a component re-render when its setter is called.
-* `useRef`: Retains mutable data across render cycles without triggering a re-render.
+- `useState`: Causes a component re-render when its setter is called.
+- `useRef`: Retains mutable data across render cycles without triggering a re-render.
 
 ```javascript
 export function useCustomMemo(cb, deps) {
@@ -188,7 +188,6 @@ export function useCustomMemo(cb, deps) {
 
   return memoRef.current.value;
 }
-
 ```
 
 ---
@@ -205,11 +204,10 @@ export function useCustomMemo(cb, deps) {
 
 ### How `useCallback` Relates to `useMemo`
 
-`useCallback(fn, deps)` is syntactic sugar for `useMemo(() => fn, deps)`. Instead of storing the *result* of calling the function, it stores and returns the *function definition itself*:
+`useCallback(fn, deps)` is syntactic sugar for `useMemo(() => fn, deps)`. Instead of storing the _result_ of calling the function, it stores and returns the _function definition itself_:
 
 ```javascript
 export function useCustomCallback(fn, deps) {
   return useCustomMemo(() => fn, deps);
 }
-
 ```

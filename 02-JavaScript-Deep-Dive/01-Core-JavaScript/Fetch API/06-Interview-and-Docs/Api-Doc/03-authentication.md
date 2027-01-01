@@ -16,7 +16,7 @@ Username + Password
 
 Server verifies user.
 
-***
+---
 
 ### Authorization
 
@@ -41,7 +41,7 @@ JWT token typically contains:
 }
 ```
 
-***
+---
 
 # React JWT Authentication Flow
 
@@ -61,33 +61,26 @@ Attach Token To API Calls
 Backend Validates Token
 ```
 
-***
+---
 
 # 1. Login API
 
-```jsx
+```js
 const login = async () => {
+  const response = await fetch("/login", {
+    method: "POST",
+    body: JSON.stringify({
+      email,
+      password,
+    }),
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
 
-  const response =
-    await fetch("/login", {
-      method: "POST",
-      body: JSON.stringify({
-        email,
-        password
-      }),
-      headers: {
-        "Content-Type":
-          "application/json"
-      }
-    });
+  const data = await response.json();
 
-  const data =
-    await response.json();
-
-  localStorage.setItem(
-    "token",
-    data.token
-  );
+  localStorage.setItem("token", data.token);
 };
 ```
 
@@ -97,23 +90,19 @@ Example Token:
 eyJhbGciOiJIUzI1Ni...
 ```
 
-***
+---
 
 # 2. Send Authorization Header
 
 Every protected API call sends:
 
-```jsx
-const token =
-  localStorage.getItem(
-    "token"
-  );
+```js
+const token = localStorage.getItem("token");
 
 fetch("/users", {
   headers: {
-    Authorization:
-      `Bearer ${token}`
-  }
+    Authorization: `Bearer ${token}`,
+  },
 });
 ```
 
@@ -126,93 +115,64 @@ Authorization:
 Bearer eyJhbGc...
 ```
 
-***
+---
 
 # 3. Axios Interceptor (Most Asked)
 
 Instead of repeating headers everywhere.
 
-```jsx
+```js
 import axios from "axios";
 
 const api = axios.create({
-  baseURL:
-    "https://api.app.com"
+  baseURL: "https://api.app.com",
 });
 
-api.interceptors.request.use(
-  config => {
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
 
-    const token =
-      localStorage.getItem(
-        "token"
-      );
-
-    if (token) {
-
-      config.headers.Authorization =
-        `Bearer ${token}`;
-    }
-
-    return config;
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
   }
-);
+
+  return config;
+});
 
 export default api;
 ```
 
 Usage:
 
-```jsx
+```js
 api.get("/users");
 ```
 
 Token added automatically.
 
-***
+---
 
 # 4. Auth Context
 
 Senior React Pattern.
 
-```jsx
-import {
-  createContext,
-  useState
-} from "react";
+```js
+import { createContext, useState } from "react";
 
-export const AuthContext =
-  createContext();
+export const AuthContext = createContext();
 
-export function AuthProvider({
-  children
-}) {
+export function AuthProvider({ children }) {
+  const [token, setToken] = useState(localStorage.getItem("token"));
 
-  const [token,
-         setToken] =
-    useState(
-      localStorage.getItem(
-        "token"
-      )
-    );
-
-  const login = token => {
-
+  const login = (token) => {
     setToken(token);
 
-    localStorage.setItem(
-      "token",
-      token
-    );
+    localStorage.setItem("token", token);
   };
 
   const logout = () => {
-
     setToken(null);
 
-    localStorage.removeItem(
-      "token"
-    );
+    localStorage.removeItem("token");
   };
 
   return (
@@ -220,7 +180,7 @@ export function AuthProvider({
       value={{
         token,
         login,
-        logout
+        logout,
       }}
     >
       {children}
@@ -229,31 +189,18 @@ export function AuthProvider({
 }
 ```
 
-***
+---
 
 # 5. Protected Route
 
-```jsx
-import { Navigate }
-  from
-  "react-router-dom";
+```js
+import { Navigate } from "react-router-dom";
 
-function ProtectedRoute({
-  children
-}) {
-
-  const token =
-    localStorage.getItem(
-      "token"
-    );
+function ProtectedRoute({ children }) {
+  const token = localStorage.getItem("token");
 
   if (!token) {
-
-    return (
-      <Navigate
-        to="/login"
-      />
-    );
+    return <Navigate to="/login" />;
   }
 
   return children;
@@ -262,7 +209,7 @@ function ProtectedRoute({
 
 Usage:
 
-```jsx
+```js
 <Route
   path="/dashboard"
   element={
@@ -273,7 +220,7 @@ Usage:
 />
 ```
 
-***
+---
 
 # 6. Role Based Authorization
 
@@ -288,21 +235,17 @@ Token Payload:
 
 React:
 
-```jsx
+```js
 function AdminPage() {
-
   const user = {
-    role: "admin"
+    role: "admin",
   };
 
-  return user.role ===
-    "admin"
-    ? <AdminPanel />
-    : <AccessDenied />;
+  return user.role === "admin" ? <AdminPanel /> : <AccessDenied />;
 }
 ```
 
-***
+---
 
 # 7. Token Expiry Handling
 
@@ -314,45 +257,35 @@ Backend:
 
 React:
 
-```jsx
+```js
 api.interceptors.response.use(
-  response => response,
+  (response) => response,
 
-  error => {
+  (error) => {
+    if (error.response.status === 401) {
+      localStorage.removeItem("token");
 
-    if (
-      error.response.status ===
-      401
-    ) {
-
-      localStorage.removeItem(
-        "token"
-      );
-
-      window.location =
-        "/login";
+      window.location = "/login";
     }
 
-    return Promise.reject(
-      error
-    );
-  }
+    return Promise.reject(error);
+  },
 );
 ```
 
-***
+---
 
 # Security Best Practices
 
 ### ❌ Avoid
 
 ```javascript
-localStorage
+localStorage;
 ```
 
 for highly sensitive applications.
 
-***
+---
 
 ### ✅ Better
 
@@ -364,7 +297,7 @@ SameSite Cookies
 
 because JavaScript cannot directly read them.
 
-***
+---
 
 ### Always
 
@@ -377,7 +310,7 @@ because JavaScript cannot directly read them.
 ✅ Authorization Header
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -401,113 +334,76 @@ New Access Token
 Retry Original Request
 ```
 
-***
+---
 
 ## authApi.js
 
-```jsx
+```js
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "/api"
+  baseURL: "/api",
 });
 
-api.interceptors.request.use(
-  config => {
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("accessToken");
 
-    const token =
-      localStorage.getItem(
-        "accessToken"
-      );
-
-    if (token) {
-
-      config.headers.Authorization =
-        `Bearer ${token}`;
-    }
-
-    return config;
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
   }
-);
+
+  return config;
+});
 
 api.interceptors.response.use(
-  response => response,
+  (response) => response,
 
-  async error => {
+  async (error) => {
+    const originalRequest = error.config;
 
-    const originalRequest =
-      error.config;
-
-    if (
-      error.response?.status === 401 &&
-      !originalRequest._retry
-    ) {
-
+    if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
       try {
+        const refreshToken = localStorage.getItem("refreshToken");
 
-        const refreshToken =
-          localStorage.getItem(
-            "refreshToken"
-          );
+        const response = await axios.post("/refresh-token", {
+          refreshToken,
+        });
 
-        const response =
-          await axios.post(
-            "/refresh-token",
-            {
-              refreshToken
-            }
-          );
+        const newToken = response.data.accessToken;
 
-        const newToken =
-          response.data.accessToken;
+        localStorage.setItem("accessToken", newToken);
 
-        localStorage.setItem(
-          "accessToken",
-          newToken
-        );
+        originalRequest.headers.Authorization = `Bearer ${newToken}`;
 
-        originalRequest.headers.Authorization =
-          `Bearer ${newToken}`;
-
-        return api(
-          originalRequest
-        );
-
+        return api(originalRequest);
       } catch {
-
         localStorage.clear();
 
-        window.location =
-          "/login";
+        window.location = "/login";
       }
     }
 
-    return Promise.reject(
-      error
-    );
-  }
+    return Promise.reject(error);
+  },
 );
 
 export default api;
 ```
 
-***
+---
 
 # 2. Storing Tokens Securely
 
 This is a very common senior interview question.
 
-***
+---
 
 ## ❌ LocalStorage
 
 ```javascript
-localStorage.setItem(
-  "token",
-  token
-);
+localStorage.setItem("token", token);
 ```
 
 Problem:
@@ -517,7 +413,7 @@ Accessible via JavaScript
 Susceptible to XSS attacks
 ```
 
-***
+---
 
 ## ✅ Better: HttpOnly Cookies
 
@@ -545,7 +441,7 @@ Automatic browser handling
 More secure
 ```
 
-***
+---
 
 ## Recommended Production Pattern
 
@@ -569,7 +465,7 @@ Refresh Token Cookie
 Auto Refresh
 ```
 
-***
+---
 
 # 3. Role-Based Route Protection
 
@@ -582,69 +478,36 @@ Token Payload:
 }
 ```
 
-***
+---
 
 ## Auth Context
 
-```jsx
-import {
-  createContext,
-  useContext
-} from "react";
+```js
+import { createContext, useContext } from "react";
 
-export const AuthContext =
-  createContext();
+export const AuthContext = createContext();
 
-export const useAuth =
-  () =>
-    useContext(
-      AuthContext
-    );
+export const useAuth = () => useContext(AuthContext);
 ```
 
-***
+---
 
 ## Protected Route
 
-```jsx
-import {
-  Navigate
-} from "react-router-dom";
+```js
+import { Navigate } from "react-router-dom";
 
-import {
-  useAuth
-} from "./AuthContext";
+import { useAuth } from "./AuthContext";
 
-function ProtectedRoute({
-  children,
-  roles
-}) {
-
-  const {
-    user
-  } = useAuth();
+function ProtectedRoute({ children, roles }) {
+  const { user } = useAuth();
 
   if (!user) {
-
-    return (
-      <Navigate
-        to="/login"
-      />
-    );
+    return <Navigate to="/login" />;
   }
 
-  if (
-    roles &&
-    !roles.includes(
-      user.role
-    )
-  ) {
-
-    return (
-      <Navigate
-        to="/403"
-      />
-    );
+  if (roles && !roles.includes(user.role)) {
+    return <Navigate to="/403" />;
   }
 
   return children;
@@ -653,11 +516,11 @@ function ProtectedRoute({
 export default ProtectedRoute;
 ```
 
-***
+---
 
 ## Route Configuration
 
-```jsx
+```js
 <Route
   path="/admin"
   element={
@@ -684,41 +547,28 @@ export default ProtectedRoute;
 />
 ```
 
-***
+---
 
 # UI Authorization Example
 
 Even with route protection:
 
-```jsx
+```js
 const { user } = useAuth();
 
-return (
-  <>
-    {user.role === "admin" && (
-      <button>
-        Delete User
-      </button>
-    )}
-  </>
-);
+return <>{user.role === "admin" && <button>Delete User</button>}</>;
 ```
 
-***
+---
 
 # JWT Decode Example
 
-```jsx
-import jwtDecode
-  from "jwt-decode";
+```js
+import jwtDecode from "jwt-decode";
 
-const token =
-  localStorage.getItem(
-    "accessToken"
-  );
+const token = localStorage.getItem("accessToken");
 
-const user =
-  jwtDecode(token);
+const user = jwtDecode(token);
 
 console.log(user.role);
 ```
@@ -733,7 +583,7 @@ Token:
 }
 ```
 
-***
+---
 
 # Enterprise Architecture
 
@@ -755,7 +605,7 @@ Backend
 Refresh Token Cookie
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -816,33 +666,28 @@ SameSite=Strict;
 
 ### React Login
 
-```jsx
+```js
 const login = async () => {
+  const response = await fetch("/login", {
+    method: "POST",
+    credentials: "include",
+  });
 
-  const response =
-    await fetch("/login", {
-      method: "POST",
-      credentials: "include"
-    });
+  const data = await response.json();
 
-  const data =
-    await response.json();
-
-  setAccessToken(
-    data.accessToken
-  );
+  setAccessToken(data.accessToken);
 };
 ```
 
 Notice:
 
 ```javascript
-credentials: "include"
+credentials: "include";
 ```
 
 allows cookies to be sent.
 
-***
+---
 
 # 2. Handling Token Expiry + Logout
 
@@ -862,82 +707,62 @@ Retry Request
 
 ## Axios Example
 
-```jsx
+```js
 api.interceptors.response.use(
-  response => response,
+  (response) => response,
 
-  async error => {
-
-    if (
-      error.response?.status === 401
-    ) {
-
+  async (error) => {
+    if (error.response?.status === 401) {
       try {
+        const response = await axios.post(
+          "/refresh",
+          {},
+          {
+            withCredentials: true,
+          },
+        );
 
-        const response =
-          await axios.post(
-            "/refresh",
-            {},
-            {
-              withCredentials: true
-            }
-          );
-
-        const token =
-          response.data.accessToken;
+        const token = response.data.accessToken;
 
         setAccessToken(token);
 
-        return api(
-          error.config
-        );
-
+        return api(error.config);
       } catch {
-
         logout();
       }
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 ```
 
-***
+---
 
 ## Logout Function
 
-```jsx
+```js
 function logout() {
-
   setUser(null);
 
   setAccessToken(null);
 
-  localStorage.removeItem(
-    "user"
-  );
+  localStorage.removeItem("user");
 
   navigate("/login");
 }
 ```
 
-***
+---
 
 ## Check JWT Expiry
 
-```jsx
-import jwtDecode
-  from "jwt-decode";
+```js
+import jwtDecode from "jwt-decode";
 
-const tokenInfo =
-  jwtDecode(token);
+const tokenInfo = jwtDecode(token);
 
-if (
-  tokenInfo.exp * 1000 <
-  Date.now()
-) {
-
+if (tokenInfo.exp * 1000 < Date.now()) {
   logout();
 }
 ```
@@ -952,7 +777,7 @@ Token contains:
 }
 ```
 
-***
+---
 
 # 3. Role-Based UI Rendering with JWT Claims
 
@@ -965,82 +790,53 @@ Example claim:
 }
 ```
 
-***
+---
 
 ## Auth Context
 
-```jsx
-const {
-  user
-} = useAuth();
+```js
+const { user } = useAuth();
 ```
 
-***
+---
 
 ## Conditional Rendering
 
-```jsx
+```js
 function Navigation() {
-
-  const {
-    user
-  } = useAuth();
+  const { user } = useAuth();
 
   return (
-
     <>
-      <Link to="/">
-        Home
-      </Link>
+      <Link to="/">Home</Link>
 
-      {user.role ===
-        "admin" && (
-
-        <Link
-          to="/admin"
-        >
-          Admin
-        </Link>
-
-      )}
-
+      {user.role === "admin" && <Link to="/admin">Admin</Link>}
     </>
-
   );
 }
 ```
 
-***
+---
 
 ## Multiple Roles
 
-```jsx
-const allowedRoles = [
-  "admin",
-  "manager"
-];
+```js
+const allowedRoles = ["admin", "manager"];
 
-const canAccess =
-  allowedRoles.includes(
-    user.role
-  );
+const canAccess = allowedRoles.includes(user.role);
 ```
 
-***
+---
 
 ## Component Level Authorisation
 
-```jsx
+```js
 {
-  user.role === "admin" && (
-    <button>
-      Delete User
-    </button>
-  );
+  user.role === "admin" && <button>Delete User</button>;
 }
 ```
 
-***
+---
 
 # 4. Multiple Tabs / Shared Credentials
 
@@ -1058,64 +854,43 @@ User Logs Out
 Other Tabs Still Active
 ```
 
-***
+---
 
 ## Solution: Storage Event
 
 ### Listen for Auth Changes
 
-```jsx
+```js
 useEffect(() => {
-
-  function handleStorage(
-    event
-  ) {
-
-    if (
-      event.key === "logout"
-    ) {
-
+  function handleStorage(event) {
+    if (event.key === "logout") {
       navigate("/login");
     }
   }
 
-  window.addEventListener(
-    "storage",
-    handleStorage
-  );
+  window.addEventListener("storage", handleStorage);
 
   return () => {
-
-    window.removeEventListener(
-      "storage",
-      handleStorage
-    );
+    window.removeEventListener("storage", handleStorage);
   };
-
 }, []);
 ```
 
-***
+---
 
 ### Logout
 
-```jsx
+```js
 function logout() {
+  localStorage.setItem("logout", Date.now());
 
-  localStorage.setItem(
-    "logout",
-    Date.now()
-  );
-
-  localStorage.removeItem(
-    "user"
-  );
+  localStorage.removeItem("user");
 
   navigate("/login");
 }
 ```
 
-***
+---
 
 ## Result
 
@@ -1129,44 +904,33 @@ Tab 2 Logout
 Tab 3 Logout
 ```
 
-***
+---
 
 # Better Approach: BroadcastChannel API
 
 Modern browsers support:
 
 ```javascript
-const channel =
-  new BroadcastChannel(
-    "auth"
-  );
+const channel = new BroadcastChannel("auth");
 ```
 
 ### Logout
 
 ```javascript
-channel.postMessage(
-  "logout"
-);
+channel.postMessage("logout");
 ```
 
 ### Other Tabs
 
 ```javascript
-channel.onmessage =
-  event => {
-
-    if (
-      event.data ===
-      "logout"
-    ) {
-
-      logout();
-    }
-  };
+channel.onmessage = (event) => {
+  if (event.data === "logout") {
+    logout();
+  }
+};
 ```
 
-***
+---
 
 # Enterprise-Grade Architecture
 
@@ -1209,7 +973,7 @@ HttpOnly Cookie
 
 Your resume materials explicitly mention experience with JWT-based Authentication & Authorization.
 
-***
+---
 
 # 1. Secure HttpOnly Cookie Setup (Node.js/Express)
 
@@ -1221,35 +985,27 @@ const jwt = require("jsonwebtoken");
 app.post("/login", async (req, res) => {
   const user = {
     id: 101,
-    role: "admin"
+    role: "admin",
   };
 
-  const accessToken = jwt.sign(
-    user,
-    process.env.ACCESS_SECRET,
-    { expiresIn: "15m" }
-  );
+  const accessToken = jwt.sign(user, process.env.ACCESS_SECRET, {
+    expiresIn: "15m",
+  });
 
-  const refreshToken = jwt.sign(
-    user,
-    process.env.REFRESH_SECRET,
-    { expiresIn: "7d" }
-  );
+  const refreshToken = jwt.sign(user, process.env.REFRESH_SECRET, {
+    expiresIn: "7d",
+  });
 
-  res.cookie(
-    "refreshToken",
-    refreshToken,
-    {
-      httpOnly: true,
-      secure: true,
-      sameSite: "strict",
-      maxAge: 7 * 24 * 60 * 60 * 1000
-    }
-  );
+  res.cookie("refreshToken", refreshToken, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "strict",
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
 
   res.json({
     accessToken,
-    user
+    user,
   });
 });
 ```
@@ -1262,40 +1018,34 @@ secure    ✅ HTTPS only
 sameSite  ✅ CSRF protection
 ```
 
-***
+---
 
 ## React Login Request
 
-```jsx
+```js
 const login = async () => {
+  const response = await fetch("/login", {
+    method: "POST",
 
-  const response =
-    await fetch("/login", {
-      method: "POST",
+    credentials: "include",
 
-      credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+    },
 
-      headers: {
-        "Content-Type":
-          "application/json"
-      },
+    body: JSON.stringify({
+      email,
+      password,
+    }),
+  });
 
-      body: JSON.stringify({
-        email,
-        password
-      })
-    });
+  const data = await response.json();
 
-  const data =
-    await response.json();
-
-  setAccessToken(
-    data.accessToken
-  );
+  setAccessToken(data.accessToken);
 };
 ```
 
-***
+---
 
 # 2. Sync Logout Across Multiple Tabs
 
@@ -1312,63 +1062,43 @@ Tab 2 still logged in ❌
 Tab 3 still logged in ❌
 ```
 
-***
+---
 
 ## Solution 1: Storage Event
 
 ### AuthProvider.jsx
 
-```jsx
+```js
 useEffect(() => {
-
-  const handler =
-    (event) => {
-
-      if (
-        event.key === "logout"
-      ) {
-
-        navigate("/login");
-      }
-    };
-
-  window.addEventListener(
-    "storage",
-    handler
-  );
-
-  return () => {
-
-    window.removeEventListener(
-      "storage",
-      handler
-    );
+  const handler = (event) => {
+    if (event.key === "logout") {
+      navigate("/login");
+    }
   };
 
+  window.addEventListener("storage", handler);
+
+  return () => {
+    window.removeEventListener("storage", handler);
+  };
 }, []);
 ```
 
-***
+---
 
 ### Logout Function
 
-```jsx
+```js
 function logout() {
+  localStorage.setItem("logout", Date.now());
 
-  localStorage.setItem(
-    "logout",
-    Date.now()
-  );
-
-  localStorage.removeItem(
-    "user"
-  );
+  localStorage.removeItem("user");
 
   navigate("/login");
 }
 ```
 
-***
+---
 
 ## Flow
 
@@ -1382,55 +1112,41 @@ Tab 2 Logout
 Tab 3 Logout
 ```
 
-***
+---
 
 # Better Solution: BroadcastChannel API
 
 ## Create Channel
 
-```jsx
-const authChannel =
-  new BroadcastChannel(
-    "auth"
-  );
+```js
+const authChannel = new BroadcastChannel("auth");
 ```
 
-***
+---
 
 ## Logout
 
-```jsx
+```js
 function logout() {
-
-  authChannel.postMessage(
-    "logout"
-  );
+  authChannel.postMessage("logout");
 }
 ```
 
-***
+---
 
 ## Listen
 
-```jsx
+```js
 useEffect(() => {
-
-  authChannel.onmessage =
-    event => {
-
-      if (
-        event.data ===
-        "logout"
-      ) {
-
-        navigate("/login");
-      }
-    };
-
+  authChannel.onmessage = (event) => {
+    if (event.data === "logout") {
+      navigate("/login");
+    }
+  };
 }, []);
 ```
 
-***
+---
 
 ## Flow
 
@@ -1444,7 +1160,7 @@ Tab 2 Logout
 Tab 3 Logout
 ```
 
-***
+---
 
 # 3. Role-Based UI Rendering (Multiple Roles)
 
@@ -1454,133 +1170,72 @@ Tab 3 Logout
 {
   "id": 101,
   "name": "Sudhir",
-  "roles": [
-    "admin",
-    "manager"
-  ]
+  "roles": ["admin", "manager"]
 }
 ```
 
-***
+---
 
 ## Auth Context
 
-```jsx
-const {
-  user
-} = useAuth();
+```js
+const { user } = useAuth();
 ```
 
-***
+---
 
 ## Helper
 
-```jsx
-const hasRole =
-  (...roles) =>
-    roles.some(role =>
-      user.roles.includes(
-        role
-      )
-    );
+```js
+const hasRole = (...roles) => roles.some((role) => user.roles.includes(role));
 ```
 
-***
+---
 
 ## Navigation Example
 
-```jsx
+```js
 <nav>
+  <Link to="/">Home</Link>
 
-  <Link to="/">
-    Home
-  </Link>
+  {hasRole("admin") && <Link to="/admin">Admin</Link>}
 
-  {hasRole("admin") && (
-
-    <Link to="/admin">
-      Admin
-    </Link>
-
-  )}
-
-  {hasRole(
-    "admin",
-    "manager"
-  ) && (
-
-    <Link to="/reports">
-      Reports
-    </Link>
-
-  )}
-
+  {hasRole("admin", "manager") && <Link to="/reports">Reports</Link>}
 </nav>
 ```
 
-***
+---
 
 ## Button Rendering
 
-```jsx
+```js
 {
-  hasRole("admin") && (
-
-    <button>
-      Delete User
-    </button>
-
-  )
+  hasRole("admin") && <button>Delete User</button>;
 }
 ```
 
-***
+---
 
 ## Multiple Roles
 
-```jsx
+```js
 {
-  hasRole(
-    "admin",
-    "manager",
-    "supervisor"
-  ) && (
-
-    <button>
-      Export Report
-    </button>
-
-  )
+  hasRole("admin", "manager", "supervisor") && <button>Export Report</button>;
 }
 ```
 
-***
+---
 
 # Protected Route by Role
 
-```jsx
-function ProtectedRoute({
-  roles,
-  children
-}) {
+```js
+function ProtectedRoute({ roles, children }) {
+  const { user } = useAuth();
 
-  const { user } =
-    useAuth();
-
-  const allowed =
-    roles.some(role =>
-      user.roles.includes(
-        role
-      )
-    );
+  const allowed = roles.some((role) => user.roles.includes(role));
 
   if (!allowed) {
-
-    return (
-      <Navigate
-        to="/403"
-      />
-    );
+    return <Navigate to="/403" />;
   }
 
   return children;
@@ -1589,7 +1244,7 @@ function ProtectedRoute({
 
 Usage:
 
-```jsx
+```js
 <Route
   path="/admin"
   element={
@@ -1616,7 +1271,7 @@ Usage:
 />
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1639,51 +1294,30 @@ The internal authentication documentation also references protected routes, auth
 
 ## AuthContext.jsx
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useState
-} from "react";
+```js
+import { createContext, useContext, useState } from "react";
 
-const AuthContext =
-  createContext();
+const AuthContext = createContext();
 
-export const useAuth =
-  () => useContext(AuthContext);
+export const useAuth = () => useContext(AuthContext);
 
-export function AuthProvider({
-  children
-}) {
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
 
-  const [user, setUser] =
-    useState(null);
-
-  const [token, setToken] =
-    useState(null);
+  const [token, setToken] = useState(null);
 
   //-----------------------
   // LOGIN
   //-----------------------
 
-  const login = (
-    userData,
-    accessToken
-  ) => {
-
+  const login = (userData, accessToken) => {
     setUser(userData);
 
     setToken(accessToken);
 
-    localStorage.setItem(
-      "user",
-      JSON.stringify(userData)
-    );
+    localStorage.setItem("user", JSON.stringify(userData));
 
-    localStorage.setItem(
-      "token",
-      accessToken
-    );
+    localStorage.setItem("token", accessToken);
   };
 
   //-----------------------
@@ -1691,18 +1325,13 @@ export function AuthProvider({
   //-----------------------
 
   const logout = () => {
-
     setUser(null);
 
     setToken(null);
 
-    localStorage.removeItem(
-      "user"
-    );
+    localStorage.removeItem("user");
 
-    localStorage.removeItem(
-      "token"
-    );
+    localStorage.removeItem("token");
   };
 
   return (
@@ -1711,7 +1340,7 @@ export function AuthProvider({
         user,
         token,
         login,
-        logout
+        logout,
       }}
     >
       {children}
@@ -1720,91 +1349,58 @@ export function AuthProvider({
 }
 ```
 
-***
+---
 
 # Using Logout
 
-```jsx
-import { useAuth }
-  from "./AuthContext";
+```js
+import { useAuth } from "./AuthContext";
 
 function Header() {
+  const { logout } = useAuth();
 
-  const { logout } =
-    useAuth();
-
-  return (
-
-    <button
-      onClick={logout}
-    >
-      Logout
-    </button>
-
-  );
+  return <button onClick={logout}>Logout</button>;
 }
 ```
 
-***
+---
 
 # Logout + React Router
 
 Typically you redirect after logout.
 
-```jsx
-import {
-  useNavigate
-} from "react-router-dom";
+```js
+import { useNavigate } from "react-router-dom";
 
 function Header() {
+  const navigate = useNavigate();
 
-  const navigate =
-    useNavigate();
+  const { logout } = useAuth();
 
-  const { logout } =
-    useAuth();
+  const handleLogout = () => {
+    logout();
 
-  const handleLogout =
-    () => {
+    navigate("/login");
+  };
 
-      logout();
-
-      navigate("/login");
-    };
-
-  return (
-    <button
-      onClick={
-        handleLogout
-      }
-    >
-      Logout
-    </button>
-  );
+  return <button onClick={handleLogout}>Logout</button>;
 }
 ```
 
-***
+---
 
 # Logout with Backend API
 
 Many enterprise apps invalidate refresh tokens.
 
-```jsx
+```js
 const logout = async () => {
-
   try {
-
-    await fetch(
-      "/api/logout",
-      {
-        method: "POST",
-        credentials: "include"
-      }
-    );
-
+    await fetch("/api/logout", {
+      method: "POST",
+      credentials: "include",
+    });
   } catch (error) {
-
     console.error(error);
   }
 
@@ -1815,7 +1411,7 @@ const logout = async () => {
 };
 ```
 
-***
+---
 
 # Multi-Tab Logout Sync
 
@@ -1831,54 +1427,33 @@ all tabs should logout.
 
 ## Logout
 
-```jsx
+```js
 function logout() {
+  localStorage.setItem("logout", Date.now());
 
-  localStorage.setItem(
-    "logout",
-    Date.now()
-  );
-
-  localStorage.removeItem(
-    "token"
-  );
+  localStorage.removeItem("token");
 
   setUser(null);
 }
 ```
 
-***
+---
 
 ## Listen
 
-```jsx
+```js
 useEffect(() => {
-
-  const handleStorage =
-    event => {
-
-      if (
-        event.key ===
-        "logout"
-      ) {
-
-        setUser(null);
-      }
-    };
-
-  window.addEventListener(
-    "storage",
-    handleStorage
-  );
-
-  return () => {
-
-    window.removeEventListener(
-      "storage",
-      handleStorage
-    );
+  const handleStorage = (event) => {
+    if (event.key === "logout") {
+      setUser(null);
+    }
   };
 
+  window.addEventListener("storage", handleStorage);
+
+  return () => {
+    window.removeEventListener("storage", handleStorage);
+  };
 }, []);
 ```
 
@@ -1892,7 +1467,7 @@ Tab 2 Logout
 Tab 3 Logout
 ```
 
-***
+---
 
 # Production Logout Flow
 
@@ -1914,25 +1489,25 @@ Redirect Login
 Broadcast Logout To Tabs
 ```
 
-***
+---
 
 # React Query / Redux Cleanup (Important)
 
 If using React Query:
 
-```jsx
+```js
 queryClient.clear();
 ```
 
 If using Redux:
 
-```jsx
+```js
 dispatch(resetStore());
 ```
 
 This prevents old user data from appearing after logout.
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1944,77 +1519,48 @@ This prevents old user data from appearing after logout.
 
 ## AuthContext.jsx
 
-```jsx
-import {
-  createContext,
-  useEffect,
-  useState
-} from "react";
+```js
+import { createContext, useEffect, useState } from "react";
 
-const AuthContext =
-  createContext();
+const AuthContext = createContext();
 
-const authChannel =
-  new BroadcastChannel("auth");
+const authChannel = new BroadcastChannel("auth");
 
-export function AuthProvider({
-  children
-}) {
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
 
-  const [user, setUser] =
-    useState(null);
+  const [token, setToken] = useState(null);
 
-  const [token, setToken] =
-    useState(null);
+  const logout = async () => {
+    try {
+      await fetch("/api/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+    } finally {
+      setUser(null);
+      setToken(null);
 
-  const logout =
-    async () => {
+      localStorage.removeItem("token");
 
-      try {
-
-        await fetch(
-          "/api/logout",
-          {
-            method: "POST",
-            credentials: "include"
-          }
-        );
-
-      } finally {
-
-        setUser(null);
-        setToken(null);
-
-        localStorage.removeItem(
-          "token"
-        );
-
-        // notify all tabs
-        authChannel.postMessage({
-          type: "LOGOUT"
-        });
-      }
-    };
+      // notify all tabs
+      authChannel.postMessage({
+        type: "LOGOUT",
+      });
+    }
+  };
 
   useEffect(() => {
-
-    authChannel.onmessage =
-      event => {
-
-        if (
-          event.data.type ===
-          "LOGOUT"
-        ) {
-
-          setUser(null);
-          setToken(null);
-        }
-      };
+    authChannel.onmessage = (event) => {
+      if (event.data.type === "LOGOUT") {
+        setUser(null);
+        setToken(null);
+      }
+    };
 
     return () => {
       authChannel.close();
     };
-
   }, []);
 
   return (
@@ -2022,7 +1568,7 @@ export function AuthProvider({
       value={{
         user,
         token,
-        logout
+        logout,
       }}
     >
       {children}
@@ -2043,7 +1589,7 @@ Tab 2 Logout
 Tab 3 Logout
 ```
 
-***
+---
 
 # 2. Clear React Query Cache on Logout
 
@@ -2061,59 +1607,48 @@ User A data may briefly appear ❌
 
 ## Using React Query
 
-```jsx
-import { useQueryClient }
-  from "@tanstack/react-query";
+```js
+import { useQueryClient } from "@tanstack/react-query";
 
 function useLogout() {
-
-  const queryClient =
-    useQueryClient();
+  const queryClient = useQueryClient();
 
   return async () => {
-
     try {
-
-      await fetch(
-        "/api/logout",
-        {
-          method: "POST",
-          credentials: "include"
-        }
-      );
-
+      await fetch("/api/logout", {
+        method: "POST",
+        credentials: "include",
+      });
     } finally {
-
       queryClient.clear();
 
       localStorage.clear();
 
-      window.location =
-        "/login";
+      window.location = "/login";
     }
   };
 }
 ```
 
-***
+---
 
 ## More Selective Cleanup
 
-```jsx
+```js
 queryClient.removeQueries({
-  queryKey: ["users"]
+  queryKey: ["users"],
 });
 
 queryClient.removeQueries({
-  queryKey: ["profile"]
+  queryKey: ["profile"],
 });
 
 queryClient.removeQueries({
-  queryKey: ["dashboard"]
+  queryKey: ["dashboard"],
 });
 ```
 
-***
+---
 
 # 3. Backend Refresh Token Invalidation
 
@@ -2129,7 +1664,7 @@ Token Still Exists On Server
 Stolen Token Can Be Used
 ```
 
-***
+---
 
 ## Recommended Flow
 
@@ -2145,41 +1680,33 @@ Cookie Removed
 Access Ends
 ```
 
-***
+---
 
 ## Express Logout API
 
 ```js
-app.post(
-  "/logout",
-  async (req, res) => {
+app.post("/logout", async (req, res) => {
+  const refreshToken = req.cookies.refreshToken;
 
-    const refreshToken =
-      req.cookies.refreshToken;
+  // remove token from DB
 
-    // remove token from DB
+  await TokenModel.deleteOne({
+    token: refreshToken,
+  });
 
-    await TokenModel.deleteOne({
-      token: refreshToken
-    });
+  res.clearCookie("refreshToken", {
+    httpOnly: true,
+    secure: true,
+    sameSite: "strict",
+  });
 
-    res.clearCookie(
-      "refreshToken",
-      {
-        httpOnly: true,
-        secure: true,
-        sameSite: "strict"
-      }
-    );
-
-    return res.json({
-      success: true
-    });
-  }
-);
+  return res.json({
+    success: true,
+  });
+});
 ```
 
-***
+---
 
 # Refresh Token Table
 
@@ -2207,7 +1734,7 @@ Token Not Found
 401 Unauthorized
 ```
 
-***
+---
 
 # Enterprise Architecture
 
@@ -2235,7 +1762,7 @@ BroadcastChannel
 All Tabs Logout
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -2259,49 +1786,34 @@ Redirect Login
 
 ## AuthContext.jsx
 
-```jsx
+```js
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 
 export function useLogout() {
+  const navigate = useNavigate();
 
-  const navigate =
-    useNavigate();
-
-  const queryClient =
-    useQueryClient();
+  const queryClient = useQueryClient();
 
   const logout = async () => {
-
     try {
-
-      await fetch(
-        "/api/logout",
-        {
-          method: "POST",
-          credentials: "include"
-        }
-      );
-
+      await fetch("/api/logout", {
+        method: "POST",
+        credentials: "include",
+      });
     } finally {
-
       // Clear React Query Cache
       queryClient.clear();
 
       // Remove Auth Data
-      localStorage.removeItem(
-        "accessToken"
-      );
+      localStorage.removeItem("accessToken");
 
       sessionStorage.clear();
 
       // Redirect
-      navigate(
-        "/login",
-        {
-          replace: true
-        }
-      );
+      navigate("/login", {
+        replace: true,
+      });
     }
   };
 
@@ -2309,27 +1821,19 @@ export function useLogout() {
 }
 ```
 
-***
+---
 
 ## Header Component
 
-```jsx
+```js
 function Header() {
+  const logout = useLogout();
 
-  const logout =
-    useLogout();
-
-  return (
-    <button
-      onClick={logout}
-    >
-      Logout
-    </button>
-  );
+  return <button onClick={logout}>Logout</button>;
 }
 ```
 
-***
+---
 
 # 2. Clear Redux Store on Logout
 
@@ -2347,82 +1851,57 @@ User B Login
 User A Data Still Exists ❌
 ```
 
-***
+---
 
 ## Create Auth Action
 
-```jsx
-export const LOGOUT =
-  "LOGOUT";
+```js
+export const LOGOUT = "LOGOUT";
 ```
 
-***
+---
 
 ## Root Reducer
 
-```jsx
-import {
-  combineReducers
-} from "@reduxjs/toolkit";
+```js
+import { combineReducers } from "@reduxjs/toolkit";
 
-const appReducer =
-  combineReducers({
-    auth: authReducer,
-    users: usersReducer,
-    profile: profileReducer
-  });
+const appReducer = combineReducers({
+  auth: authReducer,
+  users: usersReducer,
+  profile: profileReducer,
+});
 
-export const rootReducer =
-  (state, action) => {
+export const rootReducer = (state, action) => {
+  if (action.type === "LOGOUT") {
+    state = undefined;
+  }
 
-    if (
-      action.type ===
-      "LOGOUT"
-    ) {
-
-      state = undefined;
-    }
-
-    return appReducer(
-      state,
-      action
-    );
-  };
+  return appReducer(state, action);
+};
 ```
 
-***
+---
 
 ## Logout Function
 
-```jsx
-import {
-  useDispatch
-} from "react-redux";
+```js
+import { useDispatch } from "react-redux";
 
 function LogoutButton() {
+  const dispatch = useDispatch();
 
-  const dispatch =
-    useDispatch();
+  const logout = () => {
+    dispatch({
+      type: "LOGOUT",
+    });
+  };
 
-  const logout =
-    () => {
-
-      dispatch({
-        type: "LOGOUT"
-      });
-    };
-
-  return (
-    <button
-      onClick={logout}
-    >
-      Logout
-    </button>
-  );
+  return <button onClick={logout}>Logout</button>;
 }
 ```
 
-***
+---
 
 ## Effect
 
@@ -2443,13 +1922,13 @@ Redux Store
 Initial State
 ```
 
-***
+---
 
 # 3. Refresh Token Expiry Handling on Backend
 
 This is a very common Senior React / Node.js interview question.
 
-***
+---
 
 ## JWT Architecture
 
@@ -2463,7 +1942,7 @@ Refresh Token
 7 Days
 ```
 
-***
+---
 
 ## Login Flow
 
@@ -2477,7 +1956,7 @@ Issue Refresh Token
 Store Refresh Token
 ```
 
-***
+---
 
 ## Refresh Request
 
@@ -2491,80 +1970,56 @@ Cookie:
 refreshToken=abc123
 ```
 
-***
+---
 
 ## Backend Refresh Endpoint
 
 ```js
-app.post(
-  "/refresh-token",
-  async (req, res) => {
+app.post("/refresh-token", async (req, res) => {
+  const refreshToken = req.cookies.refreshToken;
 
-    const refreshToken =
-      req.cookies.refreshToken;
-
-    if (!refreshToken) {
-
-      return res.status(401)
-        .json({
-          message:
-            "Missing refresh token"
-        });
-    }
-
-    const storedToken =
-      await TokenModel.findOne({
-        token: refreshToken
-      });
-
-    if (!storedToken) {
-
-      return res.status(401)
-        .json({
-          message:
-            "Invalid refresh token"
-        });
-    }
-
-    jwt.verify(
-      refreshToken,
-      process.env.REFRESH_SECRET,
-      (
-        err,
-        payload
-      ) => {
-
-        if (err) {
-
-          return res.status(401)
-            .json({
-              message:
-                "Token expired"
-            });
-        }
-
-        const accessToken =
-          jwt.sign(
-            {
-              id: payload.id,
-              role: payload.role
-            },
-            process.env.ACCESS_SECRET,
-            {
-              expiresIn: "15m"
-            }
-          );
-
-        return res.json({
-          accessToken
-        });
-      }
-    );
+  if (!refreshToken) {
+    return res.status(401).json({
+      message: "Missing refresh token",
+    });
   }
-);
+
+  const storedToken = await TokenModel.findOne({
+    token: refreshToken,
+  });
+
+  if (!storedToken) {
+    return res.status(401).json({
+      message: "Invalid refresh token",
+    });
+  }
+
+  jwt.verify(refreshToken, process.env.REFRESH_SECRET, (err, payload) => {
+    if (err) {
+      return res.status(401).json({
+        message: "Token expired",
+      });
+    }
+
+    const accessToken = jwt.sign(
+      {
+        id: payload.id,
+        role: payload.role,
+      },
+      process.env.ACCESS_SECRET,
+      {
+        expiresIn: "15m",
+      },
+    );
+
+    return res.json({
+      accessToken,
+    });
+  });
+});
 ```
 
-***
+---
 
 # Token Expired Flow
 
@@ -2582,7 +2037,7 @@ Frontend Logout
 Redirect Login
 ```
 
-***
+---
 
 # Refresh Token Rotation (Best Practice)
 
@@ -2620,7 +2075,7 @@ Benefits:
 ✅ Enterprise Standard
 ```
 
-***
+---
 
 # Complete Production Logout Flow
 
@@ -2642,7 +2097,7 @@ Broadcast Logout
 Redirect Login
 ```
 
-***
+---
 
 # Senior React Interview Answer
 

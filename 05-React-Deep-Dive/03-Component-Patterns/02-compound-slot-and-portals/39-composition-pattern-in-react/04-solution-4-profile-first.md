@@ -10,15 +10,13 @@ Use React DevTools Profiler to identify which components are rendering unnecessa
 
 Example:
 
-```jsx
+```js
 function DataProvider({ children }) {
   const [count, setCount] = useState(0);
 
   return (
     <div>
-      <button onClick={() => setCount((prev) => prev + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((prev) => prev + 1)}>Increment</button>
 
       {children(count)}
     </div>
@@ -29,9 +27,7 @@ function DataProvider({ children }) {
 Usage:
 
 ```javascript
-<DataProvider>
-  {(count) => <h2>{count}</h2>}
-</DataProvider>
+<DataProvider>{(count) => <h2>{count}</h2>}</DataProvider>
 ```
 
 The callback executes during rendering and creates a React element.
@@ -47,10 +43,10 @@ If profiling identifies expensive work, consider memoization or a custom Hook.
 
 **Example with **`useCallback`**:**
 
-```jsx
+```js
 const renderContent = useCallback(
   (count) => <ExpensiveComponent count={count} />,
-  []
+  [],
 );
 ```
 
@@ -82,7 +78,7 @@ function useCart() {
 
 **Reusable UI component:**
 
-```jsx
+```js
 function ProductCard({ product, actions }) {
   return (
     <div className="product-card">
@@ -97,7 +93,7 @@ function ProductCard({ product, actions }) {
 
 **Combining them:**
 
-```jsx
+```js
 function ProductList({ products }) {
   const { addToCart } = useCart();
 
@@ -105,11 +101,7 @@ function ProductList({ products }) {
     <ProductCard
       key={product.id}
       product={product}
-      actions={
-        <button onClick={() => addToCart(product)}>
-          Add to Cart
-        </button>
-      }
+      actions={<button onClick={() => addToCart(product)}>Add to Cart</button>}
     />
   ));
 }
@@ -129,7 +121,7 @@ This separation improves testability and reuse.
 
 **Answer: Create a generic Button with controlled variants, then build specialized wrappers.**
 
-```jsx
+```js
 const buttonVariants = {
   primary: "btn-primary",
   secondary: "btn-secondary",
@@ -161,10 +153,7 @@ Specialized components:
 ```javascript
 function DeleteButton(props) {
   return (
-    <Button
-      {...props}
-      variant="danger"
-    >
+    <Button {...props} variant="danger">
       Delete
     </Button>
   );
@@ -172,10 +161,7 @@ function DeleteButton(props) {
 
 function SaveButton(props) {
   return (
-    <Button
-      {...props}
-      variant="primary"
-    >
+    <Button {...props} variant="primary">
       Save
     </Button>
   );
@@ -199,15 +185,13 @@ For example, with TypeScript, you can use discriminated unions to restrict incom
 
 Example:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   return (
     <>
-      <button onClick={() => setCount((prev) => prev + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount((prev) => prev + 1)}>{count}</button>
 
       <Layout content={<ExpensiveComponent />} />
     </>
@@ -221,11 +205,9 @@ The `Layout` may render again, and the child may also render.
 
 ### **Alternative: Pass stable JSX from a component above**
 
-```jsx
+```js
 function App() {
-  return (
-    <Parent content={<ExpensiveComponent />} />
-  );
+  return <Parent content={<ExpensiveComponent />} />;
 }
 
 function Parent({ content }) {
@@ -233,9 +215,7 @@ function Parent({ content }) {
 
   return (
     <>
-      <button onClick={() => setCount((prev) => prev + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount((prev) => prev + 1)}>{count}</button>
 
       <Layout content={content} />
     </>
@@ -306,10 +286,7 @@ function withPermission(Component, permission) {
 Usage:
 
 ```javascript
-const ProtectedDashboard = withPermission(
-  AdminDashboard,
-  "VIEW_DASHBOARD"
-);
+const ProtectedDashboard = withPermission(AdminDashboard, "VIEW_DASHBOARD");
 ```
 
 Comparison:
@@ -334,28 +311,19 @@ Also, UI permission checks are not security enforcement. The backend must indepe
 ### **Desired API**
 
 ```html
-<Select
-  value={selectedValue}
-  onValueChange={setSelectedValue}
->
+<select value="{selectedValue}" onValueChange="{setSelectedValue}">
   <Select.Trigger>
     <Select.Value placeholder="Select a country" />
   </Select.Trigger>
 
   <Select.Content>
-    <Select.Option value="india">
-      India
-    </Select.Option>
+    <Select.Option value="india"> India </Select.Option>
 
-    <Select.Option value="usa">
-      United States
-    </Select.Option>
+    <Select.Option value="usa"> United States </Select.Option>
 
-    <Select.Option value="uk">
-      United Kingdom
-    </Select.Option>
+    <Select.Option value="uk"> United Kingdom </Select.Option>
   </Select.Content>
-</Select>
+</select>
 ```
 
 ### **Architecture**

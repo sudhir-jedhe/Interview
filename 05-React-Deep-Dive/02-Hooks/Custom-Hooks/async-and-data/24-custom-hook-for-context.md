@@ -1,7 +1,13 @@
 Here is a complete, production-ready pattern for creating a React Context. It includes the Provider, the `useMemo` optimization to prevent render thrashing, and a custom hook with strict error handling.
 
-```jsx
-import React, { createContext, useContext, useState, useMemo, useCallback } from 'react';
+```js
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useMemo,
+  useCallback,
+} from "react";
 
 // 1. Create the Context
 // We pass `null` as the default value to strictly catch when the hook is used outside the provider.
@@ -17,7 +23,7 @@ export function AuthProvider({ children }) {
     setIsLoading(true);
     // Simulate API call
     setTimeout(() => {
-      setUser({ name: username, role: 'admin' });
+      setUser({ name: username, role: "admin" });
       setIsLoading(false);
     }, 1000);
   }, []);
@@ -30,18 +36,19 @@ export function AuthProvider({ children }) {
   // This is critical. If we passed `value={{ user, isLoading, login, logout }}` directly,
   // it would create a brand new object on EVERY render of AuthProvider, forcing EVERY
   // consuming component to re-render, even if the data inside didn't change.
-  const contextValue = useMemo(() => ({
-    user,
-    isLoading,
-    login,
-    logout
-  }), [user, isLoading, login, logout]); 
+  const contextValue = useMemo(
+    () => ({
+      user,
+      isLoading,
+      login,
+      logout,
+    }),
+    [user, isLoading, login, logout],
+  );
   // The object is only recreated when one of these specific dependencies changes.
 
   return (
-    <AuthContext.Provider value={contextValue}>
-      {children}
-    </AuthContext.Provider>
+    <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
   );
 }
 
@@ -52,12 +59,13 @@ export function useAuth() {
   // 5. Error Handling
   // If the context is null, it means the developer forgot to wrap the component tree in <AuthProvider>
   if (context === null) {
-    throw new Error('useAuth must be used within an AuthProvider component tree.');
+    throw new Error(
+      "useAuth must be used within an AuthProvider component tree.",
+    );
   }
 
   return context;
 }
-
 ```
 
 ### Why this pattern is the industry standard
@@ -77,12 +85,12 @@ If you write `<AuthContext.Provider login user, value="{{" }}>`, you are creatin
 
 The consumer components never need to know that `AuthContext` or `useContext` even exists. They simply import the hook and use it:
 
-```jsx
-import { useAuth } from './AuthContext';
+```js
+import { useAuth } from "./AuthContext";
 
 function UserProfile() {
   // Clean, simple, and strongly typed if using TypeScript
-  const { user, logout } = useAuth(); 
+  const { user, logout } = useAuth();
 
   if (!user) return <p>Please log in.</p>;
 
@@ -93,7 +101,6 @@ function UserProfile() {
     </div>
   );
 }
-
 ```
 
 Your Context + custom Hook pattern is a good approach for a React application. It provides **encapsulation, a clear Provider boundary, reusable access, and predictable error handling**.
@@ -121,9 +128,7 @@ Your explanation slightly overstates its benefits.
 Consider:
 
 ```javascript
-<AuthContext.Provider
-  value={{ user, isLoading, login, logout }}
->
+<AuthContext.Provider value={{ user, isLoading, login, logout }}>
   {children}
 </AuthContext.Provider>
 ```
@@ -147,7 +152,7 @@ Your current code:
 
 ```javascript
 setTimeout(() => {
-  setUser({ name: username, role: 'admin' });
+  setUser({ name: username, role: "admin" });
   setIsLoading(false);
 }, 1000);
 ```
@@ -200,15 +205,14 @@ For a real application:
 
 This version separates authentication state from authentication actions. That helps avoid unnecessary updates for components that only need the login/logout functions.
 
-```jsx
-
+```js
 import React, {
   createContext,
   useContext,
   useState,
   useMemo,
   useCallback,
-} from 'react';
+} from "react";
 
 // Separate contexts
 const AuthStateContext = createContext(null);
@@ -242,15 +246,9 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  const stateValue = useMemo(
-    () => ({ user, isLoading }),
-    [user, isLoading]
-  );
+  const stateValue = useMemo(() => ({ user, isLoading }), [user, isLoading]);
 
-  const actionsValue = useMemo(
-    () => ({ login, logout }),
-    [login, logout]
-  );
+  const actionsValue = useMemo(() => ({ login, logout }), [login, logout]);
 
   return (
     <AuthStateContext.Provider value={stateValue}>
@@ -266,9 +264,7 @@ export function useAuthState() {
   const context = useContext(AuthStateContext);
 
   if (context === null) {
-    throw new Error(
-      'useAuthState must be used within AuthProvider'
-    );
+    throw new Error("useAuthState must be used within AuthProvider");
   }
 
   return context;
@@ -279,19 +275,16 @@ export function useAuthActions() {
   const context = useContext(AuthActionsContext);
 
   if (context === null) {
-    throw new Error(
-      'useAuthActions must be used within AuthProvider'
-    );
+    throw new Error("useAuthActions must be used within AuthProvider");
   }
 
   return context;
 }
-
 ```
 
 Example consumer:
 
-```jsx
+```js
 function UserProfile() {
   const { user, isLoading } = useAuthState();
   const { logout } = useAuthActions();
@@ -309,7 +302,7 @@ function UserProfile() {
 }
 ```
 
-*Note:* `authApi` is an illustrative API service that you must implement. The example assumes logout should clear local user state even if the logout request fails; your application may need additional session-expiry handling.
+_Note:_ `authApi` is an illustrative API service that you must implement. The example assumes logout should clear local user state even if the logout request fails; your application may need additional session-expiry handling.
 
 ## **4. Senior React interview questions**
 

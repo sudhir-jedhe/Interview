@@ -153,23 +153,20 @@ Let's simulate an API request.
 ```javascript
 const getAccountBalance = () => {
   return new Promise((resolve, reject) => {
-
     console.log("Fetching account balance...");
 
     setTimeout(() => {
-
       const success = true;
 
       if (success) {
         resolve({
           accountNumber: "XXXX1234",
           balance: 75000,
-          currency: "INR"
+          currency: "INR",
         });
       } else {
         reject(new Error("Unable to fetch balance"));
       }
-
     }, 2000);
   });
 };
@@ -195,15 +192,19 @@ getAccountBalance()
 1. **Promise created**
 
    `getAccountBalance()` returns a Promise in the pending state.
+
 2. **API operation is in progress**
 
    The simulated 2-second timer is running.
+
 3. **Promise fulfilled or rejected**
 
    `resolve()` or `reject()` is called depending on the result.
+
 4. **Promise handler executes**
 
    `.then()` handles success; `.catch()` handles failure.
+
 5. **Finally executes**
 
    `.finally()` executes after the Promise settles, regardless of success or failure.
@@ -269,7 +270,7 @@ This is a very common senior JavaScript interview question.
 
 Consider a React component that displays a customer's account balance.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function AccountBalance() {
@@ -368,10 +369,9 @@ The first settlement wins. The later `reject()` has no effect.
 **Mistake 3: Assuming an API error always rejects a fetch Promise**
 
 ```javascript
-fetch("/api/accounts")
-  .then((response) => {
-    console.log(response.status);
-  });
+fetch("/api/accounts").then((response) => {
+  console.log(response.status);
+});
 ```
 
 Even an HTTP 500 response normally fulfills the fetch Promise. You must check `response.ok`.
@@ -462,36 +462,36 @@ Test your understanding
 8/8 revealed
 
 1. Can a Promise move from fulfilled to rejected?
-ANSWER
-No. A Promise can settle only once. Its first settlement determines its outcome.
+   ANSWER
+   No. A Promise can settle only once. Its first settlement determines its outcome.
 
 2. Is the Promise executor synchronous or asynchronous?
-ANSWER
-Synchronous. The executor runs immediately when the Promise is constructed.
+   ANSWER
+   Synchronous. The executor runs immediately when the Promise is constructed.
 
 3. Does .then() execute synchronously if the Promise is already resolved?
-ANSWER
-No. Its callback is scheduled as a microtask.
+   ANSWER
+   No. Its callback is scheduled as a microtask.
 
 4. What happens if you call resolve() twice?
-ANSWER
-Only the first settlement takes effect. Later resolve or reject calls are ignored.
+   ANSWER
+   Only the first settlement takes effect. Later resolve or reject calls are ignored.
 
 5. What is the difference between resolve(value) and return value inside .then()?
-ANSWER
-resolve(value) settles the Promise being constructed. Returning a value inside .then() fulfills the new Promise returned by then().
+   ANSWER
+   resolve(value) settles the Promise being constructed. Returning a value inside .then() fulfills the new Promise returned by then().
 
 6. Does fetch reject when the server returns HTTP 404?
-ANSWER
-No, not normally. Check response.ok and throw an error yourself.
+   ANSWER
+   No, not normally. Check response.ok and throw an error yourself.
 
 7. Can we create a Promise without using new Promise()?
-ANSWER
-Yes. APIs such as fetch, Promise.resolve(), Promise.reject() and async functions return Promises.
+   ANSWER
+   Yes. APIs such as fetch, Promise.resolve(), Promise.reject() and async functions return Promises.
 
 8. Can a Promise be cancelled?
-ANSWER
-A native Promise has no built-in cancellation method. The underlying operation may support cancellation, such as fetch with AbortController.
+   ANSWER
+   A native Promise has no built-in cancellation method. The underlying operation may support cancellation, such as fetch with AbortController.
 
 Reset answers
 
@@ -612,33 +612,30 @@ Let's create three API functions.
 
 ```javascript
 function getCustomerProfile() {
-  return fetch("/api/customer/profile")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("Customer profile API failed");
-      }
-      return response.json();
-    });
+  return fetch("/api/customer/profile").then((response) => {
+    if (!response.ok) {
+      throw new Error("Customer profile API failed");
+    }
+    return response.json();
+  });
 }
 
 function getBankAccounts(customerId) {
-  return fetch(`/api/accounts?customerId=${customerId}`)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("Accounts API failed");
-      }
-      return response.json();
-    });
+  return fetch(`/api/accounts?customerId=${customerId}`).then((response) => {
+    if (!response.ok) {
+      throw new Error("Accounts API failed");
+    }
+    return response.json();
+  });
 }
 
 function getTransactions(accountId) {
-  return fetch(`/api/transactions?accountId=${accountId}`)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("Transactions API failed");
-      }
-      return response.json();
-    });
+  return fetch(`/api/transactions?accountId=${accountId}`).then((response) => {
+    if (!response.ok) {
+      throw new Error("Transactions API failed");
+    }
+    return response.json();
+  });
 }
 ```
 
@@ -646,7 +643,6 @@ Now connect them using Promise chaining:
 
 ```javascript
 getCustomerProfile()
-
   .then((customer) => {
     console.log("Customer:", customer);
 
@@ -694,9 +690,9 @@ Suppose the API responses are:
   {
     id: 456,
     accountType: "Savings",
-    balance: 75000
-  }
-]
+    balance: 75000,
+  },
+];
 ```
 
 **API 3 – Transactions**
@@ -704,8 +700,8 @@ Suppose the API responses are:
 ```javascript
 [
   { id: 1, amount: 5000, type: "Credit" },
-  { id: 2, amount: 2000, type: "Debit" }
-]
+  { id: 2, amount: 2000, type: "Debit" },
+];
 ```
 
 Expected console output:
@@ -735,7 +731,6 @@ Consider this incorrect code:
 
 ```javascript
 getCustomerProfile()
-
   .then((customer) => {
     getBankAccounts(customer.id);
   })
@@ -820,17 +815,15 @@ const dashboardData = Promise.all([
   getAccountBalance(),
   getCreditCardDetails(),
   getInvestmentPortfolio(),
-  getNotifications()
+  getNotifications(),
 ]);
 
 dashboardData
   .then(([balance, cards, investments, notifications]) => {
-
     console.log("Balance:", balance);
     console.log("Cards:", cards);
     console.log("Investments:", investments);
     console.log("Notifications:", notifications);
-
   })
   .catch((error) => {
     console.error("Dashboard API failed:", error);
@@ -884,20 +877,15 @@ Example:
 Promise.allSettled([
   getAccountBalance(),
   getCreditCardDetails(),
-  getInvestmentPortfolio()
-])
-.then((results) => {
-
+  getInvestmentPortfolio(),
+]).then((results) => {
   results.forEach((result, index) => {
-
     if (result.status === "fulfilled") {
       console.log("API success:", result.value);
     } else {
       console.log("API failed:", result.reason);
     }
-
   });
-
 });
 ```
 
@@ -911,35 +899,26 @@ This is a more realistic senior-level scenario.
 
 ```javascript
 getCustomerProfile()
-
   .then((customer) => {
-
     return getBankAccounts(customer.id);
-
   })
 
   .then((accounts) => {
-
     const accountId = accounts[0].id;
 
     return Promise.all([
       getTransactions(accountId),
-      getAccountStatements(accountId)
+      getAccountStatements(accountId),
     ]);
-
   })
 
   .then(([transactions, statements]) => {
-
     console.log("Transactions:", transactions);
     console.log("Statements:", statements);
-
   })
 
   .catch((error) => {
-
     console.error("Banking dashboard error:", error);
-
   });
 ```
 
@@ -954,7 +933,7 @@ This is a strong example to explain in a senior React interview.
 
 Suppose your banking dashboard needs customer profile, accounts and transactions.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function BankingDashboard() {
@@ -968,10 +947,9 @@ function BankingDashboard() {
     async function loadDashboard() {
       try {
         // API 1: Fetch customer
-        const customerResponse = await fetch(
-          "/api/customer/profile",
-          { signal: controller.signal }
-        );
+        const customerResponse = await fetch("/api/customer/profile", {
+          signal: controller.signal,
+        });
 
         if (!customerResponse.ok) {
           throw new Error("Customer API failed");
@@ -982,7 +960,7 @@ function BankingDashboard() {
         // API 2: Fetch accounts
         const accountsResponse = await fetch(
           `/api/accounts?customerId=${customer.id}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!accountsResponse.ok) {
@@ -999,15 +977,14 @@ function BankingDashboard() {
         const accountId = accounts[0].id;
 
         // API 3 and 4: Independent requests
-        const [transactionsResponse, statementsResponse] =
-          await Promise.all([
-            fetch(`/api/transactions?accountId=${accountId}`, {
-              signal: controller.signal
-            }),
-            fetch(`/api/statements?accountId=${accountId}`, {
-              signal: controller.signal
-            })
-          ]);
+        const [transactionsResponse, statementsResponse] = await Promise.all([
+          fetch(`/api/transactions?accountId=${accountId}`, {
+            signal: controller.signal,
+          }),
+          fetch(`/api/statements?accountId=${accountId}`, {
+            signal: controller.signal,
+          }),
+        ]);
 
         if (!transactionsResponse.ok || !statementsResponse.ok) {
           throw new Error("Dashboard details API failed");
@@ -1015,16 +992,15 @@ function BankingDashboard() {
 
         const [transactions, statements] = await Promise.all([
           transactionsResponse.json(),
-          statementsResponse.json()
+          statementsResponse.json(),
         ]);
 
         setDashboard({
           customer,
           accounts,
           transactions,
-          statements
+          statements,
         });
-
       } catch (err) {
         if (err.name !== "AbortError") {
           setError(err.message);
@@ -1039,7 +1015,6 @@ function BankingDashboard() {
     loadDashboard();
 
     return () => controller.abort();
-
   }, []);
 
   if (loading) return <p>Loading dashboard...</p>;
@@ -1138,8 +1113,8 @@ This approach helps me organize asynchronous operations, avoid unnecessary seque
 **Scenario:** You have three APIs:
 
 ```javascript
-getCustomer();       // Returns customer ID
-getAccounts(id);     // Returns account list
+getCustomer(); // Returns customer ID
+getAccounts(id); // Returns account list
 getTransactions(id); // Returns transaction list
 ```
 
@@ -1380,7 +1355,6 @@ You can use `catch()` and `throw`.
 
 ```javascript
 getCustomer()
-
   .then((customer) => {
     return getAccounts(customer.id);
   })
@@ -1454,9 +1428,7 @@ async function apiRequest(url, options = {}) {
   const response = await fetch(url, options);
 
   if (!response.ok) {
-    const error = new Error(
-      `API failed with status ${response.status}`
-    );
+    const error = new Error(`API failed with status ${response.status}`);
 
     error.status = response.status;
     throw error;
@@ -1508,13 +1480,8 @@ For example:
 ### **Implement a reusable retry function**
 
 ```javascript
-function retryPromise(
-  apiFunction,
-  retries = 3,
-  delay = 1000
-) {
+function retryPromise(apiFunction, retries = 3, delay = 1000) {
   return apiFunction().catch((error) => {
-
     if (retries === 0) {
       throw error;
     }
@@ -1524,13 +1491,8 @@ function retryPromise(
     return new Promise((resolve) => {
       setTimeout(resolve, delay);
     }).then(() => {
-      return retryPromise(
-        apiFunction,
-        retries - 1,
-        delay * 2
-      );
+      return retryPromise(apiFunction, retries - 1, delay * 2);
     });
-
   });
 }
 ```
@@ -1539,14 +1501,13 @@ Usage:
 
 ```javascript
 function getAccountBalance() {
-  return fetch("/api/accounts/balance")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("Balance API failed");
-      }
+  return fetch("/api/accounts/balance").then((response) => {
+    if (!response.ok) {
+      throw new Error("Balance API failed");
+    }
 
-      return response.json();
-    });
+    return response.json();
+  });
 }
 
 retryPromise(getAccountBalance, 3, 1000)
@@ -1565,15 +1526,19 @@ retryPromise(getAccountBalance, 3, 1000)
 1. **First attempt**
 
    Request immediately.
+
 2. **First retry**
 
    Wait 1 second.
+
 3. **Second retry**
 
    Wait 2 seconds.
+
 4. **Third retry**
 
    Wait 4 seconds.
+
 5. **Final result**
 
    Return successful data or reject after exhausting retries.
@@ -1592,10 +1557,7 @@ Jitter introduces a random variation into the retry delay.
 const baseDelay = 1000;
 const maxDelay = 10000;
 
-const delay = Math.min(
-  maxDelay,
-  baseDelay * Math.pow(2, attempt)
-);
+const delay = Math.min(maxDelay, baseDelay * Math.pow(2, attempt));
 
 const jitteredDelay = Math.random() * delay;
 ```
@@ -1614,7 +1576,7 @@ In production, also consider:
 
 Consider a transaction history component.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Transactions() {
@@ -1630,10 +1592,9 @@ function Transactions() {
         setLoading(true);
         setError("");
 
-        const response = await fetch(
-          "/api/transactions",
-          { signal: controller.signal }
-        );
+        const response = await fetch("/api/transactions", {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Unable to load transactions");
@@ -1642,12 +1603,10 @@ function Transactions() {
         const data = await response.json();
 
         setTransactions(data);
-
       } catch (err) {
         if (err.name !== "AbortError") {
           setError(err.message);
         }
-
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);
@@ -1658,7 +1617,6 @@ function Transactions() {
     fetchTransactions();
 
     return () => controller.abort();
-
   }, []);
 
   if (loading) return <p>Loading transactions...</p>;
@@ -1667,9 +1625,7 @@ function Transactions() {
     return (
       <div>
         <p>{error}</p>
-        <button onClick={() => window.location.reload()}>
-          Reload
-        </button>
+        <button onClick={() => window.location.reload()}>Reload</button>
       </div>
     );
   }
@@ -1718,10 +1674,8 @@ Use `Promise.allSettled()`.
 Promise.allSettled([
   getAccountBalance(),
   getInvestments(),
-  getTransactions()
-])
-.then(([balanceResult, investmentResult, transactionResult]) => {
-
+  getTransactions(),
+]).then(([balanceResult, investmentResult, transactionResult]) => {
   if (balanceResult.status === "fulfilled") {
     console.log("Balance:", balanceResult.value);
   } else {
@@ -1739,7 +1693,6 @@ Promise.allSettled([
   } else {
     console.log("Transactions unavailable");
   }
-
 });
 ```
 
@@ -1932,31 +1885,24 @@ const cardAPI = fetch("/api/cards");
 const investmentAPI = fetch("/api/investments");
 const transactionAPI = fetch("/api/transactions");
 
-Promise.all([
-  accountAPI,
-  cardAPI,
-  investmentAPI,
-  transactionAPI
-])
-.then(async ([account, cards, investments, transactions]) => {
+Promise.all([accountAPI, cardAPI, investmentAPI, transactionAPI])
+  .then(async ([account, cards, investments, transactions]) => {
+    const [accountData, cardData, investmentData, transactionData] =
+      await Promise.all([
+        account.json(),
+        cards.json(),
+        investments.json(),
+        transactions.json(),
+      ]);
 
-  const [accountData, cardData, investmentData, transactionData] =
-    await Promise.all([
-      account.json(),
-      cards.json(),
-      investments.json(),
-      transactions.json()
-    ]);
-
-  console.log("Account:", accountData);
-  console.log("Cards:", cardData);
-  console.log("Investments:", investmentData);
-  console.log("Transactions:", transactionData);
-
-})
-.catch((error) => {
-  console.error("Dashboard loading failed:", error);
-});
+    console.log("Account:", accountData);
+    console.log("Cards:", cardData);
+    console.log("Investments:", investmentData);
+    console.log("Transactions:", transactionData);
+  })
+  .catch((error) => {
+    console.error("Dashboard loading failed:", error);
+  });
 ```
 
 For production, check `response.ok` on each response before parsing JSON. `fetch()` does not reject automatically for HTTP 4xx or 5xx responses.
@@ -2014,10 +1960,9 @@ const p1 = Promise.resolve("Account");
 const p2 = Promise.resolve("Cards");
 const p3 = Promise.resolve("Transactions");
 
-Promise.all([p1, p2, p3])
-  .then((result) => {
-    console.log(result);
-  });
+Promise.all([p1, p2, p3]).then((result) => {
+  console.log(result);
+});
 
 console.log("Dashboard started");
 ```
@@ -2059,36 +2004,29 @@ Use `Promise.allSettled()`.
 
 ```javascript
 const accountAPI = Promise.resolve({
-  balance: 75000
+  balance: 75000,
 });
 
 const investmentAPI = Promise.reject(
-  new Error("Investment service unavailable")
+  new Error("Investment service unavailable"),
 );
 
 const transactionAPI = Promise.resolve([
   { id: 1, amount: 5000 },
-  { id: 2, amount: 2000 }
+  { id: 2, amount: 2000 },
 ]);
 
-Promise.allSettled([
-  accountAPI,
-  investmentAPI,
-  transactionAPI
-])
-.then((results) => {
-
-  results.forEach((result, index) => {
-
-    if (result.status === "fulfilled") {
-      console.log(`API ${index + 1} Success:`, result.value);
-    } else {
-      console.log(`API ${index + 1} Failed:`, result.reason.message);
-    }
-
-  });
-
-});
+Promise.allSettled([accountAPI, investmentAPI, transactionAPI]).then(
+  (results) => {
+    results.forEach((result, index) => {
+      if (result.status === "fulfilled") {
+        console.log(`API ${index + 1} Success:`, result.value);
+      } else {
+        console.log(`API ${index + 1} Failed:`, result.reason.message);
+      }
+    });
+  },
+);
 ```
 
 Output
@@ -2167,23 +2105,18 @@ We can use `Promise.race()`.
 const accountAPI = fetch("/api/account");
 
 const timeoutAPI = new Promise((resolve, reject) => {
-
   setTimeout(() => {
     reject(new Error("Request timed out"));
   }, 5000);
-
 });
 
-Promise.race([
-  accountAPI,
-  timeoutAPI
-])
-.then((response) => {
-  console.log("API response received:", response);
-})
-.catch((error) => {
-  console.log("Error:", error.message);
-});
+Promise.race([accountAPI, timeoutAPI])
+  .then((response) => {
+    console.log("API response received:", response);
+  })
+  .catch((error) => {
+    console.log("Error:", error.message);
+  });
 ```
 
 ### **Execution flow**
@@ -2230,7 +2163,7 @@ async function fetchWithTimeout(url, timeout = 5000) {
 
   try {
     const response = await fetch(url, {
-      signal: controller.signal
+      signal: controller.signal,
     });
 
     if (!response.ok) {
@@ -2238,14 +2171,12 @@ async function fetchWithTimeout(url, timeout = 5000) {
     }
 
     return await response.json();
-
   } catch (error) {
     if (error.name === "AbortError") {
       throw new Error("Banking API request timed out");
     }
 
     throw error;
-
   } finally {
     clearTimeout(timeoutId);
   }
@@ -2277,8 +2208,7 @@ const p3 = new Promise((resolve) => {
   setTimeout(() => resolve("Investment API"), 2000);
 });
 
-Promise.race([p1, p2, p3])
-  .then((result) => console.log(result));
+Promise.race([p1, p2, p3]).then((result) => console.log(result));
 ```
 
 Correct output
@@ -2309,35 +2239,28 @@ Imagine a banking system has multiple read-only service endpoints that can provi
 You want to display account information from whichever endpoint successfully responds first.
 
 ```javascript
-const primaryAPI = fetch("/api/primary/account")
-  .then((response) => {
-    if (!response.ok) throw new Error("Primary failed");
-    return response.json();
-  });
-
-const secondaryAPI = fetch("/api/secondary/account")
-  .then((response) => {
-    if (!response.ok) throw new Error("Secondary failed");
-    return response.json();
-  });
-
-const backupAPI = fetch("/api/backup/account")
-  .then((response) => {
-    if (!response.ok) throw new Error("Backup failed");
-    return response.json();
-  });
-
-Promise.any([
-  primaryAPI,
-  secondaryAPI,
-  backupAPI
-])
-.then((account) => {
-  console.log("Account data:", account);
-})
-.catch((error) => {
-  console.log("All endpoints failed:", error.errors);
+const primaryAPI = fetch("/api/primary/account").then((response) => {
+  if (!response.ok) throw new Error("Primary failed");
+  return response.json();
 });
+
+const secondaryAPI = fetch("/api/secondary/account").then((response) => {
+  if (!response.ok) throw new Error("Secondary failed");
+  return response.json();
+});
+
+const backupAPI = fetch("/api/backup/account").then((response) => {
+  if (!response.ok) throw new Error("Backup failed");
+  return response.json();
+});
+
+Promise.any([primaryAPI, secondaryAPI, backupAPI])
+  .then((account) => {
+    console.log("Account data:", account);
+  })
+  .catch((error) => {
+    console.log("All endpoints failed:", error.errors);
+  });
 ```
 
 Suppose:
@@ -2364,9 +2287,8 @@ Why?
 Promise.any([
   Promise.reject("Primary failed"),
   Promise.reject("Secondary failed"),
-  Promise.reject("Backup failed")
-])
-.catch((error) => {
+  Promise.reject("Backup failed"),
+]).catch((error) => {
   console.log(error.name);
   console.log(error.errors);
 });
@@ -2404,7 +2326,7 @@ The error is an `AggregateError`, containing all rejection reasons in its `error
 const promises = [
   Promise.reject("API 1 failed"),
   Promise.resolve("API 2 success"),
-  Promise.resolve("API 3 success")
+  Promise.resolve("API 3 success"),
 ];
 
 Promise.race(promises).catch(console.log);
@@ -2426,17 +2348,13 @@ The first Promise is already rejected, so `race()` rejects. `any()` ignores that
 This is a good question for experienced JavaScript developers.
 
 ```javascript
-Promise.all([])
-  .then((result) => console.log("ALL:", result));
+Promise.all([]).then((result) => console.log("ALL:", result));
 
-Promise.allSettled([])
-  .then((result) => console.log("ALL SETTLED:", result));
+Promise.allSettled([]).then((result) => console.log("ALL SETTLED:", result));
 
-Promise.race([])
-  .then((result) => console.log("RACE:", result));
+Promise.race([]).then((result) => console.log("RACE:", result));
 
-Promise.any([])
-  .catch((error) => console.log("ANY:", error.name));
+Promise.any([]).catch((error) => console.log("ANY:", error.name));
 
 console.log("END");
 ```
@@ -2477,10 +2395,7 @@ Notice that the `.then()` and `.catch()` callbacks execute asynchronously as mic
 For example:
 
 ```javascript
-Promise.all([
-  getAccountBalance,
-  getTransactions
-]);
+Promise.all([getAccountBalance, getTransactions]);
 ```
 
 This does not call either function.
@@ -2488,10 +2403,7 @@ This does not call either function.
 Correct:
 
 ```javascript
-Promise.all([
-  getAccountBalance(),
-  getTransactions()
-]);
+Promise.all([getAccountBalance(), getTransactions()]);
 ```
 
 The function calls start the operations.
@@ -2519,7 +2431,7 @@ Try predicting the outputs before revealing the answers.
 
 **Question 1. What is the output?**
 
-Promise.all([\n  Promise.resolve('A'),\n  Promise.resolve('B'),\n  Promise.resolve('C')\n]).then(console.log);
+Promise.all([\n Promise.resolve('A'),\n Promise.resolve('B'),\n Promise.resolve('C')\n]).then(console.log);
 
 A B C
 
@@ -2531,7 +2443,7 @@ Error
 
 **Question 2. What is the output?**
 
-Promise.all([\n  Promise.resolve('A'),\n  Promise.reject('B'),\n  Promise.resolve('C')\n]).then(console.log).catch(console.log);
+Promise.all([\n Promise.resolve('A'),\n Promise.reject('B'),\n Promise.resolve('C')\n]).then(console.log).catch(console.log);
 
 ['A', 'B', 'C']
 
@@ -2543,7 +2455,7 @@ C
 
 **Question 3. What is the output?**
 
-Promise.race([\n  Promise.reject('Failed'),\n  Promise.resolve('Success')\n]).then(console.log).catch(console.log);
+Promise.race([\n Promise.reject('Failed'),\n Promise.resolve('Success')\n]).then(console.log).catch(console.log);
 
 Success
 
@@ -2555,7 +2467,7 @@ AggregateError
 
 **Question 4. What is the output?**
 
-Promise.any([\n  Promise.reject('A'),\n  Promise.resolve('B'),\n  Promise.resolve('C')\n]).then(console.log);
+Promise.any([\n Promise.reject('A'),\n Promise.resolve('B'),\n Promise.resolve('C')\n]).then(console.log);
 
 A
 
@@ -2567,7 +2479,7 @@ AggregateError
 
 **Question 5. What is the output?**
 
-Promise.allSettled([\n  Promise.resolve(10),\n  Promise.reject(20)\n]).then(results => {\n  console.log(results.map(x => x.status));\n});
+Promise.allSettled([\n Promise.resolve(10),\n Promise.reject(20)\n]).then(results => {\n console.log(results.map(x => x.status));\n});
 
 ['fulfilled', 'rejected']
 
@@ -2600,21 +2512,27 @@ Your Promise learning sequence is progressing like this:
 1. **Promise basics**
 
    Covered
+
 2. **Promise chaining**
 
    Covered
+
 3. **Error handling**
 
    Covered
+
 4. **Promise API**
 
    Covered
+
 5. **Promisification**
 
    Convert callback-based APIs into Promise-based APIs.
+
 6. **Microtask queue**
 
    Event loop, call stack, microtasks and macrotasks.
+
 7. **Async/Await**
 
    Sequential vs parallel execution, error handling and practical React usage.
@@ -2678,7 +2596,7 @@ const promises = [
   Promise.resolve("Account Details"),
   Promise.reject("Investment API Failed"),
   Promise.resolve("Transaction Details"),
-  Promise.resolve("Card Details")
+  Promise.resolve("Card Details"),
 ];
 
 Promise.allSettled(promises).then((results) => {
@@ -2693,8 +2611,8 @@ Output:
   { status: "fulfilled", value: "Account Details" },
   { status: "rejected", reason: "Investment API Failed" },
   { status: "fulfilled", value: "Transaction Details" },
-  { status: "fulfilled", value: "Card Details" }
-]
+  { status: "fulfilled", value: "Card Details" },
+];
 ```
 
 Important points:
@@ -2782,14 +2700,12 @@ This is a common senior React/JavaScript interview question.
 const promises = [
   Promise.reject("API 1 Failed"),
   Promise.resolve("API 2 Success"),
-  Promise.resolve("API 3 Success")
+  Promise.resolve("API 3 Success"),
 ];
 
-Promise.race(promises)
-  .catch(error => console.log("Race:", error));
+Promise.race(promises).catch((error) => console.log("Race:", error));
 
-Promise.any(promises)
-  .then(result => console.log("Any:", result));
+Promise.any(promises).then((result) => console.log("Any:", result));
 ```
 
 Output:

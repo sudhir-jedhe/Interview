@@ -26,7 +26,7 @@ Runtime observability guidance for micro-frontends specifically highlights using
 
 ## Strategy 1: Boundary Around Each Remote MFE
 
-```jsx
+```js
 <AppShell>
   <ErrorBoundary mfe="Header">
     <HeaderMFE />
@@ -56,7 +56,7 @@ Rest of application works
 
 ## Production Error Boundary
 
-```jsx
+```js
 class MFEErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -109,7 +109,7 @@ Frontend monitoring platforms frequently use error tracking, replay, tracing and
 
 ## Advanced Fallback
 
-```jsx
+```js
 <ErrorBoundary>
   <Suspense fallback={<Loader />}>
     <CheckoutMFE />
@@ -128,4 +128,3 @@ Remote Load Failures
 independently.
 
 ---
-

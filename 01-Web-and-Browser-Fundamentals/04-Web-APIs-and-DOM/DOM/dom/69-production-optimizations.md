@@ -12,13 +12,13 @@ Avoids unnecessary row rerenders.
 
 ## Stable Keys
 
-```jsx
+```js
 <Row key={row.id} />
 ```
 
 Never:
 
-```jsx
+```js
 key = { index };
 ```
 
@@ -58,4 +58,3 @@ write all
 ```
 
 ---
-

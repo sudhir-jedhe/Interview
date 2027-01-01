@@ -1,4 +1,4 @@
-The CSS `contain` property isolates subtrees of the DOM from the rest of the document. By explicitly telling the browser engine, *"Changes inside this container will never affect elements outside it,"* the browser restricts style recalculations, layout reflows, and repaints strictly to that subtree rather than invalidating the entire page tree.
+The CSS `contain` property isolates subtrees of the DOM from the rest of the document. By explicitly telling the browser engine, _"Changes inside this container will never affect elements outside it,"_ the browser restricts style recalculations, layout reflows, and repaints strictly to that subtree rather than invalidating the entire page tree.
 
 In React applications with rapid state updates, animations, or dynamic lists, using `contain` eliminates **forced synchronous reflows (layout thrashing)** and keeps interactions at a consistent 60fps.
 
@@ -10,7 +10,7 @@ In React applications with rapid state updates, animations, or dynamic lists, us
 | ------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | **`layout`**  | Internal layout changes (e.g. height, padding, flex wrap) do not trigger reflow of outside siblings or ancestors.           | Dynamic cards, expanding accordions, feed items.                  |
 | **`paint`**   | Descendants cannot display outside the container's bounds (acts like `overflow: clip`). Off-screen subtrees can skip paint. | Modals, off-canvas drawers, canvas/SVG widgets.                   |
-| **`size`**    | Container size is calculated *without* checking child dimensions. **Requires explicit width and/or height.**                | Static widgets, fixed-size charts, virtual list rows.             |
+| **`size`**    | Container size is calculated _without_ checking child dimensions. **Requires explicit width and/or height.**                | Static widgets, fixed-size charts, virtual list rows.             |
 | **`style`**   | Scopes CSS counters and quotes so incrementing counters inside don't bleed into outer page lists.                           | Tree views, nested comment threads with counters.                 |
 | **`content`** | Shorthand for `contain: layout paint style`.                                                                                | **Default choice for most dynamic components.**                   |
 | **`strict`**  | Shorthand for `contain: size layout paint style`.                                                                           | Fixed-dimension containers (e.g., fixed-height sidebars/widgets). |
@@ -25,7 +25,7 @@ Layout thrashing happens when React updates DOM properties in rapid succession (
 
 When one card animates its dimensions or reveals content, standard CSS causes the browser to check whether surrounding cards or parent containers shift.
 
-```tsx
+```js
 // src/components/DataCard.tsx
 import React, { useState } from 'react';
 
@@ -64,7 +64,7 @@ export function DataCard({ title, metrics }: { title: string; metrics: number[] 
 
 ```
 
-* **Performance Gain:** When `expanded` flips to `true`, the browser engine recalculates layout *only* within that individual `div`, leaving sibling cards and page-level containers untouched.
+- **Performance Gain:** When `expanded` flips to `true`, the browser engine recalculates layout _only_ within that individual `div`, leaving sibling cards and page-level containers untouched.
 
 ---
 
@@ -72,7 +72,7 @@ export function DataCard({ title, metrics }: { title: string; metrics: number[] 
 
 If your layout contains widgets with fixed dimensions (e.g., charts or metric cards), applying `contain: strict` yields maximum layout isolation:
 
-```tsx
+```js
 // src/components/ChartWidget.tsx
 import React from 'react';
 
@@ -102,7 +102,7 @@ export function ChartWidget({ children }: { children: React.ReactNode }) {
 
 When a websocket receives 50 messages/second, appending new DOM nodes normally causes the entire scrollable container's ancestor tree to recalculate its geometry.
 
-```tsx
+```js
 // src/components/LiveMessageStream.tsx
 import React from 'react';
 
@@ -141,10 +141,10 @@ export function LiveMessageStream({ messages }: { messages: string[] }) {
 
 ### 3. Key Rules & Gotchas
 
-* **`contain: size` Requires Explicit Dimensions:** If you set `contain: size` (or `contain: strict`) without setting an explicit `width` / `height` (or `min-width` / `min-height`), the browser computes its size as **`0px × 0px`**, collapsing the container completely.
-* **`contain: paint` Acts as a Stacking & Clipping Boundary:**
-* Creates a new stacking context (`z-index` behaves locally).
-* Clips children like `overflow: hidden`. Tooltips or dropdown menus rendered inside a `contain: paint` node will be clipped at the boundary unless rendered through a **React Portal** to `document.body`.
+- **`contain: size` Requires Explicit Dimensions:** If you set `contain: size` (or `contain: strict`) without setting an explicit `width` / `height` (or `min-width` / `min-height`), the browser computes its size as **`0px × 0px`**, collapsing the container completely.
+- **`contain: paint` Acts as a Stacking & Clipping Boundary:**
+- Creates a new stacking context (`z-index` behaves locally).
+- Clips children like `overflow: hidden`. Tooltips or dropdown menus rendered inside a `contain: paint` node will be clipped at the boundary unless rendered through a **React Portal** to `document.body`.
 
-* **Absolute / Fixed Positioning Anchoring:**
-`contain: layout` or `contain: paint` causes the container to act as the containing block for `position: absolute` and `position: fixed` children (similar to `position: relative`).
+- **Absolute / Fixed Positioning Anchoring:**
+  `contain: layout` or `contain: paint` causes the container to act as the containing block for `position: absolute` and `position: fixed` children (similar to `position: relative`).

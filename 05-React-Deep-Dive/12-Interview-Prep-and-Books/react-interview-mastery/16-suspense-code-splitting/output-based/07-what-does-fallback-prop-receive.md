@@ -1,6 +1,6 @@
 # What Does the `fallback` Prop Receive — a Rendered Value or Something Else?
 
-```jsx
+```js
 function App() {
   console.log(typeof (<p>Loading...</p>));
   return (

@@ -18,30 +18,30 @@ Implement a function that:
 
 ```javascript
 function customPromiseAll(iterable) {
-    return new Promise((resolve, reject) => {
-        const items = Array.from(iterable);
-        const results = [];
+  return new Promise((resolve, reject) => {
+    const items = Array.from(iterable);
+    const results = [];
 
-        if (items.length === 0) {
+    if (items.length === 0) {
+      resolve(results);
+      return;
+    }
+
+    let completed = 0;
+
+    items.forEach((item, index) => {
+      Promise.resolve(item)
+        .then((value) => {
+          results[index] = value;
+          completed++;
+
+          if (completed === items.length) {
             resolve(results);
-            return;
-        }
-
-        let completed = 0;
-
-        items.forEach((item, index) => {
-            Promise.resolve(item)
-                .then(value => {
-                    results[index] = value;
-                    completed++;
-
-                    if (completed === items.length) {
-                        resolve(results);
-                    }
-                })
-                .catch(reject);
-        });
+          }
+        })
+        .catch(reject);
     });
+  });
 }
 ```
 
@@ -53,42 +53,38 @@ const p2 = Promise.resolve(20);
 const p3 = Promise.resolve(30);
 
 customPromiseAll([p1, p2, p3])
-    .then(result => console.log(result))
-    .catch(error => console.error(error));
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
 ```
 
 Output:
 
 ```javascript
-[10, 20, 30]
+[10, 20, 30];
 ```
 
 ### **Example 2: Mixed promises and normal values**
 
 ```javascript
-customPromiseAll([
-    Promise.resolve('A'),
-    'B',
-    100
-]).then(console.log);
+customPromiseAll([Promise.resolve("A"), "B", 100]).then(console.log);
 ```
 
 Output:
 
 ```javascript
-['A', 'B', 100]
+["A", "B", 100];
 ```
 
 ### **Example 3: One promise rejects**
 
 ```javascript
 customPromiseAll([
-    Promise.resolve(10),
-    Promise.reject('API failed'),
-    Promise.resolve(30)
+  Promise.resolve(10),
+  Promise.reject("API failed"),
+  Promise.resolve(30),
 ])
-.then(console.log)
-.catch(console.error);
+  .then(console.log)
+  .catch(console.error);
 ```
 
 Output:
@@ -100,7 +96,7 @@ API failed
 ### **Why do we use **`Promise.resolve()`**?**
 
 ```javascript
-Promise.resolve(item)
+Promise.resolve(item);
 ```
 
 It converts normal values and thenables into promises.
@@ -113,9 +109,9 @@ Consider:
 
 ```javascript
 const promises = [
-    delay(3000).then(() => 'A'),
-    delay(1000).then(() => 'B'),
-    delay(2000).then(() => 'C')
+  delay(3000).then(() => "A"),
+  delay(1000).then(() => "B"),
+  delay(2000).then(() => "C"),
 ];
 ```
 
@@ -128,7 +124,7 @@ B → C → A
 But Promise.all returns:
 
 ```javascript
-['A', 'B', 'C']
+["A", "B", "C"];
 ```
 
 Because results are stored using the original input index.
@@ -172,34 +168,34 @@ Instead of making five API requests, wait until typing stops.
 
 ```javascript
 function debounce(callback, delay) {
-    let timerId;
+  let timerId;
 
-    function debounced(...args) {
-        const context = this;
+  function debounced(...args) {
+    const context = this;
 
-        clearTimeout(timerId);
+    clearTimeout(timerId);
 
-        timerId = setTimeout(() => {
-            callback.apply(context, args);
-            timerId = undefined;
-        }, delay);
-    }
+    timerId = setTimeout(() => {
+      callback.apply(context, args);
+      timerId = undefined;
+    }, delay);
+  }
 
-    debounced.cancel = () => {
-        clearTimeout(timerId);
-        timerId = undefined;
-    };
+  debounced.cancel = () => {
+    clearTimeout(timerId);
+    timerId = undefined;
+  };
 
-    debounced.flush = () => {
-        if (timerId === undefined) return;
+  debounced.flush = () => {
+    if (timerId === undefined) return;
 
-        clearTimeout(timerId);
-        timerId = undefined;
+    clearTimeout(timerId);
+    timerId = undefined;
 
-        callback();
-    };
+    callback();
+  };
 
-    return debounced;
+  return debounced;
 }
 ```
 
@@ -207,56 +203,56 @@ A more complete implementation should preserve the latest arguments and `this` v
 
 ```javascript
 function debounce(callback, delay) {
-    let timerId;
-    let latestArgs;
-    let latestThis;
+  let timerId;
+  let latestArgs;
+  let latestThis;
 
-    function invoke() {
-        const args = latestArgs;
-        const context = latestThis;
+  function invoke() {
+    const args = latestArgs;
+    const context = latestThis;
 
-        timerId = undefined;
-        latestArgs = latestThis = undefined;
+    timerId = undefined;
+    latestArgs = latestThis = undefined;
 
-        callback.apply(context, args);
+    callback.apply(context, args);
+  }
+
+  function debounced(...args) {
+    latestArgs = args;
+    latestThis = this;
+
+    clearTimeout(timerId);
+
+    timerId = setTimeout(invoke, delay);
+  }
+
+  debounced.cancel = () => {
+    clearTimeout(timerId);
+    timerId = undefined;
+    latestArgs = latestThis = undefined;
+  };
+
+  debounced.flush = () => {
+    if (timerId !== undefined) {
+      clearTimeout(timerId);
+      invoke();
     }
+  };
 
-    function debounced(...args) {
-        latestArgs = args;
-        latestThis = this;
-
-        clearTimeout(timerId);
-
-        timerId = setTimeout(invoke, delay);
-    }
-
-    debounced.cancel = () => {
-        clearTimeout(timerId);
-        timerId = undefined;
-        latestArgs = latestThis = undefined;
-    };
-
-    debounced.flush = () => {
-        if (timerId !== undefined) {
-            clearTimeout(timerId);
-            invoke();
-        }
-    };
-
-    return debounced;
+  return debounced;
 }
 ```
 
 Usage:
 
 ```javascript
-const search = debounce(query => {
-    console.log('API request:', query);
+const search = debounce((query) => {
+  console.log("API request:", query);
 }, 500);
 
-search('R');
-search('Re');
-search('React');
+search("R");
+search("Re");
+search("React");
 ```
 
 Only the last call executes after 500ms of inactivity.
@@ -270,7 +266,7 @@ search.cancel();
 Flush immediately:
 
 ```javascript
-search('JavaScript');
+search("JavaScript");
 search.flush();
 ```
 
@@ -282,54 +278,54 @@ Throttle ensures a function executes at most once during a specified time interv
 
 ```javascript
 function throttle(callback, delay) {
-    let lastExecution = 0;
-    let timerId;
-    let latestArgs;
-    let latestThis;
+  let lastExecution = 0;
+  let timerId;
+  let latestArgs;
+  let latestThis;
 
-    function throttled(...args) {
-        const now = Date.now();
-        const remaining = delay - (now - lastExecution);
+  function throttled(...args) {
+    const now = Date.now();
+    const remaining = delay - (now - lastExecution);
 
-        latestArgs = args;
-        latestThis = this;
+    latestArgs = args;
+    latestThis = this;
 
-        if (remaining <= 0) {
-            clearTimeout(timerId);
-            timerId = undefined;
+    if (remaining <= 0) {
+      clearTimeout(timerId);
+      timerId = undefined;
 
-            lastExecution = now;
+      lastExecution = now;
 
-            const callArgs = latestArgs;
-            const context = latestThis;
+      const callArgs = latestArgs;
+      const context = latestThis;
 
-            latestArgs = latestThis = undefined;
+      latestArgs = latestThis = undefined;
 
-            callback.apply(context, callArgs);
-        } else if (timerId === undefined) {
-            timerId = setTimeout(() => {
-                lastExecution = Date.now();
-                timerId = undefined;
-
-                const callArgs = latestArgs;
-                const context = latestThis;
-
-                latestArgs = latestThis = undefined;
-
-                callback.apply(context, callArgs);
-            }, remaining);
-        }
-    }
-
-    throttled.cancel = () => {
-        clearTimeout(timerId);
-
+      callback.apply(context, callArgs);
+    } else if (timerId === undefined) {
+      timerId = setTimeout(() => {
+        lastExecution = Date.now();
         timerId = undefined;
-        latestArgs = latestThis = undefined;
-        lastExecution = 0;
-    };
 
-    return throttled;
+        const callArgs = latestArgs;
+        const context = latestThis;
+
+        latestArgs = latestThis = undefined;
+
+        callback.apply(context, callArgs);
+      }, remaining);
+    }
+  }
+
+  throttled.cancel = () => {
+    clearTimeout(timerId);
+
+    timerId = undefined;
+    latestArgs = latestThis = undefined;
+    lastExecution = 0;
+  };
+
+  return throttled;
 }
 ```
 
@@ -346,37 +342,34 @@ function throttle(callback, delay) {
 
 ### **React example**
 
-```jsx
-import { useEffect, useMemo, useState } from 'react';
+```js
+import { useEffect, useMemo, useState } from "react";
 
 function SearchBox() {
-    const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
 
-    const debouncedSearch = useMemo(
-        () => debounce(value => {
-            console.log('Search API:', value);
-        }, 500),
-        []
-    );
+  const debouncedSearch = useMemo(
+    () =>
+      debounce((value) => {
+        console.log("Search API:", value);
+      }, 500),
+    [],
+  );
 
-    useEffect(() => {
-        return () => debouncedSearch.cancel();
-    }, [debouncedSearch]);
+  useEffect(() => {
+    return () => debouncedSearch.cancel();
+  }, [debouncedSearch]);
 
-    function handleChange(event) {
-        const value = event.target.value;
+  function handleChange(event) {
+    const value = event.target.value;
 
-        setQuery(value);
-        debouncedSearch(value);
-    }
+    setQuery(value);
+    debouncedSearch(value);
+  }
 
-    return (
-        <input
-            value={query}
-            onChange={handleChange}
-            placeholder="Search..."
-        />
-    );
+  return (
+    <input value={query} onChange={handleChange} placeholder="Search..." />
+  );
 }
 ```
 
@@ -460,18 +453,18 @@ When message 103 arrives:
 
 ```javascript
 function processMessage(message) {
-    if (message.sequence <= lastSequence) {
-        return; // Duplicate or old message
-    }
+  if (message.sequence <= lastSequence) {
+    return; // Duplicate or old message
+  }
 
-    if (message.sequence !== lastSequence + 1) {
-        console.warn('Missing messages detected');
-        return;
-    }
+  if (message.sequence !== lastSequence + 1) {
+    console.warn("Missing messages detected");
+    return;
+  }
 
-    applyUpdate(message);
+  applyUpdate(message);
 
-    lastSequence = message.sequence;
+  lastSequence = message.sequence;
 }
 ```
 
@@ -485,17 +478,14 @@ Use exponential backoff with random jitter.
 
 ```javascript
 function getReconnectDelay(attempt) {
-    const baseDelay = 1000;
-    const maxDelay = 30000;
+  const baseDelay = 1000;
+  const maxDelay = 30000;
 
-    const exponentialDelay = Math.min(
-        baseDelay * (2 ** attempt),
-        maxDelay
-    );
+  const exponentialDelay = Math.min(baseDelay * 2 ** attempt, maxDelay);
 
-    const jitter = Math.random() * 1000;
+  const jitter = Math.random() * 1000;
 
-    return exponentialDelay + jitter;
+  return exponentialDelay + jitter;
 }
 ```
 
@@ -516,87 +506,91 @@ Jitter prevents many clients from reconnecting simultaneously.
 
 ```javascript
 class ReconnectingSocket {
-    constructor(url, onMessage) {
-        this.url = url;
-        this.onMessage = onMessage;
+  constructor(url, onMessage) {
+    this.url = url;
+    this.onMessage = onMessage;
 
-        this.attempt = 0;
-        this.socket = null;
-        this.timer = null;
-        this.closedManually = false;
-        this.lastSequence = 0;
-    }
+    this.attempt = 0;
+    this.socket = null;
+    this.timer = null;
+    this.closedManually = false;
+    this.lastSequence = 0;
+  }
 
-    connect() {
-        if (this.closedManually) return;
+  connect() {
+    if (this.closedManually) return;
 
-        const socket = new WebSocket(this.url);
-        this.socket = socket;
+    const socket = new WebSocket(this.url);
+    this.socket = socket;
 
-        socket.onopen = () => {
-            this.attempt = 0;
+    socket.onopen = () => {
+      this.attempt = 0;
 
-            // Ask the server to replay missed messages.
-            socket.send(JSON.stringify({
-                type: 'RESUME',
-                lastSequence: this.lastSequence
-            }));
-        };
+      // Ask the server to replay missed messages.
+      socket.send(
+        JSON.stringify({
+          type: "RESUME",
+          lastSequence: this.lastSequence,
+        }),
+      );
+    };
 
-        socket.onmessage = event => {
-            const message = JSON.parse(event.data);
+    socket.onmessage = (event) => {
+      const message = JSON.parse(event.data);
 
-            if (message.type === 'SNAPSHOT') {
-                this.onMessage(message);
-                this.lastSequence = message.sequence;
-                return;
-            }
+      if (message.type === "SNAPSHOT") {
+        this.onMessage(message);
+        this.lastSequence = message.sequence;
+        return;
+      }
 
-            if (message.sequence <= this.lastSequence) {
-                return;
-            }
+      if (message.sequence <= this.lastSequence) {
+        return;
+      }
 
-            if (message.sequence !== this.lastSequence + 1) {
-                socket.send(JSON.stringify({
-                    type: 'RESUME',
-                    lastSequence: this.lastSequence
-                }));
+      if (message.sequence !== this.lastSequence + 1) {
+        socket.send(
+          JSON.stringify({
+            type: "RESUME",
+            lastSequence: this.lastSequence,
+          }),
+        );
 
-                return;
-            }
+        return;
+      }
 
-            this.onMessage(message);
-            this.lastSequence = message.sequence;
-        };
+      this.onMessage(message);
+      this.lastSequence = message.sequence;
+    };
 
-        socket.onclose = () => {
-            this.scheduleReconnect();
-        };
+    socket.onclose = () => {
+      this.scheduleReconnect();
+    };
 
-        socket.onerror = () => {
-            socket.close();
-        };
-    }
+    socket.onerror = () => {
+      socket.close();
+    };
+  }
 
-    scheduleReconnect() {
-        if (this.closedManually || this.timer) return;
+  scheduleReconnect() {
+    if (this.closedManually || this.timer) return;
 
-        const delay = getReconnectDelay(this.attempt++);
+    const delay = getReconnectDelay(this.attempt++);
 
-        this.timer = setTimeout(() => {
-            this.timer = null;
-            this.connect();
-        }, delay);
-    }
+    this.timer = setTimeout(() => {
+      this.timer = null;
+      this.connect();
+    }, delay);
+  }
 
-    close() {
-        this.closedManually = true;
+  close() {
+    this.closedManually = true;
 
-        clearTimeout(this.timer);
-        this.timer = null;
+    clearTimeout(this.timer);
+    this.timer = null;
 
-        this.socket?.close();
-    }
+    this.socket?.close();
+  }
 }
 ```
 
@@ -652,18 +646,18 @@ Example response:
 
 ```json
 {
-    "items": [
-        {
-            "id": 101,
-            "name": "Alice"
-        },
-        {
-            "id": 102,
-            "name": "Bob"
-        }
-    ],
-    "nextCursor": "def456",
-    "hasMore": true
+  "items": [
+    {
+      "id": 101,
+      "name": "Alice"
+    },
+    {
+      "id": 102,
+      "name": "Bob"
+    }
+  ],
+  "nextCursor": "def456",
+  "hasMore": true
 }
 ```
 
@@ -698,153 +692,144 @@ Deduplicate by customer ID
 
 ### **Complete React implementation**
 
-```jsx
-import React, {
-    useState,
-    useEffect,
-    useRef,
-    useCallback
-} from 'react';
+```js
+import React, { useState, useEffect, useRef, useCallback } from "react";
 
 function CustomerTable() {
-    const [customers, setCustomers] = useState([]);
-    const [cursor, setCursor] = useState(null);
-    const [hasMore, setHasMore] = useState(true);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState('');
+  const [customers, setCustomers] = useState([]);
+  const [cursor, setCursor] = useState(null);
+  const [hasMore, setHasMore] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-    const observerRef = useRef(null);
-    const loadingRef = useRef(false);
-    const cursorRef = useRef(null);
-    const hasMoreRef = useRef(true);
-    const seenIdsRef = useRef(new Set());
+  const observerRef = useRef(null);
+  const loadingRef = useRef(false);
+  const cursorRef = useRef(null);
+  const hasMoreRef = useRef(true);
+  const seenIdsRef = useRef(new Set());
 
-    const loadCustomers = useCallback(async (signal) => {
-        if (loadingRef.current || !hasMoreRef.current) {
-            return;
+  const loadCustomers = useCallback(async (signal) => {
+    if (loadingRef.current || !hasMoreRef.current) {
+      return;
+    }
+
+    loadingRef.current = true;
+    setLoading(true);
+    setError("");
+
+    try {
+      const params = new URLSearchParams({
+        limit: "50",
+      });
+
+      if (cursorRef.current) {
+        params.set("cursor", cursorRef.current);
+      }
+
+      const response = await fetch(`/api/customers?${params}`, { signal });
+
+      if (!response.ok) {
+        throw new Error("Failed to load customers");
+      }
+
+      const data = await response.json();
+
+      setCustomers((previous) => {
+        const next = [...previous];
+
+        for (const customer of data.items) {
+          if (!seenIdsRef.current.has(customer.id)) {
+            seenIdsRef.current.add(customer.id);
+            next.push(customer);
+          }
         }
 
-        loadingRef.current = true;
-        setLoading(true);
-        setError('');
+        return next;
+      });
 
-        try {
-            const params = new URLSearchParams({
-                limit: '50'
-            });
+      cursorRef.current = data.nextCursor;
+      hasMoreRef.current = data.hasMore;
 
-            if (cursorRef.current) {
-                params.set('cursor', cursorRef.current);
-            }
+      setCursor(data.nextCursor);
+      setHasMore(data.hasMore);
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        setError(error.message);
+      }
+    } finally {
+      loadingRef.current = false;
+      setLoading(false);
+    }
+  }, []);
 
-            const response = await fetch(
-                `/api/customers?${params}`,
-                { signal }
-            );
+  useEffect(() => {
+    const controller = new AbortController();
 
-            if (!response.ok) {
-                throw new Error('Failed to load customers');
-            }
+    loadCustomers(controller.signal);
 
-            const data = await response.json();
+    return () => {
+      controller.abort();
+    };
+  }, [loadCustomers]);
 
-            setCustomers(previous => {
-                const next = [...previous];
+  const lastRowRef = useCallback(
+    (node) => {
+      observerRef.current?.disconnect();
 
-                for (const customer of data.items) {
-                    if (!seenIdsRef.current.has(customer.id)) {
-                        seenIdsRef.current.add(customer.id);
-                        next.push(customer);
-                    }
-                }
+      if (!node) return;
 
-                return next;
-            });
+      observerRef.current = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) {
+            loadCustomers();
+          }
+        },
+        {
+          rootMargin: "200px",
+        },
+      );
 
-            cursorRef.current = data.nextCursor;
-            hasMoreRef.current = data.hasMore;
+      observerRef.current.observe(node);
+    },
+    [loadCustomers],
+  );
 
-            setCursor(data.nextCursor);
-            setHasMore(data.hasMore);
-        } catch (error) {
-            if (error.name !== 'AbortError') {
-                setError(error.message);
-            }
-        } finally {
-            loadingRef.current = false;
-            setLoading(false);
-        }
-    }, []);
+  useEffect(() => {
+    return () => observerRef.current?.disconnect();
+  }, []);
 
-    useEffect(() => {
-        const controller = new AbortController();
+  return (
+    <div>
+      <h2>Customer Table</h2>
 
-        loadCustomers(controller.signal);
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+          </tr>
+        </thead>
 
-        return () => {
-            controller.abort();
-        };
-    }, [loadCustomers]);
+        <tbody>
+          {customers.map((customer, index) => (
+            <tr
+              key={customer.id}
+              ref={index === customers.length - 1 ? lastRowRef : null}
+            >
+              <td>{customer.id}</td>
+              <td>{customer.name}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
-    const lastRowRef = useCallback(node => {
-        observerRef.current?.disconnect();
+      {loading && <p>Loading...</p>}
 
-        if (!node) return;
+      {error && <p role="alert">{error}</p>}
 
-        observerRef.current = new IntersectionObserver(
-            entries => {
-                if (entries[0].isIntersecting) {
-                    loadCustomers();
-                }
-            },
-            {
-                rootMargin: '200px'
-            }
-        );
-
-        observerRef.current.observe(node);
-    }, [loadCustomers]);
-
-    useEffect(() => {
-        return () => observerRef.current?.disconnect();
-    }, []);
-
-    return (
-        <div>
-            <h2>Customer Table</h2>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {customers.map((customer, index) => (
-                        <tr
-                            key={customer.id}
-                            ref={
-                                index === customers.length - 1
-                                    ? lastRowRef
-                                    : null
-                            }
-                        >
-                            <td>{customer.id}</td>
-                            <td>{customer.name}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-
-            {loading && <p>Loading...</p>}
-
-            {error && <p role="alert">{error}</p>}
-
-            {!hasMore && <p>No more records.</p>}
-        </div>
-    );
+      {!hasMore && <p>No more records.</p>}
+    </div>
+  );
 }
 
 export default CustomerTable;
@@ -991,21 +976,18 @@ A Web Worker can process incoming messages without blocking the main UI thread.
 Main thread:
 
 ```javascript
-const worker = new Worker(
-    new URL('./dashboard.worker.js', import.meta.url),
-    { type: 'module' }
-);
+const worker = new Worker(new URL("./dashboard.worker.js", import.meta.url), {
+  type: "module",
+});
 
-const socket = new WebSocket(
-    'wss://example.com/dashboard'
-);
+const socket = new WebSocket("wss://example.com/dashboard");
 
-socket.onmessage = event => {
-    worker.postMessage(event.data);
+socket.onmessage = (event) => {
+  worker.postMessage(event.data);
 };
 
-worker.onmessage = event => {
-    updateDashboardStore(event.data);
+worker.onmessage = (event) => {
+  updateDashboardStore(event.data);
 };
 ```
 
@@ -1014,26 +996,26 @@ Worker (`dashboard.worker.js`):
 ```javascript
 const pendingUpdates = new Map();
 
-self.onmessage = event => {
-    const message = JSON.parse(event.data);
+self.onmessage = (event) => {
+  const message = JSON.parse(event.data);
 
-    const previous = pendingUpdates.get(message.id);
+  const previous = pendingUpdates.get(message.id);
 
-    pendingUpdates.set(message.id, {
-        ...previous,
-        ...message
-    });
+  pendingUpdates.set(message.id, {
+    ...previous,
+    ...message,
+  });
 };
 
 // Send aggregated updates periodically.
 setInterval(() => {
-    if (pendingUpdates.size === 0) return;
+  if (pendingUpdates.size === 0) return;
 
-    const updates = [...pendingUpdates.values()];
+  const updates = [...pendingUpdates.values()];
 
-    pendingUpdates.clear();
+  pendingUpdates.clear();
 
-    self.postMessage(updates);
+  self.postMessage(updates);
 }, 100);
 ```
 
@@ -1051,28 +1033,26 @@ Use a Map for efficient record lookup and replacement.
 const accounts = new Map();
 
 function applyBatch(updates) {
-    const changedIds = new Set();
+  const changedIds = new Set();
 
-    for (const update of updates) {
-        const previous = accounts.get(update.id);
+  for (const update of updates) {
+    const previous = accounts.get(update.id);
 
-        if (!previous) continue;
+    if (!previous) continue;
 
-        if (
-            update.version <= previous.version
-        ) {
-            continue;
-        }
-
-        accounts.set(update.id, {
-            ...previous,
-            ...update
-        });
-
-        changedIds.add(update.id);
+    if (update.version <= previous.version) {
+      continue;
     }
 
-    notifySubscribers(changedIds);
+    accounts.set(update.id, {
+      ...previous,
+      ...update,
+    });
+
+    changedIds.add(update.id);
+  }
+
+  notifySubscribers(changedIds);
 }
 ```
 
@@ -1177,4 +1157,3 @@ Monitor:
 - Snapshot recovery frequency.
 
 **Interview takeaway:** Processing 50,000 events per second and rendering 50,000 updates per second are two different problems. A scalable design processes events efficiently, aggregates what can be aggregated, and updates the UI at a controlled frequency.
-

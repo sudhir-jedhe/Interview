@@ -2,7 +2,7 @@
 
 **Problem:** A team hands over the following small project (a blog with a comments feature) for a pre-launch review. Identify every anti-pattern present.
 
-```tsx
+```js
 // app/layout.tsx
 'use client';
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -64,4 +64,4 @@ export async function middleware(request) {
 3. **Raw `<img>` for the cover image** — no dimensions, no optimization, likely CLS and unnecessary bandwidth. Fix: `next/image` with explicit `width`/`height` and `priority` (it's almost certainly the LCP element on this page).
 4. **Middleware doing real business logic** — a database query (`db.posts.findBySlug`) and a blocking analytics call both run in middleware, on every request matching its (unscoped — no `matcher`) path, adding real latency to every page load site-wide, not just blog posts, and coupling a DB call to the Edge Runtime's constraints. Fix: move the draft-check logic into the blog post page itself (a direct data check as part of the normal Server Component render, using `notFound()`), and move analytics logging out of the critical path entirely (client-side beacon, or an async fire-and-forget call from within a Route Handler that isn't awaited by the response).
 5. **Missing `loading.tsx` and `error.tsx`** — no loading UI for the (currently client-fetched, but even after the Server Component fix, still non-instant) data fetch, and no error boundary scoping potential failures to the blog post route rather than the whole app shell. Fix: add both file-system convention files under `app/blog/[slug]/`.
-6. **Middleware matcher missing entirely** — even setting aside what the middleware *does*, it has no `config.matcher`, so it runs on every request across the entire site, not just blog-related paths, multiplying the cost of every other issue in point 4.
+6. **Middleware matcher missing entirely** — even setting aside what the middleware _does_, it has no `config.matcher`, so it runs on every request across the entire site, not just blog-related paths, multiplying the cost of every other issue in point 4.

@@ -18,10 +18,9 @@ export interface Task {
 }
 
 export type OptimisticTaskAction =
-  | { type: 'delete'; id: string }
-  | { type: 'toggle'; id: string }
-  | { type: 'edit'; id: string; newTitle: string };
-
+  | { type: "delete"; id: string }
+  | { type: "toggle"; id: string }
+  | { type: "edit"; id: string; newTitle: string };
 ```
 
 ---
@@ -30,7 +29,7 @@ export type OptimisticTaskAction =
 
 Unwrap the streamed promise with `use()`, connect it to `useOptimistic`, and dispatch actions inside `startTransition`:
 
-```tsx
+```js
 // app/tasks/TaskListClient.tsx
 'use client';
 
@@ -164,25 +163,25 @@ Each action handles database updates and revalidates the route so the next serve
 
 ```typescript
 // app/actions/tasks.ts
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
 export async function toggleTaskAction(id: string) {
   const task = await db.task.findUnique({ where: { id } });
-  if (!task) throw new Error('Task not found');
+  if (!task) throw new Error("Task not found");
 
   await db.task.update({
     where: { id },
     data: { completed: !task.completed },
   });
 
-  revalidatePath('/tasks');
+  revalidatePath("/tasks");
 }
 
 export async function deleteTaskAction(id: string) {
   await db.task.delete({ where: { id } });
-  revalidatePath('/tasks');
+  revalidatePath("/tasks");
 }
 
 export async function updateTaskTitleAction(id: string, newTitle: string) {
@@ -191,9 +190,8 @@ export async function updateTaskTitleAction(id: string, newTitle: string) {
     data: { title: newTitle },
   });
 
-  revalidatePath('/tasks');
+  revalidatePath("/tasks");
 }
-
 ```
 
 ---
@@ -210,6 +208,6 @@ export async function updateTaskTitleAction(id: string, newTitle: string) {
 
 ### Key Takeaways for Multi-Mutation Optimistic UIs
 
-* **Centralize with Discriminated Unions:** Using `{ type: 'delete' | 'toggle' | 'edit' }` makes scaling complex entity updates straightforward without declaring separate `useOptimistic` hooks for every mutation.
-* **Keep Keys Stable:** When updating an existing item in the array, preserve its true `task.id` rather than generating temporary IDs.
-* **Combine with Uncontrolled Inputs for Edits:** Using `defaultValue={task.title}` alongside `onBlur` allows standard typing performance while dispatching the optimistic transition only when the user commits the change.
+- **Centralize with Discriminated Unions:** Using `{ type: 'delete' | 'toggle' | 'edit' }` makes scaling complex entity updates straightforward without declaring separate `useOptimistic` hooks for every mutation.
+- **Keep Keys Stable:** When updating an existing item in the array, preserve its true `task.id` rather than generating temporary IDs.
+- **Combine with Uncontrolled Inputs for Edits:** Using `defaultValue={task.title}` alongside `onBlur` allows standard typing performance while dispatching the optimistic transition only when the user commits the change.

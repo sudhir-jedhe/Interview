@@ -478,7 +478,7 @@ Problems:
 
 ### **Example**
 
-```jsx
+```js
 function SearchBox() {
   const [search, setSearch] = useState("");
 
@@ -498,7 +498,7 @@ Memoization has a cost. It should solve an identified performance problem.
 
 ### **Bad**
 
-```jsx
+```js
 function UserProfile({ user }) {
   const fullName = useMemo(
     () => `${user.firstName} ${user.lastName}`,
@@ -517,7 +517,7 @@ If the calculations are trivial and the callback isn't providing a meaningful be
 
 ### **Better**
 
-```jsx
+```js
 function UserProfile({ user }) {
   const fullName = `${user.firstName} ${user.lastName}`;
 
@@ -539,7 +539,7 @@ function UserProfile({ user }) {
 
 ### **Important interview scenario**
 
-```jsx
+```js
 const Child = React.memo(function Child({ onClick }) {
   console.log("Child rendered");
 
@@ -762,7 +762,7 @@ However, native JavaScript isn't automatically better than a mature library.
 
 For a simple search input:
 
-```jsx
+```js
 function Search() {
   const [search, setSearch] = useState("");
 
@@ -844,4 +844,4 @@ These are more important than memorizing the five rules.
 
 **My senior-level rule:** Keep the architecture as simple as possible, but not simpler than the application's actual requirements. Readability, correctness and measurable performance matter more than following a particular library or coding style.
 
-These principles are especially important in a large financial dashboard with transaction tables, filters, shared server data and frequent updates: localize UI state, use targeted subscriptions, cache server data, and profile before optimizing. 
+These principles are especially important in a large financial dashboard with transaction tables, filters, shared server data and frequent updates: localize UI state, use targeted subscriptions, cache server data, and profile before optimizing.

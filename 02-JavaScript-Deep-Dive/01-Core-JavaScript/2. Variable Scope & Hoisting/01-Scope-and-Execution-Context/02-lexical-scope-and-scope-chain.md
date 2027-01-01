@@ -22,11 +22,10 @@ function caller() {
 }
 
 caller(); // Logs: "Global x" (NOT "Caller local x")
-
 ```
 
-* In **Lexical Scope (JavaScript):** `printX()` prints `"Global x"` because its parent scope at write-time is the Global Scope.
-* In a **Dynamic Scope** language (like Bash or early Lisp dialects), `printX()` would print `"Caller local x"` because it would resolve variables using the runtime call stack.
+- In **Lexical Scope (JavaScript):** `printX()` prints `"Global x"` because its parent scope at write-time is the Global Scope.
+- In a **Dynamic Scope** language (like Bash or early Lisp dialects), `printX()` would print `"Caller local x"` because it would resolve variables using the runtime call stack.
 
 ---
 
@@ -83,7 +82,6 @@ const triple = createMultiplier(3);
 
 console.log(double(5)); // 10
 console.log(triple(5)); // 15
-
 ```
 
 ---
@@ -112,29 +110,28 @@ const person = {
 };
 
 person.regularGreet(); // "Sam"
-person.arrowGreet();   // undefined (or window.name)
-
+person.arrowGreet(); // undefined (or window.name)
 ```
 
 ---
 
 ### Key Takeaways
 
-* **Static Analysis:** Compilers and JIT engines (like V8) optimize variable access at compile-time into fixed memory offsets because scope chains never change at runtime.
-* **Lexical nesting:** An inner block or function always has access to all variables defined in its outer ancestor scopes.
-* **Predictability:** You can determine the exact scope and value of any identifier simply by reading the source code structure.
+- **Static Analysis:** Compilers and JIT engines (like V8) optimize variable access at compile-time into fixed memory offsets because scope chains never change at runtime.
+- **Lexical nesting:** An inner block or function always has access to all variables defined in its outer ancestor scopes.
+- **Predictability:** You can determine the exact scope and value of any identifier simply by reading the source code structure.
 
-**************************
+---
 
 # **Lexical Scope (Static Scope) in JavaScript**
 
 Your explanation is correct in its central concept. Lexical scope is one of the most important foundations of JavaScript because it explains:
 
-* How JavaScript resolves variables.
-* Why inner functions can access outer variables.
-* Why calling a function from another function does not change its parent scope.
-* How closures preserve access to variables.
-* Why JavaScript behaves differently from dynamically scoped languages.
+- How JavaScript resolves variables.
+- Why inner functions can access outer variables.
+- Why calling a function from another function does not change its parent scope.
+- How closures preserve access to variables.
+- Why JavaScript behaves differently from dynamically scoped languages.
 
 Let's explore this from beginner to senior JavaScript interview level.
 
@@ -172,10 +169,10 @@ Global Message
 
 Why?
 
-* `displayMessage()` is defined in the global scope.
-* Its outer lexical environment is the global environment.
-* `caller()` has its own local `message`.
-* Calling `displayMessage()` from `caller()` does not change its lexical parent.
+- `displayMessage()` is defined in the global scope.
+- Its outer lexical environment is the global environment.
+- `caller()` has its own local `message`.
+- Calling `displayMessage()` from `caller()` does not change its lexical parent.
 
 The function uses the environment where it was defined, not the environment from which it was called.
 
@@ -390,10 +387,10 @@ console.log(triple(10)); // 30
 const double = createMultiplier(2);
 ```
 
-* `createMultiplier(2)` executes.
-* A local binding `factor = 2` is established.
-* The inner function is returned.
-* `double` references that returned function.
+- `createMultiplier(2)` executes.
+- A local binding `factor = 2` is established.
+- The inner function is returned.
+- `double` references that returned function.
 
 **Step 2: Create the **`triple`** function**
 
@@ -460,7 +457,7 @@ const person = {
 
   greet: function () {
     console.log(this.name);
-  }
+  },
 };
 
 person.greet(); // Sam
@@ -480,7 +477,7 @@ const person = {
 
   greet: () => {
     console.log(this.name);
-  }
+  },
 };
 
 person.greet();
@@ -492,9 +489,9 @@ Instead, it inherits `this` from its surrounding lexical context.
 
 The result depends on that surrounding context:
 
-* In an ES module, top-level `this` is `undefined`.
-* In a classic browser script, top-level `this` is generally the global object.
-* In a function or method, an arrow nested inside it inherits that function's `this`.
+- In an ES module, top-level `this` is `undefined`.
+- In a classic browser script, top-level `this` is generally the global object.
+- In a function or method, an arrow nested inside it inherits that function's `this`.
 
 A more reliable example of lexical `this`:
 
@@ -508,7 +505,7 @@ const person = {
     };
 
     arrow();
-  }
+  },
 };
 
 person.greet(); // Sam
@@ -591,8 +588,8 @@ Why doesn't JavaScript use the outer `message`?
 
 This demonstrates two important concepts working together:
 
-* Lexical scope determines which binding is selected.
-* TDZ determines whether that binding can currently be accessed.
+- Lexical scope determines which binding is selected.
+- TDZ determines whether that binding can currently be accessed.
 
 ## **9. Lexical Scope in JavaScript and V8**
 
@@ -602,11 +599,11 @@ When V8 processes JavaScript code, it performs parsing and scope analysis.
 
 It determines:
 
-* Where variables are declared.
-* Which lexical scope owns each variable.
-* Which variables are referenced by nested functions.
-* Which variables are captured by closures.
-* Whether variables can use optimized local storage or need context storage.
+- Where variables are declared.
+- Which lexical scope owns each variable.
+- Which variables are referenced by nested functions.
+- Which variables are captured by closures.
+- Whether variables can use optimized local storage or need context storage.
 
 For example:
 
@@ -685,7 +682,7 @@ The `with` statement introduces an Object Environment Record into the scope-reso
 
 ```js
 const user = {
-  name: "Alex"
+  name: "Alex",
 };
 
 with (user) {
@@ -718,7 +715,7 @@ These are advanced exceptions, not reasons to describe JavaScript as dynamically
 
 This is particularly important for React developers.
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -734,13 +731,9 @@ function Counter() {
     <div>
       <h2>{count}</h2>
 
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
 
-      <button onClick={handleClick}>
-        Log Count After 2 Seconds
-      </button>
+      <button onClick={handleClick}>Log Count After 2 Seconds</button>
     </div>
   );
 }
@@ -763,7 +756,7 @@ This is called a **stale closure** when the callback uses an older value than in
 One solution for state updates based on previous state is the functional updater:
 
 ```js
-setCount(previousCount => previousCount + 1);
+setCount((previousCount) => previousCount + 1);
 ```
 
 For delayed callbacks that need the latest value rather than the render snapshot, a ref can be appropriate.
@@ -790,11 +783,11 @@ For delayed callbacks that need the latest value rather than the render snapshot
 
 const value = "Global";\
 function show() {\
-  console.log(value);\
+ console.log(value);\
 }\
 function caller() {\
-  const value = "Local";\
-  show();\
+ const value = "Local";\
+ show();\
 }\
 caller();
 
@@ -812,8 +805,8 @@ The function's lexical parent is determined by its definition location. Output i
 
 const x = "Outer";\
 function first() {\
-  const x = "Inner";\
-  return () => console.log(x);\
+ const x = "Inner";\
+ return () => console.log(x);\
 }\
 const fn = first();\
 fn();
@@ -855,12 +848,12 @@ The necessary captured binding remains reachable through the closure.
 **5. What does this print?**
 
 function outer() {\
-  const x = 10;\
-  function inner() {\
-    const y = 20;\
-  }\
-  inner();\
-  console.log(typeof y);\
+ const x = 10;\
+ function inner() {\
+ const y = 20;\
+ }\
+ inner();\
+ console.log(typeof y);\
 }\
 outer();
 

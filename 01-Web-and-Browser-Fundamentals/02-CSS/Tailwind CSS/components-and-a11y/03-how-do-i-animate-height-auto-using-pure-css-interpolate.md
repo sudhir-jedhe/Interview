@@ -12,16 +12,14 @@ In your main CSS file (`globals.css` / `index.css`), apply `interpolate-size: al
 :root {
   interpolate-size: allow-keywords;
 }
-
 ```
 
-*(Optional)* If you only want it on specific elements, register a utility:
+_(Optional)_ If you only want it on specific elements, register a utility:
 
 ```css
 @utility interpolate-keywords {
   interpolate-size: allow-keywords;
 }
-
 ```
 
 ---
@@ -36,20 +34,27 @@ The native `<details>` element can animate its height between closed and open st
 
 ```html
 <div class="max-w-md mx-auto p-6 space-y-4">
-  <details class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 overflow-hidden transition-[height] duration-300 ease-out h-14 open:h-auto">
-    <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-900 dark:text-white list-none select-none">
+  <details
+    class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 overflow-hidden transition-[height] duration-300 ease-out h-14 open:h-auto"
+  >
+    <summary
+      class="flex items-center justify-between cursor-pointer font-semibold text-slate-900 dark:text-white list-none select-none"
+    >
       <span>How does interpolate-size work?</span>
-      <span class="transition-transform duration-300 group-open:rotate-180 text-slate-400">
+      <span
+        class="transition-transform duration-300 group-open:rotate-180 text-slate-400"
+      >
         ↓
       </span>
     </summary>
 
     <p class="pt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-      By setting <code>interpolate-size: allow-keywords</code> on the root, the browser calculates the layout size of <code>auto</code> and smoothly transitions the height directly on the CSS rendering pipeline.
+      By setting <code>interpolate-size: allow-keywords</code> on the root, the
+      browser calculates the layout size of <code>auto</code> and smoothly
+      transitions the height directly on the CSS rendering pipeline.
     </p>
   </details>
 </div>
-
 ```
 
 ---
@@ -58,7 +63,7 @@ The native `<details>` element can animate its height between closed and open st
 
 In React, toggle between `h-0` and `h-auto` without any `ref`, `ResizeObserver`, or third-party animation library:
 
-```tsx
+```js
 import * as React from "react";
 
 export function CollapsibleCard({ title, children }: { title: string; children: React.ReactNode }) {
@@ -101,15 +106,16 @@ You can also use the CSS function `calc-size()` directly via Tailwind arbitrary 
 
 ```html
 <!-- Transitions height from 0px to calc-size(auto, size) -->
-<div class="overflow-hidden transition-[height] duration-300 h-0 data-[open=true]:h-[calc-size(auto,size)]">
+<div
+  class="overflow-hidden transition-[height] duration-300 h-0 data-[open=true]:h-[calc-size(auto,size)]"
+>
   Dynamic content here...
 </div>
-
 ```
 
 ---
 
 ### Key Requirements & Gotchas
 
-* **`overflow-hidden` is mandatory:** When the element is transitioning to or from `h-0`, inner text and borders will visually bleed out unless `overflow: hidden` is applied to the collapsing container.
-* **Child Padding Placement:** Place vertical padding inside an inner wrapper div (as shown in Step 3), or ensure padding also transitions to `0` when closed (`p-0` to `p-4`), so the collapsed container has a true height of `0px`.
+- **`overflow-hidden` is mandatory:** When the element is transitioning to or from `h-0`, inner text and borders will visually bleed out unless `overflow: hidden` is applied to the collapsing container.
+- **Child Padding Placement:** Place vertical padding inside an inner wrapper div (as shown in Step 3), or ensure padding also transitions to `0` when closed (`p-0` to `p-4`), so the collapsed container has a true height of `0px`.

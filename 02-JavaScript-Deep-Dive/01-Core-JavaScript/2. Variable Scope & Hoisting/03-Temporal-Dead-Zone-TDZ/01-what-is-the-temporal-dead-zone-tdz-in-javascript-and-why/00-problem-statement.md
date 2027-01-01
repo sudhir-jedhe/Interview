@@ -24,14 +24,13 @@ Attempting to read or write a `let` or `const` variable while it is in the TDZ i
 ```javascript
 {
   // TDZ for `name` starts here
-  console.log(age);  // undefined (var is initialized to undefined during creation)
+  console.log(age); // undefined (var is initialized to undefined during creation)
   console.log(name); // ❌ ReferenceError: Cannot access 'name' before initialization
 
   var age = 30;
-  let name = 'Alex'; // TDZ for `name` ends here
+  let name = "Alex"; // TDZ for `name` ends here
   console.log(name); // 'Alex'
 }
-
 ```
 
 ---
@@ -49,10 +48,9 @@ function printMessage() {
 // TDZ for `message` is active here
 // printMessage(); // ❌ Would throw ReferenceError if called here
 
-let message = 'Hello World'; // TDZ ends
+let message = "Hello World"; // TDZ ends
 
 printMessage(); // ✅ Works! Logs 'Hello World'
-
 ```
 
 ---
@@ -73,7 +71,6 @@ compute();
 function compute(a = 2, b = a) {
   return a + b;
 }
-
 ```
 
 **2. Shadowing Inside Closures**
@@ -84,12 +81,11 @@ let count = 10;
 
 function reset() {
   // Throws ReferenceError because the inner `count` is hoisted in the function scope!
-  console.log(count); 
+  console.log(count);
   let count = 0;
 }
 
 reset(); // ❌ ReferenceError (does NOT read the outer count = 10)
-
 ```
 
 **3. The `typeof` Operator is No Longer 100% Safe**
@@ -97,10 +93,9 @@ With undeclared variables or `var`, `typeof` safely returns `"undefined"`. Insid
 
 ```javascript
 console.log(typeof undeclaredVar); // "undefined" (Safe)
-console.log(typeof tdzVar);        // ❌ ReferenceError: Cannot access 'tdzVar' before initialization
+console.log(typeof tdzVar); // ❌ ReferenceError: Cannot access 'tdzVar' before initialization
 
 let tdzVar = 50;
-
 ```
 
 ---
@@ -117,12 +112,12 @@ If JavaScript initialized `const` to `undefined` during hoisting (like `var`), t
 1. `const PI` would first be assigned `undefined`.
 2. When the declaration line ran, `PI` would change to `3.14159`.
 
-This would violate the core language invariant that a `const` variable is never reassigned. The TDZ ensures `const` goes from *uninitialized* directly to its *final value*.
+This would violate the core language invariant that a `const` variable is never reassigned. The TDZ ensures `const` goes from _uninitialized_ directly to its _final value_.
 
 **3. Better Engine & JIT Optimization (V8 / SpiderMonkey)**
 When engines know a variable cannot be accessed in an uninitialized state, they don't have to emit defensive runtime checks to verify if a variable is still `undefined` or holds a concrete type. This allows faster memory allocation and inline caching.
 
-*****************
+---
 
 # **2.4.5. Why Does the Temporal Dead Zone Exist for **`let`** and **`const`**? – Senior JavaScript Interview Preparation**
 
@@ -224,7 +219,7 @@ Important distinction: `const` prevents reassignment of the binding, not mutatio
 
 ```js
 const user = {
-  name: "Alex"
+  name: "Alex",
 };
 
 user.name = "John"; // Allowed
@@ -419,7 +414,7 @@ function Dashboard() {
   const config = createConfig();
 
   const createConfig = () => ({
-    theme: "dark"
+    theme: "dark",
   });
 
   return <div>{config.theme}</div>;
@@ -432,7 +427,7 @@ The function expression is accessed before its `const` binding is initialized.
 
 ### **Scenario 2: useEffect**
 
-```jsx
+```js
 function Dashboard() {
   useEffect(() => {
     loadData();
@@ -452,15 +447,12 @@ The callback is created during rendering and executed after the component commit
 
 ### **Scenario 3: useMemo**
 
-```jsx
+```js
 function Dashboard() {
-  const config = useMemo(
-    () => createConfig(),
-    []
-  );
+  const config = useMemo(() => createConfig(), []);
 
   const createConfig = () => ({
-    theme: "dark"
+    theme: "dark",
   });
 
   return <div>{config.theme}</div>;
@@ -560,7 +552,7 @@ In real-world applications, especially React, I watch for TDZ issues involving a
 
 I also distinguish between creating a closure and executing it, because a closure can be created before initialization as long as it does not access the binding until after initialization."
 
- Copy answer
+Copy answer
 
 ## **9. Quick revision**
 
@@ -732,9 +724,11 @@ ES modules conceptually go through three important stages:
 1. **Construction / linking**
 
    JavaScript discovers dependencies, creates module environments, and establishes import/export relationships.
+
 2. **Instantiation**
 
    Module bindings are established. Lexical exports exist, but `let`, `const`, and `class` bindings are not necessarily initialized yet.
+
 3. **Evaluation**
 
    Module code executes according to the dependency graph. Exported lexical bindings become initialized as their declarations execute.
@@ -933,4 +927,3 @@ The importer sees the updated value because it accesses the same exported bindin
 ## **8. How to fix circular dependency TDZ errors**
 
 In enterprise applications, I would investigate the module dependency graph instead of simply moving declarations around.
-

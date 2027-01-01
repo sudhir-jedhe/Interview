@@ -5,7 +5,7 @@ Here is a standard, typed implementation of a `useDebounce` hook in React using 
 **The Hook (`useDebounce.ts`)**
 
 ```typescript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 /**
  * Custom hook to debounce any fast-changing value.
@@ -31,58 +31,60 @@ export function useDebounce<T>(value: T, delay = 500): T {
 
   return debouncedValue;
 }
-
 ```
 
 ---
 
 **Usage Example (`SearchBar.tsx`)**
 
-```tsx
-import React, { useState, useEffect } from 'react';
-import { useDebounce } from './useDebounce';
+```js
+import React, { useState, useEffect } from "react";
+import { useDebounce } from "./useDebounce";
 
 export default function SearchBar() {
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 400);
 
   useEffect(() => {
     if (debouncedSearch) {
       // Trigger API fetch or expensive filtering here
-      console.log('Fetching results for:', debouncedSearch);
+      console.log("Fetching results for:", debouncedSearch);
     }
   }, [debouncedSearch]);
 
   return (
-    <div style={{ padding: '1rem' }}>
+    <div style={{ padding: "1rem" }}>
       <input
         type="text"
         value={search}
         placeholder="Type to search..."
         onChange={(e) => setSearch(e.target.value)}
-        style={{ padding: '8px', width: '250px' }}
+        style={{ padding: "8px", width: "250px" }}
       />
-      <p>Immediate input: <strong>{search}</strong></p>
-      <p>Debounced value: <strong>{debouncedSearch}</strong></p>
+      <p>
+        Immediate input: <strong>{search}</strong>
+      </p>
+      <p>
+        Debounced value: <strong>{debouncedSearch}</strong>
+      </p>
     </div>
   );
 }
-
 ```
 
 ---
 
 **Key Details**
 
-* **Cleanup Function:** The `return () => clearTimeout(timer)` inside `useEffect` cancels the pending timer on every keystroke before setting a new one, ensuring only the last keystroke triggers the update.
-* **Generic Typing (`<T>`):** Supports strings, numbers, objects, or arrays without casting.
+- **Cleanup Function:** The `return () => clearTimeout(timer)` inside `useEffect` cancels the pending timer on every keystroke before setting a new one, ensuring only the last keystroke triggers the update.
+- **Generic Typing (`<T>`):** Supports strings, numbers, objects, or arrays without casting.
 
 A callback-debouncing hook delays the invocation of a function until a specified time has elapsed since its last call, while providing control methods like `cancel` and `flush`.
 
 **The Hook (`useDebouncedCallback.ts`)**
 
 ```typescript
-import { useRef, useEffect, useMemo } from 'react';
+import { useRef, useEffect, useMemo } from "react";
 
 type AnyFunction = (...args: any[]) => any;
 
@@ -101,7 +103,7 @@ export interface DebouncedState<T extends AnyFunction> {
  */
 export function useDebouncedCallback<T extends AnyFunction>(
   callback: T,
-  delay = 500
+  delay = 500,
 ): DebouncedState<T> {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const callbackRef = useRef<T>(callback);
@@ -158,14 +160,13 @@ export function useDebouncedCallback<T extends AnyFunction>(
     return debounced as DebouncedState<T>;
   }, [delay]);
 }
-
 ```
 
 ---
 
 **Usage Example (`LiveSearchInput.tsx`)**
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useDebouncedCallback } from './useDebouncedCallback';
 
@@ -210,9 +211,9 @@ export default function LiveSearchInput() {
 
 **Key Design Considerations**
 
-* **`callbackRef` for Stale Closure Prevention:** Updating `callbackRef.current` in `useEffect` ensures the debounced call always uses the freshest state and props without resetting the active debounce timer.
-* **`useMemo` Stability:** The returned debounced wrapper maintains a stable identity between renders as long as `delay` does not change.
-* **`cancel` & `flush` Utilities:** `cancel` discards any scheduled execution, while `flush` triggers pending calls immediately (useful on form submit or unmount).
+- **`callbackRef` for Stale Closure Prevention:** Updating `callbackRef.current` in `useEffect` ensures the debounced call always uses the freshest state and props without resetting the active debounce timer.
+- **`useMemo` Stability:** The returned debounced wrapper maintains a stable identity between renders as long as `delay` does not change.
+- **`cancel` & `flush` Utilities:** `cancel` discards any scheduled execution, while `flush` triggers pending calls immediately (useful on form submit or unmount).
 
 Choosing between `useDebounce` (value debouncing) and `useDebouncedCallback` (function debouncing) comes down to **state ownership**, **re-render cost**, and **control flow**.
 
@@ -221,50 +222,53 @@ Choosing between `useDebounce` (value debouncing) and `useDebouncedCallback` (fu
 | **Primary Mechanism**    | React State (`useState` + `useEffect`)                                             | Mutable Reference (`useRef` + `setTimeout`)                         |
 | **Component Re-renders** | **2+ renders per change:** Immediate input render + delayed debounced value render | **1 render per change:** Only the immediate UI input updates        |
 | **Best Used For**        | Declarative data flow, React Query / SWR keys, derived state                       | Imperative calls, direct API triggers, fire-and-forget side effects |
-| **Manual Controls**      | ❌ Hard to cancel or flush manually                                                 | ✅ Direct access to `.cancel()` and `.flush()`                       |
-| **Uncontrolled Inputs**  | ❌ Requires component-managed state                                                 | ✅ Works directly on uncontrolled inputs / DOM events                |
+| **Manual Controls**      | ❌ Hard to cancel or flush manually                                                | ✅ Direct access to `.cancel()` and `.flush()`                      |
+| **Uncontrolled Inputs**  | ❌ Requires component-managed state                                                | ✅ Works directly on uncontrolled inputs / DOM events               |
 
 ---
 
 **1. Re-render Overhead & Performance**
 
-* **`useDebounce`:** Triggers a state update inside the hook when the timer completes. This forces a second re-render of the component hosting the hook to propagate the new debounced value. If that component renders heavy child trees, this extra cycle carries measurable render cost.
-* **`useDebouncedCallback`:** Does not hold state. It executes the provided function outside of React’s render lifecycle unless the callback explicitly calls a state setter. The component only re-renders when local input state changes.
+- **`useDebounce`:** Triggers a state update inside the hook when the timer completes. This forces a second re-render of the component hosting the hook to propagate the new debounced value. If that component renders heavy child trees, this extra cycle carries measurable render cost.
+- **`useDebouncedCallback`:** Does not hold state. It executes the provided function outside of React’s render lifecycle unless the callback explicitly calls a state setter. The component only re-renders when local input state changes.
 
 ---
 
 **2. Declarative vs. Imperative Integration**
 
-* **`useDebounce` (Declarative):** Fits naturally into reactive ecosystems like **TanStack Query**, **SWR**, or `useEffect` dependency arrays:
+- **`useDebounce` (Declarative):** Fits naturally into reactive ecosystems like **TanStack Query**, **SWR**, or `useEffect` dependency arrays:
 
-```tsx
+```js
 const debouncedQuery = useDebounce(query, 300);
-const { data } = useQuery(['search', debouncedQuery], () => fetchResults(debouncedQuery));
-
+const { data } = useQuery(["search", debouncedQuery], () =>
+  fetchResults(debouncedQuery),
+);
 ```
 
 The query library automatically manages request cancellation, deduplication, and caching as the debounced value changes.
 
-* **`useDebouncedCallback` (Imperative):** Better for direct, trigger-based actions like auto-saving forms, analytics tracking, or calling third-party libraries:
+- **`useDebouncedCallback` (Imperative):** Better for direct, trigger-based actions like auto-saving forms, analytics tracking, or calling third-party libraries:
 
-```tsx
-const debouncedSave = useDebouncedCallback((draft) => api.saveDraft(draft), 1000);
-
+```js
+const debouncedSave = useDebouncedCallback(
+  (draft) => api.saveDraft(draft),
+  1000,
+);
 ```
 
 ---
 
 **3. State Management & Input Handling**
 
-* **Controlled vs. Uncontrolled:** `useDebounce` requires an existing piece of React state to track and delay. If you want to use uncontrolled inputs (`ref`) or listen to raw DOM events (`window.onresize`, `onScroll`), `useDebounce` adds unnecessary boilerplate, whereas `useDebouncedCallback` attaches directly to the event handler.
-* **Stale Closure Risks:** `useDebounce` relies on standard dependency array updates in `useEffect`. `useDebouncedCallback` requires careful implementation (typically caching the latest function in a `useRef`) to avoid invoking stale props/state when the delay elapses.
+- **Controlled vs. Uncontrolled:** `useDebounce` requires an existing piece of React state to track and delay. If you want to use uncontrolled inputs (`ref`) or listen to raw DOM events (`window.onresize`, `onScroll`), `useDebounce` adds unnecessary boilerplate, whereas `useDebouncedCallback` attaches directly to the event handler.
+- **Stale Closure Risks:** `useDebounce` relies on standard dependency array updates in `useEffect`. `useDebouncedCallback` requires careful implementation (typically caching the latest function in a `useRef`) to avoid invoking stale props/state when the delay elapses.
 
 ---
 
 **Summary Recommendation**
 
-* Use **`useDebounce`** when the delayed value itself drives UI rendering or feeds directly into data-fetching libraries (e.g., TanStack Query).
-* Use **`useDebouncedCallback`** for event handlers, mutations, autosave workflows, or when you need explicit lifecycle controls like `.cancel()` on unmount or `.flush()` on form submit.
+- Use **`useDebounce`** when the delayed value itself drives UI rendering or feeds directly into data-fetching libraries (e.g., TanStack Query).
+- Use **`useDebouncedCallback`** for event handlers, mutations, autosave workflows, or when you need explicit lifecycle controls like `.cancel()` on unmount or `.flush()` on form submit.
 
 Throttling guarantees that a function is executed **at most once per specified time window**, regardless of how many times the event fires. This makes it ideal for continuous events like `scroll`, `resize`, or pointer tracking.
 
@@ -274,13 +278,13 @@ Throttling guarantees that a function is executed **at most once per specified t
 
 This implementation supports:
 
-* **Immediate leading execution** (runs on the very first event).
-* **Trailing edge execution** (runs the final arguments after the interval if calls kept coming).
-* **Stale-closure safety** via `useRef`.
-* **`cancel`** and **`flush`** controls.
+- **Immediate leading execution** (runs on the very first event).
+- **Trailing edge execution** (runs the final arguments after the interval if calls kept coming).
+- **Stale-closure safety** via `useRef`.
+- **`cancel`** and **`flush`** controls.
 
 ```typescript
-import { useRef, useEffect, useMemo } from 'react';
+import { useRef, useEffect, useMemo } from "react";
 
 type AnyFunction = (...args: any[]) => any;
 
@@ -291,8 +295,8 @@ export interface ThrottledState<T extends AnyFunction> {
 }
 
 export interface ThrottleOptions {
-  leading?: boolean;   // default: true
-  trailing?: boolean;  // default: true
+  leading?: boolean; // default: true
+  trailing?: boolean; // default: true
 }
 
 /**
@@ -306,7 +310,7 @@ export interface ThrottleOptions {
 export function useThrottledCallback<T extends AnyFunction>(
   callback: T,
   delay = 300,
-  options: ThrottleOptions = {}
+  options: ThrottleOptions = {},
 ): ThrottledState<T> {
   const { leading = true, trailing = true } = options;
 
@@ -389,16 +393,15 @@ export function useThrottledCallback<T extends AnyFunction>(
     return throttled as ThrottledState<T>;
   }, [delay, leading, trailing]);
 }
-
 ```
 
 ---
 
 **Usage Example: Throttled Window Scroll Listener**
 
-```tsx
-import React, { useState, useEffect } from 'react';
-import { useThrottledCallback } from './useThrottledCallback';
+```js
+import React, { useState, useEffect } from "react";
+import { useThrottledCallback } from "./useThrottledCallback";
 
 export default function ScrollIndicator() {
   const [scrollY, setScrollY] = useState(0);
@@ -409,20 +412,27 @@ export default function ScrollIndicator() {
   }, 200);
 
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener("scroll", handleScroll);
       handleScroll.cancel(); // cancel any trailing calls on unmount
     };
   }, [handleScroll]);
 
   return (
-    <div style={{ position: 'fixed', top: 16, right: 16, background: '#eee', padding: '8px 12px' }}>
+    <div
+      style={{
+        position: "fixed",
+        top: 16,
+        right: 16,
+        background: "#eee",
+        padding: "8px 12px",
+      }}
+    >
       Scroll position: <strong>{scrollY}px</strong>
     </div>
   );
 }
-
 ```
 
 ---
@@ -432,7 +442,7 @@ export default function ScrollIndicator() {
 If you need a throttled **state value** instead of a callback function:
 
 ```typescript
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 
 export function useThrottle<T>(value: T, delay = 300): T {
   const [throttledValue, setThrottledValue] = useState<T>(value);
@@ -456,15 +466,14 @@ export function useThrottle<T>(value: T, delay = 300): T {
 
   return throttledValue;
 }
-
 ```
 
 ---
 
 **Key Differences: Throttle vs Debounce**
 
-* **Debounce:** Delays execution until activity **pauses** for `N` ms (e.g., search typeaheads, window resize end).
-* **Throttle:** Enforces a **maximum execution frequency** (at most once every `N` ms) while activity is continuously happening (e.g., scroll position tracking, game loop updates, drag-and-drop coordinate logging).
+- **Debounce:** Delays execution until activity **pauses** for `N` ms (e.g., search typeaheads, window resize end).
+- **Throttle:** Enforces a **maximum execution frequency** (at most once every `N` ms) while activity is continuously happening (e.g., scroll position tracking, game loop updates, drag-and-drop coordinate logging).
 
 An `IntersectionObserver` hook tracks the visibility of a DOM element relative to a viewport or container. Using a **callback ref** ensures the observer automatically attaches and detaches even when elements mount or unmount dynamically.
 
@@ -473,7 +482,7 @@ An `IntersectionObserver` hook tracks the visibility of a DOM element relative t
 **The Hook (`useIntersectionObserver.ts`)**
 
 ```typescript
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef } from "react";
 
 export interface UseIntersectionObserverOptions extends IntersectionObserverInit {
   freezeOnceVisible?: boolean; // Keep visible state true once triggered (useful for lazy loading images)
@@ -482,7 +491,7 @@ export interface UseIntersectionObserverOptions extends IntersectionObserverInit
 export function useIntersectionObserver({
   threshold = 0,
   root = null,
-  rootMargin = '0%',
+  rootMargin = "0%",
   freezeOnceVisible = false,
 }: UseIntersectionObserverOptions = {}) {
   const [entry, setEntry] = useState<IntersectionObserverEntry | null>(null);
@@ -500,7 +509,7 @@ export function useIntersectionObserver({
       }
 
       // Do not observe if unsupported, no node, or frozen after first visibility
-      if (!node || isFrozen || typeof IntersectionObserver === 'undefined') {
+      if (!node || isFrozen || typeof IntersectionObserver === "undefined") {
         return;
       }
 
@@ -508,12 +517,12 @@ export function useIntersectionObserver({
         ([newEntry]) => {
           setEntry(newEntry);
         },
-        { threshold, root, rootMargin }
+        { threshold, root, rootMargin },
       );
 
       observerRef.current.observe(node);
     },
-    [threshold, root, rootMargin, isFrozen]
+    [threshold, root, rootMargin, isFrozen],
   );
 
   return {
@@ -522,7 +531,6 @@ export function useIntersectionObserver({
     isIntersecting: !!entry?.isIntersecting,
   };
 }
-
 ```
 
 ---
@@ -531,7 +539,7 @@ export function useIntersectionObserver({
 
 Place a lightweight sentinel element at the bottom of the list to trigger page loads when approaching the viewport.
 
-```tsx
+```js
 import React, { useState, useEffect } from 'react';
 import { useIntersectionObserver } from './useIntersectionObserver';
 
@@ -582,7 +590,7 @@ export default function InfiniteScrollList() {
 
 **Use Case 2: Lazy-Loaded Image with `freezeOnceVisible**`
 
-```tsx
+```js
 import React from 'react';
 import { useIntersectionObserver } from './useIntersectionObserver';
 
@@ -624,17 +632,17 @@ export function LazyImage({ src, alt, placeholderSrc }: LazyImageProps) {
 
 **Key Implementation Highlights**
 
-* **Callback Ref vs. `useRef`:** A standard `useRef` does not trigger a re-run of `useEffect` when conditional rendering mounts or unmounts the node. A `useCallback` ref guarantees the observer binds the exact moment the element renders.
-* **`freezeOnceVisible`:** Critical for one-time operations like lazy images or entry animations. Once `isIntersecting` becomes true, the observer disconnects to avoid memory leaks.
-* **`rootMargin`:** Pre-fetches content before it enters the viewport (e.g., `'200px'` loads the next page before the user hits the exact bottom).
-A reusable `useResizeObserver` hook tracks changes to a DOM element’s size (width, height, border-box, or content-box). Using a **callback ref** ensures the observer binds immediately when conditional rendering mounts or unmounts the element, avoiding missed initial measurements.
+- **Callback Ref vs. `useRef`:** A standard `useRef` does not trigger a re-run of `useEffect` when conditional rendering mounts or unmounts the node. A `useCallback` ref guarantees the observer binds the exact moment the element renders.
+- **`freezeOnceVisible`:** Critical for one-time operations like lazy images or entry animations. Once `isIntersecting` becomes true, the observer disconnects to avoid memory leaks.
+- **`rootMargin`:** Pre-fetches content before it enters the viewport (e.g., `'200px'` loads the next page before the user hits the exact bottom).
+  A reusable `useResizeObserver` hook tracks changes to a DOM element’s size (width, height, border-box, or content-box). Using a **callback ref** ensures the observer binds immediately when conditional rendering mounts or unmounts the element, avoiding missed initial measurements.
 
 ---
 
 **The Hook (`useResizeObserver.ts`)**
 
 ```typescript
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef } from "react";
 
 export interface Size {
   width: number | undefined;
@@ -646,10 +654,13 @@ export interface UseResizeObserverOptions {
 }
 
 export function useResizeObserver<T extends HTMLElement = HTMLElement>(
-  options: UseResizeObserverOptions = {}
+  options: UseResizeObserverOptions = {},
 ) {
-  const { box = 'content-box' } = options;
-  const [size, setSize] = useState<Size>({ width: undefined, height: undefined });
+  const { box = "content-box" } = options;
+  const [size, setSize] = useState<Size>({
+    width: undefined,
+    height: undefined,
+  });
   const [entry, setEntry] = useState<ResizeObserverEntry | null>(null);
   const observerRef = useRef<ResizeObserver | null>(null);
 
@@ -661,7 +672,7 @@ export function useResizeObserver<T extends HTMLElement = HTMLElement>(
         observerRef.current = null;
       }
 
-      if (!node || typeof ResizeObserver === 'undefined') {
+      if (!node || typeof ResizeObserver === "undefined") {
         return;
       }
 
@@ -671,13 +682,16 @@ export function useResizeObserver<T extends HTMLElement = HTMLElement>(
         setEntry(firstEntry);
 
         // Prefer modern box size arrays, fallback to contentRect
-        if (box === 'border-box' && firstEntry.borderBoxSize?.length > 0) {
+        if (box === "border-box" && firstEntry.borderBoxSize?.length > 0) {
           const borderSize = firstEntry.borderBoxSize[0];
           setSize({
             width: Math.round(borderSize.inlineSize),
             height: Math.round(borderSize.blockSize),
           });
-        } else if (box === 'content-box' && firstEntry.contentBoxSize?.length > 0) {
+        } else if (
+          box === "content-box" &&
+          firstEntry.contentBoxSize?.length > 0
+        ) {
           const contentSize = firstEntry.contentBoxSize[0];
           setSize({
             width: Math.round(contentSize.inlineSize),
@@ -695,7 +709,7 @@ export function useResizeObserver<T extends HTMLElement = HTMLElement>(
 
       observerRef.current.observe(node, { box });
     },
-    [box]
+    [box],
   );
 
   return {
@@ -705,14 +719,13 @@ export function useResizeObserver<T extends HTMLElement = HTMLElement>(
     entry,
   };
 }
-
 ```
 
 ---
 
 **Usage Example: Container-Aware Responsive Card**
 
-```tsx
+```js
 import React from 'react';
 import { useResizeObserver } from './useResizeObserver';
 
@@ -760,6 +773,6 @@ export default function ResponsiveWidget() {
 
 **Key Technical Details**
 
-* **`inlineSize` & `blockSize` vs `contentRect`:** The modern `ResizeObserver` specification provides `contentBoxSize` and `borderBoxSize` containing `inlineSize` (width in horizontal writing modes) and `blockSize` (height). The hook reads these first for sub-pixel accuracy and falls back to `contentRect`.
-* **Callback Ref Attachment:** Binding via `useCallback` handles dynamic mounting, lazy-loaded components, and tabs without missing the first layout pass or creating orphaned observer listeners.
-* **Avoiding Infinite Loops:** Updating state inside a `ResizeObserver` callback can trigger the browser warning `ResizeObserver loop limit exceeded` if the state change alters the observed element's size. Rounding values (`Math.round`) and measuring parent containers instead of children prevents oscillation loops.
+- **`inlineSize` & `blockSize` vs `contentRect`:** The modern `ResizeObserver` specification provides `contentBoxSize` and `borderBoxSize` containing `inlineSize` (width in horizontal writing modes) and `blockSize` (height). The hook reads these first for sub-pixel accuracy and falls back to `contentRect`.
+- **Callback Ref Attachment:** Binding via `useCallback` handles dynamic mounting, lazy-loaded components, and tabs without missing the first layout pass or creating orphaned observer listeners.
+- **Avoiding Infinite Loops:** Updating state inside a `ResizeObserver` callback can trigger the browser warning `ResizeObserver loop limit exceeded` if the state change alters the observed element's size. Rounding values (`Math.round`) and measuring parent containers instead of children prevents oscillation loops.

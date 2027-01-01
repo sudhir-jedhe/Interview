@@ -4,34 +4,34 @@ Here is a lightweight, customizable **Custom Time Input** component built with R
 
 ### Custom Time Input Component
 
-```jsx
-import React, { useState, useRef, useEffect } from 'react';
-import { Clock } from 'lucide-react';
+```js
+import React, { useState, useRef, useEffect } from "react";
+import { Clock } from "lucide-react";
 
 export default function CustomTimeInput({
-  value = '12:00 PM',
+  value = "12:00 PM",
   onChange,
   use24Hour = false,
-  className = '',
+  className = "",
 }) {
   // Parse initial state or incoming value
   const parseTime = (timeStr) => {
-    if (!timeStr) return { hours: '12', minutes: '00', period: 'AM' };
-    
+    if (!timeStr) return { hours: "12", minutes: "00", period: "AM" };
+
     if (use24Hour) {
-      const [h, m] = timeStr.split(':');
+      const [h, m] = timeStr.split(":");
       return {
-        hours: (h || '00').padStart(2, '0'),
-        minutes: (m || '00').padStart(2, '0'),
-        period: '',
+        hours: (h || "00").padStart(2, "0"),
+        minutes: (m || "00").padStart(2, "0"),
+        period: "",
       };
     } else {
-      const parts = timeStr.split(' ');
-      const [h, m] = (parts[0] || '12:00').split(':');
+      const parts = timeStr.split(" ");
+      const [h, m] = (parts[0] || "12:00").split(":");
       return {
-        hours: (h || '12').padStart(2, '0'),
-        minutes: (m || '00').padStart(2, '0'),
-        period: parts[1] || 'AM',
+        hours: (h || "12").padStart(2, "0"),
+        minutes: (m || "00").padStart(2, "0"),
+        period: parts[1] || "AM",
       };
     }
   };
@@ -59,10 +59,10 @@ export default function CustomTimeInput({
   };
 
   // Input sanitization & formatting helpers
-  const pad = (num) => String(num).padStart(2, '0');
+  const pad = (num) => String(num).padStart(2, "0");
 
   const handleHoursChange = (e) => {
-    let val = e.target.value.replace(/\D/g, '');
+    let val = e.target.value.replace(/\D/g, "");
     if (val.length > 2) val = val.slice(-2);
 
     let num = parseInt(val, 10);
@@ -79,29 +79,29 @@ export default function CustomTimeInput({
   };
 
   const handleMinutesChange = (e) => {
-    let val = e.target.value.replace(/\D/g, '');
+    let val = e.target.value.replace(/\D/g, "");
     if (val.length > 2) val = val.slice(-2);
 
     let num = parseInt(val, 10);
-    if (!isNaN(num) && num > 59) val = '59';
+    if (!isNaN(num) && num > 59) val = "59";
 
     emitChange({ ...time, minutes: val });
   };
 
   const togglePeriod = () => {
     if (use24Hour) return;
-    const nextPeriod = time.period === 'AM' ? 'PM' : 'AM';
+    const nextPeriod = time.period === "AM" ? "PM" : "AM";
     emitChange({ ...time, period: nextPeriod });
   };
 
   // Keyboard navigation & arrow adjustments
   const handleKeyDown = (e, field) => {
-    const isUp = e.key === 'ArrowUp';
-    const isDown = e.key === 'ArrowDown';
+    const isUp = e.key === "ArrowUp";
+    const isDown = e.key === "ArrowDown";
 
-    if (field === 'hours' && (isUp || isDown)) {
+    if (field === "hours" && (isUp || isDown)) {
       e.preventDefault();
-      let current = parseInt(time.hours || '0', 10);
+      let current = parseInt(time.hours || "0", 10);
       const min = use24Hour ? 0 : 1;
       const max = use24Hour ? 23 : 12;
 
@@ -112,9 +112,9 @@ export default function CustomTimeInput({
       emitChange({ ...time, hours: pad(next) });
     }
 
-    if (field === 'minutes' && (isUp || isDown)) {
+    if (field === "minutes" && (isUp || isDown)) {
       e.preventDefault();
-      let current = parseInt(time.minutes || '0', 10);
+      let current = parseInt(time.minutes || "0", 10);
       let next = isUp ? current + 1 : current - 1;
       if (next > 59) next = 0;
       if (next < 0) next = 59;
@@ -122,10 +122,10 @@ export default function CustomTimeInput({
       emitChange({ ...time, minutes: pad(next) });
     }
 
-    if (e.key === 'ArrowRight' && field === 'hours') {
+    if (e.key === "ArrowRight" && field === "hours") {
       minutesRef.current?.focus();
     }
-    if (e.key === 'ArrowLeft' && field === 'minutes') {
+    if (e.key === "ArrowLeft" && field === "minutes") {
       hoursRef.current?.focus();
     }
   };
@@ -133,13 +133,15 @@ export default function CustomTimeInput({
   // Ensure double zero format when user clicks away
   const handleBlur = (field) => {
     setFocusedField(null);
-    if (field === 'hours') {
-      const min = use24Hour ? '00' : '12';
-      const formatted = time.hours ? pad(Math.max(use24Hour ? 0 : 1, parseInt(time.hours, 10))) : min;
+    if (field === "hours") {
+      const min = use24Hour ? "00" : "12";
+      const formatted = time.hours
+        ? pad(Math.max(use24Hour ? 0 : 1, parseInt(time.hours, 10)))
+        : min;
       emitChange({ ...time, hours: formatted });
     }
-    if (field === 'minutes') {
-      const formatted = time.minutes ? pad(parseInt(time.minutes, 10)) : '00';
+    if (field === "minutes") {
+      const formatted = time.minutes ? pad(parseInt(time.minutes, 10)) : "00";
       emitChange({ ...time, minutes: formatted });
     }
   };
@@ -158,9 +160,9 @@ export default function CustomTimeInput({
         placeholder="12"
         value={time.hours}
         onChange={handleHoursChange}
-        onKeyDown={(e) => handleKeyDown(e, 'hours')}
-        onFocus={() => setFocusedField('hours')}
-        onBlur={() => handleBlur('hours')}
+        onKeyDown={(e) => handleKeyDown(e, "hours")}
+        onFocus={() => setFocusedField("hours")}
+        onBlur={() => handleBlur("hours")}
         className="w-7 text-center font-mono text-sm text-gray-800 bg-transparent focus:outline-none focus:bg-indigo-50 rounded"
       />
 
@@ -174,9 +176,9 @@ export default function CustomTimeInput({
         placeholder="00"
         value={time.minutes}
         onChange={handleMinutesChange}
-        onKeyDown={(e) => handleKeyDown(e, 'minutes')}
-        onFocus={() => setFocusedField('minutes')}
-        onBlur={() => handleBlur('minutes')}
+        onKeyDown={(e) => handleKeyDown(e, "minutes")}
+        onFocus={() => setFocusedField("minutes")}
+        onBlur={() => handleBlur("minutes")}
         className="w-7 text-center font-mono text-sm text-gray-800 bg-transparent focus:outline-none focus:bg-indigo-50 rounded"
       />
 
@@ -193,20 +195,19 @@ export default function CustomTimeInput({
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Example Usage
 
-```jsx
-import React, { useState } from 'react';
-import CustomTimeInput from './CustomTimeInput';
+```js
+import React, { useState } from "react";
+import CustomTimeInput from "./CustomTimeInput";
 
 export default function App() {
-  const [meetingTime, setMeetingTime] = useState('09:30 AM');
-  const [militaryTime, setMilitaryTime] = useState('14:45');
+  const [meetingTime, setMeetingTime] = useState("09:30 AM");
+  const [militaryTime, setMilitaryTime] = useState("14:45");
 
   return (
     <div className="p-8 space-y-6 max-w-md mx-auto">
@@ -214,10 +215,7 @@ export default function App() {
         <label className="block text-sm font-medium text-gray-700 mb-2">
           Meeting Time (12-Hour Format)
         </label>
-        <CustomTimeInput
-          value={meetingTime}
-          onChange={setMeetingTime}
-        />
+        <CustomTimeInput value={meetingTime} onChange={setMeetingTime} />
         <p className="mt-1 text-xs text-gray-500">Selected: {meetingTime}</p>
       </div>
 
@@ -235,16 +233,15 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Focus Jumping**: Typing two digits in the hours input automatically moves focus to the minutes input.
-* **Arrow Keys Navigation**: Pressing ↑ or ↓ inside a field increments or decrements the value automatically. ← and → move focus between fields.
-* **Zero Padding**: Automatically formats values on blur (e.g., `9` becomes `09`).
+- **Focus Jumping**: Typing two digits in the hours input automatically moves focus to the minutes input.
+- **Arrow Keys Navigation**: Pressing ↑ or ↓ inside a field increments or decrements the value automatically. ← and → move focus between fields.
+- **Zero Padding**: Automatically formats values on blur (e.g., `9` becomes `09`).
 
 How do I add a popover with scrollable hours and minutes picker columns to this CustomTimeInput component?
 
@@ -252,33 +249,33 @@ Here is an upgraded version of your `CustomTimeInput` component that includes a 
 
 ### Complete Interactive Component
 
-```jsx
-import React, { useState, useRef, useEffect } from 'react';
-import { Clock } from 'lucide-react';
+```js
+import React, { useState, useRef, useEffect } from "react";
+import { Clock } from "lucide-react";
 
 export default function CustomTimeInput({
-  value = '12:00 PM',
+  value = "12:00 PM",
   onChange,
   use24Hour = false,
-  className = '',
+  className = "",
 }) {
   const parseTime = (timeStr) => {
-    if (!timeStr) return { hours: '12', minutes: '00', period: 'AM' };
+    if (!timeStr) return { hours: "12", minutes: "00", period: "AM" };
 
     if (use24Hour) {
-      const [h, m] = timeStr.split(':');
+      const [h, m] = timeStr.split(":");
       return {
-        hours: (h || '00').padStart(2, '0'),
-        minutes: (m || '00').padStart(2, '0'),
-        period: '',
+        hours: (h || "00").padStart(2, "0"),
+        minutes: (m || "00").padStart(2, "0"),
+        period: "",
       };
     } else {
-      const parts = timeStr.split(' ');
-      const [h, m] = (parts[0] || '12:00').split(':');
+      const parts = timeStr.split(" ");
+      const [h, m] = (parts[0] || "12:00").split(":");
       return {
-        hours: (h || '12').padStart(2, '0'),
-        minutes: (m || '00').padStart(2, '0'),
-        period: parts[1] || 'AM',
+        hours: (h || "12").padStart(2, "0"),
+        minutes: (m || "00").padStart(2, "0"),
+        period: parts[1] || "AM",
       };
     }
   };
@@ -294,10 +291,12 @@ export default function CustomTimeInput({
 
   // Lists for scrollable picker
   const hoursList = use24Hour
-    ? Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'))
-    : Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
+    ? Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"))
+    : Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
 
-  const minutesList = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
+  const minutesList = Array.from({ length: 60 }, (_, i) =>
+    String(i).padStart(2, "0"),
+  );
 
   // Sync internal state if prop updates externally
   useEffect(() => {
@@ -311,8 +310,8 @@ export default function CustomTimeInput({
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Auto-scroll selected hours/minutes into view when popover opens
@@ -320,9 +319,11 @@ export default function CustomTimeInput({
     if (isOpen) {
       const scrollSelectedIntoView = (columnEl, selectedVal) => {
         if (!columnEl) return;
-        const activeItem = columnEl.querySelector(`[data-value="${selectedVal}"]`);
+        const activeItem = columnEl.querySelector(
+          `[data-value="${selectedVal}"]`,
+        );
         if (activeItem) {
-          activeItem.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          activeItem.scrollIntoView({ block: "center", behavior: "smooth" });
         }
       };
 
@@ -342,11 +343,11 @@ export default function CustomTimeInput({
     }
   };
 
-  const pad = (num) => String(num).padStart(2, '0');
+  const pad = (num) => String(num).padStart(2, "0");
 
   // Input Handlers
   const handleHoursChange = (e) => {
-    let val = e.target.value.replace(/\D/g, '');
+    let val = e.target.value.replace(/\D/g, "");
     if (val.length > 2) val = val.slice(-2);
 
     let num = parseInt(val, 10);
@@ -361,29 +362,31 @@ export default function CustomTimeInput({
   };
 
   const handleMinutesChange = (e) => {
-    let val = e.target.value.replace(/\D/g, '');
+    let val = e.target.value.replace(/\D/g, "");
     if (val.length > 2) val = val.slice(-2);
 
     let num = parseInt(val, 10);
-    if (!isNaN(num) && num > 59) val = '59';
+    if (!isNaN(num) && num > 59) val = "59";
 
     emitChange({ ...time, minutes: val });
   };
 
   const togglePeriod = () => {
     if (use24Hour) return;
-    const nextPeriod = time.period === 'AM' ? 'PM' : 'AM';
+    const nextPeriod = time.period === "AM" ? "PM" : "AM";
     emitChange({ ...time, period: nextPeriod });
   };
 
   const handleBlur = (field) => {
-    if (field === 'hours') {
-      const min = use24Hour ? '00' : '12';
-      const formatted = time.hours ? pad(Math.max(use24Hour ? 0 : 1, parseInt(time.hours, 10))) : min;
+    if (field === "hours") {
+      const min = use24Hour ? "00" : "12";
+      const formatted = time.hours
+        ? pad(Math.max(use24Hour ? 0 : 1, parseInt(time.hours, 10)))
+        : min;
       emitChange({ ...time, hours: formatted });
     }
-    if (field === 'minutes') {
-      const formatted = time.minutes ? pad(parseInt(time.minutes, 10)) : '00';
+    if (field === "minutes") {
+      const formatted = time.minutes ? pad(parseInt(time.minutes, 10)) : "00";
       emitChange({ ...time, minutes: formatted });
     }
   };
@@ -411,7 +414,7 @@ export default function CustomTimeInput({
           value={time.hours}
           onFocus={() => setIsOpen(true)}
           onChange={handleHoursChange}
-          onBlur={() => handleBlur('hours')}
+          onBlur={() => handleBlur("hours")}
           className="w-7 text-center font-mono text-sm text-gray-800 bg-transparent focus:outline-none focus:bg-indigo-50 rounded"
         />
 
@@ -426,7 +429,7 @@ export default function CustomTimeInput({
           value={time.minutes}
           onFocus={() => setIsOpen(true)}
           onChange={handleMinutesChange}
-          onBlur={() => handleBlur('minutes')}
+          onBlur={() => handleBlur("minutes")}
           className="w-7 text-center font-mono text-sm text-gray-800 bg-transparent focus:outline-none focus:bg-indigo-50 rounded"
         />
 
@@ -465,8 +468,8 @@ export default function CustomTimeInput({
                   onClick={() => emitChange({ ...time, hours: h })}
                   className={`w-full text-center py-1.5 text-sm rounded-lg font-mono transition-colors ${
                     time.hours === h
-                      ? 'bg-indigo-600 text-white font-bold'
-                      : 'text-gray-700 hover:bg-gray-100'
+                      ? "bg-indigo-600 text-white font-bold"
+                      : "text-gray-700 hover:bg-gray-100"
                   }`}
                 >
                   {h}
@@ -490,8 +493,8 @@ export default function CustomTimeInput({
                   onClick={() => emitChange({ ...time, minutes: m })}
                   className={`w-full text-center py-1.5 text-sm rounded-lg font-mono transition-colors ${
                     time.minutes === m
-                      ? 'bg-indigo-600 text-white font-bold'
-                      : 'text-gray-700 hover:bg-gray-100'
+                      ? "bg-indigo-600 text-white font-bold"
+                      : "text-gray-700 hover:bg-gray-100"
                   }`}
                 >
                   {m}
@@ -504,15 +507,15 @@ export default function CustomTimeInput({
               <>
                 <div className="w-[1px] bg-gray-100 my-1" />
                 <div className="w-14 flex flex-col justify-center gap-2 pl-1">
-                  {['AM', 'PM'].map((p) => (
+                  {["AM", "PM"].map((p) => (
                     <button
                       key={p}
                       type="button"
                       onClick={() => emitChange({ ...time, period: p })}
                       className={`w-full text-center py-2 text-xs font-bold rounded-lg transition-colors ${
                         time.period === p
-                          ? 'bg-indigo-600 text-white'
-                          : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
+                          ? "bg-indigo-600 text-white"
+                          : "bg-gray-50 text-gray-600 hover:bg-gray-100"
                       }`}
                     >
                       {p}
@@ -536,7 +539,6 @@ export default function CustomTimeInput({
     </div>
   );
 }
-
 ```
 
 ---
@@ -561,51 +563,52 @@ Below is the updated component featuring:
 
 ### Refactored Component with Seconds & Timezone
 
-```jsx
-import React, { useState, useRef, useEffect } from 'react';
-import { Clock, Globe } from 'lucide-react';
+```js
+import React, { useState, useRef, useEffect } from "react";
+import { Clock, Globe } from "lucide-react";
 
 const COMMON_TIMEZONES = [
-  { label: 'UTC', value: 'UTC' },
-  { label: 'EST (UTC-5)', value: 'America/New_York' },
-  { label: 'CST (UTC-6)', value: 'America/Chicago' },
-  { label: 'MST (UTC-7)', value: 'America/Denver' },
-  { label: 'PST (UTC-8)', value: 'America/Los_Angeles' },
-  { label: 'GMT (UTC+0)', value: 'Europe/London' },
-  { label: 'CET (UTC+1)', value: 'Europe/Paris' },
-  { label: 'IST (UTC+5:30)', value: 'Asia/Kolkata' },
-  { label: 'JST (UTC+9)', value: 'Asia/Tokyo' },
+  { label: "UTC", value: "UTC" },
+  { label: "EST (UTC-5)", value: "America/New_York" },
+  { label: "CST (UTC-6)", value: "America/Chicago" },
+  { label: "MST (UTC-7)", value: "America/Denver" },
+  { label: "PST (UTC-8)", value: "America/Los_Angeles" },
+  { label: "GMT (UTC+0)", value: "Europe/London" },
+  { label: "CET (UTC+1)", value: "Europe/Paris" },
+  { label: "IST (UTC+5:30)", value: "Asia/Kolkata" },
+  { label: "JST (UTC+9)", value: "Asia/Tokyo" },
 ];
 
 export default function CustomTimeInput({
-  value = '12:00:00 PM',
-  timezone = 'America/New_York',
+  value = "12:00:00 PM",
+  timezone = "America/New_York",
   onChange,
   onTimezoneChange,
   use24Hour = false,
   showSeconds = true,
   showTimezone = true,
-  className = '',
+  className = "",
 }) {
   const parseTime = (timeStr) => {
-    if (!timeStr) return { hours: '12', minutes: '00', seconds: '00', period: 'AM' };
+    if (!timeStr)
+      return { hours: "12", minutes: "00", seconds: "00", period: "AM" };
 
     if (use24Hour) {
-      const [h, m, s] = timeStr.split(':');
+      const [h, m, s] = timeStr.split(":");
       return {
-        hours: (h || '00').padStart(2, '0'),
-        minutes: (m || '00').padStart(2, '0'),
-        seconds: (s || '00').padStart(2, '0'),
-        period: '',
+        hours: (h || "00").padStart(2, "0"),
+        minutes: (m || "00").padStart(2, "0"),
+        seconds: (s || "00").padStart(2, "0"),
+        period: "",
       };
     } else {
-      const parts = timeStr.split(' ');
-      const timeParts = (parts[0] || '12:00:00').split(':');
+      const parts = timeStr.split(" ");
+      const timeParts = (parts[0] || "12:00:00").split(":");
       return {
-        hours: (timeParts[0] || '12').padStart(2, '0'),
-        minutes: (timeParts[1] || '00').padStart(2, '0'),
-        seconds: (timeParts[2] || '00').padStart(2, '0'),
-        period: parts[1] || 'AM',
+        hours: (timeParts[0] || "12").padStart(2, "0"),
+        minutes: (timeParts[1] || "00").padStart(2, "0"),
+        seconds: (timeParts[2] || "00").padStart(2, "0"),
+        period: parts[1] || "AM",
       };
     }
   };
@@ -625,10 +628,12 @@ export default function CustomTimeInput({
 
   // List arrays for picker columns
   const hoursList = use24Hour
-    ? Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'))
-    : Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
+    ? Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"))
+    : Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
 
-  const sixtyList = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
+  const sixtyList = Array.from({ length: 60 }, (_, i) =>
+    String(i).padStart(2, "0"),
+  );
 
   // Sync internal state when external props update
   useEffect(() => {
@@ -646,8 +651,8 @@ export default function CustomTimeInput({
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Auto-scroll selected values into view when popover opens
@@ -657,7 +662,7 @@ export default function CustomTimeInput({
         if (!columnEl) return;
         const activeItem = columnEl.querySelector(`[data-value="${val}"]`);
         if (activeItem) {
-          activeItem.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          activeItem.scrollIntoView({ block: "center", behavior: "smooth" });
         }
       };
 
@@ -675,7 +680,9 @@ export default function CustomTimeInput({
         ? `${updatedTime.hours}:${updatedTime.minutes}:${updatedTime.seconds}`
         : `${updatedTime.hours}:${updatedTime.minutes}`;
 
-      const formatted = use24Hour ? timeCore : `${timeCore} ${updatedTime.period}`;
+      const formatted = use24Hour
+        ? timeCore
+        : `${timeCore} ${updatedTime.period}`;
       onChange(formatted);
     }
   };
@@ -686,11 +693,11 @@ export default function CustomTimeInput({
     if (onTimezoneChange) onTimezoneChange(newTz);
   };
 
-  const pad = (num) => String(num).padStart(2, '0');
+  const pad = (num) => String(num).padStart(2, "0");
 
   // Input Field Change Handlers
   const handleHoursChange = (e) => {
-    let val = e.target.value.replace(/\D/g, '');
+    let val = e.target.value.replace(/\D/g, "");
     if (val.length > 2) val = val.slice(-2);
 
     let num = parseInt(val, 10);
@@ -704,11 +711,11 @@ export default function CustomTimeInput({
   };
 
   const handleMinutesChange = (e) => {
-    let val = e.target.value.replace(/\D/g, '');
+    let val = e.target.value.replace(/\D/g, "");
     if (val.length > 2) val = val.slice(-2);
 
     let num = parseInt(val, 10);
-    if (!isNaN(num) && num > 59) val = '59';
+    if (!isNaN(num) && num > 59) val = "59";
 
     if (val.length === 2 && showSeconds) {
       secondsRef.current?.focus();
@@ -717,33 +724,35 @@ export default function CustomTimeInput({
   };
 
   const handleSecondsChange = (e) => {
-    let val = e.target.value.replace(/\D/g, '');
+    let val = e.target.value.replace(/\D/g, "");
     if (val.length > 2) val = val.slice(-2);
 
     let num = parseInt(val, 10);
-    if (!isNaN(num) && num > 59) val = '59';
+    if (!isNaN(num) && num > 59) val = "59";
 
     emitChange({ ...time, seconds: val });
   };
 
   const togglePeriod = () => {
     if (use24Hour) return;
-    const nextPeriod = time.period === 'AM' ? 'PM' : 'AM';
+    const nextPeriod = time.period === "AM" ? "PM" : "AM";
     emitChange({ ...time, period: nextPeriod });
   };
 
   const handleBlur = (field) => {
-    if (field === 'hours') {
-      const min = use24Hour ? '00' : '12';
-      const formatted = time.hours ? pad(Math.max(use24Hour ? 0 : 1, parseInt(time.hours, 10))) : min;
+    if (field === "hours") {
+      const min = use24Hour ? "00" : "12";
+      const formatted = time.hours
+        ? pad(Math.max(use24Hour ? 0 : 1, parseInt(time.hours, 10)))
+        : min;
       emitChange({ ...time, hours: formatted });
     }
-    if (field === 'minutes') {
-      const formatted = time.minutes ? pad(parseInt(time.minutes, 10)) : '00';
+    if (field === "minutes") {
+      const formatted = time.minutes ? pad(parseInt(time.minutes, 10)) : "00";
       emitChange({ ...time, minutes: formatted });
     }
-    if (field === 'seconds') {
-      const formatted = time.seconds ? pad(parseInt(time.seconds, 10)) : '00';
+    if (field === "seconds") {
+      const formatted = time.seconds ? pad(parseInt(time.seconds, 10)) : "00";
       emitChange({ ...time, seconds: formatted });
     }
   };
@@ -771,7 +780,7 @@ export default function CustomTimeInput({
           value={time.hours}
           onFocus={() => setIsOpen(true)}
           onChange={handleHoursChange}
-          onBlur={() => handleBlur('hours')}
+          onBlur={() => handleBlur("hours")}
           className="w-7 text-center font-mono text-sm text-gray-800 bg-transparent focus:outline-none focus:bg-indigo-50 rounded"
         />
 
@@ -786,7 +795,7 @@ export default function CustomTimeInput({
           value={time.minutes}
           onFocus={() => setIsOpen(true)}
           onChange={handleMinutesChange}
-          onBlur={() => handleBlur('minutes')}
+          onBlur={() => handleBlur("minutes")}
           className="w-7 text-center font-mono text-sm text-gray-800 bg-transparent focus:outline-none focus:bg-indigo-50 rounded"
         />
 
@@ -802,7 +811,7 @@ export default function CustomTimeInput({
               value={time.seconds}
               onFocus={() => setIsOpen(true)}
               onChange={handleSecondsChange}
-              onBlur={() => handleBlur('seconds')}
+              onBlur={() => handleBlur("seconds")}
               className="w-7 text-center font-mono text-sm text-gray-800 bg-transparent focus:outline-none focus:bg-indigo-50 rounded"
             />
           </>
@@ -842,7 +851,7 @@ export default function CustomTimeInput({
       {isOpen && (
         <div
           className={`absolute left-0 mt-2 z-50 bg-white border border-gray-200 rounded-xl shadow-xl p-3 animate-in fade-in zoom-in-95 duration-100 ${
-            showSeconds ? 'w-80' : 'w-64'
+            showSeconds ? "w-80" : "w-64"
           }`}
         >
           {/* Popover Column Headers */}
@@ -866,7 +875,9 @@ export default function CustomTimeInput({
                   type="button"
                   onClick={() => emitChange({ ...time, hours: h })}
                   className={`w-full text-center py-1.5 text-sm rounded-lg font-mono transition-colors ${
-                    time.hours === h ? 'bg-indigo-600 text-white font-bold' : 'text-gray-700 hover:bg-gray-100'
+                    time.hours === h
+                      ? "bg-indigo-600 text-white font-bold"
+                      : "text-gray-700 hover:bg-gray-100"
                   }`}
                 >
                   {h}
@@ -888,7 +899,9 @@ export default function CustomTimeInput({
                   type="button"
                   onClick={() => emitChange({ ...time, minutes: m })}
                   className={`w-full text-center py-1.5 text-sm rounded-lg font-mono transition-colors ${
-                    time.minutes === m ? 'bg-indigo-600 text-white font-bold' : 'text-gray-700 hover:bg-gray-100'
+                    time.minutes === m
+                      ? "bg-indigo-600 text-white font-bold"
+                      : "text-gray-700 hover:bg-gray-100"
                   }`}
                 >
                   {m}
@@ -911,7 +924,9 @@ export default function CustomTimeInput({
                       type="button"
                       onClick={() => emitChange({ ...time, seconds: s })}
                       className={`w-full text-center py-1.5 text-sm rounded-lg font-mono transition-colors ${
-                        time.seconds === s ? 'bg-indigo-600 text-white font-bold' : 'text-gray-700 hover:bg-gray-100'
+                        time.seconds === s
+                          ? "bg-indigo-600 text-white font-bold"
+                          : "text-gray-700 hover:bg-gray-100"
                       }`}
                     >
                       {s}
@@ -926,13 +941,15 @@ export default function CustomTimeInput({
               <>
                 <div className="w-[1px] bg-gray-100 my-1" />
                 <div className="w-12 flex flex-col justify-center gap-2 pl-1">
-                  {['AM', 'PM'].map((p) => (
+                  {["AM", "PM"].map((p) => (
                     <button
                       key={p}
                       type="button"
                       onClick={() => emitChange({ ...time, period: p })}
                       className={`w-full text-center py-2 text-xs font-bold rounded-lg transition-colors ${
-                        time.period === p ? 'bg-indigo-600 text-white' : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
+                        time.period === p
+                          ? "bg-indigo-600 text-white"
+                          : "bg-gray-50 text-gray-600 hover:bg-gray-100"
                       }`}
                     >
                       {p}
@@ -956,27 +973,26 @@ export default function CustomTimeInput({
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Example Usage
 
-```jsx
-import React, { useState } from 'react';
-import CustomTimeInput from './CustomTimeInput';
+```js
+import React, { useState } from "react";
+import CustomTimeInput from "./CustomTimeInput";
 
 export default function App() {
-  const [time, setTime] = useState('02:30:45 PM');
-  const [timezone, setTimezone] = useState('America/New_York');
+  const [time, setTime] = useState("02:30:45 PM");
+  const [timezone, setTimezone] = useState("America/New_York");
 
   return (
     <div className="p-8 max-w-lg mx-auto space-y-4">
       <label className="block text-sm font-medium text-gray-700">
         Event Schedule
       </label>
-      
+
       <CustomTimeInput
         value={time}
         timezone={timezone}
@@ -987,13 +1003,16 @@ export default function App() {
       />
 
       <div className="p-3 bg-gray-50 rounded-lg text-xs space-y-1 font-mono text-gray-600">
-        <div><strong>Time:</strong> {time}</div>
-        <div><strong>Timezone:</strong> {timezone}</div>
+        <div>
+          <strong>Time:</strong> {time}
+        </div>
+        <div>
+          <strong>Timezone:</strong> {timezone}
+        </div>
       </div>
     </div>
   );
 }
-
 ```
 
 How do I restrict the minute picker column to 15-minute or 30-minute intervals?
@@ -1017,9 +1036,8 @@ Replace the 60-item minute array with a generator based on `minuteStep`:
 // Generates ['00', '30'] for step = 30
 const minutesList = Array.from(
   { length: Math.floor(60 / minuteStep) },
-  (_, i) => String(i * minuteStep).padStart(2, '0')
+  (_, i) => String(i * minuteStep).padStart(2, "0"),
 );
-
 ```
 
 #### 2. Nearest Step Rounding Function
@@ -1029,12 +1047,11 @@ Add a helper function to snap any typed numeric value to the closest valid step 
 ```javascript
 const roundToNearestStep = (val, step) => {
   const num = parseInt(val, 10);
-  if (isNaN(num)) return '00';
+  if (isNaN(num)) return "00";
   const rounded = Math.round(num / step) * step;
   const clamped = rounded >= 60 ? 60 - step : rounded;
-  return String(clamped).padStart(2, '0');
+  return String(clamped).padStart(2, "0");
 };
-
 ```
 
 ---
@@ -1043,25 +1060,25 @@ const roundToNearestStep = (val, step) => {
 
 Here is how the prop and logic integrate into the component:
 
-```jsx
-import React, { useState, useRef, useEffect } from 'react';
-import { Clock } from 'lucide-react';
+```js
+import React, { useState, useRef, useEffect } from "react";
+import { Clock } from "lucide-react";
 
 export default function CustomTimeInput({
-  value = '12:00 PM',
+  value = "12:00 PM",
   onChange,
   use24Hour = false,
   minuteStep = 15, // 1, 5, 10, 15, 30, etc.
-  className = '',
+  className = "",
 }) {
   const parseTime = (timeStr) => {
-    if (!timeStr) return { hours: '12', minutes: '00', period: 'AM' };
-    const parts = timeStr.split(' ');
-    const [h, m] = (parts[0] || '12:00').split(':');
+    if (!timeStr) return { hours: "12", minutes: "00", period: "AM" };
+    const parts = timeStr.split(" ");
+    const [h, m] = (parts[0] || "12:00").split(":");
     return {
-      hours: (h || '12').padStart(2, '0'),
-      minutes: (m || '00').padStart(2, '0'),
-      period: parts[1] || 'AM',
+      hours: (h || "12").padStart(2, "0"),
+      minutes: (m || "00").padStart(2, "0"),
+      period: parts[1] || "AM",
     };
   };
 
@@ -1071,12 +1088,12 @@ export default function CustomTimeInput({
   // Generate minutes based on minuteStep prop
   const minutesList = Array.from(
     { length: Math.floor(60 / minuteStep) },
-    (_, i) => String(i * minuteStep).padStart(2, '0')
+    (_, i) => String(i * minuteStep).padStart(2, "0"),
   );
 
   const hoursList = use24Hour
-    ? Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'))
-    : Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
+    ? Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"))
+    : Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
 
   const emitChange = (updatedTime) => {
     setTime(updatedTime);
@@ -1090,32 +1107,33 @@ export default function CustomTimeInput({
 
   // Round manually entered digits to nearest valid interval on blur
   const handleBlur = (field) => {
-    if (field === 'minutes') {
-      const pad = (num) => String(num).padStart(2, '0');
+    if (field === "minutes") {
+      const pad = (num) => String(num).padStart(2, "0");
       const num = parseInt(time.minutes, 10);
-      
-      let formatted = '00';
+
+      let formatted = "00";
       if (!isNaN(num)) {
         const rounded = Math.round(num / minuteStep) * minuteStep;
         const clamped = rounded >= 60 ? 60 - minuteStep : rounded;
         formatted = pad(clamped);
       }
-      
+
       emitChange({ ...time, minutes: formatted });
     }
   };
 
   // Arrow Up/Down key stepping
   const handleKeyDown = (e, field) => {
-    if (field === 'minutes' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+    if (field === "minutes" && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
       e.preventDefault();
-      const current = parseInt(time.minutes || '0', 10);
-      let next = e.key === 'ArrowUp' ? current + minuteStep : current - minuteStep;
-      
+      const current = parseInt(time.minutes || "0", 10);
+      let next =
+        e.key === "ArrowUp" ? current + minuteStep : current - minuteStep;
+
       if (next >= 60) next = 0;
       if (next < 0) next = 60 - minuteStep;
 
-      const pad = (num) => String(num).padStart(2, '0');
+      const pad = (num) => String(num).padStart(2, "0");
       emitChange({ ...time, minutes: pad(next) });
     }
   };
@@ -1123,7 +1141,9 @@ export default function CustomTimeInput({
   return (
     <div className="relative inline-block text-left">
       {/* Input Fields */}
-      <div className={`inline-flex items-center gap-1.5 p-2 bg-white border border-gray-300 rounded-lg shadow-sm ${className}`}>
+      <div
+        className={`inline-flex items-center gap-1.5 p-2 bg-white border border-gray-300 rounded-lg shadow-sm ${className}`}
+      >
         <Clock className="w-4 h-4 text-gray-400" />
         <input
           type="text"
@@ -1137,8 +1157,8 @@ export default function CustomTimeInput({
           type="text"
           value={time.minutes}
           onFocus={() => setIsOpen(true)}
-          onKeyDown={(e) => handleKeyDown(e, 'minutes')}
-          onBlur={() => handleBlur('minutes')}
+          onKeyDown={(e) => handleKeyDown(e, "minutes")}
+          onBlur={() => handleBlur("minutes")}
           onChange={(e) => emitChange({ ...time, minutes: e.target.value })}
           className="w-7 text-center font-mono text-sm focus:outline-none"
         />
@@ -1155,7 +1175,9 @@ export default function CustomTimeInput({
                 type="button"
                 onClick={() => emitChange({ ...time, hours: h })}
                 className={`w-full text-center py-1.5 text-sm rounded-lg font-mono ${
-                  time.hours === h ? 'bg-indigo-600 text-white font-bold' : 'text-gray-700 hover:bg-gray-100'
+                  time.hours === h
+                    ? "bg-indigo-600 text-white font-bold"
+                    : "text-gray-700 hover:bg-gray-100"
                 }`}
               >
                 {h}
@@ -1173,7 +1195,9 @@ export default function CustomTimeInput({
                 type="button"
                 onClick={() => emitChange({ ...time, minutes: m })}
                 className={`w-full text-center py-1.5 text-sm rounded-lg font-mono ${
-                  time.minutes === m ? 'bg-indigo-600 text-white font-bold' : 'text-gray-700 hover:bg-gray-100'
+                  time.minutes === m
+                    ? "bg-indigo-600 text-white font-bold"
+                    : "text-gray-700 hover:bg-gray-100"
                 }`}
               >
                 {m}
@@ -1185,7 +1209,6 @@ export default function CustomTimeInput({
     </div>
   );
 }
-
 ```
 
 ---
@@ -1194,7 +1217,7 @@ export default function CustomTimeInput({
 
 Pass `minuteStep={15}` or `minuteStep={30}` as needed:
 
-```jsx
+```js
 // 15-minute intervals (00, 15, 30, 45)
 <CustomTimeInput minuteStep={15} value="09:15 AM" onChange={setTime} />
 

@@ -6,7 +6,7 @@ Using a native `ResizeObserver` hook lets you dynamically animate container heig
 
 This custom hook attaches a `ResizeObserver` to an inner element and provides the measured pixel height.
 
-```tsx
+```js
 // src/hooks/useAutoHeight.ts
 import * as React from "react";
 
@@ -50,7 +50,7 @@ export function useAutoHeight<T extends HTMLElement = HTMLDivElement>() {
 
 Combine Radix UI's accessible tab primitives with Framer Motion for directional slide and the `useAutoHeight` hook for dynamic height scaling.
 
-```tsx
+```js
 // src/components/DynamicHeightTabs.tsx
 import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
@@ -176,7 +176,7 @@ export function DynamicHeightTabs({
 
 ### Step 3: Usage Example
 
-```tsx
+```js
 import { DynamicHeightTabs, type TabItem } from "@/components/DynamicHeightTabs";
 
 const TAB_DATA: TabItem[] = [
@@ -226,6 +226,6 @@ export function Page() {
 
 ### Critical Implementation Details
 
-* **`mode="popLayout"` on `AnimatePresence`:** Instantly removes the exiting tab from document flow so the incoming panel's height is measured immediately by the `ResizeObserver` without overlap.
-* **`useLayoutEffect` Initialization:** Prevents visual jumps or flashes by setting up the observer and reading initial bounding box measurements before browser paint.
-* **`borderBoxSize` over `contentRect`:** `borderBoxSize[0].blockSize` accurately accounts for inner vertical padding, ensuring the outer frame precisely matches the container's rendered height.
+- **`mode="popLayout"` on `AnimatePresence`:** Instantly removes the exiting tab from document flow so the incoming panel's height is measured immediately by the `ResizeObserver` without overlap.
+- **`useLayoutEffect` Initialization:** Prevents visual jumps or flashes by setting up the observer and reading initial bounding box measurements before browser paint.
+- **`borderBoxSize` over `contentRect`:** `borderBoxSize[0].blockSize` accurately accounts for inner vertical padding, ensuring the outer frame precisely matches the container's rendered height.

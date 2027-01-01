@@ -8,12 +8,12 @@ To create nested circles based on user input in React, you can follow these step
 
 ### Code Implementation
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const NestedCircles = () => {
-  const [circleCount, setCircleCount] = useState(0);  // State to store the number of circles
-  const [inputValue, setInputValue] = useState('');  // State for the input field
+  const [circleCount, setCircleCount] = useState(0); // State to store the number of circles
+  const [inputValue, setInputValue] = useState(""); // State for the input field
 
   // Handle input change and update circle count
   const handleInputChange = (e) => {
@@ -25,7 +25,7 @@ const NestedCircles = () => {
     e.preventDefault();
     const numCircles = parseInt(inputValue, 10);
     if (numCircles > 0) {
-      setCircleCount(numCircles);  // Set the number of circles
+      setCircleCount(numCircles); // Set the number of circles
     }
   };
 
@@ -38,22 +38,22 @@ const NestedCircles = () => {
           key={i}
           className="circle"
           style={{
-            width: `${200 - i * 30}px`,  // Decrease size as we go down
+            width: `${200 - i * 30}px`, // Decrease size as we go down
             height: `${200 - i * 30}px`,
-            borderRadius: '50%',  // Make it circular
-            border: '2px solid black',
-            margin: '10px auto',
+            borderRadius: "50%", // Make it circular
+            border: "2px solid black",
+            margin: "10px auto",
           }}
-        ></div>
+        ></div>,
       );
     }
     return circles;
   };
 
   return (
-    <div style={{ textAlign: 'center' }}>
+    <div style={{ textAlign: "center" }}>
       <h2>Nested Circles</h2>
-      
+
       {/* Input form */}
       <form onSubmit={handleSubmit}>
         <label>
@@ -63,7 +63,7 @@ const NestedCircles = () => {
             value={inputValue}
             onChange={handleInputChange}
             min="1"
-            max="10"  // Limit to a reasonable number for better UI experience
+            max="10" // Limit to a reasonable number for better UI experience
             required
           />
         </label>
@@ -71,7 +71,7 @@ const NestedCircles = () => {
       </form>
 
       {/* Render the circles */}
-      <div className="circle-container" style={{ marginTop: '20px' }}>
+      <div className="circle-container" style={{ marginTop: "20px" }}>
         {renderCircles()}
       </div>
     </div>
@@ -127,7 +127,7 @@ input {
 }
 button {
   padding: 8px 15px;
-  background-color: #4CAF50;
+  background-color: #4caf50;
   color: white;
   border: none;
   cursor: pointer;
@@ -147,7 +147,7 @@ This approach gives users the ability to generate any number of nested circles, 
 
 The implementation you provided is a solid starting point! However, there are two important issues to note in that implementation:
 
-1. **They aren't actually *nested* in the DOM structure**: Currently, the code renders the circles as siblings placed vertically inside a `flex-column` container. True "nested" circles mean that each circle contains the next circle inside it as a React child.
+1. **They aren't actually _nested_ in the DOM structure**: Currently, the code renders the circles as siblings placed vertically inside a `flex-column` container. True "nested" circles mean that each circle contains the next circle inside it as a React child.
 2. **Minimum size limit / overflow**: If a user enters a number greater than `6` (e.g., `8`), `200 - 7 * 30` equals `-10px`, which results in invalid width/height dimensions.
 
 ---
@@ -156,29 +156,29 @@ The implementation you provided is a solid starting point! However, there are tw
 
 Below is a refined version where the circles are **hierarchically nested inside each other** using recursion or layout centering, with safe dynamic sizing and color variations:
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 // Recursive Nested Circle Component
 const CircleNode = ({ count, index = 0 }) => {
   if (index >= count) return null;
 
   // Dynamic colors for better visual effect
-  const colors = ['#e63946', '#f1faee', '#a8ded6', '#457b9d', '#1d3557'];
+  const colors = ["#e63946", "#f1faee", "#a8ded6", "#457b9d", "#1d3557"];
   const borderColor = colors[index % colors.length];
 
   return (
     <div
       style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: '85%',       // Percentages keep nesting responsive
-        height: '85%',
-        borderRadius: '50%',
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "85%", // Percentages keep nesting responsive
+        height: "85%",
+        borderRadius: "50%",
         border: `3px solid ${borderColor}`,
-        transition: 'all 0.3s ease-in-out',
-        boxSizing: 'border-box',
+        transition: "all 0.3s ease-in-out",
+        boxSizing: "border-box",
       }}
     >
       {/* Recursive call renders the inner child circle */}
@@ -188,7 +188,7 @@ const CircleNode = ({ count, index = 0 }) => {
 };
 
 export default function TrulyNestedCircles() {
-  const [inputValue, setInputValue] = useState('5');
+  const [inputValue, setInputValue] = useState("5");
   const [circleCount, setCircleCount] = useState(5);
 
   const handleSubmit = (e) => {
@@ -200,27 +200,29 @@ export default function TrulyNestedCircles() {
   };
 
   return (
-    <div style={{ textAlign: 'center', padding: '20px', fontFamily: 'sans-serif' }}>
+    <div
+      style={{ textAlign: "center", padding: "20px", fontFamily: "sans-serif" }}
+    >
       <h2>Truly Nested Circles Component</h2>
 
-      <form onSubmit={handleSubmit} style={{ marginBottom: '20px' }}>
+      <form onSubmit={handleSubmit} style={{ marginBottom: "20px" }}>
         <input
           type="number"
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           min="1"
           max="20"
-          style={{ padding: '8px', width: '100px', marginRight: '10px' }}
+          style={{ padding: "8px", width: "100px", marginRight: "10px" }}
         />
         <button
           type="submit"
           style={{
-            padding: '8px 16px',
-            backgroundColor: '#007bff',
-            color: '#fff',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: 'pointer',
+            padding: "8px 16px",
+            backgroundColor: "#007bff",
+            color: "#fff",
+            border: "none",
+            borderRadius: "4px",
+            cursor: "pointer",
           }}
         >
           Render Circles
@@ -230,12 +232,12 @@ export default function TrulyNestedCircles() {
       {/* Outermost container for the parent circle */}
       <div
         style={{
-          width: '320px',
-          height: '320px',
-          margin: '0 auto',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          width: "320px",
+          height: "320px",
+          margin: "0 auto",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
         }}
       >
         <CircleNode count={circleCount} />
@@ -243,7 +245,6 @@ export default function TrulyNestedCircles() {
     </div>
   );
 }
-
 ```
 
 ---

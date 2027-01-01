@@ -298,7 +298,7 @@ By applying these **React performance optimization techniques**, you can ensure 
 
 Start with lazy
 
-/************\*************/
+/****\*\*\*\*****\*****\*\*\*\*****/
 
 1. Code Splitting: Break down large bundles into smaller chunks to reduce initial load times
 2. Lazy Loading: Load non-essential components\asynchronously to prioritize critical content.
@@ -362,7 +362,7 @@ class MyComponent extends React.PureComponent {
 
 Defining inline functions or creating objects directly in JSX can cause unnecessary re-renders because React sees them as new values on each render. Instead, define the function or object outside of JSX.
 
-```jsx
+```js
 // Not optimized
 <button onClick={() => handleClick(value)}>Click Me</button>;
 
@@ -493,7 +493,7 @@ useEffect(() => {
 
 Inline styles are recomputed on every render, which can negatively impact performance.
 
-```jsx
+```js
 // Not optimized
 <div style={{ width: '100px', height: '50px' }} />
 

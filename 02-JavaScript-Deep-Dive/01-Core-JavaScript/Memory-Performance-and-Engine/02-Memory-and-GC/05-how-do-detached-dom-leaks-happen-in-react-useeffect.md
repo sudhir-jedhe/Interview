@@ -10,7 +10,7 @@ In component-driven frameworks like React and Vue, detached DOM leaks occur when
 
 If a `useEffect` registers a listener on a global target (`window`, `document`, or a shared event emitter) and references a local DOM ref inside the callback, omitting the cleanup function traps the DOM node in memory indefinitely.
 
-```jsx
+```js
 // LEAK: Unmounting leaves the resize handler active
 function ChartComponent() {
   const chartRef = useRef(null);
@@ -22,25 +22,25 @@ function ChartComponent() {
       }
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
     // Missing return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   return <div ref={chartRef} className="chart-container" />;
 }
-
 ```
 
-* **Why it detaches:** When `ChartComponent` unmounts, React removes the `<div>` from the document. The global `window` retains `handleResize`, whose lexical closure context retains `chartRef`, which points directly to the unmounted `HTMLDivElement`.
-* **Fix:** Always return a cleanup function or pass an `AbortSignal`:
+- **Why it detaches:** When `ChartComponent` unmounts, React removes the `<div>` from the document. The global `window` retains `handleResize`, whose lexical closure context retains `chartRef`, which points directly to the unmounted `HTMLDivElement`.
+- **Fix:** Always return a cleanup function or pass an `AbortSignal`:
 
-```jsx
+```js
 useEffect(() => {
-  const handleResize = () => { /* ... */ };
-  window.addEventListener('resize', handleResize);
-  return () => window.removeEventListener('resize', handleResize);
+  const handleResize = () => {
+    /* ... */
+  };
+  window.addEventListener("resize", handleResize);
+  return () => window.removeEventListener("resize", handleResize);
 }, []);
-
 ```
 
 ---
@@ -49,7 +49,7 @@ useEffect(() => {
 
 Pending promises or intervals that resolve after unmount can hold onto DOM refs via closures.
 
-```jsx
+```js
 // LEAK: Async callback retains ref after unmount
 function AlertBox() {
   const boxRef = useRef(null);
@@ -57,7 +57,7 @@ function AlertBox() {
   useEffect(() => {
     const timer = setInterval(() => {
       // Retains boxRef on every tick
-      boxRef.current?.classList.toggle('pulse');
+      boxRef.current?.classList.toggle("pulse");
     }, 1000);
 
     // Missing: return () => clearInterval(timer);
@@ -65,7 +65,6 @@ function AlertBox() {
 
   return <div ref={boxRef}>Alert!</div>;
 }
-
 ```
 
 ---
@@ -74,7 +73,7 @@ function AlertBox() {
 
 Non-React libraries (e.g., Chart.js, D3, Leaflet, TinyMCE) create internal references to the DOM nodes passed to them. If the library instance is not explicitly destroyed during cleanup, its internal references prevent garbage collection.
 
-```jsx
+```js
 // LEAK: Chart instance holds the canvas DOM node
 function AnalyticsChart() {
   const canvasRef = useRef(null);
@@ -90,7 +89,6 @@ function AnalyticsChart() {
 
   return <canvas ref={canvasRef} />;
 }
-
 ```
 
 ---
@@ -104,7 +102,7 @@ In Vue 3 (Composition API), listeners attached inside `onMounted` must be disman
 ```vue
 <!-- LEAK: Global listener closes over template ref -->
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted } from "vue";
 
 const panel = ref(null);
 
@@ -115,7 +113,7 @@ onMounted(() => {
     }
   };
 
-  document.addEventListener('scroll', onScroll);
+  document.addEventListener("scroll", onScroll);
   // Missing: onUnmounted(() => document.removeEventListener('scroll', onScroll));
 });
 </script>
@@ -123,10 +121,9 @@ onMounted(() => {
 <template>
   <div ref="panel" class="scroll-panel">Content</div>
 </template>
-
 ```
 
-* **Why it detaches:** Vue unmounts the component and strips the `<div class="scroll-panel">` from the document. The global `document` listener retains the `onScroll` closure, which holds `panel` (a Ref pointing to the detached element).
+- **Why it detaches:** Vue unmounts the component and strips the `<div class="scroll-panel">` from the document. The global `document` listener retains the `onScroll` closure, which holds `panel` (a Ref pointing to the detached element).
 
 ---
 
@@ -136,22 +133,21 @@ Custom Vue directives that attach listeners or clone elements without implementi
 
 ```javascript
 // LEAK: Directive adds listener to window but never cleans up
-app.directive('sticky-track', {
+app.directive("sticky-track", {
   mounted(el) {
     const handler = () => {
       el.style.top = `${window.scrollY}px`;
     };
-    window.addEventListener('scroll', handler);
+    window.addEventListener("scroll", handler);
     // Pinning handler on el to unbind later
     el._stickyHandler = handler;
   },
   // Missing 'unmounted' hook:
   unmounted(el) {
-    window.removeEventListener('scroll', el._stickyHandler);
+    window.removeEventListener("scroll", el._stickyHandler);
     delete el._stickyHandler;
-  }
+  },
 });
-
 ```
 
 ---
@@ -162,20 +158,19 @@ Storing a DOM element reference or component template ref directly in a global P
 
 ```javascript
 // LEAK: Pinia store pins DOM node globally
-import { defineStore } from 'pinia';
+import { defineStore } from "pinia";
 
-export const useUIStore = defineStore('ui', {
+export const useUIStore = defineStore("ui", {
   state: () => ({ activeModalElement: null }),
   actions: {
     setModal(el) {
       this.activeModalElement = el; // Storing raw DOM reference in global store
-    }
-  }
+    },
+  },
 });
-
 ```
 
-* **Fix:** Store plain serializable IDs, booleans, or keys (`activeModalId: 'settings'`) in global stores rather than raw DOM nodes or component instances.
+- **Fix:** Store plain serializable IDs, booleans, or keys (`activeModalId: 'settings'`) in global stores rather than raw DOM nodes or component instances.
 
 ---
 

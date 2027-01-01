@@ -2,11 +2,9 @@
 
 ## Preferred Option: `fieldset` + `legend`
 
-```jsx
+```js
 <fieldset>
-  <legend>
-    Preferred Contact Method
-  </legend>
+  <legend>Preferred Contact Method</legend>
 
   <label>
     <input type="radio" />
@@ -32,11 +30,11 @@
 
 ✅ Recommended by WCAG
 
-***
+---
 
 ## ARIA Grouping
 
-```jsx
+```js
 <div
   role="group"
   aria-labelledby="contact-heading"
@@ -51,7 +49,7 @@
 
 ✅ Can group custom controls
 
-***
+---
 
 ### Limitations
 
@@ -63,7 +61,7 @@
 
 ❌ Native semantics are generally stronger
 
-***
+---
 
 ## Interview Answer
 
@@ -85,5 +83,4 @@ Only when:
 - UI library restricts markup
 - Native fieldset cannot be used
 
-***
-
+---

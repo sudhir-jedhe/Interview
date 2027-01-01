@@ -1,6 +1,6 @@
 # 4. Production Pattern (Reusable Hook)
 
-```jsx
+```js
 import { useEffect } from "react";
 
 export function useWebComponentEvent(ref, eventName, handler) {
@@ -20,7 +20,7 @@ export function useWebComponentEvent(ref, eventName, handler) {
 
 Usage:
 
-```jsx
+```js
 const ref = useRef();
 
 useWebComponentEvent(ref, "user-selected", (e) => {
@@ -29,4 +29,3 @@ useWebComponentEvent(ref, "user-selected", (e) => {
 ```
 
 ---
-

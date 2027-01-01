@@ -111,9 +111,7 @@ class CustomerService implements AccountViewer, MoneyTransfer {
   }
 }
 
-class AdminService
-  implements AccountViewer, AccountManager, AuditReporter {
-
+class AdminService implements AccountViewer, AccountManager, AuditReporter {
   viewAccount() {}
 
   createAccount() {}
@@ -138,7 +136,7 @@ function DataTable({
   onExport,
   onApprove,
   onReject,
-  onPrint
+  onPrint,
 }) {
   return <div>{/* Table UI */}</div>;
 }
@@ -148,12 +146,12 @@ But some tables only need read-only display. Others need editing, approval, or e
 
 A better design separates responsibilities through composition.
 
-```jsx
+```js
 function DataTable({ data }) {
   return (
     <table>
       <tbody>
-        {data.map(item => (
+        {data.map((item) => (
           <tr key={item.id}>
             <td>{item.name}</td>
           </tr>
@@ -187,4 +185,3 @@ function ApprovalTable({ data, onApprove, onReject }) {
 The base table does not depend on editing or approval operations.
 
 **Senior-level point:** ISP is not simply about reducing the number of React props. It is about ensuring that consumers depend only on the capabilities they actually need.
-

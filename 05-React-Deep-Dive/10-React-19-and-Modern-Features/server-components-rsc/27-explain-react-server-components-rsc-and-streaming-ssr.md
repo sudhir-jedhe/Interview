@@ -34,9 +34,9 @@ Server                                              Browser
 
 ```
 
-* **Early TTFB & FCP:** The server streams the structural page layout (headers, sidebars) immediately without waiting for slow database queries.
-* **Selective Hydration:** React hydrates HTML chunks **as they stream in**, rather than waiting for the entire document and bundle.
-* **User-Driven Hydration Priority:** If a user clicks on an unhydrated component wrapped in `<Suspense>`, React pauses background hydration and immediately prioritizes hydrating the clicked component first.
+- **Early TTFB & FCP:** The server streams the structural page layout (headers, sidebars) immediately without waiting for slow database queries.
+- **Selective Hydration:** React hydrates HTML chunks **as they stream in**, rather than waiting for the entire document and bundle.
+- **User-Driven Hydration Priority:** If a user clicks on an unhydrated component wrapped in `<Suspense>`, React pauses background hydration and immediately prioritizes hydrating the clicked component first.
 
 ---
 
@@ -48,11 +48,11 @@ Server Components execute **exclusively on the server** and never re-render on t
 
 #### How RSC Works
 
-* **Zero Client Bundle Size:** Server Components do not ship their code or their dependencies to the browser. If a Server Component imports a 50KB markdown parser or a database driver, that code stays on the server.
-* **Direct Backend Access:** Server Components can query databases, read file systems, or call internal microservices directly inside the component body without creating custom API routes.
-* **The RSC Wire Format:** Server Components do not return raw HTML or JavaScript. They serialize into a lightweight JSON-like stream (the **RSC Payload**) that describes the virtual DOM tree, passed props, and slots for Client Components.
+- **Zero Client Bundle Size:** Server Components do not ship their code or their dependencies to the browser. If a Server Component imports a 50KB markdown parser or a database driver, that code stays on the server.
+- **Direct Backend Access:** Server Components can query databases, read file systems, or call internal microservices directly inside the component body without creating custom API routes.
+- **The RSC Wire Format:** Server Components do not return raw HTML or JavaScript. They serialize into a lightweight JSON-like stream (the **RSC Payload**) that describes the virtual DOM tree, passed props, and slots for Client Components.
 
-```tsx
+```js
 // Server Component (Default in Next.js App Router)
 // 0 KB added to client bundle!
 import db from '@/lib/db';
@@ -68,7 +68,7 @@ export default async function BlogPost({ postId }: { postId: string }) {
       <h1>{post.title}</h1>
       <div dangerouslySetInnerHTML={{ __html: contentHtml }} />
       {/* Interactive boundary passed to client */}
-      <LikeButton initialLikes={post.likes} /> 
+      <LikeButton initialLikes={post.likes} />
     </article>
   );
 }

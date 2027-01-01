@@ -4,16 +4,16 @@
 
 ## 1. Syntax & Mechanics
 
-```tsx
+```js
 const [state, dispatch] = useReducer(reducer, initialState, initFn?);
 
 ```
 
-* **`state`**: The current state value.
-* **`dispatch`**: A stable function used to trigger state changes by sending an action object (`dispatch({ type: 'ACTION_NAME', payload: data })`).
-* **`reducer`**: A pure function `(state, action) => newState` that computes the next state.
-* **`initialState`**: The initial state value.
-* **`initFn`** *(Optional)*: An initializer function used for lazy initialization (e.g., reading from `localStorage`).
+- **`state`**: The current state value.
+- **`dispatch`**: A stable function used to trigger state changes by sending an action object (`dispatch({ type: 'ACTION_NAME', payload: data })`).
+- **`reducer`**: A pure function `(state, action) => newState` that computes the next state.
+- **`initialState`**: The initial state value.
+- **`initFn`** _(Optional)_: An initializer function used for lazy initialization (e.g., reading from `localStorage`).
 
 ---
 
@@ -21,7 +21,7 @@ const [state, dispatch] = useReducer(reducer, initialState, initFn?);
 
 Here is a full example of a multi-step checkout form managing inter-dependent fields, loading flags, and error states:
 
-```tsx
+```js
 import React, { useReducer } from 'react';
 
 // 1. State Shape Interface
@@ -190,7 +190,7 @@ To optimize performance, we split the state and dispatch into **two separate con
 
 This file contains the initial state, pure reducer, dual contexts, and custom consumption hooks:
 
-```tsx
+```js
 // src/StoreContext.tsx
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
@@ -287,19 +287,19 @@ export function useGlobalDispatch() {
 
 Wrap your root layout or main application component with `<StoreProvider>`:
 
-```tsx
+```js
 // src/App.tsx
-import React from 'react';
-import { StoreProvider } from './StoreContext';
-import { Header } from './Header';
-import { NotificationList } from './NotificationList';
+import React from "react";
+import { StoreProvider } from "./StoreContext";
+import { Header } from "./Header";
+import { NotificationList } from "./NotificationList";
 
 export function App() {
   return (
     <StoreProvider>
-      <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+      <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
         <Header />
-        <hr style={{ margin: '20px 0' }} />
+        <hr style={{ margin: "20px 0" }} />
         <NotificationList />
       </div>
     </StoreProvider>
@@ -307,7 +307,6 @@ export function App() {
 }
 
 export default App;
-
 ```
 
 ---
@@ -320,31 +319,39 @@ Components can now selectively read state or dispatch actions:
 
 This component uses `useGlobalDispatch()`. Because dispatch function references are guaranteed to be stable by React, this component **will not re-render when global state changes**.
 
-```tsx
+```js
 // src/Header.tsx
-import React from 'react';
-import { useGlobalState, useGlobalDispatch } from './StoreContext';
+import React from "react";
+import { useGlobalState, useGlobalDispatch } from "./StoreContext";
 
 export function Header() {
   const { user, theme } = useGlobalState();
   const dispatch = useGlobalDispatch();
 
   return (
-    <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+    <header
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+      }}
+    >
       <div>
-        <h2>Welcome, {user ? user.name : 'Guest'}</h2>
-        <p>Current Theme: <strong>{theme}</strong></p>
+        <h2>Welcome, {user ? user.name : "Guest"}</h2>
+        <p>
+          Current Theme: <strong>{theme}</strong>
+        </p>
       </div>
 
-      <div style={{ display: 'flex', gap: '8px' }}>
-        <button onClick={() => dispatch({ type: 'TOGGLE_THEME' })}>
+      <div style={{ display: "flex", gap: "8px" }}>
+        <button onClick={() => dispatch({ type: "TOGGLE_THEME" })}>
           Toggle Theme
         </button>
 
         <button
           onClick={() =>
             dispatch({
-              type: 'ADD_NOTIFICATION',
+              type: "ADD_NOTIFICATION",
               payload: `Notification at ${new Date().toLocaleTimeString()}`,
             })
           }
@@ -355,22 +362,21 @@ export function Header() {
     </header>
   );
 }
-
 ```
 
 #### B. State Reader Component (`NotificationList.tsx`)
 
-```tsx
+```js
 // src/NotificationList.tsx
-import React from 'react';
-import { useGlobalState, useGlobalDispatch } from './StoreContext';
+import React from "react";
+import { useGlobalState, useGlobalDispatch } from "./StoreContext";
 
 export function NotificationList() {
   const { notifications } = useGlobalState();
   const dispatch = useGlobalDispatch();
 
   if (notifications.length === 0) {
-    return <p style={{ color: '#666' }}>No new notifications.</p>;
+    return <p style={{ color: "#666" }}>No new notifications.</p>;
   }
 
   return (
@@ -378,13 +384,13 @@ export function NotificationList() {
       <h3>Notifications ({notifications.length})</h3>
       <ul>
         {notifications.map((note, index) => (
-          <li key={index} style={{ marginBottom: '6px' }}>
-            {note}{' '}
+          <li key={index} style={{ marginBottom: "6px" }}>
+            {note}{" "}
             <button
               onClick={() =>
-                dispatch({ type: 'DISMISS_NOTIFICATION', payload: index })
+                dispatch({ type: "DISMISS_NOTIFICATION", payload: index })
               }
-              style={{ color: 'red', cursor: 'pointer' }}
+              style={{ color: "red", cursor: "pointer" }}
             >
               Dismiss
             </button>
@@ -394,7 +400,6 @@ export function NotificationList() {
     </div>
   );
 }
-
 ```
 
 ---

@@ -4,43 +4,39 @@ If `transformNamesToUppercase` means converting all names in an array to upperca
 
 ```javascript
 function transformNamesToUppercase(names) {
-  return names.map(name => name.toUpperCase());
+  return names.map((name) => name.toUpperCase());
 }
 
 const names = ["Sudhir", "John", "Mike"];
 
-console.log(
-  transformNamesToUppercase(names)
-);
+console.log(transformNamesToUppercase(names));
 ```
 
 > **Output:**
 
 ```javascript
-["SUDHIR", "JOHN", "MIKE"]
+["SUDHIR", "JOHN", "MIKE"];
 ```
 
-***
+---
 
 ### Example 2: Array of Objects
 
 ```javascript
 function transformNamesToUppercase(users) {
-  return users.map(user => ({
+  return users.map((user) => ({
     ...user,
-    name: user.name.toUpperCase()
+    name: user.name.toUpperCase(),
   }));
 }
 
 const users = [
   { id: 1, name: "Sudhir" },
   { id: 2, name: "John" },
-  { id: 3, name: "Mike" }
+  { id: 3, name: "Mike" },
 ];
 
-console.log(
-  transformNamesToUppercase(users)
-);
+console.log(transformNamesToUppercase(users));
 ```
 
 > **Output:**
@@ -49,11 +45,11 @@ console.log(
 [
   { id: 1, name: "SUDHIR" },
   { id: 2, name: "JOHN" },
-  { id: 3, name: "MIKE" }
-]
+  { id: 3, name: "MIKE" },
+];
 ```
 
-***
+---
 
 ### Custom `map()` Version
 
@@ -69,25 +65,16 @@ function customMap(arr, callback) {
 }
 
 function transformNamesToUppercase(names) {
-  return customMap(
-    names,
-    name => name.toUpperCase()
-  );
+  return customMap(names, (name) => name.toUpperCase());
 }
 
-console.log(
-  transformNamesToUppercase([
-    "Sudhir",
-    "John",
-    "Mike"
-  ])
-);
+console.log(transformNamesToUppercase(["Sudhir", "John", "Mike"]));
 ```
 
 > **Output:**
 
 ```javascript
-["SUDHIR", "JOHN", "MIKE"]
+["SUDHIR", "JOHN", "MIKE"];
 ```
 
 ### Time Complexity
@@ -110,11 +97,11 @@ This is a common JavaScript interview example to demonstrate the use of `map()` 
 
 ```javascript
 function transformNamesToUppercase(names) {
-  return names.map(name => name.toUpperCase());
+  return names.map((name) => name.toUpperCase());
 }
 ```
 
-***
+---
 
 # Optimised for Large Arrays
 
@@ -135,28 +122,18 @@ function transformNamesToUppercase(names) {
 ### Usage
 
 ```javascript
-const names = [
-  "Sudhir",
-  "John",
-  "Mike"
-];
+const names = ["Sudhir", "John", "Mike"];
 
-console.log(
-  transformNamesToUppercase(names)
-);
+console.log(transformNamesToUppercase(names));
 ```
 
 > **Output:**
 
 ```javascript
-[
-  "SUDHIR",
-  "JOHN",
-  "MIKE"
-]
+["SUDHIR", "JOHN", "MIKE"];
 ```
 
-***
+---
 
 # Add Error Handling
 
@@ -165,22 +142,17 @@ console.log(
 ```javascript
 function transformNamesToUppercase(names) {
   if (!Array.isArray(names)) {
-    throw new TypeError(
-      "Input must be an array"
-    );
+    throw new TypeError("Input must be an array");
   }
 
   const result = new Array(names.length);
 
   for (let i = 0; i < names.length; i++) {
     if (typeof names[i] !== "string") {
-      throw new TypeError(
-        `Item at index ${i} is not a string`
-      );
+      throw new TypeError(`Item at index ${i} is not a string`);
     }
 
-    result[i] =
-      names[i].toUpperCase();
+    result[i] = names[i].toUpperCase();
   }
 
   return result;
@@ -191,12 +163,7 @@ function transformNamesToUppercase(names) {
 
 ```javascript
 try {
-  const result =
-    transformNamesToUppercase([
-      "Sudhir",
-      123,
-      "Mike"
-    ]);
+  const result = transformNamesToUppercase(["Sudhir", 123, "Mike"]);
 
   console.log(result);
 } catch (error) {
@@ -210,7 +177,7 @@ try {
 Item at index 1 is not a string
 ```
 
-***
+---
 
 # Fault-Tolerant Version (Skip Invalid Entries)
 
@@ -220,9 +187,7 @@ Instead of throwing an error:
 function transformNamesToUppercase(names) {
   return names.map((name, index) => {
     if (typeof name !== "string") {
-      console.warn(
-        `Invalid value at index ${index}`
-      );
+      console.warn(`Invalid value at index ${index}`);
 
       return null;
     }
@@ -235,41 +200,29 @@ function transformNamesToUppercase(names) {
 ### Input
 
 ```javascript
-[
-  "Sudhir",
-  123,
-  null,
-  "Mike"
-]
+["Sudhir", 123, null, "Mike"];
 ```
 
 > **Output:**
 
 ```javascript
-[
-  "SUDHIR",
-  null,
-  null,
-  "MIKE"
-]
+["SUDHIR", null, null, "MIKE"];
 ```
 
-***
+---
 
 # React Example
 
-```jsx
+```js
 const users = [
   { id: 1, name: "Sudhir" },
-  { id: 2, name: "John" }
+  { id: 2, name: "John" },
 ];
 
-const upperCaseUsers = users.map(
-  user => ({
-    ...user,
-    name: user.name.toUpperCase()
-  })
-);
+const upperCaseUsers = users.map((user) => ({
+  ...user,
+  name: user.name.toUpperCase(),
+}));
 
 console.log(upperCaseUsers);
 ```
@@ -280,32 +233,28 @@ console.log(upperCaseUsers);
 [
   {
     id: 1,
-    name: "SUDHIR"
+    name: "SUDHIR",
   },
   {
     id: 2,
-    name: "JOHN"
-  }
-]
+    name: "JOHN",
+  },
+];
 ```
 
-***
+---
 
 ## Senior Interview Answer
 
 ```javascript
 function transformNamesToUppercase(names) {
   if (!Array.isArray(names)) {
-    throw new TypeError(
-      "Expected an array"
-    );
+    throw new TypeError("Expected an array");
   }
 
   return names.map((name, index) => {
     if (typeof name !== "string") {
-      throw new TypeError(
-        `Invalid string at index ${index}`
-      );
+      throw new TypeError(`Invalid string at index ${index}`);
     }
 
     return name.toUpperCase();
@@ -315,8 +264,8 @@ function transformNamesToUppercase(names) {
 
 ### Complexity
 
-* **Time Complexity:** `O(n)`
-* **Space Complexity:** `O(n)`
+- **Time Complexity:** `O(n)`
+- **Space Complexity:** `O(n)`
 
 ✅ Non-mutating  
 ✅ Type-safe  
@@ -328,14 +277,9 @@ function transformNamesToUppercase(names) {
 For large arrays, you can limit concurrent processing using a worker-pool approach.
 
 ```javascript
-async function transformNamesToUppercase(
-  names,
-  limit = 5
-) {
+async function transformNamesToUppercase(names, limit = 5) {
   if (!Array.isArray(names)) {
-    throw new TypeError(
-      "Input must be an array"
-    );
+    throw new TypeError("Input must be an array");
   }
 
   const results = new Array(names.length);
@@ -352,14 +296,11 @@ async function transformNamesToUppercase(
       const value = names[currentIndex];
 
       if (typeof value !== "string") {
-        console.error(
-          `Invalid entry at index ${currentIndex}:`,
-          value
-        );
+        console.error(`Invalid entry at index ${currentIndex}:`, value);
 
         results[currentIndex] = {
           success: false,
-          error: `Invalid string at index ${currentIndex}`
+          error: `Invalid string at index ${currentIndex}`,
         };
 
         continue;
@@ -368,14 +309,11 @@ async function transformNamesToUppercase(
       // Simulate async work
       await Promise.resolve();
 
-      results[currentIndex] =
-        value.toUpperCase();
+      results[currentIndex] = value.toUpperCase();
     }
   }
 
-  const workers = Array(
-    Math.min(limit, names.length)
-  )
+  const workers = Array(Math.min(limit, names.length))
     .fill(null)
     .map(() => worker());
 
@@ -385,25 +323,14 @@ async function transformNamesToUppercase(
 }
 ```
 
-***
+---
 
 ## Logging Invalid Entries
 
 ```javascript
-const names = [
-  "Sudhir",
-  123,
-  null,
-  "John",
-  undefined,
-  "Mike"
-];
+const names = ["Sudhir", 123, null, "John", undefined, "Mike"];
 
-const result =
-  await transformNamesToUppercase(
-    names,
-    2
-  );
+const result = await transformNamesToUppercase(names, 2);
 
 console.log(result);
 ```
@@ -423,73 +350,55 @@ Invalid entry at index 4: undefined
   "SUDHIR",
   {
     success: false,
-    error: "Invalid string at index 1"
+    error: "Invalid string at index 1",
   },
   {
     success: false,
-    error: "Invalid string at index 2"
+    error: "Invalid string at index 2",
   },
   "JOHN",
   {
     success: false,
-    error: "Invalid string at index 4"
+    error: "Invalid string at index 4",
   },
-  "MIKE"
-]
+  "MIKE",
+];
 ```
 
-***
+---
 
 ## React Example with Error Handling
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function App() {
-  const [names, setNames] =
-    useState([]);
+  const [names, setNames] = useState([]);
 
-  const [errors, setErrors] =
-    useState([]);
+  const [errors, setErrors] = useState([]);
 
-  const [loading, setLoading] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
 
   async function handleTransform() {
     setLoading(true);
 
     try {
-      const result =
-        await transformNamesToUppercase(
-          [
-            "Sudhir",
-            123,
-            "John",
-            null,
-            "Mike"
-          ],
-          2
-        );
+      const result = await transformNamesToUppercase(
+        ["Sudhir", 123, "John", null, "Mike"],
+        2,
+      );
 
-      const validNames =
-        result.filter(
-          item =>
-            typeof item === "string"
-        );
+      const validNames = result.filter((item) => typeof item === "string");
 
-      const invalidItems =
-        result.filter(
-          item =>
-            typeof item === "object"
-        );
+      const invalidItems = result.filter((item) => typeof item === "object");
 
       setNames(validNames);
       setErrors(invalidItems);
     } catch (error) {
       setErrors([
         {
-          error: error.message
-        }
+          error: error.message,
+        },
       ]);
     } finally {
       setLoading(false);
@@ -498,10 +407,7 @@ export default function App() {
 
   return (
     <div>
-      <button
-        onClick={handleTransform}
-        disabled={loading}
-      >
+      <button onClick={handleTransform} disabled={loading}>
         Transform Names
       </button>
 
@@ -509,9 +415,7 @@ export default function App() {
 
       <ul>
         {names.map((name, index) => (
-          <li key={index}>
-            {name}
-          </li>
+          <li key={index}>{name}</li>
         ))}
       </ul>
 
@@ -521,13 +425,9 @@ export default function App() {
         <p>No errors</p>
       ) : (
         <ul>
-          {errors.map(
-            (error, index) => (
-              <li key={index}>
-                {error.error}
-              </li>
-            )
-          )}
+          {errors.map((error, index) => (
+            <li key={index}>{error.error}</li>
+          ))}
         </ul>
       )}
     </div>
@@ -535,34 +435,26 @@ export default function App() {
 }
 ```
 
-***
+---
 
 ## Alternative: Fail Fast Version
 
 If invalid entries should stop processing:
 
 ```javascript
-async function transformNamesToUppercase(
-  names
-) {
+async function transformNamesToUppercase(names) {
   if (!Array.isArray(names)) {
-    throw new TypeError(
-      "Input must be an array"
-    );
+    throw new TypeError("Input must be an array");
   }
 
   return Promise.all(
     names.map(async (name, index) => {
-      if (
-        typeof name !== "string"
-      ) {
-        throw new TypeError(
-          `Invalid string at index ${index}`
-        );
+      if (typeof name !== "string") {
+        throw new TypeError(`Invalid string at index ${index}`);
       }
 
       return name.toUpperCase();
-    })
+    }),
   );
 }
 ```
@@ -571,12 +463,7 @@ async function transformNamesToUppercase(
 
 ```javascript
 try {
-  const result =
-    await transformNamesToUppercase([
-      "Sudhir",
-      123,
-      "John"
-    ]);
+  const result = await transformNamesToUppercase(["Sudhir", 123, "John"]);
 
   console.log(result);
 } catch (error) {
@@ -590,7 +477,7 @@ Output:
 Invalid string at index 1
 ```
 
-***
+---
 
 ## Interview Discussion Points
 
@@ -624,19 +511,14 @@ This pattern is very similar to production-grade `mapLimit()` implementations us
 
 Here are **Jest unit tests** for the async `transformNamesToUppercase` function with concurrency limit and error handling.
 
-***
+---
 
 ## Function Under Test
 
 ```javascript
-export async function transformNamesToUppercase(
-  names,
-  limit = 5
-) {
+export async function transformNamesToUppercase(names, limit = 5) {
   if (!Array.isArray(names)) {
-    throw new TypeError(
-      "Input must be an array"
-    );
+    throw new TypeError("Input must be an array");
   }
 
   const results = new Array(names.length);
@@ -653,27 +535,21 @@ export async function transformNamesToUppercase(
       const value = names[currentIndex];
 
       if (typeof value !== "string") {
-        console.error(
-          `Invalid entry at index ${currentIndex}:`,
-          value
-        );
+        console.error(`Invalid entry at index ${currentIndex}:`, value);
 
         results[currentIndex] = {
           success: false,
-          error: `Invalid string at index ${currentIndex}`
+          error: `Invalid string at index ${currentIndex}`,
         };
 
         continue;
       }
 
-      results[currentIndex] =
-        value.toUpperCase();
+      results[currentIndex] = value.toUpperCase();
     }
   }
 
-  const workers = Array(
-    Math.min(limit, names.length)
-  )
+  const workers = Array(Math.min(limit, names.length))
     .fill(null)
     .map(() => worker());
 
@@ -683,248 +559,132 @@ export async function transformNamesToUppercase(
 }
 ```
 
-***
+---
 
 # Unit Tests (Jest)
 
 ```javascript
-import {
-  transformNamesToUppercase
-} from "./transformNamesToUppercase";
+import { transformNamesToUppercase } from "./transformNamesToUppercase";
 
-describe(
-  "transformNamesToUppercase",
-  () => {
-    test(
-      "should convert all names to uppercase",
-      async () => {
-        const result =
-          await transformNamesToUppercase([
-            "Sudhir",
-            "John",
-            "Mike"
-          ]);
+describe("transformNamesToUppercase", () => {
+  test("should convert all names to uppercase", async () => {
+    const result = await transformNamesToUppercase(["Sudhir", "John", "Mike"]);
 
-        expect(result).toEqual([
-          "SUDHIR",
-          "JOHN",
-          "MIKE"
-        ]);
-      }
+    expect(result).toEqual(["SUDHIR", "JOHN", "MIKE"]);
+  });
+
+  test("should return empty array for empty input", async () => {
+    const result = await transformNamesToUppercase([]);
+
+    expect(result).toEqual([]);
+  });
+
+  test("should handle invalid entries", async () => {
+    const result = await transformNamesToUppercase([
+      "Sudhir",
+      123,
+      null,
+      "Mike",
+    ]);
+
+    expect(result).toEqual([
+      "SUDHIR",
+      {
+        success: false,
+        error: "Invalid string at index 1",
+      },
+      {
+        success: false,
+        error: "Invalid string at index 2",
+      },
+      "MIKE",
+    ]);
+  });
+
+  test("should throw when input is not an array", async () => {
+    await expect(transformNamesToUppercase("invalid")).rejects.toThrow(
+      "Input must be an array",
+    );
+  });
+
+  test("should preserve original order", async () => {
+    const result = await transformNamesToUppercase(["b", "a", "c"]);
+
+    expect(result).toEqual(["B", "A", "C"]);
+  });
+
+  test("should work with custom concurrency limit", async () => {
+    const result = await transformNamesToUppercase(
+      ["one", "two", "three", "four"],
+      2,
     );
 
-    test(
-      "should return empty array for empty input",
-      async () => {
-        const result =
-          await transformNamesToUppercase(
-            []
-          );
-
-        expect(result).toEqual([]);
-      }
-    );
-
-    test(
-      "should handle invalid entries",
-      async () => {
-        const result =
-          await transformNamesToUppercase([
-            "Sudhir",
-            123,
-            null,
-            "Mike"
-          ]);
-
-        expect(result).toEqual([
-          "SUDHIR",
-          {
-            success: false,
-            error:
-              "Invalid string at index 1"
-          },
-          {
-            success: false,
-            error:
-              "Invalid string at index 2"
-          },
-          "MIKE"
-        ]);
-      }
-    );
-
-    test(
-      "should throw when input is not an array",
-      async () => {
-        await expect(
-          transformNamesToUppercase(
-            "invalid"
-          )
-        ).rejects.toThrow(
-          "Input must be an array"
-        );
-      }
-    );
-
-    test(
-      "should preserve original order",
-      async () => {
-        const result =
-          await transformNamesToUppercase([
-            "b",
-            "a",
-            "c"
-          ]);
-
-        expect(result).toEqual([
-          "B",
-          "A",
-          "C"
-        ]);
-      }
-    );
-
-    test(
-      "should work with custom concurrency limit",
-      async () => {
-        const result =
-          await transformNamesToUppercase(
-            [
-              "one",
-              "two",
-              "three",
-              "four"
-            ],
-            2
-          );
-
-        expect(result).toEqual([
-          "ONE",
-          "TWO",
-          "THREE",
-          "FOUR"
-        ]);
-      }
-    );
-  }
-);
+    expect(result).toEqual(["ONE", "TWO", "THREE", "FOUR"]);
+  });
+});
 ```
 
-***
+---
 
 # Test Console Logging
 
 To verify invalid entries are logged:
 
 ```javascript
-test(
-  "should log invalid entries",
-  async () => {
-    const errorSpy =
-      jest.spyOn(
-        console,
-        "error"
-      );
+test("should log invalid entries", async () => {
+  const errorSpy = jest.spyOn(console, "error");
 
-    await transformNamesToUppercase([
-      "Sudhir",
-      123
-    ]);
+  await transformNamesToUppercase(["Sudhir", 123]);
 
-    expect(
-      errorSpy
-    ).toHaveBeenCalledWith(
-      "Invalid entry at index 1:",
-      123
-    );
+  expect(errorSpy).toHaveBeenCalledWith("Invalid entry at index 1:", 123);
 
-    errorSpy.mockRestore();
-  }
-);
+  errorSpy.mockRestore();
+});
 ```
 
-***
+---
 
 # Concurrency Verification Test
 
 If you want to verify that concurrency limits are respected:
 
 ```javascript
-test(
-  "should not exceed concurrency limit",
-  async () => {
-    let running = 0;
-    let maxRunning = 0;
+test("should not exceed concurrency limit", async () => {
+  let running = 0;
+  let maxRunning = 0;
 
-    async function asyncTransform(
-      names,
-      limit
-    ) {
-      const results = [];
-      let index = 0;
+  async function asyncTransform(names, limit) {
+    const results = [];
+    let index = 0;
 
-      async function worker() {
-        while (
-          index < names.length
-        ) {
-          const current =
-            index++;
+    async function worker() {
+      while (index < names.length) {
+        const current = index++;
 
-          running++;
+        running++;
 
-          maxRunning =
-            Math.max(
-              maxRunning,
-              running
-            );
+        maxRunning = Math.max(maxRunning, running);
 
-          await new Promise(
-            resolve =>
-              setTimeout(
-                resolve,
-                10
-              )
-          );
+        await new Promise((resolve) => setTimeout(resolve, 10));
 
-          results[current] =
-            names[
-              current
-            ].toUpperCase();
+        results[current] = names[current].toUpperCase();
 
-          running--;
-        }
+        running--;
       }
-
-      await Promise.all(
-        Array(limit)
-          .fill(null)
-          .map(worker)
-      );
-
-      return results;
     }
 
-    await asyncTransform(
-      [
-        "a",
-        "b",
-        "c",
-        "d",
-        "e"
-      ],
-      2
-    );
+    await Promise.all(Array(limit).fill(null).map(worker));
 
-    expect(
-      maxRunning
-    ).toBeLessThanOrEqual(
-      2
-    );
+    return results;
   }
-);
+
+  await asyncTransform(["a", "b", "c", "d", "e"], 2);
+
+  expect(maxRunning).toBeLessThanOrEqual(2);
+});
 ```
 
-***
+---
 
 ## Coverage Checklist
 
@@ -946,35 +706,28 @@ When testing concurrency logic, you don't want real API calls or long delays.
 ### Mock Async Worker
 
 ```javascript
-const mockWorker = jest.fn(
-  async (name) => {
-    return name.toUpperCase();
-  }
-);
+const mockWorker = jest.fn(async (name) => {
+  return name.toUpperCase();
+});
 ```
 
 ### Test
 
 ```javascript
 test("should call worker for every item", async () => {
-  const result =
-    await transformNamesToUppercase(
-      ["sudhir", "john"],
-      2,
-      mockWorker
-    );
+  const result = await transformNamesToUppercase(
+    ["sudhir", "john"],
+    2,
+    mockWorker,
+  );
 
-  expect(mockWorker)
-    .toHaveBeenCalledTimes(2);
+  expect(mockWorker).toHaveBeenCalledTimes(2);
 
-  expect(result).toEqual([
-    "SUDHIR",
-    "JOHN"
-  ]);
+  expect(result).toEqual(["SUDHIR", "JOHN"]);
 });
 ```
 
-***
+---
 
 ## Mock Delayed Worker
 
@@ -983,18 +736,15 @@ Useful when testing concurrency.
 ```javascript
 const delayedWorker = jest.fn(
   (name) =>
-    new Promise(resolve => {
-      setTimeout(
-        () => resolve(name.toUpperCase()),
-        50
-      );
-    })
+    new Promise((resolve) => {
+      setTimeout(() => resolve(name.toUpperCase()), 50);
+    }),
 );
 ```
 
 This allows simulation of long-running operations.
 
-***
+---
 
 # 2. Test for Empty Array Input
 
@@ -1009,48 +759,34 @@ await transformNamesToUppercase([]);
 Expected:
 
 ```javascript
-[]
+[];
 ```
 
 ### Test
 
 ```javascript
-test(
-  "should return empty array for empty input",
-  async () => {
-    const result =
-      await transformNamesToUppercase(
-        []
-      );
+test("should return empty array for empty input", async () => {
+  const result = await transformNamesToUppercase([]);
 
-    expect(result).toEqual([]);
-  }
-);
+  expect(result).toEqual([]);
+});
 ```
 
-***
+---
 
 ### Verify Workers Are Not Started
 
 ```javascript
-test(
-  "should not execute worker when input is empty",
-  async () => {
-    const worker = jest.fn();
+test("should not execute worker when input is empty", async () => {
+  const worker = jest.fn();
 
-    await transformNamesToUppercase(
-      [],
-      2,
-      worker
-    );
+  await transformNamesToUppercase([], 2, worker);
 
-    expect(worker)
-      .not.toHaveBeenCalled();
-  }
-);
+  expect(worker).not.toHaveBeenCalled();
+});
 ```
 
-***
+---
 
 # 3. Testing Concurrency Limit Enforcement
 
@@ -1069,143 +805,88 @@ Then verify:
 maxRunning <= limit
 ```
 
-***
+---
 
 ## Example
 
 ```javascript
-test(
-  "should respect concurrency limit",
-  async () => {
-    let running = 0;
-    let maxRunning = 0;
+test("should respect concurrency limit", async () => {
+  let running = 0;
+  let maxRunning = 0;
 
-    const worker = jest.fn(
-      async (name) => {
-        running++;
+  const worker = jest.fn(async (name) => {
+    running++;
 
-        maxRunning = Math.max(
-          maxRunning,
-          running
-        );
+    maxRunning = Math.max(maxRunning, running);
 
-        await new Promise(
-          resolve =>
-            setTimeout(
-              resolve,
-              50
-            )
-        );
+    await new Promise((resolve) => setTimeout(resolve, 50));
 
-        running--;
+    running--;
 
-        return name.toUpperCase();
-      }
-    );
+    return name.toUpperCase();
+  });
 
-    await asyncMapLimit(
-      [
-        "a",
-        "b",
-        "c",
-        "d",
-        "e"
-      ],
-      2,
-      worker
-    );
+  await asyncMapLimit(["a", "b", "c", "d", "e"], 2, worker);
 
-    expect(maxRunning)
-      .toBeLessThanOrEqual(2);
-  }
-);
+  expect(maxRunning).toBeLessThanOrEqual(2);
+});
 ```
 
-***
+---
 
 ## Strict Concurrency Verification
 
 For:
 
 ```javascript
-limit = 3
+limit = 3;
 ```
 
 ```javascript
-test(
-  "should never exceed limit",
-  async () => {
-    let running = 0;
-    let peak = 0;
+test("should never exceed limit", async () => {
+  let running = 0;
+  let peak = 0;
 
-    const worker = async item => {
-      running++;
+  const worker = async (item) => {
+    running++;
 
-      peak = Math.max(
-        peak,
-        running
-      );
+    peak = Math.max(peak, running);
 
-      await new Promise(
-        r => setTimeout(r, 20)
-      );
+    await new Promise((r) => setTimeout(r, 20));
 
-      running--;
+    running--;
 
-      return item;
-    };
+    return item;
+  };
 
-    await asyncMapLimit(
-      Array.from(
-        { length: 20 },
-        (_, i) => i
-      ),
-      3,
-      worker
-    );
+  await asyncMapLimit(
+    Array.from({ length: 20 }, (_, i) => i),
+    3,
+    worker,
+  );
 
-    expect(peak).toBe(3);
-  }
-);
+  expect(peak).toBe(3);
+});
 ```
 
-***
+---
 
 # Bonus: Testing Result Order Preservation
 
 Concurrency should not change output order.
 
 ```javascript
-test(
-  "should preserve result order",
-  async () => {
-    const worker = async item => {
-      await new Promise(
-        resolve =>
-          setTimeout(
-            resolve,
-            Math.random() * 100
-          )
-      );
+test("should preserve result order", async () => {
+  const worker = async (item) => {
+    await new Promise((resolve) => setTimeout(resolve, Math.random() * 100));
 
-      return item.toUpperCase();
-    };
+    return item.toUpperCase();
+  };
 
-    const result =
-      await asyncMapLimit(
-        ["a", "b", "c", "d"],
-        2,
-        worker
-      );
+  const result = await asyncMapLimit(["a", "b", "c", "d"], 2, worker);
 
-    expect(result).toEqual([
-      "A",
-      "B",
-      "C",
-      "D"
-    ]);
-  }
-);
+  expect(result).toEqual(["A", "B", "C", "D"]);
+});
 ```
 
 Even though completion order may be:
@@ -1220,15 +901,10 @@ C
 result must remain:
 
 ```javascript
-[
-  "A",
-  "B",
-  "C",
-  "D"
-]
+["A", "B", "C", "D"];
 ```
 
-***
+---
 
 # Recommended Jest Test Suite
 
@@ -1249,4 +925,4 @@ result must remain:
 ### Senior Interview Answer
 
 > To test a concurrency-limited async mapper, I mock async workers with controlled delays, track active worker counts to verify concurrency limits, test order preservation independently of execution order, and cover edge cases such as empty arrays, invalid inputs, cancellation, and partial failures. This ensures both correctness and performance guarantees.
-Add test for invalid input typesExplain how to test progress callback in transformNamesToUppercase
+> Add test for invalid input typesExplain how to test progress callback in transformNamesToUppercase

@@ -8,9 +8,9 @@ Before `useEffectEvent`, the standard React workaround for reading the latest pr
 
 In older React versions, developers kept a mutable ref in sync with a callback on every render to bypass the `useEffect` dependency array:
 
-```tsx
+```js
 // ❌ Legacy Pattern: Manual ref synchronization hack
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 function ChatRoom({ roomId, theme, onConnected }) {
   // 1. Maintain a ref for the latest callback/values
@@ -27,7 +27,7 @@ function ChatRoom({ roomId, theme, onConnected }) {
   useEffect(() => {
     const socket = connectToChat(roomId);
 
-    socket.on('connect', () => {
+    socket.on("connect", () => {
       // Accessing mutable ref values
       if (savedCallback.current) {
         savedCallback.current(themeRef.current);
@@ -37,14 +37,13 @@ function ChatRoom({ roomId, theme, onConnected }) {
     return () => socket.disconnect();
   }, [roomId]); // Only re-run when roomId changes
 }
-
 ```
 
 #### Why the `useRef` Hack Was Flawed
 
-* **Manual Lifecycle Sync:** Required separate `useEffect` calls or render-time mutations (`ref.current = ...`) just to keep references up to date.
-* **Concurrent Rendering Hazards:** Mutating refs directly during render breaks Concurrent React guarantees (since renders can be aborted or run speculatively).
-* **Verbose & Fragile:** Easy to forget updating a ref, creating silent bugs where stale values persist.
+- **Manual Lifecycle Sync:** Required separate `useEffect` calls or render-time mutations (`ref.current = ...`) just to keep references up to date.
+- **Concurrent Rendering Hazards:** Mutating refs directly during render breaks Concurrent React guarantees (since renders can be aborted or run speculatively).
+- **Verbose & Fragile:** Easy to forget updating a ref, creating silent bugs where stale values persist.
 
 ---
 
@@ -52,9 +51,9 @@ function ChatRoom({ roomId, theme, onConnected }) {
 
 With `useEffectEvent`, you extract the non-reactive behavior into a single declarative function. React guarantees that it always captures the latest render scope without needing to be listed in the effect's dependency array.
 
-```tsx
+```js
 // ✅ Modern Pattern: Clean, declarative useEffectEvent
-import { useEffect, useEffectEvent } from 'react';
+import { useEffect, useEffectEvent } from "react";
 
 function ChatRoom({ roomId, theme, onConnected }) {
   // 1. Declare the Effect Event (always sees fresh props & state)
@@ -66,14 +65,13 @@ function ChatRoom({ roomId, theme, onConnected }) {
   useEffect(() => {
     const socket = connectToChat(roomId);
 
-    socket.on('connect', () => {
+    socket.on("connect", () => {
       onConnectEvent(); // Safe, non-reactive invocation
     });
 
     return () => socket.disconnect();
   }, [roomId]); // Clean dependency array
 }
-
 ```
 
 ---
@@ -84,7 +82,7 @@ function ChatRoom({ roomId, theme, onConnected }) {
 
 **Before (`useRef` Hack):**
 
-```tsx
+```js
 function useInterval(callback: () => void, delay: number) {
   const savedCallback = useRef(callback);
 
@@ -103,7 +101,7 @@ function useInterval(callback: () => void, delay: number) {
 
 **After (`useEffectEvent`):**
 
-```tsx
+```js
 function useInterval(callback: () => void, delay: number) {
   const onTick = useEffectEvent(callback);
 
@@ -121,7 +119,7 @@ function useInterval(callback: () => void, delay: number) {
 
 **Before (`useRef` Hack):**
 
-```tsx
+```js
 function ProductPage({ productId, currentUser, analyticsService }) {
   const userRef = useRef(currentUser);
   userRef.current = currentUser;
@@ -131,12 +129,11 @@ function ProductPage({ productId, currentUser, analyticsService }) {
     analyticsService.logView(productId, userRef.current.plan);
   }, [productId, analyticsService]);
 }
-
 ```
 
 **After (`useEffectEvent`):**
 
-```tsx
+```js
 function ProductPage({ productId, currentUser, analyticsService }) {
   const logPageView = useEffectEvent((id: string) => {
     analyticsService.logView(id, currentUser.plan);

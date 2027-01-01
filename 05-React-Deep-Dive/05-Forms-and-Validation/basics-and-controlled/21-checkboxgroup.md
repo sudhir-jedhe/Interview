@@ -1,4 +1,4 @@
-```jsx
+```js
 import React, { Component } from "react";
 import PropTypes from "prop-types";
 import cx from "classnames";
@@ -246,7 +246,7 @@ It also removes the `reset` and `clear` boolean props. To reset or clear a contr
 
 ### **CheckboxGroup.jsx**
 
-```jsx
+```js
 import React, { useId, useState } from "react";
 import PropTypes from "prop-types";
 import cx from "classnames";
@@ -272,7 +272,7 @@ const CheckboxGroup = ({
   labelClassName = "",
   inputClassName = "",
   checkedItemLabelClassName = "",
-  legend
+  legend,
 }) => {
   const generatedId = useId();
 
@@ -280,12 +280,10 @@ const CheckboxGroup = ({
   const isControlled = value !== undefined;
 
   const [internalValues, setInternalValues] = useState(() =>
-    normalizeValues(defaultValue)
+    normalizeValues(defaultValue),
   );
 
-  const selectedValues = isControlled
-    ? normalizeValues(value)
-    : internalValues;
+  const selectedValues = isControlled ? normalizeValues(value) : internalValues;
 
   const handleChange = (option, checked) => {
     const nextValues = checked
@@ -293,7 +291,7 @@ const CheckboxGroup = ({
         ? selectedValues
         : [...selectedValues, option.value]
       : selectedValues.filter(
-          (selectedValue) => selectedValue !== option.value
+          (selectedValue) => selectedValue !== option.value,
         );
 
     if (!isControlled) {
@@ -302,19 +300,13 @@ const CheckboxGroup = ({
 
     onChange?.({
       name,
-      value: nextValues
+      value: nextValues,
     });
   };
 
   return (
-    <fieldset
-      className={cx(styles.group, className)}
-    >
-      {legend && (
-        <legend className={styles.legend}>
-          {legend}
-        </legend>
-      )}
+    <fieldset className={cx(styles.group, className)}>
+      {legend && <legend className={styles.legend}>{legend}</legend>}
 
       <div className={styles.options}>
         {options.map((option, index) => {
@@ -325,7 +317,7 @@ const CheckboxGroup = ({
             <div
               key={option.value}
               className={cx(styles.item, itemClassName, {
-                [styles.inlineItem]: inline
+                [styles.inlineItem]: inline,
               })}
             >
               <input
@@ -336,15 +328,13 @@ const CheckboxGroup = ({
                 checked={checked}
                 disabled={option.disabled}
                 className={cx(styles.input, inputClassName)}
-                onChange={(event) =>
-                  handleChange(option, event.target.checked)
-                }
+                onChange={(event) => handleChange(option, event.target.checked)}
               />
 
               <label
                 htmlFor={inputId}
                 className={cx(labelClassName, {
-                  [checkedItemLabelClassName]: checked
+                  [checkedItemLabelClassName]: checked,
                 })}
               >
                 {option.label}
@@ -360,25 +350,23 @@ const CheckboxGroup = ({
 CheckboxGroup.propTypes = {
   options: PropTypes.arrayOf(
     PropTypes.shape({
-      value: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.number
-      ]).isRequired,
+      value: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+        .isRequired,
       label: PropTypes.string.isRequired,
-      disabled: PropTypes.bool
-    })
+      disabled: PropTypes.bool,
+    }),
   ).isRequired,
 
   name: PropTypes.string.isRequired,
   value: PropTypes.oneOfType([
     PropTypes.array,
     PropTypes.string,
-    PropTypes.number
+    PropTypes.number,
   ]),
   defaultValue: PropTypes.oneOfType([
     PropTypes.array,
     PropTypes.string,
-    PropTypes.number
+    PropTypes.number,
   ]),
   onChange: PropTypes.func,
   inline: PropTypes.bool,
@@ -387,7 +375,7 @@ CheckboxGroup.propTypes = {
   labelClassName: PropTypes.string,
   inputClassName: PropTypes.string,
   checkedItemLabelClassName: PropTypes.string,
-  legend: PropTypes.string
+  legend: PropTypes.string,
 };
 
 export default CheckboxGroup;
@@ -454,13 +442,13 @@ export default CheckboxGroup;
 
 The component manages its own selection. `defaultValue` is only used for the initial selection.
 
-```jsx
+```js
 function App() {
   const options = [
     { label: "I am not checked", value: "xyz" },
     { label: "I am checked", value: "abc" },
     { label: "I am disabled", value: "pqr", disabled: true },
-    { label: "I am checked as well", value: "lmn" }
+    { label: "I am checked as well", value: "lmn" },
   ];
 
   const handleChange = (data) => {
@@ -484,17 +472,14 @@ function App() {
 
 The parent owns the selected values. This is useful when you need to reset, clear, or submit the selection.
 
-```jsx
+```js
 function App() {
-  const [selected, setSelected] = React.useState([
-    "abc",
-    "lmn"
-  ]);
+  const [selected, setSelected] = React.useState(["abc", "lmn"]);
 
   const options = [
     { label: "Option A", value: "abc" },
     { label: "Option B", value: "xyz" },
-    { label: "Option C", value: "lmn" }
+    { label: "Option C", value: "lmn" },
   ];
 
   return (
@@ -506,15 +491,9 @@ function App() {
         onChange={({ value }) => setSelected(value)}
       />
 
-      <button onClick={() => setSelected([])}>
-        Clear
-      </button>
+      <button onClick={() => setSelected([])}>Clear</button>
 
-      <button
-        onClick={() => setSelected(["abc", "lmn"])}
-      >
-        Reset
-      </button>
+      <button onClick={() => setSelected(["abc", "lmn"])}>Reset</button>
 
       <pre>{JSON.stringify(selected, null, 2)}</pre>
     </>
@@ -575,14 +554,12 @@ This makes resetting predictable.
 
 The example above uses native checkbox inputs to make the group self-contained and accessible. If you want to reuse your previously developed `Checkbox` component, its API should support:
 
-```jsx
+```js
 <Checkbox
   name={name}
   option={option}
   checked={checked}
-  onChange={({ value, checked }) =>
-    handleChange(option, checked)
-  }
+  onChange={({ value, checked }) => handleChange(option, checked)}
 />
 ```
 

@@ -1,6 +1,6 @@
 # Virtual Dom Demo 1
 
-```tsx
+```js
 'use client'
 
 import React, { useState, useEffect } from 'react'
@@ -119,29 +119,29 @@ Here are the issues in your Next.js / React component along with the fixed, full
 
 1. **`rendered.outerHTML` Error on Text Nodes:**
 
-* The `render()` function returns `HTMLElement | Text`. Text nodes do not have an `.outerHTML` property (it returns `undefined`). Accessing `outerHTML` without checking or converting text nodes properly breaks state.
+- The `render()` function returns `HTMLElement | Text`. Text nodes do not have an `.outerHTML` property (it returns `undefined`). Accessing `outerHTML` without checking or converting text nodes properly breaks state.
 
 1. **Crash on Missing/Empty Children:**
 
-* If an element has no children (e.g., `<img src="..." />` or `<div></div>`), destructuring `props: { children, ...attrs }` causes `children` to be `undefined`. Standardizing `const { children, ...attrs } = props || {}` and checking `if (children !== undefined)` prevents crashes.
+- If an element has no children (e.g., `<img src="..." />` or `<div></div>`), destructuring `props: { children, ...attrs }` causes `children` to be `undefined`. Standardizing `const { children, ...attrs } = props || {}` and checking `if (children !== undefined)` prevents crashes.
 
 1. **Space-Separated Class Names:**
 
-* `classList.add("btn primary")` throws a `DOMException` because `classList.add()` cannot accept spaces. Assigning directly to `element.className = value` safely handles multiple classes.
+- `classList.add("btn primary")` throws a `DOMException` because `classList.add()` cannot accept spaces. Assigning directly to `element.className = value` safely handles multiple classes.
 
 1. **Blank Text Node Filtering:**
 
-* Whitespace between HTML elements creates text nodes containing only newlines and spaces. Filtering out `node.textContent.trim() === ''` keeps the virtual DOM representation clean.
+- Whitespace between HTML elements creates text nodes containing only newlines and spaces. Filtering out `node.textContent.trim() === ''` keeps the virtual DOM representation clean.
 
 1. **Strict TypeScript Typing:**
 
-* Replaced `any` with proper TypeScript interfaces (`VNode`, `VElement`, `VNodeProps`) for full type safety across `virtualize`, `render`, and state.
+- Replaced `any` with proper TypeScript interfaces (`VNode`, `VElement`, `VNodeProps`) for full type safety across `virtualize`, `render`, and state.
 
 ---
 
 ### Corrected Code
 
-```tsx
+```js
 'use client'
 
 import React, { useState, useEffect } from 'react'
@@ -241,7 +241,7 @@ export default function VirtualDOMDemo() {
     if (!input.trim()) return;
     const tempDiv = document.createElement('div');
     tempDiv.innerHTML = input;
-    
+
     if (tempDiv.firstElementChild instanceof HTMLElement) {
       const virtualized = virtualize(tempDiv.firstElementChild);
       setVirtualDOM(virtualized);

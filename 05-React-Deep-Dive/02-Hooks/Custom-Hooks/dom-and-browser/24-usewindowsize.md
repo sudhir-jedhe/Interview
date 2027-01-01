@@ -1,6 +1,6 @@
 Here is a performance-optimized, SSR-safe `useWindowSize` hook that handles high-frequency resize events efficiently using `requestAnimationFrame`.
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 export function useWindowSize() {
@@ -38,12 +38,11 @@ export function useWindowSize() {
 
   return windowSize;
 }
-
 ```
 
 ### Usage Example
 
-```jsx
+```js
 function ResponsiveBanner() {
   const { width, height } = useWindowSize();
 
@@ -51,20 +50,21 @@ function ResponsiveBanner() {
 
   return (
     <div>
-      <p>Window Dimensions: {width}px x {height}px</p>
+      <p>
+        Window Dimensions: {width}px x {height}px
+      </p>
       {isMobile ? <MobileView /> : <DesktopView />}
     </div>
   );
 }
-
 ```
 
 ### Key Features
 
-* **SSR Safe:** Safely checks `typeof window !== "undefined"` to avoid `window is not defined` crashes during server-side rendering (Next.js, Remix, Gatsby).
-* **Smooth Throttling (`requestAnimationFrame`):** Avoids thrashing the main thread during rapid resize events by syncing state updates with screen repaints.
-* **Proper Cleanup:** Removes event listeners and cancels pending animation frames when the component unmounts.
-Here are two production-ready approaches for `useWindowSize`. Option A uses **`useSyncExternalStore`** (the React 18+ standard for external browser state without layout tearing), and Option B adds **debouncing** for high-frequency layout computations.
+- **SSR Safe:** Safely checks `typeof window !== "undefined"` to avoid `window is not defined` crashes during server-side rendering (Next.js, Remix, Gatsby).
+- **Smooth Throttling (`requestAnimationFrame`):** Avoids thrashing the main thread during rapid resize events by syncing state updates with screen repaints.
+- **Proper Cleanup:** Removes event listeners and cancels pending animation frames when the component unmounts.
+  Here are two production-ready approaches for `useWindowSize`. Option A uses **`useSyncExternalStore`** (the React 18+ standard for external browser state without layout tearing), and Option B adds **debouncing** for high-frequency layout computations.
 
 ---
 
@@ -72,7 +72,7 @@ Here are two production-ready approaches for `useWindowSize`. Option A uses **`u
 
 This approach ensures zero layout tearing in React 18+ concurrent mode and provides instant layout updates without unnecessary state synchronization cycles.
 
-```jsx
+```js
 import { useSyncExternalStore, useCallback } from "react";
 
 const SERVER_FALLBACK = { width: 0, height: 0 };
@@ -110,14 +110,10 @@ export function useWindowSize(serverFallback = SERVER_FALLBACK) {
   }, [serverFallback]);
 
   // Read snapshot on server (SSR / Static Generation)
-  const getServerSnapshot = useCallback(
-    () => serverFallback,
-    [serverFallback]
-  );
+  const getServerSnapshot = useCallback(() => serverFallback, [serverFallback]);
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
-
 ```
 
 ---
@@ -126,7 +122,7 @@ export function useWindowSize(serverFallback = SERVER_FALLBACK) {
 
 If updating window dimensions triggers expensive computations or heavy re-renders (e.g., Canvas re-draws or complex chart re-layouts), use this debounced version:
 
-```jsx
+```js
 import { useState, useEffect, useRef } from "react";
 
 /**
@@ -177,7 +173,6 @@ export function useDebouncingWindowSize(options = {}) {
 
   return windowSize;
 }
-
 ```
 
 ---
@@ -186,7 +181,7 @@ export function useDebouncingWindowSize(options = {}) {
 
 #### 1. Responsive Screen Orientation Guard (`useWindowSize`)
 
-```jsx
+```js
 function Dashboard() {
   const { width, height } = useWindowSize({ width: 1200, height: 800 });
 
@@ -194,17 +189,18 @@ function Dashboard() {
 
   return (
     <div>
-      <p>Viewport: {width}px × {height}px</p>
+      <p>
+        Viewport: {width}px × {height}px
+      </p>
       {isMobile ? <MobileNavigation /> : <DesktopSidebar />}
     </div>
   );
 }
-
 ```
 
 #### 2. Canvas Chart Re-render Optimization (`useDebouncingWindowSize`)
 
-```jsx
+```js
 function HeavyChartContainer() {
   // Debounces resize updates by 200ms to avoid re-calculating complex SVG/Canvas graphics mid-drag
   const { width } = useDebouncingWindowSize({ delay: 200 });
@@ -215,13 +211,12 @@ function HeavyChartContainer() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Passive Event Listeners:** Attaches event listeners with `{ passive: true }` so window resize tracking never causes thread blocking or scroll stuttering.
-* **SSR Hydration Safe:** Uses `getServerSnapshot` (Option A) or `typeof window !== "undefined"` guards (Option B) to prevent Next.js, Remix, or Gatsby client/server hydration mismatches.
-* **Leak-Free Teardown:** Clears timers and removes global listeners properly when components unmount or configuration options change.
+- **Passive Event Listeners:** Attaches event listeners with `{ passive: true }` so window resize tracking never causes thread blocking or scroll stuttering.
+- **SSR Hydration Safe:** Uses `getServerSnapshot` (Option A) or `typeof window !== "undefined"` guards (Option B) to prevent Next.js, Remix, or Gatsby client/server hydration mismatches.
+- **Leak-Free Teardown:** Clears timers and removes global listeners properly when components unmount or configuration options change.

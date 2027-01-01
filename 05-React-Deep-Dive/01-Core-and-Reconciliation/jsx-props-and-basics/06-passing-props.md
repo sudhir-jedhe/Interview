@@ -24,7 +24,7 @@ In React, **props are passed as attributes** to components in JSX. These attribu
 
 So, in your example:
 
-```jsx
+```js
 <App lang="js" />
 ```
 
@@ -34,7 +34,7 @@ The `lang` prop is being passed a string value `"js"`, which is the **correct wa
 
 #### 1. String props
 
-```jsx
+```js
 <App lang="js" />
 ```
 
@@ -42,16 +42,16 @@ The `lang` prop is being passed a string value `"js"`, which is the **correct wa
 
 You can also pass dynamic values by using curly braces to embed JavaScript expressions:
 
-```jsx
+```js
 const language = "js";
-<App lang={language} />
+<App lang={language} />;
 ```
 
 #### 3. Numeric props
 
 When passing a numeric value, you can either pass it directly (using curly braces):
 
-```jsx
+```js
 <App age={20} />
 ```
 
@@ -59,7 +59,7 @@ When passing a numeric value, you can either pass it directly (using curly brace
 
 For boolean props, you can pass the value `true` or `false` directly, or just use the attribute name (which implicitly sets it to `true`):
 
-```jsx
+```js
 <App isActive={true} />
 <App disabled />
 ```

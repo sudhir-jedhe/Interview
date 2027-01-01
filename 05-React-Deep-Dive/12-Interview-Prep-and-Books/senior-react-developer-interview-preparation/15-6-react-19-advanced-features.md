@@ -8,7 +8,7 @@ They are particularly useful for applications that need server-side data access 
 
 ### **Traditional Client Component**
 
-```jsx
+```js
 function Products() {
   const [products, setProducts] = useState([]);
 
@@ -65,7 +65,7 @@ The server fetches the data and renders the component.
 
 In frameworks such as Next.js, components are Server Components by default unless marked with `"use client"`.
 
-```jsx
+```js
 "use client";
 
 import { useState } from "react";
@@ -152,7 +152,7 @@ Here:
 
 ### **Example: useTransition**
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function Search() {
@@ -259,7 +259,7 @@ React can:
 
 ### **Example: Urgent vs non-urgent updates**
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function ProductSearch({ products }) {
@@ -313,4 +313,3 @@ It is a rendering capability that allows React to schedule work more flexibly.
 **Senior-level answer:**
 
 "Concurrent rendering improves responsiveness by allowing React to prioritize urgent updates and interrupt or abandon non-urgent rendering work. Features like transitions and Suspense use these capabilities. I still profile expensive calculations and use workers when CPU-heavy work needs to run off the main thread."
-

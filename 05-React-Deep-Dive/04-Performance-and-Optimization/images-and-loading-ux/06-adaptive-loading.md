@@ -125,7 +125,7 @@ export default AdaptiveComponent;
 Copy
 We can separate this, go further, and serve more optimized components on the different network types.
 
-```jsx
+```js
 import React, { Suspense } from "react";
 
 const AdaptiveComponent = React.lazy(() => {

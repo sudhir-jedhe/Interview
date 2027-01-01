@@ -17,7 +17,7 @@ Prefer native HTML elements because browsers already provide keyboard support.
 
 Example:
 
-```jsx
+```js
 function Login() {
   return (
     <form>
@@ -25,9 +25,7 @@ function Login() {
 
       <input id="username" type="text" />
 
-      <button type="submit">
-        Login
-      </button>
+      <button type="submit">Login</button>
     </form>
   );
 }
@@ -46,17 +44,14 @@ Avoid using clickable `div` elements when a button is appropriate.
 
 Suppose we have a custom dropdown that should open when the user presses Enter or Space.
 
-```jsx
+```js
 import { useState } from "react";
 
 function Dropdown() {
   const [open, setOpen] = useState(false);
 
   const handleKeyDown = (event) => {
-    if (
-      event.key === "Enter" ||
-      event.key === " "
-    ) {
+    if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       setOpen((previous) => !previous);
     }
@@ -96,7 +91,7 @@ Sometimes we need to move focus programmatically.
 
 Example: After opening a modal, move focus to the first input.
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function LoginModal() {
@@ -110,11 +105,7 @@ function LoginModal() {
     <div role="dialog" aria-modal="true">
       <label htmlFor="email">Email</label>
 
-      <input
-        ref={inputRef}
-        id="email"
-        type="email"
-      />
+      <input ref={inputRef} id="email" type="email" />
 
       <button>Submit</button>
     </div>
@@ -146,11 +137,7 @@ Example:
 ```javascript
 function CustomCard() {
   return (
-    <div
-      tabIndex={0}
-      role="button"
-      aria-label="Open account details"
-    >
+    <div tabIndex={0} role="button" aria-label="Open account details">
       Account Details
     </div>
   );
@@ -159,10 +146,8 @@ function CustomCard() {
 
 However, a native button is better:
 
-```jsx
-<button onClick={openAccount}>
-  Account Details
-</button>
+```js
+<button onClick={openAccount}>Account Details</button>
 ```
 
 ## **5. Implement arrow-key navigation**
@@ -171,7 +156,7 @@ For custom components such as tabs, menus and listboxes, arrow keys should move 
 
 Example: A simplified accessible tab pattern.
 
-```jsx
+```js
 import { useState } from "react";
 
 function Tabs() {
@@ -185,9 +170,7 @@ function Tabs() {
     }
 
     if (event.key === "ArrowLeft") {
-      setActive(
-        (prev) => (prev - 1 + tabs.length) % tabs.length
-      );
+      setActive((prev) => (prev - 1 + tabs.length) % tabs.length);
     }
 
     if (event.key === "Home") {
@@ -215,10 +198,7 @@ function Tabs() {
         </button>
       ))}
 
-      <div
-        role="tabpanel"
-        id={`panel-${active}`}
-      >
+      <div role="tabpanel" id={`panel-${active}`}>
         {tabs[active]} content
       </div>
     </div>
@@ -278,13 +258,11 @@ We should also ensure that validation errors are associated with their inputs us
 
 Example:
 
-```jsx
+```js
 function PaymentForm() {
   return (
     <form>
-      <label htmlFor="amount">
-        Payment Amount
-      </label>
+      <label htmlFor="amount">Payment Amount</label>
 
       <input
         id="amount"
@@ -297,9 +275,7 @@ function PaymentForm() {
         Please enter a valid amount.
       </p>
 
-      <button type="submit">
-        Submit Payment
-      </button>
+      <button type="submit">Submit Payment</button>
     </form>
   );
 }

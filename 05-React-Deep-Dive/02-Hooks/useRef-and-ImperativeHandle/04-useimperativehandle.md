@@ -10,9 +10,9 @@ Here is a detailed breakdown of its API and how to implement it correctly.
 
 ### `useImperativeHandle(ref, createHandle, dependencies?)`
 
-* **`ref`**: The `ref` object that you received from the parent. (Usually, this requires wrapping your child component in `forwardRef`).
-* **`createHandle`**: A function that takes no arguments and returns the object you want to expose to the parent. The parent's `ref.current` will be set to this object.
-* **`dependencies` (Optional)**: An array of reactive values referenced inside `createHandle`. If provided, React will re-evaluate the `createHandle` function whenever a dependency changes.
+- **`ref`**: The `ref` object that you received from the parent. (Usually, this requires wrapping your child component in `forwardRef`).
+- **`createHandle`**: A function that takes no arguments and returns the object you want to expose to the parent. The parent's `ref.current` will be set to this object.
+- **`dependencies` (Optional)**: An array of reactive values referenced inside `createHandle`. If provided, React will re-evaluate the `createHandle` function whenever a dependency changes.
 
 **Returns:**
 `useImperativeHandle` returns `undefined`.
@@ -27,8 +27,8 @@ By default, if you forward a ref to a DOM element, the parent gets complete acce
 
 `useImperativeHandle` allows you to restrict the parent's access to only the specific methods you deem safe.
 
-```jsx
-import { useRef, useImperativeHandle, forwardRef } from 'react';
+```js
+import { useRef, useImperativeHandle, forwardRef } from "react";
 
 // 1. Wrap the component in forwardRef to accept the parent's ref
 const CustomInput = forwardRef(function CustomInput(props, ref) {
@@ -45,7 +45,7 @@ const CustomInput = forwardRef(function CustomInput(props, ref) {
       // The parent can ONLY call this scroll method
       scrollIntoView() {
         inputRef.current.scrollIntoView();
-      }
+      },
     };
   }, []); // Empty dependencies: this object never needs to change
 
@@ -65,11 +65,12 @@ export default function Form() {
   return (
     <form>
       <CustomInput ref={customRef} />
-      <button type="button" onClick={handleClick}>Focus the input</button>
+      <button type="button" onClick={handleClick}>
+        Focus the input
+      </button>
     </form>
   );
 }
-
 ```
 
 ### Exposing your own imperative methods
@@ -78,8 +79,8 @@ Sometimes, you don't want to expose DOM methods at all. You might want to expose
 
 For example, a complex `<Modal>` component might manage its own internal open/close state, but you want the parent to be able to trigger it via `modalRef.current.open()`.
 
-```jsx
-import { useState, useImperativeHandle, forwardRef } from 'react';
+```js
+import { useState, useImperativeHandle, forwardRef } from "react";
 
 const Modal = forwardRef(function Modal(props, ref) {
   const [isOpen, setIsOpen] = useState(false);
@@ -94,8 +95,8 @@ const Modal = forwardRef(function Modal(props, ref) {
         setIsOpen(false);
       },
       toggle() {
-        setIsOpen(prev => !prev);
-      }
+        setIsOpen((prev) => !prev);
+      },
     };
   }, []);
 
@@ -119,14 +120,13 @@ export default function Dashboard() {
     <div>
       {/* The parent triggers the child's internal state update imperatively */}
       <button onClick={() => modalRef.current.open()}>Open Modal</button>
-      
+
       <Modal ref={modalRef}>
         <h2>Settings</h2>
       </Modal>
     </div>
   );
 }
-
 ```
 
 ---
@@ -137,8 +137,8 @@ export default function Dashboard() {
 
 **Imperative handles are an escape hatch.** You should not use `useImperativeHandle` for things that can be accomplished with standard React props.
 
-* **Bad:** Using `ref.current.setValue('hello')` to update a child's text.
-* **Good:** Passing `<Child value="{text}"/>` as a prop and letting React handle the render.
+- **Bad:** Using `ref.current.setValue('hello')` to update a child's text.
+- **Good:** Passing `<Child value="{text}"/>` as a prop and letting React handle the render.
 
 ### When to actually use it
 

@@ -2,49 +2,42 @@
 
 ### ❌ Clickable `<td>`
 
-```jsx
+```js
 <td onClick={edit}>
 ```
 
 Use:
 
-```jsx
+```js
 <td>
-  <button
-    onClick={edit}
-  >
-    Edit
-  </button>
+  <button onClick={edit}>Edit</button>
 </td>
 ```
 
-***
+---
 
 ### ❌ Missing Caption
 
-```jsx
+```js
 <table>
 ```
 
 Better:
 
-```jsx
+```js
 <table>
-  <caption>
-    Employee List
-  </caption>
+  <caption>Employee List</caption>
 </table>
 ```
 
-***
+---
 
 ### ❌ Using Divs Instead of Table
 
-```jsx
+```js
 <div className="table">
 ```
 
 Screen readers lose row/column relationships.
 
-***
-
+---

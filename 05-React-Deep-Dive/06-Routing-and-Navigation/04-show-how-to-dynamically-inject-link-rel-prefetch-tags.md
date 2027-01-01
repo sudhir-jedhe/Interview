@@ -19,22 +19,24 @@ const prefetchedUrls = new Set();
  * @param {string} url - Target URL/asset to prefetch.
  * @param {string} [asType] - Optional resource type (e.g., 'script', 'document', 'fetch', 'image').
  */
-export function prefetchResource(url, asType = 'document') {
-  if (!url || typeof document === 'undefined') return;
+export function prefetchResource(url, asType = "document") {
+  if (!url || typeof document === "undefined") return;
 
   // 1. Skip if already prefetched in this session
   if (prefetchedUrls.has(url)) return;
 
   // 2. Skip if already declared statically in the DOM
-  const existingLink = document.querySelector(`link[rel="prefetch"][href="${url}"]`);
+  const existingLink = document.querySelector(
+    `link[rel="prefetch"][href="${url}"]`,
+  );
   if (existingLink) {
     prefetchedUrls.add(url);
     return;
   }
 
   // 3. Create and append the link tag
-  const link = document.createElement('link');
-  link.rel = 'prefetch';
+  const link = document.createElement("link");
+  link.rel = "prefetch";
   link.href = url;
   if (asType) {
     link.as = asType;
@@ -43,7 +45,6 @@ export function prefetchResource(url, asType = 'document') {
   document.head.appendChild(link);
   prefetchedUrls.add(url);
 }
-
 ```
 
 ---
@@ -52,15 +53,15 @@ export function prefetchResource(url, asType = 'document') {
 
 Listens to `onMouseEnter`, `onFocus` (keyboard navigation), and `onTouchStart` (mobile), with a brief 60ms debounce.
 
-```jsx
+```js
 // src/components/PrefetchLink.jsx
-import React, { useRef } from 'react';
-import { prefetchResource } from '../utils/prefetchUtils';
+import React, { useRef } from "react";
+import { prefetchResource } from "../utils/prefetchUtils";
 
 export function PrefetchLink({
   to,
   children,
-  asType = 'document',
+  asType = "document",
   prefetchTimeout = 60, // 60ms delay ensures intentional hover
   onClick,
   ...restProps
@@ -98,21 +99,27 @@ export function PrefetchLink({
     </a>
   );
 }
-
 ```
 
 ---
 
 ### 3. Example Usage in Navigation (`Navigation.jsx`)
 
-```jsx
+```js
 // src/components/Navigation.jsx
-import React from 'react';
-import { PrefetchLink } from './PrefetchLink';
+import React from "react";
+import { PrefetchLink } from "./PrefetchLink";
 
 export default function Navigation() {
   return (
-    <nav style={{ display: 'flex', gap: '1.5rem', padding: '1rem', background: '#f5f5f5' }}>
+    <nav
+      style={{
+        display: "flex",
+        gap: "1.5rem",
+        padding: "1rem",
+        background: "#f5f5f5",
+      }}
+    >
       <PrefetchLink to="/dashboard" asType="document">
         Dashboard
       </PrefetchLink>
@@ -122,24 +129,23 @@ export default function Navigation() {
       </PrefetchLink>
 
       {/* Prefetching a heavy script or data endpoint ahead of time */}
-      <PrefetchLink 
-        to="/assets/checkout-bundle.js" 
+      <PrefetchLink
+        to="/assets/checkout-bundle.js"
         asType="script"
-        style={{ fontWeight: 'bold', color: '#0070f3' }}
+        style={{ fontWeight: "bold", color: "#0070f3" }}
       >
         Checkout (Prefetch Script)
       </PrefetchLink>
     </nav>
   );
 }
-
 ```
 
 ---
 
 ### Key Optimizations
 
-* **Debouncing Hover (60ms):** Prevents network congestion caused by accidental mouse movements over menus.
-* **Global Set Tracking:** Ensures each URL is appended to `<head>` exactly once, saving DOM operations.
-* **Accessibility Support (`onFocus`):** Users navigating with `Tab` keys trigger the same prefetching behavior.
-* **Inspection:** You can verify it works by opening DevTools **Elements** panel (inspect `<head>`) and **Network** panel (filter by `Fetch/XHR` or `Other`, watching for lowest-priority requests).
+- **Debouncing Hover (60ms):** Prevents network congestion caused by accidental mouse movements over menus.
+- **Global Set Tracking:** Ensures each URL is appended to `<head>` exactly once, saving DOM operations.
+- **Accessibility Support (`onFocus`):** Users navigating with `Tab` keys trigger the same prefetching behavior.
+- **Inspection:** You can verify it works by opening DevTools **Elements** panel (inspect `<head>`) and **Network** panel (filter by `Fetch/XHR` or `Other`, watching for lowest-priority requests).

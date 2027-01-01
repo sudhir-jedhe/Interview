@@ -9,7 +9,7 @@ const SetActiveTabContext = createContext(null);
 
 Provider:
 
-```jsx
+```js
 function TabsProvider({ children }) {
   const [activeTab, setActiveTab] = useState("profile");
 
@@ -24,4 +24,3 @@ function TabsProvider({ children }) {
 ```
 
 Now components that only consume the setter don't subscribe to active-tab changes.
-

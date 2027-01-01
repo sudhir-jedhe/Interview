@@ -16,7 +16,7 @@ const [state, setState] = useState(initialState);
 
 #### **Example of `useState`**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function Counter() {
@@ -66,7 +66,7 @@ useEffect(() => {
 
 #### **Example of `useEffect`**
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 function Timer() {
@@ -107,7 +107,7 @@ export default Timer;
 
 #### **Example: Fetching Data with `useState` and `useEffect`**
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 function FetchData() {
@@ -178,7 +178,7 @@ This is a clear, well-structured foundational note on `useState` and `useEffect`
 
 - **`Counter` (`useState`) — Functional updater for rapid updates:**
 
-```jsx
+```js
 // Current: reads closed-over `count`
 <button onClick={() => setCount(count + 1)}>Click me</button>
 
@@ -194,15 +194,15 @@ If `setCount(count + 1)` is called twice in the same handler, React batches both
 - Pass an `AbortController` `signal` to `fetch()` and abort in the cleanup function so unmounting mid-request cancels the call and prevents race conditions (and ignores `AbortError` in `.catch()`).
 
 - **`useEffect` Strict Mode behavior (dev):**
-In React 18/19 `<StrictMode>`, React runs `mount → effect → cleanup → effect` on initial mount in development to verify that your cleanup logic (like `clearInterval(timerId)`) actually works. In production, the effect runs once.
+  In React 18/19 `<StrictMode>`, React runs `mount → effect → cleanup → effect` on initial mount in development to verify that your cleanup logic (like `clearInterval(timerId)`) actually works. In production, the effect runs once.
 
 ---
 
-### **2. High-Signal Interview Note: When *Not* to Use `useEffect`**
+### **2. High-Signal Interview Note: When _Not_ to Use `useEffect`**
 
 Adding a brief **"You Might Not Need an Effect"** callout elevates this note from beginner to senior level:
 
-- **Derived state:** Compute values like `const fullName =`${first}${last}`` directly during render instead of syncing them into `useState` inside a `useEffect`.
+- **Derived state:** Compute values like `const fullName =`${first}${last}``directly during render instead of syncing them into`useState`inside a`useEffect`.
 - **User-triggered actions:** Send POST requests, analytics events, or form submissions directly inside event handlers rather than watching state flags in `useEffect`.
 - **Modern data fetching:** Note that in React 18/19 production apps, `useEffect` fetching is typically replaced by **React Query / TanStack Query**, **SWR**, or **Server Components / `use()`** for caching, deduplication, and automatic race-condition handling.
 
@@ -210,7 +210,7 @@ Adding a brief **"You Might Not Need an Effect"** callout elevates this note fro
 
 Here is the drop-in upgraded **`FetchData`** example for **`purpose of useState Use Effect.md`**, adding `AbortController` cleanup, explicit `response.ok` HTTP error checking, `AbortError` filtering, and functional/clean state updates.
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 function FetchData({ url = "https://api.example.com/data" }) {
@@ -278,7 +278,6 @@ function FetchData({ url = "https://api.example.com/data" }) {
 }
 
 export default FetchData;
-
 ```
 
 ### What Changed from the Basic Version
@@ -290,11 +289,11 @@ export default FetchData;
 
 Write a concise markdown section on when NOT to use useEffect (derived state, event handlers, and resetting state with keys) with before/after code examples.
 
-Here is a concise, drop-in Markdown section on **when *not* to use `useEffect`** for **`purpose of useState Use Effect.md`**, complete with before/after examples.
+Here is a concise, drop-in Markdown section on **when _not_ to use `useEffect`** for **`purpose of useState Use Effect.md`**, complete with before/after examples.
 
 ---
 
-```markdown
+````markdown
 ## **When NOT to Use `useEffect`**
 
 `useEffect` is for **synchronizing with external systems** (APIs, subscriptions, timers, DOM APIs). Reaching for it to transform data or react to user clicks adds unnecessary extra render passes and subtle bugs.
@@ -303,7 +302,7 @@ Here is a concise, drop-in Markdown section on **when *not* to use `useEffect`**
 
 If a value can be calculated directly from existing props or state, compute it during render. Do **not** mirror it into a second `useState` inside `useEffect`.
 
-```jsx
+```js
 // ❌ BAD: Causes an extra render pass after every firstName/lastName update
 function UserProfile({ firstName, lastName }) {
   const [fullName, setFullName] = useState("");
@@ -320,14 +319,14 @@ function UserProfile({ firstName, lastName }) {
   const fullName = `${firstName} ${lastName}`;
   return <h2>{fullName}</h2>;
 }
-
 ```
+````
 
 ### **2. Handling User Events**
 
 Logic that runs because a user clicked a button or submitted a form belongs inside the **event handler**, not inside a `useEffect` watching a state flag.
 
-```jsx
+```js
 // ❌ BAD: Fragile indirection via state + effect
 function CheckoutButton({ onCheckout }) {
   const [submitted, setSubmitted] = useState(false);
@@ -351,14 +350,13 @@ function CheckoutButton({ onCheckout }) {
 
   return <button onClick={handleClick}>Buy Now</button>;
 }
-
 ```
 
 ### **3. Resetting Component State When a Prop Changes**
 
 Instead of resetting local state inside a `useEffect` when an ID prop changes, pass a **`key`** to the component. React automatically unmounts the old instance and mounts a fresh one with clean initial state.
 
-```jsx
+```js
 // ❌ BAD: Renders stale `comment` for one frame before the effect clears it
 function ProfileEditor({ userId }) {
   const [comment, setComment] = useState("");
@@ -372,14 +370,13 @@ function ProfileEditor({ userId }) {
 
 // ✅ GOOD: Let React reset the entire component subtree via `key`
 function ProfilePage({ userId }) {
-  return <ProfileEditor key="{userId}" userId="{userId}"/>;
+  return <ProfileEditor key="{userId}" userId="{userId}" />;
 }
 
 function ProfileEditor() {
   const [comment, setComment] = useState("");
   return <input value={comment} onChange={(e) => setComment(e.target.value)} />;
 }
-
 ```
 
 ### **Quick Rule of Thumb**

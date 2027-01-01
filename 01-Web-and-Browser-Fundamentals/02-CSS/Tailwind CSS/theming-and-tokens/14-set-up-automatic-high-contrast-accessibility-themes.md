@@ -37,9 +37,9 @@ In your `globals.css`, register semantic tokens in `@theme` and configure your b
 .dark {
   --bg-app: oklch(0.14 0.02 240);
   --bg-surface: oklch(0.19 0.02 240);
-  --border-main: oklch(0.30 0.02 240);
+  --border-main: oklch(0.3 0.02 240);
   --text-main: oklch(0.96 0.01 240);
-  --text-muted: oklch(0.70 0.01 240);
+  --text-muted: oklch(0.7 0.01 240);
   --brand-primary: oklch(0.68 0.18 260);
   --brand-primary-fg: oklch(0.12 0.03 260);
   --focus-ring: oklch(0.68 0.18 260 / 0.6);
@@ -96,7 +96,6 @@ In your `globals.css`, register semantic tokens in `@theme` and configure your b
   --brand-primary-fg: #000000 !important;
   --focus-ring: #ffffff !important;
 }
-
 ```
 
 ---
@@ -124,7 +123,6 @@ Windows High Contrast Mode uses the CSS `@media (forced-colors: active)` media q
     outline-offset: 2px;
   }
 }
-
 ```
 
 ---
@@ -133,7 +131,7 @@ Windows High Contrast Mode uses the CSS `@media (forced-colors: active)` media q
 
 Create a React hook to handle automatic system detection with manual override support:
 
-```tsx
+```js
 // src/hooks/useContrastPreference.ts
 import * as React from "react";
 
@@ -185,7 +183,7 @@ export function useContrastPreference() {
 
 Build accessible components that respect high-contrast borders and thick focus indicators:
 
-```tsx
+```js
 // src/components/AccessibleButton.tsx
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -247,7 +245,7 @@ AccessibleButton.displayName = "AccessibleButton";
 
 ### Step 5: Interactive Settings Panel Component
 
-```tsx
+```js
 // src/components/AccessibilitySettings.tsx
 import * as React from "react";
 import { useContrastPreference } from "@/hooks/useContrastPreference";
@@ -320,6 +318,6 @@ export function AccessibilitySettings() {
 
 ### WCAG AAA High-Contrast Checklist
 
-* **Strict Borders over Drop Shadows:** Subtly colored shadows disappear on low-contrast monitors. In high-contrast mode, substitute box shadows for solid `2px` or `3px` borders (`border-border-main`).
-* **Focus Indicator Visibility:** Focus rings must have a minimum contrast ratio of **3:1** against both the element and the adjacent background. Use solid `focus-visible:ring-4` or `outline: 3px solid`.
-* **No Pure Chroma Substitution for State:** Avoid using color alone (e.g., just turning text red) to signal error states. Pair color tokens with text icons (`✗`, `!`) or explicit text descriptors.
+- **Strict Borders over Drop Shadows:** Subtly colored shadows disappear on low-contrast monitors. In high-contrast mode, substitute box shadows for solid `2px` or `3px` borders (`border-border-main`).
+- **Focus Indicator Visibility:** Focus rings must have a minimum contrast ratio of **3:1** against both the element and the adjacent background. Use solid `focus-visible:ring-4` or `outline: 3px solid`.
+- **No Pure Chroma Substitution for State:** Avoid using color alone (e.g., just turning text red) to signal error states. Pair color tokens with text icons (`✗`, `!`) or explicit text descriptors.

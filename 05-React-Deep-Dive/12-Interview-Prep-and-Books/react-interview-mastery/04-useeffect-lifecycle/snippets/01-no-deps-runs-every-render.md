@@ -1,11 +1,11 @@
 # Effect With No Dependency Array — Runs After Every Render
 
-```jsx
+```js
 function RenderLogger() {
   const [count, setCount] = React.useState(0);
   React.useEffect(() => {
-    console.log('rendered');
+    console.log("rendered");
   });
-  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;
+  return <button onClick={() => setCount((c) => c + 1)}>{count}</button>;
 }
 ```

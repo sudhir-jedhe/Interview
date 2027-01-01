@@ -1,6 +1,6 @@
 # Aborting a Stale Request With AbortController
 
-```jsx
+```js
 function Search({ query }) {
   const [results, setResults] = useState([]);
 
@@ -16,6 +16,12 @@ function Search({ query }) {
     return () => controller.abort();
   }, [query]);
 
-  return <ul>{results.map((r) => <li key={r.id}>{r.name}</li>)}</ul>;
+  return (
+    <ul>
+      {results.map((r) => (
+        <li key={r.id}>{r.name}</li>
+      ))}
+    </ul>
+  );
 }
 ```

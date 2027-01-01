@@ -5,10 +5,13 @@ const user = {
   name: "Sudhir",
 
   greet: function () {
-    setTimeout(function () {
-      console.log(this.name);
-    }.bind(this), 1000);
-  }
+    setTimeout(
+      function () {
+        console.log(this.name);
+      }.bind(this),
+      1000,
+    );
+  },
 };
 
 user.greet();
@@ -24,11 +27,11 @@ These methods are frequently asked in senior JavaScript interviews.
 
 ```javascript
 const user1 = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const user2 = {
-  name: "John"
+  name: "John",
 };
 
 function greet() {
@@ -52,7 +55,7 @@ A normal function allows its `this` value to be supplied using `call()`, `apply(
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const greet = () => {
@@ -133,7 +136,7 @@ function Employee() {
   this.name = "Sudhir";
 
   return {
-    name: "John"
+    name: "John",
   };
 }
 
@@ -301,7 +304,7 @@ const employee = {
 
   getName: () => {
     return this.name;
-  }
+  },
 };
 
 console.log(employee.getName());
@@ -317,7 +320,7 @@ const employee = {
 
   getName() {
     return this.name;
-  }
+  },
 };
 
 console.log(employee.getName());
@@ -339,7 +342,7 @@ const employee = {
     const getNameArrow = () => this.name;
 
     return getNameArrow();
-  }
+  },
 };
 
 console.log(employee.getName());
@@ -382,9 +385,7 @@ Sudhir
 You can also inspect the prototype relationship:
 
 ```javascript
-console.log(
-  Object.getPrototypeOf(employee) === Employee.prototype
-);
+console.log(Object.getPrototypeOf(employee) === Employee.prototype);
 ```
 
 Output:
@@ -412,10 +413,7 @@ class Employee extends Person {
   }
 }
 
-const employee = new Employee(
-  "Sudhir",
-  "Project Lead"
-);
+const employee = new Employee("Sudhir", "Project Lead");
 
 console.log(employee.name);
 console.log(employee.role);
@@ -589,7 +587,7 @@ This is especially important for React interviews.
 
 In older React class components, normal methods do not automatically bind `this`.
 
-```jsx
+```js
 class App extends React.Component {
   constructor(props) {
     super(props);
@@ -602,11 +600,7 @@ class App extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Click
-      </button>
-    );
+    return <button onClick={this.handleClick}>Click</button>;
   }
 }
 ```
@@ -617,27 +611,23 @@ React receives the method as a callback. It does not invoke it as `this.handleCl
 
 ## **10.2 Class components — arrow class fields**
 
-```jsx
+```js
 class App extends React.Component {
   handleClick = () => {
     console.log(this);
   };
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Click
-      </button>
-    );
+    return <button onClick={this.handleClick}>Click</button>;
   }
 }
 ```
 
 Benefits:
 
-* No manual `bind(this)`.
-* Arrow function captures the instance's `this`.
-* Convenient for event handlers.
+- No manual `bind(this)`.
+- Arrow function captures the instance's `this`.
+- Convenient for event handlers.
 
 Note: Class fields are JavaScript syntax, not a special React feature. Each instance gets its own function property.
 
@@ -645,33 +635,25 @@ Note: Class fields are JavaScript syntax, not a special React feature. Each inst
 
 Modern React functional components commonly use arrow functions or normal functions.
 
-```jsx
+```js
 function UserProfile() {
   const handleClick = () => {
     console.log("Profile clicked");
   };
 
-  return (
-    <button onClick={handleClick}>
-      View Profile
-    </button>
-  );
+  return <button onClick={handleClick}>View Profile</button>;
 }
 ```
 
 The same component can be written using a normal function:
 
-```jsx
+```js
 function UserProfile() {
   function handleClick() {
     console.log("Profile clicked");
   }
 
-  return (
-    <button onClick={handleClick}>
-      View Profile
-    </button>
-  );
+  return <button onClick={handleClick}>View Profile</button>;
 }
 ```
 
@@ -687,16 +669,14 @@ A very common React use case is rendering lists.
 const users = [
   { id: 1, name: "Sudhir" },
   { id: 2, name: "John" },
-  { id: 3, name: "Apoorva" }
+  { id: 3, name: "Apoorva" },
 ];
 
 function Users() {
   return (
     <ul>
       {users.map((user) => (
-        <li key={user.id}>
-          {user.name}
-        </li>
+        <li key={user.id}>{user.name}</li>
       ))}
     </ul>
   );
@@ -710,13 +690,11 @@ Here, the arrow function provides concise callback syntax.
 ```javascript
 const numbers = [1, 2, 3, 4, 5];
 
-const evenNumbers = numbers.filter(
-  (number) => number % 2 === 0
-);
+const evenNumbers = numbers.filter((number) => number % 2 === 0);
 
 const total = numbers.reduce(
   (accumulator, current) => accumulator + current,
-  0
+  0,
 );
 
 console.log(evenNumbers);
@@ -734,16 +712,12 @@ Output:
 
 Consider:
 
-```jsx
+```js
 function UserList({ users }) {
   return (
     <>
       {users.map((user) => (
-        <User
-          key={user.id}
-          user={user}
-          onClick={() => console.log(user.id)}
-        />
+        <User key={user.id} user={user} onClick={() => console.log(user.id)} />
       ))}
     </>
   );
@@ -758,15 +732,11 @@ Is this automatically a performance problem?
 
 You can use `useCallback()` where stable callback identity is beneficial.
 
-```jsx
+```js
 import { memo, useCallback } from "react";
 
 const User = memo(function User({ user, onSelect }) {
-  return (
-    <button onClick={() => onSelect(user.id)}>
-      {user.name}
-    </button>
-  );
+  return <button onClick={() => onSelect(user.id)}>{user.name}</button>;
 });
 
 function UserList({ users }) {
@@ -777,11 +747,7 @@ function UserList({ users }) {
   return (
     <>
       {users.map((user) => (
-        <User
-          key={user.id}
-          user={user}
-          onSelect={handleSelect}
-        />
+        <User key={user.id} user={user} onSelect={handleSelect} />
       ))}
     </>
   );
@@ -817,7 +783,7 @@ const user = {
   getName() {
     const arrow = () => this.name;
     return arrow();
-  }
+  },
 };
 
 console.log(user.getName());
@@ -835,7 +801,7 @@ Reason: The arrow function inherits `this` from `getName()`.
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const getName = () => this.name;

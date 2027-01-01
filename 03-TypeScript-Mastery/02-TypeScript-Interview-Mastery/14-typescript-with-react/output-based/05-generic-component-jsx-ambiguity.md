@@ -1,6 +1,6 @@
 # 05-generic-component-jsx-ambiguity
 
-```tsx
+```js
 interface SelectProps<T> {
   options: T[];
   onChange: (value: T) => void;
@@ -19,7 +19,7 @@ In a `.tsx` file, does this compile?
 
 1. **Add a trailing comma** to disambiguate it as a type parameter list, not JSX:
 
-```tsx
+```js
 const Select = <T,>(props: SelectProps<T>) => {
   return null;
 };
@@ -27,7 +27,7 @@ const Select = <T,>(props: SelectProps<T>) => {
 
 1. **Use a named function declaration instead**, which has no such ambiguity because `function` declarations are never confused with JSX:
 
-```tsx
+```js
 function Select<T>(props: SelectProps<T>) {
   return null;
 }

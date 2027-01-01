@@ -20,7 +20,7 @@ Create a continuous line
 
 The exact win condition (5-in-a-row, connect-all, longest line, etc.) is **not specified** in the accessible source, so I won't invent it. [\[devtools.tech\]](https://devtools.tech/questions/s/build-a-two-player-line-board-game---qid---lIas2ZwR8dMHDjbpxICA)
 
-***
+---
 
 # Recommended React Design
 
@@ -36,7 +36,7 @@ interface GameState {
 }
 ```
 
-***
+---
 
 # Board Initialization
 
@@ -44,12 +44,10 @@ interface GameState {
 const createBoard = () =>
   Array(12)
     .fill(null)
-    .map(() =>
-      Array(12).fill(null)
-    );
+    .map(() => Array(12).fill(null));
 ```
 
-***
+---
 
 # Component Structure
 
@@ -68,79 +66,49 @@ Board
  └── Cell
 ```
 
-***
+---
 
 # Board Rendering
 
-```tsx
-function Board({
-  board,
-  onCellClick,
-}) {
+```js
+function Board({ board, onCellClick }) {
   return (
     <div className="board">
-      {board.map(
-        (
-          row,
-          rowIndex
-        ) =>
-          row.map(
-            (
-              cell,
-              colIndex
-            ) => (
-              <Cell
-                key={`${rowIndex}-${colIndex}`}
-                value={cell}
-                onClick={() =>
-                  onCellClick(
-                    rowIndex,
-                    colIndex
-                  )
-                }
-              />
-            )
-          )
+      {board.map((row, rowIndex) =>
+        row.map((cell, colIndex) => (
+          <Cell
+            key={`${rowIndex}-${colIndex}`}
+            value={cell}
+            onClick={() => onCellClick(rowIndex, colIndex)}
+          />
+        )),
       )}
     </div>
   );
 }
 ```
 
-***
+---
 
 # Move Logic
 
 ```js
-function handleMove(
-  row,
-  col
-) {
-  if (
-    board[row][col] ||
-    winner
-  ) {
+function handleMove(row, col) {
+  if (board[row][col] || winner) {
     return;
   }
 
-  const updated =
-    board.map(r => [...r]);
+  const updated = board.map((r) => [...r]);
 
-  updated[row][col] =
-    currentPlayer;
+  updated[row][col] = currentPlayer;
 
   setBoard(updated);
 
-  setCurrentPlayer(
-    currentPlayer ===
-      "X"
-      ? "O"
-      : "X"
-  );
+  setCurrentPlayer(currentPlayer === "X" ? "O" : "X");
 }
 ```
 
-***
+---
 
 # Winning Pattern Detection
 
@@ -157,34 +125,25 @@ Example directions:
 
 ```js
 const directions = [
-  [0, 1],     // horizontal
-  [1, 0],     // vertical
-  [1, 1],     // diagonal
-  [1, -1],    // reverse diagonal
+  [0, 1], // horizontal
+  [1, 0], // vertical
+  [1, 1], // diagonal
+  [1, -1], // reverse diagonal
 ];
 ```
 
-***
+---
 
 # Generic Line Counter
 
 ```js
-function countLine(
-  board,
-  row,
-  col,
-  dx,
-  dy,
-  player
-) {
+function countLine(board, row, col, dx, dy, player) {
   let count = 0;
 
   let r = row;
   let c = col;
 
-  while (
-    board[r]?.[c] === player
-  ) {
+  while (board[r]?.[c] === player) {
     count++;
     r += dx;
     c += dy;
@@ -194,7 +153,7 @@ function countLine(
 }
 ```
 
-***
+---
 
 # UI Grid
 
@@ -202,8 +161,7 @@ function countLine(
 .board {
   display: grid;
 
-  grid-template-columns:
-    repeat(12, 40px);
+  grid-template-columns: repeat(12, 40px);
 
   gap: 2px;
 }
@@ -222,19 +180,19 @@ function countLine(
 }
 ```
 
-***
+---
 
 # What Interviewers Usually Evaluate
 
 The challenge author explicitly mentions evaluating:
 
-* Clean, modular code
-* Correct game logic
-* State management
-* Component architecture
-* Responsive UI/UX [\[linkedin.com\]](https://www.linkedin.com/posts/yomeshgupta_devtools-tech-added-this-interesting-ui-challenge-activity-7330817051638358016-qkHM)
+- Clean, modular code
+- Correct game logic
+- State management
+- Component architecture
+- Responsive UI/UX [\[linkedin.com\]](https://www.linkedin.com/posts/yomeshgupta_devtools-tech-added-this-interesting-ui-challenge-activity-7330817051638358016-qkHM)
 
-***
+---
 
 # Senior-Level Enhancements
 
@@ -256,7 +214,7 @@ If time permits:
 
 ✅ Responsive Mobile Layout
 
-***
+---
 
 ## Interview Strategy
 
@@ -273,7 +231,7 @@ That sequence usually gets the maximum score because it demonstrates both functi
 
 If you can paste the **full challenge statement**, I can provide the **complete React solution with game logic, win detection, and optimised component structure** tailored to the exact rules.
 
-**********************************
+---
 
 Your proposed design is a good starting point for a **Senior React Developer machine-coding round**. It covers the board, component structure, immutable updates, turn switching, and directional win detection.
 
@@ -282,8 +240,8 @@ However, there are a few important improvements I would make before treating it 
 ## **1. Important corrections**
 
 | Area              | Current approach                           | Recommended improvement                       |
-| ----------------- | ------------------------------------------ | --------------------------------------------- |
-| Board state       | `Player[][]`                               | Use `(Player \\| null)[][]`                   |
+| ----------------- | ------------------------------------------ | --------------------------------------------- | ---------- |
+| Board state       | `Player[][]`                               | Use `(Player \\                               | null)[][]` |
 | State updates     | Separate `setBoard` and `setCurrentPlayer` | Use `useReducer` for atomic game transitions  |
 | Move validation   | Check occupied cell and winner             | Also validate coordinates and draw state      |
 | Win detection     | Count in one direction                     | Count in both directions around the last move |
@@ -310,10 +268,10 @@ type Cell = Player | null;
 type Board = Cell[][];
 
 const DIRECTIONS = [
-  [0, 1],   // Horizontal
-  [1, 0],   // Vertical
-  [1, 1],   // Diagonal \
-  [1, -1],  // Diagonal /
+  [0, 1], // Horizontal
+  [1, 0], // Vertical
+  [1, 1], // Diagonal \
+  [1, -1], // Diagonal /
 ];
 
 function countDirection(
@@ -322,20 +280,14 @@ function countDirection(
   col: number,
   dx: number,
   dy: number,
-  player: Player
+  player: Player,
 ): number {
   let count = 0;
 
   let r = row + dx;
   let c = col + dy;
 
-  while (
-    r >= 0 &&
-    r < 12 &&
-    c >= 0 &&
-    c < 12 &&
-    board[r][c] === player
-  ) {
+  while (r >= 0 && r < 12 && c >= 0 && c < 12 && board[r][c] === player) {
     count++;
     r += dx;
     c += dy;
@@ -349,16 +301,12 @@ function checkWinner(
   row: number,
   col: number,
   player: Player,
-  target: number
+  target: number,
 ): boolean {
   return DIRECTIONS.some(([dx, dy]) => {
-    const forward = countDirection(
-      board, row, col, dx, dy, player
-    );
+    const forward = countDirection(board, row, col, dx, dy, player);
 
-    const backward = countDirection(
-      board, row, col, -dx, -dy, player
-    );
+    const backward = countDirection(board, row, col, -dx, -dy, player);
 
     return forward + backward + 1 >= target;
   });
@@ -389,9 +337,8 @@ const BOARD_SIZE = 12;
 const WIN_LENGTH = 5; // Configure only if confirmed by requirements.
 
 function createBoard(): Board {
-  return Array.from(
-    { length: BOARD_SIZE },
-    () => Array<Cell>(BOARD_SIZE).fill(null)
+  return Array.from({ length: BOARD_SIZE }, () =>
+    Array<Cell>(BOARD_SIZE).fill(null),
   );
 }
 
@@ -402,54 +349,38 @@ const initialState: GameState = {
   isDraw: false,
 };
 
-function gameReducer(
-  state: GameState,
-  action: GameAction
-): GameState {
+function gameReducer(state: GameState, action: GameAction): GameState {
   if (action.type === "MOVE") {
     const { row, col } = action;
 
     // Validate coordinates.
-    if (
-      row < 0 || row >= BOARD_SIZE ||
-      col < 0 || col >= BOARD_SIZE
-    ) {
+    if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
       return state;
     }
 
     // Prevent invalid moves.
-    if (
-      state.winner ||
-      state.isDraw ||
-      state.board[row][col] !== null
-    ) {
+    if (state.winner || state.isDraw || state.board[row][col] !== null) {
       return state;
     }
 
-    const board = state.board.map(
-      currentRow => [...currentRow]
-    );
+    const board = state.board.map((currentRow) => [...currentRow]);
 
     board[row][col] = state.currentPlayer;
 
-    const won = checkWinner(
-      board,
-      row,
-      col,
-      state.currentPlayer,
-      WIN_LENGTH
-    );
+    const won = checkWinner(board, row, col, state.currentPlayer, WIN_LENGTH);
 
-    const isDraw = !won &&
-      board.every(currentRow =>
-        currentRow.every(cell => cell !== null)
-      );
+    const isDraw =
+      !won &&
+      board.every((currentRow) => currentRow.every((cell) => cell !== null));
 
     return {
       board,
-      currentPlayer: won || isDraw
-        ? state.currentPlayer
-        : state.currentPlayer === "X" ? "O" : "X",
+      currentPlayer:
+        won || isDraw
+          ? state.currentPlayer
+          : state.currentPlayer === "X"
+            ? "O"
+            : "X",
       winner: won ? state.currentPlayer : null,
       isDraw,
     };
@@ -462,10 +393,7 @@ function gameReducer(
 Usage:
 
 ```typescript
-const [game, dispatch] = useReducer(
-  gameReducer,
-  initialState
-);
+const [game, dispatch] = useReducer(gameReducer, initialState);
 
 function handleCellClick(row: number, col: number) {
   dispatch({
@@ -618,10 +546,7 @@ export const BOARD_SIZE = 12;
 export const WIN_LENGTH = 5;
 
 export function createBoard(): Board {
-  return Array.from(
-    { length: BOARD_SIZE },
-    () => Array(BOARD_SIZE).fill(null)
-  );
+  return Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(null));
 }
 
 const DIRECTIONS = [
@@ -637,7 +562,7 @@ function countDirection(
   col: number,
   dx: number,
   dy: number,
-  player: Player
+  player: Player,
 ): number {
   let count = 0;
 
@@ -664,25 +589,19 @@ export function checkWinner(
   row: number,
   col: number,
   player: Player,
-  winLength: number
+  winLength: number,
 ): boolean {
   return DIRECTIONS.some(([dx, dy]) => {
-    const forward = countDirection(
-      board, row, col, dx, dy, player
-    );
+    const forward = countDirection(board, row, col, dx, dy, player);
 
-    const backward = countDirection(
-      board, row, col, -dx, -dy, player
-    );
+    const backward = countDirection(board, row, col, -dx, -dy, player);
 
     return forward + backward + 1 >= winLength;
   });
 }
 
 export function isBoardFull(board: Board): boolean {
-  return board.every(row =>
-    row.every(cell => cell !== null)
-  );
+  return board.every((row) => row.every((cell) => cell !== null));
 }
 ```
 
@@ -691,18 +610,9 @@ export function isBoardFull(board: Board): boolean {
 **gameReducer.ts**
 
 ```typescript
-import type {
-  GameState,
-  GameAction,
-  Player,
-} from "./gameTypes";
+import type { GameState, GameAction, Player } from "./gameTypes";
 
-import {
-  createBoard,
-  checkWinner,
-  isBoardFull,
-  WIN_LENGTH,
-} from "./gameUtils";
+import { createBoard, checkWinner, isBoardFull, WIN_LENGTH } from "./gameUtils";
 
 export const initialState: GameState = {
   board: createBoard(),
@@ -716,58 +626,40 @@ function getNextPlayer(player: Player): Player {
   return player === "X" ? "O" : "X";
 }
 
-export function gameReducer(
-  state: GameState,
-  action: GameAction
-): GameState {
+export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case "MOVE": {
       const { row, col } = action;
 
       if (
-        row < 0 || row >= state.board.length ||
-        col < 0 || col >= state.board[row]?.length
+        row < 0 ||
+        row >= state.board.length ||
+        col < 0 ||
+        col >= state.board[row]?.length
       ) {
         return state;
       }
 
-      if (
-        state.winner ||
-        state.isDraw ||
-        state.board[row][col] !== null
-      ) {
+      if (state.winner || state.isDraw || state.board[row][col] !== null) {
         return state;
       }
 
       const player = state.currentPlayer;
 
-      const board = state.board.map(
-        currentRow => [...currentRow]
-      );
+      const board = state.board.map((currentRow) => [...currentRow]);
 
       board[row][col] = player;
 
-      const won = checkWinner(
-        board,
-        row,
-        col,
-        player,
-        WIN_LENGTH
-      );
+      const won = checkWinner(board, row, col, player, WIN_LENGTH);
 
       const draw = !won && isBoardFull(board);
 
       return {
         board,
-        currentPlayer: won || draw
-          ? player
-          : getNextPlayer(player),
+        currentPlayer: won || draw ? player : getNextPlayer(player),
         winner: won ? player : null,
         isDraw: draw,
-        history: [
-          ...state.history,
-          { row, col, player },
-        ],
+        history: [...state.history, { row, col, player }],
       };
     }
 
@@ -779,9 +671,7 @@ export function gameReducer(
       const history = state.history.slice(0, -1);
       const lastMove = state.history[state.history.length - 1];
 
-      const board = state.board.map(
-        currentRow => [...currentRow]
-      );
+      const board = state.board.map((currentRow) => [...currentRow]);
 
       board[lastMove.row][lastMove.col] = null;
 

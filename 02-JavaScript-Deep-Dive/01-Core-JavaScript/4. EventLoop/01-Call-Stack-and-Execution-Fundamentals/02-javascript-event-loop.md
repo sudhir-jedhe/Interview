@@ -660,7 +660,7 @@ Remember: `startTransition` changes React update priority. It does not move CPU-
 
 ### **Scenario B: Why does this log the old state?**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = React.useState(0);
 
@@ -773,8 +773,8 @@ Hide answer
 **2. What is the output?**
 
 Promise.resolve().then(() => {\
-  console.log("A");\
-  return Promise.resolve();\
+ console.log("A");\
+ return Promise.resolve();\
 }).then(() => console.log("B"));\
 \
 queueMicrotask(() => console.log("C"));
@@ -790,8 +790,8 @@ Hide answer
 console.log("A");\
 \
 setTimeout(() => {\
-  console.log("B");\
-  Promise.resolve().then(() => console.log("C"));\
+ console.log("B");\
+ Promise.resolve().then(() => console.log("C"));\
 }, 0);\
 \
 setTimeout(() => console.log("D"), 0);
@@ -821,9 +821,9 @@ Hide answer
 **5. What is the output?**
 
 async function run() {\
-  console.log("A");\
-  await null;\
-  console.log("B");\
+ console.log("A");\
+ await null;\
+ console.log("B");\
 }\
 \
 run();\

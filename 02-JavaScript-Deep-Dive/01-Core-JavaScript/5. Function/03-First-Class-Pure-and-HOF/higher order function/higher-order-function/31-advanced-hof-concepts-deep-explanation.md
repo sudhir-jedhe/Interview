@@ -193,7 +193,7 @@ const user = {
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet(); // Sudhir
@@ -304,7 +304,7 @@ function debounce(fn, delay) {
 Usage:
 
 ```javascript
-const search = debounce(value => {
+const search = debounce((value) => {
   console.log("Searching:", value);
 }, 500);
 
@@ -340,7 +340,7 @@ For that, use `AbortController`:
 const controller = new AbortController();
 
 fetch("/api/users", {
-  signal: controller.signal
+  signal: controller.signal,
 });
 
 // Cancel the in-flight request
@@ -349,15 +349,16 @@ controller.abort();
 
 ### **React real-world example**
 
-```jsx
+```js
 import { useEffect, useMemo } from "react";
 
 function SearchBox() {
   const search = useMemo(
-    () => debounce(value => {
-      console.log("Search:", value);
-    }, 500),
-    []
+    () =>
+      debounce((value) => {
+        console.log("Search:", value);
+      }, 500),
+    [],
   );
 
   useEffect(() => {
@@ -368,7 +369,7 @@ function SearchBox() {
 
   return (
     <input
-      onChange={event => search(event.target.value)}
+      onChange={(event) => search(event.target.value)}
       placeholder="Search..."
     />
   );
@@ -543,7 +544,7 @@ Receives the same Promise.
 
 Both callers receive the same result.
 
-This technique is often called **request deduplication** or *single-flight execution*.
+This technique is often called **request deduplication** or _single-flight execution_.
 
 ### **Async error handling**
 
@@ -566,7 +567,7 @@ async function getUser() {
   throw new Error("API failed");
 }
 
-getUser().catch(error => {
+getUser().catch((error) => {
   console.log(error.message);
 });
 ```
@@ -681,7 +682,7 @@ function retry(fn, maxRetries = 3, delay = 1000) {
 
         const waitTime = delay * 2 ** (attempts - 1);
 
-        await new Promise(resolve => {
+        await new Promise((resolve) => {
           setTimeout(resolve, waitTime);
         });
       }
@@ -814,4 +815,3 @@ It converts values into strings
 A long-lived Map retains its entries until they are removed or the Map becomes unreachable.
 
 Check answersReset
-

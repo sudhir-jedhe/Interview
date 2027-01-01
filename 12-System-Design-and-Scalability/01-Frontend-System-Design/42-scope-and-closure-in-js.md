@@ -60,7 +60,7 @@ if (true) {
   var city = "Pune";
 }
 
-console.log(age);  // ReferenceError
+console.log(age); // ReferenceError
 console.log(name); // ReferenceError
 console.log(city); // Pune
 ```
@@ -118,7 +118,7 @@ counter(); // 3
 
 Key concept
 
- The closure preserves access to the outer variable, not a frozen copy of its value.
+The closure preserves access to the outer variable, not a frozen copy of its value.
 
 ## **3. Real-world closure examples**
 
@@ -147,7 +147,7 @@ function createBankAccount(initialBalance) {
 
     getBalance() {
       return balance;
-    }
+    },
   };
 }
 
@@ -188,7 +188,7 @@ The returned functions remember their respective `multiplier` values.
 
 React hooks use concepts related to closures.
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = React.useState(0);
 
@@ -196,11 +196,7 @@ function Counter() {
     setCount(count + 1);
   }
 
-  return (
-    <button onClick={handleClick}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={handleClick}>Count: {count}</button>;
 }
 ```
 
@@ -208,7 +204,7 @@ The `handleClick` function closes over the `count` value from the render in whic
 
 **Important React interview scenario: stale closure**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = React.useState(0);
 
@@ -221,12 +217,8 @@ function Counter() {
   return (
     <>
       <p>{count}</p>
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
-      <button onClick={handleClick}>
-        Log after 3 seconds
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
+      <button onClick={handleClick}>Log after 3 seconds</button>
     </>
   );
 }
@@ -236,7 +228,7 @@ If you click "Log after 3 seconds" and then increment the counter, the timeout l
 
 One solution when you need the latest value is `useRef`:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = React.useState(0);
   const countRef = React.useRef(count);
@@ -254,12 +246,8 @@ function Counter() {
   return (
     <>
       <p>{count}</p>
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
-      <button onClick={handleClick}>
-        Log latest count
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
+      <button onClick={handleClick}>Log latest count</button>
     </>
   );
 }
@@ -284,8 +272,8 @@ JavaScript
 
 var a = 10;\
 function test() {\
-  var a = 20;\
-  console.log(a);\
+ var a = 20;\
+ console.log(a);\
 }\
 test();\
 console.log(a);
@@ -301,10 +289,10 @@ Hide answer
 JavaScript
 
 function outer() {\
-  let x = 10;\
-  return function inner() {\
-    console.log(x);\
-  };\
+ let x = 10;\
+ return function inner() {\
+ console.log(x);\
+ };\
 }\
 const fn = outer();\
 fn();
@@ -320,7 +308,7 @@ Hide answer
 JavaScript
 
 for (var i = 0; i < 3; i++) {\
-  setTimeout(() => console.log(i), 1000);\
+ setTimeout(() => console.log(i), 1000);\
 }
 
 > **Answer:**
@@ -334,7 +322,7 @@ Hide answer
 JavaScript
 
 for (let i = 0; i < 3; i++) {\
-  setTimeout(() => console.log(i), 1000);\
+ setTimeout(() => console.log(i), 1000);\
 }
 
 > **Answer:**
@@ -370,7 +358,6 @@ const counterB = createCounter(0);
 counterA(); // 11
 counterA(); // 12
 counterB(); // 1  (independent closure instance)
-
 ```
 
 Each invocation of `createCounter` creates a **separate** lexical environment. `counterA` and `counterB` do not share `count`.
@@ -379,8 +366,8 @@ Each invocation of `createCounter` creates a **separate** lexical environment. `
 
 ## How It Actually Works Under the Hood
 
-1. **Creation time (lexical, not call time):** Which outer variables a function can access is determined by *where the function is written in source code*, not where it is later invoked.
-2. **Heap retention vs. call stack:** Local primitives/references normally vanish when a frame exits, *unless* an escaping inner function captures them. The JS engine keeps those captured bindings alive in a closure/context object.
+1. **Creation time (lexical, not call time):** Which outer variables a function can access is determined by _where the function is written in source code_, not where it is later invoked.
+2. **Heap retention vs. call stack:** Local primitives/references normally vanish when a frame exits, _unless_ an escaping inner function captures them. The JS engine keeps those captured bindings alive in a closure/context object.
 3. **Live bindings, not snapshots:** The inner function holds a reference to the variable binding—not a copied value at creation time. Mutations inside or outside the closure are visible to subsequent calls.
 4. **Loop gotcha (`var` vs. `let`):** `var` is function-scoped (one shared binding across iterations), whereas `let`/`const` create a fresh lexical binding per loop iteration.
 
@@ -432,6 +419,7 @@ You might wonder:
    ```
 
    JavaScript creates a lexical environment containing `count = 10`.
+
 2. **Step 2: Inner function is created**
 
    ```javascript
@@ -441,6 +429,7 @@ You might wonder:
    ```
 
    The inner function is created with access to its surrounding lexical environment.
+
 3. **Step 3: Inner function is returned**
 
    ```javascript
@@ -448,6 +437,7 @@ You might wonder:
    ```
 
    We store the returned function in `myFunction`.
+
 4. **Step 4: Outer function finishes**
 
    ```javascript
@@ -457,6 +447,7 @@ You might wonder:
    The outer function's execution context is removed from the call stack.
 
    However, its lexical environment remains reachable because the returned function still references it.
+
 5. **Step 5: Inner function executes**
 
    ```javascript
@@ -498,7 +489,7 @@ JavaScript uses garbage collection.
 
 Consider this React example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 

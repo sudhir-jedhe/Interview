@@ -26,7 +26,7 @@ When a re-render is triggered, React executes the following sequence:
 
 A common misconception is that a component re-rendering means the entire browser page or DOM node is destroyed and recreated.
 
-- **Re-rendering** means React is *running your JavaScript component function* to see what the UI *should* look like.
+- **Re-rendering** means React is _running your JavaScript component function_ to see what the UI _should_ look like.
 - **DOM Mutation** only happens if the reconciliation process discovers an actual difference between the old and new UI trees. If your state updates, but the rendered output remains identical, React will re-render the component function but skip touching the browser DOM entirely.
 
 To understand re-rendering clearly, let's look at a concrete example that shows what happens behind the scenes in JavaScript when state changes, and how React efficiently updates only what is necessary.
@@ -35,7 +35,7 @@ To understand re-rendering clearly, let's look at a concrete example that shows 
 
 ### Example: A Simple Counter Component
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Counter() {
@@ -75,11 +75,11 @@ When React re-renders the component, it executes the following sequence:
 1. **Re-running the Function:** React calls `Counter()` again from top to bottom.
 
 - `count` is now `1`.
-- You see `🔄 Counter component function rendered!` printed in your console a *second time*.
+- You see `🔄 Counter component function rendered!` printed in your console a _second time_.
 
 1. **Generating the New Virtual DOM:** The function returns a new JSX tree:
 
-```jsx
+```js
 <div className="card">
   <h2>Count: 1</h2>
   <button onClick={...}>Increment</button>
@@ -119,7 +119,7 @@ Commit: React applies the minimal set of changes (if any) to the actual DOM.
 Example
 Here's a simple example to illustrate re-rendering:
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function Counter() {
@@ -193,15 +193,13 @@ One important correction: React doesn't necessarily update the DOM during every 
 
 Consider:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
 
       <Child />
     </>
@@ -236,7 +234,7 @@ These three terms are often confused in interviews.
 
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -247,9 +245,7 @@ function Counter() {
       <h2>{count > 0 ? "Updated" : "Initial"}</h2>
       <p>Static content</p>
 
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
     </div>
   );
 }
@@ -263,4 +259,3 @@ When you click Increment:
 - The static paragraph doesn't need a DOM update.
 
 ## **4. How can we prevent unnecessary child re-renders?**
-

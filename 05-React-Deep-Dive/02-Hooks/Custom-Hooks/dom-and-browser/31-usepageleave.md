@@ -5,30 +5,29 @@
 Using `useEffectEvent` keeps the `document` event listener subscribed once on mount while ensuring `cb` always reads fresh props and state without re-attaching listeners on every render:
 
 ```javascript
-import { useEffect, useEffectEvent } from 'react';
+import { useEffect, useEffectEvent } from "react";
 
 export function usePageLeave(cb) {
   const onPageLeave = useEffectEvent(cb);
 
   useEffect(() => {
-    if (typeof document === 'undefined') return;
+    if (typeof document === "undefined") return;
 
     const handleMouseOut = (event) => {
       // `relatedTarget` (or `toElement` in legacy browsers) is null when the pointer
       // exits the browser window entirely rather than moving onto another DOM element
       const to = event.relatedTarget || event.toElement;
-      if (!to || to.nodeName === 'HTML') {
+      if (!to || to.nodeName === "HTML") {
         onPageLeave(event);
       }
     };
 
-    document.addEventListener('mouseout', handleMouseOut);
+    document.addEventListener("mouseout", handleMouseOut);
     return () => {
-      document.removeEventListener('mouseout', handleMouseOut);
+      document.removeEventListener("mouseout", handleMouseOut);
     };
   }, []);
 }
-
 ```
 
 ### Standard React 18+ Alternative (Using `useRef`)
@@ -36,38 +35,37 @@ export function usePageLeave(cb) {
 For React 18 codebases where `useEffectEvent` is unavailable, storing `cb` in a `useRef` achieves identical listener stability and fresh closure access:
 
 ```javascript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 export function usePageLeave(cb) {
   const cbRef = useRef(cb);
   cbRef.current = cb;
 
   useEffect(() => {
-    if (typeof document === 'undefined') return;
+    if (typeof document === "undefined") return;
 
     const handleMouseOut = (event) => {
       const to = event.relatedTarget || event.toElement;
-      if (!to || to.nodeName === 'HTML') {
+      if (!to || to.nodeName === "HTML") {
         cbRef.current?.(event);
       }
     };
 
-    document.addEventListener('mouseout', handleMouseOut);
+    document.addEventListener("mouseout", handleMouseOut);
     return () => {
-      document.removeEventListener('mouseout', handleMouseOut);
+      document.removeEventListener("mouseout", handleMouseOut);
     };
   }, []);
 }
-
 ```
 
 ### Usage Example: One-Time Exit-Intent Offer Modal
 
 Combining `usePageLeave` with a dismissal guard ensures an exit-intent prompt appears at most once per session without annoying returning visitors:
 
-```jsx
-import { useState } from 'react';
-import { usePageLeave } from './usePageLeave';
+```js
+import { useState } from "react";
+import { usePageLeave } from "./usePageLeave";
 
 function ExitIntentOffer() {
   const [showOffer, setShowOffer] = useState(false);
@@ -89,16 +87,25 @@ function ExitIntentOffer() {
       role="dialog"
       aria-modal="true"
       style={{
-        position: 'fixed',
+        position: "fixed",
         inset: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-        display: 'grid',
-        placeItems: 'center',
+        backgroundColor: "rgba(0, 0, 0, 0.5)",
+        display: "grid",
+        placeItems: "center",
       }}
     >
-      <div style={{ background: '#fff', padding: 24, borderRadius: 8, maxWidth: 400 }}>
+      <div
+        style={{
+          background: "#fff",
+          padding: 24,
+          borderRadius: 8,
+          maxWidth: 400,
+        }}
+      >
         <h3>Before you go!</h3>
-        <p>Save your progress or claim 15% off your order before closing the tab.</p>
+        <p>
+          Save your progress or claim 15% off your order before closing the tab.
+        </p>
         <button type="button" onClick={() => setShowOffer(false)}>
           Continue Reading
         </button>
@@ -106,14 +113,13 @@ function ExitIntentOffer() {
     </div>
   );
 }
-
 ```
 
 ### Key Caveats & Browser Realities
 
-* **Desktop cursor only:** `mouseout` / `mouseleave` only fire on pointer devices (mouse/trackpad). Mobile and tablet browsers do not emit cursor-exit events—for cross-device tab switching, backgrounding, or page unload, combine `usePageLeave` with the **Page Visibility API** (`visibilitychange`) and `pagehide`.
-* **`<iframe>` boundaries:** Moving the cursor into an embedded `<iframe>` (such as a Stripe payment element or YouTube embed) sets `relatedTarget` to `null` in some browsers, which can trigger `usePageLeave` even though the user is still interacting with your page.
-* **Filtering top-edge exits (`event.clientY <= 0`):** Checking `event.clientY <= 0` inside your callback distinguishes moving toward the browser's back button, address bar, or close tab (`clientY <= 0`) from casually moving the cursor onto a secondary monitor on the left or right (`clientX <= 0` or `clientX >= window.innerWidth`).
+- **Desktop cursor only:** `mouseout` / `mouseleave` only fire on pointer devices (mouse/trackpad). Mobile and tablet browsers do not emit cursor-exit events—for cross-device tab switching, backgrounding, or page unload, combine `usePageLeave` with the **Page Visibility API** (`visibilitychange`) and `pagehide`.
+- **`<iframe>` boundaries:** Moving the cursor into an embedded `<iframe>` (such as a Stripe payment element or YouTube embed) sets `relatedTarget` to `null` in some browsers, which can trigger `usePageLeave` even though the user is still interacting with your page.
+- **Filtering top-edge exits (`event.clientY <= 0`):** Checking `event.clientY <= 0` inside your callback distinguishes moving toward the browser's back button, address bar, or close tab (`clientY <= 0`) from casually moving the cursor onto a secondary monitor on the left or right (`clientX <= 0` or `clientX >= window.innerWidth`).
 
 | Event / API                               | Fires When                                            | Best Use Case                                                          |
 | ----------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -132,7 +138,7 @@ You can make `usePageLeave` production-ready for exit-intent UX by adding three 
 ### Extended Implementation (`usePageLeave.js`)
 
 ```javascript
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useCallback } from "react";
 
 export function usePageLeave(
   callback,
@@ -142,7 +148,7 @@ export function usePageLeave(
     delayMs = 0,
     triggerOnce = false,
     enabled = true,
-  } = {}
+  } = {},
 ) {
   const callbackRef = useRef(callback);
   callbackRef.current = callback;
@@ -157,7 +163,7 @@ export function usePageLeave(
   }, []);
 
   useEffect(() => {
-    if (!enabled || typeof document === 'undefined') return;
+    if (!enabled || typeof document === "undefined") return;
 
     const clearPendingTimer = () => {
       if (timerRef.current !== null) {
@@ -176,7 +182,7 @@ export function usePageLeave(
       if (triggerOnce && hasTriggeredRef.current) return;
 
       const to = event.relatedTarget || event.toElement;
-      const isViewportExit = !to || to.nodeName === 'HTML';
+      const isViewportExit = !to || to.nodeName === "HTML";
       if (!isViewportExit) return;
 
       // Optional top-edge filter to ignore multi-monitor horizontal exits
@@ -199,28 +205,27 @@ export function usePageLeave(
       clearPendingTimer();
     };
 
-    document.addEventListener('mouseout', handleMouseOut);
-    document.addEventListener('mouseover', handleMouseOver);
+    document.addEventListener("mouseout", handleMouseOut);
+    document.addEventListener("mouseover", handleMouseOver);
 
     return () => {
       clearPendingTimer();
-      document.removeEventListener('mouseout', handleMouseOut);
-      document.removeEventListener('mouseover', handleMouseOver);
+      document.removeEventListener("mouseout", handleMouseOut);
+      document.removeEventListener("mouseover", handleMouseOver);
     };
   }, [enabled, topEdgeOnly, topThreshold, delayMs, triggerOnce]);
 
   return { reset };
 }
-
 ```
 
 ### Usage Example: Tuned Exit-Intent Checkout Modal
 
 Configuring `topEdgeOnly: true`, `delayMs: 250`, and `triggerOnce: true` eliminates false triggers from multi-monitor setups and fast cursor movements while ensuring the prompt appears at most once per checkout session:
 
-```jsx
-import { useState } from 'react';
-import { usePageLeave } from './usePageLeave';
+```js
+import { useState } from "react";
+import { usePageLeave } from "./usePageLeave";
 
 function CheckoutExitPrompt({ cartHasItems }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -231,11 +236,11 @@ function CheckoutExitPrompt({ cartHasItems }) {
     },
     {
       enabled: cartHasItems, // Only listen when the user actually has items in cart
-      topEdgeOnly: true,     // Ignore exits toward left/right secondary monitors
-      topThreshold: 5,       // Trigger within 5px of the top browser chrome
-      delayMs: 250,          // Require cursor to stay outside for 250ms
-      triggerOnce: true,     // Fire at most once unless manually reset
-    }
+      topEdgeOnly: true, // Ignore exits toward left/right secondary monitors
+      topThreshold: 5, // Trigger within 5px of the top browser chrome
+      delayMs: 250, // Require cursor to stay outside for 250ms
+      triggerOnce: true, // Fire at most once unless manually reset
+    },
   );
 
   if (!isOpen) return null;
@@ -245,17 +250,24 @@ function CheckoutExitPrompt({ cartHasItems }) {
       role="dialog"
       aria-modal="true"
       style={{
-        position: 'fixed',
+        position: "fixed",
         inset: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-        display: 'grid',
-        placeItems: 'center',
+        backgroundColor: "rgba(0, 0, 0, 0.5)",
+        display: "grid",
+        placeItems: "center",
       }}
     >
-      <div style={{ background: '#fff', padding: 24, borderRadius: 8, maxWidth: 420 }}>
+      <div
+        style={{
+          background: "#fff",
+          padding: 24,
+          borderRadius: 8,
+          maxWidth: 420,
+        }}
+      >
         <h3>Wait — your cart is still saved!</h3>
         <p>Complete your order in the next 10 minutes for free shipping.</p>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: "flex", gap: 8 }}>
           <button type="button" onClick={() => setIsOpen(false)}>
             Return to Checkout
           </button>
@@ -273,7 +285,6 @@ function CheckoutExitPrompt({ cartHasItems }) {
     </div>
   );
 }
-
 ```
 
 ### Configuration Options Reference
@@ -288,5 +299,5 @@ function CheckoutExitPrompt({ cartHasItems }) {
 
 ### Key Implementation Details
 
-* **Why `topThreshold` matters on high-refresh-rate displays:** When a user flicks their mouse rapidly toward the top tab bar, the browser may sample the final `mouseout` coordinate at `clientY: 2` or `4` rather than `<= 0`. Allowing a small `topThreshold` (like `5` or `10` px) catches fast exit gestures reliably without triggering on normal navigation near the header.
-* **Clean cancellation via `mouseover`:** Because `mouseover` bubbles from any element inside the document, any re-entry across the viewport boundary immediately clears `timerRef.current`—preventing delayed popups after the user has already returned to reading the page.
+- **Why `topThreshold` matters on high-refresh-rate displays:** When a user flicks their mouse rapidly toward the top tab bar, the browser may sample the final `mouseout` coordinate at `clientY: 2` or `4` rather than `<= 0`. Allowing a small `topThreshold` (like `5` or `10` px) catches fast exit gestures reliably without triggering on normal navigation near the header.
+- **Clean cancellation via `mouseover`:** Because `mouseover` bubbles from any element inside the document, any re-entry across the viewport boundary immediately clears `timerRef.current`—preventing delayed popups after the user has already returned to reading the page.

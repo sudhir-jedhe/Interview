@@ -1,6 +1,6 @@
 # Opting Out of Batching with flushSync
 
-```jsx
+```js
 import { flushSync } from "react-dom";
 
 function handleClick() {

@@ -1,6 +1,6 @@
 # React Listener
 
-```jsx
+```js
 useEffect(() => {
   const element = ref.current;
 
@@ -37,4 +37,3 @@ element.addEventListener(...)
 ```
 
 ---
-

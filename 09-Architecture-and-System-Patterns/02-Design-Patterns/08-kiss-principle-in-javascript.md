@@ -23,11 +23,11 @@ Bad Example (Complex Function):
 ```js
 function calculateAndProcessPrices(products) {
   let total = 0;
-  products.forEach(product => {
-    if (product.category === 'electronics') {
-      total += product.price + (product.price * 0.15); // Adding tax
-    } else if (product.category === 'clothing') {
-      total += product.price + (product.price * 0.1);  // Different tax rate
+  products.forEach((product) => {
+    if (product.category === "electronics") {
+      total += product.price + product.price * 0.15; // Adding tax
+    } else if (product.category === "clothing") {
+      total += product.price + product.price * 0.1; // Different tax rate
     } else {
       total += product.price; // No tax
     }
@@ -45,7 +45,10 @@ Good Example (Simpler Function):
 
 ```js
 function calculateTotal(products, taxRate) {
-  return products.reduce((total, product) => total + product.price, 0) * (1 + taxRate);
+  return (
+    products.reduce((total, product) => total + product.price, 0) *
+    (1 + taxRate)
+  );
 }
 
 function calculateDiscount(total) {
@@ -53,11 +56,10 @@ function calculateDiscount(total) {
 }
 
 const products = [{ price: 200 }, { price: 300 }];
-const total = calculateTotal(products, 0.15);  // Calculate total with tax
+const total = calculateTotal(products, 0.15); // Calculate total with tax
 const discountedTotal = calculateDiscount(total); // Apply discount if necessary
 
 console.log(discountedTotal);
-
 ```
 
 **Explanation**: In the good example, we break down the problem into small, focused functions (calculateTotal and calculateDiscount). This makes the code more readable, maintainable, and reusable.
@@ -74,7 +76,6 @@ function q() {
   let c = a * b;
   return c;
 }
-
 ```
 
 Good Example:
@@ -85,7 +86,7 @@ function calculateProduct(a, b) {
 }
 
 const result = calculateProduct(5, 10);
-console.log(result);  // 50
+console.log(result); // 50
 ```
 
 **Explanation**: Using descriptive names like calculateProduct and a, b instead of q, a, and b makes the code more understandable to anyone who reads it.
@@ -100,7 +101,7 @@ function findValidUsers(users) {
   let validUsers = [];
   for (let i = 0; i < users.length; i++) {
     if (users[i].age > 18) {
-      if (users[i].status === 'active') {
+      if (users[i].status === "active") {
         if (users[i].isVerified) {
           validUsers.push(users[i]);
         }
@@ -109,14 +110,13 @@ function findValidUsers(users) {
   }
   return validUsers;
 }
-
 ```
 
 Good Example:
 
 ```js
 function isValidUser(user) {
-  return user.age > 18 && user.status === 'active' && user.isVerified;
+  return user.age > 18 && user.status === "active" && user.isVerified;
 }
 
 function findValidUsers(users) {
@@ -150,7 +150,6 @@ Good Example (Simpler First):
 function getUserData(id) {
   return fetchUserFromServer(id); // Focus on the core logic first
 }
-
 ```
 
 **Explanation**: In the bad example, caching is added unnecessarily early in the development. Unless performance profiling indicates that caching is needed, it’s better to keep things simple initially.
@@ -170,7 +169,6 @@ function findMaxValue(arr) {
   }
   return max;
 }
-
 ```
 
 Good Example (Using Built-in Methods):
@@ -213,11 +211,11 @@ class Order {
 
   placeOrder() {
     // Complex logic for placing the order
-    console.log('Order placed with items:', this.cart.products);
+    console.log("Order placed with items:", this.cart.products);
   }
 }
 
-const cart = new Cart([new Product('Shirt', 20)]);
+const cart = new Cart([new Product("Shirt", 20)]);
 const order = new Order(cart);
 order.placeOrder();
 ```
@@ -230,13 +228,12 @@ function addProductToCart(cart, product) {
 }
 
 function placeOrder(cart) {
-  console.log('Order placed with items:', cart);
+  console.log("Order placed with items:", cart);
 }
 
 const cart = [];
-addProductToCart(cart, { name: 'Shirt', price: 20 });
+addProductToCart(cart, { name: "Shirt", price: 20 });
 placeOrder(cart);
-
 ```
 
 **Explanation**: The good example eliminates unnecessary classes and keeps the logic simple by using functions. While abstraction is helpful in many cases, sometimes it’s better to keep things straightforward.
@@ -269,88 +266,62 @@ Easy to Maintain
 Easy to Debug
 ```
 
-***
+---
 
 # ❌ Bad Example (Over Engineering)
 
-```jsx
+```js
 function UserName({ user }) {
+  const getUser = useMemo(() => {
+    return user?.name?.toUpperCase()?.trim();
+  }, [user]);
 
-  const getUser =
-    useMemo(() => {
-
-      return user?.name
-        ?.toUpperCase()
-        ?.trim();
-
-    }, [user]);
-
-  return (
-    <div>
-      {getUser}
-    </div>
-  );
+  return <div>{getUser}</div>;
 }
 ```
 
 This is unnecessarily complex.
 
-***
+---
 
 # ✅ KISS Solution
 
-```jsx
+```js
 function UserName({ user }) {
-  return (
-    <div>
-      {user?.name}
-    </div>
-  );
+  return <div>{user?.name}</div>;
 }
 ```
 
 Simple and readable.
 
-***
+---
 
 # React Example: Conditional Rendering
 
 ## ❌ Complex
 
-```jsx
-function Status({
-  isLoading,
-  error,
-  data
-}) {
-
+```js
+function Status({ isLoading, error, data }) {
   return (
     <>
-      {
-        isLoading
-          ? <p>Loading</p>
-          : error
-            ? <p>Error</p>
-            : data
-              ? <p>Data Loaded</p>
-              : null
-      }
+      {isLoading ? (
+        <p>Loading</p>
+      ) : error ? (
+        <p>Error</p>
+      ) : data ? (
+        <p>Data Loaded</p>
+      ) : null}
     </>
   );
 }
 ```
 
-***
+---
 
 ## ✅ Simple
 
-```jsx
-function Status({
-  isLoading,
-  error,
-  data
-}) {
-
+```js
+function Status({ isLoading, error, data }) {
   if (isLoading) {
     return <p>Loading...</p>;
   }
@@ -365,47 +336,42 @@ function Status({
 
 Much easier to understand.
 
-***
+---
 
 # React Example: Forms
 
 ## ❌ Too Many States
 
-```jsx
-const [name, setName] =
-  useState("");
+```js
+const [name, setName] = useState("");
 
-const [email, setEmail] =
-  useState("");
+const [email, setEmail] = useState("");
 
-const [phone, setPhone] =
-  useState("");
+const [phone, setPhone] = useState("");
 
-const [address, setAddress] =
-  useState("");
+const [address, setAddress] = useState("");
 ```
 
-***
+---
 
 ## ✅ KISS
 
-```jsx
-const [form, setForm] =
-  useState({
-    name: "",
-    email: "",
-    phone: "",
-    address: ""
-  });
+```js
+const [form, setForm] = useState({
+  name: "",
+  email: "",
+  phone: "",
+  address: "",
+});
 ```
 
-***
+---
 
 # React Example: API Calls
 
 ## ❌ Duplicate Requests
 
-```jsx
+```js
 useEffect(() => {
   fetchUsers();
 }, []);
@@ -415,11 +381,11 @@ useEffect(() => {
 }, []);
 ```
 
-***
+---
 
 ## ✅ KISS
 
-```jsx
+```js
 useEffect(() => {
   fetchUsers();
 }, []);
@@ -427,39 +393,28 @@ useEffect(() => {
 
 One clear source of truth.
 
-***
+---
 
 # KISS + DRY Together
 
 ### ❌ Bad
 
-```jsx
+```js
 function UserCard() {
-  return (
-    <div>
-      ...
-    </div>
-  );
+  return <div>...</div>;
 }
 
 function ProductCard() {
-  return (
-    <div>
-      ...
-    </div>
-  );
+  return <div>...</div>;
 }
 ```
 
-***
+---
 
 ### ✅ Better
 
-```jsx
-function Card({
-  title,
-  children
-}) {
+```js
+function Card({ title, children }) {
   return (
     <div>
       <h2>{title}</h2>
@@ -473,13 +428,13 @@ DRY removes duplication.
 
 KISS keeps it simple.
 
-***
+---
 
 # Custom Hook Example
 
 ## ❌ Over Abstracted
 
-```jsx
+```js
 function useComplexUserManager(
   config,
   options,
@@ -493,20 +448,16 @@ function useComplexUserManager(
 
 Hard to understand.
 
-***
+---
 
 ## ✅ KISS
 
-```jsx
+```js
 function useUsers() {
-
-  const [users,
-         setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-    fetchUsers()
-      .then(setUsers);
+    fetchUsers().then(setUsers);
   }, []);
 
   return users;
@@ -515,18 +466,17 @@ function useUsers() {
 
 Easy to use:
 
-```jsx
-const users =
-  useUsers();
+```js
+const users = useUsers();
 ```
 
-***
+---
 
 # Real React Interview Example
 
 ### ❌ Bad Table
 
-```jsx
+```js
 <EnterpriseDataTable
   virtualization={true}
   memoization={true}
@@ -539,13 +489,13 @@ const users =
 
 For 10 rows of data.
 
-***
+---
 
 ### ✅ KISS
 
-```jsx
+```js
 <table>
-  {users.map(user => (
+  {users.map((user) => (
     <tr key={user.id}>
       <td>{user.name}</td>
     </tr>
@@ -555,7 +505,7 @@ For 10 rows of data.
 
 Start simple. Optimise only when needed.
 
-***
+---
 
 # KISS vs DRY
 
@@ -579,49 +529,45 @@ Reusable Component
 
 Best code follows both.
 
-***
+---
 
 # When Developers Violate KISS
 
 ### ❌ Unnecessary Hooks
 
-```jsx
-const memoizedUser =
-  useMemo(
-    () => user,
-    [user]
-  );
+```js
+const memoizedUser = useMemo(() => user, [user]);
 ```
 
 No performance benefit.
 
-***
+---
 
 ### ❌ Unnecessary Context
 
-```jsx
-ThemeContext
+```js
+ThemeContext;
 ```
 
 for a page with only two components.
 
 Use props instead.
 
-***
+---
 
 ### ❌ Premature Optimisation
 
-```jsx
-React.memo
-useMemo
-useCallback
+```js
+React.memo;
+useMemo;
+useCallback;
 ```
 
 everywhere.
 
 Optimise only after identifying a bottleneck.
 
-***
+---
 
 # React Project Example
 
@@ -636,7 +582,7 @@ src/
 └── App.jsx
 ```
 
-***
+---
 
 ### Over-Engineered Structure
 
@@ -653,7 +599,7 @@ src/
 
 For a small CRUD application.
 
-***
+---
 
 # Interview Questions
 
@@ -661,7 +607,7 @@ For a small CRUD application.
 
 **Keep It Simple, Stupid** — prefer the simplest solution that solves the problem.
 
-***
+---
 
 ### Q2. How do you apply KISS in React?
 
@@ -673,7 +619,7 @@ For a small CRUD application.
 ✅ Avoid Premature Optimisation
 ```
 
-***
+---
 
 ### Q3. KISS vs DRY?
 
@@ -691,7 +637,7 @@ Avoid duplication
 
 Both should work together.
 
-***
+---
 
 ### Q4. Why is KISS important?
 
@@ -702,7 +648,7 @@ Faster Development
 Better Readability
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -714,37 +660,31 @@ The KISS principle says:
 
 > **Use the simplest hook solution that solves the problem.**
 
-***
+---
 
 ## ❌ Over-Engineered Version
 
-```jsx
+```js
 function Users() {
   const [users, setUsers] = useState([]);
-  const [loading, setLoading] =
-    useState(false);
-  const [error, setError] =
-    useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
-  const loadUsers =
-    useCallback(async () => {
-      try {
-        setLoading(true);
+  const loadUsers = useCallback(async () => {
+    try {
+      setLoading(true);
 
-        const response =
-          await fetch("/users");
+      const response = await fetch("/users");
 
-        const data =
-          await response.json();
+      const data = await response.json();
 
-        setUsers(data);
-
-      } catch (err) {
-        setError(err);
-      } finally {
-        setLoading(false);
-      }
-    }, []);
+      setUsers(data);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     loadUsers();
@@ -756,22 +696,19 @@ function Users() {
 
 For a simple page, this can be more complex than necessary.
 
-***
+---
 
 ## ✅ KISS Version
 
-```jsx
+```js
 function Users() {
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
     async function fetchUsers() {
-      const response =
-        await fetch("/users");
+      const response = await fetch("/users");
 
-      const data =
-        await response.json();
+      const data = await response.json();
 
       setUsers(data);
     }
@@ -781,10 +718,8 @@ function Users() {
 
   return (
     <>
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
@@ -797,7 +732,7 @@ Readable.
 
 Easy to maintain.
 
-***
+---
 
 # KISS Through Custom Hooks
 
@@ -805,14 +740,13 @@ When multiple components need identical logic, create a simple custom hook.
 
 ## useUsers Hook
 
-```jsx
+```js
 function useUsers() {
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
     fetch("/users")
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(setUsers);
   }, []);
 
@@ -820,33 +754,31 @@ function useUsers() {
 }
 ```
 
-***
+---
 
 ## Component
 
-```jsx
+```js
 function Dashboard() {
   const users = useUsers();
 
   return (
     <>
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # KISS vs DRY in React
 
 Many developers confuse them.
 
-***
+---
 
 ## KISS
 
@@ -858,7 +790,7 @@ Keep code simple
 
 Example:
 
-```jsx
+```js
 if (loading) {
   return <Spinner />;
 }
@@ -866,15 +798,13 @@ if (loading) {
 
 instead of:
 
-```jsx
-return loading
-  ? renderSpinner()
-  : renderContent();
+```js
+return loading ? renderSpinner() : renderContent();
 ```
 
 when the simple version is clearer.
 
-***
+---
 
 ## DRY
 
@@ -886,7 +816,7 @@ Avoid duplication
 
 Example:
 
-```jsx
+```js
 <Input />
 ```
 
@@ -898,7 +828,7 @@ Signup Form
 Profile Form
 ```
 
-***
+---
 
 ## Comparison
 
@@ -909,7 +839,7 @@ Profile Form
 | Easy to Understand | Easy to Maintain   |
 | Fewer Abstractions | Shared Logic       |
 
-***
+---
 
 ## Good React Code
 
@@ -921,70 +851,64 @@ Reusable
 Simple
 ```
 
-***
+---
 
 # Common KISS Anti-Patterns in React
 
 These are frequently seen in code reviews and interviews.
 
-***
+---
 
 ## ❌ Premature Optimisation
 
 Using:
 
-```jsx
-useMemo()
-useCallback()
-React.memo()
+```js
+useMemo();
+useCallback();
+React.memo();
 ```
 
 everywhere.
 
 Bad:
 
-```jsx
-const fullName =
-  useMemo(
-    () =>
-      `${first} ${last}`,
-    [first, last]
-  );
+```js
+const fullName = useMemo(() => `${first} ${last}`, [first, last]);
 ```
 
 Good:
 
-```jsx
-const fullName =
-  `${first} ${last}`;
+```js
+const fullName = `${first} ${last}`;
 ```
 
-***
+---
 
 ## ❌ Too Many Custom Hooks
 
 Bad:
 
-```jsx
-useUserName()
-useUserEmail()
-useUserPhone()
-useUserAddress()
+```js
+useUserName();
+useUserEmail();
+useUserPhone();
+useUserAddress();
 ```
 
 when one hook is enough:
 
-```jsx
-useUser()
+```js
+useUser();
 ```
 
-***
+---
 
 ## ❌ Unnecessary Context
 
 Bad:
 
-```jsx
+```js
 <ThemeProvider>
 ```
 
@@ -992,13 +916,13 @@ for a page with only two components.
 
 Props are simpler.
 
-***
+---
 
 ## ❌ Generic Components That Do Everything
 
 Bad:
 
-```jsx
+```js
 <EnterpriseSuperTable
   enableVirtualisation
   enableGrouping
@@ -1011,7 +935,7 @@ Bad:
 
 for a simple list.
 
-***
+---
 
 ## ❌ Deep Component Trees
 
@@ -1033,17 +957,17 @@ UserCard
 
 when some layers add no value.
 
-***
+---
 
 ## ❌ Multiple Sources of Truth
 
 Bad:
 
-```jsx
-localState
-Redux
-Context
-LocalStorage
+```js
+localState;
+Redux;
+Context;
+LocalStorage;
 ```
 
 all storing the same user.
@@ -1054,30 +978,25 @@ Prefer:
 One Source of Truth
 ```
 
-***
+---
 
 ## ❌ Overusing State
 
 Bad:
 
-```jsx
-const [fullName,
-       setFullName] =
-  useState(
-    first + last
-  );
+```js
+const [fullName, setFullName] = useState(first + last);
 ```
 
 Good:
 
-```jsx
-const fullName =
-  `${first} ${last}`;
+```js
+const fullName = `${first} ${last}`;
 ```
 
 Derived values usually don't need state.
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1089,19 +1008,12 @@ The KISS principle says:
 
 > **Don't create a complex hook when a simple one is enough.**
 
-***
+---
 
 # ❌ Over-Engineered Hook
 
-```jsx
-function useUsers(
-  config,
-  cache,
-  retry,
-  pagination,
-  sorting,
-  filtering
-) {
+```js
+function useUsers(config, cache, retry, pagination, sorting, filtering) {
   // Hundreds of lines
 }
 ```
@@ -1114,7 +1026,7 @@ Hard to maintain
 Hard to test
 ```
 
-***
+---
 
 # ✅ KISS Hook
 
@@ -1122,29 +1034,22 @@ Create a hook that does one thing well.
 
 ## useUsers.js
 
-```jsx
-import {
-  useState,
-  useEffect
-} from "react";
+```js
+import { useState, useEffect } from "react";
 
 export function useUsers() {
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
-  const [loading, setLoading] =
-    useState(true);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchUsers() {
       try {
-        const response =
-          await fetch(
-            "https://jsonplaceholder.typicode.com/users"
-          );
+        const response = await fetch(
+          "https://jsonplaceholder.typicode.com/users",
+        );
 
-        const data =
-          await response.json();
+        const data = await response.json();
 
         setUsers(data);
       } finally {
@@ -1157,25 +1062,20 @@ export function useUsers() {
 
   return {
     users,
-    loading
+    loading,
   };
 }
 ```
 
-***
+---
 
 # Component Using Hook
 
-```jsx
-import { useUsers }
-  from "./useUsers";
+```js
+import { useUsers } from "./useUsers";
 
 function UsersPage() {
-
-  const {
-    users,
-    loading
-  } = useUsers();
+  const { users, loading } = useUsers();
 
   if (loading) {
     return <h2>Loading...</h2>;
@@ -1183,10 +1083,8 @@ function UsersPage() {
 
   return (
     <>
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
@@ -1195,72 +1093,55 @@ function UsersPage() {
 export default UsersPage;
 ```
 
-***
+---
 
 # Another KISS Example: Toggle Hook
 
 Instead of repeating:
 
-```jsx
-const [isOpen, setIsOpen] =
-  useState(false);
+```js
+const [isOpen, setIsOpen] = useState(false);
 
-const toggle = () =>
-  setIsOpen(prev => !prev);
+const toggle = () => setIsOpen((prev) => !prev);
 ```
 
 everywhere.
 
 ## useToggle.js
 
-```jsx
+```js
 import { useState } from "react";
 
-export function useToggle(
-  initial = false
-) {
-  const [value, setValue] =
-    useState(initial);
+export function useToggle(initial = false) {
+  const [value, setValue] = useState(initial);
 
   const toggle = () => {
-    setValue(v => !v);
+    setValue((v) => !v);
   };
 
   return [value, toggle];
 }
 ```
 
-***
+---
 
 ## Usage
 
-```jsx
+```js
 function Modal() {
-
-  const [
-    isOpen,
-    toggle
-  ] = useToggle();
+  const [isOpen, toggle] = useToggle();
 
   return (
     <>
-      <button
-        onClick={toggle}
-      >
-        Open Modal
-      </button>
+      <button onClick={toggle}>Open Modal</button>
 
-      {isOpen && (
-        <div>
-          Modal Content
-        </div>
-      )}
+      {isOpen && <div>Modal Content</div>}
     </>
   );
 }
 ```
 
-***
+---
 
 # KISS + DRY Together
 
@@ -1268,15 +1149,13 @@ Good React code usually follows both:
 
 ### KISS
 
-```jsx
+```js
 function useCounter() {
-  const [count, setCount] =
-    useState(0);
+  const [count, setCount] = useState(0);
 
   return {
     count,
-    increment: () =>
-      setCount(c => c + 1)
+    increment: () => setCount((c) => c + 1),
   };
 }
 ```
@@ -1292,7 +1171,7 @@ Counter Page
 Analytics Page
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1309,13 +1188,13 @@ DRY  = Reuse Logic
 
 A good React developer combines both.
 
-***
+---
 
 # ❌ Without KISS
 
 Creating separate components for almost identical UI.
 
-```jsx
+```js
 function UserCard({ user }) {
   return (
     <div className="card">
@@ -1352,7 +1231,7 @@ Harder Maintenance
 More Files
 ```
 
-***
+---
 
 # ✅ KISS + DRY Solution
 
@@ -1360,17 +1239,14 @@ Create one simple reusable component.
 
 ## Card Component
 
-```jsx
-function Card({
-  title,
-  subtitle
-}) {
+```js
+function Card({ title, subtitle }) {
   return (
     <div
       style={{
         border: "1px solid #ddd",
         padding: "16px",
-        marginBottom: "10px"
+        marginBottom: "10px",
       }}
     >
       <h3>{title}</h3>
@@ -1380,71 +1256,61 @@ function Card({
 }
 ```
 
-***
+---
 
 ## User List
 
-```jsx
+```js
 function UsersPage() {
-
   const users = [
     {
       id: 1,
       name: "Sudhir",
-      email: "sudhir@test.com"
-    }
+      email: "sudhir@test.com",
+    },
   ];
 
   return (
     <>
-      {users.map(user => (
-        <Card
-          key={user.id}
-          title={user.name}
-          subtitle={user.email}
-        />
+      {users.map((user) => (
+        <Card key={user.id} title={user.name} subtitle={user.email} />
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 ## Products Page
 
-```jsx
+```js
 function ProductsPage() {
-
   const products = [
     {
       id: 1,
       name: "Laptop",
-      price: "$1000"
-    }
+      price: "$1000",
+    },
   ];
 
   return (
     <>
-      {products.map(product => (
-        <Card
-          key={product.id}
-          title={product.name}
-          subtitle={product.price}
-        />
+      {products.map((product) => (
+        <Card key={product.id} title={product.name} subtitle={product.price} />
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # Another Real Example: Button Component
 
 ## ❌ Without Reusability
 
-```jsx
+```js
 <button
   style={{
     background: "blue"
@@ -1462,23 +1328,19 @@ function ProductsPage() {
 </button>
 ```
 
-***
+---
 
 ## ✅ Reusable Button
 
-```jsx
-function Button({
-  children,
-  onClick
-}) {
-
+```js
+function Button({ children, onClick }) {
   return (
     <button
       onClick={onClick}
       style={{
         background: "#2563eb",
         color: "#fff",
-        padding: "8px 16px"
+        padding: "8px 16px",
       }}
     >
       {children}
@@ -1489,7 +1351,7 @@ function Button({
 
 Usage:
 
-```jsx
+```js
 <Button>
   Save
 </Button>
@@ -1499,49 +1361,38 @@ Usage:
 </Button>
 ```
 
-***
+---
 
 # KISS with Custom Hook + Component
 
 ## Hook
 
-```jsx
+```js
 function useCounter() {
+  const [count, setCount] = useState(0);
 
-  const [count, setCount] =
-    useState(0);
-
-  const increment = () =>
-    setCount(c => c + 1);
+  const increment = () => setCount((c) => c + 1);
 
   return {
     count,
-    increment
+    increment,
   };
 }
 ```
 
-***
+---
 
 ## Component
 
-```jsx
+```js
 function Counter() {
-
-  const {
-    count,
-    increment
-  } = useCounter();
+  const { count, increment } = useCounter();
 
   return (
     <>
       <h2>{count}</h2>
 
-      <Button
-        onClick={increment}
-      >
-        Increment
-      </Button>
+      <Button onClick={increment}>Increment</Button>
     </>
   );
 }
@@ -1553,7 +1404,7 @@ Reusable.
 
 Easy to test.
 
-***
+---
 
 # Senior React Interview Answer
 

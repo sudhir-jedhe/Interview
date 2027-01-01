@@ -35,8 +35,7 @@ Imagine multiple components need weather information.
 Instead of repeating API-fetching logic, create a reusable Hook.
 
 ```javascript
-
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 function useWeather(city) {
   const [weather, setWeather] = useState(null);
@@ -59,17 +58,17 @@ function useWeather(city) {
       try {
         const response = await fetch(
           `/api/weather?city=${encodeURIComponent(city)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
-          throw new Error('Unable to fetch weather');
+          throw new Error("Unable to fetch weather");
         }
 
         const data = await response.json();
         setWeather(data);
       } catch (err) {
-        if (err.name !== 'AbortError') {
+        if (err.name !== "AbortError") {
           setError(err.message);
         }
       } finally {
@@ -88,7 +87,6 @@ function useWeather(city) {
 }
 
 export default useWeather;
-
 ```
 
 ### **Using the Custom Hook**
@@ -205,13 +203,13 @@ function calculateTotal(price, quantity) {
 **Custom Hook:**
 
 ```javascript
-import { useState } from 'react';
+import { useState } from "react";
 
 function useCounter() {
   const [count, setCount] = useState(0);
 
   const increment = () => {
-    setCount(prev => prev + 1);
+    setCount((prev) => prev + 1);
   };
 
   return { count, increment };
@@ -226,7 +224,7 @@ function useCounter() {
 
 Example:
 
-```jsx
+```js
 function useCounter() {
   const [count, setCount] = useState(0);
 
@@ -237,9 +235,7 @@ function ComponentA() {
   const { count, setCount } = useCounter();
 
   return (
-    <button onClick={() => setCount(c => c + 1)}>
-      Component A: {count}
-    </button>
+    <button onClick={() => setCount((c) => c + 1)}>Component A: {count}</button>
   );
 }
 
@@ -247,9 +243,7 @@ function ComponentB() {
   const { count, setCount } = useCounter();
 
   return (
-    <button onClick={() => setCount(c => c + 1)}>
-      Component B: {count}
-    </button>
+    <button onClick={() => setCount((c) => c + 1)}>Component B: {count}</button>
   );
 }
 ```
@@ -274,20 +268,18 @@ Here:
 
 Yes. A Custom Hook can technically return JSX because JSX is a JavaScript expression.
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function useMessage() {
-  const [message, setMessage] = useState('Hello');
+  const [message, setMessage] = useState("Hello");
 
-  const MessageComponent = () => (
-    <div>{message}</div>
-  );
+  const MessageComponent = () => <div>{message}</div>;
 
   return {
     message,
     setMessage,
-    MessageComponent
+    MessageComponent,
   };
 }
 
@@ -297,9 +289,7 @@ function App() {
   return (
     <>
       <MessageComponent />
-      <button onClick={() => setMessage('Welcome')}>
-        Update
-      </button>
+      <button onClick={() => setMessage("Welcome")}>Update</button>
     </>
   );
 }
@@ -309,9 +299,9 @@ However, this is generally not the recommended design.
 
 **Better approach:** Return data, state, and functions from the Custom Hook. Keep UI rendering inside React components.
 
-```jsx
+```js
 function useMessage() {
-  const [message, setMessage] = useState('Hello');
+  const [message, setMessage] = useState("Hello");
 
   return { message, setMessage };
 }
@@ -322,9 +312,7 @@ function App() {
   return (
     <>
       <p>{message}</p>
-      <button onClick={() => setMessage('Welcome')}>
-        Update
-      </button>
+      <button onClick={() => setMessage("Welcome")}>Update</button>
     </>
   );
 }
@@ -362,7 +350,7 @@ function UserProfile({ isLoggedIn }) {
 }
 ```
 
-You can conditionally execute ordinary logic *inside* a Custom Hook, but the Hook calls themselves must remain unconditional and at the top level.
+You can conditionally execute ordinary logic _inside_ a Custom Hook, but the Hook calls themselves must remain unconditional and at the top level.
 
 **Interview explanation:** React relies on the order of Hook calls to associate state with the correct component. Conditional Hook calls can break that ordering.
 
@@ -373,7 +361,7 @@ You can conditionally execute ordinary logic *inside* a Custom Hook, but the Hoo
 Example: A `useUserProfile` Hook can reuse `useFetch`.
 
 ```javascript
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 function useFetch(url) {
   const [data, setData] = useState(null);
@@ -391,16 +379,16 @@ function useFetch(url) {
 
       try {
         const response = await fetch(url, {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
-          throw new Error('API request failed');
+          throw new Error("API request failed");
         }
 
         setData(await response.json());
       } catch (err) {
-        if (err.name !== 'AbortError') {
+        if (err.name !== "AbortError") {
           setError(err.message);
         }
       } finally {
@@ -419,9 +407,7 @@ function useFetch(url) {
 }
 
 function useUserProfile(userId) {
-  return useFetch(
-    userId ? `/api/users/${userId}` : null
-  );
+  return useFetch(userId ? `/api/users/${userId}` : null);
 }
 ```
 
@@ -457,23 +443,21 @@ Use the cleanup function returned from `useEffect`.
 **Example: Prevent an event listener from remaining active.**
 
 ```javascript
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 function useOnlineStatus() {
-  const [isOnline, setIsOnline] = useState(
-    () => navigator.onLine
-  );
+  const [isOnline, setIsOnline] = useState(() => navigator.onLine);
 
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
 
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
 
     return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
     };
   }, []);
 
@@ -486,7 +470,7 @@ function useOnlineStatus() {
 ```javascript
 useEffect(() => {
   const timer = setInterval(() => {
-    console.log('Timer running');
+    console.log("Timer running");
   }, 1000);
 
   return () => clearInterval(timer);
@@ -509,4 +493,3 @@ Note: React 18+ no longer uses the old warning about setting state on an unmount
 6. Request A completes later.
 
 Without protection, the older React response might overwrite the newer Angular results.
-

@@ -28,11 +28,11 @@ In the `push` event handler, query all attached window clients to determine if a
 ```javascript
 // public/sw.js
 
-self.addEventListener('push', (event) => {
+self.addEventListener("push", (event) => {
   let payload = {
-    title: 'New Update',
-    body: 'You have a new message.',
-    url: '/',
+    title: "New Update",
+    body: "You have a new message.",
+    url: "/",
   };
 
   if (event.data) {
@@ -47,52 +47,55 @@ self.addEventListener('push', (event) => {
     (async () => {
       // Query all open browser tabs/windows controlled by this Service Worker
       const windowClients = await self.clients.matchAll({
-        type: 'window',
+        type: "window",
         includeUncontrolled: true,
       });
 
       // Check if at least one tab is visible and focused
       const focusedClient = windowClients.find(
-        (client) => client.focused && client.visibilityState === 'visible'
+        (client) => client.focused && client.visibilityState === "visible",
       );
 
       if (focusedClient) {
         // Tab is active: send message to React client for an in-app toast
         focusedClient.postMessage({
-          type: 'IN_APP_NOTIFICATION',
+          type: "IN_APP_NOTIFICATION",
           payload,
         });
       } else {
         // Tab is backgrounded, minimized, or closed: show OS system notification
         const notificationOptions = {
           body: payload.body,
-          icon: payload.icon || '/icon-192.png',
-          badge: payload.badge || '/badge-72.png',
+          icon: payload.icon || "/icon-192.png",
+          badge: payload.badge || "/badge-72.png",
           data: {
-            url: payload.url || '/',
+            url: payload.url || "/",
           },
         };
 
-        await self.registration.showNotification(payload.title, notificationOptions);
+        await self.registration.showNotification(
+          payload.title,
+          notificationOptions,
+        );
       }
-    })()
+    })(),
   );
 });
 
 // Handle clicking on the OS system notification
-self.addEventListener('notificationclick', (event) => {
+self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const targetUrl = event.notification.data?.url || '/';
+  const targetUrl = event.notification.data?.url || "/";
 
   event.waitUntil(
     (async () => {
       const windowClients = await self.clients.matchAll({
-        type: 'window',
+        type: "window",
         includeUncontrolled: true,
       });
 
       for (const client of windowClients) {
-        if (client.url === targetUrl && 'focus' in client) {
+        if (client.url === targetUrl && "focus" in client) {
           return client.focus();
         }
       }
@@ -100,10 +103,9 @@ self.addEventListener('notificationclick', (event) => {
       if (self.clients.openWindow) {
         return self.clients.openWindow(targetUrl);
       }
-    })()
+    })(),
   );
 });
-
 ```
 
 ---
@@ -113,7 +115,7 @@ self.addEventListener('notificationclick', (event) => {
 Listen for `message` events dispatched from the Service Worker and trigger your toast library (e.g., Sonner, React Hot Toast, or a custom toast state).
 
 ```typescript
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 export interface PushNotificationPayload {
   title: string;
@@ -126,25 +128,32 @@ interface UsePushToastListenerProps {
   onReceiveToast: (payload: PushNotificationPayload) => void;
 }
 
-export function usePushToastListener({ onReceiveToast }: UsePushToastListenerProps) {
+export function usePushToastListener({
+  onReceiveToast,
+}: UsePushToastListenerProps) {
   useEffect(() => {
-    if (!('serviceWorker' in navigator)) return;
+    if (!("serviceWorker" in navigator)) return;
 
     const handleServiceWorkerMessage = (event: MessageEvent) => {
-      if (event.data?.type === 'IN_APP_NOTIFICATION') {
+      if (event.data?.type === "IN_APP_NOTIFICATION") {
         const payload = event.data.payload as PushNotificationPayload;
         onReceiveToast(payload);
       }
     };
 
-    navigator.serviceWorker.addEventListener('message', handleServiceWorkerMessage);
+    navigator.serviceWorker.addEventListener(
+      "message",
+      handleServiceWorkerMessage,
+    );
 
     return () => {
-      navigator.serviceWorker.removeEventListener('message', handleServiceWorkerMessage);
+      navigator.serviceWorker.removeEventListener(
+        "message",
+        handleServiceWorkerMessage,
+      );
     };
   }, [onReceiveToast]);
 }
-
 ```
 
 ---
@@ -153,7 +162,7 @@ export function usePushToastListener({ onReceiveToast }: UsePushToastListenerPro
 
 Integrate the listener at the root of your application layout to pop up an interactive banner when new notifications arrive while the user is actively working in the app.
 
-```tsx
+```js
 import React, { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePushToastListener, PushNotificationPayload } from './hooks/usePushToastListener';
@@ -192,6 +201,6 @@ export function AppNotificationProvider({ children }: { children: React.ReactNod
 
 ### Key Operational Considerations
 
-* **`client.focused` vs `client.visibilityState`:** Checking `client.focused` ensures the user is actively working in that window. If the tab is visible on an un-focused split monitor, `visibilityState === 'visible'` is true but `focused` is false, correctly allowing a system notification to grab their attention.
-* **Silent Push Constraint:** The Web Push standard mandates that every push event must either invoke `showNotification()` or resolve a Promise. When routing to `postMessage()`, resolving the `event.waitUntil()` block immediately satisfies browser heuristics without triggering penalties.
-* **Multi-Tab Sync:** `self.clients.matchAll()` inspects all tabs belonging to your origin. If the user has 3 tabs open and one is focused, only the focused tab receives the `postMessage`, preventing duplicate alerts across tabs.
+- **`client.focused` vs `client.visibilityState`:** Checking `client.focused` ensures the user is actively working in that window. If the tab is visible on an un-focused split monitor, `visibilityState === 'visible'` is true but `focused` is false, correctly allowing a system notification to grab their attention.
+- **Silent Push Constraint:** The Web Push standard mandates that every push event must either invoke `showNotification()` or resolve a Promise. When routing to `postMessage()`, resolving the `event.waitUntil()` block immediately satisfies browser heuristics without triggering penalties.
+- **Multi-Tab Sync:** `self.clients.matchAll()` inspects all tabs belonging to your origin. If the user has 3 tabs open and one is focused, only the focused tab receives the `postMessage`, preventing duplicate alerts across tabs.

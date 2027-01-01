@@ -37,7 +37,7 @@ Sass (Syntactically Awesome Stylesheets) is a CSS preprocessor that extends CSS 
    $primary-color: #3498db;
 
    // main.scss
-   @import 'variables';
+   @import "variables";
    body {
      background-color: $primary-color;
    }
@@ -148,16 +148,16 @@ The latest Sass features, as of 2025, continue to enhance the language's power a
 - **What’s New:** Sass now supports a module system, which enables better scoping and organization of stylesheets. Instead of using `@import` to bring in partials, you use `@use` and `@forward` for more modular, predictable, and scoped imports.
 - **Why it’s Important:** The `@use` rule loads Sass files and namespaces them, avoiding global namespace pollution, which was a common problem with `@import`.
 
-   ```scss
-   // _colors.scss
-   $primary-color: #3498db;
+  ```scss
+  // _colors.scss
+  $primary-color: #3498db;
 
-   // main.scss
-   @use 'colors' as c;
-   body {
-     color: c.$primary-color;
-   }
-   ```
+  // main.scss
+  @use "colors" as c;
+  body {
+    color: c.$primary-color;
+  }
+  ```
 
 - **`@use` vs `@import`:**
   - `@use` is the new recommended way to include Sass files, as it encourages modularity.
@@ -168,147 +168,155 @@ The latest Sass features, as of 2025, continue to enhance the language's power a
 - **What’s New:** The `@forward` rule allows you to re-export Sass files, making it easier to manage and share code between different parts of your project without exposing unnecessary details.
 - **Why it’s Important:** You can organize complex stylesheets by creating a "public API" for your stylesheets and controlling what gets shared with other parts of the code.
 
-   ```scss
-   // _buttons.scss
-   $button-color: red;
-   .button {
-     color: $button-color;
-   }
+  ```scss
+  // _buttons.scss
+  $button-color: red;
+  .button {
+    color: $button-color;
+  }
 
-   // _index.scss
-   @forward 'buttons';
-   
-   // main.scss
-   @use 'index' as *;
-   .button { 
-     // Styles for button
-   }
-   ```
+  // _index.scss
+  @forward "buttons";
+
+  // main.scss
+  @use "index" as *;
+  .button {
+    // Styles for button
+  }
+  ```
 
 ### 3. **Boolean Type**
 
 - **What’s New:** Sass now has a native Boolean data type. This can be used in conditionals or logic-based styles.
 - **Why it’s Important:** You can use boolean values like `true` or `false` to make your logic more intuitive.
 
-   ```scss
-   $is-light-theme: true;
+  ```scss
+  $is-light-theme: true;
 
-   @if $is-light-theme {
-     body { background-color: white; }
-   } @else {
-     body { background-color: black; }
-   }
-   ```
+  @if $is-light-theme {
+    body {
+      background-color: white;
+    }
+  } @else {
+    body {
+      background-color: black;
+    }
+  }
+  ```
 
 ### 4. **CSS Custom Properties (CSS Variables) Support**
 
 - **What’s New:** Sass now supports the use of native CSS Custom Properties (CSS Variables) directly within Sass.
 - **Why it’s Important:** This allows you to use CSS variables in combination with Sass features, making it easier to switch between static Sass variables and dynamic CSS variables for runtime flexibility.
 
-   ```scss
-   :root {
-     --primary-color: #3498db;
-   }
+  ```scss
+  :root {
+    --primary-color: #3498db;
+  }
 
-   .button {
-     background-color: var(--primary-color);
-   }
+  .button {
+    background-color: var(--primary-color);
+  }
 
-   $css-var: var(--primary-color);
-   ```
+  $css-var: var(--primary-color);
+  ```
 
 ### 5. **`@each` with Maps (Enhanced)**
 
 - **What’s New:** Sass has improved the way you can loop over maps, making it easier to extract and iterate over key-value pairs directly.
 - **Why it’s Important:** This gives developers a more powerful way to dynamically create styles from complex map data structures.
 
-   ```scss
-   $colors: (
-     primary: #3498db,
-     secondary: #2ecc71,
-   );
+  ```scss
+  $colors: (
+    primary: #3498db,
+    secondary: #2ecc71,
+  );
 
-   @each $name, $color in $colors {
-     .#{$name}-button {
-       background-color: $color;
-     }
-   }
-   ```
+  @each $name, $color in $colors {
+    .#{$name}-button {
+      background-color: $color;
+    }
+  }
+  ```
 
 ### 6. **`@function` with Multiple Return Values**
 
 - **What’s New:** The ability to return multiple values from a single Sass function (like tuples or lists) has been expanded.
 - **Why it’s Important:** This makes it possible to write more complex functions that return multiple values (e.g., a color and a corresponding text color).
 
-   ```scss
-   @function get-colors($theme) {
-     @if $theme == 'dark' {
-       @return (#333, white);
-     } @else {
-       @return (#fff, black);
-     }
-   }
+  ```scss
+  @function get-colors($theme) {
+    @if $theme == "dark" {
+      @return (#333, white);
+    } @else {
+      @return (#fff, black);
+    }
+  }
 
-   $colors: get-colors('dark');
-   body {
-     background-color: nth($colors, 1);
-     color: nth($colors, 2);
-   }
-   ```
+  $colors: get-colors("dark");
+  body {
+    background-color: nth($colors, 1);
+    color: nth($colors, 2);
+  }
+  ```
 
 ### 7. **`@if` and `@else` with Comparisons**
 
 - **What’s New:** Improved comparison operators that allow more flexibility in control statements (e.g., checking ranges or using `in`).
 - **Why it’s Important:** Enhanced conditional checks give you more control over how your styles are applied based on values or states.
 
-   ```scss
-   $font-size: 16px;
-   @if $font-size > 14px {
-     body { font-size: $font-size; }
-   } @else {
-     body { font-size: 12px; }
-   }
-   ```
+  ```scss
+  $font-size: 16px;
+  @if $font-size > 14px {
+    body {
+      font-size: $font-size;
+    }
+  } @else {
+    body {
+      font-size: 12px;
+    }
+  }
+  ```
 
 ### 8. **New `@warn` and `@error` Behavior**
 
 - **What’s New:** Sass has enhanced its error-handling system. Now, `@warn` outputs a warning message in the terminal, and `@error` will halt the build process.
 - **Why it’s Important:** These new features help you catch issues earlier in the development process and offer better error reporting.
 
-   ```scss
-   @warn "This is a warning!";
-   @error "This is an error!";
-   ```
+  ```scss
+  @warn "This is a warning!";
+  @error "This is an error!";
+  ```
 
 ### 9. **Improved Mathematical Operations**
 
 - **What’s New:** Sass now allows more advanced mathematical functions, including `math.div()` to replace the `/` operator for division, ensuring clarity in mathematical operations.
 - **Why it’s Important:** This removes ambiguity between division and CSS property values that use `/`.
 
-   ```scss
-   @use 'sass:math';
-   $width: math.div(100%, 3);
-   ```
+  ```scss
+  @use "sass:math";
+  $width: math.div(100%, 3);
+  ```
 
 ### 10. **Color Functions Enhancements**
 
 - **What’s New:** Sass has introduced more flexible color manipulation functions like `mix()`, `adjust-color()`, `invert()`, and more, allowing for better manipulation and adjustments of colors in your styles.
 - **Why it’s Important:** These functions help you generate color variations programmatically, making them useful for creating consistent UI designs.
 
-   ```scss
-   $color: #3498db;
-   $light-color: adjust-color($color, $lightness: 20%);
-   ```
+  ```scss
+  $color: #3498db;
+  $light-color: adjust-color($color, $lightness: 20%);
+  ```
 
 ### 11. **`@debug` and `@log` for Debugging**
 
 - **What’s New:** Sass now includes `@debug` and `@log` to print out messages and variables for debugging purposes directly within your Sass code.
 - **Why it’s Important:** This makes it easier to troubleshoot and test your Sass code without relying on external tools.
 
-   ```scss
-   @debug $primary-color;
-   @log 'The background color is set.';
-   ```
+  ```scss
+  @debug $primary-color;
+  @log 'The background color is set.';
+  ```
 
 These new features and improvements make Sass even more powerful, flexible, and easier to work with, especially for larger projects where modularity, maintainability, and performance are key considerations.
 
@@ -509,7 +517,7 @@ $theme: dark;
     background: #222;
     color: white;
   }
-} @else {
+} @else  {
   body {
     background: white;
     color: black;
@@ -567,11 +575,7 @@ This avoids ambiguity between mathematical division and CSS slash-separated valu
 Maps store key-value pairs, similar to objects in JavaScript.
 
 ```css
-$colors: (
-  primary: #3498db,
-  secondary: #2ecc71,
-  danger: #e74c3c
-);
+$colors: (primary: #3498db, secondary: #2ecc71, danger: #e74c3c);
 
 .button {
   background-color: map-get($colors, primary);
@@ -795,11 +799,7 @@ The modern approach is to use the `sass:color` module.
 
 $primary: #3498db;
 
-$light-primary: color.adjust(
-  $primary,
-  $lightness: 15%,
-  $space: hsl
-);
+$light-primary: color.adjust($primary, $lightness: 15%, $space: hsl);
 
 .button {
   background-color: $primary;
@@ -1032,28 +1032,19 @@ I separate shared styles from component styles.
 A possible structure is:
 
 ```js
-src/
-  styles/
-    abstracts/
-      _variables.scss
-      _mixins.scss
-      _functions.scss
-    base/
-      _reset.scss
-      _typography.scss
-    themes/
-      _light.scss
-      _dark.scss
-    components/
-      _buttons.scss
-    main.scss
-  components/
-    Button/
-      Button.jsx
-      Button.module.scss
-    Card/
-      Card.jsx
-      Card.module.scss
+src / styles / abstracts / _variables.scss;
+_mixins.scss;
+_functions.scss;
+base / _reset.scss;
+_typography.scss;
+themes / _light.scss;
+_dark.scss;
+components / _buttons.scss;
+main.scss;
+components / Button / Button.jsx;
+Button.module.scss;
+Card / Card.jsx;
+Card.module.scss;
 ```
 
 I use `@use` and `@forward` for shared Sass modules and CSS Modules for component isolation.
@@ -1109,7 +1100,7 @@ However, Sass can help developers organize styles and avoid duplication. Perform
 
 I use `.module.scss` files to combine Sass features with local CSS class scoping.
 
-```jsx
+```js
 import styles from "./Card.module.scss";
 
 function Card() {
@@ -1210,11 +1201,7 @@ For an enterprise application, I would also consider design-system integration, 
 > **Solution:**
 
 ```css
-$breakpoints: (
-  mobile: 576px,
-  tablet: 768px,
-  desktop: 1200px
-);
+$breakpoints: (mobile: 576px, tablet: 768px, desktop: 1200px);
 
 @mixin respond-to($device) {
   @media (min-width: map-get($breakpoints, $device)) {
@@ -1282,11 +1269,7 @@ $buttons: (
 > **Solution:**
 
 ```css
-@mixin flex-layout(
-  $justify: center,
-  $align: center,
-  $direction: row
-) {
+@mixin flex-layout($justify: center, $align: center, $direction: row) {
   display: flex;
   justify-content: $justify;
   align-items: $align;
@@ -1522,31 +1505,22 @@ Consider a financial dashboard with reusable components such as account cards, t
 A possible folder structure:
 
 ```js
-src/
-  styles/
-    abstracts/
-      _variables.scss
-      _mixins.scss
-      _functions.scss
-      _breakpoints.scss
-    themes/
-      _light.scss
-      _dark.scss
-    base/
-      _reset.scss
-      _typography.scss
-    main.scss
+src / styles / abstracts / _variables.scss;
+_mixins.scss;
+_functions.scss;
+_breakpoints.scss;
+themes / _light.scss;
+_dark.scss;
+base / _reset.scss;
+_typography.scss;
+main.scss;
 
-  components/
-    Button/
-      Button.jsx
-      Button.module.scss
-    AccountCard/
-      AccountCard.jsx
-      AccountCard.module.scss
-    TransactionTable/
-      TransactionTable.jsx
-      TransactionTable.module.scss
+components / Button / Button.jsx;
+Button.module.scss;
+AccountCard / AccountCard.jsx;
+AccountCard.module.scss;
+TransactionTable / TransactionTable.jsx;
+TransactionTable.module.scss;
 ```
 
 **Shared Sass configuration:**
@@ -1607,21 +1581,15 @@ $spacing-lg: 24px;
 
 **React component:**
 
-```jsx
+```js
 import styles from "./AccountCard.module.scss";
 
 function AccountCard({ title, balance, featured = false }) {
   return (
-    <div
-      className={`${styles.card} ${
-        featured ? styles.featured : ""
-      }`}
-    >
+    <div className={`${styles.card} ${featured ? styles.featured : ""}`}>
       <h3 className={styles.card__title}>{title}</h3>
 
-      <p className={styles.card__balance}>
-        {balance}
-      </p>
+      <p className={styles.card__balance}>{balance}</p>
     </div>
   );
 }

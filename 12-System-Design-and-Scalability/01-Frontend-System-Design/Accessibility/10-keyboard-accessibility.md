@@ -1,11 +1,11 @@
-**Keyboard Accessibility** ensures that users can navigate, interact with, and operate every feature of a web application using *only* a keyboard or alternative input device (such as switch controls or screen reader shortcuts), without relying on a mouse or touch screen.
+**Keyboard Accessibility** ensures that users can navigate, interact with, and operate every feature of a web application using _only_ a keyboard or alternative input device (such as switch controls or screen reader shortcuts), without relying on a mouse or touch screen.
 
 It relies on standard keyboard interaction conventions:
 
-* **`Tab` / `Shift + Tab`:** Move focus forward and backward through interactive elements.
-* **`Enter` / `Space`:** Activate buttons, links, or toggles.
-* **Arrow Keys (`↑`, `↓`, `←`, `→`):** Navigate within composite controls like tab lists, dropdown menus, radio groups, and slider components.
-* **`Escape`:** Dismiss overlays, dropdowns, and modal dialogs.
+- **`Tab` / `Shift + Tab`:** Move focus forward and backward through interactive elements.
+- **`Enter` / `Space`:** Activate buttons, links, or toggles.
+- **Arrow Keys (`↑`, `↓`, `←`, `→`):** Navigate within composite controls like tab lists, dropdown menus, radio groups, and slider components.
+- **`Escape`:** Dismiss overlays, dropdowns, and modal dialogs.
 
 ---
 
@@ -15,7 +15,7 @@ It relies on standard keyboard interaction conventions:
 
 Native HTML elements (`<button>`, `<a>`, `<input>`, `<select>`) have built-in keyboard accessibility, focus handling, and screen reader announcements out of the box. Avoiding `<div onClick={...}>` eliminates the need to manually add `tabIndex`, keydown handlers, and ARIA attributes.
 
-```tsx
+```js
 // ❌ Bad: Divs are not focusable or operable by keyboard by default
 <div className="btn" onClick={handleSubmit}>Submit</div>
 
@@ -30,7 +30,7 @@ Native HTML elements (`<button>`, `<a>`, `<input>`, `<select>`) have built-in ke
 
 When a modal dialog opens, keyboard focus must move inside the modal automatically. While open, focus must be **trapped** inside the modal so pressing `Tab` doesn't navigate into content hidden behind the overlay. When closed, focus should return to the element that triggered the modal.
 
-```tsx
+```js
 // src/components/AccessibleModal.tsx
 import React, { useEffect, useRef } from 'react';
 
@@ -54,7 +54,7 @@ export const AccessibleModal: React.FC<ModalProps> = ({ isOpen, onClose, title, 
       const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
         'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
       );
-      
+
       if (focusableElements && focusableElements.length > 0) {
         focusableElements[0].focus();
       }
@@ -94,7 +94,7 @@ export const AccessibleModal: React.FC<ModalProps> = ({ isOpen, onClose, title, 
 
 Keyboard users must press `Tab` through every navigation link on every page load to reach the main content. A **Skip Link** appears as the very first focusable element on the page, allowing users to bypass repetitive header navigation.
 
-```tsx
+```js
 // src/components/SkipLink.tsx
 import React from 'react';
 
@@ -121,7 +121,6 @@ export const SkipLink: React.FC = () => (
 .skip-link:focus {
   top: 0;
 }
-
 ```
 
 ---
@@ -139,7 +138,6 @@ input:focus-visible {
   outline-offset: 2px;
   box-shadow: 0 0 0 2px #ffffff;
 }
-
 ```
 
 ---
@@ -148,7 +146,7 @@ input:focus-visible {
 
 In complex widgets like tab lists or toolbars, tabbing into every single tab button creates tedious keyboard navigation. Use the **Roving `tabIndex` pattern**: set `tabIndex={0}` on the active item and `tabIndex={-1}` on inactive items, using arrow keys to cycle focus.
 
-```tsx
+```js
 // src/components/TabList.tsx
 import React, { useState } from 'react';
 
@@ -218,12 +216,11 @@ Configure `jest-axe` globally in your test setup file (`setupTests.ts` or `setup
 
 ```typescript
 // src/setupTests.ts
-import '@testing-library/jest-dom';
-import { toHaveNoViolations } from 'jest-axe';
+import "@testing-library/jest-dom";
+import { toHaveNoViolations } from "jest-axe";
 
 // Extend Jest / Vitest matchers with jest-axe
 expect.extend(toHaveNoViolations);
-
 ```
 
 ---
@@ -234,7 +231,7 @@ To run an accessibility audit, render the component using React Testing Library,
 
 ### Example Component (`src/components/LoginForm.tsx`)
 
-```tsx
+```js
 // src/components/LoginForm.tsx
 import React, { useState } from 'react';
 
@@ -265,15 +262,15 @@ export const LoginForm: React.FC = () => {
 
 ### Test File (`src/components/LoginForm.test.tsx`)
 
-```tsx
+```js
 // src/components/LoginForm.test.tsx
-import React from 'react';
-import { render } from '@testing-library/react';
-import { axe } from 'jest-axe';
-import { LoginForm } from './LoginForm';
+import React from "react";
+import { render } from "@testing-library/react";
+import { axe } from "jest-axe";
+import { LoginForm } from "./LoginForm";
 
-describe('LoginForm Accessibility', () => {
-  it('should have no accessibility violations in its default state', async () => {
+describe("LoginForm Accessibility", () => {
+  it("should have no accessibility violations in its default state", async () => {
     const { container } = render(<LoginForm />);
 
     // Run axe against the rendered HTML container
@@ -283,7 +280,6 @@ describe('LoginForm Accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
-
 ```
 
 ---
@@ -292,32 +288,37 @@ describe('LoginForm Accessibility', () => {
 
 Accessibility violations often appear when a component changes state (e.g., opening a modal, showing error validation messages, or expanding an accordion). Run `axe()` after state transitions.
 
-```tsx
+```js
 // src/components/AccessibleModal.test.tsx
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { axe } from 'jest-axe';
-import { AccessibleModal } from './AccessibleModal';
+import React from "react";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { axe } from "jest-axe";
+import { AccessibleModal } from "./AccessibleModal";
 
-describe('AccessibleModal Component', () => {
-  it('should remain accessible when opened and showing content', async () => {
+describe("AccessibleModal Component", () => {
+  it("should remain accessible when opened and showing content", async () => {
     const user = userEvent.setup();
     const { container } = render(
-      <AccessibleModal isOpen={true} title="Terms of Service" onClose={() => {}}>
+      <AccessibleModal
+        isOpen={true}
+        title="Terms of Service"
+        onClose={() => {}}
+      >
         <p>Please read and accept the terms.</p>
-      </AccessibleModal>
+      </AccessibleModal>,
     );
 
     // 1. Verify modal elements are visible in DOM
-    expect(screen.getByRole('dialog', { name: /terms of service/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("dialog", { name: /terms of service/i }),
+    ).toBeInTheDocument();
 
     // 2. Run axe accessibility check on the active modal overlay
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
 });
-
 ```
 
 ---
@@ -353,7 +354,7 @@ Below are examples of code that fail `axe-core` assertions and how to fix them:
 
 ### Example A: Missing Form Label
 
-```tsx
+```js
 // ❌ FAILS axe check: "Form elements must have labels"
 <input type="text" placeholder="Enter Username" />
 
@@ -365,7 +366,7 @@ Below are examples of code that fail `axe-core` assertions and how to fix them:
 
 ### Example B: Non-Accessible Icon Button
 
-```tsx
+```js
 // ❌ FAILS axe check: "Buttons must have discernible text"
 <button onClick={handleClose}>
   <IconClose />
@@ -413,25 +414,26 @@ To test a page, initialize `AxeBuilder` with your Playwright `page` instance and
 
 ```typescript
 // tests/accessibility/landing-page.spec.ts
-import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
-test.describe('Landing Page Accessibility Audit', () => {
-  test('should have no automatically detectable WCAG AA violations', async ({ page }) => {
+test.describe("Landing Page Accessibility Audit", () => {
+  test("should have no automatically detectable WCAG AA violations", async ({
+    page,
+  }) => {
     // 1. Navigate to target URL
-    await page.goto('https://app.example.com');
-    await page.waitForLoadState('networkidle');
+    await page.goto("https://app.example.com");
+    await page.waitForLoadState("networkidle");
 
     // 2. Run axe-core analysis on the full document
     const accessibilityScanResults = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']) // Target WCAG 2.1 AA standards
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]) // Target WCAG 2.1 AA standards
       .analyze();
 
     // 3. Assert zero violations
     expect(accessibilityScanResults.violations).toEqual([]);
   });
 });
-
 ```
 
 ---
@@ -442,14 +444,16 @@ Instead of auditing the entire page, you can narrow the scan down to specific co
 
 ```typescript
 // tests/accessibility/checkout-modal.spec.ts
-import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
-test('Checkout Modal should have no accessibility violations when open', async ({ page }) => {
-  await page.goto('/checkout');
+test("Checkout Modal should have no accessibility violations when open", async ({
+  page,
+}) => {
+  await page.goto("/checkout");
 
   // Open modal via UI interaction
-  await page.getByRole('button', { name: /open checkout/i }).click();
+  await page.getByRole("button", { name: /open checkout/i }).click();
   await page.waitForSelector('[role="dialog"]');
 
   // Audit ONLY the modal overlay element
@@ -459,7 +463,6 @@ test('Checkout Modal should have no accessibility violations when open', async (
 
   expect(modalAxeResults.violations).toEqual([]);
 });
-
 ```
 
 ---
@@ -470,21 +473,20 @@ In real-world applications, you may need to exclude third-party widgets (e.g., a
 
 ```typescript
 // tests/accessibility/dashboard.spec.ts
-import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
-test('Dashboard page accessibility audit with exclusions', async ({ page }) => {
-  await page.goto('/dashboard');
+test("Dashboard page accessibility audit with exclusions", async ({ page }) => {
+  await page.goto("/dashboard");
 
   const axeResults = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa'])
-    .exclude('.third-party-chat-widget') // Exclude unmanageable third-party elements
-    .disableRules(['color-contrast'])     // Temporarily bypass specific rules if needed
+    .withTags(["wcag2a", "wcag2aa"])
+    .exclude(".third-party-chat-widget") // Exclude unmanageable third-party elements
+    .disableRules(["color-contrast"]) // Temporarily bypass specific rules if needed
     .analyze();
 
   expect(axeResults.violations).toEqual([]);
 });
-
 ```
 
 ---
@@ -497,15 +499,19 @@ By default, when `expect(violations).toEqual([])` fails, Jest/Playwright prints 
 
 ```typescript
 // tests/utils/a11y-helper.ts
-import { Page, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { Page, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 export async function checkA11y(
   page: Page,
   selector?: string,
-  disabledRules: string[] = []
+  disabledRules: string[] = [],
 ) {
-  const builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']);
+  const builder = new AxeBuilder({ page }).withTags([
+    "wcag2a",
+    "wcag2aa",
+    "wcag21aa",
+  ]);
 
   if (selector) {
     builder.include(selector);
@@ -530,22 +536,23 @@ export async function checkA11y(
     })),
   }));
 
-  expect(formattedViolations, `Found ${results.violations.length} accessibility violations`).toEqual([]);
+  expect(
+    formattedViolations,
+    `Found ${results.violations.length} accessibility violations`,
+  ).toEqual([]);
 }
-
 ```
 
 ### Using the Helper in a Test
 
 ```typescript
-import { test } from '@playwright/test';
-import { checkA11y } from '../utils/a11y-helper';
+import { test } from "@playwright/test";
+import { checkA11y } from "../utils/a11y-helper";
 
-test('Settings page passes accessibility audit', async ({ page }) => {
-  await page.goto('/settings');
+test("Settings page passes accessibility audit", async ({ page }) => {
+  await page.goto("/settings");
   await checkA11y(page);
 });
-
 ```
 
 ---
@@ -561,9 +568,9 @@ name: Accessibility Audit Pipeline
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main, develop]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   a11y-audit:
@@ -596,7 +603,6 @@ jobs:
         with:
           name: playwright-a11y-report
           path: playwright-report/
-
 ```
 
 ---
@@ -637,7 +643,7 @@ To prevent bundling `axe-core` into your production build (which would bloat bun
 
 Add the following initialization block to your application's entry file (`src/main.tsx` or `src/index.tsx`):
 
-```tsx
+```js
 // src/main.tsx (or src/index.tsx)
 import React from 'react';
 import ReactDOM from 'react-dom/client';
@@ -699,9 +705,9 @@ Once initialized, start your local development server (`npm start` or `npm run d
 
 When you navigate around your app, open modals, or update state, `@axe-core/react` automatically re-runs the audit in the background and prints grouped, color-coded warnings detailing:
 
-* **Impact Level:** `minor`, `moderate`, `serious`, or `critical`.
-* **DOM Target:** Exact CSS selector pointing to the offending element.
-* **Help Link:** A direct URL to Deque University documentation explaining *why* it failed and *how* to fix it.
+- **Impact Level:** `minor`, `moderate`, `serious`, or `critical`.
+- **DOM Target:** Exact CSS selector pointing to the offending element.
+- **Help Link:** A direct URL to Deque University documentation explaining _why_ it failed and _how_ to fix it.
 
 ---
 
@@ -714,20 +720,19 @@ You can customize the third argument (`config`) passed to `axe()` to target spec
 const config = {
   // Only evaluate against WCAG 2.1 Level AA rules
   runOnly: {
-    type: 'tag',
-    values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
+    type: "tag",
+    values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
   },
   rules: [
     {
       // Enforce strict image alt text checks
-      id: 'image-alt',
+      id: "image-alt",
       enabled: true,
     },
   ],
 };
 
 axe(React, reactDom, 1000, config);
-
 ```
 
 ---

@@ -70,7 +70,7 @@ Example:
 
 # Modal Manager Context
 
-```tsx
+```js
 import { createContext, useContext, useState } from "react";
 
 interface ModalConfig {
@@ -94,7 +94,7 @@ export const useModal = () => useContext(ModalContext);
 
 # Priority Queue Logic
 
-```tsx
+```js
 export function ModalProvider({ children }: { children: React.ReactNode }) {
   const [queue, setQueue] = useState<ModalConfig[]>([]);
 
@@ -139,7 +139,7 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
 
 # Usage
 
-```tsx
+```js
 const { showModal } = useModal();
 
 showModal({
@@ -305,7 +305,7 @@ showModal({
 
 Always render modals through a portal.
 
-```tsx
+```js
 return createPortal(<Modal />, document.body);
 ```
 
@@ -319,7 +319,7 @@ Benefits:
 
 # Accessibility
 
-```tsx
+```js
 <div
   role="dialog"
   aria-modal="true"
@@ -340,7 +340,7 @@ Support:
 
 # Production-Level Modal Manager API
 
-```tsx
+```js
 showModal({
   id: "security-alert",
 
@@ -439,7 +439,7 @@ To make this architecture fully production-ready, here are a few critical enhanc
 
 In your initial `ModalProvider` example:
 
-```tsx
+```js
 const closeModal = () => {
   setQueue((prev) => {
     const [current, ...remaining] = prev;
@@ -453,7 +453,7 @@ Setting state (`setActiveModal`) inside a functional update of another state var
 
 **Solution:** Use **Derived State**. You don't need a separate `activeModal` state variable at all. The currently visible modal is simply the head of the queue (`queue[0]`).
 
-```tsx
+```js
 export function ModalProvider({ children }: { children: React.ReactNode }) {
   const [queue, setQueue] = useState<ModalConfig[]>([]);
 
@@ -574,13 +574,13 @@ export class MaxHeap<T extends { priority: number }> {
 When a high-priority modal preempts a lower-priority modal (e.g., `Session Expired` interrupts `Survey Modal`), how should the UX react?
 
 1. **Preemption (Replace Mode):** The lower-priority modal remains cached in the queue behind the scene. When the critical modal is closed, the lower-priority modal automatically reappears.
-2. **Stacking Mode (Backdrop Overlay):** Sometimes critical alerts must render *on top of* the existing modal without unmounting it (e.g., a "Unsaved Changes" dialog over a multi-step form modal).
+2. **Stacking Mode (Backdrop Overlay):** Sometimes critical alerts must render _on top of_ the existing modal without unmounting it (e.g., a "Unsaved Changes" dialog over a multi-step form modal).
 
 ### Stacking Support via Z-Index Layers
 
 To support stacking without destroying lower-priority DOM state:
 
-```tsx
+```js
 // Render the active modal, but allow visual stacking via z-index
 {
   queue.map((modal, index) => {
@@ -611,7 +611,7 @@ An enterprise modal manager **must** satisfy WAI-ARIA standards:
 - **Focus Trap:** Tabbing inside the modal must loop through focusable elements and not bleed into the background document.
 - **Scroll Locking:** Disable `document.body` scrolling when at least one modal is active.
 
-```tsx
+```js
 function ModalWrapper({
   modal,
   onClose,

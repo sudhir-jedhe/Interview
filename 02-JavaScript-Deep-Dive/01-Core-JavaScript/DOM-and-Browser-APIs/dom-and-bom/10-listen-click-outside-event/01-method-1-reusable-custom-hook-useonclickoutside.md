@@ -4,7 +4,7 @@
 
 This is the industry-standard approach. It attaches event listeners to the `document` for both `mousedown` and `touchstart` events.
 
-```tsx
+```js
 import { useEffect, RefObject } from "react";
 
 type EventType = MouseEvent | TouchEvent;
@@ -40,11 +40,11 @@ export function useOnClickOutside<T extends HTMLElement = HTMLElement>(
     };
   }, [ref, handler]);
 }
-````
+```
 
 #### Usage Example: Modal or Dropdown
 
-```tsx
+```js
 import React, { useRef, useState } from "react";
 import { useOnClickOutside } from "./useOnClickOutside";
 
@@ -71,4 +71,3 @@ export const Dropdown: React.FC = () => {
 ```
 
 ---
-

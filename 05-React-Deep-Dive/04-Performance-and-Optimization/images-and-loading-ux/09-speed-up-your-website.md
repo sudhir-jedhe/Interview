@@ -122,12 +122,12 @@ Reducing the initial JavaScript payload sent to the browser is the single fastes
 
 Never load your entire application code in one single bundle. Use `React.lazy` and `Suspense` to load page views dynamically as users navigate.
 
-```tsx
-import React, { Suspense, lazy } from 'react';
+```js
+import React, { Suspense, lazy } from "react";
 
 // Lazy load heavy page chunks
-const Dashboard = lazy(() => import('./pages/Dashboard'));
-const Settings = lazy(() => import('./pages/Settings'));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Settings = lazy(() => import("./pages/Settings"));
 
 function App() {
   return (
@@ -139,21 +139,19 @@ function App() {
     </Suspense>
   );
 }
-
 ```
 
 #### B. Dynamic Imports for Heavy Libraries
 
 If your app uses heavy libraries like rich text editors, PDF generators, or charting tools (`Chart.js`, `Monaco Editor`), import them dynamically on demand (e.g., when a button is clicked or a modal opens).
 
-```tsx
+```js
 const handleExportPDF = async () => {
   // Load pdf-lib only when the user clicks Export
-  const { PDFDocument } = await import('pdf-lib');
+  const { PDFDocument } = await import("pdf-lib");
   const pdfDoc = await PDFDocument.create();
   // ...generate PDF
 };
-
 ```
 
 #### C. Tree-Shaking & Bundle Analysis
@@ -172,10 +170,10 @@ Rendering hundreds or thousands of DOM nodes simultaneously freezes the main thr
 
 #### Virtualized Lists with `@tanstack/react-virtual`
 
-Mount *only* the DOM elements currently visible in the viewport.
+Mount _only_ the DOM elements currently visible in the viewport.
 
-```tsx
-import { useVirtualizer } from '@tanstack/react-virtual';
+```js
+import { useVirtualizer } from "@tanstack/react-virtual";
 
 function HugeList({ items }) {
   const parentRef = React.useRef();
@@ -187,13 +185,18 @@ function HugeList({ items }) {
   });
 
   return (
-    <div ref={parentRef} style={{ height: `400px`, overflow: 'auto' }}>
-      <div style={{ height: `${rowVirtualizer.getTotalSize()}px`, position: 'relative' }}>
+    <div ref={parentRef} style={{ height: `400px`, overflow: "auto" }}>
+      <div
+        style={{
+          height: `${rowVirtualizer.getTotalSize()}px`,
+          position: "relative",
+        }}
+      >
         {rowVirtualizer.getVirtualItems().map((virtualItem) => (
           <div
             key={virtualItem.key}
             style={{
-              position: 'absolute',
+              position: "absolute",
               top: 0,
               left: 0,
               transform: `translateY(${virtualItem.start}px)`,
@@ -206,7 +209,6 @@ function HugeList({ items }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -219,7 +221,7 @@ Unnecessary component re-renders waste CPU cycles.
 
 Wrap pure presentation components in `React.memo` to skip rendering when props haven't changed. Combine with `useCallback` to prevent function reference recreation.
 
-```tsx
+```js
 const ExpenseRow = React.memo(({ item, onDelete }) => {
   return (
     <div>
@@ -239,24 +241,23 @@ function ExpenseList() {
     <ExpenseRow key={item.id} item={item} onDelete={handleDelete} />
   ));
 }
-
 ```
 
 #### B. React 18 Concurrent Features (`useDeferredValue` / `useTransition`)
 
 Keep inputs and typing interactions responsive while deferring heavy filter/render updates.
 
-```tsx
+```js
 function SearchDashboard({ data }) {
-  const [query, setQuery] = useState('');
-  
+  const [query, setQuery] = useState("");
+
   // High priority: text input updates immediately
   // Low priority: defer filtering array until main thread is free
   const deferredQuery = useDeferredValue(query);
 
   const filteredData = useMemo(
     () => data.filter((item) => item.includes(deferredQuery)),
-    [data, deferredQuery]
+    [data, deferredQuery],
   );
 
   return (
@@ -266,7 +267,6 @@ function SearchDashboard({ data }) {
     </>
   );
 }
-
 ```
 
 ---
@@ -284,13 +284,13 @@ Do not fetch API data into `useEffect` + `useState` or store server responses in
 
 Push state as close as possible to the component that actually uses it, avoiding state lifting when not necessary.
 
-```tsx
+```js
 // BAD: Typing in input causes the whole page to re-render
 function Page() {
   const [text, setText] = useState("");
   return (
     <div>
-      <input value={text} onChange={e => setText(e.target.value)} />
+      <input value={text} onChange={(e) => setText(e.target.value)} />
       <HeavyChart />
     </div>
   );
@@ -299,7 +299,7 @@ function Page() {
 // GOOD: Localized state isolates re-renders
 function SearchInput() {
   const [text, setText] = useState("");
-  return <input value={text} onChange={e => setText(e.target.value)} />;
+  return <input value={text} onChange={(e) => setText(e.target.value)} />;
 }
 
 function Page() {
@@ -310,7 +310,6 @@ function Page() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -325,7 +324,7 @@ function Page() {
 
 ### Checklist Summary for Profiling
 
-1. **Profile First:** Install the **React Developer Tools** extension, enable *"Highlight updates when components render"*, and record performance traces in the **Profiler** tab to pinpoint exact bottlenecks before optimizing.
+1. **Profile First:** Install the **React Developer Tools** extension, enable _"Highlight updates when components render"_, and record performance traces in the **Profiler** tab to pinpoint exact bottlenecks before optimizing.
 2. **Measure Core Web Vitals:** Run Google Lighthouse or PageSpeed Insights to measure LCP, INP (Interaction to Next Paint), and CLS.
 
 ### **11. Web Workers & Off-Main-Thread Processing**

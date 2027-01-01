@@ -8,7 +8,7 @@ This pattern allows you to share stateful behavior or logic between components w
 
 Instead of hardcoding what a component renders, the component exposes its internal state by calling a render prop function:
 
-```tsx
+```js
 interface MousePosition {
   x: number;
   y: number;
@@ -38,9 +38,9 @@ function MouseTracker({ render }: MouseTrackerProps) {
 
 ### Usage
 
-The consuming component decides *how* to render that position data:
+The consuming component decides _how_ to render that position data:
 
-```tsx
+```js
 export function App() {
   return (
     <div>
@@ -49,14 +49,16 @@ export function App() {
       <MouseTracker
         render={({ x, y }) => (
           <p>
-            The mouse position is <strong>({x}, {y})</strong>
+            The mouse position is{" "}
+            <strong>
+              ({x}, {y})
+            </strong>
           </p>
         )}
       />
     </div>
   );
 }
-
 ```
 
 ---
@@ -65,7 +67,7 @@ export function App() {
 
 It is common practice to pass the render function as the `children` prop instead of a named `render` prop. This leads to cleaner JSX syntax:
 
-```tsx
+```js
 interface ToggleProps {
   children: (data: { on: boolean; toggle: () => void }) => React.ReactNode;
 }
@@ -126,7 +128,7 @@ Here is a side-by-side comparison of sharing logic (a window resize listener tra
 
 The component holds state and side effects, then calls a `children` or `render` function to expose the data to the JSX tree:
 
-```tsx
+```js
 // WindowSize.tsx (Render Prop)
 import React, { useState, useEffect } from 'react';
 
@@ -166,7 +168,7 @@ The custom hook encapsulates the same state and side effect, returning the data 
 
 ```typescript
 // useWindowSize.ts (Custom Hook)
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 interface WindowSizeData {
   width: number;
@@ -184,13 +186,12 @@ export function useWindowSize(): WindowSizeData {
       setSize({ width: window.innerWidth, height: window.innerHeight });
     };
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return size;
 }
-
 ```
 
 ---
@@ -201,55 +202,53 @@ export function useWindowSize(): WindowSizeData {
 
 The UI component wraps its JSX in the Render Prop component and receives coordinates via a function parameter:
 
-```tsx
+```js
 // Header.tsx (Render Prop Usage)
-import React from 'react';
-import { WindowSize } from './WindowSize';
+import React from "react";
+import { WindowSize } from "./WindowSize";
 
 export function Header() {
   return (
-    <header style={{ padding: '16px', background: '#f8fafc' }}>
+    <header style={{ padding: "16px", background: "#f8fafc" }}>
       <h1>Site Header</h1>
-      
+
       {/* JSX callback nesting required */}
       <WindowSize>
         {({ width }) => (
           <p>
-            Current Layout Mode:{' '}
-            <strong>{width < 768 ? 'Mobile Drawer' : 'Desktop Navbar'}</strong>
+            Current Layout Mode:{" "}
+            <strong>{width < 768 ? "Mobile Drawer" : "Desktop Navbar"}</strong>
           </p>
         )}
       </WindowSize>
     </header>
   );
 }
-
 ```
 
 ### Consuming the Custom Hook
 
 The UI component invokes the hook at the top level and uses the variables directly anywhere in its body:
 
-```tsx
+```js
 // Header.tsx (Custom Hook Usage)
-import React from 'react';
-import { useWindowSize } from './useWindowSize';
+import React from "react";
+import { useWindowSize } from "./useWindowSize";
 
 export function Header() {
   // Direct variable assignment at the top of the component
   const { width } = useWindowSize();
 
   return (
-    <header style={{ padding: '16px', background: '#f8fafc' }}>
+    <header style={{ padding: "16px", background: "#f8fafc" }}>
       <h1>Site Header</h1>
       <p>
-        Current Layout Mode:{' '}
-        <strong>{width < 768 ? 'Mobile Drawer' : 'Desktop Navbar'}</strong>
+        Current Layout Mode:{" "}
+        <strong>{width < 768 ? "Mobile Drawer" : "Desktop Navbar"}</strong>
       </p>
     </header>
   );
 }
-
 ```
 
 ---
@@ -260,7 +259,7 @@ export function Header() {
 | --------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
 | **Component Hierarchy**     | Introduces wrapper components in the React DevTools tree.                            | Adds **zero extra nodes** to the virtual DOM tree.                                              |
 | **Nesting & Readable Code** | Combining 3+ logic providers leads to **"callback hell"** inside JSX.                | Multiple hooks run flat sequentially inside the function body.                                  |
-| **Scope Availability**      | Exposed state is only accessible *inside* the render callback function.              | Exposed state is accessible anywhere in the component (handlers, effects, conditional renders). |
+| **Scope Availability**      | Exposed state is only accessible _inside_ the render callback function.              | Exposed state is accessible anywhere in the component (handlers, effects, conditional renders). |
 | **TypeScript Support**      | Requires typing function props and children generics.                                | Inferred or standard function return typing.                                                    |
 | **Performance Overhead**    | Inline JSX functions inside render props are re-instantiated on every parent render. | Stable variable references across renders.                                                      |
 
@@ -272,7 +271,7 @@ Notice how nesting multiple logic features (e.g., screen size + user auth + scro
 
 ### Render Props (Nested "Pyramid of Doom")
 
-```tsx
+```js
 <WindowSize>
   {({ width }) => (
     <UserSession>
@@ -290,12 +289,11 @@ Notice how nesting multiple logic features (e.g., screen size + user auth + scro
     </UserSession>
   )}
 </WindowSize>
-
 ```
 
 ### Custom Hooks (Flat & Clean)
 
-```tsx
+```js
 const { width } = useWindowSize();
 const { user } = useUserSession();
 const { scrollY } = useScrollPosition();
@@ -307,12 +305,11 @@ return (
     <p>Scroll: {scrollY}</p>
   </div>
 );
-
 ```
 
 ---
 
 ## Verdict
 
-* **Custom Hooks** are the universal standard for sharing stateful/effectful logic in modern React. They keep JSX flat and expose data directly to your component scope.
-* **Render Props** are reserved primarily for component frameworks or virtualization libraries (e.g., TanStack Virtual, React Window) where a parent component controls layout or rendering slots and needs you to supply custom item templates.
+- **Custom Hooks** are the universal standard for sharing stateful/effectful logic in modern React. They keep JSX flat and expose data directly to your component scope.
+- **Render Props** are reserved primarily for component frameworks or virtualization libraries (e.g., TanStack Virtual, React Window) where a parent component controls layout or rendering slots and needs you to supply custom item templates.

@@ -194,7 +194,7 @@ This is identity/value comparison, **not deep comparison of objects**.
 
 Consider a real-world subscription example.
 
-```jsx
+```js
 function UserProfile({ userId }) {
   useEffect(() => {
     console.log("Subscribe:", userId);
@@ -237,7 +237,7 @@ This is called the effect's **cleanup and re-synchronization cycle**.
 
 Incorrect:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -249,11 +249,7 @@ function Counter() {
     return () => clearInterval(timer);
   }, []);
 
-  return (
-    <button onClick={() => setCount(c => c + 1)}>
-      Increment
-    </button>
-  );
+  return <button onClick={() => setCount((c) => c + 1)}>Increment</button>;
 }
 ```
 
@@ -278,7 +274,7 @@ Another solution, when you only need to update state based on its previous value
 ```javascript
 useEffect(() => {
   const timer = setInterval(() => {
-    setCount(prev => prev + 1);
+    setCount((prev) => prev + 1);
   }, 1000);
 
   return () => clearInterval(timer);
@@ -308,7 +304,7 @@ Every render creates a new object reference. Therefore, React considers `filters
 ```javascript
 useEffect(() => {
   const filters = {
-    category: selectedCategory
+    category: selectedCategory,
   };
 
   fetchProducts(filters);
@@ -321,7 +317,7 @@ This is often simpler than using `useMemo` just to stabilize an object.
 
 Consider:
 
-```jsx
+```js
 function Example() {
   const [count, setCount] = useState(0);
 
@@ -364,7 +360,7 @@ Use the `react-hooks/exhaustive-deps` ESLint rule to detect missing dependencies
 
 Suppose a product page fetches products whenever the selected category changes.
 
-```jsx
+```js
 function ProductList({ category }) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -376,10 +372,9 @@ function ProductList({ category }) {
       try {
         setLoading(true);
 
-        const response = await fetch(
-          `/api/products?category=${category}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/products?category=${category}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Failed to fetch products");
@@ -409,7 +404,7 @@ function ProductList({ category }) {
 
   return (
     <ul>
-      {products.map(product => (
+      {products.map((product) => (
         <li key={product.id}>{product.name}</li>
       ))}
     </ul>

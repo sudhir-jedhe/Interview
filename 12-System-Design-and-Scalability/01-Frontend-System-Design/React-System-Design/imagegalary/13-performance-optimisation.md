@@ -2,7 +2,7 @@
 
 ### Use React.memo
 
-```jsx
+```js
 const ImageCard =
   React.memo(
     function ImageCard() {
@@ -23,4 +23,3 @@ react-virtualized
 Render only visible items.
 
 ---
-

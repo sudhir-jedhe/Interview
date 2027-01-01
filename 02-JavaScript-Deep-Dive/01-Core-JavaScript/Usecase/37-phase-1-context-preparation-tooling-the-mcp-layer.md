@@ -36,9 +36,9 @@ Before writing a single line of code, establish rigid boundaries so the AI opera
 
 Document architectural invariants in a markdown file at your project root:
 
-- *State Management:* "Enforce Single Source of Truth (Single Record Principle). Derivative values must be computed/derived, never duplicated in state."
-- *Styling Units:* "Strictly ban absolute pixel units (`px`) for layout, paddings, and font sizes. Require relative units (`rem`, `em`, `ch`, `%`, `vh/vw`, or design system scale classes)."
-- *Interface First:* "Always draft TypeScript interface contracts for props, state, and API models before generating implementation logic."
+- _State Management:_ "Enforce Single Source of Truth (Single Record Principle). Derivative values must be computed/derived, never duplicated in state."
+- _Styling Units:_ "Strictly ban absolute pixel units (`px`) for layout, paddings, and font sizes. Require relative units (`rem`, `em`, `ch`, `%`, `vh/vw`, or design system scale classes)."
+- _Interface First:_ "Always draft TypeScript interface contracts for props, state, and API models before generating implementation logic."
 
 ---
 
@@ -125,7 +125,7 @@ Prevent AI hallucination of non-existent packages or deprecated methods:
 
 1. **Plan & Token Pull:** Fetch Figma tokens via MCP + generate pure TypeScript interface contracts.
 2. **Review Contract:** Ensure compliance with relative units, Single Record state rules, and global config setup.
-3. **Generate Component:** Let the AI write code conforming *only* to the interface.
+3. **Generate Component:** Let the AI write code conforming _only_ to the interface.
 4. **Automated Verification:** Run `tsc` $\rightarrow$ `linter` $\rightarrow$ `tests`. Iterate on error outputs automatically.
 
 How do I set up a production .cursorrules file enforcing TypeScript contracts, relative units, and single record state?
@@ -173,7 +173,7 @@ const [userState, setUserState] = useState<AsyncState<User>>({ status: 'idle' })
 
 ### Programming to Interfaces
 
-- **Contract-First Development:** Define pure TypeScript `type` or `interface` contracts *before* implementing component logic or functions.
+- **Contract-First Development:** Define pure TypeScript `type` or `interface` contracts _before_ implementing component logic or functions.
 - **No Explicit `any` or Loose Casts:** Strictly prohibit `any`. Use `unknown` with type guards or generics if the type is dynamic.
 - **Exported Contracts:** Place shared models and API contracts in dedicated file modules (`*.types.ts` or `types/`).
 
@@ -242,7 +242,7 @@ Before outputting code, verify that:
 4. [ ] Animations use `transform` / `opacity` only (no layout reflows).
 5. [ ] No magic strings/numbers exist outside design tokens or global configs.
 
-```jsx
+```js
 
 ---
 
@@ -436,7 +436,7 @@ npm run verify:ai
 
 - **If Exit Code 0:** The code is completely verified by static analysis and tests. Proceed to commit.
 - **If Exit Code 1:** Open `ai-errors.log`, copy the generated text, and paste it back into your AI prompt:
-  > *"The verification loop failed. Here is `ai-errors.log`. Fix these errors."*
+  > _"The verification loop failed. Here is `ai-errors.log`. Fix these errors."_
 
 How do I hook this script into a Git pre-commit hook using Husky to prevent bad AI code from reaching main?
 
@@ -476,7 +476,7 @@ This will:
 
 ## Step 3: Configure `lint-staged` in `package.json`
 
-Running tests and type-checks on the *entire* codebase during every commit can slow down your workflow. Using `lint-staged` ensures the verification loop runs fast by targeting **only the files staged for commit**.
+Running tests and type-checks on the _entire_ codebase during every commit can slow down your workflow. Using `lint-staged` ensures the verification loop runs fast by targeting **only the files staged for commit**.
 
 Add the `lint-staged` configuration to your `package.json`:
 

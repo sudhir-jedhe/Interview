@@ -2,9 +2,9 @@ Combining `clsx`, `tailwind-merge`, and `class-variance-authority` (CVA) is the 
 
 Here is how each tool works in the stack:
 
-* **`clsx`**: Handles conditional logic (`isActive && "bg-blue-500"`).
-* **`tailwind-merge` (`twMerge`)**: Resolves Tailwind class conflicts intelligently (e.g., ensuring `p-4` properly overrides `p-2` instead of causing CSS cascade collisions).
-* **`cva`**: Provides a type-safe API to define variants, compound variants, and default states.
+- **`clsx`**: Handles conditional logic (`isActive && "bg-blue-500"`).
+- **`tailwind-merge` (`twMerge`)**: Resolves Tailwind class conflicts intelligently (e.g., ensuring `p-4` properly overrides `p-2` instead of causing CSS cascade collisions).
+- **`cva`**: Provides a type-safe API to define variants, compound variants, and default states.
 
 ---
 
@@ -32,7 +32,6 @@ import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
 ```
 
 ---
@@ -41,7 +40,7 @@ export function cn(...inputs: ClassValue[]) {
 
 Define your base styles, variants (e.g., `variant`, `size`), compound variants (variant combinations that need specific styling), and defaults:
 
-```tsx
+```js
 // components/ui/Button.tsx
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -124,7 +123,7 @@ Button.displayName = "Button";
 
 Because `cn()` merges classes through `tailwind-merge`, consuming code can pass conflicting utilities via `className` and reliably override variant defaults without specificity bugs:
 
-```tsx
+```js
 // Example Usage
 import { Button } from "@/components/ui/Button";
 
@@ -154,7 +153,7 @@ export function ComponentDemo() {
         variant="primary"
         className={cn(
           "shadow-lg",
-          false && "opacity-0" // Safely filtered out by clsx
+          false && "opacity-0", // Safely filtered out by clsx
         )}
       >
         Dynamic Button
@@ -162,15 +161,14 @@ export function ComponentDemo() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Why the Stack Matters
 
-| Problem              | Standard Template Strings (``btn ${variant}``)                                                           | With `clsx` + `twMerge` + `cva`                   |
-| -------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Problem              | Standard Template Strings (`btn ${variant}`)                                                             | With `clsx` + `twMerge` + `cva`                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | **Class Conflicts**  | `px-4` and consumer's `px-8` both stay in `class=""`; CSS cascade order determines winner unpredictably. | `tailwind-merge` drops `px-4` and applies `px-8`. |
 | **Conditionals**     | Messy nested ternary chains or `undefined` / `false` strings output into DOM.                            | `clsx` strips falsy values cleanly.               |
 | **TypeScript Types** | Requires manually syncing `type Variant = "primary"                                                      | "secondary"` with CSS strings.                    | `VariantProps<typeof ...>` automatically infers strict types directly from configuration. |

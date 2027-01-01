@@ -6,7 +6,7 @@ For **Senior React / MERN interviews**, API handling is usually discussed in **3
 3. Caching
 ```
 
-***
+---
 
 # 1. API Validation
 
@@ -20,81 +20,57 @@ Using React Hook Form + Zod
 npm install react-hook-form zod
 ```
 
-```jsx
+```js
 import { z } from "zod";
 
 const loginSchema = z.object({
-  email: z
-    .string()
-    .email("Invalid email"),
+  email: z.string().email("Invalid email"),
 
-  password: z
-    .string()
-    .min(8)
+  password: z.string().min(8),
 });
 ```
 
-***
+---
 
 ## Validate Before API Call
 
-```jsx
-const handleSubmit =
-  async values => {
+```js
+const handleSubmit = async (values) => {
+  const result = loginSchema.safeParse(values);
 
-    const result =
-      loginSchema.safeParse(
-        values
-      );
+  if (!result.success) {
+    return;
+  }
 
-    if (!result.success) {
-
-      return;
-    }
-
-    await loginApi(values);
-  };
+  await loginApi(values);
+};
 ```
 
-***
+---
 
 ## Backend Validation
 
 Express + Joi
 
 ```js
-const Joi =
-  require("joi");
+const Joi = require("joi");
 
-const schema =
-  Joi.object({
-    email:
-      Joi.string()
-        .email()
-        .required(),
+const schema = Joi.object({
+  email: Joi.string().email().required(),
 
-    password:
-      Joi.string()
-        .min(8)
-        .required()
-  });
+  password: Joi.string().min(8).required(),
+});
 
-const {
-  error
-} =
-  schema.validate(req.body);
+const { error } = schema.validate(req.body);
 
 if (error) {
-
-  return res.status(400)
-    .json({
-      message:
-        error.details[0].message
-    });
+  return res.status(400).json({
+    message: error.details[0].message,
+  });
 }
 ```
 
-***
+---
 
 # 2. API Error Handling
 
@@ -108,142 +84,94 @@ Network Errors
 Timeouts
 ```
 
-***
+---
 
 ## Axios Instance
 
-```jsx
-import axios
-  from "axios";
+```js
+import axios from "axios";
 
-const api =
-  axios.create({
-    baseURL:
-      "/api",
-    timeout: 10000
-  });
+const api = axios.create({
+  baseURL: "/api",
+  timeout: 10000,
+});
 ```
 
-***
+---
 
 ## Request Interceptor
 
-```jsx
-api.interceptors.request.use(
-  config => {
+```js
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
 
-    const token =
-      localStorage.getItem(
-        "token"
-      );
-
-    if (token) {
-
-      config.headers.Authorization =
-        `Bearer ${token}`;
-    }
-
-    return config;
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
   }
-);
+
+  return config;
+});
 ```
 
-***
+---
 
 ## Response Interceptor
 
-```jsx
+```js
 api.interceptors.response.use(
-  response => response,
+  (response) => response,
 
-  error => {
-
-    if (
-      error.response?.status ===
-      401
-    ) {
-
+  (error) => {
+    if (error.response?.status === 401) {
       logout();
     }
 
-    return Promise.reject(
-      error
-    );
-  }
+    return Promise.reject(error);
+  },
 );
 ```
 
-***
+---
 
 # Centralized Error Helper
 
-```jsx
-export function getErrorMessage(
-  error
-) {
-
-  if (
-    error.response
-  ) {
-
-    return (
-      error.response.data
-        ?.message ||
-      "Server Error"
-    );
+```js
+export function getErrorMessage(error) {
+  if (error.response) {
+    return error.response.data?.message || "Server Error";
   }
 
-  if (
-    error.request
-  ) {
-
-    return (
-      "Network Error"
-    );
+  if (error.request) {
+    return "Network Error";
   }
 
-  return (
-    "Unexpected Error"
-  );
+  return "Unexpected Error";
 }
 ```
 
 Usage:
 
-```jsx
+```js
 try {
-
-  await api.get(
-    "/users"
-  );
-
+  await api.get("/users");
 } catch (error) {
-
-  toast.error(
-    getErrorMessage(
-      error
-    )
-  );
+  toast.error(getErrorMessage(error));
 }
 ```
 
-***
+---
 
 # Error UI States
 
-```jsx
-if (loading)
-  return <Spinner />;
+```js
+if (loading) return <Spinner />;
 
-if (error)
-  return (
-    <ErrorState />
-  );
+if (error) return <ErrorState />;
 
 return <Data />;
 ```
 
-***
+---
 
 # 3. API Caching
 
@@ -255,7 +183,7 @@ Loading Time
 Network Cost
 ```
 
-***
+---
 
 # React Query Cache
 
@@ -263,24 +191,17 @@ Network Cost
 npm install @tanstack/react-query
 ```
 
-***
+---
 
 ## Fetch Users
 
-```jsx
-const {
-  data,
-  isLoading
-} = useQuery({
-  queryKey: [
-    "users"
-  ],
+```js
+const { data, isLoading } = useQuery({
+  queryKey: ["users"],
 
-  queryFn:
-    fetchUsers,
+  queryFn: fetchUsers,
 
-  staleTime:
-    5 * 60 * 1000
+  staleTime: 5 * 60 * 1000,
 });
 ```
 
@@ -294,7 +215,7 @@ No Refetch
 Use Cache
 ```
 
-***
+---
 
 ## Cache Flow
 
@@ -310,46 +231,37 @@ Second Request
 Read Cache
 ```
 
-***
+---
 
 ## Invalidate Cache
 
 After create/update/delete.
 
-```jsx
-const queryClient =
-  useQueryClient();
+```js
+const queryClient = useQueryClient();
 
 queryClient.invalidateQueries({
-  queryKey: [
-    "users"
-  ]
+  queryKey: ["users"],
 });
 ```
 
-***
+---
 
 # Mutation Example
 
-```jsx
-const mutation =
-  useMutation({
-    mutationFn:
-      createUser,
+```js
+const mutation = useMutation({
+  mutationFn: createUser,
 
-    onSuccess:
-      () => {
-
-        queryClient.invalidateQueries({
-          queryKey:
-            ["users"]
-        });
-
-      }
-  });
+  onSuccess: () => {
+    queryClient.invalidateQueries({
+      queryKey: ["users"],
+    });
+  },
+});
 ```
 
-***
+---
 
 # Cache Strategies
 
@@ -361,7 +273,7 @@ Use Cache
 API If Missing
 ```
 
-***
+---
 
 ### Network First
 
@@ -371,7 +283,7 @@ API
 Cache Fallback
 ```
 
-***
+---
 
 ### Stale While Revalidate
 
@@ -385,51 +297,31 @@ Background Refetch
 Update UI
 ```
 
-***
+---
 
 # Production Example
 
-```jsx
+```js
 function UsersList() {
+  const { data, error, isLoading } = useQuery({
+    queryKey: ["users"],
 
-  const {
-    data,
-    error,
-    isLoading
-  } = useQuery({
-    queryKey: [
-      "users"
-    ],
+    queryFn: () => api.get("/users"),
 
-    queryFn:
-      () =>
-        api.get(
-          "/users"
-        ),
+    staleTime: 300000,
 
-    staleTime:
-      300000,
-
-    retry: 3
+    retry: 3,
   });
 
-  if (isLoading)
-    return <Loader />;
+  if (isLoading) return <Loader />;
 
-  if (error)
-    return (
-      <ErrorPage />
-    );
+  if (error) return <ErrorPage />;
 
-  return (
-    <Users
-      users={data}
-    />
-  );
+  return <Users users={data} />;
 }
 ```
 
-***
+---
 
 # Interview Answer
 
@@ -526,68 +418,47 @@ Your React/MERN profile references API integration, JWT authentication, Axios, a
 npm install joi
 ```
 
-***
+---
 
 ## Validation Schema
 
 ```js
 const Joi = require("joi");
 
-const createUserSchema =
-  Joi.object({
-    name: Joi.string()
-      .min(3)
-      .max(50)
-      .required(),
+const createUserSchema = Joi.object({
+  name: Joi.string().min(3).max(50).required(),
 
-    email: Joi.string()
-      .email()
-      .required(),
+  email: Joi.string().email().required(),
 
-    age: Joi.number()
-      .min(18)
-      .required()
-  });
+  age: Joi.number().min(18).required(),
+});
 ```
 
-***
+---
 
 ## Express Route
 
 ```js
-app.post(
-  "/users",
-  async (req, res) => {
+app.post("/users", async (req, res) => {
+  const { error } = createUserSchema.validate(req.body);
 
-    const {
-      error
-    } = createUserSchema.validate(
-      req.body
-    );
-
-    if (error) {
-
-      return res.status(400).json({
-        success: false,
-        message:
-          error.details[0].message
-      });
-    }
-
-    const user =
-      await User.create(
-        req.body
-      );
-
-    return res.status(201).json({
-      success: true,
-      data: user
+  if (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.details[0].message,
     });
   }
-);
+
+  const user = await User.create(req.body);
+
+  return res.status(201).json({
+    success: true,
+    data: user,
+  });
+});
 ```
 
-***
+---
 
 ## Invalid Request
 
@@ -607,7 +478,7 @@ Response:
 }
 ```
 
-***
+---
 
 # 2. Axios Error Interceptor for Token Expiry
 
@@ -623,84 +494,61 @@ When expired:
 Backend Returns 401
 ```
 
-***
+---
 
 ## Axios Client
 
 ```js
-import axios
-  from "axios";
+import axios from "axios";
 
-const api =
-  axios.create({
-    baseURL: "/api"
-  });
+const api = axios.create({
+  baseURL: "/api",
+});
 ```
 
-***
+---
 
 ## Response Interceptor
 
 ```js
 api.interceptors.response.use(
+  (response) => response,
 
-  response => response,
+  async (error) => {
+    const originalRequest = error.config;
 
-  async error => {
-
-    const originalRequest =
-      error.config;
-
-    if (
-      error.response?.status === 401 &&
-      !originalRequest._retry
-    ) {
-
+    if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
       try {
-
-        const response =
-          await axios.post(
-            "/auth/refresh-token",
-            {},
-            {
-              withCredentials: true
-            }
-          );
-
-        const newToken =
-          response.data.accessToken;
-
-        localStorage.setItem(
-          "token",
-          newToken
+        const response = await axios.post(
+          "/auth/refresh-token",
+          {},
+          {
+            withCredentials: true,
+          },
         );
 
-        originalRequest.headers.Authorization =
-          `Bearer ${newToken}`;
+        const newToken = response.data.accessToken;
 
-        return api(
-          originalRequest
-        );
+        localStorage.setItem("token", newToken);
 
+        originalRequest.headers.Authorization = `Bearer ${newToken}`;
+
+        return api(originalRequest);
       } catch {
-
         localStorage.clear();
 
-        window.location =
-          "/login";
+        window.location = "/login";
       }
     }
 
-    return Promise.reject(
-      error
-    );
-  }
+    return Promise.reject(error);
+  },
 );
 ```
 
-***
+---
 
 ## Flow
 
@@ -716,7 +564,7 @@ New Access Token
 Retry Original Request
 ```
 
-***
+---
 
 # 3. React Query Cache Invalidation After Mutation
 
@@ -730,16 +578,14 @@ Users Page
 
 is cached.
 
-***
+---
 
 ## Query
 
-```jsx
-const {
-  data
-} = useQuery({
+```js
+const { data } = useQuery({
   queryKey: ["users"],
-  queryFn: fetchUsers
+  queryFn: fetchUsers,
 });
 ```
 
@@ -749,63 +595,48 @@ React Query caches:
 users
 ```
 
-***
+---
 
 ## Create User Mutation
 
-```jsx
-import {
-  useMutation,
-  useQueryClient
-} from "@tanstack/react-query";
+```js
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-const queryClient =
-  useQueryClient();
+const queryClient = useQueryClient();
 
-const mutation =
-  useMutation({
+const mutation = useMutation({
+  mutationFn: createUser,
 
-    mutationFn:
-      createUser,
-
-    onSuccess: () => {
-
-      queryClient.invalidateQueries({
-        queryKey: ["users"]
-      });
-
-    }
-  });
-```
-
-***
-
-## Create User API
-
-```jsx
-const createUser =
-  async user => {
-
-    return api.post(
-      "/users",
-      user
-    );
-  };
-```
-
-***
-
-## Usage
-
-```jsx
-mutation.mutate({
-  name: "Sudhir",
-  email:
-    "sudhir@test.com"
+  onSuccess: () => {
+    queryClient.invalidateQueries({
+      queryKey: ["users"],
+    });
+  },
 });
 ```
 
-***
+---
+
+## Create User API
+
+```js
+const createUser = async (user) => {
+  return api.post("/users", user);
+};
+```
+
+---
+
+## Usage
+
+```js
+mutation.mutate({
+  name: "Sudhir",
+  email: "sudhir@test.com",
+});
+```
+
+---
 
 ## What Happens?
 
@@ -821,92 +652,67 @@ Refetch Users
 UI Updated
 ```
 
-***
+---
 
 # Update Mutation
 
-```jsx
-const updateMutation =
-  useMutation({
+```js
+const updateMutation = useMutation({
+  mutationFn: updateUser,
 
-    mutationFn:
-      updateUser,
+  onSuccess: () => {
+    queryClient.invalidateQueries({
+      queryKey: ["users"],
+    });
 
-    onSuccess: () => {
-
-      queryClient.invalidateQueries({
-        queryKey: ["users"]
-      });
-
-      queryClient.invalidateQueries({
-        queryKey: ["user-profile"]
-      });
-
-    }
-  });
+    queryClient.invalidateQueries({
+      queryKey: ["user-profile"],
+    });
+  },
+});
 ```
 
-***
+---
 
 # Delete Mutation
 
-```jsx
-const deleteMutation =
-  useMutation({
+```js
+const deleteMutation = useMutation({
+  mutationFn: deleteUser,
 
-    mutationFn:
-      deleteUser,
-
-    onSuccess: () => {
-
-      queryClient.invalidateQueries({
-        queryKey: ["users"]
-      });
-
-    }
-  });
+  onSuccess: () => {
+    queryClient.invalidateQueries({
+      queryKey: ["users"],
+    });
+  },
+});
 ```
 
-***
+---
 
 # Optimistic Update Example
 
-```jsx
-const mutation =
-  useMutation({
+```js
+const mutation = useMutation({
+  mutationFn: updateUser,
 
-    mutationFn:
-      updateUser,
+  onMutate: async (newUser) => {
+    await queryClient.cancelQueries({
+      queryKey: ["users"],
+    });
 
-    onMutate:
-      async newUser => {
+    const previous = queryClient.getQueryData(["users"]);
 
-        await queryClient.cancelQueries({
-          queryKey: ["users"]
-        });
+    queryClient.setQueryData(["users"], (old) =>
+      old.map((user) => (user.id === newUser.id ? newUser : user)),
+    );
 
-        const previous =
-          queryClient.getQueryData(
-            ["users"]
-          );
-
-        queryClient.setQueryData(
-          ["users"],
-          old =>
-            old.map(user =>
-              user.id ===
-              newUser.id
-                ? newUser
-                : user
-            )
-        );
-
-        return { previous };
-      }
-  });
+    return { previous };
+  },
+});
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -993,7 +799,7 @@ For a **Senior React Developer** interview, this is the typical structure:
 3. React Query Cache Updates
 ```
 
-***
+---
 
 # 1. Frontend Input Validation with React Hook Form
 
@@ -1003,93 +809,59 @@ For a **Senior React Developer** interview, this is the typical structure:
 npm install react-hook-form zod @hookform/resolvers
 ```
 
-***
+---
 
 ## Zod Schema
 
-```jsx
+```js
 import { z } from "zod";
 
 export const loginSchema = z.object({
-  email: z
-    .string()
-    .email("Invalid email"),
+  email: z.string().email("Invalid email"),
 
-  password: z
-    .string()
-    .min(
-      8,
-      "Password must be at least 8 characters"
-    )
+  password: z.string().min(8, "Password must be at least 8 characters"),
 });
 ```
 
-***
+---
 
 ## Login Form
 
-```jsx
+```js
 import { useForm } from "react-hook-form";
 
-import { zodResolver }
-  from "@hookform/resolvers/zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 function LoginForm() {
-
   const {
     register,
     handleSubmit,
-    formState: { errors }
+    formState: { errors },
   } = useForm({
-    resolver:
-      zodResolver(loginSchema)
+    resolver: zodResolver(loginSchema),
   });
 
-  const onSubmit =
-    data => {
-      console.log(data);
-    };
+  const onSubmit = (data) => {
+    console.log(data);
+  };
 
   return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <input placeholder="Email" {...register("email")} />
 
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-    >
+      {errors.email && <p>{errors.email.message}</p>}
 
-      <input
-        placeholder="Email"
-        {...register("email")}
-      />
+      <input type="password" placeholder="Password" {...register("password")} />
 
-      {errors.email && (
-        <p>
-          {errors.email.message}
-        </p>
-      )}
+      {errors.password && <p>{errors.password.message}</p>}
 
-      <input
-        type="password"
-        placeholder="Password"
-        {...register("password")}
-      />
-
-      {errors.password && (
-        <p>
-          {errors.password.message}
-        </p>
-      )}
-
-      <button>
-        Login
-      </button>
-
+      <button>Login</button>
     </form>
-
   );
 }
 ```
 
-***
+---
 
 ## Validation Flow
 
@@ -1105,41 +877,33 @@ Error Message
 Prevent API Call
 ```
 
-***
+---
 
 # 2. Handle API Errors Gracefully
 
 Never show raw backend errors.
 
-***
+---
 
 ## Axios Client
 
-```jsx
+```js
 import axios from "axios";
 
-const api =
-  axios.create({
-    baseURL: "/api",
-    timeout: 10000
-  });
+const api = axios.create({
+  baseURL: "/api",
+  timeout: 10000,
+});
 ```
 
-***
+---
 
 ## Central Error Handler
 
-```jsx
-export function getErrorMessage(
-  error
-) {
-
+```js
+export function getErrorMessage(error) {
   if (error.response) {
-
-    switch (
-      error.response.status
-    ) {
-
+    switch (error.response.status) {
       case 400:
         return "Invalid request";
 
@@ -1165,42 +929,29 @@ export function getErrorMessage(
 }
 ```
 
-***
+---
 
 ## API Call
 
-```jsx
-import toast
-  from "react-hot-toast";
+```js
+import toast from "react-hot-toast";
 
 try {
-
   await api.get("/users");
-
 } catch (error) {
-
-  toast.error(
-    getErrorMessage(
-      error
-    )
-  );
+  toast.error(getErrorMessage(error));
 }
 ```
 
-***
+---
 
 ## Error UI States
 
-```jsx
+```js
 function UsersPage() {
-
-  const {
-    data,
-    error,
-    isLoading
-  } = useQuery({
+  const { data, error, isLoading } = useQuery({
     queryKey: ["users"],
-    queryFn: getUsers
+    queryFn: getUsers,
   });
 
   if (isLoading) {
@@ -1208,50 +959,30 @@ function UsersPage() {
   }
 
   if (error) {
-    return (
-      <ErrorState
-        message="Unable to load users"
-      />
-    );
+    return <ErrorState message="Unable to load users" />;
   }
 
-  return (
-    <UsersList
-      users={data}
-    />
-  );
+  return <UsersList users={data} />;
 }
 ```
 
-***
+---
 
 # Retry Button Example
 
-```jsx
-function ErrorState({
-  message,
-  retry
-}) {
-
+```js
+function ErrorState({ message, retry }) {
   return (
-
     <div>
-
       <p>{message}</p>
 
-      <button
-        onClick={retry}
-      >
-        Try Again
-      </button>
-
+      <button onClick={retry}>Try Again</button>
     </div>
-
   );
 }
 ```
 
-***
+---
 
 # 3. React Query Cache Update After Mutation
 
@@ -1267,57 +998,46 @@ Cached As
 ["users"]
 ```
 
-***
+---
 
 ## Query
 
-```jsx
-const {
-  data
-} = useQuery({
+```js
+const { data } = useQuery({
   queryKey: ["users"],
-  queryFn: fetchUsers
+  queryFn: fetchUsers,
 });
 ```
 
-***
+---
 
 ## Create User Mutation
 
-```jsx
-import {
-  useMutation,
-  useQueryClient
-} from "@tanstack/react-query";
+```js
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-const queryClient =
-  useQueryClient();
+const queryClient = useQueryClient();
 
-const mutation =
-  useMutation({
+const mutation = useMutation({
+  mutationFn: createUser,
 
-    mutationFn:
-      createUser,
-
-    onSuccess: () => {
-
-      queryClient.invalidateQueries({
-        queryKey: ["users"]
-      });
-
-    }
-  });
+  onSuccess: () => {
+    queryClient.invalidateQueries({
+      queryKey: ["users"],
+    });
+  },
+});
 ```
 
-***
+---
 
 ## Create Button
 
-```jsx
+```js
 <button
   onClick={() =>
     mutation.mutate({
-      name: "Sudhir"
+      name: "Sudhir",
     })
   }
 >
@@ -1325,7 +1045,7 @@ const mutation =
 </button>
 ```
 
-***
+---
 
 ## Cache Flow
 
@@ -1341,71 +1061,45 @@ Refetch Users
 Updated UI
 ```
 
-***
+---
 
 # Optimistic Update (Senior Level)
 
 Update UI before API completes.
 
-```jsx
-const mutation =
-  useMutation({
+```js
+const mutation = useMutation({
+  mutationFn: updateUser,
 
-    mutationFn:
-      updateUser,
+  onMutate: async (newUser) => {
+    await queryClient.cancelQueries({
+      queryKey: ["users"],
+    });
 
-    onMutate:
-      async newUser => {
+    const previousUsers = queryClient.getQueryData(["users"]);
 
-        await queryClient.cancelQueries({
-          queryKey: ["users"]
-        });
+    queryClient.setQueryData(["users"], (old) =>
+      old.map((user) => (user.id === newUser.id ? newUser : user)),
+    );
 
-        const previousUsers =
-          queryClient.getQueryData([
-            "users"
-          ]);
+    return {
+      previousUsers,
+    };
+  },
 
-        queryClient.setQueryData(
-          ["users"],
-          old =>
-            old.map(user =>
-              user.id ===
-              newUser.id
-                ? newUser
-                : user
-            )
-        );
+  onError: (error, variables, context) => {
+    queryClient.setQueryData(["users"], context.previousUsers);
+  },
 
-        return {
-          previousUsers
-        };
-      },
-
-    onError:
-      (
-        error,
-        variables,
-        context
-      ) => {
-
-        queryClient.setQueryData(
-          ["users"],
-          context.previousUsers
-        );
-      },
-
-    onSettled: () => {
-
-      queryClient.invalidateQueries({
-        queryKey: ["users"]
-      });
-
-    }
-  });
+  onSettled: () => {
+    queryClient.invalidateQueries({
+      queryKey: ["users"],
+    });
+  },
+});
 ```
 
-***
+---
 
 # Senior React Interview Answer
 

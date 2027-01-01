@@ -250,7 +250,7 @@ HTTPS delivery
 
 Without CDN:
 
-```jsx
+```js
 /hero.jpg
 ```
 
@@ -265,7 +265,7 @@ Formats
 
 With image infrastructure:
 
-```jsx
+```js
 /hero.jpg
 ```
 

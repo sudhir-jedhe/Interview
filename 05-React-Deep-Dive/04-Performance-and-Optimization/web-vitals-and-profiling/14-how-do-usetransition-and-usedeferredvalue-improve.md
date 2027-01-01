@@ -14,7 +14,7 @@ Without concurrent features, all React state updates are urgent and synchronous:
 
 ```
 
-* **Result:** High INP latency (~200ms+), laggy input response, and skipped frame updates.
+- **Result:** High INP latency (~200ms+), laggy input response, and skipped frame updates.
 
 ---
 
@@ -41,11 +41,11 @@ When wrapped in `useTransition` or `useDeferredValue`, React:
 
 Use `useTransition` when you have direct access to the `setState` dispatch function.
 
-```jsx
-import { useState, useTransition } from 'react';
+```js
+import { useState, useTransition } from "react";
 
 function SearchComponent() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [filteredList, setFilteredList] = useState([]);
   const [isPending, startTransition] = useTransition();
 
@@ -70,10 +70,9 @@ function SearchComponent() {
     </div>
   );
 }
-
 ```
 
-* **Impact on INP:** The typing event completes in milliseconds, allowing the browser to paint the updated text input without waiting for the large list to calculate and render.
+- **Impact on INP:** The typing event completes in milliseconds, allowing the browser to paint the updated text input without waiting for the large list to calculate and render.
 
 ---
 
@@ -81,8 +80,8 @@ function SearchComponent() {
 
 Use `useDeferredValue` when you receive a value from a parent component or external library and do not have access to the `setState` call directly.
 
-```jsx
-import { useDeferredValue, useMemo } from 'react';
+```js
+import { useDeferredValue, useMemo } from "react";
 
 function ProductCatalog({ filterTerm }) {
   // Defers the value update until urgent rendering completes
@@ -101,10 +100,9 @@ function ProductCatalog({ filterTerm }) {
     </div>
   );
 }
-
 ```
 
-* **How it works:** When `filterTerm` changes from `"A"` to `"AB"`, `ProductCatalog` first renders immediately with `filterTerm = "AB"` but `deferredFilter = "A"`. Once that frame paints, React begins an in-memory background render where `deferredFilter` catches up to `"AB"`.
+- **How it works:** When `filterTerm` changes from `"A"` to `"AB"`, `ProductCatalog` first renders immediately with `filterTerm = "AB"` but `deferredFilter = "A"`. Once that frame paints, React begins an in-memory background render where `deferredFilter` catches up to `"AB"`.
 
 ---
 
@@ -121,5 +119,5 @@ function ProductCatalog({ filterTerm }) {
 
 ### Critical Best Practices to Prevent Optimization Bailouts
 
-* **Avoid Heavy CPU Operations Directly in Components:** `useTransition` makes React *rendering* interruptible, but it cannot interrupt a purely synchronous, blocking JavaScript calculation (like sorting a 1,000,000-item array) inside a single component. Wrap computationally heavy transforms in `useMemo` or move them to a **Web Worker**.
-* **Do Not Use for Controlled Input Values:** Never wrap the actual text input's state value in `useDeferredValue` or `startTransition`, as this creates UI input desynchronization. Only defer the *derived downstream view*.
+- **Avoid Heavy CPU Operations Directly in Components:** `useTransition` makes React _rendering_ interruptible, but it cannot interrupt a purely synchronous, blocking JavaScript calculation (like sorting a 1,000,000-item array) inside a single component. Wrap computationally heavy transforms in `useMemo` or move them to a **Web Worker**.
+- **Do Not Use for Controlled Input Values:** Never wrap the actual text input's state value in `useDeferredValue` or `startTransition`, as this creates UI input desynchronization. Only defer the _derived downstream view_.

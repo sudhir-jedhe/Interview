@@ -114,12 +114,11 @@ Avoid importing internal files from another feature directly (e.g., `import X fr
 
 ```typescript
 // features/products/index.ts
-export { ProductCard } from './components/ProductCard';
-export { useProductCatalog } from './hooks/useProductCatalog';
-export { productReducer } from './model/productSlice';
-export { productApi } from './api/productApi';
-export type { Product } from './model/productTypes';
-
+export { ProductCard } from "./components/ProductCard";
+export { useProductCatalog } from "./hooks/useProductCatalog";
+export { productReducer } from "./model/productSlice";
+export { productApi } from "./api/productApi";
+export type { Product } from "./model/productTypes";
 ```
 
 ---
@@ -132,20 +131,19 @@ Configure an HTTP client or RTK Query `fetchBaseQuery` with global interceptors 
 
 ```typescript
 // services/rtkQueryBase.ts
-import { fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { RootState } from '../app/store';
+import { fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { RootState } from "../app/store";
 
 export const baseQueryWithReauth = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_API_BASE_URL,
   prepareHeaders: (headers, { getState }) => {
     const token = (getState() as RootState).auth.token;
     if (token) {
-      headers.set('authorization', `Bearer ${token}`);
+      headers.set("authorization", `Bearer ${token}`);
     }
     return headers;
   },
 });
-
 ```
 
 ### B. Feature API Definition (`features/products/api/productApi.ts`)
@@ -154,30 +152,32 @@ Use **RTK Query** for server state management. It automatically handles caching,
 
 ```typescript
 // features/products/api/productApi.ts
-import { createApi } from '@reduxjs/toolkit/query/react';
-import { baseQueryWithReauth } from '../../../services/rtkQueryBase';
-import { Product } from '../model/productTypes';
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQueryWithReauth } from "../../../services/rtkQueryBase";
+import { Product } from "../model/productTypes";
 
 export const productApi = createApi({
-  reducerPath: 'productApi',
+  reducerPath: "productApi",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ['Products'],
+  tagTypes: ["Products"],
   endpoints: (builder) => ({
     getProducts: builder.query<Product[], { category?: string }>({
       query: (params) => ({
-        url: '/products',
+        url: "/products",
         params,
       }),
       providesTags: (result) =>
         result
-          ? [...result.map(({ id }) => ({ type: 'Products' as const, id })), 'Products']
-          : ['Products'],
+          ? [
+              ...result.map(({ id }) => ({ type: "Products" as const, id })),
+              "Products",
+            ]
+          : ["Products"],
     }),
   }),
 });
 
 export const { useGetProductsQuery } = productApi;
-
 ```
 
 ### C. Redux Slice for Client State (`features/products/model/productSlice.ts`)
@@ -186,21 +186,21 @@ Use Redux Toolkit slices **only for global client UI state** (e.g., active modal
 
 ```typescript
 // features/products/model/productSlice.ts
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 interface ProductUIState {
-  selectedViewMode: 'grid' | 'list';
+  selectedViewMode: "grid" | "list";
 }
 
 const initialState: ProductUIState = {
-  selectedViewMode: 'grid',
+  selectedViewMode: "grid",
 };
 
 export const productSlice = createSlice({
-  name: 'productsUI',
+  name: "productsUI",
   initialState,
   reducers: {
-    setViewMode: (state, action: PayloadAction<'grid' | 'list'>) => {
+    setViewMode: (state, action: PayloadAction<"grid" | "list">) => {
       state.selectedViewMode = action.payload;
     },
   },
@@ -208,7 +208,6 @@ export const productSlice = createSlice({
 
 export const { setViewMode } = productSlice.actions;
 export const productReducer = productSlice.reducer;
-
 ```
 
 ---
@@ -219,17 +218,22 @@ Keep your JSX components clean and declarative ("dumb UI"). Extract complex data
 
 ```typescript
 // features/products/hooks/useProductCatalog.ts
-import { useGetProductsQuery } from '../api/productApi';
-import { useAppDispatch, useAppSelector } from '../../../app/hooks';
-import { setViewMode } from '../model/productSlice';
+import { useGetProductsQuery } from "../api/productApi";
+import { useAppDispatch, useAppSelector } from "../../../app/hooks";
+import { setViewMode } from "../model/productSlice";
 
 export const useProductCatalog = (category?: string) => {
   const dispatch = useAppDispatch();
   const viewMode = useAppSelector((state) => state.productsUI.selectedViewMode);
 
-  const { data: products = [], isLoading, isError, refetch } = useGetProductsQuery({ category });
+  const {
+    data: products = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useGetProductsQuery({ category });
 
-  const toggleViewMode = (mode: 'grid' | 'list') => {
+  const toggleViewMode = (mode: "grid" | "list") => {
     dispatch(setViewMode(mode));
   };
 
@@ -242,7 +246,6 @@ export const useProductCatalog = (category?: string) => {
     refetch,
   };
 };
-
 ```
 
 ---
@@ -253,23 +256,27 @@ export const useProductCatalog = (category?: string) => {
 
 Split bundles at the route/page level using `React.lazy` and `Suspense`. This ensures users only download JavaScript required for the current route.
 
-```tsx
+```js
 // app/router.tsx
-import { lazy, Suspense } from 'react';
-import { createBrowserRouter } from 'react-router-dom';
-import { PageSpinner } from '../components/ui/Spinner';
+import { lazy, Suspense } from "react";
+import { createBrowserRouter } from "react-router-dom";
+import { PageSpinner } from "../components/ui/Spinner";
 
 // Lazy loading pages from feature modules
 const ProductListPage = lazy(() =>
-  import('../features/products/pages/ProductListPage').then((m) => ({ default: m.ProductListPage }))
+  import("../features/products/pages/ProductListPage").then((m) => ({
+    default: m.ProductListPage,
+  })),
 );
 const CartPage = lazy(() =>
-  import('../features/cart/pages/CartPage').then((m) => ({ default: m.CartPage }))
+  import("../features/cart/pages/CartPage").then((m) => ({
+    default: m.CartPage,
+  })),
 );
 
 export const router = createBrowserRouter([
   {
-    path: '/products',
+    path: "/products",
     element: (
       <Suspense fallback={<PageSpinner />}>
         <ProductListPage />
@@ -277,7 +284,7 @@ export const router = createBrowserRouter([
     ),
   },
   {
-    path: '/cart',
+    path: "/cart",
     element: (
       <Suspense fallback={<PageSpinner />}>
         <CartPage />
@@ -285,7 +292,6 @@ export const router = createBrowserRouter([
     ),
   },
 ]);
-
 ```
 
 ### B. Dynamic Redux Reducer & RTK Query Middleware Injection
@@ -294,9 +300,9 @@ To keep the initial bundle minimal, dynamically inject feature Redux slices and 
 
 ### C. Re-render Optimization
 
-* Use **`createSelector`** from Redux Toolkit / Reselect for memoized state selection.
-* Use **`React.memo`** selectively for heavily rendered list items (e.g., `ProductCard`).
-* Use **`useCallback`** when passing handlers down to long virtualized lists.
+- Use **`createSelector`** from Redux Toolkit / Reselect for memoized state selection.
+- Use **`React.memo`** selectively for heavily rendered list items (e.g., `ProductCard`).
+- Use **`useCallback`** when passing handlers down to long virtualized lists.
 
 ---
 
@@ -323,7 +329,6 @@ Use ESLint rules (`eslint-plugin-import` or `@nx/eslint-plugin`) to prevent circ
     ]
   }
 }
-
 ```
 
 ### B. TypeScript Path Aliases
@@ -345,15 +350,14 @@ Configure path aliases in `tsconfig.json` and Vite/Webpack to eliminate fragile 
     }
   }
 }
-
 ```
 
 ### C. Testing Strategy per Feature
 
 Keep tests inside the feature module right next to the code being tested:
 
-* **Unit Tests (`*.test.ts`):** Redux slices, custom hooks (via `@testing-library/react-hooks`), utility functions.
-* **Component Integration Tests (`*.test.tsx`):** Feature components using `@testing-library/react` and MSW (Mock Service Worker) for API interception.
+- **Unit Tests (`*.test.ts`):** Redux slices, custom hooks (via `@testing-library/react-hooks`), utility functions.
+- **Component Integration Tests (`*.test.tsx`):** Feature components using `@testing-library/react` and MSW (Mock Service Worker) for API interception.
 
 ---
 

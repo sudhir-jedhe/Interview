@@ -12,7 +12,7 @@ Here is a side-by-side comparison of how this simplifies your code.
 
 In React 18, functional components could not accept `ref` as a normal prop. Attempting to pass `ref` directly would result in a React warning, forcing you to use `forwardRef`:
 
-```tsx
+```js
 // React 18: CustomInput.tsx
 import React, { forwardRef } from 'react';
 
@@ -46,7 +46,7 @@ CustomInput.displayName = 'CustomInput';
 
 In React 19, `ref` is just another property on the `props` object. `forwardRef` is deprecated.
 
-```tsx
+```js
 // React 19: CustomInput.tsx
 import React from 'react';
 
@@ -79,14 +79,14 @@ You no longer need to wrap component definitions in `forwardRef(...)`. This keep
 
 ### 2. Simplifies Component Signatures
 
-* **React 18:** Components using `forwardRef` took two separate parameters: `(props, ref)`.
-* **React 19:** Components take a single `props` object containing `ref`: `({ ref, ...props })`.
+- **React 18:** Components using `forwardRef` took two separate parameters: `(props, ref)`.
+- **React 19:** Components take a single `props` object containing `ref`: `({ ref, ...props })`.
 
 ### 3. Better TypeScript DX
 
 In React 18, typing `forwardRef<RefType, PropsType>` was confusing because the **Ref type came first and Props type came second**, reversing the intuition of component props. In React 19, you define `ref` directly inside your `Props` interface just like any other prop.
 
-```tsx
+```js
 // React 19 TypeScript interface
 interface ButtonProps {
   children: React.ReactNode;
@@ -99,7 +99,7 @@ interface ButtonProps {
 
 In React 18, passing generic types to a component wrapped in `forwardRef` was notoriously difficult and required complex TypeScript workarounds or type assertions. In React 19, generic components accept refs naturally:
 
-```tsx
+```js
 // React 19 Generic Component with Ref
 interface SelectProps<T> {
   items: T[];

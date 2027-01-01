@@ -32,38 +32,38 @@ Because front-end applications handle user input, cookies, analytics, and render
 
 ### 1. Privacy Regulations (GDPR, CCPA/CPRA)
 
-* **Principle:** Data Minimization, Consent Management, and the Right to Be Forgotten.
-* **Front-End Engineering Requirement:**
-* **Explicit Opt-in Consent:** Block tracking scripts (Google Analytics, Meta Pixel, Hotjar) until explicit user consent is given via a consent banner.
-* **Preference Management:** Provide an accessible UI where users can update or revoke their tracking preferences at any time.
-* **No PII in URLs or Local Storage:** Prevent Personally Identifiable Information (PII)—like emails, names, or addresses—from leaking into query parameters, `localStorage`, or analytics payloads.
+- **Principle:** Data Minimization, Consent Management, and the Right to Be Forgotten.
+- **Front-End Engineering Requirement:**
+- **Explicit Opt-in Consent:** Block tracking scripts (Google Analytics, Meta Pixel, Hotjar) until explicit user consent is given via a consent banner.
+- **Preference Management:** Provide an accessible UI where users can update or revoke their tracking preferences at any time.
+- **No PII in URLs or Local Storage:** Prevent Personally Identifiable Information (PII)—like emails, names, or addresses—from leaking into query parameters, `localStorage`, or analytics payloads.
 
 ---
 
 ### 2. Payment Card Industry Security Standard (PCI-DSS v4.0)
 
-* **Principle:** Protecting Primary Account Numbers (PANs) and sensitive cardholder data.
-* **Front-End Engineering Requirement:**
-* **Field Tokenization (iFrame Hosting):** Never capture raw credit card numbers using native `<input>` tags sent directly to your API. Instead, use hosted iframe components (e.g., Stripe Elements, PayPal Smart Buttons).
-* **Scope Reduction:** Hosted payment iframes process card data directly on the payment provider's servers, keeping your front-end application completely out of PCI-DSS Scope (SAQ A compliance).
+- **Principle:** Protecting Primary Account Numbers (PANs) and sensitive cardholder data.
+- **Front-End Engineering Requirement:**
+- **Field Tokenization (iFrame Hosting):** Never capture raw credit card numbers using native `<input>` tags sent directly to your API. Instead, use hosted iframe components (e.g., Stripe Elements, PayPal Smart Buttons).
+- **Scope Reduction:** Hosted payment iframes process card data directly on the payment provider's servers, keeping your front-end application completely out of PCI-DSS Scope (SAQ A compliance).
 
 ---
 
 ### 3. Healthcare Regulations (HIPAA / HITECH)
 
-* **Principle:** Safeguarding Protected Health Information (PHI).
-* **Front-End Engineering Requirement:**
-* **Session Auto-Logout:** Implement inactivity timers that wipe in-memory application state and clear tokens after a set period of user inactivity.
-* **Client-Side Telemetry Scrubbing:** Strip health metrics, diagnosis information, or patient IDs from error monitoring tools (e.g., Sentry, LogRocket) before logs are transmitted over the network.
+- **Principle:** Safeguarding Protected Health Information (PHI).
+- **Front-End Engineering Requirement:**
+- **Session Auto-Logout:** Implement inactivity timers that wipe in-memory application state and clear tokens after a set period of user inactivity.
+- **Client-Side Telemetry Scrubbing:** Strip health metrics, diagnosis information, or patient IDs from error monitoring tools (e.g., Sentry, LogRocket) before logs are transmitted over the network.
 
 ---
 
 ### 4. Accessibility Regulations (WCAG 2.1 AA / ADA Section 508)
 
-* **Principle:** Equal access for users with disabilities (visual, auditory, motor, cognitive).
-* **Front-End Engineering Requirement:**
-* **Semantic HTML & ARIA Attributes:** Use proper HTML tags (`<main>`, `<nav>`, `<button>`) and manage focus using `tabindex` and `aria-live` regions for dynamic screen reader updates.
-* **Contrast & Keyboard Navigation:** Ensure minimum color contrast ratios (4.5:1 for standard text) and full keyboard accessibility without trap focus.
+- **Principle:** Equal access for users with disabilities (visual, auditory, motor, cognitive).
+- **Front-End Engineering Requirement:**
+- **Semantic HTML & ARIA Attributes:** Use proper HTML tags (`<main>`, `<nav>`, `<button>`) and manage focus using `tabindex` and `aria-live` regions for dynamic screen reader updates.
+- **Contrast & Keyboard Navigation:** Ensure minimum color contrast ratios (4.5:1 for standard text) and full keyboard accessibility without trap focus.
 
 ---
 
@@ -80,7 +80,7 @@ export type ConsentPreferences = {
   marketing: boolean;
 };
 
-const CONSENT_KEY = 'app_user_consent_v1';
+const CONSENT_KEY = "app_user_consent_v1";
 
 export const ConsentManager = {
   getPreferences: (): ConsentPreferences => {
@@ -97,12 +97,13 @@ export const ConsentManager = {
     const current = ConsentManager.getPreferences();
     const updated = { ...current, ...prefs, necessary: true };
     localStorage.setItem(CONSENT_KEY, JSON.stringify(updated));
-    
+
     // Dispatch custom event to notify analytics script loaders
-    window.dispatchEvent(new CustomEvent('consentUpdated', { detail: updated }));
+    window.dispatchEvent(
+      new CustomEvent("consentUpdated", { detail: updated }),
+    );
   },
 };
-
 ```
 
 ```typescript
@@ -111,24 +112,34 @@ export const ConsentManager = {
 /**
  * PII/PHI Filter for Error Reporting & Logging (GDPR / HIPAA Compliance)
  */
-export const sanitizeTelemetryData = (data: Record<string, unknown>): Record<string, unknown> => {
-  const piiKeys = ['email', 'password', 'ssn', 'creditCard', 'phone', 'patientId'];
+export const sanitizeTelemetryData = (
+  data: Record<string, unknown>,
+): Record<string, unknown> => {
+  const piiKeys = [
+    "email",
+    "password",
+    "ssn",
+    "creditCard",
+    "phone",
+    "patientId",
+  ];
   const sanitized = { ...data };
 
   Object.keys(sanitized).forEach((key) => {
     if (piiKeys.some((pii) => key.toLowerCase().includes(pii.toLowerCase()))) {
-      sanitized[key] = '[REDACTED_PII]';
-    } else if (typeof sanitized[key] === 'object' && sanitized[key] !== null) {
-      sanitized[key] = sanitizeTelemetryData(sanitized[key] as Record<string, unknown>);
+      sanitized[key] = "[REDACTED_PII]";
+    } else if (typeof sanitized[key] === "object" && sanitized[key] !== null) {
+      sanitized[key] = sanitizeTelemetryData(
+        sanitized[key] as Record<string, unknown>,
+      );
     }
   });
 
   return sanitized;
 };
-
 ```
 
-```tsx
+```js
 // src/compliance/ConsentBanner.tsx
 import React, { useEffect, useState } from 'react';
 import { ConsentManager, ConsentPreferences } from './ConsentManager';
@@ -156,8 +167,8 @@ export const ConsentBanner: React.FC = () => {
   if (!showBanner) return null;
 
   return (
-    <aside 
-      role="region" 
+    <aside
+      role="region"
       aria-label="Cookie Privacy Preferences"
       className="cookie-consent-banner"
     >
@@ -229,21 +240,23 @@ Below is a production-ready, reusable React custom hook (`useInactivityTimeout`)
 ### 2. Custom React Hook Implementation (`useInactivityTimeout.ts`)
 
 ```typescript
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback } from "react";
 
 interface InactivityConfig {
-  timeoutMs?: number;      // Total time before logoff (Default: 15 mins = 900,000 ms)
-  warningMs?: number;      // Warning countdown before logoff (Default: 60 secs = 60,000 ms)
-  onTimeout: () => void;   // Callback to clear session, state, and redirect
+  timeoutMs?: number; // Total time before logoff (Default: 15 mins = 900,000 ms)
+  warningMs?: number; // Warning countdown before logoff (Default: 60 secs = 60,000 ms)
+  onTimeout: () => void; // Callback to clear session, state, and redirect
 }
 
 export const useInactivityTimeout = ({
   timeoutMs = 15 * 60 * 1000, // 15 minutes (HIPAA Standard)
-  warningMs = 60 * 1000,      // 60 seconds warning
+  warningMs = 60 * 1000, // 60 seconds warning
   onTimeout,
 }: InactivityConfig) => {
   const [isWarningVisible, setIsWarningVisible] = useState<boolean>(false);
-  const [remainingSeconds, setRemainingSeconds] = useState<number>(Math.floor(warningMs / 1000));
+  const [remainingSeconds, setRemainingSeconds] = useState<number>(
+    Math.floor(warningMs / 1000),
+  );
 
   // Refs to maintain state across re-renders without triggering timer resets
   const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -258,7 +271,8 @@ export const useInactivityTimeout = ({
   // Clean up all active timers
   const clearAllTimers = useCallback(() => {
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-    if (countdownIntervalRef.current) clearInterval(countdownIntervalRef.current);
+    if (countdownIntervalRef.current)
+      clearInterval(countdownIntervalRef.current);
   }, []);
 
   // Trigger HIPAA-compliant automatic logoff
@@ -319,7 +333,13 @@ export const useInactivityTimeout = ({
     };
 
     // Track standard user input signals
-    const activityEvents = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'];
+    const activityEvents = [
+      "mousemove",
+      "keydown",
+      "click",
+      "scroll",
+      "touchstart",
+    ];
 
     activityEvents.forEach((event) => {
       window.addEventListener(event, handleUserActivity, { passive: true });
@@ -344,7 +364,6 @@ export const useInactivityTimeout = ({
     forceLogoff: handleLogoff,
   };
 };
-
 ```
 
 ---
@@ -353,14 +372,14 @@ export const useInactivityTimeout = ({
 
 This integration shows how the hook wipes in-memory auth state, notifies the backend to invalidate the `HttpOnly` refresh cookie, clears any sensitive client-side caches, and displays a modal warning before logoff.
 
-```tsx
+```js
 import React from 'react';
 import { useInactivityTimeout } from './hooks/useInactivityTimeout';
 import { tokenStore } from './security/tokenStore';
 import { apiClient } from './security/apiClient';
 
 export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  
+
   // HIPAA Session Wiping Procedure
   const executeHipaaLogoff = async () => {
     try {
@@ -373,7 +392,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       tokenStore.clearToken();
 
       // 3. Clear sensitive state/caches (e.g., React Query, SWR, or Redux store)
-      // queryClient.clear(); 
+      // queryClient.clear();
 
       // 4. Redirect user to login with timeout flag
       window.location.href = '/login?reason=inactivity';
@@ -401,7 +420,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
               For HIPAA compliance and patient data protection, your session will automatically log off in:
             </p>
             <div className="countdown-display">{remainingSeconds} seconds</div>
-            
+
             <div className="modal-actions">
               <button onClick={forceLogoff} className="btn-secondary">
                 Log Out Now

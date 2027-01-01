@@ -38,19 +38,18 @@ Choose your build setup below:
 Update your `vite.config.ts` to include `babel-plugin-react-compiler` inside `@vitejs/plugin-react`:
 
 ```typescript
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [
     react({
       babel: {
-        plugins: ['babel-plugin-react-compiler'],
+        plugins: ["babel-plugin-react-compiler"],
       },
     }),
   ],
 });
-
 ```
 
 ---
@@ -68,7 +67,6 @@ const nextConfig = {
 };
 
 export default nextConfig;
-
 ```
 
 ---
@@ -80,11 +78,8 @@ If you use a custom Webpack or Rollup setup with Babel, add the plugin to your B
 ```javascript
 // babel.config.js
 module.exports = {
-  plugins: [
-    ['babel-plugin-react-compiler', { target: '19' }]
-  ],
+  plugins: [["babel-plugin-react-compiler", { target: "19" }]],
 };
-
 ```
 
 ---
@@ -96,31 +91,29 @@ The React Compiler relies on your code following the Rules of React. Add the `es
 ### For ESLint Flat Config (`eslint.config.js`)
 
 ```javascript
-import reactCompiler from 'eslint-plugin-react-compiler';
+import reactCompiler from "eslint-plugin-react-compiler";
 
 export default [
   {
     plugins: {
-      'react-compiler': reactCompiler,
+      "react-compiler": reactCompiler,
     },
     rules: {
-      'react-compiler/react-compiler': 'error',
+      "react-compiler/react-compiler": "error",
     },
   },
 ];
-
 ```
 
 ### For Legacy `.eslintrc.js`
 
 ```javascript
 module.exports = {
-  plugins: ['eslint-plugin-react-compiler'],
+  plugins: ["eslint-plugin-react-compiler"],
   rules: {
-    'react-compiler/react-compiler': 'error',
+    "react-compiler/react-compiler": "error",
   },
 };
-
 ```
 
 ---
@@ -153,14 +146,13 @@ If you are migrating a large existing codebase and want to enable or disable com
 
 If a legacy component breaks or mutates state directly, disable the compiler for that component using `"use no memo"`:
 
-```tsx
+```js
 function LegacyComponent({ data }) {
   "use no memo"; // Tells React Compiler to skip this function
-  
+
   // Legacy or non-pure logic here...
   return <div>{data.val}</div>;
 }
-
 ```
 
 ### Opt-In Mode (Gated Rollout)
@@ -170,22 +162,18 @@ You can configure the compiler in `opt-in` mode in your Babel config, so it only
 ```javascript
 // babel.config.js
 module.exports = {
-  plugins: [
-    ['babel-plugin-react-compiler', { compilationMode: 'annotation' }]
-  ],
+  plugins: [["babel-plugin-react-compiler", { compilationMode: "annotation" }]],
 };
-
 ```
 
-```tsx
+```js
 function SpecificComponent() {
   "use memo"; // Only this component will be compiled
   return <div>Optimized!</div>;
 }
-
 ```
 
-The **React Compiler** (initially developed under the codename *React Forget*) is an optimizing, build-time compiler created by the React team. Its primary job is to **automatically memoize component state, function references, and JSX render trees**, eliminating the need for developers to manually write `useMemo`, `useCallback`, or `React.memo`.
+The **React Compiler** (initially developed under the codename _React Forget_) is an optimizing, build-time compiler created by the React team. Its primary job is to **automatically memoize component state, function references, and JSX render trees**, eliminating the need for developers to manually write `useMemo`, `useCallback`, or `React.memo`.
 
 ---
 
@@ -193,7 +181,7 @@ The **React Compiler** (initially developed under the codename *React Forget*) i
 
 Historically, React components re-rendered their entire subtree whenever a parent's state changed unless you manually optimized them:
 
-```tsx
+```js
 // ❌ Manual Optimization (React 18 & older)
 function ProductList({ products, query, onSelect }) {
   // 1. Manual useMemo for expensive filter
@@ -206,19 +194,18 @@ function ProductList({ products, query, onSelect }) {
     (id) => {
       onSelect(id);
     },
-    [onSelect]
+    [onSelect],
   );
 
   return <List items={filteredProducts} onItemClick={handleSelect} />;
 }
-
 ```
 
 ### Problems with Manual Memoization
 
-* **Developer Friction:** Deciding *what* to memoize adds mental tax.
-* **Stale Closure Bugs:** Missing dependencies causes subtle bugs; extra dependencies break caching.
-* **Coarse Granularity:** Manual hooks only memoize individual values, not the actual JSX render steps.
+- **Developer Friction:** Deciding _what_ to memoize adds mental tax.
+- **Stale Closure Bugs:** Missing dependencies causes subtle bugs; extra dependencies break caching.
+- **Coarse Granularity:** Manual hooks only memoize individual values, not the actual JSX render steps.
 
 ---
 
@@ -228,7 +215,7 @@ With the compiler enabled, you write plain, idiomatic JavaScript and React code.
 
 ### You Write Clean Code
 
-```tsx
+```js
 // ✅ Clean, standard React code
 function ProductList({ products, query, onSelect }) {
   const filteredProducts = products.filter((p) => p.name.includes(query));
@@ -239,7 +226,6 @@ function ProductList({ products, query, onSelect }) {
 
   return <List items={filteredProducts} onItemClick={handleSelect} />;
 }
-
 ```
 
 ### What the Compiler Outputs (Conceptual Mental Model)
@@ -264,7 +250,9 @@ function ProductList(props) {
   // 2. Auto-memoizes callback
   let handleSelect;
   if ($[3] !== onSelect) {
-    handleSelect = (id) => { onSelect(id); };
+    handleSelect = (id) => {
+      onSelect(id);
+    };
     $[3] = onSelect;
     $[4] = handleSelect;
   } else {
@@ -284,7 +272,6 @@ function ProductList(props) {
 
   return jsx;
 }
-
 ```
 
 ---
@@ -303,19 +290,18 @@ npm install -D babel-plugin-react-compiler eslint-plugin-react-compiler
 #### Vite (`vite.config.ts`)
 
 ```typescript
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [
     react({
       babel: {
-        plugins: ['babel-plugin-react-compiler'],
+        plugins: ["babel-plugin-react-compiler"],
       },
     }),
   ],
 });
-
 ```
 
 #### Next.js (`next.config.mjs`)
@@ -327,7 +313,6 @@ const nextConfig = {
   },
 };
 export default nextConfig;
-
 ```
 
 ---

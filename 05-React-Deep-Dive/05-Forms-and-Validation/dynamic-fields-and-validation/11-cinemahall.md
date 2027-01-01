@@ -93,7 +93,7 @@ interface Seat {
 
 # React Component
 
-```tsx
+```js
 function CinemaHall() {
   const [selectedSeats, setSelectedSeats] = useState([]);
 

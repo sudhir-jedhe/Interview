@@ -1,6 +1,6 @@
 ### **Solution 1: Functional updater**
 
-```jsx
+```js
 function Timer() {
   const [count, setCount] = useState(0);
 
@@ -17,4 +17,3 @@ function Timer() {
 ```
 
 This is generally the simplest solution when the next state depends only on the previous state.
-

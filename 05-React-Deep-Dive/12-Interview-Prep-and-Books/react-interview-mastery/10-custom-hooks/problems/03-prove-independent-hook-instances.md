@@ -2,8 +2,8 @@
 
 ## The hook under test
 
-```jsx
-import { useState, useCallback } from 'react';
+```js
+import { useState, useCallback } from "react";
 
 function useCounter(initial = 0) {
   const [count, setCount] = useState(initial);
@@ -15,7 +15,7 @@ function useCounter(initial = 0) {
 
 ## Demonstration: two sibling components, same hook, zero shared state
 
-```jsx
+```js
 function LikeButton() {
   const { count, increment } = useCounter(0);
   return <button onClick={increment}>♥ Likes: {count}</button>;
@@ -36,13 +36,13 @@ function PostFooter() {
 }
 ```
 
-Clicking "Likes" five times moves only the Likes counter to `5` — "Shares" stays at `0`. Each call to `useCounter()` allocates its own `useState` slot inside its own component instance; there is no shared variable, module-level state, or storage connecting them. `useCounter` is reused *code*, not reused *state*.
+Clicking "Likes" five times moves only the Likes counter to `5` — "Shares" stays at `0`. Each call to `useCounter()` allocates its own `useState` slot inside its own component instance; there is no shared variable, module-level state, or storage connecting them. `useCounter` is reused _code_, not reused _state_.
 
 ## Proving it more rigorously: same hook, same component, two calls
 
 To make the independence even more explicit, call the hook twice in a single component:
 
-```jsx
+```js
 function DualCounterDemo() {
   const first = useCounter(0);
   const second = useCounter(100); // different initial value — proves no shared slot
@@ -61,14 +61,16 @@ Initial render: `First: 0`, `Second: 100`. Clicking "First" repeatedly only move
 
 ## The only way to actually share state across hook calls
 
-If `LikeButton` and `ShareButton` genuinely needed to observe the *same* count, `useCounter` alone cannot provide that — the fix is to lift the state up into a shared ancestor and pass it down as props, or store it in Context/an external store:
+If `LikeButton` and `ShareButton` genuinely needed to observe the _same_ count, `useCounter` alone cannot provide that — the fix is to lift the state up into a shared ancestor and pass it down as props, or store it in Context/an external store:
 
-```jsx
+```js
 const CountContext = createContext(null);
 
 function CountProvider({ children }) {
   const counter = useCounter(0); // one shared instance
-  return <CountContext.Provider value={counter}>{children}</CountContext.Provider>;
+  return (
+    <CountContext.Provider value={counter}>{children}</CountContext.Provider>
+  );
 }
 
 function useSharedCount() {
@@ -76,4 +78,4 @@ function useSharedCount() {
 }
 ```
 
-Now every component calling `useSharedCount()` reads and writes the *same* underlying state, because they're all consuming a single `useCounter()` instance held in the provider — a fundamentally different mechanism from just calling the hook independently in each component.
+Now every component calling `useSharedCount()` reads and writes the _same_ underlying state, because they're all consuming a single `useCounter()` instance held in the provider — a fundamentally different mechanism from just calling the hook independently in each component.

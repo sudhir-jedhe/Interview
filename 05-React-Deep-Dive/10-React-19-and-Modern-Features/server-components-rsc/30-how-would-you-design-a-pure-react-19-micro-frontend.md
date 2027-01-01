@@ -39,16 +39,15 @@ To prevent downloading multiple copies of React or client components across MFEs
 
 ```html
 <script type="importmap">
-{
-  "imports": {
-    "react": "https://cdn.example.com/npm/react@19/esm/react.js",
-    "react-dom": "https://cdn.example.com/npm/react-dom@19/esm/react-dom.js",
-    "react-dom/client": "https://cdn.example.com/npm/react-dom@19/esm/react-dom-client.js",
-    "@mfe/shared-ui": "https://cdn.example.com/mfes/shared-ui/index.js"
+  {
+    "imports": {
+      "react": "https://cdn.example.com/npm/react@19/esm/react.js",
+      "react-dom": "https://cdn.example.com/npm/react-dom@19/esm/react-dom.js",
+      "react-dom/client": "https://cdn.example.com/npm/react-dom@19/esm/react-dom-client.js",
+      "@mfe/shared-ui": "https://cdn.example.com/mfes/shared-ui/index.js"
+    }
   }
-}
 </script>
-
 ```
 
 ---
@@ -60,41 +59,40 @@ Each MFE runs its own lightweight server instance using `react-server-dom-webpac
 ### MFE Service Example (`mfe-products/server.js`)
 
 ```javascript
-import { Hono } from 'hono';
-import { renderToReadableStream } from 'react-server-dom-webpack/server';
-import { ProductFeed } from './components/ProductFeed.js';
+import { Hono } from "hono";
+import { renderToReadableStream } from "react-server-dom-webpack/server";
+import { ProductFeed } from "./components/ProductFeed.js";
 
 const app = new Hono();
 
 // Client Component Manifest mapping IDs to CDN URLs
 const clientManifest = {
-  './src/ProductCard.client.js': {
-    id: 'https://cdn.example.com/mfes/products/ProductCard.js',
-    chunks: ['ProductCard'],
-    name: 'ProductCard',
+  "./src/ProductCard.client.js": {
+    id: "https://cdn.example.com/mfes/products/ProductCard.js",
+    chunks: ["ProductCard"],
+    name: "ProductCard",
   },
 };
 
-app.get('/rsc/products', async (c) => {
-  const query = c.req.query('q') || '';
+app.get("/rsc/products", async (c) => {
+  const query = c.req.query("q") || "";
 
   // Render Server Component tree to RSC Flight Stream
   const stream = renderToReadableStream(
     <ProductFeed query={query} />,
-    clientManifest
+    clientManifest,
   );
 
   return new Response(stream, {
     headers: {
-      'Content-Type': 'text/x-component',
-      'Access-Control-Allow-Origin': '*',
-      'Transfer-Encoding': 'chunked',
+      "Content-Type": "text/x-component",
+      "Access-Control-Allow-Origin": "*",
+      "Transfer-Encoding": "chunked",
     },
   });
 });
 
 export default app;
-
 ```
 
 ---
@@ -105,7 +103,7 @@ The Shell orchestrates loading remote MFE streams using `createFromFetch` from `
 
 ### Remote MFE Loader Hook (`useRemoteServerComponent.ts`)
 
-```tsx
+```js
 import { use, useMemo } from 'react';
 import { createFromFetch } from 'react-server-dom-webpack/client';
 
@@ -153,18 +151,20 @@ export function RemoteMFE({ url }: { url: string }) {
 
 The Shell renders remote RSC Micro-Frontends inside `<Suspense>` boundaries, allowing MFEs to stream into the UI independently without blocking each other.
 
-```tsx
+```js
 // ShellApp.tsx (Client Runtime)
-import React, { Suspense, useState } from 'react';
-import { RemoteMFE } from './useRemoteServerComponent';
+import React, { Suspense, useState } from "react";
+import { RemoteMFE } from "./useRemoteServerComponent";
 
 export function ShellApp() {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
 
   return (
     <div className="shell-container">
       {/* Remote Header MFE */}
-      <Suspense fallback={<div className="header-skeleton">Loading Header...</div>}>
+      <Suspense
+        fallback={<div className="header-skeleton">Loading Header...</div>}
+      >
         <RemoteMFE url="http://mfe-header.internal/rsc/nav" />
       </Suspense>
 
@@ -177,8 +177,12 @@ export function ShellApp() {
         />
 
         {/* Remote Product Feed MFE */}
-        <Suspense fallback={<div className="feed-skeleton">Streaming Products...</div>}>
-          <RemoteMFE url={`http://mfe-products.internal/rsc/products?q=${searchQuery}`} />
+        <Suspense
+          fallback={<div className="feed-skeleton">Streaming Products...</div>}
+        >
+          <RemoteMFE
+            url={`http://mfe-products.internal/rsc/products?q=${searchQuery}`}
+          />
         </Suspense>
       </main>
 
@@ -189,7 +193,6 @@ export function ShellApp() {
     </div>
   );
 }
-
 ```
 
 ---

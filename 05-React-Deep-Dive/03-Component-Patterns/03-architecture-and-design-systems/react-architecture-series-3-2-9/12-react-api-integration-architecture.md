@@ -192,9 +192,9 @@ const httpClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   timeout: 15000,
   headers: {
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
   },
-  withCredentials: true
+  withCredentials: true,
 });
 
 export default httpClient;
@@ -226,7 +226,7 @@ export const API_ENDPOINTS = {
   ACCOUNTS: "/accounts",
   TRANSACTIONS: "/transactions",
   PAYMENTS: "/payments",
-  PROFILE: "/profile"
+  PROFILE: "/profile",
 };
 ```
 
@@ -243,16 +243,13 @@ import { API_ENDPOINTS } from "../../api/endpoints";
 export const accountService = {
   getAccounts(signal) {
     return httpClient.get(API_ENDPOINTS.ACCOUNTS, {
-      signal
+      signal,
     });
   },
 
   getAccountById(accountId, signal) {
-    return httpClient.get(
-      `${API_ENDPOINTS.ACCOUNTS}/${accountId}`,
-      { signal }
-    );
-  }
+    return httpClient.get(`${API_ENDPOINTS.ACCOUNTS}/${accountId}`, { signal });
+  },
 };
 ```
 
@@ -274,7 +271,7 @@ export function useAccounts() {
       const response = await accountService.getAccounts(signal);
 
       return response.data;
-    }
+    },
   });
 }
 ```
@@ -287,12 +284,7 @@ export function useAccounts() {
 import { useAccounts } from "./useAccounts";
 
 function AccountList() {
-  const {
-    data: accounts,
-    isPending,
-    isError,
-    error
-  } = useAccounts();
+  const { data: accounts, isPending, isError, error } = useAccounts();
 
   if (isPending) return <p>Loading accounts...</p>;
 
@@ -301,9 +293,7 @@ function AccountList() {
   return (
     <ul>
       {accounts.map((account) => (
-        <li key={account.id}>
-          {account.accountNumber}
-        </li>
+        <li key={account.id}>{account.accountNumber}</li>
       ))}
     </ul>
   );
@@ -353,7 +343,7 @@ httpClient.interceptors.request.use(
     return config;
   },
 
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 ```
 
@@ -388,7 +378,7 @@ httpClient.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 ```
 
@@ -511,7 +501,7 @@ let refreshPromise = null;
 const refreshClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   withCredentials: true,
-  timeout: 15000
+  timeout: 15000,
 });
 
 httpClient.interceptors.request.use((config) => {
@@ -575,7 +565,7 @@ httpClient.interceptors.response.use(
 
       return Promise.reject(refreshError);
     }
-  }
+  },
 );
 ```
 
@@ -641,7 +631,7 @@ const controller = new AbortController();
 async function fetchTransactions() {
   try {
     const response = await fetch("/api/transactions", {
-      signal: controller.signal
+      signal: controller.signal,
     });
 
     if (!response.ok) {
@@ -674,12 +664,9 @@ const controller = new AbortController();
 
 async function getTransactions() {
   try {
-    const response = await axios.get(
-      "/api/transactions",
-      {
-        signal: controller.signal
-      }
-    );
+    const response = await axios.get("/api/transactions", {
+      signal: controller.signal,
+    });
 
     return response.data;
   } catch (error) {
@@ -699,7 +686,7 @@ Axios versions supporting AbortController can also expose the cancellation throu
 
 ### **Cancellation inside useEffect**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function TransactionList() {
@@ -712,7 +699,7 @@ function TransactionList() {
     async function loadTransactions() {
       try {
         const response = await fetch("/api/transactions", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -833,18 +820,14 @@ function sleep(ms, signal) {
     }
 
     signal?.addEventListener("abort", onAbort, {
-      once: true
+      once: true,
     });
   });
 }
 
 async function retryRequest(
   request,
-  {
-    retries = 3,
-    baseDelay = 1000,
-    signal
-  } = {}
+  { retries = 3, baseDelay = 1000, signal } = {},
 ) {
   for (let attempt = 0; ; attempt++) {
     if (signal?.aborted) {
@@ -861,19 +844,15 @@ async function retryRequest(
       const status = error.response?.status;
 
       const retryable =
-        !error.response ||
-        [408, 429, 500, 502, 503, 504].includes(status);
+        !error.response || [408, 429, 500, 502, 503, 504].includes(status);
 
       if (!retryable) {
         throw error;
       }
 
-      const retryAfter = Number(
-        error.response?.headers?.["retry-after"]
-      );
+      const retryAfter = Number(error.response?.headers?.["retry-after"]);
 
-      const exponentialDelay =
-        baseDelay * 2 ** attempt;
+      const exponentialDelay = baseDelay * 2 ** attempt;
 
       const jitter = Math.random() * 300;
 
@@ -894,13 +873,12 @@ Usage:
 const controller = new AbortController();
 
 const accounts = await retryRequest(
-  ({ signal }) =>
-    httpClient.get("/accounts", { signal }),
+  ({ signal }) => httpClient.get("/accounts", { signal }),
   {
     retries: 3,
     baseDelay: 1000,
-    signal: controller.signal
-  }
+    signal: controller.signal,
+  },
 );
 ```
 
@@ -936,15 +914,11 @@ import { v4 as uuidv4 } from "uuid";
 async function submitPayment(payload) {
   const idempotencyKey = uuidv4();
 
-  return httpClient.post(
-    "/payments",
-    payload,
-    {
-      headers: {
-        "Idempotency-Key": idempotencyKey
-      }
-    }
-  );
+  return httpClient.post("/payments", payload, {
+    headers: {
+      "Idempotency-Key": idempotencyKey,
+    },
+  });
 }
 ```
 
@@ -979,13 +953,7 @@ Create a common error structure.
 // api/apiError.js
 
 export class ApiError extends Error {
-  constructor({
-    message,
-    status,
-    code,
-    details,
-    originalError
-  }) {
+  constructor({ message, status, code, details, originalError }) {
     super(message);
 
     this.name = "ApiError";
@@ -1010,11 +978,12 @@ export function normalizeApiError(error) {
 
   if (!error.response) {
     return new ApiError({
-      message: error.code === "ECONNABORTED"
-        ? "The request timed out."
-        : "Unable to connect to the server.",
+      message:
+        error.code === "ECONNABORTED"
+          ? "The request timed out."
+          : "Unable to connect to the server.",
       code: error.code || "NETWORK_ERROR",
-      originalError: error
+      originalError: error,
     });
   }
 
@@ -1025,7 +994,7 @@ export function normalizeApiError(error) {
     status,
     code: data?.code || `HTTP_${status}`,
     details: data?.errors || null,
-    originalError: error
+    originalError: error,
   });
 }
 ```
@@ -1049,13 +1018,9 @@ export async function getAccounts() {
 
 ### **Display errors in React**
 
-```jsx
+```js
 function AccountList() {
-  const {
-    data,
-    isPending,
-    error
-  } = useAccounts();
+  const { data, isPending, error } = useAccounts();
 
   if (isPending) {
     return <p>Loading accounts...</p>;
@@ -1065,9 +1030,7 @@ function AccountList() {
     return (
       <div>
         <p>{error.message}</p>
-        <button onClick={() => window.location.reload()}>
-          Try again
-        </button>
+        <button onClick={() => window.location.reload()}>Try again</button>
       </div>
     );
   }
@@ -1075,9 +1038,7 @@ function AccountList() {
   return (
     <ul>
       {data.map((account) => (
-        <li key={account.id}>
-          {account.accountNumber}
-        </li>
+        <li key={account.id}>{account.accountNumber}</li>
       ))}
     </ul>
   );
@@ -1143,14 +1104,12 @@ function useAccount(accountId) {
     queryKey: ["account", accountId],
 
     queryFn: async () => {
-      const response = await httpClient.get(
-        `/accounts/${accountId}`
-      );
+      const response = await httpClient.get(`/accounts/${accountId}`);
 
       return response.data;
     },
 
-    staleTime: 60000
+    staleTime: 60000,
   });
 }
 ```
@@ -1171,13 +1130,13 @@ const paymentMutation = useMutation({
 
   onSuccess: () => {
     queryClient.invalidateQueries({
-      queryKey: ["accounts"]
+      queryKey: ["accounts"],
     });
 
     queryClient.invalidateQueries({
-      queryKey: ["transactions"]
+      queryKey: ["transactions"],
     });
-  }
+  },
 });
 ```
 
@@ -1193,37 +1152,31 @@ const mutation = useMutation({
 
   onMutate: async (notificationId) => {
     await queryClient.cancelQueries({
-      queryKey: ["notifications"]
+      queryKey: ["notifications"],
     });
 
-    const previousNotifications =
-      queryClient.getQueryData(["notifications"]);
+    const previousNotifications = queryClient.getQueryData(["notifications"]);
 
-    queryClient.setQueryData(
-      ["notifications"],
-      (old = []) =>
-        old.map((notification) =>
-          notification.id === notificationId
-            ? { ...notification, read: true }
-            : notification
-        )
+    queryClient.setQueryData(["notifications"], (old = []) =>
+      old.map((notification) =>
+        notification.id === notificationId
+          ? { ...notification, read: true }
+          : notification,
+      ),
     );
 
     return { previousNotifications };
   },
 
   onError: (_error, _notificationId, context) => {
-    queryClient.setQueryData(
-      ["notifications"],
-      context.previousNotifications
-    );
+    queryClient.setQueryData(["notifications"], context.previousNotifications);
   },
 
   onSettled: () => {
     queryClient.invalidateQueries({
-      queryKey: ["notifications"]
+      queryKey: ["notifications"],
     });
-  }
+  },
 });
 ```
 
@@ -1267,23 +1220,19 @@ These requests can often execute simultaneously.
 
 ```js
 async function loadDashboard() {
-  const [
-    accounts,
-    transactions,
-    investments,
-    notifications
-  ] = await Promise.all([
-    httpClient.get("/accounts"),
-    httpClient.get("/transactions"),
-    httpClient.get("/investments"),
-    httpClient.get("/notifications")
-  ]);
+  const [accounts, transactions, investments, notifications] =
+    await Promise.all([
+      httpClient.get("/accounts"),
+      httpClient.get("/transactions"),
+      httpClient.get("/investments"),
+      httpClient.get("/notifications"),
+    ]);
 
   return {
     accounts: accounts.data,
     transactions: transactions.data,
     investments: investments.data,
-    notifications: notifications.data
+    notifications: notifications.data,
   };
 }
 ```
@@ -1318,29 +1267,19 @@ async function loadDashboard() {
     httpClient.get("/accounts"),
     httpClient.get("/transactions"),
     httpClient.get("/investments"),
-    httpClient.get("/notifications")
+    httpClient.get("/notifications"),
   ]);
 
   return {
-    accounts:
-      results[0].status === "fulfilled"
-        ? results[0].value.data
-        : [],
+    accounts: results[0].status === "fulfilled" ? results[0].value.data : [],
 
     transactions:
-      results[1].status === "fulfilled"
-        ? results[1].value.data
-        : [],
+      results[1].status === "fulfilled" ? results[1].value.data : [],
 
-    investments:
-      results[2].status === "fulfilled"
-        ? results[2].value.data
-        : [],
+    investments: results[2].status === "fulfilled" ? results[2].value.data : [],
 
     notifications:
-      results[3].status === "fulfilled"
-        ? results[3].value.data
-        : []
+      results[3].status === "fulfilled" ? results[3].value.data : [],
   };
 }
 ```
@@ -1363,7 +1302,7 @@ Returns the first promise that settles, whether it fulfills or rejects.
 ```js
 const result = await Promise.race([
   httpClient.get("/accounts"),
-  timeoutPromise(5000)
+  timeoutPromise(5000),
 ]);
 ```
 
@@ -1376,7 +1315,7 @@ Returns the first fulfilled promise.
 ```js
 const result = await Promise.any([
   fetchFromPrimaryServer(),
-  fetchFromBackupServer()
+  fetchFromBackupServer(),
 ]);
 ```
 
@@ -1417,12 +1356,10 @@ const limit = pLimit(5);
 async function fetchAccountDetails(accountIds) {
   const promises = accountIds.map((id) =>
     limit(async () => {
-      const response = await httpClient.get(
-        `/accounts/${id}`
-      );
+      const response = await httpClient.get(`/accounts/${id}`);
 
       return response.data;
-    })
+    }),
   );
 
   return Promise.all(promises);
@@ -1471,7 +1408,7 @@ This is called a race condition.
 
 ### **Solution 1: AbortController**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function TransactionSearch({ search }) {
@@ -1485,8 +1422,8 @@ function TransactionSearch({ search }) {
         const response = await fetch(
           `/api/transactions?search=${encodeURIComponent(search)}`,
           {
-            signal: controller.signal
-          }
+            signal: controller.signal,
+          },
         );
 
         if (!response.ok) {
@@ -1511,9 +1448,7 @@ function TransactionSearch({ search }) {
   return (
     <ul>
       {transactions.map((transaction) => (
-        <li key={transaction.id}>
-          {transaction.description}
-        </li>
+        <li key={transaction.id}>{transaction.description}</li>
       ))}
     </ul>
   );
@@ -1526,7 +1461,7 @@ When `search` changes, React cleans up the previous effect and aborts its reques
 
 Sometimes an operation cannot be cancelled. In that case, only accept the latest response.
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function TransactionSearch({ search }) {
@@ -1539,7 +1474,7 @@ function TransactionSearch({ search }) {
     async function loadTransactions() {
       try {
         const response = await fetch(
-          `/api/transactions?search=${encodeURIComponent(search)}`
+          `/api/transactions?search=${encodeURIComponent(search)}`,
         );
 
         if (!response.ok) {
@@ -1564,9 +1499,7 @@ function TransactionSearch({ search }) {
   return (
     <ul>
       {transactions.map((transaction) => (
-        <li key={transaction.id}>
-          {transaction.description}
-        </li>
+        <li key={transaction.id}>{transaction.description}</li>
       ))}
     </ul>
   );
@@ -1581,16 +1514,13 @@ function useTransactions(search) {
     queryKey: ["transactions", search],
 
     queryFn: async ({ signal }) => {
-      const response = await httpClient.get(
-        "/transactions",
-        {
-          params: { search },
-          signal
-        }
-      );
+      const response = await httpClient.get("/transactions", {
+        params: { search },
+        signal,
+      });
 
       return response.data;
-    }
+    },
   });
 }
 ```
@@ -1644,7 +1574,7 @@ function useDebounce(value, delay = 500) {
 
 Usage:
 
-```jsx
+```js
 function TransactionSearch() {
   const [search, setSearch] = useState("");
 
@@ -1654,18 +1584,15 @@ function TransactionSearch() {
     queryKey: ["transactions", debouncedSearch],
 
     queryFn: async ({ signal }) => {
-      const response = await httpClient.get(
-        "/transactions",
-        {
-          params: { search: debouncedSearch },
-          signal
-        }
-      );
+      const response = await httpClient.get("/transactions", {
+        params: { search: debouncedSearch },
+        signal,
+      });
 
       return response.data;
     },
 
-    enabled: debouncedSearch.length > 0
+    enabled: debouncedSearch.length > 0,
   });
 
   return (
@@ -1726,7 +1653,7 @@ With TanStack Query:
 function AccountSummary() {
   const { data } = useQuery({
     queryKey: ["account", "A1"],
-    queryFn: fetchAccount
+    queryFn: fetchAccount,
   });
 
   return <p>{data?.balance}</p>;
@@ -1735,7 +1662,7 @@ function AccountSummary() {
 function PaymentForm() {
   const { data } = useQuery({
     queryKey: ["account", "A1"],
-    queryFn: fetchAccount
+    queryFn: fetchAccount,
   });
 
   return <p>Available: {data?.balance}</p>;
@@ -1794,7 +1721,7 @@ Consider:
 
 ```html
 {user.role === "admin" && (
-  <button>Delete Customer</button>
+<button>Delete Customer</button>
 )}
 ```
 
@@ -1850,10 +1777,10 @@ export const handlers = [
       {
         id: "A1",
         accountNumber: "XXXX1234",
-        balance: 50000
-      }
+        balance: 50000,
+      },
     ]);
-  })
+  }),
 ];
 ```
 
@@ -1891,7 +1818,7 @@ afterAll(() => {
 
 Example component test:
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, it, expect } from "vitest";
@@ -1902,15 +1829,15 @@ describe("AccountList", () => {
     const queryClient = new QueryClient({
       defaultOptions: {
         queries: {
-          retry: false
-        }
-      }
+          retry: false,
+        },
+      },
     });
 
     render(
       <QueryClientProvider client={queryClient}>
         <AccountList />
-      </QueryClientProvider>
+      </QueryClientProvider>,
     );
 
     expect(await screen.findByText("XXXX1234")).toBeInTheDocument();
@@ -2112,4 +2039,3 @@ For senior React developer interviews, remember these principles:
 10. **Testing:** Test network behavior, failures, cancellation, authentication, and concurrency.
 
 **Next recommended topic:** React Forms Architecture — Controlled vs Uncontrolled Components, React Hook Form, Formik, Yup, Zod, dynamic forms, field arrays, validation strategies, dependent dropdowns, multi-step forms, and enterprise form performance.
-

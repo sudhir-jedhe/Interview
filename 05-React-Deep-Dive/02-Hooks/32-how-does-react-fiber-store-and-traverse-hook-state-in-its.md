@@ -10,22 +10,21 @@ Each hook in a component corresponds to a single `Hook` object allocated on the 
 
 ```typescript
 type Hook = {
-  memoizedState: any,       // The calculated state (e.g. state value, [cachedValue, deps], or Effect object)
-  baseState: any,           // State before pending updates were processed
-  baseQueue: Update | null, // Pending updates skipped due to priority lanes
-  queue: UpdateQueue | null,// Circular linked list of pending updates queued via dispatch/setState
-  next: Hook | null,        // Pointer to the next hook in the component
+  memoizedState: any; // The calculated state (e.g. state value, [cachedValue, deps], or Effect object)
+  baseState: any; // State before pending updates were processed
+  baseQueue: Update | null; // Pending updates skipped due to priority lanes
+  queue: UpdateQueue | null; // Circular linked list of pending updates queued via dispatch/setState
+  next: Hook | null; // Pointer to the next hook in the component
 };
-
 ```
 
 What `memoizedState` holds depends on the hook type:
 
-* **`useState` / `useReducer**`: The current resolved state value (e.g., `0` or `{ count: 1 }`).
-* **`useMemo`**: A tuple `[computedValue, deps]`.
-* **`useCallback`**: A tuple `[callbackFunction, deps]`.
-* **`useRef`**: An object `{ current: initialValue }`.
-* **`useEffect` / `useLayoutEffect**`: An `Effect` descriptor object (`{ tag, create, destroy, deps, next }`), also stored in a separate circular linked list on `fiber.updateQueue`.
+- **`useState` / `useReducer**`: The current resolved state value (e.g., `0`or`{ count: 1 }`).
+- **`useMemo`**: A tuple `[computedValue, deps]`.
+- **`useCallback`**: A tuple `[callbackFunction, deps]`.
+- **`useRef`**: An object `{ current: initialValue }`.
+- **`useEffect` / `useLayoutEffect**`: An `Effect` descriptor object (`{ tag, create, destroy, deps, next }`), also stored in a separate circular linked list on `fiber.updateQueue`.
 
 ---
 
@@ -33,7 +32,7 @@ What `memoizedState` holds depends on the hook type:
 
 When a component runs:
 
-```jsx
+```js
 function UserProfile() {
   const [name, setName] = useState('Alex');    // Hook 1
   const [age, setAge] = useState(25);          // Hook 2
@@ -87,8 +86,8 @@ React swaps its internal hook dispatcher (`ReactCurrentDispatcher.current`) depe
 
 During updates, React maintains **two pointers** tracking both trees:
 
-* **`currentHook`**: Walks the old linked list in `current.memoizedState`.
-* **`workInProgressHook`**: Walks and builds the new list in `workInProgress.memoizedState`.
+- **`currentHook`**: Walks the old linked list in `current.memoizedState`.
+- **`workInProgressHook`**: Walks and builds the new list in `workInProgress.memoizedState`.
 
 ```typescript
 function updateWorkInProgressHook(): Hook {
@@ -122,7 +121,6 @@ function updateWorkInProgressHook(): Hook {
 
   return workInProgressHook;
 }
-
 ```
 
 ---
@@ -131,8 +129,8 @@ function updateWorkInProgressHook(): Hook {
 
 Because hooks rely strictly on **pointer advancement (`currentHook = currentHook.next`)** rather than keys or variable names:
 
-* **Conditional Hook Call:**
-If a hook inside an `if` statement is skipped on update, the list offset shifts by 1.
+- **Conditional Hook Call:**
+  If a hook inside an `if` statement is skipped on update, the list offset shifts by 1.
 
 ```text
 Mount:   [Hook 1: useState] -> [Hook 2: useEffect (Conditional)] -> [Hook 3: useState]
@@ -142,5 +140,5 @@ Update:  [Hook 1: useState] -> [Hook 3's code runs, but reads Hook 2's slot!]
 
 React reads `Hook 2`'s state for `Hook 3`, causing state type mismatches, corrupted data, or runtime crashes.
 
-* **Early Return:**
-Returning before all hooks execute leaves remaining hooks unvisited, causing React to throw the error: *"Rendered fewer hooks than expected"*.
+- **Early Return:**
+  Returning before all hooks execute leaves remaining hooks unvisited, causing React to throw the error: _"Rendered fewer hooks than expected"_.

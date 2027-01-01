@@ -2,8 +2,8 @@ A complete, interactive Command Line Interface (CLI) / Terminal component in Rea
 
 ### 1. Terminal Component (`Terminal.jsx`)
 
-```jsx
-import React, { useState, useRef, useEffect } from 'react';
+```js
+import React, { useState, useRef, useEffect } from "react";
 
 const AVAILABLE_COMMANDS = {
   help: () => (
@@ -16,19 +16,22 @@ const AVAILABLE_COMMANDS = {
       <br />• <strong>date</strong> - Display current date & time
     </div>
   ),
-  about: () => 'Full-stack software engineer passionate about interactive UIs and React systems.',
-  skills: () => 'JavaScript (ES6+), React, TypeScript, Node.js, Next.js, CSS/Tailwind',
+  about: () =>
+    "Full-stack software engineer passionate about interactive UIs and React systems.",
+  skills: () =>
+    "JavaScript (ES6+), React, TypeScript, Node.js, Next.js, CSS/Tailwind",
   date: () => new Date().toLocaleString(),
 };
 
 export default function Terminal() {
   const [history, setHistory] = useState([
     {
-      command: '',
-      output: 'Welcome to React CLI Terminal [Version 1.0.0]. Type "help" for a list of commands.',
+      command: "",
+      output:
+        'Welcome to React CLI Terminal [Version 1.0.0]. Type "help" for a list of commands.',
     },
   ]);
-  const [inputVal, setInputVal] = useState('');
+  const [inputVal, setInputVal] = useState("");
   const [commandHistory, setCommandHistory] = useState([]);
   const [historyPointer, setHistoryPointer] = useState(null);
 
@@ -37,7 +40,7 @@ export default function Terminal() {
 
   // Auto-scroll to the bottom when new logs appear
   useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [history]);
 
   // Keep focus on input when clicking inside terminal container
@@ -53,9 +56,9 @@ export default function Terminal() {
     setCommandHistory((prev) => [...prev, trimmed]);
     setHistoryPointer(null);
 
-    const [cmd, ...args] = trimmed.toLowerCase().split(' ');
+    const [cmd, ...args] = trimmed.toLowerCase().split(" ");
 
-    if (cmd === 'clear') {
+    if (cmd === "clear") {
       setHistory([]);
       return;
     }
@@ -71,10 +74,10 @@ export default function Terminal() {
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === 'Enter') {
+    if (e.key === "Enter") {
       handleCommand(inputVal);
-      setInputVal('');
-    } else if (e.key === 'ArrowUp') {
+      setInputVal("");
+    } else if (e.key === "ArrowUp") {
       e.preventDefault();
       if (!commandHistory.length) return;
 
@@ -85,14 +88,14 @@ export default function Terminal() {
 
       setHistoryPointer(nextPointer);
       setInputVal(commandHistory[nextPointer]);
-    } else if (e.key === 'ArrowDown') {
+    } else if (e.key === "ArrowDown") {
       e.preventDefault();
       if (historyPointer === null) return;
 
       const nextPointer = historyPointer + 1;
       if (nextPointer >= commandHistory.length) {
         setHistoryPointer(null);
-        setInputVal('');
+        setInputVal("");
       } else {
         setHistoryPointer(nextPointer);
         setInputVal(commandHistory[nextPointer]);
@@ -105,9 +108,9 @@ export default function Terminal() {
       {/* Terminal Title Bar */}
       <div style={styles.titleBar}>
         <div style={styles.windowControls}>
-          <span style={{ ...styles.dot, backgroundColor: '#ff5f56' }} />
-          <span style={{ ...styles.dot, backgroundColor: '#ffbd2e' }} />
-          <span style={{ ...styles.dot, backgroundColor: '#27c93f' }} />
+          <span style={{ ...styles.dot, backgroundColor: "#ff5f56" }} />
+          <span style={{ ...styles.dot, backgroundColor: "#ffbd2e" }} />
+          <span style={{ ...styles.dot, backgroundColor: "#27c93f" }} />
         </div>
         <span style={styles.windowTitle}>bash — 80x24</span>
       </div>
@@ -151,108 +154,107 @@ export default function Terminal() {
 
 const styles = {
   window: {
-    maxWidth: '750px',
-    width: '100%',
-    margin: '30px auto',
-    backgroundColor: '#0d1117',
-    borderRadius: '10px',
-    boxShadow: '0 20px 50px rgba(0,0,0,0.6)',
-    overflow: 'hidden',
-    border: '1px solid #30363d',
+    maxWidth: "750px",
+    width: "100%",
+    margin: "30px auto",
+    backgroundColor: "#0d1117",
+    borderRadius: "10px",
+    boxShadow: "0 20px 50px rgba(0,0,0,0.6)",
+    overflow: "hidden",
+    border: "1px solid #30363d",
     fontFamily: '"Fira Code", "Courier New", Courier, monospace',
-    cursor: 'text',
+    cursor: "text",
   },
   titleBar: {
-    backgroundColor: '#161b22',
-    padding: '10px 14px',
-    display: 'flex',
-    alignItems: 'center',
-    position: 'relative',
-    borderBottom: '1px solid #30363d',
-    userSelect: 'none',
+    backgroundColor: "#161b22",
+    padding: "10px 14px",
+    display: "flex",
+    alignItems: "center",
+    position: "relative",
+    borderBottom: "1px solid #30363d",
+    userSelect: "none",
   },
   windowControls: {
-    display: 'flex',
-    gap: '8px',
+    display: "flex",
+    gap: "8px",
   },
   dot: {
-    width: '12px',
-    height: '12px',
-    borderRadius: '50%',
-    display: 'inline-block',
+    width: "12px",
+    height: "12px",
+    borderRadius: "50%",
+    display: "inline-block",
   },
   windowTitle: {
-    position: 'absolute',
-    left: '50%',
-    transform: 'translateX(-50%)',
-    color: '#8b949e',
-    fontSize: '0.8rem',
+    position: "absolute",
+    left: "50%",
+    transform: "translateX(-50%)",
+    color: "#8b949e",
+    fontSize: "0.8rem",
   },
   body: {
-    padding: '18px',
-    minHeight: '320px',
-    maxHeight: '480px',
-    overflowY: 'auto',
-    fontSize: '0.92rem',
-    lineHeight: '1.5',
-    color: '#c9d1d9',
+    padding: "18px",
+    minHeight: "320px",
+    maxHeight: "480px",
+    overflowY: "auto",
+    fontSize: "0.92rem",
+    lineHeight: "1.5",
+    color: "#c9d1d9",
   },
   entry: {
-    marginBottom: '12px',
+    marginBottom: "12px",
   },
   promptLine: {
-    display: 'flex',
-    gap: '8px',
-    color: '#f0f6fc',
-    fontWeight: '600',
+    display: "flex",
+    gap: "8px",
+    color: "#f0f6fc",
+    fontWeight: "600",
   },
   promptSymbol: {
-    color: '#58a6ff',
-    userSelect: 'none',
+    color: "#58a6ff",
+    userSelect: "none",
   },
   output: {
-    marginTop: '4px',
-    color: '#8b949e',
-    wordBreak: 'break-word',
+    marginTop: "4px",
+    color: "#8b949e",
+    wordBreak: "break-word",
   },
   inputContainer: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
   },
   input: {
-    background: 'transparent',
-    border: 'none',
-    outline: 'none',
-    color: '#f0f6fc',
-    fontFamily: 'inherit',
-    fontSize: 'inherit',
+    background: "transparent",
+    border: "none",
+    outline: "none",
+    color: "#f0f6fc",
+    fontFamily: "inherit",
+    fontSize: "inherit",
     flexGrow: 1,
     padding: 0,
     margin: 0,
   },
 };
-
 ```
 
 ---
 
 ### Core Mechanics
 
-* **Command Registry Dictionary:** `AVAILABLE_COMMANDS` maps text tokens directly to execution functions, making it trivial to add new commands without touching the rendering logic.
-* **Shell History Navigation:** Pressing `ArrowUp` or `ArrowDown` navigates previous commands using the `historyPointer` index, mirroring standard Unix shell behavior.
-* **Focus Trap:** Clicking anywhere inside the terminal window triggers `focusInput()` to bring keyboard focus right back to the `<input>`.
-* **Smooth Auto-Scroll:** The `terminalEndRef` element paired with `scrollIntoView()` guarantees the user always sees the newest command output.
+- **Command Registry Dictionary:** `AVAILABLE_COMMANDS` maps text tokens directly to execution functions, making it trivial to add new commands without touching the rendering logic.
+- **Shell History Navigation:** Pressing `ArrowUp` or `ArrowDown` navigates previous commands using the `historyPointer` index, mirroring standard Unix shell behavior.
+- **Focus Trap:** Clicking anywhere inside the terminal window triggers `focusInput()` to bring keyboard focus right back to the `<input>`.
+- **Smooth Auto-Scroll:** The `terminalEndRef` element paired with `scrollIntoView()` guarantees the user always sees the newest command output.
 
 # **React CLI / Terminal Component – Senior-Level Code Review**
 
 Your implementation is a good starting point for a portfolio-style interactive terminal. It demonstrates several useful React concepts:
 
-* `useState` for terminal output and command history.
-* `useRef` for input focus and scrolling.
-* `useEffect` for automatic scrolling.
-* A command registry for extensible command execution.
-* Keyboard events for shell-like history navigation.
+- `useState` for terminal output and command history.
+- `useRef` for input focus and scrolling.
+- `useEffect` for automatic scrolling.
+- A command registry for extensible command execution.
+- Keyboard events for shell-like history navigation.
 
 However, there are some important bugs and production-level improvements.
 
@@ -276,7 +278,7 @@ However, there are some important bugs and production-level improvements.
 Your current code:
 
 ```javascript
-const [cmd, ...args] = trimmed.toLowerCase().split(' ');
+const [cmd, ...args] = trimmed.toLowerCase().split(" ");
 ```
 
 Input:
@@ -296,7 +298,7 @@ search React
 Becomes:
 
 ```javascript
-["search", "react"]
+["search", "react"];
 ```
 
 This changes the user's original argument casing.
@@ -323,26 +325,25 @@ const COMMANDS = {
       "about   - About developer",
       "skills  - Technical skills",
       "date    - Current date",
-      "clear   - Clear terminal"
-    ]
+      "clear   - Clear terminal",
+    ],
   },
 
   about: {
     description: "About developer",
     execute: () =>
-      "Full-stack developer passionate about building scalable applications."
+      "Full-stack developer passionate about building scalable applications.",
   },
 
   skills: {
     description: "Show technical skills",
-    execute: () =>
-      "React, JavaScript, TypeScript, Node.js, Next.js"
+    execute: () => "React, JavaScript, TypeScript, Node.js, Next.js",
   },
 
   date: {
     description: "Display current date",
-    execute: () => new Date().toLocaleString()
-  }
+    execute: () => new Date().toLocaleString(),
+  },
 };
 ```
 
@@ -356,8 +357,8 @@ const COMMANDS = {
 
   contact: {
     description: "Display contact information",
-    execute: () => "Contact: developer@example.com"
-  }
+    execute: () => "Contact: developer@example.com",
+  },
 };
 ```
 
@@ -369,7 +370,7 @@ This version fixes command parsing, history navigation, stable keys, focus handl
 
 **Terminal.jsx**
 
-```jsx
+```js
 import React, { useEffect, useRef, useState } from "react";
 
 const MAX_OUTPUT_ENTRIES = 200;
@@ -379,26 +380,25 @@ const COMMANDS = {
     description: "Show available commands",
     execute: () =>
       Object.entries(COMMANDS).map(
-        ([name, command]) => `${name} - ${command.description}`
-      )
+        ([name, command]) => `${name} - ${command.description}`,
+      ),
   },
 
   about: {
     description: "About the developer",
     execute: () =>
-      "Full-stack developer passionate about interactive applications."
+      "Full-stack developer passionate about interactive applications.",
   },
 
   skills: {
     description: "Show technical skills",
-    execute: () =>
-      "JavaScript, React, TypeScript, Node.js, Next.js, CSS"
+    execute: () => "JavaScript, React, TypeScript, Node.js, Next.js, CSS",
   },
 
   date: {
     description: "Display current date and time",
-    execute: () => new Date().toLocaleString()
-  }
+    execute: () => new Date().toLocaleString(),
+  },
 };
 
 export default function Terminal() {
@@ -406,8 +406,8 @@ export default function Terminal() {
     {
       id: 1,
       command: "",
-      result: 'Welcome! Type "help" to see available commands.'
-    }
+      result: 'Welcome! Type "help" to see available commands.',
+    },
   ]);
 
   const [input, setInput] = useState("");
@@ -422,7 +422,7 @@ export default function Terminal() {
   useEffect(() => {
     endRef.current?.scrollIntoView({
       behavior: "auto",
-      block: "end"
+      block: "end",
     });
   }, [output]);
 
@@ -430,13 +430,10 @@ export default function Terminal() {
     const entry = {
       id: outputIdRef.current++,
       command,
-      result
+      result,
     };
 
-    setOutput(previous => [
-      ...previous,
-      entry
-    ].slice(-MAX_OUTPUT_ENTRIES));
+    setOutput((previous) => [...previous, entry].slice(-MAX_OUTPUT_ENTRIES));
   };
 
   const executeCommand = async (rawInput) => {
@@ -445,10 +442,7 @@ export default function Terminal() {
     if (!trimmed) return;
 
     // Keep command history separate from displayed output.
-    setCommands(previous => [
-      ...previous,
-      trimmed
-    ]);
+    setCommands((previous) => [...previous, trimmed]);
 
     setHistoryIndex(null);
     draftRef.current = "";
@@ -465,10 +459,7 @@ export default function Terminal() {
     const registeredCommand = COMMANDS[command];
 
     if (!registeredCommand) {
-      addOutput(
-        trimmed,
-        `Command not found: ${commandName}. Type "help".`
-      );
+      addOutput(trimmed, `Command not found: ${commandName}. Type "help".`);
       return;
     }
 
@@ -477,10 +468,7 @@ export default function Terminal() {
 
       addOutput(trimmed, result);
     } catch (error) {
-      addOutput(
-        trimmed,
-        "An error occurred while executing the command."
-      );
+      addOutput(trimmed, "An error occurred while executing the command.");
     }
   };
 
@@ -530,21 +518,14 @@ export default function Terminal() {
   };
 
   return (
-    <div
-      className="terminal"
-      onClick={() => inputRef.current?.focus()}
-    >
+    <div className="terminal" onClick={() => inputRef.current?.focus()}>
       <div className="terminal-title">
         <span>● ● ●</span>
         <span>React Terminal</span>
       </div>
 
-      <div
-        className="terminal-body"
-        role="region"
-        aria-label="Terminal output"
-      >
-        {output.map(entry => (
+      <div className="terminal-body" role="region" aria-label="Terminal output">
+        {output.map((entry) => (
           <div key={entry.id} className="terminal-entry">
             {entry.command && (
               <div className="terminal-command">
@@ -563,19 +544,14 @@ export default function Terminal() {
           </div>
         ))}
 
-        <form
-          className="terminal-input"
-          onSubmit={handleSubmit}
-        >
-          <label htmlFor="terminal-command">
-            guest@react:~$
-          </label>
+        <form className="terminal-input" onSubmit={handleSubmit}>
+          <label htmlFor="terminal-command">guest@react:~$</label>
 
           <input
             id="terminal-command"
             ref={inputRef}
             value={input}
-            onChange={event => setInput(event.target.value)}
+            onChange={(event) => setInput(event.target.value)}
             onKeyDown={handleKeyDown}
             autoComplete="off"
             autoCapitalize="off"
@@ -643,10 +619,10 @@ Loading projects...
 
 For asynchronous commands, add:
 
-* Pending state.
-* Error output.
-* Request cancellation where appropriate.
-* A policy for handling commands submitted while another command is running.
+- Pending state.
+- Error output.
+- Request cancellation where appropriate.
+- A policy for handling commands submitted while another command is running.
 
 ### **C. Add a proper parser**
 
@@ -670,11 +646,11 @@ A production parser should understand quoted arguments, escaped quotes, and inva
 
 A terminal is a custom interactive interface, so consider:
 
-* Visible keyboard focus.
-* A properly labeled input.
-* Screen-reader announcements for new output.
-* A way to pause or control rapid output.
-* Avoiding an overly aggressive focus behavior.
+- Visible keyboard focus.
+- A properly labeled input.
+- Screen-reader announcements for new output.
+- A way to pause or control rapid output.
+- Avoiding an overly aggressive focus behavior.
 
 Also, clicking inside the terminal is a focus convenience, not a true focus trap. A focus trap is generally used for modal dialogs and restricts keyboard focus to a defined region.
 
@@ -706,24 +682,24 @@ If you append output immediately when each request finishes, the display order d
 
 A senior implementation should decide on a clear execution model:
 
-* **Sequential:** execute one command at a time, preserving submission order.
-* **Concurrent:** allow multiple commands, but associate each result with its command ID and display it according to a defined ordering policy.
+- **Sequential:** execute one command at a time, preserving submission order.
+- **Concurrent:** allow multiple commands, but associate each result with its command ID and display it according to a defined ordering policy.
 
 For a terminal-like experience, sequential execution is often simpler.
 
 ## **7. Additional features worth implementing**
 
-* `projects` – display portfolio projects.
-* `experience` – display employment history.
-* `contact` – display contact information.
-* `education` – display education.
-* `whoami` – display current user.
-* `history` – display previously entered commands.
-* `clear` – clear output.
-* `help` – display command descriptions.
-* Tab completion – suggest available commands.
-* Ctrl+C – cancel a running command.
-* Command aliases – support alternative command names.
+- `projects` – display portfolio projects.
+- `experience` – display employment history.
+- `contact` – display contact information.
+- `education` – display education.
+- `whoami` – display current user.
+- `history` – display previously entered commands.
+- `clear` – clear output.
+- `help` – display command descriptions.
+- Tab completion – suggest available commands.
+- Ctrl+C – cancel a running command.
+- Command aliases – support alternative command names.
 
 ## **8. Interview-ready explanation**
 
@@ -770,8 +746,9 @@ const COMMANDS = new Map([
     {
       description: "Display available commands",
       aliases: ["?", "commands"],
-      execute: () => "Available commands: help, about, skills, projects, experience, contact, education, whoami, history, date, clear"
-    }
+      execute: () =>
+        "Available commands: help, about, skills, projects, experience, contact, education, whoami, history, date, clear",
+    },
   ],
   [
     "about",
@@ -779,25 +756,24 @@ const COMMANDS = new Map([
       description: "Developer overview",
       aliases: ["bio"],
       execute: () =>
-        "Full-stack developer passionate about React and modern web applications."
-    }
+        "Full-stack developer passionate about React and modern web applications.",
+    },
   ],
   [
     "whoami",
     {
       description: "Display current user",
       aliases: ["user"],
-      execute: () => "guest"
-    }
+      execute: () => "guest",
+    },
   ],
   [
     "skills",
     {
       description: "Display technical skills",
       aliases: ["stack"],
-      execute: () =>
-        "JavaScript, TypeScript, React, Node.js, Next.js, CSS"
-    }
+      execute: () => "JavaScript, TypeScript, React, Node.js, Next.js, CSS",
+    },
   ],
   [
     "projects",
@@ -807,42 +783,42 @@ const COMMANDS = new Map([
       execute: () => [
         "1. Financial Dashboard",
         "2. E-learning Platform",
-        "3. Banking Application"
-      ]
-    }
+        "3. Banking Application",
+      ],
+    },
   ],
   [
     "experience",
     {
       description: "Display employment history",
       aliases: ["exp"],
-      execute: () => "Employment history goes here."
-    }
+      execute: () => "Employment history goes here.",
+    },
   ],
   [
     "education",
     {
       description: "Display education",
       aliases: ["edu"],
-      execute: () => "Computer Engineering"
-    }
+      execute: () => "Computer Engineering",
+    },
   ],
   [
     "contact",
     {
       description: "Display contact information",
       aliases: ["email"],
-      execute: () => "Email: developer@example.com"
-    }
+      execute: () => "Email: developer@example.com",
+    },
   ],
   [
     "date",
     {
       description: "Display current date and time",
       aliases: ["now"],
-      execute: () => new Date().toLocaleString()
-    }
-  ]
+      execute: () => new Date().toLocaleString(),
+    },
+  ],
 ]);
 
 const ALIASES = new Map();
@@ -866,8 +842,8 @@ const [cmd, ...args] = trimmed.toLowerCase().split(" ");
 
 It has two problems:
 
-* Multiple spaces can create empty arguments.
-* Lowercasing the entire input changes argument values.
+- Multiple spaces can create empty arguments.
+- Lowercasing the entire input changes argument values.
 
 Use:
 
@@ -879,7 +855,7 @@ function parseCommand(input) {
 
   return {
     commandName,
-    args: parts
+    args: parts,
   };
 }
 ```
@@ -914,9 +890,7 @@ function getSuggestions(input) {
     return [...COMMANDS.keys()];
   }
 
-  return [...COMMANDS.keys()].filter(command =>
-    command.startsWith(value)
-  );
+  return [...COMMANDS.keys()].filter((command) => command.startsWith(value));
 }
 ```
 
@@ -944,9 +918,7 @@ The `history` command should display previously entered commands.
 
 ```javascript
 function getHistoryOutput(commandHistory) {
-  return commandHistory.map(
-    (command, index) => `${index + 1}  ${command}`
-  );
+  return commandHistory.map((command, index) => `${index + 1}  ${command}`);
 }
 ```
 
@@ -982,7 +954,7 @@ async function executeAsyncCommand() {
 
   try {
     const response = await fetch("/api/projects", {
-      signal: controller.signal
+      signal: controller.signal,
     });
 
     if (!response.ok) {
@@ -1018,11 +990,11 @@ if (e.ctrlKey && e.key.toLowerCase() === "c") {
 
 For a production implementation, also:
 
-* Display `^C` in the terminal output.
-* Track which command is running.
-* Prevent accidental cancellation of unrelated commands.
-* Handle cancellation separately from ordinary errors.
-* Ignore late results from commands that have already been cancelled.
+- Display `^C` in the terminal output.
+- Track which command is running.
+- Prevent accidental cancellation of unrelated commands.
+- Handle cancellation separately from ordinary errors.
+- Ignore late results from commands that have already been cancelled.
 
 `AbortController` cancels supported client-side operations; it does not guarantee that a server-side operation has been rolled back.
 
@@ -1088,7 +1060,7 @@ const initialState = {
   commandHistory: [],
   historyPointer: null,
   isRunning: false,
-  suggestions: []
+  suggestions: [],
 };
 
 function terminalReducer(state, action) {
@@ -1096,39 +1068,33 @@ function terminalReducer(state, action) {
     case "SET_INPUT":
       return {
         ...state,
-        input: action.value
+        input: action.value,
       };
 
     case "ADD_COMMAND":
       return {
         ...state,
-        commandHistory: [
-          ...state.commandHistory,
-          action.command
-        ],
+        commandHistory: [...state.commandHistory, action.command],
         historyPointer: null,
-        input: ""
+        input: "",
       };
 
     case "ADD_OUTPUT":
       return {
         ...state,
-        output: [
-          ...state.output,
-          action.entry
-        ]
+        output: [...state.output, action.entry],
       };
 
     case "CLEAR_OUTPUT":
       return {
         ...state,
-        output: []
+        output: [],
       };
 
     case "SET_RUNNING":
       return {
         ...state,
-        isRunning: action.value
+        isRunning: action.value,
       };
 
     default:
@@ -1189,7 +1155,7 @@ Use an asynchronous command registry.
 const COMMANDS = {
   help: {
     description: "Show available commands",
-    execute: async () => "Available commands: help, projects, search"
+    execute: async () => "Available commands: help, projects, search",
   },
 
   projects: {
@@ -1202,7 +1168,7 @@ const COMMANDS = {
       }
 
       return response.json();
-    }
+    },
   },
 
   search: {
@@ -1211,7 +1177,7 @@ const COMMANDS = {
       const query = args.join(" ");
 
       const response = await fetch(
-        `/api/projects?q=${encodeURIComponent(query)}`
+        `/api/projects?q=${encodeURIComponent(query)}`,
       );
 
       if (!response.ok) {
@@ -1219,8 +1185,8 @@ const COMMANDS = {
       }
 
       return response.json();
-    }
-  }
+    },
+  },
 };
 ```
 
@@ -1247,24 +1213,21 @@ const [output, setOutput] = useState([]);
 async function handleCommand(commandName, args) {
   setIsRunning(true);
 
-  setOutput(prev => [
+  setOutput((prev) => [
     ...prev,
     { type: "command", text: `${commandName} ${args.join(" ")}` },
-    { type: "status", text: "Executing..." }
+    { type: "status", text: "Executing..." },
   ]);
 
   try {
     const result = await executeCommand(commandName, args);
 
-    setOutput(prev => [
+    setOutput((prev) => [
       ...prev,
-      { type: "result", text: JSON.stringify(result) }
+      { type: "result", text: JSON.stringify(result) },
     ]);
   } catch (error) {
-    setOutput(prev => [
-      ...prev,
-      { type: "error", text: error.message }
-    ]);
+    setOutput((prev) => [...prev, { type: "error", text: error.message }]);
   } finally {
     setIsRunning(false);
   }
@@ -1294,8 +1257,8 @@ If both responses update the same output state, the older React result may overw
 
 There are two possible policies:
 
-* **Latest-wins:** Only the most recent command result is displayed.
-* **Independent execution:** Every command gets its own output entry, and results appear under their original commands.
+- **Latest-wins:** Only the most recent command result is displayed.
+- **Independent execution:** Every command gets its own output entry, and results appear under their original commands.
 
 For a search terminal, latest-wins is often appropriate.
 
@@ -1319,7 +1282,7 @@ async function searchProjects(query) {
   try {
     const response = await fetch(
       `/api/projects?q=${encodeURIComponent(query)}`,
-      { signal: controller.signal }
+      { signal: controller.signal },
     );
 
     if (!response.ok) {
@@ -1335,7 +1298,6 @@ async function searchProjects(query) {
 
     setSearchResults(data);
     setSearchStatus("success");
-
   } catch (error) {
     if (error.name === "AbortError") return;
 
@@ -1378,29 +1340,23 @@ function loadCommandHistory() {
 }
 
 function useCommandHistory() {
-  const [commandHistory, setCommandHistory] =
-    useState(loadCommandHistory);
+  const [commandHistory, setCommandHistory] = useState(loadCommandHistory);
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(commandHistory)
-      );
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(commandHistory));
     } catch {
       // Storage may be unavailable or full.
     }
   }, [commandHistory]);
 
   const addCommand = (command) => {
-    setCommandHistory(prev =>
-      [...prev, command].slice(-100)
-    );
+    setCommandHistory((prev) => [...prev, command].slice(-100));
   };
 
   return {
     commandHistory,
-    addCommand
+    addCommand,
   };
 }
 ```
@@ -1408,20 +1364,17 @@ function useCommandHistory() {
 Usage:
 
 ```javascript
-const {
-  commandHistory,
-  addCommand
-} = useCommandHistory();
+const { commandHistory, addCommand } = useCommandHistory();
 ```
 
 **Important considerations:**
 
-* `sessionStorage` survives page refreshes in the same tab.
-* It is generally cleared when the tab's session ends.
-* Separate tabs normally have separate storage areas.
-* Browser storage can be unavailable or throw exceptions.
-* Limit stored commands to prevent unnecessary storage growth.
-* Don't persist sensitive command arguments, credentials, or tokens.
+- `sessionStorage` survives page refreshes in the same tab.
+- It is generally cleared when the tab's session ends.
+- Separate tabs normally have separate storage areas.
+- Browser storage can be unavailable or throw exceptions.
+- Limit stored commands to prevent unnecessary storage growth.
+- Don't persist sensitive command arguments, credentials, or tokens.
 
 For a terminal that needs history across browser sessions, `localStorage` or server-side persistence may be more appropriate.
 
@@ -1463,7 +1416,7 @@ npm install @tanstack/react-virtual
 
 Example:
 
-```jsx
+```js
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
@@ -1474,7 +1427,7 @@ function TerminalOutput({ lines }) {
     count: lines.length,
     getScrollElement: () => parentRef.current,
     estimateSize: () => 24,
-    overscan: 10
+    overscan: 10,
   });
 
   return (
@@ -1482,16 +1435,16 @@ function TerminalOutput({ lines }) {
       ref={parentRef}
       style={{
         height: 400,
-        overflow: "auto"
+        overflow: "auto",
       }}
     >
       <div
         style={{
           height: virtualizer.getTotalSize(),
-          position: "relative"
+          position: "relative",
         }}
       >
-        {virtualizer.getVirtualItems().map(item => (
+        {virtualizer.getVirtualItems().map((item) => (
           <div
             key={lines[item.index].id}
             style={{
@@ -1500,7 +1453,7 @@ function TerminalOutput({ lines }) {
               left: 0,
               width: "100%",
               height: item.size,
-              transform: `translateY(${item.start}px)`
+              transform: `translateY(${item.start}px)`,
             }}
           >
             {lines[item.index].text}
@@ -1516,12 +1469,12 @@ This example assumes fixed-height rows. For wrapped terminal output, use dynamic
 
 **Senior-level considerations:**
 
-* Keep output IDs stable.
-* Use bounded output retention where possible.
-* Avoid recreating the entire output array unnecessarily.
-* Preserve scroll position when old lines are added or removed.
-* Auto-scroll only if the user was already near the bottom.
-* Handle variable-height output carefully.
+- Keep output IDs stable.
+- Use bounded output retention where possible.
+- Avoid recreating the entire output array unnecessarily.
+- Preserve scroll position when old lines are added or removed.
+- Auto-scroll only if the user was already near the bottom.
+- Handle variable-height output carefully.
 
 Virtualization reduces DOM rendering costs, but it does not eliminate the memory cost of storing 100,000 output records.
 
@@ -1572,9 +1525,7 @@ function tokenize(input) {
 Usage:
 
 ```javascript
-const tokens = tokenize(
-  'search "React Developer"'
-);
+const tokens = tokenize('search "React Developer"');
 
 console.log(tokens);
 ```
@@ -1582,7 +1533,7 @@ console.log(tokens);
 Output:
 
 ```javascript
-["search", "React Developer"]
+["search", "React Developer"];
 ```
 
 This handles basic single- and double-quoted arguments, but does not support escaped quotes or malformed-quote reporting.
@@ -1632,9 +1583,7 @@ async function executeCommandChain(input) {
     const command = COMMANDS[commandName];
 
     if (!command) {
-      throw new Error(
-        `Command not found: ${commandName}`
-      );
+      throw new Error(`Command not found: ${commandName}`);
     }
 
     await command.execute(args);
@@ -1690,20 +1639,20 @@ const COMMANDS = {
   help: {
     description: "Show commands",
     roles: ["guest", "user", "admin"],
-    execute: () => "Available commands"
+    execute: () => "Available commands",
   },
 
   projects: {
     description: "Show projects",
     roles: ["guest", "user", "admin"],
-    execute: () => "Project list"
+    execute: () => "Project list",
   },
 
   admin: {
     description: "Admin dashboard",
     roles: ["admin"],
-    execute: () => "Admin dashboard"
-  }
+    execute: () => "Admin dashboard",
+  },
 };
 ```
 
@@ -1743,11 +1692,11 @@ A user can modify client-side JavaScript or call an API directly.
 
 The backend must independently verify:
 
-* Authentication.
-* User identity.
-* Roles and permissions.
-* Resource ownership.
-* Authorization for every protected operation.
+- Authentication.
+- User identity.
+- Roles and permissions.
+- Resource ownership.
+- Authorization for every protected operation.
 
 For example, hiding the `delete-project` command from a guest is useful for UX, but the backend must still reject unauthorized delete requests.
 
@@ -1757,32 +1706,25 @@ A terminal is highly interactive, so accessibility should be part of its archite
 
 ### **Use semantic elements**
 
-```jsx
-<div
-  role="region"
-  aria-label="Interactive terminal"
->
+```js
+<div role="region" aria-label="Interactive terminal">
   <div
     role="log"
     aria-label="Terminal output"
     aria-live="polite"
     aria-relevant="additions"
   >
-    {output.map(entry => (
-      <div key={entry.id}>
-        {entry.text}
-      </div>
+    {output.map((entry) => (
+      <div key={entry.id}>{entry.text}</div>
     ))}
   </div>
 
-  <label htmlFor="terminal-input">
-    Enter command
-  </label>
+  <label htmlFor="terminal-input">Enter command</label>
 
   <input
     id="terminal-input"
     value={inputVal}
-    onChange={e => setInputVal(e.target.value)}
+    onChange={(e) => setInputVal(e.target.value)}
   />
 </div>
 ```
@@ -1805,10 +1747,10 @@ A terminal is highly interactive, so accessibility should be part of its archite
 
 A better strategy is to announce:
 
-* Command execution started.
-* Command completed.
-* Command failed.
-* Command cancelled.
+- Command execution started.
+- Command completed.
+- Command failed.
+- Command cancelled.
 
 Use a separate, concise live region for these status messages. Test with actual screen readers because virtualization and `aria-live` can interact in unexpected ways.
 
@@ -1816,12 +1758,12 @@ Use a separate, concise live region for these status messages. Test with actual 
 
 **Problem:** Users may need multiple independent terminals, each maintaining its own:
 
-* Command history.
-* Output.
-* Input value.
-* Running commands.
-* Current working context.
-* Session status.
+- Command history.
+- Output.
+- Input value.
+- Running commands.
+- Current working context.
+- Session status.
 
 For example:
 
@@ -1843,29 +1785,22 @@ const initialSessions = [
     input: "",
     output: [],
     commandHistory: [],
-    isRunning: false
-  }
+    isRunning: false,
+  },
 ];
 
 function sessionsReducer(state, action) {
   switch (action.type) {
     case "ADD_SESSION":
-      return [
-        ...state,
-        action.session
-      ];
+      return [...state, action.session];
 
     case "UPDATE_SESSION":
-      return state.map(session =>
-        session.id === action.id
-          ? { ...session, ...action.updates }
-          : session
+      return state.map((session) =>
+        session.id === action.id ? { ...session, ...action.updates } : session,
       );
 
     case "REMOVE_SESSION":
-      return state.filter(
-        session => session.id !== action.id
-      );
+      return state.filter((session) => session.id !== action.id);
 
     default:
       return state;
@@ -1875,18 +1810,14 @@ function sessionsReducer(state, action) {
 
 ### **Parent component**
 
-```jsx
+```js
 function TerminalManager() {
-  const [sessions, dispatch] = useReducer(
-    sessionsReducer,
-    initialSessions
-  );
+  const [sessions, dispatch] = useReducer(sessionsReducer, initialSessions);
 
-  const [activeSessionId, setActiveSessionId] =
-    useState("terminal-1");
+  const [activeSessionId, setActiveSessionId] = useState("terminal-1");
 
   const activeSession = sessions.find(
-    session => session.id === activeSessionId
+    (session) => session.id === activeSessionId,
   );
 
   function addSession() {
@@ -1900,8 +1831,8 @@ function TerminalManager() {
         input: "",
         output: [],
         commandHistory: [],
-        isRunning: false
-      }
+        isRunning: false,
+      },
     });
 
     setActiveSessionId(id);
@@ -1909,15 +1840,10 @@ function TerminalManager() {
 
   return (
     <div>
-      <button onClick={addSession}>
-        New Terminal
-      </button>
+      <button onClick={addSession}>New Terminal</button>
 
-      {sessions.map(session => (
-        <button
-          key={session.id}
-          onClick={() => setActiveSessionId(session.id)}
-        >
+      {sessions.map((session) => (
+        <button key={session.id} onClick={() => setActiveSessionId(session.id)}>
           {session.name}
         </button>
       ))}
@@ -1951,9 +1877,9 @@ Use **Vitest or Jest with React Testing Library and user-event**.
 
 Test three layers separately:
 
-* Command parser: unit tests.
-* Command executor: unit tests with mocked APIs.
-* Terminal component: interaction tests.
+- Command parser: unit tests.
+- Command executor: unit tests with mocked APIs.
+- Terminal component: interaction tests.
 
 ### **A. Test keyboard navigation**
 
@@ -2007,21 +1933,17 @@ describe("Terminal keyboard navigation", () => {
 ```javascript
 describe("Command parser", () => {
   it("parses quoted arguments", () => {
-    expect(
-      tokenize('search "React Developer"')
-    ).toEqual([
+    expect(tokenize('search "React Developer"')).toEqual([
       "search",
-      "React Developer"
+      "React Developer",
     ]);
   });
 
   it("parses multiple arguments", () => {
-    expect(
-      tokenize("search react typescript")
-    ).toEqual([
+    expect(tokenize("search react typescript")).toEqual([
       "search",
       "react",
-      "typescript"
+      "typescript",
     ]);
   });
 });
@@ -2044,13 +1966,13 @@ it("cancels an API request", async () => {
   });
 
   const request = fetchMock("/api/projects", {
-    signal: controller.signal
+    signal: controller.signal,
   });
 
   controller.abort();
 
   await expect(request).rejects.toMatchObject({
-    name: "AbortError"
+    name: "AbortError",
   });
 });
 ```

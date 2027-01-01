@@ -297,7 +297,7 @@ Alternatively, you can combine **`useState`**, **`useEffect`**, and **`try-catch
 
 #### **Example: Error Boundary in Functional Component (using `useState` and `useEffect`)**
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 // Error Boundary using React Hooks
@@ -383,7 +383,7 @@ npm install react-error-boundary
 
 1. Use the library in your components:
 
-```jsx
+```js
 import React from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
@@ -443,8 +443,8 @@ Below is a complete, production-ready Error Boundary setup in TypeScript, includ
 
 This class component implements both `getDerivedStateFromError` (to update state and show fallback UI) and `componentDidCatch` (to send error reports to monitoring services like Sentry, LogRocket, or Datadog).
 
-```tsx
-import React, { Component, ErrorInfo, ReactNode } from 'react';
+```js
+import React, { Component, ErrorInfo, ReactNode } from "react";
 
 interface FallbackProps {
   error: Error;
@@ -483,7 +483,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
   // 2. Log error info to external services or console
   public componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
-    console.error('Uncaught error caught by ErrorBoundary:', error, errorInfo);
+    console.error("Uncaught error caught by ErrorBoundary:", error, errorInfo);
 
     // Call optional custom error logging callback (e.g., Sentry)
     if (this.props.onError) {
@@ -535,29 +535,29 @@ function DefaultErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
     <div
       role="alert"
       style={{
-        padding: '24px',
-        margin: '20px auto',
-        maxWidth: '500px',
-        border: '1px solid #f5c6cb',
-        borderRadius: '8px',
-        backgroundColor: '#f8d7da',
-        color: '#721c24',
-        fontFamily: 'sans-serif',
+        padding: "24px",
+        margin: "20px auto",
+        maxWidth: "500px",
+        border: "1px solid #f5c6cb",
+        borderRadius: "8px",
+        backgroundColor: "#f8d7da",
+        color: "#721c24",
+        fontFamily: "sans-serif",
       }}
     >
       <h2 style={{ marginTop: 0 }}>Something went wrong.</h2>
-      <p style={{ fontSize: '14px', color: '#495057' }}>
-        {error.message || 'An unexpected error occurred in this section.'}
+      <p style={{ fontSize: "14px", color: "#495057" }}>
+        {error.message || "An unexpected error occurred in this section."}
       </p>
       <button
         onClick={resetErrorBoundary}
         style={{
-          padding: '8px 16px',
-          backgroundColor: '#721c24',
-          color: '#ffffff',
-          border: 'none',
-          borderRadius: '4px',
-          cursor: 'pointer',
+          padding: "8px 16px",
+          backgroundColor: "#721c24",
+          color: "#ffffff",
+          border: "none",
+          borderRadius: "4px",
+          cursor: "pointer",
         }}
       >
         Try Again
@@ -565,7 +565,6 @@ function DefaultErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -574,16 +573,28 @@ function DefaultErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
 
 In a production app, wrap critical sections independently (e.g., individual dashboard widgets, navigation sidebar, main content area) so an error in one component doesn't crash the rest of the application.
 
-```tsx
-import React from 'react';
-import { ErrorBoundary } from './components/ErrorBoundary';
+```js
+import React from "react";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 
 // Custom Fallback for a specific widget
-function WidgetErrorFallback({ error, resetErrorBoundary }: { error: Error; resetErrorBoundary: () => void }) {
+function WidgetErrorFallback({
+  error,
+  resetErrorBoundary,
+}: {
+  error: Error;
+  resetErrorBoundary: () => void;
+}) {
   return (
-    <div style={{ padding: '16px', border: '1px dashed #dc3545', borderRadius: '6px' }}>
+    <div
+      style={{
+        padding: "16px",
+        border: "1px dashed #dc3545",
+        borderRadius: "6px",
+      }}
+    >
       <h4>Failed to load widget</h4>
-      <p style={{ fontSize: '12px' }}>{error.message}</p>
+      <p style={{ fontSize: "12px" }}>{error.message}</p>
       <button onClick={resetErrorBoundary}>Reload Widget</button>
     </div>
   );
@@ -592,7 +603,7 @@ function WidgetErrorFallback({ error, resetErrorBoundary }: { error: Error; rese
 // Sentry / External Log Integration
 const logErrorToMonitoring = (error: Error, errorInfo: React.ErrorInfo) => {
   // Example: Sentry.captureException(error, { extra: { componentStack: errorInfo.componentStack } });
-  console.log('Reporting error to monitoring service:', error.message);
+  console.log("Reporting error to monitoring service:", error.message);
 };
 
 export default function App() {
@@ -602,14 +613,27 @@ export default function App() {
         <h1>Application Header</h1>
       </header>
 
-      <main style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', padding: '20px' }}>
+      <main
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "20px",
+          padding: "20px",
+        }}
+      >
         {/* Widget 1 wrapped in its own Error Boundary */}
-        <ErrorBoundary FallbackComponent={WidgetErrorFallback} onError={logErrorToMonitoring}>
+        <ErrorBoundary
+          FallbackComponent={WidgetErrorFallback}
+          onError={logErrorToMonitoring}
+        >
           <AnalyticsWidget />
         </ErrorBoundary>
 
         {/* Widget 2 wrapped independently */}
-        <ErrorBoundary FallbackComponent={WidgetErrorFallback} onError={logErrorToMonitoring}>
+        <ErrorBoundary
+          FallbackComponent={WidgetErrorFallback}
+          onError={logErrorToMonitoring}
+        >
           <UserProfileWidget />
         </ErrorBoundary>
       </main>
@@ -623,9 +647,8 @@ function AnalyticsWidget() {
 
 function UserProfileWidget() {
   // Simulating an unexpected rendering crash
-  throw new Error('Database connection failed while loading user profile.');
+  throw new Error("Database connection failed while loading user profile.");
 }
-
 ```
 
 ---
@@ -642,8 +665,8 @@ To pass an async or event handler error into the nearest Error Boundary, trigger
 
 ### Helper Hook: `useErrorHandler`
 
-```tsx
-import { useState, useCallback } from 'react';
+```js
+import { useState, useCallback } from "react";
 
 export function useErrorHandler() {
   const [, setError] = useState<null>(null);
@@ -655,21 +678,20 @@ export function useErrorHandler() {
     });
   }, []);
 }
-
 ```
 
 ### Usage inside a Component
 
-```tsx
-import React from 'react';
-import { useErrorHandler } from './useErrorHandler';
+```js
+import React from "react";
+import { useErrorHandler } from "./useErrorHandler";
 
 export function AsyncDataLoader() {
   const handleError = useErrorHandler();
 
   const handleFetchData = async () => {
     try {
-      const response = await fetch('/api/data-does-not-exist');
+      const response = await fetch("/api/data-does-not-exist");
       if (!response.ok) {
         throw new Error(`API Error: ${response.statusText}`);
       }
@@ -681,7 +703,6 @@ export function AsyncDataLoader() {
 
   return <button onClick={handleFetchData}>Fetch Async Data</button>;
 }
-
 ```
 
 ---

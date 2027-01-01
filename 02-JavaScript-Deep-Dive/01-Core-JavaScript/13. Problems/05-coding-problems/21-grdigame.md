@@ -51,7 +51,7 @@ The key architectural principle for this problem is separating the grid data mod
 
 ### Production-Ready React Implementation
 
-```tsx
+```js
 import React, { useState, useEffect, useCallback } from 'react';
 
 interface Position {
@@ -201,12 +201,12 @@ export const GridGame: React.FC = () => {
 
 When interviewers add complexity during follow-up rounds:
 
-* **Obstacles / Impassable Tiles**:
-Store an array of blocked coordinates `obstacles: Position[]`. In `moveRobot`, check if `nextRobot` matches any obstacle coordinate before updating; if it matches, treat it as a wall collision (no-op).
+- **Obstacles / Impassable Tiles**:
+  Store an array of blocked coordinates `obstacles: Position[]`. In `moveRobot`, check if `nextRobot` matches any obstacle coordinate before updating; if it matches, treat it as a wall collision (no-op).
 
-* **Multiple Candies**:
-Transform `candy` state into an array `candies: Position[]`. In collision detection, filter out the collected candy, increment score, and append a new random candy avoiding all current occupied cells (robot + remaining candies + obstacles).
+- **Multiple Candies**:
+  Transform `candy` state into an array `candies: Position[]`. In collision detection, filter out the collected candy, increment score, and append a new random candy avoiding all current occupied cells (robot + remaining candies + obstacles).
 
-* **Timer / Move Limits**:
-Add an active game status flag (`status: 'idle' | 'playing' | 'gameover'`) and a tick counter decremented via a managed timer. Ensure keyboard handlers ignore inputs once the countdown hits zero.
-[text](../../Interview/career-and-guides/1793777251895.pdf)
+- **Timer / Move Limits**:
+  Add an active game status flag (`status: 'idle' | 'playing' | 'gameover'`) and a tick counter decremented via a managed timer. Ensure keyboard handlers ignore inputs once the countdown hits zero.
+  [text](../../Interview/career-and-guides/1793777251895.pdf)

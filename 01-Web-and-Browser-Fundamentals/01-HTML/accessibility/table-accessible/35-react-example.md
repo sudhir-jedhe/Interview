@@ -1,6 +1,6 @@
 # React Example
 
-```jsx
+```js
 <select>
   <optgroup label="Frontend">
     <option>React</option>
@@ -14,5 +14,4 @@
 </select>
 ```
 
-***
-
+---

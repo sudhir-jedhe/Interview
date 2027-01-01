@@ -2,7 +2,7 @@ Here is a complete, working example demonstrating two independent forms (e.g., a
 
 It uses **`useOptimistic`** to apply instant UI updates and **`AbortController`** to cancel in-flight network requests if a user rapidly resubmits a form, preventing race conditions.
 
-```tsx
+```js
 import React, { useState, useOptimistic, useTransition, useRef } from 'react';
 
 // 1. Data Models

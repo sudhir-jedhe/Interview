@@ -14,7 +14,7 @@ Every component must have:
 
 Example — Button API:
 
-```tsx
+```js
 type ButtonProps = {
   variant?: "primary" | "secondary" | "danger";
   size?: "sm" | "md" | "lg";
@@ -33,4 +33,3 @@ Consistent APIs help:
 - Refactoring
 
 ---
-

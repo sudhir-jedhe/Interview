@@ -1,6 +1,6 @@
 # Why does one of these break with a search term containing a space?
 
-```tsx
+```js
 const query = 'red shoes';
 
 // Version A

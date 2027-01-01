@@ -1,10 +1,10 @@
 # What's the Console Output Order?
 
-```jsx
+```js
 function App() {
-  console.log('render');
+  console.log("render");
   React.useEffect(() => {
-    console.log('effect');
+    console.log("effect");
   });
   return <div>hi</div>;
 }

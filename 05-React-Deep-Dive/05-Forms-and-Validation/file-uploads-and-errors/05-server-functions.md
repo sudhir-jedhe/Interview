@@ -8,29 +8,27 @@ A function becomes a Server Function when marked with the **`'use server'`** dir
 
 1. **Inline (inside a Server Component):**
 
-```jsx
+```js
 async function updateUsername(formData) {
-  'use server';
-  const newName = formData.get('username');
+  "use server";
+  const newName = formData.get("username");
   await db.users.update({ name: newName });
 }
-
 ```
 
 1. **Module-level (in a dedicated server file):**
 
 ```javascript
 // actions.js
-'use server';
+"use server";
 
 export async function updateUser(formData) {
-  const newName = formData.get('username');
+  const newName = formData.get("username");
   await db.users.update({ name: newName });
 }
-
 ```
 
-*Note: Module-level Server Functions can be imported and used in both Server and Client Components.*
+_Note: Module-level Server Functions can be imported and used in both Server and Client Components._
 
 ---
 
@@ -40,8 +38,8 @@ export async function updateUser(formData) {
 
 Server Functions are designed to integrate natively with the HTML `<form>` element via the `action` prop. When a user submits the form, React automatically captures all form inputs into a `FormData` object and passes it to the Server Function.
 
-```jsx
-import { updateUser } from './actions';
+```js
+import { updateUser } from "./actions";
 
 function ProfileForm() {
   return (
@@ -51,28 +49,28 @@ function ProfileForm() {
     </form>
   );
 }
-
 ```
 
 ### Invoking from Client Components (Event Handlers)
 
 You can import module-level Server Functions directly into Client Components and trigger them from event handlers (like `onClick`) or custom asynchronous workflows.
 
-```jsx
-'use client';
-import { incrementLikes } from './actions';
+```js
+"use client";
+import { incrementLikes } from "./actions";
 
 export function LikeButton({ postId, likes }) {
   return (
-    <button onClick={async () => {
-      // Calls the server function directly from the browser!
-      await incrementLikes(postId);
-    }}>
+    <button
+      onClick={async () => {
+        // Calls the server function directly from the browser!
+        await incrementLikes(postId);
+      }}
+    >
       Likes: {likes}
     </button>
   );
 }
-
 ```
 
 ### Progressive Enhancement
@@ -83,5 +81,5 @@ Because Server Functions rely on native HTML form actions, forms using Server Fu
 
 ## 3. Security & Best Practices
 
-* **Secure by Default:** Code inside a Server Function *never* runs on the client. Database passwords, secret API keys, and internal backend services remain completely hidden from the browser.
-* **Automatic RPC Serialization:** React handles serializing arguments passed from client components to server functions and serializing return values back. However, you should treat all inputs coming from client invocations as untrusted and validate them using validation libraries (like Zod) before performing database operations.
+- **Secure by Default:** Code inside a Server Function _never_ runs on the client. Database passwords, secret API keys, and internal backend services remain completely hidden from the browser.
+- **Automatic RPC Serialization:** React handles serializing arguments passed from client components to server functions and serializing return values back. However, you should treat all inputs coming from client invocations as untrusted and validate them using validation libraries (like Zod) before performing database operations.

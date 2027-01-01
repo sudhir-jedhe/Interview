@@ -6,13 +6,13 @@ Build a contact list with a search filter and a "sort by name" button. Each row 
 
 ## Step 1 — the buggy version (index as key)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 const CONTACTS = [
-  { id: 'c1', name: 'Priya Shah' },
-  { id: 'c2', name: 'Ahmed Khan' },
-  { id: 'c3', name: 'Bo Chen' },
+  { id: "c1", name: "Priya Shah" },
+  { id: "c2", name: "Ahmed Khan" },
+  { id: "c3", name: "Bo Chen" },
 ];
 
 function ContactRowBuggy({ name }) {
@@ -33,10 +33,10 @@ function ContactRowBuggy({ name }) {
 }
 
 function ContactListBuggy() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
 
   const visible = CONTACTS.filter((c) =>
-    c.name.toLowerCase().includes(query.toLowerCase())
+    c.name.toLowerCase().includes(query.toLowerCase()),
   );
 
   return (
@@ -61,8 +61,8 @@ function ContactListBuggy() {
 
 ## Step 2 — the fix (stable ID as key)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function ContactRowFixed({ id, name, favorite, onToggleFavorite }) {
   return (
@@ -80,7 +80,7 @@ function ContactRowFixed({ id, name, favorite, onToggleFavorite }) {
 }
 
 function ContactListFixed() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   // Lift "favorite" out of the row entirely, into a Set keyed by stable id —
   // this both fixes the key bug AND removes the class of bug going forward.
   const [favorites, setFavorites] = useState(new Set());
@@ -94,7 +94,7 @@ function ContactListFixed() {
   }
 
   const visible = CONTACTS.filter((c) =>
-    c.name.toLowerCase().includes(query.toLowerCase())
+    c.name.toLowerCase().includes(query.toLowerCase()),
   );
 
   return (
@@ -124,7 +124,7 @@ export default ContactListFixed;
 
 ## Why this works
 
-- The buggy version keys rows by their position in the *filtered* array, but the filtered array's membership and order change on every keystroke — so "index 2" refers to a different contact from one render to the next, and React reuses that DOM node/component instance (and its `useState` favorite flag) for whichever contact now lands there.
+- The buggy version keys rows by their position in the _filtered_ array, but the filtered array's membership and order change on every keystroke — so "index 2" refers to a different contact from one render to the next, and React reuses that DOM node/component instance (and its `useState` favorite flag) for whichever contact now lands there.
 - The fixed version keys by `c.id`, which is stable regardless of filtering or sorting — React now correctly tracks "this row is Bo Chen" across any reordering.
 - Going further, lifting `favorite` out of the row component into a parent-level `Set<id>` removes the bug class entirely: there's no per-instance state to mismatch in the first place, since "is this id favorited" is looked up by id on every render, not carried inside an ephemeral component instance.
 - This same list would break identically under a "sort by name" button for the same reason — sorting reorders the array, and index keys reassign state to the wrong row whenever order changes, not just when items are removed.

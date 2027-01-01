@@ -10,7 +10,7 @@ Here is a clean, reusable custom hook pattern and component implementation for t
 
 ### A. Custom Reusable Hook: `useIntersectionObserver`
 
-```tsx
+```js
 import { useEffect, useState, useRef, RefObject } from 'react';
 
 interface UseIntersectionObserverProps {
@@ -63,7 +63,7 @@ export function useIntersectionObserver(
 
 ### B. Infinite Scroll / On-Demand Data Fetching Component
 
-```tsx
+```js
 import React, { useState, useEffect, useCallback } from 'react';
 import { useIntersectionObserver } from './useIntersectionObserver';
 
@@ -147,31 +147,30 @@ Instead of waiting for the loader sentinel to hit the viewport ($0\text{px}$ mar
 
 For lazy-loading static components or heavy UI panels (e.g., charts, maps, image galleries), unobserve the DOM node immediately once it enters the viewport to save memory CPU overhead:
 
-```tsx
+```js
 // Loads an expensive component only when scrolled into view
 function LazyWidget() {
   const [ref, isVisible] = useIntersectionObserver({
-    rootMargin: '100px',
+    rootMargin: "100px",
     freezeOnceVisible: true, // Stops observing once triggered
   });
 
   return (
-    <div ref={ref} style={{ minHeight: '300px' }}>
+    <div ref={ref} style={{ minHeight: "300px" }}>
       {isVisible ? <HeavyChartComponent /> : <SkeletonLoader />}
     </div>
   );
 }
-
 ```
 
 ### C. Prevent Infinite Trigger Loops
 
-* Ensure the sentinel element or skeleton loader has a **defined minimum height** (e.g., `min-height: 20px`). If the target sentinel has a height of `0px` and the list is empty, it may trigger continuous execution loops.
-* Combine `isIntersecting` checks with a explicit `loading` state flag (`!loading`) to prevent duplicate overlapping network calls.
+- Ensure the sentinel element or skeleton loader has a **defined minimum height** (e.g., `min-height: 20px`). If the target sentinel has a height of `0px` and the list is empty, it may trigger continuous execution loops.
+- Combine `isIntersecting` checks with a explicit `loading` state flag (`!loading`) to prevent duplicate overlapping network calls.
 
 ---
 
 # 3. Native Alternative: `loading="lazy"` vs `IntersectionObserver`
 
-* **Use Native `loading="lazy"**` for basic `<img>` and `<iframe>` elements. The browser handles native image lazy-loading automatically without JS.
-* **Use `IntersectionObserver**` for API data fetching, infinite scrolling, delayed video playback, complex UI component mounting, and trigger tracking/analytics.
+- **Use Native `loading="lazy"**`for basic`<img>`and`<iframe>` elements. The browser handles native image lazy-loading automatically without JS.
+- **Use `IntersectionObserver**` for API data fetching, infinite scrolling, delayed video playback, complex UI component mounting, and trigger tracking/analytics.

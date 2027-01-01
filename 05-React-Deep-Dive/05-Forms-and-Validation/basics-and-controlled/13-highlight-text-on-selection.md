@@ -2,7 +2,7 @@
 
 // Implement a hook in React that will return the selected text on the web page and the coordinates of the selection so that a popup can be shown to Tweet the selected text just like Medium.
 
-```jsx
+```js
 const useSelectionText = (ref) => {
   // to store the selected text
   // and tools

@@ -4,21 +4,21 @@
 
 You're handed this broken page — users report that after an admin updates the "featured announcement" banner text via a separate admin tool (which writes directly to the database, no revalidation call), the public homepage keeps showing the old announcement for hours. Diagnose the cause and fix it.
 
-```tsx
+```js
 // app/page.tsx — the buggy version
 async function getAnnouncement() {
-  const res = await fetch('https://api.example.com/announcement')
-  return res.json()
+  const res = await fetch("https://api.example.com/announcement");
+  return res.json();
 }
 
 export default async function HomePage() {
-  const announcement = await getAnnouncement()
+  const announcement = await getAnnouncement();
   return (
     <div>
       <Banner text={announcement.text} />
       <MainContent />
     </div>
-  )
+  );
 }
 ```
 
@@ -30,27 +30,27 @@ export default async function HomePage() {
 
 The correct fix depends on how fresh the announcement genuinely needs to be. Given it's an admin-triggered, infrequent change, on-demand tag-based revalidation (rather than switching to `no-store`, which would needlessly make the whole homepage dynamic) is the right approach:
 
-```tsx
+```js
 // app/page.tsx — fixed
 async function getAnnouncement() {
-  const res = await fetch('https://api.example.com/announcement', {
-    next: { tags: ['announcement'] },
-  })
-  return res.json()
+  const res = await fetch("https://api.example.com/announcement", {
+    next: { tags: ["announcement"] },
+  });
+  return res.json();
 }
 
 export default async function HomePage() {
-  const announcement = await getAnnouncement()
+  const announcement = await getAnnouncement();
   return (
     <div>
       <Banner text={announcement.text} />
       <MainContent />
     </div>
-  )
+  );
 }
 ```
 
-```tsx
+```js
 // app/admin/actions/update-announcement.ts
 'use server'
 

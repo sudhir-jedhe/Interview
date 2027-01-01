@@ -26,7 +26,7 @@ Scoped CSS by file.
 
 Example:
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 <button className={styles.primary}>Click</button>;
@@ -44,7 +44,7 @@ Great for:
 
 Uses tagged template literals:
 
-```jsx
+```js
 const Button = styled.button`
   background: #2563eb;
   color: white;
@@ -74,7 +74,7 @@ Popular in older React apps.
 
 Similar to styled-components but faster.
 
-```jsx
+```js
 import { css } from "@emotion/react";
 
 <button
@@ -96,7 +96,7 @@ Utility-first CSS.
 
 Example:
 
-```jsx
+```js
 <button className="bg-blue-500 text-white px-4 py-2 rounded-md">Click</button>
 ```
 
@@ -203,4 +203,3 @@ Used by:
 | Legacy apps       | Sass + CSS Modules       |
 
 ---
-

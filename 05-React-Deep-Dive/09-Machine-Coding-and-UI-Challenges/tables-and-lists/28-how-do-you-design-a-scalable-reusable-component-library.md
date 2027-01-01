@@ -21,11 +21,11 @@ Map UI elements to a strict hierarchy to prevent leaky abstractions and cyclical
 
 ```
 
-* **Design Tokens (Base Layer):** Platform-agnostic JSON definitions compiling down to CSS variables and TypeScript constants via Style Dictionary.
-* **Atoms:** Indivisible primitive UI elements that cannot be broken down further without losing practical utility.
-* **Molecules:** Functional compositions of 2–3 atoms (e.g., `Input` + `Label` + `ErrorMessage` = `FormField`).
-* **Organisms:** Complex, self-contained interactive widgets with internal layout coordination (e.g., `DataTable` with sorting, search, and pagination).
-* **Templates / Patterns:** Reusable structural layouts providing slots for organisms and molecules without hardcoded domain data.
+- **Design Tokens (Base Layer):** Platform-agnostic JSON definitions compiling down to CSS variables and TypeScript constants via Style Dictionary.
+- **Atoms:** Indivisible primitive UI elements that cannot be broken down further without losing practical utility.
+- **Molecules:** Functional compositions of 2–3 atoms (e.g., `Input` + `Label` + `ErrorMessage` = `FormField`).
+- **Organisms:** Complex, self-contained interactive widgets with internal layout coordination (e.g., `DataTable` with sorting, search, and pagination).
+- **Templates / Patterns:** Reusable structural layouts providing slots for organisms and molecules without hardcoded domain data.
 
 ---
 
@@ -37,7 +37,7 @@ To prevent "mega-props" (`<Modal hasSecondaryButton="{true}" isFooterFixed="{fal
 
 Expose sub-components sharing an implicit React Context. This hands composition and layout control over to the consumer:
 
-```tsx
+```js
 import React, { createContext, useContext, useState } from 'react';
 
 const TabsContext = createContext<{ activeTab: string; setActiveTab: (id: string) => void } | null>(null);
@@ -83,7 +83,7 @@ Tabs.Content = function TabContent({ value, children }: { value: string; childre
 
 Allow components to render alternate HTML tags or third-party router links (`<Link>`, `<NavLink>`) while preserving the library's styling and ARIA attributes:
 
-```tsx
+```js
 import { Slot } from '@radix-ui/react-slot';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -107,33 +107,32 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 Use `class-variance-authority` (CVA) to manage visual states systematically:
 
 ```typescript
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva, type VariantProps } from "class-variance-authority";
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50',
+  "inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       intent: {
-        primary: 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800',
-        secondary: 'bg-slate-100 text-slate-900 hover:bg-slate-200',
-        danger: 'bg-red-600 text-white hover:bg-red-700',
-        outline: 'border border-slate-300 bg-transparent hover:bg-slate-100',
+        primary: "bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800",
+        secondary: "bg-slate-100 text-slate-900 hover:bg-slate-200",
+        danger: "bg-red-600 text-white hover:bg-red-700",
+        outline: "border border-slate-300 bg-transparent hover:bg-slate-100",
       },
       size: {
-        sm: 'h-8 px-3 text-xs rounded-md',
-        md: 'h-10 px-4 text-sm rounded-lg',
-        lg: 'h-12 px-6 text-base rounded-lg',
+        sm: "h-8 px-3 text-xs rounded-md",
+        md: "h-10 px-4 text-sm rounded-lg",
+        lg: "h-12 px-6 text-base rounded-lg",
       },
     },
     defaultVariants: {
-      intent: 'primary',
-      size: 'md',
+      intent: "primary",
+      size: "md",
     },
-  }
+  },
 );
 
 export type ButtonVariantProps = VariantProps<typeof buttonVariants>;
-
 ```
 
 ---
@@ -151,7 +150,7 @@ Storybook serves as the component sandbox, living documentation, and automated t
 
 #### A. Interactive Stories with Controls & Documentation
 
-```tsx
+```js
 // src/components/Button.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from './Button';
@@ -190,7 +189,7 @@ export const Primary: Story = {
 
 Automate user behavior simulations directly inside Storybook using `@storybook/test`:
 
-```tsx
+```js
 // src/components/FormField.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
@@ -236,6 +235,6 @@ For enterprise scalability, manage the library via a Turborepo monorepo with exp
 | `@org/ui`         | Styled, variant-driven components (Atoms $\rightarrow$ Organisms) | CVA, Vanilla Extract / Tailwind |
 | `@org/icons`      | Optimized, tree-shakeable SVG icon components                     | SVGR                            |
 
-* Configure `"sideEffects": false` in each `package.json` to enable dead-code elimination.
-* Provide dual ESM/CJS exports via `tsup` or `vite build --mode lib`.
-* Enforce versioning and release notes using **Changesets** on pull requests.
+- Configure `"sideEffects": false` in each `package.json` to enable dead-code elimination.
+- Provide dual ESM/CJS exports via `tsup` or `vite build --mode lib`.
+- Enforce versioning and release notes using **Changesets** on pull requests.

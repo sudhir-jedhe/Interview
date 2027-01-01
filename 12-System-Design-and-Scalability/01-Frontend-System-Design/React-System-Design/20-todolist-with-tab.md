@@ -106,7 +106,7 @@ App
 
 # 4. State Design
 
-```jsx
+```js
 const [todos, setTodos] = useState([]);
 
 const [activeTab, setActiveTab] = useState("all");
@@ -135,7 +135,7 @@ src/
 
 # 6. Tabs Component
 
-```jsx
+```js
 const TABS = [
   {
     key: "all",
@@ -180,7 +180,7 @@ export default function Tabs({ activeTab, setActiveTab, todos }) {
 
 # 7. AddTodo Component
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function AddTodo({ onAdd }) {
@@ -218,7 +218,7 @@ export default function AddTodo({ onAdd }) {
 
 # 8. TodoItem Component
 
-```jsx
+```js
 export default function TodoItem({ todo, onToggle, onDelete }) {
   return (
     <li className="todo-item">
@@ -242,7 +242,7 @@ export default function TodoItem({ todo, onToggle, onDelete }) {
 
 # 9. TodoList Component
 
-```jsx
+```js
 import TodoItem from "./TodoItem";
 
 export default function TodoList({ todos, onToggle, onDelete }) {
@@ -269,7 +269,7 @@ export default function TodoList({ todos, onToggle, onDelete }) {
 
 # 10. Main App
 
-```jsx
+```js
 import { useState, useEffect, useMemo } from "react";
 
 import Tabs from "./components/Tabs";
@@ -622,7 +622,7 @@ Supports touch, keyboard, and accessibility.
 
 ### State
 
-```jsx
+```js
 const [draggedId, setDraggedId] = useState(null);
 ```
 
@@ -630,7 +630,7 @@ const [draggedId, setDraggedId] = useState(null);
 
 ### Handlers
 
-```jsx
+```js
 function handleDragStart(id) {
   setDraggedId(id);
 }
@@ -665,7 +665,7 @@ function handleDrop(targetId) {
 
 ### Update Todo Item
 
-```jsx
+```js
 <li
   draggable
   onDragStart={() => handleDragStart(todo.id)}
@@ -720,7 +720,7 @@ npm install
 
 ### Setup Sortable Context
 
-```jsx
+```js
 import { DndContext, closestCenter } from "@dnd-kit/core";
 
 import {
@@ -737,7 +737,7 @@ import { CSS } from "@dnd-kit/utilities";
 
 ### Sortable Item
 
-```jsx
+```js
 function SortableTodo({ todo, onToggle, onDelete }) {
   const { attributes, listeners, setNodeRef, transform, transition } =
     useSortable({
@@ -761,7 +761,7 @@ function SortableTodo({ todo, onToggle, onDelete }) {
 
 ### DnD Handler
 
-```jsx
+```js
 function handleDragEnd(event) {
   const { active, over } = event;
 
@@ -779,7 +779,7 @@ function handleDragEnd(event) {
 
 ### Wrap List
 
-```jsx
+```js
 <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
   <SortableContext
     items={todos.map((t) => t.id)}
@@ -829,7 +829,7 @@ Microsoft To Do
 
 ## State
 
-```jsx
+```js
 const [editingId, setEditingId] = useState(null);
 
 const [editText, setEditText] = useState("");
@@ -839,7 +839,7 @@ const [editText, setEditText] = useState("");
 
 ## Enter Edit Mode
 
-```jsx
+```js
 function startEdit(todo) {
   setEditingId(todo.id);
   setEditText(todo.text);
@@ -850,7 +850,7 @@ function startEdit(todo) {
 
 ## Save Edit
 
-```jsx
+```js
 function saveEdit() {
   if (!editText.trim()) {
     cancelEdit();
@@ -876,7 +876,7 @@ function saveEdit() {
 
 ## Cancel Edit
 
-```jsx
+```js
 function cancelEdit() {
   setEditingId(null);
   setEditText("");
@@ -887,7 +887,7 @@ function cancelEdit() {
 
 ## Handle Key Down
 
-```jsx
+```js
 function handleKeyDown(event) {
   if (event.key === "Enter") {
     saveEdit();
@@ -903,7 +903,7 @@ function handleKeyDown(event) {
 
 ## Update Todo Item
 
-```jsx
+```js
 {
   editingId === todo.id ? (
     <input
@@ -1043,7 +1043,7 @@ export async function reorderTodos(orderedIds) {
 
 ## Load Todos on Mount
 
-```jsx
+```js
 useEffect(() => {
   fetchTodos()
     .then(setTodos)
@@ -1055,7 +1055,7 @@ useEffect(() => {
 
 ## Add Todo (Optimistic UI)
 
-```jsx
+```js
 async function addTodo(text) {
   const tempTodo = {
     id: `temp-${Date.now()}`,
@@ -1079,7 +1079,7 @@ async function addTodo(text) {
 
 ## Toggle Complete
 
-```jsx
+```js
 async function toggleTodo(id) {
   const previous = todos;
 
@@ -1110,7 +1110,7 @@ async function toggleTodo(id) {
 
 ## Delete Todo
 
-```jsx
+```js
 async function removeTodo(id) {
   const previous = todos;
 
@@ -1130,7 +1130,7 @@ async function removeTodo(id) {
 
 After drag ends:
 
-```jsx
+```js
 await reorderTodos(updated.map((t) => t.id));
 ```
 
@@ -1321,7 +1321,7 @@ Reusable across app.
 
 More idiomatic React version:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 export function useDebounce(value, delay = 500) {
@@ -1345,7 +1345,7 @@ export function useDebounce(value, delay = 500) {
 
 ## State
 
-```jsx
+```js
 const [editText, setEditText] = useState(todo.text);
 
 const debouncedText = useDebounce(editText, 500);
@@ -1355,7 +1355,7 @@ const debouncedText = useDebounce(editText, 500);
 
 ## Editable Input
 
-```jsx
+```js
 <input value={editText} onChange={(e) => setEditText(e.target.value)} />
 ```
 
@@ -1363,7 +1363,7 @@ const debouncedText = useDebounce(editText, 500);
 
 ## Debounced Update Effect
 
-```jsx
+```js
 useEffect(() => {
   if (debouncedText === todo.text || !debouncedText.trim()) {
     return;
@@ -1377,7 +1377,7 @@ useEffect(() => {
 
 ## Backend Call
 
-```jsx
+```js
 async function updateTodoText(id, text) {
   try {
     await fetch(`/api/todos/${id}`, {
@@ -1411,13 +1411,13 @@ Saved
 
 State:
 
-```jsx
+```js
 const [status, setStatus] = useState("idle");
 ```
 
 Behavior:
 
-```jsx
+```js
 setStatus("saving");
 
 await updateTodoText(...);
@@ -1427,7 +1427,7 @@ setStatus("saved");
 
 Then reset after 2s:
 
-```jsx
+```js
 setTimeout(() => setStatus("idle"), 2000);
 ```
 
@@ -1435,7 +1435,7 @@ setTimeout(() => setStatus("idle"), 2000);
 
 ## Save Status UI
 
-```jsx
+```js
 {
   status === "saving" && <span>Saving...</span>;
 }
@@ -1463,7 +1463,7 @@ Use AbortController.
 
 ## Cancel Older Requests
 
-```jsx
+```js
 const abortRef = useRef(null);
 
 async function updateTodoText(id, text) {
@@ -1517,7 +1517,7 @@ Perfect.
 
 ## ✅ Skip Empty Text
 
-```jsx
+```js
 if (!debouncedText.trim()) return;
 ```
 
@@ -1527,7 +1527,7 @@ Avoids saving empty todos.
 
 ## ✅ Skip Same Value
 
-```jsx
+```js
 if (debouncedText === todo.text) {
   return;
 }
@@ -1539,7 +1539,7 @@ Avoids duplicate saves.
 
 ## ✅ Retry on Failure
 
-```jsx
+```js
 async function retry(fn, retries = 3) {
   for (let i = 0; i < retries; i++) {
     try {
@@ -1559,7 +1559,7 @@ async function retry(fn, retries = 3) {
 
 If user refreshes mid-edit:
 
-```jsx
+```js
 useEffect(() => {
   localStorage.setItem(`todo-draft-${todo.id}`, editText);
 }, [editText]);
@@ -1567,7 +1567,7 @@ useEffect(() => {
 
 Reload from draft:
 
-```jsx
+```js
 useEffect(() => {
   const draft = localStorage.getItem(`todo-draft-${todo.id}`);
 

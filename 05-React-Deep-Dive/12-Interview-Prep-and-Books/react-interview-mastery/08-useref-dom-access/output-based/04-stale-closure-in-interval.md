@@ -1,6 +1,6 @@
 # Output-Based: What number does a `setInterval` with an empty-deps effect get stuck at?
 
-```jsx
+```js
 function Timer() {
   const [count, setCount] = useState(0);
 

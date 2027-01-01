@@ -16,7 +16,7 @@ const User = React.memo(function User({ name }) {
 
 Parent component:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
@@ -101,7 +101,7 @@ Because JavaScript creates new references when new functions and objects are cre
 
 Example:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
@@ -135,7 +135,7 @@ On every parent render:
 
 Every time the parent renders, the inline function gets a new identity.
 
-```jsx
+```js
 <Child onClick={() => console.log("Hello")} />
 ```
 
@@ -150,7 +150,7 @@ Object.is(first, second); // false
 
 ### **Solution: **`useCallback()`
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
@@ -188,7 +188,7 @@ A new object is created on every parent render.
 
 ### **Solution: **`useMemo()`
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
@@ -344,7 +344,7 @@ Let's understand the important cases.
 
 A component consuming Context can re-render when the provider's value changes, even if the component is wrapped in `React.memo()`.
 
-```jsx
+```js
 const ThemeContext = createContext("light");
 
 const Child = React.memo(function Child() {
@@ -358,7 +358,7 @@ const Child = React.memo(function Child() {
 
 Parent:
 
-```jsx
+```js
 function App() {
   const [theme, setTheme] = useState("light");
 
@@ -384,7 +384,7 @@ Because Context updates are independent of the normal props comparison performed
 
 Split Context by responsibility and update frequency. Alternatively, read Context in a small outer component and pass only the required values to a memoized child.
 
-```jsx
+```js
 function ThemeContainer() {
   const theme = useContext(ThemeContext);
 
@@ -400,7 +400,7 @@ const MemoizedChild = React.memo(function Child({ theme }) {
 
 The component re-renders.
 
-```jsx
+```js
 const Counter = React.memo(function Counter() {
   const [count, setCount] = useState(0);
 
@@ -460,16 +460,16 @@ Try predicting the output before revealing each answer.
 **Question 1. Does Child render when only the parent's count changes?**
 
 const Child = React.memo(({ name }) => {\
-  console.log("Child rendered");\
-  return \<p>{name}\</p>;\
+ console.log("Child rendered");\
+ return \<p>{name}\</p>;\
 });\
 \
 function App() {\
-  const [count, setCount] = useState(0);\
-  return <>\
-  \<button onClick={() => setCount(c => c + 1)}>+\</button>\
-  \<Child name="Alex" />\
-  \</>;\
+ const [count, setCount] = useState(0);\
+ return <>\
+ \<button onClick={() => setCount(c => c + 1)}>+\</button>\
+ \<Child name="Alex" />\
+ \</>;\
 }
 
 > **Answer:**
@@ -479,16 +479,16 @@ No, not because of the parent update. The name prop remains the same primitive v
 **Question 2. Does Child render when the parent passes an inline object?**
 
 const Child = React.memo(({ user }) => {\
-  console.log("Child rendered");\
-  return \<p>{user.name}\</p>;\
+ console.log("Child rendered");\
+ return \<p>{user.name}\</p>;\
 });\
 \
 function App() {\
-  const [count, setCount] = useState(0);\
-  return <>\
-  \<button onClick={() => setCount(c => c + 1)}>+\</button>\
-  \<Child user={{ name: "Alex" }} />\
-  \</>;\
+ const [count, setCount] = useState(0);\
+ return <>\
+ \<button onClick={() => setCount(c => c + 1)}>+\</button>\
+ \<Child user={{ name: "Alex" }} />\
+ \</>;\
 }
 
 > **Answer:**
@@ -498,9 +498,9 @@ Yes. The object is recreated during every parent render, so its reference change
 **Question 3. Does memo prevent a component's own state update?**
 
 const Child = React.memo(() => {\
-  const [count, setCount] = useState(0);\
-  console.log("Child rendered");\
-  return \<button onClick={() => setCount(c => c + 1)}>{count}\</button>;\
+ const [count, setCount] = useState(0);\
+ console.log("Child rendered");\
+ return \<button onClick={() => setCount(c => c + 1)}>{count}\</button>;\
 });
 
 > **Answer:**
@@ -510,9 +510,9 @@ No. Updating Child's own state causes it to render.
 **Question 4. Does memo prevent Context-triggered rendering?**
 
 const Child = React.memo(() => {\
-  const theme = useContext(ThemeContext);\
-  console.log("Child rendered");\
-  return \<p>{theme}\</p>;\
+ const theme = useContext(ThemeContext);\
+ console.log("Child rendered");\
+ return \<p>{theme}\</p>;\
 });
 
 > **Answer:**

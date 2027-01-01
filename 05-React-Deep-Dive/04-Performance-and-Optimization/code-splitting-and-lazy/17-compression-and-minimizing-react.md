@@ -79,7 +79,7 @@ Code splitting allows you to split your large JavaScript bundle into smaller, mo
 
 - **React.lazy()**: Dynamically import components when they are needed. This reduces the size of the initial bundle and speeds up the app load time.
 
-```jsx
+```js
 import React, { Suspense } from "react";
 
 // Use lazy loading to load components dynamically
@@ -241,7 +241,7 @@ Distribute your React app through a **Content Delivery Network (CDN)** to ensure
 
 Minimizing and compressing a React app can significantly improve its performance. By combining strategies like **minification**, **Gzip/Brotli compression**, **code splitting**, **tree shaking**, and **image optimization**, you can drastically reduce the size of your React app and improve loading times. Additionally, leveraging **server-side rendering (SSR)** or **static site generation (SSG)** can further enhance the performance of your app. These techniques make your application more scalable, faster, and provide a better user experience.
 
-```jsx
+```js
 import React from "react";
 import VirtualizedList from "./components/VirtualizedList";
 
@@ -263,7 +263,7 @@ const App = () => {
 export default App;
 ```
 
-```jsx
+```js
 import React, { useState, useEffect, useRef } from "react";
 
 const VirtualizedList = ({ items, itemHeight, visibleItems }) => {

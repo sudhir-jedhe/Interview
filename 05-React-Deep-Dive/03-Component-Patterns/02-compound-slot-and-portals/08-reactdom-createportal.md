@@ -6,7 +6,7 @@ It is primarily used to break out of CSS containers that have `overflow: hidden`
 
 ## Syntax
 
-```tsx
+```js
 import { createPortal } from 'react-dom';
 
 createPortal(children, containerDomNode, key?)
@@ -15,7 +15,7 @@ createPortal(children, containerDomNode, key?)
 
 - **`children`**: Anything that React can render (JSX, string, component, fragment).
 - **`containerDomNode`**: A real DOM element where you want the JSX to render (e.g., `document.body` or `document.getElementById('modal-root')`).
-- **`key`** *(optional)*: A unique string or number to use as the portal's key.
+- **`key`** _(optional)_: A unique string or number to use as the portal's key.
 
 ---
 
@@ -44,7 +44,7 @@ Add a dedicated DOM node outside your main `#root` div:
 
 ### 2. Modal Component (`Modal.tsx`)
 
-```tsx
+```js
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -90,7 +90,7 @@ export function Modal({ isOpen, onClose, children }: ModalProps) {
 
 Even though a portaled element physically resides elsewhere in the real DOM tree, **React synthetic events bubble up through the React tree**, not the DOM tree.
 
-```tsx
+```js
 // Example: The button inside the portal triggers the parent's onClick handler!
 function Parent() {
   return (

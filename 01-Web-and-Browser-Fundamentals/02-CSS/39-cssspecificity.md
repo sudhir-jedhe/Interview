@@ -53,7 +53,7 @@ p {
 }
 ```
 
-*Warning:* Overusing `!important` destroys your stylesheet's maintainability, making it nearly impossible to debug later. Use it only as an absolute last resort (such as overriding third-party widget styles).
+_Warning:_ Overusing `!important` destroys your stylesheet's maintainability, making it nearly impossible to debug later. Use it only as an absolute last resort (such as overriding third-party widget styles).
 
 Cascade Layers (`@layer`) are a modern CSS feature designed specifically to stop "specificity wars" and eliminate the need for `!important`.
 
@@ -63,7 +63,7 @@ Here is how they solve the biggest headaches in CSS architecture.
 
 ## The Problem: The Specificity War
 
-Before layers, if a third-party library (like Bootstrap) styled a button using a highly specific selector, you had to write an even *uglier*, more specific selector to override it in your own stylesheet.
+Before layers, if a third-party library (like Bootstrap) styled a button using a highly specific selector, you had to write an even _uglier_, more specific selector to override it in your own stylesheet.
 
 ```css
 /* Third-party CSS you can't control */
@@ -119,12 +119,12 @@ You then wrap your CSS blocks inside the corresponding `@layer` rule.
 
 **The Result:** If an HTML element has both matching criteria (`<li class="active active-link" id="main-nav">`), **the text will be red**.
 
-Even though `#main-nav ul.menu li.active` has a massive specificity score, it loses entirely because the `.active-link` class lives in the `custom` layer, which was declared *after* the `framework` layer.
+Even though `#main-nav ul.menu li.active` has a massive specificity score, it loses entirely because the `.active-link` class lives in the `custom` layer, which was declared _after_ the `framework` layer.
 
 ## Key Behaviors to Know
 
-- **Specificity still exists *within* a layer:** If you have two conflicting rules inside the exact same `custom` layer, the browser falls back to the standard ID/Class/Element math to declare a winner.
-- **Unlayered CSS beats layered CSS:** To prevent existing websites from breaking when you introduce layers, any CSS written *outside* of a `@layer` block is automatically treated as the highest priority. It will override everything inside your layers.
+- **Specificity still exists _within_ a layer:** If you have two conflicting rules inside the exact same `custom` layer, the browser falls back to the standard ID/Class/Element math to declare a winner.
+- **Unlayered CSS beats layered CSS:** To prevent existing websites from breaking when you introduce layers, any CSS written _outside_ of a `@layer` block is automatically treated as the highest priority. It will override everything inside your layers.
 - **Importing directly into layers:** You can safely import entire third-party libraries directly into a low-priority layer so they never fight with your custom code:
 
 ```css
@@ -182,26 +182,40 @@ Other useful selectors:
 
 ```css
 /* Attribute selectors */
-input[required] {}
-input[type="email"] {}
+input[required] {
+}
+input[type="email"] {
+}
 
 /* Pseudo-classes */
-button:hover {}
-input:focus {}
-li:first-child {}
-li:last-child {}
-li:nth-child(2) {}
-input:checked {}
+button:hover {
+}
+input:focus {
+}
+li:first-child {
+}
+li:last-child {
+}
+li:nth-child(2) {
+}
+input:checked {
+}
 
 /* Pseudo-elements */
-p::before {}
-p::after {}
-p::first-letter {}
+p::before {
+}
+p::after {
+}
+p::first-letter {
+}
 
 /* Modern selectors */
-.card:has(input:invalid) {}
-:is(h1, h2, h3) {}
-:not(.disabled) {}
+.card:has(input:invalid) {
+}
+:is(h1, h2, h3) {
+}
+:not(.disabled) {
+}
 ```
 
 ## **3. CSS Specificity practical exercise**
@@ -211,9 +225,7 @@ Consider this HTML:
 ```html
 <div id="app">
   <div class="container">
-    <p class="message" id="text">
-      Hello React Developer
-    </p>
+    <p class="message" id="text">Hello React Developer</p>
   </div>
 </div>
 ```
@@ -486,9 +498,7 @@ Yes. Inline styles participate in the cascade and generally override normal auth
 Example:
 
 ```html
-<h1 class="title" style="color: orange;">
-  Hello React
-</h1>
+<h1 class="title" style="color: orange;">Hello React</h1>
 ```
 
 ```css
@@ -538,7 +548,7 @@ If every developer writes generic CSS classes like `.button`, `.container`, `.he
 
 Locally scoped CSS class names.
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button() {
@@ -579,10 +589,14 @@ function App() {
 Use a structured naming convention.
 
 ```css
-.transaction-card {}
-.transaction-card__title {}
-.transaction-card__button {}
-.transaction-card--active {}
+.transaction-card {
+}
+.transaction-card__title {
+}
+.transaction-card__button {
+}
+.transaction-card--active {
+}
 ```
 
 **4. Design system**

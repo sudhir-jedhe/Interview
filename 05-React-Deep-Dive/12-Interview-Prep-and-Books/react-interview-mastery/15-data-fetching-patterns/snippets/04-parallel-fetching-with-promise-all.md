@@ -1,6 +1,6 @@
 # Parallel Fetching With Promise.all
 
-```jsx
+```js
 function Dashboard({ userId }) {
   const [state, setState] = useState(null);
 
@@ -12,6 +12,10 @@ function Dashboard({ userId }) {
   }, [userId]);
 
   if (!state) return <p>Loading...</p>;
-  return <p>{state.user.name}: {state.stats.total} posts</p>;
+  return (
+    <p>
+      {state.user.name}: {state.stats.total} posts
+    </p>
+  );
 }
 ```

@@ -6,21 +6,21 @@ There are exactly three things that cause a function component to run again:
 2. **Its parent re-renders**, regardless of whether the props it receives actually changed.
 3. **A context it consumes changes value** (any component calling `useContext(MyContext)` re-renders when the provider's `value` changes, even if the consumer doesn't use the changed part).
 
-Note what's *not* on this list: props changing by themselves do not cause a re-render — a prop change only matters because it's usually the *result* of the parent re-rendering. If a parent re-renders and passes the exact same props, the child still re-renders (unless memoized).
+Note what's _not_ on this list: props changing by themselves do not cause a re-render — a prop change only matters because it's usually the _result_ of the parent re-rendering. If a parent re-renders and passes the exact same props, the child still re-renders (unless memoized).
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
   return (
     <div>
-      <button onClick={() => setCount(c => c + 1)}>{count}</button>
+      <button onClick={() => setCount((c) => c + 1)}>{count}</button>
       <Child />
     </div>
   );
 }
 
 function Child() {
-  console.log('Child rendered'); // logs on every Parent re-render
+  console.log("Child rendered"); // logs on every Parent re-render
   return <p>I don't use count at all</p>;
 }
 ```

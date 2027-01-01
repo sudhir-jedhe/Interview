@@ -33,7 +33,7 @@ self.onmessage = (event) => {
 
   // Heavy processing
   const filteredTransactions = transactions.filter(
-    (transaction) => transaction.amount > 10000
+    (transaction) => transaction.amount > 10000,
   );
 
   self.postMessage(filteredTransactions);
@@ -42,7 +42,7 @@ self.onmessage = (event) => {
 
 **Step 2: Use the worker in React**
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function TransactionDashboard({ transactions }) {
@@ -51,7 +51,7 @@ function TransactionDashboard({ transactions }) {
 
   useEffect(() => {
     const worker = new Worker(
-      new URL("./transaction.worker.js", import.meta.url)
+      new URL("./transaction.worker.js", import.meta.url),
     );
 
     workerRef.current = worker;
@@ -71,9 +71,7 @@ function TransactionDashboard({ transactions }) {
 
   return (
     <div>
-      <button onClick={processTransactions}>
-        Process Transactions
-      </button>
+      <button onClick={processTransactions}>Process Transactions</button>
 
       <p>Filtered records: {result.length}</p>
     </div>
@@ -137,17 +135,14 @@ With a Service Worker:
 ```javascript
 const CACHE_NAME = "banking-app-v1";
 
-const STATIC_ASSETS = [
-  "/",
-  "/index.html"
-];
+const STATIC_ASSETS = ["/", "/index.html"];
 
 // Install event
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(STATIC_ASSETS);
-    })
+    }),
   );
 });
 
@@ -158,9 +153,9 @@ self.addEventListener("activate", (event) => {
       return Promise.all(
         cacheNames
           .filter((name) => name !== CACHE_NAME)
-          .map((name) => caches.delete(name))
+          .map((name) => caches.delete(name)),
       );
-    })
+    }),
   );
 });
 
@@ -171,7 +166,7 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       return cachedResponse || fetch(event.request);
-    })
+    }),
   );
 });
 ```
@@ -187,15 +182,14 @@ import App from "./App";
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/service-worker.js")
+    navigator.serviceWorker
+      .register("/service-worker.js")
       .then(() => console.log("Service Worker registered"))
       .catch((error) => console.error(error));
   });
 }
 
-ReactDOM.createRoot(
-  document.getElementById("root")
-).render(<App />);
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
 ```
 
 **Execution flow:**
@@ -346,18 +340,23 @@ A Web Worker executes JavaScript in a separate thread, allowing CPU-intensive wo
 1. **Create Worker**
 
    Main thread creates a worker using `new Worker()`.
+
 2. **Initialize Worker**
 
    Browser loads and executes the worker script.
+
 3. **Send Message**
 
    Main thread sends data using `postMessage()`.
+
 4. **Process Data**
 
    Worker performs background calculations.
+
 5. **Return Result**
 
    Worker sends results using `self.postMessage()`.
+
 6. **Terminate Worker**
 
    Main thread calls `worker.terminate()` when it is no longer needed.
@@ -370,9 +369,7 @@ A Web Worker executes JavaScript in a separate thread, allowing CPU-intensive wo
 self.onmessage = (event) => {
   const transactions = event.data;
 
-  const filtered = transactions.filter(
-    (item) => item.amount > 10000
-  );
+  const filtered = transactions.filter((item) => item.amount > 10000);
 
   self.postMessage(filtered);
 };
@@ -445,13 +442,11 @@ You should identify each request so an old result cannot overwrite a newer resul
 self.onmessage = (event) => {
   const { requestId, transactions } = event.data;
 
-  const filtered = transactions.filter(
-    (item) => item.amount > 10000
-  );
+  const filtered = transactions.filter((item) => item.amount > 10000);
 
   self.postMessage({
     requestId,
-    result: filtered
+    result: filtered,
   });
 };
 ```
@@ -472,7 +467,7 @@ const handleProcess = () => {
 
   worker.postMessage({
     requestId,
-    transactions
+    transactions,
   });
 };
 ```
@@ -488,9 +483,11 @@ The main lifecycle has three important stages:
 1. **Install**
 
    Browser downloads the Service Worker script and fires the `install` event. We typically cache essential application assets here.
+
 2. **Activate**
 
    Fires when the worker becomes active. We typically clean up outdated caches here.
+
 3. **Fetch**
 
    Fires when controlled pages make eligible network requests. We can intercept requests and apply caching strategies.
@@ -502,16 +499,13 @@ The main lifecycle has three important stages:
 ```javascript
 const CACHE_NAME = "banking-app-v1";
 
-const STATIC_ASSETS = [
-  "/",
-  "/offline.html"
-];
+const STATIC_ASSETS = ["/", "/offline.html"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(STATIC_ASSETS);
-    })
+    }),
   );
 });
 ```
@@ -535,11 +529,12 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames
-          .filter((name) => name.startsWith("banking-app-") &&
-                            name !== CACHE_NAME)
-          .map((name) => caches.delete(name))
+          .filter(
+            (name) => name.startsWith("banking-app-") && name !== CACHE_NAME,
+          )
+          .map((name) => caches.delete(name)),
       );
-    })
+    }),
   );
 });
 ```
@@ -581,7 +576,7 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       return cachedResponse || fetch(event.request);
-    })
+    }),
   );
 });
 ```
@@ -893,8 +888,7 @@ Register it once at the application entry point:
 ```javascript
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/service-worker.js")
-      .catch(console.error);
+    navigator.serviceWorker.register("/service-worker.js").catch(console.error);
   });
 }
 ```
@@ -904,12 +898,11 @@ The browser manages its lifecycle.
 If you call:
 
 ```javascript
-navigator.serviceWorker.getRegistrations()
-  .then((registrations) => {
-    registrations.forEach((registration) => {
-      registration.unregister();
-    });
+navigator.serviceWorker.getRegistrations().then((registrations) => {
+  registrations.forEach((registration) => {
+    registration.unregister();
   });
+});
 ```
 
 You unregister Service Workers for the matching registrations, which can break offline functionality and other pages using them.
@@ -944,24 +937,26 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  event.respondWith((async () => {
-    const cache = await caches.open("public-content-v1");
-    const cached = await cache.match(request);
+  event.respondWith(
+    (async () => {
+      const cache = await caches.open("public-content-v1");
+      const cached = await cache.match(request);
 
-    const refresh = fetch(request).then(async (response) => {
-      if (response.ok && response.type === "basic") {
-        await cache.put(request, response.clone());
+      const refresh = fetch(request).then(async (response) => {
+        if (response.ok && response.type === "basic") {
+          await cache.put(request, response.clone());
+        }
+        return response;
+      });
+
+      if (cached) {
+        event.waitUntil(refresh.catch(() => {}));
+        return cached;
       }
-      return response;
-    });
 
-    if (cached) {
-      event.waitUntil(refresh.catch(() => {}));
-      return cached;
-    }
-
-    return refresh;
-  })());
+      return refresh;
+    })(),
+  );
 });
 ```
 
@@ -1137,7 +1132,7 @@ export default defineConfig({
       includeAssets: [
         "offline.html",
         "icons/icon-192.png",
-        "icons/icon-512.png"
+        "icons/icon-512.png",
       ],
 
       manifest: {
@@ -1152,23 +1147,21 @@ export default defineConfig({
           {
             src: "/icons/icon-192.png",
             sizes: "192x192",
-            type: "image/png"
+            type: "image/png",
           },
           {
             src: "/icons/icon-512.png",
             sizes: "512x512",
-            type: "image/png"
-          }
-        ]
+            type: "image/png",
+          },
+        ],
       },
 
       injectManifest: {
-        globPatterns: [
-          "**/*.{js,css,html,ico,png,svg,webp,woff2}"
-        ]
-      }
-    })
-  ]
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,woff2}"],
+      },
+    }),
+  ],
 });
 ```
 
@@ -1206,7 +1199,7 @@ Create `src/sw.ts`:
 import {
   precacheAndRoute,
   cleanupOutdatedCaches,
-  matchPrecache
+  matchPrecache,
 } from "workbox-precaching";
 
 import type { PrecacheEntry } from "workbox-precaching";
@@ -1267,7 +1260,7 @@ import { registerRoute, setCatchHandler } from "workbox-routing";
 import {
   CacheFirst,
   NetworkFirst,
-  StaleWhileRevalidate
+  StaleWhileRevalidate,
 } from "workbox-strategies";
 
 import { ExpirationPlugin } from "workbox-expiration";
@@ -1286,16 +1279,16 @@ registerRoute(
 
     plugins: [
       new CacheableResponsePlugin({
-        statuses: [0, 200]
+        statuses: [0, 200],
       }),
 
       new ExpirationPlugin({
         maxEntries: 100,
         maxAgeSeconds: 30 * 24 * 60 * 60,
-        purgeOnQuotaError: true
-      })
-    ]
-  })
+        purgeOnQuotaError: true,
+      }),
+    ],
+  }),
 );
 ```
 
@@ -1323,15 +1316,15 @@ registerRoute(
 
     plugins: [
       new CacheableResponsePlugin({
-        statuses: [200]
+        statuses: [200],
       }),
 
       new ExpirationPlugin({
         maxEntries: 20,
-        maxAgeSeconds: 60 * 60
-      })
-    ]
-  })
+        maxAgeSeconds: 60 * 60,
+      }),
+    ],
+  }),
 );
 ```
 
@@ -1348,8 +1341,7 @@ We deliberately use a public announcements endpoint rather than a customer-speci
 
 ```typescript
 registerRoute(
-  ({ request }) =>
-    request.destination === "font",
+  ({ request }) => request.destination === "font",
 
   new StaleWhileRevalidate({
     cacheName: "banking-fonts",
@@ -1357,10 +1349,10 @@ registerRoute(
     plugins: [
       new ExpirationPlugin({
         maxEntries: 20,
-        maxAgeSeconds: 30 * 24 * 60 * 60
-      })
-    ]
-  })
+        maxAgeSeconds: 30 * 24 * 60 * 60,
+      }),
+    ],
+  }),
 );
 ```
 
@@ -1382,7 +1374,7 @@ Workbox provides `ExpirationPlugin`.
 new ExpirationPlugin({
   maxEntries: 50,
   maxAgeSeconds: 24 * 60 * 60,
-  purgeOnQuotaError: true
+  purgeOnQuotaError: true,
 });
 ```
 
@@ -1416,10 +1408,10 @@ registerRoute(
     plugins: [
       new ExpirationPlugin({
         maxEntries: 10,
-        maxAgeSeconds: 24 * 60 * 60
-      })
-    ]
-  })
+        maxAgeSeconds: 24 * 60 * 60,
+      }),
+    ],
+  }),
 );
 
 // Fallback when a routed request fails
@@ -1441,17 +1433,17 @@ Create `public/offline.html`:
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>You're Offline</title>
-</head>
-<body>
-  <h1>You're currently offline</h1>
-  <p>Please check your internet connection.</p>
-  <p>Your banking information may not be up to date.</p>
-  <button onclick="location.reload()">Try Again</button>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>You're Offline</title>
+  </head>
+  <body>
+    <h1>You're currently offline</h1>
+    <p>Please check your internet connection.</p>
+    <p>Your banking information may not be up to date.</p>
+    <button onclick="location.reload()">Try Again</button>
+  </body>
 </html>
 ```
 
@@ -1623,7 +1615,7 @@ Your complete Service Worker should follow this order:
 import {
   precacheAndRoute,
   cleanupOutdatedCaches,
-  matchPrecache
+  matchPrecache,
 } from "workbox-precaching";
 
 import { registerRoute, setCatchHandler } from "workbox-routing";
@@ -1631,7 +1623,7 @@ import { registerRoute, setCatchHandler } from "workbox-routing";
 import {
   CacheFirst,
   NetworkFirst,
-  StaleWhileRevalidate
+  StaleWhileRevalidate,
 } from "workbox-strategies";
 
 import { ExpirationPlugin } from "workbox-expiration";
@@ -1658,10 +1650,10 @@ registerRoute(
       new CacheableResponsePlugin({ statuses: [0, 200] }),
       new ExpirationPlugin({
         maxEntries: 100,
-        maxAgeSeconds: 30 * 24 * 60 * 60
-      })
-    ]
-  })
+        maxAgeSeconds: 30 * 24 * 60 * 60,
+      }),
+    ],
+  }),
 );
 
 // 4. Cache public announcements
@@ -1677,10 +1669,10 @@ registerRoute(
       new CacheableResponsePlugin({ statuses: [200] }),
       new ExpirationPlugin({
         maxEntries: 20,
-        maxAgeSeconds: 60 * 60
-      })
-    ]
-  })
+        maxAgeSeconds: 60 * 60,
+      }),
+    ],
+  }),
 );
 
 // 5. Cache fonts
@@ -1691,10 +1683,10 @@ registerRoute(
     plugins: [
       new ExpirationPlugin({
         maxEntries: 20,
-        maxAgeSeconds: 30 * 24 * 60 * 60
-      })
-    ]
-  })
+        maxAgeSeconds: 30 * 24 * 60 * 60,
+      }),
+    ],
+  }),
 );
 
 // 6. Navigation fallback
@@ -1706,17 +1698,16 @@ registerRoute(
     plugins: [
       new ExpirationPlugin({
         maxEntries: 10,
-        maxAgeSeconds: 24 * 60 * 60
-      })
-    ]
-  })
+        maxAgeSeconds: 24 * 60 * 60,
+      }),
+    ],
+  }),
 );
 
 // 7. Offline fallback
 setCatchHandler(async ({ request }) => {
   if (request.mode === "navigate") {
-    return (await matchPrecache("/offline.html")) ??
-      Response.error();
+    return (await matchPrecache("/offline.html")) ?? Response.error();
   }
 
   return Response.error();
@@ -1839,8 +1830,8 @@ import { CacheFirst } from "workbox-strategies";
 registerRoute(
   ({ request }) => request.destination === "image",
   new CacheFirst({
-    cacheName: "images"
-  })
+    cacheName: "images",
+  }),
 );
 ```
 
@@ -1878,13 +1869,13 @@ Example:
 [
   {
     url: "/assets/index.js",
-    revision: "abc123"
+    revision: "abc123",
   },
   {
     url: "/assets/index.css",
-    revision: "xyz789"
-  }
-]
+    revision: "xyz789",
+  },
+];
 ```
 
 During a new installation, Workbox compares the incoming manifest with the existing precache entries.
@@ -1912,9 +1903,9 @@ const imageStrategy = new CacheFirst({
     new ExpirationPlugin({
       maxEntries: 100,
       maxAgeSeconds: 30 * 24 * 60 * 60,
-      purgeOnQuotaError: true
-    })
-  ]
+      purgeOnQuotaError: true,
+    }),
+  ],
 });
 ```
 
@@ -1972,7 +1963,7 @@ Example:
 ```typescript
 function handleUpdate(
   isPaymentInProgress: boolean,
-  updateServiceWorker: (reloadPage?: boolean) => void
+  updateServiceWorker: (reloadPage?: boolean) => void,
 ) {
   if (isPaymentInProgress) {
     alert("Please complete your payment before updating.");
@@ -2039,12 +2030,11 @@ Example using Workbox:
 ```typescript
 registerRoute(
   ({ url, request }) =>
-    url.pathname === "/api/public/announcements" &&
-    request.method === "GET",
+    url.pathname === "/api/public/announcements" && request.method === "GET",
   new NetworkFirst({
     cacheName: "public-announcements",
-    networkTimeoutSeconds: 3
-  })
+    networkTimeoutSeconds: 3,
+  }),
 );
 ```
 
@@ -2070,11 +2060,10 @@ For example:
 ```typescript
 registerRoute(
   ({ url, request }) =>
-    url.pathname === "/api/public/announcements" &&
-    request.method === "GET",
+    url.pathname === "/api/public/announcements" && request.method === "GET",
   new NetworkFirst({
-    cacheName: "public-announcements"
-  })
+    cacheName: "public-announcements",
+  }),
 );
 ```
 
@@ -2085,8 +2074,8 @@ I would avoid registering broad rules such as:
 registerRoute(
   ({ url }) => url.pathname.startsWith("/api/"),
   new NetworkFirst({
-    cacheName: "all-api-responses"
-  })
+    cacheName: "all-api-responses",
+  }),
 );
 ```
 
@@ -2110,21 +2099,27 @@ I would investigate the issue systematically instead of immediately asking users
 1. **Check the deployed build**
 
    Verify that the latest JavaScript bundle exists on the server and CDN.
+
 2. **Inspect the active Service Worker**
 
    Open Chrome DevTools → Application → Service Workers. Check which worker is activated and whether an update is waiting.
+
 3. **Inspect Cache Storage**
 
    Open Application → Cache Storage. Check whether old JavaScript bundles are still being served.
+
 4. **Check the precache manifest**
 
    Verify that the new build contains updated revisions or hashed filenames.
+
 5. **Check CDN and HTTP caching**
 
    Verify that `service-worker.js` is revalidated and that HTML is not being served with an unexpectedly long cache lifetime.
+
 6. **Test the update lifecycle**
 
    Check whether the new worker installed successfully, is waiting, or failed during installation.
+
 7. **Test with a clean browser profile**
 
    Confirm whether the issue is caused by an existing Service Worker or a deployment/CDN problem.
@@ -2144,8 +2139,7 @@ Useful browser commands for investigation:
 
 ```javascript
 // Check registered Service Workers
-navigator.serviceWorker.getRegistrations()
-  .then(console.log);
+navigator.serviceWorker.getRegistrations().then(console.log);
 
 // Inspect Cache Storage names
 caches.keys().then(console.log);

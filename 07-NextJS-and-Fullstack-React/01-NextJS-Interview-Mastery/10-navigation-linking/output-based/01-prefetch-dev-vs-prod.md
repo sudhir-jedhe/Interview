@@ -1,6 +1,6 @@
 # A developer benchmarks navigation speed locally and files a bug
 
-```tsx
+```js
 import Link from 'next/link';
 
 export function ProductLink({ id }: { id: string }) {

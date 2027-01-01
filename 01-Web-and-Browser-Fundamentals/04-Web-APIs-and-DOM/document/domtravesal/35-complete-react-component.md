@@ -1,12 +1,7 @@
 # Complete React Component
 
-```jsx
-import React,
-{
-  useState,
-  useRef,
-  useEffect
-} from "react";
+```js
+import React, { useState, useRef, useEffect } from "react";
 
 const treeData = [
   {
@@ -15,13 +10,13 @@ const treeData = [
     children: [
       {
         id: "resume",
-        name: "Resume.pdf"
+        name: "Resume.pdf",
       },
       {
         id: "notes",
-        name: "Notes.docx"
-      }
-    ]
+        name: "Notes.docx",
+      },
+    ],
   },
   {
     id: "images",
@@ -29,277 +24,148 @@ const treeData = [
     children: [
       {
         id: "cat",
-        name: "Cat.jpg"
+        name: "Cat.jpg",
       },
       {
         id: "dog",
-        name: "Dog.jpg"
-      }
-    ]
-  }
+        name: "Dog.jpg",
+      },
+    ],
+  },
 ];
 
 export default function FileExplorer() {
+  const [expanded, setExpanded] = useState({
+    documents: true,
+    images: false,
+  });
 
-  const [expanded,
-         setExpanded] =
-    useState({
-      documents: true,
-      images: false
-    });
+  const [focusedIndex, setFocusedIndex] = useState(0);
 
-  const [focusedIndex,
-         setFocusedIndex] =
-    useState(0);
+  const nodeRefs = useRef([]);
 
-  const nodeRefs =
-    useRef([]);
+  const flattenTree = () => {
+    const result = [];
 
-  const flattenTree =
-    () => {
-
-      const result = [];
-
-      treeData.forEach(folder => {
-
-        result.push({
-          ...folder,
-          isFolder: true
-        });
-
-        if (
-          expanded[folder.id]
-        ) {
-
-          folder.children?.forEach(
-            file => {
-
-              result.push({
-                ...file,
-                parent:
-                  folder.id,
-                isFolder: false
-              });
-
-            }
-          );
-        }
+    treeData.forEach((folder) => {
+      result.push({
+        ...folder,
+        isFolder: true,
       });
 
-      return result;
-    };
+      if (expanded[folder.id]) {
+        folder.children?.forEach((file) => {
+          result.push({
+            ...file,
+            parent: folder.id,
+            isFolder: false,
+          });
+        });
+      }
+    });
 
-  const visibleNodes =
-    flattenTree();
+    return result;
+  };
+
+  const visibleNodes = flattenTree();
 
   useEffect(() => {
-
-    nodeRefs.current[
-      focusedIndex
-    ]?.focus();
-
+    nodeRefs.current[focusedIndex]?.focus();
   }, [focusedIndex]);
 
-  const handleKeyDown =
-    event => {
+  const handleKeyDown = (event) => {
+    switch (event.key) {
+      case "ArrowDown":
+        setFocusedIndex((prev) => Math.min(prev + 1, visibleNodes.length - 1));
 
-      switch (
-        event.key
-      ) {
+        break;
 
-        case "ArrowDown":
+      case "ArrowUp":
+        setFocusedIndex((prev) => Math.max(prev - 1, 0));
 
-          setFocusedIndex(
-            prev =>
-              Math.min(
-                prev + 1,
-                visibleNodes.length -
-                1
-              )
-          );
+        break;
 
-          break;
+      case "ArrowRight": {
+        const node = visibleNodes[focusedIndex];
 
-        case "ArrowUp":
-
-          setFocusedIndex(
-            prev =>
-              Math.max(
-                prev - 1,
-                0
-              )
-          );
-
-          break;
-
-        case "ArrowRight": {
-
-          const node =
-            visibleNodes[
-              focusedIndex
-            ];
-
-          if (
-            node.isFolder
-          ) {
-            setExpanded(
-              prev => ({
-                ...prev,
-                [node.id]:
-                  true
-              })
-            );
-          }
-
-          break;
+        if (node.isFolder) {
+          setExpanded((prev) => ({
+            ...prev,
+            [node.id]: true,
+          }));
         }
 
-        case "ArrowLeft": {
-
-          const node =
-            visibleNodes[
-              focusedIndex
-            ];
-
-          if (
-            node.isFolder
-          ) {
-
-            setExpanded(
-              prev => ({
-                ...prev,
-                [node.id]:
-                  false
-              })
-            );
-          }
-
-          break;
-        }
-
-        case "Enter":
-
-          const node =
-            visibleNodes[
-              focusedIndex
-            ];
-
-          if (
-            node.isFolder
-          ) {
-
-            setExpanded(
-              prev => ({
-                ...prev,
-                [node.id]:
-                  !prev[node.id]
-              })
-            );
-          }
-
-          break;
-
-        default:
-          break;
+        break;
       }
-    };
+
+      case "ArrowLeft": {
+        const node = visibleNodes[focusedIndex];
+
+        if (node.isFolder) {
+          setExpanded((prev) => ({
+            ...prev,
+            [node.id]: false,
+          }));
+        }
+
+        break;
+      }
+
+      case "Enter":
+        const node = visibleNodes[focusedIndex];
+
+        if (node.isFolder) {
+          setExpanded((prev) => ({
+            ...prev,
+            [node.id]: !prev[node.id],
+          }));
+        }
+
+        break;
+
+      default:
+        break;
+    }
+  };
 
   return (
+    <div role="tree" aria-label="File Explorer" onKeyDown={handleKeyDown}>
+      {visibleNodes.map((node, index) => {
+        const isExpanded = expanded[node.id];
 
-    <div
-      role="tree"
-      aria-label="File Explorer"
-      onKeyDown={
-        handleKeyDown
-      }
-    >
+        return (
+          <div
+            key={node.id}
+            ref={(element) => {
+              nodeRefs.current[index] = element;
+            }}
+            role="treeitem"
+            tabIndex={focusedIndex === index ? 0 : -1}
+            aria-selected={focusedIndex === index}
+            aria-expanded={node.isFolder ? isExpanded : undefined}
+            style={{
+              paddingLeft: node.parent ? "30px" : "10px",
 
-      {visibleNodes.map(
-        (node, index) => {
+              paddingTop: "5px",
 
-          const isExpanded =
-            expanded[node.id];
+              paddingBottom: "5px",
 
-          return (
+              background: focusedIndex === index ? "#2563eb" : "white",
 
-            <div
-              key={node.id}
+              color: focusedIndex === index ? "white" : "black",
 
-              ref={element => {
+              cursor: "pointer",
+            }}
+          >
+            {node.isFolder ? (isExpanded ? "📂 " : "📁 ") : "📄 "}
 
-                nodeRefs.current[
-                  index
-                ] = element;
-              }}
-
-              role="treeitem"
-
-              tabIndex={
-                focusedIndex ===
-                index
-                  ? 0
-                  : -1
-              }
-
-              aria-selected={
-                focusedIndex ===
-                index
-              }
-
-              aria-expanded={
-                node.isFolder
-                  ? isExpanded
-                  : undefined
-              }
-
-              style={{
-                paddingLeft:
-                  node.parent
-                    ? "30px"
-                    : "10px",
-
-                paddingTop:
-                  "5px",
-
-                paddingBottom:
-                  "5px",
-
-                background:
-                  focusedIndex ===
-                  index
-                    ? "#2563eb"
-                    : "white",
-
-                color:
-                  focusedIndex ===
-                  index
-                    ? "white"
-                    : "black",
-
-                cursor:
-                  "pointer"
-              }}
-            >
-
-              {node.isFolder
-                ? (
-                  isExpanded
-                    ? "📂 "
-                    : "📁 "
-                )
-                : "📄 "}
-
-              {node.name}
-
-            </div>
-          );
-        }
-      )}
-
+            {node.name}
+          </div>
+        );
+      })}
     </div>
   );
 }
 ```
 
-***
-
+---

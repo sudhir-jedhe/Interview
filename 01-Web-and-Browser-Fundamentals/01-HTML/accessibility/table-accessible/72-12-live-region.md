@@ -2,45 +2,40 @@
 
 ## Status
 
-```jsx
-<div role="status">
-  Saved Successfully
-</div>
+```js
+<div role="status">Saved Successfully</div>
 ```
 
 Polite announcement.
 
-***
+---
 
 ## Alert
 
-```jsx
-<div role="alert">
-  Something went wrong
-</div>
+```js
+<div role="alert">Something went wrong</div>
 ```
 
 Immediate announcement.
 
-***
+---
 
 # 13. Progress Bar
 
-```jsx
+```js
 <div
   role="progressbar"
   aria-valuemin="0"
   aria-valuemax="100"
   aria-valuenow="70"
->
-</div>
+></div>
 ```
 
-***
+---
 
 # 14. Form Validation
 
-```jsx
+```js
 <input
   aria-invalid="true"
   aria-describedby="error"
@@ -51,5 +46,4 @@ Immediate announcement.
 </span>
 ```
 
-***
-
+---

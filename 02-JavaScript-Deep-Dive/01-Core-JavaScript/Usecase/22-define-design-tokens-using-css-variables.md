@@ -52,7 +52,7 @@ React Context is ideal for theme management because theme changes affect global 
 
 ### `ThemeContext.tsx`
 
-```tsx
+```js
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 type ThemeMode = "light" | "dark" | "system";
@@ -207,7 +207,7 @@ export function useThemeSync() {
 
 Render a toggle that allows users to pick **Light**, **Dark**, or match their **System Preference**.
 
-```tsx
+```js
 // src/components/ThemeToggle.tsx
 import React from "react";
 import { useTheme } from "../context/ThemeContext"; // Or Redux actions

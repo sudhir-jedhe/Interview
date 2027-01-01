@@ -116,7 +116,7 @@ Instead of implementing the same button in three places, create one shared Butto
 
 ### **Example: Basic Button component**
 
-```jsx
+```js
 // Button.jsx
 
 function Button({
@@ -125,7 +125,7 @@ function Button({
   size = "medium",
   disabled = false,
   type = "button",
-  onClick
+  onClick,
 }) {
   return (
     <button
@@ -144,23 +144,17 @@ export default Button;
 
 Usage:
 
-```jsx
+```js
 import Button from "./Button";
 
 function PaymentPage() {
   return (
     <>
-      <Button variant="primary">
-        Make Payment
-      </Button>
+      <Button variant="primary">Make Payment</Button>
 
-      <Button variant="secondary">
-        Cancel
-      </Button>
+      <Button variant="secondary">Cancel</Button>
 
-      <Button variant="danger">
-        Delete Beneficiary
-      </Button>
+      <Button variant="danger">Delete Beneficiary</Button>
     </>
   );
 }
@@ -382,13 +376,8 @@ body {
 
 ### **React theme provider**
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState
-} from "react";
+```js
+import { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext(null);
 
@@ -404,9 +393,7 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme(current =>
-      current === "light" ? "dark" : "light"
-    );
+    setTheme((current) => (current === "light" ? "dark" : "light"));
   };
 
   return (
@@ -429,7 +416,7 @@ export function useTheme() {
 
 Usage:
 
-```jsx
+```js
 function ThemeSwitcher() {
   const { theme, toggleTheme } = useTheme();
 
@@ -443,7 +430,7 @@ function ThemeSwitcher() {
 
 Wrap the application:
 
-```jsx
+```js
 import { ThemeProvider } from "./ThemeProvider";
 
 function App() {
@@ -527,15 +514,11 @@ CSS:
 
 React:
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button({ children }) {
-  return (
-    <button className={styles.button}>
-      {children}
-    </button>
-  );
+  return <button className={styles.button}>{children}</button>;
 }
 ```
 
@@ -558,7 +541,7 @@ npm install styled-components
 
 Example:
 
-```jsx
+```js
 import styled from "styled-components";
 
 const Button = styled.button`
@@ -587,7 +570,7 @@ Consider runtime and bundle-size implications, server rendering requirements, an
 
 Tailwind uses utility classes directly in JSX.
 
-```jsx
+```js
 function Button() {
   return (
     <button className="rounded-lg bg-blue-600 px-4 py-2 text-white">
@@ -621,16 +604,7 @@ A common mistake is building one component with too many conditional props.
 For example:
 
 ```html
-<Button
-  primary
-  secondary
-  danger
-  rounded
-  outlined
-  loading
-  icon
-  fullWidth
-/>
+<button primary secondary danger rounded outlined loading icon fullWidth />
 ```
 
 This can become difficult to maintain, especially when multiple flags conflict.
@@ -638,9 +612,7 @@ This can become difficult to maintain, especially when multiple flags conflict.
 Prefer a clear component API.
 
 ```html
-<Button variant="primary" size="large">
-  Submit
-</Button>
+<button variant="primary" size="large">Submit</button>
 ```
 
 ### **Compound components**
@@ -649,25 +621,17 @@ Compound components allow related components to share state and behavior.
 
 Example: Tabs.
 
-```jsx
+```js
 <Tabs defaultValue="accounts">
   <Tabs.List>
-    <Tabs.Trigger value="accounts">
-      Accounts
-    </Tabs.Trigger>
+    <Tabs.Trigger value="accounts">Accounts</Tabs.Trigger>
 
-    <Tabs.Trigger value="transactions">
-      Transactions
-    </Tabs.Trigger>
+    <Tabs.Trigger value="transactions">Transactions</Tabs.Trigger>
   </Tabs.List>
 
-  <Tabs.Content value="accounts">
-    Account information
-  </Tabs.Content>
+  <Tabs.Content value="accounts">Account information</Tabs.Content>
 
-  <Tabs.Content value="transactions">
-    Transaction history
-  </Tabs.Content>
+  <Tabs.Content value="transactions">Transaction history</Tabs.Content>
 </Tabs>
 ```
 
@@ -759,14 +723,14 @@ const meta = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "secondary", "danger"]
+      options: ["primary", "secondary", "danger"],
     },
 
     size: {
       control: "select",
-      options: ["small", "medium", "large"]
-    }
-  }
+      options: ["small", "medium", "large"],
+    },
+  },
 };
 
 export default meta;
@@ -775,30 +739,30 @@ export const Primary = {
   args: {
     variant: "primary",
     size: "medium",
-    children: "Submit"
-  }
+    children: "Submit",
+  },
 };
 
 export const Secondary = {
   args: {
     variant: "secondary",
-    children: "Cancel"
-  }
+    children: "Cancel",
+  },
 };
 
 export const Danger = {
   args: {
     variant: "danger",
-    children: "Delete"
-  }
+    children: "Delete",
+  },
 };
 
 export const Disabled = {
   args: {
     variant: "primary",
     disabled: true,
-    children: "Submit"
-  }
+    children: "Submit",
+  },
 };
 ```
 
@@ -864,15 +828,13 @@ A design system should provide components that work with:
 
 Incorrect:
 
-```jsx
-<div onClick={handleSubmit}>
-  Submit
-</div>
+```js
+<div onClick={handleSubmit}>Submit</div>
 ```
 
 Better:
 
-```jsx
+```js
 <button type="button" onClick={handleSubmit}>
   Submit
 </button>
@@ -882,20 +844,13 @@ A native button already supports keyboard interaction and button semantics.
 
 ### **B. Accessible form components**
 
-```jsx
-function TextInput({
-  label,
-  id,
-  error,
-  ...props
-}) {
+```js
+function TextInput({ label, id, error, ...props }) {
   const errorId = `${id}-error`;
 
   return (
     <div>
-      <label htmlFor={id}>
-        {label}
-      </label>
+      <label htmlFor={id}>{label}</label>
 
       <input
         id={id}
@@ -916,7 +871,7 @@ function TextInput({
 
 Usage:
 
-```jsx
+```js
 <TextInput
   id="accountNumber"
   label="Account Number"
@@ -1133,7 +1088,7 @@ export default defineConfig({
     lib: {
       entry: "src/index.ts",
       formats: ["es", "cjs"],
-      fileName: (format) => `index.${format}.js`
+      fileName: (format) => `index.${format}.js`,
     },
 
     rollupOptions: {
@@ -1142,11 +1097,11 @@ export default defineConfig({
       output: {
         globals: {
           react: "React",
-          "react-dom": "ReactDOM"
-        }
-      }
-    }
-  }
+          "react-dom": "ReactDOM",
+        },
+      },
+    },
+  },
 });
 ```
 
@@ -1215,16 +1170,12 @@ npm install @company/ui
 
 Usage:
 
-```jsx
+```js
 import { Button } from "@company/ui";
 import "@company/ui/style.css";
 
 function App() {
-  return (
-    <Button variant="primary">
-      Submit
-    </Button>
-  );
+  return <Button variant="primary">Submit</Button>;
 }
 ```
 
@@ -1274,17 +1225,13 @@ Example:
 Version 1:
 
 ```html
-<Button primary>
-  Submit
-</Button>
+<button primary>Submit</button>
 ```
 
 Version 2:
 
 ```html
-<Button variant="primary">
-  Submit
-</Button>
+<button variant="primary">Submit</button>
 ```
 
 Removing the `primary` prop may break existing applications.
@@ -1452,7 +1399,7 @@ A production-ready testing strategy includes several levels.
 
 Example:
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
@@ -1463,15 +1410,9 @@ test("calls onClick when clicked", async () => {
 
   const handleClick = vi.fn();
 
-  render(
-    <Button onClick={handleClick}>
-      Submit
-    </Button>
-  );
+  render(<Button onClick={handleClick}>Submit</Button>);
 
-  await user.click(
-    screen.getByRole("button", { name: "Submit" })
-  );
+  await user.click(screen.getByRole("button", { name: "Submit" }));
 
   expect(handleClick).toHaveBeenCalledTimes(1);
 });
@@ -1481,16 +1422,14 @@ This verifies the component through its user-facing behavior rather than inspect
 
 ### **B. Accessibility testing**
 
-```jsx
+```js
 import { render } from "@testing-library/react";
 import { axe } from "jest-axe";
 
 import { Button } from "./Button";
 
 test("has no detected accessibility violations", async () => {
-  const { container } = render(
-    <Button>Submit</Button>
-  );
+  const { container } = render(<Button>Submit</Button>);
 
   const results = await axe(container);
 
@@ -1703,7 +1642,7 @@ All three applications consume these packages.
 
 Customer banking:
 
-```jsx
+```js
 import { Button, Card } from "@company/ui";
 
 function AccountPage() {
@@ -1711,9 +1650,7 @@ function AccountPage() {
     <Card>
       <h2>Account Summary</h2>
 
-      <Button variant="primary">
-        View Transactions
-      </Button>
+      <Button variant="primary">View Transactions</Button>
     </Card>
   );
 }
@@ -1721,7 +1658,7 @@ function AccountPage() {
 
 Wealth management:
 
-```jsx
+```js
 import { Button, Card } from "@company/ui";
 
 function InvestmentPage() {
@@ -1729,9 +1666,7 @@ function InvestmentPage() {
     <Card>
       <h2>Investment Portfolio</h2>
 
-      <Button variant="primary">
-        View Investments
-      </Button>
+      <Button variant="primary">View Investments</Button>
     </Card>
   );
 }
@@ -1918,4 +1853,3 @@ SemVer · CI/CD · Private registry
 For a senior React developer, the important skill is understanding how to build the component once, make it reusable across applications, maintain backward compatibility, and evolve it without breaking consuming teams.
 
 **Next recommended topic:** React Micro Frontend Architecture — Module Federation, independent deployments, shared dependencies, application shells, routing, communication between micro frontends, and enterprise scalability.
-

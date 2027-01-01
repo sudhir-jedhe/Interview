@@ -6,7 +6,7 @@ In React, both `useState` and `useReducer` are hooks used to manage state within
 
 #### Syntax
 
-```jsx
+```js
 const [state, setState] = useState(initialState);
 ```
 
@@ -21,7 +21,7 @@ const [state, setState] = useState(initialState);
 
 #### Example
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function Counter() {
@@ -61,7 +61,7 @@ function Counter() {
 
 #### Syntax
 
-```jsx
+```js
 const [state, dispatch] = useReducer(reducer, initialState);
 ```
 
@@ -77,7 +77,7 @@ const [state, dispatch] = useReducer(reducer, initialState);
 
 #### Example
 
-```jsx
+```js
 import React, { useReducer } from "react";
 
 // Reducer function
@@ -170,7 +170,7 @@ While `useState` works well for simple primitive values (booleans, strings, sing
 
 A common example is managing a complex form or an API request lifecycle:
 
-```tsx
+```js
 import { useReducer } from "react";
 
 // 1. Define State & Action Types

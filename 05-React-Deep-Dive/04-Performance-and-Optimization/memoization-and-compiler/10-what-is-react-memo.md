@@ -23,7 +23,7 @@ Here is a detailed guide to **`React.memo()`**, how it works under the hood, and
 
 When a parent component re-renders, React's default behavior is to recursively re-render all of its child components. Wrapping a child component in `React.memo()` tells React to skip re-rendering that child **if its props have not changed** since the last render.
 
-```jsx
+```js
 import React from "react";
 
 const ExpensiveChild = React.memo(function ExpensiveChild({ title }) {
@@ -75,7 +75,7 @@ If you pass an object or function to a `React.memo()` component, the shallow com
 
 An inline arrow function `() => ...` creates a new function reference every time the parent renders:
 
-```jsx
+```js
 // ❌ BREAKS MEMOIZATION
 function Parent() {
   const [count, setCount] = useState(0);
@@ -95,7 +95,7 @@ function Parent() {
 
 An inline object literal `{}` or array literal `[]` creates a new object in memory every time the parent renders:
 
-```jsx
+```js
 // ❌ BREAKS MEMOIZATION
 function Parent() {
   const [count, setCount] = useState(0);
@@ -117,7 +117,7 @@ function Parent() {
 
 To prevent inline functions and objects from breaking `React.memo()`, preserve their memory references across renders using `useCallback` and `useMemo`.
 
-```jsx
+```js
 import React, { useState, useCallback, useMemo } from "react";
 
 const MemoizedChild = React.memo(({ style, onClick }) => {
@@ -167,7 +167,7 @@ function Parent() {
 
 If a memoized component has local state (`useState` / `useReducer`), updating that state triggers a re-render regardless of prop equality.
 
-```jsx
+```js
 const MemoizedCounter = React.memo(function MemoizedCounter() {
   // Changing local state forces a re-render!
   const [localCount, setLocalCount] = useState(0);
@@ -184,7 +184,7 @@ const MemoizedCounter = React.memo(function MemoizedCounter() {
 
 If a component consumes a React Context using `useContext()`, and that context value updates, **the component will re-render**, completely bypassing `React.memo()`.
 
-```jsx
+```js
 const ThemeContext = React.createContext("light");
 
 const MemoizedThemedCard = React.memo(function MemoizedThemedCard() {
@@ -288,7 +288,7 @@ React.memo(Component)
 
 Here is a quick pattern showing all these concepts working in harmony:
 
-```jsx
+```js
 import React, { useState, useCallback, useMemo } from "react";
 
 // 1. Wrap child in React.memo()

@@ -42,29 +42,30 @@ During depth-first traversal, React evaluates two critical rules to decide wheth
 
 If an element's type changes at the same tree position (e.g., replacing `<div>` with `<span>` or `<Header>` with `<Nav>`), React **discards the entire old subtree immediately**.
 
-* It unmounts the old components, destroys their local state, detaches DOM nodes, and builds the new subtree from scratch.
-* React **never attempts to diff children** across two different element types.
+- It unmounts the old components, destroys their local state, detaches DOM nodes, and builds the new subtree from scratch.
+- React **never attempts to diff children** across two different element types.
 
-```jsx
+```js
 // ❌ Replaces whole DOM & resets child state on every toggle!
-{isError ? (
-  <div>
-    <FormInput />
-  </div>
-) : (
-  <section>
-    <FormInput />
-  </section>
-)}
-
+{
+  isError ? (
+    <div>
+      <FormInput />
+    </div>
+  ) : (
+    <section>
+      <FormInput />
+    </section>
+  );
+}
 ```
 
 ### Rule 2: List Identification (`keys`)
 
 When rendering arrays of elements, React relies on `key` props to match previous Fibers with new React elements.
 
-* **With Unique Keys:** React reorders, moves, or updates existing Fiber nodes without unmounting/recreating DOM elements.
-* **Without Keys (or Index as Keys):** React falls back to positional matching. Inserting an item at index `0` forces React to mutate every single existing item in the list rather than prepending a single node.
+- **With Unique Keys:** React reorders, moves, or updates existing Fiber nodes without unmounting/recreating DOM elements.
+- **Without Keys (or Index as Keys):** React falls back to positional matching. Inserting an item at index `0` forces React to mutate every single existing item in the list rather than prepending a single node.
 
 ---
 

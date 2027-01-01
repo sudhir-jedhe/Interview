@@ -2,7 +2,7 @@
 
 Highlight multiple occurrences.
 
-```tsx
+```js
 function highlight(
   text: string,
   query: string
@@ -46,5 +46,4 @@ function highlight(
 }
 ```
 
-***
-
+---

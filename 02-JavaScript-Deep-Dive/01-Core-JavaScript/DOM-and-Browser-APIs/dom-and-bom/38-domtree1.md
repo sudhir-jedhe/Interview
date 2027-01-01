@@ -92,23 +92,19 @@ console.log(html);
 
 ```html
 <html>
-    <body>
-        <div>
-            Hello, I am a div!
-        </div>
-        <div>
-            Hello, I am another div!
-            <div>
-                Hello, I am div inside a div
-            </div>
-        </div>
-    </body>
+  <body>
+    <div>Hello, I am a div!</div>
+    <div>
+      Hello, I am another div!
+      <div>Hello, I am div inside a div</div>
+    </div>
+  </body>
 </html>
 ```
 
 This implementation provides a clean and structured way to dynamically build and render an HTML-like structure using a virtual DOM concept. It supports nested elements, custom content, and proper indentation for easy readability.
 
-***************
+---
 
 # `domTree1.md`** – Implementing a DOM-like Tree Using JavaScript**
 
@@ -232,9 +228,7 @@ body.children[0] === div; // true
 One important observation: your method returns `this`, which allows method chaining.
 
 ```javascript
-body
-  .appendChild(new Node("div"))
-  .appendChild(new Node("p"));
+body.appendChild(new Node("div")).appendChild(new Node("p"));
 ```
 
 This is different from the native browser `appendChild()`, which returns the appended node.
@@ -314,7 +308,7 @@ let result = `${getLevelSpaces(level)}<${node.name}>\n`;
 If the current node is `div` at level 2:
 
 ```html
-        <div>
+<div></div>
 ```
 
 ### **C. Add content**
@@ -336,9 +330,7 @@ const div = new Node("div", "Hello World");
 Produces:
 
 ```html
-<div>
-    Hello World
-</div>
+<div>Hello World</div>
 ```
 
 ### **D. Recursive child traversal**
@@ -508,13 +500,13 @@ The improvements are:
 ```javascript
 // Escape special HTML characters.
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => {
+  return String(value).replace(/[&<>"']/g, (char) => {
     const entities = {
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
-      "'": "&#39;"
+      "'": "&#39;",
     };
 
     return entities[char];
@@ -619,9 +611,19 @@ class VDocument {
 
   render() {
     const voidTags = new Set([
-      "area", "base", "br", "col", "embed",
-      "hr", "img", "input", "link", "meta",
-      "source", "track", "wbr"
+      "area",
+      "base",
+      "br",
+      "col",
+      "embed",
+      "hr",
+      "img",
+      "input",
+      "link",
+      "meta",
+      "source",
+      "track",
+      "wbr",
     ]);
 
     function serialize(node, level = 0) {
@@ -692,16 +694,12 @@ console.log(vDocument.render());
 
 ```html
 <html>
-    <body>
-        <div id="container" class="wrapper">
-            <h1>
-                Hello World
-            </h1>
-            <p>
-                Welcome to JavaScript
-            </p>
-        </div>
-    </body>
+  <body>
+    <div id="container" class="wrapper">
+      <h1>Hello World</h1>
+      <p>Welcome to JavaScript</p>
+    </div>
+  </body>
 </html>
 ```
 
@@ -735,16 +733,14 @@ You manually create and modify the tree.
 
 ### **Example: React**
 
-```jsx
+```js
 function App() {
   const [message, setMessage] = React.useState("Hello");
 
   return (
     <div>
       <p>{message}</p>
-      <button onClick={() => setMessage("Welcome")}>
-        Update
-      </button>
+      <button onClick={() => setMessage("Welcome")}>Update</button>
     </div>
   );
 }

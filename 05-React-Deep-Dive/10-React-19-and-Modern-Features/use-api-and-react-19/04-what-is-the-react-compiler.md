@@ -6,11 +6,11 @@ Here is a breakdown of how it fundamentally changes how you write React.
 
 ## The Problem: The Re-render Tax
 
-In standard React, whenever a component's state changes, React re-renders that component and *all of its children*.
+In standard React, whenever a component's state changes, React re-renders that component and _all of its children_.
 
 To prevent expensive calculations from running again, or to stop child components from re-rendering needlessly, developers had to manually tell React what to cache (memoize) using specific hooks.
 
-```jsx
+```js
 // THE OLD WAY (Manual Memoization)
 import { useMemo, useCallback, memo } from "react";
 
@@ -41,7 +41,7 @@ The React Compiler is a Babel plugin that runs during your build step (via Next.
 
 It reads your code, understands the data flow, and automatically injects the necessary caching logic under the hood. You get the exact same performance optimizations, but you write plain, readable JavaScript.
 
-```jsx
+```js
 // WITH THE REACT COMPILER
 export default function Parent({ users }) {
   // The compiler automatically caches this array
@@ -95,7 +95,7 @@ If you look closely at the comparison, the overarching theme of React 19 is **ge
 
 1. **Less Lifecycle Management:** You no longer have to manually command the UI when to start and stop loading. By wrapping operations in actions or transitions, React infers the lifecycle for you.
 2. **Server-First Data:** Instead of loading an empty client component and then fetching data (which causes layout shift and waterfalls), React 19 is designed to have promises passed down from the server, unwrapping them cleanly with `use()` and `<Suspense>`.
-3. **No More Caching Mental Gymnastics:** The React Compiler eliminates the mental overhead of deciding *what* to memoize and *when*. You write pure JavaScript, and the build step ensures it runs optimally.
+3. **No More Caching Mental Gymnastics:** The React Compiler eliminates the mental overhead of deciding _what_ to memoize and _when_. You write pure JavaScript, and the build step ensures it runs optimally.
 
 Migrating to React 19 is highly automated thanks to tooling provided directly by the React core team. Because React 19 removes several long-deprecated APIs, the migration should be handled in distinct phases: preparation, automated rewriting, and incremental feature adoption.
 
@@ -139,7 +139,7 @@ Add it to your ESLint configuration:
 }
 ```
 
-This tool will flag every component that violates the rules, allowing you to fix them *before* the compiler attempts to optimize them.
+This tool will flag every component that violates the rules, allowing you to fix them _before_ the compiler attempts to optimize them.
 
 ## 3. The Migration Strategy
 
@@ -159,7 +159,7 @@ npm install -D @types/react@19 @types/react-dom@19
 
 ```
 
-*Note: If you use third-party component libraries (like Material UI, Chakra UI, or Radix), ensure they have released React 19 compatible versions before doing this step, as they may rely on deprecated APIs internally.*
+_Note: If you use third-party component libraries (like Material UI, Chakra UI, or Radix), ensure they have released React 19 compatible versions before doing this step, as they may rely on deprecated APIs internally._
 
 ### Step 3: Run the Codemods
 

@@ -6,8 +6,8 @@ Build a search input that calls an (async) search function only after the user h
 
 ## Solution
 
-```jsx
-import { useState, useEffect, useRef, useCallback } from 'react';
+```js
+import { useState, useEffect, useRef, useCallback } from "react";
 
 // Hand-rolled debounce: returns a debounced version of `fn` that delays
 // invocation until `delay` ms have passed without another call, and cancels
@@ -28,7 +28,7 @@ function useDebouncedCallback(fn, delay) {
         fnRef.current(...args);
       }, delay);
     },
-    [delay]
+    [delay],
   );
 
   // Cancel any pending call if the component unmounts.
@@ -42,7 +42,7 @@ function useDebouncedCallback(fn, delay) {
 }
 
 function DebouncedSearchInput({ onSearch }) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [isPending, setIsPending] = useState(false);
 
   const runSearch = useCallback(
@@ -55,7 +55,7 @@ function DebouncedSearchInput({ onSearch }) {
       setIsPending(false);
       return results;
     },
-    [onSearch]
+    [onSearch],
   );
 
   const debouncedSearch = useDebouncedCallback(runSearch, 300);
@@ -86,7 +86,7 @@ export default DebouncedSearchInput;
 ## Why this works
 
 - `useDebouncedCallback` is the hand-built debounce primitive: every call clears any pending `setTimeout` and schedules a new one, so only a call that goes 300ms without being followed by another call actually reaches `fn`.
-- `fnRef` (a ref, updated via an effect) lets the debounced call always invoke the *latest* version of `runSearch` — even though the timer that's currently pending was scheduled by an earlier render — without that update resetting the pending timer itself, since `fnRef.current = fn` doesn't touch `timeoutRef`.
+- `fnRef` (a ref, updated via an effect) lets the debounced call always invoke the _latest_ version of `runSearch` — even though the timer that's currently pending was scheduled by an earlier render — without that update resetting the pending timer itself, since `fnRef.current = fn` doesn't touch `timeoutRef`.
 - `isPending` gives immediate UI feedback ("searching…") on every keystroke even though the actual network call is delayed, which keeps the input feeling responsive rather than dead until the debounce window elapses.
 - The unmount cleanup effect clears any pending timeout, preventing a `setState` call on an unmounted component if the user navigates away mid-debounce.
 - This differs from the `useEffect`-driven debounce shown in `theory/05-debouncing.md` — that pattern debounces via effect dependencies on `query`; this one is an explicit, reusable debounce function you can attach to any handler, which is the version interviewers usually want when they say "build debounce by hand."

@@ -19,9 +19,9 @@ Here are the primary ways to share data between sibling components in React, ran
 
 The parent component holds state and passes data down via props, along with an update callback.
 
-```jsx
+```js
 function Parent() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
   return (
     <>
       <SiblingA text={text} onTextChange={setText} />
@@ -29,7 +29,6 @@ function Parent() {
     </>
   );
 }
-
 ```
 
 ---
@@ -38,9 +37,9 @@ function Parent() {
 
 Creates a scoped provider. Any child component can read or update the context without prop-drilling.
 
-* **Caveat:** When the context value changes, **every** consuming component re-renders unless split into separate State and Dispatch contexts or memoized with selectors.
+- **Caveat:** When the context value changes, **every** consuming component re-renders unless split into separate State and Dispatch contexts or memoized with selectors.
 
-```jsx
+```js
 const CounterContext = createContext(null);
 
 export function CounterProvider({ children }) {
@@ -63,7 +62,6 @@ function SiblingB() {
   const { count } = useContext(CounterContext);
   return <p>Count: {count}</p>;
 }
-
 ```
 
 ---
@@ -74,16 +72,15 @@ Uses a hook-based external store with selector-based subscriptions so components
 
 ```javascript
 // store.js
-import { create } from 'zustand';
+import { create } from "zustand";
 
 export const useStore = create((set) => ({
-  message: 'Hello',
+  message: "Hello",
   setMessage: (msg) => set({ message: msg }),
 }));
-
 ```
 
-```jsx
+```js
 // Sibling A
 function SiblingA() {
   const setMessage = useStore((state) => state.setMessage);
@@ -95,7 +92,6 @@ function SiblingB() {
   const message = useStore((state) => state.message);
   return <div>{message}</div>;
 }
-
 ```
 
 ---
@@ -106,7 +102,7 @@ React 18+'s native hook for subscribing to any arbitrary JavaScript store (e.g.,
 
 ```javascript
 // store.js
-let state = { user: 'Guest' };
+let state = { user: "Guest" };
 const listeners = new Set();
 
 export const externalStore = {
@@ -120,25 +116,23 @@ export const externalStore = {
     listeners.forEach((l) => l());
   },
 };
-
 ```
 
-```jsx
-import { useSyncExternalStore } from 'react';
-import { externalStore } from './store';
+```js
+import { useSyncExternalStore } from "react";
+import { externalStore } from "./store";
 
 function SiblingA() {
-  return <button onClick={() => externalStore.setUser('Alex')}>Login</button>;
+  return <button onClick={() => externalStore.setUser("Alex")}>Login</button>;
 }
 
 function SiblingB() {
   const state = useSyncExternalStore(
     externalStore.subscribe,
-    externalStore.getSnapshot
+    externalStore.getSnapshot,
   );
   return <p>Current user: {state.user}</p>;
 }
-
 ```
 
 ---
@@ -147,14 +141,16 @@ function SiblingB() {
 
 Uses native browser event dispatching. Sibling A dispatches an event on `window`, and Sibling B listens for it.
 
-* **Best for:** Decoupled widgets, micro-frontends, or coordinating non-React code with React components.
+- **Best for:** Decoupled widgets, micro-frontends, or coordinating non-React code with React components.
 
-```jsx
+```js
 // Sibling A: Dispatcher
 function SiblingA() {
   const sendAlert = () => {
     window.dispatchEvent(
-      new CustomEvent('app:notification', { detail: { text: 'New notification!' } })
+      new CustomEvent("app:notification", {
+        detail: { text: "New notification!" },
+      }),
     );
   };
   return <button onClick={sendAlert}>Notify Sibling</button>;
@@ -162,17 +158,16 @@ function SiblingA() {
 
 // Sibling B: Listener
 function SiblingB() {
-  const [alert, setAlert] = useState('');
+  const [alert, setAlert] = useState("");
 
   useEffect(() => {
     const handler = (e) => setAlert(e.detail.text);
-    window.addEventListener('app:notification', handler);
-    return () => window.removeEventListener('app:notification', handler);
+    window.addEventListener("app:notification", handler);
+    return () => window.removeEventListener("app:notification", handler);
   }, []);
 
   return <p>{alert}</p>;
 }
-
 ```
 
 ---
@@ -181,35 +176,36 @@ function SiblingB() {
 
 Shares data across components and browser tabs while persisting across refreshes.
 
-* **Note:** The native `window.addEventListener('storage', ...)` only fires in **other** open tabs by default. To sync within the same tab, dispatch a custom event alongside `localStorage.setItem`.
+- **Note:** The native `window.addEventListener('storage', ...)` only fires in **other** open tabs by default. To sync within the same tab, dispatch a custom event alongside `localStorage.setItem`.
 
-```jsx
+```js
 // Sibling A: Write to Storage
 function SiblingA() {
   const setTheme = (theme) => {
-    localStorage.setItem('theme', theme);
+    localStorage.setItem("theme", theme);
     // Dispatch custom event to sync within the active tab
-    window.dispatchEvent(new Event('local-storage-sync'));
+    window.dispatchEvent(new Event("local-storage-sync"));
   };
-  return <button onClick={() => setTheme('dark')}>Set Dark Mode</button>;
+  return <button onClick={() => setTheme("dark")}>Set Dark Mode</button>;
 }
 
 // Sibling B: Read and Subscribe
 function SiblingB() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light');
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("theme") || "light",
+  );
 
   useEffect(() => {
-    const syncTheme = () => setTheme(localStorage.getItem('theme') || 'light');
-    window.addEventListener('storage', syncTheme); // Cross-tab sync
-    window.addEventListener('local-storage-sync', syncTheme); // Same-tab sync
+    const syncTheme = () => setTheme(localStorage.getItem("theme") || "light");
+    window.addEventListener("storage", syncTheme); // Cross-tab sync
+    window.addEventListener("local-storage-sync", syncTheme); // Same-tab sync
 
     return () => {
-      window.removeEventListener('storage', syncTheme);
-      window.removeEventListener('local-storage-sync', syncTheme);
+      window.removeEventListener("storage", syncTheme);
+      window.removeEventListener("local-storage-sync", syncTheme);
     };
   }, []);
 
   return <p>Theme: {theme}</p>;
 }
-
 ```

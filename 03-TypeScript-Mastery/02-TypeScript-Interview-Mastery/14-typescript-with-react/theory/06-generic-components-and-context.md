@@ -4,7 +4,7 @@
 
 A generic component lets its prop types depend on a type parameter supplied at the usage site, the same way a generic function works — essential for reusable list/table/select components that should work with any data shape while staying fully type-safe.
 
-```tsx
+```js
 interface ListProps<T> {
   items: T[];
   renderItem: (item: T) => React.ReactNode;
@@ -45,7 +45,7 @@ TypeScript infers `T` from the `items` prop's array element type at each call si
 
 `createContext` requires a default value, and the type of that default determines the context's type. The common friction point is contexts that logically have no sensible default (e.g., an auth context that only exists inside a provider) — passing `undefined` produces `Context<T | undefined>`, forcing every consumer to null-check.
 
-```tsx
+```js
 interface AuthContextValue {
   user: { id: string; name: string } | null;
   login: (email: string, password: string) => Promise<void>;
@@ -72,7 +72,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 ## The "possibly undefined" problem and its standard fix
 
-```tsx
+```js
 // Every consumer would otherwise need this repeated boilerplate:
 function Profile() {
   const ctx = useContext(AuthContext);
@@ -83,7 +83,7 @@ function Profile() {
 
 The idiomatic fix is a custom hook wrapping `useContext` that centralizes the undefined-check once, so consumers never see `AuthContextValue | undefined` at all:
 
-```tsx
+```js
 export function useAuth(): AuthContextValue {
   const ctx = useContext(AuthContext);
   if (ctx === undefined) {

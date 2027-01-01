@@ -14,7 +14,7 @@ Verify:
 
 ✅ Actions executable using Enter and Space
 
-***
+---
 
 ## 2. Screen Reader Testing
 
@@ -43,7 +43,7 @@ Verify:
 
 ✅ Sort state announced
 
-***
+---
 
 ## 3. Test Focus Management
 
@@ -58,7 +58,7 @@ Loading
 
 Verify focus remains predictable.
 
-***
+---
 
 ## 4. Check Header Association
 
@@ -85,7 +85,7 @@ not merely:
 Sudhir
 ```
 
-***
+---
 
 ## 5. Run Automated Accessibility Tools
 
@@ -104,27 +104,22 @@ Example ESLint:
 npm install eslint-plugin-jsx-a11y
 ```
 
-***
+---
 
 ## 6. Verify Empty and Loading States
 
 Loading:
 
-```jsx
-<div aria-live="polite">
-  Loading...
-</div>
+```js
+<div aria-live="polite">Loading...</div>
 ```
 
 Empty:
 
-```jsx
+```js
 <tr>
-  <td colSpan="3">
-    No records found
-  </td>
+  <td colSpan="3">No records found</td>
 </tr>
 ```
 
-***
-
+---

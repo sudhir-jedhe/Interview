@@ -4,7 +4,7 @@
 
 It is provided by `react-dom`.
 
-```jsx
+```js
 import { flushSync } from "react-dom";
 ```
 
@@ -14,7 +14,7 @@ import { flushSync } from "react-dom";
 
 React batches state updates for performance.
 
-```jsx
+```js
 setCount(count + 1);
 console.log(count); // Old value
 ```
@@ -25,7 +25,7 @@ The UI update happens later during React's render cycle.
 
 ## Using `flushSync`
 
-```jsx
+```js
 import { flushSync } from "react-dom";
 
 const handleClick = () => {
@@ -47,7 +47,7 @@ After `flushSync` completes, React has already processed the update and updated 
 
 **Scenario:** Expand a panel and immediately measure its height.
 
-```jsx
+```js
 const handleExpand = () => {
   flushSync(() => {
     setExpanded(true);
@@ -66,7 +66,7 @@ Without `flushSync`, the measurement might occur before the DOM reflects the new
 
 **Scenario:** Add a message and instantly scroll to the bottom.
 
-```jsx
+```js
 const addMessage = () => {
   flushSync(() => {
     setMessages((prev) => [...prev, newMessage]);
@@ -84,7 +84,7 @@ const addMessage = () => {
 
 **Scenario:** A charting library needs the updated DOM before initialization.
 
-```jsx
+```js
 flushSync(() => {
   setShowChart(true);
 });
@@ -98,7 +98,7 @@ initializeChart();
 
 ## 4. Focus an Element Immediately
 
-```jsx
+```js
 flushSync(() => {
   setShowInput(true);
 });
@@ -114,7 +114,7 @@ The input exists in the DOM before `focus()` is called.
 
 Avoid using it for ordinary state updates:
 
-```jsx
+```js
 // ❌ Unnecessary
 flushSync(() => {
   setLoading(true);

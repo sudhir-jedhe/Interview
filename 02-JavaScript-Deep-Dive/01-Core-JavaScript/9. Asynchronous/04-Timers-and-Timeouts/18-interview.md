@@ -11,14 +11,14 @@ Here is a comprehensive, deep-dive breakdown of each of these 16 fundamental Jav
 ### Code Example
 
 ```javascript
-console.log('1. Start');
+console.log("1. Start");
 
 // setTimeout runs synchronously, but its callback is scheduled asynchronously
 const timerId = setTimeout(() => {
-  console.log('3. Timer Callback Executed');
+  console.log("3. Timer Callback Executed");
 }, 1000);
 
-console.log('2. End');
+console.log("2. End");
 console.log(`Registered Timer ID: ${timerId}`);
 
 // Output:
@@ -27,7 +27,6 @@ console.log(`Registered Timer ID: ${timerId}`);
 // Registered Timer ID: 1
 // (1 second delay)
 // 3. Timer Callback Executed
-
 ```
 
 ---
@@ -57,19 +56,18 @@ Even with a `0ms` delay, the callback is placed into the **Macrotask Queue (Task
 ### Code Example
 
 ```javascript
-console.log('Step 1: Synchronous Start');
+console.log("Step 1: Synchronous Start");
 
 setTimeout(() => {
-  console.log('Step 3: setTimeout(0) Callback Executed');
+  console.log("Step 3: setTimeout(0) Callback Executed");
 }, 0);
 
-console.log('Step 2: Synchronous End');
+console.log("Step 2: Synchronous End");
 
 // Output:
 // Step 1: Synchronous Start
 // Step 2: Synchronous End
 // Step 3: setTimeout(0) Callback Executed
-
 ```
 
 ---
@@ -80,8 +78,8 @@ The JavaScript V8 Engine (or JavaScriptCore/SpiderMonkey) does **not** contain t
 
 Timers are managed by the **Runtime Environment**:
 
-* **Browsers:** Managed via **Web APIs**.
-* **Node.js:** Managed via **C++ Bindings & `libuv**`.
+- **Browsers:** Managed via **Web APIs**.
+- **Node.js:** Managed via **C++ Bindings & `libuv**`.
 
 When you call `setTimeout()`, the JS engine offloads the timer countdown to the C++ runtime environment. Once the countdown finishes, the runtime pushes the callback to the Task Queue.
 
@@ -129,9 +127,9 @@ If a synchronous operation blocks the Call Stack (e.g., an infinite loop or heav
 ### Code Example
 
 ```javascript
-console.log('Start Timer...');
+console.log("Start Timer...");
 setTimeout(() => {
-  console.log('Timer Callback Executed after delay!');
+  console.log("Timer Callback Executed after delay!");
 }, 1000);
 
 // Synchronous blocking operation for 4 seconds
@@ -140,13 +138,12 @@ while (Date.now() - start < 4000) {
   // Blocking the main thread... UI freezes here!
 }
 
-console.log('Blocking loop finished.');
+console.log("Blocking loop finished.");
 
 // Output:
 // Start Timer...
 // Blocking loop finished.
 // Timer Callback Executed after delay! (Executed at ~4.001 seconds, NOT 1 second!)
-
 ```
 
 ---
@@ -201,7 +198,7 @@ setInterval(async () => {
 function pollServer() {
   setTimeout(async () => {
     try {
-      console.log('Fetching data...');
+      console.log("Fetching data...");
       await fetchLongApiData(); // Waits for completion
     } finally {
       pollServer(); // Schedules NEXT run only after current finishes!
@@ -210,7 +207,6 @@ function pollServer() {
 }
 
 pollServer();
-
 ```
 
 ---
@@ -234,8 +230,8 @@ If JavaScript is running, rendering is blocked. If rendering is running, JavaScr
 
 To conserve user CPU, memory, and laptop battery life, modern browsers (Chrome, Firefox, Safari) enforce **Timer Throttling** on background/inactive tabs.
 
-* Active Tab: Timers execute near requested time (min delay $\approx 4\text{ms}$).
-* Inactive Tab: Timers are throttled to run **at most once per minute ($60,000\text{ms}$)** or aligned to 1-second ticks.
+- Active Tab: Timers execute near requested time (min delay $\approx 4\text{ms}$).
+- Inactive Tab: Timers are throttled to run **at most once per minute ($60,000\text{ms}$)** or aligned to 1-second ticks.
 
 > **Note:** If you need precise background timing (e.g., audio player or stopwatch), use a **Web Worker**, which runs on a separate OS thread unaffected by tab throttling.
 
@@ -266,8 +262,7 @@ function createAccurateInterval(callback, interval) {
   setTimeout(step, interval);
 }
 
-createAccurateInterval(() => console.log('Accurate Tick'), 1000);
-
+createAccurateInterval(() => console.log("Accurate Tick"), 1000);
 ```
 
 ---
@@ -282,14 +277,13 @@ If the timer is long-lived or never cleared, garbage collection cannot free thos
 
 ```javascript
 function attachLeakyTimer() {
-  const hugeDataPayload = new Array(1000000).fill('💣 Memory Leak Data');
+  const hugeDataPayload = new Array(1000000).fill("💣 Memory Leak Data");
 
   // Leak: Payload retained in memory for 1 hour because of closure reference
   setTimeout(() => {
     console.log(hugeDataPayload.length);
   }, 3600000);
 }
-
 ```
 
 ---
@@ -300,8 +294,8 @@ In React, if a component starts a timer and then unmounts before the timer fires
 
 ### Code Example (React `useEffect` Cleanup)
 
-```tsx
-import { useState, useEffect } from 'react';
+```js
+import { useState, useEffect } from "react";
 
 export function TimerComponent() {
   const [seconds, setSeconds] = useState(0);
@@ -314,13 +308,12 @@ export function TimerComponent() {
     // CLEANUP FUNCTION: Clears timer when component unmounts
     return () => {
       clearInterval(timerId);
-      console.log('Timer cleared on unmount!');
+      console.log("Timer cleared on unmount!");
     };
   }, []);
 
   return <div>Timer: {seconds}s</div>;
 }
-
 ```
 
 ---
@@ -339,19 +332,21 @@ JavaScript divides the Event Loop queue into two categories:
 ### Code Example
 
 ```javascript
-console.log('1. Script Start');
+console.log("1. Script Start");
 
 setTimeout(() => {
-  console.log('4. Macrotask: setTimeout');
+  console.log("4. Macrotask: setTimeout");
 }, 0);
 
-Promise.resolve().then(() => {
-  console.log('3. Microtask: Promise 1');
-}).then(() => {
-  console.log('3b. Microtask: Promise 2');
-});
+Promise.resolve()
+  .then(() => {
+    console.log("3. Microtask: Promise 1");
+  })
+  .then(() => {
+    console.log("3b. Microtask: Promise 2");
+  });
 
-console.log('2. Script End');
+console.log("2. Script End");
 
 // Output:
 // 1. Script Start
@@ -359,7 +354,6 @@ console.log('2. Script End');
 // 3. Microtask: Promise 1
 // 3b. Microtask: Promise 2
 // 4. Macrotask: setTimeout
-
 ```
 
 ---
@@ -379,7 +373,7 @@ let start = Date.now();
 function nestedTimer() {
   count++;
   console.log(`Level ${count}: Elapsed ${Date.now() - start}ms`);
-  
+
   if (count < 8) {
     setTimeout(nestedTimer, 0); // Requested 0ms
   }
@@ -395,7 +389,6 @@ nestedTimer();
 // Level 5: Elapsed 1ms
 // Level 6: Elapsed 5ms  <-- Clamped to 4ms minimum delay!
 // Level 7: Elapsed 9ms  <-- Clamped!
-
 ```
 
 ---
@@ -413,7 +406,7 @@ nestedTimer();
 ### Code Example
 
 ```javascript
-const box = document.getElementById('animated-box');
+const box = document.getElementById("animated-box");
 let position = 0;
 
 // ❌ Bad: setTimeout causes stuttery animations
@@ -431,5 +424,4 @@ function animate() {
 
 // Start animation
 requestAnimationFrame(animate);
-
 ```

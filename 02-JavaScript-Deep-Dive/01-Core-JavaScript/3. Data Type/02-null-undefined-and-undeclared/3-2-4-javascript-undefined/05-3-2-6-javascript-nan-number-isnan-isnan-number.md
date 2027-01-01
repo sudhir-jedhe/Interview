@@ -25,12 +25,12 @@ console.log(Math.sqrt(-1)); // NaN
 5. `Number.isNaN()` is the recommended way to check for `NaN`.
 
 ```js
-console.log(typeof NaN);       // "number"
-console.log(NaN === NaN);      // false
-console.log(Boolean(NaN));     // false
-console.log(NaN + 10);         // NaN
-console.log(NaN * 5);          // NaN
-console.log(NaN / 2);          // NaN
+console.log(typeof NaN); // "number"
+console.log(NaN === NaN); // false
+console.log(Boolean(NaN)); // false
+console.log(NaN + 10); // NaN
+console.log(NaN * 5); // NaN
+console.log(NaN / 2); // NaN
 ```
 
 ## **2. How does JavaScript produce **`NaN`**?**
@@ -50,7 +50,7 @@ JavaScript cannot convert these values into valid numbers.
 ### **2.2 Invalid mathematical operations**
 
 ```js
-console.log(0 / 0);       // NaN
+console.log(0 / 0); // NaN
 console.log(Infinity / Infinity); // NaN
 console.log(Math.sqrt(-1)); // NaN
 ```
@@ -61,9 +61,9 @@ console.log(Math.sqrt(-1)); // NaN
 const value = NaN;
 
 console.log(value + 10); // NaN
-console.log(value - 5);  // NaN
-console.log(value * 2);  // NaN
-console.log(value / 2);  // NaN
+console.log(value - 5); // NaN
+console.log(value * 2); // NaN
+console.log(value / 2); // NaN
 ```
 
 ### **2.4 Invalid string parsing**
@@ -77,14 +77,14 @@ console.log(parseFloat("hello")); // NaN
 
 ```js
 console.log(undefined + 10); // NaN
-console.log(undefined - 5);  // NaN
-console.log(undefined * 2);  // NaN
+console.log(undefined - 5); // NaN
+console.log(undefined * 2); // NaN
 ```
 
 **Important:** Not every unusual numeric operation produces `NaN`.
 
 ```js
-console.log(10 / 0);  // Infinity
+console.log(10 / 0); // Infinity
 console.log(-10 / 0); // -Infinity
 console.log(10 / -0); // -Infinity
 ```
@@ -95,7 +95,7 @@ This is a frequently asked JavaScript interview question.
 
 ```js
 console.log(NaN === NaN); // false
-console.log(NaN == NaN);  // false
+console.log(NaN == NaN); // false
 ```
 
 According to JavaScript equality semantics, `NaN` is not equal to any value, including itself.
@@ -127,12 +127,12 @@ JavaScript provides two commonly used functions to check for `NaN`.
 The global `isNaN()` function first converts the supplied value to a number and then checks whether the result is `NaN`.
 
 ```js
-console.log(isNaN(NaN));        // true
-console.log(isNaN("hello"));    // true
-console.log(isNaN("123"));      // false
+console.log(isNaN(NaN)); // true
+console.log(isNaN("hello")); // true
+console.log(isNaN("123")); // false
 console.log(isNaN(undefined)); // true
-console.log(isNaN(null));       // false
-console.log(isNaN(""));         // false
+console.log(isNaN(null)); // false
+console.log(isNaN("")); // false
 ```
 
 Why?
@@ -148,7 +148,7 @@ Why?
 | `true`      | 1                  | false     |
 | `false`     | 0                  | false     |
 
-The global function checks whether a value *would become* `NaN` after numeric conversion.
+The global function checks whether a value _would become_ `NaN` after numeric conversion.
 
 ### **4.2 **`Number.isNaN()`
 
@@ -157,12 +157,12 @@ The global function checks whether a value *would become* `NaN` after numeric co
 It does not perform type coercion.
 
 ```js
-console.log(Number.isNaN(NaN));        // true
-console.log(Number.isNaN("hello"));    // false
-console.log(Number.isNaN("123"));      // false
+console.log(Number.isNaN(NaN)); // true
+console.log(Number.isNaN("hello")); // false
+console.log(Number.isNaN("123")); // false
 console.log(Number.isNaN(undefined)); // false
-console.log(Number.isNaN(null));       // false
-console.log(Number.isNaN(""));         // false
+console.log(Number.isNaN(null)); // false
+console.log(Number.isNaN("")); // false
 ```
 
 ### **4.3 Comparison table**
@@ -184,7 +184,7 @@ console.log(Number.isNaN(""));         // false
 ```js
 const userInput = "hello";
 
-console.log(isNaN(userInput));       // true
+console.log(isNaN(userInput)); // true
 console.log(Number.isNaN(userInput)); // false
 
 const convertedValue = Number(userInput);
@@ -212,16 +212,16 @@ A finite number is a number that is neither:
 `Number.isFinite()` checks whether the supplied value is a finite number without converting its type.
 
 ```js
-console.log(Number.isFinite(100));       // true
-console.log(Number.isFinite(10.5));      // true
-console.log(Number.isFinite(0));         // true
+console.log(Number.isFinite(100)); // true
+console.log(Number.isFinite(10.5)); // true
+console.log(Number.isFinite(0)); // true
 
-console.log(Number.isFinite(NaN));       // false
-console.log(Number.isFinite(Infinity));  // false
+console.log(Number.isFinite(NaN)); // false
+console.log(Number.isFinite(Infinity)); // false
 console.log(Number.isFinite(-Infinity)); // false
 
-console.log(Number.isFinite("100"));     // false
-console.log(Number.isFinite(null));      // false
+console.log(Number.isFinite("100")); // false
+console.log(Number.isFinite(null)); // false
 ```
 
 ### **5.2 Global isFinite()**
@@ -229,13 +229,13 @@ console.log(Number.isFinite(null));      // false
 Global `isFinite()` converts its argument to a number before checking whether the result is finite.
 
 ```js
-console.log(isFinite(100));       // true
-console.log(isFinite("100"));     // true
-console.log(isFinite(null));      // true
-console.log(isFinite(""));        // true
+console.log(isFinite(100)); // true
+console.log(isFinite("100")); // true
+console.log(isFinite(null)); // true
+console.log(isFinite("")); // true
 
-console.log(isFinite(NaN));       // false
-console.log(isFinite(Infinity));  // false
+console.log(isFinite(NaN)); // false
+console.log(isFinite(Infinity)); // false
 console.log(isFinite(undefined)); // false
 ```
 
@@ -274,18 +274,18 @@ Understanding numeric coercion helps explain why unexpected `NaN` values appear.
 `Number()` explicitly converts a value into a number where possible.
 
 ```js
-console.log(Number("100"));      // 100
-console.log(Number("10.5"));     // 10.5
-console.log(Number(""));         // 0
-console.log(Number("   "));      // 0
+console.log(Number("100")); // 100
+console.log(Number("10.5")); // 10.5
+console.log(Number("")); // 0
+console.log(Number("   ")); // 0
 
-console.log(Number(null));       // 0
-console.log(Number(undefined));  // NaN
+console.log(Number(null)); // 0
+console.log(Number(undefined)); // NaN
 
-console.log(Number(true));       // 1
-console.log(Number(false));      // 0
+console.log(Number(true)); // 1
+console.log(Number(false)); // 0
 
-console.log(Number("hello"));    // NaN
+console.log(Number("hello")); // NaN
 ```
 
 ### **6.2 parseInt()**
@@ -293,10 +293,10 @@ console.log(Number("hello"));    // NaN
 `parseInt()` parses an integer from the beginning of a string.
 
 ```js
-console.log(parseInt("100"));       // 100
-console.log(parseInt("100.50"));    // 100
-console.log(parseInt("100px"));     // 100
-console.log(parseInt("hello100"));  // NaN
+console.log(parseInt("100")); // 100
+console.log(parseInt("100.50")); // 100
+console.log(parseInt("100px")); // 100
+console.log(parseInt("hello100")); // NaN
 ```
 
 ### **6.3 parseFloat()**
@@ -304,9 +304,9 @@ console.log(parseInt("hello100"));  // NaN
 `parseFloat()` parses a floating-point number from the beginning of a string.
 
 ```js
-console.log(parseFloat("100.50"));    // 100.5
-console.log(parseFloat("100.75px"));  // 100.75
-console.log(parseFloat("hello100"));  // NaN
+console.log(parseFloat("100.50")); // 100.5
+console.log(parseFloat("100.75px")); // 100.75
+console.log(parseFloat("hello100")); // NaN
 ```
 
 ### **6.4 Number() vs parseInt() vs parseFloat()**
@@ -380,8 +380,8 @@ Why?
 ### **7.3 NaN with comparisons**
 
 ```js
-console.log(NaN > 10);  // false
-console.log(NaN < 10);  // false
+console.log(NaN > 10); // false
+console.log(NaN < 10); // false
 console.log(NaN >= 10); // false
 console.log(NaN <= 10); // false
 
@@ -395,7 +395,7 @@ console.log(Math.max(10, 20, NaN)); // NaN
 console.log(Math.min(10, 20, NaN)); // NaN
 
 console.log(Math.round(NaN)); // NaN
-console.log(Math.abs(NaN));   // NaN
+console.log(Math.abs(NaN)); // NaN
 ```
 
 A single invalid numeric input can propagate through an entire calculation.
@@ -405,7 +405,7 @@ A single invalid numeric input can propagate through an entire calculation.
 JavaScript has two numeric types: `Number` and `BigInt`.
 
 ```js
-console.log(typeof 100);  // "number"
+console.log(typeof 100); // "number"
 console.log(typeof 100n); // "bigint"
 ```
 
@@ -426,7 +426,7 @@ Suppose a banking API returns:
 
 ```js
 const account = {
-  balance: "15000"
+  balance: "15000",
 };
 
 const total = account.balance + 500;
@@ -452,7 +452,7 @@ Always validate API data before performing calculations.
 
 ```js
 const transaction = {
-  amount: "invalid"
+  amount: "invalid",
 };
 
 const total = Number(transaction.amount) + 100;
@@ -482,7 +482,7 @@ For production code, validate both operands and apply domain-specific rules, suc
 
 A common React issue occurs when developers convert an empty input field to a number.
 
-```jsx
+```js
 import { useState } from "react";
 
 function AmountInput() {
@@ -494,11 +494,7 @@ function AmountInput() {
 
   return (
     <div>
-      <input
-        type="number"
-        value={amount}
-        onChange={handleChange}
-      />
+      <input type="number" value={amount} onChange={handleChange} />
 
       <p>Total: {amount + 100}</p>
     </div>
@@ -516,7 +512,7 @@ If the user clears the input, the application silently converts the empty field 
 
 A better approach is to keep the input as a string and validate when needed.
 
-```jsx
+```js
 import { useState } from "react";
 
 function AmountInput() {
@@ -524,16 +520,14 @@ function AmountInput() {
 
   const parsedAmount = Number(amount);
 
-  const isValid =
-    amount.trim() !== "" &&
-    Number.isFinite(parsedAmount);
+  const isValid = amount.trim() !== "" && Number.isFinite(parsedAmount);
 
   return (
     <div>
       <input
         type="number"
         value={amount}
-        onChange={event => setAmount(event.target.value)}
+        onChange={(event) => setAmount(event.target.value)}
       />
 
       {isValid ? (
@@ -554,25 +548,21 @@ function calculatePercentage(value, total) {
 }
 
 console.log(calculatePercentage(50, 0)); // Infinity
-console.log(calculatePercentage(0, 0));  // NaN
+console.log(calculatePercentage(0, 0)); // NaN
 ```
 
 A safe implementation:
 
 ```js
 function calculatePercentage(value, total) {
-  if (
-    !Number.isFinite(value) ||
-    !Number.isFinite(total) ||
-    total === 0
-  ) {
+  if (!Number.isFinite(value) || !Number.isFinite(total) || total === 0) {
     return null;
   }
 
   return (value / total) * 100;
 }
 
-console.log(calculatePercentage(50, 0));   // null
+console.log(calculatePercentage(50, 0)); // null
 console.log(calculatePercentage(50, 200)); // 25
 ```
 
@@ -613,7 +603,7 @@ function validateNumber(value) {
   if (value === null || value === undefined || value === "") {
     return {
       valid: false,
-      message: "Value is required"
+      message: "Value is required",
     };
   }
 
@@ -622,13 +612,13 @@ function validateNumber(value) {
   if (!Number.isFinite(parsedValue)) {
     return {
       valid: false,
-      message: "Please enter a valid number"
+      message: "Please enter a valid number",
     };
   }
 
   return {
     valid: true,
-    value: parsedValue
+    value: parsedValue,
   };
 }
 
@@ -821,4 +811,3 @@ if (value !== undefined)
 **Correct answer: if (Number.isFinite(value))**
 
 Number.isFinite validates that the converted value is a finite Number and does not coerce again.
-

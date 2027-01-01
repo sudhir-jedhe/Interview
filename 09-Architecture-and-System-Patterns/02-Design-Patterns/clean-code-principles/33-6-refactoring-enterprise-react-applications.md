@@ -50,7 +50,7 @@ Instead, refactor incrementally.
 
 ### **Before refactoring**
 
-```jsx
+```js
 function EmployeeDashboard() {
   const [employees, setEmployees] = React.useState([]);
   const [loading, setLoading] = React.useState(false);
@@ -60,8 +60,8 @@ function EmployeeDashboard() {
     setLoading(true);
 
     fetch("/api/employees")
-      .then(response => response.json())
-      .then(data => {
+      .then((response) => response.json())
+      .then((data) => {
         setEmployees(data);
       })
       .finally(() => {
@@ -69,8 +69,8 @@ function EmployeeDashboard() {
       });
   }, []);
 
-  const filteredEmployees = employees.filter(employee =>
-    employee.name.toLowerCase().includes(search.toLowerCase())
+  const filteredEmployees = employees.filter((employee) =>
+    employee.name.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
@@ -79,13 +79,13 @@ function EmployeeDashboard() {
 
       <input
         value={search}
-        onChange={event => setSearch(event.target.value)}
+        onChange={(event) => setSearch(event.target.value)}
         placeholder="Search employees"
       />
 
       {loading && <p>Loading...</p>}
 
-      {filteredEmployees.map(employee => (
+      {filteredEmployees.map((employee) => (
         <div key={employee.id}>
           <h3>{employee.name}</h3>
           <p>{employee.department}</p>
@@ -105,7 +105,7 @@ function EmployeeDashboard() {
 
 export async function getEmployees(signal) {
   const response = await fetch("/api/employees", {
-    signal
+    signal,
   });
 
   if (!response.ok) {
@@ -158,12 +158,12 @@ export function useEmployees() {
 
 **3. Employee search component**
 
-```jsx
+```js
 function EmployeeSearch({ search, onSearchChange }) {
   return (
     <input
       value={search}
-      onChange={event => onSearchChange(event.target.value)}
+      onChange={(event) => onSearchChange(event.target.value)}
       placeholder="Search employees"
     />
   );
@@ -180,7 +180,7 @@ function EmployeeList({ employees }) {
 
   return (
     <ul>
-      {employees.map(employee => (
+      {employees.map((employee) => (
         <li key={employee.id}>
           <h3>{employee.name}</h3>
           <p>{employee.department}</p>
@@ -193,7 +193,7 @@ function EmployeeList({ employees }) {
 
 **5. Refactored dashboard**
 
-```jsx
+```js
 import { useMemo, useState } from "react";
 import { useEmployees } from "../hooks/useEmployees";
 
@@ -202,10 +202,8 @@ function EmployeeDashboard() {
   const [search, setSearch] = useState("");
 
   const filteredEmployees = useMemo(() => {
-    return employees.filter(employee =>
-      employee.name
-        .toLowerCase()
-        .includes(search.toLowerCase())
+    return employees.filter((employee) =>
+      employee.name.toLowerCase().includes(search.toLowerCase()),
     );
   }, [employees, search]);
 
@@ -217,10 +215,7 @@ function EmployeeDashboard() {
     <div>
       <h2>Employee Dashboard</h2>
 
-      <EmployeeSearch
-        search={search}
-        onSearchChange={setSearch}
-      />
+      <EmployeeSearch search={search} onSearchChange={setSearch} />
 
       <EmployeeList employees={filteredEmployees} />
     </div>
@@ -241,21 +236,27 @@ When refactoring an existing React application, follow this approach:
 1. **Understand existing behavior**
 
    Review requirements, user flows, API contracts, and dependencies.
+
 2. **Identify code smells**
 
    Find duplication, large components, coupling, and complex conditions.
+
 3. **Write or improve tests**
 
    Protect current behavior before changing implementation.
+
 4. **Refactor incrementally**
 
    Extract utilities, hooks, components, and services one responsibility at a time.
+
 5. **Validate behavior**
 
    Run unit, integration, and end-to-end tests.
+
 6. **Measure performance**
 
    Use React Profiler and browser performance tools where relevant.
+
 7. **Review and release**
 
    Perform code review and deploy incrementally with monitoring.
@@ -272,4 +273,3 @@ When refactoring an existing React application, follow this approach:
 | Replace Magic Numbers             | Use named constants                            |
 | Simplify Conditions               | Improve readability                            |
 | Introduce Dependency Injection    | Reduce tight coupling                          |
-

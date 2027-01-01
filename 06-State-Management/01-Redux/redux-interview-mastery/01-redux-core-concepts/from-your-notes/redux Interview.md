@@ -426,7 +426,7 @@ Here are code examples for every single question from **Q1 to Q35**, demonstrati
 
 ### **Q1: Do you need to keep all component states in Redux store?**
 
-```jsx
+```js
 // GOOD: Form input state stays local; global user state comes from Redux
 import { useState } from "react";
 import { useDispatch } from "react-redux";
@@ -626,7 +626,7 @@ export const fetchUserById = (userId) => {
 
 ### **Q12: Difference between React Context vs React Redux**
 
-```jsx
+```js
 // React Context: All consuming components re-render on value change
 const ThemeContext = React.createContext();
 
@@ -664,7 +664,7 @@ const store = configureStore({
 
 ### **Q14: Difference between Component and Container in Redux**
 
-```jsx
+```js
 // 1. Presentational Component ("Dumb")
 const UserList = ({ users, onDelete }) => (
   <ul>
@@ -711,7 +711,7 @@ function counterReducer(state = initialState, action) {
 
 ### **Q16 & Q25: Redux Form Example**
 
-```jsx
+```js
 import React from "react";
 import { Field, reduxForm } from "redux-form";
 
@@ -831,7 +831,7 @@ function dataReducer(state = {}, action) {
 
 ### **Q22: How to use `connect` from react-redux?**
 
-```jsx
+```js
 import { connect } from "react-redux";
 
 const SimpleCounter = ({ count, dispatchIncrement }) => (
@@ -944,7 +944,7 @@ const finalState = actions.reduce((state, action) => {
 
 ### **Q29: Purpose of `@` symbol in the Redux connect decorator**
 
-```jsx
+```js
 // ES2016 Class Decorator Syntax (Legacy pattern)
 import React from "react";
 import { connect } from "react-redux";
@@ -983,7 +983,7 @@ const rootReducer = (state, action) => {
 
 ### **Q32: Proper way to access Redux store in Functional Components**
 
-```jsx
+```js
 import { useSelector, useDispatch } from "react-redux";
 import { increment } from "./counterSlice";
 
@@ -1022,7 +1022,7 @@ fragment UserCard_user on User {
 }
 ```
 
-```jsx
+```js
 // Redux manually selects global object keys:
 const user = useSelector((state) => state.users[id]);
 ```
@@ -1165,7 +1165,7 @@ export const { useGetPokemonByNameQuery } = pokemonApi;
 
 ### **5. Connecting RTK to React Components Hooks (`useSelector` & `useDispatch`)**
 
-```jsx
+```js
 // src/features/counter/Counter.jsx
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";

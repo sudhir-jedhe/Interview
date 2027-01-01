@@ -1,6 +1,6 @@
 # Minimal Protected Route Wrapper
 
-```jsx
+```js
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
   if (!isAuthenticated) return <Navigate to="/login" replace />;

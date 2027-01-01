@@ -15,18 +15,18 @@ Here are the key aspects of **Multi-Select** components across design, user expe
 
 ### 2. Core UX & Accessibility (a11y) Essentials
 
-* **Keyboard Navigation:**
-* `ArrowUp` / `ArrowDown`: Move active focus between list items.
-* `Space` / `Enter`: Toggle selection state for the focused item.
-* `Backspace`: Remove the last selected tag when the search input is empty.
-* `Escape`: Dismiss the menu immediately.
+- **Keyboard Navigation:**
+- `ArrowUp` / `ArrowDown`: Move active focus between list items.
+- `Space` / `Enter`: Toggle selection state for the focused item.
+- `Backspace`: Remove the last selected tag when the search input is empty.
+- `Escape`: Dismiss the menu immediately.
 
-* **ARIA Attributes:**
-* Container role: `role="combobox"` or `role="listbox"` with `aria-multiselectable="true"`.
-* Items: `role="option"` with dynamic `aria-selected="true|false"`.
+- **ARIA Attributes:**
+- Container role: `role="combobox"` or `role="listbox"` with `aria-multiselectable="true"`.
+- Items: `role="option"` with dynamic `aria-selected="true|false"`.
 
-* **Overflow Handling:** When many tags are selected, collapse the excess behind a badge (e.g., `+4 more`) to avoid breaking the layout.
-* **Bulk Operations:** Provide a "Select All", "Clear All", or invert selection shortcut for lists with more than 10 items.
+- **Overflow Handling:** When many tags are selected, collapse the excess behind a badge (e.g., `+4 more`) to avoid breaking the layout.
+- **Bulk Operations:** Provide a "Select All", "Clear All", or invert selection shortcut for lists with more than 10 items.
 
 ---
 
@@ -65,14 +65,13 @@ export interface OptionGroup<T = string | number> {
   name: string;
   items: SelectOptionItem<T>[];
 }
-
 ```
 
 ---
 
 ### 2. Accessible Grouped Multi-Select with Inline Tags & Backspace Handling
 
-```tsx
+```js
 // components/AccessibleMultiSelect.tsx
 import React, { useState, useRef, useEffect, useMemo, useId } from 'react';
 import { SelectOptionItem, OptionGroup } from '../types/multiSelect';
@@ -479,7 +478,7 @@ export function AccessibleMultiSelect<T extends string | number>({
 
 ### 3. Dual Listbox (Transfer List) View
 
-```tsx
+```js
 // components/DualTransferList.tsx
 import React, { useState, useMemo } from 'react';
 import { SelectOptionItem } from '../types/multiSelect';
@@ -666,7 +665,7 @@ export function DualTransferList<T extends string | number>({
 
 ### 4. Table Row Batch Action Bar Integration
 
-```tsx
+```js
 // components/TableBatchSelectionBar.tsx
 import React from 'react';
 import { exportToCSV } from '../utils/export';
@@ -798,7 +797,7 @@ export function TableBatchSelectionBar<T extends { id: string | number }>({
 
 ### 5. Unified Integration Showcase
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { AccessibleMultiSelect } from './components/AccessibleMultiSelect';

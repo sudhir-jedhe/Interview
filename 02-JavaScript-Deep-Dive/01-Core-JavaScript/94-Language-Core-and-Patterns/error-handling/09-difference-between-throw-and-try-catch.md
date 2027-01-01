@@ -1,7 +1,7 @@
 The difference between `throw` and `try...catch` comes down to **creating errors** versus **handling errors**.
 
-* **`throw`** triggers or raises an error, interrupting the normal flow of execution.
-* **`try...catch`** intercepts and handles errors that occur, preventing the program from crashing.
+- **`throw`** triggers or raises an error, interrupting the normal flow of execution.
+- **`try...catch`** intercepts and handles errors that occur, preventing the program from crashing.
 
 ---
 
@@ -33,9 +33,8 @@ function withdrawMoney(amount, balance) {
 }
 
 // Execution stops here if amount > balance:
-withdrawMoney(500, 100); 
+withdrawMoney(500, 100);
 // ❌ Uncaught Error: Insufficient funds for this transaction.
-
 ```
 
 ---
@@ -60,8 +59,7 @@ function parseUserData(jsonString) {
 }
 
 parseUserData('{"name": "Alice"}'); // Valid JSON -> Runs 'try' and 'finally'
-parseUserData("invalid-json");     // Invalid JSON -> Runs 'catch' and 'finally'
-
+parseUserData("invalid-json"); // Invalid JSON -> Runs 'catch' and 'finally'
 ```
 
 ---
@@ -88,17 +86,16 @@ function processRegistration(inputAge) {
   }
 }
 
-processRegistration(-5); 
+processRegistration(-5);
 // Output: "Registration rejected: Age cannot be negative."
-
 ```
 
 ---
 
 ## Summary
 
-* Use **`throw`** when a function encounters an invalid state or bad input that prevents it from finishing its job.
-* Use **`try...catch`** when calling code that might fail (API requests, file operations, parsing) so your application can recover gracefully instead of crashing.
+- Use **`throw`** when a function encounters an invalid state or bad input that prevents it from finishing its job.
+- Use **`try...catch`** when calling code that might fail (API requests, file operations, parsing) so your application can recover gracefully instead of crashing.
 
 # **Difference Between **`throw`** and **`try...catch`** in JavaScript**
 
@@ -106,8 +103,8 @@ Your explanation is correct. Let's understand this from a **senior JavaScript de
 
 ## **1. Main difference**
 
-* `throw`: Used to raise an exception.
-* `try...catch`: Used to catch and handle an exception.
+- `throw`: Used to raise an exception.
+- `try...catch`: Used to catch and handle an exception.
 
 Think of it this way:
 
@@ -316,8 +313,8 @@ Or:
 
 ```javascript
 fetch("/api/users")
-  .then(response => response.json())
-  .catch(error => {
+  .then((response) => response.json())
+  .catch((error) => {
     console.error(error);
   });
 ```
@@ -326,7 +323,7 @@ fetch("/api/users")
 
 Imagine a React application fetching customer information.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function CustomerList() {
@@ -356,17 +353,15 @@ function CustomerList() {
     return <p>{error}</p>;
   }
 
-  return customers.map(customer => (
-    <p key={customer.id}>{customer.name}</p>
-  ));
+  return customers.map((customer) => <p key={customer.id}>{customer.name}</p>);
 }
 ```
 
 Here:
 
-* `throw` creates an error when the HTTP response is unsuccessful.
-* `try...catch` handles HTTP, network and JSON parsing errors.
-* React state displays the error message to the user.
+- `throw` creates an error when the HTTP response is unsuccessful.
+- `try...catch` handles HTTP, network and JSON parsing errors.
+- React state displays the error message to the user.
 
 Note that `fetch()` does not reject merely because the server returns HTTP 404 or 500. That's why checking `response.ok` is important.
 

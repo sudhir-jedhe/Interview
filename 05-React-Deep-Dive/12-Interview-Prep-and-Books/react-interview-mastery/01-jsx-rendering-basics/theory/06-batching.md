@@ -2,10 +2,10 @@
 
 React batches multiple state updates that occur within the same synchronous event handler (and, since React 18, inside promises, timeouts, and native event handlers too — "automatic batching") into a single re-render for performance, rather than re-rendering after every `setState` call.
 
-```jsx
+```js
 function handleClick() {
-  setCount(c => c + 1);
-  setFlag(f => !f);
+  setCount((c) => c + 1);
+  setFlag((f) => !f);
   // Only one re-render happens, after both updates are applied.
 }
 ```

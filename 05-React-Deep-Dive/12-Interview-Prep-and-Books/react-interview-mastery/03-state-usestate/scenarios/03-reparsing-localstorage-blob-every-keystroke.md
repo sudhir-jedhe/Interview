@@ -4,20 +4,20 @@
 
 **Approach:** The initializer is almost certainly written as `useState(JSON.parse(localStorage.getItem('filters')))` — a plain function call passed as the argument, which JavaScript evaluates on every render regardless of whether `useState` will actually use the result. Switch to the lazy initializer form so React only invokes it once, on mount:
 
-```jsx
+```js
 function SearchPage() {
   // Bad: JSON.parse runs on every render even though only used once
   // const [filters, setFilters] = React.useState(JSON.parse(localStorage.getItem('filters') || '{}'));
 
   // Good: only parsed once, at mount
   const [filters, setFilters] = React.useState(() => {
-    const raw = localStorage.getItem('filters');
+    const raw = localStorage.getItem("filters");
     return raw ? JSON.parse(raw) : {};
   });
 
-  const [query, setQuery] = React.useState('');
+  const [query, setQuery] = React.useState("");
   // ...typing in the search box no longer triggers a re-parse of filters
-  return <input value={query} onChange={e => setQuery(e.target.value)} />;
+  return <input value={query} onChange={(e) => setQuery(e.target.value)} />;
 }
 ```
 

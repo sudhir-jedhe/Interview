@@ -26,28 +26,27 @@ npm install -D vite @vitejs/plugin-react
 The client build bundles all components marked with `'use client'` and outputs a `react-client-manifest.json` file.
 
 ```javascript
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import path from 'path';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import path from "path";
 
 export default defineConfig({
   plugins: [react()],
   build: {
-    outDir: 'dist/client',
+    outDir: "dist/client",
     manifest: true, // Emits manifest mapping modules to built chunks
     rollupOptions: {
       input: {
-        main: path.resolve(__dirname, 'src/index.html'),
+        main: path.resolve(__dirname, "src/index.html"),
       },
     },
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src'),
+      "@": path.resolve(__dirname, "src"),
     },
   },
 });
-
 ```
 
 ---
@@ -57,36 +56,35 @@ export default defineConfig({
 The server build compiles your React Server Components targeting the `react-server` environment condition.
 
 ```javascript
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import path from 'path';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import path from "path";
 
 export default defineConfig({
   plugins: [react()],
   build: {
-    outDir: 'dist/server',
-    ssr: 'src/server/index.js', // Server entry point
-    target: 'node18',
+    outDir: "dist/server",
+    ssr: "src/server/index.js", // Server entry point
+    target: "node18",
     rollupOptions: {
       output: {
-        format: 'esm',
+        format: "esm",
       },
     },
   },
   ssr: {
     // Force react-server conditions for RSC modules
-    target: 'node',
+    target: "node",
     resolve: {
-      conditions: ['react-server', 'node', 'import'],
+      conditions: ["react-server", "node", "import"],
     },
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src'),
+      "@": path.resolve(__dirname, "src"),
     },
   },
 });
-
 ```
 
 ---
@@ -97,27 +95,30 @@ Your HTTP server (e.g., Express or Hono) uses `react-server-dom-webpack/server` 
 
 ```javascript
 // src/server/index.js
-import express from 'express';
-import React from 'react';
-import { renderToPipeableStream } from 'react-server-dom-webpack/server';
-import path from 'path';
-import fs from 'fs';
+import express from "express";
+import React from "react";
+import { renderToPipeableStream } from "react-server-dom-webpack/server";
+import path from "path";
+import fs from "fs";
 
 const app = express();
 
 // Load the client manifest generated during build
 const manifest = JSON.parse(
-  fs.readFileSync(path.resolve('dist/client/react-client-manifest.json'), 'utf8')
+  fs.readFileSync(
+    path.resolve("dist/client/react-client-manifest.json"),
+    "utf8",
+  ),
 );
 
 // Serve static client assets
-app.use(express.static('dist/client'));
+app.use(express.static("dist/client"));
 
 // RSC Streaming Endpoint
-app.get('/rsc', async (req, res) => {
-  const App = (await import('../components/App.server.js')).default;
+app.get("/rsc", async (req, res) => {
+  const App = (await import("../components/App.server.js")).default;
 
-  res.setHeader('Content-Type', 'text/x-component');
+  res.setHeader("Content-Type", "text/x-component");
 
   // Stream React Server Component tree to Flight format
   const { pipe } = renderToPipeableStream(<App />, manifest);
@@ -125,9 +126,8 @@ app.get('/rsc', async (req, res) => {
 });
 
 app.listen(3000, () => {
-  console.log('RSC Server running on http://localhost:3000');
+  console.log("RSC Server running on http://localhost:3000");
 });
-
 ```
 
 ---
@@ -149,16 +149,16 @@ npm install -D webpack webpack-cli babel-loader @babel/core @babel/preset-react 
 ### 2. Webpack Client Config (`webpack.client.js`)
 
 ```javascript
-const path = require('path');
-const ReactServerWebpackPlugin = require('react-server-dom-webpack/plugin');
+const path = require("path");
+const ReactServerWebpackPlugin = require("react-server-dom-webpack/plugin");
 
 module.exports = {
-  mode: 'development',
-  entry: './src/client/index.js',
+  mode: "development",
+  entry: "./src/client/index.js",
   output: {
-    path: path.resolve(__dirname, 'dist/client'),
-    filename: '[name].js',
-    publicPath: '/',
+    path: path.resolve(__dirname, "dist/client"),
+    filename: "[name].js",
+    publicPath: "/",
   },
   module: {
     rules: [
@@ -166,11 +166,11 @@ module.exports = {
         test: /\.[jt]sx?$/,
         exclude: /node_modules/,
         use: {
-          loader: 'babel-loader',
+          loader: "babel-loader",
           options: {
             presets: [
-              ['@babel/preset-react', { runtime: 'automatic' }],
-              '@babel/preset-typescript',
+              ["@babel/preset-react", { runtime: "automatic" }],
+              "@babel/preset-typescript",
             ],
           },
         },
@@ -182,10 +182,9 @@ module.exports = {
     new ReactServerWebpackPlugin({ isServer: false }),
   ],
   resolve: {
-    extensions: ['.js', '.jsx', '.ts', '.tsx'],
+    extensions: [".js", ".jsx", ".ts", ".tsx"],
   },
 };
-
 ```
 
 ---
@@ -195,17 +194,17 @@ module.exports = {
 The server configuration resolves modules under the `react-server` condition.
 
 ```javascript
-const path = require('path');
-const nodeExternals = require('webpack-node-externals');
-const ReactServerWebpackPlugin = require('react-server-dom-webpack/plugin');
+const path = require("path");
+const nodeExternals = require("webpack-node-externals");
+const ReactServerWebpackPlugin = require("react-server-dom-webpack/plugin");
 
 module.exports = {
-  mode: 'development',
-  target: 'node',
-  entry: './src/server/index.js',
+  mode: "development",
+  target: "node",
+  entry: "./src/server/index.js",
   output: {
-    path: path.resolve(__dirname, 'dist/server'),
-    filename: 'index.js',
+    path: path.resolve(__dirname, "dist/server"),
+    filename: "index.js",
   },
   externals: [nodeExternals()],
   module: {
@@ -214,27 +213,24 @@ module.exports = {
         test: /\.[jt]sx?$/,
         exclude: /node_modules/,
         use: {
-          loader: 'babel-loader',
+          loader: "babel-loader",
           options: {
             presets: [
-              ['@babel/preset-react', { runtime: 'automatic' }],
-              '@babel/preset-typescript',
+              ["@babel/preset-react", { runtime: "automatic" }],
+              "@babel/preset-typescript",
             ],
           },
         },
       },
     ],
   },
-  plugins: [
-    new ReactServerWebpackPlugin({ isServer: true }),
-  ],
+  plugins: [new ReactServerWebpackPlugin({ isServer: true })],
   resolve: {
-    extensions: ['.js', '.jsx', '.ts', '.tsx'],
+    extensions: [".js", ".jsx", ".ts", ".tsx"],
     // Critical: Prioritize react-server condition for RSC exports
-    conditionNames: ['react-server', 'require', 'node'],
+    conditionNames: ["react-server", "require", "node"],
   },
 };
-
 ```
 
 ---
@@ -243,13 +239,13 @@ module.exports = {
 
 On the client, use `createFromFetch` from `react-server-dom-webpack/client` to deserialize the stream and render the virtual DOM tree:
 
-```tsx
-import { use } from 'react';
-import { createRoot } from 'react-dom/client';
-import { createFromFetch } from 'react-server-dom-webpack/client';
+```js
+import { use } from "react";
+import { createRoot } from "react-dom/client";
+import { createFromFetch } from "react-server-dom-webpack/client";
 
 // Fetch RSC stream from server
-const rscPromise = createFromFetch(fetch('/rsc'));
+const rscPromise = createFromFetch(fetch("/rsc"));
 
 function Shell() {
   // Read RSC stream promise with React 19's use() API
@@ -257,9 +253,8 @@ function Shell() {
   return rootElement;
 }
 
-const container = document.getElementById('root');
+const container = document.getElementById("root");
 createRoot(container).render(<Shell />);
-
 ```
 
 ---
@@ -276,5 +271,4 @@ To orchestrate the dual build, execute both builds sequentially or in parallel:
     "start": "node dist/server/index.js"
   }
 }
-
 ```

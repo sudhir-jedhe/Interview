@@ -223,7 +223,7 @@ This provides:
 
 # Senior React Example
 
-```jsx
+```js
 /product-800.webp 100vw,
     50vw
   "
@@ -307,7 +307,7 @@ It looks like a few code snippets got garbled or truncated in your text! Here is
 
 #### 3. Correct Senior React / JSX Example
 
-```jsx
+```js
 export function ProductImage() {
   return (
     <picture>

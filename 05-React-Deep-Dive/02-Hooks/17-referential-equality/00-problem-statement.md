@@ -4,14 +4,15 @@ This is a classic **Atlassian interview question** that tests understanding of *
 
 ### The Code Representation
 
-```jsx
+```js
 // App.jsx
 function App() {
   return <Score />; // Notice: no `players` prop passed!
 }
 
 // Score.jsx
-function Score({ players = [] }) { // ⚠️ Default parameter creates a new [] every render
+function Score({ players = [] }) {
+  // ⚠️ Default parameter creates a new [] every render
   const [points, setPoints] = useState(0);
 
   useEffect(() => {
@@ -29,7 +30,6 @@ function Score({ players = [] }) { // ⚠️ Default parameter creates a new [] 
     </div>
   );
 }
-
 ```
 
 ---
@@ -48,4 +48,3 @@ $$\text{Object.is}(\text{prevPlayers}, \text{nextPlayers}) \implies \text{false}
 ---
 
 ### 3 Solutions to Fix the Issue
-

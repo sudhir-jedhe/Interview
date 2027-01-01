@@ -8,7 +8,7 @@ I follow a simple principle:
 
 Example: a reusable Button.
 
-```jsx
+```js
 function Button({
   children,
   variant = "primary",
@@ -32,7 +32,7 @@ function Button({
 
 Usage:
 
-```jsx
+```js
 <Button variant="primary" onClick={save}>
   Save
 </Button>
@@ -57,7 +57,7 @@ This component owns button presentation and standard button behavior. It does no
 Bad design:
 
 ```html
-<Button isPrimary isSecondary isLarge isSmall isRounded isSquare />
+<button isPrimary isSecondary isLarge isSmall isRounded isSquare />
 ```
 
 These flags can create contradictory combinations.
@@ -65,7 +65,7 @@ These flags can create contradictory combinations.
 Prefer a clear API:
 
 ```html
-<Button variant="primary" size="large" />
+<button variant="primary" size="large" />
 ```
 
 ## **2.2 What factors do you consider when designing a flexible component API?**
@@ -141,4 +141,3 @@ The shared layer handles generic table behavior. Each feature owns its domain-sp
 **Senior-level answer:**
 
 "I don't extract components simply because two files look similar. I look for stable shared behavior and a clear abstraction. I prefer a feature-specific component until a real reuse pattern emerges, because premature abstraction often creates complex APIs."
-

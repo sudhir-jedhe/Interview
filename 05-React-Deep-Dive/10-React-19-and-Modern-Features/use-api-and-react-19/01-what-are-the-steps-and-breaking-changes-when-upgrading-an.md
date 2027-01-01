@@ -32,9 +32,9 @@ npx codemod@latest react/19/migration-recipe
 
 This codemod automatically handles common updates such as:
 
-* Replacing `forwardRef` usage with direct `ref` props.
-* Removing `useFormStatus` or `useFormState` imports from `react-dom` and updating them to React 19 standards.
-* Updating `<Context.Provider>` to `<Context>`.
+- Replacing `forwardRef` usage with direct `ref` props.
+- Removing `useFormStatus` or `useFormState` imports from `react-dom` and updating them to React 19 standards.
+- Updating `<Context.Provider>` to `<Context>`.
 
 ---
 
@@ -44,9 +44,9 @@ This codemod automatically handles common updates such as:
 
 The legacy `ReactDOM.render` and `ReactDOM.hydrate` methods (deprecated in React 18) are completely removed in React 19.
 
-* **Fix:** Use `createRoot` and `hydrateRoot` from `react-dom/client`:
+- **Fix:** Use `createRoot` and `hydrateRoot` from `react-dom/client`:
 
-```tsx
+```js
 // ❌ Removed in React 19
 import ReactDOM from 'react-dom';
 ReactDOM.render(<App />, document.getElementById('root'));
@@ -64,9 +64,9 @@ root.render(<App />);
 
 Functional components can now receive `ref` as a standard prop. `forwardRef` is no longer needed and will be deprecated in future versions.
 
-* **Fix:** Access `ref` directly from props:
+- **Fix:** Access `ref` directly from props:
 
-```tsx
+```js
 // ❌ Old Way (forwardRef)
 import React, { forwardRef } from 'react';
 const CustomInput = forwardRef((props, ref) => <input ref={ref} {...props} />);
@@ -84,9 +84,9 @@ function CustomInput({ ref, ...props }: { ref?: React.Ref<HTMLInputElement> }) {
 
 Rendering `<Context.Provider>` is no longer required. You can render `<Context value="{...}">` directly.
 
-* **Fix:** Simplify Provider syntax:
+- **Fix:** Simplify Provider syntax:
 
-```tsx
+```js
 const ThemeContext = React.createContext('light');
 
 // ❌ Old Way
@@ -109,7 +109,7 @@ In React 19, ref callback functions can return a **cleanup function** (similar t
 
 Because ref callbacks can now return a cleanup function, **returning anything else (like an implicit arrow function value) will throw an error**.
 
-```tsx
+```js
 // ❌ Broken in React 19 (Implicit return of element instance)
 <div ref={(node) => (instanceRef.current = node)} />
 
@@ -134,7 +134,7 @@ Because ref callbacks can now return a cleanup function, **returning anything el
 
 The legacy class component context API using `childContextTypes` and `contextTypes` has been completely removed.
 
-* **Fix:** Migrate remaining class components to functional components using `useContext` or the modern `static contextType` API on classes.
+- **Fix:** Migrate remaining class components to functional components using `useContext` or the modern `static contextType` API on classes.
 
 ---
 
@@ -144,7 +144,7 @@ If your project uses TypeScript, `@types/react@19` introduces strict type cleanu
 
 1. **`React.FC` / `React.FunctionComponent` changes:** `React.FC` no longer implicitly includes `children`. You must explicitly define `children` in your props interface:
 
-```tsx
+```js
 interface Props {
   children?: React.ReactNode;
 }

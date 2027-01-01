@@ -19,9 +19,9 @@ Both functions are exported directly from `react-dom`.
 
 Used to load and immediately run a standard JavaScript file or apply an active stylesheet.
 
-* **Signature:** `preinit(href, { as: 'script' | 'style', precedence?, crossOrigin?, integrity?, nonce?, fetchPriority? })`
+- **Signature:** `preinit(href, { as: 'script' | 'style', precedence?, crossOrigin?, integrity?, nonce?, fetchPriority? })`
 
-```tsx
+```js
 import { preinit } from 'react-dom';
 
 export function MapWidget({ apiKey }: { apiKey: string }) {
@@ -42,12 +42,11 @@ export function MapWidget({ apiKey }: { apiKey: string }) {
 
 ```
 
-* **HTML emitted to `<head>`:**
+- **HTML emitted to `<head>`:**
 
 ```html
 <script async src="https://maps.googleapis.com/maps/api/js?key=..."></script>
-<link rel="stylesheet" href="/styles/map-widget.css" data-precedence="medium">
-
+<link rel="stylesheet" href="/styles/map-widget.css" data-precedence="medium" />
 ```
 
 ---
@@ -56,28 +55,31 @@ export function MapWidget({ apiKey }: { apiKey: string }) {
 
 Used to download, evaluate, and execute an ES Module script directly.
 
-* **Signature:** `preinitModule(href, { as?: 'script', crossOrigin?, integrity?, nonce? })`
+- **Signature:** `preinitModule(href, { as?: 'script', crossOrigin?, integrity?, nonce? })`
 
-```tsx
-import { preinitModule } from 'react-dom';
+```js
+import { preinitModule } from "react-dom";
 
 export function AnalyticsTracker() {
   // Downloads and evaluates the module script immediately
-  preinitModule('/modules/telemetry.mjs', {
-    as: 'script',
-    crossOrigin: 'anonymous',
+  preinitModule("/modules/telemetry.mjs", {
+    as: "script",
+    crossOrigin: "anonymous",
   });
 
   return null;
 }
-
 ```
 
-* **HTML emitted to `<head>`:**
+- **HTML emitted to `<head>`:**
 
 ```html
-<script type="module" async src="/modules/telemetry.mjs" crossorigin="anonymous"></script>
-
+<script
+  type="module"
+  async
+  src="/modules/telemetry.mjs"
+  crossorigin="anonymous"
+></script>
 ```
 
 ---
@@ -85,11 +87,11 @@ export function AnalyticsTracker() {
 **How Script Execution is Handled Under the Hood**
 
 1. **Always Asynchronous (`async`):**
-When `preinit` loads a script, React always injects it as an `async` script tag. It will never block HTML parsing or initial client-side hydration.
+   When `preinit` loads a script, React always injects it as an `async` script tag. It will never block HTML parsing or initial client-side hydration.
 2. **Deduplication:**
-If multiple instances of a component call `preinit('[https://cdn.com/sdk.js](https://cdn.com/sdk.js)', { as: 'script' })`, React ensures that only a single `<script>` element is inserted into `<head>` and executed once.
+   If multiple instances of a component call `preinit('[https://cdn.com/sdk.js](https://cdn.com/sdk.js)', { as: 'script' })`, React ensures that only a single `<script>` element is inserted into `<head>` and executed once.
 3. **Precedence Integration for Styles:**
-When using `preinit(..., { as: 'style', precedence: 'high' })`, React inserts the stylesheet according to its cascade order and integrates with `<Suspense>`, pausing surrounding UI until the stylesheet finishes loading.
+   When using `preinit(..., { as: 'style', precedence: 'high' })`, React inserts the stylesheet according to its cascade order and integrates with `<Suspense>`, pausing surrounding UI until the stylesheet finishes loading.
 
 ---
 

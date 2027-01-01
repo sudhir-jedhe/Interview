@@ -14,7 +14,7 @@ This is a very common **React interview challenge** that combines:
 ✅ Form Validation
 ```
 
-***
+---
 
 # Patient Data Model
 
@@ -30,11 +30,11 @@ interface Patient {
 }
 ```
 
-***
+---
 
 # Sample Data
 
-```jsx
+```js
 const initialPatients = [
   {
     id: 1,
@@ -57,63 +57,54 @@ const initialPatients = [
 ];
 ```
 
-***
+---
 
 # Complete Component
 
-```jsx
-import {
-  useMemo,
-  useState,
-} from "react";
+```js
+import { useMemo, useState } from "react";
 
 export default function PatientManagement() {
-  const [patients, setPatients] =
-    useState(initialPatients);
+  const [patients, setPatients] = useState(initialPatients);
 
-  const [search, setSearch] =
-    useState("");
+  const [search, setSearch] = useState("");
 
-  const [statusFilter, setStatusFilter] =
-    useState("All");
+  const [statusFilter, setStatusFilter] = useState("All");
 
-  const [sortBy, setSortBy] =
-    useState("name");
+  const [sortBy, setSortBy] = useState("name");
 
-  const [form, setForm] =
-    useState({
-      name: "",
-      age: "",
-      gender: "",
-      disease: "",
-      admissionDate: "",
-      status: "Admitted",
-    });
+  const [form, setForm] = useState({
+    name: "",
+    age: "",
+    gender: "",
+    disease: "",
+    admissionDate: "",
+    status: "Admitted",
+  });
 
-  const [editingId, setEditingId] =
-    useState(null);
+  const [editingId, setEditingId] = useState(null);
 
   // CREATE / UPDATE
 
-  const handleSubmit = e => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
     if (editingId) {
-      setPatients(prev =>
-        prev.map(patient =>
+      setPatients((prev) =>
+        prev.map((patient) =>
           patient.id === editingId
             ? {
                 ...patient,
                 ...form,
                 age: Number(form.age),
               }
-            : patient
-        )
+            : patient,
+        ),
       );
 
       setEditingId(null);
     } else {
-      setPatients(prev => [
+      setPatients((prev) => [
         ...prev,
         {
           id: Date.now(),
@@ -139,7 +130,7 @@ export default function PatientManagement() {
 
   // EDIT
 
-  const handleEdit = patient => {
+  const handleEdit = (patient) => {
     setEditingId(patient.id);
 
     setForm({
@@ -147,169 +138,98 @@ export default function PatientManagement() {
       age: patient.age,
       gender: patient.gender,
       disease: patient.disease,
-      admissionDate:
-        patient.admissionDate,
+      admissionDate: patient.admissionDate,
       status: patient.status,
     });
   };
 
   // DELETE
 
-  const handleDelete = id => {
-    setPatients(prev =>
-      prev.filter(
-        patient =>
-          patient.id !== id
-      )
-    );
+  const handleDelete = (id) => {
+    setPatients((prev) => prev.filter((patient) => patient.id !== id));
   };
 
   // SEARCH + FILTER + SORT
 
-  const filteredPatients =
-    useMemo(() => {
-      let result = [...patients];
+  const filteredPatients = useMemo(() => {
+    let result = [...patients];
 
-      // Search
+    // Search
 
-      result = result.filter(
-        patient =>
-          patient.name
-            .toLowerCase()
-            .includes(
-              search.toLowerCase()
-            ) ||
-          patient.disease
-            .toLowerCase()
-            .includes(
-              search.toLowerCase()
-            )
-      );
+    result = result.filter(
+      (patient) =>
+        patient.name.toLowerCase().includes(search.toLowerCase()) ||
+        patient.disease.toLowerCase().includes(search.toLowerCase()),
+    );
 
-      // Filter
+    // Filter
 
-      if (
-        statusFilter !== "All"
-      ) {
-        result =
-          result.filter(
-            patient =>
-              patient.status ===
-              statusFilter
-          );
-      }
+    if (statusFilter !== "All") {
+      result = result.filter((patient) => patient.status === statusFilter);
+    }
 
-      // Sort
+    // Sort
 
-      switch (sortBy) {
-        case "name":
-          result.sort((a, b) =>
-            a.name.localeCompare(
-              b.name
-            )
-          );
-          break;
+    switch (sortBy) {
+      case "name":
+        result.sort((a, b) => a.name.localeCompare(b.name));
+        break;
 
-        case "age":
-          result.sort(
-            (a, b) =>
-              a.age - b.age
-          );
-          break;
+      case "age":
+        result.sort((a, b) => a.age - b.age);
+        break;
 
-        case "date":
-          result.sort(
-            (a, b) =>
-              new Date(
-                a.admissionDate
-              ) -
-              new Date(
-                b.admissionDate
-              )
-          );
-          break;
+      case "date":
+        result.sort(
+          (a, b) => new Date(a.admissionDate) - new Date(b.admissionDate),
+        );
+        break;
 
-        default:
-          break;
-      }
+      default:
+        break;
+    }
 
-      return result;
-    }, [
-      patients,
-      search,
-      statusFilter,
-      sortBy,
-    ]);
+    return result;
+  }, [patients, search, statusFilter, sortBy]);
 
   return (
     <div>
-      <h1>
-        Patient Records
-      </h1>
+      <h1>Patient Records</h1>
 
       {/* SEARCH */}
 
       <input
         placeholder="Search patient..."
         value={search}
-        onChange={e =>
-          setSearch(
-            e.target.value
-          )
-        }
+        onChange={(e) => setSearch(e.target.value)}
       />
 
       {/* FILTER */}
 
       <select
         value={statusFilter}
-        onChange={e =>
-          setStatusFilter(
-            e.target.value
-          )
-        }
+        onChange={(e) => setStatusFilter(e.target.value)}
       >
         <option>All</option>
-        <option>
-          Admitted
-        </option>
-        <option>
-          Discharged
-        </option>
+        <option>Admitted</option>
+        <option>Discharged</option>
       </select>
 
       {/* SORT */}
 
-      <select
-        value={sortBy}
-        onChange={e =>
-          setSortBy(
-            e.target.value
-          )
-        }
-      >
-        <option value="name">
-          Sort By Name
-        </option>
-        <option value="age">
-          Sort By Age
-        </option>
-        <option value="date">
-          Sort By Date
-        </option>
+      <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+        <option value="name">Sort By Name</option>
+        <option value="age">Sort By Age</option>
+        <option value="date">Sort By Date</option>
       </select>
 
       {/* FORM */}
 
-      <form
-        onSubmit={
-          handleSubmit
-        }
-      >
+      <form onSubmit={handleSubmit}>
         <input
           placeholder="Name"
           value={form.name}
-          onChange={e =>
+          onChange={(e) =>
             setForm({
               ...form,
               name: e.target.value,
@@ -321,7 +241,7 @@ export default function PatientManagement() {
           type="number"
           placeholder="Age"
           value={form.age}
-          onChange={e =>
+          onChange={(e) =>
             setForm({
               ...form,
               age: e.target.value,
@@ -332,121 +252,64 @@ export default function PatientManagement() {
         <input
           placeholder="Disease"
           value={form.disease}
-          onChange={e =>
+          onChange={(e) =>
             setForm({
               ...form,
-              disease:
-                e.target.value,
+              disease: e.target.value,
             })
           }
         />
 
         <select
           value={form.status}
-          onChange={e =>
+          onChange={(e) =>
             setForm({
               ...form,
-              status:
-                e.target.value,
+              status: e.target.value,
             })
           }
         >
-          <option>
-            Admitted
-          </option>
-          <option>
-            Discharged
-          </option>
+          <option>Admitted</option>
+          <option>Discharged</option>
         </select>
 
-        <button
-          type="submit"
-        >
-          {editingId
-            ? "Update"
-            : "Add"}
-        </button>
+        <button type="submit">{editingId ? "Update" : "Add"}</button>
       </form>
 
       {/* TABLE */}
 
-      <table
-        border="1"
-        width="100%"
-      >
+      <table border="1" width="100%">
         <thead>
           <tr>
             <th>Name</th>
             <th>Age</th>
             <th>Disease</th>
             <th>Status</th>
-            <th>
-              Admission Date
-            </th>
-            <th>
-              Actions
-            </th>
+            <th>Admission Date</th>
+            <th>Actions</th>
           </tr>
         </thead>
 
         <tbody>
-          {filteredPatients.map(
-            patient => (
-              <tr
-                key={
-                  patient.id
-                }
-              >
-                <td>
-                  {patient.name}
-                </td>
+          {filteredPatients.map((patient) => (
+            <tr key={patient.id}>
+              <td>{patient.name}</td>
 
-                <td>
-                  {patient.age}
-                </td>
+              <td>{patient.age}</td>
 
-                <td>
-                  {
-                    patient.disease
-                  }
-                </td>
+              <td>{patient.disease}</td>
 
-                <td>
-                  {
-                    patient.status
-                  }
-                </td>
+              <td>{patient.status}</td>
 
-                <td>
-                  {
-                    patient.admissionDate
-                  }
-                </td>
+              <td>{patient.admissionDate}</td>
 
-                <td>
-                  <button
-                    onClick={() =>
-                      handleEdit(
-                        patient
-                      )
-                    }
-                  >
-                    Edit
-                  </button>
+              <td>
+                <button onClick={() => handleEdit(patient)}>Edit</button>
 
-                  <button
-                    onClick={() =>
-                      handleDelete(
-                        patient.id
-                      )
-                    }
-                  >
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            )
-          )}
+                <button onClick={() => handleDelete(patient.id)}>Delete</button>
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
@@ -454,7 +317,7 @@ export default function PatientManagement() {
 }
 ```
 
-***
+---
 
 # Interview Enhancements
 
@@ -508,7 +371,7 @@ Search by:
 ✅ Role Based Access
 ```
 
-***
+---
 
 # Time Complexity
 

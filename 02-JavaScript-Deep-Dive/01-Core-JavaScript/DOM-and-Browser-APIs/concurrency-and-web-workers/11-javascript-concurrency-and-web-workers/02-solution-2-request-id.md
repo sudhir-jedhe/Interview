@@ -11,7 +11,7 @@ async function searchEmployees(query) {
   const requestId = ++latestRequestId;
 
   const response = await fetch(
-    `/api/employees?search=${encodeURIComponent(query)}`
+    `/api/employees?search=${encodeURIComponent(query)}`,
   );
 
   const data = await response.json();
@@ -158,21 +158,21 @@ src/
 File: `transaction.worker.js`
 
 ```js
-self.onmessage = event => {
+self.onmessage = (event) => {
   const { transactions } = event.data;
 
   try {
     const totalAmount = transactions.reduce(
       (total, transaction) => total + transaction.amount,
-      0
+      0,
     );
 
     const creditTransactions = transactions.filter(
-      transaction => transaction.type === "CREDIT"
+      (transaction) => transaction.type === "CREDIT",
     );
 
     const debitTransactions = transactions.filter(
-      transaction => transaction.type === "DEBIT"
+      (transaction) => transaction.type === "DEBIT",
     );
 
     self.postMessage({
@@ -180,13 +180,13 @@ self.onmessage = event => {
       result: {
         totalAmount,
         creditCount: creditTransactions.length,
-        debitCount: debitTransactions.length
-      }
+        debitCount: debitTransactions.length,
+      },
     });
   } catch (error) {
     self.postMessage({
       success: false,
-      error: error.message
+      error: error.message,
     });
   }
 };
@@ -196,7 +196,7 @@ self.onmessage = event => {
 
 File: `TransactionDashboard.jsx`
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function TransactionDashboard({ transactions }) {
@@ -209,12 +209,12 @@ function TransactionDashboard({ transactions }) {
   useEffect(() => {
     const worker = new Worker(
       new URL("../workers/transaction.worker.js", import.meta.url),
-      { type: "module" }
+      { type: "module" },
     );
 
     workerRef.current = worker;
 
-    worker.onmessage = event => {
+    worker.onmessage = (event) => {
       const { success, result, error } = event.data;
 
       if (success) {
@@ -227,7 +227,7 @@ function TransactionDashboard({ transactions }) {
       setLoading(false);
     };
 
-    worker.onerror = event => {
+    worker.onerror = (event) => {
       setError(event.message || "Worker execution failed");
       setLoading(false);
     };
@@ -244,7 +244,7 @@ function TransactionDashboard({ transactions }) {
     setLoading(true);
 
     workerRef.current.postMessage({
-      transactions
+      transactions,
     });
   }, [transactions]);
 
@@ -285,7 +285,7 @@ export default TransactionDashboard;
 
 This is particularly important in enterprise applications.
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function TransactionDashboard({ transactions }) {
@@ -298,12 +298,12 @@ function TransactionDashboard({ transactions }) {
   useEffect(() => {
     const worker = new Worker(
       new URL("../workers/transaction.worker.js", import.meta.url),
-      { type: "module" }
+      { type: "module" },
     );
 
     workerRef.current = worker;
 
-    worker.onmessage = event => {
+    worker.onmessage = (event) => {
       const { requestId, result } = event.data;
 
       if (requestId !== requestIdRef.current) {
@@ -329,7 +329,7 @@ function TransactionDashboard({ transactions }) {
 
     workerRef.current.postMessage({
       requestId,
-      transactions
+      transactions,
     });
   }, [transactions]);
 
@@ -337,9 +337,7 @@ function TransactionDashboard({ transactions }) {
     <div>
       {loading && <p>Calculating...</p>}
 
-      {summary && (
-        <p>Total: {summary.totalAmount}</p>
-      )}
+      {summary && <p>Total: {summary.totalAmount}</p>}
     </div>
   );
 }
@@ -350,17 +348,17 @@ export default TransactionDashboard;
 Update the Worker to return the same request ID:
 
 ```js
-self.onmessage = event => {
+self.onmessage = (event) => {
   const { requestId, transactions } = event.data;
 
   const totalAmount = transactions.reduce(
     (total, transaction) => total + transaction.amount,
-    0
+    0,
   );
 
   self.postMessage({
     requestId,
-    result: { totalAmount }
+    result: { totalAmount },
   });
 };
 ```
@@ -606,4 +604,3 @@ A strong senior-level answer should cover:
 - Consider streaming or incremental processing rather than retaining the entire dataset in memory.
 
 **My recommended next topic:** JavaScript Modules and Bundlers — ES Modules, CommonJS, Tree Shaking, Code Splitting, Dynamic Imports, Webpack, Vite, Module Federation, and how React applications are bundled and optimized for production.
-

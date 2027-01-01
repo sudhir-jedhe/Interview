@@ -6,10 +6,14 @@ A complete, production-ready solution includes full **touch support**, **keyboar
 
 **`useLongPress.js` (Custom Hook)**
 
-```jsx
+```js
 import { useRef, useCallback, useEffect } from "react";
 
-export const useLongPress = (callback, intervalSpeed = 80, initialDelay = 350) => {
+export const useLongPress = (
+  callback,
+  intervalSpeed = 80,
+  initialDelay = 350,
+) => {
   const timeoutRef = useRef(null);
   const intervalRef = useRef(null);
   const isHoldingRef = useRef(false);
@@ -35,7 +39,7 @@ export const useLongPress = (callback, intervalSpeed = 80, initialDelay = 350) =
         }, intervalSpeed);
       }, initialDelay);
     },
-    [intervalSpeed, initialDelay]
+    [intervalSpeed, initialDelay],
   );
 
   const stop = useCallback(() => {
@@ -52,7 +56,7 @@ export const useLongPress = (callback, intervalSpeed = 80, initialDelay = 350) =
         start(e);
       }
     },
-    [start]
+    [start],
   );
 
   const handleKeyUp = useCallback(
@@ -62,7 +66,7 @@ export const useLongPress = (callback, intervalSpeed = 80, initialDelay = 350) =
         stop();
       }
     },
-    [stop]
+    [stop],
   );
 
   // Clean up all running timers if component unmounts while pressing
@@ -81,14 +85,13 @@ export const useLongPress = (callback, intervalSpeed = 80, initialDelay = 350) =
     onKeyUp: handleKeyUp,
   };
 };
-
 ```
 
 ---
 
 **`Counter.jsx` (Component)**
 
-```jsx
+```js
 import React, { useState } from "react";
 import { useLongPress } from "./useLongPress";
 
@@ -185,14 +188,13 @@ const styles = {
     cursor: "pointer",
   },
 };
-
 ```
 
 ---
 
 **Key Highlights of this Implementation:**
 
-* **Stale Closure Safety:** Uses `useRef(callback)` inside the hook and functional state updates `setCount(prev => prev + 1)`.
-* **Full Event Coverage:** Handles Desktop (`mousedown`, `mouseup`, `mouseleave`), Mobile (`touchstart`, `touchend`, `touchcancel`), and Keyboard (`keydown`, `keyup` for Enter/Space).
-* **Smooth UX:** Triggers 1 count instantly on tap/click, waits `300ms`, then continues at rapid speed (`70ms`).
-* **Memory Safe:** All active timers are cleared on unmount via the `useEffect` cleanup return.
+- **Stale Closure Safety:** Uses `useRef(callback)` inside the hook and functional state updates `setCount(prev => prev + 1)`.
+- **Full Event Coverage:** Handles Desktop (`mousedown`, `mouseup`, `mouseleave`), Mobile (`touchstart`, `touchend`, `touchcancel`), and Keyboard (`keydown`, `keyup` for Enter/Space).
+- **Smooth UX:** Triggers 1 count instantly on tap/click, waits `300ms`, then continues at rapid speed (`70ms`).
+- **Memory Safe:** All active timers are cleared on unmount via the `useEffect` cleanup return.

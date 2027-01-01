@@ -2,7 +2,7 @@
 
 A teammate wrote this hook and it throws intermittently:
 
-```jsx
+```js
 function useValidatedField(value, isRequired) {
   if (isRequired) {
     const [touched, setTouched] = useState(false);
@@ -14,9 +14,9 @@ function useValidatedField(value, isRequired) {
 
 They're confused because it works fine when `isRequired` never changes for a given field, but crashes when a form conditionally makes a field required based on another field's value.
 
-**Approach:** Explain the root cause directly: the `useState` call is inside an `if`, so the number of hooks called varies between renders based on `isRequired` — a direct Rule of Hooks violation. Fix it by always calling `useState` unconditionally, and only *using* the conditional logic in what you do with its result:
+**Approach:** Explain the root cause directly: the `useState` call is inside an `if`, so the number of hooks called varies between renders based on `isRequired` — a direct Rule of Hooks violation. Fix it by always calling `useState` unconditionally, and only _using_ the conditional logic in what you do with its result:
 
-```jsx
+```js
 function useValidatedField(value, isRequired) {
   const [touched, setTouched] = useState(false); // always called, every render
   const isValid = !isRequired || value.length > 0;

@@ -53,7 +53,7 @@ Both must work together.
 
 ## Example — React-i18next
 
-```jsx
+```js
 import { useTranslation } from "react-i18next";
 
 function Header() {
@@ -152,4 +152,3 @@ padding-inline-end: 16px;
 i18n is a **massive growth lever**.
 
 ---
-

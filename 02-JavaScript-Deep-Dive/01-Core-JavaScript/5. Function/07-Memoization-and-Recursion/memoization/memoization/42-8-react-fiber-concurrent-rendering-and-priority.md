@@ -12,7 +12,7 @@ React provides tools such as `useTransition` and `useDeferredValue`.
 
 ## **Example: useTransition**
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function SearchProducts({ products }) {
@@ -30,18 +30,13 @@ function SearchProducts({ products }) {
     });
   }
 
-  const filteredProducts = products.filter(product =>
-    product.name.toLowerCase().includes(
-      filter.toLowerCase()
-    )
+  const filteredProducts = products.filter((product) =>
+    product.name.toLowerCase().includes(filter.toLowerCase()),
   );
 
   return (
     <>
-      <input
-        value={search}
-        onChange={handleChange}
-      />
+      <input value={search} onChange={handleChange} />
 
       {isPending && <p>Updating results...</p>}
 
@@ -60,4 +55,3 @@ Here:
 `useTransition` does not make the filtering calculation intrinsically faster. It changes the priority of the associated React update.
 
 For especially expensive synchronous computations, consider whether the computation itself needs to move to a Web Worker or be optimized algorithmically.
-

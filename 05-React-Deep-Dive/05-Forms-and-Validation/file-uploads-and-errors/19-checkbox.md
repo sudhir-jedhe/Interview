@@ -1,4 +1,4 @@
-```jsx
+```js
 import React from "react";
 import PropTypes from "prop-types";
 import cx from "classnames";
@@ -192,7 +192,7 @@ export default React.forwardRef((props, ref) => Checkbox(props, ref));
   );
 ```
 
-*************************
+---
 
 # **Checkbox React Component – Senior-Level Code Review**
 
@@ -219,7 +219,7 @@ The overall approach is good, especially separating checkbox behavior from styli
 
 Your current code:
 
-```jsx
+```js
 <input
   defaultChecked={defaultChecked}
   checked={value}
@@ -231,12 +231,8 @@ This mixes two different React input patterns.
 
 **Controlled checkbox:**
 
-```jsx
-<input
-  type="checkbox"
-  checked={checked}
-  onChange={handleChange}
-/>
+```js
+<input type="checkbox" checked={checked} onChange={handleChange} />
 ```
 
 React controls the checked state.
@@ -244,10 +240,7 @@ React controls the checked state.
 **Uncontrolled checkbox:**
 
 ```html
-<input
-  type="checkbox"
-  defaultChecked={defaultChecked}
-/>
+<input type="checkbox" defaultChecked="{defaultChecked}" />
 ```
 
 The browser manages the checked state after initialization.
@@ -268,13 +261,8 @@ This implementation supports:
 - Consistent `onChange` callback.
 - Native checkbox keyboard behavior.
 
-```jsx
-
-import React, {
-  forwardRef,
-  useId,
-  useState
-} from "react";
+```js
+import React, { forwardRef, useId, useState } from "react";
 
 import PropTypes from "prop-types";
 import cx from "classnames";
@@ -296,9 +284,9 @@ const Checkbox = forwardRef(
       customLabelClassName,
       description,
       error,
-      id: suppliedId
+      id: suppliedId,
     },
-    ref
+    ref,
   ) => {
     const generatedId = useId();
 
@@ -309,12 +297,9 @@ const Checkbox = forwardRef(
 
     const isControlled = checked !== undefined;
 
-    const [internalChecked, setInternalChecked] =
-      useState(defaultChecked);
+    const [internalChecked, setInternalChecked] = useState(defaultChecked);
 
-    const isChecked = isControlled
-      ? checked
-      : internalChecked;
+    const isChecked = isControlled ? checked : internalChecked;
 
     const isDisabled = disabled || option.disabled;
 
@@ -328,19 +313,15 @@ const Checkbox = forwardRef(
       onChange?.({
         name,
         value: option.value,
-        checked: nextChecked
+        checked: nextChecked,
       });
     };
 
     return (
       <div
-        className={cx(
-          styles.item,
-          className,
-          {
-            [styles.disabled]: isDisabled
-          }
-        )}
+        className={cx(styles.item, className, {
+          [styles.disabled]: isDisabled,
+        })}
       >
         <input
           ref={ref}
@@ -351,15 +332,9 @@ const Checkbox = forwardRef(
           checked={isChecked}
           disabled={isDisabled}
           onChange={handleChange}
-          className={cx(
-            styles.checkbox,
-            inputClassName
-          )}
+          className={cx(styles.checkbox, inputClassName)}
           aria-describedby={
-            [
-              description ? descriptionId : null,
-              error ? errorId : null
-            ]
+            [description ? descriptionId : null, error ? errorId : null]
               .filter(Boolean)
               .join(" ") || undefined
           }
@@ -368,31 +343,20 @@ const Checkbox = forwardRef(
 
         <label
           htmlFor={id}
-          className={cx(
-            styles.customLabel,
-            customLabelClassName
-          )}
+          className={cx(styles.customLabel, customLabelClassName)}
           aria-hidden="true"
         />
 
         <label
           htmlFor={id}
-          className={cx(
-            styles.label,
-            labelClassName,
-            {
-              [checkedItemLabelClassName]: isChecked
-            }
-          )}
+          className={cx(styles.label, labelClassName, {
+            [checkedItemLabelClassName]: isChecked,
+          })}
         >
           {option.label}
         </label>
 
-        {description && (
-          <span id={descriptionId}>
-            {description}
-          </span>
-        )}
+        {description && <span id={descriptionId}>{description}</span>}
 
         {error && (
           <span id={errorId} role="alert">
@@ -401,19 +365,16 @@ const Checkbox = forwardRef(
         )}
       </div>
     );
-  }
+  },
 );
 
 Checkbox.propTypes = {
   name: PropTypes.string.isRequired,
 
   option: PropTypes.shape({
-    value: PropTypes.oneOfType([
-      PropTypes.string,
-      PropTypes.number
-    ]).isRequired,
+    value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
     label: PropTypes.node.isRequired,
-    disabled: PropTypes.bool
+    disabled: PropTypes.bool,
   }).isRequired,
 
   checked: PropTypes.bool,
@@ -432,11 +393,10 @@ Checkbox.propTypes = {
   customLabelClassName: PropTypes.string,
 
   description: PropTypes.node,
-  error: PropTypes.node
+  error: PropTypes.node,
 };
 
 export default Checkbox;
-
 ```
 
 **Note:** This implementation assumes `option` is always supplied. Also, `checked` and `defaultChecked` should not both be supplied by consumers. The controlled/uncontrolled mode is determined by whether `checked` is `undefined`.
@@ -518,7 +478,7 @@ This preserves native keyboard interaction while allowing custom visuals.
 
 ### **Controlled checkbox**
 
-```jsx
+```js
 import React, { useState } from "react";
 import Checkbox from "./Checkbox";
 
@@ -530,7 +490,7 @@ function App() {
       name="terms"
       option={{
         label: "Accept terms and conditions",
-        value: "terms"
+        value: "terms",
       }}
       checked={isChecked}
       onChange={({ checked }) => {
@@ -545,12 +505,12 @@ Here, the parent owns the checkbox state.
 
 ### **Uncontrolled checkbox**
 
-```jsx
+```js
 <Checkbox
   name="newsletter"
   option={{
     label: "Subscribe to newsletter",
-    value: "newsletter"
+    value: "newsletter",
   }}
   defaultChecked={true}
   onChange={({ checked }) => {
@@ -580,11 +540,7 @@ Here, the component manages its own state.
 Consider:
 
 ```html
-<input
-  type="checkbox"
-  value="React"
-  checked={true}
-/>
+<input type="checkbox" value="React" checked="{true}" />
 ```
 
 The two properties represent different information:
@@ -672,14 +628,10 @@ Expected behavior:
 
 The `indeterminate` property is a DOM property, so use a ref and an effect.
 
-```jsx
+```js
 import React, { useEffect, useRef } from "react";
 
-function SelectAllCheckbox({
-  checked,
-  indeterminate,
-  onChange
-}) {
+function SelectAllCheckbox({ checked, indeterminate, onChange }) {
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -703,11 +655,9 @@ function SelectAllCheckbox({
 The parent calculates:
 
 ```javascript
-const allSelected =
-  selectedItems.length === items.length;
+const allSelected = selectedItems.length === items.length;
 
-const partiallySelected =
-  selectedItems.length > 0 && !allSelected;
+const partiallySelected = selectedItems.length > 0 && !allSelected;
 ```
 
 In a real checkbox group, calculate these values using selectable (non-disabled) items if disabled options should be excluded.

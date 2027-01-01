@@ -1,6 +1,6 @@
 # Output: Does the Counter Reset?
 
-```tsx
+```js
 // app/dashboard/layout.tsx
 'use client'
 import { useState } from 'react'

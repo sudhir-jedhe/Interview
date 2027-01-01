@@ -9,7 +9,7 @@ A **controlled component** is a component whose form data (like input, textarea,
 
 #### Example
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function ControlledComponent() {
@@ -54,7 +54,7 @@ An **uncontrolled component** is a component whose form data is **not controlled
 
 #### Example
 
-```jsx
+```js
 import React, { useRef } from "react";
 
 function UncontrolledComponent() {

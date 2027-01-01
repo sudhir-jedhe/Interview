@@ -21,16 +21,14 @@
 
 `Button.jsx`
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button({ variant }) {
   return (
     <button
       className={`${styles.button} ${
-        variant === "primary"
-          ? styles.primary
-          : styles.secondary
+        variant === "primary" ? styles.primary : styles.secondary
       }`}
     >
       Submit
@@ -38,4 +36,3 @@ function Button({ variant }) {
   );
 }
 ```
-

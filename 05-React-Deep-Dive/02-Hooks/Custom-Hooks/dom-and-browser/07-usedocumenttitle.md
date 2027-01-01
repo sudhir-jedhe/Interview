@@ -1,6 +1,6 @@
 Here is a production-ready `useDocumentTitle` React hook that updates the browser page title and optionally restores the previous title when the component unmounts or changes.
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 /**
@@ -12,7 +12,9 @@ import { useEffect, useRef } from "react";
  */
 export function useDocumentTitle(title, options = {}) {
   const { restoreOnUnmount = false } = options;
-  const prevTitleRef = useRef(typeof document !== "undefined" ? document.title : "");
+  const prevTitleRef = useRef(
+    typeof document !== "undefined" ? document.title : "",
+  );
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -31,7 +33,6 @@ export function useDocumentTitle(title, options = {}) {
     };
   }, [title, restoreOnUnmount]);
 }
-
 ```
 
 ---
@@ -40,44 +41,41 @@ export function useDocumentTitle(title, options = {}) {
 
 #### 1. Dynamic Page Route Title
 
-```jsx
+```js
 function UserProfilePage({ userName }) {
   // Updates title while mounted: "John Doe's Profile"
   useDocumentTitle(`${userName}'s Profile`);
 
   return <h1>User Profile: {userName}</h1>;
 }
-
 ```
 
 #### 2. Temporary Modal / Overlay Title (Restores on Unmount)
 
-```jsx
+```js
 function SettingsModal({ isOpen }) {
   // Restores original title (e.g., "Dashboard") when modal unmounts
   useDocumentTitle("Settings - Account Settings", { restoreOnUnmount: true });
 
   return <div className="modal">Settings Content</div>;
 }
-
 ```
 
 #### 3. Unread Notifications Count Badge
 
-```jsx
+```js
 function Inbox({ unreadCount }) {
   const title = unreadCount > 0 ? `(${unreadCount}) Inbox` : "Inbox";
   useDocumentTitle(title);
 
   return <div>You have {unreadCount} unread messages</div>;
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Title Restoring (`restoreOnUnmount`):** Restores the original document title when the host component unmounts—ideal for nested routes, modals, and preview drawers.
-* **SSR Safe:** Guards against `document` missing during server-side rendering (Next.js, Remix, Gatsby) without triggering hydration mismatches.
-* **Minimal DOM Updates:** Only updates `document.title` if the title string actually changed.
+- **Title Restoring (`restoreOnUnmount`):** Restores the original document title when the host component unmounts—ideal for nested routes, modals, and preview drawers.
+- **SSR Safe:** Guards against `document` missing during server-side rendering (Next.js, Remix, Gatsby) without triggering hydration mismatches.
+- **Minimal DOM Updates:** Only updates `document.title` if the title string actually changed.

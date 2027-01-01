@@ -10,15 +10,15 @@ unhelpful preview card regardless of which post was actually shared.
 Replace the static `metadata` export with `generateMetadata()`, fetching the
 actual post and building per-post title, description, and Open Graph data.
 
-```jsx
+```js
 // app/blog/[slug]/page.jsx
-import { notFound } from 'next/navigation';
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }) {
   const post = await getPost(params.slug);
 
   if (!post) {
-    return { title: 'Post Not Found' };
+    return { title: "Post Not Found" };
   }
 
   return {
@@ -27,14 +27,16 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      type: 'article',
+      type: "article",
       publishedTime: post.publishedAt,
       authors: [post.author.name],
-      images: [{ url: post.coverImage, width: 1200, height: 630, alt: post.title }],
-      siteName: 'Acme Blog',
+      images: [
+        { url: post.coverImage, width: 1200, height: 630, alt: post.title },
+      ],
+      siteName: "Acme Blog",
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
       images: [post.coverImage],

@@ -109,9 +109,9 @@ Example:
 try {
   throw new Error("Invalid customer details");
 } catch (error) {
-  console.log(error.name);    // Error
+  console.log(error.name); // Error
   console.log(error.message); // Invalid customer details
-  console.log(error.stack);   // Stack trace
+  console.log(error.stack); // Stack trace
 }
 ```
 
@@ -215,7 +215,7 @@ What happens if:
 
 We should handle these cases gracefully.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function InvestmentDetails() {
@@ -228,10 +228,9 @@ function InvestmentDetails() {
 
     async function fetchInvestments() {
       try {
-        const response = await fetch(
-          "/api/investments",
-          { signal: controller.signal }
-        );
+        const response = await fetch("/api/investments", {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Unable to fetch investments");
@@ -269,9 +268,7 @@ function InvestmentDetails() {
   return (
     <ul>
       {data.map((investment) => (
-        <li key={investment.id}>
-          {investment.name}
-        </li>
+        <li key={investment.id}>{investment.name}</li>
       ))}
     </ul>
   );

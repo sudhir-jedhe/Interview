@@ -1,6 +1,6 @@
 # Basic Lazy Component with Suspense Fallback
 
-```jsx
+```js
 const Profile = React.lazy(() => import("./Profile"));
 
 function App() {

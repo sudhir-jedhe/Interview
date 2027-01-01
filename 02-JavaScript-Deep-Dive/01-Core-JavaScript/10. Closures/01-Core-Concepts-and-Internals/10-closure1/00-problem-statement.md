@@ -215,7 +215,7 @@ let b = 20;
 
 In the `let` loop example (`for (let i = 0; i < 3; i++)`), JavaScript doesn't just reuse a single block variable. Under the hood, the JS engine **creates a brand-new variable binding for `i` on every single iteration of the loop**.
 
-When `setTimeout` forms a closure, it captures the specific `i` instance bound to *that specific loop iteration*, which is why each timer receives its corresponding value (`0`, `1`, `2`).
+When `setTimeout` forms a closure, it captures the specific `i` instance bound to _that specific loop iteration_, which is why each timer receives its corresponding value (`0`, `1`, `2`).
 
 ---
 
@@ -238,7 +238,7 @@ Because React functional components re-execute (re-render) on every state change
 
 Every render of a React functional component has its own props, state, and local variables. Functions defined inside the component **form a closure** around those specific render-scoped variables.
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -277,7 +277,7 @@ A **stale closure** occurs when an effect, event listener, or async callback hol
 
 #### The Buggy Code
 
-```jsx
+```js
 function Timer() {
   const [seconds, setSeconds] = useState(0);
 
@@ -295,4 +295,3 @@ function Timer() {
   return <h1>Timer: {seconds}</h1>; // Gets stuck at 1!
 }
 ```
-

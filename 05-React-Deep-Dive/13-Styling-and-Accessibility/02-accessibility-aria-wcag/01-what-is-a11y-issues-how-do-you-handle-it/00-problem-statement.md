@@ -27,13 +27,13 @@ The goal is to ensure users can interact with an application using different ass
 
 Bad:
 
-```jsx
+```js
 <div onClick={handleSubmit}>Submit</div>
 ```
 
 Good:
 
-```jsx
+```js
 <button type="button" onClick={handleSubmit}>
   Submit
 </button>
@@ -55,7 +55,7 @@ Bad:
 
 Good:
 
-```jsx
+```js
 <label htmlFor="email">Email</label>
 <input id="email" type="email" />
 ```
@@ -85,7 +85,7 @@ Users should be able to navigate using:
 
 Example:
 
-```jsx
+```js
 function Button() {
   return <button onClick={() => alert("Clicked")}>Submit</button>;
 }
@@ -110,7 +110,7 @@ ARIA provides additional accessibility information when native HTML isn't suffic
 
 Example:
 
-```jsx
+```js
 function SearchBox() {
   return (
     <div>
@@ -147,7 +147,7 @@ Use native HTML semantics first. Incorrect or unnecessary ARIA can make accessib
 
 Example: accessible accordion.
 
-```jsx
+```js
 function Accordion() {
   const [open, setOpen] = React.useState(false);
 
@@ -249,10 +249,7 @@ A screen reader announces the button as "Close dialog".
 ```html
 <h2 id="dialog-title">Delete Account</h2>
 
-<div
-  role="dialog"
-  aria-labelledby="dialog-title"
->
+<div role="dialog" aria-labelledby="dialog-title">
   Are you sure you want to continue?
 </div>
 ```
@@ -292,9 +289,7 @@ Examples:
 Example:
 
 ```html
-<div role="button" tabIndex={0} aria-label="Save changes">
-  Save
-</div>
+<div role="button" tabindex="{0}" aria-label="Save changes">Save</div>
 ```
 
 However, this is less desirable than:
@@ -327,7 +322,7 @@ A custom dropdown should support:
 
 Example using React:
 
-```jsx
+```js
 import { useState } from "react";
 
 const options = ["React", "Angular", "Vue"];
@@ -436,7 +431,7 @@ Focus management is important because keyboard and screen-reader users need to k
 
 Example:
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function Modal({ open, onClose }) {
@@ -524,7 +519,7 @@ Important practices:
 
 Example:
 
-```jsx
+```js
 import { useState } from "react";
 
 function EmailForm() {
@@ -585,4 +580,3 @@ Examples:
 - Notifications.
 - Lazy-loaded dashboard widgets.
 - Loading and error states.
-

@@ -222,7 +222,7 @@ export const modalService = new ModalService();
 
 # 7. useModal Hook
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 import { modalService } from "./modalService";
@@ -252,7 +252,7 @@ export function useModal() {
 
 Uses **Portal** for rendering outside main DOM tree.
 
-```jsx
+```js
 import { createPortal } from "react-dom";
 
 export default function Modal({ title, content, onClose }) {
@@ -291,7 +291,7 @@ export default function Modal({ title, content, onClose }) {
 
 Renders modals based on queue.
 
-```jsx
+```js
 import Modal from "./Modal";
 import { useModal } from "./useModal";
 import { useEffect } from "react";
@@ -327,7 +327,7 @@ export default function ModalProvider() {
 
 # 10. App.jsx
 
-```jsx
+```js
 import ModalProvider from "./modal/ModalProvider";
 import Demo from "./Demo";
 import "./styles.css";
@@ -349,7 +349,7 @@ export default function App() {
 
 Show priority ordering.
 
-```jsx
+```js
 import { useModal } from "./modal/useModal";
 
 export default function Demo() {
@@ -659,7 +659,7 @@ Bad for:
 
 ## Store Previously Focused Element
 
-```jsx
+```js
 const previouslyFocused = useRef(null);
 ```
 
@@ -667,7 +667,7 @@ const previouslyFocused = useRef(null);
 
 ## Focus Modal When Opened
 
-```jsx
+```js
 useEffect(() => {
   previouslyFocused.current = document.activeElement;
 
@@ -694,7 +694,7 @@ useEffect(() => {
 
 ## Trap Tab Key
 
-```jsx
+```js
 function handleKeyDown(event) {
   if (event.key !== "Tab") return;
 
@@ -733,7 +733,7 @@ function handleKeyDown(event) {
 
 ## Attach Handler
 
-```jsx
+```js
 <div
   ref={modalRef}
   onKeyDown={handleKeyDown}
@@ -763,7 +763,7 @@ npm install focus-trap-react
 
 Example:
 
-```jsx
+```js
 import FocusTrap from "focus-trap-react";
 
 <FocusTrap>
@@ -795,4 +795,3 @@ Material UI
 ```
 
 ---
-

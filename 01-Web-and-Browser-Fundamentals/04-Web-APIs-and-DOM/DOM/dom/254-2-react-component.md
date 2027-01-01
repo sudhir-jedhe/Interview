@@ -1,6 +1,6 @@
 # 2. React Component
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function App() {
@@ -27,4 +27,3 @@ export default App;
 ```
 
 ---
-

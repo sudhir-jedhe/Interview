@@ -5,11 +5,10 @@ Use Reselect or Redux Toolkit's `createSelector()`.
 ```javascript
 import { createSelector } from "@reduxjs/toolkit";
 
-const selectUsers = state => state.users;
+const selectUsers = (state) => state.users;
 
-const selectActiveUsers = createSelector(
-  [selectUsers],
-  users => users.filter(user => user.active)
+const selectActiveUsers = createSelector([selectUsers], (users) =>
+  users.filter((user) => user.active),
 );
 ```
 
@@ -31,11 +30,7 @@ Examples of external stores:
 ### **Basic syntax**
 
 ```javascript
-const state = useSyncExternalStore(
-  subscribe,
-  getSnapshot,
-  getServerSnapshot
-);
+const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 ```
 
 Parameters:
@@ -48,7 +43,7 @@ Parameters:
 
 ### **Example**
 
-```jsx
+```js
 import { useSyncExternalStore } from "react";
 
 function createCounterStore() {
@@ -70,13 +65,13 @@ function createCounterStore() {
   function increment() {
     count++;
 
-    listeners.forEach(listener => listener());
+    listeners.forEach((listener) => listener());
   }
 
   return {
     subscribe,
     getSnapshot,
-    increment
+    increment,
   };
 }
 
@@ -85,14 +80,10 @@ const counterStore = createCounterStore();
 function Counter() {
   const count = useSyncExternalStore(
     counterStore.subscribe,
-    counterStore.getSnapshot
+    counterStore.getSnapshot,
   );
 
-  return (
-    <button onClick={counterStore.increment}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={counterStore.increment}>Count: {count}</button>;
 }
 ```
 
@@ -126,7 +117,7 @@ Context shares values across a component tree without passing props through ever
 
 Example:
 
-```jsx
+```js
 const ThemeContext = createContext("light");
 
 function App() {
@@ -149,13 +140,13 @@ function Dashboard() {
 Redux provides a dedicated state management architecture.
 
 ```javascript
-const user = useSelector(state => state.user);
+const user = useSelector((state) => state.user);
 
 const dispatch = useDispatch();
 
 dispatch({
   type: "UPDATE_USER",
-  payload: newUser
+  payload: newUser,
 });
 ```
 
@@ -204,7 +195,7 @@ store.subscribe(() => {
 If the store notifies listeners using:
 
 ```javascript
-listeners.forEach(listener => listener());
+listeners.forEach((listener) => listener());
 ```
 
 When the second listener throws, the exception propagates and stops the current `forEach()` execution.
@@ -226,10 +217,7 @@ function notifyListeners(listeners) {
   }
 
   if (errors.length > 0) {
-    throw new AggregateError(
-      errors,
-      "One or more listeners failed"
-    );
+    throw new AggregateError(errors, "One or more listeners failed");
   }
 }
 ```
@@ -249,7 +237,7 @@ Middleware allows us to intercept actions before they reach the reducer.
 The standard Redux middleware signature is:
 
 ```javascript
-const middleware = storeAPI => next => action => {
+const middleware = (storeAPI) => (next) => (action) => {
   // Custom logic
   return next(action);
 };
@@ -258,7 +246,7 @@ const middleware = storeAPI => next => action => {
 ### **Step 1: Create logger middleware**
 
 ```javascript
-const loggerMiddleware = store => next => action => {
+const loggerMiddleware = (store) => (next) => (action) => {
   console.log("Action:", action);
 
   const result = next(action);
@@ -273,34 +261,31 @@ const loggerMiddleware = store => next => action => {
 
 ```javascript
 function applyMiddleware(...middlewares) {
-  return createStore => (...args) => {
-    const store = createStore(...args);
+  return (createStore) =>
+    (...args) => {
+      const store = createStore(...args);
 
-    let dispatch = () => {
-      throw new Error(
-        "Dispatching while middleware is being constructed"
+      let dispatch = () => {
+        throw new Error("Dispatching while middleware is being constructed");
+      };
+
+      const middlewareAPI = {
+        getState: store.getState,
+        dispatch: (action) => dispatch(action),
+      };
+
+      const chain = middlewares.map((middleware) => middleware(middlewareAPI));
+
+      dispatch = chain.reduceRight(
+        (next, middleware) => middleware(next),
+        store.dispatch,
       );
+
+      return {
+        ...store,
+        dispatch,
+      };
     };
-
-    const middlewareAPI = {
-      getState: store.getState,
-      dispatch: action => dispatch(action)
-    };
-
-    const chain = middlewares.map(
-      middleware => middleware(middlewareAPI)
-    );
-
-    dispatch = chain.reduceRight(
-      (next, middleware) => middleware(next),
-      store.dispatch
-    );
-
-    return {
-      ...store,
-      dispatch
-    };
-  };
 }
 ```
 
@@ -319,9 +304,7 @@ function baseReducer(state = 0, action) {
   }
 }
 
-const enhancedCreateStore = applyMiddleware(
-  loggerMiddleware
-)(createStore);
+const enhancedCreateStore = applyMiddleware(loggerMiddleware)(createStore);
 
 const store = enhancedCreateStore(baseReducer, 0);
 ```
@@ -330,7 +313,7 @@ const store = enhancedCreateStore(baseReducer, 0);
 
 ```javascript
 store.dispatch({
-  type: "INCREMENT"
+  type: "INCREMENT",
 });
 ```
 
@@ -347,11 +330,7 @@ Updated state: 1
 Suppose we have three middleware functions:
 
 ```javascript
-applyMiddleware(
-  loggerMiddleware,
-  authMiddleware,
-  analyticsMiddleware
-);
+applyMiddleware(loggerMiddleware, authMiddleware, analyticsMiddleware);
 ```
 
 They are composed so the execution order is:
@@ -382,15 +361,16 @@ On the way back, each middleware can inspect the result of `next(action)`.
 For example, a simplified thunk middleware:
 
 ```javascript
-const thunkMiddleware = ({ dispatch, getState }) =>
-  next =>
-    action => {
-      if (typeof action === "function") {
-        return action(dispatch, getState);
-      }
+const thunkMiddleware =
+  ({ dispatch, getState }) =>
+  (next) =>
+  (action) => {
+    if (typeof action === "function") {
+      return action(dispatch, getState);
+    }
 
-      return next(action);
-    };
+    return next(action);
+  };
 ```
 
 Now the store supports:
@@ -398,7 +378,7 @@ Now the store supports:
 ```javascript
 store.dispatch((dispatch, getState) => {
   dispatch({
-    type: "INCREMENT"
+    type: "INCREMENT",
   });
 
   console.log(getState());

@@ -18,16 +18,16 @@ Here's a step-by-step explanation of how you can pass data from child to parent:
 
 #### 1. **Parent Component**: (Handles the data from the child)
 
-```jsx
-import React, { useState } from 'react';
-import Child from './Child';
+```js
+import React, { useState } from "react";
+import Child from "./Child";
 
 const Parent = () => {
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
 
   // This is the callback function passed to the child
   const handleDataFromChild = (data) => {
-    setMessage(data);  // Updating state with the data received from the child
+    setMessage(data); // Updating state with the data received from the child
   };
 
   return (
@@ -45,27 +45,27 @@ export default Parent;
 
 #### 2. **Child Component**: (Sends data to the parent)
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const Child = ({ onSendData }) => {
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
 
   const handleChange = (e) => {
     setInputValue(e.target.value);
   };
 
   const sendDataToParent = () => {
-    onSendData(inputValue);  // Calling the parent function and passing the data
+    onSendData(inputValue); // Calling the parent function and passing the data
   };
 
   return (
     <div>
       <h2>Child Component</h2>
-      <input 
-        type="text" 
-        value={inputValue} 
-        onChange={handleChange} 
+      <input
+        type="text"
+        value={inputValue}
+        onChange={handleChange}
         placeholder="Enter message"
       />
       <button onClick={sendDataToParent}>Send to Parent</button>

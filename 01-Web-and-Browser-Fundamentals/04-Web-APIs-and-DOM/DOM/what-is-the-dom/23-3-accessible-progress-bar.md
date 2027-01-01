@@ -2,17 +2,17 @@
 
 ## ❌ Bad
 
-```jsx
+```js
 <div className="progress" />
 ```
 
 Screen readers know nothing about it.
 
-***
+---
 
 ## ✅ Good
 
-```jsx
+```js
 <input
   type="range"
   min="0"
@@ -30,5 +30,4 @@ Video Progress Slider
 50 Percent
 ```
 
-***
-
+---

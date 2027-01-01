@@ -17,23 +17,23 @@ The BEM methodology is one of the most popular and widely adopted naming convent
 ```css
 /* Block */
 .button {
-    background-color: blue;
-    color: white;
-    padding: 10px 20px;
+  background-color: blue;
+  color: white;
+  padding: 10px 20px;
 }
 
 /* Element */
 .button__icon {
-    margin-right: 8px;
+  margin-right: 8px;
 }
 
 /* Modifier */
 .button--primary {
-    background-color: green;
+  background-color: green;
 }
 
 .button--disabled {
-    opacity: 0.5;
+  opacity: 0.5;
 }
 ```
 
@@ -61,30 +61,30 @@ SMACSS is a flexible and scalable CSS architecture. It organizes styles based on
 ```css
 /* Base */
 body {
-    font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif;
 }
 
 /* Layout */
 .header {
-    background-color: black;
-    color: white;
+  background-color: black;
+  color: white;
 }
 
 /* Module */
 .button {
-    background-color: blue;
-    color: white;
+  background-color: blue;
+  color: white;
 }
 
 /* State */
 .is-active {
-    opacity: 1;
+  opacity: 1;
 }
 
 /* Theme */
 .theme-dark .button {
-    background-color: black;
-    color: white;
+  background-color: black;
+  color: white;
 }
 ```
 
@@ -108,23 +108,23 @@ OOCSS encourages writing CSS in a way that focuses on objects, reusability, and 
 ```css
 /* Structure */
 .media {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .media__image {
-    width: 50px;
-    height: 50px;
+  width: 50px;
+  height: 50px;
 }
 
 .media__body {
-    margin-left: 10px;
+  margin-left: 10px;
 }
 
 /* Skin (appearance) */
 .media--primary {
-    background-color: blue;
-    color: white;
+  background-color: blue;
+  color: white;
 }
 ```
 
@@ -153,26 +153,26 @@ ITCSS is an approach to organizing CSS where styles are arranged in a cascading 
 ```css
 /* Settings */
 :root {
-    --primary-color: blue;
-    --font-family: Arial, sans-serif;
+  --primary-color: blue;
+  --font-family: Arial, sans-serif;
 }
 
 /* Elements */
 h1 {
-    font-size: 24px;
+  font-size: 24px;
 }
 
 /* Objects */
 .container {
-    max-width: 1200px;
-    margin: 0 auto;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 /* Components */
 .button {
-    background-color: var(--primary-color);
-    padding: 10px;
-    color: white;
+  background-color: var(--primary-color);
+  padding: 10px;
+  color: white;
 }
 ```
 
@@ -284,7 +284,7 @@ BEM is a naming methodology that organizes CSS classes into three parts.
 
 **React implementation:**
 
-```jsx
+```js
 function Button({ variant = "primary", disabled, children }) {
   const className = [
     "button",
@@ -403,7 +403,7 @@ Its two main principles are:
 
 **React implementation:**
 
-```jsx
+```js
 function UserProfile({ name, image, theme = "primary" }) {
   return (
     <div className={`media skin-${theme}`}>
@@ -521,13 +521,11 @@ With Tailwind CSS, these utility classes are already provided by the framework.
 
 **React example:**
 
-```jsx
+```js
 function AccountSummary() {
   return (
     <div className="flex items-center gap-4 rounded-lg p-4 shadow">
-      <h2 className="text-lg font-bold">
-        Account Summary
-      </h2>
+      <h2 className="text-lg font-bold">Account Summary</h2>
     </div>
   );
 }
@@ -830,7 +828,7 @@ Both can be useful, but the team should define a consistent convention.
 
 I use controlled variants rather than constructing arbitrary class names from user-provided values.
 
-```jsx
+```js
 const variants = {
   primary: "button--primary",
   secondary: "button--secondary",
@@ -840,11 +838,7 @@ const variants = {
 function Button({ variant = "primary", children }) {
   const variantClass = variants[variant] ?? variants.primary;
 
-  return (
-    <button className={`button ${variantClass}`}>
-      {children}
-    </button>
-  );
+  return <button className={`button ${variantClass}`}>{children}</button>;
 }
 ```
 
@@ -889,7 +883,7 @@ I also use automated linting and visual regression testing to catch unintended s
 
 > **Answer:**
 
-```jsx
+```js
 const buttonVariants = {
   primary: "button--primary",
   secondary: "button--secondary",

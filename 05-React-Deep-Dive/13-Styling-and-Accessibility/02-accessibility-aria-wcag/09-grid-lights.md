@@ -4,7 +4,7 @@ A common frontend interview challenge is the **Grid Lights (or Shape Lights)** c
 
 ### Component Implementation
 
-```tsx
+```js
 import React, { useState, useRef } from 'react';
 
 // 1 represents an interactive cell, 0 represents an empty/disabled space
@@ -114,7 +114,7 @@ export const GridLights: React.FC = () => {
 
 ### Key Mechanics
 
-* **State Tracking (`order`)**: Stores the indices of clicked cells in sequential insertion order.
-* **Auto-unwinding (`deactivateCells`)**: Uses `setInterval` to pop cells one by one off the stack (`newOrder.pop()`) every 300ms.
-* **Interaction Locking (`isDeactivating`)**: Disables user clicks during the reversal phase to prevent state collisions.
-* **ARIA Support**: Uses `aria-pressed={isActivated}` and `role="grid"` for assistive tech.
+- **State Tracking (`order`)**: Stores the indices of clicked cells in sequential insertion order.
+- **Auto-unwinding (`deactivateCells`)**: Uses `setInterval` to pop cells one by one off the stack (`newOrder.pop()`) every 300ms.
+- **Interaction Locking (`isDeactivating`)**: Disables user clicks during the reversal phase to prevent state collisions.
+- **ARIA Support**: Uses `aria-pressed={isActivated}` and `role="grid"` for assistive tech.

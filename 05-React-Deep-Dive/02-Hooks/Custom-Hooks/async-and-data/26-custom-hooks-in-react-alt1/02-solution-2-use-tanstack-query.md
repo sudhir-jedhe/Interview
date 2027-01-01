@@ -1,16 +1,16 @@
 ### **Solution 2: Use TanStack Query**
 
 ```javascript
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from "@tanstack/react-query";
 
 function useProducts() {
   return useQuery({
-    queryKey: ['products'],
+    queryKey: ["products"],
     queryFn: async () => {
-      const response = await fetch('/api/products');
+      const response = await fetch("/api/products");
 
       if (!response.ok) {
-        throw new Error('Failed to fetch products');
+        throw new Error("Failed to fetch products");
       }
 
       return response.json();
@@ -42,7 +42,7 @@ async function fetchWithCache(url) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error('API request failed');
+    throw new Error("API request failed");
   }
 
   const data = await response.json();
@@ -79,7 +79,7 @@ async function fetchWithCache(url) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error('API request failed');
+    throw new Error("API request failed");
   }
 
   const data = await response.json();
@@ -121,11 +121,7 @@ In production, add random jitter to prevent many clients retrying simultaneously
 ```javascript
 async function fetchWithRetry(
   url,
-  {
-    retries = 3,
-    baseDelay = 1000,
-    signal,
-  } = {}
+  { retries = 3, baseDelay = 1000, signal } = {},
 ) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
@@ -152,26 +148,28 @@ async function fetchWithRetry(
         throw error;
       }
 
-      if (error.name !== 'TypeError' &&
-          !error.message.startsWith('HTTP 429') &&
-          !error.message.match(/^HTTP 5/)) {
+      if (
+        error.name !== "TypeError" &&
+        !error.message.startsWith("HTTP 429") &&
+        !error.message.match(/^HTTP 5/)
+      ) {
         throw error;
       }
     }
 
-    const exponentialDelay = baseDelay * (2 ** attempt);
+    const exponentialDelay = baseDelay * 2 ** attempt;
     const jitter = Math.random() * 300;
 
     await new Promise((resolve, reject) => {
       const timer = setTimeout(resolve, exponentialDelay + jitter);
 
       signal?.addEventListener(
-        'abort',
+        "abort",
         () => {
           clearTimeout(timer);
-          reject(new DOMException('Aborted', 'AbortError'));
+          reject(new DOMException("Aborted", "AbortError"));
         },
-        { once: true }
+        { once: true },
       );
     });
   }
@@ -204,7 +202,7 @@ A useful browser API for this is `IntersectionObserver`.
 ### **Custom Hook implementation**
 
 ```javascript
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 function useInfiniteScroll(fetchPage) {
   const [items, setItems] = useState([]);
@@ -224,8 +222,8 @@ function useInfiniteScroll(fetchPage) {
     try {
       const result = await fetchPage(page);
 
-      setItems(prev => [...prev, ...result.items]);
-      setPage(prev => prev + 1);
+      setItems((prev) => [...prev, ...result.items]);
+      setPage((prev) => prev + 1);
       setHasMore(result.hasMore);
     } finally {
       loadingRef.current = false;
@@ -240,7 +238,7 @@ function useInfiniteScroll(fetchPage) {
 
     if (!node || !hasMore) return;
 
-    observerRef.current = new IntersectionObserver(entries => {
+    observerRef.current = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
         loadMore();
       }
@@ -269,23 +267,16 @@ export default useInfiniteScroll;
 ```javascript
 function ProductList() {
   const fetchPage = async (page) => {
-    const response = await fetch(
-      `/api/products?page=${page}&limit=20`
-    );
+    const response = await fetch(`/api/products?page=${page}&limit=20`);
 
     if (!response.ok) {
-      throw new Error('Unable to fetch products');
+      throw new Error("Unable to fetch products");
     }
 
     return response.json();
   };
 
-  const {
-    items,
-    loading,
-    hasMore,
-    lastItemRef,
-  } = useInfiniteScroll(fetchPage);
+  const { items, loading, hasMore, lastItemRef } = useInfiniteScroll(fetchPage);
 
   return (
     <div>
@@ -353,11 +344,14 @@ function useUser() {
     setUser(newUser);
   }, []);
 
-  return useMemo(() => ({
-    user,
-    updateUser,
-    isLoggedIn,
-  }), [user, updateUser, isLoggedIn]);
+  return useMemo(
+    () => ({
+      user,
+      updateUser,
+      isLoggedIn,
+    }),
+    [user, updateUser, isLoggedIn],
+  );
 }
 ```
 
@@ -384,7 +378,7 @@ function useUser(userId) {
 
   useEffect(() => {
     fetch(`/api/users/${userId}`)
-      .then(response => response.json())
+      .then((response) => response.json())
       .then(setUser);
   }, [userId]);
 
@@ -432,7 +426,7 @@ A common mistake is assuming `useState(initialValues)` automatically updates whe
 ### **Solution: Synchronize using **`useEffect`
 
 ```javascript
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 function useForm(initialValues) {
   const [values, setValues] = useState(initialValues);
@@ -444,7 +438,7 @@ function useForm(initialValues) {
   const handleChange = (event) => {
     const { name, value } = event.target;
 
-    setValues(prev => ({
+    setValues((prev) => ({
       ...prev,
       [name]: value,
     }));
@@ -464,19 +458,19 @@ function useForm(initialValues) {
 
 Usage:
 
-```jsx
+```js
 function EditUser() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    fetch('/api/user/1')
-      .then(response => response.json())
+    fetch("/api/user/1")
+      .then((response) => response.json())
       .then(setUser);
   }, []);
 
   const form = useForm({
-    name: user?.name ?? '',
-    email: user?.email ?? '',
+    name: user?.name ?? "",
+    email: user?.email ?? "",
   });
 
   return (
@@ -504,10 +498,13 @@ In real applications, memoize the initial values or synchronize the form explici
 For example:
 
 ```javascript
-const initialValues = useMemo(() => ({
-  name: user?.name ?? '',
-  email: user?.email ?? '',
-}), [user]);
+const initialValues = useMemo(
+  () => ({
+    name: user?.name ?? "",
+    email: user?.email ?? "",
+  }),
+  [user],
+);
 
 const form = useForm(initialValues);
 ```
@@ -530,12 +527,8 @@ You need to manage:
 
 ### **Implementation**
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useReducer,
-} from 'react';
+```js
+import { createContext, useContext, useReducer } from "react";
 
 const AuthContext = createContext(null);
 
@@ -547,28 +540,28 @@ const initialState = {
 
 function authReducer(state, action) {
   switch (action.type) {
-    case 'LOGIN_START':
+    case "LOGIN_START":
       return {
         ...state,
         loading: true,
         error: null,
       };
 
-    case 'LOGIN_SUCCESS':
+    case "LOGIN_SUCCESS":
       return {
         ...state,
         loading: false,
         user: action.payload,
       };
 
-    case 'LOGIN_FAILURE':
+    case "LOGIN_FAILURE":
       return {
         ...state,
         loading: false,
         error: action.payload,
       };
 
-    case 'LOGOUT':
+    case "LOGOUT":
       return initialState;
 
     default:
@@ -577,10 +570,7 @@ function authReducer(state, action) {
 }
 
 function AuthProvider({ children }) {
-  const [state, dispatch] = useReducer(
-    authReducer,
-    initialState
-  );
+  const [state, dispatch] = useReducer(authReducer, initialState);
 
   return (
     <AuthContext.Provider value={{ state, dispatch }}>
@@ -593,7 +583,7 @@ function useAuth() {
   const context = useContext(AuthContext);
 
   if (context === null) {
-    throw new Error('useAuth requires AuthProvider');
+    throw new Error("useAuth requires AuthProvider");
   }
 
   const { state, dispatch } = context;
@@ -603,20 +593,20 @@ function useAuth() {
 
     loginSuccess: (user) => {
       dispatch({
-        type: 'LOGIN_SUCCESS',
+        type: "LOGIN_SUCCESS",
         payload: user,
       });
     },
 
     loginFailure: (error) => {
       dispatch({
-        type: 'LOGIN_FAILURE',
+        type: "LOGIN_FAILURE",
         payload: error,
       });
     },
 
     logout: () => {
-      dispatch({ type: 'LOGOUT' });
+      dispatch({ type: "LOGOUT" });
     },
   };
 }
@@ -626,7 +616,7 @@ export { AuthProvider, useAuth };
 
 ### **Usage**
 
-```jsx
+```js
 function Dashboard() {
   const { user, logout } = useAuth();
 
@@ -685,7 +675,7 @@ Use:
 ### **Example Hook**
 
 ```javascript
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 function useFetch(url) {
   const [data, setData] = useState(null);
@@ -704,12 +694,12 @@ function useFetch(url) {
         });
 
         if (!response.ok) {
-          throw new Error('Request failed');
+          throw new Error("Request failed");
         }
 
         setData(await response.json());
       } catch (err) {
-        if (err.name !== 'AbortError') {
+        if (err.name !== "AbortError") {
           setError(err);
         }
       } finally {
@@ -731,34 +721,32 @@ function useFetch(url) {
 ### **Test example using Vitest**
 
 ```javascript
-import { describe, it, expect, vi, afterEach } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
-import useFetch from './useFetch';
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { renderHook, waitFor } from "@testing-library/react";
+import useFetch from "./useFetch";
 
-describe('useFetch', () => {
+describe("useFetch", () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it('should fetch data successfully', async () => {
+  it("should fetch data successfully", async () => {
     vi.stubGlobal(
-      'fetch',
+      "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => ({ name: 'John' }),
-      })
+        json: async () => ({ name: "John" }),
+      }),
     );
 
-    const { result } = renderHook(() =>
-      useFetch('/api/user')
-    );
+    const { result } = renderHook(() => useFetch("/api/user"));
 
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
 
     expect(result.current.data).toEqual({
-      name: 'John',
+      name: "John",
     });
 
     expect(result.current.error).toBe(null);

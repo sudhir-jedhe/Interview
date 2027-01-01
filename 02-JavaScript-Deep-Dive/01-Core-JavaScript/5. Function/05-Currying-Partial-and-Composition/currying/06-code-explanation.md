@@ -51,12 +51,12 @@ const sum = (...args) => {
 };
 
 // Test cases
-const res = sum(1, 2, 3, 4)();          // 10
-const res2 = sum(1)(2)(3)(4)();         // 10
-const res3 = sum(1, 2)(3, 4)();         // 10
-const res4 = sum(1, 2, 3)(4)();         // 10
-const res5 = sum(1)(2, 3, 4)();         // 10
-const res6 = sum();                     // 0
+const res = sum(1, 2, 3, 4)(); // 10
+const res2 = sum(1)(2)(3)(4)(); // 10
+const res3 = sum(1, 2)(3, 4)(); // 10
+const res4 = sum(1, 2, 3)(4)(); // 10
+const res5 = sum(1)(2, 3, 4)(); // 10
+const res6 = sum(); // 0
 
 console.log(res, res2, res3, res4, res5, res6);
 ```
@@ -75,7 +75,7 @@ console.log(res, res2, res3, res4, res5, res6);
 
 This solution allows for flexible argument passing using currying and closure, making it possible to accumulate values over multiple function calls.
 
-********************
+---
 
 # **2.md – Infinite Currying in JavaScript Using Closures and a Termination Condition**
 
@@ -340,12 +340,12 @@ Each call creates a new array, so the original chain is not modified.
 
 Currying can be used to create reusable event handlers with preconfigured arguments.
 
-```jsx
+```js
 function handleFieldChange(fieldName) {
   return function (event) {
     console.log({
       field: fieldName,
-      value: event.target.value
+      value: event.target.value,
     });
   };
 }
@@ -358,10 +358,7 @@ function UserForm() {
         placeholder="First name"
       />
 
-      <input
-        onChange={handleFieldChange("email")}
-        placeholder="Email"
-      />
+      <input onChange={handleFieldChange("email")} placeholder="Email" />
     </>
   );
 }

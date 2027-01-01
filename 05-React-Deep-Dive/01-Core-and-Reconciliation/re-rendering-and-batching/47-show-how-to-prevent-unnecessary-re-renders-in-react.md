@@ -11,18 +11,18 @@ The **Separate State and Dispatch Pattern** splits data flow into two distinct c
 
 **1. Create the Split Contexts (`CartContext.jsx`)**
 
-```jsx
+```js
 // src/context/CartContext.jsx
-import React, { createContext, useContext, useReducer } from 'react';
+import React, { createContext, useContext, useReducer } from "react";
 
 const CartStateContext = createContext(null);
 const CartDispatchContext = createContext(null);
 
 function cartReducer(state, action) {
   switch (action.type) {
-    case 'ADD_ITEM':
+    case "ADD_ITEM":
       return { ...state, items: [...state.items, action.payload] };
-    case 'CLEAR_CART':
+    case "CLEAR_CART":
       return { ...state, items: [] };
     default:
       throw new Error(`Unhandled action type: ${action.type}`);
@@ -46,7 +46,7 @@ export function CartProvider({ children }) {
 export function useCartState() {
   const context = useContext(CartStateContext);
   if (!context) {
-    throw new Error('useCartState must be used within a CartProvider');
+    throw new Error("useCartState must be used within a CartProvider");
   }
   return context;
 }
@@ -54,11 +54,10 @@ export function useCartState() {
 export function useCartDispatch() {
   const context = useContext(CartDispatchContext);
   if (!context) {
-    throw new Error('useCartDispatch must be used within a CartProvider');
+    throw new Error("useCartDispatch must be used within a CartProvider");
   }
   return context;
 }
-
 ```
 
 ---
@@ -68,57 +67,53 @@ export function useCartDispatch() {
 **Sibling A: Writer Component (Dispatch Only)**
 This component only triggers updates. Because it subscribes **only** to `CartDispatchContext`, it **will not re-render** when items are added.
 
-```jsx
+```js
 // src/components/AddToCartButton.jsx
-import React from 'react';
-import { useCartDispatch } from '../context/CartContext';
+import React from "react";
+import { useCartDispatch } from "../context/CartContext";
 
 export function AddToCartButton({ item }) {
   const dispatch = useCartDispatch();
 
   // Will log ONLY ONCE on mount, not on every click
-  console.log('Rendering AddToCartButton');
+  console.log("Rendering AddToCartButton");
 
   return (
-    <button
-      onClick={() => dispatch({ type: 'ADD_ITEM', payload: item })}
-    >
+    <button onClick={() => dispatch({ type: "ADD_ITEM", payload: item })}>
       Add {item.name}
     </button>
   );
 }
-
 ```
 
 **Sibling B: Reader Component (State Only)**
 This component only reads data. It subscribes to `CartStateContext` and re-renders whenever `state.items` changes.
 
-```jsx
+```js
 // src/components/CartBadge.jsx
-import React from 'react';
-import { useCartState } from '../context/CartContext';
+import React from "react";
+import { useCartState } from "../context/CartContext";
 
 export function CartBadge() {
   const { items } = useCartState();
 
   // Logs on mount and every time an item is added
-  console.log('Rendering CartBadge');
+  console.log("Rendering CartBadge");
 
   return <div>Total Items: {items.length}</div>;
 }
-
 ```
 
 ---
 
 **3. Application Root (`App.jsx`)**
 
-```jsx
+```js
 // src/App.jsx
-import React from 'react';
-import { CartProvider } from './context/CartContext';
-import { AddToCartButton } from './components/AddToCartButton';
-import { CartBadge } from './components/CartBadge';
+import React from "react";
+import { CartProvider } from "./context/CartContext";
+import { AddToCartButton } from "./components/AddToCartButton";
+import { CartBadge } from "./components/CartBadge";
 
 export default function App() {
   return (
@@ -127,18 +122,17 @@ export default function App() {
         <CartBadge />
       </header>
       <main>
-        <AddToCartButton item={{ id: 1, name: 'Mechanical Keyboard' }} />
-        <AddToCartButton item={{ id: 2, name: 'Wireless Mouse' }} />
+        <AddToCartButton item={{ id: 1, name: "Mechanical Keyboard" }} />
+        <AddToCartButton item={{ id: 2, name: "Wireless Mouse" }} />
       </main>
     </CartProvider>
   );
 }
-
 ```
 
 ---
 
 **Why This Eliminates Unnecessary Re-renders**
 
-* **Reference Stability:** React guarantees that `dispatch` returned by `useReducer` (and state updater functions from `useState`) maintains the same identity across all re-renders.
-* **Granular Subscriptions:** Components importing `useCartDispatch()` only subscribe to the unchanging `DispatchContext`, completely bypassing updates when `CartStateContext` fires new values.
+- **Reference Stability:** React guarantees that `dispatch` returned by `useReducer` (and state updater functions from `useState`) maintains the same identity across all re-renders.
+- **Granular Subscriptions:** Components importing `useCartDispatch()` only subscribe to the unchanging `DispatchContext`, completely bypassing updates when `CartStateContext` fires new values.

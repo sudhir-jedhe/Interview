@@ -1,6 +1,6 @@
 # useState with an explicit union generic
 
-```tsx
+```js
 // Snippet: without <Status>, this would infer only the literal "idle"
 type Status = "idle" | "loading" | "success" | "error";
 

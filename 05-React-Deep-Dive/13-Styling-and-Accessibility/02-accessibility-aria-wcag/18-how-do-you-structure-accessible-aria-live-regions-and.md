@@ -32,7 +32,7 @@ To make stacked undo toasts fully accessible under WCAG guidelines:
 
 Pause the timer on focus (`onFocus` / `onBlur`) and ensure descriptive `aria-label` tags on all interactive elements:
 
-```tsx
+```js
 // components/AccessibleUndoToastItem.tsx
 'use client';
 
@@ -121,7 +121,7 @@ export function AccessibleUndoToastItem({
 
 Provide keyboard shortcuts to jump to the toast container, and handle arrow key navigation through stacked notifications:
 
-```tsx
+```js
 // components/AccessibleToastContainer.tsx
 'use client';
 
@@ -225,7 +225,7 @@ export function AccessibleToastContainer({
 
 ### Essential ARIA & WCAG Rules for Toasts
 
-* **`aria-live="polite"` over `"assertive"`:** `"assertive"` interrupts the screen reader mid-sentence. `"polite"` waits until the current speech queue finishes.
-* **`aria-atomic="false"`:** Tells assistive technologies to announce only the new toast added to the stack, rather than re-reading the entire list of active toasts.
-* **Pause on Focus / Hover (WCAG 2.2.1 Timing Adjustable):** If content has a time limit, users must be allowed to pause, extend, or adjust the duration. Tying `onFocus` to timer suspension satisfies this requirement.
-* **Explicit `aria-label` on Action Buttons:** Never write just `"Undo"`. Use `"Undo deletion of Project Alpha"` so screen reader users in browse mode understand the exact context of the action.
+- **`aria-live="polite"` over `"assertive"`:** `"assertive"` interrupts the screen reader mid-sentence. `"polite"` waits until the current speech queue finishes.
+- **`aria-atomic="false"`:** Tells assistive technologies to announce only the new toast added to the stack, rather than re-reading the entire list of active toasts.
+- **Pause on Focus / Hover (WCAG 2.2.1 Timing Adjustable):** If content has a time limit, users must be allowed to pause, extend, or adjust the duration. Tying `onFocus` to timer suspension satisfies this requirement.
+- **Explicit `aria-label` on Action Buttons:** Never write just `"Undo"`. Use `"Undo deletion of Project Alpha"` so screen reader users in browse mode understand the exact context of the action.

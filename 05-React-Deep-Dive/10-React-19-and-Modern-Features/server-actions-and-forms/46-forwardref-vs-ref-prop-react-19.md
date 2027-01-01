@@ -49,7 +49,7 @@ When an effect needs to read a rapidly changing value/callback without declaring
 ```typescript
 function useChatRoom({ roomId, onReceiveMessage }) {
   const onReceiveRef = useRef(onReceiveMessage);
-  
+
   // Synchronize ref on every render
   useEffect(() => {
     onReceiveRef.current = onReceiveMessage;
@@ -57,20 +57,19 @@ function useChatRoom({ roomId, onReceiveMessage }) {
 
   useEffect(() => {
     const connection = createConnection(roomId);
-    connection.on('message', (msg) => onReceiveRef.current(msg));
+    connection.on("message", (msg) => onReceiveRef.current(msg));
     connection.connect();
     return () => connection.disconnect();
   }, [roomId]); // onReceiveMessage omitted via ref mutation
 }
-
 ```
 
-* **Drawbacks**: Verbose boilerplate; reading mutable refs during rendering violates concurrent rendering safety; manual sync effects introduce subtle phase timing issues in Strict Mode.
+- **Drawbacks**: Verbose boilerplate; reading mutable refs during rendering violates concurrent rendering safety; manual sync effects introduce subtle phase timing issues in Strict Mode.
 
 #### The `useEffectEvent` Pattern
 
 ```typescript
-import { useEffect, useEffectEvent } from 'react';
+import { useEffect, useEffectEvent } from "react";
 
 function useChatRoom({ roomId, onReceiveMessage }) {
   // Stable function reference that always sees the latest render's closure
@@ -80,15 +79,14 @@ function useChatRoom({ roomId, onReceiveMessage }) {
 
   useEffect(() => {
     const connection = createConnection(roomId);
-    connection.on('message', (msg) => onMessage(msg));
+    connection.on("message", (msg) => onMessage(msg));
     connection.connect();
     return () => connection.disconnect();
   }, [roomId]); // onMessage is an Effect Event: strictly omitted from deps
 }
-
 ```
 
-* **Core Distinction**: `useEffectEvent` creates a non-reactive function. React guarantees it has access to the latest props/state at call time, but **forbids** it from being added to dependency arrays. Unlike `useRef`, the compiler and linter enforce that effect events can only be called from inside Effects, preserving concurrent safety.
+- **Core Distinction**: `useEffectEvent` creates a non-reactive function. React guarantees it has access to the latest props/state at call time, but **forbids** it from being added to dependency arrays. Unlike `useRef`, the compiler and linter enforce that effect events can only be called from inside Effects, preserving concurrent safety.
 
 ### 1. `forwardRef` vs `ref` as a Prop
 
@@ -96,7 +94,7 @@ function useChatRoom({ roomId, onReceiveMessage }) {
 
 Before React 19, passing a ref into a custom design-system input required wrapping the component in `forwardRef`.
 
-```tsx
+```js
 // Legacy Pattern (React 18 & below)
 import React, { forwardRef } from 'react';
 
@@ -120,7 +118,7 @@ TextInput.displayName = 'TextInput'; // Required for clear DevTools debugging
 
 In React 19, `ref` is a standard prop. You write ordinary functions without HOC wrappers or manual display name assignments.
 
-```tsx
+```js
 // Modern Pattern (React 19)
 import React from 'react';
 
@@ -144,7 +142,7 @@ export function TextInput({ label, ref, ...props }: TextInputProps) {
 
 TypeScript generic typing with `forwardRef` required awkward function assertions or double-casting.
 
-```tsx
+```js
 // Modern Pattern: Straightforward TypeScript Generics
 interface SelectOption<T> {
   label: string;
@@ -179,7 +177,7 @@ export function CustomSelect<T>({ options, onSelect, ref }: SelectProps<T>) {
 
 Comparing manual async state orchestration with the declarative `useActionState` action handler.
 
-```tsx
+```js
 // Manual Pattern: 3 state variables + try/finally
 import { useState, useTransition } from 'react';
 
@@ -215,7 +213,7 @@ export function ProfileFormManual({ user, updateNameApi }) {
 
 With `useActionState`, React natively tracks the async action lifecycle, passes previous state, and binds directly to native `<form action>` attributes.
 
-```tsx
+```js
 // Modern Pattern: useActionState
 import { useActionState } from 'react';
 
@@ -253,7 +251,7 @@ export function ProfileFormModern({ user, updateNameApi }) {
 
 #### Example 2B: Quantity Increment / Shopping Cart Line Item
 
-```tsx
+```js
 import { useActionState } from 'react';
 
 async function updateCartQuantity(prevQuantity: number, formData: FormData) {
@@ -288,7 +286,7 @@ export function CartItemCounter({ initialQty }: { initialQty: number }) {
 
 Manual optimistic updates force you to cache snapshot copies and write rollbacks in `catch` blocks. `useOptimistic` resets automatically once the async operation completes.
 
-```tsx
+```js
 // Modern Pattern: useOptimistic
 import { useOptimistic, useTransition, useState } from 'react';
 
@@ -312,14 +310,14 @@ export function ChatRoom({ initialMessages, sendMessageApi }) {
 
   const handleSend = (formData: FormData) => {
     const text = formData.get('message') as string;
-    
+
     startTransition(async () => {
       // 1. Immediately renders temporary pending item in the UI
       addOptimisticMessage(text);
-      
+
       // 2. Network call executes
       const savedMessage = await sendMessageApi(text);
-      
+
       // 3. Update real state (optimistic overlay clears automatically)
       setMessages((prev) => [...prev, savedMessage]);
     });
@@ -346,7 +344,7 @@ export function ChatRoom({ initialMessages, sendMessageApi }) {
 
 #### Example 3B: Optimistic Like Button
 
-```tsx
+```js
 import { useOptimistic, useTransition, useState } from 'react';
 
 export function LikeButton({ initialLikes, postId }: { initialLikes: number; postId: string }) {
@@ -384,7 +382,7 @@ export function LikeButton({ initialLikes, postId }: { initialLikes: number; pos
 
 `useContext` cannot be placed inside conditions or after early returns. `use(Context)` removes this constraint.
 
-```tsx
+```js
 // Using use(Context) conditionally
 import { use, createContext } from 'react';
 
@@ -410,7 +408,7 @@ export function ThemedCard({ useSystemDefault }: CardProps) {
 
 The `use()` API handles both React contexts and data promises using the same interface.
 
-```tsx
+```js
 import { use, createContext, Suspense } from 'react';
 
 const AuthContext = createContext<{ role: string }>({ role: 'guest' });
@@ -446,9 +444,9 @@ export function AppContainer({ promise }) {
 
 When an analytics ping needs the latest state/props upon route or room change, but changing the callback itself must **not** re-trigger the effect.
 
-```tsx
+```js
 // Legacy Pattern: Manual ref synchronization
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 export function ChatAnalyticsWorkaround({ roomId, analyticsPayload }) {
   const savedPayloadRef = useRef(analyticsPayload);
@@ -461,45 +459,43 @@ export function ChatAnalyticsWorkaround({ roomId, analyticsPayload }) {
   useEffect(() => {
     const socket = connectSocket(roomId);
 
-    socket.on('connected', () => {
+    socket.on("connected", () => {
       // Must read from .current to get latest payload without re-running socket setup
-      sendTrackingPing('/chat/join', savedPayloadRef.current);
+      sendTrackingPing("/chat/join", savedPayloadRef.current);
     });
 
     return () => socket.disconnect();
   }, [roomId]); // Omitting analyticsPayload avoids disconnecting/reconnecting sockets
 }
-
 ```
 
 With `useEffectEvent`, React extracts the function from reactivity cleanly without ref mutation boilerplate:
 
-```tsx
+```js
 // Modern Pattern: useEffectEvent
-import { useEffect, useEffectEvent } from 'react';
+import { useEffect, useEffectEvent } from "react";
 
 export function ChatAnalyticsModern({ roomId, analyticsPayload }) {
   // onConnected is non-reactive: always reads fresh values, excluded from deps
   const onConnected = useEffectEvent(() => {
-    sendTrackingPing('/chat/join', analyticsPayload);
+    sendTrackingPing("/chat/join", analyticsPayload);
   });
 
   useEffect(() => {
     const socket = connectSocket(roomId);
 
-    socket.on('connected', () => {
+    socket.on("connected", () => {
       onConnected();
     });
 
     return () => socket.disconnect();
   }, [roomId]); // Only re-runs when roomId actually changes
 }
-
 ```
 
 #### Example 5B: Timer / Polling with Changing Interval Handler
 
-```tsx
+```js
 import { useEffect, useEffectEvent } from 'react';
 
 export function LiveTicker({ onTick, intervalMs }: { onTick: () => void; intervalMs: number }) {

@@ -70,8 +70,8 @@ Let’s see an example to illustrate how the Virtual DOM works in a React app:
 
 #### Initial Render (Virtual DOM vs Real DOM)
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const Counter = () => {
   const [count, setCount] = useState(0);
@@ -157,7 +157,6 @@ The **Virtual DOM** is a key concept in React for improving the performance of D
 ### **How Virtual DOM Works in React:**
 
 - **Initial Render**: React creates a Virtual DOM that represents the current state of the UI. It uses this Virtual DOM to render the actual DOM to the browser.
-  
 - **State Update**: When the state or props of a component change, React updates the Virtual DOM. It doesn't immediately manipulate the real DOM but instead calculates the differences between the previous and current Virtual DOMs using a process called **Reconciliation**.
 
 - **Reconciliation (Diffing Algorithm)**: The diffing algorithm compares the current Virtual DOM with the previous version. It identifies which parts of the DOM have changed. React then updates only those parts of the real DOM, not the entire DOM tree, which optimizes performance.
@@ -208,8 +207,8 @@ React can update these two versions of the Virtual DOM in parallel, which allows
 
 #### **Example of React's Diffing and Two Virtual DOMs**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const Counter = () => {
   const [count, setCount] = useState(0);
@@ -262,7 +261,6 @@ export default Counter;
 #### **Why is Two Virtual DOMs Efficient?**
 
 - **Parallelism**: React compares the current and previous Virtual DOMs in parallel, which allows it to perform **efficient updates** to the real DOM without needing to re-render the entire UI.
-  
 - **Localized Updates**: React only updates the parts of the real DOM that have changed, which avoids unnecessary re-renders. This reduces the number of DOM manipulations, making the app more performant.
 
 ---

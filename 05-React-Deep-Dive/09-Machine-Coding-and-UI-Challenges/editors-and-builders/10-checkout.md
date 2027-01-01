@@ -2,17 +2,17 @@
 
 A Shopping Cart Checkout flow is one of the most frequently asked React machine-coding problems. Common requirements include:
 
-* Product listing
-* Add to cart
-* Remove item
-* Quantity update
-* Dynamic totals
-* Checkout flow
-* Order confirmation [\[linkedin.com\]](https://www.linkedin.com/posts/ranjna-devi-7a69a6137_machine-coding-round-shopping-cart-add-activity-7445856550293979136-U9jK), [\[youtube.com\]](https://www.youtube.com/watch?v=r9v9nR6QQYE), [\[geeksforgeeks.org\]](https://www.geeksforgeeks.org/reactjs/shopping-cart-app-using-react/)
+- Product listing
+- Add to cart
+- Remove item
+- Quantity update
+- Dynamic totals
+- Checkout flow
+- Order confirmation [\[linkedin.com\]](https://www.linkedin.com/posts/ranjna-devi-7a69a6137_machine-coding-round-shopping-cart-add-activity-7445856550293979136-U9jK), [\[youtube.com\]](https://www.youtube.com/watch?v=r9v9nR6QQYE), [\[geeksforgeeks.org\]](https://www.geeksforgeeks.org/reactjs/shopping-cart-app-using-react/)
 
-Enterprise examples in internal commerce and user-story documents describe shopping cart management, cart review, quantity updates, total calculation, and checkout confirmation as core checkout requirements. [\[Writing Go...e written  \| Viva Engage\]](https://engage.cloud.microsoft/main/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjk1NzYxOTEwMjEwNTYwMCJ9), [\[Generating...right test \| Viva Engage\]](https://engage.cloud.microsoft/main/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzUxMTM2OTk0NDU4MDA5NiJ9)
+Enterprise examples in internal commerce and user-story documents describe shopping cart management, cart review, quantity updates, total calculation, and checkout confirmation as core checkout requirements. [\[Writing Go...e written \| Viva Engage\]](https://engage.cloud.microsoft/main/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjk1NzYxOTEwMjEwNTYwMCJ9), [\[Generating...right test \| Viva Engage\]](https://engage.cloud.microsoft/main/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzUxMTM2OTk0NDU4MDA5NiJ9)
 
-***
+---
 
 # Requirements
 
@@ -36,7 +36,7 @@ Enterprise examples in internal commerce and user-story documents describe shopp
 
 ✅ Order Confirmation
 
-***
+---
 
 # Folder Structure
 
@@ -54,7 +54,7 @@ src/
 └── styles.css
 ```
 
-***
+---
 
 # Types
 
@@ -65,13 +65,12 @@ export interface Product {
   price: number;
 }
 
-export interface CartItem
-  extends Product {
+export interface CartItem extends Product {
   quantity: number;
 }
 ```
 
-***
+---
 
 # Mock Products
 
@@ -95,11 +94,11 @@ export const products = [
 ];
 ```
 
-***
+---
 
 # Cart Context
 
-```tsx
+```js
 import {
   createContext,
   useContext,
@@ -201,138 +200,29 @@ export const useCart =
     );
 ```
 
-***
+---
 
 # Product List
 
-```tsx
-import { products }
-from "../data/products";
+```js
+import { products } from "../data/products";
 
-import { useCart }
-from "../context/CartContext";
+import { useCart } from "../context/CartContext";
 
 export default function ProductList() {
-  const {
-    addToCart,
-  } = useCart();
+  const { addToCart } = useCart();
 
   return (
     <div>
-      <h2>
-        Products
-      </h2>
+      <h2>Products</h2>
 
-      {products.map(
-        product => (
-          <div
-            key={
-              product.id
-            }
-            className="card"
-          >
-            <h3>
-              {product.name}
-            </h3>
+      {products.map((product) => (
+        <div key={product.id} className="card">
+          <h3>{product.name}</h3>
 
-            <p>
-              ₹{
-                product.price
-              }
-            </p>
+          <p>₹{product.price}</p>
 
-            <button
-              onClick={() =>
-                addToCart(
-                  product
-                )
-              }
-            >
-              Add To Cart
-            </button>
-          </div>
-        )
-      )}
-    </div>
-  );
-}
-```
-
-***
-
-# Cart Component
-
-```tsx
-import { useCart }
-from "../context/CartContext";
-
-export default function Cart() {
-  const {
-    cart,
-    removeItem,
-    updateQuantity,
-  } = useCart();
-
-  return (
-    <div>
-      <h2>
-        Shopping Cart
-      </h2>
-
-      {cart.map(item => (
-        <div
-          key={item.id}
-          className="cart-row"
-        >
-          <span>
-            {item.name}
-          </span>
-
-          <button
-            onClick={() =>
-              updateQuantity(
-                item.id,
-                item.quantity -
-                  1
-              )
-            }
-          >
-            -
-          </button>
-
-          <span>
-            {
-              item.quantity
-            }
-          </span>
-
-          <button
-            onClick={() =>
-              updateQuantity(
-                item.id,
-                item.quantity +
-                  1
-              )
-            }
-          >
-            +
-          </button>
-
-          <span>
-            ₹
-            {item.price *
-              item.quantity}
-          </span>
-
-          <button
-            onClick={() =>
-              removeItem(
-                item.id
-              )
-            }
-          >
-            Remove
-          </button>
+          <button onClick={() => addToCart(product)}>Add To Cart</button>
         </div>
       ))}
     </div>
@@ -340,11 +230,49 @@ export default function Cart() {
 }
 ```
 
-***
+---
+
+# Cart Component
+
+```js
+import { useCart } from "../context/CartContext";
+
+export default function Cart() {
+  const { cart, removeItem, updateQuantity } = useCart();
+
+  return (
+    <div>
+      <h2>Shopping Cart</h2>
+
+      {cart.map((item) => (
+        <div key={item.id} className="cart-row">
+          <span>{item.name}</span>
+
+          <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>
+            -
+          </button>
+
+          <span>{item.quantity}</span>
+
+          <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>
+            +
+          </button>
+
+          <span>₹{item.price * item.quantity}</span>
+
+          <button onClick={() => removeItem(item.id)}>Remove</button>
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+---
 
 # Checkout Component
 
-```tsx
+```js
 import { useCart }
 from "../context/CartContext";
 
@@ -426,57 +354,41 @@ export default function Checkout({
 }
 ```
 
-***
+---
 
 # Order Success
 
-```tsx
+```js
 export default function OrderSuccess() {
   return (
     <div>
-      <h2>
-        ✅ Order Placed
-      </h2>
+      <h2>✅ Order Placed</h2>
 
-      <p>
-        Thank you for
-        shopping.
-      </p>
+      <p>Thank you for shopping.</p>
     </div>
   );
 }
 ```
 
-***
+---
 
 # App.tsx
 
-```tsx
-import {
-  useState,
-} from "react";
+```js
+import { useState } from "react";
 
-import ProductList
-from "./components/ProductList";
+import ProductList from "./components/ProductList";
 
-import Cart
-from "./components/Cart";
+import Cart from "./components/Cart";
 
-import Checkout
-from "./components/Checkout";
+import Checkout from "./components/Checkout";
 
-import OrderSuccess
-from "./components/OrderSuccess";
+import OrderSuccess from "./components/OrderSuccess";
 
-import {
-  CartProvider,
-} from "./context/CartContext";
+import { CartProvider } from "./context/CartContext";
 
 export default function App() {
-  const [
-    orderPlaced,
-    setOrderPlaced,
-  ] = useState(false);
+  const [orderPlaced, setOrderPlaced] = useState(false);
 
   return (
     <CartProvider>
@@ -486,13 +398,7 @@ export default function App() {
         <Cart />
 
         {!orderPlaced ? (
-          <Checkout
-            onCheckout={() =>
-              setOrderPlaced(
-                true
-              )
-            }
-          />
+          <Checkout onCheckout={() => setOrderPlaced(true)} />
         ) : (
           <OrderSuccess />
         )}
@@ -502,7 +408,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # Interview Discussion
 
@@ -565,18 +471,18 @@ Order Service
 Confirmation
 ```
 
-This implementation covers the exact behaviours typically expected in a React machine-coding round: add-to-cart, quantity management, total calculations, cart review, checkout, and order confirmation. [\[linkedin.com\]](https://www.linkedin.com/posts/ranjna-devi-7a69a6137_machine-coding-round-shopping-cart-add-activity-7445856550293979136-U9jK), [\[youtube.com\]](https://www.youtube.com/watch?v=r9v9nR6QQYE), [\[Writing Go...e written  \| Viva Engage\]](https://engage.cloud.microsoft/main/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjk1NzYxOTEwMjEwNTYwMCJ9)
+This implementation covers the exact behaviours typically expected in a React machine-coding round: add-to-cart, quantity management, total calculations, cart review, checkout, and order confirmation. [\[linkedin.com\]](https://www.linkedin.com/posts/ranjna-devi-7a69a6137_machine-coding-round-shopping-cart-add-activity-7445856550293979136-U9jK), [\[youtube.com\]](https://www.youtube.com/watch?v=r9v9nR6QQYE), [\[Writing Go...e written \| Viva Engage\]](https://engage.cloud.microsoft/main/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjk1NzYxOTEwMjEwNTYwMCJ9)
 
 # **Shopping Cart Checkout – senior React code review**
 
 This is a good starting solution for a React machine-coding interview. It covers the basic shopping cart lifecycle:
 
-* Product listing
-* Add and remove products
-* Increase and decrease quantity
-* Subtotal, tax, shipping, and total
-* Checkout and confirmation
-* Shared cart state through Context API
+- Product listing
+- Add and remove products
+- Increase and decrease quantity
+- Subtotal, tax, shipping, and total
+- Checkout and confirmation
+- Shared cart state through Context API
 
 However, there are several issues an interviewer may expect a senior developer to identify.
 
@@ -792,11 +698,11 @@ export function useCart() {
 
 **Why useReducer here?**
 
-* Cart operations are centralized.
-* Each operation is represented by an explicit action.
-* State transitions are predictable.
-* Reducer logic can be unit tested independently.
-* Adding coupon, inventory, or bulk-update actions is easier.
+- Cart operations are centralized.
+- Each operation is represented by an explicit action.
+- State transitions are predictable.
+- Reducer logic can be unit tested independently.
+- Adding coupon, inventory, or bulk-update actions is easier.
 
 One nuance: `useMemo` stabilizes the context value while the cart is unchanged, but consumers of the combined context still rerender when the cart changes. Separate contexts or selector subscriptions are needed for finer-grained updates.
 
@@ -823,7 +729,7 @@ For example:
 const product = {
   id: 1,
   name: "Laptop",
-  price: 8000000 // ₹80,000 in paise
+  price: 8000000, // ₹80,000 in paise
 };
 ```
 
@@ -837,12 +743,10 @@ interface CartTotals {
   total: number;
 }
 
-function calculateCartTotals(
-  cart: CartItem[]
-): CartTotals {
+function calculateCartTotals(cart: CartItem[]): CartTotals {
   const subtotal = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
-    0
+    0,
   );
 
   // Illustrative rate only. Real tax rules are configurable.
@@ -855,15 +759,13 @@ function calculateCartTotals(
   const shippingCharge = 50000;
 
   const shipping =
-    subtotal === 0 || subtotal > freeShippingThreshold
-      ? 0
-      : shippingCharge;
+    subtotal === 0 || subtotal > freeShippingThreshold ? 0 : shippingCharge;
 
   return {
     subtotal,
     tax,
     shipping,
-    total: subtotal + tax + shipping
+    total: subtotal + tax + shipping,
   };
 }
 ```
@@ -874,7 +776,7 @@ Format amounts for display:
 const formatINR = (amountInPaise: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "INR"
+    currency: "INR",
   }).format(amountInPaise / 100);
 ```
 
@@ -1014,7 +916,7 @@ These are useful machine-coding follow-up questions.
 Your current implementation identifies an item using:
 
 ```typescript
-item.id === product.id
+item.id === product.id;
 ```
 
 This is sufficient when a product can have only one configuration.
@@ -1052,7 +954,7 @@ function loadCart(): CartItem[] {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
 
-    return stored ? JSON.parse(stored) as CartItem[] : [];
+    return stored ? (JSON.parse(stored) as CartItem[]) : [];
   } catch {
     return [];
   }
@@ -1062,23 +964,16 @@ function loadCart(): CartItem[] {
 Initialize the reducer with the restored cart:
 
 ```typescript
-const [state, dispatch] = useReducer(
-  cartReducer,
-  undefined,
-  () => ({
-    items: loadCart()
-  })
-);
+const [state, dispatch] = useReducer(cartReducer, undefined, () => ({
+  items: loadCart(),
+}));
 ```
 
 Persist changes:
 
 ```typescript
 useEffect(() => {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(state.items)
-  );
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
 }, [state.items]);
 ```
 

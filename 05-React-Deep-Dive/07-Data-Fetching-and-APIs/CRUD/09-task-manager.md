@@ -2,11 +2,11 @@ Here is the complete, production-structured **Full-Stack Task Manager Applicatio
 
 ### Implemented Architecture & Features
 
-* **Authentication & Profile Management (FR-1):** Sign up, Sign in, JWT session persistence, avatar URL & display name updates, and password changes.
-* **Task CRUD & Views (FR-2 & FR-3):** Full Create/Read/Update/Delete with confirmation modal, **List View** (paginated for large datasets per NFR-1), **Kanban Board View** with HTML5 & keyboard-accessible status transitions across columns, and **Project/Folder** isolation.
-* **Search, Multi-Attribute Filters & Sorting (FR-4):** Live search, simultaneous filtering by priority, due window, tag, and project, plus ascending/descending sorting by Due Date, Created Date, or Priority.
-* **Metrics Dashboard & Alerts (FR-5 & FR-6):** Live KPI cards (Active, Overdue, Completed), visual completion progress bar, real-time Toast notifications (`aria-live`), and red visual deadline alerts for tasks expiring within 24 hours.
-* **NFR Engineering:** Optimistic Redux UI updates (`<100ms` perceived latency with rollback on error), Light/Dark theme persistence via Context + CSS variables, `React.memo` / `useMemo` / `useCallback`, React Error Boundary, strict TypeScript interfaces, and `localStorage` offline fallback cache.
+- **Authentication & Profile Management (FR-1):** Sign up, Sign in, JWT session persistence, avatar URL & display name updates, and password changes.
+- **Task CRUD & Views (FR-2 & FR-3):** Full Create/Read/Update/Delete with confirmation modal, **List View** (paginated for large datasets per NFR-1), **Kanban Board View** with HTML5 & keyboard-accessible status transitions across columns, and **Project/Folder** isolation.
+- **Search, Multi-Attribute Filters & Sorting (FR-4):** Live search, simultaneous filtering by priority, due window, tag, and project, plus ascending/descending sorting by Due Date, Created Date, or Priority.
+- **Metrics Dashboard & Alerts (FR-5 & FR-6):** Live KPI cards (Active, Overdue, Completed), visual completion progress bar, real-time Toast notifications (`aria-live`), and red visual deadline alerts for tasks expiring within 24 hours.
+- **NFR Engineering:** Optimistic Redux UI updates (`<100ms` perceived latency with rollback on error), Light/Dark theme persistence via Context + CSS variables, `React.memo` / `useMemo` / `useCallback`, React Error Boundary, strict TypeScript interfaces, and `localStorage` offline fallback cache.
 
 ---
 
@@ -64,21 +64,20 @@ task-manager/
     "jsonwebtoken": "^9.0.2"
   }
 }
-
 ```
 
 #### 2. `backend/server.js`
 
 ```javascript
-import express from 'express';
-import cors from 'cors';
-import crypto from 'crypto';
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
+import express from "express";
+import cors from "cors";
+import crypto from "crypto";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 const app = express();
 const PORT = 5000;
-const JWT_SECRET = process.env.JWT_SECRET || 'prod-task-manager-secret-2026';
+const JWT_SECRET = process.env.JWT_SECRET || "prod-task-manager-secret-2026";
 
 app.use(cors());
 app.use(express.json());
@@ -86,55 +85,56 @@ app.use(express.json());
 // In-memory store (replace with PostgreSQL/MongoDB models in deployment)
 const users = [
   {
-    id: 'u-demo',
-    name: 'Aarav Kulkarni',
-    email: 'demo@taskflow.io',
-    passwordHash: bcrypt.hashSync('Demo@1234', 10),
-    avatar: '',
+    id: "u-demo",
+    name: "Aarav Kulkarni",
+    email: "demo@taskflow.io",
+    passwordHash: bcrypt.hashSync("Demo@1234", 10),
+    avatar: "",
   },
 ];
 
 let projects = [
-  { id: 'p-1', userId: 'u-demo', name: 'Platform Migration' },
-  { id: 'p-2', userId: 'u-demo', name: 'Q4 Design System' },
+  { id: "p-1", userId: "u-demo", name: "Platform Migration" },
+  { id: "p-2", userId: "u-demo", name: "Q4 Design System" },
 ];
 
 const now = Date.now();
 let tasks = [
   {
-    id: 't-1',
-    userId: 'u-demo',
-    projectId: 'p-1',
-    title: 'Configure JWT refresh rotation middleware',
-    description: 'Enforce strict token expiration and sliding session renewal.',
+    id: "t-1",
+    userId: "u-demo",
+    projectId: "p-1",
+    title: "Configure JWT refresh rotation middleware",
+    description: "Enforce strict token expiration and sliding session renewal.",
     dueDate: new Date(now + 6 * 3600 * 1000).toISOString(), // Expiring soon (<24h)
-    priority: 'High',
-    status: 'In Progress',
-    tags: ['Security', 'Backend'],
+    priority: "High",
+    status: "In Progress",
+    tags: ["Security", "Backend"],
     createdAt: new Date(now - 86400 * 1000 * 2).toISOString(),
   },
   {
-    id: 't-2',
-    userId: 'u-demo',
-    projectId: 'p-2',
-    title: 'Audit WCAG 2.2 keyboard focus rings',
-    description: 'Verify Kanban cards and modal traps operate cleanly without pointer devices.',
+    id: "t-2",
+    userId: "u-demo",
+    projectId: "p-2",
+    title: "Audit WCAG 2.2 keyboard focus rings",
+    description:
+      "Verify Kanban cards and modal traps operate cleanly without pointer devices.",
     dueDate: new Date(now + 48 * 3600 * 1000).toISOString(),
-    priority: 'Medium',
-    status: 'To Do',
-    tags: ['a11y', 'UI'],
+    priority: "Medium",
+    status: "To Do",
+    tags: ["a11y", "UI"],
     createdAt: new Date(now - 86400 * 1000).toISOString(),
   },
   {
-    id: 't-3',
-    userId: 'u-demo',
-    projectId: 'p-1',
-    title: 'Benchmark Redux selector memoization on 500 tasks',
-    description: 'Confirm render time remains under 16ms per frame.',
+    id: "t-3",
+    userId: "u-demo",
+    projectId: "p-1",
+    title: "Benchmark Redux selector memoization on 500 tasks",
+    description: "Confirm render time remains under 16ms per frame.",
     dueDate: new Date(now - 12 * 3600 * 1000).toISOString(), // Overdue
-    priority: 'High',
-    status: 'Completed',
-    tags: ['Performance'],
+    priority: "High",
+    status: "Completed",
+    tags: ["Performance"],
     createdAt: new Date(now - 86400 * 1000 * 4).toISOString(),
   },
 ];
@@ -142,28 +142,34 @@ let tasks = [
 // Auth Middleware
 const authenticate = (req, res, next) => {
   const header = req.headers.authorization;
-  if (!header?.startsWith('Bearer ')) {
-    return res.status(401).json({ message: 'Missing or invalid authorization token.' });
+  if (!header?.startsWith("Bearer ")) {
+    return res
+      .status(401)
+      .json({ message: "Missing or invalid authorization token." });
   }
   try {
     const decoded = jwt.verify(header.slice(7), JWT_SECRET);
     req.userId = decoded.userId;
     next();
   } catch {
-    res.status(401).json({ message: 'Session expired. Please sign in again.' });
+    res.status(401).json({ message: "Session expired. Please sign in again." });
   }
 };
 
 const sanitizeUser = ({ passwordHash, ...safe }) => safe;
 
 // --- AUTH & PROFILE ROUTES (FR-1) ---
-app.post('/api/auth/register', async (req, res) => {
+app.post("/api/auth/register", async (req, res) => {
   const { name, email, password } = req.body;
   if (!name?.trim() || !email?.trim() || (password?.length || 0) < 6) {
-    return res.status(400).json({ message: 'Name, valid email, and password (min 6 chars) required.' });
+    return res
+      .status(400)
+      .json({
+        message: "Name, valid email, and password (min 6 chars) required.",
+      });
   }
   if (users.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
-    return res.status(409).json({ message: 'Email is already registered.' });
+    return res.status(409).json({ message: "Email is already registered." });
   }
 
   const user = {
@@ -171,35 +177,39 @@ app.post('/api/auth/register', async (req, res) => {
     name: name.trim(),
     email: email.trim().toLowerCase(),
     passwordHash: await bcrypt.hash(password, 10),
-    avatar: '',
+    avatar: "",
   };
   users.push(user);
-  projects.push({ id: crypto.randomUUID(), userId: user.id, name: 'General' });
+  projects.push({ id: crypto.randomUUID(), userId: user.id, name: "General" });
 
-  const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
+  const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: "7d" });
   res.status(201).json({ token, user: sanitizeUser(user) });
 });
 
-app.post('/api/auth/login', async (req, res) => {
+app.post("/api/auth/login", async (req, res) => {
   const { email, password } = req.body;
-  const user = users.find((u) => u.email.toLowerCase() === email?.toLowerCase());
-  if (!user || !(await bcrypt.compare(password || '', user.passwordHash))) {
-    return res.status(401).json({ message: 'Invalid email or password.' });
+  const user = users.find(
+    (u) => u.email.toLowerCase() === email?.toLowerCase(),
+  );
+  if (!user || !(await bcrypt.compare(password || "", user.passwordHash))) {
+    return res.status(401).json({ message: "Invalid email or password." });
   }
-  const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
+  const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: "7d" });
   res.json({ token, user: sanitizeUser(user) });
 });
 
-app.put('/api/auth/profile', authenticate, async (req, res) => {
+app.put("/api/auth/profile", authenticate, async (req, res) => {
   const user = users.find((u) => u.id === req.userId);
-  if (!user) return res.status(404).json({ message: 'User not found.' });
+  if (!user) return res.status(404).json({ message: "User not found." });
 
   const { name, avatar, newPassword } = req.body;
   if (name?.trim()) user.name = name.trim();
   if (avatar !== undefined) user.avatar = avatar.trim();
   if (newPassword) {
     if (newPassword.length < 6) {
-      return res.status(400).json({ message: 'New password must be at least 6 characters.' });
+      return res
+        .status(400)
+        .json({ message: "New password must be at least 6 characters." });
     }
     user.passwordHash = await bcrypt.hash(newPassword, 10);
   }
@@ -207,33 +217,49 @@ app.put('/api/auth/profile', authenticate, async (req, res) => {
 });
 
 // --- PROJECT ROUTES (FR-3) ---
-app.get('/api/projects', authenticate, (req, res) => {
+app.get("/api/projects", authenticate, (req, res) => {
   res.json(projects.filter((p) => p.userId === req.userId));
 });
 
-app.post('/api/projects', authenticate, (req, res) => {
+app.post("/api/projects", authenticate, (req, res) => {
   const { name } = req.body;
-  if (!name?.trim()) return res.status(400).json({ message: 'Project name is required.' });
-  const project = { id: crypto.randomUUID(), userId: req.userId, name: name.trim() };
+  if (!name?.trim())
+    return res.status(400).json({ message: "Project name is required." });
+  const project = {
+    id: crypto.randomUUID(),
+    userId: req.userId,
+    name: name.trim(),
+  };
   projects.push(project);
   res.status(201).json(project);
 });
 
 // --- TASK CRUD ROUTES (FR-2) ---
-app.get('/api/tasks', authenticate, (req, res) => {
+app.get("/api/tasks", authenticate, (req, res) => {
   res.json(tasks.filter((t) => t.userId === req.userId));
 });
 
-app.post('/api/tasks', authenticate, (req, res) => {
-  const { title, description = '', dueDate, priority = 'Medium', status = 'To Do', tags = [], projectId } = req.body;
+app.post("/api/tasks", authenticate, (req, res) => {
+  const {
+    title,
+    description = "",
+    dueDate,
+    priority = "Medium",
+    status = "To Do",
+    tags = [],
+    projectId,
+  } = req.body;
   if (!title?.trim() || title.trim().length > 120) {
-    return res.status(400).json({ message: 'Title is required (max 120 characters).' });
+    return res
+      .status(400)
+      .json({ message: "Title is required (max 120 characters)." });
   }
 
   const newTask = {
     id: crypto.randomUUID(),
     userId: req.userId,
-    projectId: projectId || projects.find((p) => p.userId === req.userId)?.id || '',
+    projectId:
+      projectId || projects.find((p) => p.userId === req.userId)?.id || "",
     title: title.trim(),
     description: description.trim(),
     dueDate: dueDate || new Date(Date.now() + 86400 * 1000).toISOString(),
@@ -247,28 +273,41 @@ app.post('/api/tasks', authenticate, (req, res) => {
   res.status(201).json(newTask);
 });
 
-app.put('/api/tasks/:id', authenticate, (req, res) => {
-  const idx = tasks.findIndex((t) => t.id === req.params.id && t.userId === req.userId);
-  if (idx === -1) return res.status(404).json({ message: 'Task not found.' });
+app.put("/api/tasks/:id", authenticate, (req, res) => {
+  const idx = tasks.findIndex(
+    (t) => t.id === req.params.id && t.userId === req.userId,
+  );
+  if (idx === -1) return res.status(404).json({ message: "Task not found." });
 
-  if (req.body.title !== undefined && (!req.body.title.trim() || req.body.title.length > 120)) {
-    return res.status(400).json({ message: 'Title must be 1–120 characters.' });
+  if (
+    req.body.title !== undefined &&
+    (!req.body.title.trim() || req.body.title.length > 120)
+  ) {
+    return res.status(400).json({ message: "Title must be 1–120 characters." });
   }
 
-  tasks[idx] = { ...tasks[idx], ...req.body, id: req.params.id, userId: req.userId };
+  tasks[idx] = {
+    ...tasks[idx],
+    ...req.body,
+    id: req.params.id,
+    userId: req.userId,
+  };
   res.json(tasks[idx]);
 });
 
-app.delete('/api/tasks/:id', authenticate, (req, res) => {
-  const exists = tasks.some((t) => t.id === req.params.id && t.userId === req.userId);
-  if (!exists) return res.status(404).json({ message: 'Task not found.' });
+app.delete("/api/tasks/:id", authenticate, (req, res) => {
+  const exists = tasks.some(
+    (t) => t.id === req.params.id && t.userId === req.userId,
+  );
+  if (!exists) return res.status(404).json({ message: "Task not found." });
 
   tasks = tasks.filter((t) => t.id !== req.params.id);
   res.json({ id: req.params.id });
 });
 
-app.listen(PORT, () => console.log(`TaskFlow API running at http://localhost:${PORT}`));
-
+app.listen(PORT, () =>
+  console.log(`TaskFlow API running at http://localhost:${PORT}`),
+);
 ```
 
 ---
@@ -301,17 +340,16 @@ app.listen(PORT, () => console.log(`TaskFlow API running at http://localhost:${P
     "vite": "^6.0.0"
   }
 }
-
 ```
 
 #### 2. Strict TypeScript Types (`src/types/index.ts`)
 
 ```typescript
-export type Priority = 'Low' | 'Medium' | 'High';
-export type TaskStatus = 'To Do' | 'In Progress' | 'Completed';
-export type SortField = 'dueDate' | 'createdAt' | 'priority';
-export type SortOrder = 'asc' | 'desc';
-export type ViewMode = 'list' | 'kanban';
+export type Priority = "Low" | "Medium" | "High";
+export type TaskStatus = "To Do" | "In Progress" | "Completed";
+export type SortField = "dueDate" | "createdAt" | "priority";
+export type SortOrder = "asc" | "desc";
+export type ViewMode = "list" | "kanban";
 
 export interface User {
   id: string;
@@ -341,25 +379,24 @@ export interface Task {
 
 export interface TaskFilters {
   search: string;
-  priority: Priority | 'All';
-  dueWindow: 'All' | 'Overdue' | 'DueSoon' | 'Upcoming';
+  priority: Priority | "All";
+  dueWindow: "All" | "Overdue" | "DueSoon" | "Upcoming";
   tag: string;
-  projectId: string | 'All';
+  projectId: string | "All";
   sortField: SortField;
   sortOrder: SortOrder;
 }
 
 export interface ToastMessage {
   id: string;
-  type: 'success' | 'error' | 'info';
+  type: "success" | "error" | "info";
   text: string;
 }
-
 ```
 
 #### 3. Theme Context (`src/context/ThemeContext.tsx`)
 
-```tsx
+```js
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 type Theme = 'light' | 'dark';
@@ -414,10 +451,10 @@ export const useTheme = () => useContext(ThemeContext);
 
 ```typescript
 // src/store/authSlice.ts
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { User } from '../types';
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { User } from "../types";
 
-const API = 'http://localhost:5000/api/auth';
+const API = "http://localhost:5000/api/auth";
 
 interface AuthState {
   user: User | null;
@@ -427,51 +464,54 @@ interface AuthState {
 }
 
 const initialState: AuthState = {
-  user: JSON.parse(localStorage.getItem('taskflow_user') || 'null'),
-  token: localStorage.getItem('taskflow_token'),
+  user: JSON.parse(localStorage.getItem("taskflow_user") || "null"),
+  token: localStorage.getItem("taskflow_token"),
   loading: false,
   error: null,
 };
 
 export const loginUser = createAsyncThunk(
-  'auth/login',
+  "auth/login",
   async (creds: { email: string; password: string }, { rejectWithValue }) => {
     const res = await fetch(`${API}/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(creds),
     });
     const data = await res.json();
     if (!res.ok) return rejectWithValue(data.message);
     return data as { token: string; user: User };
-  }
+  },
 );
 
 export const registerUser = createAsyncThunk(
-  'auth/register',
-  async (payload: { name: string; email: string; password: string }, { rejectWithValue }) => {
+  "auth/register",
+  async (
+    payload: { name: string; email: string; password: string },
+    { rejectWithValue },
+  ) => {
     const res = await fetch(`${API}/register`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
     const data = await res.json();
     if (!res.ok) return rejectWithValue(data.message);
     return data as { token: string; user: User };
-  }
+  },
 );
 
 export const updateProfile = createAsyncThunk(
-  'auth/updateProfile',
+  "auth/updateProfile",
   async (
     payload: { name: string; avatar: string; newPassword?: string },
-    { getState, rejectWithValue }
+    { getState, rejectWithValue },
   ) => {
     const token = (getState() as { auth: AuthState }).auth.token;
     const res = await fetch(`${API}/profile`, {
-      method: 'PUT',
+      method: "PUT",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(payload),
@@ -479,18 +519,18 @@ export const updateProfile = createAsyncThunk(
     const data = await res.json();
     if (!res.ok) return rejectWithValue(data.message);
     return data.user as User;
-  }
+  },
 );
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     logout: (state) => {
       state.user = null;
       state.token = null;
-      localStorage.removeItem('taskflow_token');
-      localStorage.removeItem('taskflow_user');
+      localStorage.removeItem("taskflow_token");
+      localStorage.removeItem("taskflow_user");
     },
     clearAuthError: (state) => {
       state.error = null;
@@ -498,25 +538,37 @@ const authSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(loginUser.pending, (state) => { state.loading = true; state.error = null; })
+      .addCase(loginUser.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.loading = false;
         state.token = action.payload.token;
         state.user = action.payload.user;
-        localStorage.setItem('taskflow_token', action.payload.token);
-        localStorage.setItem('taskflow_user', JSON.stringify(action.payload.user));
+        localStorage.setItem("taskflow_token", action.payload.token);
+        localStorage.setItem(
+          "taskflow_user",
+          JSON.stringify(action.payload.user),
+        );
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload as string;
       })
-      .addCase(registerUser.pending, (state) => { state.loading = true; state.error = null; })
+      .addCase(registerUser.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
       .addCase(registerUser.fulfilled, (state, action) => {
         state.loading = false;
         state.token = action.payload.token;
         state.user = action.payload.user;
-        localStorage.setItem('taskflow_token', action.payload.token);
-        localStorage.setItem('taskflow_user', JSON.stringify(action.payload.user));
+        localStorage.setItem("taskflow_token", action.payload.token);
+        localStorage.setItem(
+          "taskflow_user",
+          JSON.stringify(action.payload.user),
+        );
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.loading = false;
@@ -524,23 +576,27 @@ const authSlice = createSlice({
       })
       .addCase(updateProfile.fulfilled, (state, action) => {
         state.user = action.payload;
-        localStorage.setItem('taskflow_user', JSON.stringify(action.payload));
+        localStorage.setItem("taskflow_user", JSON.stringify(action.payload));
       });
   },
 });
 
 export const { logout, clearAuthError } = authSlice.actions;
 export default authSlice.reducer;
-
 ```
 
 ```typescript
 // src/store/tasksSlice.ts
-import { createSlice, createAsyncThunk, createSelector, PayloadAction } from '@reduxjs/toolkit';
-import { Task, Project, TaskFilters, ToastMessage, Priority } from '../types';
+import {
+  createSlice,
+  createAsyncThunk,
+  createSelector,
+  PayloadAction,
+} from "@reduxjs/toolkit";
+import { Task, Project, TaskFilters, ToastMessage, Priority } from "../types";
 
-const API = 'http://localhost:5000/api';
-const CACHE_KEY = 'taskflow_offline_tasks';
+const API = "http://localhost:5000/api";
+const CACHE_KEY = "taskflow_offline_tasks";
 
 interface TasksState {
   items: Task[];
@@ -552,18 +608,18 @@ interface TasksState {
 }
 
 const initialState: TasksState = {
-  items: JSON.parse(localStorage.getItem(CACHE_KEY) || '[]'),
+  items: JSON.parse(localStorage.getItem(CACHE_KEY) || "[]"),
   projects: [],
   loading: false,
   isOffline: false,
   filters: {
-    search: '',
-    priority: 'All',
-    dueWindow: 'All',
-    tag: 'All',
-    projectId: 'All',
-    sortField: 'dueDate',
-    sortOrder: 'asc',
+    search: "",
+    priority: "All",
+    dueWindow: "All",
+    tag: "All",
+    projectId: "All",
+    sortField: "dueDate",
+    sortOrder: "asc",
   },
   toasts: [],
 };
@@ -571,13 +627,13 @@ const initialState: TasksState = {
 const getHeaders = (getState: () => unknown) => {
   const token = (getState() as { auth: { token: string | null } }).auth.token;
   return {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
     Authorization: `Bearer ${token}`,
   };
 };
 
 export const fetchBoardData = createAsyncThunk(
-  'tasks/fetchAll',
+  "tasks/fetchAll",
   async (_, { getState, rejectWithValue }) => {
     try {
       const headers = getHeaders(getState);
@@ -585,73 +641,79 @@ export const fetchBoardData = createAsyncThunk(
         fetch(`${API}/tasks`, { headers }),
         fetch(`${API}/projects`, { headers }),
       ]);
-      if (!tasksRes.ok || !projectsRes.ok) throw new Error('Network error');
+      if (!tasksRes.ok || !projectsRes.ok) throw new Error("Network error");
       const tasks: Task[] = await tasksRes.json();
       const projects: Project[] = await projectsRes.json();
       localStorage.setItem(CACHE_KEY, JSON.stringify(tasks));
       return { tasks, projects };
     } catch {
-      return rejectWithValue('Offline mode active: displaying cached tasks.');
+      return rejectWithValue("Offline mode active: displaying cached tasks.");
     }
-  }
+  },
 );
 
 export const createProject = createAsyncThunk(
-  'tasks/createProject',
+  "tasks/createProject",
   async (name: string, { getState }) => {
     const res = await fetch(`${API}/projects`, {
-      method: 'POST',
+      method: "POST",
       headers: getHeaders(getState),
       body: JSON.stringify({ name }),
     });
     return (await res.json()) as Project;
-  }
+  },
 );
 
 export const createTask = createAsyncThunk(
-  'tasks/create',
-  async (payload: Omit<Task, 'id' | 'userId' | 'createdAt'>, { getState }) => {
+  "tasks/create",
+  async (payload: Omit<Task, "id" | "userId" | "createdAt">, { getState }) => {
     const res = await fetch(`${API}/tasks`, {
-      method: 'POST',
+      method: "POST",
       headers: getHeaders(getState),
       body: JSON.stringify(payload),
     });
     return (await res.json()) as Task;
-  }
+  },
 );
 
 export const updateTask = createAsyncThunk(
-  'tasks/update',
-  async ({ id, updates }: { id: string; updates: Partial<Task> }, { getState }) => {
+  "tasks/update",
+  async (
+    { id, updates }: { id: string; updates: Partial<Task> },
+    { getState },
+  ) => {
     const res = await fetch(`${API}/tasks/${id}`, {
-      method: 'PUT',
+      method: "PUT",
       headers: getHeaders(getState),
       body: JSON.stringify(updates),
     });
     return (await res.json()) as Task;
-  }
+  },
 );
 
 export const deleteTask = createAsyncThunk(
-  'tasks/delete',
+  "tasks/delete",
   async (id: string, { getState }) => {
     await fetch(`${API}/tasks/${id}`, {
-      method: 'DELETE',
+      method: "DELETE",
       headers: getHeaders(getState),
     });
     return id;
-  }
+  },
 );
 
 const tasksSlice = createSlice({
-  name: 'tasks',
+  name: "tasks",
   initialState,
   reducers: {
     setFilters: (state, action: PayloadAction<Partial<TaskFilters>>) => {
       state.filters = { ...state.filters, ...action.payload };
     },
     // NFR-1: Optimistic <100ms UI updates before network completion
-    optimisticUpdateTask: (state, action: PayloadAction<{ id: string; updates: Partial<Task> }>) => {
+    optimisticUpdateTask: (
+      state,
+      action: PayloadAction<{ id: string; updates: Partial<Task> }>,
+    ) => {
       const target = state.items.find((t) => t.id === action.payload.id);
       if (target) Object.assign(target, action.payload.updates);
       localStorage.setItem(CACHE_KEY, JSON.stringify(state.items));
@@ -660,7 +722,7 @@ const tasksSlice = createSlice({
       state.items = state.items.filter((t) => t.id !== action.payload);
       localStorage.setItem(CACHE_KEY, JSON.stringify(state.items));
     },
-    pushToast: (state, action: PayloadAction<Omit<ToastMessage, 'id'>>) => {
+    pushToast: (state, action: PayloadAction<Omit<ToastMessage, "id">>) => {
       state.toasts.push({ id: crypto.randomUUID(), ...action.payload });
     },
     dismissToast: (state, action: PayloadAction<string>) => {
@@ -669,7 +731,9 @@ const tasksSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchBoardData.pending, (state) => { state.loading = true; })
+      .addCase(fetchBoardData.pending, (state) => {
+        state.loading = true;
+      })
       .addCase(fetchBoardData.fulfilled, (state, action) => {
         state.loading = false;
         state.isOffline = false;
@@ -682,12 +746,20 @@ const tasksSlice = createSlice({
       })
       .addCase(createProject.fulfilled, (state, action) => {
         state.projects.push(action.payload);
-        state.toasts.push({ id: crypto.randomUUID(), type: 'success', text: `Project "${action.payload.name}" created` });
+        state.toasts.push({
+          id: crypto.randomUUID(),
+          type: "success",
+          text: `Project "${action.payload.name}" created`,
+        });
       })
       .addCase(createTask.fulfilled, (state, action) => {
         state.items.unshift(action.payload);
         localStorage.setItem(CACHE_KEY, JSON.stringify(state.items));
-        state.toasts.push({ id: crypto.randomUUID(), type: 'success', text: 'Task created' });
+        state.toasts.push({
+          id: crypto.randomUUID(),
+          type: "success",
+          text: "Task created",
+        });
       })
       .addCase(updateTask.fulfilled, (state, action) => {
         const idx = state.items.findIndex((t) => t.id === action.payload.id);
@@ -697,7 +769,11 @@ const tasksSlice = createSlice({
       .addCase(deleteTask.fulfilled, (state, action) => {
         state.items = state.items.filter((t) => t.id !== action.payload);
         localStorage.setItem(CACHE_KEY, JSON.stringify(state.items));
-        state.toasts.push({ id: crypto.randomUUID(), type: 'info', text: 'Task deleted' });
+        state.toasts.push({
+          id: crypto.randomUUID(),
+          type: "info",
+          text: "Task deleted",
+        });
       });
   },
 });
@@ -711,52 +787,77 @@ export const {
 } = tasksSlice.actions;
 
 // NFR-1: Memoized Selector for Search, Multi-Attribute Filter & Sorting
-const PRIORITY_WEIGHT: Record<Priority, number> = { High: 3, Medium: 2, Low: 1 };
+const PRIORITY_WEIGHT: Record<Priority, number> = {
+  High: 3,
+  Medium: 2,
+  Low: 1,
+};
 
 export const selectFilteredSortedTasks = createSelector(
-  [(state: { tasks: TasksState }) => state.tasks.items, (state: { tasks: TasksState }) => state.tasks.filters],
+  [
+    (state: { tasks: TasksState }) => state.tasks.items,
+    (state: { tasks: TasksState }) => state.tasks.filters,
+  ],
   (items, filters) => {
     const now = Date.now();
     const q = filters.search.toLowerCase().trim();
 
     const filtered = items.filter((t) => {
-      if (q && !t.title.toLowerCase().includes(q) && !t.description.toLowerCase().includes(q)) return false;
-      if (filters.priority !== 'All' && t.priority !== filters.priority) return false;
-      if (filters.projectId !== 'All' && t.projectId !== filters.projectId) return false;
-      if (filters.tag !== 'All' && !t.tags.includes(filters.tag)) return false;
+      if (
+        q &&
+        !t.title.toLowerCase().includes(q) &&
+        !t.description.toLowerCase().includes(q)
+      )
+        return false;
+      if (filters.priority !== "All" && t.priority !== filters.priority)
+        return false;
+      if (filters.projectId !== "All" && t.projectId !== filters.projectId)
+        return false;
+      if (filters.tag !== "All" && !t.tags.includes(filters.tag)) return false;
 
-      if (filters.dueWindow !== 'All') {
+      if (filters.dueWindow !== "All") {
         const dueMs = new Date(t.dueDate).getTime();
-        if (filters.dueWindow === 'Overdue' && !(dueMs < now && t.status !== 'Completed')) return false;
-        if (filters.dueWindow === 'DueSoon' && !(dueMs >= now && dueMs - now <= 86400 * 1000 && t.status !== 'Completed')) return false;
-        if (filters.dueWindow === 'Upcoming' && !(dueMs > now)) return false;
+        if (
+          filters.dueWindow === "Overdue" &&
+          !(dueMs < now && t.status !== "Completed")
+        )
+          return false;
+        if (
+          filters.dueWindow === "DueSoon" &&
+          !(
+            dueMs >= now &&
+            dueMs - now <= 86400 * 1000 &&
+            t.status !== "Completed"
+          )
+        )
+          return false;
+        if (filters.dueWindow === "Upcoming" && !(dueMs > now)) return false;
       }
       return true;
     });
 
     return [...filtered].sort((a, b) => {
       let cmp = 0;
-      if (filters.sortField === 'dueDate') {
+      if (filters.sortField === "dueDate") {
         cmp = new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
-      } else if (filters.sortField === 'createdAt') {
+      } else if (filters.sortField === "createdAt") {
         cmp = new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
-      } else if (filters.sortField === 'priority') {
+      } else if (filters.sortField === "priority") {
         cmp = PRIORITY_WEIGHT[a.priority] - PRIORITY_WEIGHT[b.priority];
       }
-      return filters.sortOrder === 'asc' ? cmp : -cmp;
+      return filters.sortOrder === "asc" ? cmp : -cmp;
     });
-  }
+  },
 );
 
 export default tasksSlice.reducer;
-
 ```
 
 ```typescript
 // src/store/store.ts
-import { configureStore } from '@reduxjs/toolkit';
-import authReducer from './authSlice';
-import tasksReducer from './tasksSlice';
+import { configureStore } from "@reduxjs/toolkit";
+import authReducer from "./authSlice";
+import tasksReducer from "./tasksSlice";
 
 export const store = configureStore({
   reducer: {
@@ -767,14 +868,13 @@ export const store = configureStore({
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
-
 ```
 
 ---
 
 #### 5. Resilience, Alerts & Auth Components
 
-```tsx
+```js
 // src/components/ErrorBoundary.tsx (NFR-3)
 import React from 'react';
 
@@ -805,7 +905,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
 
 ```
 
-```tsx
+```js
 // src/components/ToastContainer.tsx (FR-6 & NFR-4 ARIA live region)
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -866,7 +966,7 @@ export const ToastContainer: React.FC = () => {
 
 ```
 
-```tsx
+```js
 // src/components/AuthScreen.tsx (FR-1)
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -973,7 +1073,7 @@ export const AuthScreen: React.FC = () => {
 
 #### 6. Dashboard Metrics, Modals & Views
 
-```tsx
+```js
 // src/components/MetricsHeader.tsx (FR-5 & FR-6)
 import React, { useMemo } from 'react';
 import { Task } from '../types';
@@ -1040,7 +1140,7 @@ export const MetricsHeader: React.FC<{ tasks: Task[] }> = React.memo(({ tasks })
 
 ```
 
-```tsx
+```js
 // src/components/TaskFormModal.tsx (FR-2 & NFR-5 Validation)
 import React, { useState, useEffect } from 'react';
 import { Task, Priority, TaskStatus, Project } from '../types';
@@ -1227,7 +1327,7 @@ export const TaskFormModal: React.FC<Props> = ({
 
 ```
 
-```tsx
+```js
 // src/components/ConfirmModal.tsx & src/components/ProfileModal.tsx
 import React, { useState } from 'react';
 import { User } from '../types';
@@ -1293,7 +1393,7 @@ export const ProfileModal: React.FC<{
 
 #### 7. List View (Paginated & Memoized) & Kanban Board View (Drag-and-Drop + Keyboard)
 
-```tsx
+```js
 // src/components/TaskListView.tsx (FR-2 & NFR-1 Pagination for >50 items)
 import React, { useState } from 'react';
 import { Task, TaskStatus } from '../types';
@@ -1406,7 +1506,7 @@ export const TaskListView: React.FC<Props> = React.memo(({ tasks, onStatusChange
 
 ```
 
-```tsx
+```js
 // src/components/KanbanBoardView.tsx (FR-3 Drag-and-Drop + NFR-4 Keyboard Accessibility)
 import React, { useState } from 'react';
 import { Task, TaskStatus } from '../types';
@@ -1543,7 +1643,7 @@ export const KanbanBoardView: React.FC<Props> = React.memo(({ tasks, onStatusCha
 
 #### 8. Main Workspace & Entry Point (`src/App.tsx`)
 
-```tsx
+```js
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { Provider, useDispatch, useSelector } from 'react-redux';
 import { store, RootState, AppDispatch } from './store/store';

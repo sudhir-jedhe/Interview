@@ -12,12 +12,12 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: Adds state to functional components.
    - **Usage**: Use `useState` to declare a state variable and a function to update it.
 
-   ```jsx
-   import React, { useState } from 'react';
-   
+   ```js
+   import React, { useState } from "react";
+
    function Counter() {
-     const [count, setCount] = useState(0);  // Initial state is 0
-     
+     const [count, setCount] = useState(0); // Initial state is 0
+
      return (
        <div>
          <p>Count: {count}</p>
@@ -31,18 +31,18 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: Used to handle **side effects** in functional components (like data fetching, subscriptions, or manually modifying the DOM).
    - **Usage**: The `useEffect` hook runs after the component renders and can clean up side effects on unmount.
 
-   ```jsx
-   import React, { useEffect, useState } from 'react';
-   
+   ```js
+   import React, { useEffect, useState } from "react";
+
    function DataFetcher() {
      const [data, setData] = useState(null);
-   
+
      useEffect(() => {
-       fetch('https://api.example.com/data')
-         .then(response => response.json())
-         .then(data => setData(data));
-     }, []);  // Empty dependency array means this effect runs only once after the first render
-   
+       fetch("https://api.example.com/data")
+         .then((response) => response.json())
+         .then((data) => setData(data));
+     }, []); // Empty dependency array means this effect runs only once after the first render
+
      return <div>{data ? JSON.stringify(data) : "Loading..."}</div>;
    }
    ```
@@ -51,21 +51,21 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: Accesses values in the **Context API** to pass data across the component tree without needing to prop-drill.
    - **Usage**: `useContext` provides a way to consume values that are passed through React's `Context`.
 
-   ```jsx
-   import React, { createContext, useContext, useState } from 'react';
-   
+   ```js
+   import React, { createContext, useContext, useState } from "react";
+
    const UserContext = createContext();
-   
+
    function App() {
-     const [user, setUser] = useState({ name: 'John Doe' });
-     
+     const [user, setUser] = useState({ name: "John Doe" });
+
      return (
        <UserContext.Provider value={user}>
          <Profile />
        </UserContext.Provider>
      );
    }
-   
+
    function Profile() {
      const user = useContext(UserContext);
      return <p>{user.name}</p>;
@@ -76,30 +76,34 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: Used for more complex state logic that involves multiple sub-values or when the next state depends on the previous one.
    - **Usage**: Similar to `useState`, but allows for more sophisticated state management by using a **reducer function** (similar to Redux).
 
-   ```jsx
-   import React, { useReducer } from 'react';
-   
+   ```js
+   import React, { useReducer } from "react";
+
    const initialState = { count: 0 };
-   
+
    function reducer(state, action) {
      switch (action.type) {
-       case 'increment':
+       case "increment":
          return { count: state.count + 1 };
-       case 'decrement':
+       case "decrement":
          return { count: state.count - 1 };
        default:
          throw new Error();
      }
    }
-   
+
    function Counter() {
      const [state, dispatch] = useReducer(reducer, initialState);
-   
+
      return (
        <div>
          <p>Count: {state.count}</p>
-         <button onClick={() => dispatch({ type: 'increment' })}>Increment</button>
-         <button onClick={() => dispatch({ type: 'decrement' })}>Decrement</button>
+         <button onClick={() => dispatch({ type: "increment" })}>
+           Increment
+         </button>
+         <button onClick={() => dispatch({ type: "decrement" })}>
+           Decrement
+         </button>
        </div>
      );
    }
@@ -109,16 +113,16 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: Allows you to **persist values** across renders and provides a way to reference DOM elements or store mutable values.
    - **Usage**: Useful for accessing and manipulating DOM elements directly or keeping track of mutable values without causing re-renders.
 
-   ```jsx
-   import React, { useRef } from 'react';
-   
+   ```js
+   import React, { useRef } from "react";
+
    function FocusInput() {
      const inputRef = useRef();
-   
+
      const focusInput = () => {
        inputRef.current.focus();
      };
-   
+
      return (
        <div>
          <input ref={inputRef} type="text" />
@@ -132,17 +136,17 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: **Memoizes** a value so that it is recomputed only when its dependencies change. This helps optimize performance for expensive calculations.
    - **Usage**: Helps prevent unnecessary recalculations on every render.
 
-   ```jsx
-   import React, { useMemo, useState } from 'react';
-   
+   ```js
+   import React, { useMemo, useState } from "react";
+
    function ExpensiveCalculation({ num }) {
      const [counter, setCounter] = useState(0);
-   
+
      const expensiveResult = useMemo(() => {
        console.log("Calculating...");
        return num * 2;
      }, [num]); // Only recalculates when `num` changes
-   
+
      return (
        <div>
          <p>Result: {expensiveResult}</p>
@@ -156,21 +160,21 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: Returns a **memoized version** of a callback function that only changes when one of its dependencies changes.
    - **Usage**: Used to prevent unnecessary re-renders of child components when passing callbacks as props.
 
-   ```jsx
-   import React, { useCallback, useState } from 'react';
-   
+   ```js
+   import React, { useCallback, useState } from "react";
+
    function Child({ onClick }) {
-     console.log('Child re-rendered');
+     console.log("Child re-rendered");
      return <button onClick={onClick}>Click me</button>;
    }
-   
+
    function Parent() {
      const [count, setCount] = useState(0);
-   
+
      const handleClick = useCallback(() => {
        setCount(count + 1);
      }, [count]); // Memoizes the function until `count` changes
-   
+
      return (
        <div>
          <Child onClick={handleClick} />
@@ -235,15 +239,15 @@ const [state, dispatch] = useReducer(reducer, initialState);
 
 #### **Example: Counter with `useReducer`**
 
-```jsx
-import React, { useReducer } from 'react';
+```js
+import React, { useReducer } from "react";
 
 // Reducer function
 const counterReducer = (state, action) => {
   switch (action.type) {
-    case 'increment':
+    case "increment":
       return { count: state.count + 1 };
-    case 'decrement':
+    case "decrement":
       return { count: state.count - 1 };
     default:
       return state;
@@ -256,8 +260,8 @@ const Counter = () => {
   return (
     <div>
       <h1>{state.count}</h1>
-      <button onClick={() => dispatch({ type: 'increment' })}>Increment</button>
-      <button onClick={() => dispatch({ type: 'decrement' })}>Decrement</button>
+      <button onClick={() => dispatch({ type: "increment" })}>Increment</button>
+      <button onClick={() => dispatch({ type: "decrement" })}>Decrement</button>
     </div>
   );
 };
@@ -298,8 +302,8 @@ useImperativeHandle(ref, () => ({
 
 #### **Example: Using `useImperativeHandle`**
 
-```jsx
-import React, { useState, useImperativeHandle, forwardRef } from 'react';
+```js
+import React, { useState, useImperativeHandle, forwardRef } from "react";
 
 const ChildComponent = forwardRef((props, ref) => {
   const [count, setCount] = useState(0);
@@ -360,21 +364,21 @@ useDebugValue(value, formatter);
 
 #### **Example: Using `useDebugValue`**
 
-```jsx
-import { useState, useEffect, useDebugValue } from 'react';
+```js
+import { useState, useEffect, useDebugValue } from "react";
 
 function useCounter(initialValue) {
   const [count, setCount] = useState(initialValue);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCount(prev => prev + 1);
+      setCount((prev) => prev + 1);
     }, 1000);
 
     return () => clearInterval(interval);
   }, []);
 
-  useDebugValue(count > 10 ? 'High' : 'Low');  // Display "High" or "Low" in DevTools
+  useDebugValue(count > 10 ? "High" : "Low"); // Display "High" or "Low" in DevTools
 
   return count;
 }

@@ -6,24 +6,23 @@ A cleanup function in `useEffect` runs before the component unmounts and **befor
 
 Every asynchronous or external subscription opened in the setup must have a corresponding teardown in the cleanup return.
 
-* **Browser Event Listeners:**
+- **Browser Event Listeners:**
 
-```tsx
+```js
 useEffect(() => {
   function handleResize() {
     setWindowWidth(window.innerWidth);
   }
 
-  window.addEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
   // Mirror cleanup
-  return () => window.removeEventListener('resize', handleResize);
+  return () => window.removeEventListener("resize", handleResize);
 }, []);
-
 ```
 
-* **Timers (`setInterval` / `setTimeout`):**
+- **Timers (`setInterval` / `setTimeout`):**
 
-```tsx
+```js
 useEffect(() => {
   const timerId = setInterval(() => {
     setSeconds((prev) => prev + 1);
@@ -31,12 +30,11 @@ useEffect(() => {
 
   return () => clearInterval(timerId);
 }, []);
-
 ```
 
-* **WebSockets / EventSource Subscriptions:**
+- **WebSockets / EventSource Subscriptions:**
 
-```tsx
+```js
 useEffect(() => {
   const socket = new WebSocket(`wss://api.example.com/chat/${roomId}`);
   socket.onmessage = (event) => setMessages((prev) => [...prev, event.data]);
@@ -45,7 +43,6 @@ useEffect(() => {
     socket.close(); // Cleanly close connection on roomId change or unmount
   };
 }, [roomId]);
-
 ```
 
 ---
@@ -56,7 +53,7 @@ Async promises cannot be cancelled once created in JavaScript. If a component un
 
 **Using `AbortController` (Recommended for `fetch`):**
 
-```tsx
+```js
 useEffect(() => {
   const controller = new AbortController();
 
@@ -82,7 +79,7 @@ useEffect(() => {
 
 **Using an `ignore` Flag (For third-party async libraries):**
 
-```tsx
+```js
 useEffect(() => {
   let ignore = false;
 
@@ -99,7 +96,6 @@ useEffect(() => {
     ignore = true; // Prevents setting stale state if response arrives late
   };
 }, [userId]);
-
 ```
 
 ---
@@ -108,7 +104,7 @@ useEffect(() => {
 
 If your effect interacts with imperative third-party DOM widgets (maps, rich text editors, charts, native `<dialog>` elements), tear down the instance in the cleanup.
 
-```tsx
+```js
 useEffect(() => {
   if (!mapContainerRef.current) return;
 
@@ -118,7 +114,6 @@ useEffect(() => {
     map.destroy(); // Releases WebGL context and removes listeners
   };
 }, [coordinates]);
-
 ```
 
 ---
@@ -127,25 +122,24 @@ useEffect(() => {
 
 If your effect mutates global document attributes (e.g., `document.title`, `document.body.style.overflow` for modals), restore the original values in the cleanup:
 
-```tsx
+```js
 useEffect(() => {
   const originalOverflow = document.body.style.overflow;
-  document.body.style.overflow = 'hidden'; // Lock background scroll for modal
+  document.body.style.overflow = "hidden"; // Lock background scroll for modal
 
   return () => {
     document.body.style.overflow = originalOverflow; // Restore on close
   };
 }, []);
-
 ```
 
 ---
 
 ### 5. Keep Cleanup Functions Pure and Synchronous
 
-* **Do not make the cleanup function `async`:**
+- **Do not make the cleanup function `async`:**
 
-```tsx
+```js
 // ❌ BAD: Returns a Promise instead of a cleanup function
 useEffect(() => {
   return async () => {
@@ -159,10 +153,9 @@ useEffect(() => {
     api.logout(); // Non-blocking sync call or beacon
   };
 }, []);
-
 ```
 
-* **Do not run new side-effects inside cleanup:** The cleanup should only undo what was set up in the preceding execution of that specific effect.
+- **Do not run new side-effects inside cleanup:** The cleanup should only undo what was set up in the preceding execution of that specific effect.
 
 ---
 

@@ -14,7 +14,7 @@ In JavaScript, a closure "captures" the variables in its outer scope at the exac
 
 In React, state variables (`const [count, setCount] = useState(0)`) are local constants inside your component function. Every time your component re-renders with a new state value, React executes the component function again, creating a **brand new scope** with new variables.
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0); // On Render 1: count is 0
 
@@ -43,7 +43,7 @@ Here is what happens step-by-step:
 
 By adding `count` to the dependency array, React drops the old function reference and creates a new closure containing the updated `count` whenever `count` changes.
 
-```jsx
+```js
 const handleClick = useCallback(() => {
   console.log(count);
 }, [count]); // ✅ Updates closure whenever count changes
@@ -53,7 +53,7 @@ const handleClick = useCallback(() => {
 
 If your callback only needs the previous state to calculate the new state, pass a updater function to `setCount`. This avoids needing the state in the dependency array altogether.
 
-```jsx
+```js
 // ❌ Reads stale closure if called repeatedly in old scope
 const increment = useCallback(() => {
   setCount(count + 1);
@@ -69,7 +69,7 @@ const increment = useCallback(() => {
 
 If you need a callback reference to remain strictly stable (e.g., passed to an expensive third-party subscription) without re-subscribing, store the value in a `ref`.
 
-```jsx
+```js
 const countRef = useRef(count);
 countRef.current = count; // Always kept up-to-date synchronously
 

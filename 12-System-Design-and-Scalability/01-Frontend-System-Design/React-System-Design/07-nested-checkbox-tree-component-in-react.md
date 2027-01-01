@@ -141,7 +141,7 @@ Recursive rendering.
 
 We store a **Set of checked node ids**:
 
-```jsx
+```js
 const [checked, setChecked] = useState(new Set());
 ```
 
@@ -242,7 +242,7 @@ function getNodeState(node, checked) {
 
 # 6. TreeNode Component (Recursive)
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function TreeNode({ node, checked, onToggle }) {
@@ -301,7 +301,7 @@ export default function TreeNode({ node, checked, onToggle }) {
 
 # 7. Main App
 
-```jsx
+```js
 import { useState } from "react";
 import TreeNode from "./TreeNode";
 
@@ -454,7 +454,7 @@ Fruits → checked
 
 Handled by:
 
-```jsx
+```js
 isChecked && isIndeterminate;
 ```
 
@@ -571,7 +571,7 @@ aria-expanded
 
 Example:
 
-```jsx
+```js
 <div
   role="treeitem"
   aria-checked={isChecked}
@@ -583,7 +583,7 @@ Example:
 
 # 15. Optional: Persist Selection
 
-```jsx
+```js
 useEffect(() => {
   localStorage.setItem("tree-checked", JSON.stringify([...checked]));
 }, [checked]);
@@ -591,7 +591,7 @@ useEffect(() => {
 
 Load on mount:
 
-```jsx
+```js
 const [checked, setChecked] = useState(() => {
   const saved = localStorage.getItem("tree-checked");
 

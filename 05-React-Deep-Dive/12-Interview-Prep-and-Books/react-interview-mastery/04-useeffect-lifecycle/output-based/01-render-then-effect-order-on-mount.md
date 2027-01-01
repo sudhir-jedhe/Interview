@@ -1,12 +1,12 @@
 # What's Logged, and in What Order, on Mount?
 
-```jsx
+```js
 function App() {
-  console.log('A: render');
+  console.log("A: render");
   React.useEffect(() => {
-    console.log('C: effect');
+    console.log("C: effect");
   });
-  console.log('B: still rendering');
+  console.log("B: still rendering");
   return <div>hi</div>;
 }
 ```

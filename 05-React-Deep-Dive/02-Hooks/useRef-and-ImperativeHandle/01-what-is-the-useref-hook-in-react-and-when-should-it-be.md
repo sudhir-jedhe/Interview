@@ -9,16 +9,15 @@ The **`useRef`** hook is a built-in React Hook that returns a mutable object wit
 ```javascript
 const ref = useRef(initialValue);
 // Returns: { current: initialValue }
-
 ```
 
 ---
 
 ## 1. Key Characteristics of `useRef`
 
-* **Stable Reference:** The ref object remains the exact same reference in memory across re-renders.
-* **Does Not Trigger Re-renders:** Mutating `ref.current` happens silently in the background without asking React to repaint or re-render the UI.
-* **Fully Mutable:** You can freely read from and write directly to `ref.current` at any time outside of the render phase.
+- **Stable Reference:** The ref object remains the exact same reference in memory across re-renders.
+- **Does Not Trigger Re-renders:** Mutating `ref.current` happens silently in the background without asking React to repaint or re-render the UI.
+- **Fully Mutable:** You can freely read from and write directly to `ref.current` at any time outside of the render phase.
 
 ---
 
@@ -28,20 +27,19 @@ const ref = useRef(initialValue);
 
 Mutating `ref.current` during render breaks React’s purity guarantees and can cause unexpected behavior in Concurrent Rendering.
 
-* **❌ Bad (In Render Phase):**
+- **❌ Bad (In Render Phase):**
 
-```jsx
+```js
 function Component() {
   const count = useRef(0);
   count.current++; // ❌ Mutating during render is forbidden!
   return <div>{count.current}</div>;
 }
-
 ```
 
-* **✅ Good (In Effects or Event Handlers):**
+- **✅ Good (In Effects or Event Handlers):**
 
-```jsx
+```js
 function Component() {
   const count = useRef(0);
 
@@ -53,7 +51,6 @@ function Component() {
     count.current++; // ✅ Allowed inside effects
   });
 }
-
 ```
 
 ---
@@ -64,7 +61,7 @@ function Component() {
 
 Passing a ref to a JSX element’s `ref` attribute causes React to assign the underlying DOM node to `ref.current` once mounted. This allows imperative actions like focusing inputs, scrolling containers, playing media, or measuring element sizes.
 
-```jsx
+```js
 import React, { useRef, useEffect } from "react";
 
 export default function AutoFocusInput() {
@@ -77,7 +74,6 @@ export default function AutoFocusInput() {
 
   return <input ref={inputRef} type="text" placeholder="Type here..." />;
 }
-
 ```
 
 ---
@@ -86,7 +82,7 @@ export default function AutoFocusInput() {
 
 Use a ref whenever you need to keep track of a value that changes over time (such as timer IDs, animation handles, or interaction counters), but updating that value should **not** force a visual UI re-render.
 
-```jsx
+```js
 import React, { useState, useRef } from "react";
 
 export default function StopWatch() {
@@ -115,7 +111,6 @@ export default function StopWatch() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -124,7 +119,7 @@ export default function StopWatch() {
 
 By combining `useRef` and `useEffect`, you can store and inspect the previous state value from the prior render cycle:
 
-```jsx
+```js
 import React, { useState, useRef, useEffect } from "react";
 
 export default function Counter() {
@@ -144,7 +139,6 @@ export default function Counter() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -172,8 +166,8 @@ By default, standard React function components **do not accept a `ref` prop**. I
 
 ### Example: Forwarding a Ref to a Native DOM Element
 
-```jsx
-import React, { useRef, forwardRef } from 'react';
+```js
+import React, { useRef, forwardRef } from "react";
 
 // 1. Child Component wrapped in forwardRef
 const CustomInput = forwardRef((props, ref) => {
@@ -202,22 +196,20 @@ export default function Parent() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ## 2. What is `useImperativeHandle`?
 
-While `forwardRef` exposes the **raw, unshielded DOM node** to the parent, **`useImperativeHandle`** lets you customize and limit *what* the parent component can access.
+While `forwardRef` exposes the **raw, unshielded DOM node** to the parent, **`useImperativeHandle`** lets you customize and limit _what_ the parent component can access.
 
 Instead of handing over the whole DOM element, the child component can expose a **custom handle**—a JS object containing only specific, safe methods (like `.focus()`, `.clear()`, or `.scroll()`).
 
 ### Signature
 
 ```javascript
-useImperativeHandle(ref, createHandle, [dependencies])
-
+useImperativeHandle(ref, createHandle, [dependencies]);
 ```
 
 ---
@@ -228,26 +220,35 @@ Here is a common scenario: a custom Modal component that exposes explicit `.open
 
 ### Example: Imperative Custom Modal
 
-```jsx
-import React, { useState, useRef, forwardRef, useImperativeHandle } from 'react';
+```js
+import React, {
+  useState,
+  useRef,
+  forwardRef,
+  useImperativeHandle,
+} from "react";
 
 // 1. Child Modal Component
 const CustomModal = forwardRef((props, ref) => {
   const [isOpen, setIsOpen] = useState(false);
 
   // Define the exact imperative API available via ref.current
-  useImperativeHandle(ref, () => ({
-    open() {
-      setIsOpen(true);
-    },
-    close() {
-      setIsOpen(false);
-    },
-    // You can also add custom utility methods
-    isOpenState() {
-      return isOpen;
-    }
-  }), [isOpen]);
+  useImperativeHandle(
+    ref,
+    () => ({
+      open() {
+        setIsOpen(true);
+      },
+      close() {
+        setIsOpen(false);
+      },
+      // You can also add custom utility methods
+      isOpenState() {
+        return isOpen;
+      },
+    }),
+    [isOpen],
+  );
 
   if (!isOpen) return null;
 
@@ -276,7 +277,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -293,7 +293,7 @@ export default function App() {
 
 Starting in **React 19**, `forwardRef` is deprecated in favor of passing `ref` directly as a standard prop!
 
-```jsx
+```js
 // React 19+ Syntax (No forwardRef wrapper needed!)
 function CustomInput({ label, ref }) {
   return (
@@ -303,7 +303,6 @@ function CustomInput({ label, ref }) {
     </div>
   );
 }
-
 ```
 
 > **Note:** Even in React 19, `useImperativeHandle` remains the official Hook used whenever you want to restrict or customize the object exposed through that `ref`.
@@ -320,24 +319,22 @@ In earlier versions of React, passing a `ref` to a function component required w
 
 ### Before (React 18 and earlier)
 
-```jsx
-import { forwardRef } from 'react';
+```js
+import { forwardRef } from "react";
 
 // Required HOC wrapper and separate ref argument
 const CustomInput = forwardRef((props, ref) => {
   return <input ref={ref} className={props.className} />;
 });
-
 ```
 
 ### After (React 19)
 
-```jsx
+```js
 // Simply destructure 'ref' from props!
 function CustomInput({ ref, className }) {
   return <input ref={ref} className={className} />;
 }
-
 ```
 
 > **Migration Tip:** `forwardRef` is still supported in React 19 for backward compatibility, but it will be formally deprecated and removed in future major releases.
@@ -348,39 +345,43 @@ function CustomInput({ ref, className }) {
 
 In React 18 and earlier, if you passed a function to a `ref` attribute (a **callback ref**), React called it with the DOM node when mounted and with `null` when unmounted:
 
-```jsx
+```js
 // React 18 behavior
-<input ref={(node) => {
-  if (node) {
-    // Component mounted
-  } else {
-    // Component unmounted (node is null)
-  }
-}} />
-
+<input
+  ref={(node) => {
+    if (node) {
+      // Component mounted
+    } else {
+      // Component unmounted (node is null)
+    }
+  }}
+/>
 ```
 
 In **React 19**, callback refs can now **return a cleanup function**, mirroring the exact syntax of `useEffect`.
 
-```jsx
+```js
 // React 19 behavior
-<input ref={(node) => {
-  // 1. Mounted: Actions on DOM node
-  const observer = new ResizeObserver(() => { /* ... */ });
-  observer.observe(node);
+<input
+  ref={(node) => {
+    // 1. Mounted: Actions on DOM node
+    const observer = new ResizeObserver(() => {
+      /* ... */
+    });
+    observer.observe(node);
 
-  // 2. Unmounted: Return a cleanup function
-  return () => {
-    observer.disconnect();
-  };
-}} />
-
+    // 2. Unmounted: Return a cleanup function
+    return () => {
+      observer.disconnect();
+    };
+  }}
+/>
 ```
 
 ### Why this matters
 
-* **No `null` checking:** You no longer need `if (node)` / `else` branches inside callback refs.
-* **Safer setup and teardown:** Teardown logic for third-party libraries, tooltips, or observers can live directly in the ref callback alongside the initialization logic.
+- **No `null` checking:** You no longer need `if (node)` / `else` branches inside callback refs.
+- **Safer setup and teardown:** Teardown logic for third-party libraries, tooltips, or observers can live directly in the ref callback alongside the initialization logic.
 
 ---
 
@@ -388,9 +389,9 @@ In **React 19**, callback refs can now **return a cleanup function**, mirroring 
 
 Because callback refs in React 19 can now return a cleanup function, returning anything else from an inline arrow function will cause a TypeScript error.
 
-```tsx
+```js
 // ❌ TS Error in React 19 if implicit return isn't void or a cleanup function:
-<div ref={(node) => (myRef.current = node)} /> 
+<div ref={(node) => (myRef.current = node)} />
 
 // ✅ Correct in React 19 (explicit block with no return):
 <div ref={(node) => { myRef.current = node; }} />
@@ -405,8 +406,8 @@ Even though `forwardRef` is deprecated, **`useImperativeHandle` remains the stan
 
 Instead of receiving `ref` as a second parameter from `forwardRef`, you simply pass the `ref` prop received in your component function into `useImperativeHandle`:
 
-```jsx
-import { useImperativeHandle, useRef } from 'react';
+```js
+import { useImperativeHandle, useRef } from "react";
 
 function CustomVideoPlayer({ ref }) {
   const videoRef = useRef(null);
@@ -423,7 +424,6 @@ function CustomVideoPlayer({ ref }) {
 
   return <video ref={videoRef} src="video.mp4" />;
 }
-
 ```
 
 ---
@@ -449,12 +449,12 @@ Instead of passing a ref object created by `useRef` to a JSX element's `ref` att
 
 React automatically invokes this function:
 
-* **When the element mounts:** React passes the underlying DOM node as the first argument.
-* **When the element unmounts:** React calls the cleanup logic (either with `null` or via a returned cleanup function in React 19).
+- **When the element mounts:** React passes the underlying DOM node as the first argument.
+- **When the element unmounts:** React calls the cleanup logic (either with `null` or via a returned cleanup function in React 19).
 
 ### Basic Syntax (React 19 style with cleanup)
 
-```jsx
+```js
 function AutoFocusInput() {
   // Callback Ref function
   const inputCallbackRef = (node) => {
@@ -465,19 +465,18 @@ function AutoFocusInput() {
 
   return <input ref={inputCallbackRef} type="text" />;
 }
-
 ```
 
 ---
 
 ## 2. Key Differences: `useRef` vs. Callback Refs
 
-| Feature                        | `useRef` (Ref Object)                                                                         | Callback Ref (Ref Function)                                                                         |
-| ------------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| **Data Structure**             | Mutable object: `{ current: DOMNode }`                                                        | Plain function: `(node) => void`                                                                    |
+| Feature                        | `useRef` (Ref Object)                                                                          | Callback Ref (Ref Function)                                                                          |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Data Structure**             | Mutable object: `{ current: DOMNode }`                                                         | Plain function: `(node) => void`                                                                     |
 | **Notification on DOM change** | ❌ **Silent:** Changing `ref.current` does **not** trigger a re-render or effect notification. | ✅ **Reactive:** React executes the callback function the instant the DOM node attaches or detaches. |
-| **Best For**                   | Stable, static DOM nodes attached throughout component life.                                  | Dynamic DOM nodes, element size/layout measurements, or imperative setups.                          |
-| **Access Phase**               | Read/write inside `useEffect` or event handlers.                                              | Executes synchronously right after DOM insertion / before detachment.                               |
+| **Best For**                   | Stable, static DOM nodes attached throughout component life.                                   | Dynamic DOM nodes, element size/layout measurements, or imperative setups.                           |
+| **Access Phase**               | Read/write inside `useEffect` or event handlers.                                               | Executes synchronously right after DOM insertion / before detachment.                                |
 
 ---
 
@@ -489,8 +488,8 @@ If a DOM node renders conditionally (e.g., hidden behind an `if` condition), `us
 
 ### Example: Measuring Element Height on Mount
 
-```jsx
-import React, { useState, useCallback } from 'react';
+```js
+import React, { useState, useCallback } from "react";
 
 export default function MeasureElement() {
   const [height, setHeight] = useState(0);
@@ -506,11 +505,13 @@ export default function MeasureElement() {
   return (
     <div>
       <h1 ref={measuredRef}>Hello, React Developer!</h1>
-      <p>The height of the heading above is: <strong>{Math.round(height)}px</strong></p>
+      <p>
+        The height of the heading above is:{" "}
+        <strong>{Math.round(height)}px</strong>
+      </p>
     </div>
   );
 }
-
 ```
 
 ---
@@ -519,8 +520,8 @@ export default function MeasureElement() {
 
 In React 19, callback refs support **cleanup functions**, making them behave like `useEffect`. This eliminates the need to handle `if (node !== null)` / `else` checks when setting up third-party DOM libraries, `ResizeObserver`, or event listeners.
 
-```jsx
-import React, { useCallback } from 'react';
+```js
+import React, { useCallback } from "react";
 
 function ResizableBox() {
   // Callback ref with cleanup function (React 19+)
@@ -528,7 +529,7 @@ function ResizableBox() {
     // 1. Setup on Mount
     const observer = new ResizeObserver((entries) => {
       for (let entry of entries) {
-        console.log('New width:', entry.contentRect.width);
+        console.log("New width:", entry.contentRect.width);
       }
     });
 
@@ -540,23 +541,26 @@ function ResizableBox() {
     };
   }, []);
 
-  return <div ref={ref} className="box">Resize Me!</div>;
+  return (
+    <div ref={ref} className="box">
+      Resize Me!
+    </div>
+  );
 }
-
 ```
 
 ---
 
 ## 5. Summary Guidelines: When to Use Which?
 
-* **Use `useRef` when:**
-* You have a standard input, audio player, or modal element that stays rendered in the component tree.
-* You just need to trigger an occasional imperative action on user interaction (e.g., `inputRef.current.focus()` on button click).
+- **Use `useRef` when:**
+- You have a standard input, audio player, or modal element that stays rendered in the component tree.
+- You just need to trigger an occasional imperative action on user interaction (e.g., `inputRef.current.focus()` on button click).
 
-* **Use a Callback Ref when:**
-* You need to **measure a node's size, position, or dimensions** (`getBoundingClientRect()`).
-* The node is **conditionally rendered** (e.g., inside a tab, toggle, or accordion).
-* You need to attach low-level event listeners, `IntersectionObserver`, or third-party DOM plugins as soon as the element mounts.
+- **Use a Callback Ref when:**
+- You need to **measure a node's size, position, or dimensions** (`getBoundingClientRect()`).
+- The node is **conditionally rendered** (e.g., inside a tab, toggle, or accordion).
+- You need to attach low-level event listeners, `IntersectionObserver`, or third-party DOM plugins as soon as the element mounts.
 
 The **React Compiler** (formerly codenamed **React Forget**) is one of the most transformative features introduced to the React ecosystem in React 19.
 
@@ -570,7 +574,7 @@ In React 18 and earlier, React used a top-down re-rendering model: when a parent
 
 Developers had to manually wrap values, functions, and components in optimization hooks:
 
-```jsx
+```js
 // ❌ Manual memoization overhead in React 18
 const memoizedCallback = useCallback(() => {
   doSomething(a, b);
@@ -579,12 +583,11 @@ const memoizedCallback = useCallback(() => {
 const memoizedValue = useMemo(() => {
   return computeExpensiveValue(a, b);
 }, [a, b]);
-
 ```
 
 ### The Pitfalls of Manual Memoization
 
-1. **Cognitive Overhead:** Developers constantly had to decide *what* to memoize and manage dependency arrays manually.
+1. **Cognitive Overhead:** Developers constantly had to decide _what_ to memoize and manage dependency arrays manually.
 2. **Fragile Dependencies:** Missed dependencies caused stale closure bugs, while extra dependencies broke memoization completely.
 3. **Broken Referential Equality:** Forgetting a single `useCallback` on an event handler passed down a component tree would break `React.memo` for every child component below it.
 
@@ -598,10 +601,10 @@ Instead of relying on developer annotations at runtime, the React Compiler runs 
 
 #### What You Write (Clean, Plain React)
 
-```jsx
+```js
 function UserProfile({ user, onUpdate }) {
-  const formattedName = user.firstName + ' ' + user.lastName;
-  
+  const formattedName = user.firstName + " " + user.lastName;
+
   const handleClick = () => {
     onUpdate(user.id);
   };
@@ -613,21 +616,20 @@ function UserProfile({ user, onUpdate }) {
     </Card>
   );
 }
-
 ```
 
 #### What the Compiler Emits (Conceptual Output)
 
 Under the hood, the compiler tracks dependencies at a granular level using an internal data structure similar to a memoization cache matrix (`$[i]`):
 
-```jsx
+```js
 function UserProfile({ user, onUpdate }) {
   const $ = useMemoCache(6); // Internal cache slots generated by compiler
 
   // Memoizes the string calculation
   let formattedName;
   if ($[0] !== user.firstName || $[1] !== user.lastName) {
-    formattedName = user.firstName + ' ' + user.lastName;
+    formattedName = user.firstName + " " + user.lastName;
     $[0] = user.firstName;
     $[1] = user.lastName;
     $[2] = formattedName;
@@ -649,7 +651,6 @@ function UserProfile({ user, onUpdate }) {
   // Memoizes the returned JSX tree elements
   // ...
 }
-
 ```
 
 ---
@@ -662,7 +663,7 @@ For **95%+ of standard application code, NO.**
 
 You no longer need to write `useMemo` to cache values or `useCallback` to maintain referential equality for child components. You write standard, un-memoized JavaScript code, and the compiler handles value and closure caching automatically.
 
-* **Exception:** If you are computing an operation that carries a heavy execution cost (e.g., sorting a array with tens of thousands of items) and want to explicitly guarantee caching behavior across team boundaries, `useMemo` remains valid.
+- **Exception:** If you are computing an operation that carries a heavy execution cost (e.g., sorting a array with tens of thousands of items) and want to explicitly guarantee caching behavior across team boundaries, `useMemo` remains valid.
 
 ### B. What About `React.memo`?
 
@@ -707,16 +708,16 @@ To understand the difference, look at the browser rendering sequence when a stat
 React State Update / Re-render
              │
              ▼
-      React Render Phase 
+      React Render Phase
    (Calculates DOM changes)
              │
              ▼
-     React Commit Phase 
+     React Commit Phase
    (Updates actual DOM nodes)
              │
              ├──────────────────────────┐
              ▼                          ▼
-   useLayoutEffect Fires         Browser Paint 
+   useLayoutEffect Fires         Browser Paint
    (Synchronous / Blocks Paint)  (User sees UI update)
              │                          │
              ▼                          ▼
@@ -727,8 +728,8 @@ React State Update / Re-render
 
 ### Key Differences
 
-* **`useEffect` (Asynchronous):** Runs **AFTER** the browser has painted the screen. The user sees the UI update *first*, then the effect runs in the background.
-* **`useLayoutEffect` (Synchronous):** Runs **BEFORE** the browser paints the screen, immediately after React mutates the DOM. It blocks the browser from painting until all code inside it completes.
+- **`useEffect` (Asynchronous):** Runs **AFTER** the browser has painted the screen. The user sees the UI update _first_, then the effect runs in the background.
+- **`useLayoutEffect` (Synchronous):** Runs **BEFORE** the browser paints the screen, immediately after React mutates the DOM. It blocks the browser from painting until all code inside it completes.
 
 ---
 
@@ -744,9 +745,9 @@ Imagine a Tooltip that mounts to the DOM, measures its own width/height, and the
 4. React updates state with new coordinates $\rightarrow$ Browser paints again.
 5. **Result:** The user sees a split-second **visual flash/flicker** as the element jumps from `(0,0)` to `(150, 300)`.
 
-```jsx
+```js
 // ❌ Causes visual flickering on mount
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from "react";
 
 function FlashingTooltip({ buttonBounds }) {
   const [position, setPosition] = useState({ top: 0, left: 0 });
@@ -767,7 +768,7 @@ function FlashingTooltip({ buttonBounds }) {
     <div
       ref={tooltipRef}
       style={{
-        position: 'absolute',
+        position: "absolute",
         top: `${position.top}px`,
         left: `${position.left}px`,
       }}
@@ -776,7 +777,6 @@ function FlashingTooltip({ buttonBounds }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -789,9 +789,9 @@ function FlashingTooltip({ buttonBounds }) {
 4. **Browser paints the screen:** The user sees the tooltip render directly at `(150, 300)` on the very first frame!
 5. **Result:** Zero flickering.
 
-```jsx
+```js
 // ✅ Zero visual flickering
-import { useState, useRef, useLayoutEffect } from 'react';
+import { useState, useRef, useLayoutEffect } from "react";
 
 function SmoothTooltip({ buttonBounds }) {
   const [position, setPosition] = useState({ top: 0, left: 0 });
@@ -812,7 +812,7 @@ function SmoothTooltip({ buttonBounds }) {
     <div
       ref={tooltipRef}
       style={{
-        position: 'absolute',
+        position: "absolute",
         top: `${position.top}px`,
         left: `${position.left}px`,
       }}
@@ -821,7 +821,6 @@ function SmoothTooltip({ buttonBounds }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -832,8 +831,8 @@ function SmoothTooltip({ buttonBounds }) {
 | ------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------- |
 | **Timing**                      | Asynchronous (After browser paint)                     | Synchronous (Before browser paint)                                            |
 | **Performance Impact**          | Non-blocking (Keeps UI responsive)                     | Blocking (Can cause UI lag if slow)                                           |
-| **DOM Measurement**             | ❌ May cause visual jumps / flickering                  | ✅ Safe & smooth for layout calculations                                       |
-| **Server-Side Rendering (SSR)** | Safe to run on server & client                         | ⚠️ Triggers SSR warning (Doesn't run on server)                                |
+| **DOM Measurement**             | ❌ May cause visual jumps / flickering                 | ✅ Safe & smooth for layout calculations                                      |
+| **Server-Side Rendering (SSR)** | Safe to run on server & client                         | ⚠️ Triggers SSR warning (Doesn't run on server)                               |
 | **Primary Use Cases**           | Data fetching, event listeners, state syncing, logging | Measuring DOM (`getBoundingClientRect`), smooth animations, auto-scroll focus |
 
 ---
@@ -842,7 +841,7 @@ function SmoothTooltip({ buttonBounds }) {
 
 Because `useLayoutEffect` relies on synchronous DOM access, executing it on the server (where no window or DOM exists) produces a React warning:
 
-> *"Warning: useLayoutEffect does nothing on the server..."*
+> _"Warning: useLayoutEffect does nothing on the server..."_
 
 To fix this in SSR applications, either:
 
@@ -850,12 +849,11 @@ To fix this in SSR applications, either:
 2. Create a fallback hook that switches between `useEffect` on the server and `useLayoutEffect` in the browser:
 
 ```javascript
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from "react";
 
 // Safe layout effect hook for SSR environments
 export const useIsomorphicLayoutEffect =
-  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
-
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 ```
 
 ---
@@ -865,7 +863,7 @@ export const useIsomorphicLayoutEffect =
 1. **Default to `useEffect` 99% of the time** for data fetching, subscription setups, timer intervals, and non-visual side effects to keep your application snappy.
 2. **Switch to `useLayoutEffect` ONLY when** you are measuring DOM dimensions/scroll positions or mutating DOM nodes, and doing so in `useEffect` causes a visible flickering or layout shift on screen.
 
-**************************
+---
 
 Your notes cover several important senior React topics: `useRef`**, **`forwardRef`**, **`useImperativeHandle`**, callback refs, React Compiler, and **`useLayoutEffect`** vs **`useEffect`**.**
 
@@ -883,12 +881,12 @@ const ref = useRef(initialValue);
 
 Its two main characteristics:
 
-* The same ref object persists across renders of the component instance.
-* Changing `.current` does not trigger a React re-render.
+- The same ref object persists across renders of the component instance.
+- Changing `.current` does not trigger a React re-render.
 
 ### **Example: DOM access**
 
-```jsx
+```js
 import { useRef } from "react";
 
 function SearchBox() {
@@ -932,7 +930,7 @@ React allows reading and writing refs in event handlers and effects. During rend
 
 There are narrow initialization exceptions, such as predictable lazy initialization:
 
-```jsx
+```js
 function Player() {
   const playerRef = useRef(null);
 
@@ -977,27 +975,20 @@ Function components need `forwardRef` to receive a ref from their parent.
 import { forwardRef } from "react";
 
 const CustomInput = forwardRef((props, ref) => {
-  return (
-    <input
-      ref={ref}
-      placeholder={props.placeholder}
-    />
-  );
+  return <input ref={ref} placeholder={props.placeholder} />;
 });
 ```
 
 Parent:
 
-```jsx
+```js
 function Parent() {
   const inputRef = useRef(null);
 
   return (
     <>
       <CustomInput ref={inputRef} />
-      <button onClick={() => inputRef.current?.focus()}>
-        Focus
-      </button>
+      <button onClick={() => inputRef.current?.focus()}>Focus</button>
     </>
   );
 }
@@ -1023,33 +1014,31 @@ Imagine a parent component needs to open and close a child modal.
 
 Instead of exposing the entire DOM structure, the child exposes only selected methods.
 
-```jsx
-import {
-  useState,
-  useImperativeHandle,
-  useRef
-} from "react";
+```js
+import { useState, useImperativeHandle, useRef } from "react";
 
 function CustomModal({ ref }) {
   const [isOpen, setIsOpen] = useState(false);
 
-  useImperativeHandle(ref, () => ({
-    open() {
-      setIsOpen(true);
-    },
-    close() {
-      setIsOpen(false);
-    }
-  }), []);
+  useImperativeHandle(
+    ref,
+    () => ({
+      open() {
+        setIsOpen(true);
+      },
+      close() {
+        setIsOpen(false);
+      },
+    }),
+    [],
+  );
 
   if (!isOpen) return null;
 
   return (
     <div>
       <h2>Settings</h2>
-      <button onClick={() => setIsOpen(false)}>
-        Close
-      </button>
+      <button onClick={() => setIsOpen(false)}>Close</button>
     </div>
   );
 }
@@ -1059,9 +1048,7 @@ function App() {
 
   return (
     <>
-      <button onClick={() => modalRef.current?.open()}>
-        Open Modal
-      </button>
+      <button onClick={() => modalRef.current?.open()}>Open Modal</button>
 
       <CustomModal ref={modalRef} />
     </>
@@ -1073,9 +1060,9 @@ This example uses React 19 syntax.
 
 **Why use it?**
 
-* Encapsulation: parent doesn't need to know the child's internal implementation.
-* Controlled API: parent gets only the methods the child exposes.
-* Reusability: components can provide consistent imperative methods.
+- Encapsulation: parent doesn't need to know the child's internal implementation.
+- Controlled API: parent gets only the methods the child exposes.
+- Reusability: components can provide consistent imperative methods.
 
 Use declarative props and state as the default. Use imperative handles when an operation genuinely needs to be triggered from outside the component.
 
@@ -1103,16 +1090,16 @@ Use them when you need to respond directly to a DOM node being attached or detac
 
 For example:
 
-* Measuring dynamically mounted elements.
-* Registering DOM elements with an observer.
-* Integrating third-party libraries.
-* Managing dynamically rendered elements.
+- Measuring dynamically mounted elements.
+- Registering DOM elements with an observer.
+- Integrating third-party libraries.
+- Managing dynamically rendered elements.
 
 ### **Important React 19 improvement**
 
 React 19 supports returning a cleanup function from a callback ref.
 
-```jsx
+```js
 import { useCallback } from "react";
 
 function ResizableBox() {
@@ -1136,9 +1123,9 @@ function ResizableBox() {
 
 The cleanup function runs when React detaches the ref.
 
-In React 18 and earlier, callback refs are called with `null` when detached. In React 19, that behavior remains as a compatibility fallback when no cleanup function is returned. 
+In React 18 and earlier, callback refs are called with `null` when detached. In React 19, that behavior remains as a compatibility fallback when no cleanup function is returned.
 
-[image](https://www.google.com/s2/favicons?domain=https://react.dev\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://react.dev&sz=32)
 
 React+1
 
@@ -1152,9 +1139,9 @@ Also, use `useCallback` to keep the callback identity stable when appropriate. O
 
 **Interview takeaway:**
 
-* `useRef`: Store a persistent reference.
-* Callback ref: Respond to DOM attachment and detachment.
-* `useState`: Trigger UI updates when a value changes.
+- `useRef`: Store a persistent reference.
+- Callback ref: Respond to DOM attachment and detachment.
+- `useState`: Trigger UI updates when a value changes.
 
 # **7. React Compiler — corrections to your notes**
 
@@ -1162,9 +1149,9 @@ Your explanation is broadly correct, but I would change three things.
 
 **Correction 1: React Compiler is not a React 19 feature in the sense of being built into React 19.**
 
-React Compiler is a separate build-time optimization tool. Version 1.0 was announced in October 2025. 
+React Compiler is a separate build-time optimization tool. Version 1.0 was announced in October 2025.
 
-[image](https://www.google.com/s2/favicons?domain=https://react.dev\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://react.dev&sz=32)
 
 React+1
 
@@ -1172,13 +1159,13 @@ React+1
 
 The compiler can automatically optimize many component renders, values and functions, reducing the need for:
 
-* `React.memo`
-* `useMemo`
-* `useCallback`
+- `React.memo`
+- `useMemo`
+- `useCallback`
 
-However, these APIs remain available when explicit control is needed. 
+However, these APIs remain available when explicit control is needed.
 
-[image](https://www.google.com/s2/favicons?domain=https://react.dev\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://react.dev&sz=32)
 
 React+2
 
@@ -1232,12 +1219,8 @@ With `useEffect`, the browser may paint the initial position before the measurem
 
 With `useLayoutEffect`, React can measure the tooltip and update its position before the browser repaints.
 
-```jsx
-import {
-  useRef,
-  useState,
-  useLayoutEffect
-} from "react";
+```js
+import { useRef, useState, useLayoutEffect } from "react";
 
 function Tooltip() {
   const tooltipRef = useRef(null);
@@ -1252,10 +1235,7 @@ function Tooltip() {
   }, []);
 
   return (
-    <div
-      ref={tooltipRef}
-      style={{ top: `-${height}px`, position: "absolute" }}
-    >
+    <div ref={tooltipRef} style={{ top: `-${height}px`, position: "absolute" }}>
       Tooltip content
     </div>
   );
@@ -1273,9 +1253,9 @@ function Tooltip() {
 | Visual positioning | May cause flicker          | Avoids intermediate visible positioning                 |
 | SSR                | Does not execute on server | Does not execute on server                              |
 
-React recommends preferring `useEffect` because `useLayoutEffect` and its state updates block browser repainting and can affect performance. 
+React recommends preferring `useEffect` because `useLayoutEffect` and its state updates block browser repainting and can affect performance.
 
-[image](https://www.google.com/s2/favicons?domain=https://react.dev\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://react.dev&sz=32)
 
 React+2
 
@@ -1304,7 +1284,7 @@ Answer:
 
 Your stopwatch example should also clean up its interval when the component unmounts.
 
-```jsx
+```js
 import { useState, useRef, useEffect } from "react";
 
 function Stopwatch() {
@@ -1315,7 +1295,7 @@ function Stopwatch() {
     if (timerRef.current !== null) return;
 
     timerRef.current = setInterval(() => {
-      setSeconds(prev => prev + 1);
+      setSeconds((prev) => prev + 1);
     }, 1000);
   };
 

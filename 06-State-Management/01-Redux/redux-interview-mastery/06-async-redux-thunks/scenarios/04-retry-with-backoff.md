@@ -2,7 +2,7 @@
 
 Your app calls a third-party shipping-rate API from a thunk when a user reaches the checkout shipping step. The API is known to intermittently return 503s under load — not a real failure, just transient unavailability — and currently every 503 immediately surfaces as "Could not calculate shipping, please try again," causing unnecessary support tickets and cart abandonment for what's usually a self-resolving blip.
 
-**Approach:** Implement retry-with-exponential-backoff *inside* the thunk for a small, fixed number of attempts, only for retryable error conditions (5xx/network errors — never for 4xx client errors, which retrying won't fix), dispatching a visible "retrying..." state so the UI can show useful feedback instead of a silent multi-second pause.
+**Approach:** Implement retry-with-exponential-backoff _inside_ the thunk for a small, fixed number of attempts, only for retryable error conditions (5xx/network errors — never for 4xx client errors, which retrying won't fix), dispatching a visible "retrying..." state so the UI can show useful feedback instead of a silent multi-second pause.
 
 ```javascript
 function sleep(ms) {
@@ -11,24 +11,28 @@ function sleep(ms) {
 
 function isRetryable(error) {
   // retry on network failures and 5xx server errors; never on 4xx client errors
-  return error.name === 'TypeError' || (error.status >= 500 && error.status < 600);
+  return (
+    error.name === "TypeError" || (error.status >= 500 && error.status < 600)
+  );
 }
 
 export function fetchShippingRates(cartId, { maxAttempts = 3 } = {}) {
   return async (dispatch, getState) => {
-    dispatch({ type: 'shipping/pending' });
+    dispatch({ type: "shipping/pending" });
 
     let lastError;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
         const res = await fetch(`/api/shipping-rates?cartId=${cartId}`);
         if (!res.ok) {
-          const error = new Error(`Shipping rate request failed: ${res.status}`);
+          const error = new Error(
+            `Shipping rate request failed: ${res.status}`,
+          );
           error.status = res.status;
           throw error;
         }
         const rates = await res.json();
-        dispatch({ type: 'shipping/fulfilled', payload: rates });
+        dispatch({ type: "shipping/fulfilled", payload: rates });
         return; // success — stop retrying
       } catch (err) {
         lastError = err;
@@ -38,22 +42,31 @@ export function fetchShippingRates(cartId, { maxAttempts = 3 } = {}) {
         }
 
         const backoffMs = 300 * 2 ** (attempt - 1); // 300ms, 600ms, 1200ms, ...
-        dispatch({ type: 'shipping/retrying', payload: { attempt, nextDelayMs: backoffMs } });
+        dispatch({
+          type: "shipping/retrying",
+          payload: { attempt, nextDelayMs: backoffMs },
+        });
         await sleep(backoffMs);
       }
     }
 
-    dispatch({ type: 'shipping/rejected', payload: lastError.message });
+    dispatch({ type: "shipping/rejected", payload: lastError.message });
   };
 }
 ```
 
-```jsx
+```js
 function ShippingStep() {
   const status = useSelector((s) => s.shipping.status); // 'loading' | 'retrying' | 'succeeded' | 'failed'
   const attempt = useSelector((s) => s.shipping.retryAttempt);
 
-  if (status === 'retrying') return <p>Having trouble reaching our shipping partner, retrying (attempt {attempt})...</p>;
+  if (status === "retrying")
+    return (
+      <p>
+        Having trouble reaching our shipping partner, retrying (attempt{" "}
+        {attempt})...
+      </p>
+    );
   // ...
 }
 ```

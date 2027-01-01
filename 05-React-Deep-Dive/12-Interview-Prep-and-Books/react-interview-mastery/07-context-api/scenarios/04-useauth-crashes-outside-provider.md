@@ -4,13 +4,15 @@ Your app crashes with "Cannot read properties of undefined" when calling `user.n
 
 **Approach:** Guard the context consumption with a custom hook that throws a clear, early error rather than letting `undefined` silently propagate into a cryptic runtime error deep in the render:
 
-```jsx
+```js
 const AuthContext = createContext(undefined);
 
 function useAuth() {
   const ctx = useContext(AuthContext);
   if (ctx === undefined) {
-    throw new Error('useAuth must be used within an <AuthProvider>. Did you forget to wrap this route?');
+    throw new Error(
+      "useAuth must be used within an <AuthProvider>. Did you forget to wrap this route?",
+    );
   }
   return ctx;
 }

@@ -1,6 +1,6 @@
 # Output-Based: Does a consumer re-render when the context value reference is unchanged?
 
-```jsx
+```js
 const ListContext = createContext([]);
 
 function List() {
@@ -15,7 +15,7 @@ function List() {
 }
 
 function App() {
-  const [items] = useState(['a', 'b']);
+  const [items] = useState(["a", "b"]);
   return (
     <ListContext.Provider value={items}>
       <List />

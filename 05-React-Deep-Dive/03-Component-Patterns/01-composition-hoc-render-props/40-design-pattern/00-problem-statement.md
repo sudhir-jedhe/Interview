@@ -45,25 +45,23 @@ UI rendering, props, user interactions
 
 Example:
 
-```jsx
+```js
 function TransactionContainer() {
   const [transactions, setTransactions] = useState([]);
 
   useEffect(() => {
     fetch("/api/transactions")
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(setTransactions);
   }, []);
 
-  return (
-    <TransactionList data={transactions} />
-  );
+  return <TransactionList data={transactions} />;
 }
 
 function TransactionList({ data }) {
   return (
     <ul>
-      {data.map(item => (
+      {data.map((item) => (
         <li key={item.id}>{item.description}</li>
       ))}
     </ul>
@@ -73,7 +71,7 @@ function TransactionList({ data }) {
 
 **When to use:** When UI needs to be reused with different data sources or business logic.
 
-*Modern React note:* This separation is still useful, but you don't need to force every component into a container/presentational pair. Custom hooks and feature-level components often provide a cleaner structure.
+_Modern React note:_ This separation is still useful, but you don't need to force every component into a container/presentational pair. Custom hooks and feature-level components often provide a cleaner structure.
 
 ## **C. Higher-Order Component (HOC) Pattern**
 
@@ -102,8 +100,7 @@ function InvestmentReport() {
   return <h2>Investment Report</h2>;
 }
 
-const AdminInvestmentReport =
-  withPermission(InvestmentReport, "ADMIN");
+const AdminInvestmentReport = withPermission(InvestmentReport, "ADMIN");
 ```
 
 **When to use:** Shared cross-cutting behavior such as permission checks, instrumentation or legacy component enhancement.
@@ -123,7 +120,7 @@ function useTransactions() {
 
   useEffect(() => {
     fetch("/api/transactions")
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(setData)
       .finally(() => setLoading(false));
   }, []);
@@ -152,7 +149,7 @@ Use React Context to share common data across multiple components without passin
 
 Example: Authentication context.
 
-```jsx
+```js
 const AuthContext = createContext(null);
 
 function AuthProvider({ children }) {
@@ -188,7 +185,7 @@ Usage:
 <DataProvider
   render={(accounts) => (
     <ul>
-      {accounts.map(account => (
+      {accounts.map((account) => (
         <li key={account}>{account}</li>
       ))}
     </ul>
@@ -306,12 +303,12 @@ const meta = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "secondary", "danger"]
+      options: ["primary", "secondary", "danger"],
     },
     disabled: {
-      control: "boolean"
-    }
-  }
+      control: "boolean",
+    },
+  },
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -321,29 +318,29 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     label: "Transfer Now",
-    variant: "primary"
-  }
+    variant: "primary",
+  },
 };
 
 export const Secondary: Story = {
   args: {
     label: "Cancel",
-    variant: "secondary"
-  }
+    variant: "secondary",
+  },
 };
 
 export const Danger: Story = {
   args: {
     label: "Delete",
-    variant: "danger"
-  }
+    variant: "danger",
+  },
 };
 
 export const Disabled: Story = {
   args: {
     label: "Transfer Now",
-    disabled: true
-  }
+    disabled: true,
+  },
 };
 ```
 
@@ -360,15 +357,19 @@ The React developer implements the reusable Button component and creates Storybo
 1. **Designer**
 
    Shares approved Figma specifications.
+
 2. **React Developer**
 
    Builds reusable components and Storybook stories.
+
 3. **QA Engineer**
 
    Checks different component variations and states.
+
 4. **Code Review**
 
    Team reviews the component independently of the application.
+
 5. **Component Library**
 
    Approved components are reused across multiple application pages.
@@ -406,7 +407,7 @@ In addition to the six patterns above, learn these for senior interviews.
 
 Useful when multiple related components work together.
 
-```jsx
+```js
 function Tabs({ children }) {
   return <div className="tabs">{children}</div>;
 }
@@ -429,9 +430,7 @@ Usage:
     <button role="tab">Transactions</button>
   </Tabs.List>
 
-  <Tabs.Panel>
-    Account information
-  </Tabs.Panel>
+  <Tabs.Panel>Account information</Tabs.Panel>
 </Tabs>
 ```
 
@@ -774,4 +773,3 @@ App
 ```
 
 Suppose `user` is required only by `UserProfile`. Passing it through every component creates unnecessary dependencies.
-

@@ -2,7 +2,7 @@
 
 JavaScript provides multiple ways to create objects. This is a very common interview topic.
 
-***
+---
 
 # 1. Using an Object Literal (Most Common)
 
@@ -14,10 +14,8 @@ const person = {
   age: 35,
 
   greet() {
-    console.log(
-      `Hello ${this.name}`
-    );
-  }
+    console.log(`Hello ${this.name}`);
+  },
 };
 
 console.log(person.name);
@@ -39,15 +37,14 @@ Hello Sudhir
 
 ✅ Best for small objects
 
-***
+---
 
 # 2. Using `new Object()`
 
 Creating object using Object constructor.
 
 ```javascript
-const person =
-  new Object();
+const person = new Object();
 
 person.name = "Sudhir";
 person.age = 35;
@@ -76,37 +73,24 @@ const person = {};
 Prefer object literals over new Object()
 ```
 
-***
+---
 
 # 3. Using Constructor Functions
 
 Before ES6 Classes, this was the standard way.
 
 ```javascript
-function Person(
-  name,
-  age
-) {
-
+function Person(name, age) {
   this.name = name;
 
   this.age = age;
 
-  this.greet =
-    function() {
-
-      console.log(
-        `Hello ${this.name}`
-      );
-
-    };
+  this.greet = function () {
+    console.log(`Hello ${this.name}`);
+  };
 }
 
-const user1 =
-  new Person(
-    "Sudhir",
-    35
-  );
+const user1 = new Person("Sudhir", 35);
 
 console.log(user1);
 ```
@@ -125,14 +109,12 @@ Person {
 Create multiple objects.
 
 ```javascript
-const u1 =
-  new Person("A", 20);
+const u1 = new Person("A", 20);
 
-const u2 =
-  new Person("B", 25);
+const u2 = new Person("B", 25);
 ```
 
-***
+---
 
 # 4. Using Object.assign()
 
@@ -140,19 +122,14 @@ Copies properties.
 
 ```javascript
 const person = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const details = {
-  age: 35
+  age: 35,
 };
 
-const user =
-  Object.assign(
-    {},
-    person,
-    details
-  );
+const user = Object.assign({}, person, details);
 
 console.log(user);
 ```
@@ -166,27 +143,21 @@ Output:
 }
 ```
 
-***
+---
 
 ### Cloning Example
 
 ```javascript
 const original = {
-
-  name: "Sudhir"
-
+  name: "Sudhir",
 };
 
-const copy =
-  Object.assign(
-    {},
-    original
-  );
+const copy = Object.assign({}, original);
 ```
 
 ⚠️ Shallow Copy only.
 
-***
+---
 
 # 5. Using Object.create()
 
@@ -196,19 +167,12 @@ Creates objects using prototypes.
 
 ```javascript
 const person = {
-
   greet() {
-
     console.log("Hello");
-
-  }
-
+  },
 };
 
-const user =
-  Object.create(
-    person
-  );
+const user = Object.create(person);
 
 user.name = "Sudhir";
 
@@ -224,7 +188,7 @@ Sudhir
 Hello
 ```
 
-***
+---
 
 ### Prototype Chain
 
@@ -236,7 +200,7 @@ person
 Object.prototype
 ```
 
-***
+---
 
 ### Interview Question
 
@@ -250,7 +214,7 @@ Prototype sharing
 Memory efficiency
 ```
 
-***
+---
 
 # 6. Using Object.fromEntries()
 
@@ -260,17 +224,12 @@ Converts key-value pairs into object.
 
 ```javascript
 const entries = [
-
   ["name", "Sudhir"],
 
-  ["age", 35]
-
+  ["age", 35],
 ];
 
-const person =
-  Object.fromEntries(
-    entries
-  );
+const person = Object.fromEntries(entries);
 
 console.log(person);
 ```
@@ -284,26 +243,24 @@ Output:
 }
 ```
 
-***
+---
 
 ### Reverse Operation
 
 ```javascript
-Object.entries(
-  person
-);
+Object.entries(person);
 ```
 
 Output:
 
 ```javascript
 [
- ["name","Sudhir"],
- ["age",35]
-]
+  ["name", "Sudhir"],
+  ["age", 35],
+];
 ```
 
-***
+---
 
 # 7. Using ES6 Class
 
@@ -311,35 +268,23 @@ Modern approach.
 
 ```javascript
 class Person {
-
-  constructor(
-    name,
-    age
-  ) {
-
+  constructor(name, age) {
     this.name = name;
 
     this.age = age;
   }
 
   greet() {
-
-    console.log(
-      `Hello ${this.name}`
-    );
+    console.log(`Hello ${this.name}`);
   }
 }
 
-const user =
-  new Person(
-    "Sudhir",
-    35
-  );
+const user = new Person("Sudhir", 35);
 
 user.greet();
 ```
 
-***
+---
 
 ### Advantages
 
@@ -351,61 +296,43 @@ user.greet();
 
 ✅ React/Node projects
 
-***
+---
 
 # 8. Factory Function
 
 Very common modern pattern.
 
 ```javascript
-function createUser(
-  name,
-  age
-) {
-
+function createUser(name, age) {
   return {
-
     name,
 
     age,
 
     greet() {
-
-      console.log(
-        `Hello ${name}`
-      );
-    }
-
+      console.log(`Hello ${name}`);
+    },
   };
-
 }
 
-const user =
-  createUser(
-    "Sudhir",
-    35
-  );
+const user = createUser("Sudhir", 35);
 
 user.greet();
 ```
 
-***
+---
 
 # 9. Using Spread Operator
 
 ```javascript
 const person = {
-
-  name: "Sudhir"
-
+  name: "Sudhir",
 };
 
 const user = {
-
   ...person,
 
-  age: 35
-
+  age: 35,
 };
 
 console.log(user);
@@ -420,23 +347,23 @@ Output:
 }
 ```
 
-***
+---
 
 # Comparison Table
 
 | Method               | Use Case                | Recommended |
 | -------------------- | ----------------------- | ----------- |
-| Object Literal       | Simple Objects          | ✅✅✅         |
-| new Object()         | Rarely Used             | ❌           |
-| Constructor Function | Legacy JS               | ⚠️           |
-| Object.assign()      | Clone/Merge             | ✅           |
-| Object.create()      | Prototypes              | ✅           |
-| Object.fromEntries() | Convert Arrays → Object | ✅           |
-| ES6 Class            | OOP Applications        | ✅✅          |
-| Factory Function     | Functional Pattern      | ✅✅          |
-| Spread Operator      | Clone/Merge             | ✅✅✅         |
+| Object Literal       | Simple Objects          | ✅✅✅      |
+| new Object()         | Rarely Used             | ❌          |
+| Constructor Function | Legacy JS               | ⚠️          |
+| Object.assign()      | Clone/Merge             | ✅          |
+| Object.create()      | Prototypes              | ✅          |
+| Object.fromEntries() | Convert Arrays → Object | ✅          |
+| ES6 Class            | OOP Applications        | ✅✅        |
+| Factory Function     | Functional Pattern      | ✅✅        |
+| Spread Operator      | Clone/Merge             | ✅✅✅      |
 
-***
+---
 
 # Most Asked Interview Questions
 
@@ -448,7 +375,7 @@ const obj = {};
 
 Object Literal ✅
 
-***
+---
 
 ### Difference Between Object.create() and Class?
 
@@ -460,7 +387,7 @@ Class
 → Syntactic Sugar over Prototypes
 ```
 
-***
+---
 
 ### Difference Between Object.assign() and Spread?
 
@@ -473,32 +400,32 @@ Shallow Copy
 Example:
 
 ```javascript
-Object.assign({}, obj)
+Object.assign({}, obj);
 ```
 
 ```javascript
 { ...obj }
 ```
 
-***
+---
 
 ### Object.entries() vs Object.fromEntries()
 
 ```javascript
-Object.entries(obj)
+Object.entries(obj);
 ```
 
 Object → Array
 
-***
+---
 
 ```javascript
-Object.fromEntries(arr)
+Object.fromEntries(arr);
 ```
 
 Array → Object
 
-***
+---
 
 # Senior Interview Answer
 
@@ -514,19 +441,18 @@ Let's use the same object for all examples:
 const user = {
   name: "Sudhir",
   age: 35,
-  city: "Pune"
+  city: "Pune",
 };
 ```
 
-***
+---
 
 # 1. Object.keys()
 
 Returns all property names (keys).
 
 ```javascript
-const keys =
-  Object.keys(user);
+const keys = Object.keys(user);
 
 console.log(keys);
 ```
@@ -534,11 +460,7 @@ console.log(keys);
 Output:
 
 ```javascript
-[
-  "name",
-  "age",
-  "city"
-]
+["name", "age", "city"];
 ```
 
 ### Use Case
@@ -546,12 +468,9 @@ Output:
 Loop through keys.
 
 ```javascript
-Object.keys(user)
-  .forEach(key => {
-
-    console.log(key);
-
-  });
+Object.keys(user).forEach((key) => {
+  console.log(key);
+});
 ```
 
 Output:
@@ -562,15 +481,14 @@ age
 city
 ```
 
-***
+---
 
 # 2. Object.values()
 
 Returns all property values.
 
 ```javascript
-const values =
-  Object.values(user);
+const values = Object.values(user);
 
 console.log(values);
 ```
@@ -578,14 +496,10 @@ console.log(values);
 Output:
 
 ```javascript
-[
-  "Sudhir",
-  35,
-  "Pune"
-]
+["Sudhir", 35, "Pune"];
 ```
 
-***
+---
 
 ### Example
 
@@ -595,16 +509,10 @@ Find total.
 const scores = {
   math: 90,
   science: 85,
-  english: 95
+  english: 95,
 };
 
-const total =
-  Object.values(scores)
-    .reduce(
-      (sum, value) =>
-        sum + value,
-      0
-    );
+const total = Object.values(scores).reduce((sum, value) => sum + value, 0);
 
 console.log(total);
 ```
@@ -615,15 +523,14 @@ Output:
 270
 ```
 
-***
+---
 
 # 3. Object.entries()
 
 Returns key-value pairs.
 
 ```javascript
-const entries =
-  Object.entries(user);
+const entries = Object.entries(user);
 
 console.log(entries);
 ```
@@ -634,26 +541,18 @@ Output:
 [
   ["name", "Sudhir"],
   ["age", 35],
-  ["city", "Pune"]
-]
+  ["city", "Pune"],
+];
 ```
 
-***
+---
 
 ### Loop Example
 
 ```javascript
-Object.entries(user)
-  .forEach(
-    ([key, value]) => {
-
-      console.log(
-        key,
-        value
-      );
-
-    }
-  );
+Object.entries(user).forEach(([key, value]) => {
+  console.log(key, value);
+});
 ```
 
 Output:
@@ -664,20 +563,17 @@ age 35
 city Pune
 ```
 
-***
+---
 
 ### Convert Object → Map
 
 ```javascript
-const map =
-  new Map(
-    Object.entries(user)
-  );
+const map = new Map(Object.entries(user));
 
 console.log(map);
 ```
 
-***
+---
 
 # Object.keys vs Object.values vs Object.entries
 
@@ -687,7 +583,7 @@ console.log(map);
 | Object.values()  | Array of Values              |
 | Object.entries() | Array of \[Key, Value] Pairs |
 
-***
+---
 
 # 4. Object.groupBy() (Modern JavaScript)
 
@@ -697,36 +593,29 @@ Used to group data based on a condition.
 
 ```javascript
 const employees = [
-
   {
     name: "Sudhir",
-    dept: "IT"
+    dept: "IT",
   },
 
   {
     name: "John",
-    dept: "HR"
+    dept: "HR",
   },
 
   {
     name: "Priya",
-    dept: "IT"
-  }
-
+    dept: "IT",
+  },
 ];
 ```
 
-***
+---
 
 ## Group by Department
 
 ```javascript
-const grouped =
-  Object.groupBy(
-    employees,
-    employee =>
-      employee.dept
-  );
+const grouped = Object.groupBy(employees, (employee) => employee.dept);
 
 console.log(grouped);
 ```
@@ -755,24 +644,16 @@ Output:
 }
 ```
 
-***
+---
 
 # Another Example
 
 Group numbers.
 
 ```javascript
-const nums =
-  [1,2,3,4,5,6];
+const nums = [1, 2, 3, 4, 5, 6];
 
-const result =
-  Object.groupBy(
-    nums,
-    num =>
-      num % 2 === 0
-        ? "even"
-        : "odd"
-  );
+const result = Object.groupBy(nums, (num) => (num % 2 === 0 ? "even" : "odd"));
 
 console.log(result);
 ```
@@ -787,58 +668,47 @@ Output:
 }
 ```
 
-***
+---
 
 # Interview Questions
 
 ### Difference Between Object.keys() and Object.entries()?
 
 ```javascript
-Object.keys(user)
+Object.keys(user);
 ```
 
 Output:
 
 ```javascript
-["name","age"]
+["name", "age"];
 ```
 
-***
+---
 
 ```javascript
-Object.entries(user)
+Object.entries(user);
 ```
 
 Output:
 
 ```javascript
 [
- ["name","Sudhir"],
- ["age",35]
-]
+  ["name", "Sudhir"],
+  ["age", 35],
+];
 ```
 
-***
+---
 
 ### Can You Modify an Object Using Object.entries()?
 
 Yes.
 
 ```javascript
-const updated =
-  Object.fromEntries(
-
-    Object.entries(user)
-      .map(
-        ([key, value]) =>
-
-          [
-            key,
-            String(value)
-          ]
-      )
-
-  );
+const updated = Object.fromEntries(
+  Object.entries(user).map(([key, value]) => [key, String(value)]),
+);
 
 console.log(updated);
 ```
@@ -853,12 +723,12 @@ Output:
 }
 ```
 
-***
+---
 
 ### Difference Between Object.entries() and Object.fromEntries()?
 
 ```javascript
-Object.entries()
+Object.entries();
 ```
 
 ```text
@@ -869,22 +739,20 @@ Example:
 
 ```javascript
 {
-  name:"Sudhir"
+  name: "Sudhir";
 }
 ```
 
 ↓
 
 ```javascript
-[
- ["name","Sudhir"]
-]
+[["name", "Sudhir"]];
 ```
 
-***
+---
 
 ```javascript
-Object.fromEntries()
+Object.fromEntries();
 ```
 
 ```text
@@ -894,53 +762,41 @@ Array → Object
 Example:
 
 ```javascript
-[
- ["name","Sudhir"]
-]
+[["name", "Sudhir"]];
 ```
 
 ↓
 
 ```javascript
 {
-  name:"Sudhir"
+  name: "Sudhir";
 }
 ```
 
-***
+---
 
 # React Example
 
 ### Create Table Rows
 
-```jsx
+```js
 const user = {
   name: "Sudhir",
-  age: 35
+  age: 35,
 };
 
 return (
-
   <div>
-
-    {
-      Object.entries(user)
-        .map(
-          ([key, value]) => (
-
-            <p key={key}>
-              {key}: {value}
-            </p>
-
-          )
-        )
-    }
-
+    {Object.entries(user).map(([key, value]) => (
+      <p key={key}>
+        {key}: {value}
+      </p>
+    ))}
   </div>
 );
 ```
 
-***
+---
 
 # Senior Interview Answer
 
@@ -950,7 +806,7 @@ return (
 
 Object creation and prototype-related questions are common in JavaScript and React interviews. [\[Siddhi Ahi...Evaluation \| PDF\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HiTech-SLF%20AI-interview%20reports/Siddhi%20Ahire_00002425_AI_Inteview_Evaluation.pdf?web=1)
 
-***
+---
 
 # Basic Questions
 
@@ -983,13 +839,13 @@ const obj = Object.assign({}, source);
 const obj = Object.fromEntries(entries);
 ```
 
-***
+---
 
 ### 2. What is the most preferred way to create an object?
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 ```
 
@@ -1007,7 +863,7 @@ Readable
 Best Performance
 ```
 
-***
+---
 
 ### 3. Difference Between Object Literal and new Object()?
 
@@ -1029,7 +885,7 @@ Both create objects.
 Object Literal is simpler and preferred.
 ```
 
-***
+---
 
 # Prototype Questions
 
@@ -1039,11 +895,10 @@ Object Literal is simpler and preferred.
 const proto = {
   greet() {
     console.log("Hello");
-  }
+  },
 };
 
-const user =
-  Object.create(proto);
+const user = Object.create(proto);
 ```
 
 Answer:
@@ -1052,7 +907,7 @@ Answer:
 Creates a new object using another object as its prototype.
 ```
 
-***
+---
 
 ### 5. Difference Between Object.create() and Class?
 
@@ -1066,7 +921,7 @@ Class
 → Syntactic Sugar over Prototypes
 ```
 
-***
+---
 
 ### 6. What is a Prototype Chain?
 
@@ -1089,10 +944,10 @@ user.toString();
 `toString()` comes from:
 
 ```javascript
-Object.prototype
+Object.prototype;
 ```
 
-***
+---
 
 # Constructor Questions
 
@@ -1103,13 +958,12 @@ function Person(name) {
   this.name = name;
 }
 
-const p =
-  new Person("Sudhir");
+const p = new Person("Sudhir");
 ```
 
 Used to create multiple objects.
 
-***
+---
 
 ### 8. What Happens If You Forget `new`?
 
@@ -1129,7 +983,7 @@ this points to global object
 
 Potential bug.
 
-***
+---
 
 ### 9. Constructor Function vs Class?
 
@@ -1151,19 +1005,14 @@ Class is cleaner syntax.
 Internally both use prototypes.
 ```
 
-***
+---
 
 # Object.assign() Questions
 
 ### 10. What is Object.assign()?
 
 ```javascript
-const user =
-  Object.assign(
-    {},
-    obj1,
-    obj2
-  );
+const user = Object.assign({}, obj1, obj2);
 ```
 
 Used for:
@@ -1174,13 +1023,12 @@ Merging Objects
 Cloning Objects
 ```
 
-***
+---
 
 ### 11. Is Object.assign() Deep Copy?
 
 ```javascript
-const copy =
-  Object.assign({}, obj);
+const copy = Object.assign({}, obj);
 ```
 
 Answer:
@@ -1191,22 +1039,20 @@ No
 It is a shallow copy.
 ```
 
-***
+---
 
 ### Example
 
 ```javascript
 const obj = {
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
-const clone =
-  Object.assign({}, obj);
+const clone = Object.assign({}, obj);
 
-clone.address.city =
-  "Mumbai";
+clone.address.city = "Mumbai";
 ```
 
 Output:
@@ -1215,7 +1061,7 @@ Output:
 Both objects change.
 ```
 
-***
+---
 
 # Object.fromEntries() Questions
 
@@ -1224,11 +1070,10 @@ Both objects change.
 ```javascript
 const entries = [
   ["name", "Sudhir"],
-  ["age", 35]
+  ["age", 35],
 ];
 
-const obj =
-  Object.fromEntries(entries);
+const obj = Object.fromEntries(entries);
 ```
 
 Output:
@@ -1240,25 +1085,25 @@ Output:
 }
 ```
 
-***
+---
 
 ### 13. Difference Between Object.entries() and Object.fromEntries()?
 
 ```javascript
-Object.entries(obj)
+Object.entries(obj);
 ```
 
 Object → Array
 
-***
+---
 
 ```javascript
-Object.fromEntries(arr)
+Object.fromEntries(arr);
 ```
 
 Array → Object
 
-***
+---
 
 # Advanced Questions
 
@@ -1268,24 +1113,23 @@ Array → Object
 
 ```javascript
 const copy = {
-  ...obj
+  ...obj,
 };
 ```
 
 Nested objects shared.
 
-***
+---
 
 ### Deep Copy
 
 ```javascript
-const copy =
-  structuredClone(obj);
+const copy = structuredClone(obj);
 ```
 
 Nested objects copied.
 
-***
+---
 
 ### 15. Difference Between Spread and Object.assign()?
 
@@ -1307,7 +1151,7 @@ Both create shallow copies.
 Spread syntax is cleaner.
 ```
 
-***
+---
 
 ### 16. How Do You Freeze an Object?
 
@@ -1323,43 +1167,41 @@ Delete Property
 Modify Property
 ```
 
-***
+---
 
 ### 17. Difference Between freeze() and seal()?
 
 ```javascript
-Object.freeze()
+Object.freeze();
 ```
 
 No modifications allowed.
 
-***
+---
 
 ```javascript
-Object.seal()
+Object.seal();
 ```
 
 Modify existing properties only.
 
 Cannot add/delete.
 
-***
+---
 
 ### 18. How Do You Check Whether a Property Exists?
 
 ```javascript
-"name" in user
+"name" in user;
 ```
 
 or
 
 ```javascript
-user.hasOwnProperty(
-  "name"
-);
+user.hasOwnProperty("name");
 ```
 
-***
+---
 
 ### 19. What Is Property Enumeration?
 
@@ -1372,14 +1214,14 @@ for (let key in obj) {
 Methods:
 
 ```javascript
-Object.keys()
+Object.keys();
 
-Object.values()
+Object.values();
 
-Object.entries()
+Object.entries();
 ```
 
-***
+---
 
 ### 20. Difference Between `==` and `===` for Objects?
 
@@ -1399,7 +1241,7 @@ Reason:
 Different Memory References
 ```
 
-***
+---
 
 # Scenario-Based Interview Questions
 
@@ -1413,7 +1255,7 @@ How would you clone an object with nested properties?
 structuredClone(obj);
 ```
 
-***
+---
 
 ### Q2
 
@@ -1424,11 +1266,11 @@ How would you merge API response data?
 ```javascript
 const result = {
   ...user,
-  ...profile
+  ...profile,
 };
 ```
 
-***
+---
 
 ### Q3
 
@@ -1444,7 +1286,7 @@ Factory Functions
 Object.create()
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1460,18 +1302,16 @@ const employee = {
   name: "Sudhir",
   address: {
     city: "Pune",
-    state: "Maharashtra"
+    state: "Maharashtra",
   },
-  skills: ["React", "Node.js"]
+  skills: ["React", "Node.js"],
 };
 ```
 
 ## Basic Object.entries()
 
 ```javascript
-console.log(
-  Object.entries(employee)
-);
+console.log(Object.entries(employee));
 ```
 
 Output:
@@ -1484,58 +1324,37 @@ Output:
     "address",
     {
       city: "Pune",
-      state: "Maharashtra"
-    }
+      state: "Maharashtra",
+    },
   ],
-  [
-    "skills",
-    ["React", "Node.js"]
-  ]
-]
+  ["skills", ["React", "Node.js"]],
+];
 ```
 
 Notice:
 
 ```javascript
-address
+address;
 ```
 
 is still a nested object.
 
-***
+---
 
 ## Iterating Nested Objects
 
 ```javascript
-Object.entries(employee)
-  .forEach(([key, value]) => {
+Object.entries(employee).forEach(([key, value]) => {
+  if (typeof value === "object" && !Array.isArray(value)) {
+    console.log(`\n${key}`);
 
-    if (
-      typeof value === "object" &&
-      !Array.isArray(value)
-    ) {
-
-      console.log(`\n${key}`);
-
-      Object.entries(value)
-        .forEach(
-          ([nestedKey, nestedValue]) => {
-
-            console.log(
-              nestedKey,
-              nestedValue
-            );
-
-          }
-        );
-
-    } else {
-
-      console.log(key, value);
-
-    }
-
-  });
+    Object.entries(value).forEach(([nestedKey, nestedValue]) => {
+      console.log(nestedKey, nestedValue);
+    });
+  } else {
+    console.log(key, value);
+  }
+});
 ```
 
 Output:
@@ -1552,35 +1371,21 @@ state Maharashtra
 skills React,Node.js
 ```
 
-***
+---
 
 ## Flatten Nested Objects
 
 ```javascript
-const flat =
-  Object.fromEntries(
-
-    Object.entries(employee)
-      .flatMap(([key, value]) =>
-
-        typeof value === "object" &&
-        !Array.isArray(value)
-
-          ? Object.entries(value)
-              .map(
-                ([nestedKey, nestedValue]) =>
-
-                [
-                  `${key}.${nestedKey}`,
-                  nestedValue
-                ]
-              )
-
-          : [[key, value]]
-
-      )
-
-  );
+const flat = Object.fromEntries(
+  Object.entries(employee).flatMap(([key, value]) =>
+    typeof value === "object" && !Array.isArray(value)
+      ? Object.entries(value).map(([nestedKey, nestedValue]) => [
+          `${key}.${nestedKey}`,
+          nestedValue,
+        ])
+      : [[key, value]],
+  ),
+);
 
 console.log(flat);
 ```
@@ -1597,32 +1402,26 @@ Output:
 }
 ```
 
-***
+---
 
 # 2. Shallow vs Deep Copy with Object.assign()
 
 This is one of the most asked interview questions.
 
-***
+---
 
 ## Shallow Copy
 
 ```javascript
 const original = {
-
   name: "Sudhir",
 
   address: {
-    city: "Pune"
-  }
-
+    city: "Pune",
+  },
 };
 
-const copy =
-  Object.assign(
-    {},
-    original
-  );
+const copy = Object.assign({}, original);
 ```
 
 Memory:
@@ -1637,17 +1436,14 @@ copy
  address ---> SAME {}
 ```
 
-***
+---
 
 ### Modify Copy
 
 ```javascript
-copy.address.city =
-  "Mumbai";
+copy.address.city = "Mumbai";
 
-console.log(
-  original.address.city
-);
+console.log(original.address.city);
 ```
 
 Output:
@@ -1664,7 +1460,7 @@ Reason:
 Nested object reference shared.
 ```
 
-***
+---
 
 ## Visual Representation
 
@@ -1681,7 +1477,7 @@ copy
 
 Both point to same nested object.
 
-***
+---
 
 # Deep Copy
 
@@ -1689,26 +1485,18 @@ Both point to same nested object.
 
 ```javascript
 const original = {
-
   name: "Sudhir",
 
   address: {
-    city: "Pune"
-  }
-
+    city: "Pune",
+  },
 };
 
-const copy =
-  structuredClone(
-    original
-  );
+const copy = structuredClone(original);
 
-copy.address.city =
-  "Mumbai";
+copy.address.city = "Mumbai";
 
-console.log(
-  original.address.city
-);
+console.log(original.address.city);
 ```
 
 Output:
@@ -1719,15 +1507,12 @@ Pune
 
 ✅ Original remains unchanged.
 
-***
+---
 
 ## JSON Method
 
 ```javascript
-const copy =
-  JSON.parse(
-    JSON.stringify(original)
-  );
+const copy = JSON.parse(JSON.stringify(original));
 ```
 
 Works for:
@@ -1746,7 +1531,7 @@ Map Lost
 Set Lost
 ```
 
-***
+---
 
 # Interview Answer
 
@@ -1764,39 +1549,33 @@ Only top-level properties copied.
 Nested objects share references.
 ```
 
-***
+---
 
 # 3. Complex Object.groupBy() Examples
 
-***
+---
 
 ## Group Employees by Department
 
 ```javascript
 const employees = [
-
   {
     name: "Sudhir",
-    dept: "IT"
+    dept: "IT",
   },
 
   {
     name: "John",
-    dept: "HR"
+    dept: "HR",
   },
 
   {
     name: "Priya",
-    dept: "IT"
-  }
-
+    dept: "IT",
+  },
 ];
 
-const grouped =
-  Object.groupBy(
-    employees,
-    emp => emp.dept
-  );
+const grouped = Object.groupBy(employees, (emp) => emp.dept);
 
 console.log(grouped);
 ```
@@ -1810,7 +1589,7 @@ Output:
 }
 ```
 
-***
+---
 
 # Group By Multiple Conditions
 
@@ -1818,43 +1597,33 @@ Output:
 
 ```javascript
 const users = [
-
   {
     name: "A",
-    age: 20
+    age: 20,
   },
 
   {
     name: "B",
-    age: 35
+    age: 35,
   },
 
   {
     name: "C",
-    age: 55
-  }
-
+    age: 55,
+  },
 ];
 ```
 
-***
+---
 
 ```javascript
-const grouped =
-  Object.groupBy(
-    users,
-    user => {
+const grouped = Object.groupBy(users, (user) => {
+  if (user.age < 30) return "Young";
 
-      if (user.age < 30)
-        return "Young";
+  if (user.age < 50) return "Middle";
 
-      if (user.age < 50)
-        return "Middle";
-
-      return "Senior";
-
-    }
-  );
+  return "Senior";
+});
 
 console.log(grouped);
 ```
@@ -1869,35 +1638,29 @@ Output:
 }
 ```
 
-***
+---
 
 # Group Orders by Status
 
 ```javascript
 const orders = [
-
   {
     id: 1,
-    status: "Pending"
+    status: "Pending",
   },
 
   {
     id: 2,
-    status: "Completed"
+    status: "Completed",
   },
 
   {
     id: 3,
-    status: "Pending"
-  }
-
+    status: "Pending",
+  },
 ];
 
-const grouped =
-  Object.groupBy(
-    orders,
-    order => order.status
-  );
+const grouped = Object.groupBy(orders, (order) => order.status);
 ```
 
 Output:
@@ -1915,36 +1678,22 @@ Output:
 }
 ```
 
-***
+---
 
 # React Example
 
 ```javascript
-const grouped =
-  Object.groupBy(
-    employees,
-    emp => emp.department
-  );
+const grouped = Object.groupBy(employees, (emp) => emp.department);
 
-Object.entries(grouped)
-  .map(
-    ([department, users]) => (
+Object.entries(grouped).map(([department, users]) => (
+  <div key={department}>
+    <h2>{department}</h2>
 
-      <div key={department}>
-
-        <h2>
-          {department}
-        </h2>
-
-        {users.map(user => (
-          <p key={user.id}>
-            {user.name}
-          </p>
-        ))}
-
-      </div>
-    )
-  );
+    {users.map((user) => (
+      <p key={user.id}>{user.name}</p>
+    ))}
+  </div>
+));
 ```
 
 Useful for:
@@ -1959,7 +1708,7 @@ Order Management
 Analytics Screens
 ```
 
-***
+---
 
 # Senior Interview Answers
 
@@ -1977,7 +1726,7 @@ Creates completely independent copies
 of nested objects and arrays.
 ```
 
-***
+---
 
 ### When would you use Object.entries()?
 
@@ -1993,7 +1742,7 @@ Converting to Maps
 React Rendering
 ```
 
-***
+---
 
 ### When would you use Object.groupBy()?
 
@@ -2011,7 +1760,7 @@ Department/User Segregation
 E-commerce Order Grouping
 ```
 
-***
+---
 
 # Quick Interview Comparison
 
@@ -2029,7 +1778,7 @@ E-commerce Order Grouping
 
 These are **frequently asked Senior JavaScript / React Interview Questions**.
 
-***
+---
 
 # 1. Accessing Property Descriptors
 
@@ -2039,15 +1788,10 @@ Every property has metadata called a **Property Descriptor**.
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
-console.log(
-  Object.getOwnPropertyDescriptor(
-    user,
-    "name"
-  )
-);
+console.log(Object.getOwnPropertyDescriptor(user, "name"));
 ```
 
 Output:
@@ -2070,21 +1814,17 @@ Output:
 | enumerable   | Shows in loops               |
 | configurable | Can delete/change descriptor |
 
-***
+---
 
 ## getOwnPropertyDescriptors()
 
 Get all descriptors.
 
 ```javascript
-console.log(
-  Object.getOwnPropertyDescriptors(
-    user
-  )
-);
+console.log(Object.getOwnPropertyDescriptors(user));
 ```
 
-***
+---
 
 # 2. Adding or Changing Properties
 
@@ -2093,14 +1833,10 @@ console.log(
 ```javascript
 const user = {};
 
-Object.defineProperty(
-  user,
-  "name",
-  {
-    value: "Sudhir",
-    writable: false
-  }
-);
+Object.defineProperty(user, "name", {
+  value: "Sudhir",
+  writable: false,
+});
 
 user.name = "John";
 
@@ -2115,32 +1851,29 @@ Sudhir
 
 Cannot change.
 
-***
+---
 
 ## defineProperties()
 
 Multiple properties.
 
 ```javascript
-Object.defineProperties(
-  user,
-  {
-    name: {
-      value: "Sudhir"
-    },
+Object.defineProperties(user, {
+  name: {
+    value: "Sudhir",
+  },
 
-    age: {
-      value: 35
-    }
-  }
-);
+  age: {
+    value: 35,
+  },
+});
 ```
 
-***
+---
 
 # Object Protection
 
-***
+---
 
 # 3. Object.freeze()
 
@@ -2148,7 +1881,7 @@ Completely locks object.
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 Object.freeze(user);
@@ -2163,7 +1896,7 @@ Output:
 
 ```javascript
 {
-  name: "Sudhir"
+  name: "Sudhir";
 }
 ```
 
@@ -2175,7 +1908,7 @@ Output:
 
 ✅ Deletion
 
-***
+---
 
 ## Check
 
@@ -2189,7 +1922,7 @@ Output:
 true
 ```
 
-***
+---
 
 # 4. Object.seal()
 
@@ -2197,7 +1930,7 @@ Partially locks object.
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 Object.seal(user);
@@ -2215,7 +1948,7 @@ Output:
 
 ```javascript
 {
-  name: "John"
+  name: "John";
 }
 ```
 
@@ -2229,7 +1962,7 @@ Output:
 
 ❌ Delete existing
 
-***
+---
 
 ## Check
 
@@ -2237,7 +1970,7 @@ Output:
 Object.isSealed(user);
 ```
 
-***
+---
 
 # 5. Object.preventExtensions()
 
@@ -2245,12 +1978,10 @@ Only prevents adding properties.
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
-Object.preventExtensions(
-  user
-);
+Object.preventExtensions(user);
 
 user.city = "Pune";
 
@@ -2261,11 +1992,11 @@ Output:
 
 ```javascript
 {
-  name: "Sudhir"
+  name: "Sudhir";
 }
 ```
 
-***
+---
 
 ### Still Allows
 
@@ -2275,7 +2006,7 @@ Output:
 
 ❌ Add new
 
-***
+---
 
 ## Check
 
@@ -2289,18 +2020,18 @@ Output:
 false
 ```
 
-***
+---
 
 # Protection Comparison
 
 | Feature          | freeze | seal | preventExtensions |
 | ---------------- | ------ | ---- | ----------------- |
-| Add Property     | ❌      | ❌    | ❌                 |
-| Delete Property  | ❌      | ❌    | ✅                 |
-| Modify Property  | ❌      | ✅    | ✅                 |
-| Highest Security | ✅      | ❌    | ❌                 |
+| Add Property     | ❌     | ❌   | ❌                |
+| Delete Property  | ❌     | ❌   | ✅                |
+| Modify Property  | ❌     | ✅   | ✅                |
+| Highest Security | ✅     | ❌   | ❌                |
 
-***
+---
 
 # 6. delete Operator
 
@@ -2309,7 +2040,7 @@ Remove property.
 ```javascript
 const user = {
   name: "Sudhir",
-  age: 35
+  age: 35,
 };
 
 delete user.age;
@@ -2321,11 +2052,11 @@ Output:
 
 ```javascript
 {
-  name: "Sudhir"
+  name: "Sudhir";
 }
 ```
 
-***
+---
 
 # 7. Object.assign()
 
@@ -2333,19 +2064,14 @@ Merge or copy objects.
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const details = {
-  age: 35
+  age: 35,
 };
 
-const result =
-  Object.assign(
-    {},
-    user,
-    details
-  );
+const result = Object.assign({}, user, details);
 
 console.log(result);
 ```
@@ -2359,13 +2085,13 @@ Output:
 }
 ```
 
-***
+---
 
 # Object Prototypes
 
 One of the most important interview topics.
 
-***
+---
 
 # What is a Prototype?
 
@@ -2381,7 +2107,7 @@ Object.prototype
 
 Objects inherit methods and properties from their prototype.
 
-***
+---
 
 # 8. Object.create()
 
@@ -2389,17 +2115,12 @@ Creates object from an existing prototype.
 
 ```javascript
 const person = {
-
   greet() {
-
     console.log("Hello");
-
-  }
-
+  },
 };
 
-const user =
-  Object.create(person);
+const user = Object.create(person);
 
 user.name = "Sudhir";
 
@@ -2412,7 +2133,7 @@ Output:
 Hello
 ```
 
-***
+---
 
 # 9. constructor Property
 
@@ -2421,9 +2142,7 @@ Returns constructor function.
 ```javascript
 const user = {};
 
-console.log(
-  user.constructor
-);
+console.log(user.constructor);
 ```
 
 Output:
@@ -2432,16 +2151,14 @@ Output:
 ƒ Object()
 ```
 
-***
+---
 
 ### Array Example
 
 ```javascript
 const arr = [];
 
-console.log(
-  arr.constructor
-);
+console.log(arr.constructor);
 ```
 
 Output:
@@ -2450,7 +2167,7 @@ Output:
 ƒ Array()
 ```
 
-***
+---
 
 # 10. prototype Property
 
@@ -2461,17 +2178,11 @@ function Person(name) {
   this.name = name;
 }
 
-Person.prototype.greet =
-  function() {
+Person.prototype.greet = function () {
+  console.log(`Hello ${this.name}`);
+};
 
-    console.log(
-      `Hello ${this.name}`
-    );
-
-  };
-
-const user =
-  new Person("Sudhir");
+const user = new Person("Sudhir");
 
 user.greet();
 ```
@@ -2482,20 +2193,17 @@ Output:
 Hello Sudhir
 ```
 
-***
+---
 
 # Why Use Prototype?
 
 Without prototype:
 
 ```javascript
-function Person(name){
+function Person(name) {
+  this.name = name;
 
- this.name = name;
-
- this.greet =
-   function(){};
-
+  this.greet = function () {};
 }
 ```
 
@@ -2503,20 +2211,19 @@ Every object gets its own copy.
 
 Bad for memory.
 
-***
+---
 
 Using prototype:
 
 ```javascript
-Person.prototype.greet =
- function(){};
+Person.prototype.greet = function () {};
 ```
 
 One shared copy.
 
 Better performance.
 
-***
+---
 
 # 11. getOwnPropertyNames()
 
@@ -2525,26 +2232,19 @@ Returns all property names.
 ```javascript
 const user = {
   name: "Sudhir",
-  age: 35
+  age: 35,
 };
 
-console.log(
-  Object.getOwnPropertyNames(
-    user
-  )
-);
+console.log(Object.getOwnPropertyNames(user));
 ```
 
 Output:
 
 ```javascript
-[
- "name",
- "age"
-]
+["name", "age"];
 ```
 
-***
+---
 
 # 12. toString()
 
@@ -2552,12 +2252,10 @@ Convert object to string.
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
-console.log(
-  user.toString()
-);
+console.log(user.toString());
 ```
 
 Output:
@@ -2566,19 +2264,16 @@ Output:
 [object Object]
 ```
 
-***
+---
 
 # 13. valueOf()
 
 Gets primitive value.
 
 ```javascript
-const num =
-  new Number(10);
+const num = new Number(10);
 
-console.log(
-  num.valueOf()
-);
+console.log(num.valueOf());
 ```
 
 Output:
@@ -2587,7 +2282,7 @@ Output:
 10
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -2610,7 +2305,7 @@ preventExtensions()
 → Modify Allowed
 ```
 
-***
+---
 
 ### What is a Prototype Chain?
 
@@ -2624,7 +2319,7 @@ Object.prototype
 null
 ```
 
-***
+---
 
 ### Why use Prototypes?
 
@@ -2636,7 +2331,7 @@ Memory Optimisation
 Inheritance
 ```
 
-***
+---
 
 ### Difference Between defineProperty and direct assignment?
 
@@ -2646,7 +2341,7 @@ user.name = "Sudhir";
 
 Simple assignment.
 
-***
+---
 
 ```javascript
 Object.defineProperty(...)
@@ -2662,12 +2357,12 @@ configurable
 enumerable
 ```
 
-***
+---
 
 # Senior Interview Answer
 
 > JavaScript objects can be managed using methods such as `defineProperty`, `defineProperties`, `assign`, `entries`, `keys`, and `values`. Object protection can be implemented using `freeze`, `seal`, and `preventExtensions`, each offering different levels of immutability. JavaScript objects inherit properties and methods through prototypes, enabling powerful prototype-based inheritance. Methods placed on a constructor’s prototype are shared among all instances, reducing memory usage and improving performance.
->
+
 # 1. Object.defineProperty() Explained
 
 `Object.defineProperty()` gives precise control over object properties.
@@ -2675,39 +2370,28 @@ enumerable
 ## Syntax
 
 ```javascript
-Object.defineProperty(
-  object,
-  propertyName,
-  descriptor
-);
+Object.defineProperty(object, propertyName, descriptor);
 ```
 
 Descriptor options:
 
 ```javascript
 {
-  value,
-  writable,
-  enumerable,
-  configurable
+  (value, writable, enumerable, configurable);
 }
 ```
 
-***
+---
 
 ## Example 1: Read-Only Property
 
 ```javascript
 const user = {};
 
-Object.defineProperty(
-  user,
-  "id",
-  {
-    value: 101,
-    writable: false
-  }
-);
+Object.defineProperty(user, "id", {
+  value: 101,
+  writable: false,
+});
 
 user.id = 999;
 
@@ -2723,44 +2407,36 @@ Output:
 Since:
 
 ```javascript
-writable: false
+writable: false;
 ```
 
 the value cannot be changed.
 
-***
+---
 
 ## Example 2: Hide Property from Loops
 
 ```javascript
 const user = {};
 
-Object.defineProperty(
-  user,
-  "password",
-  {
-    value: "secret123",
-    enumerable: false
-  }
-);
+Object.defineProperty(user, "password", {
+  value: "secret123",
+  enumerable: false,
+});
 
-console.log(
-  Object.keys(user)
-);
+console.log(Object.keys(user));
 ```
 
 Output:
 
 ```javascript
-[]
+[];
 ```
 
 Property exists:
 
 ```javascript
-console.log(
-  user.password
-);
+console.log(user.password);
 ```
 
 Output:
@@ -2769,21 +2445,17 @@ Output:
 secret123
 ```
 
-***
+---
 
 ## Example 3: Prevent Deletion
 
 ```javascript
 const user = {};
 
-Object.defineProperty(
-  user,
-  "name",
-  {
-    value: "Sudhir",
-    configurable: false
-  }
-);
+Object.defineProperty(user, "name", {
+  value: "Sudhir",
+  configurable: false,
+});
 
 delete user.name;
 
@@ -2796,7 +2468,7 @@ Output:
 Sudhir
 ```
 
-***
+---
 
 ## Real Project Example
 
@@ -2805,15 +2477,10 @@ Configuration Object
 ```javascript
 const config = {};
 
-Object.defineProperty(
-  config,
-  "API_URL",
-  {
-    value:
-      "https://api.company.com",
-    writable: false
-  }
-);
+Object.defineProperty(config, "API_URL", {
+  value: "https://api.company.com",
+  writable: false,
+});
 ```
 
 Purpose:
@@ -2823,7 +2490,7 @@ Prevent accidental modification
 of production configuration.
 ```
 
-***
+---
 
 # 2. Object.freeze() in Real Projects
 
@@ -2841,15 +2508,13 @@ Prevents:
 ✅ Delete
 ```
 
-***
+---
 
 ## Example
 
 ```javascript
 const settings = {
-
-  theme: "dark"
-
+  theme: "dark",
 };
 
 Object.freeze(settings);
@@ -2867,11 +2532,11 @@ Output:
 
 ```javascript
 {
-  theme: "dark"
+  theme: "dark";
 }
 ```
 
-***
+---
 
 ## React Redux Example
 
@@ -2879,11 +2544,9 @@ Redux state should be immutable.
 
 ```javascript
 const initialState = Object.freeze({
-
   users: [],
 
-  loading: false
-
+  loading: false,
 });
 ```
 
@@ -2897,32 +2560,27 @@ Predictable state updates
 Easier debugging
 ```
 
-***
+---
 
 ## Environment Config Example
 
 ```javascript
 const ENV = Object.freeze({
+  API_URL: "https://api.com",
 
-  API_URL:
-    "https://api.com",
-
-  APP_NAME:
-    "MyApp"
-
+  APP_NAME: "MyApp",
 });
 ```
 
 Now:
 
 ```javascript
-ENV.API_URL =
-  "https://hack.com";
+ENV.API_URL = "https://hack.com";
 ```
 
 Won't work.
 
-***
+---
 
 ## Important Interview Question
 
@@ -2930,21 +2588,16 @@ Won't work.
 
 ```javascript
 const user = {
-
   address: {
-    city: "Pune"
-  }
-
+    city: "Pune",
+  },
 };
 
 Object.freeze(user);
 
-user.address.city =
-  "Mumbai";
+user.address.city = "Mumbai";
 
-console.log(
-  user.address.city
-);
+console.log(user.address.city);
 ```
 
 Output:
@@ -2961,35 +2614,29 @@ freeze() is shallow.
 
 Nested objects remain mutable.
 
-***
+---
 
 ## Deep Freeze Example
 
 ```javascript
-function deepFreeze(obj){
-
-  Object.keys(obj)
-    .forEach(key => {
-
-      if (
-        typeof obj[key] === "object"
-      ) {
-        deepFreeze(obj[key]);
-      }
-
-    });
+function deepFreeze(obj) {
+  Object.keys(obj).forEach((key) => {
+    if (typeof obj[key] === "object") {
+      deepFreeze(obj[key]);
+    }
+  });
 
   return Object.freeze(obj);
 }
 ```
 
-***
+---
 
 # 3. Prototype Inheritance
 
 Most important JavaScript interview topic.
 
-***
+---
 
 ## What is a Prototype?
 
@@ -3005,25 +2652,18 @@ Object.prototype
 
 Objects inherit methods from their prototype.
 
-***
+---
 
 ## Example 1: Object.create()
 
 ```javascript
 const person = {
-
   greet() {
-
-    console.log(
-      "Hello"
-    );
-
-  }
-
+    console.log("Hello");
+  },
 };
 
-const user =
-  Object.create(person);
+const user = Object.create(person);
 
 user.name = "Sudhir";
 
@@ -3039,7 +2679,7 @@ Sudhir
 Hello
 ```
 
-***
+---
 
 ## Visual Representation
 
@@ -3053,31 +2693,22 @@ Object.prototype
 null
 ```
 
-***
+---
 
 ## Example 2: Constructor Function + Prototype
 
 ```javascript
-function Person(name){
-
+function Person(name) {
   this.name = name;
-
 }
 
-Person.prototype.greet =
-  function() {
+Person.prototype.greet = function () {
+  console.log(`Hello ${this.name}`);
+};
 
-    console.log(
-      `Hello ${this.name}`
-    );
+const user1 = new Person("Sudhir");
 
-  };
-
-const user1 =
-  new Person("Sudhir");
-
-const user2 =
-  new Person("John");
+const user2 = new Person("John");
 
 user1.greet();
 user2.greet();
@@ -3090,20 +2721,17 @@ Hello Sudhir
 Hello John
 ```
 
-***
+---
 
 ## Why Use Prototype?
 
 ### Bad
 
 ```javascript
-function Person(name){
-
+function Person(name) {
   this.name = name;
 
-  this.greet =
-    function(){};
-
+  this.greet = function () {};
 }
 ```
 
@@ -3115,20 +2743,19 @@ Separate greet function
 
 Higher memory usage.
 
-***
+---
 
 ### Good
 
 ```javascript
-Person.prototype.greet =
-  function(){};
+Person.prototype.greet = function () {};
 ```
 
 One shared copy.
 
 All objects reuse it.
 
-***
+---
 
 ## Memory Comparison
 
@@ -3144,7 +2771,7 @@ user3 → greet()
 
 3 copies.
 
-***
+---
 
 ### With Prototype
 
@@ -3160,49 +2787,30 @@ user3
 
 Much more efficient.
 
-***
+---
 
 ## Example 3: Inheritance
 
 ```javascript
-function Animal(name){
-
+function Animal(name) {
   this.name = name;
-
 }
 
-Animal.prototype.eat =
-  function() {
+Animal.prototype.eat = function () {
+  console.log(`${this.name} eating`);
+};
 
-    console.log(
-      `${this.name} eating`
-    );
-
-  };
-
-function Dog(name){
-
-  Animal.call(
-    this,
-    name
-  );
-
+function Dog(name) {
+  Animal.call(this, name);
 }
 
-Dog.prototype =
-  Object.create(
-    Animal.prototype
-  );
+Dog.prototype = Object.create(Animal.prototype);
 
-Dog.prototype.bark =
-  function() {
+Dog.prototype.bark = function () {
+  console.log("Bark");
+};
 
-    console.log("Bark");
-
-  };
-
-const dog =
-  new Dog("Tommy");
+const dog = new Dog("Tommy");
 
 dog.eat();
 
@@ -3216,7 +2824,7 @@ Tommy eating
 Bark
 ```
 
-***
+---
 
 # Frequently Asked Interview Questions
 
@@ -3224,11 +2832,11 @@ Bark
 
 | Method              | Add | Delete | Modify |
 | ------------------- | --- | ------ | ------ |
-| freeze()            | ❌   | ❌      | ❌      |
-| seal()              | ❌   | ❌      | ✅      |
-| preventExtensions() | ❌   | ✅      | ✅      |
+| freeze()            | ❌  | ❌     | ❌     |
+| seal()              | ❌  | ❌     | ✅     |
+| preventExtensions() | ❌  | ✅     | ✅     |
 
-***
+---
 
 ### Why Use Object.defineProperty()?
 
@@ -3242,7 +2850,7 @@ Controlled access
 Framework internals
 ```
 
-***
+---
 
 ### Why Are Prototypes Important?
 
@@ -3256,7 +2864,7 @@ Memory Efficiency
 Performance Optimisation
 ```
 
-***
+---
 
 # Senior-Level Interview Answer
 
@@ -3300,42 +2908,44 @@ JavaScript provides varying levels of property control, ranging from individual 
 
 Fine-grained control over property behavior using descriptors:
 
-* `writable`: Controls value mutability.
-* `enumerable`: Controls visibility during iteration (`for...in`, `Object.keys()`).
-* `configurable`: Controls ability to delete properties or modify descriptor flags.
+- `writable`: Controls value mutability.
+- `enumerable`: Controls visibility during iteration (`for...in`, `Object.keys()`).
+- `configurable`: Controls ability to delete properties or modify descriptor flags.
 
 ```javascript
 const config = {};
 
 Object.defineProperty(config, "API_ENDPOINT", {
   value: "https://api.domain.com/v1",
-  writable: false,     // Read-only
-  enumerable: true,    // Visible in iterations
-  configurable: false  // Cannot be deleted or reconfigured
+  writable: false, // Read-only
+  enumerable: true, // Visible in iterations
+  configurable: false, // Cannot be deleted or reconfigured
 });
-
 ```
 
 ### Protection Level Comparison
 
 | API Method                       | Add Properties | Delete Properties | Modify Property Values | Reconfigure Descriptors |
 | -------------------------------- | -------------- | ----------------- | ---------------------- | ----------------------- |
-| **`Object.preventExtensions()`** | ❌              | ✅                 | ✅                      | ✅                       |
-| **`Object.seal()`**              | ❌              | ❌                 | ✅                      | ❌                       |
-| **`Object.freeze()`**            | ❌              | ❌                 | ❌                      | ❌                       |
+| **`Object.preventExtensions()`** | ❌             | ✅                | ✅                     | ✅                      |
+| **`Object.seal()`**              | ❌             | ❌                | ✅                     | ❌                      |
+| **`Object.freeze()`**            | ❌             | ❌                | ❌                     | ❌                      |
 
 > **Crucial Distinction**: `Object.freeze()` performs a **shallow freeze**. Nested object properties remain mutable unless recursively frozen with a `deepFreeze` implementation.
 
 ```javascript
 function deepFreeze(obj) {
   Object.keys(obj).forEach((key) => {
-    if (typeof obj[key] === "object" && obj[key] !== null && !Object.isFrozen(obj[key])) {
+    if (
+      typeof obj[key] === "object" &&
+      obj[key] !== null &&
+      !Object.isFrozen(obj[key])
+    ) {
       deepFreeze(obj[key]);
     }
   });
   return Object.freeze(obj);
 }
-
 ```
 
 ---
@@ -3347,8 +2957,8 @@ Modern JavaScript (ES6+) provides built-in methods for data transformation, iter
 ```javascript
 const records = [
   { id: 1, role: "admin", active: true },
-  { id: 2, role: "user",  active: true },
-  { id: 3, role: "admin", active: false }
+  { id: 2, role: "user", active: true },
+  { id: 3, role: "admin", active: false },
 ];
 
 // 1. Grouping Array Data into Objects (ES2024 Object.groupBy)
@@ -3356,13 +2966,12 @@ const groupedByRole = Object.groupBy(records, (item) => item.role);
 
 // 2. Extracting Enumerable Properties
 const sample = { a: 1, b: 2 };
-const keys   = Object.keys(sample);    // ["a", "b"]
-const values = Object.values(sample);  // [1, 2]
-const entries= Object.entries(sample); // [["a", 1], ["b", 2]]
+const keys = Object.keys(sample); // ["a", "b"]
+const values = Object.values(sample); // [1, 2]
+const entries = Object.entries(sample); // [["a", 1], ["b", 2]]
 
 // 3. Reconstructing Objects
 const reconstructed = Object.fromEntries(entries); // { a: 1, b: 2 }
-
 ```
 
 ---
@@ -3395,15 +3004,18 @@ Attaching methods inside constructors creates distinct function references per i
 // ❌ Memory Inefficient: Creates a new function allocation for every instance
 function InefficientUser(name) {
   this.name = name;
-  this.getRole = function() { return "User"; };
+  this.getRole = function () {
+    return "User";
+  };
 }
 
 // ✅ Memory Efficient: Shares a single function reference on the prototype
 function EfficientUser(name) {
   this.name = name;
 }
-EfficientUser.prototype.getRole = function() { return "User"; };
-
+EfficientUser.prototype.getRole = function () {
+  return "User";
+};
 ```
 
 ---
@@ -3415,19 +3027,18 @@ Understanding memory referencing is critical when cloning or state management (e
 ```javascript
 const state = {
   user: "Alice",
-  settings: { theme: "dark" }
+  settings: { theme: "dark" },
 };
 
 // 1. Shallow Copy (Spread / Object.assign)
 const shallowCopy = { ...state };
-shallowCopy.settings.theme = "light"; 
+shallowCopy.settings.theme = "light";
 // ⚠️ Mutates state.settings.theme as references are shared!
 
 // 2. Deep Copy (structuredClone)
 const deepCopy = structuredClone(state);
-deepCopy.settings.theme = "system"; 
+deepCopy.settings.theme = "system";
 // ✅ Safe: state.settings.theme remains "dark"
-
 ```
 
 ### Deep Copy Method Matrix
@@ -3464,8 +3075,8 @@ What will be logged to the console when running the following code?
 const vehicleProto = {
   engine: "V6",
   details: {
-    serviceCount: 2
-  }
+    serviceCount: 2,
+  },
 };
 
 const car = Object.create(vehicleProto);
@@ -3474,7 +3085,7 @@ Object.defineProperty(car, "brand", {
   value: "Apex Auto",
   writable: false,
   enumerable: true,
-  configurable: false
+  configurable: false,
 });
 
 // Operations
@@ -3489,7 +3100,6 @@ console.log(car.brand);
 console.log(car.engine);
 console.log(vehicleProto.engine);
 console.log(car.details.serviceCount);
-
 ```
 
 > **Output:**
@@ -3511,10 +3121,10 @@ V6
 5. **`delete car.engine`**: Deletes the **own property** `engine` from `car`. The prototype property `vehicleProto.engine` remains intact.
 6. **Console logs**:
 
-* `car.brand` $\rightarrow$ `"Apex Auto"` (delete failed).
-* `car.engine` $\rightarrow$ Prototype lookup returns `"V6"`, but wait: `delete car.engine` removed the own property, leaving `vehicleProto.engine` visible!
-* `vehicleProto.engine` $\rightarrow$ `"V6"` (was never modified).
-* `car.details.serviceCount` $\rightarrow$ `3` (mutated via nested reference).
+- `car.brand` $\rightarrow$ `"Apex Auto"` (delete failed).
+- `car.engine` $\rightarrow$ Prototype lookup returns `"V6"`, but wait: `delete car.engine` removed the own property, leaving `vehicleProto.engine` visible!
+- `vehicleProto.engine` $\rightarrow$ `"V6"` (was never modified).
+- `car.details.serviceCount` $\rightarrow$ `3` (mutated via nested reference).
 
 ---
 
@@ -3529,7 +3139,7 @@ Object.defineProperty(user, "token", {
   value: "XYZ-999",
   enumerable: false,
   writable: true,
-  configurable: true
+  configurable: true,
 });
 
 user.role = "admin";
@@ -3544,7 +3154,6 @@ console.log(Object.keys(user));
 console.log(Object.getOwnPropertyNames(user));
 console.log(user.token);
 console.log(Object.isFrozen(user));
-
 ```
 
 > **Output:**
@@ -3563,15 +3172,15 @@ true
 2. **`Object.freeze(user)`**: Freezing an object makes all existing properties `configurable: false` and `writable: false`, regardless of whether they are enumerable or non-enumerable.
 3. **Modifications**:
 
-* `user.role = "guest"` fails because `Object.freeze` set `writable: false` on `role`.
-* `user.token = "ABC-111"` fails because `Object.freeze` also set `writable: false` on `token`.
+- `user.role = "guest"` fails because `Object.freeze` set `writable: false` on `role`.
+- `user.token = "ABC-111"` fails because `Object.freeze` also set `writable: false` on `token`.
 
 1. **Console logs**:
 
-* `Object.keys(user)` $\rightarrow$ Returns only **enumerable** own property names: `["role"]`.
-* `Object.getOwnPropertyNames(user)` $\rightarrow$ Returns **all** own property names (both enumerable and non-enumerable): `["token", "role"]`.
-* `user.token` $\rightarrow$ `"XYZ-999"` (write failed due to freeze).
-* `Object.isFrozen(user)` $\rightarrow$ `true`.
+- `Object.keys(user)` $\rightarrow$ Returns only **enumerable** own property names: `["role"]`.
+- `Object.getOwnPropertyNames(user)` $\rightarrow$ Returns **all** own property names (both enumerable and non-enumerable): `["token", "role"]`.
+- `user.token` $\rightarrow$ `"XYZ-999"` (write failed due to freeze).
+- `Object.isFrozen(user)` $\rightarrow$ `true`.
 
 ---
 
@@ -3584,16 +3193,16 @@ function Device(name) {
   this.name = name;
   this.status = "OFF";
 
-  this.getStatus = function() {
+  this.getStatus = function () {
     return `Instance: ${this.status}`;
   };
 }
 
-Device.prototype.getStatus = function() {
+Device.prototype.getStatus = function () {
   return `Prototype: ${this.status}`;
 };
 
-Device.prototype.toggle = function() {
+Device.prototype.toggle = function () {
   this.status = this.status === "OFF" ? "ON" : "OFF";
 };
 
@@ -3605,7 +3214,6 @@ router.toggle();
 delete router.getStatus;
 
 console.log(router.getStatus());
-
 ```
 
 > **Output:**
@@ -3619,9 +3227,9 @@ Prototype: ON
 #### Step-by-Step Breakdown
 
 1. **Instantiation**: `new Device("Router")` creates an own property `getStatus` on `router` inside the constructor.
-2. **First `console.log(router.getStatus())**`: JS checks own properties first. It finds the instance-level `getStatus()` and logs `"Instance: OFF"`.
+2. **First `console.log(router.getStatus())**`: JS checks own properties first. It finds the instance-level `getStatus()`and logs`"Instance: OFF"`.
 3. **`router.toggle()`**: The `toggle` method lives on `Device.prototype`. When invoked as `router.toggle()`, `this` binds to `router`. It reads `router.status` (`"OFF"`) and assigns `router.status = "ON"` as an own property write.
 4. **`delete router.getStatus`**: Deletes the **own property** `getStatus` from `router`. It does **not** affect `Device.prototype.getStatus`.
-5. **Second `console.log(router.getStatus())**`: Now that the own property is gone, property lookup continues up the chain to `Device.prototype.getStatus`. `this` is still `router` (where `status` is now `"ON"`), outputting `"Prototype: ON"`.
+5. **Second `console.log(router.getStatus())**`: Now that the own property is gone, property lookup continues up the chain to `Device.prototype.getStatus`. `this`is still`router`(where`status`is now`"ON"`), outputting `"Prototype: ON"`.
 
 ---

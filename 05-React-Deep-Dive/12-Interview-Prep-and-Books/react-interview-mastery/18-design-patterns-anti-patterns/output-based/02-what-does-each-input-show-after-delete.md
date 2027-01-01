@@ -1,6 +1,6 @@
 # After Deleting the First Item, What Does Each Remaining Input Show?
 
-```jsx
+```js
 function EditableList() {
   const [items, setItems] = useState(["Alice", "Bob", "Carol"]);
 

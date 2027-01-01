@@ -4,7 +4,7 @@ A signup form uses `useEffect` to compute `isFormValid` whenever any field chang
 
 **Approach:** The root cause is storing a derivable value (`isFormValid`) in its own state instead of computing it during render — the effect-based sync always lags one render behind the fields that actually changed, creating the flash QA saw. Remove the effect and compute validity directly in the render body.
 
-```jsx
+```js
 // Before
 const [isFormValid, setIsFormValid] = useState(false);
 useEffect(() => {

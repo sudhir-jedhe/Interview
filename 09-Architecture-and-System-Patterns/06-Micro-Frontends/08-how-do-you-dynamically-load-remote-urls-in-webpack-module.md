@@ -16,10 +16,9 @@ In your host application's HTML or environment config script, define the remote 
 <!-- public/config.js - Injected or swapped out per environment in CI/CD -->
 <script>
   window.__REMOTE_URLS__ = {
-    remoteApp: "https://staging-remote.example.com/remoteEntry.js" // Dev, Staging, or Prod URL
+    remoteApp: "https://staging-remote.example.com/remoteEntry.js", // Dev, Staging, or Prod URL
   };
 </script>
-
 ```
 
 #### 2. Host Webpack Configuration (`host-app/webpack.config.js`)
@@ -27,12 +26,12 @@ In your host application's HTML or environment config script, define the remote 
 Use the `promise` syntax in the `remotes` configuration to dynamically inject the script tag at runtime:
 
 ```javascript
-const ModuleFederationPlugin = require('webpack/lib/container/ModuleFederationPlugin');
+const ModuleFederationPlugin = require("webpack/lib/container/ModuleFederationPlugin");
 
 module.exports = {
   plugins: [
     new ModuleFederationPlugin({
-      name: 'hostApp',
+      name: "hostApp",
       remotes: {
         remoteApp: `promise new Promise((resolve, reject) => {
           // Retrieve dynamic URL from window or fallback to default
@@ -65,13 +64,12 @@ module.exports = {
         })`,
       },
       shared: {
-        react: { singleton: true, requiredVersion: '^18.0.0' },
-        'react-dom': { singleton: true, requiredVersion: '^18.0.0' },
+        react: { singleton: true, requiredVersion: "^18.0.0" },
+        "react-dom": { singleton: true, requiredVersion: "^18.0.0" },
       },
     }),
   ],
 };
-
 ```
 
 ---
@@ -91,28 +89,28 @@ npm install @module-federation/utilities
 
 You don't even need to list the remote in `webpack.config.js`! You can import it on demand inside your React components using `importRemote`:
 
-```jsx
-import React, { Suspense, lazy } from 'react';
-import { importRemote } from '@module-federation/utilities';
+```js
+import React, { Suspense, lazy } from "react";
+import { importRemote } from "@module-federation/utilities";
 
 // Dynamically resolve the remote URL based on environment or window config
 const getRemoteUrl = () => {
-  if (process.env.NODE_ENV === 'production') {
-    return 'https://cdn.prod.example.com/remoteApp';
+  if (process.env.NODE_ENV === "production") {
+    return "https://cdn.prod.example.com/remoteApp";
   }
-  if (process.env.NODE_ENV === 'staging') {
-    return 'https://staging-remote.example.com';
+  if (process.env.NODE_ENV === "staging") {
+    return "https://staging-remote.example.com";
   }
-  return 'http://localhost:3001';
+  return "http://localhost:3001";
 };
 
 // Dynamically import component from remote url
 const RemoteHeader = lazy(() =>
   importRemote({
     url: getRemoteUrl(),
-    scope: 'remoteApp',    // Must match 'name' in Remote's webpack config
-    module: './Header',    // Must match 'exposes' in Remote's webpack config
-  })
+    scope: "remoteApp", // Must match 'name' in Remote's webpack config
+    module: "./Header", // Must match 'exposes' in Remote's webpack config
+  }),
 );
 
 export default function App() {
@@ -124,7 +122,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -136,45 +133,47 @@ If your remote URLs are known at build time for each environment (e.g., during G
 #### Host Webpack Config (`webpack.config.js`)
 
 ```javascript
-const ModuleFederationPlugin = require('webpack/lib/container/ModuleFederationPlugin');
-require('dotenv').config({ path: `./.env.${process.env.NODE_ENV || 'development'}` });
+const ModuleFederationPlugin = require("webpack/lib/container/ModuleFederationPlugin");
+require("dotenv").config({
+  path: `./.env.${process.env.NODE_ENV || "development"}`,
+});
 
-const REMOTE_APP_URL = process.env.REMOTE_APP_URL || 'http://localhost:3001/remoteEntry.js';
+const REMOTE_APP_URL =
+  process.env.REMOTE_APP_URL || "http://localhost:3001/remoteEntry.js";
 
 module.exports = {
   plugins: [
     new ModuleFederationPlugin({
-      name: 'hostApp',
+      name: "hostApp",
       remotes: {
         remoteApp: `remoteApp@${REMOTE_APP_URL}`,
       },
       shared: {
-        react: { singleton: true, requiredVersion: '^18.0.0' },
-        'react-dom': { singleton: true, requiredVersion: '^18.0.0' },
+        react: { singleton: true, requiredVersion: "^18.0.0" },
+        "react-dom": { singleton: true, requiredVersion: "^18.0.0" },
       },
     }),
   ],
 };
-
 ```
 
 #### Environment Files
 
-* **`.env.development`**
+- **`.env.development`**
 
 ```env
 REMOTE_APP_URL=http://localhost:3001/remoteEntry.js
 
 ```
 
-* **`.env.staging`**
+- **`.env.staging`**
 
 ```env
 REMOTE_APP_URL=https://staging.example.com/remoteEntry.js
 
 ```
 
-* **`.env.production`**
+- **`.env.production`**
 
 ```env
 REMOTE_APP_URL=https://cdn.example.com/remoteApp/remoteEntry.js

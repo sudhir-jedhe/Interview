@@ -14,46 +14,46 @@ The Server Action validates the array of items and returns path-specific error t
 
 ```typescript
 // app/actions/team-actions.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
+import { z } from "zod";
 
 export const MemberSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Invalid email address'),
-  role: z.enum(['ADMIN', 'MEMBER', 'VIEWER']),
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+  role: z.enum(["ADMIN", "MEMBER", "VIEWER"]),
 });
 
 export const TeamSchema = z.object({
-  teamName: z.string().min(3, 'Team name must be at least 3 characters'),
-  members: z.array(MemberSchema).min(1, 'At least one team member is required'),
+  teamName: z.string().min(3, "Team name must be at least 3 characters"),
+  members: z.array(MemberSchema).min(1, "At least one team member is required"),
 });
 
 export type TeamFormValues = z.infer<typeof TeamSchema>;
 
 export type ActionState = {
-  status: 'idle' | 'success' | 'error';
+  status: "idle" | "success" | "error";
   message?: string;
   fieldErrors?: Record<string, string[]>;
 };
 
 export async function createTeamAction(
   prevState: ActionState,
-  data: TeamFormValues
+  data: TeamFormValues,
 ): Promise<ActionState> {
   const parsed = TeamSchema.safeParse(data);
 
   if (!parsed.success) {
     const fieldErrors: Record<string, string[]> = {};
     for (const issue of parsed.error.issues) {
-      const key = issue.path.join('.');
+      const key = issue.path.join(".");
       if (!fieldErrors[key]) fieldErrors[key] = [];
       fieldErrors[key].push(issue.message);
     }
 
     return {
-      status: 'error',
-      message: 'Validation failed on the server.',
+      status: "error",
+      message: "Validation failed on the server.",
       fieldErrors,
     };
   }
@@ -61,17 +61,16 @@ export async function createTeamAction(
   try {
     // Database write / mutation
     return {
-      status: 'success',
+      status: "success",
       message: `Team "${parsed.data.teamName}" with ${parsed.data.members.length} members created!`,
     };
   } catch (err: any) {
     return {
-      status: 'error',
-      message: err.message || 'Database error occurred.',
+      status: "error",
+      message: err.message || "Database error occurred.",
     };
   }
 }
-
 ```
 
 ---
@@ -80,7 +79,7 @@ export async function createTeamAction(
 
 Wire React Hook Form to `useActionState` and sync server errors using an effect:
 
-```tsx
+```js
 // app/components/TeamFieldArrayForm.tsx
 'use client';
 
@@ -269,6 +268,6 @@ export function TeamFieldArrayForm() {
 
 ### Core Integration Principles
 
-* **Key Tracking with `field.id`:** Always use `key={field.id}` on mapped rows rather than `key={index}`. React Hook Form assigns internal UUIDs (`field.id`) so items retain their input values during reorders and deletions.
-* **Bridge with `startTransition`:** Because `handleSubmit` receives a parsed JS object rather than raw `FormData`, call the Server Action inside `startTransition(() => formAction(data))` to maintain concurrent rendering compatibility.
-* **Server-to-RHF Error Mapping:** Setting errors via `setError('members.0.email', { type: 'server', message })` ensures server-side invariants render inline beneath the exact failed input.
+- **Key Tracking with `field.id`:** Always use `key={field.id}` on mapped rows rather than `key={index}`. React Hook Form assigns internal UUIDs (`field.id`) so items retain their input values during reorders and deletions.
+- **Bridge with `startTransition`:** Because `handleSubmit` receives a parsed JS object rather than raw `FormData`, call the Server Action inside `startTransition(() => formAction(data))` to maintain concurrent rendering compatibility.
+- **Server-to-RHF Error Mapping:** Setting errors via `setError('members.0.email', { type: 'server', message })` ensures server-side invariants render inline beneath the exact failed input.

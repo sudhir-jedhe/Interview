@@ -10,8 +10,8 @@ Normally, when a parent component re-renders, React recursively re-renders all o
 
 ### `const MemoizedComponent = memo(SomeComponent, arePropsEqual?)`
 
-* **`SomeComponent`**: The component you want to memoize. `memo` does not mutate your component; it returns a new, memoized version of it.
-* **`arePropsEqual` (Optional)**: A custom comparison function of the signature `function arePropsEqual(prevProps, nextProps)`. It should return `true` if `prevProps` and `nextProps` are equal (preventing re-render), or `false` if they are different (triggering a re-render). If omitted, React compares every prop using shallow equality (`Object.is`).
+- **`SomeComponent`**: The component you want to memoize. `memo` does not mutate your component; it returns a new, memoized version of it.
+- **`arePropsEqual` (Optional)**: A custom comparison function of the signature `function arePropsEqual(prevProps, nextProps)`. It should return `true` if `prevProps` and `nextProps` are equal (preventing re-render), or `false` if they are different (triggering a re-render). If omitted, React compares every prop using shallow equality (`Object.is`).
 
 ---
 
@@ -21,15 +21,18 @@ Normally, when a parent component re-renders, React recursively re-renders all o
 
 If a component renders heavy UI based on specific props, wrapping it in `memo` ensures it only updates when those specific props change, ignoring parent re-renders.
 
-```jsx
-import { memo } from 'react';
+```js
+import { memo } from "react";
 
 // This component will only re-render if `name` or `age` changes
 const UserProfile = memo(function UserProfile({ name, age }) {
-  console.log('UserProfile rendered!');
-  return <div>{name} ({age})</div>;
+  console.log("UserProfile rendered!");
+  return (
+    <div>
+      {name} ({age})
+    </div>
+  );
 });
-
 ```
 
 ### Updating a memoized component using state
@@ -44,17 +47,23 @@ Because `memo` relies on shallow equality (`Object.is`), passing objects, arrays
 
 If shallow equality is too strict or too loose for your use case, you can provide a custom comparison function.
 
-```jsx
-const ProductCard = memo(function ProductCard({ product }) {
-  return <div>{product.title} - ${product.price}</div>;
-}, (prevProps, nextProps) => {
-  // Only re-render if the product ID or price actually changes
-  return (
-    prevProps.product.id === nextProps.product.id &&
-    prevProps.product.price === nextProps.product.price
-  );
-});
-
+```js
+const ProductCard = memo(
+  function ProductCard({ product }) {
+    return (
+      <div>
+        {product.title} - ${product.price}
+      </div>
+    );
+  },
+  (prevProps, nextProps) => {
+    // Only re-render if the product ID or price actually changes
+    return (
+      prevProps.product.id === nextProps.product.id &&
+      prevProps.product.price === nextProps.product.price
+    );
+  },
+);
 ```
 
 ---
@@ -63,8 +72,8 @@ const ProductCard = memo(function ProductCard({ product }) {
 
 ### My component re-renders when a prop is an object, array, or function
 
-* **Cause:** JavaScript compares objects and functions by reference, not value. Even if two objects have identical contents (`{ id: 1 } === { id: 1 }` evaluates to `false`), they are distinct references in memory. Every time the parent re-renders, new object or function literals are created, breaking `memo`.
-* **Fix:**
-* For objects and arrays, wrap them in `useMemo` in the parent component.
-* For functions, wrap them in `useCallback` in the parent component.
-* Alternatively, pass primitive values (like `productId` instead of the whole `product` object) down as props.
+- **Cause:** JavaScript compares objects and functions by reference, not value. Even if two objects have identical contents (`{ id: 1 } === { id: 1 }` evaluates to `false`), they are distinct references in memory. Every time the parent re-renders, new object or function literals are created, breaking `memo`.
+- **Fix:**
+- For objects and arrays, wrap them in `useMemo` in the parent component.
+- For functions, wrap them in `useCallback` in the parent component.
+- Alternatively, pass primitive values (like `productId` instead of the whole `product` object) down as props.

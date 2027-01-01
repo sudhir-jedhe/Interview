@@ -121,7 +121,7 @@ Let's say you're fetching a list of users from an API.
 
    Now, in your component, you can use the `useDispatch` hook to dispatch the `fetchUsers` async action and the `useSelector` hook to access the state.
 
-   ```jsx
+   ```js
    // src/components/UserList.js
    import React, { useEffect } from "react";
    import { useDispatch, useSelector } from "react-redux";
@@ -311,7 +311,7 @@ return state;
 
 export default userReducer;
 
-````jsx
+````js
 
 6. **Connecting the Component:**
 

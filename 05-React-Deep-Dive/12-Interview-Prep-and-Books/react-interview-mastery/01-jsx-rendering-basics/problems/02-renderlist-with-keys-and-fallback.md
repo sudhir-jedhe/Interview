@@ -17,25 +17,27 @@ Implement a `renderList(items, renderItem, options)` helper that maps an array o
 
 ## Solution
 
-```jsx
+```js
 // renderList: maps items to keyed elements, with a configurable empty-state fallback.
 function renderList(items, renderItem, options = {}) {
   const { getKey, emptyFallback = null } = options;
 
   if (!Array.isArray(items) || items.length === 0) {
-    return typeof emptyFallback === 'function' ? emptyFallback() : emptyFallback;
+    return typeof emptyFallback === "function"
+      ? emptyFallback()
+      : emptyFallback;
   }
 
   return items.map((item, index) => {
     let key;
-    if (typeof getKey === 'function') {
+    if (typeof getKey === "function") {
       key = getKey(item, index);
-    } else if (item && typeof item === 'object' && item.id !== undefined) {
+    } else if (item && typeof item === "object" && item.id !== undefined) {
       key = item.id;
     } else {
-      if (process.env.NODE_ENV !== 'production') {
+      if (process.env.NODE_ENV !== "production") {
         console.warn(
-          'renderList: falling back to index as key — pass options.getKey or ensure items have a stable `id` for lists that can reorder/filter.'
+          "renderList: falling back to index as key — pass options.getKey or ensure items have a stable `id` for lists that can reorder/filter.",
         );
       }
       key = index;
@@ -52,17 +54,30 @@ function renderList(items, renderItem, options = {}) {
 function TodoList({ todos }) {
   return (
     <ul>
-      {renderList(todos, (todo) => <li>{todo.text}</li>, {
-        emptyFallback: <li className="empty">No todos yet — add one above.</li>,
-      })}
+      {renderList(
+        todos,
+        (todo) => (
+          <li>{todo.text}</li>
+        ),
+        {
+          emptyFallback: (
+            <li className="empty">No todos yet — add one above.</li>
+          ),
+        },
+      )}
     </ul>
   );
 }
 
 // --- verification (conceptual, since this needs a DOM/JSX runtime to actually render) ---
-const withIds = [{ id: 'a', text: 'Buy milk' }, { id: 'b', text: 'Walk dog' }];
+const withIds = [
+  { id: "a", text: "Buy milk" },
+  { id: "b", text: "Walk dog" },
+];
 console.log(renderList(withIds, (t) => <li>{t.text}</li>).length); // 2 elements, keyed 'a' and 'b'
-console.log(renderList([], (t) => <li>{t.text}</li>, { emptyFallback: <li>Empty</li> }));
+console.log(
+  renderList([], (t) => <li>{t.text}</li>, { emptyFallback: <li>Empty</li> }),
+);
 // returns the <li>Empty</li> element instead of an empty array
 ```
 

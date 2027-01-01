@@ -19,8 +19,8 @@ J0:["$","$L1",null,{"label":"Click me","count":42,"date":"$D2026-08-26T12:00:00.
 
 ```
 
-* **`M1:...` (Module Reference):** Declares a Client Component import (file path, export name, and client bundle chunk URL).
-* **`J0:...` (Element Tree):** Represents a React Element (`$`) referencing the module `$L1` and holding the serialized props object.
+- **`M1:...` (Module Reference):** Declares a Client Component import (file path, export name, and client bundle chunk URL).
+- **`J0:...` (Element Tree):** Represents a React Element (`$`) referencing the module `$L1` and holding the serialized props object.
 
 #### Supported Serialized Data Types
 
@@ -34,7 +34,7 @@ J0:["$","$L1",null,{"label":"Click me","count":42,"date":"$D2026-08-26T12:00:00.
 | **`TypedArray` / `ArrayBuffer**` | Hex-encoded or base64 binary chunks                       | Converted back to typed buffers                                      |
 | **Promises (`Promise<T>`)**      | Serialized as an asynchronous chunk ID reference (`$@id`) | Delivered on the client as a native `Promise` consumable via `use()` |
 | **Server Actions**               | `$F<action-id>`                                           | Instantiated as executable callable proxy functions                  |
-| **Functions / Classes**          | **❌ Not Serializable** (Throws a serialization error)     | N/A                                                                  |
+| **Functions / Classes**          | **❌ Not Serializable** (Throws a serialization error)    | N/A                                                                  |
 
 ---
 
@@ -44,9 +44,9 @@ One of the most powerful features of RSC prop serialization is **streaming unres
 
 A Server Component can pass an unresolved promise directly to a Client Component as a prop without `await`ing it on the server:
 
-```tsx
+```js
 // ServerComponent.server.tsx
-import { ClientChat } from './ClientChat'; // 'use client'
+import { ClientChat } from "./ClientChat"; // 'use client'
 
 export default function Page() {
   // Starts data fetch on the server, but does NOT block rendering
@@ -54,10 +54,9 @@ export default function Page() {
 
   return <ClientChat messagesPromise={messagePromise} />;
 }
-
 ```
 
-```tsx
+```js
 // ClientChat.tsx ('use client')
 import { use } from 'react';
 
@@ -99,7 +98,7 @@ J0:["$","$L1",null,{"messagesPromise":"$@2"}]
 
 When a Server Action (a function marked with `'use server'`) is passed as a prop to a Client Component:
 
-```tsx
+```js
 // Server Component
 async function updateUser(formData: FormData) {
   'use server';
@@ -110,15 +109,14 @@ return <UserForm action={updateUser} />;
 
 ```
 
-* React **does not serialize the function code**.
-* It creates a unique cryptographic action ID referencing the server endpoint and serializes a function descriptor:
+- React **does not serialize the function code**.
+- It creates a unique cryptographic action ID referencing the server endpoint and serializes a function descriptor:
 
 ```json
-{"action": "$F1"}
-
+{ "action": "$F1" }
 ```
 
-* On the client, React inflates `$F1` into an `async` function that sends a `POST` request back to the server with the action ID and arguments when invoked.
+- On the client, React inflates `$F1` into an `async` function that sends a `POST` request back to the server with the action ID and arguments when invoked.
 
 ---
 

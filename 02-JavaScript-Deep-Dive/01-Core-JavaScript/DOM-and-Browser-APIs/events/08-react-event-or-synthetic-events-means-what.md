@@ -40,29 +40,27 @@ Instead of passing the browser's raw event object directly to your handlers, Rea
     event.preventDefault();
   }
 </script>
-
 ```
 
 **React JSX:**
 
-```jsx
+```js
 function SubmitButton() {
   function handleClick(e) {
     // `e` is a SyntheticEvent
     e.preventDefault();
-    
+
     // Access the underlying native browser event if needed:
     console.log(e.nativeEvent);
   }
 
   return <button onClick={handleClick}>Submit</button>;
 }
-
 ```
 
 ---
 
 ### Key Behavior Note (React 17+)
 
-* **No Event Pooling:** In React 16 and earlier, React reused (pooled) `SyntheticEvent` objects across different events for performance, meaning you could not access `e.target` inside asynchronous code (like `setTimeout`) without calling `e.persist()`.
-* **Modern React (17, 18+):** Event pooling was completely removed. You can freely access event properties inside `async/await`, Promises, or timeouts without any special setup.
+- **No Event Pooling:** In React 16 and earlier, React reused (pooled) `SyntheticEvent` objects across different events for performance, meaning you could not access `e.target` inside asynchronous code (like `setTimeout`) without calling `e.persist()`.
+- **Modern React (17, 18+):** Event pooling was completely removed. You can freely access event properties inside `async/await`, Promises, or timeouts without any special setup.

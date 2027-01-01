@@ -10,7 +10,7 @@ In traditional Server-Side Rendering (SSR), every component on the page must be 
 
 When a component only fetches data, renders markup, or transforms props (and requires no interactivity like `useState`, `useEffect`, or event handlers), it remains a Server Component (the default in modern frameworks like Next.js App Router).
 
-```tsx
+```js
 // ServerComponent.tsx (No 'use client')
 import marked from 'marked';         // 35 KB library
 import sanitizeHtml from 'sanitize-html'; // 60 KB library
@@ -30,8 +30,8 @@ export async function Article({ articleId }: { articleId: string }) {
 
 ```
 
-* **Traditional SSR:** `Article.tsx`, `marked`, `sanitize-html`, and internal dependencies (~100 KB+ of JS) would all be included in the client JavaScript bundle to hydrate the page.
-* **React Server Components:** **0 KB** of JavaScript is sent to the client for this component. The dependencies stay on the server; the client receives only the pre-computed HTML and lightweight Flight data stream.
+- **Traditional SSR:** `Article.tsx`, `marked`, `sanitize-html`, and internal dependencies (~100 KB+ of JS) would all be included in the client JavaScript bundle to hydrate the page.
+- **React Server Components:** **0 KB** of JavaScript is sent to the client for this component. The dependencies stay on the server; the client receives only the pre-computed HTML and lightweight Flight data stream.
 
 ---
 
@@ -49,8 +49,8 @@ React Server Components:
 
 ```
 
-* React **never hydrates Server Component nodes**.
-* Client-side React treats the output of Server Components as static structural slots, bypassing virtual DOM creation and event reconciliation for those subtrees.
+- React **never hydrates Server Component nodes**.
+- Client-side React treats the output of Server Components as static structural slots, bypassing virtual DOM creation and event reconciliation for those subtrees.
 
 ---
 
@@ -58,11 +58,11 @@ React Server Components:
 
 JavaScript is only sent down for components explicitly marked with `'use client'`. This restricts the client bundle to interactive "leaf nodes" (like buttons, form inputs, modals, or animated widgets).
 
-```tsx
+```js
 // Page.tsx (Server Component - 0 KB client JS)
-import { Sidebar } from './Sidebar';       // Server Component (0 KB)
-import { Feed } from './Feed';             // Server Component (0 KB)
-import { LikeButton } from './LikeButton'; // Client Component ('use client')
+import { Sidebar } from "./Sidebar"; // Server Component (0 KB)
+import { Feed } from "./Feed"; // Server Component (0 KB)
+import { LikeButton } from "./LikeButton"; // Client Component ('use client')
 
 export default async function Page() {
   const posts = await getPosts();
@@ -77,7 +77,6 @@ export default async function Page() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -97,6 +96,6 @@ Server-heavy libraries that previously bloated frontend bundles no longer touch 
 
 ### Summary of Performance Gains
 
-* **Smaller JS Payload:** Client bundles contain only interactive code, drastically improving initial download and parse times (improving **First Contentful Paint** and **Largest Contentful Paint**).
-* **Lower Main-Thread Execution Time:** By not executing component render logic for static subtrees, CPU usage drops, minimizing main-thread blocking (improving **Interaction to Next Paint / INP**).
-* **No `__NEXT_DATA__` / `window.__INITIAL_DATA__` Bloat:** Instead of serializing massive raw JSON payloads for client re-rendering, RSC streams structured Flight format only for properties passed into active client boundaries.
+- **Smaller JS Payload:** Client bundles contain only interactive code, drastically improving initial download and parse times (improving **First Contentful Paint** and **Largest Contentful Paint**).
+- **Lower Main-Thread Execution Time:** By not executing component render logic for static subtrees, CPU usage drops, minimizing main-thread blocking (improving **Interaction to Next Paint / INP**).
+- **No `__NEXT_DATA__` / `window.__INITIAL_DATA__` Bloat:** Instead of serializing massive raw JSON payloads for client re-rendering, RSC streams structured Flight format only for properties passed into active client boundaries.

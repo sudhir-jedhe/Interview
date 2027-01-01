@@ -16,7 +16,7 @@ Server Components are a major feature introduced in React 19, allowing component
 
 **Example:**
 
-```jsx
+```js
 // Users.server.jsx - Server Component fetching data
 export default async function Users() {
   const res = await fetch("https://api.example.com/users");
@@ -52,13 +52,13 @@ Actions simplify form submissions and state updates in React. With Actions:
 
 **Example:**
 
-```jsx
+```js
 "use server";
 export async function create() {
   // Insert data into a database
 }
 
-"use client";
+("use client");
 import { create } from "./actions";
 
 export default function TodoList() {
@@ -83,10 +83,10 @@ export default function TodoList() {
 
 **Example:**
 
-```jsx
+```js
 const [error, submitAction, isPending] = useActionState(
   async (_, newName) => await updateName(newName),
-  null
+  null,
 );
 
 return (
@@ -106,8 +106,8 @@ return (
 
 **Example:**
 
-```jsx
-import { useFormStatus } from 'react-dom';
+```js
+import { useFormStatus } from "react-dom";
 
 function DesignButton() {
   const { pending } = useFormStatus();
@@ -149,15 +149,11 @@ React 19 allows rendering `<Context>` as a provider instead of using `<Context.P
 
 **Example:**
 
-```jsx
-const ThemeContext = createContext('');
+```js
+const ThemeContext = createContext("");
 
-function App({children}) {
-  return (
-    <ThemeContext value="dark">
-      {children}
-    </ThemeContext>
-  );
+function App({ children }) {
+  return <ThemeContext value="dark">{children}</ThemeContext>;
 }
 ```
 

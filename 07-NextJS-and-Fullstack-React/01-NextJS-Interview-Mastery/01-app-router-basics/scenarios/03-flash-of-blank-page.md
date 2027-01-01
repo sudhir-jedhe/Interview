@@ -6,15 +6,15 @@ Your `/reports` page fetches a large dataset from an internal analytics service 
 
 The fix is simply adding `loading.tsx` next to `page.tsx` in the same route folder — Next.js automatically wraps the segment in `<Suspense fallback={<Loading />}>`, no manual `<Suspense>` wiring required:
 
-```tsx
+```js
 // app/reports/page.tsx
 export default async function ReportsPage() {
-  const data = await fetchLargeAnalyticsDataset() // slow on bad connections
-  return <ReportsChart data={data} />
+  const data = await fetchLargeAnalyticsDataset(); // slow on bad connections
+  return <ReportsChart data={data} />;
 }
 ```
 
-```tsx
+```js
 // app/reports/loading.tsx
 export default function Loading() {
   return (
@@ -22,8 +22,8 @@ export default function Loading() {
       <div className="chart-placeholder" />
       <p>Crunching the numbers…</p>
     </div>
-  )
+  );
 }
 ```
 
-Two follow-ups worth raising with the team while you're in there. First, if `ReportsChart` needs *some* data immediately (say, page title/filters) but the heavy chart data can lag, consider splitting the slow fetch into its own nested async component and wrapping just that piece in a manual `<Suspense>` — that way the header and filters render instantly even while the chart area shows its own inline fallback, rather than blocking the entire page behind one `loading.tsx`. Second, `loading.tsx` fires on every navigation into the segment, including fast repeat visits — if the dataset is cached and returns quickly, users might see a one-frame flash of the skeleton; that's expected and generally preferable to a fully blank screen, but worth calling out so it isn't mistaken for a bug later.
+Two follow-ups worth raising with the team while you're in there. First, if `ReportsChart` needs _some_ data immediately (say, page title/filters) but the heavy chart data can lag, consider splitting the slow fetch into its own nested async component and wrapping just that piece in a manual `<Suspense>` — that way the header and filters render instantly even while the chart area shows its own inline fallback, rather than blocking the entire page behind one `loading.tsx`. Second, `loading.tsx` fires on every navigation into the segment, including fast repeat visits — if the dataset is cached and returns quickly, users might see a one-frame flash of the skeleton; that's expected and generally preferable to a fully blank screen, but worth calling out so it isn't mistaken for a bug later.

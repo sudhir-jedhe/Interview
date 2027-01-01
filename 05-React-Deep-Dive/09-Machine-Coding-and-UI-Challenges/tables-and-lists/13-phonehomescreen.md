@@ -22,7 +22,7 @@ This is a very common **Senior React / Frontend Machine Coding Round**.
 
 ✅ Reusable Components
 
-***
+---
 
 # Folder Structure
 
@@ -38,11 +38,11 @@ src/
 └── styles.css
 ```
 
-***
+---
 
 # PhoneHomeScreen.tsx
 
-```tsx
+```js
 import { useEffect, useState } from "react";
 
 const apps = [
@@ -134,11 +134,11 @@ export default function PhoneHomeScreen() {
 }
 ```
 
-***
+---
 
 # App.tsx
 
-```tsx
+```js
 import PhoneHomeScreen from "./PhoneHomeScreen";
 import "./styles.css";
 
@@ -147,7 +147,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # styles.css
 
@@ -172,12 +172,7 @@ body {
 
   overflow: hidden;
 
-  background:
-    linear-gradient(
-      135deg,
-      #4f46e5,
-      #9333ea
-    );
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
 
   padding: 20px;
 
@@ -189,8 +184,7 @@ body {
 .status-bar {
   display: flex;
 
-  justify-content:
-    space-between;
+  justify-content: space-between;
 
   font-size: 14px;
 }
@@ -222,8 +216,7 @@ body {
 
   display: grid;
 
-  grid-template-columns:
-    repeat(4, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 
   gap: 20px;
 }
@@ -246,13 +239,7 @@ body {
 
   border-radius: 16px;
 
-  background:
-    rgba(
-      255,
-      255,
-      255,
-      0.2
-    );
+  background: rgba(255, 255, 255, 0.2);
 
   display: flex;
 
@@ -280,18 +267,11 @@ body {
 
   border-radius: 25px;
 
-  background:
-    rgba(
-      255,
-      255,
-      255,
-      0.2
-    );
+  background: rgba(255, 255, 255, 0.2);
 
   display: flex;
 
-  justify-content:
-    space-around;
+  justify-content: space-around;
 
   align-items: center;
 
@@ -299,21 +279,21 @@ body {
 }
 ```
 
-***
+---
 
 # Advanced Interview Enhancements
 
 ### 1. Drag & Drop Apps
 
-```tsx
-react-beautiful-dnd
+```js
+react - beautiful - dnd;
 ```
 
 ```text
 Move icons like Android/iPhone
 ```
 
-***
+---
 
 ### 2. App Folder
 
@@ -324,7 +304,7 @@ Move icons like Android/iPhone
  └ Instagram
 ```
 
-***
+---
 
 ### 3. Multiple Screens
 
@@ -336,11 +316,11 @@ Swipe Right
 Page 2
 ```
 
-***
+---
 
 ### 4. Notification Badges
 
-```tsx
+```js
 {
   name: "Mail",
   unread: 12
@@ -351,15 +331,15 @@ Page 2
 📧 🔴12
 ```
 
-***
+---
 
 ### 5. Dark / Light Theme
 
-```tsx
-const [theme, setTheme]
+```js
+const [theme, setTheme];
 ```
 
-***
+---
 
 ### 6. Widget Support
 
@@ -369,7 +349,7 @@ Weather Widget
 Calendar Widget
 ```
 
-***
+---
 
 ### Senior-Level Discussion Points
 

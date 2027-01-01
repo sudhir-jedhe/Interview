@@ -6,34 +6,34 @@ A class is useful when the toggle needs additional operations, such as reset, pr
 
 ```javascript
 class Toggle {
-    constructor(arr) {
-        if (!Array.isArray(arr) || arr.length === 0) {
-            throw new Error("Array cannot be empty.");
-        }
-
-        this.arr = arr;
-        this.index = 0;
+  constructor(arr) {
+    if (!Array.isArray(arr) || arr.length === 0) {
+      throw new Error("Array cannot be empty.");
     }
 
-    next() {
-        const value = this.arr[this.index];
-        this.index = (this.index + 1) % this.arr.length;
-        return value;
-    }
+    this.arr = arr;
+    this.index = 0;
+  }
 
-    reset() {
-        this.index = 0;
-    }
+  next() {
+    const value = this.arr[this.index];
+    this.index = (this.index + 1) % this.arr.length;
+    return value;
+  }
+
+  reset() {
+    this.index = 0;
+  }
 }
 
 const toggle = new Toggle(["A", "B", "C"]);
 
-console.log(toggle.next());  // A
-console.log(toggle.next());  // B
+console.log(toggle.next()); // A
+console.log(toggle.next()); // B
 
 toggle.reset();
 
-console.log(toggle.next());  // A
+console.log(toggle.next()); // A
 ```
 
 **When useful:** When state management becomes more complex than a single closure.
@@ -91,18 +91,18 @@ If you want a fixed set of options, make a shallow copy:
 
 ```javascript
 function toggle(arr) {
-    if (!Array.isArray(arr) || arr.length === 0) {
-        throw new Error("Input must be a non-empty array.");
-    }
+  if (!Array.isArray(arr) || arr.length === 0) {
+    throw new Error("Input must be a non-empty array.");
+  }
 
-    const items = [...arr];
-    let index = 0;
+  const items = [...arr];
+  let index = 0;
 
-    return () => {
-        const value = items[index];
-        index = (index + 1) % items.length;
-        return value;
-    };
+  return () => {
+    const value = items[index];
+    index = (index + 1) % items.length;
+    return value;
+  };
 }
 ```
 
@@ -114,8 +114,8 @@ This protects the toggle from changes to the original array's structure. It does
 const first = toggle(["A", "B", "C"]);
 const second = toggle(["A", "B", "C"]);
 
-console.log(first());  // A
-console.log(first());  // B
+console.log(first()); // A
+console.log(first()); // B
 
 console.log(second()); // A
 ```
@@ -128,38 +128,36 @@ Each call to `toggle()` creates a separate closure with its own index.
 
 A React implementation:
 
-```jsx
+```js
 import { useState } from "react";
 
 function ProductGallery({ images }) {
-    const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(0);
 
-    if (!images || images.length === 0) {
-        return <p>No images available.</p>;
-    }
+  if (!images || images.length === 0) {
+    return <p>No images available.</p>;
+  }
 
-    const nextImage = () => {
-        setIndex(current => (current + 1) % images.length);
-    };
+  const nextImage = () => {
+    setIndex((current) => (current + 1) % images.length);
+  };
 
-    const previousImage = () => {
-        setIndex(current =>
-            (current - 1 + images.length) % images.length
-        );
-    };
+  const previousImage = () => {
+    setIndex((current) => (current - 1 + images.length) % images.length);
+  };
 
-    return (
-        <div>
-            <img src={images[index]} alt="Product" />
+  return (
+    <div>
+      <img src={images[index]} alt="Product" />
 
-            <button onClick={previousImage}>Previous</button>
-            <button onClick={nextImage}>Next</button>
+      <button onClick={previousImage}>Previous</button>
+      <button onClick={nextImage}>Next</button>
 
-            <p>
-                Image {index + 1} of {images.length}
-            </p>
-        </div>
-    );
+      <p>
+        Image {index + 1} of {images.length}
+      </p>
+    </div>
+  );
 }
 ```
 

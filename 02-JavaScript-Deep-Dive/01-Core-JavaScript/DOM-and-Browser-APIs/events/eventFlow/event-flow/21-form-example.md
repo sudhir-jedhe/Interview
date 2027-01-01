@@ -2,33 +2,18 @@
 
 Very common React interview question.
 
-```jsx
+```js
 function LoginForm() {
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-  const handleSubmit =
-    (e) => {
-
-      e.preventDefault();
-
-      console.log(
-        "Form Submitted"
-      );
-    };
+    console.log("Form Submitted");
+  };
 
   return (
-
-    <form
-      onSubmit={
-        handleSubmit
-      }
-    >
-
-      <button>
-        Submit
-      </button>
-
+    <form onSubmit={handleSubmit}>
+      <button>Submit</button>
     </form>
-
   );
 }
 ```
@@ -46,5 +31,4 @@ No Reload
 Custom Submit Logic
 ```
 
-***
-
+---

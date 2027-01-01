@@ -173,7 +173,7 @@ If you need to handle more complex scenarios (such as `Date`, `RegExp`, `Map`, `
 
 ```js
 // Using lodash's isEqual function
-import isEqual from 'lodash/isEqual';
+import isEqual from "lodash/isEqual";
 
 const person1 = { firstName: "John", lastName: "Doe", age: 35 };
 const person2 = { firstName: "John", lastName: "Doe", age: 35 };
@@ -208,7 +208,6 @@ const a = { val: NaN };
 const b = { val: NaN };
 
 isDeepEqual(a, b); // Returns false!
-
 ```
 
 **Fix:** Use `Object.is(value1, value2)` instead of `value1 === value2`. `Object.is()` correctly returns `true` for `NaN` vs `NaN` and correctly distinguishes `+0` from `-0`.
@@ -224,7 +223,6 @@ const objA = { name: "John", age: 30 };
 const objB = { age: 30, name: "John" };
 
 JSON.stringify(objA) === JSON.stringify(objB); // false!
-
 ```
 
 Even though `objA` and `objB` represent identical data structures, the serialization order of keys causes `JSON.stringify` to return false.
@@ -249,7 +247,12 @@ function isDeepEqual(a, b, visited = new WeakMap()) {
   if (Object.is(a, b)) return true;
 
   // 2. Type Check: If either isn't an object or is null, they aren't equal
-  if (typeof a !== 'object' || a === null || typeof b !== 'object' || b === null) {
+  if (
+    typeof a !== "object" ||
+    a === null ||
+    typeof b !== "object" ||
+    b === null
+  ) {
     return false;
   }
 
@@ -293,14 +296,16 @@ function isDeepEqual(a, b, visited = new WeakMap()) {
   if (keysA.length !== keysB.length) return false;
 
   for (const key of keysA) {
-    if (!Object.prototype.hasOwnProperty.call(b, key) || !isDeepEqual(a[key], b[key], visited)) {
+    if (
+      !Object.prototype.hasOwnProperty.call(b, key) ||
+      !isDeepEqual(a[key], b[key], visited)
+    ) {
       return false;
     }
   }
 
   return true;
 }
-
 ```
 
 ---
@@ -334,16 +339,15 @@ If the types differ, JavaScript converts them according to complex coercion rule
 
 ```javascript
 // Types are converted before comparison:
-5 == "5";            // true  (string "5" coerced to number 5)
-true == 1;           // true  (boolean true coerced to number 1)
-false == 0;          // true  (boolean false coerced to number 0)
-null == undefined;   // true  (special case in JS spec)
+5 == "5"; // true  (string "5" coerced to number 5)
+true == 1; // true  (boolean true coerced to number 1)
+false == 0; // true  (boolean false coerced to number 0)
+null == undefined; // true  (special case in JS spec)
 
 // Confusing Coercion Edge Cases:
-"" == 0;             // true
-[] == false;         // true  ([] converts to "", then to 0)
-[1, 2] == "1,2";     // true  ([1,2] converts to string "1,2")
-
+"" == 0; // true
+[] == false; // true  ([] converts to "", then to 0)
+[1, 2] == "1,2"; // true  ([1,2] converts to string "1,2")
 ```
 
 > **Best Practice:** Avoid `==` in almost all cases due to unexpected coercion bugs. The only common exception is checking for `null` or `undefined` simultaneously: `if (val == null)`.
@@ -364,16 +368,15 @@ Strict equality performs **no type coercion**. If the operands are of different 
 - Objects (including Arrays and Functions) are compared by **memory reference**.
 
 ```javascript
-5 === "5";           // false (number vs string)
-true === 1;          // false (boolean vs number)
-null === undefined;  // false
+5 === "5"; // false (number vs string)
+true === 1; // false (boolean vs number)
+null === undefined; // false
 
 // Object references:
 const objA = { a: 1 };
 const objB = { a: 1 };
 console.log(objA === objB); // false (different references in RAM)
 console.log(objA === objA); // true  (same reference)
-
 ```
 
 #### The Two Known Flaws of `===`
@@ -384,14 +387,12 @@ Strict equality fails on two specific mathematical edge cases:
 
 ```javascript
 NaN === NaN; // false! (In IEEE 754 float specs, NaN is never equal to anything)
-
 ```
 
 1. **`+0` and `-0` are considered equal:**
 
 ```javascript
-+0 === -0;   // true! (Even though 1/-0 = -Infinity and 1/+0 = +Infinity)
-
++0 === -0; // true! (Even though 1/-0 = -Infinity and 1/+0 = +Infinity)
 ```
 
 ---
@@ -406,18 +407,17 @@ It behaves identically to `===` in almost all situations, **except** for `NaN` a
 
 ```javascript
 // Fixing NaN:
-Object.is(NaN, NaN);       // true  (=== returns false)
+Object.is(NaN, NaN); // true  (=== returns false)
 Object.is(0 / 0, Number.NaN); // true
 
 // Fixing Signed Zeros:
-Object.is(+0, -0);         // false (=== returns true)
-Object.is(0, -0);          // false
+Object.is(+0, -0); // false (=== returns true)
+Object.is(0, -0); // false
 
 // Standard behavior matches ===:
-Object.is(5, 5);           // true
-Object.is(5, "5");         // false
-Object.is(null, undefined);// false
-
+Object.is(5, 5); // true
+Object.is(5, "5"); // false
+Object.is(null, undefined); // false
 ```
 
 ---
@@ -428,24 +428,23 @@ Understanding how `Object.is` is polyfilled demonstrates its exact logic relativ
 
 ```javascript
 if (!Object.is) {
-  Object.is = function(x, y) {
+  Object.is = function (x, y) {
     // 1. Handle -0 vs +0:
     // 1 / +0 is +Infinity, 1 / -0 is -Infinity
     if (x === 0 && y === 0) {
       return 1 / x === 1 / y;
     }
-    
+
     // 2. Handle NaN vs NaN:
     // NaN is the only value in JS that is not equal to itself
     if (x !== x) {
       return y !== y;
     }
-    
+
     // 3. All other values fall back to ===
     return x === y;
   };
 }
-
 ```
 
 ---
@@ -495,23 +494,22 @@ When you trigger a state update via `setState(newValue)`, React runs `Object.is(
 - **If `Object.is` returns `true`:** React **bails out** of the render cycle entirely. The component tree is not re-rendered, and children do not execute.
 - **If `Object.is` returns `false`:** React schedules a re-render.
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
   const handleClick = () => {
     // 1. Same primitive value: Object.is(0, 0) -> true
     // React BAILS OUT. No re-render occurs.
-    setCount(0); 
+    setCount(0);
   };
 
   const handleObjectClick = () => {
     // 2. Objects are compared by reference: Object.is({ a: 1 }, { a: 1 }) -> false
     // React SCHEDULES RE-RENDER even though content looks identical!
-    setCount({ a: 1 }); 
+    setCount({ a: 1 });
   };
 }
-
 ```
 
 ---
@@ -520,26 +518,25 @@ function Counter() {
 
 Because `Object.is` compares non-primitive types (Objects, Arrays, Functions, Sets, Maps) by **memory reference**, inline objects or array literals always evaluate to `false` when updated:
 
-```jsx
+```js
 // Every render creates a NEW object reference in memory
-const [user, setUser] = useState({ name: 'Alice', age: 30 });
+const [user, setUser] = useState({ name: "Alice", age: 30 });
 
 function updateAge() {
   // MUTATION BUG: Modifying existing object in place
   user.age = 31;
-  
+
   // Object.is(user, user) -> true!
   // React sees SAME reference and BAILS OUT (No re-render happens!)
-  setUser(user); 
+  setUser(user);
 }
 
 function updateAgeCorrectly() {
   // NEW REFERENCE: Spreading creates a new memory location
   // Object.is(oldUser, newUser) -> false!
   // React triggers re-render as expected.
-  setUser({ ...user, age: 31 }); 
+  setUser({ ...user, age: 31 });
 }
-
 ```
 
 ---
@@ -555,8 +552,12 @@ It loops through prop keys and checks `Object.is(prevProps[key], nextProps[key])
 function shallowEqual(objA, objB) {
   if (objectIs(objA, objB)) return true;
 
-  if (typeof objA !== 'object' || objA === null || 
-      typeof objB !== 'object' || objB === null) {
+  if (
+    typeof objA !== "object" ||
+    objA === null ||
+    typeof objB !== "object" ||
+    objB === null
+  ) {
     return false;
   }
 
@@ -577,7 +578,6 @@ function shallowEqual(objA, objB) {
 
   return true;
 }
-
 ```
 
 ---
@@ -586,7 +586,7 @@ function shallowEqual(objA, objB) {
 
 React evaluates hook dependency arrays (`[dep1, dep2]`) by comparing each index between renders using `Object.is`:
 
-```jsx
+```js
 // Step-by-step render comparison:
 // Render 1: deps = [10, "hello", fnA]
 // Render 2: deps = [10, "hello", fnB]
@@ -595,7 +595,6 @@ React evaluates hook dependency arrays (`[dep1, dep2]`) by comparing each index 
 // Object.is(10, 10)         -> true
 // Object.is("hello", "hello")-> true
 // Object.is(fnA, fnB)       -> false! (Re-computes useMemo callback)
-
 ```
 
 This explains why passing inline functions or inline objects inside dependency arrays forces `useMemo` or `useEffect` to re-execute every render unless wrapped in `useCallback` or `useMemo`.
@@ -623,8 +622,8 @@ Unlike standard JS array `.sort()` or custom comparative callbacks, **`arePropsE
 
 Here is a production-grade custom `arePropsEqual` function that performs a deep equality check on props, including nested objects, arrays, and primitive values:
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 /**
  * Custom deep comparison function for React.memo
@@ -660,7 +659,12 @@ function isDeepEqual(a, b) {
   if (Object.is(a, b)) return true;
 
   // Primitives, null, or mismatched types
-  if (typeof a !== 'object' || a === null || typeof b !== 'object' || b === null) {
+  if (
+    typeof a !== "object" ||
+    a === null ||
+    typeof b !== "object" ||
+    b === null
+  ) {
     return false;
   }
 
@@ -691,22 +695,24 @@ function isDeepEqual(a, b) {
 
   return true;
 }
-
 ```
 
 ---
 
 ### Usage with a React Component
 
-```jsx
+```js
 const UserProfile = React.memo(function UserProfile({ user, onUpdate }) {
-  console.log('[UserProfile Rendered]');
+  console.log("[UserProfile Rendered]");
 
   return (
     <div>
       <h2>{user.name}</h2>
       <p>Theme: {user.preferences.theme}</p>
-      <p>Notifications: {user.preferences.notifications.email ? 'Enabled' : 'Disabled'}</p>
+      <p>
+        Notifications:{" "}
+        {user.preferences.notifications.email ? "Enabled" : "Disabled"}
+      </p>
     </div>
   );
 }, arePropsEqual);
@@ -715,16 +721,15 @@ const UserProfile = React.memo(function UserProfile({ user, onUpdate }) {
 function Parent() {
   // Even if user is re-created with a NEW reference on every parent render:
   const user = {
-    name: 'Alice',
+    name: "Alice",
     preferences: {
-      theme: 'dark',
-      notifications: { email: true }
-    }
+      theme: "dark",
+      notifications: { email: true },
+    },
   };
 
   return <UserProfile user={user} />;
 }
-
 ```
 
 ---
@@ -741,7 +746,7 @@ If callback functions should be ignored during prop diffing, omit them explicitl
 function arePropsEqualIgnoringCallbacks(prevProps, nextProps) {
   for (const key of Object.keys(prevProps)) {
     // Skip checking function props if you know they don't impact visual rendering
-    if (typeof prevProps[key] === 'function') continue;
+    if (typeof prevProps[key] === "function") continue;
 
     if (!isDeepEqual(prevProps[key], nextProps[key])) {
       return false;
@@ -749,7 +754,6 @@ function arePropsEqualIgnoringCallbacks(prevProps, nextProps) {
   }
   return true;
 }
-
 ```
 
 #### 2. Performance Overhead Trade-off
@@ -764,15 +768,16 @@ Deeply checking large, highly nested objects (e.g., 5,000-node state trees) on *
 
 In production environments, you can replace the custom `isDeepEqual` helper with fast, optimized libraries like `fast-deep-equal`:
 
-```jsx
-import React from 'react';
-import isEqual from 'fast-deep-equal';
+```js
+import React from "react";
+import isEqual from "fast-deep-equal";
 
 const MyComponent = React.memo(
-  (props) => { /* render component */ },
-  (prevProps, nextProps) => isEqual(prevProps, nextProps)
+  (props) => {
+    /* render component */
+  },
+  (prevProps, nextProps) => isEqual(prevProps, nextProps),
 );
-
 ```
 
 The **React Compiler** shifts React's optimization model from manual, developer-driven memoization (`useMemo`, `useCallback`, `React.memo`) to **automated, build-time memoization**.
@@ -803,7 +808,7 @@ The compiler allocates a flat array slot inside the component's internal memo ca
 
 **Source Code Written by Developer:**
 
-```jsx
+```js
 function ShoppingCart({ items, discount }) {
   const totalPrice = items.reduce((acc, item) => acc + item.price, 0);
   const finalPrice = totalPrice * (1 - discount);
@@ -814,7 +819,6 @@ function ShoppingCart({ items, discount }) {
     </div>
   );
 }
-
 ```
 
 **What the React Compiler Generates (Simplified):**
@@ -859,7 +863,6 @@ function ShoppingCart({ items, discount }) {
 
   return t0;
 }
-
 ```
 
 ---
@@ -882,15 +885,14 @@ Manual `useMemo` hooks cannot be called conditionally or after early return stat
 
 Because the React Compiler compiles directly to flat `if ($[slot] !== dep)` guard checks rather than calling top-level hooks, **it can perform conditional memoization**.
 
-```jsx
+```js
 function Dashboard({ user }) {
   if (!user) return <GuestView />; // Early Return
 
   // Compiler successfully memoizes below early returns!
-  const profile = computeProfile(user); 
+  const profile = computeProfile(user);
   return <UserProfile profile={profile} />;
 }
-
 ```
 
 ---
@@ -912,4 +914,3 @@ However, they operate at different boundaries in React's component lifecycle and
 ---
 
 ### Code Comparison
-

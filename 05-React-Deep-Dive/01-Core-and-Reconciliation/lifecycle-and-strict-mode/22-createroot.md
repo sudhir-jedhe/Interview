@@ -35,30 +35,28 @@ This destroys the React tree inside the root. It unmounts all components, runs a
 
 If you are building a Single Page Application (SPA), you will typically call `createRoot` exactly once when your application starts.
 
-```jsx
-import { createRoot } from 'react-dom/client';
-import App from './App.js';
+```js
+import { createRoot } from "react-dom/client";
+import App from "./App.js";
 
-const root = createRoot(document.getElementById('root'));
+const root = createRoot(document.getElementById("root"));
 root.render(<App />);
-
 ```
 
 ### Rendering a page partially built with React
 
 If you are adding React to an existing HTML page (like a PHP, Ruby on Rails, or WordPress site), you don't need a single root. You can call `createRoot` multiple times to create isolated React "islands" or widgets anywhere on the page.
 
-```jsx
-import { createRoot } from 'react-dom/client';
-import NavigationBar from './NavigationBar.js';
-import ShoppingCart from './ShoppingCart.js';
+```js
+import { createRoot } from "react-dom/client";
+import NavigationBar from "./NavigationBar.js";
+import ShoppingCart from "./ShoppingCart.js";
 
-const navRoot = createRoot(document.getElementById('nav-container'));
+const navRoot = createRoot(document.getElementById("nav-container"));
 navRoot.render(<NavigationBar />);
 
-const cartRoot = createRoot(document.getElementById('cart-container'));
+const cartRoot = createRoot(document.getElementById("cart-container"));
 cartRoot.render(<ShoppingCart />);
-
 ```
 
 ### Updating a root component
@@ -69,13 +67,12 @@ You can call `root.render()` multiple times on the same root. React will not des
 
 By default, React logs errors to the console. In production, you might want to send these errors to an external logging service (like Sentry or Datadog) using the `onRecoverableError` option.
 
-```jsx
-const root = createRoot(document.getElementById('root'), {
+```js
+const root = createRoot(document.getElementById("root"), {
   onRecoverableError: (error, errorInfo) => {
     myCustomErrorLogger(error, errorInfo.componentStack);
-  }
+  },
 });
-
 ```
 
 ---
@@ -86,31 +83,31 @@ const root = createRoot(document.getElementById('root'), {
 
 Calling `createRoot` only initializes the data structure; it doesn't draw anything to the screen. You must explicitly call the render method afterward.
 
-* **Fix:** Ensure you are executing `root.render(<App/>)` immediately after creating the root.
+- **Fix:** Ensure you are executing `root.render(<App/>)` immediately after creating the root.
 
 ### I’m getting an error: “You passed a second argument to root.render”
 
 This happens when you accidentally mix React 17 syntax with React 18 syntax. In React 17, the API was `ReactDOM.render(component, container)`. In React 18, the container is passed to `createRoot`, and only the component is passed to `render`.
 
-* **Fix:** Change `root.render(<App/>, document.getElementById('root'))` to `root.render(<App/>)`.
+- **Fix:** Change `root.render(<App/>, document.getElementById('root'))` to `root.render(<App/>)`.
 
 ### I’m getting an error: “Target container is not a DOM element”
 
 React cannot find the HTML element you are trying to attach to. This usually means `document.getElementById` returned `null`.
 
-* **Fix:** Check that your `index.html` file actually contains an element with that exact ID. Also, ensure your `<script>` tag is placed *after* the HTML element, or use the `defer` attribute on your script so it waits for the DOM to load before running.
+- **Fix:** Check that your `index.html` file actually contains an element with that exact ID. Also, ensure your `<script>` tag is placed _after_ the HTML element, or use the `defer` attribute on your script so it waits for the DOM to load before running.
 
 ### I’m getting an error: “Functions are not valid as a React child.”
 
-This occurs when you pass a component *definition* (the function itself) into the render method, rather than a React *element* (JSX).
+This occurs when you pass a component _definition_ (the function itself) into the render method, rather than a React _element_ (JSX).
 
-* **Fix:** Change `root.render(App)` to `root.render(<App/>)`.
+- **Fix:** Change `root.render(App)` to `root.render(<App/>)`.
 
 ### My server-rendered HTML gets re-created from scratch
 
 If you are using Server-Side Rendering (SSR) via Next.js, Remix, or a custom Node server, the server has already generated the HTML. If you use `createRoot`, React will blow away that HTML and redraw it, causing a visual flash and ruining the performance benefits of SSR.
 
-* **Fix:** Use `hydrateRoot` instead of `createRoot`. This tells React to silently attach event listeners to the existing HTML without destroying it.
+- **Fix:** Use `hydrateRoot` instead of `createRoot`. This tells React to silently attach event listeners to the existing HTML without destroying it.
 
 Your `createRoot.md` notes are mostly correct and cover the important React 18 concepts. For a senior React developer interview, I would add a few technical distinctions and correct some wording around rendering, hydration, error handling, and multiple roots.
 
@@ -131,7 +128,6 @@ Your `createRoot.md` notes are mostly correct and cover the important React 18 c
 **Basic implementation**
 
 ```javascript
-
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
@@ -147,18 +143,17 @@ const root = createRoot(container);
 root.render(
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 );
-
 ```
 
 **Important points:**
 
-* Import `createRoot` from `react-dom/client`.
-* Create the root once for that container.
-* Call `root.render()` to display the application.
-* Use `StrictMode` during development to detect potential problems.
-* Avoid calling `createRoot()` repeatedly for the same container.
+- Import `createRoot` from `react-dom/client`.
+- Create the root once for that container.
+- Call `root.render()` to display the application.
+- Use `StrictMode` during development to detect potential problems.
+- Avoid calling `createRoot()` repeatedly for the same container.
 
 # **3. Understanding createRoot lifecycle**
 
@@ -202,7 +197,6 @@ The React 18+ `createRoot` API supports these important options:
 Example:
 
 ```javascript
-
 import { createRoot } from "react-dom/client";
 
 const container = document.getElementById("root");
@@ -227,7 +221,6 @@ const root = createRoot(container, {
 });
 
 root.render(<App />);
-
 ```
 
 Note: Check the installed React version for the availability of each callback. These callbacks are not all available in every React release.
@@ -261,8 +254,7 @@ React attaches to existing server-rendered HTML and makes it interactive.
 ```javascript
 import { createRoot } from "react-dom/client";
 
-createRoot(document.getElementById("root"))
-  .render(<App />);
+createRoot(document.getElementById("root")).render(<App />);
 ```
 
 **hydrateRoot example:**
@@ -270,10 +262,7 @@ createRoot(document.getElementById("root"))
 ```javascript
 import { hydrateRoot } from "react-dom/client";
 
-hydrateRoot(
-  document.getElementById("root"),
-  <App />
-);
+hydrateRoot(document.getElementById("root"), <App />);
 ```
 
 Hydration is not simply attaching event listeners. React also associates the existing DOM with its component tree and checks that the client-rendered output matches the server-rendered HTML.
@@ -284,13 +273,12 @@ A hydration mismatch can cause warnings and, in some cases, React may regenerate
 
 Imagine an existing PHP application that contains two React widgets:
 
-* Navigation bar
-* Shopping cart
+- Navigation bar
+- Shopping cart
 
 You can create independent roots.
 
 ```javascript
-
 import { createRoot } from "react-dom/client";
 import NavigationBar from "./NavigationBar";
 import ShoppingCart from "./ShoppingCart";
@@ -308,7 +296,6 @@ const cartRoot = createRoot(cartContainer, {
 
 navRoot.render(<NavigationBar />);
 cartRoot.render(<ShoppingCart />);
-
 ```
 
 **Why use **`identifierPrefix`**?**

@@ -12,8 +12,8 @@ Implement `difference(array, values)` that creates an array of values from `arra
 
 ### Input / Output
 
-* **Input:** `difference([1, 2, 3], [2, 3])`
-* **Output:** `[1]`
+- **Input:** `difference([1, 2, 3], [2, 3])`
+- **Output:** `[1]`
 
 ### Solution (JS)
 
@@ -34,8 +34,8 @@ Implement `dropRightWhile(array, predicate)` that creates a slice of `array` exc
 
 ### Input / Output
 
-* **Input:** `dropRightWhile([1, 2, 3, 4, 5], (n) => n > 3)`
-* **Output:** `[1, 2, 3]`
+- **Input:** `dropRightWhile([1, 2, 3, 4, 5], (n) => n > 3)`
+- **Output:** `[1, 2, 3]`
 
 ### Solution (JS)
 
@@ -59,8 +59,8 @@ Implement `dropWhile(array, predicate)` that creates a slice of `array` excludin
 
 ### Input / Output
 
-* **Input:** `dropWhile([1, 2, 3, 4, 5], (n) => n < 3)`
-* **Output:** `[3, 4, 5]`
+- **Input:** `dropWhile([1, 2, 3, 4, 5], (n) => n < 3)`
+- **Output:** `[3, 4, 5]`
 
 ### Solution (JS)
 
@@ -84,15 +84,16 @@ Implement `fill(array, value, start = 0, end = array.length)` that mutates and r
 
 ### Input / Output
 
-* **Input:** `fill([1, 2, 3, 4], '*', 1, 3)`
-* **Output:** `[1, '*', '*', 4]`
+- **Input:** `fill([1, 2, 3, 4], '*', 1, 3)`
+- **Output:** `[1, '*', '*', 4]`
 
 ### Solution (JS)
 
 ```javascript
 export function fill(array, value, start = 0, end = array.length) {
   const len = array.length;
-  const actualStart = start < 0 ? Math.max(len + start, 0) : Math.min(start, len);
+  const actualStart =
+    start < 0 ? Math.max(len + start, 0) : Math.min(start, len);
   const actualEnd = end < 0 ? Math.max(len + end, 0) : Math.min(end, len);
 
   for (let i = actualStart; i < actualEnd; i++) {
@@ -112,24 +113,30 @@ Build a component that allows transferring selected or all items between two lis
 
 ### Input / Output
 
-* **Input:** Initial left and right string arrays.
-* **Output:** Interactive React Transfer List component.
+- **Input:** Initial left and right string arrays.
+- **Output:** Interactive React Transfer List component.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function TransferList({
-  initialLeft = ['HTML', 'JavaScript', 'CSS', 'TypeScript'],
-  initialRight = ['React', 'Angular', 'Vue', 'Svelte'],
+  initialLeft = ["HTML", "JavaScript", "CSS", "TypeScript"],
+  initialRight = ["React", "Angular", "Vue", "Svelte"],
 }) {
-  const [left, setLeft] = useState(initialLeft.map((label) => ({ label, checked: false })));
-  const [right, setRight] = useState(initialRight.map((label) => ({ label, checked: false })));
+  const [left, setLeft] = useState(
+    initialLeft.map((label) => ({ label, checked: false })),
+  );
+  const [right, setRight] = useState(
+    initialRight.map((label) => ({ label, checked: false })),
+  );
 
   const toggle = (setter, index) =>
     setter((items) =>
-      items.map((item, i) => (i === index ? { ...item, checked: !item.checked } : item))
+      items.map((item, i) =>
+        i === index ? { ...item, checked: !item.checked } : item,
+      ),
     );
 
   const move = (source, setSource, setTarget, all = false) => {
@@ -141,25 +148,53 @@ export function TransferList({
   };
 
   return (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+    <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
       <div>
         {left.map((item, i) => (
-          <label key={item.label} style={{ display: 'block' }}>
-            <input type="checkbox" checked={item.checked} onChange={() => toggle(setLeft, i)} />
+          <label key={item.label} style={{ display: "block" }}>
+            <input
+              type="checkbox"
+              checked={item.checked}
+              onChange={() => toggle(setLeft, i)}
+            />
             {item.label}
           </label>
         ))}
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-        <button disabled={right.length === 0} onClick={() => move(right, setRight, setLeft, true)}>{'<<'}</button>
-        <button disabled={!right.some((i) => i.checked)} onClick={() => move(right, setRight, setLeft)}>{'<'}</button>
-        <button disabled={!left.some((i) => i.checked)} onClick={() => move(left, setLeft, setRight)}>{'>'}</button>
-        <button disabled={left.length === 0} onClick={() => move(left, setLeft, setRight, true)}>{'>>'}</button>
+      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        <button
+          disabled={right.length === 0}
+          onClick={() => move(right, setRight, setLeft, true)}
+        >
+          {"<<"}
+        </button>
+        <button
+          disabled={!right.some((i) => i.checked)}
+          onClick={() => move(right, setRight, setLeft)}
+        >
+          {"<"}
+        </button>
+        <button
+          disabled={!left.some((i) => i.checked)}
+          onClick={() => move(left, setLeft, setRight)}
+        >
+          {">"}
+        </button>
+        <button
+          disabled={left.length === 0}
+          onClick={() => move(left, setLeft, setRight, true)}
+        >
+          {">>"}
+        </button>
       </div>
       <div>
         {right.map((item, i) => (
-          <label key={item.label} style={{ display: 'block' }}>
-            <input type="checkbox" checked={item.checked} onChange={() => toggle(setRight, i)} />
+          <label key={item.label} style={{ display: "block" }}>
+            <input
+              type="checkbox"
+              checked={item.checked}
+              onChange={() => toggle(setRight, i)}
+            />
             {item.label}
           </label>
         ))}
@@ -179,33 +214,41 @@ Build a flight booking form allowing users to select one-way or return flights, 
 
 ### Input / Output
 
-* **Input:** Flight type dropdown, date inputs, and Book button.
-* **Output:** Alert / confirmation message on valid submission.
+- **Input:** Flight type dropdown, date inputs, and Book button.
+- **Output:** Alert / confirmation message on valid submission.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
-const today = new Date().toISOString().split('T')[0];
+const today = new Date().toISOString().split("T")[0];
 
 export function FlightBooker() {
-  const [flightType, setFlightType] = useState('one-way');
+  const [flightType, setFlightType] = useState("one-way");
   const [departureDate, setDepartureDate] = useState(today);
   const [returnDate, setReturnDate] = useState(today);
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (flightType === 'one-way') {
+    if (flightType === "one-way") {
       alert(`You have booked a one-way flight on ${departureDate}.`);
     } else {
-      alert(`You have booked a return flight, departing on ${departureDate} and returning on ${returnDate}.`);
+      alert(
+        `You have booked a return flight, departing on ${departureDate} and returning on ${returnDate}.`,
+      );
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 8, maxWidth: 260 }}>
-      <select value={flightType} onChange={(e) => setFlightType(e.target.value)}>
+    <form
+      onSubmit={handleSubmit}
+      style={{ display: "grid", gap: 8, maxWidth: 260 }}
+    >
+      <select
+        value={flightType}
+        onChange={(e) => setFlightType(e.target.value)}
+      >
         <option value="one-way">One-way flight</option>
         <option value="return">Return flight</option>
       </select>
@@ -216,7 +259,7 @@ export function FlightBooker() {
         onChange={(e) => setDepartureDate(e.target.value)}
         required
       />
-      {flightType === 'return' && (
+      {flightType === "return" && (
         <input
           type="date"
           min={departureDate}
@@ -241,18 +284,18 @@ Build a calculator that computes the monthly mortgage payment, total payment, an
 
 ### Input / Output
 
-* **Input:** Loan amount, APR %, and term in years.
-* **Output:** Formatted monthly payment, total payment, and total interest.
+- **Input:** Loan amount, APR %, and term in years.
+- **Output:** Formatted monthly payment, total payment, and total interest.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function MortgageCalculator() {
-  const [amount, setAmount] = useState('');
-  const [rate, setRate] = useState('');
-  const [years, setYears] = useState('');
+  const [amount, setAmount] = useState("");
+  const [rate, setRate] = useState("");
+  const [years, setYears] = useState("");
   const [result, setResult] = useState(null);
 
   function calculate(e) {
@@ -272,10 +315,32 @@ export function MortgageCalculator() {
   }
 
   return (
-    <form onSubmit={calculate} style={{ display: 'grid', gap: 8, maxWidth: 300 }}>
-      <input type="number" placeholder="Loan Amount ($)" value={amount} onChange={(e) => setAmount(e.target.value)} required />
-      <input type="number" step="0.01" placeholder="Interest Rate (%)" value={rate} onChange={(e) => setRate(e.target.value)} required />
-      <input type="number" placeholder="Loan Term (years)" value={years} onChange={(e) => setYears(e.target.value)} required />
+    <form
+      onSubmit={calculate}
+      style={{ display: "grid", gap: 8, maxWidth: 300 }}
+    >
+      <input
+        type="number"
+        placeholder="Loan Amount ($)"
+        value={amount}
+        onChange={(e) => setAmount(e.target.value)}
+        required
+      />
+      <input
+        type="number"
+        step="0.01"
+        placeholder="Interest Rate (%)"
+        value={rate}
+        onChange={(e) => setRate(e.target.value)}
+        required
+      />
+      <input
+        type="number"
+        placeholder="Loan Term (years)"
+        value={years}
+        onChange={(e) => setYears(e.target.value)}
+        required
+      />
       <button type="submit">Calculate</button>
       {result && (
         <div>
@@ -299,19 +364,19 @@ Build a counter with operations (`/2`, `-1`, `+1`, `x2`), a history table record
 
 ### Input / Output
 
-* **Input:** Operation and history control button clicks.
-* **Output:** Interactive React Undoable Counter with history log.
+- **Input:** Operation and history control button clicks.
+- **Output:** Interactive React Undoable Counter with history log.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 const OPS = {
-  '/2': (n) => n / 2,
-  '-1': (n) => n - 1,
-  '+1': (n) => n + 1,
-  'x2': (n) => n * 2,
+  "/2": (n) => n / 2,
+  "-1": (n) => n - 1,
+  "+1": (n) => n + 1,
+  x2: (n) => n * 2,
 };
 
 export function UndoableCounter() {
@@ -345,19 +410,35 @@ export function UndoableCounter() {
   return (
     <div>
       <div>
-        <button disabled={history.length === 0} onClick={undo}>Undo</button>
-        <button disabled={redoList.length === 0} onClick={redo}>Redo</button>
-        <button onClick={() => { setCounter(0); setHistory([]); setRedoList([]); }}>Reset</button>
+        <button disabled={history.length === 0} onClick={undo}>
+          Undo
+        </button>
+        <button disabled={redoList.length === 0} onClick={redo}>
+          Redo
+        </button>
+        <button
+          onClick={() => {
+            setCounter(0);
+            setHistory([]);
+            setRedoList([]);
+          }}
+        >
+          Reset
+        </button>
       </div>
       <h2>{counter}</h2>
       <div>
         {Object.keys(OPS).map((op) => (
-          <button key={op} onClick={() => applyOp(op)}>{op}</button>
+          <button key={op} onClick={() => applyOp(op)}>
+            {op}
+          </button>
         ))}
       </div>
       <ul>
         {history.map((h, i) => (
-          <li key={i}>{h.op}: {h.oldVal} → {h.newVal}</li>
+          <li key={i}>
+            {h.op}: {h.oldVal} → {h.newVal}
+          </li>
         ))}
       </ul>
     </div>
@@ -375,8 +456,8 @@ Implement a breadth-first search (BFS) algorithm that traverses a directed graph
 
 ### Input / Output
 
-* **Input:** `breadthFirstSearch({ A: ['B', 'C'], B: ['D'], C: [], D: [] }, 'A')`
-* **Output:** `['A', 'B', 'C', 'D']`
+- **Input:** `breadthFirstSearch({ A: ['B', 'C'], B: ['D'], C: [], D: [] }, 'A')`
+- **Output:** `['A', 'B', 'C', 'D']`
 
 ### Solution (JS)
 
@@ -413,13 +494,13 @@ Build a form that accepts `rows` and `columns` and renders an HTML table filled 
 
 ### Input / Output
 
-* **Input:** `rows = 4`, `columns = 3`
-* **Output:** Interactive React table generator.
+- **Input:** `rows = 4`, `columns = 3`
+- **Output:** Interactive React table generator.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function GenerateTable() {
   const [rows, setRows] = useState(4);
@@ -428,15 +509,36 @@ export function GenerateTable() {
   return (
     <div>
       <div>
-        <label>Rows: <input type="number" min={1} value={rows} onChange={(e) => setRows(Number(e.target.value))} /></label>
-        <label>Cols: <input type="number" min={1} value={cols} onChange={(e) => setCols(Number(e.target.value))} /></label>
+        <label>
+          Rows:{" "}
+          <input
+            type="number"
+            min={1}
+            value={rows}
+            onChange={(e) => setRows(Number(e.target.value))}
+          />
+        </label>
+        <label>
+          Cols:{" "}
+          <input
+            type="number"
+            min={1}
+            value={cols}
+            onChange={(e) => setCols(Number(e.target.value))}
+          />
+        </label>
       </div>
-      <table border="1" cellPadding="8" style={{ marginTop: 12, borderCollapse: 'collapse' }}>
+      <table
+        border="1"
+        cellPadding="8"
+        style={{ marginTop: 12, borderCollapse: "collapse" }}
+      >
         <tbody>
           {Array.from({ length: rows }, (_, r) => (
             <tr key={r}>
               {Array.from({ length: cols }, (_, c) => {
-                const value = c % 2 === 0 ? c * rows + r + 1 : (c + 1) * rows - r;
+                const value =
+                  c % 2 === 0 ? c * rows + r + 1 : (c + 1) * rows - r;
                 return <td key={c}>{value}</td>;
               })}
             </tr>
@@ -458,8 +560,8 @@ Implement `heapSort(arr)` to sort an array of numbers in ascending order using a
 
 ### Input / Output
 
-* **Input:** `heapSort([9, 3, 6, 2, 1, 11])`
-* **Output:** `[1, 2, 3, 6, 9, 11]`
+- **Input:** `heapSort([9, 3, 6, 2, 1, 11])`
+- **Output:** `[1, 2, 3, 6, 9, 11]`
 
 ### Solution (JS)
 
@@ -505,8 +607,8 @@ Implement `topologicalSort(graph)` using Kahn's Algorithm (in-degree queue) to r
 
 ### Input / Output
 
-* **Input:** `topologicalSort({ A: ['B', 'C'], B: ['D'], C: ['D'], D: [] })`
-* **Output:** `['A', 'B', 'C', 'D']`
+- **Input:** `topologicalSort({ A: ['B', 'C'], B: ['D'], C: ['D'], D: [] })`
+- **Output:** `['A', 'B', 'C', 'D']`
 
 ### Solution (JS)
 
@@ -552,8 +654,8 @@ Implement `binarySearch(arr, target)` on a sorted array of numbers, returning th
 
 ### Input / Output
 
-* **Input:** `binarySearch([1, 2, 3, 6, 9, 11], 6)`
-* **Output:** `3`
+- **Input:** `binarySearch([1, 2, 3, 6, 9, 11], 6)`
+- **Output:** `3`
 
 ### Solution (JS)
 
@@ -583,8 +685,8 @@ Implement a depth-first search (DFS) algorithm that traverses a directed graph r
 
 ### Input / Output
 
-* **Input:** `depthFirstSearch({ A: ['B', 'C'], B: ['D'], C: [], D: [] }, 'A')`
-* **Output:** `['A', 'B', 'D', 'C']`
+- **Input:** `depthFirstSearch({ A: ['B', 'C'], B: ['D'], C: [], D: [] }, 'A')`
+- **Output:** `['A', 'B', 'D', 'C']`
 
 ### Solution (JS)
 
@@ -619,8 +721,8 @@ Implement `insertionSort(arr)` to sort an array of numbers in ascending order.
 
 ### Input / Output
 
-* **Input:** `insertionSort([9, 3, 6, 2, 1, 11])`
-* **Output:** `[1, 2, 3, 6, 9, 11]`
+- **Input:** `insertionSort([9, 3, 6, 2, 1, 11])`
+- **Output:** `[1, 2, 3, 6, 9, 11]`
 
 ### Solution (JS)
 
@@ -652,8 +754,8 @@ Implement recursive `mergeSort(arr)` to sort an array of numbers in ascending or
 
 ### Input / Output
 
-* **Input:** `mergeSort([9, 3, 6, 2, 1, 11])`
-* **Output:** `[1, 2, 3, 6, 9, 11]`
+- **Input:** `mergeSort([9, 3, 6, 2, 1, 11])`
+- **Output:** `[1, 2, 3, 6, 9, 11]`
 
 ### Solution (JS)
 
@@ -688,8 +790,8 @@ Implement recursive `quickSort(arr)` to sort an array of numbers in ascending or
 
 ### Input / Output
 
-* **Input:** `quickSort([9, 3, 6, 2, 1, 11])`
-* **Output:** `[1, 2, 3, 6, 9, 11]`
+- **Input:** `quickSort([9, 3, 6, 2, 1, 11])`
+- **Output:** `[1, 2, 3, 6, 9, 11]`
 
 ### Solution (JS)
 
@@ -720,8 +822,8 @@ Implement `selectionSort(arr)` to sort an array of numbers in ascending order.
 
 ### Input / Output
 
-* **Input:** `selectionSort([9, 3, 6, 2, 1, 11])`
-* **Output:** `[1, 2, 3, 6, 9, 11]`
+- **Input:** `selectionSort([9, 3, 6, 2, 1, 11])`
+- **Output:** `[1, 2, 3, 6, 9, 11]`
 
 ### Solution (JS)
 
@@ -754,13 +856,13 @@ Build an accordion component displaying vertically stacked sections, each with a
 
 ### Input / Output
 
-* **Input:** `sections: Array<{ value, title, contents }>`
-* **Output:** Interactive React Accordion component.
+- **Input:** `sections: Array<{ value, title, contents }>`
+- **Output:** Interactive React Accordion component.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function Accordion({ sections }) {
   const [openSections, setOpenSections] = useState(new Set());
@@ -779,9 +881,15 @@ export function Accordion({ sections }) {
       {sections.map(({ value, title, contents }) => {
         const isOpen = openSections.has(value);
         return (
-          <div key={value} style={{ borderBottom: '1px solid #e5e7eb', padding: '8px 0' }}>
-            <button onClick={() => toggle(value)} style={{ width: '100%', textAlign: 'left', fontWeight: 'bold' }}>
-              {title} {isOpen ? '▲' : '▼'}
+          <div
+            key={value}
+            style={{ borderBottom: "1px solid #e5e7eb", padding: "8px 0" }}
+          >
+            <button
+              onClick={() => toggle(value)}
+              style={{ width: "100%", textAlign: "left", fontWeight: "bold" }}
+            >
+              {title} {isOpen ? "▲" : "▼"}
             </button>
             {isOpen && <div style={{ marginTop: 6 }}>{contents}</div>}
           </div>
@@ -802,13 +910,13 @@ Enhance the Accordion component with proper ARIA attributes (`aria-expanded`, `a
 
 ### Input / Output
 
-* **Input:** `sections: Array<{ value, title, contents }>`
-* **Output:** Accessible React Accordion component.
+- **Input:** `sections: Array<{ value, title, contents }>`
+- **Output:** Accessible React Accordion component.
 
 ### Solution (React)
 
-```jsx
-import { useId, useState } from 'react';
+```js
+import { useId, useState } from "react";
 
 export function AccordionII({ sections }) {
   const baseId = useId();

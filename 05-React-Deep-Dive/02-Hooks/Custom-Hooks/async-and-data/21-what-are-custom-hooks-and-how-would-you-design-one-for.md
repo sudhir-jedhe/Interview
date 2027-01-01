@@ -8,7 +8,7 @@ Custom hooks allow you to extract component logic into reusable functions. Inste
 
 1. **Must Start with `use`:** React’s linter uses the `use` prefix to enforce the Rules of Hooks (e.g., ensuring hooks are called unconditionally at the top level).
 2. **Call Other Hooks:** A custom hook must use at least one built-in React hook (`useState`, `useEffect`, etc.). If a function doesn't use any React hooks, it should just be a standard utility function.
-3. **Isolated State:** Each time a component calls a custom hook, all state and effects inside that hook are **completely isolated**. Calling the same hook in two different components does *not* share state between them—they get independent state instances.
+3. **Isolated State:** Each time a component calls a custom hook, all state and effects inside that hook are **completely isolated**. Calling the same hook in two different components does _not_ share state between them—they get independent state instances.
 
 ---
 
@@ -19,7 +19,7 @@ Let's design a reusable, type-safe **`useFetch`** hook for React 19 that handles
 ### The Hook Implementation (`useFetch.ts`)
 
 ```typescript
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 
 interface FetchState<T> {
   data: T | null;
@@ -29,7 +29,7 @@ interface FetchState<T> {
 
 interface FetchOptions extends RequestInit {
   // Option to skip automatic execution
-  enabled?: boolean; 
+  enabled?: boolean;
 }
 
 export function useFetch<T = unknown>(url: string, options: FetchOptions = {}) {
@@ -42,25 +42,32 @@ export function useFetch<T = unknown>(url: string, options: FetchOptions = {}) {
   });
 
   // Stable memoized fetch function allowing manual refetching
-  const executeFetch = useCallback(async (signal?: AbortSignal) => {
-    setState((prev) => ({ ...prev, isLoading: true, error: null }));
+  const executeFetch = useCallback(
+    async (signal?: AbortSignal) => {
+      setState((prev) => ({ ...prev, isLoading: true, error: null }));
 
-    try {
-      const response = await fetch(url, { ...fetchOptions, signal });
+      try {
+        const response = await fetch(url, { ...fetchOptions, signal });
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const result: T = await response.json();
+        setState({ data: result, isLoading: false, error: null });
+      } catch (err: any) {
+        // Ignore abort errors caused by intentional cancellation
+        if (err.name === "AbortError") return;
+
+        setState({
+          data: null,
+          isLoading: false,
+          error: err instanceof Error ? err : new Error("Unknown error"),
+        });
       }
-
-      const result: T = await response.json();
-      setState({ data: result, isLoading: false, error: null });
-    } catch (err: any) {
-      // Ignore abort errors caused by intentional cancellation
-      if (err.name === 'AbortError') return;
-
-      setState({ data: null, isLoading: false, error: err instanceof Error ? err : new Error('Unknown error') });
-    }
-  }, [url, JSON.stringify(fetchOptions)]);
+    },
+    [url, JSON.stringify(fetchOptions)],
+  );
 
   useEffect(() => {
     if (!enabled || !url) return;
@@ -83,7 +90,6 @@ export function useFetch<T = unknown>(url: string, options: FetchOptions = {}) {
     refetch: () => executeFetch(), // Manual refetch trigger
   };
 }
-
 ```
 
 ---
@@ -92,7 +98,7 @@ export function useFetch<T = unknown>(url: string, options: FetchOptions = {}) {
 
 Now any component can consume this complex data-fetching, loading, error, and cancellation logic in a single line:
 
-```tsx
+```js
 import React from 'react';
 import { useFetch } from './useFetch';
 

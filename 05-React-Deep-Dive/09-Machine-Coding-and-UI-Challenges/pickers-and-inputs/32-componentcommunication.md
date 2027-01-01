@@ -2,7 +2,7 @@ In React, data normally flows from Parent → Child using props. To send data fr
 
 A recent React bootcamp discussion in your enterprise content specifically mentions component communication patterns such as parent-to-child and child-to-parent communication.
 
-```jsx
+```js
 Method 1: Parent Callback Function (Most Common)
 Parent Component
 import { useState } from "react";
@@ -82,7 +82,7 @@ Example: Input Box
 
 A common interview question.
 
-```jsx
+```js
 // Parent
 function Parent() {
   const [name, setName] = useState("");
@@ -134,7 +134,7 @@ Sudhir
 Method 3: Child Sends Form Data
 // Child
 
-```jsx
+```js
 function Child({ onSubmit }) {
   const [email, setEmail] = useState("");
 
@@ -168,7 +168,7 @@ email: "<sudhir@test.com>"
 Method 4: Child Triggering Parent Action
 // Parent
 
-```jsx
+```js
 function Parent() {
   const openModal = () => {
     console.log("Modal Opened");
@@ -298,7 +298,7 @@ Both children need access to the same value.
 
 ✅ Move the state to the parent.
 
-```jsx
+```js
 Before (Wrong)
 function ChildA() {
 const [count] = useState(0);
@@ -383,7 +383,7 @@ Callback props are the most common way to send data from a child back to a paren
 
 // Parent Component
 
-```jsx
+```js
 import { useState } from "react";
 import Child from "./Child";
 
@@ -460,7 +460,7 @@ This pattern is commonly used for child-to-parent communication and component in
 Real Interview Example – Search Box
 Parent
 
-```jsx
+```js
 function Parent() {
   const [searchText, setSearchText] = useState("");
 
@@ -528,7 +528,7 @@ function Child({ user }) {
 
 Your callback approach is correct.
 
-```jsx
+```js
 import { useState } from "react";
 
 function Parent() {
@@ -548,9 +548,7 @@ function Parent() {
 
 function Child({ onSendMessage }) {
   return (
-    <button
-      onClick={() => onSendMessage("Hello from Child")}
-    >
+    <button onClick={() => onSendMessage("Hello from Child")}>
       Send Message
     </button>
   );
@@ -588,7 +586,7 @@ Displays count
 
 Improved implementation:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -662,12 +660,8 @@ However, they have different responsibilities.
 
 Sometimes a parent needs to invoke a specific action inside a child, such as focusing an input or resetting a form.
 
-```jsx
-import {
-  forwardRef,
-  useImperativeHandle,
-  useRef,
-} from "react";
+```js
+import { forwardRef, useImperativeHandle, useRef } from "react";
 
 const Child = forwardRef(function Child(props, ref) {
   const inputRef = useRef(null);
@@ -734,7 +728,7 @@ The parent owns the shared state and passes:
 - Data to the component that displays it.
 - A callback to the component that updates it.
 
-```jsx
+```js
 import { useState } from "react";
 
 function Parent() {
@@ -776,7 +770,7 @@ The cart state can live in their common parent or a shared cart store.
 
 This creates a clear component API and keeps the parent's state implementation private.
 
-```jsx
+```js
 function Parent() {
   const [user, setUser] = useState({
     name: "Alex",
@@ -794,11 +788,7 @@ function Parent() {
 }
 
 function Child({ onNameChange }) {
-  return (
-    <button onClick={() => onNameChange("John")}>
-      Update Name
-    </button>
-  );
+  return <button onClick={() => onNameChange("John")}>Update Name</button>;
 }
 ```
 
@@ -831,7 +821,7 @@ You would need to pass `theme` through components that don't actually use it.
 
 With Context:
 
-```jsx
+```js
 import { createContext, useContext, useState } from "react";
 
 const ThemeContext = createContext(null);
@@ -853,11 +843,7 @@ function ThemeButton() {
 
   return (
     <button
-      onClick={() =>
-        setTheme((prev) =>
-          prev === "light" ? "dark" : "light"
-        )
-      }
+      onClick={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
     >
       Current theme: {theme}
     </button>
@@ -888,7 +874,7 @@ If the parent creates a new function on every render, the callback reference cha
 
 Problem:
 
-```jsx
+```js
 const Child = React.memo(function Child({ onClick }) {
   console.log("Child rendered");
 
@@ -918,7 +904,7 @@ Every parent render creates a new `handleClick` function.
 
 Solution:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -970,9 +956,7 @@ const ThemeContext = createContext(null);
 
 ```javascript
 const ProductList = React.memo(function ProductList({ products }) {
-  return products.map((product) => (
-    <div key={product.id}>{product.name}</div>
-  ));
+  return products.map((product) => <div key={product.id}>{product.name}</div>);
 });
 ```
 
@@ -1003,12 +987,8 @@ Examples:
 
 Example:
 
-```jsx
-import {
-  forwardRef,
-  useImperativeHandle,
-  useRef,
-} from "react";
+```js
+import { forwardRef, useImperativeHandle, useRef } from "react";
 
 const Child = forwardRef(function Child(props, ref) {
   const inputRef = useRef(null);
@@ -1035,13 +1015,9 @@ function Parent() {
     <>
       <Child ref={childRef} />
 
-      <button onClick={() => childRef.current?.focus()}>
-        Focus
-      </button>
+      <button onClick={() => childRef.current?.focus()}>Focus</button>
 
-      <button onClick={() => childRef.current?.clear()}>
-        Clear
-      </button>
+      <button onClick={() => childRef.current?.clear()}>Clear</button>
     </>
   );
 }
@@ -1062,15 +1038,12 @@ function Parent() {
 
 Example:
 
-```jsx
+```js
 function Child({ name }) {
   const [localName, setLocalName] = useState(name);
 
   return (
-    <input
-      value={localName}
-      onChange={(e) => setLocalName(e.target.value)}
-    />
+    <input value={localName} onChange={(e) => setLocalName(e.target.value)} />
   );
 }
 ```
@@ -1094,7 +1067,7 @@ function Child({ name }) {
 
 **Solution B: Synchronize local state intentionally.**
 
-```jsx
+```js
 function Child({ name }) {
   const [localName, setLocalName] = useState(name);
 
@@ -1103,10 +1076,7 @@ function Child({ name }) {
   }, [name]);
 
   return (
-    <input
-      value={localName}
-      onChange={(e) => setLocalName(e.target.value)}
-    />
+    <input value={localName} onChange={(e) => setLocalName(e.target.value)} />
   );
 }
 ```
@@ -1141,7 +1111,7 @@ Possible approaches:
 
 Example using Zustand:
 
-```jsx
+```js
 import { create } from "zustand";
 
 const useNotificationStore = create((set) => ({
@@ -1151,21 +1121,13 @@ const useNotificationStore = create((set) => ({
 }));
 
 function NotificationButton() {
-  const setMessage = useNotificationStore(
-    (state) => state.setMessage
-  );
+  const setMessage = useNotificationStore((state) => state.setMessage);
 
-  return (
-    <button onClick={() => setMessage("New notification")}>
-      Notify
-    </button>
-  );
+  return <button onClick={() => setMessage("New notification")}>Notify</button>;
 }
 
 function NotificationDisplay() {
-  const message = useNotificationStore(
-    (state) => state.message
-  );
+  const message = useNotificationStore((state) => state.message);
 
   return <h3>{message}</h3>;
 }
@@ -1213,7 +1175,7 @@ For server data such as transactions fetched from APIs, consider TanStack Query 
 
 Problem:
 
-```jsx
+```js
 function Child({ user }) {
   const updateName = () => {
     user.name = "John"; // Avoid mutation
@@ -1233,7 +1195,7 @@ Why is this problematic?
 
 Correct approach:
 
-```jsx
+```js
 function Parent() {
   const [user, setUser] = useState({
     name: "Alex",

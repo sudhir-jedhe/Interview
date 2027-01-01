@@ -18,7 +18,7 @@ Implement a simplified `createElement(type, props, ...children)` function that b
 
 ## Solution
 
-```jsx
+```js
 // createElement: packages type/props/children into a plain vnode object,
 // exactly like what JSX compiles to under the hood.
 function createElement(type, props, ...children) {
@@ -28,9 +28,12 @@ function createElement(type, props, ...children) {
       ...props,
       // Flatten nested arrays (from .map()) and drop nullish/boolean children,
       // matching React's actual "don't render these" rules.
-      children: children.flat(Infinity).filter(
-        (child) => child !== null && child !== undefined && typeof child !== 'boolean'
-      ),
+      children: children
+        .flat(Infinity)
+        .filter(
+          (child) =>
+            child !== null && child !== undefined && typeof child !== "boolean",
+        ),
     },
   };
 }
@@ -38,13 +41,13 @@ function createElement(type, props, ...children) {
 // applyProp: sets a single prop on a real DOM node, special-casing event
 // handlers (onClick -> click) and className.
 function applyProp(node, name, value) {
-  if (name === 'children') return; // handled separately by render()
-  if (name.startsWith('on') && typeof value === 'function') {
+  if (name === "children") return; // handled separately by render()
+  if (name.startsWith("on") && typeof value === "function") {
     const eventName = name.slice(2).toLowerCase();
     node.addEventListener(eventName, value);
-  } else if (name === 'className') {
-    node.setAttribute('class', value);
-  } else if (name === 'style' && typeof value === 'object') {
+  } else if (name === "className") {
+    node.setAttribute("class", value);
+  } else if (name === "style" && typeof value === "object") {
     Object.assign(node.style, value);
   } else {
     node.setAttribute(name, value);
@@ -55,13 +58,13 @@ function applyProp(node, name, value) {
 // into `container`. No diffing — every call does a full fresh build.
 function render(vnode, container) {
   // Text-like leaves: string/number children.
-  if (typeof vnode === 'string' || typeof vnode === 'number') {
+  if (typeof vnode === "string" || typeof vnode === "number") {
     container.appendChild(document.createTextNode(String(vnode)));
     return;
   }
 
   // Skip nullish/boolean vnodes, exactly like React does for {cond && null} etc.
-  if (vnode === null || vnode === undefined || typeof vnode === 'boolean') {
+  if (vnode === null || vnode === undefined || typeof vnode === "boolean") {
     return;
   }
 
@@ -69,7 +72,7 @@ function render(vnode, container) {
   const domNode = document.createElement(type);
 
   Object.keys(props).forEach((name) => {
-    if (name !== 'children') applyProp(domNode, name, props[name]);
+    if (name !== "children") applyProp(domNode, name, props[name]);
   });
 
   props.children.forEach((child) => render(child, domNode));
@@ -80,14 +83,14 @@ function render(vnode, container) {
 // --- verification ---
 // Equivalent to: <div className="card"><h1>Hello</h1><p>{0}</p>{null}</div>
 const vnode = createElement(
-  'div',
-  { className: 'card' },
-  createElement('h1', null, 'Hello'),
-  createElement('p', null, 0), // numbers (even 0) are rendered as text
-  null // skipped entirely, like React does
+  "div",
+  { className: "card" },
+  createElement("h1", null, "Hello"),
+  createElement("p", null, 0), // numbers (even 0) are rendered as text
+  null, // skipped entirely, like React does
 );
 
-const root = document.createElement('div');
+const root = document.createElement("div");
 render(vnode, root);
 console.log(root.innerHTML);
 // '<div class="card"><h1>Hello</h1><p>0</p></div>'

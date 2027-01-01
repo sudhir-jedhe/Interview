@@ -28,21 +28,21 @@ function paymentFactory(type) {
       return {
         pay(amount) {
           return `Paid ₹${amount} using Credit Card`;
-        }
+        },
       };
 
     case "upi":
       return {
         pay(amount) {
           return `Paid ₹${amount} using UPI`;
-        }
+        },
       };
 
     case "netBanking":
       return {
         pay(amount) {
           return `Paid ₹${amount} using Net Banking`;
-        }
+        },
       };
 
     default:
@@ -93,7 +93,7 @@ function createPayment(type) {
   const paymentMethods = {
     creditCard: CreditCardPayment,
     upi: UpiPayment,
-    netBanking: NetBankingPayment
+    netBanking: NetBankingPayment,
   };
 
   const PaymentClass = paymentMethods[type];
@@ -119,7 +119,7 @@ console.log(payment.pay(3000));
 
 Imagine you have a dashboard that renders different widgets depending on the configuration received from an API.
 
-```jsx
+```js
 function RevenueWidget({ data }) {
   return <h3>Revenue: ₹{data.value}</h3>;
 }
@@ -135,7 +135,7 @@ function OrdersWidget({ data }) {
 const widgetFactory = {
   revenue: RevenueWidget,
   users: UsersWidget,
-  orders: OrdersWidget
+  orders: OrdersWidget,
 };
 
 function DashboardWidget({ widget }) {
@@ -151,12 +151,12 @@ function DashboardWidget({ widget }) {
 
 Usage:
 
-```jsx
+```js
 const widget = {
   type: "revenue",
   data: {
-    value: 500000
-  }
+    value: 500000,
+  },
 };
 
 function Dashboard() {
@@ -184,4 +184,3 @@ Displays revenue information.
 - Hides implementation details.
 - Makes it easier to introduce new object types.
 - Reduces repeated conditional logic.
-

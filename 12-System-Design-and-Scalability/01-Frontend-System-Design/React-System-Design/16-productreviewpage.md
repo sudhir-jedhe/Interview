@@ -149,7 +149,7 @@ src/
 
 Reusable rating widget:
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function StarRating({
@@ -186,7 +186,7 @@ export default function StarRating({
 
 # 6. RatingSummary Component
 
-```jsx
+```js
 import StarRating from "./StarRating";
 
 export default function RatingSummary({ reviews }) {
@@ -237,7 +237,7 @@ export default function RatingSummary({ reviews }) {
 
 # 7. ReviewFilters Component
 
-```jsx
+```js
 export default function ReviewFilters({
   ratingFilter,
   setRatingFilter,
@@ -280,7 +280,7 @@ export default function ReviewFilters({
 
 # 8. ReviewCard Component
 
-```jsx
+```js
 import StarRating from "./StarRating";
 
 export default function ReviewCard({ review, onVote }) {
@@ -314,7 +314,7 @@ export default function ReviewCard({ review, onVote }) {
 
 # 9. ReviewList Component
 
-```jsx
+```js
 import ReviewCard from "./ReviewCard";
 
 export default function ReviewList({ reviews, onVote }) {
@@ -334,7 +334,7 @@ export default function ReviewList({ reviews, onVote }) {
 
 # 10. ReviewForm Component
 
-```jsx
+```js
 import { useState } from "react";
 
 import StarRating from "./StarRating";
@@ -387,7 +387,7 @@ export default function ReviewForm({ onSubmit }) {
 
 # 11. Main App.jsx
 
-```jsx
+```js
 import {
   useState,
   useMemo
@@ -573,7 +573,7 @@ export default function App() {
 
 # 12. ProductInfo Component
 
-```jsx
+```js
 export default function ProductInfo() {
   return (
     <div className="product-info">
@@ -753,7 +753,7 @@ Browser Restart
 
 ## Load Reviews on Mount
 
-```jsx
+```js
 const [reviews, setReviews] = useState(() => {
   try {
     const saved = localStorage.getItem("product-reviews");
@@ -771,7 +771,7 @@ const [reviews, setReviews] = useState(() => {
 
 ## Save Reviews on Change
 
-```jsx
+```js
 useEffect(() => {
   try {
     localStorage.setItem("product-reviews", JSON.stringify(reviews));
@@ -785,7 +785,7 @@ useEffect(() => {
 
 ## Reset Reviews
 
-```jsx
+```js
 function resetReviews() {
   setReviews([]);
 
@@ -866,7 +866,7 @@ Page 3 → 10 reviews
 
 ## State
 
-```jsx
+```js
 const REVIEWS_PER_PAGE = 5;
 
 const [currentPage, setCurrentPage] = useState(1);
@@ -876,7 +876,7 @@ const [currentPage, setCurrentPage] = useState(1);
 
 ## Calculate Total Pages
 
-```jsx
+```js
 const totalPages = Math.ceil(filtered.length / REVIEWS_PER_PAGE);
 ```
 
@@ -884,7 +884,7 @@ const totalPages = Math.ceil(filtered.length / REVIEWS_PER_PAGE);
 
 ## Paginated Reviews
 
-```jsx
+```js
 const paginated = filtered.slice(
   (currentPage - 1) * REVIEWS_PER_PAGE,
   currentPage * REVIEWS_PER_PAGE,
@@ -895,7 +895,7 @@ const paginated = filtered.slice(
 
 ## Reset Page on Filter/Sort Change
 
-```jsx
+```js
 useEffect(() => {
   setCurrentPage(1);
 }, [ratingFilter, sortOption]);
@@ -905,7 +905,7 @@ useEffect(() => {
 
 ## Pagination Component
 
-```jsx
+```js
 function Pagination({ totalPages, currentPage, setCurrentPage }) {
   if (totalPages <= 1) return null;
 
@@ -948,7 +948,7 @@ function Pagination({ totalPages, currentPage, setCurrentPage }) {
 
 ## Use Paginated Reviews
 
-```jsx
+```js
 <ReviewList
   reviews={paginated}
   onVote={voteReview}
@@ -991,7 +991,7 @@ Let's harden the implementation.
 
 ## Calculate Average
 
-```jsx
+```js
 const total = reviews.length;
 
 const avg =
@@ -1012,13 +1012,13 @@ Avg = 4.2
 
 ## Round for Display
 
-```jsx
+```js
 <StarRating value={Math.round(avg)} readOnly />
 ```
 
 For decimal precision:
 
-```jsx
+```js
 {
   avg.toFixed(1);
 }
@@ -1034,7 +1034,7 @@ Example:
 
 ## Star Breakdown
 
-```jsx
+```js
 const breakdown = [5, 4, 3, 2, 1].map((star) => ({
   star,
   count: reviews.filter((r) => r.rating === star).length,
@@ -1055,7 +1055,7 @@ Sample:
 
 ## Rating Bar Component
 
-```jsx
+```js
 {
   breakdown.map(({ star, count }) => {
     const percent = total ? (count / total) * 100 : 0;
@@ -1104,7 +1104,7 @@ Sample:
 
 Example:
 
-```jsx
+```js
 const colors = {
   5: "#22c55e",
   4: "#84cc16",

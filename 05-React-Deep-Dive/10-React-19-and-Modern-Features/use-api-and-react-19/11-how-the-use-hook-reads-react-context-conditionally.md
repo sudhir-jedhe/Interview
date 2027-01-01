@@ -8,7 +8,7 @@ Unlike standard React hooks (`useContext`, `useState`, `useEffect`), `use()` is 
 
 `useContext()` must always execute at the top level of a component on every single render pass, regardless of whether you actually need the context value.
 
-```tsx
+```js
 // ❌ Traditional useContext cannot be called conditionally
 function ProfileCard({ showPremiumFeatures }: { showPremiumFeatures: boolean }) {
   // Always subscribes to PremiumContext, causing re-renders even when unused!
@@ -29,7 +29,7 @@ function ProfileCard({ showPremiumFeatures }: { showPremiumFeatures: boolean }) 
 
 By switching to `use(Context)`, the component only reads the context and **only subscribes to re-renders** when the condition is met.
 
-```tsx
+```js
 'use client';
 
 import { createContext, use } from 'react';
@@ -71,11 +71,11 @@ export function ThemedButton({
 
 ### Key Behavioral Advantages
 
-* **Optimized Subscriptions & Re-renders:** When a component calls `use(ThemeContext)` conditionally, React only establishes a context dependency during render passes where that branch executes. If the condition evaluates to `false`, changes to `ThemeContext.Provider` will **not trigger a re-render** of that component.
-* **Early Return Safety:** You can call `use(Context)` after early return guards (e.g., `if (!user) return null; const settings = use(SettingsContext);`).
-* **Dynamic Context Selection:** You can switch which context to read dynamically at runtime based on props:
+- **Optimized Subscriptions & Re-renders:** When a component calls `use(ThemeContext)` conditionally, React only establishes a context dependency during render passes where that branch executes. If the condition evaluates to `false`, changes to `ThemeContext.Provider` will **not trigger a re-render** of that component.
+- **Early Return Safety:** You can call `use(Context)` after early return guards (e.g., `if (!user) return null; const settings = use(SettingsContext);`).
+- **Dynamic Context Selection:** You can switch which context to read dynamically at runtime based on props:
 
-```tsx
+```js
 function UnifiedEditor({ editorType }: { editorType: 'markdown' | 'rich-text' }) {
   // Dynamically choose which context to consume
   const editorConfig = use(
@@ -94,9 +94,9 @@ function UnifiedEditor({ editorType }: { editorType: 'markdown' | 'rich-text' })
 | Feature                            | `useContext(MyContext)`                                         | `use(MyContext)`                                                |
 | ---------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
 | **Top-level execution**            | Required (Rules of Hooks)                                       | Allowed                                                         |
-| **Inside `if` / `switch` blocks**  | ❌ Forbidden                                                     | ✅ **Allowed**                                                   |
-| **Inside loops**                   | ❌ Forbidden                                                     | ✅ **Allowed**                                                   |
-| **After early returns**            | ❌ Forbidden                                                     | ✅ **Allowed**                                                   |
+| **Inside `if` / `switch` blocks**  | ❌ Forbidden                                                    | ✅ **Allowed**                                                  |
+| **Inside loops**                   | ❌ Forbidden                                                    | ✅ **Allowed**                                                  |
+| **After early returns**            | ❌ Forbidden                                                    | ✅ **Allowed**                                                  |
 | **Re-render trigger**              | Always re-renders when Context updates                          | Re-renders only if read during the active render pass           |
 | **Context Provider compatibility** | `<Context.Provider value="{...}">` or `<Context value="{...}">` | `<Context.Provider value="{...}">` or `<Context value="{...}">` |
 
@@ -106,14 +106,13 @@ function UnifiedEditor({ editorType }: { editorType: 'markdown' | 'rich-text' })
 
 In React 19, you no longer need to write `<ThemeContext.Provider value="{...}">`. You can render the context directly as a provider:
 
-```tsx
+```js
 export function App() {
   return (
     // React 19 native syntax: <ThemeContext> instead of <ThemeContext.Provider>
-    <ThemeContext value={{ mode: 'dark', accentColor: '#38bdf8' }}>
+    <ThemeContext value={{ mode: "dark", accentColor: "#38bdf8" }}>
       <ThemedButton useCustomTheme={true} label="Click Me" />
     </ThemeContext>
   );
 }
-
 ```

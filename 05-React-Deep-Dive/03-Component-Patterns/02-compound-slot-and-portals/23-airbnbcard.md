@@ -6,7 +6,7 @@ This challenge is a classic **Compound Components + Context API** interview prob
 
 # CardContext.tsx
 
-```tsx
+```js
 import { createContext, useContext } from "react";
 
 export interface AirbnbCardData {
@@ -40,7 +40,7 @@ export default CardContext;
 
 # Card.tsx
 
-```tsx
+```js
 import CardContext from "./CardContext";
 
 export default function Card({
@@ -66,7 +66,7 @@ export default function Card({
 
 ## ImageWrapper
 
-```tsx
+```js
 export function ImageWrapper({ children }: { children: React.ReactNode }) {
   return (
     <div data-testid="image-wrapper" className="image-wrapper">
@@ -80,7 +80,7 @@ export function ImageWrapper({ children }: { children: React.ReactNode }) {
 
 ## Image
 
-```tsx
+```js
 import { useCard } from "./CardContext";
 
 export function Image() {
@@ -96,7 +96,7 @@ export function Image() {
 
 ## Heart
 
-```tsx
+```js
 import { useState } from "react";
 
 import { useCard } from "./CardContext";
@@ -122,7 +122,7 @@ export function Heart() {
 
 ## Recommendation
 
-```tsx
+```js
 import { useCard } from "./CardContext";
 
 export function Recommendation() {
@@ -138,7 +138,7 @@ export function Recommendation() {
 
 ## Content
 
-```tsx
+```js
 export function Content({ children }: { children: React.ReactNode }) {
   return <div data-testid="content">{children}</div>;
 }
@@ -148,7 +148,7 @@ export function Content({ children }: { children: React.ReactNode }) {
 
 ## Title
 
-```tsx
+```js
 import { useCard } from "./CardContext";
 
 export function Title() {
@@ -162,7 +162,7 @@ export function Title() {
 
 ## Valoration
 
-```tsx
+```js
 import { useCard } from "./CardContext";
 
 export function Valoration() {
@@ -178,7 +178,7 @@ export function Valoration() {
 
 ## Description
 
-```tsx
+```js
 import { useCard } from "./CardContext";
 
 export function Description() {
@@ -192,7 +192,7 @@ export function Description() {
 
 ## Price
 
-```tsx
+```js
 import { useCard } from "./CardContext";
 
 export function Price() {
@@ -211,7 +211,7 @@ export function Price() {
 
 ## Cancelation
 
-```tsx
+```js
 import { useCard } from "./CardContext";
 
 export function Cancelation() {
@@ -227,7 +227,7 @@ export function Cancelation() {
 
 # Sample Data
 
-```tsx
+```js
 export const airbnbData = [
   {
     id: 1,
@@ -281,7 +281,7 @@ export const airbnbData = [
 
 ## First 3 Cards (Full Composition)
 
-```tsx
+```js
 import Card from "./Card";
 
 import {
@@ -352,7 +352,7 @@ export default function App() {
 
 ### Card Uses Context
 
-```tsx
+```js
 <Card data={card}>
 ```
 
@@ -360,7 +360,7 @@ Provider supplies all data.
 
 Subcomponents consume it through:
 
-```tsx
+```js
 useCard();
 ```
 
@@ -418,7 +418,7 @@ Cancelation
 
 ### Heart
 
-```tsx
+```js
 useState(card.isFavorite);
 ```
 
@@ -437,7 +437,7 @@ Clicking toggles:
 
 > I implemented the Airbnb card using the Compound Components pattern with React Context. The `Card` acts as the provider boundary and exposes the card data to child components via Context, eliminating prop drilling. Each subcomponent consumes only the fields it needs, making the card highly composable. This enables different card layouts—such as the partial fourth card—without changing the underlying card implementation, which is one of the key advantages of compound components. [\[dev.to\]](https://dev.to/muhammadazfaraslam/react-design-patterns-compound-component-pattern-2p0a), [\[namastedev.com\]](https://namastedev.com/guides/namaste-react/how-to-implement-the-compound-component-pattern-in-react)
 
-*******************
+---
 
 This is a good **Compound Components + Context API** interview exercise. The overall approach is correct, but there are a few implementation issues and senior-level design considerations worth addressing.
 

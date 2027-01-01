@@ -8,18 +8,20 @@ Before the compiler, a common performance bottleneck with React Context was obje
 
 Without the compiler, developers had to manually wrap provider values in `useMemo` and consumer callbacks in `useCallback` to avoid cascading re-renders:
 
-```tsx
+```js
 // ❌ Traditional React: Manual useMemo required to prevent cascading re-renders
 function AppProvider({ user, theme, children }) {
   // Developer must manually track and maintain dependencies
-  const contextValue = useMemo(() => ({
-    user,
-    theme,
-  }), [user, theme]);
+  const contextValue = useMemo(
+    () => ({
+      user,
+      theme,
+    }),
+    [user, theme],
+  );
 
   return <AppContext value={contextValue}>{children}</AppContext>;
 }
-
 ```
 
 If a developer forgot `useMemo`, or passed an inline object `<AppContext theme user, value="{{" }}>`, any re-render of `AppProvider` allocated a new object pointer in memory (`===` failed), triggering unnecessary re-renders for all subscribers down the tree.
@@ -35,15 +37,10 @@ The React Compiler analyzes the control flow, variable lifetimes, and mutation p
 
 #### What You Write (Clean, Idiomatic JavaScript)
 
-```tsx
+```js
 function AppProvider({ user, theme, children }) {
-  return (
-    <AppContext value={{ user, theme }}>
-      {children}
-    </AppContext>
-  );
+  return <AppContext value={{ user, theme }}>{children}</AppContext>;
 }
-
 ```
 
 #### What the React Compiler Outputs (Conceptual IR)
@@ -77,11 +74,10 @@ function AppProvider(props) {
 
   return element;
 }
-
 ```
 
-* **Stable Object Identity:** If `user` and `theme` haven't changed by value or identity, the compiler reuses the previously allocated `{ user, theme }` object reference.
-* **No Unnecessary Context Updates:** Because `contextValue` retains the exact same reference identity, React's context propagation engine sees `Object.is(prevValue, nextValue) === true` and **skips triggering updates for consumers**.
+- **Stable Object Identity:** If `user` and `theme` haven't changed by value or identity, the compiler reuses the previously allocated `{ user, theme }` object reference.
+- **No Unnecessary Context Updates:** Because `contextValue` retains the exact same reference identity, React's context propagation engine sees `Object.is(prevValue, nextValue) === true` and **skips triggering updates for consumers**.
 
 ---
 
@@ -91,12 +87,11 @@ On the consuming side, components often read a large context object but only use
 
 #### What You Write
 
-```tsx
+```js
 function ThemeToggle() {
   const { theme } = use(AppContext);
   return <button className={theme}>Toggle Theme</button>;
 }
-
 ```
 
 #### How the Compiler Optimizes the Consumer

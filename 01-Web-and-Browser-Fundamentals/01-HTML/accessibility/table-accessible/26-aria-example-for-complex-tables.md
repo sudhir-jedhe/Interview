@@ -6,17 +6,17 @@ tabletheadtbodytrthtd![Visualization](../../../../Assets/images/extracted/26-ari
 
 No extra roles required.
 
-***
+---
 
 When building a custom grid:
 
-```jsx
+```js
 <div role="grid">
 ```
 
 Use:
 
-```jsx
+```js
 <div role="row">
 <div role="columnheader">
 <div role="cell">
@@ -24,21 +24,16 @@ Use:
 
 Example:
 
-```jsx
+```js
 <div role="grid">
   <div role="row">
-    <div role="columnheader">
-      Name
-    </div>
+    <div role="columnheader">Name</div>
   </div>
 
   <div role="row">
-    <div role="cell">
-      Sudhir
-    </div>
+    <div role="cell">Sudhir</div>
   </div>
 </div>
 ```
 
-***
-
+---

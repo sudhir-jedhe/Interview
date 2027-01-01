@@ -1,4 +1,4 @@
-The primary performance issue with React Context is that **whenever a Context Provider's value changes, *every* component that calls `useContext(MyContext)` will re-render**, even if it only uses a property that didn't change.
+The primary performance issue with React Context is that **whenever a Context Provider's value changes, _every_ component that calls `useContext(MyContext)` will re-render**, even if it only uses a property that didn't change.
 
 Here are the 4 essential patterns to optimize React Context and eliminate wasteful re-renders.
 
@@ -8,7 +8,7 @@ Here are the 4 essential patterns to optimize React Context and eliminate wastef
 
 ### The Problem
 
-Often, a context holds both state (e.g., `user`, `theme`) and updater functions (e.g., `setUser`, `toggleTheme`). When the state changes, components that *only* need the updater functions re-render needlessly because the context object reference changes.
+Often, a context holds both state (e.g., `user`, `theme`) and updater functions (e.g., `setUser`, `toggleTheme`). When the state changes, components that _only_ need the updater functions re-render needlessly because the context object reference changes.
 
 ### The Solution
 
@@ -17,7 +17,7 @@ Split your context into two separate contexts:
 1. **State Context:** Holds the actual dynamic values.
 2. **Dispatch / Actions Context:** Holds stable updater callbacks.
 
-```tsx
+```js
 import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
 
 interface User {
@@ -74,7 +74,7 @@ export function useUserActions() {
 
 ### Why this works
 
-* A component that only calls `useUserActions()` to dispatch `updateName()` will **NEVER re-render** when the `user` state changes, because `UserActionsContext`'s value reference stays completely static.
+- A component that only calls `useUserActions()` to dispatch `updateName()` will **NEVER re-render** when the `user` state changes, because `UserActionsContext`'s value reference stays completely static.
 
 ---
 
@@ -84,7 +84,7 @@ If you must keep state and dispatch in a single context, **always memoize the va
 
 ### ❌ Vulnerable Code
 
-```tsx
+```js
 // BAD: Creates a new object literal on EVERY render of ThemeProvider,
 // forcing ALL consumers to re-render even if `theme` hasn't changed.
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -101,7 +101,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
 ### ✅ Optimized Code
 
-```tsx
+```js
 // GOOD: `value` object reference remains identical unless `theme` changes.
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState('dark');
@@ -125,9 +125,9 @@ When a component consumes a context with multiple properties, wrap sub-parts of 
 
 ### Strategy: Extract and Memoize Sub-components
 
-```tsx
-import React, { memo } from 'react';
-import { useUserState, useUserActions } from './UserContext';
+```js
+import React, { memo } from "react";
+import { useUserState, useUserActions } from "./UserContext";
 
 // ❌ BAD: This single component re-renders when EITHER user.name or user.email changes
 export function UserProfileHeader() {
@@ -137,7 +137,7 @@ export function UserProfileHeader() {
   return (
     <div>
       <h1>Name: {user?.name}</h1>
-      <button onClick={() => updateName('New Name')}>Change Name</button>
+      <button onClick={() => updateName("New Name")}>Change Name</button>
     </div>
   );
 }
@@ -152,7 +152,7 @@ const DisplayName = memo(function DisplayName() {
 const ActionButton = memo(function ActionButton() {
   const { updateName } = useUserActions();
   // Never re-renders on state changes!
-  return <button onClick={() => updateName('New Name')}>Change Name</button>;
+  return <button onClick={() => updateName("New Name")}>Change Name</button>;
 });
 
 export function OptimizedUserProfileHeader() {
@@ -163,7 +163,6 @@ export function OptimizedUserProfileHeader() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -176,7 +175,7 @@ If performance bottlenecks persist after splitting contexts, consider migrating 
 
 ### Comparison: Context API vs. Zustand Selectors
 
-```tsx
+```js
 // Zustand fine-grained atomic selector:
 // This component ONLY re-renders when state.user.name specifically changes!
 import { create } from 'zustand';

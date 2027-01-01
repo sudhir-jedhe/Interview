@@ -15,34 +15,46 @@ It includes:
 
 ```typescript
 // utils/radioUtils.ts
-export type RadioSize = 'sm' | 'md' | 'lg';
-export type RadioColor = 'primary' | 'secondary' | 'success' | 'error' | 'warning';
-export type LabelPlacement = 'start' | 'end' | 'top' | 'bottom';
+export type RadioSize = "sm" | "md" | "lg";
+export type RadioColor =
+  | "primary"
+  | "secondary"
+  | "success"
+  | "error"
+  | "warning";
+export type LabelPlacement = "start" | "end" | "top" | "bottom";
 
-export const RADIO_COLORS: Record<RadioColor, { main: string; hoverBg: string }> = {
-  primary: { main: '#2563eb', hoverBg: 'rgba(37, 99, 235, 0.08)' },
-  secondary: { main: '#475569', hoverBg: 'rgba(71, 85, 105, 0.08)' },
-  success: { main: '#16a34a', hoverBg: 'rgba(22, 163, 74, 0.08)' },
-  error: { main: '#dc2626', hoverBg: 'rgba(220, 38, 38, 0.08)' },
-  warning: { main: '#d97706', hoverBg: 'rgba(217, 119, 6, 0.08)' },
+export const RADIO_COLORS: Record<
+  RadioColor,
+  { main: string; hoverBg: string }
+> = {
+  primary: { main: "#2563eb", hoverBg: "rgba(37, 99, 235, 0.08)" },
+  secondary: { main: "#475569", hoverBg: "rgba(71, 85, 105, 0.08)" },
+  success: { main: "#16a34a", hoverBg: "rgba(22, 163, 74, 0.08)" },
+  error: { main: "#dc2626", hoverBg: "rgba(220, 38, 38, 0.08)" },
+  warning: { main: "#d97706", hoverBg: "rgba(217, 119, 6, 0.08)" },
 };
 
 export const RADIO_SIZES: Record<
   RadioSize,
-  { outerDiameter: number; innerDot: number; fontSize: string; descSize: string }
+  {
+    outerDiameter: number;
+    innerDot: number;
+    fontSize: string;
+    descSize: string;
+  }
 > = {
-  sm: { outerDiameter: 16, innerDot: 8, fontSize: '12px', descSize: '11px' },
-  md: { outerDiameter: 20, innerDot: 10, fontSize: '14px', descSize: '12px' },
-  lg: { outerDiameter: 24, innerDot: 12, fontSize: '16px', descSize: '13px' },
+  sm: { outerDiameter: 16, innerDot: 8, fontSize: "12px", descSize: "11px" },
+  md: { outerDiameter: 20, innerDot: 10, fontSize: "14px", descSize: "12px" },
+  lg: { outerDiameter: 24, innerDot: 12, fontSize: "16px", descSize: "13px" },
 };
-
 ```
 
 ---
 
 ### 2. Headless Context & `useRadioGroup` Hook
 
-```tsx
+```js
 // context/RadioGroupContext.tsx
 import React, { createContext, useContext, useId } from 'react';
 import { RadioSize, RadioColor, LabelPlacement } from '../utils/radioUtils';
@@ -71,7 +83,7 @@ export const useRadioGroup = () => {
 
 Works either as a child of `RadioGroup` (inheriting `name`, `value`, `onChange`, `size`, `color`) or as a standalone controlled/uncontrolled radio button.
 
-```tsx
+```js
 // components/Radio.tsx
 import React, { useId } from 'react';
 import { useRadioGroup } from '../context/RadioGroupContext';
@@ -293,7 +305,7 @@ export const Radio: React.FC<RadioProps> = ({
 
 ### 4. `RadioGroup` Component
 
-```tsx
+```js
 // components/RadioGroup.tsx
 import React, { useId } from 'react';
 import { RadioGroupContext } from '../context/RadioGroupContext';
@@ -447,7 +459,7 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
 
 Shows how to build rich custom UI options (such as plan or subscription pickers) that plug into `useRadioGroup` for keyboard navigation and state sharing.
 
-```tsx
+```js
 // components/CustomPlanCardRadio.tsx
 import React from 'react';
 import { useRadioGroup } from '../context/RadioGroupContext';
@@ -537,7 +549,7 @@ export const CustomPlanCardRadio: React.FC<PlanOption> = ({
 
 ### 6. Interactive Demo Showcase (All States & Scenarios)
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { RadioGroup } from './components/RadioGroup';

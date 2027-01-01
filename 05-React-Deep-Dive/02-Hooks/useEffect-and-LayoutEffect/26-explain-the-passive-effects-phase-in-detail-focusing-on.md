@@ -2,7 +2,7 @@ The **Passive Effects Phase** is the fourth and final sub-phase of React's **Com
 
 While the preceding phases (Before Mutation, Mutation, and Layout) execute **synchronously on the main thread** to ensure live DOM consistency before the screen updates, the Passive Effects Phase is explicitly designed to be **asynchronous and non-blocking**.
 
-It handles `useEffect` callbacks and cleanups *after* the browser has rendered the updated pixels to the screen, ensuring that side effects do not block user interactions or delay visual frame delivery.
+It handles `useEffect` callbacks and cleanups _after_ the browser has rendered the updated pixels to the screen, ensuring that side effects do not block user interactions or delay visual frame delivery.
 
 ---
 
@@ -54,14 +54,14 @@ When `flushPassiveEffects` executes, React walks the passive effect queue in two
 
 ### Step 1: All Unmount & Update Cleanups Run First
 
-React executes **all cleanup functions** from the *previous* render pass across the entire tree before firing any new effect setups.
+React executes **all cleanup functions** from the _previous_ render pass across the entire tree before firing any new effect setups.
 
-* **For Unmounting Components:** Fires the cleanup function returned by `useEffect` during the last render.
-* **For Updating Components:** If dependencies in `useEffect(fn, deps)` changed, React runs the old cleanup function first to tear down stale subscriptions, listeners, or timers.
+- **For Unmounting Components:** Fires the cleanup function returned by `useEffect` during the last render.
+- **For Updating Components:** If dependencies in `useEffect(fn, deps)` changed, React runs the old cleanup function first to tear down stale subscriptions, listeners, or timers.
 
 ### Step 2: All New Setup Callbacks Run Second
 
-Once *all* cleanups across the component tree have completed, React loops back through the tree and executes all new `useEffect` setup callbacks.
+Once _all_ cleanups across the component tree have completed, React loops back through the tree and executes all new `useEffect` setup callbacks.
 
 ```text
   Render N-1 Effect Setup (Active)
@@ -95,13 +95,13 @@ During the Passive Effects Phase, React traverses the Fiber tree using **depth-f
 
 ### Code Example: Order Verification
 
-```jsx
-import React, { useEffect } from 'react';
+```js
+import React, { useEffect } from "react";
 
 function Child() {
   useEffect(() => {
-    console.log('1. Child Effect Setup');
-    return () => console.log('A. Child Effect Cleanup');
+    console.log("1. Child Effect Setup");
+    return () => console.log("A. Child Effect Cleanup");
   }, []);
 
   return <div>Child</div>;
@@ -109,23 +109,22 @@ function Child() {
 
 function Parent() {
   useEffect(() => {
-    console.log('2. Parent Effect Setup');
-    return () => console.log('B. Parent Effect Cleanup');
+    console.log("2. Parent Effect Setup");
+    return () => console.log("B. Parent Effect Cleanup");
   }, []);
 
   return <Child />;
 }
-
 ```
 
 #### Console Output Sequence
 
-* **Initial Mount:**
+- **Initial Mount:**
 
 1. `1. Child Effect Setup`
 2. `2. Parent Effect Setup`
 
-* **Unmount / Prop Update (Re-render):**
+- **Unmount / Prop Update (Re-render):**
 
 1. `A. Child Effect Cleanup`
 2. `B. Parent Effect Cleanup`
@@ -138,10 +137,10 @@ function Parent() {
 
 Because `useEffect` runs asynchronously after paint, it is optimized for tasks that **do not require synchronous DOM layout adjustments**:
 
-* **Data Fetching:** Initiating HTTP/GraphQL network requests (`fetch`, `axios`).
-* **External Subscriptions:** Binding to RxJS observables, WebSockets, or global window event listeners.
-* **Analytics Logging:** Dispatching page-view or click event tracking payloads.
-* **State Synchronization:** Updating local storage, persistent caches, or non-React state stores.
+- **Data Fetching:** Initiating HTTP/GraphQL network requests (`fetch`, `axios`).
+- **External Subscriptions:** Binding to RxJS observables, WebSockets, or global window event listeners.
+- **Analytics Logging:** Dispatching page-view or click event tracking payloads.
+- **State Synchronization:** Updating local storage, persistent caches, or non-React state stores.
 
 ---
 

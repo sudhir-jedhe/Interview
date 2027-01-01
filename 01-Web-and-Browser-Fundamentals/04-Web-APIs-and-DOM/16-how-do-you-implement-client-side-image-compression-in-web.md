@@ -17,7 +17,7 @@ export interface CompressionWorkerInput {
   maxWidth?: number;
   maxHeight?: number;
   quality?: number;
-  mimeType?: 'image/webp' | 'image/jpeg';
+  mimeType?: "image/webp" | "image/jpeg";
 }
 
 export interface CompressionWorkerOutput {
@@ -37,7 +37,7 @@ self.onmessage = async (e: MessageEvent<CompressionWorkerInput>) => {
     maxWidth = 1920,
     maxHeight = 1080,
     quality = 0.8,
-    mimeType = 'image/webp',
+    mimeType = "image/webp",
   } = e.data;
 
   try {
@@ -60,14 +60,14 @@ self.onmessage = async (e: MessageEvent<CompressionWorkerInput>) => {
 
     // 3. Render onto OffscreenCanvas
     const offscreenCanvas = new OffscreenCanvas(width, height);
-    const ctx = offscreenCanvas.getContext('2d');
+    const ctx = offscreenCanvas.getContext("2d");
 
     if (!ctx) {
-      throw new Error('Could not acquire 2D context on OffscreenCanvas');
+      throw new Error("Could not acquire 2D context on OffscreenCanvas");
     }
 
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingQuality = "high";
     ctx.drawImage(imageBitmap, 0, 0, width, height);
 
     // Free ImageBitmap memory immediately
@@ -79,8 +79,9 @@ self.onmessage = async (e: MessageEvent<CompressionWorkerInput>) => {
       quality,
     });
 
-    const extension = mimeType === 'image/webp' ? '.webp' : '.jpg';
-    const baseName = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+    const extension = mimeType === "image/webp" ? ".webp" : ".jpg";
+    const baseName =
+      file.name.substring(0, file.name.lastIndexOf(".")) || file.name;
     const compressedName = `${baseName}${extension}`;
 
     const response: CompressionWorkerOutput = {
@@ -97,12 +98,11 @@ self.onmessage = async (e: MessageEvent<CompressionWorkerInput>) => {
     const errorResponse: CompressionWorkerOutput = {
       id,
       success: false,
-      error: err.message || 'Worker failed to compress image',
+      error: err.message || "Worker failed to compress image",
     };
     self.postMessage(errorResponse);
   }
 };
-
 ```
 
 ---
@@ -113,20 +113,27 @@ Create a wrapper service that instantiates the worker and returns a standard `Pr
 
 ```typescript
 // lib/worker-compressor.ts
-import type { CompressionWorkerInput, CompressionWorkerOutput } from '@/workers/image-compressor.worker';
+import type {
+  CompressionWorkerInput,
+  CompressionWorkerOutput,
+} from "@/workers/image-compressor.worker";
 
 let workerInstance: Worker | null = null;
 const pendingJobs = new Map<
   string,
-  { resolve: (file: File) => void; reject: (reason: any) => void; originalFile: File }
+  {
+    resolve: (file: File) => void;
+    reject: (reason: any) => void;
+    originalFile: File;
+  }
 >();
 
 function getWorker(): Worker {
-  if (!workerInstance && typeof window !== 'undefined') {
+  if (!workerInstance && typeof window !== "undefined") {
     // Next.js / Webpack / Vite worker instantiation syntax
     workerInstance = new Worker(
-      new URL('../workers/image-compressor.worker.ts', import.meta.url),
-      { type: 'module' }
+      new URL("../workers/image-compressor.worker.ts", import.meta.url),
+      { type: "module" },
     );
 
     workerInstance.onmessage = (e: MessageEvent<CompressionWorkerOutput>) => {
@@ -143,7 +150,7 @@ function getWorker(): Worker {
         });
         job.resolve(file);
       } else {
-        job.reject(new Error(error || 'Failed to compress in worker'));
+        job.reject(new Error(error || "Failed to compress in worker"));
       }
     };
   }
@@ -153,16 +160,16 @@ function getWorker(): Worker {
 
 export async function compressInWorker(
   file: File,
-  options: Partial<Omit<CompressionWorkerInput, 'id' | 'file'>> = {}
+  options: Partial<Omit<CompressionWorkerInput, "id" | "file">> = {},
 ): Promise<File> {
   // Pass through SVGs or non-image assets
-  if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') {
+  if (!file.type.startsWith("image/") || file.type === "image/svg+xml") {
     return file;
   }
 
   // Fallback for older browsers without OffscreenCanvas support
-  if (typeof OffscreenCanvas === 'undefined') {
-    console.warn('OffscreenCanvas unsupported, falling back to original file.');
+  if (typeof OffscreenCanvas === "undefined") {
+    console.warn("OffscreenCanvas unsupported, falling back to original file.");
     return file;
   }
 
@@ -178,20 +185,19 @@ export async function compressInWorker(
       maxWidth: options.maxWidth ?? 1920,
       maxHeight: options.maxHeight ?? 1080,
       quality: options.quality ?? 0.8,
-      mimeType: options.mimeType ?? 'image/webp',
+      mimeType: options.mimeType ?? "image/webp",
     };
 
     worker.postMessage(payload);
   });
 }
-
 ```
 
 ---
 
 ### Step 3: Integrating with Multi-File React Upload Form
 
-```tsx
+```js
 // app/components/WorkerBatchUploadForm.tsx
 'use client';
 
@@ -341,6 +347,6 @@ export function WorkerBatchUploadForm() {
 
 ### Core Performance Principles
 
-* **Explicit Memory Deallocation (`imageBitmap.close()`):** Always call `.close()` on `ImageBitmap` instances inside the worker immediately after painting to the canvas to avoid memory accumulation during batch uploads.
-* **Worker Singleton Reuse:** Avoid spawning a new `new Worker()` per image. Keeping a single shared worker instance processing jobs via message IDs amortizes thread creation costs.
-* **Fallback Strategy:** If `typeof OffscreenCanvas === 'undefined'` (legacy Safari versions or constrained WebViews), fall back gracefully to the uncompressed original or the standard DOM canvas.
+- **Explicit Memory Deallocation (`imageBitmap.close()`):** Always call `.close()` on `ImageBitmap` instances inside the worker immediately after painting to the canvas to avoid memory accumulation during batch uploads.
+- **Worker Singleton Reuse:** Avoid spawning a new `new Worker()` per image. Keeping a single shared worker instance processing jobs via message IDs amortizes thread creation costs.
+- **Fallback Strategy:** If `typeof OffscreenCanvas === 'undefined'` (legacy Safari versions or constrained WebViews), fall back gracefully to the uncompressed original or the standard DOM canvas.

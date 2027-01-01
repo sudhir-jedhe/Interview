@@ -132,7 +132,7 @@ console.log(increment()); // 2
 
 Useful in React or Express.js when passing dynamic arguments to event listeners:
 
-```jsx
+```js
 // React Event Handler Factory
 const handleUserClick = (userId) => (event) => {
   console.log(`User ${userId} clicked element:`, event.target);
@@ -290,7 +290,7 @@ console.log(curriedSum(1)(2, 3)); // 6 (Partially applied)
 
 ### Supporting Placeholder Arguments (`curry` with `_`)
 
-Interviewer constraint: *"How can we support passing placeholders (like Ramda's `_`) so arguments can be supplied out of order?"*
+Interviewer constraint: _"How can we support passing placeholders (like Ramda's `_`) so arguments can be supplied out of order?"_
 
 ```javascript
 // Unique placeholder symbol
@@ -339,9 +339,9 @@ console.log(sayHelloTo("Dr.")("Sarah")); // "Hello, Dr. Sarah!"
 | **Rest Parameters** (`(a, ...rest) => ...`)   | `fn.length` only counts parameters before `...rest` (e.g. `length === 1`).         | Explicitly pass total expected argument count to `curry`.  |
 | **`this` Binding**                            | Preserves runtime context using `.apply(this, ...)`                                | Useful when currying object methods or class constructors. |
 
-Here's my take: **Point-free style** (also known as *tacit programming*) is a coding paradigm where you define functions **without explicitly mentioning the arguments (the "points") they operate on**.
+Here's my take: **Point-free style** (also known as _tacit programming_) is a coding paradigm where you define functions **without explicitly mentioning the arguments (the "points") they operate on**.
 
-Instead of writing code that says *"take parameter `x`, do A to `x`, then do B to `x`"*, point-free code combines existing functions directly to create new functions.
+Instead of writing code that says _"take parameter `x`, do A to `x`, then do B to `x`"_, point-free code combines existing functions directly to create new functions.
 
 ---
 
@@ -424,11 +424,11 @@ Point-free style is popular in functional programming (and libraries like Ramda 
 | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | **Less Boilerplate:** Eliminates redundant parameter names and intermediate variables.                  | **Debugging Friction:** Stack traces can be harder to inspect because variable names are anonymous/implicit.                            |
 | **High Modularity:** Encourages writing small, single-purpose, highly reusable functions.               | **Readability Curve:** Overusing point-free style for complex logic can make code cryptic for developers unfamiliar with FP.            |
-| **Declarative:** Focuses on *what* processing logic is being composed rather than *how* data is passed. | **Type Safety Edge Cases:** In TypeScript, implicit typing across point-free compositions sometimes requires explicit type annotations. |
+| **Declarative:** Focuses on _what_ processing logic is being composed rather than _how_ data is passed. | **Type Safety Edge Cases:** In TypeScript, implicit typing across point-free compositions sometimes requires explicit type annotations. |
 
 > **Pro Tip:** Aim for point-free style when composing short, obvious data transformation pipelines (like `.map(Number)` or `pipe(trim, toLower)`). If point-free code starts requiring complex currying gymnastics to hide an argument, explicit parameters are usually cleaner.
 
-**************************
+---
 
 # **JavaScript Functional Programming – Complete Interview Explanation**
 
@@ -563,9 +563,9 @@ Function composition combines multiple functions into one function.
 Suppose we have:
 
 ```javascript
-const add5 = x => x + 5;
-const multiplyBy3 = x => x * 3;
-const square = x => x * x;
+const add5 = (x) => x + 5;
+const multiplyBy3 = (x) => x * 3;
+const square = (x) => x * x;
 ```
 
 We want to execute these functions sequentially.
@@ -591,11 +591,7 @@ function pipe(...fns) {
 Example:
 
 ```javascript
-const processNumber = pipe(
-  add5,
-  multiplyBy3,
-  square
-);
+const processNumber = pipe(add5, multiplyBy3, square);
 
 console.log(processNumber(2));
 // 441
@@ -623,10 +619,7 @@ Implementation:
 ```javascript
 function compose(...fns) {
   return function (initialValue) {
-    return fns.reduceRight(
-      (acc, fn) => fn(acc),
-      initialValue
-    );
+    return fns.reduceRight((acc, fn) => fn(acc), initialValue);
   };
 }
 ```
@@ -634,11 +627,7 @@ function compose(...fns) {
 Example:
 
 ```javascript
-const processNumber = compose(
-  add5,
-  multiplyBy3,
-  square
-);
+const processNumber = compose(add5, multiplyBy3, square);
 
 console.log(processNumber(2));
 // 17
@@ -685,10 +674,9 @@ function pipe(...fns) {
       return args[0];
     }
 
-    return fns.slice(1).reduce(
-      (result, fn) => fn(result),
-      fns[0].apply(this, args)
-    );
+    return fns
+      .slice(1)
+      .reduce((result, fn) => fn(result), fns[0].apply(this, args));
   };
 }
 
@@ -704,13 +692,13 @@ function compose(...fns) {
       .slice(0, -1)
       .reduceRight(
         (result, fn) => fn(result),
-        fns[fns.length - 1].apply(this, args)
+        fns[fns.length - 1].apply(this, args),
       );
   };
 }
 
 function validateFunctions(fns) {
-  if (!fns.every(fn => typeof fn === "function")) {
+  if (!fns.every((fn) => typeof fn === "function")) {
     throw new TypeError("All arguments must be functions");
   }
 }
@@ -731,8 +719,9 @@ Some functions return Promises, while others return ordinary values.
 Your implementation:
 
 ```javascript
-const pipeAsync = (...fns) =>
-  initialValue =>
+const pipeAsync =
+  (...fns) =>
+  (initialValue) =>
     fns.reduce(async (accPromise, fn) => {
       const acc = await accPromise;
       return fn(acc);
@@ -744,24 +733,19 @@ This is correct for a simple asynchronous pipeline.
 ### **Example**
 
 ```javascript
-const fetchUser = async id => ({
+const fetchUser = async (id) => ({
   id,
-  name: "alice"
+  name: "alice",
 });
 
-const uppercaseName = user => ({
+const uppercaseName = (user) => ({
   ...user,
-  name: user.name.toUpperCase()
+  name: user.name.toUpperCase(),
 });
 
-const formatGreeting = user =>
-  `Hello, ${user.name}!`;
+const formatGreeting = (user) => `Hello, ${user.name}!`;
 
-const getGreeting = pipeAsync(
-  fetchUser,
-  uppercaseName,
-  formatGreeting
-);
+const getGreeting = pipeAsync(fetchUser, uppercaseName, formatGreeting);
 
 getGreeting(42).then(console.log);
 
@@ -806,9 +790,7 @@ function pipeAsync(...fns) {
 
     return fns.slice(1).reduce(
       (promise, fn) => promise.then(fn),
-      Promise.resolve().then(() =>
-        fns[0].apply(this, args)
-      )
+      Promise.resolve().then(() => fns[0].apply(this, args)),
     );
   };
 }
@@ -887,10 +869,7 @@ function curry(fn) {
     }
 
     return function (...nextArgs) {
-      return curried.apply(
-        this,
-        args.concat(nextArgs)
-      );
+      return curried.apply(this, args.concat(nextArgs));
     };
   };
 }
@@ -972,11 +951,7 @@ function curry(fn, arity = fn.length) {
     }
 
     return function (...nextArgs) {
-      return Reflect.apply(
-        this,
-        curried,
-        [...args, ...nextArgs]
-      );
+      return Reflect.apply(this, curried, [...args, ...nextArgs]);
     };
   };
 }
@@ -1031,8 +1006,7 @@ const _ = Symbol("placeholder");
 function curryWithPlaceholder(fn, arity = fn.length) {
   function curried(...args) {
     const complete =
-      args.length >= arity &&
-      args.slice(0, arity).every(arg => arg !== _);
+      args.length >= arity && args.slice(0, arity).every((arg) => arg !== _);
 
     if (complete) {
       return Reflect.apply(this, fn, args);
@@ -1043,10 +1017,7 @@ function curryWithPlaceholder(fn, arity = fn.length) {
       let nextIndex = 0;
 
       for (let i = 0; i < merged.length; i++) {
-        if (
-          merged[i] === _ &&
-          nextIndex < nextArgs.length
-        ) {
+        if (merged[i] === _ && nextIndex < nextArgs.length) {
           merged[i] = nextArgs[nextIndex++];
         }
       }
@@ -1064,14 +1035,11 @@ function curryWithPlaceholder(fn, arity = fn.length) {
 ### **Example**
 
 ```javascript
-const greet = (greeting, title, name) =>
-  `${greeting}, ${title} ${name}!`;
+const greet = (greeting, title, name) => `${greeting}, ${title} ${name}!`;
 
 const curriedGreet = curryWithPlaceholder(greet);
 
-console.log(
-  curriedGreet("Hello", _, "Sarah")("Dr.")
-);
+console.log(curriedGreet("Hello", _, "Sarah")("Dr."));
 
 // Hello, Dr. Sarah!
 ```
@@ -1079,9 +1047,7 @@ console.log(
 Another example:
 
 ```javascript
-console.log(
-  curriedGreet(_, "Dr.", _)("Hello", "Sarah")
-);
+console.log(curriedGreet(_, "Dr.", _)("Hello", "Sarah"));
 
 // Hello, Dr. Sarah!
 ```
@@ -1097,7 +1063,7 @@ Point-free programming means writing functions without explicitly mentioning the
 ### **Normal implementation**
 
 ```javascript
-const doubleNumber = x => multiplyBy2(x);
+const doubleNumber = (x) => multiplyBy2(x);
 ```
 
 ### **Point-free implementation**
@@ -1115,16 +1081,15 @@ The original function simply forwards its argument to `multiplyBy2`. There is no
 Normal:
 
 ```javascript
-const uppercaseNames = names =>
-  names.map(name => name.toUpperCase());
+const uppercaseNames = (names) => names.map((name) => name.toUpperCase());
 ```
 
 Partially point-free:
 
 ```javascript
-const toUpper = name => name.toUpperCase();
+const toUpper = (name) => name.toUpperCase();
 
-const uppercaseNames = names => names.map(toUpper);
+const uppercaseNames = (names) => names.map(toUpper);
 ```
 
 Notice that `name` has disappeared from the `map()` callback.
@@ -1132,17 +1097,13 @@ Notice that `name` has disappeared from the `map()` callback.
 ### **Combining point-free style with pipe**
 
 ```javascript
-const trim = str => str.trim();
+const trim = (str) => str.trim();
 
-const toLower = str => str.toLowerCase();
+const toLower = (str) => str.toLowerCase();
 
-const addPrefix = prefix => str => `${prefix}${str}`;
+const addPrefix = (prefix) => (str) => `${prefix}${str}`;
 
-const formatHandle = pipe(
-  trim,
-  toLower,
-  addPrefix("@")
-);
+const formatHandle = pipe(trim, toLower, addPrefix("@"));
 
 console.log(formatHandle("  AliceSmith  "));
 
@@ -1156,24 +1117,18 @@ The `formatHandle` definition does not explicitly name its input parameter.
 Suppose an API returns user records:
 
 ```javascript
-const users = [
-  { name: " Alice " },
-  { name: " BOB " },
-  { name: " Charlie " }
-];
+const users = [{ name: " Alice " }, { name: " BOB " }, { name: " Charlie " }];
 ```
 
 We want to normalize the names.
 
 ```javascript
 const normalize = pipe(
-  name => name.trim(),
-  name => name.toLowerCase()
+  (name) => name.trim(),
+  (name) => name.toLowerCase(),
 );
 
-const normalizedNames = users.map(
-  user => normalize(user.name)
-);
+const normalizedNames = users.map((user) => normalize(user.name));
 
 console.log(normalizedNames);
 
@@ -1439,7 +1394,7 @@ function multiply(a, b, c) {
 Currying transforms a multi-argument function into nested functions that receive arguments incrementally.
 
 ```javascript
-const multiply = a => b => c => a * b * c;
+const multiply = (a) => (b) => (c) => a * b * c;
 
 console.log(multiply(2)(3)(4));
 // 24
@@ -1472,7 +1427,7 @@ console.log(multiplyBy2(3, 4));
 **Real-world example:**
 
 ```javascript
-const addTax = taxRate => price => price + price * taxRate;
+const addTax = (taxRate) => (price) => price + price * taxRate;
 
 const addGST = addTax(0.18);
 
@@ -1495,10 +1450,7 @@ function curry(fn, arity = fn.length) {
     }
 
     return function (...nextArgs) {
-      return curried.apply(
-        this,
-        [...args, ...nextArgs]
-      );
+      return curried.apply(this, [...args, ...nextArgs]);
     };
   }
 
@@ -1605,8 +1557,7 @@ function curry(fn, arity = fn.length) {
       return fn.apply(this, args);
     }
 
-    return (...nextArgs) =>
-      curried.apply(this, [...args, ...nextArgs]);
+    return (...nextArgs) => curried.apply(this, [...args, ...nextArgs]);
   };
 }
 
@@ -1642,8 +1593,7 @@ const _ = Symbol("placeholder");
 function curryWithPlaceholder(fn, arity = fn.length) {
   function curried(...args) {
     const complete =
-      args.length >= arity &&
-      args.slice(0, arity).every(arg => arg !== _);
+      args.length >= arity && args.slice(0, arity).every((arg) => arg !== _);
 
     if (complete) {
       return Reflect.apply(this, fn, args);
@@ -1654,10 +1604,7 @@ function curryWithPlaceholder(fn, arity = fn.length) {
       let nextIndex = 0;
 
       for (let i = 0; i < merged.length; i++) {
-        if (
-          merged[i] === _ &&
-          nextIndex < nextArgs.length
-        ) {
+        if (merged[i] === _ && nextIndex < nextArgs.length) {
           merged[i] = nextArgs[nextIndex++];
         }
       }
@@ -1675,8 +1622,7 @@ function curryWithPlaceholder(fn, arity = fn.length) {
 ### **Example**
 
 ```javascript
-const greet = (greeting, title, name) =>
-  `${greeting}, ${title} ${name}!`;
+const greet = (greeting, title, name) => `${greeting}, ${title} ${name}!`;
 
 const curriedGreet = curryWithPlaceholder(greet);
 
@@ -1712,16 +1658,18 @@ The next function receives `undefined`.
 Example:
 
 ```javascript
-const first = x => x + 10;
+const first = (x) => x + 10;
 
-const second = x => {
+const second = (x) => {
   console.log("Received:", x);
 };
 
-const third = x => x * 2;
+const third = (x) => x * 2;
 
-const pipe = (...fns) =>
-  value => fns.reduce((acc, fn) => fn(acc), value);
+const pipe =
+  (...fns) =>
+  (value) =>
+    fns.reduce((acc, fn) => fn(acc), value);
 
 const result = pipe(first, second, third)(5);
 
@@ -1753,7 +1701,7 @@ If `undefined` means "keep the previous value" in your application, explicitly d
 
 ```javascript
 function pipeWithFallback(...fns) {
-  return initialValue =>
+  return (initialValue) =>
     fns.reduce((acc, fn) => {
       const result = fn(acc);
       return result === undefined ? acc : result;
@@ -1778,15 +1726,13 @@ function pipeAsync(...fns) {
       return Promise.resolve(args[0]);
     }
 
-    if (!fns.every(fn => typeof fn === "function")) {
+    if (!fns.every((fn) => typeof fn === "function")) {
       throw new TypeError("All pipeline stages must be functions");
     }
 
     return fns.slice(1).reduce(
       (promise, fn) => promise.then(fn),
-      Promise.resolve().then(() =>
-        fns[0].apply(this, args)
-      )
+      Promise.resolve().then(() => fns[0].apply(this, args)),
     );
   };
 }
@@ -1795,28 +1741,21 @@ function pipeAsync(...fns) {
 ### **Example: API data processing**
 
 ```javascript
-const fetchUser = async id => ({
+const fetchUser = async (id) => ({
   id,
-  name: "john"
+  name: "john",
 });
 
-const uppercaseName = user => ({
+const uppercaseName = (user) => ({
   ...user,
-  name: user.name.toUpperCase()
+  name: user.name.toUpperCase(),
 });
 
-const formatUser = user =>
-  `User: ${user.name}`;
+const formatUser = (user) => `User: ${user.name}`;
 
-const getUser = pipeAsync(
-  fetchUser,
-  uppercaseName,
-  formatUser
-);
+const getUser = pipeAsync(fetchUser, uppercaseName, formatUser);
 
-getUser(101)
-  .then(console.log)
-  .catch(console.error);
+getUser(101).then(console.log).catch(console.error);
 
 // User: JOHN
 ```
@@ -1828,16 +1767,13 @@ const fetchData = async () => {
   throw new Error("API failed");
 };
 
-const processData = data => data.name;
+const processData = (data) => data.name;
 
-const pipeline = pipeAsync(
-  fetchData,
-  processData
-);
+const pipeline = pipeAsync(fetchData, processData);
 
 pipeline()
   .then(console.log)
-  .catch(error => {
+  .catch((error) => {
     console.error(error.message);
   });
 ```
@@ -1865,19 +1801,19 @@ A synchronous exception inside a Promise `.then()` callback becomes a rejected P
 Example:
 
 ```javascript
-const first = value => value + 10;
+const first = (value) => value + 10;
 
-const second = value => {
+const second = (value) => {
   throw new Error("Something went wrong");
 };
 
-const third = value => value * 2;
+const third = (value) => value * 2;
 
 const pipeline = pipeAsync(first, second, third);
 
 pipeline(5)
   .then(console.log)
-  .catch(error => {
+  .catch((error) => {
     console.log("Caught:", error.message);
   });
 ```
@@ -1920,8 +1856,10 @@ catch() handles error
 Synchronous:
 
 ```javascript
-const pipe = (...fns) =>
-  value => fns.reduce((acc, fn) => fn(acc), value);
+const pipe =
+  (...fns) =>
+  (value) =>
+    fns.reduce((acc, fn) => fn(acc), value);
 ```
 
 If a function throws, `pipe()` throws synchronously.
@@ -1929,12 +1867,10 @@ If a function throws, `pipe()` throws synchronously.
 Asynchronous:
 
 ```javascript
-const pipeAsync = (...fns) =>
-  value =>
-    fns.reduce(
-      (promise, fn) => promise.then(fn),
-      Promise.resolve(value)
-    );
+const pipeAsync =
+  (...fns) =>
+  (value) =>
+    fns.reduce((promise, fn) => promise.then(fn), Promise.resolve(value));
 ```
 
 If a stage throws, the returned Promise rejects.
@@ -1948,7 +1884,7 @@ Point-free programming avoids explicitly naming arguments when composing existin
 ### **Without point-free style**
 
 ```javascript
-const doubleNumber = x => multiplyBy2(x);
+const doubleNumber = (x) => multiplyBy2(x);
 ```
 
 ### **With point-free style**
@@ -1962,17 +1898,13 @@ The second implementation reuses the existing function directly.
 ### **Practical example**
 
 ```javascript
-const trim = value => value.trim();
+const trim = (value) => value.trim();
 
-const toLowerCase = value => value.toLowerCase();
+const toLowerCase = (value) => value.toLowerCase();
 
-const addPrefix = prefix => value => `${prefix}${value}`;
+const addPrefix = (prefix) => (value) => `${prefix}${value}`;
 
-const formatUsername = pipe(
-  trim,
-  toLowerCase,
-  addPrefix("@")
-);
+const formatUsername = pipe(trim, toLowerCase, addPrefix("@"));
 
 console.log(formatUsername("  JOHN  "));
 // @john
@@ -1981,11 +1913,7 @@ console.log(formatUsername("  JOHN  "));
 The transformation can be reused anywhere that accepts a function.
 
 ```javascript
-const usernames = [
-  " JOHN ",
-  " SARAH ",
-  " DAVID "
-];
+const usernames = [" JOHN ", " SARAH ", " DAVID "];
 
 const formatted = usernames.map(formatUsername);
 
@@ -2019,4 +1947,3 @@ function multiply(value, factor) {
 ```
 
 We cannot directly compose these functions using a basic unary `pipe()` because `multiply()` expects two arguments.
-

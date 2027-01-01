@@ -6,8 +6,8 @@ Build a dropdown menu that closes when the user clicks anywhere outside of it (b
 
 ## Solution
 
-```jsx
-import { useState, useRef, useEffect } from 'react';
+```js
+import { useState, useRef, useEffect } from "react";
 
 function useClickOutside(onOutsideClick) {
   const ref = useRef(null);
@@ -21,8 +21,8 @@ function useClickOutside(onOutsideClick) {
       }
     }
 
-    document.addEventListener('mousedown', handlePointerDown);
-    return () => document.removeEventListener('mousedown', handlePointerDown);
+    document.addEventListener("mousedown", handlePointerDown);
+    return () => document.removeEventListener("mousedown", handlePointerDown);
   }, [onOutsideClick]);
 
   return ref;
@@ -36,7 +36,7 @@ function Dropdown({ label, children }) {
   return (
     <div className="dropdown" ref={containerRef}>
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        {label} {open ? '▲' : '▼'}
+        {label} {open ? "▲" : "▼"}
       </button>
       {open && <div className="dropdown-menu">{children}</div>}
     </div>

@@ -74,16 +74,14 @@ src/
 
 ### **Tenant context example**
 
-```jsx
+```js
 import { createContext, useContext } from "react";
 
 const TenantContext = createContext(null);
 
 export function TenantProvider({ tenant, children }) {
   return (
-    <TenantContext.Provider value={tenant}>
-      {children}
-    </TenantContext.Provider>
+    <TenantContext.Provider value={tenant}>{children}</TenantContext.Provider>
   );
 }
 
@@ -141,12 +139,12 @@ Example:
 const tenantThemes = {
   companyA: {
     primary: "#2563EB",
-    logo: "/company-a-logo.svg"
+    logo: "/company-a-logo.svg",
   },
   companyB: {
     primary: "#16A34A",
-    logo: "/company-b-logo.svg"
-  }
+    logo: "/company-b-logo.svg",
+  },
 };
 ```
 
@@ -173,4 +171,3 @@ For a real multi-tenant product, load validated theme configuration from the bac
 - How would you cache data safely between tenants?
 
 **Senior-level insight:** Include the tenant identity in server-side authorization checks and server-state cache keys. When users switch tenants, clear or isolate tenant-specific cached data so that stale information cannot appear across tenant boundaries.
-

@@ -72,7 +72,7 @@ App
 
 ## App.jsx
 
-```jsx
+```js
 import { useState } from "react";
 import "./styles.css";
 
@@ -486,7 +486,7 @@ Keyboard-only navigation
 
 ## State
 
-```jsx
+```js
 const [focusedIndex, setFocusedIndex] = useState(-1);
 
 const [isGrabbed, setIsGrabbed] = useState(false);
@@ -496,7 +496,7 @@ const [isGrabbed, setIsGrabbed] = useState(false);
 
 ## Keyboard Handler
 
-```jsx
+```js
 function handleKeyDown(event, index) {
   switch (event.key) {
     case " ":
@@ -545,7 +545,7 @@ function handleKeyDown(event, index) {
 
 ## Reorder Utility
 
-```jsx
+```js
 function moveTodo(fromIndex, toIndex) {
   if (toIndex < 0 || toIndex >= todos.length) {
     return;
@@ -565,7 +565,7 @@ function moveTodo(fromIndex, toIndex) {
 
 ## Accessible Todo Item
 
-```jsx
+```js
 <li
   key={todo.id}
   tabIndex={0}
@@ -585,7 +585,7 @@ function moveTodo(fromIndex, toIndex) {
 
 Announce keyboard usage:
 
-```jsx
+```js
 <p aria-live="polite">
   {isGrabbed
     ? "Item grabbed. Use arrow keys to reorder."
@@ -618,7 +618,7 @@ Requirement:
 
 ## Save on Update
 
-```jsx
+```js
 useEffect(() => {
   localStorage.setItem("todos", JSON.stringify(todos));
 }, [todos]);
@@ -628,7 +628,7 @@ useEffect(() => {
 
 ## Load on Mount
 
-```jsx
+```js
 const [todos, setTodos] = useState(() => {
   const saved = localStorage.getItem("todos");
 
@@ -670,7 +670,7 @@ Error Handling
 
 Example:
 
-```jsx
+```js
 try {
   const saved = localStorage.getItem("todos");
 
@@ -693,4 +693,3 @@ Interview follow-up:
 > How would you make it touch-friendly?
 
 ---
-

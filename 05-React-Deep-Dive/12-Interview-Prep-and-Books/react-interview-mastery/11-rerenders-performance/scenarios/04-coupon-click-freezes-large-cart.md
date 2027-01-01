@@ -4,18 +4,29 @@ Users report that a checkout form's "Apply Coupon" button becomes unresponsive-f
 
 **Approach:** Record the click in the React DevTools Profiler to see which components render during that commit and how long each takes. Likely finding: the coupon click updates a single piece of state (e.g., `discount`) at the top of the page, and because the 50+ cart line items aren't memoized, all of them re-render and recompute derived values (formatting, tax calc) even though none of their props actually changed.
 
-```jsx
+```js
 // Before: every CartLine re-renders when discount changes, even though CartLine
 // doesn't use discount at all.
 function CartLine({ item }) {
   const formatted = formatCurrency(item.price * item.qty); // recomputed every time
-  return <li>{item.name}: {formatted}</li>;
+  return (
+    <li>
+      {item.name}: {formatted}
+    </li>
+  );
 }
 
 // After: memoize the row so it only re-renders when its own item changes.
 const CartLine = React.memo(function CartLine({ item }) {
-  const formatted = useMemo(() => formatCurrency(item.price * item.qty), [item]);
-  return <li>{item.name}: {formatted}</li>;
+  const formatted = useMemo(
+    () => formatCurrency(item.price * item.qty),
+    [item],
+  );
+  return (
+    <li>
+      {item.name}: {formatted}
+    </li>
+  );
 });
 ```
 

@@ -20,7 +20,7 @@ This is a genuine ergonomic win: you can keep a feature's page, its presentation
 
 The reserved names you need to avoid accidentally colliding with are the special files themselves (`page`, `layout`, `loading`, `error`, `not-found`, `template`, `route`, `default`) plus a few less common ones (`global-error.js`, `route.js` for Route Handlers, and the parallel-route `@slot` / intercepting-route `(.)folder` conventions). Anything else — including nested folders that don't themselves contain a `page.js` — is safe to use for organization without becoming routable.
 
-```tsx
+```js
 // app/dashboard/DashboardChart.tsx — colocated, not a route
 'use client'
 
@@ -29,14 +29,14 @@ export function DashboardChart({ points }: { points: number[] }) {
 }
 ```
 
-```tsx
+```js
 // app/dashboard/page.tsx
-import { DashboardChart } from './DashboardChart'
-import { getMetrics } from './utils'
+import { DashboardChart } from "./DashboardChart";
+import { getMetrics } from "./utils";
 
 export default async function DashboardPage() {
-  const metrics = await getMetrics()
-  return <DashboardChart points={metrics.points} />
+  const metrics = await getMetrics();
+  return <DashboardChart points={metrics.points} />;
 }
 ```
 

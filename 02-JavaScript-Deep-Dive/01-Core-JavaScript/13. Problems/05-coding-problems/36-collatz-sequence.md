@@ -601,7 +601,7 @@ Save the code below as an `.html` file (e.g., `collatz.html`) and open it in any
 - **Real-time Analytics:** Instant calculation of step count, peak value height, and odd vs. even sequence ratio.
 - **HiDPI Retina Canvas Rendering:** Automatically handles pixel-ratio scaling so graph lines look crisp on screens of any density.
 
-**********************************
+---
 
 # `Collatz Sequence.md`** – Detailed JavaScript Explanation and Code Review**
 
@@ -699,7 +699,7 @@ function collatz(num) {
 **Step 2:** Check whether the number is even.
 
 ```javascript
-num % 2 === 0
+num % 2 === 0;
 ```
 
 If the remainder is zero, the number is even.
@@ -945,7 +945,7 @@ const second = first;
 
 second.push(3);
 
-console.log(first);  // [6, 3]
+console.log(first); // [6, 3]
 console.log(second); // [6, 3]
 console.log(first === second); // true
 ```
@@ -1020,7 +1020,7 @@ function getCollatzPath(n) {
 For input `6`, it returns:
 
 ```javascript
-[6, 3, 10, 5, 16, 8, 4, 2, 1]
+[6, 3, 10, 5, 16, 8, 4, 2, 1];
 ```
 
 The important difference from your earlier iterative implementation is that this function returns an array instead of printing each value.
@@ -1119,10 +1119,7 @@ Your `plotPath()` function converts sequence values into canvas coordinates.
 ```javascript
 const x = padLeft + (index / (maxSteps - 1)) * graphWidth;
 
-const y =
-  padTop +
-  graphHeight -
-  (val / maxValue) * graphHeight;
+const y = padTop + graphHeight - (val / maxValue) * graphHeight;
 ```
 
 This is an important mathematical concept: **mapping one range to another**.
@@ -1161,7 +1158,7 @@ For `6`, the highest value is `16`.
 **Odd/even distribution**
 
 ```javascript
-const odds = path1.filter(n => n % 2 !== 0).length;
+const odds = path1.filter((n) => n % 2 !== 0).length;
 const evens = path1.length - odds;
 ```
 
@@ -1179,7 +1176,7 @@ The application uses a Set to find the first common value encountered along the 
 ```javascript
 const set1 = new Set(path1);
 
-const mergeValue = path2.find(value => set1.has(value));
+const mergeValue = path2.find((value) => set1.has(value));
 ```
 
 Example:
@@ -1191,7 +1188,7 @@ const path2 = [10, 5, 16, 8, 4, 2, 1];
 
 const set1 = new Set(path1);
 
-const mergeValue = path2.find(value => set1.has(value));
+const mergeValue = path2.find((value) => set1.has(value));
 
 console.log(mergeValue); // 10
 ```
@@ -1235,10 +1232,7 @@ const peak = Math.max(...path1);
 Use:
 
 ```javascript
-const peak = path1.reduce(
-  (max, value) => Math.max(max, value),
-  -Infinity
-);
+const peak = path1.reduce((max, value) => Math.max(max, value), -Infinity);
 ```
 
 This avoids passing every array element as a separate function argument.
@@ -1268,9 +1262,7 @@ function collatzBigInt(num) {
   const sequence = [n];
 
   while (n !== 1n) {
-    n = n % 2n === 0n
-      ? n / 2n
-      : 3n * n + 1n;
+    n = n % 2n === 0n ? n / 2n : 3n * n + 1n;
 
     sequence.push(n);
   }
@@ -1403,9 +1395,7 @@ Both are techniques for repeating operations.
 function collatzRecursive(n) {
   if (n === 1) return 1;
 
-  return collatzRecursive(
-    n % 2 === 0 ? n / 2 : 3 * n + 1
-  );
+  return collatzRecursive(n % 2 === 0 ? n / 2 : 3 * n + 1);
 }
 ```
 
@@ -1503,7 +1493,7 @@ console.log(collect(6));
 Output:
 
 ```javascript
-[6, 3, 10, 5, 16, 8, 4, 2, 1]
+[6, 3, 10, 5, 16, 8, 4, 2, 1];
 ```
 
 There is only one array. Each recursive call modifies that same array.
@@ -1529,7 +1519,7 @@ const numbers = [1, 2, 3];
 
 const updatedNumbers = [...numbers, 4];
 
-console.log(numbers);        // [1, 2, 3]
+console.log(numbers); // [1, 2, 3]
 console.log(updatedNumbers); // [1, 2, 3, 4]
 ```
 
@@ -1601,7 +1591,7 @@ console.log(collatzBigInt(6n));
 Output:
 
 ```javascript
-[6n, 3n, 10n, 5n, 16n, 8n, 4n, 2n, 1n]
+[6n, 3n, 10n, 5n, 16n, 8n, 4n, 2n, 1n];
 ```
 
 Important points:
@@ -1775,7 +1765,7 @@ This separation makes the calculation reusable and independently testable.
 
 Yes, when the sequence is derived from an input and recalculating it is expensive enough to justify memoization.
 
-```jsx
+```js
 import { useMemo, useState } from "react";
 
 function CollatzVisualizer() {
@@ -1823,7 +1813,7 @@ I would:
 - Use `requestAnimationFrame()` for animation.
 - Cancel pending animation frames during cleanup.
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function CollatzCanvas({ sequence }) {
@@ -1985,7 +1975,7 @@ Workers cannot directly access the DOM or React state. They communicate using me
 
 Use one shared state variable as the single source of truth.
 
-```jsx
+```js
 import { useState } from "react";
 
 function NumberInput() {
@@ -2040,9 +2030,7 @@ export function collatz(number) {
   const sequence = [number];
 
   while (number !== 1) {
-    number = number % 2 === 0
-      ? number / 2
-      : 3 * number + 1;
+    number = number % 2 === 0 ? number / 2 : 3 * number + 1;
 
     if (!Number.isSafeInteger(number)) {
       throw new Error("Number exceeded safe integer range");
@@ -2062,9 +2050,7 @@ import { collatz } from "./collatz";
 
 describe("collatz", () => {
   test("returns the correct sequence for 6", () => {
-    expect(collatz(6)).toEqual([
-      6, 3, 10, 5, 16, 8, 4, 2, 1
-    ]);
+    expect(collatz(6)).toEqual([6, 3, 10, 5, 16, 8, 4, 2, 1]);
   });
 
   test("returns [1] for input 1", () => {
@@ -2167,13 +2153,11 @@ function collatzTail(n, sequence = [], steps = 0) {
   if (n === 1) {
     return {
       sequence,
-      steps
+      steps,
     };
   }
 
-  const next = n % 2 === 0
-    ? n / 2
-    : 3 * n + 1;
+  const next = n % 2 === 0 ? n / 2 : 3 * n + 1;
 
   return collatzTail(next, sequence, steps + 1);
 }
@@ -2270,7 +2254,7 @@ function useCollatz(number) {
         sequence: [],
         steps: 0,
         peak: null,
-        error: "Enter a positive safe integer"
+        error: "Enter a positive safe integer",
       };
     }
 
@@ -2286,7 +2270,7 @@ function useCollatz(number) {
           sequence: [],
           steps: 0,
           peak: null,
-          error: "Number exceeded safe integer range"
+          error: "Number exceeded safe integer range",
         };
       }
 
@@ -2298,7 +2282,7 @@ function useCollatz(number) {
       sequence,
       steps: sequence.length - 1,
       peak,
-      error: null
+      error: null,
     };
   }, [number]);
 }
@@ -2306,16 +2290,11 @@ function useCollatz(number) {
 
 Usage:
 
-```jsx
+```js
 function CollatzVisualizer() {
   const [number, setNumber] = React.useState(6);
 
-  const {
-    sequence,
-    steps,
-    peak,
-    error
-  } = useCollatz(number);
+  const { sequence, steps, peak, error } = useCollatz(number);
 
   return (
     <div>

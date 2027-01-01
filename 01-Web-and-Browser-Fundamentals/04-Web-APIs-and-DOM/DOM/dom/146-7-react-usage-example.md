@@ -1,6 +1,6 @@
 # 7. React Usage Example
 
-```tsx
+```js
 import { useEffect } from "react";
 import { eventBus } from "./eventBus";
 
@@ -20,4 +20,3 @@ function CartBadge() {
 ```
 
 ---
-

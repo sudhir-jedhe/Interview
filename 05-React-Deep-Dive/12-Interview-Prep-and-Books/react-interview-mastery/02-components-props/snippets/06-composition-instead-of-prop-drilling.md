@@ -1,6 +1,6 @@
 # Composition Instead of Prop Drilling — Pass a Built Element Down
 
-```jsx
+```js
 function Layout({ sidebar, content }) {
   return (
     <div className="layout">

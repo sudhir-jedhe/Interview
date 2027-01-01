@@ -35,7 +35,6 @@ CSS Grid can smoothly animate `grid-template-rows` between `0fr` (collapsed) and
     opacity: 0;
   }
 }
-
 ```
 
 #### 2. Build the Accordion Component (`Accordion.tsx`)
@@ -45,7 +44,7 @@ npm install @radix-ui/react-accordion
 
 ```
 
-```tsx
+```js
 import * as React from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { cn } from "@/lib/utils";
@@ -118,4 +117,3 @@ AccordionContent.displayName = AccordionPrimitive.Content.displayName;
 ```
 
 ---
-

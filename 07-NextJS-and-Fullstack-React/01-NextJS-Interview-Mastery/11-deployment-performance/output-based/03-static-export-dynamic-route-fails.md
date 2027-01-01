@@ -3,16 +3,16 @@
 ```js
 // next.config.js
 module.exports = {
-  output: 'export',
+  output: "export",
 };
 ```
 
-```tsx
+```js
 // app/dashboard/page.tsx
-import { cookies } from 'next/headers';
+import { cookies } from "next/headers";
 
 export default async function DashboardPage() {
-  const session = cookies().get('session');
+  const session = cookies().get("session");
   const user = await getUserFromSession(session?.value);
   return <div>Welcome, {user.name}</div>;
 }

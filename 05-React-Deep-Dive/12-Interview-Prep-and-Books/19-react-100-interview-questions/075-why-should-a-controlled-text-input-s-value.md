@@ -1,13 +1,13 @@
 ### Question 75: Why should a controlled text input's value update not be placed inside a Transition?
 
-* **Category:** Scenario | **Level:** Advanced
-* **Direct Answer:** Controlled text inputs require immediate, synchronous updates on every keystroke so typing never lags or drops characters; keep the input's `value` state urgent and wrap only the derived expensive view update in `startTransition`.
-* **Detailed Explanation:**
-* React explicitly forces controlled input updates to run synchronously; wrapping `setQuery` in a Transition breaks typing responsiveness.
+- **Category:** Scenario | **Level:** Advanced
+- **Direct Answer:** Controlled text inputs require immediate, synchronous updates on every keystroke so typing never lags or drops characters; keep the input's `value` state urgent and wrap only the derived expensive view update in `startTransition`.
+- **Detailed Explanation:**
+- React explicitly forces controlled input updates to run synchronously; wrapping `setQuery` in a Transition breaks typing responsiveness.
 
-* **Example:**
+- **Example:**
 
-```jsx
+```js
 function SearchPage() {
   const [query, setQuery] = useState("");
   const [deferredQuery, setDeferredQuery] = useState("");
@@ -19,12 +19,15 @@ function SearchPage() {
     startTransition(() => setDeferredQuery(val)); // Non-urgent: updates heavy list
   }
 
-  return <><input value={query} onChange={handleChange} /><Results query={deferredQuery} /></>;
+  return (
+    <>
+      <input value={query} onChange={handleChange} />
+      <Results query={deferredQuery} />
+    </>
+  );
 }
-
 ```
 
-* **Important Limitation:** Always decouple urgent control state from deferred presentation state.
+- **Important Limitation:** Always decouple urgent control state from deferred presentation state.
 
 ---
-

@@ -6,7 +6,7 @@ Given a component where a `useEffect`-managed keyboard shortcut handler reads ou
 
 ## The Buggy Component
 
-```jsx
+```js
 // BUG: pressing "a" is supposed to select all items, but after the list changes
 // once, pressing "a" again keeps selecting the ORIGINAL list, not the current one.
 function SelectableList({ items }) {
@@ -14,19 +14,24 @@ function SelectableList({ items }) {
 
   React.useEffect(() => {
     function handleKeyDown(e) {
-      if (e.key === 'a') {
+      if (e.key === "a") {
         // `items` here is captured from whichever render this effect ran in.
-        setSelectedIds(items.map(i => i.id));
+        setSelectedIds(items.map((i) => i.id));
       }
     }
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []); // <- missing `items` dependency: the closure is frozen at mount
 
   return (
     <ul>
-      {items.map(item => (
-        <li key={item.id} style={{ fontWeight: selectedIds.includes(item.id) ? 'bold' : 'normal' }}>
+      {items.map((item) => (
+        <li
+          key={item.id}
+          style={{
+            fontWeight: selectedIds.includes(item.id) ? "bold" : "normal",
+          }}
+        >
           {item.name}
         </li>
       ))}
@@ -41,24 +46,29 @@ The effect runs once (`[]`), so `handleKeyDown`'s closure permanently captures `
 
 ## Fix 1: Add the missing dependency (simplest, correct, but re-attaches the listener on every `items` change)
 
-```jsx
+```js
 function SelectableListFixedWithDeps({ items }) {
   const [selectedIds, setSelectedIds] = React.useState([]);
 
   React.useEffect(() => {
     function handleKeyDown(e) {
-      if (e.key === 'a') {
-        setSelectedIds(items.map(i => i.id)); // `items` is now always fresh for THIS effect run
+      if (e.key === "a") {
+        setSelectedIds(items.map((i) => i.id)); // `items` is now always fresh for THIS effect run
       }
     }
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [items]); // re-subscribes whenever items changes — correct, if slightly more churn
 
   return (
     <ul>
-      {items.map(item => (
-        <li key={item.id} style={{ fontWeight: selectedIds.includes(item.id) ? 'bold' : 'normal' }}>
+      {items.map((item) => (
+        <li
+          key={item.id}
+          style={{
+            fontWeight: selectedIds.includes(item.id) ? "bold" : "normal",
+          }}
+        >
           {item.name}
         </li>
       ))}
@@ -71,7 +81,7 @@ This is correct and the most honest fix — the effect now genuinely declares th
 
 ## Fix 2: Ref-based fix (avoids re-subscribing the listener at all)
 
-```jsx
+```js
 function SelectableListFixedWithRef({ items }) {
   const [selectedIds, setSelectedIds] = React.useState([]);
   const itemsRef = React.useRef(items);
@@ -83,18 +93,23 @@ function SelectableListFixedWithRef({ items }) {
 
   React.useEffect(() => {
     function handleKeyDown(e) {
-      if (e.key === 'a') {
-        setSelectedIds(itemsRef.current.map(i => i.id)); // always reads the LATEST items via the ref
+      if (e.key === "a") {
+        setSelectedIds(itemsRef.current.map((i) => i.id)); // always reads the LATEST items via the ref
       }
     }
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []); // listener attaches exactly once — itemsRef.current is always fresh regardless
 
   return (
     <ul>
-      {items.map(item => (
-        <li key={item.id} style={{ fontWeight: selectedIds.includes(item.id) ? 'bold' : 'normal' }}>
+      {items.map((item) => (
+        <li
+          key={item.id}
+          style={{
+            fontWeight: selectedIds.includes(item.id) ? "bold" : "normal",
+          }}
+        >
           {item.name}
         </li>
       ))}

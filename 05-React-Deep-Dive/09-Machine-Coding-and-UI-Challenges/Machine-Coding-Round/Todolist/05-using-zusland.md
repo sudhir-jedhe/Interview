@@ -7,8 +7,8 @@ Zustand is lightweight, requires no boilerplate or Provider wrappers, and makes 
 This file defines your global store, actions, and uses Zustand's built-in `persist` middleware to automatically handle `localStorage` synchronization for both user authentication and tasks.
 
 ```javascript
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 export const useStore = create(
   persist(
@@ -38,7 +38,7 @@ export const useStore = create(
       toggleTodo: (id) =>
         set((state) => ({
           todos: state.todos.map((todo) =>
-            todo.id === id ? { ...todo, completed: !todo.completed } : todo
+            todo.id === id ? { ...todo, completed: !todo.completed } : todo,
           ),
         })),
 
@@ -53,11 +53,10 @@ export const useStore = create(
         })),
     }),
     {
-      name: 'zustand_todo_storage', // Unique name for localStorage key
-    }
-  )
+      name: "zustand_todo_storage", // Unique name for localStorage key
+    },
+  ),
 );
-
 ```
 
 ---
@@ -66,26 +65,34 @@ export const useStore = create(
 
 This component consumes the global Zustand store directly using selectors without needing any context providers.
 
-```jsx
-import React, { useState } from 'react';
-import { useStore } from './useStore';
+```js
+import React, { useState } from "react";
+import { useStore } from "./useStore";
 
 // Main Dashboard Component
 function Dashboard() {
-  const { user, todos, logout, addTodo, toggleTodo, deleteTodo, clearCompleted } = useStore();
-  
-  const [input, setInput] = useState('');
-  const [filter, setFilter] = useState('all'); // 'all' | 'active' | 'completed'
+  const {
+    user,
+    todos,
+    logout,
+    addTodo,
+    toggleTodo,
+    deleteTodo,
+    clearCompleted,
+  } = useStore();
+
+  const [input, setInput] = useState("");
+  const [filter, setFilter] = useState("all"); // 'all' | 'active' | 'completed'
 
   const handleAdd = (e) => {
     e.preventDefault();
     addTodo(input);
-    setInput('');
+    setInput("");
   };
 
   const filteredTodos = todos.filter((todo) => {
-    if (filter === 'active') return !todo.completed;
-    if (filter === 'completed') return todo.completed;
+    if (filter === "active") return !todo.completed;
+    if (filter === "completed") return todo.completed;
     return true;
   });
 
@@ -107,7 +114,9 @@ function Dashboard() {
         </button>
       </div>
 
-      <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">My Tasks (Zustand)</h1>
+      <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">
+        My Tasks (Zustand)
+      </h1>
 
       {/* Input Form */}
       <form onSubmit={handleAdd} className="flex gap-2 mb-6">
@@ -128,14 +137,14 @@ function Dashboard() {
 
       {/* Filter Tabs */}
       <div className="flex justify-center gap-2 mb-4 bg-gray-50 p-1 rounded-lg">
-        {['all', 'active', 'completed'].map((tab) => (
+        {["all", "active", "completed"].map((tab) => (
           <button
             key={tab}
             onClick={() => setFilter(tab)}
             className={`capitalize px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
               filter === tab
-                ? 'bg-white text-blue-600 shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
+                ? "bg-white text-blue-600 shadow-sm"
+                : "text-gray-600 hover:text-gray-900"
             }`}
           >
             {tab}
@@ -146,7 +155,9 @@ function Dashboard() {
       {/* Task List */}
       <ul className="space-y-2 mb-4 max-h-60 overflow-y-auto pr-1">
         {filteredTodos.length === 0 ? (
-          <p className="text-center text-gray-400 py-6 text-sm">No tasks found.</p>
+          <p className="text-center text-gray-400 py-6 text-sm">
+            No tasks found.
+          </p>
         ) : (
           filteredTodos.map((todo) => (
             <li
@@ -162,7 +173,9 @@ function Dashboard() {
                 />
                 <span
                   className={`text-sm truncate ${
-                    todo.completed ? 'line-through text-gray-400' : 'text-gray-700'
+                    todo.completed
+                      ? "line-through text-gray-400"
+                      : "text-gray-700"
                   }`}
                 >
                   {todo.text}
@@ -198,7 +211,7 @@ function Dashboard() {
 // Login Screen Component
 function LoginScreen() {
   const login = useStore((state) => state.login);
-  const [usernameInput, setUsernameInput] = useState('');
+  const [usernameInput, setUsernameInput] = useState("");
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -208,9 +221,13 @@ function LoginScreen() {
 
   return (
     <div className="max-w-md mx-auto mt-20 p-6 bg-white rounded-xl shadow-lg border border-gray-100 font-sans">
-      <h1 className="text-2xl font-bold text-gray-800 mb-2 text-center">Welcome Back</h1>
-      <p className="text-sm text-gray-500 mb-6 text-center">Please enter your name to access your tasks.</p>
-      
+      <h1 className="text-2xl font-bold text-gray-800 mb-2 text-center">
+        Welcome Back
+      </h1>
+      <p className="text-sm text-gray-500 mb-6 text-center">
+        Please enter your name to access your tasks.
+      </p>
+
       <form onSubmit={handleLogin} className="space-y-4">
         <input
           type="text"
@@ -235,5 +252,4 @@ export default function TodoAppWithZustand() {
   const user = useStore((state) => state.user);
   return user ? <Dashboard /> : <LoginScreen />;
 }
-
 ```

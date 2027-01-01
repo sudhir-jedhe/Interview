@@ -4,8 +4,8 @@ Here is a complete, production-ready implementation of **Role-Based Routing, Aut
 
 ### Key Concepts
 
-1. **Authentication (Auth)**: Checks *who* you are (Are you logged in?).
-2. **Authorization (RBAC)**: Checks *what* you can do (Do you have the required `role` or `permissions`?).
+1. **Authentication (Auth)**: Checks _who_ you are (Are you logged in?).
+2. **Authorization (RBAC)**: Checks _what_ you can do (Do you have the required `role` or `permissions`?).
 3. **Protected Route**: A wrapper component that intercepts navigation and redirects unauthenticated or unauthorized users.
 
 ---
@@ -15,7 +15,7 @@ Here is a complete, production-ready implementation of **Role-Based Routing, Aut
 Define roles, permissions, and the user state structure.
 
 ```typescript
-export type Role = 'ADMIN' | 'MANAGER' | 'USER';
+export type Role = "ADMIN" | "MANAGER" | "USER";
 
 export interface User {
   id: string;
@@ -31,7 +31,6 @@ export interface AuthState {
   isAuthenticated: boolean;
   isLoading: boolean;
 }
-
 ```
 
 ---
@@ -40,7 +39,7 @@ export interface AuthState {
 
 Manages login state, token persistence, and logout handlers across the application.
 
-```tsx
+```js
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, Role } from '../types/auth';
 
@@ -131,7 +130,7 @@ export const useAuth = () => {
 
 This wrapper handles **Authentication**, **Role Authorization**, **Permission Validation**, and **Fallback Redirection**.
 
-```tsx
+```js
 import React from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -187,7 +186,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
 #### Login Component (`src/pages/Login.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -247,7 +246,7 @@ export const Login: React.FC = () => {
 
 #### Unauthorized Page (`src/pages/Unauthorized.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -276,7 +275,7 @@ export const Unauthorized: React.FC = () => {
 
 Nested routes inside `<ProtectedRoute/>` inherit authentication and authorization rules cleanly.
 
-```tsx
+```js
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';

@@ -17,9 +17,9 @@ Before modifying code, measure your app's actual rendering behavior using the of
 
 ### What to look for
 
-* **Flamegraph Chart:** Long yellow/orange bars represent components that took a long time to render.
-* **Ranked Chart:** Shows components ordered by their individual render duration.
-* **"Why did this render?" Setting:** Go to Profiler Settings (gear icon) ➔ Enable *"Record why each component rendered while profiling"*. Hovering over a component bar will now tell you if it rendered due to **state changes, prop changes, or parent re-renders**.
+- **Flamegraph Chart:** Long yellow/orange bars represent components that took a long time to render.
+- **Ranked Chart:** Shows components ordered by their individual render duration.
+- **"Why did this render?" Setting:** Go to Profiler Settings (gear icon) ➔ Enable _"Record why each component rendered while profiling"_. Hovering over a component bar will now tell you if it rendered due to **state changes, prop changes, or parent re-renders**.
 
 ---
 
@@ -34,9 +34,9 @@ Components often re-render when they don't need to because a parent component up
 
 ### Common Causes & Fixes for Unnecessary Re-renders
 
-* **Lifting state too high:** Move state down to only the components that actually need it.
-* **Unstable Object/Function References:** Wrapping child components in `React.memo` won't work if you pass un-memoized objects or inline functions (`onClick={() => ...}`) as props. Use `useCallback` and `useMemo` to preserve referential equality.
-* **Component declared inside a component:** Never define a component function inside another component's render body. It creates a new component type reference on every render, forcing React to destroy and recreate the DOM node.
+- **Lifting state too high:** Move state down to only the components that actually need it.
+- **Unstable Object/Function References:** Wrapping child components in `React.memo` won't work if you pass un-memoized objects or inline functions (`onClick={() => ...}`) as props. Use `useCallback` and `useMemo` to preserve referential equality.
+- **Component declared inside a component:** Never define a component function inside another component's render body. It creates a new component type reference on every render, forcing React to destroy and recreate the DOM node.
 
 ---
 
@@ -52,9 +52,9 @@ If the React Profiler shows that a single component takes a long time to execute
 
 ### Fixes for Heavy Computations
 
-* **`useMemo`:** Cache heavy filtering/sorting operations so they only run when raw data changes.
-* **Web Workers:** Move non-UI mathematical or data-parsing logic off the main thread into a background worker.
-* **Pagination / Virtualization:** If rendering large lists (100+ items), use windowing/virtualization libraries (e.g., `tanstack/react-virtual`) to render only the DOM elements currently visible in the viewport.
+- **`useMemo`:** Cache heavy filtering/sorting operations so they only run when raw data changes.
+- **Web Workers:** Move non-UI mathematical or data-parsing logic off the main thread into a background worker.
+- **Pagination / Virtualization:** If rendering large lists (100+ items), use windowing/virtualization libraries (e.g., `tanstack/react-virtual`) to render only the DOM elements currently visible in the viewport.
 
 ---
 
@@ -66,15 +66,15 @@ A slow initial page load is often caused by downloading a massive JavaScript bun
 
 1. Generate a bundle analysis map using your bundler's analyzer plugin:
 
-* **Vite:** `rollup-plugin-visualizer`
-* **Webpack:** `webpack-bundle-analyzer`
+- **Vite:** `rollup-plugin-visualizer`
+- **Webpack:** `webpack-bundle-analyzer`
 
 1. Look for accidentally imported large libraries (e.g., importing all of `lodash` or `moment.js` instead of tree-shakable alternatives like `date-fns`).
 
 ### Fixes for Bundle Bloat
 
-* **Route-based Code Splitting:** Wrap non-critical page routes in `React.lazy()` and `<Suspense>` so users only download the code for the page they are currently visiting.
-* **Dynamic Imports:** Dynamically import heavy libraries (e.g., chart rendering tools or rich-text editors) only when the user clicks to open them.
+- **Route-based Code Splitting:** Wrap non-critical page routes in `React.lazy()` and `<Suspense>` so users only download the code for the page they are currently visiting.
+- **Dynamic Imports:** Dynamically import heavy libraries (e.g., chart rendering tools or rich-text editors) only when the user clicks to open them.
 
 ---
 
@@ -84,13 +84,13 @@ A slow initial page load is often caused by downloading a massive JavaScript bun
 
 If you store frequently changing state (e.g., mouse coordinates, scroll positions, or live form inputs) inside a top-level React Context Provider, **every component consuming that context will re-render on every state update**.
 
-* **Fix:** Split large contexts into smaller, specialized contexts, or switch to atomic state management tools (like Zustand or Jotai) that allow components to subscribe to specific slices of state.
+- **Fix:** Split large contexts into smaller, specialized contexts, or switch to atomic state management tools (like Zustand or Jotai) that allow components to subscribe to specific slices of state.
 
 ### 2. Network Waterfalls
 
-If Component A fetches data, and only *after* it finishes rendering does child Component B fetch its data, you have a network waterfall.
+If Component A fetches data, and only _after_ it finishes rendering does child Component B fetch its data, you have a network waterfall.
 
-* **Fix:** Parallelize data fetching, fetch data higher up the tree, or use React Server Components / React Query to prefetch data.
+- **Fix:** Parallelize data fetching, fetch data higher up the tree, or use React Server Components / React Query to prefetch data.
 
 ---
 
@@ -129,10 +129,10 @@ Unnecessary API requests, waterfall chains, and large payload sizes degrade appl
 
 ### A. Eliminate Duplicate & Unnecessary Requests
 
-* **Debounce Search & Filters:** Wrap user inputs (search boxes, autocomplete filters) in a debounce hook so API requests fire only after typing pauses.
-* **Request Deduplication with React Query / SWR:** Replace raw `useEffect` fetches with `@tanstack/react-query`. React Query automatically deduplicates requests with identical query keys within a specified time window.
+- **Debounce Search & Filters:** Wrap user inputs (search boxes, autocomplete filters) in a debounce hook so API requests fire only after typing pauses.
+- **Request Deduplication with React Query / SWR:** Replace raw `useEffect` fetches with `@tanstack/react-query`. React Query automatically deduplicates requests with identical query keys within a specified time window.
 
-```tsx
+```js
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useDebounce } from './useDebounce';
@@ -174,15 +174,15 @@ export function SearchUsers() {
 
 ### B. Fix Network Waterfalls
 
-If Component A fetches data, and only *after* it finishes does child Component B trigger its fetch request, you have a **network waterfall**.
+If Component A fetches data, and only _after_ it finishes does child Component B trigger its fetch request, you have a **network waterfall**.
 
-* **Fix:** Lift data fetching to a shared parent layout, execute requests in parallel using `Promise.all()`, or use React Query's `useQueries` / prefetching utilities.
+- **Fix:** Lift data fetching to a shared parent layout, execute requests in parallel using `Promise.all()`, or use React Query's `useQueries` / prefetching utilities.
 
 ### C. Reduce API Payload Sizes
 
-* **Field Selection (BFF / GraphQL / Sparse Fields):** Request only the fields the component UI actually displays (e.g., `GET /api/users?fields=id,name,avatar`).
-* **Compression:** Ensure your web server or CDN enables **Brotli** or **Gzip** compression for API JSON responses.
-* **Pagination:** Implement cursor-based or offset pagination for large data collections instead of fetching all records at once.
+- **Field Selection (BFF / GraphQL / Sparse Fields):** Request only the fields the component UI actually displays (e.g., `GET /api/users?fields=id,name,avatar`).
+- **Compression:** Ensure your web server or CDN enables **Brotli** or **Gzip** compression for API JSON responses.
+- **Pagination:** Implement cursor-based or offset pagination for large data collections instead of fetching all records at once.
 
 ---
 
@@ -190,7 +190,7 @@ If Component A fetches data, and only *after* it finishes does child Component B
 
 In the **Chrome Performance Tab**, long horizontal blocks exceeding 50ms marked with red warning triangles indicate main-thread blocking that freezes UI responsiveness.
 
-```tsx
+```js
 import { useState, useTransition } from 'react';
 
 export function HeavyFilterList({ items }: { items: string[] }) {
@@ -199,7 +199,7 @@ export function HeavyFilterList({ items }: { items: string[] }) {
 
   const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const nextValue = e.target.value;
-    
+
     // 1. High-Priority Update: Input updates immediately without lag
     setFilter(nextValue);
 
@@ -241,7 +241,7 @@ Avoid placing localized state (like input text or modal state) high up in parent
 
 If a child component is wrapped in `React.memo`, pass stable function references using `useCallback` and stable objects using `useMemo`:
 
-```tsx
+```js
 import React, { useState, useCallback, useMemo } from 'react';
 
 // Child component wrapped in React.memo
@@ -277,7 +277,7 @@ export function ParentDashboard() {
 
 Proper UI states (Loading, Error, Retry, Timeouts) keep users informed and prevent broken application states.
 
-```tsx
+```js
 import { useQuery } from '@tanstack/react-query';
 
 // Custom fetch wrapper with AbortController timeout support

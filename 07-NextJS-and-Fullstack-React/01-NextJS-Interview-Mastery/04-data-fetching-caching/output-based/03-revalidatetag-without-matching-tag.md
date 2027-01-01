@@ -1,6 +1,6 @@
 # Output: Does `revalidateTag` Do Anything Here?
 
-```tsx
+```js
 // app/products/page.tsx
 async function getProducts() {
   const res = await fetch('https://api.example.com/products', {

@@ -40,7 +40,7 @@ Using `@aws-sdk/client-s3` and `@aws-sdk/s3-request-presigner`, define four coor
 
 ```typescript
 // app/actions/s3-multipart.ts
-'use server';
+"use server";
 
 import {
   S3Client,
@@ -49,9 +49,9 @@ import {
   CompleteMultipartUploadCommand,
   AbortMultipartUploadCommand,
   type CompletedPart,
-} from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { auth } from '@/lib/auth';
+} from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { auth } from "@/lib/auth";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -64,11 +64,14 @@ const s3 = new S3Client({
 const BUCKET_NAME = process.env.AWS_S3_BUCKET_NAME!;
 
 // 1. Initialize Multipart Session
-export async function initiateMultipartUploadAction(fileName: string, fileType: string) {
+export async function initiateMultipartUploadAction(
+  fileName: string,
+  fileType: string,
+) {
   const session = await auth();
-  if (!session?.user?.id) throw new Error('Unauthorized');
+  if (!session?.user?.id) throw new Error("Unauthorized");
 
-  const cleanFileName = fileName.replace(/[^a-zA-Z0-9.-]/g, '_');
+  const cleanFileName = fileName.replace(/[^a-zA-Z0-9.-]/g, "_");
   const fileKey = `uploads/multipart/${crypto.randomUUID()}-${cleanFileName}`;
 
   const command = new CreateMultipartUploadCommand({
@@ -78,7 +81,7 @@ export async function initiateMultipartUploadAction(fileName: string, fileType: 
   });
 
   const { UploadId } = await s3.send(command);
-  if (!UploadId) throw new Error('Failed to initialize multipart upload');
+  if (!UploadId) throw new Error("Failed to initialize multipart upload");
 
   return { uploadId: UploadId, fileKey };
 }
@@ -94,7 +97,7 @@ export async function getMultipartPresignedUrlsAction({
   partNumbers: number[];
 }) {
   const session = await auth();
-  if (!session?.user?.id) throw new Error('Unauthorized');
+  if (!session?.user?.id) throw new Error("Unauthorized");
 
   const presignedUrls = await Promise.all(
     partNumbers.map(async (partNumber) => {
@@ -108,7 +111,7 @@ export async function getMultipartPresignedUrlsAction({
       // 15-minute validity per chunk
       const url = await getSignedUrl(s3, command, { expiresIn: 900 });
       return { partNumber, url };
-    })
+    }),
   );
 
   return presignedUrls;
@@ -125,10 +128,12 @@ export async function completeMultipartUploadAction({
   parts: CompletedPart[];
 }) {
   const session = await auth();
-  if (!session?.user?.id) throw new Error('Unauthorized');
+  if (!session?.user?.id) throw new Error("Unauthorized");
 
   // S3 requires parts sorted by PartNumber in ascending order
-  const sortedParts = [...parts].sort((a, b) => (a.PartNumber ?? 0) - (b.PartNumber ?? 0));
+  const sortedParts = [...parts].sort(
+    (a, b) => (a.PartNumber ?? 0) - (b.PartNumber ?? 0),
+  );
 
   const command = new CompleteMultipartUploadCommand({
     Bucket: BUCKET_NAME,
@@ -150,19 +155,18 @@ export async function abortMultipartUploadAction({
   uploadId: string;
 }) {
   const session = await auth();
-  if (!session?.user?.id) throw new Error('Unauthorized');
+  if (!session?.user?.id) throw new Error("Unauthorized");
 
   await s3.send(
     new AbortMultipartUploadCommand({
       Bucket: BUCKET_NAME,
       Key: fileKey,
       UploadId: uploadId,
-    })
+    }),
   );
 
   return { aborted: true };
 }
-
 ```
 
 ---
@@ -178,8 +182,8 @@ import {
   getMultipartPresignedUrlsAction,
   completeMultipartUploadAction,
   abortMultipartUploadAction,
-} from '@/app/actions/s3-multipart';
-import type { CompletedPart } from '@aws-sdk/client-s3';
+} from "@/app/actions/s3-multipart";
+import type { CompletedPart } from "@aws-sdk/client-s3";
 
 const CHUNK_SIZE = 10 * 1024 * 1024; // 10MB per chunk (minimum S3 allowed is 5MB)
 const CONCURRENCY_LIMIT = 4; // Max parallel chunk uploads
@@ -193,14 +197,17 @@ export interface UploadProgress {
 export async function uploadLargeFileToS3(
   file: File,
   onProgress?: (progress: UploadProgress) => void,
-  abortSignal?: AbortSignal
+  abortSignal?: AbortSignal,
 ) {
   // 1. Calculate chunk ranges
   const totalParts = Math.ceil(file.size / CHUNK_SIZE);
   const partNumbers = Array.from({ length: totalParts }, (_, i) => i + 1);
 
   // 2. Start S3 session
-  const { uploadId, fileKey } = await initiateMultipartUploadAction(file.name, file.type);
+  const { uploadId, fileKey } = await initiateMultipartUploadAction(
+    file.name,
+    file.type,
+  );
 
   try {
     // 3. Obtain presigned URLs in a single batch
@@ -222,25 +229,27 @@ export async function uploadLargeFileToS3(
       const url = urlMap.get(partNumber)!;
 
       const response = await fetch(url, {
-        method: 'PUT',
+        method: "PUT",
         body: chunkBlob,
         signal: abortSignal,
       });
 
       if (!response.ok) {
-        throw new Error(`Failed uploading chunk #${partNumber}: ${response.statusText}`);
+        throw new Error(
+          `Failed uploading chunk #${partNumber}: ${response.statusText}`,
+        );
       }
 
       // S3 returns ETag wrapped in quotes (e.g. '"d41d8cd98f00b204e9800998ecf8427e"')
-      const etag = response.headers.get('ETag');
+      const etag = response.headers.get("ETag");
       if (!etag) throw new Error(`Missing ETag for chunk #${partNumber}`);
 
       completedParts.push({
         PartNumber: partNumber,
-        ETag: etag.replace(/"/g, ''), // Strip quotes if necessary
+        ETag: etag.replace(/"/g, ""), // Strip quotes if necessary
       });
 
-      uploadedBytes += (end - start);
+      uploadedBytes += end - start;
       if (onProgress) {
         onProgress({
           percentage: Math.round((uploadedBytes / file.size) * 100),
@@ -254,7 +263,7 @@ export async function uploadLargeFileToS3(
     const queue = [...partNumbers];
     const workers = Array.from({ length: CONCURRENCY_LIMIT }, async () => {
       while (queue.length > 0) {
-        if (abortSignal?.aborted) throw new Error('Upload aborted by user');
+        if (abortSignal?.aborted) throw new Error("Upload aborted by user");
         const nextPart = queue.shift();
         if (nextPart !== undefined) {
           await uploadChunk(nextPart);
@@ -278,14 +287,13 @@ export async function uploadLargeFileToS3(
     throw error;
   }
 }
-
 ```
 
 ---
 
 ### Step 3: React 19 UI Component with Progress & Cancellation
 
-```tsx
+```js
 // app/components/LargeFileUploader.tsx
 'use client';
 
@@ -421,7 +429,7 @@ export function LargeFileUploader() {
 
 ### Critical Production Rules for S3 Multipart
 
-* **S3 CORS `ExposeHeaders` Requirement:** S3 returns the part identifier via the `ETag` response header. You **must** expose `ETag` in your bucket's CORS configuration; otherwise, JavaScript in the browser cannot read `response.headers.get('ETag')`:
+- **S3 CORS `ExposeHeaders` Requirement:** S3 returns the part identifier via the `ETag` response header. You **must** expose `ETag` in your bucket's CORS configuration; otherwise, JavaScript in the browser cannot read `response.headers.get('ETag')`:
 
 ```json
 [
@@ -432,11 +440,10 @@ export function LargeFileUploader() {
     "ExposeHeaders": ["ETag"]
   }
 ]
-
 ```
 
-* **Auto-Prune Incomplete Multipart Uploads (Lifecycle Rule):** If an upload is abandoned mid-way without calling `AbortMultipartUpload`, S3 still stores the uploaded parts and bills storage fees. Create an S3 Lifecycle Rule configured to:
+- **Auto-Prune Incomplete Multipart Uploads (Lifecycle Rule):** If an upload is abandoned mid-way without calling `AbortMultipartUpload`, S3 still stores the uploaded parts and bills storage fees. Create an S3 Lifecycle Rule configured to:
 
 $$\text{Abort incomplete multipart uploads after } 1\text{ to } 7\text{ days}$$
 
-* **Minimum Part Size Limit:** S3 rejects parts smaller than 5MB ($5{,}242{,}880\text{ bytes}$), except for the very last part of the file. A chunk size between 10MB and 25MB offers the ideal balance between memory consumption and parallel network throughput.
+- **Minimum Part Size Limit:** S3 rejects parts smaller than 5MB ($5{,}242{,}880\text{ bytes}$), except for the very last part of the file. A chunk size between 10MB and 25MB offers the ideal balance between memory consumption and parallel network throughput.

@@ -6,85 +6,85 @@ Yes, in JavaScript, functions are first-class objects, meaning they can be treat
 
 ### 1. **Assigning Functions to Variables**
 
-   You can assign a function to a variable, just like you assign a value to a variable.
+You can assign a function to a variable, just like you assign a value to a variable.
 
-   ```javascript
-   const greet = function() {
-       console.log("Hello!");
-   };
-   greet(); // Output: Hello!
-   ```
+```javascript
+const greet = function () {
+  console.log("Hello!");
+};
+greet(); // Output: Hello!
+```
 
 ### 2. **Passing Functions as Arguments**
 
-   Functions can be passed as arguments to other functions. This is a common pattern, especially in callback-based programming.
+Functions can be passed as arguments to other functions. This is a common pattern, especially in callback-based programming.
 
-   ```javascript
-   const sayHello = () => console.log("Hello");
-   const executeCallback = (callback) => callback();
-   executeCallback(sayHello); // Output: Hello
-   ```
+```javascript
+const sayHello = () => console.log("Hello");
+const executeCallback = (callback) => callback();
+executeCallback(sayHello); // Output: Hello
+```
 
 ### 3. **Returning Functions from Functions**
 
-   Functions can also return other functions. This is the basis of closures.
+Functions can also return other functions. This is the basis of closures.
 
-   ```javascript
-   const createMultiplier = (factor) => {
-       return (number) => number * factor;
-   };
+```javascript
+const createMultiplier = (factor) => {
+  return (number) => number * factor;
+};
 
-   const double = createMultiplier(2);
-   console.log(double(5)); // Output: 10
-   ```
+const double = createMultiplier(2);
+console.log(double(5)); // Output: 10
+```
 
 ### 4. **Storing Functions in Data Structures**
 
-   Since functions are treated as objects, they can be stored in arrays or objects.
+Since functions are treated as objects, they can be stored in arrays or objects.
 
-   ```javascript
-   const functionsArray = [
-       () => console.log("Function 1"),
-       () => console.log("Function 2"),
-   ];
+```javascript
+const functionsArray = [
+  () => console.log("Function 1"),
+  () => console.log("Function 2"),
+];
 
-   functionsArray[0](); // Output: Function 1
-   functionsArray[1](); // Output: Function 2
-   ```
+functionsArray[0](); // Output: Function 1
+functionsArray[1](); // Output: Function 2
+```
 
-   ```javascript
-   const functionsObject = {
-       greet: () => console.log("Hello!"),
-       farewell: () => console.log("Goodbye!"),
-   };
+```javascript
+const functionsObject = {
+  greet: () => console.log("Hello!"),
+  farewell: () => console.log("Goodbye!"),
+};
 
-   functionsObject.greet(); // Output: Hello!
-   functionsObject.farewell(); // Output: Goodbye!
-   ```
+functionsObject.greet(); // Output: Hello!
+functionsObject.farewell(); // Output: Goodbye!
+```
 
 ### 5. **Attaching Functions to Event Listeners**
 
-   The example you provided demonstrates attaching a function to an event listener. This is a cornerstone of event-driven programming in JavaScript.
+The example you provided demonstrates attaching a function to an event listener. This is a cornerstone of event-driven programming in JavaScript.
 
-   ```javascript
-   const handler = () => console.log("This is a click handler function");
-   document.addEventListener("click", handler);
-   ```
+```javascript
+const handler = () => console.log("This is a click handler function");
+document.addEventListener("click", handler);
+```
 
-   Here, `handler` is passed as an argument to `addEventListener`. When the click event occurs, the browser executes the `handler` function.
+Here, `handler` is passed as an argument to `addEventListener`. When the click event occurs, the browser executes the `handler` function.
 
 ### 6. **Functions Have Properties and Methods**
 
-   Since functions are objects, they have properties and methods. For example, you can add properties to functions or use their built-in methods like `bind`.
+Since functions are objects, they have properties and methods. For example, you can add properties to functions or use their built-in methods like `bind`.
 
-   ```javascript
-   const greet = function(name) {
-       return `Hello, ${name}!`;
-   };
+```javascript
+const greet = function (name) {
+  return `Hello, ${name}!`;
+};
 
-   greet.description = "A function to greet someone";
-   console.log(greet.description); // Output: A function to greet someone
-   ```
+greet.description = "A function to greet someone";
+console.log(greet.description); // Output: A function to greet someone
+```
 
 ### Summary
 
@@ -104,7 +104,7 @@ A language is said to support **First-Class Functions** if functions can be:
 
 JavaScript treats functions like any other variable.
 
-***
+---
 
 # 1. Assign Function to a Variable
 
@@ -124,7 +124,7 @@ Hello
 
 Here the function is assigned to a variable.
 
-***
+---
 
 # 2. Pass Function as Argument (Callback)
 
@@ -154,19 +154,15 @@ Event Handlers
 Array Methods
 ```
 
-***
+---
 
 # 3. Return Function from Another Function
 
 ```javascript
 function multiply(x) {
-
-  return function(y) {
-
+  return function (y) {
     return x * y;
-
   };
-
 }
 
 const double = multiply(2);
@@ -182,26 +178,22 @@ Output:
 
 This is possible because functions are first-class citizens.
 
-***
+---
 
 # 4. Store Functions in Objects
 
 ```javascript
 const calculator = {
-
   add(a, b) {
     return a + b;
   },
 
   subtract(a, b) {
     return a - b;
-  }
-
+  },
 };
 
-console.log(
-  calculator.add(5, 3)
-);
+console.log(calculator.add(5, 3));
 ```
 
 Output:
@@ -210,24 +202,14 @@ Output:
 8
 ```
 
-***
+---
 
 # 5. Store Functions in Arrays
 
 ```javascript
-const operations = [
+const operations = [(x) => x + 1, (x) => x * 2, (x) => x * x];
 
-  x => x + 1,
-
-  x => x * 2,
-
-  x => x * x
-
-];
-
-console.log(
-  operations
-);
+console.log(operations);
 ```
 
 Output:
@@ -236,101 +218,68 @@ Output:
 10
 ```
 
-***
+---
 
 # Real React Examples
 
 ## Event Handler
 
-```jsx
+```js
 function App() {
+  const handleClick = () => {
+    console.log("Clicked");
+  };
 
-  const handleClick =
-    () => {
-      console.log(
-        "Clicked"
-      );
-    };
-
-  return (
-    <button
-      onClick={handleClick}
-    >
-      Click
-    </button>
-  );
+  return <button onClick={handleClick}>Click</button>;
 }
 ```
 
 Here:
 
 ```javascript
-handleClick
+handleClick;
 ```
 
 is passed as a value.
 
-***
+---
 
 ## Props as Functions
 
 ### Parent
 
-```jsx
+```js
 function Parent() {
+  const handleSave = (data) => {
+    console.log(data);
+  };
 
-  const handleSave =
-    data => {
-
-      console.log(data);
-
-    };
-
-  return (
-    <Child
-      onSave={handleSave}
-    />
-  );
+  return <Child onSave={handleSave} />;
 }
 ```
 
-***
+---
 
 ### Child
 
-```jsx
-function Child({
-  onSave
-}) {
-
-  return (
-    <button
-      onClick={() =>
-        onSave("React")
-      }
-    >
-      Save
-    </button>
-  );
+```js
+function Child({ onSave }) {
+  return <button onClick={() => onSave("React")}>Save</button>;
 }
 ```
 
 This works because functions are first-class citizens.
 
-***
+---
 
 # Array Methods
 
 ## map()
 
 ```javascript
-const nums =
-  [1, 2, 3];
+const nums = [1, 2, 3];
 
-const doubled =
-  nums.map(
-    num => num * 2
-  );
+const doubled = nums.map((num) => num * 2);
 
 console.log(doubled);
 ```
@@ -338,21 +287,17 @@ console.log(doubled);
 Output:
 
 ```javascript
-[2, 4, 6]
+[2, 4, 6];
 ```
 
-***
+---
 
 ## filter()
 
 ```javascript
-const nums =
-  [1, 2, 3, 4];
+const nums = [1, 2, 3, 4];
 
-const evens =
-  nums.filter(
-    num => num % 2 === 0
-  );
+const evens = nums.filter((num) => num % 2 === 0);
 
 console.log(evens);
 ```
@@ -360,23 +305,17 @@ console.log(evens);
 Output:
 
 ```javascript
-[2, 4]
+[2, 4];
 ```
 
-***
+---
 
 ## reduce()
 
 ```javascript
-const nums =
-  [1, 2, 3];
+const nums = [1, 2, 3];
 
-const sum =
-  nums.reduce(
-    (acc, num) =>
-      acc + num,
-    0
-  );
+const sum = nums.reduce((acc, num) => acc + num, 0);
 
 console.log(sum);
 ```
@@ -387,7 +326,7 @@ Output:
 6
 ```
 
-***
+---
 
 # First-Class Functions vs Higher-Order Functions
 
@@ -399,7 +338,7 @@ Functions can be treated like values.
 const fn = () => {};
 ```
 
-***
+---
 
 ### Higher-Order Function
 
@@ -421,12 +360,12 @@ function execute(fn) {
 Here:
 
 ```javascript
-execute
+execute;
 ```
 
 is a higher-order function.
 
-***
+---
 
 # Common Interview Questions
 
@@ -443,7 +382,7 @@ Return
 Store
 ```
 
-***
+---
 
 ### Why are First-Class Functions Important?
 
@@ -458,7 +397,7 @@ They enable:
 ✅ React Event Handling
 ```
 
-***
+---
 
 # Interview Definition
 
@@ -488,7 +427,6 @@ const operations: Record<string, MathOp> = {
 };
 
 console.log(operations.multiply(4, 5)); // 20
-
 ```
 
 #### 2. Passed as Arguments to Other Functions (Callbacks)
@@ -504,8 +442,7 @@ function retry<T>(task: () => Promise<T>, attempts = 3): Promise<T> {
 }
 
 // Passing an anonymous function as a callback
-const data = await retry(() => fetch('/api/health').then((r) => r.json()));
-
+const data = await retry(() => fetch("/api/health").then((r) => r.json()));
 ```
 
 #### 3. Returned as Values from Other Functions (Factories & Closures)
@@ -528,8 +465,7 @@ function createRateGuard(limitMs: number) {
 }
 
 const limitToOncePerSec = createRateGuard(1000);
-const safeClick = limitToOncePerSec(() => console.log('Submitted'));
-
+const safeClick = limitToOncePerSec(() => console.log("Submitted"));
 ```
 
 #### 4. Given Properties and Methods Like Objects
@@ -544,9 +480,8 @@ function trackApiCall(endpoint: string) {
 
 trackApiCall.callCount = 0;
 
-trackApiCall('/users'); // Calling /users (#1)
-trackApiCall('/posts'); // Calling /posts (#2)
-
+trackApiCall("/users"); // Calling /users (#1)
+trackApiCall("/posts"); // Calling /posts (#2)
 ```
 
 ---
@@ -557,12 +492,12 @@ These two terms are closely linked, though they describe different sides of the 
 
 | Concept                         | Definition                                                                                                                                                           | Focus                                          |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| **First-Class Function**        | A **language capability**: functions are values that can be assigned, passed, and returned like any other data type.                                                 | What *can be done* with a function value.      |
-| **Higher-Order Function (HOF)** | A **specific function** that takes one or more functions as arguments and/or returns a function as its result (e.g., `Array.prototype.map`, `debounce`, React HOCs). | A function *that operates on* other functions. |
+| **First-Class Function**        | A **language capability**: functions are values that can be assigned, passed, and returned like any other data type.                                                 | What _can be done_ with a function value.      |
+| **Higher-Order Function (HOF)** | A **specific function** that takes one or more functions as arguments and/or returns a function as its result (e.g., `Array.prototype.map`, `debounce`, React HOCs). | A function _that operates on_ other functions. |
 
-*(First-class functions are the prerequisite that makes higher-order functions, closures, functional composition, and React's component-as-a-function model possible.)*
+_(First-class functions are the prerequisite that makes higher-order functions, closures, functional composition, and React's component-as-a-function model possible.)_
 
-*****************
+---
 
 # **First-Class Functions in JavaScript — Senior Interview Notes**
 
@@ -634,7 +569,7 @@ Hello
 Notice the difference:
 
 ```javascript
-execute(greet);   // Pass function reference
+execute(greet); // Pass function reference
 execute(greet()); // Execute function immediately and pass its result
 ```
 
@@ -664,7 +599,7 @@ This is an example of a **closure**.
 const operations = {
   add: (a, b) => a + b,
   subtract: (a, b) => a - b,
-  multiply: (a, b) => a * b
+  multiply: (a, b) => a * b,
 };
 
 console.log(operations.add(10, 5)); // 15
@@ -672,9 +607,9 @@ console.log(operations.add(10, 5)); // 15
 
 ```javascript
 const operationsArray = [
-  number => number + 1,
-  number => number * 2,
-  number => number * number
+  (number) => number + 1,
+  (number) => number * 2,
+  (number) => number * number,
 ];
 
 console.log(operationsArray[0](5)); // 6
@@ -768,10 +703,10 @@ Here:
 const employees = [
   { name: "John", salary: 50000 },
   { name: "David", salary: 70000 },
-  { name: "Sarah", salary: 60000 }
+  { name: "Sarah", salary: 60000 },
 ];
 
-const highSalaryEmployees = employees.filter(employee => {
+const highSalaryEmployees = employees.filter((employee) => {
   return employee.salary > 55000;
 });
 
@@ -786,9 +721,9 @@ Instead of writing multiple `if-else` statements, you can store different behavi
 
 ```javascript
 const paymentMethods = {
-  card: amount => `Card payment: ${amount}`,
-  upi: amount => `UPI payment: ${amount}`,
-  wallet: amount => `Wallet payment: ${amount}`
+  card: (amount) => `Card payment: ${amount}`,
+  upi: (amount) => `UPI payment: ${amount}`,
+  wallet: (amount) => `Wallet payment: ${amount}`,
 };
 
 function processPayment(method, amount) {
@@ -844,17 +779,13 @@ React makes extensive use of first-class functions.
 
 ### **A. Event handlers**
 
-```jsx
+```js
 function App() {
   const handleClick = () => {
     console.log("Button clicked");
   };
 
-  return (
-    <button onClick={handleClick}>
-      Click Me
-    </button>
-  );
+  return <button onClick={handleClick}>Click Me</button>;
 }
 ```
 
@@ -862,17 +793,15 @@ function App() {
 
 Incorrect:
 
-```jsx
-<button onClick={handleClick()}>
-  Click Me
-</button>
+```js
+<button onClick={handleClick()}>Click Me</button>
 ```
 
 This calls the function during rendering instead of passing its reference.
 
 ### **B. Passing functions through props**
 
-```jsx
+```js
 function Parent() {
   const handleSave = (data) => {
     console.log("Saved:", data);
@@ -882,11 +811,7 @@ function Parent() {
 }
 
 function Child({ onSave }) {
-  return (
-    <button onClick={() => onSave("React")}>
-      Save
-    </button>
-  );
+  return <button onClick={() => onSave("React")}>Save</button>;
 }
 ```
 
@@ -939,10 +864,7 @@ console.log(normal.prototype); // object
 **3. Storing functions does not automatically execute them.**
 
 ```javascript
-const tasks = [
-  () => console.log("Task 1"),
-  () => console.log("Task 2")
-];
+const tasks = [() => console.log("Task 1"), () => console.log("Task 2")];
 
 tasks[0](); // Executes Task 1
 ```
@@ -954,11 +876,7 @@ First-class functions are a language feature. Higher-order functions are functio
 **5. One correction in your original array example:**
 
 ```javascript
-const operations = [
-  x => x + 1,
-  x => x * 2,
-  x => x * x
-];
+const operations = [(x) => x + 1, (x) => x * 2, (x) => x * x];
 
 console.log(operations); // Prints an array of functions
 console.log(operations[1](5)); // 10
@@ -985,7 +903,7 @@ Yes. It accepts a callback function and applies it to array elements.
 No. A callback can be synchronous or asynchronous.
 
 ```javascript
-[1, 2, 3].map(number => number * 2);
+[1, 2, 3].map((number) => number * 2);
 ```
 
 This callback executes synchronously.
@@ -1070,7 +988,7 @@ Correct — Array map executes its callback synchronously.
 **4. What does this return?**
 
 function outer() {\
-  return () => 42;\
+ return () => 42;\
 }\
 console.log(outer()());
 

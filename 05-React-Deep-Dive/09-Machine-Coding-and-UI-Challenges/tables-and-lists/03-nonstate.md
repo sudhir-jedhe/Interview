@@ -2,7 +2,7 @@ In a React function component, there are **three common ways** to store values, 
 
 ## 1. Local Variable
 
-```jsx
+```js
 function Counter() {
   let count = 0;
 
@@ -19,7 +19,7 @@ function Counter() {
 
 A local variable is recreated on every render.
 
-```jsx
+```js
 let count = 0;
 ```
 
@@ -31,7 +31,7 @@ After a re-render, `count` goes back to `0`.
 
 ## 2. `useRef` (Recommended for Non-State Values)
 
-```jsx
+```js
 import { useRef } from "react";
 
 function Counter() {
@@ -64,7 +64,7 @@ function Counter() {
 
 ## 3. `useState` (When UI Must Update)
 
-```jsx
+```js
 const [count, setCount] = useState(0);
 ```
 

@@ -6,7 +6,7 @@ You're given a `"use client"`-marked settings page that fetches user settings on
 
 ## Before
 
-```tsx
+```js
 // app/settings/page.tsx
 'use client'
 import { useEffect, useState } from 'react'
@@ -47,13 +47,13 @@ export default function SettingsPage() {
 
 ## After
 
-```tsx
+```js
 // app/settings/page.tsx — Server Component
-import { NotificationsToggle } from './NotificationsToggle'
-import { getSettings } from '@/lib/settings' // direct server-side call, no /api round trip needed here
+import { NotificationsToggle } from "./NotificationsToggle";
+import { getSettings } from "@/lib/settings"; // direct server-side call, no /api round trip needed here
 
 export default async function SettingsPage() {
-  const settings = await getSettings()
+  const settings = await getSettings();
 
   return (
     <div>
@@ -62,11 +62,11 @@ export default async function SettingsPage() {
       <p>Email: {settings.email}</p>
       <NotificationsToggle initialValue={settings.notifications} />
     </div>
-  )
+  );
 }
 ```
 
-```tsx
+```js
 // app/settings/NotificationsToggle.tsx — only Client Component in the tree
 'use client'
 import { useState, useTransition } from 'react'
@@ -92,7 +92,7 @@ export function NotificationsToggle({ initialValue }: { initialValue: boolean })
 }
 ```
 
-```tsx
+```js
 // app/settings/actions.ts
 'use server'
 import { db } from '@/lib/db'

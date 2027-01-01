@@ -1,6 +1,6 @@
 # What Logs, and How Many Times?
 
-```jsx
+```js
 function App() {
   const [a, setA] = React.useState(0);
   const [b, setB] = React.useState(0);
@@ -8,10 +8,14 @@ function App() {
   function handleClick() {
     setA(1);
     setB(2);
-    console.log('after setters', a, b);
+    console.log("after setters", a, b);
   }
 
-  return <button onClick={handleClick}>{a}-{b}</button>;
+  return (
+    <button onClick={handleClick}>
+      {a}-{b}
+    </button>
+  );
 }
 ```
 

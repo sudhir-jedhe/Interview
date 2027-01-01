@@ -4,7 +4,7 @@
 
 An effect can repeatedly trigger state updates that change one of its dependencies.
 
-```jsx
+```js
 function Component() {
   const [count, setCount] = useState(0);
 
@@ -36,4 +36,3 @@ Solutions:
 - Derive values during rendering.
 - Correct dependencies.
 - Avoid unconditional state updates that change dependencies.
-

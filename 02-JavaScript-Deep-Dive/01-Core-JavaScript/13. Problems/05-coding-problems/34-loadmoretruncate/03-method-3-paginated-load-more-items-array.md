@@ -4,7 +4,7 @@
 
 If you want to truncate a **list/array of items** (e.g., rendering 5 items at a time with a "Load More" button):
 
-```tsx
+```js
 import React, { useState } from "react";
 
 interface LoadMoreListProps<T> {
@@ -66,7 +66,7 @@ This implementation attaches an observer to a invisible "sentinel" element place
 
 Extracting the observer into a reusable hook keeps the component code clean and ensures proper cleanup of event listeners.
 
-```tsx
+```js
 import { useEffect, useRef } from "react";
 
 interface UseIntersectionObserverProps {
@@ -113,7 +113,7 @@ export function useIntersectionObserver({
 
 ### Component Implementation: `InfiniteScrollList`
 
-```tsx
+```js
 import React, { useState, useCallback } from "react";
 import { useIntersectionObserver } from "./useIntersectionObserver";
 
@@ -184,7 +184,7 @@ export function InfiniteScrollList<T>({
 
 ### Usage Example
 
-```tsx
+```js
 import React from "react";
 import { InfiniteScrollList } from "./InfiniteScrollList";
 
@@ -245,7 +245,7 @@ The best way to build a "Read More / Show Less" toggle is by combining Tailwind'
 
 Here is a clean, accessible React component using Tailwind CSS:
 
-```tsx
+```js
 import React, { useState } from "react";
 
 interface ReadMoreProps {
@@ -299,7 +299,7 @@ export const ExpandableText: React.FC<ReadMoreProps> = ({
 
 If you are working in static HTML or want a zero-JavaScript solution, you can use a hidden `<input type="checkbox">` alongside Tailwind's `peer` utilities:
 
-```jsx
+```js
 <div className="max-w-md p-4 border rounded-lg shadow-sm">
   <input type="checkbox" id="read-more-toggle" className="peer hidden" />
 
@@ -314,8 +314,7 @@ If you are working in static HTML or want a zero-JavaScript solution, you can us
   <label
     htmlFor="read-more-toggle"
     className="inline-block mt-2 text-sm font-semibold text-blue-600 hover:underline cursor-pointer select-none peer-checked:before:content-['Show_less'] before:content-['Read_more']"
-  >
-  </label>
+  ></label>
 </div>
 ```
 
@@ -356,8 +355,8 @@ Here is a clean, reusable React component that handles text truncation with a **
 
 ### Component Implementation (`TruncatedText.jsx`)
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const TruncatedText = ({ text, maxLength = 100 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -368,7 +367,7 @@ const TruncatedText = ({ text, maxLength = 100 }) => {
   }
 
   // Determine what text to display
-  const displayedText = isExpanded ? text : text.slice(0, maxLength) + '...';
+  const displayedText = isExpanded ? text : text.slice(0, maxLength) + "...";
 
   return (
     <div className="text-gray-700 leading-relaxed">
@@ -377,26 +376,25 @@ const TruncatedText = ({ text, maxLength = 100 }) => {
         onClick={() => setIsExpanded(!isExpanded)}
         className="ml-2 text-blue-600 font-medium hover:underline focus:outline-none"
       >
-        {isExpanded ? 'Show Less' : 'Load More'}
+        {isExpanded ? "Show Less" : "Load More"}
       </button>
     </div>
   );
 };
 
 export default TruncatedText;
-
 ```
 
 ---
 
 ### Example Usage (`App.jsx`)
 
-```jsx
-import React from 'react';
-import TruncatedText from './TruncatedText';
+```js
+import React from "react";
+import TruncatedText from "./TruncatedText";
 
 function App() {
-  const longDescription = 
+  const longDescription =
     "React is a free and open-source front-end JavaScript library for building user interfaces based on components. It is maintained by Meta and a community of individual developers and companies. React can be used as a base in the development of single-page or mobile applications.";
 
   return (
@@ -408,7 +406,6 @@ function App() {
 }
 
 export default App;
-
 ```
 
 ---
@@ -417,12 +414,10 @@ export default App;
 
 If you prefer cutting off text by a specific **number of words** instead of characters (which prevents cutting words right in the middle), use this alternative logic for the `displayedText`:
 
-```jsx
-const words = text.split(' ');
+```js
+const words = text.split(" ");
 const isTooLong = words.length > maxLength; // here maxLength acts as maxWords
 
-const displayedText = isExpanded || !isTooLong
-  ? text
-  : words.slice(0, maxLength).join(' ') + '...';
-
+const displayedText =
+  isExpanded || !isTooLong ? text : words.slice(0, maxLength).join(" ") + "...";
 ```

@@ -2,21 +2,17 @@
 
 Native button is preferred, but a custom widget may require ARIA.
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Toggle() {
-  const [pressed, setPressed] =
-    useState(false);
+  const [pressed, setPressed] = useState(false);
 
-  const handleKeyDown = e => {
-    if (
-      e.key === "Enter" ||
-      e.key === " "
-    ) {
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
 
-      setPressed(prev => !prev);
+      setPressed((prev) => !prev);
     }
   };
 
@@ -25,19 +21,15 @@ export default function Toggle() {
       role="button"
       tabIndex={0}
       aria-pressed={pressed}
-      onClick={() =>
-        setPressed(prev => !prev)
-      }
+      onClick={() => setPressed((prev) => !prev)}
       onKeyDown={handleKeyDown}
       style={{
         padding: "10px",
         border: "1px solid black",
-        cursor: "pointer"
+        cursor: "pointer",
       }}
     >
-      {pressed
-        ? "Enabled"
-        : "Disabled"}
+      {pressed ? "Enabled" : "Disabled"}
     </div>
   );
 }
@@ -45,10 +37,9 @@ export default function Toggle() {
 
 ### ARIA Used
 
-```jsx
+```js
 role="button"
 aria-pressed="true|false"
 ```
 
-***
-
+---

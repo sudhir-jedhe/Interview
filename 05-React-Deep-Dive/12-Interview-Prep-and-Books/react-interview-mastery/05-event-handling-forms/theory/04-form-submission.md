@@ -2,7 +2,7 @@
 
 The browser's default behavior for a `<form>` submission is a full-page navigation/reload — almost never what you want in a React app. Call `event.preventDefault()` in the `onSubmit` handler to stop it:
 
-```jsx
+```js
 function LoginForm() {
   function handleSubmit(e) {
     e.preventDefault(); // stop the default page reload/navigation

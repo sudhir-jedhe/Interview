@@ -2,10 +2,8 @@
 
 ## ❌ Bad
 
-```jsx
-<div onClick={togglePlay}>
-  Play
-</div>
+```js
+<div onClick={togglePlay}>Play</div>
 ```
 
 Problems:
@@ -15,18 +13,14 @@ Not keyboard accessible
 Not announced by screen readers
 ```
 
-***
+---
 
 ## ✅ Good
 
-```jsx
+```js
 <button
   onClick={togglePlay}
-  aria-label={
-    isPlaying
-      ? "Pause video"
-      : "Play video"
-  }
+  aria-label={isPlaying ? "Pause video" : "Play video"}
 >
   {isPlaying ? "⏸" : "▶"}
 </button>
@@ -38,5 +32,4 @@ Screen Reader:
 Play Video Button
 ```
 
-***
-
+---

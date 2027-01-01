@@ -17,7 +17,7 @@ let numberArray = [];
 const impureAddNumber = (number) => numberArray.push(number);
 
 console.log(impureAddNumber(6)); // Returns 1 (new array length)
-console.log(numberArray);        // Mutated: [6]
+console.log(numberArray); // Mutated: [6]
 ```
 
 - **Issue**: The function alters `numberArray`, which is defined outside its scope.
@@ -42,7 +42,7 @@ const pureAddNumber = (number) => (argNumberArray) =>
 let numberArray = [6];
 
 console.log(pureAddNumber(7)(numberArray)); // Returns [6, 7]
-console.log(numberArray);                   // Remains [6]
+console.log(numberArray); // Remains [6]
 ```
 
 - **Benefits**:
@@ -95,7 +95,7 @@ const originalArray = [1, 2, 3];
 const newArray = originalArray.concat(4);
 
 console.log(originalArray); // [1, 2, 3]
-console.log(newArray);      // [1, 2, 3, 4]
+console.log(newArray); // [1, 2, 3, 4]
 ```
 
 ---
@@ -122,7 +122,7 @@ A **Pure Function** is a function that:
 
 Pure-function concepts are frequently discussed in frontend training material because modern frameworks encourage predictable, reusable logic rather than directly manipulating the DOM or external state. [\[SLF - Mast...Recording \| Video\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/_layouts/15/viewer.aspx?sourcedoc={8fa5e82a-6df6-4e29-ad05-0c2dfad058ed})
 
-***
+---
 
 # Rule 1: Same Input → Same Output
 
@@ -147,7 +147,7 @@ Output:
 Always:
 
 ```javascript
-add(2, 3)
+add(2, 3);
 ```
 
 returns:
@@ -156,7 +156,7 @@ returns:
 5
 ```
 
-***
+---
 
 # Rule 2: No Side Effects
 
@@ -170,7 +170,7 @@ function double(num) {
 
 Doesn't change anything outside.
 
-***
+---
 
 ### Impure
 
@@ -178,7 +178,6 @@ Doesn't change anything outside.
 let count = 0;
 
 function increment() {
-
   count++;
 
   return count;
@@ -196,14 +195,14 @@ Output:
 Same call:
 
 ```javascript
-increment()
+increment();
 ```
 
 returns different values.
 
 Not pure ❌
 
-***
+---
 
 # Example: Array Mutation
 
@@ -213,9 +212,7 @@ Not pure ❌
 const users = [];
 
 function addUser(user) {
-
   users.push(user);
-
 }
 ```
 
@@ -227,35 +224,31 @@ Modifies external array
 
 Not pure.
 
-***
+---
 
 ## Pure Function
 
 ```javascript
 function addUser(users, user) {
-
-  return [
-    ...users,
-    user
-  ];
+  return [...users, user];
 }
 ```
 
 Input:
 
 ```javascript
-["Sudhir"]
+["Sudhir"];
 ```
 
 Output:
 
 ```javascript
-["Sudhir", "John"]
+["Sudhir", "John"];
 ```
 
 Original array unchanged ✅
 
-***
+---
 
 # Pure Functions in React
 
@@ -263,11 +256,10 @@ React strongly encourages immutable updates and predictable state handling.
 
 ## Bad (Mutating State)
 
-```jsx
+```js
 function addItem() {
-
   items.push({
-    id: 1
+    id: 1,
   });
 
   setItems(items);
@@ -276,20 +268,13 @@ function addItem() {
 
 Mutating data directly.
 
-***
+---
 
 ## Good (Pure Update)
 
-```jsx
+```js
 function addItem() {
-
-  setItems(prev => [
-
-    ...prev,
-
-    { id: 1 }
-
-  ]);
+  setItems((prev) => [...prev, { id: 1 }]);
 }
 ```
 
@@ -297,7 +282,7 @@ Creates new state.
 
 More predictable.
 
-***
+---
 
 # Reducer Example
 
@@ -306,25 +291,16 @@ A Redux reducer must be pure.
 ## Good
 
 ```javascript
-function reducer(
-  state,
-  action
-) {
-
-  switch(action.type) {
-
+function reducer(state, action) {
+  switch (action.type) {
     case "ADD":
-
       return {
-
         ...state,
 
-        count:
-          state.count + 1
+        count: state.count + 1,
       };
 
     default:
-
       return state;
   }
 }
@@ -332,16 +308,12 @@ function reducer(
 
 Pure ✅
 
-***
+---
 
 ## Bad
 
 ```javascript
-function reducer(
-  state,
-  action
-) {
-
+function reducer(state, action) {
   state.count++;
 
   return state;
@@ -350,55 +322,39 @@ function reducer(
 
 Mutates state ❌
 
-***
+---
 
 # Common Pure Function Examples
 
 ## Calculate Discount
 
 ```javascript
-function discount(
-  price,
-  percent
-) {
-
-  return (
-    price -
-    (price * percent / 100)
-  );
+function discount(price, percent) {
+  return price - (price * percent) / 100;
 }
 ```
 
-***
+---
 
 ## Tax Calculation
 
 ```javascript
-function tax(
-  amount,
-  rate
-) {
-
+function tax(amount, rate) {
   return amount * rate;
 }
 ```
 
-***
+---
 
 ## Cart Total
 
 ```javascript
-function getTotal(items){
-
-  return items.reduce(
-    (sum,item)=>
-      sum + item.price,
-    0
-  );
+function getTotal(items) {
+  return items.reduce((sum, item) => sum + item.price, 0);
 }
 ```
 
-***
+---
 
 # Common Impure Functions
 
@@ -406,9 +362,7 @@ function getTotal(items){
 
 ```javascript
 function getRandom() {
-
   return Math.random();
-
 }
 ```
 
@@ -416,15 +370,13 @@ Different output every time.
 
 Impure ❌
 
-***
+---
 
 ## Current Time
 
 ```javascript
 function getTime() {
-
   return Date.now();
-
 }
 ```
 
@@ -432,15 +384,13 @@ Different output.
 
 Impure ❌
 
-***
+---
 
 ## Network Calls
 
 ```javascript
 function fetchUsers() {
-
   return fetch("/api/users");
-
 }
 ```
 
@@ -448,7 +398,7 @@ Side effect.
 
 Impure ❌
 
-***
+---
 
 # Why Are Pure Functions Important?
 
@@ -466,7 +416,7 @@ Impure ❌
 ✅ Works Well With Redux
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -483,7 +433,7 @@ and
 Has no side effects
 ```
 
-***
+---
 
 ### What is a Side Effect?
 
@@ -501,25 +451,25 @@ Writing file
 Console logging
 ```
 
-***
+---
 
 ### Is Math.random() Pure?
 
 ❌ No
 
-***
+---
 
 ### Is Date.now() Pure?
 
 ❌ No
 
-***
+---
 
 ### Is Redux Reducer Pure?
 
 ✅ Must be pure
 
-***
+---
 
 ### Why Does React Prefer Pure Functions?
 
@@ -532,7 +482,7 @@ Easy to test
 Easy to optimize
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -550,23 +500,18 @@ A **pure function** is a function that:
 
 Pure, predictable logic is encouraged in modern frontend frameworks because it makes applications easier to reason about and maintain.
 
-***
+---
 
 # React Example 1: Pure Utility Function
 
 ## Pure Function
 
 ```javascript
-function calculateDiscount(
-  price,
-  percentage
-) {
+function calculateDiscount(price, percentage) {
   return price - (price * percentage) / 100;
 }
 
-console.log(
-  calculateDiscount(1000, 10)
-);
+console.log(calculateDiscount(1000, 10));
 ```
 
 Output:
@@ -578,7 +523,7 @@ Output:
 Same input:
 
 ```javascript
-calculateDiscount(1000, 10)
+calculateDiscount(1000, 10);
 ```
 
 Always returns:
@@ -587,16 +532,12 @@ Always returns:
 900
 ```
 
-***
+---
 
 # React Example 2: Pure Component
 
-```jsx
-function UserCard({
-  name,
-  role
-}) {
-
+```js
+function UserCard({ name, role }) {
   return (
     <div>
       <h3>{name}</h3>
@@ -614,36 +555,21 @@ Same props
 Same UI
 ```
 
-***
+---
 
 # React Example 3: Cart Total
 
-```jsx
+```js
 function calculateTotal(items) {
-
-  return items.reduce(
-    (sum, item) =>
-      sum + item.price,
-    0
-  );
+  return items.reduce((sum, item) => sum + item.price, 0);
 }
 
 function Cart() {
+  const items = [{ price: 100 }, { price: 200 }, { price: 300 }];
 
-  const items = [
-    { price: 100 },
-    { price: 200 },
-    { price: 300 }
-  ];
+  const total = calculateTotal(items);
 
-  const total =
-    calculateTotal(items);
-
-  return (
-    <h2>
-      Total: ₹{total}
-    </h2>
-  );
+  return <h2>Total: ₹{total}</h2>;
 }
 ```
 
@@ -653,7 +579,7 @@ Output:
 Total: ₹600
 ```
 
-***
+---
 
 # React Example 4: Pure State Update
 
@@ -667,20 +593,17 @@ setItems(items);
 
 Mutates existing array.
 
-***
+---
 
 ## Good (Pure)
 
 ```javascript
-setItems(prev => [
-  ...prev,
-  newItem
-]);
+setItems((prev) => [...prev, newItem]);
 ```
 
 Creates a new array.
 
-***
+---
 
 # Benefits of Pure Functions in React
 
@@ -695,13 +618,12 @@ function add(a, b) {
 Test:
 
 ```javascript
-expect(add(2, 3))
-  .toBe(5);
+expect(add(2, 3)).toBe(5);
 ```
 
 No mocks needed.
 
-***
+---
 
 ## 2. Predictable Behaviour
 
@@ -715,7 +637,7 @@ Output
 
 No hidden changes.
 
-***
+---
 
 ## 3. Better Performance
 
@@ -729,7 +651,7 @@ useCallback
 
 because React can safely compare values and skip unnecessary work.
 
-***
+---
 
 ## 4. Easier Debugging
 
@@ -744,25 +666,19 @@ Redux State
 
 which reduces bugs.
 
-***
+---
 
 ## 5. Better State Management
 
 Redux reducers are expected to be pure functions.
 
 ```javascript
-function reducer(
-  state,
-  action
-) {
-
-  switch(action.type) {
-
+function reducer(state, action) {
+  switch (action.type) {
     case "ADD":
       return {
         ...state,
-        count:
-          state.count + 1
+        count: state.count + 1,
       };
 
     default:
@@ -771,7 +687,7 @@ function reducer(
 }
 ```
 
-***
+---
 
 # Common Pure Function Interview Questions
 
@@ -781,7 +697,7 @@ function reducer(
 
 A function that always returns the same output for the same input and has no side effects.
 
-***
+---
 
 ### Q2. What is a Side Effect?
 
@@ -795,12 +711,12 @@ Examples:
 ❌ Mutating Arrays/Objects
 ```
 
-***
+---
 
 ### Q3. Is `Math.random()` a Pure Function?
 
 ```javascript
-Math.random()
+Math.random();
 ```
 
 ❌ No
@@ -811,12 +727,12 @@ Reason:
 Different output every call
 ```
 
-***
+---
 
 ### Q4. Is `Date.now()` a Pure Function?
 
 ```javascript
-Date.now()
+Date.now();
 ```
 
 ❌ No
@@ -827,7 +743,7 @@ Reason:
 Returns different value each time
 ```
 
-***
+---
 
 ### Q5. Are Redux Reducers Pure?
 
@@ -840,7 +756,7 @@ Return new state
 Never mutate existing state
 ```
 
-***
+---
 
 ### Q6. Why Does React Prefer Pure Functions?
 
@@ -854,7 +770,7 @@ Because they are:
 ✅ Easy to Debug
 ```
 
-***
+---
 
 ### Q7. Difference Between Pure and Impure Functions?
 
@@ -877,7 +793,7 @@ function increment() {
 }
 ```
 
-***
+---
 
 ### Q8. Can a Function That Mutates an Array Be Pure?
 
@@ -897,13 +813,13 @@ return [...arr, 10];
 
 ✅ Pure
 
-***
+---
 
 # Senior React Interview Answer
 
 > A pure function always returns the same result for the same inputs and does not produce side effects. React encourages pure functions because they are easier to test, debug, optimise, and reason about. Pure functions work particularly well with React's rendering model, Redux reducers, `React.memo`, `useMemo`, and immutable state updates. In production React applications, keeping business logic pure leads to more maintainable and predictable code.
 
-*****************
+---
 
 # **Pure Functions in JavaScript and React – Complete Interview Explanation**
 
@@ -1057,7 +973,7 @@ This is a common JavaScript interview trap.
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 user.name = "John"; // Allowed
@@ -1069,7 +985,7 @@ Output:
 
 ```javascript
 {
-  name: "John"
+  name: "John";
 }
 ```
 
@@ -1090,7 +1006,7 @@ For immutable-style updates:
 ```javascript
 const updatedUser = {
   ...user,
-  name: "David"
+  name: "David",
 };
 ```
 
@@ -1156,26 +1072,20 @@ This is especially important for senior React developers.
 
 ### **Bad approach: Mutating state**
 
-```jsx
+```js
 function ProductList() {
-  const [items, setItems] = useState([
-    { id: 1, name: "Laptop" }
-  ]);
+  const [items, setItems] = useState([{ id: 1, name: "Laptop" }]);
 
   function addItem() {
     items.push({
       id: 2,
-      name: "Mobile"
+      name: "Mobile",
     });
 
     setItems(items);
   }
 
-  return (
-    <button onClick={addItem}>
-      Add Product
-    </button>
-  );
+  return <button onClick={addItem}>Add Product</button>;
 }
 ```
 
@@ -1188,27 +1098,21 @@ Problems:
 
 ### **Good approach: Immutable update**
 
-```jsx
+```js
 function ProductList() {
-  const [items, setItems] = useState([
-    { id: 1, name: "Laptop" }
-  ]);
+  const [items, setItems] = useState([{ id: 1, name: "Laptop" }]);
 
   function addItem() {
     setItems((previousItems) => [
       ...previousItems,
       {
         id: 2,
-        name: "Mobile"
-      }
+        name: "Mobile",
+      },
     ]);
   }
 
-  return (
-    <button onClick={addItem}>
-      Add Product
-    </button>
-  );
+  return <button onClick={addItem}>Add Product</button>;
 }
 ```
 
@@ -1238,13 +1142,13 @@ function counterReducer(state = { count: 0 }, action) {
     case "INCREMENT":
       return {
         ...state,
-        count: state.count + 1
+        count: state.count + 1,
       };
 
     case "DECREMENT":
       return {
         ...state,
-        count: state.count - 1
+        count: state.count - 1,
       };
 
     default:
@@ -1280,8 +1184,8 @@ const counterSlice = createSlice({
   reducers: {
     increment(state) {
       state.count++;
-    }
-  }
+    },
+  },
 });
 ```
 
@@ -1381,10 +1285,7 @@ Consider:
 
 ```javascript
 function calculateTotal(items) {
-  return items.reduce(
-    (total, item) => total + item.price,
-    0
-  );
+  return items.reduce((total, item) => total + item.price, 0);
 }
 ```
 
@@ -1392,7 +1293,7 @@ This is a pure calculation.
 
 Inside React:
 
-```jsx
+```js
 function Cart({ items }) {
   const total = useMemo(() => {
     return calculateTotal(items);
@@ -1471,8 +1372,8 @@ Try these without looking at the solutions.
 const numbers = [1, 2, 3];\
 \
 function addNumber(number) {\
-  numbers.push(number);\
-  return numbers;\
+ numbers.push(number);\
+ return numbers;\
 }
 
 **Hint**
@@ -1486,7 +1387,7 @@ Hide hint
 let taxRate = 0.18;\
 \
 function calculateTax(amount) {\
-  return amount \* taxRate;\
+ return amount \* taxRate;\
 }
 
 **Hint**
@@ -1498,10 +1399,10 @@ Hide hint
 **Exercise 3. Is this function pure? Explain why or why not.**
 
 function getUser(name) {\
-  return {\
-    name: name,\
-    createdAt: Date.now()\
-  };\
+ return {\
+ name: name,\
+ createdAt: Date.now()\
+ };\
 }
 
 **Hint**
@@ -1513,11 +1414,11 @@ Hide hint
 **Exercise 4. Fix the reducer so that it does not mutate state.**
 
 function reducer(state, action) {\
-  if (action.type === 'ADD') {\
-    state.items.push(action.payload);\
-    return state;\
-  }\
-  return state;\
+ if (action.type === 'ADD') {\
+ state.items.push(action.payload);\
+ return state;\
+ }\
+ return state;\
 }
 
 **Hint**
@@ -1529,13 +1430,13 @@ Hide hint
 **Exercise 5. Is this function pure even though it modifies a variable?**
 
 function calculateTotal(items) {\
-  let total = 0;\
+ let total = 0;\
 \
-  for (const item of items) {\
-    total += item.price;\
-  }\
+ for (const item of items) {\
+ total += item.price;\
+ }\
 \
-  return total;\
+ return total;\
 }
 
 **Hint**

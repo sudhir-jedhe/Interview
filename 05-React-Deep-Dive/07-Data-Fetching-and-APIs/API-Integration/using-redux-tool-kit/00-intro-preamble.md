@@ -5,26 +5,26 @@ Here is a complete, production-ready implementation of asynchronous API integrat
 This sets up your base URL, automatically injects authorization headers on requests, and handles global errors (like token expiration or unauthorized access).
 
 ```javascript
-import axios from 'axios';
+import axios from "axios";
 
 export const api = axios.create({
-  baseURL: 'https://jsonplaceholder.typicode.com',
+  baseURL: "https://jsonplaceholder.typicode.com",
   timeout: 10000,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
 // Request Interceptor: Inject Auth Token
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('app_auth_token');
+    const token = localStorage.getItem("app_auth_token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // Response Interceptor: Global Error Handling
@@ -32,13 +32,12 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      console.warn('Session expired. Clearing token.');
-      localStorage.removeItem('app_auth_token');
+      console.warn("Session expired. Clearing token.");
+      localStorage.removeItem("app_auth_token");
     }
     return Promise.reject(error.response?.data?.message || error.message);
-  }
+  },
 );
-
 ```
 
 ---
@@ -48,24 +47,28 @@ api.interceptors.response.use(
 This manages the async API lifecycle (`pending`, `fulfilled`, `rejected`) seamlessly using Redux Toolkit.
 
 ```javascript
-import { configureStore, createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { api } from './api';
+import {
+  configureStore,
+  createSlice,
+  createAsyncThunk,
+} from "@reduxjs/toolkit";
+import { api } from "./api";
 
 // Define the async thunk for fetching users
 export const fetchUsers = createAsyncThunk(
-  'users/fetchUsers',
+  "users/fetchUsers",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await api.get('/users');
+      const response = await api.get("/users");
       return response.data; // Passed as action.payload on success
     } catch (err) {
       return rejectWithValue(err); // Passed as action.payload on error
     }
-  }
+  },
 );
 
 const userSlice = createSlice({
-  name: 'users',
+  name: "users",
   initialState: {
     list: [],
     loading: false,
@@ -84,7 +87,7 @@ const userSlice = createSlice({
       })
       .addCase(fetchUsers.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload || 'Failed to fetch users';
+        state.error = action.payload || "Failed to fetch users";
       });
   },
 });
@@ -94,7 +97,6 @@ export const store = configureStore({
     users: userSlice.reducer,
   },
 });
-
 ```
 
 ---
@@ -103,10 +105,10 @@ export const store = configureStore({
 
 This component uses `useDispatch` to trigger the thunk on mount and `useSelector` to render the data, loading spinner, or error message.
 
-```jsx
-import React, { useEffect } from 'react';
-import { Provider, useSelector, useDispatch } from 'react-redux';
-import { store, fetchUsers } from './userSlice';
+```js
+import React, { useEffect } from "react";
+import { Provider, useSelector, useDispatch } from "react-redux";
+import { store, fetchUsers } from "./userSlice";
 
 function UserList() {
   const dispatch = useDispatch();
@@ -121,7 +123,9 @@ function UserList() {
     return (
       <div className="flex justify-center items-center min-h-[200px]">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-        <span className="ml-3 text-sm text-gray-500 font-medium">Loading via Redux Toolkit & Axios...</span>
+        <span className="ml-3 text-sm text-gray-500 font-medium">
+          Loading via Redux Toolkit & Axios...
+        </span>
       </div>
     );
   }
@@ -139,17 +143,23 @@ function UserList() {
   // Render: Success Data State
   return (
     <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg border border-gray-100 font-sans">
-      <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">User Directory (RTK)</h1>
-      
+      <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">
+        User Directory (RTK)
+      </h1>
+
       <ul className="space-y-3 max-h-80 overflow-y-auto pr-1">
         {users.map((user) => (
           <li
             key={user.id}
             className="p-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors flex flex-col"
           >
-            <span className="text-sm font-semibold text-gray-800">{user.name}</span>
+            <span className="text-sm font-semibold text-gray-800">
+              {user.name}
+            </span>
             <span className="text-xs text-gray-500">{user.email}</span>
-            <span className="text-xs text-blue-600 mt-1">{user.company.name}</span>
+            <span className="text-xs text-blue-600 mt-1">
+              {user.company.name}
+            </span>
           </li>
         ))}
       </ul>
@@ -165,10 +175,9 @@ export default function UserDirectoryRTK() {
     </Provider>
   );
 }
-
 ```
 
-*******************
+---
 
 Your Redux Toolkit implementation follows the correct `createAsyncThunk`** + **`createSlice`** + Axios interceptors** pattern. It is cleaner than the classic Redux Thunk implementation because Redux Toolkit automatically generates the `pending`, `fulfilled`, and `rejected` actions.
 
@@ -209,7 +218,7 @@ api.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 ```
 
@@ -217,13 +226,13 @@ Then normalize the error inside `createAsyncThunk`:
 
 ```javascript
 export const fetchUsers = createAsyncThunk(
-  'users/fetchUsers',
+  "users/fetchUsers",
   async (_, { rejectWithValue, signal }) => {
     try {
-      const response = await api.get('/users', { signal });
+      const response = await api.get("/users", { signal });
       return response.data;
     } catch (error) {
-      if (error.code === 'ERR_CANCELED') {
+      if (error.code === "ERR_CANCELED") {
         throw error;
       }
 
@@ -231,11 +240,11 @@ export const fetchUsers = createAsyncThunk(
         message:
           error.response?.data?.message ||
           error.message ||
-          'Something went wrong',
+          "Something went wrong",
         status: error.response?.status || null,
       });
     }
-  }
+  },
 );
 ```
 
@@ -246,17 +255,17 @@ This preserves structured, serializable error information in Redux.
 Use a status field instead of multiple loosely related booleans.
 
 ```javascript
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { api } from './api';
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { api } from "./api";
 
 export const fetchUsers = createAsyncThunk(
-  'users/fetchUsers',
+  "users/fetchUsers",
   async (_, { rejectWithValue, signal }) => {
     try {
-      const response = await api.get('/users', { signal });
+      const response = await api.get("/users", { signal });
       return response.data;
     } catch (error) {
-      if (error.code === 'ERR_CANCELED') {
+      if (error.code === "ERR_CANCELED") {
         throw error;
       }
 
@@ -264,7 +273,7 @@ export const fetchUsers = createAsyncThunk(
         message:
           error.response?.data?.message ||
           error.message ||
-          'Failed to fetch users',
+          "Failed to fetch users",
         status: error.response?.status || null,
       });
     }
@@ -272,17 +281,17 @@ export const fetchUsers = createAsyncThunk(
   {
     // Prevent duplicate requests while one is running.
     condition: (_, { getState }) => {
-      return getState().users.status !== 'loading';
+      return getState().users.status !== "loading";
     },
-  }
+  },
 );
 
 const userSlice = createSlice({
-  name: 'users',
+  name: "users",
 
   initialState: {
     list: [],
-    status: 'idle',
+    status: "idle",
     error: null,
   },
 
@@ -291,26 +300,26 @@ const userSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchUsers.pending, (state) => {
-        state.status = 'loading';
+        state.status = "loading";
         state.error = null;
       })
 
       .addCase(fetchUsers.fulfilled, (state, action) => {
-        state.status = 'succeeded';
+        state.status = "succeeded";
         state.list = action.payload;
       })
 
       .addCase(fetchUsers.rejected, (state, action) => {
         if (action.meta.aborted) {
-          state.status = 'idle';
+          state.status = "idle";
           return;
         }
 
-        state.status = 'failed';
+        state.status = "failed";
         state.error =
           action.payload?.message ||
           action.error.message ||
-          'Failed to fetch users';
+          "Failed to fetch users";
       });
   },
 });
@@ -408,4 +417,3 @@ Your solution should consider:
 - Error handling.
 
 **Interview tip:** Be ready to explain why `createAsyncThunk` alone may not be the best solution for complex server-state caching. Compare it with RTK Query.
-

@@ -14,219 +14,129 @@ This example demonstrates:
 
 ✅ Screen-reader support
 
-***
+---
 
 ## Complete React Example
 
-```jsx
-import React, {
-  useState,
-  useMemo,
-  useRef,
-  useEffect
-} from "react";
+```js
+import React, { useState, useMemo, useRef, useEffect } from "react";
 
 const initialEmployees = [
   {
     id: 1,
     name: "Sudhir",
     role: "Project Lead",
-    location: "Pune"
+    location: "Pune",
   },
   {
     id: 2,
     name: "John",
     role: "Developer",
-    location: "London"
+    location: "London",
   },
   {
     id: 3,
     name: "Mike",
     role: "Architect",
-    location: "New York"
-  }
+    location: "New York",
+  },
 ];
 
 export default function EmployeeTable() {
-  const [sortColumn, setSortColumn] =
-    useState("name");
+  const [sortColumn, setSortColumn] = useState("name");
 
-  const [sortDirection, setSortDirection] =
-    useState("ascending");
+  const [sortDirection, setSortDirection] = useState("ascending");
 
   const sortButtonRef = useRef(null);
 
   const sortedEmployees = useMemo(() => {
-    return [...initialEmployees].sort(
-      (a, b) => {
-        const valueA =
-          a[sortColumn];
-        const valueB =
-          b[sortColumn];
+    return [...initialEmployees].sort((a, b) => {
+      const valueA = a[sortColumn];
+      const valueB = b[sortColumn];
 
-        if (
-          sortDirection === "ascending"
-        ) {
-          return valueA.localeCompare(
-            valueB
-          );
-        }
-
-        return valueB.localeCompare(
-          valueA
-        );
+      if (sortDirection === "ascending") {
+        return valueA.localeCompare(valueB);
       }
-    );
-  }, [
-    sortColumn,
-    sortDirection
-  ]);
 
-  const handleSort = column => {
-    if (
-      column === sortColumn
-    ) {
-      setSortDirection(prev =>
-        prev === "ascending"
-          ? "descending"
-          : "ascending"
+      return valueB.localeCompare(valueA);
+    });
+  }, [sortColumn, sortDirection]);
+
+  const handleSort = (column) => {
+    if (column === sortColumn) {
+      setSortDirection((prev) =>
+        prev === "ascending" ? "descending" : "ascending",
       );
     } else {
       setSortColumn(column);
-      setSortDirection(
-        "ascending"
-      );
+      setSortDirection("ascending");
     }
   };
 
   useEffect(() => {
-    if (
-      sortButtonRef.current
-    ) {
+    if (sortButtonRef.current) {
       sortButtonRef.current.focus();
     }
-  }, [
-    sortColumn,
-    sortDirection
-  ]);
+  }, [sortColumn, sortDirection]);
 
-  const getAriaSort =
-    column => {
-      if (
-        column !== sortColumn
-      ) {
-        return "none";
-      }
+  const getAriaSort = (column) => {
+    if (column !== sortColumn) {
+      return "none";
+    }
 
-      return sortDirection;
-    };
+    return sortDirection;
+  };
 
   return (
     <div>
       <table>
-        <caption>
-          Employee Directory
-        </caption>
+        <caption>Employee Directory</caption>
 
         <thead>
           <tr>
-            <th
-              scope="col"
-              aria-sort={getAriaSort(
-                "name"
-              )}
-            >
+            <th scope="col" aria-sort={getAriaSort("name")}>
               <button
-                ref={
-                  sortColumn ===
-                  "name"
-                    ? sortButtonRef
-                    : null
-                }
-                onClick={() =>
-                  handleSort(
-                    "name"
-                  )
-                }
+                ref={sortColumn === "name" ? sortButtonRef : null}
+                onClick={() => handleSort("name")}
                 aria-label={`Sort by name ${sortDirection}`}
               >
                 Name
               </button>
             </th>
 
-            <th
-              scope="col"
-              aria-sort={getAriaSort(
-                "role"
-              )}
-            >
+            <th scope="col" aria-sort={getAriaSort("role")}>
               <button
-                ref={
-                  sortColumn ===
-                  "role"
-                    ? sortButtonRef
-                    : null
-                }
-                onClick={() =>
-                  handleSort(
-                    "role"
-                  )
-                }
+                ref={sortColumn === "role" ? sortButtonRef : null}
+                onClick={() => handleSort("role")}
                 aria-label={`Sort by role ${sortDirection}`}
               >
                 Role
               </button>
             </th>
 
-            <th scope="col">
-              Location
-            </th>
+            <th scope="col">Location</th>
           </tr>
         </thead>
 
         <tbody>
-          {sortedEmployees.map(
-            employee => (
-              <tr
-                key={
-                  employee.id
-                }
-              >
-                <td>
-                  {
-                    employee.name
-                  }
-                </td>
+          {sortedEmployees.map((employee) => (
+            <tr key={employee.id}>
+              <td>{employee.name}</td>
 
-                <td>
-                  {
-                    employee.role
-                  }
-                </td>
+              <td>{employee.role}</td>
 
-                <td>
-                  {
-                    employee.location
-                  }
-                </td>
-              </tr>
-            )
-          )}
+              <td>{employee.location}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
 
       <div aria-live="polite">
-        Sorted by{" "}
-        {sortColumn}
-        {" "}
-        (
-        {sortDirection}
-        )
+        Sorted by {sortColumn} ({sortDirection})
       </div>
     </div>
   );
 }
 ```
 
-***
-
+---

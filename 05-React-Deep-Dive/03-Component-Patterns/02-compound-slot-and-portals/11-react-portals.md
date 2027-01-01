@@ -8,7 +8,7 @@ They are most commonly used for UI elements that need to break out of their pare
 
 Portals are created using `ReactDOM.createPortal(child, container)`:
 
-```tsx
+```js
 import { createPortal } from 'react-dom';
 
 function Modal({ children }: { children: React.ReactNode }) {
@@ -21,8 +21,8 @@ function Modal({ children }: { children: React.ReactNode }) {
 
 ```
 
-* **`child`**: Any renderable React child (JSX, element, fragment, string, etc.).
-* **`container`**: A valid HTML DOM element (e.g., `document.body` or a specific element like `document.getElementById('modal-root')`).
+- **`child`**: Any renderable React child (JSX, element, fragment, string, etc.).
+- **`container`**: A valid HTML DOM element (e.g., `document.body` or a specific element like `document.getElementById('modal-root')`).
 
 ---
 
@@ -35,13 +35,13 @@ While you can target `document.body`, creating a dedicated root element keeps yo
 ```html
 <!-- index.html -->
 <div id="root"></div>
-<div id="modal-root"></div> <!-- Target for modals -->
-
+<div id="modal-root"></div>
+<!-- Target for modals -->
 ```
 
 ### Step 2: Create the Portal Modal Component
 
-```tsx
+```js
 // src/Modal.tsx
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
@@ -110,21 +110,19 @@ const closeButtonStyle: React.CSSProperties = {
 
 Even if the parent container has `overflow: hidden`, the modal will render smoothly on top of everything because it sits inside `#modal-root`.
 
-```tsx
+```js
 // src/App.tsx
-import React, { useState } from 'react';
-import { Modal } from './Modal';
+import React, { useState } from "react";
+import { Modal } from "./Modal";
 
 export function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
-    <div style={{ padding: '20px', overflow: 'hidden', height: '100px' }}>
+    <div style={{ padding: "20px", overflow: "hidden", height: "100px" }}>
       <h1>React Portals Example</h1>
-      
-      <button onClick={() => setIsModalOpen(true)}>
-        Open Modal
-      </button>
+
+      <button onClick={() => setIsModalOpen(true)}>Open Modal</button>
 
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
         <h2>Modal Title</h2>
@@ -133,7 +131,6 @@ export function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -146,18 +143,17 @@ Even though a portal renders in a different DOM node, **it still behaves like a 
 
 An event fired from inside a portal will bubble up to ancestors in the **React tree**, even if those elements are not ancestors in the **DOM tree**:
 
-```tsx
+```js
 function Parent() {
   return (
     // Clicks originating from inside Modal will trigger this handler!
-    <div onClick={() => console.log('Click caught in Parent!')}>
+    <div onClick={() => console.log("Click caught in Parent!")}>
       <Modal>
         <button>Click me</button>
       </Modal>
     </div>
   );
 }
-
 ```
 
 ### React Context Preservation

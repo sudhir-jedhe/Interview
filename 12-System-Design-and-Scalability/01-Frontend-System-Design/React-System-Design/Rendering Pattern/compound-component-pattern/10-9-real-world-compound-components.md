@@ -2,7 +2,7 @@
 
 ## Material UI
 
-```jsx
+```js
 <Tabs>
   <Tab />
   <Tab />
@@ -11,7 +11,7 @@
 
 ## ChakraUI
 
-```jsx
+```js
 <Tabs>
   <TabList>
     <Tab />
@@ -31,7 +31,7 @@ Uses compound with `data-*` attributes and Context.
 
 Fully compound-based:
 
-```jsx
+```js
 <Menu>
   <Menu.Button />
   <Menu.Items>
@@ -48,4 +48,3 @@ Used across:
 - Airbnb
 
 ---
-

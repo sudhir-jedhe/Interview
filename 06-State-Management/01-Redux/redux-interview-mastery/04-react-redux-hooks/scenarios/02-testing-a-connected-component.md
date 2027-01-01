@@ -7,28 +7,43 @@
 1. Clarify the misconception: the error is simply `Provider` being required, per `theory/04-provider.md` — it's not evidence that testing connected components is inherently hard, just that the test needs to supply a real (if minimal) store, the same way the actual app does.
 2. Build a small test-utility wrapper that renders any component inside a `<Provider>` backed by a real Redux store, configured with whatever `preloadedState` the specific test needs — no mocking of `useSelector`/`useDispatch` themselves required:
 
-   ```jsx
+   ```js
    // test-utils.jsx
-   import { render } from '@testing-library/react';
-   import { Provider } from 'react-redux';
-   import { configureStore } from '@reduxjs/toolkit';
-   import rootReducer from '../rootReducer';
+   import { render } from "@testing-library/react";
+   import { Provider } from "react-redux";
+   import { configureStore } from "@reduxjs/toolkit";
+   import rootReducer from "../rootReducer";
 
-   export function renderWithStore(ui, { preloadedState, store = configureStore({ reducer: rootReducer, preloadedState }) } = {}) {
+   export function renderWithStore(
+     ui,
+     {
+       preloadedState,
+       store = configureStore({ reducer: rootReducer, preloadedState }),
+     } = {},
+   ) {
      return { store, ...render(<Provider store={store}>{ui}</Provider>) };
    }
    ```
 
 3. Write the actual test using real store state and real dispatched actions, asserting on rendered output — treating the component as a black box that reads from and writes to a real (test-scoped) store, exactly like it does in production:
 
-   ```jsx
-   test('shows the correct item count and clears the cart on click', () => {
-     const preloadedState = { cart: { items: [{ id: 1, name: 'Book' }, { id: 2, name: 'Pen' }] } };
-     const { getByText, store } = renderWithStore(<CartBadge />, { preloadedState });
+   ```js
+   test("shows the correct item count and clears the cart on click", () => {
+     const preloadedState = {
+       cart: {
+         items: [
+           { id: 1, name: "Book" },
+           { id: 2, name: "Pen" },
+         ],
+       },
+     };
+     const { getByText, store } = renderWithStore(<CartBadge />, {
+       preloadedState,
+     });
 
-     expect(getByText('2')).toBeInTheDocument();
+     expect(getByText("2")).toBeInTheDocument();
 
-     fireEvent.click(getByText('Clear cart'));
+     fireEvent.click(getByText("Clear cart"));
 
      expect(store.getState().cart.items).toHaveLength(0);
    });

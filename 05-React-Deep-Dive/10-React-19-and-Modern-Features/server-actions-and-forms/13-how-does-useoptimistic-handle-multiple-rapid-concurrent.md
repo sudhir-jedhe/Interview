@@ -41,17 +41,17 @@ Every time `setOptimistic(payload)` is invoked inside an active Action/Transitio
 
 If action #1 takes 2000 ms to respond, but action #2 responds in 300 ms:
 
-* When action #2 resolves, the base state updates to include item #2.
-* React immediately re-computes the optimistic view: `Base State (with item #2) + Pending Queue (still containing item #1)`.
-* The UI stays consistent without duplicate items or visual glitches, regardless of which network request finishes first.
+- When action #2 resolves, the base state updates to include item #2.
+- React immediately re-computes the optimistic view: `Base State (with item #2) + Pending Queue (still containing item #1)`.
+- The UI stays consistent without duplicate items or visual glitches, regardless of which network request finishes first.
 
 #### 3. Partial Failure & Rollback
 
 If action #1 fails and rejects, but action #2 succeeds:
 
-* Action #1's optimistic payload is evicted from the active queue.
-* Action #2's confirmed data is merged into the base state.
-* The UI automatically drops item #1 on the next frame while preserving item #2.
+- Action #1's optimistic payload is evicted from the active queue.
+- Action #2's confirmed data is merged into the base state.
+- The UI automatically drops item #1 on the next frame while preserving item #2.
 
 ---
 
@@ -59,20 +59,20 @@ If action #1 fails and rejects, but action #2 succeeds:
 
 To ensure rapid concurrent submissions work smoothly without race conditions, use an ID generator (like `crypto.randomUUID()`) to key temporary items and merge updates immutably:
 
-```jsx
-import { useActionState, useOptimistic, useRef } from 'react';
+```js
+import { useActionState, useOptimistic, useRef } from "react";
 
 async function sendCommentAction(previousComments, formData) {
-  const text = formData.get('comment');
-  const tempId = formData.get('tempId');
+  const text = formData.get("comment");
+  const tempId = formData.get("tempId");
 
-  const res = await fetch('/api/comments', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+  const res = await fetch("/api/comments", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text, tempId }),
   });
 
-  if (!res.ok) throw new Error('Comment failed');
+  if (!res.ok) throw new Error("Comment failed");
 
   const serverComment = await res.json();
   // Base state appends confirmed server object
@@ -83,21 +83,24 @@ export function CommentThread({ initialComments = [] }) {
   const formRef = useRef(null);
 
   // 1. Base state
-  const [comments, formAction] = useActionState(sendCommentAction, initialComments);
+  const [comments, formAction] = useActionState(
+    sendCommentAction,
+    initialComments,
+  );
 
   // 2. Optimistic state with pure accumulator function
   const [optimisticComments, setOptimisticComment] = useOptimistic(
     comments,
-    (currentList, newOptimisticItem) => [...currentList, newOptimisticItem]
+    (currentList, newOptimisticItem) => [...currentList, newOptimisticItem],
   );
 
   const handleSubmit = async (formData) => {
-    const text = formData.get('comment');
+    const text = formData.get("comment");
     if (!text || !text.trim()) return;
 
     // Generate unique temp ID for this specific in-flight item
     const tempId = crypto.randomUUID();
-    formData.append('tempId', tempId);
+    formData.append("tempId", tempId);
 
     // Reset input immediately so user can type the NEXT message right away
     formRef.current?.reset();
@@ -117,10 +120,7 @@ export function CommentThread({ initialComments = [] }) {
     <div className="comment-feed">
       <ul className="comment-list">
         {optimisticComments.map((comment) => (
-          <li
-            key={comment.id}
-            style={{ opacity: comment.pending ? 0.6 : 1 }}
-          >
+          <li key={comment.id} style={{ opacity: comment.pending ? 0.6 : 1 }}>
             {comment.text}
             {comment.pending && <small> (Sending...)</small>}
           </li>
@@ -134,13 +134,12 @@ export function CommentThread({ initialComments = [] }) {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Crucial Rules for Concurrent Optimistic Updates
 
-* **Stable Unique Keys:** Never use array indices (`index`) as keys for optimistic lists. Use temporary client IDs (`crypto.randomUUID()` or timestamp prefixes) so React can track which specific items are transitioning.
-* **Keep `updateFn` Pure:** The reducer function passed to `useOptimistic` is executed multiple times per frame whenever any in-flight action resolves or rejects. It must never perform side effects or mutate the incoming array directly.
-* **Input Reset Timing:** Always call `formRef.current.reset()` **before** awaiting `formAction(formData)`. This frees the input field instantly for the next submission rather than locking it during the network round-trip.
+- **Stable Unique Keys:** Never use array indices (`index`) as keys for optimistic lists. Use temporary client IDs (`crypto.randomUUID()` or timestamp prefixes) so React can track which specific items are transitioning.
+- **Keep `updateFn` Pure:** The reducer function passed to `useOptimistic` is executed multiple times per frame whenever any in-flight action resolves or rejects. It must never perform side effects or mutate the incoming array directly.
+- **Input Reset Timing:** Always call `formRef.current.reset()` **before** awaiting `formAction(formData)`. This frees the input field instantly for the next submission rather than locking it during the network round-trip.

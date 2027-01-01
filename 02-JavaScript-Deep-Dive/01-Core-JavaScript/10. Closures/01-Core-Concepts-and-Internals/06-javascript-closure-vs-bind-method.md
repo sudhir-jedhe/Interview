@@ -38,7 +38,7 @@ counter(); // 3
 
 Key point
 
- Closure preserves access to the lexical environment.
+Closure preserves access to the lexical environment.
 
 ## **2. bind() example**
 
@@ -177,7 +177,7 @@ boundArrow(); // Still uses lexical this
 
 Suppose we have a class component:
 
-```jsx
+```js
 class User extends React.Component {
   constructor(props) {
     super(props);

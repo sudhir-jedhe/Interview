@@ -2,7 +2,7 @@
 
 A ref can retain mutable information without triggering rendering.
 
-```jsx
+```js
 function Timer() {
   const [count, setCount] = useState(0);
   const countRef = useRef(count);
@@ -22,9 +22,7 @@ function Timer() {
   return (
     <>
       <h2>{count}</h2>
-      <button onClick={() => setCount((c) => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
     </>
   );
 }
@@ -54,8 +52,8 @@ When a dependency changes according to `Object.is`, React runs the previous clea
 
 ```js
 const filteredTransactions = useMemo(() => {
-  return transactions.filter((transaction) =>
-    transaction.status === selectedStatus
+  return transactions.filter(
+    (transaction) => transaction.status === selectedStatus,
   );
 }, [transactions, selectedStatus]);
 ```
@@ -66,9 +64,7 @@ React can reuse the previous calculation result when dependencies remain equal.
 
 ```js
 const handleDelete = useCallback((id) => {
-  setTransactions((previous) =>
-    previous.filter((item) => item.id !== id)
-  );
+  setTransactions((previous) => previous.filter((item) => item.id !== id));
 }, []);
 ```
 
@@ -89,10 +85,10 @@ For `useMemo` and `useCallback`, the same dependency comparison principle applie
 
 Consider:
 
-```jsx
+```js
 function UserProfile() {
   const user = {
-    name: "Sudhir"
+    name: "Sudhir",
   };
 
   useEffect(() => {
@@ -117,11 +113,14 @@ Therefore, the effect runs again after every commit of this component.
 
 A possible solution:
 
-```jsx
+```js
 function UserProfile() {
-  const user = useMemo(() => ({
-    name: "Sudhir"
-  }), []);
+  const user = useMemo(
+    () => ({
+      name: "Sudhir",
+    }),
+    [],
+  );
 
   useEffect(() => {
     console.log("User changed");
@@ -136,7 +135,7 @@ But do not add memoization automatically. If the object is only needed inside th
 ```js
 useEffect(() => {
   const user = {
-    name: "Sudhir"
+    name: "Sudhir",
   };
 
   console.log(user.name);
@@ -149,7 +148,7 @@ useEffect(() => {
 
 Consider:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -159,11 +158,7 @@ function Counter() {
     console.log(count);
   };
 
-  return (
-    <button onClick={handleClick}>
-      {count}
-    </button>
-  );
+  return <button onClick={handleClick}>{count}</button>;
 }
 ```
 
@@ -200,7 +195,7 @@ This effect observes the state value after a render commits.
 
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -213,9 +208,7 @@ function Counter() {
       <h2>Count: {count}</h2>
       <p>Render count: {renderCount.current}</p>
 
-      <button onClick={() => setCount((c) => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
     </div>
   );
 }
@@ -244,7 +237,7 @@ React preserves the ref object across renders.
 
 Store an interval ID:
 
-```jsx
+```js
 function Timer() {
   const timerRef = useRef(null);
 
@@ -301,7 +294,7 @@ function useUsers() {
         setError(null);
 
         const response = await fetch("/api/users", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -330,7 +323,7 @@ function useUsers() {
   return {
     users,
     loading,
-    error
+    error,
   };
 }
 ```
@@ -408,7 +401,7 @@ If you need shared server data, consider a shared data-fetching/cache solution s
 
 Consider:
 
-```jsx
+```js
 function useCounter() {
   const [count, setCount] = useState(0);
 
@@ -422,11 +415,7 @@ function useCounter() {
 function App() {
   const { count, increment } = useCounter();
 
-  return (
-    <button onClick={increment}>
-      {count}
-    </button>
-  );
+  return <button onClick={increment}>{count}</button>;
 }
 ```
 
@@ -436,7 +425,7 @@ It calls its built-in Hooks as part of the calling component's render.
 
 Conceptually, React sees:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
@@ -460,7 +449,7 @@ This is why the Rules of Hooks apply to custom Hooks too.
 
 Incorrect:
 
-```jsx
+```js
 function Dashboard({ isLoggedIn }) {
   if (isLoggedIn) {
     const [user, setUser] = useState(null);
@@ -472,7 +461,7 @@ function Dashboard({ isLoggedIn }) {
 
 Correct:
 
-```jsx
+```js
 function Dashboard({ isLoggedIn }) {
   const [user, setUser] = useState(null);
 
@@ -510,7 +499,7 @@ In production, also handle request cancellation or stale responses.
 
 Incorrect:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -546,7 +535,7 @@ Correct:
 ```js
 setUser((previous) => ({
   ...previous,
-  name: "Rahul"
+  name: "Rahul",
 }));
 ```
 
@@ -610,7 +599,7 @@ useEffect(() => {
     try {
       const response = await fetch(
         `/api/transactions?search=${encodeURIComponent(search)}`,
-        { signal: controller.signal }
+        { signal: controller.signal },
       );
 
       if (!response.ok) {
@@ -641,7 +630,7 @@ Abort the previous request when the search value changes. For APIs or asynchrono
 
 ```js
 const TransactionTable = React.memo(function TransactionTable({
-  transactions
+  transactions,
 }) {
   return (
     <table>
@@ -685,21 +674,27 @@ Use `useDeferredValue` or `useTransition` when expensive rendering needs lower p
 1. **Component starts rendering**
 
    React identifies the Fiber currently being rendered.
+
 2. **Hooks execute in order**
 
    React accesses the corresponding Hook records.
+
 3. **State is read**
 
    `useState` returns the state snapshot for this render.
+
 4. **Updates are scheduled**
 
    Setters enqueue updates and request rendering.
+
 5. **React processes updates**
 
    React calculates the next state using the update queues.
+
 6. **New render occurs**
 
    Components execute again and receive updated values.
+
 7. **Commit phase**
 
    React applies the required UI changes and runs relevant commit-related work.
@@ -829,4 +824,3 @@ A DOM element
 **Correct**
 
 useCallback caches a function reference while its dependencies remain equal.
-

@@ -4,16 +4,16 @@ When 300ms elapses between a user click and the network request leaving the brow
 
 ### 1. Browser & Input Delays (0–300ms)
 
-* **Legacy Mobile 300ms Click Delay:** If the viewport meta tag (`<meta name="viewport" content="width=device-width">`) or CSS `touch-action: manipulation` is missing on mobile browsers, the browser waits 300ms after a `touchstart`/`touchend` to verify whether the user is performing a double-tap to zoom before firing the `click` event.
-* **Input Delay (Long Tasks on Main Thread):** The user clicked while the browser’s single JavaScript thread was occupied with a Long Task (>50ms)—such as parsing a bundle, processing a large analytics queue, or executing a heavy `setTimeout`/`requestAnimationFrame` callback. The click event sits idle in the browser's OS/event queue until the main thread frees up.
+- **Legacy Mobile 300ms Click Delay:** If the viewport meta tag (`<meta name="viewport" content="width=device-width">`) or CSS `touch-action: manipulation` is missing on mobile browsers, the browser waits 300ms after a `touchstart`/`touchend` to verify whether the user is performing a double-tap to zoom before firing the `click` event.
+- **Input Delay (Long Tasks on Main Thread):** The user clicked while the browser’s single JavaScript thread was occupied with a Long Task (>50ms)—such as parsing a bundle, processing a large analytics queue, or executing a heavy `setTimeout`/`requestAnimationFrame` callback. The click event sits idle in the browser's OS/event queue until the main thread frees up.
 
 ---
 
 ### 2. React / Framework Scheduling & Hydration (50–200ms)
 
-* **Unfinished Hydration:** If using Server-Side Rendering (SSR), the HTML/DOM is visible, but the JavaScript bundle is still executing hydration. Clicking during this window buffers the event until React finishes attaching event listeners.
-* **Concurrent Mode & Transitions:** If the click handler or state change is wrapped inside `startTransition` or `useDeferredValue`, React intentionally yields execution to the main thread, batching or deprioritizing the update behind existing UI renders.
-* **Event Propagation & Synthetic Delegation:** In React 17+, events delegate to the root container (`#root`). The event must bubble through the entire DOM hierarchy before the synthetic event invokes your handler.
+- **Unfinished Hydration:** If using Server-Side Rendering (SSR), the HTML/DOM is visible, but the JavaScript bundle is still executing hydration. Clicking during this window buffers the event until React finishes attaching event listeners.
+- **Concurrent Mode & Transitions:** If the click handler or state change is wrapped inside `startTransition` or `useDeferredValue`, React intentionally yields execution to the main thread, batching or deprioritizing the update behind existing UI renders.
+- **Event Propagation & Synthetic Delegation:** In React 17+, events delegate to the root container (`#root`). The event must bubble through the entire DOM hierarchy before the synthetic event invokes your handler.
 
 ---
 
@@ -21,27 +21,27 @@ When 300ms elapses between a user click and the network request leaving the brow
 
 Before calling `fetch()` or `axios()`, synchronous work in the handler blocks network dispatch:
 
-* **Heavy Synchronous Form Validation:** Running deep schema validation (e.g., synchronous Zod/Yup parsing of massive object models or complex Regex matching).
-* **Synchronous Storage Access:** Reading/writing to `localStorage` or `sessionStorage` blocks the main thread synchronously.
-* **Dynamic Import Resolution:** If the network service or utility is loaded dynamically (`const { api } = await import('./api')`), the browser must fetch, parse, and evaluate the JS chunk before executing the network call.
-* **Redux / State Reducers:** Triggering an immediate dispatch (`dispatch({ type: 'BUTTON_CLICKED' })`) forces React/Redux to synchronously re-evaluate reducers and recalculate selectors before continuing down the handler.
+- **Heavy Synchronous Form Validation:** Running deep schema validation (e.g., synchronous Zod/Yup parsing of massive object models or complex Regex matching).
+- **Synchronous Storage Access:** Reading/writing to `localStorage` or `sessionStorage` blocks the main thread synchronously.
+- **Dynamic Import Resolution:** If the network service or utility is loaded dynamically (`const { api } = await import('./api')`), the browser must fetch, parse, and evaluate the JS chunk before executing the network call.
+- **Redux / State Reducers:** Triggering an immediate dispatch (`dispatch({ type: 'BUTTON_CLICKED' })`) forces React/Redux to synchronously re-evaluate reducers and recalculate selectors before continuing down the handler.
 
 ---
 
 ### 4. Asynchronous Queuing & Interceptor Delays (20–100ms)
 
-* **Axios / Fetch Request Interceptors:**
-* Waiting on an asynchronous token verification, reading from IndexedDB, or awaiting an in-flight `getFreshToken()` promise before dispatching the request.
-* Resolving a CSRF token handshake or awaiting an encryption step (e.g., WebCrypto payload signing).
+- **Axios / Fetch Request Interceptors:**
+- Waiting on an asynchronous token verification, reading from IndexedDB, or awaiting an in-flight `getFreshToken()` promise before dispatching the request.
+- Resolving a CSRF token handshake or awaiting an encryption step (e.g., WebCrypto payload signing).
 
-* **Request Debouncing / Throttling:** The handler might be wrapped in an intentional or accidental debounce timer (e.g., `lodash.debounce` set to `300ms`).
+- **Request Debouncing / Throttling:** The handler might be wrapped in an intentional or accidental debounce timer (e.g., `lodash.debounce` set to `300ms`).
 
 ---
 
 ### 5. Service Worker Interception (10–50ms)
 
-* **Service Worker Startup / Wake-up:** If the request is intercepted by a Service Worker (`self.addEventListener('fetch', ...)`), an idle worker must cold-start before handling the event.
-* **Service Worker Logic:** The Service Worker may be evaluating local cache lookups (`caches.match()`) or querying IndexedDB queues before delegating to `fetch(event.request)`.
+- **Service Worker Startup / Wake-up:** If the request is intercepted by a Service Worker (`self.addEventListener('fetch', ...)`), an idle worker must cold-start before handling the event.
+- **Service Worker Logic:** The Service Worker may be evaluating local cache lookups (`caches.match()`) or querying IndexedDB queues before delegating to `fetch(event.request)`.
 
 ---
 
@@ -51,9 +51,9 @@ Before calling `fetch()` or `axios()`, synchronous work in the handler blocks ne
 2. Start recording and click the button.
 3. Inspect the **Main Thread Flame Chart**:
 
-* **Interaction (INP) Track:** Measures the duration between hardware input and handler execution.
-* **Yellow Tasks:** Look for Long Tasks blocking the event loop.
-* **Bottom-Up Tab:** Group by *Function* to identify synchronous scripts executing before `fetch`/`XMLHttpRequest`.
+- **Interaction (INP) Track:** Measures the duration between hardware input and handler execution.
+- **Yellow Tasks:** Look for Long Tasks blocking the event loop.
+- **Bottom-Up Tab:** Group by _Function_ to identify synchronous scripts executing before `fetch`/`XMLHttpRequest`.
 
 1. Inspect the **Network Tab**: Check the **Timing Breakdown**—if "Queueing" or "Stalled" is high, the browser was waiting for a free TCP connection or main-thread initialization.
 
@@ -70,18 +70,23 @@ A simplified timeline:
 1. **User clicks button**
 
    Hardware input arrives in the browser.
+
 2. **Browser processes input**
 
    The main thread must become available to process the event.
+
 3. **React event handler executes**
 
    React invokes the registered click handler.
+
 4. **Synchronous JavaScript executes**
 
    Validation, calculations, storage access and other work.
+
 5. **Async prerequisites resolve**
 
    Token refresh, interceptors, dynamic imports or debouncing.
+
 6. **fetch() or Axios dispatches request**
 
    Network request begins
@@ -117,10 +122,7 @@ Modern browsers generally remove the historical double-tap delay when appropriat
 For example:
 
 ```html
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1"
-/>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 ```
 
 You should not assume every 300 ms delay on mobile is caused by double-tap detection.
@@ -145,10 +147,10 @@ However, the exact behavior depends on the framework and hydration strategy. Som
 
 Investigate:
 
-* JavaScript bundle loading.
-* Hydration duration.
-* Whether the relevant component is hydrated.
-* Whether the click handler has become interactive.
+- JavaScript bundle loading.
+- Hydration duration.
+- Whether the relevant component is hydrated.
+- Whether the click handler has become interactive.
 
 ### **startTransition**
 
@@ -188,10 +190,7 @@ async function handleSubmit() {
 
   validateLargeForm();
 
-  console.log(
-    "Validation took:",
-    performance.now() - start
-  );
+  console.log("Validation took:", performance.now() - start);
 
   const response = await fetch("/api/submit");
 
@@ -201,11 +200,11 @@ async function handleSubmit() {
 
 Other possible causes:
 
-* Expensive JSON serialization.
-* Large synchronous validation.
-* Complex regular expressions.
-* Synchronous calculations.
-* Synchronous localStorage operations.
+- Expensive JSON serialization.
+- Large synchronous validation.
+- Complex regular expressions.
+- Synchronous calculations.
+- Synchronous localStorage operations.
 
 One correction: Redux dispatch normally does not wait for React to finish rendering before continuing. Reducers and synchronous middleware execute during dispatch, but a subsequent React render is not automatically a prerequisite for calling `fetch()`.
 
@@ -229,11 +228,11 @@ If `getFreshToken()` takes 250 ms, the API request waits 250 ms before dispatch.
 
 Other examples:
 
-* Refreshing an expired access token.
-* Reading credentials from IndexedDB.
-* Encryption or signing.
-* Waiting for a CSRF token.
-* Multiple sequential request interceptors.
+- Refreshing an expired access token.
+- Reading credentials from IndexedDB.
+- Encryption or signing.
+- Waiting for a CSRF token.
+- Multiple sequential request interceptors.
 
 **Senior-level tip:** Inspect every `await` between the button click and the actual HTTP request.
 
@@ -251,7 +250,7 @@ If the API call hasn't even been invoked, investigate the click handler and its 
 
 Consider this implementation:
 
-```jsx
+```js
 function SubmitButton() {
   const handleSubmit = async () => {
     const token = await getFreshToken();
@@ -268,11 +267,7 @@ function SubmitButton() {
     });
   };
 
-  return (
-    <button onClick={handleSubmit}>
-      Submit
-    </button>
-  );
+  return <button onClick={handleSubmit}>Submit</button>;
 }
 ```
 
@@ -303,25 +298,16 @@ async function handleSubmit() {
   const tokenStart = performance.now();
   const token = await getFreshToken();
 
-  console.log(
-    "Token retrieval:",
-    performance.now() - tokenStart
-  );
+  console.log("Token retrieval:", performance.now() - tokenStart);
 
   const validationStart = performance.now();
   const payload = validateAndPreparePayload();
 
-  console.log(
-    "Validation:",
-    performance.now() - validationStart
-  );
+  console.log("Validation:", performance.now() - validationStart);
 
   const requestStart = performance.now();
 
-  console.log(
-    "Time before fetch:",
-    requestStart - clickTime
-  );
+  console.log("Time before fetch:", requestStart - clickTime);
 
   const response = await fetch("/api/submit", {
     method: "POST",
@@ -359,9 +345,9 @@ Use these tools:
 
 One important distinction:
 
-* **Input delay:** Time from input arrival until event processing begins.
-* **Processing duration:** Time spent executing event handlers.
-* **Presentation delay:** Time from handler completion until the next visual presentation.
+- **Input delay:** Time from input arrival until event processing begins.
+- **Processing duration:** Time spent executing event handlers.
+- **Presentation delay:** Time from handler completion until the next visual presentation.
 
 These are also important parts of understanding Interaction to Next Paint (INP).
 

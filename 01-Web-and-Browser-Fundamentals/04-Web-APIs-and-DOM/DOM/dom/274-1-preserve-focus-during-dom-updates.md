@@ -18,11 +18,10 @@ Modal Opens
 Move Focus Into Modal
 ```
 
-```jsx
+```js
 useEffect(() => {
   firstInputRef.current.focus();
 }, []);
 ```
 
 ---
-

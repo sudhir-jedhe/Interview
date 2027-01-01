@@ -4,38 +4,28 @@ One of the most important WCAG requirements.
 
 ## Auto Focus First Control
 
-```jsx
-const playButtonRef =
-  useRef(null);
+```js
+const playButtonRef = useRef(null);
 
 useEffect(() => {
-
-  playButtonRef.current
-    ?.focus();
-
+  playButtonRef.current?.focus();
 }, []);
 ```
 
-```jsx
-<button ref={playButtonRef}>
-  Play
-</button>
+```js
+<button ref={playButtonRef}>Play</button>
 ```
 
-***
+---
 
 ## Focus After Loading Video
 
-```jsx
-const progressRef =
-  useRef();
+```js
+const progressRef = useRef();
 
 function handleVideoLoaded() {
-
-  progressRef.current
-    ?.focus();
+  progressRef.current?.focus();
 }
 ```
 
-***
-
+---

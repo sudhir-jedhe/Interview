@@ -4,30 +4,30 @@ This component features task addition, completion toggling, deletion, filtering 
 
 ### `TodoList.jsx`
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 export default function TodoList() {
   // 1. Initialize state from localStorage if available
   const [todos, setTodos] = useState(() => {
-    const savedTodos = localStorage.getItem('react_todos');
+    const savedTodos = localStorage.getItem("react_todos");
     if (savedTodos) {
       try {
         return JSON.parse(savedTodos);
       } catch (e) {
-        console.error('Failed to parse todos from localStorage', e);
+        console.error("Failed to parse todos from localStorage", e);
         return [];
       }
     }
     return [];
   });
 
-  const [input, setInput] = useState('');
-  const [filter, setFilter] = useState('all'); // 'all' | 'active' | 'completed'
+  const [input, setInput] = useState("");
+  const [filter, setFilter] = useState("all"); // 'all' | 'active' | 'completed'
 
   // 2. Synchronize state changes to localStorage
   useEffect(() => {
-    localStorage.setItem('react_todos', JSON.stringify(todos));
+    localStorage.setItem("react_todos", JSON.stringify(todos));
   }, [todos]);
 
   // Handler: Add Task
@@ -42,15 +42,15 @@ export default function TodoList() {
     };
 
     setTodos([newTodo, ...todos]);
-    setInput('');
+    setInput("");
   };
 
   // Handler: Toggle Completion
   const toggleTodo = (id) => {
     setTodos(
       todos.map((todo) =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
+      ),
     );
   };
 
@@ -61,8 +61,8 @@ export default function TodoList() {
 
   // Filtered Todos computation
   const filteredTodos = todos.filter((todo) => {
-    if (filter === 'active') return !todo.completed;
-    if (filter === 'completed') return todo.completed;
+    if (filter === "active") return !todo.completed;
+    if (filter === "completed") return todo.completed;
     return true; // 'all'
   });
 
@@ -70,7 +70,9 @@ export default function TodoList() {
 
   return (
     <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg border border-gray-100 font-sans">
-      <h1 className="text-2xl font-bold text-gray-800 mb-6 text-center">My Tasks</h1>
+      <h1 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+        My Tasks
+      </h1>
 
       {/* Input Form */}
       <form onSubmit={handleAddTodo} className="flex gap-2 mb-6">
@@ -91,14 +93,14 @@ export default function TodoList() {
 
       {/* Filter Tabs */}
       <div className="flex justify-center gap-2 mb-4 bg-gray-50 p-1 rounded-lg">
-        {['all', 'active', 'completed'].map((tab) => (
+        {["all", "active", "completed"].map((tab) => (
           <button
             key={tab}
             onClick={() => setFilter(tab)}
             className={`capitalize px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
               filter === tab
-                ? 'bg-white text-blue-600 shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
+                ? "bg-white text-blue-600 shadow-sm"
+                : "text-gray-600 hover:text-gray-900"
             }`}
           >
             {tab}
@@ -109,7 +111,9 @@ export default function TodoList() {
       {/* Task List */}
       <ul className="space-y-2 mb-4 max-h-60 overflow-y-auto pr-1">
         {filteredTodos.length === 0 ? (
-          <p className="text-center text-gray-400 py-6 text-sm">No tasks found.</p>
+          <p className="text-center text-gray-400 py-6 text-sm">
+            No tasks found.
+          </p>
         ) : (
           filteredTodos.map((todo) => (
             <li
@@ -125,7 +129,9 @@ export default function TodoList() {
                 />
                 <span
                   className={`text-sm truncate ${
-                    todo.completed ? 'line-through text-gray-400' : 'text-gray-700'
+                    todo.completed
+                      ? "line-through text-gray-400"
+                      : "text-gray-700"
                   }`}
                 >
                   {todo.text}
@@ -157,7 +163,6 @@ export default function TodoList() {
     </div>
   );
 }
-
 ```
 
 ---

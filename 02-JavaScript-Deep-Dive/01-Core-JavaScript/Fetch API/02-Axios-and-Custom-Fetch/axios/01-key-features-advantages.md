@@ -6,12 +6,12 @@
 
 ## 1. Key Features & Advantages
 
-* **Automatic JSON Data Transformation:** Parses incoming JSON responses into JavaScript objects automatically (`response.data`).
-* **HTTP Error Handling:** Rejects the promise automatically for non-2xx status codes (like 404, 401, or 500).
-* **Interceptors:** Intercept and modify requests or responses before they are handled (`.then` / `.catch`).
-* **Built-in Progress Tracking:** Easily monitor real-time upload and download progress (`onUploadProgress` and `onDownloadProgress`).
-* **Request Cancellation:** Abort in-flight requests using `AbortController`.
-* **Cross-Environment:** Uses `XMLHttpRequest` or `fetch` in the browser and native `http` modules in Node.js under the hood.
+- **Automatic JSON Data Transformation:** Parses incoming JSON responses into JavaScript objects automatically (`response.data`).
+- **HTTP Error Handling:** Rejects the promise automatically for non-2xx status codes (like 404, 401, or 500).
+- **Interceptors:** Intercept and modify requests or responses before they are handled (`.then` / `.catch`).
+- **Built-in Progress Tracking:** Easily monitor real-time upload and download progress (`onUploadProgress` and `onDownloadProgress`).
+- **Request Cancellation:** Abort in-flight requests using `AbortController`.
+- **Cross-Environment:** Uses `XMLHttpRequest` or `fetch` in the browser and native `http` modules in Node.js under the hood.
 
 ---
 
@@ -46,7 +46,6 @@ async function fetchUser() {
     }
   }
 }
-
 ```
 
 ### Making a `POST` Request
@@ -55,19 +54,22 @@ async function fetchUser() {
 async function createUser() {
   try {
     const payload = { name: "Alice", role: "Developer" };
-    
-    const response = await axios.post("https://api.example.com/users", payload, {
-      headers: {
-        "Authorization": "Bearer YOUR_TOKEN"
-      }
-    });
+
+    const response = await axios.post(
+      "https://api.example.com/users",
+      payload,
+      {
+        headers: {
+          Authorization: "Bearer YOUR_TOKEN",
+        },
+      },
+    );
 
     console.log("User created:", response.data);
   } catch (error) {
     console.error("Error creating user:", error);
   }
 }
-
 ```
 
 ---
@@ -85,15 +87,14 @@ const apiClient = axios.create({
   timeout: 5000, // 5 seconds timeout
   headers: {
     "Content-Type": "application/json",
-    "Accept": "application/json"
-  }
+    Accept: "application/json",
+  },
 });
 
 export default apiClient;
 
 // Usage in other files:
 // apiClient.get('/products'); // Requests https://api.example.com/v1/products
-
 ```
 
 ---
@@ -114,7 +115,7 @@ apiClient.interceptors.request.use(
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // 2. Response Interceptor (e.g. Global Error Handling / Refresh Token)
@@ -126,9 +127,8 @@ apiClient.interceptors.response.use(
       window.location.href = "/login";
     }
     return Promise.reject(error);
-  }
+  },
 );
-
 ```
 
 ---
@@ -140,18 +140,18 @@ Cancel pending requests when components unmount or search input changes using st
 ```javascript
 const controller = new AbortController();
 
-axios.get("/api/search?q=js", {
-  signal: controller.signal
-})
-.catch((error) => {
-  if (axios.isCancel(error)) {
-    console.log("Request was successfully cancelled.");
-  }
-});
+axios
+  .get("/api/search?q=js", {
+    signal: controller.signal,
+  })
+  .catch((error) => {
+    if (axios.isCancel(error)) {
+      console.log("Request was successfully cancelled.");
+    }
+  });
 
 // Cancel the request dynamically
 controller.abort();
-
 ```
 
 ---
@@ -186,7 +186,7 @@ import axios from "axios";
 async function fetchFastData() {
   try {
     const response = await axios.get("https://api.example.com/data", {
-      timeout: 3000 // Timeout after 3000 ms (3 seconds)
+      timeout: 3000, // Timeout after 3000 ms (3 seconds)
     });
     console.log("Data received:", response.data);
   } catch (error) {
@@ -198,7 +198,6 @@ async function fetchFastData() {
     }
   }
 }
-
 ```
 
 ### B. Global or Instance Timeout
@@ -208,12 +207,11 @@ Specify a default timeout when creating a reusable Axios instance:
 ```javascript
 const apiClient = axios.create({
   baseURL: "https://api.example.com",
-  timeout: 5000 // Default 5-second timeout for ALL requests using this instance
+  timeout: 5000, // Default 5-second timeout for ALL requests using this instance
 });
 
 // Inherits the 5000ms timeout
 apiClient.get("/users");
-
 ```
 
 ---
@@ -235,7 +233,7 @@ const controller = new AbortController();
 async function getData() {
   try {
     const response = await axios.get("https://api.example.com/long-task", {
-      signal: controller.signal // Link signal to request
+      signal: controller.signal, // Link signal to request
     });
     console.log(response.data);
   } catch (error) {
@@ -255,7 +253,6 @@ getData();
 document.querySelector("#cancelBtn").addEventListener("click", () => {
   controller.abort(); // Triggers cancellation
 });
-
 ```
 
 ---
@@ -279,9 +276,12 @@ async function handleSearchInput(searchTerm) {
   currentSearchController = new AbortController();
 
   try {
-    const response = await axios.get(`/api/search?q=${encodeURIComponent(searchTerm)}`, {
-      signal: currentSearchController.signal
-    });
+    const response = await axios.get(
+      `/api/search?q=${encodeURIComponent(searchTerm)}`,
+      {
+        signal: currentSearchController.signal,
+      },
+    );
 
     console.log("Search results:", response.data);
   } catch (error) {
@@ -294,14 +294,13 @@ async function handleSearchInput(searchTerm) {
     currentSearchController = null;
   }
 }
-
 ```
 
 ### Pattern 2: Component Cleanup in React (`useEffect`)
 
 In frontend frameworks like React, cancel active API calls when a component unmounts to avoid state updates on unmounted nodes:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -315,7 +314,7 @@ function UserProfile({ userId }) {
       try {
         const response = await axios.get(`/api/users/${userId}`, {
           signal: controller.signal,
-          timeout: 5000 // Combine timeout + cancellation signal
+          timeout: 5000, // Combine timeout + cancellation signal
         });
         setUser(response.data);
       } catch (error) {
@@ -335,7 +334,6 @@ function UserProfile({ userId }) {
 
   return <div>{user ? user.name : "Loading..."}</div>;
 }
-
 ```
 
 ---
@@ -364,7 +362,7 @@ Implementing JWT access token refresh logic using **Axios Interceptors** ensures
  2.│◄── 401 Unauthorized ───────│ (Token Expired)
    │                            │
    │ [Response Interceptor Triggered]
-   │ 
+   │
  3.│── POST /refresh ──────────►│ (Sends Refresh Token)
    │                            │
  4.│◄── New Access Token ───────│
@@ -377,8 +375,8 @@ Implementing JWT access token refresh logic using **Axios Interceptors** ensures
 
 ### Critical Edge Cases to Handle
 
-* **Multiple Concurrent Requests:** If 3 API calls fail with `401` at the exact same moment, you must issue **only ONE refresh request**, queuing the other two until the new token arrives.
-* **Infinite Loops:** If the `/refresh` endpoint itself returns `401` (e.g., refresh token is revoked or expired), stop retrying immediately and log the user out.
+- **Multiple Concurrent Requests:** If 3 API calls fail with `401` at the exact same moment, you must issue **only ONE refresh request**, queuing the other two until the new token arrives.
+- **Infinite Loops:** If the `/refresh` endpoint itself returns `401` (e.g., refresh token is revoked or expired), stop retrying immediately and log the user out.
 
 ---
 
@@ -394,8 +392,8 @@ import axios from "axios";
 const apiClient = axios.create({
   baseURL: "https://api.example.com/v1",
   headers: {
-    "Content-Type": "application/json"
-  }
+    "Content-Type": "application/json",
+  },
 });
 
 // State variables to prevent duplicate refresh requests
@@ -426,7 +424,7 @@ apiClient.interceptors.request.use(
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // ==========================================
@@ -439,7 +437,6 @@ apiClient.interceptors.response.use(
 
     // Check if error is 401 Unauthorized AND request hasn't been retried yet
     if (error.response?.status === 401 && !originalRequest._retry) {
-      
       // Prevent infinite loop if the refresh endpoint itself returns 401
       if (originalRequest.url.includes("/auth/refresh")) {
         handleLogout();
@@ -466,11 +463,15 @@ apiClient.interceptors.response.use(
         const refreshToken = localStorage.getItem("refresh_token");
 
         // Request a new access token
-        const response = await axios.post("https://api.example.com/v1/auth/refresh", {
-          refreshToken: refreshToken
-        });
+        const response = await axios.post(
+          "https://api.example.com/v1/auth/refresh",
+          {
+            refreshToken: refreshToken,
+          },
+        );
 
-        const { accessToken: newAccessToken, refreshToken: newRefreshToken } = response.data;
+        const { accessToken: newAccessToken, refreshToken: newRefreshToken } =
+          response.data;
 
         // Save new tokens
         localStorage.setItem("access_token", newAccessToken);
@@ -479,7 +480,8 @@ apiClient.interceptors.response.use(
         }
 
         // Update default auth header
-        apiClient.defaults.headers.common["Authorization"] = `Bearer ${newAccessToken}`;
+        apiClient.defaults.headers.common["Authorization"] =
+          `Bearer ${newAccessToken}`;
         originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
 
         // Resolve all queued requests waiting for the new token
@@ -487,20 +489,18 @@ apiClient.interceptors.response.use(
 
         // Retry the original failed request
         return apiClient(originalRequest);
-
       } catch (refreshError) {
         // Refresh token failed or expired -> force logout
         processQueue(refreshError, null);
         handleLogout();
         return Promise.reject(refreshError);
-
       } finally {
         isRefreshing = false;
       }
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 // Helper function to handle full session logout
@@ -511,7 +511,6 @@ function handleLogout() {
 }
 
 export default apiClient;
-
 ```
 
 ---
@@ -545,14 +544,13 @@ async function fetchDashboardData() {
     const [userRes, postsRes, statsRes] = await Promise.all([
       axios.get("https://api.example.com/user/profile"),
       axios.get("https://api.example.com/user/posts"),
-      axios.get("https://api.example.com/analytics/stats")
+      axios.get("https://api.example.com/analytics/stats"),
     ]);
 
     // 2. Destructure individual response payloads
     console.log("User Profile:", userRes.data);
     console.log("User Posts:", postsRes.data);
     console.log("Analytics Stats:", statsRes.data);
-
   } catch (error) {
     // Note: Promise.all fails fast! If ANY request fails, execution jumps here.
     console.error("One or more requests failed:", error.message);
@@ -560,7 +558,6 @@ async function fetchDashboardData() {
 }
 
 fetchDashboardData();
-
 ```
 
 ---
@@ -578,7 +575,7 @@ async function fetchDataResiliently() {
   const requests = [
     axios.get("https://api.example.com/users"),
     axios.get("https://api.example.com/broken-endpoint"), // Will fail
-    axios.get("https://api.example.com/settings")
+    axios.get("https://api.example.com/settings"),
   ];
 
   // Executes all requests and waits for ALL of them to complete or fail
@@ -594,7 +591,6 @@ async function fetchDataResiliently() {
 }
 
 fetchDataResiliently();
-
 ```
 
 ---
@@ -607,19 +603,21 @@ In older codebases, you may see `axios.all()` paired with `axios.spread()`. `axi
 import axios from "axios";
 
 function fetchLegacyWay() {
-  axios.all([
-    axios.get("https://api.example.com/users"),
-    axios.get("https://api.example.com/posts")
-  ])
-  .then(axios.spread((usersRes, postsRes) => {
-    console.log("Users:", usersRes.data);
-    console.log("Posts:", postsRes.data);
-  }))
-  .catch((error) => {
-    console.error("Error fetching data:", error);
-  });
+  axios
+    .all([
+      axios.get("https://api.example.com/users"),
+      axios.get("https://api.example.com/posts"),
+    ])
+    .then(
+      axios.spread((usersRes, postsRes) => {
+        console.log("Users:", usersRes.data);
+        console.log("Posts:", postsRes.data);
+      }),
+    )
+    .catch((error) => {
+      console.error("Error fetching data:", error);
+    });
 }
-
 ```
 
 > **Note:** While still supported for backward compatibility, `axios.all()` and `axios.spread()` are considered legacy patterns. Prefer native `Promise.all()` or `Promise.allSettled()`.
@@ -637,7 +635,7 @@ async function fetchMultipleUsers(userIds) {
   try {
     // 1. Map IDs to an array of Axios GET promises
     const requestPromises = userIds.map((id) =>
-      axios.get(`https://api.example.com/users/${id}`)
+      axios.get(`https://api.example.com/users/${id}`),
     );
 
     // 2. Resolve all promises concurrently
@@ -646,7 +644,6 @@ async function fetchMultipleUsers(userIds) {
     // 3. Extract data array from responses
     const usersData = responses.map((res) => res.data);
     console.log("Fetched users:", usersData);
-
   } catch (error) {
     console.error("Error fetching user array:", error);
   }
@@ -654,7 +651,6 @@ async function fetchMultipleUsers(userIds) {
 
 // Example usage:
 fetchMultipleUsers([101, 102, 103, 104]);
-
 ```
 
 ---
@@ -676,14 +672,14 @@ Axios treats **any HTTP status code in the $2xx$ range** (from `200` up to `299`
 ### 2. Which status codes cause Axios to reject the Promise?
 
 Any status code **outside the $2xx$ range** (such as $3xx$ redirects, $4xx$ client errors, and $5xx$ server errors) will cause Axios to reject the Promise and jump to the `.catch()` block.
-*(Note: You can customize this behavior using the `validateStatus` config option if you want Axios to treat specific status codes like $304$ or $401$ as successes).*
+_(Note: You can customize this behavior using the `validateStatus` config option if you want Axios to treat specific status codes like $304$ or $401$ as successes)._
 
 ### 3. How does Axios decide whether to execute `.then()` or .catch()?
 
 Axios looks at the HTTP status code returned by the server:
 
-* If the status code falls within the successful range ($2xx$), Axios resolves the promise, triggering the **`.then()`** block.
-* If the status code falls outside that range (or if a network error occurs like a timeout or DNS failure), Axios rejects the promise, triggering the **`.catch()`** block.
+- If the status code falls within the successful range ($2xx$), Axios resolves the promise, triggering the **`.then()`** block.
+- If the status code falls outside that range (or if a network error occurs like a timeout or DNS failure), Axios rejects the promise, triggering the **`.catch()`** block.
 
 ### 4. Does the browser return an AxiosResponse object?
 

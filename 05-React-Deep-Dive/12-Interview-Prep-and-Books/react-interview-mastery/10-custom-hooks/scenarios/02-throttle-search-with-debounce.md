@@ -4,7 +4,7 @@ You're building a live search feature. Currently, every keystroke in the search 
 
 **Approach:** Introduce a `useDebounce` hook between the raw input state and the value that actually drives the fetch, so requests only fire after the user pauses typing:
 
-```jsx
+```js
 function useDebounce(value, delay = 300) {
   const [debounced, setDebounced] = useState(value);
   useEffect(() => {
@@ -15,10 +15,10 @@ function useDebounce(value, delay = 300) {
 }
 
 function SearchPage() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const debouncedQuery = useDebounce(query, 300);
   const { data: results, loading } = useFetch(
-    debouncedQuery ? `/api/search?q=${debouncedQuery}` : null
+    debouncedQuery ? `/api/search?q=${debouncedQuery}` : null,
   );
 
   return (

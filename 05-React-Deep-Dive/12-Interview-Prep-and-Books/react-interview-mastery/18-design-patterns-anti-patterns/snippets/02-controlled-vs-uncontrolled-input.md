@@ -1,6 +1,6 @@
 # Controlled Input vs. Uncontrolled Input with a Ref
 
-```jsx
+```js
 function ControlledInput() {
   const [value, setValue] = useState("");
   return <input value={value} onChange={(e) => setValue(e.target.value)} />;

@@ -2,7 +2,7 @@
 
 This is a very common JavaScript interview question.
 
-***
+---
 
 # Simple Definition
 
@@ -17,7 +17,7 @@ greet("Sudhir");
 ### Parameter
 
 ```javascript
-name
+name;
 ```
 
 The variable declared in the function definition.
@@ -25,12 +25,12 @@ The variable declared in the function definition.
 ### Argument
 
 ```javascript
-"Sudhir"
+"Sudhir";
 ```
 
 The actual value passed to the function call.
 
-***
+---
 
 # Visual Representation
 
@@ -45,16 +45,16 @@ add(10, 20);
 ### Parameters
 
 ```javascript
-a, b
+(a, b);
 ```
 
 ### Arguments
 
 ```javascript
-10, 20
+(10, 20);
 ```
 
-***
+---
 
 # Interview One-Liner
 
@@ -63,7 +63,7 @@ Parameters are placeholders in the function definition.
 Arguments are actual values supplied during the function call.
 ```
 
-***
+---
 
 # Example 1: Single Parameter
 
@@ -80,54 +80,44 @@ welcome("Sudhir");
 | Parameter | name     |
 | Argument  | "Sudhir" |
 
-***
+---
 
 # Example 2: Multiple Parameters
 
 ```javascript
-function createEmployee(
-  name,
-  role,
-  salary
-) {
+function createEmployee(name, role, salary) {
   return {
     name,
     role,
-    salary
+    salary,
   };
 }
 
-createEmployee(
-  "Sudhir",
-  "Project Lead",
-  100000
-);
+createEmployee("Sudhir", "Project Lead", 100000);
 ```
 
 ### Parameters
 
 ```javascript
-name
-role
-salary
+name;
+role;
+salary;
 ```
 
 ### Arguments
 
 ```javascript
-"Sudhir"
-"Project Lead"
-100000
+"Sudhir";
+"Project Lead";
+100000;
 ```
 
-***
+---
 
 # Default Parameters
 
 ```javascript
-function greet(
-  name = "Guest"
-) {
+function greet(name = "Guest") {
   return name;
 }
 
@@ -137,7 +127,7 @@ greet();
 ### Parameter
 
 ```javascript
-name = "Guest"
+name = "Guest";
 ```
 
 ### Argument
@@ -149,10 +139,10 @@ No argument passed
 Output:
 
 ```javascript
-Guest
+Guest;
 ```
 
-***
+---
 
 # Rest Parameters
 
@@ -160,11 +150,7 @@ Collect multiple arguments.
 
 ```javascript
 function sum(...numbers) {
-  return numbers.reduce(
-    (total, num) =>
-      total + num,
-    0
-  );
+  return numbers.reduce((total, num) => total + num, 0);
 }
 
 sum(1, 2, 3, 4, 5);
@@ -179,10 +165,10 @@ sum(1, 2, 3, 4, 5);
 ### Arguments
 
 ```javascript
-1, 2, 3, 4, 5
+(1, 2, 3, 4, 5);
 ```
 
-***
+---
 
 # Arguments Object
 
@@ -214,52 +200,39 @@ function show(...args) {
 }
 ```
 
-***
+---
 
 # React Props Example
 
-```jsx
-function Button({
-  text,
-  variant
-}) {
-  return (
-    <button>
-      {text}
-    </button>
-  );
+```js
+function Button({ text, variant }) {
+  return <button>{text}</button>;
 }
 
-<Button
-  text="Save"
-  variant="primary"
-/>
+<Button text="Save" variant="primary" />;
 ```
 
 ### Parameters
 
 ```javascript
-text
-variant
+text;
+variant;
 ```
 
 ### Arguments
 
 ```javascript
-"Save"
-"primary"
+"Save";
+"primary";
 ```
 
-***
+---
 
 # Custom Hook Example
 
-```jsx
-function useCounter(
-  initialValue = 0
-) {
-  const [count, setCount] =
-    useState(initialValue);
+```js
+function useCounter(initialValue = 0) {
+  const [count, setCount] = useState(initialValue);
 
   return count;
 }
@@ -270,24 +243,22 @@ useCounter(10);
 ### Parameter
 
 ```javascript
-initialValue
+initialValue;
 ```
 
 ### Argument
 
 ```javascript
-10
+10;
 ```
 
-***
+---
 
 # Interview Tricky Question
 
 ```javascript
 function test(a, b) {
-  console.log(
-    arguments.length
-  );
+  console.log(arguments.length);
 }
 
 test(1, 2, 3, 4);
@@ -296,7 +267,7 @@ test(1, 2, 3, 4);
 Output:
 
 ```javascript
-4
+4;
 ```
 
 ### Why?
@@ -304,18 +275,18 @@ Output:
 Parameters:
 
 ```javascript
-a, b
+(a, b);
 ```
 
 Arguments:
 
 ```javascript
-1, 2, 3, 4
+(1, 2, 3, 4);
 ```
 
 JavaScript allows more arguments than parameters.
 
-***
+---
 
 # Too Few Arguments
 
@@ -331,17 +302,17 @@ test(10);
 Output:
 
 ```javascript
-10
-undefined
+10;
+undefined;
 ```
 
 Missing arguments become:
 
 ```javascript
-undefined
+undefined;
 ```
 
-***
+---
 
 # Memory Trick
 
@@ -357,12 +328,12 @@ Think:
 Parameter = Placeholder
 ```
 
-***
+---
 
 ### Argument = Value
 
 ```javascript
-add(10, 20)
+add(10, 20);
 ```
 
 Think:
@@ -371,7 +342,7 @@ Think:
 Argument = Actual Value
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -392,21 +363,21 @@ add(10, 20);
 Parameters:
 
 ```javascript
-a, b
+(a, b);
 ```
 
 Arguments:
 
 ```javascript
-10, 20
+(10, 20);
 ```
 
 Modern JavaScript commonly uses:
 
-* Default Parameters (`name = "Guest"`)
-* Rest Parameters (`...args`)
-* Destructured Parameters (`{ name, age }`)
-* Function Arguments (values passed at runtime)
+- Default Parameters (`name = "Guest"`)
+- Rest Parameters (`...args`)
+- Destructured Parameters (`{ name, age }`)
+- Function Arguments (values passed at runtime)
 
 These concepts are fundamental to React props, custom hooks, API utilities, and reusable component design.
 
@@ -414,7 +385,7 @@ These concepts are fundamental to React props, custom hooks, API utilities, and 
 
 This is one of the most common JavaScript interview questions.
 
-***
+---
 
 # 1. `arguments` Object (Old Way)
 
@@ -438,7 +409,7 @@ Output:
 }
 ```
 
-***
+---
 
 ## Access Arguments
 
@@ -454,11 +425,11 @@ show(100, 200);
 Output:
 
 ```javascript
-100
-200
+100;
+200;
 ```
 
-***
+---
 
 ## Count Arguments
 
@@ -473,10 +444,10 @@ show(1, 2, 3, 4);
 Output:
 
 ```javascript
-4
+4;
 ```
 
-***
+---
 
 # Problems with `arguments`
 
@@ -484,32 +455,31 @@ Output:
 
 ```javascript
 function show() {
-  arguments.map(x => x);
+  arguments.map((x) => x);
 }
 ```
 
 Output:
 
 ```javascript
-TypeError
+TypeError;
 ```
 
 Because:
 
 ```javascript
-arguments
+arguments;
 ```
 
 is array-like, not an actual array.
 
-***
+---
 
 ## Conversion Required
 
 ```javascript
 function show() {
-  const arr =
-    Array.from(arguments);
+  const arr = Array.from(arguments);
 
   console.log(arr);
 }
@@ -517,7 +487,7 @@ function show() {
 show(1, 2, 3);
 ```
 
-***
+---
 
 # 2. Rest Parameters (`...args`) - Modern Way
 
@@ -532,18 +502,16 @@ show(10, 20, 30);
 Output:
 
 ```javascript
-[10, 20, 30]
+[10, 20, 30];
 ```
 
-***
+---
 
 ## Rest Parameter is an Actual Array
 
 ```javascript
 function show(...args) {
-  console.log(
-    args.map(x => x * 2)
-  );
+  console.log(args.map((x) => x * 2));
 }
 
 show(1, 2, 3);
@@ -552,116 +520,79 @@ show(1, 2, 3);
 Output:
 
 ```javascript
-[2, 4, 6]
+[2, 4, 6];
 ```
 
-***
+---
 
 # Sum Example
 
 ```javascript
 function sum(...numbers) {
-  return numbers.reduce(
-    (total, num) =>
-      total + num,
-    0
-  );
+  return numbers.reduce((total, num) => total + num, 0);
 }
 
-console.log(
-  sum(1, 2, 3, 4, 5)
-);
+console.log(sum(1, 2, 3, 4, 5));
 ```
 
 Output:
 
 ```javascript
-15
+15;
 ```
 
-***
+---
 
 # Rest with Normal Parameters
 
 ```javascript
-function test(
-  name,
-  age,
-  ...skills
-) {
+function test(name, age, ...skills) {
   console.log(name);
   console.log(age);
   console.log(skills);
 }
 
-test(
-  "Sudhir",
-  35,
-  "React",
-  "Node",
-  "TypeScript"
-);
+test("Sudhir", 35, "React", "Node", "TypeScript");
 ```
 
 Output:
 
 ```javascript
-Sudhir
+Sudhir;
 
-35
-
-[
-  "React",
-  "Node",
-  "TypeScript"
-]
+(35)[("React", "Node", "TypeScript")];
 ```
 
-***
+---
 
 # React Example
 
 ## Custom Hook
 
-```jsx
+```js
 function useLogger(...messages) {
   console.log(messages);
 }
 
-useLogger(
-  "API Started",
-  "Loading Users"
-);
+useLogger("API Started", "Loading Users");
 ```
 
 Output:
 
 ```javascript
-[
-  "API Started",
-  "Loading Users"
-]
+["API Started", "Loading Users"];
 ```
 
-***
+---
 
 # API Utility Example
 
 ```javascript
-function createURL(
-  endpoint,
-  ...params
-) {
+function createURL(endpoint, ...params) {
   return `${endpoint}/${params.join("/")}`;
 }
 
-console.log(
-  createURL(
-    "/users",
-    100,
-    "details"
-  )
-);
+console.log(createURL("/users", 100, "details"));
 ```
 
 Output:
@@ -670,7 +601,7 @@ Output:
 /users/100/details
 ```
 
-***
+---
 
 # Interview Question
 
@@ -685,19 +616,17 @@ const show = () => {
 Output:
 
 ```javascript
-ReferenceError
+ReferenceError;
 ```
 
 Arrow functions don't have their own `arguments`.
 
-***
+---
 
 > **Solution:**
 
 ```javascript
-const show = (
-  ...args
-) => {
+const show = (...args) => {
   console.log(args);
 };
 
@@ -707,54 +636,44 @@ show(1, 2, 3);
 Output:
 
 ```javascript
-[1, 2, 3]
+[1, 2, 3];
 ```
 
-***
+---
 
 # Interview Comparison
 
 | Feature                 | arguments | ...args |
 | ----------------------- | --------- | ------- |
-| Array-like              | ✅         | ❌       |
-| Real Array              | ❌         | ✅       |
-| map()                   | ❌         | ✅       |
-| reduce()                | ❌         | ✅       |
-| Works in Arrow Function | ❌         | ✅       |
-| ES6 Modern              | ❌         | ✅       |
-| Recommended Today       | ❌         | ✅       |
+| Array-like              | ✅        | ❌      |
+| Real Array              | ❌        | ✅      |
+| map()                   | ❌        | ✅      |
+| reduce()                | ❌        | ✅      |
+| Works in Arrow Function | ❌        | ✅      |
+| ES6 Modern              | ❌        | ✅      |
+| Recommended Today       | ❌        | ✅      |
 
-***
+---
 
 # Tricky Interview Questions
 
 ## Q1
 
 ```javascript
-function test(
-  a,
-  b,
-  ...rest
-) {
+function test(a, b, ...rest) {
   console.log(rest);
 }
 
-test(
-  1,
-  2,
-  3,
-  4,
-  5
-);
+test(1, 2, 3, 4, 5);
 ```
 
 Output:
 
 ```javascript
-[3, 4, 5]
+[3, 4, 5];
 ```
 
-***
+---
 
 ## Q2
 
@@ -769,10 +688,10 @@ test();
 Output:
 
 ```javascript
-0
+0;
 ```
 
-***
+---
 
 ## Q3
 
@@ -781,22 +700,16 @@ function test(...args) {
   return Math.max(...args);
 }
 
-console.log(
-  test(
-    10,
-    20,
-    30
-  )
-);
+console.log(test(10, 20, 30));
 ```
 
 Output:
 
 ```javascript
-30
+30;
 ```
 
-***
+---
 
 # Rest vs Spread (Very Common Interview Question)
 
@@ -811,41 +724,34 @@ function sum(...nums) {}
 Input:
 
 ```javascript
-1,2,3
+(1, 2, 3);
 ```
 
 Output:
 
 ```javascript
-[1,2,3]
+[1, 2, 3];
 ```
 
-***
+---
 
 ## Spread (`...` in Calls)
 
 Expands values.
 
 ```javascript
-const nums =
-  [1, 2, 3];
+const nums = [1, 2, 3];
 
-console.log(
-  Math.max(...nums)
-);
+console.log(Math.max(...nums));
 ```
 
 Output:
 
 ```javascript
-Math.max(
-  1,
-  2,
-  3
-);
+Math.max(1, 2, 3);
 ```
 
-***
+---
 
 # Senior Interview Answer
 
@@ -876,7 +782,7 @@ In modern applications, always prefer:
 over:
 
 ```javascript
-arguments
+arguments;
 ```
 
 unless you're maintaining legacy code.
@@ -885,7 +791,7 @@ unless you're maintaining legacy code.
 
 This is a very common **JavaScript + React interview question**.
 
-***
+---
 
 # Example 1: `arguments` Object
 
@@ -917,7 +823,7 @@ Output:
 
 ❌ Cannot use `map()`, `filter()`, `reduce()` directly
 
-***
+---
 
 # Example 2: Rest Parameters
 
@@ -932,7 +838,7 @@ sum(10, 20, 30);
 Output:
 
 ```javascript
-[10, 20, 30]
+[10, 20, 30];
 ```
 
 ### Characteristics
@@ -942,17 +848,17 @@ Output:
 ✅ Supports:
 
 ```javascript
-map()
-filter()
-reduce()
-forEach()
+map();
+filter();
+reduce();
+forEach();
 ```
 
 ✅ Modern ES6 syntax
 
 ✅ Works with arrow functions
 
-***
+---
 
 # Example 3: Sum Numbers
 
@@ -975,19 +881,16 @@ console.log(sum(1, 2, 3, 4));
 Output:
 
 ```javascript
-10
+10;
 ```
 
-***
+---
 
 ## Using Rest Parameters
 
 ```javascript
 function sum(...numbers) {
-  return numbers.reduce(
-    (total, num) => total + num,
-    0
-  );
+  return numbers.reduce((total, num) => total + num, 0);
 }
 
 console.log(sum(1, 2, 3, 4));
@@ -996,12 +899,12 @@ console.log(sum(1, 2, 3, 4));
 Output:
 
 ```javascript
-10
+10;
 ```
 
 Cleaner ✅
 
-***
+---
 
 # Example 4: Filtering Values
 
@@ -1011,23 +914,19 @@ Cleaner ✅
 function getEven() {
   const arr = Array.from(arguments);
 
-  return arr.filter(
-    num => num % 2 === 0
-  );
+  return arr.filter((num) => num % 2 === 0);
 }
 
 console.log(getEven(1, 2, 3, 4));
 ```
 
-***
+---
 
 ## Rest Parameter
 
 ```javascript
 function getEven(...nums) {
-  return nums.filter(
-    num => num % 2 === 0
-  );
+  return nums.filter((num) => num % 2 === 0);
 }
 
 console.log(getEven(1, 2, 3, 4));
@@ -1036,10 +935,10 @@ console.log(getEven(1, 2, 3, 4));
 Output:
 
 ```javascript
-[2, 4]
+[2, 4];
 ```
 
-***
+---
 
 # Arrow Functions & `arguments` Limitation
 
@@ -1056,7 +955,7 @@ test(1, 2, 3);
 Output:
 
 ```javascript
-ReferenceError
+ReferenceError;
 ```
 
 Why?
@@ -1071,7 +970,7 @@ super
 
 They inherit from the parent scope.
 
-***
+---
 
 ## ✅ Use Rest Parameters
 
@@ -1086,10 +985,10 @@ test(1, 2, 3);
 Output:
 
 ```javascript
-[1, 2, 3]
+[1, 2, 3];
 ```
 
-***
+---
 
 # Tricky Interview Question
 
@@ -1119,22 +1018,22 @@ Why?
 Arrow function inherits:
 
 ```javascript
-arguments
+arguments;
 ```
 
 from:
 
 ```javascript
-outer()
+outer();
 ```
 
-***
+---
 
 # React Hook Examples Using Rest Parameters
 
 ## 1. Logger Hook
 
-```jsx
+```js
 function useLogger(...messages) {
   React.useEffect(() => {
     console.log(messages);
@@ -1142,51 +1041,36 @@ function useLogger(...messages) {
 }
 
 function App() {
-  useLogger(
-    "API Started",
-    "Fetching Users"
-  );
+  useLogger("API Started", "Fetching Users");
 
   return <div>Hello</div>;
 }
 ```
 
-***
+---
 
 ## 2. Event Tracking Hook
 
-```jsx
+```js
 function useAnalytics(...events) {
   React.useEffect(() => {
-    events.forEach(event =>
-      console.log(
-        "Tracking:",
-        event
-      )
-    );
+    events.forEach((event) => console.log("Tracking:", event));
   }, [events]);
 }
 ```
 
 Usage:
 
-```jsx
-useAnalytics(
-  "page-view",
-  "search",
-  "login"
-);
+```js
+useAnalytics("page-view", "search", "login");
 ```
 
-***
+---
 
 ## 3. API Helper Hook
 
-```jsx
-function useFetch(
-  url,
-  ...dependencies
-) {
+```js
+function useFetch(url, ...dependencies) {
   React.useEffect(() => {
     fetch(url);
   }, dependencies);
@@ -1195,16 +1079,11 @@ function useFetch(
 
 Usage:
 
-```jsx
-useFetch(
-  "/api/users",
-  page,
-  sortBy,
-  filters
-);
+```js
+useFetch("/api/users", page, sortBy, filters);
 ```
 
-***
+---
 
 # Interview Tips for React
 
@@ -1222,7 +1101,7 @@ function handler() {
 }
 ```
 
-***
+---
 
 ## ✅ Useful for Callbacks
 
@@ -1232,7 +1111,7 @@ const handleClick = (...args) => {
 };
 ```
 
-***
+---
 
 ## ✅ Useful in Custom Hooks
 
@@ -1240,7 +1119,7 @@ const handleClick = (...args) => {
 function useTracker(...events) {}
 ```
 
-***
+---
 
 ## ✅ Combine with Destructuring
 
@@ -1256,24 +1135,23 @@ add(1, 2, 3, 4);
 Output:
 
 ```javascript
-1
-[2, 3, 4]
+(1)[(2, 3, 4)];
 ```
 
-***
+---
 
 # Interview Comparison Table
 
 | Feature                        | `arguments` | `...args` |
 | ------------------------------ | ----------- | --------- |
-| Available in regular functions | ✅           | ✅         |
-| Available in arrow functions   | ❌           | ✅         |
-| Real Array                     | ❌           | ✅         |
-| Supports map/filter/reduce     | ❌           | ✅         |
-| ES6 Modern Syntax              | ❌           | ✅         |
-| Recommended Today              | ❌           | ✅         |
+| Available in regular functions | ✅          | ✅        |
+| Available in arrow functions   | ❌          | ✅        |
+| Real Array                     | ❌          | ✅        |
+| Supports map/filter/reduce     | ❌          | ✅        |
+| ES6 Modern Syntax              | ❌          | ✅        |
+| Recommended Today              | ❌          | ✅        |
 
-***
+---
 
 # Senior Interview Answer
 

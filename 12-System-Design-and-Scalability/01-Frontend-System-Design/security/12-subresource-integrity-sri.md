@@ -38,19 +38,19 @@ SRI requires two attributes on `<script>` and `<link>` tags:
 
 ```html
 <!-- JavaScript Script Import with SRI -->
-<script 
-  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
-  integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" 
-  crossorigin="anonymous">
-</script>
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+  crossorigin="anonymous"
+></script>
 
 <!-- CSS Stylesheet Import with SRI -->
-<link 
-  rel="stylesheet" 
-  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
-  integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" 
-  crossorigin="anonymous">
-
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+  crossorigin="anonymous"
+/>
 ```
 
 ---
@@ -92,21 +92,20 @@ npm install -D webpack-subresource-integrity
 
 ```javascript
 // webpack.config.js
-const { SubresourceIntegrityPlugin } = require('webpack-subresource-integrity');
+const { SubresourceIntegrityPlugin } = require("webpack-subresource-integrity");
 
 module.exports = {
   output: {
-    filename: '[name].[contenthash].js',
-    crossOriginLoading: 'anonymous', // Required for SRI
+    filename: "[name].[contenthash].js",
+    crossOriginLoading: "anonymous", // Required for SRI
   },
   plugins: [
     new SubresourceIntegrityPlugin({
-      hashFuncNames: ['sha384'],
-      enabled: process.env.NODE_ENV === 'production',
+      hashFuncNames: ["sha384"],
+      enabled: process.env.NODE_ENV === "production",
     }),
   ],
 };
-
 ```
 
 #### Vite Integration (`vite-plugin-sri`)
@@ -118,15 +117,14 @@ npm install -D vite-plugin-sri
 
 ```typescript
 // vite.config.ts
-import { defineConfig } from 'vite';
-import sri from 'vite-plugin-sri';
+import { defineConfig } from "vite";
+import sri from "vite-plugin-sri";
 
 export default defineConfig({
   plugins: [
     sri(), // Automatically injects integrity hashes into HTML output during build
   ],
 });
-
 ```
 
 ---
@@ -166,22 +164,22 @@ By combining **Strict Script Policies** (Nonce/Hash-based execution) with **Subr
 Here is a complete, strict CSP response header designed for modern front-end architectures (Next.js, React, Remix, SPA):
 
 ```http
-Content-Security-Policy: 
-  default-src 'self'; 
-  script-src 'self' 'nonce-rAnd0mN0nc3V4lu3' 'strict-dynamic'; 
-  style-src 'self' 'nonce-rAnd0mN0nc3V4lu3' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; 
-  img-src 'self' data: blob: https://images.yourdomain.com; 
-  font-src 'self' data:; 
-  connect-src 'self' https://api.yourdomain.com wss://ws.yourdomain.com; 
-  frame-ancestors 'none'; 
-  object-src 'none'; 
-  base-uri 'self'; 
-  form-action 'self'; 
-  require-sri-for script style; 
-  require-trusted-types-for 'script'; 
-  trusted-types default appPolicy; 
-  upgrade-insecure-requests; 
-  block-all-mixed-content; 
+Content-Security-Policy:
+  default-src 'self';
+  script-src 'self' 'nonce-rAnd0mN0nc3V4lu3' 'strict-dynamic';
+  style-src 'self' 'nonce-rAnd0mN0nc3V4lu3' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=';
+  img-src 'self' data: blob: https://images.yourdomain.com;
+  font-src 'self' data:;
+  connect-src 'self' https://api.yourdomain.com wss://ws.yourdomain.com;
+  frame-ancestors 'none';
+  object-src 'none';
+  base-uri 'self';
+  form-action 'self';
+  require-sri-for script style;
+  require-trusted-types-for 'script';
+  trusted-types default appPolicy;
+  upgrade-insecure-requests;
+  block-all-mixed-content;
   report-uri /api/v1/csp-reports;
 
 ```
@@ -200,7 +198,7 @@ Content-Security-Policy:
 | **`object-src`**                | `'none'`                              | Disables legacy browser plugins (Flash, Java Applets).                                                                                                                                                                                        |
 | **`require-sri-for`**           | `script style`                        | **Enforces Subresource Integrity.** Refuses to load external `<script>` or `<link>` tags unless they include a valid `integrity="sha384-..."` attribute.                                                                                      |
 | **`require-trusted-types-for`** | `'script'`                            | Locks down DOM XSS sinks (`innerHTML`, `script.src`). Requires string values to pass through an approved policy before DOM assignment.                                                                                                        |
-| **`upgrade-insecure-requests`** | *(Flag)*                              | Automatically converts all plain `http://` asset requests to encrypted `https://` before sending.                                                                                                                                             |
+| **`upgrade-insecure-requests`** | _(Flag)_                              | Automatically converts all plain `http://` asset requests to encrypted `https://` before sending.                                                                                                                                             |
 
 ---
 
@@ -212,13 +210,13 @@ In Server-Side Rendered (SSR) frameworks, a **unique, cryptographically secure r
 
 ```typescript
 // middleware.ts
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
   // 1. Generate a unique cryptographic nonce per request (Base64 encoded string)
-  const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
-  
+  const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
+
   // 2. Build the strict CSP policy string
   const cspHeader = `
     default-src 'self';
@@ -233,12 +231,14 @@ export function middleware(request: NextRequest) {
     form-action 'self';
     require-sri-for script style;
     upgrade-insecure-requests;
-  `.replace(/\s{2,}/g, ' ').trim();
+  `
+    .replace(/\s{2,}/g, " ")
+    .trim();
 
   // 3. Clone request headers and pass nonce down to render context
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set('x-nonce', nonce);
-  requestHeaders.set('Content-Security-Policy', cspHeader);
+  requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("Content-Security-Policy", cspHeader);
 
   // 4. Create response and set Content-Security-Policy header
   const response = NextResponse.next({
@@ -247,24 +247,23 @@ export function middleware(request: NextRequest) {
     },
   });
 
-  response.headers.set('Content-Security-Policy', cspHeader);
+  response.headers.set("Content-Security-Policy", cspHeader);
   return response;
 }
 
 export const config = {
   matcher: [
     // Match all request paths except static files, images, and favicon
-    '/((?!_next/static|_next/image|favicon.ico).*)',
+    "/((?!_next/static|_next/image|favicon.ico).*)",
   ],
 };
-
 ```
 
 ---
 
 ### B. Consuming Nonce in Root Layout Component (`app/layout.tsx`)
 
-```tsx
+```js
 // app/layout.tsx
 import { headers } from 'next/headers';
 import Script from 'next/script';
@@ -344,18 +343,18 @@ Setting up a CSP report handler catches breaking policy violations or active XSS
 
 ```typescript
 // pages/api/v1/csp-reports.ts
-import type { NextApiRequest, NextApiResponse } from 'next';
+import type { NextApiRequest, NextApiResponse } from "next";
 
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method === 'POST') {
-    const report = req.body['csp-report'] || req.body;
+  if (req.method === "POST") {
+    const report = req.body["csp-report"] || req.body;
 
-    console.warn('[CSP Violation Detected]:', {
-      documentUri: report['document-uri'],
-      blockedUri: report['blocked-uri'],
-      violatedDirective: report['violated-directive'],
-      originalPolicy: report['original-policy'],
-      sample: report['script-sample'],
+    console.warn("[CSP Violation Detected]:", {
+      documentUri: report["document-uri"],
+      blockedUri: report["blocked-uri"],
+      violatedDirective: report["violated-directive"],
+      originalPolicy: report["original-policy"],
+      sample: report["script-sample"],
     });
 
     // Forward telemetry alert to Sentry, Datadog, or Slack alerting webhook
@@ -366,7 +365,6 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 
   return res.status(405).end();
 }
-
 ```
 
 ---
@@ -423,65 +421,77 @@ This pattern listens to the `onerror` event of the CDN tag. If the CDN fails (du
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>SRI Fallback System Design</title>
-</head>
-<body>
-  <div id="app">System Initializing...</div>
+  <head>
+    <meta charset="UTF-8" />
+    <title>SRI Fallback System Design</title>
+  </head>
+  <body>
+    <div id="app">System Initializing...</div>
 
-  <!-- Primary CDN Script with SRI Hash & Fallback Trigger -->
-  <script 
-    src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"
-    integrity="sha384-2WO33L/vB/L2Y2m3/SBy7tE0b/4kS6d4IInKjU989a3r3o2aQ4r7J130s9/4K3L"
-    crossorigin="anonymous"
-    onerror="loadLocalFallback('/static/vendor/lodash.min.js', 'lodashFallback')"
-    onload="window.isLodashLoaded = true">
-  </script>
+    <!-- Primary CDN Script with SRI Hash & Fallback Trigger -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"
+      integrity="sha384-2WO33L/vB/L2Y2m3/SBy7tE0b/4kS6d4IInKjU989a3r3o2aQ4r7J130s9/4K3L"
+      crossorigin="anonymous"
+      onerror="loadLocalFallback('/static/vendor/lodash.min.js', 'lodashFallback')"
+      onload="window.isLodashLoaded = true"
+    ></script>
 
-  <!-- Fallback Execution Script -->
-  <script>
-    function loadLocalFallback(fallbackUrl, scriptId) {
-      console.warn('[CDN Failure]: SRI hash check failed or CDN is down. Loading local fallback:', fallbackUrl);
+    <!-- Fallback Execution Script -->
+    <script>
+      function loadLocalFallback(fallbackUrl, scriptId) {
+        console.warn(
+          "[CDN Failure]: SRI hash check failed or CDN is down. Loading local fallback:",
+          fallbackUrl,
+        );
 
-      // Prevent duplicate fallback injections
-      if (document.getElementById(scriptId)) return;
+        // Prevent duplicate fallback injections
+        if (document.getElementById(scriptId)) return;
 
-      const fallbackScript = document.createElement('script');
-      fallbackScript.id = scriptId;
-      fallbackScript.src = fallbackUrl;
+        const fallbackScript = document.createElement("script");
+        fallbackScript.id = scriptId;
+        fallbackScript.src = fallbackUrl;
 
-      fallbackScript.onload = function() {
-        console.log('[Fallback Successful]: Loaded script from local origin:', fallbackUrl);
-        // Dispatch custom event to resume app startup if needed
-        window.dispatchEvent(new CustomEvent('vendor:loaded'));
-      };
+        fallbackScript.onload = function () {
+          console.log(
+            "[Fallback Successful]: Loaded script from local origin:",
+            fallbackUrl,
+          );
+          // Dispatch custom event to resume app startup if needed
+          window.dispatchEvent(new CustomEvent("vendor:loaded"));
+        };
 
-      fallbackScript.onerror = function() {
-        console.error('[Critical Error]: Both CDN and local fallback failed to load.');
-      };
+        fallbackScript.onerror = function () {
+          console.error(
+            "[Critical Error]: Both CDN and local fallback failed to load.",
+          );
+        };
 
-      document.head.appendChild(fallbackScript);
-    }
-  </script>
-
-  <!-- Application Entry Point -->
-  <script>
-    // Ensure dependency exists before initializing app logic
-    function initializeApp() {
-      if (typeof _ !== 'undefined') {
-        console.log('App running successfully using Lodash version:', _.VERSION);
-      } else {
-        // Retry or wait for fallback load event
-        window.addEventListener('vendor:loaded', initializeApp, { once: true });
+        document.head.appendChild(fallbackScript);
       }
-    }
+    </script>
 
-    initializeApp();
-  </script>
-</body>
+    <!-- Application Entry Point -->
+    <script>
+      // Ensure dependency exists before initializing app logic
+      function initializeApp() {
+        if (typeof _ !== "undefined") {
+          console.log(
+            "App running successfully using Lodash version:",
+            _.VERSION,
+          );
+        } else {
+          // Retry or wait for fallback load event
+          window.addEventListener("vendor:loaded", initializeApp, {
+            once: true,
+          });
+        }
+      }
+
+      initializeApp();
+    </script>
+  </body>
 </html>
-
 ```
 
 ---
@@ -501,26 +511,39 @@ interface ResourceConfig {
   timeoutMs?: number;
 }
 
-export function loadScriptWithSriFallback(config: ResourceConfig): Promise<void> {
-  const { cdnUrl, fallbackUrl, integrity, globalCheck, timeoutMs = 5000 } = config;
+export function loadScriptWithSriFallback(
+  config: ResourceConfig,
+): Promise<void> {
+  const {
+    cdnUrl,
+    fallbackUrl,
+    integrity,
+    globalCheck,
+    timeoutMs = 5000,
+  } = config;
 
   return new Promise((resolve, reject) => {
     // 1. Check if resource is already present on global window scope
-    if (globalCheck && (window as unknown as Record<string, unknown>)[globalCheck]) {
+    if (
+      globalCheck &&
+      (window as unknown as Record<string, unknown>)[globalCheck]
+    ) {
       return resolve();
     }
 
-    const cdnScript = document.createElement('script');
+    const cdnScript = document.createElement("script");
     cdnScript.src = cdnUrl;
     cdnScript.integrity = integrity;
-    cdnScript.crossOrigin = 'anonymous';
+    cdnScript.crossOrigin = "anonymous";
 
     let isResolved = false;
 
     // Timeout safety net in case network hangs without triggering onerror
     const timeoutTimer = setTimeout(() => {
       if (!isResolved) {
-        console.warn(`[SRI Timeout]: CDN load timed out after ${timeoutMs}ms. Initiating fallback.`);
+        console.warn(
+          `[SRI Timeout]: CDN load timed out after ${timeoutMs}ms. Initiating fallback.`,
+        );
         cleanupAndLoadFallback();
       }
     }, timeoutMs);
@@ -531,12 +554,16 @@ export function loadScriptWithSriFallback(config: ResourceConfig): Promise<void>
       cdnScript.remove(); // Remove failed script tag from DOM
 
       // Inject Local Fallback
-      const fallbackScript = document.createElement('script');
+      const fallbackScript = document.createElement("script");
       fallbackScript.src = fallbackUrl;
 
       fallbackScript.onload = () => resolve();
       fallbackScript.onerror = () =>
-        reject(new Error(`[Critical Failure]: Failed to load fallback script from ${fallbackUrl}`));
+        reject(
+          new Error(
+            `[Critical Failure]: Failed to load fallback script from ${fallbackUrl}`,
+          ),
+        );
 
       document.head.appendChild(fallbackScript);
     };
@@ -546,8 +573,13 @@ export function loadScriptWithSriFallback(config: ResourceConfig): Promise<void>
       clearTimeout(timeoutTimer);
 
       // Verify global variable exists if check string was provided
-      if (globalCheck && !(window as unknown as Record<string, unknown>)[globalCheck]) {
-        console.warn(`[SRI Validation Warning]: CDN loaded but window.${globalCheck} is undefined.`);
+      if (
+        globalCheck &&
+        !(window as unknown as Record<string, unknown>)[globalCheck]
+      ) {
+        console.warn(
+          `[SRI Validation Warning]: CDN loaded but window.${globalCheck} is undefined.`,
+        );
         cleanupAndLoadFallback();
       } else {
         isResolved = true;
@@ -563,33 +595,33 @@ export function loadScriptWithSriFallback(config: ResourceConfig): Promise<void>
     document.head.appendChild(cdnScript);
   });
 }
-
 ```
 
 ### Usage Example
 
 ```typescript
 // src/index.ts
-import { loadScriptWithSriFallback } from './utils/sriLoader';
+import { loadScriptWithSriFallback } from "./utils/sriLoader";
 
 async function bootstrapApp() {
   try {
     // Load Bootstrap JS with SRI hash and local fallback
     await loadScriptWithSriFallback({
-      cdnUrl: 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js',
-      fallbackUrl: '/static/vendor/bootstrap.bundle.min.js',
-      integrity: 'sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz',
-      globalCheck: 'bootstrap',
+      cdnUrl:
+        "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js",
+      fallbackUrl: "/static/vendor/bootstrap.bundle.min.js",
+      integrity:
+        "sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz",
+      globalCheck: "bootstrap",
     });
 
-    console.log('App bootstrapped securely with verified dependencies.');
+    console.log("App bootstrapped securely with verified dependencies.");
   } catch (error) {
-    console.error('Application failed to initialize:', error);
+    console.error("Application failed to initialize:", error);
   }
 }
 
 bootstrapApp();
-
 ```
 
 ---
@@ -600,40 +632,39 @@ CSS stylesheets do not expose a JavaScript global variable, but you can detect S
 
 ```html
 <!-- Primary CDN Stylesheet -->
-<link 
+<link
   id="bootstrap-css"
-  rel="stylesheet" 
-  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
-  integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" 
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
   crossorigin="anonymous"
   onerror="loadCssFallback('/static/vendor/bootstrap.min.css')"
 />
 
 <script>
   function loadCssFallback(fallbackCssUrl) {
-    console.warn('[CSS SRI Fail]: Loading local CSS fallback:', fallbackCssUrl);
-    
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
+    console.warn("[CSS SRI Fail]: Loading local CSS fallback:", fallbackCssUrl);
+
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
     link.href = fallbackCssUrl;
     document.head.appendChild(link);
   }
 
   // Double-Check CSS application via DOM Element computed style
-  window.addEventListener('DOMContentLoaded', function() {
-    const testEl = document.createElement('div');
-    testEl.className = 'navigation-test-element d-none'; // Bootstrap class
+  window.addEventListener("DOMContentLoaded", function () {
+    const testEl = document.createElement("div");
+    testEl.className = "navigation-test-element d-none"; // Bootstrap class
     document.body.appendChild(testEl);
 
-    const isLoaded = window.getComputedStyle(testEl).display === 'none';
+    const isLoaded = window.getComputedStyle(testEl).display === "none";
     document.body.removeChild(testEl);
 
     if (!isLoaded) {
-      loadCssFallback('/static/vendor/bootstrap.min.css');
+      loadCssFallback("/static/vendor/bootstrap.min.css");
     }
   });
 </script>
-
 ```
 
 ---

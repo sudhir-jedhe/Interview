@@ -20,7 +20,7 @@ Click 3 → open  (2 stays open)
 
 Controlled by:
 
-```jsx
+```js
 allowMultiple={true}
 ```
 
@@ -39,4 +39,3 @@ allowMultiple={true}
 ✅ Focus visible
 
 ---
-

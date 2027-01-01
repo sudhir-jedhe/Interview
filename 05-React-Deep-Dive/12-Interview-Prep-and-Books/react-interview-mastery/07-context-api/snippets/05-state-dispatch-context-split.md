@@ -1,6 +1,6 @@
 # Snippet: Splitting state and dispatch contexts
 
-```jsx
+```js
 // Dispatch is stable, so splitting it out avoids extra re-renders for
 // components that only need to dispatch and never read state.
 const CountStateContext = createContext();
@@ -8,9 +8,12 @@ const CountDispatchContext = createContext();
 
 function countReducer(state, action) {
   switch (action.type) {
-    case 'increment': return state + 1;
-    case 'decrement': return state - 1;
-    default: return state;
+    case "increment":
+      return state + 1;
+    case "decrement":
+      return state - 1;
+    default:
+      return state;
   }
 }
 
@@ -34,8 +37,8 @@ function CountButtons() {
   const dispatch = useContext(CountDispatchContext); // never causes CountDisplay to re-render
   return (
     <>
-      <button onClick={() => dispatch({ type: 'increment' })}>+</button>
-      <button onClick={() => dispatch({ type: 'decrement' })}>-</button>
+      <button onClick={() => dispatch({ type: "increment" })}>+</button>
+      <button onClick={() => dispatch({ type: "decrement" })}>-</button>
     </>
   );
 }

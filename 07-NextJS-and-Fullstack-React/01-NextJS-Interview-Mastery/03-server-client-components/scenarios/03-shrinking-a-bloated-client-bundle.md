@@ -4,7 +4,7 @@ Your documentation site's article page (`/docs/[slug]`) renders long-form techni
 
 **Approach:** Almost all of that 900KB is unnecessary client-side weight. The syntax highlighter, markdown parser, and TOC generator don't need any client-side interactivity at all — they take content in and produce static markup out. Only the "Copy code" button's click behavior genuinely requires the browser.
 
-```tsx
+```js
 // app/docs/[slug]/page.tsx — Server Component, does all the heavy lifting server-side
 import { renderMarkdown } from '@/lib/markdown' // heavy, now server-only
 import { generateToc } from '@/lib/toc'
@@ -24,7 +24,7 @@ export default async function DocsArticle({ params }: { params: { slug: string }
 }
 ```
 
-```tsx
+```js
 // app/docs/[slug]/CodeBlock.tsx — the ONLY Client Component, tiny
 'use client'
 export function CopyButton({ code }: { code: string }) {
@@ -38,4 +38,4 @@ export function CopyButton({ code }: { code: string }) {
 
 For code blocks specifically, the approach is to render the highlighted `<pre><code>` markup server-side (as part of the main HTML), and attach just a small `CopyButton` Client Component next to each block, passing the raw code string as a (serializable) prop — the syntax highlighting output itself never needs to be regenerated or touched client-side.
 
-The bundle-size win here is substantial: the markdown parser and syntax highlighter are often hundreds of KB combined, and none of that code needs to exist in the browser once you remove the blanket `"use client"`. Post-fix, the client bundle for this page should shrink to roughly the size of `CopyButton` plus Next.js's baseline navigation runtime — likely under 10KB of page-specific JS instead of 900KB. The broader lesson to bring back to the team: `"use client"` should be justified component-by-component, not applied at the top of a page as a reflex whenever *any* part of it needs interactivity.
+The bundle-size win here is substantial: the markdown parser and syntax highlighter are often hundreds of KB combined, and none of that code needs to exist in the browser once you remove the blanket `"use client"`. Post-fix, the client bundle for this page should shrink to roughly the size of `CopyButton` plus Next.js's baseline navigation runtime — likely under 10KB of page-specific JS instead of 900KB. The broader lesson to bring back to the team: `"use client"` should be justified component-by-component, not applied at the top of a page as a reflex whenever _any_ part of it needs interactivity.

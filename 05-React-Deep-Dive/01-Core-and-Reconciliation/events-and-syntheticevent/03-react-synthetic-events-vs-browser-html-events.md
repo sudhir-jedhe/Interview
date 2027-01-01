@@ -8,7 +8,7 @@ React uses a **camelCase** syntax for event names, unlike the lowercase event na
 
 - **React Syntax**: Events are written in camelCase, and you provide a reference to the event handler function.
 
-  ```jsx
+  ```js
   <button onClick={handleClick}>Click Me</button>
   ```
 
@@ -32,12 +32,12 @@ React uses **synthetic events**, which are a cross-browser wrapper around the na
 
 Example:
 
-```jsx
+```js
 function handleClick(event) {
   console.log(event); // Synthetic event
 }
 
-<button onClick={handleClick}>Click Me</button>
+<button onClick={handleClick}>Click Me</button>;
 ```
 
 #### **Browser HTML Events**
@@ -52,9 +52,9 @@ Example:
 <button onclick="handleClick(event)">Click Me</button>
 
 <script>
-function handleClick(event) {
-  console.log(event); // Native DOM event
-}
+  function handleClick(event) {
+    console.log(event); // Native DOM event
+  }
 </script>
 ```
 
@@ -68,10 +68,10 @@ In React, you **bind event handlers** directly to JSX elements using **props**, 
 
 Example:
 
-```jsx
+```js
 class MyComponent extends React.Component {
   handleClick = () => {
-    console.log('Button clicked');
+    console.log("Button clicked");
   };
 
   render() {
@@ -89,8 +89,8 @@ Example:
 ```html
 <button id="myButton">Click Me</button>
 <script>
-  document.getElementById('myButton').addEventListener('click', function() {
-    console.log('Button clicked');
+  document.getElementById("myButton").addEventListener("click", function () {
+    console.log("Button clicked");
   });
 </script>
 ```
@@ -105,7 +105,7 @@ React’s synthetic event system **pools** events, meaning the event objects are
 
 Example:
 
-```jsx
+```js
 function handleClick(event) {
   event.persist(); // Make the event available for async code
   setTimeout(() => {
@@ -119,7 +119,7 @@ function handleClick(event) {
 In traditional browser events, the native event is not pooled and is accessible for the entire lifecycle of the event handler.
 
 ```javascript
-document.getElementById('myButton').addEventListener('click', function(event) {
+document.getElementById("myButton").addEventListener("click", function (event) {
   setTimeout(() => {
     console.log(event); // This will work as native events are not pooled
   }, 1000);
@@ -136,13 +136,13 @@ React's event system supports **event propagation** (bubbling and capturing), bu
 
 Example (event bubbling):
 
-```jsx
+```js
 function handleParentClick() {
-  console.log('Parent clicked');
+  console.log("Parent clicked");
 }
 
 function handleChildClick(event) {
-  console.log('Child clicked');
+  console.log("Child clicked");
   event.stopPropagation(); // Stop bubbling
 }
 
@@ -169,12 +169,12 @@ Example:
 </button>
 
 <script>
-  document.getElementById('parent').addEventListener('click', function() {
-    console.log('Parent clicked');
+  document.getElementById("parent").addEventListener("click", function () {
+    console.log("Parent clicked");
   });
 
-  document.getElementById('child').addEventListener('click', function(event) {
-    console.log('Child clicked');
+  document.getElementById("child").addEventListener("click", function (event) {
+    console.log("Child clicked");
     event.stopPropagation(); // Stop bubbling
   });
 </script>
@@ -194,10 +194,10 @@ React’s synthetic events provide several benefits:
 
 React uses **props** to pass event handlers to child components, allowing for customized behavior for various events in a structured way.
 
-```jsx
+```js
 function Parent() {
   function handleChildClick() {
-    console.log('Child was clicked!');
+    console.log("Child was clicked!");
   }
 
   return <Child onClick={handleChildClick} />;
@@ -215,13 +215,13 @@ In HTML, you can create custom events and trigger them using JavaScript with `Cu
 ```html
 <button id="myButton">Click Me</button>
 <script>
-  const button = document.getElementById('myButton');
+  const button = document.getElementById("myButton");
 
-  button.addEventListener('customEvent', function() {
-    console.log('Custom event triggered!');
+  button.addEventListener("customEvent", function () {
+    console.log("Custom event triggered!");
   });
 
-  const event = new CustomEvent('customEvent');
+  const event = new CustomEvent("customEvent");
   button.dispatchEvent(event); // Trigger custom event
 </script>
 ```
@@ -230,13 +230,13 @@ In HTML, you can create custom events and trigger them using JavaScript with `Cu
 
 ### **Summary of Differences**
 
-| **Aspect**                | **React Events**                                  | **Browser HTML Events**                           |
-|---------------------------|---------------------------------------------------|--------------------------------------------------|
-| **Naming Convention**      | camelCase (`onClick`, `onChange`)                 | lowercase (`onclick`, `onchange`)                |
-| **Event Type**             | Synthetic events (cross-browser consistency)      | Native DOM events (browser-specific behavior)    |
-| **Binding**                | Bind event handlers directly in JSX               | Use `addEventListener` or inline attributes      |
-| **Event Pooling**          | Event pooling (events are reused)                | Native events are not pooled                     |
-| **Event Propagation**      | Event delegation (bubbling by default)            | Bubbling and capturing (can use `useCapture`)    |
-| **Handling Custom Events** | Custom events via props                          | Custom events via `CustomEvent` and `dispatchEvent` |
+| **Aspect**                 | **React Events**                             | **Browser HTML Events**                             |
+| -------------------------- | -------------------------------------------- | --------------------------------------------------- |
+| **Naming Convention**      | camelCase (`onClick`, `onChange`)            | lowercase (`onclick`, `onchange`)                   |
+| **Event Type**             | Synthetic events (cross-browser consistency) | Native DOM events (browser-specific behavior)       |
+| **Binding**                | Bind event handlers directly in JSX          | Use `addEventListener` or inline attributes         |
+| **Event Pooling**          | Event pooling (events are reused)            | Native events are not pooled                        |
+| **Event Propagation**      | Event delegation (bubbling by default)       | Bubbling and capturing (can use `useCapture`)       |
+| **Handling Custom Events** | Custom events via props                      | Custom events via `CustomEvent` and `dispatchEvent` |
 
 React abstracts away many of the complexities of handling browser events directly, allowing developers to focus more on declarative UI and less on manual DOM manipulation. While native browser events give you more direct control over event handling, React’s synthetic events provide enhanced performance and cross-browser compatibility.

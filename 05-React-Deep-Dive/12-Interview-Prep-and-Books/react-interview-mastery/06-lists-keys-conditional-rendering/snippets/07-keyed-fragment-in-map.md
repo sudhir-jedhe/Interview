@@ -1,6 +1,6 @@
 # Snippet: Using a Fragment with a key when mapping to multiple sibling elements
 
-```jsx
+```js
 function DefinitionList({ entries }) {
   return (
     <dl>

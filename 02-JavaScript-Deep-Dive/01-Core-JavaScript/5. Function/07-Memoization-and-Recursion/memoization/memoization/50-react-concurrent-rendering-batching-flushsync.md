@@ -39,7 +39,7 @@ If filtering and rendering are expensive, typing may feel slow.
 
 You can make the input update urgent and the result-list update non-urgent.
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function ProductSearch({ products }) {
@@ -48,7 +48,7 @@ function ProductSearch({ products }) {
   const [isPending, startTransition] = useTransition();
 
   const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(filteredSearch.toLowerCase())
+    product.name.toLowerCase().includes(filteredSearch.toLowerCase()),
   );
 
   function handleChange(event) {
@@ -92,7 +92,7 @@ Batching means React groups multiple state updates together so that it can proce
 
 Consider:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -162,7 +162,7 @@ This reduces unnecessary rendering work.
 
 ### **Important: State updates are not immediately visible**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -243,7 +243,7 @@ With the modern root API, React automatically batches updates from more sources,
 
 Example:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
   const [name, setName] = useState("John");
@@ -292,7 +292,7 @@ Sometimes, an external API or browser operation requires the DOM to be updated i
 
 ### **Example without **`flushSync`
 
-```jsx
+```js
 import { useState } from "react";
 
 function App() {
@@ -317,7 +317,7 @@ The console may still show the previous DOM value because React has not committe
 
 ### **Example with **`flushSync`
 
-```jsx
+```js
 import { useState } from "react";
 import { flushSync } from "react-dom";
 
@@ -384,7 +384,7 @@ Suppose a dashboard has:
 
 The user should be able to type without waiting for the entire list to update.
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function CustomerDashboard({ customers }) {
@@ -393,7 +393,7 @@ function CustomerDashboard({ customers }) {
   const [isPending, startTransition] = useTransition();
 
   const filteredCustomers = customers.filter((customer) =>
-    customer.name.toLowerCase().includes(query.toLowerCase())
+    customer.name.toLowerCase().includes(query.toLowerCase()),
   );
 
   function handleSearch(event) {
@@ -538,12 +538,12 @@ It returns a value that may temporarily lag behind the latest value while React 
 
 ### **Example: Search without **`useDeferredValue`
 
-```jsx
+```js
 function ProductSearch({ products }) {
   const [search, setSearch] = useState("");
 
   const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(search.toLowerCase())
+    product.name.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
@@ -565,12 +565,12 @@ If the list is expensive to render, typing may feel sluggish.
 
 ### **Improved example using **`useDeferredValue`
 
-```jsx
+```js
 import { useState, useDeferredValue, memo } from "react";
 
 const ProductList = memo(function ProductList({ products, search }) {
   const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(search.toLowerCase())
+    product.name.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
@@ -756,7 +756,7 @@ Timer
 
 Consider:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
@@ -1069,4 +1069,3 @@ Wrap every setter in useTransition
 **Incorrect — Consider virtualization and optimize data processing**
 
 Virtualization limits DOM work to visible rows; scheduling alone does not eliminate expensive rendering.
-

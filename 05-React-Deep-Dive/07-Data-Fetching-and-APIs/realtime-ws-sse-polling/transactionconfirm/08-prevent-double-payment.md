@@ -4,25 +4,18 @@ Very important interview point.
 
 ### Disable Button
 
-```tsx
-<button
- disabled={
-   status === "PENDING"
- }
->
-  Confirm
-</button>
+```js
+<button disabled={status === "PENDING"}>Confirm</button>
 ```
 
-***
+---
 
 ### Idempotency Key
 
 Frontend:
 
 ```ts
-const idempotencyKey =
- crypto.randomUUID();
+const idempotencyKey = crypto.randomUUID();
 ```
 
 Request:
@@ -40,5 +33,4 @@ Backend returns same transaction
 
 No duplicate payments.
 
-***
-
+---

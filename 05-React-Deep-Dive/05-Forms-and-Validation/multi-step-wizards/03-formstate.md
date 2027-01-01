@@ -8,7 +8,7 @@ Here are the best ways to manage multi-field form state efficiently using React 
 
 The most common mistake when managing large forms is creating a separate `useState` for every single field:
 
-```tsx
+```js
 // ❌ Inefficient & Verbose
 const [firstName, setFirstName] = useState("");
 const [lastName, setLastName] = useState("");
@@ -17,7 +17,7 @@ const [email, setEmail] = useState("");
 
 Instead, combine all form inputs into a single object state and use a **dynamic change handler** based on the input's `name` attribute:
 
-```tsx
+```js
 import React, { useState } from "react";
 
 export function EfficientForm() {
@@ -67,7 +67,7 @@ export function EfficientForm() {
 
 When your form logic grows to include **field errors, touched states, step-by-step wizard logic, or reset actions**, `useState` can become messy. Using `useReducer` encapsulates all form transitions into a single pure reducer function.
 
-```tsx
+```js
 import React, { useReducer } from "react";
 
 type FormState = {
@@ -138,7 +138,7 @@ If you have a **huge form (50+ inputs)**, controlling every keystroke in React s
 
 For maximum rendering performance, keep inputs **uncontrolled** using `useRef` or the native `FormData` API, reading the values only upon submission:
 
-```tsx
+```js
 import React, { useRef } from "react";
 
 export function UncontrolledPerformanceForm() {
@@ -172,7 +172,7 @@ export function UncontrolledPerformanceForm() {
 
 To reuse this logic cleanly across multiple components, wrap state management into a custom hook:
 
-```tsx
+```js
 import { useState, useCallback } from "react";
 
 export function useForm<T extends Record<string, any>>(initialValues: T) {

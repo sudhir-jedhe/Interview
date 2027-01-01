@@ -7,7 +7,7 @@ It includes:
 3. **Labels & Label Placement**: Supports `start`, `end`, `top`, and `bottom` alignments.
 4. **Sizes & Semantic Colors**: Pre-configured size tokens (`sm`, `md`, `lg`) and theme palettes (`primary`, `secondary`, `success`, `error`, `warning`).
 5. **Custom Icons**: Swap default checkmarks with custom icons (e.g., Star, Heart, Bookmark).
-6. **`FormGroup` & `FormControlLabel**`: Structured fieldset wrappers with helper/error text and group orientation (`row` vs `column`).
+6. **`FormGroup` & `FormControlLabel**`: Structured fieldset wrappers with helper/error text and group orientation (`row`vs`column`).
 7. **Parent/Child Cascading Multi-Selection**: Real-world indeterminate demo where parent checkboxes automatically reflect the combined state of their children.
 
 ---
@@ -16,34 +16,65 @@ It includes:
 
 ```typescript
 // utils/checkboxUtils.ts
-export type CheckboxSize = 'sm' | 'md' | 'lg';
-export type CheckboxColor = 'primary' | 'secondary' | 'success' | 'error' | 'warning';
-export type LabelPlacement = 'start' | 'end' | 'top' | 'bottom';
+export type CheckboxSize = "sm" | "md" | "lg";
+export type CheckboxColor =
+  | "primary"
+  | "secondary"
+  | "success"
+  | "error"
+  | "warning";
+export type LabelPlacement = "start" | "end" | "top" | "bottom";
 
-export const CHECKBOX_COLORS: Record<CheckboxColor, { main: string; hoverBg: string }> = {
-  primary: { main: '#2563eb', hoverBg: 'rgba(37, 99, 235, 0.08)' },
-  secondary: { main: '#475569', hoverBg: 'rgba(71, 85, 105, 0.08)' },
-  success: { main: '#16a34a', hoverBg: 'rgba(22, 163, 74, 0.08)' },
-  error: { main: '#dc2626', hoverBg: 'rgba(220, 38, 38, 0.08)' },
-  warning: { main: '#d97706', hoverBg: 'rgba(217, 119, 6, 0.08)' },
+export const CHECKBOX_COLORS: Record<
+  CheckboxColor,
+  { main: string; hoverBg: string }
+> = {
+  primary: { main: "#2563eb", hoverBg: "rgba(37, 99, 235, 0.08)" },
+  secondary: { main: "#475569", hoverBg: "rgba(71, 85, 105, 0.08)" },
+  success: { main: "#16a34a", hoverBg: "rgba(22, 163, 74, 0.08)" },
+  error: { main: "#dc2626", hoverBg: "rgba(220, 38, 38, 0.08)" },
+  warning: { main: "#d97706", hoverBg: "rgba(217, 119, 6, 0.08)" },
 };
 
 export const CHECKBOX_SIZES: Record<
   CheckboxSize,
-  { boxSize: number; iconSize: number; fontSize: string; descSize: string; radius: number }
+  {
+    boxSize: number;
+    iconSize: number;
+    fontSize: string;
+    descSize: string;
+    radius: number;
+  }
 > = {
-  sm: { boxSize: 16, iconSize: 10, fontSize: '12px', descSize: '11px', radius: 4 },
-  md: { boxSize: 20, iconSize: 12, fontSize: '14px', descSize: '12px', radius: 5 },
-  lg: { boxSize: 24, iconSize: 16, fontSize: '16px', descSize: '13px', radius: 6 },
+  sm: {
+    boxSize: 16,
+    iconSize: 10,
+    fontSize: "12px",
+    descSize: "11px",
+    radius: 4,
+  },
+  md: {
+    boxSize: 20,
+    iconSize: 12,
+    fontSize: "14px",
+    descSize: "12px",
+    radius: 5,
+  },
+  lg: {
+    boxSize: 24,
+    iconSize: 16,
+    fontSize: "16px",
+    descSize: "13px",
+    radius: 6,
+  },
 };
-
 ```
 
 ---
 
 ### 2. Core Checkbox Component
 
-```tsx
+```js
 // components/Checkbox.tsx
 import React, { useEffect, useRef, useId } from 'react';
 import {
@@ -282,7 +313,7 @@ export const Checkbox: React.FC<CheckboxProps> = ({
 
 Wraps multiple checkboxes in a structured semantic `<fieldset>` with accessible legends, descriptions, and error states.
 
-```tsx
+```js
 // components/FormGroup.tsx
 import React from 'react';
 
@@ -361,7 +392,7 @@ export const FormGroup: React.FC<FormGroupProps> = ({
 
 This showcase demonstrates every feature: **Basic Checkboxes, Sizes, Colors, Labels, Controlled States, Indeterminate Cascades, Custom Icons, and FormGroups**.
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { Checkbox } from './components/Checkbox';

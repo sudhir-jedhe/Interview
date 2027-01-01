@@ -16,11 +16,11 @@ Without proper Low-Level Design (LLD), modals create severe accessibility gapsâ€
 
 ### WAI-ARIA Accessibility Requirements
 
-* **`role="dialog"`** (or `role="alertdialog"` for confirmation prompts).
-* **`aria-modal="true"`**: Informs screen readers that content beneath the overlay is inert.
-* **`aria-labelledby="title-id"`**: Links the modal container to its title element.
-* **`aria-describedby="desc-id"`**: Links optional descriptive text.
-* **Initial Focus:** Automatically shifts focus to the first focusable element (or close button) upon opening.
+- **`role="dialog"`** (or `role="alertdialog"` for confirmation prompts).
+- **`aria-modal="true"`**: Informs screen readers that content beneath the overlay is inert.
+- **`aria-labelledby="title-id"`**: Links the modal container to its title element.
+- **`aria-describedby="desc-id"`**: Links optional descriptive text.
+- **Initial Focus:** Automatically shifts focus to the first focusable element (or close button) upon opening.
 
 ---
 
@@ -28,7 +28,7 @@ Without proper Low-Level Design (LLD), modals create severe accessibility gapsâ€
 
 ```typescript
 // Modal.types.ts
-import { ReactNode } from 'react';
+import { ReactNode } from "react";
 
 export interface ModalProps {
   isOpen: boolean;
@@ -39,7 +39,6 @@ export interface ModalProps {
   initialFocusRef?: React.RefObject<HTMLElement | null>;
   closeOnBackdropClick?: boolean;
 }
-
 ```
 
 ---
@@ -52,7 +51,7 @@ Handles capturing, trapping, and restoring keyboard focus.
 
 ```typescript
 // useFocusTrap.ts
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 const FOCUSABLE_SELECTOR =
   'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex="-1"]), [contenteditable]';
@@ -60,7 +59,7 @@ const FOCUSABLE_SELECTOR =
 export function useFocusTrap(
   isOpen: boolean,
   onClose: () => void,
-  initialFocusRef?: React.RefObject<HTMLElement | null>
+  initialFocusRef?: React.RefObject<HTMLElement | null>,
 ) {
   const modalRef = useRef<HTMLDivElement | null>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
@@ -77,7 +76,7 @@ export function useFocusTrap(
     // Find all focusable elements within the modal
     const getFocusableElements = (): HTMLElement[] => {
       return Array.from(
-        modalNode.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        modalNode.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
       );
     };
 
@@ -95,13 +94,13 @@ export function useFocusTrap(
 
     // Keydown Handler for Tab Trapping and Escape key
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         e.preventDefault();
         onClose();
         return;
       }
 
-      if (e.key !== 'Tab') return;
+      if (e.key !== "Tab") return;
 
       const focusables = getFocusableElements();
       if (focusables.length === 0) {
@@ -118,7 +117,7 @@ export function useFocusTrap(
           e.preventDefault();
           lastElement.focus();
         }
-      } 
+      }
       // Tab (Forward cycling)
       else {
         if (document.activeElement === lastElement) {
@@ -128,10 +127,10 @@ export function useFocusTrap(
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown);
       // Restore focus to original trigger element
       if (previousActiveElement.current) {
         previousActiveElement.current.focus();
@@ -141,7 +140,6 @@ export function useFocusTrap(
 
   return modalRef;
 }
-
 ```
 
 ### Custom Hook 2: `useBodyScrollLock`
@@ -150,28 +148,27 @@ Prevents background page scrolling while the modal is active.
 
 ```typescript
 // useBodyScrollLock.ts
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 export function useBodyScrollLock(isOpen: boolean) {
   useEffect(() => {
     if (!isOpen) return;
 
     const originalStyle = window.getComputedStyle(document.body).overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 
     return () => {
       document.body.style.overflow = originalStyle;
     };
   }, [isOpen]);
 }
-
 ```
 
 ---
 
 ## 4. Component Implementation with React Portals
 
-```tsx
+```js
 // Modal.tsx
 import React, { useId, MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
@@ -275,22 +272,20 @@ export function Modal({
 
 ## 5. Usage Example
 
-```tsx
+```js
 // App.tsx
-import React, { useState, useRef } from 'react';
-import { Modal } from './Modal';
+import React, { useState, useRef } from "react";
+import { Modal } from "./Modal";
 
 export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const inputRef = useRef<HTMLInputElement | null>(null);
+  const inputRef = (useRef < HTMLInputElement) | (null > null);
 
   return (
-    <div style={{ padding: '40px' }}>
+    <div style={{ padding: "40px" }}>
       <h1>Frontend LLD Modal Demo</h1>
-      
-      <button onClick={() => setIsModalOpen(true)}>
-        Edit User Profile
-      </button>
+
+      <button onClick={() => setIsModalOpen(true)}>Edit User Profile</button>
 
       <Modal
         isOpen={isModalOpen}
@@ -299,9 +294,17 @@ export default function App() {
         description="Update your personal details below."
         initialFocusRef={inputRef} // Directs focus to the input instead of close button
       >
-        <form onSubmit={(e) => { e.preventDefault(); setIsModalOpen(false); }}>
-          <div style={{ marginBottom: '12px' }}>
-            <label htmlFor="username" style={{ display: 'block', marginBottom: '4px' }}>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setIsModalOpen(false);
+          }}
+        >
+          <div style={{ marginBottom: "12px" }}>
+            <label
+              htmlFor="username"
+              style={{ display: "block", marginBottom: "4px" }}
+            >
               Username
             </label>
             <input
@@ -309,15 +312,25 @@ export default function App() {
               id="username"
               type="text"
               defaultValue="john_doe"
-              style={{ width: '100%', padding: '8px' }}
+              style={{ width: "100%", padding: "8px" }}
             />
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+          <div
+            style={{ display: "flex", justifyContent: "flex-end", gap: "8px" }}
+          >
             <button type="button" onClick={() => setIsModalOpen(false)}>
               Cancel
             </button>
-            <button type="submit" style={{ backgroundColor: '#0066cc', color: '#fff', border: 'none', padding: '8px 16px' }}>
+            <button
+              type="submit"
+              style={{
+                backgroundColor: "#0066cc",
+                color: "#fff",
+                border: "none",
+                padding: "8px 16px",
+              }}
+            >
               Save Changes
             </button>
           </div>
@@ -326,7 +339,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 ---

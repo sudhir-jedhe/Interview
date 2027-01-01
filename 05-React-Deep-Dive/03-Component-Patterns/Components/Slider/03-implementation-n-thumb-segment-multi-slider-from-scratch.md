@@ -12,7 +12,7 @@ A **Multi-Slider** (or Multi-Thumb / Range Slider) typically serves one of three
 
 Here is a zero-dependency React + TypeScript implementation supporting an arbitrary number of thumbs ($N \ge 2$), automatic collision prevention, active segment coloring, and keyboard navigation.
 
-```tsx
+```js
 import React, { useState, useRef, useCallback } from 'react';
 
 export interface MultiSliderProps {

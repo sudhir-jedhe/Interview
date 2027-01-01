@@ -2,7 +2,7 @@
 
 React doesn't have a special "list" construct — you just build an array of JSX elements, usually with `.map()`, and put it wherever you'd put any other expression:
 
-```jsx
+```js
 function ItemList({ items }) {
   return (
     <ul>
@@ -18,7 +18,7 @@ function ItemList({ items }) {
 
 ## `.map()` without a `return` is a common bug
 
-```jsx
+```js
 // Buggy: block-body arrow with no explicit return -> every call yields undefined
 items.map((item) => {
   doStuff(item);

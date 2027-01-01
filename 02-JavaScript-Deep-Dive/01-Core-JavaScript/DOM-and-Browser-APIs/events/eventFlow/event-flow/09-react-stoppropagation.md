@@ -1,14 +1,11 @@
 # React stopPropagation()
 
-```jsx
+```js
 <button
   onClick={(e) => {
-
     e.stopPropagation();
 
-    console.log(
-      "Button"
-    );
+    console.log("Button");
   }}
 >
   Click
@@ -21,5 +18,4 @@ Output:
 Button
 ```
 
-***
-
+---

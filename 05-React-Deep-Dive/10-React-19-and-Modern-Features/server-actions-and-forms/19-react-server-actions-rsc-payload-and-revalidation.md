@@ -1,4 +1,4 @@
-React Server Actions, the RSC wire format, cache revalidation, and optimistic updates work together as a single unified mutation lifecycle. Instead of the classic multi-step pattern—*trigger API $\rightarrow$ parse JSON $\rightarrow$ invalidate client store $\rightarrow$ trigger re-fetch*—React coordinates mutations and UI updates in a **single network roundtrip**.
+React Server Actions, the RSC wire format, cache revalidation, and optimistic updates work together as a single unified mutation lifecycle. Instead of the classic multi-step pattern—_trigger API $\rightarrow$ parse JSON $\rightarrow$ invalidate client store $\rightarrow$ trigger re-fetch_—React coordinates mutations and UI updates in a **single network roundtrip**.
 
 ---
 
@@ -30,9 +30,9 @@ Client (Browser)                                    Server
 
 When you define a Server Action with the `'use server'` directive, the framework extracts that function into an encrypted HTTP endpoint and leaves behind a stub reference on the client:
 
-* **Trigger:** Calling the action (via `<form action={...}>`, `startTransition`, or event handlers) serializes arguments via standard `FormData` or JSON.
-* **Headers:** The client sends custom metadata headers (e.g., `Next-Action: <hash_id>`).
-* **Execution:** The server looks up the hash, executes the server function, and keeps the HTTP connection open for rendering.
+- **Trigger:** Calling the action (via `<form action={...}>`, `startTransition`, or event handlers) serializes arguments via standard `FormData` or JSON.
+- **Headers:** The client sends custom metadata headers (e.g., `Next-Action: <hash_id>`).
+- **Execution:** The server looks up the hash, executes the server function, and keeps the HTTP connection open for rendering.
 
 ---
 
@@ -53,7 +53,7 @@ Instead of requiring the client to issue a follow-up `GET` request:
 
 Because network roundtrips have latency, React provides the `useOptimistic` hook to apply UI changes immediately while the Server Action runs in the background.
 
-```tsx
+```js
 // components/TodoList.tsx
 'use client';
 
@@ -104,7 +104,7 @@ export default function TodoList({ todos }: { todos: Todo[] }) {
 
 ### 4. Server-Side Action Definition
 
-```tsx
+```js
 // app/actions.ts
 'use server';
 
@@ -131,8 +131,8 @@ export async function toggleTodoAction(id: string, completed: boolean) {
 
 ### 5. Reconciliation & Rollback Mechanics
 
-* **Success Path:** When the HTTP response arrives, React reads the action return value and pipes the updated RSC payload into the Fiber reconciler. The reconciler updates the real `todos` prop passed from the Server Component. Because `todos` is now up to date, React seamlessly drops the temporary optimistic state without layout shifts or flickers.
-* **Error / Rollback Path:** If the Server Action throws an uncaught error or the network drops, the transition fails. React automatically **discards the optimistic state** and reverts the UI to the actual server state.
+- **Success Path:** When the HTTP response arrives, React reads the action return value and pipes the updated RSC payload into the Fiber reconciler. The reconciler updates the real `todos` prop passed from the Server Component. Because `todos` is now up to date, React seamlessly drops the temporary optimistic state without layout shifts or flickers.
+- **Error / Rollback Path:** If the Server Action throws an uncaught error or the network drops, the transition fails. React automatically **discards the optimistic state** and reverts the UI to the actual server state.
 
 ---
 

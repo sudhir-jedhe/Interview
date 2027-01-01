@@ -20,17 +20,15 @@ and
 Updated UI
 ```
 
-in memory. [\[What is ReactJS | Word\]](https://persistentsystems-my.sharepoint.com/personal/harsha_bobade_persistent_com/_layouts/15/Doc.aspx?sourcedoc=%7B50675524-9F63-4DB9-89F4-9CE8E1744842%7D\&file=What%20is%20ReactJS.docx\&action=default\&mobileredirect=true\&DefaultItemOpen=1)
+in memory. [\[What is ReactJS | Word\]](https://persistentsystems-my.sharepoint.com/personal/harsha_bobade_persistent_com/_layouts/15/Doc.aspx?sourcedoc=%7B50675524-9F63-4DB9-89F4-9CE8E1744842%7D&file=What%20is%20ReactJS.docx&action=default&mobileredirect=true&DefaultItemOpen=1)
 
-***
+---
 
 ## Example
 
-```jsx
+```js
 function App() {
-  return (
-    <h1>Hello React</h1>
-  );
+  return <h1>Hello React</h1>;
 }
 ```
 
@@ -45,5 +43,4 @@ React creates:
 }
 ```
 
-***
-
+---

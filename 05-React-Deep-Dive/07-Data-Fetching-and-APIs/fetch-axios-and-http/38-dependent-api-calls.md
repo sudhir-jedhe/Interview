@@ -12,7 +12,7 @@ Imagine an employee management application with three dropdowns:
 2. Based on the country, load states.
 3. Based on the state, load cities.
 
-[Three-level Dependent Dropdowns -          Filament Examples](https://images.openai.com/static-rsc-4/makp8VR7pVX6Rk8Gn_QH6RzuWsRYm-rPez60IHJG6le4giVmFpMInopr5vX0g79BAObALxGdDhW5ObIT3Er0DTabrjboU6q3VSse3jgQU3NovIVo58OLCe6zSQaVv_hXAhk4PUlxX5PJg2Z48Ec6tA5hr3ru39IEJUUo9vor6nI?purpose=inline)
+[Three-level Dependent Dropdowns - Filament Examples](https://images.openai.com/static-rsc-4/makp8VR7pVX6Rk8Gn_QH6RzuWsRYm-rPez60IHJG6le4giVmFpMInopr5vX0g79BAObALxGdDhW5ObIT3Er0DTabrjboU6q3VSse3jgQU3NovIVo58OLCe6zSQaVv_hXAhk4PUlxX5PJg2Z48Ec6tA5hr3ru39IEJUUo9vor6nI?purpose=inline)
 
 [filamentexamples.com](https://filamentexamples.com/project/three-level-dependent-dropdowns?utm_source=chatgpt.com)
 
@@ -34,7 +34,7 @@ Each API depends on the previous selection or response.
 
 ## **2. React implementation using useEffect**
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 function LocationDropdown() {
@@ -66,9 +66,7 @@ function LocationDropdown() {
     }
 
     async function fetchStates() {
-      const response = await fetch(
-        `/api/states?countryId=${countryId}`
-      );
+      const response = await fetch(`/api/states?countryId=${countryId}`);
 
       const data = await response.json();
 
@@ -86,9 +84,7 @@ function LocationDropdown() {
     }
 
     async function fetchCities() {
-      const response = await fetch(
-        `/api/cities?stateId=${stateId}`
-      );
+      const response = await fetch(`/api/cities?stateId=${stateId}`);
 
       const data = await response.json();
 
@@ -102,7 +98,7 @@ function LocationDropdown() {
     <div>
       <select
         value={countryId}
-        onChange={e => {
+        onChange={(e) => {
           setCountryId(e.target.value);
           setStateId("");
           setCities([]);
@@ -110,7 +106,7 @@ function LocationDropdown() {
       >
         <option value="">Select Country</option>
 
-        {countries.map(country => (
+        {countries.map((country) => (
           <option key={country.id} value={country.id}>
             {country.name}
           </option>
@@ -119,12 +115,12 @@ function LocationDropdown() {
 
       <select
         value={stateId}
-        onChange={e => setStateId(e.target.value)}
+        onChange={(e) => setStateId(e.target.value)}
         disabled={!countryId}
       >
         <option value="">Select State</option>
 
-        {states.map(state => (
+        {states.map((state) => (
           <option key={state.id} value={state.id}>
             {state.name}
           </option>
@@ -134,7 +130,7 @@ function LocationDropdown() {
       <select disabled={!stateId}>
         <option value="">Select City</option>
 
-        {cities.map(city => (
+        {cities.map((city) => (
           <option key={city.id} value={city.id}>
             {city.name}
           </option>
@@ -163,26 +159,22 @@ async function fetchUserData() {
     const user = await userResponse.json();
 
     // API 2 depends on user.id
-    const ordersResponse = await fetch(
-      `/api/orders?userId=${user.id}`
-    );
+    const ordersResponse = await fetch(`/api/orders?userId=${user.id}`);
     if (!ordersResponse.ok) throw new Error("Orders API failed");
 
     const orders = await ordersResponse.json();
 
     // API 3 depends on order IDs
     const details = await Promise.all(
-      orders.map(async order => {
-        const response = await fetch(
-          `/api/orders/${order.id}/details`
-        );
+      orders.map(async (order) => {
+        const response = await fetch(`/api/orders/${order.id}/details`);
 
         if (!response.ok) {
           throw new Error(`Order ${order.id} failed`);
         }
 
         return response.json();
-      })
+      }),
     );
 
     return { user, orders, details };
@@ -309,7 +301,7 @@ We'll use:
 
 ### `LocationForm.jsx`
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 // Reusable API function
@@ -318,7 +310,7 @@ async function fetchList(url, signal) {
 
   if (!response.ok) {
     throw new Error(
-      `Request failed: ${response.status} ${response.statusText}`
+      `Request failed: ${response.status} ${response.statusText}`,
     );
   }
 
@@ -382,10 +374,7 @@ function LocationForm() {
       setCountryError("");
 
       try {
-        const data = await fetchList(
-          "/api/countries",
-          controller.signal
-        );
+        const data = await fetchList("/api/countries", controller.signal);
 
         setCountries(data);
       } catch (error) {
@@ -429,7 +418,7 @@ function LocationForm() {
       try {
         const data = await fetchList(
           `/api/countries/${encodeURIComponent(countryId)}/states`,
-          controller.signal
+          controller.signal,
         );
 
         setStates(data);
@@ -471,7 +460,7 @@ function LocationForm() {
       try {
         const data = await fetchList(
           `/api/states/${encodeURIComponent(stateId)}/cities`,
-          controller.signal
+          controller.signal,
         );
 
         setCities(data);
@@ -537,7 +526,7 @@ function LocationForm() {
         >
           <option value="">Select Country</option>
 
-          {countries.map(country => (
+          {countries.map((country) => (
             <option key={country.id} value={country.id}>
               {country.name}
             </option>
@@ -549,17 +538,13 @@ function LocationForm() {
         {countryError && (
           <p role="alert">
             {countryError}
-            <button onClick={() => setCountryRetry(v => v + 1)}>
-              Retry
-            </button>
+            <button onClick={() => setCountryRetry((v) => v + 1)}>Retry</button>
           </p>
         )}
 
-        {!loadingCountries &&
-          !countryError &&
-          countries.length === 0 && (
-            <p>No countries available.</p>
-          )}
+        {!loadingCountries && !countryError && countries.length === 0 && (
+          <p>No countries available.</p>
+        )}
       </div>
 
       {/* State */}
@@ -574,7 +559,7 @@ function LocationForm() {
         >
           <option value="">Select State</option>
 
-          {states.map(state => (
+          {states.map((state) => (
             <option key={state.id} value={state.id}>
               {state.name}
             </option>
@@ -586,18 +571,13 @@ function LocationForm() {
         {stateError && (
           <p role="alert">
             {stateError}
-            <button onClick={() => setStateRetry(v => v + 1)}>
-              Retry
-            </button>
+            <button onClick={() => setStateRetry((v) => v + 1)}>Retry</button>
           </p>
         )}
 
-        {!loadingStates &&
-          !stateError &&
-          countryId &&
-          states.length === 0 && (
-            <p>No states available.</p>
-          )}
+        {!loadingStates && !stateError && countryId && states.length === 0 && (
+          <p>No states available.</p>
+        )}
       </div>
 
       {/* City */}
@@ -612,7 +592,7 @@ function LocationForm() {
         >
           <option value="">Select City</option>
 
-          {cities.map(city => (
+          {cities.map((city) => (
             <option key={city.id} value={city.id}>
               {city.name}
             </option>
@@ -624,18 +604,13 @@ function LocationForm() {
         {cityError && (
           <p role="alert">
             {cityError}
-            <button onClick={() => setCityRetry(v => v + 1)}>
-              Retry
-            </button>
+            <button onClick={() => setCityRetry((v) => v + 1)}>Retry</button>
           </p>
         )}
 
-        {!loadingCities &&
-          !cityError &&
-          stateId &&
-          cities.length === 0 && (
-            <p>No cities available.</p>
-          )}
+        {!loadingCities && !cityError && stateId && cities.length === 0 && (
+          <p>No cities available.</p>
+        )}
       </div>
 
       <button
@@ -644,7 +619,7 @@ function LocationForm() {
           console.log({
             countryId,
             stateId,
-            cityId
+            cityId,
           });
         }}
       >
@@ -665,20 +640,14 @@ The example expects these response structures:
 // GET /api/countries
 [
   { id: "IN", name: "India" },
-  { id: "US", name: "United States" }
-]
-
-// GET /api/countries/IN/states
-[
-  { id: "MH", name: "Maharashtra" },
-  { id: "DL", name: "Delhi" }
-]
-
-// GET /api/states/MH/cities
-[
-  { id: "PUNE", name: "Pune" },
-  { id: "MUM", name: "Mumbai" }
-]
+  { id: "US", name: "United States" },
+][
+  // GET /api/countries/IN/states
+  ({ id: "MH", name: "Maharashtra" }, { id: "DL", name: "Delhi" })
+][
+  // GET /api/states/MH/cities
+  ({ id: "PUNE", name: "Pune" }, { id: "MUM", name: "Mumbai" })
+];
 ```
 
 ## **4. Important production improvements**
@@ -696,9 +665,7 @@ async function fetchList(url, signal) {
   const response = await fetch(url, { signal });
 
   if (!response.ok) {
-    throw new Error(
-      `HTTP ${response.status}: ${response.statusText}`
-    );
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
   }
 
   if (response.status === 204) {
@@ -717,9 +684,7 @@ async function fetchList(url, signal) {
     return [];
   }
 
-  const items = Array.isArray(data)
-    ? data
-    : data.items;
+  const items = Array.isArray(data) ? data : data.items;
 
   if (!Array.isArray(items)) {
     throw new Error("Invalid API response format");
@@ -755,7 +720,7 @@ useEffect(() => {
     try {
       const data = await fetchList(
         `/api/countries/${countryId}/states`,
-        controller.signal
+        controller.signal,
       );
 
       if (active) {
@@ -823,28 +788,20 @@ function LocationForm() {
 
   const countriesQuery = useQuery({
     queryKey: ["countries"],
-    queryFn: ({ signal }) =>
-      fetchList("/api/countries", signal)
+    queryFn: ({ signal }) => fetchList("/api/countries", signal),
   });
 
   const statesQuery = useQuery({
     queryKey: ["states", countryId],
     queryFn: ({ signal }) =>
-      fetchList(
-        `/api/countries/${countryId}/states`,
-        signal
-      ),
-    enabled: Boolean(countryId)
+      fetchList(`/api/countries/${countryId}/states`, signal),
+    enabled: Boolean(countryId),
   });
 
   const citiesQuery = useQuery({
     queryKey: ["cities", stateId],
-    queryFn: ({ signal }) =>
-      fetchList(
-        `/api/states/${stateId}/cities`,
-        signal
-      ),
-    enabled: Boolean(stateId)
+    queryFn: ({ signal }) => fetchList(`/api/states/${stateId}/cities`, signal),
+    enabled: Boolean(stateId),
   });
 
   // Render dropdowns using query data and status.
@@ -1009,7 +966,7 @@ We'll use:
 
 ### `UserOrders.jsx`
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -1021,9 +978,7 @@ async function fetchApi(url, signal) {
   const response = await fetch(url, { signal });
 
   if (!response.ok) {
-    throw new Error(
-      `HTTP ${response.status}: ${response.statusText}`
-    );
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
   }
 
   if (response.status === 204) {
@@ -1088,7 +1043,7 @@ function UserOrders() {
 
         const [userData, ordersData] = await Promise.all([
           fetchApi(`/api/users/${encodeURIComponent(userId)}`, signal),
-          fetchApi(`/api/users/${encodeURIComponent(userId)}/orders`, signal)
+          fetchApi(`/api/users/${encodeURIComponent(userId)}/orders`, signal),
         ]);
 
         if (signal.aborted) return;
@@ -1119,27 +1074,25 @@ function UserOrders() {
         setDetailsLoading(true);
 
         const detailResults = await Promise.allSettled(
-          ordersData.map(async order => {
+          ordersData.map(async (order) => {
             if (order.id == null) {
               throw new Error("Order ID is missing.");
             }
 
             const details = await fetchApi(
               `/api/orders/${encodeURIComponent(order.id)}/details`,
-              signal
+              signal,
             );
 
             if (!details || typeof details !== "object") {
-              throw new Error(
-                `Invalid details response for order ${order.id}`
-              );
+              throw new Error(`Invalid details response for order ${order.id}`);
             }
 
             return {
               orderId: order.id,
-              details
+              details,
             };
-          })
+          }),
         );
 
         if (signal.aborted) return;
@@ -1156,7 +1109,7 @@ function UserOrders() {
           } else {
             failedOrders.push({
               orderId: order.id,
-              message: result.reason?.message || "Unable to load details"
+              message: result.reason?.message || "Unable to load details",
             });
           }
         });
@@ -1165,7 +1118,7 @@ function UserOrders() {
 
         if (failedOrders.length > 0) {
           setDetailsError(
-            `${failedOrders.length} order detail request(s) failed.`
+            `${failedOrders.length} order detail request(s) failed.`,
           );
         }
       } catch (error) {
@@ -1184,7 +1137,6 @@ function UserOrders() {
 
     // Cancel requests when userId changes or component unmounts
     return () => controller.abort();
-
   }, [userId]);
 
   // --------------------------------
@@ -1199,9 +1151,7 @@ function UserOrders() {
     return (
       <div role="alert">
         <p>{error}</p>
-        <button onClick={() => window.location.reload()}>
-          Retry
-        </button>
+        <button onClick={() => window.location.reload()}>Retry</button>
       </div>
     );
   }
@@ -1212,7 +1162,7 @@ function UserOrders() {
 
   // Match details with their order IDs
   const detailsByOrderId = new Map(
-    orderDetails.map(item => [item.orderId, item.details])
+    orderDetails.map((item) => [item.orderId, item.details]),
   );
 
   return (
@@ -1229,7 +1179,7 @@ function UserOrders() {
       {orders.length === 0 ? (
         <p>This user has no orders.</p>
       ) : (
-        orders.map(order => {
+        orders.map((order) => {
           const details = detailsByOrderId.get(order.id);
 
           return (
@@ -1243,15 +1193,13 @@ function UserOrders() {
                 <div>
                   <h4>Order Details</h4>
 
-                  {details.items?.map(item => (
+                  {details.items?.map((item) => (
                     <p key={item.id}>
                       {item.name} - Quantity: {item.quantity}
                     </p>
                   ))}
 
-                  <p>
-                    Shipping Address: {details.shippingAddress}
-                  </p>
+                  <p>Shipping Address: {details.shippingAddress}</p>
                 </div>
               ) : detailsLoading ? (
                 <p>Loading order details...</p>
@@ -1267,9 +1215,7 @@ function UserOrders() {
 
       {detailsLoading && <p>Loading order details...</p>}
 
-      {detailsError && (
-        <p role="alert">{detailsError}</p>
-      )}
+      {detailsError && <p role="alert">{detailsError}</p>}
     </div>
   );
 }
@@ -1287,10 +1233,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path="/users/:userId/orders"
-          element={<UserOrders />}
-        />
+        <Route path="/users/:userId/orders" element={<UserOrders />} />
       </Routes>
     </BrowserRouter>
   );
@@ -1308,7 +1251,7 @@ Both APIs require only `userId`. Neither needs the other's response.
 ```javascript
 const [userData, ordersData] = await Promise.all([
   fetchApi(`/api/users/${userId}`, signal),
-  fetchApi(`/api/users/${userId}/orders`, signal)
+  fetchApi(`/api/users/${userId}/orders`, signal),
 ]);
 ```
 
@@ -1357,15 +1300,13 @@ Change the effect dependency:
 
 Replace the error UI:
 
-```jsx
+```js
 if (error) {
   return (
     <div role="alert">
       <p>{error}</p>
 
-      <button onClick={() => setRetryCount(v => v + 1)}>
-        Retry
-      </button>
+      <button onClick={() => setRetryCount((v) => v + 1)}>Retry</button>
     </div>
   );
 }
@@ -1534,9 +1475,7 @@ Consider this implementation:
 ```javascript
 useEffect(() => {
   async function searchProducts() {
-    const response = await fetch(
-      `/api/products?search=${query}`
-    );
+    const response = await fetch(`/api/products?search=${query}`);
 
     const data = await response.json();
 
@@ -1571,7 +1510,7 @@ The recommended approach for native `fetch` is:
 
 ### `ProductSearch.jsx`
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 // ----------------------------------
@@ -1580,18 +1519,15 @@ import React, { useEffect, useState } from "react";
 
 async function fetchProducts(query, signal) {
   const params = new URLSearchParams({
-    search: query
+    search: query,
   });
 
-  const response = await fetch(
-    `/api/products?${params.toString()}`,
-    { signal }
-  );
+  const response = await fetch(`/api/products?${params.toString()}`, {
+    signal,
+  });
 
   if (!response.ok) {
-    throw new Error(
-      `HTTP ${response.status}: ${response.statusText}`
-    );
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
   }
 
   if (response.status === 204) {
@@ -1610,9 +1546,7 @@ async function fetchProducts(query, signal) {
     return [];
   }
 
-  const products = Array.isArray(data)
-    ? data
-    : data.products;
+  const products = Array.isArray(data) ? data : data.products;
 
   if (!Array.isArray(products)) {
     throw new Error("Invalid products API response.");
@@ -1662,10 +1596,7 @@ function ProductSearch() {
       setLoading(true);
 
       try {
-        const data = await fetchProducts(
-          trimmedQuery,
-          controller.signal
-        );
+        const data = await fetchProducts(trimmedQuery, controller.signal);
 
         // Ignore outdated responses
         if (!active) return;
@@ -1673,9 +1604,7 @@ function ProductSearch() {
         setProducts(data);
       } catch (error) {
         if (active && !controller.signal.aborted) {
-          setError(
-            error.message || "Unable to fetch products."
-          );
+          setError(error.message || "Unable to fetch products.");
           setProducts([]);
         }
       } finally {
@@ -1717,9 +1646,7 @@ function ProductSearch() {
         onChange={handleSearch}
       />
 
-      {query.trim().length === 1 && (
-        <p>Enter at least 2 characters.</p>
-      )}
+      {query.trim().length === 1 && <p>Enter at least 2 characters.</p>}
 
       {loading && <p>Searching products...</p>}
 
@@ -1727,9 +1654,7 @@ function ProductSearch() {
         <div role="alert">
           <p>{error}</p>
 
-          <button
-            onClick={() => setRetryCount(value => value + 1)}
-          >
+          <button onClick={() => setRetryCount((value) => value + 1)}>
             Retry
           </button>
         </div>
@@ -1738,12 +1663,10 @@ function ProductSearch() {
       {!loading &&
         !error &&
         query.trim().length >= 2 &&
-        products.length === 0 && (
-          <p>No products found.</p>
-        )}
+        products.length === 0 && <p>No products found.</p>}
 
       <ul>
-        {products.map(product => (
+        {products.map((product) => (
           <li key={product.id}>
             <strong>{product.name}</strong>
             <span> - ₹{product.price}</span>
@@ -1811,7 +1734,7 @@ Sometimes you cannot cancel an API request, for example when using a third-party
 
 In that situation, use a request identifier to ensure only the latest request updates the UI.
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function ProductSearch() {
@@ -1865,14 +1788,14 @@ function ProductSearch() {
     <div>
       <input
         value={query}
-        onChange={e => setQuery(e.target.value)}
+        onChange={(e) => setQuery(e.target.value)}
         placeholder="Search products"
       />
 
       {loading && <p>Loading...</p>}
       {error && <p role="alert">{error}</p>}
 
-      {products.map(product => (
+      {products.map((product) => (
         <p key={product.id}>{product.name}</p>
       ))}
     </div>
@@ -1937,13 +1860,13 @@ You can simulate slow and fast API responses:
 function mockSearch(query) {
   const delay = query === "lap" ? 2000 : 500;
 
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     setTimeout(() => {
       resolve([
         {
           id: query,
-          name: `Results for ${query}`
-        }
+          name: `Results for ${query}`,
+        },
       ]);
     }, delay);
   });
@@ -2101,7 +2024,7 @@ We'll use:
 
 ### `Dashboard.jsx`
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 // ------------------------------------
@@ -2112,9 +2035,7 @@ async function fetchApi(url, signal) {
   const response = await fetch(url, { signal });
 
   if (!response.ok) {
-    throw new Error(
-      `HTTP ${response.status}: ${response.statusText}`
-    );
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
   }
 
   if (response.status === 204) {
@@ -2138,23 +2059,23 @@ const initialSections = {
   customers: {
     data: null,
     loading: true,
-    error: ""
+    error: "",
   },
   products: {
     data: null,
     loading: true,
-    error: ""
+    error: "",
   },
   orders: {
     data: null,
     loading: true,
-    error: ""
+    error: "",
   },
   revenue: {
     data: null,
     loading: true,
-    error: ""
-  }
+    error: "",
+  },
 };
 
 // ------------------------------------
@@ -2173,18 +2094,18 @@ function Dashboard() {
       customers: "/api/dashboard/customers",
       products: "/api/dashboard/products",
       orders: "/api/dashboard/orders",
-      revenue: "/api/dashboard/revenue"
+      revenue: "/api/dashboard/revenue",
     };
 
     // Reset each section when loading starts
-    setSections(prev => {
+    setSections((prev) => {
       const next = {};
 
-      Object.keys(endpoints).forEach(key => {
+      Object.keys(endpoints).forEach((key) => {
         next[key] = {
           data: prev[key].data,
           loading: true,
-          error: ""
+          error: "",
         };
       });
 
@@ -2197,33 +2118,30 @@ function Dashboard() {
 
     async function loadSection(key, url) {
       try {
-        const data = await fetchApi(
-          url,
-          controller.signal
-        );
+        const data = await fetchApi(url, controller.signal);
 
         if (!active) return;
 
-        setSections(prev => ({
+        setSections((prev) => ({
           ...prev,
           [key]: {
             data,
             loading: false,
-            error: ""
-          }
+            error: "",
+          },
         }));
       } catch (error) {
         if (!active || controller.signal.aborted) {
           return;
         }
 
-        setSections(prev => ({
+        setSections((prev) => ({
           ...prev,
           [key]: {
             data: prev[key].data,
             loading: false,
-            error: error.message || "Unable to load data"
-          }
+            error: error.message || "Unable to load data",
+          },
         }));
       }
     }
@@ -2232,8 +2150,8 @@ function Dashboard() {
     // Execute all APIs in parallel
     // ------------------------------------
 
-    const requests = Object.entries(endpoints).map(
-      ([key, url]) => loadSection(key, url)
+    const requests = Object.entries(endpoints).map(([key, url]) =>
+      loadSection(key, url),
     );
 
     Promise.allSettled(requests);
@@ -2246,7 +2164,6 @@ function Dashboard() {
       active = false;
       controller.abort();
     };
-
   }, [retryCount]);
 
   // ------------------------------------
@@ -2254,7 +2171,7 @@ function Dashboard() {
   // ------------------------------------
 
   function handleRetry() {
-    setRetryCount(value => value + 1);
+    setRetryCount((value) => value + 1);
   }
 
   // ------------------------------------
@@ -2265,51 +2182,39 @@ function Dashboard() {
     { key: "customers", title: "Customers" },
     { key: "products", title: "Products" },
     { key: "orders", title: "Recent Orders" },
-    { key: "revenue", title: "Revenue" }
+    { key: "revenue", title: "Revenue" },
   ];
 
   return (
     <div>
       <h2>Admin Dashboard</h2>
 
-      <button onClick={handleRetry}>
-        Refresh Dashboard
-      </button>
+      <button onClick={handleRetry}>Refresh Dashboard</button>
 
       <div>
-        {sectionsConfig.map(section => {
+        {sectionsConfig.map((section) => {
           const current = sections[section.key];
 
           return (
             <div key={section.key}>
               <h3>{section.title}</h3>
 
-              {current.loading && (
-                <p>Loading {section.title}...</p>
-              )}
+              {current.loading && <p>Loading {section.title}...</p>}
 
               {current.error && (
                 <div role="alert">
                   <p>{current.error}</p>
-                  <button onClick={handleRetry}>
-                    Retry dashboard
-                  </button>
+                  <button onClick={handleRetry}>Retry dashboard</button>
                 </div>
               )}
 
-              {!current.loading &&
-                !current.error &&
-                current.data == null && (
-                  <p>No data available.</p>
-                )}
+              {!current.loading && !current.error && current.data == null && (
+                <p>No data available.</p>
+              )}
 
-              {!current.loading &&
-                !current.error &&
-                current.data != null && (
-                  <pre>
-                    {JSON.stringify(current.data, null, 2)}
-                  </pre>
-                )}
+              {!current.loading && !current.error && current.data != null && (
+                <pre>{JSON.stringify(current.data, null, 2)}</pre>
+              )}
             </div>
           );
         })}
@@ -2328,8 +2233,8 @@ Each API request updates its own section independently.
 For example:
 
 ```javascript
-const requests = Object.entries(endpoints).map(
-  ([key, url]) => loadSection(key, url)
+const requests = Object.entries(endpoints).map(([key, url]) =>
+  loadSection(key, url),
 );
 
 Promise.allSettled(requests);
@@ -2408,7 +2313,7 @@ const [retry, setRetry] = useState({
   customers: 0,
   products: 0,
   orders: 0,
-  revenue: 0
+  revenue: 0,
 });
 ```
 
@@ -2420,41 +2325,38 @@ useEffect(() => {
   let active = true;
 
   async function loadProducts() {
-    setSections(prev => ({
+    setSections((prev) => ({
       ...prev,
       products: {
         ...prev.products,
         loading: true,
-        error: ""
-      }
+        error: "",
+      },
     }));
 
     try {
-      const data = await fetchApi(
-        "/api/dashboard/products",
-        controller.signal
-      );
+      const data = await fetchApi("/api/dashboard/products", controller.signal);
 
       if (!active) return;
 
-      setSections(prev => ({
+      setSections((prev) => ({
         ...prev,
         products: {
           data,
           loading: false,
-          error: ""
-        }
+          error: "",
+        },
       }));
     } catch (error) {
       if (!active || controller.signal.aborted) return;
 
-      setSections(prev => ({
+      setSections((prev) => ({
         ...prev,
         products: {
           ...prev.products,
           loading: false,
-          error: error.message
-        }
+          error: error.message,
+        },
       }));
     }
   }
@@ -2470,12 +2372,12 @@ useEffect(() => {
 
 Retry button:
 
-```jsx
+```js
 <button
   onClick={() =>
-    setRetry(prev => ({
+    setRetry((prev) => ({
       ...prev,
-      products: prev.products + 1
+      products: prev.products + 1,
     }))
   }
 >

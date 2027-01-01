@@ -37,19 +37,25 @@ The specificity score is evaluated by comparing these four values in the order a
 `ID selectors:` Selectors with IDs are more specific than class or type selectors. The specificity of an ID selector is represented as b = 1.
 
 ```css
-#header { color: blue; }
+#header {
+  color: blue;
+}
 ```
 
 `Class selectors:` Selectors using classes have lower specificity than ID selectors. The specificity of a class selector is represented as c = 1.
 
 ```css
-.menu { color: green; }
+.menu {
+  color: green;
+}
 ```
 
 `Type (element) selectors:` These selectors have the lowest specificity. The specificity of a type selector is represented as d = 1.
 
 ```css
-p { color: yellow; }
+p {
+  color: yellow;
+}
 ```
 
 `Pseudo-classes: Pseudo-classes` (like :hover, :first-child, etc.) have a specificity that is the same as class selectors.
@@ -102,9 +108,7 @@ p {
 ```
 
 ```html
-<p class="menu" id="header">
-  Hello World
-</p>
+<p class="menu" id="header">Hello World</p>
 ```
 
 The #header selector has specificity (0, 1, 0, 0).
@@ -304,7 +308,7 @@ p {
 }
 ```
 
-```jsx
+```js
 <p id="heading" className="text">
   Welcome to React
 </p>
@@ -574,7 +578,7 @@ However, CSS Modules do not change CSS specificity rules.
 
 For example:
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button() {
@@ -596,13 +600,10 @@ The generated class still has normal class-selector specificity.
 
 React inline styles are applied through the `style` prop.
 
-```jsx
+```js
 function Button() {
   return (
-    <button
-      className="primary"
-      style={{ backgroundColor: "red" }}
-    >
+    <button className="primary" style={{ backgroundColor: "red" }}>
       Submit
     </button>
   );
@@ -917,7 +918,7 @@ Specificity: `(1, 3, 2)`.
 
 **Question:** What will the browser display?
 
-```jsx
+```js
 <p className="text" style={{ color: "blue" }}>
   Hello
 </p>
@@ -1045,16 +1046,12 @@ Consider a financial dashboard with reusable cards, buttons, and transaction com
 
 **Component:**
 
-```jsx
+```js
 import styles from "./DashboardCard.module.css";
 
 function DashboardCard({ title, amount, featured }) {
   return (
-    <div
-      className={`${styles.card} ${
-        featured ? styles.featured : ""
-      }`}
-    >
+    <div className={`${styles.card} ${featured ? styles.featured : ""}`}>
       <h3 className={styles.title}>{title}</h3>
       <p className={styles.amount}>{amount}</p>
     </div>

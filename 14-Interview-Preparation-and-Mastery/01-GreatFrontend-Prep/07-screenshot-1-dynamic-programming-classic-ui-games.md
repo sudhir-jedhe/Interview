@@ -6,7 +6,7 @@
 
 ```typescript
 function numDecodings(s: string): number {
-  if (!s || s[0] === '0') return 0;
+  if (!s || s[0] === "0") return 0;
 
   const n = s.length;
   let prev2 = 1; // dp[i-2]
@@ -30,7 +30,6 @@ function numDecodings(s: string): number {
 
   return prev1;
 }
-
 ```
 
 ---
@@ -51,7 +50,6 @@ function uniquePaths(m: number, n: number): number {
 
   return row[n - 1];
 }
-
 ```
 
 ---
@@ -75,7 +73,6 @@ function combinationSum4(nums: number[], target: number): number {
 
   return dp[target];
 }
-
 ```
 
 ---
@@ -101,7 +98,6 @@ function wordBreak(s: string, wordDict: string[]): boolean {
 
   return dp[s.length];
 }
-
 ```
 
 ---
@@ -110,7 +106,7 @@ function wordBreak(s: string, wordDict: string[]): boolean {
 
 > **Problem Statement:** Build a game for two players who take turns to drop colored discs from the top into a vertically suspended board/grid.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 const ROWS = 6;
@@ -256,7 +252,7 @@ export const ConnectFour: React.FC = () => {
 
 > **Problem Statement:** Build a widget that fetches birth year data from an API and plots it on a histogram.
 
-```tsx
+```js
 import React, { useEffect, useState, useMemo } from 'react';
 
 interface Person {
@@ -327,7 +323,7 @@ export const BirthYearHistogram: React.FC<{ fetchUsers: () => Promise<Person[]> 
 
 > **Problem Statement:** Build a generalized data table with pagination, sorting and filtering features.
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 
 export interface Column<T> {
@@ -461,7 +457,7 @@ export function DataTable<T extends Record<string, any>>({
 
 > **Problem Statement:** Build a semi-accessible file explorer component that has the appropriate ARIA roles, states, and properties.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 export interface FileItem {
@@ -523,7 +519,7 @@ export const FileExplorerII: React.FC<{ items: FileItem[] }> = ({ items }) => {
 
 > **Problem Statement:** Build a file explorer component using a flat DOM structure.
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 
 export interface FlatFileNode {
@@ -595,7 +591,7 @@ export const FileExplorerIII: React.FC<{ nodes: FlatFileNode[] }> = ({ nodes }) 
 
 > **Problem Statement:** Build a pixel art drawing tool where users can paint pixels with selected colors.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 const GRID_SIZE = 16;
@@ -679,7 +675,7 @@ export const PixelArt: React.FC = () => {
 
 > **Problem Statement:** Build a semi-accessible modal dialog component that has the right ARIA roles, states, and properties.
 
-```tsx
+```js
 import React, { ReactNode } from 'react';
 
 interface ModalProps {
@@ -734,7 +730,7 @@ export const ModalDialogII: React.FC<ModalProps> = ({
 
 > **Problem Statement:** Build a moderately accessible modal dialog component that supports common ways to close the dialog.
 
-```tsx
+```js
 import React, { useEffect, ReactNode } from 'react';
 
 interface ModalProps {
@@ -799,7 +795,7 @@ export const ModalDialogIII: React.FC<ModalProps> = ({
 
 > **Problem Statement:** Build a fully accessible modal dialog component that supports all required keyboard interactions.
 
-```tsx
+```js
 import React, { useEffect, useRef, ReactNode } from 'react';
 
 interface ModalProps {
@@ -887,7 +883,7 @@ export const ModalDialogIV: React.FC<ModalProps> = ({
 
 > **Problem Statement:** Build a user data table with pagination features.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 interface DataTableProps<T> {
@@ -965,7 +961,7 @@ export function DataTable<T extends Record<string, any>>({
 
 > **Problem Statement:** Build a user data table with sorting features.
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 
 interface DataTableIIProps<T> {
@@ -1056,8 +1052,8 @@ type VariantConfig<V extends Record<string, Record<string, string>>> = {
 };
 
 export function cva<V extends Record<string, Record<string, string>>>(
-  baseClass: string = '',
-  config?: VariantConfig<V>
+  baseClass: string = "",
+  config?: VariantConfig<V>,
 ) {
   return (selectedVariants?: { [K in keyof V]?: keyof V[K] }) => {
     const classes = [baseClass];
@@ -1072,10 +1068,9 @@ export function cva<V extends Record<string, Record<string, string>>>(
       }
     }
 
-    return classes.filter(Boolean).join(' ');
+    return classes.filter(Boolean).join(" ");
   };
 }
-
 ```
 
 ---
@@ -1101,10 +1096,10 @@ export class DrizzleQueryBuilder<T extends Record<string, any>> {
     return this;
   }
 
-  orderBy(key: keyof T, direction: 'asc' | 'desc' = 'asc'): this {
+  orderBy(key: keyof T, direction: "asc" | "desc" = "asc"): this {
     this.sortFn = (a, b) => {
-      if (a[key] < b[key]) return direction === 'asc' ? -1 : 1;
-      if (a[key] > b[key]) return direction === 'asc' ? 1 : -1;
+      if (a[key] < b[key]) return direction === "asc" ? -1 : 1;
+      if (a[key] > b[key]) return direction === "asc" ? 1 : -1;
       return 0;
     };
     return this;
@@ -1122,7 +1117,7 @@ export class DrizzleQueryBuilder<T extends Record<string, any>> {
 
   execute(): T[] {
     let result = this.data.filter((item) =>
-      this.filters.every((fn) => fn(item))
+      this.filters.every((fn) => fn(item)),
     );
 
     if (this.sortFn) {
@@ -1130,12 +1125,12 @@ export class DrizzleQueryBuilder<T extends Record<string, any>> {
     }
 
     const start = this.offsetCount || 0;
-    const end = this.limitCount !== undefined ? start + this.limitCount : undefined;
+    const end =
+      this.limitCount !== undefined ? start + this.limitCount : undefined;
 
     return result.slice(start, end);
   }
 }
-
 ```
 
 ---
@@ -1154,7 +1149,7 @@ export class DrizzleQueryBuilderII<T extends Record<string, any>> {
   }
 
   select<K extends Record<string, keyof T | ((item: T) => any)>>(
-    projection: K
+    projection: K,
   ): this {
     this.selectMap = projection;
     return this;
@@ -1166,7 +1161,7 @@ export class DrizzleQueryBuilderII<T extends Record<string, any>> {
     return this.data.map((row) => {
       const projected: Record<string, any> = {};
       for (const [alias, selector] of Object.entries(this.selectMap!)) {
-        if (typeof selector === 'function') {
+        if (typeof selector === "function") {
           projected[alias] = selector(row);
         } else {
           projected[alias] = row[selector];
@@ -1176,7 +1171,6 @@ export class DrizzleQueryBuilderII<T extends Record<string, any>> {
     });
   }
 }
-
 ```
 
 ---
@@ -1189,7 +1183,7 @@ export class DrizzleQueryBuilderII<T extends Record<string, any>> {
 export class DrizzleQueryBuilderIII<T extends Record<string, any>> {
   private primaryData: T[];
   private joins: Array<{
-    type: 'inner' | 'left';
+    type: "inner" | "left";
     data: any[];
     alias: string;
     on: (left: any, right: any) => boolean;
@@ -1199,13 +1193,21 @@ export class DrizzleQueryBuilderIII<T extends Record<string, any>> {
     this.primaryData = primaryData;
   }
 
-  innerJoin<U>(data: U[], alias: string, on: (left: T, right: U) => boolean): this {
-    this.joins.push({ type: 'inner', data, alias, on });
+  innerJoin<U>(
+    data: U[],
+    alias: string,
+    on: (left: T, right: U) => boolean,
+  ): this {
+    this.joins.push({ type: "inner", data, alias, on });
     return this;
   }
 
-  leftJoin<U>(data: U[], alias: string, on: (left: T, right: U) => boolean): this {
-    this.joins.push({ type: 'left', data, alias, on });
+  leftJoin<U>(
+    data: U[],
+    alias: string,
+    on: (left: T, right: U) => boolean,
+  ): this {
+    this.joins.push({ type: "left", data, alias, on });
     return this;
   }
 
@@ -1216,13 +1218,15 @@ export class DrizzleQueryBuilderIII<T extends Record<string, any>> {
       const nextRows: any[] = [];
 
       for (const leftRow of currentRows) {
-        const matches = join.data.filter((rightRow) => join.on(leftRow, rightRow));
+        const matches = join.data.filter((rightRow) =>
+          join.on(leftRow, rightRow),
+        );
 
         if (matches.length > 0) {
           for (const match of matches) {
             nextRows.push({ ...leftRow, [join.alias]: match });
           }
-        } else if (join.type === 'left') {
+        } else if (join.type === "left") {
           nextRows.push({ ...leftRow, [join.alias]: null });
         }
       }
@@ -1233,7 +1237,6 @@ export class DrizzleQueryBuilderIII<T extends Record<string, any>> {
     return currentRows;
   }
 }
-
 ```
 
 ---
@@ -1256,7 +1259,7 @@ function serialize(root: TreeNode | null): string {
 
   const dfs = (node: TreeNode | null) => {
     if (!node) {
-      result.push('#');
+      result.push("#");
       return;
     }
     result.push(String(node.val));
@@ -1265,15 +1268,15 @@ function serialize(root: TreeNode | null): string {
   };
 
   dfs(root);
-  return result.join(',');
+  return result.join(",");
 }
 
 function deserialize(data: string): TreeNode | null {
-  const tokens = data.split(',');
+  const tokens = data.split(",");
   let index = 0;
 
   const build = (): TreeNode | null => {
-    if (tokens[index] === '#' || index >= tokens.length) {
+    if (tokens[index] === "#" || index >= tokens.length) {
       index++;
       return null;
     }
@@ -1291,7 +1294,6 @@ function deserialize(data: string): TreeNode | null {
 
   return build();
 }
-
 ```
 
 ---
@@ -1320,7 +1322,6 @@ function topKFrequent(nums: number[], k: number): number[] {
 
   return result.slice(0, k);
 }
-
 ```
 
 ---
@@ -1346,7 +1347,6 @@ function kthSmallest(root: TreeNode | null, k: number): number {
 
   return -1;
 }
-
 ```
 
 ---
@@ -1359,7 +1359,7 @@ function kthSmallest(root: TreeNode | null, k: number): number {
 function lowestCommonAncestor(
   root: TreeNode | null,
   p: TreeNode,
-  q: TreeNode
+  q: TreeNode,
 ): TreeNode | null {
   let curr = root;
 
@@ -1375,7 +1375,6 @@ function lowestCommonAncestor(
 
   return null;
 }
-
 ```
 
 ---
@@ -1388,7 +1387,7 @@ function lowestCommonAncestor(
 function isValidBST(
   root: TreeNode | null,
   min: number = -Infinity,
-  max: number = Infinity
+  max: number = Infinity,
 ): boolean {
   if (!root) return true;
   if (root.val <= min || root.val >= max) return false;
@@ -1398,7 +1397,6 @@ function isValidBST(
     isValidBST(root.right, root.val, max)
   );
 }
-
 ```
 
 ### Screenshot 1: Graphs, Intervals & Sequences
@@ -1429,7 +1427,6 @@ function validTree(n: number, edges: number[][]): boolean {
 
   return true;
 }
-
 ```
 
 ---
@@ -1450,7 +1447,6 @@ function canAttendMeetings(intervals: number[][]): boolean {
 
   return true;
 }
-
 ```
 
 ---
@@ -1481,7 +1477,6 @@ function longestConsecutive(nums: number[]): number {
 
   return maxStreak;
 }
-
 ```
 
 ---
@@ -1522,7 +1517,6 @@ function canFinish(numCourses: number, prerequisites: number[][]): boolean {
 
   return completedCount === numCourses;
 }
-
 ```
 
 ---
@@ -1561,7 +1555,6 @@ function cloneGraph(node: GraphNode | null): GraphNode | null {
 
   return clone(node);
 }
-
 ```
 
 ---
@@ -1581,24 +1574,23 @@ interface Schema {
 
 export const z = {
   string: (): Schema => ({
-    validate: (val) => typeof val === 'string',
+    validate: (val) => typeof val === "string",
   }),
   number: (): Schema => ({
-    validate: (val) => typeof val === 'number' && !isNaN(val),
+    validate: (val) => typeof val === "number" && !isNaN(val),
   }),
   boolean: (): Schema => ({
-    validate: (val) => typeof val === 'boolean',
+    validate: (val) => typeof val === "boolean",
   }),
   object: (shape: Record<string, Schema>): Schema => ({
     validate: (val) => {
-      if (typeof val !== 'object' || val === null) return false;
+      if (typeof val !== "object" || val === null) return false;
       return Object.entries(shape).every(([key, schema]) =>
-        schema.validate(val[key])
+        schema.validate(val[key]),
       );
     },
   }),
 };
-
 ```
 
 ---
@@ -1609,15 +1601,15 @@ export const z = {
 
 ```typescript
 class StringSchema {
-  private checks: ValidatorFn[] = [(val) => typeof val === 'string'];
+  private checks: ValidatorFn[] = [(val) => typeof val === "string"];
 
   min(length: number): this {
-    this.checks.push((val) => typeof val === 'string' && val.length >= length);
+    this.checks.push((val) => typeof val === "string" && val.length >= length);
     return this;
   }
 
   max(length: number): this {
-    this.checks.push((val) => typeof val === 'string' && val.length <= length);
+    this.checks.push((val) => typeof val === "string" && val.length <= length);
     return this;
   }
 
@@ -1628,16 +1620,16 @@ class StringSchema {
 
 class NumberSchema {
   private checks: ValidatorFn[] = [
-    (val) => typeof val === 'number' && !isNaN(val),
+    (val) => typeof val === "number" && !isNaN(val),
   ];
 
   min(minVal: number): this {
-    this.checks.push((val) => typeof val === 'number' && val >= minVal);
+    this.checks.push((val) => typeof val === "number" && val >= minVal);
     return this;
   }
 
   max(maxVal: number): this {
-    this.checks.push((val) => typeof val === 'number' && val <= maxVal);
+    this.checks.push((val) => typeof val === "number" && val <= maxVal);
     return this;
   }
 
@@ -1650,7 +1642,6 @@ export const z2 = {
   string: () => new StringSchema(),
   number: () => new NumberSchema(),
 };
-
 ```
 
 ---
@@ -1674,14 +1665,14 @@ abstract class BaseType {
 class ZString extends BaseType {
   validate(val: any): boolean {
     if (val === undefined) return this.isOptional;
-    return typeof val === 'string';
+    return typeof val === "string";
   }
 }
 
 class ZNumber extends BaseType {
   validate(val: any): boolean {
     if (val === undefined) return this.isOptional;
-    return typeof val === 'number' && !isNaN(val);
+    return typeof val === "number" && !isNaN(val);
   }
 }
 
@@ -1704,10 +1695,11 @@ class ZObject extends BaseType {
 
   validate(val: any): boolean {
     if (val === undefined) return this.isOptional;
-    if (typeof val !== 'object' || val === null || Array.isArray(val)) return false;
+    if (typeof val !== "object" || val === null || Array.isArray(val))
+      return false;
 
     return Object.entries(this.shape).every(([k, schema]) =>
-      schema.validate(val[k])
+      schema.validate(val[k]),
     );
   }
 }
@@ -1718,7 +1710,6 @@ export const z3 = {
   array: (schema: BaseType) => new ZArray(schema),
   object: (shape: Record<string, BaseType>) => new ZObject(shape),
 };
-
 ```
 
 ---
@@ -1738,29 +1729,29 @@ export function serialize(value: any): string {
 
   const transform = (val: any, path: string): any => {
     if (val === undefined) {
-      meta[path] = 'undefined';
+      meta[path] = "undefined";
       return null;
     }
-    if (typeof val === 'bigint') {
-      meta[path] = 'bigint';
+    if (typeof val === "bigint") {
+      meta[path] = "bigint";
       return val.toString();
     }
     if (val instanceof Date) {
-      meta[path] = 'Date';
+      meta[path] = "Date";
       return val.toISOString();
     }
     if (val instanceof RegExp) {
-      meta[path] = 'RegExp';
+      meta[path] = "RegExp";
       return { source: val.source, flags: val.flags };
     }
     if (val instanceof Set) {
-      meta[path] = 'Set';
+      meta[path] = "Set";
       return Array.from(val).map((item, idx) =>
-        transform(item, path ? `${path}.${idx}` : `${idx}`)
+        transform(item, path ? `${path}.${idx}` : `${idx}`),
       );
     }
     if (val instanceof Map) {
-      meta[path] = 'Map';
+      meta[path] = "Map";
       return Array.from(val.entries()).map(([k, v], idx) => [
         transform(k, `${path}.k${idx}`),
         transform(v, `${path}.v${idx}`),
@@ -1768,10 +1759,10 @@ export function serialize(value: any): string {
     }
     if (Array.isArray(val)) {
       return val.map((item, idx) =>
-        transform(item, path ? `${path}.${idx}` : `${idx}`)
+        transform(item, path ? `${path}.${idx}` : `${idx}`),
       );
     }
-    if (typeof val === 'object' && val !== null) {
+    if (typeof val === "object" && val !== null) {
       const obj: any = {};
       for (const [k, v] of Object.entries(val)) {
         obj[k] = transform(v, path ? `${path}.${k}` : k);
@@ -1781,7 +1772,7 @@ export function serialize(value: any): string {
     return val;
   };
 
-  const json = transform(value, '');
+  const json = transform(value, "");
   return JSON.stringify({ json, meta });
 }
 
@@ -1791,31 +1782,31 @@ export function deserialize(raw: string): any {
   const restore = (val: any, path: string): any => {
     const type = meta[path];
 
-    if (type === 'undefined') return undefined;
-    if (type === 'bigint') return BigInt(val);
-    if (type === 'Date') return new Date(val);
-    if (type === 'RegExp') return new RegExp(val.source, val.flags);
-    if (type === 'Set') {
+    if (type === "undefined") return undefined;
+    if (type === "bigint") return BigInt(val);
+    if (type === "Date") return new Date(val);
+    if (type === "RegExp") return new RegExp(val.source, val.flags);
+    if (type === "Set") {
       return new Set(
         val.map((item: any, idx: number) =>
-          restore(item, path ? `${path}.${idx}` : `${idx}`)
-        )
+          restore(item, path ? `${path}.${idx}` : `${idx}`),
+        ),
       );
     }
-    if (type === 'Map') {
+    if (type === "Map") {
       return new Map(
         val.map(([k, v]: [any, any], idx: number) => [
           restore(k, `${path}.k${idx}`),
           restore(v, `${path}.v${idx}`),
-        ])
+        ]),
       );
     }
     if (Array.isArray(val)) {
       return val.map((item, idx) =>
-        restore(item, path ? `${path}.${idx}` : `${idx}`)
+        restore(item, path ? `${path}.${idx}` : `${idx}`),
       );
     }
-    if (typeof val === 'object' && val !== null) {
+    if (typeof val === "object" && val !== null) {
       const obj: any = {};
       for (const [k, v] of Object.entries(val)) {
         obj[k] = restore(v, path ? `${path}.${k}` : k);
@@ -1825,9 +1816,8 @@ export function deserialize(raw: string): any {
     return val;
   };
 
-  return restore(json, '');
+  return restore(json, "");
 }
-
 ```
 
 ---
@@ -1842,12 +1832,12 @@ export function deserialize(raw: string): any {
 export class URLSearchParamsPolyfill {
   private params: [string, string][] = [];
 
-  constructor(init: string = '') {
-    if (init.startsWith('?')) init = init.slice(1);
+  constructor(init: string = "") {
+    if (init.startsWith("?")) init = init.slice(1);
     if (init) {
-      for (const pair of init.split('&')) {
-        const [k, v] = pair.split('=');
-        if (k) this.append(decodeURIComponent(k), decodeURIComponent(v || ''));
+      for (const pair of init.split("&")) {
+        const [k, v] = pair.split("=");
+        if (k) this.append(decodeURIComponent(k), decodeURIComponent(v || ""));
       }
     }
   }
@@ -1880,7 +1870,7 @@ export class URLSearchParamsPolyfill {
     if (existingIdx !== -1) {
       this.params[existingIdx] = [name, stringVal];
       this.params = this.params.filter(
-        ([k], idx) => k !== name || idx === existingIdx
+        ([k], idx) => k !== name || idx === existingIdx,
       );
     } else {
       this.append(name, stringVal);
@@ -1889,13 +1879,10 @@ export class URLSearchParamsPolyfill {
 
   toString(): string {
     return this.params
-      .map(
-        ([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`
-      )
-      .join('&');
+      .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
+      .join("&");
   }
 }
-
 ```
 
 ---
@@ -1906,19 +1893,19 @@ export class URLSearchParamsPolyfill {
 
 ```typescript
 interface PatchOperation {
-  op: 'add' | 'remove' | 'replace';
+  op: "add" | "remove" | "replace";
   path: string;
   value?: any;
 }
 
 export function applyPatch<T extends Record<string, any>>(
   doc: T,
-  patches: PatchOperation[]
+  patches: PatchOperation[],
 ): T {
   const result = JSON.parse(JSON.stringify(doc));
 
   for (const { op, path, value } of patches) {
-    const segments = path.split('/').filter(Boolean);
+    const segments = path.split("/").filter(Boolean);
     if (segments.length === 0) continue;
 
     let curr = result;
@@ -1928,9 +1915,9 @@ export function applyPatch<T extends Record<string, any>>(
 
     const key = segments[segments.length - 1];
 
-    if (op === 'add') {
+    if (op === "add") {
       if (Array.isArray(curr)) {
-        if (key === '-') {
+        if (key === "-") {
           curr.push(value);
         } else {
           curr.splice(Number(key), 0, value);
@@ -1938,9 +1925,9 @@ export function applyPatch<T extends Record<string, any>>(
       } else {
         curr[key] = value;
       }
-    } else if (op === 'replace') {
+    } else if (op === "replace") {
       curr[key] = value;
-    } else if (op === 'remove') {
+    } else if (op === "remove") {
       if (Array.isArray(curr)) {
         curr.splice(Number(key), 1);
       } else {
@@ -1951,7 +1938,6 @@ export function applyPatch<T extends Record<string, any>>(
 
   return result;
 }
-
 ```
 
 ---
@@ -2004,7 +1990,6 @@ export class UndoRedoManager<T> {
     return this.redoStack.length > 0;
   }
 }
-
 ```
 
 ---
@@ -2036,7 +2021,7 @@ export class BatchUndoRedoManager<T> {
 
   mutateDraft(mutator: (draft: T) => void): void {
     if (!this.isBatching) {
-      throw new Error('No active batch. Call startBatch() first.');
+      throw new Error("No active batch. Call startBatch() first.");
     }
     mutator(this.draftValue);
   }
@@ -2070,7 +2055,6 @@ export class BatchUndoRedoManager<T> {
     return this.get();
   }
 }
-
 ```
 
 ### Screenshot 1: React State Management Hooks
@@ -2080,7 +2064,7 @@ export class BatchUndoRedoManager<T> {
 > **Problem Statement:** Implement a hook that manages counter state with additional convenience utility methods.
 
 ```typescript
-import { useState } from 'react';
+import { useState } from "react";
 
 export function useCounter(initialValue: number = 0) {
   const [count, setCount] = useState(initialValue);
@@ -2092,7 +2076,6 @@ export function useCounter(initialValue: number = 0) {
 
   return { count, increment, decrement, reset, set };
 }
-
 ```
 
 ---
@@ -2102,7 +2085,7 @@ export function useCounter(initialValue: number = 0) {
 > **Problem Statement:** Implement an optimized version of the useCounter hook.
 
 ```typescript
-import { useState, useMemo } from 'react';
+import { useState, useMemo } from "react";
 
 export function useCounter(initialValue: number = 0) {
   const [count, setCount] = useState(initialValue);
@@ -2114,12 +2097,11 @@ export function useCounter(initialValue: number = 0) {
       reset: () => setCount(initialValue),
       set: (value: number | ((prev: number) => number)) => setCount(value),
     }),
-    [initialValue]
+    [initialValue],
   );
 
   return [count, actions] as const;
 }
-
 ```
 
 ---
@@ -2129,7 +2111,7 @@ export function useCounter(initialValue: number = 0) {
 > **Problem Statement:** Implement a hook that cycles through a sequence of values.
 
 ```typescript
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 export function useCycle<T>(...items: T[]): [T, () => void] {
   const [index, setIndex] = useState(0);
@@ -2140,7 +2122,6 @@ export function useCycle<T>(...items: T[]): [T, () => void] {
 
   return [items[index], next];
 }
-
 ```
 
 ---
@@ -2150,20 +2131,23 @@ export function useCycle<T>(...items: T[]): [T, () => void] {
 > **Problem Statement:** Implement a hook that is similar to useState but with an additional reset function that resets the state to its initial value.
 
 ```typescript
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 export function useStateWithReset<T>(
-  initialValue: T | (() => T)
+  initialValue: T | (() => T),
 ): [T, React.Dispatch<React.SetStateAction<T>>, () => void] {
   const [state, setState] = useState<T>(initialValue);
 
   const reset = useCallback(() => {
-    setState(typeof initialValue === 'function' ? (initialValue as () => T)() : initialValue);
+    setState(
+      typeof initialValue === "function"
+        ? (initialValue as () => T)()
+        : initialValue,
+    );
   }, [initialValue]);
 
   return [state, setState, reset];
 }
-
 ```
 
 ---
@@ -2196,7 +2180,14 @@ function findWords(board: string[][], words: string[]): string[] {
   const cols = board[0].length;
 
   const dfs = (r: number, c: number, node: TrieNode) => {
-    if (r < 0 || c < 0 || r >= rows || c >= cols || !node.children.has(board[r][c])) return;
+    if (
+      r < 0 ||
+      c < 0 ||
+      r >= rows ||
+      c >= cols ||
+      !node.children.has(board[r][c])
+    )
+      return;
 
     const char = board[r][c];
     const nextNode = node.children.get(char)!;
@@ -2206,7 +2197,7 @@ function findWords(board: string[][], words: string[]): string[] {
       nextNode.word = null; // Prevent duplicates
     }
 
-    board[r][c] = '#'; // Mark visited
+    board[r][c] = "#"; // Mark visited
     dfs(r + 1, c, nextNode);
     dfs(r - 1, c, nextNode);
     dfs(r, c + 1, nextNode);
@@ -2222,7 +2213,6 @@ function findWords(board: string[][], words: string[]): string[] {
 
   return result;
 }
-
 ```
 
 ---
@@ -2257,7 +2247,6 @@ class MedianFinder {
     return (this.nums[mid - 1] + this.nums[mid]) / 2;
   }
 }
-
 ```
 
 ---
@@ -2276,7 +2265,7 @@ class Trie {
       if (!node.has(char)) node.set(char, new Map());
       node = node.get(char);
     }
-    node.set('isEnd', true);
+    node.set("isEnd", true);
   }
 
   search(word: string): boolean {
@@ -2285,7 +2274,7 @@ class Trie {
       if (!node.has(char)) return false;
       node = node.get(char);
     }
-    return Boolean(node.get('isEnd'));
+    return Boolean(node.get("isEnd"));
   }
 
   startsWith(prefix: string): boolean {
@@ -2297,7 +2286,6 @@ class Trie {
     return true;
   }
 }
-
 ```
 
 ---
@@ -2316,17 +2304,17 @@ class WordDictionary {
       if (!node.has(char)) node.set(char, new Map());
       node = node.get(char);
     }
-    node.set('isEnd', true);
+    node.set("isEnd", true);
   }
 
   search(word: string): boolean {
     const dfs = (index: number, node: Map<string, any>): boolean => {
-      if (index === word.length) return Boolean(node.get('isEnd'));
+      if (index === word.length) return Boolean(node.get("isEnd"));
 
       const char = word[index];
-      if (char === '.') {
+      if (char === ".") {
         for (const [key, childNode] of node.entries()) {
-          if (key !== 'isEnd' && dfs(index + 1, childNode)) return true;
+          if (key !== "isEnd" && dfs(index + 1, childNode)) return true;
         }
         return false;
       } else {
@@ -2338,7 +2326,6 @@ class WordDictionary {
     return dfs(0, this.root);
   }
 }
-
 ```
 
 ---
@@ -2375,7 +2362,6 @@ function buildTree(preorder: number[], inorder: number[]): TreeNode | null {
 
   return helper(0, inorder.length - 1);
 }
-
 ```
 
 ---
@@ -2395,7 +2381,10 @@ interface CanvasElement {
   width: number;
 }
 
-function getReadingOrder(elements: CanvasElement[], yTolerance: number = 8): CanvasElement[] {
+function getReadingOrder(
+  elements: CanvasElement[],
+  yTolerance: number = 8,
+): CanvasElement[] {
   if (elements.length === 0) return [];
 
   // Sort primarily by Y coordinate
@@ -2405,7 +2394,7 @@ function getReadingOrder(elements: CanvasElement[], yTolerance: number = 8): Can
   for (const el of sorted) {
     // Find an existing row where Y center falls within tolerance
     const matchedRow = rows.find(
-      (row) => Math.abs(row[0].y - el.y) <= yTolerance
+      (row) => Math.abs(row[0].y - el.y) <= yTolerance,
     );
 
     if (matchedRow) {
@@ -2418,7 +2407,6 @@ function getReadingOrder(elements: CanvasElement[], yTolerance: number = 8): Can
   // Sort each row left-to-right (by x) and flatten
   return rows.flatMap((row) => row.sort((a, b) => a.x - b.x));
 }
-
 ```
 
 ---
@@ -2439,7 +2427,7 @@ function replaceTextRange(
   styles: TextRange[],
   start: number,
   end: number,
-  replacement: string
+  replacement: string,
 ): { text: string; styles: TextRange[] } {
   const delta = replacement.length - (end - start);
   const newText = text.slice(0, start) + replacement + text.slice(end);
@@ -2471,7 +2459,6 @@ function replaceTextRange(
 
   return { text: newText, styles: newStyles };
 }
-
 ```
 
 ---
@@ -2489,7 +2476,7 @@ interface ObjectStyleRange {
 
 function patchStyleRanges(
   styles: ObjectStyleRange[],
-  newRange: ObjectStyleRange
+  newRange: ObjectStyleRange,
 ): ObjectStyleRange[] {
   // Collect all boundary split points
   const points = new Set<number>([newRange.start, newRange.end]);
@@ -2541,7 +2528,6 @@ function patchStyleRanges(
 
   return normalized;
 }
-
 ```
 
 ---
@@ -2556,7 +2542,7 @@ type TestFn = () => void | Promise<void>;
 interface TestReport {
   passed: number;
   failed: number;
-  results: Array<{ name: string; status: 'pass' | 'fail'; error?: any }>;
+  results: Array<{ name: string; status: "pass" | "fail"; error?: any }>;
 }
 
 export class TinyTestRunner {
@@ -2573,17 +2559,16 @@ export class TinyTestRunner {
       try {
         await fn();
         report.passed++;
-        report.results.push({ name, status: 'pass' });
+        report.results.push({ name, status: "pass" });
       } catch (error) {
         report.failed++;
-        report.results.push({ name, status: 'fail', error });
+        report.results.push({ name, status: "fail", error });
       }
     }
 
     return report;
   }
 }
-
 ```
 
 ### Screenshot 1: Dynamic Programming, Bitwise Operations & React App
@@ -2592,7 +2577,7 @@ export class TinyTestRunner {
 
 > **Problem Statement:** Build a dice roller app that simulates the results of rolling 6-sided dice.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 const DICE_FACES: Record<number, string> = {
@@ -2687,7 +2672,9 @@ export const DiceRoller: React.FC = () => {
 function longestCommonSubsequence(text1: string, text2: string): number {
   const m = text1.length;
   const n = text2.length;
-  const dp: number[][] = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+  const dp: number[][] = Array.from({ length: m + 1 }, () =>
+    Array(n + 1).fill(0),
+  );
 
   for (let i = 1; i <= m; i++) {
     for (let j = 1; j <= n; j++) {
@@ -2701,7 +2688,6 @@ function longestCommonSubsequence(text1: string, text2: string): number {
 
   return dp[m][n];
 }
-
 ```
 
 ---
@@ -2725,7 +2711,6 @@ function climbStairs(n: number): number {
 
   return second;
 }
-
 ```
 
 ---
@@ -2745,7 +2730,6 @@ function countBits(n: number): number[] {
 
   return ans;
 }
-
 ```
 
 ---
@@ -2765,7 +2749,6 @@ function reverseBits(n: number): number {
 
   return result >>> 0; // Return unsigned 32-bit integer
 }
-
 ```
 
 ---
@@ -2779,10 +2762,10 @@ function reverseBits(n: number): number {
 ```typescript
 function sanitizeHTML(
   dirtyHtml: string,
-  allowedTags: Set<string> = new Set(['b', 'i', 'em', 'strong', 'a', 'p'])
+  allowedTags: Set<string> = new Set(["b", "i", "em", "strong", "a", "p"]),
 ): string {
   const parser = new DOMParser();
-  const doc = parser.parseFromString(dirtyHtml, 'text/html');
+  const doc = parser.parseFromString(dirtyHtml, "text/html");
 
   const clean = (node: Node): Node | null => {
     if (node.nodeType === Node.TEXT_NODE) {
@@ -2803,10 +2786,10 @@ function sanitizeHTML(
       }
 
       const cleanElement = document.createElement(tagName);
-      if (tagName === 'a' && element.hasAttribute('href')) {
-        const href = element.getAttribute('href') || '';
-        if (!href.toLowerCase().startsWith('javascript:')) {
-          cleanElement.setAttribute('href', href);
+      if (tagName === "a" && element.hasAttribute("href")) {
+        const href = element.getAttribute("href") || "";
+        if (!href.toLowerCase().startsWith("javascript:")) {
+          cleanElement.setAttribute("href", href);
         }
       }
 
@@ -2821,7 +2804,7 @@ function sanitizeHTML(
     return null;
   };
 
-  const container = document.createElement('div');
+  const container = document.createElement("div");
   doc.body.childNodes.forEach((child) => {
     const cleaned = clean(child);
     if (cleaned) container.appendChild(cleaned);
@@ -2829,7 +2812,6 @@ function sanitizeHTML(
 
   return container.innerHTML;
 }
-
 ```
 
 ---
@@ -2870,7 +2852,6 @@ class MapWithHistory<K, V> {
     return result;
   }
 }
-
 ```
 
 ---
@@ -2890,7 +2871,7 @@ function sliceStyledText(
   text: string,
   styles: StyleRange[],
   start: number,
-  end: number
+  end: number,
 ): { text: string; styles: StyleRange[] } {
   const slicedText = text.slice(start, end);
   const slicedStyles: StyleRange[] = [];
@@ -2910,7 +2891,6 @@ function sliceStyledText(
 
   return { text: slicedText, styles: slicedStyles };
 }
-
 ```
 
 ---
@@ -2922,7 +2902,7 @@ function sliceStyledText(
 ```typescript
 function overwriteStyledRanges(
   styles: StyleRange[],
-  newRange: StyleRange
+  newRange: StyleRange,
 ): StyleRange[] {
   const result: StyleRange[] = [];
 
@@ -2958,7 +2938,6 @@ function overwriteStyledRanges(
 
   return normalized;
 }
-
 ```
 
 ---
@@ -2990,12 +2969,14 @@ export class Observable<T> {
       next: NextFn<T>;
       error: ErrorFn;
       complete: CompleteFn;
-    }) => (() => void) | void
+    }) => (() => void) | void,
   ) {}
 
   subscribe(observerOrNext: Observer<T> | NextFn<T>): Subscription {
     const observer: Observer<T> =
-      typeof observerOrNext === 'function' ? { next: observerOrNext } : observerOrNext;
+      typeof observerOrNext === "function"
+        ? { next: observerOrNext }
+        : observerOrNext;
 
     let isUnsubscribed = false;
 
@@ -3025,7 +3006,7 @@ export class Observable<T> {
       unsubscribe: () => {
         if (!isUnsubscribed) {
           isUnsubscribed = true;
-          if (typeof cleanup === 'function') {
+          if (typeof cleanup === "function") {
             cleanup();
           }
         }
@@ -3033,7 +3014,6 @@ export class Observable<T> {
     };
   }
 }
-
 ```
 
 ---
@@ -3044,12 +3024,12 @@ export class Observable<T> {
 
 ```typescript
 export function unsquashObject(
-  squashed: Record<string, any>
+  squashed: Record<string, any>,
 ): Record<string, any> {
   const root: Record<string, any> = {};
 
   for (const [flatKey, value] of Object.entries(squashed)) {
-    const keys = flatKey.split('.');
+    const keys = flatKey.split(".");
     let curr = root;
 
     for (let i = 0; i < keys.length; i++) {
@@ -3058,7 +3038,7 @@ export function unsquashObject(
       if (i === keys.length - 1) {
         curr[key] = value;
       } else {
-        if (!curr[key] || typeof curr[key] !== 'object') {
+        if (!curr[key] || typeof curr[key] !== "object") {
           curr[key] = {};
         }
         curr = curr[key];
@@ -3068,7 +3048,6 @@ export function unsquashObject(
 
   return root;
 }
-
 ```
 
 ---
@@ -3083,7 +3062,7 @@ export class APIClient {
   private headersMap: Record<string, string> = {};
   private queryParams: Record<string, string> = {};
 
-  constructor(baseUrl: string = '') {
+  constructor(baseUrl: string = "") {
     this.baseUrl = baseUrl;
   }
 
@@ -3107,7 +3086,7 @@ export class APIClient {
 
   async get<T>(path: string): Promise<T> {
     const res = await fetch(this.buildUrl(path), {
-      method: 'GET',
+      method: "GET",
       headers: this.headersMap,
     });
     if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
@@ -3116,9 +3095,9 @@ export class APIClient {
 
   async post<T>(path: string, body?: any): Promise<T> {
     const res = await fetch(this.buildUrl(path), {
-      method: 'POST',
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
         ...this.headersMap,
       },
       body: body ? JSON.stringify(body) : undefined,
@@ -3127,7 +3106,6 @@ export class APIClient {
     return res.json();
   }
 }
-
 ```
 
 ---
@@ -3140,7 +3118,7 @@ export class APIClient {
 export class AssertionError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = 'AssertionError';
+    this.name = "AssertionError";
   }
 }
 
@@ -3149,28 +3127,33 @@ export function expect(actual: any) {
     toBe(expected: any): void {
       if (!Object.is(actual, expected)) {
         throw new AssertionError(
-          `Expected ${JSON.stringify(expected)} using Object.is, but received ${JSON.stringify(actual)}`
+          `Expected ${JSON.stringify(expected)} using Object.is, but received ${JSON.stringify(actual)}`,
         );
       }
     },
     toBeTruthy(): void {
       if (!actual) {
         throw new AssertionError(
-          `Expected value to be truthy, but received ${JSON.stringify(actual)}`
+          `Expected value to be truthy, but received ${JSON.stringify(actual)}`,
         );
       }
     },
     toBeFalsy(): void {
       if (Boolean(actual)) {
         throw new AssertionError(
-          `Expected value to be falsy, but received ${JSON.stringify(actual)}`
+          `Expected value to be falsy, but received ${JSON.stringify(actual)}`,
         );
       }
     },
     toEqual(expected: any): void {
       const isDeepEqual = (a: any, b: any): boolean => {
         if (Object.is(a, b)) return true;
-        if (typeof a !== 'object' || a === null || typeof b !== 'object' || b === null) {
+        if (
+          typeof a !== "object" ||
+          a === null ||
+          typeof b !== "object" ||
+          b === null
+        ) {
           return false;
         }
         const keysA = Object.keys(a);
@@ -3181,13 +3164,12 @@ export function expect(actual: any) {
 
       if (!isDeepEqual(actual, expected)) {
         throw new AssertionError(
-          `Expected deep equality with ${JSON.stringify(expected)}, but got ${JSON.stringify(actual)}`
+          `Expected deep equality with ${JSON.stringify(expected)}, but got ${JSON.stringify(actual)}`,
         );
       }
     },
   };
 }
-
 ```
 
 ### Screenshot 1: Undoable Databases & Binary Search Tree
@@ -3219,7 +3201,7 @@ export class UndoRedoManagerII<T> {
   }
 
   mutateDraft(fn: (draft: T) => void): void {
-    if (!this.isDrafting) throw new Error('No active batch');
+    if (!this.isDrafting) throw new Error("No active batch");
     fn(this.draft);
   }
 
@@ -3246,7 +3228,6 @@ export class UndoRedoManagerII<T> {
     return this.get();
   }
 }
-
 ```
 
 ---
@@ -3293,7 +3274,7 @@ export class UndoableDatabase {
 
   update(id: string | number, data: Partial<User>): User {
     const current = this.getCurrentState().get(id);
-    if (!current) throw new Error('User not found');
+    if (!current) throw new Error("User not found");
 
     const nextState = new Map(this.getCurrentState());
     const updated = { ...current, ...data };
@@ -3319,7 +3300,6 @@ export class UndoableDatabase {
     if (this.pointer < this.history.length - 1) this.pointer++;
   }
 }
-
 ```
 
 ---
@@ -3383,7 +3363,6 @@ export class UndoableDatabaseII {
     if (this.pointer < this.history.length - 1) this.pointer++;
   }
 }
-
 ```
 
 ---
@@ -3462,7 +3441,6 @@ export class BinarySearchTree {
     this.root = removeNode(this.root, val);
   }
 }
-
 ```
 
 ---
@@ -3477,16 +3455,18 @@ export class BinarySearchTree {
 export function getTextBetweenNodes(nodeA: Node, nodeB: Node): string {
   const position = nodeA.compareDocumentPosition(nodeB);
   const [start, end] =
-    position & Node.DOCUMENT_POSITION_FOLLOWING ? [nodeA, nodeB] : [nodeB, nodeA];
+    position & Node.DOCUMENT_POSITION_FOLLOWING
+      ? [nodeA, nodeB]
+      : [nodeB, nodeA];
 
   const walker = document.createTreeWalker(
     document.body,
     NodeFilter.SHOW_TEXT,
-    null
+    null,
   );
 
   let isCollecting = false;
-  let text = '';
+  let text = "";
   let current = walker.nextNode();
 
   while (current) {
@@ -3502,7 +3482,6 @@ export function getTextBetweenNodes(nodeA: Node, nodeB: Node): string {
 
   return text;
 }
-
 ```
 
 ---
@@ -3531,7 +3510,6 @@ export function recordConsoleLog(): {
     },
   };
 }
-
 ```
 
 ---
@@ -3541,15 +3519,17 @@ export function recordConsoleLog(): {
 > **Problem Statement:** Implement a function to find the deepest DOM element that would hide a set of elements.
 
 ```typescript
-export function getLowestHidingElement(elements: HTMLElement[]): HTMLElement | null {
+export function getLowestHidingElement(
+  elements: HTMLElement[],
+): HTMLElement | null {
   if (!elements.length) return null;
 
   const isHidden = (el: HTMLElement) => {
     const style = window.getComputedStyle(el);
     return (
-      style.display === 'none' ||
-      style.visibility === 'hidden' ||
-      style.opacity === '0'
+      style.display === "none" ||
+      style.visibility === "hidden" ||
+      style.opacity === "0"
     );
   };
 
@@ -3584,7 +3564,6 @@ export function getLowestHidingElement(elements: HTMLElement[]): HTMLElement | n
 
   return null;
 }
-
 ```
 
 ---
@@ -3613,7 +3592,6 @@ export class NodeRegistry<V> {
     return this.weakMap.delete(node);
   }
 }
-
 ```
 
 ---
@@ -3627,11 +3605,10 @@ export class NodeRegistry<V> {
 ```typescript
 export function extractAnchors(htmlString: string): string[] {
   const parser = new DOMParser();
-  const doc = parser.parseFromString(htmlString, 'text/html');
-  const anchors = doc.querySelectorAll('a');
+  const doc = parser.parseFromString(htmlString, "text/html");
+  const anchors = doc.querySelectorAll("a");
   return Array.from(anchors).map((a) => a.outerHTML);
 }
-
 ```
 
 ---
@@ -3641,16 +3618,18 @@ export function extractAnchors(htmlString: string): string[] {
 > **Problem Statement:** Implement a jQuery-like utility that checks whether one DOM element contains another.
 
 ```typescript
-export function contains(container: Node | null, contained: Node | null): boolean {
+export function contains(
+  container: Node | null,
+  contained: Node | null,
+): boolean {
   if (!container || !contained) return false;
   if (container === contained) return false;
 
   return Boolean(
     container.compareDocumentPosition(contained) &
-      Node.DOCUMENT_POSITION_CONTAINED_BY
+    Node.DOCUMENT_POSITION_CONTAINED_BY,
   );
 }
-
 ```
 
 ---
@@ -3663,15 +3642,15 @@ export function contains(container: Node | null, contained: Node | null): boolea
 export function updatePath<T extends Record<string, any>>(
   obj: T,
   path: string,
-  value: any
+  value: any,
 ): T {
-  const segments = path.split('.');
+  const segments = path.split(".");
 
   const update = (current: any, index: number): any => {
     if (index === segments.length) return value;
 
     const key = segments[index];
-    const nextVal = current && typeof current === 'object' ? current[key] : {};
+    const nextVal = current && typeof current === "object" ? current[key] : {};
 
     const copy = Array.isArray(current) ? [...current] : { ...current };
     copy[key] = update(nextVal, index + 1);
@@ -3680,7 +3659,6 @@ export function updatePath<T extends Record<string, any>>(
 
   return update(obj, 0);
 }
-
 ```
 
 ---
@@ -3695,18 +3673,18 @@ type UpdaterFn<V> = (prev: V) => V;
 export function updatePathII<T extends Record<string, any>>(
   obj: T,
   path: string | (string | number)[],
-  valueOrUpdater: any | UpdaterFn<any>
+  valueOrUpdater: any | UpdaterFn<any>,
 ): T {
   const segments = Array.isArray(path)
     ? path
     : path
-        .replace(/\[(\d+)\]/g, '.$1')
-        .split('.')
+        .replace(/\[(\d+)\]/g, ".$1")
+        .split(".")
         .filter(Boolean);
 
   const update = (current: any, index: number): any => {
     if (index === segments.length) {
-      return typeof valueOrUpdater === 'function'
+      return typeof valueOrUpdater === "function"
         ? valueOrUpdater(current)
         : valueOrUpdater;
     }
@@ -3722,11 +3700,11 @@ export function updatePathII<T extends Record<string, any>>(
 
     const copy = Array.isArray(current)
       ? [...current]
-      : typeof current === 'object' && current !== null
-      ? { ...current }
-      : isNaN(Number(key))
-      ? {}
-      : [];
+      : typeof current === "object" && current !== null
+        ? { ...current }
+        : isNaN(Number(key))
+          ? {}
+          : [];
 
     copy[key] = update(nextTarget, index + 1);
     return copy;
@@ -3734,7 +3712,6 @@ export function updatePathII<T extends Record<string, any>>(
 
   return update(obj, 0);
 }
-
 ```
 
 ### Section 1: Complex UI Components & DOM Manipulations
@@ -3743,7 +3720,7 @@ export function updatePathII<T extends Record<string, any>>(
 
 > **Problem Statement:** Build a generalized data table with pagination and sorting features.
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 
 interface Column<T> {
@@ -3829,7 +3806,7 @@ export function DataTableIII<T extends Record<string, any>>({
 
 > **Problem Statement:** Build a UI to filter, create, update, and delete users.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 interface User {
@@ -3929,7 +3906,7 @@ export const UsersDatabaseUI: React.FC = () => {
 
 > **Problem Statement:** Build an interface where users can drag to select multiple cells within a grid.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 export const SelectableCells: React.FC<{ rows?: number; cols?: number }> = ({
@@ -4001,9 +3978,9 @@ export const SelectableCells: React.FC<{ rows?: number; cols?: number }> = ({
 ```typescript
 export function getElementsByTagNameHierarchy(
   hierarchy: string,
-  root: Element = document.body
+  root: Element = document.body,
 ): Element[] {
-  const tags = hierarchy.split('>').map((t) => t.trim().toLowerCase());
+  const tags = hierarchy.split(">").map((t) => t.trim().toLowerCase());
   const matches: Element[] = [];
 
   const checkHierarchy = (element: Element, tagIdx: number) => {
@@ -4032,7 +4009,6 @@ export function getElementsByTagNameHierarchy(
   findStarts(root);
   return matches;
 }
-
 ```
 
 ---
@@ -4059,7 +4035,6 @@ export function promiseWithResolvers<T = any>(): PromiseWithResolvers<T> {
 
   return { promise, resolve, reject };
 }
-
 ```
 
 ---
@@ -4068,7 +4043,7 @@ export function promiseWithResolvers<T = any>(): PromiseWithResolvers<T> {
 
 > **Problem Statement:** Build an auth code input component that allows users to enter a 6-digit verification code.
 
-```tsx
+```js
 import React, { useRef, useState } from 'react';
 
 export const AuthCodeInput: React.FC<{ length?: number; onComplete?: (code: string) => void }> = ({
@@ -4147,26 +4122,25 @@ export const AuthCodeInput: React.FC<{ length?: number; onComplete?: (code: stri
 > **Problem Statement:** Implement a hook that subscribes to and responds to media query changes (e.g. screen size, resolution, orientation, etc.).
 
 ```typescript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.matchMedia(query).matches : false
+    typeof window !== "undefined" ? window.matchMedia(query).matches : false,
   );
 
   useEffect(() => {
     const mediaQueryList = window.matchMedia(query);
     const listener = (event: MediaQueryListEvent) => setMatches(event.matches);
 
-    mediaQueryList.addEventListener('change', listener);
+    mediaQueryList.addEventListener("change", listener);
     setMatches(mediaQueryList.matches);
 
-    return () => mediaQueryList.removeEventListener('change', listener);
+    return () => mediaQueryList.removeEventListener("change", listener);
   }, [query]);
 
   return matches;
 }
-
 ```
 
 ---
@@ -4176,11 +4150,11 @@ export function useMediaQuery(query: string): boolean {
 > **Problem Statement:** Implement a hook that is similar to useState but supports a mediation process.
 
 ```typescript
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef } from "react";
 
 export function useMediatedState<T>(
   mediator: (value: T) => T,
-  initialState: T
+  initialState: T,
 ): [T, (value: React.SetStateAction<T>) => void] {
   const mediatorFn = useRef(mediator);
   mediatorFn.current = mediator;
@@ -4189,14 +4163,14 @@ export function useMediatedState<T>(
 
   const setState = useCallback((value: React.SetStateAction<T>) => {
     setInternalState((prev) => {
-      const nextVal = typeof value === 'function' ? (value as (prev: T) => T)(prev) : value;
+      const nextVal =
+        typeof value === "function" ? (value as (prev: T) => T)(prev) : value;
       return mediatorFn.current(nextVal);
     });
   }, []);
 
   return [state, setState];
 }
-
 ```
 
 ---
@@ -4206,9 +4180,11 @@ export function useMediatedState<T>(
 > **Problem Statement:** Implement a hook that manages an object value.
 
 ```typescript
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
-export function useObject<T extends Record<string, any>>(initialObject: T = {} as T) {
+export function useObject<T extends Record<string, any>>(
+  initialObject: T = {} as T,
+) {
   const [obj, setObj] = useState<T>(initialObject);
 
   const set = useCallback((key: keyof T, value: any) => {
@@ -4231,7 +4207,6 @@ export function useObject<T extends Record<string, any>>(initialObject: T = {} a
 
   return { obj, set, merge, remove, reset };
 }
-
 ```
 
 ---
@@ -4241,7 +4216,7 @@ export function useObject<T extends Record<string, any>>(initialObject: T = {} a
 > **Problem Statement:** Implement a hook that returns the previous distinct state value.
 
 ```typescript
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect } from "react";
 
 export function usePrevious<T>(value: T): T | undefined {
   const prevRef = useRef<T | undefined>(undefined);
@@ -4254,7 +4229,6 @@ export function usePrevious<T>(value: T): T | undefined {
 
   return prevRef.current;
 }
-
 ```
 
 ---
@@ -4264,7 +4238,7 @@ export function usePrevious<T>(value: T): T | undefined {
 > **Problem Statement:** Implement a hook that manages a JavaScript set.
 
 ```typescript
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback } from "react";
 
 export function useSet<T>(initialValues?: Iterable<T>) {
   const [set, setInternalSet] = useState(() => new Set<T>(initialValues));
@@ -4290,17 +4264,26 @@ export function useSet<T>(initialValues?: Iterable<T>) {
     });
   }, []);
 
-  const reset = useCallback(() => setInternalSet(new Set(initialValues)), [initialValues]);
+  const reset = useCallback(
+    () => setInternalSet(new Set(initialValues)),
+    [initialValues],
+  );
   const clear = useCallback(() => setInternalSet(new Set()), []);
 
   const actions = useMemo(
-    () => ({ add, remove, toggle, reset, clear, has: (item: T) => set.has(item) }),
-    [add, remove, toggle, reset, clear, set]
+    () => ({
+      add,
+      remove,
+      toggle,
+      reset,
+      clear,
+      has: (item: T) => set.has(item),
+    }),
+    [add, remove, toggle, reset, clear, set],
   );
 
   return [set, actions] as const;
 }
-
 ```
 
 ---
@@ -4310,7 +4293,7 @@ export function useSet<T>(initialValues?: Iterable<T>) {
 > **Problem Statement:** Implement a hook that manages a step counter for a multi-step process.
 
 ```typescript
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 export function useStep(maxStep: number, initialStep: number = 1) {
   const [currentStep, setCurrentStep] = useState(initialStep);
@@ -4323,9 +4306,12 @@ export function useStep(maxStep: number, initialStep: number = 1) {
     setCurrentStep((s) => Math.max(s - 1, 1));
   }, []);
 
-  const setStep = useCallback((step: number) => {
-    if (step >= 1 && step <= maxStep) setCurrentStep(step);
-  }, [maxStep]);
+  const setStep = useCallback(
+    (step: number) => {
+      if (step >= 1 && step <= maxStep) setCurrentStep(step);
+    },
+    [maxStep],
+  );
 
   return {
     currentStep,
@@ -4337,7 +4323,6 @@ export function useStep(maxStep: number, initialStep: number = 1) {
     reset: () => setCurrentStep(initialStep),
   };
 }
-
 ```
 
 ---
@@ -4347,7 +4332,7 @@ export function useStep(maxStep: number, initialStep: number = 1) {
 > **Problem Statement:** Implement a hook that manages a promise resolution.
 
 ```typescript
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 
 export function useQuery<T>(asyncFn: () => Promise<T>) {
   const [data, setData] = useState<T | null>(null);
@@ -4373,7 +4358,6 @@ export function useQuery<T>(asyncFn: () => Promise<T>) {
 
   return { data, error, loading, refetch: execute };
 }
-
 ```
 
 ---
@@ -4383,7 +4367,7 @@ export function useQuery<T>(asyncFn: () => Promise<T>) {
 > **Problem Statement:** Implement a hook that manages boolean state with additional convenience utility methods.
 
 ```typescript
-import { useState } from 'react';
+import { useState } from "react";
 
 export function useBoolean(initialState: boolean = false) {
   const [value, setValue] = useState(initialState);
@@ -4395,7 +4379,6 @@ export function useBoolean(initialState: boolean = false) {
     toggle: () => setValue((v) => !v),
   };
 }
-
 ```
 
 ---
@@ -4405,14 +4388,13 @@ export function useBoolean(initialState: boolean = false) {
 > **Problem Statement:** Implement a hook that returns the default value when state is null or undefined.
 
 ```typescript
-import { useState } from 'react';
+import { useState } from "react";
 
 export function useDefault<T>(defaultValue: T, initialValue?: T) {
   const [state, setState] = useState<T | null | undefined>(initialValue);
   const value = state === null || state === undefined ? defaultValue : state;
   return [value, setState] as const;
 }
-
 ```
 
 ---
@@ -4422,14 +4404,18 @@ export function useDefault<T>(defaultValue: T, initialValue?: T) {
 > **Problem Statement:** Implement a function that composes asynchronous middleware functions like in Koa.js.
 
 ```typescript
-type Middleware<T> = (context: T, next: () => Promise<void>) => Promise<void> | void;
+type Middleware<T> = (
+  context: T,
+  next: () => Promise<void>,
+) => Promise<void> | void;
 
 export function compose<T>(middlewares: Middleware<T>[]) {
   return function (context: T): Promise<void> {
     let index = -1;
 
     function dispatch(i: number): Promise<void> {
-      if (i <= index) return Promise.reject(new Error('next() called multiple times'));
+      if (i <= index)
+        return Promise.reject(new Error("next() called multiple times"));
       index = i;
       const fn = middlewares[i];
       if (!fn) return Promise.resolve();
@@ -4444,7 +4430,6 @@ export function compose<T>(middlewares: Middleware<T>[]) {
     return dispatch(0);
   };
 }
-
 ```
 
 ---
@@ -4456,18 +4441,20 @@ export function compose<T>(middlewares: Middleware<T>[]) {
 > **Problem Statement:** Implement a basic templating engine with Mustache-like placeholders (`{{variable}}`).
 
 ```typescript
-export function renderTemplate(template: string, data: Record<string, any>): string {
+export function renderTemplate(
+  template: string,
+  data: Record<string, any>,
+): string {
   return template.replace(/\{\{\s*([a-zA-Z0-9_.$]+)\s*\}\}/g, (_, key) => {
-    const keys = key.split('.');
+    const keys = key.split(".");
     let val: any = data;
     for (const k of keys) {
       val = val?.[k];
       if (val === undefined) break;
     }
-    return val !== undefined ? String(val) : '';
+    return val !== undefined ? String(val) : "";
   });
 }
-
 ```
 
 ---
@@ -4506,7 +4493,6 @@ export class LocalStorageWithExpiry {
     localStorage.removeItem(key);
   }
 }
-
 ```
 
 ---
@@ -4521,46 +4507,58 @@ export function serializeII(val: any): string {
 
   const traverse = (item: any, path: string): any => {
     if (item instanceof Set) {
-      meta[path] = 'Set';
+      meta[path] = "Set";
       return Array.from(item).map((el, i) => traverse(el, `${path}.${i}`));
     }
     if (item instanceof Map) {
-      meta[path] = 'Map';
+      meta[path] = "Map";
       return Array.from(item.entries()).map(([k, v], i) => [
         traverse(k, `${path}.k${i}`),
         traverse(v, `${path}.v${i}`),
       ]);
     }
-    if (Array.isArray(item)) return item.map((el, i) => traverse(el, `${path}.${i}`));
-    if (typeof item === 'object' && item !== null) {
+    if (Array.isArray(item))
+      return item.map((el, i) => traverse(el, `${path}.${i}`));
+    if (typeof item === "object" && item !== null) {
       const obj: any = {};
-      for (const [k, v] of Object.entries(item)) obj[k] = traverse(v, path ? `${path}.${k}` : k);
+      for (const [k, v] of Object.entries(item))
+        obj[k] = traverse(v, path ? `${path}.${k}` : k);
       return obj;
     }
     return item;
   };
 
-  return JSON.stringify({ data: traverse(val, ''), meta });
+  return JSON.stringify({ data: traverse(val, ""), meta });
 }
 
 export function deserializeII(jsonStr: string): any {
   const { data, meta } = JSON.parse(jsonStr);
 
   const restore = (item: any, path: string): any => {
-    if (meta[path] === 'Set') return new Set(item.map((el: any, i: number) => restore(el, `${path}.${i}`)));
-    if (meta[path] === 'Map') return new Map(item.map(([k, v]: any, i: number) => [restore(k, `${path}.k${i}`), restore(v, `${path}.v${i}`)]));
-    if (Array.isArray(item)) return item.map((el: any, i: number) => restore(el, `${path}.${i}`));
-    if (typeof item === 'object' && item !== null) {
+    if (meta[path] === "Set")
+      return new Set(
+        item.map((el: any, i: number) => restore(el, `${path}.${i}`)),
+      );
+    if (meta[path] === "Map")
+      return new Map(
+        item.map(([k, v]: any, i: number) => [
+          restore(k, `${path}.k${i}`),
+          restore(v, `${path}.v${i}`),
+        ]),
+      );
+    if (Array.isArray(item))
+      return item.map((el: any, i: number) => restore(el, `${path}.${i}`));
+    if (typeof item === "object" && item !== null) {
       const obj: any = {};
-      for (const [k, v] of Object.entries(item)) obj[k] = restore(v, path ? `${path}.${k}` : k);
+      for (const [k, v] of Object.entries(item))
+        obj[k] = restore(v, path ? `${path}.${k}` : k);
       return obj;
     }
     return item;
   };
 
-  return restore(data, '');
+  return restore(data, "");
 }
-
 ```
 
 ---
@@ -4570,7 +4568,11 @@ export function deserializeII(jsonStr: string): any {
 > **Problem Statement:** Implement a function that finds the corresponding DOM node on another page that has the same structure.
 
 ```typescript
-export function findCorrespondingNode(rootA: Node, rootB: Node, targetNode: Node): Node | null {
+export function findCorrespondingNode(
+  rootA: Node,
+  rootB: Node,
+  targetNode: Node,
+): Node | null {
   const path: number[] = [];
   let curr: Node | null = targetNode;
 
@@ -4590,7 +4592,6 @@ export function findCorrespondingNode(rootA: Node, rootB: Node, targetNode: Node
 
   return nodeB;
 }
-
 ```
 
 ---
@@ -4599,7 +4600,7 @@ export function findCorrespondingNode(rootA: Node, rootB: Node, targetNode: Node
 
 > **Problem Statement:** Build an image carousel that smoothly transitions between images and has a minimal DOM footprint (only rendering current, prev, and next slides).
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 export const ImageCarouselIII: React.FC<{ images: string[] }> = ({ images }) => {
@@ -4629,7 +4630,7 @@ export const ImageCarouselIII: React.FC<{ images: string[] }> = ({ images }) => 
 
 > **Problem Statement:** Build a file explorer component to navigate files and directories in a tree-like hierarchical viewer.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 interface Entry {
@@ -4672,7 +4673,7 @@ export const FileExplorer: React.FC<{ files: Entry[] }> = ({ files }) => {
 
 > **Problem Statement:** Build a nested checkboxes component with parent-child selection logic.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 export interface CheckboxNode {
@@ -4736,7 +4737,7 @@ export const NestedCheckboxes: React.FC<{ data: CheckboxNode }> = ({ data }) => 
 
 > **Problem Statement:** Build a reusable modal dialog component that can be opened and closed.
 
-```tsx
+```js
 import React from 'react';
 
 export const ModalDialog: React.FC<{ isOpen: boolean; onClose: () => void; children: React.ReactNode }> = ({
@@ -4777,7 +4778,7 @@ export class TestRunnerII {
   }
 
   it(name: string, fn: () => void): void {
-    const fullTitle = [...this.suiteStack, name].join(' -> ');
+    const fullTitle = [...this.suiteStack, name].join(" -> ");
     this.tests.push({ fullTitle, fn });
   }
 
@@ -4797,7 +4798,6 @@ export class TestRunnerII {
     return { passed, failed };
   }
 }
-
 ```
 
 ---
@@ -4810,10 +4810,18 @@ export class TestRunnerII {
 export class TestRunnerIII {
   private beforeHooks: (() => void)[] = [];
   private afterHooks: (() => void)[] = [];
-  private tests: Array<{ fn: () => void; befores: (() => void)[]; afters: (() => void)[] }> = [];
+  private tests: Array<{
+    fn: () => void;
+    befores: (() => void)[];
+    afters: (() => void)[];
+  }> = [];
 
-  beforeEach(fn: () => void): void { this.beforeHooks.push(fn); }
-  afterEach(fn: () => void): void { this.afterHooks.push(fn); }
+  beforeEach(fn: () => void): void {
+    this.beforeHooks.push(fn);
+  }
+  afterEach(fn: () => void): void {
+    this.afterHooks.push(fn);
+  }
 
   it(fn: () => void): void {
     this.tests.push({
@@ -4826,11 +4834,14 @@ export class TestRunnerIII {
   run(): void {
     for (const t of this.tests) {
       t.befores.forEach((b) => b());
-      try { t.fn(); } finally { t.afters.forEach((a) => a()); }
+      try {
+        t.fn();
+      } finally {
+        t.afters.forEach((a) => a());
+      }
     }
   }
 }
-
 ```
 
 ---
@@ -4843,23 +4854,38 @@ export class TestRunnerIII {
 export class TestRunnerIV {
   private befores: (() => Promise<void>)[] = [];
   private afters: (() => Promise<void>)[] = [];
-  private tests: Array<{ fn: () => Promise<void>; befores: (() => Promise<void>)[]; afters: (() => Promise<void>)[] }> = [];
+  private tests: Array<{
+    fn: () => Promise<void>;
+    befores: (() => Promise<void>)[];
+    afters: (() => Promise<void>)[];
+  }> = [];
 
-  beforeEach(fn: () => Promise<void>): void { this.befores.push(fn); }
-  afterEach(fn: () => Promise<void>): void { this.afters.push(fn); }
+  beforeEach(fn: () => Promise<void>): void {
+    this.befores.push(fn);
+  }
+  afterEach(fn: () => Promise<void>): void {
+    this.afters.push(fn);
+  }
 
   it(fn: () => Promise<void>): void {
-    this.tests.push({ fn, befores: [...this.befores], afters: [...this.afters] });
+    this.tests.push({
+      fn,
+      befores: [...this.befores],
+      afters: [...this.afters],
+    });
   }
 
   async run(): Promise<void> {
     for (const t of this.tests) {
       for (const b of t.befores) await b();
-      try { await t.fn(); } finally { for (const a of t.afters) await a(); }
+      try {
+        await t.fn();
+      } finally {
+        for (const a of t.afters) await a();
+      }
     }
   }
 }
-
 ```
 
 ---
@@ -4879,10 +4905,13 @@ export class Spreadsheet {
   get(cell: string): number {
     const raw = this.cells.get(cell.toUpperCase());
     if (raw === undefined) return 0;
-    if (typeof raw === 'number') return raw;
+    if (typeof raw === "number") return raw;
 
-    if (String(raw).startsWith('=')) {
-      const parts = raw.slice(1).split('+').map((s) => s.trim());
+    if (String(raw).startsWith("=")) {
+      const parts = raw
+        .slice(1)
+        .split("+")
+        .map((s) => s.trim());
       return parts.reduce((acc, token) => {
         const num = Number(token);
         return acc + (!isNaN(num) ? num : this.get(token));
@@ -4892,7 +4921,6 @@ export class Spreadsheet {
     return Number(raw) || 0;
   }
 }
-
 ```
 
 ---
@@ -4912,22 +4940,23 @@ export class SpreadsheetII {
   get(cell: string): number {
     const val = this.cells.get(cell.toUpperCase());
     if (val === undefined) return 0;
-    if (typeof val === 'number') return val;
+    if (typeof val === "number") return val;
 
-    if (String(val).startsWith('=')) {
+    if (String(val).startsWith("=")) {
       const tokens = val.slice(1).match(/([A-Z0-9]+|[\+\-\*\/])/g) || [];
       if (!tokens.length) return 0;
 
-      const resolveToken = (t: string) => (!isNaN(Number(t)) ? Number(t) : this.get(t));
+      const resolveToken = (t: string) =>
+        !isNaN(Number(t)) ? Number(t) : this.get(t);
 
       let res = resolveToken(tokens[0]);
       for (let i = 1; i < tokens.length; i += 2) {
         const op = tokens[i];
         const next = resolveToken(tokens[i + 1]);
-        if (op === '+') res += next;
-        else if (op === '-') res -= next;
-        else if (op === '*') res *= next;
-        else if (op === '/') res /= next;
+        if (op === "+") res += next;
+        else if (op === "-") res -= next;
+        else if (op === "*") res *= next;
+        else if (op === "/") res /= next;
       }
       return res;
     }
@@ -4935,7 +4964,6 @@ export class SpreadsheetII {
     return Number(val) || 0;
   }
 }
-
 ```
 
 ### `useArray`
@@ -4943,7 +4971,7 @@ export class SpreadsheetII {
 > **Problem Statement:** Implement a hook that manages an array state with convenience mutation utilities (push, remove, filter, update, clear, reset).
 
 ```typescript
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 export interface UseArrayActions<T> {
   push: (item: T) => void;
@@ -4955,7 +4983,7 @@ export interface UseArrayActions<T> {
 }
 
 export function useArray<T>(
-  initialArray: T[] | (() => T[]) = []
+  initialArray: T[] | (() => T[]) = [],
 ): [T[], UseArrayActions<T>] {
   const [array, setArray] = useState<T[]>(initialArray);
 
@@ -4967,9 +4995,12 @@ export function useArray<T>(
     setArray((prev) => prev.filter((_, i) => i !== index));
   }, []);
 
-  const filter = useCallback((predicate: (item: T, index: number) => boolean) => {
-    setArray((prev) => prev.filter(predicate));
-  }, []);
+  const filter = useCallback(
+    (predicate: (item: T, index: number) => boolean) => {
+      setArray((prev) => prev.filter(predicate));
+    },
+    [],
+  );
 
   const update = useCallback((index: number, newItem: T) => {
     setArray((prev) => {
@@ -4984,7 +5015,9 @@ export function useArray<T>(
   }, []);
 
   const reset = useCallback(() => {
-    setArray(typeof initialArray === 'function' ? initialArray() : initialArray);
+    setArray(
+      typeof initialArray === "function" ? initialArray() : initialArray,
+    );
   }, [initialArray]);
 
   const actions: UseArrayActions<T> = {
@@ -4998,7 +5031,6 @@ export function useArray<T>(
 
   return [array, actions];
 }
-
 ```
 
 Here is a focused breakdown of the trickiest problems from the set, detailing edge cases, optimal space/time tradeoffs, and production-grade test suites.
@@ -5009,9 +5041,9 @@ Here is a focused breakdown of the trickiest problems from the set, detailing ed
 
 **Tricky Edge Cases**
 
-* **Out-of-order writes**: If records arrive with timestamps older than the latest entry, a plain `.push()` breaks binary search.
-* **Exact vs. Interstitial Timestamps**: Querying a timestamp that falls between two records must return the earlier record, not undefined.
-* **Timestamps earlier than the first record**: Must return `undefined`.
+- **Out-of-order writes**: If records arrive with timestamps older than the latest entry, a plain `.push()` breaks binary search.
+- **Exact vs. Interstitial Timestamps**: Querying a timestamp that falls between two records must return the earlier record, not undefined.
+- **Timestamps earlier than the first record**: Must return `undefined`.
 
 **Hardened Implementation**
 
@@ -5070,27 +5102,25 @@ export class MapWithHistory<K, V> {
     return result;
   }
 }
-
 ```
 
 **Test Suite**
 
 ```typescript
-describe('MapWithHistory', () => {
-  it('handles out-of-order sets and range queries', () => {
+describe("MapWithHistory", () => {
+  it("handles out-of-order sets and range queries", () => {
     const map = new MapWithHistory<string, string>();
-    map.set('user', 'v1', 100);
-    map.set('user', 'v3', 300);
-    map.set('user', 'v2', 200); // Out-of-order insertion
+    map.set("user", "v1", 100);
+    map.set("user", "v3", 300);
+    map.set("user", "v2", 200); // Out-of-order insertion
 
-    expect(map.get('user', 50)).toBeUndefined();
-    expect(map.get('user', 100)).toBe('v1');
-    expect(map.get('user', 150)).toBe('v1');
-    expect(map.get('user', 250)).toBe('v2');
-    expect(map.get('user', 500)).toBe('v3');
+    expect(map.get("user", 50)).toBeUndefined();
+    expect(map.get("user", 100)).toBe("v1");
+    expect(map.get("user", 150)).toBe("v1");
+    expect(map.get("user", 250)).toBe("v2");
+    expect(map.get("user", 500)).toBe("v3");
   });
 });
-
 ```
 
 ---
@@ -5099,9 +5129,9 @@ describe('MapWithHistory', () => {
 
 **Tricky Edge Cases**
 
-* **Nested collections**: Maps containing Sets, or Sets containing custom objects with `undefined` properties.
-* **Complex Map Keys**: Maps where keys are not plain strings (e.g., objects or numbers).
-* **Sparse Arrays**: Handling array holes without corrupting paths.
+- **Nested collections**: Maps containing Sets, or Sets containing custom objects with `undefined` properties.
+- **Complex Map Keys**: Maps where keys are not plain strings (e.g., objects or numbers).
+- **Sparse Arrays**: Handling array holes without corrupting paths.
 
 **Hardened Implementation**
 
@@ -5116,29 +5146,29 @@ export function serialize(value: any): string {
 
   const transform = (val: any, path: string): any => {
     if (val === undefined) {
-      meta[path] = 'undefined';
+      meta[path] = "undefined";
       return null;
     }
-    if (typeof val === 'bigint') {
-      meta[path] = 'bigint';
+    if (typeof val === "bigint") {
+      meta[path] = "bigint";
       return val.toString();
     }
     if (val instanceof Date) {
-      meta[path] = 'Date';
+      meta[path] = "Date";
       return val.toISOString();
     }
     if (val instanceof RegExp) {
-      meta[path] = 'RegExp';
+      meta[path] = "RegExp";
       return { source: val.source, flags: val.flags };
     }
     if (val instanceof Set) {
-      meta[path] = 'Set';
+      meta[path] = "Set";
       return Array.from(val).map((item, idx) =>
-        transform(item, path ? `${path}.${idx}` : `${idx}`)
+        transform(item, path ? `${path}.${idx}` : `${idx}`),
       );
     }
     if (val instanceof Map) {
-      meta[path] = 'Map';
+      meta[path] = "Map";
       return Array.from(val.entries()).map(([k, v], idx) => [
         transform(k, `${path}.k${idx}`),
         transform(v, `${path}.v${idx}`),
@@ -5146,10 +5176,10 @@ export function serialize(value: any): string {
     }
     if (Array.isArray(val)) {
       return val.map((item, idx) =>
-        transform(item, path ? `${path}.${idx}` : `${idx}`)
+        transform(item, path ? `${path}.${idx}` : `${idx}`),
       );
     }
-    if (typeof val === 'object' && val !== null) {
+    if (typeof val === "object" && val !== null) {
       const res: Record<string, any> = {};
       for (const [k, v] of Object.entries(val)) {
         res[k] = transform(v, path ? `${path}.${k}` : k);
@@ -5159,7 +5189,7 @@ export function serialize(value: any): string {
     return val;
   };
 
-  const data = transform(value, '');
+  const data = transform(value, "");
   return JSON.stringify({ data, meta });
 }
 
@@ -5169,31 +5199,31 @@ export function deserialize(raw: string): any {
   const restore = (val: any, path: string): any => {
     const type = meta[path];
 
-    if (type === 'undefined') return undefined;
-    if (type === 'bigint') return BigInt(val);
-    if (type === 'Date') return new Date(val);
-    if (type === 'RegExp') return new RegExp(val.source, val.flags);
-    if (type === 'Set') {
+    if (type === "undefined") return undefined;
+    if (type === "bigint") return BigInt(val);
+    if (type === "Date") return new Date(val);
+    if (type === "RegExp") return new RegExp(val.source, val.flags);
+    if (type === "Set") {
       return new Set(
         val.map((item: any, idx: number) =>
-          restore(item, path ? `${path}.${idx}` : `${idx}`)
-        )
+          restore(item, path ? `${path}.${idx}` : `${idx}`),
+        ),
       );
     }
-    if (type === 'Map') {
+    if (type === "Map") {
       return new Map(
         val.map(([k, v]: [any, any], idx: number) => [
           restore(k, `${path}.k${idx}`),
           restore(v, `${path}.v${idx}`),
-        ])
+        ]),
       );
     }
     if (Array.isArray(val)) {
       return val.map((item, idx) =>
-        restore(item, path ? `${path}.${idx}` : `${idx}`)
+        restore(item, path ? `${path}.${idx}` : `${idx}`),
       );
     }
-    if (typeof val === 'object' && val !== null) {
+    if (typeof val === "object" && val !== null) {
       const res: Record<string, any> = {};
       for (const [k, v] of Object.entries(val)) {
         res[k] = restore(v, path ? `${path}.${k}` : k);
@@ -5203,20 +5233,19 @@ export function deserialize(raw: string): any {
     return val;
   };
 
-  return restore(data, '');
+  return restore(data, "");
 }
-
 ```
 
 **Test Suite**
 
 ```typescript
-describe('Superjson', () => {
-  it('serializes and deserializes Sets, Maps, and nested BigInts', () => {
+describe("Superjson", () => {
+  it("serializes and deserializes Sets, Maps, and nested BigInts", () => {
     const original = {
-      timestamp: new Date('2026-01-01T00:00:00Z'),
-      tokens: new Set(['auth', 'refresh']),
-      idMap: new Map<string, bigint>([['user_1', BigInt(9007199254740991)]]),
+      timestamp: new Date("2026-01-01T00:00:00Z"),
+      tokens: new Set(["auth", "refresh"]),
+      idMap: new Map<string, bigint>([["user_1", BigInt(9007199254740991)]]),
       pattern: /^[a-z]+$/gi,
       optionalField: undefined,
     };
@@ -5226,13 +5255,12 @@ describe('Superjson', () => {
 
     expect(result.timestamp instanceof Date).toBe(true);
     expect(result.tokens instanceof Set).toBe(true);
-    expect(result.tokens.has('auth')).toBe(true);
-    expect(result.idMap.get('user_1')).toBe(BigInt(9007199254740991));
-    expect(result.pattern.test('hello')).toBe(true);
+    expect(result.tokens.has("auth")).toBe(true);
+    expect(result.idMap.get("user_1")).toBe(BigInt(9007199254740991));
+    expect(result.pattern.test("hello")).toBe(true);
     expect(result.optionalField).toBeUndefined();
   });
 });
-
 ```
 
 ---
@@ -5241,8 +5269,8 @@ describe('Superjson', () => {
 
 **Complexity Tradeoffs**
 
-* **Insertion Sort Array**: $O(N)$ insertion, $O(1)$ lookup. Ideal for JS engines in small-to-medium benchmarks.
-* **Dual Min-Max Heaps**: $O(\log N)$ insertion, $O(1)$ lookup. Required for heavy real-time data ingestion.
+- **Insertion Sort Array**: $O(N)$ insertion, $O(1)$ lookup. Ideal for JS engines in small-to-medium benchmarks.
+- **Dual Min-Max Heaps**: $O(\log N)$ insertion, $O(1)$ lookup. Required for heavy real-time data ingestion.
 
 **Heap-Based $O(\log N)$ Implementation**
 
@@ -5288,10 +5316,14 @@ class MinHeap {
       const right = (idx << 1) + 2;
 
       if (left < len && this.heap[left] < this.heap[smallest]) smallest = left;
-      if (right < len && this.heap[right] < this.heap[smallest]) smallest = right;
+      if (right < len && this.heap[right] < this.heap[smallest])
+        smallest = right;
 
       if (smallest === idx) break;
-      [this.heap[idx], this.heap[smallest]] = [this.heap[smallest], this.heap[idx]];
+      [this.heap[idx], this.heap[smallest]] = [
+        this.heap[smallest],
+        this.heap[idx],
+      ];
       idx = smallest;
     }
   }
@@ -5321,14 +5353,13 @@ export class MedianFinderHeap {
     return (-this.maxHeap.peek() + this.minHeap.peek()) / 2;
   }
 }
-
 ```
 
 **Test Suite**
 
 ```typescript
-describe('MedianFinderHeap', () => {
-  it('computes rolling medians accurately', () => {
+describe("MedianFinderHeap", () => {
+  it("computes rolling medians accurately", () => {
     const mf = new MedianFinderHeap();
     mf.addNum(5);
     expect(mf.findMedian()).toBe(5);
@@ -5343,7 +5374,6 @@ describe('MedianFinderHeap', () => {
     expect(mf.findMedian()).toBe(4); // [1, 3, 5, 15] -> (3 + 5)/2
   });
 });
-
 ```
 
 Which category would you like to build end-to-end integration tests for next?
@@ -5360,7 +5390,10 @@ interface ListNode {
   next: ListNode | null;
 }
 
-function mergeTwoLists(l1: ListNode | null, l2: ListNode | null): ListNode | null {
+function mergeTwoLists(
+  l1: ListNode | null,
+  l2: ListNode | null,
+): ListNode | null {
   const dummy: ListNode = { val: 0, next: null };
   let curr = dummy;
 
@@ -5378,7 +5411,6 @@ function mergeTwoLists(l1: ListNode | null, l2: ListNode | null): ListNode | nul
   curr.next = l1 !== null ? l1 : l2;
   return dummy.next;
 }
-
 ```
 
 ---
@@ -5405,7 +5437,6 @@ function rotate(matrix: number[][]): void {
     matrix[i].reverse();
   }
 }
-
 ```
 
 ---
@@ -5452,7 +5483,6 @@ function setZeroes(matrix: number[][]): void {
     for (let r = 0; r < m; r++) matrix[r][0] = 0;
   }
 }
-
 ```
 
 ---
@@ -5481,7 +5511,6 @@ function minMeetingRooms(intervals: number[][]): number {
 
   return rooms;
 }
-
 ```
 
 ---
@@ -5511,7 +5540,6 @@ function countComponents(n: number, edges: number[][]): number {
 
   return count;
 }
-
 ```
 
 ---
@@ -5540,7 +5568,6 @@ function bubbleSort(arr: number[]): number[] {
 
   return result;
 }
-
 ```
 
 ---
@@ -5555,7 +5582,11 @@ interface Edge {
   weight: number;
 }
 
-function dijkstra(n: number, adjList: Map<number, Edge[]>, source: number): number[] {
+function dijkstra(
+  n: number,
+  adjList: Map<number, Edge[]>,
+  source: number,
+): number[] {
   const distances = new Array(n).fill(Infinity);
   const visited = new Set<number>();
   distances[source] = 0;
@@ -5581,7 +5612,6 @@ function dijkstra(n: number, adjList: Map<number, Edge[]>, source: number): numb
 
   return distances;
 }
-
 ```
 
 ---
@@ -5594,7 +5624,9 @@ function dijkstra(n: number, adjList: Map<number, Edge[]>, source: number): numb
 export class MinHeap<T = number> {
   private heap: T[] = [];
 
-  constructor(private compare: (a: T, b: T) => number = (a: any, b: any) => a - b) {}
+  constructor(
+    private compare: (a: T, b: T) => number = (a: any, b: any) => a - b,
+  ) {}
 
   push(val: T): void {
     this.heap.push(val);
@@ -5633,16 +5665,23 @@ export class MinHeap<T = number> {
       const left = (idx << 1) + 1;
       const right = (idx << 1) + 2;
 
-      if (left < len && this.compare(this.heap[left], this.heap[smallest]) < 0) smallest = left;
-      if (right < len && this.compare(this.heap[right], this.heap[smallest]) < 0) smallest = right;
+      if (left < len && this.compare(this.heap[left], this.heap[smallest]) < 0)
+        smallest = left;
+      if (
+        right < len &&
+        this.compare(this.heap[right], this.heap[smallest]) < 0
+      )
+        smallest = right;
 
       if (smallest === idx) break;
-      [this.heap[idx], this.heap[smallest]] = [this.heap[smallest], this.heap[idx]];
+      [this.heap[idx], this.heap[smallest]] = [
+        this.heap[smallest],
+        this.heap[idx],
+      ];
       idx = smallest;
     }
   }
 }
-
 ```
 
 ---
@@ -5715,7 +5754,6 @@ export class LinkedList<T> {
     return this.length;
   }
 }
-
 ```
 
 ---
@@ -5727,16 +5765,19 @@ export class LinkedList<T> {
 > **Problem Statement:** Implement a simplified focus trap that keeps Tab navigation inside a container.
 
 ```typescript
-export function createFocusTrap(container: HTMLElement): { release: () => void } {
-  const focusableSelectors = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+export function createFocusTrap(container: HTMLElement): {
+  release: () => void;
+} {
+  const focusableSelectors =
+    'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
   const previouslyFocused = document.activeElement as HTMLElement | null;
 
   const handleKeyDown = (e: KeyboardEvent) => {
-    if (e.key !== 'Tab') return;
+    if (e.key !== "Tab") return;
 
     const focusables = Array.from(
-      container.querySelectorAll<HTMLElement>(focusableSelectors)
-    ).filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null);
+      container.querySelectorAll<HTMLElement>(focusableSelectors),
+    ).filter((el) => !el.hasAttribute("disabled") && el.offsetParent !== null);
 
     if (focusables.length === 0) {
       e.preventDefault();
@@ -5755,18 +5796,18 @@ export function createFocusTrap(container: HTMLElement): { release: () => void }
     }
   };
 
-  container.addEventListener('keydown', handleKeyDown);
-  const firstFocusable = container.querySelector<HTMLElement>(focusableSelectors);
+  container.addEventListener("keydown", handleKeyDown);
+  const firstFocusable =
+    container.querySelector<HTMLElement>(focusableSelectors);
   firstFocusable?.focus();
 
   return {
     release: () => {
-      container.removeEventListener('keydown', handleKeyDown);
+      container.removeEventListener("keydown", handleKeyDown);
       previouslyFocused?.focus();
     },
   };
 }
-
 ```
 
 ---
@@ -5779,7 +5820,10 @@ export function createFocusTrap(container: HTMLElement): { release: () => void }
 export class SlidingWindowRateLimiter {
   private timestamps: number[] = [];
 
-  constructor(private limit: number, private windowMs: number) {}
+  constructor(
+    private limit: number,
+    private windowMs: number,
+  ) {}
 
   isAllowed(timestamp: number = Date.now()): boolean {
     const windowStart = timestamp - this.windowMs;
@@ -5793,7 +5837,6 @@ export class SlidingWindowRateLimiter {
     return false;
   }
 }
-
 ```
 
 ---
@@ -5805,28 +5848,34 @@ export class SlidingWindowRateLimiter {
 ```typescript
 function escapeHTML(str: string): string {
   return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
-export function renderTemplateII(template: string, context: Record<string, any>): string {
+export function renderTemplateII(
+  template: string,
+  context: Record<string, any>,
+): string {
   const resolve = (path: string): any => {
-    const keys = path.trim().split('.');
+    const keys = path.trim().split(".");
     let val = context;
     for (const k of keys) {
-      if (val === undefined || val === null) return '';
+      if (val === undefined || val === null) return "";
       val = val[k];
     }
-    return val !== undefined && val !== null ? val : '';
+    return val !== undefined && val !== null ? val : "";
   };
 
   // 1. Raw output: {{{key}}}
-  let output = template.replace(/\{\{\{\s*([a-zA-Z0-9_.$]+)\s*\}\}\}/g, (_, path) => {
-    return String(resolve(path));
-  });
+  let output = template.replace(
+    /\{\{\{\s*([a-zA-Z0-9_.$]+)\s*\}\}\}/g,
+    (_, path) => {
+      return String(resolve(path));
+    },
+  );
 
   // 2. Escaped output: {{key}}
   output = output.replace(/\{\{\s*([a-zA-Z0-9_.$]+)\s*\}\}/g, (_, path) => {
@@ -5835,7 +5884,6 @@ export function renderTemplateII(template: string, context: Record<string, any>)
 
   return output;
 }
-
 ```
 
 ---
@@ -5848,13 +5896,13 @@ export function renderTemplateII(template: string, context: Record<string, any>)
 export class URLSearchParamsReadonly {
   private params: [string, string][] = [];
 
-  constructor(init: string = '') {
-    if (init.startsWith('?')) init = init.slice(1);
+  constructor(init: string = "") {
+    if (init.startsWith("?")) init = init.slice(1);
     if (init) {
-      for (const pair of init.split('&')) {
+      for (const pair of init.split("&")) {
         if (!pair) continue;
-        const [k, v] = pair.split('=');
-        this.params.push([decodeURIComponent(k), decodeURIComponent(v || '')]);
+        const [k, v] = pair.split("=");
+        this.params.push([decodeURIComponent(k), decodeURIComponent(v || "")]);
       }
     }
   }
@@ -5884,7 +5932,6 @@ export class URLSearchParamsReadonly {
     return [...this.params];
   }
 }
-
 ```
 
 ---
@@ -5919,11 +5966,14 @@ export class SpreadsheetIII {
 
     const raw = this.rawCells.get(cell);
     if (raw === undefined) return 0;
-    if (typeof raw === 'number') return raw;
+    if (typeof raw === "number") return raw;
 
-    if (String(raw).startsWith('=')) {
+    if (String(raw).startsWith("=")) {
       visiting.add(cell);
-      const parts = raw.slice(1).split('+').map((s) => s.trim());
+      const parts = raw
+        .slice(1)
+        .split("+")
+        .map((s) => s.trim());
       let total = 0;
 
       for (const token of parts) {
@@ -5945,7 +5995,6 @@ export class SpreadsheetIII {
     return val;
   }
 }
-
 ```
 
 ---
@@ -5955,13 +6004,17 @@ export class SpreadsheetIII {
 > **Problem Statement:** Implement a function to write a value to a deeply nested path within an object.
 
 ```typescript
-export function deepSet(obj: Record<string, any>, path: string | string[], value: any): Record<string, any> {
-  const keys = Array.isArray(path) ? path : path.split('.');
+export function deepSet(
+  obj: Record<string, any>,
+  path: string | string[],
+  value: any,
+): Record<string, any> {
+  const keys = Array.isArray(path) ? path : path.split(".");
   let curr = obj;
 
   for (let i = 0; i < keys.length - 1; i++) {
     const key = keys[i];
-    if (!(key in curr) || typeof curr[key] !== 'object' || curr[key] === null) {
+    if (!(key in curr) || typeof curr[key] !== "object" || curr[key] === null) {
       curr[key] = {};
     }
     curr = curr[key];
@@ -5970,7 +6023,6 @@ export function deepSet(obj: Record<string, any>, path: string | string[], value
   curr[keys[keys.length - 1]] = value;
   return obj;
 }
-
 ```
 
 ---
@@ -5983,14 +6035,14 @@ export function deepSet(obj: Record<string, any>, path: string | string[], value
 export function deepSetII(
   obj: Record<string, any>,
   path: string | string[],
-  value: any
+  value: any,
 ): Record<string, any> {
-  const keys = Array.isArray(path) ? path : path.split('.');
+  const keys = Array.isArray(path) ? path : path.split(".");
   let curr = obj;
 
   for (let i = 0; i < keys.length - 1; i++) {
     const key = keys[i];
-    if (!(key in curr) || typeof curr[key] !== 'object' || curr[key] === null) {
+    if (!(key in curr) || typeof curr[key] !== "object" || curr[key] === null) {
       curr[key] = {};
     }
     curr = curr[key];
@@ -6002,9 +6054,9 @@ export function deepSetII(
   if (Array.isArray(target) && Array.isArray(value)) {
     curr[leafKey] = [...target, ...value];
   } else if (
-    typeof target === 'object' &&
+    typeof target === "object" &&
     target !== null &&
-    typeof value === 'object' &&
+    typeof value === "object" &&
     value !== null &&
     !Array.isArray(target) &&
     !Array.isArray(value)
@@ -6016,7 +6068,6 @@ export function deepSetII(
 
   return obj;
 }
-
 ```
 
 ---
@@ -6030,7 +6081,7 @@ export function delegate(
   container: HTMLElement,
   eventType: string,
   selector: string,
-  handler: (event: Event, target: HTMLElement) => void
+  handler: (event: Event, target: HTMLElement) => void,
 ): () => void {
   const listener = (event: Event) => {
     let target = event.target as HTMLElement | null;
@@ -6050,5 +6101,4 @@ export function delegate(
     container.removeEventListener(eventType, listener);
   };
 }
-
 ```

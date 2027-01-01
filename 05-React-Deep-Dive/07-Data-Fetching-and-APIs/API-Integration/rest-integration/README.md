@@ -12,7 +12,7 @@ Written against **React 19** and **TanStack Query v5**.
 
 **Server state is not application state.**
 
-`useState` and Redux hold state you *own*: a modal is open, a form is
+`useState` and Redux hold state you _own_: a modal is open, a form is
 half-typed. You are the source of truth.
 
 Data from a REST API is different. It is a **cache of something you do not
@@ -78,17 +78,17 @@ one seam.
 
 ```js
 // BROKEN — a 500 lands in .then(), not .catch()
-fetch('/api/users')
+fetch("/api/users")
   .then((res) => res.json())
   .then(setData)
-  .catch(setError);        // never fires for HTTP errors
+  .catch(setError); // never fires for HTTP errors
 
 // CORRECT
-const res = await fetch('/api/users');
+const res = await fetch("/api/users");
 if (!res.ok) throw new HttpError(res.statusText, { status: res.status });
 ```
 
-`fetch` only rejects when the request *never completed* — DNS failure,
+`fetch` only rejects when the request _never completed_ — DNS failure,
 offline, CORS. A 404 is a perfectly successful HTTP round trip as far as
 `fetch` is concerned.
 
@@ -103,22 +103,22 @@ you control it.
 Every request has four possible renderings, and skipping any of them is a
 bug users will find:
 
-```jsx
-if (isLoading) return <Skeleton />;        // first load, no data yet
-if (error)     return <ErrorState />;      // failed
-if (!data.length) return <EmptyState />;   // succeeded, nothing to show
-return <List items={data} />;              // succeeded, has data
+```js
+if (isLoading) return <Skeleton />; // first load, no data yet
+if (error) return <ErrorState />; // failed
+if (!data.length) return <EmptyState />; // succeeded, nothing to show
+return <List items={data} />; // succeeded, has data
 ```
 
 Two refinements that separate a polished app from a rough one:
 
-**`isLoading` ≠ `isFetching`.** `isLoading` is the *first* load. `isFetching`
-is *any* load, including a background refresh. Use `isLoading` for the
+**`isLoading` ≠ `isFetching`.** `isLoading` is the _first_ load. `isFetching`
+is _any_ load, including a background refresh. Use `isLoading` for the
 skeleton, `isFetching` for a subtle indicator. Conflating them means the
 list blanks out every time it silently refreshes.
 
 **Skeletons beat spinners.** A skeleton holds the layout, so nothing jumps
-when data arrives (good CLS), and it communicates the *shape* of what is
+when data arrives (good CLS), and it communicates the _shape_ of what is
 coming.
 
 ---
@@ -127,20 +127,20 @@ coming.
 
 The bug most React data-fetching code has:
 
-```jsx
+```js
 // BROKEN
 useEffect(() => {
   fetch(`/api/search?q=${query}`)
     .then((r) => r.json())
-    .then(setResults);        // whichever finishes LAST wins
+    .then(setResults); // whichever finishes LAST wins
 }, [query]);
 ```
 
-Type `a`, then `ab`. If the request for `a` is slower, it resolves *second*
+Type `a`, then `ab`. If the request for `a` is slower, it resolves _second_
 and overwrites the results for `ab`. The box says "ab"; the list shows
 results for "a".
 
-```jsx
+```js
 // CORRECT
 useEffect(() => {
   const controller = new AbortController();
@@ -148,10 +148,17 @@ useEffect(() => {
 
   fetch(`/api/search?q=${query}`, { signal: controller.signal })
     .then((r) => r.json())
-    .then((data) => { if (!cancelled) setResults(data); })
-    .catch((err) => { if (err.name !== 'AbortError') setError(err); });
+    .then((data) => {
+      if (!cancelled) setResults(data);
+    })
+    .catch((err) => {
+      if (err.name !== "AbortError") setError(err);
+    });
 
-  return () => { cancelled = true; controller.abort(); };
+  return () => {
+    cancelled = true;
+    controller.abort();
+  };
 }, [query]);
 ```
 
@@ -173,7 +180,7 @@ Four failures need four different responses. Collapsing them into
 | ------------------------------------- | ------ | ----------------------------------------- |
 | `NetworkError` — offline, DNS, CORS   | Yes    | "You appear to be offline"                |
 | `TimeoutError` — our deadline elapsed | Yes    | "That took too long"                      |
-| `AbortError` — *we* cancelled         | No     | **Nothing** — this is not a failure       |
+| `AbortError` — _we_ cancelled         | No     | **Nothing** — this is not a failure       |
 | `HttpError` 4xx                       | No     | Server's own message (written for humans) |
 | `HttpError` 5xx                       | Yes    | Generic — never leak the body             |
 
@@ -198,9 +205,11 @@ The fix is a **single in-flight refresh promise** every 401 awaits:
 let refreshPromise = null;
 
 function refreshAccessToken() {
-  if (refreshPromise) return refreshPromise;    // everyone shares this one
+  if (refreshPromise) return refreshPromise; // everyone shares this one
 
-  refreshPromise = doRefresh().finally(() => { refreshPromise = null; });
+  refreshPromise = doRefresh().finally(() => {
+    refreshPromise = null;
+  });
   return refreshPromise;
 }
 ```
@@ -237,7 +246,7 @@ onSettled: () => client.invalidateQueries({ queryKey: key }),
 ```
 
 `cancelQueries` is the step people skip: without it, a refetch that was
-already in flight can land *after* your optimistic write and undo it.
+already in flight can land _after_ your optimistic write and undo it.
 
 Use optimism where success is near-certain and cheap to reverse — likes,
 toggles, reordering, adding a comment. Do **not** use it for payments,
@@ -258,7 +267,7 @@ automatically when the action throws.
 | Stable under writes | **No**                  | Yes                    |
 | Fast at depth       | No — the DB still scans | Yes                    |
 
-Offset pagination *duplicates and skips rows* when the underlying data
+Offset pagination _duplicates and skips rows_ when the underlying data
 changes while a user is paging — an insert shifts everything across page
 boundaries. For a feed, that is a visible bug; use cursors. For an admin
 table where page numbers matter, offset is fine.
@@ -270,14 +279,14 @@ table where page numbers matter, offset is fine.
 `use()` unwraps a promise during render, so there is no `isLoading` branch
 and no `useEffect`:
 
-```jsx
+```js
 function UserDetail({ userPromise }) {
-  const user = use(userPromise);   // suspends until it settles
+  const user = use(userPromise); // suspends until it settles
   return <h2>{user.name}</h2>;
 }
 ```
 
-**The rule that breaks people:** do *not* create the promise inside the
+**The rule that breaks people:** do _not_ create the promise inside the
 component that `use()`s it. Every render would make a new promise → suspend
 → re-render → new promise → infinite loop. The promise must come from a
 parent, a cache, or a router loader.
@@ -356,26 +365,26 @@ Before calling an integration done:
 
 ## Interview questions this covers
 
-1. *Why doesn't `fetch` reject on a 404?* → It only rejects when the request
+1. _Why doesn't `fetch` reject on a 404?_ → It only rejects when the request
    never completes. HTTP errors are successful round trips.
-2. *How do you cancel a request in React?* → `AbortController`, aborted in
+2. _How do you cancel a request in React?_ → `AbortController`, aborted in
    the effect cleanup, plus a `cancelled` flag for the resolved-but-torn-down
    window.
-3. *A user types fast and sees stale results. Why?* → Race condition; the
+3. _A user types fast and sees stale results. Why?_ → Race condition; the
    slower earlier request resolves last. Abort + ignore stale.
-4. *Build a `useFetch` with caching and dedup.* → `hooks/useQueryCache.js`.
-5. *What is stale-while-revalidate?* → Serve the cached value immediately,
+4. _Build a `useFetch` with caching and dedup._ → `hooks/useQueryCache.js`.
+5. _What is stale-while-revalidate?_ → Serve the cached value immediately,
    refetch in the background, swap when it lands. No spinner on repeat views.
-6. *Where do you store a JWT?* → `httpOnly` cookie; access token in memory.
+6. _Where do you store a JWT?_ → `httpOnly` cookie; access token in memory.
    Not `localStorage` — XSS reads it.
-7. *Ten requests 401 at once. What happens?* → Without single-flight refresh,
+7. _Ten requests 401 at once. What happens?_ → Without single-flight refresh,
    ten refreshes and a logout. Share one promise.
-8. *How do optimistic updates roll back?* → Snapshot in `onMutate`, restore
+8. _How do optimistic updates roll back?_ → Snapshot in `onMutate`, restore
    in `onError`, `invalidate` in `onSettled`. Cancel in-flight queries first.
-9. *Offset vs cursor pagination?* → Offset duplicates/skips under concurrent
+9. _Offset vs cursor pagination?_ → Offset duplicates/skips under concurrent
    writes and is slow at depth; cursor is stable and fast but has no page
    numbers.
-10. *Why not just `useEffect`?* → No cache, no dedup, no revalidation, no
+10. _Why not just `useEffect`?_ → No cache, no dedup, no revalidation, no
     retry, and it is easy to get races and cleanup wrong.
 
 <https://www.sitepoint.com/react-19-use-hook-data-fetching-patterns-that-actually-work/>

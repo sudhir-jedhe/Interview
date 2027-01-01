@@ -1,6 +1,6 @@
 # Dynamic Segment Extracted With `useParams`
 
-```jsx
+```js
 // <Route path="/posts/:postId" element={<Post />} />
 function Post() {
   const { postId } = useParams();

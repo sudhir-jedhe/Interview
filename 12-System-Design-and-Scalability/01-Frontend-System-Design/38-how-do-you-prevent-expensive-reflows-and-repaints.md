@@ -113,7 +113,7 @@ Bad approach:
 ```javascript
 const boxes = document.querySelectorAll(".box");
 
-boxes.forEach(box => {
+boxes.forEach((box) => {
   box.style.width = "200px";
 
   console.log(box.offsetHeight);
@@ -132,10 +132,10 @@ Better approach:
 const boxes = document.querySelectorAll(".box");
 
 // Read first
-const heights = [...boxes].map(box => box.offsetHeight);
+const heights = [...boxes].map((box) => box.offsetHeight);
 
 // Write afterward
-boxes.forEach(box => {
+boxes.forEach((box) => {
   box.style.width = "200px";
 });
 ```
@@ -201,13 +201,9 @@ React itself does not directly trigger browser reflow every time a component ren
 
 Example:
 
-```jsx
+```js
 const ProductCard = React.memo(function ProductCard({ product }) {
-  return (
-    <div className="product-card">
-      {product.name}
-    </div>
-  );
+  return <div className="product-card">{product.name}</div>;
 });
 ```
 

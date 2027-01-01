@@ -14,11 +14,10 @@ A robust measurement hook requires handling three core constraints:
 
 ```typescript
 // useIsomorphicLayoutEffect.ts
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from "react";
 
 export const useIsomorphicLayoutEffect =
-  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
-
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 ```
 
 ---
@@ -27,8 +26,8 @@ export const useIsomorphicLayoutEffect =
 
 ```typescript
 // useMeasure.ts
-import { useState, useCallback, useRef } from 'react';
-import { useIsomorphicLayoutEffect } from './useIsomorphicLayoutEffect';
+import { useState, useCallback, useRef } from "react";
+import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 
 export interface Dimensions {
   width: number;
@@ -120,14 +119,13 @@ export function useMeasure<T extends HTMLElement = HTMLDivElement>() {
 
   return [ref, rect] as const;
 }
-
 ```
 
 ---
 
 **Step 3: Example Usage (Flicker-Free Tooltip / Box Tracker)**
 
-```tsx
+```js
 import React from 'react';
 import { useMeasure } from './useMeasure';
 
@@ -159,6 +157,6 @@ export function ResponsiveCard() {
 
 **Key Technical Details**
 
-* **Synchronous First Measurement:** Reading `element.getBoundingClientRect()` inside `useIsomorphicLayoutEffect` ensures that any secondary state update finishes in the exact same frame before pixels are painted to the screen.
-* **Equality Guards:** `setRect((prev) => ...)` compares measurements prior to state updates to avoid infinite loops and unnecessary render cycles during micro-resizes.
-* **Cleanup Safety:** Disconnecting `ResizeObserver` in the effect cleanup prevents memory leaks when components unmount or elements detach.
+- **Synchronous First Measurement:** Reading `element.getBoundingClientRect()` inside `useIsomorphicLayoutEffect` ensures that any secondary state update finishes in the exact same frame before pixels are painted to the screen.
+- **Equality Guards:** `setRect((prev) => ...)` compares measurements prior to state updates to avoid infinite loops and unnecessary render cycles during micro-resizes.
+- **Cleanup Safety:** Disconnecting `ResizeObserver` in the effect cleanup prevents memory leaks when components unmount or elements detach.

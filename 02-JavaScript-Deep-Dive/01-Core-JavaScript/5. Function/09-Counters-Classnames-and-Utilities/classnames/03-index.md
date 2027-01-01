@@ -39,7 +39,7 @@ export default function classNames(...args: Array<ClassValue>): string {
       const argType = typeof arg;
 
       // Handle string and number types
-      if (argType === 'string' || argType === 'number') {
+      if (argType === "string" || argType === "number") {
         classes.add(String(arg)); // Use add to handle de-duplication
         return;
       }
@@ -51,7 +51,7 @@ export default function classNames(...args: Array<ClassValue>): string {
       }
 
       // Handle objects (check for truthy values)
-      if (argType === 'object') {
+      if (argType === "object") {
         const objArg = arg as ClassDictionary;
         for (const key in objArg) {
           // Only process own properties and truthy values
@@ -68,7 +68,7 @@ export default function classNames(...args: Array<ClassValue>): string {
   classNamesImpl(...args);
 
   // Convert Set to Array and join to form the final string
-  return Array.from(classes).join(' ');
+  return Array.from(classes).join(" ");
 }
 ```
 
@@ -84,16 +84,18 @@ export default function classNames(...args: Array<ClassValue>): string {
 ### Examples
 
 ```typescript
-console.log(classNames('foo', 'bar')); // 'foo bar'
-console.log(classNames('foo', { bar: true })); // 'foo bar'
-console.log(classNames({ 'foo-bar': true })); // 'foo-bar'
-console.log(classNames({ 'foo-bar': false })); // ''
+console.log(classNames("foo", "bar")); // 'foo bar'
+console.log(classNames("foo", { bar: true })); // 'foo bar'
+console.log(classNames({ "foo-bar": true })); // 'foo-bar'
+console.log(classNames({ "foo-bar": false })); // ''
 console.log(classNames({ foo: true }, { bar: true })); // 'foo bar'
 console.log(classNames({ foo: true, bar: true })); // 'foo bar'
 console.log(classNames({ foo: true, bar: false, qux: true })); // 'foo qux'
-console.log(classNames('a', ['b', { c: true, d: false }])); // 'a b c'
-console.log(classNames('foo', { bar: true, duck: false }, 'baz', { quux: true })); // 'foo bar baz quux'
-console.log(classNames(null, false, 'bar', undefined, { baz: null }, '')); // 'bar'
+console.log(classNames("a", ["b", { c: true, d: false }])); // 'a b c'
+console.log(
+  classNames("foo", { bar: true, duck: false }, "baz", { quux: true }),
+); // 'foo bar baz quux'
+console.log(classNames(null, false, "bar", undefined, { baz: null }, "")); // 'bar'
 ```
 
 ### Notes
@@ -104,7 +106,7 @@ console.log(classNames(null, false, 'bar', undefined, { baz: null }, '')); // 'b
 
 This solution provides a flexible and robust way to handle various input types while ensuring the output string is formatted correctly, with no extra spaces or duplicate class names.
 
-*********************
+---
 
 # `index.md`** — JavaScript **`classNames()`** Implementation**
 
@@ -187,10 +189,7 @@ Output:
 Consider nested arrays:
 
 ```javascript
-classNames(
-  "container",
-  ["header", ["active", ["visible"]]]
-);
+classNames("container", ["header", ["active", ["visible"]]]);
 ```
 
 The helper function recursively processes each nested array.
@@ -310,10 +309,7 @@ export default function classNames(...args: ClassValue[]): string {
 
     if (type === "object") {
       for (const key in value) {
-        if (
-          Object.hasOwn(value, key) &&
-          value[key]
-        ) {
+        if (Object.hasOwn(value, key) && value[key]) {
           classes.add(key);
         }
       }
@@ -347,9 +343,7 @@ a b c
 **Question 2: What is the output?**
 
 ```javascript
-console.log(
-  classNames(["header", ["active", ["visible"]]])
-);
+console.log(classNames(["header", ["active", ["visible"]]]));
 ```
 
 Answer:
@@ -368,7 +362,7 @@ console.log(
     selected: 1,
     hidden: 0,
     loading: "yes",
-  })
+  }),
 );
 ```
 
@@ -381,9 +375,7 @@ active selected loading
 **Question 4: What is the output?**
 
 ```javascript
-console.log(
-  classNames(0, -10, NaN, 100, "", "hello")
-);
+console.log(classNames(0, -10, NaN, 100, "", "hello"));
 ```
 
 Answer:
@@ -407,7 +399,7 @@ Answer: The original implementation enters infinite recursion and eventually thr
 
 A `classNames()` utility is commonly used to conditionally apply CSS classes in React components.
 
-```jsx
+```js
 function Button({ primary, disabled, loading, children }) {
   const className = classNames("btn", {
     "btn-primary": primary,
@@ -426,9 +418,7 @@ function Button({ primary, disabled, loading, children }) {
 Example:
 
 ```html
-<Button primary loading>
-  Submit
-</Button>
+<button primary loading>Submit</button>
 ```
 
 Generated class:

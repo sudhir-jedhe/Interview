@@ -4,11 +4,11 @@
 
 **Approach:** This is almost certainly the stale-closure batching issue — the handler likely uses `setLikes(likes + 1)`, and if multiple clicks get batched together (or if the handler is somehow called multiple times referencing the same render's `likes`), each call schedules the same "set to old+1" update. Switch to the functional updater form so each increment is guaranteed to build on the true latest value:
 
-```jsx
+```js
 function LikeButton() {
   const [likes, setLikes] = React.useState(0);
   function handleLike() {
-    setLikes(prev => prev + 1); // always correct regardless of batching/timing
+    setLikes((prev) => prev + 1); // always correct regardless of batching/timing
   }
   return <button onClick={handleLike}>❤️ {likes}</button>;
 }

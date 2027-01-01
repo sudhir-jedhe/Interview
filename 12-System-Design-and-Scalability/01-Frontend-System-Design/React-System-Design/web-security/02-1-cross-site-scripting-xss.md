@@ -72,7 +72,7 @@ Any site using `innerHTML` unsafely is vulnerable.
 
 ## Example — React Auto Escapes
 
-```jsx
+```js
 <p>{userInput}</p>
 ```
 
@@ -80,7 +80,7 @@ React escapes HTML by default.
 
 But this is dangerous:
 
-```jsx
+```js
 <div
   dangerouslySetInnerHTML={{
     __html: userInput,
@@ -91,4 +91,3 @@ But this is dangerous:
 Only use if input is sanitized.
 
 ---
-

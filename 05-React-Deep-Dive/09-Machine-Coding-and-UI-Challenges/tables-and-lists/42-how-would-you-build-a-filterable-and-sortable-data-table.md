@@ -62,7 +62,7 @@ Here is a modular, performant implementation supporting **sorting, filtering, pa
 ### A. Column Definition & Types (`table.types.ts`)
 
 ```typescript
-export type SortDirection = 'asc' | 'desc' | null;
+export type SortDirection = "asc" | "desc" | null;
 
 export interface ColumnDef<T> {
   key: keyof T | string;
@@ -79,7 +79,6 @@ export interface TableState<T> {
   currentPage: number;
   pageSize: number;
 }
-
 ```
 
 ---
@@ -89,16 +88,16 @@ export interface TableState<T> {
 This custom hook encapsulates all filtering, sorting, and pagination logic, memoizing results so heavy processing only runs when state actually changes.
 
 ```typescript
-import { useState, useMemo } from 'react';
-import { ColumnDef, TableState, SortDirection } from './table.types';
+import { useState, useMemo } from "react";
+import { ColumnDef, TableState, SortDirection } from "./table.types";
 
 export function useDataTable<T extends Record<string, any>>(
   data: T[],
   columns: ColumnDef<T>[],
-  initialPageSize = 10
+  initialPageSize = 10,
 ) {
   const [state, setState] = useState<TableState<T>>({
-    searchQuery: '',
+    searchQuery: "",
     sortColumn: null,
     sortDirection: null,
     currentPage: 1,
@@ -112,8 +111,8 @@ export function useDataTable<T extends Record<string, any>>(
     const query = state.searchQuery.toLowerCase();
     return data.filter((row) =>
       Object.values(row).some((value) =>
-        String(value).toLowerCase().includes(query)
-      )
+        String(value).toLowerCase().includes(query),
+      ),
     );
   }, [data, state.searchQuery]);
 
@@ -135,7 +134,7 @@ export function useDataTable<T extends Record<string, any>>(
         numeric: true,
       });
 
-      return sortDirection === 'asc' ? comparison : -comparison;
+      return sortDirection === "asc" ? comparison : -comparison;
     });
   }, [filteredData, state.sortColumn, state.sortDirection]);
 
@@ -154,11 +153,11 @@ export function useDataTable<T extends Record<string, any>>(
 
   const handleSort = (columnKey: keyof T | string) => {
     setState((prev) => {
-      let newDirection: SortDirection = 'asc';
+      let newDirection: SortDirection = "asc";
 
       if (prev.sortColumn === columnKey) {
-        if (prev.sortDirection === 'asc') newDirection = 'desc';
-        else if (prev.sortDirection === 'desc') newDirection = null;
+        if (prev.sortDirection === "asc") newDirection = "desc";
+        else if (prev.sortDirection === "desc") newDirection = null;
       }
 
       return {
@@ -192,7 +191,6 @@ export function useDataTable<T extends Record<string, any>>(
     setPageSize,
   };
 }
-
 ```
 
 ---
@@ -203,7 +201,7 @@ export function useDataTable<T extends Record<string, any>>(
 
 Prevents excessive re-renders on every keystroke.
 
-```tsx
+```js
 import React, { useState, useEffect } from 'react';
 
 interface Props {
@@ -234,7 +232,7 @@ export const TableSearchFilter: React.FC<Props> = ({ onSearch, debounceMs = 300 
 
 #### 2. Modular Table Header (`TableHeader.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import { ColumnDef, SortDirection } from './table.types';
 
@@ -285,7 +283,7 @@ export function TableHeader<T>({
 
 #### 3. Modular Table Pagination (`TablePagination.tsx`)
 
-```tsx
+```js
 import React from 'react';
 
 interface PaginationProps {
@@ -345,7 +343,7 @@ export const TablePagination: React.FC<PaginationProps> = ({
 
 ### D. Assembling the Main Data Table Container Component (`DataTable.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import { ColumnDef } from './table.types';
 import { useDataTable } from './useDataTable';
@@ -425,7 +423,7 @@ export function DataTable<T extends Record<string, any>>({
 
 # 4. Usage Example with Custom Cell Renderers
 
-```tsx
+```js
 import React from 'react';
 import { DataTable } from './DataTable';
 import { ColumnDef } from './table.types';
@@ -488,7 +486,7 @@ export const UserManagementPage = () => {
 2. **Debounced Search Input:** Debouncing search input prevents state updates on every keypress, saving CPU cycles.
 3. **DOM Virtualization for Extreme Datasets:** If client-side rendering exceeds $1,000+$ DOM rows simultaneously without pagination, integrate `react-window` or `TanStack Table` to virtualize table body rows.
 
-***********************
+---
 
 Your implementation is a good starting point for a **Senior React Developer LLD interview**. However, there are some important production-level improvements and edge cases an interviewer may expect you to explain.
 
@@ -619,10 +617,9 @@ function useUsers(params: {
           sortOrder: params.sortOrder,
         });
 
-        const response = await fetch(
-          `/api/users?${query}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/users?${query}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Failed to fetch users");
@@ -632,10 +629,7 @@ function useUsers(params: {
 
         setUsers(result.data ?? []);
       } catch (err) {
-        if (
-          err instanceof Error &&
-          err.name !== "AbortError"
-        ) {
+        if (err instanceof Error && err.name !== "AbortError") {
           setError(err.message);
         }
       } finally {
@@ -648,7 +642,6 @@ function useUsers(params: {
     fetchUsers();
 
     return () => controller.abort();
-
   }, [
     params.page,
     params.pageSize,
@@ -801,7 +794,7 @@ function useUserSearch(search: string) {
       try {
         const response = await fetch(
           `/api/users?search=${encodeURIComponent(search)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -811,12 +804,8 @@ function useUserSearch(search: string) {
         const result = await response.json();
 
         setUsers(result.data ?? []);
-
       } catch (error) {
-        if (
-          error instanceof Error &&
-          error.name !== "AbortError"
-        ) {
+        if (error instanceof Error && error.name !== "AbortError") {
           console.error(error);
         }
       }
@@ -825,7 +814,6 @@ function useUserSearch(search: string) {
     fetchUsers();
 
     return () => controller.abort();
-
   }, [search]);
 
   return users;
@@ -873,8 +861,7 @@ Wait until the user stops typing for 300 milliseconds before making the API requ
 import { useEffect, useState } from "react";
 
 function useDebounce(value: string, delay = 300) {
-  const [debouncedValue, setDebouncedValue] =
-    useState(value);
+  const [debouncedValue, setDebouncedValue] = useState(value);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -957,7 +944,7 @@ Sorting function:
 ```typescript
 function multiSort<T extends Record<string, any>>(
   data: T[],
-  sorting: SortConfig[]
+  sorting: SortConfig[],
 ) {
   return [...data].sort((a, b) => {
     for (const sort of sorting) {
@@ -972,23 +959,16 @@ function multiSort<T extends Record<string, any>>(
         result = 1;
       } else if (bValue == null) {
         result = -1;
-      } else if (
-        typeof aValue === "number" &&
-        typeof bValue === "number"
-      ) {
+      } else if (typeof aValue === "number" && typeof bValue === "number") {
         result = aValue - bValue;
       } else {
-        result = String(aValue).localeCompare(
-          String(bValue),
-          undefined,
-          { numeric: true }
-        );
+        result = String(aValue).localeCompare(String(bValue), undefined, {
+          numeric: true,
+        });
       }
 
       if (result !== 0) {
-        return sort.direction === "asc"
-          ? result
-          : -result;
+        return sort.direction === "asc" ? result : -result;
       }
     }
 
@@ -1002,7 +982,7 @@ Usage:
 ```typescript
 const sortedEmployees = useMemo(
   () => multiSort(employees, sorting),
-  [employees, sorting]
+  [employees, sorting],
 );
 ```
 
@@ -1129,19 +1109,14 @@ Additionally, validate the current page whenever the total page count changes.
 
 ```typescript
 useEffect(() => {
-  setCurrentPage(prev =>
-    Math.min(prev, totalPages)
-  );
+  setCurrentPage((prev) => Math.min(prev, totalPages));
 }, [totalPages]);
 ```
 
 Calculate total pages:
 
 ```typescript
-const totalPages = Math.max(
-  1,
-  Math.ceil(totalRecords / pageSize)
-);
+const totalPages = Math.max(1, Math.ceil(totalRecords / pageSize));
 ```
 
 **Interview answer:** I would reset the page to 1 whenever search or filter criteria change. I would also validate the current page against the updated total page count to prevent invalid pagination states.
@@ -1165,15 +1140,14 @@ The application should remember all 20 selected employees.
 **Solution: Maintain selected IDs in parent state.**
 
 ```typescript
-const [selectedIds, setSelectedIds] =
-  useState<Set<string>>(new Set());
+const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 ```
 
 ### **Toggle individual selection**
 
 ```typescript
 const toggleSelection = (id: string) => {
-  setSelectedIds(prev => {
+  setSelectedIds((prev) => {
     const updated = new Set(prev);
 
     if (updated.has(id)) {
@@ -1191,14 +1165,12 @@ const toggleSelection = (id: string) => {
 
 ```typescript
 const toggleSelectAll = (pageIds: string[]) => {
-  setSelectedIds(prev => {
+  setSelectedIds((prev) => {
     const updated = new Set(prev);
 
-    const allSelected = pageIds.every(
-      id => updated.has(id)
-    );
+    const allSelected = pageIds.every((id) => updated.has(id));
 
-    pageIds.forEach(id => {
+    pageIds.forEach((id) => {
       if (allSelected) {
         updated.delete(id);
       } else {
@@ -1243,7 +1215,7 @@ Instead, maintain a selection model:
 ```typescript
 const selection = {
   mode: "allMatching",
-  excludedIds: ["101", "105"]
+  excludedIds: ["101", "105"],
 };
 ```
 
@@ -1289,9 +1261,7 @@ Database indexes on frequently filtered columns
 
 ```typescript
 const fetchTransactions = async (page: number) => {
-  const response = await fetch(
-    `/api/transactions?page=${page}&limit=50`
-  );
+  const response = await fetch(`/api/transactions?page=${page}&limit=50`);
 
   return response.json();
 };
@@ -1416,19 +1386,13 @@ const columns: ColumnDef<User>[] = [
 
 ```typescript
 const roleColumns = {
-  admin: [
-    "name", "email", "department", "salary", "status"
-  ],
-  manager: [
-    "name", "email", "department", "status"
-  ],
-  employee: [
-    "name", "email", "department"
-  ],
+  admin: ["name", "email", "department", "salary", "status"],
+  manager: ["name", "email", "department", "status"],
+  employee: ["name", "email", "department"],
 };
 
-const visibleColumns = columns.filter(column =>
-  roleColumns[userRole].includes(String(column.key))
+const visibleColumns = columns.filter((column) =>
+  roleColumns[userRole].includes(String(column.key)),
 );
 ```
 
@@ -1643,12 +1607,10 @@ const handleEdit = useCallback((id: string) => {
 
 ```typescript
 const updateUserStatus = (id: string) => {
-  setUsers(prev =>
-    prev.map(user =>
-      user.id === id
-        ? { ...user, status: "Inactive" }
-        : user
-    )
+  setUsers((prev) =>
+    prev.map((user) =>
+      user.id === id ? { ...user, status: "Inactive" } : user,
+    ),
   );
 };
 ```

@@ -36,7 +36,7 @@ class EventEmitter {
   off(eventName, listener) {
     if (this.events[eventName]) {
       this.events[eventName] = this.events[eventName].filter(
-        (registeredListener) => registeredListener !== listener
+        (registeredListener) => registeredListener !== listener,
       );
     }
     return this;
@@ -127,7 +127,7 @@ One user sends message
 All subscribers receive it
 ```
 
-***
+---
 
 # Why Use Event Emitter?
 
@@ -150,7 +150,7 @@ No direct connection
 
 Event Emitter solves this.
 
-***
+---
 
 # Custom Event Emitter Implementation
 
@@ -158,13 +158,11 @@ Event Emitter solves this.
 
 ```javascript
 class EventEmitter {
-
   constructor() {
     this.events = {};
   }
 
   on(eventName, listener) {
-
     if (!this.events[eventName]) {
       this.events[eventName] = [];
     }
@@ -173,115 +171,73 @@ class EventEmitter {
   }
 
   emit(eventName, data) {
-
-    const listeners =
-      this.events[eventName];
+    const listeners = this.events[eventName];
 
     if (!listeners) return;
 
-    listeners.forEach(listener =>
-      listener(data)
-    );
+    listeners.forEach((listener) => listener(data));
   }
 
   off(eventName, listener) {
+    if (!this.events[eventName]) return;
 
-    if (!this.events[eventName])
-      return;
-
-    this.events[eventName] =
-      this.events[eventName].filter(
-        l => l !== listener
-      );
+    this.events[eventName] = this.events[eventName].filter(
+      (l) => l !== listener,
+    );
   }
 }
 
 export default new EventEmitter();
 ```
 
-***
+---
 
 # Component A (Publisher)
 
-```jsx
+```js
 import emitter from "./eventEmitter";
 
 function Header() {
-
   const handleLogin = () => {
-
-    emitter.emit(
-      "USER_LOGIN",
-      {
-        id: 101,
-        name: "Sudhir"
-      }
-    );
-
+    emitter.emit("USER_LOGIN", {
+      id: 101,
+      name: "Sudhir",
+    });
   };
 
-  return (
-    <button
-      onClick={handleLogin}
-    >
-      Login
-    </button>
-  );
+  return <button onClick={handleLogin}>Login</button>;
 }
 ```
 
-***
+---
 
 # Component B (Subscriber)
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
-import emitter
-  from "./eventEmitter";
+import emitter from "./eventEmitter";
 
 function Profile() {
-
-  const [user, setUser] =
-    useState(null);
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
-
-    const handleLogin =
-      data => {
-
-        setUser(data);
-
-      };
-
-    emitter.on(
-      "USER_LOGIN",
-      handleLogin
-    );
-
-    return () => {
-
-      emitter.off(
-        "USER_LOGIN",
-        handleLogin
-      );
-
+    const handleLogin = (data) => {
+      setUser(data);
     };
 
+    emitter.on("USER_LOGIN", handleLogin);
+
+    return () => {
+      emitter.off("USER_LOGIN", handleLogin);
+    };
   }, []);
 
-  return (
-    <div>
-      {user?.name}
-    </div>
-  );
+  return <div>{user?.name}</div>;
 }
 ```
 
-***
+---
 
 # Flow
 
@@ -306,78 +262,60 @@ Profile Component
 Update State
 ```
 
-***
+---
 
 # Real World React Use Cases
 
 ## Notification System
 
 ```javascript
-emitter.emit(
-  "SHOW_TOAST",
-  {
-    type: "success",
-    message: "Saved"
-  }
-);
+emitter.emit("SHOW_TOAST", {
+  type: "success",
+  message: "Saved",
+});
 ```
 
 Subscriber:
 
 ```javascript
-emitter.on(
-  "SHOW_TOAST",
-  showToast
-);
+emitter.on("SHOW_TOAST", showToast);
 ```
 
-***
+---
 
 ## Global Modal
 
 ```javascript
-emitter.emit(
-  "OPEN_MODAL",
-  {
-    title:
-      "Delete User"
-  }
-);
+emitter.emit("OPEN_MODAL", {
+  title: "Delete User",
+});
 ```
 
-***
+---
 
 ## Analytics
 
 ```javascript
-emitter.emit(
-  "TRACK_EVENT",
-  {
-    page: "Dashboard"
-  }
-);
+emitter.emit("TRACK_EVENT", {
+  page: "Dashboard",
+});
 ```
 
-***
+---
 
 ## Cross Component Refresh
 
 ```javascript
-emitter.emit(
-  "REFRESH_USERS"
-);
+emitter.emit("REFRESH_USERS");
 ```
 
 Users component:
 
 ```javascript
-emitter.on(
-  "REFRESH_USERS",
-  fetchUsers
-);
+emitter.on("REFRESH_USERS", fetchUsers);
 ```
 
-***
+---
 
 # Using Node.js EventEmitter
 
@@ -386,39 +324,37 @@ npm install events
 ```
 
 ```javascript
-import EventEmitter
-from "events";
+import EventEmitter from "events";
 
-export default
-new EventEmitter();
+export default new EventEmitter();
 ```
 
-***
+---
 
 # Event Emitter vs Context API
 
 | Feature                 | Event Emitter | Context API |
 | ----------------------- | ------------- | ----------- |
-| Component Communication | ✅             | ✅           |
-| Shared State            | ❌             | ✅           |
-| Re-render Consumers     | ❌             | ✅           |
-| Fire-and-Forget Events  | ✅             | ❌           |
-| Notifications           | ✅             | ✅           |
-| Authentication State    | ❌             | ✅           |
+| Component Communication | ✅            | ✅          |
+| Shared State            | ❌            | ✅          |
+| Re-render Consumers     | ❌            | ✅          |
+| Fire-and-Forget Events  | ✅            | ❌          |
+| Notifications           | ✅            | ✅          |
+| Authentication State    | ❌            | ✅          |
 
-***
+---
 
 # Event Emitter vs Redux
 
 | Feature            | Event Emitter | Redux |
 | ------------------ | ------------- | ----- |
-| State Storage      | ❌             | ✅     |
-| Event Broadcasting | ✅             | ✅     |
-| Debuggable         | ❌             | ✅     |
-| Time Travel        | ❌             | ✅     |
-| Complex Apps       | ❌             | ✅     |
+| State Storage      | ❌            | ✅    |
+| Event Broadcasting | ✅            | ✅    |
+| Debuggable         | ❌            | ✅    |
+| Time Travel        | ❌            | ✅    |
+| Complex Apps       | ❌            | ✅    |
 
-***
+---
 
 # React Interview Questions
 
@@ -426,7 +362,7 @@ new EventEmitter();
 
 > A publish-subscribe pattern where components can emit events and other components can listen to them.
 
-***
+---
 
 ### When would you use it?
 
@@ -438,7 +374,7 @@ new EventEmitter();
 ✅ Refresh Events
 ```
 
-***
+---
 
 ### Why not use Event Emitters for everything?
 
@@ -458,13 +394,13 @@ Zustand
 React Query
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
 > Event Emitter follows the Publish-Subscribe pattern. A component emits an event and any subscribed component receives it. It is useful for loosely coupled communication such as notifications, analytics tracking, modal management, and refresh triggers. However, it is not a state management solution. For shared application state, React Context, Redux Toolkit, Zustand, or React Query are generally preferred.
 
-**********************
+---
 
 # **eventEmmiter.md – EventEmitter in JavaScript and React**
 
@@ -656,7 +592,7 @@ After removing all listeners, the event key remains:
 
 ```javascript
 {
-  foo: []
+  foo: [];
 }
 ```
 
@@ -693,7 +629,7 @@ if (!listeners || listeners.length === 0) {
 Your original code uses:
 
 ```javascript
-this.events[eventName].forEach(listener => listener(...args));
+this.events[eventName].forEach((listener) => listener(...args));
 ```
 
 If a listener removes or adds another listener while `forEach()` is running, the iteration can be affected.
@@ -703,7 +639,7 @@ A snapshot gives predictable behavior:
 ```javascript
 const listeners = [...this.events[eventName]];
 
-listeners.forEach(listener => listener(...args));
+listeners.forEach((listener) => listener(...args));
 ```
 
 This means:
@@ -754,10 +690,7 @@ class EventEmitter {
   }
 
   on(eventName, listener) {
-    if (
-      typeof eventName !== "string" ||
-      eventName.trim() === ""
-    ) {
+    if (typeof eventName !== "string" || eventName.trim() === "") {
       throw new TypeError("Invalid event name");
     }
 
@@ -782,7 +715,7 @@ class EventEmitter {
     }
 
     this.events[eventName] = listeners.filter(
-      registeredListener => registeredListener !== listener
+      (registeredListener) => registeredListener !== listener,
     );
 
     if (this.events[eventName].length === 0) {
@@ -829,9 +762,7 @@ function multiply(a, b) {
   console.log("Product:", a * b);
 }
 
-emitter
-  .on("calculate", add)
-  .on("calculate", multiply);
+emitter.on("calculate", add).on("calculate", multiply);
 
 console.log(emitter.listenerCount("calculate"));
 
@@ -964,7 +895,7 @@ class EventEmitter {
       return false;
     }
 
-    [...listeners].forEach(listener => listener(data));
+    [...listeners].forEach((listener) => listener(data));
 
     return true;
   }
@@ -981,24 +912,20 @@ Note that this version uses a `Set` of callback functions, so registering the sa
 
 ### **Step 2: Publisher – Header.jsx**
 
-```jsx
+```js
 import emitter from "./eventEmitter";
 
 function Header() {
   const handleLogin = () => {
     const user = {
       id: 101,
-      name: "Sudhir"
+      name: "Sudhir",
     };
 
     emitter.emit("USER_LOGIN", user);
   };
 
-  return (
-    <button onClick={handleLogin}>
-      Login
-    </button>
-  );
+  return <button onClick={handleLogin}>Login</button>;
 }
 
 export default Header;
@@ -1008,7 +935,7 @@ When the user clicks Login, the Header emits the `USER_LOGIN` event with user da
 
 ### **Step 3: Subscriber – Profile.jsx**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 import emitter from "./eventEmitter";
 
@@ -1016,12 +943,9 @@ function Profile() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    const unsubscribe = emitter.on(
-      "USER_LOGIN",
-      (data) => {
-        setUser(data);
-      }
-    );
+    const unsubscribe = emitter.on("USER_LOGIN", (data) => {
+      setUser(data);
+    });
 
     return unsubscribe;
   }, []);
@@ -1030,11 +954,7 @@ function Profile() {
     <div>
       <h2>Profile</h2>
 
-      {user ? (
-        <p>Welcome, {user.name}</p>
-      ) : (
-        <p>Please log in</p>
-      )}
+      {user ? <p>Welcome, {user.name}</p> : <p>Please log in</p>}
     </div>
   );
 }
@@ -1048,10 +968,7 @@ This is especially important for React interviews.
 
 ```javascript
 useEffect(() => {
-  const unsubscribe = emitter.on(
-    "USER_LOGIN",
-    handleLogin
-  );
+  const unsubscribe = emitter.on("USER_LOGIN", handleLogin);
 
   return unsubscribe;
 }, []);
@@ -1088,7 +1005,7 @@ Publisher:
 ```javascript
 emitter.emit("SHOW_TOAST", {
   type: "success",
-  message: "Profile updated successfully"
+  message: "Profile updated successfully",
 });
 ```
 
@@ -1111,7 +1028,7 @@ Publisher:
 ```javascript
 emitter.emit("OPEN_MODAL", {
   title: "Delete User",
-  userId: 101
+  userId: 101,
 });
 ```
 
@@ -1129,10 +1046,7 @@ Subscriber:
 
 ```javascript
 useEffect(() => {
-  const unsubscribe = emitter.on(
-    "REFRESH_USERS",
-    fetchUsers
-  );
+  const unsubscribe = emitter.on("REFRESH_USERS", fetchUsers);
 
   return unsubscribe;
 }, []);
@@ -1143,7 +1057,7 @@ useEffect(() => {
 ```javascript
 emitter.emit("TRACK_EVENT", {
   eventName: "PAGE_VIEW",
-  page: "Dashboard"
+  page: "Dashboard",
 });
 ```
 

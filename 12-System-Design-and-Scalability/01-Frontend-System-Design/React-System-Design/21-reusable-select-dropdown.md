@@ -43,7 +43,7 @@ src/
 
 # Usage Example
 
-```jsx
+```js
 const cities = [
   {
     label: "Pune",
@@ -68,7 +68,7 @@ const cities = [
 
 # App.jsx
 
-```jsx
+```js
 import { useState } from "react";
 import SelectDropdown from "./components/SelectDropdown";
 
@@ -115,7 +115,7 @@ export default function App() {
 
 # SelectDropdown.jsx
 
-```jsx
+```js
 import { useState, useMemo, useRef, useEffect } from "react";
 
 export default function SelectDropdown({
@@ -375,7 +375,7 @@ Selected value:
 
 Make component generic:
 
-```jsx
+```js
 <SelectDropdown
   options={users}
   value={selectedUser}
@@ -429,13 +429,13 @@ npm install react-window
 
 Render only visible items.
 
-```jsx
+```js
 <FixedSizeList>
 ```
 
 instead of:
 
-```jsx
+```js
 filteredOptions.map(...)
 ```
 
@@ -465,7 +465,7 @@ Suppose your dropdown has:
 
 Current implementation:
 
-```jsx
+```js
 filteredOptions.map((option) => <li>{option.label}</li>);
 ```
 
@@ -516,7 +516,7 @@ npm install react-window
 
 ## Replace List
 
-```jsx
+```js
 import { FixedSizeList } from "react-window";
 ```
 
@@ -524,7 +524,7 @@ import { FixedSizeList } from "react-window";
 
 ## Row Renderer
 
-```jsx
+```js
 function Row({ index, style, data }) {
   const { options, onSelect, highlightedIndex } = data;
 
@@ -546,7 +546,7 @@ function Row({ index, style, data }) {
 
 ## Virtualized Dropdown
 
-```jsx
+```js
 <FixedSizeList
   height={250}
   width="100%"
@@ -607,7 +607,7 @@ to render differently.
 
 ## Current
 
-```jsx
+```js
 <option.label>
 ```
 
@@ -617,7 +617,7 @@ Not flexible.
 
 ## Add renderOption Prop
 
-```jsx
+```js
 <SelectDropdown
   options={users}
   renderOption={(user) => (
@@ -634,7 +634,7 @@ Not flexible.
 
 ## Component Update
 
-```jsx
+```js
 export default function SelectDropdown({
   options,
   renderOption,
@@ -648,13 +648,13 @@ export default function SelectDropdown({
 
 Replace:
 
-```jsx
+```js
 <li>{option.label}</li>
 ```
 
 with:
 
-```jsx
+```js
 <li>{renderOption ? renderOption(option) : option.label}</li>
 ```
 
@@ -676,7 +676,7 @@ const users = [
 
 ## Render
 
-```jsx
+```js
 <SelectDropdown
   options={users}
   renderOption={(user) => (
@@ -708,7 +708,7 @@ Pick Countries
 
 Single Select:
 
-```jsx
+```js
 const [value, setValue];
 ```
 
@@ -716,7 +716,7 @@ const [value, setValue];
 
 Multi Select:
 
-```jsx
+```js
 const [selectedValues, setSelectedValues] = useState([]);
 ```
 
@@ -724,7 +724,7 @@ const [selectedValues, setSelectedValues] = useState([]);
 
 ## Select Logic
 
-```jsx
+```js
 function toggleOption(option) {
   const exists = selectedValues.some((item) => item.value === option.value);
 
@@ -742,7 +742,7 @@ function toggleOption(option) {
 
 ## Checkbox Version
 
-```jsx
+```js
 <li onClick={() => toggleOption(option)}>
   <input
     type="checkbox"
@@ -758,7 +758,7 @@ function toggleOption(option) {
 
 ## Selected Chips
 
-```jsx
+```js
 <div className="chips">
   {selectedValues.map((option) => (
     <span key={option.value} className="chip">
@@ -794,7 +794,7 @@ UI:
 
 # Generic Reusable API
 
-```jsx
+```js
 <SelectDropdown
   options={skills}
   isMulti={true}
@@ -926,7 +926,7 @@ Response:
 
 ## Debounced Search
 
-```jsx
+```js
 const debouncedSearch = useDebounce(search, 500);
 ```
 
@@ -934,7 +934,7 @@ const debouncedSearch = useDebounce(search, 500);
 
 ## API Call
 
-```jsx
+```js
 useEffect(() => {
   async function fetchUsers() {
     setLoading(true);
@@ -1018,7 +1018,7 @@ npm install react-window
 
 ## Row Renderer
 
-```jsx
+```js
 function Row({ index, style, data }) {
   const option = data.options[index];
 
@@ -1038,7 +1038,7 @@ function Row({ index, style, data }) {
 
 ## Virtualized Dropdown
 
-```jsx
+```js
 import { FixedSizeList } from "react-window";
 
 <FixedSizeList
@@ -1082,13 +1082,13 @@ With virtualization:
 
 Instead of:
 
-```jsx
+```js
 const [value, setValue];
 ```
 
 Use:
 
-```jsx
+```js
 const [selectedOptions, setSelectedOptions] = useState([]);
 ```
 
@@ -1096,7 +1096,7 @@ const [selectedOptions, setSelectedOptions] = useState([]);
 
 ## Toggle Logic
 
-```jsx
+```js
 function toggleOption(option) {
   const exists = selectedOptions.some((item) => item.value === option.value);
 
@@ -1114,7 +1114,7 @@ function toggleOption(option) {
 
 ## Checkbox UI
 
-```jsx
+```js
 <li>
   <input
     type="checkbox"
@@ -1140,7 +1140,7 @@ Node
 
 Render:
 
-```jsx
+```js
 <div className="chips">
   {selectedOptions.map((option) => (
     <div className="chip" key={option.value}>
@@ -1187,7 +1187,7 @@ Backspace
 
 ### Arrow Down
 
-```jsx
+```js
 case "ArrowDown":
 
  setHighlightedIndex(
@@ -1204,7 +1204,7 @@ case "ArrowDown":
 
 ### Arrow Up
 
-```jsx
+```js
 case "ArrowUp":
 
  setHighlightedIndex(
@@ -1221,7 +1221,7 @@ case "ArrowUp":
 
 Select highlighted item.
 
-```jsx
+```js
 case "Enter":
 
  toggleOption(
@@ -1239,7 +1239,7 @@ case "Enter":
 
 Industry standard.
 
-```jsx
+```js
 case " ":
 
  event.preventDefault();
@@ -1257,7 +1257,7 @@ case " ":
 
 ### Escape
 
-```jsx
+```js
 case "Escape":
 
  setIsOpen(false);
@@ -1271,7 +1271,7 @@ case "Escape":
 
 Remove last chip.
 
-```jsx
+```js
 case "Backspace":
 
  if (
@@ -1296,7 +1296,7 @@ case "Backspace":
 
 Current:
 
-```jsx
+```js
 <option.label>
 ```
 
@@ -1306,7 +1306,7 @@ Not reusable.
 
 ## Add renderOption Prop
 
-```jsx
+```js
 <SelectDropdown
   renderOption={(user) => (
     <div className="user-row">
@@ -1326,7 +1326,7 @@ Not reusable.
 
 ## Component
 
-```jsx
+```js
 {
   renderOption ? renderOption(option) : option.label;
 }
@@ -1470,7 +1470,7 @@ Response:
 
 ## API Service
 
-```jsx
+```js
 export async function searchUsers(query, page = 1, signal) {
   const response = await fetch(
     `/api/users?search=${query}&page=${page}&pageSize=20`,
@@ -1489,7 +1489,7 @@ export async function searchUsers(query, page = 1, signal) {
 
 ## Debounced Search Hook
 
-```jsx
+```js
 const debouncedSearch = useDebounce(search, 500);
 
 useEffect(() => {
@@ -1544,7 +1544,7 @@ Backspace
 
 ## State
 
-```jsx
+```js
 const [highlightedIndex, setHighlightedIndex] = useState(0);
 
 const [isOpen, setIsOpen] = useState(false);
@@ -1556,7 +1556,7 @@ const [selectedOptions, setSelectedOptions] = useState([]);
 
 ## Keyboard Handler
 
-```jsx
+```js
 function handleKeyDown(event) {
   switch (event.key) {
     case "ArrowDown":
@@ -1632,7 +1632,7 @@ React
 
 # 3. Multi-Select Toggle Logic
 
-```jsx
+```js
 function toggleOption(option) {
   const selected = selectedOptions.some((item) => item.id === option.id);
 
@@ -1648,7 +1648,7 @@ function toggleOption(option) {
 
 # Chip Rendering
 
-```jsx
+```js
 <div className="chips">
   {selectedOptions.map((option) => (
     <div key={option.id} className="chip">
@@ -1692,7 +1692,7 @@ Icons
 
 ## renderOption Prop
 
-```jsx
+```js
 <SelectDropdown
   renderOption={(user) => (
     <div className="user-row">
@@ -1712,7 +1712,7 @@ Icons
 
 ## Component
 
-```jsx
+```js
 {
   renderOption ? renderOption(option) : option.label;
 }
@@ -1744,7 +1744,7 @@ npm install react-window
 
 ## Row Renderer
 
-```jsx
+```js
 function Row({ index, style, data }) {
   const option = data.options[index];
 
@@ -1764,7 +1764,7 @@ function Row({ index, style, data }) {
 
 ## Virtualized List
 
-```jsx
+```js
 import { FixedSizeList } from "react-window";
 
 <FixedSizeList
@@ -1824,7 +1824,7 @@ Low memory usage
 
 # Production-Level Component API
 
-```tsx
+```js
 <SelectDropdown
   options={users}
   value={selectedUsers}

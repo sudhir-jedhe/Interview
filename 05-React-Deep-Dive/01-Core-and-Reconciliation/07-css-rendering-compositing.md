@@ -446,7 +446,7 @@ The browser may then perform style calculation, layout, paint, rasterization and
 
 ### **Example: React component**
 
-```jsx
+```js
 function Dashboard() {
   const [expanded, setExpanded] = React.useState(false);
 

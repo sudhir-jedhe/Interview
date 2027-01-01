@@ -6,7 +6,7 @@ Your monitoring shows the `/`, `/pricing`, and `/features` marketing pages are h
 
 1. **A shared layout or component reads `cookies()` or `headers()` for something that doesn't actually need to be per-request** — e.g., a feature-flag check, an A/B test bucket assignment, or reading a locale cookie inside a Server Component that's part of every marketing page's render tree.
 
-```tsx
+```js
 // app/(marketing)/layout.tsx — the likely culprit
 import { cookies } from 'next/headers'
 
@@ -20,7 +20,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
 
 The fix depends on what the cookie read is actually for. If it's an A/B test, move that logic to middleware that sets a response header or rewrites to variant-specific static routes, rather than reading cookies inside the Server Component render — middleware runs at the edge before the cached page is served and doesn't force the page itself to be dynamic. If it's a locale preference, prefer routing-based i18n (`/en/pricing`, `/fr/pricing`, each independently static) over a cookie read inside the render.
 
-```tsx
+```js
 // app/(marketing)/layout.tsx — fixed: no dynamic function, group stays static
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return <div>{children}</div>

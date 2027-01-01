@@ -4,7 +4,7 @@
 
 ### ❌ Leak
 
-```jsx
+```js
 useEffect(() => {
   window.addEventListener("resize", handleResize);
 }, []);
@@ -24,7 +24,7 @@ Closure Still Alive
 
 ### ✅ Fix
 
-```jsx
+```js
 useEffect(() => {
   const handleResize = () => {
     console.log(window.innerWidth);
@@ -46,7 +46,7 @@ Forgotten event listeners are one of the most common memory leak sources.
 
 ### ❌ Leak
 
-```jsx
+```js
 useEffect(() => {
   setInterval(() => {
     refreshData();
@@ -58,7 +58,7 @@ useEffect(() => {
 
 ### ✅ Fix
 
-```jsx
+```js
 useEffect(() => {
   const intervalId = setInterval(() => {
     refreshData();
@@ -78,7 +78,7 @@ Uncleared timers are a common source of memory leaks in SPAs and React applicati
 
 ### ❌ Leak
 
-```jsx
+```js
 useEffect(() => {
   fetch("/api/users")
     .then((r) => r.json())
@@ -92,7 +92,7 @@ Component may unmount while request is running.
 
 ### ✅ Fix
 
-```jsx
+```js
 useEffect(() => {
   const controller = new AbortController();
 
@@ -126,7 +126,7 @@ Never closed.
 
 ### ✅ Fix
 
-```jsx
+```js
 useEffect(() => {
   const socket = new WebSocket(url);
 
@@ -165,4 +165,3 @@ element = null;
 Detached DOM nodes retained by JavaScript references are a classic memory leak pattern. [7](https://persistentsystems.sharepoint.com/sites/allcompany/Shared%20Documents/Apps/Yammer/ninad_madhav-PSL%20Format%202.pdf?web=1)
 
 ---
-

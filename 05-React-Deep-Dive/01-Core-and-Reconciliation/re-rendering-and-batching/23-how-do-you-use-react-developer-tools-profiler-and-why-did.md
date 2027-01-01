@@ -46,16 +46,16 @@ Before profiling, you must turn on reason recording in the extension settings:
 
 ```
 
-* **Color Codes:**
-* **Grey:** Component did not re-render during this commit.
-* **Blue/Green:** Re-rendered quickly.
-* **Yellow/Orange:** Took longer to render.
+- **Color Codes:**
+- **Grey:** Component did not re-render during this commit.
+- **Blue/Green:** Re-rendered quickly.
+- **Yellow/Orange:** Took longer to render.
 
-* **Inspect the Right Sidebar ("Why did this render?"):**
-Click on any yellow component box. The sidebar will tell you the exact cause:
-* *"Props changed: [onClick]"* $\rightarrow$ Means a callback prop lost its reference (needs `useCallback`).
-* *"Parent component rendered"* $\rightarrow$ Component isn't memoized (needs `React.memo`).
-* *"Hook 2 changed"* $\rightarrow$ A local state or context updated.
+- **Inspect the Right Sidebar ("Why did this render?"):**
+  Click on any yellow component box. The sidebar will tell you the exact cause:
+- _"Props changed: [onClick]"_ $\rightarrow$ Means a callback prop lost its reference (needs `useCallback`).
+- _"Parent component rendered"_ $\rightarrow$ Component isn't memoized (needs `React.memo`).
+- _"Hook 2 changed"_ $\rightarrow$ A local state or context updated.
 
 ---
 
@@ -76,25 +76,24 @@ Create a `wdyr.js` file and import it at the **very top** of your entry file (`i
 
 ```javascript
 /// <reference types="@welldone-software/why-did-you-render" />
-import React from 'react';
+import React from "react";
 
-if (process.env.NODE_ENV === 'development') {
-  const whyDidYouRender = require('@welldone-software/why-did-you-render');
+if (process.env.NODE_ENV === "development") {
+  const whyDidYouRender = require("@welldone-software/why-did-you-render");
   whyDidYouRender(React, {
     trackAllPureComponents: true, // Automatically tracks all React.memo components
-    trackHooks: true,             // Tracks hook state/context changes
+    trackHooks: true, // Tracks hook state/context changes
     logOwnerReasons: true,
   });
 }
-
 ```
 
 #### Step 3: Track Specific Components
 
 You can enable tracking for individual components by attaching `whyDidYouRender = true`:
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 const HeavyChart = ({ data, onClick }) => {
   return <div>{/* Chart UI */}</div>;
@@ -104,7 +103,6 @@ const HeavyChart = ({ data, onClick }) => {
 HeavyChart.whyDidYouRender = true;
 
 export default React.memo(HeavyChart);
-
 ```
 
 #### Step 4: Interpret Console Warnings
@@ -114,10 +112,10 @@ When `HeavyChart` re-renders unnecessarily, WDYR outputs a detailed table in the
 ```text
 [why-did-you-render] HeavyChart Re-rendered!
   Reason: Props change on key "onClick"
-  
+
   Prev prop: onClick = f () { ... } (different reference)
   Next prop: onClick = f () { ... } (different reference)
-  
+
   👉 Both functions have the exact same body, but different references!
 
 ```

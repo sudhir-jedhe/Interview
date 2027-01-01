@@ -1,6 +1,6 @@
 ### **Approach 2: Dynamic styling using CSS variables**
 
-```jsx
+```js
 function ProgressBar({ percentage }) {
   return (
     <div
@@ -46,16 +46,16 @@ const lightTheme = {
   colors: {
     primary: "#0052cc",
     background: "#ffffff",
-    text: "#222222"
-  }
+    text: "#222222",
+  },
 };
 
 const darkTheme = {
   colors: {
     primary: "#66a3ff",
     background: "#222222",
-    text: "#ffffff"
-  }
+    text: "#ffffff",
+  },
 };
 ```
 
@@ -81,9 +81,7 @@ import { ThemeProvider } from "styled-components";
 function App() {
   return (
     <ThemeProvider theme={lightTheme}>
-      <Card>
-        Account Dashboard
-      </Card>
+      <Card>Account Dashboard</Card>
     </ThemeProvider>
   );
 }
@@ -91,7 +89,7 @@ function App() {
 
 ### **Step 4: Implement theme switching**
 
-```jsx
+```js
 function App() {
   const [darkMode, setDarkMode] = useState(false);
 
@@ -99,9 +97,7 @@ function App() {
 
   return (
     <ThemeProvider theme={theme}>
-      <button onClick={() => setDarkMode(!darkMode)}>
-        Toggle Theme
-      </button>
+      <button onClick={() => setDarkMode(!darkMode)}>Toggle Theme</button>
 
       <Card>Account Dashboard</Card>
     </ThemeProvider>
@@ -238,15 +234,11 @@ CSS Modules generate locally scoped class names during the build process. Next.j
 
 `app/components/Button.jsx`
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 export default function Button() {
-  return (
-    <button className={styles.button}>
-      Submit
-    </button>
-  );
+  return <button className={styles.button}>Submit</button>;
 }
 ```
 
@@ -304,7 +296,7 @@ Existing Styled Components theme:
 ```javascript
 const theme = {
   primary: "blue",
-  secondary: "gray"
+  secondary: "gray",
 };
 ```
 
@@ -323,8 +315,7 @@ Move common values into CSS custom properties:
 
 ```javascript
 const Button = styled.button`
-  background: ${props =>
-    props.$primary ? "blue" : "gray"};
+  background: ${(props) => (props.$primary ? "blue" : "gray")};
 
   color: white;
 `;
@@ -350,7 +341,7 @@ const Button = styled.button`
 
 `Button.jsx`
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button({ primary }) {

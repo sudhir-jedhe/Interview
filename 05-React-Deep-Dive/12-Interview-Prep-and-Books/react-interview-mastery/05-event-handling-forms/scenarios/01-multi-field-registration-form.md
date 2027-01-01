@@ -4,22 +4,28 @@ You're building a registration form with eight fields (name, email, password, co
 
 **Approach:** Consolidate into a single state object keyed by field name, and use one generic change handler driven by each input's `name` attribute:
 
-```jsx
+```js
 function RegistrationForm() {
   const [form, setForm] = React.useState({
-    name: '', email: '', password: '', confirmPassword: '',
-    phone: '', address: '', city: '', zip: '',
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    phone: "",
+    address: "",
+    city: "",
+    zip: "",
   });
 
   function handleChange(e) {
     const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
+    setForm((prev) => ({ ...prev, [name]: value }));
   }
 
   function handleSubmit(e) {
     e.preventDefault();
     if (form.password !== form.confirmPassword) {
-      alert('Passwords do not match');
+      alert("Passwords do not match");
       return;
     }
     submitRegistration(form);
@@ -27,11 +33,11 @@ function RegistrationForm() {
 
   return (
     <form onSubmit={handleSubmit}>
-      {Object.keys(form).map(field => (
+      {Object.keys(form).map((field) => (
         <input
           key={field}
           name={field}
-          type={field.toLowerCase().includes('password') ? 'password' : 'text'}
+          type={field.toLowerCase().includes("password") ? "password" : "text"}
           value={form[field]}
           onChange={handleChange}
           placeholder={field}

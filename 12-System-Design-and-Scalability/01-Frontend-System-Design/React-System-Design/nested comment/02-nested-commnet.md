@@ -134,7 +134,7 @@ src/
 
 ## `src/data/initialComments.js`
 
-```jsx
+```js
 export const initialComments = [
   {
     id: "1",
@@ -171,7 +171,7 @@ export const initialComments = [
 
 ## `src/utils/normaliseComments.js`
 
-```jsx
+```js
 export function normaliseComments(comments) {
   const commentsById = {};
   const rootIds = [];
@@ -206,7 +206,7 @@ export function normaliseComments(comments) {
 
 ## `src/components/CommentForm.jsx`
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function CommentForm({
@@ -245,7 +245,7 @@ export default function CommentForm({
 
 ## `src/components/CommentList.jsx`
 
-```jsx
+```js
 import CommentNode from "./CommentNode";
 
 export default function CommentList({ rootIds, commentsById, addComment }) {
@@ -275,7 +275,7 @@ export default function CommentList({ rootIds, commentsById, addComment }) {
 
 ## `src/components/CommentNode.jsx`
 
-```jsx
+```js
 import { useState, memo } from "react";
 import CommentForm from "./CommentForm";
 
@@ -363,7 +363,7 @@ export default memo(CommentNode);
 
 ## `src/App.jsx`
 
-```jsx
+```js
 import { useCallback, useState } from "react";
 import CommentForm from "./components/CommentForm";
 import CommentList from "./components/CommentList";
@@ -589,7 +589,7 @@ h1 {
 
 This part is the core logic:
 
-```jsx
+```js
 {
   comment.children.map((childId) => (
     <CommentNode
@@ -739,13 +739,13 @@ Never render raw HTML from comments.
 
 Avoid this:
 
-```jsx
+```js
 <div dangerouslySetInnerHTML={{ __html: comment.text }} />
 ```
 
 Use plain text rendering:
 
-```jsx
+```js
 <p>{comment.text}</p>
 ```
 
@@ -753,7 +753,7 @@ Use plain text rendering:
 
 Buttons should have proper text:
 
-```jsx
+```js
 <button aria-label="Reply to comment">Reply</button>
 ```
 
@@ -783,7 +783,7 @@ Because updating deeply nested comments becomes expensive and complex. Normalise
 
 Using a recursive component:
 
-```jsx
+```js
 <CommentNode />
 ```
 
@@ -843,7 +843,7 @@ Use:
 
 You can add this later:
 
-```jsx
+```js
 function deleteComment(commentId) {
   setCommentsById((prev) => {
     const comment = prev[commentId];
@@ -864,7 +864,7 @@ function deleteComment(commentId) {
 
 Then render:
 
-```jsx
+```js
 <p className="comment-text">{comment.isDeleted ? "[deleted]" : comment.text}</p>
 ```
 
@@ -932,7 +932,7 @@ This preserves discussion context.
 
 #### Add delete button
 
-```jsx
+```js
 <button onClick={() => deleteComment(comment.id)}>Delete</button>
 ```
 
@@ -940,7 +940,7 @@ This preserves discussion context.
 
 ### Delete Function
 
-```jsx
+```js
 const deleteComment = useCallback((commentId) => {
   setCommentsById((prev) => ({
     ...prev,
@@ -957,7 +957,7 @@ const deleteComment = useCallback((commentId) => {
 
 ### Render Deleted Comment
 
-```jsx
+```js
 <p>{comment.isDeleted ? "[deleted]" : comment.text}</p>
 ```
 
@@ -1088,7 +1088,7 @@ Response:
 
 ## Local State
 
-```jsx
+```js
 const [replies, setReplies] = useState([]);
 const [page, setPage] = useState(1);
 const [hasMore, setHasMore] = useState(true);
@@ -1098,7 +1098,7 @@ const [hasMore, setHasMore] = useState(true);
 
 ## Load Replies
 
-```jsx
+```js
 async function loadReplies() {
   const response = await fetch(
     `/comments/${comment.id}/replies?page=${page}&limit=10`,
@@ -1117,7 +1117,7 @@ async function loadReplies() {
 
 ## Show More Button
 
-```jsx
+```js
 {
   hasMore && <button onClick={loadReplies}>Load More Replies</button>;
 }
@@ -1158,7 +1158,7 @@ Reply 13
 
 Using IntersectionObserver:
 
-```jsx
+```js
 const observer = useRef();
 
 const lastReplyRef = useCallback(
@@ -1224,7 +1224,7 @@ Initial render becomes much faster.
 
 Because reply depth is unknown.
 
-```jsx
+```js
 <CommentNode>
    <CommentNode>
       <CommentNode>
@@ -1298,13 +1298,13 @@ Recursive descendant removal
 
 ✅ React.memo
 
-```jsx
+```js
 export default memo(CommentNode);
 ```
 
 ✅ useCallback
 
-```jsx
+```js
 const addComment = useCallback(...)
 ```
 
@@ -1379,7 +1379,7 @@ A senior-level answer should mention:
 
 ### Step 1: Add Delete Function in `App.jsx`
 
-```jsx
+```js
 const deleteComment = useCallback((commentId) => {
   setCommentsById((prev) => ({
     ...prev,
@@ -1396,7 +1396,7 @@ const deleteComment = useCallback((commentId) => {
 
 ### Step 2: Pass Delete Function
 
-```jsx
+```js
 <CommentNode
   commentId={commentId}
   commentsById={commentsById}
@@ -1410,7 +1410,7 @@ const deleteComment = useCallback((commentId) => {
 
 ### Step 3: Receive in Component
 
-```jsx
+```js
 function CommentNode({
   commentId,
   commentsById,
@@ -1424,7 +1424,7 @@ function CommentNode({
 
 ### Step 4: Add Delete Button
 
-```jsx
+```js
 <div className="comment-actions">
   <button onClick={() => setShowReplyForm((prev) => !prev)}>Reply</button>
 
@@ -1436,7 +1436,7 @@ function CommentNode({
 
 ### Step 5: Render Deleted State
 
-```jsx
+```js
 <p className="comment-text">{comment.isDeleted ? "[deleted]" : comment.text}</p>
 ```
 
@@ -1444,7 +1444,7 @@ function CommentNode({
 
 ### Better UI
 
-```jsx
+```js
 {
   comment.isDeleted ? (
     <p className="deleted-comment">This comment has been deleted</p>
@@ -1518,7 +1518,7 @@ Load replies only when user expands them.
 
 ### Initial State
 
-```jsx
+```js
 const [replies, setReplies] = useState([]);
 const [isLoaded, setIsLoaded] = useState(false);
 const [showReplies, setShowReplies] = useState(false);
@@ -1528,7 +1528,7 @@ const [showReplies, setShowReplies] = useState(false);
 
 ### API Function
 
-```jsx
+```js
 async function fetchReplies(commentId) {
   const response = await fetch(`/api/comments/${commentId}/replies`);
 
@@ -1540,7 +1540,7 @@ async function fetchReplies(commentId) {
 
 ### Expand Replies
 
-```jsx
+```js
 async function handleToggleReplies() {
   if (!isLoaded) {
     const result = await fetchReplies(comment.id);
@@ -1557,7 +1557,7 @@ async function handleToggleReplies() {
 
 ### Button
 
-```jsx
+```js
 <button onClick={handleToggleReplies}>
   {showReplies ? "Hide Replies" : "Show Replies"}
 </button>
@@ -1567,7 +1567,7 @@ async function handleToggleReplies() {
 
 ### Render Replies
 
-```jsx
+```js
 {
   showReplies &&
     replies.map((reply) => <CommentNode key={reply.id} commentId={reply.id} />);
@@ -1623,7 +1623,7 @@ Response:
 
 ### State
 
-```jsx
+```js
 const [page, setPage] = useState(1);
 const [replies, setReplies] = useState([]);
 const [hasMore, setHasMore] = useState(true);
@@ -1633,7 +1633,7 @@ const [hasMore, setHasMore] = useState(true);
 
 ### Load More Replies
 
-```jsx
+```js
 async function loadMoreReplies() {
   const response = await fetch(`/comments/${comment.id}/replies?page=${page}`);
 
@@ -1651,7 +1651,7 @@ async function loadMoreReplies() {
 
 ### UI
 
-```jsx
+```js
 {
   hasMore && <button onClick={loadMoreReplies}>Load More Replies</button>;
 }
@@ -1661,7 +1661,7 @@ async function loadMoreReplies() {
 
 # 3. Lazy Loading with React Query (Production)
 
-```jsx
+```js
 const { data, isLoading } = useQuery({
   queryKey: ["replies", commentId],
   queryFn: () => fetchReplies(commentId),
@@ -1726,7 +1726,7 @@ Easy deletes
 
 Prevent unnecessary renders.
 
-```jsx
+```js
 export default React.memo(CommentNode);
 ```
 
@@ -1748,7 +1748,7 @@ Only affected node rerenders
 
 ## Optimisation 3: useCallback
 
-```jsx
+```js
 const addComment = useCallback(() => {}, []);
 ```
 
@@ -1853,7 +1853,7 @@ Rendering cost drops dramatically.
 
 Immediately show reply:
 
-```jsx
+```js
 setComments(...);
 ```
 
@@ -1875,7 +1875,7 @@ Great user experience.
 
 ## Optimisation 9: Memoised Derived Data
 
-```jsx
+```js
 const sortedReplies = useMemo(() => sortReplies(replies), [replies]);
 ```
 
@@ -1887,7 +1887,7 @@ Avoid expensive sorting on every render.
 
 Prevent layout issues.
 
-```jsx
+```js
 const margin = Math.min(depth * 20, 120);
 ```
 

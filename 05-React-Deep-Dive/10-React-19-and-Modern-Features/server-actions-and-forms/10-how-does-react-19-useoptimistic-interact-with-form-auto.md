@@ -33,7 +33,7 @@ In React 19, **`useOptimistic`**, **Actions (Transitions)**, and **Form Auto-Res
 
 Consider a message stream where submitting a new message renders the new item in the list instantly, clears the input box, but gracefully rolls back and restores the user's draft if the server fails:
 
-```tsx
+```js
 'use client';
 
 import { useOptimistic, useRef } from 'react';
@@ -44,12 +44,12 @@ interface Message {
   isSending?: boolean;
 }
 
-export function ChatRoom({ 
-  messages, 
-  sendMessageAction 
-}: { 
-  messages: Message[]; 
-  sendMessageAction: (formData: FormData) => Promise<void>; 
+export function ChatRoom({
+  messages,
+  sendMessageAction
+}: {
+  messages: Message[];
+  sendMessageAction: (formData: FormData) => Promise<void>;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -112,20 +112,20 @@ export function ChatRoom({
 
 **1. Transition Scoping and Rollbacks**
 
-* `useOptimistic` only updates the UI for the duration of the **active Transition**.
-* When the Server Action finishes:
-* **If successful:** React re-renders with the fresh server data passed in props (`messages`), seamlessly replacing the temporary optimistic item.
-* **If an error occurs:** The transition terminates, and React **automatically discards the optimistic delta**, instantly reverting `optimisticMessages` back to the original `messages` without writing rollback code.
+- `useOptimistic` only updates the UI for the duration of the **active Transition**.
+- When the Server Action finishes:
+- **If successful:** React re-renders with the fresh server data passed in props (`messages`), seamlessly replacing the temporary optimistic item.
+- **If an error occurs:** The transition terminates, and React **automatically discards the optimistic delta**, instantly reverting `optimisticMessages` back to the original `messages` without writing rollback code.
 
 **2. Form Auto-Reset vs. Manual `form.reset()**`
 
-* **React Native Reset:** If using native `<form action={serverAction}>`, React automatically calls `form.reset()` **after** the server action successfully resolves.
-* **Instant Optimistic Reset:** For instant feedback (e.g., chat apps where users expect the input to clear the millisecond they press Enter), manually calling `formRef.current?.reset()` before `await serverAction()` clears the field immediately while the server mutation is in flight.
+- **React Native Reset:** If using native `<form action={serverAction}>`, React automatically calls `form.reset()` **after** the server action successfully resolves.
+- **Instant Optimistic Reset:** For instant feedback (e.g., chat apps where users expect the input to clear the millisecond they press Enter), manually calling `formRef.current?.reset()` before `await serverAction()` clears the field immediately while the server mutation is in flight.
 
 **3. Handling Server Validation Errors**
 
-* If the Server Action returns a structured validation error instead of throwing (e.g., `{ error: "Message too long" }`), the action is considered finished.
-* React commits the return state via `useActionState`, drops the optimistic item, and **does not reset** the uncontrolled input fields, ensuring the user does not lose what they typed.
+- If the Server Action returns a structured validation error instead of throwing (e.g., `{ error: "Message too long" }`), the action is considered finished.
+- React commits the return state via `useActionState`, drops the optimistic item, and **does not reset** the uncontrolled input fields, ensuring the user does not lose what they typed.
 
 ---
 

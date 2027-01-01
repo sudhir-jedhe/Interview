@@ -8,7 +8,7 @@ The industry-standard approach uses **React Router** (v6/v7). Below is a compreh
 
 Modern React Router uses `createBrowserRouter` paired with `<RouterProvider>` for data loading, code splitting, and framework integration capabilities.
 
-```tsx
+```js
 // main.tsx
 import React from 'react';
 import ReactDOM from 'react-dom/client';
@@ -60,7 +60,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 
 To read parameters from the URL (e.g., `/users/usr_123`) or navigate programmatically (e.g., after a login form submission), use `useParams` and `useNavigate`.
 
-```tsx
+```js
 import { useParams, useNavigate } from 'react-router-dom';
 
 export function UserProfile() {
@@ -88,11 +88,11 @@ export function UserProfile() {
 
 To prevent unauthenticated users from accessing specific routes (like `/dashboard`), wrap private routes in a custom layout or guard component.
 
-```tsx
-import { Navigate, Outlet } from 'react-router-dom';
+```js
+import { Navigate, Outlet } from "react-router-dom";
 
 function ProtectedRoutes() {
-  const isAuthenticated = Boolean(localStorage.getItem('token')); // Replace with real auth hook/state
+  const isAuthenticated = Boolean(localStorage.getItem("token")); // Replace with real auth hook/state
 
   if (!isAuthenticated) {
     // Redirect to login page, preserving requested URL for post-login redirect
@@ -105,23 +105,22 @@ function ProtectedRoutes() {
 // Route Configuration
 const router = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: <RootLayout />,
     children: [
-      { path: 'login', element: <LoginPage /> },
-      
+      { path: "login", element: <LoginPage /> },
+
       // Wrap protected routes inside the guard
       {
         element: <ProtectedRoutes />,
         children: [
-          { path: 'dashboard', element: <DashboardPage /> },
-          { path: 'settings', element: <SettingsPage /> },
+          { path: "dashboard", element: <DashboardPage /> },
+          { path: "settings", element: <SettingsPage /> },
         ],
       },
     ],
   },
 ]);
-
 ```
 
 ---
@@ -130,17 +129,17 @@ const router = createBrowserRouter([
 
 For large SPAs, bundling all route components into a single JavaScript file hurts initial page load performance. Use **`React.lazy()`** and **`<Suspense>`** to split routes into separate chunks loaded on demand.
 
-```tsx
-import React, { Suspense, lazy } from 'react';
-import { createBrowserRouter } from 'react-router-dom';
+```js
+import React, { Suspense, lazy } from "react";
+import { createBrowserRouter } from "react-router-dom";
 
 // Dynamically import route components
-const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
-const Analytics = lazy(() => import('./pages/Analytics'));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const Analytics = lazy(() => import("./pages/Analytics"));
 
 const router = createBrowserRouter([
   {
-    path: '/admin',
+    path: "/admin",
     element: (
       // Suspense handles fallback UI while chunk is downloaded
       <Suspense fallback={<div>Loading page chunk...</div>}>
@@ -149,7 +148,6 @@ const router = createBrowserRouter([
     ),
   },
 ]);
-
 ```
 
 ---
@@ -164,7 +162,7 @@ When a user lands on `[https://myapp.com/dashboard](https://myapp.com/dashboard)
 
 Configure your web server (Nginx, Caddy, Vercel, Netlify) to rewrite all non-file requests back to `index.html`.
 
-* **Nginx Configuration:**
+- **Nginx Configuration:**
 
 ```nginx
 location / {
@@ -173,14 +171,14 @@ location / {
 
 ```
 
-* **Netlify (`_redirects` file):**
+- **Netlify (`_redirects` file):**
 
 ```text
 /*    /index.html   200
 
 ```
 
-* **Vite Dev Server (`vite.config.ts`):** Handles this automatically during development!
+- **Vite Dev Server (`vite.config.ts`):** Handles this automatically during development!
 
 ---
 

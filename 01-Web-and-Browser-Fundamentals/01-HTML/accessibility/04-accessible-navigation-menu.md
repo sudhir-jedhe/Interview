@@ -15,8 +15,8 @@ Here's a simple accessible navigation menu using React and the appropriate ARIA 
 
 We'll use `nav` for the navigation, `ul` and `li` for the list structure, and `a` for the links.
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function AccessibleNav() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -45,10 +45,26 @@ function AccessibleNav() {
           className={isMobileMenuOpen ? "menu-open" : "menu-closed"}
           aria-labelledby="main-menu"
         >
-          <li><a href="#home" tabIndex="0">Home</a></li>
-          <li><a href="#about" tabIndex="0">About</a></li>
-          <li><a href="#services" tabIndex="0">Services</a></li>
-          <li><a href="#contact" tabIndex="0">Contact</a></li>
+          <li>
+            <a href="#home" tabIndex="0">
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="#about" tabIndex="0">
+              About
+            </a>
+          </li>
+          <li>
+            <a href="#services" tabIndex="0">
+              Services
+            </a>
+          </li>
+          <li>
+            <a href="#contact" tabIndex="0">
+              Contact
+            </a>
+          </li>
         </ul>
 
         {/* Mobile menu */}
@@ -58,10 +74,26 @@ function AccessibleNav() {
           role="menu"
           aria-hidden={!isMobileMenuOpen}
         >
-          <li><a href="#home" tabIndex="0" role="menuitem">Home</a></li>
-          <li><a href="#about" tabIndex="0" role="menuitem">About</a></li>
-          <li><a href="#services" tabIndex="0" role="menuitem">Services</a></li>
-          <li><a href="#contact" tabIndex="0" role="menuitem">Contact</a></li>
+          <li>
+            <a href="#home" tabIndex="0" role="menuitem">
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="#about" tabIndex="0" role="menuitem">
+              About
+            </a>
+          </li>
+          <li>
+            <a href="#services" tabIndex="0" role="menuitem">
+              Services
+            </a>
+          </li>
+          <li>
+            <a href="#contact" tabIndex="0" role="menuitem">
+              Contact
+            </a>
+          </li>
         </ul>
       </nav>
     </header>
@@ -160,8 +192,10 @@ npm install react-focus-lock
 
 For long pages with multiple sections, you can provide a **skip link** at the top to allow keyboard users to skip directly to the main content.
 
-```jsx
-<a href="#main-content" className="skip-link">Skip to main content</a>
+```js
+<a href="#main-content" className="skip-link">
+  Skip to main content
+</a>
 ```
 
 ### Step 4: Considerations for Improved Accessibility

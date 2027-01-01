@@ -30,9 +30,9 @@ The industry-standard approach uses **History Synchronization via Memory Routers
 
 ```
 
-* **Shell uses `BrowserHistory`:** Directly listens to and updates `window.location` and the browser history stack.
-* **Child MFEs use `MemoryHistory`:** Keeps its routing state in memory, completely decoupled from `window.history`.
-* **The Bridge:** The Shell and Child synchronize routes via explicit navigation events.
+- **Shell uses `BrowserHistory`:** Directly listens to and updates `window.location` and the browser history stack.
+- **Child MFEs use `MemoryHistory`:** Keeps its routing state in memory, completely decoupled from `window.history`.
+- **The Bridge:** The Shell and Child synchronize routes via explicit navigation events.
 
 ---
 
@@ -40,7 +40,7 @@ The industry-standard approach uses **History Synchronization via Memory Routers
 
 The child MFE exports a lifecycle `mount` function (or a wrapped React component) that accepts the shell's current pathname, a navigation callback, and returns its own navigation handler.
 
-```tsx
+```js
 // Remote MFE (e.g., React + React Router v6)
 import React, { useEffect } from 'react';
 import { createMemoryRouter, RouterProvider, useNavigate, useLocation } from 'react-router-dom';
@@ -129,7 +129,7 @@ export function mount(el: HTMLElement, props: MountProps) {
 
 The Shell mounts the child MFE at the specified route prefix (e.g., `/dashboard/*`), strips the prefix when passing the route down, and updates `window.history` when the child navigates internally.
 
-```tsx
+```js
 // Shell Application (Host)
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
@@ -147,7 +147,7 @@ function DashboardWrapper() {
   // Handle navigations originating from inside the Child MFE
   const handleChildNavigate = ({ pathname }: { pathname: string }) => {
     const targetPath = `/dashboard${pathname === '/' ? '' : pathname}`;
-    
+
     // Prevent duplicate history pushes if the path is already aligned
     if (location.pathname !== targetPath) {
       navigate(targetPath);
@@ -199,22 +199,23 @@ export interface MfeNavigationPayload {
 
 export function dispatchMfeNavigation(mfeName: string, path: string) {
   window.dispatchEvent(
-    new CustomEvent<MfeNavigationPayload>('mfe:navigate', {
+    new CustomEvent<MfeNavigationPayload>("mfe:navigate", {
       detail: { mfeName, path },
-    })
+    }),
   );
 }
 
-export function listenToMfeNavigation(callback: (payload: MfeNavigationPayload) => void) {
+export function listenToMfeNavigation(
+  callback: (payload: MfeNavigationPayload) => void,
+) {
   const handler = (e: Event) => {
     const customEvent = e as CustomEvent<MfeNavigationPayload>;
     callback(customEvent.detail);
   };
 
-  window.addEventListener('mfe:navigate', handler);
-  return () => window.removeEventListener('mfe:navigate', handler);
+  window.addEventListener("mfe:navigate", handler);
+  return () => window.removeEventListener("mfe:navigate", handler);
 }
-
 ```
 
 ---
@@ -227,10 +228,9 @@ When MFE A needs to navigate to a page owned by MFE B (e.g., from `/dashboard/or
 
 ```typescript
 export function navigateToMfe(targetUrl: string) {
-  window.history.pushState(null, '', targetUrl);
-  window.dispatchEvent(new PopStateEvent('popstate'));
+  window.history.pushState(null, "", targetUrl);
+  window.dispatchEvent(new PopStateEvent("popstate"));
 }
-
 ```
 
 1. **Shell Interception:** The Shell intercepts the URL change, unmounts MFE A, and mounts MFE B at `/checkout`.
@@ -239,6 +239,6 @@ export function navigateToMfe(targetUrl: string) {
 
 ### Routing Rules of Thumb for MFEs
 
-* **Never run multiple `BrowserRouter` instances simultaneously:** Multiple active `BrowserRouter` components will simultaneously listen to `popstate`, leading to race conditions and duplicate history entries.
-* **Child MFEs should always support basename or prefix stripping:** A child should not hardcode `/dashboard` inside its route definitions; it should operate relative to its assigned root (`/`).
-* **Preserve Query Parameters and State:** Ensure the bridge passes search parameters (`?tab=billing&filter=active`) through to the memory router so deep links resolve properly.
+- **Never run multiple `BrowserRouter` instances simultaneously:** Multiple active `BrowserRouter` components will simultaneously listen to `popstate`, leading to race conditions and duplicate history entries.
+- **Child MFEs should always support basename or prefix stripping:** A child should not hardcode `/dashboard` inside its route definitions; it should operate relative to its assigned root (`/`).
+- **Preserve Query Parameters and State:** Ensure the bridge passes search parameters (`?tab=billing&filter=active`) through to the memory router so deep links resolve properly.

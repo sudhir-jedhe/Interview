@@ -8,14 +8,8 @@ They are designed to be called anywhere—**inside component bodies, event handl
 
 **The Core Preloading APIs**
 
-```tsx
-import { 
-  preload, 
-  preloadModule, 
-  preconnect, 
-  prefetchDNS 
-} from 'react-dom';
-
+```js
+import { preload, preloadModule, preconnect, prefetchDNS } from "react-dom";
 ```
 
 ---
@@ -24,25 +18,23 @@ import {
 
 Tells the browser to resolve the IP address of an external domain before any actual HTTP request is initiated.
 
-* **Best used for:** External domains you know the user will likely request data or assets from soon (e.g., third-party CDNs, analytics, external APIs).
+- **Best used for:** External domains you know the user will likely request data or assets from soon (e.g., third-party CDNs, analytics, external APIs).
 
-```tsx
-import { prefetchDNS } from 'react-dom';
+```js
+import { prefetchDNS } from "react-dom";
 
 function App() {
   // Resolves the DNS for the CDN domain ahead of time
-  prefetchDNS('https://cdn.example.com');
+  prefetchDNS("https://cdn.example.com");
 
   return <div>App Content</div>;
 }
-
 ```
 
-* **HTML emitted to `<head>`:**
+- **HTML emitted to `<head>`:**
 
 ```html
-<link rel="dns-prefetch" href="https://cdn.example.com">
-
+<link rel="dns-prefetch" href="https://cdn.example.com" />
 ```
 
 ---
@@ -51,25 +43,23 @@ function App() {
 
 Goes one step further than DNS prefetching: it resolves the DNS, completes the TCP handshake, and negotiates the TLS/SSL certificate.
 
-* **Best used for:** High-priority third-party endpoints that are guaranteed to be called immediately (e.g., Google Fonts, payment gateway origins, authenticated API hosts).
+- **Best used for:** High-priority third-party endpoints that are guaranteed to be called immediately (e.g., Google Fonts, payment gateway origins, authenticated API hosts).
 
-```tsx
-import { preconnect } from 'react-dom';
+```js
+import { preconnect } from "react-dom";
 
 function CheckoutPage() {
   // Opens TCP + TLS connection to Stripe before user hits "Pay"
-  preconnect('https://api.stripe.com');
+  preconnect("https://api.stripe.com");
 
   return <form>Payment Details...</form>;
 }
-
 ```
 
-* **HTML emitted to `<head>`:**
+- **HTML emitted to `<head>`:**
 
 ```html
-<link rel="preconnect" href="https://api.stripe.com">
-
+<link rel="preconnect" href="https://api.stripe.com" />
 ```
 
 ---
@@ -78,22 +68,22 @@ function CheckoutPage() {
 
 Instructs the browser to begin downloading and caching a specific critical resource (stylesheets, fonts, images, scripts) with high priority before the browser encounters it in the DOM.
 
-* **Signature options:** `{ as: 'style' | 'font' | 'image' | 'script' | 'fetch', type?, crossOrigin?, fetchPriority?, integrity? }`
+- **Signature options:** `{ as: 'style' | 'font' | 'image' | 'script' | 'fetch', type?, crossOrigin?, fetchPriority?, integrity? }`
 
-```tsx
-import { preload } from 'react-dom';
+```js
+import { preload } from "react-dom";
 
 function ProductDetails({ product }) {
   // Preload high-priority hero image and custom brand font
-  preload(product.heroImageUrl, { 
-    as: 'image', 
-    fetchPriority: 'high' 
+  preload(product.heroImageUrl, {
+    as: "image",
+    fetchPriority: "high",
   });
-  
-  preload('/fonts/inter-bold.woff2', { 
-    as: 'font', 
-    type: 'font/woff2', 
-    crossOrigin: 'anonymous' 
+
+  preload("/fonts/inter-bold.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
   });
 
   return (
@@ -102,15 +92,24 @@ function ProductDetails({ product }) {
     </div>
   );
 }
-
 ```
 
-* **HTML emitted to `<head>`:**
+- **HTML emitted to `<head>`:**
 
 ```html
-<link rel="preload" href="/fonts/inter-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-<link rel="preload" href="https://.../hero.webp" as="image" fetchpriority="high">
-
+<link
+  rel="preload"
+  href="/fonts/inter-bold.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin="anonymous"
+/>
+<link
+  rel="preload"
+  href="https://.../hero.webp"
+  as="image"
+  fetchpriority="high"
+/>
 ```
 
 ---
@@ -119,15 +118,15 @@ function ProductDetails({ product }) {
 
 Specifically designed to preload JavaScript ES modules (`<link rel="modulepreload">`).
 
-* **Best used for:** Pre-fetching dynamic route chunks, heavy lazy-loaded components, or client-side chart libraries.
+- **Best used for:** Pre-fetching dynamic route chunks, heavy lazy-loaded components, or client-side chart libraries.
 
-```tsx
-import { preloadModule } from 'react-dom';
+```js
+import { preloadModule } from "react-dom";
 
 function DashboardCard() {
   const handleMouseEnter = () => {
     // Speculatively fetch the heavy bundle on hover
-    preloadModule('/chunks/HeavyAnalyticsChart.js');
+    preloadModule("/chunks/HeavyAnalyticsChart.js");
   };
 
   return (
@@ -136,14 +135,12 @@ function DashboardCard() {
     </div>
   );
 }
-
 ```
 
-* **HTML emitted to `<head>`:**
+- **HTML emitted to `<head>`:**
 
 ```html
-<link rel="modulepreload" href="/chunks/HeavyAnalyticsChart.js">
-
+<link rel="modulepreload" href="/chunks/HeavyAnalyticsChart.js" />
 ```
 
 ---
@@ -152,8 +149,8 @@ function DashboardCard() {
 
 These functions work in both synchronous render passes and event-driven user interactions:
 
-```tsx
-import { preload, preloadModule } from 'react-dom';
+```js
+import { preload, preloadModule } from "react-dom";
 
 function NavigationLink({ href, targetChunk, nextHeroImg }) {
   const handleHover = () => {
@@ -161,7 +158,7 @@ function NavigationLink({ href, targetChunk, nextHeroImg }) {
     preloadModule(targetChunk);
 
     // 2. Pre-fetch the hero image of that destination page
-    preload(nextHeroImg, { as: 'image' });
+    preload(nextHeroImg, { as: "image" });
   };
 
   return (
@@ -170,7 +167,6 @@ function NavigationLink({ href, targetChunk, nextHeroImg }) {
     </a>
   );
 }
-
 ```
 
 ---

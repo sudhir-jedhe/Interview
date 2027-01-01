@@ -31,7 +31,6 @@ mapAsync(array, asyncMapper)
 ```
 
 ```js
-
 async function asyncMap(array, asyncMappingFunction) {
   const promises = array.map(asyncMappingFunction);
   const results = await Promise.all(promises);
@@ -47,7 +46,6 @@ const asyncMappingFunction = async (item) => {
 const results = await asyncMap(array, asyncMappingFunction);
 
 console.log(results); // [2, 4, 6]
-
 ```
 
 1. In this example, the asyncMap function is used to map the array of numbers to an array of doubled numbers.
@@ -58,15 +56,13 @@ console.log(results); // [2, 4, 6]
 
 Here's a clean **async map implementation** that works like `Array.prototype.map()`, but supports an asynchronous mapping function.
 
-***
+---
 
 # Basic Async Map
 
 ```javascript
 async function asyncMap(array, asyncMapper) {
-  return Promise.all(
-    array.map(asyncMapper)
-  );
+  return Promise.all(array.map(asyncMapper));
 }
 ```
 
@@ -74,7 +70,7 @@ async function asyncMap(array, asyncMapper) {
 
 ```javascript
 async function square(num) {
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     setTimeout(() => {
       resolve(num * num);
     }, 1000);
@@ -82,10 +78,7 @@ async function square(num) {
 }
 
 (async () => {
-  const result = await asyncMap(
-    [1, 2, 3, 4],
-    square
-  );
+  const result = await asyncMap([1, 2, 3, 4], square);
 
   console.log(result);
 })();
@@ -94,26 +87,21 @@ async function square(num) {
 > **Output:**
 
 ```javascript
-[1, 4, 9, 16]
+[1, 4, 9, 16];
 ```
 
-***
+---
 
 # How It Works
 
 ```javascript
-array.map(asyncMapper)
+array.map(asyncMapper);
 ```
 
 Produces:
 
 ```javascript
-[
-  Promise,
-  Promise,
-  Promise,
-  Promise
-]
+[Promise, Promise, Promise, Promise];
 ```
 
 Then:
@@ -124,7 +112,7 @@ Promise.all(...)
 
 Waits for all promises to finish.
 
-***
+---
 
 # With Callback Parameters
 
@@ -133,9 +121,7 @@ Just like native `map()`:
 ```javascript
 async function asyncMap(arr, mapper) {
   return Promise.all(
-    arr.map((item, index, array) =>
-      mapper(item, index, array)
-    )
+    arr.map((item, index, array) => mapper(item, index, array)),
   );
 }
 ```
@@ -143,13 +129,10 @@ async function asyncMap(arr, mapper) {
 ### Example
 
 ```javascript
-const result = await asyncMap(
-  [10, 20, 30],
-  async (value, index) => ({
-    value,
-    index
-  })
-);
+const result = await asyncMap([10, 20, 30], async (value, index) => ({
+  value,
+  index,
+}));
 
 console.log(result);
 ```
@@ -160,11 +143,11 @@ Output:
 [
   { value: 10, index: 0 },
   { value: 20, index: 1 },
-  { value: 30, index: 2 }
-]
+  { value: 30, index: 2 },
+];
 ```
 
-***
+---
 
 # Error Handling
 
@@ -180,10 +163,7 @@ async function getUser(id) {
 }
 
 try {
-  const result = await asyncMap(
-    [1, 2, 3, 4],
-    getUser
-  );
+  const result = await asyncMap([1, 2, 3, 4], getUser);
 } catch (error) {
   console.log(error.message);
 }
@@ -197,32 +177,27 @@ User not found
 
 `Promise.all()` fails fast.
 
-***
+---
 
 # Partial Error Handling
 
 If you want all results even when some fail:
 
 ```javascript
-async function asyncMapSafe(
-  array,
-  asyncMapper
-) {
-  const promises = array.map(
-    async item => {
-      try {
-        return {
-          success: true,
-          data: await asyncMapper(item)
-        };
-      } catch (error) {
-        return {
-          success: false,
-          error: error.message
-        };
-      }
+async function asyncMapSafe(array, asyncMapper) {
+  const promises = array.map(async (item) => {
+    try {
+      return {
+        success: true,
+        data: await asyncMapper(item),
+      };
+    } catch (error) {
+      return {
+        success: false,
+        error: error.message,
+      };
     }
-  );
+  });
 
   return Promise.all(promises);
 }
@@ -235,27 +210,22 @@ async function asyncMapSafe(
   { success: true, data: "User-1" },
   { success: true, data: "User-2" },
   { success: false, error: "User not found" },
-  { success: true, data: "User-4" }
-]
+  { success: true, data: "User-4" },
+];
 ```
 
-***
+---
 
 # Sequential Async Map
 
 Runs one task at a time.
 
 ```javascript
-async function asyncMapSeries(
-  arr,
-  asyncMapper
-) {
+async function asyncMapSeries(arr, asyncMapper) {
   const result = [];
 
   for (const item of arr) {
-    result.push(
-      await asyncMapper(item)
-    );
+    result.push(await asyncMapper(item));
   }
 
   return result;
@@ -274,17 +244,14 @@ instead of
 1,2,3,4 together
 ```
 
-***
+---
 
 # Interview Follow-up: `map` vs `asyncMap`
 
 ### Normal Map
 
 ```javascript
-const result =
-  [1, 2, 3].map(
-    x => x * 2
-  );
+const result = [1, 2, 3].map((x) => x * 2);
 
 console.log(result);
 ```
@@ -292,18 +259,15 @@ console.log(result);
 Output:
 
 ```javascript
-[2, 4, 6]
+[2, 4, 6];
 ```
 
-***
+---
 
 ### Async Map
 
 ```javascript
-const result =
-  [1, 2, 3].map(
-    async x => x * 2
-  );
+const result = [1, 2, 3].map(async (x) => x * 2);
 
 console.log(result);
 ```
@@ -311,18 +275,13 @@ console.log(result);
 Output:
 
 ```javascript
-[
-  Promise,
-  Promise,
-  Promise
-]
+[Promise, Promise, Promise];
 ```
 
 To get actual values:
 
 ```javascript
-const values =
-  await Promise.all(result);
+const values = await Promise.all(result);
 
 console.log(values);
 ```
@@ -330,21 +289,16 @@ console.log(values);
 Output:
 
 ```javascript
-[2, 4, 6]
+[2, 4, 6];
 ```
 
-***
+---
 
 ## Interview-Ready Version
 
 ```javascript
-async function asyncMap(
-  array,
-  asyncMapper
-) {
-  return Promise.all(
-    array.map(asyncMapper)
-  );
+async function asyncMap(array, asyncMapper) {
+  return Promise.all(array.map(asyncMapper));
 }
 ```
 
@@ -358,9 +312,7 @@ A basic `asyncMap()` using `Promise.all()` runs **all tasks simultaneously**:
 
 ```javascript
 async function asyncMap(items, mapper) {
-  return Promise.all(
-    items.map(mapper)
-  );
+  return Promise.all(items.map(mapper));
 }
 ```
 
@@ -369,11 +321,7 @@ For large arrays, this can create thousands of promises.
 ### Concurrency-Limited Version
 
 ```javascript
-async function asyncMapLimit(
-  items,
-  limit,
-  mapper
-) {
+async function asyncMapLimit(items, limit, mapper) {
   const results = new Array(items.length);
   let nextIndex = 0;
 
@@ -385,17 +333,11 @@ async function asyncMapLimit(
         break;
       }
 
-      results[currentIndex] =
-        await mapper(
-          items[currentIndex],
-          currentIndex
-        );
+      results[currentIndex] = await mapper(items[currentIndex], currentIndex);
     }
   }
 
-  const workers = Array(
-    Math.min(limit, items.length)
-  )
+  const workers = Array(Math.min(limit, items.length))
     .fill(null)
     .map(() => worker());
 
@@ -409,18 +351,12 @@ async function asyncMapLimit(
 
 ```javascript
 async function square(num) {
-  await new Promise(resolve =>
-    setTimeout(resolve, 1000)
-  );
+  await new Promise((resolve) => setTimeout(resolve, 1000));
 
   return num * num;
 }
 
-const result = await asyncMapLimit(
-  [1, 2, 3, 4, 5],
-  2,
-  square
-);
+const result = await asyncMapLimit([1, 2, 3, 4, 5], 2, square);
 
 console.log(result);
 ```
@@ -428,12 +364,12 @@ console.log(result);
 Output:
 
 ```javascript
-[1, 4, 9, 16, 25]
+[1, 4, 9, 16, 25];
 ```
 
 Only **2 tasks run concurrently**.
 
-***
+---
 
 # 2. `asyncMap` with Error Handling
 
@@ -442,13 +378,8 @@ Only **2 tasks run concurrently**.
 Similar to `Promise.all()`.
 
 ```javascript
-async function asyncMap(
-  items,
-  mapper
-) {
-  return Promise.all(
-    items.map(mapper)
-  );
+async function asyncMap(items, mapper) {
+  return Promise.all(items.map(mapper));
 }
 ```
 
@@ -464,10 +395,7 @@ async function getUser(id) {
 }
 
 try {
-  const result = await asyncMap(
-    [1, 2, 3, 4],
-    getUser
-  );
+  const result = await asyncMap([1, 2, 3, 4], getUser);
 } catch (error) {
   console.log(error.message);
 }
@@ -481,32 +409,27 @@ User not found
 
 All processing stops.
 
-***
+---
 
 ## Partial Error Collection
 
 Continue even if individual tasks fail.
 
 ```javascript
-async function asyncMapSafe(
-  items,
-  mapper
-) {
-  const promises = items.map(
-    async (item) => {
-      try {
-        return {
-          success: true,
-          value: await mapper(item)
-        };
-      } catch (error) {
-        return {
-          success: false,
-          error: error.message
-        };
-      }
+async function asyncMapSafe(items, mapper) {
+  const promises = items.map(async (item) => {
+    try {
+      return {
+        success: true,
+        value: await mapper(item),
+      };
+    } catch (error) {
+      return {
+        success: false,
+        error: error.message,
+      };
     }
-  );
+  });
 
   return Promise.all(promises);
 }
@@ -518,46 +441,41 @@ async function asyncMapSafe(
 [
   {
     success: true,
-    value: "User-1"
+    value: "User-1",
   },
   {
     success: true,
-    value: "User-2"
+    value: "User-2",
   },
   {
     success: false,
-    error: "User not found"
+    error: "User not found",
   },
   {
     success: true,
-    value: "User-4"
-  }
-]
+    value: "User-4",
+  },
+];
 ```
 
-***
+---
 
 # 3. `asyncMap` vs `mapLimit`
 
 Many interviews ask this exact question.
 
-***
+---
 
 ## `asyncMap`
 
 ```javascript
-await asyncMap(
-  items,
-  mapper
-);
+await asyncMap(items, mapper);
 ```
 
 Implementation:
 
 ```javascript
-Promise.all(
-  items.map(mapper)
-);
+Promise.all(items.map(mapper));
 ```
 
 ### Behaviour
@@ -587,16 +505,12 @@ If there are 1000 items:
 1000 concurrent operations
 ```
 
-***
+---
 
 ## `mapLimit`
 
 ```javascript
-await mapLimit(
-  items,
-  2,
-  mapper
-);
+await mapLimit(items, 2, mapper);
 ```
 
 ### Behaviour
@@ -617,7 +531,7 @@ Concurrency:
 
 Maximum.
 
-***
+---
 
 ## Visual Comparison
 
@@ -632,7 +546,7 @@ Time 0:
 
 Everything launches immediately.
 
-***
+---
 
 ### mapLimit(limit = 2)
 
@@ -649,17 +563,14 @@ Time 2:
 
 Controlled throughput.
 
-***
+---
 
 # When to Use Which?
 
 ### Use `asyncMap`
 
 ```javascript
-await asyncMap(
-  users,
-  fetchUser
-);
+await asyncMap(users, fetchUser);
 ```
 
 ✅ Small datasets
@@ -670,16 +581,12 @@ await asyncMap(
 
 ✅ Simpler code
 
-***
+---
 
 ### Use `mapLimit`
 
 ```javascript
-await mapLimit(
-  users,
-  5,
-  fetchUser
-);
+await mapLimit(users, 5, fetchUser);
 ```
 
 ✅ Large datasets
@@ -694,19 +601,14 @@ await mapLimit(
 
 ✅ Web scraping
 
-***
+---
 
 # React Example
 
-```jsx
+```js
 useEffect(() => {
   async function loadUsers() {
-    const users =
-      await asyncMapLimit(
-        [1, 2, 3, 4, 5],
-        2,
-        fetchUser
-      );
+    const users = await asyncMapLimit([1, 2, 3, 4, 5], 2, fetchUser);
 
     setUsers(users);
   }
@@ -717,19 +619,19 @@ useEffect(() => {
 
 This prevents flooding the backend with too many requests at once.
 
-***
+---
 
 ## Interview Summary
 
 | Feature                   | asyncMap | mapLimit |
 | ------------------------- | -------- | -------- |
-| Preserves Order           | ✅        | ✅        |
-| Uses Promise.all          | ✅        | ❌        |
-| Concurrency Control       | ❌        | ✅        |
-| Suitable for Small Arrays | ✅        | ✅        |
-| Suitable for Large Arrays | ❌        | ✅        |
-| Rate Limit Friendly       | ❌        | ✅        |
-| Memory Efficient          | ❌        | ✅        |
+| Preserves Order           | ✅       | ✅       |
+| Uses Promise.all          | ✅       | ❌       |
+| Concurrency Control       | ❌       | ✅       |
+| Suitable for Small Arrays | ✅       | ✅       |
+| Suitable for Large Arrays | ❌       | ✅       |
+| Rate Limit Friendly       | ❌       | ✅       |
+| Memory Efficient          | ❌       | ✅       |
 
 ### Senior Frontend Interview Answer
 

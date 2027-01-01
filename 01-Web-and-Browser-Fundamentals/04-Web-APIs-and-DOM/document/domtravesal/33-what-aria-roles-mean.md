@@ -2,8 +2,8 @@
 
 ### Tree Container
 
-```jsx
-role="tree"
+```js
+role = "tree";
 ```
 
 Tells screen readers:
@@ -12,12 +12,12 @@ Tells screen readers:
 This is a hierarchical tree view
 ```
 
-***
+---
 
 ### Tree Item
 
-```jsx
-role="treeitem"
+```js
+role = "treeitem";
 ```
 
 Represents:
@@ -28,11 +28,11 @@ File
 Node
 ```
 
-***
+---
 
 ### Expanded State
 
-```jsx
+```js
 aria-expanded={true}
 ```
 
@@ -42,11 +42,11 @@ Screen reader:
 Documents expanded
 ```
 
-***
+---
 
 ### Selected State
 
-```jsx
+```js
 aria-selected={true}
 ```
 
@@ -56,5 +56,4 @@ Screen reader:
 Documents selected
 ```
 
-***
-
+---

@@ -21,7 +21,6 @@ export interface TabItem {
   content: React.ReactNode;
   disabled?: boolean;
 }
-
 ```
 
 ---
@@ -43,7 +42,7 @@ export interface TabItem {
 
 This implementation features an **animated sliding pill indicator** that follows the active tab, **keyboard navigation** (Arrow keys, Home, End), and **content transition animations**.
 
-```tsx
+```js
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -69,7 +68,7 @@ export const AnimatedTabs: React.FC<TabsProps> = ({
   const [activeTabId, setActiveTabId] = useState<string>(
     defaultTabId || tabs[0]?.id || ''
   );
-  
+
   // Track direction for content sliding animation (-1 for left, 1 for right)
   const [direction, setDirection] = useState<number>(0);
   const tabRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
@@ -224,7 +223,7 @@ export const AnimatedTabs: React.FC<TabsProps> = ({
 
 ### Step 2: Usage Example
 
-```tsx
+```js
 import React from 'react';
 import { AnimatedTabs, TabItem } from './AnimatedTabs';
 

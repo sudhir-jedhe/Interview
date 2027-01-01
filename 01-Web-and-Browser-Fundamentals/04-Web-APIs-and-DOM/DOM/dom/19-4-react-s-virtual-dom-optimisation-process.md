@@ -28,7 +28,7 @@ Virtual DOM Tree
 
 in memory.
 
-```jsx
+```js
 <App />
 ```
 
@@ -143,4 +143,3 @@ Composite
 React reduces DOM work but cannot eliminate browser rendering costs.
 
 ---
-

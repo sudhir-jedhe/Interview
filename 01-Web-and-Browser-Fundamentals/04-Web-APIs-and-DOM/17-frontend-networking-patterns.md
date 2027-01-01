@@ -3,40 +3,40 @@ Users keep typing, clicking and switching pages while your app waits for the net
 Responses can arrive out of order. A connection can drop halfway through a save. Your website has to decide what to show, what to keep and when it’s safe to retry.
 
 1. Optimistic updates
-Update the like count as soon as someone taps the heart. If the server rejects the change, roll it back and let them know.
+   Update the like count as soon as someone taps the heart. If the server rejects the change, roll it back and let them know.
 
 2. Stale-while-revalidate
-When someone reopens their inbox, show cached emails immediately. Fetch the latest messages in the background.
+   When someone reopens their inbox, show cached emails immediately. Fetch the latest messages in the background.
 
 3. Race condition handling
-Give each search request a sequence number. Only update the results if the response belongs to the latest request.
+   Give each search request a sequence number. Only update the results if the response belongs to the latest request.
 
 4. Timeouts
-Set a limit on how long the UI waits for a response. When the time runs out, stop the spinner and offer a way to retry.
+   Set a limit on how long the UI waits for a response. When the time runs out, stop the spinner and offer a way to retry.
 
 5. Exponential backoff with jitter
-For temporary failures, wait roughly 1s, 2s, then 4s between retries. Randomize each delay so clients don’t all retry at once.
+   For temporary failures, wait roughly 1s, 2s, then 4s between retries. Randomize each delay so clients don’t all retry at once.
 
 6. Idempotency keys
-A timeout can happen after the server has already created a post. Reuse the same key on retries so the server can recognize the request and return the original post.
+   A timeout can happen after the server has already created a post. Reuse the same key on retries so the server can recognize the request and return the original post.
 
 7. Local persistence
-Save drafts on the device as the user types. Restore them after a reload, even if the user is offline.
+   Save drafts on the device as the user types. Restore them after a reload, even if the user is offline.
 
 8. Offline queues
-If someone sends a message while offline, store it locally and send it when the connection returns.
+   If someone sends a message while offline, store it locally and send it when the connection returns.
 
 9. Sync indicators
-Show "Waiting for connection" beside a queued message. Switch to “Sent” once the server acknowledges it.
+   Show "Waiting for connection" beside a queued message. Switch to “Sent” once the server acknowledges it.
 
 10. Request cancellation
-When the user navigates away, use AbortController to cancel fetches the page no longer needs.
+    When the user navigates away, use AbortController to cancel fetches the page no longer needs.
 
 11. Request deduplication
-If the navigation bar and profile page both request the same user, let them share one in-flight request.
+    If the navigation bar and profile page both request the same user, let them share one in-flight request.
 
 12. Request batching
-If a feed needs profiles for 20 different authors, send all 20 IDs to a batch endpoint in one request.
+    If a feed needs profiles for 20 different authors, send all 20 IDs to a batch endpoint in one request.
 
 Here are production-ready, SSR-safe TypeScript & React 18/19 implementations for all **12 frontend networking patterns**, aligned with the architectural standards established for **`react-use-kit`** (clean teardown, `AbortController`, Strict Mode purity, and zero unnecessary external dependencies).
 
@@ -46,7 +46,7 @@ Here are production-ready, SSR-safe TypeScript & React 18/19 implementations for
 
 Update the UI immediately on tap, then revert to the snapshot and notify the user if the server rejects.
 
-```tsx
+```js
 import { useState, useCallback } from 'react';
 
 interface LikeState {
@@ -104,13 +104,13 @@ export function useOptimisticLike(
 Serve cached data immediately on mount/reopen while refreshing silently in the background.
 
 ```ts
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 const swrCache = new Map<string, unknown>();
 
 export function useSWR<T>(url: string | null) {
   const [data, setData] = useState<T | undefined>(() =>
-    url && swrCache.has(url) ? (swrCache.get(url) as T) : undefined
+    url && swrCache.has(url) ? (swrCache.get(url) as T) : undefined,
   );
   const [isRevalidating, setIsRevalidating] = useState(false);
   const [error, setError] = useState<Error | null>(null);
@@ -138,8 +138,8 @@ export function useSWR<T>(url: string | null) {
         setError(null);
       })
       .catch((err: unknown) => {
-        if (err instanceof DOMException && err.name === 'AbortError') return;
-        setError(err instanceof Error ? err : new Error('Revalidation failed'));
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setError(err instanceof Error ? err : new Error("Revalidation failed"));
       })
       .finally(() => {
         if (!controller.signal.aborted) setIsRevalidating(false);
@@ -155,7 +155,6 @@ export function useSWR<T>(url: string | null) {
     isRevalidating,
   };
 }
-
 ```
 
 ---
@@ -165,9 +164,11 @@ export function useSWR<T>(url: string | null) {
 Tag every search request with an incrementing sequence number so slow, older responses never overwrite newer results.
 
 ```ts
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback } from "react";
 
-export function useSequencedSearch<T>(searchFn: (query: string) => Promise<T[]>) {
+export function useSequencedSearch<T>(
+  searchFn: (query: string) => Promise<T[]>,
+) {
   const [results, setResults] = useState<T[]>([]);
   const [loading, setLoading] = useState(false);
   const seqRef = useRef(0);
@@ -189,12 +190,11 @@ export function useSequencedSearch<T>(searchFn: (query: string) => Promise<T[]>)
         }
       }
     },
-    [searchFn]
+    [searchFn],
   );
 
   return { results, loading, search };
 }
-
 ```
 
 ---
@@ -207,31 +207,30 @@ Abort fetches that exceed a time limit, stop the spinner, and expose a `retry()`
 export async function fetchWithTimeout(
   url: string,
   options: RequestInit = {},
-  timeoutMs = 5000
+  timeoutMs = 5000,
 ): Promise<Response> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
   // Also abort if caller's signal aborts
   const onExternalAbort = () => controller.abort();
-  options.signal?.addEventListener('abort', onExternalAbort, { once: true });
+  options.signal?.addEventListener("abort", onExternalAbort, { once: true });
 
   try {
     return await fetch(url, { ...options, signal: controller.signal });
   } catch (err) {
-    if (err instanceof DOMException && err.name === 'AbortError') {
+    if (err instanceof DOMException && err.name === "AbortError") {
       throw new Error(`Request timed out after ${timeoutMs}ms`);
     }
     throw err;
   } finally {
     clearTimeout(timeoutId);
-    options.signal?.removeEventListener('abort', onExternalAbort);
+    options.signal?.removeEventListener("abort", onExternalAbort);
   }
 }
-
 ```
 
-```tsx
+```js
 // Usage in a component with Retry UI:
 function DataPanel({ url }: { url: string }) {
   const [status, setStatus] = useState<'loading' | 'success' | 'timeout'>('loading');
@@ -273,7 +272,7 @@ const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
 export async function fetchWithBackoff(
   url: string,
   options: RequestInit = {},
-  { maxRetries = 3, baseDelayMs = 1000 } = {}
+  { maxRetries = 3, baseDelayMs = 1000 } = {},
 ): Promise<Response> {
   let attempt = 0;
 
@@ -297,7 +296,6 @@ export async function fetchWithBackoff(
     }
   }
 }
-
 ```
 
 ---
@@ -308,26 +306,25 @@ Generate one key per logical submission and reuse it across retries so the serve
 
 ```ts
 export function createIdempotencyKey(): string {
-  return typeof crypto !== 'undefined' && crypto.randomUUID
+  return typeof crypto !== "undefined" && crypto.randomUUID
     ? crypto.randomUUID()
     : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 export async function createPostWithIdempotency(
   payload: { title: string; body: string },
-  idempotencyKey: string
+  idempotencyKey: string,
 ) {
-  return fetchWithBackoff('/api/posts', {
-    method: 'POST',
+  return fetchWithBackoff("/api/posts", {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
       // Reused across every retry of this same submission
-      'Idempotency-Key': idempotencyKey,
+      "Idempotency-Key": idempotencyKey,
     },
     body: JSON.stringify(payload),
   });
 }
-
 ```
 
 ---
@@ -337,11 +334,11 @@ export async function createPostWithIdempotency(
 Save drafts to `localStorage` as the user types and restore them on reload, even offline.
 
 ```ts
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
-const isBrowser = typeof window !== 'undefined';
+const isBrowser = typeof window !== "undefined";
 
-export function useDraftPersistence(draftKey: string, initialValue = '') {
+export function useDraftPersistence(draftKey: string, initialValue = "") {
   const [draft, setDraft] = useState<string>(initialValue);
 
   // Restore saved draft after hydration (SSR-safe)
@@ -358,13 +355,12 @@ export function useDraftPersistence(draftKey: string, initialValue = '') {
   }, [draftKey, draft]);
 
   const clearDraft = () => {
-    setDraft('');
+    setDraft("");
     if (isBrowser) window.localStorage.removeItem(draftKey);
   };
 
   return { draft, setDraft, clearDraft };
 }
-
 ```
 
 ---
@@ -373,7 +369,7 @@ export function useDraftPersistence(draftKey: string, initialValue = '') {
 
 Store outgoing messages locally when offline, display `"Waiting for connection"`, automatically flush on `online`, and transition each item to `"Sent"` upon server acknowledgment.
 
-```tsx
+```js
 import { useState, useEffect, useCallback } from 'react';
 
 export type MessageStatus = 'queued' | 'sending' | 'sent';
@@ -475,7 +471,7 @@ export function useOfflineMessageQueue(endpoint = '/api/messages') {
 
 ```
 
-```tsx
+```js
 // Sync indicator rendering:
 function MessageStatusBadge({ status }: { status: MessageStatus }) {
   if (status === 'queued') return <span className="text-amber-600">Waiting for connection</span>;
@@ -491,7 +487,7 @@ function MessageStatusBadge({ status }: { status: MessageStatus }) {
 
 Cancel unnecessary requests automatically when the component unmounts or the user navigates away.
 
-```tsx
+```js
 import { useEffect, useState } from 'react';
 
 export function useCancelableFetch<T>(url: string) {
@@ -545,7 +541,6 @@ export function dedupedFetchJson<T>(url: string): Promise<T> {
   inFlightRequests.set(url, promise);
   return promise;
 }
-
 ```
 
 ---
@@ -562,8 +557,8 @@ interface BatchEntry<T> {
 }
 
 export function createBatchLoader<T extends { id: string }>(
-  endpoint = '/api/authors/batch',
-  windowMs = 15
+  endpoint = "/api/authors/batch",
+  windowMs = 15,
 ) {
   let queue: BatchEntry<T>[] = [];
   let timerId: ReturnType<typeof setTimeout> | null = null;
@@ -577,8 +572,8 @@ export function createBatchLoader<T extends { id: string }>(
 
     try {
       const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ids: uniqueIds }),
       });
 
@@ -607,5 +602,4 @@ export function createBatchLoader<T extends { id: string }>(
 
 // Usage: 20 feed cards call loadAuthor(id) -> sends ONE POST /api/authors/batch
 export const loadAuthor = createBatchLoader<{ id: string; name: string }>();
-
 ```

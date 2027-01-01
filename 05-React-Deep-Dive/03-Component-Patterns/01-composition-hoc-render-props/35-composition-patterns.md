@@ -25,18 +25,17 @@ When state lives at a high level in a parent component, every state change force
 
 #### ❌ Vulnerable Code
 
-```tsx
+```js
 export function Page() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
 
   return (
-    <div style={{ padding: '20px' }}>
+    <div style={{ padding: "20px" }}>
       <input value={text} onChange={(e) => setText(e.target.value)} />
       <HeavyComponentTree />
     </div>
   );
 }
-
 ```
 
 ### The Solution
@@ -55,23 +54,22 @@ Extract the stateful controls into their own dedicated child component. When sta
 
 #### ✅ Optimized Code
 
-```tsx
+```js
 // 1. Isolated stateful component
 function FormInput() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
   return <input value={text} onChange={(e) => setText(e.target.value)} />;
 }
 
 // 2. Parent remains stateless regarding text input
 export function Page() {
   return (
-    <div style={{ padding: '20px' }}>
+    <div style={{ padding: "20px" }}>
       <FormInput />
       <HeavyComponentTree />
     </div>
   );
 }
-
 ```
 
 ---
@@ -80,9 +78,9 @@ export function Page() {
 
 ### The Problem
 
-Sometimes a parent component *must* hold state (e.g., controlling a scroll position, expandable accordion, theme toggle, or dark mode container), but it wraps heavy child content that doesn't care about that state.
+Sometimes a parent component _must_ hold state (e.g., controlling a scroll position, expandable accordion, theme toggle, or dark mode container), but it wraps heavy child content that doesn't care about that state.
 
-```tsx
+```js
 // ❌ BAD: Toggling isOpen re-renders HeavyComponentTree
 export function ExpandableSection() {
   const [isOpen, setIsOpen] = useState(false);
@@ -98,7 +96,6 @@ export function ExpandableSection() {
     </div>
   );
 }
-
 ```
 
 ### The Solution
@@ -107,7 +104,7 @@ Lift the heavy content out of the stateful component and pass it in using the **
 
 Because `children` is created in the outer scope, its reference remains stable when `ExpandableSection` re-renders. React recognizes that the element reference hasn't changed and **completely skips re-rendering the `children` subtree**.
 
-```tsx
+```js
 // 1. Stateful wrapper accepts children
 function ExpandableSection({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -141,7 +138,7 @@ This is an extension of the `children` pattern for components that require multi
 
 Accept JSX elements as explicit named props rather than instantiating them inside the stateful layout.
 
-```tsx
+```js
 interface SplitLayoutProps {
   leftSlot: React.ReactNode;
   rightSlot: React.ReactNode;
@@ -180,7 +177,7 @@ export function Dashboard() {
 
 Using state to manage form inputs or UI values that are only needed at a single moment (e.g., upon form submission) causes a full component re-render on **every single keystroke**.
 
-```tsx
+```js
 // ❌ BAD: 100 keystrokes = 100 re-renders
 export function LoginForm() {
   const [email, setEmail] = useState('');
@@ -206,7 +203,7 @@ export function LoginForm() {
 
 Use `useRef` to store DOM references or transient values. Updating a `ref` **does not trigger a re-render**. Read the values only when the submit action occurs.
 
-```tsx
+```js
 // ✅ GOOD: 0 re-renders while typing
 export function LoginForm() {
   const emailRef = useRef<HTMLInputElement>(null);
@@ -242,7 +239,7 @@ export function LoginForm() {
 | Complex layouts with multiple dynamic panels                                 | **Named Component Slots** (`leftSlot`, `rightSlot`).         |
 | Data needed only upon trigger (submit/click)                                 | **Uncontrolled Inputs with `useRef**`.                       |
 
-***composition patterns.md***
+**_composition patterns.md_**
 
 Before reaching for `React.memo`, `useMemo`, or `useCallback`, you can eliminate the vast majority of unnecessary re-renders purely through **component architecture**.
 
@@ -271,18 +268,17 @@ When state lives at a high level in a parent component, every state change force
 
 #### ❌ Vulnerable Code
 
-```tsx
+```js
 export function Page() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
 
   return (
-    <div style={{ padding: '20px' }}>
+    <div style={{ padding: "20px" }}>
       <input value={text} onChange={(e) => setText(e.target.value)} />
       <HeavyComponentTree />
     </div>
   );
 }
-
 ```
 
 ### The Solution
@@ -301,23 +297,22 @@ Extract the stateful controls into their own dedicated child component. When sta
 
 #### ✅ Optimized Code
 
-```tsx
+```js
 // 1. Isolated stateful component
 function FormInput() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
   return <input value={text} onChange={(e) => setText(e.target.value)} />;
 }
 
 // 2. Parent remains stateless regarding text input
 export function Page() {
   return (
-    <div style={{ padding: '20px' }}>
+    <div style={{ padding: "20px" }}>
       <FormInput />
       <HeavyComponentTree />
     </div>
   );
 }
-
 ```
 
 ---
@@ -326,9 +321,9 @@ export function Page() {
 
 ### The Problem
 
-Sometimes a parent component *must* hold state (e.g., controlling a scroll position, expandable accordion, theme toggle, or dark mode container), but it wraps heavy child content that doesn't care about that state.
+Sometimes a parent component _must_ hold state (e.g., controlling a scroll position, expandable accordion, theme toggle, or dark mode container), but it wraps heavy child content that doesn't care about that state.
 
-```tsx
+```js
 // ❌ BAD: Toggling isOpen re-renders HeavyComponentTree
 export function ExpandableSection() {
   const [isOpen, setIsOpen] = useState(false);
@@ -344,7 +339,6 @@ export function ExpandableSection() {
     </div>
   );
 }
-
 ```
 
 ### The Solution
@@ -353,7 +347,7 @@ Lift the heavy content out of the stateful component and pass it in using the **
 
 Because `children` is created in the outer scope, its reference remains stable when `ExpandableSection` re-renders. React recognizes that the element reference hasn't changed and **completely skips re-rendering the `children` subtree**.
 
-```tsx
+```js
 // 1. Stateful wrapper accepts children
 function ExpandableSection({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -387,7 +381,7 @@ This is an extension of the `children` pattern for components that require multi
 
 Accept JSX elements as explicit named props rather than instantiating them inside the stateful layout.
 
-```tsx
+```js
 interface SplitLayoutProps {
   leftSlot: React.ReactNode;
   rightSlot: React.ReactNode;
@@ -426,7 +420,7 @@ export function Dashboard() {
 
 Using state to manage form inputs or UI values that are only needed at a single moment (e.g., upon form submission) causes a full component re-render on **every single keystroke**.
 
-```tsx
+```js
 // ❌ BAD: 100 keystrokes = 100 re-renders
 export function LoginForm() {
   const [email, setEmail] = useState('');
@@ -452,7 +446,7 @@ export function LoginForm() {
 
 Use `useRef` to store DOM references or transient values. Updating a `ref` **does not trigger a re-render**. Read the values only when the submit action occurs.
 
-```tsx
+```js
 // ✅ GOOD: 0 re-renders while typing
 export function LoginForm() {
   const emailRef = useRef<HTMLInputElement>(null);

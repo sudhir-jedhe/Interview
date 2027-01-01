@@ -10,12 +10,12 @@ let debounceHandle = null;
 export function searchInputChanged(query) {
   return (dispatch, getState) => {
     // update the input box's displayed value immediately — this must never feel delayed
-    dispatch({ type: 'search/queryChanged', payload: query });
+    dispatch({ type: "search/queryChanged", payload: query });
 
     if (debounceHandle) clearTimeout(debounceHandle);
 
-    if (query.trim() === '') {
-      dispatch({ type: 'search/cleared' });
+    if (query.trim() === "") {
+      dispatch({ type: "search/cleared" });
       return;
     }
 
@@ -30,22 +30,22 @@ function runSearch(query) {
     // if the input has already moved on since this debounce fired, skip the request entirely
     if (getState().search.query !== query) return;
 
-    dispatch({ type: 'search/pending', payload: query });
+    dispatch({ type: "search/pending", payload: query });
     try {
       const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
       const results = await res.json();
       // staleness guard: only apply results if this is still the current query
       if (getState().search.query !== query) return;
-      dispatch({ type: 'search/fulfilled', payload: { query, results } });
+      dispatch({ type: "search/fulfilled", payload: { query, results } });
     } catch (err) {
       if (getState().search.query !== query) return;
-      dispatch({ type: 'search/rejected', payload: err.message });
+      dispatch({ type: "search/rejected", payload: err.message });
     }
   };
 }
 ```
 
-```jsx
+```js
 function SearchBox() {
   const dispatch = useDispatch();
   const query = useSelector((state) => state.search.query);
@@ -60,4 +60,4 @@ function SearchBox() {
 }
 ```
 
-Two guards are doing different jobs and both matter: the `setTimeout`/`clearTimeout` debounce reduces the *number* of requests fired (the main cost/performance win), while the `getState().search.query !== query` checks — both before firing the request and again after it resolves — protect against the *residual* race that debouncing alone doesn't eliminate: even with debouncing, two distinct debounced requests (for two different queries typed with a pause between them) can still resolve out of order over a slow or variable-latency connection. Debouncing narrows the window for a race; the staleness check closes it. This is exactly the pattern `createAsyncThunk`'s `requestId` mechanism (or a saga's `takeLatest`/`debounce` effect) automates — see `../theory/05-redux-saga-comparison.md` for how a saga expresses the same guarantee in one line.
+Two guards are doing different jobs and both matter: the `setTimeout`/`clearTimeout` debounce reduces the _number_ of requests fired (the main cost/performance win), while the `getState().search.query !== query` checks — both before firing the request and again after it resolves — protect against the _residual_ race that debouncing alone doesn't eliminate: even with debouncing, two distinct debounced requests (for two different queries typed with a pause between them) can still resolve out of order over a slow or variable-latency connection. Debouncing narrows the window for a race; the staleness check closes it. This is exactly the pattern `createAsyncThunk`'s `requestId` mechanism (or a saga's `takeLatest`/`debounce` effect) automates — see `../theory/05-redux-saga-comparison.md` for how a saga expresses the same guarantee in one line.

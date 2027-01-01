@@ -7,54 +7,37 @@ Internal React interview discussions specifically mention using useCallback, use
 Problem Without useCallback
 Parent
 
-```jsx
+```js
 import { useState } from "react";
 import Child from "./Child";
 
 function Parent() {
-const [count, setCount] = useState(0);
+  const [count, setCount] = useState(0);
 
-const handleClick = () => {
-console.log("Button clicked");
-};
+  const handleClick = () => {
+    console.log("Button clicked");
+  };
 
-return (
-<>
-<button
-onClick={() =>
-setCount(count + 1)
-} >
-Count: {count}
-</button>
+  return (
+    <>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
 
       <Child onClick={handleClick} />
     </>
-
-);
+  );
 }
-
 ```
 
 Child
 
-```jsx
+```js
 import React from "react";
 
-const Child = React.memo(
-({ onClick }) => {
+const Child = React.memo(({ onClick }) => {
+  console.log("Child Re-rendered");
 
-    console.log(
-      "Child Re-rendered"
-    );
-
-    return (
-      <button onClick={onClick}>
-        Child Button
-      </button>
-    );
-
-}
-);
+  return <button onClick={onClick}>Child Button</button>;
+});
 
 export default Child;
 ```
@@ -1110,14 +1093,13 @@ It prevents React from recreating a new function instance in memory on every ren
 
 `useCallback` accepts a function and a dependency array:
 
-```tsx
-import { useCallback } from 'react';
+```js
+import { useCallback } from "react";
 
 const memoizedCallback = useCallback(() => {
   // Function logic here
   doSomething(a, b);
 }, [a, b]); // Dependency array
-
 ```
 
 - **On initial render:** React returns the function you passed in.
@@ -1131,16 +1113,15 @@ const memoizedCallback = useCallback(() => {
 
 In JavaScript, functions are objects. Every time a component re-renders, any function declared inside its body is **recreated with a new memory reference**:
 
-```tsx
+```js
 function Parent() {
   // ❌ Recreated as a NEW function instance on every Parent render!
   const handleClick = () => {
-    console.log('Clicked');
+    console.log("Clicked");
   };
 
   return <Child onClick={handleClick} />;
 }
-
 ```
 
 Even if `Child` is wrapped in `React.memo` to skip unnecessary re-renders, it will **still re-render** because `props.onClick` receives a new function reference every time `Parent` renders.
@@ -1153,18 +1134,20 @@ Even if `Child` is wrapped in `React.memo` to skip unnecessary re-renders, it wi
 
 When passing a callback to a child component that uses `React.memo`, wrap the callback in `useCallback` to maintain referential integrity.
 
-```tsx
-import React, { useState, useCallback } from 'react';
+```js
+import React, { useState, useCallback } from "react";
 
 // Child component skips re-renders if props haven't changed
-const ExpensiveButton = React.memo(({ onClick, label }: { onClick: () => void; label: string }) => {
-  console.log(`Rendering button: ${label}`);
-  return <button onClick={onClick}>{label}</button>;
-});
+const ExpensiveButton = React.memo(
+  ({ onClick, label }: { onClick: () => void; label: string }) => {
+    console.log(`Rendering button: ${label}`);
+    return <button onClick={onClick}>{label}</button>;
+  },
+);
 
 export function ParentComponent() {
   const [count, setCount] = useState(0);
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
 
   // ✅ Keeps the same function reference across renders
   const handleReset = useCallback(() => {
@@ -1182,7 +1165,6 @@ export function ParentComponent() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -1191,8 +1173,8 @@ export function ParentComponent() {
 
 If a function declared in a component is called inside a `useEffect` or passed as a dependency to a custom hook, wrapping it in `useCallback` prevents the effect from firing unnecessarily.
 
-```tsx
-import { useState, useEffect, useCallback } from 'react';
+```js
+import { useState, useEffect, useCallback } from "react";
 
 function SearchResults({ query }: { query: string }) {
   const [results, setResults] = useState([]);
@@ -1210,7 +1192,6 @@ function SearchResults({ query }: { query: string }) {
 
   return <ul>{/* Render results */}</ul>;
 }
-
 ```
 
 ---

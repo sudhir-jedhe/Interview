@@ -31,10 +31,7 @@ Recommended
 
 ```javascript
 function maskify(cardNumber) {
-  if (
-    typeof cardNumber !== "string" &&
-    typeof cardNumber !== "number"
-  ) {
+  if (typeof cardNumber !== "string" && typeof cardNumber !== "number") {
     return "";
   }
 
@@ -242,10 +239,7 @@ function maskify(cardNumber, maskChar = "#") {
     return cardNumber;
   }
 
-  const visibleIndexes = new Set([
-    digitIndexes[0],
-    ...digitIndexes.slice(-4)
-  ]);
+  const visibleIndexes = new Set([digitIndexes[0], ...digitIndexes.slice(-4)]);
 
   return [...cardNumber]
     .map((char, index) => {
@@ -282,10 +276,7 @@ function maskify(cardNumber, maskChar = "#") {
     return "";
   }
 
-  if (
-    typeof maskChar !== "string" ||
-    [...maskChar].length !== 1
-  ) {
+  if (typeof maskChar !== "string" || [...maskChar].length !== 1) {
     throw new TypeError("Mask character must be one character");
   }
 
@@ -301,16 +292,11 @@ function maskify(cardNumber, maskChar = "#") {
     return cardNumber;
   }
 
-  const visible = new Set([
-    digits[0],
-    ...digits.slice(-4)
-  ]);
+  const visible = new Set([digits[0], ...digits.slice(-4)]);
 
   return [...cardNumber]
     .map((char, index) =>
-      /\d/.test(char) && !visible.has(index)
-        ? maskChar
-        : char
+      /\d/.test(char) && !visible.has(index) ? maskChar : char,
     )
     .join("");
 }
@@ -368,7 +354,7 @@ function maskAllButLastFour(cardNumber, maskChar = "#") {
     return "";
   }
 
-  const digits = [...cardNumber].filter(char => /\d/.test(char)).length;
+  const digits = [...cardNumber].filter((char) => /\d/.test(char)).length;
 
   if (digits <= 4) {
     return cardNumber;
@@ -378,7 +364,7 @@ function maskAllButLastFour(cardNumber, maskChar = "#") {
   const digitsToMask = digits - 4;
 
   return [...cardNumber]
-    .map(char => {
+    .map((char) => {
       if (!/\d/.test(char)) {
         return char;
       }
@@ -520,11 +506,13 @@ For payment forms, the first approach is generally more usable. The user can ver
 
 ### **React implementation: Format while typing, mask on blur**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function formatCardNumber(value) {
-  return value.replace(/\D/g, "").slice(0, 19)
+  return value
+    .replace(/\D/g, "")
+    .slice(0, 19)
     .replace(/(.{4})/g, "$1 ")
     .trim();
 }
@@ -543,10 +531,8 @@ function CreditCardInput() {
   const [cardNumber, setCardNumber] = useState("");
   const [isFocused, setIsFocused] = useState(false);
 
-  const handleChange = event => {
-    const digits = event.target.value
-      .replace(/\D/g, "")
-      .slice(0, 19);
+  const handleChange = (event) => {
+    const digits = event.target.value.replace(/\D/g, "").slice(0, 19);
 
     setCardNumber(digits);
   };
@@ -661,7 +647,7 @@ The cursor must move according to the number of actual digits before it, not sim
 
 ### **React example**
 
-```jsx
+```js
 import React, { useRef, useState } from "react";
 
 function formatCard(value) {
@@ -709,15 +695,9 @@ function CardInput() {
     requestAnimationFrame(() => {
       if (!inputRef.current) return;
 
-      const newCursor = getCursorPosition(
-        formattedValue,
-        digitsBeforeCursor
-      );
+      const newCursor = getCursorPosition(formattedValue, digitsBeforeCursor);
 
-      inputRef.current.setSelectionRange(
-        newCursor,
-        newCursor
-      );
+      inputRef.current.setSelectionRange(newCursor, newCursor);
     });
   }
 
@@ -746,10 +726,7 @@ It gives us access to the actual DOM input element.
 We need that element to call:
 
 ```javascript
-inputRef.current.setSelectionRange(
-  newCursor,
-  newCursor
-);
+inputRef.current.setSelectionRange(newCursor, newCursor);
 ```
 
 This restores the cursor position without causing a React re-render.
@@ -792,10 +769,7 @@ function maskify(cardNumber, maskChar = "#") {
     return "";
   }
 
-  if (
-    typeof maskChar !== "string" ||
-    [...maskChar].length !== 1
-  ) {
+  if (typeof maskChar !== "string" || [...maskChar].length !== 1) {
     throw new TypeError("Mask character must be one character");
   }
 
@@ -811,16 +785,11 @@ function maskify(cardNumber, maskChar = "#") {
     return cardNumber;
   }
 
-  const visibleIndexes = new Set([
-    digitIndexes[0],
-    ...digitIndexes.slice(-4)
-  ]);
+  const visibleIndexes = new Set([digitIndexes[0], ...digitIndexes.slice(-4)]);
 
   return [...cardNumber]
     .map((char, index) =>
-      /\d/.test(char) && !visibleIndexes.has(index)
-        ? maskChar
-        : char
+      /\d/.test(char) && !visibleIndexes.has(index) ? maskChar : char,
     )
     .join("");
 }
@@ -839,29 +808,17 @@ const assert = require("node:assert/strict");
 const maskify = require("./maskify");
 
 test("masks middle digits of a card number", () => {
-  assert.equal(
-    maskify("1234567890123456"),
-    "1###########3456"
-  );
+  assert.equal(maskify("1234567890123456"), "1###########3456");
 });
 
 test("preserves spaces and hyphens", () => {
-  assert.equal(
-    maskify("1234-5678-9012-3456"),
-    "1###-####-####-3456"
-  );
+  assert.equal(maskify("1234-5678-9012-3456"), "1###-####-####-3456");
 });
 
 test("supports custom masking characters", () => {
-  assert.equal(
-    maskify("1234567890123456", "*"),
-    "1***********3456"
-  );
+  assert.equal(maskify("1234567890123456", "*"), "1***********3456");
 
-  assert.equal(
-    maskify("1234567890123456", "X"),
-    "1XXXXXXXXXXX3456"
-  );
+  assert.equal(maskify("1234567890123456", "X"), "1XXXXXXXXXXX3456");
 });
 
 test("preserves short card numbers", () => {
@@ -870,10 +827,7 @@ test("preserves short card numbers", () => {
 });
 
 test("preserves leading zeros", () => {
-  assert.equal(
-    maskify("0000123456789012"),
-    "0###########9012"
-  );
+  assert.equal(maskify("0000123456789012"), "0###########9012");
 });
 
 test("handles invalid input", () => {
@@ -884,15 +838,9 @@ test("handles invalid input", () => {
 });
 
 test("rejects invalid mask characters", () => {
-  assert.throws(
-    () => maskify("1234567890123456", ""),
-    TypeError
-  );
+  assert.throws(() => maskify("1234567890123456", ""), TypeError);
 
-  assert.throws(
-    () => maskify("1234567890123456", "**"),
-    TypeError
-  );
+  assert.throws(() => maskify("1234567890123456", "**"), TypeError);
 });
 ```
 
@@ -996,19 +944,13 @@ Expected result:
 function getBackspaceValue(value, cursor) {
   let start = cursor;
 
-  if (
-    start > 0 &&
-    value[start - 1] === " "
-  ) {
+  if (start > 0 && value[start - 1] === " ") {
     start--;
   }
 
   if (start === 0) return value;
 
-  return (
-    value.slice(0, start - 1) +
-    value.slice(cursor)
-  );
+  return value.slice(0, start - 1) + value.slice(cursor);
 }
 ```
 
@@ -1052,10 +994,7 @@ function getDeleteValue(value, cursor) {
 
   if (end >= value.length) return value;
 
-  return (
-    value.slice(0, cursor) +
-    value.slice(end + 1)
-  );
+  return value.slice(0, cursor) + value.slice(end + 1);
 }
 ```
 
@@ -1146,10 +1085,7 @@ A useful technique is to convert display positions into raw digit positions:
 
 ```javascript
 function countDigitsBefore(value, position) {
-  return value
-    .slice(0, position)
-    .replace(/\D/g, "")
-    .length;
+  return value.slice(0, position).replace(/\D/g, "").length;
 }
 ```
 
@@ -1223,8 +1159,8 @@ Use:
 ```html
 <input
   type="text"
-  inputMode="numeric"
-  autoComplete="cc-number"
+  inputmode="numeric"
+  autocomplete="cc-number"
   pattern="[0-9 ]*"
   placeholder="1234 5678 9012 3456"
 />
@@ -1251,8 +1187,8 @@ Use the standard autocomplete attribute:
 <input
   type="text"
   name="cardNumber"
-  autoComplete="cc-number"
-  inputMode="numeric"
+  autocomplete="cc-number"
+  inputmode="numeric"
 />
 ```
 
@@ -1295,7 +1231,7 @@ If you format the input after every intermediate event, you can interrupt the us
 
 ### **Example**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function CardInput() {
@@ -1310,9 +1246,7 @@ function CardInput() {
       return;
     }
 
-    setValue(
-      inputValue.replace(/\D/g, "").slice(0, 19)
-    );
+    setValue(inputValue.replace(/\D/g, "").slice(0, 19));
   }
 
   function handleCompositionStart() {
@@ -1322,11 +1256,7 @@ function CardInput() {
   function handleCompositionEnd(event) {
     setIsComposing(false);
 
-    setValue(
-      event.currentTarget.value
-        .replace(/\D/g, "")
-        .slice(0, 19)
-    );
+    setValue(event.currentTarget.value.replace(/\D/g, "").slice(0, 19));
   }
 
   return (
@@ -1388,7 +1318,7 @@ Hide sensitive digits while preserving the last four.
 
 ### **React implementation**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function formatCardNumber(rawValue) {
@@ -1400,10 +1330,7 @@ function maskCardNumber(rawValue) {
     return rawValue;
   }
 
-  return (
-    "*".repeat(rawValue.length - 4) +
-    rawValue.slice(-4)
-  );
+  return "*".repeat(rawValue.length - 4) + rawValue.slice(-4);
 }
 
 function CreditCardInput() {
@@ -1411,9 +1338,7 @@ function CreditCardInput() {
   const [isFocused, setIsFocused] = useState(false);
 
   function handleChange(event) {
-    const digits = event.target.value
-      .replace(/\D/g, "")
-      .slice(0, 19);
+    const digits = event.target.value.replace(/\D/g, "").slice(0, 19);
 
     setRawValue(digits);
   }

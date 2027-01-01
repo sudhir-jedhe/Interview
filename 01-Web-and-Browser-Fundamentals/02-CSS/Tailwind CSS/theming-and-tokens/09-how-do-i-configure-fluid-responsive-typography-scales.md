@@ -12,9 +12,9 @@ $$\text{font-size} = \text{clamp}(S_{\min}, \text{remValue} + \text{slope} \cdot
 
 Where:
 
-* **Viewport Range:** $375\text{px}$ ($23.4375\text{rem}$) to $1280\text{px}$ ($80\text{rem}$)
-* **Slope:** $\frac{S_{\max} - S_{\min}}{V_{\max} - V_{\min}}$
-* **Intersection ($y$-intercept):** $S_{\min} - (V_{\min} \times \text{Slope})$
+- **Viewport Range:** $375\text{px}$ ($23.4375\text{rem}$) to $1280\text{px}$ ($80\text{rem}$)
+- **Slope:** $\frac{S_{\max} - S_{\min}}{V_{\max} - V_{\min}}$
+- **Intersection ($y$-intercept):** $S_{\min} - (V_{\min} \times \text{Slope})$
 
 ---
 
@@ -60,7 +60,6 @@ Define your fluid typography scale in `globals.css`. In Tailwind v4, pair each `
   --text-fluid-hero--line-height: 1.02;
   --text-fluid-hero--letter-spacing: -0.035em;
 }
-
 ```
 
 ---
@@ -69,7 +68,7 @@ Define your fluid typography scale in `globals.css`. In Tailwind v4, pair each `
 
 You can now use classes like `text-fluid-base`, `text-fluid-2xl`, and `text-fluid-hero` without breakpoint prefixes (`md:`, `lg:`):
 
-```tsx
+```js
 // components/HeroSection.tsx
 export function HeroSection() {
   return (
@@ -83,23 +82,24 @@ export function HeroSection() {
       </h1>
 
       <p className="text-fluid-lg text-slate-600 dark:text-slate-300 max-w-2xl">
-        This sub-headline fluidly scales from 18px on mobile to 24px on wide screens while maintaining proportional line height.
+        This sub-headline fluidly scales from 18px on mobile to 24px on wide
+        screens while maintaining proportional line height.
       </p>
 
       <p className="text-fluid-base text-slate-500 dark:text-slate-400 max-w-prose">
-        Standard body text automatically interpolates between 15px and 18px across all viewport widths.
+        Standard body text automatically interpolates between 15px and 18px
+        across all viewport widths.
       </p>
     </section>
   );
 }
-
 ```
 
 ---
 
 ### Step 4: Combine Fluid Typography with CVA
 
-```tsx
+```js
 // components/Typography.tsx
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -160,6 +160,6 @@ export function Typography({
 
 ### Implementation Tips
 
-* **Always use `rem` for min/max thresholds:** This ensures the font size scales proportionally if users adjust default browser zoom or font settings for accessibility.
-* **Define Unitless Line Heights:** Fluid font sizes can produce clipping or oversized line heights with pixel-based values. Keep line heights unitless (e.g., `1.1`, `1.6`) or use fluid line height variables (`--text-*--line-height`).
-* **Pair with `max-w-prose`:** As font size grows on large displays, constrain paragraph line length to 65–75 characters using `max-w-prose` or `max-w-2xl` to preserve readability.
+- **Always use `rem` for min/max thresholds:** This ensures the font size scales proportionally if users adjust default browser zoom or font settings for accessibility.
+- **Define Unitless Line Heights:** Fluid font sizes can produce clipping or oversized line heights with pixel-based values. Keep line heights unitless (e.g., `1.1`, `1.6`) or use fluid line height variables (`--text-*--line-height`).
+- **Pair with `max-w-prose`:** As font size grows on large displays, constrain paragraph line length to 65–75 characters using `max-w-prose` or `max-w-2xl` to preserve readability.

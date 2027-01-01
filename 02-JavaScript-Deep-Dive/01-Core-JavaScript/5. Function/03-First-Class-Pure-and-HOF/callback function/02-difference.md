@@ -8,18 +8,15 @@ A callback is a function passed to another function and executed later.
 
 ```javascript
 function fetchUser(callback) {
-
   setTimeout(() => {
-
     callback({
       id: 1,
-      name: "Sudhir"
+      name: "Sudhir",
     });
-
   }, 1000);
 }
 
-fetchUser(user => {
+fetchUser((user) => {
   console.log(user);
 });
 ```
@@ -38,21 +35,12 @@ Output:
 When multiple async operations depend on each other:
 
 ```javascript
-getUser(user => {
-
-  getOrders(user.id, orders => {
-
-    getPayment(
-      orders[0].id,
-      payment => {
-
-        console.log(payment);
-
-      }
-    );
-
+getUser((user) => {
+  getOrders(user.id, (orders) => {
+    getPayment(orders[0].id, (payment) => {
+      console.log(payment);
+    });
   });
-
 });
 ```
 
@@ -63,7 +51,7 @@ Callback Hell
 Pyramid of Doom
 ```
 
-***
+---
 
 # 2. Promise
 
@@ -81,27 +69,21 @@ Rejected
 
 ```javascript
 function fetchUser() {
-
-  return new Promise(
-    (resolve, reject) => {
-
-      setTimeout(() => {
-
-        resolve({
-          id: 1,
-          name: "Sudhir"
-        });
-
-      }, 1000);
-    }
-  );
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve({
+        id: 1,
+        name: "Sudhir",
+      });
+    }, 1000);
+  });
 }
 
 fetchUser()
-  .then(user => {
+  .then((user) => {
     console.log(user);
   })
-  .catch(error => {
+  .catch((error) => {
     console.log(error);
   });
 ```
@@ -115,27 +97,21 @@ Output:
 }
 ```
 
-***
+---
 
 ## Promise Chaining
 
 ```javascript
 fetchUser()
-  .then(user =>
-    getOrders(user.id)
-  )
-  .then(orders =>
-    getPayment(orders[0].id)
-  )
-  .then(payment =>
-    console.log(payment)
-  )
+  .then((user) => getOrders(user.id))
+  .then((orders) => getPayment(orders[0].id))
+  .then((payment) => console.log(payment))
   .catch(console.error);
 ```
 
 Much cleaner than nested callbacks.
 
-***
+---
 
 # 3. Async/Await
 
@@ -149,17 +125,14 @@ Provides synchronous-looking code.
 
 ```javascript
 function fetchUser() {
-
   return Promise.resolve({
     id: 1,
-    name: "Sudhir"
+    name: "Sudhir",
   });
 }
 
 async function loadUser() {
-
-  const user =
-    await fetchUser();
+  const user = await fetchUser();
 
   console.log(user);
 }
@@ -176,7 +149,7 @@ Output:
 }
 ```
 
-***
+---
 
 ## Multiple API Calls
 
@@ -184,33 +157,21 @@ Output:
 
 ```javascript
 fetchUser()
-  .then(user =>
-    getOrders(user.id)
-  )
-  .then(orders =>
-    getPayment(orders[0].id)
-  );
+  .then((user) => getOrders(user.id))
+  .then((orders) => getPayment(orders[0].id));
 ```
 
-***
+---
 
 ### Async/Await Version
 
 ```javascript
 async function loadData() {
+  const user = await fetchUser();
 
-  const user =
-    await fetchUser();
+  const orders = await getOrders(user.id);
 
-  const orders =
-    await getOrders(
-      user.id
-    );
-
-  const payment =
-    await getPayment(
-      orders[0].id
-    );
+  const payment = await getPayment(orders[0].id);
 
   console.log(payment);
 }
@@ -218,130 +179,101 @@ async function loadData() {
 
 Looks much more readable.
 
-***
+---
 
 # Error Handling
 
 ## Callback
 
 ```javascript
-getUser(
-  (error, user) => {
+getUser((error, user) => {
+  if (error) {
+    console.log(error);
 
-    if (error) {
-
-      console.log(error);
-
-      return;
-    }
-
-    console.log(user);
+    return;
   }
-);
+
+  console.log(user);
+});
 ```
 
-***
+---
 
 ## Promise
 
 ```javascript
 fetchUser()
-  .then(user =>
-    console.log(user)
-  )
-  .catch(error =>
-    console.log(error)
-  );
+  .then((user) => console.log(user))
+  .catch((error) => console.log(error));
 ```
 
-***
+---
 
 ## Async/Await
 
 ```javascript
 async function loadUser() {
-
   try {
-
-    const user =
-      await fetchUser();
+    const user = await fetchUser();
 
     console.log(user);
-
   } catch (error) {
-
     console.log(error);
-
   }
 }
 ```
 
-***
+---
 
 # React Example
 
 ## Callback
 
-```jsx
-<button
-  onClick={() =>
-    console.log("Click")
-  }
->
-  Click
-</button>
+```js
+<button onClick={() => console.log("Click")}>Click</button>
 ```
 
-***
+---
 
 ## Promise
 
-```jsx
+```js
 useEffect(() => {
-
-  fetchUsers()
-    .then(data =>
-      setUsers(data)
-    );
-
+  fetchUsers().then((data) => setUsers(data));
 }, []);
 ```
 
-***
+---
 
 ## Async/Await (Recommended)
 
-```jsx
+```js
 useEffect(() => {
-
   async function loadData() {
-
-    const data =
-      await fetchUsers();
+    const data = await fetchUsers();
 
     setUsers(data);
   }
 
   loadData();
-
 }, []);
 ```
 
-***
+---
 
 # Comparison Table
 
 | Feature         | Callback  | Promise | Async/Await |
 | --------------- | --------- | ------- | ----------- |
-| Simple          | ✅         | ✅       | ✅           |
-| Readability     | ❌         | ✅       | ✅✅          |
+| Simple          | ✅        | ✅      | ✅          |
+| Readability     | ❌        | ✅      | ✅✅        |
 | Error Handling  | Difficult | Better  | Best        |
-| Callback Hell   | ❌         | ✅       | ✅           |
-| Chaining        | ❌         | ✅       | ✅           |
-| Modern Standard | ❌         | ✅       | ✅✅          |
+| Callback Hell   | ❌        | ✅      | ✅          |
+| Chaining        | ❌        | ✅      | ✅          |
+| Modern Standard | ❌        | ✅      | ✅✅        |
 | React Usage     | Rare      | Common  | Most Common |
 
-***
+---
 
 # Real Interview Example
 
@@ -363,16 +295,11 @@ fetchData()
 
 ```javascript
 try {
-
-  const result =
-    await fetchData();
-
-} catch (error) {
-
-}
+  const result = await fetchData();
+} catch (error) {}
 ```
 
-***
+---
 
 # Senior React Interview Answer
 

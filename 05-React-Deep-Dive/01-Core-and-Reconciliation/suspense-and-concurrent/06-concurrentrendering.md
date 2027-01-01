@@ -56,15 +56,19 @@ Conceptually:
 1. **Start rendering**
 
    React begins preparing the updated component tree.
+
 2. **Yield control**
 
    React can give the main thread back to the browser between units of work.
+
 3. **Urgent update arrives**
 
    A new user interaction can receive higher priority.
+
 4. **Resume or restart**
 
    React can continue or discard outdated rendering work.
+
 5. **Commit**
 
    React applies the completed update to the DOM.
@@ -121,17 +125,14 @@ Useful for expensive navigation and content updates.
 
 Defers the value used by an expensive subtree.
 
-```jsx
+```js
 const [search, setSearch] = useState("");
 
 const deferredSearch = useDeferredValue(search);
 
 return (
   <>
-    <input
-      value={search}
-      onChange={(e) => setSearch(e.target.value)}
-    />
+    <input value={search} onChange={(e) => setSearch(e.target.value)} />
 
     <SearchResults query={deferredSearch} />
   </>

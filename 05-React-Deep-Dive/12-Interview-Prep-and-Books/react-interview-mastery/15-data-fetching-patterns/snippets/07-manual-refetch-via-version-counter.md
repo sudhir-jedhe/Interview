@@ -1,12 +1,14 @@
 # Manual Refetch/Retry via a Version Counter
 
-```jsx
+```js
 function RetryableData({ url }) {
   const [version, setVersion] = useState(0);
   const [data, setData] = useState(null);
 
   useEffect(() => {
-    fetch(url).then((r) => r.json()).then(setData);
+    fetch(url)
+      .then((r) => r.json())
+      .then(setData);
   }, [url, version]);
 
   return (

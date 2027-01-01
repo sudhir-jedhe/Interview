@@ -116,7 +116,7 @@ FileNode
 
 ## App.jsx
 
-```jsx
+```js
 import { useState } from "react";
 import FileNode from "./FileNode";
 import "./styles.css";
@@ -169,7 +169,7 @@ export default function App() {
 
 ## FileNode.jsx (Recursive Component)
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function FileNode({ node, setTree, parent }) {
@@ -754,7 +754,7 @@ src
 
 ## 3. Add Search Bar
 
-```jsx
+```js
 const [search, setSearch] = useState("");
 
 const filteredTree = useMemo(() => filterTree(tree, search), [tree, search]);
@@ -764,7 +764,7 @@ const filteredTree = useMemo(() => filterTree(tree, search), [tree, search]);
 
 ## 4. Render Filtered Tree
 
-```jsx
+```js
 <input
   type="text"
   value={search}
@@ -787,13 +787,13 @@ const filteredTree = useMemo(() => filterTree(tree, search), [tree, search]);
 
 Inside `FileNode`, force expansion when filtering:
 
-```jsx
+```js
 const [isOpen, setIsOpen] = useState(true);
 ```
 
 Auto-expand when search is active:
 
-```jsx
+```js
 useEffect(() => {
   if (search) {
     setIsOpen(true);
@@ -805,7 +805,7 @@ useEffect(() => {
 
 ## 6. Highlight Match
 
-```jsx
+```js
 function highlightMatch(name, query) {
   if (!query) return name;
 
@@ -827,7 +827,7 @@ function highlightMatch(name, query) {
 
 Use like:
 
-```jsx
+```js
 {
   highlightMatch(node.name, search);
 }
@@ -859,7 +859,7 @@ Only relevant nodes appear.
 
 For large trees:
 
-```jsx
+```js
 const debouncedSearch = useDebounce(search, 300);
 ```
 
@@ -877,7 +877,7 @@ Chats, notes, or file trees should never disappear on refresh.
 
 ## Save Tree
 
-```jsx
+```js
 useEffect(() => {
   localStorage.setItem("file-tree", JSON.stringify(tree));
 }, [tree]);
@@ -887,7 +887,7 @@ useEffect(() => {
 
 ## Load Tree on Mount
 
-```jsx
+```js
 const [tree, setTree] = useState(() => {
   const saved = localStorage.getItem("file-tree");
 
@@ -919,7 +919,7 @@ Restore File System
 
 ## Handle Storage Errors
 
-```jsx
+```js
 try {
   localStorage.setItem("file-tree", JSON.stringify(tree));
 } catch (error) {
@@ -931,7 +931,7 @@ try {
 
 ## Add Reset Button
 
-```jsx
+```js
 function resetTree() {
   setTree(initialData);
 

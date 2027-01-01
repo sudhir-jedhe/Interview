@@ -23,7 +23,6 @@ console.log(`Hello, ${name}! You are ${age} years old.`);
 // Inline expressions and arithmetic inside template literals
 console.log(`Next year, you will be ${age + 1}.`);
 console.log(`Status: ${age >= 18 ? "Adult" : "Minor"}`);
-
 ```
 
 ---
@@ -34,9 +33,7 @@ Unlike standard single/double quotes (which require explicit `\n` line breaks or
 
 ```javascript
 // Old way
-const oldMulti = "Line 1\n" +
-                 "Line 2\n" +
-                 "Line 3";
+const oldMulti = "Line 1\n" + "Line 2\n" + "Line 3";
 
 // Template literal multi-line string
 const multiLine = `Line 1
@@ -44,7 +41,6 @@ Line 2
 Line 3`;
 
 console.log(multiLine);
-
 ```
 
 ---
@@ -62,7 +58,7 @@ This is heavily used in libraries like `styled-components`, GraphQL, HTML saniti
 function highlight(strings, ...values) {
   // 'strings' contains static literal chunks: ["User ", " has spent $", "."]
   // 'values' contains evaluated expressions: ["Bob", 150]
-  
+
   return strings.reduce((result, str, i) => {
     const val = values[i] !== undefined ? `<strong>${values[i]}</strong>` : "";
     return `${result}${str}${val}`;
@@ -77,7 +73,6 @@ const formatted = highlight`User ${user} has spent $${amount}.`;
 
 console.log(formatted);
 // Output: "User <strong>Bob</strong> has spent $<strong>150</strong>."
-
 ```
 
 ---
@@ -91,9 +86,8 @@ console.log(formatted);
 console.log(`Line 1\nLine 2`);
 
 // Raw template literal (treats \n as literal character '\' followed by 'n')
-console.log(String.raw`Line 1\nLine 2`); 
+console.log(String.raw`Line 1\nLine 2`);
 // Output: "Line 1\nLine 2"
-
 ```
 
 ---
@@ -102,11 +96,12 @@ console.log(String.raw`Line 1\nLine 2`);
 
 | Feature               | Standard Strings (`""` or `''`) | Template Literals (````)           |
 | --------------------- | ------------------------------- | ---------------------------------- |
-| **Quotes**            | `'Hello'` or `"Hello"`          | ``Hello``                          |
+| **Quotes**            | `'Hello'` or `"Hello"`          | `Hello`                            |
 | **Interpolation**     | Concatenation (`"A" + b`)       | Embedded `${expression}`           |
 | **Multi-line**        | Requires `\n` + concatenation   | Native (returns newlines)          |
 | **Custom Parsing**    | N/A                             | Supported via **Tagged Templates** |
 | **Escape Processing** | Processes `\n`, `\t`            | Can bypass via `String.raw`        |
+
 q
 
 In modern V8 engines (used by Node.js, Chrome, and Edge), **performance differences between template literals and string concatenation are functionally negligible for virtually all real-world applications**.
@@ -121,8 +116,8 @@ To understand performance, it helps to see how V8 manages memory and strings:
 
 ### A. Small vs. Medium vs. Large Strings
 
-* **Small Strings:** Short string operations are typically optimized into continuous byte buffers or managed through **ConsStrings** (a data structure in V8 that represents two concatenated strings as a tree node, delaying real memory copies until necessary).
-* **Flat Strings:** If string operations occur frequently or string results are passed to external APIs, V8 "flattens" tree-based strings into contiguous memory arrays.
+- **Small Strings:** Short string operations are typically optimized into continuous byte buffers or managed through **ConsStrings** (a data structure in V8 that represents two concatenated strings as a tree node, delaying real memory copies until necessary).
+- **Flat Strings:** If string operations occur frequently or string results are passed to external APIs, V8 "flattens" tree-based strings into contiguous memory arrays.
 
 ### B. Constant Folding at Compile Time
 
@@ -132,7 +127,6 @@ For static values, TurboFan performs **constant folding** during compilation for
 // Both resolve to the exact same string during compilation — 0 runtime overhead
 const text1 = "Hello " + "world, " + "from V8!";
 const text2 = `Hello world, from V8!`;
-
 ```
 
 ---
@@ -141,29 +135,28 @@ const text2 = `Hello world, from V8!`;
 
 When expressions are dynamic, the choice between template literals and standard concatenation (`+`) comes down to how V8 compiles the AST (Abstract Syntax Tree).
 
-### A. Template Literals (``${a}${b}``)
+### A. Template Literals (`${a}${b}`)
 
 When V8 parses a template literal with dynamic variables, Ignition (V8's bytecode interpreter) creates a sequence that pre-allocates or streams the string array parts together:
 
 ```javascript
 const greeting = `Hello ${firstName}, you have ${count} unread messages.`;
-
 ```
 
-* **Pros:** Readability is high, and V8 can pre-calculate the fixed literal parts (`"Hello "`, `", you have "`, `" unread messages."`) at parse time.
-* **Micro-overhead:** If variables inside `${}` are complex or require implicit `.toString()` coercion on objects, standard conversion rules apply.
+- **Pros:** Readability is high, and V8 can pre-calculate the fixed literal parts (`"Hello "`, `", you have "`, `" unread messages."`) at parse time.
+- **Micro-overhead:** If variables inside `${}` are complex or require implicit `.toString()` coercion on objects, standard conversion rules apply.
 
 ### B. String Concatenation (`+`)
 
 Using the `+` binary operator creates a chain of concatenation operations:
 
 ```javascript
-const greeting = "Hello " + firstName + ", you have " + count + " unread messages.";
-
+const greeting =
+  "Hello " + firstName + ", you have " + count + " unread messages.";
 ```
 
-* **Pros:** For simple two-variable joins (`a + b`), standard concatenation is heavily optimized and can slightly outperform template literals in extreme micro-benchmarks by avoiding intermediate sequence setup.
-* **Micro-overhead:** Long chains of `+` operators can generate deeper AST trees during parsing, though TurboFan optimizes this during execution.
+- **Pros:** For simple two-variable joins (`a + b`), standard concatenation is heavily optimized and can slightly outperform template literals in extreme micro-benchmarks by avoiding intermediate sequence setup.
+- **Micro-overhead:** Long chains of `+` operators can generate deeper AST trees during parsing, though TurboFan optimizes this during execution.
 
 ---
 
@@ -173,8 +166,13 @@ Historically, developers used array joins for long multi-line strings or multi-v
 
 ```javascript
 // ❌ Slower in modern V8
-const str = ["Hello ", firstName, ", you have ", count, " unread messages."].join("");
-
+const str = [
+  "Hello ",
+  firstName,
+  ", you have ",
+  count,
+  " unread messages.",
+].join("");
 ```
 
 In modern V8, **`Array.join('')` is significantly slower** than both template literals and `+` concatenation for building strings:
@@ -209,11 +207,11 @@ const result = tag`User ${name} logged in.`;
 
 ## Benchmark & Performance Comparison
 
-| Operation Pattern                      | Relative Speed            | V8 Optimization Mechanism                             |
-| -------------------------------------- | ------------------------- | ----------------------------------------------------- |
+| Operation Pattern                      | Relative Speed             | V8 Optimization Mechanism                             |
+| -------------------------------------- | -------------------------- | ----------------------------------------------------- |
 | **Static Concatenation** (`"a" + "b"`) | ⚡ **Fastest**             | Constant folding at compile time (Zero runtime cost). |
 | **Binary Concatenation** (`a + b`)     | ⚡ **Fastest**             | Optimized native string allocation / `ConsString`.    |
-| **Template Literal** (``${a} ${b}``)   | ⚡ **Fastest** (Identical) | Compiled direct sequence allocation.                  |
+| **Template Literal** (`${a} ${b}`)     | ⚡ **Fastest** (Identical) | Compiled direct sequence allocation.                  |
 | **Array Join** (`[a, b].join('')`)     | 🐢 **Slow** (2x–5x slower) | Allocates heap array, performs dynamic checks.        |
 | **Tagged Templates** (`tag`a ${b}``)   | 🟡 **Moderate**            | Function call overhead + arguments gathering.         |
 
@@ -227,7 +225,7 @@ const result = tag`User ${name} logged in.`;
 
 How can tagged template literals be used to prevent XSS vulnerabilities when rendering HTML?
 
-Tagged template literals help prevent **Cross-Site Scripting (XSS)** vulnerabilities by intercepting untrusted user data *before* it is concatenated into HTML.
+Tagged template literals help prevent **Cross-Site Scripting (XSS)** vulnerabilities by intercepting untrusted user data _before_ it is concatenated into HTML.
 
 When you pass variables directly into standard HTML template strings, untrusted input is parsed as raw HTML, allowing attackers to inject malicious script tags or attribute handlers (`onload`, `onerror`). Tagged templates solve this by automatically **escaping dangerous characters** in dynamic variables while leaving static HTML structure untouched.
 
@@ -243,9 +241,8 @@ const userInput = `<img src="x" onerror="alert('XSS Attack!')">`;
 // ❌ VULNERABLE: Evaluates untrusted input as live HTML code
 const html = `<div>User Bio: ${userInput}</div>`;
 
-document.body.innerHTML = html; 
+document.body.innerHTML = html;
 // The image fails to load, triggering the malicious onerror script!
-
 ```
 
 ---
@@ -266,7 +263,6 @@ function escapeHTML(str) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 }
-
 ```
 
 ### Step 2: Create the Tagged Template Handler
@@ -277,12 +273,12 @@ function html(strings, ...values) {
     const value = values[i - 1];
 
     // Escape dynamic values while keeping static HTML string parts raw
-    const safeValue = typeof value === "string" ? escapeHTML(value) : value ?? "";
+    const safeValue =
+      typeof value === "string" ? escapeHTML(value) : (value ?? "");
 
     return result + safeValue + string;
   });
 }
-
 ```
 
 ### Step 3: Use the Tagged Template safely
@@ -296,9 +292,8 @@ const safeHTML = html`<div>User Bio: ${userInput}</div>`;
 console.log(safeHTML);
 // Output: <div>User Bio: &lt;img src="x" onerror="alert(&#39;XSS Attack!&#39;)"&gt;</div>
 
-document.body.innerHTML = safeHTML; 
+document.body.innerHTML = safeHTML;
 // Rendered harmlessly as plain text on screen, without executing the script!
-
 ```
 
 ---
@@ -309,7 +304,7 @@ In production, popular libraries like **lit-html**, **hyperHTML**, and **Compone
 
 ### A. Allowing Explicitly Trusted HTML
 
-Sometimes you *want* to render raw HTML from a trusted source (e.g., rich-text editor output). Tagged template sanitizers often accept "Safe String" wrappers to bypass automatic escaping when intended:
+Sometimes you _want_ to render raw HTML from a trusted source (e.g., rich-text editor output). Tagged template sanitizers often accept "Safe String" wrappers to bypass automatic escaping when intended:
 
 ```javascript
 class SafeHTML {
@@ -324,14 +319,14 @@ const trustAsHTML = (htmlString) => new SafeHTML(htmlString);
 function html(strings, ...values) {
   return strings.reduce((acc, str, i) => {
     const val = values[i - 1];
-    
+
     let safeVal;
     if (val instanceof SafeHTML) {
       safeVal = val.rawHTML; // Bypass escaping for explicitly trusted instances
     } else {
       safeVal = escapeHTML(val ?? ""); // Escape plain untrusted strings
     }
-    
+
     return acc + safeVal + str;
   });
 }
@@ -342,11 +337,12 @@ const trustedBadge = trustAsHTML(`<strong>Verified User</strong>`);
 
 const card = html`
   <div>
-    Bio: ${userBio} <!-- Escaped -->
-    Status: ${trustedBadge} <!-- Rendered as HTML -->
+    Bio: ${userBio}
+    <!-- Escaped -->
+    Status: ${trustedBadge}
+    <!-- Rendered as HTML -->
   </div>
 `;
-
 ```
 
 ### B. Attribute-Aware Escaping
@@ -380,17 +376,17 @@ Tagged Template  -->  Native <template>  -->  Attribute/Text Markers  -->  Direc
 
 ### React (JSX)
 
-* **Symbol Marker (`$$typeof`):** React transforms JSX into JavaScript objects via `React.createElement()`. Every React element includes a unique `$$typeof: Symbol.for('react.element')`. Because standard JSON sent from a server or API cannot contain JS `Symbol` primitives, React automatically rejects injected object literals trying to mimic React nodes, preventing prototype pollution and script injection.
-* **Text Node Escaping:** String interpolations in JSX `{userInput}` are converted directly to text nodes rather than parsed as HTML markup.
-* **Explicit Safe Escape:** To render raw HTML, React forces the use of `dangerouslySetInnerHTML={{ __html: userHTML }}` as an explicit opt-in boundary.
+- **Symbol Marker (`$$typeof`):** React transforms JSX into JavaScript objects via `React.createElement()`. Every React element includes a unique `$$typeof: Symbol.for('react.element')`. Because standard JSON sent from a server or API cannot contain JS `Symbol` primitives, React automatically rejects injected object literals trying to mimic React nodes, preventing prototype pollution and script injection.
+- **Text Node Escaping:** String interpolations in JSX `{userInput}` are converted directly to text nodes rather than parsed as HTML markup.
+- **Explicit Safe Escape:** To render raw HTML, React forces the use of `dangerouslySetInnerHTML={{ __html: userHTML }}` as an explicit opt-in boundary.
 
 ### `lit-html` (Tagged Templates)
 
-* **Static Literal Guarantee:** `lit-html` uses native JavaScript tagged template literals. The JS engine separates static string segments (`strings`) from evaluated dynamic values (`values`). `lit-html` ensures that static string segments are parsed once as trusted HTML structural templates, while dynamic values are **never evaluated as HTML string fragments** unless explicitly wrapped in `unsafeHTML()`.
-* **Context-Aware Sanitization:** `lit-html` analyzes where an expression lives inside the HTML structure at parse time:
-* **Text content (`<div>${val}</div>`):** Placed strictly inside a text node (`TextNode.textContent`), completely bypassing HTML parsing.
-* **Property binding (`.value="${val}"`):** Passed directly as a JS property to the underlying DOM node, avoiding HTML string serialization entirely.
-* **Boolean attributes (`?disabled="${val}"`):** Toggles standard DOM attributes securely.
+- **Static Literal Guarantee:** `lit-html` uses native JavaScript tagged template literals. The JS engine separates static string segments (`strings`) from evaluated dynamic values (`values`). `lit-html` ensures that static string segments are parsed once as trusted HTML structural templates, while dynamic values are **never evaluated as HTML string fragments** unless explicitly wrapped in `unsafeHTML()`.
+- **Context-Aware Sanitization:** `lit-html` analyzes where an expression lives inside the HTML structure at parse time:
+- **Text content (`<div>${val}</div>`):** Placed strictly inside a text node (`TextNode.textContent`), completely bypassing HTML parsing.
+- **Property binding (`.value="${val}"`):** Passed directly as a JS property to the underlying DOM node, avoiding HTML string serialization entirely.
+- **Boolean attributes (`?disabled="${val}"`):** Toggles standard DOM attributes securely.
 
 ---
 
@@ -416,7 +412,7 @@ The biggest difference between React and `lit-html` lies in how they track state
 
 1. **Template Parsing (First Render):** The first time `html`tag runs, `lit-html` strips dynamic values and replaces them with comment markers (`<!--lit-part-->`). It passes the static string directly to the browser's native `<template>` HTML parser.
 2. **Part Extraction:** The browser creates a DOM fragment once. `lit-html` scans this fragment to identify the exact DOM nodes and attributes associated with expressions, saving references to these locations as **Parts**.
-3. **Direct Point Updates:** On subsequent renders, `lit-html` **does not diff or re-parse the HTML structure**. It skips structural diffing entirely and updates *only* the specific text nodes, properties, or attributes held by the recorded **Parts**.
+3. **Direct Point Updates:** On subsequent renders, `lit-html` **does not diff or re-parse the HTML structure**. It skips structural diffing entirely and updates _only_ the specific text nodes, properties, or attributes held by the recorded **Parts**.
 
 ---
 
@@ -424,40 +420,41 @@ The biggest difference between React and `lit-html` lies in how they track state
 
 ### React JSX
 
-```jsx
+```js
 // React re-evaluates the component and creates new VDOM nodes on state change
 function UserCard({ name, bio }) {
   return (
     <div className="card">
       <h3>{name}</h3>
       <p>{bio}</p> {/* Escaped text node */}
-      <div dangerouslySetInnerHTML={{ __html: safeRichText }} /> {/* Opt-in HTML */}
+      <div dangerouslySetInnerHTML={{ __html: safeRichText }} />{" "}
+      {/* Opt-in HTML */}
     </div>
   );
 }
-
 ```
 
 ### `lit-html`
 
 ```javascript
-import { html } from 'lit';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import { html } from "lit";
+import { unsafeHTML } from "lit/directives/unsafe-html.js";
 
 // Parses static template structure ONCE using native browser <template>
 const userCard = (name, bio, safeRichText) => html`
   <div class="card">
-    <h3>${name}</h3> <!-- Directly updates text node Part -->
+    <h3>${name}</h3>
+    <!-- Directly updates text node Part -->
     <p>${bio}</p>
-    <div>${unsafeHTML(safeRichText)}</div> <!-- Opt-in raw HTML -->
+    <div>${unsafeHTML(safeRichText)}</div>
+    <!-- Opt-in raw HTML -->
   </div>
 `;
-
 ```
 
 ---
 
 ## Summary
 
-* **React JSX** relies on a JavaScript build tool to compile code into `React.createElement()` function calls, utilizing a **Virtual DOM** tree reconciliation process and `Symbol` markers for security.
-* **`lit-html`** leverages native browser features—**tagged template literals** and **`<template>` elements**—to achieve zero-build-step capabilities, minimal memory usage, and precise, direct DOM updates without a Virtual DOM layer.
+- **React JSX** relies on a JavaScript build tool to compile code into `React.createElement()` function calls, utilizing a **Virtual DOM** tree reconciliation process and `Symbol` markers for security.
+- **`lit-html`** leverages native browser features—**tagged template literals** and **`<template>` elements**—to achieve zero-build-step capabilities, minimal memory usage, and precise, direct DOM updates without a Virtual DOM layer.

@@ -10,7 +10,7 @@ Here is a complete, production-ready implementation from scratch.
 
 ### Implementation
 
-```tsx
+```js
 import { useState, useEffect, useRef } from 'react';
 
 // 1. Global in-memory cache and active request tracking
@@ -117,7 +117,7 @@ export function useCachedFetch<T = any>(
     globalCache.delete(url);
     inFlightRequests.delete(url);
     setLoading(true);
-    
+
     // Trigger re-render effect execution by updating state directly
     fetch(url)
       .then((res) => res.json())
@@ -154,7 +154,7 @@ export function useCachedFetch<T = any>(
 
 ### Example Usage
 
-```tsx
+```js
 function UserProfile({ userId }: { userId: string }) {
   const url = `https://jsonplaceholder.typicode.com/users/${userId}`;
   const { data, loading, error, refetch } = useCachedFetch(url, { cacheTimeMs: 60000 });
@@ -183,7 +183,7 @@ Adding **stale-while-revalidate (SWR)** and explicit **cache invalidation** impr
 
 Below is the complete updated hook featuring SWR mechanics, explicit cache invalidation, and subscription event listeners to keep all mounted components synchronized when cache updates occur.
 
-```tsx
+```js
 import { useState, useEffect, useRef, useCallback } from 'react';
 
 interface CacheEntry<T> {
@@ -422,27 +422,27 @@ export function useCachedFetch<T = any>(
 
 1. **Stale-While-Revalidate Flow:**
 
-* Initial render returns cached data instantly (`loading` remains `false`).
-* If the cached data's age exceeds `cacheTimeMs`, `isValidating` becomes `true` while fresh data is fetched in the background.
-* Component state updates seamlessly once the network request resolves without showing a full loading spinner.
+- Initial render returns cached data instantly (`loading` remains `false`).
+- If the cached data's age exceeds `cacheTimeMs`, `isValidating` becomes `true` while fresh data is fetched in the background.
+- Component state updates seamlessly once the network request resolves without showing a full loading spinner.
 
 1. **Cross-Component Syncing (`listeners` subscriber pool):**
 
-* When one component mutates or revalidates a URL, all other mounted components using `useCachedFetch(url)` update automatically.
+- When one component mutates or revalidates a URL, all other mounted components using `useCachedFetch(url)` update automatically.
 
 1. **Optimistic Mutations (`mutate`):**
 
-* Allows updating the local cache immediately before a server response completes.
+- Allows updating the local cache immediately before a server response completes.
 
 1. **Global Invalidation (`cacheManager`):**
 
-* Exposes methods (`cacheManager.invalidateKey`, `cacheManager.invalidateMatching`, `cacheManager.clear`) to invalidate items outside of React components (e.g., inside an Axios interceptor or API submit handler).
+- Exposes methods (`cacheManager.invalidateKey`, `cacheManager.invalidateMatching`, `cacheManager.clear`) to invalidate items outside of React components (e.g., inside an Axios interceptor or API submit handler).
 
 ---
 
 ### Usage Example
 
-```tsx
+```js
 import { useCachedFetch, cacheManager } from './useCachedFetch';
 
 function UserProfile({ userId }: { userId: string }) {
@@ -498,7 +498,7 @@ The architecture uses a **two-tier cache**:
 1. **Tier 1 (In-Memory `Map`):** Synchronous, instant access on initial component render to avoid layout shifts.
 2. **Tier 2 (IndexedDB Store):** Asynchronous persistent fallback. Loaded into Tier 1 during initialization and updated asynchronously whenever network requests succeed or items are mutated.
 
-```tsx
+```js
 import { useState, useEffect, useRef, useCallback } from 'react';
 
 // ==========================================
@@ -788,22 +788,22 @@ export function usePersistedCachedFetch<T = any>(
 
 1. **Zero-Latency App Startup (Hydration):**
 
-* On full page refresh, Tier 1 memory is empty.
-* The hook queries IndexedDB asynchronously. If cached data exists from a previous session, it populates `data` immediately without waiting for a server round-trip.
+- On full page refresh, Tier 1 memory is empty.
+- The hook queries IndexedDB asynchronously. If cached data exists from a previous session, it populates `data` immediately without waiting for a server round-trip.
 
 1. **Asynchronous Non-Blocking Writes:**
 
-* Writing to IndexedDB happens asynchronously behind the scenes, ensuring API responses don't cause jank on the UI thread.
+- Writing to IndexedDB happens asynchronously behind the scenes, ensuring API responses don't cause jank on the UI thread.
 
 1. **Automatic Tier-1 Memory Hydration:**
 
-* Once retrieved from IndexedDB, entries are saved to `globalMemoryCache`. Subsequent component mounts access it synchronously without querying IndexedDB again.
+- Once retrieved from IndexedDB, entries are saved to `globalMemoryCache`. Subsequent component mounts access it synchronously without querying IndexedDB again.
 
 ---
 
 ### Usage Example
 
-```tsx
+```js
 function OfflineNewsFeed() {
   const { data, loading, isValidating, mutate } = usePersistedCachedFetch('/api/news', {
     cacheTimeMs: 10 * 60 * 1000, // 10 minutes
@@ -815,7 +815,7 @@ function OfflineNewsFeed() {
   return (
     <div>
       {isValidating && <p className="badge">Updating feed in background...</p>}
-      
+
       <ul>
         {data?.map((article: any) => (
           <li key={article.id}>{article.title}</li>
@@ -839,7 +839,7 @@ Adding **exponential backoff retry logic** ensures that temporary network glitch
 
 Below is the updated hook. It introduces configurable retry parameters (`retryCount`, `retryDelayMs`, `maxRetryDelayMs`) and a helper that implements exponential backoff with **jitter** to prevent thundering herd problems when many client requests fail simultaneously.
 
-```tsx
+```js
 import { useState, useEffect, useRef, useCallback } from 'react';
 
 // ==========================================
@@ -1194,9 +1194,9 @@ export function usePersistedCachedFetch<T = any>(
 
 1. **Exponential Base:** For `retryDelayMs = 1000`, successive attempts delay as follows:
 
-* Attempt 1: $1000\text{ms} \times 2^0 = 1000\text{ms}$ ($1\text{s}$)
-* Attempt 2: $1000\text{ms} \times 2^1 = 2000\text{ms}$ ($2\text{s}$)
-* Attempt 3: $1000\text{ms} \times 2^2 = 4000\text{ms}$ ($4\text{s}$)
+- Attempt 1: $1000\text{ms} \times 2^0 = 1000\text{ms}$ ($1\text{s}$)
+- Attempt 2: $1000\text{ms} \times 2^1 = 2000\text{ms}$ ($2\text{s}$)
+- Attempt 3: $1000\text{ms} \times 2^2 = 4000\text{ms}$ ($4\text{s}$)
 
 1. **Jitter:** Up to +20% randomized time is added to prevent client requests from aligning during server outages.
 2. **Smart Rejection (`shouldRetry`):** By default, errors with status $4\text{xx}$ (e.g., $401\text{ Unauthorized}$, $404\text{ Not Found}$) fail immediately without retrying, while network drops or $5\text{xx}$ server errors trigger retries.
@@ -1206,10 +1206,10 @@ export function usePersistedCachedFetch<T = any>(
 
 ### Usage Example
 
-```tsx
+```js
 function ResilientDataViewer() {
   const { data, loading, error, retryAttempt, isValidating, revalidate } =
-    usePersistedCachedFetch('/api/unstable-endpoint', {
+    usePersistedCachedFetch("/api/unstable-endpoint", {
       retryCount: 4,
       retryDelayMs: 1000,
       maxRetryDelayMs: 16000,
@@ -1220,7 +1220,9 @@ function ResilientDataViewer() {
     return (
       <div>
         <p>Loading initial data...</p>
-        {retryAttempt > 0 && <p>Connection weak, retry attempt #{retryAttempt}...</p>}
+        {retryAttempt > 0 && (
+          <p>Connection weak, retry attempt #{retryAttempt}...</p>
+        )}
       </div>
     );
   }
@@ -1237,11 +1239,12 @@ function ResilientDataViewer() {
   return (
     <div>
       {retryAttempt > 0 && (
-        <p style={{ color: 'orange' }}>Revalidating... Retry attempt #{retryAttempt}</p>
+        <p style={{ color: "orange" }}>
+          Revalidating... Retry attempt #{retryAttempt}
+        </p>
       )}
       <pre>{JSON.stringify(data, null, 2)}</pre>
     </div>
   );
 }
-
 ```

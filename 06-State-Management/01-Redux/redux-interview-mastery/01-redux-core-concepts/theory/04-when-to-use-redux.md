@@ -10,10 +10,10 @@ Start every piece of state as local (`useState` or `useReducer` in the component
 - It doesn't need to survive the component unmounting.
 - It's derived entirely from props or other local state (compute it inline or with `useMemo`; don't store it at all).
 
-```jsx
+```js
 // Good: purely local UI state, no reason to touch Redux
 function SearchBox() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   return <input value={query} onChange={(e) => setQuery(e.target.value)} />;
 }
 ```
@@ -27,7 +27,7 @@ function SearchBox() {
 
 ## React Context is a middle ground, not a Redux replacement
 
-Context solves prop drilling for *read* access but doesn't give you a structured update mechanism, middleware, or DevTools-style time travel out of the box. Context is a good fit for rarely-changing, mostly-read values (theme, locale, auth status flags). It's a poor fit for high-frequency updates shared across many consumers, because *every* consumer of a Context re-renders on any change to the value (no built-in selector-based partial subscription like `useSelector` gives you) unless you split contexts carefully or memoize aggressively.
+Context solves prop drilling for _read_ access but doesn't give you a structured update mechanism, middleware, or DevTools-style time travel out of the box. Context is a good fit for rarely-changing, mostly-read values (theme, locale, auth status flags). It's a poor fit for high-frequency updates shared across many consumers, because _every_ consumer of a Context re-renders on any change to the value (no built-in selector-based partial subscription like `useSelector` gives you) unless you split contexts carefully or memoize aggressively.
 
 ## A concrete decision checklist
 
@@ -40,4 +40,4 @@ Ask, in order:
 
 ## The senior-level nuance
 
-A trap many candidates fall into: treating "Redux vs local state" as binary for the *whole app*. In practice, real apps mix both freely — cart contents in Redux, but the "is this accordion expanded" flag stays local, even in an app that uses Redux extensively elsewhere. The skill being tested is not "do you know Redux" but "can you draw the line per piece of state, correctly, every time."
+A trap many candidates fall into: treating "Redux vs local state" as binary for the _whole app_. In practice, real apps mix both freely — cart contents in Redux, but the "is this accordion expanded" flag stays local, even in an app that uses Redux extensively elsewhere. The skill being tested is not "do you know Redux" but "can you draw the line per piece of state, correctly, every time."

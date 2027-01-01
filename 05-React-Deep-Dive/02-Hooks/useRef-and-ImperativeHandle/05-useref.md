@@ -10,7 +10,7 @@ When you need to interact with a DOM element (e.g., for focus, measuring, or ani
 
 **Example:**
 
-```jsx
+```js
 import React, { useRef } from "react";
 
 function InputComponent(props, ref) {
@@ -46,7 +46,7 @@ Functional components don't have instance methods like class components, but som
 
 **Example:**
 
-```jsx
+```js
 import React, { useRef } from "react";
 
 function TimerComponent(props, ref) {
@@ -99,7 +99,7 @@ Here, `useImperativeHandle` allows the parent to invoke methods like `startTimer
 
 **Example:**
 
-```jsx
+```js
 import React, { useRef, useState } from "react";
 
 function CounterComponent() {
@@ -131,7 +131,7 @@ In this case, `prevCountRef` holds the previous value of `count`, but changing `
 
 **Example:**
 
-```jsx
+```js
 import React from "react";
 
 const CustomButton = React.forwardRef((props, ref) => {
@@ -188,12 +188,12 @@ Directly interacting with the DOM is required for managing focus, measuring elem
 
 ### Example: Programmatically Focusing an Input Field
 
-```tsx
+```js
 import { useRef } from "react";
 
 export function SearchForm() {
   // Bind ref to an HTMLInputElement
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef < HTMLInputElement > null;
 
   const handleFocus = () => {
     // Focus the input DOM node directly
@@ -217,14 +217,14 @@ Timer IDs returned by `setTimeout` or `setInterval` need to persist across rende
 
 ### Example: Stopwatch / Timer Cleanup
 
-```tsx
+```js
 import { useState, useRef } from "react";
 
 export function Stopwatch() {
   const [seconds, setSeconds] = useState(0);
 
   // Store timer ID in a ref so mutating it doesn't cause a re-render
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = (useRef < NodeJS.Timeout) | (null > null);
 
   const startTimer = () => {
     if (timerRef.current !== null) return;
@@ -259,12 +259,12 @@ Since mutating a ref does not trigger a re-render, you can record state inside `
 
 ### Example: Tracking Previous State Value
 
-```tsx
+```js
 import { useState, useEffect, useRef } from "react";
 
 export function Counter() {
   const [count, setCount] = useState(0);
-  const prevCountRef = useRef<number>(0);
+  const prevCountRef = useRef < number > 0;
 
   useEffect(() => {
     // Update ref AFTER render completes
@@ -289,7 +289,7 @@ export function Counter() {
 
 ### Example: Skip Effect on Initial Mount
 
-```tsx
+```js
 import { useState, useEffect, useRef } from "react";
 
 export function UserProfile({ userId }: { userId: string }) {
@@ -318,7 +318,7 @@ When initializing non-React instances (like WebSocket connections, Chart.js inst
 
 ### Example: Maintaining a Single WebSocket Connection
 
-```tsx
+```js
 import { useEffect, useRef } from "react";
 
 export function LiveChat() {
@@ -374,7 +374,7 @@ In React 18 and earlier, wrap your child component function with `React.forwardR
 
 ### Child Component (`CustomInput.tsx`)
 
-```tsx
+```js
 import { forwardRef } from "react";
 
 interface CustomInputProps {
@@ -401,13 +401,13 @@ CustomInput.displayName = "CustomInput";
 
 ### Parent Component (`Parent.tsx`)
 
-```tsx
+```js
 import { useRef } from "react";
 import { CustomInput } from "./CustomInput";
 
 export function ParentForm() {
   // Create a ref pointing to the HTMLInputElement inside the child
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef < HTMLInputElement > null;
 
   const handleFocus = () => {
     inputRef.current?.focus();
@@ -434,7 +434,7 @@ In **React 19**, `forwardRef` is deprecated. React treat `ref` as a normal prop,
 
 ### Child Component in React 19
 
-```tsx
+```js
 interface CustomInputProps {
   label: string;
   // Declare 'ref' directly in props
@@ -478,7 +478,7 @@ By default, passing a `ref` down to a child component (using `forwardRef` in Rea
 
 `useImperativeHandle` accepts three arguments:
 
-```tsx
+```js
 useImperativeHandle(ref, createHandle, [dependencies]);
 ```
 
@@ -494,7 +494,7 @@ Here, a child `<VideoPlayer>` hides its internal `<video>` tag and exposes _only
 
 ### Child Component (`VideoPlayer.tsx`)
 
-```tsx
+```js
 import { useRef, useImperativeHandle, forwardRef } from "react";
 
 // 1. Define the TypeScript interface for exposed custom methods
@@ -539,13 +539,13 @@ VideoPlayer.displayName = "VideoPlayer";
 
 ### Parent Component (`App.tsx`)
 
-```tsx
+```js
 import { useRef } from "react";
 import { VideoPlayer, VideoPlayerRef } from "./VideoPlayer";
 
 export function App() {
   // 3. Create ref typed with VideoPlayerRef
-  const playerRef = useRef<VideoPlayerRef>(null);
+  const playerRef = useRef < VideoPlayerRef > null;
 
   return (
     <div>
@@ -572,7 +572,7 @@ In React, the standard way to access a DOM element is by using **`useRef`**.
 
 ## Accessing a DOM Element
 
-```jsx
+```js
 import { useRef } from "react";
 
 function SearchBox() {
@@ -605,7 +605,7 @@ function SearchBox() {
 
 **Scenario:** Login page should focus the username field when loaded.
 
-```jsx
+```js
 const usernameRef = useRef();
 
 useEffect(() => {
@@ -621,7 +621,7 @@ useEffect(() => {
 
 **Scenario:** Clicking "View Details" should scroll to the details section.
 
-```jsx
+```js
 const detailsRef = useRef();
 
 const showDetails = () => {
@@ -639,7 +639,7 @@ const showDetails = () => {
 
 **Scenario:** Compare the current and previous search term.
 
-```jsx
+```js
 const previousSearch = useRef("");
 
 useEffect(() => {
@@ -655,7 +655,7 @@ useEffect(() => {
 
 **Scenario:** Stop a polling API call.
 
-```jsx
+```js
 const intervalRef = useRef();
 
 useEffect(() => {
@@ -673,7 +673,7 @@ useEffect(() => {
 
 Unlike `useState`, updating a ref does **not** trigger a re-render.
 
-```jsx
+```js
 const renderCount = useRef(0);
 
 renderCount.current++;
@@ -687,7 +687,7 @@ renderCount.current++;
 
 **Scenario:** Initialize a chart or map.
 
-```jsx
+```js
 const chartRef = useRef();
 
 useEffect(() => {
@@ -708,7 +708,7 @@ useEffect(() => {
 
 **Scenario:** Close a dropdown when the user clicks elsewhere.
 
-```jsx
+```js
 const dropdownRef = useRef();
 
 useEffect(() => {
@@ -730,7 +730,7 @@ useEffect(() => {
 
 ## 8. Managing Video or Audio Elements
 
-```jsx
+```js
 const videoRef = useRef();
 
 const playVideo = () => {
@@ -746,7 +746,7 @@ const playVideo = () => {
 
 **Scenario:** Ensure an API is called only once.
 
-```jsx
+```js
 const hasFetched = useRef(false);
 
 useEffect(() => {
@@ -763,7 +763,7 @@ useEffect(() => {
 
 ## 10. Store Mutable Values Across Renders
 
-```jsx
+```js
 const websocketRef = useRef(null);
 
 useEffect(() => {
@@ -798,7 +798,7 @@ When you have **multiple `useState` calls**, React may re-render the component w
 
 ### Problem
 
-```jsx
+```js
 const [firstName, setFirstName] = useState("");
 const [lastName, setLastName] = useState("");
 const [email, setEmail] = useState("");
@@ -806,7 +806,7 @@ const [email, setEmail] = useState("");
 
 ### Better
 
-```jsx
+```js
 const initialState = {
   firstName: "",
   lastName: "",
@@ -838,7 +838,7 @@ const [state, dispatch] = useReducer(reducer, initialState);
 
 Parent re-renders and all children re-render.
 
-```jsx
+```js
 const UserCard = React.memo(({ user }) => {
   return <div>{user.name}</div>;
 });
@@ -852,7 +852,7 @@ const UserCard = React.memo(({ user }) => {
 
 Without `useCallback`, a new function is created on every render.
 
-```jsx
+```js
 const handleSave = useCallback(() => {
   saveUser();
 }, []);
@@ -864,7 +864,7 @@ Combined with `React.memo`, this prevents unnecessary child renders.
 
 ## 4. Use `useMemo` for Expensive Calculations
 
-```jsx
+```js
 const filteredUsers = useMemo(() => {
   return users.filter((user) => user.name.includes(searchText));
 }, [users, searchText]);
@@ -878,7 +878,7 @@ const filteredUsers = useMemo(() => {
 
 ### Bad
 
-```jsx
+```js
 function Dashboard() {
   const [profile, setProfile] = useState();
   const [notifications, setNotifications] = useState();
@@ -890,7 +890,7 @@ Every update re-renders the whole dashboard.
 
 ### Better
 
-```jsx
+```js
 <Profile />
 <Notifications />
 <Analytics />
@@ -904,7 +904,7 @@ Each component manages its own state.
 
 If a value doesn't affect the UI, don't use state.
 
-```jsx
+```js
 const requestCount = useRef(0);
 
 requestCount.current++;
@@ -918,7 +918,7 @@ Updating a ref does not trigger a re-render.
 
 React batches multiple state updates in the same event.
 
-```jsx
+```js
 const handleClick = () => {
   setCount((c) => c + 1);
   setLoading(true);
@@ -945,7 +945,7 @@ Updating a notification should not re-render the entire dashboard.
 
 > **Solution:**
 
-```jsx
+```js
 const Notifications = React.memo(() => {
   // notification logic
 });

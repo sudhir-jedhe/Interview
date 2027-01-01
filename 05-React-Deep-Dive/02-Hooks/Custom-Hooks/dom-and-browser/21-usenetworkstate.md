@@ -2,7 +2,7 @@ Here is a production-ready `useNetworkState` React hook that tracks detailed bro
 
 It tracks metrics like effective connection type (`4g`, `3g`), round-trip time (`rtt`), downlink speed (`downlink`), and data-saver mode (`saveData`), while falling back gracefully on unsupported browsers.
 
-```jsx
+```js
 import { useSyncExternalStore, useCallback } from "react";
 
 const DEFAULT_NETWORK_STATE = {
@@ -81,14 +81,10 @@ export function useNetworkState(serverFallback = DEFAULT_NETWORK_STATE) {
   }, [serverFallback]);
 
   // Server snapshot reader
-  const getServerSnapshot = useCallback(
-    () => serverFallback,
-    [serverFallback]
-  );
+  const getServerSnapshot = useCallback(() => serverFallback, [serverFallback]);
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
-
 ```
 
 ---
@@ -97,7 +93,7 @@ export function useNetworkState(serverFallback = DEFAULT_NETWORK_STATE) {
 
 #### 1. Adaptive Quality Video / Image Preloading
 
-```jsx
+```js
 function AdaptiveMedia() {
   const { online, effectiveType, downlink, saveData } = useNetworkState();
 
@@ -107,7 +103,10 @@ function AdaptiveMedia() {
 
   // Downgrade quality on slow networks (2g/3g) or when Data-Saver mode is enabled
   const isSlowConnection =
-    saveData || effectiveType === "2g" || effectiveType === "slow-2g" || (downlink && downlink < 1.5);
+    saveData ||
+    effectiveType === "2g" ||
+    effectiveType === "slow-2g" ||
+    (downlink && downlink < 1.5);
 
   return (
     <div>
@@ -123,36 +122,49 @@ function AdaptiveMedia() {
     </div>
   );
 }
-
 ```
 
 #### 2. Network Performance Monitor Widget
 
-```jsx
+```js
 function NetworkMetricsCard() {
   const { online, rtt, downlink, effectiveType, saveData } = useNetworkState();
 
   return (
-    <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+    <div
+      style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}
+    >
       <h4>Network Health</h4>
       <ul>
-        <li>Status: <strong>{online ? "Online🟢" : "Offline🔴"}</strong></li>
-        <li>Effective Connection: <strong>{effectiveType?.toUpperCase() ?? "N/A"}</strong></li>
-        <li>Round Trip Time (RTT): <strong>{rtt !== undefined ? `${rtt} ms` : "N/A"}</strong></li>
-        <li>Downlink Bandwidth: <strong>{downlink !== undefined ? `${downlink} Mbps` : "N/A"}</strong></li>
-        <li>Data Saver Mode: <strong>{saveData ? "Enabled" : "Disabled"}</strong></li>
+        <li>
+          Status: <strong>{online ? "Online🟢" : "Offline🔴"}</strong>
+        </li>
+        <li>
+          Effective Connection:{" "}
+          <strong>{effectiveType?.toUpperCase() ?? "N/A"}</strong>
+        </li>
+        <li>
+          Round Trip Time (RTT):{" "}
+          <strong>{rtt !== undefined ? `${rtt} ms` : "N/A"}</strong>
+        </li>
+        <li>
+          Downlink Bandwidth:{" "}
+          <strong>{downlink !== undefined ? `${downlink} Mbps` : "N/A"}</strong>
+        </li>
+        <li>
+          Data Saver Mode: <strong>{saveData ? "Enabled" : "Disabled"}</strong>
+        </li>
       </ul>
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **React 18 Concurrent-Safe:** Uses `useSyncExternalStore` for immediate, tearing-free updates across concurrent state renders.
-* **Network Information API Metrics:** Captures `rtt` (Round-Trip Time latency in ms), `downlink` (bandwidth estimate in Mbps), `effectiveType` (`4g`, `3g`, `2g`, `slow-2g`), and `saveData` boolean flag.
-* **SSR Hydration Safe:** Accepts a configurable `serverFallback` to prevent client-server hydration mismatch issues in Next.js or Remix.
-* **Cross-Browser Safe:** Handles browser vendor prefixes (`mozConnection`, `webkitConnection`) and falls back cleanly on browsers that lack Network Information API support (e.g. Safari).
+- **React 18 Concurrent-Safe:** Uses `useSyncExternalStore` for immediate, tearing-free updates across concurrent state renders.
+- **Network Information API Metrics:** Captures `rtt` (Round-Trip Time latency in ms), `downlink` (bandwidth estimate in Mbps), `effectiveType` (`4g`, `3g`, `2g`, `slow-2g`), and `saveData` boolean flag.
+- **SSR Hydration Safe:** Accepts a configurable `serverFallback` to prevent client-server hydration mismatch issues in Next.js or Remix.
+- **Cross-Browser Safe:** Handles browser vendor prefixes (`mozConnection`, `webkitConnection`) and falls back cleanly on browsers that lack Network Information API support (e.g. Safari).

@@ -1,12 +1,12 @@
 Here is the complete, self-contained implementation of the **Enterprise React API Service Architecture** reconstructed from scratch. It integrates:
 
-* **Centralized Axios API Client** with request/response interceptors.
-* **Silent JWT Refresh Mechanism** using an interceptor request queue to prevent race conditions.
-* **Stateful Tri-State Circuit Breaker** (`CLOSED` $\rightarrow$ `OPEN` $\rightarrow$ `HALF-OPEN`).
-* **Configurable Exponential Backoff Retry** utility.
-* **Service Layer** with DTO response mapping and `AbortController` cancellation signals.
-* **TanStack React Query Integration** with mutation workflows.
-* **Full Unit Test Suite** using Jest.
+- **Centralized Axios API Client** with request/response interceptors.
+- **Silent JWT Refresh Mechanism** using an interceptor request queue to prevent race conditions.
+- **Stateful Tri-State Circuit Breaker** (`CLOSED` $\rightarrow$ `OPEN` $\rightarrow$ `HALF-OPEN`).
+- **Configurable Exponential Backoff Retry** utility.
+- **Service Layer** with DTO response mapping and `AbortController` cancellation signals.
+- **TanStack React Query Integration** with mutation workflows.
+- **Full Unit Test Suite** using Jest.
 
 ---
 
@@ -60,7 +60,6 @@ export async function retryWithBackoff(fn, retries = 3, baseDelayMs = 1000) {
     }
   }
 }
-
 ```
 
 #### `src/api/circuitBreaker.js`
@@ -107,7 +106,6 @@ export class CircuitBreaker {
     }
   }
 }
-
 ```
 
 ---
@@ -150,7 +148,7 @@ apiClient.interceptors.request.use(
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // 2. Response Interceptor: Silent Refresh Queue & Error Handling
@@ -183,7 +181,7 @@ apiClient.interceptors.response.use(
 
         const { data } = await axios.post(
           `${apiClient.defaults.baseURL}/auth/refresh`,
-          { refreshToken }
+          { refreshToken },
         );
 
         const newAccessToken = data.accessToken;
@@ -204,11 +202,10 @@ apiClient.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default apiClient;
-
 ```
 
 ---
@@ -237,7 +234,7 @@ function transformUser(raw) {
 export const UserService = {
   async getUsers(signal) {
     const response = await userBreaker.execute(() =>
-      retryWithBackoff(() => apiClient.get("/users", { signal }))
+      retryWithBackoff(() => apiClient.get("/users", { signal })),
     );
 
     return response.data.map(transformUser);
@@ -245,7 +242,7 @@ export const UserService = {
 
   async getUserById(id, signal) {
     const response = await userBreaker.execute(() =>
-      retryWithBackoff(() => apiClient.get(`/users/${id}`, { signal }))
+      retryWithBackoff(() => apiClient.get(`/users/${id}`, { signal })),
     );
 
     return transformUser(response.data);
@@ -266,7 +263,6 @@ export const UserService = {
     return response.status === 204;
   },
 };
-
 ```
 
 ---
@@ -289,7 +285,7 @@ export function useUsers() {
     queryKey: USER_KEYS.all,
     queryFn: ({ signal }) => UserService.getUsers(signal),
     staleTime: 5 * 60 * 1000, // 5 minutes cache validity
-    gcTime: 10 * 60 * 1000,    // 10 minutes memory retention
+    gcTime: 10 * 60 * 1000, // 10 minutes memory retention
   });
 }
 
@@ -303,7 +299,6 @@ export function useCreateUser() {
     },
   });
 }
-
 ```
 
 ---
@@ -312,7 +307,7 @@ export function useCreateUser() {
 
 #### `src/components/UsersPage.jsx`
 
-```jsx
+```js
 import React, { useState } from "react";
 import { useUsers, useCreateUser } from "../hooks/useUsers";
 
@@ -333,7 +328,7 @@ export default function UsersPage() {
           setName("");
           setEmail("");
         },
-      }
+      },
     );
   };
 
@@ -390,7 +385,6 @@ export default function UsersPage() {
     </main>
   );
 }
-
 ```
 
 ---
@@ -449,7 +443,6 @@ describe("UserService", () => {
     expect(isDeleted).toBe(true);
   });
 });
-
 ```
 
 ---

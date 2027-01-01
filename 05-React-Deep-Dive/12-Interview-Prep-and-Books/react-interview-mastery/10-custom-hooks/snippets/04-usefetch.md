@@ -1,8 +1,12 @@
 # Snippet: useFetch — Request With Loading/Error State and Cleanup on Unmount
 
-```jsx
+```js
 function useFetch(url) {
-  const [state, setState] = useState({ data: null, loading: true, error: null });
+  const [state, setState] = useState({
+    data: null,
+    loading: true,
+    error: null,
+  });
   useEffect(() => {
     const controller = new AbortController();
     setState({ data: null, loading: true, error: null });
@@ -10,7 +14,8 @@ function useFetch(url) {
       .then((res) => res.json())
       .then((data) => setState({ data, loading: false, error: null }))
       .catch((error) => {
-        if (error.name !== 'AbortError') setState({ data: null, loading: false, error });
+        if (error.name !== "AbortError")
+          setState({ data: null, loading: false, error });
       });
     return () => controller.abort();
   }, [url]);

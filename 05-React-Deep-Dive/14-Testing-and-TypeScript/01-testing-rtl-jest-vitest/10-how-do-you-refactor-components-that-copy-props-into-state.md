@@ -6,7 +6,7 @@ Developers often try to patch this with `useEffect`, which introduces cascading 
 
 ### The Anti-Pattern
 
-```jsx
+```js
 // ❌ Bug-prone: syncing prop to state via useEffect
 function EditProfile({ user }) {
   const [name, setName] = useState(user.name);
@@ -25,7 +25,6 @@ function EditProfile({ user }) {
     </form>
   );
 }
-
 ```
 
 ---
@@ -36,7 +35,7 @@ Use this strategy when the child component should maintain its own local, editab
 
 **Step 1: Keep the local state simple and remove the `useEffect` entirely.**
 
-```jsx
+```js
 // ✅ Child Component: Pure local state with zero sync logic
 function EditProfile({ user }) {
   const [name, setName] = useState(user.name);
@@ -49,12 +48,11 @@ function EditProfile({ user }) {
     </form>
   );
 }
-
 ```
 
 **Step 2: Provide a changing `key` prop at the call site in the parent.**
 
-```jsx
+```js
 // ✅ Parent Component: Enforces a fresh instance per user
 function ProfilePage({ currentUser }) {
   return (
@@ -65,10 +63,9 @@ function ProfilePage({ currentUser }) {
     </div>
   );
 }
-
 ```
 
-* **Why this works:** When `currentUser.id` changes, React destroys the previous `EditProfile` Fiber tree and constructs a fresh one. `useState(user.name)` and `useState(user.email)` run cleanly on mount without any `useEffect` sync loops.
+- **Why this works:** When `currentUser.id` changes, React destroys the previous `EditProfile` Fiber tree and constructs a fresh one. `useState(user.name)` and `useState(user.email)` run cleanly on mount without any `useEffect` sync loops.
 
 ---
 
@@ -78,7 +75,7 @@ Use this strategy when the parent or sibling components need immediate access to
 
 **Step 1: Remove `useState` from the child and accept values + change handlers.**
 
-```jsx
+```js
 // ✅ Child Component: Fully controlled presenter
 interface EditProfileProps {
   user: { name: string; email: string };
@@ -104,7 +101,7 @@ function EditProfile({ user, onChange }: EditProfileProps) {
 
 **Step 2: Manage the draft state in the parent.**
 
-```jsx
+```js
 // ✅ Parent Component: Holds and distributes the single source of truth
 function ProfilePage({ initialUser }) {
   const [draftUser, setDraftUser] = useState(initialUser);
@@ -123,7 +120,7 @@ function ProfilePage({ initialUser }) {
 
 ```
 
-* **Why this works:** There is no duplicate state to keep in sync. The child cannot be out of sync with its props because it doesn't store a local copy.
+- **Why this works:** There is no duplicate state to keep in sync. The child cannot be out of sync with its props because it doesn't store a local copy.
 
 ---
 
@@ -134,4 +131,4 @@ function ProfilePage({ initialUser }) {
 | Component manages an internal form/draft that should reset when switching items.                   | **Reset with `key={item.id}**`                            |
 | Parent or sibling needs immediate access to input values (e.g., live previews, validation badges). | **Lift State Up** (Fully Controlled)                      |
 | Child only needs to show read-only computed data derived from props.                               | **Derive during render** (No state at all)                |
-| Child must selectively reset *one* input while preserving others on prop change.                   | **Store previous prop in state and adjust during render** |
+| Child must selectively reset _one_ input while preserving others on prop change.                   | **Store previous prop in state and adjust during render** |

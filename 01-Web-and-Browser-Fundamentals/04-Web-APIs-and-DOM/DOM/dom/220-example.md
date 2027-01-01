@@ -2,7 +2,7 @@
 
 ## CSS Modules
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 <button className={styles.button}>Save</button>;
@@ -45,4 +45,3 @@ Provides:
 ✅ Reusable component boundary
 
 ---
-

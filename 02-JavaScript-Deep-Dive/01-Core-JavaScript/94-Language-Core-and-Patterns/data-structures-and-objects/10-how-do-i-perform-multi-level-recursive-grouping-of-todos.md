@@ -25,7 +25,7 @@ export type GroupedResult<T> = {
  */
 export function groupByHierarchy<T>(
   items: T[],
-  criteria: PropertyOrSelector<T>[]
+  criteria: PropertyOrSelector<T>[],
 ): GroupedResult<T> | T[] {
   // Base case: No more criteria to group by, return the terminal item list
   if (!criteria || criteria.length === 0) {
@@ -34,9 +34,9 @@ export function groupByHierarchy<T>(
 
   const [currentCriterion, ...remainingCriteria] = criteria;
   const getKey: KeySelector<T> =
-    typeof currentCriterion === 'function'
+    typeof currentCriterion === "function"
       ? currentCriterion
-      : (item: T) => String(item[currentCriterion] ?? 'unassigned');
+      : (item: T) => String(item[currentCriterion] ?? "unassigned");
 
   // Partition the current level into buckets
   const buckets: Record<string, T[]> = {};
@@ -56,7 +56,6 @@ export function groupByHierarchy<T>(
 
   return result;
 }
-
 ```
 
 ---
@@ -69,26 +68,61 @@ interface Todo {
   userId: string;
   title: string;
   completed: boolean;
-  priority?: 'low' | 'medium' | 'high';
+  priority?: "low" | "medium" | "high";
 }
 
 const sampleTodos: Todo[] = [
-  { id: 1, userId: 'u1', title: 'Setup CI/CD pipeline', completed: false, priority: 'high' },
-  { id: 2, userId: 'u2', title: 'Write unit tests', completed: true, priority: 'medium' },
-  { id: 3, userId: 'u1', title: 'Configure ESLint', completed: true, priority: 'low' },
-  { id: 4, userId: 'u3', title: 'Update README', completed: false, priority: 'low' },
-  { id: 5, userId: 'u2', title: 'Deploy staging build', completed: false, priority: 'high' },
-  { id: 6, userId: 'u1', title: 'Fix CSS Grid alignment', completed: false, priority: 'medium' },
+  {
+    id: 1,
+    userId: "u1",
+    title: "Setup CI/CD pipeline",
+    completed: false,
+    priority: "high",
+  },
+  {
+    id: 2,
+    userId: "u2",
+    title: "Write unit tests",
+    completed: true,
+    priority: "medium",
+  },
+  {
+    id: 3,
+    userId: "u1",
+    title: "Configure ESLint",
+    completed: true,
+    priority: "low",
+  },
+  {
+    id: 4,
+    userId: "u3",
+    title: "Update README",
+    completed: false,
+    priority: "low",
+  },
+  {
+    id: 5,
+    userId: "u2",
+    title: "Deploy staging build",
+    completed: false,
+    priority: "high",
+  },
+  {
+    id: 6,
+    userId: "u1",
+    title: "Fix CSS Grid alignment",
+    completed: false,
+    priority: "medium",
+  },
 ];
 
 // Group first by 'userId', then by a label derived from 'completed'
 const nestedTodos = groupByHierarchy(sampleTodos, [
-  'userId',
-  (todo) => (todo.completed ? 'completed' : 'pending'),
+  "userId",
+  (todo) => (todo.completed ? "completed" : "pending"),
 ]);
 
 console.log(JSON.stringify(nestedTodos, null, 2));
-
 ```
 
 #### Output Structure
@@ -97,28 +131,63 @@ console.log(JSON.stringify(nestedTodos, null, 2));
 {
   "u1": {
     "pending": [
-      { "id": 1, "userId": "u1", "title": "Setup CI/CD pipeline", "completed": false, "priority": "high" },
-      { "id": 6, "userId": "u1", "title": "Fix CSS Grid alignment", "completed": false, "priority": "medium" }
+      {
+        "id": 1,
+        "userId": "u1",
+        "title": "Setup CI/CD pipeline",
+        "completed": false,
+        "priority": "high"
+      },
+      {
+        "id": 6,
+        "userId": "u1",
+        "title": "Fix CSS Grid alignment",
+        "completed": false,
+        "priority": "medium"
+      }
     ],
     "completed": [
-      { "id": 3, "userId": "u1", "title": "Configure ESLint", "completed": true, "priority": "low" }
+      {
+        "id": 3,
+        "userId": "u1",
+        "title": "Configure ESLint",
+        "completed": true,
+        "priority": "low"
+      }
     ]
   },
   "u2": {
     "completed": [
-      { "id": 2, "userId": "u2", "title": "Write unit tests", "completed": true, "priority": "medium" }
+      {
+        "id": 2,
+        "userId": "u2",
+        "title": "Write unit tests",
+        "completed": true,
+        "priority": "medium"
+      }
     ],
     "pending": [
-      { "id": 5, "userId": "u2", "title": "Deploy staging build", "completed": false, "priority": "high" }
+      {
+        "id": 5,
+        "userId": "u2",
+        "title": "Deploy staging build",
+        "completed": false,
+        "priority": "high"
+      }
     ]
   },
   "u3": {
     "pending": [
-      { "id": 4, "userId": "u3", "title": "Update README", "completed": false, "priority": "low" }
+      {
+        "id": 4,
+        "userId": "u3",
+        "title": "Update README",
+        "completed": false,
+        "priority": "low"
+      }
     ]
   }
 }
-
 ```
 
 ---
@@ -129,13 +198,12 @@ Because the function is recursive, you can pass any number of dimensions without
 
 ```typescript
 const threeLevelGroup = groupByHierarchy(sampleTodos, [
-  'userId',
-  (t) => (t.completed ? 'done' : 'in_progress'),
-  'priority',
+  "userId",
+  (t) => (t.completed ? "done" : "in_progress"),
+  "priority",
 ]);
 
 // Accessing: threeLevelGroup['u1']['in_progress']['high']
-
 ```
 
 ---
@@ -144,7 +212,7 @@ const threeLevelGroup = groupByHierarchy(sampleTodos, [
 
 You can render arbitrary nested groupings cleanly using a self-referential recursive view component:
 
-```tsx
+```js
 import React, { useMemo } from 'react';
 import { groupByHierarchy, GroupedResult } from './groupByHierarchy';
 
@@ -217,6 +285,6 @@ export function MultiLevelTodoList({ todos }: { todos: Todo[] }) {
 
 ### Key Details & Complexity
 
-* **Time Complexity:** $O(D \cdot N)$, where $N$ is the count of items and $D$ is the depth of grouping criteria. Every element is visited exactly once per dimension.
-* **Space Complexity:** $O(N)$ auxiliary references to hold the tree structure.
-* **Non-Mutating:** Original input objects and arrays remain pristine; new container objects are instantiated during partition.
+- **Time Complexity:** $O(D \cdot N)$, where $N$ is the count of items and $D$ is the depth of grouping criteria. Every element is visited exactly once per dimension.
+- **Space Complexity:** $O(N)$ auxiliary references to hold the tree structure.
+- **Non-Mutating:** Original input objects and arrays remain pristine; new container objects are instantiated during partition.

@@ -4,7 +4,7 @@ Common pitfalls when doing data fetching in React include not handling loading a
 **Not handling loading and error states**
 When fetching data, it's crucial to manage the different states of the request: loading, success, and error. Failing to do so can lead to a poor user experience.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function MyComponent() {
@@ -91,7 +91,7 @@ In development with <StrictMode>, React intentionally mounts, unmounts, and remo
 **Fetching data during render**
 Calling fetch directly in the render body kicks off a new request on every render. If the response then triggers setState, you get an infinite re-render loop. Note that fetch().then() returns a Promise, not the resolved value — JSON.stringify(promise) will not give you what you expect.
 
-```jsx
+```js
 // Incorrect — fetch runs every render
 function MyComponent() {
   const [data, setData] = useState(null);
@@ -229,7 +229,7 @@ The request may continue unnecessarily.
 
 Use `AbortController`:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function UserProfile({ userId }) {
@@ -245,10 +245,9 @@ function UserProfile({ userId }) {
       setError(null);
 
       try {
-        const response = await fetch(
-          `/api/users/${userId}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/users/${userId}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
@@ -311,7 +310,7 @@ Without protection, the old user data can overwrite the new user data.
 
 Your AbortController example is a good solution for ordinary fetch requests, but a request ID provides an additional safeguard.
 
-```jsx
+```js
 function UserProfile({ userId }) {
   const [user, setUser] = useState(null);
   const requestIdRef = useRef(0);
@@ -322,10 +321,9 @@ function UserProfile({ userId }) {
 
     async function loadUser() {
       try {
-        const response = await fetch(
-          `/api/users/${userId}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/users/${userId}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Unable to load user");
@@ -337,8 +335,7 @@ function UserProfile({ userId }) {
           setUser(result);
         }
       } catch (error) {
-        if (error.name !== "AbortError" &&
-            requestId === requestIdRef.current) {
+        if (error.name !== "AbortError" && requestId === requestIdRef.current) {
           console.error(error);
         }
       }
@@ -378,7 +375,7 @@ This helps identify missing cleanup and unsafe side effects.
 ```javascript
 useEffect(() => {
   fetch("/api/users")
-    .then(response => response.json())
+    .then((response) => response.json())
     .then(setUsers);
 }, []);
 ```
@@ -392,9 +389,9 @@ useEffect(() => {
   const controller = new AbortController();
 
   fetch("/api/users", {
-    signal: controller.signal
+    signal: controller.signal,
   })
-    .then(response => {
+    .then((response) => {
       if (!response.ok) {
         throw new Error("Request failed");
       }
@@ -402,7 +399,7 @@ useEffect(() => {
       return response.json();
     })
     .then(setUsers)
-    .catch(error => {
+    .catch((error) => {
       if (error.name !== "AbortError") {
         console.error(error);
       }
@@ -420,12 +417,12 @@ For mutations such as creating an order or making a payment, trigger the operati
 
 Incorrect:
 
-```jsx
+```js
 function Users() {
   const [users, setUsers] = useState([]);
 
   fetch("/api/users")
-    .then(response => response.json())
+    .then((response) => response.json())
     .then(setUsers);
 
   return <div>{users.length}</div>;
@@ -444,7 +441,7 @@ This can cause repeated requests and rendering loops.
 
 Correct approach for a simple client-side fetch:
 
-```jsx
+```js
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -453,7 +450,7 @@ function Users() {
 
     async function loadUsers() {
       const response = await fetch("/api/users", {
-        signal: controller.signal
+        signal: controller.signal,
       });
 
       if (!response.ok) {
@@ -465,7 +462,7 @@ function Users() {
       setUsers(data);
     }
 
-    loadUsers().catch(error => {
+    loadUsers().catch((error) => {
       if (error.name !== "AbortError") {
         console.error(error);
       }
@@ -506,7 +503,7 @@ Another common issue is creating objects inside the component:
 
 ```javascript
 const filters = {
-  status: "active"
+  status: "active",
 };
 
 useEffect(() => {
@@ -552,17 +549,16 @@ Use `Promise.all()`:
 
 ```javascript
 async function loadDashboard() {
-  const [user, transactions, notifications] =
-    await Promise.all([
-      fetch("/api/user").then(r => r.json()),
-      fetch("/api/transactions").then(r => r.json()),
-      fetch("/api/notifications").then(r => r.json())
-    ]);
+  const [user, transactions, notifications] = await Promise.all([
+    fetch("/api/user").then((r) => r.json()),
+    fetch("/api/transactions").then((r) => r.json()),
+    fetch("/api/notifications").then((r) => r.json()),
+  ]);
 
   return {
     user,
     transactions,
-    notifications
+    notifications,
   };
 }
 ```
@@ -573,9 +569,9 @@ However, `Promise.all()` rejects when one request rejects. If each section shoul
 
 ```javascript
 const results = await Promise.allSettled([
-  fetch("/api/user").then(r => r.json()),
-  fetch("/api/transactions").then(r => r.json()),
-  fetch("/api/notifications").then(r => r.json())
+  fetch("/api/user").then((r) => r.json()),
+  fetch("/api/transactions").then((r) => r.json()),
+  fetch("/api/notifications").then((r) => r.json()),
 ]);
 ```
 
@@ -603,21 +599,15 @@ For larger applications, consider a dedicated data-fetching library.
 
 Example using TanStack Query:
 
-```jsx
+```js
 import { useQuery } from "@tanstack/react-query";
 
 function Users() {
-  const {
-    data,
-    isLoading,
-    isError,
-    error,
-    refetch
-  } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["users"],
     queryFn: async ({ signal }) => {
       const response = await fetch("/api/users", {
-        signal
+        signal,
       });
 
       if (!response.ok) {
@@ -626,7 +616,7 @@ function Users() {
 
       return response.json();
     },
-    staleTime: 60_000
+    staleTime: 60_000,
   });
 
   if (isLoading) return <p>Loading...</p>;
@@ -635,16 +625,14 @@ function Users() {
     return (
       <div>
         <p>{error.message}</p>
-        <button onClick={() => refetch()}>
-          Retry
-        </button>
+        <button onClick={() => refetch()}>Retry</button>
       </div>
     );
   }
 
   return (
     <ul>
-      {data.map(user => (
+      {data.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -772,9 +760,9 @@ const mutation = useMutation({
 
   onSuccess: () => {
     queryClient.invalidateQueries({
-      queryKey: ["transactions"]
+      queryKey: ["transactions"],
     });
-  }
+  },
 });
 ```
 
@@ -810,7 +798,7 @@ Use server-side operation IDs, idempotency, and status reconciliation.
 
 This combines several concepts: debouncing, cancellation, stale-response protection, and loading state.
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function SearchUsers() {
@@ -839,7 +827,7 @@ function SearchUsers() {
       try {
         const response = await fetch(
           `/api/users?q=${encodeURIComponent(query)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -852,17 +840,11 @@ function SearchUsers() {
           setUsers(result);
         }
       } catch (err) {
-        if (
-          err.name !== "AbortError" &&
-          requestId === requestIdRef.current
-        ) {
+        if (err.name !== "AbortError" && requestId === requestIdRef.current) {
           setError(err.message);
         }
       } finally {
-        if (
-          !controller.signal.aborted &&
-          requestId === requestIdRef.current
-        ) {
+        if (!controller.signal.aborted && requestId === requestIdRef.current) {
           setLoading(false);
         }
       }
@@ -878,7 +860,7 @@ function SearchUsers() {
     <div>
       <input
         value={query}
-        onChange={e => setQuery(e.target.value)}
+        onChange={(e) => setQuery(e.target.value)}
         placeholder="Search users..."
       />
 
@@ -886,13 +868,12 @@ function SearchUsers() {
 
       {error && <p role="alert">{error}</p>}
 
-      {!loading && !error && query.trim() &&
-        users.length === 0 && (
-          <p>No users found.</p>
-        )}
+      {!loading && !error && query.trim() && users.length === 0 && (
+        <p>No users found.</p>
+      )}
 
       <ul>
-        {users.map(user => (
+        {users.map((user) => (
           <li key={user.id}>{user.name}</li>
         ))}
       </ul>

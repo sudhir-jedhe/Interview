@@ -5,16 +5,16 @@ Here is a complete, production-ready React To-Do List application built using **
 This file defines the action types, action creators, initial state, reducer with a `switch` statement, and configures the Redux store using `createStore`.
 
 ```javascript
-import { legacy_createStore as createStore } from 'redux';
+import { legacy_createStore as createStore } from "redux";
 
 // 1. Action Types
 const TYPES = {
-  LOGIN: 'LOGIN',
-  LOGOUT: 'LOGOUT',
-  ADD_TODO: 'ADD_TODO',
-  TOGGLE_TODO: 'TOGGLE_TODO',
-  DELETE_TODO: 'DELETE_TODO',
-  CLEAR_COMPLETED: 'CLEAR_COMPLETED',
+  LOGIN: "LOGIN",
+  LOGOUT: "LOGOUT",
+  ADD_TODO: "ADD_TODO",
+  TOGGLE_TODO: "TOGGLE_TODO",
+  DELETE_TODO: "DELETE_TODO",
+  CLEAR_COMPLETED: "CLEAR_COMPLETED",
 };
 
 // 2. Action Creators
@@ -28,14 +28,14 @@ export const clearCompleted = () => ({ type: TYPES.CLEAR_COMPLETED });
 // 3. Load Initial State Safely from localStorage
 const loadInitialState = () => {
   try {
-    const savedUser = localStorage.getItem('old_redux_user');
-    const savedTodos = localStorage.getItem('old_redux_todos');
+    const savedUser = localStorage.getItem("old_redux_user");
+    const savedTodos = localStorage.getItem("old_redux_todos");
     return {
       user: savedUser ? JSON.parse(savedUser) : null,
       todos: savedTodos ? JSON.parse(savedTodos) : [],
     };
   } catch (e) {
-    console.error('Failed to load from localStorage', e);
+    console.error("Failed to load from localStorage", e);
     return { user: null, todos: [] };
   }
 };
@@ -48,12 +48,12 @@ function rootReducer(state = initialState, action) {
   switch (action.type) {
     case TYPES.LOGIN:
       newState = { ...state, user: action.payload };
-      localStorage.setItem('old_redux_user', JSON.stringify(newState.user));
+      localStorage.setItem("old_redux_user", JSON.stringify(newState.user));
       return newState;
 
     case TYPES.LOGOUT:
       newState = { ...state, user: null };
-      localStorage.removeItem('old_redux_user');
+      localStorage.removeItem("old_redux_user");
       return newState;
 
     case TYPES.ADD_TODO:
@@ -64,17 +64,19 @@ function rootReducer(state = initialState, action) {
         completed: false,
       };
       newState = { ...state, todos: [newTodo, ...state.todos] };
-      localStorage.setItem('old_redux_todos', JSON.stringify(newState.todos));
+      localStorage.setItem("old_redux_todos", JSON.stringify(newState.todos));
       return newState;
 
     case TYPES.TOGGLE_TODO:
       newState = {
         ...state,
         todos: state.todos.map((todo) =>
-          todo.id === action.payload ? { ...todo, completed: !todo.completed } : todo
+          todo.id === action.payload
+            ? { ...todo, completed: !todo.completed }
+            : todo,
         ),
       };
-      localStorage.setItem('old_redux_todos', JSON.stringify(newState.todos));
+      localStorage.setItem("old_redux_todos", JSON.stringify(newState.todos));
       return newState;
 
     case TYPES.DELETE_TODO:
@@ -82,7 +84,7 @@ function rootReducer(state = initialState, action) {
         ...state,
         todos: state.todos.filter((todo) => todo.id !== action.payload),
       };
-      localStorage.setItem('old_redux_todos', JSON.stringify(newState.todos));
+      localStorage.setItem("old_redux_todos", JSON.stringify(newState.todos));
       return newState;
 
     case TYPES.CLEAR_COMPLETED:
@@ -90,7 +92,7 @@ function rootReducer(state = initialState, action) {
         ...state,
         todos: state.todos.filter((todo) => !todo.completed),
       };
-      localStorage.setItem('old_redux_todos', JSON.stringify(newState.todos));
+      localStorage.setItem("old_redux_todos", JSON.stringify(newState.todos));
       return newState;
 
     default:
@@ -100,7 +102,6 @@ function rootReducer(state = initialState, action) {
 
 // 5. Create Store
 export const store = createStore(rootReducer);
-
 ```
 
 ---
@@ -109,9 +110,9 @@ export const store = createStore(rootReducer);
 
 This component uses `useSelector` to access store data and `useDispatch` to trigger classic action creators.
 
-```jsx
-import React, { useState } from 'react';
-import { Provider, useSelector, useDispatch } from 'react-redux';
+```js
+import React, { useState } from "react";
+import { Provider, useSelector, useDispatch } from "react-redux";
 import {
   store,
   login,
@@ -120,7 +121,7 @@ import {
   toggleTodo,
   deleteTodo,
   clearCompleted,
-} from './store';
+} from "./store";
 
 // Dashboard View
 function Dashboard() {
@@ -128,18 +129,18 @@ function Dashboard() {
   const user = useSelector((state) => state.user);
   const todos = useSelector((state) => state.todos);
 
-  const [input, setInput] = useState('');
-  const [filter, setFilter] = useState('all'); // 'all' | 'active' | 'completed'
+  const [input, setInput] = useState("");
+  const [filter, setFilter] = useState("all"); // 'all' | 'active' | 'completed'
 
   const handleAdd = (e) => {
     e.preventDefault();
     dispatch(addTodo(input));
-    setInput('');
+    setInput("");
   };
 
   const filteredTodos = todos.filter((todo) => {
-    if (filter === 'active') return !todo.completed;
-    if (filter === 'completed') return todo.completed;
+    if (filter === "active") return !todo.completed;
+    if (filter === "completed") return todo.completed;
     return true;
   });
 
@@ -161,7 +162,9 @@ function Dashboard() {
         </button>
       </div>
 
-      <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">My Tasks (Old Redux)</h1>
+      <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">
+        My Tasks (Old Redux)
+      </h1>
 
       {/* Input Form */}
       <form onSubmit={handleAdd} className="flex gap-2 mb-6">
@@ -182,14 +185,14 @@ function Dashboard() {
 
       {/* Filter Tabs */}
       <div className="flex justify-center gap-2 mb-4 bg-gray-50 p-1 rounded-lg">
-        {['all', 'active', 'completed'].map((tab) => (
+        {["all", "active", "completed"].map((tab) => (
           <button
             key={tab}
             onClick={() => setFilter(tab)}
             className={`capitalize px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
               filter === tab
-                ? 'bg-white text-blue-600 shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
+                ? "bg-white text-blue-600 shadow-sm"
+                : "text-gray-600 hover:text-gray-900"
             }`}
           >
             {tab}
@@ -200,7 +203,9 @@ function Dashboard() {
       {/* Task List */}
       <ul className="space-y-2 mb-4 max-h-60 overflow-y-auto pr-1">
         {filteredTodos.length === 0 ? (
-          <p className="text-center text-gray-400 py-6 text-sm">No tasks found.</p>
+          <p className="text-center text-gray-400 py-6 text-sm">
+            No tasks found.
+          </p>
         ) : (
           filteredTodos.map((todo) => (
             <li
@@ -216,7 +221,9 @@ function Dashboard() {
                 />
                 <span
                   className={`text-sm truncate ${
-                    todo.completed ? 'line-through text-gray-400' : 'text-gray-700'
+                    todo.completed
+                      ? "line-through text-gray-400"
+                      : "text-gray-700"
                   }`}
                 >
                   {todo.text}
@@ -252,7 +259,7 @@ function Dashboard() {
 // Login Screen View
 function LoginScreen() {
   const dispatch = useDispatch();
-  const [usernameInput, setUsernameInput] = useState('');
+  const [usernameInput, setUsernameInput] = useState("");
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -262,9 +269,13 @@ function LoginScreen() {
 
   return (
     <div className="max-w-md mx-auto mt-20 p-6 bg-white rounded-xl shadow-lg border border-gray-100 font-sans">
-      <h1 className="text-2xl font-bold text-gray-800 mb-2 text-center">Welcome Back</h1>
-      <p className="text-sm text-gray-500 mb-6 text-center">Please enter your name to access your account.</p>
-      
+      <h1 className="text-2xl font-bold text-gray-800 mb-2 text-center">
+        Welcome Back
+      </h1>
+      <p className="text-sm text-gray-500 mb-6 text-center">
+        Please enter your name to access your account.
+      </p>
+
       <form onSubmit={handleLogin} className="space-y-4">
         <input
           type="text"
@@ -297,5 +308,4 @@ export default function TodoAppOldRedux() {
     </Provider>
   );
 }
-
 ```

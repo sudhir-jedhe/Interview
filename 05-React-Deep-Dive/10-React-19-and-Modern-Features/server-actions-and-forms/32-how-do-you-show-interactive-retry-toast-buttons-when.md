@@ -10,14 +10,14 @@ The Server Action performs the mutation, validates with Zod, and returns a struc
 
 ```typescript
 // app/actions/bookmarks.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
+import { z } from "zod";
 
 const BookmarkSchema = z.object({
   id: z.string(),
-  url: z.string().url('Please provide a valid URL'),
-  title: z.string().min(2, 'Title is required'),
+  url: z.string().url("Please provide a valid URL"),
+  title: z.string().min(2, "Title is required"),
 });
 
 export type Bookmark = z.infer<typeof BookmarkSchema>;
@@ -27,23 +27,23 @@ export type BookmarkActionResponse =
   | { success: false; error: string; payload: Bookmark };
 
 export async function addBookmarkAction(
-  bookmark: Bookmark
+  bookmark: Bookmark,
 ): Promise<BookmarkActionResponse> {
   const parsed = BookmarkSchema.safeParse(bookmark);
 
   if (!parsed.success) {
     return {
       success: false,
-      error: parsed.error.issues[0]?.message || 'Invalid bookmark',
+      error: parsed.error.issues[0]?.message || "Invalid bookmark",
       payload: bookmark,
     };
   }
 
   // Simulate network/server failure when URL contains 'fail'
-  if (parsed.data.url.includes('fail')) {
+  if (parsed.data.url.includes("fail")) {
     return {
       success: false,
-      error: 'Network timeout: Failed to reach remote database.',
+      error: "Network timeout: Failed to reach remote database.",
       payload: bookmark,
     };
   }
@@ -57,7 +57,6 @@ export async function addBookmarkAction(
     data: parsed.data,
   };
 }
-
 ```
 
 ---
@@ -66,7 +65,7 @@ export async function addBookmarkAction(
 
 Use `sonner` to display the error toast with an interactive `action` button that re-invokes the submission pipeline with the exact failed payload:
 
-```tsx
+```js
 // app/components/OptimisticBookmarkManager.tsx
 'use client';
 
@@ -238,7 +237,7 @@ export function OptimisticBookmarkManager({ initialBookmarks }: Props) {
 
 Mount the `Toaster` from `sonner` in your root layout:
 
-```tsx
+```js
 // app/layout.tsx
 import { Toaster } from 'sonner';
 import './globals.css';
@@ -260,6 +259,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ### Architectural Highlights
 
-* **Decoupled Execution Function:** Creating a dedicated `executeAddBookmark(item)` handler allows both the primary `<form>` submission and the toast's `action.onClick` retry callback to invoke the exact same execution flow.
-* **Preserving Failed Payloads:** Returning `payload: bookmark` in the failure object ensures that retries run with the original parameters even after the form DOM input has been cleared.
-* **Persistent Toast IDs (`id: optimisticItem.id`):** Using the optimistic item's temporary ID as the toast ID replaces existing toasts for that item rather than stacking duplicate error banners on successive retries.
+- **Decoupled Execution Function:** Creating a dedicated `executeAddBookmark(item)` handler allows both the primary `<form>` submission and the toast's `action.onClick` retry callback to invoke the exact same execution flow.
+- **Preserving Failed Payloads:** Returning `payload: bookmark` in the failure object ensures that retries run with the original parameters even after the form DOM input has been cleared.
+- **Persistent Toast IDs (`id: optimisticItem.id`):** Using the optimistic item's temporary ID as the toast ID replaces existing toasts for that item rather than stacking duplicate error banners on successive retries.

@@ -1,8 +1,8 @@
 # Why Hooks Largely Replaced Both Patterns
 
-**Composability.** Stacking multiple HOCs creates deep, hard-to-read nesting: `withAuth(withLoading(withTheme(withUser(Component))))`. Each layer adds an extra component to the tree ("wrapper hell") visible in DevTools as `WithAuth > WithLoading > WithTheme > WithUser > Component`, making debugging and prop-flow tracing harder. Hooks let you compose the same logic *inside* one function body:
+**Composability.** Stacking multiple HOCs creates deep, hard-to-read nesting: `withAuth(withLoading(withTheme(withUser(Component))))`. Each layer adds an extra component to the tree ("wrapper hell") visible in DevTools as `WithAuth > WithLoading > WithTheme > WithUser > Component`, making debugging and prop-flow tracing harder. Hooks let you compose the same logic _inside_ one function body:
 
-```jsx
+```js
 function Component(props) {
   const auth = useAuth();
   const isLoading = useLoadingState();

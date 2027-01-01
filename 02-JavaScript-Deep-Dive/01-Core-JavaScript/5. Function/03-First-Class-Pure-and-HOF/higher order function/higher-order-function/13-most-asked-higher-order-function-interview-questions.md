@@ -6,7 +6,7 @@
 
 A function that accepts another function as an argument or returns a function.
 
-***
+---
 
 ### 2. Difference Between First-Class Function and Higher-Order Function?
 
@@ -26,7 +26,7 @@ like normal values.
 const fn = () => {};
 ```
 
-***
+---
 
 #### Higher-Order Function
 
@@ -38,45 +38,39 @@ function execute(fn) {
 
 Uses functions as input/output.
 
-***
+---
 
 ### 3. Is `map()` a Higher-Order Function?
 
 ✅ Yes
 
 ```javascript
-arr.map(item => item * 2);
+arr.map((item) => item * 2);
 ```
 
 Because it accepts a callback function.
 
-***
+---
 
 ### 4. Is `filter()` a Higher-Order Function?
 
 ✅ Yes
 
 ```javascript
-arr.filter(
-  item => item.age > 18
-);
+arr.filter((item) => item.age > 18);
 ```
 
-***
+---
 
 ### 5. Is `reduce()` a Higher-Order Function?
 
 ✅ Yes
 
 ```javascript
-arr.reduce(
-  (acc, item) =>
-    acc + item,
-  0
-);
+arr.reduce((acc, item) => acc + item, 0);
 ```
 
-***
+---
 
 ### 6. Give Real React Examples of HOF
 
@@ -94,13 +88,12 @@ Array Methods
 Authentication Wrappers
 ```
 
-***
+---
 
 ### 7. What is a Higher-Order Component (HOC)?
 
-```jsx
-const Enhanced =
-  withAuth(Component);
+```js
+const Enhanced = withAuth(Component);
 ```
 
 A function that:
@@ -110,7 +103,7 @@ Accepts Component
 Returns New Component
 ```
 
-***
+---
 
 ### 8. Why Are HOFs Important?
 
@@ -130,49 +123,32 @@ They enable:
 ✅ React Optimisations
 ```
 
-***
+---
 
 ### 9. Is `setTimeout()` a Higher-Order Function?
 
 ✅ Yes
 
 ```javascript
-setTimeout(
-  () => console.log("Hi"),
-  1000
-);
+setTimeout(() => console.log("Hi"), 1000);
 ```
 
 It accepts a callback.
 
-***
+---
 
 ### 10. Implement a Custom map()
 
 ```javascript
-Array.prototype.customMap =
-  function(callback) {
+Array.prototype.customMap = function (callback) {
+  const result = [];
 
-    const result = [];
+  for (let i = 0; i < this.length; i++) {
+    result.push(callback(this[i], i, this));
+  }
 
-    for (
-      let i = 0;
-      i < this.length;
-      i++
-    ) {
-
-      result.push(
-        callback(
-          this[i],
-          i,
-          this
-        )
-      );
-    }
-
-    return result;
-  };
+  return result;
+};
 ```
 
-***
-
+---

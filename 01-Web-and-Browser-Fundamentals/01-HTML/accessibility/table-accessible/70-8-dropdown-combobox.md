@@ -12,13 +12,11 @@ role="option"
 aria-selected
 ```
 
-```jsx
+```js
 function Dropdown() {
-  const [open, setOpen] =
-    React.useState(false);
+  const [open, setOpen] = React.useState(false);
 
-  const [value, setValue] =
-    React.useState("React");
+  const [value, setValue] = React.useState("React");
 
   return (
     <>
@@ -26,29 +24,18 @@ function Dropdown() {
         role="combobox"
         aria-expanded={open}
         aria-controls="skills"
-        onClick={() =>
-          setOpen(!open)
-        }
+        onClick={() => setOpen(!open)}
       >
         {value}
       </button>
 
       {open && (
-        <ul
-          id="skills"
-          role="listbox"
-        >
-          {[
-            "React",
-            "Angular",
-            "Vue"
-          ].map(skill => (
+        <ul id="skills" role="listbox">
+          {["React", "Angular", "Vue"].map((skill) => (
             <li
               key={skill}
               role="option"
-              aria-selected={
-                value === skill
-              }
+              aria-selected={value === skill}
               onClick={() => {
                 setValue(skill);
                 setOpen(false);
@@ -64,5 +51,4 @@ function Dropdown() {
 }
 ```
 
-***
-
+---

@@ -117,7 +117,7 @@ Note that the behavior of `Request.priority` is not universally supported across
 
 Let me know if you have any questions or need further clarifications!
 
-****************
+---
 
 # **JavaScript Fetch API — Request Priority, Microtasks, Macrotasks, and Execution Order**
 
@@ -164,7 +164,7 @@ Also, `fetch()` does not reject its Promise for HTTP errors such as 404 or 500. 
 async function getTodo() {
   try {
     const response = await fetch(
-      "https://jsonplaceholder.typicode.com/todos/1"
+      "https://jsonplaceholder.typicode.com/todos/1",
     );
 
     if (!response.ok) {
@@ -207,9 +207,9 @@ The Fetch API supports a `priority` option in its request options:
 - `low` — signal that this request is relatively less important.
 - `auto` — let the browser determine the priority.
 
-The default is `auto`. Priority is a hint to the browser, not a guarantee of network execution order or response completion order. It is relative to other requests of the same type. 
+The default is `auto`. Priority is a hint to the browser, not a guarantee of network execution order or response completion order. It is relative to other requests of the same type.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+1
 
@@ -221,18 +221,14 @@ async function loadArticles() {
     priority: "high",
   });
 
-  const recommendationsPromise = fetch(
-    "/api/articles/recommendation",
-    {
-      priority: "low",
-    }
-  );
+  const recommendationsPromise = fetch("/api/articles/recommendation", {
+    priority: "low",
+  });
 
-  const [articlesResponse, recommendationsResponse] =
-    await Promise.all([
-      articlesPromise,
-      recommendationsPromise,
-    ]);
+  const [articlesResponse, recommendationsResponse] = await Promise.all([
+    articlesPromise,
+    recommendationsPromise,
+  ]);
 
   if (!articlesResponse.ok || !recommendationsResponse.ok) {
     throw new Error("Failed to load articles");
@@ -256,12 +252,9 @@ Your original example:
 ```javascript
 let articles = await fetch("/articles");
 
-let recommendation = await fetch(
-  "/articles/recommendation",
-  {
-    priority: "low",
-  }
-);
+let recommendation = await fetch("/articles/recommendation", {
+  priority: "low",
+});
 ```
 
 starts the second request only after the first `fetch()` Promise resolves.
@@ -391,10 +384,9 @@ console.log("Start");
 queueMicrotask(() => {
   console.log("Microtask started");
 
-  fetch("/api/customer")
-    .then(() => {
-      console.log("Customer API completed");
-    });
+  fetch("/api/customer").then(() => {
+    console.log("Customer API completed");
+  });
 });
 
 setTimeout(() => {
@@ -451,7 +443,7 @@ Imagine an e-commerce application that loads:
 - Product recommendations — low priority.
 - Reviews — normal priority.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function ProductDetails() {
@@ -464,28 +456,26 @@ function ProductDetails() {
 
     async function loadProductData() {
       try {
-        const [productResponse, recommendationResponse] =
-          await Promise.all([
-            fetch("/api/products/101", {
-              priority: "high",
-              signal: controller.signal,
-            }),
+        const [productResponse, recommendationResponse] = await Promise.all([
+          fetch("/api/products/101", {
+            priority: "high",
+            signal: controller.signal,
+          }),
 
-            fetch("/api/products/101/recommendations", {
-              priority: "low",
-              signal: controller.signal,
-            }),
-          ]);
+          fetch("/api/products/101/recommendations", {
+            priority: "low",
+            signal: controller.signal,
+          }),
+        ]);
 
         if (!productResponse.ok || !recommendationResponse.ok) {
           throw new Error("Unable to load product information");
         }
 
-        const [productData, recommendationData] =
-          await Promise.all([
-            productResponse.json(),
-            recommendationResponse.json(),
-          ]);
+        const [productData, recommendationData] = await Promise.all([
+          productResponse.json(),
+          recommendationResponse.json(),
+        ]);
 
         setProduct(productData);
         setRecommendations(recommendationData);
@@ -568,9 +558,9 @@ No. It is a browser scheduling hint, not a guarantee of response order or comple
 
 **Q4. What is the default Fetch request priority?**
 
-`auto`, which allows the browser to determine the relative priority. 
+`auto`, which allows the browser to determine the relative priority.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN
 

@@ -36,7 +36,7 @@ Avoid using `React.FC` (which historically had implicit `children` bugs). Instea
 
 ### A. Basic Props & Discriminated Unions
 
-```tsx
+```js
 import { ReactNode } from "react";
 
 // Define explicit prop contracts
@@ -72,7 +72,7 @@ export function UserCard({
 
 Use discriminated unions to prevent impossible prop combinations (e.g., a button that is both `loading` and has an `onClick` icon action).
 
-```tsx
+```js
 type ButtonProps =
   | { variant: "loading"; loadingText: string }
   | { variant: "action"; label: string; onClick: () => void };
@@ -96,7 +96,7 @@ export function Button(props: ButtonProps) {
 
 Always explicitly type state when initialized as `null` or when using complex objects.
 
-```tsx
+```js
 import { useState } from "react";
 
 interface User {
@@ -116,7 +116,7 @@ export function Profile() {
 
 Use React's built-in event and element types (`React.ChangeEvent`, `React.MouseEvent`, `HTMLInputElement`).
 
-```tsx
+```js
 import { useRef, ChangeEvent, MouseEvent } from "react";
 
 export function Form() {
@@ -234,7 +234,7 @@ export function useFetch<T>(
 
 TypeScript automatically infers `User` as `T` without requiring manual type casting:
 
-```tsx
+```js
 interface User {
   id: string;
   name: string;
@@ -306,7 +306,7 @@ export function useLocalStorage<T>(
 
 ### Usage
 
-```tsx
+```js
 interface ThemeSettings {
   darkMode: boolean;
   fontSize: "sm" | "md" | "lg";
@@ -385,7 +385,7 @@ export function useMap<K extends string | number | symbol, V>(
 
 ### Usage
 
-```tsx
+```js
 interface CartItem {
   id: string;
   quantity: number;
@@ -475,7 +475,7 @@ In your ESLint configuration (using the modern **ESLint Flat Config** `eslint.co
 ### C. Banning Loose Async/Promise Code (Common in React Event Handlers)
 
 - **`@typescript-eslint/no-misused-promises`**: Prevents passing async functions into places that expect synchronous handlers (e.g., `<button onClick={async () => ...}>` without proper handling).
-- *Option:* `{ checksVoidReturn: { attributes: false } }` if you allow async event handlers in JSX props.
+- _Option:_ `{ checksVoidReturn: { attributes: false } }` if you allow async event handlers in JSX props.
 
 - **`@typescript-eslint/no-floating-promises`**: Forces all promises (API calls, side effects) to be handled with `await`, `.catch()`, or `void`.
 
@@ -485,7 +485,7 @@ In your ESLint configuration (using the modern **ESLint Flat Config** `eslint.co
 
 Here is a complete production setup using `@eslint/js`, `typescript-eslint`, and React hooks plugins:
 
-```jsx
+```js
 import eslint from "@eslint/js";
 import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -571,7 +571,7 @@ export default tseslint.config(
 
 ### ❌ Rejected by these strict rules
 
-```tsx
+```js
 // 1. Blocked by @typescript-eslint/no-explicit-any
 function UserProfile(data: any) {
   // 2. Blocked by @typescript-eslint/no-non-null-assertion
@@ -589,7 +589,7 @@ function UserProfile(data: any) {
 
 ### ✅ Allowed (Type-Safe Alternative)
 
-```tsx
+```js
 interface UserProfileProps {
   user: {
     name: string;

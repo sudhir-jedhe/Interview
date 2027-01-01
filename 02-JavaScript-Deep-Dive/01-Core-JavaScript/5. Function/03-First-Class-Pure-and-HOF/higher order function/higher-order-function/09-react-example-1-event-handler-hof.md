@@ -2,29 +2,17 @@
 
 Very common interview question.
 
-```jsx
+```js
 function UserList() {
-
-  const handleClick =
-    (id) =>
-      () => {
-
-        console.log(
-          "User Id:",
-          id
-        );
-
-      };
+  const handleClick = (id) => () => {
+    console.log("User Id:", id);
+  };
 
   return (
     <>
-      <button onClick={handleClick(101)}>
-        Edit User 101
-      </button>
+      <button onClick={handleClick(101)}>Edit User 101</button>
 
-      <button onClick={handleClick(102)}>
-        Edit User 102
-      </button>
+      <button onClick={handleClick(102)}>Edit User 102</button>
     </>
   );
 }
@@ -43,7 +31,7 @@ Edit User 102
 Here:
 
 ```javascript
-handleClick(id)
+handleClick(id);
 ```
 
 returns another function.
@@ -54,5 +42,4 @@ Therefore:
 Higher-Order Function ✅
 ```
 
-***
-
+---

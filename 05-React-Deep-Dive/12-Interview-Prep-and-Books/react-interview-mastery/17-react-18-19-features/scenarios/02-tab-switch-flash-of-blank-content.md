@@ -4,7 +4,7 @@ Switching between tabs in a dashboard (e.g., "Overview" → "Detailed Report") t
 
 **Approach:** Wrap the tab-switching state update in `useTransition` so React keeps rendering the old tab's content while the new tab's heavy render happens in the background, only swapping once it's ready, with `isPending` driving a subtle loading indicator instead of an abrupt disappearance.
 
-```jsx
+```js
 function Dashboard() {
   const [tab, setTab] = useState("overview");
   const [isPending, startTransition] = useTransition();

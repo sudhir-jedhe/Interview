@@ -2,7 +2,7 @@
 
 If `withAuth` uses `useUser`:
 
-```jsx
+```js
 jest.mock("./useUser", () => ({
   useUser: () => ({
     id: 1,
@@ -13,15 +13,14 @@ jest.mock("./useUser", () => ({
 
 Then:
 
-```jsx
+```js
 render(<EnhancedProduct isLoading={false} data={mockData} />);
 ```
 
 Assert:
 
-```jsx
+```js
 expect(screen.getByText(/Sudhir/)).toBeInTheDocument();
 ```
 
 ---
-

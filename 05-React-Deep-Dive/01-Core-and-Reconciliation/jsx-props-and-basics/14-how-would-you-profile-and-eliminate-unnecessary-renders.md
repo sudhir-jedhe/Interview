@@ -6,14 +6,14 @@ Eliminating unnecessary re-renders in a large application requires a diagnostic-
 
 Never optimize blindly. Use dedicated profiling tools to identify the components consuming significant rendering time.
 
-* **React DevTools Profiler:**
+- **React DevTools Profiler:**
 
 1. Open DevTools Settings (⚙️) $\rightarrow$ check **"Record why each component rendered while profiling"**.
 2. Click **Record**, perform the sluggish interaction, and click **Stop**.
-3. Inspect the **Flamegraph** and **Ranked chart**. Look for components with large render durations and wide subtrees. Hover over yellow/orange bars to see the exact reason (e.g., *"Hook 2 changed"*, *"Props changed: [onClick]"*).
+3. Inspect the **Flamegraph** and **Ranked chart**. Look for components with large render durations and wide subtrees. Hover over yellow/orange bars to see the exact reason (e.g., _"Hook 2 changed"_, _"Props changed: [onClick]"_).
 
-* **Component Highlight Tool:** Enable **"Highlight updates when components render"** in React DevTools to visually spot cascades of re-rendering components during simple user interactions.
-* **Automated Logging in Development:** Use packages like `@welldone-software/why-did-you-render` to log unintended re-renders triggered by reference inequality in real time.
+- **Component Highlight Tool:** Enable **"Highlight updates when components render"** in React DevTools to visually spot cascades of re-rendering components during simple user interactions.
+- **Automated Logging in Development:** Use packages like `@welldone-software/why-did-you-render` to log unintended re-renders triggered by reference inequality in real time.
 
 ---
 
@@ -25,7 +25,7 @@ Most unnecessary renders are caused by sub-optimal component architecture rather
 
 If state is only used by a small UI subtree, moving it out of the parent avoids re-rendering sibling components.
 
-```tsx
+```js
 // ❌ Bad: Entire dashboard re-renders on every keystroke
 function Dashboard() {
   const [filter, setFilter] = useState('');
@@ -50,7 +50,7 @@ function SearchBar({ onSearch }: { onSearch: (q: string) => void }) {
 
 If a parent component manages state (like theme, scroll position, or open/close toggles), pass expensive children as `children` or JSX slots. React won't re-render `children` because their JSX element reference remains unchanged.
 
-```tsx
+```js
 // ✅ ExpensiveTree does NOT re-render when isExpanded changes
 function CollapsibleContainer({ children }: { children: React.ReactNode }) {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -64,7 +64,7 @@ function CollapsibleContainer({ children }: { children: React.ReactNode }) {
 
 // Usage
 <CollapsibleContainer>
-  <ExpensiveTree /> 
+  <ExpensiveTree />
 </CollapsibleContainer>
 
 ```
@@ -89,24 +89,22 @@ When a component is legitimately heavy and must receive props from a re-renderin
 
 Context broadcasts updates to **every** consumer whenever its `value` reference changes, bypassing `React.memo`.
 
-* **Split Contexts:** Separate frequently changing state from rarely changing state (or dispatch functions).
+- **Split Contexts:** Separate frequently changing state from rarely changing state (or dispatch functions).
 
-```tsx
+```js
 // Split into two providers
 const UserDataContext = createContext(null);
 const UserDispatchContext = createContext(null);
-
 ```
 
-* **Memoize Context Value:** Always memoize the object passed to the provider.
+- **Memoize Context Value:** Always memoize the object passed to the provider.
 
-```tsx
+```js
 const value = useMemo(() => ({ user, settings }), [user, settings]);
 return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
-
 ```
 
-* **Use Fine-Grained Selectors:** For complex state, adopt external stores (`Zustand`, `Redux Toolkit`) that use `useSyncExternalStoreWithSelector` so components only re-render when their specific selected slice changes.
+- **Use Fine-Grained Selectors:** For complex state, adopt external stores (`Zustand`, `Redux Toolkit`) that use `useSyncExternalStoreWithSelector` so components only re-render when their specific selected slice changes.
 
 ---
 

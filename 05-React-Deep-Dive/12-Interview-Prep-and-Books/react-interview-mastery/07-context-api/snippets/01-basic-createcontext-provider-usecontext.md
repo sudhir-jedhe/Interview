@@ -1,7 +1,7 @@
 # Snippet: Basic createContext + Provider + useContext
 
-```jsx
-const ThemeContext = createContext('light');
+```js
+const ThemeContext = createContext("light");
 
 function App() {
   return (

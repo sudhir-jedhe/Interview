@@ -8,7 +8,7 @@ By default, Next.js `<Link>` automatically prefetches routes that enter the view
 
 #### Custom Hover Prefetch Link Component
 
-```tsx
+```js
 'use client';
 
 import React, { useRef } from 'react';
@@ -64,19 +64,19 @@ export function HoverPrefetchLink({
 
 In standard React SPAs using `React.lazy()` or React Router, "prefetching" means downloading the code-split route chunk and pre-warming the cache before navigation.
 
-```tsx
-import React, { useRef } from 'react';
-import { Link } from 'react-router-dom';
+```js
+import React, { useRef } from "react";
+import { Link } from "react-router-dom";
 
 // Code-split component with exported factory
-const ProductPageFactory = () => import('./pages/ProductPage');
+const ProductPageFactory = () => import("./pages/ProductPage");
 const ProductPage = React.lazy(ProductPageFactory);
 
 export function PrefetchLink({ to, prefetchFactory, children, ...props }) {
   const hasPrefetched = useRef(false);
 
   const triggerPrefetch = () => {
-    if (!hasPrefetched.current && typeof prefetchFactory === 'function') {
+    if (!hasPrefetched.current && typeof prefetchFactory === "function") {
       prefetchFactory(); // Triggers browser chunk download
       hasPrefetched.current = true;
     }
@@ -98,7 +98,6 @@ export function PrefetchLink({ to, prefetchFactory, children, ...props }) {
 // <PrefetchLink to="/product/123" prefetchFactory={ProductPageFactory}>
 //   View Product
 // </PrefetchLink>
-
 ```
 
 ---
@@ -107,7 +106,7 @@ export function PrefetchLink({ to, prefetchFactory, children, ...props }) {
 
 For multi-page architectures or hard navigations, you can dynamically insert **Speculation Rules** on hover to make the browser silently render the next page in an invisible background tab:
 
-```tsx
+```js
 'use client';
 
 import React from 'react';
@@ -158,12 +157,11 @@ export function PrerenderOnHoverLink({
 
 ### Best Practices
 
-* **Debounce Hover Triggers (60–120ms):** Prevents spamming server routes when a user quickly moves their mouse across a dense list of links.
-* **Support Focus Events (`onFocus`):** Ensures keyboard and screen-reader users get the same prefetching benefits.
-* **Avoid Prefetching Mutating Routes:** Never prefetch URLs that perform state changes, logging out, or purchasing (`/api/logout`, `/cart/checkout/confirm`).
-* **Check Data-Saver Mode:** Skip prefetching when users are on metered connections:
+- **Debounce Hover Triggers (60–120ms):** Prevents spamming server routes when a user quickly moves their mouse across a dense list of links.
+- **Support Focus Events (`onFocus`):** Ensures keyboard and screen-reader users get the same prefetching benefits.
+- **Avoid Prefetching Mutating Routes:** Never prefetch URLs that perform state changes, logging out, or purchasing (`/api/logout`, `/cart/checkout/confirm`).
+- **Check Data-Saver Mode:** Skip prefetching when users are on metered connections:
 
 ```javascript
 const isSaveData = navigator.connection?.saveData === true;
-
 ```

@@ -1,4 +1,4 @@
- In React, **stateless** and **stateful** components are terms used to describe the way components handle state. Let's break down their differences, when to use each, and why it matters.
+In React, **stateless** and **stateful** components are terms used to describe the way components handle state. Let's break down their differences, when to use each, and why it matters.
 
 ### 1. **Stateless Component**
 
@@ -10,12 +10,12 @@
   - Simpler and easier to test.
 - **Example**:
 
-     ```jsx
-     // Stateless Component (Functional Component)
-     const Greeting = ({ name }) => {
-       return <h1>Hello, {name}!</h1>;
-     };
-     ```
+  ```js
+  // Stateless Component (Functional Component)
+  const Greeting = ({ name }) => {
+    return <h1>Hello, {name}!</h1>;
+  };
+  ```
 
   - In this example, the `Greeting` component simply receives the `name` prop and displays it. It does not manage any internal state.
 
@@ -40,50 +40,50 @@
   - Often used in **container components** that manage the logic and state of a feature or section.
 - **Example (Class Component)**:
 
-     ```jsx
-     // Stateful Component (Class Component)
-     class Counter extends React.Component {
-       constructor() {
-         super();
-         this.state = { count: 0 };
-       }
+  ```js
+  // Stateful Component (Class Component)
+  class Counter extends React.Component {
+    constructor() {
+      super();
+      this.state = { count: 0 };
+    }
 
-       increment = () => {
-         this.setState({ count: this.state.count + 1 });
-       };
+    increment = () => {
+      this.setState({ count: this.state.count + 1 });
+    };
 
-       render() {
-         return (
-           <div>
-             <h1>{this.state.count}</h1>
-             <button onClick={this.increment}>Increment</button>
-           </div>
-         );
-       }
-     }
-     ```
+    render() {
+      return (
+        <div>
+          <h1>{this.state.count}</h1>
+          <button onClick={this.increment}>Increment</button>
+        </div>
+      );
+    }
+  }
+  ```
 
   - Here, the `Counter` component has an internal state (`count`) that can be updated when the button is clicked.
 
 - **Example (Functional Component with Hooks)**:
 
-     ```jsx
-     // Stateful Component (Functional Component with Hooks)
-     import { useState } from 'react';
+  ```js
+  // Stateful Component (Functional Component with Hooks)
+  import { useState } from "react";
 
-     const Counter = () => {
-       const [count, setCount] = useState(0);
+  const Counter = () => {
+    const [count, setCount] = useState(0);
 
-       const increment = () => setCount(count + 1);
+    const increment = () => setCount(count + 1);
 
-       return (
-         <div>
-           <h1>{count}</h1>
-           <button onClick={increment}>Increment</button>
-         </div>
-       );
-     };
-     ```
+    return (
+      <div>
+        <h1>{count}</h1>
+        <button onClick={increment}>Increment</button>
+      </div>
+    );
+  };
+  ```
 
   - In this example, the `Counter` component uses the `useState` hook to manage its internal state.
 

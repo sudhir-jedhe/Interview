@@ -1,6 +1,6 @@
 # Lightbox Modal
 
-```jsx
+```js
 function Lightbox({ image, onClose }) {
   if (!image) return null;
 
@@ -16,4 +16,3 @@ function Lightbox({ image, onClose }) {
 ```
 
 ---
-

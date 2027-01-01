@@ -25,7 +25,7 @@ console.log(autocomplete(restaurants, "pi"));
 
 **React implementation:**
 
-```jsx
+```js
 import { useMemo, useState } from "react";
 
 function Autocomplete({ items }) {
@@ -68,4 +68,3 @@ function Autocomplete({ items }) {
 - Active option management.
 - Screen reader announcements.
 - Loading, error and empty states.
-

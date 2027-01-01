@@ -2,7 +2,7 @@
 
 ## Modal Focus Trap
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function Modal({ open }) {
@@ -17,22 +17,13 @@ function Modal({ open }) {
   if (!open) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="dialog-title"
-    >
-      <h2 id="dialog-title">
-        Confirmation
-      </h2>
+    <div role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Confirmation</h2>
 
-      <button ref={closeBtnRef}>
-        Close
-      </button>
+      <button ref={closeBtnRef}>Close</button>
     </div>
   );
 }
 ```
 
-***
-
+---

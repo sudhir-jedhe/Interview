@@ -21,25 +21,24 @@ The **DOM** is a standardized programming interface for HTML and XML documents. 
 
 ### Key Responsibilities of DOM
 
-* **Node Manipulation:** Creating, deleting, or updating HTML elements and text content (`createElement`, `appendChild`, `textContent`).
-* **Attributes & Styles:** Modifying properties, attributes, and CSS styles (`setAttribute`, `classList.add`, `style.color`).
-* **Event Handling:** Listening and responding to user actions (`addEventListener`, `click`, `keydown`, `submit`).
+- **Node Manipulation:** Creating, deleting, or updating HTML elements and text content (`createElement`, `appendChild`, `textContent`).
+- **Attributes & Styles:** Modifying properties, attributes, and CSS styles (`setAttribute`, `classList.add`, `style.color`).
+- **Event Handling:** Listening and responding to user actions (`addEventListener`, `click`, `keydown`, `submit`).
 
 ### Example Code
 
 ```javascript
 // Selecting an element
-const button = document.querySelector('#submit-btn');
+const button = document.querySelector("#submit-btn");
 
 // Modifying content and style
-button.textContent = 'Processing...';
-button.style.backgroundColor = 'blue';
+button.textContent = "Processing...";
+button.style.backgroundColor = "blue";
 
 // Handling an event
-button.addEventListener('click', () => {
-  console.log('Button clicked!');
+button.addEventListener("click", () => {
+  console.log("Button clicked!");
 });
-
 ```
 
 ---
@@ -62,46 +61,45 @@ The root of the BOM is the **`window` object**, which represents the browser win
 
 1. **`window` (Root/Global Object):** Controls the browser tab, dialogs, timers, and storage.
 
-* `window.innerHeight` / `window.innerWidth`
-* `window.alert()`, `window.confirm()`, `window.prompt()`
-* `window.setTimeout()`, `window.setInterval()`
-* `window.localStorage`, `window.sessionStorage`
+- `window.innerHeight` / `window.innerWidth`
+- `window.alert()`, `window.confirm()`, `window.prompt()`
+- `window.setTimeout()`, `window.setInterval()`
+- `window.localStorage`, `window.sessionStorage`
 
 1. **`window.location` (URL Management):** Provides information about the current URL and controls page redirects.
 
-* `location.href` (get/set current URL)
-* `location.hostname`, `location.pathname`, `location.search`
-* `location.reload()`, `location.assign('[https://example.com](https://example.com)')`
+- `location.href` (get/set current URL)
+- `location.hostname`, `location.pathname`, `location.search`
+- `location.reload()`, `location.assign('[https://example.com](https://example.com)')`
 
 1. **`window.navigator` (Browser & Hardware Info):** Contains information about the user's browser, device, and network capabilities.
 
-* `navigator.userAgent` (browser information)
-* `navigator.onLine` (check online/offline status)
-* `navigator.geolocation` (get device coordinates)
-* `navigator.clipboard` (read/write system clipboard)
+- `navigator.userAgent` (browser information)
+- `navigator.onLine` (check online/offline status)
+- `navigator.geolocation` (get device coordinates)
+- `navigator.clipboard` (read/write system clipboard)
 
 1. **`window.history` (Navigation History):** Controls browser navigation within the current tab session.
 
-* `history.back()`, `history.forward()`, `history.go(-1)`
-* `history.pushState()`, `history.replaceState()` (extensively used in Single Page Applications / modern routers)
+- `history.back()`, `history.forward()`, `history.go(-1)`
+- `history.pushState()`, `history.replaceState()` (extensively used in Single Page Applications / modern routers)
 
 1. **`window.screen` (Display Properties):** Contains details about the user's physical monitor.
 
-* `screen.width`, `screen.height`
-* `screen.colorDepth`
+- `screen.width`, `screen.height`
+- `screen.colorDepth`
 
 ### Example Code
 
 ```javascript
 // BOM: Redirect to a new page
 if (!navigator.onLine) {
-  alert('You are offline!');
+  alert("You are offline!");
 } else {
   // Access location and history
-  console.log('Current Path:', window.location.pathname);
-  window.history.pushState({ page: 2 }, 'Page 2', '/page2');
+  console.log("Current Path:", window.location.pathname);
+  window.history.pushState({ page: 2 }, "Page 2", "/page2");
 }
-
 ```
 
 ---
@@ -174,7 +172,7 @@ To compare two trees, a naive tree-matching algorithm has a time complexity of $
 
 If the root element type changes between updates (e.g., changing `<div>` to `<section>`, or `<Header>` to `<Footer>`), React does not attempt to diff their children. Instead, it completely tear down (unmounts) the old tree and builds the new tree from scratch.
 
-```jsx
+```js
 // Old Tree
 <div>
   <Counter />
@@ -192,7 +190,7 @@ If the root element type changes between updates (e.g., changing `<div>` to `<se
 
 If two Virtual DOM elements have the same tag type (e.g., both are `<div className="...">`), React keeps the underlying Real DOM node and updates **only the changed attributes or inline styles**.
 
-```jsx
+```js
 // Old Virtual DOM Node
 <div className="card-box" style={{ color: 'red', weight: 'bold' }} />
 
@@ -217,7 +215,7 @@ If an item is inserted at the top of an unkeyed list, React cannot match existin
 
 By assigning a persistent, unique identifier (like a database ID), React tracks the identity of each element:
 
-```jsx
+```js
 // Old List
 <ul>
   <li key="usr_1">Alice</li>
@@ -233,7 +231,7 @@ By assigning a persistent, unique identifier (like a database ID), React tracks 
 
 ```
 
-* **React's Diffing Result:** React sees that `usr_1` and `usr_2` simply shifted position, so it inserts `usr_3` into the Real DOM without re-creating or re-rendering the existing list items.
+- **React's Diffing Result:** React sees that `usr_1` and `usr_2` simply shifted position, so it inserts `usr_3` into the Real DOM without re-creating or re-rendering the existing list items.
 
 ---
 
@@ -241,8 +239,8 @@ By assigning a persistent, unique identifier (like a database ID), React tracks 
 
 In React 16+, the reconciliation engine was rewritten under the name **React Fiber**.
 
-* **Stack Reconciler (Legacy):** Reconciliation was synchronous and uninterruptible. Large component tree updates could block the main thread for >50ms, causing UI lag and input delay.
-* **Fiber Reconciler (Current):** Breaks reconciliation work into small, incremental units of work called "fibers." It allows React to **pause, prioritize, or abandon work** during re-renders. High-priority tasks (like user typing or button clicks) are prioritized over low-priority background renders, ensuring smooth INP scores.
+- **Stack Reconciler (Legacy):** Reconciliation was synchronous and uninterruptible. Large component tree updates could block the main thread for >50ms, causing UI lag and input delay.
+- **Fiber Reconciler (Current):** Breaks reconciliation work into small, incremental units of work called "fibers." It allows React to **pause, prioritize, or abandon work** during re-renders. High-priority tasks (like user typing or button clicks) are prioritized over low-priority background renders, ensuring smooth INP scores.
 
 Explain React Server Components (RSC) vs Client Components and how RSC changes bundle size and rendering performance.
 
@@ -257,8 +255,8 @@ Explain React Server Components (RSC) vs Client Components and how RSC changes b
 | **Execution Environment**         | **Server-only.** Runs strictly during build time or per-request on the server. | **Client & Server.** Pre-rendered on the server (SSR), then hydrated and executed on the client. |
 | **Default in Next.js App Router** | **Yes** (All components are Server Components by default).                     | Must explicitly declare `'use client'` directive at the top of the file.                         |
 | **JavaScript Sent to Client**     | **0 KB.** Code and dependencies stay on the server.                            | Transferred to the browser for client hydration and interactivity.                               |
-| **State & Lifecycle Hooks**       | ❌ No `useState`, `useEffect`, `useReducer`, or custom hooks.                   | ✅ Full access to state, lifecycle hooks, and browser APIs.                                       |
-| **Browser APIs & Event Handlers** | ❌ No `onClick`, `onChange`, `window`, or `document`.                           | ✅ Full access to event listeners, DOM references, and browser APIs.                              |
+| **State & Lifecycle Hooks**       | ❌ No `useState`, `useEffect`, `useReducer`, or custom hooks.                  | ✅ Full access to state, lifecycle hooks, and browser APIs.                                      |
+| **Browser APIs & Event Handlers** | ❌ No `onClick`, `onChange`, `window`, or `document`.                          | ✅ Full access to event listeners, DOM references, and browser APIs.                             |
 | **Data Fetching & Direct Access** | Direct access to databases, file systems, microservices, and secret API keys.  | Must fetch data via API routes (`fetch` calls) to avoid exposing sensitive keys.                 |
 
 ---
@@ -271,41 +269,39 @@ In traditional Client-Side Rendering (CSR) or traditional SSR, **every npm packa
 
 If you render markdown content on the client using a heavy library like `marked` (~35 KB) or format dates using `moment.js` (~70 KB):
 
-```jsx
+```js
 // Client Component
-import { marked } from 'marked'; // 35 KB sent to user's browser!
-import moment from 'moment';   // 70 KB sent to user's browser!
+import { marked } from "marked"; // 35 KB sent to user's browser!
+import moment from "moment"; // 70 KB sent to user's browser!
 
 export default function Article({ content, date }) {
   const parsed = marked.parse(content);
-  const formattedDate = moment(date).format('LL');
+  const formattedDate = moment(date).format("LL");
   return <div dangerouslySetInnerHTML={{ __html: parsed }} />;
 }
-
 ```
 
-* **Result:** The user downloads ~105 KB of JavaScript dependencies before the component can hydrate and run.
+- **Result:** The user downloads ~105 KB of JavaScript dependencies before the component can hydrate and run.
 
 ### The RSC Approach
 
 When converted to a Server Component, all imports execute strictly on the server:
 
-```jsx
+```js
 // React Server Component (Default - No 'use client')
-import { marked } from 'marked'; // Executed ONLY on server
-import moment from 'moment';   // Executed ONLY on server
+import { marked } from "marked"; // Executed ONLY on server
+import moment from "moment"; // Executed ONLY on server
 
 export default async function Article({ content, date }) {
   const parsed = marked.parse(content);
-  const formattedDate = moment(date).format('LL');
-  
+  const formattedDate = moment(date).format("LL");
+
   // Only the generated static HTML string is sent to the client!
   return <div>{parsed}</div>;
 }
-
 ```
 
-* **Result:** **0 KB sent to the client.** The browser receives rendered HTML/RSC payload. Large libraries (`marked`, `moment`, sanitizers, DB drivers) are omitted entirely from the client JS bundle.
+- **Result:** **0 KB sent to the client.** The browser receives rendered HTML/RSC payload. Large libraries (`marked`, `moment`, sanitizers, DB drivers) are omitted entirely from the client JS bundle.
 
 ---
 
@@ -329,18 +325,17 @@ RSC Architecture:  [ Server HTML + RSC Payload ] ──> [ Immediate Render (No 
 1. **Zero Hydration Overhead for Server Components:** Server Components do **not** hydrate. React emits a lightweight serialized format called the **RSC Payload** (JSON-like structure describing the component output). The browser renders this directly into the DOM tree without constructing a Virtual DOM for those components.
 2. **Elimination of Waterfall Fetches:** Instead of parent components rendering, fetching data, and triggering child renders in a chain (`useEffect` waterfalls), Server Components can execute data fetches in parallel directly on the server host:
 
-```jsx
+```js
 // Parallel Server Data Fetching
 export default async function Dashboard() {
   // Executed on server in parallel with zero network overhead between client and server
   const [userData, analyticsData] = await Promise.all([
     db.users.findMany(),
-    fetchAnalytics()
+    fetchAnalytics(),
   ]);
 
   return <DashboardView user={userData} analytics={analyticsData} />;
 }
-
 ```
 
 1. **Streaming & Selective Hydration:** Combined with React `<Suspense>`, Server Components stream content to the browser as it becomes ready on the server. Fast components display immediately while slower database queries stream in later without blocking the entire page render or First Contentful Paint (FCP).
@@ -351,10 +346,10 @@ export default async function Dashboard() {
 
 Server Components do not replace Client Components; they **nest them**. The best practice is to push Client Components down to the leaves of your component tree.
 
-```jsx
+```js
 // Page.jsx (Server Component - fetches data, 0 KB bundle)
-import { db } from '@/lib/db';
-import LikeButton from './LikeButton'; // Client Component
+import { db } from "@/lib/db";
+import LikeButton from "./LikeButton"; // Client Component
 
 export default async function PostPage({ params }) {
   const post = await db.posts.findOne(params.id); // Direct DB query
@@ -363,31 +358,25 @@ export default async function PostPage({ params }) {
     <article>
       <h1>{post.title}</h1>
       <p>{post.content}</p>
-      
+
       {/* Interactive boundary: Only LikeButton code goes to client */}
       <LikeButton postId={post.id} initialLikes={post.likes} />
     </article>
   );
 }
-
 ```
 
-```jsx
+```js
 // LikeButton.jsx (Client Component)
-'use client'; 
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
 export default function LikeButton({ postId, initialLikes }) {
   const [likes, setLikes] = useState(initialLikes);
 
-  return (
-    <button onClick={() => setLikes(likes + 1)}>
-      ❤️ {likes} Likes
-    </button>
-  );
+  return <button onClick={() => setLikes(likes + 1)}>❤️ {likes} Likes</button>;
 }
-
 ```
 
 ---

@@ -12,7 +12,7 @@ Screen readers announce "Delete button".
 
 Must include `aria-label`:
 
-```jsx
+```js
 <button aria-label="Close menu">
   <X />
 </button>
@@ -31,4 +31,3 @@ decoration.png![Visualization](../../../../Assets/images/extracted/12-1-2-provid
 Empty alt hides them from screen readers.
 
 ---
-

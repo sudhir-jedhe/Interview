@@ -12,7 +12,7 @@ By default, loading an entire web application upfront forces users to download c
 
 In React, you lazy-load components using **`React.lazy()`** combined with the **`<Suspense>`** component. This splits your code into separate JavaScript bundles that are fetched over the network only when the component is rendered.
 
-```jsx
+```js
 import React, { lazy, Suspense } from "react";
 
 // Lazily load a heavy dashboard component
@@ -38,7 +38,7 @@ function App() {
 
 Loading dozens of high-resolution images below the fold can severely hurt performance. You can lazy-load images in React using the native browser HTML attribute **`loading="lazy"`**, which tells the browser not to fetch the image until it is close to entering the viewport.
 
-```jsx
+```js
 function ImageGallery() {
   return (
     <div>

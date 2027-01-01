@@ -17,7 +17,7 @@ Important: `useEffect` is not an exact one-to-one replacement for every class li
 
 ### **Example: Mount, update and unmount**
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function UserProfile({ userId }) {
@@ -58,4 +58,3 @@ Latest effect cleanup runs
 ```
 
 In development Strict Mode, React may perform an extra setup-and-cleanup cycle for effects to help detect unsafe side effects. Do not assume an effect with an empty dependency array always runs exactly once in every environment.
-

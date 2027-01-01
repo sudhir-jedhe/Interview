@@ -4,7 +4,7 @@ The component fetches data for four separate widgets, manages a dozen `useState`
 
 **Approach:** Split by responsibility: extract each widget's data-fetching into its own custom hook, extract each widget's JSX into its own component, and keep `Dashboard` as a thin composition layer.
 
-```jsx
+```js
 // Before: everything inline in Dashboard
 function Dashboard() {
   const [revenue, setRevenue] = useState(null);
@@ -15,7 +15,9 @@ function Dashboard() {
 // After
 function useRevenueData() {
   const [revenue, setRevenue] = useState(null);
-  useEffect(() => { fetchRevenue().then(setRevenue); }, []);
+  useEffect(() => {
+    fetchRevenue().then(setRevenue);
+  }, []);
   return revenue;
 }
 

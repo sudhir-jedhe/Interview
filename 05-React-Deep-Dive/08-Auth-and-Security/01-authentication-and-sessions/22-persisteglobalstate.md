@@ -10,7 +10,7 @@ For simple global state (like a light/dark theme toggle), combine React Context 
 
 ### Theme Persistence Example
 
-```tsx
+```js
 import React, { createContext, useContext, useState, useEffect } from "react";
 
 type Theme = "light" | "dark";
@@ -103,7 +103,7 @@ For production-grade authentication:
 1. **Tokens in `httpOnly` Cookies:** Have your backend set JWT access tokens in an `httpOnly`, `Secure`, `SameSite=Strict` cookie upon login. JavaScript running in the browser cannot read this cookie, making it immune to XSS.
 2. **Re-hydrate User Info on Mount:** On page reload, make an initial fetch request to a `/api/me` endpoint. The browser automatically sends the `httpOnly` cookie along, allowing your React app to populate user state safely.
 
-```tsx
+```js
 // AuthProvider.tsx
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -196,7 +196,7 @@ app.post("/api/login", async (req, res) => {
 
 When the user reloads the page or opens a new tab, in-memory React state is wiped clean. On application mount (`useEffect`), call a silent refresh endpoint:
 
-```tsx
+```js
 // AuthContext.tsx
 import React, { createContext, useContext, useState, useEffect } from "react";
 

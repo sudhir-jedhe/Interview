@@ -39,7 +39,7 @@ Imagine a search screen with:
 
 Without a transition, typing can compete with the expensive list update.
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function Search() {
@@ -159,7 +159,7 @@ Neither API automatically makes expensive JavaScript calculations faster.
 
 `useId` generates IDs designed to remain consistent between server rendering and client hydration.
 
-```jsx
+```js
 import { useId } from "react";
 
 function EmailInput() {
@@ -313,7 +313,7 @@ React integrates Actions with features such as:
 
 ### **Example**
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function UpdateProfile() {
@@ -467,7 +467,7 @@ Useful returned properties include:
 
 ### **Example: Adding a comment**
 
-```jsx
+```js
 import { useOptimistic, useState } from "react";
 
 function Comments({ initialComments }) {
@@ -655,7 +655,7 @@ async function ProductPage() {
 }
 ```
 
-```jsx
+```js
 // AddToCartButton.jsx
 "use client";
 
@@ -724,7 +724,7 @@ function CustomInput({ ref, ...props }) {
 
 Parent:
 
-```jsx
+```js
 function App() {
   const inputRef = useRef(null);
 
@@ -807,7 +807,7 @@ These are two important additions in React 19.2.
 
 Consider this example:
 
-```jsx
+```js
 import { useEffect, useEffectEvent } from "react";
 
 function ChatRoom({ roomId, theme }) {
@@ -850,7 +850,7 @@ Without this API, developers sometimes use refs to access the latest values insi
 
 `Activity` allows React to hide or show a section while preserving its component state.
 
-```jsx
+```js
 import { Activity, useState } from "react";
 
 function Dashboard() {
@@ -911,7 +911,7 @@ A parent render creates a new filtered array.
 
 ### **With manual memoization**
 
-```jsx
+```js
 function ProductList({ products, search }) {
   const filteredProducts = useMemo(() => {
     return products.filter((product) => product.name.includes(search));

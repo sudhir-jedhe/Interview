@@ -621,7 +621,7 @@ React function components are JavaScript functions, but React controls when they
 
 Example:
 
-```jsx
+```js
 function UserProfile({ userId }) {
   const [user, setUser] = useState(null);
 
@@ -629,11 +629,7 @@ function UserProfile({ userId }) {
     console.log("Refreshing user:", userId);
   }
 
-  return (
-    <button onClick={handleRefresh}>
-      Refresh User
-    </button>
-  );
+  return <button onClick={handleRefresh}>Refresh User</button>;
 }
 ```
 
@@ -665,7 +661,7 @@ When the user clicks the button:
 
 ### **Common interview trap**
 
-```jsx
+```js
 function Counter() {
   let count = 0;
 
@@ -682,7 +678,7 @@ Clicking the button repeatedly can log increasing values for that particular han
 
 Correct approach:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -690,11 +686,7 @@ function Counter() {
     setCount((previousCount) => previousCount + 1);
   }
 
-  return (
-    <button onClick={increment}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={increment}>Count: {count}</button>;
 }
 ```
 
@@ -823,4 +815,3 @@ It creates a new global context
 Incorrect — No, its continuation resumes later
 
 The function suspends and yields control; its continuation is scheduled to resume later.
-

@@ -25,9 +25,14 @@ Define static, functional, or dynamic `@utility` rules in your main stylesheet:
 
 /* Glassmorphism frosted surface effect */
 @utility glass-panel {
-  background-color: color-mix(in oklch, var(--color-surface, #ffffff) 70%, transparent);
+  background-color: color-mix(
+    in oklch,
+    var(--color-surface, #ffffff) 70%,
+    transparent
+  );
   backdrop-filter: blur(12px);
-  border: 1px solid color-mix(in oklch, var(--color-surface-border, #e2e8f0) 50%, transparent);
+  border: 1px solid
+    color-mix(in oklch, var(--color-surface-border, #e2e8f0) 50%, transparent);
 }
 
 /* GPU hardware acceleration for smooth transform/filter animations */
@@ -53,7 +58,6 @@ Define static, functional, or dynamic `@utility` rules in your main stylesheet:
   min-width: 0;
   max-width: 100%;
 }
-
 ```
 
 ---
@@ -72,9 +76,11 @@ In Tailwind v4, `@utility` supports dynamic and arbitrary values using the param
 
 /* Dynamic grid min-max auto-fit columns: grid-fit-240, grid-fit-[300px] */
 @utility grid-fit-* {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, --value(--width-*, [length])), 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, --value(--width-*, [length])), 1fr)
+  );
 }
-
 ```
 
 ---
@@ -83,19 +89,20 @@ In Tailwind v4, `@utility` supports dynamic and arbitrary values using the param
 
 All registered `@utility` classes inherit modifier composition automatically:
 
-```tsx
+```js
 // components/UtilityDemo.tsx
 export function UtilityDemo() {
   return (
     <section className="mx-auto max-w-5xl p-6 space-y-6">
-      
       {/* 1. Glass Panel with Hover & Dark Variants */}
       <div className="glass-panel hover:bg-surface/80 p-6 rounded-2xl transition-all shadow-md">
         <h2 className="text-xl font-bold text-foreground text-balance-hyphen">
           Dynamic Responsive Layout Architecture
         </h2>
         <p className="text-sm text-muted mt-2 text-balance-hyphen">
-          This card uses <code className="font-mono text-xs">glass-panel</code>, which combines backdrop blurs, OKLCH surface mixing, and dynamic borders across themes.
+          This card uses <code className="font-mono text-xs">glass-panel</code>,
+          which combines backdrop blurs, OKLCH surface mixing, and dynamic
+          borders across themes.
         </p>
       </div>
 
@@ -106,9 +113,12 @@ export function UtilityDemo() {
             key={item}
             className="p-4 rounded-xl border border-surface-border bg-surface shadow-sm safe-min-w"
           >
-            <h3 className="font-semibold text-sm">Auto-fitting Column {item}</h3>
+            <h3 className="font-semibold text-sm">
+              Auto-fitting Column {item}
+            </h3>
             <p className="text-xs text-muted mt-1">
-              Columns scale down to 100% on small screens and wrap automatically.
+              Columns scale down to 100% on small screens and wrap
+              automatically.
             </p>
           </div>
         ))}
@@ -116,7 +126,14 @@ export function UtilityDemo() {
 
       {/* 3. Horizontal Scroll Container with no-scrollbar */}
       <div className="flex gap-3 overflow-x-auto no-scrollbar py-2">
-        {["Overview", "Tokens", "Typography", "Spacing", "Components", "Testing"].map((tag) => (
+        {[
+          "Overview",
+          "Tokens",
+          "Typography",
+          "Spacing",
+          "Components",
+          "Testing",
+        ].map((tag) => (
           <button
             key={tag}
             type="button"
@@ -126,11 +143,9 @@ export function UtilityDemo() {
           </button>
         ))}
       </div>
-
     </section>
   );
 }
-
 ```
 
 ---

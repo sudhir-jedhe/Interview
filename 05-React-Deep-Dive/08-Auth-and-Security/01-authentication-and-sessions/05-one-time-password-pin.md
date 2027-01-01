@@ -2,17 +2,17 @@ An **OTP (One-Time Password) / PIN input component** built for React with TypeSc
 
 ### Key Features
 
-* **Auto-advance**: Focus automatically shifts to the next input upon entering a digit.
-* **Backspace & Navigation**: Backspace shifts focus backward and deletes digits cleanly; arrow keys allow horizontal navigation.
-* **Paste Support**: Users can paste a full OTP code (e.g. `123456`) directly into any slot.
-* **Numeric Enforcement**: Only numeric characters are accepted.
-* **Masking Option**: Easily toggle password/dots masking for security sensitive codes.
+- **Auto-advance**: Focus automatically shifts to the next input upon entering a digit.
+- **Backspace & Navigation**: Backspace shifts focus backward and deletes digits cleanly; arrow keys allow horizontal navigation.
+- **Paste Support**: Users can paste a full OTP code (e.g. `123456`) directly into any slot.
+- **Numeric Enforcement**: Only numeric characters are accepted.
+- **Masking Option**: Easily toggle password/dots masking for security sensitive codes.
 
 ---
 
 ### Implementation
 
-```tsx
+```js
 import React, { useState, useRef, useEffect } from "react";
 
 interface OTPInputProps {
@@ -140,7 +140,7 @@ export const OTPInput: React.FC<OTPInputProps> = ({
 
 Here is a verification screen demonstration with timer and submit handlers:
 
-```tsx
+```js
 import React, { useState } from "react";
 import { OTPInput } from "./OTPInput";
 

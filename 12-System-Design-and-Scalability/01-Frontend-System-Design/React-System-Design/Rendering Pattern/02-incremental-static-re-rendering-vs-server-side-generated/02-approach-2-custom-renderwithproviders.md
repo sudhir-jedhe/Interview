@@ -4,7 +4,7 @@ Preferred production pattern.
 
 Create a utility:
 
-```jsx
+```js
 export function renderWithProviders(ui, { user = null, theme = "light" } = {}) {
   return render(
     <ThemeProvider initialTheme={theme}>
@@ -16,7 +16,7 @@ export function renderWithProviders(ui, { user = null, theme = "light" } = {}) {
 
 Then any test becomes:
 
-```jsx
+```js
 renderWithProviders(<UserSummary />, {
   user: {
     id: 1,
@@ -31,4 +31,3 @@ Cleaner, faster tests.
 Used at Amazon, Airbnb, LinkedIn.
 
 ---
-

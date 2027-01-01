@@ -37,82 +37,81 @@ The JavaScript runtime coordinates synchronous and asynchronous execution using 
 The Event Loop constantly evaluates whether to yield to rendering, process pending tasks, or flush microtasks. Each tick follows this strict sequence:
 
 1. **Synchronous Call Stack Drain:**
-Execute synchronous code. Every function call creates a new **Function Execution Context** pushed onto the Call Stack. The stack executes until completely empty.
+   Execute synchronous code. Every function call creates a new **Function Execution Context** pushed onto the Call Stack. The stack executes until completely empty.
 
 2. **Complete Microtask Queue Drain (Drain to Exhaustion):**
-Once the Call Stack is clear, the Event Loop checks the **Microtask Queue**.
+   Once the Call Stack is clear, the Event Loop checks the **Microtask Queue**.
 
-* It pops microtasks one by one, pushes them onto the Call Stack, and runs them.
-* **Crucial Behavior:** If a running microtask schedules *another* microtask, the new one is added to the **current queue** and processed in the *same cycle*. The engine does not proceed until the microtask queue is completely empty ($0$ items).
+- It pops microtasks one by one, pushes them onto the Call Stack, and runs them.
+- **Crucial Behavior:** If a running microtask schedules _another_ microtask, the new one is added to the **current queue** and processed in the _same cycle_. The engine does not proceed until the microtask queue is completely empty ($0$ items).
 
 1. **Render Pipeline Check (Browser Only):**
-The browser checks if a frame render is due (typically every $16.6\text{ ms}$ for 60Hz displays). If due:
+   The browser checks if a frame render is due (typically every $16.6\text{ ms}$ for 60Hz displays). If due:
 
-* Runs `requestAnimationFrame` callbacks.
-* Performs Style, Layout, and Paint passes.
+- Runs `requestAnimationFrame` callbacks.
+- Performs Style, Layout, and Paint passes.
 
 1. **Pick Exactly ONE Macrotask:**
-The Event Loop picks the oldest task from the **Task Queue** (e.g., a resolved `setTimeout` callback).
+   The Event Loop picks the oldest task from the **Task Queue** (e.g., a resolved `setTimeout` callback).
 
-* Pushes that task's callback onto the Call Stack as a new Execution Context.
-* Runs the task to completion.
+- Pushes that task's callback onto the Call Stack as a new Execution Context.
+- Runs the task to completion.
 
 1. **Repeat Loop:**
-Immediately after that single task finishes, loop back to **Step 2 (Drain Microtasks)** before picking the next macrotask.
+   Immediately after that single task finishes, loop back to **Step 2 (Drain Microtasks)** before picking the next macrotask.
 
 ---
 
 ### Code Execution Trace Example
 
 ```javascript
-console.log('1. Synchronous Start');
+console.log("1. Synchronous Start");
 
 setTimeout(() => {
-  console.log('2. Timeout Callback (Macrotask 1)');
-  
+  console.log("2. Timeout Callback (Macrotask 1)");
+
   Promise.resolve().then(() => {
-    console.log('3. Microtask inside Macrotask 1');
+    console.log("3. Microtask inside Macrotask 1");
   });
 }, 0);
 
 Promise.resolve()
   .then(() => {
-    console.log('4. Promise Microtask 1');
-    queueMicrotask(() => console.log('5. Nested Microtask'));
+    console.log("4. Promise Microtask 1");
+    queueMicrotask(() => console.log("5. Nested Microtask"));
   })
   .then(() => {
-    console.log('6. Promise Microtask 2');
+    console.log("6. Promise Microtask 2");
   });
 
-console.log('7. Synchronous End');
-
+console.log("7. Synchronous End");
 ```
 
 #### Execution Breakdown
 
 1. **Synchronous Pass:**
 
-* Logs `1. Synchronous Start`.
-* Enqueues `setTimeout` callback into the **Task (Macrotask) Queue**.
-* Enqueues Promise callback (`4`) into the **Microtask Queue**.
-* Logs `7. Synchronous End`.
-* *Call Stack is now empty.*
+- Logs `1. Synchronous Start`.
+- Enqueues `setTimeout` callback into the **Task (Macrotask) Queue**.
+- Enqueues Promise callback (`4`) into the **Microtask Queue**.
+- Logs `7. Synchronous End`.
+- _Call Stack is now empty._
 
 1. **Drain Microtask Queue:**
 
-* Runs `4. Promise Microtask 1`.
-* Enqueues `5. Nested Microtask` into the active microtask queue.
-* Runs `6. Promise Microtask 2` and `5. Nested Microtask`.
-* *Microtask Queue is now empty.*
+- Runs `4. Promise Microtask 1`.
+- Enqueues `5. Nested Microtask` into the active microtask queue.
+- Runs `6. Promise Microtask 2` and `5. Nested Microtask`.
+- _Microtask Queue is now empty._
 
 1. **Run 1 Macrotask:**
 
-* Picks `setTimeout` callback. Logs `2. Timeout Callback (Macrotask 1)`.
-* Enqueues `3. Microtask inside Macrotask 1`.
+- Picks `setTimeout` callback. Logs `2. Timeout Callback (Macrotask 1)`.
+- Enqueues `3. Microtask inside Macrotask 1`.
 
 1. **Drain Microtask Queue again:**
 
-* Runs `3. Microtask inside Macrotask 1`.
+- Runs `3. Microtask inside Macrotask 1`.
 
 > **Output:**
 
@@ -142,10 +141,10 @@ console.log('7. Synchronous End');
 
 ### Practical Implications for App Architecture
 
-* **State Batching in React:** React uses microtasks and transitions to batch multiple state updates together into a single reconciliation pass before rendering occurs.
-* **Deferring Long Computations:** If a background task is freezing the UI, splitting it with `queueMicrotask()` will **not** fix the freeze (since microtasks block rendering). Instead, chunk it using `setTimeout(fn, 0)`, `scheduler.yield()`, or `requestIdleCallback()`.
+- **State Batching in React:** React uses microtasks and transitions to batch multiple state updates together into a single reconciliation pass before rendering occurs.
+- **Deferring Long Computations:** If a background task is freezing the UI, splitting it with `queueMicrotask()` will **not** fix the freeze (since microtasks block rendering). Instead, chunk it using `setTimeout(fn, 0)`, `scheduler.yield()`, or `requestIdleCallback()`.
 
-*********************************
+---
 
 # **JavaScript Event Loop — Microtasks, Macrotasks, Call Stack, and Execution Contexts**
 
@@ -279,11 +278,11 @@ Queue microtask
 
 ### **Why?**
 
-* `Start` executes synchronously.
-* Promise reaction is queued as a microtask.
-* `queueMicrotask()` adds another microtask.
-* `End` executes synchronously.
-* Once the current script finishes, microtasks execute in FIFO order.
+- `Start` executes synchronously.
+- Promise reaction is queued as a microtask.
+- `queueMicrotask()` adds another microtask.
+- `End` executes synchronously.
+- Once the current script finishes, microtasks execute in FIFO order.
 
 ### **Important: Microtasks can schedule more microtasks**
 
@@ -344,10 +343,10 @@ Examples:
 
 **Important corrections to your notes:**
 
-* Browsers have multiple task sources, not necessarily one universal FIFO macrotask queue.
-* `fetch()` itself does not simply put its callback into a macrotask queue. Its Promise reactions execute as microtasks when the Promise settles.
-* `requestAnimationFrame()` is not a macrotask. It is part of browser rendering-update scheduling.
-* `process.nextTick()` is not an ordinary Promise microtask in Node.js.
+- Browsers have multiple task sources, not necessarily one universal FIFO macrotask queue.
+- `fetch()` itself does not simply put its callback into a macrotask queue. Its Promise reactions execute as microtasks when the Promise settles.
+- `requestAnimationFrame()` is not a macrotask. It is part of browser rendering-update scheduling.
+- `process.nextTick()` is not an ordinary Promise microtask in Node.js.
 
 ### **Example**
 
@@ -601,7 +600,7 @@ React 18 with `createRoot` introduced automatic batching for updates from many s
 
 Example:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -620,9 +619,7 @@ function Counter() {
       <h2>{count}</h2>
       <h3>{name}</h3>
 
-      <button onClick={updateState}>
-        Update
-      </button>
+      <button onClick={updateState}>Update</button>
     </div>
   );
 }
@@ -634,7 +631,7 @@ React can batch these updates into one render rather than rendering after each s
 
 ### **React transitions**
 
-```jsx
+```js
 import { useState, startTransition } from "react";
 
 function Search() {
@@ -653,10 +650,7 @@ function Search() {
 
   return (
     <>
-      <input
-        value={input}
-        onChange={handleChange}
-      />
+      <input value={input} onChange={handleChange} />
 
       <div>{query}</div>
     </>
@@ -664,9 +658,9 @@ function Search() {
 }
 ```
 
-* `input` receives an urgent update.
-* `query` receives a non-urgent transition update.
-* React can prioritize urgent work over transition work.
+- `input` receives an urgent update.
+- `query` receives a non-urgent transition update.
+- React can prioritize urgent work over transition work.
 
 **Important:** `startTransition()` does not create a new browser macrotask or move computation to another thread. It marks React updates as non-urgent.
 
@@ -732,8 +726,8 @@ Yes. Microtasks execute on the main thread. A long-running microtask prevents ot
 
 **Q10. What is the difference between concurrency and parallelism?**
 
-* Concurrency: Multiple operations make progress over overlapping periods.
-* Parallelism: Multiple operations execute simultaneously, typically on different CPU cores or threads.
+- Concurrency: Multiple operations make progress over overlapping periods.
+- Parallelism: Multiple operations execute simultaneously, typically on different CPU cores or threads.
 
 ## **11. Quick revision sheet**
 

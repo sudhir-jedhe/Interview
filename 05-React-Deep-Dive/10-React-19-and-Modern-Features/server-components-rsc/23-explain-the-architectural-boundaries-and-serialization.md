@@ -40,15 +40,15 @@ A common misconception is that all components are Server Components by default u
 
 ### A. The `"use client"` Directive
 
-* **Meaning:** Marks the **boundary** where execution transitions from Server-only to Client-compatible code.
-* **Module-Level Directive:** Placed at the very top of a file. It makes that file—and **all modules imported by it**—part of the Client Bundle.
-* **Capabilities:** Client Components can use state (`useState`, `useReducer`), browser effects (`useEffect`, `useLayoutEffect`), event listeners (`onClick`, `onChange`), and browser-only APIs (`window`, `localStorage`).
-* **Server Pre-rendering:** Client Components **still pre-render to static HTML on the server** during initial page load, but their JavaScript bundle is sent to the client for hydration.
+- **Meaning:** Marks the **boundary** where execution transitions from Server-only to Client-compatible code.
+- **Module-Level Directive:** Placed at the very top of a file. It makes that file—and **all modules imported by it**—part of the Client Bundle.
+- **Capabilities:** Client Components can use state (`useState`, `useReducer`), browser effects (`useEffect`, `useLayoutEffect`), event listeners (`onClick`, `onChange`), and browser-only APIs (`window`, `localStorage`).
+- **Server Pre-rendering:** Client Components **still pre-render to static HTML on the server** during initial page load, but their JavaScript bundle is sent to the client for hydration.
 
 ### B. The `"use server"` Directive
 
-* **Meaning:** Marks an exported function as a **Server Action**—an asynchronous RPC (Remote Procedure Call) endpoint that can be called from Client Components or forms to execute code on the server.
-* **Important:** `"use server"` does **NOT** mean "this is a Server Component." Server Components do not require any directive.
+- **Meaning:** Marks an exported function as a **Server Action**—an asynchronous RPC (Remote Procedure Call) endpoint that can be called from Client Components or forms to execute code on the server.
+- **Important:** `"use server"` does **NOT** mean "this is a Server Component." Server Components do not require any directive.
 
 ---
 
@@ -67,12 +67,12 @@ To make this possible, React serializes props into an extended JSON format calle
 
 | Data Type                                                           | Serializable across RSC Boundary? | Details / Behavior                                                                           |
 | ------------------------------------------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------- |
-| **Primitives** (`string`, `number`, `boolean`, `null`, `undefined`) | ✅ **YES**                         | Standard JSON serialization.                                                                 |
-| **Plain Objects & Arrays**                                          | ✅ **YES**                         | Recursively serialized as long as all nested values are serializable.                        |
-| **JSX Elements (`ReactNode`)**                                      | ✅ **YES**                         | Rendered Server Components pass their **evaluated Virtual DOM result** to Client Components. |
-| **Promises**                                                        | ✅ **YES** (React 19+)             | Unresolved Promises can be passed across boundaries to be unwrapped via `use(promise)`.      |
-| **TypedArrays, Maps, Sets, Dates**                                  | ✅ **YES**                         | Supported natively by the extended RSC serialization protocol.                               |
-| **Server Actions**                                                  | ✅ **YES**                         | Bound server functions pass as callable RPC references.                                      |
+| **Primitives** (`string`, `number`, `boolean`, `null`, `undefined`) | ✅ **YES**                        | Standard JSON serialization.                                                                 |
+| **Plain Objects & Arrays**                                          | ✅ **YES**                        | Recursively serialized as long as all nested values are serializable.                        |
+| **JSX Elements (`ReactNode`)**                                      | ✅ **YES**                        | Rendered Server Components pass their **evaluated Virtual DOM result** to Client Components. |
+| **Promises**                                                        | ✅ **YES** (React 19+)            | Unresolved Promises can be passed across boundaries to be unwrapped via `use(promise)`.      |
+| **TypedArrays, Maps, Sets, Dates**                                  | ✅ **YES**                        | Supported natively by the extended RSC serialization protocol.                               |
+| **Server Actions**                                                  | ✅ **YES**                        | Bound server functions pass as callable RPC references.                                      |
 
 ---
 
@@ -80,21 +80,20 @@ To make this possible, React serializes props into an extended JSON format calle
 
 | Data Type                                  | Serializable? | Why It Fails                                                                                             |
 | ------------------------------------------ | ------------- | -------------------------------------------------------------------------------------------------------- |
-| **Functions** (e.g., `onClick`, callbacks) | ❌ **NO**      | Functions contain closures and scope references that cannot be converted to text strings over a network. |
-| **Classes & Prototype Instances**          | ❌ **NO**      | Prototypes and class methods are lost during serialization (converted to plain objects).                 |
-| **Symbols & DOM Nodes**                    | ❌ **NO**      | Represent browser/memory-specific references.                                                            |
-| **Complex Context Objects**                | ❌ **NO**      | `React.createContext()` cannot span across the RSC boundary.                                             |
+| **Functions** (e.g., `onClick`, callbacks) | ❌ **NO**     | Functions contain closures and scope references that cannot be converted to text strings over a network. |
+| **Classes & Prototype Instances**          | ❌ **NO**     | Prototypes and class methods are lost during serialization (converted to plain objects).                 |
+| **Symbols & DOM Nodes**                    | ❌ **NO**     | Represent browser/memory-specific references.                                                            |
+| **Complex Context Objects**                | ❌ **NO**     | `React.createContext()` cannot span across the RSC boundary.                                             |
 
-```tsx
+```js
 // ❌ FAILS: Passing a function prop across the boundary
 // ServerComponent.tsx (Server)
-import ClientButton from './ClientButton';
+import ClientButton from "./ClientButton";
 
 export default function ServerComponent() {
   // Throws Error: Functions cannot be passed directly to Client Components
-  return <ClientButton onClick={() => console.log('Clicked!')} />;
+  return <ClientButton onClick={() => console.log("Clicked!")} />;
 }
-
 ```
 
 ---
@@ -107,16 +106,15 @@ A major architectural challenge arises when you want a Server Component (which f
 
 If a file with `"use client"` directly imports a Server Component, that imported component is **coerced into the Client Bundle**, losing its ability to run server-only code (like database queries or node filesystem reads).
 
-```tsx
+```js
 // ❌ ANTI-PATTERN / BUNDLE BREAKAGE
 "use client";
-import ServerComponent from './ServerComponent'; // Coerced into Client Component!
+import ServerComponent from "./ServerComponent"; // Coerced into Client Component!
 
 export default function ClientContainer() {
   const [open, setOpen] = useState(false);
   return <div>{open && <ServerComponent />}</div>;
 }
-
 ```
 
 ---
@@ -125,7 +123,7 @@ export default function ClientContainer() {
 
 To nest a Server Component inside a Client Component while preserving its server-only execution, pass the Server Component as a **`children` prop** (or any JSX slot) from a parent Server Component:
 
-```tsx
+```js
 // 1. ClientContainer.tsx (Client Component)
 "use client";
 import { useState } from 'react';
@@ -172,6 +170,6 @@ export default function Page() {
 | **Bundle Size Impact**    | **0 KB added to JS Bundle**                     | Adds component code & dependencies to JS bundle |
 | **Data Fetching**         | Direct DB / Microservice access (`async/await`) | `fetch()` via API routes or Server Actions      |
 | **Secret Protection**     | Safe (API keys, DB tokens stay on server)       | Unsafe (All code exposed in browser bundle)     |
-| **React State & Effects** | ❌ Not Allowed (`useState`, `useEffect`)         | ✅ Fully Supported                               |
-| **Browser APIs**          | ❌ Not Allowed (`window`, `document`)            | ✅ Fully Supported                               |
-| **Interactivity**         | ❌ No event listeners (`onClick`, `onChange`)    | ✅ Fully Supported                               |
+| **React State & Effects** | ❌ Not Allowed (`useState`, `useEffect`)        | ✅ Fully Supported                              |
+| **Browser APIs**          | ❌ Not Allowed (`window`, `document`)           | ✅ Fully Supported                              |
+| **Interactivity**         | ❌ No event listeners (`onClick`, `onChange`)   | ✅ Fully Supported                              |

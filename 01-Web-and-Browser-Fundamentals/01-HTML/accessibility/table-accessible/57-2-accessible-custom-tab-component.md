@@ -8,18 +8,13 @@ role="tab"
 role="tabpanel"
 ```
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Tabs() {
-  const [activeTab, setActiveTab] =
-    useState(0);
+  const [activeTab, setActiveTab] = useState(0);
 
-  const tabs = [
-    "Profile",
-    "Settings",
-    "Security"
-  ];
+  const tabs = ["Profile", "Settings", "Security"];
 
   return (
     <>
@@ -28,14 +23,10 @@ export default function Tabs() {
           <button
             key={tab}
             role="tab"
-            aria-selected={
-              activeTab === index
-            }
+            aria-selected={activeTab === index}
             aria-controls={`panel-${index}`}
             id={`tab-${index}`}
-            onClick={() =>
-              setActiveTab(index)
-            }
+            onClick={() => setActiveTab(index)}
           >
             {tab}
           </button>
@@ -47,13 +38,11 @@ export default function Tabs() {
         id={`panel-${activeTab}`}
         aria-labelledby={`tab-${activeTab}`}
       >
-        Content for{" "}
-        {tabs[activeTab]}
+        Content for {tabs[activeTab]}
       </div>
     </>
   );
 }
 ```
 
-***
-
+---

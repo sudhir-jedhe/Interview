@@ -7,7 +7,7 @@ Instead of manually creating `isSubmitting` states and managing them in `onSubmi
 When you call the hook, it returns an object with four properties:
 
 | Property      | Type       | Description                                                                |
-| ------------- | ---------- | -------------------------------------------------------------------------- |
+| ------------- | ---------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | **`pending`** | `boolean`  | `true` if the parent `<form>` is currently submitting. Otherwise, `false`. |
 | **`data`**    | `FormData` | `null`                                                                     | A `FormData` object containing the data the form is submitting. `null` if not submitting. |
 | **`method`**  | `string`   | `null`                                                                     | The HTTP method (usually `'get'` or `'post'`).                                            |
@@ -17,7 +17,7 @@ When you call the hook, it returns an object with four properties:
 
 ## ⚠️ The Golden Rule of `useFormStatus`
 
-`useFormStatus` will **only** work if it is called in a component that is rendered *inside* a `<form>`. It acts like React Context.
+`useFormStatus` will **only** work if it is called in a component that is rendered _inside_ a `<form>`. It acts like React Context.
 
 If you call it in the same component that renders the `<form>` tag, it will not track the status properly (it will always return `pending: false`).
 
@@ -27,8 +27,8 @@ If you call it in the same component that renders the `<form>` tag, it will not 
 
 The most common use case is creating a reusable submit button that automatically disables itself and changes its text while the form is submitting.
 
-```tsx
-import { useFormStatus } from 'react-dom';
+```js
+import { useFormStatus } from "react-dom";
 
 // 1. Create a child component for the button
 function SubmitButton() {
@@ -37,7 +37,7 @@ function SubmitButton() {
 
   return (
     <button type="submit" disabled={pending}>
-      {pending ? 'Submitting...' : 'Save Profile'}
+      {pending ? "Submitting..." : "Save Profile"}
     </button>
   );
 }
@@ -51,13 +51,12 @@ export default function ProfileForm({ updateProfile }) {
         Name:
         <input type="text" name="username" required />
       </label>
-      
+
       {/* The button is a child of the form, so it works perfectly */}
       <SubmitButton />
     </form>
   );
 }
-
 ```
 
 ---
@@ -66,8 +65,8 @@ export default function ProfileForm({ updateProfile }) {
 
 Sometimes you want to display optimistic UI—showing the user the data they are submitting while they wait for the server to respond. You can do this using the `data` property.
 
-```tsx
-import { useFormStatus } from 'react-dom';
+```js
+import { useFormStatus } from "react-dom";
 
 function SubmittingIndicator() {
   const { pending, data } = useFormStatus();
@@ -75,7 +74,7 @@ function SubmittingIndicator() {
   if (!pending) return null;
 
   // Extract the specific field we want to show
-  const title = data.get('postTitle');
+  const title = data.get("postTitle");
 
   return (
     <div className="toast-notification">
@@ -87,57 +86,49 @@ function SubmittingIndicator() {
 export default function CreatePostForm({ createPost }) {
   return (
     <form action={createPost}>
-      <input 
-        type="text" 
-        name="postTitle" 
-        placeholder="Enter your title" 
-      />
-      <textarea 
-        name="content" 
-        placeholder="Write your post..." 
-      />
-      
+      <input type="text" name="postTitle" placeholder="Enter your title" />
+      <textarea name="content" placeholder="Write your post..." />
+
       <button type="submit">Publish</button>
-      
+
       {/* This component will only show when the form is submitting */}
       <SubmittingIndicator />
     </form>
   );
 }
-
 ```
 
 ---
 
 ## Example 3: Multiple Actions in One Form
 
-If your form has multiple buttons that trigger different actions (e.g., "Save Draft" vs. "Publish"), you can use the `action` property to figure out exactly *which* action is currently running.
+If your form has multiple buttons that trigger different actions (e.g., "Save Draft" vs. "Publish"), you can use the `action` property to figure out exactly _which_ action is currently running.
 
-```tsx
-import { useFormStatus } from 'react-dom';
+```js
+import { useFormStatus } from "react-dom";
 
 // We pass the specific action we want this button to track
 function SaveDraftButton({ draftAction }) {
   const { pending, action } = useFormStatus();
-  
+
   // Only show as loading if the currently running action matches THIS button's action
   const isSavingDraft = pending && action === draftAction;
 
   return (
     <button formAction={draftAction} disabled={pending}>
-      {isSavingDraft ? 'Saving Draft...' : 'Save as Draft'}
+      {isSavingDraft ? "Saving Draft..." : "Save as Draft"}
     </button>
   );
 }
 
 function PublishButton({ publishAction }) {
   const { pending, action } = useFormStatus();
-  
+
   const isPublishing = pending && action === publishAction;
 
   return (
     <button formAction={publishAction} disabled={pending}>
-      {isPublishing ? 'Publishing...' : 'Publish Now'}
+      {isPublishing ? "Publishing..." : "Publish Now"}
     </button>
   );
 }
@@ -146,7 +137,7 @@ export default function ArticleEditor({ saveDraft, publishArticle }) {
   return (
     <form>
       <textarea name="articleBody" />
-      
+
       <div className="actions">
         {/* Pass the corresponding actions to the child components */}
         <SaveDraftButton draftAction={saveDraft} />
@@ -155,7 +146,6 @@ export default function ArticleEditor({ saveDraft, publishArticle }) {
     </form>
   );
 }
-
 ```
 
 Explain how to use useActionState (formerly useFormState) in React to handle form validation and server responses, with examples.
@@ -164,9 +154,8 @@ In React 19, `useActionState` (which was called `useFormState` in earlier experi
 
 ## The Hook Signature
 
-```tsx
+```js
 const [state, formAction, isPending] = useActionState(action, initialState);
-
 ```
 
 | Return Value     | Description                                                                    |
@@ -179,9 +168,9 @@ const [state, formAction, isPending] = useActionState(action, initialState);
 
 ## ⚠️ The `prevState` Gotcha
 
-When you wrap an action in `useActionState`, React changes how that action is called. Your action function will now receive the **previous state** as its *first* argument, and the `FormData` as its *second* argument.
+When you wrap an action in `useActionState`, React changes how that action is called. Your action function will now receive the **previous state** as its _first_ argument, and the `FormData` as its _second_ argument.
 
-```tsx
+```js
 // ❌ Standard Form Action
 async function createPost(formData: FormData) { ... }
 
@@ -196,21 +185,21 @@ async function createPost(prevState: any, formData: FormData) { ... }
 
 Here is a simple form that returns either a success message or an error message based on the server's response.
 
-```tsx
-import { useActionState } from 'react';
+```js
+import { useActionState } from "react";
 
 // 1. Define the action (often this lives in a separate file with "use server")
 async function subscribeAction(prevState, formData) {
-  const email = formData.get('email');
+  const email = formData.get("email");
 
   // Simulate a network request
   await new Promise((resolve) => setTimeout(resolve, 1000));
 
-  if (!email || !email.includes('@')) {
-    return { error: 'Please provide a valid email address.' };
+  if (!email || !email.includes("@")) {
+    return { error: "Please provide a valid email address." };
   }
 
-  return { success: 'Thanks for subscribing!' };
+  return { success: "Thanks for subscribing!" };
 }
 
 // 2. The Component
@@ -224,18 +213,25 @@ export default function NewsletterForm() {
   return (
     <form action={formAction}>
       <input type="email" name="email" placeholder="Enter your email" />
-      
+
       <button type="submit" disabled={isPending}>
-        {isPending ? 'Subscribing...' : 'Subscribe'}
+        {isPending ? "Subscribing..." : "Subscribe"}
       </button>
 
       {/* Conditionally render the state returned from the server */}
-      {state.error && <p className="error-text" style={{color: 'red'}}>{state.error}</p>}
-      {state.success && <p className="success-text" style={{color: 'green'}}>{state.success}</p>}
+      {state.error && (
+        <p className="error-text" style={{ color: "red" }}>
+          {state.error}
+        </p>
+      )}
+      {state.success && (
+        <p className="success-text" style={{ color: "green" }}>
+          {state.success}
+        </p>
+      )}
     </form>
   );
 }
-
 ```
 
 ---
@@ -244,48 +240,51 @@ export default function NewsletterForm() {
 
 For more complex forms, you often need to return errors for specific fields (e.g., username is taken, password is too short). You can structure the state object to hold these field-specific errors.
 
-```tsx
-import { useActionState } from 'react';
+```js
+import { useActionState } from "react";
 
 const initialState = {
   errors: {
-    username: '',
-    password: '',
+    username: "",
+    password: "",
   },
-  message: '',
+  message: "",
 };
 
 async function registerUser(prevState, formData) {
-  const username = formData.get('username');
-  const password = formData.get('password');
-  
+  const username = formData.get("username");
+  const password = formData.get("password");
+
   const errors = {};
 
   // Validate fields
   if (username.length < 3) {
-    errors.username = 'Username must be at least 3 characters.';
+    errors.username = "Username must be at least 3 characters.";
   }
   if (password.length < 6) {
-    errors.password = 'Password must be at least 6 characters.';
+    errors.password = "Password must be at least 6 characters.";
   }
 
   // If there are errors, return them to populate the state
   if (Object.keys(errors).length > 0) {
     return {
       errors,
-      message: 'Failed to register. Please check the fields below.',
+      message: "Failed to register. Please check the fields below.",
     };
   }
 
   // If successful, proceed with saving to DB...
   return {
     errors: {},
-    message: 'Account created successfully!',
+    message: "Account created successfully!",
   };
 }
 
 export default function RegistrationForm() {
-  const [state, formAction, isPending] = useActionState(registerUser, initialState);
+  const [state, formAction, isPending] = useActionState(
+    registerUser,
+    initialState,
+  );
 
   return (
     <form action={formAction}>
@@ -296,7 +295,7 @@ export default function RegistrationForm() {
         <input type="text" id="username" name="username" />
         {/* Display specific field error */}
         {state.errors?.username && (
-          <span style={{ color: 'red' }}>{state.errors.username}</span>
+          <span style={{ color: "red" }}>{state.errors.username}</span>
         )}
       </div>
 
@@ -305,27 +304,25 @@ export default function RegistrationForm() {
         <input type="password" id="password" name="password" />
         {/* Display specific field error */}
         {state.errors?.password && (
-          <span style={{ color: 'red' }}>{state.errors.password}</span>
+          <span style={{ color: "red" }}>{state.errors.password}</span>
         )}
       </div>
 
       <button type="submit" disabled={isPending}>
-        {isPending ? 'Creating Account...' : 'Sign Up'}
+        {isPending ? "Creating Account..." : "Sign Up"}
       </button>
     </form>
   );
 }
-
 ```
 
 ## Why use `useActionState` over `useFormStatus`?
 
-* Use **`useFormStatus`** in a child component when you *only* need to know if the form is submitting (to disable a button or show a spinner).
-* Use **`useActionState`** in the parent component when you need to read the data returned by the server (like validation errors, IDs of newly created records, or success banners) and display it in your UI.
+- Use **`useFormStatus`** in a child component when you _only_ need to know if the form is submitting (to disable a button or show a spinner).
+- Use **`useActionState`** in the parent component when you need to read the data returned by the server (like validation errors, IDs of newly created records, or success banners) and display it in your UI.
 
 How do I clear or reset the form inputs after a successful submission when using useActionState?
 
 Because `useActionState` manages state rather than the DOM, it doesn't automatically clear your form inputs when a submission succeeds.
 
 Since forms using `useActionState` typically rely on uncontrolled inputs (using `name` attributes rather than `value` and `onChange`), you have two main ways to clear the fields after a successful submission.
-

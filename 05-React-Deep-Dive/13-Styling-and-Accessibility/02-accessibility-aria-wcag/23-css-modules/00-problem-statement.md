@@ -35,14 +35,13 @@ CSS Modules relies on a file naming convention: any file ending in `.module.css`
 .danger:hover {
   background-color: #dc2626;
 }
-
 ```
 
 ### Step 2: Import and Apply in React
 
 Import styles as a JavaScript object where CSS class names become keys mapping to uniquely generated class strings:
 
-```tsx
+```js
 // Button.tsx
 import React from 'react';
 import styles from './Button.module.css';
@@ -79,15 +78,15 @@ npm install clsx
 
 ```
 
-```tsx
-import clsx from 'clsx';
-import styles from './Button.module.css';
+```js
+import clsx from "clsx";
+import styles from "./Button.module.css";
 
 export function Button({ $variant, $fullWidth, children }) {
   return (
     <button
       className={clsx(styles.button, {
-        [styles.danger]: $variant === 'danger',
+        [styles.danger]: $variant === "danger",
         [styles.fullWidth]: $fullWidth,
       })}
     >
@@ -95,7 +94,6 @@ export function Button({ $variant, $fullWidth, children }) {
     </button>
   );
 }
-
 ```
 
 ### Composition (`composes`)
@@ -110,11 +108,10 @@ CSS Modules allows one class to inherit styles from another class within the sam
 
 /* Button.module.css */
 .button {
-  composes: basePadding from './utilities.module.css';
+  composes: basePadding from "./utilities.module.css";
   border-radius: 6px;
   border: none;
 }
-
 ```
 
 ### Global Escape Hatch (`:global`)
@@ -131,7 +128,6 @@ To override third-party library styles or target un-scoped elements, wrap rules 
 :global(.no-scroll) {
   overflow: hidden;
 }
-
 ```
 
 ---
@@ -139,4 +135,3 @@ To override third-party library styles or target un-scoped elements, wrap rules 
 ## 3. TypeScript Integration
 
 When importing `.module.css` in TypeScript, TS might throw an error: `Cannot find module './Button.module.css' or its corresponding type declarations`.
-

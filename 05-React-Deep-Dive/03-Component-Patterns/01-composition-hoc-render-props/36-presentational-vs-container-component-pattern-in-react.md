@@ -17,7 +17,7 @@ Written as function components
 Do not subscribe directly to external stores (Redux, Zustand, etc.) — they receive the data they need via props
 Example
 
-```jsx
+```js
 const Button = ({ onClick, label }) => (
   <button onClick={onClick}>{label}</button>
 );
@@ -35,7 +35,7 @@ May subscribe to a store (Redux, Zustand, etc.) or call a data-fetching library
 Class container example (legacy)
 The original 2015 form looked like this — a class component, often connected to a Redux store, that wrapped a presentational component:
 
-```jsx
+```js
 import React, { Component } from "react";
 import { connect } from "react-redux";
 import { fetchData } from "./actions";
@@ -65,7 +65,7 @@ export default connect(null, mapDispatchToProps)(ButtonContainer);
 Modern equivalent with a custom hook
 In modern React, the same separation is expressed by extracting the logic into a custom hook and keeping a single function component. The presentational component (Button) does not change
 
-```jsx
+```js
 import { useEffect, useCallback } from "react";
 import { useDispatch } from "react-redux";
 import { fetchData } from "./actions";
@@ -126,7 +126,7 @@ Presentational components are concerned with **how things look**.
 
 #### The Container Component (Logic & Data)
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 import UserListUI from "./UserListUI";
 
@@ -151,7 +151,7 @@ export default function UserListContainer() {
 
 #### The Presentational Component (UI Only)
 
-```jsx
+```js
 // Presentational: Only cares about rendering what it receives via props
 export default function UserListUI({ users, loading }) {
   if (loading) return <p>Loading users...</p>;
@@ -235,12 +235,12 @@ The presentational component handles:
 
 `AccountList.jsx`
 
-```jsx
+```js
 export default function AccountList({
   accounts,
   loading,
   error,
-  onAccountSelect
+  onAccountSelect,
 }) {
   if (loading) return <p>Loading accounts...</p>;
 
@@ -254,15 +254,11 @@ export default function AccountList({
     <div>
       <h2>Customer Accounts</h2>
 
-      {accounts.map(account => (
+      {accounts.map((account) => (
         <div key={account.id}>
           <span>{account.accountNumber}</span>
 
-          <button
-            onClick={() => onAccountSelect(account)}
-          >
-            View Details
-          </button>
+          <button onClick={() => onAccountSelect(account)}>View Details</button>
         </div>
       ))}
     </div>
@@ -281,7 +277,7 @@ Notice:
 
 `AccountContainer.jsx`
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 import AccountList from "./AccountList";
 
@@ -296,7 +292,7 @@ export default function AccountContainer() {
     async function fetchAccounts() {
       try {
         const response = await fetch("/api/accounts", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -364,7 +360,7 @@ export function useAccounts() {
     async function fetchAccounts() {
       try {
         const response = await fetch("/api/accounts", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -406,10 +402,8 @@ export default function AccountPage() {
 
   return (
     <div>
-      {accounts.map(account => (
-        <p key={account.id}>
-          {account.accountNumber}
-        </p>
+      {accounts.map((account) => (
+        <p key={account.id}>{account.accountNumber}</p>
       ))}
     </div>
   );

@@ -2,18 +2,18 @@ Here is a self-contained, fully functional React CRUD application using function
 
 ### Complete React CRUD Component
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 export default function SimpleCrudApp() {
   // State for items array (Read)
   const [items, setItems] = useState([
-    { id: 1, title: 'Learn React Hooks', category: 'Work' },
-    { id: 2, title: 'Buy groceries', category: 'Personal' },
+    { id: 1, title: "Learn React Hooks", category: "Work" },
+    { id: 2, title: "Buy groceries", category: "Personal" },
   ]);
 
   // Form input state (Create / Update)
-  const [formData, setFormData] = useState({ title: '', category: 'Work' });
+  const [formData, setFormData] = useState({ title: "", category: "Work" });
 
   // State to track if we are editing an item
   const [editingId, setEditingId] = useState(null);
@@ -33,8 +33,8 @@ export default function SimpleCrudApp() {
       // UPDATE logic
       setItems(
         items.map((item) =>
-          item.id === editingId ? { ...item, ...formData } : item
-        )
+          item.id === editingId ? { ...item, ...formData } : item,
+        ),
       );
       setEditingId(null);
     } else {
@@ -47,7 +47,7 @@ export default function SimpleCrudApp() {
     }
 
     // Reset Form
-    setFormData({ title: '', category: 'Work' });
+    setFormData({ title: "", category: "Work" });
   };
 
   // Populate Form for UPDATE
@@ -61,14 +61,14 @@ export default function SimpleCrudApp() {
     setItems(items.filter((item) => item.id !== id));
     if (editingId === id) {
       setEditingId(null);
-      setFormData({ title: '', category: 'Work' });
+      setFormData({ title: "", category: "Work" });
     }
   };
 
   // Cancel Editing Mode
   const handleCancel = () => {
     setEditingId(null);
-    setFormData({ title: '', category: 'Work' });
+    setFormData({ title: "", category: "Work" });
   };
 
   return (
@@ -77,7 +77,7 @@ export default function SimpleCrudApp() {
 
       {/* CREATE / UPDATE FORM */}
       <form onSubmit={handleSubmit} style={styles.form}>
-        <h3>{editingId ? 'Edit Item' : 'Add New Item'}</h3>
+        <h3>{editingId ? "Edit Item" : "Add New Item"}</h3>
         <div style={styles.inputGroup}>
           <input
             type="text"
@@ -99,10 +99,14 @@ export default function SimpleCrudApp() {
             <option value="Shopping">Shopping</option>
           </select>
           <button type="submit" style={styles.btnSubmit}>
-            {editingId ? 'Update' : 'Add'}
+            {editingId ? "Update" : "Add"}
           </button>
           {editingId && (
-            <button type="button" onClick={handleCancel} style={styles.btnCancel}>
+            <button
+              type="button"
+              onClick={handleCancel}
+              style={styles.btnCancel}
+            >
               Cancel
             </button>
           )}
@@ -115,11 +119,11 @@ export default function SimpleCrudApp() {
         {items.length === 0 ? (
           <p>No items available. Add one above!</p>
         ) : (
-          <ul style={{ listStyle: 'none', padding: 0 }}>
+          <ul style={{ listStyle: "none", padding: 0 }}>
             {items.map((item) => (
               <li key={item.id} style={styles.listItem}>
                 <div>
-                  <strong>{item.title}</strong>{' '}
+                  <strong>{item.title}</strong>{" "}
                   <span style={styles.badge}>{item.category}</span>
                 </div>
                 <div>
@@ -147,20 +151,78 @@ export default function SimpleCrudApp() {
 
 // Basic inline styling
 const styles = {
-  container: { maxWidth: '500px', margin: '20px auto', fontFamily: 'sans-serif' },
-  form: { padding: '15px', border: '1px solid #ccc', borderRadius: '8px', marginBottom: '20px' },
-  inputGroup: { display: 'flex', gap: '8px', marginTop: '10px' },
-  input: { flex: 2, padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  select: { flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  btnSubmit: { padding: '8px 16px', background: '#007bff', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' },
-  btnCancel: { padding: '8px 12px', background: '#6c757d', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' },
-  list: { padding: '15px', border: '1px solid #ccc', borderRadius: '8px' },
-  listItem: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid #eee' },
-  badge: { fontSize: '0.8em', background: '#e0e0e0', padding: '2px 6px', borderRadius: '4px', marginLeft: '8px' },
-  btnEdit: { marginRight: '6px', background: '#ffc107', border: 'none', padding: '4px 8px', borderRadius: '4px', cursor: 'pointer' },
-  btnDelete: { background: '#dc3545', color: '#fff', border: 'none', padding: '4px 8px', borderRadius: '4px', cursor: 'pointer' },
+  container: {
+    maxWidth: "500px",
+    margin: "20px auto",
+    fontFamily: "sans-serif",
+  },
+  form: {
+    padding: "15px",
+    border: "1px solid #ccc",
+    borderRadius: "8px",
+    marginBottom: "20px",
+  },
+  inputGroup: { display: "flex", gap: "8px", marginTop: "10px" },
+  input: {
+    flex: 2,
+    padding: "8px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+  },
+  select: {
+    flex: 1,
+    padding: "8px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+  },
+  btnSubmit: {
+    padding: "8px 16px",
+    background: "#007bff",
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  btnCancel: {
+    padding: "8px 12px",
+    background: "#6c757d",
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  list: { padding: "15px", border: "1px solid #ccc", borderRadius: "8px" },
+  listItem: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "10px 0",
+    borderBottom: "1px solid #eee",
+  },
+  badge: {
+    fontSize: "0.8em",
+    background: "#e0e0e0",
+    padding: "2px 6px",
+    borderRadius: "4px",
+    marginLeft: "8px",
+  },
+  btnEdit: {
+    marginRight: "6px",
+    background: "#ffc107",
+    border: "none",
+    padding: "4px 8px",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  btnDelete: {
+    background: "#dc3545",
+    color: "#fff",
+    border: "none",
+    padding: "4px 8px",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
 };
-
 ```
 
 ### Key Operations Breakdown
@@ -180,18 +242,18 @@ Here is a complete, refactored implementation that connects the CRUD operations 
 
 You can use standard JavaScript `fetch` or install **Axios** (`npm install axios`). Below is the complete component structured with clean, modern `async/await` handling, loading indicators, and error handling.
 
-```jsx
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+```js
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 
 // Demo REST API endpoint
-const API_URL = 'https://jsonplaceholder.typicode.com/todos';
+const API_URL = "https://jsonplaceholder.typicode.com/todos";
 
 export default function ApiCrudApp() {
   const [items, setItems] = useState([]);
-  const [formData, setFormData] = useState({ title: '' });
+  const [formData, setFormData] = useState({ title: "" });
   const [editingId, setEditingId] = useState(null);
-  
+
   // UI States for Async Operations
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -218,7 +280,7 @@ export default function ApiCrudApp() {
       setItems(data);
       */
     } catch (err) {
-      setError(err.message || 'Something went wrong while fetching');
+      setError(err.message || "Something went wrong while fetching");
     } finally {
       setLoading(false);
     }
@@ -257,7 +319,9 @@ export default function ApiCrudApp() {
         const updatedItem = await res.json();
         */
 
-        setItems(items.map(item => (item.id === editingId ? response.data : item)));
+        setItems(
+          items.map((item) => (item.id === editingId ? response.data : item)),
+        );
         setEditingId(null);
       } else {
         // --- CREATE (POST Request) ---
@@ -280,9 +344,9 @@ export default function ApiCrudApp() {
         setItems([response.data, ...items]);
       }
 
-      setFormData({ title: '' });
+      setFormData({ title: "" });
     } catch (err) {
-      setError(err.message || 'Failed to save item');
+      setError(err.message || "Failed to save item");
     } finally {
       setLoading(false);
     }
@@ -305,14 +369,14 @@ export default function ApiCrudApp() {
       */
 
       // Remove from UI after successful API call
-      setItems(items.filter(item => item.id !== id));
-      
+      setItems(items.filter((item) => item.id !== id));
+
       if (editingId === id) {
         setEditingId(null);
-        setFormData({ title: '' });
+        setFormData({ title: "" });
       }
     } catch (err) {
-      setError(err.message || 'Failed to delete item');
+      setError(err.message || "Failed to delete item");
     } finally {
       setLoading(false);
     }
@@ -325,7 +389,7 @@ export default function ApiCrudApp() {
 
   const handleCancel = () => {
     setEditingId(null);
-    setFormData({ title: '' });
+    setFormData({ title: "" });
   };
 
   return (
@@ -338,7 +402,7 @@ export default function ApiCrudApp() {
 
       {/* FORM */}
       <form onSubmit={handleSubmit} style={styles.form}>
-        <h3>{editingId ? 'Edit Item' : 'Add New Item'}</h3>
+        <h3>{editingId ? "Edit Item" : "Add New Item"}</h3>
         <div style={styles.inputGroup}>
           <input
             type="text"
@@ -351,10 +415,14 @@ export default function ApiCrudApp() {
             required
           />
           <button type="submit" style={styles.btnSubmit} disabled={loading}>
-            {editingId ? 'Update' : 'Add'}
+            {editingId ? "Update" : "Add"}
           </button>
           {editingId && (
-            <button type="button" onClick={handleCancel} style={styles.btnCancel}>
+            <button
+              type="button"
+              onClick={handleCancel}
+              style={styles.btnCancel}
+            >
               Cancel
             </button>
           )}
@@ -364,7 +432,7 @@ export default function ApiCrudApp() {
       {/* LIST */}
       <div style={styles.list}>
         <h3>Items from API ({items.length})</h3>
-        <ul style={{ listStyle: 'none', padding: 0 }}>
+        <ul style={{ listStyle: "none", padding: 0 }}>
           {items.map((item) => (
             <li key={item.id} style={styles.listItem}>
               <span>{item.title}</span>
@@ -393,20 +461,73 @@ export default function ApiCrudApp() {
 }
 
 const styles = {
-  container: { maxWidth: '500px', margin: '20px auto', fontFamily: 'sans-serif' },
-  form: { padding: '15px', border: '1px solid #ccc', borderRadius: '8px', marginBottom: '20px' },
-  inputGroup: { display: 'flex', gap: '8px', marginTop: '10px' },
-  input: { flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  btnSubmit: { padding: '8px 16px', background: '#007bff', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' },
-  btnCancel: { padding: '8px 12px', background: '#6c757d', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' },
-  list: { padding: '15px', border: '1px solid #ccc', borderRadius: '8px' },
-  listItem: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid #eee' },
-  btnEdit: { marginRight: '6px', background: '#ffc107', border: 'none', padding: '4px 8px', borderRadius: '4px', cursor: 'pointer' },
-  btnDelete: { background: '#dc3545', color: '#fff', border: 'none', padding: '4px 8px', borderRadius: '4px', cursor: 'pointer' },
-  error: { padding: '10px', background: '#f8d7da', color: '#721c24', borderRadius: '4px', marginBottom: '15px' },
-  loading: { color: '#007bff', fontWeight: 'bold' }
+  container: {
+    maxWidth: "500px",
+    margin: "20px auto",
+    fontFamily: "sans-serif",
+  },
+  form: {
+    padding: "15px",
+    border: "1px solid #ccc",
+    borderRadius: "8px",
+    marginBottom: "20px",
+  },
+  inputGroup: { display: "flex", gap: "8px", marginTop: "10px" },
+  input: {
+    flex: 1,
+    padding: "8px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+  },
+  btnSubmit: {
+    padding: "8px 16px",
+    background: "#007bff",
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  btnCancel: {
+    padding: "8px 12px",
+    background: "#6c757d",
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  list: { padding: "15px", border: "1px solid #ccc", borderRadius: "8px" },
+  listItem: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "10px 0",
+    borderBottom: "1px solid #eee",
+  },
+  btnEdit: {
+    marginRight: "6px",
+    background: "#ffc107",
+    border: "none",
+    padding: "4px 8px",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  btnDelete: {
+    background: "#dc3545",
+    color: "#fff",
+    border: "none",
+    padding: "4px 8px",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  error: {
+    padding: "10px",
+    background: "#f8d7da",
+    color: "#721c24",
+    borderRadius: "4px",
+    marginBottom: "15px",
+  },
+  loading: { color: "#007bff", fontWeight: "bold" },
 };
-
 ```
 
 ---
@@ -430,24 +551,24 @@ Here is an upgraded, ready-to-use version of the REST API CRUD component featuri
 
 ### Complete Component with Search & Pagination
 
-```jsx
-import React, { useState, useEffect, useCallback } from 'react';
-import axios from 'axios';
+```js
+import React, { useState, useEffect, useCallback } from "react";
+import axios from "axios";
 
-const API_URL = 'https://jsonplaceholder.typicode.com/todos';
+const API_URL = "https://jsonplaceholder.typicode.com/todos";
 
 export default function SearchPaginatedCrudApp() {
   const [items, setItems] = useState([]);
-  
+
   // Search & Pagination States
-  const [searchQuery, setSearchQuery] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [limit, setLimit] = useState(5);
   const [totalCount, setTotalCount] = useState(0);
 
   // Form & UI States
-  const [formData, setFormData] = useState({ title: '' });
+  const [formData, setFormData] = useState({ title: "" });
   const [editingId, setEditingId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -482,15 +603,15 @@ export default function SearchPaginatedCrudApp() {
       setItems(response.data);
 
       // JSONPlaceholder sends total matching records in the 'x-total-count' header
-      const totalHeader = response.headers['x-total-count'];
+      const totalHeader = response.headers["x-total-count"];
       if (totalHeader) {
         setTotalCount(parseInt(totalHeader, 10));
       } else {
         // Fallback estimate if API doesn't provide header
-        setTotalCount(200); 
+        setTotalCount(200);
       }
     } catch (err) {
-      setError(err.message || 'Error loading records');
+      setError(err.message || "Error loading records");
     } finally {
       setLoading(false);
     }
@@ -508,16 +629,22 @@ export default function SearchPaginatedCrudApp() {
     setLoading(true);
     try {
       if (editingId) {
-        const res = await axios.put(`${API_URL}/${editingId}`, { title: formData.title, completed: false });
+        const res = await axios.put(`${API_URL}/${editingId}`, {
+          title: formData.title,
+          completed: false,
+        });
         setItems(items.map((i) => (i.id === editingId ? res.data : i)));
         setEditingId(null);
       } else {
-        const res = await axios.post(API_URL, { title: formData.title, completed: false });
+        const res = await axios.post(API_URL, {
+          title: formData.title,
+          completed: false,
+        });
         setItems([res.data, ...items.slice(0, limit - 1)]);
       }
-      setFormData({ title: '' });
+      setFormData({ title: "" });
     } catch (err) {
-      setError('Operation failed');
+      setError("Operation failed");
     } finally {
       setLoading(false);
     }
@@ -529,7 +656,7 @@ export default function SearchPaginatedCrudApp() {
       await axios.delete(`${API_URL}/${id}`);
       setItems(items.filter((item) => item.id !== id));
     } catch (err) {
-      setError('Failed to delete item');
+      setError("Failed to delete item");
     } finally {
       setLoading(false);
     }
@@ -577,14 +704,14 @@ export default function SearchPaginatedCrudApp() {
             required
           />
           <button type="submit" style={styles.btnSubmit} disabled={loading}>
-            {editingId ? 'Update' : 'Add'}
+            {editingId ? "Update" : "Add"}
           </button>
           {editingId && (
             <button
               type="button"
               onClick={() => {
                 setEditingId(null);
-                setFormData({ title: '' });
+                setFormData({ title: "" });
               }}
               style={styles.btnCancel}
             >
@@ -603,7 +730,7 @@ export default function SearchPaginatedCrudApp() {
         ) : items.length === 0 ? (
           <p>No results found for "{debouncedQuery}"</p>
         ) : (
-          <ul style={{ listStyle: 'none', padding: 0 }}>
+          <ul style={{ listStyle: "none", padding: 0 }}>
             {items.map((item) => (
               <li key={item.id} style={styles.listItem}>
                 <span>{item.title}</span>
@@ -617,7 +744,10 @@ export default function SearchPaginatedCrudApp() {
                   >
                     Edit
                   </button>
-                  <button onClick={() => handleDelete(item.id)} style={styles.btnDelete}>
+                  <button
+                    onClick={() => handleDelete(item.id)}
+                    style={styles.btnDelete}
+                  >
                     Delete
                   </button>
                 </div>
@@ -642,7 +772,9 @@ export default function SearchPaginatedCrudApp() {
         </span>
 
         <button
-          onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+          onClick={() =>
+            setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+          }
           disabled={currentPage === totalPages || loading}
           style={styles.pageBtn}
         >
@@ -654,25 +786,92 @@ export default function SearchPaginatedCrudApp() {
 }
 
 const styles = {
-  container: { maxWidth: '550px', margin: '20px auto', fontFamily: 'sans-serif' },
-  filterBar: { display: 'flex', gap: '10px', marginBottom: '15px' },
-  searchInput: { flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  select: { padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  form: { padding: '15px', border: '1px solid #ccc', borderRadius: '8px', marginBottom: '15px' },
-  inputGroup: { display: 'flex', gap: '8px' },
-  input: { flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  btnSubmit: { padding: '8px 16px', background: '#007bff', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' },
-  btnCancel: { padding: '8px 12px', background: '#6c757d', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' },
-  list: { padding: '15px', border: '1px solid #ccc', borderRadius: '8px', minHeight: '200px' },
-  listItem: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid #eee' },
-  btnEdit: { marginRight: '6px', background: '#ffc107', border: 'none', padding: '4px 8px', borderRadius: '4px', cursor: 'pointer' },
-  btnDelete: { background: '#dc3545', color: '#fff', border: 'none', padding: '4px 8px', borderRadius: '4px', cursor: 'pointer' },
-  pagination: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '15px' },
-  pageBtn: { padding: '6px 12px', borderRadius: '4px', border: '1px solid #ccc', cursor: 'pointer' },
-  loading: { color: '#007bff', textAlign: 'center' },
-  error: { color: '#dc3545', margin: '10px 0' },
+  container: {
+    maxWidth: "550px",
+    margin: "20px auto",
+    fontFamily: "sans-serif",
+  },
+  filterBar: { display: "flex", gap: "10px", marginBottom: "15px" },
+  searchInput: {
+    flex: 1,
+    padding: "8px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+  },
+  select: { padding: "8px", borderRadius: "4px", border: "1px solid #ccc" },
+  form: {
+    padding: "15px",
+    border: "1px solid #ccc",
+    borderRadius: "8px",
+    marginBottom: "15px",
+  },
+  inputGroup: { display: "flex", gap: "8px" },
+  input: {
+    flex: 1,
+    padding: "8px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+  },
+  btnSubmit: {
+    padding: "8px 16px",
+    background: "#007bff",
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  btnCancel: {
+    padding: "8px 12px",
+    background: "#6c757d",
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  list: {
+    padding: "15px",
+    border: "1px solid #ccc",
+    borderRadius: "8px",
+    minHeight: "200px",
+  },
+  listItem: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "10px 0",
+    borderBottom: "1px solid #eee",
+  },
+  btnEdit: {
+    marginRight: "6px",
+    background: "#ffc107",
+    border: "none",
+    padding: "4px 8px",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  btnDelete: {
+    background: "#dc3545",
+    color: "#fff",
+    border: "none",
+    padding: "4px 8px",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  pagination: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: "15px",
+  },
+  pageBtn: {
+    padding: "6px 12px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+    cursor: "pointer",
+  },
+  loading: { color: "#007bff", textAlign: "center" },
+  error: { color: "#dc3545", margin: "10px 0" },
 };
-
 ```
 
 ---
@@ -693,25 +892,25 @@ In **React Router v6 / v7**, you manage this using the `useSearchParams` hook.
 
 Instead of creating separate `useState` hooks for `searchQuery` and `currentPage`, the URL itself becomes your primary source of truth.
 
-```jsx
-import React, { useEffect, useState, useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import axios from 'axios';
+```js
+import React, { useEffect, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
+import axios from "axios";
 
-const API_URL = 'https://jsonplaceholder.typicode.com/todos';
+const API_URL = "https://jsonplaceholder.typicode.com/todos";
 
 export default function UrlSyncedCrudApp() {
   // 1. React Router Hook for URL query string management
   const [searchParams, setSearchParams] = useSearchParams();
 
   // 2. Read values directly from URL (with fallbacks)
-  const queryParam = searchParams.get('q') || '';
-  const pageParam = parseInt(searchParams.get('page') || '1', 10);
-  const limitParam = parseInt(searchParams.get('limit') || '5', 10);
+  const queryParam = searchParams.get("q") || "";
+  const pageParam = parseInt(searchParams.get("page") || "1", 10);
+  const limitParam = parseInt(searchParams.get("limit") || "5", 10);
 
   // Local state for the text input (to support smooth typing & debouncing)
   const [searchInput, setSearchInput] = useState(queryParam);
-  
+
   // Data & API state
   const [items, setItems] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -732,11 +931,11 @@ export default function UrlSyncedCrudApp() {
         setSearchParams((prevParams) => {
           const newParams = new URLSearchParams(prevParams);
           if (searchInput.trim()) {
-            newParams.set('q', searchInput.trim());
+            newParams.set("q", searchInput.trim());
           } else {
-            newParams.delete('q'); // Clean URL when search is empty
+            newParams.delete("q"); // Clean URL when search is empty
           }
-          newParams.set('page', '1'); // Reset to page 1 on new search
+          newParams.set("page", "1"); // Reset to page 1 on new search
           return newParams;
         });
       }
@@ -761,10 +960,10 @@ export default function UrlSyncedCrudApp() {
 
       setItems(response.data);
 
-      const totalHeader = response.headers['x-total-count'];
+      const totalHeader = response.headers["x-total-count"];
       setTotalCount(totalHeader ? parseInt(totalHeader, 10) : 200);
     } catch (err) {
-      console.error('API Error:', err);
+      console.error("API Error:", err);
     } finally {
       setLoading(false);
     }
@@ -780,7 +979,7 @@ export default function UrlSyncedCrudApp() {
   const handlePageChange = (newPage) => {
     setSearchParams((prevParams) => {
       const newParams = new URLSearchParams(prevParams);
-      newParams.set('page', newPage.toString());
+      newParams.set("page", newPage.toString());
       return newParams;
     });
   };
@@ -788,8 +987,8 @@ export default function UrlSyncedCrudApp() {
   const handleLimitChange = (newLimit) => {
     setSearchParams((prevParams) => {
       const newParams = new URLSearchParams(prevParams);
-      newParams.set('limit', newLimit.toString());
-      newParams.set('page', '1'); // Reset to page 1 on limit change
+      newParams.set("limit", newLimit.toString());
+      newParams.set("page", "1"); // Reset to page 1 on limit change
       return newParams;
     });
   };
@@ -799,7 +998,9 @@ export default function UrlSyncedCrudApp() {
   return (
     <div style={styles.container}>
       <h2>URL Synced CRUD App</h2>
-      <p style={styles.subtext}>Try refreshing or sharing the URL after searching or changing pages!</p>
+      <p style={styles.subtext}>
+        Try refreshing or sharing the URL after searching or changing pages!
+      </p>
 
       {/* SEARCH & LIMIT CONTROLS */}
       <div style={styles.filterBar}>
@@ -828,7 +1029,7 @@ export default function UrlSyncedCrudApp() {
         ) : items.length === 0 ? (
           <p>No results found for "{queryParam}"</p>
         ) : (
-          <ul style={{ listStyle: 'none', padding: 0 }}>
+          <ul style={{ listStyle: "none", padding: 0 }}>
             {items.map((item) => (
               <li key={item.id} style={styles.listItem}>
                 <span>{item.title}</span>
@@ -865,17 +1066,45 @@ export default function UrlSyncedCrudApp() {
 }
 
 const styles = {
-  container: { maxWidth: '550px', margin: '20px auto', fontFamily: 'sans-serif' },
-  subtext: { color: '#666', fontSize: '0.9em', marginTop: '-10px', marginBottom: '15px' },
-  filterBar: { display: 'flex', gap: '10px', marginBottom: '15px' },
-  searchInput: { flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  select: { padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  list: { padding: '15px', border: '1px solid #ccc', borderRadius: '8px', minHeight: '180px' },
-  listItem: { padding: '8px 0', borderBottom: '1px solid #eee' },
-  pagination: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '15px' },
-  pageBtn: { padding: '6px 12px', borderRadius: '4px', border: '1px solid #ccc', cursor: 'pointer' },
+  container: {
+    maxWidth: "550px",
+    margin: "20px auto",
+    fontFamily: "sans-serif",
+  },
+  subtext: {
+    color: "#666",
+    fontSize: "0.9em",
+    marginTop: "-10px",
+    marginBottom: "15px",
+  },
+  filterBar: { display: "flex", gap: "10px", marginBottom: "15px" },
+  searchInput: {
+    flex: 1,
+    padding: "8px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+  },
+  select: { padding: "8px", borderRadius: "4px", border: "1px solid #ccc" },
+  list: {
+    padding: "15px",
+    border: "1px solid #ccc",
+    borderRadius: "8px",
+    minHeight: "180px",
+  },
+  listItem: { padding: "8px 0", borderBottom: "1px solid #eee" },
+  pagination: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: "15px",
+  },
+  pageBtn: {
+    padding: "6px 12px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+    cursor: "pointer",
+  },
 };
-
 ```
 
 ---
@@ -893,46 +1122,46 @@ Here is a sharp, senior-level code review of your **`1.md`** React CRUD progress
 
 ### **1. Subtle Bugs & Production Gotchas in `1.md`**
 
-* **Missing `AbortController` in `fetchItems` (Race Condition):**
-In both `SearchPaginatedCrudApp` and `UrlSyncedCrudApp`, typing quickly or clicking **Next** twice rapidly can cause an older, slower request (`?q=re` or `page=1`) to resolve *after* a newer one (`?q=react` or `page=2`) and overwrite the list with stale data. Create an `AbortController` inside `useEffect`, pass `signal: controller.signal` into `axios.get`, and call `controller.abort()` in the cleanup.
-* **No `NaN` / Bounds Guard on URL Query Params (`UrlSyncedCrudApp`):**
-`parseInt(searchParams.get('page') || '1', 10)` returns `NaN` if a user manually edits the URL to `?page=abc` or `-5` if they type `?page=-5`. Guard it defensively:
+- **Missing `AbortController` in `fetchItems` (Race Condition):**
+  In both `SearchPaginatedCrudApp` and `UrlSyncedCrudApp`, typing quickly or clicking **Next** twice rapidly can cause an older, slower request (`?q=re` or `page=1`) to resolve _after_ a newer one (`?q=react` or `page=2`) and overwrite the list with stale data. Create an `AbortController` inside `useEffect`, pass `signal: controller.signal` into `axios.get`, and call `controller.abort()` in the cleanup.
+- **No `NaN` / Bounds Guard on URL Query Params (`UrlSyncedCrudApp`):**
+  `parseInt(searchParams.get('page') || '1', 10)` returns `NaN` if a user manually edits the URL to `?page=abc` or `-5` if they type `?page=-5`. Guard it defensively:
 
 ```javascript
-const rawPage = Number(searchParams.get('page'));
+const rawPage = Number(searchParams.get("page"));
 const pageParam = Number.isInteger(rawPage) && rawPage > 0 ? rawPage : 1;
-
 ```
 
-* **Unnecessary Browser History Pollution on Search (`useSearchParams`):**
-Calling `setSearchParams(...)` with default options pushes a new entry onto the browser history stack. For pagination (`page=2`), `push` is usually good; for debounced typing (`q=re`, `q=rea`, `q=react`), consider passing `{ replace: true }` so hitting the **Back** button doesn't force the user to step back through every partial search string.
-* **Stale Closure Risk with `setItems([...items, newItem])`:**
-In `SimpleCrudApp` and `ApiCrudApp`, using `setItems(items.map(...))` or `setItems([res.data, ...items])` works for single sequential clicks, **but** can drop updates if multiple state updates batch rapidly. Prefer the functional updater form: `setItems((prev) => [res.data, ...prev])`.
-* **Duplicate `id` Risk with `Date.now()` in `SimpleCrudApp`:**
-If two items are created within the same millisecond (e.g., in an automated test or paste handler), `Date.now()` produces duplicate React `key`s. Prefer `crypto.randomUUID()` for client-generated IDs.
-* **Global `loading` Lock on CRUD Mutations (`ApiCrudApp`):**
-Sharing a single `loading` boolean for initial fetch, creating, editing, and deleting disables the entire UI—including the form input and unrelated delete buttons—whenever any single row is edited. In production, track granular states (e.g., `isFetching`, `isSubmitting`, and `deletingId`).
-* **JSONPlaceholder `PUT` / `DELETE` & `x-total-count` Caveats:**
-* JSONPlaceholder returns `200` on `PUT` for IDs `1–200`, **but** newly created items (which it fakes as `id: 201`) aren't persisted on the server—editing or deleting a newly created item on JSONPlaceholder can return `500` or fail silently.
-* When sending `params: { _page, _limit }`, remember that `axios.get` doesn't send `x-total-count` unless the server explicitly exposes it via CORS (`Access-Control-Expose-Headers: x-total-count`).
+- **Unnecessary Browser History Pollution on Search (`useSearchParams`):**
+  Calling `setSearchParams(...)` with default options pushes a new entry onto the browser history stack. For pagination (`page=2`), `push` is usually good; for debounced typing (`q=re`, `q=rea`, `q=react`), consider passing `{ replace: true }` so hitting the **Back** button doesn't force the user to step back through every partial search string.
+- **Stale Closure Risk with `setItems([...items, newItem])`:**
+  In `SimpleCrudApp` and `ApiCrudApp`, using `setItems(items.map(...))` or `setItems([res.data, ...items])` works for single sequential clicks, **but** can drop updates if multiple state updates batch rapidly. Prefer the functional updater form: `setItems((prev) => [res.data, ...prev])`.
+- **Duplicate `id` Risk with `Date.now()` in `SimpleCrudApp`:**
+  If two items are created within the same millisecond (e.g., in an automated test or paste handler), `Date.now()` produces duplicate React `key`s. Prefer `crypto.randomUUID()` for client-generated IDs.
+- **Global `loading` Lock on CRUD Mutations (`ApiCrudApp`):**
+  Sharing a single `loading` boolean for initial fetch, creating, editing, and deleting disables the entire UI—including the form input and unrelated delete buttons—whenever any single row is edited. In production, track granular states (e.g., `isFetching`, `isSubmitting`, and `deletingId`).
+- **JSONPlaceholder `PUT` / `DELETE` & `x-total-count` Caveats:**
+- JSONPlaceholder returns `200` on `PUT` for IDs `1–200`, **but** newly created items (which it fakes as `id: 201`) aren't persisted on the server—editing or deleting a newly created item on JSONPlaceholder can return `500` or fail silently.
+- When sending `params: { _page, _limit }`, remember that `axios.get` doesn't send `x-total-count` unless the server explicitly exposes it via CORS (`Access-Control-Expose-Headers: x-total-count`).
 
 ---
 
 ### **2. High-Signal Interview Questions Drawn from `1.md`**
 
-* **Q1. In `UrlSyncedCrudApp`, why did you still keep a local `searchInput` state alongside `useSearchParams` instead of binding `<input value={queryParam} />` directly?**
-* *Answer:* Binding the input directly to the URL would push a history update and trigger a fetch (or fight the `400ms` debounce) on every single keystroke. Keeping a controlled `searchInput` state gives instant typing feedback while the debounce syncs the settled value to the URL.
+- **Q1. In `UrlSyncedCrudApp`, why did you still keep a local `searchInput` state alongside `useSearchParams` instead of binding `<input value={queryParam} />` directly?**
+- _Answer:_ Binding the input directly to the URL would push a history update and trigger a fetch (or fight the `400ms` debounce) on every single keystroke. Keeping a controlled `searchInput` state gives instant typing feedback while the debounce syncs the settled value to the URL.
 
-* **Q2. Look at the `useEffect` in `UrlSyncedCrudApp` that syncs `searchInput` with `queryParam` on Back/Forward navigation. What happens if the user types fast, navigates Back before `400ms`, and the old timer fires?**
-* *Answer:* The cleanup function `return () => clearTimeout(timer)` cancels the pending timer as soon as `queryParam` changes on Back navigation, preventing the stale search string from overwriting the URL the user just navigated back to.
+- **Q2. Look at the `useEffect` in `UrlSyncedCrudApp` that syncs `searchInput` with `queryParam` on Back/Forward navigation. What happens if the user types fast, navigates Back before `400ms`, and the old timer fires?**
+- _Answer:_ The cleanup function `return () => clearTimeout(timer)` cancels the pending timer as soon as `queryParam` changes on Back navigation, preventing the stale search string from overwriting the URL the user just navigated back to.
 
-* **Q3. In `ApiCrudApp`, why is `editingId !== null` safer than `if (editingId)`?**
-* *Answer:* If an item ever has a numeric ID of `0`, `if (editingId)` evaluates to `false` (treating `0` as falsy) and accidentally creates a duplicate item instead of updating record `0`.
+- **Q3. In `ApiCrudApp`, why is `editingId !== null` safer than `if (editingId)`?**
+- _Answer:_ If an item ever has a numeric ID of `0`, `if (editingId)` evaluates to `false` (treating `0` as falsy) and accidentally creates a duplicate item instead of updating record `0`.
 
-* **Q4. When should you use `PUT` vs. `PATCH` in your `handleSubmit` update logic?**
-* *Answer:* **`PUT`** replaces the entire resource representation (if you omit a field like `completed` or `category`, the server may reset or clear it). **`PATCH`** sends only the changed fields, making it safer and smaller for partial updates like renaming a todo title.
+- **Q4. When should you use `PUT` vs. `PATCH` in your `handleSubmit` update logic?**
+- _Answer:_ **`PUT`** replaces the entire resource representation (if you omit a field like `completed` or `category`, the server may reset or clear it). **`PATCH`** sends only the changed fields, making it safer and smaller for partial updates like renaming a todo title.
 
 ---
+
 Here is the refactored **`UrlSyncedCrudApp`** with all four production upgrades applied:
 
 1. **`AbortController` cancellation** inside `useEffect` (passing `signal` into `axios.get` and ignoring `CanceledError`/`AbortError` so superseded search/page requests can never overwrite newer results).
@@ -940,12 +1169,12 @@ Here is the refactored **`UrlSyncedCrudApp`** with all four production upgrades 
 3. **`{ replace: true }` for debounced search typing** so the Back button doesn't force users to step through partial queries, while keeping default `push` behavior for deliberate pagination clicks.
 4. **Functional `setState` updaters** everywhere state depends on a previous value.
 
-```jsx
-import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import axios from 'axios';
+```js
+import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import axios from "axios";
 
-const API_URL = 'https://jsonplaceholder.typicode.com/todos';
+const API_URL = "https://jsonplaceholder.typicode.com/todos";
 const ALLOWED_LIMITS = [5, 10, 20];
 const DEFAULT_LIMIT = 5;
 
@@ -963,9 +1192,9 @@ export default function UrlSyncedCrudApp() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // 1. Read & validate URL params defensively (guards against ?page=abc or ?limit=9999)
-  const queryParam = searchParams.get('q') || '';
-  const pageParam = parsePositiveInt(searchParams.get('page'), 1);
-  const limitParam = parseLimit(searchParams.get('limit'));
+  const queryParam = searchParams.get("q") || "";
+  const pageParam = parsePositiveInt(searchParams.get("page"), 1);
+  const limitParam = parseLimit(searchParams.get("limit"));
 
   const [searchInput, setSearchInput] = useState(queryParam);
   const [items, setItems] = useState([]);
@@ -987,14 +1216,14 @@ export default function UrlSyncedCrudApp() {
           (prevParams) => {
             const nextParams = new URLSearchParams(prevParams);
             if (trimmed) {
-              nextParams.set('q', trimmed);
+              nextParams.set("q", trimmed);
             } else {
-              nextParams.delete('q');
+              nextParams.delete("q");
             }
-            nextParams.set('page', '1');
+            nextParams.set("page", "1");
             return nextParams;
           },
-          { replace: true } // Prevents history pollution from partial search terms
+          { replace: true }, // Prevents history pollution from partial search terms
         );
       }
     }, 400);
@@ -1022,15 +1251,21 @@ export default function UrlSyncedCrudApp() {
 
         setItems(response.data);
 
-        const totalHeader = response.headers['x-total-count'];
+        const totalHeader = response.headers["x-total-count"];
         const parsedTotal = parseInt(totalHeader, 10);
-        setTotalCount(Number.isFinite(parsedTotal) && parsedTotal >= 0 ? parsedTotal : 200);
+        setTotalCount(
+          Number.isFinite(parsedTotal) && parsedTotal >= 0 ? parsedTotal : 200,
+        );
       } catch (err) {
         // Ignore intentional cancellations from unmount or rapid param changes
-        if (axios.isCancel(err) || err.name === 'CanceledError' || err.name === 'AbortError') {
+        if (
+          axios.isCancel(err) ||
+          err.name === "CanceledError" ||
+          err.name === "AbortError"
+        ) {
           return;
         }
-        setError(err.message || 'Failed to load items');
+        setError(err.message || "Failed to load items");
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);
@@ -1052,7 +1287,7 @@ export default function UrlSyncedCrudApp() {
     const clampedPage = Math.min(Math.max(1, newPage), totalPages);
     setSearchParams((prevParams) => {
       const nextParams = new URLSearchParams(prevParams);
-      nextParams.set('page', String(clampedPage));
+      nextParams.set("page", String(clampedPage));
       return nextParams;
     });
   };
@@ -1061,8 +1296,8 @@ export default function UrlSyncedCrudApp() {
     const validLimit = parseLimit(newLimit);
     setSearchParams((prevParams) => {
       const nextParams = new URLSearchParams(prevParams);
-      nextParams.set('limit', String(validLimit));
-      nextParams.set('page', '1');
+      nextParams.set("limit", String(validLimit));
+      nextParams.set("page", "1");
       return nextParams;
     });
   };
@@ -1071,8 +1306,8 @@ export default function UrlSyncedCrudApp() {
     <div style={styles.container}>
       <h2>URL Synced CRUD App</h2>
       <p style={styles.subtext}>
-        Try editing the URL (e.g., <code>?page=abc</code> or <code>?q=react&amp;page=2</code>)
-        or using browser Back/Forward.
+        Try editing the URL (e.g., <code>?page=abc</code> or{" "}
+        <code>?q=react&amp;page=2</code>) or using browser Back/Forward.
       </p>
 
       {/* SEARCH & LIMIT CONTROLS */}
@@ -1104,9 +1339,9 @@ export default function UrlSyncedCrudApp() {
         {loading ? (
           <p>Loading data for page {pageParam}...</p>
         ) : items.length === 0 ? (
-          <p>No results found{queryParam ? ` for "${queryParam}"` : ''}.</p>
+          <p>No results found{queryParam ? ` for "${queryParam}"` : ""}.</p>
         ) : (
-          <ul style={{ listStyle: 'none', padding: 0 }}>
+          <ul style={{ listStyle: "none", padding: 0 }}>
             {items.map((item) => (
               <li key={item.id} style={styles.listItem}>
                 <span>{item.title}</span>
@@ -1143,45 +1378,73 @@ export default function UrlSyncedCrudApp() {
 }
 
 const styles = {
-  container: { maxWidth: '550px', margin: '20px auto', fontFamily: 'sans-serif' },
-  subtext: { color: '#666', fontSize: '0.9em', marginTop: '-10px', marginBottom: '15px' },
-  filterBar: { display: 'flex', gap: '10px', marginBottom: '15px' },
-  searchInput: { flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  select: { padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  list: { padding: '15px', border: '1px solid #ccc', borderRadius: '8px', minHeight: '180px' },
-  listItem: { padding: '8px 0', borderBottom: '1px solid #eee' },
-  pagination: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '15px' },
-  pageBtn: { padding: '6px 12px', borderRadius: '4px', border: '1px solid #ccc', cursor: 'pointer' },
-  error: { color: '#dc3545', margin: '10px 0' },
+  container: {
+    maxWidth: "550px",
+    margin: "20px auto",
+    fontFamily: "sans-serif",
+  },
+  subtext: {
+    color: "#666",
+    fontSize: "0.9em",
+    marginTop: "-10px",
+    marginBottom: "15px",
+  },
+  filterBar: { display: "flex", gap: "10px", marginBottom: "15px" },
+  searchInput: {
+    flex: 1,
+    padding: "8px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+  },
+  select: { padding: "8px", borderRadius: "4px", border: "1px solid #ccc" },
+  list: {
+    padding: "15px",
+    border: "1px solid #ccc",
+    borderRadius: "8px",
+    minHeight: "180px",
+  },
+  listItem: { padding: "8px 0", borderBottom: "1px solid #eee" },
+  pagination: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: "15px",
+  },
+  pageBtn: {
+    padding: "6px 12px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+    cursor: "pointer",
+  },
+  error: { color: "#dc3545", margin: "10px 0" },
 };
-
 ```
 
 ### Summary of Improvements
 
-* **Safe URL parsing (`parsePositiveInt` / `parseLimit`):** Invalid strings (`?page=abc`), negatives (`?page=-3`), or arbitrary limits (`?limit=50000`) fall back safely to `1` and `5`.
-* **Race-safe `AbortController`:** Rapid typing or page clicks cancel the previous Axios request immediately via `signal`, and `finally` skips clearing `loading` if that request was already aborted.
-* **Clean browser history:** Debounced search updates pass `{ replace: true }`, while `handlePageChange` and `handleLimitChange` push onto history so Back/Forward works naturally across pages.
-* **Functional updaters & `clampedPage`:** `setSearchParams((prevParams) => ...)` always builds from the latest params snapshot, and `handlePageChange` clamps values into `[1, totalPages]`.
+- **Safe URL parsing (`parsePositiveInt` / `parseLimit`):** Invalid strings (`?page=abc`), negatives (`?page=-3`), or arbitrary limits (`?limit=50000`) fall back safely to `1` and `5`.
+- **Race-safe `AbortController`:** Rapid typing or page clicks cancel the previous Axios request immediately via `signal`, and `finally` skips clearing `loading` if that request was already aborted.
+- **Clean browser history:** Debounced search updates pass `{ replace: true }`, while `handlePageChange` and `handleLimitChange` push onto history so Back/Forward works naturally across pages.
+- **Functional updaters & `clampedPage`:** `setSearchParams((prevParams) => ...)` always builds from the latest params snapshot, and `handlePageChange` clamps values into `[1, totalPages]`.
 
 Here is the upgraded **`UrlSyncedCrudApp`** with **Create, Edit, and Delete** actions, **granular loading states** (`isFetching`, `isSubmitting`, `deletingIds`), and **optimistic UI updates with automatic rollback** on API failure.
 
 ### Key Architectural Upgrades
 
-* **Granular loading states:** Fetching the list no longer disables the form, and deleting a single row only disables that specific row's buttons (`deletingIds` tracked as a `Set`).
-* **Optimistic updates with rollback:**
-* **Create:** Inserts a temporary item immediately (with a `crypto.randomUUID()` client key and `isOptimistic: true` flag), replaces it with the server response on success, or removes it and surfaces an error on failure.
-* **Edit (`PATCH`):** Updates the row immediately while snapshotting the previous item; restores the exact previous item if the request fails.
-* **Delete:** Removes the row immediately while snapshotting its index/value; re-inserts it at its original position if the request fails.
+- **Granular loading states:** Fetching the list no longer disables the form, and deleting a single row only disables that specific row's buttons (`deletingIds` tracked as a `Set`).
+- **Optimistic updates with rollback:**
+- **Create:** Inserts a temporary item immediately (with a `crypto.randomUUID()` client key and `isOptimistic: true` flag), replaces it with the server response on success, or removes it and surfaces an error on failure.
+- **Edit (`PATCH`):** Updates the row immediately while snapshotting the previous item; restores the exact previous item if the request fails.
+- **Delete:** Removes the row immediately while snapshotting its index/value; re-inserts it at its original position if the request fails.
 
-* **Preserved URL guarantees:** Keeps `AbortController` cancellation, safe `NaN`/bounds guards on `page`/`limit`, `{ replace: true }` for debounced search typing, and functional `setState` updaters.
+- **Preserved URL guarantees:** Keeps `AbortController` cancellation, safe `NaN`/bounds guards on `page`/`limit`, `{ replace: true }` for debounced search typing, and functional `setState` updaters.
 
-```jsx
-import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import axios from 'axios';
+```js
+import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import axios from "axios";
 
-const API_URL = 'https://jsonplaceholder.typicode.com/todos';
+const API_URL = "https://jsonplaceholder.typicode.com/todos";
 const ALLOWED_LIMITS = [5, 10, 20];
 const DEFAULT_LIMIT = 5;
 
@@ -1199,9 +1462,9 @@ export default function UrlSyncedCrudApp() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Validated URL params
-  const queryParam = searchParams.get('q') || '';
-  const pageParam = parsePositiveInt(searchParams.get('page'), 1);
-  const limitParam = parseLimit(searchParams.get('limit'));
+  const queryParam = searchParams.get("q") || "";
+  const pageParam = parsePositiveInt(searchParams.get("page"), 1);
+  const limitParam = parseLimit(searchParams.get("limit"));
 
   // Search & list states
   const [searchInput, setSearchInput] = useState(queryParam);
@@ -1209,7 +1472,7 @@ export default function UrlSyncedCrudApp() {
   const [totalCount, setTotalCount] = useState(0);
 
   // Form states
-  const [formData, setFormData] = useState({ title: '' });
+  const [formData, setFormData] = useState({ title: "" });
   const [editingId, setEditingId] = useState(null);
 
   // Granular loading & error states
@@ -1232,14 +1495,14 @@ export default function UrlSyncedCrudApp() {
           (prevParams) => {
             const nextParams = new URLSearchParams(prevParams);
             if (trimmed) {
-              nextParams.set('q', trimmed);
+              nextParams.set("q", trimmed);
             } else {
-              nextParams.delete('q');
+              nextParams.delete("q");
             }
-            nextParams.set('page', '1');
+            nextParams.set("page", "1");
             return nextParams;
           },
-          { replace: true }
+          { replace: true },
         );
       }
     }, 400);
@@ -1267,20 +1530,20 @@ export default function UrlSyncedCrudApp() {
 
         setItems(response.data);
 
-        const totalHeader = response.headers['x-total-count'];
+        const totalHeader = response.headers["x-total-count"];
         const parsedTotal = parseInt(totalHeader, 10);
         setTotalCount(
-          Number.isFinite(parsedTotal) && parsedTotal >= 0 ? parsedTotal : 200
+          Number.isFinite(parsedTotal) && parsedTotal >= 0 ? parsedTotal : 200,
         );
       } catch (err) {
         if (
           axios.isCancel(err) ||
-          err.name === 'CanceledError' ||
-          err.name === 'AbortError'
+          err.name === "CanceledError" ||
+          err.name === "AbortError"
         ) {
           return;
         }
-        setError(err.message || 'Failed to load items');
+        setError(err.message || "Failed to load items");
       } finally {
         if (!controller.signal.aborted) {
           setIsFetching(false);
@@ -1302,7 +1565,7 @@ export default function UrlSyncedCrudApp() {
     const clampedPage = Math.min(Math.max(1, newPage), totalPages);
     setSearchParams((prevParams) => {
       const nextParams = new URLSearchParams(prevParams);
-      nextParams.set('page', String(clampedPage));
+      nextParams.set("page", String(clampedPage));
       return nextParams;
     });
   };
@@ -1311,8 +1574,8 @@ export default function UrlSyncedCrudApp() {
     const validLimit = parseLimit(newLimit);
     setSearchParams((prevParams) => {
       const nextParams = new URLSearchParams(prevParams);
-      nextParams.set('limit', String(validLimit));
-      nextParams.set('page', '1');
+      nextParams.set("limit", String(validLimit));
+      nextParams.set("page", "1");
       return nextParams;
     });
   };
@@ -1334,11 +1597,11 @@ export default function UrlSyncedCrudApp() {
       // Immediately reflect update in UI
       setItems((prev) =>
         prev.map((item) =>
-          item.id === targetId ? { ...item, title: trimmedTitle } : item
-        )
+          item.id === targetId ? { ...item, title: trimmedTitle } : item,
+        ),
       );
       setEditingId(null);
-      setFormData({ title: '' });
+      setFormData({ title: "" });
 
       try {
         const res = await axios.patch(`${API_URL}/${targetId}`, {
@@ -1346,19 +1609,19 @@ export default function UrlSyncedCrudApp() {
         });
         setItems((prev) =>
           prev.map((item) =>
-            item.id === targetId ? { ...item, ...res.data } : item
-          )
+            item.id === targetId ? { ...item, ...res.data } : item,
+          ),
         );
       } catch (err) {
         // Rollback to exact snapshot on failure
         if (previousItem) {
           setItems((prev) =>
-            prev.map((item) => (item.id === targetId ? previousItem : item))
+            prev.map((item) => (item.id === targetId ? previousItem : item)),
           );
         }
         setEditingId(targetId);
         setFormData({ title: trimmedTitle });
-        setError(err.message || 'Failed to update item. Reverted changes.');
+        setError(err.message || "Failed to update item. Reverted changes.");
       } finally {
         setIsSubmitting(false);
       }
@@ -1375,7 +1638,7 @@ export default function UrlSyncedCrudApp() {
       // Prepend optimistically and clear form immediately
       setItems((prev) => [optimisticItem, ...prev]);
       setTotalCount((prev) => prev + 1);
-      setFormData({ title: '' });
+      setFormData({ title: "" });
 
       try {
         const res = await axios.post(API_URL, {
@@ -1386,15 +1649,15 @@ export default function UrlSyncedCrudApp() {
         // Swap temp item with server-returned item
         setItems((prev) =>
           prev.map((item) =>
-            item.id === tempId ? { ...res.data, isOptimistic: false } : item
-          )
+            item.id === tempId ? { ...res.data, isOptimistic: false } : item,
+          ),
         );
       } catch (err) {
         // Rollback temp item and restore input so the user doesn't lose text
         setItems((prev) => prev.filter((item) => item.id !== tempId));
         setTotalCount((prev) => Math.max(0, prev - 1));
         setFormData({ title: trimmedTitle });
-        setError(err.message || 'Failed to create item. Please try again.');
+        setError(err.message || "Failed to create item. Please try again.");
       } finally {
         setIsSubmitting(false);
       }
@@ -1420,7 +1683,7 @@ export default function UrlSyncedCrudApp() {
     const wasEditing = editingId === id;
     if (wasEditing) {
       setEditingId(null);
-      setFormData({ title: '' });
+      setFormData({ title: "" });
     }
 
     // Optimistically remove item
@@ -1442,7 +1705,7 @@ export default function UrlSyncedCrudApp() {
         setEditingId(id);
         setFormData({ title: removedItem.title });
       }
-      setError(err.message || 'Failed to delete item. Restored to list.');
+      setError(err.message || "Failed to delete item. Restored to list.");
     } finally {
       setDeletingIds((prev) => {
         const next = new Set(prev);
@@ -1460,7 +1723,7 @@ export default function UrlSyncedCrudApp() {
 
   const handleCancelEdit = () => {
     setEditingId(null);
-    setFormData({ title: '' });
+    setFormData({ title: "" });
   };
 
   return (
@@ -1498,21 +1761,27 @@ export default function UrlSyncedCrudApp() {
         <div style={styles.inputGroup}>
           <input
             type="text"
-            placeholder={editingId !== null ? 'Update title...' : 'New item title...'}
+            placeholder={
+              editingId !== null ? "Update title..." : "New item title..."
+            }
             value={formData.title}
             onChange={(e) => setFormData({ title: e.target.value })}
             style={styles.input}
             disabled={isSubmitting}
             required
           />
-          <button type="submit" style={styles.btnSubmit} disabled={isSubmitting}>
+          <button
+            type="submit"
+            style={styles.btnSubmit}
+            disabled={isSubmitting}
+          >
             {isSubmitting
               ? editingId !== null
-                ? 'Saving...'
-                : 'Adding...'
+                ? "Saving..."
+                : "Adding..."
               : editingId !== null
-              ? 'Update'
-              : 'Add'}
+                ? "Update"
+                : "Add"}
           </button>
           {editingId !== null && (
             <button
@@ -1538,9 +1807,9 @@ export default function UrlSyncedCrudApp() {
         {isFetching ? (
           <p style={styles.loading}>Loading data for page {pageParam}...</p>
         ) : items.length === 0 ? (
-          <p>No results found{queryParam ? ` for "${queryParam}"` : ''}.</p>
+          <p>No results found{queryParam ? ` for "${queryParam}"` : ""}.</p>
         ) : (
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+          <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
             {items.map((item) => {
               const isRowDeleting = deletingIds.has(item.id);
               const isRowDisabled = isRowDeleting || item.isOptimistic;
@@ -1572,7 +1841,7 @@ export default function UrlSyncedCrudApp() {
                       style={styles.btnDelete}
                       disabled={isRowDisabled}
                     >
-                      {isRowDeleting ? 'Deleting...' : 'Delete'}
+                      {isRowDeleting ? "Deleting..." : "Delete"}
                     </button>
                   </div>
                 </li>
@@ -1609,49 +1878,127 @@ export default function UrlSyncedCrudApp() {
 }
 
 const styles = {
-  container: { maxWidth: '580px', margin: '20px auto', fontFamily: 'sans-serif' },
-  subtext: { color: '#666', fontSize: '0.9em', marginTop: '-10px', marginBottom: '15px' },
-  filterBar: { display: 'flex', gap: '10px', marginBottom: '12px' },
-  searchInput: { flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  select: { padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  form: { padding: '12px', border: '1px solid #ccc', borderRadius: '8px', marginBottom: '12px' },
-  inputGroup: { display: 'flex', gap: '8px' },
-  input: { flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  btnSubmit: { padding: '8px 16px', background: '#007bff', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' },
-  btnCancel: { padding: '8px 12px', background: '#6c757d', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' },
-  list: { padding: '15px', border: '1px solid #ccc', borderRadius: '8px', minHeight: '180px' },
-  listItem: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', padding: '10px 0', borderBottom: '1px solid #eee' },
-  rowActions: { display: 'flex', gap: '6px', flexShrink: 0 },
-  optimisticTag: { fontSize: '0.85em', color: '#6c757d' },
-  btnEdit: { background: '#ffc107', border: 'none', padding: '4px 10px', borderRadius: '4px', cursor: 'pointer' },
-  btnDelete: { background: '#dc3545', color: '#fff', border: 'none', padding: '4px 10px', borderRadius: '4px', cursor: 'pointer' },
-  pagination: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '15px' },
-  pageBtn: { padding: '6px 12px', borderRadius: '4px', border: '1px solid #ccc', cursor: 'pointer' },
-  loading: { color: '#007bff', textAlign: 'center' },
-  error: { padding: '10px', background: '#f8d7da', color: '#721c24', borderRadius: '4px', marginBottom: '12px' },
+  container: {
+    maxWidth: "580px",
+    margin: "20px auto",
+    fontFamily: "sans-serif",
+  },
+  subtext: {
+    color: "#666",
+    fontSize: "0.9em",
+    marginTop: "-10px",
+    marginBottom: "15px",
+  },
+  filterBar: { display: "flex", gap: "10px", marginBottom: "12px" },
+  searchInput: {
+    flex: 1,
+    padding: "8px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+  },
+  select: { padding: "8px", borderRadius: "4px", border: "1px solid #ccc" },
+  form: {
+    padding: "12px",
+    border: "1px solid #ccc",
+    borderRadius: "8px",
+    marginBottom: "12px",
+  },
+  inputGroup: { display: "flex", gap: "8px" },
+  input: {
+    flex: 1,
+    padding: "8px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+  },
+  btnSubmit: {
+    padding: "8px 16px",
+    background: "#007bff",
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  btnCancel: {
+    padding: "8px 12px",
+    background: "#6c757d",
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  list: {
+    padding: "15px",
+    border: "1px solid #ccc",
+    borderRadius: "8px",
+    minHeight: "180px",
+  },
+  listItem: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: "12px",
+    padding: "10px 0",
+    borderBottom: "1px solid #eee",
+  },
+  rowActions: { display: "flex", gap: "6px", flexShrink: 0 },
+  optimisticTag: { fontSize: "0.85em", color: "#6c757d" },
+  btnEdit: {
+    background: "#ffc107",
+    border: "none",
+    padding: "4px 10px",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  btnDelete: {
+    background: "#dc3545",
+    color: "#fff",
+    border: "none",
+    padding: "4px 10px",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  pagination: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: "15px",
+  },
+  pageBtn: {
+    padding: "6px 12px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+    cursor: "pointer",
+  },
+  loading: { color: "#007bff", textAlign: "center" },
+  error: {
+    padding: "10px",
+    background: "#f8d7da",
+    color: "#721c24",
+    borderRadius: "4px",
+    marginBottom: "12px",
+  },
 };
-
 ```
 
 Here is the updated **`handleDelete`** logic (along with the small amount of state, cleanup, and Undo toast UI needed to wire it up) so deleting an item waits **4 seconds** before firing the `DELETE` API call, giving users a clean **Undo** button.
 
 ### What's New
 
-* **`pendingDeletesRef` (`Map<id, { timeoutId, item, index }>`):** Tracks scheduled deletions by item ID outside React state so timers are never affected by stale closures and can be canceled individually if the user deletes multiple rows quickly.
-* **`pendingToast` state:** Displays the Undo toast for the most recently deleted item (showing the item title and an **Undo** button).
-* **Unmount cleanup:** Any pending deletion timers are cleared when the component unmounts—preventing orphaned `setState` warnings.
-* **Automatic rollback on API failure:** If the 4-second window expires and the `DELETE` request actually fails, the item is restored at its original index and an error message is shown.
+- **`pendingDeletesRef` (`Map<id, { timeoutId, item, index }>`):** Tracks scheduled deletions by item ID outside React state so timers are never affected by stale closures and can be canceled individually if the user deletes multiple rows quickly.
+- **`pendingToast` state:** Displays the Undo toast for the most recently deleted item (showing the item title and an **Undo** button).
+- **Unmount cleanup:** Any pending deletion timers are cleared when the component unmounts—preventing orphaned `setState` warnings.
+- **Automatic rollback on API failure:** If the 4-second window expires and the `DELETE` request actually fails, the item is restored at its original index and an error message is shown.
 
 ---
 
 ### Updated `UrlSyncedCrudApp.jsx`
 
-```jsx
-import React, { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import axios from 'axios';
+```js
+import React, { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import axios from "axios";
 
-const API_URL = 'https://jsonplaceholder.typicode.com/todos';
+const API_URL = "https://jsonplaceholder.typicode.com/todos";
 const ALLOWED_LIMITS = [5, 10, 20];
 const DEFAULT_LIMIT = 5;
 const UNDO_DELAY_MS = 4000;
@@ -1669,15 +2016,15 @@ function parseLimit(value) {
 export default function UrlSyncedCrudApp() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const queryParam = searchParams.get('q') || '';
-  const pageParam = parsePositiveInt(searchParams.get('page'), 1);
-  const limitParam = parseLimit(searchParams.get('limit'));
+  const queryParam = searchParams.get("q") || "";
+  const pageParam = parsePositiveInt(searchParams.get("page"), 1);
+  const limitParam = parseLimit(searchParams.get("limit"));
 
   const [searchInput, setSearchInput] = useState(queryParam);
   const [items, setItems] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
 
-  const [formData, setFormData] = useState({ title: '' });
+  const [formData, setFormData] = useState({ title: "" });
   const [editingId, setEditingId] = useState(null);
 
   const [isFetching, setIsFetching] = useState(false);
@@ -1712,14 +2059,14 @@ export default function UrlSyncedCrudApp() {
           (prevParams) => {
             const nextParams = new URLSearchParams(prevParams);
             if (trimmed) {
-              nextParams.set('q', trimmed);
+              nextParams.set("q", trimmed);
             } else {
-              nextParams.delete('q');
+              nextParams.delete("q");
             }
-            nextParams.set('page', '1');
+            nextParams.set("page", "1");
             return nextParams;
           },
-          { replace: true }
+          { replace: true },
         );
       }
     }, 400);
@@ -1747,20 +2094,20 @@ export default function UrlSyncedCrudApp() {
 
         setItems(response.data);
 
-        const totalHeader = response.headers['x-total-count'];
+        const totalHeader = response.headers["x-total-count"];
         const parsedTotal = parseInt(totalHeader, 10);
         setTotalCount(
-          Number.isFinite(parsedTotal) && parsedTotal >= 0 ? parsedTotal : 200
+          Number.isFinite(parsedTotal) && parsedTotal >= 0 ? parsedTotal : 200,
         );
       } catch (err) {
         if (
           axios.isCancel(err) ||
-          err.name === 'CanceledError' ||
-          err.name === 'AbortError'
+          err.name === "CanceledError" ||
+          err.name === "AbortError"
         ) {
           return;
         }
-        setError(err.message || 'Failed to load items');
+        setError(err.message || "Failed to load items");
       } finally {
         if (!controller.signal.aborted) {
           setIsFetching(false);
@@ -1781,7 +2128,7 @@ export default function UrlSyncedCrudApp() {
     const clampedPage = Math.min(Math.max(1, newPage), totalPages);
     setSearchParams((prevParams) => {
       const nextParams = new URLSearchParams(prevParams);
-      nextParams.set('page', String(clampedPage));
+      nextParams.set("page", String(clampedPage));
       return nextParams;
     });
   };
@@ -1790,8 +2137,8 @@ export default function UrlSyncedCrudApp() {
     const validLimit = parseLimit(newLimit);
     setSearchParams((prevParams) => {
       const nextParams = new URLSearchParams(prevParams);
-      nextParams.set('limit', String(validLimit));
-      nextParams.set('page', '1');
+      nextParams.set("limit", String(validLimit));
+      nextParams.set("page", "1");
       return nextParams;
     });
   };
@@ -1822,11 +2169,11 @@ export default function UrlSyncedCrudApp() {
 
       setItems((prev) =>
         prev.map((item) =>
-          item.id === targetId ? { ...item, title: trimmedTitle } : item
-        )
+          item.id === targetId ? { ...item, title: trimmedTitle } : item,
+        ),
       );
       setEditingId(null);
-      setFormData({ title: '' });
+      setFormData({ title: "" });
 
       try {
         const res = await axios.patch(`${API_URL}/${targetId}`, {
@@ -1834,18 +2181,18 @@ export default function UrlSyncedCrudApp() {
         });
         setItems((prev) =>
           prev.map((item) =>
-            item.id === targetId ? { ...item, ...res.data } : item
-          )
+            item.id === targetId ? { ...item, ...res.data } : item,
+          ),
         );
       } catch (err) {
         if (previousItem) {
           setItems((prev) =>
-            prev.map((item) => (item.id === targetId ? previousItem : item))
+            prev.map((item) => (item.id === targetId ? previousItem : item)),
           );
         }
         setEditingId(targetId);
         setFormData({ title: trimmedTitle });
-        setError(err.message || 'Failed to update item. Reverted changes.');
+        setError(err.message || "Failed to update item. Reverted changes.");
       } finally {
         setIsSubmitting(false);
       }
@@ -1860,7 +2207,7 @@ export default function UrlSyncedCrudApp() {
 
       setItems((prev) => [optimisticItem, ...prev]);
       setTotalCount((prev) => prev + 1);
-      setFormData({ title: '' });
+      setFormData({ title: "" });
 
       try {
         const res = await axios.post(API_URL, {
@@ -1870,14 +2217,14 @@ export default function UrlSyncedCrudApp() {
 
         setItems((prev) =>
           prev.map((item) =>
-            item.id === tempId ? { ...res.data, isOptimistic: false } : item
-          )
+            item.id === tempId ? { ...res.data, isOptimistic: false } : item,
+          ),
         );
       } catch (err) {
         setItems((prev) => prev.filter((item) => item.id !== tempId));
         setTotalCount((prev) => Math.max(0, prev - 1));
         setFormData({ title: trimmedTitle });
-        setError(err.message || 'Failed to create item. Please try again.');
+        setError(err.message || "Failed to create item. Please try again.");
       } finally {
         setIsSubmitting(false);
       }
@@ -1896,7 +2243,7 @@ export default function UrlSyncedCrudApp() {
     const wasEditing = editingId === id;
     if (wasEditing) {
       setEditingId(null);
-      setFormData({ title: '' });
+      setFormData({ title: "" });
     }
 
     // Remove optimistically from the list immediately
@@ -1925,7 +2272,7 @@ export default function UrlSyncedCrudApp() {
           setEditingId(id);
           setFormData({ title: removedItem.title });
         }
-        setError(err.message || 'Failed to delete item. Restored to list.');
+        setError(err.message || "Failed to delete item. Restored to list.");
       } finally {
         setDeletingIds((prev) => {
           const next = new Set(prev);
@@ -1967,7 +2314,7 @@ export default function UrlSyncedCrudApp() {
 
   const handleCancelEdit = () => {
     setEditingId(null);
-    setFormData({ title: '' });
+    setFormData({ title: "" });
   };
 
   return (
@@ -2006,7 +2353,7 @@ export default function UrlSyncedCrudApp() {
           <input
             type="text"
             placeholder={
-              editingId !== null ? 'Update title...' : 'New item title...'
+              editingId !== null ? "Update title..." : "New item title..."
             }
             value={formData.title}
             onChange={(e) => setFormData({ title: e.target.value })}
@@ -2014,14 +2361,18 @@ export default function UrlSyncedCrudApp() {
             disabled={isSubmitting}
             required
           />
-          <button type="submit" style={styles.btnSubmit} disabled={isSubmitting}>
+          <button
+            type="submit"
+            style={styles.btnSubmit}
+            disabled={isSubmitting}
+          >
             {isSubmitting
               ? editingId !== null
-                ? 'Saving...'
-                : 'Adding...'
+                ? "Saving..."
+                : "Adding..."
               : editingId !== null
-              ? 'Update'
-              : 'Add'}
+                ? "Update"
+                : "Add"}
           </button>
           {editingId !== null && (
             <button
@@ -2047,9 +2398,9 @@ export default function UrlSyncedCrudApp() {
         {isFetching ? (
           <p style={styles.loading}>Loading data for page {pageParam}...</p>
         ) : items.length === 0 ? (
-          <p>No results found{queryParam ? ` for "${queryParam}"` : ''}.</p>
+          <p>No results found{queryParam ? ` for "${queryParam}"` : ""}.</p>
         ) : (
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+          <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
             {items.map((item) => {
               const isRowDeleting = deletingIds.has(item.id);
               const isRowDisabled = isRowDeleting || item.isOptimistic;
@@ -2081,7 +2432,7 @@ export default function UrlSyncedCrudApp() {
                       style={styles.btnDelete}
                       disabled={isRowDisabled}
                     >
-                      {isRowDeleting ? 'Deleting...' : 'Delete'}
+                      {isRowDeleting ? "Deleting..." : "Delete"}
                     </button>
                   </div>
                 </li>
@@ -2117,9 +2468,7 @@ export default function UrlSyncedCrudApp() {
       {/* UNDO DELETE TOAST */}
       {undoToast && (
         <div role="status" aria-live="polite" style={styles.toast}>
-          <span>
-            Deleted &ldquo;{undoToast.title}&rdquo;
-          </span>
+          <span>Deleted &ldquo;{undoToast.title}&rdquo;</span>
           <button
             type="button"
             onClick={() => handleUndoDelete(undoToast.id)}
@@ -2134,59 +2483,137 @@ export default function UrlSyncedCrudApp() {
 }
 
 const styles = {
-  container: { maxWidth: '580px', margin: '20px auto', fontFamily: 'sans-serif' },
-  subtext: { color: '#666', fontSize: '0.9em', marginTop: '-10px', marginBottom: '15px' },
-  filterBar: { display: 'flex', gap: '10px', marginBottom: '12px' },
-  searchInput: { flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  select: { padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  form: { padding: '12px', border: '1px solid #ccc', borderRadius: '8px', marginBottom: '12px' },
-  inputGroup: { display: 'flex', gap: '8px' },
-  input: { flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
-  btnSubmit: { padding: '8px 16px', background: '#007bff', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' },
-  btnCancel: { padding: '8px 12px', background: '#6c757d', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' },
-  list: { padding: '15px', border: '1px solid #ccc', borderRadius: '8px', minHeight: '180px' },
-  listItem: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', padding: '10px 0', borderBottom: '1px solid #eee' },
-  rowActions: { display: 'flex', gap: '6px', flexShrink: 0 },
-  optimisticTag: { fontSize: '0.85em', color: '#6c757d' },
-  btnEdit: { background: '#ffc107', border: 'none', padding: '4px 10px', borderRadius: '4px', cursor: 'pointer' },
-  btnDelete: { background: '#dc3545', color: '#fff', border: 'none', padding: '4px 10px', borderRadius: '4px', cursor: 'pointer' },
-  pagination: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '15px' },
-  pageBtn: { padding: '6px 12px', borderRadius: '4px', border: '1px solid #ccc', cursor: 'pointer' },
-  loading: { color: '#007bff', textAlign: 'center' },
-  error: { padding: '10px', background: '#f8d7da', color: '#721c24', borderRadius: '4px', marginBottom: '12px' },
+  container: {
+    maxWidth: "580px",
+    margin: "20px auto",
+    fontFamily: "sans-serif",
+  },
+  subtext: {
+    color: "#666",
+    fontSize: "0.9em",
+    marginTop: "-10px",
+    marginBottom: "15px",
+  },
+  filterBar: { display: "flex", gap: "10px", marginBottom: "12px" },
+  searchInput: {
+    flex: 1,
+    padding: "8px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+  },
+  select: { padding: "8px", borderRadius: "4px", border: "1px solid #ccc" },
+  form: {
+    padding: "12px",
+    border: "1px solid #ccc",
+    borderRadius: "8px",
+    marginBottom: "12px",
+  },
+  inputGroup: { display: "flex", gap: "8px" },
+  input: {
+    flex: 1,
+    padding: "8px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+  },
+  btnSubmit: {
+    padding: "8px 16px",
+    background: "#007bff",
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  btnCancel: {
+    padding: "8px 12px",
+    background: "#6c757d",
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  list: {
+    padding: "15px",
+    border: "1px solid #ccc",
+    borderRadius: "8px",
+    minHeight: "180px",
+  },
+  listItem: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: "12px",
+    padding: "10px 0",
+    borderBottom: "1px solid #eee",
+  },
+  rowActions: { display: "flex", gap: "6px", flexShrink: 0 },
+  optimisticTag: { fontSize: "0.85em", color: "#6c757d" },
+  btnEdit: {
+    background: "#ffc107",
+    border: "none",
+    padding: "4px 10px",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  btnDelete: {
+    background: "#dc3545",
+    color: "#fff",
+    border: "none",
+    padding: "4px 10px",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  pagination: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: "15px",
+  },
+  pageBtn: {
+    padding: "6px 12px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+    cursor: "pointer",
+  },
+  loading: { color: "#007bff", textAlign: "center" },
+  error: {
+    padding: "10px",
+    background: "#f8d7da",
+    color: "#721c24",
+    borderRadius: "4px",
+    marginBottom: "12px",
+  },
   toast: {
-    position: 'fixed',
-    bottom: '24px',
-    left: '50%',
-    transform: 'translateX(-50%)',
-    background: '#212529',
-    color: '#fff',
-    padding: '10px 16px',
-    borderRadius: '6px',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '16px',
-    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.25)',
+    position: "fixed",
+    bottom: "24px",
+    left: "50%",
+    transform: "translateX(-50%)",
+    background: "#212529",
+    color: "#fff",
+    padding: "10px 16px",
+    borderRadius: "6px",
+    display: "flex",
+    alignItems: "center",
+    gap: "16px",
+    boxShadow: "0 4px 12px rgba(0, 0, 0, 0.25)",
     zIndex: 1000,
   },
   btnUndo: {
-    background: 'transparent',
-    color: '#4dabf7',
-    border: 'none',
-    fontWeight: 'bold',
-    cursor: 'pointer',
-    padding: '2px 4px',
+    background: "transparent",
+    color: "#4dabf7",
+    border: "none",
+    fontWeight: "bold",
+    cursor: "pointer",
+    padding: "2px 4px",
   },
 };
-
 ```
 
 Here is how to add a smooth, GPU-accelerated **4-second CSS progress countdown bar** to the Undo toast in `UrlSyncedCrudApp`—with zero React re-renders per frame.
 
 ### How It Works
 
-* **Inline `@keyframes` or CSS rule** animating `transform: scaleX(1) → scaleX(0)` with `transform-origin: left` over `UNDO_DELAY_MS` (`4000ms`), running purely on the compositor thread.
-* **`key={undoToast.id}`** on the toast container so if the user deletes a second item while a toast is already visible, React remounts the element and cleanly restarts the 4-second countdown bar from 100%.
+- **Inline `@keyframes` or CSS rule** animating `transform: scaleX(1) → scaleX(0)` with `transform-origin: left` over `UNDO_DELAY_MS` (`4000ms`), running purely on the compositor thread.
+- **`key={undoToast.id}`** on the toast container so if the user deletes a second item while a toast is already visible, React remounts the element and cleanly restarts the 4-second countdown bar from 100%.
 
 ---
 
@@ -2194,8 +2621,10 @@ Here is how to add a smooth, GPU-accelerated **4-second CSS progress countdown b
 
 Add this `<style>` block (or move the rule into your app's CSS file) and replace the existing `{undoToast && (...)}` block at the bottom of `UrlSyncedCrudApp`:
 
-```jsx
-{/* Move this into your .css file in production, or keep scoped here */}
+```js
+{
+  /* Move this into your .css file in production, or keep scoped here */
+}
 <style>{`
   @keyframes undo-countdown {
     from {
@@ -2205,38 +2634,41 @@ Add this `<style>` block (or move the rule into your app's CSS file) and replace
       transform: scaleX(0);
     }
   }
-`}</style>
+`}</style>;
 
-{/* UNDO DELETE TOAST WITH 4s PROGRESS COUNTDOWN BAR */}
-{undoToast && (
-  <div
-    key={undoToast.id} // Restarts the animation cleanly if another item is deleted
-    role="status"
-    aria-live="polite"
-    style={styles.toast}
-  >
-    <div style={styles.toastContent}>
-      <span>Deleted &ldquo;{undoToast.title}&rdquo;</span>
-      <button
-        type="button"
-        onClick={() => handleUndoDelete(undoToast.id)}
-        style={styles.btnUndo}
-      >
-        Undo
-      </button>
+{
+  /* UNDO DELETE TOAST WITH 4s PROGRESS COUNTDOWN BAR */
+}
+{
+  undoToast && (
+    <div
+      key={undoToast.id} // Restarts the animation cleanly if another item is deleted
+      role="status"
+      aria-live="polite"
+      style={styles.toast}
+    >
+      <div style={styles.toastContent}>
+        <span>Deleted &ldquo;{undoToast.title}&rdquo;</span>
+        <button
+          type="button"
+          onClick={() => handleUndoDelete(undoToast.id)}
+          style={styles.btnUndo}
+        >
+          Undo
+        </button>
+      </div>
+
+      <div style={styles.progressTrack} aria-hidden="true">
+        <div
+          style={{
+            ...styles.progressBar,
+            animation: `undo-countdown ${UNDO_DELAY_MS}ms linear forwards`,
+          }}
+        />
+      </div>
     </div>
-
-    <div style={styles.progressTrack} aria-hidden="true">
-      <div
-        style={{
-          ...styles.progressBar,
-          animation: `undo-countdown ${UNDO_DELAY_MS}ms linear forwards`,
-        }}
-      />
-    </div>
-  </div>
-)}
-
+  );
+}
 ```
 
 ---
@@ -2283,8 +2715,8 @@ progressBar: {
 
 ### Why `transform: scaleX(...)` Instead of `width: 100% → 0%`?
 
-* Animating `width` triggers **layout recalculation** on every frame.
-* Animating `transform: scaleX(...)` runs on the GPU compositor thread, keeping the bar smoothly locked at 60 fps even while React is re-rendering list rows.
+- Animating `width` triggers **layout recalculation** on every frame.
+- Animating `transform: scaleX(...)` runs on the GPU compositor thread, keeping the bar smoothly locked at 60 fps even while React is re-rendering list rows.
 
 To pause **both** the 4-second delete timeout and the CSS progress countdown bar when the user hovers over the Undo toast, you need to keep their timers synchronized:
 
@@ -2299,7 +2731,7 @@ Here are the updated pieces to drop into `UrlSyncedCrudApp`:
 
 #### 1. Add `isToastPaused` state and timer helpers
 
-```jsx
+```js
 // Inside UrlSyncedCrudApp:
 const [undoToast, setUndoToast] = useState(null); // { id, title } | null
 const [isToastPaused, setIsToastPaused] = useState(false);
@@ -2328,7 +2760,7 @@ const executeDelete = async (id) => {
       setEditingId(id);
       setFormData({ title: pending.item.title });
     }
-    setError(err.message || 'Failed to delete item. Restored to list.');
+    setError(err.message || "Failed to delete item. Restored to list.");
   } finally {
     setDeletingIds((prev) => {
       const next = new Set(prev);
@@ -2347,12 +2779,11 @@ const scheduleDeleteTimer = (id, delayMs) => {
   pending.remainingMs = delayMs;
   pending.timeoutId = setTimeout(() => executeDelete(id), delayMs);
 };
-
 ```
 
 #### 2. Update `handleDelete` and `handleUndoDelete`
 
-```jsx
+```js
 const handleDelete = (id) => {
   setError(null);
 
@@ -2363,7 +2794,7 @@ const handleDelete = (id) => {
   const wasEditing = editingId === id;
   if (wasEditing) {
     setEditingId(null);
-    setFormData({ title: '' });
+    setFormData({ title: "" });
   }
 
   // Optimistically remove from the list
@@ -2401,12 +2832,11 @@ const handleUndoDelete = (id) => {
   setIsToastPaused(false);
   setUndoToast((current) => (current?.id === id ? null : current));
 };
-
 ```
 
 #### 3. Add `onMouseEnter` / `onMouseLeave` (plus focus support for keyboard users)
 
-```jsx
+```js
 const handleToastPause = (id) => {
   const pending = pendingDeletesRef.current.get(id);
   if (!pending || !pending.timeoutId) return;
@@ -2426,58 +2856,58 @@ const handleToastResume = (id) => {
   setIsToastPaused(false);
   scheduleDeleteTimer(id, pending.remainingMs);
 };
-
 ```
 
 #### 4. Wire the handlers into the Toast JSX
 
-```jsx
-{undoToast && (
-  <div
-    key={undoToast.id}
-    role="status"
-    aria-live="polite"
-    style={styles.toast}
-    onMouseEnter={() => handleToastPause(undoToast.id)}
-    onMouseLeave={() => handleToastResume(undoToast.id)}
-    onFocus={() => handleToastPause(undoToast.id)}
-    onBlur={() => handleToastResume(undoToast.id)}
-  >
-    <div style={styles.toastContent}>
-      <span>Deleted &ldquo;{undoToast.title}&rdquo;</span>
-      <button
-        type="button"
-        onClick={() => handleUndoDelete(undoToast.id)}
-        style={styles.btnUndo}
-      >
-        Undo
-      </button>
-    </div>
+```js
+{
+  undoToast && (
+    <div
+      key={undoToast.id}
+      role="status"
+      aria-live="polite"
+      style={styles.toast}
+      onMouseEnter={() => handleToastPause(undoToast.id)}
+      onMouseLeave={() => handleToastResume(undoToast.id)}
+      onFocus={() => handleToastPause(undoToast.id)}
+      onBlur={() => handleToastResume(undoToast.id)}
+    >
+      <div style={styles.toastContent}>
+        <span>Deleted &ldquo;{undoToast.title}&rdquo;</span>
+        <button
+          type="button"
+          onClick={() => handleUndoDelete(undoToast.id)}
+          style={styles.btnUndo}
+        >
+          Undo
+        </button>
+      </div>
 
-    <div style={styles.progressTrack} aria-hidden="true">
-      <div
-        style={{
-          ...styles.progressBar,
-          animation: `undo-countdown ${UNDO_DELAY_MS}ms linear forwards`,
-          animationPlayState: isToastPaused ? 'paused' : 'running',
-        }}
-      />
+      <div style={styles.progressTrack} aria-hidden="true">
+        <div
+          style={{
+            ...styles.progressBar,
+            animation: `undo-countdown ${UNDO_DELAY_MS}ms linear forwards`,
+            animationPlayState: isToastPaused ? "paused" : "running",
+          }}
+        />
+      </div>
     </div>
-  </div>
-)}
-
+  );
+}
 ```
 
 ### Why This Works Cleanly
 
-* **Zero drift:** Both `animationPlayState` and `clearTimeout` fire synchronously inside the same event handler, keeping the visual bar closely aligned with the remaining JS timeout.
-* **Keyboard accessibility:** Pairing `onFocus` / `onBlur` with hover ensures keyboard users tabbing to the **Undo** button also pause the countdown before it disappears.
+- **Zero drift:** Both `animationPlayState` and `clearTimeout` fire synchronously inside the same event handler, keeping the visual bar closely aligned with the remaining JS timeout.
+- **Keyboard accessibility:** Pairing `onFocus` / `onBlur` with hover ensures keyboard users tabbing to the **Undo** button also pause the countdown before it disappears.
 
 Here is the reusable **`useUndoDelete`** custom hook extracted from `UrlSyncedCrudApp`, encapsulating the timer `Map`, pause-on-hover synchronization, keyboard focus support, unmount cleanup, and progress bar props.
 
 ### 1. The Custom Hook (`useUndoDelete.js`)
 
-```jsx
+```js
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
@@ -2490,12 +2920,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * @param {(id: string|number, item: any, meta: any) => void} options.onUndo - Fires if the user clicks Undo
  * @param {(id: string|number, item: any, meta: any, err: Error) => void} [options.onError] - Fires if onCommit throws/rejects
  */
-export function useUndoDelete({
-  delayMs = 4000,
-  onCommit,
-  onUndo,
-  onError,
-}) {
+export function useUndoDelete({ delayMs = 4000, onCommit, onUndo, onError }) {
   const [undoToast, setUndoToast] = useState(null); // { id, label } | null
   const [isPaused, setIsPaused] = useState(false);
 
@@ -2541,7 +2966,7 @@ export function useUndoDelete({
       pending.remainingMs = remainingMs;
       pending.timeoutId = setTimeout(() => executeDelete(id), remainingMs);
     },
-    [executeDelete]
+    [executeDelete],
   );
 
   // Call this when the user clicks "Delete" on an item
@@ -2565,7 +2990,7 @@ export function useUndoDelete({
       setUndoToast({ id, label });
       startTimer(id, delayMs);
     },
-    [delayMs, startTimer]
+    [delayMs, startTimer],
   );
 
   // Call this when the user clicks "Undo" on the toast
@@ -2603,7 +3028,7 @@ export function useUndoDelete({
       setIsPaused(false);
       startTimer(id, pending.remainingMs);
     },
-    [startTimer]
+    [startTimer],
   );
 
   // Ready-to-spread props for the toast container element
@@ -2635,7 +3060,6 @@ export function useUndoDelete({
     progressBarStyle,
   };
 }
-
 ```
 
 ---
@@ -2644,7 +3068,7 @@ export function useUndoDelete({
 
 Here is how clean `UrlSyncedCrudApp` becomes—no timer `Map`, no `startedAt` math, and no mouse/focus handlers cluttering the component:
 
-```jsx
+```js
 import { useUndoDelete } from "./useUndoDelete";
 
 // Inside UrlSyncedCrudApp:
@@ -2714,37 +3138,37 @@ const handleDelete = (id) => {
     meta: { index, wasEditing },
   });
 };
-
 ```
 
 And the toast JSX is just:
 
-```jsx
-{undoToast && (
-  <div key={undoToast.id} {...toastProps} style={styles.toast}>
-    <div style={styles.toastContent}>
-      <span>Deleted &ldquo;{undoToast.label}&rdquo;</span>
-      <button
-        type="button"
-        onClick={() => cancelDelete(undoToast.id)}
-        style={styles.btnUndo}
-      >
-        Undo
-      </button>
-    </div>
+```js
+{
+  undoToast && (
+    <div key={undoToast.id} {...toastProps} style={styles.toast}>
+      <div style={styles.toastContent}>
+        <span>Deleted &ldquo;{undoToast.label}&rdquo;</span>
+        <button
+          type="button"
+          onClick={() => cancelDelete(undoToast.id)}
+          style={styles.btnUndo}
+        >
+          Undo
+        </button>
+      </div>
 
-    <div style={styles.progressTrack} aria-hidden="true">
-      <div style={{ ...styles.progressBar, ...progressBarStyle }} />
+      <div style={styles.progressTrack} aria-hidden="true">
+        <div style={{ ...styles.progressBar, ...progressBarStyle }} />
+      </div>
     </div>
-  </div>
-)}
-
+  );
+}
 ```
 
 ### Why This Design Scales Well
 
-* **Callback refs (`callbacksRef`):** Even if `UrlSyncedCrudApp` re-renders with new state closures while the 4-second timer is ticking, `executeDelete` always invokes the latest `onCommit`, `onUndo`, and `onError` functions without restarting the timer.
-* **Prop-getter ergonomics (`toastProps` & `progressBarStyle`):** Keeps accessibility attributes (`role="status"`, `aria-live="polite"`, `onFocus`/`onBlur`) and hover pause behavior bundled together, so consumers can't accidentally forget to wire one up.
+- **Callback refs (`callbacksRef`):** Even if `UrlSyncedCrudApp` re-renders with new state closures while the 4-second timer is ticking, `executeDelete` always invokes the latest `onCommit`, `onUndo`, and `onError` functions without restarting the timer.
+- **Prop-getter ergonomics (`toastProps` & `progressBarStyle`):** Keeps accessibility attributes (`role="status"`, `aria-live="polite"`, `onFocus`/`onBlur`) and hover pause behavior bundled together, so consumers can't accidentally forget to wire one up.
 
 Update useUndoDelete to return a list of active undoToasts so multiple rapid deletions stack with independent pause-on-hover timers.
 
@@ -2752,15 +3176,15 @@ Here is the updated **`useUndoDelete`** custom hook supporting **stacked, simult
 
 ### What Changed
 
-* **`undoToast` → `undoToasts` array:** Keeps an ordered list of `{ id, label, isPaused }` objects so deleting 3 items rapidly displays 3 stacked toasts.
-* **Independent `isPaused` per toast:** Hovering over toast #2 pauses *only* toast #2's timeout and CSS progress bar while toasts #1 and #3 keep counting down normally.
-* **Per-toast prop getters:** Replaced the single `toastProps`/`progressBarStyle` with `getToastProps(id)` and `getProgressBarStyle(toast)` helper functions.
+- **`undoToast` → `undoToasts` array:** Keeps an ordered list of `{ id, label, isPaused }` objects so deleting 3 items rapidly displays 3 stacked toasts.
+- **Independent `isPaused` per toast:** Hovering over toast #2 pauses _only_ toast #2's timeout and CSS progress bar while toasts #1 and #3 keep counting down normally.
+- **Per-toast prop getters:** Replaced the single `toastProps`/`progressBarStyle` with `getToastProps(id)` and `getProgressBarStyle(toast)` helper functions.
 
 ---
 
 ### 1. Updated Custom Hook (`useUndoDelete.js`)
 
-```jsx
+```js
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
@@ -2808,7 +3232,7 @@ export function useUndoDelete({
 
   const setToastPaused = useCallback((id, isPaused) => {
     setUndoToasts((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, isPaused } : t))
+      prev.map((t) => (t.id === id ? { ...t, isPaused } : t)),
     );
   }, []);
 
@@ -2826,7 +3250,7 @@ export function useUndoDelete({
         callbacksRef.current.onError?.(id, pending.item, pending.meta, err);
       }
     },
-    [removeToast]
+    [removeToast],
   );
 
   const startTimer = useCallback(
@@ -2838,7 +3262,7 @@ export function useUndoDelete({
       pending.remainingMs = remainingMs;
       pending.timeoutId = setTimeout(() => executeDelete(id), remainingMs);
     },
-    [executeDelete]
+    [executeDelete],
   );
 
   const scheduleDelete = useCallback(
@@ -2861,12 +3285,14 @@ export function useUndoDelete({
         const withoutDup = prev.filter((t) => t.id !== id);
         const next = [...withoutDup, { id, label, isPaused: false }];
         // Keep the newest `maxToasts` visible (older ones still commit on schedule)
-        return next.length > maxToasts ? next.slice(next.length - maxToasts) : next;
+        return next.length > maxToasts
+          ? next.slice(next.length - maxToasts)
+          : next;
       });
 
       startTimer(id, delayMs);
     },
-    [delayMs, maxToasts, startTimer]
+    [delayMs, maxToasts, startTimer],
   );
 
   const cancelDelete = useCallback(
@@ -2882,7 +3308,7 @@ export function useUndoDelete({
       removeToast(id);
       callbacksRef.current.onUndo(id, pending.item, pending.meta);
     },
-    [removeToast]
+    [removeToast],
   );
 
   const pause = useCallback(
@@ -2897,7 +3323,7 @@ export function useUndoDelete({
       pending.remainingMs = Math.max(0, pending.remainingMs - elapsed);
       setToastPaused(id, true);
     },
-    [setToastPaused]
+    [setToastPaused],
   );
 
   const resume = useCallback(
@@ -2908,7 +3334,7 @@ export function useUndoDelete({
       setToastPaused(id, false);
       startTimer(id, pending.remainingMs);
     },
-    [setToastPaused, startTimer]
+    [setToastPaused, startTimer],
   );
 
   // Per-toast prop getter
@@ -2921,7 +3347,7 @@ export function useUndoDelete({
       onFocus: () => pause(id),
       onBlur: () => resume(id),
     }),
-    [pause, resume]
+    [pause, resume],
   );
 
   // Per-toast progress bar style getter
@@ -2930,7 +3356,7 @@ export function useUndoDelete({
       animation: `undo-countdown ${delayMs}ms linear forwards`,
       animationPlayState: toast.isPaused ? "paused" : "running",
     }),
-    [delayMs]
+    [delayMs],
   );
 
   return {
@@ -2943,7 +3369,6 @@ export function useUndoDelete({
     getProgressBarStyle,
   };
 }
-
 ```
 
 ---
@@ -2952,7 +3377,7 @@ export function useUndoDelete({
 
 Replace the single toast block with a fixed stack container mapping over `undoToasts`:
 
-```jsx
+```js
 const {
   undoToasts,
   scheduleDelete,
@@ -2993,33 +3418,35 @@ const {
     setError(err.message || "Failed to delete item. Restored to list.");
   },
 });
-
 ```
 
-```jsx
-{undoToasts.length > 0 && (
-  <div style={styles.toastStack}>
-    {undoToasts.map((toast) => (
-      <div key={toast.id} {...getToastProps(toast.id)} style={styles.toast}>
-        <div style={styles.toastContent}>
-          <span>Deleted &ldquo;{toast.label}&rdquo;</span>
-          <button
-            type="button"
-            onClick={() => cancelDelete(toast.id)}
-            style={styles.btnUndo}
-          >
-            Undo
-          </button>
-        </div>
+```js
+{
+  undoToasts.length > 0 && (
+    <div style={styles.toastStack}>
+      {undoToasts.map((toast) => (
+        <div key={toast.id} {...getToastProps(toast.id)} style={styles.toast}>
+          <div style={styles.toastContent}>
+            <span>Deleted &ldquo;{toast.label}&rdquo;</span>
+            <button
+              type="button"
+              onClick={() => cancelDelete(toast.id)}
+              style={styles.btnUndo}
+            >
+              Undo
+            </button>
+          </div>
 
-        <div style={styles.progressTrack} aria-hidden="true">
-          <div style={{ ...styles.progressBar, ...getProgressBarStyle(toast) }} />
+          <div style={styles.progressTrack} aria-hidden="true">
+            <div
+              style={{ ...styles.progressBar, ...getProgressBarStyle(toast) }}
+            />
+          </div>
         </div>
-      </div>
-    ))}
-  </div>
-)}
-
+      ))}
+    </div>
+  );
+}
 ```
 
 And update `styles` so the container owns the `position: 'fixed'` stacking layout:
@@ -3050,18 +3477,18 @@ Here is the updated **`useUndoDelete`** hook with optional **`onFlush`** support
 
 ### Why `pagehide` + `visibilitychange` (and `fetch` `keepalive` vs. `sendBeacon`)?
 
-* **`beforeunload` is unreliable** on modern mobile browsers and disables the back-forward cache (bfcache). Listening to **`pagehide`** and **`visibilitychange`** (when `document.visibilityState === "hidden"`) handles tab closes, reloads, and app switches much more reliably.
-* **`fetch(..., { keepalive: true })` vs. `navigator.sendBeacon()`:**
-* `navigator.sendBeacon(url, payload)` *only* sends HTTP **`POST`** requests—so it works when your backend exposes a `POST /todos/:id/delete` endpoint.
-* `fetch(url, { method: "DELETE", keepalive: true })` supports true HTTP **`DELETE`** methods and custom headers (like `Authorization: Bearer ...`), making it the better fit for REST APIs (subject to browser keepalive payload limits, typically ~64 KB).
+- **`beforeunload` is unreliable** on modern mobile browsers and disables the back-forward cache (bfcache). Listening to **`pagehide`** and **`visibilitychange`** (when `document.visibilityState === "hidden"`) handles tab closes, reloads, and app switches much more reliably.
+- **`fetch(..., { keepalive: true })` vs. `navigator.sendBeacon()`:**
+- `navigator.sendBeacon(url, payload)` _only_ sends HTTP **`POST`** requests—so it works when your backend exposes a `POST /todos/:id/delete` endpoint.
+- `fetch(url, { method: "DELETE", keepalive: true })` supports true HTTP **`DELETE`** methods and custom headers (like `Authorization: Bearer ...`), making it the better fit for REST APIs (subject to browser keepalive payload limits, typically ~64 KB).
 
-* **Double-flush guard:** Because both `visibilitychange` and `pagehide` can fire during a single tab close, clearing each entry from `pendingDeletesRef` immediately inside `flushAll` ensures each deletion is flushed at most once.
+- **Double-flush guard:** Because both `visibilitychange` and `pagehide` can fire during a single tab close, clearing each entry from `pendingDeletesRef` immediately inside `flushAll` ensures each deletion is flushed at most once.
 
 ---
 
 ### 1. Updated `useUndoDelete.js`
 
-```jsx
+```js
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
@@ -3146,7 +3573,7 @@ export function useUndoDelete({
 
   const setToastPaused = useCallback((id, isPaused) => {
     setUndoToasts((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, isPaused } : t))
+      prev.map((t) => (t.id === id ? { ...t, isPaused } : t)),
     );
   }, []);
 
@@ -3164,7 +3591,7 @@ export function useUndoDelete({
         callbacksRef.current.onError?.(id, pending.item, pending.meta, err);
       }
     },
-    [removeToast]
+    [removeToast],
   );
 
   const startTimer = useCallback(
@@ -3176,7 +3603,7 @@ export function useUndoDelete({
       pending.remainingMs = remainingMs;
       pending.timeoutId = setTimeout(() => executeDelete(id), remainingMs);
     },
-    [executeDelete]
+    [executeDelete],
   );
 
   const scheduleDelete = useCallback(
@@ -3204,7 +3631,7 @@ export function useUndoDelete({
 
       startTimer(id, delayMs);
     },
-    [delayMs, maxToasts, startTimer]
+    [delayMs, maxToasts, startTimer],
   );
 
   const cancelDelete = useCallback(
@@ -3220,7 +3647,7 @@ export function useUndoDelete({
       removeToast(id);
       callbacksRef.current.onUndo(id, pending.item, pending.meta);
     },
-    [removeToast]
+    [removeToast],
   );
 
   const pause = useCallback(
@@ -3235,7 +3662,7 @@ export function useUndoDelete({
       pending.remainingMs = Math.max(0, pending.remainingMs - elapsed);
       setToastPaused(id, true);
     },
-    [setToastPaused]
+    [setToastPaused],
   );
 
   const resume = useCallback(
@@ -3246,7 +3673,7 @@ export function useUndoDelete({
       setToastPaused(id, false);
       startTimer(id, pending.remainingMs);
     },
-    [setToastPaused, startTimer]
+    [setToastPaused, startTimer],
   );
 
   const getToastProps = useCallback(
@@ -3258,7 +3685,7 @@ export function useUndoDelete({
       onFocus: () => pause(id),
       onBlur: () => resume(id),
     }),
-    [pause, resume]
+    [pause, resume],
   );
 
   const getProgressBarStyle = useCallback(
@@ -3266,7 +3693,7 @@ export function useUndoDelete({
       animation: `undo-countdown ${delayMs}ms linear forwards`,
       animationPlayState: toast.isPaused ? "paused" : "running",
     }),
-    [delayMs]
+    [delayMs],
   );
 
   return {
@@ -3280,7 +3707,6 @@ export function useUndoDelete({
     getProgressBarStyle,
   };
 }
-
 ```
 
 ---
@@ -3345,7 +3771,6 @@ const {
     setError(err.message || "Failed to delete item. Restored to list.");
   },
 });
-
 ```
 
 When navigating between routes inside a React Router SPA, neither `visibilitychange` nor `pagehide` fires—because the browser tab itself never closes or hides. Only the component tree unmounts.
@@ -3356,4 +3781,3 @@ There are two clean ways to flush pending `useUndoDelete` items on in-app route 
 2. **Route-change flush via `useLocation` or `useBlocker`:** Flush as soon as `pathname` changes (or before navigation completes if using a Data Router like `createBrowserRouter`).
 
 ---
-

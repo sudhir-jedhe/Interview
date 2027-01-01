@@ -34,7 +34,7 @@ Let's break each part step by step.
 
 Modern apps combine providers like:
 
-```jsx
+```js
 <ThemeProvider>
   <AuthProvider>
     <CartProvider>
@@ -66,7 +66,7 @@ So we must simulate real provider trees.
 
 ## Example Component
 
-```jsx
+```js
 export default function UserSummary() {
   const { user } = useAuth();
 
@@ -89,4 +89,3 @@ Uses two providers.
 Testing needs both.
 
 ---
-

@@ -51,7 +51,7 @@ true; // Empty array is truthy
 - **Falsy values** in JavaScript include: `false`, `0`, `""` (empty string), `null`, `undefined`, and `NaN`.
 - **Truthy values** include: `true`, objects (`{}`), arrays (`[]`), non-zero numbers, and non-empty strings.
 
-*************
+---
 
 # **3.4.2. Falsy Values in JavaScript**
 
@@ -75,14 +75,14 @@ JavaScript has exactly **8 falsy values**.
 | NaN          | `Boolean(NaN)`       | false          |
 
 ```js
-console.log(Boolean(false));     // false
-console.log(Boolean(0));         // false
-console.log(Boolean(-0));        // false
-console.log(Boolean(0n));        // false
-console.log(Boolean(""));        // false
-console.log(Boolean(null));      // false
+console.log(Boolean(false)); // false
+console.log(Boolean(0)); // false
+console.log(Boolean(-0)); // false
+console.log(Boolean(0n)); // false
+console.log(Boolean("")); // false
+console.log(Boolean(null)); // false
 console.log(Boolean(undefined)); // false
-console.log(Boolean(NaN));       // false
+console.log(Boolean(NaN)); // false
 ```
 
 ## **2. Understanding the double NOT (**`!!`**) operator**
@@ -93,14 +93,14 @@ The double NOT operator converts any value into its Boolean equivalent.
 - Second `!` reverses it again.
 
 ```js
-console.log(!"");   // true
-console.log(!!"");  // false
+console.log(!""); // true
+console.log(!!""); // false
 
-console.log(!{});   // false
-console.log(!!{});  // true
+console.log(!{}); // false
+console.log(!!{}); // true
 
-console.log(![]);   // false
-console.log(!![]);  // true
+console.log(![]); // false
+console.log(!![]); // true
 ```
 
 ## **3. Understanding your three expressions**
@@ -140,19 +140,19 @@ Arrays are truthy, even when empty.
 Predict the output of these expressions.
 
 ```js
-console.log(!!"0");        // true
-console.log(!!"false");    // true
-console.log(!!" ");        // true
-console.log(!!0);          // false
-console.log(!!-1);         // true
-console.log(!!NaN);        // false
-console.log(!!Infinity);   // true
-console.log(!!null);       // false
-console.log(!!undefined);  // false
-console.log(!!0n);         // false
-console.log(!![]);         // true
-console.log(!!{});         // true
-console.log(!![0]);        // true
+console.log(!!"0"); // true
+console.log(!!"false"); // true
+console.log(!!" "); // true
+console.log(!!0); // false
+console.log(!!-1); // true
+console.log(!!NaN); // false
+console.log(!!Infinity); // true
+console.log(!!null); // false
+console.log(!!undefined); // false
+console.log(!!0n); // false
+console.log(!![]); // true
+console.log(!!{}); // true
+console.log(!![0]); // true
 ```
 
 **Important:** JavaScript checks whether a value is truthy or falsy, not whether an array or object is empty.
@@ -168,8 +168,8 @@ console.log(!![0]);        // true
 ```js
 const value = "React";
 
-console.log(!value);        // false
-console.log(!!value);       // true
+console.log(!value); // false
+console.log(!!value); // true
 console.log(Boolean(value)); // true
 ```
 
@@ -179,11 +179,7 @@ console.log(Boolean(value)); // true
 
 ```js
 function UserProfile({ user }) {
-  return (
-    <div>
-      {!!user && <h2>{user.name}</h2>}
-    </div>
-  );
+  return <div>{!!user && <h2>{user.name}</h2>}</div>;
 }
 ```
 
@@ -195,11 +191,7 @@ A common mistake is assuming an empty array is falsy.
 
 ```js
 function UserList({ users }) {
-  return (
-    <div>
-      {users && <p>Users available</p>}
-    </div>
-  );
+  return <div>{users && <p>Users available</p>}</div>;
 }
 ```
 
@@ -211,10 +203,7 @@ Even when `users` is `[]`, the message is displayed because an empty array is tr
 function UserList({ users }) {
   return (
     <div>
-      {users?.length > 0
-        ? <p>Users available</p>
-        : <p>No users found</p>
-      }
+      {users?.length > 0 ? <p>Users available</p> : <p>No users found</p>}
     </div>
   );
 }
@@ -264,8 +253,7 @@ No investment
 However, zero might be a valid investment amount. If you only want to check whether the value exists, use:
 
 ```js
-if (investmentAmount !== null &&
-    investmentAmount !== undefined) {
+if (investmentAmount !== null && investmentAmount !== undefined) {
   console.log("Investment amount:", investmentAmount);
 }
 ```
@@ -405,14 +393,14 @@ JavaScript has exactly eight standard falsy values:
 | `NaN`       | Not a Number                   |
 
 ```js
-console.log(Boolean(false));     // false
-console.log(Boolean(0));         // false
-console.log(Boolean(-0));        // false
-console.log(Boolean(0n));        // false
-console.log(Boolean(""));        // false
-console.log(Boolean(null));      // false
+console.log(Boolean(false)); // false
+console.log(Boolean(0)); // false
+console.log(Boolean(-0)); // false
+console.log(Boolean(0n)); // false
+console.log(Boolean("")); // false
+console.log(Boolean(null)); // false
 console.log(Boolean(undefined)); // false
-console.log(Boolean(NaN));       // false
+console.log(Boolean(NaN)); // false
 ```
 
 ### **Truthy values**
@@ -421,12 +409,12 @@ Every JavaScript value that is not falsy is truthy.
 
 ```js
 console.log(Boolean("Hello")); // true
-console.log(Boolean("0"));     // true
+console.log(Boolean("0")); // true
 console.log(Boolean("false")); // true
-console.log(Boolean(100));     // true
-console.log(Boolean(-10));     // true
-console.log(Boolean([]));      // true
-console.log(Boolean({}));      // true
+console.log(Boolean(100)); // true
+console.log(Boolean(-10)); // true
+console.log(Boolean([])); // true
+console.log(Boolean({})); // true
 console.log(Boolean(function () {})); // true
 ```
 
@@ -525,11 +513,7 @@ Suppose an application displays a dashboard only when the user is authenticated.
 
 ```js
 function Dashboard({ isAuthenticated }) {
-  return (
-    <div>
-      {isAuthenticated && <h2>Welcome to Dashboard</h2>}
-    </div>
-  );
+  return <div>{isAuthenticated && <h2>Welcome to Dashboard</h2>}</div>;
 }
 ```
 
@@ -539,13 +523,9 @@ If false, React renders nothing for that expression.
 
 **Important React pitfall:**
 
-```jsx
+```js
 function ProductList({ products }) {
-  return (
-    <div>
-      {products.length && <ProductItems products={products} />}
-    </div>
-  );
+  return <div>{products.length && <ProductItems products={products} />}</div>;
 }
 ```
 
@@ -553,14 +533,10 @@ If `products.length` is `0`, React renders `0` on the screen.
 
 Better approach:
 
-```jsx
+```js
 function ProductList({ products }) {
   return (
-    <div>
-      {products.length > 0 && (
-        <ProductItems products={products} />
-      )}
-    </div>
+    <div>{products.length > 0 && <ProductItems products={products} />}</div>
   );
 }
 ```
@@ -744,9 +720,9 @@ This is one of the most important JavaScript interview concepts.
 ### **Comparison with practical examples**
 
 ```js
-console.log(0 && 100);  // 0
-console.log(0 || 100);  // 100
-console.log(0 ?? 100);  // 0
+console.log(0 && 100); // 0
+console.log(0 || 100); // 100
+console.log(0 ?? 100); // 0
 
 console.log(false && true); // false
 console.log(false || true); // true
@@ -825,13 +801,9 @@ Using `||` here could incorrectly replace a valid zero balance.
 function UserActions({ permissions }) {
   return (
     <div>
-      {permissions.includes("EDIT_USER") && (
-        <button>Edit User</button>
-      )}
+      {permissions.includes("EDIT_USER") && <button>Edit User</button>}
 
-      {permissions.includes("DELETE_USER") && (
-        <button>Delete User</button>
-      )}
+      {permissions.includes("DELETE_USER") && <button>Delete User</button>}
     </div>
   );
 }
@@ -851,7 +823,7 @@ const currentPage = apiResponse.page ?? 1;
 const pageSize = apiResponse.pageSize || 10;
 
 console.log(currentPage); // 0
-console.log(pageSize);    // 20
+console.log(pageSize); // 20
 ```
 
 The page value `0` is preserved by `??`.
@@ -870,8 +842,8 @@ const timeout = config.timeout ?? 5000;
 const debug = config.debug ?? true;
 
 console.log(retryCount); // 0
-console.log(timeout);    // 5000
-console.log(debug);      // false
+console.log(timeout); // 5000
+console.log(debug); // false
 ```
 
 This is a reliable way to apply defaults while preserving intentionally supplied falsy values.
@@ -881,7 +853,7 @@ This is a reliable way to apply defaults while preserving intentionally supplied
 ### **Rule 1: **`&&`** has higher precedence than **`||`
 
 ```js
-const result = true || false && false;
+const result = true || (false && false);
 
 console.log(result); // true
 ```
@@ -956,6 +928,7 @@ isAuthenticated && checkPermission();
 Output:
 
 ```
+
 ```
 
 The function is not called because the first operand is falsy.

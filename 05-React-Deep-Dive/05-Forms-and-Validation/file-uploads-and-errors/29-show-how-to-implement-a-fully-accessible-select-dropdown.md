@@ -7,11 +7,11 @@ Here is a complete, production-ready **Select Dropdown** compound component buil
 1. **WAI-ARIA Pattern Compliance:** Uses `role="combobox"` on the trigger and `role="listbox"` / `role="option"` inside the menu.
 2. **Full Keyboard Navigation:**
 
-* `Enter` / `Space` / `ArrowDown` / `ArrowUp`: Opens the dropdown.
-* `ArrowDown` / `ArrowUp`: Navigates focused items within the list.
-* `Home` / `End`: Jumps to first or last item.
-* `Escape`: Closes the dropdown and restores focus to trigger.
-* `Type-Ahead Search`: Typing letters jumps focus to matching items.
+- `Enter` / `Space` / `ArrowDown` / `ArrowUp`: Opens the dropdown.
+- `ArrowDown` / `ArrowUp`: Navigates focused items within the list.
+- `Home` / `End`: Jumps to first or last item.
+- `Escape`: Closes the dropdown and restores focus to trigger.
+- `Type-Ahead Search`: Typing letters jumps focus to matching items.
 
 1. **Implicit State Sharing:** Uses React Context so `<Select.Option>` items automatically register themselves with the parent context.
 2. **Controlled & Uncontrolled Support:** Works seamlessly with or without an external `value` state.
@@ -20,7 +20,7 @@ Here is a complete, production-ready **Select Dropdown** compound component buil
 
 ### Step 1: Create the Select Context & Provider
 
-```tsx
+```js
 // src/components/Select/SelectContext.tsx
 import * as React from 'react';
 
@@ -149,7 +149,7 @@ export function Select({
 
 ### Step 2: Implement Trigger & Keyboard Navigation
 
-```tsx
+```js
 // src/components/Select/SelectTrigger.tsx
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
@@ -267,7 +267,7 @@ SelectTrigger.displayName = 'Select.Trigger';
 
 ### Step 3: Implement Content Menu & Option Primitives
 
-```tsx
+```js
 // src/components/Select/SelectContent.tsx
 import * as React from 'react';
 import { useSelectContext } from './SelectContext';
@@ -379,7 +379,7 @@ SelectOption.displayName = 'Select.Option';
 
 ### Step 4: Export Namespace Compound Component
 
-```tsx
+```js
 // src/components/Select/index.ts
 import { Select as RootSelect } from './SelectContext';
 import { SelectTrigger } from './SelectTrigger';
@@ -401,17 +401,17 @@ export type { SelectProps } from './SelectContext';
 
 #### Controlled Example
 
-```tsx
-import { useState } from 'react';
-import { Select } from '@design-system/ui';
+```js
+import { useState } from "react";
+import { Select } from "@design-system/ui";
 
 export function SelectDemo() {
-  const [selectedRole, setSelectedRole] = useState('developer');
+  const [selectedRole, setSelectedRole] = useState("developer");
 
   return (
     <div className="relative w-64">
       <label className="mb-2 block text-sm font-medium">Select Role</label>
-      
+
       <Select value={selectedRole} onChange={setSelectedRole}>
         <Select.Trigger />
 
@@ -423,9 +423,10 @@ export function SelectDemo() {
         </Select.Content>
       </Select>
 
-      <p className="mt-4 text-xs text-gray-500">Selected Role: {selectedRole}</p>
+      <p className="mt-4 text-xs text-gray-500">
+        Selected Role: {selectedRole}
+      </p>
     </div>
   );
 }
-
 ```

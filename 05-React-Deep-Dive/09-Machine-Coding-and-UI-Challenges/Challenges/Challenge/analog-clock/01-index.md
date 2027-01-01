@@ -1,25 +1,28 @@
 ```js
-const clock = document.querySelector('.clock');
-const hoursHand = document.querySelector('.hours-hand');
-const minutesHand = document.querySelector('.minutes-hand');
-const secondsHand = document.querySelector('.seconds-hand');
-const clockDigitsEl = document.querySelector('.digits');
+const clock = document.querySelector(".clock");
+const hoursHand = document.querySelector(".hours-hand");
+const minutesHand = document.querySelector(".minutes-hand");
+const secondsHand = document.querySelector(".seconds-hand");
+const clockDigitsEl = document.querySelector(".digits");
 const clockDigits = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 for (let i = 0; i < clockDigits.length; i++) {
-  const digitsEl = document.createElement('div');
+  const digitsEl = document.createElement("div");
   digitsEl.textContent = clockDigits[i];
-  digitsEl.classList.add('digit');
-  digitsEl.style.left = 50 + Math.sin(((Math.PI *2) / clockDigits.length)* i + 0.5) *45 + '%';
-  digitsEl.style.top = 50 - Math.cos(((Math.PI* 2) / clockDigits.length) *i + 0.5)* 45 + '%';
+  digitsEl.classList.add("digit");
+  digitsEl.style.left =
+    50 + Math.sin(((Math.PI * 2) / clockDigits.length) * i + 0.5) * 45 + "%";
+  digitsEl.style.top =
+    50 - Math.cos(((Math.PI * 2) / clockDigits.length) * i + 0.5) * 45 + "%";
 
   clockDigitsEl.appendChild(digitsEl);
 }
 
 const getTimeInAngles = (date) => {
   return {
-    seconds: (clockDigits.length / 2) *date.getSeconds(),
-    minutes: (clockDigits.length / 2)* date.getMinutes() + date.getSeconds() / 10,
+    seconds: (clockDigits.length / 2) * date.getSeconds(),
+    minutes:
+      (clockDigits.length / 2) * date.getMinutes() + date.getSeconds() / 10,
     hours: date.getMinutes() / 2 + (date.getHours() % clockDigits.length) * 30,
   };
 };
@@ -34,8 +37,6 @@ const setClockHands = () => {
 
 setInterval(setClockHands, 1000);
 setClockHands();
-
-
 ```
 
 This is a vanilla JavaScript **Analog Clock** implementation. Let's convert it into a reusable React component using hooks, while avoiding direct DOM manipulation.
@@ -50,25 +51,15 @@ We will use:
 - React rendering to generate clock digits.
 - CSS transforms to rotate the clock hands.
 
-```jsx
-
-import React, {
-  useEffect,
-  useMemo,
-  useState
-} from "react";
+```js
+import React, { useEffect, useMemo, useState } from "react";
 
 import "./Clock.css";
 
-const digits = [
-  1, 2, 3, 4, 5, 6,
-  7, 8, 9, 10, 11, 12
-];
+const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 function Clock() {
-  const [currentTime, setCurrentTime] = useState(
-    () => new Date()
-  );
+  const [currentTime, setCurrentTime] = useState(() => new Date());
 
   // Update clock every second.
   useEffect(() => {
@@ -88,7 +79,7 @@ function Clock() {
     return {
       seconds: seconds * 6,
       minutes: minutes * 6 + seconds * 0.1,
-      hours: (hours % 12) * 30 + minutes * 0.5
+      hours: (hours % 12) * 30 + minutes * 0.5,
     };
   }, [currentTime]);
 
@@ -96,14 +87,11 @@ function Clock() {
     <div className="clock">
       <div className="digits">
         {digits.map((digit, index) => {
-          const angle =
-            (Math.PI * 2 / 12) * index;
+          const angle = ((Math.PI * 2) / 12) * index;
 
-          const left =
-            50 + Math.sin(angle) * 45;
+          const left = 50 + Math.sin(angle) * 45;
 
-          const top =
-            50 - Math.cos(angle) * 45;
+          const top = 50 - Math.cos(angle) * 45;
 
           return (
             <div
@@ -111,7 +99,7 @@ function Clock() {
               className="digit"
               style={{
                 left: `${left}%`,
-                top: `${top}%`
+                top: `${top}%`,
               }}
             >
               {digit}
@@ -123,21 +111,21 @@ function Clock() {
       <div
         className="hand hours-hand"
         style={{
-          transform: `rotate(${angles.hours}deg)`
+          transform: `rotate(${angles.hours}deg)`,
         }}
       />
 
       <div
         className="hand minutes-hand"
         style={{
-          transform: `rotate(${angles.minutes}deg)`
+          transform: `rotate(${angles.minutes}deg)`,
         }}
       />
 
       <div
         className="hand seconds-hand"
         style={{
-          transform: `rotate(${angles.seconds}deg)`
+          transform: `rotate(${angles.seconds}deg)`,
         }}
       />
 
@@ -147,13 +135,11 @@ function Clock() {
 }
 
 export default Clock;
-
 ```
 
 # **2. CSS styling**
 
 ```css
-
 .clock {
   width: 300px;
   height: 300px;
@@ -212,7 +198,6 @@ export default Clock;
   left: 50%;
   transform: translate(-50%, -50%);
 }
-
 ```
 
 # **3. Understand the vanilla JS to React conversion**
@@ -325,13 +310,10 @@ I would combine:
 - Effect cleanup to prevent multiple timers.
 
 ```javascript
-
 import { useEffect, useState } from "react";
 
 function useClock() {
-  const [currentTime, setCurrentTime] = useState(
-    () => new Date()
-  );
+  const [currentTime, setCurrentTime] = useState(() => new Date());
 
   useEffect(() => {
     let timerId;
@@ -355,10 +337,7 @@ function useClock() {
       }
     };
 
-    document.addEventListener(
-      "visibilitychange",
-      handleVisibilityChange
-    );
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     // Initial synchronization.
     updateClock();
@@ -366,10 +345,7 @@ function useClock() {
     return () => {
       clearTimeout(timerId);
 
-      document.removeEventListener(
-        "visibilitychange",
-        handleVisibilityChange
-      );
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 
@@ -377,7 +353,6 @@ function useClock() {
 }
 
 export default useClock;
-
 ```
 
 ### **Using the custom hook**
@@ -388,9 +363,7 @@ function Clock() {
 
   return (
     <div>
-      <h2>
-        {currentTime.toLocaleTimeString()}
-      </h2>
+      <h2>{currentTime.toLocaleTimeString()}</h2>
     </div>
   );
 }
@@ -567,20 +540,14 @@ function useSystemClock() {
       }
     };
 
-    document.addEventListener(
-      "visibilitychange",
-      handleVisibility
-    );
+    document.addEventListener("visibilitychange", handleVisibility);
 
     update();
 
     return () => {
       clearTimeout(timer);
 
-      document.removeEventListener(
-        "visibilitychange",
-        handleVisibility
-      );
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, []);
 
@@ -617,10 +584,7 @@ Instead, use a monotonic deadline during the active browser session.
 const deadline = performance.now() + 25 * 60 * 1000;
 
 const getRemainingTime = () => {
-  return Math.max(
-    0,
-    deadline - performance.now()
-  );
+  return Math.max(0, deadline - performance.now());
 };
 ```
 
@@ -631,17 +595,14 @@ Now, even if the user changes the system clock, the running timer does not jump 
 Here is a simplified implementation for one browser session.
 
 ```javascript
-
 import { useEffect, useRef, useState } from "react";
 
 const SESSION_DURATION = 25 * 60 * 1000;
 
 function usePomodoro() {
-  const [remainingMs, setRemainingMs] =
-    useState(SESSION_DURATION);
+  const [remainingMs, setRemainingMs] = useState(SESSION_DURATION);
 
-  const [isRunning, setIsRunning] =
-    useState(false);
+  const [isRunning, setIsRunning] = useState(false);
 
   const deadlineRef = useRef(null);
 
@@ -651,10 +612,7 @@ function usePomodoro() {
     let timeoutId;
 
     const update = () => {
-      const remaining = Math.max(
-        0,
-        deadlineRef.current - performance.now()
-      );
+      const remaining = Math.max(0, deadlineRef.current - performance.now());
 
       setRemainingMs(remaining);
 
@@ -674,8 +632,7 @@ function usePomodoro() {
   const start = () => {
     if (isRunning) return;
 
-    deadlineRef.current =
-      performance.now() + remainingMs;
+    deadlineRef.current = performance.now() + remainingMs;
 
     setIsRunning(true);
   };
@@ -683,10 +640,7 @@ function usePomodoro() {
   const pause = () => {
     if (!isRunning) return;
 
-    const remaining = Math.max(
-      0,
-      deadlineRef.current - performance.now()
-    );
+    const remaining = Math.max(0, deadlineRef.current - performance.now());
 
     setRemainingMs(remaining);
     setIsRunning(false);
@@ -703,10 +657,9 @@ function usePomodoro() {
     isRunning,
     start,
     pause,
-    reset
+    reset,
   };
 }
-
 ```
 
 This implementation handles wall-clock changes during a browser session.
@@ -763,20 +716,16 @@ const timerState = {
   status: "running",
   remainingMs: 25 * 60 * 1000,
   startedAtWallClock: Date.now(),
-  startedAtMonotonic: performance.now()
+  startedAtMonotonic: performance.now(),
 };
 ```
 
 While running:
 
 ```javascript
-const elapsed =
-  performance.now() - timerState.startedAtMonotonic;
+const elapsed = performance.now() - timerState.startedAtMonotonic;
 
-const remaining = Math.max(
-  0,
-  timerState.remainingMs - elapsed
-);
+const remaining = Math.max(0, timerState.remainingMs - elapsed);
 ```
 
 Persist the remaining time periodically and on important transitions such as pause, resume, and reset.
@@ -823,11 +772,9 @@ For a robust client, estimate the server's current time using a synchronized ser
 For example:
 
 ```javascript
-const serverOffset =
-  serverTimeMs - Date.now();
+const serverOffset = serverTimeMs - Date.now();
 
-const estimatedServerTime = () =>
-  Date.now() + serverOffset;
+const estimatedServerTime = () => Date.now() + serverOffset;
 ```
 
 A stronger implementation anchors the server timestamp to `performance.now()`:
@@ -835,13 +782,12 @@ A stronger implementation anchors the server timestamp to `performance.now()`:
 ```javascript
 const serverAnchor = {
   serverTimeMs,
-  monotonicTime: performance.now()
+  monotonicTime: performance.now(),
 };
 
 const getEstimatedServerTime = () => {
   return (
-    serverAnchor.serverTimeMs +
-    (performance.now() - serverAnchor.monotonicTime)
+    serverAnchor.serverTimeMs + (performance.now() - serverAnchor.monotonicTime)
   );
 };
 ```

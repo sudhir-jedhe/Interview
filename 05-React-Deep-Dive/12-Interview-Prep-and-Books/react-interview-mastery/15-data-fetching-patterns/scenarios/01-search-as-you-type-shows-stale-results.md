@@ -4,7 +4,7 @@ You're building an autocomplete search box. Users report that when they type qui
 
 **Approach:** This is the classic out-of-order response race condition — a longer query happened to resolve before a shorter one. Fix with `AbortController`: abort the previous request whenever a new keystroke fires a new one, so only the latest request's response can ever be applied.
 
-```jsx
+```js
 function SearchBox() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
@@ -35,7 +35,11 @@ function SearchBox() {
   return (
     <div>
       <input value={query} onChange={(e) => setQuery(e.target.value)} />
-      <ul>{results.map((r) => <li key={r.id}>{r.label}</li>)}</ul>
+      <ul>
+        {results.map((r) => (
+          <li key={r.id}>{r.label}</li>
+        ))}
+      </ul>
     </div>
   );
 }

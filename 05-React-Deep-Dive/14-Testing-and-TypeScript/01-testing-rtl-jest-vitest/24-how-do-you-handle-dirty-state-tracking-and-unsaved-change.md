@@ -6,7 +6,7 @@ Dirty-state tracking without copying full props into state comes down to **stori
 
 Instead of duplicating the full initial record into state, initialize local state as an empty delta map (`{}`). The form displays the patched value during render, and dirtiness is simply whether the diff has keys.
 
-```tsx
+```js
 interface User {
   id: string;
   name: string;
@@ -60,9 +60,9 @@ function UserSettings({ user, onSave }: { user: User; onSave: (diff: Partial<Use
 
 **Why this works:**
 
-* Background cache updates to unmodified fields (like `bio` updated by a collaborator or server-sent event) reflect immediately without blowing away the user's edits.
-* Resetting is an empty object (`setDraftDiff({})`).
-* The payload sent to the API is already a clean `PATCH` payload (`draftDiff`).
+- Background cache updates to unmodified fields (like `bio` updated by a collaborator or server-sent event) reflect immediately without blowing away the user's edits.
+- Resetting is an empty object (`setDraftDiff({})`).
+- The payload sent to the API is already a clean `PATCH` payload (`draftDiff`).
 
 ---
 
@@ -70,7 +70,7 @@ function UserSettings({ user, onSave }: { user: User; onSave: (diff: Partial<Use
 
 If the form does not require input-by-input validation as the user types, let the browser maintain input state using `defaultValue` and a `FormData` snapshot on change.
 
-```tsx
+```js
 function NativeDirtyForm({ initialData, onSubmit }: { initialData: Record<string, string>; onSubmit: (data: FormData) => void }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [isDirty, setIsDirty] = useState(false);
@@ -78,7 +78,7 @@ function NativeDirtyForm({ initialData, onSubmit }: { initialData: Record<string
   const checkDirty = () => {
     if (!formRef.current) return;
     const current = new FormData(formRef.current);
-    
+
     // Check if any field differs from initialData
     const hasChanges = Array.from(current.entries()).some(
       ([key, val]) => String(val) !== (initialData[key] ?? "")
@@ -113,7 +113,7 @@ To block tab closures and back/forward navigation when `isDirty` is true:
 
 #### A. Browser Level (Reload / Close Tab)
 
-```tsx
+```js
 useEffect(() => {
   if (!isDirty) return;
 
@@ -133,7 +133,7 @@ useEffect(() => {
 
 Use the framework blocker hook (such as `useBlocker`) fed directly by the derived `isDirty`:
 
-```tsx
+```js
 import { useBlocker } from "react-router-dom";
 
 function useUnsavedChangesWarning(isDirty: boolean) {
@@ -159,7 +159,7 @@ Instead of cloning and modifying a deep nested object tree, track changes as a f
 
 Dirtiness becomes an $O(1)$ check: **`dirtyFields.size > 0`**.
 
-```tsx
+```js
 import { useState, useCallback, useMemo } from "react";
 
 type Path = string;
@@ -206,8 +206,8 @@ export function usePathDirtyTracker<T extends Record<string, any>>(initialData: 
 
 **Why this stays fast:**
 
-* Typing in a nested input only runs a single primitive check (`Object.is(original, current)`).
-* You avoid deep-cloning sibling arrays or untouched nested objects.
+- Typing in a nested input only runs a single primitive check (`Object.is(original, current)`).
+- You avoid deep-cloning sibling arrays or untouched nested objects.
 
 ---
 
@@ -217,7 +217,7 @@ Arrays often cause false-positive dirtiness when reordered, or cause performance
 
 Track array changes using **Sets of mutated, added, or deleted unique IDs**:
 
-```tsx
+```js
 interface ArrayDeltaTracker<T extends { id: string }> {
   added: Set<string>;
   deleted: Set<string>;
@@ -231,9 +231,9 @@ const [arrayDiff, setArrayDiff] = useState<ArrayDeltaTracker<Item>>({
   modified: new Set(),
 });
 
-const isArrayDirty = 
-  arrayDiff.added.size > 0 || 
-  arrayDiff.deleted.size > 0 || 
+const isArrayDirty =
+  arrayDiff.added.size > 0 ||
+  arrayDiff.deleted.size > 0 ||
   arrayDiff.modified.size > 0;
 
 ```
@@ -246,7 +246,7 @@ When an array reorders, you only compare an array of IDs `[id1, id2, id3]` again
 
 If you use tools like Immer, you do not need to manually compute diffs. Immer exposes **JSON Patches** that record the exact operational deltas during drafting.
 
-```tsx
+```js
 import { produceWithPatches, enablePatches, Patch } from "immer";
 enablePatches();
 
@@ -256,7 +256,7 @@ function updateComplexState(baseState: BigData, recipe: (draft: BigData) => void
 
   // If patches array has items, a mutation occurred
   const isDirty = patches.length > 0;
-  
+
   return { nextState, isDirty, patches };
 }
 
@@ -291,7 +291,8 @@ type DiffMap = Map<string, any> | Record<string, any>;
  * Prevents prototype pollution and infers arrays when keys are numeric.
  */
 export function unflattenDiff(diffs: DiffMap): Record<string, any> {
-  const entries = diffs instanceof Map ? Array.from(diffs.entries()) : Object.entries(diffs);
+  const entries =
+    diffs instanceof Map ? Array.from(diffs.entries()) : Object.entries(diffs);
   const root: Record<string, any> = {};
 
   for (const [path, value] of entries) {
@@ -314,7 +315,11 @@ export function unflattenDiff(diffs: DiffMap): Record<string, any> {
         const nextKey = segments[i + 1];
         const isNextIndex = /^\d+$/.test(nextKey);
 
-        if (!(key in current) || typeof current[key] !== "object" || current[key] === null) {
+        if (
+          !(key in current) ||
+          typeof current[key] !== "object" ||
+          current[key] === null
+        ) {
           // Initialize as Array if next segment is numeric, otherwise Object
           current[key] = isNextIndex ? [] : {};
         }
@@ -326,7 +331,6 @@ export function unflattenDiff(diffs: DiffMap): Record<string, any> {
 
   return root;
 }
-
 ```
 
 ---
@@ -343,7 +347,7 @@ Calling `unflattenDiff(diffs)` directly creates a minimal nested payload contain
 // Input diff map:
 const diffs = new Map([
   ["user.profile.firstName", "Alex"],
-  ["user.contacts.0.phone", "555-0199"]
+  ["user.contacts.0.phone", "555-0199"],
 ]);
 
 const patchPayload = unflattenDiff(diffs);
@@ -355,7 +359,6 @@ const patchPayload = unflattenDiff(diffs);
 //     contacts: [{ phone: "555-0199" }]
 //   }
 // }
-
 ```
 
 #### Strategy B: Full Rehydrated Payload (For `PUT` APIs)
@@ -365,11 +368,12 @@ When the endpoint expects the entire original object with diffs applied, use `st
 ```typescript
 export function applyDiffToOriginal<T extends Record<string, any>>(
   original: T,
-  diffs: DiffMap
+  diffs: DiffMap,
 ): T {
   // Deep clone to keep the original entity immutable
   const cloned = structuredClone(original);
-  const entries = diffs instanceof Map ? Array.from(diffs.entries()) : Object.entries(diffs);
+  const entries =
+    diffs instanceof Map ? Array.from(diffs.entries()) : Object.entries(diffs);
 
   for (const [path, value] of entries) {
     const segments = path.split(".");
@@ -391,7 +395,6 @@ export function applyDiffToOriginal<T extends Record<string, any>>(
 
   return cloned;
 }
-
 ```
 
 ---
@@ -400,7 +403,7 @@ export function applyDiffToOriginal<T extends Record<string, any>>(
 
 In your form submission handler, plug in the target reconstruction function directly:
 
-```tsx
+```js
 async function handleSubmit(event: React.FormEvent) {
   event.preventDefault();
 

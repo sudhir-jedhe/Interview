@@ -2,20 +2,15 @@
 
 Bad:
 
-```jsx
-<th onClick={sort}>
-  Name
-</th>
+```js
+<th onClick={sort}>Name</th>
 ```
 
 Good:
 
-```jsx
+```js
 <th scope="col">
-  <button
-    onClick={sort}
-    aria-label="Sort by name"
-  >
+  <button onClick={sort} aria-label="Sort by name">
     Name
   </button>
 </th>
@@ -29,5 +24,4 @@ Benefits:
 
 ✅ Screen reader friendly
 
-***
-
+---

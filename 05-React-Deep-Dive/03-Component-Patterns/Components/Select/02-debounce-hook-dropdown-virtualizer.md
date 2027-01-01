@@ -12,7 +12,7 @@ This component brings together:
 
 ```typescript
 // hooks/useSelectVirtualizer.ts
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from "react";
 
 // --- 1. Generic Debounce Hook ---
 export function useDebounce<T>(value: T, delayMs = 300): T {
@@ -51,7 +51,7 @@ export function useDropdownVirtualizer({
   const startIndex = Math.max(0, Math.floor(scrollTop / itemHeight) - overscan);
   const endIndex = Math.min(
     totalCount - 1,
-    Math.floor((scrollTop + containerHeight) / itemHeight) + overscan
+    Math.floor((scrollTop + containerHeight) / itemHeight) + overscan,
   );
 
   const virtualRows = [];
@@ -71,14 +71,13 @@ export function useDropdownVirtualizer({
     startIndex,
   };
 }
-
 ```
 
 ---
 
 ### 2. Multi-Select Component Implementation
 
-```tsx
+```js
 // components/EnterpriseMultiSelect.tsx
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useDebounce, useDropdownVirtualizer } from '../hooks/useSelectVirtualizer';
@@ -509,7 +508,7 @@ export function EnterpriseMultiSelect<T extends string | number>({
 
 ### 3. Usage Examples: Virtualized 10,000+ Items & Async Search
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { EnterpriseMultiSelect, MultiSelectOption } from './components/EnterpriseMultiSelect';

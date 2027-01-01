@@ -6,7 +6,7 @@ Because the exact height of the tooltip depends on dynamic text length, we must 
 
 ### The Problem with `useEffect` (Causes Visual Flicker)
 
-```tsx
+```js
 import React, { useState, useRef, useEffect } from 'react';
 
 function BrokenTooltip({ targetRect, text }: { targetRect: DOMRect; text: string }) {
@@ -44,13 +44,13 @@ function BrokenTooltip({ targetRect, text }: { targetRect: DOMRect; text: string
 3. **`useEffect` executes:** Reads `height`, calls `setTop(-calculatedHeight)`.
 4. **Render 2:** DOM node updates to the correct offset.
 5. **Browser Paint 2:** Tooltip snaps into place.
-*Result:* The user sees a split-second **flash/flicker** as the element jumps across the screen.
+   _Result:_ The user sees a split-second **flash/flicker** as the element jumps across the screen.
 
 ---
 
 ### The Fix with `useLayoutEffect` (Zero Flicker)
 
-```tsx
+```js
 import React, { useState, useRef, useLayoutEffect } from 'react';
 
 function SmoothTooltip({ targetRect, text }: { targetRect: DOMRect; text: string }) {
@@ -87,11 +87,11 @@ function SmoothTooltip({ targetRect, text }: { targetRect: DOMRect; text: string
 2. **Layout Phase (`useLayoutEffect`):** React runs the layout effect immediately, measures `height`, and triggers `setTop()`.
 3. **Synchronous Re-render:** React immediately executes the re-render pass synchronously before yielding the thread.
 4. **Browser Paint:** The browser renders the frame once with the tooltip already in its exact target position.
-*Result:* **Zero flicker**, the element appears directly above the button on frame 1.
+   _Result:_ **Zero flicker**, the element appears directly above the button on frame 1.
 
 ---
 
 ### When to Choose Which
 
-* Use **`useLayoutEffect`** exclusively for DOM measurements and layout-dependent state adjustments (tooltips, popovers, custom dropdown positioning, canvas resizing, measuring element scroll positions).
-* Use **`useEffect`** for all standard side effects (data fetching, subscriptions, setting document titles, analytic trackers) so you don't unnecessarily block browser painting.
+- Use **`useLayoutEffect`** exclusively for DOM measurements and layout-dependent state adjustments (tooltips, popovers, custom dropdown positioning, canvas resizing, measuring element scroll positions).
+- Use **`useEffect`** for all standard side effects (data fetching, subscriptions, setting document titles, analytic trackers) so you don't unnecessarily block browser painting.

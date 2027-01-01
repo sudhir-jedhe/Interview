@@ -6,7 +6,7 @@ Build `app/articles/[id]/page.tsx`: a Server Component that fetches an article f
 
 ## Solution
 
-```tsx
+```js
 // app/articles/[id]/actions.ts
 'use server'
 
@@ -22,7 +22,7 @@ export async function likeArticle(articleId: string) {
 }
 ```
 
-```tsx
+```js
 // app/articles/[id]/LikeButton.tsx
 'use client'
 
@@ -48,7 +48,7 @@ export function LikeButton({ articleId, initialLikes }: { articleId: string; ini
 }
 ```
 
-```tsx
+```js
 // app/articles/[id]/page.tsx — Server Component, no directive
 import { LikeButton } from './LikeButton'
 

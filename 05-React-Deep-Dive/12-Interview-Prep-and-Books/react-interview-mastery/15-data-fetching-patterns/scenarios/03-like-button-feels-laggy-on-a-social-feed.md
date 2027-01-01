@@ -4,7 +4,7 @@ Product wants likes to feel instant when tapped, even on a slow connection, but 
 
 **Approach:** Use an optimistic update: flip the UI state immediately, fire the mutation in the background, and roll back with a toast if it fails. Keep a snapshot of prior state so rollback is exact.
 
-```jsx
+```js
 function LikeButton({ post }) {
   const [liked, setLiked] = useState(post.likedByMe);
   const [count, setCount] = useState(post.likeCount);

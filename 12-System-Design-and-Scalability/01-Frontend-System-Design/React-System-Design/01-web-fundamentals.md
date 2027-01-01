@@ -932,7 +932,7 @@ Enterprise frontend must handle errors robustly.
 
 React catches rendering errors:
 
-```jsx
+```js
 class ErrorBoundary extends React.Component {
   state = {
     hasError: false,

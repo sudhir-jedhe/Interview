@@ -6,8 +6,8 @@
 
 ### `<Fragment>...</Fragment>` or `<>...</>`
 
-* **`children`**: The elements you want to group.
-* **Canary Feature (Refs on Fragments):** In modern React canary releases, Fragments can accept a `ref` attribute. This allows you to interact with or measure underlying DOM nodes across a group of elements without needing an extra wrapper DOM element.
+- **`children`**: The elements you want to group.
+- **Canary Feature (Refs on Fragments):** In modern React canary releases, Fragments can accept a `ref` attribute. This allows you to interact with or measure underlying DOM nodes across a group of elements without needing an extra wrapper DOM element.
 
 ---
 
@@ -17,7 +17,7 @@
 
 Every React component must return a single root element. If you have adjacent elements (like table rows, list items, or sibling tags), wrapping them in a Fragment satisfies React's rule without bloating your HTML.
 
-```jsx
+```js
 function TableRow() {
   return (
     <>
@@ -26,7 +26,6 @@ function TableRow() {
     </>
   );
 }
-
 ```
 
 ### Grouping elements with text
@@ -37,16 +36,15 @@ You can use fragments to interleave text and elements cleanly without breaking C
 
 If you need to render a list of items where each item produces multiple elements, you must use the explicit `<Fragment key="{id}">` syntax so you can pass a `key` prop (the short syntax `<>...</>` does not accept attributes or keys).
 
-```jsx
+```js
 function Glossary({ items }) {
-  return items.map(item => (
+  return items.map((item) => (
     <Fragment key={item.id}>
       <dt>{item.term}</dt>
       <dd>{item.description}</dd>
     </Fragment>
   ));
 }
-
 ```
 
 ### Advanced Canary Feature: Refs and DOM Interactivity

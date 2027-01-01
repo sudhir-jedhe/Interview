@@ -8,12 +8,12 @@
 2. Introduce a single `cart` slice as the one source of truth for cart data, and delete the local `useState` copies and the event emitter entirely — every add/remove goes through `dispatch`.
 3. Each component reads from the same store via `useSelector`, so there is no possibility of the badge, mini-cart, and checkout page disagreeing — they're all deriving from the same object at the same instant.
 
-```jsx
+```js
 // features/cart/cartSlice.js
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
 const cartSlice = createSlice({
-  name: 'cart',
+  name: "cart",
   initialState: { items: [] },
   reducers: {
     itemAdded(state, action) {

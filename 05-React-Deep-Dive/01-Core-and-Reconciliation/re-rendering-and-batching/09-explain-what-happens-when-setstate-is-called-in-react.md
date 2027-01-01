@@ -46,7 +46,7 @@ Re-render: React re-renders the component (and its child components if needed) w
 Asynchronous: State updates may be asynchronous, meaning React doesn't immediately apply the state change; it schedules it for later to optimize performance
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = React.useState(0);
 

@@ -61,17 +61,13 @@ Only the necessary text update is committed
 Previous:
 
 ```html
-<div>
-  Hello
-</div>
+<div>Hello</div>
 ```
 
 Next:
 
 ```html
-<span>
-  Hello
-</span>
+<span> Hello </span>
 ```
 
 React treats these as different element types.
@@ -82,18 +78,14 @@ It generally replaces the old host element with the new one. Relevant component 
 
 Previous:
 
-```jsx
-<div className="old">
-  Hello
-</div>
+```js
+<div className="old">Hello</div>
 ```
 
 Next:
 
-```jsx
-<div className="new">
-  Hello
-</div>
+```js
+<div className="new">Hello</div>
 ```
 
 React can reuse the existing DOM element and update the changed attribute.
@@ -122,9 +114,7 @@ Consider:
 
 ```javascript
 function UserList({ users }) {
-  return users.map(user => (
-    <UserCard key={user.id} user={user} />
-  ));
+  return users.map((user) => <UserCard key={user.id} user={user} />);
 }
 ```
 
@@ -164,16 +154,14 @@ Imagine a shopping cart:
 const products = [
   { id: 101, name: "Laptop" },
   { id: 102, name: "Phone" },
-  { id: 103, name: "Tablet" }
+  { id: 103, name: "Tablet" },
 ];
 ```
 
 Incorrect:
 
 ```javascript
-products.map((product, index) => (
-  <ProductCard key={index} product={product} />
-));
+products.map((product, index) => <ProductCard key={index} product={product} />);
 ```
 
 If the first product is removed, React may reuse the component previously associated with another product.
@@ -183,8 +171,5 @@ If each card has local state, such as an expanded description or input value, th
 Correct:
 
 ```javascript
-products.map(product => (
-  <ProductCard key={product.id} product={product} />
-));
+products.map((product) => <ProductCard key={product.id} product={product} />);
 ```
-

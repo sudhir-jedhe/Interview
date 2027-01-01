@@ -1,6 +1,6 @@
 # Error Boundary Wrapping Suspense to Catch Failed Chunk Loads
 
-```jsx
+```js
 class ErrorBoundary extends React.Component {
   state = { hasError: false };
   static getDerivedStateFromError() {
@@ -11,7 +11,9 @@ class ErrorBoundary extends React.Component {
       return (
         <p>
           Something failed to load.{" "}
-          <button onClick={() => this.setState({ hasError: false })}>Retry</button>
+          <button onClick={() => this.setState({ hasError: false })}>
+            Retry
+          </button>
         </p>
       );
     }

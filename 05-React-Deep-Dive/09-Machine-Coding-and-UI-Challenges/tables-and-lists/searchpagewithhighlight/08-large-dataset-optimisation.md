@@ -14,9 +14,8 @@ Use:
 npm install react-window
 ```
 
-```tsx
-import { FixedSizeList }
-from "react-window";
+```js
+import { FixedSizeList } from "react-window";
 ```
 
 Render only visible rows.
@@ -31,5 +30,4 @@ With virtualisation:
 O(visible rows)
 ```
 
-***
-
+---

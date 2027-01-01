@@ -1,6 +1,6 @@
 # What Does This Render?
 
-```jsx
+```js
 function Wrapper({ children }) {
   return <div>{children}</div>;
 }
@@ -8,7 +8,9 @@ function Wrapper({ children }) {
 function App() {
   return (
     <Wrapper>
-      {[1, 2, 3].map(n => <span key={n}>{n}</span>)}
+      {[1, 2, 3].map((n) => (
+        <span key={n}>{n}</span>
+      ))}
       Hello
     </Wrapper>
   );

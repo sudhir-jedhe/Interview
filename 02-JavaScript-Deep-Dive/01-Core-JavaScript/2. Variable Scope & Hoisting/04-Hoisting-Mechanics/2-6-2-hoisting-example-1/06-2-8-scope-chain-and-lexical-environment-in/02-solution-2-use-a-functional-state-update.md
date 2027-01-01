@@ -22,7 +22,7 @@ This works because the functional updater receives the latest queued state inste
 
 Consider a product-filter component.
 
-```jsx
+```js
 function ProductList() {
   const [category, setCategory] = useState("Electronics");
 
@@ -30,11 +30,7 @@ function ProductList() {
     console.log("Selected category:", category);
   }
 
-  return (
-    <button onClick={handleFilter}>
-      Filter Products
-    </button>
-  );
+  return <button onClick={handleFilter}>Filter Products</button>;
 }
 ```
 
@@ -92,14 +88,14 @@ function useCounter(initialValue = 0) {
   return {
     count,
     increment,
-    decrement
+    decrement,
   };
 }
 ```
 
 Usage:
 
-```jsx
+```js
 function Counter() {
   const { count, increment, decrement } = useCounter(10);
 
@@ -244,13 +240,13 @@ Try explaining these scenarios without running the code first.
 let x = "Global";\
 \
 function outer() {\
-  let x = "Outer";\
+ let x = "Outer";\
 \
-  function inner() {\
-    console.log(x);\
-  }\
+ function inner() {\
+ console.log(x);\
+ }\
 \
-  return inner;\
+ return inner;\
 }\
 \
 const fn = outer();\
@@ -265,8 +261,8 @@ inner was defined inside outer, so it retains access to outer's lexical environm
 let count = 10;\
 \
 function test() {\
-  console.log(count);\
-  let count = 20;\
+ console.log(count);\
+ let count = 20;\
 }\
 \
 test();
@@ -280,12 +276,12 @@ The local count shadows the outer count but remains uninitialized at the time of
 const value = "A";\
 \
 function first() {\
-  const value = "B";\
-  second();\
+ const value = "B";\
+ second();\
 }\
 \
 function second() {\
-  console.log(value);\
+ console.log(value);\
 }\
 \
 first();
@@ -297,8 +293,8 @@ second was defined in the global lexical environment. It does not use first's lo
 **Scenario 4: What is the output?**
 
 function create() {\
-  let total = 0;\
-  return () => ++total;\
+ let total = 0;\
+ return () => ++total;\
 }\
 \
 const a = create();\
@@ -315,4 +311,3 @@ Each create() invocation establishes a separate total binding retained by its re
 Hide answers
 
 **Recommended next topic: 2.9 – Closures in Depth: Practical JavaScript Patterns, Memory Management, Module Patterns, and React Stale Closure Problems.**
-

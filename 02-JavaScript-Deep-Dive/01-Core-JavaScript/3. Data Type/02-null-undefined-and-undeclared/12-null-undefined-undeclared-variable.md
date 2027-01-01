@@ -1,5 +1,4 @@
-
-******************
+---
 
 # **3.2.5. JavaScript **`null`**, **`undefined`**, and Undeclared Variables**
 
@@ -46,7 +45,7 @@ const primitiveTypes = [
   "boolean",
   "undefined",
   "symbol",
-  "null"
+  "null",
 ];
 ```
 
@@ -138,7 +137,7 @@ console.log(getUser());
 ```js
 const user = {
   name: "Sudhir",
-  age: 30
+  age: 30,
 };
 
 console.log(user.name);
@@ -211,7 +210,7 @@ console.log(user === null);
 ```js
 let selectedUser = {
   id: 101,
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 selectedUser = null;
@@ -484,7 +483,7 @@ Consider:
 ```js
 const user = {
   name: "Sudhir",
-  email: undefined
+  email: undefined,
 };
 
 console.log(user.phone);
@@ -531,7 +530,7 @@ Remember:
 ```js
 const apiResponse = {
   userName: "Sudhir",
-  email: undefined
+  email: undefined,
 };
 
 if (Object.hasOwn(apiResponse, "email")) {
@@ -674,9 +673,9 @@ console.log(user?.address?.city);
 const response = {
   user: {
     profile: {
-      name: "Sudhir"
-    }
-  }
+      name: "Sudhir",
+    },
+  },
 };
 
 console.log(response.user?.profile?.name);
@@ -713,7 +712,7 @@ Suppose a user profile API returns:
 const user = {
   name: "Sudhir",
   email: null,
-  phone: undefined
+  phone: undefined,
 };
 ```
 
@@ -737,7 +736,7 @@ React controlled text inputs should receive a string value, not switch between `
 
 Incorrect:
 
-```jsx
+```js
 <input value={user.email} onChange={handleChange} />
 ```
 
@@ -745,11 +744,8 @@ If `user.email` is null or undefined, this can lead to controlled/uncontrolled i
 
 Better:
 
-```jsx
-<input
-  value={user.email ?? ""}
-  onChange={handleChange}
-/>
+```js
+<input value={user.email ?? ""} onChange={handleChange} />
 ```
 
 ### **Scenario 3: Default API values**
@@ -758,7 +754,7 @@ Better:
 const response = {
   accountBalance: 0,
   accountHolder: null,
-  currency: undefined
+  currency: undefined,
 };
 
 const balance = response.accountBalance ?? 1000;
@@ -839,7 +835,6 @@ console.log(a === null);
 console.log(Boolean(a));
 // false
 
-
 // UNDEFINED
 let b;
 
@@ -852,14 +847,12 @@ console.log(typeof b);
 console.log(b === undefined);
 // true
 
-
 // UNDECLARED
 console.log(typeof unknownVariable);
 // undefined
 
 // console.log(unknownVariable);
 // ReferenceError
-
 
 // LOOSE EQUALITY
 console.log(null == undefined);
@@ -868,14 +861,12 @@ console.log(null == undefined);
 console.log(null === undefined);
 // false
 
-
 // NULLISH COALESCING
 console.log(null ?? "Default");
 // Default
 
 console.log(0 ?? "Default");
 // 0
-
 
 // OPTIONAL CHAINING
 const user = null;

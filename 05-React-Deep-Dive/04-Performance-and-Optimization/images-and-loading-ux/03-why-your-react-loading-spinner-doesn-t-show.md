@@ -2,12 +2,12 @@
 
 🚨 **You forced React to update the DOM synchronously. So why is the screen still frozen?**
 
-Imagine you’re exporting a large CSV file in React. You want to show a loading spinner *before* the heavy calculation blocks the main thread, so you reach for `flushSync`:
+Imagine you’re exporting a large CSV file in React. You want to show a loading spinner _before_ the heavy calculation blocks the main thread, so you reach for `flushSync`:
 
 ❌ **The Trap:**
 
-```jsx
-import { flushSync } from 'react-dom';
+```js
+import { flushSync } from "react-dom";
 
 async function handleExport() {
   // Forces React to commit the spinner to the DOM immediately
@@ -20,7 +20,6 @@ async function handleExport() {
   downloadCSV(csv);
   setIsExporting(false);
 }
-
 ```
 
 **Why doesn't the spinner appear?**
@@ -28,15 +27,15 @@ async function handleExport() {
 Because **updating the DOM** and **painting pixels to the screen** are two completely different steps in the browser lifecycle.
 
 1. **`flushSync` only covers React's commit phase.** It forces React to synchronously insert `<Spinner/>` into the DOM.
-2. **Microtasks block the next paint.** When you hit `await` (or run synchronous JS right after), the browser processes the microtask queue *before* moving to its rendering/paint phase.
+2. **Microtasks block the next paint.** When you hit `await` (or run synchronous JS right after), the browser processes the microtask queue _before_ moving to its rendering/paint phase.
 3. **The main thread locks up.** `generateLargeCSV()` starts executing before the browser ever gets a frame to paint your spinner.
 
 ✅ **The Fix: Yield to the Browser's Paint Cycle**
 
 Give the browser a brief breathing room (`requestAnimationFrame` + `setTimeout`, or a `scheduler.yield()` / macrotask) so it can actually paint the committed DOM before the heavy work begins:
 
-```jsx
-import { flushSync } from 'react-dom';
+```js
+import { flushSync } from "react-dom";
 
 // Helper to let the browser paint committed DOM updates
 const waitForPaint = () =>
@@ -56,10 +55,9 @@ async function handleExport() {
   downloadCSV(csv);
   setIsExporting(false);
 }
-
 ```
 
-*(Bonus tip: For truly massive CSV exports, move `generateLargeCSV` into a **Web Worker** so the UI never freezes at all!)*
+_(Bonus tip: For truly massive CSV exports, move `generateLargeCSV` into a **Web Worker** so the UI never freezes at all!)_
 
 💡 **The Key Takeaway:**
 

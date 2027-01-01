@@ -71,7 +71,7 @@ Problems:
 
 Create a reusable Card component.
 
-```jsx
+```js
 function Card({ title, children, footer }) {
   return (
     <div className="card">
@@ -79,13 +79,9 @@ function Card({ title, children, footer }) {
         <h3>{title}</h3>
       </div>
 
-      <div className="card-content">
-        {children}
-      </div>
+      <div className="card-content">{children}</div>
 
-      <div className="card-footer">
-        {footer}
-      </div>
+      <div className="card-footer">{footer}</div>
     </div>
   );
 }
@@ -93,13 +89,10 @@ function Card({ title, children, footer }) {
 
 Revenue card:
 
-```jsx
+```js
 function RevenueCard() {
   return (
-    <Card
-      title="Revenue"
-      footer={<button>View Details</button>}
-    >
+    <Card title="Revenue" footer={<button>View Details</button>}>
       <h2>₹5,00,000</h2>
       <p>Monthly Revenue</p>
     </Card>
@@ -109,13 +102,10 @@ function RevenueCard() {
 
 Customer card:
 
-```jsx
+```js
 function CustomerCard() {
   return (
-    <Card
-      title="Customers"
-      footer={<button>View Customers</button>}
-    >
+    <Card title="Customers" footer={<button>View Customers</button>}>
       <h2>1000</h2>
       <p>Total Customers</p>
     </Card>
@@ -136,4 +126,3 @@ Header + Content + Footer
 Monthly revenue
 
 **CustomerCard**
-

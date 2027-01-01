@@ -6,7 +6,7 @@ You're given this page, which has a visible layout-shift bug — the article's
 text jumps down noticeably once the cover image finishes loading, especially
 on slow connections:
 
-```jsx
+```js
 // app/blog/[slug]/page.jsx — BROKEN
 export default async function ArticlePage({ params }) {
   const post = await getPost(params.slug);
@@ -39,9 +39,9 @@ Convert it to `next/image`, fixing the layout shift, given:
 
 ## Solution
 
-```jsx
+```js
 // app/blog/[slug]/page.jsx — FIXED
-import Image from 'next/image';
+import Image from "next/image";
 
 export default async function ArticlePage({ params }) {
   const post = await getPost(params.slug);
@@ -55,7 +55,7 @@ export default async function ArticlePage({ params }) {
         height={post.coverHeight}
         priority
         sizes="100vw"
-        style={{ width: '100%', height: 'auto' }}
+        style={{ width: "100%", height: "auto" }}
       />
       <h1>{post.title}</h1>
       <div dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
@@ -69,7 +69,7 @@ export default async function ArticlePage({ params }) {
 module.exports = {
   images: {
     remotePatterns: [
-      { protocol: 'https', hostname: 'cdn.example-blog.com', pathname: '/**' },
+      { protocol: "https", hostname: "cdn.example-blog.com", pathname: "/**" },
     ],
   },
 };

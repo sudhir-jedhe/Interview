@@ -78,7 +78,7 @@ debouncedFn.flush();
 
 By structuring the `debounce` function this way, you have a highly reusable and robust utility for controlling function invocation frequency, suitable for event handlers, input processing, and more.
 
-********************
+---
 
 # **JavaScript Debounce with **`cancel()`** and **`flush()`
 
@@ -182,10 +182,7 @@ Let's understand the important concepts.
 Consider:
 
 ```javascript
-const search = debounce(
-  (value) => console.log(value),
-  1000
-);
+const search = debounce((value) => console.log(value), 1000);
 
 search("React");
 
@@ -199,10 +196,7 @@ But your implementation calls `fn(...args)` using the arguments passed to `flush
 ### **Problem 2: **`flush()`** can execute without pending work**
 
 ```javascript
-const log = debounce(
-  () => console.log("Hello"),
-  1000
-);
+const log = debounce(() => console.log("Hello"), 1000);
 
 log.flush();
 log.flush();
@@ -300,7 +294,7 @@ debounced("JavaScript");
 The stored arguments become:
 
 ```javascript
-["JavaScript"]
+["JavaScript"];
 ```
 
 **B. **`lastThis`
@@ -313,7 +307,7 @@ const user = {
 
   search: debounce(function (value) {
     console.log(this.name, value);
-  }, 1000)
+  }, 1000),
 };
 
 user.search("React");
@@ -404,7 +398,7 @@ const debouncedFn = debounce(() => {
 
 debouncedFn.flush(); // No execution
 
-debouncedFn();       // Schedules execution
+debouncedFn(); // Schedules execution
 
 debouncedFn.flush(); // Hello
 debouncedFn.flush(); // No additional execution
@@ -418,7 +412,7 @@ Without debounce, every keystroke triggers an API request.
 
 With debounce, the API request executes after the user stops typing.
 
-```jsx
+```js
 import { useEffect, useMemo, useState } from "react";
 
 function debounce(fn, wait) {
@@ -449,14 +443,14 @@ function EmployeeSearch() {
         if (!value.trim()) return;
 
         const response = await fetch(
-          `/api/employees?search=${encodeURIComponent(value)}`
+          `/api/employees?search=${encodeURIComponent(value)}`,
         );
 
         const employees = await response.json();
 
         console.log(employees);
       }, 500),
-    []
+    [],
   );
 
   useEffect(() => {

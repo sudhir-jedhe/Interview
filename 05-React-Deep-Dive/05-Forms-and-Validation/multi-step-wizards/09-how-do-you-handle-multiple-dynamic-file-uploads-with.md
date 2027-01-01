@@ -6,19 +6,21 @@ Managing multiple dynamic file uploads within a multi-step wizard requires track
 
 ```typescript
 // types/batch-upload-wizard.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 export const UploadedFileSchema = z.object({
   id: z.string(),
-  fileKey: z.string().startsWith('uploads/temp/'),
+  fileKey: z.string().startsWith("uploads/temp/"),
   fileName: z.string().min(1),
   fileSize: z.number().positive(),
   mimeType: z.string(),
 });
 
 export const BatchStepSchema = z.object({
-  projectName: z.string().min(2, 'Project name is required'),
-  documents: z.array(UploadedFileSchema).min(1, 'At least one file must be uploaded'),
+  projectName: z.string().min(2, "Project name is required"),
+  documents: z
+    .array(UploadedFileSchema)
+    .min(1, "At least one file must be uploaded"),
 });
 
 export type UploadedFileMeta = z.infer<typeof UploadedFileSchema>;
@@ -36,12 +38,11 @@ export interface FileUploadItem {
   id: string;
   file: File;
   progress: number;
-  status: 'pending' | 'uploading' | 'completed' | 'error';
+  status: "pending" | "uploading" | "completed" | "error";
   fileKey?: string;
   error?: string;
   xhr?: XMLHttpRequest;
 }
-
 ```
 
 ---
@@ -50,12 +51,17 @@ export interface FileUploadItem {
 
 ```typescript
 // app/actions/batch-upload.ts
-'use server';
+"use server";
 
-import { S3Client, PutObjectCommand, CopyObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { BatchStepSchema, type WizardState } from '@/types/batch-upload-wizard';
-import db from '@/lib/db';
+import {
+  S3Client,
+  PutObjectCommand,
+  CopyObjectCommand,
+  DeleteObjectCommand,
+} from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { BatchStepSchema, type WizardState } from "@/types/batch-upload-wizard";
+import db from "@/lib/db";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -68,8 +74,11 @@ const s3 = new S3Client({
 const BUCKET_NAME = process.env.AWS_S3_BUCKET_NAME!;
 
 // 1. Generate presigned URL for a single file in the batch
-export async function getPresignedBatchFileUrlAction(fileName: string, mimeType: string) {
-  const safeName = fileName.replace(/[^a-zA-Z0-9.-]/g, '_');
+export async function getPresignedBatchFileUrlAction(
+  fileName: string,
+  mimeType: string,
+) {
+  const safeName = fileName.replace(/[^a-zA-Z0-9.-]/g, "_");
   const tempKey = `uploads/temp/${crypto.randomUUID()}-${safeName}`;
 
   const command = new PutObjectCommand({
@@ -85,24 +94,26 @@ export async function getPresignedBatchFileUrlAction(fileName: string, mimeType:
 // 2. Finalize batch submission
 export async function finalizeBatchWizardAction(
   prevState: WizardState,
-  formData: FormData
+  formData: FormData,
 ): Promise<WizardState> {
-  const intent = formData.get('intent') as 'next' | 'back' | 'submit';
+  const intent = formData.get("intent") as "next" | "back" | "submit";
 
-  if (intent === 'back') {
+  if (intent === "back") {
     return { ...prevState, currentStep: 1, error: null };
   }
 
   // Parse JSON-encoded documents array from hidden input
   let parsedDocs = [];
   try {
-    parsedDocs = JSON.parse((formData.get('documentsPayload') as string) || '[]');
+    parsedDocs = JSON.parse(
+      (formData.get("documentsPayload") as string) || "[]",
+    );
   } catch {
-    return { ...prevState, error: 'Malformed document metadata payload' };
+    return { ...prevState, error: "Malformed document metadata payload" };
   }
 
   const raw = {
-    projectName: formData.get('projectName'),
+    projectName: formData.get("projectName"),
     documents: parsedDocs,
   };
 
@@ -111,7 +122,7 @@ export async function finalizeBatchWizardAction(
     return {
       ...prevState,
       fieldErrors: validated.error.flatten().fieldErrors,
-      error: 'Please fix validation errors and ensure uploads are complete.',
+      error: "Please fix validation errors and ensure uploads are complete.",
     };
   }
 
@@ -126,11 +137,14 @@ export async function finalizeBatchWizardAction(
   }
 
   // Final step: Promote S3 keys & persist to DB
-  if (intent === 'submit' && prevState.currentStep === 2) {
+  if (intent === "submit" && prevState.currentStep === 2) {
     try {
       const permanentDocs = await Promise.all(
         prevState.documents.map(async (doc) => {
-          const permKey = doc.fileKey.replace('uploads/temp/', 'documents/permanent/');
+          const permKey = doc.fileKey.replace(
+            "uploads/temp/",
+            "documents/permanent/",
+          );
 
           // S3 Server-side Copy
           await s3.send(
@@ -138,8 +152,8 @@ export async function finalizeBatchWizardAction(
               Bucket: BUCKET_NAME,
               CopySource: `${BUCKET_NAME}/${encodeURIComponent(doc.fileKey)}`,
               Key: permKey,
-              MetadataDirective: 'COPY',
-            })
+              MetadataDirective: "COPY",
+            }),
           );
 
           // S3 Temp Object Cleanup
@@ -147,11 +161,11 @@ export async function finalizeBatchWizardAction(
             new DeleteObjectCommand({
               Bucket: BUCKET_NAME,
               Key: doc.fileKey,
-            })
+            }),
           );
 
           return { ...doc, fileKey: permKey };
-        })
+        }),
       );
 
       await db.project.create({
@@ -176,14 +190,13 @@ export async function finalizeBatchWizardAction(
     } catch (err: any) {
       return {
         ...prevState,
-        error: err.message || 'Failed to finalize project files.',
+        error: err.message || "Failed to finalize project files.",
       };
     }
   }
 
   return prevState;
 }
-
 ```
 
 ---
@@ -192,7 +205,7 @@ export async function finalizeBatchWizardAction(
 
 Using `XMLHttpRequest` gives real-time `upload.onprogress` hooks and cancellation (`xhr.abort()`):
 
-```tsx
+```js
 // app/components/BatchFileUploader.tsx
 'use client';
 
@@ -399,7 +412,7 @@ export function BatchFileUploader({ files, onFilesChange, error }: BatchUploader
 
 ### Step 4: Multi-Step Wizard Integration
 
-```tsx
+```js
 // app/components/BatchWizardClient.tsx
 'use client';
 
@@ -533,6 +546,6 @@ export function BatchWizardClient() {
 
 ### Core Resilience Checklist
 
-* **Decoupled Binary Streams via `XMLHttpRequest`:** Avoid sending binaries through Server Actions. Direct-to-S3 uploads with `xhr.upload.onprogress` give users live progress bars without taxing the server.
-* **Metadata Marshalling via Hidden Input:** Serializing confirmed file descriptors as a JSON string (`documentsPayload`) ensures dynamic array lengths validate cleanly against Zod schemas.
-* **Lifecycle Purge & S3 Promotion:** The server-side `CopyObjectCommand` moves files from `uploads/temp/` to permanent folders during Step 2 finalization, while an S3 Lifecycle rule automatically sweeps unfinalized temporary files after 24 hours.
+- **Decoupled Binary Streams via `XMLHttpRequest`:** Avoid sending binaries through Server Actions. Direct-to-S3 uploads with `xhr.upload.onprogress` give users live progress bars without taxing the server.
+- **Metadata Marshalling via Hidden Input:** Serializing confirmed file descriptors as a JSON string (`documentsPayload`) ensures dynamic array lengths validate cleanly against Zod schemas.
+- **Lifecycle Purge & S3 Promotion:** The server-side `CopyObjectCommand` moves files from `uploads/temp/` to permanent folders during Step 2 finalization, while an S3 Lifecycle rule automatically sweeps unfinalized temporary files after 24 hours.

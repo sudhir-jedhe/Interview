@@ -1,17 +1,17 @@
 ```js
-const root = document.querySelector('.grid');
+const root = document.querySelector(".grid");
 const rows = window.innerHeight / 60 - 3,
   cols = window.innerWidth / 60 - 3;
 const state = [];
 
 const fragment = document.createDocumentFragment();
 for (let i = 0; i < rows; i++) {
-  const row = document.createElement('div');
-  row.classList.add('row');
+  const row = document.createElement("div");
+  row.classList.add("row");
   state.push([]);
   for (let j = 0; j < cols; j++) {
-    const box = document.createElement('div');
-    box.classList.add('box');
+    const box = document.createElement("div");
+    box.classList.add("box");
     box.dataset.x = i;
     box.dataset.y = j;
     state[i].push(box);
@@ -22,17 +22,17 @@ for (let i = 0; i < rows; i++) {
 root.appendChild(fragment);
 
 let x1, y1;
-root.addEventListener('mousedown', event => {
-  if (event.target.classList.contains('box')) {
+root.addEventListener("mousedown", (event) => {
+  if (event.target.classList.contains("box")) {
     x1 = event.target.dataset.x;
     y1 = event.target.dataset.y;
     markCells(x1, y1, x1, y1);
   }
 });
 
-root.addEventListener('mousemove', event => {
+root.addEventListener("mousemove", (event) => {
   if (x1 && y1) {
-    if (event.target.classList.contains('box')) {
+    if (event.target.classList.contains("box")) {
       const x2 = event.target.dataset.x;
       const y2 = event.target.dataset.y;
       unmarkCells();
@@ -41,9 +41,9 @@ root.addEventListener('mousemove', event => {
   }
 });
 
-root.addEventListener('mouseup', clearAction);
+root.addEventListener("mouseup", clearAction);
 
-root.addEventListener('mouseleave', clearAction);
+root.addEventListener("mouseleave", clearAction);
 
 function clearAction() {
   x1 = null;
@@ -60,7 +60,7 @@ function markCells(x2, y2) {
 
     for (let i = minRow; i <= maxRow; i++) {
       for (let j = minCol; j <= maxCol; j++) {
-        state[i][j].style.backgroundColor = 'skyblue';
+        state[i][j].style.backgroundColor = "skyblue";
       }
     }
   }
@@ -69,12 +69,10 @@ function markCells(x2, y2) {
 function unmarkCells() {
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < cols; j++) {
-      state[i][j].style.backgroundColor = 'white';
+      state[i][j].style.backgroundColor = "white";
     }
   }
 }
-
-
 ```
 
 This vanilla JavaScript code implements a **Grid Cell Selection / Drag-to-Select feature**, similar to selecting multiple cells in Excel or selecting files on a desktop.
@@ -194,14 +192,8 @@ Instead of directly manipulating DOM elements, we will use React state.
 - `useEffect`: handles mouse release outside the grid.
 - CSS classes: control selected cell styling.
 
-```jsx
-
-import React, {
-  useEffect,
-  useMemo,
-  useRef,
-  useState
-} from "react";
+```js
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import "./Grid.css";
 
@@ -213,7 +205,7 @@ function Grid() {
 
   const [gridSize, setGridSize] = useState({
     rows: 5,
-    cols: 8
+    cols: 8,
   });
 
   const [selection, setSelection] = useState(null);
@@ -222,14 +214,8 @@ function Grid() {
   useEffect(() => {
     const calculateGrid = () => {
       setGridSize({
-        rows: Math.max(
-          1,
-          Math.floor(window.innerHeight / CELL_SIZE) - 3
-        ),
-        cols: Math.max(
-          1,
-          Math.floor(window.innerWidth / CELL_SIZE) - 3
-        )
+        rows: Math.max(1, Math.floor(window.innerHeight / CELL_SIZE) - 3),
+        cols: Math.max(1, Math.floor(window.innerWidth / CELL_SIZE) - 3),
       });
     };
 
@@ -238,26 +224,18 @@ function Grid() {
     window.addEventListener("resize", calculateGrid);
 
     return () => {
-      window.removeEventListener(
-        "resize",
-        calculateGrid
-      );
+      window.removeEventListener("resize", calculateGrid);
     };
   }, []);
 
   // Generate grid.
   const cells = useMemo(() => {
-    return Array.from(
-      { length: gridSize.rows },
-      (_, row) =>
-        Array.from(
-          { length: gridSize.cols },
-          (_, col) => ({
-            id: `${row}-${col}`,
-            row,
-            col
-          })
-        )
+    return Array.from({ length: gridSize.rows }, (_, row) =>
+      Array.from({ length: gridSize.cols }, (_, col) => ({
+        id: `${row}-${col}`,
+        row,
+        col,
+      })),
     );
   }, [gridSize]);
 
@@ -270,12 +248,10 @@ function Grid() {
       startRow: row,
       startCol: col,
       endRow: row,
-      endCol: col
+      endCol: col,
     });
 
-    event.currentTarget.setPointerCapture(
-      event.pointerId
-    );
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const handlePointerEnter = (row, col) => {
@@ -285,7 +261,7 @@ function Grid() {
       startRow: dragStartRef.current.row,
       startCol: dragStartRef.current.col,
       endRow: row,
-      endCol: col
+      endCol: col,
     });
   };
 
@@ -297,32 +273,15 @@ function Grid() {
   const isSelected = (row, col) => {
     if (!selection) return false;
 
-    const minRow = Math.min(
-      selection.startRow,
-      selection.endRow
-    );
+    const minRow = Math.min(selection.startRow, selection.endRow);
 
-    const maxRow = Math.max(
-      selection.startRow,
-      selection.endRow
-    );
+    const maxRow = Math.max(selection.startRow, selection.endRow);
 
-    const minCol = Math.min(
-      selection.startCol,
-      selection.endCol
-    );
+    const minCol = Math.min(selection.startCol, selection.endCol);
 
-    const maxCol = Math.max(
-      selection.startCol,
-      selection.endCol
-    );
+    const maxCol = Math.max(selection.startCol, selection.endCol);
 
-    return (
-      row >= minRow &&
-      row <= maxRow &&
-      col >= minCol &&
-      col <= maxCol
-    );
+    return row >= minRow && row <= maxRow && col >= minCol && col <= maxCol;
   };
 
   return (
@@ -338,23 +297,12 @@ function Grid() {
             <div
               key={cell.id}
               className={`box ${
-                isSelected(cell.row, cell.col)
-                  ? "selected"
-                  : ""
+                isSelected(cell.row, cell.col) ? "selected" : ""
               }`}
               onPointerDown={(event) =>
-                handlePointerDown(
-                  event,
-                  cell.row,
-                  cell.col
-                )
+                handlePointerDown(event, cell.row, cell.col)
               }
-              onPointerEnter={() =>
-                handlePointerEnter(
-                  cell.row,
-                  cell.col
-                )
-              }
+              onPointerEnter={() => handlePointerEnter(cell.row, cell.col)}
             />
           ))}
         </div>
@@ -364,13 +312,11 @@ function Grid() {
 }
 
 export default Grid;
-
 ```
 
 # **3. CSS**
 
 ```css
-
 .grid {
   display: flex;
   flex-direction: column;
@@ -394,7 +340,6 @@ export default Grid;
 .box.selected {
   background: skyblue;
 }
-
 ```
 
 **Implementation note:** This example uses Pointer Events instead of mouse events, allowing the same interaction model to support mouse, touch, and stylus input. For production, I would also handle pointer release outside the grid, pointer cancellation, and dragging across cells reliably.
@@ -508,25 +453,25 @@ const selectionState = {
       startRow: 2,
       startCol: 3,
       endRow: 10,
-      endCol: 8
+      endCol: 8,
     },
     {
       startRow: 15,
       startCol: 2,
       endRow: 20,
-      endCol: 5
-    }
+      endCol: 5,
+    },
   ],
 
   activeCell: {
     row: 10,
-    col: 8
+    col: 8,
   },
 
   anchorCell: {
     row: 2,
-    col: 3
-  }
+    col: 3,
+  },
 };
 ```
 
@@ -545,9 +490,7 @@ This is the most important performance question.
 A common mistake is:
 
 ```javascript
-<GridCell
-  selected={selectedCells.includes(cell.id)}
-/>
+<GridCell selected={selectedCells.includes(cell.id)} />
 ```
 
 If `selectedCells` is a large array, every lookup can be expensive. Also, if the parent renders all 10,000 cells whenever selection changes, the UI becomes slow.
@@ -564,8 +507,7 @@ Use:
 
 Example:
 
-```jsx
-
+```js
 import React, { memo, useCallback } from "react";
 
 const GridCell = memo(function GridCell({
@@ -574,17 +516,13 @@ const GridCell = memo(function GridCell({
   value,
   selected,
   onPointerDown,
-  onPointerEnter
+  onPointerEnter,
 }) {
   return (
     <div
       className={selected ? "cell selected" : "cell"}
-      onPointerDown={(event) =>
-        onPointerDown(event, row, col)
-      }
-      onPointerEnter={() =>
-        onPointerEnter(row, col)
-      }
+      onPointerDown={(event) => onPointerDown(event, row, col)}
+      onPointerEnter={() => onPointerEnter(row, col)}
     >
       {value}
     </div>
@@ -592,7 +530,6 @@ const GridCell = memo(function GridCell({
 });
 
 export default GridCell;
-
 ```
 
 `React.memo` skips rendering when the component's props are unchanged.
@@ -636,7 +573,7 @@ const handlePointerDown = (row, col) => {
     startRow: row,
     startCol: col,
     endRow: row,
-    endCol: col
+    endCol: col,
   });
 };
 
@@ -647,7 +584,7 @@ const handlePointerMove = (row, col) => {
     startRow: dragAnchorRef.current.row,
     startCol: dragAnchorRef.current.col,
     endRow: row,
-    endCol: col
+    endCol: col,
   });
 };
 ```
@@ -664,14 +601,14 @@ const ranges = [
     startRow: 1,
     startCol: 1,
     endRow: 5,
-    endCol: 5
+    endCol: 5,
   },
   {
     startRow: 10,
     startCol: 2,
     endRow: 15,
-    endCol: 4
-  }
+    endCol: 4,
+  },
 ];
 ```
 
@@ -693,8 +630,7 @@ Use a keyboard handler on the grid container.
 
 ```javascript
 const handleKeyDown = (event) => {
-  if ((event.ctrlKey || event.metaKey) &&
-      event.key.toLowerCase() === "a") {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "a") {
     event.preventDefault();
 
     selectAll();
@@ -731,33 +667,17 @@ For spreadsheet-style copy, calculate the rectangular bounding range and seriali
 
 ```javascript
 function copyRange(data, range) {
-  const minRow = Math.min(
-    range.startRow,
-    range.endRow
-  );
+  const minRow = Math.min(range.startRow, range.endRow);
 
-  const maxRow = Math.max(
-    range.startRow,
-    range.endRow
-  );
+  const maxRow = Math.max(range.startRow, range.endRow);
 
-  const minCol = Math.min(
-    range.startCol,
-    range.endCol
-  );
+  const minCol = Math.min(range.startCol, range.endCol);
 
-  const maxCol = Math.max(
-    range.startCol,
-    range.endCol
-  );
+  const maxCol = Math.max(range.startCol, range.endCol);
 
   return data
     .slice(minRow, maxRow + 1)
-    .map(row =>
-      row
-        .slice(minCol, maxCol + 1)
-        .join("\t")
-    )
+    .map((row) => row.slice(minCol, maxCol + 1).join("\t"))
     .join("\n");
 }
 ```
@@ -778,7 +698,7 @@ Use a history structure:
 const history = {
   past: [],
   present: selectionState,
-  future: []
+  future: [],
 };
 ```
 
@@ -926,13 +846,12 @@ This can cause excessive rendering because pointer events may arrive many times 
 Instead, maintain a dedicated selection store.
 
 ```javascript
-
 function createSelectionStore() {
   let state = {
     ranges: [],
     activeCell: null,
     anchorCell: null,
-    version: 0
+    version: 0,
   };
 
   const listeners = new Set();
@@ -951,18 +870,17 @@ function createSelectionStore() {
     update(nextState) {
       state = {
         ...nextState,
-        version: state.version + 1
+        version: state.version + 1,
       };
 
-      listeners.forEach(listener => listener());
+      listeners.forEach((listener) => listener());
     },
 
     getState() {
       return state;
-    }
+    },
   };
 }
-
 ```
 
 Create the store once, outside the component or through a stable provider. Do not recreate it on every render.
@@ -972,17 +890,15 @@ Create the store once, outside the component or through a stable provider. Do no
 React components can subscribe to the external selection store.
 
 ```javascript
-
 import { useSyncExternalStore } from "react";
 
 function useSelection(store) {
   return useSyncExternalStore(
     store.subscribe,
     store.getSnapshot,
-    store.getSnapshot
+    store.getSnapshot,
   );
 }
-
 ```
 
 A cell can read the selection snapshot and calculate whether its coordinates are selected.
@@ -1011,19 +927,15 @@ For example:
 function useCellSelected(store, row, col) {
   const subscribe = useCallback(
     (notify) => store.subscribeCell(row, col, notify),
-    [store, row, col]
+    [store, row, col],
   );
 
   const getSnapshot = useCallback(
     () => store.isSelected(row, col),
-    [store, row, col]
+    [store, row, col],
   );
 
-  return useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getSnapshot
-  );
+  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 }
 ```
 
@@ -1050,7 +962,7 @@ const dragRef = useRef({
   startCol: 0,
   latestX: 0,
   latestY: 0,
-  rafId: null
+  rafId: null,
 });
 ```
 
@@ -1080,7 +992,6 @@ Pointer Move 4 ─┘
 Example:
 
 ```javascript
-
 const scheduleSelectionUpdate = useCallback(
   (clientX, clientY) => {
     const drag = dragRef.current;
@@ -1097,10 +1008,7 @@ const scheduleSelectionUpdate = useCallback(
 
       if (!drag.active) return;
 
-      const cell = getCellFromCoordinates(
-        drag.latestX,
-        drag.latestY
-      );
+      const cell = getCellFromCoordinates(drag.latestX, drag.latestY);
 
       if (!cell) return;
 
@@ -1108,13 +1016,12 @@ const scheduleSelectionUpdate = useCallback(
         startRow: drag.startRow,
         startCol: drag.startCol,
         endRow: cell.row,
-        endCol: cell.col
+        endCol: cell.col,
       });
     });
   },
-  [selectionStore]
+  [selectionStore],
 );
-
 ```
 
 The important part is that multiple pointer events are combined into one update per animation frame.
@@ -1153,12 +1060,7 @@ function handlePointerUp(event) {
   }
 
   // Commit the final selection synchronously.
-  commitSelectionAt(
-    drag.latestX,
-    drag.latestY,
-    drag.startRow,
-    drag.startCol
-  );
+  commitSelectionAt(drag.latestX, drag.latestY, drag.startRow, drag.startCol);
 
   drag.active = false;
 }
@@ -1178,7 +1080,7 @@ The drag operation should continue.
 
 I would attach pointer handlers to the **grid viewport**, not individual cells.
 
-```jsx
+```js
 <div
   ref={gridViewportRef}
   onPointerDown={handlePointerDown}
@@ -1200,10 +1102,7 @@ function handlePointerDown(event) {
 
   event.currentTarget.setPointerCapture(event.pointerId);
 
-  const cell = getCellFromCoordinates(
-    event.clientX,
-    event.clientY
-  );
+  const cell = getCellFromCoordinates(event.clientX, event.clientY);
 
   if (!cell) return;
 
@@ -1213,7 +1112,7 @@ function handlePointerDown(event) {
     startRow: cell.row,
     startCol: cell.col,
     latestX: event.clientX,
-    latestY: event.clientY
+    latestY: event.clientY,
   };
 }
 ```
@@ -1223,13 +1122,9 @@ function handlePointerDown(event) {
 For fixed-size cells, the calculation is straightforward:
 
 ```javascript
-const col = Math.floor(
-  (clientX - gridRect.left + scrollLeft) / cellWidth
-);
+const col = Math.floor((clientX - gridRect.left + scrollLeft) / cellWidth);
 
-const row = Math.floor(
-  (clientY - gridRect.top + scrollTop) / rowHeight
-);
+const row = Math.floor((clientY - gridRect.top + scrollTop) / rowHeight);
 ```
 
 For variable-height rows or variable-width columns, use the virtualizer's measured item positions instead of this simple division.
@@ -1240,20 +1135,16 @@ For variable-height rows or variable-width columns, use the virtualizer's measur
 
 For a rectangular selection, I would render one overlay rather than individually updating thousands of cell backgrounds.
 
-```jsx
+```js
 function SelectionOverlay({ range, metrics }) {
   if (!range) return null;
 
   const top = range.startRow * metrics.rowHeight;
   const left = range.startCol * metrics.colWidth;
 
-  const height =
-    (range.endRow - range.startRow + 1) *
-    metrics.rowHeight;
+  const height = (range.endRow - range.startRow + 1) * metrics.rowHeight;
 
-  const width =
-    (range.endCol - range.startCol + 1) *
-    metrics.colWidth;
+  const width = (range.endCol - range.startCol + 1) * metrics.colWidth;
 
   return (
     <div
@@ -1262,7 +1153,7 @@ function SelectionOverlay({ range, metrics }) {
         top,
         left,
         width,
-        height
+        height,
       }}
     />
   );
@@ -1419,7 +1310,7 @@ const selection = {
   startRow: 10,
   endRow: 20,
   startCol: 2,
-  endCol: 5
+  endCol: 5,
 };
 ```
 
@@ -1427,27 +1318,19 @@ Use stable identifiers:
 
 ```javascript
 const selection = {
-  rowIds: [
-    "txn-101",
-    "txn-102",
-    "txn-103"
-  ],
+  rowIds: ["txn-101", "txn-102", "txn-103"],
 
-  columnIds: [
-    "transactionDate",
-    "amount",
-    "status"
-  ],
+  columnIds: ["transactionDate", "amount", "status"],
 
   anchor: {
     rowId: "txn-101",
-    columnId: "transactionDate"
+    columnId: "transactionDate",
   },
 
   activeCell: {
     rowId: "txn-103",
-    columnId: "status"
-  }
+    columnId: "status",
+  },
 };
 ```
 
@@ -1495,15 +1378,13 @@ Example:
 ```javascript
 function reconcileSelection(selection, transactions) {
   const availableIds = new Set(
-    transactions.map(transaction => transaction.id)
+    transactions.map((transaction) => transaction.id),
   );
 
   return {
     ...selection,
 
-    rowIds: selection.rowIds.filter(
-      id => availableIds.has(id)
-    )
+    rowIds: selection.rowIds.filter((id) => availableIds.has(id)),
   };
 }
 ```
@@ -1522,15 +1403,15 @@ const selection = {
 
   start: {
     rowId: "txn-100",
-    columnId: "date"
+    columnId: "date",
   },
 
   end: {
     rowId: "txn-600",
-    columnId: "amount"
+    columnId: "amount",
   },
 
-  rowOrderVersion: 25
+  rowOrderVersion: 25,
 };
 ```
 
@@ -1558,7 +1439,7 @@ const transaction = {
   id: "txn-101",
   amount: 50000,
   status: "PENDING",
-  version: 12
+  version: 12,
 };
 ```
 
@@ -1572,12 +1453,12 @@ When User A submits an edit based on version 12, the backend checks the expected
 const result = await Transaction.updateOne(
   {
     _id: transactionId,
-    version: expectedVersion
+    version: expectedVersion,
   },
   {
     $set: { status: "APPROVED" },
-    $inc: { version: 1 }
-  }
+    $inc: { version: 1 },
+  },
 );
 ```
 
@@ -1618,15 +1499,8 @@ POST /api/reconciliation/export-selection
 
 ```json
 {
-  "transactionIds": [
-    "txn-101",
-    "txn-102",
-    "txn-103"
-  ],
-  "columnIds": [
-    "amount",
-    "status"
-  ],
+  "transactionIds": ["txn-101", "txn-102", "txn-103"],
+  "columnIds": ["amount", "status"],
   "snapshotVersion": "snapshot-450"
 }
 ```
@@ -1647,7 +1521,7 @@ The frontend immediately displays the new value while waiting for the backend.
 const optimisticTransaction = {
   ...transaction,
   status: "APPROVED",
-  pending: true
+  pending: true,
 };
 ```
 

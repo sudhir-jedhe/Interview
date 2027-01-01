@@ -31,7 +31,7 @@ Error boundaries intentionally do **not** catch errors in:
 
 ### Example: Creating an Error Boundary
 
-```jsx
+```js
 import React from "react";
 
 class ErrorBoundary extends React.Component {
@@ -67,7 +67,7 @@ export default ErrorBoundary;
 
 You wrap potentially unstable or distinct sections of your app (like a widget, a sidebar, or a complex table) in the boundary:
 
-```jsx
+```js
 function App() {
   return (
     <div>

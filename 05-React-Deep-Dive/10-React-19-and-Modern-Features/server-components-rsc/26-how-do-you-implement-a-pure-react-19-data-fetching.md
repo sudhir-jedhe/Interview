@@ -10,7 +10,7 @@ The cleanest pattern in React 19 is executing data fetching directly inside an `
 
 ### Step 1: Create the Async Server Component
 
-```tsx
+```js
 // UserProfile.tsx (Server Component by default)
 import { Suspense } from 'react';
 
@@ -42,7 +42,7 @@ async function UserCard({ userId }: { userId: string }) {
 
 To prevent blocking the entire page layout while the data fetches, wrap the async component in `<Suspense>`:
 
-```tsx
+```js
 // Page.tsx
 export default function Page() {
   return (
@@ -56,7 +56,6 @@ export default function Page() {
     </main>
   );
 }
-
 ```
 
 ---
@@ -67,7 +66,7 @@ If you need a **Client Component** (`'use client'`) to render fetched data (e.g.
 
 ### Step 1: Client Component consuming the Promise with `use()`
 
-```tsx
+```js
 // InteractiveUserCard.tsx
 'use client';
 
@@ -103,7 +102,7 @@ export function InteractiveUserCard({
 
 The parent Server Component initiates the fetch (returning a Promise) and passes it down **without blocking execution**:
 
-```tsx
+```js
 // Page.tsx (Server Component)
 import { Suspense } from 'react';
 import { InteractiveUserCard } from './InteractiveUserCard';
@@ -143,7 +142,7 @@ If you are running a pure Client-Side Rendered (CSR) Single Page Application wit
 
 ### Code Example using a Simple Promise Cache
 
-```tsx
+```js
 import { use, Suspense, useState, useTransition } from 'react';
 
 // 1. Simple module-level cache map for client promises

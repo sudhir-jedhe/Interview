@@ -2,7 +2,7 @@ Here is a production-ready `useGeolocated` React hook for tracking user location
 
 It supports both one-time position requests and continuous position watching, custom positioning options (`enableHighAccuracy`, `timeout`, `maximumAge`), explicit state management, and permission handling.
 
-```jsx
+```js
 import { useState, useEffect, useCallback, useRef } from "react";
 
 /**
@@ -27,7 +27,8 @@ export function useGeolocated(options = {}) {
   } = options;
 
   const [state, setState] = useState({
-    isGeolocationAvailable: typeof navigator !== "undefined" && "geolocation" in navigator,
+    isGeolocationAvailable:
+      typeof navigator !== "undefined" && "geolocation" in navigator,
     isGeolocationEnabled: true, // Will flip to false if user denies permission
     coords: null,
     timestamp: null,
@@ -114,13 +115,13 @@ export function useGeolocated(options = {}) {
       watchIdRef.current = navigator.geolocation.watchPosition(
         handleSuccess,
         handleError,
-        geoOptions
+        geoOptions,
       );
     } else {
       navigator.geolocation.getCurrentPosition(
         handleSuccess,
         handleError,
-        geoOptions
+        geoOptions,
       );
     }
   }, [watchPosition, userDecisionTimeout, handleSuccess, handleError]);
@@ -156,7 +157,6 @@ export function useGeolocated(options = {}) {
     cancelWatch,
   };
 }
-
 ```
 
 ---
@@ -165,7 +165,7 @@ export function useGeolocated(options = {}) {
 
 #### 1. One-Time Location Request (User Triggered)
 
-```jsx
+```js
 function StoreLocator() {
   const { coords, isLoading, isGeolocationEnabled, error, getPosition } =
     useGeolocated();
@@ -192,12 +192,11 @@ function StoreLocator() {
     </div>
   );
 }
-
 ```
 
 #### 2. Live Position Tracking (`watchPosition`)
 
-```jsx
+```js
 function LiveMapTracker() {
   const { coords, isGeolocationAvailable } = useGeolocated({
     isOptimistic: true, // Start fetching immediately
@@ -223,15 +222,14 @@ function LiveMapTracker() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Continuous Tracking & One-Time Requests:** Supports both single position resolution (`getCurrentPosition`) and real-time movement monitoring (`watchPosition`).
-* **Permission & Availability Guards:** Exposes clear flags (`isGeolocationAvailable`, `isGeolocationEnabled`) to gracefully guide users when browser support is missing or permissions are blocked.
-* **Full Coordinate Payload:** Extracts standard properties safely (`latitude`, `longitude`, `altitude`, `accuracy`, `speed`, `heading`).
-* **User Decision Timeout:** Accepts a `userDecisionTimeout` option to handle scenarios where the user ignores or delays accepting the browser permission prompt.
-* **Leak-Free Teardown:** Automatically cancels `watchPosition` listeners and pending decision timers when the component unmounts.
+- **Continuous Tracking & One-Time Requests:** Supports both single position resolution (`getCurrentPosition`) and real-time movement monitoring (`watchPosition`).
+- **Permission & Availability Guards:** Exposes clear flags (`isGeolocationAvailable`, `isGeolocationEnabled`) to gracefully guide users when browser support is missing or permissions are blocked.
+- **Full Coordinate Payload:** Extracts standard properties safely (`latitude`, `longitude`, `altitude`, `accuracy`, `speed`, `heading`).
+- **User Decision Timeout:** Accepts a `userDecisionTimeout` option to handle scenarios where the user ignores or delays accepting the browser permission prompt.
+- **Leak-Free Teardown:** Automatically cancels `watchPosition` listeners and pending decision timers when the component unmounts.

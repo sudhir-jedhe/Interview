@@ -21,9 +21,9 @@ An **Execution Context (EC)** is an internal specification wrapper created by th
 
 #### Types of Execution Contexts
 
-* **Global Execution Context (GEC):** Created when the script first starts. There is only one GEC per environment.
-* **Function Execution Context (FEC):** Created dynamically each time a function is **invoked** (not defined).
-* **`eval()` Execution Context:** Created inside code executed with `eval()`.
+- **Global Execution Context (GEC):** Created when the script first starts. There is only one GEC per environment.
+- **Function Execution Context (FEC):** Created dynamically each time a function is **invoked** (not defined).
+- **`eval()` Execution Context:** Created inside code executed with `eval()`.
 
 #### The Call Stack
 
@@ -36,7 +36,7 @@ Execution Contexts are pushed and popped from the **Call Stack** (LIFO: Last In,
 Whenever an Execution Context is spawned, it executes in two distinct phases:
 
 ```text
-[ Phase 1: Creation Phase ] 
+[ Phase 1: Creation Phase ]
   ├── Scans for declarations
   ├── Sets up memory allocation (Hoisting)
   │     ├── `var` ──► initialized to `undefined`
@@ -75,9 +75,9 @@ $$\text{Lexical Environment} = \text{Environment Record} + \text{Outer Environme
 
 #### A. Environment Records (The Storage)
 
-* **Declarative Environment Record:** Used by function and block scopes to store `let`, `const`, `class`, and function declarations directly in memory slots.
-* **Object Environment Record:** Used in the global context to bind bindings to a concrete object (e.g., `window`).
-* **Global Environment Record:** A hybrid record containing both an *Object Record* (for `var`) and a *Declarative Record* (for `let`/`const`).
+- **Declarative Environment Record:** Used by function and block scopes to store `let`, `const`, `class`, and function declarations directly in memory slots.
+- **Object Environment Record:** Used in the global context to bind bindings to a concrete object (e.g., `window`).
+- **Global Environment Record:** A hybrid record containing both an _Object Record_ (for `var`) and a _Declarative Record_ (for `let`/`const`).
 
 #### B. Outer Environment Reference (The Scope Chain Link)
 
@@ -96,15 +96,15 @@ When code requests an identifier (e.g., `console.log(x)`):
 5. If still not found, it throws a `ReferenceError: x is not defined`.
 
 ```javascript
-const globalVar = 'Global';
+const globalVar = "Global";
 
 function outer() {
-  const outerVar = 'Outer';
+  const outerVar = "Outer";
 
   function inner() {
-    const innerVar = 'Inner';
-    console.log(innerVar);  // 1. Found in current Lexical Environment
-    console.log(outerVar);  // 2. Traverses outer reference -> found in outer's Lexical Environment
+    const innerVar = "Inner";
+    console.log(innerVar); // 1. Found in current Lexical Environment
+    console.log(outerVar); // 2. Traverses outer reference -> found in outer's Lexical Environment
     console.log(globalVar); // 3. Traverses outer reference -> found in Global Environment
   }
 
@@ -112,7 +112,6 @@ function outer() {
 }
 
 outer();
-
 ```
 
 ---
@@ -139,7 +138,6 @@ const counter = makeCounter();
 
 console.log(counter()); // 1
 console.log(counter()); // 2
-
 ```
 
 ---
@@ -153,7 +151,7 @@ console.log(counter()); // 2
 | **Outer Reference**    | Pointer to the enclosing lexical scope       | Powers scope chain resolution and enables closures.                          |
 | **Lexical Scoping**    | Static scoping rules                         | Ensures functions resolve variables where they were **defined**, not called. |
 
-***************
+---
 
 # **2.8.3 How JavaScript Execution Contexts and Lexical Environments Work**
 
@@ -238,8 +236,8 @@ JavaScript uses a call stack to manage synchronous function execution.
 
 The call stack follows the **LIFO principle**:
 
-* Last In: the most recently called function.
-* First Out: the function that completes first.
+- Last In: the most recently called function.
+- First Out: the function that completes first.
 
 Consider:
 
@@ -502,7 +500,7 @@ var firstName = "Sudhir";
 let lastName = "Jedhe";
 
 console.log(window.firstName); // "Sudhir"
-console.log(window.lastName);  // undefined
+console.log(window.lastName); // undefined
 ```
 
 The global lexical binding for `lastName` exists, but it is not a property of `window`.
@@ -700,10 +698,10 @@ This is a useful conceptual illustration, but it is not an exact ECMAScript requ
 
 More accurately:
 
-* A function has an internal `[[Environment]]` reference to the lexical environment in which it was created.
-* A closure can keep the necessary outer bindings reachable after the outer function returns.
-* Garbage collection cannot reclaim objects that remain reachable.
-* Engines may optimize closure storage and retain only the necessary bindings.
+- A function has an internal `[[Environment]]` reference to the lexical environment in which it was created.
+- A closure can keep the necessary outer bindings reachable after the outer function returns.
+- Garbage collection cannot reclaim objects that remain reachable.
+- Engines may optimize closure storage and retain only the necessary bindings.
 
 `[[Scopes]]` is commonly encountered in developer tools and engine debugging representations. It is not the standard specification mechanism you should cite as the defining closure relationship.
 
@@ -749,7 +747,7 @@ A normal local variable does not automatically persist between renders.
 
 ### **Scenario 2: Why does **`useState`** preserve values?**
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -759,9 +757,7 @@ function Counter() {
     <div>
       <h2>{count}</h2>
 
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
     </div>
   );
 }
@@ -777,7 +773,7 @@ The component function runs again, but React provides the current state value fo
 
 This is a common senior React interview question.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -791,11 +787,7 @@ function Counter() {
     return () => clearInterval(timer);
   }, []);
 
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
 }
 ```
 
@@ -803,16 +795,16 @@ function Counter() {
 
 Why?
 
-* The effect runs after the initial render.
-* Its callback closes over the initial render's `count`.
-* The empty dependency array means React does not rerun this effect when `count` changes.
+- The effect runs after the initial render.
+- Its callback closes over the initial render's `count`.
+- The empty dependency array means React does not rerun this effect when `count` changes.
 
 **Solution 1: Use a functional state update when you need to update state based on its previous value.**
 
 ```js
 useEffect(() => {
   const timer = setInterval(() => {
-    setCount(previousCount => previousCount + 1);
+    setCount((previousCount) => previousCount + 1);
   }, 1000);
 
   return () => clearInterval(timer);
@@ -893,7 +885,7 @@ function createCounter() {
 
     decrement() {
       return --count;
-    }
+    },
   };
 }
 
@@ -1023,11 +1015,11 @@ console.log(experience);
 
 When the script begins:
 
-* Global bindings are established.
-* Function declarations are initialized.
-* `var` declarations are initialized to `undefined`.
-* `let` and `const` bindings are created but remain uninitialized until their declarations execute.
-* The global `this` binding is established according to the execution environment.
+- Global bindings are established.
+- Function declarations are initialized.
+- `var` declarations are initialized to `undefined`.
+- `let` and `const` bindings are created but remain uninitialized until their declarations execute.
+- The global `this` binding is established according to the execution environment.
 
 **Important:** Global execution context is not the same thing as the global object. The global object is an object associated with the environment; the global execution context is the execution state used to evaluate code.
 
@@ -1109,14 +1101,8 @@ The answer depends on the environment and declaration type.
 
 ```js
 <script>
-  var firstName = "Sudhir";
-
-  let lastName = "Jedhe";
-
-  const age = 35;
-
-  console.log(window.firstName);
-  console.log(window.lastName);
+  var firstName = "Sudhir"; let lastName = "Jedhe"; const age = 35;
+  console.log(window.firstName); console.log(window.lastName);
   console.log(window.age);
 </script>
 ```
@@ -1133,10 +1119,10 @@ Why?
 
 In a browser classic script:
 
-* Top-level `var` generally creates a property on the global object.
-* Top-level `let` creates a global lexical binding.
-* Top-level `const` creates a global lexical binding.
-* Global lexical bindings are not automatically properties of `window`.
+- Top-level `var` generally creates a property on the global object.
+- Top-level `let` creates a global lexical binding.
+- Top-level `const` creates a global lexical binding.
+- Global lexical bindings are not automatically properties of `window`.
 
 Visual representation:
 
@@ -1165,9 +1151,9 @@ let country = "India";
 
 const language = "JavaScript";
 
-console.log(globalThis.city);     // "Pune"
+console.log(globalThis.city); // "Pune"
 console.log(globalThis.country); // undefined
-console.log(globalThis.language);// undefined
+console.log(globalThis.language); // undefined
 ```
 
 This example assumes a browser classic script and no existing conflicting global declarations.
@@ -1186,7 +1172,7 @@ let age = 35;
 const role = "Developer";
 
 console.log(globalThis.name); // undefined
-console.log(globalThis.age);  // undefined
+console.log(globalThis.age); // undefined
 console.log(globalThis.role); // undefined
 ```
 
@@ -1283,7 +1269,7 @@ const user = {
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet();
@@ -1323,13 +1309,11 @@ These methods allow you to explicitly control the `this` value of a regular func
 
 ```js
 function introduce(city, country) {
-  console.log(
-    `${this.name} lives in ${city}, ${country}`
-  );
+  console.log(`${this.name} lives in ${city}, ${country}`);
 }
 
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 ```
 
@@ -1375,10 +1359,7 @@ function Employee(name, role) {
   this.role = role;
 }
 
-const employee = new Employee(
-  "Sudhir",
-  "Full Stack Developer"
-);
+const employee = new Employee("Sudhir", "Full Stack Developer");
 
 console.log(employee.name);
 console.log(employee.role);
@@ -1418,7 +1399,7 @@ const user = {
 
   arrowFunction: () => {
     console.log(this.name);
-  }
+  },
 };
 
 user.regularFunction();
@@ -1434,9 +1415,9 @@ undefined
 
 Why?
 
-* `regularFunction()` receives `user` as its `this`.
-* `arrowFunction()` inherits `this` from the surrounding scope.
-* It does not receive `user` as `this` merely because it is accessed through `user`.
+- `regularFunction()` receives `user` as its `this`.
+- `arrowFunction()` inherits `this` from the surrounding scope.
+- It does not receive `user` as `this` merely because it is accessed through `user`.
 
 ### **Correct use of arrow functions in object methods**
 
@@ -1452,7 +1433,7 @@ const user = {
     };
 
     printName();
-  }
+  },
 };
 
 user.greet();
@@ -1501,14 +1482,9 @@ Let's compare top-level `this`, global variables, and strict mode.
 
 ```js
 <script>
-  console.log(this === window); // true
-
-  var firstName = "Sudhir";
-
-  let age = 35;
-
-  console.log(window.firstName); // "Sudhir"
-  console.log(window.age);       // undefined
+  console.log(this === window); // true var firstName = "Sudhir"; let age = 35;
+  console.log(window.firstName); // "Sudhir" console.log(window.age); //
+  undefined
 </script>
 ```
 
@@ -1516,14 +1492,9 @@ Let's compare top-level `this`, global variables, and strict mode.
 
 ```js
 <script type="module">
-  console.log(this); // undefined
-
-  var firstName = "Sudhir";
-
-  let age = 35;
-
-  console.log(globalThis.firstName); // undefined
-  console.log(globalThis.age);       // undefined
+  console.log(this); // undefined var firstName = "Sudhir"; let age = 35;
+  console.log(globalThis.firstName); // undefined console.log(globalThis.age);
+  // undefined
 </script>
 ```
 
@@ -1541,7 +1512,7 @@ var firstName = "Sudhir";
 let age = 35;
 
 console.log(globalThis.firstName); // undefined
-console.log(globalThis.age);       // undefined
+console.log(globalThis.age); // undefined
 ```
 
 Why?
@@ -1574,7 +1545,7 @@ var firstName = "Sudhir";
 let age = 35;
 
 console.log(globalThis.firstName); // undefined
-console.log(globalThis.age);       // undefined
+console.log(globalThis.age); // undefined
 ```
 
 Node.js ES modules use module scope and strict mode.
@@ -1588,13 +1559,7 @@ Node.js CommonJS modules are wrapped in a function before execution.
 Conceptually:
 
 ```js
-(function (
-  exports,
-  require,
-  module,
-  __filename,
-  __dirname
-) {
+(function (exports, require, module, __filename, __dirname) {
   // Your CommonJS module code
 
   console.log(this);
@@ -1670,7 +1635,7 @@ Understanding `this` is useful when maintaining legacy React class components an
 
 Consider:
 
-```jsx
+```js
 import React from "react";
 
 class UserProfile extends React.Component {
@@ -1678,7 +1643,7 @@ class UserProfile extends React.Component {
     super(props);
 
     this.state = {
-      name: "Sudhir"
+      name: "Sudhir",
     };
   }
 
@@ -1687,11 +1652,7 @@ class UserProfile extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Show Name
-      </button>
-    );
+    return <button onClick={this.handleClick}>Show Name</button>;
   }
 }
 ```
@@ -1766,7 +1727,7 @@ const user = {
     setTimeout(() => {
       console.log(this.name);
     }, 1000);
-  }
+  },
 };
 
 user.start();
@@ -1823,7 +1784,7 @@ const user = {
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 const greet = user.greet;
@@ -1853,7 +1814,7 @@ const user = {
     };
 
     arrow();
-  }
+  },
 };
 
 user.greet();
@@ -1869,11 +1830,11 @@ Sudhir
 
 ```js
 const user1 = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const user2 = {
-  name: "Rahul"
+  name: "Rahul",
 };
 
 function greet() {
@@ -2058,7 +2019,7 @@ const user = {
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet();
@@ -2091,15 +2052,19 @@ The same function behaves differently because its invocation changed.
 1. **Default Binding**
 
    A plain function call. In strict mode, `this` is `undefined`.
+
 2. **Implicit Binding**
 
    A method call. `this` refers to the object before the dot.
+
 3. **Explicit Binding**
 
    `call()`, `apply()`, and `bind()` explicitly provide `this`.
+
 4. **new Binding**
 
    A constructor call creates an object and binds `this` to it.
+
 5. **Lexical Binding**
 
    Arrow functions inherit `this` from their surrounding scope.
@@ -2158,8 +2123,8 @@ undefined
 
 A regular function called without an explicit receiver has no object to associate with `this`.
 
-* Strict mode preserves `undefined`.
-* Sloppy (non-strict) mode substitutes the relevant global `this` value.
+- Strict mode preserves `undefined`.
+- Sloppy (non-strict) mode substitutes the relevant global `this` value.
 
 ES modules automatically use strict mode.
 
@@ -2169,7 +2134,7 @@ ES modules automatically use strict mode.
 "use strict";
 
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 function printName() {
@@ -2199,7 +2164,7 @@ const employee = {
 
   getName() {
     console.log(this.name);
-  }
+  },
 };
 
 employee.getName();
@@ -2236,8 +2201,8 @@ const company = {
 
     getName() {
       console.log(this.name);
-    }
-  }
+    },
+  },
 };
 
 company.employee.getName();
@@ -2263,7 +2228,7 @@ const employee = {
 
   getName() {
     console.log(this.name);
-  }
+  },
 };
 
 const getEmployeeName = employee.getName;
@@ -2297,7 +2262,7 @@ const user = {
 
   getName() {
     return this.name;
-  }
+  },
 };
 
 function getFunction() {
@@ -2319,9 +2284,9 @@ Explicit binding allows you to specify `this` manually.
 
 JavaScript provides three methods:
 
-* `call()`
-* `apply()`
-* `bind()`
+- `call()`
+- `apply()`
+- `bind()`
 
 ### **A. **`call()`
 
@@ -2329,13 +2294,11 @@ JavaScript provides three methods:
 
 ```js
 function introduce(city, country) {
-  console.log(
-    `${this.name} lives in ${city}, ${country}`
-  );
+  console.log(`${this.name} lives in ${city}, ${country}`);
 }
 
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 introduce.call(user, "Pune", "India");
@@ -2353,13 +2316,11 @@ Sudhir lives in Pune, India
 
 ```js
 function introduce(city, country) {
-  console.log(
-    `${this.name} lives in ${city}, ${country}`
-  );
+  console.log(`${this.name} lives in ${city}, ${country}`);
 }
 
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 introduce.apply(user, ["Pune", "India"]);
@@ -2377,13 +2338,11 @@ Sudhir lives in Pune, India
 
 ```js
 function introduce(city, country) {
-  console.log(
-    `${this.name} lives in ${city}, ${country}`
-  );
+  console.log(`${this.name} lives in ${city}, ${country}`);
 }
 
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const boundIntroduce = introduce.bind(user);
@@ -2414,12 +2373,12 @@ Suppose multiple objects need to reuse the same method.
 const person = {
   fullName() {
     return `${this.firstName} ${this.lastName}`;
-  }
+  },
 };
 
 const employee = {
   firstName: "Sudhir",
-  lastName: "Jedhe"
+  lastName: "Jedhe",
 };
 
 console.log(person.fullName.call(employee));
@@ -2472,15 +2431,9 @@ function Employee(name, role) {
   this.role = role;
 }
 
-const employee1 = new Employee(
-  "Sudhir",
-  "Full Stack Developer"
-);
+const employee1 = new Employee("Sudhir", "Full Stack Developer");
 
-const employee2 = new Employee(
-  "Rahul",
-  "React Developer"
-);
+const employee2 = new Employee("Rahul", "React Developer");
 
 console.log(employee1.name);
 console.log(employee2.name);
@@ -2514,15 +2467,19 @@ Conceptually, JavaScript performs these operations:
 1. **Create a new object**
 
    A new object is allocated.
+
 2. **Set the prototype**
 
    The new object's prototype is connected to `Employee.prototype`.
+
 3. **Bind **`this`
 
    The constructor executes with `this` referring to the new object.
+
 4. **Execute constructor body**
 
    Properties such as `this.name` are assigned.
+
 5. **Return the result**
 
    If the constructor explicitly returns an object, that object is returned. Otherwise, the newly created object is returned.
@@ -2558,7 +2515,7 @@ function Employee(name) {
   this.name = name;
 
   return {
-    name: "Rahul"
+    name: "Rahul",
   };
 }
 
@@ -2585,7 +2542,7 @@ function Employee(name) {
 }
 
 const user = {
-  name: "Existing User"
+  name: "Existing User",
 };
 
 const BoundEmployee = Employee.bind(user);
@@ -2607,10 +2564,10 @@ Why?
 
 When a bound function is invoked using `new`:
 
-* The bound `this` value is ignored.
-* A new object is created.
-* The constructor executes with the new object as `this`.
-* The bound arguments, if any, are still applied.
+- The bound `this` value is ignored.
+- A new object is created.
+- The constructor executes with the new object as `this`.
+- The bound arguments, if any, are still applied.
 
 **Remember:** `new` takes precedence over a bound `this` value when the bound function is constructable.
 
@@ -2632,7 +2589,7 @@ const employee = {
     };
 
     printName();
-  }
+  },
 };
 
 employee.greet();
@@ -2670,7 +2627,7 @@ const employee = {
 
   greet: () => {
     console.log(this.name);
-  }
+  },
 };
 
 employee.greet();
@@ -2688,11 +2645,11 @@ In an ES module, `this` is undefined, so accessing `this.name` throws a `TypeErr
 
 ```js
 const user1 = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const user2 = {
-  name: "Rahul"
+  name: "Rahul",
 };
 
 const greet = () => {
@@ -2711,7 +2668,7 @@ The arrow function continues to use its surrounding lexical `this`.
 
 ```js
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const greet = () => {
@@ -2745,11 +2702,11 @@ TypeError: Employee is not a constructor
 
 Arrow functions:
 
-* Do not have their own `this`.
-* Do not have their own `arguments`.
-* Cannot be invoked with `new`.
-* Do not have a `prototype` property for constructor use.
-* Can inherit `super` and `new.target` behavior lexically in the relevant contexts.
+- Do not have their own `this`.
+- Do not have their own `arguments`.
+- Cannot be invoked with `new`.
+- Do not have a `prototype` property for constructor use.
+- Can inherit `super` and `new.target` behavior lexically in the relevant contexts.
 
 ### **Regular function vs arrow function**
 
@@ -2806,7 +2763,7 @@ Let's test each precedence rule.
 "use strict";
 
 const user1 = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const user2 = {
@@ -2814,7 +2771,7 @@ const user2 = {
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 user2.greet.call(user1);
@@ -2834,11 +2791,11 @@ Explicit binding wins over implicit binding.
 "use strict";
 
 const user1 = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const user2 = {
-  name: "Rahul"
+  name: "Rahul",
 };
 
 function greet() {
@@ -2866,7 +2823,7 @@ function Employee(name) {
 }
 
 const user = {
-  name: "Rahul"
+  name: "Rahul",
 };
 
 const BoundEmployee = Employee.bind(user);
@@ -2888,7 +2845,7 @@ Sudhir
 
 ```js
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const greet = () => {
@@ -2920,7 +2877,7 @@ const user = {
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 function execute(callback) {
@@ -2965,8 +2922,8 @@ const user = {
 
     getCity() {
       console.log(this.city);
-    }
-  }
+    },
+  },
 };
 
 user.address.getCity();
@@ -2990,7 +2947,7 @@ const employee = {
     setTimeout(function () {
       console.log(this.name);
     }, 1000);
-  }
+  },
 };
 
 employee.showName();
@@ -3008,7 +2965,7 @@ const employee = {
     setTimeout(() => {
       console.log(this.name);
     }, 1000);
-  }
+  },
 };
 
 employee.showName();
@@ -3074,13 +3031,13 @@ One of the classic React interview questions:
 
 Why does this code fail?
 
-```jsx
+```js
 class UserProfile extends React.Component {
   constructor(props) {
     super(props);
 
     this.state = {
-      name: "Sudhir"
+      name: "Sudhir",
     };
   }
 
@@ -3089,11 +3046,7 @@ class UserProfile extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Show Name
-      </button>
-    );
+    return <button onClick={this.handleClick}>Show Name</button>;
   }
 }
 ```
@@ -3122,7 +3075,7 @@ Both approaches preserve access to the component instance.
 
 ### **Scenario 2: Modern React function component**
 
-```jsx
+```js
 function UserProfile() {
   const [name, setName] = React.useState("Sudhir");
 
@@ -3130,11 +3083,7 @@ function UserProfile() {
     console.log(name);
   };
 
-  return (
-    <button onClick={handleClick}>
-      {name}
-    </button>
-  );
+  return <button onClick={handleClick}>{name}</button>;
 }
 ```
 
@@ -3150,7 +3099,7 @@ const account = {
 
   withdraw: (amount) => {
     this.balance -= amount;
-  }
+  },
 };
 
 account.withdraw(100);
@@ -3166,7 +3115,7 @@ const account = {
 
   withdraw(amount) {
     this.balance -= amount;
-  }
+  },
 };
 
 account.withdraw(100);
@@ -3230,10 +3179,7 @@ const user = { role: "Developer" };
 
 const firstBind = greet.bind(user, "Hello");
 
-const secondBind = firstBind.bind(
-  { role: "Manager" },
-  "Welcome"
-);
+const secondBind = firstBind.bind({ role: "Manager" }, "Welcome");
 
 secondBind("Sudhir");
 ```

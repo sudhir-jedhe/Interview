@@ -27,7 +27,7 @@ Dynamic updates that occur without page reloads should be announced through ARIA
 
 ## React Service
 
-```jsx
+```js
 function announce(message) {
   const region = document.getElementById("announcer");
 
@@ -41,9 +41,8 @@ function announce(message) {
 
 Usage:
 
-```jsx
+```js
 announce("Search results loaded");
 ```
 
 ---
-

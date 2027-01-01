@@ -9,10 +9,18 @@ This module computes bounding-box anchor positions (`top`, `bottom`, `left`, `ri
 ```typescript
 // utils/tooltipPositioning.ts
 export type TooltipPlacement =
-  | 'top' | 'top-start' | 'top-end'
-  | 'bottom' | 'bottom-start' | 'bottom-end'
-  | 'left' | 'left-start' | 'left-end'
-  | 'right' | 'right-start' | 'right-end';
+  | "top"
+  | "top-start"
+  | "top-end"
+  | "bottom"
+  | "bottom-start"
+  | "bottom-end"
+  | "left"
+  | "left-start"
+  | "left-end"
+  | "right"
+  | "right-start"
+  | "right-end";
 
 export interface VirtualElement {
   getBoundingClientRect: () => DOMRect;
@@ -31,35 +39,41 @@ export function computeTooltipPosition(
   tooltip: HTMLElement,
   placement: TooltipPlacement,
   offsetDistance = 8,
-  arrowSize = 6
+  arrowSize = 6,
 ): PositionResult {
   const anchorRect = anchor.getBoundingClientRect();
   const tooltipRect = tooltip.getBoundingClientRect();
   const viewportWidth = window.innerWidth;
   const viewportHeight = window.innerHeight;
 
-  const [basePlacement, alignment] = placement.split('-') as [
-    'top' | 'bottom' | 'left' | 'right',
-    'start' | 'end' | undefined
+  const [basePlacement, alignment] = placement.split("-") as [
+    "top" | "bottom" | "left" | "right",
+    "start" | "end" | undefined,
   ];
 
   let actualBase = basePlacement;
 
   // 1. Collision Flip Detection
-  if (basePlacement === 'top' && anchorRect.top - tooltipRect.height - offsetDistance < 0) {
-    actualBase = 'bottom';
+  if (
+    basePlacement === "top" &&
+    anchorRect.top - tooltipRect.height - offsetDistance < 0
+  ) {
+    actualBase = "bottom";
   } else if (
-    basePlacement === 'bottom' &&
+    basePlacement === "bottom" &&
     anchorRect.bottom + tooltipRect.height + offsetDistance > viewportHeight
   ) {
-    actualBase = 'top';
-  } else if (basePlacement === 'left' && anchorRect.left - tooltipRect.width - offsetDistance < 0) {
-    actualBase = 'right';
+    actualBase = "top";
   } else if (
-    basePlacement === 'right' &&
+    basePlacement === "left" &&
+    anchorRect.left - tooltipRect.width - offsetDistance < 0
+  ) {
+    actualBase = "right";
+  } else if (
+    basePlacement === "right" &&
     anchorRect.right + tooltipRect.width + offsetDistance > viewportWidth
   ) {
-    actualBase = 'left';
+    actualBase = "left";
   }
 
   let x = 0;
@@ -67,33 +81,33 @@ export function computeTooltipPosition(
 
   // 2. Primary Axes Coordinates
   switch (actualBase) {
-    case 'top':
+    case "top":
       y = anchorRect.top - tooltipRect.height - offsetDistance;
       break;
-    case 'bottom':
+    case "bottom":
       y = anchorRect.bottom + offsetDistance;
       break;
-    case 'left':
+    case "left":
       x = anchorRect.left - tooltipRect.width - offsetDistance;
       break;
-    case 'right':
+    case "right":
       x = anchorRect.right + offsetDistance;
       break;
   }
 
   // 3. Secondary Alignment Axes
-  if (actualBase === 'top' || actualBase === 'bottom') {
-    if (alignment === 'start') {
+  if (actualBase === "top" || actualBase === "bottom") {
+    if (alignment === "start") {
       x = anchorRect.left;
-    } else if (alignment === 'end') {
+    } else if (alignment === "end") {
       x = anchorRect.right - tooltipRect.width;
     } else {
       x = anchorRect.left + (anchorRect.width - tooltipRect.width) / 2;
     }
   } else {
-    if (alignment === 'start') {
+    if (alignment === "start") {
       y = anchorRect.top;
-    } else if (alignment === 'end') {
+    } else if (alignment === "end") {
       y = anchorRect.bottom - tooltipRect.height;
     } else {
       y = anchorRect.top + (anchorRect.height - tooltipRect.height) / 2;
@@ -108,15 +122,23 @@ export function computeTooltipPosition(
   let arrowX: number | undefined;
   let arrowY: number | undefined;
 
-  if (actualBase === 'top' || actualBase === 'bottom') {
+  if (actualBase === "top" || actualBase === "bottom") {
     arrowX = anchorRect.left + anchorRect.width / 2 - x - arrowSize;
-    arrowX = Math.max(arrowSize, Math.min(arrowX, tooltipRect.width - arrowSize * 3));
+    arrowX = Math.max(
+      arrowSize,
+      Math.min(arrowX, tooltipRect.width - arrowSize * 3),
+    );
   } else {
     arrowY = anchorRect.top + anchorRect.height / 2 - y - arrowSize;
-    arrowY = Math.max(arrowSize, Math.min(arrowY, tooltipRect.height - arrowSize * 3));
+    arrowY = Math.max(
+      arrowSize,
+      Math.min(arrowY, tooltipRect.height - arrowSize * 3),
+    );
   }
 
-  const finalPlacement = alignment ? (`${actualBase}-${alignment}` as TooltipPlacement) : actualBase;
+  const finalPlacement = alignment
+    ? (`${actualBase}-${alignment}` as TooltipPlacement)
+    : actualBase;
 
   return {
     x: x + window.scrollX,
@@ -126,14 +148,13 @@ export function computeTooltipPosition(
     arrowY,
   };
 }
-
 ```
 
 ---
 
 ### 2. Universal Tooltip Component
 
-```tsx
+```js
 // components/Tooltip.tsx
 import React, {
   useState,
@@ -513,7 +534,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
 
 ### 3. Interactive Showcase (All 16+ Patterns & Variants)
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { Tooltip } from './components/Tooltip';

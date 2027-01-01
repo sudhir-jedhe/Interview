@@ -6,13 +6,13 @@ The difference lies entirely in **what you have control over**: the state update
 
 You use `useTransition` when you have direct access to the `setState` function that triggers the heavy render.
 
-It allows you to wrap the state update in a `startTransition` function, telling React: *"The state update inside this block is not urgent. If the user types in an input, pause this update, render the input first, and then come back to this."*
+It allows you to wrap the state update in a `startTransition` function, telling React: _"The state update inside this block is not urgent. If the user types in an input, pause this update, render the input first, and then come back to this."_
 
 **When to use it:** When you are the one triggering the action (e.g., clicking a tab, typing in a search box, applying a filter) and you control the event handler.
 
 **Example:**
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 export default function SearchPage() {
@@ -43,13 +43,13 @@ export default function SearchPage() {
 
 You use `useDeferredValue` when you receive a value from somewhere else (like a prop or a context) and you **do not have access** to the `setState` function that created it.
 
-Instead of wrapping the update, you wrap the *value itself*. It tells React: *"Give me a version of this value that lags behind the actual value if the system is busy."*
+Instead of wrapping the update, you wrap the _value itself_. It tells React: _"Give me a version of this value that lags behind the actual value if the system is busy."_
 
 **When to use it:** When a parent component passes down a rapidly changing value to a heavy child component, and you want to prevent the child from freezing the app.
 
 **Example:**
 
-```jsx
+```js
 import { useDeferredValue, memo } from "react";
 
 // This component only receives the value as a prop.
@@ -99,7 +99,7 @@ Here is how the pattern has changed.
 
 Historically, managing an async API call (like saving data) required boilerplate state management to handle the loading UI:
 
-```jsx
+```js
 // BEFORE REACT 19
 import { useState } from "react";
 
@@ -133,7 +133,7 @@ export default function UpdateProfile() {
 
 Now, you can wrap the entire async operation inside `startTransition`. React automatically tracks the lifecycle of the Promise.
 
-```jsx
+```js
 // IN REACT 19
 import { useState, useTransition } from "react";
 
@@ -167,11 +167,11 @@ export default function UpdateProfile() {
 2. **Concurrent Rendering:** Because the API call is wrapped in a transition, it is marked as a "non-urgent" UI update. The browser remains completely responsive. If the user clicks another tab or types in another input while the fetch is happening, the UI will not freeze.
 3. **The Foundation for "Actions":** This async transition capability is actually the engine powering React 19's new form `<form action={...}>` features. When you pass a function to a form action, React is secretly wrapping your API call in an async `useTransition` under the hood.
 
-> **Note on Error Handling:** While `useTransition` tracks the pending state beautifully, it does *not* automatically catch errors or return the result of your API call. If you need to capture the returned data or handle server errors seamlessly, you should use the new `useActionState` hook (which is built on top of this async transition feature).
+> **Note on Error Handling:** While `useTransition` tracks the pending state beautifully, it does _not_ automatically catch errors or return the result of your API call. If you need to capture the returned data or handle server errors seamlessly, you should use the new `useActionState` hook (which is built on top of this async transition feature).
 
 When you rely entirely on an async transition (or a form action) to save data, the user has to stare at a loading spinner until the server responds. This creates a sluggish user experience.
 
-**Optimistic UI** is a design pattern where you instantly update the screen to show the expected result *before* the server actually confirms it. If the server request fails, the UI silently rolls back to its previous state.
+**Optimistic UI** is a design pattern where you instantly update the screen to show the expected result _before_ the server actually confirms it. If the server request fails, the UI silently rolls back to its previous state.
 
 In React 19, the `useOptimistic` hook was introduced to manage this temporary, speculative state perfectly in sync with async transitions.
 
@@ -185,7 +185,7 @@ Here is the magic rule of `useOptimistic`: **The optimistic state only exists wh
 
 Imagine you have a tweet with a like count. When the user clicks the heart, you want the number to instantly go up by 1, without waiting for the database.
 
-```jsx
+```js
 import { useOptimistic, useTransition } from "react";
 
 // 'likes' is the real data coming from your database or parent component
@@ -230,9 +230,9 @@ const [optimisticState, addOptimistic] = useOptimistic(state, updateFunction);
 ```
 
 1. **`state`**: This is your source of truth. It is usually a prop passed down from a parent or a Server Component.
-2. **`updateFunction`**: A pure function that takes the current state and the optimistic payload, returning what the UI *should* look like temporarily.
+2. **`updateFunction`**: A pure function that takes the current state and the optimistic payload, returning what the UI _should_ look like temporarily.
 3. **`optimisticState`**: The value you actually render in your JSX. When idle, it is identical to `state`. While a transition is running, it holds the result of your `updateFunction`.
-4. **`addOptimistic`**: The dispatcher you call *synchronously* inside your `startTransition` block.
+4. **`addOptimistic`**: The dispatcher you call _synchronously_ inside your `startTransition` block.
 
 ## Why this replaces older patterns
 
@@ -254,7 +254,7 @@ Here is a breakdown of how it works, how to use it, and the crucial rules you ne
 
 Before React 19, fetching data on the client required manually tracking the loading state, the error state, and the data itself using multiple hooks:
 
-```jsx
+```js
 // BEFORE REACT 19
 import { useState, useEffect } from "react";
 
@@ -279,7 +279,7 @@ export default function UserProfile({ userId }) {
 
 In React 19, you use the `use` API to directly "unwrap" the Promise. You no longer manage the loading state manually; you delegate that to `<Suspense>`.
 
-```jsx
+```js
 // IN REACT 19
 import { use, Suspense } from "react";
 
@@ -312,7 +312,7 @@ When you pass a Promise into `use()`, React takes control of the rendering lifec
 
 There is one massive pitfall to watch out for: **You should never create the Promise directly inside the component that consumes it.**
 
-```jsx
+```js
 // ❌ BAD: This will cause an infinite loop!
 function UserProfile() {
   // Calling fetch() here creates a NEW Promise on every render
@@ -322,7 +322,7 @@ function UserProfile() {
 
 If you do this, React suspends the component. When the data arrives, React tries to re-render the component, but your code calls `fetch()` again, creating a brand-new Promise. React suspends again, creating an infinite loop.
 
-**The Solution:** The Promise must be created *outside* the component or passed in as a prop.
+**The Solution:** The Promise must be created _outside_ the component or passed in as a prop.
 
 - In Next.js or Remix, you generate the Promise in a Server Component or Router Loader, and pass it down as a prop to your Client Component.
 - If you are fetching entirely on the client, you must use a caching library (like React Query or SWR) or a custom Map cache to ensure the same Promise instance is reused across renders.
@@ -333,7 +333,7 @@ Notice that the API is called `use`, not `usePromise`. This is because it breaks
 
 Because `use` is technically a function and not a traditional React Hook, **you are allowed to call it inside conditionals and loops**.
 
-```jsx
+```js
 import { use } from "react";
 
 function UserProfile({ userPromise, showDetails }) {
@@ -359,7 +359,7 @@ Because it isn't a Hook, it does not have to follow the strict "Rules of Hooks".
 
 With `useContext`, you are forced to read the context at the very top level of your component, even if you only need that data inside a specific condition or if the component might return early.
 
-```jsx
+```js
 // BEFORE REACT 19 (Using useContext)
 import { useContext } from "react";
 import { ThemeContext } from "./ThemeContext";
@@ -378,9 +378,9 @@ export default function Sidebar({ isOpen }) {
 }
 ```
 
-Because `use()` can be called inside `if` statements, `for` loops, and after early returns, you can fetch the context *only when you actually need it*.
+Because `use()` can be called inside `if` statements, `for` loops, and after early returns, you can fetch the context _only when you actually need it_.
 
-```jsx
+```js
 // IN REACT 19 (Using use)
 import { use } from "react";
 import { ThemeContext } from "./ThemeContext";
@@ -414,7 +414,7 @@ While you are updating your Context code for React 19, you can also delete a lot
 
 Historically, to provide context, you had to wrap your app in `<ThemeContext.Provider value="{theme}">`. In React 19, you can render the context object directly as a component.
 
-```jsx
+```js
 // BEFORE REACT 19
 <ThemeContext.Provider value="dark">
   <App />
@@ -439,7 +439,7 @@ Here is exactly how it changes your code.
 
 Before React 19, if you tried to pass a `ref` down to a custom component, React would intercept it and throw a warning. To make it work, you had to wrap your entire component in `forwardRef`, which forced a strange `(props, ref)` function signature.
 
-```jsx
+```js
 // BEFORE REACT 19
 import { forwardRef } from "react";
 
@@ -455,13 +455,13 @@ const CustomInput = forwardRef((props, ref) => {
 export default CustomInput;
 ```
 
-*(This was especially painful for TypeScript users, as `forwardRef` broke generic types and required complex type assertions).*
+_(This was especially painful for TypeScript users, as `forwardRef` broke generic types and required complex type assertions)._
 
 ## The React 19 Way: `ref` as a Prop
 
 In React 19, `ref` is now just a standard property attached to the `props` object. You can destructure it right alongside your other props.
 
-```jsx
+```js
 // IN REACT 19
 // No imports needed! Just grab 'ref' from the props.
 export default function CustomInput({ ref, ...props }) {
@@ -489,7 +489,7 @@ Sometimes, instead of passing a `useRef` object, you pass a function to a `ref` 
 
 In React 19, callback refs can now return a cleanup function, working exactly like `useEffect`.
 
-```jsx
+```js
 // IN REACT 19
 export default function MeasuredDiv() {
   return (

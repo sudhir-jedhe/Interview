@@ -51,7 +51,6 @@ export function useIsTruncated<T extends HTMLElement>() {
 
   return { ref, isTruncated, checkTruncation };
 }
-
 ```
 
 ---
@@ -65,7 +64,7 @@ This component:
 3. Allows users to click the text, press **`Enter`** / **`Space`** while focused, or click the tooltip button to copy the entire string.
 4. Announces the copy status politely via a live region (`role="status"`).
 
-```tsx
+```js
 // components/CopyableTruncatedTooltip.tsx
 "use client";
 
@@ -219,7 +218,7 @@ export function CopyableTruncatedTooltip({
 
 ### Step 4: Practical Usage in a Card Feed
 
-```tsx
+```js
 // components/LogViewerCard.tsx
 import { CopyableTruncatedTooltip } from "./CopyableTruncatedTooltip";
 
@@ -247,13 +246,12 @@ export function LogViewerCard() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Accessibility & Interaction Highlights
 
-* **WAI-ARIA Action Semantics:** Setting `role="button"` and `tabIndex={0}` on the clamped text allows keyboard users to tab directly to the element and activate copy via `Enter` or `Space`.
-* **Dynamic Live Region Feedback:** The inline `<div role="status" aria-live="polite">` informs screen readers when content is successfully copied without disrupting screen reader position.
-* **Smart Event Propagation:** Copy button clicks call `e.stopPropagation()` so the tooltip content remains stable while copying.
+- **WAI-ARIA Action Semantics:** Setting `role="button"` and `tabIndex={0}` on the clamped text allows keyboard users to tab directly to the element and activate copy via `Enter` or `Space`.
+- **Dynamic Live Region Feedback:** The inline `<div role="status" aria-live="polite">` informs screen readers when content is successfully copied without disrupting screen reader position.
+- **Smart Event Propagation:** Copy button clicks call `e.stopPropagation()` so the tooltip content remains stable while copying.

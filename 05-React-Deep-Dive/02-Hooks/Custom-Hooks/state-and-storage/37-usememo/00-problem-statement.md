@@ -1,19 +1,18 @@
 **`useMemo`** is a built-in React Hook that **caches (memoizes) the calculated result of a function** between component re-renders.
 
-While `useCallback` caches a *function instance*, `useMemo` caches the *return value* of a function calculation.
+While `useCallback` caches a _function instance_, `useMemo` caches the _return value_ of a function calculation.
 
 ---
 
 ## 1. Syntax
 
-```tsx
+```js
 const cachedValue = useMemo(calculateValue, dependencies);
-
 ```
 
-* **`calculateValue`**: A pure function with no arguments that performs the computation and returns a value.
-* **`dependencies`**: An array of reactive values (props, state, or variables declared in the component) referenced inside `calculateValue`.
-* **Returns**: The cached result on initial render. On subsequent renders, React returns the cached value unless one of the `dependencies` changes.
+- **`calculateValue`**: A pure function with no arguments that performs the computation and returns a value.
+- **`dependencies`**: An array of reactive values (props, state, or variables declared in the component) referenced inside `calculateValue`.
+- **Returns**: The cached result on initial render. On subsequent renders, React returns the cached value unless one of the `dependencies` changes.
 
 ---
 
@@ -25,7 +24,7 @@ If you have a computationally heavy operation (e.g., sorting 10,000 items or run
 
 #### ❌ Without `useMemo`
 
-```tsx
+```js
 function ItemList({ items, filterText }: { items: Item[]; filterText: string }) {
   const [theme, setTheme] = useState('light');
 
@@ -46,7 +45,7 @@ function ItemList({ items, filterText }: { items: Item[]; filterText: string }) 
 
 #### ✅ With `useMemo`
 
-```tsx
+```js
 import { useState, useMemo } from 'react';
 
 function ItemList({ items, filterText }: { items: Item[]; filterText: string }) {
@@ -76,7 +75,7 @@ function ItemList({ items, filterText }: { items: Item[]; filterText: string }) 
 
 In JavaScript, `{}` or `[]` creates a brand new memory reference on every render. If you pass an object or array to a child wrapped in `React.memo` (or to a `useEffect` dependency array), the reference change triggers unnecessary re-renders or effect runs.
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 
 const UserCard = React.memo(({ config }: { config: { role: string; active: boolean } }) => {
@@ -134,4 +133,3 @@ Before wrapping calculations in `useMemo`, you should quantify whether the compu
 Here are the two primary ways to measure calculation performance in React.
 
 ---
-

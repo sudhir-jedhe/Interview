@@ -12,7 +12,7 @@ Implement a reusable `<ActiveNavLink>` Client Component using `usePathname()` th
 
 ## Starter shape
 
-```tsx
+```js
 'use client';
 
 import Link from 'next/link';

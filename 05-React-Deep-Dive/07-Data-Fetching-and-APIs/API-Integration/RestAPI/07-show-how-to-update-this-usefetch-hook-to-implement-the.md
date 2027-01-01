@@ -8,9 +8,9 @@ The strategy works by immediately returning existing cached data (even if stale)
 
 **1. SWR-Enabled `useFetch.js**`
 
-```jsx
+```js
 // src/hooks/useFetch.js
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from "react";
 
 // In-memory cache store: Map<string, { data: any, timestamp: number }>
 const cache = new Map();
@@ -38,7 +38,7 @@ export const cacheManager = {
 export function useFetch(
   url,
   options = {},
-  config = { skip: false, useCache: true, staleTime: 30000 }
+  config = { skip: false, useCache: true, staleTime: 30000 },
 ) {
   const { skip = false, useCache = true, staleTime = 30000 } = config;
 
@@ -56,7 +56,7 @@ export function useFetch(
     async (signal, isManualRefetch = false) => {
       if (!url) return;
 
-      const cacheKey = `${optionsRef.current.method || 'GET'}:${url}`;
+      const cacheKey = `${optionsRef.current.method || "GET"}:${url}`;
       const cached = useCache ? cacheManager.get(cacheKey) : null;
       const isStale = !cached || Date.now() - cached.timestamp > staleTime;
 
@@ -86,7 +86,9 @@ export function useFetch(
         });
 
         if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status} (${response.statusText})`);
+          throw new Error(
+            `HTTP error! Status: ${response.status} (${response.statusText})`,
+          );
         }
 
         const freshData = await response.json();
@@ -99,15 +101,15 @@ export function useFetch(
         setData(freshData);
         setError(null);
       } catch (err) {
-        if (err.name !== 'AbortError') {
-          setError(err.message || 'Failed to revalidate data');
+        if (err.name !== "AbortError") {
+          setError(err.message || "Failed to revalidate data");
         }
       } finally {
         setLoading(false);
         setIsRevalidating(false);
       }
     },
-    [url, useCache, staleTime]
+    [url, useCache, staleTime],
   );
 
   useEffect(() => {
@@ -128,50 +130,69 @@ export function useFetch(
 
   return { data, loading, isRevalidating, error, refetch };
 }
-
 ```
 
 ---
 
 **2. Example Usage Component (`PostDashboard.jsx`)**
 
-```jsx
+```js
 // src/components/PostDashboard.jsx
-import React, { useState } from 'react';
-import { useFetch, cacheManager } from '../hooks/useFetch';
+import React, { useState } from "react";
+import { useFetch, cacheManager } from "../hooks/useFetch";
 
 export default function PostDashboard() {
   const [postId, setPostId] = useState(1);
 
   // Stale after 10 seconds; serves cached data instantly and revalidates in the background
-  const { data: post, loading, isRevalidating, error, refetch } = useFetch(
+  const {
+    data: post,
+    loading,
+    isRevalidating,
+    error,
+    refetch,
+  } = useFetch(
     `https://jsonplaceholder.typicode.com/posts/${postId}`,
-    { headers: { Accept: 'application/json' } },
-    { useCache: true, staleTime: 10000 }
+    { headers: { Accept: "application/json" } },
+    { useCache: true, staleTime: 10000 },
   );
 
   return (
-    <div style={{ maxWidth: '500px', padding: '1.5rem', fontFamily: 'sans-serif' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+    <div
+      style={{ maxWidth: "500px", padding: "1.5rem", fontFamily: "sans-serif" }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
         <h3>Post Viewer (SWR)</h3>
         {isRevalidating && (
-          <span style={{ fontSize: '0.8rem', color: '#0066cc' }}>
+          <span style={{ fontSize: "0.8rem", color: "#0066cc" }}>
             ● Updating in background...
           </span>
         )}
       </div>
 
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '1rem' }}>
+      <div style={{ display: "flex", gap: "8px", marginBottom: "1rem" }}>
         <button onClick={() => setPostId(1)}>Post 1</button>
         <button onClick={() => setPostId(2)}>Post 2</button>
         <button onClick={() => refetch()}>Force Network Refresh</button>
       </div>
 
       {loading && <p>Loading initial data...</p>}
-      {error && <p style={{ color: 'red' }}>Error: {error}</p>}
+      {error && <p style={{ color: "red" }}>Error: {error}</p>}
 
       {post && (
-        <div style={{ border: '1px solid #e0e0e0', padding: '1rem', borderRadius: '6px' }}>
+        <div
+          style={{
+            border: "1px solid #e0e0e0",
+            padding: "1rem",
+            borderRadius: "6px",
+          }}
+        >
           <h4>{post.title}</h4>
           <p>{post.body}</p>
         </div>
@@ -179,13 +200,12 @@ export default function PostDashboard() {
     </div>
   );
 }
-
 ```
 
 ---
 
 **Key Mechanics**
 
-* **Instant Rendering:** If a cache entry exists, `setData(cached.data)` executes synchronously, eliminating blank screen transitions when switching tabs or items.
-* **Non-Blocking Background Fetch (`isRevalidating`):** Revalidation runs silently without toggling `loading: true`. The UI provides an optional `isRevalidating` indicator to display subtle update spinners.
-* **Cache Rehydration:** Once the background fetch resolves, `cacheManager.set` updates the store and the component re-renders with fresh data seamlessly.
+- **Instant Rendering:** If a cache entry exists, `setData(cached.data)` executes synchronously, eliminating blank screen transitions when switching tabs or items.
+- **Non-Blocking Background Fetch (`isRevalidating`):** Revalidation runs silently without toggling `loading: true`. The UI provides an optional `isRevalidating` indicator to display subtle update spinners.
+- **Cache Rehydration:** Once the background fetch resolves, `cacheManager.set` updates the store and the component re-renders with fresh data seamlessly.

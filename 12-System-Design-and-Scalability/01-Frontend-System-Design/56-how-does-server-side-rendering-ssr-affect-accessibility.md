@@ -162,7 +162,7 @@ I would:
 
 Example:
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function Dashboard() {
@@ -381,21 +381,15 @@ This can affect keyboard interactions.
 
 Consider a navigation button:
 
-```jsx
+```js
 function Navigation() {
   const [open, setOpen] = useState(false);
 
   return (
     <nav>
-      <button onClick={() => setOpen(!open)}>
-        Accounts
-      </button>
+      <button onClick={() => setOpen(!open)}>Accounts</button>
 
-      {open && (
-        <a href="/accounts/savings">
-          Savings Account
-        </a>
-      )}
+      {open && <a href="/accounts/savings">Savings Account</a>}
     </nav>
   );
 }
@@ -589,7 +583,7 @@ I would focus on four areas.
 
 Example dropdown:
 
-```jsx
+```js
 function AccountDropdown() {
   const [open, setOpen] = useState(false);
 
@@ -598,7 +592,7 @@ function AccountDropdown() {
       <button
         aria-expanded={open}
         aria-controls="account-options"
-        onClick={() => setOpen(prev => !prev)}
+        onClick={() => setOpen((prev) => !prev)}
       >
         Accounts
       </button>
@@ -606,14 +600,10 @@ function AccountDropdown() {
       {open && (
         <ul id="account-options">
           <li>
-            <a href="/accounts/savings">
-              Savings
-            </a>
+            <a href="/accounts/savings">Savings</a>
           </li>
           <li>
-            <a href="/accounts/current">
-              Current
-            </a>
+            <a href="/accounts/current">Current</a>
           </li>
         </ul>
       )}
@@ -639,15 +629,13 @@ I would prefer a tested accessible dialog implementation rather than manually im
 
 For example, when a payment is submitted:
 
-```jsx
+```js
 function PaymentStatus() {
   const [message, setMessage] = useState("");
 
   return (
     <>
-      <button
-        onClick={() => setMessage("Payment submitted successfully.")}
-      >
+      <button onClick={() => setMessage("Payment submitted successfully.")}>
         Submit Payment
       </button>
 
@@ -675,10 +663,8 @@ function TransactionList({ loading, error, transactions }) {
 
   return (
     <ul>
-      {transactions.map(transaction => (
-        <li key={transaction.id}>
-          {transaction.description}
-        </li>
+      {transactions.map((transaction) => (
+        <li key={transaction.id}>{transaction.description}</li>
       ))}
     </ul>
   );
@@ -701,7 +687,7 @@ This can cause React warnings, unexpected DOM updates and potentially disrupted 
 
 Incorrect:
 
-```jsx
+```js
 function UserTheme() {
   const theme = localStorage.getItem("theme");
 
@@ -713,7 +699,7 @@ function UserTheme() {
 
 Better:
 
-```jsx
+```js
 "use client";
 
 import { useEffect, useState } from "react";
@@ -793,7 +779,9 @@ Example using Playwright:
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("dashboard has no detectable accessibility violations", async ({ page }) => {
+test("dashboard has no detectable accessibility violations", async ({
+  page,
+}) => {
   await page.goto("http://localhost:3000/dashboard");
 
   const accessibilityScan = await new AxeBuilder({ page }).analyze();
@@ -816,7 +804,7 @@ test("navigation is keyboard accessible", async () => {
   render(<Navigation />);
 
   const dashboardLink = screen.getByRole("link", {
-    name: "Dashboard"
+    name: "Dashboard",
   });
 
   dashboardLink.focus();

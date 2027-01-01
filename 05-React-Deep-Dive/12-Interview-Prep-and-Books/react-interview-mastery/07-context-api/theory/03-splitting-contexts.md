@@ -2,7 +2,7 @@
 
 If a provider bundles unrelated pieces of state together, split it into separate contexts so consumers only subscribe to what they actually need:
 
-```jsx
+```js
 const UserContext = createContext();
 const NotificationsContext = createContext();
 

@@ -32,27 +32,23 @@ Create a file `src/mocks/handlers.js` where you declare endpoints to intercept u
 
 ```javascript
 // src/mocks/handlers.js
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from "msw";
 
 export const handlers = [
   // Intercept GET /api/users
-  http.get('/api/users', () => {
+  http.get("/api/users", () => {
     return HttpResponse.json([
-      { id: 1, name: 'Alice Developer' },
-      { id: 2, name: 'Bob Engineer' },
+      { id: 1, name: "Alice Developer" },
+      { id: 2, name: "Bob Engineer" },
     ]);
   }),
 
   // Intercept POST /api/users
-  http.post('/api/users', async ({ request }) => {
+  http.post("/api/users", async ({ request }) => {
     const newUser = await request.json();
-    return HttpResponse.json(
-      { id: Date.now(), ...newUser },
-      { status: 201 }
-    );
+    return HttpResponse.json({ id: Date.now(), ...newUser }, { status: 201 });
   }),
 ];
-
 ```
 
 ---
@@ -70,11 +66,10 @@ Then configure the browser worker in `src/mocks/browser.js`:
 
 ```javascript
 // src/mocks/browser.js
-import { setupWorker } from 'msw/browser';
-import { handlers } from './handlers';
+import { setupWorker } from "msw/browser";
+import { handlers } from "./handlers";
 
 export const worker = setupWorker(...handlers);
-
 ```
 
 ---
@@ -85,29 +80,28 @@ Start the worker before rendering your React app (typically in development mode 
 
 ```javascript
 // src/main.jsx or src/index.js
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
 
 async function enableMocking() {
-  if (process.env.NODE_ENV !== 'development') {
+  if (process.env.NODE_ENV !== "development") {
     return;
   }
 
-  const { worker } = await import('./mocks/browser');
+  const { worker } = await import("./mocks/browser");
   return worker.start({
-    onUnhandledRequest: 'bypass', // Pass through requests not defined in handlers
+    onUnhandledRequest: "bypass", // Pass through requests not defined in handlers
   });
 }
 
 enableMocking().then(() => {
-  ReactDOM.createRoot(document.getElementById('root')).render(
+  ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
       <App />
-    </React.StrictMode>
+    </React.StrictMode>,
   );
 });
-
 ```
 
 ---
@@ -116,9 +110,9 @@ enableMocking().then(() => {
 
 Your React component uses normal `fetch` or `axios`. It has zero knowledge that MSW is intercepting the call:
 
-```jsx
+```js
 // src/App.jsx
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export default function App() {
   const [users, setUsers] = useState([]);
@@ -126,7 +120,7 @@ export default function App() {
 
   useEffect(() => {
     // Normal fetch call - MSW intercepts this at the browser level
-    fetch('/api/users')
+    fetch("/api/users")
       .then((res) => res.json())
       .then((data) => {
         setUsers(data);
@@ -148,7 +142,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 How do I set up MSW to mock API calls in Vitest or Jest tests for React components?
@@ -163,12 +156,11 @@ Define your server using `setupServer` and import the same request handlers you 
 
 ```javascript
 // src/mocks/server.js
-import { setupServer } from 'msw/node';
-import { handlers } from './handlers';
+import { setupServer } from "msw/node";
+import { handlers } from "./handlers";
 
 // This configures a request interception server with the given request handlers.
 export const server = setupServer(...handlers);
-
 ```
 
 ---
@@ -183,12 +175,12 @@ Add the lifecycle hooks to your Vitest setup file (e.g., `src/setupTests.js`):
 
 ```javascript
 // src/setupTests.js
-import { beforeAll, afterEach, afterAll } from 'vitest';
-import { server } from './mocks/server';
-import '@testing-library/jest-dom';
+import { beforeAll, afterEach, afterAll } from "vitest";
+import { server } from "./mocks/server";
+import "@testing-library/jest-dom";
 
 // Establish API mocking before all tests.
-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 
 // Reset any request handlers that may be added during a test,
 // so they don't affect other tests.
@@ -196,22 +188,20 @@ afterEach(() => server.resetHandlers());
 
 // Clean up after the tests are finished.
 afterAll(() => server.close());
-
 ```
 
 Ensure this setup file is registered in `vitest.config.js`:
 
 ```javascript
 // vitest.config.js
-import { defineConfig } from 'vitest/config';
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    environment: 'jsdom',
-    setupFiles: ['./src/setupTests.js'],
+    environment: "jsdom",
+    setupFiles: ["./src/setupTests.js"],
   },
 });
-
 ```
 
 ---
@@ -222,13 +212,12 @@ Add the lifecycle hooks to your Jest setup file (e.g., `src/setupTests.js`):
 
 ```javascript
 // src/setupTests.js
-import { server } from './mocks/server';
-import '@testing-library/jest-dom';
+import { server } from "./mocks/server";
+import "@testing-library/jest-dom";
 
-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
-
 ```
 
 Ensure `setupFilesAfterEnv` points to your setup file in `jest.config.js`:
@@ -236,10 +225,9 @@ Ensure `setupFilesAfterEnv` points to your setup file in `jest.config.js`:
 ```javascript
 // jest.config.js
 module.exports = {
-  testEnvironment: 'jsdom',
-  setupFilesAfterEnv: ['<rootDir>/src/setupTests.js'],
+  testEnvironment: "jsdom",
+  setupFilesAfterEnv: ["<rootDir>/src/setupTests.js"],
 };
-
 ```
 
 ---
@@ -248,30 +236,30 @@ module.exports = {
 
 Write your component tests using **React Testing Library**. You can test default mock responses or override handlers on a per-test basis (e.g., testing error states).
 
-```jsx
+```js
 // src/App.test.jsx
-import { render, screen } from '@testing-library/react';
-import { http, HttpResponse } from 'msw';
-import { server } from './mocks/server';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
+import { server } from "./mocks/server";
+import App from "./App";
 
-test('renders user list fetched from API', async () => {
+test("renders user list fetched from API", async () => {
   render(<App />);
 
   // Wait for items mocked in src/mocks/handlers.js to appear
-  const user1 = await screen.findByText('Alice Developer');
-  const user2 = await screen.findByText('Bob Engineer');
+  const user1 = await screen.findByText("Alice Developer");
+  const user2 = await screen.findByText("Bob Engineer");
 
   expect(user1).toBeInTheDocument();
   expect(user2).toBeInTheDocument();
 });
 
-test('handles server error state', async () => {
+test("handles server error state", async () => {
   // Override the default GET /api/users handler for this specific test
   server.use(
-    http.get('/api/users', () => {
+    http.get("/api/users", () => {
       return new HttpResponse(null, { status: 500 });
-    })
+    }),
   );
 
   render(<App />);
@@ -280,7 +268,6 @@ test('handles server error state', async () => {
   const errorMessage = await screen.findByText(/failed to load users/i);
   expect(errorMessage).toBeInTheDocument();
 });
-
 ```
 
 ---
@@ -301,16 +288,16 @@ To test that a loading spinner appears, delay the MSW response using `delay()` f
 
 ### Component Under Test (`UserList.jsx`)
 
-```jsx
+```js
 // src/UserList.jsx
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export default function UserList() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/users')
+    fetch("/api/users")
       .then((res) => res.json())
       .then((data) => {
         setUsers(data);
@@ -328,40 +315,42 @@ export default function UserList() {
     </ul>
   );
 }
-
 ```
 
 ### Component Test (`UserList.test.jsx`)
 
-```jsx
+```js
 // src/UserList.test.jsx
-import { render, screen, waitForElementToBeRemoved } from '@testing-library/react';
-import { http, HttpResponse, delay } from 'msw';
-import { server } from './mocks/server';
-import UserList from './UserList';
+import {
+  render,
+  screen,
+  waitForElementToBeRemoved,
+} from "@testing-library/react";
+import { http, HttpResponse, delay } from "msw";
+import { server } from "./mocks/server";
+import UserList from "./UserList";
 
-test('shows loading spinner initially, then displays user list', async () => {
+test("shows loading spinner initially, then displays user list", async () => {
   // Override endpoint to add an intentional delay
   server.use(
-    http.get('/api/users', async () => {
+    http.get("/api/users", async () => {
       await delay(100); // Hold request open for 100ms
-      return HttpResponse.json([{ id: 1, name: 'Alice Developer' }]);
-    })
+      return HttpResponse.json([{ id: 1, name: "Alice Developer" }]);
+    }),
   );
 
   render(<UserList />);
 
   // 1. Assert spinner is immediately in the DOM (sync)
-  const spinner = screen.getByRole('status');
-  expect(spinner).toHaveTextContent('Loading users...');
+  const spinner = screen.getByRole("status");
+  expect(spinner).toHaveTextContent("Loading users...");
 
   // 2. Wait for spinner to disappear after MSW resolves
-  await waitForElementToBeRemoved(() => screen.queryByRole('status'));
+  await waitForElementToBeRemoved(() => screen.queryByRole("status"));
 
   // 3. Assert final data is rendered
-  expect(screen.getByText('Alice Developer')).toBeInTheDocument();
+  expect(screen.getByText("Alice Developer")).toBeInTheDocument();
 });
-
 ```
 
 ---
@@ -374,7 +363,7 @@ When testing a custom hook that fetches data, use `renderHook` to execute the ho
 
 ```javascript
 // src/useFetchUsers.js
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useFetchUsers() {
   const [data, setData] = useState(null);
@@ -385,9 +374,9 @@ export function useFetchUsers() {
     let isMounted = true;
     setIsLoading(true);
 
-    fetch('/api/users')
+    fetch("/api/users")
       .then((res) => {
-        if (!res.ok) throw new Error('Network response was not ok');
+        if (!res.ok) throw new Error("Network response was not ok");
         return res.json();
       })
       .then((users) => {
@@ -410,24 +399,23 @@ export function useFetchUsers() {
 
   return { data, isLoading, error };
 }
-
 ```
 
 ### Custom Hook Test (`useFetchUsers.test.js`)
 
 ```javascript
 // src/useFetchUsers.test.js
-import { renderHook, waitFor } from '@testing-library/react';
-import { http, HttpResponse, delay } from 'msw';
-import { server } from './mocks/server';
-import { useFetchUsers } from './useFetchUsers';
+import { renderHook, waitFor } from "@testing-library/react";
+import { http, HttpResponse, delay } from "msw";
+import { server } from "./mocks/server";
+import { useFetchUsers } from "./useFetchUsers";
 
-test('returns loading state initially, then returns user data on success', async () => {
+test("returns loading state initially, then returns user data on success", async () => {
   server.use(
-    http.get('/api/users', async () => {
+    http.get("/api/users", async () => {
       await delay(100);
-      return HttpResponse.json([{ id: 1, name: 'Bob Engineer' }]);
-    })
+      return HttpResponse.json([{ id: 1, name: "Bob Engineer" }]);
+    }),
   );
 
   const { result } = renderHook(() => useFetchUsers());
@@ -443,15 +431,15 @@ test('returns loading state initially, then returns user data on success', async
   });
 
   // 3. Final State assertions
-  expect(result.current.data).toEqual([{ id: 1, name: 'Bob Engineer' }]);
+  expect(result.current.data).toEqual([{ id: 1, name: "Bob Engineer" }]);
   expect(result.current.error).toBeNull();
 });
 
-test('handles hook error state on 500 error', async () => {
+test("handles hook error state on 500 error", async () => {
   server.use(
-    http.get('/api/users', () => {
+    http.get("/api/users", () => {
       return new HttpResponse(null, { status: 500 });
-    })
+    }),
   );
 
   const { result } = renderHook(() => useFetchUsers());
@@ -461,9 +449,8 @@ test('handles hook error state on 500 error', async () => {
   });
 
   expect(result.current.data).toBeNull();
-  expect(result.current.error).toBe('Network response was not ok');
+  expect(result.current.error).toBe("Network response was not ok");
 });
-
 ```
 
 ---
@@ -487,19 +474,16 @@ Use MSW's built-in `delay()` helper inside your handler to pause execution befor
 ### Constant Delay
 
 ```javascript
-import { http, HttpResponse, delay } from 'msw';
+import { http, HttpResponse, delay } from "msw";
 
 export const handlers = [
-  http.get('/api/users', async () => {
+  http.get("/api/users", async () => {
     // Delays the response by 2000 milliseconds (2 seconds)
     await delay(2000);
 
-    return HttpResponse.json([
-      { id: 1, name: 'Alice Developer' },
-    ]);
+    return HttpResponse.json([{ id: 1, name: "Alice Developer" }]);
   }),
 ];
-
 ```
 
 ### Realistic Variable Latency or Infinite Loading
@@ -509,8 +493,7 @@ export const handlers = [
 await delay(); // Default is a realistic random duration (100–400ms)
 
 // Infinite pending state (useful for testing skeleton screens/spinners that never resolve)
-await delay('infinite');
-
+await delay("infinite");
 ```
 
 ---
@@ -522,43 +505,37 @@ Return an `HttpResponse` instance configured with standard status codes, status 
 ### Server Error (500 Internal Server Error)
 
 ```javascript
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from "msw";
 
 export const handlers = [
-  http.get('/api/users', () => {
+  http.get("/api/users", () => {
     return new HttpResponse(null, {
       status: 500,
-      statusText: 'Internal Server Error',
+      statusText: "Internal Server Error",
     });
   }),
 ];
-
 ```
 
 ### Resource Not Found (404) with Custom Error Payload
 
 ```javascript
-http.get('/api/users/:id', ({ params }) => {
+http.get("/api/users/:id", ({ params }) => {
   const { id } = params;
 
   return HttpResponse.json(
     { message: `User with ID ${id} was not found` },
-    { status: 404 }
+    { status: 404 },
   );
 });
-
 ```
 
 ### Authentication Error (401 / 403)
 
 ```javascript
-http.post('/api/protected-data', () => {
-  return HttpResponse.json(
-    { error: 'Unauthorized access' },
-    { status: 401 }
-  );
+http.post("/api/protected-data", () => {
+  return HttpResponse.json({ error: "Unauthorized access" }, { status: 401 });
 });
-
 ```
 
 ---
@@ -568,15 +545,14 @@ http.post('/api/protected-data', () => {
 If you want to test how your app recovers when the user loses internet connection or encounters a browser-level network error (e.g., `fetch()` throws a `TypeError`), use `HttpResponse.error()`.
 
 ```javascript
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from "msw";
 
 export const handlers = [
-  http.get('/api/users', () => {
+  http.get("/api/users", () => {
     // Throws a raw network error at the browser level
     return HttpResponse.error();
   }),
 ];
-
 ```
 
 ---
@@ -587,19 +563,19 @@ Rather than modifying default handlers in `handlers.js`, you can runtime-overrid
 
 ### Example: Testing a 500 Error in a Specific Test
 
-```jsx
-import { render, screen } from '@testing-library/react';
-import { http, HttpResponse, delay } from 'msw';
-import { server } from './mocks/server';
-import UserList from './UserList';
+```js
+import { render, screen } from "@testing-library/react";
+import { http, HttpResponse, delay } from "msw";
+import { server } from "./mocks/server";
+import UserList from "./UserList";
 
-test('renders error alert on 500 response after delay', async () => {
+test("renders error alert on 500 response after delay", async () => {
   // Override for this test only
   server.use(
-    http.get('/api/users', async () => {
+    http.get("/api/users", async () => {
       await delay(500); // 500ms delay
       return new HttpResponse(null, { status: 500 });
-    })
+    }),
   );
 
   render(<UserList />);
@@ -608,7 +584,6 @@ test('renders error alert on 500 response after delay', async () => {
   const errorMessage = await screen.findByText(/something went wrong/i);
   expect(errorMessage).toBeInTheDocument();
 });
-
 ```
 
 ### Example: Triggering Errors Interactively in Dev Environment
@@ -617,11 +592,12 @@ In your browser during local development, you can dynamically append temporary h
 
 ```javascript
 // In browser DevTools console
-import('./mocks/browser').then(({ worker }) => {
+import("./mocks/browser").then(({ worker }) => {
   const { http, HttpResponse } = window.msw; // Or import directly
   worker.use(
-    http.get('/api/users', () => HttpResponse.json({ error: 'Server exploded' }, { status: 500 }))
+    http.get("/api/users", () =>
+      HttpResponse.json({ error: "Server exploded" }, { status: 500 }),
+    ),
   );
 });
-
 ```

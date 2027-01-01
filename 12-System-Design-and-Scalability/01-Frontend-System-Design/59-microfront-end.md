@@ -6,7 +6,7 @@ The central idea is:
 
 > Micro frontends are independently deliverable frontend applications composed into one larger application.
 
-For example, a banking portal can have independently owned **Accounts, Payments, Investments and Profile** applications, while customers experience one unified website. 
+For example, a banking portal can have independently owned **Accounts, Payments, Investments and Profile** applications, while customers experience one unified website.
 
 Pasted text(20261226-074641).txt
 
@@ -37,7 +37,7 @@ Each domain can be owned by a separate team and deployed independently.
 - Incremental technology upgrades.
 - Reduced coordination between teams.
 
-**Trade-offs:** More deployment pipelines, dependency management, integration complexity and potentially duplicated JavaScript. 
+**Trade-offs:** More deployment pipelines, dependency management, integration complexity and potentially duplicated JavaScript.
 
 Pasted text(20261226-074641).txt
 
@@ -88,7 +88,7 @@ The container provides a unified customer experience while the domain applicatio
 
 ### **4. What are the different Micro Frontend integration approaches?**
 
-The article discusses five approaches. 
+The article discusses five approaches.
 
 Pasted text(20261226-074641).txt
 
@@ -100,7 +100,7 @@ Pasted text(20261226-074641).txt
 | Runtime integration using JavaScript | Container loads and renders applications  | Flexible integration, requires lifecycle management   |
 | Web Components                       | Applications expose custom HTML elements  | Framework-independent integration option              |
 
-**Senior-level point:** If independent deployment is a primary requirement, runtime integration is generally preferable to build-time integration. Build-time package integration can force the container to rebuild when a micro frontend changes. 
+**Senior-level point:** If independent deployment is a primary requirement, runtime integration is generally preferable to build-time integration. Build-time package integration can force the container to rebuild when a micro frontend changes.
 
 Pasted text(20261226-074641).txt
 
@@ -122,9 +122,9 @@ Example using custom events:
 window.dispatchEvent(
   new CustomEvent("paymentCompleted", {
     detail: {
-      transactionId: "TXN123"
-    }
-  })
+      transactionId: "TXN123",
+    },
+  }),
 );
 ```
 
@@ -135,16 +135,10 @@ useEffect(() => {
     console.log(event.detail.transactionId);
   };
 
-  window.addEventListener(
-    "paymentCompleted",
-    handlePayment
-  );
+  window.addEventListener("paymentCompleted", handlePayment);
 
   return () => {
-    window.removeEventListener(
-      "paymentCompleted",
-      handlePayment
-    );
+    window.removeEventListener("paymentCompleted", handlePayment);
   };
 }, []);
 ```
@@ -170,16 +164,16 @@ A route configuration might look like:
 const routes = [
   {
     path: "/banking/accounts/*",
-    app: AccountsApp
+    app: AccountsApp,
   },
   {
     path: "/banking/payments/*",
-    app: PaymentsApp
+    app: PaymentsApp,
   },
   {
     path: "/banking/investments/*",
-    app: InvestmentsApp
-  }
+    app: InvestmentsApp,
+  },
 ];
 ```
 
@@ -209,7 +203,7 @@ I would avoid exposing sensitive tokens through arbitrary global JavaScript vari
 
 For browser applications, a secure server-managed session using `HttpOnly`, `Secure` and appropriate `SameSite` cookie settings can be a suitable design. The backend must still enforce authorization.
 
-The article also describes the container owning authentication and passing the necessary authentication context to micro frontends. 
+The article also describes the container owning authentication and passing the necessary authentication context to micro frontends.
 
 Pasted text(20261226-074641).txt
 
@@ -235,19 +229,15 @@ I would use:
 
 Example:
 
-```jsx
+```js
 import styles from "./Payment.module.css";
 
 function PaymentButton() {
-  return (
-    <button className={styles.paymentButton}>
-      Pay Now
-    </button>
-  );
+  return <button className={styles.paymentButton}>Pay Now</button>;
 }
 ```
 
-The article demonstrates CSS isolation using styled-components. 
+The article demonstrates CSS isolation using styled-components.
 
 Pasted text(20261226-074641).txt
 
@@ -296,7 +286,7 @@ I would explain five major challenges:
 4. **Integration complexity:** Applications may work independently but fail when composed.
 5. **Governance:** Teams may use different libraries, standards and development practices.
 
-Micro frontends should solve organizational and architectural problems. They should not be introduced simply to split a React application into smaller folders. 
+Micro frontends should solve organizational and architectural problems. They should not be introduced simply to split a React application into smaller folders.
 
 Pasted text(20261226-074641).txt
 
@@ -345,9 +335,7 @@ A simplified lifecycle contract could be:
 export function mount(element, props) {
   const root = createRoot(element);
 
-  root.render(
-    <PaymentsApp {...props} />
-  );
+  root.render(<PaymentsApp {...props} />);
 
   return () => {
     root.unmount();
@@ -358,18 +346,15 @@ export function mount(element, props) {
 The container can invoke it:
 
 ```javascript
-const cleanup = paymentsModule.mount(
-  containerElement,
-  {
-    customerId: "CUST123"
-  }
-);
+const cleanup = paymentsModule.mount(containerElement, {
+  customerId: "CUST123",
+});
 
 // When leaving the Payments application:
 cleanup();
 ```
 
-This illustrates an important principle from the article: a micro frontend should be controllable by the container, while also being runnable independently for development. 
+This illustrates an important principle from the article: a micro frontend should be controllable by the container, while also being runnable independently for development.
 
 Pasted text(20261226-074641).txt
 
@@ -380,9 +365,7 @@ A simplified React host can load a remote application:
 ```javascript
 import React, { Suspense, lazy } from "react";
 
-const PaymentsApp = lazy(
-  () => import("payments/PaymentsApp")
-);
+const PaymentsApp = lazy(() => import("payments/PaymentsApp"));
 
 function App() {
   return (
@@ -454,7 +437,7 @@ The right choice depends on business-domain boundaries, API ownership, authoriza
 
 Example: A customer initiates a transfer in Payments and sees the updated transaction in Accounts.
 
-I would test business logic at lower levels and use E2E tests for important cross-application journeys and composition. 
+I would test business logic at lower levels and use E2E tests for important cross-application journeys and composition.
 
 Pasted text(20261226-074641).txt
 
@@ -710,10 +693,10 @@ new ModuleFederationPlugin({
   filename: "remoteEntry.js",
 
   exposes: {
-    "./PaymentsApp": "./src/App"
+    "./PaymentsApp": "./src/App",
   },
 
-  shared: ["react", "react-dom"]
+  shared: ["react", "react-dom"],
 });
 ```
 
@@ -723,11 +706,10 @@ new ModuleFederationPlugin({
 new ModuleFederationPlugin({
   name: "banking",
   remotes: {
-    payments:
-      "payments@https://cdn.example.com/payments/remoteEntry.js"
+    payments: "payments@https://cdn.example.com/payments/remoteEntry.js",
   },
 
-  shared: ["react", "react-dom"]
+  shared: ["react", "react-dom"],
 });
 ```
 
@@ -736,9 +718,7 @@ new ModuleFederationPlugin({
 ```javascript
 import React, { Suspense, lazy } from "react";
 
-const PaymentsApp = lazy(
-  () => import("payments/PaymentsApp")
-);
+const PaymentsApp = lazy(() => import("payments/PaymentsApp"));
 
 function PaymentsPage() {
   return (
@@ -777,25 +757,13 @@ function BankingApp() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path="/banking/accounts/*"
-          element={<AccountsApp />}
-        />
+        <Route path="/banking/accounts/*" element={<AccountsApp />} />
 
-        <Route
-          path="/banking/payments/*"
-          element={<PaymentsApp />}
-        />
+        <Route path="/banking/payments/*" element={<PaymentsApp />} />
 
-        <Route
-          path="/banking/investments/*"
-          element={<InvestmentsApp />}
-        />
+        <Route path="/banking/investments/*" element={<InvestmentsApp />} />
 
-        <Route
-          path="/banking/profile/*"
-          element={<ProfileApp />}
-        />
+        <Route path="/banking/profile/*" element={<ProfileApp />} />
       </Routes>
     </BrowserRouter>
   );
@@ -828,9 +796,9 @@ Payments application:
 window.dispatchEvent(
   new CustomEvent("paymentCompleted", {
     detail: {
-      transactionId: "TXN123"
-    }
-  })
+      transactionId: "TXN123",
+    },
+  }),
 );
 ```
 
@@ -844,16 +812,10 @@ useEffect(() => {
     // Refresh account transactions
   };
 
-  window.addEventListener(
-    "paymentCompleted",
-    handlePayment
-  );
+  window.addEventListener("paymentCompleted", handlePayment);
 
   return () => {
-    window.removeEventListener(
-      "paymentCompleted",
-      handlePayment
-    );
+    window.removeEventListener("paymentCompleted", handlePayment);
   };
 }, []);
 ```

@@ -126,7 +126,7 @@ This folder contains the **presentational components** (dumb components) of the 
 
 Example (`TodoList.js`):
 
-```jsx
+```js
 // src/components/TodoList.js
 
 import React from "react";
@@ -155,7 +155,7 @@ This folder contains **container components** (smart components). These componen
 
 Example (`TodoApp.js`):
 
-```jsx
+```js
 // src/containers/TodoApp.js
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";

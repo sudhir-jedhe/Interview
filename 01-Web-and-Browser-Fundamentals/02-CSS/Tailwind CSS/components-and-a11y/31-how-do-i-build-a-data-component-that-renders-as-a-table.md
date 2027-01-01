@@ -13,7 +13,6 @@ In Tailwind CSS v4, container queries are built-in. If you want an explicit cont
 @theme {
   --container-table-collapse: 40rem; /* 640px threshold */
 }
-
 ```
 
 ---
@@ -22,7 +21,7 @@ In Tailwind CSS v4, container queries are built-in. If you want an explicit cont
 
 This component uses standard semantic `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, and `<td>` tags. In narrow containers (below `@container-table-collapse`), table rows and cells are reset with `block` and styled as stacked cards; in wide containers, they resume standard `table`, `table-header-group`, `table-row-group`, and `table-cell` behavior.
 
-```tsx
+```js
 // components/AdaptiveDataTable.tsx
 import * as React from "react";
 
@@ -47,10 +46,10 @@ export function AdaptiveDataTable({ items }: { items: Transaction[] }) {
     // 1. Container Query Boundary Context
     <div className="@container w-full">
       <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-        
+
         {/* Table container: Displays as stacked div structure on mobile, native table on wide container */}
         <table className="block @[40rem]:table w-full text-left border-collapse">
-          
+
           {/* Table Header: Hidden on narrow cards, displayed on wide table */}
           <thead className="hidden @[40rem]:table-header-group bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <tr>
@@ -165,7 +164,7 @@ export function AdaptiveDataTable({ items }: { items: Transaction[] }) {
 
 Because this layout responds to parent width via `@container`, you can use the same component inside a narrow drawer or sidebar (where it automatically shows cards) and a wide main content panel (where it displays as a table):
 
-```tsx
+```js
 // app/dashboard/page.tsx
 import { AdaptiveDataTable, Transaction } from "@/components/AdaptiveDataTable";
 
@@ -223,6 +222,6 @@ export default function Dashboard() {
 
 ### Key Structural Patterns
 
-* **`flex items-center justify-between @[40rem]:table-cell`:** Produces a 2-column key-value row on mobile (label on the left, value on the right) and restores standard grid placement on desktop.
-* **Inline Labels (`@[40rem]:hidden`):** Injects field descriptors only when the header row (`<thead>`) is hidden.
-* **Preserved Semantic HTML:** Uses real `<table>` and `<td>` elements so assistive technology (screen readers) continues to support table navigation modes without requiring ARIA grid emulation.
+- **`flex items-center justify-between @[40rem]:table-cell`:** Produces a 2-column key-value row on mobile (label on the left, value on the right) and restores standard grid placement on desktop.
+- **Inline Labels (`@[40rem]:hidden`):** Injects field descriptors only when the header row (`<thead>`) is hidden.
+- **Preserved Semantic HTML:** Uses real `<table>` and `<td>` elements so assistive technology (screen readers) continues to support table navigation modes without requiring ARIA grid emulation.

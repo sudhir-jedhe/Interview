@@ -127,7 +127,9 @@ Here we bind the function to a specific context (`this`) and allow dynamic argum
 let objIntro = { name: "rahul", city: "gwalior" };
 
 function sayIntro(company, place) {
-  console.log(`name is ${this.name}, place is ${this.city} and company is ${company} and work place is ${place}`);
+  console.log(
+    `name is ${this.name}, place is ${this.city} and company is ${company} and work place is ${place}`,
+  );
 }
 
 Function.prototype.myBind = function (context, args) {
@@ -185,7 +187,7 @@ Function.prototype.myOwnBind = function (newThis) {
     var targetArguments = Array.prototype.slice.call(arguments);
     return boundTargetFunction.apply(
       newThis,
-      boundArguments.concat(targetArguments)
+      boundArguments.concat(targetArguments),
     );
   };
 };
@@ -212,7 +214,7 @@ console.log(obj.firstName); // Saif
 
 These examples demonstrate various approaches to implementing a custom `bind` function in JavaScript. The core concept is that `bind` allows us to create a new function with a specified `this` context and arguments. The key difference in each implementation is how arguments and context are handled, and how the function is invoked. The most common techniques rely on `apply` or `call` for invoking the original function with the bound context and arguments.
 
-*******
+---
 
 # **JavaScript **`bind()`** – Understanding and implementing custom **`myBind()`
 
@@ -231,19 +233,14 @@ Consider this example:
 ```javascript
 const user = {
   firstName: "Sudhir",
-  lastName: "Jedhe"
+  lastName: "Jedhe",
 };
 
 function getFullName(city, country) {
-  console.log(
-    `${this.firstName} ${this.lastName}, ${city}, ${country}`
-  );
+  console.log(`${this.firstName} ${this.lastName}, ${city}, ${country}`);
 }
 
-const boundFunction = getFullName.bind(
-  user,
-  "Pune"
-);
+const boundFunction = getFullName.bind(user, "Pune");
 
 boundFunction("India");
 ```
@@ -287,7 +284,7 @@ country = "India";
 The final argument list is:
 
 ```javascript
-["Pune", "India"]
+["Pune", "India"];
 ```
 
 ## **2. Difference between **`call()`**, **`apply()`** and **`bind()`
@@ -308,7 +305,7 @@ function introduce(city, country) {
 }
 
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 // call()
@@ -404,15 +401,11 @@ The original function executes with:
 A corrected version:
 
 ```javascript
-Function.prototype.myBind = function(context, ...boundArgs) {
+Function.prototype.myBind = function (context, ...boundArgs) {
   const originalFunction = this;
 
-  return function(...newArgs) {
-    return originalFunction.call(
-      context,
-      ...boundArgs,
-      ...newArgs
-    );
+  return function (...newArgs) {
+    return originalFunction.call(context, ...boundArgs, ...newArgs);
   };
 };
 ```
@@ -422,14 +415,11 @@ Function.prototype.myBind = function(context, ...boundArgs) {
 Your second implementation:
 
 ```javascript
-Function.prototype.myBind = function(context, ...args1) {
+Function.prototype.myBind = function (context, ...args1) {
   const originalFunction = this;
 
-  return function(...args2) {
-    return originalFunction.apply(
-      context,
-      [...args1, ...args2]
-    );
+  return function (...args2) {
+    return originalFunction.apply(context, [...args1, ...args2]);
   };
 };
 ```
@@ -440,17 +430,14 @@ Example:
 
 ```javascript
 const user = {
-  name: "Jack"
+  name: "Jack",
 };
 
 function introduce(id, city) {
   return `${this.name}, ${id}, ${city}`;
 }
 
-const newFunction = introduce.myBind(
-  user,
-  "USER101"
-);
+const newFunction = introduce.myBind(user, "USER101");
 
 console.log(newFunction("Pune"));
 ```
@@ -478,10 +465,10 @@ Combined arguments:
 Your implementation:
 
 ```javascript
-Function.prototype.myBind = function(obj) {
+Function.prototype.myBind = function (obj) {
   let func = this;
 
-  return function() {
+  return function () {
     func.apply(obj, arguments);
   };
 };
@@ -496,10 +483,10 @@ It also does not return the original function's result.
 Improved version:
 
 ```javascript
-Function.prototype.myBind = function(context, ...args1) {
+Function.prototype.myBind = function (context, ...args1) {
   const func = this;
 
-  return function(...args2) {
+  return function (...args2) {
     return func.apply(context, [...args1, ...args2]);
   };
 };
@@ -512,10 +499,10 @@ This is effectively the same basic approach as Approach 2.
 Your fifth implementation has an important issue:
 
 ```javascript
-Function.prototype.myBind = function(context, args) {
+Function.prototype.myBind = function (context, args) {
   context.fnc = this;
 
-  return function(...nextargs) {
+  return function (...nextargs) {
     context.fnc(...args, ...nextargs);
   };
 };
@@ -533,7 +520,7 @@ For example:
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 ```
 
@@ -573,26 +560,21 @@ sayIntro.myBind(objIntro, "cognizant", "gurgaon");
 Your implementation:
 
 ```javascript
-Function.prototype.myOwnBind = function(newThis) {
+Function.prototype.myOwnBind = function (newThis) {
   if (typeof this !== "function") {
     throw new Error("Target is not callable");
   }
 
   const boundTargetFunction = this;
 
-  const boundArguments = Array.prototype.slice.call(
-    arguments,
-    1
-  );
+  const boundArguments = Array.prototype.slice.call(arguments, 1);
 
   return function boundFunction() {
-    const targetArguments = Array.prototype.slice.call(
-      arguments
-    );
+    const targetArguments = Array.prototype.slice.call(arguments);
 
     return boundTargetFunction.apply(
       newThis,
-      boundArguments.concat(targetArguments)
+      boundArguments.concat(targetArguments),
     );
   };
 };
@@ -625,8 +607,7 @@ Therefore, the original function is stored in `boundTargetFunction`.
 ### **B. Why use **`slice.call(arguments, 1)`**?**
 
 ```javascript
-const boundArguments =
-  Array.prototype.slice.call(arguments, 1);
+const boundArguments = Array.prototype.slice.call(arguments, 1);
 ```
 
 The `arguments` object contains all arguments passed to the current function.
@@ -640,13 +621,13 @@ myOwnBind(obj, "Saif", "Khan");
 The arguments object is conceptually:
 
 ```javascript
-[obj, "Saif", "Khan"]
+[obj, "Saif", "Khan"];
 ```
 
 Using `slice(1)` skips the context and extracts the predefined arguments:
 
 ```javascript
-["Saif", "Khan"]
+["Saif", "Khan"];
 ```
 
 ### **C. Why combine arguments?**
@@ -666,7 +647,7 @@ const targetArguments = ["Khan"];
 The result becomes:
 
 ```javascript
-["Saif", "Khan"]
+["Saif", "Khan"];
 ```
 
 This is called **partial application**: some arguments are supplied earlier, and the remaining arguments are supplied later.
@@ -674,10 +655,7 @@ This is called **partial application**: some arguments are supplied earlier, and
 ### **D. Why use **`apply()`**?**
 
 ```javascript
-boundTargetFunction.apply(
-  newThis,
-  boundArguments.concat(targetArguments)
-);
+boundTargetFunction.apply(newThis, boundArguments.concat(targetArguments));
 ```
 
 It invokes the original function with the specified context and combined arguments.
@@ -700,7 +678,7 @@ function User(name) {
 }
 
 const obj = {
-  name: "Existing User"
+  name: "Existing User",
 };
 
 const BoundUser = User.bind(obj, "Sudhir");
@@ -708,7 +686,7 @@ const BoundUser = User.bind(obj, "Sudhir");
 const user1 = new BoundUser();
 
 console.log(user1.name); // Sudhir
-console.log(obj.name);   // Existing User
+console.log(obj.name); // Existing User
 ```
 
 You might expect `this` to refer to `obj`, because we bound it using:
@@ -736,7 +714,7 @@ const BoundUser = User.bind(null, "Sudhir");
 
 const user = new BoundUser();
 
-console.log(user instanceof User);      // true
+console.log(user instanceof User); // true
 console.log(user instanceof BoundUser); // true
 ```
 
@@ -755,7 +733,7 @@ Here is an improved educational implementation that supports:
 - Constructor calls using `new`.
 
 ```javascript
-Function.prototype.myBind = function(context, ...boundArgs) {
+Function.prototype.myBind = function (context, ...boundArgs) {
   if (typeof this !== "function") {
     throw new TypeError("myBind must be called on a function");
   }
@@ -770,30 +748,22 @@ Function.prototype.myBind = function(context, ...boundArgs) {
       return Reflect.construct(
         originalFunction,
         allArgs,
-        new.target === boundFunction
-          ? originalFunction
-          : new.target
+        new.target === boundFunction ? originalFunction : new.target,
       );
     }
 
     // Handle normal function invocation
-    return Reflect.apply(
-      originalFunction,
-      context,
-      allArgs
-    );
+    return Reflect.apply(originalFunction, context, allArgs);
   }
 
   // Preserve prototype relationship for constructor use
   if (originalFunction.prototype) {
-    boundFunction.prototype = Object.create(
-      originalFunction.prototype
-    );
+    boundFunction.prototype = Object.create(originalFunction.prototype);
 
     Object.defineProperty(boundFunction.prototype, "constructor", {
       value: boundFunction,
       writable: true,
-      configurable: true
+      configurable: true,
     });
   }
 
@@ -807,7 +777,7 @@ This is still an educational approximation, not a complete native polyfill. Nati
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 function greet(city, country) {
@@ -834,13 +804,10 @@ function Employee(name, role) {
 }
 
 const employeeObj = {
-  name: "Existing User"
+  name: "Existing User",
 };
 
-const BoundEmployee = Employee.myBind(
-  employeeObj,
-  "Sudhir"
-);
+const BoundEmployee = Employee.myBind(employeeObj, "Sudhir");
 
 const employee = new BoundEmployee("Developer");
 
@@ -860,11 +827,11 @@ No. Once a function is bound, calling it with `call()`, `apply()` or another `bi
 
 ```javascript
 const user1 = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const user2 = {
-  name: "Rahul"
+  name: "Rahul",
 };
 
 function greet() {
@@ -908,7 +875,7 @@ That means they capture `this` from their surrounding scope rather than receivin
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 const greet = () => {
@@ -932,7 +899,7 @@ One common use case of `bind()` is binding event handlers in React class compone
 
 ### **Without binding**
 
-```jsx
+```js
 class User extends React.Component {
   constructor(props) {
     super(props);
@@ -943,11 +910,7 @@ class User extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Click Me
-      </button>
-    );
+    return <button onClick={this.handleClick}>Click Me</button>;
   }
 }
 ```
@@ -956,7 +919,7 @@ When the event handler is called, the class instance's `this` is not automatical
 
 ### **Solution 1: Constructor binding**
 
-```jsx
+```js
 class User extends React.Component {
   constructor(props) {
     super(props);
@@ -969,29 +932,21 @@ class User extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Click Me
-      </button>
-    );
+    return <button onClick={this.handleClick}>Click Me</button>;
   }
 }
 ```
 
 ### **Solution 2: Class field arrow function**
 
-```jsx
+```js
 class User extends React.Component {
   handleClick = () => {
     console.log(this.props.name);
   };
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Click Me
-      </button>
-    );
+    return <button onClick={this.handleClick}>Click Me</button>;
   }
 }
 ```

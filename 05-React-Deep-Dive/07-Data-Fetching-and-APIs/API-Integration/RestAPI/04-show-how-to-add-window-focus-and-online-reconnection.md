@@ -8,7 +8,7 @@ Here is the updated `useFetch` hook incorporating **automatic background revalid
 
 ```javascript
 // src/hooks/useFetch.js
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from "react";
 
 const cache = new Map();
 
@@ -38,7 +38,7 @@ export function useFetch(
     staleTime: 30000,
     revalidateOnFocus: true,
     revalidateOnReconnect: true,
-  }
+  },
 ) {
   const {
     skip = false,
@@ -62,7 +62,7 @@ export function useFetch(
     async (signal, isManualRefetch = false) => {
       if (!url) return;
 
-      const cacheKey = `${optionsRef.current.method || 'GET'}:${url}`;
+      const cacheKey = `${optionsRef.current.method || "GET"}:${url}`;
       const cached = useCache ? cacheManager.get(cacheKey) : null;
       const isStale = !cached || Date.now() - cached.timestamp > staleTime;
 
@@ -89,7 +89,9 @@ export function useFetch(
         });
 
         if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status} (${response.statusText})`);
+          throw new Error(
+            `HTTP error! Status: ${response.status} (${response.statusText})`,
+          );
         }
 
         const freshData = await response.json();
@@ -101,15 +103,15 @@ export function useFetch(
         setData(freshData);
         setError(null);
       } catch (err) {
-        if (err.name !== 'AbortError') {
-          setError(err.message || 'Failed to fetch data');
+        if (err.name !== "AbortError") {
+          setError(err.message || "Failed to fetch data");
         }
       } finally {
         setLoading(false);
         setIsRevalidating(false);
       }
     },
-    [url, useCache, staleTime]
+    [url, useCache, staleTime],
   );
 
   // Initial fetch and dependency handling
@@ -130,20 +132,20 @@ export function useFetch(
 
     const handleFocus = () => {
       // Avoid revalidating if document is hidden or network is offline
-      if (document.visibilityState === 'visible' && navigator.onLine) {
+      if (document.visibilityState === "visible" && navigator.onLine) {
         controller.abort(); // Cancel any existing background call
         controller = new AbortController();
         executeFetch(controller.signal);
       }
     };
 
-    window.addEventListener('focus', handleFocus);
-    document.addEventListener('visibilitychange', handleFocus);
+    window.addEventListener("focus", handleFocus);
+    document.addEventListener("visibilitychange", handleFocus);
 
     return () => {
       controller.abort();
-      window.removeEventListener('focus', handleFocus);
-      document.removeEventListener('visibilitychange', handleFocus);
+      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener("visibilitychange", handleFocus);
     };
   }, [revalidateOnFocus, skip, url, executeFetch]);
 
@@ -159,11 +161,11 @@ export function useFetch(
       executeFetch(controller.signal);
     };
 
-    window.addEventListener('online', handleOnline);
+    window.addEventListener("online", handleOnline);
 
     return () => {
       controller.abort();
-      window.removeEventListener('online', handleOnline);
+      window.removeEventListener("online", handleOnline);
     };
   }, [revalidateOnReconnect, skip, url, executeFetch]);
 
@@ -174,17 +176,16 @@ export function useFetch(
 
   return { data, loading, isRevalidating, error, refetch };
 }
-
 ```
 
 ---
 
 **2. Example Usage Component (`LiveStockFeed.jsx`)**
 
-```jsx
+```js
 // src/components/LiveStockFeed.jsx
-import React from 'react';
-import { useFetch } from '../hooks/useFetch';
+import React from "react";
+import { useFetch } from "../hooks/useFetch";
 
 export default function LiveStockFeed() {
   const {
@@ -194,50 +195,65 @@ export default function LiveStockFeed() {
     error,
     refetch,
   } = useFetch(
-    'https://jsonplaceholder.typicode.com/posts/1',
-    { headers: { Accept: 'application/json' } },
+    "https://jsonplaceholder.typicode.com/posts/1",
+    { headers: { Accept: "application/json" } },
     {
       useCache: true,
       staleTime: 10000, // Revalidates on focus only if cache is older than 10s
       revalidateOnFocus: true, // Listens to tab switches / window focus
       revalidateOnReconnect: true, // Triggers when Wi-Fi reconnects
-    }
+    },
   );
 
   return (
-    <div style={{ maxWidth: '480px', padding: '1.5rem', fontFamily: 'sans-serif' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+    <div
+      style={{ maxWidth: "480px", padding: "1.5rem", fontFamily: "sans-serif" }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
         <h3>Live Feed</h3>
         {isRevalidating && (
-          <span style={{ fontSize: '0.8rem', color: '#0070f3', fontWeight: 'bold' }}>
+          <span
+            style={{ fontSize: "0.8rem", color: "#0070f3", fontWeight: "bold" }}
+          >
             ● Syncing...
           </span>
         )}
       </div>
 
       {loading && <p>Loading data...</p>}
-      {error && <p style={{ color: 'red' }}>Error: {error}</p>}
+      {error && <p style={{ color: "red" }}>Error: {error}</p>}
 
       {stock && (
-        <div style={{ border: '1px solid #ddd', padding: '1rem', borderRadius: '8px' }}>
+        <div
+          style={{
+            border: "1px solid #ddd",
+            padding: "1rem",
+            borderRadius: "8px",
+          }}
+        >
           <h4>{stock.title}</h4>
           <p>{stock.body}</p>
         </div>
       )}
 
-      <button onClick={() => refetch()} style={{ marginTop: '1rem' }}>
+      <button onClick={() => refetch()} style={{ marginTop: "1rem" }}>
         Force Manual Refresh
       </button>
     </div>
   );
 }
-
 ```
 
 ---
 
 **Key Enhancements**
 
-* **`visibilitychange` + `focus` Handling:** Fires only when `document.visibilityState === 'visible'` to avoid wasted background fetches while the tab remains minimized.
-* **`navigator.onLine` Guard:** Prevents unnecessary network request failures when the window gains focus while the user has no network connection.
-* **Automatic Request Cancellation:** If a user rapidly focuses and unfocuses a tab, previous pending background abort controllers are cancelled before dispatching a new revalidation request.
+- **`visibilitychange` + `focus` Handling:** Fires only when `document.visibilityState === 'visible'` to avoid wasted background fetches while the tab remains minimized.
+- **`navigator.onLine` Guard:** Prevents unnecessary network request failures when the window gains focus while the user has no network connection.
+- **Automatic Request Cancellation:** If a user rapidly focuses and unfocuses a tab, previous pending background abort controllers are cancelled before dispatching a new revalidation request.

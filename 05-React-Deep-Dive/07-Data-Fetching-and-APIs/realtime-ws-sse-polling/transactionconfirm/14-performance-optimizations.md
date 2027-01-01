@@ -2,28 +2,21 @@
 
 ### Lazy Load Receipt
 
-```tsx
-const Receipt = React.lazy(
- () => import("./Receipt")
-);
+```js
+const Receipt = React.lazy(() => import("./Receipt"));
 ```
 
 ### Cache Transaction Status
 
-```tsx
+```js
 React Query
 ```
 
-```tsx
+```js
 useQuery({
- queryKey: [
-   "transaction",
-   id,
- ],
- queryFn:
-   fetchTransactionStatus,
+  queryKey: ["transaction", id],
+  queryFn: fetchTransactionStatus,
 });
 ```
 
-***
-
+---

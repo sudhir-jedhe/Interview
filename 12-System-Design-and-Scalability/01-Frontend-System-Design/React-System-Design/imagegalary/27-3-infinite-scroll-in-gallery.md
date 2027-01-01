@@ -28,7 +28,7 @@ A commonly recommended approach is to use the **Intersection Observer API** to o
 
 ## State
 
-```jsx
+```js
 const [images, setImages] = useState([]);
 
 const [page, setPage] = useState(1);
@@ -40,7 +40,7 @@ const [hasMore, setHasMore] = useState(true);
 
 ## Load Images
 
-```jsx
+```js
 async function fetchImages() {
   const response = await fetch(
     `https://picsum.photos/v2/list?page=${page}&limit=20`,
@@ -63,7 +63,7 @@ async function fetchImages() {
 
 ## Sentinel Ref
 
-```jsx
+```js
 const loaderRef = useRef(null);
 ```
 
@@ -71,7 +71,7 @@ const loaderRef = useRef(null);
 
 ## Intersection Observer
 
-```jsx
+```js
 useEffect(() => {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -98,7 +98,7 @@ useEffect(() => {
 
 ## Render
 
-```jsx
+```js
 <div className="gallery">
 
   {images.map(image => (
@@ -115,4 +115,3 @@ useEffect(() => {
 ```
 
 ---
-

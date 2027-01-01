@@ -4,7 +4,7 @@ Here is the complete implementation of `useFields` matching your API specificati
 
 ### Implementation
 
-```tsx
+```js
 import { useState, useCallback, useMemo, Dispatch, SetStateAction } from 'react';
 
 /** Standard Zod-compatible safeParse interface */
@@ -149,7 +149,7 @@ export function useFields<T extends Record<string, any>>(
 
 ### Usage Example with Modal / Settings Card
 
-```tsx
+```js
 import React from 'react';
 import { z } from 'zod';
 import { useFields } from './useFields';
@@ -272,9 +272,9 @@ export const InviteModal = ({ onClose }: { onClose: () => void }) => {
 
 ### Highlights
 
-* **Automatic Error Clearing:** When a user updates a field via `setField('email', val)`, any prior error on `'email'` is removed immediately, keeping form feedback responsive.
-* **Stable Dirty Tracking:** Uses `Object.is` for shallow comparison across all keys of `initialValues`. As long as `initialValues` remains reference-stable (e.g. declared outside the component or with `useMemo`), `isDirty` updates accurately without flickering.
-* **Standard Schema Compatibility:** Because it relies only on `schema.safeParse` and `issue.path[0]`, it works interchangeably with **Zod**, **Valibot**, **ArkType**, or custom validation objects without extra adapter packages.
+- **Automatic Error Clearing:** When a user updates a field via `setField('email', val)`, any prior error on `'email'` is removed immediately, keeping form feedback responsive.
+- **Stable Dirty Tracking:** Uses `Object.is` for shallow comparison across all keys of `initialValues`. As long as `initialValues` remains reference-stable (e.g. declared outside the component or with `useMemo`), `isDirty` updates accurately without flickering.
+- **Standard Schema Compatibility:** Because it relies only on `schema.safeParse` and `issue.path[0]`, it works interchangeably with **Zod**, **Valibot**, **ArkType**, or custom validation objects without extra adapter packages.
 
 Show me how to cleanly compose useFields with useAsyncAction to handle submission spinners, network errors, and disable states.
 
@@ -287,13 +287,13 @@ Composing `useFields` with `useAsyncAction` creates a clean separation of concer
 When composing them, pipe the validated values from `form.submit` into `action.run`:
 
 ```text
-User submits 
+User submits
    │
    ▼
 form.submit() ───────── [Fails Zod Validation] ───► Updates form.errors (Halts execution)
    │
    ▼ [Passes Validation]
-action.run(validValues) 
+action.run(validValues)
    │
    ├─► Sets action.isPending (Disables inputs/buttons, renders spinner)
    ├─► On API Error ────► Sets action.error (Renders network alert banner)
@@ -305,7 +305,7 @@ action.run(validValues)
 
 ### Complete Component Example
 
-```tsx
+```js
 import React from 'react';
 import { z } from 'zod';
 import { Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
@@ -512,7 +512,7 @@ export const WebhookSettingsCard = ({ onSuccess }: { onSuccess?: () => void }) =
 
 ### Key Integration Mechanics
 
-* **Atomic Disabled Condition:** The primary button uses `disabled={isPending || !isDirty}`. Users cannot spam clicks while an API call is in flight, and they cannot submit unmodified forms.
-* **Input Lockout During Flight:** Passing `disabled={isPending}` across inputs and selects prevents users from typing mid-flight and creating race conditions between local state and the payload dispatched over HTTP.
-* **Validation Gating:** `form.submit` intercepts the submission before `action.run` is reached. If the user leaves the URL blank or types a malformed secret, the network request is never created, keeping unnecessary traffic off your server.
-* **Auto-Cancellation:** If the user triggers another submit or updates parameters rapidly, `useAsyncAction`'s internal `controller.abort()` cancels the previous request at the TCP layer, preventing out-of-order writes.
+- **Atomic Disabled Condition:** The primary button uses `disabled={isPending || !isDirty}`. Users cannot spam clicks while an API call is in flight, and they cannot submit unmodified forms.
+- **Input Lockout During Flight:** Passing `disabled={isPending}` across inputs and selects prevents users from typing mid-flight and creating race conditions between local state and the payload dispatched over HTTP.
+- **Validation Gating:** `form.submit` intercepts the submission before `action.run` is reached. If the user leaves the URL blank or types a malformed secret, the network request is never created, keeping unnecessary traffic off your server.
+- **Auto-Cancellation:** If the user triggers another submit or updates parameters rapidly, `useAsyncAction`'s internal `controller.abort()` cancels the previous request at the TCP layer, preventing out-of-order writes.

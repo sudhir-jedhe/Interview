@@ -2,24 +2,16 @@
 
 For your YouTube-style playlist:
 
-```jsx
-<div
-  role="listbox"
-  aria-label="Video Playlist"
->
-  {videos.map(video => (
-
+```js
+<div role="listbox" aria-label="Video Playlist">
+  {videos.map((video) => (
     <button
       key={video.id}
       role="option"
-      aria-selected={
-        selectedVideo.id ===
-        video.id
-      }
+      aria-selected={selectedVideo.id === video.id}
     >
       {video.title}
     </button>
-
   ))}
 </div>
 ```
@@ -31,5 +23,4 @@ Video Playlist
 React Tutorial Selected
 ```
 
-***
-
+---

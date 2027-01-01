@@ -30,9 +30,9 @@ React Server Components run **ONLY on the server**. They are never sent to the b
 
 Imagine a blog component that parses Markdown using a 50 KB library:
 
-```jsx
+```js
 // BlogCard.jsx (React Server Component - Default in Next.js App Router)
-import { parseMarkdown } from 'marked'; // 50 KB dependency
+import { parseMarkdown } from "marked"; // 50 KB dependency
 
 export default async function BlogCard({ content }) {
   const htmlContent = parseMarkdown(content); // Evaluates ON THE SERVER ONLY
@@ -43,11 +43,10 @@ export default async function BlogCard({ content }) {
     </article>
   );
 }
-
 ```
 
-* **Traditional React:** `BlogCard.jsx` AND the 50 KB `marked` library are bundled and shipped to the client's browser.
-* **React Server Component:** `marked` executes entirely on the server. The client receives **0 KB of JavaScript** for both `BlogCard` and `marked`. Only the rendered UI structure is transmitted.
+- **Traditional React:** `BlogCard.jsx` AND the 50 KB `marked` library are bundled and shipped to the client's browser.
+- **React Server Component:** `marked` executes entirely on the server. The client receives **0 KB of JavaScript** for both `BlogCard` and `marked`. Only the rendered UI structure is transmitted.
 
 ---
 
@@ -63,15 +62,27 @@ The RSC payload contains:
 
 ```json
 /* Conceptual example of the RSC Stream sent to the browser */
-["$","article",null,{"className":"blog-card","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"<h1>Hello World</h1>"}}]}]
-
+[
+  "$",
+  "article",
+  null,
+  {
+    "className": "blog-card",
+    "children": [
+      "$",
+      "div",
+      null,
+      { "dangerouslySetInnerHTML": { "__html": "<h1>Hello World</h1>" } }
+    ]
+  }
+]
 ```
 
 Because this payload is raw serialized UI data rather than executable JavaScript:
 
-* No JavaScript parsing or execution needed for server components.
-* No hydration phase required for server components.
-* Zero bytes added to your client `.js` bundle size.
+- No JavaScript parsing or execution needed for server components.
+- No hydration phase required for server components.
+- Zero bytes added to your client `.js` bundle size.
 
 ---
 
@@ -103,8 +114,8 @@ Keep your Client Component boundaries as low in the component tree as possible (
 
 ```javascript
 // ServerComponent.jsx (0 KB JS shipped)
-import HeavyDataFormatter from 'heavy-library'; // 0 KB client bundle
-import LikeButton from './LikeButton'; // Client Component boundary
+import HeavyDataFormatter from "heavy-library"; // 0 KB client bundle
+import LikeButton from "./LikeButton"; // Client Component boundary
 
 export default async function ServerComponent() {
   const formattedData = HeavyDataFormatter();
@@ -117,7 +128,6 @@ export default async function ServerComponent() {
     </div>
   );
 }
-
 ```
 
 ---

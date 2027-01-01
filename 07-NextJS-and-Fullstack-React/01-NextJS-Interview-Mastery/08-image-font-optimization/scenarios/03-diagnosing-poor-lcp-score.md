@@ -19,7 +19,7 @@ changes completely.
 takes once started — this is usually the real culprit for "the image itself
 is fast but LCP is slow." Look at the current implementation:
 
-```jsx
+```js
 // Likely culprit
 <Image src={product.imageUrl} alt={product.name} width={800} height={800} />
 ```
@@ -42,7 +42,7 @@ and embedded in the initial HTML.
 **4. Apply the fix**, assuming the image is genuinely server-rendered and
 just missing `priority`:
 
-```jsx
+```js
 <Image
   src={product.imageUrl}
   alt={product.name}
@@ -59,7 +59,7 @@ consider whether the CMS/upload pipeline should downscale extremely large
 source images before they ever reach the optimizer.
 
 The key diagnostic instinct to demonstrate: **"the image itself loads fast"
-is a strong signal that the problem is *when the request starts*, not the
+is a strong signal that the problem is _when the request starts_, not the
 image's size/format** — which points straight at a missing `priority` (or a
 client-side data dependency delaying URL discovery) rather than needing any
 image-compression work.

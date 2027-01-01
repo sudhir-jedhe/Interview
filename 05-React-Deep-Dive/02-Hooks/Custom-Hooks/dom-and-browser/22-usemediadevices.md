@@ -2,7 +2,7 @@ Here is a production-ready `useMediaDevices` React hook for enumerating audio an
 
 It tracks permission changes, handles device attach/detach events (`devicechange`) in real time, and uses `useSyncExternalStore` (React 18+) for concurrent safety and zero layout tearing.
 
-```jsx
+```js
 import { useSyncExternalStore, useCallback } from "react";
 
 const SERVER_FALLBACK = {
@@ -75,7 +75,8 @@ export function useMediaDevices(serverFallback = SERVER_FALLBACK) {
       deviceId: device.deviceId,
       groupId: device.groupId,
       kind: device.kind,
-      label: device.label || `${device.kind} (${device.deviceId.slice(0, 5)}...)`,
+      label:
+        device.label || `${device.kind} (${device.deviceId.slice(0, 5)}...)`,
     }));
 
     return {
@@ -89,14 +90,10 @@ export function useMediaDevices(serverFallback = SERVER_FALLBACK) {
   }, [serverFallback]);
 
   // Server snapshot reader
-  const getServerSnapshot = useCallback(
-    () => serverFallback,
-    [serverFallback]
-  );
+  const getServerSnapshot = useCallback(() => serverFallback, [serverFallback]);
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
-
 ```
 
 ---
@@ -105,13 +102,15 @@ export function useMediaDevices(serverFallback = SERVER_FALLBACK) {
 
 #### 1. Video Call Device Selector Dropdowns
 
-```jsx
+```js
 function VideoCallDeviceSettings() {
   const { isSupported, audioInputs, videoInputs, audioOutputs, error } =
     useMediaDevices();
 
   if (!isSupported) {
-    return <div>Media device enumeration is not supported on this browser.</div>;
+    return (
+      <div>Media device enumeration is not supported on this browser.</div>
+    );
   }
 
   if (error) {
@@ -161,12 +160,11 @@ function VideoCallDeviceSettings() {
     </div>
   );
 }
-
 ```
 
 #### 2. Plug & Play Hot-Swapping Notice
 
-```jsx
+```js
 function PlugAndPlayStatus() {
   const { audioInputs, videoInputs } = useMediaDevices();
 
@@ -177,14 +175,13 @@ function PlugAndPlayStatus() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Hot-Swapping Detection:** Subscribes to the native `navigator.mediaDevices.ondevicechange` event, instantly updating state when a user plugs in or unplugs a USB camera, headset, or microphone.
-* **Pre-Categorized Buckets:** Automatically categorizes devices into `audioInputs` (mics), `videoInputs` (webcams), and `audioOutputs` (speakers/headphones).
-* **Privacy Guard Labels:** Provides fallback labels (`audioinput (a1b2c...)`) when browser privacy protections hide device labels prior to `getUserMedia` permission grants.
-* **React 18 Concurrent-Safe:** Powered by `useSyncExternalStore` for synchronization without layout tearing across state updates.
+- **Hot-Swapping Detection:** Subscribes to the native `navigator.mediaDevices.ondevicechange` event, instantly updating state when a user plugs in or unplugs a USB camera, headset, or microphone.
+- **Pre-Categorized Buckets:** Automatically categorizes devices into `audioInputs` (mics), `videoInputs` (webcams), and `audioOutputs` (speakers/headphones).
+- **Privacy Guard Labels:** Provides fallback labels (`audioinput (a1b2c...)`) when browser privacy protections hide device labels prior to `getUserMedia` permission grants.
+- **React 18 Concurrent-Safe:** Powered by `useSyncExternalStore` for synchronization without layout tearing across state updates.

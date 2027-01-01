@@ -8,7 +8,7 @@ This allows a component to suspend and unwrap a streamed Promise **only when a s
 
 When a streamed Promise is optional (e.g., fetching comments only when a drawer is open or when an ID exists), you can guard `use()` behind an `if` condition:
 
-```tsx
+```js
 // components/PostCommentsClient.tsx
 'use client';
 
@@ -41,8 +41,8 @@ export function PostCommentsClient({ showComments, commentsPromise }: CommentsPr
 
 ```
 
-* **When `showComments` is `false`:** The component renders immediately without suspending or reading the pending promise.
-* **When `showComments` is toggled to `true`:** React reaches `use(commentsPromise)`, suspends the component to the nearest `<Suspense>` boundary, and paints the comments once resolved.
+- **When `showComments` is `false`:** The component renders immediately without suspending or reading the pending promise.
+- **When `showComments` is toggled to `true`:** React reaches `use(commentsPromise)`, suspends the component to the nearest `<Suspense>` boundary, and paints the comments once resolved.
 
 ---
 
@@ -50,7 +50,7 @@ export function PostCommentsClient({ showComments, commentsPromise }: CommentsPr
 
 You can conditionally select and unwrap different promises depending on runtime props or user roles:
 
-```tsx
+```js
 'use client';
 
 import { use } from 'react';
@@ -85,7 +85,7 @@ export function DashboardMetrics({
 
 You can execute early exits before calling `use()`, preventing invalid promise unwraps when preliminary data is invalid:
 
-```tsx
+```js
 'use client';
 
 import { use } from 'react';
@@ -116,17 +116,16 @@ export function OrderDetails({
 
 While **unwrapping** with `use()` can be conditional, you must **never instantiate a new Promise directly inside a client render body**:
 
-```tsx
+```js
 // ❌ WRONG: Creates a new unresolved promise on every single render pass
 function BadComponent({ id, shouldFetch }) {
   if (shouldFetch) {
     // ⚠️ Causes an infinite suspend/re-render loop!
-    const data = use(fetch(`/api/item/${id}`).then(res => res.json()));
+    const data = use(fetch(`/api/item/${id}`).then((res) => res.json()));
     return <div>{data.title}</div>;
   }
   return null;
 }
-
 ```
 
 #### The Safe Patterns for Creating Promises
@@ -139,8 +138,8 @@ function BadComponent({ id, shouldFetch }) {
 
 ### Summary: `useContext` vs `use(Context)` vs `use(Promise)`
 
-| API                       | Accepts Conditions? | Accepts Loops? | Suspends on Pending?            |
-| ------------------------- | ------------------- | -------------- | ------------------------------- |
-| **`useContext(Context)`** | ❌ Forbidden         | ❌ Forbidden    | ❌ No                            |
-| **`use(Context)`**        | ✅ **Allowed**       | ✅ **Allowed**  | ❌ No                            |
-| **`use(Promise)`**        | ✅ **Allowed**       | ✅ **Allowed**  | ✅ **Yes** (Inside `<Suspense>`) |
+| API                       | Accepts Conditions? | Accepts Loops? | Suspends on Pending?             |
+| ------------------------- | ------------------- | -------------- | -------------------------------- |
+| **`useContext(Context)`** | ❌ Forbidden        | ❌ Forbidden   | ❌ No                            |
+| **`use(Context)`**        | ✅ **Allowed**      | ✅ **Allowed** | ❌ No                            |
+| **`use(Promise)`**        | ✅ **Allowed**      | ✅ **Allowed** | ✅ **Yes** (Inside `<Suspense>`) |

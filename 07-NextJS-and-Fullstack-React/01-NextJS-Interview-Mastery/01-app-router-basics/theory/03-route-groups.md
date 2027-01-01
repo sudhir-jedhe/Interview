@@ -25,7 +25,7 @@ The two most common reasons to reach for route groups:
 
 **1. Multiple root layouts.** Without route groups, you get exactly one root `app/layout.tsx` for the entire app. If your marketing site and authenticated app need fundamentally different `<html>`/`<body>` shells (different fonts, different global nav, maybe even no shared chrome at all), you move `app/layout.tsx` out and give each group its own root layout:
 
-```tsx
+```js
 // app/(marketing)/layout.tsx
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -40,7 +40,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
 }
 ```
 
-```tsx
+```js
 // app/(app)/layout.tsx
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (

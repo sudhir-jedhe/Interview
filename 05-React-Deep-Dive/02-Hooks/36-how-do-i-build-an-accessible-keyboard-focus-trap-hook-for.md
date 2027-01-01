@@ -13,22 +13,22 @@ Identify all interactive DOM elements that can receive keyboard focus and are no
 
 ```typescript
 export const FOCUSABLE_SELECTORS = [
-  'a[href]',
-  'area[href]',
+  "a[href]",
+  "area[href]",
   'input:not([disabled]):not([type="hidden"]):not([aria-hidden="true"])',
   'select:not([disabled]):not([aria-hidden="true"])',
   'textarea:not([disabled]):not([aria-hidden="true"])',
   'button:not([disabled]):not([aria-hidden="true"])',
-  'iframe',
-  'object',
-  'embed',
-  '[contenteditable]',
+  "iframe",
+  "object",
+  "embed",
+  "[contenteditable]",
   '[tabindex]:not([tabindex^="-"])',
-].join(', ');
+].join(", ");
 
 export function getFocusableElements(container: HTMLElement): HTMLElement[] {
   const elements = Array.from(
-    container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS)
+    container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS),
   );
 
   // Filter out elements hidden via CSS display/visibility or zero dimensions
@@ -40,7 +40,6 @@ export function getFocusableElements(container: HTMLElement): HTMLElement[] {
     );
   });
 }
-
 ```
 
 ---
@@ -48,8 +47,8 @@ export function getFocusableElements(container: HTMLElement): HTMLElement[] {
 ### 2. The Custom Hook (`hooks/useFocusTrap.ts`)
 
 ```typescript
-import { useEffect, useRef } from 'react';
-import { getFocusableElements } from '../utils/focusUtils';
+import { useEffect, useRef } from "react";
+import { getFocusableElements } from "../utils/focusUtils";
 
 interface UseFocusTrapOptions {
   /** Enables or disables the focus trap */
@@ -80,7 +79,8 @@ export function useFocusTrap<T extends HTMLElement>({
     // 2. Set initial focus
     const focusable = getFocusableElements(container);
     if (initialFocusSelector) {
-      const explicitElement = container.querySelector<HTMLElement>(initialFocusSelector);
+      const explicitElement =
+        container.querySelector<HTMLElement>(initialFocusSelector);
       if (explicitElement) {
         explicitElement.focus();
       }
@@ -88,15 +88,15 @@ export function useFocusTrap<T extends HTMLElement>({
       focusable[0].focus();
     } else {
       // Fallback: If no interactive elements exist, ensure container is focusable
-      if (!container.hasAttribute('tabindex')) {
-        container.setAttribute('tabindex', '-1');
+      if (!container.hasAttribute("tabindex")) {
+        container.setAttribute("tabindex", "-1");
       }
       container.focus();
     }
 
     // 3. Keydown Listener to Trap 'Tab' and 'Shift + Tab'
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Tab') return;
+      if (event.key !== "Tab") return;
 
       const focusableNodes = getFocusableElements(container);
 
@@ -142,12 +142,12 @@ export function useFocusTrap<T extends HTMLElement>({
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('focusin', handleFocusIn);
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("focusin", handleFocusIn);
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('focusin', handleFocusIn);
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("focusin", handleFocusIn);
 
       // 5. Restore focus to the trigger button
       if (restoreFocus && triggerElementRef.current) {
@@ -158,7 +158,6 @@ export function useFocusTrap<T extends HTMLElement>({
 
   return containerRef;
 }
-
 ```
 
 ---
@@ -167,7 +166,7 @@ export function useFocusTrap<T extends HTMLElement>({
 
 Pair `useFocusTrap` with standard WAI-ARIA dialog attributes (`role="dialog"`, `aria-modal="true"`, `aria-labelledby`, `aria-describedby`):
 
-```tsx
+```js
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useFocusTrap } from './hooks/useFocusTrap';
@@ -273,19 +272,19 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }
 
 ### 4. Verification & Testing
 
-```tsx
-import React, { useState } from 'react';
-import { Modal } from './Modal';
+```js
+import React, { useState } from "react";
+import { Modal } from "./Modal";
 
 export function DemoApp() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
-    <div style={{ padding: '40px', fontFamily: 'sans-serif' }}>
+    <div style={{ padding: "40px", fontFamily: "sans-serif" }}>
       <button
         type="button"
         onClick={() => setIsModalOpen(true)}
-        style={{ padding: '10px 20px', fontSize: '14px', cursor: 'pointer' }}
+        style={{ padding: "10px 20px", fontSize: "14px", cursor: "pointer" }}
       >
         Open Account Settings
       </button>
@@ -300,17 +299,30 @@ export function DemoApp() {
             e.preventDefault();
             setIsModalOpen(false);
           }}
-          style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}
+          style={{ display: "flex", flexDirection: "column", gap: "12px" }}
         >
           <label>
             Username
-            <input type="text" style={{ display: 'block', width: '100%', marginTop: '4px' }} />
+            <input
+              type="text"
+              style={{ display: "block", width: "100%", marginTop: "4px" }}
+            />
           </label>
           <label>
             Email Address
-            <input type="email" style={{ display: 'block', width: '100%', marginTop: '4px' }} />
+            <input
+              type="email"
+              style={{ display: "block", width: "100%", marginTop: "4px" }}
+            />
           </label>
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '12px' }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "flex-end",
+              gap: "8px",
+              marginTop: "12px",
+            }}
+          >
             <button type="button" onClick={() => setIsModalOpen(false)}>
               Cancel
             </button>
@@ -321,13 +333,12 @@ export function DemoApp() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Core Mechanics & Edge-Case Protections
 
-* **Dynamic Focus Querying:** `getFocusableElements(container)` is invoked inside the `keydown` event listener rather than once on mount. If child inputs are conditionally shown (e.g., expanding an accordion inside the modal), the focus trap immediately detects the new elements without state desynchronization.
-* **`focusin` Guard:** If the user clicks into an un-trapped browser element or extension overlay, the `focusin` listener detects that `document.activeElement` is outside `containerRef` and routes focus back to the first available element inside the modal.
-* **Visibility Filtering:** Checking `offsetWidth > 0 || offsetHeight > 0` prevents screen readers and keyboard users from focusing elements hidden via `display: none` or zero height.
+- **Dynamic Focus Querying:** `getFocusableElements(container)` is invoked inside the `keydown` event listener rather than once on mount. If child inputs are conditionally shown (e.g., expanding an accordion inside the modal), the focus trap immediately detects the new elements without state desynchronization.
+- **`focusin` Guard:** If the user clicks into an un-trapped browser element or extension overlay, the `focusin` listener detects that `document.activeElement` is outside `containerRef` and routes focus back to the first available element inside the modal.
+- **Visibility Filtering:** Checking `offsetWidth > 0 || offsetHeight > 0` prevents screen readers and keyboard users from focusing elements hidden via `display: none` or zero height.

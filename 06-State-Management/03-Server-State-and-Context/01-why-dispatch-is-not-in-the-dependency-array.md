@@ -16,7 +16,7 @@ In React, the `dispatch` function returned by `useDispatch` (when using `redux` 
 
 ### Example
 
-```jsx
+```js
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { fetchData } from "./actions"; // hypothetical action
@@ -26,15 +26,11 @@ const MyComponent = () => {
 
   useEffect(() => {
     // Perform some side effect, like dispatching an action
-    dispatch(fetchData());  // fetchData is an action creator
+    dispatch(fetchData()); // fetchData is an action creator
     // No need to add `dispatch` in the dependency array
   }, []); // Empty dependency array means this runs once when the component mounts.
 
-  return (
-    <div>
-      {/* component JSX */}
-    </div>
-  );
+  return <div>{/* component JSX */}</div>;
 };
 ```
 
@@ -55,7 +51,7 @@ For example:
 
 ### Example of Correct Dependency Usage
 
-```jsx
+```js
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { fetchData } from "./actions"; // hypothetical action
@@ -70,11 +66,7 @@ const MyComponent = ({ userId }) => {
     }
   }, [dispatch, userId]); // Only re-run when `userId` changes
 
-  return (
-    <div>
-      {/* component JSX */}
-    </div>
-  );
+  return <div>{/* component JSX */}</div>;
 };
 ```
 

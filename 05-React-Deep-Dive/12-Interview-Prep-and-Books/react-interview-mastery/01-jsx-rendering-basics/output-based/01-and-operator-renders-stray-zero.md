@@ -1,6 +1,6 @@
 # What Renders?
 
-```jsx
+```js
 function Cart({ items }) {
   return <div>{items.length && <p>Items: {items.length}</p>}</div>;
 }

@@ -1,6 +1,6 @@
 # Does the Fallback Show Again on the Second Render?
 
-```jsx
+```js
 const Heavy = React.lazy(() => import("./Heavy"));
 
 function App() {

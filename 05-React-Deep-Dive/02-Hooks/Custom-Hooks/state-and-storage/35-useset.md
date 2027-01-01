@@ -5,7 +5,7 @@
 Because mutating a `Set` in place (`set.add(x)`) keeps the exact same object reference, React's `Object.is` bailout check would skip re-rendering. Wrapping mutations in functional `setState` updates that return a fresh `new Set(prev)` solves this cleanly while keeping every action callback referentially stable:
 
 ```javascript
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo } from "react";
 
 export function useSet(initialValues) {
   const [set, setSet] = useState(() => new Set(initialValues));
@@ -47,7 +47,7 @@ export function useSet(initialValues) {
       },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [],
   );
 
   // Merge native Set read properties/methods with reactive mutators
@@ -58,20 +58,19 @@ export function useSet(initialValues) {
     ...actions,
   };
 }
-
 ```
 
 ### Usage Example
 
 `useSet` excels at multi-select lists, tag pickers, active filter chips, and bulk table row selection where $O(1)$ membership lookups (`has`) outperform `Array.includes`:
 
-```jsx
-import { useSet } from './useSet';
+```js
+import { useSet } from "./useSet";
 
-const TAGS = ['React', 'TypeScript', 'Node.js', 'GraphQL', 'Docker'];
+const TAGS = ["React", "TypeScript", "Node.js", "GraphQL", "Docker"];
 
 function TagSelector() {
-  const { set: selectedTags, size, has, toggle, clear } = useSet(['React']);
+  const { set: selectedTags, size, has, toggle, clear } = useSet(["React"]);
 
   return (
     <div>
@@ -85,14 +84,14 @@ function TagSelector() {
               onClick={() => toggle(tag)}
               aria-pressed={active}
             >
-              {tag} {active ? '✓' : '+'}
+              {tag} {active ? "✓" : "+"}
             </button>
           );
         })}
       </div>
 
       <p>
-        Selected ({size}): {[...selectedTags].join(', ') || 'None'}
+        Selected ({size}): {[...selectedTags].join(", ") || "None"}
       </p>
 
       <button type="button" onClick={clear} disabled={size === 0}>
@@ -101,15 +100,14 @@ function TagSelector() {
     </div>
   );
 }
-
 ```
 
 ### Key Design Details
 
-* **Automatic no-op bailouts:** Calling `add(item)` when `item` is already in the `Set`, or `delete(item)` when it is absent, returns `prev` unchanged—preventing unnecessary re-renders when state did not actually change.
-* **Stable action references:** Wrapping `add`, `delete`, `toggle`, and `clear` inside a single `useMemo` with functional `setSet(prev => ...)` updates guarantees their function identities never change across renders, making them safe to pass into `React.memo` child components.
-* **$O(1)$ lookups vs. arrays:** Unlike storing selected IDs in a `useState([])` array (which requires $O(n)$ `.includes()` or `.filter()` scans on every item render), `has(id)` runs in constant $O(1)$ time regardless of collection size.
-* **Read-only safety note:** Although `set` is returned directly so you can iterate over it (`[...set]`, `set.forEach`), avoid calling `set.add()` or `set.delete()` directly on the returned instance, as mutating it without calling the hook's helpers bypasses React's render cycle.
+- **Automatic no-op bailouts:** Calling `add(item)` when `item` is already in the `Set`, or `delete(item)` when it is absent, returns `prev` unchanged—preventing unnecessary re-renders when state did not actually change.
+- **Stable action references:** Wrapping `add`, `delete`, `toggle`, and `clear` inside a single `useMemo` with functional `setSet(prev => ...)` updates guarantees their function identities never change across renders, making them safe to pass into `React.memo` child components.
+- **$O(1)$ lookups vs. arrays:** Unlike storing selected IDs in a `useState([])` array (which requires $O(n)$ `.includes()` or `.filter()` scans on every item render), `has(id)` runs in constant $O(1)$ time regardless of collection size.
+- **Read-only safety note:** Although `set` is returned directly so you can iterate over it (`[...set]`, `set.forEach`), avoid calling `set.add()` or `set.delete()` directly on the returned instance, as mutating it without calling the hook's helpers bypasses React's render cycle.
 
 | Method / Property         | Behavior                                           | Triggers Re-render?                     |
 | ------------------------- | -------------------------------------------------- | --------------------------------------- |
@@ -127,7 +125,7 @@ You can extend `useSet` with reactive set-theory operations—**`union`**, **`in
 Each operation checks whether the resulting set differs in size or membership from `prev` before committing a new `Set` reference, preventing unnecessary re-renders when an operation produces no actual change:
 
 ```javascript
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo } from "react";
 
 function areSetsEqual(a, b) {
   if (a.size !== b.size) return false;
@@ -241,7 +239,7 @@ export function useSet(initialValues) {
       },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [],
   );
 
   // Non-mutating read-only comparisons
@@ -254,7 +252,7 @@ export function useSet(initialValues) {
       }
       return true;
     },
-    [set]
+    [set],
   );
 
   const isSupersetOf = useCallback(
@@ -264,7 +262,7 @@ export function useSet(initialValues) {
       }
       return true;
     },
-    [set]
+    [set],
   );
 
   return {
@@ -276,19 +274,18 @@ export function useSet(initialValues) {
     ...actions,
   };
 }
-
 ```
 
 ### Usage Example: Bulk Permission & Role Manager
 
 Set-theory operations simplify bulk permission updates, multi-select table actions ("Select All Visible", "Deselect Group"), and role comparisons:
 
-```jsx
-import { useSet } from './useSet';
+```js
+import { useSet } from "./useSet";
 
-const ALL_PERMISSIONS = ['read', 'write', 'delete', 'export', 'admin'];
-const EDITOR_PRESET = ['read', 'write', 'export'];
-const DANGEROUS_PERMISSIONS = ['delete', 'admin'];
+const ALL_PERMISSIONS = ["read", "write", "delete", "export", "admin"];
+const EDITOR_PRESET = ["read", "write", "export"];
+const DANGEROUS_PERMISSIONS = ["delete", "admin"];
 
 function RolePermissionEditor() {
   const {
@@ -300,7 +297,7 @@ function RolePermissionEditor() {
     difference,
     symmetricDifference,
     isSupersetOf,
-  } = useSet(['read']);
+  } = useSet(["read"]);
 
   const isFullEditor = isSupersetOf(EDITOR_PRESET);
 
@@ -319,7 +316,7 @@ function RolePermissionEditor() {
         ))}
       </div>
 
-      <div style={{ marginTop: 12, display: 'flex', gap: 8 }}>
+      <div style={{ marginTop: 12, display: "flex", gap: 8 }}>
         <button type="button" onClick={() => union(EDITOR_PRESET)}>
           Grant Editor Preset (Union)
         </button>
@@ -329,19 +326,21 @@ function RolePermissionEditor() {
         <button type="button" onClick={() => intersection(EDITOR_PRESET)}>
           Keep Only Editor Perms (Intersection)
         </button>
-        <button type="button" onClick={() => symmetricDifference(ALL_PERMISSIONS)}>
+        <button
+          type="button"
+          onClick={() => symmetricDifference(ALL_PERMISSIONS)}
+        >
           Invert Selection (Symmetric Diff)
         </button>
       </div>
 
       <p>
-        Active ({permissions.size}): {[...permissions].join(', ') || 'None'}
-        {isFullEditor && ' — Has all Editor permissions'}
+        Active ({permissions.size}): {[...permissions].join(", ") || "None"}
+        {isFullEditor && " — Has all Editor permissions"}
       </p>
     </div>
   );
 }
-
 ```
 
 ### Operation Reference
@@ -357,5 +356,5 @@ function RolePermissionEditor() {
 
 ### Performance & Compatibility Notes
 
-* **Accepts any iterable:** Passing an array (`union(['a', 'b'])`), another `Set` (`difference(otherSet)`), or even a `Map.keys()` iterator works seamlessly without requiring manual conversion at the call site.
-* **Native ES2025 `Set` methods:** Modern runtimes (Node 22+, Chrome 122+, Firefox 127+, Safari 17+) natively implement `Set.prototype.union()`, `.intersection()`, `.difference()`, and `.symmetricDifference()`. The manual loops above work identically across all browser targets without requiring polyfills, while still performing short-circuiting no-op checks so React skips redundant renders.
+- **Accepts any iterable:** Passing an array (`union(['a', 'b'])`), another `Set` (`difference(otherSet)`), or even a `Map.keys()` iterator works seamlessly without requiring manual conversion at the call site.
+- **Native ES2025 `Set` methods:** Modern runtimes (Node 22+, Chrome 122+, Firefox 127+, Safari 17+) natively implement `Set.prototype.union()`, `.intersection()`, `.difference()`, and `.symmetricDifference()`. The manual loops above work identically across all browser targets without requiring polyfills, while still performing short-circuiting no-op checks so React skips redundant renders.

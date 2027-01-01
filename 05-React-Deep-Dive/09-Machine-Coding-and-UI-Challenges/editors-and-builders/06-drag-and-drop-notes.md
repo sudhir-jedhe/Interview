@@ -4,7 +4,7 @@ A React Drag and Drop Sticky Notes board using pointer events to handle smooth d
 
 ### Component Implementation
 
-```tsx
+```js
 import React, { useState, useRef } from 'react';
 
 interface Note {
@@ -28,7 +28,7 @@ export const DragDropNotes: React.FC = () => {
   const [notes, setNotes] = useState<Note[]>(INITIAL_NOTES);
   const [activeNoteId, setActiveNoteId] = useState<string | null>(null);
   const [newNoteText, setNewNoteText] = useState('');
-  
+
   const boardRef = useRef<HTMLDivElement>(null);
   const dragOffsetRef = useRef<{ offsetX: number; offsetY: number }>({ offsetX: 0, offsetY: 0 });
   const maxZIndexRef = useRef<number>(4);
@@ -63,7 +63,7 @@ export const DragDropNotes: React.FC = () => {
     if (!activeNoteId || !boardRef.current) return;
 
     const boardRect = boardRef.current.getBoundingClientRect();
-    
+
     // Calculate new position relative to board boundaries
     let nextX = e.clientX - boardRect.left - dragOffsetRef.current.offsetX;
     let nextY = e.clientY - boardRect.top - dragOffsetRef.current.offsetY;
@@ -243,6 +243,6 @@ export const DragDropNotes: React.FC = () => {
 
 ### Core Mechanics
 
-* **Pointer Capture (`setPointerCapture`)**: Locks cursor tracking to the moving note, preventing drag interruption if the cursor moves faster than the DOM update cycle.
-* **Bounding Rect Clamping**: Restricts $(x, y)$ values strictly within `boardRef.current.getBoundingClientRect()`.
-* **Dynamic Stacking Order**: Brings any clicked or focused note to the foreground by continuously incrementing a monotonic `zIndex` counter ref.
+- **Pointer Capture (`setPointerCapture`)**: Locks cursor tracking to the moving note, preventing drag interruption if the cursor moves faster than the DOM update cycle.
+- **Bounding Rect Clamping**: Restricts $(x, y)$ values strictly within `boardRef.current.getBoundingClientRect()`.
+- **Dynamic Stacking Order**: Brings any clicked or focused note to the foreground by continuously incrementing a monotonic `zIndex` counter ref.

@@ -22,7 +22,7 @@ interface GeneratorOptions {
   minContainer?: number; // Default: 320px (compact container/sidebar)
   maxContainer?: number; // Default: 800px (full column width)
   rootFontSize?: number; // Default: 16px
-  unit?: UnitType;       // Default: "cqw"
+  unit?: UnitType; // Default: "cqw"
   typographyTokens?: Record<string, FluidTokenConfig>;
   spacingTokens?: Record<string, FluidTokenConfig>;
   outputPath: string;
@@ -37,7 +37,7 @@ export function calculateContainerClamp(
   minCq = 320,
   maxCq = 800,
   rootFont = 16,
-  unit: UnitType = "cqw"
+  unit: UnitType = "cqw",
 ): string {
   if (minPx === maxPx) {
     return `${(minPx / rootFont).toFixed(4)}rem`;
@@ -84,7 +84,7 @@ export function generateContainerTokens(options: GeneratorOptions) {
         minContainer,
         maxContainer,
         rootFontSize,
-        unit
+        unit,
       );
       lines.push(`  --spacing-${name}: ${clampValue};`);
     }
@@ -101,7 +101,7 @@ export function generateContainerTokens(options: GeneratorOptions) {
         minContainer,
         maxContainer,
         rootFontSize,
-        unit
+        unit,
       );
 
       lines.push(`  --text-${name}: ${clampValue};`);
@@ -109,7 +109,9 @@ export function generateContainerTokens(options: GeneratorOptions) {
         lines.push(`  --text-${name}--line-height: ${config.lineHeight};`);
       }
       if (config.letterSpacing !== undefined) {
-        lines.push(`  --text-${name}--letter-spacing: ${config.letterSpacing};`);
+        lines.push(
+          `  --text-${name}--letter-spacing: ${config.letterSpacing};`,
+        );
       }
     }
   }
@@ -140,8 +142,18 @@ const CONTAINER_SPACING: Record<string, FluidTokenConfig> = {
 const CONTAINER_TYPOGRAPHY: Record<string, FluidTokenConfig> = {
   "cq-sm": { minPx: 13, maxPx: 14, lineHeight: 1.45 },
   "cq-base": { minPx: 14, maxPx: 16, lineHeight: 1.5 },
-  "cq-title": { minPx: 18, maxPx: 26, lineHeight: 1.25, letterSpacing: "-0.015em" },
-  "cq-hero": { minPx: 24, maxPx: 48, lineHeight: 1.1, letterSpacing: "-0.025em" },
+  "cq-title": {
+    minPx: 18,
+    maxPx: 26,
+    lineHeight: 1.25,
+    letterSpacing: "-0.015em",
+  },
+  "cq-hero": {
+    minPx: 24,
+    maxPx: 48,
+    lineHeight: 1.1,
+    letterSpacing: "-0.025em",
+  },
 };
 
 generateContainerTokens({
@@ -153,7 +165,6 @@ generateContainerTokens({
   typographyTokens: CONTAINER_TYPOGRAPHY,
   outputPath: "src/styles/container-tokens.css",
 });
-
 ```
 
 ---
@@ -184,7 +195,6 @@ Running the script outputs `@theme` rules using `cqw` units:
   --text-cq-hero--line-height: 1.1;
   --text-cq-hero--letter-spacing: -0.025em;
 }
-
 ```
 
 ---
@@ -193,7 +203,7 @@ Running the script outputs `@theme` rules using `cqw` units:
 
 For container query units (`cqw`) to resolve, an ancestor element must declare `container-type: inline-size` (using Tailwind's `@container` class):
 
-```tsx
+```js
 // components/AdaptiveCard.tsx
 export function AdaptiveCard() {
   return (
@@ -206,9 +216,11 @@ export function AdaptiveCard() {
         <h3 className="text-cq-hero font-extrabold text-foreground">
           Container-Fluid Card
         </h3>
-        
+
         <p className="text-cq-base text-foreground/80">
-          This layout automatically sizes its text and internal padding relative to its immediate parent container rather than the browser window viewport.
+          This layout automatically sizes its text and internal padding relative
+          to its immediate parent container rather than the browser window
+          viewport.
         </p>
 
         <div className="flex gap-cq-sm pt-2">
@@ -220,7 +232,6 @@ export function AdaptiveCard() {
     </div>
   );
 }
-
 ```
 
 ---

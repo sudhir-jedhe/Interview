@@ -4,7 +4,7 @@ Using `dangerouslySetInnerHTML` in React allows you to directly set HTML content
 
 In React, `dangerouslySetInnerHTML` is a property used to set HTML content directly inside a component. It is a way to inject raw HTML into the React component, which is typically not recommended because it could lead to security vulnerabilities.
 
-```jsx
+```js
 function MyComponent() {
   const htmlContent = "<p>This is some <strong>HTML</strong> content</p>";
 
@@ -16,7 +16,7 @@ function MyComponent() {
 
 The term "dangerous" in `dangerouslySetInnerHTML` is a warning. By default, React escapes HTML content to prevent any executable scripts from being injected into the DOM. This is important to avoid security risks, especially **cross-site scripting (XSS)** attacks, where malicious code could be injected into the application.
 
-```jsx
+```js
 // Example of XSS vulnerability (unsafe content)
 const unsafeHtml = "<img src='x' onerror='alert(1)' />";
 ```
@@ -347,9 +347,7 @@ However:
 function App() {
   const input = "<img src=x onerror=alert(1)>";
 
-  return (
-    <div dangerouslySetInnerHTML={{ __html: input }} />
-  );
+  return <div dangerouslySetInnerHTML={{ __html: input }} />;
 }
 ```
 
@@ -394,14 +392,14 @@ Example:
 
 ```html
 <p>Hello <strong>React</strong></p>
-<img src="x" onerror="alert(1)">
+<img src="x" onerror="alert(1)" />
 ```
 
 A sanitizer might produce:
 
 ```html
 <p>Hello <strong>React</strong></p>
-<img src="x">
+<img src="x" />
 ```
 
 | HTML escaping                                                  | HTML sanitization            |
@@ -427,12 +425,9 @@ Use DOMPurify before inserting the HTML.
 import DOMPurify from "dompurify";
 
 function BlogArticle({ article }) {
-  const safeHtml = DOMPurify.sanitize(
-    article.content,
-    {
-      USE_PROFILES: { html: true },
-    }
-  );
+  const safeHtml = DOMPurify.sanitize(article.content, {
+    USE_PROFILES: { html: true },
+  });
 
   return (
     <article>
@@ -549,20 +544,8 @@ It can also be configured:
 
 ```javascript
 const cleanHtml = DOMPurify.sanitize(dirtyHtml, {
-  ALLOWED_TAGS: [
-    "p",
-    "h1",
-    "h2",
-    "strong",
-    "em",
-    "ul",
-    "li",
-    "a",
-  ],
-  ALLOWED_ATTR: [
-    "href",
-    "title",
-  ],
+  ALLOWED_TAGS: ["p", "h1", "h2", "strong", "em", "ul", "li", "a"],
+  ALLOWED_ATTR: ["href", "title"],
 });
 ```
 
@@ -630,9 +613,7 @@ function App() {
     </script>
   `;
 
-  return (
-    <div dangerouslySetInnerHTML={{ __html: html }} />
-  );
+  return <div dangerouslySetInnerHTML={{ __html: html }} />;
 }
 ```
 
@@ -675,14 +656,11 @@ These are three common XSS categories.
 **DOM-based XSS example:**
 
 ```javascript
-const params = new URLSearchParams(
-  window.location.search
-);
+const params = new URLSearchParams(window.location.search);
 
 const message = params.get("message");
 
-document.getElementById("output").innerHTML =
-  message;
+document.getElementById("output").innerHTML = message;
 ```
 
 This is unsafe because untrusted URL input is inserted as HTML.
@@ -690,8 +668,7 @@ This is unsafe because untrusted URL input is inserted as HTML.
 Safer approach:
 
 ```javascript
-document.getElementById("output").textContent =
-  message;
+document.getElementById("output").textContent = message;
 ```
 
 If HTML is genuinely required, sanitize it using an appropriate sanitizer.
@@ -743,19 +720,13 @@ React manages updates based on changes to the `dangerouslySetInnerHTML` prop.
 
 Example:
 
-```jsx
+```js
 function App() {
-  const [message, setMessage] = React.useState(
-    "<p>Hello</p>"
-  );
+  const [message, setMessage] = React.useState("<p>Hello</p>");
 
   return (
     <>
-      <button
-        onClick={() =>
-          setMessage("<h2>Updated content</h2>")
-        }
-      >
+      <button onClick={() => setMessage("<h2>Updated content</h2>")}>
         Update
       </button>
 
@@ -857,11 +828,7 @@ Example using react-markdown:
 import ReactMarkdown from "react-markdown";
 
 function MarkdownContent({ content }) {
-  return (
-    <ReactMarkdown>
-      {content}
-    </ReactMarkdown>
-  );
+  return <ReactMarkdown>{content}</ReactMarkdown>;
 }
 ```
 
@@ -876,12 +843,7 @@ import rehypeSanitize from "rehype-sanitize";
 
 function MarkdownContent({ content }) {
   return (
-    <ReactMarkdown
-      rehypePlugins={[
-        rehypeRaw,
-        rehypeSanitize,
-      ]}
-    >
+    <ReactMarkdown rehypePlugins={[rehypeRaw, rehypeSanitize]}>
       {content}
     </ReactMarkdown>
   );
@@ -904,7 +866,7 @@ An attacker may inject dangerous event handlers or URLs.
 **Example 1: Event handler**
 
 ```html
-<img src="x" onerror="alert(1)">
+<img src="x" onerror="alert(1)" />
 ```
 
 The event handler may execute JavaScript.
@@ -912,9 +874,7 @@ The event handler may execute JavaScript.
 **Example 2: Unsafe URL protocol**
 
 ```html
-<a href="javascript:alert(1)">
-  Click here
-</a>
+<a href="javascript:alert(1)"> Click here </a>
 ```
 
 The `javascript:` protocol can execute JavaScript when activated in supported browser contexts.
@@ -940,18 +900,8 @@ Example:
 
 ```javascript
 const cleanHtml = DOMPurify.sanitize(dirtyHtml, {
-  ALLOWED_TAGS: [
-    "p",
-    "strong",
-    "em",
-    "a",
-    "ul",
-    "li",
-  ],
-  ALLOWED_ATTR: [
-    "href",
-    "title",
-  ],
+  ALLOWED_TAGS: ["p", "strong", "em", "a", "ul", "li"],
+  ALLOWED_ATTR: ["href", "title"],
   ALLOW_UNKNOWN_PROTOCOLS: false,
 });
 ```
@@ -996,37 +946,21 @@ import SafeHtml from "./SafeHtml";
 
 describe("SafeHtml", () => {
   it("renders valid HTML", () => {
-    render(
-      <SafeHtml html="<p>Hello React</p>" />
-    );
+    render(<SafeHtml html="<p>Hello React</p>" />);
 
-    expect(
-      screen.getByText("Hello React")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Hello React")).toBeInTheDocument();
   });
 
   it("removes script elements", () => {
-    render(
-      <SafeHtml
-        html='<script>alert("XSS")</script><p>Safe</p>'
-      />
-    );
+    render(<SafeHtml html='<script>alert("XSS")</script><p>Safe</p>' />);
 
-    expect(
-      screen.getByText("Safe")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Safe")).toBeInTheDocument();
 
-    expect(
-      document.querySelector("script")
-    ).toBeNull();
+    expect(document.querySelector("script")).toBeNull();
   });
 
   it("removes dangerous event handlers", () => {
-    render(
-      <SafeHtml
-        html='<img src="x" onerror="alert(1)" />'
-      />
-    );
+    render(<SafeHtml html='<img src="x" onerror="alert(1)" />' />);
 
     const img = screen.getByRole("img");
 

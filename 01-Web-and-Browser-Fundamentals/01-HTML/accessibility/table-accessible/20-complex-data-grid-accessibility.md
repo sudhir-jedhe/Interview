@@ -2,7 +2,7 @@
 
 For spreadsheet-style controls:
 
-```jsx
+```js
 <div
   role="grid"
   aria-rowcount={100}
@@ -17,5 +17,4 @@ Useful for:
 - Virtualised tables
 - Editable grids
 
-***
-
+---

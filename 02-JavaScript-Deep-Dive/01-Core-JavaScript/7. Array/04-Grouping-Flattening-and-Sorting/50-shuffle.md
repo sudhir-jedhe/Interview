@@ -16,11 +16,11 @@ function shuffleArray(array) {
     throw new Error("Input must be an array.");
   }
 
-  const shuffledArray = [...array];  // Create a copy to avoid mutating the original array.
+  const shuffledArray = [...array]; // Create a copy to avoid mutating the original array.
 
   for (let i = shuffledArray.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));  // Random index from 0 to i.
-    [shuffledArray[i], shuffledArray[j]] = [shuffledArray[j], shuffledArray[i]];  // Swap elements.
+    const j = Math.floor(Math.random() * (i + 1)); // Random index from 0 to i.
+    [shuffledArray[i], shuffledArray[j]] = [shuffledArray[j], shuffledArray[i]]; // Swap elements.
   }
 
   return shuffledArray;
@@ -55,8 +55,8 @@ In your second example, you implemented the Fisher-Yates shuffle **in-place** (w
 ```javascript
 function shuffle(arr) {
   for (let i = arr.length - 1; i >= 0; i--) {
-    const rand = Math.floor(Math.random() * (i + 1));  // Random index from 0 to i.
-    [arr[i], arr[rand]] = [arr[rand], arr[i]];  // Swap elements.
+    const rand = Math.floor(Math.random() * (i + 1)); // Random index from 0 to i.
+    [arr[i], arr[rand]] = [arr[rand], arr[i]]; // Swap elements.
   }
 }
 ```
@@ -75,8 +75,8 @@ function shuffle(arr) {
 
 ```javascript
 const arr = [1, 2, 3, 4];
-shuffle(arr);  // Array is shuffled in-place
-console.log(arr);  // Random permutation of [1, 2, 3, 4]
+shuffle(arr); // Array is shuffled in-place
+console.log(arr); // Random permutation of [1, 2, 3, 4]
 ```
 
 ---
@@ -108,7 +108,7 @@ Here’s another approach using a temporary array and `splice()` to remove eleme
 
 ```javascript
 function shuffle(arr) {
-  const op = [...arr];  // Make a copy of the array
+  const op = [...arr]; // Make a copy of the array
 
   while (op.length) {
     const randomIndex = Math.floor(Math.random() * op.length);
@@ -116,7 +116,7 @@ function shuffle(arr) {
       arr[randomIndex],
       arr[op.length - 1],
     ];
-    op.splice(0, 1);  // Remove the shuffled element
+    op.splice(0, 1); // Remove the shuffled element
   }
 
   return arr;
@@ -142,7 +142,19 @@ Here’s an example of how you can use the Fisher-Yates algorithm to shuffle a d
 ```javascript
 const cardTypes = ["Spades", "Diamonds", "Club", "Heart"];
 const cardValues = [
-  "Ace", "2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King"
+  "Ace",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "Jack",
+  "Queen",
+  "King",
 ];
 
 // Create a deck of cards (52 cards)
@@ -251,7 +263,7 @@ The algorithm:
 Input:
 
 ```javascript
-[1, 2, 3, 4, 5]
+[1, 2, 3, 4, 5];
 ```
 
 One possible random sequence:
@@ -383,9 +395,7 @@ function shuffleArray(arr) {
   const result = [];
 
   while (remaining.length > 0) {
-    const randomIndex = Math.floor(
-      Math.random() * remaining.length
-    );
+    const randomIndex = Math.floor(Math.random() * remaining.length);
 
     result.push(remaining.splice(randomIndex, 1)[0]);
   }
@@ -420,10 +430,7 @@ function shuffleRecursive(arr) {
 
     const j = Math.floor(Math.random() * (index + 1));
 
-    [result[index], result[j]] = [
-      result[j],
-      result[index]
-    ];
+    [result[index], result[j]] = [result[j], result[index]];
 
     shuffle(index - 1);
   }
@@ -467,16 +474,22 @@ const j = Math.floor(Math.random() * (i + 1));
 Complete example:
 
 ```javascript
-const suits = [
-  "Spades",
-  "Diamonds",
-  "Clubs",
-  "Hearts"
-];
+const suits = ["Spades", "Diamonds", "Clubs", "Hearts"];
 
 const values = [
-  "Ace", "2", "3", "4", "5", "6", "7",
-  "8", "9", "10", "Jack", "Queen", "King"
+  "Ace",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "Jack",
+  "Queen",
+  "King",
 ];
 
 const deck = [];
@@ -555,21 +568,16 @@ Requirements:
 - Preserve the original question list.
 - Do not shuffle again on every component render.
 
-```jsx
+```js
 import { useMemo } from "react";
 
 function Exam({ questions }) {
-  const shuffledQuestions = useMemo(
-    () => shuffleArray(questions),
-    [questions]
-  );
+  const shuffledQuestions = useMemo(() => shuffleArray(questions), [questions]);
 
   return (
     <div>
-      {shuffledQuestions.map(question => (
-        <div key={question.id}>
-          {question.title}
-        </div>
+      {shuffledQuestions.map((question) => (
+        <div key={question.id}>{question.title}</div>
       ))}
     </div>
   );

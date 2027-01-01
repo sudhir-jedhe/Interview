@@ -49,7 +49,7 @@ Here is a robust implementation using native React hooks (`useState`, `useRef`, 
 #### 1. Custom Hook: `useOptimisticLike`
 
 ```typescript
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback } from "react";
 
 interface LikeState {
   isLiked: boolean;
@@ -96,7 +96,9 @@ export function useOptimisticLike({
       const nextIsLiked = !prev.isLiked;
       return {
         isLiked: nextIsLiked,
-        likeCount: nextIsLiked ? prev.likeCount + 1 : Math.max(0, prev.likeCount - 1),
+        likeCount: nextIsLiked
+          ? prev.likeCount + 1
+          : Math.max(0, prev.likeCount - 1),
       };
     });
 
@@ -109,11 +111,11 @@ export function useOptimisticLike({
       setIsLoading(false);
     } catch (error: any) {
       // Ignore errors caused by manual request cancellation on rapid clicks
-      if (error.name === 'AbortError') {
+      if (error.name === "AbortError") {
         return;
       }
 
-      console.error('Like API failed. Rolling back UI state...', error);
+      console.error("Like API failed. Rolling back UI state...", error);
 
       // 4. ROLLBACK UI STATE ON FAILURE
       setState(previousState);
@@ -132,14 +134,13 @@ export function useOptimisticLike({
     toggleLike,
   };
 }
-
 ```
 
 ---
 
 #### 2. Like Button UI Component (`LikeButton.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import { useOptimisticLike } from './useOptimisticLike';
 
@@ -221,7 +222,7 @@ export const LikeButton: React.FC<LikeButtonProps> = ({
 If your application uses **TanStack Query**, optimistic updates and automatic rollbacks can be implemented declaratively using `useMutation`:
 
 ```typescript
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export function useOptimisticLikeMutation(itemId: string) {
   const queryClient = useQueryClient();
@@ -229,7 +230,7 @@ export function useOptimisticLikeMutation(itemId: string) {
   return useMutation({
     mutationFn: async (nextIsLiked: boolean) => {
       await fetch(`/api/v1/items/${itemId}/like`, {
-        method: 'POST',
+        method: "POST",
         body: JSON.stringify({ isLiked: nextIsLiked }),
       });
     },
@@ -237,13 +238,13 @@ export function useOptimisticLikeMutation(itemId: string) {
     // 1. Before API call executes, run optimistic update
     onMutate: async (nextIsLiked) => {
       // Cancel outgoing refetches so they don't overwrite optimistic update
-      await queryClient.cancelQueries({ queryKey: ['item', itemId] });
+      await queryClient.cancelQueries({ queryKey: ["item", itemId] });
 
       // Snapshot previous state
-      const previousItem = queryClient.getQueryData(['item', itemId]);
+      const previousItem = queryClient.getQueryData(["item", itemId]);
 
       // Optimistically update cache
-      queryClient.setQueryData(['item', itemId], (old: any) => ({
+      queryClient.setQueryData(["item", itemId], (old: any) => ({
         ...old,
         isLiked: nextIsLiked,
         likeCount: nextIsLiked ? old.likeCount + 1 : old.likeCount - 1,
@@ -256,17 +257,16 @@ export function useOptimisticLikeMutation(itemId: string) {
     // 2. IF API FAILS: Roll back to previous snapshot context
     onError: (err, newTodo, context) => {
       if (context?.previousItem) {
-        queryClient.setQueryData(['item', itemId], context.previousItem);
+        queryClient.setQueryData(["item", itemId], context.previousItem);
       }
     },
 
     // 3. Always refetch after error or success to sync with ground truth
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['item', itemId] });
+      queryClient.invalidateQueries({ queryKey: ["item", itemId] });
     },
   });
 }
-
 ```
 
 ---
@@ -277,7 +277,7 @@ export function useOptimisticLikeMutation(itemId: string) {
 2. **Snapshotting:** Save a snapshot of state before the mutation to allow precise rollbacks on HTTP 4xx/5xx or timeout errors.
 3. **Concurrency Control:** Use `AbortController` or debouncing to manage rapid clicks and prevent out-of-order network responses.
 
-*********************************
+---
 
 This is a very good **Senior React Developer LLD scenario**. Your implementation has the right overall idea, but there are a few important concurrency issues that I would fix before calling it production-ready.
 
@@ -309,7 +309,6 @@ This avoids out-of-order responses and stale snapshot rollbacks.
 ## **3. Production-oriented React hook**
 
 ```typescript
-
 import { useCallback, useRef, useState } from "react";
 
 type LikeState = {
@@ -356,9 +355,7 @@ export function useOptimisticLike({
     setIsLoading(true);
 
     try {
-      while (
-        desiredRef.current !== confirmedRef.current.isLiked
-      ) {
+      while (desiredRef.current !== confirmedRef.current.isLiked) {
         const target = desiredRef.current;
 
         try {
@@ -368,8 +365,7 @@ export function useOptimisticLike({
             isLiked: target,
             likeCount: Math.max(
               0,
-              confirmedRef.current.likeCount +
-                (target ? 1 : -1)
+              confirmedRef.current.likeCount + (target ? 1 : -1),
             ),
           };
         } catch (error) {
@@ -396,11 +392,7 @@ export function useOptimisticLike({
     // Optimistic UI update
     setState((previous) => ({
       isLiked: nextLiked,
-      likeCount: Math.max(
-        0,
-        previous.likeCount +
-          (nextLiked ? 1 : -1)
-      ),
+      likeCount: Math.max(0, previous.likeCount + (nextLiked ? 1 : -1)),
     }));
 
     void syncRequests();
@@ -412,7 +404,6 @@ export function useOptimisticLike({
     toggleLike,
   };
 }
-
 ```
 
 This implementation serializes requests and coalesces rapid clicks into the latest desired state. In a real application, also handle component unmounting and changing initial server data when switching item IDs.
@@ -507,9 +498,11 @@ Not liked
 1. **First click — Like**
 
    UI: ❤️ 101 likes
+
 2. **Second click — Unlike**
 
    UI: 🤍 100 likes
+
 3. **Third click — Like**
 
    UI: ❤️ 101 likes
@@ -605,7 +598,6 @@ The important callbacks are:
 **Example implementation:**
 
 ```typescript
-
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 type Item = {
@@ -619,16 +611,13 @@ function useFavorite(itemId: string) {
 
   return useMutation({
     mutationFn: async (isFavorite: boolean): Promise<Item> => {
-      const response = await fetch(
-        `/api/items/${itemId}/favorite`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ isFavorite }),
-        }
-      );
+      const response = await fetch(`/api/items/${itemId}/favorite`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ isFavorite }),
+      });
 
       if (!response.ok) {
         throw new Error("Failed to update favorite");
@@ -644,26 +633,18 @@ function useFavorite(itemId: string) {
       await queryClient.cancelQueries({ queryKey });
 
       // Save previous cache state
-      const previousItem =
-        queryClient.getQueryData<Item>(queryKey);
+      const previousItem = queryClient.getQueryData<Item>(queryKey);
 
       // Optimistically update cache
-      queryClient.setQueryData<Item>(
-        queryKey,
-        (old) => {
-          if (!old) return old;
+      queryClient.setQueryData<Item>(queryKey, (old) => {
+        if (!old) return old;
 
-          return {
-            ...old,
-            isFavorite,
-            favoriteCount: Math.max(
-              0,
-              old.favoriteCount +
-                (isFavorite ? 1 : -1)
-            ),
-          };
-        }
-      );
+        return {
+          ...old,
+          isFavorite,
+          favoriteCount: Math.max(0, old.favoriteCount + (isFavorite ? 1 : -1)),
+        };
+      });
 
       return { previousItem };
     },
@@ -671,19 +652,13 @@ function useFavorite(itemId: string) {
     onError: (_error, _isFavorite, context) => {
       // Roll back on failure
       if (context?.previousItem) {
-        queryClient.setQueryData(
-          ["item", itemId],
-          context.previousItem
-        );
+        queryClient.setQueryData(["item", itemId], context.previousItem);
       }
     },
 
     onSuccess: (serverItem) => {
       // Use authoritative server response
-      queryClient.setQueryData(
-        ["item", itemId],
-        serverItem
-      );
+      queryClient.setQueryData(["item", itemId], serverItem);
     },
 
     onSettled: () => {
@@ -694,7 +669,6 @@ function useFavorite(itemId: string) {
     },
   });
 }
-
 ```
 
 Usage:

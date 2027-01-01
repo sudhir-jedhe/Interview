@@ -1,15 +1,23 @@
 # What Renders First, Second, and Does It Flicker?
 
-```jsx
+```js
 function List({ page }) {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
     setItems([]); // reset before fetch
-    fetch(`/api/items?page=${page}`).then((r) => r.json()).then(setItems);
+    fetch(`/api/items?page=${page}`)
+      .then((r) => r.json())
+      .then(setItems);
   }, [page]);
 
-  return <ul>{items.map((i) => <li key={i.id}>{i.name}</li>)}</ul>;
+  return (
+    <ul>
+      {items.map((i) => (
+        <li key={i.id}>{i.name}</li>
+      ))}
+    </ul>
+  );
 }
 ```
 

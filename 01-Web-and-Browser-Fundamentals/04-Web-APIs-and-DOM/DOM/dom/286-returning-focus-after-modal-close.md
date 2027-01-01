@@ -1,6 +1,6 @@
 # Returning Focus After Modal Close
 
-```jsx
+```js
 const triggerRef = useRef();
 
 function openModal() {
@@ -17,4 +17,3 @@ function closeModal() {
 This preserves keyboard context and prevents users from becoming "lost" after closing the modal.
 
 ---
-

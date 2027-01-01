@@ -1,13 +1,15 @@
 # Output-Based: Does `useMemo`-wrapping the context value also stabilize the functions inside it?
 
-```jsx
+```js
 const CounterContext = createContext();
 
 function CounterProvider({ children }) {
   const [count, setCount] = useState(0);
   const increment = () => setCount((c) => c + 1);
   const value = useMemo(() => ({ count, increment }), [count]);
-  return <CounterContext.Provider value={value}>{children}</CounterContext.Provider>;
+  return (
+    <CounterContext.Provider value={value}>{children}</CounterContext.Provider>
+  );
 }
 ```
 

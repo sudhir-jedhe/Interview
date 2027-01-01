@@ -25,7 +25,7 @@ State is data that determines what a React application displays or how it behave
 
 Example:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -35,9 +35,7 @@ function Counter() {
     <div>
       <h2>{count}</h2>
 
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
     </div>
   );
 }
@@ -74,15 +72,13 @@ Examples:
 - Input value.
 - Expanded accordion.
 
-```jsx
+```js
 function PaymentModal() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
-      <button onClick={() => setIsOpen(true)}>
-        Make Payment
-      </button>
+      <button onClick={() => setIsOpen(true)}>Make Payment</button>
 
       {isOpen && <div>Payment Modal</div>}
     </>
@@ -300,11 +296,11 @@ Suppose `App` has the logged-in user information, but `UserProfile` needs it.
 
 Without Context, the user object may need to be passed through every intermediate component.
 
-```jsx
+```js
 function App() {
   const user = {
     name: "Sudhir",
-    role: "Customer"
+    role: "Customer",
   };
 
   return <Dashboard user={user} />;
@@ -333,34 +329,25 @@ This becomes difficult to maintain as the component hierarchy grows.
 
 Create a Context:
 
-```jsx
-import {
-  createContext,
-  useContext
-} from "react";
+```js
+import { createContext, useContext } from "react";
 
 const UserContext = createContext(null);
 
 function UserProvider({ children }) {
   const user = {
     name: "Sudhir",
-    role: "Customer"
+    role: "Customer",
   };
 
-  return (
-    <UserContext.Provider value={user}>
-      {children}
-    </UserContext.Provider>
-  );
+  return <UserContext.Provider value={user}>{children}</UserContext.Provider>;
 }
 
 function useUser() {
   const context = useContext(UserContext);
 
   if (context === null) {
-    throw new Error(
-      "useUser must be used inside UserProvider"
-    );
+    throw new Error("useUser must be used inside UserProvider");
   }
 
   return context;
@@ -379,7 +366,7 @@ function UserProfile() {
 
 Wrap the application:
 
-```jsx
+```js
 function App() {
   return (
     <UserProvider>
@@ -395,12 +382,8 @@ Now intermediate components do not need to pass the user object.
 
 Context can also distribute state and update functions.
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useState
-} from "react";
+```js
+import { createContext, useContext, useState } from "react";
 
 const ThemeContext = createContext(null);
 
@@ -408,29 +391,20 @@ function ThemeProvider({ children }) {
   const [theme, setTheme] = useState("light");
 
   const toggleTheme = () => {
-    setTheme((current) =>
-      current === "light" ? "dark" : "light"
-    );
+    setTheme((current) => (current === "light" ? "dark" : "light"));
   };
 
   return (
-    <ThemeContext.Provider
-      value={{ theme, toggleTheme }}
-    >
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
 }
 
 function ThemeSwitcher() {
-  const { theme, toggleTheme } =
-    useContext(ThemeContext);
+  const { theme, toggleTheme } = useContext(ThemeContext);
 
-  return (
-    <button onClick={toggleTheme}>
-      Current theme: {theme}
-    </button>
-  );
+  return <button onClick={toggleTheme}>Current theme: {theme}</button>;
 }
 ```
 
@@ -460,9 +434,9 @@ import { useMemo } from "react";
 const value = useMemo(
   () => ({
     user,
-    setUser
+    setUser,
   }),
-  [user]
+  [user],
 );
 ```
 
@@ -525,7 +499,7 @@ const INCREMENT = "INCREMENT";
 
 function increment() {
   return {
-    type: INCREMENT
+    type: INCREMENT,
   };
 }
 
@@ -576,7 +550,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   selectedAccountId: null,
   accounts: [],
-  status: "idle"
+  status: "idle",
 };
 
 const accountSlice = createSlice({
@@ -596,15 +570,12 @@ const accountSlice = createSlice({
     clearAccounts(state) {
       state.accounts = [];
       state.selectedAccountId = null;
-    }
-  }
+    },
+  },
 });
 
-export const {
-  setSelectedAccount,
-  setAccounts,
-  clearAccounts
-} = accountSlice.actions;
+export const { setSelectedAccount, setAccounts, clearAccounts } =
+  accountSlice.actions;
 
 export default accountSlice.reducer;
 ```
@@ -626,13 +597,12 @@ However, Redux Toolkit uses Immer internally to produce an immutable state updat
 ```js
 import { configureStore } from "@reduxjs/toolkit";
 
-import accountReducer from
-  "../features/accounts/accountSlice";
+import accountReducer from "../features/accounts/accountSlice";
 
 const store = configureStore({
   reducer: {
-    accounts: accountReducer
-  }
+    accounts: accountReducer,
+  },
 });
 
 export default store;
@@ -642,7 +612,7 @@ export default store;
 
 `main.jsx`
 
-```jsx
+```js
 import React from "react";
 import ReactDOM from "react-dom/client";
 
@@ -651,12 +621,10 @@ import { Provider } from "react-redux";
 import App from "./App";
 import store from "./app/store";
 
-ReactDOM.createRoot(
-  document.getElementById("root")
-).render(
+ReactDOM.createRoot(document.getElementById("root")).render(
   <Provider store={store}>
     <App />
-  </Provider>
+  </Provider>,
 );
 ```
 
@@ -667,33 +635,25 @@ import { useSelector } from "react-redux";
 
 function AccountSummary() {
   const selectedAccountId = useSelector(
-    (state) => state.accounts.selectedAccountId
+    (state) => state.accounts.selectedAccountId,
   );
 
-  return (
-    <h2>Selected account: {selectedAccountId}</h2>
-  );
+  return <h2>Selected account: {selectedAccountId}</h2>;
 }
 ```
 
 ### **H. Update state with **`useDispatch`
 
-```jsx
+```js
 import { useDispatch } from "react-redux";
 
-import {
-  setSelectedAccount
-} from "./accountSlice";
+import { setSelectedAccount } from "./accountSlice";
 
 function AccountSelector() {
   const dispatch = useDispatch();
 
   return (
-    <button
-      onClick={() =>
-        dispatch(setSelectedAccount("ACC-101"))
-      }
-    >
+    <button onClick={() => dispatch(setSelectedAccount("ACC-101"))}>
       Select Account
     </button>
   );
@@ -727,20 +687,14 @@ Read selected state and update UI
 Suppose the Accounts page needs to retrieve account information from a backend API.
 
 ```js
-import {
-  createAsyncThunk,
-  createSlice
-} from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 export const fetchAccounts = createAsyncThunk(
   "accounts/fetchAccounts",
 
   async (_, { rejectWithValue, signal }) => {
     try {
-      const response = await fetch(
-        "/api/accounts",
-        { signal }
-      );
+      const response = await fetch("/api/accounts", { signal });
 
       if (!response.ok) {
         throw new Error("Unable to fetch accounts");
@@ -754,7 +708,7 @@ export const fetchAccounts = createAsyncThunk(
 
       return rejectWithValue(error.message);
     }
-  }
+  },
 );
 
 const accountSlice = createSlice({
@@ -763,7 +717,7 @@ const accountSlice = createSlice({
   initialState: {
     data: [],
     loading: false,
-    error: null
+    error: null,
   },
 
   reducers: {},
@@ -782,16 +736,15 @@ const accountSlice = createSlice({
 
       .addCase(fetchAccounts.rejected, (state, action) => {
         state.loading = false;
-        state.error =
-          action.payload || action.error.message;
+        state.error = action.payload || action.error.message;
       });
-  }
+  },
 });
 ```
 
 Dispatch it from a component:
 
-```jsx
+```js
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -800,9 +753,7 @@ import { fetchAccounts } from "./accountSlice";
 function AccountsPage() {
   const dispatch = useDispatch();
 
-  const { data, loading, error } = useSelector(
-    (state) => state.accounts
-  );
+  const { data, loading, error } = useSelector((state) => state.accounts);
 
   useEffect(() => {
     const request = dispatch(fetchAccounts());
@@ -819,9 +770,7 @@ function AccountsPage() {
   return (
     <ul>
       {data.map((account) => (
-        <li key={account.id}>
-          {account.accountName}
-        </li>
+        <li key={account.id}>{account.accountName}</li>
       ))}
     </ul>
   );
@@ -839,17 +788,12 @@ Selectors provide a clean way to read derived data.
 ```js
 import { createSelector } from "@reduxjs/toolkit";
 
-const selectAccounts = (state) =>
-  state.accounts.data;
+const selectAccounts = (state) => state.accounts.data;
 
 export const selectTotalBalance = createSelector(
   [selectAccounts],
 
-  (accounts) =>
-    accounts.reduce(
-      (total, account) => total + account.balance,
-      0
-    )
+  (accounts) => accounts.reduce((total, account) => total + account.balance, 0),
 );
 ```
 
@@ -883,16 +827,13 @@ It provides:
 `services/accountApi.js`
 
 ```js
-import {
-  createApi,
-  fetchBaseQuery
-} from "@reduxjs/toolkit/query/react";
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const accountApi = createApi({
   reducerPath: "accountApi",
 
   baseQuery: fetchBaseQuery({
-    baseUrl: "/api"
+    baseUrl: "/api",
   }),
 
   tagTypes: ["Account"],
@@ -901,36 +842,36 @@ export const accountApi = createApi({
     getAccounts: builder.query({
       query: () => "/accounts",
 
-      providesTags: ["Account"]
+      providesTags: ["Account"],
     }),
 
     getAccountById: builder.query({
       query: (accountId) => `/accounts/${accountId}`,
 
       providesTags: (result, error, accountId) => [
-        { type: "Account", id: accountId }
-      ]
+        { type: "Account", id: accountId },
+      ],
     }),
 
     updateAccount: builder.mutation({
       query: ({ id, ...body }) => ({
         url: `/accounts/${id}`,
         method: "PATCH",
-        body
+        body,
       }),
 
       invalidatesTags: (result, error, { id }) => [
         { type: "Account", id },
-        "Account"
-      ]
-    })
-  })
+        "Account",
+      ],
+    }),
+  }),
 });
 
 export const {
   useGetAccountsQuery,
   useGetAccountByIdQuery,
-  useUpdateAccountMutation
+  useUpdateAccountMutation,
 } = accountApi;
 ```
 
@@ -943,29 +884,21 @@ import { accountApi } from "./services/accountApi";
 
 export const store = configureStore({
   reducer: {
-    [accountApi.reducerPath]: accountApi.reducer
+    [accountApi.reducerPath]: accountApi.reducer,
   },
 
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(
-      accountApi.middleware
-    )
+    getDefaultMiddleware().concat(accountApi.middleware),
 });
 ```
 
 ### **C. Consume the API hook**
 
-```jsx
+```js
 import { useGetAccountsQuery } from "./accountApi";
 
 function AccountsPage() {
-  const {
-    data,
-    isLoading,
-    isError,
-    error,
-    refetch
-  } = useGetAccountsQuery();
+  const { data, isLoading, isError, error, refetch } = useGetAccountsQuery();
 
   if (isLoading) {
     return <p>Loading...</p>;
@@ -983,9 +916,7 @@ function AccountsPage() {
   return (
     <ul>
       {data?.map((account) => (
-        <li key={account.id}>
-          {account.accountName}
-        </li>
+        <li key={account.id}>{account.accountName}</li>
       ))}
     </ul>
   );
@@ -1032,42 +963,36 @@ export const useAccountStore = create((set) => ({
 
   setSelectedAccount: (accountId) =>
     set({
-      selectedAccountId: accountId
+      selectedAccountId: accountId,
     }),
 
   setAccounts: (accounts) =>
     set({
-      accounts
+      accounts,
     }),
 
   clearAccounts: () =>
     set({
       accounts: [],
-      selectedAccountId: null
-    })
+      selectedAccountId: null,
+    }),
 }));
 ```
 
 ### **C. Consume the store**
 
-```jsx
+```js
 import { useAccountStore } from "./accountStore";
 
 function AccountSelector() {
-  const selectedAccountId = useAccountStore(
-    (state) => state.selectedAccountId
-  );
+  const selectedAccountId = useAccountStore((state) => state.selectedAccountId);
 
   const setSelectedAccount = useAccountStore(
-    (state) => state.setSelectedAccount
+    (state) => state.setSelectedAccount,
   );
 
   return (
-    <button
-      onClick={() =>
-        setSelectedAccount("ACC-101")
-      }
-    >
+    <button onClick={() => setSelectedAccount("ACC-101")}>
       Selected: {selectedAccountId || "None"}
     </button>
   );
@@ -1091,7 +1016,7 @@ export const useAccountStore = create((set) => ({
   fetchAccounts: async () => {
     set({
       loading: true,
-      error: null
+      error: null,
     });
 
     try {
@@ -1105,33 +1030,27 @@ export const useAccountStore = create((set) => ({
 
       set({
         accounts: data,
-        loading: false
+        loading: false,
       });
     } catch (error) {
       set({
         loading: false,
-        error: error.message
+        error: error.message,
       });
     }
-  }
+  },
 }));
 ```
 
 Consume it:
 
-```jsx
+```js
 function AccountsPage() {
-  const accounts = useAccountStore(
-    (state) => state.accounts
-  );
+  const accounts = useAccountStore((state) => state.accounts);
 
-  const loading = useAccountStore(
-    (state) => state.loading
-  );
+  const loading = useAccountStore((state) => state.loading);
 
-  const fetchAccounts = useAccountStore(
-    (state) => state.fetchAccounts
-  );
+  const fetchAccounts = useAccountStore((state) => state.fetchAccounts);
 
   useEffect(() => {
     fetchAccounts();
@@ -1142,9 +1061,7 @@ function AccountsPage() {
   return (
     <ul>
       {accounts.map((account) => (
-        <li key={account.id}>
-          {account.accountName}
-        </li>
+        <li key={account.id}>{account.accountName}</li>
       ))}
     </ul>
   );
@@ -1161,8 +1078,7 @@ For larger applications, organize a store into slices.
 const createAccountSlice = (set) => ({
   selectedAccountId: null,
 
-  setSelectedAccount: (id) =>
-    set({ selectedAccountId: id })
+  setSelectedAccount: (id) => set({ selectedAccountId: id }),
 });
 
 const createNotificationSlice = (set) => ({
@@ -1170,11 +1086,8 @@ const createNotificationSlice = (set) => ({
 
   addNotification: (notification) =>
     set((state) => ({
-      notifications: [
-        ...state.notifications,
-        notification
-      ]
-    }))
+      notifications: [...state.notifications, notification],
+    })),
 });
 ```
 
@@ -1185,7 +1098,7 @@ import { create } from "zustand";
 
 export const useAppStore = create((...args) => ({
   ...createAccountSlice(...args),
-  ...createNotificationSlice(...args)
+  ...createNotificationSlice(...args),
 }));
 ```
 
@@ -1203,13 +1116,13 @@ export const usePreferencesStore = create(
     (set) => ({
       theme: "light",
 
-      setTheme: (theme) => set({ theme })
+      setTheme: (theme) => set({ theme }),
     }),
 
     {
-      name: "user-preferences"
-    }
-  )
+      name: "user-preferences",
+    },
+  ),
 );
 ```
 
@@ -1277,14 +1190,11 @@ npm install @tanstack/react-query
 
 `main.jsx`
 
-```jsx
+```js
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-import {
-  QueryClient,
-  QueryClientProvider
-} from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import App from "./App";
 
@@ -1294,17 +1204,15 @@ const queryClient = new QueryClient({
       staleTime: 30 * 1000,
       gcTime: 5 * 60 * 1000,
       retry: 1,
-      refetchOnWindowFocus: true
-    }
-  }
+      refetchOnWindowFocus: true,
+    },
+  },
 });
 
-ReactDOM.createRoot(
-  document.getElementById("root")
-).render(
+ReactDOM.createRoot(document.getElementById("root")).render(
   <QueryClientProvider client={queryClient}>
     <App />
-  </QueryClientProvider>
+  </QueryClientProvider>,
 );
 ```
 
@@ -1326,7 +1234,7 @@ import { useQuery } from "@tanstack/react-query";
 
 async function fetchAccounts({ signal }) {
   const response = await fetch("/api/accounts", {
-    signal
+    signal,
   });
 
   if (!response.ok) {
@@ -1337,15 +1245,9 @@ async function fetchAccounts({ signal }) {
 }
 
 function AccountsPage() {
-  const {
-    data,
-    isLoading,
-    isFetching,
-    isError,
-    error
-  } = useQuery({
+  const { data, isLoading, isFetching, isError, error } = useQuery({
     queryKey: ["accounts"],
-    queryFn: fetchAccounts
+    queryFn: fetchAccounts,
   });
 
   if (isLoading) {
@@ -1361,9 +1263,7 @@ function AccountsPage() {
       {isFetching && <small>Refreshing...</small>}
 
       {data.map((account) => (
-        <p key={account.id}>
-          {account.accountName}
-        </p>
+        <p key={account.id}>{account.accountName}</p>
       ))}
     </div>
   );
@@ -1396,7 +1296,7 @@ const { data } = useQuery({
 
   queryFn: () => fetchAccount(accountId),
 
-  enabled: Boolean(accountId)
+  enabled: Boolean(accountId),
 });
 ```
 
@@ -1412,7 +1312,7 @@ Suppose the application first retrieves a customer ID and then retrieves the cus
 const { data: customer } = useQuery({
   queryKey: ["customer"],
 
-  queryFn: fetchCustomer
+  queryFn: fetchCustomer,
 });
 
 const { data: accounts } = useQuery({
@@ -1420,7 +1320,7 @@ const { data: accounts } = useQuery({
 
   queryFn: () => fetchAccounts(customer.id),
 
-  enabled: Boolean(customer?.id)
+  enabled: Boolean(customer?.id),
 });
 ```
 
@@ -1430,27 +1330,21 @@ The accounts request starts only after the customer ID is available.
 
 Suppose the user updates an account nickname.
 
-```jsx
-import {
-  useMutation,
-  useQueryClient
-} from "@tanstack/react-query";
+```js
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 async function updateAccount(payload) {
-  const response = await fetch(
-    `/api/accounts/${payload.id}`,
-    {
-      method: "PATCH",
+  const response = await fetch(`/api/accounts/${payload.id}`, {
+    method: "PATCH",
 
-      headers: {
-        "Content-Type": "application/json"
-      },
+    headers: {
+      "Content-Type": "application/json",
+    },
 
-      body: JSON.stringify({
-        nickname: payload.nickname
-      })
-    }
-  );
+    body: JSON.stringify({
+      nickname: payload.nickname,
+    }),
+  });
 
   if (!response.ok) {
     throw new Error("Unable to update account");
@@ -1467,31 +1361,23 @@ function AccountEditor() {
 
     onSuccess: (updatedAccount) => {
       queryClient.invalidateQueries({
-        queryKey: ["accounts"]
+        queryKey: ["accounts"],
       });
 
-      queryClient.setQueryData(
-        ["account", updatedAccount.id],
-        updatedAccount
-      );
-    }
+      queryClient.setQueryData(["account", updatedAccount.id], updatedAccount);
+    },
   });
 
   const handleUpdate = () => {
     mutation.mutate({
       id: "ACC-101",
-      nickname: "Primary Savings"
+      nickname: "Primary Savings",
     });
   };
 
   return (
-    <button
-      onClick={handleUpdate}
-      disabled={mutation.isPending}
-    >
-      {mutation.isPending
-        ? "Updating..."
-        : "Update Account"}
+    <button onClick={handleUpdate} disabled={mutation.isPending}>
+      {mutation.isPending ? "Updating..." : "Update Account"}
     </button>
   );
 }
@@ -1539,35 +1425,30 @@ const mutation = useMutation({
 
   onMutate: async (newBeneficiary) => {
     await queryClient.cancelQueries({
-      queryKey: ["beneficiaries"]
+      queryKey: ["beneficiaries"],
     });
 
-    const previous = queryClient.getQueryData([
-      "beneficiaries"
+    const previous = queryClient.getQueryData(["beneficiaries"]);
+
+    queryClient.setQueryData(["beneficiaries"], (old = []) => [
+      ...old,
+      newBeneficiary,
     ]);
 
-    queryClient.setQueryData(
-      ["beneficiaries"],
-      (old = []) => [...old, newBeneficiary]
-    );
-
     return {
-      previous
+      previous,
     };
   },
 
   onError: (error, newBeneficiary, context) => {
-    queryClient.setQueryData(
-      ["beneficiaries"],
-      context?.previous
-    );
+    queryClient.setQueryData(["beneficiaries"], context?.previous);
   },
 
   onSettled: () => {
     queryClient.invalidateQueries({
-      queryKey: ["beneficiaries"]
+      queryKey: ["beneficiaries"],
     });
-  }
+  },
 });
 ```
 
@@ -1628,9 +1509,9 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 60 * 1000,
-      gcTime: 5 * 60 * 1000
-    }
-  }
+      gcTime: 5 * 60 * 1000,
+    },
+  },
 });
 ```
 
@@ -1644,15 +1525,19 @@ These settings have different purposes.
 1. **Query succeeds**
 
    Data is placed in the cache.
+
 2. **First minute**
 
    Data is considered fresh.
+
 3. **After one minute**
 
    Data becomes stale and can be refetched under the configured triggers.
+
 4. **Component unmounts**
 
    Query becomes inactive if no other observer uses it.
+
 5. **After five inactive minutes**
 
    Cached query data is eligible for garbage collection.
@@ -1707,17 +1592,14 @@ export const queryKeys = {
   accounts: {
     all: ["accounts"],
 
-    detail: (id) => ["accounts", id]
+    detail: (id) => ["accounts", id],
   },
 
   transactions: {
     all: ["transactions"],
 
-    byAccount: (accountId) => [
-      "transactions",
-      accountId
-    ]
-  }
+    byAccount: (accountId) => ["transactions", accountId],
+  },
 };
 ```
 
@@ -1843,11 +1725,11 @@ const state = {
     byId: {
       "CUST-1": {
         id: "CUST-1",
-        name: "John"
-      }
+        name: "John",
+      },
     },
 
-    allIds: ["CUST-1"]
+    allIds: ["CUST-1"],
   },
 
   accounts: {
@@ -1855,18 +1737,18 @@ const state = {
       "ACC-101": {
         id: "ACC-101",
         name: "Savings",
-        customerId: "CUST-1"
+        customerId: "CUST-1",
       },
 
       "ACC-102": {
         id: "ACC-102",
         name: "Current",
-        customerId: "CUST-1"
-      }
+        customerId: "CUST-1",
+      },
     },
 
-    allIds: ["ACC-101", "ACC-102"]
-  }
+    allIds: ["ACC-101", "ACC-102"],
+  },
 };
 ```
 
@@ -1884,21 +1766,17 @@ const state = {
 Redux Toolkit provides `createEntityAdapter` to manage normalized entity collections.
 
 ```js
-import {
-  createEntityAdapter,
-  createSlice
-} from "@reduxjs/toolkit";
+import { createEntityAdapter, createSlice } from "@reduxjs/toolkit";
 
 const accountsAdapter = createEntityAdapter({
   selectId: (account) => account.id,
 
-  sortComparer: (a, b) =>
-    a.accountName.localeCompare(b.accountName)
+  sortComparer: (a, b) => a.accountName.localeCompare(b.accountName),
 });
 
 const initialState = accountsAdapter.getInitialState({
   selectedAccountId: null,
-  loading: false
+  loading: false,
 });
 
 const accountsSlice = createSlice({
@@ -1917,8 +1795,8 @@ const accountsSlice = createSlice({
 
     setSelectedAccount(state, action) {
       state.selectedAccountId = action.payload;
-    }
-  }
+    },
+  },
 });
 
 export const {
@@ -1926,7 +1804,7 @@ export const {
   addAccount,
   updateAccount,
   removeAccount,
-  setSelectedAccount
+  setSelectedAccount,
 } = accountsSlice.actions;
 
 export default accountsSlice.reducer;
@@ -1935,21 +1813,18 @@ export default accountsSlice.reducer;
 Generate selectors:
 
 ```js
-export const accountSelectors =
-  accountsAdapter.getSelectors(
-    (state) => state.accounts
-  );
+export const accountSelectors = accountsAdapter.getSelectors(
+  (state) => state.accounts,
+);
 ```
 
 Use them:
 
 ```js
-const accounts = useSelector(
-  accountSelectors.selectAll
-);
+const accounts = useSelector(accountSelectors.selectAll);
 
 const account = useSelector((state) =>
-  accountSelectors.selectById(state, "ACC-101")
+  accountSelectors.selectById(state, "ACC-101"),
 );
 ```
 
@@ -2002,7 +1877,7 @@ One option is Redux Toolkit.
 
 ```js
 const initialState = {
-  selectedAccountId: null
+  selectedAccountId: null,
 };
 ```
 
@@ -2018,7 +1893,7 @@ The Payments feature reads:
 
 ```js
 const selectedAccountId = useSelector(
-  (state) => state.accounts.selectedAccountId
+  (state) => state.accounts.selectedAccountId,
 );
 ```
 
@@ -2039,7 +1914,7 @@ For example:
 
 ```js
 const selectedAccountId = useSelector(
-  (state) => state.accounts.selectedAccountId
+  (state) => state.accounts.selectedAccountId,
 );
 
 const { data: account } = useQuery({
@@ -2047,7 +1922,7 @@ const { data: account } = useQuery({
 
   queryFn: () => fetchAccount(selectedAccountId),
 
-  enabled: Boolean(selectedAccountId)
+  enabled: Boolean(selectedAccountId),
 });
 ```
 
@@ -2185,7 +2060,7 @@ Example:
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["preferences"]
+  whitelist: ["preferences"],
 };
 ```
 
@@ -2232,7 +2107,7 @@ Without appropriate request handling, the old `ABC` result could overwrite the n
 
 ### **Using AbortController with fetch**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function TransactionSearch({ searchTerm }) {
@@ -2251,8 +2126,8 @@ function TransactionSearch({ searchTerm }) {
         const response = await fetch(
           `/api/transactions?search=${encodeURIComponent(searchTerm)}`,
           {
-            signal: controller.signal
-          }
+            signal: controller.signal,
+          },
         );
 
         if (!response.ok) {
@@ -2277,9 +2152,7 @@ function TransactionSearch({ searchTerm }) {
   return (
     <ul>
       {transactions.map((transaction) => (
-        <li key={transaction.id}>
-          {transaction.description}
-        </li>
+        <li key={transaction.id}>{transaction.description}</li>
       ))}
     </ul>
   );
@@ -2297,7 +2170,7 @@ const { data } = useQuery({
   queryFn: async ({ signal }) => {
     const response = await fetch(
       `/api/transactions?search=${encodeURIComponent(searchTerm)}`,
-      { signal }
+      { signal },
     );
 
     if (!response.ok) {
@@ -2305,7 +2178,7 @@ const { data } = useQuery({
     }
 
     return response.json();
-  }
+  },
 });
 ```
 
@@ -2647,4 +2520,3 @@ Enterprise architecture and testing
 Reset checklist
 
 **Next recommended topic:** React Enterprise API and Data Architecture — Axios interceptors, API service layers, TanStack Query integration, request cancellation, retries, caching, error handling, pagination, and optimistic updates.
-

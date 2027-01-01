@@ -7,10 +7,14 @@ Here is a complete, scalable TypeScript implementation of a **data-driven route 
 Define the schema for routes, navigation metadata, and permission models.
 
 ```typescript
-import { ComponentType, LazyExoticComponent } from 'react';
+import { ComponentType, LazyExoticComponent } from "react";
 
-export type UserRole = 'admin' | 'manager' | 'viewer';
-export type Permission = 'users:read' | 'users:write' | 'billing:read' | 'analytics:read';
+export type UserRole = "admin" | "manager" | "viewer";
+export type Permission =
+  | "users:read"
+  | "users:write"
+  | "billing:read"
+  | "analytics:read";
 
 export interface RouteMeta {
   title: string;
@@ -27,7 +31,6 @@ export interface AppRouteRecord {
   meta: RouteMeta;
   children?: AppRouteRecord[];
 }
-
 ```
 
 ---
@@ -37,71 +40,70 @@ export interface AppRouteRecord {
 Every route in the dashboard is declared here with its metadata, lazy-loaded chunk, and access rules.
 
 ```typescript
-import { lazy } from 'react';
-import { AppRouteRecord } from '../types/routes';
+import { lazy } from "react";
+import { AppRouteRecord } from "../types/routes";
 
 export const APP_ROUTES: AppRouteRecord[] = [
   {
-    path: '/dashboard',
-    component: lazy(() => import('../pages/DashboardOverview')),
+    path: "/dashboard",
+    component: lazy(() => import("../pages/DashboardOverview")),
     meta: {
-      title: 'Dashboard Overview',
-      breadcrumb: 'Overview',
-      icon: 'LayoutDashboard',
+      title: "Dashboard Overview",
+      breadcrumb: "Overview",
+      icon: "LayoutDashboard",
     },
   },
   {
-    path: '/analytics',
-    component: lazy(() => import('../pages/AnalyticsPage')),
+    path: "/analytics",
+    component: lazy(() => import("../pages/AnalyticsPage")),
     meta: {
-      title: 'Analytics',
-      breadcrumb: 'Analytics',
-      icon: 'BarChart',
-      requiredPermissions: ['analytics:read'],
+      title: "Analytics",
+      breadcrumb: "Analytics",
+      icon: "BarChart",
+      requiredPermissions: ["analytics:read"],
     },
   },
   {
-    path: '/users',
-    component: lazy(() => import('../pages/UsersLayout')),
+    path: "/users",
+    component: lazy(() => import("../pages/UsersLayout")),
     meta: {
-      title: 'User Management',
-      breadcrumb: 'Users',
-      icon: 'Users',
-      requiredPermissions: ['users:read'],
+      title: "User Management",
+      breadcrumb: "Users",
+      icon: "Users",
+      requiredPermissions: ["users:read"],
     },
     children: [
       {
-        path: '',
-        component: lazy(() => import('../pages/UserListPage')),
+        path: "",
+        component: lazy(() => import("../pages/UserListPage")),
         meta: {
-          title: 'All Users',
+          title: "All Users",
           hideInNav: true,
         },
       },
       {
-        path: ':id',
-        component: lazy(() => import('../pages/UserDetailsPage')),
+        path: ":id",
+        component: lazy(() => import("../pages/UserDetailsPage")),
         meta: {
-          title: 'User Details',
-          breadcrumb: 'Details',
+          title: "User Details",
+          breadcrumb: "Details",
           hideInNav: true,
         },
       },
     ],
   },
   {
-    path: '/billing',
-    component: lazy(() => import('../pages/BillingPage')),
+    path: "/billing",
+    component: lazy(() => import("../pages/BillingPage")),
     meta: {
-      title: 'Billing & Subscriptions',
-      breadcrumb: 'Billing',
-      icon: 'CreditCard',
-      requiredRoles: ['admin', 'manager'],
-      requiredPermissions: ['billing:read'],
+      title: "Billing & Subscriptions",
+      breadcrumb: "Billing",
+      icon: "CreditCard",
+      requiredRoles: ["admin", "manager"],
+      requiredPermissions: ["billing:read"],
     },
   },
 ];
-
 ```
 
 ---
@@ -110,7 +112,7 @@ export const APP_ROUTES: AppRouteRecord[] = [
 
 A lightweight auth context that checks if the logged-in user satisfies both role and permission constraints.
 
-```tsx
+```js
 import React, { createContext, useContext, ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { UserRole, Permission, RouteMeta } from '../types/routes';
@@ -165,9 +167,9 @@ export const RouteGuard: React.FC<{ meta: RouteMeta; children: ReactNode }> = ({
 Traverses the active URL path and matches it against the route registry to dynamically produce the breadcrumb chain.
 
 ```typescript
-import { useLocation, matchPath, Link } from 'react-router-dom';
-import { APP_ROUTES } from '../config/routes.config';
-import { AppRouteRecord } from '../types/routes';
+import { useLocation, matchPath, Link } from "react-router-dom";
+import { APP_ROUTES } from "../config/routes.config";
+import { AppRouteRecord } from "../types/routes";
 
 export interface BreadcrumbItem {
   label: string;
@@ -182,32 +184,42 @@ export function useBreadcrumbs(): BreadcrumbItem[] {
   // Flatten nested routes into absolute paths for matching
   const flattenRoutes = (
     routes: AppRouteRecord[],
-    basePath = ''
+    basePath = "",
   ): { fullPath: string; record: AppRouteRecord }[] => {
-    return routes.reduce((acc, route) => {
-      const cleanPath = route.path.startsWith('/') ? route.path : `/${route.path}`;
-      const fullPath = route.path === '' ? basePath : `${basePath}${cleanPath}`.replace(/\/+/g, '/');
+    return routes.reduce(
+      (acc, route) => {
+        const cleanPath = route.path.startsWith("/")
+          ? route.path
+          : `/${route.path}`;
+        const fullPath =
+          route.path === ""
+            ? basePath
+            : `${basePath}${cleanPath}`.replace(/\/+/g, "/");
 
-      acc.push({ fullPath, record: route });
+        acc.push({ fullPath, record: route });
 
-      if (route.children) {
-        acc.push(...flattenRoutes(route.children, fullPath));
-      }
-      return acc;
-    }, [] as { fullPath: string; record: AppRouteRecord }[]);
+        if (route.children) {
+          acc.push(...flattenRoutes(route.children, fullPath));
+        }
+        return acc;
+      },
+      [] as { fullPath: string; record: AppRouteRecord }[],
+    );
   };
 
   const flatRoutes = flattenRoutes(APP_ROUTES);
-  const pathSegments = currentPath.split('/').filter(Boolean);
+  const pathSegments = currentPath.split("/").filter(Boolean);
 
   const crumbs: BreadcrumbItem[] = [];
-  let constructedPath = '';
+  let constructedPath = "";
 
   pathSegments.forEach((segment, index) => {
     constructedPath += `/${segment}`;
 
     // Find the matching route definition (handles dynamic params like :id)
-    const match = flatRoutes.find((r) => matchPath({ path: r.fullPath, end: true }, constructedPath));
+    const match = flatRoutes.find((r) =>
+      matchPath({ path: r.fullPath, end: true }, constructedPath),
+    );
 
     if (match && match.record.meta.breadcrumb) {
       crumbs.push({
@@ -220,14 +232,13 @@ export function useBreadcrumbs(): BreadcrumbItem[] {
 
   return crumbs;
 }
-
 ```
 
 ---
 
 ### 5. Breadcrumb UI Component (`components/Breadcrumbs.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs';
@@ -266,7 +277,7 @@ export const Breadcrumbs: React.FC = () => {
 
 Recursively transforms the data-driven configuration into React Router `<Route/>` objects wrapped with `Suspense` and `RouteGuard`.
 
-```tsx
+```js
 import React, { Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Outlet, Link } from 'react-router-dom';
 import { APP_ROUTES } from './config/routes.config';
@@ -362,6 +373,6 @@ export default function App() {
 
 ### Architectural Benefits
 
-* **Single Source of Truth:** Adding a new page requires only one entry in `APP_ROUTES`. Router paths, dynamic sidebar menus, RBAC rules, page titles, and breadcrumbs update automatically.
-* **Granular Lazy Loading:** Every route uses `React.lazy()`, ensuring only the requested page chunk and its dependencies are fetched.
-* **Path-Matching Breadcrumbs:** `matchPath` correctly resolves parameterized dynamic routes (like `/users/:id` $\rightarrow$ `/users/42`) without hardcoded path segments.
+- **Single Source of Truth:** Adding a new page requires only one entry in `APP_ROUTES`. Router paths, dynamic sidebar menus, RBAC rules, page titles, and breadcrumbs update automatically.
+- **Granular Lazy Loading:** Every route uses `React.lazy()`, ensuring only the requested page chunk and its dependencies are fetched.
+- **Path-Matching Breadcrumbs:** `matchPath` correctly resolves parameterized dynamic routes (like `/users/:id` $\rightarrow$ `/users/42`) without hardcoded path segments.

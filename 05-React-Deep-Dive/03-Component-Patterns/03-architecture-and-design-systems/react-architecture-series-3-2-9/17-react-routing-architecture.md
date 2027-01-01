@@ -36,9 +36,9 @@ For example:
 
 React itself does not provide a complete routing solution. A routing library such as React Router manages URL matching, navigation, nested routes, route parameters, and related functionality.
 
-The current React Router documentation supports multiple approaches, including Declarative, Data, and Framework modes. The examples below primarily use the Data Router approach with `createBrowserRouter`, which is useful for enterprise applications. 
+The current React Router documentation supports multiple approaches, including Declarative, Data, and Framework modes. The examples below primarily use the Data Router approach with `createBrowserRouter`, which is useful for enterprise applications.
 
-[image](https://www.google.com/s2/favicons?domain=https://www.rfc-editor.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://www.rfc-editor.org&sz=32)
 
 rfc-editor.org+1
 
@@ -60,12 +60,8 @@ Follow the package and import conventions for the React Router version already u
 
 The simplest routing configuration uses `BrowserRouter`, `Routes`, and `Route`.
 
-```jsx
-import {
-  BrowserRouter,
-  Routes,
-  Route
-} from "react-router";
+```js
+import { BrowserRouter, Routes, Route } from "react-router";
 
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -80,15 +76,9 @@ function App() {
 
         <Route path="/login" element={<LoginPage />} />
 
-        <Route
-          path="/dashboard"
-          element={<DashboardPage />}
-        />
+        <Route path="/dashboard" element={<DashboardPage />} />
 
-        <Route
-          path="/accounts"
-          element={<AccountsPage />}
-        />
+        <Route path="/accounts" element={<AccountsPage />} />
       </Routes>
     </BrowserRouter>
   );
@@ -142,27 +132,21 @@ Instead of repeating the layout in every page, create a parent route.
 
 ### **Parent layout component**
 
-```jsx
+```js
 import { Outlet } from "react-router";
 
 function DashboardLayout() {
   return (
     <div className="dashboard-layout">
-      <header>
-        Banking Application
-      </header>
+      <header>Banking Application</header>
 
-      <aside>
-        Sidebar Navigation
-      </aside>
+      <aside>Sidebar Navigation</aside>
 
       <main>
         <Outlet />
       </main>
 
-      <footer>
-        Copyright 2026
-      </footer>
+      <footer>Copyright 2026</footer>
     </div>
   );
 }
@@ -170,12 +154,8 @@ function DashboardLayout() {
 
 ### **Nested route configuration**
 
-```jsx
-import {
-  BrowserRouter,
-  Routes,
-  Route
-} from "react-router";
+```js
+import { BrowserRouter, Routes, Route } from "react-router";
 
 function App() {
   return (
@@ -184,30 +164,15 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
 
         <Route element={<DashboardLayout />}>
-          <Route
-            path="/dashboard"
-            element={<DashboardPage />}
-          />
+          <Route path="/dashboard" element={<DashboardPage />} />
 
-          <Route
-            path="/accounts"
-            element={<AccountsPage />}
-          />
+          <Route path="/accounts" element={<AccountsPage />} />
 
-          <Route
-            path="/accounts/:accountId"
-            element={<AccountDetailsPage />}
-          />
+          <Route path="/accounts/:accountId" element={<AccountDetailsPage />} />
 
-          <Route
-            path="/transactions"
-            element={<TransactionsPage />}
-          />
+          <Route path="/transactions" element={<TransactionsPage />} />
 
-          <Route
-            path="/payments"
-            element={<PaymentsPage />}
-          />
+          <Route path="/payments" element={<PaymentsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
@@ -271,11 +236,8 @@ Example:
 
 Instead of defining separate routes, define:
 
-```jsx
-<Route
-  path="/accounts/:accountId"
-  element={<AccountDetailsPage />}
-/>
+```js
+<Route path="/accounts/:accountId" element={<AccountDetailsPage />} />
 ```
 
 ### **Accessing route parameters**
@@ -303,7 +265,7 @@ Remember that route parameters are strings. Validate and convert them if the app
 
 ### **Multiple dynamic parameters**
 
-```jsx
+```js
 <Route
   path="/customers/:customerId/accounts/:accountId"
   element={<AccountDetailsPage />}
@@ -328,7 +290,7 @@ React Router versions have different route-pattern capabilities. In current vers
 
 Use a wildcard route for unknown URLs:
 
-```jsx
+```js
 <Route path="*" element={<NotFoundPage />} />
 ```
 
@@ -350,18 +312,18 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        Component: DashboardHome
+        Component: DashboardHome,
       },
       {
         path: "accounts",
-        Component: AccountsPage
+        Component: AccountsPage,
       },
       {
         path: "settings",
-        Component: SettingsPage
-      }
-    ]
-  }
+        Component: SettingsPage,
+      },
+    ],
+  },
 ]);
 ```
 
@@ -373,9 +335,9 @@ Result:
 | `/dashboard/accounts` | AccountsPage  |
 | `/dashboard/settings` | SettingsPage  |
 
-An index route cannot have children. 
+An index route cannot have children.
 
-[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com&sz=32)
 
 React Router
 
@@ -390,14 +352,14 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/login",
-        Component: LoginPage
+        Component: LoginPage,
       },
       {
         path: "/register",
-        Component: RegisterPage
-      }
-    ]
-  }
+        Component: RegisterPage,
+      },
+    ],
+  },
 ]);
 ```
 
@@ -418,7 +380,7 @@ React Router provides multiple navigation approaches.
 
 Use `Link` for navigation without a full browser page reload.
 
-```jsx
+```js
 import { Link } from "react-router";
 
 function Sidebar() {
@@ -436,7 +398,7 @@ function Sidebar() {
 
 `NavLink` provides active-state information, which is useful for navigation menus.
 
-```jsx
+```js
 import { NavLink } from "react-router";
 
 function Sidebar() {
@@ -444,18 +406,14 @@ function Sidebar() {
     <nav>
       <NavLink
         to="/dashboard"
-        className={({ isActive }) =>
-          isActive ? "active-link" : "nav-link"
-        }
+        className={({ isActive }) => (isActive ? "active-link" : "nav-link")}
       >
         Dashboard
       </NavLink>
 
       <NavLink
         to="/accounts"
-        className={({ isActive }) =>
-          isActive ? "active-link" : "nav-link"
-        }
+        className={({ isActive }) => (isActive ? "active-link" : "nav-link")}
       >
         Accounts
       </NavLink>
@@ -466,7 +424,7 @@ function Sidebar() {
 
 You can also use `end` when a link should be active only for an exact route match.
 
-```jsx
+```js
 <NavLink to="/accounts" end>
   Accounts
 </NavLink>
@@ -480,7 +438,7 @@ Use `useNavigate()` for programmatic navigation.
 
 Example: After a successful payment, redirect the user to the payment confirmation page.
 
-```jsx
+```js
 import { useNavigate } from "react-router";
 
 function PaymentForm() {
@@ -492,11 +450,7 @@ function PaymentForm() {
     navigate(`/payments/${response.paymentId}/confirmation`);
   }
 
-  return (
-    <button onClick={handlePayment}>
-      Make Payment
-    </button>
-  );
+  return <button onClick={handlePayment}>Make Payment</button>;
 }
 ```
 
@@ -560,7 +514,7 @@ Path parameters and query parameters serve different purposes.
 
 Use `useSearchParams()`.
 
-```jsx
+```js
 import { useSearchParams } from "react-router";
 
 function AccountsPage() {
@@ -572,7 +526,7 @@ function AccountsPage() {
   function handleFilterChange(event) {
     setSearchParams({
       type: event.target.value,
-      page: "1"
+      page: "1",
     });
   }
 
@@ -616,7 +570,7 @@ Consider a banking application:
 
 ### **A. Authentication guard**
 
-```jsx
+```js
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useAuth } from "./AuthContext";
 
@@ -629,13 +583,7 @@ function RequireAuth() {
   }
 
   if (!user) {
-    return (
-      <Navigate
-        to="/login"
-        replace
-        state={{ from: location }}
-      />
-    );
+    return <Navigate to="/login" replace state={{ from: location }} />;
   }
 
   return <Outlet />;
@@ -644,7 +592,7 @@ function RequireAuth() {
 
 ### **B. Permission guard**
 
-```jsx
+```js
 import { Navigate, Outlet } from "react-router";
 import { useAuth } from "./AuthContext";
 
@@ -667,7 +615,7 @@ function RequirePermission({ permission }) {
 const router = createBrowserRouter([
   {
     path: "/login",
-    Component: LoginPage
+    Component: LoginPage,
   },
   {
     Component: RequireAuth,
@@ -678,26 +626,26 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
-            Component: DashboardHome
+            Component: DashboardHome,
           },
           {
             path: "accounts",
-            Component: AccountsPage
+            Component: AccountsPage,
           },
           {
             Component: RequirePermission,
             // In a real route configuration, supply
             // the required permission through a wrapper.
-            children: []
-          }
-        ]
-      }
-    ]
+            children: [],
+          },
+        ],
+      },
+    ],
   },
   {
     path: "/forbidden",
-    Component: ForbiddenPage
-  }
+    Component: ForbiddenPage,
+  },
 ]);
 ```
 
@@ -705,11 +653,9 @@ For readability, I generally prefer a reusable wrapper per permission rather tha
 
 For example:
 
-```jsx
+```js
 function RequirePaymentPermission() {
-  return (
-    <RequirePermission permission="payments:create" />
-  );
+  return <RequirePermission permission="payments:create" />;
 }
 ```
 
@@ -723,7 +669,7 @@ One of the most useful React Router features is the Data Router architecture.
 
 Traditionally, developers fetch data inside `useEffect()`.
 
-```jsx
+```js
 function AccountDetailsPage() {
   const { accountId } = useParams();
 
@@ -753,23 +699,17 @@ A loader is a function that runs when a route is matched for navigation and prov
 Example:
 
 ```js
-import {
-  createBrowserRouter,
-  useLoaderData
-} from "react-router";
+import { createBrowserRouter, useLoaderData } from "react-router";
 
 async function accountLoader({ params, request }) {
-  const response = await fetch(
-    `/api/accounts/${params.accountId}`,
-    {
-      signal: request.signal,
-      credentials: "include"
-    }
-  );
+  const response = await fetch(`/api/accounts/${params.accountId}`, {
+    signal: request.signal,
+    credentials: "include",
+  });
 
   if (!response.ok) {
     throw new Response("Unable to load account", {
-      status: response.status
+      status: response.status,
     });
   }
 
@@ -791,8 +731,8 @@ const router = createBrowserRouter([
   {
     path: "/accounts/:accountId",
     loader: accountLoader,
-    Component: AccountDetailsPage
-  }
+    Component: AccountDetailsPage,
+  },
 ]);
 ```
 
@@ -823,7 +763,7 @@ The application may need:
 
 Nested route loaders can allow matched route data dependencies to load in parallel rather than requiring every child to wait for the parent component's `useEffect()` request.
 
-[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com&sz=32)
 
 React Router+1
 
@@ -839,12 +779,12 @@ React Router also provides actions for route-level data mutations.
 
 Example: Creating a beneficiary.
 
-```jsx
+```js
 import {
   createBrowserRouter,
   Form,
   redirect,
-  useActionData
+  useActionData,
 } from "react-router";
 
 async function beneficiaryAction({ request }) {
@@ -857,17 +797,17 @@ async function beneficiaryAction({ request }) {
     method: "POST",
     credentials: "include",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       name,
-      accountNumber
-    })
+      accountNumber,
+    }),
   });
 
   if (!response.ok) {
     return {
-      error: "Unable to add beneficiary"
+      error: "Unable to add beneficiary",
     };
   }
 
@@ -881,14 +821,9 @@ function AddBeneficiaryPage() {
     <Form method="post">
       <input name="name" placeholder="Beneficiary name" />
 
-      <input
-        name="accountNumber"
-        placeholder="Account number"
-      />
+      <input name="accountNumber" placeholder="Account number" />
 
-      {actionData?.error && (
-        <p>{actionData.error}</p>
-      )}
+      {actionData?.error && <p>{actionData.error}</p>}
 
       <button type="submit">Add Beneficiary</button>
     </Form>
@@ -903,8 +838,8 @@ const router = createBrowserRouter([
   {
     path: "/beneficiaries/new",
     Component: AddBeneficiaryPage,
-    action: beneficiaryAction
-  }
+    action: beneficiaryAction,
+  },
 ]);
 ```
 
@@ -918,9 +853,9 @@ const router = createBrowserRouter([
 | Main hook              | `useLoaderData()`                  | `useActionData()`                                          |
 | Revalidation           | Route data loads during navigation | Router can revalidate affected loader data after mutations |
 
-React Router actions work with its `<Form>`, `useSubmit`, and `useFetcher` APIs. In a client-side SPA, the action can still make browser-side API calls; it does not automatically become a backend endpoint. 
+React Router actions work with its `<Form>`, `useSubmit`, and `useFetcher` APIs. In a client-side SPA, the action can still make browser-side API calls; it does not automatically become a backend endpoint.
 
-[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com&sz=32)
 
 React Router
 
@@ -944,30 +879,20 @@ Lazy loading loads a feature when it is needed.
 
 ### **A. React.lazy and Suspense**
 
-```jsx
+```js
 import { lazy, Suspense } from "react";
 
-const DashboardPage = lazy(
-  () => import("./pages/DashboardPage")
-);
+const DashboardPage = lazy(() => import("./pages/DashboardPage"));
 
-const AccountsPage = lazy(
-  () => import("./pages/AccountsPage")
-);
+const AccountsPage = lazy(() => import("./pages/AccountsPage"));
 
 function App() {
   return (
     <Suspense fallback={<p>Loading page...</p>}>
       <Routes>
-        <Route
-          path="/dashboard"
-          element={<DashboardPage />}
-        />
+        <Route path="/dashboard" element={<DashboardPage />} />
 
-        <Route
-          path="/accounts"
-          element={<AccountsPage />}
-        />
+        <Route path="/accounts" element={<AccountsPage />} />
       </Routes>
     </Suspense>
   );
@@ -981,9 +906,7 @@ React downloads the relevant module when the lazy component is first rendered.
 Data routers provide route-level lazy loading.
 
 ```js
-import {
-  createBrowserRouter
-} from "react-router";
+import { createBrowserRouter } from "react-router";
 
 const router = createBrowserRouter([
   {
@@ -993,30 +916,26 @@ const router = createBrowserRouter([
       {
         index: true,
         lazy: async () => {
-          const module = await import(
-            "./pages/DashboardPage"
-          );
+          const module = await import("./pages/DashboardPage");
 
           return {
-            Component: module.default
+            Component: module.default,
           };
-        }
+        },
       },
       {
         path: "accounts",
         lazy: async () => {
-          const module = await import(
-            "./pages/AccountsPage"
-          );
+          const module = await import("./pages/AccountsPage");
 
           return {
             Component: module.default,
-            loader: module.loader
+            loader: module.loader,
           };
-        }
-      }
-    ]
-  }
+        },
+      },
+    ],
+  },
 ]);
 ```
 
@@ -1027,12 +946,12 @@ For example:
 ```js
 export async function loader({ request }) {
   const response = await fetch("/api/accounts", {
-    signal: request.signal
+    signal: request.signal,
   });
 
   if (!response.ok) {
     throw new Response("Unable to load accounts", {
-      status: response.status
+      status: response.status,
     });
   }
 
@@ -1052,9 +971,9 @@ export default function AccountsPage() {
 }
 ```
 
-Route-level lazy loading is useful because React Router already knows the route-matching information, while the heavier implementation can be downloaded when needed. 
+Route-level lazy loading is useful because React Router already knows the route-matching information, while the heavier implementation can be downloaded when needed.
 
-[image](https://www.google.com/s2/favicons?domain=https://api.reactrouter.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://api.reactrouter.com&sz=32)
 
 React Router API Reference+1
 
@@ -1077,25 +996,17 @@ The application should provide feedback rather than appearing frozen.
 
 React Router provides `useNavigation()` for navigation state.
 
-```jsx
-import {
-  Outlet,
-  useNavigation
-} from "react-router";
+```js
+import { Outlet, useNavigation } from "react-router";
 
 function DashboardLayout() {
   const navigation = useNavigation();
 
-  const isNavigating =
-    navigation.state === "loading";
+  const isNavigating = navigation.state === "loading";
 
   return (
     <div>
-      {isNavigating && (
-        <div className="page-loader">
-          Loading page...
-        </div>
-      )}
+      {isNavigating && <div className="page-loader">Loading page...</div>}
 
       <header>Banking Application</header>
 
@@ -1117,14 +1028,13 @@ Navigation states include:
 
 ### **Example: Pending submit button**
 
-```jsx
+```js
 import { Form, useNavigation } from "react-router";
 
 function BeneficiaryForm() {
   const navigation = useNavigation();
 
-  const isSubmitting =
-    navigation.state === "submitting";
+  const isSubmitting = navigation.state === "submitting";
 
   return (
     <Form method="post">
@@ -1160,10 +1070,7 @@ React Router supports route error boundaries through `ErrorBoundary` or `errorEl
 ### **Example**
 
 ```js
-import {
-  isRouteErrorResponse,
-  useRouteError
-} from "react-router";
+import { isRouteErrorResponse, useRouteError } from "react-router";
 
 function RouteErrorBoundary() {
   const error = useRouteError();
@@ -1177,16 +1084,10 @@ function RouteErrorBoundary() {
       return <h2>Access denied</h2>;
     }
 
-    return (
-      <h2>
-        Request failed: {error.status}
-      </h2>
-    );
+    return <h2>Request failed: {error.status}</h2>;
   }
 
-  return (
-    <h2>Something went wrong. Please try again.</h2>
-  );
+  return <h2>Something went wrong. Please try again.</h2>;
 }
 ```
 
@@ -1198,8 +1099,8 @@ const router = createBrowserRouter([
     path: "/accounts/:accountId",
     loader: accountLoader,
     Component: AccountDetailsPage,
-    ErrorBoundary: RouteErrorBoundary
-  }
+    ErrorBoundary: RouteErrorBoundary,
+  },
 ]);
 ```
 
@@ -1226,29 +1127,25 @@ This is useful when you want to check session status before displaying route dat
 Example:
 
 ```js
-import {
-  redirect
-} from "react-router";
+import { redirect } from "react-router";
 
 async function protectedLoader({ request }) {
   const response = await fetch("/api/session", {
     credentials: "include",
-    signal: request.signal
+    signal: request.signal,
   });
 
   if (response.status === 401) {
     const url = new URL(request.url);
 
     return redirect(
-      `/login?returnTo=${encodeURIComponent(
-        url.pathname + url.search
-      )}`
+      `/login?returnTo=${encodeURIComponent(url.pathname + url.search)}`,
     );
   }
 
   if (!response.ok) {
     throw new Response("Unable to verify session", {
-      status: response.status
+      status: response.status,
     });
   }
 
@@ -1266,7 +1163,7 @@ const router = createBrowserRouter([
     children: [
       {
         path: "login",
-        Component: LoginPage
+        Component: LoginPage,
       },
       {
         loader: protectedLoader,
@@ -1274,16 +1171,16 @@ const router = createBrowserRouter([
         children: [
           {
             path: "dashboard",
-            Component: DashboardPage
+            Component: DashboardPage,
           },
           {
             path: "accounts",
-            Component: AccountsPage
-          }
-        ]
-      }
-    ]
-  }
+            Component: AccountsPage,
+          },
+        ],
+      },
+    ],
+  },
 ]);
 ```
 
@@ -1319,37 +1216,34 @@ const router = createBrowserRouter([
     path: "/",
     Component: RootLayout,
     handle: {
-      breadcrumb: "Home"
+      breadcrumb: "Home",
     },
     children: [
       {
         path: "accounts",
         Component: AccountsLayout,
         handle: {
-          breadcrumb: "Accounts"
+          breadcrumb: "Accounts",
         },
         children: [
           {
             path: ":accountId",
             Component: AccountDetailsPage,
             handle: {
-              breadcrumb: "Account Details"
-            }
-          }
-        ]
-      }
-    ]
-  }
+              breadcrumb: "Account Details",
+            },
+          },
+        ],
+      },
+    ],
+  },
 ]);
 ```
 
 ### **Breadcrumb component**
 
-```jsx
-import {
-  Link,
-  useMatches
-} from "react-router";
+```js
+import { Link, useMatches } from "react-router";
 
 function Breadcrumbs() {
   const matches = useMatches();
@@ -1358,7 +1252,7 @@ function Breadcrumbs() {
     .filter((match) => match.handle?.breadcrumb)
     .map((match) => ({
       label: match.handle.breadcrumb,
-      pathname: match.pathname
+      pathname: match.pathname,
     }));
 
   return (
@@ -1370,9 +1264,7 @@ function Breadcrumbs() {
           {index === breadcrumbs.length - 1 ? (
             item.label
           ) : (
-            <Link to={item.pathname}>
-              {item.label}
-            </Link>
+            <Link to={item.pathname}>{item.label}</Link>
           )}
         </span>
       ))}
@@ -1454,9 +1346,7 @@ src/
 ### **Central router configuration**
 
 ```js
-import {
-  createBrowserRouter
-} from "react-router";
+import { createBrowserRouter } from "react-router";
 
 import RootLayout from "../layouts/RootLayout";
 import AuthLayout from "../layouts/AuthLayout";
@@ -1475,9 +1365,9 @@ const router = createBrowserRouter([
         children: [
           {
             path: "login",
-            Component: LoginPage
-          }
-        ]
+            Component: LoginPage,
+          },
+        ],
       },
       {
         Component: ProtectedRoute,
@@ -1487,21 +1377,21 @@ const router = createBrowserRouter([
             children: [
               {
                 path: "dashboard",
-                Component: DashboardPage
+                Component: DashboardPage,
               },
               ...accountRoutes,
               ...paymentRoutes,
-              ...investmentRoutes
-            ]
-          }
-        ]
-      }
-    ]
+              ...investmentRoutes,
+            ],
+          },
+        ],
+      },
+    ],
   },
   {
     path: "*",
-    Component: NotFoundPage
-  }
+    Component: NotFoundPage,
+  },
 ]);
 
 export default router;
@@ -1521,9 +1411,9 @@ export const accountRoutes = [
       const module = await import("./pages/AccountsPage");
 
       return {
-        Component: module.default
+        Component: module.default,
       };
-    }
+    },
   },
   {
     path: "accounts/:accountId",
@@ -1533,18 +1423,18 @@ export const accountRoutes = [
       return {
         Component: module.default,
         loader: module.loader,
-        ErrorBoundary: module.ErrorBoundary
+        ErrorBoundary: module.ErrorBoundary,
       };
-    }
-  }
+    },
+  },
 ];
 ```
 
 This separates feature routing from the central router.
 
-For very large applications, route definitions can also be generated from file conventions or discovered dynamically. React Router Framework mode supports route configuration through `app/routes.ts`. 
+For very large applications, route definitions can also be generated from file conventions or discovered dynamically. React Router Framework mode supports route configuration through `app/routes.ts`.
 
-[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com&sz=32)
 
 React Router+1
 
@@ -1560,7 +1450,7 @@ React Router offers three major approaches.
 
 ### **Declarative mode**
 
-```jsx
+```js
 <BrowserRouter>
   <Routes>
     <Route path="/" element={<Home />} />
@@ -1571,13 +1461,13 @@ React Router offers three major approaches.
 
 ### **Data mode**
 
-```jsx
+```js
 const router = createBrowserRouter([
   {
     path: "/accounts",
     loader: accountsLoader,
-    Component: AccountsPage
-  }
+    Component: AccountsPage,
+  },
 ]);
 
 <RouterProvider router={router} />;
@@ -1692,15 +1582,10 @@ Popular tools:
 
 ### **Testing navigation**
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import {
-  MemoryRouter,
-  Routes,
-  Route,
-  Link
-} from "react-router";
+import { MemoryRouter, Routes, Route, Link } from "react-router";
 
 function TestApp() {
   return (
@@ -1716,10 +1601,7 @@ function TestApp() {
           }
         />
 
-        <Route
-          path="/accounts"
-          element={<h1>Accounts Page</h1>}
-        />
+        <Route path="/accounts" element={<h1>Accounts Page</h1>} />
       </Routes>
     </MemoryRouter>
   );
@@ -1730,14 +1612,12 @@ test("navigates to accounts page", async () => {
 
   render(<TestApp />);
 
-  await user.click(
-    screen.getByRole("link", { name: "Accounts" })
-  );
+  await user.click(screen.getByRole("link", { name: "Accounts" }));
 
   expect(
     screen.getByRole("heading", {
-      name: "Accounts Page"
-    })
+      name: "Accounts Page",
+    }),
   ).toBeInTheDocument();
 });
 ```
@@ -1958,4 +1838,3 @@ Reset checklist
 - [React Router — createBrowserRouter](https://api.reactrouter.com/v7/functions/react-router.createBrowserRouter.html?utm_source=chatgpt.com)
 - [React Router — Route Modules](https://reactrouter.com/start/framework/route-module?utm_source=chatgpt.com)
 - [React Router Framework Mode](https://reactrouter.com/start/framework/routing?utm_source=chatgpt.com)
-

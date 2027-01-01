@@ -18,14 +18,17 @@ Model the whole undo/redo state as a single object so `history` and `pointer` al
 
 ## Solution
 
-```jsx
+```js
 function useUndoableState(initialValue) {
-  const [state, setState] = React.useState({ history: [initialValue], pointer: 0 });
+  const [state, setState] = React.useState({
+    history: [initialValue],
+    pointer: 0,
+  });
 
   const value = state.history[state.pointer];
 
   function set(newValue) {
-    setState(prev => {
+    setState((prev) => {
       // Drop any "future" (redo) entries beyond the current pointer before appending.
       const truncated = prev.history.slice(0, prev.pointer + 1);
       return {
@@ -36,14 +39,14 @@ function useUndoableState(initialValue) {
   }
 
   function undo() {
-    setState(prev => ({
+    setState((prev) => ({
       ...prev,
       pointer: Math.max(0, prev.pointer - 1), // no-op past the start
     }));
   }
 
   function redo() {
-    setState(prev => ({
+    setState((prev) => ({
       ...prev,
       pointer: Math.min(prev.history.length - 1, prev.pointer + 1), // no-op past the end
     }));
@@ -57,13 +60,17 @@ function useUndoableState(initialValue) {
 
 // --- usage ---
 function UndoableTextInput() {
-  const { value, set, undo, redo, canUndo, canRedo } = useUndoableState('');
+  const { value, set, undo, redo, canUndo, canRedo } = useUndoableState("");
 
   return (
     <div>
-      <input value={value} onChange={e => set(e.target.value)} />
-      <button onClick={undo} disabled={!canUndo}>Undo</button>
-      <button onClick={redo} disabled={!canRedo}>Redo</button>
+      <input value={value} onChange={(e) => set(e.target.value)} />
+      <button onClick={undo} disabled={!canUndo}>
+        Undo
+      </button>
+      <button onClick={redo} disabled={!canRedo}>
+        Redo
+      </button>
     </div>
   );
 }

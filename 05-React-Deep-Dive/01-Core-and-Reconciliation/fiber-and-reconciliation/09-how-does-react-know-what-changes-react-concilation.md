@@ -46,10 +46,10 @@ React turns this into a fast $O(n)$ process using two fundamental assumptions:
 
 If two elements at the same position in the tree have **different types** (e.g., changing from `<div>` to `<section>`, or `<Header>` to `<Sidebar>`), React assumes the entire sub-tree is different.
 
-* It does **not** bother comparing children.
-* It completely unmounts (destroys) the old component and DOM nodes, then builds and mounts the new ones from scratch.
+- It does **not** bother comparing children.
+- It completely unmounts (destroys) the old component and DOM nodes, then builds and mounts the new ones from scratch.
 
-```tsx
+```js
 // Old Tree
 <div><Counter /></div>
 
@@ -62,7 +62,7 @@ If two elements at the same position in the tree have **different types** (e.g.,
 
 If the element types are the **same**, React keeps the existing DOM node and updates only the changed attributes or props:
 
-```tsx
+```js
 // Old Tree
 <div className="card red" id="card-1" />
 
@@ -83,7 +83,7 @@ Without keys, React compares list elements by array index. If you insert an item
 
 With unique, stable keys (`key="user-123"`), React matches old and new list items across renders:
 
-```tsx
+```js
 // Old List
 <ul>
   <li key="a">Item A</li>
@@ -99,8 +99,8 @@ With unique, stable keys (`key="user-123"`), React matches old and new list item
 
 ```
 
-* React sees `key="a"` and `key="b"` still exist, so it **reuses their DOM nodes and internal state**.
-* It creates only a single new DOM node for `key="c"` and inserts it at the top.
+- React sees `key="a"` and `key="b"` still exist, so it **reuses their DOM nodes and internal state**.
+- It creates only a single new DOM node for `key="c"` and inserts it at the top.
 
 ---
 

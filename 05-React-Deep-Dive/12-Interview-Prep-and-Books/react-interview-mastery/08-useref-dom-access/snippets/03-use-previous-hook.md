@@ -1,6 +1,6 @@
 # Snippet: Tracking a previous prop/state value across renders
 
-```jsx
+```js
 function usePrevious(value) {
   const ref = useRef();
   useEffect(() => {
@@ -11,6 +11,10 @@ function usePrevious(value) {
 
 function Score({ score }) {
   const prevScore = usePrevious(score);
-  return <p>Now: {score}, before: {prevScore ?? 'n/a'}</p>;
+  return (
+    <p>
+      Now: {score}, before: {prevScore ?? "n/a"}
+    </p>
+  );
 }
 ```

@@ -4,52 +4,30 @@ Because JavaScript has **first-class functions**, functions can be passed around
 
 ### Parent Component
 
-```jsx
+```js
 function Parent() {
+  const handleSave = (data) => {
+    console.log("Saved:", data);
+  };
 
-  const handleSave =
-    data => {
-
-      console.log(
-        "Saved:",
-        data
-      );
-
-    };
-
-  return (
-    <Child
-      onSave={handleSave}
-    />
-  );
+  return <Child onSave={handleSave} />;
 }
 ```
 
-***
+---
 
 ### Child Component
 
-```jsx
-function Child({
-  onSave
-}) {
-
-  return (
-    <button
-      onClick={() =>
-        onSave("React")
-      }
-    >
-      Save
-    </button>
-  );
+```js
+function Child({ onSave }) {
+  return <button onClick={() => onSave("React")}>Save</button>;
 }
 ```
 
 Here:
 
 ```javascript
-handleSave
+handleSave;
 ```
 
 is:
@@ -62,5 +40,4 @@ is:
 
 This is possible because functions are first-class citizens.
 
-***
-
+---

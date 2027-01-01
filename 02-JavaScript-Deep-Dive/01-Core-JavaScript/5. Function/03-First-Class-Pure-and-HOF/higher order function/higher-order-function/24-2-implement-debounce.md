@@ -90,7 +90,7 @@ Execute searchAPI("React")
 
 ### **React example**
 
-```jsx
+```js
 import { useMemo, useEffect } from "react";
 
 function SearchBox() {
@@ -99,7 +99,7 @@ function SearchBox() {
       debounce((value) => {
         console.log("Searching:", value);
       }, 500),
-    []
+    [],
   );
 
   useEffect(() => {
@@ -162,4 +162,3 @@ useEffect(() => {
 These options are common in utility libraries such as Lodash.
 
 **Complexity:** O(1) additional state and O(1) work per invocation, excluding the callback.
-

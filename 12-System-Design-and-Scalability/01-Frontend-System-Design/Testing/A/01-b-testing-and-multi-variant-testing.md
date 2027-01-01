@@ -30,19 +30,19 @@ When designing an A/B testing engine, deciding **where** the bucket assignment a
 
 ### Approach 1: Client-Side Experimentation (DOM Mutation)
 
-* **How it works:** The browser downloads the default page (Variant $A$). An asynchronous client JavaScript SDK (e.g., Optimizely, VWO) runs, evaluates user segmentation, and dynamically mutates the DOM tree to display Variant $B$.
-* **Drawbacks:**
-* **Flicker / Flash of Unstyled Content (FOUC):** The user sees Variant $A$ briefly before it shifts to Variant $B$.
-* **High CLS & INP Penalties:** Mutating the DOM after paint causes severe layout shifts and blocks the main thread.
-* **Heavy SDK Footprint:** Requires shipping extra 30–80 KB vendor SDKs to the browser.
+- **How it works:** The browser downloads the default page (Variant $A$). An asynchronous client JavaScript SDK (e.g., Optimizely, VWO) runs, evaluates user segmentation, and dynamically mutates the DOM tree to display Variant $B$.
+- **Drawbacks:**
+- **Flicker / Flash of Unstyled Content (FOUC):** The user sees Variant $A$ briefly before it shifts to Variant $B$.
+- **High CLS & INP Penalties:** Mutating the DOM after paint causes severe layout shifts and blocks the main thread.
+- **Heavy SDK Footprint:** Requires shipping extra 30–80 KB vendor SDKs to the browser.
 
 ### Approach 2: Edge-Side Middleware Experimentation (Recommended)
 
-* **How it works:** The bucket assignment occurs at the **CDN Edge Router** (Cloudflare Workers, Vercel Edge, AWS CloudFront@Edge) before HTML is returned to the client.
-* **Benefits:**
-* **Zero Visual Flicker:** The browser receives pre-rendered HTML matching Variant $B$ on the first byte.
-* **Optimal Core Web Vitals:** Zero client-side DOM mutation cost or layout shifts (CLS $\approx 0$).
-* **No Vendor SDK Bloat:** Bucket resolution happens server-side via lightweight hashing algorithms.
+- **How it works:** The bucket assignment occurs at the **CDN Edge Router** (Cloudflare Workers, Vercel Edge, AWS CloudFront@Edge) before HTML is returned to the client.
+- **Benefits:**
+- **Zero Visual Flicker:** The browser receives pre-rendered HTML matching Variant $B$ on the first byte.
+- **Optimal Core Web Vitals:** Zero client-side DOM mutation cost or layout shifts (CLS $\approx 0$).
+- **No Vendor SDK Bloat:** Bucket resolution happens server-side via lightweight hashing algorithms.
 
 ---
 
@@ -52,12 +52,12 @@ Below is a production-ready **Edge Middleware implementation** in TypeScript (e.
 
 ```typescript
 // middleware.ts (Edge Middleware Routing Engine)
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 
-const EXPERIMENT_COOKIE_NAME = 'exp_checkout_layout_v2';
-const VARIANT_A_PATH = '/checkout/variant-a';
-const VARIANT_B_PATH = '/checkout/variant-b';
+const EXPERIMENT_COOKIE_NAME = "exp_checkout_layout_v2";
+const VARIANT_A_PATH = "/checkout/variant-a";
+const VARIANT_B_PATH = "/checkout/variant-b";
 
 // Simple deterministic hash to assign user to a bucket (0 - 99)
 function getBucketFromUserId(userId: string): number {
@@ -73,7 +73,7 @@ export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone();
 
   // Only run experiment on target feature route
-  if (!url.pathname.startsWith('/checkout')) {
+  if (!url.pathname.startsWith("/checkout")) {
     return NextResponse.next();
   }
 
@@ -82,32 +82,31 @@ export function middleware(request: NextRequest) {
 
   if (!variant) {
     // 2. Assign bucket deterministically based on persistent user ID or random seed
-    const userId = request.cookies.get('user_id')?.value || crypto.randomUUID();
+    const userId = request.cookies.get("user_id")?.value || crypto.randomUUID();
     const bucket = getBucketFromUserId(userId);
 
     // 50/50 Traffic Split Assignment
-    variant = bucket < 50 ? 'variant_a' : 'variant_b';
+    variant = bucket < 50 ? "variant_a" : "variant_b";
   }
 
   // 3. Rewrite request path silently at the Edge (No 302 Redirect latency)
-  const targetPath = variant === 'variant_b' ? VARIANT_B_PATH : VARIANT_A_PATH;
+  const targetPath = variant === "variant_b" ? VARIANT_B_PATH : VARIANT_A_PATH;
   url.pathname = targetPath;
 
   const response = NextResponse.rewrite(url);
 
   // 4. Persist variant assignment in an HttpOnly cookie for 30 days
   response.cookies.set(EXPERIMENT_COOKIE_NAME, variant, {
-    path: '/',
+    path: "/",
     maxAge: 60 * 60 * 24 * 30, // 30 Days
-    sameSite: 'lax',
+    sameSite: "lax",
   });
 
   // Inject telemetry header for analytics attribution
-  response.headers.set('X-Experiment-Variant', variant);
+  response.headers.set("X-Experiment-Variant", variant);
 
   return response;
 }
-
 ```
 
 ---
@@ -118,8 +117,8 @@ export function middleware(request: NextRequest) {
 
 A user must consistently see the **same variation** throughout their session lifecycle across page refreshes and device navigations.
 
-* **Persistent Identification:** Link variant assignments to authenticated `userId`s or persistent `HttpOnly` cookies.
-* **Hash-Based Split:** Use deterministic hashing (e.g., MurmurHash3) over `userId + experimentId` to guarantee that user assignments remain stable without needing database lookups on every request.
+- **Persistent Identification:** Link variant assignments to authenticated `userId`s or persistent `HttpOnly` cookies.
+- **Hash-Based Split:** Use deterministic hashing (e.g., MurmurHash3) over `userId + experimentId` to guarantee that user assignments remain stable without needing database lookups on every request.
 
 ### B. Telemetry & Analytics Attribution
 
@@ -130,8 +129,8 @@ Every telemetry event (clicks, form submissions, page views, purchases) dispatch
 export function trackEvent(eventName: string, payload: Record<string, any>) {
   // Read active experiment variants from cookies or global state
   const activeExperiments = {
-    checkout_v2: getCookie('exp_checkout_layout_v2') || 'control',
-    search_algorithm: getCookie('exp_search_v1') || 'control',
+    checkout_v2: getCookie("exp_checkout_layout_v2") || "control",
+    search_algorithm: getCookie("exp_search_v1") || "control",
   };
 
   // Attach experiment context automatically to all outgoing analytics events
@@ -141,16 +140,18 @@ export function trackEvent(eventName: string, payload: Record<string, any>) {
     timestamp: Date.now(),
   };
 
-  navigator.sendBeacon('/api/v1/telemetry', JSON.stringify({ eventName, enrichedPayload }));
+  navigator.sendBeacon(
+    "/api/v1/telemetry",
+    JSON.stringify({ eventName, enrichedPayload }),
+  );
 }
-
 ```
 
 ### C. Clean Cleanup & Technical Debt Prevention
 
 A/B testing introduces temporary conditional code paths ("experiment debt"). If left unmanaged, applications become cluttered with stale `if (variant === 'B')` conditionals.
 
-* **Feature Flag Cleanup Lifecycle:** Once a variant reaches statistical significance, instantly schedule a cleanup task to remove conditional logic and promote the winning variant to the default codebase.
+- **Feature Flag Cleanup Lifecycle:** Once a variant reaches statistical significance, instantly schedule a cleanup task to remove conditional logic and promote the winning variant to the default codebase.
 
 ---
 
@@ -181,7 +182,7 @@ This pattern uses a React Context Provider to resolve or generate a deterministi
 
 ### Step 1: Create the Experiment Context & Provider
 
-```tsx
+```js
 // src/context/ExperimentContext.tsx
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
@@ -246,7 +247,7 @@ export const useExperiment = () => useContext(ExperimentContext);
 
 ### Step 2: Build an Experiment Variant Wrapper Component
 
-```tsx
+```js
 // src/components/Experiment.tsx
 import React from 'react';
 import { useExperiment } from '../context/ExperimentContext';
@@ -275,14 +276,18 @@ export const CheckoutExperiment: React.FC<ExperimentProps> = ({
 
 ### Step 3: Use the Experiment in Feature Components
 
-```tsx
+```js
 // src/pages/CheckoutPage.tsx
-import React, { useEffect } from 'react';
-import { CheckoutExperiment } from '../components/Experiment';
-import { useExperiment } from '../context/ExperimentContext';
+import React, { useEffect } from "react";
+import { CheckoutExperiment } from "../components/Experiment";
+import { useExperiment } from "../context/ExperimentContext";
 
-const OldCheckoutButton = () => <button className="btn-secondary">Buy Now</button>;
-const NewCheckoutButton = () => <button className="btn-primary-large">⚡ Express Checkout</button>;
+const OldCheckoutButton = () => (
+  <button className="btn-secondary">Buy Now</button>
+);
+const NewCheckoutButton = () => (
+  <button className="btn-primary-large">⚡ Express Checkout</button>
+);
 
 export const CheckoutPage = () => {
   const { variant } = useExperiment();
@@ -290,19 +295,19 @@ export const CheckoutPage = () => {
   // Send telemetry tracking event on mount
   useEffect(() => {
     navigator.sendBeacon(
-      '/api/v1/telemetry',
+      "/api/v1/telemetry",
       JSON.stringify({
-        event: 'checkout_page_view',
-        experiment: 'checkout_v2',
+        event: "checkout_page_view",
+        experiment: "checkout_v2",
         variant: variant,
-      })
+      }),
     );
   }, [variant]);
 
   return (
     <div className="checkout-container">
       <h1>Complete Your Order</h1>
-      
+
       {/* Conditionally renders variation */}
       <CheckoutExperiment
         control={<OldCheckoutButton />}
@@ -311,7 +316,6 @@ export const CheckoutPage = () => {
     </div>
   );
 };
-
 ```
 
 ---
@@ -324,53 +328,52 @@ In Server-Side React, you perform variant bucketing in **Edge Middleware** and p
 
 ```typescript
 // middleware.ts
-import { NextResponse, type NextRequest } from 'next/server';
+import { NextResponse, type NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
   const response = NextResponse.next();
-  let variant = request.cookies.get('exp_checkout')?.value;
+  let variant = request.cookies.get("exp_checkout")?.value;
 
   if (!variant) {
     // 50/50 split assignment
-    variant = Math.random() < 0.5 ? 'control' : 'variant_b';
-    
-    response.cookies.set('exp_checkout', variant, {
-      path: '/',
+    variant = Math.random() < 0.5 ? "control" : "variant_b";
+
+    response.cookies.set("exp_checkout", variant, {
+      path: "/",
       maxAge: 60 * 60 * 24 * 30, // 30 Days
-      sameSite: 'lax',
+      sameSite: "lax",
     });
   }
 
   // Pass variant downstream to React Server Components
-  response.headers.set('x-checkout-variant', variant);
+  response.headers.set("x-checkout-variant", variant);
   return response;
 }
 
 export const config = {
-  matcher: '/checkout/:path*',
+  matcher: "/checkout/:path*",
 };
-
 ```
 
 ---
 
 ### Step 2: Consume Variant in React Server Components
 
-```tsx
+```js
 // app/checkout/page.tsx (Next.js Server Component)
-import { cookies, headers } from 'next/headers';
+import { cookies, headers } from "next/headers";
 
 export default async function CheckoutPage() {
   // Read variant directly on the server during HTML generation
   const headerList = await headers();
-  const variant = headerList.get('x-checkout-variant') || 'control';
+  const variant = headerList.get("x-checkout-variant") || "control";
 
   return (
     <main>
       <h1>Checkout</h1>
 
       {/* Render matching component with zero client-side layout shift */}
-      {variant === 'variant_b' ? (
+      {variant === "variant_b" ? (
         <ExpressCheckoutFormVariantB />
       ) : (
         <StandardCheckoutFormControl />
@@ -378,7 +381,6 @@ export default async function CheckoutPage() {
     </main>
   );
 }
-
 ```
 
 ---
@@ -389,20 +391,22 @@ In enterprise React applications, teams often use third-party feature flag platf
 
 ### Example using `@posthog/react`
 
-```tsx
+```js
 // src/components/FeatureButton.tsx
-import { useFeatureFlagEnabled, useFeatureFlagVariantKey } from 'posthog-js/react';
+import {
+  useFeatureFlagEnabled,
+  useFeatureFlagVariantKey,
+} from "posthog-js/react";
 
 export const FeatureButton = () => {
-  const variant = useFeatureFlagVariantKey('checkout-button-test');
+  const variant = useFeatureFlagVariantKey("checkout-button-test");
 
-  if (variant === 'variant-b') {
+  if (variant === "variant-b") {
     return <button className="btn-variant-b">Instant One-Click Buy</button>;
   }
 
   return <button className="btn-control">Add to Cart</button>;
 };
-
 ```
 
 ---

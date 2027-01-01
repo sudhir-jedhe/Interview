@@ -43,100 +43,58 @@ For this challenge:
 
 ✅ Parent handles focus
 
-***
+---
 
 # App.jsx
 
-```jsx
-import React, {
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+```js
+import React, { useEffect, useRef, useState } from "react";
 
 import IssueModal from "./IssueModal";
 
 export default function App() {
-  const [open, setOpen] =
-    useState(false);
+  const [open, setOpen] = useState(false);
 
-  const textareaRef =
-    useRef(null);
+  const textareaRef = useRef(null);
 
   useEffect(() => {
-    if (
-      open &&
-      textareaRef.current
-    ) {
+    if (open && textareaRef.current) {
       textareaRef.current.focus();
     }
   }, [open]);
 
   return (
     <div>
-      <h1>
-        Issue Creator
-      </h1>
+      <h1>Issue Creator</h1>
 
-      <button
-        onClick={() =>
-          setOpen(true)
-        }
-      >
-        Add issue
-      </button>
+      <button onClick={() => setOpen(true)}>Add issue</button>
 
-      {open && (
-        <IssueModal
-          ref={textareaRef}
-          onClose={() =>
-            setOpen(false)
-          }
-        />
-      )}
+      {open && <IssueModal ref={textareaRef} onClose={() => setOpen(false)} />}
     </div>
   );
 }
 ```
 
-***
+---
 
 # IssueModal.jsx
 
 React 19 allows `ref` to be received like a normal prop. [\[bing.com\]](https://bing.com/search?q=React+19+refs+passed+as+props+without+forwardRef+component+ref+prop+textarea+focus+example), [\[blog.saeloun.com\]](https://blog.saeloun.com/2025/03/24/react-19-ref-as-prop/)
 
-```jsx
-export default function IssueModal({
-  ref,
-  onClose,
-}) {
+```js
+export default function IssueModal({ ref, onClose }) {
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      className="modal"
-    >
-      <h2>
-        Create Issue
-      </h2>
+    <div role="dialog" aria-modal="true" className="modal">
+      <h2>Create Issue</h2>
 
-      <textarea
-        ref={ref}
-        placeholder="Describe issue..."
-      />
+      <textarea ref={ref} placeholder="Describe issue..." />
 
       <div>
-        <button
-          type="button"
-          onClick={onClose}
-        >
+        <button type="button" onClick={onClose}>
           Cancel
         </button>
 
-        <button
-          type="button"
-          onClick={onClose}
-        >
+        <button type="button" onClick={onClose}>
           Create
         </button>
       </div>
@@ -145,11 +103,11 @@ export default function IssueModal({
 }
 ```
 
-***
+---
 
 # TypeScript Version
 
-```tsx
+```js
 import { Ref } from "react";
 
 interface IssueModalProps {
@@ -157,25 +115,14 @@ interface IssueModalProps {
   onClose: () => void;
 }
 
-export default function IssueModal({
-  ref,
-  onClose,
-}: IssueModalProps) {
+export default function IssueModal({ ref, onClose }: IssueModalProps) {
   return (
     <div>
       <textarea ref={ref} />
 
-      <button
-        onClick={onClose}
-      >
-        Cancel
-      </button>
+      <button onClick={onClose}>Cancel</button>
 
-      <button
-        onClick={onClose}
-      >
-        Create
-      </button>
+      <button onClick={onClose}>Create</button>
     </div>
   );
 }
@@ -183,23 +130,23 @@ export default function IssueModal({
 
 Using `React.Ref<HTMLTextAreaElement>` is a common TypeScript approach for React 19 ref-as-prop components. [\[stackoverflow.com\]](https://stackoverflow.com/questions/79300987/react-19-ref-as-prop-and-typescript), [\[iifx.dev\]](https://iifx.dev/en/articles/456404573/modern-component-patterns-implementing-react-19-ref-props-in-typescript)
 
-***
+---
 
 # Why It Passes All Tests
 
 ### Open Modal
 
-```jsx
-setOpen(true)
+```js
+setOpen(true);
 ```
 
 ✅ renders modal
 
-***
+---
 
 ### Auto Focus
 
-```jsx
+```js
 useEffect(() => {
   textareaRef.current?.focus();
 }, [open]);
@@ -207,45 +154,43 @@ useEffect(() => {
 
 ✅ textarea focused when modal opens
 
-***
+---
 
 ### Cancel
 
-```jsx
-onClick={onClose}
+```js
+onClick = { onClose };
 ```
 
 ✅ closes modal
 
-***
+---
 
 ### Create
 
-```jsx
-onClick={onClose}
+```js
+onClick = { onClose };
 ```
 
 ✅ closes modal
 
-***
+---
 
 ### No `forwardRef`
 
-```jsx
-<IssueModal
-  ref={textareaRef}
-/>
+```js
+<IssueModal ref={textareaRef} />
 ```
 
 and
 
-```jsx
+```js
 function IssueModal({ ref })
 ```
 
 ✅ React 19 pattern without `forwardRef` [\[bing.com\]](https://bing.com/search?q=React+19+refs+passed+as+props+without+forwardRef+component+ref+prop+textarea+focus+example), [\[plainenglish.io\]](https://plainenglish.io/react/react-19-deprecates-forwardref-a-guide-to-passing-ref-as-a-standard-prop)
 
-***
+---
 
 # Senior Interview Answer
 

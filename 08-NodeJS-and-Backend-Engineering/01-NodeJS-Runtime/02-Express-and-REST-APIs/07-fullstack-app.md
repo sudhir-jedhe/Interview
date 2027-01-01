@@ -16,10 +16,10 @@ Here’s how you can build a **Full-Stack Product from Scratch** step-by-step, b
 2. **Create `server.js`:**
 
    ```javascript
-   const express = require('express');
-   const cors = require('cors');
-   const dotenv = require('dotenv');
-   const bodyParser = require('body-parser');
+   const express = require("express");
+   const cors = require("cors");
+   const dotenv = require("dotenv");
+   const bodyParser = require("body-parser");
 
    dotenv.config();
    const app = express();
@@ -41,7 +41,7 @@ Here’s how you can build a **Full-Stack Product from Scratch** step-by-step, b
    - Add:
 
      ```javascript
-     const helmet = require('helmet');
+     const helmet = require("helmet");
      app.use(helmet());
      ```
 
@@ -58,30 +58,34 @@ Here’s how you can build a **Full-Stack Product from Scratch** step-by-step, b
 2. Create authentication routes (`routes/auth.js`):
 
    ```javascript
-   const express = require('express');
-   const jwt = require('jsonwebtoken');
-   const bcrypt = require('bcryptjs');
+   const express = require("express");
+   const jwt = require("jsonwebtoken");
+   const bcrypt = require("bcryptjs");
 
    const router = express.Router();
 
    const users = []; // Replace with DB logic
 
-   router.post('/register', async (req, res) => {
+   router.post("/register", async (req, res) => {
      const { username, password } = req.body;
      const hashedPassword = await bcrypt.hash(password, 10);
      users.push({ username, password: hashedPassword });
-     res.status(201).json({ message: 'User registered' });
+     res.status(201).json({ message: "User registered" });
    });
 
-   router.post('/login', (req, res) => {
+   router.post("/login", (req, res) => {
      const { username, password } = req.body;
      const user = users.find((u) => u.username === username);
 
      if (!user || !bcrypt.compareSync(password, user.password)) {
-       return res.status(401).json({ message: 'Invalid credentials' });
+       return res.status(401).json({ message: "Invalid credentials" });
      }
 
-     const token = jwt.sign({ username: user.username }, process.env.JWT_SECRET, { expiresIn: '1h' });
+     const token = jwt.sign(
+       { username: user.username },
+       process.env.JWT_SECRET,
+       { expiresIn: "1h" },
+     );
      res.json({ token });
    });
 
@@ -91,10 +95,10 @@ Here’s how you can build a **Full-Stack Product from Scratch** step-by-step, b
 3. Protect routes with JWT middleware:
 
    ```javascript
-   const jwt = require('jsonwebtoken');
+   const jwt = require("jsonwebtoken");
 
    const authenticateToken = (req, res, next) => {
-     const token = req.headers['authorization'];
+     const token = req.headers["authorization"];
 
      if (!token) return res.sendStatus(401);
 
@@ -106,8 +110,8 @@ Here’s how you can build a **Full-Stack Product from Scratch** step-by-step, b
    };
 
    // Example:
-   app.get('/protected', authenticateToken, (req, res) => {
-     res.json({ message: 'This is protected data' });
+   app.get("/protected", authenticateToken, (req, res) => {
+     res.json({ message: "This is protected data" });
    });
    ```
 
@@ -133,28 +137,39 @@ Here’s how you can build a **Full-Stack Product from Scratch** step-by-step, b
 
 1. **Login Component (`components/Login.js`):**
 
-   ```jsx
-   import React, { useState } from 'react';
-   import axios from 'axios';
+   ```js
+   import React, { useState } from "react";
+   import axios from "axios";
 
    const Login = () => {
-     const [username, setUsername] = useState('');
-     const [password, setPassword] = useState('');
+     const [username, setUsername] = useState("");
+     const [password, setPassword] = useState("");
 
      const handleLogin = async () => {
        try {
-         const response = await axios.post('http://localhost:5000/login', { username, password });
-         localStorage.setItem('token', response.data.token);
-         alert('Login successful');
+         const response = await axios.post("http://localhost:5000/login", {
+           username,
+           password,
+         });
+         localStorage.setItem("token", response.data.token);
+         alert("Login successful");
        } catch (err) {
-         alert('Invalid credentials');
+         alert("Invalid credentials");
        }
      };
 
      return (
        <div>
-         <input type="text" placeholder="Username" onChange={(e) => setUsername(e.target.value)} />
-         <input type="password" placeholder="Password" onChange={(e) => setPassword(e.target.value)} />
+         <input
+           type="text"
+           placeholder="Username"
+           onChange={(e) => setUsername(e.target.value)}
+         />
+         <input
+           type="password"
+           placeholder="Password"
+           onChange={(e) => setPassword(e.target.value)}
+         />
          <button onClick={handleLogin}>Login</button>
        </div>
      );
@@ -166,11 +181,11 @@ Here’s how you can build a **Full-Stack Product from Scratch** step-by-step, b
 2. **Protected Route (`utils/PrivateRoute.js`)**:
 
    ```javascript
-   import React from 'react';
-   import { Navigate } from 'react-router-dom';
+   import React from "react";
+   import { Navigate } from "react-router-dom";
 
    const PrivateRoute = ({ children }) => {
-     const token = localStorage.getItem('token');
+     const token = localStorage.getItem("token");
      return token ? children : <Navigate to="/login" />;
    };
 
@@ -180,11 +195,11 @@ Here’s how you can build a **Full-Stack Product from Scratch** step-by-step, b
 3. **Frontend Navigation with React Router**:
 
    ```javascript
-   import React from 'react';
-   import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-   import Login from './components/Login';
-   import Home from './components/Home';
-   import PrivateRoute from './utils/PrivateRoute';
+   import React from "react";
+   import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+   import Login from "./components/Login";
+   import Home from "./components/Home";
+   import PrivateRoute from "./utils/PrivateRoute";
 
    const App = () => {
      return (
@@ -218,7 +233,7 @@ Here’s how you can build a **Full-Stack Product from Scratch** step-by-step, b
    ```
 
    ```javascript
-   const rateLimit = require('express-rate-limit');
+   const rateLimit = require("express-rate-limit");
 
    const limiter = rateLimit({
      windowMs: 15 * 60 * 1000, // 15 minutes

@@ -4,7 +4,7 @@
 
 **Approach:** Use `generateStaticParams` to pre-render only the 5 most recent posts at build time, and leave `dynamicParams` at its default `true` so any other slug renders on-demand on first request and is cached afterward (ISR-style, driven by `revalidate`). This gives fast, pre-built HTML for the traffic-heavy recent posts immediately at deploy time, while the long tail of old posts costs nothing at build time and still ends up cached and fast after their first (slightly slower) request.
 
-```tsx
+```js
 // app/blog/[slug]/page.tsx
 export const dynamicParams = true;
 
@@ -27,4 +27,4 @@ export default async function BlogPostPage({
 }
 ```
 
-A secondary consideration worth raising in an interview: if a post is edited after publishing, `revalidate: 3600` means both pre-rendered and on-demand-rendered paths pick up the change within an hour without a redeploy — the static/dynamic split only affects *when the first render happens*, not the ongoing caching/freshness story, which is governed uniformly by `revalidate`.
+A secondary consideration worth raising in an interview: if a post is edited after publishing, `revalidate: 3600` means both pre-rendered and on-demand-rendered paths pick up the change within an hour without a redeploy — the static/dynamic split only affects _when the first render happens_, not the ongoing caching/freshness story, which is governed uniformly by `revalidate`.

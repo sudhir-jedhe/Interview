@@ -2,10 +2,8 @@
 
 When table data loads asynchronously:
 
-```jsx
-<div aria-live="polite">
-  Loading employees...
-</div>
+```js
+<div aria-live="polite">Loading employees...</div>
 ```
 
 Screen readers announce:
@@ -14,5 +12,4 @@ Screen readers announce:
 Loading employees...
 ```
 
-***
-
+---

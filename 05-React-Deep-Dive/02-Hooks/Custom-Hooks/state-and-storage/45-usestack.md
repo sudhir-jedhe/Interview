@@ -7,7 +7,7 @@ Show how to implement a companion useStack (LIFO) React hook with push, pop, pee
 Because React state updates must be immutable and batched updates in React 18+ may defer state updater functions, keeping a lightweight `ref` mirror (`stackRef`) alongside `useState` ensures `pop()` and `peek()` always return the exact top item synchronously—even inside `<StrictMode>` or batched event handlers:
 
 ```javascript
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback } from "react";
 
 export function useStack(initialValue = []) {
   const [stack, setStack] = useState(() => [...initialValue]);
@@ -69,16 +69,15 @@ export function useStack(initialValue = []) {
     stack,
   };
 }
-
 ```
 
 ### Usage Example: Undo / Action History Stack
 
 `useStack` fits naturally into undo/redo managers, breadcrumb/navigation back-stacks, and modal layers where the most recently added item is always resolved first:
 
-```jsx
-import { useState } from 'react';
-import { useStack } from './useStack';
+```js
+import { useState } from "react";
+import { useStack } from "./useStack";
 
 function DrawingCanvasHistory() {
   const [shapes, setShapes] = useState([]);
@@ -103,15 +102,15 @@ function DrawingCanvasHistory() {
 
   return (
     <div>
-      <div style={{ display: 'flex', gap: 8 }}>
-        <button type="button" onClick={() => addShape('Circle')}>
+      <div style={{ display: "flex", gap: 8 }}>
+        <button type="button" onClick={() => addShape("Circle")}>
           + Add Circle
         </button>
-        <button type="button" onClick={() => addShape('Square')}>
+        <button type="button" onClick={() => addShape("Square")}>
           + Add Square
         </button>
         <button type="button" onClick={handleUndo} disabled={isEmpty}>
-          Undo ({top ?? 'Nothing'})
+          Undo ({top ?? "Nothing"})
         </button>
         <button type="button" onClick={handleClearAll} disabled={isEmpty}>
           Clear History
@@ -119,8 +118,8 @@ function DrawingCanvasHistory() {
       </div>
 
       <p>
-        <strong>Stack Depth:</strong> {size} | <strong>Top of Stack:</strong>{' '}
-        {top ?? 'Empty'}
+        <strong>Stack Depth:</strong> {size} | <strong>Top of Stack:</strong>{" "}
+        {top ?? "Empty"}
       </p>
 
       <ul>
@@ -133,13 +132,12 @@ function DrawingCanvasHistory() {
     </div>
   );
 }
-
 ```
 
 ### API Reference
 
 | Property / Method   | Type                | Description                                                                  |
-| ------------------- | ------------------- | ---------------------------------------------------------------------------- |
+| ------------------- | ------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | **`push(element)`** | `(item: T) => void` | Pushes `element` onto the top of the stack.                                  |
 | **`pop()`**         | `() => T            | undefined`                                                                   | Removes and returns the top element (`undefined` if empty).        |
 | **`peek()`**        | `() => T            | undefined`                                                                   | Reads the current top element via ref without causing a re-render. |
@@ -155,15 +153,15 @@ A classic undo/redo manager models state transitions using three pieces of state
 ### Implementation
 
 ```javascript
-import { useReducer, useCallback } from 'react';
+import { useReducer, useCallback } from "react";
 
 function historyReducer(state, action) {
   const { past, present, future } = state;
 
   switch (action.type) {
-    case 'SET': {
+    case "SET": {
       const nextPresent =
-        typeof action.newPresent === 'function'
+        typeof action.newPresent === "function"
           ? action.newPresent(present)
           : action.newPresent;
 
@@ -184,7 +182,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'UNDO': {
+    case "UNDO": {
       if (past.length === 0) return state;
 
       const previous = past[past.length - 1];
@@ -197,7 +195,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'REDO': {
+    case "REDO": {
       if (future.length === 0) return state;
 
       const next = future[0];
@@ -210,7 +208,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'RESET': {
+    case "RESET": {
       return {
         past: [],
         present: action.initialPresent,
@@ -218,7 +216,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'CLEAR_HISTORY': {
+    case "CLEAR_HISTORY": {
       if (past.length === 0 && future.length === 0) return state;
       return {
         past: [],
@@ -236,37 +234,37 @@ export function useHistory(initialPresent, { maxHistory = 50 } = {}) {
   const [state, dispatch] = useReducer(historyReducer, {
     past: [],
     present:
-      typeof initialPresent === 'function' ? initialPresent() : initialPresent,
+      typeof initialPresent === "function" ? initialPresent() : initialPresent,
     future: [],
   });
 
   const set = useCallback(
     (newPresent) => {
-      dispatch({ type: 'SET', newPresent, maxHistory });
+      dispatch({ type: "SET", newPresent, maxHistory });
     },
-    [maxHistory]
+    [maxHistory],
   );
 
   const undo = useCallback(() => {
-    dispatch({ type: 'UNDO' });
+    dispatch({ type: "UNDO" });
   }, []);
 
   const redo = useCallback(() => {
-    dispatch({ type: 'REDO' });
+    dispatch({ type: "REDO" });
   }, []);
 
   const reset = useCallback(
     (newInitial = initialPresent) => {
       const resolved =
-        typeof newInitial === 'function' ? newInitial() : newInitial;
-      dispatch({ type: 'RESET', initialPresent: resolved });
+        typeof newInitial === "function" ? newInitial() : newInitial;
+      dispatch({ type: "RESET", initialPresent: resolved });
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [],
   );
 
   const clearHistory = useCallback(() => {
-    dispatch({ type: 'CLEAR_HISTORY' });
+    dispatch({ type: "CLEAR_HISTORY" });
   }, []);
 
   return {
@@ -282,7 +280,6 @@ export function useHistory(initialPresent, { maxHistory = 50 } = {}) {
     future: state.future,
   };
 }
-
 ```
 
 ### How the Two Stacks Transition
@@ -301,9 +298,9 @@ export function useHistory(initialPresent, { maxHistory = 50 } = {}) {
 
 Because `set`, `undo`, and `redo` are backed by `dispatch`, their references remain permanently stable—making them safe to attach directly inside keyboard shortcut listeners (`Ctrl+Z` / `Cmd+Z` and `Ctrl+Y` / `Cmd+Shift+Z`):
 
-```jsx
-import { useEffect } from 'react';
-import { useHistory } from './useHistory';
+```js
+import { useEffect } from "react";
+import { useHistory } from "./useHistory";
 
 function NoteEditor() {
   const {
@@ -316,12 +313,12 @@ function NoteEditor() {
     canRedo,
     past,
     future,
-  } = useHistory('Initial draft...');
+  } = useHistory("Initial draft...");
 
   useEffect(() => {
     const handleKeyDown = (e) => {
       const isMod = e.metaKey || e.ctrlKey;
-      if (!isMod || e.key.toLowerCase() !== 'z') return;
+      if (!isMod || e.key.toLowerCase() !== "z") return;
 
       e.preventDefault();
       if (e.shiftKey) {
@@ -331,20 +328,20 @@ function NoteEditor() {
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [undo, redo]);
 
   return (
     <div>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
+      <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
         <button type="button" onClick={undo} disabled={!canUndo}>
           Undo ({past.length})
         </button>
         <button type="button" onClick={redo} disabled={!canRedo}>
           Redo ({future.length})
         </button>
-        <button type="button" onClick={() => reset('Initial draft...')}>
+        <button type="button" onClick={() => reset("Initial draft...")}>
           Reset
         </button>
       </div>
@@ -364,15 +361,14 @@ function NoteEditor() {
     </div>
   );
 }
-
 ```
 
 ### Key Architectural Advantages
 
-* **Atomic updates via `useReducer`:** Updating `past`, `present`, and `future` in a single reducer action prevents torn states where `past` updates without `present` or causes extra intermediate re-renders.
-* **Memory bounding (`maxHistory`):** Real-world editors can accumulate thousands of snapshots quickly; slicing `updatedPast` when it exceeds `maxHistory` caps memory usage automatically.
-* **Functional updater support:** Calling `set((prev) => ({ ...prev, count: prev.count + 1 }))` works identically to `React.useState`.
-* **Grouping rapid edits (debounced checkpoints):** For `<textarea>` inputs where every keystroke would otherwise create a separate undo step, pair `useHistory` with a local draft state or debounced `set` call so each pause in typing records one clean checkpoint.
+- **Atomic updates via `useReducer`:** Updating `past`, `present`, and `future` in a single reducer action prevents torn states where `past` updates without `present` or causes extra intermediate re-renders.
+- **Memory bounding (`maxHistory`):** Real-world editors can accumulate thousands of snapshots quickly; slicing `updatedPast` when it exceeds `maxHistory` caps memory usage automatically.
+- **Functional updater support:** Calling `set((prev) => ({ ...prev, count: prev.count + 1 }))` works identically to `React.useState`.
+- **Grouping rapid edits (debounced checkpoints):** For `<textarea>` inputs where every keystroke would otherwise create a separate undo step, pair `useHistory` with a local draft state or debounced `set` call so each pause in typing records one clean checkpoint.
 
 Extend useHistory with a jumpTo(index) method that lets users jump directly to any snapshot in the timeline.
 
@@ -381,15 +377,15 @@ You can add direct time-travel navigation (`jumpTo(index)`) by treating `[...pas
 ### Extended Implementation
 
 ```javascript
-import { useReducer, useCallback, useMemo } from 'react';
+import { useReducer, useCallback, useMemo } from "react";
 
 function historyReducer(state, action) {
   const { past, present, future } = state;
 
   switch (action.type) {
-    case 'SET': {
+    case "SET": {
       const nextPresent =
-        typeof action.newPresent === 'function'
+        typeof action.newPresent === "function"
           ? action.newPresent(present)
           : action.newPresent;
 
@@ -408,7 +404,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'UNDO': {
+    case "UNDO": {
       if (past.length === 0) return state;
 
       const previous = past[past.length - 1];
@@ -419,7 +415,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'REDO': {
+    case "REDO": {
       if (future.length === 0) return state;
 
       const [next, ...newFuture] = future;
@@ -430,7 +426,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'JUMP_TO': {
+    case "JUMP_TO": {
       const timeline = [...past, present, ...future];
       const { index } = action;
 
@@ -446,7 +442,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'RESET': {
+    case "RESET": {
       return {
         past: [],
         present: action.initialPresent,
@@ -454,7 +450,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'CLEAR_HISTORY': {
+    case "CLEAR_HISTORY": {
       if (past.length === 0 && future.length === 0) return state;
       return {
         past: [],
@@ -472,47 +468,47 @@ export function useHistory(initialPresent, { maxHistory = 50 } = {}) {
   const [state, dispatch] = useReducer(historyReducer, {
     past: [],
     present:
-      typeof initialPresent === 'function' ? initialPresent() : initialPresent,
+      typeof initialPresent === "function" ? initialPresent() : initialPresent,
     future: [],
   });
 
   const set = useCallback(
     (newPresent) => {
-      dispatch({ type: 'SET', newPresent, maxHistory });
+      dispatch({ type: "SET", newPresent, maxHistory });
     },
-    [maxHistory]
+    [maxHistory],
   );
 
   const undo = useCallback(() => {
-    dispatch({ type: 'UNDO' });
+    dispatch({ type: "UNDO" });
   }, []);
 
   const redo = useCallback(() => {
-    dispatch({ type: 'REDO' });
+    dispatch({ type: "REDO" });
   }, []);
 
   const jumpTo = useCallback((index) => {
-    dispatch({ type: 'JUMP_TO', index });
+    dispatch({ type: "JUMP_TO", index });
   }, []);
 
   const reset = useCallback(
     (newInitial = initialPresent) => {
       const resolved =
-        typeof newInitial === 'function' ? newInitial() : newInitial;
-      dispatch({ type: 'RESET', initialPresent: resolved });
+        typeof newInitial === "function" ? newInitial() : newInitial;
+      dispatch({ type: "RESET", initialPresent: resolved });
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [],
   );
 
   const clearHistory = useCallback(() => {
-    dispatch({ type: 'CLEAR_HISTORY' });
+    dispatch({ type: "CLEAR_HISTORY" });
   }, []);
 
   // Unified timeline and active cursor index for sliders or snapshot lists
   const timeline = useMemo(
     () => [...state.past, state.present, ...state.future],
-    [state.past, state.present, state.future]
+    [state.past, state.present, state.future],
   );
 
   return {
@@ -531,7 +527,6 @@ export function useHistory(initialPresent, { maxHistory = 50 } = {}) {
     future: state.future,
   };
 }
-
 ```
 
 ### How `jumpTo(index)` Partitions the Timeline
@@ -549,10 +544,10 @@ Suppose your timeline contains `['v1', 'v2', 'v3', 'v4']` and `'v3'` is currentl
 
 Exposing `timeline`, `currentIndex`, and `jumpTo` lets you render both an `<input type="range">` time-travel scrubber and a clickable revision history list:
 
-```jsx
-import { useHistory } from './useHistory';
+```js
+import { useHistory } from "./useHistory";
 
-const COLOR_SWATCHES = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];
+const COLOR_SWATCHES = ["#ef4444", "#3b82f6", "#10b981", "#f59e0b", "#8b5cf6"];
 
 function ColorTimeTraveler() {
   const {
@@ -565,12 +560,12 @@ function ColorTimeTraveler() {
     canRedo,
     currentIndex,
     timeline,
-  } = useHistory('#3b82f6');
+  } = useHistory("#3b82f6");
 
   return (
     <div>
       {/* Color selector */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+      <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
         {COLOR_SWATCHES.map((swatch) => (
           <button
             key={swatch}
@@ -580,7 +575,7 @@ function ColorTimeTraveler() {
               backgroundColor: swatch,
               width: 32,
               height: 32,
-              border: color === swatch ? '3px solid #111' : '1px solid #ccc',
+              border: color === swatch ? "3px solid #111" : "1px solid #ccc",
             }}
             aria-label={`Select ${swatch}`}
           />
@@ -588,7 +583,7 @@ function ColorTimeTraveler() {
       </div>
 
       {/* Undo / Redo + Range Scrubber */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <button type="button" onClick={undo} disabled={!canUndo}>
           Undo
         </button>
@@ -616,12 +611,12 @@ function ColorTimeTraveler() {
               type="button"
               onClick={() => jumpTo(index)}
               style={{
-                fontWeight: index === currentIndex ? 'bold' : 'normal',
-                textDecoration: index > currentIndex ? 'line-through' : 'none',
+                fontWeight: index === currentIndex ? "bold" : "normal",
+                textDecoration: index > currentIndex ? "line-through" : "none",
               }}
             >
               Snapshot #{index + 1}: {snapshotColor}
-              {index === currentIndex ? ' (Current)' : ''}
+              {index === currentIndex ? " (Current)" : ""}
             </button>
           </li>
         ))}
@@ -629,14 +624,13 @@ function ColorTimeTraveler() {
     </div>
   );
 }
-
 ```
 
 ### Key Details
 
-* **Zero data loss when scrubbing:** Unlike `set()`, calling `jumpTo(index)` moves snapshots between `past` and `future` without discarding the redo branch—so users can freely scrub backward and forward across the entire timeline until they make a new edit.
-* **No-op guard:** If `index === past.length` (the snapshot is already `present`) or `index` is out of bounds (`< 0` or `>= timeline.length`), the reducer returns `state` unchanged so React skips re-rendering.
-* **Derived `currentIndex`:** Because `past` holds all snapshots strictly prior to `present`, `past.length` is always the exact 0-based index of `present` within `timeline`.
+- **Zero data loss when scrubbing:** Unlike `set()`, calling `jumpTo(index)` moves snapshots between `past` and `future` without discarding the redo branch—so users can freely scrub backward and forward across the entire timeline until they make a new edit.
+- **No-op guard:** If `index === past.length` (the snapshot is already `present`) or `index` is out of bounds (`< 0` or `>= timeline.length`), the reducer returns `state` unchanged so React skips re-rendering.
+- **Derived `currentIndex`:** Because `past` holds all snapshots strictly prior to `present`, `past.length` is always the exact 0-based index of `present` within `timeline`.
 
 Extend useHistory so each snapshot stores metadata such as an action label and timestamp alongside the state value.
 
@@ -645,9 +639,9 @@ To store rich metadata (such as an action `label`, `timestamp`, and a unique `id
 ### Extended Implementation
 
 ```javascript
-import { useReducer, useCallback, useMemo } from 'react';
+import { useReducer, useCallback, useMemo } from "react";
 
-function createSnapshot(value, label = 'Update') {
+function createSnapshot(value, label = "Update") {
   return {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     value,
@@ -660,9 +654,9 @@ function historyReducer(state, action) {
   const { past, present, future } = state;
 
   switch (action.type) {
-    case 'SET': {
+    case "SET": {
       const nextValue =
-        typeof action.newPresent === 'function'
+        typeof action.newPresent === "function"
           ? action.newPresent(present.value)
           : action.newPresent;
 
@@ -683,7 +677,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'UNDO': {
+    case "UNDO": {
       if (past.length === 0) return state;
 
       const previous = past[past.length - 1];
@@ -694,7 +688,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'REDO': {
+    case "REDO": {
       if (future.length === 0) return state;
 
       const [next, ...newFuture] = future;
@@ -705,7 +699,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'JUMP_TO': {
+    case "JUMP_TO": {
       const timeline = [...past, present, ...future];
       const { index } = action;
 
@@ -720,7 +714,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'RESET': {
+    case "RESET": {
       return {
         past: [],
         present: createSnapshot(action.initialPresent, action.label),
@@ -728,7 +722,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'CLEAR_HISTORY': {
+    case "CLEAR_HISTORY": {
       if (past.length === 0 && future.length === 0) return state;
       return {
         past: [],
@@ -744,11 +738,11 @@ function historyReducer(state, action) {
 
 export function useHistory(
   initialPresent,
-  { maxHistory = 50, initialLabel = 'Initial state' } = {}
+  { maxHistory = 50, initialLabel = "Initial state" } = {},
 ) {
   const [state, dispatch] = useReducer(historyReducer, null, () => {
     const resolved =
-      typeof initialPresent === 'function' ? initialPresent() : initialPresent;
+      typeof initialPresent === "function" ? initialPresent() : initialPresent;
     return {
       past: [],
       present: createSnapshot(resolved, initialLabel),
@@ -758,41 +752,41 @@ export function useHistory(
 
   // Accepts an optional second `label` argument: set(nextState, 'Changed font size')
   const set = useCallback(
-    (newPresent, label = 'Update') => {
-      dispatch({ type: 'SET', newPresent, label, maxHistory });
+    (newPresent, label = "Update") => {
+      dispatch({ type: "SET", newPresent, label, maxHistory });
     },
-    [maxHistory]
+    [maxHistory],
   );
 
   const undo = useCallback(() => {
-    dispatch({ type: 'UNDO' });
+    dispatch({ type: "UNDO" });
   }, []);
 
   const redo = useCallback(() => {
-    dispatch({ type: 'REDO' });
+    dispatch({ type: "REDO" });
   }, []);
 
   const jumpTo = useCallback((index) => {
-    dispatch({ type: 'JUMP_TO', index });
+    dispatch({ type: "JUMP_TO", index });
   }, []);
 
   const reset = useCallback(
     (newInitial = initialPresent, label = initialLabel) => {
       const resolved =
-        typeof newInitial === 'function' ? newInitial() : newInitial;
-      dispatch({ type: 'RESET', initialPresent: resolved, label });
+        typeof newInitial === "function" ? newInitial() : newInitial;
+      dispatch({ type: "RESET", initialPresent: resolved, label });
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [],
   );
 
   const clearHistory = useCallback(() => {
-    dispatch({ type: 'CLEAR_HISTORY' });
+    dispatch({ type: "CLEAR_HISTORY" });
   }, []);
 
   const timeline = useMemo(
     () => [...state.past, state.present, ...state.future],
-    [state.past, state.present, state.future]
+    [state.past, state.present, state.future],
   );
 
   return {
@@ -814,15 +808,14 @@ export function useHistory(
     future: state.future,
   };
 }
-
 ```
 
 ### Usage Example: Document Style Audit Log
 
 Passing a human-readable label as the second argument to `set(nextState, label)` turns `timeline` into an interactive audit log (similar to Photoshop's History panel or Figma's version history):
 
-```jsx
-import { useHistory } from './useHistory';
+```js
+import { useHistory } from "./useHistory";
 
 function CardStyleEditor() {
   const {
@@ -837,32 +830,32 @@ function CardStyleEditor() {
     currentIndex,
     timeline,
   } = useHistory(
-    { background: '#ffffff', padding: 16, rounded: false },
-    { initialLabel: 'Created card' }
+    { background: "#ffffff", padding: 16, rounded: false },
+    { initialLabel: "Created card" },
   );
 
   const toggleRounded = () =>
     set(
       (prev) => ({ ...prev, rounded: !prev.rounded }),
-      style.rounded ? 'Removed border radius' : 'Enabled rounded corners'
+      style.rounded ? "Removed border radius" : "Enabled rounded corners",
     );
 
   const increasePadding = () =>
     set(
       (prev) => ({ ...prev, padding: prev.padding + 8 }),
-      `Increased padding to ${style.padding + 8}px`
+      `Increased padding to ${style.padding + 8}px`,
     );
 
   const setDarkTheme = () =>
     set(
-      (prev) => ({ ...prev, background: '#1e293b' }),
-      'Applied dark background'
+      (prev) => ({ ...prev, background: "#1e293b" }),
+      "Applied dark background",
     );
 
   return (
-    <div style={{ display: 'flex', gap: 24 }}>
+    <div style={{ display: "flex", gap: 24 }}>
       <div>
-        <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+        <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
           <button type="button" onClick={toggleRounded}>
             Toggle Rounded
           </button>
@@ -883,10 +876,10 @@ function CardStyleEditor() {
         <div
           style={{
             backgroundColor: style.background,
-            color: style.background === '#ffffff' ? '#111' : '#f8fafc',
+            color: style.background === "#ffffff" ? "#111" : "#f8fafc",
             padding: style.padding,
             borderRadius: style.rounded ? 12 : 0,
-            border: '1px solid #cbd5e1',
+            border: "1px solid #cbd5e1",
           }}
         >
           Current action: <strong>{presentSnapshot.label}</strong>
@@ -896,18 +889,18 @@ function CardStyleEditor() {
       {/* Audit Log / History Panel */}
       <div>
         <h4>History ({timeline.length})</h4>
-        <ul style={{ listStyle: 'none', padding: 0 }}>
+        <ul style={{ listStyle: "none", padding: 0 }}>
           {timeline.map((snapshot, index) => (
             <li key={snapshot.id} style={{ marginBottom: 6 }}>
               <button
                 type="button"
                 onClick={() => jumpTo(index)}
                 style={{
-                  fontWeight: index === currentIndex ? 'bold' : 'normal',
+                  fontWeight: index === currentIndex ? "bold" : "normal",
                   opacity: index > currentIndex ? 0.55 : 1,
                 }}
               >
-                {snapshot.label}{' '}
+                {snapshot.label}{" "}
                 <small>
                   ({new Date(snapshot.timestamp).toLocaleTimeString()})
                 </small>
@@ -919,14 +912,13 @@ function CardStyleEditor() {
     </div>
   );
 }
-
 ```
 
 ### Key Design Choices
 
-* **Lazy reducer initializer (`useReducer(reducer, null, init)`):** Passing the initializer function as the third argument ensures `createSnapshot` runs only once on mount rather than creating unused snapshot objects on every re-render.
-* **Stable `id` per snapshot:** Generating a unique `snapshot.id` provides a reliable React `key` when rendering the timeline list—preventing reconciliation bugs when two different steps happen to hold identical values (such as toggling a boolean on and back off).
-* **Ergonomic defaults:** Calling `set(nextValue)` without a second argument automatically falls back to `'Update'`, preserving full backward compatibility with callers that do not need custom labels.
+- **Lazy reducer initializer (`useReducer(reducer, null, init)`):** Passing the initializer function as the third argument ensures `createSnapshot` runs only once on mount rather than creating unused snapshot objects on every re-render.
+- **Stable `id` per snapshot:** Generating a unique `snapshot.id` provides a reliable React `key` when rendering the timeline list—preventing reconciliation bugs when two different steps happen to hold identical values (such as toggling a boolean on and back off).
+- **Ergonomic defaults:** Calling `set(nextValue)` without a second argument automatically falls back to `'Update'`, preserving full backward compatibility with callers that do not need custom labels.
 
 Extend useHistory so consecutive updates with the same label within a short time window merge into a single snapshot instead of flooding the history stack.
 
@@ -935,9 +927,9 @@ You can implement **snapshot coalescing** (also called action merging) directly 
 ### Extended Implementation
 
 ```javascript
-import { useReducer, useCallback, useMemo } from 'react';
+import { useReducer, useCallback, useMemo } from "react";
 
-function createSnapshot(value, label = 'Update', timestamp = Date.now()) {
+function createSnapshot(value, label = "Update", timestamp = Date.now()) {
   return {
     id: `${timestamp}-${Math.random().toString(36).slice(2, 7)}`,
     value,
@@ -950,9 +942,9 @@ function historyReducer(state, action) {
   const { past, present, future } = state;
 
   switch (action.type) {
-    case 'SET': {
+    case "SET": {
       const nextValue =
-        typeof action.newPresent === 'function'
+        typeof action.newPresent === "function"
           ? action.newPresent(present.value)
           : action.newPresent;
 
@@ -998,7 +990,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'UNDO': {
+    case "UNDO": {
       if (past.length === 0) return state;
 
       const previous = past[past.length - 1];
@@ -1009,7 +1001,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'REDO': {
+    case "REDO": {
       if (future.length === 0) return state;
 
       const [next, ...newFuture] = future;
@@ -1020,7 +1012,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'JUMP_TO': {
+    case "JUMP_TO": {
       const timeline = [...past, present, ...future];
       const { index } = action;
 
@@ -1035,7 +1027,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'RESET': {
+    case "RESET": {
       return {
         past: [],
         present: createSnapshot(action.initialPresent, action.label),
@@ -1043,7 +1035,7 @@ function historyReducer(state, action) {
       };
     }
 
-    case 'CLEAR_HISTORY': {
+    case "CLEAR_HISTORY": {
       if (past.length === 0 && future.length === 0) return state;
       return {
         past: [],
@@ -1061,13 +1053,13 @@ export function useHistory(
   initialPresent,
   {
     maxHistory = 50,
-    initialLabel = 'Initial state',
+    initialLabel = "Initial state",
     mergeWindowMs = 1000,
-  } = {}
+  } = {},
 ) {
   const [state, dispatch] = useReducer(historyReducer, null, () => {
     const resolved =
-      typeof initialPresent === 'function' ? initialPresent() : initialPresent;
+      typeof initialPresent === "function" ? initialPresent() : initialPresent;
     return {
       past: [],
       present: createSnapshot(resolved, initialLabel),
@@ -1077,9 +1069,9 @@ export function useHistory(
 
   // `options` allows per-call overrides like { merge: false, mergeWindowMs: 500 }
   const set = useCallback(
-    (newPresent, label = 'Update', options = {}) => {
+    (newPresent, label = "Update", options = {}) => {
       dispatch({
-        type: 'SET',
+        type: "SET",
         newPresent,
         label,
         maxHistory,
@@ -1087,38 +1079,38 @@ export function useHistory(
         merge: options.merge,
       });
     },
-    [maxHistory, mergeWindowMs]
+    [maxHistory, mergeWindowMs],
   );
 
   const undo = useCallback(() => {
-    dispatch({ type: 'UNDO' });
+    dispatch({ type: "UNDO" });
   }, []);
 
   const redo = useCallback(() => {
-    dispatch({ type: 'REDO' });
+    dispatch({ type: "REDO" });
   }, []);
 
   const jumpTo = useCallback((index) => {
-    dispatch({ type: 'JUMP_TO', index });
+    dispatch({ type: "JUMP_TO", index });
   }, []);
 
   const reset = useCallback(
     (newInitial = initialPresent, label = initialLabel) => {
       const resolved =
-        typeof newInitial === 'function' ? newInitial() : newInitial;
-      dispatch({ type: 'RESET', initialPresent: resolved, label });
+        typeof newInitial === "function" ? newInitial() : newInitial;
+      dispatch({ type: "RESET", initialPresent: resolved, label });
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [],
   );
 
   const clearHistory = useCallback(() => {
-    dispatch({ type: 'CLEAR_HISTORY' });
+    dispatch({ type: "CLEAR_HISTORY" });
   }, []);
 
   const timeline = useMemo(
     () => [...state.past, state.present, ...state.future],
-    [state.past, state.present, state.future]
+    [state.past, state.present, state.future],
   );
 
   return {
@@ -1138,15 +1130,14 @@ export function useHistory(
     future: state.future,
   };
 }
-
 ```
 
 ### Usage Example: Rapid Slider Dragging & Typing
 
 Coalescing prevents continuous interactions—like dragging a range slider, nudging an element with arrow keys, or typing a sentence—from creating dozens of noisy snapshots while immediately starting a new snapshot whenever the user switches actions or pauses longer than `mergeWindowMs`:
 
-```jsx
-import { useHistory } from './useHistory';
+```js
+import { useHistory } from "./useHistory";
 
 function TypographyInspector() {
   const {
@@ -1160,13 +1151,20 @@ function TypographyInspector() {
     currentIndex,
     timeline,
   } = useHistory(
-    { text: 'Hello World', fontSize: 24 },
-    { initialLabel: 'Initial typography', mergeWindowMs: 800 }
+    { text: "Hello World", fontSize: 24 },
+    { initialLabel: "Initial typography", mergeWindowMs: 800 },
   );
 
   return (
     <div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 360 }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 10,
+          maxWidth: 360,
+        }}
+      >
         {/* Rapid keystrokes within 800ms merge under 'Edit text' */}
         <label>
           Text:
@@ -1174,7 +1172,7 @@ function TypographyInspector() {
             type="text"
             value={config.text}
             onChange={(e) =>
-              set((prev) => ({ ...prev, text: e.target.value }), 'Edit text')
+              set((prev) => ({ ...prev, text: e.target.value }), "Edit text")
             }
           />
         </label>
@@ -1190,7 +1188,7 @@ function TypographyInspector() {
             onChange={(e) =>
               set(
                 (prev) => ({ ...prev, fontSize: Number(e.target.value) }),
-                'Resize font'
+                "Resize font",
               )
             }
           />
@@ -1200,18 +1198,16 @@ function TypographyInspector() {
         <button
           type="button"
           onClick={() =>
-            set(
-              { text: 'Hello World', fontSize: 24 },
-              'Reset defaults',
-              { merge: false }
-            )
+            set({ text: "Hello World", fontSize: 24 }, "Reset defaults", {
+              merge: false,
+            })
           }
         >
           Apply Defaults (Always New Step)
         </button>
       </div>
 
-      <div style={{ marginTop: 12, display: 'flex', gap: 8 }}>
+      <div style={{ marginTop: 12, display: "flex", gap: 8 }}>
         <button type="button" onClick={undo} disabled={!canUndo}>
           Undo
         </button>
@@ -1229,7 +1225,7 @@ function TypographyInspector() {
             <button
               type="button"
               onClick={() => jumpTo(idx)}
-              style={{ fontWeight: idx === currentIndex ? 'bold' : 'normal' }}
+              style={{ fontWeight: idx === currentIndex ? "bold" : "normal" }}
             >
               {snap.label} — "{snap.value.text}" ({snap.value.fontSize}px)
             </button>
@@ -1239,12 +1235,11 @@ function TypographyInspector() {
     </div>
   );
 }
-
 ```
 
 ### Critical Edge Cases Handled
 
-* **Protecting the initial state (`past.length > 0`):** Even if the user starts typing within milliseconds of component mount with a matching label, `past.length > 0` prevents coalescing into the root snapshot—ensuring the user can always undo all the way back to the clean initial state.
-* **Sliding merge window (`timestamp: now`):** Updating `present.timestamp = now` on each merged step keeps the window open as long as the user continues typing or dragging without pausing longer than `mergeWindowMs`. Once they pause or trigger a different label (e.g., switching from `'Edit text'` to `'Resize font'`), the next edit commits a fresh snapshot.
-* **Preserving snapshot `id`:** Keeping `...present` (including its original `id`) prevents React list keys in your history panel from remounting on every keystroke during an active merge.
-* **Per-call opt-out (`{ merge: false }`):** Discrete button clicks that might repeat the same label (such as `'Duplicate layer'` or `'Insert row'`) can pass `{ merge: false }` so rapid double-clicks still record two separate undoable actions.
+- **Protecting the initial state (`past.length > 0`):** Even if the user starts typing within milliseconds of component mount with a matching label, `past.length > 0` prevents coalescing into the root snapshot—ensuring the user can always undo all the way back to the clean initial state.
+- **Sliding merge window (`timestamp: now`):** Updating `present.timestamp = now` on each merged step keeps the window open as long as the user continues typing or dragging without pausing longer than `mergeWindowMs`. Once they pause or trigger a different label (e.g., switching from `'Edit text'` to `'Resize font'`), the next edit commits a fresh snapshot.
+- **Preserving snapshot `id`:** Keeping `...present` (including its original `id`) prevents React list keys in your history panel from remounting on every keystroke during an active merge.
+- **Per-call opt-out (`{ merge: false }`):** Discrete button clicks that might repeat the same label (such as `'Duplicate layer'` or `'Insert row'`) can pass `{ merge: false }` so rapid double-clicks still record two separate undoable actions.

@@ -10,7 +10,7 @@ Instead of passing content through standard props like `title="Hello"`, you nest
 
 ### Example: A Reusable Card Component
 
-```tsx
+```js
 import React from 'react';
 
 // Define props with React.ReactNode for TypeScript
@@ -38,10 +38,10 @@ export function Card({ children }: CardProps) {
 
 ### How to Consume It
 
-```tsx
+```js
 export function App() {
   return (
-    <div style={{ display: 'flex', gap: '16px' }}>
+    <div style={{ display: "flex", gap: "16px" }}>
       {/* Card 1: Text and Button */}
       <Card>
         <h2>User Profile</h2>
@@ -57,7 +57,6 @@ export function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -68,7 +67,7 @@ export function App() {
 
 ### Example: Toggle Component
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 interface ToggleProps {
@@ -88,20 +87,19 @@ export function Toggle({ children }: ToggleProps) {
 
 ### Usage
 
-```tsx
+```js
 export function App() {
   return (
     <Toggle>
       {(on, toggle) => (
         <div>
-          <button onClick={toggle}>{on ? 'Disable' : 'Enable'}</button>
-          <p>The switch is currently {on ? 'ON' : 'OFF'}.</p>
+          <button onClick={toggle}>{on ? "Disable" : "Enable"}</button>
+          <p>The switch is currently {on ? "ON" : "OFF"}.</p>
         </div>
       )}
     </Toggle>
   );
 }
-
 ```
 
 ---
@@ -110,11 +108,11 @@ export function App() {
 
 If a component needs to iterate over, count, or modify its children, React provides the **`React.Children`** helper utilities:
 
-* **`React.Children.map(children, fn)`:** Safely maps over `children` even if it's a single element or `null`.
-* **`React.Children.count(children)`:** Returns the total number of child nodes.
-* **`React.Children.toArray(children)`:** Converts `children` into a standard flat JavaScript array with assigned keys.
+- **`React.Children.map(children, fn)`:** Safely maps over `children` even if it's a single element or `null`.
+- **`React.Children.count(children)`:** Returns the total number of child nodes.
+- **`React.Children.toArray(children)`:** Converts `children` into a standard flat JavaScript array with assigned keys.
 
-```tsx
+```js
 import React from 'react';
 
 export function ListWithSeparators({ children }: { children: React.ReactNode }) {
@@ -155,7 +153,7 @@ This pattern is widely used in complex layouts (dashboards, admin panels, modal 
 
 In TypeScript, define slot props using **`React.ReactNode`**. You can mark slots as optional (`?`) if certain areas like sidebars or footers are conditional.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 // 1. Define Slot Props Interface
@@ -234,25 +232,37 @@ export function DashboardLayout({
 
 When consuming the component, instantiate each panel directly in the parent scope and pass it to its designated slot.
 
-```tsx
-import React from 'react';
-import { DashboardLayout } from './DashboardLayout';
+```js
+import React from "react";
+import { DashboardLayout } from "./DashboardLayout";
 
 export function AdminPage() {
   return (
     <DashboardLayout
       headerSlot={
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
           <h2>Admin Portal</h2>
           <span>Welcome, Sudhir</span>
         </div>
       }
       sidebarSlot={
         <nav>
-          <ul style={{ listStyle: 'none', padding: 0 }}>
-            <li><a href="#analytics">Analytics</a></li>
-            <li><a href="#users">User Management</a></li>
-            <li><a href="#settings">Settings</a></li>
+          <ul style={{ listStyle: "none", padding: 0 }}>
+            <li>
+              <a href="#analytics">Analytics</a>
+            </li>
+            <li>
+              <a href="#users">User Management</a>
+            </li>
+            <li>
+              <a href="#settings">Settings</a>
+            </li>
           </ul>
         </nav>
       }
@@ -266,7 +276,6 @@ export function AdminPage() {
     />
   );
 }
-
 ```
 
 ---
@@ -275,7 +284,7 @@ export function AdminPage() {
 
 For components like Modals, Cards, or Accordions where standard JSX nesting feels cleaner than prop attributes, you can use **Compound Components** as named sub-slots.
 
-```tsx
+```js
 import React from 'react';
 
 // Sub-components used as named markers
@@ -324,7 +333,7 @@ Modal.Footer = ModalFooter;
 
 ### Consuming Compound Slot Component
 
-```tsx
+```js
 export function ModalExample() {
   return (
     <Modal isOpen={true} onClose={() => {}}>
@@ -335,14 +344,21 @@ export function ModalExample() {
         <p>Are you sure you want to proceed? This action cannot be undone.</p>
       </Modal.Body>
       <Modal.Footer>
-        <button style={{ backgroundColor: '#dc2626', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '4px' }}>
+        <button
+          style={{
+            backgroundColor: "#dc2626",
+            color: "#fff",
+            border: "none",
+            padding: "8px 16px",
+            borderRadius: "4px",
+          }}
+        >
           Confirm Delete
         </button>
       </Modal.Footer>
     </Modal>
   );
 }
-
 ```
 
 ---

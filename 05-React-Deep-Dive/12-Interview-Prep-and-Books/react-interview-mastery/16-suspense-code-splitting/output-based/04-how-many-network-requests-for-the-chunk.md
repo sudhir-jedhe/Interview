@@ -1,6 +1,6 @@
 # How Many Network Requests for the Chunk Happen Here?
 
-```jsx
+```js
 const Modal = React.lazy(() => import("./Modal"));
 
 function App() {

@@ -57,7 +57,7 @@ While you can write custom Node.js SSR logic using `react-dom/server`, the stand
 - **Next.js (App Router):** Uses hybrid rendering combining React Server Components (RSC) and Streaming SSR by default.
 - **Remix / React Router v7:** Focuses on standard Web Fetch APIs, progressive enhancement, and server-side data loaders.
 
-In traditional SSR, the server had an **all-or-nothing** bottleneck: it couldn't send *any* HTML to the browser until **all data** was fetched on the server, and the client couldn't hydrate *any* part of the UI until **all JavaScript** was downloaded.
+In traditional SSR, the server had an **all-or-nothing** bottleneck: it couldn't send _any_ HTML to the browser until **all data** was fetched on the server, and the client couldn't hydrate _any_ part of the UI until **all JavaScript** was downloaded.
 
 React 18 fixes this with **Streaming SSR + Suspense**, using Node.js/Web streams (`renderToPipeableStream`) to send HTML incrementally as data resolves.
 
@@ -67,7 +67,7 @@ React 18 fixes this with **Streaming SSR + Suspense**, using Node.js/Web streams
 
 Instead of blocking the entire page for a slow data call (e.g., a comments section or product reviews), you wrap the slow component in a `<Suspense>` boundary.
 
-```tsx
+```js
 import { Suspense } from "react";
 
 export default function ProductPage() {
@@ -181,11 +181,11 @@ While both frameworks perform Server-Side Rendering (SSR), they operate under tw
 
 Next.js shifts the server/client decision down to the **individual component level** using React Server Components.
 
-- **Server by Default:** Every file in the `app/` directory is a Server Component unless explicitly declared otherwise. Server components run *only* on the server and send zero JavaScript down to the client.
+- **Server by Default:** Every file in the `app/` directory is a Server Component unless explicitly declared otherwise. Server components run _only_ on the server and send zero JavaScript down to the client.
 - **Selective Interactivity:** You mark interactive components with the `"use client"` directive.
 - **Data Fetching:** Components fetch their own data directly inside the async component using native `async/await` and direct database/fetch calls.
 
-```tsx
+```js
 // Next.js: Component fetches its own data directly on the server
 export default async function ProductPage({
   params,
@@ -211,7 +211,7 @@ Remix uses traditional React components that render on the server during SSR and
 - **Route-Level Data Loading:** Data is fetched outside the UI component using a dedicated `loader` function that executes strictly on the server.
 - **Unified Component Tree:** The UI component receives the loader data via a hook (`useLoaderData()`). All UI component code is shipped to the client JS bundle.
 
-```tsx
+```js
 // Remix: Route Loader handles data; Component handles UI
 export async function loader({ params }: LoaderFunctionArgs) {
   const product = await db.products.findUnique({ where: { id: params.id } });

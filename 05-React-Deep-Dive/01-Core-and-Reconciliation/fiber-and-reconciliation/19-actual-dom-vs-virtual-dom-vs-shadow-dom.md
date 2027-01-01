@@ -419,14 +419,14 @@ Because it is just a plain JavaScript object living in memory, updating the Virt
 
 When you build an app in React, you never interact with the real DOM directly. Instead, you change your data (called "state" in React), and React handles the rest through a three-step process:
 
-1. **The Update:** When data in your app changes (like clicking a button to add a new task), React creates an entirely new Virtual DOM tree representing what the screen *should* look like now.
+1. **The Update:** When data in your app changes (like clicking a button to add a new task), React creates an entirely new Virtual DOM tree representing what the screen _should_ look like now.
 2. **The "Diffing" Phase:** React compares this new Virtual DOM against a snapshot of the previous Virtual DOM. It uses a highly optimized algorithm to calculate the exact differences (the "diffs") between the two blueprints.
 3. **Reconciliation:** Once React knows exactly what changed—and only what changed—it reaches out to the real DOM and applies those specific updates in one efficient, grouped batch.
 
 ## Why this fundamentally changes development
 
 - **Efficiency through Batching:** If a data change requires updating ten different elements across the screen, React figures it out in the Virtual DOM first, then updates the real DOM in a single optimized pass.
-- **Declarative UI:** You no longer write code saying *how* to update the UI (e.g., "find this element, create a child, append it"). You just declare *what* the UI should look like based on your current data. If `tasks` has 5 items, React ensures 5 items are on screen.
+- **Declarative UI:** You no longer write code saying _how_ to update the UI (e.g., "find this element, create a child, append it"). You just declare _what_ the UI should look like based on your current data. If `tasks` has 5 items, React ensures 5 items are on screen.
 - **Cross-Platform Power:** Because the Virtual DOM is just an abstraction, it isn't tied to the web browser. This is exactly how React Native works — the same "diffing" process translates your code into native iOS or Android UI components instead of web DOM nodes.
 
 > **Key insight:** Remember how we gave each task a unique `id: Date.now()` in the vanilla JS version? React uses this exact concept. When rendering lists, React requires you to provide a unique `key` prop for each item. During the "diffing" phase, React uses these keys to quickly identify exactly which item in the Virtual DOM was added, removed, or reordered without having to re-render the entire list.
@@ -437,7 +437,7 @@ Notice how the CSS remains completely unchanged, but the JavaScript is radically
 
 ## The React Component
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 import "./styles.css"; // Assuming the same CSS from step 2
 
@@ -725,7 +725,7 @@ React uses reconciliation heuristics to determine what needs updating. It does n
 
 For example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -733,9 +733,7 @@ function Counter() {
     <div>
       <h1>Counter</h1>
       <p>{count}</p>
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
     </div>
   );
 }
@@ -780,9 +778,9 @@ Your explanation is broadly correct, but keys are not simply a performance optim
 Consider:
 
 ```javascript
-{users.map((user) => (
-  <UserCard key={user.id} user={user} />
-))}
+{
+  users.map((user) => <UserCard key={user.id} user={user} />);
+}
 ```
 
 Keys help React identify which items have been:
@@ -821,7 +819,7 @@ Example:
       super();
 
       const shadow = this.attachShadow({
-        mode: "open"
+        mode: "open",
       });
 
       shadow.innerHTML = `
@@ -850,7 +848,7 @@ This is an important senior-level interview question.
 
 ```javascript
 const shadow = element.attachShadow({
-  mode: "open"
+  mode: "open",
 });
 
 console.log(element.shadowRoot);
@@ -862,7 +860,7 @@ JavaScript can access the shadow root through `element.shadowRoot`.
 
 ```javascript
 const shadow = element.attachShadow({
-  mode: "closed"
+  mode: "closed",
 });
 
 console.log(element.shadowRoot); // null

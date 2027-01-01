@@ -56,10 +56,7 @@ function Dashboard() {
 ### **2. Add Alt Text to Images**
 
 ```html
-<img
-  src="/profile.png"
-  alt="User profile"
-/>
+<img src="/profile.png" alt="User profile" />
 ```
 
 For decorative images:
@@ -84,7 +81,7 @@ Important keyboard keys:
 
 Use native buttons:
 
-```jsx
+```js
 function SaveButton() {
   return (
     <button type="button" onClick={saveData}>
@@ -96,10 +93,8 @@ function SaveButton() {
 
 Avoid:
 
-```jsx
-<div onClick={saveData}>
-  Save
-</div>
+```js
+<div onClick={saveData}>Save</div>
 ```
 
 A `div` does not automatically provide button keyboard behavior.
@@ -114,7 +109,7 @@ Bad example:
 
 Better example:
 
-```jsx
+```js
 <label htmlFor="email">
   Email Address
 </label>
@@ -136,11 +131,8 @@ It provides additional accessibility information when native HTML semantics are 
 
 Example:
 
-```jsx
-<button
-  aria-label="Close dialog"
-  onClick={closeDialog}
->
+```js
+<button aria-label="Close dialog" onClick={closeDialog}>
   X
 </button>
 ```
@@ -182,7 +174,7 @@ Never communicate important information using color alone.
 
 ### **7. Accessible Error Messages**
 
-```jsx
+```js
 function EmailField({ error }) {
   return (
     <div>
@@ -337,9 +329,7 @@ Both provide an accessible name, but the way they provide it is different.
 **aria-label:** Directly provides the accessible name as a string.
 
 ```html
-<button aria-label="Close dialog">
-  X
-</button>
+<button aria-label="Close dialog">X</button>
 ```
 
 **aria-labelledby:** Uses the text of another HTML element as the accessible name.
@@ -348,9 +338,7 @@ Both provide an accessible name, but the way they provide it is different.
 function AccountBalance() {
   return (
     <section aria-labelledby="balance-title">
-      <h2 id="balance-title">
-        Account Balance
-      </h2>
+      <h2 id="balance-title">Account Balance</h2>
 
       <p>₹1,50,000</p>
     </section>
@@ -388,7 +376,7 @@ Important requirements:
 
 **React example:**
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function TransferModal({ onClose }) {
@@ -399,19 +387,10 @@ function TransferModal({ onClose }) {
   }, []);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="transfer-title"
-    >
-      <h2 id="transfer-title">
-        Transfer Money
-      </h2>
+    <div role="dialog" aria-modal="true" aria-labelledby="transfer-title">
+      <h2 id="transfer-title">Transfer Money</h2>
 
-      <button
-        ref={closeButtonRef}
-        onClick={onClose}
-      >
+      <button ref={closeButtonRef} onClick={onClose}>
         Close
       </button>
 
@@ -444,7 +423,7 @@ I follow this process:
 
 ### **Example using React**
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function TransferDialog({ onClose }) {
@@ -462,11 +441,7 @@ function TransferDialog({ onClose }) {
   }, []);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="dialog-title"
-    >
+    <div role="dialog" aria-modal="true" aria-labelledby="dialog-title">
       <h2 id="dialog-title">Transfer Money</h2>
 
       <button ref={closeRef} onClick={onClose}>
@@ -516,19 +491,15 @@ Communicates information to the user
 
 Example:
 
-```jsx
+```js
 function LoginForm() {
   return (
     <form>
-      <label htmlFor="username">
-        Username
-      </label>
+      <label htmlFor="username">Username</label>
 
       <input id="username" type="text" />
 
-      <button type="submit">
-        Login
-      </button>
+      <button type="submit">Login</button>
     </form>
   );
 }
@@ -552,13 +523,11 @@ First, identify the type of dropdown.
 
 ### **Example: Native dropdown in React**
 
-```jsx
+```js
 function AccountDropdown() {
   return (
     <div>
-      <label htmlFor="account">
-        Select Account
-      </label>
+      <label htmlFor="account">Select Account</label>
 
       <select id="account" name="account">
         <option value="">Select an account</option>
@@ -585,7 +554,7 @@ The native `<select>` already supports keyboard interaction and screen readers.
 
 Example of a custom dropdown trigger:
 
-```jsx
+```js
 <button
   type="button"
   aria-expanded={isOpen}
@@ -608,24 +577,19 @@ A `div` with `role="button"` only communicates button semantics to assistive tec
 
 ### **Native button**
 
-```jsx
-<button onClick={handleSave}>
-  Save
-</button>
+```js
+<button onClick={handleSave}>Save</button>
 ```
 
 ### **Custom button using a div**
 
-```jsx
+```js
 <div
   role="button"
   tabIndex={0}
   onClick={handleSave}
   onKeyDown={(event) => {
-    if (
-      event.key === "Enter" ||
-      event.key === " "
-    ) {
+    if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       handleSave();
     }
@@ -655,7 +619,7 @@ We can use ARIA live regions.
 
 ### **Example: Loading and error handling**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function TransactionList() {
@@ -685,27 +649,17 @@ function TransactionList() {
   }, []);
 
   if (loading) {
-    return (
-      <p role="status">
-        Loading transactions...
-      </p>
-    );
+    return <p role="status">Loading transactions...</p>;
   }
 
   if (error) {
-    return (
-      <p role="alert">
-        {error}
-      </p>
-    );
+    return <p role="alert">{error}</p>;
   }
 
   return (
     <ul>
       {transactions.map((item) => (
-        <li key={item.id}>
-          {item.description}
-        </li>
+        <li key={item.id}>{item.description}</li>
       ))}
     </ul>
   );
@@ -823,7 +777,7 @@ I focus on these areas:
 
 ### **Practical React example**
 
-```jsx
+```js
 import { useState } from "react";
 
 function TransferForm() {
@@ -846,9 +800,7 @@ function TransferForm() {
     <form onSubmit={handleSubmit} noValidate>
       <h2>Transfer Money</h2>
 
-      <label htmlFor="amount">
-        Transfer Amount *
-      </label>
+      <label htmlFor="amount">Transfer Amount *</label>
 
       <input
         id="amount"
@@ -860,9 +812,7 @@ function TransferForm() {
         }}
         required
         aria-invalid={Boolean(error)}
-        aria-describedby={
-          error ? "amount-error" : undefined
-        }
+        aria-describedby={error ? "amount-error" : undefined}
       />
 
       {error && (
@@ -871,9 +821,7 @@ function TransferForm() {
         </p>
       )}
 
-      <button type="submit">
-        Submit Transfer
-      </button>
+      <button type="submit">Submit Transfer</button>
     </form>
   );
 }

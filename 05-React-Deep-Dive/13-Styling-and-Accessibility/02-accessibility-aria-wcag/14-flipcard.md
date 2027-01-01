@@ -36,7 +36,7 @@ src/
 
 # FlipCard.tsx
 
-```tsx
+```js
 import { useState } from "react";
 import "./FlipCard.css";
 
@@ -157,7 +157,7 @@ export default function FlipCard({
 
 # App.tsx
 
-```tsx
+```js
 import FlipCard from "./components/FlipCard";
 
 export default function App() {
@@ -243,7 +243,7 @@ Right
 
 # Advanced Version (Auto Flip)
 
-```tsx
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     setIsFlipped((prev) => !prev);
@@ -261,7 +261,7 @@ Card flips every 3 seconds.
 
 Useful for interview questions.
 
-```tsx
+```js
 <FlipCard front="What is React?" back="React is a UI library." />
 ```
 
@@ -277,7 +277,7 @@ Interview Preparation Apps
 
 # Multiple Cards Grid
 
-```tsx
+```js
 const cards = [
   {
     question: "React",
@@ -333,7 +333,7 @@ because transforms are GPU accelerated.
 
 ### Accessibility
 
-```tsx
+```js
 role="button"
 tabIndex={0}
 ```
@@ -351,7 +351,7 @@ for keyboard users.
 
 # Design System API
 
-```tsx
+```js
 <FlipCard
   front={<Front />}
   back={<Back />}

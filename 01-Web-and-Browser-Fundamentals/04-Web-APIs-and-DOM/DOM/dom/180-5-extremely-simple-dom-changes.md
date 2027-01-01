@@ -8,7 +8,7 @@ button.textContent = "Saved";
 
 is faster than:
 
-```jsx
+```js
 setSaved(true);
 ```
 
@@ -23,4 +23,3 @@ Commit
 whereas direct DOM performs one update immediately. React's reconciliation process intentionally performs extra work in memory to minimise future DOM mutations.
 
 ---
-

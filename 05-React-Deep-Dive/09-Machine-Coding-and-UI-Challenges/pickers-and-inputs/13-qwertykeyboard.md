@@ -4,7 +4,7 @@ Here is a complete, responsive QWERTY Virtual Keyboard component built from scra
 
 ## The Keyboard Component (`Keyboard.jsx`)
 
-```jsx
+```js
 import React, { useState, useEffect, useCallback } from "react";
 import "./Keyboard.css";
 
@@ -304,7 +304,7 @@ Using CSS Grid/Flexbox and **Viewport Width (`vw`) / `cqw**` units ensures key s
 
 Here is how you wire up the `Keyboard` component to a text field state:
 
-```jsx
+```js
 import React, { useState } from "react";
 import Keyboard from "./Keyboard";
 

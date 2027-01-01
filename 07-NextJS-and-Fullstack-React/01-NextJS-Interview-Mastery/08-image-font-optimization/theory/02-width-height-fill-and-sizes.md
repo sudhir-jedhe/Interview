@@ -7,13 +7,13 @@ a given layout is the most common real-world mistake with this component.
 size you know and want to render at (or scale proportionally from) — an
 avatar, a product thumbnail, an icon-sized graphic:
 
-```jsx
+```js
 <Image src="/avatar.jpg" alt="User avatar" width={48} height={48} />
 ```
 
 Next.js uses `width`/`height` to compute the aspect ratio, renders the
 `<img>` with that ratio reserved via CSS, and — critically — these numbers
-don't have to match the image's *rendered* CSS size exactly; you can still
+don't have to match the image's _rendered_ CSS size exactly; you can still
 make it responsive with CSS (`className="w-full h-auto"`, or inline styles)
 as long as the aspect ratio stays consistent, since Next uses `width`/`height`
 primarily to compute and communicate the ratio, not to hardcode the physical
@@ -23,9 +23,14 @@ size.
 or fully responsive parent container — a hero banner, a background-style
 image, a card image whose container size depends on a CSS grid:
 
-```jsx
+```js
 <div className="relative aspect-video w-full">
-  <Image src="/banner.jpg" alt="Seasonal sale banner" fill className="object-cover" />
+  <Image
+    src="/banner.jpg"
+    alt="Seasonal sale banner"
+    fill
+    className="object-cover"
+  />
 </div>
 ```
 
@@ -43,7 +48,7 @@ image size to actually pick for a given viewport, rather than guessing based
 on the CSS layout alone (which the browser can't know ahead of the actual
 render/paint):
 
-```jsx
+```js
 <Image
   src="/hero.jpg"
   alt="Hero"
@@ -53,7 +58,7 @@ render/paint):
 />
 ```
 
-Omitting `sizes` on a `fill` image that's *not* full-viewport-width is a
+Omitting `sizes` on a `fill` image that's _not_ full-viewport-width is a
 subtle performance bug: Next.js falls back to a default assumption (commonly
 treating it as close to full-viewport-width for responsive `srcset`
 purposes), which can cause the browser to download a much larger image than

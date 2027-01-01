@@ -2,8 +2,8 @@
 
 The community-standard library wraps the class-component boilerplate in a reusable `<ErrorBoundary>` component with a function-based `FallbackComponent`/`fallbackRender` prop and a built-in `resetErrorBoundary` callback, plus a `useErrorHandler`/`useErrorBoundary` hook for triggering the nearest boundary from event handlers or async code (by re-throwing into render on the next tick). Conceptually it's the class-component pattern from the basics file, packaged so consumers write only function components.
 
-```jsx
-import { ErrorBoundary } from 'react-error-boundary';
+```js
+import { ErrorBoundary } from "react-error-boundary";
 
 function Fallback({ error, resetErrorBoundary }) {
   return (
@@ -16,7 +16,10 @@ function Fallback({ error, resetErrorBoundary }) {
 
 function App() {
   return (
-    <ErrorBoundary FallbackComponent={Fallback} onReset={() => window.location.reload()}>
+    <ErrorBoundary
+      FallbackComponent={Fallback}
+      onReset={() => window.location.reload()}
+    >
       <Dashboard />
     </ErrorBoundary>
   );
@@ -25,11 +28,11 @@ function App() {
 
 ## Hand-rolled class boundary vs `react-error-boundary`
 
-| Aspect | Hand-rolled class component | `react-error-boundary` library |
-| --- | --- | --- |
-| Boilerplate | You write the class, state, both lifecycle methods yourself each time | Provides `<ErrorBoundary>` component + `useErrorHandler` hook, reusable across the app |
-| Function-component ergonomics | Fallback UI still needs a separate component; wiring reset logic is manual | `resetErrorBoundary` and `onReset` are built in; `FallbackComponent`/`fallbackRender` props are idiomatic function-component APIs |
-| Common mistake | Copy-pasting the same boundary class into multiple files, causing drift when one gets updated and others don't | Forgetting that the library's boundary still can't catch async/event errors either — `useErrorHandler` exists specifically to bridge that gap by re-throwing into render |
+| Aspect                        | Hand-rolled class component                                                                                    | `react-error-boundary` library                                                                                                                                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Boilerplate                   | You write the class, state, both lifecycle methods yourself each time                                          | Provides `<ErrorBoundary>` component + `useErrorHandler` hook, reusable across the app                                                                                   |
+| Function-component ergonomics | Fallback UI still needs a separate component; wiring reset logic is manual                                     | `resetErrorBoundary` and `onReset` are built in; `FallbackComponent`/`fallbackRender` props are idiomatic function-component APIs                                        |
+| Common mistake                | Copy-pasting the same boundary class into multiple files, causing drift when one gets updated and others don't | Forgetting that the library's boundary still can't catch async/event errors either — `useErrorHandler` exists specifically to bridge that gap by re-throwing into render |
 
 Use the library for consistency and less boilerplate in any non-trivial app; hand-roll only for a single, simple, one-off boundary or when avoiding the extra dependency matters.
 

@@ -100,10 +100,10 @@ While they serve similar goals, their execution strategies are fundamental oppos
 ## The Core Difference
 
 - **Debouncing:** Delays execution until the user **stops taking action** for a specified delay. Every time the event triggers within the delay window, the timer resets.
-- *Analogy:* An elevator door waiting for people. It stays open as long as people keep walking in. It only closes and moves once 5 seconds pass with *no new people*.
+- _Analogy:_ An elevator door waiting for people. It stays open as long as people keep walking in. It only closes and moves once 5 seconds pass with _no new people_.
 
 - **Throttling:** Enforces a **maximum execution rate**, executing the handler at most once every $X$ milliseconds, no matter how many times the user fires the event.
-- *Analogy:* A water faucet dripping once every 2 seconds. No matter how hard or fast you shake the handle, it releases only one drop per interval.
+- _Analogy:_ A water faucet dripping once every 2 seconds. No matter how hard or fast you shake the handle, it releases only one drop per interval.
 
 ---
 
@@ -111,9 +111,9 @@ While they serve similar goals, their execution strategies are fundamental oppos
 
 ### Example A: Live Search Bar (Debounced API Call)
 
-When a user types into a search input, sending an API request on *every keystroke* floods your server. Debouncing waits until the user finishes typing before making the network request.
+When a user types into a search input, sending an API request on _every keystroke_ floods your server. Debouncing waits until the user finishes typing before making the network request.
 
-```jsx
+```js
 import React, { useState, useEffect, useCallback } from "react";
 
 // Custom reusable useDebounce hook
@@ -173,7 +173,7 @@ export default function SearchComponent() {
 
 When listening to scroll events, debouncing would wait until the user completely stops scrolling to trigger actions. Throttling provides a smooth, continuous stream of updates at a fixed interval while scrolling is happening.
 
-```jsx
+```js
 import React, { useState, useEffect, useRef } from "react";
 
 // Custom reusable useThrottle hook

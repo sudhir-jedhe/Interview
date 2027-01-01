@@ -6,7 +6,7 @@ A lazily-loaded component's dynamic import can fail (bad network, or a stale chu
 
 ## Solution
 
-```jsx
+```js
 import { lazy, Suspense, Component, useState } from "react";
 
 const Widget = lazy(() => import("./Widget"));
@@ -50,7 +50,10 @@ export default function App() {
   const [retryCount, setRetryCount] = useState(0);
 
   return (
-    <ChunkErrorBoundary key={retryCount} onRetryRequested={() => setRetryCount((c) => c + 1)}>
+    <ChunkErrorBoundary
+      key={retryCount}
+      onRetryRequested={() => setRetryCount((c) => c + 1)}
+    >
       <Suspense fallback={<p>Loading widget…</p>}>
         <Widget />
       </Suspense>
@@ -61,7 +64,7 @@ export default function App() {
 
 A simpler version that doesn't need the outer `key` remount — sufficient for most cases, since resetting the boundary's own state already re-renders `children` and re-attempts the suspended import:
 
-```jsx
+```js
 function App() {
   return (
     <ChunkErrorBoundary>
@@ -76,11 +79,11 @@ function App() {
 ## Why this works
 
 - `Suspense` only handles the "pending" case — a rejected `import()` throws an actual error, which propagates past `Suspense` (it has no error-handling behavior) up to the nearest error boundary.
-- The `ChunkErrorBoundary` is placed *outside* the `Suspense` boundary so it can catch both a failed import and any render error from the resolved component.
+- The `ChunkErrorBoundary` is placed _outside_ the `Suspense` boundary so it can catch both a failed import and any render error from the resolved component.
 - `getDerivedStateFromError` flips the boundary into its error UI; clicking "Retry" resets that state, which re-renders `children` — remounting `<Suspense><Widget /></Suspense>` and causing `React.lazy` to attempt the dynamic `import()` again.
 
 ## Things to watch out for
 
 - If the failure is specifically a stale chunk hash from a new deploy (the old chunk file genuinely no longer exists on the server), a component-level retry will keep failing forever — the correct recovery in that case is `window.location.reload()` to fetch a fresh app shell, not just retrying the import. Consider distinguishing "transient network failure" (retry makes sense) from "stale deploy" (only a reload fixes it) if you can detect it (e.g., a chunk-load error name/message pattern from your bundler).
-- Don't put the error boundary *inside* the `Suspense` boundary — it would then be part of what's "waiting," and wouldn't reliably catch an import failure that happens before anything renders.
+- Don't put the error boundary _inside_ the `Suspense` boundary — it would then be part of what's "waiting," and wouldn't reliably catch an import failure that happens before anything renders.
 - Keep the retry UI visually distinct from the loading fallback so users can tell the difference between "still loading" and "failed, action needed."

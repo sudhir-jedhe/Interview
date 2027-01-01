@@ -4,7 +4,7 @@
 
 ### Class Component Example
 
-```jsx id="d8w7q2"
+```js id="d8w7q2"
 class ErrorBoundary extends React.Component {
   state = { hasError: false };
 
@@ -31,7 +31,7 @@ class ErrorBoundary extends React.Component {
 
 There is no hook like:
 
-```jsx id="f8q2t1"
+```js id="f8q2t1"
 // ❌ Does not exist
 const [error, setError] = useComponentDidCatch();
 ```
@@ -44,7 +44,7 @@ React does not provide such a hook.
 
 Use a Class-based Error Boundary and wrap functional components with it.
 
-```jsx id="h4s7p9"
+```js id="h4s7p9"
 <ErrorBoundary>
   <Dashboard />
 </ErrorBoundary>
@@ -56,7 +56,7 @@ Use a Class-based Error Boundary and wrap functional components with it.
 
 The library provides a hook-friendly API for functional components.
 
-```jsx id="u2k9m3"
+```js id="u2k9m3"
 import { ErrorBoundary } from "react-error-boundary";
 
 function ErrorFallback() {
@@ -104,7 +104,7 @@ There are a few important senior-level details worth adding.
 
 ## **1. Improved Error Boundary implementation**
 
-```jsx
+```js
 import React from "react";
 
 class ErrorBoundary extends React.Component {
@@ -133,9 +133,7 @@ class ErrorBoundary extends React.Component {
       return (
         <div role="alert">
           <h2>Something went wrong.</h2>
-          <button onClick={this.handleRetry}>
-            Try Again
-          </button>
+          <button onClick={this.handleRetry}>Try Again</button>
         </div>
       );
     }
@@ -200,10 +198,8 @@ function handleClick() {
 
 The library react-error-boundary provides a convenient API for functional React applications.
 
-```jsx
-import {
-  ErrorBoundary,
-} from "react-error-boundary";
+```js
+import { ErrorBoundary } from "react-error-boundary";
 
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
@@ -211,9 +207,7 @@ function ErrorFallback({ error, resetErrorBoundary }) {
       <p>Something went wrong.</p>
       <pre>{error.message}</pre>
 
-      <button onClick={resetErrorBoundary}>
-        Retry
-      </button>
+      <button onClick={resetErrorBoundary}>Retry</button>
     </div>
   );
 }
@@ -296,9 +290,11 @@ class ErrorBoundary extends React.Component {
   }
 
   render() {
-    return this.state.hasError
-      ? <h2>Something went wrong.</h2>
-      : this.props.children;
+    return this.state.hasError ? (
+      <h2>Something went wrong.</h2>
+    ) : (
+      this.props.children
+    );
   }
 }
 ```
@@ -359,13 +355,12 @@ Consider:
 ```javascript
 useEffect(() => {
   fetch("/api/users")
-    .then(response => response.json())
-    .then(data => setUsers(data))
-    .catch(error => {
+    .then((response) => response.json())
+    .then((data) => setUsers(data))
+    .catch((error) => {
       console.error(error);
     });
 }, []);
 ```
 
 The error is handled inside `.catch()`. The Error Boundary will not automatically receive it.
-

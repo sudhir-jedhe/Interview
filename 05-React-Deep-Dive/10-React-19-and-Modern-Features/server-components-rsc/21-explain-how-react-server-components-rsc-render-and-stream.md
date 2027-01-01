@@ -20,8 +20,8 @@ To understand how React Server Components (RSC) work, it is critical to distingu
 
 ```
 
-* **Traditional SSR (Server-Side Rendering):** An optimization for the *initial page load*. It turns React components into raw HTML strings so the browser can display pixels immediately. However, it still requires downloading 100% of the client JavaScript to **hydrate** the entire page before it becomes interactive.
-* **RSC (Server Components):** A *component architecture*. Server components **never download or execute on the client**. Their source code remains strictly on the server, eliminating heavy dependencies (like `marked`, `date-fns`, or DB drivers) from the client JavaScript bundle.
+- **Traditional SSR (Server-Side Rendering):** An optimization for the _initial page load_. It turns React components into raw HTML strings so the browser can display pixels immediately. However, it still requires downloading 100% of the client JavaScript to **hydrate** the entire page before it becomes interactive.
+- **RSC (Server Components):** A _component architecture_. Server components **never download or execute on the client**. Their source code remains strictly on the server, eliminating heavy dependencies (like `marked`, `date-fns`, or DB drivers) from the client JavaScript bundle.
 
 ---
 
@@ -77,10 +77,10 @@ J0:["$","div",null,{"children":[["$","h1",null,{"children":"Post Title"}],["$","
 
 #### Breakdown of Wire Tags
 
-* **`J` (JSON Tree Chunk):** Defines an element of the Virtual DOM tree. Notice that element tags look like `["$", "div", ...]` instead of JSX.
-* **`M` (Module Reference):** Points to a Client Component JavaScript bundle that the browser must download.
-* **`$L1` (Lazy Component Placeholder):** Tells the browser to slot the Client Component (`M1`) into this exact location in the Virtual DOM tree, passing `{ likes: 42 }` as props.
-* **`S` (Suspense Boundary):** Marks async boundaries so React can stream content incrementally.
+- **`J` (JSON Tree Chunk):** Defines an element of the Virtual DOM tree. Notice that element tags look like `["$", "div", ...]` instead of JSX.
+- **`M` (Module Reference):** Points to a Client Component JavaScript bundle that the browser must download.
+- **`$L1` (Lazy Component Placeholder):** Tells the browser to slot the Client Component (`M1`) into this exact location in the Virtual DOM tree, passing `{ likes: 42 }` as props.
+- **`S` (Suspense Boundary):** Marks async boundaries so React can stream content incrementally.
 
 ---
 
@@ -92,7 +92,7 @@ RSC leverages **HTTP/2 Chunked Transfer Encoding** and standard **ReadableStream
 
 Consider a page with slow data fetching wrapped in `<Suspense>`:
 
-```jsx
+```js
 // Server Component
 export default async function Page() {
   return (
@@ -104,7 +104,6 @@ export default async function Page() {
     </div>
   );
 }
-
 ```
 
 #### Network Execution Timeline

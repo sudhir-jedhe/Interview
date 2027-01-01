@@ -19,25 +19,25 @@ Expected Latency & Content Layout
 
 ### A. Skeleton Screens (Best for Structural Content)
 
-* **When to use:** Dashboard widgets, cards, lists, feeds, or table views where the layout geometry is known before data arrives.
-* **Why:** Reduces perceived latency by preparing the user's cognitive model for the incoming layout. Prevents sudden Cumulative Layout Shift (CLS).
-* **Implementation Tip:** Match skeleton dimensions (height, aspect ratio, border-radius) exactly to the target rendered elements.
+- **When to use:** Dashboard widgets, cards, lists, feeds, or table views where the layout geometry is known before data arrives.
+- **Why:** Reduces perceived latency by preparing the user's cognitive model for the incoming layout. Prevents sudden Cumulative Layout Shift (CLS).
+- **Implementation Tip:** Match skeleton dimensions (height, aspect ratio, border-radius) exactly to the target rendered elements.
 
 ### B. Spinners & Indicators (Best for Unstructured / Inline Actions)
 
-* **When to use:** Button actions ("Submitting..."), modal actions, or small inline updates where geometry cannot be predicted.
-* **Rule of Thumb:** Avoid full-page spinners; they hide the page structure and increase perceived wait times.
+- **When to use:** Button actions ("Submitting..."), modal actions, or small inline updates where geometry cannot be predicted.
+- **Rule of Thumb:** Avoid full-page spinners; they hide the page structure and increase perceived wait times.
 
 ### C. Optimistic UI (Best for High-Frequency User Actions)
 
-* **When to use:** Likes, upvotes, bookmarking, text messaging, or status toggles.
-* **How it works:** Update the UI **instantly** assuming network success. If the network request fails, roll back the state gracefully and notify the user (e.g., via a Toast notification).
-* **Why:** Eliminates perceived network latency entirely for simple mutations.
+- **When to use:** Likes, upvotes, bookmarking, text messaging, or status toggles.
+- **How it works:** Update the UI **instantly** assuming network success. If the network request fails, roll back the state gracefully and notify the user (e.g., via a Toast notification).
+- **Why:** Eliminates perceived network latency entirely for simple mutations.
 
 ### D. Progress Bars (Best for Long-Running Async Processes)
 
-* **When to use:** Large file uploads, complex reports, or multi-step async tasks ($> 2\text{ seconds}$).
-* **Why:** Deterministic progress bars reduce anxiety by giving users an explicit sense of completion.
+- **When to use:** Large file uploads, complex reports, or multi-step async tasks ($> 2\text{ seconds}$).
+- **Why:** Deterministic progress bars reduce anxiety by giving users an explicit sense of completion.
 
 ---
 
@@ -53,7 +53,7 @@ Use a **Delayed Loading Hook** so indicators appear only if fetching exceeds $20
 
 ```typescript
 // useDelayedLoading.ts
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useDelayedLoading(isLoading: boolean, delay = 200): boolean {
   const [showLoading, setShowLoading] = useState(false);
@@ -72,7 +72,6 @@ export function useDelayedLoading(isLoading: boolean, delay = 200): boolean {
 
   return showLoading;
 }
-
 ```
 
 ---
@@ -84,11 +83,10 @@ Avoid anti-pattern flag soup like `isLoading`, `isError`, `isSuccess` on the sam
 ```typescript
 // State Type Definition
 type RemoteData<T> =
-  | { status: 'idle' }
-  | { status: 'loading' }
-  | { status: 'success'; data: T }
-  | { status: 'error'; error: Error };
-
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "success"; data: T }
+  | { status: "error"; error: Error };
 ```
 
 ---
@@ -97,7 +95,7 @@ type RemoteData<T> =
 
 Break loading boundaries down into independent sub-components using **React Suspense** or **Error/Loading Boundaries**.
 
-```tsx
+```js
 // Fine-Grained Loading Isolation
 <DashboardLayout>
   {/* Header loads instantly from local cache */}
@@ -115,7 +113,6 @@ Break loading boundaries down into independent sub-components using **React Susp
     </Suspense>
   </div>
 </DashboardLayout>
-
 ```
 
 ---
@@ -135,8 +132,8 @@ Serve cached data from `localStorage` or IndexedDB immediately while revalidatin
 
 ### B. Layout Stability (Preventing Cumulative Layout Shift - CLS)
 
-* Always reserve layout space using CSS `min-height`, `aspect-ratio`, or absolute container sizes on skeleton loaders.
-* Avoid expanding/collapsing container dimensions when replacing loading states with actual content.
+- Always reserve layout space using CSS `min-height`, `aspect-ratio`, or absolute container sizes on skeleton loaders.
+- Avoid expanding/collapsing container dimensions when replacing loading states with actual content.
 
 ---
 

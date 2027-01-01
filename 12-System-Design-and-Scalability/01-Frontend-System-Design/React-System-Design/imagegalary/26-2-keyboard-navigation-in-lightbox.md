@@ -16,7 +16,7 @@ This aligns with accessibility guidance around keyboard-operable dialogs and nav
 
 ### Lightbox Component
 
-```jsx
+```js
 import {
   useEffect
 } from "react";
@@ -114,7 +114,7 @@ function Lightbox({
 
 ### Add Accessibility
 
-```jsx
+```js
 <div
   role="dialog"
   aria-modal="true"
@@ -122,17 +122,16 @@ function Lightbox({
 >
 ```
 
-```jsx
+```js
 <button
   aria-label="Previous Image"
 >
 ```
 
-```jsx
+```js
 <button
   aria-label="Next Image"
 >
 ```
 
 ---
-

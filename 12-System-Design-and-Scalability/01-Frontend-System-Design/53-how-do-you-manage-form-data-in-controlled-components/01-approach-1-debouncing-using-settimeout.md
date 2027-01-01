@@ -1,6 +1,6 @@
 ### **Approach 1: Debouncing using setTimeout**
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 function SearchUsers() {
@@ -15,7 +15,7 @@ function SearchUsers() {
 
     const timer = setTimeout(async () => {
       const response = await fetch(
-        `/api/users?search=${encodeURIComponent(search)}`
+        `/api/users?search=${encodeURIComponent(search)}`,
       );
 
       const data = await response.json();
@@ -33,7 +33,7 @@ function SearchUsers() {
         placeholder="Search users"
       />
 
-      {results.map(user => (
+      {results.map((user) => (
         <p key={user.id}>{user.name}</p>
       ))}
     </>
@@ -48,4 +48,3 @@ function SearchUsers() {
 3. A 500 ms timer starts.
 4. If the user types again, the previous timer is cleared.
 5. API executes only after the user stops typing for 500 ms.
-

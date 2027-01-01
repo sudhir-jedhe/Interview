@@ -262,7 +262,7 @@ Potential improvements:
 <img
   src="/hero.webp"
   alt="Product dashboard"
-  fetchPriority="high"
+  fetchpriority="high"
   loading="eager"
   width="1200"
   height="600"
@@ -286,7 +286,7 @@ CLS measures unexpected visual movement of page content.
 
 Example:
 
-```jsx
+```js
 function ProductCard() {
   return (
     <div className="product">

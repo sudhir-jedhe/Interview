@@ -6,9 +6,9 @@ Here is the updated `useFetch` hook featuring **TTL-based (Time-To-Live)** cache
 
 **1. Updated `useFetch.js` with TTL and `clearCache**`
 
-```jsx
+```js
 // src/hooks/useFetch.js
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from "react";
 
 // In-memory cache: Map<string, { data: any, expiry: number }>
 const cache = new Map();
@@ -66,7 +66,7 @@ export const cacheManager = {
 export function useFetch(
   url,
   options = {},
-  config = { skip: false, useCache: true, ttl: 60000 }
+  config = { skip: false, useCache: true, ttl: 60000 },
 ) {
   const { skip = false, useCache = true, ttl = 60000 } = config;
 
@@ -84,7 +84,7 @@ export function useFetch(
     async (signal, isForceRefetch = false) => {
       if (!url) return;
 
-      const cacheKey = `${optionsRef.current.method || 'GET'}:${url}`;
+      const cacheKey = `${optionsRef.current.method || "GET"}:${url}`;
 
       // 1. Check valid unexpired cache
       if (useCache && !isForceRefetch) {
@@ -107,7 +107,9 @@ export function useFetch(
         });
 
         if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status} (${response.statusText})`);
+          throw new Error(
+            `HTTP error! Status: ${response.status} (${response.statusText})`,
+          );
         }
 
         const result = await response.json();
@@ -119,14 +121,14 @@ export function useFetch(
 
         setData(result);
       } catch (err) {
-        if (err.name !== 'AbortError') {
-          setError(err.message || 'Network request failed');
+        if (err.name !== "AbortError") {
+          setError(err.message || "Network request failed");
         }
       } finally {
         setLoading(false);
       }
     },
-    [url, useCache, ttl]
+    [url, useCache, ttl],
   );
 
   // Trigger fetch on mount / parameter change
@@ -149,46 +151,59 @@ export function useFetch(
 
   return { data, loading, error, refetch };
 }
-
 ```
 
 ---
 
 **2. Example Usage with Cache Control & Expiration**
 
-```jsx
+```js
 // src/components/UserProfile.jsx
-import React, { useState } from 'react';
-import { useFetch, cacheManager } from '../hooks/useFetch';
+import React, { useState } from "react";
+import { useFetch, cacheManager } from "../hooks/useFetch";
 
 export default function UserProfile() {
   const [userId, setUserId] = useState(1);
 
   // Cached for 15 seconds (15000 ms)
-  const { data: user, loading, error, refetch } = useFetch(
+  const {
+    data: user,
+    loading,
+    error,
+    refetch,
+  } = useFetch(
     `https://jsonplaceholder.typicode.com/users/${userId}`,
-    { headers: { Accept: 'application/json' } },
-    { useCache: true, ttl: 15000 }
+    { headers: { Accept: "application/json" } },
+    { useCache: true, ttl: 15000 },
   );
 
   return (
-    <div style={{ padding: '1.5rem', fontFamily: 'sans-serif' }}>
+    <div style={{ padding: "1.5rem", fontFamily: "sans-serif" }}>
       <h3>User Profile (15s TTL Cache)</h3>
 
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '1rem' }}>
+      <div style={{ display: "flex", gap: "8px", marginBottom: "1rem" }}>
         <button onClick={() => setUserId(1)}>User 1</button>
         <button onClick={() => setUserId(2)}>User 2</button>
         <button onClick={() => refetch()}>Force Refetch (Bypass Cache)</button>
-        <button onClick={() => cacheManager.clearCache()} style={{ color: 'red' }}>
+        <button
+          onClick={() => cacheManager.clearCache()}
+          style={{ color: "red" }}
+        >
           Clear All Cache
         </button>
       </div>
 
       {loading && <p>Loading data...</p>}
-      {error && <p style={{ color: 'red' }}>Error: {error}</p>}
+      {error && <p style={{ color: "red" }}>Error: {error}</p>}
 
       {user && !loading && (
-        <div style={{ background: '#f4f4f4', padding: '1rem', borderRadius: '6px' }}>
+        <div
+          style={{
+            background: "#f4f4f4",
+            padding: "1rem",
+            borderRadius: "6px",
+          }}
+        >
           <h4>{user.name}</h4>
           <p>Email: {user.email}</p>
           <p>Phone: {user.phone}</p>
@@ -197,13 +212,12 @@ export default function UserProfile() {
     </div>
   );
 }
-
 ```
 
 ---
 
 **Key Improvements**
 
-* **Timestamp Validation (`Date.now() > entry.expiry`):** When accessing a cached item, `cacheManager.get` evaluates if the entry is older than its TTL. Stale entries are evicted on the fly.
-* **Granular or Global Clearing:** `cacheManager.clearCache('GET:https://...')` invalidates a single endpoint, while `cacheManager.clearCache()` wipes the entire store.
-* **Per-Request TTL Configuration:** You can configure varying cache durations per query (e.g., `ttl: 5000` for dynamic dashboard stats, `ttl: 300000` for static config lists).
+- **Timestamp Validation (`Date.now() > entry.expiry`):** When accessing a cached item, `cacheManager.get` evaluates if the entry is older than its TTL. Stale entries are evicted on the fly.
+- **Granular or Global Clearing:** `cacheManager.clearCache('GET:https://...')` invalidates a single endpoint, while `cacheManager.clearCache()` wipes the entire store.
+- **Per-Request TTL Configuration:** You can configure varying cache durations per query (e.g., `ttl: 5000` for dynamic dashboard stats, `ttl: 300000` for static config lists).

@@ -14,11 +14,11 @@ The Server Action accepts the draft data, verifies authorization, saves to Redis
 
 ```typescript
 // app/actions/autosave.ts
-'use server';
+"use server";
 
-import { auth } from '@/lib/auth';
-import { Redis } from '@upstash/redis';
-import { z } from 'zod';
+import { auth } from "@/lib/auth";
+import { Redis } from "@upstash/redis";
+import { z } from "zod";
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL!,
@@ -37,15 +37,17 @@ export type SaveDraftResult =
   | { success: true; lastSavedAt: number }
   | { success: false; error: string };
 
-export async function autosaveDraftAction(payload: DraftPayload): Promise<SaveDraftResult> {
+export async function autosaveDraftAction(
+  payload: DraftPayload,
+): Promise<SaveDraftResult> {
   const session = await auth();
   if (!session?.user?.id) {
-    return { success: false, error: 'Unauthorized' };
+    return { success: false, error: "Unauthorized" };
   }
 
   const parsed = DraftSchema.safeParse(payload);
   if (!parsed.success) {
-    return { success: false, error: 'Invalid draft format' };
+    return { success: false, error: "Invalid draft format" };
   }
 
   try {
@@ -56,16 +58,15 @@ export async function autosaveDraftAction(payload: DraftPayload): Promise<SaveDr
     await redis.set(
       key,
       { ...parsed.data, updatedAt: timestamp },
-      { ex: 60 * 60 * 24 * 7 }
+      { ex: 60 * 60 * 24 * 7 },
     );
 
     return { success: true, lastSavedAt: timestamp };
   } catch (error: any) {
-    console.error('Autosave error:', error);
-    return { success: false, error: 'Failed to write draft to storage' };
+    console.error("Autosave error:", error);
+    return { success: false, error: "Failed to write draft to storage" };
   }
 }
-
 ```
 
 ---
@@ -76,15 +77,15 @@ This hook debounces inputs, ignores stale out-of-order responses using an increm
 
 ```typescript
 // hooks/useAutosave.ts
-'use client';
+"use client";
 
-import { useState, useEffect, useRef, useTransition, useCallback } from 'react';
-import { autosaveDraftAction, type DraftPayload } from '@/app/actions/autosave';
+import { useState, useEffect, useRef, useTransition, useCallback } from "react";
+import { autosaveDraftAction, type DraftPayload } from "@/app/actions/autosave";
 
-type SaveStatus = 'idle' | 'saving' | 'saved' | 'error';
+type SaveStatus = "idle" | "saving" | "saved" | "error";
 
 export function useAutosave(data: DraftPayload, delayMs = 1000) {
-  const [status, setStatus] = useState<SaveStatus>('idle');
+  const [status, setStatus] = useState<SaveStatus>("idle");
   const [lastSaved, setLastSaved] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [, startTransition] = useTransition();
@@ -97,14 +98,14 @@ export function useAutosave(data: DraftPayload, delayMs = 1000) {
 
   const performSave = useCallback(async (dataToSave: DraftPayload) => {
     const stringified = JSON.stringify(dataToSave);
-    
+
     // Skip network request if data has not changed since last successful save
     if (stringified === lastSavedDataRef.current) {
       return;
     }
 
     const currentRequestId = ++latestRequestId.current;
-    setStatus('saving');
+    setStatus("saving");
     setError(null);
 
     startTransition(async () => {
@@ -118,9 +119,9 @@ export function useAutosave(data: DraftPayload, delayMs = 1000) {
       if (result.success) {
         lastSavedDataRef.current = stringified;
         setLastSaved(result.lastSavedAt);
-        setStatus('saved');
+        setStatus("saved");
       } else {
-        setStatus('error');
+        setStatus("error");
         setError(result.error);
       }
     });
@@ -142,14 +143,13 @@ export function useAutosave(data: DraftPayload, delayMs = 1000) {
 
   return { status, lastSaved, error, flush };
 }
-
 ```
 
 ---
 
 ### Step 3: Editor Component with Visual Indicators
 
-```tsx
+```js
 // app/components/DraftEditor.tsx
 'use client';
 
@@ -260,7 +260,7 @@ export function DraftEditor({ initialDraft }: DraftEditorProps) {
 
 Rehydrate the existing draft from Redis during the initial SSR render pass:
 
-```tsx
+```js
 // app/documents/[id]/page.tsx (Server Component)
 import { auth } from '@/lib/auth';
 import { Redis } from '@upstash/redis';
@@ -307,7 +307,7 @@ export default async function DocumentPage({ params }: PageProps) {
 
 ### Best Practices
 
-* **Always Wrap in `startTransition`:** Invoking Server Actions inside `startTransition` marks the async update as low priority, ensuring fast keystroke input remains smooth without UI lockup.
-* **Track Request IDs (`useRef`):** In poor network conditions, request #1 might return *after* request #2. Checking `latestRequestId.current === currentRequestId` ensures an outdated network response never overwrites newer state.
-* **Serialize for Dirty Checking:** Comparing serialized JSON strings (`JSON.stringify(data) === lastSavedDataRef.current`) avoids sending duplicate requests when the user types and quickly deletes characters.
-* **Add `beforeunload` Warning:** If `status === 'saving'`, prevent accidental tab closures with a `window.addEventListener('beforeunload', ...)` listener.
+- **Always Wrap in `startTransition`:** Invoking Server Actions inside `startTransition` marks the async update as low priority, ensuring fast keystroke input remains smooth without UI lockup.
+- **Track Request IDs (`useRef`):** In poor network conditions, request #1 might return _after_ request #2. Checking `latestRequestId.current === currentRequestId` ensures an outdated network response never overwrites newer state.
+- **Serialize for Dirty Checking:** Comparing serialized JSON strings (`JSON.stringify(data) === lastSavedDataRef.current`) avoids sending duplicate requests when the user types and quickly deletes characters.
+- **Add `beforeunload` Warning:** If `status === 'saving'`, prevent accidental tab closures with a `window.addEventListener('beforeunload', ...)` listener.

@@ -1,9 +1,11 @@
 # What Renders After 2 Seconds?
 
-```jsx
+```js
 class ErrorBoundary extends React.Component {
   state = { hasError: false };
-  static getDerivedStateFromError() { return { hasError: true }; }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
   render() {
     return this.state.hasError ? <p>Fallback</p> : this.props.children;
   }
@@ -11,7 +13,7 @@ class ErrorBoundary extends React.Component {
 function Delayed() {
   useEffect(() => {
     setTimeout(() => {
-      throw new Error('async boom');
+      throw new Error("async boom");
     }, 2000);
   }, []);
   return <p>Loaded</p>;

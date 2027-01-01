@@ -1,6 +1,6 @@
 # What Does `isPending` Show, and in What Order?
 
-```jsx
+```js
 function Demo() {
   const [isPending, startTransition] = useTransition();
   const [value, setValue] = useState("a");

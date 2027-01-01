@@ -39,15 +39,15 @@ By defining a function with the `'use server'` directive, React converts that fu
 
 ```javascript
 // app/actions.js
-'use server';
+"use server";
 
-import { db } from '@/lib/db';
-import { revalidatePath } from 'next/cache';
+import { db } from "@/lib/db";
+import { revalidatePath } from "next/cache";
 
 // This function runs EXCLUSIVELY on the server
 export async function createPost(formData) {
-  const title = formData.get('title');
-  const content = formData.get('content');
+  const title = formData.get("title");
+  const content = formData.get("content");
 
   // Direct database access without an API route
   await db.post.create({
@@ -55,16 +55,15 @@ export async function createPost(formData) {
   });
 
   // Purge the cache and trigger a re-render of the /posts page
-  revalidatePath('/posts');
+  revalidatePath("/posts");
 }
-
 ```
 
 You can pass this Server Action directly into the `action` attribute of a standard HTML `<form>` inside a Server Component:
 
 ```javascript
 // app/posts/page.jsx (Server Component - 0 KB Client JS)
-import { createPost } from '../actions';
+import { createPost } from "../actions";
 
 export default async function NewPostPage() {
   return (
@@ -75,7 +74,6 @@ export default async function NewPostPage() {
     </form>
   );
 }
-
 ```
 
 ### Why this saves client bundle size
@@ -88,7 +86,7 @@ export default async function NewPostPage() {
 
 ## 3. Adding Interactivity Without Breaking the Server Component Paradigm
 
-When you *do* want client-side enhancements—like loading spinners, pending states, or optimistic updates—React provides dedicated hooks that keep the footprint tiny.
+When you _do_ want client-side enhancements—like loading spinners, pending states, or optimistic updates—React provides dedicated hooks that keep the footprint tiny.
 
 ### A. Showing Pending States (`useFormStatus`)
 
@@ -96,37 +94,36 @@ To disable the submit button while the Server Action is running, you add a small
 
 ```javascript
 // components/SubmitButton.jsx ('use client')
-'use client';
+"use client";
 
-import { useFormStatus } from 'react-dom';
+import { useFormStatus } from "react-dom";
 
 export function SubmitButton() {
   const { pending } = useFormStatus();
 
   return (
     <button type="submit" disabled={pending}>
-      {pending ? 'Saving...' : 'Publish Post'}
+      {pending ? "Saving..." : "Publish Post"}
     </button>
   );
 }
-
 ```
 
 ### B. Optimistic Updates (`useOptimistic`)
 
 For instant UI feedback, `useOptimistic` lets you render the expected result immediately on the client while the Server Action runs in the background. If the action fails, React automatically rolls back the UI.
 
-```jsx
+```js
 // components/LikeButton.jsx ('use client')
-'use client';
+"use client";
 
-import { useOptimistic } from 'react';
-import { likePost } from '../actions';
+import { useOptimistic } from "react";
+import { likePost } from "../actions";
 
 export function LikeButton({ postId, initialLikes }) {
   const [optimisticLikes, addOptimisticLike] = useOptimistic(
     initialLikes,
-    (state, newAmount) => state + newAmount
+    (state, newAmount) => state + newAmount,
   );
 
   async function handleLike() {
@@ -136,13 +133,8 @@ export function LikeButton({ postId, initialLikes }) {
     await likePost(postId);
   }
 
-  return (
-    <button onClick={handleLike}>
-      Likes: {optimisticLikes}
-    </button>
-  );
+  return <button onClick={handleLike}>Likes: {optimisticLikes}</button>;
 }
-
 ```
 
 ---

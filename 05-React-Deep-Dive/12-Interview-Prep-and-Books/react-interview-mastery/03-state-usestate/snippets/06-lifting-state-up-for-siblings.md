@@ -1,8 +1,8 @@
 # Lifting State Up So Two Siblings Stay in Sync
 
-```jsx
+```js
 function Parent() {
-  const [query, setQuery] = React.useState('');
+  const [query, setQuery] = React.useState("");
   return (
     <>
       <SearchInput value={query} onChange={setQuery} />
@@ -11,7 +11,7 @@ function Parent() {
   );
 }
 function SearchInput({ value, onChange }) {
-  return <input value={value} onChange={e => onChange(e.target.value)} />;
+  return <input value={value} onChange={(e) => onChange(e.target.value)} />;
 }
 function ResultsCount({ query }) {
   return <p>Searching for: "{query}"</p>;

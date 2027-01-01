@@ -1,5 +1,4 @@
 ```js
-
 function myInterval(func, delay) {
   const intervalId = setInterval(func, delay);
   return function cancel() {
@@ -63,7 +62,7 @@ Your code correctly implements a custom `myInterval` function with cancellation.
 
 Great job!
 
-*************************
+---
 
 # `cancelInterval.md`** – Implement a Custom Interval with Cancellation**
 
@@ -287,7 +286,7 @@ Here, the next execution is scheduled only after the previous Promise settles.
 
 Imagine a dashboard that refreshes account information periodically.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Dashboard() {
@@ -449,7 +448,7 @@ Each invocation has its own closure.
 const first = myInterval(() => console.log("First"), 1000);
 const second = myInterval(() => console.log("Second"), 2000);
 
-first();  // Cancels only first interval
+first(); // Cancels only first interval
 second(); // Cancels only second interval
 ```
 
@@ -722,7 +721,7 @@ function pollApi(url, delay) {
 
     try {
       const response = await fetch(url, {
-        signal: controller.signal
+        signal: controller.signal,
       });
 
       if (!response.ok) {
@@ -766,7 +765,7 @@ There are two cancellation mechanisms:
 
 Use `useEffect()` cleanup.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Timer() {
@@ -774,7 +773,7 @@ function Timer() {
 
   useEffect(() => {
     const intervalId = setInterval(() => {
-      setCount(previous => previous + 1);
+      setCount((previous) => previous + 1);
     }, 1000);
 
     return () => {
@@ -800,7 +799,7 @@ export default Timer;
 **Why use a functional state update?**
 
 ```javascript
-setCount(previous => previous + 1);
+setCount((previous) => previous + 1);
 ```
 
 It uses the latest state value without needing to add `count` to the effect dependencies.

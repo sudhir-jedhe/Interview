@@ -1,11 +1,11 @@
 # Output-Based: Inline Object Dependency Defeats useMemo
 
-```jsx
+```js
 function SearchPanel({ query }) {
   const options = { caseSensitive: false };
 
   const results = useMemo(() => {
-    console.log('searching');
+    console.log("searching");
     return search(query, options);
   }, [query, options]);
 

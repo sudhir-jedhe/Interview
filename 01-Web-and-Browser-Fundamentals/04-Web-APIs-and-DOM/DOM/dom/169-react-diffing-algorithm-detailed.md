@@ -4,7 +4,7 @@ The core challenge:
 
 When state changes:
 
-```jsx
+```js
 setCount(count + 1);
 ```
 
@@ -22,7 +22,7 @@ without rebuilding the entire UI.
 
 ### Before
 
-```jsx
+```js
 <button>Click</button>
 ```
 
@@ -39,7 +39,7 @@ Virtual DOM:
 
 ### After
 
-```jsx
+```js
 <button>Submit</button>
 ```
 
@@ -80,13 +80,13 @@ Internal React training material describes this process as comparing the old and
 
 Before:
 
-```jsx
+```js
 <div />
 ```
 
 After:
 
-```jsx
+```js
 <span />
 ```
 
@@ -111,13 +111,13 @@ Create New Tree
 
 Before:
 
-```jsx
+```js
 <div className="red" />
 ```
 
 After:
 
-```jsx
+```js
 <div className="blue" />
 ```
 
@@ -137,13 +137,13 @@ instead of recreating the entire node.
 
 Before:
 
-```jsx
+```js
 <button>Click</button>
 ```
 
 After:
 
-```jsx
+```js
 <button>Submit</button>
 ```
 
@@ -163,13 +163,13 @@ Only the text changes.
 
 Bad:
 
-```jsx
+```js
 items.map((item) => <Row />);
 ```
 
 Good:
 
-```jsx
+```js
 items.map((item) => <Row key={item.id} />);
 ```
 
@@ -207,4 +207,3 @@ because React assumes:
 These assumptions make reconciliation practical for large applications.
 
 ---
-

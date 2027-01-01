@@ -66,7 +66,7 @@ Components should communicate through clearly defined interfaces.
 
 For example, a parent component passes data to a child through props, and the child communicates events through callbacks.
 
-```jsx
+```js
 function PaymentForm({ onPaymentSubmit }) {
   const handleSubmit = () => {
     onPaymentSubmit({
@@ -75,11 +75,7 @@ function PaymentForm({ onPaymentSubmit }) {
     });
   };
 
-  return (
-    <button onClick={handleSubmit}>
-      Submit Payment
-    </button>
-  );
+  return <button onClick={handleSubmit}>Submit Payment</button>;
 }
 
 function PaymentPage() {
@@ -87,9 +83,7 @@ function PaymentPage() {
     console.log("Payment details:", payment);
   };
 
-  return (
-    <PaymentForm onPaymentSubmit={handlePayment} />
-  );
+  return <PaymentForm onPaymentSubmit={handlePayment} />;
 }
 ```
 
@@ -149,10 +143,9 @@ function useAccountDetails(accountId) {
 
     async function fetchAccount() {
       try {
-        const response = await fetch(
-          `/api/accounts/${accountId}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/accounts/${accountId}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Failed to fetch account");
@@ -204,14 +197,12 @@ Instead, inject dependencies through providers or function parameters.
 
 Example:
 
-```jsx
+```js
 const ApiContext = createContext(null);
 
 function ApiProvider({ children, apiClient }) {
   return (
-    <ApiContext.Provider value={apiClient}>
-      {children}
-    </ApiContext.Provider>
+    <ApiContext.Provider value={apiClient}>{children}</ApiContext.Provider>
   );
 }
 

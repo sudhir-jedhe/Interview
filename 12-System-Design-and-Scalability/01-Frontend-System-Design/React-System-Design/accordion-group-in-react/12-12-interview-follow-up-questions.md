@@ -26,7 +26,7 @@ framer-motion
 
 Example:
 
-```jsx
+```js
 <motion.div
   initial={{
     height: 0,
@@ -53,7 +53,7 @@ contentRef.current.scrollHeight;
 
 Then apply:
 
-```jsx
+```js
 style={{
   maxHeight: `${height}px`
 }}
@@ -70,4 +70,3 @@ Use CSS-only accordion:
 No JS required.
 
 ---
-

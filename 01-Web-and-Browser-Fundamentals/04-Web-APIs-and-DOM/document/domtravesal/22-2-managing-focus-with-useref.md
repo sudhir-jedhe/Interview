@@ -2,31 +2,21 @@
 
 A very common React interview topic.
 
-***
+---
 
 ## Auto Focus Input
 
-```jsx
-import {
-  useEffect,
-  useRef
-} from "react";
+```js
+import { useEffect, useRef } from "react";
 
 function LoginForm() {
-
-  const emailRef =
-    useRef(null);
+  const emailRef = useRef(null);
 
   useEffect(() => {
     emailRef.current.focus();
   }, []);
 
-  return (
-    <input
-      ref={emailRef}
-      placeholder="Email"
-    />
-  );
+  return <input ref={emailRef} placeholder="Email" />;
 }
 ```
 
@@ -38,64 +28,42 @@ Page Loads
 Input Automatically Focused
 ```
 
-***
+---
 
 ## Focus Next Input
 
-```jsx
-import {
-  useRef
-} from "react";
+```js
+import { useRef } from "react";
 
 function Form() {
+  const passwordRef = useRef(null);
 
-  const passwordRef =
-    useRef(null);
-
-  const handleEnter =
-    (event) => {
-
-      if (
-        event.key === "Enter"
-      ) {
-
-        passwordRef.current
-          .focus();
-      }
-    };
+  const handleEnter = (event) => {
+    if (event.key === "Enter") {
+      passwordRef.current.focus();
+    }
+  };
 
   return (
     <>
-      <input
-        placeholder="Username"
-        onKeyDown={
-          handleEnter
-        }
-      />
+      <input placeholder="Username" onKeyDown={handleEnter} />
 
-      <input
-        ref={passwordRef}
-        placeholder="Password"
-      />
+      <input ref={passwordRef} placeholder="Password" />
     </>
   );
 }
 ```
 
-***
+---
 
 ## Focus Invalid Field
 
-```jsx
-const emailRef =
-  useRef();
+```js
+const emailRef = useRef();
 
 function submit() {
-
   if (!email) {
-
-    emailRef.current
-      .focus();
+    emailRef.current.focus();
 
     return;
   }
@@ -110,5 +78,4 @@ Validation
 Accessibility (WCAG)
 ```
 
-***
-
+---

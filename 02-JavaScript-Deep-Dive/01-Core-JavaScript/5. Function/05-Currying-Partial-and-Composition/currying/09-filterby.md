@@ -1,40 +1,44 @@
 Here's an updated version of the `filterBy` function with additional enhancements for more flexible and complex filtering logic. This allows you to filter by properties, handle case-insensitive matches, or even support inequality filters (like greater than or less than).
 
 ```javascript
-const filterBy = (propertyName, condition = 'equals', ignoreCase = false) => {
-    return (propertyValue) => {
-        return (dataArray) => {
-            return dataArray.filter((item) => {
-                let itemValue = item[propertyName];
-                if (ignoreCase && typeof itemValue === 'string' && typeof propertyValue === 'string') {
-                    itemValue = itemValue.toLowerCase();
-                    propertyValue = propertyValue.toLowerCase();
-                }
+const filterBy = (propertyName, condition = "equals", ignoreCase = false) => {
+  return (propertyValue) => {
+    return (dataArray) => {
+      return dataArray.filter((item) => {
+        let itemValue = item[propertyName];
+        if (
+          ignoreCase &&
+          typeof itemValue === "string" &&
+          typeof propertyValue === "string"
+        ) {
+          itemValue = itemValue.toLowerCase();
+          propertyValue = propertyValue.toLowerCase();
+        }
 
-                switch (condition) {
-                    case 'equals':
-                        return itemValue === propertyValue;
-                    case 'greaterThan':
-                        return itemValue > propertyValue;
-                    case 'lessThan':
-                        return itemValue < propertyValue;
-                    case 'includes':
-                        return itemValue.includes(propertyValue);
-                    default:
-                        return itemValue === propertyValue;
-                }
-            });
-        };
+        switch (condition) {
+          case "equals":
+            return itemValue === propertyValue;
+          case "greaterThan":
+            return itemValue > propertyValue;
+          case "lessThan":
+            return itemValue < propertyValue;
+          case "includes":
+            return itemValue.includes(propertyValue);
+          default:
+            return itemValue === propertyValue;
+        }
+      });
     };
+  };
 };
 
 // Sample mock data
 const MOCK_DATA = [
-    { id: 1, name: "John", email: "john@example.com", age: 25 },
-    { id: 2, name: "Jane", email: "jane@example.com", age: 30 },
-    { id: 3, name: "Michael", email: "michael@test.com", age: 35 },
-    { id: 4, name: "Emma", email: "emma@example.com", age: 22 },
-    { id: 5, name: "William", email: "william@example.com", age: 28 },
+  { id: 1, name: "John", email: "john@example.com", age: 25 },
+  { id: 2, name: "Jane", email: "jane@example.com", age: 30 },
+  { id: 3, name: "Michael", email: "michael@test.com", age: 35 },
+  { id: 4, name: "Emma", email: "emma@example.com", age: 22 },
+  { id: 5, name: "William", email: "william@example.com", age: 28 },
 ];
 
 // Example usage:
@@ -71,26 +75,26 @@ console.log("Filtered by email (includes 'example'):", filteredByEmail);
 
 - **Filtering by name (`equals` condition):**
 
-    ```javascript
-    const filteredByName = filterByName("Michael")(MOCK_DATA);
-    console.log(filteredByName); // [{ id: 3, name: "Michael", email: "michael@test.com", age: 35 }]
-    ```
+  ```javascript
+  const filteredByName = filterByName("Michael")(MOCK_DATA);
+  console.log(filteredByName); // [{ id: 3, name: "Michael", email: "michael@test.com", age: 35 }]
+  ```
 
 - **Filtering by age (`greaterThan` condition):**
 
-    ```javascript
-    const filterByAgeGreaterThan = filterBy("age", "greaterThan");
-    const filteredByAge = filterByAgeGreaterThan(25)(MOCK_DATA);
-    console.log(filteredByAge); // [{ id: 2, name: "Jane", email: "jane@example.com", age: 30 }, { id: 3, name: "Michael", email: "michael@test.com", age: 35 }]
-    ```
+  ```javascript
+  const filterByAgeGreaterThan = filterBy("age", "greaterThan");
+  const filteredByAge = filterByAgeGreaterThan(25)(MOCK_DATA);
+  console.log(filteredByAge); // [{ id: 2, name: "Jane", email: "jane@example.com", age: 30 }, { id: 3, name: "Michael", email: "michael@test.com", age: 35 }]
+  ```
 
 - **Filtering by email (`includes` condition, case-insensitive):**
 
-    ```javascript
-    const filterByEmailIncludes = filterBy("email", "includes", true); // Case-insensitive
-    const filteredByEmail = filterByEmailIncludes("example")(MOCK_DATA);
-    console.log(filteredByEmail); // All users with 'example' in their email address
-    ```
+  ```javascript
+  const filterByEmailIncludes = filterBy("email", "includes", true); // Case-insensitive
+  const filteredByEmail = filterByEmailIncludes("example")(MOCK_DATA);
+  console.log(filteredByEmail); // All users with 'example' in their email address
+  ```
 
 ### **Output:**
 
@@ -102,7 +106,7 @@ Filtered by email (includes 'example'): [ { id: 1, name: 'John', email: 'john@ex
 
 This implementation is flexible and allows you to easily adjust the filter logic based on the specific condition or comparison type required.
 
-************************
+---
 
 # `filterBy()`** in JavaScript — Currying, Higher-Order Functions & Array Filtering**
 
@@ -123,11 +127,7 @@ However, there are a few implementation issues worth correcting for a senior-lev
 Your implementation:
 
 ```javascript
-const filterBy = (
-  propertyName,
-  condition = "equals",
-  ignoreCase = false
-) => {
+const filterBy = (propertyName, condition = "equals", ignoreCase = false) => {
   return (propertyValue) => {
     return (dataArray) => {
       return dataArray.filter((item) => {
@@ -181,9 +181,7 @@ For example:
 const filterBy = (propertyName) => {
   return (propertyValue) => {
     return (dataArray) => {
-      return dataArray.filter(
-        item => item[propertyName] === propertyValue
-      );
+      return dataArray.filter((item) => item[propertyName] === propertyValue);
     };
   };
 };
@@ -199,7 +197,7 @@ Even after the outer functions have finished executing.
 ### **C. Array filter method**
 
 ```javascript
-dataArray.filter(item => item.age > 25);
+dataArray.filter((item) => item.age > 25);
 ```
 
 `filter()` creates a new array containing elements for which the callback returns a truthy value.
@@ -234,11 +232,7 @@ This is unnecessary mutation. Normalize values into separate local variables ins
 Here is a more robust version suitable for interview discussion.
 
 ```javascript
-const filterBy = (
-  propertyName,
-  condition = "equals",
-  ignoreCase = false
-) => {
+const filterBy = (propertyName, condition = "equals", ignoreCase = false) => {
   return (propertyValue) => {
     return (dataArray) => {
       if (!Array.isArray(dataArray)) {
@@ -313,7 +307,7 @@ const MOCK_DATA = [
   { id: 2, name: "Jane", email: "jane@example.com", age: 30 },
   { id: 3, name: "Michael", email: "michael@test.com", age: 35 },
   { id: 4, name: "Emma", email: "emma@example.com", age: 22 },
-  { id: 5, name: "William", email: "william@example.com", age: 28 }
+  { id: 5, name: "William", email: "william@example.com", age: 28 },
 ];
 
 const filterByName = filterBy("name");
@@ -322,41 +316,29 @@ const filterByAge = filterBy("age", "greaterThan");
 
 const filterByEmail = filterBy("email", "includes", true);
 
-console.log(
-  filterByName("Michael")(MOCK_DATA)
-);
+console.log(filterByName("Michael")(MOCK_DATA));
 
-console.log(
-  filterByAge(25)(MOCK_DATA)
-);
+console.log(filterByAge(25)(MOCK_DATA));
 
-console.log(
-  filterByEmail("EXAMPLE")(MOCK_DATA)
-);
+console.log(filterByEmail("EXAMPLE")(MOCK_DATA));
 ```
 
 Expected results
 
 ```javascript
 // Name = Michael
-[
-  { id: 3, name: "Michael", email: "michael@test.com", age: 35 }
-]
-
-// Age > 25
-[
-  { id: 2, name: "Jane", email: "jane@example.com", age: 30 },
+[{ id: 3, name: "Michael", email: "michael@test.com", age: 35 }][
+  // Age > 25
+  ({ id: 2, name: "Jane", email: "jane@example.com", age: 30 },
   { id: 3, name: "Michael", email: "michael@test.com", age: 35 },
-  { id: 5, name: "William", email: "william@example.com", age: 28 }
-]
-
-// Email includes "EXAMPLE", case-insensitive
-[
-  { id: 1, name: "John", email: "john@example.com", age: 25 },
+  { id: 5, name: "William", email: "william@example.com", age: 28 })
+][
+  // Email includes "EXAMPLE", case-insensitive
+  ({ id: 1, name: "John", email: "john@example.com", age: 25 },
   { id: 2, name: "Jane", email: "jane@example.com", age: 30 },
   { id: 4, name: "Emma", email: "emma@example.com", age: 22 },
-  { id: 5, name: "William", email: "william@example.com", age: 28 }
-]
+  { id: 5, name: "William", email: "william@example.com", age: 28 })
+];
 ```
 
 ## **6. Real-world React application scenario**
@@ -370,7 +352,7 @@ const employees = [
   { id: 1, name: "John", department: "IT", salary: 60000 },
   { id: 2, name: "Jane", department: "HR", salary: 45000 },
   { id: 3, name: "Michael", department: "IT", salary: 80000 },
-  { id: 4, name: "Emma", department: "Finance", salary: 70000 }
+  { id: 4, name: "Emma", department: "Finance", salary: 70000 },
 ];
 ```
 
@@ -379,16 +361,16 @@ You can reuse the same filtering utility:
 ```javascript
 const itEmployees = filterBy("department")("IT")(employees);
 
-const highSalaryEmployees =
-  filterBy("salary", "greaterThan")(60000)(employees);
+const highSalaryEmployees = filterBy("salary", "greaterThan")(60000)(employees);
 
-const employeesNamedJohn =
-  filterBy("name", "includes", true)("john")(employees);
+const employeesNamedJohn = filterBy("name", "includes", true)("john")(
+  employees,
+);
 ```
 
 In React:
 
-```jsx
+```js
 import { useMemo, useState } from "react";
 
 function EmployeeDashboard({ employees }) {
@@ -409,7 +391,7 @@ function EmployeeDashboard({ employees }) {
         <option value="Finance">Finance</option>
       </select>
 
-      {filteredEmployees.map(employee => (
+      {filteredEmployees.map((employee) => (
         <div key={employee.id}>
           {employee.name} - {employee.department}
         </div>
@@ -462,9 +444,7 @@ For example:
 
 ```javascript
 const filteredEmployees = employees.filter(
-  employee =>
-    employee.department === "IT" &&
-    employee.salary > 60000
+  (employee) => employee.department === "IT" && employee.salary > 60000,
 );
 ```
 
@@ -474,30 +454,22 @@ Use a property-path accessor rather than direct indexing:
 
 ```javascript
 function getValue(object, path) {
-  return path.split(".").reduce(
-    (current, key) => current?.[key],
-    object
-  );
+  return path.split(".").reduce((current, key) => current?.[key], object);
 }
 
-console.log(
-  getValue(
-    { address: { city: "Pune" } },
-    "address.city"
-  )
-); // Pune
+console.log(getValue({ address: { city: "Pune" } }, "address.city")); // Pune
 ```
 
 Then replace:
 
 ```javascript
-item[propertyName]
+item[propertyName];
 ```
 
 with:
 
 ```javascript
-getValue(item, propertyName)
+getValue(item, propertyName);
 ```
 
 ## **8. Final revision**

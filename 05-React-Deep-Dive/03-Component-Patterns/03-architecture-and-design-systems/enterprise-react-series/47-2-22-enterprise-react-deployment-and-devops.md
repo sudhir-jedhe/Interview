@@ -208,7 +208,7 @@ Example `public/config.js`:
 
 ```js
 window.APP_CONFIG = {
-  API_BASE_URL: "https://api.example.com"
+  API_BASE_URL: "https://api.example.com",
 };
 ```
 
@@ -703,7 +703,7 @@ const logEvent = {
   message: "Failed to load portfolio",
   timestamp: new Date().toISOString(),
   requestId: "req-12345",
-  component: "PortfolioDashboard"
+  component: "PortfolioDashboard",
 };
 
 console.error(logEvent);
@@ -754,13 +754,13 @@ class ErrorBoundary extends React.Component {
     super(props);
 
     this.state = {
-      hasError: false
+      hasError: false,
     };
   }
 
   static getDerivedStateFromError() {
     return {
-      hasError: true
+      hasError: true,
     };
   }
 
@@ -784,7 +784,7 @@ export default ErrorBoundary;
 
 Usage:
 
-```jsx
+```js
 <ErrorBoundary>
   <App />
 </ErrorBoundary>
@@ -807,7 +807,9 @@ Handle these separately and report unhandled promise rejections and other releva
 Production JavaScript is often minified:
 
 ```js
-function a(){throw new Error("Failed")}
+function a() {
+  throw new Error("Failed");
+}
 ```
 
 Source maps allow error tracking tools to map minified stack traces back to original source files and lines.
@@ -1196,4 +1198,3 @@ Try answering these scenarios without looking at the explanations:
 **Recommended next topic:**
 
 **2.23 – Enterprise React Architecture and System Design: Micro Frontends, Monorepos, Module Federation, Scalability, Design Systems, API Gateway, BFF Pattern, SSR, and Enterprise Application Architecture.**
-

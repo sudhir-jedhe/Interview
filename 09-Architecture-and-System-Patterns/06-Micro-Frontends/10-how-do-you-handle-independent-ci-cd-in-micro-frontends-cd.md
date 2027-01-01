@@ -36,9 +36,9 @@ Here is the industry-standard architecture, workflow, and safety safeguards for 
 
 **Never overwrite `remoteEntry.js` in place at the root CDN path.** Overwriting `[https://cdn.example.com/checkout/remoteEntry.js](https://cdn.example.com/checkout/remoteEntry.js)` introduces race conditions where users currently on the site request old chunk hashes that no longer exist, throwing `ChunkLoadError`.
 
-* **Immutable Deployments:** Upload every build to a unique versioned folder on S3/CDN:
-`[https://cdn.example.com/checkout/v1.4.2/remoteEntry.js](https://cdn.example.com/checkout/v1.4.2/remoteEntry.js)`
-* **Manifest File:** Maintain a lightweight JSON manifest or dynamic config service that maps remote names to active version URLs:
+- **Immutable Deployments:** Upload every build to a unique versioned folder on S3/CDN:
+  `[https://cdn.example.com/checkout/v1.4.2/remoteEntry.js](https://cdn.example.com/checkout/v1.4.2/remoteEntry.js)`
+- **Manifest File:** Maintain a lightweight JSON manifest or dynamic config service that maps remote names to active version URLs:
 
 ```json
 // https://cdn.example.com/manifest.json
@@ -46,7 +46,6 @@ Here is the industry-standard architecture, workflow, and safety safeguards for 
   "cartMfe": "https://cdn.example.com/cart/v2.1.0/remoteEntry.js",
   "checkoutMfe": "https://cdn.example.com/checkout/v1.4.2/remoteEntry.js"
 }
-
 ```
 
 When a Remote MFE deploys, its CI/CD pipeline uploads the new build folder (`v1.4.3`) and atomically updates the key in `manifest.json`. The Host reads this manifest at runtime, ensuring instant, zero-downtime cutovers without rebuilding the Host.
@@ -57,8 +56,8 @@ When a Remote MFE deploys, its CI/CD pipeline uploads the new build folder (`v1.
 
 Because Remotes update independently of the Host, **breaking changes to props or exported modules will break the runtime**.
 
-* **Additive-Only Changes:** Treat exported component props as a public API. Add new optional props instead of deleting or renaming existing required props.
-* **Semantic Versioning (SemVer):** Tag releases in CI/CD. Major breaking contract changes must be exposed under a new export name or route path so the Host can transition safely:
+- **Additive-Only Changes:** Treat exported component props as a public API. Add new optional props instead of deleting or renaming existing required props.
+- **Semantic Versioning (SemVer):** Tag releases in CI/CD. Major breaking contract changes must be exposed under a new export name or route path so the Host can transition safely:
 
 ```javascript
 // Exposing a new contract version without breaking legacy host apps
@@ -79,13 +78,12 @@ Your CI/CD pipeline cannot catch 100% of runtime network drops or unexpected JS 
 
 Wrap every remote component in a React `ErrorBoundary`. If a newly deployed Remote throws an unhandled exception or fails to fetch over the network, only that specific widget crashes into a fallback UI—not the entire application.
 
-```jsx
+```js
 <RemoteErrorBoundary fallback={<FallbackBanner />}>
   <Suspense fallback={<SkeletonLoader />}>
     <RemoteCheckout />
   </Suspense>
 </RemoteErrorBoundary>
-
 ```
 
 ##### B. Contract Validation (TypeScript / Zod)
@@ -102,9 +100,9 @@ Before promoting a Remote MFE deployment to 100% production traffic, run automat
 2. **Run Headless E2E Tests (Playwright / Cypress):** Spin up a headless browser running the **Production Host App** pointed to the **Staging Remote URL**.
 3. **Verify Mount & Smoke Checks:** Verify that:
 
-* No unhandled console errors or `ChunkLoadError` exceptions are thrown.
-* Shared singletons (React, React-DOM) match expected versions.
-* The remote container mounts and renders critical DOM nodes.
+- No unhandled console errors or `ChunkLoadError` exceptions are thrown.
+- Shared singletons (React, React-DOM) match expected versions.
+- The remote container mounts and renders critical DOM nodes.
 
 ---
 
@@ -117,7 +115,7 @@ name: Remote MFE CI/CD Pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build-and-deploy:
@@ -127,7 +125,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
+          cache: "npm"
 
       - name: Install & Run Tests
         run: |
@@ -182,7 +180,6 @@ jobs:
           aws cloudfront create-invalidation \
             --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \
             --paths "/manifest.json"
-
 ```
 
 ---

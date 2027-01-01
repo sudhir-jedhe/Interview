@@ -40,8 +40,8 @@ However, this approach has some limitations.
   - Example:
 
     ```javascript
-    const str = 'a';
-    const strObj = new String('a');
+    const str = "a";
+    const strObj = new String("a");
     str === strObj; // false
     equals([str], [strObj]); // true, which is incorrect
     ```
@@ -61,14 +61,12 @@ Due to these issues, `JSON.stringify()` is not always reliable for comparing arr
 To compare arrays by value, we can check that the arrays have the same length and then iterate through each element using `Array.prototype.every()`. This approach avoids the serialization issues and works for most use cases.
 
 ```javascript
-const equals = (a, b) =>
-  a.length === b.length &&
-  a.every((v, i) => v === b[i]);
+const equals = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 
 const a = [1, 2, 3];
 const b = [1, 2, 3];
-const str = 'a';
-const strObj = new String('a');
+const str = "a";
+const strObj = new String("a");
 
 console.log(equals(a, b)); // true
 console.log(equals([str], [strObj])); // false
@@ -90,7 +88,7 @@ const deepEquals = (a, b) => {
   return a.every((v, i) => {
     if (Array.isArray(v) && Array.isArray(b[i])) {
       return deepEquals(v, b[i]); // Recursively compare arrays
-    } else if (typeof v === 'object' && typeof b[i] === 'object') {
+    } else if (typeof v === "object" && typeof b[i] === "object") {
       return deepEquals(Object.entries(v), Object.entries(b[i])); // Recursively compare objects
     } else {
       return v === b[i]; // For primitive values
@@ -118,8 +116,8 @@ const equalsIgnoreOrder = (a, b) => {
   if (a.length !== b.length) return false;
   const uniqueValues = new Set([...a, ...b]);
   for (const v of uniqueValues) {
-    const aCount = a.filter(e => e === v).length;
-    const bCount = b.filter(e => e === v).length;
+    const aCount = a.filter((e) => e === v).length;
+    const bCount = b.filter((e) => e === v).length;
     if (aCount !== bCount) return false;
   }
   return true;
@@ -194,8 +192,7 @@ Time complexity: O(1).
 ## **2. Comparison using **`JSON.stringify()`
 
 ```javascript
-const equals = (a, b) =>
-    JSON.stringify(a) === JSON.stringify(b);
+const equals = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 console.log(equals([1, 2, 3], [1, 2, 3])); // true
 ```
@@ -232,19 +229,17 @@ Your implementation is correct for dense arrays containing primitives when stric
 
 ```javascript
 function shallowEqual(a, b) {
-    if (a === b) return true;
+  if (a === b) return true;
 
-    if (!Array.isArray(a) || !Array.isArray(b)) {
-        return false;
-    }
+  if (!Array.isArray(a) || !Array.isArray(b)) {
+    return false;
+  }
 
-    if (a.length !== b.length) {
-        return false;
-    }
+  if (a.length !== b.length) {
+    return false;
+  }
 
-    return a.every((value, index) =>
-        value === b[index]
-    );
+  return a.every((value, index) => value === b[index]);
 }
 
 console.log(shallowEqual([1, 2, 3], [1, 2, 3]));
@@ -277,7 +272,7 @@ const a = new Array(1);
 const b = [undefined];
 
 console.log(a.every(() => false)); // true
-console.log(shallowEqual(a, b));   // true
+console.log(shallowEqual(a, b)); // true
 ```
 
 This may be incorrect if you want to distinguish an empty slot from an explicitly stored `undefined`.
@@ -286,25 +281,25 @@ A more precise shallow comparison is:
 
 ```javascript
 function shallowEqual(a, b) {
-    if (a === b) return true;
+  if (a === b) return true;
 
-    if (!Array.isArray(a) || !Array.isArray(b)) {
-        return false;
+  if (!Array.isArray(a) || !Array.isArray(b)) {
+    return false;
+  }
+
+  if (a.length !== b.length) return false;
+
+  for (let i = 0; i < a.length; i++) {
+    if (i in a !== i in b) {
+      return false;
     }
 
-    if (a.length !== b.length) return false;
-
-    for (let i = 0; i < a.length; i++) {
-        if ((i in a) !== (i in b)) {
-            return false;
-        }
-
-        if (i in a && !Object.is(a[i], b[i])) {
-            return false;
-        }
+    if (i in a && !Object.is(a[i], b[i])) {
+      return false;
     }
+  }
 
-    return true;
+  return true;
 }
 ```
 
@@ -317,7 +312,7 @@ Complexity: O(n) time and O(1) auxiliary space.
 Your recursive implementation has a significant issue:
 
 ```javascript
-deepEquals(Object.entries(v), Object.entries(b[i]))
+deepEquals(Object.entries(v), Object.entries(b[i]));
 ```
 
 `Object.entries()` converts objects into arrays of key-value pairs, but it does not correctly handle all object comparison cases, such as property ordering, different object types, sparse arrays, and circular references.
@@ -328,92 +323,84 @@ Here's a better implementation for **arrays and plain objects**, including circu
 
 ```javascript
 function deepEqual(a, b, seen = new WeakMap()) {
-    // Handles identical references, primitives, NaN,
-    // and distinguishes +0 from -0.
-    if (Object.is(a, b)) return true;
+  // Handles identical references, primitives, NaN,
+  // and distinguishes +0 from -0.
+  if (Object.is(a, b)) return true;
 
-    if (typeof a !== "object" || a === null ||
-        typeof b !== "object" || b === null) {
-        return false;
+  if (
+    typeof a !== "object" ||
+    a === null ||
+    typeof b !== "object" ||
+    b === null
+  ) {
+    return false;
+  }
+
+  // Only support arrays and plain objects.
+  const isArrayA = Array.isArray(a);
+  const isArrayB = Array.isArray(b);
+
+  if (isArrayA !== isArrayB) return false;
+
+  const protoA = Object.getPrototypeOf(a);
+  const protoB = Object.getPrototypeOf(b);
+
+  if (protoA !== protoB) return false;
+
+  // Circular reference protection.
+  let matched = seen.get(a);
+
+  if (matched?.has(b)) return true;
+
+  if (!matched) {
+    matched = new WeakSet();
+    seen.set(a, matched);
+  }
+
+  matched.add(b);
+
+  // Compare own enumerable string and symbol keys.
+  const keysA = Reflect.ownKeys(a).filter((key) =>
+    Object.prototype.propertyIsEnumerable.call(a, key),
+  );
+
+  const keysB = Reflect.ownKeys(b).filter((key) =>
+    Object.prototype.propertyIsEnumerable.call(b, key),
+  );
+
+  if (keysA.length !== keysB.length) return false;
+
+  for (const key of keysA) {
+    if (!Object.prototype.hasOwnProperty.call(b, key)) {
+      return false;
     }
 
-    // Only support arrays and plain objects.
-    const isArrayA = Array.isArray(a);
-    const isArrayB = Array.isArray(b);
-
-    if (isArrayA !== isArrayB) return false;
-
-    const protoA = Object.getPrototypeOf(a);
-    const protoB = Object.getPrototypeOf(b);
-
-    if (protoA !== protoB) return false;
-
-    // Circular reference protection.
-    let matched = seen.get(a);
-
-    if (matched?.has(b)) return true;
-
-    if (!matched) {
-        matched = new WeakSet();
-        seen.set(a, matched);
+    if (
+      !Object.prototype.propertyIsEnumerable.call(b, key) ||
+      !deepEqual(a[key], b[key], seen)
+    ) {
+      return false;
     }
+  }
 
-    matched.add(b);
-
-    // Compare own enumerable string and symbol keys.
-    const keysA = Reflect.ownKeys(a).filter(key =>
-        Object.prototype.propertyIsEnumerable.call(a, key)
-    );
-
-    const keysB = Reflect.ownKeys(b).filter(key =>
-        Object.prototype.propertyIsEnumerable.call(b, key)
-    );
-
-    if (keysA.length !== keysB.length) return false;
-
-    for (const key of keysA) {
-        if (!Object.prototype.hasOwnProperty.call(b, key)) {
-            return false;
-        }
-
-        if (
-            !Object.prototype.propertyIsEnumerable.call(b, key) ||
-            !deepEqual(a[key], b[key], seen)
-        ) {
-            return false;
-        }
-    }
-
-    return true;
+  return true;
 }
 ```
 
 ### **Test cases**
 
 ```javascript
-console.log(
-    deepEqual([1, 2], [1, 2])
-); // true
+console.log(deepEqual([1, 2], [1, 2])); // true
 
-console.log(
-    deepEqual([[1, 2], { x: 3 }], [[1, 2], { x: 3 }])
-); // true
+console.log(deepEqual([[1, 2], { x: 3 }], [[1, 2], { x: 3 }])); // true
 
-console.log(
-    deepEqual({ a: 1, b: 2 }, { b: 2, a: 1 })
-); // true
+console.log(deepEqual({ a: 1, b: 2 }, { b: 2, a: 1 })); // true
 
-console.log(
-    deepEqual([1, { x: 2 }], [1, { x: 3 }])
-); // false
+console.log(deepEqual([1, { x: 2 }], [1, { x: 3 }])); // false
 
-console.log(
-    deepEqual([NaN], [NaN])
-); // true
+console.log(deepEqual([NaN], [NaN])); // true
 
-console.log(
-    deepEqual([0], [-0])
-); // false
+console.log(deepEqual([0], [-0])); // false
 ```
 
 Circular reference example:
@@ -465,32 +452,29 @@ A better approach is to use a frequency `Map`.
 
 ```javascript
 function equalsIgnoreOrder(a, b) {
-    if (a.length !== b.length) return false;
+  if (a.length !== b.length) return false;
 
-    const frequency = new Map();
+  const frequency = new Map();
 
-    for (const value of a) {
-        frequency.set(
-            value,
-            (frequency.get(value) || 0) + 1
-        );
+  for (const value of a) {
+    frequency.set(value, (frequency.get(value) || 0) + 1);
+  }
+
+  for (const value of b) {
+    const count = frequency.get(value) || 0;
+
+    if (count === 0) {
+      return false;
     }
 
-    for (const value of b) {
-        const count = frequency.get(value) || 0;
-
-        if (count === 0) {
-            return false;
-        }
-
-        if (count === 1) {
-            frequency.delete(value);
-        } else {
-            frequency.set(value, count - 1);
-        }
+    if (count === 1) {
+      frequency.delete(value);
+    } else {
+      frequency.set(value, count - 1);
     }
+  }
 
-    return frequency.size === 0;
+  return frequency.size === 0;
 }
 ```
 
@@ -531,13 +515,9 @@ Now process `b`:
 The map becomes empty, so the arrays are equal.
 
 ```javascript
-console.log(
-    equalsIgnoreOrder([1, 2, 2, 3], [3, 2, 1, 2])
-); // true
+console.log(equalsIgnoreOrder([1, 2, 2, 3], [3, 2, 1, 2])); // true
 
-console.log(
-    equalsIgnoreOrder([1, 2, 2], [1, 1, 2])
-); // false
+console.log(equalsIgnoreOrder([1, 2, 2], [1, 1, 2])); // false
 ```
 
 **Complexity:**
@@ -551,14 +531,12 @@ This works with primitives and object references. Two separately created objects
 
 ```javascript
 function equalsIgnoreOrder(a, b) {
-    if (a.length !== b.length) return false;
+  if (a.length !== b.length) return false;
 
-    const sortedA = [...a].sort((x, y) => x - y);
-    const sortedB = [...b].sort((x, y) => x - y);
+  const sortedA = [...a].sort((x, y) => x - y);
+  const sortedB = [...b].sort((x, y) => x - y);
 
-    return sortedA.every((value, index) =>
-        Object.is(value, sortedB[index])
-    );
+  return sortedA.every((value, index) => Object.is(value, sortedB[index]));
 }
 ```
 
@@ -589,19 +567,19 @@ One correction to the deep comparison implementation above: add these checks imm
 
 ```javascript
 if (isArrayA && a.length !== b.length) {
-    return false;
+  return false;
 }
 
 if (!isArrayA) {
-    const isPlainObject = value => {
-        const proto = Object.getPrototypeOf(value);
+  const isPlainObject = (value) => {
+    const proto = Object.getPrototypeOf(value);
 
-        return proto === Object.prototype || proto === null;
-    };
+    return proto === Object.prototype || proto === null;
+  };
 
-    if (!isPlainObject(a) || !isPlainObject(b)) {
-        return false;
-    }
+  if (!isPlainObject(a) || !isPlainObject(b)) {
+    return false;
+  }
 }
 ```
 
@@ -626,10 +604,7 @@ Array comparison is particularly important in React when deciding whether data h
 
 ```javascript
 const arePropsEqual = (previousProps, nextProps) => {
-    return shallowEqual(
-        previousProps.items,
-        nextProps.items
-    );
+  return shallowEqual(previousProps.items, nextProps.items);
 };
 
 export default React.memo(ProductList, arePropsEqual);
@@ -645,10 +620,7 @@ However, if array elements are objects, this shallow comparison only checks thei
 const previousSelected = [1, 2, 3];
 const currentSelected = [3, 2, 1];
 
-const changed = !equalsIgnoreOrder(
-    previousSelected,
-    currentSelected
-);
+const changed = !equalsIgnoreOrder(previousSelected, currentSelected);
 
 console.log(changed); // false
 ```
@@ -658,10 +630,7 @@ Useful when selection order does not matter, such as selected filter IDs.
 ### **Scenario C: Compare API responses**
 
 ```javascript
-const hasChanged = !deepEqual(
-    previousApiResponse,
-    currentApiResponse
-);
+const hasChanged = !deepEqual(previousApiResponse, currentApiResponse);
 ```
 
 Useful for detecting structural changes, but deep comparisons can become expensive for large responses. Often, comparing version numbers, IDs, timestamps, or specific fields is more efficient.
@@ -718,16 +687,14 @@ Even though `arr1` and `arr2` contain identical values, they are different objec
 
 ```javascript
 const previousProps = {
-    items: [1, 2, 3]
+  items: [1, 2, 3],
 };
 
 const nextProps = {
-    items: [1, 2, 3]
+  items: [1, 2, 3],
 };
 
-console.log(
-    previousProps.items === nextProps.items
-); // false
+console.log(previousProps.items === nextProps.items); // false
 ```
 
 If a parent creates a new array on every render, a memoized child may receive a changed prop reference.
@@ -744,21 +711,21 @@ Shallow equality compares the immediate values or references of elements. Deep e
 
 ```javascript
 function shallowEqual(a, b) {
-    if (a === b) return true;
+  if (a === b) return true;
 
-    if (!Array.isArray(a) || !Array.isArray(b)) {
-        return false;
+  if (!Array.isArray(a) || !Array.isArray(b)) {
+    return false;
+  }
+
+  if (a.length !== b.length) return false;
+
+  for (let i = 0; i < a.length; i++) {
+    if (!Object.is(a[i], b[i])) {
+      return false;
     }
+  }
 
-    if (a.length !== b.length) return false;
-
-    for (let i = 0; i < a.length; i++) {
-        if (!Object.is(a[i], b[i])) {
-            return false;
-        }
-    }
-
-    return true;
+  return true;
 }
 ```
 
@@ -777,39 +744,39 @@ The nested objects have different references.
 
 ```javascript
 function deepEqual(a, b) {
-    if (Object.is(a, b)) return true;
+  if (Object.is(a, b)) return true;
 
-    if (
-        typeof a !== "object" ||
-        a === null ||
-        typeof b !== "object" ||
-        b === null
-    ) {
-        return false;
+  if (
+    typeof a !== "object" ||
+    a === null ||
+    typeof b !== "object" ||
+    b === null
+  ) {
+    return false;
+  }
+
+  if (Array.isArray(a) !== Array.isArray(b)) {
+    return false;
+  }
+
+  const keysA = Reflect.ownKeys(a);
+  const keysB = Reflect.ownKeys(b);
+
+  if (keysA.length !== keysB.length) {
+    return false;
+  }
+
+  for (const key of keysA) {
+    if (!Object.prototype.hasOwnProperty.call(b, key)) {
+      return false;
     }
 
-    if (Array.isArray(a) !== Array.isArray(b)) {
-        return false;
+    if (!deepEqual(a[key], b[key])) {
+      return false;
     }
+  }
 
-    const keysA = Reflect.ownKeys(a);
-    const keysB = Reflect.ownKeys(b);
-
-    if (keysA.length !== keysB.length) {
-        return false;
-    }
-
-    for (const key of keysA) {
-        if (!Object.prototype.hasOwnProperty.call(b, key)) {
-            return false;
-        }
-
-        if (!deepEqual(a[key], b[key])) {
-            return false;
-        }
-    }
-
-    return true;
+  return true;
 }
 ```
 
@@ -842,7 +809,7 @@ console.log(deepEqual(a, b)); // true
 
 ```javascript
 JSON.stringify([undefined]); // "[null]"
-JSON.stringify([null]);      // "[null]"
+JSON.stringify([null]); // "[null]"
 ```
 
 These arrays are different, but their serialized strings are identical.
@@ -870,7 +837,7 @@ The objects have the same key-value pairs, but their serialization order differs
 
 ```javascript
 JSON.stringify(new Map([["a", 1]])); // "{}"
-JSON.stringify(new Set([1, 2]));     // "{}"
+JSON.stringify(new Set([1, 2])); // "{}"
 ```
 
 ### **Problem 5: Circular references**
@@ -911,39 +878,32 @@ We need to compare both the values and their frequencies. Using `Set` alone is i
 
 ```javascript
 function compareArraysIgnoreOrder(a, b) {
-    if (a.length !== b.length) return false;
+  if (a.length !== b.length) return false;
 
-    const frequency = new Map();
+  const frequency = new Map();
 
-    for (const value of a) {
-        frequency.set(
-            value,
-            (frequency.get(value) || 0) + 1
-        );
+  for (const value of a) {
+    frequency.set(value, (frequency.get(value) || 0) + 1);
+  }
+
+  for (const value of b) {
+    const count = frequency.get(value) || 0;
+
+    if (count === 0) return false;
+
+    if (count === 1) {
+      frequency.delete(value);
+    } else {
+      frequency.set(value, count - 1);
     }
+  }
 
-    for (const value of b) {
-        const count = frequency.get(value) || 0;
-
-        if (count === 0) return false;
-
-        if (count === 1) {
-            frequency.delete(value);
-        } else {
-            frequency.set(value, count - 1);
-        }
-    }
-
-    return frequency.size === 0;
+  return frequency.size === 0;
 }
 
-console.log(
-    compareArraysIgnoreOrder([1, 2, 2, 3], [3, 2, 1, 2])
-); // true
+console.log(compareArraysIgnoreOrder([1, 2, 2, 3], [3, 2, 1, 2])); // true
 
-console.log(
-    compareArraysIgnoreOrder([1, 2, 2], [1, 1, 2])
-); // false
+console.log(compareArraysIgnoreOrder([1, 2, 2], [1, 1, 2])); // false
 ```
 
 **Complexity:**
@@ -955,14 +915,12 @@ console.log(
 
 ```javascript
 function compareArraysIgnoreOrder(a, b) {
-    if (a.length !== b.length) return false;
+  if (a.length !== b.length) return false;
 
-    const sortedA = [...a].sort((x, y) => x - y);
-    const sortedB = [...b].sort((x, y) => x - y);
+  const sortedA = [...a].sort((x, y) => x - y);
+  const sortedB = [...b].sort((x, y) => x - y);
 
-    return sortedA.every((value, index) =>
-        Object.is(value, sortedB[index])
-    );
+  return sortedA.every((value, index) => Object.is(value, sortedB[index]));
 }
 ```
 
@@ -977,13 +935,13 @@ Use this version for numeric arrays. The frequency Map is generally better for p
 
 ```javascript
 const employeesA = [
-    { id: 1, name: "John" },
-    { id: 2, name: "David" }
+  { id: 1, name: "John" },
+  { id: 2, name: "David" },
 ];
 
 const employeesB = [
-    { id: 2, name: "David" },
-    { id: 1, name: "John" }
+  { id: 2, name: "David" },
+  { id: 1, name: "John" },
 ];
 ```
 
@@ -993,38 +951,34 @@ There are two approaches, depending on whether objects have unique identifiers.
 
 ```javascript
 function compareEmployees(a, b) {
-    if (a.length !== b.length) return false;
+  if (a.length !== b.length) return false;
 
-    const employeeMap = new Map();
+  const employeeMap = new Map();
 
-    for (const employee of a) {
-        if (employeeMap.has(employee.id)) {
-            return false; // Duplicate IDs are not allowed
-        }
-
-        employeeMap.set(employee.id, employee);
+  for (const employee of a) {
+    if (employeeMap.has(employee.id)) {
+      return false; // Duplicate IDs are not allowed
     }
 
-    for (const employee of b) {
-        const existing = employeeMap.get(employee.id);
+    employeeMap.set(employee.id, employee);
+  }
 
-        if (!existing) return false;
+  for (const employee of b) {
+    const existing = employeeMap.get(employee.id);
 
-        if (
-            existing.name !== employee.name
-        ) {
-            return false;
-        }
+    if (!existing) return false;
 
-        employeeMap.delete(employee.id);
+    if (existing.name !== employee.name) {
+      return false;
     }
 
-    return employeeMap.size === 0;
+    employeeMap.delete(employee.id);
+  }
+
+  return employeeMap.size === 0;
 }
 
-console.log(
-    compareEmployees(employeesA, employeesB)
-); // true
+console.log(compareEmployees(employeesA, employeesB)); // true
 ```
 
 Complexity: O(n) average time and O(n) space.
@@ -1037,57 +991,59 @@ If objects don't have unique IDs, match each object against an unused object in 
 
 ```javascript
 function deepEqual(a, b) {
-    if (Object.is(a, b)) return true;
+  if (Object.is(a, b)) return true;
 
-    if (
-        typeof a !== "object" || a === null ||
-        typeof b !== "object" || b === null
-    ) {
-        return false;
+  if (
+    typeof a !== "object" ||
+    a === null ||
+    typeof b !== "object" ||
+    b === null
+  ) {
+    return false;
+  }
+
+  if (Array.isArray(a) !== Array.isArray(b)) {
+    return false;
+  }
+
+  const keysA = Reflect.ownKeys(a);
+  const keysB = Reflect.ownKeys(b);
+
+  if (keysA.length !== keysB.length) return false;
+
+  for (const key of keysA) {
+    if (!Object.prototype.hasOwnProperty.call(b, key)) {
+      return false;
     }
 
-    if (Array.isArray(a) !== Array.isArray(b)) {
-        return false;
+    if (!deepEqual(a[key], b[key])) {
+      return false;
     }
+  }
 
-    const keysA = Reflect.ownKeys(a);
-    const keysB = Reflect.ownKeys(b);
-
-    if (keysA.length !== keysB.length) return false;
-
-    for (const key of keysA) {
-        if (!Object.prototype.hasOwnProperty.call(b, key)) {
-            return false;
-        }
-
-        if (!deepEqual(a[key], b[key])) {
-            return false;
-        }
-    }
-
-    return true;
+  return true;
 }
 
 function compareObjectArrays(a, b) {
-    if (a.length !== b.length) return false;
+  if (a.length !== b.length) return false;
 
-    const used = new Array(b.length).fill(false);
+  const used = new Array(b.length).fill(false);
 
-    for (const itemA of a) {
-        let found = false;
+  for (const itemA of a) {
+    let found = false;
 
-        for (let j = 0; j < b.length; j++) {
-            if (!used[j] && deepEqual(itemA, b[j])) {
-                used[j] = true;
-                found = true;
-                break;
-            }
-        }
-
-        if (!found) return false;
+    for (let j = 0; j < b.length; j++) {
+      if (!used[j] && deepEqual(itemA, b[j])) {
+        used[j] = true;
+        found = true;
+        break;
+      }
     }
 
-    return true;
+    if (!found) return false;
+  }
+
+  return true;
 }
 ```
 
@@ -1117,49 +1073,51 @@ Use a `WeakMap` to remember which objects have already been compared.
 
 ```javascript
 function deepEqual(a, b, seen = new WeakMap()) {
-    if (Object.is(a, b)) return true;
+  if (Object.is(a, b)) return true;
 
-    if (
-        typeof a !== "object" || a === null ||
-        typeof b !== "object" || b === null
-    ) {
-        return false;
-    }
+  if (
+    typeof a !== "object" ||
+    a === null ||
+    typeof b !== "object" ||
+    b === null
+  ) {
+    return false;
+  }
 
-    if (Array.isArray(a) !== Array.isArray(b)) {
-        return false;
-    }
+  if (Array.isArray(a) !== Array.isArray(b)) {
+    return false;
+  }
 
-    // Check whether this exact object pair was already visited.
-    let pairedObjects = seen.get(a);
+  // Check whether this exact object pair was already visited.
+  let pairedObjects = seen.get(a);
 
-    if (pairedObjects?.has(b)) {
-        return true;
-    }
-
-    if (!pairedObjects) {
-        pairedObjects = new WeakSet();
-        seen.set(a, pairedObjects);
-    }
-
-    pairedObjects.add(b);
-
-    const keysA = Reflect.ownKeys(a);
-    const keysB = Reflect.ownKeys(b);
-
-    if (keysA.length !== keysB.length) return false;
-
-    for (const key of keysA) {
-        if (!Object.prototype.hasOwnProperty.call(b, key)) {
-            return false;
-        }
-
-        if (!deepEqual(a[key], b[key], seen)) {
-            return false;
-        }
-    }
-
+  if (pairedObjects?.has(b)) {
     return true;
+  }
+
+  if (!pairedObjects) {
+    pairedObjects = new WeakSet();
+    seen.set(a, pairedObjects);
+  }
+
+  pairedObjects.add(b);
+
+  const keysA = Reflect.ownKeys(a);
+  const keysB = Reflect.ownKeys(b);
+
+  if (keysA.length !== keysB.length) return false;
+
+  for (const key of keysA) {
+    if (!Object.prototype.hasOwnProperty.call(b, key)) {
+      return false;
+    }
+
+    if (!deepEqual(a[key], b[key], seen)) {
+      return false;
+    }
+  }
+
+  return true;
 }
 ```
 
@@ -1185,8 +1143,8 @@ const shared = { value: 1 };
 const a = { first: shared, second: shared };
 
 const b = {
-    first: { value: 1 },
-    second: { value: 1 }
+  first: { value: 1 },
+  second: { value: 1 },
 };
 ```
 
@@ -1207,11 +1165,11 @@ Both compare values, but they behave differently for two special numeric cases: 
 ### **Example**
 
 ```javascript
-console.log(NaN === NaN);       // false
+console.log(NaN === NaN); // false
 console.log(Object.is(NaN, NaN)); // true
 
-console.log(0 === -0);           // true
-console.log(Object.is(0, -0));   // false
+console.log(0 === -0); // true
+console.log(Object.is(0, -0)); // false
 ```
 
 ### **Comparison table**
@@ -1230,11 +1188,11 @@ console.log(Object.is(0, -0));   // false
 
 ```javascript
 function customObjectIs(a, b) {
-    if (a === b) {
-        return a !== 0 || 1 / a === 1 / b;
-    }
+  if (a === b) {
+    return a !== 0 || 1 / a === 1 / b;
+  }
 
-    return a !== a && b !== b;
+  return a !== a && b !== b;
 }
 ```
 
@@ -1252,7 +1210,7 @@ For example:
 
 ```javascript
 Object.is(NaN, NaN); // true
-Object.is(0, -0);    // false
+Object.is(0, -0); // false
 ```
 
 **Interview takeaway:** Prefer `Object.is()` when you need JavaScript's precise same-value semantics, especially when implementing shallow equality.
@@ -1269,8 +1227,8 @@ A sparse array contains empty slots, also called holes. These are different from
 const arr = [10, , 30];
 
 console.log(arr.length); // 3
-console.log(1 in arr);   // false
-console.log(arr[1]);     // undefined
+console.log(1 in arr); // false
+console.log(arr[1]); // undefined
 ```
 
 ### **How **`every()`** behaves**
@@ -1280,9 +1238,9 @@ console.log(arr[1]);     // undefined
 ```javascript
 const arr = [10, , 30];
 
-const result = arr.every(value => {
-    console.log(value);
-    return value > 0;
+const result = arr.every((value) => {
+  console.log(value);
+  return value > 0;
 });
 
 console.log(result); // true
@@ -1305,7 +1263,7 @@ The callback is not executed for index 1.
 ```javascript
 const arr = [10, , 30];
 
-const result = arr.map(value => value * 2);
+const result = arr.map((value) => value * 2);
 
 console.log(result); // [20, empty, 60]
 
@@ -1318,7 +1276,7 @@ console.log(1 in result); // false
 const sparse = new Array(1);
 const explicit = [undefined];
 
-console.log(0 in sparse);   // false
+console.log(0 in sparse); // false
 console.log(0 in explicit); // true
 ```
 
@@ -1326,33 +1284,31 @@ console.log(0 in explicit); // true
 
 ```javascript
 function shallowEqual(a, b) {
-    if (a === b) return true;
+  if (a === b) return true;
 
-    if (!Array.isArray(a) || !Array.isArray(b)) {
-        return false;
+  if (!Array.isArray(a) || !Array.isArray(b)) {
+    return false;
+  }
+
+  if (a.length !== b.length) return false;
+
+  for (let i = 0; i < a.length; i++) {
+    const existsA = i in a;
+    const existsB = i in b;
+
+    if (existsA !== existsB) return false;
+
+    if (existsA && !Object.is(a[i], b[i])) {
+      return false;
     }
+  }
 
-    if (a.length !== b.length) return false;
-
-    for (let i = 0; i < a.length; i++) {
-        const existsA = i in a;
-        const existsB = i in b;
-
-        if (existsA !== existsB) return false;
-
-        if (existsA && !Object.is(a[i], b[i])) {
-            return false;
-        }
-    }
-
-    return true;
+  return true;
 }
 ```
 
 ```javascript
-console.log(
-    shallowEqual(new Array(1), [undefined])
-); // false
+console.log(shallowEqual(new Array(1), [undefined])); // false
 ```
 
 **Interview takeaway:** `every()` and `map()` skip holes. Use `i in array` when the distinction between an empty slot and explicit `undefined` matters.
@@ -1367,19 +1323,19 @@ There are several optimization strategies.
 
 ```javascript
 function fastArrayEqual(a, b) {
-    if (a === b) return true;
+  if (a === b) return true;
 
-    if (a.length !== b.length) return false;
+  if (a.length !== b.length) return false;
 
-    for (let i = 0; i < a.length; i++) {
-        if (a[i] === b[i]) continue;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === b[i]) continue;
 
-        if (!Object.is(a[i], b[i])) {
-            return false;
-        }
+    if (!Object.is(a[i], b[i])) {
+      return false;
     }
+  }
 
-    return true;
+  return true;
 }
 ```
 
@@ -1393,14 +1349,11 @@ Instead of recreating every nested object, preserve unchanged references when up
 
 ```javascript
 const previous = [
-    { id: 1, name: "John" },
-    { id: 2, name: "David" }
+  { id: 1, name: "John" },
+  { id: 2, name: "David" },
 ];
 
-const next = [
-    previous[0],
-    { ...previous[1], name: "Daniel" }
-];
+const next = [previous[0], { ...previous[1], name: "Daniel" }];
 
 console.log(previous[0] === next[0]); // true
 console.log(previous[1] === next[1]); // false
@@ -1416,10 +1369,7 @@ For large API responses, compare metadata rather than every nested property.
 
 ```javascript
 function hasDataChanged(previous, next) {
-    return (
-        previous.id !== next.id ||
-        previous.version !== next.version
-    );
+  return previous.id !== next.id || previous.version !== next.version;
 }
 ```
 
@@ -1433,62 +1383,62 @@ An iterative approach uses a stack:
 
 ```javascript
 function deepEqualIterative(a, b) {
-    const stack = [[a, b]];
-    const seen = new WeakMap();
+  const stack = [[a, b]];
+  const seen = new WeakMap();
 
-    while (stack.length > 0) {
-        const [x, y] = stack.pop();
+  while (stack.length > 0) {
+    const [x, y] = stack.pop();
 
-        if (Object.is(x, y)) continue;
+    if (Object.is(x, y)) continue;
 
-        if (
-            typeof x !== "object" || x === null ||
-            typeof y !== "object" || y === null
-        ) {
-            return false;
-        }
-
-        if (Array.isArray(x) !== Array.isArray(y)) {
-            return false;
-        }
-
-        let paired = seen.get(x);
-
-        if (paired?.has(y)) continue;
-
-        if (!paired) {
-            paired = new WeakSet();
-            seen.set(x, paired);
-        }
-
-        paired.add(y);
-
-        const keysX = Reflect.ownKeys(x);
-        const keysY = Reflect.ownKeys(y);
-
-        if (keysX.length !== keysY.length) return false;
-
-        for (const key of keysX) {
-            if (!Object.prototype.hasOwnProperty.call(y, key)) {
-                return false;
-            }
-
-            if (
-                Object.prototype.propertyIsEnumerable.call(x, key) !==
-                Object.prototype.propertyIsEnumerable.call(y, key)
-            ) {
-                return false;
-            }
-
-            if (
-                Object.prototype.propertyIsEnumerable.call(x, key)
-            ) {
-                stack.push([x[key], y[key]]);
-            }
-        }
+    if (
+      typeof x !== "object" ||
+      x === null ||
+      typeof y !== "object" ||
+      y === null
+    ) {
+      return false;
     }
 
-    return true;
+    if (Array.isArray(x) !== Array.isArray(y)) {
+      return false;
+    }
+
+    let paired = seen.get(x);
+
+    if (paired?.has(y)) continue;
+
+    if (!paired) {
+      paired = new WeakSet();
+      seen.set(x, paired);
+    }
+
+    paired.add(y);
+
+    const keysX = Reflect.ownKeys(x);
+    const keysY = Reflect.ownKeys(y);
+
+    if (keysX.length !== keysY.length) return false;
+
+    for (const key of keysX) {
+      if (!Object.prototype.hasOwnProperty.call(y, key)) {
+        return false;
+      }
+
+      if (
+        Object.prototype.propertyIsEnumerable.call(x, key) !==
+        Object.prototype.propertyIsEnumerable.call(y, key)
+      ) {
+        return false;
+      }
+
+      if (Object.prototype.propertyIsEnumerable.call(x, key)) {
+        stack.push([x[key], y[key]]);
+      }
+    }
+  }
+
+  return true;
 }
 ```
 
@@ -1517,25 +1467,23 @@ By default, React compares each prop using `Object.is` semantics.
 
 ### **Example without React.memo**
 
-```jsx
+```js
 function UserCard({ user }) {
-    console.log("UserCard rendered");
+  console.log("UserCard rendered");
 
-    return <h2>{user.name}</h2>;
+  return <h2>{user.name}</h2>;
 }
 
 function Parent() {
-    const [count, setCount] = React.useState(0);
+  const [count, setCount] = React.useState(0);
 
-    return (
-        <>
-            <button onClick={() => setCount(count + 1)}>
-                Count: {count}
-            </button>
+  return (
+    <>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
 
-            <UserCard user={{ name: "John" }} />
-        </>
-    );
+      <UserCard user={{ name: "John" }} />
+    </>
+  );
 }
 ```
 
@@ -1547,9 +1495,9 @@ Therefore, the child receives a different reference.
 
 ```javascript
 const UserCard = React.memo(function UserCard({ user }) {
-    console.log("UserCard rendered");
+  console.log("UserCard rendered");
 
-    return <h2>{user.name}</h2>;
+  return <h2>{user.name}</h2>;
 });
 ```
 
@@ -1559,23 +1507,24 @@ However, in the previous parent example, the `user` object is recreated on every
 
 ### **Solution: useMemo**
 
-```jsx
+```js
 function Parent() {
-    const [count, setCount] = React.useState(0);
+  const [count, setCount] = React.useState(0);
 
-    const user = React.useMemo(() => ({
-        name: "John"
-    }), []);
+  const user = React.useMemo(
+    () => ({
+      name: "John",
+    }),
+    [],
+  );
 
-    return (
-        <>
-            <button onClick={() => setCount(count + 1)}>
-                Count: {count}
-            </button>
+  return (
+    <>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
 
-            <UserCard user={user} />
-        </>
-    );
+      <UserCard user={user} />
+    </>
+  );
 }
 ```
 
@@ -1587,15 +1536,15 @@ You can also provide your own comparison function.
 
 ```javascript
 const UserCard = React.memo(
-    function UserCard({ user }) {
-        return <h2>{user.name}</h2>;
-    },
-    (previousProps, nextProps) => {
-        return (
-            previousProps.user.id === nextProps.user.id &&
-            previousProps.user.name === nextProps.user.name
-        );
-    }
+  function UserCard({ user }) {
+    return <h2>{user.name}</h2>;
+  },
+  (previousProps, nextProps) => {
+    return (
+      previousProps.user.id === nextProps.user.id &&
+      previousProps.user.name === nextProps.user.name
+    );
+  },
 );
 ```
 
@@ -1618,15 +1567,12 @@ However, the comparison itself can become expensive.
 
 ```javascript
 const Dashboard = React.memo(
-    function Dashboard({ data }) {
-        return <div>Dashboard</div>;
-    },
-    (previousProps, nextProps) => {
-        return deepEqual(
-            previousProps.data,
-            nextProps.data
-        );
-    }
+  function Dashboard({ data }) {
+    return <div>Dashboard</div>;
+  },
+  (previousProps, nextProps) => {
+    return deepEqual(previousProps.data, nextProps.data);
+  },
 );
 ```
 
@@ -1658,42 +1604,34 @@ Use immutable updates and stable references.
 
 ```javascript
 const UserList = React.memo(function UserList({ users }) {
-    return users.map(user => (
-        <div key={user.id}>
-            {user.name}
-        </div>
-    ));
+  return users.map((user) => <div key={user.id}>{user.name}</div>);
 });
 ```
 
 Parent:
 
-```jsx
+```js
 function Parent() {
-    const [users, setUsers] = React.useState([
-        { id: 1, name: "John" },
-        { id: 2, name: "David" }
-    ]);
+  const [users, setUsers] = React.useState([
+    { id: 1, name: "John" },
+    { id: 2, name: "David" },
+  ]);
 
-    const updateUser = () => {
-        setUsers(previous =>
-            previous.map(user =>
-                user.id === 1
-                    ? { ...user, name: "Daniel" }
-                    : user
-            )
-        );
-    };
-
-    return (
-        <>
-            <button onClick={updateUser}>
-                Update User
-            </button>
-
-            <UserList users={users} />
-        </>
+  const updateUser = () => {
+    setUsers((previous) =>
+      previous.map((user) =>
+        user.id === 1 ? { ...user, name: "Daniel" } : user,
+      ),
     );
+  };
+
+  return (
+    <>
+      <button onClick={updateUser}>Update User</button>
+
+      <UserList users={users} />
+    </>
+  );
 }
 ```
 
@@ -1709,15 +1647,15 @@ React receives a new array when the data changes, and unchanged user objects ret
 
 ```javascript
 const a = [
-    new Date("2026-01-01"),
-    new Map([["name", "John"]]),
-    new Set([1, 2, 3])
+  new Date("2026-01-01"),
+  new Map([["name", "John"]]),
+  new Set([1, 2, 3]),
 ];
 
 const b = [
-    new Date("2026-01-01"),
-    new Map([["name", "John"]]),
-    new Set([3, 2, 1])
+  new Date("2026-01-01"),
+  new Map([["name", "John"]]),
+  new Set([3, 2, 1]),
 ];
 ```
 
@@ -1731,123 +1669,118 @@ This example supports arrays, plain objects, dates, maps with primitive keys, an
 
 ```javascript
 function deepEqual(a, b, seen = new WeakMap()) {
-    if (Object.is(a, b)) return true;
+  if (Object.is(a, b)) return true;
 
-    if (
-        typeof a !== "object" || a === null ||
-        typeof b !== "object" || b === null
-    ) {
+  if (
+    typeof a !== "object" ||
+    a === null ||
+    typeof b !== "object" ||
+    b === null
+  ) {
+    return false;
+  }
+
+  if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) {
+    return false;
+  }
+
+  // Circular reference handling
+  let paired = seen.get(a);
+
+  if (paired?.has(b)) return true;
+
+  if (!paired) {
+    paired = new WeakSet();
+    seen.set(a, paired);
+  }
+
+  paired.add(b);
+
+  // Date
+  if (a instanceof Date) {
+    return Object.is(a.getTime(), b.getTime());
+  }
+
+  // RegExp
+  if (a instanceof RegExp) {
+    return a.source === b.source && a.flags === b.flags;
+  }
+
+  // Map: primitive keys, deep-compared values
+  if (a instanceof Map) {
+    if (a.size !== b.size) return false;
+
+    for (const [key, value] of a) {
+      if (!b.has(key)) return false;
+
+      if (!deepEqual(value, b.get(key), seen)) {
         return false;
-    }
-
-    if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) {
-        return false;
-    }
-
-    // Circular reference handling
-    let paired = seen.get(a);
-
-    if (paired?.has(b)) return true;
-
-    if (!paired) {
-        paired = new WeakSet();
-        seen.set(a, paired);
-    }
-
-    paired.add(b);
-
-    // Date
-    if (a instanceof Date) {
-        return Object.is(a.getTime(), b.getTime());
-    }
-
-    // RegExp
-    if (a instanceof RegExp) {
-        return a.source === b.source &&
-            a.flags === b.flags;
-    }
-
-    // Map: primitive keys, deep-compared values
-    if (a instanceof Map) {
-        if (a.size !== b.size) return false;
-
-        for (const [key, value] of a) {
-            if (!b.has(key)) return false;
-
-            if (!deepEqual(value, b.get(key), seen)) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    // Set: primitive values
-    if (a instanceof Set) {
-        if (a.size !== b.size) return false;
-
-        for (const value of a) {
-            if (!b.has(value)) return false;
-        }
-
-        return true;
-    }
-
-    // Array
-    if (Array.isArray(a)) {
-        if (a.length !== b.length) return false;
-
-        for (let i = 0; i < a.length; i++) {
-            const hasA = i in a;
-            const hasB = i in b;
-
-            if (hasA !== hasB) return false;
-
-            if (
-                hasA &&
-                !deepEqual(a[i], b[i], seen)
-            ) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    // Plain objects only
-    const prototype = Object.getPrototypeOf(a);
-
-    if (
-        prototype !== Object.prototype &&
-        prototype !== null
-    ) {
-        return false;
-    }
-
-    const keysA = Reflect.ownKeys(a).filter(key =>
-        Object.prototype.propertyIsEnumerable.call(a, key)
-    );
-
-    const keysB = Reflect.ownKeys(b).filter(key =>
-        Object.prototype.propertyIsEnumerable.call(b, key)
-    );
-
-    if (keysA.length !== keysB.length) return false;
-
-    for (const key of keysA) {
-        if (!Object.prototype.hasOwnProperty.call(b, key)) {
-            return false;
-        }
-
-        if (
-            !Object.prototype.propertyIsEnumerable.call(b, key) ||
-            !deepEqual(a[key], b[key], seen)
-        ) {
-            return false;
-        }
+      }
     }
 
     return true;
+  }
+
+  // Set: primitive values
+  if (a instanceof Set) {
+    if (a.size !== b.size) return false;
+
+    for (const value of a) {
+      if (!b.has(value)) return false;
+    }
+
+    return true;
+  }
+
+  // Array
+  if (Array.isArray(a)) {
+    if (a.length !== b.length) return false;
+
+    for (let i = 0; i < a.length; i++) {
+      const hasA = i in a;
+      const hasB = i in b;
+
+      if (hasA !== hasB) return false;
+
+      if (hasA && !deepEqual(a[i], b[i], seen)) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  // Plain objects only
+  const prototype = Object.getPrototypeOf(a);
+
+  if (prototype !== Object.prototype && prototype !== null) {
+    return false;
+  }
+
+  const keysA = Reflect.ownKeys(a).filter((key) =>
+    Object.prototype.propertyIsEnumerable.call(a, key),
+  );
+
+  const keysB = Reflect.ownKeys(b).filter((key) =>
+    Object.prototype.propertyIsEnumerable.call(b, key),
+  );
+
+  if (keysA.length !== keysB.length) return false;
+
+  for (const key of keysA) {
+    if (!Object.prototype.hasOwnProperty.call(b, key)) {
+      return false;
+    }
+
+    if (
+      !Object.prototype.propertyIsEnumerable.call(b, key) ||
+      !deepEqual(a[key], b[key], seen)
+    ) {
+      return false;
+    }
+  }
+
+  return true;
 }
 ```
 
@@ -1855,15 +1788,15 @@ function deepEqual(a, b, seen = new WeakMap()) {
 
 ```javascript
 const a = [
-    new Date("2026-01-01"),
-    new Map([["name", "John"]]),
-    new Set([1, 2, 3])
+  new Date("2026-01-01"),
+  new Map([["name", "John"]]),
+  new Set([1, 2, 3]),
 ];
 
 const b = [
-    new Date("2026-01-01"),
-    new Map([["name", "John"]]),
-    new Set([3, 2, 1])
+  new Date("2026-01-01"),
+  new Map([["name", "John"]]),
+  new Set([3, 2, 1]),
 ];
 
 console.log(deepEqual(a, b)); // true
@@ -1873,36 +1806,16 @@ More examples:
 
 ```javascript
 // Date comparison
-console.log(
-    deepEqual(
-        new Date("2026-01-01"),
-        new Date("2026-01-01")
-    )
-); // true
+console.log(deepEqual(new Date("2026-01-01"), new Date("2026-01-01"))); // true
 
 // Map comparison
-console.log(
-    deepEqual(
-        new Map([["a", 1]]),
-        new Map([["a", 1]])
-    )
-); // true
+console.log(deepEqual(new Map([["a", 1]]), new Map([["a", 1]]))); // true
 
 // Set comparison
-console.log(
-    deepEqual(
-        new Set([1, 2, 3]),
-        new Set([3, 2, 1])
-    )
-); // true
+console.log(deepEqual(new Set([1, 2, 3]), new Set([3, 2, 1]))); // true
 
 // Different values
-console.log(
-    deepEqual(
-        new Set([1, 2]),
-        new Set([1, 3])
-    )
-); // false
+console.log(deepEqual(new Set([1, 2]), new Set([1, 3]))); // false
 ```
 
 ### **Important limitations**
@@ -2002,24 +1915,26 @@ console.log(a[0] === b[0]); // false
 
 ```javascript
 const deepEqual = (a, b) => {
-    if (Object.is(a, b)) return true;
+  if (Object.is(a, b)) return true;
 
-    if (
-        typeof a !== "object" || a === null ||
-        typeof b !== "object" || b === null
-    ) {
-        return false;
-    }
+  if (
+    typeof a !== "object" ||
+    a === null ||
+    typeof b !== "object" ||
+    b === null
+  ) {
+    return false;
+  }
 
-    const keysA = Reflect.ownKeys(a);
-    const keysB = Reflect.ownKeys(b);
+  const keysA = Reflect.ownKeys(a);
+  const keysB = Reflect.ownKeys(b);
 
-    if (keysA.length !== keysB.length) return false;
+  if (keysA.length !== keysB.length) return false;
 
-    return keysA.every(key =>
-        Object.prototype.hasOwnProperty.call(b, key) &&
-        deepEqual(a[key], b[key])
-    );
+  return keysA.every(
+    (key) =>
+      Object.prototype.hasOwnProperty.call(b, key) && deepEqual(a[key], b[key]),
+  );
 };
 ```
 
@@ -2062,39 +1977,32 @@ Use a frequency map.
 
 ```javascript
 function sameElements(a, b) {
-    if (a.length !== b.length) return false;
+  if (a.length !== b.length) return false;
 
-    const frequency = new Map();
+  const frequency = new Map();
 
-    for (const value of a) {
-        frequency.set(
-            value,
-            (frequency.get(value) || 0) + 1
-        );
+  for (const value of a) {
+    frequency.set(value, (frequency.get(value) || 0) + 1);
+  }
+
+  for (const value of b) {
+    const count = frequency.get(value) || 0;
+
+    if (count === 0) return false;
+
+    if (count === 1) {
+      frequency.delete(value);
+    } else {
+      frequency.set(value, count - 1);
     }
+  }
 
-    for (const value of b) {
-        const count = frequency.get(value) || 0;
-
-        if (count === 0) return false;
-
-        if (count === 1) {
-            frequency.delete(value);
-        } else {
-            frequency.set(value, count - 1);
-        }
-    }
-
-    return frequency.size === 0;
+  return frequency.size === 0;
 }
 
-console.log(
-    sameElements([1, 2, 2, 3], [3, 2, 1, 2])
-); // true
+console.log(sameElements([1, 2, 2, 3], [3, 2, 1, 2])); // true
 
-console.log(
-    sameElements([1, 2, 2], [1, 1, 2])
-); // false
+console.log(sameElements([1, 2, 2], [1, 1, 2])); // false
 ```
 
 - Time: O(n) average.
@@ -2110,16 +2018,17 @@ There are two common approaches.
 
 ```javascript
 function compareProducts(a, b) {
-    if (a.length !== b.length) return false;
+  if (a.length !== b.length) return false;
 
-    const sortedA = [...a].sort((x, y) => x.id - y.id);
-    const sortedB = [...b].sort((x, y) => x.id - y.id);
+  const sortedA = [...a].sort((x, y) => x.id - y.id);
+  const sortedB = [...b].sort((x, y) => x.id - y.id);
 
-    return sortedA.every((item, index) =>
-        item.id === sortedB[index].id &&
-        item.name === sortedB[index].name &&
-        item.price === sortedB[index].price
-    );
+  return sortedA.every(
+    (item, index) =>
+      item.id === sortedB[index].id &&
+      item.name === sortedB[index].name &&
+      item.price === sortedB[index].price,
+  );
 }
 ```
 
@@ -2129,21 +2038,21 @@ This is efficient when each object has a unique, reliable ID.
 
 ```javascript
 function compareUnorderedObjects(a, b) {
-    if (a.length !== b.length) return false;
+  if (a.length !== b.length) return false;
 
-    const matched = new Array(b.length).fill(false);
+  const matched = new Array(b.length).fill(false);
 
-    for (const itemA of a) {
-        const index = b.findIndex((itemB, i) =>
-            !matched[i] && deepEqual(itemA, itemB)
-        );
+  for (const itemA of a) {
+    const index = b.findIndex(
+      (itemB, i) => !matched[i] && deepEqual(itemA, itemB),
+    );
 
-        if (index === -1) return false;
+    if (index === -1) return false;
 
-        matched[index] = true;
-    }
+    matched[index] = true;
+  }
 
-    return true;
+  return true;
 }
 ```
 
@@ -2217,18 +2126,18 @@ Sparse arrays contain empty slots.
 const arr = [1, , 3];
 
 console.log(arr.length); // 3
-console.log(1 in arr);   // false
+console.log(1 in arr); // false
 ```
 
 Both `every()` and `map()` skip empty slots.
 
 ```javascript
-const result = arr.map(value => value * 2);
+const result = arr.map((value) => value * 2);
 
 console.log(result);
 // [2, empty, 6]
 
-console.log(arr.every(value => value > 0));
+console.log(arr.every((value) => value > 0));
 // true
 ```
 
@@ -2273,19 +2182,19 @@ Example:
 
 ```javascript
 function quickArrayCheck(a, b) {
-    if (Object.is(a, b)) return true;
+  if (Object.is(a, b)) return true;
 
-    if (!Array.isArray(a) || !Array.isArray(b)) {
-        return false;
-    }
+  if (!Array.isArray(a) || !Array.isArray(b)) {
+    return false;
+  }
 
-    if (a.length !== b.length) return false;
+  if (a.length !== b.length) return false;
 
-    for (let i = 0; i < a.length; i++) {
-        if (!Object.is(a[i], b[i])) return false;
-    }
+  for (let i = 0; i < a.length; i++) {
+    if (!Object.is(a[i], b[i])) return false;
+  }
 
-    return true;
+  return true;
 }
 ```
 
@@ -2297,9 +2206,9 @@ This is a fast shallow comparison, not a replacement for deep equality.
 
 ```javascript
 const Product = React.memo(function Product({ product }) {
-    console.log("Product rendered");
+  console.log("Product rendered");
 
-    return <div>{product.name}</div>;
+  return <div>{product.name}</div>;
 });
 ```
 
@@ -2321,13 +2230,10 @@ The new object has a different reference, so React sees that prop as changed.
 
 Use stable references where appropriate:
 
-```jsx
-const product = useMemo(
-    () => ({ id: 1, name: "Laptop" }),
-    []
-);
+```js
+const product = useMemo(() => ({ id: 1, name: "Laptop" }), []);
 
-<Product product={product} />
+<Product product={product} />;
 ```
 
 `React.memo` is an optimization, not a guarantee that a component will never render again. Its own state and consumed context can also trigger rendering.
@@ -2343,9 +2249,8 @@ That comparison itself consumes CPU time.
 For example:
 
 ```javascript
-const ProductList = React.memo(
-    ProductListComponent,
-    (prev, next) => deepEqual(prev.products, next.products)
+const ProductList = React.memo(ProductListComponent, (prev, next) =>
+  deepEqual(prev.products, next.products),
 );
 ```
 
@@ -2369,14 +2274,14 @@ Compare timestamps:
 
 ```javascript
 function equalDate(a, b) {
-    return a instanceof Date &&
-           b instanceof Date &&
-           Object.is(a.getTime(), b.getTime());
+  return (
+    a instanceof Date &&
+    b instanceof Date &&
+    Object.is(a.getTime(), b.getTime())
+  );
 }
 
-console.log(
-    equalDate(new Date("2026-01-01"), new Date("2026-01-01"))
-); // true
+console.log(equalDate(new Date("2026-01-01"), new Date("2026-01-01"))); // true
 ```
 
 Two invalid dates can be treated as equal using `Object.is(NaN, NaN)`.
@@ -2387,21 +2292,21 @@ For Maps with primitive keys, compare keys and recursively compare values:
 
 ```javascript
 function equalMap(a, b, deepEqual) {
-    if (!(a instanceof Map) || !(b instanceof Map)) {
-        return false;
+  if (!(a instanceof Map) || !(b instanceof Map)) {
+    return false;
+  }
+
+  if (a.size !== b.size) return false;
+
+  for (const [key, value] of a) {
+    if (!b.has(key)) return false;
+
+    if (!deepEqual(value, b.get(key))) {
+      return false;
     }
+  }
 
-    if (a.size !== b.size) return false;
-
-    for (const [key, value] of a) {
-        if (!b.has(key)) return false;
-
-        if (!deepEqual(value, b.get(key))) {
-            return false;
-        }
-    }
-
-    return true;
+  return true;
 }
 ```
 
@@ -2413,17 +2318,17 @@ For Sets containing primitives:
 
 ```javascript
 function equalSet(a, b) {
-    if (!(a instanceof Set) || !(b instanceof Set)) {
-        return false;
-    }
+  if (!(a instanceof Set) || !(b instanceof Set)) {
+    return false;
+  }
 
-    if (a.size !== b.size) return false;
+  if (a.size !== b.size) return false;
 
-    for (const value of a) {
-        if (!b.has(value)) return false;
-    }
+  for (const value of a) {
+    if (!b.has(value)) return false;
+  }
 
-    return true;
+  return true;
 }
 ```
 
@@ -2450,88 +2355,83 @@ Senior JavaScript coding problem
 ### **Solution: Recursive comparison with two WeakMaps**
 
 ```javascript
-
 function deepEqual(a, b, seenA = new WeakMap(), seenB = new WeakMap()) {
-    // 1. Same primitive or reference
-    if (Object.is(a, b)) {
-        return true;
-    }
-
-    // 2. Null and non-object values
-    if (
-        typeof a !== "object" || a === null ||
-        typeof b !== "object" || b === null
-    ) {
-        return false;
-    }
-
-    // 3. Only arrays and plain objects
-    const isArrayA = Array.isArray(a);
-    const isArrayB = Array.isArray(b);
-
-    if (isArrayA !== isArrayB) {
-        return false;
-    }
-
-    const protoA = Object.getPrototypeOf(a);
-    const protoB = Object.getPrototypeOf(b);
-
-    if (protoA !== protoB) {
-        return false;
-    }
-
-    if (
-        !isArrayA &&
-        protoA !== Object.prototype &&
-        protoA !== null
-    ) {
-        return false;
-    }
-
-    // 4. Circular reference handling
-    if (seenA.has(a) || seenB.has(b)) {
-        return seenA.get(a) === b &&
-               seenB.get(b) === a;
-    }
-
-    seenA.set(a, b);
-    seenB.set(b, a);
-
-    // 5. Array length check
-    if (isArrayA && a.length !== b.length) {
-        return false;
-    }
-
-    // 6. Compare enumerable own properties
-    const keysA = Reflect.ownKeys(a).filter(key =>
-        Object.prototype.propertyIsEnumerable.call(a, key)
-    );
-
-    const keysB = Reflect.ownKeys(b).filter(key =>
-        Object.prototype.propertyIsEnumerable.call(b, key)
-    );
-
-    if (keysA.length !== keysB.length) {
-        return false;
-    }
-
-    // 7. Recursively compare properties
-    for (const key of keysA) {
-        if (!Object.prototype.hasOwnProperty.call(b, key)) {
-            return false;
-        }
-
-        if (
-            !Object.prototype.propertyIsEnumerable.call(b, key) ||
-            !deepEqual(a[key], b[key], seenA, seenB)
-        ) {
-            return false;
-        }
-    }
-
+  // 1. Same primitive or reference
+  if (Object.is(a, b)) {
     return true;
-}
+  }
 
+  // 2. Null and non-object values
+  if (
+    typeof a !== "object" ||
+    a === null ||
+    typeof b !== "object" ||
+    b === null
+  ) {
+    return false;
+  }
+
+  // 3. Only arrays and plain objects
+  const isArrayA = Array.isArray(a);
+  const isArrayB = Array.isArray(b);
+
+  if (isArrayA !== isArrayB) {
+    return false;
+  }
+
+  const protoA = Object.getPrototypeOf(a);
+  const protoB = Object.getPrototypeOf(b);
+
+  if (protoA !== protoB) {
+    return false;
+  }
+
+  if (!isArrayA && protoA !== Object.prototype && protoA !== null) {
+    return false;
+  }
+
+  // 4. Circular reference handling
+  if (seenA.has(a) || seenB.has(b)) {
+    return seenA.get(a) === b && seenB.get(b) === a;
+  }
+
+  seenA.set(a, b);
+  seenB.set(b, a);
+
+  // 5. Array length check
+  if (isArrayA && a.length !== b.length) {
+    return false;
+  }
+
+  // 6. Compare enumerable own properties
+  const keysA = Reflect.ownKeys(a).filter((key) =>
+    Object.prototype.propertyIsEnumerable.call(a, key),
+  );
+
+  const keysB = Reflect.ownKeys(b).filter((key) =>
+    Object.prototype.propertyIsEnumerable.call(b, key),
+  );
+
+  if (keysA.length !== keysB.length) {
+    return false;
+  }
+
+  // 7. Recursively compare properties
+  for (const key of keysA) {
+    if (!Object.prototype.hasOwnProperty.call(b, key)) {
+      return false;
+    }
+
+    if (
+      !Object.prototype.propertyIsEnumerable.call(b, key) ||
+      !deepEqual(a[key], b[key], seenA, seenB)
+    ) {
+      return false;
+    }
+  }
+
+  return true;
+}
 ```
 
 ### **Test cases**
@@ -2547,10 +2447,10 @@ console.log(deepEqual([[1, 2]], [[1, 2]]));
 
 // 3. Nested objects
 console.log(
-    deepEqual(
-        { user: { id: 1, name: "John" } },
-        { user: { id: 1, name: "John" } }
-    )
+  deepEqual(
+    { user: { id: 1, name: "John" } },
+    { user: { id: 1, name: "John" } },
+  ),
 );
 // true
 
@@ -2577,9 +2477,7 @@ console.log(deepEqual(a, b));
 // true
 
 // 8. Sparse arrays
-console.log(
-    deepEqual(new Array(1), [undefined])
-);
+console.log(deepEqual(new Array(1), [undefined]));
 // false
 ```
 
@@ -2619,22 +2517,22 @@ Important interview problem
 
 ```javascript
 const a = [
-    { id: 1, name: "Laptop" },
-    { id: 2, name: "Phone" },
-    { id: 1, name: "Laptop" }
+  { id: 1, name: "Laptop" },
+  { id: 2, name: "Phone" },
+  { id: 1, name: "Laptop" },
 ];
 
 const b = [
-    { id: 2, name: "Phone" },
-    { id: 1, name: "Laptop" },
-    { id: 1, name: "Laptop" }
+  { id: 2, name: "Phone" },
+  { id: 1, name: "Laptop" },
+  { id: 1, name: "Laptop" },
 ];
 ```
 
 Expected output:
 
 ```javascript
-true
+true;
 ```
 
 Order is different, but the object values and duplicate frequencies are the same.
@@ -2642,37 +2540,35 @@ Order is different, but the object values and duplicate frequencies are the same
 ### **Approach 1: Frequency matching using deep equality**
 
 ```javascript
-
 function arraysEqualIgnoreOrder(a, b) {
-    if (a.length !== b.length) {
-        return false;
+  if (a.length !== b.length) {
+    return false;
+  }
+
+  const matched = new Array(b.length).fill(false);
+
+  for (const itemA of a) {
+    let found = false;
+
+    for (let j = 0; j < b.length; j++) {
+      if (matched[j]) {
+        continue;
+      }
+
+      if (deepEqual(itemA, b[j])) {
+        matched[j] = true;
+        found = true;
+        break;
+      }
     }
 
-    const matched = new Array(b.length).fill(false);
-
-    for (const itemA of a) {
-        let found = false;
-
-        for (let j = 0; j < b.length; j++) {
-            if (matched[j]) {
-                continue;
-            }
-
-            if (deepEqual(itemA, b[j])) {
-                matched[j] = true;
-                found = true;
-                break;
-            }
-        }
-
-        if (!found) {
-            return false;
-        }
+    if (!found) {
+      return false;
     }
+  }
 
-    return true;
+  return true;
 }
-
 ```
 
 ### **Dry run**
@@ -2680,17 +2576,9 @@ function arraysEqualIgnoreOrder(a, b) {
 Input:
 
 ```javascript
-a = [
-  { id: 1 },
-  { id: 2 },
-  { id: 1 }
-];
+a = [{ id: 1 }, { id: 2 }, { id: 1 }];
 
-b = [
-  { id: 2 },
-  { id: 1 },
-  { id: 1 }
-];
+b = [{ id: 2 }, { id: 1 }, { id: 1 }];
 ```
 
 **Matching process**
@@ -2698,9 +2586,11 @@ b = [
 1. **First item: **`{ id: 1 }`
 
    Matches `b[1]`. Mark `b[1]` as used.
+
 2. **Second item: **`{ id: 2 }`
 
    Matches `b[0]`. Mark `b[0]` as used.
+
 3. **Third item: **`{ id: 1 }`
 
    `b[1]` is already used, so it matches `b[2]`.
@@ -2711,24 +2601,24 @@ Result: true
 
 ```javascript
 console.log(
-    arraysEqualIgnoreOrder(
-        [{ id: 1 }, { id: 1 }, { id: 2 }],
-        [{ id: 2 }, { id: 1 }, { id: 1 }]
-    )
+  arraysEqualIgnoreOrder(
+    [{ id: 1 }, { id: 1 }, { id: 2 }],
+    [{ id: 2 }, { id: 1 }, { id: 1 }],
+  ),
 ); // true
 
 console.log(
-    arraysEqualIgnoreOrder(
-        [{ id: 1 }, { id: 1 }, { id: 2 }],
-        [{ id: 1 }, { id: 2 }, { id: 2 }]
-    )
+  arraysEqualIgnoreOrder(
+    [{ id: 1 }, { id: 1 }, { id: 2 }],
+    [{ id: 1 }, { id: 2 }, { id: 2 }],
+  ),
 ); // false
 
 console.log(
-    arraysEqualIgnoreOrder(
-        [{ id: 1, details: { x: 10 } }],
-        [{ id: 1, details: { x: 20 } }]
-    )
+  arraysEqualIgnoreOrder(
+    [{ id: 1, details: { x: 10 } }],
+    [{ id: 1, details: { x: 20 } }],
+  ),
 ); // false
 ```
 
@@ -2745,16 +2635,17 @@ If every object has a unique ID, sorting can be more efficient.
 
 ```javascript
 function arraysEqualById(a, b) {
-    if (a.length !== b.length) return false;
+  if (a.length !== b.length) return false;
 
-    const sortedA = [...a].sort((x, y) => x.id - y.id);
-    const sortedB = [...b].sort((x, y) => x.id - y.id);
+  const sortedA = [...a].sort((x, y) => x.id - y.id);
+  const sortedB = [...b].sort((x, y) => x.id - y.id);
 
-    return sortedA.every((item, index) =>
-        item.id === sortedB[index].id &&
-        item.name === sortedB[index].name &&
-        item.price === sortedB[index].price
-    );
+  return sortedA.every(
+    (item, index) =>
+      item.id === sortedB[index].id &&
+      item.name === sortedB[index].name &&
+      item.price === sortedB[index].price,
+  );
 }
 ```
 
@@ -2797,20 +2688,20 @@ When the parent renders again, we want to avoid unnecessary product-list renderi
 
 ```javascript
 const products = [
-    {
-        id: 1,
-        name: "Laptop",
-        price: 50000,
-        category: "Electronics",
-        stock: 10
-    },
-    {
-        id: 2,
-        name: "Phone",
-        price: 20000,
-        category: "Electronics",
-        stock: 5
-    }
+  {
+    id: 1,
+    name: "Laptop",
+    price: 50000,
+    category: "Electronics",
+    stock: 10,
+  },
+  {
+    id: 2,
+    name: "Phone",
+    price: 20000,
+    category: "Electronics",
+    stock: 5,
+  },
 ];
 ```
 
@@ -2819,131 +2710,116 @@ const products = [
 Instead of deep-comparing the entire object graph, compare only the fields that affect the rendered output.
 
 ```javascript
-
 function areProductListPropsEqual(prev, next) {
-    // Same product array reference
-    if (prev.products === next.products) {
-        return (
-            prev.selectedCategory === next.selectedCategory &&
-            prev.sortOrder === next.sortOrder &&
-            prev.onAddToCart === next.onAddToCart
-        );
-    }
-
-    // Different lengths mean different list data
-    if (prev.products.length !== next.products.length) {
-        return false;
-    }
-
-    // Compare only fields used by the component
-    for (let i = 0; i < prev.products.length; i++) {
-        const oldProduct = prev.products[i];
-        const newProduct = next.products[i];
-
-        if (
-            oldProduct.id !== newProduct.id ||
-            oldProduct.name !== newProduct.name ||
-            oldProduct.price !== newProduct.price ||
-            oldProduct.category !== newProduct.category ||
-            oldProduct.stock !== newProduct.stock
-        ) {
-            return false;
-        }
-    }
-
+  // Same product array reference
+  if (prev.products === next.products) {
     return (
-        prev.selectedCategory === next.selectedCategory &&
-        prev.sortOrder === next.sortOrder &&
-        prev.onAddToCart === next.onAddToCart
+      prev.selectedCategory === next.selectedCategory &&
+      prev.sortOrder === next.sortOrder &&
+      prev.onAddToCart === next.onAddToCart
     );
-}
+  }
 
+  // Different lengths mean different list data
+  if (prev.products.length !== next.products.length) {
+    return false;
+  }
+
+  // Compare only fields used by the component
+  for (let i = 0; i < prev.products.length; i++) {
+    const oldProduct = prev.products[i];
+    const newProduct = next.products[i];
+
+    if (
+      oldProduct.id !== newProduct.id ||
+      oldProduct.name !== newProduct.name ||
+      oldProduct.price !== newProduct.price ||
+      oldProduct.category !== newProduct.category ||
+      oldProduct.stock !== newProduct.stock
+    ) {
+      return false;
+    }
+  }
+
+  return (
+    prev.selectedCategory === next.selectedCategory &&
+    prev.sortOrder === next.sortOrder &&
+    prev.onAddToCart === next.onAddToCart
+  );
+}
 ```
 
 ### **Step 3: Use **`React.memo`
 
-```jsx
+```js
 import React, { useCallback } from "react";
 
-const ProductList = React.memo(
-    function ProductList({
-        products,
-        selectedCategory,
-        sortOrder,
-        onAddToCart
-    }) {
-        console.log("ProductList rendered");
+const ProductList = React.memo(function ProductList({
+  products,
+  selectedCategory,
+  sortOrder,
+  onAddToCart,
+}) {
+  console.log("ProductList rendered");
 
-        const filteredProducts = products
-            .filter(product =>
-                product.category === selectedCategory
-            )
-            .sort((a, b) =>
-                sortOrder === "asc"
-                    ? a.price - b.price
-                    : b.price - a.price
-            );
+  const filteredProducts = products
+    .filter((product) => product.category === selectedCategory)
+    .sort((a, b) =>
+      sortOrder === "asc" ? a.price - b.price : b.price - a.price,
+    );
 
-        return (
-            <div>
-                {filteredProducts.map(product => (
-                    <div key={product.id}>
-                        <h3>{product.name}</h3>
-                        <p>{product.price}</p>
+  return (
+    <div>
+      {filteredProducts.map((product) => (
+        <div key={product.id}>
+          <h3>{product.name}</h3>
+          <p>{product.price}</p>
 
-                        <button
-                            onClick={() => onAddToCart(product)}
-                        >
-                            Add to cart
-                        </button>
-                    </div>
-                ))}
-            </div>
-        );
-    },
-    areProductListPropsEqual
-);
+          <button onClick={() => onAddToCart(product)}>Add to cart</button>
+        </div>
+      ))}
+    </div>
+  );
+}, areProductListPropsEqual);
 ```
 
 ### **Step 4: Parent component**
 
-```jsx
+```js
 function ProductPage() {
-    const [products, setProducts] = React.useState([
-        {
-            id: 1,
-            name: "Laptop",
-            price: 50000,
-            category: "Electronics",
-            stock: 10
-        },
-        {
-            id: 2,
-            name: "Phone",
-            price: 20000,
-            category: "Electronics",
-            stock: 5
-        }
-    ]);
+  const [products, setProducts] = React.useState([
+    {
+      id: 1,
+      name: "Laptop",
+      price: 50000,
+      category: "Electronics",
+      stock: 10,
+    },
+    {
+      id: 2,
+      name: "Phone",
+      price: 20000,
+      category: "Electronics",
+      stock: 5,
+    },
+  ]);
 
-    const [category, setCategory] = React.useState(
-        "Electronics"
-    );
+  const [category, setCategory] = React.useState("Electronics");
 
-    const [sortOrder, setSortOrder] = React.useState("asc");
+  const [sortOrder, setSortOrder] = React.useState("asc");
 
-    const handleAddToCart = useCallback(product => {
-        console.log("Added:", product);
-    }, []);
+  const handleAddToCart = useCallback((product) => {
+    console.log("Added:", product);
+  }, []);
 
-    return (
-        <ProductList
-            products={products}
-            selectedCategory={category}
-            sortOrder={sortOrder}
-            onAddToCart={handleAddToCart}
-        />
-    );
+  return (
+    <ProductList
+      products={products}
+      selectedCategory={category}
+      sortOrder={sortOrder}
+      onAddToCart={handleAddToCart}
+    />
+  );
 }
 ```
 

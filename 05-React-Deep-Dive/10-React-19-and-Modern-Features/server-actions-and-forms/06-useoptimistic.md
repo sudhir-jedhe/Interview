@@ -18,28 +18,20 @@ This machine-coding problem tests:
 ✅ React 19 APIs
 ```
 
-***
+---
 
 # Complete Code
 
-```jsx
-import React, {
-  startTransition,
-  useOptimistic,
-  useState,
-} from "react";
+```js
+import React, { startTransition, useOptimistic, useState } from "react";
 
-import {
-  FaHeart,
-} from "react-icons/fa";
+import { FaHeart } from "react-icons/fa";
 
 /*
   Successful API
 */
 async function toggleFavoriteSuccess() {
-  await new Promise(resolve =>
-    setTimeout(resolve, 1000)
-  );
+  await new Promise((resolve) => setTimeout(resolve, 1000));
 
   return true;
 }
@@ -48,44 +40,27 @@ async function toggleFavoriteSuccess() {
   Error API
 */
 async function toggleFavoriteError() {
-  await new Promise(resolve =>
-    setTimeout(resolve, 1000)
-  );
+  await new Promise((resolve) => setTimeout(resolve, 1000));
 
-  throw new Error(
-    "Server Error"
-  );
+  throw new Error("Server Error");
 }
 
-function FavoriteCard({
-  title,
-  shouldFail = false,
-}) {
-  const [liked, setLiked] =
-    useState(false);
+function FavoriteCard({ title, shouldFail = false }) {
+  const [liked, setLiked] = useState(false);
 
-  const [
-    optimisticLiked,
-    addOptimistic,
-  ] = useOptimistic(
+  const [optimisticLiked, addOptimistic] = useOptimistic(
     liked,
-    (
-      currentState,
-      nextValue
-    ) => nextValue
+    (currentState, nextValue) => nextValue,
   );
 
   async function handleToggle() {
-    const nextValue =
-      !optimisticLiked;
+    const nextValue = !optimisticLiked;
 
     /*
       MUST be inside startTransition
     */
     startTransition(() => {
-      addOptimistic(
-        nextValue
-      );
+      addOptimistic(nextValue);
     });
 
     try {
@@ -94,14 +69,10 @@ function FavoriteCard({
       } else {
         await toggleFavoriteSuccess();
 
-        setLiked(
-          nextValue
-        );
+        setLiked(nextValue);
       }
     } catch (error) {
-      console.error(
-        error
-      );
+      console.error(error);
 
       /*
         Rollback happens
@@ -115,37 +86,26 @@ function FavoriteCard({
   return (
     <div
       style={{
-        border:
-          "1px solid #ddd",
+        border: "1px solid #ddd",
         padding: "20px",
         width: "250px",
-        borderRadius:
-          "8px",
+        borderRadius: "8px",
       }}
     >
       <h3>{title}</h3>
 
       <button
-        onClick={
-          handleToggle
-        }
+        onClick={handleToggle}
         style={{
-          background:
-            "transparent",
-          border:
-            "none",
-          cursor:
-            "pointer",
+          background: "transparent",
+          border: "none",
+          cursor: "pointer",
         }}
       >
         <FaHeart
           data-testid={`${title}-heart`}
           size={40}
-          color={
-            optimisticLiked
-              ? "red"
-              : "#ccc"
-          }
+          color={optimisticLiked ? "red" : "#ccc"}
         />
       </button>
     </div>
@@ -159,32 +119,24 @@ export default function App() {
         padding: "40px",
       }}
     >
-      <h1>
-        useOptimistic Demo
-      </h1>
+      <h1>useOptimistic Demo</h1>
 
       <div
         style={{
-          display:
-            "flex",
+          display: "flex",
           gap: "24px",
         }}
       >
-        <FavoriteCard
-          title="Successful toggle"
-        />
+        <FavoriteCard title="Successful toggle" />
 
-        <FavoriteCard
-          title="Error toggle"
-          shouldFail
-        />
+        <FavoriteCard title="Error toggle" shouldFail />
       </div>
     </div>
   );
 }
 ```
 
-***
+---
 
 # Behaviour
 
@@ -196,7 +148,7 @@ Successful toggle → Grey Heart
 Error toggle → Grey Heart
 ```
 
-***
+---
 
 ## Successful Toggle
 
@@ -210,7 +162,7 @@ Server responds
 Remains red
 ```
 
-***
+---
 
 ## Error Toggle
 
@@ -226,13 +178,13 @@ Rollback
 Grey again
 ```
 
-***
+---
 
 # Why `startTransition`?
 
 Incorrect:
 
-```jsx
+```js
 addOptimistic(true);
 ```
 
@@ -240,7 +192,7 @@ React warns.
 
 Correct:
 
-```jsx
+```js
 startTransition(() => {
   addOptimistic(true);
 });
@@ -248,49 +200,46 @@ startTransition(() => {
 
 Required when updating optimistic state.
 
-***
+---
 
 # How Rollback Works
 
 Real state:
 
-```jsx
-const [liked, setLiked]
+```js
+const [liked, setLiked];
 ```
 
 Optimistic state:
 
-```jsx
-const [
-  optimisticLiked,
-  addOptimistic,
-]
+```js
+const [optimisticLiked, addOptimistic];
 ```
 
 Success:
 
-```jsx
+```js
 setLiked(true);
 ```
 
 Final state matches optimistic state.
 
-***
+---
 
 Failure:
 
-```jsx
+```js
 setLiked(...)
 never happens
 ```
 
 React automatically reverts optimistic state back to:
 
-```jsx
-liked === false
+```js
+liked === false;
 ```
 
-***
+---
 
 # Interview Answer
 

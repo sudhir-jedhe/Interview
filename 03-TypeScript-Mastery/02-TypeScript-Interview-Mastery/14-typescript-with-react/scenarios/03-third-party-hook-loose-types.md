@@ -2,7 +2,7 @@
 
 Your app uses a third-party data-fetching library whose hook is typed like this:
 
-```tsx
+```js
 declare function useQuery<T = unknown>(key: string, fetcher: () => Promise<T>): {
   data: T | undefined;
   isLoading: boolean;
@@ -12,7 +12,7 @@ declare function useQuery<T = unknown>(key: string, fetcher: () => Promise<T>): 
 
 A component consuming it does this, and it compiles, but crashes intermittently in production:
 
-```tsx
+```js
 interface Invoice {
   id: string;
   amountDue: number;
@@ -29,9 +29,9 @@ function InvoiceSummary({ invoiceId }: { invoiceId: string }) {
 
 **Approach:**
 
-There are two separate problems layered here. First, the call site never supplied the generic `T`, so `data`'s type defaults to `unknown | undefined`, meaning `data.amountDue` shouldn't even compile — if it *did* compile in the actual project, it's almost certainly because `strict`/`noImplicitAny`-adjacent checks are lax, or `data` is being accessed inside a context where TS silently widened something to `any`. Even fixing the generic doesn't fully solve the crash risk, because `isLoading` and "`data` is defined" are two different booleans that this code conflates — `data` can still be `undefined` even after `isLoading` becomes `false`, specifically on error.
+There are two separate problems layered here. First, the call site never supplied the generic `T`, so `data`'s type defaults to `unknown | undefined`, meaning `data.amountDue` shouldn't even compile — if it _did_ compile in the actual project, it's almost certainly because `strict`/`noImplicitAny`-adjacent checks are lax, or `data` is being accessed inside a context where TS silently widened something to `any`. Even fixing the generic doesn't fully solve the crash risk, because `isLoading` and "`data` is defined" are two different booleans that this code conflates — `data` can still be `undefined` even after `isLoading` becomes `false`, specifically on error.
 
-```tsx
+```js
 function InvoiceSummary({ invoiceId }: { invoiceId: string }) {
   const { data, isLoading, error } = useQuery<Invoice>(
     `invoice-${invoiceId}`,

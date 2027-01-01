@@ -9,44 +9,28 @@ role="tabpanel"
 aria-selected
 ```
 
-```jsx
+```js
 function Tabs() {
-  const [tab, setTab] =
-    React.useState(0);
+  const [tab, setTab] = React.useState(0);
 
   return (
     <>
       <div role="tablist">
-        <button
-          role="tab"
-          aria-selected={tab === 0}
-          onClick={() =>
-            setTab(0)
-          }
-        >
+        <button role="tab" aria-selected={tab === 0} onClick={() => setTab(0)}>
           Profile
         </button>
 
-        <button
-          role="tab"
-          aria-selected={tab === 1}
-          onClick={() =>
-            setTab(1)
-          }
-        >
+        <button role="tab" aria-selected={tab === 1} onClick={() => setTab(1)}>
           Settings
         </button>
       </div>
 
       <div role="tabpanel">
-        {tab === 0
-          ? "Profile Content"
-          : "Settings Content"}
+        {tab === 0 ? "Profile Content" : "Settings Content"}
       </div>
     </>
   );
 }
 ```
 
-***
-
+---

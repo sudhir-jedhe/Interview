@@ -19,9 +19,8 @@ const user = { name: "Alex", age: 28, role: "Developer" };
 // ✅ Immutable update:
 const updatedUser = {
   ...user,
-  age: 29 // Overwrites 'age' while preserving 'name' and 'role'
+  age: 29, // Overwrites 'age' while preserving 'name' and 'role'
 };
-
 ```
 
 ### Deleting Properties
@@ -37,7 +36,6 @@ const user = { name: "Alex", age: 28, role: "Developer" };
 // ✅ Immutable removal:
 const { role, ...userWithoutRole } = user;
 console.log(userWithoutRole); // { name: "Alex", age: 28 }
-
 ```
 
 ### Updating Nested Objects
@@ -47,7 +45,7 @@ Spread syntax performs a **shallow copy**. For nested structures, every nested l
 ```javascript
 const user = {
   name: "Alex",
-  preferences: { theme: "light", notifications: true }
+  preferences: { theme: "light", notifications: true },
 };
 
 // ❌ Mutation:
@@ -58,10 +56,9 @@ const updatedUser = {
   ...user,
   preferences: {
     ...user.preferences,
-    theme: "dark"
-  }
+    theme: "dark",
+  },
 };
-
 ```
 
 ---
@@ -82,7 +79,6 @@ const appended = [...items, "Cherry"]; // ["Apple", "Banana", "Cherry"]
 
 // ✅ Immutable add to start:
 const prepended = ["Mango", ...items]; // ["Mango", "Apple", "Banana"]
-
 ```
 
 ### Removing Elements
@@ -101,9 +97,8 @@ const filtered = numbers.filter((n) => n !== 20); // [10, 30, 40]
 const removeIndex = 1;
 const withoutIndex = [
   ...numbers.slice(0, removeIndex),
-  ...numbers.slice(removeIndex + 1)
+  ...numbers.slice(removeIndex + 1),
 ]; // [10, 30, 40]
-
 ```
 
 ### Modifying Elements
@@ -117,12 +112,11 @@ const fruits = ["Apple", "Banana", "Cherry"];
 
 // ✅ Immutable update using map():
 const updatedMap = fruits.map((item, index) =>
-  index === 1 ? "Blueberry" : item
+  index === 1 ? "Blueberry" : item,
 );
 
 // ✅ Immutable update using Array.prototype.with() (Modern ES2023+):
 const updatedWith = fruits.with(1, "Blueberry"); // ["Apple", "Blueberry", "Cherry"]
-
 ```
 
 ### Sorting or Reversing
@@ -135,12 +129,11 @@ const numbers = [3, 1, 4, 2];
 // ❌ Mutation: numbers.sort();
 
 // ✅ Modern ES2023+ immutable methods:
-const sorted = numbers.toSorted();   // [1, 2, 3, 4]
+const sorted = numbers.toSorted(); // [1, 2, 3, 4]
 const reversed = numbers.toReversed(); // [2, 4, 1, 3]
 
 // ✅ Pre-ES2023 fallback:
 const legacySorted = [...numbers].sort();
-
 ```
 
 ---
@@ -155,12 +148,11 @@ const legacySorted = [...numbers].sort();
 const config = Object.freeze({
   endpoint: "https://api.example.com",
   timeout: 5000,
-  nested: { key: "value" }
+  nested: { key: "value" },
 });
 
 config.timeout = 10000; // Fails silently (or throws TypeError in strict mode)
 config.nested.key = "changed"; // ⚠️ Still mutates! Nested objects are not frozen.
-
 ```
 
 ### Deep Immutability Solutions
@@ -172,7 +164,6 @@ For complex state trees, shallow spreads become verbose and error-prone. Two mai
 ```javascript
 const deepCopy = structuredClone(complexObject);
 deepCopy.nested.key = "new value"; // Safe to mutate the cloned copy
-
 ```
 
 1. **Immer Library:** Allows writing code using native mutation syntax (`draft.a.b = 1`) while automatically generating an immutable structural copy behind the scenes.
@@ -204,42 +195,41 @@ When dealing with nested form data or settings objects, every level of nesting t
 
 ### Scenario: Updating a user's address state
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function UserProfile() {
   const [user, setUser] = useState({
     id: 101,
-    name: 'Alex',
+    name: "Alex",
     contact: {
-      email: 'alex@example.com',
+      email: "alex@example.com",
       address: {
-        city: 'Seattle',
-        zip: '98101'
-      }
-    }
+        city: "Seattle",
+        zip: "98101",
+      },
+    },
   });
 
   const updateCity = (newCity) => {
-    setUser(prevUser => ({
+    setUser((prevUser) => ({
       ...prevUser, // Copy level 1
       contact: {
         ...prevUser.contact, // Copy level 2
         address: {
           ...prevUser.contact.address, // Copy level 3
-          city: newCity // Update value
-        }
-      }
+          city: newCity, // Update value
+        },
+      },
     }));
   };
 
   return (
-    <button onClick={() => updateCity('San Francisco')}>
+    <button onClick={() => updateCity("San Francisco")}>
       Move to SF (Current: {user.contact.address.city})
     </button>
   );
 }
-
 ```
 
 ---
@@ -250,37 +240,37 @@ Common operations for lists include updating an item by ID, removing an item, an
 
 ### Scenario: Shopping Cart CRUD operations
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function ShoppingCart() {
   const [cart, setCart] = useState([
-    { id: 1, name: 'Laptop', quantity: 1, price: 999 },
-    { id: 2, name: 'Mouse', quantity: 2, price: 25 }
+    { id: 1, name: "Laptop", quantity: 1, price: 999 },
+    { id: 2, name: "Mouse", quantity: 2, price: 25 },
   ]);
 
   // 1. Update quantity of a specific item (using .map())
   const incrementQuantity = (id) => {
-    setCart(prevCart =>
-      prevCart.map(item =>
-        item.id === id ? { ...item, quantity: item.quantity + 1 } : item
-      )
+    setCart((prevCart) =>
+      prevCart.map((item) =>
+        item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
+      ),
     );
   };
 
   // 2. Remove an item from the cart (using .filter())
   const removeItem = (id) => {
-    setCart(prevCart => prevCart.filter(item => item.id !== id));
+    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
   };
 
   // 3. Add a new item to the cart (using spread operator)
   const addItem = (newItem) => {
-    setCart(prevCart => [...prevCart, newItem]);
+    setCart((prevCart) => [...prevCart, newItem]);
   };
 
   return (
     <ul>
-      {cart.map(item => (
+      {cart.map((item) => (
         <li key={item.id}>
           {item.name} - Qty: {item.quantity}
           <button onClick={() => incrementQuantity(item.id)}>+</button>
@@ -290,7 +280,6 @@ function ShoppingCart() {
     </ul>
   );
 }
-
 ```
 
 ---
@@ -301,23 +290,23 @@ When building complex forms, handling each field individually creates boilerplat
 
 ### Scenario: Generic form handler
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function Form() {
   const [formData, setFormData] = useState({
-    username: '',
-    email: '',
-    role: 'user',
-    subscribe: false
+    username: "",
+    email: "",
+    role: "user",
+    subscribe: false,
   });
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    
-    setFormData(prevData => ({
+
+    setFormData((prevData) => ({
       ...prevData,
-      [name]: type === 'checkbox' ? checked : value
+      [name]: type === "checkbox" ? checked : value,
     }));
   };
 
@@ -347,7 +336,6 @@ function Form() {
     </form>
   );
 }
-
 ```
 
 ---
@@ -358,42 +346,45 @@ When state updates involve multiple sub-values or complex logic, `useReducer` ce
 
 ### Scenario: Todo list manager with `useReducer`
 
-```jsx
-import { useReducer } from 'react';
+```js
+import { useReducer } from "react";
 
 const initialState = {
   todos: [],
-  filter: 'all' // 'all', 'completed', 'pending'
+  filter: "all", // 'all', 'completed', 'pending'
 };
 
 function todoReducer(state, action) {
   switch (action.type) {
-    case 'ADD_TODO':
+    case "ADD_TODO":
       return {
         ...state,
-        todos: [...state.todos, { id: Date.now(), text: action.payload, completed: false }]
+        todos: [
+          ...state.todos,
+          { id: Date.now(), text: action.payload, completed: false },
+        ],
       };
 
-    case 'TOGGLE_TODO':
+    case "TOGGLE_TODO":
       return {
         ...state,
-        todos: state.todos.map(todo =>
+        todos: state.todos.map((todo) =>
           todo.id === action.payload
             ? { ...todo, completed: !todo.completed }
-            : todo
-        )
+            : todo,
+        ),
       };
 
-    case 'DELETE_TODO':
+    case "DELETE_TODO":
       return {
         ...state,
-        todos: state.todos.filter(todo => todo.id !== action.payload)
+        todos: state.todos.filter((todo) => todo.id !== action.payload),
       };
 
-    case 'SET_FILTER':
+    case "SET_FILTER":
       return {
         ...state,
-        filter: action.payload
+        filter: action.payload,
       };
 
     default:
@@ -406,18 +397,28 @@ function TodoApp() {
 
   return (
     <div>
-      <button onClick={() => dispatch({ type: 'ADD_TODO', payload: 'Learn React Immutability' })}>
+      <button
+        onClick={() =>
+          dispatch({ type: "ADD_TODO", payload: "Learn React Immutability" })
+        }
+      >
         Add Task
       </button>
-      {state.todos.map(todo => (
+      {state.todos.map((todo) => (
         <div key={todo.id}>
-          <span style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>
+          <span
+            style={{ textDecoration: todo.completed ? "line-through" : "none" }}
+          >
             {todo.text}
           </span>
-          <button onClick={() => dispatch({ type: 'TOGGLE_TODO', payload: todo.id })}>
+          <button
+            onClick={() => dispatch({ type: "TOGGLE_TODO", payload: todo.id })}
+          >
             Toggle
           </button>
-          <button onClick={() => dispatch({ type: 'DELETE_TODO', payload: todo.id })}>
+          <button
+            onClick={() => dispatch({ type: "DELETE_TODO", payload: todo.id })}
+          >
             Delete
           </button>
         </div>
@@ -425,7 +426,6 @@ function TodoApp() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -434,30 +434,33 @@ function TodoApp() {
 
 When state structures become too deeply nested to manually spread, the `use-immer` hook allows writing standard mutating syntax while producing immutable updates under the hood.
 
-```jsx
-import { useImmer } from 'use-immer';
+```js
+import { useImmer } from "use-immer";
 
 function DeepStateWithImmer() {
   const [person, updatePerson] = useImmer({
     name: "Alex",
     details: {
       preferences: {
-        theme: "light"
-      }
-    }
+        theme: "light",
+      },
+    },
   });
 
   const toggleTheme = () => {
     // Draft can be mutated directly! Immer creates a fresh immutable copy.
-    updatePerson(draft => {
-      draft.details.preferences.theme = 
-        draft.details.preferences.theme === 'light' ? 'dark' : 'light';
+    updatePerson((draft) => {
+      draft.details.preferences.theme =
+        draft.details.preferences.theme === "light" ? "dark" : "light";
     });
   };
 
-  return <button onClick={toggleTheme}>Theme: {person.details.preferences.theme}</button>;
+  return (
+    <button onClick={toggleTheme}>
+      Theme: {person.details.preferences.theme}
+    </button>
+  );
 }
-
 ```
 
 ---
@@ -471,7 +474,7 @@ function DeepStateWithImmer() {
 | **Complex state with interconnected logic**   | `useReducer` to consolidate transitions               |
 | **3+ levels of nested object updates**        | `use-immer` hook or normalizer patterns               |
 
-********************************
+---
 
 Your notes cover **JavaScript immutability, React state management, and memoization**. One requested topic is missing: the memoization wrapper for pure functions.
 
@@ -511,7 +514,7 @@ const memoizedMultiply = memoize(multiply);
 
 console.log(memoizedMultiply(5, 10)); // Calculating result: 50
 console.log(memoizedMultiply(5, 10)); // Fetching from cache: 50
-console.log(memoizedMultiply(2, 5));  // Calculating result: 10
+console.log(memoizedMultiply(2, 5)); // Calculating result: 10
 ```
 
 ### **How does it work?**
@@ -531,13 +534,13 @@ console.log(memoizedMultiply(2, 5));  // Calculating result: 10
 | Cache insertion           | O(1) average        |
 | Actual function execution | Depends on function |
 
-*Note:* This is a basic implementation. JSON serialization has limitations with circular references, special values, and object identity. Production implementations may need a better cache-key strategy and cache-size limits.
+_Note:_ This is a basic implementation. JSON serialization has limitations with circular references, special values, and object identity. Production implementations may need a better cache-key strategy and cache-size limits.
 
 ## **2. Practical React example: useMemo**
 
 React provides `useMemo` to memoize expensive calculations between renders.
 
-```jsx
+```js
 import React, { useMemo, useState } from "react";
 
 function ProductList({ products }) {
@@ -546,8 +549,8 @@ function ProductList({ products }) {
   const filteredProducts = useMemo(() => {
     console.log("Filtering products");
 
-    return products.filter(product =>
-      product.name.toLowerCase().includes(search.toLowerCase())
+    return products.filter((product) =>
+      product.name.toLowerCase().includes(search.toLowerCase()),
     );
   }, [products, search]);
 
@@ -555,11 +558,11 @@ function ProductList({ products }) {
     <>
       <input
         value={search}
-        onChange={e => setSearch(e.target.value)}
+        onChange={(e) => setSearch(e.target.value)}
         placeholder="Search products"
       />
 
-      {filteredProducts.map(product => (
+      {filteredProducts.map((product) => (
         <div key={product.id}>{product.name}</div>
       ))}
     </>
@@ -602,8 +605,8 @@ Below are practical explanations with code examples and real-world scenarios sui
 const original = {
   name: "Alex",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const copy = { ...original };
@@ -611,8 +614,8 @@ const copy = { ...original };
 copy.name = "John";
 copy.address.city = "Mumbai";
 
-console.log(original.name);          // Alex
-console.log(original.address.city);  // Mumbai
+console.log(original.name); // Alex
+console.log(original.address.city); // Mumbai
 ```
 
 Why did the original city change?
@@ -629,8 +632,8 @@ Both outer objects point to the same nested object.
 const original = {
   name: "Alex",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const copy = structuredClone(original);
@@ -638,7 +641,7 @@ const copy = structuredClone(original);
 copy.address.city = "Mumbai";
 
 console.log(original.address.city); // Pune
-console.log(copy.address.city);     // Mumbai
+console.log(copy.address.city); // Mumbai
 ```
 
 | Shallow copy                 | Deep copy                      |
@@ -660,17 +663,15 @@ When a property contains another object, spread copies its reference rather than
 const user = {
   name: "Alex",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const updatedUser = { ...user };
 
 console.log(user === updatedUser); // false
 
-console.log(
-  user.address === updatedUser.address
-); // true
+console.log(user.address === updatedUser.address); // true
 ```
 
 ### **Correct way to update nested properties**
@@ -680,15 +681,15 @@ const updatedUser = {
   ...user,
   address: {
     ...user.address,
-    city: "Mumbai"
-  }
+    city: "Mumbai",
+  },
 };
 ```
 
 Now:
 
 ```javascript
-console.log(user.address.city);        // Pune
+console.log(user.address.city); // Pune
 console.log(updatedUser.address.city); // Mumbai
 
 console.log(user.address === updatedUser.address); // false
@@ -704,13 +705,13 @@ Immutability helps React identify state changes and makes rendering predictable.
 
 ### **Example: Incorrect mutation**
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
   const [user, setUser] = useState({
     name: "Alex",
-    age: 25
+    age: 25,
   });
 
   const updateAge = () => {
@@ -721,9 +722,7 @@ function Counter() {
   return (
     <>
       <h2>{user.age}</h2>
-      <button onClick={updateAge}>
-        Update Age
-      </button>
+      <button onClick={updateAge}>Update Age</button>
     </>
   );
 }
@@ -735,9 +734,9 @@ function Counter() {
 
 ```javascript
 const updateAge = () => {
-  setUser(prevUser => ({
+  setUser((prevUser) => ({
     ...prevUser,
-    age: 26
+    age: 26,
   }));
 };
 ```
@@ -770,7 +769,7 @@ Direct mutation can cause several problems:
 ```javascript
 const [products, setProducts] = useState([
   { id: 1, name: "Laptop", price: 50000 },
-  { id: 2, name: "Mouse", price: 1000 }
+  { id: 2, name: "Mouse", price: 1000 },
 ]);
 
 // ❌ Incorrect
@@ -784,12 +783,10 @@ const updatePrice = () => {
 
 ```javascript
 const updatePrice = () => {
-  setProducts(prevProducts =>
-    prevProducts.map(product =>
-      product.id === 1
-        ? { ...product, price: 45000 }
-        : product
-    )
+  setProducts((prevProducts) =>
+    prevProducts.map((product) =>
+      product.id === 1 ? { ...product, price: 45000 } : product,
+    ),
   );
 };
 ```
@@ -812,12 +809,12 @@ Both approaches can create copies, but they have different capabilities.
 const original = {
   name: "Alex",
   date: new Date(),
-  value: undefined
+  value: undefined,
 };
 
 const copy = JSON.parse(JSON.stringify(original));
 
-console.log(copy.date);  // String, not Date
+console.log(copy.date); // String, not Date
 console.log(copy.value); // undefined property is missing
 ```
 
@@ -836,9 +833,7 @@ const original = {
   name: "Alex",
   date: new Date(),
   scores: new Set([10, 20, 30]),
-  details: new Map([
-    ["city", "Pune"]
-  ])
+  details: new Map([["city", "Pune"]]),
 };
 
 const copy = structuredClone(original);
@@ -875,9 +870,9 @@ const nextState = {
     ...state.user,
     address: {
       ...state.user.address,
-      city: "Mumbai"
-    }
-  }
+      city: "Mumbai",
+    },
+  },
 };
 ```
 
@@ -890,16 +885,16 @@ const state = {
   user: {
     name: "Alex",
     address: {
-      city: "Pune"
-    }
-  }
+      city: "Pune",
+    },
+  },
 };
 
-const nextState = produce(state, draft => {
+const nextState = produce(state, (draft) => {
   draft.user.address.city = "Mumbai";
 });
 
-console.log(state.user.address.city);     // Pune
+console.log(state.user.address.city); // Pune
 console.log(nextState.user.address.city); // Mumbai
 ```
 
@@ -908,15 +903,19 @@ console.log(nextState.user.address.city); // Mumbai
 1. **Original state**
 
    Existing state remains unchanged.
+
 2. **Create draft**
 
    Immer creates Proxy-based draft objects.
+
 3. **Track modifications**
 
    Proxy traps detect property changes.
+
 4. **Copy modified paths**
 
    Changed objects are copied; unchanged branches can be shared.
+
 5. **Produce next state**
 
    Returns the new immutable state.
@@ -953,20 +952,19 @@ If the parent re-renders but `name` remains unchanged, React can skip rendering 
 
 ### **useMemo – Memoizes a calculated value**
 
-```jsx
+```js
 import { useMemo } from "react";
 
 function ProductList({ products }) {
-
   const expensiveCalculation = useMemo(() => {
     console.log("Filtering products");
 
-    return products.filter(product => product.price > 1000);
+    return products.filter((product) => product.price > 1000);
   }, [products]);
 
   return (
     <div>
-      {expensiveCalculation.map(product => (
+      {expensiveCalculation.map((product) => (
         <p key={product.id}>{product.name}</p>
       ))}
     </div>
@@ -1003,10 +1001,13 @@ A new object is created on every parent render.
 
 You can stabilize it using:
 
-```jsx
-const user = useMemo(() => ({
-  name: "Alex"
-}), []);
+```js
+const user = useMemo(
+  () => ({
+    name: "Alex",
+  }),
+  [],
+);
 
 return <Child user={user} />;
 ```
@@ -1118,9 +1119,7 @@ function fibonacci(n, cache = {}) {
     return cache[n];
   }
 
-  cache[n] =
-    fibonacci(n - 1, cache) +
-    fibonacci(n - 2, cache);
+  cache[n] = fibonacci(n - 1, cache) + fibonacci(n - 2, cache);
 
   return cache[n];
 }
@@ -1145,8 +1144,7 @@ function fibonacci() {
       return cache.get(n);
     }
 
-    const result =
-      calculate(n - 1) + calculate(n - 2);
+    const result = calculate(n - 1) + calculate(n - 2);
 
     cache.set(n, result);
 
@@ -1158,8 +1156,8 @@ function fibonacci() {
 
 const memoizedFib = fibonacci();
 
-console.log(memoizedFib(40)); 
-console.log(memoizedFib(40)); 
+console.log(memoizedFib(40));
+console.log(memoizedFib(40));
 ```
 
 **Important interview point:** For recursive memoization, recursive calls must use the memoized function or share the same cache. Otherwise, repeated calculations will still happen.
@@ -1169,4 +1167,3 @@ console.log(memoizedFib(40));
 A normal `Map` keeps entries until they are explicitly deleted or the map becomes unreachable.
 
 If an application receives many unique inputs, memory consumption can grow.
-

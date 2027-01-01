@@ -18,7 +18,7 @@ Render props solve reuse by:
 
 Example:
 
-```jsx
+```js
 <Tabs>
   {({ activeTab, setActiveTab }) => (
     <>
@@ -64,7 +64,7 @@ Compound uses:
 
 Example:
 
-```jsx
+```js
 <Tabs>
   <Tabs.List>
     <Tabs.Tab tabKey="home">Home</Tabs.Tab>
@@ -145,4 +145,3 @@ Rare in modern React.
 Modern default choice.
 
 ---
-

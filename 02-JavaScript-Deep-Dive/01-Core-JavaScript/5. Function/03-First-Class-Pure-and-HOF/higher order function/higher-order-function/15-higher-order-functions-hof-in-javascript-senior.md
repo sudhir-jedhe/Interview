@@ -39,7 +39,7 @@ Execution flow:
 **Important:** Passing `greet` and passing `greet()` are different.
 
 ```javascript
-execute(greet);   // Passes the function
+execute(greet); // Passes the function
 execute(greet()); // Passes the result of calling the function
 ```
 
@@ -140,7 +140,7 @@ Transforms every element and returns a new array.
 ```javascript
 const numbers = [1, 2, 3];
 
-const result = numbers.map(num => num * 2);
+const result = numbers.map((num) => num * 2);
 
 console.log(result);
 ```
@@ -154,7 +154,7 @@ Returns elements that satisfy a condition.
 ```javascript
 const numbers = [1, 2, 3, 4, 5];
 
-const result = numbers.filter(num => num % 2 === 0);
+const result = numbers.filter((num) => num % 2 === 0);
 
 console.log(result);
 ```
@@ -168,10 +168,7 @@ Combines elements into a single accumulated result.
 ```javascript
 const numbers = [1, 2, 3, 4];
 
-const result = numbers.reduce(
-  (acc, num) => acc + num,
-  0
-);
+const result = numbers.reduce((acc, num) => acc + num, 0);
 
 console.log(result);
 ```
@@ -184,7 +181,7 @@ Output: `10`
 const cart = [
   { name: "Laptop", price: 50000, quantity: 1 },
   { name: "Mouse", price: 1000, quantity: 2 },
-  { name: "Keyboard", price: 2000, quantity: 1 }
+  { name: "Keyboard", price: 2000, quantity: 1 },
 ];
 
 const total = cart.reduce((acc, item) => {
@@ -210,15 +207,12 @@ Your original `compose` implementation works as a left-to-right pipeline, but co
 
 ```javascript
 const pipe = (...functions) => {
-  return initialValue =>
-    functions.reduce(
-      (value, fn) => fn(value),
-      initialValue
-    );
+  return (initialValue) =>
+    functions.reduce((value, fn) => fn(value), initialValue);
 };
 
-const increment = num => num + 1;
-const square = num => num * num;
+const increment = (num) => num + 1;
+const square = (num) => num * num;
 
 const result = pipe(increment, square)(3);
 
@@ -229,15 +223,12 @@ console.log(result); // 16
 
 ```javascript
 const compose = (...functions) => {
-  return initialValue =>
-    functions.reduceRight(
-      (value, fn) => fn(value),
-      initialValue
-    );
+  return (initialValue) =>
+    functions.reduceRight((value, fn) => fn(value), initialValue);
 };
 
-const increment = num => num + 1;
-const square = num => num * num;
+const increment = (num) => num + 1;
+const square = (num) => num * num;
 
 const result = compose(square, increment)(3);
 
@@ -252,7 +243,7 @@ Both calculate:
 
 ### **Example 1: Event handler factory**
 
-```jsx
+```js
 function UserList() {
   const createClickHandler = (id) => {
     return () => {
@@ -262,13 +253,9 @@ function UserList() {
 
   return (
     <>
-      <button onClick={createClickHandler(101)}>
-        Edit User 101
-      </button>
+      <button onClick={createClickHandler(101)}>Edit User 101</button>
 
-      <button onClick={createClickHandler(102)}>
-        Edit User 102
-      </button>
+      <button onClick={createClickHandler(102)}>Edit User 102</button>
     </>
   );
 }
@@ -280,18 +267,14 @@ React receives the returned function and executes it when the user clicks.
 
 **Interview distinction:**
 
-```jsx
-<button onClick={handleClick}>
-  Click
-</button>
+```js
+<button onClick={handleClick}>Click</button>
 ```
 
 Passes a function reference.
 
-```jsx
-<button onClick={handleClick()}>
-  Click
-</button>
+```js
+<button onClick={handleClick()}>Click</button>
 ```
 
 Calls the function during rendering and passes its return value. This is usually incorrect for event handlers unless the function intentionally returns another function.
@@ -335,7 +318,7 @@ It can skip rendering when its props are unchanged according to its comparison b
 ### **Example 4: Redux middleware**
 
 ```javascript
-const loggerMiddleware = store => next => action => {
+const loggerMiddleware = (store) => (next) => (action) => {
   console.log("Action:", action.type);
 
   const result = next(action);
@@ -370,4 +353,3 @@ This is also an example of currying.
 | Custom hooks   | Not necessarily    | They are HOFs only if they accept or return functions                                                           |
 
 A useful distinction: **Not every function that returns an object containing a function is automatically a HOF.** The defining behavior must be accepting a function or returning a function.
-

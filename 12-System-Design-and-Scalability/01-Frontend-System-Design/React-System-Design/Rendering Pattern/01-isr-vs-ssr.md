@@ -317,7 +317,7 @@ Millions of pages easily served with ISR.
 
 ## Next.js SSR
 
-```jsx
+```js
 export async function getServerSideProps(
   ctx
 ) {
@@ -338,7 +338,7 @@ Rebuilds HTML on every request.
 
 ## Next.js ISR
 
-```jsx
+```js
 export async function getStaticProps() {
 
   const data =
@@ -358,13 +358,13 @@ Rebuilds every 60 seconds silently.
 
 ## Next.js App Router (v13+)
 
-```jsx
+```js
 export const revalidate = 60;
 ```
 
 Or force SSR:
 
-```jsx
+```js
 export const dynamic = "force-dynamic";
 ```
 
@@ -540,7 +540,7 @@ Powered by Next.js.
 
 Instead of revalidating every N seconds, rebuild pages when data changes.
 
-```jsx
+```js
 res.revalidate("/product/123");
 ```
 

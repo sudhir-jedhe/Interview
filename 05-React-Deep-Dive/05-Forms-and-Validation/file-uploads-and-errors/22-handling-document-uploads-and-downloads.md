@@ -15,13 +15,12 @@ npm install clsx tailwind-merge
 
 ```typescript
 // src/utils/cn.ts
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
 ```
 
 ---
@@ -36,7 +35,7 @@ export interface DocumentFile {
   size: number; // Size in bytes
   type: string;
   uploadProgress: number; // 0 to 100
-  status: 'uploading' | 'completed' | 'error';
+  status: "uploading" | "completed" | "error";
   errorMessage?: string;
   downloadUrl?: string;
 }
@@ -45,14 +44,13 @@ export interface ValidationConfig {
   maxSizeMB: number; // e.g. 25MB
   allowedTypes: string[]; // e.g. ['application/pdf', 'image/png']
 }
-
 ```
 
 ---
 
 ### Step 3: Document Upload & Download Component
 
-```tsx
+```js
 // src/components/DocumentManager/DocumentManager.tsx
 import * as React from 'react';
 import { DocumentFile, ValidationConfig } from './types';
@@ -332,7 +330,7 @@ npm install axios
 
 ### Step 2: Implementation with Axios & Progress Tracking
 
-```tsx
+```js
 // src/components/DocumentManager/DocumentManager.tsx
 import * as React from 'react';
 import axios, { CancelTokenSource } from 'axios';
@@ -651,7 +649,7 @@ For PDFs, it uses an `<iframe>` with dynamic Blob Object URLs so users can view,
 
 This updated component incorporates the preview modal state, MIME type checking, and clean Object URL memory management (`URL.revokeObjectURL`).
 
-```tsx
+```js
 // src/components/DocumentManager/DocumentManagerWithPreview.tsx
 import * as React from 'react';
 import { cn } from '../../utils/cn';
@@ -972,8 +970,8 @@ Here are the key security vulnerabilities associated with document management an
 
 #### A. Block XSS via SVG and HTML File Preview
 
-* **The Vulnerability:** SVGs are XML documents that can embed inline `<script>` tags. If a user uploads a file named `avatar.svg` containing executable JavaScript and you preview it using an `<img>` or `<iframe>` tag, it can run scripts in the context of your user's origin, stealing session tokens.
-* **Defense:**
+- **The Vulnerability:** SVGs are XML documents that can embed inline `<script>` tags. If a user uploads a file named `avatar.svg` containing executable JavaScript and you preview it using an `<img>` or `<iframe>` tag, it can run scripts in the context of your user's origin, stealing session tokens.
+- **Defense:**
 
 1. Do **NOT** allow SVG files in document upload fields unless sanitized using a library like **DOMPurify**.
 2. Restrict image previews strictly to safe raster types: `image/png`, `image/jpeg`, `image/webp`.
@@ -981,52 +979,54 @@ Here are the key security vulnerabilities associated with document management an
 ```typescript
 // Strict type-checking array - do NOT include 'image/svg+xml' or 'text/html'
 const SAFE_MIME_TYPES = [
-  'application/pdf',
-  'image/png',
-  'image/jpeg',
-  'image/webp',
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
 ];
-
 ```
 
 #### B. Content Security Policy (CSP) for PDF IFrames
 
-* **The Vulnerability:** PDFs can contain embedded JavaScript or malicious external links.
-* **Defense:** Use sandbox attributes or CSP headers on the iframe used for PDF previews:
+- **The Vulnerability:** PDFs can contain embedded JavaScript or malicious external links.
+- **Defense:** Use sandbox attributes or CSP headers on the iframe used for PDF previews:
 
-```tsx
-{/* Use sandbox attribute to restrict iframe capabilities */}
+```js
+{
+  /* Use sandbox attribute to restrict iframe capabilities */
+}
 <iframe
   src={previewDoc.previewUrl}
   title={previewDoc.name}
   sandbox="allow-scripts allow-same-origin"
   className="w-full h-full rounded-lg"
-/>
-
+/>;
 ```
 
 #### C. Prevent File Extension Spoofing
 
-* **The Vulnerability:** A hacker renames `malicious_script.exe` or `shell.php` to `document.pdf`. Checking only `file.name.endsWith('.pdf')` on the frontend is insufficient.
-* **Defense:** Read the actual **Magic Bytes** (file signature) in JavaScript before processing the file preview:
+- **The Vulnerability:** A hacker renames `malicious_script.exe` or `shell.php` to `document.pdf`. Checking only `file.name.endsWith('.pdf')` on the frontend is insufficient.
+- **Defense:** Read the actual **Magic Bytes** (file signature) in JavaScript before processing the file preview:
 
 ```typescript
 // Example: Validate real file magic bytes on frontend before upload
 const checkMagicBytes = async (file: File): Promise<boolean> => {
   const buffer = await file.slice(0, 4).arrayBuffer();
-  const header = new Uint8Array(buffer).reduce((acc, byte) => acc + byte.toString(16), '');
-  
+  const header = new Uint8Array(buffer).reduce(
+    (acc, byte) => acc + byte.toString(16),
+    "",
+  );
+
   // PDF Magic Bytes: %PDF (25 50 44 46)
-  if (file.type === 'application/pdf') {
-    return header.startsWith('25504446');
+  if (file.type === "application/pdf") {
+    return header.startsWith("25504446");
   }
   // PNG Magic Bytes: 89 50 4e 47
-  if (file.type === 'image/png') {
-    return header.startsWith('89504e47');
+  if (file.type === "image/png") {
+    return header.startsWith("89504e47");
   }
   return true;
 };
-
 ```
 
 ---
@@ -1037,8 +1037,8 @@ Even with complete frontend validation, an attacker can bypass React entirely us
 
 #### A. Never Store Uploaded Files in the Application Root
 
-* **Risk:** Storing uploaded files in public directories (e.g., `/public/uploads/file.php`) allows an attacker to navigate to `[https://example.com/uploads/file.php](https://example.com/uploads/file.php)` and execute arbitrary code on your server.
-* **Solution:** Store uploaded files in an isolated Object Store (like **AWS S3**, **GCP Cloud Storage**, or **Azure Blob Storage**) rather than your application server’s disk.
+- **Risk:** Storing uploaded files in public directories (e.g., `/public/uploads/file.php`) allows an attacker to navigate to `[https://example.com/uploads/file.php](https://example.com/uploads/file.php)` and execute arbitrary code on your server.
+- **Solution:** Store uploaded files in an isolated Object Store (like **AWS S3**, **GCP Cloud Storage**, or **Azure Blob Storage**) rather than your application server’s disk.
 
 #### B. Enforce Content-Disposition and Isolated Domains for Downloads
 
@@ -1059,20 +1059,19 @@ Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline';
 
 #### C. Rename Files on Upload
 
-* **Risk:** Filenames like `../../etc/passwd` or filenames containing special shell characters can lead to Path Traversal vulnerabilities.
-* **Solution:** Strip original filenames on the server and generate unique UUIDs:
+- **Risk:** Filenames like `../../etc/passwd` or filenames containing special shell characters can lead to Path Traversal vulnerabilities.
+- **Solution:** Strip original filenames on the server and generate unique UUIDs:
 
 ```typescript
 // Backend Storage Example (Node.js/Express)
-import { v4 as uuidv4 } from 'uuid';
-import path from 'path';
+import { v4 as uuidv4 } from "uuid";
+import path from "path";
 
 const sanitizeAndRename = (originalName: string) => {
   const ext = path.extname(originalName).toLowerCase(); // e.g. .pdf
-  const safeFilename = `${uuidv4()}${ext}`;             // e.g. 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d.pdf
+  const safeFilename = `${uuidv4()}${ext}`; // e.g. 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d.pdf
   return safeFilename;
 };
-
 ```
 
 #### D. Virus and Malware Scanning

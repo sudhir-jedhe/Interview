@@ -1,6 +1,6 @@
 # DirectoryNavigation
 
-```jsx
+```js
 import React, { useState } from "react";
 
 // Initial directory structure data.

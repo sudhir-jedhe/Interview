@@ -1,6 +1,6 @@
 # Gallery Component
 
-```jsx
+```js
 function Gallery({ images, onImageClick }) {
   return (
     <div className="gallery">
@@ -13,4 +13,3 @@ function Gallery({ images, onImageClick }) {
 ```
 
 ---
-

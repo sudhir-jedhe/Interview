@@ -2,7 +2,7 @@
 
 Pass a custom comparison function as the second argument to `React.memo` to perform deep/custom property checks:
 
-```jsx
+```js
 const Child = React.memo(
   ({ user }) => {
     console.log("Rendered");
@@ -11,23 +11,22 @@ const Child = React.memo(
   (prevProps, nextProps) => {
     // Custom comparison logic: compare values instead of object references
     return prevProps.user.name === nextProps.user.name;
-  }
+  },
 );
-
 ```
 
 ---
 
 # Summary Checklist for Interviews
 
-| Prop Type Passed to Memoized Child            | How React Compares It      | Re-renders on Parent State Change?               |
-| --------------------------------------------- | -------------------------- | ------------------------------------------------ |
+| Prop Type Passed to Memoized Child            | How React Compares It      | Re-renders on Parent State Change?                |
+| --------------------------------------------- | -------------------------- | ------------------------------------------------- |
 | **Primitive (`string`, `number`, `boolean`)** | Value Comparison           | ❌ **No** (Skipped)                               |
 | **Inline Object (`{{ name: "Priya" }}`)**     | New Reference Created      | ✅ **Yes** (Memo broken)                          |
 | **Inline Function (`() => doSomething()`)**   | New Reference Created      | ✅ **Yes** (Memo broken - fix with `useCallback`) |
 | **`useMemo()` / `useCallback()` Value**       | Stable Reference Preserved | ❌ **No** (Skipped)                               |
 
-*****************
+---
 
 Your explanation is mostly correct and is a very important Senior React Developer interview topic. The central concept is:
 
@@ -37,7 +36,7 @@ There are a few subtle corrections worth making before using this as interview p
 
 # **1. First, understand the original example**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const Child = React.memo(({ user }) => {
@@ -53,9 +52,7 @@ function Parent() {
     <>
       <Child user={{ name: "Priya" }} />
 
-      <button onClick={() => setCount(count + 1)}>
-        {count} +
-      </button>
+      <button onClick={() => setCount(count + 1)}>{count} +</button>
     </>
   );
 }
@@ -80,17 +77,17 @@ Your note says React.memo uses `Object.is` for shallow comparison. This is corre
 React compares each individual prop using `Object.is`.
 
 ```javascript
-Object.is(10, 10);             // true
-Object.is("React", "React");   // true
-Object.is(true, true);         // true
+Object.is(10, 10); // true
+Object.is("React", "React"); // true
+Object.is(true, true); // true
 
-Object.is({}, {});             // false
-Object.is([], []);             // false
+Object.is({}, {}); // false
+Object.is([], []); // false
 
 const fn1 = () => {};
 const fn2 = () => {};
 
-Object.is(fn1, fn2);           // false
+Object.is(fn1, fn2); // false
 ```
 
 For example:
@@ -111,8 +108,8 @@ Even though the values look identical:
 
 ```javascript
 Object.is(previousProps.name, nextProps.name); // true
-Object.is(previousProps.age, nextProps.age);   // true
-Object.is(previousProps, nextProps);           // false
+Object.is(previousProps.age, nextProps.age); // true
+Object.is(previousProps, nextProps); // false
 ```
 
 React.memo's default comparison is effectively a shallow comparison of the props object, not a deep comparison of nested values.
@@ -123,7 +120,7 @@ React.memo's default comparison is effectively a shallow comparison of the props
 
 Best when the object never changes.
 
-```jsx
+```js
 const USER_DATA = {
   name: "Priya",
 };
@@ -135,9 +132,7 @@ function Parent() {
     <>
       <Child user={USER_DATA} />
 
-      <button onClick={() => setCount(c => c + 1)}>
-        {count} +
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>{count} +</button>
     </>
   );
 }
@@ -149,24 +144,19 @@ Now the object reference remains stable.
 
 Best when an object depends on props or state.
 
-```jsx
+```js
 import { useMemo, useState } from "react";
 
 function Parent({ name }) {
   const [count, setCount] = useState(0);
 
-  const user = useMemo(
-    () => ({ name }),
-    [name]
-  );
+  const user = useMemo(() => ({ name }), [name]);
 
   return (
     <>
       <Child user={user} />
 
-      <button onClick={() => setCount(c => c + 1)}>
-        {count} +
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>{count} +</button>
     </>
   );
 }
@@ -187,7 +177,7 @@ const Child = React.memo(
   },
   (prevProps, nextProps) => {
     return prevProps.user.name === nextProps.user.name;
-  }
+  },
 );
 ```
 
@@ -211,17 +201,13 @@ Absolutely. This is one of the most important interview questions.
 
 ### **Example: Child's own state**
 
-```jsx
+```js
 const Child = React.memo(function Child() {
   const [value, setValue] = useState(0);
 
   console.log("Child rendered");
 
-  return (
-    <button onClick={() => setValue(v => v + 1)}>
-      {value}
-    </button>
-  );
+  return <button onClick={() => setValue((v) => v + 1)}>{value}</button>;
 });
 ```
 
@@ -229,7 +215,7 @@ Even though `Child` is memoized, clicking its own button updates its state, so i
 
 ### **Example: Context changes**
 
-```jsx
+```js
 const ThemeContext = React.createContext("light");
 
 const Child = React.memo(function Child() {
@@ -257,24 +243,17 @@ This question is frequently asked in senior interviews.
 
 ### **Practical example**
 
-```jsx
+```js
 const Child = React.memo(({ user, onUpdate }) => {
   console.log("Child rendered");
 
-  return (
-    <button onClick={onUpdate}>
-      {user.name}
-    </button>
-  );
+  return <button onClick={onUpdate}>{user.name}</button>;
 });
 
 function Parent() {
   const [count, setCount] = useState(0);
 
-  const user = useMemo(
-    () => ({ name: "Priya" }),
-    []
-  );
+  const user = useMemo(() => ({ name: "Priya" }), []);
 
   const handleUpdate = useCallback(() => {
     console.log("Updated");
@@ -282,14 +261,9 @@ function Parent() {
 
   return (
     <>
-      <Child
-        user={user}
-        onUpdate={handleUpdate}
-      />
+      <Child user={user} onUpdate={handleUpdate} />
 
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment: {count}
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment: {count}</button>
     </>
   );
 }
@@ -297,17 +271,17 @@ function Parent() {
 
 When `count` changes:
 
-* Parent re-renders.
-* `user` retains its reference.
-* `handleUpdate` retains its reference.
-* Child's props remain unchanged.
-* React.memo can skip the child's render.
+- Parent re-renders.
+- `user` retains its reference.
+- `handleUpdate` retains its reference.
+- Child's props remain unchanged.
+- React.memo can skip the child's render.
 
 # **6. A tricky interview trap: Same object reference, changed contents**
 
 Consider this example:
 
-```jsx
+```js
 const Child = React.memo(({ user }) => {
   return <h1>{user.name}</h1>;
 });
@@ -341,9 +315,9 @@ Memoization is not free.
 
 React needs to:
 
-* Compare previous and next props.
-* Maintain memoization-related bookkeeping.
-* Potentially execute a custom comparison function.
+- Compare previous and next props.
+- Maintain memoization-related bookkeeping.
+- Potentially execute a custom comparison function.
 
 If a component is very small and inexpensive to render, the comparison overhead may outweigh the rendering cost.
 
@@ -351,10 +325,10 @@ For example, memoizing a simple text component used a few times may provide no m
 
 Use memoization when:
 
-* A component renders frequently.
-* Rendering is relatively expensive.
-* Its props often remain unchanged.
-* Profiling shows unnecessary renders are a real bottleneck.
+- A component renders frequently.
+- Rendering is relatively expensive.
+- Its props often remain unchanged.
+- Profiling shows unnecessary renders are a real bottleneck.
 
 Avoid adding `React.memo()` everywhere without measuring.
 
@@ -366,10 +340,10 @@ It can automatically optimize component rendering and memoization, reducing the 
 
 However:
 
-* It doesn't eliminate every render.
-* It doesn't replace good state architecture.
-* It doesn't make mutation safe.
-* You should still understand manual memoization for debugging and interviews.
+- It doesn't eliminate every render.
+- It doesn't replace good state architecture.
+- It doesn't make mutation safe.
+- You should still understand manual memoization for debugging and interviews.
 
 # **9. Interview practice**
 

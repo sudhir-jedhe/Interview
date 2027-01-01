@@ -22,8 +22,8 @@ SCREEN PAINTS: Component A shows "Value 1", Component B shows "Value 2"  (TEARIN
 
 #### Why it happens
 
-* **React Internal State (`useState`):** Safe during concurrent rendering because React versions its internal state using immutable Fiber snapshots.
-* **External Stores (Mutable references):** React does not own or version external variables. If an external store updates while React is paused mid-render, components rendered *after* the pause see the new value, while components rendered *before* the pause saw the old value.
+- **React Internal State (`useState`):** Safe during concurrent rendering because React versions its internal state using immutable Fiber snapshots.
+- **External Stores (Mutable references):** React does not own or version external variables. If an external store updates while React is paused mid-render, components rendered _after_ the pause see the new value, while components rendered _before_ the pause saw the old value.
 
 ---
 
@@ -41,15 +41,14 @@ When React renders a component using `useSyncExternalStore`:
 
 ```typescript
 const snapshot = useSyncExternalStore(
-  subscribe,       // Function to register a callback for store changes
-  getSnapshot,     // Function returning an immutable snapshot of client state
-  getServerSnapshot // (Optional) Function returning the snapshot for SSR
+  subscribe, // Function to register a callback for store changes
+  getSnapshot, // Function returning an immutable snapshot of client state
+  getServerSnapshot, // (Optional) Function returning the snapshot for SSR
 );
-
 ```
 
-* **`subscribe`**: Must accept a single `callback` function and return an unsubscribe cleanup function.
-* **`getSnapshot`**: Must return an immutable value or primitive. If it returns a new object reference every call, React will trigger an infinite re-render loop.
+- **`subscribe`**: Must accept a single `callback` function and return an unsubscribe cleanup function.
+- **`getSnapshot`**: Must return an immutable value or primitive. If it returns a new object reference every call, React will trigger an infinite re-render loop.
 
 ---
 
@@ -57,7 +56,7 @@ const snapshot = useSyncExternalStore(
 
 #### Example 1: Subscribing to a Browser API (`navigator.onLine`)
 
-```tsx
+```js
 import React, { useSyncExternalStore } from 'react';
 
 function subscribe(callback: () => void) {
@@ -87,7 +86,7 @@ export function NetworkStatus() {
 
 #### Example 2: Subscribing to a Custom External Store
 
-```tsx
+```js
 // 1. A standalone, non-React store
 type Listener = () => void;
 
@@ -133,9 +132,9 @@ export function CounterDisplay() {
 
 ### Key Takeaways
 
-* **Target Audience:** Primarily store library authors (Redux, MobX, Zustand) and components that bind to browser APIs with mutable state.
-* **Referential Stability:** Ensure `getSnapshot` returns cached/immutable results (primitives or memoized selectors) to prevent unnecessary re-renders.
-* **Replaces `useEffect` Subscriptions:** Replaces the old anti-pattern of `useState` + `useEffect` to listen to external stores, which was susceptible to race conditions and tearing under React 18 Concurrent Mode.
+- **Target Audience:** Primarily store library authors (Redux, MobX, Zustand) and components that bind to browser APIs with mutable state.
+- **Referential Stability:** Ensure `getSnapshot` returns cached/immutable results (primitives or memoized selectors) to prevent unnecessary re-renders.
+- **Replaces `useEffect` Subscriptions:** Replaces the old anti-pattern of `useState` + `useEffect` to listen to external stores, which was susceptible to race conditions and tearing under React 18 Concurrent Mode.
 
 Show how state management libraries like Zustand or Redux use useSyncExternalStoreWithSelector under the hood.
 
@@ -149,13 +148,12 @@ While standard `useSyncExternalStore` accepts only a raw `getSnapshot` function,
 
 If you try to pass an inline selector to standard `useSyncExternalStore`, you hit an infinite re-render loop or redundant renders:
 
-```tsx
+```js
 // ⚠️ PROBLEM: If selector returns a new object/array, snapshot reference changes every call
 const userNames = useSyncExternalStore(
   store.subscribe,
-  () => store.getState().users.map(u => u.name) // New array reference on EVERY getSnapshot()!
+  () => store.getState().users.map((u) => u.name), // New array reference on EVERY getSnapshot()!
 );
-
 ```
 
 To fix this, `useSyncExternalStoreWithSelector` adds a memoization and equality-checking layer on top of the native hook.
@@ -165,16 +163,15 @@ To fix this, `useSyncExternalStoreWithSelector` adds a memoization and equality-
 ### Signature of `useSyncExternalStoreWithSelector`
 
 ```typescript
-import { useSyncExternalStoreWithSelector } from 'use-sync-external-store/shim/with-selector';
+import { useSyncExternalStoreWithSelector } from "use-sync-external-store/shim/with-selector";
 
 const selectedState = useSyncExternalStoreWithSelector(
-  subscribe,          // (listener) => unsubscribe
-  getSnapshot,        // () => RootStoreState
-  getServerSnapshot,  // SSR snapshot (optional)
-  selector,           // (state) => SelectedSlice
-  isEqual             // (a, b) => boolean (optional, defaults to Object.is)
+  subscribe, // (listener) => unsubscribe
+  getSnapshot, // () => RootStoreState
+  getServerSnapshot, // SSR snapshot (optional)
+  selector, // (state) => SelectedSlice
+  isEqual, // (a, b) => boolean (optional, defaults to Object.is)
 );
-
 ```
 
 ---
@@ -190,7 +187,7 @@ function useSyncExternalStoreWithSelector(
   getSnapshot,
   getServerSnapshot,
   selector,
-  isEqual = Object.is
+  isEqual = Object.is,
 ) {
   // A ref to hold memoized values across render passes
   const memoizedRef = useRef(null);
@@ -233,7 +230,6 @@ function useSyncExternalStoreWithSelector(
   // 2. Delegate to the native, tear-free useSyncExternalStore
   return useSyncExternalStore(subscribe, getSelection, getServerSnapshot);
 }
-
 ```
 
 ---
@@ -243,7 +239,7 @@ function useSyncExternalStoreWithSelector(
 Here is how a simplified Zustand-like store uses `useSyncExternalStoreWithSelector` under the hood:
 
 ```typescript
-import { useSyncExternalStoreWithSelector } from 'use-sync-external-store/shim/with-selector';
+import { useSyncExternalStoreWithSelector } from "use-sync-external-store/shim/with-selector";
 
 type State = { count: number; text: string };
 type SetState<T> = (partial: Partial<T> | ((prev: T) => Partial<T>)) => void;
@@ -255,7 +251,7 @@ function createStore<T extends object>(initialState: T) {
   const getState = () => state;
 
   const setState: SetState<T> = (updater) => {
-    const nextState = typeof updater === 'function' ? updater(state) : updater;
+    const nextState = typeof updater === "function" ? updater(state) : updater;
     state = { ...state, ...nextState };
     // Notify all subscribers
     listeners.forEach((listener) => listener());
@@ -269,34 +265,35 @@ function createStore<T extends object>(initialState: T) {
   // Custom hook generated for this store
   function useStore<Slice>(
     selector: (state: T) => Slice = (s) => s as unknown as Slice,
-    equalityFn: (a: Slice, b: Slice) => boolean = Object.is
+    equalityFn: (a: Slice, b: Slice) => boolean = Object.is,
   ): Slice {
     return useSyncExternalStoreWithSelector(
       subscribe,
       getState,
       getState, // SSR fallback
       selector,
-      equalityFn
+      equalityFn,
     );
   }
 
   return { getState, setState, subscribe, useStore };
 }
-
 ```
 
 #### Consuming the Store
 
-```tsx
+```js
 // 1. Create the store
-const useCounterStore = createStore({ count: 0, text: 'Hello' });
+const useCounterStore = createStore({ count: 0, text: "Hello" });
 
 // 2. Component A: Only re-renders when `count` changes
 function CounterButton() {
   const count = useCounterStore.useStore((s) => s.count);
 
   return (
-    <button onClick={() => useCounterStore.setState((s) => ({ count: s.count + 1 }))}>
+    <button
+      onClick={() => useCounterStore.setState((s) => ({ count: s.count + 1 }))}
+    >
       Count: {count}
     </button>
   );
@@ -313,7 +310,6 @@ function TextInput() {
     />
   );
 }
-
 ```
 
 ---

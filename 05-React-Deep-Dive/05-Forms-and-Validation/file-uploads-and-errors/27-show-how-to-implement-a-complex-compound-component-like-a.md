@@ -13,7 +13,7 @@ Here is a complete, production-grade implementation of a **Modal** compound comp
 
 ### Step 1: Create the Modal Context & State Manager
 
-```tsx
+```js
 // src/components/Modal/ModalContext.tsx
 import * as React from 'react';
 
@@ -82,7 +82,7 @@ export function Modal({
 
 Using `@radix-ui/react-slot`, `Modal.Trigger` allows wrapping any child element (like your design system's `<Button>`) and transferring click handlers seamlessly.
 
-```tsx
+```js
 // src/components/Modal/ModalTrigger.tsx
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
@@ -136,7 +136,7 @@ ModalClose.displayName = 'Modal.Close';
 
 ### Step 3: Implement Content, Overlay & Portals with Focus Trapping
 
-```tsx
+```js
 // src/components/Modal/ModalContent.tsx
 import * as React from 'react';
 import { createPortal } from 'react-dom';
@@ -210,7 +210,7 @@ ModalContent.displayName = 'Modal.Content';
 
 ### Step 4: Implement Sub-Components (`Header`, `Title`, `Body`, `Footer`)
 
-```tsx
+```js
 // src/components/Modal/ModalSubComponents.tsx
 import * as React from 'react';
 import { useModalContext } from './ModalContext';
@@ -268,7 +268,7 @@ ModalFooter.displayName = 'Modal.Footer';
 
 Assign sub-components to the main `Modal` component for clean dot-notation imports (`Modal.Header`, `Modal.Title`).
 
-```tsx
+```js
 // src/components/Modal/index.ts
 import { Modal as RootModal } from './ModalContext';
 import { ModalTrigger, ModalClose } from './ModalTrigger';
@@ -302,9 +302,9 @@ export type { ModalProps } from './ModalContext';
 
 #### Usage A: Uncontrolled Usage (Default)
 
-```tsx
-import { Modal } from '@design-system/ui';
-import { Button } from '@design-system/ui';
+```js
+import { Modal } from "@design-system/ui";
+import { Button } from "@design-system/ui";
 
 export function UncontrolledExample() {
   return (
@@ -318,7 +318,8 @@ export function UncontrolledExample() {
         <Modal.Header>
           <Modal.Title>Are you absolutely sure?</Modal.Title>
           <Modal.Description>
-            This action cannot be undone. This will permanently delete your account.
+            This action cannot be undone. This will permanently delete your
+            account.
           </Modal.Description>
         </Modal.Header>
 
@@ -330,7 +331,7 @@ export function UncontrolledExample() {
           <Modal.Close asChild>
             <Button variant="outline">Cancel</Button>
           </Modal.Close>
-          <Button variant="danger" onClick={() => alert('Account deleted')}>
+          <Button variant="danger" onClick={() => alert("Account deleted")}>
             Confirm Delete
           </Button>
         </Modal.Footer>
@@ -338,14 +339,13 @@ export function UncontrolledExample() {
     </Modal>
   );
 }
-
 ```
 
 #### Usage B: Controlled Usage (Driven by State or React Hook Form)
 
-```tsx
-import { useState } from 'react';
-import { Modal, Button } from '@design-system/ui';
+```js
+import { useState } from "react";
+import { Modal, Button } from "@design-system/ui";
 
 export function ControlledExample() {
   const [isOpen, setIsOpen] = useState(false);
@@ -370,5 +370,4 @@ export function ControlledExample() {
     </div>
   );
 }
-
 ```

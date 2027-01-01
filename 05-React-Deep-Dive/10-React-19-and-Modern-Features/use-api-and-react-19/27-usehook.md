@@ -8,7 +8,7 @@ Here is exactly how the two approaches compare in mental model, boilerplate, and
 
 Historically, fetching data required manual state management. You had to wire together three separate `useState` hooks to track the data, the loading spinner, and any potential errors, and then trigger the network request inside a `useEffect`.
 
-```jsx
+```js
 // BEFORE REACT 19
 import { useState, useEffect } from "react";
 
@@ -52,7 +52,7 @@ In React 19, the `use` hook allows you to "unwrap" a Promise directly inside the
 
 You no longer manage the loading or error states manually. Instead, you delegate them to React's native boundary components (`<Suspense>` and `<ErrorBoundary>`).
 
-```jsx
+```js
 // IN REACT 19
 import { use, Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
@@ -86,11 +86,11 @@ export default function App({ userId }) {
 
 ## Why `use` is a Massive Upgrade
 
-1. **Eliminates Waterfall Renders:** With `useEffect`, a component has to finish mounting before it can even *start* fetching its data. If you have nested components doing this, they fetch in a sequence, slowing down your app. With `use`, the Promise is often created by the parent or server before the child even mounts, allowing fetches to run in parallel.
+1. **Eliminates Waterfall Renders:** With `useEffect`, a component has to finish mounting before it can even _start_ fetching its data. If you have nested components doing this, they fetch in a sequence, slowing down your app. With `use`, the Promise is often created by the parent or server before the child even mounts, allowing fetches to run in parallel.
 2. **Removes Boilerplate:** You drop the `try/catch/finally` blocks and the `isPending`/`isError` state variables.
 3. **Conditionally Callable:** Unlike `useEffect`, `use()` breaks the Rules of Hooks. Because it is technically a function, **you can call it inside `if` statements and loops**.
 
-```jsx
+```js
 function Bio({ showBio, bioPromise }) {
   // This was completely forbidden with useEffect!
   if (showBio) {
@@ -101,7 +101,7 @@ function Bio({ showBio, bioPromise }) {
 }
 ```
 
-> **The Major Pitfall:** Notice in the `use` example that the `fetchUser` Promise is created in the parent component and passed down as a prop. **Never create a Promise directly inside the same component where you call `use(Promise)**`. If you do, React will suspend the component, resolve the data, re-render the component, *create a brand-new Promise again*, and get stuck in an infinite loop.
+> **The Major Pitfall:** Notice in the `use` example that the `fetchUser` Promise is created in the parent component and passed down as a prop. **Never create a Promise directly inside the same component where you call `use(Promise)**`. If you do, React will suspend the component, resolve the data, re-render the component, _create a brand-new Promise again_, and get stuck in an infinite loop.
 
 ### How does the new use() API replace useContext in React 19, and why is it better?
 
@@ -117,7 +117,7 @@ With `useContext`, you are forced to call the hook at the absolute top level of 
 
 This often leads to unnecessary re-renders. If a component is visually hidden (returning `null`), but the Context updates, the component still re-renders because the `useContext` hook is still listening at the top of the file.
 
-```jsx
+```js
 // BEFORE REACT 19 (Using useContext)
 import { useContext } from "react";
 import { ThemeContext } from "./ThemeContext";
@@ -137,7 +137,7 @@ export default function Sidebar({ isOpen }) {
 
 Because `use()` is just a function, **you can call it conditionally**. You only subscribe to the Context when you actually need it.
 
-```jsx
+```js
 // IN REACT 19 (Using use)
 import { use } from "react";
 import { ThemeContext } from "./ThemeContext";
@@ -164,11 +164,11 @@ Instead of juggling different hooks for different data types, you now have one p
 
 ## Bonus: The Provider Upgrade
 
-While you are replacing `useContext` with `use()`, React 19 also introduced a quality-of-life upgrade for how you *provide* that context.
+While you are replacing `useContext` with `use()`, React 19 also introduced a quality-of-life upgrade for how you _provide_ that context.
 
 You no longer need to append `.Provider` to your context wrappers. You can render the Context object directly as a component, which makes your component trees much easier to read.
 
-```jsx
+```js
 // BEFORE REACT 19
 <ThemeContext.Provider value="dark">
   <App />

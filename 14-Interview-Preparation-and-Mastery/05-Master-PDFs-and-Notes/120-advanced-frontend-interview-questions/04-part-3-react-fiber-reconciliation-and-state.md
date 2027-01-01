@@ -45,7 +45,7 @@ Without prioritization, the filtering and rendering work may delay input updates
 
 With a transition:
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function Search({ items }) {
@@ -103,7 +103,7 @@ React may render more than once because:
 
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -143,7 +143,7 @@ Use event handlers or effects for side effects, depending on their purpose.
 
 Example:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
@@ -201,7 +201,7 @@ The store must provide stable snapshots and notify subscribers correctly.
 
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -300,7 +300,7 @@ Each React render creates new values and functions.
 
 A callback created during one render closes over that render's state.
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -497,7 +497,7 @@ Other causes:
 
 Render deterministic initial content, then update browser-specific values after mounting when appropriate.
 
-```jsx
+```js
 function Clock() {
   const [time, setTime] = useState(null);
 
@@ -547,7 +547,7 @@ A React synthetic event is a React-provided event interface that normalizes even
 
 Example:
 
-```jsx
+```js
 function Button() {
   function handleClick(event) {
     console.log(event.type);
@@ -620,7 +620,7 @@ Consumers of the Context can therefore update.
 
 **Improvement:**
 
-```jsx
+```js
 const login = useCallback(() => {
   // Login logic
 }, []);
@@ -716,4 +716,3 @@ Internally, React assigns scheduling priority information to transition updates 
 - `useDeferredValue`: allows a derived value to lag behind an urgent value.
 - Debouncing: waits for a time period before updating.
 - Web Workers: move computation to another thread.
-

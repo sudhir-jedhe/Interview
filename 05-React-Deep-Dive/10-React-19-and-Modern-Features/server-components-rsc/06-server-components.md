@@ -1,4 +1,4 @@
-**React Server Components (RSC)** represent a architectural paradigm in React that allows you to render components entirely on the server *before* any JavaScript is bundled or sent to the client.
+**React Server Components (RSC)** represent a architectural paradigm in React that allows you to render components entirely on the server _before_ any JavaScript is bundled or sent to the client.
 
 Unlike traditional Server-Side Rendering (SSR)—which generates HTML on the server per request and then hydrates the exact same components on the client—Server Components **never run on the client at all**. Their code stays entirely on the server, leaving zero bundle footprint.
 
@@ -6,8 +6,8 @@ Unlike traditional Server-Side Rendering (SSR)—which generates HTML on the ser
 
 ## 1. Core Architecture & Execution Environments
 
-* **Server Environment:** Server Components execute in a separate environment (either at build time on your CI server or dynamically per request on a web server). They have direct access to backend resources like databases, file systems, and internal microservices without exposing credentials to the browser.
-* **Client Environment:** The browser downloads only the lightweight, pre-rendered JSON/HTML output of the Server Components, along with the code for any interactive Client Components.
+- **Server Environment:** Server Components execute in a separate environment (either at build time on your CI server or dynamically per request on a web server). They have direct access to backend resources like databases, file systems, and internal microservices without exposing credentials to the browser.
+- **Client Environment:** The browser downloads only the lightweight, pre-rendered JSON/HTML output of the Server Components, along with the code for any interactive Client Components.
 
 ---
 
@@ -25,9 +25,9 @@ When running on a web server (like Next.js, Remix, or Vite-powered SSR servers),
 
 Because Server Components run exclusively on the server and never hydrate in the browser, **they can be asynchronous functions (`async/await`)**. This lets you fetch data using standard `await` syntax directly at the component level without needing `useEffect` or `useState`.
 
-```jsx
+```js
 // This is a Server Component! It runs only on the server.
-import db from '@/lib/db';
+import db from "@/lib/db";
 
 async function UserProfile({ userId }) {
   // Directly query your database or backend API
@@ -40,7 +40,6 @@ async function UserProfile({ userId }) {
     </div>
   );
 }
-
 ```
 
 ### Adding Interactivity to Server Components (The Client Boundary)
@@ -49,23 +48,22 @@ Server Components are completely static and **cannot use state (`useState`), eff
 
 To add interactivity, you must create a **Client Component** by adding the `'use client'` directive at the top of the file, and then import it into your Server Component.
 
-```jsx
+```js
 // File: LikeButton.jsx
-'use client'; // Marks this file and its children as Client Components
+"use client"; // Marks this file and its children as Client Components
 
-import { useState } from 'react';
+import { useState } from "react";
 
 export default function LikeButton() {
   const [likes, setLikes] = useState(0);
   return <button onClick={() => setLikes(likes + 1)}>Likes: {likes}</button>;
 }
-
 ```
 
-```jsx
+```js
 // File: ArticlePage.jsx (Server Component)
-import LikeButton from './LikeButton';
-import db from '@/lib/db';
+import LikeButton from "./LikeButton";
+import db from "@/lib/db";
 
 export default async function ArticlePage({ id }) {
   const article = await db.articles.findUnique({ where: { id } });
@@ -79,5 +77,4 @@ export default async function ArticlePage({ id }) {
     </article>
   );
 }
-
 ```

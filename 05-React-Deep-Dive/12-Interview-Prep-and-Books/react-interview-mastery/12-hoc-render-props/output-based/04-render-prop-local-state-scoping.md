@@ -1,18 +1,18 @@
 # Output-Based: What Does Clicking the Toggle Button Log, and in What Order?
 
-```jsx
+```js
 function Toggle({ children }) {
   const [on, setOn] = useState(false);
-  console.log('Toggle render, on =', on);
-  return children({ on, toggle: () => setOn(o => !o) });
+  console.log("Toggle render, on =", on);
+  return children({ on, toggle: () => setOn((o) => !o) });
 }
 function App() {
-  console.log('App render');
+  console.log("App render");
   return (
     <Toggle>
       {({ on, toggle }) => {
-        console.log('render prop function called, on =', on);
-        return <button onClick={toggle}>{on ? 'ON' : 'OFF'}</button>;
+        console.log("render prop function called, on =", on);
+        return <button onClick={toggle}>{on ? "ON" : "OFF"}</button>;
       }}
     </Toggle>
   );

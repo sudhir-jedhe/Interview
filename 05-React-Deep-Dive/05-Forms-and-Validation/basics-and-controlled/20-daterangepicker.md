@@ -4,9 +4,9 @@ This component supports selecting a start date and an end date across two side-b
 
 ### 1. The Date Range Picker Component (`DateRangePicker.jsx`)
 
-```jsx
-import React, { useState } from 'react';
-import './DateRangePicker.css'; // Optional styling file
+```js
+import React, { useState } from "react";
+import "./DateRangePicker.css"; // Optional styling file
 
 const DateRangePicker = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,8 +19,12 @@ const DateRangePicker = () => {
 
   // Format dates for the trigger button display
   const formatDateString = (date) => {
-    if (!date) return 'Select date';
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    if (!date) return "Select date";
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
   };
 
   // Handle clicking a specific date on either calendar
@@ -42,12 +46,15 @@ const DateRangePicker = () => {
   // Helper to check if a date falls within the selected range (or hover state)
   const isInRange = (date) => {
     const start = startDate;
-    const end = endDate || (startDate && hoverDate > startDate ? hoverDate : null);
+    const end =
+      endDate || (startDate && hoverDate > startDate ? hoverDate : null);
     return start && end && date > start && date < end;
   };
 
-  const isStartDate = (date) => startDate && date.toDateString() === startDate.toDateString();
-  const isEndDate = (date) => endDate && date.toDateString() === endDate.toDateString();
+  const isStartDate = (date) =>
+    startDate && date.toDateString() === startDate.toDateString();
+  const isEndDate = (date) =>
+    endDate && date.toDateString() === endDate.toDateString();
 
   // Helper to generate days for a given month/year view
   const generateMonthDays = (year, month) => {
@@ -68,11 +75,15 @@ const DateRangePicker = () => {
 
   // Next/Prev month navigation handlers
   const handlePrevMonth = () => {
-    setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1));
+    setCurrentMonth(
+      new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1),
+    );
   };
 
   const handleNextMonth = () => {
-    setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1));
+    setCurrentMonth(
+      new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1),
+    );
   };
 
   // Left calendar details
@@ -86,7 +97,20 @@ const DateRangePicker = () => {
   const rightMonth = rightMonthDate.getMonth();
   const rightDays = generateMonthDays(rightYear, rightMonth);
 
-  const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const monthNames = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
 
   return (
     <div className="date-range-container">
@@ -101,7 +125,8 @@ const DateRangePicker = () => {
           <div className="calendar-header-controls">
             <button onClick={handlePrevMonth}>&larr; Prev</button>
             <div className="selected-summary">
-              {startDate ? formatDateString(startDate) : 'Start'} to {endDate ? formatDateString(endDate) : 'End'}
+              {startDate ? formatDateString(startDate) : "Start"} to{" "}
+              {endDate ? formatDateString(endDate) : "End"}
             </div>
             <button onClick={handleNextMonth}>Next &rarr;</button>
           </div>
@@ -109,13 +134,24 @@ const DateRangePicker = () => {
           <div className="calendars-wrapper">
             {/* Left Calendar */}
             <div className="single-calendar">
-              <h4>{monthNames[leftMonth]} {leftYear}</h4>
+              <h4>
+                {monthNames[leftMonth]} {leftYear}
+              </h4>
               <div className="weekdays-grid">
-                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                <span>Su</span>
+                <span>Mo</span>
+                <span>Tu</span>
+                <span>We</span>
+                <span>Th</span>
+                <span>Fr</span>
+                <span>Sa</span>
               </div>
               <div className="days-grid">
                 {leftDays.map((date, idx) => {
-                  if (!date) return <div key={`empty-l-${idx}`} className="day empty"></div>;
+                  if (!date)
+                    return (
+                      <div key={`empty-l-${idx}`} className="day empty"></div>
+                    );
                   const selectedStart = isStartDate(date);
                   const selectedEnd = isEndDate(date);
                   const inRange = isInRange(date);
@@ -123,9 +159,11 @@ const DateRangePicker = () => {
                   return (
                     <div
                       key={date.toISOString()}
-                      className={`day ${selectedStart ? 'start-date' : ''} ${selectedEnd ? 'end-date' : ''} ${inRange ? 'in-range' : ''}`}
+                      className={`day ${selectedStart ? "start-date" : ""} ${selectedEnd ? "end-date" : ""} ${inRange ? "in-range" : ""}`}
                       onClick={() => handleDateClick(date)}
-                      onMouseEnter={() => startDate && !endDate && setHoverDate(date)}
+                      onMouseEnter={() =>
+                        startDate && !endDate && setHoverDate(date)
+                      }
                     >
                       {date.getDate()}
                     </div>
@@ -136,13 +174,24 @@ const DateRangePicker = () => {
 
             {/* Right Calendar */}
             <div className="single-calendar">
-              <h4>{monthNames[rightMonth]} {rightYear}</h4>
+              <h4>
+                {monthNames[rightMonth]} {rightYear}
+              </h4>
               <div className="weekdays-grid">
-                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                <span>Su</span>
+                <span>Mo</span>
+                <span>Tu</span>
+                <span>We</span>
+                <span>Th</span>
+                <span>Fr</span>
+                <span>Sa</span>
               </div>
               <div className="days-grid">
                 {rightDays.map((date, idx) => {
-                  if (!date) return <div key={`empty-r-${idx}`} className="day empty"></div>;
+                  if (!date)
+                    return (
+                      <div key={`empty-r-${idx}`} className="day empty"></div>
+                    );
                   const selectedStart = isStartDate(date);
                   const selectedEnd = isEndDate(date);
                   const inRange = isInRange(date);
@@ -150,9 +199,11 @@ const DateRangePicker = () => {
                   return (
                     <div
                       key={date.toISOString()}
-                      className={`day ${selectedStart ? 'start-date' : ''} ${selectedEnd ? 'end-date' : ''} ${inRange ? 'in-range' : ''}`}
+                      className={`day ${selectedStart ? "start-date" : ""} ${selectedEnd ? "end-date" : ""} ${inRange ? "in-range" : ""}`}
                       onClick={() => handleDateClick(date)}
-                      onMouseEnter={() => startDate && !endDate && setHoverDate(date)}
+                      onMouseEnter={() =>
+                        startDate && !endDate && setHoverDate(date)
+                      }
                     >
                       {date.getDate()}
                     </div>
@@ -163,8 +214,18 @@ const DateRangePicker = () => {
           </div>
 
           <div className="calendar-footer">
-            <button className="clear-btn" onClick={() => { setStartDate(null); setEndDate(null); }}>Clear</button>
-            <button className="apply-btn" onClick={() => setIsOpen(false)}>Apply</button>
+            <button
+              className="clear-btn"
+              onClick={() => {
+                setStartDate(null);
+                setEndDate(null);
+              }}
+            >
+              Clear
+            </button>
+            <button className="apply-btn" onClick={() => setIsOpen(false)}>
+              Apply
+            </button>
           </div>
         </div>
       )}
@@ -173,7 +234,6 @@ const DateRangePicker = () => {
 };
 
 export default DateRangePicker;
-
 ```
 
 ---
@@ -203,7 +263,7 @@ Add this optional CSS to style your modal layout and highlight behavior cleanly:
   left: 0;
   background: #fff;
   border: 1px solid #ddd;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   border-radius: 8px;
   padding: 16px;
   z-index: 100;
@@ -236,7 +296,8 @@ Add this optional CSS to style your modal layout and highlight behavior cleanly:
   margin-bottom: 8px;
 }
 
-.weekdays-grid, .days-grid {
+.weekdays-grid,
+.days-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
@@ -305,5 +366,4 @@ Add this optional CSS to style your modal layout and highlight behavior cleanly:
   border-radius: 4px;
   cursor: pointer;
 }
-
 ```

@@ -59,7 +59,7 @@ clearInterval(id);
 
 Bad:
 
-```jsx
+```js
 useEffect(() => {
   setInterval(refresh, 1000);
 }, []);
@@ -69,7 +69,7 @@ useEffect(() => {
 
 Good:
 
-```jsx
+```js
 useEffect(() => {
   const id = setInterval(refresh, 1000);
 
@@ -80,4 +80,3 @@ useEffect(() => {
 Enterprise interview examples explicitly identify uncleared `setInterval` calls as a root cause of memory leaks. [8](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HLS-SLF%20AI-interview%20reports/Myriad/AI_Inteview_Evaluation_Ankita%20Malviya_00003253.pdf?web=1)[9](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/Masterclass%203/React/Animesh%20Shrivastav_00002884_AI_Inteview_Evaluation.pdf?web=1)
 
 ---
-

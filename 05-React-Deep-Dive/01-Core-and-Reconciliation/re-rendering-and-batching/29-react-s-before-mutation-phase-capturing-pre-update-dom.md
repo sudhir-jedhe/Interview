@@ -14,9 +14,9 @@ While the Render Phase calculates what changes need to be made offscreen in memo
 
 Once React mutates the DOM (inserting, deleting, or updating nodes), certain layout properties are overwritten or destroyed instantly:
 
-* **Scroll Offsets:** Prepending new items to a scrollable log or chat container alters `scrollHeight`. Without measuring `scrollTop` first, the UI jumps, pushing the user away from their current reading position.
-* **Text Selection & Focus:** Structural updates or node replacements can destroy active text selections or blur the focused element.
-* **Element Dimensions:** Capturing bounding rect measurements before an element changes size or collapses.
+- **Scroll Offsets:** Prepending new items to a scrollable log or chat container alters `scrollHeight`. Without measuring `scrollTop` first, the UI jumps, pushing the user away from their current reading position.
+- **Text Selection & Focus:** Structural updates or node replacements can destroy active text selections or blur the focused element.
+- **Element Dimensions:** Capturing bounding rect measurements before an element changes size or collapses.
 
 Attempting to read these values inside `useEffect` or `componentDidUpdate` is too late because the DOM has already mutated.
 
@@ -70,8 +70,8 @@ Whatever value you `return` from `getSnapshotBeforeUpdate` is passed as the **th
 
 #### Practical Example: Chat Feed Scroll Preservation
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 class ChatThread extends React.Component {
   constructor(props) {
@@ -84,7 +84,7 @@ class ChatThread extends React.Component {
     // If new messages were added to the list
     if (prevProps.messages.length < this.props.messages.length) {
       const list = this.listRef.current;
-      
+
       // Calculate distance from the bottom of the container
       return list.scrollHeight - list.scrollTop;
     }
@@ -96,7 +96,7 @@ class ChatThread extends React.Component {
     // If snapshot contains a returned scroll offset value
     if (snapshot !== null) {
       const list = this.listRef.current;
-      
+
       // Restore scroll position so user's reading position remains steady
       list.scrollTop = list.scrollHeight - snapshot;
     }
@@ -104,7 +104,7 @@ class ChatThread extends React.Component {
 
   render() {
     return (
-      <div ref={this.listRef} style={{ height: '300px', overflowY: 'auto' }}>
+      <div ref={this.listRef} style={{ height: "300px", overflowY: "auto" }}>
         {this.props.messages.map((msg) => (
           <div key={msg.id}>{msg.text}</div>
         ))}
@@ -112,7 +112,6 @@ class ChatThread extends React.Component {
     );
   }
 }
-
 ```
 
 ---
@@ -121,8 +120,8 @@ class ChatThread extends React.Component {
 
 Because Hooks do not have a direct 1:1 `useSnapshotBeforeUpdate` API, function components capture pre-update DOM state by reading refs **during the Render Phase** and adjusting layout synchronously inside **`useLayoutEffect`**:
 
-```jsx
-import React, { useRef, useLayoutEffect } from 'react';
+```js
+import React, { useRef, useLayoutEffect } from "react";
 
 function ChatThreadFunction({ messages }) {
   const listRef = useRef(null);
@@ -148,14 +147,13 @@ function ChatThreadFunction({ messages }) {
   }, [messages]);
 
   return (
-    <div ref={listRef} style={{ height: '300px', overflowY: 'auto' }}>
+    <div ref={listRef} style={{ height: "300px", overflowY: "auto" }}>
       {messages.map((msg) => (
         <div key={msg.id}>{msg.text}</div>
       ))}
     </div>
   );
 }
-
 ```
 
 ---

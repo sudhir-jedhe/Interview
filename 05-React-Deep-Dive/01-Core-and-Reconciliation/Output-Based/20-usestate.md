@@ -1,4 +1,4 @@
-```jsx
+````js
 
 import * as React from "react";
 import { useState } from "react";
@@ -40,7 +40,7 @@ function wait(duration = 100) {
 
 
 
-    
+
     ```
 
     ```text
@@ -52,29 +52,29 @@ function wait(duration = 100) {
 "click"
 "click"
 
-```
+````
 
 ### Step-by-Step Breakdown
 
 **1. Initial Mount**
 
-* **`App`** renders first: logs **`"render App"`**.
-* Child component **`A`** renders: logs **`"render A"`**.
+- **`App`** renders first: logs **`"render App"`**.
+- Child component **`A`** renders: logs **`"render A"`**.
 
 **2. First Click (`_state` changes from `false` to `true`)**
 
-* The click handler executes: logs **`"click"`**.
-* `setState(true)` updates the state to a new value (`false` $\to$ `true`), queuing a re-render.
-* **`App`** re-renders: logs **`"render App"`**.
-* Since `A` is not memoized, **`A`** re-renders: logs **`"render A"`**.
+- The click handler executes: logs **`"click"`**.
+- `setState(true)` updates the state to a new value (`false` $\to$ `true`), queuing a re-render.
+- **`App`** re-renders: logs **`"render App"`**.
+- Since `A` is not memoized, **`A`** re-renders: logs **`"render A"`**.
 
 **3. Second Click (`_state` remains `true`)**
 
-* The click handler executes: logs **`"click"`**.
-* `setState(true)` is called with the identical value (`true`).
-* React's eager state bailout checks `Object.is(prevState, nextState)`. Because the state hasn't changed and no other updates are pending, React skips scheduling a render entirely.
+- The click handler executes: logs **`"click"`**.
+- `setState(true)` is called with the identical value (`true`).
+- React's eager state bailout checks `Object.is(prevState, nextState)`. Because the state hasn't changed and no other updates are pending, React skips scheduling a render entirely.
 
 **4. Third Click (`_state` remains `true`)**
 
-* The click handler executes: logs **`"click"`**.
-* React again bails out eagerly without triggering any component re-renders.
+- The click handler executes: logs **`"click"`**.
+- React again bails out eagerly without triggering any component re-renders.

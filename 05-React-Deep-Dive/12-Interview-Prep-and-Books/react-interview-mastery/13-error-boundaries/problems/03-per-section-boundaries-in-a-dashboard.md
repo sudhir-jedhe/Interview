@@ -9,9 +9,9 @@
 
 ## Solution
 
-```jsx
-import React from 'react';
-import ErrorBoundary from '../problems-01-reusable-error-boundary'; // reusable boundary from problem 1
+```js
+import React from "react";
+import ErrorBoundary from "../problems-01-reusable-error-boundary"; // reusable boundary from problem 1
 
 function WidgetBoundary({ title, children }) {
   return (

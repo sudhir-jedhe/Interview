@@ -6,12 +6,11 @@ React determines whether to re-render using **`Object.is()` shallow equality com
 
 Primitives (`number`, `string`, `boolean`) compare by value, but objects, arrays, and functions compare by **reference**. Setting state with a newly instantiated object or array will always trigger a re-render—even if its internal values are identical.
 
-```jsx
+```js
 // ❌ Re-renders every time because a new object reference is created
-setUser({ name: 'Alex' }); 
+setUser({ name: "Alex" });
 
 // Object.is({ name: 'Alex' }, { name: 'Alex' }) === false
-
 ```
 
 ---
@@ -20,13 +19,12 @@ setUser({ name: 'Alex' });
 
 By default, when a parent component re-renders, **all of its child components re-render**, regardless of whether their props or internal state changed.
 
-* **Fix:** Wrap the child in `React.memo` and wrap passed functions/objects in `useCallback` and `useMemo`.
+- **Fix:** Wrap the child in `React.memo` and wrap passed functions/objects in `useCallback` and `useMemo`.
 
-```jsx
+```js
 const Child = React.memo(function Child({ onClick }) {
   return <button onClick={onClick}>Click me</button>;
 });
-
 ```
 
 ---
@@ -35,20 +33,19 @@ const Child = React.memo(function Child({ onClick }) {
 
 If a parent creates inline objects or functions, it generates new memory references on every render, invalidating `React.memo` on the child.
 
-```jsx
+```js
 function Parent() {
   // ❌ New function reference created on EVERY Parent render
-  const handleClick = () => console.log('clicked'); 
+  const handleClick = () => console.log("clicked");
 
   return <Child onClick={handleClick} />;
 }
 
 // ✅ Fix: Memoize the callback reference
 function Parent() {
-  const handleClick = useCallback(() => console.log('clicked'), []);
+  const handleClick = useCallback(() => console.log("clicked"), []);
   return <Child onClick={handleClick} />;
 }
-
 ```
 
 ---
@@ -57,16 +54,15 @@ function Parent() {
 
 If a component consumes a context (`useContext`), it will re-render whenever the context provider's `value` prop receives a new reference, even if the component only cares about an unchanged property inside that context.
 
-```jsx
+```js
 // Provider passing a non-memoized object:
-<AuthContext.Provider value={{ user, theme }}> 
+<AuthContext.Provider value={{ user, theme }}>
   {/* All consuming children re-render on any Provider render */}
-</AuthContext.Provider>
+</AuthContext.Provider>;
 
 // ✅ Fix: Memoize the provider value
 const value = useMemo(() => ({ user, theme }), [user, theme]);
 return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-
 ```
 
 ---
@@ -75,11 +71,10 @@ return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 
 Mutating state directly and passing the same object back bypasses React's change detection or causes unexpected rendering states:
 
-```jsx
+```js
 // ❌ Direct mutation: React compares old and new state references
-user.name = 'John';
+user.name = "John";
 setUser(user); // Same reference! React may bail out now, but fail to render changes later.
-
 ```
 
 ---

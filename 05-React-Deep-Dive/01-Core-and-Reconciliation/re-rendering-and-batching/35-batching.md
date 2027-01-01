@@ -12,16 +12,16 @@ Sometimes, you might want to access the previous state value when updating multi
 
 ### Example of Problematic Code
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function MyComponent() {
   const [count, setCount] = useState(0);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
 
   const handleClick = () => {
     setCount(count + 1); // This may not reflect the latest count immediately
-    setMessage('Updated count');
+    setMessage("Updated count");
   };
 
   return (
@@ -53,17 +53,17 @@ When the state update depends on the previous state (like in the case of `count 
 
 ### Corrected Example
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function MyComponent() {
   const [count, setCount] = useState(0);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
 
   const handleClick = () => {
     // Use the functional form of setState to ensure correct update based on previous state
-    setCount((prevCount) => prevCount + 1);  // Correctly increments based on previous state
-    setMessage('Updated count');             // Set message after count update
+    setCount((prevCount) => prevCount + 1); // Correctly increments based on previous state
+    setMessage("Updated count"); // Set message after count update
   };
 
   return (
@@ -148,9 +148,9 @@ setCount(count + 1);
 Correct
 
 ```javascript
-setCount(prev => prev + 1);
-setCount(prev => prev + 1);
-setCount(prev => prev + 1);
+setCount((prev) => prev + 1);
+setCount((prev) => prev + 1);
+setCount((prev) => prev + 1);
 ```
 
 React processes the updater functions in sequence:
@@ -207,7 +207,7 @@ Example:
 
 ```javascript
 setTimeout(() => {
-  setCount(prev => prev + 1);
+  setCount((prev) => prev + 1);
   setMessage("Timer completed");
 }, 1000);
 ```
@@ -225,7 +225,7 @@ import { flushSync } from "react-dom";
 
 const handleClick = () => {
   flushSync(() => {
-    setCount(prev => prev + 1);
+    setCount((prev) => prev + 1);
   });
 
   // React has committed the DOM update here.
@@ -241,12 +241,12 @@ It is not a solution for ordinary state synchronization.
 
 When several state variables represent one logical operation, `useReducer` can make the transition easier to maintain.
 
-```jsx
+```js
 import React, { useReducer } from "react";
 
 const initialState = {
   count: 0,
-  message: ""
+  message: "",
 };
 
 function reducer(state, action) {
@@ -256,7 +256,7 @@ function reducer(state, action) {
 
       return {
         count: nextCount,
-        message: `Count is ${nextCount}`
+        message: `Count is ${nextCount}`,
       };
 
     default:
@@ -272,9 +272,7 @@ function MyComponent() {
       <p>Count: {state.count}</p>
       <p>Message: {state.message}</p>
 
-      <button onClick={() => dispatch({ type: "INCREMENT" })}>
-        Increment
-      </button>
+      <button onClick={() => dispatch({ type: "INCREMENT" })}>Increment</button>
     </>
   );
 }

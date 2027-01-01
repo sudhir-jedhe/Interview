@@ -18,11 +18,10 @@ Modal closes:
 Focus → Edit Button
 ```
 
-```jsx
+```js
 triggerRef.current.focus();
 ```
 
 This preserves user context.
 
 ---
-

@@ -6,7 +6,7 @@ Your PM hands you three new features to plan technically before sprint kickoff: 
 
 **Help Center.** Same content for every visitor, written by a support team and edited infrequently (maybe a few times a week). SEO matters — you want these articles to rank in search results. → **ISR** with a moderate revalidate window (e.g., 1 hour) as the baseline, plus on-demand `revalidateTag('help-articles')` wired to the CMS's publish webhook so an urgent doc fix (e.g., correcting wrong instructions) can go live immediately rather than waiting out the window.
 
-```tsx
+```js
 // app/help/[slug]/page.tsx
 export const revalidate = 3600
 export default async function HelpArticle({ params }: { params: { slug: string } }) {
@@ -19,7 +19,7 @@ export default async function HelpArticle({ params }: { params: { slug: string }
 
 **Team Activity Feed.** Inherently live, per-team, and needs to reflect events that can happen seconds apart — a cached or even per-request server render would already be stale by the time it reaches the browser. → **CSR** for the feed itself: server-render a static/ISR shell (page title, filters UI) and have a Client Component subscribe to updates (WebSocket, SSE, or short-interval polling against a Route Handler) for the actual feed content.
 
-```tsx
+```js
 'use client'
 export function ActivityFeed({ teamId }: { teamId: string }) {
   const [events, setEvents] = useState<Event[]>([])
@@ -34,16 +34,16 @@ export function ActivityFeed({ teamId }: { teamId: string }) {
 
 **Billing History.** Strictly per-user, sensitive (must never leak across users or be cached publicly), and correctness matters more than raw speed — an out-of-date invoice list is a real problem, not just a minor staleness issue. → **SSR** (forced dynamic), reading the user's session via `cookies()` and fetching their invoices fresh on every request. No caching layer should sit in front of this data.
 
-```tsx
+```js
 // app/billing/history/page.tsx
-import { cookies } from 'next/headers'
+import { cookies } from "next/headers";
 export default async function BillingHistoryPage() {
-  const session = cookies().get('session')?.value
+  const session = cookies().get("session")?.value;
   const invoices = await fetch(`https://api.example.com/billing/invoices`, {
     headers: { Authorization: `Bearer ${session}` },
-    cache: 'no-store',
-  }).then((r) => r.json())
-  return <InvoiceTable invoices={invoices} />
+    cache: "no-store",
+  }).then((r) => r.json());
+  return <InvoiceTable invoices={invoices} />;
 }
 ```
 

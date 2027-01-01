@@ -4,7 +4,7 @@
 
 **Approach:** Check how quantities are stored and updated. If it's an array of `{ id, qty }` objects in state and the update handler mutates the array or a specific item in place before calling `setItems`, React may skip re-rendering (same reference) or a computed "Total" derived elsewhere may read stale data mid-update. Fix by always producing new array/object references on update:
 
-```jsx
+```js
 function CartItem({ item, onQtyChange }) {
   return (
     <div>
@@ -19,8 +19,10 @@ function Cart() {
   const [items, setItems] = React.useState([{ id: 1, qty: 2, price: 10 }]);
 
   function updateQty(id, qty) {
-    setItems(prev =>
-      prev.map(item => (item.id === id ? { ...item, qty: Math.max(0, qty) } : item))
+    setItems((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, qty: Math.max(0, qty) } : item,
+      ),
     );
   }
 
@@ -28,7 +30,7 @@ function Cart() {
 
   return (
     <>
-      {items.map(item => (
+      {items.map((item) => (
         <CartItem key={item.id} item={item} onQtyChange={updateQty} />
       ))}
       <p>Total: ${total}</p>

@@ -6,8 +6,8 @@ Here is how to build Radix's `Slot` utility from scratch using `React.cloneEleme
 
 #### 1. The `Slot` Engine (`Slot.jsx`)
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 // Helper to merge classNames, event handlers, and styles
 function mergeProps(parentProps, childProps) {
@@ -29,11 +29,13 @@ function mergeProps(parentProps, childProps) {
       }
     }
     // 2. Merge Class Names
-    else if (propName === 'className') {
-      overrideProps[propName] = [parentProp, childProp].filter(Boolean).join(' ');
+    else if (propName === "className") {
+      overrideProps[propName] = [parentProp, childProp]
+        .filter(Boolean)
+        .join(" ");
     }
     // 3. Merge Styles
-    else if (propName === 'style') {
+    else if (propName === "style") {
       overrideProps[propName] = { ...parentProp, ...childProp };
     }
     // 4. Default to parent props if child didn't specify
@@ -60,10 +62,10 @@ export const Slot = React.forwardRef(({ children, ...slotProps }, ref) => {
   if (ref) {
     const existingRef = children.ref;
     mergedProps.ref = (node) => {
-      if (typeof ref === 'function') ref(node);
+      if (typeof ref === "function") ref(node);
       else if (ref) ref.current = node;
 
-      if (typeof existingRef === 'function') existingRef(node);
+      if (typeof existingRef === "function") existingRef(node);
       else if (existingRef) existingRef.current = node;
     };
   }
@@ -71,68 +73,62 @@ export const Slot = React.forwardRef(({ children, ...slotProps }, ref) => {
   return React.cloneElement(children, mergedProps);
 });
 
-Slot.displayName = 'Slot';
-
+Slot.displayName = "Slot";
 ```
 
 #### 2. Building a Component with `asChild` Support (`Button.jsx`)
 
-```jsx
-import React from 'react';
-import { Slot } from './Slot';
+```js
+import React from "react";
+import { Slot } from "./Slot";
 
-export const Button = React.forwardRef(({ asChild, className = '', ...props }, ref) => {
-  // If asChild is true, render the Slot component instead of a native <button>
-  const Component = asChild ? Slot : 'button';
+export const Button = React.forwardRef(
+  ({ asChild, className = "", ...props }, ref) => {
+    // If asChild is true, render the Slot component instead of a native <button>
+    const Component = asChild ? Slot : "button";
 
-  const defaultClasses = "px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors inline-block text-center";
+    const defaultClasses =
+      "px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors inline-block text-center";
 
-  return (
-    <Component
-      ref={ref}
-      className={`${defaultClasses} ${className}`}
-      {...props}
-    />
-  );
-});
+    return (
+      <Component
+        ref={ref}
+        className={`${defaultClasses} ${className}`}
+        {...props}
+      />
+    );
+  },
+);
 
-Button.displayName = 'Button';
-
+Button.displayName = "Button";
 ```
 
 #### 3. Usage Examples
 
 ##### Default Usage (Renders `<button>`)
 
-```jsx
-<Button onClick={() => alert('Clicked!')}>
-  Standard Button
-</Button>
-
+```js
+<Button onClick={() => alert("Clicked!")}>Standard Button</Button>
 ```
 
 ##### `asChild` Usage (Renders an `<a>` link with Button Styles)
 
-```jsx
+```js
 <Button asChild>
   <a href="https://example.com" target="_blank" rel="noreferrer">
     Link Styled as Button
   </a>
 </Button>
-
 ```
 
 ##### `asChild` with React Router / Next.js Link
 
-```jsx
-import { Link } from 'react-router-dom';
+```js
+import { Link } from "react-router-dom";
 
 <Button asChild className="shadow-lg">
-  <Link to="/docs">
-    Navigate to Docs
-  </Link>
-</Button>
-
+  <Link to="/docs">Navigate to Docs</Link>
+</Button>;
 ```
 
 ---

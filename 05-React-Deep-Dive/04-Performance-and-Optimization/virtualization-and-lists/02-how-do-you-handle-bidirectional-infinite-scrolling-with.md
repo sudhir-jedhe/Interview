@@ -21,12 +21,12 @@ In React, **`useLayoutEffect`** (or modern CSS `overflow-anchor: auto`) ensures 
 
 Below is a complete, dependency-free implementation managing bidirectional cursor pagination, fixed-height virtualization, and scroll anchoring:
 
-```jsx
-import React, { useState, useRef, useLayoutEffect, useCallback } from 'react';
+```js
+import React, { useState, useRef, useLayoutEffect, useCallback } from "react";
 
-const ITEM_HEIGHT = 60;   // Fixed item height in px
+const ITEM_HEIGHT = 60; // Fixed item height in px
 const CONTAINER_HEIGHT = 400;
-const OVERSCAN = 5;       // Number of extra items rendered above/below
+const OVERSCAN = 5; // Number of extra items rendered above/below
 
 export function BidirectionalVirtualFeed({
   initialItems,
@@ -45,10 +45,13 @@ export function BidirectionalVirtualFeed({
   const totalCount = items.length;
   const totalHeight = totalCount * ITEM_HEIGHT;
 
-  const startIndex = Math.max(0, Math.floor(scrollTop / ITEM_HEIGHT) - OVERSCAN);
+  const startIndex = Math.max(
+    0,
+    Math.floor(scrollTop / ITEM_HEIGHT) - OVERSCAN,
+  );
   const endIndex = Math.min(
     totalCount,
-    Math.ceil((scrollTop + CONTAINER_HEIGHT) / ITEM_HEIGHT) + OVERSCAN
+    Math.ceil((scrollTop + CONTAINER_HEIGHT) / ITEM_HEIGHT) + OVERSCAN,
   );
 
   const visibleItems = items.slice(startIndex, endIndex);
@@ -118,7 +121,7 @@ export function BidirectionalVirtualFeed({
         handleAppendNewer();
       }
     },
-    [isLoadingTop, isLoadingBottom, items]
+    [isLoadingTop, isLoadingBottom, items],
   );
 
   return (
@@ -127,18 +130,18 @@ export function BidirectionalVirtualFeed({
       onScroll={onScroll}
       style={{
         height: CONTAINER_HEIGHT,
-        overflowY: 'auto',
-        position: 'relative',
-        border: '1px solid #ccc',
+        overflowY: "auto",
+        position: "relative",
+        border: "1px solid #ccc",
       }}
     >
       {/* Phantom Scroll Canvas (Forces container scrollbar to reflect total length) */}
-      <div style={{ height: totalHeight, position: 'relative', width: '100%' }}>
+      <div style={{ height: totalHeight, position: "relative", width: "100%" }}>
         {/* Virtualized Active Window */}
         <div
           style={{
             transform: `translateY(${offsetY}px)`,
-            position: 'absolute',
+            position: "absolute",
             left: 0,
             right: 0,
             top: 0,
@@ -149,11 +152,11 @@ export function BidirectionalVirtualFeed({
               key={item.id}
               style={{
                 height: ITEM_HEIGHT,
-                boxSizing: 'border-box',
-                borderBottom: '1px solid #eee',
-                padding: '10px',
-                display: 'flex',
-                alignItems: 'center',
+                boxSizing: "border-box",
+                borderBottom: "1px solid #eee",
+                padding: "10px",
+                display: "flex",
+                alignItems: "center",
               }}
             >
               <strong>#{item.id}</strong>: {item.text}
@@ -164,7 +167,6 @@ export function BidirectionalVirtualFeed({
     </div>
   );
 }
-
 ```
 
 ---
@@ -198,6 +200,6 @@ export function BidirectionalVirtualFeed({
 
 If messages or rows vary in size:
 
-* Maintain a **`Map<id, height>`** of measured heights.
-* Compute a **prefix-sum array** of offsets for binary search lookup ($O(\log N)$ instead of $O(1)$) to determine the top visible index.
-* Rely on browser-native **CSS Scroll Anchoring** (`overflow-anchor: auto`) on the container or measure dynamic heights in a `ResizeObserver` before triggering adjustments in `useLayoutEffect`.
+- Maintain a **`Map<id, height>`** of measured heights.
+- Compute a **prefix-sum array** of offsets for binary search lookup ($O(\log N)$ instead of $O(1)$) to determine the top visible index.
+- Rely on browser-native **CSS Scroll Anchoring** (`overflow-anchor: auto`) on the container or measure dynamic heights in a `ResizeObserver` before triggering adjustments in `useLayoutEffect`.

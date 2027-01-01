@@ -51,7 +51,7 @@ Static methods are called directly on `Array` (e.g., `Array.from()`) rather than
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
 | **`Array.isArray(value)`**           | Returns `true` if `value` is an array; otherwise `false`.                                                                 |
 | **`Array.from(arrayLike, mapFn?)`**  | Creates a new array instance from an array-like object (e.g., `NodeList`, `Arguments`) or iterable (`Set`, `Map`).        |
-| **`Array.fromAsync(asyncIterable)`** | *(Modern)* Creates a new array instance from an async iterable or Promise-returning iterable.                             |
+| **`Array.fromAsync(asyncIterable)`** | _(Modern)_ Creates a new array instance from an async iterable or Promise-returning iterable.                             |
 | **`Array.of(...elementN)`**          | Creates a new array instance with a variable number of arguments, regardless of quantity or type (unlike `new Array(5)`). |
 
 ---
@@ -127,7 +127,7 @@ The single golden rule when working with arrays in React state is **Immutability
 
 **Scenario:** Displaying dynamic UI elements like product cards, table rows, or user comments.
 
-```tsx
+```js
 interface Product {
   id: string;
   name: string;
@@ -154,7 +154,7 @@ export function ProductList({ products }: { products: Product[] }) {
 
 **Scenario:** Adding a new task to a To-Do list or adding an item to a shopping cart.
 
-```tsx
+```js
 import { useState } from "react";
 
 export function TodoApp() {
@@ -183,7 +183,7 @@ export function TodoApp() {
 
 **Scenario:** Deleting an item, clearing a notification, or removing a cart product.
 
-```tsx
+```js
 interface Item {
   id: number;
   label: string;
@@ -219,7 +219,7 @@ export function ItemList() {
 
 **Scenario:** Toggling a checkbox status, editing an inline field, or incrementing product quantities.
 
-```tsx
+```js
 interface Task {
   id: number;
   text: string;
@@ -263,7 +263,7 @@ export function TaskTracker() {
 
 **Scenario:** Sorting products by price, date, or name without mutating the original state.
 
-```tsx
+```js
 export function PriceSorter() {
   const [prices, setPrices] = useState([40, 10, 100, 25]);
 
@@ -290,7 +290,7 @@ export function PriceSorter() {
 
 **Scenario:** Calculating shopping cart totals, average ratings, or badge count badges.
 
-```tsx
+```js
 interface CartItem {
   id: number;
   name: string;
@@ -319,7 +319,7 @@ export function CartSummary({ cart }: { cart: CartItem[] }) {
 
 **Scenario:** Real-time search filters or tab-based category filters.
 
-```tsx
+```js
 export function FilterableList({ users }: { users: string[] }) {
   const [searchTerm, setSearchTerm] = useState("");
 

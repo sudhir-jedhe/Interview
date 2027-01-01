@@ -4,7 +4,7 @@
 
 If aborting the request isn't feasible (or you want to preserve background caching), you can keep track of the most recent query using a mutable reference (`useRef`) and only update state if the response matches the current query.
 
-```jsx
+```js
 import { useState, useEffect, useRef } from "react";
 
 function SearchComponent() {
@@ -44,4 +44,3 @@ function SearchComponent() {
 ```
 
 ---
-

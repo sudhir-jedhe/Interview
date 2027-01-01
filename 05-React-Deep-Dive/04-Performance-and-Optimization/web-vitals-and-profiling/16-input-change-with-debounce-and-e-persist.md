@@ -12,12 +12,12 @@ The `e.persist()` method ensures that React doesn't pool the event, allowing you
 
 ### Example: Input Change with Debounce and `e.persist()`
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 const DebouncedInput = () => {
-  const [value, setValue] = useState('');
-  const [debouncedValue, setDebouncedValue] = useState('');
+  const [value, setValue] = useState("");
+  const [debouncedValue, setDebouncedValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
 
   // State to manage debounce timeout ID
@@ -47,8 +47,8 @@ const DebouncedInput = () => {
 
   useEffect(() => {
     // This effect will run whenever debouncedValue is updated (after debounce)
-    if (debouncedValue !== '') {
-      console.log('Debounced Value:', debouncedValue); // This could be an API call or other action
+    if (debouncedValue !== "") {
+      console.log("Debounced Value:", debouncedValue); // This could be an API call or other action
     }
   }, [debouncedValue]);
 
@@ -108,20 +108,20 @@ npm install lodash
 
 Then, use `debounce` from `lodash`:
 
-```jsx
-import React, { useState, useCallback } from 'react';
-import debounce from 'lodash.debounce';
+```js
+import React, { useState, useCallback } from "react";
+import debounce from "lodash.debounce";
 
 const DebouncedInput = () => {
-  const [value, setValue] = useState('');
-  const [debouncedValue, setDebouncedValue] = useState('');
+  const [value, setValue] = useState("");
+  const [debouncedValue, setDebouncedValue] = useState("");
 
   // Define the debounced function
   const handleDebouncedChange = useCallback(
     debounce((newValue) => {
       setDebouncedValue(newValue);
     }, 500), // 500ms delay
-    [] // Empty dependency array ensures this function doesn't get recreated
+    [], // Empty dependency array ensures this function doesn't get recreated
   );
 
   const handleChange = (e) => {

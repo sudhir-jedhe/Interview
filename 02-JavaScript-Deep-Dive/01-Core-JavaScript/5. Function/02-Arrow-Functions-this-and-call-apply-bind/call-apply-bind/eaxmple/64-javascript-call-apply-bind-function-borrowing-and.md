@@ -25,9 +25,7 @@ function introduce(role, department) {
 
 const employee = { name: "John" };
 
-console.log(
-  introduce.call(employee, "Developer", "Technology")
-);
+console.log(introduce.call(employee, "Developer", "Technology"));
 
 // John works as Developer in Technology
 ```
@@ -100,11 +98,11 @@ const employee1 = {
 
   greet() {
     return `Hello ${this.name}`;
-  }
+  },
 };
 
 const employee2 = {
-  name: "Alice"
+  name: "Alice",
 };
 
 console.log(employee1.greet.call(employee2));
@@ -138,7 +136,7 @@ const user = {
   0: "John",
   1: "Alice",
   2: "David",
-  length: 3
+  length: 3,
 };
 
 const result = Array.prototype.join.call(user, ", ");
@@ -155,10 +153,7 @@ Another practical example:
 ```js
 const numbers = [10, 20, 30];
 
-const hasValue = Array.prototype.includes.call(
-  numbers,
-  20
-);
+const hasValue = Array.prototype.includes.call(numbers, 20);
 
 console.log(hasValue);
 
@@ -226,15 +221,15 @@ console.log(calculateGST(50));
 function requestApi(baseUrl, token, endpoint) {
   return fetch(`${baseUrl}${endpoint}`, {
     headers: {
-      Authorization: `Bearer ${token}`
-    }
+      Authorization: `Bearer ${token}`,
+    },
   });
 }
 
 const requestBankingApi = requestApi.bind(
   null,
   "https://api.example.com",
-  "access-token"
+  "access-token",
 );
 
 requestBankingApi("/accounts");
@@ -278,7 +273,7 @@ console.log(add(10)(20)(30));
 Using arrow functions:
 
 ```js
-const add = a => b => c => a + b + c;
+const add = (a) => (b) => (c) => a + b + c;
 
 console.log(add(10)(20)(30));
 
@@ -313,7 +308,7 @@ console.log(multiplyByTwo(3, 4));
 
 ```js
 // Currying
-const multiplyCurried = a => b => c => a * b * c;
+const multiplyCurried = (a) => (b) => (c) => a * b * c;
 
 console.log(multiplyCurried(2)(3)(4));
 
@@ -383,8 +378,8 @@ function myBind(func, thisArg, ...boundArgs) {
       constructor: {
         value: boundFunction,
         writable: true,
-        configurable: true
-      }
+        configurable: true,
+      },
     });
   }
 
@@ -405,7 +400,7 @@ const BoundPerson = myBind(Person, { name: "Ignored" }, "John");
 const person = new BoundPerson(30);
 
 console.log(person.name); // John
-console.log(person.age);  // 30
+console.log(person.age); // 30
 console.log(person instanceof Person); // true
 ```
 
@@ -450,7 +445,7 @@ const person = {
 
   greet: () => {
     console.log(this.name);
-  }
+  },
 };
 
 person.greet.call({ name: "Alice" });
@@ -485,10 +480,7 @@ function Person(name) {
   this.name = name;
 }
 
-const BoundPerson = Person.bind(
-  { name: "Old" },
-  "John"
-);
+const BoundPerson = Person.bind({ name: "Old" }, "John");
 
 const person = new BoundPerson();
 
@@ -514,7 +506,7 @@ However, understanding binding remains useful when working with JavaScript libra
 
 ### **Scenario 1: React class component — why **`bind()`** is needed**
 
-```jsx
+```js
 import React from "react";
 
 class Employee extends React.Component {
@@ -522,7 +514,7 @@ class Employee extends React.Component {
     super(props);
 
     this.state = {
-      name: "John"
+      name: "John",
     };
 
     this.handleClick = this.handleClick.bind(this);
@@ -533,11 +525,7 @@ class Employee extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Show Employee
-      </button>
-    );
+    return <button onClick={this.handleClick}>Show Employee</button>;
   }
 }
 
@@ -548,10 +536,10 @@ Without binding, passing `this.handleClick` as a callback loses the method's ori
 
 An alternative is a class-field arrow function:
 
-```jsx
+```js
 class Employee extends React.Component {
   state = {
-    name: "John"
+    name: "John",
   };
 
   handleClick = () => {
@@ -559,11 +547,7 @@ class Employee extends React.Component {
   };
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Show Employee
-      </button>
-    );
+    return <button onClick={this.handleClick}>Show Employee</button>;
   }
 }
 ```
@@ -578,17 +562,14 @@ function createApiClient(baseUrl, token) {
     get(endpoint) {
       return fetch(`${baseUrl}${endpoint}`, {
         headers: {
-          Authorization: `Bearer ${token}`
-        }
+          Authorization: `Bearer ${token}`,
+        },
       });
-    }
+    },
   };
 }
 
-const bankingApi = createApiClient(
-  "https://api.example.com",
-  "access-token"
-);
+const bankingApi = createApiClient("https://api.example.com", "access-token");
 
 bankingApi.get("/accounts");
 bankingApi.get("/transactions");
@@ -599,18 +580,18 @@ This example uses closures rather than `bind()`: the returned methods retain acc
 ### **Scenario 3: Currying for reusable validation**
 
 ```js
-const validateField = fieldName => validator => value => {
+const validateField = (fieldName) => (validator) => (value) => {
   const valid = validator(value);
 
   return {
     field: fieldName,
     value,
-    valid
+    valid,
   };
 };
 
-const validateEmail = validateField("email")(
-  value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+const validateEmail = validateField("email")((value) =>
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
 );
 
 console.log(validateEmail("john@example.com"));
@@ -623,20 +604,17 @@ The same pattern can be used to create reusable validators for customer IDs, acc
 
 ```js
 function hasPermission(user, permission, resource) {
-  return user.permissions.includes(permission) &&
-    user.resources.includes(resource);
+  return (
+    user.permissions.includes(permission) && user.resources.includes(resource)
+  );
 }
 
 const currentUser = {
   permissions: ["READ", "UPDATE"],
-  resources: ["ACCOUNTS", "PROFILE"]
+  resources: ["ACCOUNTS", "PROFILE"],
 };
 
-const canAccessResource = hasPermission.bind(
-  null,
-  currentUser,
-  "READ"
-);
+const canAccessResource = hasPermission.bind(null, currentUser, "READ");
 
 console.log(canAccessResource("ACCOUNTS")); // true
 console.log(canAccessResource("PAYMENTS")); // false
@@ -689,7 +667,7 @@ Try these before checking the answers.
 
 **Question 1. What is the output?**
 
-const user = { name: "John" };\n\nfunction show() {\n  return this.name;\n}\n\nconst fn = show\.bind(user);\nconsole.log(fn.call({ name: "Alice" }));
+const user = { name: "John" };\n\nfunction show() {\n return this.name;\n}\n\nconst fn = show\.bind(user);\nconsole.log(fn.call({ name: "Alice" }));
 
 John
 
@@ -701,7 +679,7 @@ TypeError
 
 **Question 2. What is the output?**
 
-function multiply(a, b, c) {\n  return a \* b \* c;\n}\n\nconst double = multiply.bind(null, 2);\nconsole.log(double(3, 4));
+function multiply(a, b, c) {\n return a \* b \* c;\n}\n\nconst double = multiply.bind(null, 2);\nconsole.log(double(3, 4));
 
 9
 
@@ -713,7 +691,7 @@ TypeError
 
 **Question 3. What is the output?**
 
-const obj = {\n  value: 10,\n  getValue() {\n    return this.value;\n  }\n};\n\nconst other = { value: 50 };\nconsole.log(obj.getValue.call(other));
+const obj = {\n value: 10,\n getValue() {\n return this.value;\n }\n};\n\nconst other = { value: 50 };\nconsole.log(obj.getValue.call(other));
 
 10
 
@@ -735,7 +713,7 @@ Binding this permanently
 
 **Question 5. What happens here?**
 
-function Person(name) {\n  this.name = name;\n}\nconst Bound = Person.bind({ name: "Old" }, "John");\nconsole.log(new Bound().name);
+function Person(name) {\n this.name = name;\n}\nconst Bound = Person.bind({ name: "Old" }, "John");\nconsole.log(new Bound().name);
 
 Old
 
@@ -760,4 +738,3 @@ If an interviewer asks, "Explain function borrowing, partial application, and cu
 > In enterprise applications, these techniques help with reusable utilities, API configuration, validation, permission checks, and callback handling. In modern React, closures and arrow functions are more common than manual `this` binding.
 
 **Suggested next topic:** Implement `myCall()`, `myApply()`, and a constructor-compatible `myBind()` from scratch, including tricky interview test cases.
-

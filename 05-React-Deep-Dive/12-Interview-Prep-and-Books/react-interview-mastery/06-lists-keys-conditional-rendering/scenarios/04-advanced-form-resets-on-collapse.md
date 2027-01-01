@@ -7,8 +7,8 @@ You built a settings page where an "Advanced options" section toggles visibility
 1. If the fields should reset each time (common for "advanced" sections that are rarely reopened), this is expected behavior — document it.
 2. If input should persist, either lift the form state up to the parent (controlled inputs backed by parent state that survives the toggle) or keep the section mounted and hide it visually:
 
-```jsx
-<div style={{ display: showAdvanced ? 'block' : 'none' }}>
+```js
+<div style={{ display: showAdvanced ? "block" : "none" }}>
   <AdvancedForm />
 </div>
 ```

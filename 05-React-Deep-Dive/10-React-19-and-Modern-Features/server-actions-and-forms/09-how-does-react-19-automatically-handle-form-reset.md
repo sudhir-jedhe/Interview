@@ -24,14 +24,14 @@ When you submit an uncontrolled form using a Server Action:
 
 ```
 
-* **On Success:** React automatically invokes native `HTMLFormElement.prototype.reset()` internally after the Action transition finishes committing.
-* **On Validation Errors:** If the Action returns an error payload (e.g., `{ error: "Invalid email" }` without throwing), React commits the updated error state to the UI **without resetting the form**, preserving everything the user typed.
+- **On Success:** React automatically invokes native `HTMLFormElement.prototype.reset()` internally after the Action transition finishes committing.
+- **On Validation Errors:** If the Action returns an error payload (e.g., `{ error: "Invalid email" }` without throwing), React commits the updated error state to the UI **without resetting the form**, preserving everything the user typed.
 
 ---
 
 ### 2. Code Example: Auto-Resetting Form with Validation
 
-```tsx
+```js
 'use client';
 
 import { useActionState } from 'react';
@@ -88,8 +88,8 @@ export function NewPostForm() {
 
 ### 3. Resetting Controlled vs. Uncontrolled Inputs
 
-* **Uncontrolled Inputs (`defaultValue`):** Automatically reset by React. The DOM input values are restored to whatever `defaultValue` was defined at render time.
-* **Controlled Inputs (`value` + `onChange`):** React's automatic DOM reset has **no effect** on controlled components because the value is locked to your React state variable. If you use controlled inputs, you must manually call your state setters (e.g., `setTitle('')`) inside the action or effect.
+- **Uncontrolled Inputs (`defaultValue`):** Automatically reset by React. The DOM input values are restored to whatever `defaultValue` was defined at render time.
+- **Controlled Inputs (`value` + `onChange`):** React's automatic DOM reset has **no effect** on controlled components because the value is locked to your React state variable. If you use controlled inputs, you must manually call your state setters (e.g., `setTitle('')`) inside the action or effect.
 
 ---
 
@@ -97,14 +97,14 @@ export function NewPostForm() {
 
 If you want to perform custom reset logic or prevent certain fields from resetting after a successful submission:
 
-* **Keep Values by Updating `defaultValue`:** If your Server Action returns updated entity data, you can dynamically update the `key` or pass the server response back into `defaultValue`.
-* **Imperative Form Reset with `form.reset()`:** If you need to trigger a reset manually from an arbitrary button or event handler:
+- **Keep Values by Updating `defaultValue`:** If your Server Action returns updated entity data, you can dynamically update the `key` or pass the server response back into `defaultValue`.
+- **Imperative Form Reset with `form.reset()`:** If you need to trigger a reset manually from an arbitrary button or event handler:
 
-```tsx
-import { useRef } from 'react';
+```js
+import { useRef } from "react";
 
 export function CustomForm() {
-  const formRef = useRef<HTMLFormElement>(null);
+  const formRef = useRef < HTMLFormElement > null;
 
   const handleClear = () => {
     formRef.current?.reset(); // Triggers native form reset
@@ -113,11 +113,12 @@ export function CustomForm() {
   return (
     <form ref={formRef} action={someAction}>
       <input name="query" />
-      <button type="button" onClick={handleClear}>Clear</button>
+      <button type="button" onClick={handleClear}>
+        Clear
+      </button>
     </form>
   );
 }
-
 ```
 
 ---

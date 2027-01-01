@@ -1,6 +1,6 @@
 # `props.children` Makes a Component a Reusable Container
 
-```jsx
+```js
 function Panel({ title, children }) {
   return (
     <section className="panel">

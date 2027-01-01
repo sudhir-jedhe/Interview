@@ -8,14 +8,14 @@ Unlike standard JSON, Flight supports circular references, deferred/out-of-order
 
 A Flight stream consists of individual, newline-separated chunks (`\n`). Each row adheres to a strict prefix structure:
 
-```jsx
+```js
 <HEX_ID>:<ROW_TYPE_OR_PAYLOAD>\n
 
 ```
 
-* **`<HEX_ID>`**: A hexadecimal chunk identifier (e.g., `0`, `1`, `a`, `1f`). It acts as a reference pointer that can be referenced from other chunks before or after it has been sent.
-* **`:`**: The separator delimiter.
-* **`<ROW_TYPE_OR_PAYLOAD>`**: Either a typed descriptor (like a module or server action reference) or a serialized JSON-like Virtual DOM structure.
+- **`<HEX_ID>`**: A hexadecimal chunk identifier (e.g., `0`, `1`, `a`, `1f`). It acts as a reference pointer that can be referenced from other chunks before or after it has been sent.
+- **`:`**: The separator delimiter.
+- **`<ROW_TYPE_OR_PAYLOAD>`**: Either a typed descriptor (like a module or server action reference) or a serialized JSON-like Virtual DOM structure.
 
 ---
 
@@ -47,19 +47,17 @@ A React Element (`jsx(...)` / `React.createElement(...)`) is serialized as a 4-e
 
 ```
 
-* **`"$" = Symbol(react.element)`** (or `"$L1"` referencing a Client Component module `$L1`).
-* **HTML Element Example:**
+- **`"$" = Symbol(react.element)`** (or `"$L1"` referencing a Client Component module `$L1`).
+- **HTML Element Example:**
 
 ```json
-["$","h1",null,{"children":"Hello World"}]
-
+["$", "h1", null, { "children": "Hello World" }]
 ```
 
-* **Client Component Example:**
+- **Client Component Example:**
 
 ```json
-["$","$L1",null,{"label":"Click Me"}]
-
+["$", "$L1", null, { "label": "Click Me" }]
 ```
 
 #### B. Type Prefixes
@@ -84,10 +82,10 @@ Here is an end-to-end example of what the Flight stream looks like when renderin
 
 #### Component Code
 
-```tsx
+```js
 // ServerComponent.server.tsx
-import { Suspense } from 'react';
-import { ClientAvatar } from './ClientAvatar'; // 'use client'
+import { Suspense } from "react";
+import { ClientAvatar } from "./ClientAvatar"; // 'use client'
 
 export default async function Page() {
   const profilePromise = fetchProfile(); // Async Promise
@@ -101,7 +99,6 @@ export default async function Page() {
     </div>
   );
 }
-
 ```
 
 #### Emitted Flight Stream (Row by Row)
@@ -117,23 +114,23 @@ M1:{"id":"./src/ClientAvatar.tsx","name":"ClientAvatar","chunks":["client-avatar
 
 1. **Row 1 (`M1:...`):**
 
-* Declares module reference `1` pointing to `./src/ClientAvatar.tsx` located in chunk `client-avatar.js`.
-* The client immediately begins prefetching `client-avatar.js` in the background.
+- Declares module reference `1` pointing to `./src/ClientAvatar.tsx` located in chunk `client-avatar.js`.
+- The client immediately begins prefetching `client-avatar.js` in the background.
 
 1. **Row 2 (`0:...`):**
 
-* Emits the root element `0`: a `<div>` element.
-* Inside the `children` array:
-* Child 1: `["$","$L1",null,{}]` renders the lazy client component from module `1`.
-* Child 2: `["$","$Sreact.suspense",...]` renders the `<Suspense>` boundary.
-* The `children` of Suspense points to **`"$@2"`** (a pending Promise for chunk ID `2`).
+- Emits the root element `0`: a `<div>` element.
+- Inside the `children` array:
+- Child 1: `["$","$L1",null,{}]` renders the lazy client component from module `1`.
+- Child 2: `["$","$Sreact.suspense",...]` renders the `<Suspense>` boundary.
+- The `children` of Suspense points to **`"$@2"`** (a pending Promise for chunk ID `2`).
 
-* **Client Action:** The client displays the fallback `<div>Loading...</div>` while awaiting chunk `2`.
+- **Client Action:** The client displays the fallback `<div>Loading...</div>` while awaiting chunk `2`.
 
 1. **Row 3 (`2:...`):**
 
-* The database query on the server finishes and outputs chunk ID `2`.
-* **Client Action:** The client resolves the internal Promise for ID `2`, instantiates the `$D` date object, and swaps the Suspense fallback for the resolved component tree.
+- The database query on the server finishes and outputs chunk ID `2`.
+- **Client Action:** The client resolves the internal Promise for ID `2`, instantiates the `$D` date object, and swaps the Suspense fallback for the resolved component tree.
 
 ---
 
@@ -146,15 +143,15 @@ When passing a Server Action or bound function from server to client:
 
 ```
 
-* The client deserializes `"$F2"` into an executable stub function.
-* When called (e.g., in an `onClick` or `<form action>`):
-* The browser sends a `POST` request to the server with `Next-Action: 2` (or the framework equivalent action identifier) along with serialized arguments.
-* The server runs the action and returns a new Flight stream containing the revalidated state.
+- The client deserializes `"$F2"` into an executable stub function.
+- When called (e.g., in an `onClick` or `<form action>`):
+- The browser sends a `POST` request to the server with `Next-Action: 2` (or the framework equivalent action identifier) along with serialized arguments.
+- The server runs the action and returns a new Flight stream containing the revalidated state.
 
 ---
 
 ### Key Design Benefits of the Flight Wire Format
 
-* **Streaming & Out-of-Order Execution:** Chunks can arrive in any order. The root tree can reference chunks `3`, `7`, and `a`, and React binds them progressively as the network delivers them.
-* **Deduplication:** A reused object, data structure, or client component is referenced by its chunk ID (`$L1`, `$3`) instead of being serialized multiple times.
-* **Low Memory Footprint:** The format uses plain text and raw JSON segments that modern browser JavaScript engines (`JSON.parse`) parse at native speeds.
+- **Streaming & Out-of-Order Execution:** Chunks can arrive in any order. The root tree can reference chunks `3`, `7`, and `a`, and React binds them progressively as the network delivers them.
+- **Deduplication:** A reused object, data structure, or client component is referenced by its chunk ID (`$L1`, `$3`) instead of being serialized multiple times.
+- **Low Memory Footprint:** The format uses plain text and raw JSON segments that modern browser JavaScript engines (`JSON.parse`) parse at native speeds.

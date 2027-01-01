@@ -68,8 +68,8 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
   cors: {
-    origin: "https://dashboard.example.com"
-  }
+    origin: "https://dashboard.example.com",
+  },
 });
 
 io.on("connection", (socket) => {
@@ -82,10 +82,7 @@ io.on("connection", (socket) => {
 
 // Called by the analytics update process
 async function broadcastMetrics(metrics) {
-  io.to("admin-dashboard").emit(
-    "analytics:update",
-    metrics
-  );
+  io.to("admin-dashboard").emit("analytics:update", metrics);
 }
 
 server.listen(3000);
@@ -95,7 +92,7 @@ In a real application, authenticate dashboard connections and authorize access t
 
 ### **4. React frontend example**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 import { io } from "socket.io-client";
 
@@ -103,7 +100,7 @@ function AnalyticsDashboard() {
   const [metrics, setMetrics] = useState({
     totalTransactions: 0,
     successfulPayments: 0,
-    failedPayments: 0
+    failedPayments: 0,
   });
 
   useEffect(() => {
@@ -122,17 +119,11 @@ function AnalyticsDashboard() {
     <div>
       <h2>Analytics Dashboard</h2>
 
-      <p>
-        Total Transactions: {metrics.totalTransactions}
-      </p>
+      <p>Total Transactions: {metrics.totalTransactions}</p>
 
-      <p>
-        Successful: {metrics.successfulPayments}
-      </p>
+      <p>Successful: {metrics.successfulPayments}</p>
 
-      <p>
-        Failed: {metrics.failedPayments}
-      </p>
+      <p>Failed: {metrics.failedPayments}</p>
     </div>
   );
 }
@@ -171,4 +162,3 @@ I would design the analytics dashboard using an event-driven architecture. Trans
 I would store frequently accessed metrics in Redis and historical analytics in an appropriate database. The Node.js backend would expose REST APIs for initial dashboard loading and Socket.IO or WebSockets for real-time updates.
 
 For scalability, I would batch updates, use parallel consumers, distribute WebSocket connections across multiple instances and use a shared adapter. I would also implement event deduplication, authentication, authorization and monitoring of event-processing latency.
-

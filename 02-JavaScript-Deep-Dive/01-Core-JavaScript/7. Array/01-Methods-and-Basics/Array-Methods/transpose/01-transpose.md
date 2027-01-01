@@ -39,7 +39,7 @@ console.log(transpose(matrix));
 ```javascript
 const matrix = [
   [1, 2, 3],
-  [4, 5, 6]
+  [4, 5, 6],
 ];
 ```
 
@@ -49,8 +49,8 @@ const matrix = [
 [
   [1, 4],
   [2, 5],
-  [3, 6]
-]
+  [3, 6],
+];
 ```
 
 Visual:
@@ -68,20 +68,18 @@ becomes
 3 6
 ```
 
-***
+---
 
 # Method 1: Using `map()`
 
 ```javascript
 function transpose(matrix) {
-  return matrix[0].map((_, colIndex) =>
-    matrix.map(row => row[colIndex])
-  );
+  return matrix[0].map((_, colIndex) => matrix.map((row) => row[colIndex]));
 }
 
 const matrix = [
   [1, 2, 3],
-  [4, 5, 6]
+  [4, 5, 6],
 ];
 
 console.log(transpose(matrix));
@@ -93,11 +91,11 @@ console.log(transpose(matrix));
 [
   [1, 4],
   [2, 5],
-  [3, 6]
-]
+  [3, 6],
+];
 ```
 
-***
+---
 
 # Method 2: Nested Loops
 
@@ -114,8 +112,7 @@ function transpose(matrix) {
     result[col] = [];
 
     for (let row = 0; row < rows; row++) {
-      result[col][row] =
-        matrix[row][col];
+      result[col][row] = matrix[row][col];
     }
   }
 
@@ -123,7 +120,7 @@ function transpose(matrix) {
 }
 ```
 
-***
+---
 
 # Dry Run
 
@@ -132,53 +129,44 @@ Input:
 ```javascript
 [
   [1, 2, 3],
-  [4, 5, 6]
-]
+  [4, 5, 6],
+];
 ```
 
 ### Column 0
 
 ```javascript
-[
-  matrix[0][0],
-  matrix[1][0]
-]
+[matrix[0][0], matrix[1][0]];
 ```
 
 Result:
 
 ```javascript
-[1, 4]
+[1, 4];
 ```
 
 ### Column 1
 
 ```javascript
-[
-  matrix[0][1],
-  matrix[1][1]
-]
+[matrix[0][1], matrix[1][1]];
 ```
 
 Result:
 
 ```javascript
-[2, 5]
+[2, 5];
 ```
 
 ### Column 2
 
 ```javascript
-[
-  matrix[0][2],
-  matrix[1][2]
-]
+[matrix[0][2], matrix[1][2]];
 ```
 
 Result:
 
 ```javascript
-[3, 6]
+[3, 6];
 ```
 
 Final:
@@ -187,11 +175,11 @@ Final:
 [
   [1, 4],
   [2, 5],
-  [3, 6]
-]
+  [3, 6],
+];
 ```
 
-***
+---
 
 # Square Matrix Example
 
@@ -200,7 +188,7 @@ Input:
 ```javascript
 const matrix = [
   [1, 2],
-  [3, 4]
+  [3, 4],
 ];
 ```
 
@@ -209,39 +197,34 @@ Output:
 ```javascript
 [
   [1, 3],
-  [2, 4]
-]
+  [2, 4],
+];
 ```
 
-***
+---
 
 # LeetCode 867: Transpose Matrix
 
 ```javascript
-var transpose = function(matrix) {
-  return matrix[0].map((_, col) =>
-    matrix.map(row => row[col])
-  );
+var transpose = function (matrix) {
+  return matrix[0].map((_, col) => matrix.map((row) => row[col]));
 };
 ```
 
-***
+---
 
 # React Example
 
 ### Display Transposed Matrix
 
-```jsx
+```js
 function Matrix() {
   const matrix = [
     [1, 2, 3],
-    [4, 5, 6]
+    [4, 5, 6],
   ];
 
-  const transposed =
-    matrix[0].map((_, col) =>
-      matrix.map(row => row[col])
-    );
+  const transposed = matrix[0].map((_, col) => matrix.map((row) => row[col]));
 
   return (
     <table border="1">
@@ -249,9 +232,7 @@ function Matrix() {
         {transposed.map((row, i) => (
           <tr key={i}>
             {row.map((cell, j) => (
-              <td key={j}>
-                {cell}
-              </td>
+              <td key={j}>{cell}</td>
             ))}
           </tr>
         ))}
@@ -269,7 +250,7 @@ Output:
 3 6
 ```
 
-***
+---
 
 # Complexity
 
@@ -294,15 +275,13 @@ O(m × n)
 
 because a new matrix is created.
 
-***
+---
 
 # Interview One-Liner
 
 ```javascript
-const transpose = matrix =>
-  matrix[0].map((_, col) =>
-    matrix.map(row => row[col])
-  );
+const transpose = (matrix) =>
+  matrix[0].map((_, col) => matrix.map((row) => row[col]));
 ```
 
 This is the most concise and commonly accepted JavaScript solution for transposing a matrix.
@@ -316,7 +295,7 @@ A normal transpose assumes all rows have the same length.
 ```javascript
 const matrix = [
   [1, 2, 3],
-  [4, 5, 6]
+  [4, 5, 6],
 ];
 ```
 
@@ -326,20 +305,16 @@ Transpose:
 [
   [1, 4],
   [2, 5],
-  [3, 6]
-]
+  [3, 6],
+];
 ```
 
-***
+---
 
 ## Problem with Non-Rectangular Arrays
 
 ```javascript
-const matrix = [
-  [1, 2, 3],
-  [4, 5],
-  [6]
-];
+const matrix = [[1, 2, 3], [4, 5], [6]];
 ```
 
 Rows have different lengths.
@@ -350,34 +325,24 @@ Rows have different lengths.
 [
   [1, 4, 6],
   [2, 5, undefined],
-  [3, undefined, undefined]
-]
+  [3, undefined, undefined],
+];
 ```
 
-***
+---
 
 > **Solution:**
 
 ```javascript
 function transpose(matrix) {
-  const maxCols = Math.max(
-    ...matrix.map(row => row.length)
-  );
+  const maxCols = Math.max(...matrix.map((row) => row.length));
 
-  return Array.from(
-    { length: maxCols },
-    (_, colIndex) =>
-      matrix.map(
-        row => row[colIndex]
-      )
+  return Array.from({ length: maxCols }, (_, colIndex) =>
+    matrix.map((row) => row[colIndex]),
   );
 }
 
-const matrix = [
-  [1, 2, 3],
-  [4, 5],
-  [6]
-];
+const matrix = [[1, 2, 3], [4, 5], [6]];
 
 console.log(transpose(matrix));
 ```
@@ -388,11 +353,11 @@ console.log(transpose(matrix));
 [
   [1, 4, 6],
   [2, 5, undefined],
-  [3, undefined, undefined]
-]
+  [3, undefined, undefined],
+];
 ```
 
-***
+---
 
 # Transpose Example with Nested Arrays
 
@@ -401,17 +366,14 @@ console.log(transpose(matrix));
 ```javascript
 const matrix = [
   ["React", "Node", "JS"],
-  ["Angular", "Express", "TS"]
+  ["Angular", "Express", "TS"],
 ];
 ```
 
 ### Code
 
 ```javascript
-const transposed =
-  matrix[0].map((_, col) =>
-    matrix.map(row => row[col])
-  );
+const transposed = matrix[0].map((_, col) => matrix.map((row) => row[col]));
 
 console.log(transposed);
 ```
@@ -422,8 +384,8 @@ console.log(transposed);
 [
   ["React", "Angular"],
   ["Node", "Express"],
-  ["JS", "TS"]
-]
+  ["JS", "TS"],
+];
 ```
 
 Visual:
@@ -441,23 +403,21 @@ Node     Express
 JS       TS
 ```
 
-***
+---
 
 # React Example: Original vs Transposed Matrix
 
-```jsx
+```js
 import React, { useMemo } from "react";
 
 export default function MatrixExample() {
   const matrix = [
     [1, 2, 3],
-    [4, 5, 6]
+    [4, 5, 6],
   ];
 
   const transposed = useMemo(() => {
-    return matrix[0].map((_, col) =>
-      matrix.map(row => row[col])
-    );
+    return matrix[0].map((_, col) => matrix.map((row) => row[col]));
   }, [matrix]);
 
   const renderTable = (data, title) => (
@@ -469,9 +429,7 @@ export default function MatrixExample() {
           {data.map((row, rowIndex) => (
             <tr key={rowIndex}>
               {row.map((cell, colIndex) => (
-                <td key={colIndex}>
-                  {String(cell)}
-                </td>
+                <td key={colIndex}>{String(cell)}</td>
               ))}
             </tr>
           ))}
@@ -483,16 +441,13 @@ export default function MatrixExample() {
   return (
     <>
       {renderTable(matrix, "Original Matrix")}
-      {renderTable(
-        transposed,
-        "Transposed Matrix"
-      )}
+      {renderTable(transposed, "Transposed Matrix")}
     </>
   );
 }
 ```
 
-***
+---
 
 ## UI Output
 
@@ -518,22 +473,16 @@ export default function MatrixExample() {
 +---+---+
 ```
 
-***
+---
 
 # Interview-Friendly Generic Transpose
 
 ```javascript
 function transpose(matrix) {
-  const maxCols = Math.max(
-    ...matrix.map(row => row.length)
-  );
+  const maxCols = Math.max(...matrix.map((row) => row.length));
 
-  return Array.from(
-    { length: maxCols },
-    (_, col) =>
-      matrix.map(
-        row => row[col]
-      )
+  return Array.from({ length: maxCols }, (_, col) =>
+    matrix.map((row) => row[col]),
   );
 }
 ```
@@ -549,23 +498,19 @@ n = maximum columns
 
 Then:
 
-* **Time Complexity:** `O(m × n)`
-* **Space Complexity:** `O(m × n)`
+- **Time Complexity:** `O(m × n)`
+- **Space Complexity:** `O(m × n)`
 
 ### Senior Interview Answer
 
 > For rectangular matrices, transpose swaps rows and columns directly. For non-rectangular (jagged) matrices, first determine the maximum column count and then build each transposed row by reading corresponding indices from every source row. Missing values are typically represented as `undefined`, `null`, or filtered out based on business requirements.
->
+
 ## 1. Transpose a Jagged (Non-Rectangular) Array
 
 ### Input
 
 ```javascript
-const matrix = [
-  [1, 2, 3],
-  [4, 5],
-  [6]
-];
+const matrix = [[1, 2, 3], [4, 5], [6]];
 ```
 
 Rows have different lengths:
@@ -576,20 +521,16 @@ Rows have different lengths:
 6
 ```
 
-***
+---
 
 ### Transpose
 
 ```javascript
 function transpose(matrix) {
-  const maxCols = Math.max(
-    ...matrix.map(row => row.length)
-  );
+  const maxCols = Math.max(...matrix.map((row) => row.length));
 
-  return Array.from(
-    { length: maxCols },
-    (_, col) =>
-      matrix.map(row => row[col])
+  return Array.from({ length: maxCols }, (_, col) =>
+    matrix.map((row) => row[col]),
   );
 }
 
@@ -604,8 +545,8 @@ console.log(result);
 [
   [1, 4, 6],
   [2, 5, undefined],
-  [3, undefined, undefined]
-]
+  [3, undefined, undefined],
+];
 ```
 
 Visual:
@@ -616,7 +557,7 @@ Visual:
 3 undefined undefined
 ```
 
-***
+---
 
 # 2. Filter Out `undefined` After Transpose
 
@@ -627,8 +568,8 @@ Sometimes you don't want empty cells.
 ```javascript
 const transposed = transpose(matrix);
 
-const cleaned = transposed.map(row =>
-  row.filter(value => value !== undefined)
+const cleaned = transposed.map((row) =>
+  row.filter((value) => value !== undefined),
 );
 
 console.log(cleaned);
@@ -637,11 +578,7 @@ console.log(cleaned);
 > **Output:**
 
 ```javascript
-[
-  [1, 4, 6],
-  [2, 5],
-  [3]
-]
+[[1, 4, 6], [2, 5], [3]];
 ```
 
 Visual:
@@ -652,25 +589,16 @@ Visual:
 3
 ```
 
-***
+---
 
 ## Helper Function
 
 ```javascript
 function transposeAndClean(matrix) {
-  const maxCols = Math.max(
-    ...matrix.map(row => row.length)
-  );
+  const maxCols = Math.max(...matrix.map((row) => row.length));
 
-  return Array.from(
-    { length: maxCols },
-    (_, col) =>
-      matrix
-        .map(row => row[col])
-        .filter(
-          value =>
-            value !== undefined
-        )
+  return Array.from({ length: maxCols }, (_, col) =>
+    matrix.map((row) => row[col]).filter((value) => value !== undefined),
   );
 }
 ```
@@ -678,55 +606,34 @@ function transposeAndClean(matrix) {
 ### Usage
 
 ```javascript
-console.log(
-  transposeAndClean([
-    [1, 2, 3],
-    [4, 5],
-    [6]
-  ])
-);
+console.log(transposeAndClean([[1, 2, 3], [4, 5], [6]]));
 ```
 
 Output:
 
 ```javascript
-[
-  [1, 4, 6],
-  [2, 5],
-  [3]
-]
+[[1, 4, 6], [2, 5], [3]];
 ```
 
-***
+---
 
 # 3. React Example: Original vs Transposed Matrix
 
-```jsx
+```js
 import React, { useMemo } from "react";
 
 function transpose(matrix) {
-  const maxCols = Math.max(
-    ...matrix.map(row => row.length)
-  );
+  const maxCols = Math.max(...matrix.map((row) => row.length));
 
-  return Array.from(
-    { length: maxCols },
-    (_, col) =>
-      matrix.map(row => row[col])
+  return Array.from({ length: maxCols }, (_, col) =>
+    matrix.map((row) => row[col]),
   );
 }
 
 export default function App() {
-  const matrix = [
-    [1, 2, 3],
-    [4, 5],
-    [6]
-  ];
+  const matrix = [[1, 2, 3], [4, 5], [6]];
 
-  const transposed = useMemo(
-    () => transpose(matrix),
-    [matrix]
-  );
+  const transposed = useMemo(() => transpose(matrix), [matrix]);
 
   return (
     <div>
@@ -737,9 +644,7 @@ export default function App() {
           {matrix.map((row, rowIndex) => (
             <tr key={rowIndex}>
               {row.map((cell, colIndex) => (
-                <td key={colIndex}>
-                  {cell}
-                </td>
+                <td key={colIndex}>{cell}</td>
               ))}
             </tr>
           ))}
@@ -750,19 +655,13 @@ export default function App() {
 
       <table border="1">
         <tbody>
-          {transposed.map(
-            (row, rowIndex) => (
-              <tr key={rowIndex}>
-                {row.map(
-                  (cell, colIndex) => (
-                    <td key={colIndex}>
-                      {String(cell)}
-                    </td>
-                  )
-                )}
-              </tr>
-            )
-          )}
+          {transposed.map((row, rowIndex) => (
+            <tr key={rowIndex}>
+              {row.map((cell, colIndex) => (
+                <td key={colIndex}>{String(cell)}</td>
+              ))}
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
@@ -770,7 +669,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 ## UI Output
 
@@ -802,23 +701,19 @@ export default function App() {
 +---+-----------+-----------+
 ```
 
-***
+---
 
 # React Example: Hide `undefined`
 
-```jsx
-const cleanedTransposed =
-  transposed.map(row =>
-    row.filter(
-      value =>
-        value !== undefined
-    )
-  );
+```js
+const cleanedTransposed = transposed.map((row) =>
+  row.filter((value) => value !== undefined),
+);
 ```
 
 Render:
 
-```jsx
+```js
 <tbody>
   {cleanedTransposed.map((row, i) => (
     <tr key={i}>
@@ -846,7 +741,7 @@ Render:
 +---+
 ```
 
-***
+---
 
 ## Interview Answer
 
@@ -858,9 +753,7 @@ For jagged arrays:
 4. Optionally remove them with:
 
 ```javascript
-row.filter(
-  item => item !== undefined
-)
+row.filter((item) => item !== undefined);
 ```
 
 ### Complexity

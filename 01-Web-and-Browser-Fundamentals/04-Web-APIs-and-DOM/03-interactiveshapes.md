@@ -25,53 +25,39 @@ Canvas Editors
 
 Interactive shape editors are commonly implemented using SVG or canvas libraries such as React Konva, which provide drag, resize, transform, and event handling capabilities for shapes. [\[konvajs.org\]](https://konvajs.org/docs/react/Drag_And_Drop.html), [\[somethingsblog.com\]](https://www.somethingsblog.com/2024/10/18/mastering-canvas-manipulation-in-react-with-konva/)
 
-***
+---
 
 # Approach 1: Pure SVG + React
 
 Simple draggable rectangle:
 
-```tsx
-import React, {
-  useState,
-} from "react";
+```js
+import React, { useState } from "react";
 
 export default function App() {
-  const [
-    position,
-    setPosition,
-  ] = useState({
+  const [position, setPosition] = useState({
     x: 100,
     y: 100,
   });
 
-  const [
-    dragging,
-    setDragging,
-  ] = useState(false);
+  const [dragging, setDragging] = useState(false);
 
   return (
     <svg
       width="600"
       height="400"
       style={{
-        border:
-          "1px solid black",
+        border: "1px solid black",
       }}
-      onMouseMove={e => {
-        if (!dragging)
-          return;
+      onMouseMove={(e) => {
+        if (!dragging) return;
 
         setPosition({
-          x: e.nativeEvent
-            .offsetX,
-          y: e.nativeEvent
-            .offsetY,
+          x: e.nativeEvent.offsetX,
+          y: e.nativeEvent.offsetY,
         });
       }}
-      onMouseUp={() =>
-        setDragging(false)
-      }
+      onMouseUp={() => setDragging(false)}
     >
       <rect
         x={position.x}
@@ -79,9 +65,7 @@ export default function App() {
         width="100"
         height="100"
         fill="royalblue"
-        onMouseDown={() =>
-          setDragging(true)
-        }
+        onMouseDown={() => setDragging(true)}
       />
     </svg>
   );
@@ -90,7 +74,7 @@ export default function App() {
 
 SVG elements work well with React because they are DOM elements that can be updated efficiently through React state. [\[fusionbox.com\]](https://www.fusionbox.com/blog/detail/creating-interactive-react-components-with-svgs/614/)
 
-***
+---
 
 # Shape Data Structure
 
@@ -98,10 +82,7 @@ SVG elements work well with React because they are DOM elements that can be upda
 interface Shape {
   id: string;
 
-  type:
-    | "rect"
-    | "circle"
-    | "triangle";
+  type: "rect" | "circle" | "triangle";
 
   x: number;
   y: number;
@@ -113,13 +94,13 @@ interface Shape {
 }
 ```
 
-***
+---
 
 # Rendering Multiple Shapes
 
-```tsx
+```js
 {
-  shapes.map(shape => (
+  shapes.map((shape) => (
     <rect
       key={shape.id}
       x={shape.x}
@@ -131,33 +112,22 @@ interface Shape {
 }
 ```
 
-***
+---
 
 # Selection Logic
 
-```tsx
-const [
-  selectedId,
-  setSelectedId,
-] = useState(null);
+```js
+const [selectedId, setSelectedId] = useState(null);
 ```
 
-```tsx
+```js
 <rect
-  stroke={
-    selectedId === shape.id
-      ? "red"
-      : "black"
-  }
-  onClick={() =>
-    setSelectedId(
-      shape.id
-    )
-  }
+  stroke={selectedId === shape.id ? "red" : "black"}
+  onClick={() => setSelectedId(shape.id)}
 />
 ```
 
-***
+---
 
 # Resize Handles
 
@@ -172,23 +142,13 @@ const [
 
 Render handle:
 
-```tsx
-<circle
-  cx={
-    shape.x +
-    shape.width
-  }
-  cy={
-    shape.y +
-    shape.height
-  }
-  r={6}
-/>
+```js
+<circle cx={shape.x + shape.width} cy={shape.y + shape.height} r={6} />
 ```
 
 Drag handle to resize.
 
-***
+---
 
 # React-Konva (Recommended)
 
@@ -200,32 +160,18 @@ npm install react-konva konva
 
 React Konva provides built-in shapes, drag-and-drop support, event handling, and transformation tools, reducing the amount of low-level canvas code. [\[blog.logrocket.com\]](https://blog.logrocket.com/canvas-manipulation-react-konva/), [\[somethingsblog.com\]](https://www.somethingsblog.com/2024/10/18/mastering-canvas-manipulation-in-react-with-konva/)
 
-***
+---
 
 # Draggable Shape Example
 
-```tsx
-import {
-  Stage,
-  Layer,
-  Rect,
-} from "react-konva";
+```js
+import { Stage, Layer, Rect } from "react-konva";
 
 function App() {
   return (
-    <Stage
-      width={600}
-      height={400}
-    >
+    <Stage width={600} height={400}>
       <Layer>
-        <Rect
-          x={100}
-          y={100}
-          width={120}
-          height={100}
-          fill="blue"
-          draggable
-        />
+        <Rect x={100} y={100} width={120} height={100} fill="blue" draggable />
       </Layer>
     </Stage>
   );
@@ -234,25 +180,21 @@ function App() {
 
 Konva supports drag-and-drop through the `draggable` property. [\[konvajs.org\]](https://konvajs.org/docs/react/Drag_And_Drop.html)
 
-***
+---
 
 # Resizing with Transformer
 
-```tsx
-import {
-  Transformer,
-} from "react-konva";
+```js
+import { Transformer } from "react-konva";
 ```
 
-```tsx
-<Transformer
-  ref={transformerRef}
-/>
+```js
+<Transformer ref={transformerRef} />
 ```
 
 The Transformer component provides resize and transform handles for selected shapes. [\[somethingsblog.com\]](https://www.somethingsblog.com/2024/10/18/mastering-canvas-manipulation-in-react-with-konva/)
 
-***
+---
 
 # Shape Editor Architecture
 
@@ -275,7 +217,7 @@ Properties Panel
 
 A shape editor commonly separates toolbar controls, canvas rendering, and shape state management. [\[atlantbh.com\]](https://atlantbh.com/building-interactive-shapes-with-react-hooks/), [\[github.com\]](https://github.com/DmitriPopov/react-shape-editor)
 
-***
+---
 
 # Advanced Features
 
@@ -288,7 +230,7 @@ Ctrl + Y
 
 Store history stack.
 
-***
+---
 
 ### Multi Select
 
@@ -300,7 +242,7 @@ Shift + Click
 selectedIds: string[]
 ```
 
-***
+---
 
 ### Snap to Grid
 
@@ -309,12 +251,10 @@ selectedIds: string[]
 ```
 
 ```js
-x =
-  Math.round(x / 10) *
-  10;
+x = Math.round(x / 10) * 10;
 ```
 
-***
+---
 
 ### Zoom
 
@@ -322,7 +262,7 @@ x =
 Ctrl + Mouse Wheel
 ```
 
-***
+---
 
 ### Keyboard Support
 
@@ -332,7 +272,7 @@ Arrow Keys
 Copy/Paste
 ```
 
-***
+---
 
 # Performance (Senior Level)
 
@@ -360,7 +300,7 @@ Centralised state
 
 Shape editors can suffer performance issues as interactions increase, making state-management and render optimisation important considerations. [\[atlantbh.com\]](https://atlantbh.com/building-interactive-shapes-with-react-hooks/)
 
-***
+---
 
 # Senior Interview Answer
 

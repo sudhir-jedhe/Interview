@@ -42,9 +42,9 @@ Bitmask Priority (31-bit integers):
 
 ```
 
-* **Bitwise Operations:** React performs fast bitwise calculations (e.g., `lanes & -lanes` to extract the highest priority lane) to determine which slice of work to process next.
-* **Preemption & Time-Slicing:** If a low-priority transition (`TransitionLane`) is rendering and the user types into an input (`SyncLane`), React Fiber aborts the transition's render phase immediately, processes the input update, commits it to the DOM, and then restarts or resumes the lower-priority render.
-* **Starvation Prevention:** Every lane tracks an expiration timestamp. If high-priority updates continuously block a low-priority update, that lane eventually expires and is elevated to `SyncLane`, forcing it to complete immediately.
+- **Bitwise Operations:** React performs fast bitwise calculations (e.g., `lanes & -lanes` to extract the highest priority lane) to determine which slice of work to process next.
+- **Preemption & Time-Slicing:** If a low-priority transition (`TransitionLane`) is rendering and the user types into an input (`SyncLane`), React Fiber aborts the transition's render phase immediately, processes the input update, commits it to the DOM, and then restarts or resumes the lower-priority render.
+- **Starvation Prevention:** Every lane tracks an expiration timestamp. If high-priority updates continuously block a low-priority update, that lane eventually expires and is elevated to `SyncLane`, forcing it to complete immediately.
 
 ---
 
@@ -64,15 +64,15 @@ When a child component must update its local state based on changing parent prop
 
 **DOM Node Behavior: Key Change vs. Prop Update**
 
-* **When `props` Update (Same Key, Same Type):**
-* **Fiber Tree:** React reuses the exact same `FiberNode`.
-* **DOM Nodes:** The existing real DOM nodes **remain in the DOM**. React mutates only the specific changed attributes, text nodes, or inline styles via DOM APIs (e.g., `node.setAttribute()`, `node.textContent = '...'`).
-* **State & Focus:** All input focus, selection states, and local hooks remain intact.
+- **When `props` Update (Same Key, Same Type):**
+- **Fiber Tree:** React reuses the exact same `FiberNode`.
+- **DOM Nodes:** The existing real DOM nodes **remain in the DOM**. React mutates only the specific changed attributes, text nodes, or inline styles via DOM APIs (e.g., `node.setAttribute()`, `node.textContent = '...'`).
+- **State & Focus:** All input focus, selection states, and local hooks remain intact.
 
-* **When `key` Changes:**
-* **Fiber Tree:** The old `FiberNode` is marked with a `Deletion` flag; a new `FiberNode` is allocated with a `Placement` flag.
-* **DOM Nodes:** React calls `parentNode.removeChild()` to **completely remove the old DOM node and all its descendants**, then calls `parentNode.insertBefore()` to insert newly created DOM nodes (`document.createElement()`).
-* **State & Focus:** All internal state, transient animations, input focus, and event listeners on the old DOM node are torn down.
+- **When `key` Changes:**
+- **Fiber Tree:** The old `FiberNode` is marked with a `Deletion` flag; a new `FiberNode` is allocated with a `Placement` flag.
+- **DOM Nodes:** React calls `parentNode.removeChild()` to **completely remove the old DOM node and all its descendants**, then calls `parentNode.insertBefore()` to insert newly created DOM nodes (`document.createElement()`).
+- **State & Focus:** All internal state, transient animations, input focus, and event listeners on the old DOM node are torn down.
 
 # **Key Resetting vs **`useLayoutEffect`** for Zero-Flicker State Sync – Senior React Review**
 
@@ -100,20 +100,20 @@ State update, props update or context update
 
 Interruptible when scheduled concurrently
 
-* Execute component functions.
-* Reconcile elements.
-* Calculate required changes.
-* Prepare work-in-progress Fiber tree.
-* Mark necessary commit work.
+- Execute component functions.
+- Reconcile elements.
+- Calculate required changes.
+- Prepare work-in-progress Fiber tree.
+- Mark necessary commit work.
 
 **Commit Phase**
 
 Synchronous commit work
 
-* Apply DOM mutations.
-* Update refs.
-* Run layout-related effects and lifecycles.
-* Schedule passive effects.
+- Apply DOM mutations.
+- Update refs.
+- Run layout-related effects and lifecycles.
+- Schedule passive effects.
 
 **Browser paints**
 
@@ -137,7 +137,7 @@ React uses component type, position in the tree, and `key` to determine whether 
 
 Consider this example:
 
-```jsx
+```js
 function UserProfile({ userId }) {
   const [name, setName] = useState("");
 
@@ -145,10 +145,7 @@ function UserProfile({ userId }) {
     <div>
       <h2>User ID: {userId}</h2>
 
-      <input
-        value={name}
-        onChange={e => setName(e.target.value)}
-      />
+      <input value={name} onChange={(e) => setName(e.target.value)} />
     </div>
   );
 }
@@ -158,14 +155,9 @@ function App() {
 
   return (
     <>
-      <button onClick={() => setUserId(102)}>
-        Switch User
-      </button>
+      <button onClick={() => setUserId(102)}>Switch User</button>
 
-      <UserProfile
-        key={userId}
-        userId={userId}
-      />
+      <UserProfile key={userId} userId={userId} />
     </>
   );
 }
@@ -187,11 +179,11 @@ React treats this as a different component identity.
 
 ### **What gets reset?**
 
-* Component state.
-* Descendant component state.
-* Uncontrolled input values inside the remounted subtree.
-* Effects and subscriptions associated with the old instance.
-* Component refs and DOM focus within the replaced subtree.
+- Component state.
+- Descendant component state.
+- Uncontrolled input values inside the remounted subtree.
+- Effects and subscriptions associated with the old instance.
+- Component refs and DOM focus within the replaced subtree.
 
 The old component is unmounted, and a new component is mounted.
 
@@ -205,11 +197,11 @@ This is a useful simplified model, but it is too absolute.
 
 The accurate explanation is:
 
-* The old component identity is deleted.
-* The new component identity is mounted.
-* Host DOM nodes belonging to the replaced subtree are generally removed and newly created.
-* React's reconciliation and host renderer determine the exact DOM operations.
-* Do not rely on an exact internal sequence of `removeChild()` and `insertBefore()` calls.
+- The old component identity is deleted.
+- The new component identity is mounted.
+- Host DOM nodes belonging to the replaced subtree are generally removed and newly created.
+- React's reconciliation and host renderer determine the exact DOM operations.
+- Do not rely on an exact internal sequence of `removeChild()` and `insertBefore()` calls.
 
 For normal application code, think in terms of **remounting and state reset**, rather than depending on specific DOM implementation details.
 
@@ -223,11 +215,11 @@ Now remove the key:
 
 When `userId` changes:
 
-* React normally preserves the component's identity.
-* Existing local state is preserved.
-* Existing DOM nodes are reused where possible.
-* React updates only the host properties and content that actually changed.
-* Effects whose dependencies changed may clean up and execute again.
+- React normally preserves the component's identity.
+- Existing local state is preserved.
+- Existing DOM nodes are reused where possible.
+- React updates only the host properties and content that actually changed.
+- Effects whose dependencies changed may clean up and execute again.
 
 Example:
 
@@ -255,25 +247,17 @@ Suppose you want to update local state when a prop changes, but you want to avoi
 
 A common example:
 
-```jsx
-import {
-  useLayoutEffect,
-  useState
-} from "react";
+```js
+import { useLayoutEffect, useState } from "react";
 
 function UserProfile({ userId }) {
-  const [selectedUserId, setSelectedUserId] =
-    useState(userId);
+  const [selectedUserId, setSelectedUserId] = useState(userId);
 
   useLayoutEffect(() => {
     setSelectedUserId(userId);
   }, [userId]);
 
-  return (
-    <div>
-      Selected user: {selectedUserId}
-    </div>
-  );
+  return <div>Selected user: {selectedUserId}</div>;
 }
 ```
 
@@ -299,37 +283,30 @@ React processes the state update from `useLayoutEffect` before the browser paint
 
 However, this has a cost:
 
-* An additional render.
-* An additional commit.
-* Browser painting is blocked while the layout effect and resulting synchronous work execute.
+- An additional render.
+- An additional commit.
+- Browser painting is blocked while the layout effect and resulting synchronous work execute.
 
 **Important:** `useLayoutEffect` is primarily designed for DOM measurement and visual synchronization, not for routinely copying props into state.
 
 ### **Better example: DOM measurement**
 
-```jsx
-import {
-  useLayoutEffect,
-  useRef,
-  useState
-} from "react";
+```js
+import { useLayoutEffect, useRef, useState } from "react";
 
 function Tooltip() {
   const tooltipRef = useRef(null);
   const [height, setHeight] = useState(0);
 
   useLayoutEffect(() => {
-    const rect =
-      tooltipRef.current.getBoundingClientRect();
+    const rect = tooltipRef.current.getBoundingClientRect();
 
     setHeight(rect.height);
   }, []);
 
   return (
     <div>
-      <div ref={tooltipRef}>
-        Tooltip content
-      </div>
+      <div ref={tooltipRef}>Tooltip content</div>
 
       <p>Tooltip height: {height}px</p>
     </div>
@@ -361,27 +338,22 @@ Use a key when changing the entity means starting a completely fresh editing exp
 
 For example:
 
-```jsx
+```js
 function App() {
   const [userId, setUserId] = useState(101);
 
-  return (
-    <UserEditor
-      key={userId}
-      userId={userId}
-    />
-  );
+  return <UserEditor key={userId} userId={userId} />;
 }
 ```
 
 Imagine a user editor containing:
 
-* Name.
-* Email.
-* Address.
-* Expanded accordion.
-* Unsaved changes.
-* Validation errors.
+- Name.
+- Email.
+- Address.
+- Expanded accordion.
+- Unsaved changes.
+- Validation errors.
 
 When switching from user 101 to user 102, you want all the previous editor state cleared.
 
@@ -391,10 +363,10 @@ A key is an appropriate solution.
 
 Suppose a component has:
 
-* An expanded accordion.
-* A selected tab.
-* A scroll position.
-* A draft unrelated to the changing prop.
+- An expanded accordion.
+- A selected tab.
+- A scroll position.
+- A draft unrelated to the changing prop.
 
 You only want to update one piece of information.
 
@@ -410,11 +382,11 @@ Often, you don't need `useEffect` or `useLayoutEffect` at all.
 
 Suppose a component receives a user name:
 
-```jsx
+```js
 function UserProfile({ user }) {
   const [name, setName] = useState(user.name);
 
-  return <input value={name} onChange={e => setName(e.target.value)} />;
+  return <input value={name} onChange={(e) => setName(e.target.value)} />;
 }
 ```
 
@@ -432,25 +404,15 @@ If the user can edit the name, you need an explicit editing-state policy.
 
 For example, reset the editor when the selected user changes:
 
-```jsx
+```js
 function App({ user }) {
-  return (
-    <UserEditor
-      key={user.id}
-      user={user}
-    />
-  );
+  return <UserEditor key={user.id} user={user} />;
 }
 
 function UserEditor({ user }) {
   const [name, setName] = useState(user.name);
 
-  return (
-    <input
-      value={name}
-      onChange={e => setName(e.target.value)}
-    />
-  );
+  return <input value={name} onChange={(e) => setName(e.target.value)} />;
 }
 ```
 
@@ -477,19 +439,16 @@ React Fiber uses lanes to represent update priorities and track pending work.
 
 Examples include:
 
-* Synchronous and discrete interaction work.
-* Continuous input work.
-* Default-priority updates.
-* Transition updates.
-* Retry and hydration work.
+- Synchronous and discrete interaction work.
+- Continuous input work.
+- Default-priority updates.
+- Transition updates.
+- Retry and hydration work.
 
 A simplified example:
 
-```jsx
-import {
-  useState,
-  useTransition
-} from "react";
+```js
+import { useState, useTransition } from "react";
 
 function SearchPage() {
   const [input, setInput] = useState("");
@@ -510,10 +469,7 @@ function SearchPage() {
 
   return (
     <>
-      <input
-        value={input}
-        onChange={handleChange}
-      />
+      <input value={input} onChange={handleChange} />
 
       {isPending && <p>Updating results...</p>}
 
@@ -552,12 +508,11 @@ function SearchPage() {
 
 Consider this implementation:
 
-```jsx
+```js
 function ProductEditor({ product }) {
   const [name, setName] = useState(product.name);
   const [expanded, setExpanded] = useState(false);
-  const [description, setDescription] =
-    useState(product.description);
+  const [description, setDescription] = useState(product.description);
 
   useEffect(() => {
     setName(product.name);
@@ -566,19 +521,14 @@ function ProductEditor({ product }) {
 
   return (
     <div>
-      <input
-        value={name}
-        onChange={e => setName(e.target.value)}
-      />
+      <input value={name} onChange={(e) => setName(e.target.value)} />
 
       <textarea
         value={description}
-        onChange={e => setDescription(e.target.value)}
+        onChange={(e) => setDescription(e.target.value)}
       />
 
-      <button onClick={() => setExpanded(!expanded)}>
-        Toggle
-      </button>
+      <button onClick={() => setExpanded(!expanded)}>Toggle</button>
     </div>
   );
 }

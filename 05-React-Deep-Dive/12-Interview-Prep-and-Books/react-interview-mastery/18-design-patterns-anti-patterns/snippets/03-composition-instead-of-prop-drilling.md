@@ -1,6 +1,6 @@
 # Composition Instead of Prop Drilling
 
-```jsx
+```js
 // Layout no longer needs to know or forward "sidebar" content
 function Layout({ children, sidebar }) {
   return (

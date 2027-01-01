@@ -1,15 +1,19 @@
 # Output-Based: React 18 Batches Multiple `setState` Calls
 
-```jsx
+```js
 function Parent() {
   const [a, setA] = useState(0);
   const [b, setB] = useState(0);
-  console.log('render');
+  console.log("render");
   function handleClick() {
     setA(a + 1);
     setB(b + 1);
   }
-  return <button onClick={handleClick}>{a}-{b}</button>;
+  return (
+    <button onClick={handleClick}>
+      {a}-{b}
+    </button>
+  );
 }
 ```
 

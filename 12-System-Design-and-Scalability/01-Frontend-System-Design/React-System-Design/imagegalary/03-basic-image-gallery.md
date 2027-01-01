@@ -26,7 +26,7 @@ const images = [
 
 # Image Card
 
-```jsx
+```js
 function ImageCard({
   image,
   onClick
@@ -42,4 +42,3 @@ function ImageCard({
 ```
 
 ---
-

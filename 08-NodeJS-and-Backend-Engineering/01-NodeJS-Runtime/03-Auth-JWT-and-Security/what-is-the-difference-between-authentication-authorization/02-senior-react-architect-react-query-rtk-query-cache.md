@@ -44,7 +44,7 @@ The most important design decision is query-key structure.
 ```javascript
 useQuery({
   queryKey: ["customers"],
-  queryFn: getCustomers
+  queryFn: getCustomers,
 });
 ```
 
@@ -56,12 +56,8 @@ Both tenants use the same cache key.
 
 ```javascript
 useQuery({
-  queryKey: [
-    "tenant",
-    tenantId,
-    "customers"
-  ],
-  queryFn: () => getCustomers(tenantId)
+  queryKey: ["tenant", tenantId, "customers"],
+  queryFn: () => getCustomers(tenantId),
 });
 ```
 
@@ -86,30 +82,23 @@ I would centralize query keys instead of defining them throughout the applicatio
 
 ```javascript
 export const queryKeys = {
-  tenant: (tenantId) => [
-    "tenant",
-    tenantId
-  ],
+  tenant: (tenantId) => ["tenant", tenantId],
 
-  customers: (tenantId) => [
-    "tenant",
-    tenantId,
-    "customers"
-  ],
+  customers: (tenantId) => ["tenant", tenantId, "customers"],
 
   customer: (tenantId, customerId) => [
     "tenant",
     tenantId,
     "customers",
-    customerId
+    customerId,
   ],
 
   transactions: (tenantId, filters) => [
     "tenant",
     tenantId,
     "transactions",
-    filters
-  ]
+    filters,
+  ],
 };
 ```
 
@@ -119,7 +108,7 @@ Usage:
 const { data } = useQuery({
   queryKey: queryKeys.customers(tenantId),
   queryFn: () => getCustomers(tenantId),
-  enabled: Boolean(tenantId)
+  enabled: Boolean(tenantId),
 });
 ```
 
@@ -143,16 +132,13 @@ const updateCustomer = useMutation({
 
   onSuccess: (_, variables) => {
     queryClient.invalidateQueries({
-      queryKey: queryKeys.customers(tenantId)
+      queryKey: queryKeys.customers(tenantId),
     });
 
     queryClient.invalidateQueries({
-      queryKey: queryKeys.customer(
-        tenantId,
-        variables.id
-      )
+      queryKey: queryKeys.customer(tenantId, variables.id),
     });
-  }
+  },
 });
 ```
 
@@ -202,12 +188,12 @@ async function switchTenant(nextTenantId) {
 
   // 1. Stop old tenant requests
   await queryClient.cancelQueries({
-    queryKey: ["tenant", previousTenantId]
+    queryKey: ["tenant", previousTenantId],
   });
 
   // 2. Remove old tenant cache
   queryClient.removeQueries({
-    queryKey: ["tenant", previousTenantId]
+    queryKey: ["tenant", previousTenantId],
   });
 
   // 3. Clear tenant-specific UI state
@@ -219,14 +205,13 @@ async function switchTenant(nextTenantId) {
   // 5. Update authenticated tenant context
   setAuth((previous) => ({
     ...previous,
-    tenantId: nextTenantId
+    tenantId: nextTenantId,
   }));
 
   // 6. Fetch fresh tenant data
   await queryClient.prefetchQuery({
     queryKey: queryKeys.customers(nextTenantId),
-    queryFn: ({ signal }) =>
-      getCustomers(nextTenantId, signal)
+    queryFn: ({ signal }) => getCustomers(nextTenantId, signal),
   });
 }
 ```
@@ -257,16 +242,13 @@ useQuery({
   queryKey: queryKeys.customers(tenantId),
 
   queryFn: ({ signal }) =>
-    fetch(
-      `/api/tenants/${tenantId}/customers`,
-      { signal }
-    ).then(res => {
+    fetch(`/api/tenants/${tenantId}/customers`, { signal }).then((res) => {
       if (!res.ok) {
         throw new Error("API request failed");
       }
 
       return res.json();
-    })
+    }),
 });
 ```
 
@@ -285,29 +267,21 @@ const queryClient = useQueryClient();
 
 function handleCustomerHover(customerId) {
   queryClient.prefetchQuery({
-    queryKey: queryKeys.customer(
-      tenantId,
-      customerId
-    ),
+    queryKey: queryKeys.customer(tenantId, customerId),
 
-    queryFn: () =>
-      getCustomer(tenantId, customerId),
+    queryFn: () => getCustomer(tenantId, customerId),
 
-    staleTime: 30 * 1000
+    staleTime: 30 * 1000,
   });
 }
 ```
 
 Usage:
 
-```jsx
+```js
 <button
-  onMouseEnter={() =>
-    handleCustomerHover(customer.id)
-  }
-  onClick={() =>
-    navigate(`/customers/${customer.id}`)
-  }
+  onMouseEnter={() => handleCustomerHover(customer.id)}
+  onClick={() => navigate(`/customers/${customer.id}`)}
 >
   View Customer
 </button>
@@ -348,9 +322,9 @@ const queryClient = new QueryClient({
     queries: {
       staleTime: 30 * 1000,
       gcTime: 5 * 60 * 1000,
-      retry: 1
-    }
-  }
+      retry: 1,
+    },
+  },
 });
 ```
 
@@ -409,14 +383,11 @@ export const bankingApi = createApi({
       const token = getState().auth.token;
 
       if (token) {
-        headers.set(
-          "authorization",
-          `Bearer ${token}`
-        );
+        headers.set("authorization", `Bearer ${token}`);
       }
 
       return headers;
-    }
+    },
   }),
 
   tagTypes: ["Customer", "Transaction"],
@@ -425,36 +396,34 @@ export const bankingApi = createApi({
 
   endpoints: (builder) => ({
     getCustomers: builder.query({
-      query: ({ tenantId }) =>
-        `/tenants/${tenantId}/customers`,
+      query: ({ tenantId }) => `/tenants/${tenantId}/customers`,
 
       providesTags: (result, error, { tenantId }) => [
-        { type: "Customer", id: tenantId }
-      ]
+        { type: "Customer", id: tenantId },
+      ],
     }),
 
     updateCustomer: builder.mutation({
       query: ({ tenantId, id, ...body }) => ({
         url: `/tenants/${tenantId}/customers/${id}`,
         method: "PUT",
-        body
+        body,
       }),
 
       invalidatesTags: (result, error, { tenantId }) => [
-        { type: "Customer", id: tenantId }
-      ]
-    })
-  })
+        { type: "Customer", id: tenantId },
+      ],
+    }),
+  }),
 });
 ```
 
 ### **Step 2: Consume the endpoint**
 
 ```javascript
-const { data, isLoading } =
-  useGetCustomersQuery({
-    tenantId
-  });
+const { data, isLoading } = useGetCustomersQuery({
+  tenantId,
+});
 ```
 
 ### **Step 3: Invalidate cache after mutation**
@@ -468,7 +437,7 @@ async function handleUpdate(customer) {
   await updateCustomer({
     tenantId,
     id: customer.id,
-    name: customer.name
+    name: customer.name,
   }).unwrap();
 }
 ```
@@ -497,11 +466,7 @@ For applications where preserving other data matters, use tenant-specific cache 
 
 ```javascript
 dispatch(
-  bankingApi.util.prefetch(
-    "getCustomers",
-    { tenantId },
-    { force: false }
-  )
+  bankingApi.util.prefetch("getCustomers", { tenantId }, { force: false }),
 );
 ```
 
@@ -513,8 +478,8 @@ This is incorrect:
 
 ```javascript
 getCustomers: builder.query({
-  query: () => "/customers"
-})
+  query: () => "/customers",
+});
 ```
 
 If Tenant A and Tenant B use the same endpoint and arguments, RTK Query may reuse the same cache entry, even if the tenant is supplied through an HTTP header.
@@ -704,4 +669,3 @@ Meanwhile:
 This is a strong senior React architect interview question because it tests cache design, concurrency, state management, security, and application lifecycle together.
 
 As a senior React architect, compare BFF HttpOnly cookie sessions vs. SPA bearer tokens with refresh rotation and CSRF defenses.
-

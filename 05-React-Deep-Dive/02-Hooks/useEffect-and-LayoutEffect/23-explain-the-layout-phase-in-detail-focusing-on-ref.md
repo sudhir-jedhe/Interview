@@ -27,9 +27,9 @@ The Layout Phase performs three major operations in strict sequence:
 
 During the preceding Mutation Phase, old refs were detached (`ref.current = null`). In the Layout Phase, React binds the newly updated or mounted host DOM instances to their respective ref objects:
 
-* **Host Components (`<div ref={myRef}>`):** Sets `myRef.current = HTMLDivElement`.
-* **Class Components:** Sets `myRef.current = ClassInstance`.
-* **Callback Refs (`ref={(node) => ...}`):** Executes the callback function with the DOM node instance. In React 19, callback refs can also return a cleanup function that runs during unmount.
+- **Host Components (`<div ref={myRef}>`):** Sets `myRef.current = HTMLDivElement`.
+- **Class Components:** Sets `myRef.current = ClassInstance`.
+- **Callback Refs (`ref={(node) => ...}`):** Executes the callback function with the DOM node instance. In React 19, callback refs can also return a cleanup function that runs during unmount.
 
 Because ref attachment happens at the start of the Layout Phase, **refs are guaranteed to point to live, fully updated DOM nodes** inside `useLayoutEffect` and class lifecycle methods.
 
@@ -39,8 +39,8 @@ Because ref attachment happens at the start of the Layout Phase, **refs are guar
 
 For class components, React executes synchronous post-mutation lifecycles:
 
-* **`componentDidMount`:** Fires on initial mount.
-* **`componentDidUpdate(prevProps, prevState, snapshot)`:** Fires on re-renders, receiving the `snapshot` returned from `getSnapshotBeforeUpdate`.
+- **`componentDidMount`:** Fires on initial mount.
+- **`componentDidUpdate(prevProps, prevState, snapshot)`:** Fires on re-renders, receiving the `snapshot` returned from `getSnapshotBeforeUpdate`.
 
 ---
 
@@ -48,7 +48,7 @@ For class components, React executes synchronous post-mutation lifecycles:
 
 For Function Components, React processes `useLayoutEffect` hooks in two steps:
 
-1. **Cleanups First:** React executes the cleanup functions from the *previous* render pass for all components where dependencies changed or that are unmounting.
+1. **Cleanups First:** React executes the cleanup functions from the _previous_ render pass for all components where dependencies changed or that are unmounting.
 2. **Setups Next:** React executes the new `useLayoutEffect` setup callbacks synchronously.
 
 ---
@@ -68,8 +68,8 @@ If a component needs to measure a DOM node and adjust its layout based on that m
 
 ### Code Example: Auto-Positioning Tooltip
 
-```jsx
-import React, { useState, useRef, useLayoutEffect } from 'react';
+```js
+import React, { useState, useRef, useLayoutEffect } from "react";
 
 export function Tooltip({ targetRef, text }) {
   const tooltipRef = useRef(null);
@@ -83,7 +83,7 @@ export function Tooltip({ targetRef, text }) {
 
       // Position tooltip 8px above target button
       const calculatedTop = targetRect.top - tooltipRect.height - 8;
-      
+
       // State update inside useLayoutEffect triggers an immediate synchronous re-render
       // BEFORE the browser paints. The user only ever sees the correctly positioned tooltip.
       setTop(calculatedTop);
@@ -94,20 +94,19 @@ export function Tooltip({ targetRef, text }) {
     <div
       ref={tooltipRef}
       style={{
-        position: 'fixed',
+        position: "fixed",
         top: `${top}px`,
-        left: '20px',
-        backgroundColor: '#333',
-        color: '#fff',
-        padding: '6px 12px',
-        borderRadius: '4px',
+        left: "20px",
+        backgroundColor: "#333",
+        color: "#fff",
+        padding: "6px 12px",
+        borderRadius: "4px",
       }}
     >
       {text}
     </div>
   );
 }
-
 ```
 
 ---

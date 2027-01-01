@@ -8,8 +8,8 @@ Error boundaries are React class components that catch JavaScript errors anywher
 
 #### What Error Boundaries Catch vs. Miss
 
-* **Caught:** Render errors, JSX runtime failures, lifecycle method crashes (`useEffect` throws inside React reconciliation).
-* **Missed:** Asynchronous callbacks (`setTimeout`), event handlers (`onClick`), server-side rendering (SSR), and unhandled Promise rejections. (These must be routed into React or Sentry manually via `try/catch` or `useErrorBoundary()`).
+- **Caught:** Render errors, JSX runtime failures, lifecycle method crashes (`useEffect` throws inside React reconciliation).
+- **Missed:** Asynchronous callbacks (`setTimeout`), event handlers (`onClick`), server-side rendering (SSR), and unhandled Promise rejections. (These must be routed into React or Sentry manually via `try/catch` or `useErrorBoundary()`).
 
 #### Multi-Tiered Placement Strategy
 
@@ -27,15 +27,15 @@ Error boundaries are React class components that catch JavaScript errors anywher
 
 ```
 
-* **Tier 1 (Root Boundary):** Prevents total screen crash; renders a full-page "System Unavailable" view with a reload option.
-* **Tier 2 (Route / Layout Boundary):** Wraps page routes. If `/dashboard/analytics` crashes, the navigation sidebar and header remain functional, allowing users to navigate elsewhere.
-* **Tier 3 (Widget Boundary):** Isolates unstable third-party widgets (e.g., charts, rich text editors). If the chart component crashes, only that card displays an inline "Failed to load chart" widget with a retry button, leaving the rest of the page intact.
+- **Tier 1 (Root Boundary):** Prevents total screen crash; renders a full-page "System Unavailable" view with a reload option.
+- **Tier 2 (Route / Layout Boundary):** Wraps page routes. If `/dashboard/analytics` crashes, the navigation sidebar and header remain functional, allowing users to navigate elsewhere.
+- **Tier 3 (Widget Boundary):** Isolates unstable third-party widgets (e.g., charts, rich text editors). If the chart component crashes, only that card displays an inline "Failed to load chart" widget with a retry button, leaving the rest of the page intact.
 
 ---
 
 ### 2. Modern Reusable Error Boundary with Sentry & Reset Support
 
-```tsx
+```js
 // src/components/ErrorBoundary.tsx
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import * as Sentry from '@sentry/react';
@@ -141,7 +141,7 @@ Because Error Boundaries do not catch errors inside `onClick` handlers or async 
 
 ```typescript
 // src/hooks/useAsyncError.ts
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 /**
  * Throws asynchronous errors into the nearest Error Boundary
@@ -155,22 +155,21 @@ export function useAsyncError() {
     });
   }, []);
 }
-
 ```
 
 #### Usage in Async Event Handlers
 
-```tsx
-import React from 'react';
-import { useAsyncError } from './hooks/useAsyncError';
+```js
+import React from "react";
+import { useAsyncError } from "./hooks/useAsyncError";
 
 export function CheckoutButton() {
   const throwToBoundary = useAsyncError();
 
   const handleCheckout = async () => {
     try {
-      const res = await fetch('/api/checkout', { method: 'POST' });
-      if (!res.ok) throw new Error('Checkout service failed');
+      const res = await fetch("/api/checkout", { method: "POST" });
+      if (!res.ok) throw new Error("Checkout service failed");
     } catch (err) {
       // Re-throws directly into the nearest Error Boundary
       throwToBoundary(err);
@@ -179,7 +178,6 @@ export function CheckoutButton() {
 
   return <button onClick={handleCheckout}>Pay Now</button>;
 }
-
 ```
 
 ---
@@ -190,12 +188,12 @@ Initialize Sentry with source maps, release tracking, and automated breadcrumbs:
 
 ```typescript
 // src/main.tsx
-import * as Sentry from '@sentry/react';
+import * as Sentry from "@sentry/react";
 
 Sentry.init({
-  dsn: 'https://examplePublicKey@o0.ingest.sentry.io/0',
+  dsn: "https://examplePublicKey@o0.ingest.sentry.io/0",
   environment: process.env.NODE_ENV,
-  release: 'my-app@1.4.2',
+  release: "my-app@1.4.2",
   integrations: [
     Sentry.browserTracingIntegration(),
     Sentry.replayIntegration(),
@@ -206,14 +204,17 @@ Sentry.init({
 });
 
 // Set user identity once authenticated
-export function setUserContext(user: { id: string; email: string; organizationId: string }) {
+export function setUserContext(user: {
+  id: string;
+  email: string;
+  organizationId: string;
+}) {
   Sentry.setUser({
     id: user.id,
     email: user.email,
     org: user.organizationId,
   });
 }
-
 ```
 
 ---
@@ -222,6 +223,6 @@ export function setUserContext(user: { id: string; email: string; organizationId
 
 When an error boundary renders:
 
-* **Preserve Unaffected State:** A crashed comments section must not reset the article the user is currently reading.
-* **Provide Instant Recovery (`onReset`):** Always give users a self-serve recovery button (`Try Again` or `Reload Section`) that clears local query caches (e.g., TanStack Query `queryClient.resetQueries()`).
-* **Display User-Friendly Diagnostics:** Display a sanitized trace/reference code that users can provide to customer support, rather than exposing raw stack traces or internal backend endpoints.
+- **Preserve Unaffected State:** A crashed comments section must not reset the article the user is currently reading.
+- **Provide Instant Recovery (`onReset`):** Always give users a self-serve recovery button (`Try Again` or `Reload Section`) that clears local query caches (e.g., TanStack Query `queryClient.resetQueries()`).
+- **Display User-Friendly Diagnostics:** Display a sanitized trace/reference code that users can provide to customer support, rather than exposing raw stack traces or internal backend endpoints.

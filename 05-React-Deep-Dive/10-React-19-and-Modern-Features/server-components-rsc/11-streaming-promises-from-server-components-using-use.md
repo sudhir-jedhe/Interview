@@ -8,7 +8,7 @@ The Client Component unwraps the Promise using the **`use()` hook** inside a `<S
 
 Instead of awaiting data on the server (which can block the initial HTML stream) or running `useEffect` fetches in the client (which creates request waterfalls), React streams the in-flight Promise over the network:
 
-```jsx
+```js
 [1. Server Component (RSC)]
      ├── Initiates DB/API fetch: `const promise = fetchUserDetails()` (NOT awaited)
      └── Streams initial HTML Shell + Flight payload with unresolved Promise pointer ($@1)
@@ -30,11 +30,11 @@ Instead of awaiting data on the server (which can block the initial HTML stream)
 
 Do **not** `await` the async call in the Server Component. Pass the raw Promise down as a prop:
 
-```tsx
+```js
 // app/users/[id]/page.tsx (Server Component - default)
-import { Suspense } from 'react';
-import { UserProfileClient } from './UserProfileClient';
-import { fetchUserDetails } from '@/lib/api';
+import { Suspense } from "react";
+import { UserProfileClient } from "./UserProfileClient";
+import { fetchUserDetails } from "@/lib/api";
 
 interface PageProps {
   params: Promise<{ id: string }>; // In Next.js, params is an async Promise
@@ -66,7 +66,6 @@ function ProfileSkeleton() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -75,11 +74,11 @@ function ProfileSkeleton() {
 
 The Client Component uses React 19's `use()` hook to resolve the value directly during render:
 
-```tsx
+```js
 // app/users/[id]/UserProfileClient.tsx
-'use client';
+"use client";
 
-import { use } from 'react';
+import { use } from "react";
 
 interface User {
   id: string;
@@ -93,7 +92,7 @@ export function UserProfileClient({
 }: {
   userPromise: Promise<User>;
 }) {
-  // `use` unwraps the streamed Promise. 
+  // `use` unwraps the streamed Promise.
   // If the promise is pending, React suspends this component and shows the Suspense fallback.
   const user = use(userPromise);
 
@@ -107,7 +106,6 @@ export function UserProfileClient({
     </div>
   );
 }
-
 ```
 
 ---
@@ -123,10 +121,10 @@ When an unresolved Promise is passed across the server-to-client boundary, React
 
 ```
 
-* `"$@3"` tells the client that `userPromise` is a pending Promise bound to chunk ID `3`.
+- `"$@3"` tells the client that `userPromise` is a pending Promise bound to chunk ID `3`.
 
 1. **When the Server Fetch Resolves:**
-The server flushes chunk `3` down the open HTTP stream:
+   The server flushes chunk `3` down the open HTTP stream:
 
 ```text
 3:{"id":"101","name":"Alex Jedhe","email":"alex@example.com","role":"Admin"}
@@ -139,8 +137,8 @@ The server flushes chunk `3` down the open HTTP stream:
 
 ### Why This Pattern Beats `useEffect` and Server-Side `await`
 
-| Pattern                                               | Initial Shell Delivery               | Data Request Waterfall                                    | Client Bundle Size                                      |
-| ----------------------------------------------------- | ------------------------------------ | --------------------------------------------------------- | ------------------------------------------------------- |
+| Pattern                                               | Initial Shell Delivery                | Data Request Waterfall                                     | Client Bundle Size                                       |
+| ----------------------------------------------------- | ------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------- |
 | **Awaiting in Server Component (`await fetch(...)`)** | ❌ Blocked until slow API finishes.   | ✅ Single server hop.                                      | ✅ 0 KB.                                                 |
 | **Client-Side `useEffect` Fetching**                  | ✅ Fast Shell.                        | ❌ Waterfall (Download JS ➔ Mount ➔ Fetch ➔ Render).       | ❌ Larger bundle.                                        |
 | **Server-Initiated Stream with `use()**`              | ✅ **Fast Shell (Paints instantly).** | ✅ **Zero client waterfall (Fetched parallel with HTML).** | ✅ **Minimal bundle (No data-fetching library needed).** |
@@ -149,16 +147,15 @@ The server flushes chunk `3` down the open HTTP stream:
 
 ### Key Best Practices
 
-* **Always wrap in `<Suspense>`:** Any component calling `use(promise)` will suspend if the Promise is not yet resolved. Without a `<Suspense>` boundary above it, the entire page tree will suspend up to the root.
-* **Catch Errors with Error Boundaries:** If the server Promise rejects, `use()` throws the error into the nearest React Error Boundary:
+- **Always wrap in `<Suspense>`:** Any component calling `use(promise)` will suspend if the Promise is not yet resolved. Without a `<Suspense>` boundary above it, the entire page tree will suspend up to the root.
+- **Catch Errors with Error Boundaries:** If the server Promise rejects, `use()` throws the error into the nearest React Error Boundary:
 
-```tsx
+```js
 <ErrorBoundary fallback={<p className="text-red-500">Failed to load user.</p>}>
   <Suspense fallback={<ProfileSkeleton />}>
     <UserProfileClient userPromise={userPromise} />
   </Suspense>
 </ErrorBoundary>
-
 ```
 
-* **No Re-fetching on Re-renders:** Because the Promise reference originates from the Server Component's render pass, passing it as a prop prevents the re-fetch loops common when creating promises inside client renders.
+- **No Re-fetching on Re-renders:** Because the Promise reference originates from the Server Component's render pass, passing it as a prop prevents the re-fetch loops common when creating promises inside client renders.

@@ -34,13 +34,13 @@ export function loadChatScript(appId: string): Promise<void> {
     }
 
     // 2. Inject Vendor Script dynamically
-    const script = document.createElement('script');
-    script.type = 'text/javascript';
+    const script = document.createElement("script");
+    script.type = "text/javascript";
     script.async = true;
     script.src = `https://widget.intercom.io/widget/${appId}`;
 
     script.onload = () => {
-      window.Intercom?.('boot', {
+      window.Intercom?.("boot", {
         app_id: appId,
         hide_default_launcher: false, // Switch to the real launcher
       });
@@ -57,7 +57,6 @@ export function loadChatScript(appId: string): Promise<void> {
 
   return loadPromise;
 }
-
 ```
 
 ---
@@ -66,7 +65,7 @@ export function loadChatScript(appId: string): Promise<void> {
 
 This component renders an accessible launcher bubble with hover prefetching, keyboard accessibility, and an optional idle timeout fallback.
 
-```tsx
+```js
 import React, { useState, useEffect, useCallback } from 'react';
 import { loadChatScript } from '../utils/chatLoader';
 
@@ -213,9 +212,9 @@ const spinnerStyles: React.CSSProperties = {
 
 Mount the component in your root layout. The facade adds **< 2KB** to your client bundle with **0ms blocking time**.
 
-```tsx
-import React from 'react';
-import { ChatFacade } from './components/ChatFacade';
+```js
+import React from "react";
+import { ChatFacade } from "./components/ChatFacade";
 
 export default function App() {
   return (
@@ -223,14 +222,13 @@ export default function App() {
       <main>{/* Main Application Content */}</main>
 
       {/* Renders a lightweight static bubble. Script only downloads on user intent */}
-      <ChatFacade 
-        appId="your_vendor_app_id" 
+      <ChatFacade
+        appId="your_vendor_app_id"
         idleTimeoutMs={8000} // Optional: Background load after 8s of inactivity
       />
     </div>
   );
 }
-
 ```
 
 ---

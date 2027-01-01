@@ -17,8 +17,7 @@ For values with very different magnitudes, a relative tolerance may be more appr
 
 ```js
 function nearlyEqual(a, b, tolerance = 1e-10) {
-  return Math.abs(a - b) <=
-    tolerance * Math.max(1, Math.abs(a), Math.abs(b));
+  return Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(a), Math.abs(b));
 }
 ```
 
@@ -79,7 +78,7 @@ Suppose a banking application calculates a 7.5% interest amount.
 const principal = 10000;
 const interestRate = 7.5;
 
-const interest = principal * interestRate / 100;
+const interest = (principal * interestRate) / 100;
 
 console.log(interest);
 // 750
@@ -125,9 +124,7 @@ function calculateReturnPercentage(initialAmount, currentValue) {
     return null;
   }
 
-  return (
-    ((currentValue - initialAmount) / initialAmount) * 100
-  );
+  return ((currentValue - initialAmount) / initialAmount) * 100;
 }
 
 console.log(calculateReturnPercentage(0, 15000));
@@ -143,7 +140,7 @@ Returning `null` communicates that the percentage cannot be calculated rather th
 
 ```js
 const apiResponse = {
-  accountBalance: "invalid"
+  accountBalance: "invalid",
 };
 
 const balance = Number(apiResponse.accountBalance);
@@ -243,8 +240,7 @@ Suppose an investment component calculates percentage growth:
 
 ```js
 function InvestmentGrowth({ initialValue, currentValue }) {
-  const growth =
-    ((currentValue - initialValue) / initialValue) * 100;
+  const growth = ((currentValue - initialValue) / initialValue) * 100;
 
   return <p>Growth: {growth}%</p>;
 }
@@ -265,8 +261,7 @@ function InvestmentGrowth({ initialValue, currentValue }) {
     return <p>Growth percentage is unavailable.</p>;
   }
 
-  const growth =
-    ((currentValue - initialValue) / initialValue) * 100;
+  const growth = ((currentValue - initialValue) / initialValue) * 100;
 
   if (!Number.isFinite(growth)) {
     return <p>Unable to calculate growth.</p>;
@@ -278,7 +273,7 @@ function InvestmentGrowth({ initialValue, currentValue }) {
 
 ### **Scenario 2: Prevent invalid values from entering React state**
 
-```jsx
+```js
 import { useState } from "react";
 
 function AmountCalculator() {
@@ -290,17 +285,11 @@ function AmountCalculator() {
 
   const numericAmount = Number(amount);
 
-  const isValid =
-    amount.trim() !== "" &&
-    Number.isFinite(numericAmount);
+  const isValid = amount.trim() !== "" && Number.isFinite(numericAmount);
 
   return (
     <div>
-      <input
-        type="number"
-        value={amount}
-        onChange={handleChange}
-      />
+      <input type="number" value={amount} onChange={handleChange} />
 
       {isValid ? (
         <p>Amount: {numericAmount}</p>
@@ -397,11 +386,13 @@ No. BigInt represents integers and has no `Infinity`, `-Infinity`, or `NaN` valu
 **Q8. What happens when Infinity is serialized using JSON?**
 
 ```js
-console.log(JSON.stringify({
-  amount: Infinity,
-  negative: -Infinity,
-  invalid: NaN
-}));
+console.log(
+  JSON.stringify({
+    amount: Infinity,
+    negative: -Infinity,
+    invalid: NaN,
+  }),
+);
 
 // {"amount":null,"negative":null,"invalid":null}
 ```
@@ -544,4 +535,3 @@ RangeError
 Correct answer: RangeError
 
 BigInt division by zero throws a RangeError.
-

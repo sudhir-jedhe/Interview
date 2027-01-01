@@ -17,8 +17,8 @@ Use named props (`header`, `footer`) for the two auxiliary slots, since a compon
 
 ## Solution
 
-```jsx
-function Card({ header, children, footer, variant = 'default' }) {
+```js
+function Card({ header, children, footer, variant = "default" }) {
   return (
     <div className={`card card--${variant}`}>
       {header && <header className="card__header">{header}</header>}
@@ -39,7 +39,9 @@ function ProductCard({ product }) {
           <span className="price">${product.price}</span>
         </div>
       }
-      footer={<button onClick={() => addToCart(product.id)}>Add to cart</button>}
+      footer={
+        <button onClick={() => addToCart(product.id)}>Add to cart</button>
+      }
     >
       <p>{product.description}</p>
       <img src={product.imageUrl} alt={product.name} />

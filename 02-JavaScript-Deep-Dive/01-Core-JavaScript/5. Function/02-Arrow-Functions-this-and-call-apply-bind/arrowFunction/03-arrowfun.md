@@ -143,7 +143,7 @@ getName2(); // Still returns "MyAwesomeSite" (bound lexically)
 getName3(); // Still returns "MyAwesomeSite" (bound via closure)
 ```
 
-*****************
+---
 
 # **JavaScript Arrow Functions vs Regular Functions – Understanding **`this`
 
@@ -170,7 +170,7 @@ class Site {
       name: "Handle Object",
 
       // Regular function
-      getName1: function() {
+      getName1: function () {
         return this.name;
       },
 
@@ -180,9 +180,9 @@ class Site {
       },
 
       // Regular function using closure
-      getName3: function() {
+      getName3: function () {
         return self.name;
-      }
+      },
     };
   }
 }
@@ -224,7 +224,7 @@ And the `handle` object contains:
 
 ```javascript
 {
-  name: "Handle Object"
+  name: "Handle Object";
 }
 ```
 
@@ -243,7 +243,7 @@ console.log(handle.getName1());
 ```javascript
 getName2: () => {
   return this.name;
-}
+};
 ```
 
 Arrow functions behave differently.
@@ -290,9 +290,9 @@ console.log(handle.getName2());
 const self = this;
 
 return {
-  getName3: function() {
+  getName3: function () {
     return self.name;
-  }
+  },
 };
 ```
 
@@ -371,11 +371,7 @@ MyAwesomeSite
 Consider:
 
 ```javascript
-const {
-  getName1,
-  getName2,
-  getName3
-} = site.getHandle();
+const { getName1, getName2, getName3 } = site.getHandle();
 
 console.log(getName1());
 console.log(getName2());
@@ -424,9 +420,11 @@ A regular function allows its `this` value to be explicitly changed using `call(
 ### **Arrow function**
 
 ```javascript
-console.log(handle.getName2.call({
-  name: "Another Site"
-}));
+console.log(
+  handle.getName2.call({
+    name: "Another Site",
+  }),
+);
 ```
 
 Output:
@@ -442,9 +440,11 @@ Because arrow functions ignore `call()`, `apply()` and `bind()` attempts to chan
 ### **Closure function**
 
 ```javascript
-console.log(handle.getName3.call({
-  name: "Another Site"
-}));
+console.log(
+  handle.getName3.call({
+    name: "Another Site",
+  }),
+);
 ```
 
 Output:
@@ -480,13 +480,13 @@ This concept is particularly useful when working with React event handlers and c
 
 Consider:
 
-```jsx
+```js
 class UserProfile extends React.Component {
   constructor(props) {
     super(props);
 
     this.state = {
-      name: "Sudhir"
+      name: "Sudhir",
     };
   }
 
@@ -495,11 +495,7 @@ class UserProfile extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Show Name
-      </button>
-    );
+    return <button onClick={this.handleClick}>Show Name</button>;
   }
 }
 ```
@@ -528,10 +524,8 @@ handleClick = () => {
 
 **Solution 3: Bind when passing the callback**
 
-```jsx
-<button onClick={this.handleClick.bind(this)}>
-  Show Name
-</button>
+```js
+<button onClick={this.handleClick.bind(this)}>Show Name</button>
 ```
 
 The second approach is commonly used in modern class components.

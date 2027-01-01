@@ -1,6 +1,6 @@
 # Output-Based: `count && <Component/>` with `count={0}`
 
-```jsx
+```js
 function Notifications({ count }) {
   return <div>{count && <span>You have {count} alerts</span>}</div>;
 }

@@ -45,7 +45,7 @@ Reconciliation is critical because it allows React to efficiently manage state a
    - Keys are crucial in React when rendering lists of elements. They help React identify which items have changed, been added, or removed. Without keys, React will have to re-render the entire list, which can be inefficient.
    - Example of using keys:
 
-     ```jsx
+     ```js
      const items = ["Apple", "Banana", "Cherry"];
      return (
        <ul>
@@ -71,7 +71,7 @@ Let’s consider an example where we have a list of items and add or remove item
 
 #### Initial List
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const App = () => {
@@ -142,7 +142,7 @@ React Fiber is the reconciliation engine that enables this process while support
 
 ## Previous Render
 
-```jsx
+```js
 function App() {
   return <h1>Hello</h1>;
 }
@@ -160,7 +160,7 @@ App
 
 ## Next Render
 
-```jsx
+```js
 function App() {
   return <h1>Welcome</h1>;
 }
@@ -215,13 +215,13 @@ No node recreation.
 
 ## Previous
 
-```jsx
+```js
 <div>Hello</div>
 ```
 
 ## Next
 
-```jsx
+```js
 <span>Hello</span>
 ```
 
@@ -253,13 +253,13 @@ State is lost because React treats it as a completely different tree.
 
 ## Previous
 
-```jsx
+```js
 <UserCard name="Sudhir" />
 ```
 
 ## Next
 
-```jsx
+```js
 <UserCard name="John" />
 ```
 
@@ -286,13 +286,13 @@ Only affected children are re-rendered.
 
 ## Previous
 
-```jsx
+```js
 ["A", "B", "C"];
 ```
 
 Rendered:
 
-```jsx
+```js
 <li>A</li>
 <li>B</li>
 <li>C</li>
@@ -302,7 +302,7 @@ Rendered:
 
 ## Next
 
-```jsx
+```js
 ["X", "A", "B", "C"];
 ```
 
@@ -327,7 +327,7 @@ Expensive.
 
 # Example 5: List Reconciliation With Keys
 
-```jsx
+```js
 {
   items.map((item) => <Item key={item.id} item={item} />);
 }
@@ -494,7 +494,7 @@ Only now does the screen change. The Commit Phase applies DOM changes synchronou
 
 # React.memo and Reconciliation
 
-```jsx
+```js
 const UserCard = React.memo(function UserCard(props) {
   return <div>{props.name}</div>;
 });
@@ -504,7 +504,7 @@ const UserCard = React.memo(function UserCard(props) {
 
 Parent Updates:
 
-```jsx
+```js
 setCounter((c) => c + 1);
 ```
 
@@ -537,7 +537,7 @@ Huge performance gain.
 
 Consider:
 
-```jsx
+```js
 setInputValue("r");
 
 startTransition(() => {
@@ -569,7 +569,7 @@ The input update can interrupt the search-results render and run immediately. Pr
 
 # Senior Interview Example
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
@@ -585,7 +585,7 @@ function App() {
 
 User clicks:
 
-```jsx
+```js
 setCount(count + 1);
 ```
 
@@ -945,7 +945,7 @@ Sources: React Fiber uses Work-In-Progress trees, effect flags (Placement/Update
 
 When keys are missing:
 
-```jsx
+```js
 {
   items.map((item) => <Row value={item} />);
 }
@@ -967,7 +967,7 @@ Identity-Based Matching
 
 ## Initial Render
 
-```jsx
+```js
 ["A", "B", "C"];
 ```
 
@@ -983,7 +983,7 @@ Index 2 → C
 
 ## Insert New Item At Beginning
 
-```jsx
+```js
 ["X", "A", "B", "C"];
 ```
 
@@ -1041,7 +1041,7 @@ Much more work than necessary.
 
 Imagine:
 
-```jsx
+```js
 [<Input value="John" />, <Input value="Mike" />, <Input value="Peter" />];
 ```
 
@@ -1076,7 +1076,7 @@ React interview material in enterprise learning content specifically calls out u
 
 ## Normal Behaviour
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -1103,7 +1103,7 @@ Even if Child props didn't change.
 
 ## Adding React.memo
 
-```jsx
+```js
 const Child = React.memo(function Child() {
   console.log("Child Render");
 
@@ -1129,7 +1129,7 @@ React.memo is commonly used to prevent unnecessary child re-renders when props r
 
 ## Example 1: Child Re-render Prevented
 
-```jsx
+```js
 const UserCard = React.memo(function UserCard({ name }) {
   console.log("render");
 
@@ -1175,7 +1175,7 @@ Skip UserCard Reconciliation
 
 ## Example 2: Props Changed
 
-```jsx
+```js
 <UserCard name={userName} />
 ```
 
@@ -1209,7 +1209,7 @@ Commit Updates
 
 ## Example 3: Entire Subtree Skipped
 
-```jsx
+```js
 const Dashboard = React.memo(function Dashboard() {
   return (
     <>
@@ -1253,7 +1253,7 @@ React's reconciler (Fiber) performs rendering incrementally and then applies DOM
 
 ## Phase 1: Schedule Update
 
-```jsx
+```js
 setState(...)
 ```
 
@@ -1392,7 +1392,7 @@ User sees UI
 
 ### Passive Effects
 
-```jsx
+```js
 useEffect();
 ```
 

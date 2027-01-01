@@ -1,6 +1,6 @@
 Here is a production-ready `useLocalStorageWithTTL` React hook. It wraps values in a metadata structure containing an expiration timestamp (`expiry`), automatically clears and ignores expired items on read, syncs changes across browser tabs/components, and provides manual expiry controls.
 
-```jsx
+```js
 import { useState, useEffect, useCallback, useRef } from "react";
 
 /**
@@ -69,7 +69,7 @@ export function useLocalStorageWithTTL(key, initialValue, ttlMs = null) {
     (value, customTtlMs) => {
       if (typeof window === "undefined") {
         console.warn(
-          `Tried setting localStorage key "${key}" even though window is not defined`
+          `Tried setting localStorage key "${key}" even though window is not defined`,
         );
         return;
       }
@@ -98,7 +98,7 @@ export function useLocalStorageWithTTL(key, initialValue, ttlMs = null) {
           window.dispatchEvent(
             new CustomEvent("local-storage-ttl", {
               detail: { key, newValue, expiry },
-            })
+            }),
           );
 
           return newValue;
@@ -107,7 +107,7 @@ export function useLocalStorageWithTTL(key, initialValue, ttlMs = null) {
         console.warn(`Error setting localStorage key "${key}":`, error);
       }
     },
-    [key]
+    [key],
   );
 
   // Clear value manually
@@ -121,7 +121,7 @@ export function useLocalStorageWithTTL(key, initialValue, ttlMs = null) {
       window.dispatchEvent(
         new CustomEvent("local-storage-ttl", {
           detail: { key, newValue: getInitialFallback(), expiry: null },
-        })
+        }),
       );
     } catch (error) {
       console.warn(`Error removing localStorage key "${key}":`, error);
@@ -136,7 +136,8 @@ export function useLocalStorageWithTTL(key, initialValue, ttlMs = null) {
     const handleStorageChange = (event) => {
       // Native window 'storage' event (fires across different tabs)
       if (event instanceof StorageEvent) {
-        if (event.key !== key || event.storageArea !== window.localStorage) return;
+        if (event.key !== key || event.storageArea !== window.localStorage)
+          return;
         setStoredValue(readValue());
       }
       // Custom event (fires within the same tab)
@@ -156,7 +157,6 @@ export function useLocalStorageWithTTL(key, initialValue, ttlMs = null) {
 
   return [storedValue, setValue, removeItem];
 }
-
 ```
 
 ---
@@ -165,14 +165,14 @@ export function useLocalStorageWithTTL(key, initialValue, ttlMs = null) {
 
 #### 1. Caching Auth Token or User Session (1 Hour Expiry)
 
-```jsx
+```js
 const ONE_HOUR = 1000 * 60 * 60;
 
 function AuthStatus() {
   const [token, setToken, clearToken] = useLocalStorageWithTTL(
     "auth_token",
     null,
-    ONE_HOUR
+    ONE_HOUR,
   );
 
   const login = () => {
@@ -193,18 +193,17 @@ function AuthStatus() {
     </div>
   );
 }
-
 ```
 
 #### 2. Temporary Banner Dismissal with Custom Overrides
 
-```jsx
+```js
 const ONE_DAY = 1000 * 60 * 60 * 24;
 
 function PromoBanner() {
   const [isDismissed, setIsDismissed] = useLocalStorageWithTTL(
     "banner_dismissed",
-    false
+    false,
   );
 
   const handleDismissForAWeek = () => {
@@ -222,15 +221,14 @@ function PromoBanner() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Time-To-Live Envelope:** Automatically wraps values in `{ value, expiry }`. If the item is read past its `expiry` timestamp, it is automatically removed from `localStorage` and falls back to `initialValue`.
-* **Dynamic TTL Overrides:** `setValue(val, customTtlMs)` allows setting custom expiration windows per call.
-* **Multi-Tab & Same-Tab Synchronization:** Listens to both native `storage` events (cross-tab) and custom `local-storage-ttl` events (same-tab) to keep all UI instances synchronized.
-* **SSR Safe & Hydration Friendly:** Post-mount evaluation avoids hydration mismatch errors in SSR frameworks like Next.js or Remix.
-* **Explicit `removeItem` Handler:** Returns `[value, setValue, removeItem]` for quick manual clearing.
+- **Time-To-Live Envelope:** Automatically wraps values in `{ value, expiry }`. If the item is read past its `expiry` timestamp, it is automatically removed from `localStorage` and falls back to `initialValue`.
+- **Dynamic TTL Overrides:** `setValue(val, customTtlMs)` allows setting custom expiration windows per call.
+- **Multi-Tab & Same-Tab Synchronization:** Listens to both native `storage` events (cross-tab) and custom `local-storage-ttl` events (same-tab) to keep all UI instances synchronized.
+- **SSR Safe & Hydration Friendly:** Post-mount evaluation avoids hydration mismatch errors in SSR frameworks like Next.js or Remix.
+- **Explicit `removeItem` Handler:** Returns `[value, setValue, removeItem]` for quick manual clearing.

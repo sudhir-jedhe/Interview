@@ -216,7 +216,7 @@ module.exports = defineConfig({
 2. Add a sample component test:
    - Create a component test file (e.g., `Button.cy.jsx`) in `cypress/component/`.
 
-   ```jsx
+   ```js
    import React from "react";
    import Button from "../../src/components/Button/Button";
 

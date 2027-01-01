@@ -1,6 +1,6 @@
 # File Data
 
-```jsx
+```js
 const treeData = [
   {
     id: "documents",
@@ -8,13 +8,13 @@ const treeData = [
     children: [
       {
         id: "resume",
-        name: "Resume.pdf"
+        name: "Resume.pdf",
       },
       {
         id: "notes",
-        name: "Notes.docx"
-      }
-    ]
+        name: "Notes.docx",
+      },
+    ],
   },
   {
     id: "images",
@@ -22,16 +22,15 @@ const treeData = [
     children: [
       {
         id: "cat",
-        name: "Cat.jpg"
+        name: "Cat.jpg",
       },
       {
         id: "dog",
-        name: "Dog.jpg"
-      }
-    ]
-  }
+        name: "Dog.jpg",
+      },
+    ],
+  },
 ];
 ```
 
-***
-
+---

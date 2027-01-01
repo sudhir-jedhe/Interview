@@ -189,7 +189,7 @@ app.listen(5000, () => {
 
 The React component communicates with the Node.js server, manages form state, handles loading indicators, and maps backend validation errors next to their respective form fields.
 
-```jsx
+```js
 import React, { useState } from "react";
 
 export default function EditProfile() {

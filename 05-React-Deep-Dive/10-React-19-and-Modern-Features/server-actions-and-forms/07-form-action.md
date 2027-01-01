@@ -6,7 +6,7 @@ These functions are referred to as **Actions**. This shift drastically reduces t
 
 Before React 19, a standard form submission required managing local state, preventing default browser behavior, and manually extracting data from the event:
 
-```jsx
+```js
 // BEFORE REACT 19
 import { useState } from "react";
 
@@ -40,7 +40,7 @@ export default function UserForm() {
 
 In React 19, you pass an action function directly to the `action` prop. React automatically handles the submission event and passes the native `FormData` object directly to your function:
 
-```jsx
+```js
 // IN REACT 19
 export default function UserForm() {
   // This is an "Action"
@@ -72,7 +72,7 @@ Passing a function to `action` is just the foundation. React 19 introduced sever
 
 If your form needs to display server errors or success messages, you wrap your action function in `useActionState`. It manages the state returned by your action function and automatically provides a pending state.
 
-```jsx
+```js
 import { useActionState } from "react";
 
 // Note: Action functions passed to useActionState receive
@@ -103,7 +103,7 @@ export default function UserForm() {
 
 If you have deeply nested components (like a custom submit button) and want to know if the parent form is currently submitting, you no longer need to pass `isPending` props down via context. `useFormStatus` reads the status of the parent `<form>`'s action.
 
-```jsx
+```js
 import { useFormStatus } from "react-dom";
 
 function SubmitButton() {

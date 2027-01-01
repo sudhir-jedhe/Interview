@@ -6,15 +6,15 @@ We'll introduce an **async label resolver system** that matches route parameters
 
 ### Extended `Breadcrumbs.jsx`
 
-```jsx
-import React, { useState, useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import './Breadcrumbs.css';
+```js
+import React, { useState, useEffect, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
+import "./Breadcrumbs.css";
 
-export default function Breadcrumbs({ 
-  customLabels = {}, 
-  resolvers = {}, 
-  maxItems = 4 
+export default function Breadcrumbs({
+  customLabels = {},
+  resolvers = {},
+  maxItems = 4,
 }) {
   const location = useLocation();
   const [isExpanded, setIsExpanded] = useState(false);
@@ -24,13 +24,13 @@ export default function Breadcrumbs({
   // In-memory cache across re-renders
   const cache = useRef({});
 
-  const pathnames = location.pathname.split('/').filter((x) => x);
+  const pathnames = location.pathname.split("/").filter((x) => x);
 
   useEffect(() => {
     pathnames.forEach((slug, index) => {
       // Determine context (e.g. parent path segment name like "users" if slug is an ID)
       const parentSegment = index > 0 ? pathnames[index - 1] : null;
-      
+
       // Match against resolver key (e.g. resolver for "users" or direct "users/:id")
       const resolver = resolvers[parentSegment] || resolvers[slug];
 
@@ -59,18 +59,19 @@ export default function Breadcrumbs({
 
   // Helper function to resolve crumb labels
   const formatCrumbName = (slug) => {
-    if (loadingSlugs[slug]) return <span className="breadcrumbs-skeleton" aria-hidden="true" />;
+    if (loadingSlugs[slug])
+      return <span className="breadcrumbs-skeleton" aria-hidden="true" />;
     if (asyncLabels[slug]) return asyncLabels[slug];
     if (cache.current[slug]) return cache.current[slug];
     if (customLabels[slug]) return customLabels[slug];
 
     return decodeURIComponent(slug)
-      .replace(/-/g, ' ')
+      .replace(/-/g, " ")
       .replace(/\b\w/g, (l) => l.toUpperCase());
   };
 
   const allCrumbs = pathnames.map((name, index) => {
-    const routeTo = `/${pathnames.slice(0, index + 1).join('/')}`;
+    const routeTo = `/${pathnames.slice(0, index + 1).join("/")}`;
     return {
       name,
       routeTo,
@@ -85,29 +86,35 @@ export default function Breadcrumbs({
   if (shouldTruncate) {
     const firstCrumb = allCrumbs[0];
     const tailCrumbs = allCrumbs.slice(allCrumbs.length - (maxItems - 2));
-    displayedCrumbs = [firstCrumb, 'TRUNCATED', ...tailCrumbs];
+    displayedCrumbs = [firstCrumb, "TRUNCATED", ...tailCrumbs];
   }
 
   return (
     <nav aria-label="Breadcrumb" className="breadcrumbs-nav">
       <ol className="breadcrumbs-list">
         <li className="breadcrumbs-item">
-          <Link to="/" className="breadcrumbs-link">Home</Link>
-          <span className="breadcrumbs-separator" aria-hidden="true">/</span>
+          <Link to="/" className="breadcrumbs-link">
+            Home
+          </Link>
+          <span className="breadcrumbs-separator" aria-hidden="true">
+            /
+          </span>
         </li>
 
         {displayedCrumbs.map((crumb) => {
-          if (crumb === 'TRUNCATED') {
+          if (crumb === "TRUNCATED") {
             return (
               <li key="truncated" className="breadcrumbs-item">
-                <button 
-                  onClick={() => setIsExpanded(true)} 
+                <button
+                  onClick={() => setIsExpanded(true)}
                   className="breadcrumbs-ellipsis"
                   aria-label="Show collapsed breadcrumbs"
                 >
                   ...
                 </button>
-                <span className="breadcrumbs-separator" aria-hidden="true">/</span>
+                <span className="breadcrumbs-separator" aria-hidden="true">
+                  /
+                </span>
               </li>
             );
           }
@@ -123,7 +130,9 @@ export default function Breadcrumbs({
                   <Link to={crumb.routeTo} className="breadcrumbs-link">
                     {crumb.label}
                   </Link>
-                  <span className="breadcrumbs-separator" aria-hidden="true">/</span>
+                  <span className="breadcrumbs-separator" aria-hidden="true">
+                    /
+                  </span>
                 </>
               )}
             </li>
@@ -133,7 +142,6 @@ export default function Breadcrumbs({
     </nav>
   );
 }
-
 ```
 
 ---
@@ -153,11 +161,16 @@ Add a pulsing skeleton animation to handle the async resolution visual phase cle
 }
 
 @keyframes breadcrumb-pulse {
-  0% { opacity: 0.6; }
-  50% { opacity: 1; }
-  100% { opacity: 0.6; }
+  0% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+  }
 }
-
 ```
 
 ---
@@ -166,13 +179,15 @@ Add a pulsing skeleton animation to handle the async resolution visual phase cle
 
 Pass a mapping object where keys represent parent routes (`users`, `products`, etc.) and values are async functions returning a string title:
 
-```jsx
-import React from 'react';
-import Breadcrumbs from './Breadcrumbs';
+```js
+import React from "react";
+import Breadcrumbs from "./Breadcrumbs";
 
 // Example API fetch functions
 const fetchUserName = async (userId) => {
-  const res = await fetch(`https://jsonplaceholder.typicode.com/users/${userId}`);
+  const res = await fetch(
+    `https://jsonplaceholder.typicode.com/users/${userId}`,
+  );
   const user = await res.json();
   return user.name; // e.g., "Leanne Graham"
 };
@@ -188,20 +203,19 @@ export default function AppLayout() {
     <Breadcrumbs
       customLabels={{
         users: "User Directory",
-        products: "Product Catalog"
+        products: "Product Catalog",
       }}
       resolvers={{
         // Key corresponds to parent path segment preceding dynamic :id
         users: fetchUserName,
-        products: fetchProductName
+        products: fetchProductName,
       }}
     />
   );
 }
-
 ```
 
-*************************
+---
 
 # **Senior React Code Review: Dynamic Breadcrumbs with Async API Resolution**
 
@@ -346,37 +360,27 @@ const breadcrumbResolvers = {
   products: async (id, { signal }) => {
     const response = await api.get(`/products/${id}`, { signal });
     return response.data.title;
-  }
+  },
 };
 ```
 
 ### **Step 2: Create a reusable async breadcrumb label**
 
-```jsx
+```js
 import { useQuery } from "@tanstack/react-query";
 
-function AsyncBreadcrumbLabel({
-  resource,
-  id,
-  resolver
-}) {
+function AsyncBreadcrumbLabel({ resource, id, resolver }) {
   const { data, isPending, isError } = useQuery({
     queryKey: ["breadcrumb", resource, id],
 
-    queryFn: ({ signal }) =>
-      resolver(id, { signal }),
+    queryFn: ({ signal }) => resolver(id, { signal }),
 
     staleTime: 5 * 60 * 1000,
-    gcTime: 10 * 60 * 1000
+    gcTime: 10 * 60 * 1000,
   });
 
   if (isPending) {
-    return (
-      <span
-        className="breadcrumbs-skeleton"
-        aria-hidden="true"
-      />
-    );
+    return <span className="breadcrumbs-skeleton" aria-hidden="true" />;
   }
 
   if (isError) {
@@ -391,72 +395,49 @@ function AsyncBreadcrumbLabel({
 
 The important change is that only dynamic segments invoke resolvers.
 
-```jsx
+```js
 import React, { useState } from "react";
-import {
-  Link,
-  useLocation
-} from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
-function Breadcrumbs({
-  customLabels = {},
-  resolvers = {},
-  maxItems = 4
-}) {
+function Breadcrumbs({ customLabels = {}, resolvers = {}, maxItems = 4 }) {
   const location = useLocation();
   const [expanded, setExpanded] = useState(false);
 
-  const pathnames = location.pathname
-    .split("/")
-    .filter(Boolean);
+  const pathnames = location.pathname.split("/").filter(Boolean);
 
   if (!pathnames.length) return null;
 
   const allCrumbs = pathnames.map((slug, index) => {
-    const parent = index > 0
-      ? pathnames[index - 1]
-      : null;
+    const parent = index > 0 ? pathnames[index - 1] : null;
 
-    const resolver = parent
-      ? resolvers[parent]
-      : null;
+    const resolver = parent ? resolvers[parent] : null;
 
-    const routeTo = "/" +
-      pathnames.slice(0, index + 1).join("/");
+    const routeTo = "/" + pathnames.slice(0, index + 1).join("/");
 
     const customLabel = customLabels[slug];
 
-    const label = resolver && index > 0
-      ? (
-          <AsyncBreadcrumbLabel
-            resource={parent}
-            id={slug}
-            resolver={resolver}
-          />
-        )
-      : customLabel || decodeURIComponent(slug)
+    const label =
+      resolver && index > 0 ? (
+        <AsyncBreadcrumbLabel resource={parent} id={slug} resolver={resolver} />
+      ) : (
+        customLabel ||
+        decodeURIComponent(slug)
           .replace(/-/g, " ")
-          .replace(/\b\w/g, letter =>
-            letter.toUpperCase()
-          );
+          .replace(/\b\w/g, (letter) => letter.toUpperCase())
+      );
 
     return {
       routeTo,
       label,
-      isLast: index === pathnames.length - 1
+      isLast: index === pathnames.length - 1,
     };
   });
 
   const shouldTruncate =
-    maxItems >= 3 &&
-    allCrumbs.length > maxItems &&
-    !expanded;
+    maxItems >= 3 && allCrumbs.length > maxItems && !expanded;
 
   const displayedCrumbs = shouldTruncate
-    ? [
-        allCrumbs[0],
-        ...allCrumbs.slice(-(maxItems - 2))
-      ]
+    ? [allCrumbs[0], ...allCrumbs.slice(-(maxItems - 2))]
     : allCrumbs;
 
   return (
@@ -470,14 +451,10 @@ function Breadcrumbs({
         {displayedCrumbs.map((crumb, index) => (
           <li key={crumb.routeTo}>
             {crumb.isLast ? (
-              <span aria-current="page">
-                {crumb.label}
-              </span>
+              <span aria-current="page">{crumb.label}</span>
             ) : (
               <>
-                <Link to={crumb.routeTo}>
-                  {crumb.label}
-                </Link>
+                <Link to={crumb.routeTo}>{crumb.label}</Link>
                 <span aria-hidden="true"> / </span>
               </>
             )}
@@ -486,9 +463,7 @@ function Breadcrumbs({
 
         {shouldTruncate && (
           <li>
-            <button onClick={() => setExpanded(true)}>
-              Show all
-            </button>
+            <button onClick={() => setExpanded(true)}>Show all</button>
           </li>
         )}
       </ol>
@@ -519,17 +494,14 @@ The breadcrumb cache must be updated.
 
 ```javascript
 queryClient.invalidateQueries({
-  queryKey: ["breadcrumb", "users", "101"]
+  queryKey: ["breadcrumb", "users", "101"],
 });
 ```
 
 Or update it directly if the API returns the confirmed name:
 
 ```javascript
-queryClient.setQueryData(
-  ["breadcrumb", "users", "101"],
-  "Leanne Smith"
-);
+queryClient.setQueryData(["breadcrumb", "users", "101"], "Leanne Smith");
 ```
 
 This integrates breadcrumb labels with the same cache invalidation strategy used elsewhere in the application.
@@ -630,9 +602,7 @@ export interface BreadcrumbResolverContext {
 export interface BreadcrumbRoute {
   id: string;
   pattern: string;
-  resolve: (
-    context: BreadcrumbResolverContext
-  ) => Promise<BreadcrumbItem[]>;
+  resolve: (context: BreadcrumbResolverContext) => Promise<BreadcrumbItem[]>;
 }
 ```
 
@@ -658,10 +628,9 @@ const customerBreadcrumbPlugin = {
       pattern: "/customers/:customerId",
 
       resolve: async ({ params, signal }) => {
-        const response = await fetch(
-          `/api/customers/${params.customerId}`,
-          { signal }
-        );
+        const response = await fetch(`/api/customers/${params.customerId}`, {
+          signal,
+        });
 
         if (!response.ok) {
           throw new Error("Customer unavailable");
@@ -673,19 +642,19 @@ const customerBreadcrumbPlugin = {
           {
             id: "customers",
             label: "Customers",
-            href: "/customers"
+            href: "/customers",
           },
           {
             id: `customer-${customer.id}`,
             label: customer.name,
             href: `/customers/${customer.id}`,
             resourceType: "customer",
-            resourceId: customer.id
-          }
+            resourceId: customer.id,
+          },
         ];
-      }
-    }
-  ]
+      },
+    },
+  ],
 };
 ```
 
@@ -705,10 +674,7 @@ When a micro frontend loads, it registers its breadcrumb plugin.
 const breadcrumbRegistry = new Map();
 
 function registerBreadcrumbPlugin(plugin) {
-  breadcrumbRegistry.set(
-    plugin.name,
-    plugin.routes
-  );
+  breadcrumbRegistry.set(plugin.name, plugin.routes);
 
   return () => {
     breadcrumbRegistry.delete(plugin.name);
@@ -719,9 +685,7 @@ function registerBreadcrumbPlugin(plugin) {
 A micro frontend can register during initialization:
 
 ```javascript
-registerBreadcrumbPlugin(
-  customerBreadcrumbPlugin
-);
+registerBreadcrumbPlugin(customerBreadcrumbPlugin);
 ```
 
 Advantages:
@@ -768,8 +732,8 @@ const breadcrumbEvents = new EventTarget();
 export function publishBreadcrumbUpdate(detail) {
   breadcrumbEvents.dispatchEvent(
     new CustomEvent("breadcrumb:update", {
-      detail
-    })
+      detail,
+    }),
   );
 }
 ```
@@ -779,28 +743,20 @@ A micro frontend can notify the shell when its business data changes.
 ```javascript
 publishBreadcrumbUpdate({
   resourceType: "customer",
-  resourceId: "C101"
+  resourceId: "C101",
 });
 ```
 
 The shell listens:
 
 ```javascript
-breadcrumbEvents.addEventListener(
-  "breadcrumb:update",
-  event => {
-    const { resourceType, resourceId } =
-      event.detail;
+breadcrumbEvents.addEventListener("breadcrumb:update", (event) => {
+  const { resourceType, resourceId } = event.detail;
 
-    queryClient.invalidateQueries({
-      queryKey: [
-        "breadcrumb",
-        resourceType,
-        resourceId
-      ]
-    });
-  }
-);
+  queryClient.invalidateQueries({
+    queryKey: ["breadcrumb", resourceType, resourceId],
+  });
+});
 ```
 
 This allows independent micro frontends to notify the shell without knowing how its breadcrumb component works.
@@ -819,8 +775,8 @@ const breadcrumbKeys = {
     "breadcrumb",
     tenantId,
     resourceType,
-    resourceId
-  ]
+    resourceId,
+  ],
 };
 ```
 
@@ -828,17 +784,12 @@ Example:
 
 ```javascript
 useQuery({
-  queryKey: breadcrumbKeys.detail(
-    "customer",
-    "C101",
-    tenantId
-  ),
+  queryKey: breadcrumbKeys.detail("customer", "C101", tenantId),
 
-  queryFn: ({ signal }) =>
-    customerResolver("C101", { signal }),
+  queryFn: ({ signal }) => customerResolver("C101", { signal }),
 
   staleTime: 5 * 60 * 1000,
-  gcTime: 10 * 60 * 1000
+  gcTime: 10 * 60 * 1000,
 });
 ```
 
@@ -863,14 +814,11 @@ For example:
 
 ```javascript
 const plugins = {
-  customers: () =>
-    import("customerMfe/breadcrumbPlugin"),
+  customers: () => import("customerMfe/breadcrumbPlugin"),
 
-  accounts: () =>
-    import("accountMfe/breadcrumbPlugin"),
+  accounts: () => import("accountMfe/breadcrumbPlugin"),
 
-  transactions: () =>
-    import("transactionMfe/breadcrumbPlugin")
+  transactions: () => import("transactionMfe/breadcrumbPlugin"),
 };
 ```
 
@@ -908,21 +856,14 @@ I would implement:
 Example:
 
 ```javascript
-async function resolveBreadcrumb(
-  resolver,
-  context,
-  fallback
-) {
+async function resolveBreadcrumb(resolver, context, fallback) {
   try {
     return await Promise.race([
       resolver(context),
 
       new Promise((_, reject) => {
-        setTimeout(
-          () => reject(new Error("Timeout")),
-          3000
-        );
-      })
+        setTimeout(() => reject(new Error("Timeout")), 3000);
+      }),
     ]);
   } catch {
     return fallback;
@@ -965,18 +906,23 @@ Each MFE provides:
 1. **User navigates to **`/customers/C101`
 
    Shell identifies the route owner.
+
 2. **Shell discovers Customer MFE**
 
    Uses registered route metadata or manifest.
+
 3. **Customer resolver is loaded lazily**
 
    Only the required resolver is initialized.
+
 4. **Shared cache is checked**
 
    Cache hit returns the existing label; cache miss triggers API resolution.
+
 5. **Shell renders breadcrumbs**
 
    Displays loading, resolved label or fallback.
+
 6. **MFE publishes data-change event**
 
    Shell invalidates only the affected breadcrumb cache entry.
@@ -1097,14 +1043,11 @@ This is the most important backend solution.
 A common mistake is:
 
 ```javascript
-await Customer.updateOne(
-  { _id: customerId },
-  { $set: { name: newName } }
-);
+await Customer.updateOne({ _id: customerId }, { $set: { name: newName } });
 
 await kafkaProducer.send({
   topic: "customer.updated",
-  messages: [{ value: JSON.stringify(event) }]
+  messages: [{ value: JSON.stringify(event) }],
 });
 ```
 
@@ -1121,17 +1064,17 @@ await session.withTransaction(async () => {
   const customer = await Customer.findOneAndUpdate(
     {
       _id: customerId,
-      version: expectedVersion
+      version: expectedVersion,
     },
     {
       $set: { name: newName },
-      $inc: { version: 1 }
+      $inc: { version: 1 },
     },
     {
       new: true,
       session,
-      runValidators: true
-    }
+      runValidators: true,
+    },
   );
 
   if (!customer) {
@@ -1139,19 +1082,21 @@ await session.withTransaction(async () => {
   }
 
   await Outbox.create(
-    [{
-      eventId: crypto.randomUUID(),
-      eventType: "CUSTOMER_UPDATED",
-      aggregateId: customerId,
-      aggregateVersion: customer.version,
-      payload: {
-        customerId,
-        name: customer.name,
-        version: customer.version
+    [
+      {
+        eventId: crypto.randomUUID(),
+        eventType: "CUSTOMER_UPDATED",
+        aggregateId: customerId,
+        aggregateVersion: customer.version,
+        payload: {
+          customerId,
+          name: customer.name,
+          version: customer.version,
+        },
+        status: "PENDING",
       },
-      status: "PENDING"
-    }],
-    { session }
+    ],
+    { session },
   );
 });
 ```
@@ -1220,27 +1165,24 @@ Consumer logic:
 ```javascript
 async function handleCustomerUpdated(event) {
   const current = await CustomerCache.findOne({
-    customerId: event.aggregateId
+    customerId: event.aggregateId,
   });
 
-  if (
-    current &&
-    current.version >= event.aggregateVersion
-  ) {
+  if (current && current.version >= event.aggregateVersion) {
     return;
   }
 
   await CustomerCache.updateOne(
     {
       customerId: event.aggregateId,
-      version: { $lt: event.aggregateVersion }
+      version: { $lt: event.aggregateVersion },
     },
     {
       $set: {
         name: event.payload.name,
-        version: event.aggregateVersion
-      }
-    }
+        version: event.aggregateVersion,
+      },
+    },
   );
 }
 ```
@@ -1265,8 +1207,8 @@ export const customerKeys = {
     "customers",
     tenantId,
     "detail",
-    customerId
-  ]
+    customerId,
+  ],
 };
 ```
 
@@ -1275,10 +1217,7 @@ When an event arrives, the shell invalidates the customer query.
 ```javascript
 function handleCustomerUpdated(event) {
   queryClient.invalidateQueries({
-    queryKey: customerKeys.detail(
-      tenantId,
-      event.aggregateId
-    )
+    queryKey: customerKeys.detail(tenantId, event.aggregateId),
   });
 }
 ```
@@ -1289,12 +1228,7 @@ For the breadcrumb:
 
 ```javascript
 queryClient.invalidateQueries({
-  queryKey: [
-    "breadcrumb",
-    tenantId,
-    "customer",
-    event.aggregateId
-  ]
+  queryKey: ["breadcrumb", tenantId, "customer", event.aggregateId],
 });
 ```
 
@@ -1359,16 +1293,13 @@ Example:
 
 ```javascript
 useQuery({
-  queryKey: customerKeys.detail(
-    tenantId,
-    customerId
-  ),
+  queryKey: customerKeys.detail(tenantId, customerId),
   queryFn: fetchCustomer,
 
   refetchOnWindowFocus: true,
   refetchOnReconnect: true,
 
-  staleTime: 30_000
+  staleTime: 30_000,
 });
 ```
 
@@ -1399,7 +1330,7 @@ The same principle applies in React:
 ```javascript
 queryClient.setQueryData(
   customerKeys.detail(tenantId, customerId),
-  current => {
+  (current) => {
     if (!current) return incoming;
 
     if (incoming.version <= current.version) {
@@ -1407,7 +1338,7 @@ queryClient.setQueryData(
     }
 
     return incoming;
-  }
+  },
 );
 ```
 

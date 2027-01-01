@@ -134,22 +134,24 @@ class QueryBuilder<T extends Record<string, unknown>> {
   }
 
   build(): string {
-    const whereSql = this.conditions.length ? ` WHERE ${this.conditions.join(' AND ')}` : '';
-    const limitSql = this.limitCount !== undefined ? ` LIMIT ${this.limitCount}` : '';
+    const whereSql = this.conditions.length
+      ? ` WHERE ${this.conditions.join(" AND ")}`
+      : "";
+    const limitSql =
+      this.limitCount !== undefined ? ` LIMIT ${this.limitCount}` : "";
     return `SELECT * FROM ${this.tableName}${whereSql}${limitSql};`;
   }
 }
 
-const sql = new QueryBuilder('users')
-  .where('active = true')
+const sql = new QueryBuilder("users")
+  .where("active = true")
   .where('role = "admin"')
   .limit(10)
   .build();
 // "SELECT * FROM users WHERE active = true AND role = "admin" LIMIT 10;"
-
 ```
 
-*(TypeScript tip: Returning `: this` instead of `: QueryBuilder<T>` is **polymorphic `this` typing**—if another class extends `QueryBuilder`, inherited methods still return the subclass type rather than breaking the chain.)*
+_(TypeScript tip: Returning `: this` instead of `: QueryBuilder<T>` is **polymorphic `this` typing**—if another class extends `QueryBuilder`, inherited methods still return the subclass type rather than breaking the chain.)_
 
 ---
 
@@ -179,7 +181,6 @@ function createCalculator(initial = 0) {
 }
 
 const result = createCalculator(5).add(3).multiply(4).value(); // 32
-
 ```
 
 ---
@@ -191,24 +192,23 @@ Built-in JavaScript APIs (`Array`, `Promise`, `String`, `Iterator` helpers) achi
 ```typescript
 interface Order {
   id: string;
-  status: 'paid' | 'pending';
+  status: "paid" | "pending";
   amount: number;
 }
 
 const orders: Order[] = [
-  { id: '1', status: 'paid', amount: 120 },
-  { id: '2', status: 'pending', amount: 80 },
-  { id: '3', status: 'paid', amount: 250 },
+  { id: "1", status: "paid", amount: 120 },
+  { id: "2", status: "pending", amount: 80 },
+  { id: "3", status: "paid", amount: 250 },
 ];
 
 // Each step returns a fresh Array (or ES2025 lazy Iterator via .values())
 const highValuePaidIds = orders
-  .values()                              // Lazy iterator (avoids intermediate arrays)
-  .filter((o) => o.status === 'paid')
+  .values() // Lazy iterator (avoids intermediate arrays)
+  .filter((o) => o.status === "paid")
   .filter((o) => o.amount > 100)
   .map((o) => o.id)
-  .toArray();                            // ['1', '3']
-
+  .toArray(); // ['1', '3']
 ```
 
 ---
@@ -238,7 +238,7 @@ It relies directly on **first-class functions** and **closures**: each intermedi
 ### 1. Manual Currying vs. Partial Application
 
 - **Currying** strictly decomposes an $N$-argument function into $N$ single-argument calls (`fn(a)(b)(c)`).
-- **Partial Application** fixes *some* number of arguments upfront and returns a function taking the remaining arguments (`fn(a, b)(c)` or `fn(a)(b, c)`).
+- **Partial Application** fixes _some_ number of arguments upfront and returns a function taking the remaining arguments (`fn(a, b)(c)` or `fn(a)(b, c)`).
 
 ```typescript
 // Standard multi-argument function
@@ -253,27 +253,29 @@ const curriedBuildUrl =
     `${protocol}://${domain}/${path}`;
 
 // Specializing step-by-step via closures
-const httpsUrl = curriedBuildUrl('https');
-const apiUrl = httpsUrl('api.example.com');
+const httpsUrl = curriedBuildUrl("https");
+const apiUrl = httpsUrl("api.example.com");
 
-console.log(apiUrl('v1/users')); // "https://api.example.com/v1/users"
-console.log(apiUrl('v1/posts')); // "https://api.example.com/v1/posts"
-
+console.log(apiUrl("v1/users")); // "https://api.example.com/v1/users"
+console.log(apiUrl("v1/posts")); // "https://api.example.com/v1/posts"
 ```
 
 ---
 
 ### 2. Generic `curry()` Utility in TypeScript
 
-In real-world utilities (like Lodash/Ramda), `curry` allows calling the wrapped function either one argument at a time *or* in batches until `fn.length` (the function's declared arity) is satisfied.
+In real-world utilities (like Lodash/Ramda), `curry` allows calling the wrapped function either one argument at a time _or_ in batches until `fn.length` (the function's declared arity) is satisfied.
 
 ```typescript
-type Curried<Args extends unknown[], Return> = Args extends [infer First, ...infer Rest]
+type Curried<Args extends unknown[], Return> = Args extends [
+  infer First,
+  ...infer Rest,
+]
   ? (arg: First) => Curried<Rest, Return>
   : Return;
 
 function curry<Args extends unknown[], Return>(
-  fn: (...args: Args) => Return
+  fn: (...args: Args) => Return,
 ): Curried<Args, Return> {
   return function curried(...args: unknown[]): unknown {
     if (args.length >= fn.length) {
@@ -289,15 +291,14 @@ const calculateTotal = (taxRate: number, discount: number, price: number) =>
 
 const curriedTotal = curry(calculateTotal);
 
-const withGst = curriedTotal(0.18);          // (discount: number) => (price: number) => number
-const withGstAndPromo = withGst(0.10);       // (price: number) => number
+const withGst = curriedTotal(0.18); // (discount: number) => (price: number) => number
+const withGstAndPromo = withGst(0.1); // (price: number) => number
 
-console.log(withGstAndPromo(1000));          // 1062
-console.log(curriedTotal(0.18)(0.10)(1000)); // 1062
-
+console.log(withGstAndPromo(1000)); // 1062
+console.log(curriedTotal(0.18)(0.1)(1000)); // 1062
 ```
 
-*(Note: Because `fn.length` only counts parameters before the first default parameter or `...rest` parameter, generic `curry()` works best on functions with fixed positional parameters.)*
+_(Note: Because `fn.length` only counts parameters before the first default parameter or `...rest` parameter, generic `curry()` works best on functions with fixed positional parameters.)_
 
 ---
 
@@ -307,7 +308,7 @@ console.log(curriedTotal(0.18)(0.10)(1000)); // 1062
 
 Instead of creating inline arrow functions inside `.map()` loops—or writing separate handlers per field—currying binds the field key cleanly:
 
-```tsx
+```js
 function RegistrationForm() {
   const [form, setForm] = useState({ name: '', email: '' });
 
@@ -333,16 +334,15 @@ Currying lets you configure policies (roles, rate limits, schemas) at route defi
 
 ```typescript
 const requireRole =
-  (allowedRole: 'admin' | 'editor') =>
+  (allowedRole: "admin" | "editor") =>
   (req: Request, res: Response, next: NextFunction) => {
     if (req.user?.role !== allowedRole) {
-      return res.status(403).json({ error: 'Forbidden' });
+      return res.status(403).json({ error: "Forbidden" });
     }
     next();
   };
 
-app.delete('/api/users/:id', requireRole('admin'), deleteUserController);
-
+app.delete("/api/users/:id", requireRole("admin"), deleteUserController);
 ```
 
 #### C. Point-Free Array Pipelines
@@ -350,7 +350,8 @@ app.delete('/api/users/:id', requireRole('admin'), deleteUserController);
 Unary functions slot directly into `.map()`, `.filter()`, and `pipe()` without wrapper callbacks:
 
 ```typescript
-const hasMinAmount = (min: number) => (order: { amount: number }) => order.amount >= min;
+const hasMinAmount = (min: number) => (order: { amount: number }) =>
+  order.amount >= min;
 const multiplyBy = (factor: number) => (n: number) => n * factor;
 
 const orders = [{ amount: 50 }, { amount: 250 }, { amount: 400 }];
@@ -359,7 +360,6 @@ const scaled = orders
   .filter(hasMinAmount(100))
   .map((o) => o.amount)
   .map(multiplyBy(1.18)); // [295, 472]
-
 ```
 
 ---
@@ -387,8 +387,7 @@ function sum(a: number) {
 }
 
 console.log(sum(1)(2)(3)(4)()); // 10
-console.log(+sum(1)(2)(3)(4));  // 10
-
+console.log(+sum(1)(2)(3)(4)); // 10
 ```
 
 Implementing `curry()` with **placeholder support** (`curry._`) requires two coordinated layers:
@@ -402,7 +401,7 @@ Implementing `curry()` with **placeholder support** (`curry._`) requires two coo
 
 ```typescript
 // Unique symbol guarantees no user argument can ever collide with the placeholder
-const PLACEHOLDER = Symbol('curry.placeholder');
+const PLACEHOLDER = Symbol("curry.placeholder");
 type Placeholder = typeof PLACEHOLDER;
 
 /**
@@ -411,13 +410,13 @@ type Placeholder = typeof PLACEHOLDER;
  */
 type RemainingArgs<
   Expected extends unknown[],
-  Applied extends unknown[]
+  Applied extends unknown[],
 > = Expected extends [infer EFirst, ...infer ERest]
   ? Applied extends [infer AFirst, ...infer ARest]
     ? AFirst extends Placeholder
       ? [EFirst, ...RemainingArgs<ERest, ARest>] // Slot skipped: keep EFirst in remaining args
-      : RemainingArgs<ERest, ARest>              // Slot filled: drop EFirst
-    : Expected                                   // No more applied args: return rest of Expected
+      : RemainingArgs<ERest, ARest> // Slot filled: drop EFirst
+    : Expected // No more applied args: return rest of Expected
   : [];
 
 /**
@@ -426,11 +425,9 @@ type RemainingArgs<
  */
 type ValidCallArgs<Expected extends unknown[]> = Expected extends [
   infer First,
-  ...infer Rest
+  ...infer Rest,
 ]
-  ?
-      | [First | Placeholder]
-      | [First | Placeholder, ...ValidCallArgs<Rest>]
+  ? [First | Placeholder] | [First | Placeholder, ...ValidCallArgs<Rest>]
   : [];
 
 /**
@@ -438,7 +435,7 @@ type ValidCallArgs<Expected extends unknown[]> = Expected extends [
  * Resolves to `Return` once `RemainingArgs` becomes empty (`[]`).
  */
 type CurriedWithPlaceholders<Expected extends unknown[], Return> = <
-  Applied extends ValidCallArgs<Expected>
+  Applied extends ValidCallArgs<Expected>,
 >(
   ...args: Applied
 ) => RemainingArgs<Expected, Applied> extends []
@@ -470,12 +467,14 @@ function mergeArgs(prevArgs: unknown[], nextArgs: unknown[]): unknown[] {
 }
 
 export function curry<Args extends unknown[], Return>(
-  fn: (...args: Args) => Return
+  fn: (...args: Args) => Return,
 ): CurriedWithPlaceholders<Args, Return> & { _: Placeholder } {
   function curried(...applied: unknown[]): unknown {
     // Check if we have enough total arguments AND none of the required slots are still placeholders
     const hasEnoughArgs = applied.length >= fn.length;
-    const hasNoPlaceholders = !applied.slice(0, fn.length).includes(PLACEHOLDER);
+    const hasNoPlaceholders = !applied
+      .slice(0, fn.length)
+      .includes(PLACEHOLDER);
 
     if (hasEnoughArgs && hasNoPlaceholders) {
       return fn(...(applied as Args));
@@ -494,7 +493,6 @@ export function curry<Args extends unknown[], Return>(
 }
 
 export const _ = PLACEHOLDER;
-
 ```
 
 ---
@@ -504,14 +502,17 @@ export const _ = PLACEHOLDER;
 Notice how TypeScript narrows the remaining parameter types accurately regardless of which positions were skipped:
 
 ```typescript
-const formatLog = (level: 'INFO' | 'WARN' | 'ERROR', timestamp: number, message: string): string =>
-  `[${level}] (${timestamp}) ${message}`;
+const formatLog = (
+  level: "INFO" | "WARN" | "ERROR",
+  timestamp: number,
+  message: string,
+): string => `[${level}] (${timestamp}) ${message}`;
 
 const curriedLog = curry(formatLog);
 const { _ } = curriedLog;
 
 // 1. Skip `level` (pos 0) and `timestamp` (pos 1), supply `message` (pos 2) first:
-const logDiskFull = curriedLog(_, _, 'Disk capacity at 95%');
+const logDiskFull = curriedLog(_, _, "Disk capacity at 95%");
 // Type of `logDiskFull`:
 // <Applied extends ValidCallArgs<[level: 'INFO' | 'WARN' | 'ERROR', timestamp: number]>>(...)
 
@@ -521,9 +522,8 @@ const logDiskFullAtTime = logDiskFull(_, 1731740000);
 // <Applied extends ValidCallArgs<[level: 'INFO' | 'WARN' | 'ERROR']>>(...)
 
 // 3. Fill the final remaining slot (`level`):
-const result = logDiskFullAtTime('ERROR');
+const result = logDiskFullAtTime("ERROR");
 // result: "[ERROR] (1731740000) Disk capacity at 95%"
-
 ```
 
 ---

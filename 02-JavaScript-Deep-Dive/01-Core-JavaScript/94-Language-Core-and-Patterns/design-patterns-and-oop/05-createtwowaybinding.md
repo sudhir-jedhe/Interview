@@ -16,75 +16,79 @@ In vanilla JavaScript, native two-way binding requires intercepting state mutati
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<body>
-  <div>
-    <!-- Data-bind targets the state property name -->
-    <input type="text" data-bind="username" placeholder="Enter username" />
-    <p>Current State: <span data-binding-preview="username"></span></p>
+  <body>
+    <div>
+      <!-- Data-bind targets the state property name -->
+      <input type="text" data-bind="username" placeholder="Enter username" />
+      <p>Current State: <span data-binding-preview="username"></span></p>
 
-    <input type="checkbox" data-bind="subscribe" />
-    <label>Subscribe to newsletter</label>
-  </div>
+      <input type="checkbox" data-bind="subscribe" />
+      <label>Subscribe to newsletter</label>
+    </div>
 
-  <script>
-    function createTwoWayBinding(initialState) {
-      const state = new Proxy(initialState, {
-        set(target, prop, value) {
-          target[prop] = value;
-          // Sync Model -> View
-          updateDOMBindings(prop, value);
-          return true;
+    <script>
+      function createTwoWayBinding(initialState) {
+        const state = new Proxy(initialState, {
+          set(target, prop, value) {
+            target[prop] = value;
+            // Sync Model -> View
+            updateDOMBindings(prop, value);
+            return true;
+          },
+        });
+
+        function updateDOMBindings(prop, value) {
+          // Update input elements
+          document
+            .querySelectorAll(`[data-bind="${String(prop)}"]`)
+            .forEach((el) => {
+              if (el.type === "checkbox" || el.type === "radio") {
+                if (el.checked !== value) el.checked = Boolean(value);
+              } else {
+                if (el.value !== value) el.value = value ?? "";
+              }
+            });
+
+          // Update read-only textual outputs
+          document
+            .querySelectorAll(`[data-binding-preview="${String(prop)}"]`)
+            .forEach((el) => {
+              el.textContent = value ?? "";
+            });
         }
-      });
 
-      function updateDOMBindings(prop, value) {
-        // Update input elements
-        document.querySelectorAll(`[data-bind="${String(prop)}"]`).forEach((el) => {
-          if (el.type === 'checkbox' || el.type === 'radio') {
-            if (el.checked !== value) el.checked = Boolean(value);
-          } else {
-            if (el.value !== value) el.value = value ?? '';
-          }
+        // Sync View -> Model via delegated DOM event listener
+        document.addEventListener("input", (e) => {
+          const target = e.target;
+          if (!target || !target.hasAttribute("data-bind")) return;
+
+          const propKey = target.getAttribute("data-bind");
+          const nextValue =
+            target.type === "checkbox" ? target.checked : target.value;
+
+          // Mutating the proxy triggers the internal `set` trap
+          state[propKey] = nextValue;
         });
 
-        // Update read-only textual outputs
-        document.querySelectorAll(`[data-binding-preview="${String(prop)}"]`).forEach((el) => {
-          el.textContent = value ?? '';
+        // Initial DOM hydration from seed state
+        Object.keys(initialState).forEach((key) => {
+          updateDOMBindings(key, initialState[key]);
         });
+
+        return state;
       }
 
-      // Sync View -> Model via delegated DOM event listener
-      document.addEventListener('input', (e) => {
-        const target = e.target;
-        if (!target || !target.hasAttribute('data-bind')) return;
-
-        const propKey = target.getAttribute('data-bind');
-        const nextValue = target.type === 'checkbox' ? target.checked : target.value;
-
-        // Mutating the proxy triggers the internal `set` trap
-        state[propKey] = nextValue;
+      // Usage:
+      const formState = createTwoWayBinding({
+        username: "sudhir_dev",
+        subscribe: true,
       });
 
-      // Initial DOM hydration from seed state
-      Object.keys(initialState).forEach((key) => {
-        updateDOMBindings(key, initialState[key]);
-      });
-
-      return state;
-    }
-
-    // Usage:
-    const formState = createTwoWayBinding({
-      username: 'sudhir_dev',
-      subscribe: true,
-    });
-
-    // Programmatic mutation updates the DOM automatically:
-    // setTimeout(() => { formState.username = 'new_username'; }, 2000);
-  </script>
-</body>
+      // Programmatic mutation updates the DOM automatically:
+      // setTimeout(() => { formState.username = 'new_username'; }, 2000);
+    </script>
+  </body>
 </html>
-
 ```
 
 ---
@@ -93,14 +97,14 @@ In vanilla JavaScript, native two-way binding requires intercepting state mutati
 
 React enforces a one-way data flow model ($Model \rightarrow View$), but achieves declarative two-way synchronization using **Controlled Components**:
 
-* `value` (or `checked`) binds Model $\rightarrow$ View.
-* `onChange` binds View $\rightarrow$ Model.
+- `value` (or `checked`) binds Model $\rightarrow$ View.
+- `onChange` binds View $\rightarrow$ Model.
 
 #### Reusable Multi-Input Form Synchronization Hook
 
 To avoid writing repetitive `onChange` handlers for every field, abstract the two-way binding logic into a generic controller hook:
 
-```tsx
+```js
 import React, { useState, ChangeEvent } from 'react';
 
 export function useFormBinding<T extends Record<string, any>>(initialValues: T) {
@@ -138,7 +142,7 @@ export function useFormBinding<T extends Record<string, any>>(initialValues: T) 
 
 #### Component Implementation
 
-```tsx
+```js
 interface ProfileFormState {
   fullName: string;
   email: string;

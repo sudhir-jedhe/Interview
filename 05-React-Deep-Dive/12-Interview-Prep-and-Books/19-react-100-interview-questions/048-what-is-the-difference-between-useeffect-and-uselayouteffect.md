@@ -1,8 +1,8 @@
 ### Question 48: What is the difference between `useEffect` and `useLayoutEffect`?
 
-* **Category:** Comparison | **Level:** Intermediate
-* **Direct Answer:** `useEffect` runs asynchronously **after** the browser paints the screen, whereas `useLayoutEffect` runs synchronously after DOM mutations **before** the browser paints—allowing DOM measurements and visual adjustments without flicker.
-* **Detailed Comparison:**
+- **Category:** Comparison | **Level:** Intermediate
+- **Direct Answer:** `useEffect` runs asynchronously **after** the browser paints the screen, whereas `useLayoutEffect` runs synchronously after DOM mutations **before** the browser paints—allowing DOM measurements and visual adjustments without flicker.
+- **Detailed Comparison:**
 
 | Concern              | `useEffect`                       | `useLayoutEffect`                                                              |
 | -------------------- | --------------------------------- | ------------------------------------------------------------------------------ |
@@ -11,9 +11,9 @@
 | **Primary Use Case** | Data sync, subscriptions, timers  | Measuring DOM geometry (`getBoundingClientRect`) to position tooltips/popovers |
 | **Default Choice?**  | Yes (99% of cases)                | Only when preventing visual layout flicker                                     |
 
-* **Example:**
+- **Example:**
 
-```jsx
+```js
 function Tooltip({ targetRef }) {
   const tipRef = useRef(null);
 
@@ -24,10 +24,8 @@ function Tooltip({ targetRef }) {
 
   return <div ref={tipRef}>Tooltip</div>;
 }
-
 ```
 
-* **Performance Caution:** Never use `useLayoutEffect` by default—it blocks browser painting and triggers warnings during SSR.
+- **Performance Caution:** Never use `useLayoutEffect` by default—it blocks browser painting and triggers warnings during SSR.
 
 ---
-

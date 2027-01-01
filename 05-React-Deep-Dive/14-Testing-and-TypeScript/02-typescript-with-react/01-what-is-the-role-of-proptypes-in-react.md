@@ -14,7 +14,7 @@
 
 In modern React, `PropTypes` is imported from the separate `prop-types` package:
 
-```jsx
+```js
 import PropTypes from "prop-types";
 
 function UserProfile({ username, age, isActive }) {

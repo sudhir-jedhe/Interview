@@ -1,6 +1,6 @@
 # Is `error` Ever Set Here?
 
-```jsx
+```js
 useEffect(() => {
   const controller = new AbortController();
   fetch("/api/data", { signal: controller.signal })

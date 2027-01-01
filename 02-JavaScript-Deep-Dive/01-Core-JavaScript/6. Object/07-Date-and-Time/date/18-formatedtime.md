@@ -97,7 +97,7 @@ export default FormattedTime;
 
 For the following input:
 
-```jsx
+```js
 <FormattedTime time={new Date("Sun Nov 20 2022 14:20:59")} />
 ```
 
@@ -109,7 +109,7 @@ Assuming today's date is `2024-01-06`, the output will be:
 
 ### Additional Examples
 
-```jsx
+```js
 <FormattedTime time={new Date("2024-01-06 13:00:00")} />
 // Output: 1 hour ago
 

@@ -1,7 +1,7 @@
 Implementing a global error boundary policy that unifiedly catches both **synchronous render exceptions** and **asynchronous Action rejections** requires bridging two different error propagation models in React 19:
 
 1. **Synchronous Render Exceptions:** Naturally caught by standard React `Component` Error Boundaries (`componentDidCatch` / `getDerivedStateFromError`).
-2. **Asynchronous Action Rejections:** Async errors inside event handlers or transitions do *not* automatically bubble up to class Error Boundaries by default unless they are explicitly thrown into the render lifecycle or managed via transitions.
+2. **Asynchronous Action Rejections:** Async errors inside event handlers or transitions do _not_ automatically bubble up to class Error Boundaries by default unless they are explicitly thrown into the render lifecycle or managed via transitions.
 
 To build a robust global error handling policy, you need a **Hybrid Error Boundary & Action Interceptor System**.
 
@@ -37,7 +37,7 @@ To build a robust global error handling policy, you need a **Hybrid Error Bounda
 
 Create a top-level Class Error Boundary that catches both synchronous render crashes and re-thrown asynchronous errors.
 
-```tsx
+```js
 import React, { Component, ReactNode, ErrorInfo } from 'react';
 
 interface Props {
@@ -99,7 +99,7 @@ In React 19, asynchronous errors inside `useTransition` or `startTransition` can
 
 This bridges the gap between async promises and sync React error boundaries.
 
-```tsx
+```js
 import { useState, useCallback } from 'react';
 
 /**
@@ -125,14 +125,14 @@ export function useThrowAsyncError() {
 
 Combine `useTransition` or `useActionState` with the async error forwarder. This allows you to differentiate between **recoverable field validation errors** (handled locally) and **unhandled runtime exceptions** (bubbled to the global boundary).
 
-```tsx
+```js
 import React, { useTransition } from 'react';
 import { useThrowAsyncError } from './useThrowAsyncError';
 
 interface GlobalActionOptions {
   onSuccess?: () => void;
   // If true, fatal errors bubble to GlobalErrorBoundary; if false, handled inline
-  fatal?: boolean; 
+  fatal?: boolean;
 }
 
 export function useGlobalAction() {
@@ -169,15 +169,15 @@ export function useGlobalAction() {
 
 Here is how the entire pipeline coordinates when handling both a synchronous crash and an async network failure:
 
-```tsx
-import React from 'react';
-import { GlobalErrorBoundary } from './GlobalErrorBoundary';
-import { useGlobalAction } from './useGlobalAction';
+```js
+import React from "react";
+import { GlobalErrorBoundary } from "./GlobalErrorBoundary";
+import { useGlobalAction } from "./useGlobalAction";
 
 // 1. Component with a Synchronous Render Exception
 function SyncCrashingComponent() {
   // Throws during render
-  throw new Error('💥 Synchronous DOM Render Exception!');
+  throw new Error("💥 Synchronous DOM Render Exception!");
 }
 
 // 2. Component with an Asynchronous Action Rejection
@@ -188,17 +188,21 @@ function AsyncActionComponent() {
     executeAction(async () => {
       // Simulate network request
       await new Promise((res) => setTimeout(res, 1000));
-      
+
       // Simulate uncaught server rejection
-      throw new Error('🔥 Fatal Async Action Failure (500 Internal Server Error)');
+      throw new Error(
+        "🔥 Fatal Async Action Failure (500 Internal Server Error)",
+      );
     });
   };
 
   return (
-    <div style={{ border: '1px solid #ccc', padding: '16px', marginTop: '16px' }}>
+    <div
+      style={{ border: "1px solid #ccc", padding: "16px", marginTop: "16px" }}
+    >
       <h3>Async Action Tester</h3>
       <button onClick={handleAsyncSubmit} disabled={isPending}>
-        {isPending ? 'Executing Action...' : 'Trigger Fatal Async Error'}
+        {isPending ? "Executing Action..." : "Trigger Fatal Async Error"}
       </button>
     </div>
   );
@@ -209,16 +213,16 @@ export function App() {
   return (
     <GlobalErrorBoundary
       fallback={(error, reset) => (
-        <div style={{ padding: '20px', background: '#fee2e2' }}>
+        <div style={{ padding: "20px", background: "#fee2e2" }}>
           <h1>Global System Fallback</h1>
           <p>{error.message}</p>
           <button onClick={reset}>Reset App</button>
         </div>
       )}
     >
-      <main style={{ padding: '20px' }}>
+      <main style={{ padding: "20px" }}>
         <h2>Global Error Boundary Policy Demo</h2>
-        
+
         {/* Handles Async Action Rejections */}
         <AsyncActionComponent />
 
@@ -229,7 +233,6 @@ export function App() {
     </GlobalErrorBoundary>
   );
 }
-
 ```
 
 ---

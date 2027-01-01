@@ -1,6 +1,6 @@
 # Output: How Many Times Does the Effect Log?
 
-```tsx
+```js
 // app/onboarding/template.tsx
 'use client'
 import { useEffect } from 'react'

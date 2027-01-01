@@ -4,7 +4,7 @@ The most direct way to measure a specific function's execution time is using `pe
 
 ### Example: Benchmarking a Calculation
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 
 // Simulated heavy calculation (e.g., sorting/filtering 50,000 items)
@@ -70,4 +70,3 @@ export function FilterList({ items }: { items: string[] }) {
 3. If `expensiveFilter took 12.40 ms`, **use `useMemo**`. Re-running a 12ms operation on every render will cause noticeable UI stuttering (12ms eats up almost the entire 16.6ms frame budget for 60fps rendering).
 
 ---
-

@@ -6,7 +6,7 @@ Here is a clean, structured technical summary breaking down the practice of usin
 
 Using named function declarations inside `useEffect` replaces anonymous arrow functions with explicit intent, improving code readability, devtool trace clarity, and adherence to the **Single Responsibility Principle**.
 
-```jsx
+```js
 // ❌ Anonymous arrow function (Intent hidden, anonymous stack trace)
 useEffect(() => {
   const socket = connectSocket(userId);
@@ -14,11 +14,13 @@ useEffect(() => {
 }, [userId]);
 
 // ✅ Named function declaration (Explicit intent, named stack trace)
-useEffect(function syncUserWebSocketConnection() {
-  const socket = connectSocket(userId);
-  return () => socket.disconnect();
-}, [userId]);
-
+useEffect(
+  function syncUserWebSocketConnection() {
+    const socket = connectSocket(userId);
+    return () => socket.disconnect();
+  },
+  [userId],
+);
 ```
 
 ---
@@ -29,33 +31,35 @@ useEffect(function syncUserWebSocketConnection() {
 
 When an error occurs inside an anonymous effect function or its cleanup callback, browser console stack traces and error boundaries output `at (anonymous)`.
 
-* **With Named Functions:** Stack traces explicitly state `at syncUserWebSocketConnection`, pinpointing the exact failure point instantly.
-* **DevTools Profiler:** React Profiler flame charts and timeline views display the explicit function name instead of generic `Effect` nodes.
+- **With Named Functions:** Stack traces explicitly state `at syncUserWebSocketConnection`, pinpointing the exact failure point instantly.
+- **DevTools Profiler:** React Profiler flame charts and timeline views display the explicit function name instead of generic `Effect` nodes.
 
 ### B. Enforcing Single Responsibility (The "And" Smell Test)
 
 A common React anti-pattern is combining multiple unrelated side effects into a single `useEffect` block.
 
-* If naming an effect forces you to use the word **"and"** (e.g., `function syncAnalyticsAndBindScrollListener()`), the effect is doing too much.
-* **The Rule:** Split multi-concern effects into discrete, independently dependency-tracked effects.
+- If naming an effect forces you to use the word **"and"** (e.g., `function syncAnalyticsAndBindScrollListener()`), the effect is doing too much.
+- **The Rule:** Split multi-concern effects into discrete, independently dependency-tracked effects.
 
-```jsx
+```js
 // ❌ Mixed Concerns: Resizing and Theme Sync in one effect
 useEffect(() => {
-  window.addEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
   document.body.className = userTheme;
 }, [userTheme]);
 
 // ✅ Separated Concerns: Two distinct named effects
 useEffect(function trackWindowDimensions() {
-  window.addEventListener('resize', handleResize);
-  return () => window.removeEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
+  return () => window.removeEventListener("resize", handleResize);
 }, []);
 
-useEffect(function applyThemeToDocumentBody() {
-  document.body.className = userTheme;
-}, [userTheme]);
-
+useEffect(
+  function applyThemeToDocumentBody() {
+    document.body.className = userTheme;
+  },
+  [userTheme],
+);
 ```
 
 ---
@@ -68,14 +72,17 @@ If the clearest name you can give an effect sounds like internal state shuffling
 
 ### Example: Eliminating State-Syncing Effects
 
-```jsx
+```js
 // ❌ Bad: Unnecessary effect for derived state (Triggers an extra re-render pass)
 function ShoppingCart({ items }) {
   const [total, setTotal] = useState(0);
 
-  useEffect(function calculateCartTotal() {
-    setTotal(items.reduce((sum, item) => sum + item.price, 0));
-  }, [items]);
+  useEffect(
+    function calculateCartTotal() {
+      setTotal(items.reduce((sum, item) => sum + item.price, 0));
+    },
+    [items],
+  );
 }
 
 // ✅ Good: Calculate derived state directly during Render Phase (Zero effects needed)
@@ -83,7 +90,6 @@ function ShoppingCart({ items }) {
   const total = items.reduce((sum, item) => sum + item.price, 0);
   // ...
 }
-
 ```
 
 ---

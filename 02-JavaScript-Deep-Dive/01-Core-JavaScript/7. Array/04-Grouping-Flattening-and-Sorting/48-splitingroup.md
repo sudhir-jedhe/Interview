@@ -1,38 +1,45 @@
 ```js
 function splitArrayIntoGroups(array, groupSize) {
-    if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
-        throw new Error('Invalid input. Please provide a valid array and a positive integer group size.');
-    }
-  
-    const result = [];
-    for (let i = 0; i < array.length; i += groupSize) {
-        result.push(array.slice(i, i + groupSize));
-    }
-  
-    return result;
+  if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
+    throw new Error(
+      "Invalid input. Please provide a valid array and a positive integer group size.",
+    );
   }
-  
-  // Example usage:
-  
-  const originalArray = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-  const groupSize = 3;
-  
-  const groupedArrays = splitArrayIntoGroups(originalArray, groupSize);
-  
-  console.log(groupedArrays);
-  // Output: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 
-  ```
+  const result = [];
+  for (let i = 0; i < array.length; i += groupSize) {
+    result.push(array.slice(i, i + groupSize));
+  }
 
-  The code you've written splits an array into groups of a specified size, which is a common problem when you need to process large datasets in smaller chunks. Here's a detailed breakdown of how your function `splitArrayIntoGroups` works:
+  return result;
+}
+
+// Example usage:
+
+const originalArray = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const groupSize = 3;
+
+const groupedArrays = splitArrayIntoGroups(originalArray, groupSize);
+
+console.log(groupedArrays);
+// Output: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+```
+
+The code you've written splits an array into groups of a specified size, which is a common problem when you need to process large datasets in smaller chunks. Here's a detailed breakdown of how your function `splitArrayIntoGroups` works:
 
 ### **Explanation of the Code**
 
 1. **Input Validation**:
 
    ```javascript
-   if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
-       throw new Error('Invalid input. Please provide a valid array and a positive integer group size.');
+   if (
+     !Array.isArray(array) ||
+     !Number.isInteger(groupSize) ||
+     groupSize <= 0
+   ) {
+     throw new Error(
+       "Invalid input. Please provide a valid array and a positive integer group size.",
+     );
    }
    ```
 
@@ -50,7 +57,7 @@ function splitArrayIntoGroups(array, groupSize) {
 
    ```javascript
    for (let i = 0; i < array.length; i += groupSize) {
-       result.push(array.slice(i, i + groupSize));
+     result.push(array.slice(i, i + groupSize));
    }
    ```
 
@@ -79,7 +86,11 @@ console.log(groupedArrays);
 **Output**:
 
 ```javascript
-[[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+[
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9],
+];
 ```
 
 ### **Edge Cases and Considerations**
@@ -137,21 +148,17 @@ Your original implementation is already a good solution.
 
 ```javascript
 function splitArrayIntoGroups(array, groupSize) {
-    if (
-        !Array.isArray(array) ||
-        !Number.isInteger(groupSize) ||
-        groupSize <= 0
-    ) {
-        throw new Error("Invalid input");
-    }
+  if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
+    throw new Error("Invalid input");
+  }
 
-    const result = [];
+  const result = [];
 
-    for (let i = 0; i < array.length; i += groupSize) {
-        result.push(array.slice(i, i + groupSize));
-    }
+  for (let i = 0; i < array.length; i += groupSize) {
+    result.push(array.slice(i, i + groupSize));
+  }
 
-    return result;
+  return result;
 }
 
 const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -172,19 +179,19 @@ console.log(splitArrayIntoGroups(numbers, 3));
 
 ```javascript
 function splitArrayIntoGroups(array, groupSize) {
-    if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
-        throw new Error("Invalid input");
-    }
+  if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
+    throw new Error("Invalid input");
+  }
 
-    const result = [];
-    let index = 0;
+  const result = [];
+  let index = 0;
 
-    while (index < array.length) {
-        result.push(array.slice(index, index + groupSize));
-        index += groupSize;
-    }
+  while (index < array.length) {
+    result.push(array.slice(index, index + groupSize));
+    index += groupSize;
+  }
 
-    return result;
+  return result;
 }
 
 console.log(splitArrayIntoGroups([1, 2, 3, 4, 5, 6, 7], 3));
@@ -198,21 +205,21 @@ console.log(splitArrayIntoGroups([1, 2, 3, 4, 5, 6, 7], 3));
 
 ```javascript
 function splitArrayIntoGroups(array, groupSize) {
-    if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
-        throw new Error("Invalid input");
+  if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
+    throw new Error("Invalid input");
+  }
+
+  return array.reduce((result, current, index) => {
+    const groupIndex = Math.floor(index / groupSize);
+
+    if (!result[groupIndex]) {
+      result[groupIndex] = [];
     }
 
-    return array.reduce((result, current, index) => {
-        const groupIndex = Math.floor(index / groupSize);
+    result[groupIndex].push(current);
 
-        if (!result[groupIndex]) {
-            result[groupIndex] = [];
-        }
-
-        result[groupIndex].push(current);
-
-        return result;
-    }, []);
+    return result;
+  }, []);
 }
 
 console.log(splitArrayIntoGroups([1, 2, 3, 4, 5, 6, 7], 3));
@@ -240,16 +247,16 @@ This is useful for understanding how array grouping works with `reduce()`.
 
 ```javascript
 function splitArrayIntoGroups(array, groupSize) {
-    if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
-        throw new Error("Invalid input");
-    }
+  if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
+    throw new Error("Invalid input");
+  }
 
-    const groupCount = Math.ceil(array.length / groupSize);
+  const groupCount = Math.ceil(array.length / groupSize);
 
-    return Array.from({ length: groupCount }, (_, index) => {
-        const start = index * groupSize;
-        return array.slice(start, start + groupSize);
-    });
+  return Array.from({ length: groupCount }, (_, index) => {
+    const start = index * groupSize;
+    return array.slice(start, start + groupSize);
+  });
 }
 
 console.log(splitArrayIntoGroups([1, 2, 3, 4, 5, 6, 7], 3));
@@ -269,13 +276,13 @@ A generator returns one group at a time instead of creating all groups immediate
 
 ```javascript
 function* splitArrayIntoGroups(array, groupSize) {
-    if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
-        throw new Error("Invalid input");
-    }
+  if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
+    throw new Error("Invalid input");
+  }
 
-    for (let i = 0; i < array.length; i += groupSize) {
-        yield array.slice(i, i + groupSize);
-    }
+  for (let i = 0; i < array.length; i += groupSize) {
+    yield array.slice(i, i + groupSize);
+  }
 }
 
 const numbers = [1, 2, 3, 4, 5, 6, 7];
@@ -291,7 +298,7 @@ You can also iterate through it:
 
 ```javascript
 for (const group of splitArrayIntoGroups(numbers, 3)) {
-    console.log(group);
+  console.log(group);
 }
 ```
 
@@ -303,18 +310,18 @@ Note that this generator still receives an existing array. For genuinely large o
 
 ```javascript
 function splitArrayIntoGroups(array, groupSize) {
-    if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
-        throw new Error("Invalid input");
-    }
+  if (!Array.isArray(array) || !Number.isInteger(groupSize) || groupSize <= 0) {
+    throw new Error("Invalid input");
+  }
 
-    const copy = [...array];
-    const result = [];
+  const copy = [...array];
+  const result = [];
 
-    while (copy.length > 0) {
-        result.push(copy.splice(0, groupSize));
-    }
+  while (copy.length > 0) {
+    result.push(copy.splice(0, groupSize));
+  }
 
-    return result;
+  return result;
 }
 
 console.log(splitArrayIntoGroups([1, 2, 3, 4, 5, 6, 7], 3));
@@ -384,11 +391,7 @@ i = 6
 > **Final Output:**
 
 ```javascript
-[
-  [10, 20, 30],
-  [40, 50, 60],
-  [70]
-]
+[[10, 20, 30], [40, 50, 60], [70]];
 ```
 
 ## **8. Complexity analysis**
@@ -430,29 +433,27 @@ Additional considerations:
 - `slice()` creates shallow copies. Nested objects inside the groups still refer to the same objects as the original array.
 - Sparse arrays can contain empty slots. `slice()` preserves those holes, while `reduce()` skips holes during iteration.
 - If you need to split a typed array, use a typed-array-specific implementation.
-- Your function creates groups of *at most* the requested size, not necessarily exactly that size.
+- Your function creates groups of _at most_ the requested size, not necessarily exactly that size.
 
 ## **10. Real-world React scenario: Display products in rows**
 
 Suppose an API returns 12 products, and the UI should display 4 products per row.
 
-```jsx
+```js
 function ProductGrid({ products }) {
-    const rows = splitArrayIntoGroups(products, 4);
+  const rows = splitArrayIntoGroups(products, 4);
 
-    return (
-        <div>
-            {rows.map((row, rowIndex) => (
-                <div className="product-row" key={rowIndex}>
-                    {row.map(product => (
-                        <div key={product.id}>
-                            {product.name}
-                        </div>
-                    ))}
-                </div>
-            ))}
+  return (
+    <div>
+      {rows.map((row, rowIndex) => (
+        <div className="product-row" key={rowIndex}>
+          {row.map((product) => (
+            <div key={product.id}>{product.name}</div>
+          ))}
         </div>
-    );
+      ))}
+    </div>
+  );
 }
 ```
 
@@ -460,11 +461,11 @@ Another practical example is batch API processing:
 
 ```javascript
 async function processInBatches(items, batchSize) {
-    const batches = splitArrayIntoGroups(items, batchSize);
+  const batches = splitArrayIntoGroups(items, batchSize);
 
-    for (const batch of batches) {
-        await sendBatchToAPI(batch);
-    }
+  for (const batch of batches) {
+    await sendBatchToAPI(batch);
+  }
 }
 ```
 

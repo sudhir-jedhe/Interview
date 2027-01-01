@@ -1,6 +1,6 @@
 # Why does the hero image on this page have a 2.8s LCP despite being a small, optimized file?
 
-```tsx
+```js
 'use client';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -27,13 +27,13 @@ export default function LandingPage() {
 
 The image itself, once it loads, is small and served through `next/image`'s optimizer with `priority` set correctly. Lighthouse still reports a poor LCP score for this page.
 
-**Answer:** `priority` and `next/image`'s optimization only help *once the browser knows the image URL and starts fetching it* — but here, the image URL isn't known until an entire client-side round trip completes: the browser has to download and parse the page's JS, hydrate the component, run the `useEffect`, wait for `fetch('/api/hero-content')` to resolve, and only then does `hero.imageUrl` exist for `<Image>` to even start requesting. The LCP element in this case is effectively gated behind a full client-render-then-fetch waterfall, and no amount of image-level optimization fixes a bottleneck that happens entirely *before* the image request is even issued.
+**Answer:** `priority` and `next/image`'s optimization only help _once the browser knows the image URL and starts fetching it_ — but here, the image URL isn't known until an entire client-side round trip completes: the browser has to download and parse the page's JS, hydrate the component, run the `useEffect`, wait for `fetch('/api/hero-content')` to resolve, and only then does `hero.imageUrl` exist for `<Image>` to even start requesting. The LCP element in this case is effectively gated behind a full client-render-then-fetch waterfall, and no amount of image-level optimization fixes a bottleneck that happens entirely _before_ the image request is even issued.
 
 **Why:** This is the same anti-pattern covered in topic 12 (Client Component fetching data in `useEffect` instead of a Server Component fetch) but viewed through the LCP lens specifically. The fix is to fetch `hero-content` server-side, in a Server Component, so the hero image's URL (and the resulting `<img>` tag) is present in the initial HTML the server sends — the browser can then discover and start fetching the actual image bytes immediately on document parse, in parallel with (not sequentially after) JS hydration:
 
-```tsx
+```js
 // app/page.tsx (Server Component)
-import Image from 'next/image';
+import Image from "next/image";
 
 export default async function LandingPage() {
   const hero = await getHeroContent(); // server-side fetch, in the initial HTML

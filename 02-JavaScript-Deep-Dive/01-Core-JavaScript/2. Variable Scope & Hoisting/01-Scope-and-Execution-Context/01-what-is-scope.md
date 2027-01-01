@@ -42,7 +42,7 @@ var name = "Sudhir";
 let age = 30;
 
 console.log(window.name); // "Sudhir"
-console.log(window.age);  // undefined
+console.log(window.age); // undefined
 ```
 
 This example assumes a classic browser script, not an ES module.
@@ -231,7 +231,7 @@ var user = "John";
 let age = 30;
 
 console.log(window.user); // John
-console.log(window.age);  // undefined
+console.log(window.age); // undefined
 ```
 
 In an ES module:
@@ -243,7 +243,7 @@ var user = "John";
 let age = 30;
 
 console.log(globalThis.user); // Not created by this declaration
-console.log(globalThis.age);  // Not created by this declaration
+console.log(globalThis.age); // Not created by this declaration
 ```
 
 **Important:** `globalThis` provides access to the global object across JavaScript environments. Assigning `globalThis.appVersion = "1.0"` explicitly creates a global-object property. A top-level `let` or `const` declaration does not.
@@ -393,14 +393,14 @@ function useCounterLogic() {
     },
     getCount() {
       return count;
-    }
+    },
   };
 }
 
 const counter = useCounterLogic();
 
 console.log(counter.increment()); // 1
-console.log(counter.getCount());  // 1
+console.log(counter.getCount()); // 1
 ```
 
 The `count` variable cannot be accessed directly from outside the returned object.
@@ -409,7 +409,7 @@ The `count` variable cannot be accessed directly from outside the returned objec
 
 This is a common closure-related issue.
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -424,12 +424,8 @@ function Counter() {
   return (
     <>
       <p>{count}</p>
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
-      <button onClick={handleClick}>
-        Log count
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+      <button onClick={handleClick}>Log count</button>
     </>
   );
 }
@@ -441,7 +437,7 @@ If the state changes before the timeout executes, the callback still sees the ca
 
 **Solution when the latest value is required:**
 
-```jsx
+```js
 import { useRef, useState } from "react";
 
 function Counter() {
@@ -486,8 +482,8 @@ Try answering these without running the code first.
 
 var x = 10;\
 function test() {\
-  var x = 20;\
-  console.log(x);\
+ var x = 20;\
+ console.log(x);\
 }\
 test();\
 console.log(x);
@@ -497,7 +493,7 @@ Reveal answer
 **Challenge 2. What is the output?**
 
 for (let i = 0; i < 3; i++) {\
-  setTimeout(() => console.log(i), 0);\
+ setTimeout(() => console.log(i), 0);\
 }
 
 Reveal answer
@@ -505,8 +501,8 @@ Reveal answer
 **Challenge 3. What happens here?**
 
 function test() {\
-  console.log(value);\
-  let value = 10;\
+ console.log(value);\
+ let value = 10;\
 }\
 test();
 
@@ -519,10 +515,10 @@ Hide answer
 **Challenge 4. What is the output?**
 
 function outer() {\
-  let value = 10;\
-  return function inner() {\
-    return value;\
-  };\
+ let value = 10;\
+ return function inner() {\
+ return value;\
+ };\
 }\
 const fn = outer();\
 console.log(fn());

@@ -15,7 +15,7 @@ If you call your API inside a `useEffect` without a dependency array, or if you 
 
 #### ❌ The Problem
 
-```jsx
+```js
 function UserProfile() {
   const [user, setUser] = useState(null);
 
@@ -32,7 +32,7 @@ function UserProfile() {
 
 Add an empty dependency array `[]` if you only want to fetch the API **once when the component mounts**.
 
-```jsx
+```js
 function UserProfile() {
   const [user, setUser] = useState(null);
 
@@ -52,7 +52,7 @@ In JavaScript, objects and arrays are compared by memory reference, not by value
 
 #### ❌ The Problem
 
-```jsx
+```js
 function ProductList({ category }) {
   const [products, setProducts] = useState([]);
 
@@ -69,7 +69,7 @@ function ProductList({ category }) {
 
 Pass primitive values (`string`, `number`) directly into the dependency array, or stabilize the object using `useMemo`:
 
-```jsx
+```js
 // Solution A: Use primitive values in dependencies (Recommended)
 useEffect(() => {
   fetchProducts({ category, limit: 10 }).then(setProducts);
@@ -91,7 +91,7 @@ If your fetch function is defined outside `useEffect` inside the component, it g
 
 #### ❌ The Problem
 
-```jsx
+```js
 function UserList() {
   const [users, setUsers] = useState([]);
 
@@ -112,7 +112,7 @@ function UserList() {
 
 Move the function **inside** `useEffect`, or wrap it with `useCallback`:
 
-```jsx
+```js
 // Solution A: Move function INSIDE useEffect (Best practice)
 useEffect(() => {
   const loadUsers = async () => {
@@ -142,7 +142,7 @@ useEffect(() => {
 
 Instead of manually managing `useEffect`, loading states, and cancellation, use **TanStack Query**. It automatically **caches API responses**, **deduplicates requests**, and prevents unnecessary refetches out of the box.
 
-```jsx
+```js
 import { useQuery } from "@tanstack/react-query";
 
 function UserProfile({ userId }) {
@@ -192,7 +192,7 @@ Here is a quick breakdown of why each rule matters and how to solve it when it h
 
 ### 3. "Are you updating state inside `useEffect` without setting proper dependencies?"
 
-- **The Culprit:** Modifying a state variable inside an effect without specifying dependencies—or adding the state variable *being modified* into its own dependency array—causes a self-triggering loop:
+- **The Culprit:** Modifying a state variable inside an effect without specifying dependencies—or adding the state variable _being modified_ into its own dependency array—causes a self-triggering loop:
   `Effect runs ──► State updates ──► Effect triggers ──► State updates`
 - **The Fix:** Ensure state updater functions (`setState(prev => ...)` or dispatchers) are used when deriving new state from previous state, or extract the state modification logic outside the fetch effect.
 

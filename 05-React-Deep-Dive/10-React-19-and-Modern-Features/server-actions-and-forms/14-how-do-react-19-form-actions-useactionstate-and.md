@@ -17,9 +17,9 @@ By pairing native HTML `<form action={...}>` with **`useActionState`** (to manag
 
 ```
 
-* **Form Action (`<form action={...}>`):** Accepts an async function or action handler directly. React automatically passes the native `FormData` payload to the action and resets uncontrolled inputs upon successful completion.
-* **`useActionState`:** Manages the returned result (success data or validation errors), wraps the async action in a React transition, and provides an `isPending` state for the local component.
-* **`useFormStatus`:** A context-like hook that lets any child component inside a `<form>` read the parent form's current status (`pending`, `data`, `method`, `action`) without prop-drilling.
+- **Form Action (`<form action={...}>`):** Accepts an async function or action handler directly. React automatically passes the native `FormData` payload to the action and resets uncontrolled inputs upon successful completion.
+- **`useActionState`:** Manages the returned result (success data or validation errors), wraps the async action in a React transition, and provides an `isPending` state for the local component.
+- **`useFormStatus`:** A context-like hook that lets any child component inside a `<form>` read the parent form's current status (`pending`, `data`, `method`, `action`) without prop-drilling.
 
 ---
 
@@ -29,9 +29,9 @@ By pairing native HTML `<form action={...}>` with **`useActionState`** (to manag
 
 `useFormStatus` must be called inside a component rendered **as a child** of the `<form>`:
 
-```jsx
+```js
 // SubmitButton.jsx
-import { useFormStatus } from 'react-dom';
+import { useFormStatus } from "react-dom";
 
 export function SubmitButton() {
   // Reads the status of the nearest parent <form>
@@ -40,14 +40,13 @@ export function SubmitButton() {
   return (
     <button type="submit" disabled={pending} className="btn-primary">
       {pending ? (
-        <span>Saving {data?.get('username') || 'entry'}...</span>
+        <span>Saving {data?.get("username") || "entry"}...</span>
       ) : (
-        'Create Account'
+        "Create Account"
       )}
     </button>
   );
 }
-
 ```
 
 ---
@@ -59,21 +58,21 @@ An Action receives the previous state as its first argument and the `FormData` a
 ```javascript
 // actions.js
 export async function updateUsernameAction(previousState, formData) {
-  const username = formData.get('username');
+  const username = formData.get("username");
 
   // Server/Client validation
   if (!username || username.trim().length < 3) {
     return {
       success: false,
-      error: 'Username must be at least 3 characters long.',
+      error: "Username must be at least 3 characters long.",
       value: username,
     };
   }
 
   try {
     // Simulated network API / database mutation
-    await fetch('/api/user', {
-      method: 'POST',
+    await fetch("/api/user", {
+      method: "POST",
       body: JSON.stringify({ username }),
     });
 
@@ -85,32 +84,31 @@ export async function updateUsernameAction(previousState, formData) {
   } catch (err) {
     return {
       success: false,
-      error: 'Failed to update username. Please try again.',
+      error: "Failed to update username. Please try again.",
       value: username,
     };
   }
 }
-
 ```
 
 ---
 
 #### 3. Form Component using `useActionState`
 
-```jsx
+```js
 // UserForm.jsx
-import { useActionState } from 'react';
-import { updateUsernameAction } from './actions';
-import { SubmitButton } from './SubmitButton';
+import { useActionState } from "react";
+import { updateUsernameAction } from "./actions";
+import { SubmitButton } from "./SubmitButton";
 
 export function UserForm() {
   // Initial form state
-  const initialState = { success: false, error: null, value: '' };
+  const initialState = { success: false, error: null, value: "" };
 
   // useActionState wraps the action and returns [state, formAction, isPending]
   const [state, formAction, isPending] = useActionState(
     updateUsernameAction,
-    initialState
+    initialState,
   );
 
   return (
@@ -138,7 +136,6 @@ export function UserForm() {
     </form>
   );
 }
-
 ```
 
 ---
@@ -159,7 +156,7 @@ export function UserForm() {
 
 `useFormStatus` inspects the React context provided by the parent `<form>`. It **cannot** read the status if called within the exact same component where the `<form>` tag is declared:
 
-```jsx
+```js
 // ❌ WRONG: useFormStatus will return pending: false always
 function BadForm() {
   const { pending } = useFormStatus(); // Cannot see the <form> below it
@@ -178,5 +175,4 @@ function GoodForm() {
     </form>
   );
 }
-
 ```

@@ -2,7 +2,7 @@ Here is a production-ready `usePermission` React hook that queries permission st
 
 It listens for status updates when a user modifies permissions in their browser settings and handles compatibility gracefully.
 
-```jsx
+```js
 import { useState, useEffect, useCallback, useRef } from "react";
 
 /**
@@ -114,7 +114,6 @@ export function usePermission(permissionDesc) {
 
   return permissionState;
 }
-
 ```
 
 ---
@@ -123,9 +122,13 @@ export function usePermission(permissionDesc) {
 
 #### 1. Geolocation Access Guard
 
-```jsx
+```js
 function GeolocationWidget() {
-  const { state: geoPermission, isSupported, isLoading } = usePermission("geolocation");
+  const {
+    state: geoPermission,
+    isSupported,
+    isLoading,
+  } = usePermission("geolocation");
 
   if (!isSupported) {
     return <div>Permissions API is not supported in this browser.</div>;
@@ -138,8 +141,14 @@ function GeolocationWidget() {
   return (
     <div>
       <h3>Location Access</h3>
-      {geoPermission === "granted" && <p style={{ color: "green" }}>✅ Location access granted!</p>}
-      {geoPermission === "prompt" && <p style={{ color: "orange" }}>⚠️ Location permission will prompt on request.</p>}
+      {geoPermission === "granted" && (
+        <p style={{ color: "green" }}>✅ Location access granted!</p>
+      )}
+      {geoPermission === "prompt" && (
+        <p style={{ color: "orange" }}>
+          ⚠️ Location permission will prompt on request.
+        </p>
+      )}
       {geoPermission === "denied" && (
         <p style={{ color: "red" }}>
           ❌ Location access is blocked. Please enable it in browser settings.
@@ -148,12 +157,11 @@ function GeolocationWidget() {
     </div>
   );
 }
-
 ```
 
 #### 2. Clipboard Access Control
 
-```jsx
+```js
 function PasteButton({ onPaste }) {
   const { state, isSupported } = usePermission({ name: "clipboard-read" });
 
@@ -172,14 +180,13 @@ function PasteButton({ onPaste }) {
     </button>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Flexible Descriptors:** Accepts either a string shorthand (`"geolocation"`, `"notifications"`) or full descriptor object (`{ name: "microphone" }`).
-* **Real-Time Status Synchronization:** Listens to `PermissionStatus.onchange` so state immediately reflects user changes in browser settings or address bar site toggles.
-* **Feature & Browser Safety:** Catches unsupported feature queries (e.g. `camera` or `microphone` which vary across Firefox/Safari) and sets `isSupported: false` instead of breaking.
-* **SSR Safe:** Guards against missing `window` or `navigator` instances during server rendering.
+- **Flexible Descriptors:** Accepts either a string shorthand (`"geolocation"`, `"notifications"`) or full descriptor object (`{ name: "microphone" }`).
+- **Real-Time Status Synchronization:** Listens to `PermissionStatus.onchange` so state immediately reflects user changes in browser settings or address bar site toggles.
+- **Feature & Browser Safety:** Catches unsupported feature queries (e.g. `camera` or `microphone` which vary across Firefox/Safari) and sets `isSupported: false` instead of breaking.
+- **SSR Safe:** Guards against missing `window` or `navigator` instances during server rendering.

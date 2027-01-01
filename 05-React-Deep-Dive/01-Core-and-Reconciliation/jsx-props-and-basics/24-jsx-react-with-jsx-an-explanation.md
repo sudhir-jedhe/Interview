@@ -25,7 +25,7 @@ JSX allows you to write elements and components in a syntax that looks almost id
 ### **Basic Example of JSX in React**
 
 ```javascript
-import React from 'react';
+import React from "react";
 
 const App = () => {
   const message = "Welcome to React with JSX!";
@@ -48,13 +48,13 @@ In JSX, you can add attributes to elements in a way similar to HTML:
 #### Example with Attributes
 
 ```javascript
-import React from 'react';
+import React from "react";
 
 const Profile = () => {
   const user = {
-    name: 'John Doe',
+    name: "John Doe",
     age: 28,
-    imageUrl: 'https://example.com/john.jpg',
+    imageUrl: "https://example.com/john.jpg",
   };
 
   return (
@@ -78,15 +78,15 @@ In this example:
 
 JSX allows you to nest elements, just like in regular HTML:
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 const App = () => {
   return (
     <div>
       <h1>Hello, World!</h1>
       <p>Welcome to React with JSX.</p>
-      <button onClick={() => alert('Button clicked!')}>Click Me</button>
+      <button onClick={() => alert("Button clicked!")}>Click Me</button>
     </div>
   );
 };
@@ -104,7 +104,7 @@ In this example:
 You can also use functions and expressions inside JSX:
 
 ```javascript
-import React from 'react';
+import React from "react";
 
 const addNumbers = (a, b) => a + b;
 
@@ -126,15 +126,13 @@ Here, we are calling the `addNumbers` function within JSX to calculate and displ
 You can conditionally render elements in JSX using JavaScript expressions:
 
 ```javascript
-import React from 'react';
+import React from "react";
 
 const App = () => {
   const isLoggedIn = true;
 
   return (
-    <div>
-      {isLoggedIn ? <h1>Welcome Back!</h1> : <h1>Please Log In</h1>}
-    </div>
+    <div>{isLoggedIn ? <h1>Welcome Back!</h1> : <h1>Please Log In</h1>}</div>
   );
 };
 
@@ -150,10 +148,10 @@ In this example:
 You can render lists of items by mapping over an array and returning JSX for each item:
 
 ```javascript
-import React from 'react';
+import React from "react";
 
 const App = () => {
-  const fruits = ['Apple', 'Banana', 'Cherry'];
+  const fruits = ["Apple", "Banana", "Cherry"];
 
   return (
     <ul>
@@ -188,14 +186,14 @@ Here:
 
 When JSX is used in React, it needs to be **compiled** into regular JavaScript by a tool like **Babel**. For example:
 
-```jsx
+```js
 const element = <h1>Hello, World!</h1>;
 ```
 
 This JSX code is converted into something like this by Babel:
 
 ```javascript
-const element = React.createElement('h1', null, 'Hello, World!');
+const element = React.createElement("h1", null, "Hello, World!");
 ```
 
 The `React.createElement()` function returns a **React element** (not a DOM element). React uses this to create a virtual DOM, which it then uses to update the actual DOM efficiently.
@@ -215,7 +213,7 @@ JSX makes React code more concise, readable, and easier to work with, allowing d
 
 As a React developer, especially for interviews, it's important to understand **what JSX is, why React uses it, how it works internally, and its advantages.**
 
-***
+---
 
 # What is JSX?
 
@@ -223,24 +221,20 @@ As a React developer, especially for interviews, it's important to understand **
 
 Example:
 
-```jsx
+```js
 const element = <h1>Hello Sudhir</h1>;
 ```
 
 Although it looks like HTML, it is actually JavaScript.
 
-***
+---
 
 # Why Was JSX Introduced?
 
 Before JSX, React code looked like this:
 
 ```javascript
-const element = React.createElement(
-  "h1",
-  null,
-  "Hello Sudhir"
-);
+const element = React.createElement("h1", null, "Hello Sudhir");
 ```
 
 For complex UIs:
@@ -249,16 +243,8 @@ For complex UIs:
 React.createElement(
   "div",
   null,
-  React.createElement(
-    "h1",
-    null,
-    "Welcome"
-  ),
-  React.createElement(
-    "button",
-    null,
-    "Click Me"
-  )
+  React.createElement("h1", null, "Welcome"),
+  React.createElement("button", null, "Click Me"),
 );
 ```
 
@@ -266,14 +252,14 @@ This becomes difficult to read and maintain.
 
 JSX makes it much cleaner:
 
-```jsx
+```js
 <div>
   <h1>Welcome</h1>
   <button>Click Me</button>
 </div>
 ```
 
-***
+---
 
 # Why React Uses JSX?
 
@@ -282,22 +268,18 @@ JSX makes it much cleaner:
 Without JSX:
 
 ```javascript
-React.createElement(
-  "h1",
-  null,
-  "Hello"
-);
+React.createElement("h1", null, "Hello");
 ```
 
 With JSX:
 
-```jsx
+```js
 <h1>Hello</h1>
 ```
 
 Much easier to understand.
 
-***
+---
 
 ## 2. HTML and JavaScript Together
 
@@ -311,7 +293,7 @@ Because UI and logic are tightly coupled, React keeps them together.
 
 Example:
 
-```jsx
+```js
 function UserCard({ user }) {
   return (
     <div>
@@ -324,7 +306,7 @@ function UserCard({ user }) {
 
 HTML and JavaScript stay in one place.
 
-***
+---
 
 ## 3. Better Developer Experience
 
@@ -340,7 +322,7 @@ Error detection
 
 all work well with JSX.
 
-***
+---
 
 ## 4. Dynamic UI Rendering
 
@@ -348,10 +330,10 @@ Regular HTML:
 
 JSX:
 
-```jsx
+```js
 const user = "Sudhir";
 
-<h1>Hello {user}</h1>
+<h1>Hello {user}</h1>;
 ```
 
 Output:
@@ -360,74 +342,62 @@ Output:
 Hello Sudhir
 ```
 
-***
+---
 
 # How JSX Works Internally
 
 ### JSX
 
-```jsx
-const element = (
-  <h1>Hello React</h1>
-);
+```js
+const element = <h1>Hello React</h1>;
 ```
 
 ### Babel Converts To
 
 ```javascript
-const element =
-  React.createElement(
-    "h1",
-    null,
-    "Hello React"
-  );
+const element = React.createElement("h1", null, "Hello React");
 ```
 
 JSX is not understood by browsers.
 
 Babel transpiles JSX into JavaScript.
 
-***
+---
 
 # JSX with Attributes
 
 ### JSX
 
-```jsx
-<input
-  type="text"
-  placeholder="Enter Name"
-/>
+```js
+<input type="text" placeholder="Enter Name" />
 ```
 
 ### Converted To
 
 ```javascript
-React.createElement(
-  "input",
-  {
-    type: "text",
-    placeholder: "Enter Name"
-  }
-);
+React.createElement("input", {
+  type: "text",
+  placeholder: "Enter Name",
+});
 ```
 
-***
+---
 
 # JavaScript Inside JSX
 
 Use:
 
-```jsx
-{}
+```js
+{
+}
 ```
 
 Example:
 
-```jsx
+```js
 const age = 30;
 
-<p>Age: {age}</p>
+<p>Age: {age}</p>;
 ```
 
 Output:
@@ -436,13 +406,13 @@ Output:
 Age: 30
 ```
 
-***
+---
 
 # Expressions in JSX
 
 ✅ Allowed
 
-```jsx
+```js
 <p>{10 + 20}</p>
 ```
 
@@ -452,56 +422,55 @@ Output:
 30
 ```
 
-***
+---
 
 ✅ Function calls
 
-```jsx
+```js
 <p>{getName()}</p>
 ```
 
-***
+---
 
 ✅ Ternary
 
-```jsx
+```js
 {
-  isLoggedIn
-    ? "Welcome"
-    : "Login"
+  isLoggedIn ? "Welcome" : "Login";
 }
 ```
 
-***
+---
 
 ❌ Statements
 
-```jsx
+```js
 {
-  if (isLoggedIn) {}
+  if (isLoggedIn) {
+  }
 }
 ```
 
 Not allowed.
 
-***
+---
 
 # JSX Requires One Parent Element
 
 ### Wrong
 
-```jsx
+```js
 return (
   <h1>Hello</h1>
   <p>World</p>
 );
 ```
 
-***
+---
 
 ### Correct
 
-```jsx
+```js
 return (
   <div>
     <h1>Hello</h1>
@@ -510,11 +479,11 @@ return (
 );
 ```
 
-***
+---
 
 ### Better
 
-```jsx
+```js
 return (
   <>
     <h1>Hello</h1>
@@ -525,73 +494,49 @@ return (
 
 Fragment avoids unnecessary DOM nodes.
 
-***
+---
 
 # Conditional Rendering
 
-```jsx
+```js
 function App() {
   const loggedIn = true;
 
-  return (
-    <div>
-      {
-        loggedIn
-          ? (
-            <h1>Welcome</h1>
-          )
-          : (
-            <h1>Login</h1>
-          )
-      }
-    </div>
-  );
+  return <div>{loggedIn ? <h1>Welcome</h1> : <h1>Login</h1>}</div>;
 }
 ```
 
-***
+---
 
 # Rendering Lists
 
-```jsx
-const skills = [
-  "React",
-  "Node",
-  "TypeScript"
-];
+```js
+const skills = ["React", "Node", "TypeScript"];
 
 return (
   <ul>
-    {skills.map(skill => (
-      <li key={skill}>
-        {skill}
-      </li>
+    {skills.map((skill) => (
+      <li key={skill}>{skill}</li>
     ))}
   </ul>
 );
 ```
 
-***
+---
 
 # Event Handling in JSX
 
-```jsx
+```js
 function App() {
   const handleClick = () => {
     alert("Clicked");
   };
 
-  return (
-    <button
-      onClick={handleClick}
-    >
-      Click
-    </button>
-  );
+  return <button onClick={handleClick}>Click</button>;
 }
 ```
 
-***
+---
 
 # JSX vs HTML
 
@@ -604,52 +549,46 @@ function App() {
 | style="" | style={{}}     |
 | checked  | checked={true} |
 
-***
+---
 
 JSX:
 
-```jsx
+```js
 <div
   style={{
     color: "red",
-    fontSize: "20px"
+    fontSize: "20px",
   }}
 >
   Hello
 </div>
 ```
 
-***
+---
 
 # Real React Example
 
-```jsx
+```js
 function EmployeeCard() {
   const employee = {
     name: "Sudhir Jedhe",
     role: "Project Lead",
-    location: "Pune"
+    location: "Pune",
   };
 
   return (
     <div className="card">
-      <h2>
-        {employee.name}
-      </h2>
+      <h2>{employee.name}</h2>
 
-      <p>
-        {employee.role}
-      </p>
+      <p>{employee.role}</p>
 
-      <p>
-        {employee.location}
-      </p>
+      <p>{employee.location}</p>
     </div>
   );
 }
 ```
 
-***
+---
 
 # Advantages of JSX
 
@@ -667,7 +606,7 @@ function EmployeeCard() {
 
 ✅ Makes component-based development intuitive
 
-***
+---
 
 # React Interview Question
 
@@ -678,16 +617,12 @@ function EmployeeCard() {
 This is valid React:
 
 ```javascript
-React.createElement(
-  "h1",
-  null,
-  "Hello"
-);
+React.createElement("h1", null, "Hello");
 ```
 
 But JSX is preferred because it is far more readable and maintainable.
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -699,25 +634,23 @@ JSX is **not valid JavaScript that browsers understand directly**.
 
 When you write:
 
-```jsx
+```js
 const element = <h1>Hello React</h1>;
 ```
 
 Babel transpiles it into JavaScript.
 
-***
+---
 
 ## Step 1: Write JSX
 
-```jsx
+```js
 function App() {
-  return (
-    <h1>Hello Sudhir</h1>
-  );
+  return <h1>Hello Sudhir</h1>;
 }
 ```
 
-***
+---
 
 ## Step 2: Babel Compiles JSX
 
@@ -725,15 +658,11 @@ Older React versions:
 
 ```javascript
 function App() {
-  return React.createElement(
-    "h1",
-    null,
-    "Hello Sudhir"
-  );
+  return React.createElement("h1", null, "Hello Sudhir");
 }
 ```
 
-***
+---
 
 ## Step 3: React Creates React Elements
 
@@ -748,7 +677,7 @@ function App() {
 
 This object is called a **React Element**.
 
-***
+---
 
 ## Step 4: Virtual DOM
 
@@ -762,7 +691,7 @@ h1
 "Hello Sudhir"
 ```
 
-***
+---
 
 ## Step 5: Real DOM Rendering
 
@@ -778,31 +707,23 @@ Diffing
 Real DOM Update
 ```
 
-***
+---
 
 # JSX Conditional Rendering Examples
 
 Conditional rendering is one of the most frequent React interview topics.
 
-***
+---
 
 ## 1. Ternary Operator
 
 ### JSX
 
-```jsx
+```js
 function App() {
   const isLoggedIn = true;
 
-  return (
-    <div>
-      {
-        isLoggedIn
-          ? <h1>Welcome</h1>
-          : <h1>Please Login</h1>
-      }
-    </div>
-  );
+  return <div>{isLoggedIn ? <h1>Welcome</h1> : <h1>Please Login</h1>}</div>;
 }
 ```
 
@@ -812,23 +733,17 @@ function App() {
 Welcome
 ```
 
-***
+---
 
 ## 2. Logical AND (`&&`)
 
 Render only when condition is true.
 
-```jsx
+```js
 function App() {
   const showBanner = true;
 
-  return (
-    <div>
-      {showBanner &&
-        <h1>Offer Available</h1>
-      }
-    </div>
-  );
+  return <div>{showBanner && <h1>Offer Available</h1>}</div>;
 }
 ```
 
@@ -838,11 +753,11 @@ function App() {
 Offer Available
 ```
 
-***
+---
 
 ## 3. Conditional Component Rendering
 
-```jsx
+```js
 function AdminPanel() {
   return <h2>Admin Dashboard</h2>;
 }
@@ -850,87 +765,63 @@ function AdminPanel() {
 function App() {
   const role = "admin";
 
-  return (
-    <>
-      {role === "admin" &&
-        <AdminPanel />
-      }
-    </>
-  );
+  return <>{role === "admin" && <AdminPanel />}</>;
 }
 ```
 
-***
+---
 
 ## 4. Returning `null`
 
-```jsx
+```js
 function Alert({ show }) {
   if (!show) {
     return null;
   }
 
-  return (
-    <h3>Warning Message</h3>
-  );
+  return <h3>Warning Message</h3>;
 }
 ```
 
 React renders nothing.
 
-***
+---
 
 ## 5. List Conditional Rendering
 
-```jsx
-const skills = [
-  "React",
-  "Node",
-  "TypeScript"
-];
+```js
+const skills = ["React", "Node", "TypeScript"];
 
 return (
   <ul>
-    {skills.length > 0
-      ? skills.map(skill => (
-          <li key={skill}>
-            {skill}
-          </li>
-        ))
-      : (
-        <li>No Skills</li>
-      )}
+    {skills.length > 0 ? (
+      skills.map((skill) => <li key={skill}>{skill}</li>)
+    ) : (
+      <li>No Skills</li>
+    )}
   </ul>
 );
 ```
 
-***
+---
 
 # Why JSX is Used in React
 
 This is a very common interview question.
 
-***
+---
 
 ## 1. Better Readability
 
 Without JSX:
 
 ```javascript
-React.createElement(
-  "div",
-  null,
-  React.createElement(
-    "h1",
-    null,
-    "Welcome"
-  )
-);
+React.createElement("div", null, React.createElement("h1", null, "Welcome"));
 ```
 
 With JSX:
 
-```jsx
+```js
 <div>
   <h1>Welcome</h1>
 </div>
@@ -938,7 +829,7 @@ With JSX:
 
 Much easier to understand.
 
-***
+---
 
 ## 2. UI Looks Like HTML
 
@@ -946,7 +837,7 @@ Frontend developers already know HTML.
 
 JSX gives familiar syntax:
 
-```jsx
+```js
 <div>
   <button>Save</button>
 </div>
@@ -954,7 +845,7 @@ JSX gives familiar syntax:
 
 instead of nested JavaScript function calls.
 
-***
+---
 
 ## 3. JavaScript + UI Together
 
@@ -966,36 +857,35 @@ UI = f(State)
 
 JSX keeps UI and logic together.
 
-```jsx
+```js
 function UserCard({ user }) {
   return (
     <div>
       <h2>{user.name}</h2>
 
-      {user.isAdmin &&
-        <span>Admin</span>}
+      {user.isAdmin && <span>Admin</span>}
     </div>
   );
 }
 ```
 
-***
+---
 
 ## 4. Dynamic Rendering
 
 HTML cannot do:
 
-```jsx
+```js
 <h1>Hello {user.name}</h1>
 ```
 
 JSX allows JavaScript expressions directly inside UI.
 
-***
+---
 
 ## 5. Component Composition
 
-```jsx
+```js
 <App>
   <Header />
   <Sidebar />
@@ -1005,7 +895,7 @@ JSX allows JavaScript expressions directly inside UI.
 
 JSX makes component nesting intuitive.
 
-***
+---
 
 ## 6. Better Tooling
 
@@ -1021,19 +911,16 @@ VS Code provides:
 
 ✅ Refactoring support
 
-***
+---
 
 ## 7. XSS Protection
 
 React automatically escapes values.
 
-```jsx
-const userInput =
-  "<script>alert(1)</script>";
+```js
+const userInput = "<script>alert(1)</script>";
 
-return (
-  <div>{userInput}</div>
-);
+return <div>{userInput}</div>;
 ```
 
 Output:
@@ -1044,16 +931,16 @@ Output:
 
 The script does not execute.
 
-***
+---
 
 # Real React Example
 
-```jsx
+```js
 function EmployeeCard() {
   const employee = {
     name: "Sudhir Jedhe",
     role: "Project Lead",
-    location: "Pune"
+    location: "Pune",
   };
 
   return (
@@ -1070,7 +957,7 @@ function EmployeeCard() {
 
 JSX makes the UI structure obvious while still allowing JavaScript expressions.
 
-***
+---
 
 # Interview Summary
 

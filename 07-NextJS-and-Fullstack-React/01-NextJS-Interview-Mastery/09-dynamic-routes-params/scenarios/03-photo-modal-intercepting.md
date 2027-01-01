@@ -4,7 +4,7 @@
 
 **Approach:** Combine a parallel route slot (to render the modal alongside the feed without replacing it) with an intercepting route (to trigger the modal only when navigation originates from inside the feed via client-side routing).
 
-```jsx
+```js
 app/
   feed/
     layout.tsx           # renders {children} and {modal} slots
@@ -18,7 +18,7 @@ app/
       page.tsx              # the REAL full-page view
 ```
 
-```tsx
+```js
 // app/feed/layout.tsx
 export default function FeedLayout({
   children,
@@ -36,7 +36,7 @@ export default function FeedLayout({
 }
 
 // app/feed/@modal/(.)photo/[id]/page.tsx
-import { Modal } from '@/components/modal';
+import { Modal } from "@/components/modal";
 
 export default async function InterceptedPhotoModal({
   params,
@@ -64,4 +64,4 @@ export default async function PhotoPage({
 }
 ```
 
-Clicking a thumbnail from `/feed` uses a normal `<Link href="/photo/123">`; because that navigation originates client-side from within `/feed`, the `(.)photo/[id]` interceptor catches it and renders the modal into the `@modal` slot while the feed stays mounted underneath — the URL bar shows `/photo/123` the entire time. A teammate pasting that same `/photo/123` URL, or the user hitting refresh, is not a client-side navigation *from* `/feed`, so interception doesn't apply and Next.js renders `app/photo/[id]/page.tsx` — the real standalone page — directly. Closing the modal (e.g., via `router.back()`) returns to `/feed` with the grid scroll position intact, since the feed was never unmounted.
+Clicking a thumbnail from `/feed` uses a normal `<Link href="/photo/123">`; because that navigation originates client-side from within `/feed`, the `(.)photo/[id]` interceptor catches it and renders the modal into the `@modal` slot while the feed stays mounted underneath — the URL bar shows `/photo/123` the entire time. A teammate pasting that same `/photo/123` URL, or the user hitting refresh, is not a client-side navigation _from_ `/feed`, so interception doesn't apply and Next.js renders `app/photo/[id]/page.tsx` — the real standalone page — directly. Closing the modal (e.g., via `router.back()`) returns to `/feed` with the grid scroll position intact, since the feed was never unmounted.

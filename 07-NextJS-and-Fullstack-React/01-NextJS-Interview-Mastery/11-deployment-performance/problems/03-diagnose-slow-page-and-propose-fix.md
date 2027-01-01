@@ -4,7 +4,7 @@
 
 Given the following page, diagnose why it performs poorly (poor LCP specifically) and rewrite it to fix the root cause — not just symptoms.
 
-```tsx
+```js
 'use client';
 import { useState, useEffect } from 'react';
 

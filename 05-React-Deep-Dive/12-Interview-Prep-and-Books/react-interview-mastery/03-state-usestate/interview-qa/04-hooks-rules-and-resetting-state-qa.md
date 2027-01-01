@@ -3,7 +3,7 @@
 **Q: How would you reset a component's entire state when a prop like a record `id` changes, without manually resetting every `useState` field?**
 Give the component a `key` prop tied to that id. When the `key` changes, React treats it as an entirely new component instance — unmounting the old one (discarding all its state) and mounting a fresh one that re-runs its `useState` initializers from scratch, rather than trying to reconcile/preserve the previous instance's state.
 
-```jsx
+```js
 <UserProfileForm key={selectedUserId} userId={selectedUserId} />
 ```
 

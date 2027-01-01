@@ -12,10 +12,9 @@ async function searchUsers(query) {
   controller = new AbortController();
 
   try {
-    const response = await fetch(
-      `/api/users?q=${encodeURIComponent(query)}`,
-      { signal: controller.signal }
-    );
+    const response = await fetch(`/api/users?q=${encodeURIComponent(query)}`, {
+      signal: controller.signal,
+    });
 
     if (!response.ok) {
       throw new Error("Search failed");
@@ -36,7 +35,7 @@ async function searchUsers(query) {
 
 ### **React example**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function SearchUsers({ query }) {
@@ -54,7 +53,7 @@ function SearchUsers({ query }) {
       try {
         const response = await fetch(
           `/api/users?q=${encodeURIComponent(query)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -86,7 +85,7 @@ function SearchUsers({ query }) {
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -164,7 +163,7 @@ function debounceTrailing(fn, delay) {
 Example:
 
 ```javascript
-const search = debounceTrailing(value => {
+const search = debounceTrailing((value) => {
   console.log("Searching:", value);
 }, 500);
 
@@ -318,7 +317,7 @@ function onceAsync(fn) {
     if (!promise) {
       promise = Promise.resolve()
         .then(() => fn.apply(this, args))
-        .catch(error => {
+        .catch((error) => {
           promise = undefined;
           throw error;
         });
@@ -355,7 +354,7 @@ Both callers share the same Promise. If it rejects, the cached Promise is cleare
 - Establishing a connection.
 - One-time setup operations.
 
-**Senior interview point:** Decide whether `once()` means *attempt once* or *succeed once*. These are different requirements. The implementation above means succeed once.
+**Senior interview point:** Decide whether `once()` means _attempt once_ or _succeed once_. These are different requirements. The implementation above means succeed once.
 
 ## **6. How would you implement a bounded async cache with both TTL and LRU eviction?**
 
@@ -384,11 +383,7 @@ Suppose the cache has:
 ```javascript
 function memoizeAsyncLRU(
   fn,
-  {
-    maxSize = 100,
-    ttl = 5000,
-    keyFn = (...args) => JSON.stringify(args)
-  } = {}
+  { maxSize = 100, ttl = 5000, keyFn = (...args) => JSON.stringify(args) } = {},
 ) {
   if (typeof fn !== "function") {
     throw new TypeError("Expected a function");
@@ -447,12 +442,12 @@ function memoizeAsyncLRU(
     const entry = {
       promise: null,
       pending: true,
-      expiresAt: Infinity
+      expiresAt: Infinity,
     };
 
     const promise = Promise.resolve()
       .then(() => fn.apply(context, args))
-      .then(result => {
+      .then((result) => {
         if (cache.get(key) === entry) {
           entry.pending = false;
           entry.expiresAt = Date.now() + ttl;
@@ -463,7 +458,7 @@ function memoizeAsyncLRU(
 
         return result;
       })
-      .catch(error => {
+      .catch((error) => {
         // Do not delete a newer entry with the same key.
         if (cache.get(key) === entry) {
           cache.delete(key);
@@ -490,7 +485,7 @@ function memoizeAsyncLRU(
 
 ```javascript
 const fetchUser = memoizeAsyncLRU(
-  async userId => {
+  async (userId) => {
     console.log("API called:", userId);
 
     const response = await fetch(`/api/users/${userId}`);
@@ -503,8 +498,8 @@ const fetchUser = memoizeAsyncLRU(
   },
   {
     maxSize: 100,
-    ttl: 5000
-  }
+    ttl: 5000,
+  },
 );
 
 fetchUser(101);
@@ -602,4 +597,4 @@ The implementation above is a useful interview solution, but a production cache 
 | Memory management  | Bound cache size and release references                |
 | Error handling     | Remove failed Promise entries and support retries      |
 
-**One important senior-level distinction:** TTL and LRU solve different problems. TTL controls *how long an entry remains valid*, whereas LRU controls *which entry is removed when storage is full*. A robust cache often needs both.
+**One important senior-level distinction:** TTL and LRU solve different problems. TTL controls _how long an entry remains valid_, whereas LRU controls _which entry is removed when storage is full_. A robust cache often needs both.

@@ -4,7 +4,7 @@ Yes. In React, you can return `setData` from a component, but **it depends on wh
 
 You can return the state and setter from a custom hook.
 
-```jsx
+```js
 import { useState } from "react";
 
 function useData() {
@@ -24,7 +24,7 @@ function App() {
 
 You can also expose the setter through a callback prop.
 
-```jsx
+```js
 function Child({ onSetData }) {
   return <button onClick={() => onSetData("Hello")}>Update Parent</button>;
 }

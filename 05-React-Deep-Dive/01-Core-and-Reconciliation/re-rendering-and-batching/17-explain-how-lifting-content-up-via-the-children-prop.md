@@ -10,7 +10,7 @@ Because the elements are created outside the component that updates, their objec
 
 Consider a layout component with local dynamic state (e.g., tracking mouse position, scroll offset, or an expandable sidebar):
 
-```jsx
+```js
 // ❌ Problem: Every time `scrollPos` updates, HeavyContent re-renders
 function ScrollContainer() {
   const [scrollPos, setScrollPos] = useState(0);
@@ -19,11 +19,10 @@ function ScrollContainer() {
     <div onScroll={(e) => setScrollPos(e.currentTarget.scrollTop)}>
       <ProgressBar progress={scrollPos} />
       {/* jsx(HeavyContent, {}) is called on EVERY scroll tick */}
-      <HeavyContent /> 
+      <HeavyContent />
     </div>
   );
 }
-
 ```
 
 Every time `setScrollPos` runs:
@@ -38,7 +37,7 @@ Every time `setScrollPos` runs:
 
 Move the dynamic state wrapper to accept `children`, and let a higher ancestor compose them:
 
-```jsx
+```js
 // ✅ Solution: ScrollContainer only manages its own shell
 function ScrollContainer({ children }) {
   const [scrollPos, setScrollPos] = useState(0);
@@ -59,7 +58,6 @@ function App() {
     </ScrollContainer>
   );
 }
-
 ```
 
 ---

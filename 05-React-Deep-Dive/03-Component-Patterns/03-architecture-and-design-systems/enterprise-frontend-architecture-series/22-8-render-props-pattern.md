@@ -12,27 +12,21 @@ import { useEffect, useState } from "react";
 function MouseTracker({ render }) {
   const [position, setPosition] = useState({
     x: 0,
-    y: 0
+    y: 0,
   });
 
   useEffect(() => {
     function handleMouseMove(event) {
       setPosition({
         x: event.clientX,
-        y: event.clientY
+        y: event.clientY,
       });
     }
 
-    window.addEventListener(
-      "mousemove",
-      handleMouseMove
-    );
+    window.addEventListener("mousemove", handleMouseMove);
 
     return () => {
-      window.removeEventListener(
-        "mousemove",
-        handleMouseMove
-      );
+      window.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
 
@@ -42,7 +36,7 @@ function MouseTracker({ render }) {
 
 Usage:
 
-```jsx
+```js
 function App() {
   return (
     <MouseTracker
@@ -66,7 +60,7 @@ Render Props can also use the `children` prop.
 function DataProvider({ children }) {
   const user = {
     name: "John",
-    role: "Admin"
+    role: "Admin",
   };
 
   return children(user);
@@ -75,9 +69,9 @@ function DataProvider({ children }) {
 
 Usage:
 
-```jsx
+```js
 <DataProvider>
-  {user => (
+  {(user) => (
     <h2>
       {user.name} - {user.role}
     </h2>
@@ -96,4 +90,3 @@ Usage:
 | Modern usage    | Selective          | Selective           | Very common                    |
 
 These are alternative techniques, not mutually exclusive rules. Use the simplest pattern that makes the dependency and UI flow understandable.
-

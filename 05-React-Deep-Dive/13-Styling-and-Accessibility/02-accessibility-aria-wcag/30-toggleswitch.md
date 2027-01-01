@@ -4,29 +4,29 @@ import cx from "classnames";
 import styles from "./style.css";
 
 const ToggleSwitch = ({
-      checked,
-      defaultChecked,
-      name,
-      onChange,
-      rounded,
-      checkedChildren,
-      uncheckedChildren,
-      className,
-      variant,
-      innerRef
-    }) => {
+checked,
+defaultChecked,
+name,
+onChange,
+rounded,
+checkedChildren,
+uncheckedChildren,
+className,
+variant,
+innerRef
+}) => {
 
-  const [_checked, setChecked] = useState(defaultChecked || checked || false);
-  
-  const handleChange = e => {
-    const { checked } = e.target;
-    setChecked(checked);
-    onChange &&
-      onChange({
-        name,
-        checked
-      });
-  };
+const [_checked, setChecked] = useState(defaultChecked || checked || false);
+
+const handleChange = e => {
+const { checked } = e.target;
+setChecked(checked);
+onChange &&
+onChange({
+name,
+checked
+});
+};
 
     const _className = cx("wrapper", className);
 
@@ -68,194 +68,195 @@ const ToggleSwitch = ({
         </span>
       </span>
     );
+
 };
 
 ToggleSwitch.propTypes = {
-  name: PropTypes.string,
-  defaultChecked: PropTypes.bool,
-  onChange: PropTypes.func,
-  checked: PropTypes.bool,
-  className: PropTypes.string,
-  rounded: PropTypes.bool,
-  variant: PropTypes.oneOf(["primary", "success", "danger"]),
-  /*Children to show on active state  */
-  checkedChildren: PropTypes.oneOfType([
-    PropTypes.string,
-    PropTypes.number,
-    PropTypes.element
-  ]),
-  /* Children to show on inactive state*/
-  uncheckedChildren: PropTypes.oneOfType([
-    PropTypes.string,
-    PropTypes.number,
-    PropTypes.element
-  ]),
-  innerRef: PropTypes.instanceOf(Element)
+name: PropTypes.string,
+defaultChecked: PropTypes.bool,
+onChange: PropTypes.func,
+checked: PropTypes.bool,
+className: PropTypes.string,
+rounded: PropTypes.bool,
+variant: PropTypes.oneOf(["primary", "success", "danger"]),
+/_Children to show on active state _/
+checkedChildren: PropTypes.oneOfType([
+PropTypes.string,
+PropTypes.number,
+PropTypes.element
+]),
+/_ Children to show on inactive state_/
+uncheckedChildren: PropTypes.oneOfType([
+PropTypes.string,
+PropTypes.number,
+PropTypes.element
+]),
+innerRef: PropTypes.instanceOf(Element)
 };
 
 ToggleSwitch.defaultProps = {
-  defaultChecked: false,
-  checked: false,
-  variant: "primary"
+defaultChecked: false,
+checked: false,
+variant: "primary"
 }
 
 export default React.forwardRef((props, ref) => {
-  return <ToggleSwitch {...props} innerRef={ref} />;
+return <ToggleSwitch {...props} innerRef={ref} />;
 });
 
-/************************** */
+/************\*\************* \*/
 
 .wrapper {
-    display: inline-flex;
-    margin: 0 10px;
-  }
-  
-  .switch {
-    position: relative;
-    display: inline-block;
-    width: 60px;
-    height: 34px;
-  }
-  
-  .switch input {
-    opacity: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    position: relative;
-    cursor: pointer;
-  }
-  
-  .slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #ccc;
-    -webkit-transition: 0.4s;
-    transition: 0.4s;
-  }
-  
-  .slider:before {
-    position: absolute;
-    content: "";
-    height: 26px;
-    width: 26px;
-    left: 4px;
-    bottom: 4px;
-    background-color: white;
-    -webkit-transition: 0.4s;
-    transition: 0.4s;
-  }
-  
-  /*Different variants*/
-  input:checked + .slider.primary {
-    background-color: #2196f3;
-  }
-  
-  input:focus + .slider.primary {
-    box-shadow: 0 0 1px #2196f3;
-  }
-  
-  input:checked + .slider.danger {
-    background-color: #ff5722;
-  }
-  
-  input:focus + .slider.danger {
-    box-shadow: 0 0 1px #ff5722;
-  }
-  
-  input:checked + .slider.success {
-    background-color: #7cb342;
-  }
-  
-  input:focus + .slider.success {
-    box-shadow: 0 0 1px #7cb342;
-  }
-  
-  input:checked + .slider:before {
-    -webkit-transform: translateX(26px);
-    -ms-transform: translateX(26px);
-    transform: translateX(26px);
-  }
-  
-  /*Rounded sliders*/
-  .slider.round {
-    border-radius: 34px;
-  }
-  
-  .slider.round:before {
-    border-radius: 50%;
-  }
-  
-  /*Childrens style*/
-  .children {
-    position: absolute;
-    top: 58%;
-    height: 26px;
-    width: 26px;
-    text-align: center;
-    line-height: 26px;
-    transition: 0.12s;
-    opacity: 0;
-    transform: translateY(-50%);
-  }
-  
-  .checked {
-    left: 2px;
-  }
-  
-  .unchecked {
-    right: 2px;
-  }
-  
-  .visible {
-    opacity: 1;
-  }
+display: inline-flex;
+margin: 0 10px;
+}
 
-  /***************** */
+.switch {
+position: relative;
+display: inline-block;
+width: 60px;
+height: 34px;
+}
 
-  import React from "react";
+.switch input {
+opacity: 0;
+width: 100%;
+height: 100%;
+z-index: 1;
+position: relative;
+cursor: pointer;
+}
+
+.slider {
+position: absolute;
+cursor: pointer;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background-color: #ccc;
+-webkit-transition: 0.4s;
+transition: 0.4s;
+}
+
+.slider:before {
+position: absolute;
+content: "";
+height: 26px;
+width: 26px;
+left: 4px;
+bottom: 4px;
+background-color: white;
+-webkit-transition: 0.4s;
+transition: 0.4s;
+}
+
+/_Different variants_/
+input:checked + .slider.primary {
+background-color: #2196f3;
+}
+
+input:focus + .slider.primary {
+box-shadow: 0 0 1px #2196f3;
+}
+
+input:checked + .slider.danger {
+background-color: #ff5722;
+}
+
+input:focus + .slider.danger {
+box-shadow: 0 0 1px #ff5722;
+}
+
+input:checked + .slider.success {
+background-color: #7cb342;
+}
+
+input:focus + .slider.success {
+box-shadow: 0 0 1px #7cb342;
+}
+
+input:checked + .slider:before {
+-webkit-transform: translateX(26px);
+-ms-transform: translateX(26px);
+transform: translateX(26px);
+}
+
+/_Rounded sliders_/
+.slider.round {
+border-radius: 34px;
+}
+
+.slider.round:before {
+border-radius: 50%;
+}
+
+/_Childrens style_/
+.children {
+position: absolute;
+top: 58%;
+height: 26px;
+width: 26px;
+text-align: center;
+line-height: 26px;
+transition: 0.12s;
+opacity: 0;
+transform: translateY(-50%);
+}
+
+.checked {
+left: 2px;
+}
+
+.unchecked {
+right: 2px;
+}
+
+.visible {
+opacity: 1;
+}
+
+/********\********* \*/
+
+import React from "react";
 import ToggleSwitch from "./App";
 import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
 
 const Test = () => {
-  return <>
-    <ToggleSwitch name="abc" rounded={true} checked={true}/>
-    <ToggleSwitch name="abc" variant="success" />
-    <ToggleSwitch
-      name="abc"
-      rounded={true}
-      variant="danger"
-      defaultChecked={true}
-      checkedChildren={<CheckOutlined />}
-      uncheckedChildren={<CloseOutlined />}
-    />
-    <ToggleSwitch
-      name="abc"
-      defaultChecked={true}
-      variant="danger"
-      checkedChildren={<CheckOutlined />}
-      uncheckedChildren={<CloseOutlined />}
-    />
-  </>
+return <>
+<ToggleSwitch name="abc" rounded={true} checked={true}/>
+<ToggleSwitch name="abc" variant="success" />
+<ToggleSwitch
+name="abc"
+rounded={true}
+variant="danger"
+defaultChecked={true}
+checkedChildren={<CheckOutlined />}
+uncheckedChildren={<CloseOutlined />}
+/>
+<ToggleSwitch
+name="abc"
+defaultChecked={true}
+variant="danger"
+checkedChildren={<CheckOutlined />}
+uncheckedChildren={<CloseOutlined />}
+/>
+</>
 };
 
 export default Test;
 
-/*******************/
+/********\*\*\*********/
 
 A **Tooltip for an Anchor Element** is a common frontend system-design/interview question that tests:
 
-* Positioning logic
-* Hover/focus accessibility
-* Portal rendering
-* Floating UI concepts
-* Collision detection
+- Positioning logic
+- Hover/focus accessibility
+- Portal rendering
+- Floating UI concepts
+- Collision detection
 
-***
+---
 
 # Requirements
 
@@ -269,39 +270,34 @@ A **Tooltip for an Anchor Element** is a common frontend system-design/interview
 
 ✅ Support placement
 
-```tsx
-top
-bottom
-left
-right
+```js
+top;
+bottom;
+left;
+right;
 ```
 
 ✅ Dynamic content
 
 ✅ Accessible
 
-***
+---
 
 # Component API
 
-```tsx
-<Tooltip
-  content="Open user profile"
-  placement="top"
->
-  <a href="/profile">
-    Profile
-  </a>
+```js
+<Tooltip content="Open user profile" placement="top">
+  <a href="/profile">Profile</a>
 </Tooltip>
 ```
 
-***
+---
 
 # Basic Implementation
 
 ## Tooltip.tsx
 
-```tsx
+```js
 import React, {
   useRef,
   useState
@@ -356,7 +352,7 @@ export default function Tooltip({
 }
 ```
 
-***
+---
 
 # CSS
 
@@ -406,32 +402,25 @@ export default function Tooltip({
 }
 ```
 
-***
+---
 
 # Usage with Anchor Element
 
-```tsx
-<Tooltip
-  content="View GitHub Profile"
-  placement="top"
->
-  <a
-    href="https://github.com"
-    target="_blank"
-    rel="noreferrer"
-  >
+```js
+<Tooltip content="View GitHub Profile" placement="top">
+  <a href="https://github.com" target="_blank" rel="noreferrer">
     GitHub
   </a>
 </Tooltip>
 ```
 
-***
+---
 
 # Accessibility
 
 For anchors:
 
-```tsx
+```js
 /about
   About
 </a>
@@ -439,11 +428,8 @@ For anchors:
 
 Tooltip:
 
-```tsx
-<span
-  id="tooltip-id"
-  role="tooltip"
->
+```js
+<span id="tooltip-id" role="tooltip">
   Learn more
 </span>
 ```
@@ -458,52 +444,42 @@ Best practices:
 
 ✅ Screen reader support
 
-***
+---
 
 # Advanced Positioning Using getBoundingClientRect
 
 Instead of CSS-only positioning:
 
-```tsx
-const rect =
-  anchorRef.current.getBoundingClientRect();
+```js
+const rect = anchorRef.current.getBoundingClientRect();
 ```
 
 Calculate:
 
-```tsx
-top =
-  rect.top -
-  tooltipHeight -
-  8;
+```js
+top = rect.top - tooltipHeight - 8;
 
-left =
-  rect.left +
-  rect.width / 2;
+left = rect.left + rect.width / 2;
 ```
 
 Useful when:
 
-* Tooltip size is unknown
-* Dynamic content
-* Viewport collision handling
+- Tooltip size is unknown
+- Dynamic content
+- Viewport collision handling
 
-***
+---
 
 # Portal-Based Tooltip
 
 Production systems typically use a portal.
 
-```tsx
-import { createPortal }
-from "react-dom";
+```js
+import { createPortal } from "react-dom";
 ```
 
-```tsx
-return createPortal(
-  <Tooltip />,
-  document.body
-);
+```js
+return createPortal(<Tooltip />, document.body);
 ```
 
 Benefits:
@@ -516,7 +492,7 @@ Benefits:
 
 ✅ Works inside tables
 
-***
+---
 
 # Auto Flip Behaviour
 
@@ -536,7 +512,7 @@ Bottom
 
 Logic:
 
-```tsx
+```js
 if (notEnoughSpaceTop) {
   placement = "bottom";
 }
@@ -554,11 +530,11 @@ or
 npm install @popperjs/core
 ```
 
-***
+---
 
 # Enterprise-Level API
 
-```tsx
+```js
 <Tooltip
   content="Profile Settings"
   placement="top"
@@ -578,11 +554,7 @@ npm install @popperjs/core
 interface TooltipProps {
   content: ReactNode;
 
-  placement?:
-    | "top"
-    | "bottom"
-    | "left"
-    | "right";
+  placement?: "top" | "bottom" | "left" | "right";
 
   delay?: number;
 
@@ -596,7 +568,7 @@ interface TooltipProps {
 }
 ```
 
-***
+---
 
 # Interview Follow-Up Discussion
 
@@ -608,11 +580,11 @@ Position: absolute
 
 Problems:
 
-* Overflow hidden containers
-* Viewport clipping
-* Z-index issues
+- Overflow hidden containers
+- Viewport clipping
+- Z-index issues
 
-***
+---
 
 ### Production Solution
 
@@ -628,7 +600,7 @@ Portal
 Floating UI / Popper
 ```
 
-***
+---
 
 ### Complexity
 
@@ -638,7 +610,7 @@ Hide Tooltip    O(1)
 Position Calc   O(1)
 ```
 
-***
+---
 
 # Senior Frontend Interview Answer
 
@@ -648,22 +620,22 @@ Below is the **complete React + TypeScript code** for a reusable **Tooltip for a
 
 It supports:
 
-* Anchor/link usage
-* Hover + focus trigger
-* Keyboard accessibility
-* `top | bottom | left | right` placement
-* Delay
-* Offset
-* Portal rendering
-* Auto positioning using `getBoundingClientRect`
-* `aria-describedby`
-* Clean reusable API
+- Anchor/link usage
+- Hover + focus trigger
+- Keyboard accessibility
+- `top | bottom | left | right` placement
+- Delay
+- Offset
+- Portal rendering
+- Auto positioning using `getBoundingClientRect`
+- `aria-describedby`
+- Clean reusable API
 
-***
+---
 
 # 1. `Tooltip.tsx`
 
-```tsx
+```js
 import React, {
   cloneElement,
   isValidElement,
@@ -890,7 +862,7 @@ const Tooltip: React.FC<TooltipProps> = ({
 export default Tooltip;
 ```
 
-***
+---
 
 # 2. `Tooltip.css`
 
@@ -955,11 +927,11 @@ export default Tooltip;
 }
 ```
 
-***
+---
 
 # 3. `App.tsx`
 
-```tsx
+```js
 import Tooltip from "./Tooltip";
 import "./App.css";
 
@@ -1008,7 +980,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # 4. `App.css`
 
@@ -1047,7 +1019,7 @@ h1 {
 }
 ```
 
-***
+---
 
 # 5. Folder Structure
 
@@ -1060,11 +1032,11 @@ src/
   main.tsx
 ```
 
-***
+---
 
 # 6. `main.tsx`
 
-```tsx
+```js
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
@@ -1078,7 +1050,7 @@ ReactDOM.createRoot(
 );
 ```
 
-***
+---
 
 # Key Interview Points
 
@@ -1086,16 +1058,16 @@ You can explain it like this:
 
 > I implemented the tooltip as a reusable wrapper component around an anchor element. It supports hover and focus for accessibility, uses `aria-describedby`, renders through a React Portal to avoid parent overflow and z-index issues, and calculates its position using `getBoundingClientRect`. It also supports placement, offset, delay, max width, and Escape key dismissal.
 
-***
+---
 
 # Production Enhancements
 
 For enterprise-level usage, you can further add:
 
-* Auto flip when there is not enough viewport space
-* Interactive tooltip support
-* Controlled mode: `open` / `onOpenChange`
-* Animation variants
-* Theme tokens
-* Floating UI or Popper.js integration
-* Unit tests with React Testing Library
+- Auto flip when there is not enough viewport space
+- Interactive tooltip support
+- Controlled mode: `open` / `onOpenChange`
+- Animation variants
+- Theme tokens
+- Floating UI or Popper.js integration
+- Unit tests with React Testing Library

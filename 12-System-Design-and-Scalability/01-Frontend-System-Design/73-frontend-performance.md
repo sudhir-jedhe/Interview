@@ -136,7 +136,7 @@ Managing global state improperly leads to unnecessary re-renders and wasted reso
 
 Avoid global state for trivial UI changes:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = React.useState(0);
 

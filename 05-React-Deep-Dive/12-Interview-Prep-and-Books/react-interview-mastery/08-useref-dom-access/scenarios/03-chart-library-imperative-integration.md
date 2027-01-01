@@ -4,7 +4,7 @@ You're integrating an imperative charting library (not React-aware) that exposes
 
 **Approach:** Use a ref to get the mount point, instantiate the chart in a `useEffect`, and clean it up on unmount or when `data` changes:
 
-```jsx
+```js
 function ChartWidget({ data }) {
   const containerRef = useRef(null);
   const chartRef = useRef(null);

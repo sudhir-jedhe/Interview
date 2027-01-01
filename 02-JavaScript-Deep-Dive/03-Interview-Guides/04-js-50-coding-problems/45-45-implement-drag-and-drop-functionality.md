@@ -2,7 +2,7 @@
 
 ## **45. Implement drag and drop functionality**
 
-```jsx
+```js
 import { useState } from "react";
 
 function DragDrop() {
@@ -69,4 +69,3 @@ function DragDrop() {
 - Drop validation.
 - Duplicate prevention.
 - Focus management.
-

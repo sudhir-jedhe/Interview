@@ -6,7 +6,7 @@ Here is a complete, production-ready React implementation.
 
 ## Complete Accessible Modal Component
 
-```tsx
+```js
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -87,7 +87,7 @@ export const Modal: React.FC<ModalProps> = ({
           event.preventDefault();
           lastElement.focus();
         }
-      } 
+      }
       // Tab (navigating forward)
       else {
         if (document.activeElement === lastElement) {
@@ -147,41 +147,38 @@ export const Modal: React.FC<ModalProps> = ({
 
 ### 1. ARIA Roles & Labeling
 
-* **`role="dialog"`**: Tells the accessibility tree that this subtree is a modal dialog window.
-* **`aria-modal="true"`**: Informs screen readers that content underneath the backdrop is non-interactive while the modal is open.
-* **`aria-labelledby="modal-title"`**: Maps the modal's accessible name directly to the `<h2>` heading element via matching IDs.
-* **`aria-describedby="modal-description"`**: Connects optional descriptive text or instructions to the modal root so screen readers read it automatically on mount.
-* **`aria-label="Close dialog"`**: Provides a clear text label for icon-only close buttons (like `&times;` or SVG icons).
+- **`role="dialog"`**: Tells the accessibility tree that this subtree is a modal dialog window.
+- **`aria-modal="true"`**: Informs screen readers that content underneath the backdrop is non-interactive while the modal is open.
+- **`aria-labelledby="modal-title"`**: Maps the modal's accessible name directly to the `<h2>` heading element via matching IDs.
+- **`aria-describedby="modal-description"`**: Connects optional descriptive text or instructions to the modal root so screen readers read it automatically on mount.
+- **`aria-label="Close dialog"`**: Provides a clear text label for icon-only close buttons (like `&times;` or SVG icons).
 
 ### 2. Focus Management Lifecycle
 
-* **Focus Entry:** On open, `previousFocusRef` stores `document.activeElement` (the trigger button). Focus is immediately shifted to the first interactive element inside the modal.
-* **Focus Trapping:** The `onKeyDown` listener intercepts `Tab` and `Shift + Tab` key presses. When reaching the last focusable element, pressing `Tab` wraps focus around to the first element (and vice versa for `Shift + Tab`).
-* **Focus Restoration:** On unmount, the cleanup function restores focus back to the saved trigger element, preventing keyboard users from getting "lost" at the top of `<body>`.
+- **Focus Entry:** On open, `previousFocusRef` stores `document.activeElement` (the trigger button). Focus is immediately shifted to the first interactive element inside the modal.
+- **Focus Trapping:** The `onKeyDown` listener intercepts `Tab` and `Shift + Tab` key presses. When reaching the last focusable element, pressing `Tab` wraps focus around to the first element (and vice versa for `Shift + Tab`).
+- **Focus Restoration:** On unmount, the cleanup function restores focus back to the saved trigger element, preventing keyboard users from getting "lost" at the top of `<body>`.
 
 ### 3. Portal Rendering & Key Interactions
 
-* **`createPortal(..., document.body)`**: Renders the modal DOM nodes outside parent layout constraints to prevent `z-index` and overflow truncation bugs.
-* **`Escape` Key Handler**: Allows users to quickly dismiss the overlay without finding the close button.
-* **Backdrop Click Dismissal**: Clicking outside the modal container triggers `onClose()`, while `e.stopPropagation()` on the inner container prevents accidental closes when clicking inside the dialog.
+- **`createPortal(..., document.body)`**: Renders the modal DOM nodes outside parent layout constraints to prevent `z-index` and overflow truncation bugs.
+- **`Escape` Key Handler**: Allows users to quickly dismiss the overlay without finding the close button.
+- **Backdrop Click Dismissal**: Clicking outside the modal container triggers `onClose()`, while `e.stopPropagation()` on the inner container prevents accidental closes when clicking inside the dialog.
 
 ---
 
 ## Example Usage
 
-```tsx
-import React, { useState } from 'react';
-import { Modal } from './Modal';
+```js
+import React, { useState } from "react";
+import { Modal } from "./Modal";
 
 export const App = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
-    <div style={{ padding: '2rem' }}>
-      <button 
-        type="button" 
-        onClick={() => setIsModalOpen(true)}
-      >
+    <div style={{ padding: "2rem" }}>
+      <button type="button" onClick={() => setIsModalOpen(true)}>
         Edit Profile
       </button>
 
@@ -191,18 +188,24 @@ export const App = () => {
         title="Edit Profile Information"
         description="Update your personal details below. Press Escape to exit."
       >
-        <form onSubmit={(e) => { e.preventDefault(); setIsModalOpen(false); }}>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setIsModalOpen(false);
+          }}
+        >
           <label htmlFor="username">Username</label>
           <input id="username" type="text" defaultValue="johndoe" />
 
-          <div style={{ marginTop: '1rem' }}>
+          <div style={{ marginTop: "1rem" }}>
             <button type="submit">Save Changes</button>
-            <button type="button" onClick={() => setIsModalOpen(false)}>Cancel</button>
+            <button type="button" onClick={() => setIsModalOpen(false)}>
+              Cancel
+            </button>
           </div>
         </form>
       </Modal>
     </div>
   );
 };
-
 ```

@@ -1,6 +1,6 @@
 # 07-children-reactnode-vs-reactelement
 
-```tsx
+```js
 interface WrapperProps {
   children: React.ReactElement;
 }
@@ -24,7 +24,7 @@ Does `<Wrapper>Just some text</Wrapper>` compile?
 
 **Why:** `children: React.ReactElement` requires exactly one JSX element (like `<span>...</span>` or `<Icon />`), not a plain string, number, array, or `null`. Passing raw text as children doesn't satisfy `ReactElement`, because a string literal isn't an element instance — it's a primitive. This is a case where being overly strict about `children`'s type is actually catching a real constraint the component genuinely has (perhaps it calls `React.cloneElement(children, extraProps)` internally, which only works on a single element, not text). If the component is actually fine accepting any renderable content, the type should be relaxed to `React.ReactNode` instead:
 
-```tsx
+```js
 interface WrapperProps {
   children: React.ReactNode; // now accepts strings, arrays, elements, null, etc.
 }

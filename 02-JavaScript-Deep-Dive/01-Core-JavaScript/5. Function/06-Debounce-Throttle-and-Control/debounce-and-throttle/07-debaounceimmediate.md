@@ -61,7 +61,7 @@ function onMouseMove(e) {
 const debouncedMouseMove = debounce(onMouseMove, 50, true);
 
 // Attach the debounced function to the `mousemove` event
-window.addEventListener('mousemove', debouncedMouseMove);
+window.addEventListener("mousemove", debouncedMouseMove);
 ```
 
 ---
@@ -82,7 +82,7 @@ window.addEventListener('mousemove', debouncedMouseMove);
 ```javascript
 // Example callback function
 function logMessage() {
-  console.log('Debounced function executed');
+  console.log("Debounced function executed");
 }
 
 // Debounced with immediate execution
@@ -102,7 +102,7 @@ This versatile `debounce` function is highly reusable for scenarios such as:
 - **Scroll Events**: Limit the frequency of scroll-based animations or calculations.
 - **Mouse Movement**: Reduce the frequency of event handlers for mouse movements.
 
-****************
+---
 
 # **JavaScript Debounce – Immediate Execution (**`debounceimmediate.md`**)**
 
@@ -239,12 +239,15 @@ Execution timeline:
 1. **0 ms – Call A**
 
    Timer scheduled for 1000 ms.
+
 2. **300 ms – Call B**
 
    Previous timer cancelled. New timer scheduled for 1300 ms.
+
 3. **600 ms – Call C**
 
    Previous timer cancelled. New timer scheduled for 1600 ms.
+
 4. **1600 ms – Execute C**
 
    Function executes
@@ -271,12 +274,15 @@ Execution timeline:
 1. **0 ms – Call A**
 
    Executes immediately. Timer starts.
+
 2. **300 ms – Call B**
 
    Timer resets. Function does not execute.
+
 3. **600 ms – Call C**
 
    Timer resets again. Function does not execute.
+
 4. **1600 ms – Timer expires**
 
    No trailing execution. The next invocation can execute immediately.
@@ -293,10 +299,7 @@ A more complete implementation with leading and trailing options is:
 
 ```javascript
 function debounce(func, wait, options = {}) {
-  const {
-    leading = false,
-    trailing = true
-  } = options;
+  const { leading = false, trailing = true } = options;
 
   let timeout = null;
   let lastArgs;
@@ -360,14 +363,10 @@ function debounce(func, wait, options = {}) {
 Usage:
 
 ```javascript
-const saveData = debounce(
-  (value) => console.log("Saved:", value),
-  1000,
-  {
-    leading: true,
-    trailing: true
-  }
-);
+const saveData = debounce((value) => console.log("Saved:", value), 1000, {
+  leading: true,
+  trailing: true,
+});
 
 saveData("First");
 saveData("Second");
@@ -413,7 +412,7 @@ Imagine an employee management dashboard with a search field.
 
 Without debounce, an API request could be sent for every keystroke.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function EmployeeSearch() {

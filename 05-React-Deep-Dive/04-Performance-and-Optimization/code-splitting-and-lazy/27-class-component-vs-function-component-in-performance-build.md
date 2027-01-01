@@ -12,13 +12,13 @@ In terms of build performance and bundle size, **function components win decisiv
 
 When JavaScript bundlers (Webpack, Vite, Rollup) and minifiers (Terser, esbuild) process your code, function components produce significantly smaller output than class components.
 
-* **Class Overhead:** ES6 classes require prototype setups, constructor calls, and `this` binding logic. When compiled down to ES5 (for broader browser compatibility), class syntax expands into verbose helper functions (`_classCallCheck`, `_createClass`, `_inherits`).
-* **Function Simplicity:** Function components are plain JavaScript functions that take `props` and return JSX. They compile into minimal code with almost no extra syntax.
+- **Class Overhead:** ES6 classes require prototype setups, constructor calls, and `this` binding logic. When compiled down to ES5 (for broader browser compatibility), class syntax expands into verbose helper functions (`_classCallCheck`, `_createClass`, `_inherits`).
+- **Function Simplicity:** Function components are plain JavaScript functions that take `props` and return JSX. They compile into minimal code with almost no extra syntax.
 
 ```javascript
 // Function Component Output (Compact)
 function Greeting({ name }) {
-  return React.createElement('div', null, 'Hello ', name);
+  return React.createElement("div", null, "Hello ", name);
 }
 
 // Class Component Output (Verbose compiled JavaScript)
@@ -26,23 +26,30 @@ var Greeting = (function (_super) {
   _inherits(Greeting, _super);
   function Greeting() {
     _classCallCheck(this, Greeting);
-    return _possibleConstructorReturn(this, (Greeting.__proto__ || Object.getPrototypeOf(Greeting)).apply(this, arguments));
+    return _possibleConstructorReturn(
+      this,
+      (Greeting.__proto__ || Object.getPrototypeOf(Greeting)).apply(
+        this,
+        arguments,
+      ),
+    );
   }
-  _createClass(Greeting, [{
-    key: 'render',
-    value: function render() {
-      return React.createElement('div', null, 'Hello ', this.props.name);
-    }
-  }]);
+  _createClass(Greeting, [
+    {
+      key: "render",
+      value: function render() {
+        return React.createElement("div", null, "Hello ", this.props.name);
+      },
+    },
+  ]);
   return Greeting;
 })(React.Component);
-
 ```
 
 ### Tree-Shaking and Dead-Code Elimination
 
-* **Class Components:** Classes in JavaScript are treated as single stateful objects with attached prototypes. Bundlers struggle to determine if individual class methods are unused, making **tree-shaking class methods almost impossible**.
-* **Function Components & Hooks:** Custom hooks and helper functions imported into function components are standalone, pure modules. Bundlers can easily tree-shake unused custom hooks or utility functions during the build phase.
+- **Class Components:** Classes in JavaScript are treated as single stateful objects with attached prototypes. Bundlers struggle to determine if individual class methods are unused, making **tree-shaking class methods almost impossible**.
+- **Function Components & Hooks:** Custom hooks and helper functions imported into function components are standalone, pure modules. Bundlers can easily tree-shake unused custom hooks or utility functions during the build phase.
 
 ---
 
@@ -54,8 +61,8 @@ However, in real-world application performance, function components offer superi
 
 ### Memory Footprint
 
-* **Class Components:** Every instance of a class component instantiates a full class object in JavaScript memory with properties like `this.state`, `this.props`, lifecycle method references, and context bindings.
-* **Function Components:** Function components use closure scopes and light function execution frames. When combined with Hooks (like `useState`), primitive values or references are stored in React's internal fiber node array without the overhead of an ES6 class instance.
+- **Class Components:** Every instance of a class component instantiates a full class object in JavaScript memory with properties like `this.state`, `this.props`, lifecycle method references, and context bindings.
+- **Function Components:** Function components use closure scopes and light function execution frames. When combined with Hooks (like `useState`), primitive values or references are stored in React's internal fiber node array without the overhead of an ES6 class instance.
 
 ### Fine-Grained Re-rendering Controls
 
@@ -132,12 +139,12 @@ Both can compile into relatively compact JavaScript.
 
 The actual output depends on:
 
-* Babel or TypeScript configuration.
-* Target browser compatibility.
-* Minification.
-* Compression.
-* Build tooling.
-* Component implementation complexity.
+- Babel or TypeScript configuration.
+- Target browser compatibility.
+- Minification.
+- Compression.
+- Build tooling.
+- Component implementation complexity.
 
 Modern browsers support native ES classes, so class syntax does not necessarily need to be transformed into verbose ES5 helper functions.
 
@@ -161,7 +168,7 @@ export function calculateTax(amount) {
 }
 
 export function calculateDiscount(amount) {
-  return amount * 0.10;
+  return amount * 0.1;
 }
 ```
 
@@ -203,12 +210,12 @@ Class components have JavaScript class instances. Function components don't have
 
 Memory usage depends on:
 
-* Number of mounted components.
-* State and props retained.
-* Closures and references.
-* Effects and subscriptions.
-* Application data.
-* Component architecture.
+- Number of mounted components.
+- State and props retained.
+- Closures and references.
+- Effects and subscriptions.
+- Application data.
+- Component architecture.
 
 Therefore, you should not claim that function components always consume less memory.
 
@@ -216,13 +223,9 @@ Therefore, you should not claim that function components always consume less mem
 
 Consider:
 
-```jsx
+```js
 function Button() {
-  return (
-    <button onClick={() => console.log("Clicked")}>
-      Click
-    </button>
-  );
+  return <button onClick={() => console.log("Clicked")}>Click</button>;
 }
 ```
 
@@ -245,7 +248,7 @@ class UserList extends React.PureComponent {
   render() {
     return (
       <div>
-        {this.props.users.map(user => (
+        {this.props.users.map((user) => (
           <p key={user.id}>{user.name}</p>
         ))}
       </div>
@@ -262,7 +265,7 @@ class UserList extends React.PureComponent {
 const UserList = React.memo(function UserList({ users }) {
   return (
     <div>
-      {users.map(user => (
+      {users.map((user) => (
         <p key={user.id}>{user.name}</p>
       ))}
     </div>
@@ -276,10 +279,10 @@ Both approaches can prevent unnecessary component rendering.
 
 However:
 
-* `React.memo` does not prevent updates caused by the component's own state.
-* Context changes can still cause a memoized component to render.
-* New object and function references can defeat shallow comparison.
-* Neither guarantees that the entire subtree will avoid all work.
+- `React.memo` does not prevent updates caused by the component's own state.
+- Context changes can still cause a memoized component to render.
+- New object and function references can defeat shallow comparison.
+- Neither guarantees that the entire subtree will avoid all work.
 
 ## **4. Concurrent rendering: Are function components better?**
 
@@ -291,16 +294,16 @@ React's concurrent rendering architecture supports both class and function compo
 
 However, function components have access to modern Hooks such as:
 
-* `useTransition`
-* `useDeferredValue`
-* `useSyncExternalStore`
-* `useId`
+- `useTransition`
+- `useDeferredValue`
+- `useSyncExternalStore`
+- `useId`
 
 These APIs are not directly available to class components.
 
 Example:
 
-```jsx
+```js
 function SearchComponent({ products }) {
   const [search, setSearch] = useState("");
   const [deferredSearch, setDeferredSearch] = useState("");
@@ -315,22 +318,17 @@ function SearchComponent({ products }) {
     });
   };
 
-  const filteredProducts = products.filter(product =>
-    product.name
-      .toLowerCase()
-      .includes(deferredSearch.toLowerCase())
+  const filteredProducts = products.filter((product) =>
+    product.name.toLowerCase().includes(deferredSearch.toLowerCase()),
   );
 
   return (
     <>
-      <input
-        value={search}
-        onChange={e => handleSearch(e.target.value)}
-      />
+      <input value={search} onChange={(e) => handleSearch(e.target.value)} />
 
       {isPending && <span>Updating...</span>}
 
-      {filteredProducts.map(product => (
+      {filteredProducts.map((product) => (
         <div key={product.id}>{product.name}</div>
       ))}
     </>
@@ -356,7 +354,7 @@ Server Components cannot use client-only Hooks such as `useState` and `useEffect
 
 A typical Client Component begins with:
 
-```jsx
+```js
 "use client";
 
 import { useState } from "react";
@@ -364,11 +362,7 @@ import { useState } from "react";
 export default function Counter() {
   const [count, setCount] = useState(0);
 
-  return (
-    <button onClick={() => setCount(c => c + 1)}>
-      {count}
-    </button>
-  );
+  return <button onClick={() => setCount((c) => c + 1)}>{count}</button>;
 }
 ```
 
@@ -407,12 +401,12 @@ Yes, for many use cases. Both perform shallow comparisons, but they operate in d
 
 Possible reasons include:
 
-* Expensive calculations on every render.
-* Unnecessary child rendering.
-* Large context dependencies.
-* Recreated object and function props.
-* Inefficient effects.
-* Poor state placement.
+- Expensive calculations on every render.
+- Unnecessary child rendering.
+- Large context dependencies.
+- Recreated object and function props.
+- Inefficient effects.
+- Poor state placement.
 
 The component type itself is rarely the main bottleneck.
 
@@ -420,11 +414,11 @@ The component type itself is rarely the main bottleneck.
 
 Build both implementations under the same configuration and compare:
 
-* Minified JavaScript.
-* Gzip/Brotli transfer size.
-* Initial route JavaScript.
-* Total JavaScript.
-* Build output and dependency composition.
+- Minified JavaScript.
+- Gzip/Brotli transfer size.
+- Initial route JavaScript.
+- Total JavaScript.
+- Build output and dependency composition.
 
 Do not compare unrelated builds or use source-code size as a substitute for delivered bundle size.
 

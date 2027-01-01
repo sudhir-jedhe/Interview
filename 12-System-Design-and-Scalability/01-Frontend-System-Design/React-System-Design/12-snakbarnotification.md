@@ -136,7 +136,7 @@ src/
 
 # 1. SnackBarProvider.jsx
 
-```jsx
+```js
 import { createContext, useState, useCallback } from "react";
 
 import SnackBarContainer from "./SnackBarContainer";
@@ -188,7 +188,7 @@ export function SnackBarProvider({ children }) {
 
 # 2. useSnackBar.js
 
-```jsx
+```js
 import { useContext } from "react";
 
 import { SnackBarContext } from "./SnackBarProvider";
@@ -202,7 +202,7 @@ export function useSnackBar() {
 
 # 3. SnackBarContainer.jsx
 
-```jsx
+```js
 import SnackBar from "./SnackBar";
 
 export default function SnackBarContainer({ snackBars, onClose }) {
@@ -220,7 +220,7 @@ export default function SnackBarContainer({ snackBars, onClose }) {
 
 # 4. SnackBar.jsx
 
-```jsx
+```js
 export default function SnackBar({ snack, onClose }) {
   const typeClass = {
     success: "snackbar-success",
@@ -247,7 +247,7 @@ export default function SnackBar({ snack, onClose }) {
 
 # 5. App.jsx
 
-```jsx
+```js
 import { SnackBarProvider } from "./snackbar/SnackBarProvider";
 
 import Demo from "./Demo";
@@ -267,7 +267,7 @@ export default function App() {
 
 # 6. Demo.jsx
 
-```jsx
+```js
 import { useSnackBar } from "./snackbar/useSnackBar";
 
 export default function Demo() {
@@ -469,7 +469,7 @@ Auto Dismiss
 
 ### 1. Global Access via Context
 
-```jsx
+```js
 useSnackBar();
 ```
 
@@ -501,7 +501,7 @@ setTimeout(() => remove(id), 3000);
 
 ### 4. Manual Close
 
-```jsx
+```js
 onClose = { onClose };
 ```
 
@@ -520,7 +520,7 @@ info
 
 ### 6. Accessibility
 
-```jsx
+```js
 role="alert"
 aria-live="assertive"
 ```
@@ -691,7 +691,7 @@ function handleMouseLeave() {
 
 ## SnackBar Component
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 export default function SnackBar({ snack, onClose }) {
@@ -792,7 +792,7 @@ Remove oldest
 
 ## Provider Update
 
-```jsx
+```js
 const MAX_SNACKS = 3;
 ```
 
@@ -800,7 +800,7 @@ const MAX_SNACKS = 3;
 
 ## Add SnackBar
 
-```jsx
+```js
 const addSnackBar = (snack) => {
   const id = ++idCounter;
 
@@ -866,7 +866,7 @@ until previous ones close
 
 ## Queue Version
 
-```jsx
+```js
 const queue = useRef([]);
 
 if (snackBars.length >= MAX_SNACKS) {
@@ -878,7 +878,7 @@ if (snackBars.length >= MAX_SNACKS) {
 
 Then when snack dismisses:
 
-```jsx
+```js
 function removeSnackBar(id) {
   setSnackBars((prev) => prev.filter((snack) => snack.id !== id));
 
@@ -922,7 +922,7 @@ const ICONS = {
 
 ## Icon Rendering
 
-```jsx
+```js
 <div className={`snackbar ${snack.type}`}>
   <span className="snackbar-icon">{ICONS[snack.type]}</span>
 
@@ -938,7 +938,7 @@ const ICONS = {
 
 For reusability:
 
-```jsx
+```js
 addSnackBar({
   type: "success",
   message: "Uploaded",
@@ -948,7 +948,7 @@ addSnackBar({
 
 Then:
 
-```jsx
+```js
 <span>{snack.icon || ICONS[snack.type]}</span>
 ```
 
@@ -958,7 +958,7 @@ Then:
 
 Better than emoji.
 
-```jsx
+```js
 <span>
   <svg width="18" height="18">
     ...
@@ -977,7 +977,7 @@ FontAwesome
 
 Example:
 
-```jsx
+```js
 import { CheckCircle, XCircle } from "lucide-react";
 ```
 
@@ -985,7 +985,7 @@ import { CheckCircle, XCircle } from "lucide-react";
 
 ## SnackBar With Icon
 
-```jsx
+```js
 export default function SnackBar({ snack, onClose }) {
   const Icon = snack.icon || ICONS[snack.type];
 

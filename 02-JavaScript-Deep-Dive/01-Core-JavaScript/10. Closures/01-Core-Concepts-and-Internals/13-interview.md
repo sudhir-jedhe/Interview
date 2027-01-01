@@ -11,9 +11,8 @@ function outerFunction(outerVariable) {
   };
 }
 
-const newFunction = outerFunction('outside');
-newFunction('inside'); // Output: Outer: outside, Inner: inside
-
+const newFunction = outerFunction("outside");
+newFunction("inside"); // Output: Outer: outside, Inner: inside
 ```
 
 ---
@@ -31,9 +30,8 @@ function createGreeting(greeting) {
   };
 }
 
-const sayHello = createGreeting('Hello');
-console.log(sayHello('Sudhir')); // Output: "Hello, Sudhir!"
-
+const sayHello = createGreeting("Hello");
+console.log(sayHello("Sudhir")); // Output: "Hello, Sudhir!"
 ```
 
 ---
@@ -47,7 +45,9 @@ function referenceDemo() {
   let count = 10;
 
   const getCount = () => count;
-  const increment = () => { count++; };
+  const increment = () => {
+    count++;
+  };
 
   return { getCount, increment };
 }
@@ -56,7 +56,6 @@ const counter = referenceDemo();
 console.log(counter.getCount()); // Output: 10
 counter.increment();
 console.log(counter.getCount()); // Output: 11 (Reflects modified variable reference)
-
 ```
 
 ---
@@ -67,7 +66,7 @@ Every JavaScript function object contains a hidden internal property named `[[En
 
 ```javascript
 function parentScope() {
-  const secretData = 'Encrypted Payload';
+  const secretData = "Encrypted Payload";
 
   function childScope() {
     // childScope.[[Environment]] points to parentScope's Lexical Environment
@@ -79,7 +78,6 @@ function parentScope() {
 
 const reveal = parentScope();
 reveal(); // Output: "Encrypted Payload"
-
 ```
 
 ---
@@ -105,9 +103,8 @@ function BankAccount(initialBalance) {
 }
 
 const myAccount = BankAccount(1000);
-console.log(myAccount.deposit(500));  // Output: 1500
+console.log(myAccount.deposit(500)); // Output: 1500
 console.log(myAccount.withdraw(200)); // Output: 1300
-
 ```
 
 ---
@@ -119,8 +116,8 @@ console.log(myAccount.withdraw(200)); // Output: 1300
 ```javascript
 function blockScopeDemo() {
   if (true) {
-    const blockConst = 'Block Bound Value';
-    var functionVar = 'Function Bound Value';
+    const blockConst = "Block Bound Value";
+    var functionVar = "Function Bound Value";
 
     var getBlockConst = () => blockConst; // Binds to block scope
   }
@@ -133,7 +130,6 @@ function blockScopeDemo() {
 
 const closureFn = blockScopeDemo();
 console.log(closureFn()); // Output: "Block Bound Value"
-
 ```
 
 ---
@@ -144,10 +140,10 @@ If a closure attempts to access a variable that is neither declared within its l
 
 ```javascript
 function scopeChainTest() {
-  const definedVar = 'I exist';
+  const definedVar = "I exist";
 
   return function () {
-    console.log(definedVar);  // Resolves via scope chain
+    console.log(definedVar); // Resolves via scope chain
     console.log(undefinedVar); // Throws ReferenceError: undefinedVar is not defined
   };
 }
@@ -158,7 +154,6 @@ try {
 } catch (error) {
   console.error(error.message); // Output: "undefinedVar is not defined"
 }
-
 ```
 
 ---
@@ -172,18 +167,17 @@ function setupEventListener() {
   const clickCount = 0;
 
   // Closure created without returning a function!
-  document.getElementById('btn')?.addEventListener('click', function () {
+  document.getElementById("btn")?.addEventListener("click", function () {
     console.log(`Button clicked!`);
   });
 }
 
 function runTimer() {
-  const message = 'Executed after 1 second';
+  const message = "Executed after 1 second";
   setTimeout(() => {
     console.log(message); // Closure over runTimer scope
   }, 1000);
 }
-
 ```
 
 ---
@@ -193,19 +187,18 @@ function runTimer() {
 **Lexical scope** (also called static scope) means that the accessibility of variables is determined by the physical location where functions and blocks are written in the source code at author time—not where they are invoked at runtime.
 
 ```javascript
-const x = 'Global X';
+const x = "Global X";
 
 function foo() {
   console.log(x); // Looks up where foo was DECLARED (Global scope)
 }
 
 function bar() {
-  const x = 'Local Bar X';
+  const x = "Local Bar X";
   foo(); // Called here, but prints Global X because of lexical scoping!
 }
 
 bar(); // Output: "Global X"
-
 ```
 
 ---
@@ -229,11 +222,10 @@ function createIdGenerator(prefix) {
   };
 }
 
-const generateUserId = createIdGenerator('usr');
+const generateUserId = createIdGenerator("usr");
 console.log(generateUserId()); // "usr_1"
 console.log(generateUserId()); // "usr_2"
 // id is completely protected from direct external tampering!
-
 ```
 
 ---
@@ -246,15 +238,14 @@ However, modern JavaScript engines (like V8) optimize functions at compile time:
 
 ```javascript
 function outer() {
-  const unusedData = 'Unused';
-  const usedData = 'Retained';
+  const unusedData = "Unused";
+  const usedData = "Retained";
 
   return function inner() {
     // V8 creates a closure snapshot containing ONLY 'usedData'
     console.log(usedData);
   };
 }
-
 ```
 
 ---
@@ -274,7 +265,6 @@ for (var i = 1; i <= 3; i++) {
 // "var count: 4"
 // "var count: 4"
 // "var count: 4"
-
 ```
 
 ---
@@ -293,7 +283,6 @@ for (let i = 1; i <= 3; i++) {
   }, 100);
 }
 // Output: "let count: 1", "let count: 2", "let count: 3"
-
 ```
 
 #### Solution B: IIFE (Immediately Invoked Function Expression)
@@ -309,7 +298,6 @@ for (var i = 1; i <= 3; i++) {
     }, 100);
   })(i);
 }
-
 ```
 
 ---
@@ -321,27 +309,26 @@ for (var i = 1; i <= 3; i++) {
 ```javascript
 // ❌ MEMORY LEAK RISK
 function attachLeak() {
-  const hugePayload = new Array(10000000).fill('Data'); // ~80MB
+  const hugePayload = new Array(10000000).fill("Data"); // ~80MB
 
-  const element = document.getElementById('button');
-  
-  element.addEventListener('click', function () {
+  const element = document.getElementById("button");
+
+  element.addEventListener("click", function () {
     // Closure retains 'hugePayload' in heap memory even if never referenced!
-    console.log('Button Clicked');
+    console.log("Button Clicked");
   });
 }
 
 // ✅ FIX: Clean up event listeners or nullify large references
 function attachClean() {
-  let hugePayload = new Array(10000000).fill('Data');
+  let hugePayload = new Array(10000000).fill("Data");
   const dataLength = hugePayload.length;
   hugePayload = null; // Unbinds heavy payload memory before closure registration
 
-  document.getElementById('button')?.addEventListener('click', function () {
+  document.getElementById("button")?.addEventListener("click", function () {
     console.log(`Length was: ${dataLength}`);
   });
 }
-
 ```
 
 ---
@@ -355,13 +342,12 @@ function setupFormHandler(formId) {
   const submissionTimestamp = Date.now();
 
   const formElement = document.getElementById(formId);
-  formElement?.addEventListener('submit', function (event) {
+  formElement?.addEventListener("submit", function (event) {
     event.preventDefault();
     // Accesses 'submissionTimestamp' via closure when user submits later
     console.log(`Form ${formId} initialized at: ${submissionTimestamp}`);
   });
 }
-
 ```
 
 ---
@@ -380,11 +366,10 @@ function performHeavyComputation() {
 
   return function (dataArray) {
     // Copy to local variable if accessed millions of times in a loop
-    const factor = globalFactor; 
+    const factor = globalFactor;
     return dataArray.map((x) => x * factor);
   };
 }
-
 ```
 
 ---
@@ -397,7 +382,6 @@ function performHeavyComputation() {
 const multiply = (a) => (b) => a * b;
 const double = multiply(2);
 console.log(double(5)); // 10
-
 ```
 
 #### B. Module Pattern
@@ -407,11 +391,14 @@ const UserModule = (function () {
   const privateUsers = []; // Private state
 
   return {
-    addUser(name) { privateUsers.push(name); },
-    getUsers() { return [...privateUsers]; },
+    addUser(name) {
+      privateUsers.push(name);
+    },
+    getUsers() {
+      return [...privateUsers];
+    },
   };
 })();
-
 ```
 
 #### C. Higher-Order Callbacks (`map`, `filter`, `debounce`)
@@ -424,7 +411,6 @@ function debounce(fn, delay) {
     timer = setTimeout(() => fn.apply(this, args), delay);
   };
 }
-
 ```
 
 ---
@@ -445,7 +431,6 @@ function levelOne(a) {
 
 const sumFn = levelOne(10)(20);
 console.log(sumFn(30)); // Output: 60
-
 ```
 
 ---
@@ -456,20 +441,19 @@ Closure variables are eligible for Garbage Collection (GC) **only when there are
 
 ```javascript
 function createStore() {
-  let heavyData = { data: 'Heavy Heap Memory' };
+  let heavyData = { data: "Heavy Heap Memory" };
 
   return function () {
     console.log(heavyData.data);
   };
 }
 
-let storeRunner = createStore(); 
+let storeRunner = createStore();
 // 'heavyData' CANNOT be garbage collected right now.
 
-storeRunner = null; 
+storeRunner = null;
 // The inner function reference is now disconnected!
 // 'heavyData' is marked for Garbage Collection and swept during the next GC cycle.
-
 ```
 
 ---
@@ -482,8 +466,8 @@ storeRunner = null;
 
 When a React component re-renders, new state values are created. If an asynchronous function or `useEffect` captures a variable from a previous render pass without proper dependency management, it suffers from a **stale closure**.
 
-```tsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 export const CounterComponent: React.FC = () => {
   const [count, setCount] = useState(0);
@@ -509,7 +493,6 @@ export const CounterComponent: React.FC = () => {
 // ✅ FIX FOR REACT STALE CLOSURES:
 // Pass a functional state updater: setCount(prev => prev + 1)
 // OR include 'count' in the useEffect dependency array: [count]
-
 ```
 
 Here is a clean, consolidated guide on **JavaScript Closures**: what they are, how they work under the hood, key practical use cases, classic pitfalls, memory management, and how they power modern React hooks.
@@ -524,7 +507,7 @@ A **closure** is a core JavaScript concept that allows an inner function to reta
 
 ```javascript
 function outer() {
-  const message = 'Hello World';
+  const message = "Hello World";
 
   function inner() {
     console.log(message);
@@ -535,7 +518,6 @@ function outer() {
 
 const innerFunc = outer();
 innerFunc(); // Output: 'Hello World'
-
 ```
 
 ### Step-by-Step Execution Mechanics
@@ -570,15 +552,14 @@ function createBankAccount(initialBalance) {
     },
     getBalance() {
       return balance;
-    }
+    },
   };
 }
 
 const myAccount = createBankAccount(100);
-console.log(myAccount.deposit(50));   // Balance: $150
-console.log(myAccount.withdraw(30));  // Balance: $120
-console.log(myAccount.balance);       // undefined (Protected!)
-
+console.log(myAccount.deposit(50)); // Balance: $150
+console.log(myAccount.withdraw(30)); // Balance: $120
+console.log(myAccount.balance); // undefined (Protected!)
 ```
 
 ---
@@ -589,11 +570,11 @@ Closures preserve contextual data across asynchronous user actions or DOM events
 
 ```javascript
 function attachClickTracking(productId) {
-  const button = document.createElement('button');
+  const button = document.createElement("button");
   button.innerText = `Buy Product ${productId}`;
 
   // Closure preserves 'productId' for this specific button instance
-  button.addEventListener('click', function() {
+  button.addEventListener("click", function () {
     console.log(`Sending analytics: User clicked product ${productId}`);
   });
 
@@ -603,7 +584,6 @@ function attachClickTracking(productId) {
 // Generates independent closure scopes per call
 attachClickTracking(101);
 attachClickTracking(102);
-
 ```
 
 ---
@@ -615,19 +595,18 @@ Closures allow you to generate specialized configuration functions pre-loaded wi
 ```javascript
 function createAPIClient(baseURL) {
   // Closure remembers the base URL
-  return async function(endpoint) {
+  return async function (endpoint) {
     const fullURL = `${baseURL}/${endpoint}`;
     console.log(`Fetching data from: ${fullURL}`);
     // return fetch(fullURL)...
   };
 }
 
-const devFetch = createAPIClient('https://dev.api.company.com');
-const prodFetch = createAPIClient('https://api.company.com');
+const devFetch = createAPIClient("https://dev.api.company.com");
+const prodFetch = createAPIClient("https://api.company.com");
 
-devFetch('users');  // Fetching data from: https://dev.api.company.com/users
-prodFetch('users'); // Fetching data from: https://api.company.com/users
-
+devFetch("users"); // Fetching data from: https://dev.api.company.com/users
+prodFetch("users"); // Fetching data from: https://api.company.com/users
 ```
 
 ---
@@ -640,7 +619,7 @@ Closures enable function result caching across calls without polluting the globa
 function createHeavyCalculator() {
   const cache = {}; // Private cache persistent via closure
 
-  return function(num) {
+  return function (num) {
     if (num in cache) {
       return `[Cache Hit] Result: ${cache[num]}`;
     }
@@ -656,7 +635,6 @@ function createHeavyCalculator() {
 const calculate = createHeavyCalculator();
 console.log(calculate(10)); // [Calculated] Result: 20
 console.log(calculate(10)); // [Cache Hit] Result: 20
-
 ```
 
 ---
@@ -669,7 +647,7 @@ A standard interview question illustrates the behavior of closures combined with
 
 ```javascript
 for (var i = 0; i < 3; i++) {
-  setTimeout(function() {
+  setTimeout(function () {
     console.log(`Index: ${i}`);
   }, 100);
 }
@@ -678,10 +656,9 @@ for (var i = 0; i < 3; i++) {
 // Index: 3
 // Index: 3
 // Index: 3
-
 ```
 
-* **Why it fails:** `var` is function-scoped, not block-scoped. All three callbacks share the exact same `i` binding. By the time the `setTimeout` timers execute after 100ms, the loop has finished and `i` equals `3`.
+- **Why it fails:** `var` is function-scoped, not block-scoped. All three callbacks share the exact same `i` binding. By the time the `setTimeout` timers execute after 100ms, the loop has finished and `i` equals `3`.
 
 ---
 
@@ -689,7 +666,7 @@ for (var i = 0; i < 3; i++) {
 
 ```javascript
 for (let i = 0; i < 3; i++) {
-  setTimeout(function() {
+  setTimeout(function () {
     console.log(`Index: ${i}`);
   }, 100);
 }
@@ -698,10 +675,9 @@ for (let i = 0; i < 3; i++) {
 // Index: 0
 // Index: 1
 // Index: 2
-
 ```
 
-* **Why it works:** `let` creates a **new variable binding and scope block for every single loop iteration**. Each callback closes over its own unique instance of `i`.
+- **Why it works:** `let` creates a **new variable binding and scope block for every single loop iteration**. Each callback closes over its own unique instance of `i`.
 
 ---
 
@@ -709,8 +685,8 @@ for (let i = 0; i < 3; i++) {
 
 ```javascript
 for (var i = 0; i < 3; i++) {
-  (function(index) {
-    setTimeout(function() {
+  (function (index) {
+    setTimeout(function () {
       console.log(`Index: ${index}`);
     }, 100);
   })(i); // Passes 'i' into an isolated function scope parameter
@@ -720,7 +696,6 @@ for (var i = 0; i < 3; i++) {
 // Index: 0
 // Index: 1
 // Index: 2
-
 ```
 
 ---
@@ -737,7 +712,7 @@ If a closure holds a reference to a large array or DOM node and that inner funct
 function longRunningTask() {
   const largeData = new Array(1000000).fill("🚨"); // Consumes RAM
 
-  return function() {
+  return function () {
     console.log("Active handler");
   };
 }
@@ -748,7 +723,6 @@ leak();
 
 // 💡 FIX: Explicitly nullify the reference to free memory for GC
 leak = null;
-
 ```
 
 ---
@@ -757,7 +731,7 @@ leak = null;
 
 React Functional Components run on every render. Hooks like `useState` rely directly on closures to persist state between re-renders across the component lifecycle:
 
-```jsx
+```js
 // Simplified conceptual implementation of useState using closures
 let componentState; // Shared state reference preserved via closure
 
@@ -773,14 +747,13 @@ function useState(initialValue) {
 
   return [componentState, setState];
 }
-
 ```
 
 #### Stale Closures in `useEffect`
 
 If a closure inside a React `useEffect` or event handler references a state variable without listing it in the dependency array, it captures the **initial render's value** permanently (a "stale closure"):
 
-```jsx
+```js
 // ❌ Stale Closure: Always increments based on initial count (0)
 useEffect(() => {
   const timer = setInterval(() => {
@@ -788,5 +761,4 @@ useEffect(() => {
   }, 1000);
   return () => clearInterval(timer);
 }, []); // Empty dependency array captures stale `count = 0`
-
 ```

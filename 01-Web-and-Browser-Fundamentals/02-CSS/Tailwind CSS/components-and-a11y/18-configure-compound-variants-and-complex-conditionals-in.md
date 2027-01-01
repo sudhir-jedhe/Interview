@@ -56,12 +56,14 @@ export const badgeVariants = cva(
       {
         intent: "primary",
         appearance: "outline",
-        className: "border-indigo-500/40 hover:bg-indigo-50 dark:hover:bg-indigo-950/40",
+        className:
+          "border-indigo-500/40 hover:bg-indigo-50 dark:hover:bg-indigo-950/40",
       },
       {
         intent: "success",
         appearance: "outline",
-        className: "border-emerald-500/40 hover:bg-emerald-50 dark:hover:bg-emerald-950/40",
+        className:
+          "border-emerald-500/40 hover:bg-emerald-50 dark:hover:bg-emerald-950/40",
       },
 
       /* --- Soft/Subtle Appearances (Translucent backgrounds) --- */
@@ -87,16 +89,15 @@ export const badgeVariants = cva(
       appearance: "solid",
       size: "md",
     },
-  }
+  },
 );
-
 ```
 
 ---
 
 ### 2. Array Matching (OR Conditionals)
 
-Instead of writing repetitive compound variant objects, pass an **array of strings** to any variant key to apply classes when *any* of the values match.
+Instead of writing repetitive compound variant objects, pass an **array of strings** to any variant key to apply classes when _any_ of the values match.
 
 ```typescript
 export const buttonVariants = cva(
@@ -105,8 +106,10 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary: "bg-indigo-600 text-white",
-        secondary: "bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white",
-        outline: "border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-200",
+        secondary:
+          "bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white",
+        outline:
+          "border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-200",
         ghost: "text-slate-700 dark:text-slate-200",
       },
       size: {
@@ -146,9 +149,8 @@ export const buttonVariants = cva(
       size: "md",
       isIconOnly: false,
     },
-  }
+  },
 );
-
 ```
 
 ---
@@ -164,7 +166,8 @@ export const inputVariants = cva(
     variants: {
       hasError: {
         true: "border-rose-500 text-rose-900 dark:text-rose-200 focus:ring-2 focus:ring-rose-500/20",
-        false: "border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20",
+        false:
+          "border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20",
       },
       disabled: {
         true: "cursor-not-allowed opacity-50 bg-slate-100 dark:bg-slate-800",
@@ -200,9 +203,8 @@ export const inputVariants = cva(
       isLoading: false,
       size: "md",
     },
-  }
+  },
 );
-
 ```
 
 ---
@@ -211,7 +213,7 @@ export const inputVariants = cva(
 
 When styling compound components (such as an Alert containing an icon, title, and container), define complementary variant generators to keep states in sync:
 
-```tsx
+```js
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
@@ -295,6 +297,6 @@ export function Alert({
 
 ### Best Practices
 
-* **Narrow Base Classes:** Keep base strings dedicated to layout geometry (`flex`, `items-center`, `rounded`) and transitions. Defer color palettes and borders to `variants` and `compoundVariants`.
-* **Use `cn()` at the Boundary:** Always wrap your CVA executions in a `cn()` helper (`twMerge(clsx(...))`) to guarantee consumer `className` props override compound variant classes without specificity issues.
-* **Leverage Array Conditions:** Group matching variants using arrays (`variant: ["ghost", "subtle"]`) rather than duplicating rules.
+- **Narrow Base Classes:** Keep base strings dedicated to layout geometry (`flex`, `items-center`, `rounded`) and transitions. Defer color palettes and borders to `variants` and `compoundVariants`.
+- **Use `cn()` at the Boundary:** Always wrap your CVA executions in a `cn()` helper (`twMerge(clsx(...))`) to guarantee consumer `className` props override compound variant classes without specificity issues.
+- **Leverage Array Conditions:** Group matching variants using arrays (`variant: ["ghost", "subtle"]`) rather than duplicating rules.

@@ -4,7 +4,7 @@
 
 ## Syntax
 
-```tsx
+```js
 const deferredValue = useDeferredValue(value, initialValue?);
 
 ```
@@ -29,7 +29,7 @@ const deferredValue = useDeferredValue(value, initialValue?);
 
 Use `useDeferredValue` when passing a fast-changing state (like text input) down to a slow, heavy child component:
 
-```tsx
+```js
 import { useState, useDeferredValue, memo } from "react";
 
 export function SearchPage() {
@@ -113,7 +113,7 @@ Here is the direct comparison: **`useTransition` wraps the code that changes sta
 
 Use this when you write the event handler that updates state:
 
-```tsx
+```js
 function SearchPage() {
   const [query, setQuery] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -140,7 +140,7 @@ function SearchPage() {
 
 Use this when receiving a value from an external source or parent component where you don't control `setQuery`:
 
-```tsx
+```js
 function SearchPage({ externalQuery }: { externalQuery: string }) {
   // 1. Wrap incoming prop/value directly
   const deferredQuery = useDeferredValue(externalQuery);

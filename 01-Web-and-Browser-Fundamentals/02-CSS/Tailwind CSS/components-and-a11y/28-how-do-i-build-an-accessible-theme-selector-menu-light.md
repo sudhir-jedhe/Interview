@@ -13,7 +13,7 @@ npm install @radix-ui/react-dropdown-menu next-themes lucide-react
 
 ### Step 2: Build the Accessible Theme Selector Component
 
-```tsx
+```js
 // components/ThemeSelector.tsx
 "use client";
 
@@ -34,20 +34,16 @@ export function ThemeSelector() {
   if (!mounted) {
     // Skeleton placeholder matching trigger geometry to prevent layout shift
     return (
-      <div 
-        className="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 animate-pulse" 
-        aria-hidden="true" 
+      <div
+        className="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 animate-pulse"
+        aria-hidden="true"
       />
     );
   }
 
   // Determine active icon on trigger based on resolved theme
   const CurrentIcon =
-    theme === "system"
-      ? Laptop
-      : resolvedTheme === "dark"
-      ? Moon
-      : Sun;
+    theme === "system" ? Laptop : resolvedTheme === "dark" ? Moon : Sun;
 
   return (
     <DropdownMenu.Root>
@@ -57,7 +53,10 @@ export function ThemeSelector() {
           aria-label={`Select display theme. Current theme is ${theme}`}
           className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          <CurrentIcon className="h-4 w-4 transition-transform active:scale-90" aria-hidden="true" />
+          <CurrentIcon
+            className="h-4 w-4 transition-transform active:scale-90"
+            aria-hidden="true"
+          />
         </button>
       </DropdownMenu.Trigger>
 
@@ -77,10 +76,16 @@ export function ThemeSelector() {
               value="light"
               className="relative flex cursor-pointer select-none items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-slate-700 outline-none transition-colors data-[highlighted]:bg-slate-100 data-[highlighted]:text-slate-900 dark:text-slate-300 dark:data-[highlighted]:bg-slate-800 dark:data-[highlighted]:text-white"
             >
-              <Sun className="h-4 w-4 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+              <Sun
+                className="h-4 w-4 text-slate-500 dark:text-slate-400"
+                aria-hidden="true"
+              />
               <span className="flex-1">Light</span>
               <DropdownMenu.ItemIndicator>
-                <Check className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                <Check
+                  className="h-4 w-4 text-indigo-600 dark:text-indigo-400"
+                  aria-hidden="true"
+                />
               </DropdownMenu.ItemIndicator>
             </DropdownMenu.RadioItem>
 
@@ -88,10 +93,16 @@ export function ThemeSelector() {
               value="dark"
               className="relative flex cursor-pointer select-none items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-slate-700 outline-none transition-colors data-[highlighted]:bg-slate-100 data-[highlighted]:text-slate-900 dark:text-slate-300 dark:data-[highlighted]:bg-slate-800 dark:data-[highlighted]:text-white"
             >
-              <Moon className="h-4 w-4 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+              <Moon
+                className="h-4 w-4 text-slate-500 dark:text-slate-400"
+                aria-hidden="true"
+              />
               <span className="flex-1">Dark</span>
               <DropdownMenu.ItemIndicator>
-                <Check className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                <Check
+                  className="h-4 w-4 text-indigo-600 dark:text-indigo-400"
+                  aria-hidden="true"
+                />
               </DropdownMenu.ItemIndicator>
             </DropdownMenu.RadioItem>
 
@@ -99,10 +110,16 @@ export function ThemeSelector() {
               value="system"
               className="relative flex cursor-pointer select-none items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-slate-700 outline-none transition-colors data-[highlighted]:bg-slate-100 data-[highlighted]:text-slate-900 dark:text-slate-300 dark:data-[highlighted]:bg-slate-800 dark:data-[highlighted]:text-white"
             >
-              <Laptop className="h-4 w-4 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+              <Laptop
+                className="h-4 w-4 text-slate-500 dark:text-slate-400"
+                aria-hidden="true"
+              />
               <span className="flex-1">System</span>
               <DropdownMenu.ItemIndicator>
-                <Check className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                <Check
+                  className="h-4 w-4 text-indigo-600 dark:text-indigo-400"
+                  aria-hidden="true"
+                />
               </DropdownMenu.ItemIndicator>
             </DropdownMenu.RadioItem>
           </DropdownMenu.RadioGroup>
@@ -111,7 +128,6 @@ export function ThemeSelector() {
     </DropdownMenu.Root>
   );
 }
-
 ```
 
 ---
@@ -136,7 +152,9 @@ Ensure the menu adheres to keyboard accessibility and screen reader expectations
 // e2e/theme-selector.spec.ts
 import { test, expect } from "@playwright/test";
 
-test("ThemeSelector keyboard navigation and state selection", async ({ page }) => {
+test("ThemeSelector keyboard navigation and state selection", async ({
+  page,
+}) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
 
@@ -160,5 +178,4 @@ test("ThemeSelector keyboard navigation and state selection", async ({ page }) =
   await expect(page.locator("html")).toHaveClass(/dark/);
   await expect(trigger).toBeFocused();
 });
-
 ```

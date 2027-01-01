@@ -1,14 +1,14 @@
 # `useEffect` Mechanics and Timing
 
-`useEffect(fn, deps)` schedules `fn` to run *after* React commits the render's output to the DOM — not during render. This matters: effects can safely read the actual DOM, and they never block the browser from painting (unlike `useLayoutEffect`, covered in `06-uselayouteffect-and-effects-as-synchronization.md`).
+`useEffect(fn, deps)` schedules `fn` to run _after_ React commits the render's output to the DOM — not during render. This matters: effects can safely read the actual DOM, and they never block the browser from painting (unlike `useLayoutEffect`, covered in `06-uselayouteffect-and-effects-as-synchronization.md`).
 
-```jsx
+```js
 function Example() {
-  console.log('1: render');
+  console.log("1: render");
   React.useEffect(() => {
-    console.log('3: effect, after paint');
+    console.log("3: effect, after paint");
   });
-  console.log('2: still rendering');
+  console.log("2: still rendering");
   return <div>hi</div>;
 }
 // Order: "1: render", "2: still rendering", (React commits to DOM), "3: effect"

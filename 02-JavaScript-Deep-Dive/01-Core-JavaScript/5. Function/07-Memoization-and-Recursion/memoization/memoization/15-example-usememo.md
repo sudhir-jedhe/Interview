@@ -2,25 +2,17 @@
 
 ## Problem
 
-```jsx
+```js
 function App() {
+  const [count, setCount] = useState(0);
 
-  const [count, setCount] =
-    useState(0);
+  const [text, setText] = useState("");
 
-  const [text, setText] =
-    useState("");
-
-  const expensiveValue =
-    expensiveCalculation(count);
+  const expensiveValue = expensiveCalculation(count);
 
   return (
     <>
-      <input
-        onChange={e =>
-          setText(e.target.value)
-        }
-      />
+      <input onChange={(e) => setText(e.target.value)} />
 
       <p>{expensiveValue}</p>
     </>
@@ -45,19 +37,14 @@ expensiveCalculation()
 
 to run repeatedly.
 
-***
+---
 
 > **Solution:**
 
-```jsx
-const expensiveValue =
-  useMemo(() => {
-
-    return expensiveCalculation(
-      count
-    );
-
-  }, [count]);
+```js
+const expensiveValue = useMemo(() => {
+  return expensiveCalculation(count);
+}, [count]);
 ```
 
 Now:
@@ -70,5 +57,4 @@ Count Change
 ✅ Recalculation
 ```
 
-***
-
+---

@@ -15,15 +15,14 @@ In React 19, **resource preloading moves directly into component logic**. React 
 React 19 introduces six functions inside `react-dom` to control network connection setup, asset downloading, and module initialization:
 
 ```typescript
-import { 
-  prefetchDNS, 
-  preconnect, 
-  preload, 
-  preloadModule, 
-  preinit, 
-  preinitModule 
-} from 'react-dom';
-
+import {
+  prefetchDNS,
+  preconnect,
+  preload,
+  preloadModule,
+  preinit,
+  preinitModule,
+} from "react-dom";
 ```
 
 | API Function                      | What It Does                                               | Common Use Case                                          |
@@ -41,53 +40,55 @@ import {
 
 Below is an example showing how these APIs integrate directly into component life cycles, user interactions, and event handlers.
 
-```jsx
-import React from 'react';
-import { 
-  prefetchDNS, 
-  preconnect, 
-  preload, 
-  preinit, 
-  preloadModule 
-} from 'react-dom';
+```js
+import React from "react";
+import {
+  prefetchDNS,
+  preconnect,
+  preload,
+  preinit,
+  preloadModule,
+} from "react-dom";
 
 export function ProductDetails({ product }) {
   // 1. Establish early network connections during component render
-  prefetchDNS('https://analytics.example.com');
-  preconnect('https://cdn.myshop.com', { crossOrigin: 'anonymous' });
+  prefetchDNS("https://analytics.example.com");
+  preconnect("https://cdn.myshop.com", { crossOrigin: "anonymous" });
 
   // 2. Preload critical above-the-fold assets (Hero Image & Web Font)
-  preload(product.heroImageUrl, { as: 'image', fetchPriority: 'high' });
-  preload('/fonts/Inter-Bold.woff2', { 
-    as: 'font', 
-    type: 'font/woff2', 
-    crossOrigin: 'anonymous' 
+  preload(product.heroImageUrl, { as: "image", fetchPriority: "high" });
+  preload("/fonts/Inter-Bold.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
   });
 
   // 3. Preinit: Download AND execute a third-party SDK script immediately
-  preinit('https://checkout.stripe.com/v3.js', { as: 'script' });
+  preinit("https://checkout.stripe.com/v3.js", { as: "script" });
 
   // 4. Preload dynamic modules on user hover/interaction
   const handleMouseEnterReviews = () => {
     // Preload heavy review chart module before user clicks!
-    preloadModule('/modules/ReviewAnalyticsChart.js', { as: 'script' });
+    preloadModule("/modules/ReviewAnalyticsChart.js", { as: "script" });
   };
 
   return (
     <div className="product-page">
       <h1>{product.name}</h1>
-      
+
       {/* Hero Image */}
       <img src={product.heroImageUrl} alt={product.name} />
 
       {/* Dynamic hover trigger */}
-      <button onMouseEnter={handleMouseEnterReviews} onClick={() => alert("Open Reviews")}>
+      <button
+        onMouseEnter={handleMouseEnterReviews}
+        onClick={() => alert("Open Reviews")}
+      >
         View Customer Reviews
       </button>
     </div>
   );
 }
-
 ```
 
 ---
@@ -96,16 +97,15 @@ export function ProductDetails({ product }) {
 
 ### A. Dynamic & Context-Aware Optimizations
 
-Instead of statically listing dozens of `<link>` tags inside a static HTML `<head>` for assets that *might* be used, components can now conditionally trigger preloads based on **props, route parameters, or fetched data**.
+Instead of statically listing dozens of `<link>` tags inside a static HTML `<head>` for assets that _might_ be used, components can now conditionally trigger preloads based on **props, route parameters, or fetched data**.
 
-```jsx
+```js
 function UserGallery({ userTier }) {
-  if (userTier === 'VIP') {
+  if (userTier === "VIP") {
     // Dynamically preload 4K video assets only for VIP users
-    preload('/assets/vip-stream.mp4', { as: 'video' });
+    preload("/assets/vip-stream.mp4", { as: "video" });
   }
 }
-
 ```
 
 ### B. Automatic Deduplication

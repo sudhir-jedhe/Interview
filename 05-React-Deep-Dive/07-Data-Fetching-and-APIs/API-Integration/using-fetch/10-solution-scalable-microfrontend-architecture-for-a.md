@@ -54,10 +54,10 @@ The problem is that different teams may use different React versions.
 
 For example:
 
-* Customer Profile uses React 18.
-* Account Dashboard uses React 18.
-* Payments uses React 19.
-* Investments uses React 18.
+- Customer Profile uses React 18.
+- Account Dashboard uses React 18.
+- Payments uses React 19.
+- Investments uses React 18.
 
 If multiple React instances are loaded into the same application, problems can occur, especially when components and hooks cross React instance boundaries.
 
@@ -70,9 +70,7 @@ For microfrontends that render React components directly into the same React app
 Example: Payments `webpack.config.js`.
 
 ```javascript
-
-const ModuleFederationPlugin =
-  require("webpack/lib/container/ModuleFederationPlugin");
+const ModuleFederationPlugin = require("webpack/lib/container/ModuleFederationPlugin");
 
 module.exports = {
   plugins: [
@@ -82,24 +80,23 @@ module.exports = {
       filename: "remoteEntry.js",
 
       exposes: {
-        "./PaymentsApp": "./src/PaymentsApp"
+        "./PaymentsApp": "./src/PaymentsApp",
       },
 
       shared: {
         react: {
           singleton: true,
-          requiredVersion: "^18.2.0"
+          requiredVersion: "^18.2.0",
         },
 
         "react-dom": {
           singleton: true,
-          requiredVersion: "^18.2.0"
-        }
-      }
-    })
-  ]
+          requiredVersion: "^18.2.0",
+        },
+      },
+    }),
+  ],
 };
-
 ```
 
 Host configuration:
@@ -109,30 +106,26 @@ new ModuleFederationPlugin({
   name: "bankingShell",
 
   remotes: {
-    customer:
-      "customer@https://cdn.bank.com/customer/remoteEntry.js",
+    customer: "customer@https://cdn.bank.com/customer/remoteEntry.js",
 
-    dashboard:
-      "dashboard@https://cdn.bank.com/dashboard/remoteEntry.js",
+    dashboard: "dashboard@https://cdn.bank.com/dashboard/remoteEntry.js",
 
-    payments:
-      "payments@https://cdn.bank.com/payments/remoteEntry.js",
+    payments: "payments@https://cdn.bank.com/payments/remoteEntry.js",
 
-    investments:
-      "investments@https://cdn.bank.com/investments/remoteEntry.js"
+    investments: "investments@https://cdn.bank.com/investments/remoteEntry.js",
   },
 
   shared: {
     react: {
       singleton: true,
-      requiredVersion: "^18.2.0"
+      requiredVersion: "^18.2.0",
     },
 
     "react-dom": {
       singleton: true,
-      requiredVersion: "^18.2.0"
-    }
-  }
+      requiredVersion: "^18.2.0",
+    },
+  },
 });
 ```
 
@@ -150,10 +143,10 @@ Suppose the customer logs in through the Banking Shell.
 
 The customer navigates between:
 
-* Customer Profile.
-* Account Dashboard.
-* Payments.
-* Investments.
+- Customer Profile.
+- Account Dashboard.
+- Payments.
+- Investments.
 
 I would avoid implementing separate login and token-refresh logic inside every microfrontend.
 
@@ -161,29 +154,22 @@ Instead, authentication belongs to the application shell or a shared authenticat
 
 Responsibilities:
 
-* Login and logout.
-* Session validation.
-* Token refresh.
-* Authorization.
-* Session expiry.
-* Cross-tab session synchronization.
+- Login and logout.
+- Session validation.
+- Token refresh.
+- Authorization.
+- Session expiry.
+- Cross-tab session synchronization.
 
 ### **Example authentication context**
 
-```jsx
-import {
-  createContext,
-  useContext
-} from "react";
+```js
+import { createContext, useContext } from "react";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children, auth }) {
-  return (
-    <AuthContext.Provider value={auth}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={auth}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
@@ -217,11 +203,11 @@ function PaymentsApp() {
 
 For banking applications:
 
-* Prefer Secure, HttpOnly, SameSite cookies for session/refresh credentials where appropriate.
-* Do not expose refresh tokens to microfrontends.
-* Never trust frontend permission checks as the security boundary.
-* Every backend API must independently validate authentication and authorization.
-* Avoid storing sensitive credentials in localStorage.
+- Prefer Secure, HttpOnly, SameSite cookies for session/refresh credentials where appropriate.
+- Do not expose refresh tokens to microfrontends.
+- Never trust frontend permission checks as the security boundary.
+- Every backend API must independently validate authentication and authorization.
+- Avoid storing sensitive credentials in localStorage.
 
 The shell can expose a limited authentication interface, rather than exposing raw tokens.
 
@@ -246,10 +232,7 @@ A practical solution is to share a compatible React Query client instance throug
 ### **Shell configuration**
 
 ```javascript
-import {
-  QueryClient,
-  QueryClientProvider
-} from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const queryClient = new QueryClient();
 
@@ -271,10 +254,9 @@ export function useCustomer(customerId) {
   return useQuery({
     queryKey: ["customer", customerId],
 
-    queryFn: () =>
-      apiClient.get(`/customers/${customerId}`),
+    queryFn: () => apiClient.get(`/customers/${customerId}`),
 
-    staleTime: 60_000
+    staleTime: 60_000,
   });
 }
 ```
@@ -406,15 +388,13 @@ Possible strategies:
 
 Payments:
 
-```jsx
+```js
 import styles from "./Payments.module.css";
 
 function PaymentsApp() {
   return (
     <div className={styles.container}>
-      <button className={styles.payButton}>
-        Make Payment
-      </button>
+      <button className={styles.payButton}>Make Payment</button>
     </div>
   );
 }
@@ -459,9 +439,9 @@ function publishCustomerUpdate(customer) {
     new CustomEvent(CUSTOMER_UPDATED, {
       detail: {
         customerId: customer.id,
-        version: customer.version
-      }
-    })
+        version: customer.version,
+      },
+    }),
   );
 }
 ```
@@ -474,20 +454,14 @@ useEffect(() => {
     const { customerId } = event.detail;
 
     queryClient.invalidateQueries({
-      queryKey: ["customer", customerId]
+      queryKey: ["customer", customerId],
     });
   };
 
-  window.addEventListener(
-    "customer:updated",
-    handleCustomerUpdate
-  );
+  window.addEventListener("customer:updated", handleCustomerUpdate);
 
   return () => {
-    window.removeEventListener(
-      "customer:updated",
-      handleCustomerUpdate
-    );
+    window.removeEventListener("customer:updated", handleCustomerUpdate);
   };
 }, [queryClient]);
 ```
@@ -515,25 +489,13 @@ The shell can use React Router to select the relevant remote application.
 
 ```javascript
 <Routes>
-  <Route
-    path="/profile/*"
-    element={<CustomerRemote />}
-  />
+  <Route path="/profile/*" element={<CustomerRemote />} />
 
-  <Route
-    path="/accounts/*"
-    element={<DashboardRemote />}
-  />
+  <Route path="/accounts/*" element={<DashboardRemote />} />
 
-  <Route
-    path="/payments/*"
-    element={<PaymentsRemote />}
-  />
+  <Route path="/payments/*" element={<PaymentsRemote />} />
 
-  <Route
-    path="/investments/*"
-    element={<InvestmentsRemote />}
-  />
+  <Route path="/investments/*" element={<InvestmentsRemote />} />
 </Routes>
 ```
 
@@ -614,4 +576,3 @@ These are the deeper questions an interviewer may ask after your main answer:
 7. How would you implement a canary deployment and rollback for a remote application?
 
 **My recommendation for interview preparation:** Pay particular attention to questions 1, 3 and 4. They test whether you understand the operational limitations of Module Federation, not just its configuration.
-

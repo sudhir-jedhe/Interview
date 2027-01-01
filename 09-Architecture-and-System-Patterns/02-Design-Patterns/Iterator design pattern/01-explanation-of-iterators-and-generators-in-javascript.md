@@ -188,7 +188,10 @@ for (const item of set) {
   console.log(item); // 1, 2, 3
 }
 
-const map = new Map([["a", 1], ["b", 2]]);
+const map = new Map([
+  ["a", 1],
+  ["b", 2],
+]);
 for (const [key, value] of map) {
   console.log(key, value); // a 1, b 2
 }
@@ -211,7 +214,7 @@ These concepts can be used in various scenarios such as when dealing with asynch
 
 The **Iterator Pattern** is a behavioural design pattern that provides a way to access elements of a collection sequentially **without exposing its internal structure**.
 
-***
+---
 
 # Real World Example
 
@@ -228,14 +231,14 @@ Folder Structure
 Instead of:
 
 ```javascript
-employees[0]
-employees[1]
-employees[2]
+employees[0];
+employees[1];
+employees[2];
 ```
 
 We use an iterator to traverse the collection.
 
-***
+---
 
 # Built-in JavaScript Iterator
 
@@ -244,8 +247,7 @@ Arrays already implement the iterator pattern.
 ```javascript
 const arr = [10, 20, 30];
 
-const iterator =
-  arr[Symbol.iterator]();
+const iterator = arr[Symbol.iterator]();
 
 console.log(iterator.next());
 console.log(iterator.next());
@@ -262,7 +264,7 @@ Output:
 { value: undefined, done: true }
 ```
 
-***
+---
 
 # What is `next()`?
 
@@ -270,8 +272,7 @@ Every iterator returns:
 
 ```javascript
 {
-  value,
-  done
+  (value, done);
 }
 ```
 
@@ -291,7 +292,7 @@ Current Item = 10
 More Items Available
 ```
 
-***
+---
 
 # Custom Iterator Pattern
 
@@ -300,51 +301,39 @@ More Items Available
 ```javascript
 class Employees {
   constructor() {
-    this.data = [
-      "Sudhir",
-      "John",
-      "Sam"
-    ];
+    this.data = ["Sudhir", "John", "Sam"];
   }
 
   [Symbol.iterator]() {
-
     let index = 0;
 
-    const employees =
-      this.data;
+    const employees = this.data;
 
     return {
       next() {
-
-        if (
-          index <
-          employees.length
-        ) {
+        if (index < employees.length) {
           return {
-            value:
-              employees[index++],
-            done: false
+            value: employees[index++],
+            done: false,
           };
         }
 
         return {
           value: undefined,
-          done: true
+          done: true,
         };
-      }
+      },
     };
   }
 }
 ```
 
-***
+---
 
 # Usage
 
 ```javascript
-const employees =
-  new Employees();
+const employees = new Employees();
 
 for (const employee of employees) {
   console.log(employee);
@@ -354,12 +343,12 @@ for (const employee of employees) {
 Output:
 
 ```javascript
-Sudhir
-John
-Sam
+Sudhir;
+John;
+Sam;
 ```
 
-***
+---
 
 # Generator = Iterator Shortcut
 
@@ -375,7 +364,7 @@ next() {
 
 Lots of code.
 
-***
+---
 
 ## With Generator
 
@@ -390,12 +379,9 @@ function* users() {
 Usage:
 
 ```javascript
-const iterator =
-  users();
+const iterator = users();
 
-console.log(
-  iterator.next()
-);
+console.log(iterator.next());
 ```
 
 Output:
@@ -407,48 +393,37 @@ Output:
 }
 ```
 
-***
+---
 
 # React Example
 
 ## Lazy Rendering Large Data
 
-```jsx
-function* employeeGenerator(
-  employees
-) {
+```js
+function* employeeGenerator(employees) {
   for (const employee of employees) {
     yield employee;
   }
 }
 ```
 
-***
+---
 
-```jsx
-const employees = [
-  "Sudhir",
-  "John",
-  "Sam"
-];
+```js
+const employees = ["Sudhir", "John", "Sam"];
 
-const iterator =
-  employeeGenerator(
-    employees
-  );
+const iterator = employeeGenerator(employees);
 
-console.log(
-  iterator.next().value
-);
+console.log(iterator.next().value);
 ```
 
 Output:
 
 ```javascript
-Sudhir
+Sudhir;
 ```
 
-***
+---
 
 # Infinite Iterator
 
@@ -456,7 +431,6 @@ Very common interview question.
 
 ```javascript
 function* counter() {
-
   let i = 1;
 
   while (true) {
@@ -468,31 +442,24 @@ function* counter() {
 Usage:
 
 ```javascript
-const gen =
-  counter();
+const gen = counter();
 
-console.log(
-  gen.next().value
-);
+console.log(gen.next().value);
 
-console.log(
-  gen.next().value
-);
+console.log(gen.next().value);
 
-console.log(
-  gen.next().value
-);
+console.log(gen.next().value);
 ```
 
 Output:
 
 ```javascript
-1
-2
-3
+1;
+2;
+3;
 ```
 
-***
+---
 
 # Tree Iterator Example
 
@@ -502,13 +469,13 @@ const tree = {
   children: [
     {
       value: "B",
-      children: []
+      children: [],
     },
     {
       value: "C",
-      children: []
-    }
-  ]
+      children: [],
+    },
+  ],
 };
 ```
 
@@ -516,12 +483,9 @@ Generator:
 
 ```javascript
 function* traverse(node) {
-
   yield node.value;
 
-  for (
-    const child of node.children
-  ) {
+  for (const child of node.children) {
     yield* traverse(child);
   }
 }
@@ -530,9 +494,7 @@ function* traverse(node) {
 Usage:
 
 ```javascript
-for (
-  const value of traverse(tree)
-) {
+for (const value of traverse(tree)) {
   console.log(value);
 }
 ```
@@ -540,12 +502,12 @@ for (
 Output:
 
 ```javascript
-A
-B
-C
+A;
+B;
+C;
 ```
 
-***
+---
 
 # Iterator Pattern in React Tables
 
@@ -554,21 +516,21 @@ Suppose:
 ```javascript
 const employees = [
   { id: 1, name: "Sudhir" },
-  { id: 2, name: "John" }
+  { id: 2, name: "John" },
 ];
 ```
 
 Instead of:
 
 ```javascript
-employees[0]
-employees[1]
+employees[0];
+employees[1];
 ```
 
 React uses iteration:
 
-```jsx
-employees.map(employee => (
+```js
+employees.map((employee) => (
   <tr key={employee.id}>
     <td>{employee.name}</td>
   </tr>
@@ -585,7 +547,7 @@ Iterator
 Render Items
 ```
 
-***
+---
 
 # Benefits of Iterator Pattern
 
@@ -594,16 +556,16 @@ Render Items
 Hide collection structure.
 
 ```javascript
-iterator.next()
+iterator.next();
 ```
 
 instead of:
 
 ```javascript
-array[index]
+array[index];
 ```
 
-***
+---
 
 ### Works With Any Data Structure
 
@@ -616,7 +578,7 @@ Queue
 Stack
 ```
 
-***
+---
 
 ### Lazy Evaluation
 
@@ -629,7 +591,7 @@ Streaming Data
 Virtual Scrolling
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -639,26 +601,25 @@ Virtual Scrolling
 
 Provides sequential access to collection elements without exposing internal details.
 
-***
+---
 
 ## Q2: What method must an iterator implement?
 
 ```javascript
-next()
+next();
 ```
 
-***
+---
 
 ## Q3: What does `next()` return?
 
 ```javascript
 {
-  value,
-  done
+  (value, done);
 }
 ```
 
-***
+---
 
 ## Q4: What is `Symbol.iterator`?
 
@@ -670,7 +631,7 @@ spread (...)
 Array.from()
 ```
 
-***
+---
 
 ## Q5: Difference Between Iterator and Generator?
 
@@ -679,7 +640,7 @@ Array.from()
 Manual:
 
 ```javascript
-next()
+next();
 ```
 
 implementation.
@@ -692,7 +653,7 @@ Automatic iterator creation using:
 function* ()
 ```
 
-***
+---
 
 ## Q6: Real React Use Cases?
 
@@ -708,7 +669,7 @@ function* ()
 
 ✅ Streaming APIs
 
-***
+---
 
 # Senior Frontend Interview Answer
 
@@ -718,7 +679,7 @@ function* ()
 
 A common use case for iterators/generators in React is **lazy loading large datasets** instead of rendering thousands of records at once.
 
-***
+---
 
 ## Step 1: Generator (Lazy Iterator)
 
@@ -730,20 +691,17 @@ function* employeeGenerator(employees) {
 }
 ```
 
-***
+---
 
 ## Step 2: React Component
 
-```jsx
+```js
 import React, { useRef, useState } from "react";
 
-const allEmployees = Array.from(
-  { length: 1000 },
-  (_, i) => ({
-    id: i + 1,
-    name: `Employee ${i + 1}`
-  })
-);
+const allEmployees = Array.from({ length: 1000 }, (_, i) => ({
+  id: i + 1,
+  name: `Employee ${i + 1}`,
+}));
 
 function* employeeGenerator(data) {
   for (const item of data) {
@@ -752,41 +710,30 @@ function* employeeGenerator(data) {
 }
 
 export default function EmployeeList() {
-  const generatorRef = useRef(
-    employeeGenerator(allEmployees)
-  );
+  const generatorRef = useRef(employeeGenerator(allEmployees));
 
-  const [employees, setEmployees] =
-    useState([]);
+  const [employees, setEmployees] = useState([]);
 
   const loadMore = () => {
     const nextItems = [];
 
     for (let i = 0; i < 20; i++) {
-      const result =
-        generatorRef.current.next();
+      const result = generatorRef.current.next();
 
       if (result.done) break;
 
       nextItems.push(result.value);
     }
 
-    setEmployees(prev => [
-      ...prev,
-      ...nextItems
-    ]);
+    setEmployees((prev) => [...prev, ...nextItems]);
   };
 
   return (
     <div>
-      <button onClick={loadMore}>
-        Load More
-      </button>
+      <button onClick={loadMore}>Load More</button>
 
-      {employees.map(emp => (
-        <div key={emp.id}>
-          {emp.name}
-        </div>
+      {employees.map((emp) => (
+        <div key={emp.id}>{emp.name}</div>
       ))}
     </div>
   );
@@ -802,7 +749,7 @@ export default function EmployeeList() {
 ✅ Similar to infinite scroll
 ```
 
-***
+---
 
 # Iterator vs Generator
 
@@ -819,13 +766,12 @@ class Counter {
   next() {
     return {
       value: this.count++,
-      done: false
+      done: false,
     };
   }
 }
 
-const counter =
-  new Counter();
+const counter = new Counter();
 
 console.log(counter.next());
 ```
@@ -836,7 +782,7 @@ console.log(counter.next());
 { value: 1, done: false }
 ```
 
-***
+---
 
 ## Generator
 
@@ -862,7 +808,7 @@ console.log(gen.next());
 { value: 1, done: false }
 ```
 
-***
+---
 
 # Comparison
 
@@ -871,11 +817,11 @@ console.log(gen.next());
 | `next()` implementation | Manual   | Automatic |
 | Code Size               | More     | Less      |
 | Readability             | Lower    | Higher    |
-| Lazy Evaluation         | ✅        | ✅         |
+| Lazy Evaluation         | ✅       | ✅        |
 | React Usage             | Rare     | Common    |
 | Infinite Sequences      | Harder   | Easier    |
 
-***
+---
 
 # React Infinite Scroll Example
 
@@ -883,15 +829,8 @@ console.log(gen.next());
 function* pageGenerator(data) {
   const pageSize = 10;
 
-  for (
-    let i = 0;
-    i < data.length;
-    i += pageSize
-  ) {
-    yield data.slice(
-      i,
-      i + pageSize
-    );
+  for (let i = 0; i < data.length; i += pageSize) {
+    yield data.slice(i, i + pageSize);
   }
 }
 ```
@@ -899,14 +838,11 @@ function* pageGenerator(data) {
 Usage:
 
 ```javascript
-const pages =
-  pageGenerator(users);
+const pages = pageGenerator(users);
 
-const firstPage =
-  pages.next().value;
+const firstPage = pages.next().value;
 
-const secondPage =
-  pages.next().value;
+const secondPage = pages.next().value;
 ```
 
 Useful for:
@@ -918,7 +854,7 @@ Large Tables
 Virtual Lists
 ```
 
-***
+---
 
 # Iterator Pattern Interview Questions
 
@@ -930,26 +866,25 @@ Virtual Lists
 
 A behavioural design pattern that provides sequential access to items in a collection without exposing its internal structure.
 
-***
+---
 
 ### Q2: What method must every iterator implement?
 
 ```javascript
-next()
+next();
 ```
 
-***
+---
 
 ### Q3: What does `next()` return?
 
 ```javascript
 {
-  value,
-  done
+  (value, done);
 }
 ```
 
-***
+---
 
 ### Q4: What is `Symbol.iterator`?
 
@@ -961,7 +896,7 @@ Array.from()
 spread(...)
 ```
 
-***
+---
 
 ## Intermediate
 
@@ -970,16 +905,16 @@ spread(...)
 **Iterable**
 
 ```javascript
-Array
-String
-Map
-Set
+Array;
+String;
+Map;
+Set;
 ```
 
 Has:
 
 ```javascript
-[Symbol.iterator]
+[Symbol.iterator];
 ```
 
 **Iterator**
@@ -987,10 +922,10 @@ Has:
 Has:
 
 ```javascript
-next()
+next();
 ```
 
-***
+---
 
 ### Q6: Difference between `for...of` and Iterator?
 
@@ -1000,17 +935,17 @@ for...of
 
 uses an iterator internally.
 
-***
+---
 
 ### Q7: What is lazy evaluation?
 
 Values are produced only when requested.
 
 ```javascript
-iterator.next()
+iterator.next();
 ```
 
-***
+---
 
 ## Advanced
 
@@ -1030,7 +965,7 @@ function* ()
 
 Automatic iterator creation.
 
-***
+---
 
 ### Q9: Why are generators useful in React?
 
@@ -1042,7 +977,7 @@ Streaming data
 Tree traversal
 ```
 
-***
+---
 
 ### Q10: What happens when generator reaches the end?
 
@@ -1053,25 +988,25 @@ Tree traversal
 }
 ```
 
-***
+---
 
 ### Q11: Can generators be paused?
 
 Yes.
 
 ```javascript
-yield
+yield;
 ```
 
 pauses execution until:
 
 ```javascript
-next()
+next();
 ```
 
 is called.
 
-***
+---
 
 ### Q12: Real-world React scenarios?
 
@@ -1085,17 +1020,17 @@ is called.
 ✅ Streaming Data
 ```
 
-***
+---
 
 # Senior Frontend Interview Answer
 
 > The Iterator Pattern provides a standard way to traverse collections through a `next()` method that returns `{ value, done }`. In modern JavaScript, generators (`function*`) are preferred because they automatically create iterators and support lazy evaluation. In React applications, generators are particularly useful for infinite scrolling, paginated data loading, virtualised lists, and processing large datasets efficiently without loading everything into memory at once.
->
+
 # Infinite Iterator (Generator) in React
 
 An infinite iterator generates values forever and only produces the next value when requested.
 
-***
+---
 
 ## Basic Infinite Generator
 
@@ -1122,16 +1057,16 @@ console.log(counter.next().value);
 Output:
 
 ```javascript
-1
-2
-3
+1;
+2;
+3;
 ```
 
-***
+---
 
 # React Example: Infinite Number Loader
 
-```jsx
+```js
 import React, { useRef, useState } from "react";
 
 function* counterGenerator() {
@@ -1143,37 +1078,26 @@ function* counterGenerator() {
 }
 
 export default function App() {
-  const generatorRef =
-    useRef(counterGenerator());
+  const generatorRef = useRef(counterGenerator());
 
-  const [numbers, setNumbers] =
-    useState([]);
+  const [numbers, setNumbers] = useState([]);
 
   const loadMore = () => {
     const nextBatch = [];
 
     for (let i = 0; i < 10; i++) {
-      nextBatch.push(
-        generatorRef.current.next().value
-      );
+      nextBatch.push(generatorRef.current.next().value);
     }
 
-    setNumbers(prev => [
-      ...prev,
-      ...nextBatch
-    ]);
+    setNumbers((prev) => [...prev, ...nextBatch]);
   };
 
   return (
     <>
-      <button onClick={loadMore}>
-        Load More Numbers
-      </button>
+      <button onClick={loadMore}>Load More Numbers</button>
 
-      {numbers.map(number => (
-        <div key={number}>
-          {number}
-        </div>
+      {numbers.map((number) => (
+        <div key={number}>{number}</div>
       ))}
     </>
   );
@@ -1187,7 +1111,7 @@ Output after clicking twice:
 11 - 20
 ```
 
-***
+---
 
 # Infinite Scroll Style Generator
 
@@ -1198,7 +1122,7 @@ function* pageGenerator() {
   while (true) {
     yield {
       page,
-      pageSize: 20
+      pageSize: 20,
     };
 
     page++;
@@ -1209,12 +1133,9 @@ function* pageGenerator() {
 Usage:
 
 ```javascript
-const pages =
-  pageGenerator();
+const pages = pageGenerator();
 
-console.log(
-  pages.next().value
-);
+console.log(pages.next().value);
 ```
 
 Output:
@@ -1226,13 +1147,13 @@ Output:
 }
 ```
 
-***
+---
 
 # Pause and Resume Generators
 
 One of the biggest advantages of generators is that they can pause execution.
 
-***
+---
 
 ## Basic Example
 
@@ -1249,13 +1170,12 @@ function* taskGenerator() {
   console.log("Step 3");
 }
 
-const task =
-  taskGenerator();
+const task = taskGenerator();
 ```
 
 Nothing runs yet.
 
-***
+---
 
 ### Resume Execution
 
@@ -1275,7 +1195,7 @@ Execution pauses at:
 yield;
 ```
 
-***
+---
 
 ### Continue
 
@@ -1289,7 +1209,7 @@ Output:
 Step 2
 ```
 
-***
+---
 
 ### Continue Again
 
@@ -1303,11 +1223,11 @@ Output:
 Step 3
 ```
 
-***
+---
 
 # React Example: Pause / Resume Workflow
 
-```jsx
+```js
 import React, { useRef } from "react";
 
 function* processSteps() {
@@ -1327,24 +1247,19 @@ function* processSteps() {
 }
 
 export default function App() {
-  const processRef =
-    useRef(processSteps());
+  const processRef = useRef(processSteps());
 
   const nextStep = () => {
     processRef.current.next();
   };
 
-  return (
-    <button onClick={nextStep}>
-      Run Next Step
-    </button>
-  );
+  return <button onClick={nextStep}>Run Next Step</button>;
 }
 ```
 
 Each click resumes the generator from exactly where it stopped.
 
-***
+---
 
 # Passing Values Back into Generators
 
@@ -1352,19 +1267,14 @@ Very common senior interview question.
 
 ```javascript
 function* calculator() {
-
-  const value =
-    yield "Enter Number";
+  const value = yield "Enter Number";
 
   yield value * 2;
 }
 
-const gen =
-  calculator();
+const gen = calculator();
 
-console.log(
-  gen.next()
-);
+console.log(gen.next());
 ```
 
 Output:
@@ -1376,14 +1286,12 @@ Output:
 }
 ```
 
-***
+---
 
 Resume with data:
 
 ```javascript
-console.log(
-  gen.next(10)
-);
+console.log(gen.next(10));
 ```
 
 Output:
@@ -1395,13 +1303,12 @@ Output:
 }
 ```
 
-***
+---
 
 # React Example: Wizard Form
 
-```jsx
+```js
 function* wizard() {
-
   yield "Personal Details";
 
   yield "Address Details";
@@ -1414,17 +1321,13 @@ function* wizard() {
 
 Component:
 
-```jsx
-const wizardRef =
-  useRef(wizard());
+```js
+const wizardRef = useRef(wizard());
 
-const [step, setStep] =
-  useState("");
+const [step, setStep] = useState("");
 
 const next = () => {
-
-  const result =
-    wizardRef.current.next();
+  const result = wizardRef.current.next();
 
   if (!result.done) {
     setStep(result.value);
@@ -1440,21 +1343,21 @@ Checkout Flows
 Onboarding Wizards
 ```
 
-***
+---
 
 # Iterator vs Generator in React
 
 | Feature                          | Iterator    | Generator |
 | -------------------------------- | ----------- | --------- |
-| Must implement `next()` manually | ✅           | ❌         |
-| Automatically creates iterator   | ❌           | ✅         |
-| Can pause execution              | ❌           | ✅         |
-| Can resume execution             | ❌           | ✅         |
-| React infinite scroll            | ⚠️ Possible | ✅ Common  |
-| Multi-step workflows             | ⚠️ Complex  | ✅ Easy    |
-| Lazy loading                     | ✅           | ✅         |
+| Must implement `next()` manually | ✅          | ❌        |
+| Automatically creates iterator   | ❌          | ✅        |
+| Can pause execution              | ❌          | ✅        |
+| Can resume execution             | ❌          | ✅        |
+| React infinite scroll            | ⚠️ Possible | ✅ Common |
+| Multi-step workflows             | ⚠️ Complex  | ✅ Easy   |
+| Lazy loading                     | ✅          | ✅        |
 
-***
+---
 
 # Common Interview Questions
 
@@ -1472,7 +1375,7 @@ function* counter() {
 
 Generates values forever until the consumer stops calling `next()`.
 
-***
+---
 
 ### Q2. How do generators pause?
 
@@ -1484,7 +1387,7 @@ yield;
 
 Execution stops at the yield statement.
 
-***
+---
 
 ### Q3. How do generators resume?
 
@@ -1496,7 +1399,7 @@ generator.next();
 
 Execution continues from the previous yield point.
 
-***
+---
 
 ### Q4. Why use generators in React?
 
@@ -1513,7 +1416,7 @@ Useful for:
 ✅ Tree Traversal
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1529,7 +1432,7 @@ Pause → Keep State → Resume Later
 
 This makes them useful for UI workflows that happen step-by-step.
 
-***
+---
 
 # 1. Multi-Step Wizard Forms
 
@@ -1554,7 +1457,7 @@ function* registrationWizard() {
 
 Each button click resumes the generator.
 
-***
+---
 
 # 2. Checkout Flow
 
@@ -1581,7 +1484,7 @@ function* checkout() {
 }
 ```
 
-***
+---
 
 # 3. Infinite Scroll
 
@@ -1605,7 +1508,7 @@ Next 20
 
 Generator keeps track of position.
 
-***
+---
 
 # 4. API Workflow Engine
 
@@ -1629,7 +1532,7 @@ function* dashboardWorkflow() {
 }
 ```
 
-***
+---
 
 # 5. Guided User Onboarding
 
@@ -1645,30 +1548,26 @@ Finish
 
 Generator stores progress naturally.
 
-***
+---
 
 # Generator Input + Output Example
 
 This is a favourite senior interview question.
 
-***
+---
 
 ## Vanilla JavaScript
 
 ```javascript
 function* calculator() {
+  const number = yield "Enter a number";
 
-  const number =
-    yield "Enter a number";
-
-  const result =
-    number * 2;
+  const result = number * 2;
 
   yield result;
 }
 
-const gen =
-  calculator();
+const gen = calculator();
 
 console.log(gen.next());
 ```
@@ -1682,14 +1581,12 @@ Output:
 }
 ```
 
-***
+---
 
 ### Pass Input
 
 ```javascript
-console.log(
-  gen.next(10)
-);
+console.log(gen.next(10));
 ```
 
 Output:
@@ -1713,115 +1610,73 @@ Processes
 Output = 20
 ```
 
-***
+---
 
 # React Example: Generator with Input and Output
 
 Imagine a simple salary calculator.
 
-***
+---
 
 ## Generator
 
 ```javascript
 function* salaryCalculator() {
+  const salary = yield "Enter Salary";
 
-  const salary =
-    yield "Enter Salary";
-
-  const bonus =
-    salary * 0.10;
+  const bonus = salary * 0.1;
 
   yield {
     salary,
     bonus,
-    total:
-      salary + bonus
+    total: salary + bonus,
   };
 }
 ```
 
-***
+---
 
 ## React Component
 
-```jsx
-import React, {
-  useRef,
-  useState
-} from "react";
+```js
+import React, { useRef, useState } from "react";
 
 function* salaryCalculator() {
+  const salary = yield "Enter Salary";
 
-  const salary =
-    yield "Enter Salary";
-
-  const bonus =
-    salary * 0.10;
+  const bonus = salary * 0.1;
 
   yield {
     salary,
     bonus,
-    total:
-      salary + bonus
+    total: salary + bonus,
   };
 }
 
 export default function App() {
+  const generatorRef = useRef(salaryCalculator());
 
-  const generatorRef =
-    useRef(
-      salaryCalculator()
-    );
+  const [salary, setSalary] = useState("");
 
-  const [salary,
-         setSalary] =
-    useState("");
-
-  const [result,
-         setResult] =
-    useState(null);
+  const [result, setResult] = useState(null);
 
   const start = () => {
     generatorRef.current.next();
   };
 
-  const calculate =
-    () => {
+  const calculate = () => {
+    const output = generatorRef.current.next(Number(salary));
 
-      const output =
-        generatorRef.current.next(
-          Number(salary)
-        );
-
-      setResult(
-        output.value
-      );
-    };
+    setResult(output.value);
+  };
 
   return (
     <div>
+      <button onClick={start}>Start</button>
 
-      <button
-        onClick={start}
-      >
-        Start
-      </button>
+      <input value={salary} onChange={(e) => setSalary(e.target.value)} />
 
-      <input
-        value={salary}
-        onChange={e =>
-          setSalary(
-            e.target.value
-          )
-        }
-      />
-
-      <button
-        onClick={calculate}
-      >
-        Calculate
-      </button>
+      <button onClick={calculate}>Calculate</button>
 
       {result && (
         <div>
@@ -1841,35 +1696,26 @@ export default function App() {
           </p>
         </div>
       )}
-
     </div>
   );
 }
 ```
 
-***
+---
 
 # More Advanced Example: Async Workflow
 
 ```javascript
 function* employeeWorkflow() {
+  const employeeId = yield "Enter Employee Id";
 
-  const employeeId =
-    yield "Enter Employee Id";
+  const employee = yield fetchEmployee(employeeId);
 
-  const employee =
-    yield fetchEmployee(
-      employeeId
-    );
-
-  const projects =
-    yield fetchProjects(
-      employee.id
-    );
+  const projects = yield fetchProjects(employee.id);
 
   return {
     employee,
-    projects
+    projects,
   };
 }
 ```
@@ -1883,7 +1729,7 @@ State Machines
 Complex Forms
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -1893,12 +1739,12 @@ Complex Forms
 
 To preserve execution state and continue later without restarting the function.
 
-***
+---
 
 ### Q2: How does a generator receive input?
 
 ```javascript
-generator.next(value)
+generator.next(value);
 ```
 
 Example:
@@ -1908,18 +1754,17 @@ const input =
   yield "Enter Number";
 ```
 
-***
+---
 
 ### Q3: What is returned from `next()`?
 
 ```javascript
 {
-  value,
-  done
+  (value, done);
 }
 ```
 
-***
+---
 
 ### Q4: What happens at `yield`?
 
@@ -1929,7 +1774,7 @@ State preserved
 Control returned
 ```
 
-***
+---
 
 ### Q5: Real React Use Cases?
 
@@ -1947,7 +1792,7 @@ Control returned
 
 ✅ Lazy loading large datasets
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1957,27 +1802,24 @@ Control returned
 
 One powerful use case is handling a workflow where a generator pauses and waits for async API data before continuing.
 
-***
+---
 
 ## Generator Workflow
 
 ```javascript
 function* employeeWorkflow() {
   // Step 1
-  const employeeId =
-    yield "Enter Employee Id";
+  const employeeId = yield "Enter Employee Id";
 
   // Step 2
-  const employee =
-    yield fetchEmployee(employeeId);
+  const employee = yield fetchEmployee(employeeId);
 
   // Step 3
-  const projects =
-    yield fetchProjects(employee.id);
+  const projects = yield fetchProjects(employee.id);
 
   return {
     employee,
-    projects
+    projects,
   };
 }
 ```
@@ -2004,7 +1846,7 @@ next(projects)
 Return Final Result
 ```
 
-***
+---
 
 # React Example
 
@@ -2012,113 +1854,77 @@ Return Final Result
 
 ```javascript
 function fetchEmployee(id) {
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     setTimeout(() => {
       resolve({
         id,
-        name: "Sudhir"
+        name: "Sudhir",
       });
     }, 1000);
   });
 }
 
 function fetchProjects(id) {
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     setTimeout(() => {
-      resolve([
-        "Project A",
-        "Project B"
-      ]);
+      resolve(["Project A", "Project B"]);
     }, 1000);
   });
 }
 ```
 
-***
+---
 
 ## Generator
 
 ```javascript
 function* employeeWorkflow() {
-  const employeeId =
-    yield "Enter Employee ID";
+  const employeeId = yield "Enter Employee ID";
 
-  const employee =
-    yield fetchEmployee(employeeId);
+  const employee = yield fetchEmployee(employeeId);
 
-  const projects =
-    yield fetchProjects(employee.id);
+  const projects = yield fetchProjects(employee.id);
 
   return {
     employee,
-    projects
+    projects,
   };
 }
 ```
 
-***
+---
 
 ## React Component
 
-```jsx
-import React,
-{
-  useRef,
-  useState
-} from "react";
+```js
+import React, { useRef, useState } from "react";
 
 export default function App() {
-  const workflowRef =
-    useRef(employeeWorkflow());
+  const workflowRef = useRef(employeeWorkflow());
 
-  const [result, setResult] =
-    useState(null);
+  const [result, setResult] = useState(null);
 
-  const runWorkflow =
-    async () => {
+  const runWorkflow = async () => {
+    workflowRef.current.next();
 
-      workflowRef.current.next();
+    const employeePromise = workflowRef.current.next(101).value;
 
-      const employeePromise =
-        workflowRef.current.next(101).value;
+    const employee = await employeePromise;
 
-      const employee =
-        await employeePromise;
+    const projectPromise = workflowRef.current.next(employee).value;
 
-      const projectPromise =
-        workflowRef.current.next(employee).value;
+    const projects = await projectPromise;
 
-      const projects =
-        await projectPromise;
+    const finalResult = workflowRef.current.next(projects);
 
-      const finalResult =
-        workflowRef.current.next(projects);
-
-      setResult(
-        finalResult.value
-      );
-    };
+    setResult(finalResult.value);
+  };
 
   return (
     <div>
+      <button onClick={runWorkflow}>Load Employee</button>
 
-      <button
-        onClick={runWorkflow}
-      >
-        Load Employee
-      </button>
-
-      <pre>
-        {
-          result &&
-          JSON.stringify(
-            result,
-            null,
-            2
-          )
-        }
-      </pre>
-
+      <pre>{result && JSON.stringify(result, null, 2)}</pre>
     </div>
   );
 }
@@ -2139,15 +1945,14 @@ Output:
 }
 ```
 
-***
+---
 
 # Managing Generator State with React Hooks
 
 A common mistake is:
 
-```jsx
-const generator =
-  employeeWorkflow();
+```js
+const generator = employeeWorkflow();
 ```
 
 inside a component.
@@ -2156,15 +1961,12 @@ Every re-render creates a new generator.
 
 ❌ State is lost.
 
-***
+---
 
 ## Correct Approach: useRef
 
-```jsx
-const generatorRef =
-  useRef(
-    employeeWorkflow()
-  );
+```js
+const generatorRef = useRef(employeeWorkflow());
 ```
 
 Benefits:
@@ -2175,39 +1977,36 @@ Generator State Preserved
 No Re-Creation
 ```
 
-***
+---
 
 # Custom Hook Pattern
 
 A senior-level approach.
 
-```jsx
+```js
 import { useRef } from "react";
 
 function useGenerator(generatorFn) {
-  const generatorRef =
-    useRef(generatorFn());
+  const generatorRef = useRef(generatorFn());
 
-  const next = value =>
-    generatorRef.current.next(value);
+  const next = (value) => generatorRef.current.next(value);
 
   const reset = () => {
-    generatorRef.current =
-      generatorFn();
+    generatorRef.current = generatorFn();
   };
 
   return {
     next,
-    reset
+    reset,
   };
 }
 ```
 
-***
+---
 
 ## Usage
 
-```jsx
+```js
 function* wizard() {
   yield "Profile";
 
@@ -2219,38 +2018,21 @@ function* wizard() {
 }
 
 function App() {
+  const { next, reset } = useGenerator(wizard);
 
-  const {
-    next,
-    reset
-  } = useGenerator(wizard);
+  const [step, setStep] = useState("");
 
-  const [step, setStep] =
-    useState("");
+  const handleNext = () => {
+    const result = next();
 
-  const handleNext =
-    () => {
-      const result =
-        next();
-
-      setStep(result.value);
-    };
+    setStep(result.value);
+  };
 
   return (
     <>
-      <button
-        onClick={
-          handleNext
-        }
-      >
-        Next
-      </button>
+      <button onClick={handleNext}>Next</button>
 
-      <button
-        onClick={reset}
-      >
-        Reset
-      </button>
+      <button onClick={reset}>Reset</button>
 
       <h2>{step}</h2>
     </>
@@ -2258,7 +2040,7 @@ function App() {
 }
 ```
 
-***
+---
 
 # Real React Use Cases
 
@@ -2276,7 +2058,7 @@ Review
 
 Generator remembers current step.
 
-***
+---
 
 ## Infinite Scrolling
 
@@ -2290,7 +2072,7 @@ Scroll
 Load Next 20
 ```
 
-***
+---
 
 ## Workflow Engine
 
@@ -2304,7 +2086,7 @@ Generate Dashboard
 Render
 ```
 
-***
+---
 
 ## Onboarding Flows
 
@@ -2318,7 +2100,7 @@ Choose Preferences
 Done
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -2328,17 +2110,17 @@ Done
 
 Because generators maintain internal execution state. `useRef` preserves the generator instance across React re-renders.
 
-***
+---
 
 ### Q2. What happens if you create the generator inside render?
 
-```jsx
+```js
 const gen = workflow();
 ```
 
 A new generator is created on every render and execution state is lost.
 
-***
+---
 
 ### Q3. How do generators receive async results?
 
@@ -2348,7 +2130,7 @@ generator.next(apiResponse);
 
 The yielded expression receives the response.
 
-***
+---
 
 ### Q4. Why are generators useful for workflows?
 
@@ -2363,12 +2145,12 @@ Continue
 
 without lots of nested callbacks or state variables.
 
-***
+---
 
 # Senior React Interview Answer
 
 > Generators are useful in React when a workflow must pause and resume while preserving execution state. By storing the generator in `useRef`, React re-renders do not recreate it. Async results can be passed back into a generator using `next(value)`, enabling complex workflows such as multi-step forms, onboarding flows, paginated loading, and API orchestration. Generators effectively act as lightweight state machines where `yield` pauses execution and `next()` resumes it with new input.
->
+
 # How to Securely Handle Premium Content in React
 
 For a Medium-like application, the **golden rule** is:
@@ -2377,7 +2159,7 @@ For a Medium-like application, the **golden rule** is:
 
 React is only responsible for displaying content. **Security must be enforced on the backend.**
 
-***
+---
 
 # ❌ Bad Approach
 
@@ -2392,10 +2174,8 @@ Backend sends the full article:
 
 Frontend hides part of it:
 
-```jsx
-<div className="blurred">
-  {content}
-</div>
+```js
+<div className="blurred">{content}</div>
 ```
 
 Problems:
@@ -2409,7 +2189,7 @@ User can remove CSS
 
 The content is already exposed.
 
-***
+---
 
 # ✅ Correct Architecture
 
@@ -2426,7 +2206,7 @@ YES → Full Content
 NO  → Preview Only
 ```
 
-***
+---
 
 # Backend API Design
 
@@ -2441,7 +2221,7 @@ NO  → Preview Only
 }
 ```
 
-***
+---
 
 ## Premium User Response
 
@@ -2454,11 +2234,11 @@ NO  → Preview Only
 }
 ```
 
-***
+---
 
 # React Component
 
-```jsx
+```js
 function Article({ article }) {
   return (
     <div>
@@ -2478,38 +2258,31 @@ function Article({ article }) {
 }
 ```
 
-***
+---
 
 # Member-Only Overlay
 
-```jsx
+```js
 function Paywall() {
   return (
     <div className="paywall">
-      <h3>
-        🔒 Member-only story
-      </h3>
+      <h3>🔒 Member-only story</h3>
 
-      <button>
-        Subscribe
-      </button>
+      <button>Subscribe</button>
     </div>
   );
 }
 ```
 
-***
+---
 
 # Secure Route Protection
 
 ## Frontend
 
-```jsx
-function PremiumRoute({
-  children
-}) {
-  const user =
-    useCurrentUser();
+```js
+function PremiumRoute({ children }) {
+  const user = useCurrentUser();
 
   if (!user?.isPremium) {
     return <UpgradePage />;
@@ -2521,51 +2294,40 @@ function PremiumRoute({
 
 Usage:
 
-```jsx
+```js
 <PremiumRoute>
   <PremiumDashboard />
 </PremiumRoute>
 ```
 
-***
+---
 
 ## Backend Validation
 
 Never trust the frontend.
 
 ```javascript
-app.get(
-  "/api/article/:id",
-  async (req, res) => {
+app.get("/api/article/:id", async (req, res) => {
+  const user = req.user;
 
-    const user =
-      req.user;
+  const article = await getArticle();
 
-    const article =
-      await getArticle();
-
-    if (
-      article.premium &&
-      !user.isPremium
-    ) {
-      return res.json({
-        title: article.title,
-        preview:
-          article.preview,
-        locked: true
-      });
-    }
-
+  if (article.premium && !user.isPremium) {
     return res.json({
       title: article.title,
-      content:
-        article.content
+      preview: article.preview,
+      locked: true,
     });
   }
-);
+
+  return res.json({
+    title: article.title,
+    content: article.content,
+  });
+});
 ```
 
-***
+---
 
 # Use Signed JWT Tokens
 
@@ -2586,7 +2348,7 @@ Authorization:
 Bearer eyJ...
 ```
 
-***
+---
 
 # Prevent API Abuse
 
@@ -2599,19 +2361,19 @@ Bearer eyJ...
 using:
 
 ```javascript
-express-rate-limit
+express - rate - limit;
 ```
 
 or API Gateway limits.
 
-***
+---
 
 ## Validate User on Every Request
 
 Never trust:
 
 ```javascript
-localStorage.isPremium
+localStorage.isPremium;
 ```
 
 Bad:
@@ -2624,7 +2386,7 @@ Users can edit it.
 
 Always validate on server.
 
-***
+---
 
 # Secure Media (Videos / PDFs)
 
@@ -2638,7 +2400,7 @@ For premium assets:
 
 Anyone can download it.
 
-***
+---
 
 ✅
 
@@ -2658,22 +2420,15 @@ Azure SAS Tokens
 CloudFront Signed URLs
 ```
 
-***
+---
 
 # React Query Example
 
-```jsx
-const { data } =
-  useQuery({
-    queryKey: [
-      "article",
-      articleId
-    ],
-    queryFn: () =>
-      fetchArticle(
-        articleId
-      )
-  });
+```js
+const { data } = useQuery({
+  queryKey: ["article", articleId],
+  queryFn: () => fetchArticle(articleId),
+});
 ```
 
 Backend decides:
@@ -2686,19 +2441,19 @@ Full Content
 
 React never decides security.
 
-***
+---
 
 # Common Security Mistakes
 
 ### ❌ CSS Hiding
 
 ```css
-display:none;
+display: none;
 ```
 
 Not security.
 
-***
+---
 
 ### ❌ Truncation Only
 
@@ -2708,7 +2463,7 @@ content.slice(0, 300);
 
 Full content is still available in API response.
 
-***
+---
 
 ### ❌ Frontend Premium Checks Only
 
@@ -2718,20 +2473,17 @@ if(user.isPremium)
 
 Can be bypassed.
 
-***
+---
 
 ### ❌ Storing Premium Flags in LocalStorage
 
 ```javascript
-localStorage.setItem(
-  "premium",
-  true
-);
+localStorage.setItem("premium", true);
 ```
 
 Users can modify it.
 
-***
+---
 
 # Senior React Interview Answer
 

@@ -1,6 +1,6 @@
 # Gallery Component
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 import ImageCard from "./ImageCard";
@@ -91,7 +91,7 @@ export default function Gallery() {
 
 # App Component
 
-```jsx
+```js
 import Gallery from "./components/Gallery";
 
 import "./styles.css";
@@ -102,4 +102,3 @@ export default function App() {
 ```
 
 ---
-

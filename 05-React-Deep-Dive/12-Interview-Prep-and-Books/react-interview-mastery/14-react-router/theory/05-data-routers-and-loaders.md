@@ -1,15 +1,15 @@
 # Data Routers and Loader Functions
 
-Modern React Router (v6.4+ "data routers", created with `createBrowserRouter`) supports a `loader` function per route that fetches data *before* the route renders, decoupling data fetching from component mount and enabling render-as-you-fetch instead of fetch-on-mount waterfalls:
+Modern React Router (v6.4+ "data routers", created with `createBrowserRouter`) supports a `loader` function per route that fetches data _before_ the route renders, decoupling data fetching from component mount and enabling render-as-you-fetch instead of fetch-on-mount waterfalls:
 
-```jsx
+```js
 const router = createBrowserRouter([
   {
-    path: '/users/:userId',
+    path: "/users/:userId",
     element: <UserProfile />,
     loader: async ({ params }) => {
       const res = await fetch(`/api/users/${params.userId}`);
-      if (!res.ok) throw new Response('Not Found', { status: 404 });
+      if (!res.ok) throw new Response("Not Found", { status: 404 });
       return res.json();
     },
   },
@@ -25,10 +25,10 @@ This is a meaningful shift from the older pattern of fetching inside `useEffect`
 
 ## `BrowserRouter` vs `createBrowserRouter` (data routers)
 
-| Aspect | `BrowserRouter` + `Routes`/`Route` | `createBrowserRouter` (data router API, v6.4+) |
-| --- | --- | --- |
-| Data loading | Manual — typically `useEffect` + fetch inside each route's component | Built-in `loader`/`action` functions per route, resolved before/alongside rendering via `useLoaderData` |
-| Error handling | Manual, usually via error boundaries you add yourself | Built-in `errorElement` per route, automatically shown when a `loader`/`action`/render throws |
+| Aspect         | `BrowserRouter` + `Routes`/`Route`                                                                               | `createBrowserRouter` (data router API, v6.4+)                                                              |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Data loading   | Manual — typically `useEffect` + fetch inside each route's component                                             | Built-in `loader`/`action` functions per route, resolved before/alongside rendering via `useLoaderData`     |
+| Error handling | Manual, usually via error boundaries you add yourself                                                            | Built-in `errorElement` per route, automatically shown when a `loader`/`action`/render throws               |
 | Common mistake | Fetching data only after mount, causing request waterfalls (route renders, then effect fires, then data arrives) | Assuming you must migrate the whole app at once — data routers can be adopted incrementally, route by route |
 
 Use the classic `Routes`/`Route` API for simple apps or when data fetching is already centralized (e.g., via a data-fetching library like React Query). Use data routers when you want route-level data loading/error handling built into the routing layer itself.

@@ -10,15 +10,15 @@ Use the native IndexedDB API (or lightweight wrapper like `idb`) to store queued
 export interface QueuedRequest {
   id: string;
   url: string;
-  method: 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  method: "POST" | "PUT" | "PATCH" | "DELETE";
   headers: Record<string, string>;
   body?: any;
   createdAt: number;
   retryCount: number;
 }
 
-const DB_NAME = 'offline_sync_db';
-const STORE_NAME = 'mutation_queue';
+const DB_NAME = "offline_sync_db";
+const STORE_NAME = "mutation_queue";
 const DB_VERSION = 1;
 
 function openDB(): Promise<IDBDatabase> {
@@ -28,7 +28,7 @@ function openDB(): Promise<IDBDatabase> {
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        db.createObjectStore(STORE_NAME, { keyPath: "id" });
       }
     };
 
@@ -41,7 +41,7 @@ export const syncDb = {
   async add(item: QueuedRequest): Promise<void> {
     const db = await openDB();
     return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const tx = db.transaction(STORE_NAME, "readwrite");
       tx.objectStore(STORE_NAME).put(item);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
@@ -51,11 +51,13 @@ export const syncDb = {
   async getAll(): Promise<QueuedRequest[]> {
     const db = await openDB();
     return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readonly');
+      const tx = db.transaction(STORE_NAME, "readonly");
       const request = tx.objectStore(STORE_NAME).getAll();
       request.onsuccess = () => {
         // Sort FIFO (First-In, First-Out) by creation timestamp
-        const sorted = (request.result as QueuedRequest[]).sort((a, b) => a.createdAt - b.createdAt);
+        const sorted = (request.result as QueuedRequest[]).sort(
+          (a, b) => a.createdAt - b.createdAt,
+        );
         resolve(sorted);
       };
       request.onerror = () => reject(request.error);
@@ -65,7 +67,7 @@ export const syncDb = {
   async remove(id: string): Promise<void> {
     const db = await openDB();
     return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const tx = db.transaction(STORE_NAME, "readwrite");
       tx.objectStore(STORE_NAME).delete(id);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
@@ -75,14 +77,13 @@ export const syncDb = {
   async update(item: QueuedRequest): Promise<void> {
     const db = await openDB();
     return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const tx = db.transaction(STORE_NAME, "readwrite");
       tx.objectStore(STORE_NAME).put(item);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
     });
   },
 };
-
 ```
 
 ---
@@ -91,7 +92,7 @@ export const syncDb = {
 
 This provider monitors network status (`online`/`offline`), manages the synchronization queue, executes requests sequentially, and handles exponential retries with jitter.
 
-```tsx
+```js
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
 import { syncDb, QueuedRequest } from '../utils/syncDb';
 
@@ -246,11 +247,11 @@ export const useSyncQueue = () => {
 Wraps mutations with optimistic execution and fallback to the sync queue.
 
 ```typescript
-import { useSyncQueue } from '../context/SyncContext';
+import { useSyncQueue } from "../context/SyncContext";
 
 interface MutationOptions<TData, TVariables> {
   url: string;
-  method?: 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  method?: "POST" | "PUT" | "PATCH" | "DELETE";
   headers?: Record<string, string>;
   onOptimisticUpdate?: (variables: TVariables) => void;
   onSuccess?: (data: TData) => void;
@@ -258,8 +259,8 @@ interface MutationOptions<TData, TVariables> {
 
 export function useOfflineMutation<TData = any, TVariables = any>({
   url,
-  method = 'POST',
-  headers = { 'Content-Type': 'application/json' },
+  method = "POST",
+  headers = { "Content-Type": "application/json" },
   onOptimisticUpdate,
   onSuccess,
 }: MutationOptions<TData, TVariables>) {
@@ -299,14 +300,13 @@ export function useOfflineMutation<TData = any, TVariables = any>({
 
   return { mutate };
 }
-
 ```
 
 ---
 
 ### 4. UI Status Banner & Form Example
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useSyncQueue } from '../context/SyncContext';
 import { useOfflineMutation } from '../hooks/useOfflineMutation';
@@ -389,6 +389,6 @@ export function TaskManager() {
 
 ### Architectural Highlights
 
-* **FIFO Execution Order:** Sorts queue by `createdAt` timestamp to ensure updates and dependent mutations run in the exact order the user performed them.
-* **4xx vs 5xx Handling:** Drops unprocessable permanent client errors (400, 422) to avoid blocking the queue forever, while retrying temporary server errors (500, 503) and rate limits (429).
-* **Crash Resilience:** Because state is written to IndexedDB before execution, closing the tab or reloading the page retains all queued mutations until connectivity is restored.
+- **FIFO Execution Order:** Sorts queue by `createdAt` timestamp to ensure updates and dependent mutations run in the exact order the user performed them.
+- **4xx vs 5xx Handling:** Drops unprocessable permanent client errors (400, 422) to avoid blocking the queue forever, while retrying temporary server errors (500, 503) and rate limits (429).
+- **Crash Resilience:** Because state is written to IndexedDB before execution, closing the tab or reloading the page retains all queued mutations until connectivity is restored.

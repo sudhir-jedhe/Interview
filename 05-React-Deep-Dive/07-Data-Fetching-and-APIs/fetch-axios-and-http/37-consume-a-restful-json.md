@@ -20,7 +20,7 @@ In React, you typically make API calls inside the `useEffect` hook, which allows
 
 Here’s an example using the native `fetch` API to make a GET request:
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 function DataFetcher() {
@@ -64,7 +64,7 @@ export default DataFetcher;
 
 Here’s how to perform the same task using the `Axios` library:
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -111,7 +111,7 @@ If you need to send data to the API (e.g., creating a new resource), you can use
 
 #### 3.1 **Using `fetch` (POST Request)**
 
-```jsx
+```js
 const postData = async () => {
   const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
     method: "POST",
@@ -131,7 +131,7 @@ const postData = async () => {
 
 #### 3.2 **Using `Axios` (POST Request)**
 
-```jsx
+```js
 import axios from "axios";
 
 const postData = () => {
@@ -166,7 +166,7 @@ Both `fetch` and `Axios` allow you to customize requests with headers, authentic
 
 #### Example (Using Axios with Authorization Header)
 
-```jsx
+```js
 axios
   .get("https://jsonplaceholder.typicode.com/posts", {
     headers: {
@@ -189,7 +189,7 @@ When making requests, it's important to cancel them if the component unmounts be
 
 #### Example (Using Axios Cancellation)
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -271,7 +271,7 @@ The biggest issues are:
 
 Let's improve your original example.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function DataFetcher() {
@@ -290,8 +290,8 @@ function DataFetcher() {
         const response = await fetch(
           "https://jsonplaceholder.typicode.com/posts",
           {
-            signal: controller.signal
-          }
+            signal: controller.signal,
+          },
         );
 
         // Fetch does not reject for HTTP 404 or 500.
@@ -332,7 +332,7 @@ function DataFetcher() {
 
   return (
     <ul>
-      {data.map(item => (
+      {data.map((item) => (
         <li key={item.id}>{item.title}</li>
       ))}
     </ul>
@@ -355,7 +355,7 @@ export default DataFetcher;
 
 Axios supports `AbortController`, so there is no need to use the older `CancelToken` API.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -375,8 +375,8 @@ function DataFetcher() {
         const response = await axios.get(
           "https://jsonplaceholder.typicode.com/posts",
           {
-            signal: controller.signal
-          }
+            signal: controller.signal,
+          },
         );
 
         setData(response.data);
@@ -406,7 +406,7 @@ function DataFetcher() {
 
   return (
     <ul>
-      {data.map(item => (
+      {data.map((item) => (
         <li key={item.id}>{item.title}</li>
       ))}
     </ul>
@@ -482,11 +482,13 @@ Without protection, the older React response can overwrite the newer Angular res
    Request A
 
    Starts first
+
 2. Search `Angular`
 
    Request B
 
    Starts second
+
 3. Angular response arrives first and updates the UI.
 4. React response arrives later and incorrectly overwrites Angular results.
 
@@ -504,7 +506,7 @@ useEffect(() => {
     try {
       const response = await fetch(
         `/api/users?search=${encodeURIComponent(search)}`,
-        { signal: controller.signal }
+        { signal: controller.signal },
       );
 
       if (!response.ok) {
@@ -567,9 +569,9 @@ async function createPost(post) {
   const response = await fetch("/api/posts", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
-    body: JSON.stringify(post)
+    body: JSON.stringify(post),
   });
 
   if (!response.ok) {
@@ -591,7 +593,7 @@ async function handleSubmit() {
     const result = await createPost({
       title: "React",
       body: "Learning React API integration",
-      userId: 1
+      userId: 1,
     });
 
     console.log("Created:", result);
@@ -621,24 +623,24 @@ For example, attaching an authorization header:
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "/api"
+  baseURL: "/api",
 });
 
-api.interceptors.request.use(config => {
+api.interceptors.request.use((config) => {
   config.headers.Authorization = `Bearer ${getAccessToken()}`;
 
   return config;
 });
 
 api.interceptors.response.use(
-  response => response,
-  error => {
+  (response) => response,
+  (error) => {
     if (error.response?.status === 401) {
       // Handle authentication expiration.
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;
@@ -783,7 +785,6 @@ try {
 
   const data = await response.json();
   return data;
-
 } catch (error) {
   console.error(error);
 }
@@ -812,7 +813,7 @@ useEffect(() => {
   async function fetchUser() {
     try {
       const response = await fetch("/api/user", {
-        signal: controller.signal
+        signal: controller.signal,
       });
 
       if (!response.ok) {
@@ -822,7 +823,6 @@ useEffect(() => {
       const data = await response.json();
 
       setUser(data);
-
     } catch (error) {
       if (error.name !== "AbortError") {
         setError(error.message);
@@ -835,7 +835,6 @@ useEffect(() => {
   return () => {
     controller.abort();
   };
-
 }, []);
 ```
 
@@ -865,7 +864,7 @@ Without protection, the older React response might overwrite the newer Angular r
 
 ### **Solution: AbortController**
 
-```jsx
+```js
 function SearchUsers() {
   const [search, setSearch] = useState("");
   const [users, setUsers] = useState([]);
@@ -882,7 +881,7 @@ function SearchUsers() {
       try {
         const response = await fetch(
           `/api/users?q=${encodeURIComponent(search)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -892,7 +891,6 @@ function SearchUsers() {
         const result = await response.json();
 
         setUsers(result);
-
       } catch (error) {
         if (error.name !== "AbortError") {
           console.error(error);
@@ -903,18 +901,17 @@ function SearchUsers() {
     searchUsers();
 
     return () => controller.abort();
-
   }, [search]);
 
   return (
     <>
       <input
         value={search}
-        onChange={e => setSearch(e.target.value)}
+        onChange={(e) => setSearch(e.target.value)}
         placeholder="Search users"
       />
 
-      {users.map(user => (
+      {users.map((user) => (
         <p key={user.id}>{user.name}</p>
       ))}
     </>
@@ -976,7 +973,7 @@ Without protection, multiple POST requests may create duplicate orders.
 
 ### **Approach 1: Disable the button**
 
-```jsx
+```js
 function OrderForm() {
   const [loading, setLoading] = useState(false);
 
@@ -989,9 +986,9 @@ function OrderForm() {
       await fetch("/api/orders", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify({ productId: 101 })
+        body: JSON.stringify({ productId: 101 }),
       });
     } finally {
       setLoading(false);
@@ -1041,9 +1038,9 @@ await fetch("/api/orders", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
-    "Idempotency-Key": idempotencyKey
+    "Idempotency-Key": idempotencyKey,
   },
-  body: JSON.stringify(order)
+  body: JSON.stringify(order),
 });
 ```
 
@@ -1060,22 +1057,21 @@ Both help centralize API logic, but they have different responsibilities.
 Interceptors execute common logic before requests or after responses.
 
 ```javascript
-api.interceptors.request.use(config => {
-  config.headers.Authorization =
-    `Bearer ${getAccessToken()}`;
+api.interceptors.request.use((config) => {
+  config.headers.Authorization = `Bearer ${getAccessToken()}`;
 
   return config;
 });
 
 api.interceptors.response.use(
-  response => response,
-  error => {
+  (response) => response,
+  (error) => {
     if (error.response?.status === 401) {
       // Handle authentication expiration.
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 ```
 
@@ -1095,7 +1091,7 @@ const userService = {
 
   createUser(user) {
     return api.post("/users", user);
-  }
+  },
 };
 ```
 
@@ -1137,32 +1133,26 @@ Simplified illustration:
 let refreshPromise = null;
 
 api.interceptors.response.use(
-  response => response,
+  (response) => response,
 
-  async error => {
+  async (error) => {
     const originalRequest = error.config;
 
-    if (
-      error.response?.status === 401 &&
-      !originalRequest._retry
-    ) {
+    if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
       try {
         if (!refreshPromise) {
-          refreshPromise = refreshAccessToken()
-            .finally(() => {
-              refreshPromise = null;
-            });
+          refreshPromise = refreshAccessToken().finally(() => {
+            refreshPromise = null;
+          });
         }
 
         const newToken = await refreshPromise;
 
-        originalRequest.headers.Authorization =
-          `Bearer ${newToken}`;
+        originalRequest.headers.Authorization = `Bearer ${newToken}`;
 
         return api(originalRequest);
-
       } catch (refreshError) {
         // Clear authentication state and redirect to login.
         return Promise.reject(refreshError);
@@ -1170,7 +1160,7 @@ api.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 ```
 
@@ -1197,7 +1187,7 @@ The user explicitly navigates between pages.
 
 Example:
 
-```jsx
+```js
 function Users() {
   const [page, setPage] = useState(1);
   const [users, setUsers] = useState([]);
@@ -1207,10 +1197,9 @@ function Users() {
 
     async function fetchUsers() {
       try {
-        const response = await fetch(
-          `/api/users?page=${page}&limit=10`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/users?page=${page}&limit=10`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Unable to load users");
@@ -1233,20 +1222,15 @@ function Users() {
 
   return (
     <>
-      {users.map(user => (
+      {users.map((user) => (
         <p key={user.id}>{user.name}</p>
       ))}
 
-      <button
-        disabled={page === 1}
-        onClick={() => setPage(p => p - 1)}
-      >
+      <button disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
         Previous
       </button>
 
-      <button onClick={() => setPage(p => p + 1)}>
-        Next
-      </button>
+      <button onClick={() => setPage((p) => p + 1)}>Next</button>
     </>
   );
 }
@@ -1261,34 +1245,36 @@ A common approach is `IntersectionObserver`.
 ```javascript
 const observerRef = useRef(null);
 
-const lastItemRef = useCallback(node => {
-  if (observerRef.current) {
-    observerRef.current.disconnect();
-  }
-
-  observerRef.current = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting && hasNextPage && !isLoading) {
-      fetchNextPage();
+const lastItemRef = useCallback(
+  (node) => {
+    if (observerRef.current) {
+      observerRef.current.disconnect();
     }
-  });
 
-  if (node) {
-    observerRef.current.observe(node);
-  }
-}, [hasNextPage, isLoading, fetchNextPage]);
+    observerRef.current = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && hasNextPage && !isLoading) {
+        fetchNextPage();
+      }
+    });
+
+    if (node) {
+      observerRef.current.observe(node);
+    }
+  },
+  [hasNextPage, isLoading, fetchNextPage],
+);
 ```
 
 Attach it to the last item:
 
 ```javascript
-{users.map((user, index) => (
-  <div
-    key={user.id}
-    ref={index === users.length - 1 ? lastItemRef : null}
-  >
-    {user.name}
-  </div>
-))}
+{
+  users.map((user, index) => (
+    <div key={user.id} ref={index === users.length - 1 ? lastItemRef : null}>
+      {user.name}
+    </div>
+  ));
+}
 ```
 
 In production, also clean up the observer and guard against concurrent page requests.
@@ -1319,9 +1305,7 @@ async function fetchUsers(search) {
   const requestId = ++requestIdRef.current;
 
   try {
-    const response = await fetch(
-      `/api/users?q=${encodeURIComponent(search)}`
-    );
+    const response = await fetch(`/api/users?q=${encodeURIComponent(search)}`);
 
     if (!response.ok) {
       throw new Error("Request failed");
@@ -1334,7 +1318,6 @@ async function fetchUsers(search) {
     }
 
     setUsers(result);
-
   } catch (error) {
     if (requestId === requestIdRef.current) {
       setError(error.message);
@@ -1356,10 +1339,10 @@ Explanation:
 
 Consider:
 
-```jsx
+```js
 const [users, setUsers] = useState([]);
 
-users.map(user => <p>{user.name}</p>);
+users.map((user) => <p>{user.name}</p>);
 ```
 
 If the API returns `null` and we directly execute:
@@ -1425,15 +1408,12 @@ async function fetchWithRetry(url, retries = 3) {
       }
 
       return await response.json();
-
     } catch (error) {
       if (attempt === retries - 1) {
         throw error;
       }
 
-      await new Promise(resolve =>
-        setTimeout(resolve, 1000 * (attempt + 1))
-      );
+      await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
     }
   }
 }
@@ -1463,9 +1443,9 @@ async function updateUser(user) {
   const response = await fetch(`/api/users/${user.id}`, {
     method: "PUT",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
-    body: JSON.stringify(user)
+    body: JSON.stringify(user),
   });
 
   if (!response.ok) {
@@ -1474,10 +1454,8 @@ async function updateUser(user) {
 
   const updatedUser = await response.json();
 
-  setUsers(prev =>
-    prev.map(item =>
-      item.id === updatedUser.id ? updatedUser : item
-    )
+  setUsers((prev) =>
+    prev.map((item) => (item.id === updatedUser.id ? updatedUser : item)),
   );
 }
 ```
@@ -1490,25 +1468,18 @@ The UI updates immediately before the server confirms success.
 async function updateUser(updatedUser) {
   const previousUsers = users;
 
-  setUsers(prev =>
-    prev.map(user =>
-      user.id === updatedUser.id
-        ? updatedUser
-        : user
-    )
+  setUsers((prev) =>
+    prev.map((user) => (user.id === updatedUser.id ? updatedUser : user)),
   );
 
   try {
-    const response = await fetch(
-      `/api/users/${updatedUser.id}`,
-      {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(updatedUser)
-      }
-    );
+    const response = await fetch(`/api/users/${updatedUser.id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(updatedUser),
+    });
 
     if (!response.ok) {
       throw new Error("Update failed");
@@ -1516,12 +1487,9 @@ async function updateUser(updatedUser) {
 
     const savedUser = await response.json();
 
-    setUsers(prev =>
-      prev.map(user =>
-        user.id === savedUser.id ? savedUser : user
-      )
+    setUsers((prev) =>
+      prev.map((user) => (user.id === savedUser.id ? savedUser : user)),
     );
-
   } catch (error) {
     setUsers(previousUsers);
     setError(error.message);
@@ -1550,7 +1518,7 @@ TanStack Query is a server-state management library that provides data fetching,
 
 ### **Using useEffect**
 
-```jsx
+```js
 function Users() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -1572,7 +1540,6 @@ function Users() {
         if (active) {
           setUsers(data);
         }
-
       } catch (error) {
         if (active) {
           setError(error.message);
@@ -1594,9 +1561,7 @@ function Users() {
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
 
-  return users.map(user => (
-    <p key={user.id}>{user.name}</p>
-  ));
+  return users.map((user) => <p key={user.id}>{user.name}</p>);
 }
 ```
 
@@ -1616,15 +1581,13 @@ function Users() {
       }
 
       return response.json();
-    }
+    },
   });
 
   if (isPending) return <p>Loading...</p>;
   if (isError) return <p>{error.message}</p>;
 
-  return data.map(user => (
-    <p key={user.id}>{user.name}</p>
-  ));
+  return data.map((user) => <p key={user.id}>{user.name}</p>);
 }
 ```
 
@@ -1656,7 +1619,7 @@ Without caching, each component might independently request the same API.
 
 You can fetch data in a common parent and distribute it through Context.
 
-```jsx
+```js
 const UserContext = createContext(null);
 
 function UserProvider({ children }) {
@@ -1664,7 +1627,7 @@ function UserProvider({ children }) {
 
   useEffect(() => {
     fetch("/api/user")
-      .then(response => response.json())
+      .then((response) => response.json())
       .then(setUser);
   }, []);
 
@@ -1678,7 +1641,7 @@ function UserProvider({ children }) {
 
 Components can access the shared value:
 
-```jsx
+```js
 function Header() {
   const { user } = useContext(UserContext);
 
@@ -1693,7 +1656,7 @@ Context distributes data, but you must still implement caching, refetching, and 
 ```javascript
 const { data: user } = useQuery({
   queryKey: ["user"],
-  queryFn: fetchUser
+  queryFn: fetchUser,
 });
 ```
 
@@ -1703,7 +1666,7 @@ Another component can use the same query:
 function Header() {
   const { data: user } = useQuery({
     queryKey: ["user"],
-    queryFn: fetchUser
+    queryFn: fetchUser,
   });
 
   return <h2>{user?.name}</h2>;

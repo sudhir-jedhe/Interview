@@ -19,15 +19,15 @@ Senior frontend interviews use deceptively simple tasks like a Dice Roller to ex
 
 ```
 
-* **Uniform Distribution (`Math.floor` vs. `Math.round`):** `Math.round` compresses the edge cases into half-sized intervals, making 1 and 6 appear half as often as numbers 2 through 5. `Math.floor(Math.random() * 6) + 1` ensures every integer has an identical $[x, x + 1)$ slice of the random space.
+- **Uniform Distribution (`Math.floor` vs. `Math.round`):** `Math.round` compresses the edge cases into half-sized intervals, making 1 and 6 appear half as often as numbers 2 through 5. `Math.floor(Math.random() * 6) + 1` ensures every integer has an identical $[x, x + 1)$ slice of the random space.
 
-* **Single Source of Truth:** Never store duplicate representations like `const [roll, setRoll] = useState(4)` alongside `const [pipPattern, setPipPattern] = useState(...)`. Store the numeric value alone; derive the visual pip layout during render.
+- **Single Source of Truth:** Never store duplicate representations like `const [roll, setRoll] = useState(4)` alongside `const [pipPattern, setPipPattern] = useState(...)`. Store the numeric value alone; derive the visual pip layout during render.
 
-* **Causality in Event Handlers:** Rolls happen in response to user clicks, not lifecycle mounts or prop synchronizations. Moving random generation into a `useEffect` triggers unnecessary extra renders, causes hydration mismatches in SSR, and misuses an effect designed for external synchronization.
+- **Causality in Event Handlers:** Rolls happen in response to user clicks, not lifecycle mounts or prop synchronizations. Moving random generation into a `useEffect` triggers unnecessary extra renders, causes hydration mismatches in SSR, and misuses an effect designed for external synchronization.
 
-* **State Equality (`Object.is` bailouts):** Rolling a 4 followed by another 4 is statistically expected. React bails out of re-rendering when the primitive state value does not change (`Object.is(4, 4) === true`). Trying to force a different number or treating identical consecutive rolls as a bug breaks true randomness.
+- **State Equality (`Object.is` bailouts):** Rolling a 4 followed by another 4 is statistically expected. React bails out of re-rendering when the primitive state value does not change (`Object.is(4, 4) === true`). Trying to force a different number or treating identical consecutive rolls as a bug breaks true randomness.
 
-* **Scalable State Modeling:** Moving from 1 die to $N$ dice requires switching from a nullable primitive (`number | null`) to an array (`number[]`).
+- **Scalable State Modeling:** Moving from 1 die to $N$ dice requires switching from a nullable primitive (`number | null`) to an array (`number[]`).
 
 ---
 
@@ -35,7 +35,7 @@ Senior frontend interviews use deceptively simple tasks like a Dice Roller to ex
 
 This implementation handles the single-to-multi-dice scaling, derives pip coordinates purely during render, and integrates screen-reader live regions for assistive technologies.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 // Pip positions across a 3x3 grid [row (1-3), col (1-3)]

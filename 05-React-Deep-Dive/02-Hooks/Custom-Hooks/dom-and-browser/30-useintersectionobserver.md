@@ -1,6 +1,6 @@
 Here is a production-ready, highly flexible `useIntersectionObserver` hook. It supports ref targets, element targets, freeze-once-visible behavior (ideal for lazy loading images), and custom observer options (`threshold`, `root`, `rootMargin`).
 
-```jsx
+```js
 import { useEffect, useState, useRef } from "react";
 
 /**
@@ -21,7 +21,7 @@ export function useIntersectionObserver(
     rootMargin = "0px",
     threshold = 0,
     freezeOnceVisible = false,
-  } = {}
+  } = {},
 ) {
   const [entry, setEntry] = useState(null);
 
@@ -54,7 +54,7 @@ export function useIntersectionObserver(
       ([firstEntry]) => {
         setEntry(firstEntry);
       },
-      { root, rootMargin, threshold }
+      { root, rootMargin, threshold },
     );
 
     observer.observe(element);
@@ -66,7 +66,6 @@ export function useIntersectionObserver(
 
   return entry;
 }
-
 ```
 
 ---
@@ -75,12 +74,12 @@ export function useIntersectionObserver(
 
 #### 1. Image Lazy Loading (`freezeOnceVisible`)
 
-```jsx
+```js
 import { useRef } from "react";
 
 function LazyImage({ src, alt }) {
   const imgRef = useRef(null);
-  
+
   // Freeze observation once intersecting so it stays loaded
   const entry = useIntersectionObserver(imgRef, {
     rootMargin: "200px", // Preload image 200px before scrolling into view
@@ -99,17 +98,16 @@ function LazyImage({ src, alt }) {
     </div>
   );
 }
-
 ```
 
 #### 2. Scroll Animation Tracker
 
-```jsx
+```js
 import { useRef } from "react";
 
 function AnimatedSection({ children }) {
   const sectionRef = useRef(null);
-  
+
   const entry = useIntersectionObserver(sectionRef, {
     threshold: 0.5, // Triggers when 50% of the section is visible
   });
@@ -129,12 +127,11 @@ function AnimatedSection({ children }) {
     </section>
   );
 }
-
 ```
 
 #### 3. Infinite Scroll Sentinel
 
-```jsx
+```js
 import { useRef, useEffect } from "react";
 
 function InfiniteList({ loadMore, hasMore }) {
@@ -159,23 +156,22 @@ function InfiniteList({ loadMore, hasMore }) {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Lazy Loading Friendly (`freezeOnceVisible`):** Automatically disconnects observation once the element comes into view, saving CPU overhead for images or static lazy components.
-* **Ref & Element Flexible:** Accepts standard React `useRef` objects or raw DOM elements seamlessly.
-* **Option Stabilization:** Prevents observer teardown/re-creation loops if inline configuration objects (`{ threshold: 0.5 }`) are passed directly in component renders.
-* **SSR Safe:** Safely checks `IntersectionObserver` availability before running client-side setup.
+- **Lazy Loading Friendly (`freezeOnceVisible`):** Automatically disconnects observation once the element comes into view, saving CPU overhead for images or static lazy components.
+- **Ref & Element Flexible:** Accepts standard React `useRef` objects or raw DOM elements seamlessly.
+- **Option Stabilization:** Prevents observer teardown/re-creation loops if inline configuration objects (`{ threshold: 0.5 }`) are passed directly in component renders.
+- **SSR Safe:** Safely checks `IntersectionObserver` availability before running client-side setup.
 
 Here is a production-ready `useIntersectionObserver` React hook. It uses a **callback ref** pattern so it works reliably with conditionally rendered elements, dynamic lists, and component state changes.
 
 It supports options for `freezeOnceVisible` (ideal for image lazy-loading and entrance animations), custom `root` / `rootMargin` / `threshold` values, and full SSR compatibility.
 
-```jsx
+```js
 import { useState, useCallback, useRef } from "react";
 
 /**
@@ -219,7 +215,8 @@ export function useIntersectionObserver(options = {}) {
     if (frozenRef.current) return;
 
     if (node && typeof IntersectionObserver !== "undefined") {
-      const { root, rootMargin, threshold, freezeOnceVisible } = optionsRef.current;
+      const { root, rootMargin, threshold, freezeOnceVisible } =
+        optionsRef.current;
 
       observerRef.current = new IntersectionObserver(
         ([latestEntry]) => {
@@ -237,7 +234,7 @@ export function useIntersectionObserver(options = {}) {
             }
           }
         },
-        { root, rootMargin, threshold }
+        { root, rootMargin, threshold },
       );
 
       observerRef.current.observe(node);
@@ -246,7 +243,6 @@ export function useIntersectionObserver(options = {}) {
 
   return [ref, entry, isIntersecting];
 }
-
 ```
 
 ---
@@ -255,7 +251,7 @@ export function useIntersectionObserver(options = {}) {
 
 #### 1. Image Lazy Loading with Pre-fetching Margin
 
-```jsx
+```js
 function LazyImage({ src, alt }) {
   // Triggers 200px BEFORE the image scrolls into the visible viewport
   const [imgRef, , isVisible] = useIntersectionObserver({
@@ -282,12 +278,11 @@ function LazyImage({ src, alt }) {
     </div>
   );
 }
-
 ```
 
 #### 2. Scroll Triggered Animation
 
-```jsx
+```js
 function AnimatedCard() {
   const [cardRef, , isVisible] = useIntersectionObserver({
     threshold: 0.3, // Requires 30% of card to be visible
@@ -312,12 +307,11 @@ function AnimatedCard() {
     </div>
   );
 }
-
 ```
 
 #### 3. Infinite Scroll / Trigger at Bottom of List
 
-```jsx
+```js
 function InfiniteScrollList({ fetchNextPage, hasNextPage, isLoading }) {
   const [loadMoreRef, , isIntersecting] = useIntersectionObserver({
     threshold: 1.0, // Triggers when the sentinel element is fully visible
@@ -337,14 +331,13 @@ function InfiniteScrollList({ fetchNextPage, hasNextPage, isLoading }) {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Callback Ref Pattern:** Guarantees observer binding even on dynamically mounted components, conditional renders, or list items that swap in and out of DOM.
-* **`freezeOnceVisible` Performance Mode:** Disconnects the observer as soon as the element becomes visible—ideal for lazy images, single-fire animations, or tracking pixels to save GPU/CPU memory.
-* **Full `IntersectionObserverEntry` Payload:** Returns `[ref, entry, isIntersecting]`, giving you access to `intersectionRatio`, `boundingClientRect`, and `target` whenever needed.
-* **SSR Safe:** Gracefully skips observer attachment when `IntersectionObserver` is undefined on the server.
+- **Callback Ref Pattern:** Guarantees observer binding even on dynamically mounted components, conditional renders, or list items that swap in and out of DOM.
+- **`freezeOnceVisible` Performance Mode:** Disconnects the observer as soon as the element becomes visible—ideal for lazy images, single-fire animations, or tracking pixels to save GPU/CPU memory.
+- **Full `IntersectionObserverEntry` Payload:** Returns `[ref, entry, isIntersecting]`, giving you access to `intersectionRatio`, `boundingClientRect`, and `target` whenever needed.
+- **SSR Safe:** Gracefully skips observer attachment when `IntersectionObserver` is undefined on the server.

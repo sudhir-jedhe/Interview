@@ -15,7 +15,7 @@ A **controlled component** is a component where the **React state** is the **sin
 
 #### Example of Controlled Component
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function ControlledForm() {
@@ -74,7 +74,7 @@ An **uncontrolled component** is a component where the form data is **not contro
 
 #### Example of Uncontrolled Component
 
-```jsx
+```js
 import React, { useRef } from "react";
 
 function UncontrolledForm() {
@@ -197,7 +197,7 @@ Don't choose uncontrolled components purely because you assume they are faster.
 
 Example:
 
-```jsx
+```js
 // Controlled
 <input value={name} onChange={handleChange} />
 
@@ -213,7 +213,7 @@ Changing `defaultValue` after the input has mounted does not update its current 
 
 When a user types a search query, the UI updates based on the input.
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function SearchBox() {
@@ -241,7 +241,7 @@ React needs the input value to update the search results and other UI elements.
 
 ## **Example 2: Uncontrolled component – Simple form submission**
 
-```jsx
+```js
 import React, { useRef } from "react";
 
 function LoginForm() {
@@ -253,7 +253,7 @@ function LoginForm() {
 
     const formData = {
       email: emailRef.current.value,
-      password: passwordRef.current.value
+      password: passwordRef.current.value,
     };
 
     console.log(formData);
@@ -261,17 +261,9 @@ function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <input
-        type="email"
-        ref={emailRef}
-        placeholder="Email"
-      />
+      <input type="email" ref={emailRef} placeholder="Email" />
 
-      <input
-        type="password"
-        ref={passwordRef}
-        placeholder="Password"
-      />
+      <input type="password" ref={passwordRef} placeholder="Password" />
 
       <button type="submit">Login</button>
     </form>
@@ -303,7 +295,7 @@ This is an illustrative example; real authentication must use HTTPS, secure sess
 
 You don't necessarily need a separate ref for every input.
 
-```jsx
+```js
 function RegistrationForm() {
   function handleSubmit(e) {
     e.preventDefault();

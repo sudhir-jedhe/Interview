@@ -4,7 +4,7 @@ An interactive theme previewer lets design systems inspect, tweak, and test sema
 
 ### Complete Component Implementation (React + Tailwind CSS)
 
-```tsx
+```js
 import * as React from "react";
 
 // --- Types & Default Presets ---
@@ -102,7 +102,7 @@ export function ThemePreviewer() {
 
   return (
     <div className="w-full max-w-6xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 bg-slate-50 dark:bg-slate-950 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl">
-      
+
       {/* LEFT COLUMN: Controls & Token Editor */}
       <div className="lg:col-span-5 space-y-6">
         <div>
@@ -133,7 +133,7 @@ export function ThemePreviewer() {
         {/* Color Customizers */}
         <div className="space-y-3 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Color Tokens</h3>
-          
+
           <div className="grid grid-cols-2 gap-3 text-xs">
             <label className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <span className="font-medium">Primary</span>
@@ -197,7 +197,7 @@ export function ThemePreviewer() {
         {/* Accessibility & Contrast Monitor */}
         <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Accessibility (WCAG 2.1)</h3>
-          
+
           <div className="flex items-center justify-between text-xs">
             <span className="text-slate-600 dark:text-slate-400">Primary Button Contrast:</span>
             <div className="flex items-center gap-2 font-mono font-bold">
@@ -222,7 +222,7 @@ export function ThemePreviewer() {
 
       {/* RIGHT COLUMN: Live Component Canvas */}
       <div className="lg:col-span-7 flex flex-col gap-4">
-        
+
         {/* Canvas Navigation */}
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Live Preview Canvas</span>

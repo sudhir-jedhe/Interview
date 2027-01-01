@@ -1,6 +1,6 @@
 # `useLayoutEffect` Measuring the DOM Before Paint to Avoid a Visible Flicker
 
-```jsx
+```js
 function Tooltip({ text }) {
   const ref = React.useRef(null);
   const [top, setTop] = React.useState(0);
@@ -8,6 +8,10 @@ function Tooltip({ text }) {
     const { height } = ref.current.getBoundingClientRect();
     setTop(-height - 8); // positioned before the browser paints
   }, [text]);
-  return <div ref={ref} style={{ position: 'absolute', top }}>{text}</div>;
+  return (
+    <div ref={ref} style={{ position: "absolute", top }}>
+      {text}
+    </div>
+  );
 }
 ```

@@ -4,7 +4,7 @@ Here is the standard, production-ready way to fetch data on component mount and 
 
 ## The Implementation
 
-```tsx
+```js
 import { useState, useEffect } from "react";
 
 export function DataPollingComponent() {
@@ -78,7 +78,7 @@ export function DataPollingComponent() {
 
 If you are using a data-fetching library like **TanStack Query**, polling is handled declaratively with built-in background refresh and tab-focus revalidation using `refetchInterval`:
 
-```tsx
+```js
 import { useQuery } from "@tanstack/react-query";
 
 export function PollingWithReactQuery() {

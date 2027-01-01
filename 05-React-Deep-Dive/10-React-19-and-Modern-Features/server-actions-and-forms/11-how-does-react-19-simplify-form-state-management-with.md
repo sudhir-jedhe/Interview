@@ -10,9 +10,9 @@ In React 19, an **Action** is an asynchronous (or synchronous) function that han
 
 When passed to a `<form action={...}>` element, React takes full control of the submission lifecycle:
 
-* **Automatic Event Prevention:** React automatically handles calling `preventDefault()`.
-* **Automatic `FormData` Extraction:** Your Action function directly receives the native `FormData` object as an argument.
-* **Automatic Pending States:** React tracks when the action starts and finishes without requiring manual state flags (`isLoading`).
+- **Automatic Event Prevention:** React automatically handles calling `preventDefault()`.
+- **Automatic `FormData` Extraction:** Your Action function directly receives the native `FormData` object as an argument.
+- **Automatic Pending States:** React tracks when the action starts and finishes without requiring manual state flags (`isLoading`).
 
 ---
 
@@ -22,7 +22,7 @@ When passed to a `<form action={...}>` element, React takes full control of the 
 
 You had to manage state manually using `useState`, wrap event handlers in `try/catch/finally`, and pass pending states down via prop drilling:
 
-```tsx
+```js
 // React 18: Manual state tracking
 function ProfileForm() {
   const [name, setName] = useState('');
@@ -60,7 +60,7 @@ function ProfileForm() {
 
 With Actions, state updates and asynchronous transitions are unified:
 
-```tsx
+```js
 // React 19: Action-driven form state
 import { useActionState } from 'react';
 
@@ -104,15 +104,15 @@ React 19 builds on top of Actions with three essential hooks for form state mana
 
 Manages the response state and pending status of an async Action.
 
-* **Signature:** `const [state, formAction, isPending] = useActionState(actionFn, initialState);`
-* Eliminates the need for manual `const [loading, setLoading] = useState(false)` or `try/finally` blocks.
+- **Signature:** `const [state, formAction, isPending] = useActionState(actionFn, initialState);`
+- Eliminates the need for manual `const [loading, setLoading] = useState(false)` or `try/finally` blocks.
 
 ### B. `useFormStatus`
 
 Allows nested child components (like submit buttons or loading indicators) to access the status of a parent `<form>` without prop drilling.
 
-```tsx
-import { useFormStatus } from 'react-dom';
+```js
+import { useFormStatus } from "react-dom";
 
 function SubmitButton() {
   // Reads pending status from the enclosing <form> automatically!
@@ -120,18 +120,17 @@ function SubmitButton() {
 
   return (
     <button type="submit" disabled={pending}>
-      {pending ? 'Submitting...' : 'Submit'}
+      {pending ? "Submitting..." : "Submit"}
     </button>
   );
 }
-
 ```
 
 ### C. `useOptimistic`
 
 Renders temporary, instant UI updates while the form action is executing in the background, automatically rolling back if the action fails.
 
-```tsx
+```js
 const [optimisticName, setOptimisticName] = useOptimistic(
   currentName,
   (oldName, newName) => newName
@@ -157,4 +156,3 @@ const handleSubmit = async (formData: FormData) => {
 | **Child Prop Drilling**     | Pass `isPending` to every child button | Read parent state automatically with `useFormStatus()`         |
 | **Optimistic UI**           | Complex custom rollback logic          | Native `useOptimistic()` hook with auto-rollback               |
 | **Progressive Enhancement** | Fails completely before JS hydrates    | Works natively before JS loads when paired with Server Actions |
-  

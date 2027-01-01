@@ -4,8 +4,8 @@ Your app has a global error boundary showing "Something went wrong, please refre
 
 **Approach:** Give the boundary a reset mechanism instead of forcing a full page reload, and scope the boundary tighter around just the flaky dependency if possible:
 
-```jsx
-import { ErrorBoundary } from 'react-error-boundary';
+```js
+import { ErrorBoundary } from "react-error-boundary";
 
 function ThirdPartyWidgetFallback({ error, resetErrorBoundary }) {
   return (

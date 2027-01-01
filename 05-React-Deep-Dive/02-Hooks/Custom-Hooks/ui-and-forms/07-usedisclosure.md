@@ -2,7 +2,7 @@
 
 ### Implementation
 
-```tsx
+```js
 import { useState, useCallback } from 'react';
 
 export interface UseDisclosureProps {
@@ -67,8 +67,8 @@ export const useDisclosure = ({
 
 #### 1. Standard Modal / Dialog Toggle
 
-```tsx
-import { useDisclosure } from './useDisclosure';
+```js
+import { useDisclosure } from "./useDisclosure";
 
 export const SettingsSection = () => {
   const { isOpen, open, close } = useDisclosure();
@@ -92,16 +92,15 @@ export const SettingsSection = () => {
     </div>
   );
 };
-
 ```
 
 #### 2. Accordion or Dropdown with `toggle` & Callbacks
 
-```tsx
+```js
 const { isOpen, toggle } = useDisclosure({
   initialOpen: false,
-  onOpen: () => console.log('Menu opened'),
-  onClose: () => console.log('Menu closed'),
+  onOpen: () => console.log("Menu opened"),
+  onClose: () => console.log("Menu closed"),
 });
 
 return (
@@ -112,7 +111,6 @@ return (
     {isOpen && <div className="dropdown-menu">Dropdown Content</div>}
   </div>
 );
-
 ```
 
 ---
@@ -121,7 +119,7 @@ return (
 
 If you prefer passing accessibility and trigger props directly to elements (similar to Chakra UI's `getButtonProps` and `getDisclosureProps` pattern):
 
-```tsx
+```js
 export const useDisclosureWithA11y = (props: UseDisclosureProps = {}) => {
   const { isOpen, open, close, toggle, setIsOpen } = useDisclosure(props);
 
@@ -158,15 +156,15 @@ You can add an `Escape` key listener by using a `useEffect` that attaches a `key
 
 Key things to handle:
 
-* **Event cleanup:** Detach the listener immediately on cleanup or when `isOpen` changes to `false`.
-* **Configurable opt-out:** Add a `closeOnEsc` boolean prop (defaulting to `true`) so callers can disable it when needed.
-* **Callback stability:** Keep handler references stable or route through the latest `close` callback to prevent re-attaching listeners on every render.
+- **Event cleanup:** Detach the listener immediately on cleanup or when `isOpen` changes to `false`.
+- **Configurable opt-out:** Add a `closeOnEsc` boolean prop (defaulting to `true`) so callers can disable it when needed.
+- **Callback stability:** Keep handler references stable or route through the latest `close` callback to prevent re-attaching listeners on every render.
 
 ---
 
 ### Updated `useDisclosure` Implementation
 
-```tsx
+```js
 import { useState, useCallback, useEffect } from 'react';
 
 export interface UseDisclosureProps {
@@ -248,14 +246,14 @@ export const useDisclosure = ({
 
 ### Example Usage
 
-```tsx
-import React from 'react';
-import { useDisclosure } from './useDisclosure';
+```js
+import React from "react";
+import { useDisclosure } from "./useDisclosure";
 
 export const Modal = () => {
   const { isOpen, open, close } = useDisclosure({
     closeOnEsc: true, // Enabled by default
-    onClose: () => console.log('Closed via button or Escape'),
+    onClose: () => console.log("Closed via button or Escape"),
   });
 
   return (
@@ -292,16 +290,15 @@ export const Modal = () => {
     </div>
   );
 };
-
 ```
 
 ---
 
 ### Key Details
 
-* **Conditional Subscription:** By including `if (!isOpen || !closeOnEsc) return;`, zero global event listeners run while the component is idle or hidden.
-* **Modern Standard `event.key`:** Using `event.key === 'Escape'` avoids deprecated properties like `event.keyCode === 27`.
-* **Stack Safe:** If you have nested overlays (like a sub-dropdown inside a modal), you can call `event.stopPropagation()` on inner event handlers if you need to prevent the outer layer from closing at the same time.
+- **Conditional Subscription:** By including `if (!isOpen || !closeOnEsc) return;`, zero global event listeners run while the component is idle or hidden.
+- **Modern Standard `event.key`:** Using `event.key === 'Escape'` avoids deprecated properties like `event.keyCode === 27`.
+- **Stack Safe:** If you have nested overlays (like a sub-dropdown inside a modal), you can call `event.stopPropagation()` on inner event handlers if you need to prevent the outer layer from closing at the same time.
 
 How can I update useDisclosure to also close automatically when clicking outside the target element ref?
 
@@ -317,7 +314,7 @@ Key edge cases to account for:
 
 ### Implementation
 
-```tsx
+```js
 import { useState, useCallback, useEffect, useRef, RefObject } from 'react';
 
 export interface UseDisclosureProps<T extends HTMLElement = HTMLElement> {
@@ -444,18 +441,21 @@ export const useDisclosure = <T extends HTMLElement = HTMLElement>({
 
 Attach `ref` to the floating dropdown menu and `ignoreRef` to the toggle button so clicking the toggle button doesn't conflict with the outside-click detection:
 
-```tsx
-import React, { useRef } from 'react';
-import { useDisclosure } from './useDisclosure';
+```js
+import React, { useRef } from "react";
+import { useDisclosure } from "./useDisclosure";
 
 export const DropdownMenu = () => {
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef < HTMLButtonElement > null;
 
-  const { isOpen, toggle, ref } = useDisclosure<HTMLDivElement>({
-    closeOnClickOutside: true,
-    closeOnEsc: true,
-    ignoreRef: triggerRef,
-  });
+  const { isOpen, toggle, ref } =
+    useDisclosure <
+    HTMLDivElement >
+    {
+      closeOnClickOutside: true,
+      closeOnEsc: true,
+      ignoreRef: triggerRef,
+    };
 
   return (
     <div className="relative inline-block text-left">
@@ -484,16 +484,15 @@ export const DropdownMenu = () => {
     </div>
   );
 };
-
 ```
 
 #### 2. Modal Dialog (Using an Existing Ref)
 
 If you already manage a ref on your modal dialog card:
 
-```tsx
+```js
 export const Modal = () => {
-  const modalBoxRef = useRef<HTMLDivElement>(null);
+  const modalBoxRef = useRef < HTMLDivElement > null;
 
   const { isOpen, open, close } = useDisclosure({
     targetRef: modalBoxRef,
@@ -507,12 +506,19 @@ export const Modal = () => {
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div ref={modalBoxRef} className="w-full max-w-sm rounded bg-white p-6 shadow-xl">
+          <div
+            ref={modalBoxRef}
+            className="w-full max-w-sm rounded bg-white p-6 shadow-xl"
+          >
             <h3 className="font-bold">Modal Title</h3>
             <p className="mt-2 text-sm text-gray-600">
-              Clicking anywhere outside this white card or pressing ESC will close it.
+              Clicking anywhere outside this white card or pressing ESC will
+              close it.
             </p>
-            <button onClick={close} className="mt-4 rounded bg-gray-900 px-3 py-1 text-white">
+            <button
+              onClick={close}
+              className="mt-4 rounded bg-gray-900 px-3 py-1 text-white"
+            >
               Done
             </button>
           </div>
@@ -521,7 +527,6 @@ export const Modal = () => {
     </div>
   );
 };
-
 ```
 
 Show me how to automatically lock body scroll when useDisclosure is open.
@@ -534,7 +539,7 @@ To avoid this, calculate the scrollbar width and apply it as a right padding com
 
 ### Implementation
 
-```tsx
+```js
 import { useState, useCallback, useEffect, useRef, RefObject } from 'react';
 
 export interface UseDisclosureProps<T extends HTMLElement = HTMLElement> {
@@ -674,19 +679,22 @@ export const useDisclosure = <T extends HTMLElement = HTMLElement>({
 
 ### Usage Example
 
-```tsx
-import React, { useRef } from 'react';
-import { useDisclosure } from './useDisclosure';
+```js
+import React, { useRef } from "react";
+import { useDisclosure } from "./useDisclosure";
 
 export const SlideOverDrawer = () => {
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef < HTMLButtonElement > null;
 
-  const { isOpen, open, close, ref } = useDisclosure<HTMLDivElement>({
-    lockScroll: true, // Prevents background body scrolling
-    closeOnEsc: true,
-    closeOnClickOutside: true,
-    ignoreRef: triggerRef,
-  });
+  const { isOpen, open, close, ref } =
+    useDisclosure <
+    HTMLDivElement >
+    {
+      lockScroll: true, // Prevents background body scrolling
+      closeOnEsc: true,
+      closeOnClickOutside: true,
+      ignoreRef: triggerRef,
+    };
 
   return (
     <div>
@@ -708,7 +716,9 @@ export const SlideOverDrawer = () => {
             <div>
               <h2 className="text-lg font-bold">Slide-over Menu</h2>
               <p className="mt-2 text-sm text-gray-500">
-                Notice that you cannot scroll the page behind this drawer, and no horizontal layout shift occurred when the scrollbar was hidden.
+                Notice that you cannot scroll the page behind this drawer, and
+                no horizontal layout shift occurred when the scrollbar was
+                hidden.
               </p>
             </div>
 
@@ -725,15 +735,14 @@ export const SlideOverDrawer = () => {
     </div>
   );
 };
-
 ```
 
 ---
 
 ### Why the Layout Shift Calculation Matters
 
-* **Without width compensation:** On browsers with physical scrollbars (Windows Chrome, Firefox, Linux), setting `overflow: hidden` drops the ~15px scrollbar bar instantly, snapping all center-aligned layout containers 7–8px to the right.
-* **`window.innerWidth - clientWidth`:** This accurately reads the scrollbar width on the active OS without hardcoded assumptions. On macOS with overlay scrollbars, this evaluates to `0px` and skips unnecessary padding.
+- **Without width compensation:** On browsers with physical scrollbars (Windows Chrome, Firefox, Linux), setting `overflow: hidden` drops the ~15px scrollbar bar instantly, snapping all center-aligned layout containers 7–8px to the right.
+- **`window.innerWidth - clientWidth`:** This accurately reads the scrollbar width on the active OS without hardcoded assumptions. On macOS with overlay scrollbars, this evaluates to `0px` and skips unnecessary padding.
 
 How can I update the scroll lock logic to support nested modals without prematurely unlocking the body when the first child closes?
 
@@ -754,11 +763,11 @@ Keep the counter outside React component state so it persists reliably across in
 
 ```ts
 let lockCount = 0;
-let originalOverflow = '';
-let originalPaddingRight = '';
+let originalOverflow = "";
+let originalPaddingRight = "";
 
 export const lockBodyScroll = () => {
-  if (typeof document === 'undefined') return;
+  if (typeof document === "undefined") return;
 
   if (lockCount === 0) {
     // 1. Snapshot original inline styles
@@ -766,10 +775,11 @@ export const lockBodyScroll = () => {
     originalPaddingRight = document.body.style.paddingRight;
 
     // 2. Compute scrollbar width before hiding overflow
-    const scrollBarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const scrollBarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
 
     // 3. Lock scroll
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 
     // 4. Compensate layout shift if a scrollbar was present
     if (scrollBarWidth > 0) {
@@ -781,7 +791,7 @@ export const lockBodyScroll = () => {
 };
 
 export const unlockBodyScroll = () => {
-  if (typeof document === 'undefined') return;
+  if (typeof document === "undefined") return;
 
   if (lockCount > 0) {
     lockCount -= 1;
@@ -793,7 +803,6 @@ export const unlockBodyScroll = () => {
     document.body.style.paddingRight = originalPaddingRight;
   }
 };
-
 ```
 
 ---
@@ -802,7 +811,7 @@ export const unlockBodyScroll = () => {
 
 Update the `useEffect` in `useDisclosure` to invoke `lockBodyScroll()` and `unlockBodyScroll()`:
 
-```tsx
+```js
 import { useState, useCallback, useEffect, useRef, RefObject } from 'react';
 import { lockBodyScroll, unlockBodyScroll } from './scrollLock';
 
@@ -928,23 +937,23 @@ Consider **Parent Modal A** opening **Child Confirmation B**:
 
 1. **Modal A opens:**
 
-* `lockBodyScroll()` runs $\rightarrow$ `lockCount` becomes `1`.
-* Body scrollbar disappears; `paddingRight` compensation is applied.
+- `lockBodyScroll()` runs $\rightarrow$ `lockCount` becomes `1`.
+- Body scrollbar disappears; `paddingRight` compensation is applied.
 
 1. **Modal B (nested child) opens:**
 
-* `lockBodyScroll()` runs $\rightarrow$ `lockCount` becomes `2`.
-* Existing `document.body` styles and compensation remain unchanged.
+- `lockBodyScroll()` runs $\rightarrow$ `lockCount` becomes `2`.
+- Existing `document.body` styles and compensation remain unchanged.
 
 1. **Modal B closes:**
 
-* Modal B's cleanup runs `unlockBodyScroll()` $\rightarrow$ `lockCount` becomes `1`.
-* Because `lockCount > 0`, **`document.body` stays locked**.
+- Modal B's cleanup runs `unlockBodyScroll()` $\rightarrow$ `lockCount` becomes `1`.
+- Because `lockCount > 0`, **`document.body` stays locked**.
 
 1. **Modal A closes:**
 
-* Modal A's cleanup runs `unlockBodyScroll()` $\rightarrow$ `lockCount` becomes `0`.
-* `document.body.style.overflow` and `paddingRight` revert to their original values.
+- Modal A's cleanup runs `unlockBodyScroll()` $\rightarrow$ `lockCount` becomes `0`.
+- `document.body.style.overflow` and `paddingRight` revert to their original values.
 
 How can I add native keyboard focus trapping to useDisclosure so tab navigation stays inside the container?
 
@@ -953,8 +962,8 @@ To trap keyboard focus natively without external dependencies, your hook needs t
 1. **Query all focusable DOM elements** inside the target element.
 2. **Cycle Tab navigation:**
 
-* Pressing Tab on the *last* element wraps focus back to the *first*.
-* Pressing Shift + Tab on the *first* element wraps focus back to the *last*.
+- Pressing Tab on the _last_ element wraps focus back to the _first_.
+- Pressing Shift + Tab on the _first_ element wraps focus back to the _last_.
 
 1. **Save and restore active focus:** Store `document.activeElement` before the overlay opens, and return focus to that trigger element when it closes.
 2. **Initial focus:** Automatically move focus to the first interactive element (or an explicitly provided initial element) once mounted.
@@ -963,7 +972,7 @@ To trap keyboard focus natively without external dependencies, your hook needs t
 
 ### Implementation
 
-```tsx
+```js
 import { useState, useCallback, useEffect, useRef, RefObject } from 'react';
 import { lockBodyScroll, unlockBodyScroll } from './scrollLock';
 
@@ -1185,20 +1194,23 @@ export const useDisclosure = <T extends HTMLElement = HTMLElement>({
 
 ### Usage Example
 
-```tsx
-import React, { useRef } from 'react';
-import { useDisclosure } from './useDisclosure';
+```js
+import React, { useRef } from "react";
+import { useDisclosure } from "./useDisclosure";
 
 export const AccountModal = () => {
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const emailInputRef = useRef<HTMLInputElement>(null);
+  const triggerRef = useRef < HTMLButtonElement > null;
+  const emailInputRef = useRef < HTMLInputElement > null;
 
-  const { isOpen, open, close, ref } = useDisclosure<HTMLDivElement>({
-    trapFocus: true,
-    restoreFocus: true,
-    initialFocusRef: emailInputRef, // Direct focus here on open
-    ignoreRef: triggerRef,
-  });
+  const { isOpen, open, close, ref } =
+    useDisclosure <
+    HTMLDivElement >
+    {
+      trapFocus: true,
+      restoreFocus: true,
+      initialFocusRef: emailInputRef, // Direct focus here on open
+      ignoreRef: triggerRef,
+    };
 
   return (
     <div className="p-4">
@@ -1222,7 +1234,7 @@ export const AccountModal = () => {
             className="w-full max-w-md rounded-lg bg-white p-6 shadow-2xl"
           >
             <h2 className="text-lg font-bold">Profile Settings</h2>
-            
+
             <div className="mt-4 space-y-3">
               <div>
                 <label className="block text-xs font-semibold uppercase text-gray-500">
@@ -1270,13 +1282,12 @@ export const AccountModal = () => {
     </div>
   );
 };
-
 ```
 
 ---
 
 ### Key Architectural Safeguards
 
-* **Dynamic Focusable Queries:** The list of interactive elements is re-calculated on every `keydown`. If conditional elements (like error banners or expanders) appear inside the modal while open, they immediately join the tab sequence.
-* **Invisible Element Filter:** Elements marked with `display: none` or hidden offscreen (`offsetParent === null`) are excluded so the user's cursor doesn't get lost in invisible DOM elements.
-* **Focus Drift Guard:** If a user clicks an inactive text label or background space inside the container, pressing Tab or Shift + Tab checks `!container.contains(document.activeElement)` and routes focus right back to the first or last valid control.
+- **Dynamic Focusable Queries:** The list of interactive elements is re-calculated on every `keydown`. If conditional elements (like error banners or expanders) appear inside the modal while open, they immediately join the tab sequence.
+- **Invisible Element Filter:** Elements marked with `display: none` or hidden offscreen (`offsetParent === null`) are excluded so the user's cursor doesn't get lost in invisible DOM elements.
+- **Focus Drift Guard:** If a user clicks an inactive text label or background space inside the container, pressing Tab or Shift + Tab checks `!container.contains(document.activeElement)` and routes focus right back to the first or last valid control.

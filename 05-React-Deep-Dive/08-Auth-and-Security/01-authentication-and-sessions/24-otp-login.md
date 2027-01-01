@@ -4,7 +4,7 @@ An accessible, production-ready React OTP (One-Time Password) Login component su
 
 ### Component Implementation
 
-```tsx
+```js
 import React, { useState, useRef, useEffect, KeyboardEvent, ClipboardEvent } from 'react';
 
 interface OtpLoginProps {
@@ -308,9 +308,9 @@ export const OtpLogin: React.FC<OtpLoginProps> = ({
 
 ### Key Mechanics
 
-* **Focus Management**: Automatically advances the cursor forward on numeric input and shifts backward on `Backspace`.
-* **Clipboard Multi-paste (`onPaste`)**: Parses multi-digit clipboard strings, populates all boxes sequentially, and moves cursor focus to the end of the pasted sequence.
-* **Mobile-friendly Virtual Keyboards**: Uses `inputMode="numeric"` to trigger numeric-only keypads on mobile browsers.
+- **Focus Management**: Automatically advances the cursor forward on numeric input and shifts backward on `Backspace`.
+- **Clipboard Multi-paste (`onPaste`)**: Parses multi-digit clipboard strings, populates all boxes sequentially, and moves cursor focus to the end of the pasted sequence.
+- **Mobile-friendly Virtual Keyboards**: Uses `inputMode="numeric"` to trigger numeric-only keypads on mobile browsers.
 
 An alternative, robust architecture for an OTP input uses a **single hidden `<input />` overlay** synchronized with custom display digit slots.
 
@@ -320,7 +320,7 @@ This approach completely avoids manual ref juggling, eliminates multi-input curs
 
 ### Single Hidden-Input Architecture
 
-```tsx
+```js
 import React, { useState, useRef, useEffect } from 'react';
 
 interface SingleInputOtpProps {

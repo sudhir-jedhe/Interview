@@ -180,7 +180,7 @@ These tools can identify the actual LCP element, which may differ between mobile
 
 # React Example
 
-```jsx
+```js
 function Hero() {
   return (
     /hero.webp
@@ -192,7 +192,7 @@ function Hero() {
 
 # Next.js Example
 
-```jsx
+```js
 import Image from "next/image";
 
 /hero.webp
@@ -445,7 +445,7 @@ These tools can identify the actual LCP element, which may differ between mobile
 
 # React Example
 
-```jsx
+```js
 function Hero() {
   return (
     /hero.webp
@@ -457,7 +457,7 @@ function Hero() {
 
 # Next.js Example
 
-```jsx
+```js
 import Image from "next/image";
 
 /hero.webp

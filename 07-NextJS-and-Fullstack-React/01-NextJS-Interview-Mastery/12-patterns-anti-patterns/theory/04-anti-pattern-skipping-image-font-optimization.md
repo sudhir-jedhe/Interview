@@ -4,7 +4,7 @@ Full coverage of these APIs is in topic 08; this is the anti-pattern-focused ver
 
 ## Before: raw `<img>` and a Google Fonts `<link>` tag
 
-```tsx
+```js
 // app/layout.tsx
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-```tsx
+```js
 // components/hero.tsx
 export function Hero({ imageUrl }: { imageUrl: string }) {
   return <img src={imageUrl} alt="Hero banner" />;
@@ -32,7 +32,7 @@ The costs here are concrete, not stylistic: the raw `<img>` serves whatever orig
 
 ## After: `next/image` and `next/font`
 
-```tsx
+```js
 // app/layout.tsx
 import { Inter } from 'next/font/google';
 
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-```tsx
+```js
 // components/hero.tsx
 import Image from 'next/image';
 
@@ -60,4 +60,4 @@ export function Hero({ imageUrl }: { imageUrl: string }) {
 
 ## Why this keeps happening despite being "well known"
 
-The raw HTML equivalents *work* — they render something correct-looking in a quick local check, and the actual damage (CLS, slower LCP, wasted bandwidth on oversized images) only shows up in real performance measurement (Lighthouse, field data), not in a cursory glance at the rendered page. This is exactly why it's worth treating "does this use `next/image`/`next/font`" as a standing code-review checklist item rather than something caught only during a dedicated performance audit — by the time a project has scattered raw `<img>` tags across dozens of components, the fix becomes a larger cleanup task instead of a one-line habit enforced at review time.
+The raw HTML equivalents _work_ — they render something correct-looking in a quick local check, and the actual damage (CLS, slower LCP, wasted bandwidth on oversized images) only shows up in real performance measurement (Lighthouse, field data), not in a cursory glance at the rendered page. This is exactly why it's worth treating "does this use `next/image`/`next/font`" as a standing code-review checklist item rather than something caught only during a dedicated performance audit — by the time a project has scattered raw `<img>` tags across dozens of components, the fix becomes a larger cleanup task instead of a one-line habit enforced at review time.

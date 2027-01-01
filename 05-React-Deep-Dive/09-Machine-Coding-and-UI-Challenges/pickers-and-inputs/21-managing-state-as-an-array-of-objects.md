@@ -8,8 +8,8 @@ Instead, always create a **new array instance** containing updated copies of the
 
 ## Cheat Sheet: Array of Objects Immutable Operations
 
-| Operation          | Standard JS Method            | React Safe Pattern                                                                    |
-| ------------------ | ----------------------------- | ------------------------------------------------------------------------------------- |
+| Operation          | Standard JS Method             | React Safe Pattern                                                                    |
+| ------------------ | ------------------------------ | ------------------------------------------------------------------------------------- |
 | **Add**            | `push()` ❌                    | Spread operator `[...prev, newItem]`                                                  |
 | **Remove**         | `splice()` ❌                  | `.filter(item => item.id !== targetId)`                                               |
 | **Update Item**    | `items[0].value = x` ❌        | `.map(item => item.id === targetId ? { ...item, field: newValue } : item)`            |
@@ -22,7 +22,7 @@ Instead, always create a **new array instance** containing updated copies of the
 
 Here is a full component demonstrating **Adding**, **Toggling**, **Updating**, and **Deleting** items in an array-of-objects state.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 // 1. Define the Object Structure
@@ -152,15 +152,18 @@ If your object contains **nested objects or arrays** (e.g., `user.address.city`)
 
 ### ❌ Shallow Spread Mutation (Buggy)
 
-```tsx
+```js
 // BUG: Modifies city in place without creating a new address object reference
-setUsers(prev => prev.map(u => u.id === targetId ? { ...u, address: { city: 'Pune' } } : u));
-
+setUsers((prev) =>
+  prev.map((u) =>
+    u.id === targetId ? { ...u, address: { city: "Pune" } } : u,
+  ),
+);
 ```
 
 ### ✅ Deep Immutable Spread
 
-```tsx
+```js
 interface User {
   id: number;
   name: string;
@@ -199,7 +202,7 @@ npm install use-immer
 
 ```
 
-```tsx
+```js
 import { useImmer } from 'use-immer';
 
 export function ImmerTaskList() {
@@ -232,7 +235,7 @@ Here are the 4 core patterns to perform every CRUD operation immutably.
 
 ## Operations Cheat Sheet
 
-| Action             | ❌ Mutating (Avoid)       | ✅ Immutable (Use in React)                                          |
+| Action             | ❌ Mutating (Avoid)      | ✅ Immutable (Use in React)                                         |
 | ------------------ | ------------------------ | ------------------------------------------------------------------- |
 | **Add**            | `items.push(newItem)`    | `[...items, newItem]`                                               |
 | **Delete**         | `items.splice(index, 1)` | `items.filter(item => item.id !== id)`                              |
@@ -245,7 +248,7 @@ Here are the 4 core patterns to perform every CRUD operation immutably.
 
 To add a new object, use the spread operator (`...`) to copy the existing array and append or prepend the new object.
 
-```tsx
+```js
 const [users, setUsers] = useState([
   { id: 1, name: 'Sudhir', role: 'Developer' }
 ]);
@@ -268,7 +271,7 @@ const addUser = (name: string, role: string) => {
 
 Use `.map()` to iterate through the array. When you match the target ID, return a **new object** with the spread operator overriding the specific fields. Return all other items untouched.
 
-```tsx
+```js
 const updateUserRole = (userId: number, newRole: string) => {
   setUsers(prevUsers =>
     prevUsers.map(user =>
@@ -285,7 +288,7 @@ const updateUserRole = (userId: number, newRole: string) => {
 
 If objects inside the array have nested structures, spread the inner object too:
 
-```tsx
+```js
 // Example item: { id: 1, name: 'Sudhir', address: { city: 'Pune' } }
 const updateCity = (userId: number, newCity: string) => {
   setUsers(prevUsers =>
@@ -308,7 +311,7 @@ const updateCity = (userId: number, newCity: string) => {
 
 Use `.filter()` to return a new array containing only the items that do not match the target ID.
 
-```tsx
+```js
 const deleteUser = (userId: number) => {
   setUsers(prevUsers => prevUsers.filter(user => user.id !== userId));
 };
@@ -321,20 +324,19 @@ const deleteUser = (userId: number) => {
 
 Methods like `.sort()` or `.reverse()` mutate the array in place. Always create a copy with `[...]` first:
 
-```tsx
+```js
 const sortByName = () => {
-  setUsers(prevUsers =>
-    [...prevUsers].sort((a, b) => a.name.localeCompare(b.name))
+  setUsers((prevUsers) =>
+    [...prevUsers].sort((a, b) => a.name.localeCompare(b.name)),
   );
 };
-
 ```
 
 ---
 
 ## Complete Working Example (Shopping Cart)
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 interface CartItem {

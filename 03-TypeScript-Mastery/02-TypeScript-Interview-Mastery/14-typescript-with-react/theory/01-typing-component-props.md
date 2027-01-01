@@ -6,7 +6,7 @@ The standard way to type a React function component's props is a `type` or `inte
 
 Both work identically for typical props objects:
 
-```tsx
+```js
 interface ButtonProps {
   label: string;
   onClick: () => void;
@@ -22,7 +22,7 @@ function Button({ label, onClick, disabled = false }: ButtonProps) {
 }
 ```
 
-```tsx
+```js
 type ButtonProps = {
   label: string;
   onClick: () => void;
@@ -36,7 +36,7 @@ type ButtonProps = {
 
 `React.FC` used to be the default recommendation but has well-known downsides: it implicitly adds a `children?: ReactNode` prop even when the component doesn't accept children (silently allowing invalid usage), it makes generic components awkward to write, and it complicates `defaultProps` typing. The modern, widely-adopted convention is a plain typed function:
 
-```tsx
+```js
 // Preferred:
 function Card({ title, children }: CardProps) { /* ... */ }
 
@@ -48,7 +48,7 @@ const Card: React.FC<CardProps> = ({ title, children }) => { /* ... */ };
 
 There are three common ways to type `children`, each with different strictness:
 
-```tsx
+```js
 interface LayoutProps {
   children: React.ReactNode; // most permissive: strings, numbers, elements, fragments, arrays, null
 }
@@ -66,7 +66,7 @@ interface RenderPropProps {
 
 ## Optional vs. required props
 
-```tsx
+```js
 interface AvatarProps {
   src: string;           // required
   alt?: string;           // optional — consumer may omit
@@ -84,7 +84,7 @@ Default values via destructuring (`alt = "avatar"`) are the idiomatic replacemen
 
 A very common real-world pattern is a component that wraps a native HTML element and forwards most of its props:
 
-```tsx
+```js
 interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   icon: React.ReactNode;
 }

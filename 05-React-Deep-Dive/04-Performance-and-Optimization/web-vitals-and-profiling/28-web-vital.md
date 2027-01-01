@@ -8,42 +8,45 @@ LCP measures when the largest visual element (hero image, heading, video poster)
 
 ### A. How to Debug
 
-* **React DevTools Profiler & Chrome Performance Tab:** Record a trace of the page load. Look for the **LCP marker** on the Timings track.
-* **Console Diagnostic:** Log the LCP element directly using the `PerformanceObserver` API:
+- **React DevTools Profiler & Chrome Performance Tab:** Record a trace of the page load. Look for the **LCP marker** on the Timings track.
+- **Console Diagnostic:** Log the LCP element directly using the `PerformanceObserver` API:
 
 ```javascript
 new PerformanceObserver((entryList) => {
   for (const entry of entryList.getEntries()) {
-    console.log('LCP Element:', entry.element, 'Time:', entry.startTime);
+    console.log("LCP Element:", entry.element, "Time:", entry.startTime);
   }
-}).observe({ type: 'largest-contentful-paint', buffered: true });
-
+}).observe({ type: "largest-contentful-paint", buffered: true });
 ```
 
 ### B. Common React Causes
 
-1. **Client-Side Rendering (CSR) Waterfalls:** The user receives a blank HTML body, downloads a 2 MB JS bundle, executes React, fetches data from an API, and *then* renders the hero element.
+1. **Client-Side Rendering (CSR) Waterfalls:** The user receives a blank HTML body, downloads a 2 MB JS bundle, executes React, fetches data from an API, and _then_ renders the hero element.
 2. **Delayed Hero Image Discovery:** Loading LCP images via CSS `background-image` or inside lazily-loaded React components.
 
 ### C. Optimization Strategies
 
-* **Preload Critical Images & Fonts:** Place `<link rel="preload">` in your HTML document head for hero images and primary web fonts.
+- **Preload Critical Images & Fonts:** Place `<link rel="preload">` in your HTML document head for hero images and primary web fonts.
 
 ```html
-<link rel="preload" fetchpriority="high" as="image" href="/hero.webp" type="image/webp" />
-
+<link
+  rel="preload"
+  fetchpriority="high"
+  as="image"
+  href="/hero.webp"
+  type="image/webp"
+/>
 ```
 
-* **Optimize Image Loading Props:** Ensure the LCP image never uses `loading="lazy"`. Set `fetchpriority="high"`.
+- **Optimize Image Loading Props:** Ensure the LCP image never uses `loading="lazy"`. Set `fetchpriority="high"`.
 
-```tsx
+```js
 // In React 18+ or Next.js
 <img src="/hero.webp" alt="Hero" fetchPriority="high" decoding="async" />
-
 ```
 
-* **Server-Side Rendering (SSR) or Static Site Generation (SSG):** Pre-render HTML on the server so the browser receives complete HTML with the LCP element already present before JS downloads.
-* **Route Preloading:** Preload JavaScript chunks and API requests on hover over navigation links to reduce transition delays.
+- **Server-Side Rendering (SSR) or Static Site Generation (SSG):** Pre-render HTML on the server so the browser receives complete HTML with the LCP element already present before JS downloads.
+- **Route Preloading:** Preload JavaScript chunks and API requests on hover over navigation links to reduce transition delays.
 
 ---
 
@@ -53,18 +56,17 @@ INP measures overall page responsiveness by tracking the latency of all keyboard
 
 ### A. How to Debug
 
-* **Chrome Performance Tab (React 18+):** Record an interaction. Expand the **Main** thread track and inspect the **Long Tasks** (red striped bars exceeding 50ms).
-* **React DevTools Profiler:** Identify which components re-rendered on a specific click, how long the render took, and why it was triggered.
-* **web-vitals Attribution Build:**
+- **Chrome Performance Tab (React 18+):** Record an interaction. Expand the **Main** thread track and inspect the **Long Tasks** (red striped bars exceeding 50ms).
+- **React DevTools Profiler:** Identify which components re-rendered on a specific click, how long the render took, and why it was triggered.
+- **web-vitals Attribution Build:**
 
 ```typescript
-import { onINP } from 'web-vitals/attribution';
+import { onINP } from "web-vitals/attribution";
 
 onINP((metric) => {
-  console.log('INP interaction target:', metric.attribution.interactionTarget);
-  console.log('INP processing time:', metric.attribution.processingDuration);
+  console.log("INP interaction target:", metric.attribution.interactionTarget);
+  console.log("INP processing time:", metric.attribution.processingDuration);
 });
-
 ```
 
 ### B. Common React Causes
@@ -75,7 +77,7 @@ onINP((metric) => {
 
 ### C. Optimization Strategies
 
-* **Yield to the Main Thread (`scheduler.yield` or `setTimeout`):** Break long event-handler operations into smaller micro-tasks so the browser can paint the UI update (feedback frame) first:
+- **Yield to the Main Thread (`scheduler.yield` or `setTimeout`):** Break long event-handler operations into smaller micro-tasks so the browser can paint the UI update (feedback frame) first:
 
 ```typescript
 async function handleClick() {
@@ -88,12 +90,11 @@ async function handleClick() {
   // 3. Execute heavy calculation
   processHeavyData();
 }
-
 ```
 
-* **React Concurrent Features (`useTransition` & `useDeferredValue`):** Mark non-urgent state updates as transitions so high-priority user input (typing, clicking) remains responsive.
+- **React Concurrent Features (`useTransition` & `useDeferredValue`):** Mark non-urgent state updates as transitions so high-priority user input (typing, clicking) remains responsive.
 
-```tsx
+```js
 const [isPending, startTransition] = useTransition();
 
 const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -106,8 +107,8 @@ const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 
 ```
 
-* **Virtualize Large Lists:** Use `@tanstack/react-virtual` to ensure clicking or typing only renders elements visible in the viewport rather than thousands of DOM nodes.
-* **Offload Heavy Math to Web Workers:** Use background threads for data transformation, crypto, or file processing.
+- **Virtualize Large Lists:** Use `@tanstack/react-virtual` to ensure clicking or typing only renders elements visible in the viewport rather than thousands of DOM nodes.
+- **Offload Heavy Math to Web Workers:** Use background threads for data transformation, crypto, or file processing.
 
 ---
 
@@ -117,8 +118,8 @@ CLS measures visual stability by calculating unexpected layout movements during 
 
 ### A. How to Debug
 
-* **Chrome DevTools Performance Panel:** Check the "Layout Shifts" track. Click on individual shift records to highlight the moving element in red and view the "Moved from" / "Moved to" coordinates.
-* **Web Vitals Chrome Extension:** Check "Highlight Layout Shifts" to visually see elements jumping in real time as you interact with the app.
+- **Chrome DevTools Performance Panel:** Check the "Layout Shifts" track. Click on individual shift records to highlight the moving element in red and view the "Moved from" / "Moved to" coordinates.
+- **Web Vitals Chrome Extension:** Check "Highlight Layout Shifts" to visually see elements jumping in real time as you interact with the app.
 
 ### B. Common React Causes
 
@@ -128,7 +129,7 @@ CLS measures visual stability by calculating unexpected layout movements during 
 
 ### C. Optimization Strategies
 
-* **Reserve Space using CSS Aspect Ratio / Min-Height:** Always define static dimensions or aspect ratios for dynamically loaded media or widgets.
+- **Reserve Space using CSS Aspect Ratio / Min-Height:** Always define static dimensions or aspect ratios for dynamically loaded media or widgets.
 
 ```css
 .card-image-wrapper {
@@ -136,22 +137,20 @@ CLS measures visual stability by calculating unexpected layout movements during 
   width: 100%;
   background-color: #f0f0f0; /* Skeleton placeholder */
 }
-
 ```
 
-* **Skeleton Loaders over Conditional Mounting:** Instead of expanding container heights from `0px` to `400px` after data fetches, render skeleton frames that occupy the exact height beforehand:
+- **Skeleton Loaders over Conditional Mounting:** Instead of expanding container heights from `0px` to `400px` after data fetches, render skeleton frames that occupy the exact height beforehand:
 
-```tsx
+```js
 function UserFeed() {
   const { data, isLoading } = useFeedData();
 
   if (isLoading) return <FeedSkeleton />; // Matches exact size of loaded feed items
   return <FeedList items={data} />;
 }
-
 ```
 
-* **CSS `font-display: swap` & Metric Overrides:** Prevent font layout jumps using CSS font metric overrides (`size-adjust`, `ascent-override`) or font fallback tools to match fallback metrics with the custom web font.
+- **CSS `font-display: swap` & Metric Overrides:** Prevent font layout jumps using CSS font metric overrides (`size-adjust`, `ascent-override`) or font fallback tools to match fallback metrics with the custom web font.
 
 ---
 
@@ -183,7 +182,7 @@ Here is a complete, runnable example contrasting an **unoptimized component** (w
 
 ### Complete Code Implementation
 
-```tsx
+```js
 import React, { useState, useTransition, useMemo, useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 
@@ -421,7 +420,7 @@ Define the heavy functions in a dedicated worker file. Comlink uses `expose` to 
 
 ```typescript
 // src/workers/heavyWorker.ts
-import * as Comlink from 'comlink';
+import * as Comlink from "comlink";
 
 export interface HeavyWorkerApi {
   computeFibonacci: (n: number) => number;
@@ -432,7 +431,9 @@ const workerApi: HeavyWorkerApi = {
   // Heavy synchronous operation 1
   computeFibonacci(n: number): number {
     if (n <= 1) return n;
-    return workerApi.computeFibonacci(n - 1) + workerApi.computeFibonacci(n - 2);
+    return (
+      workerApi.computeFibonacci(n - 1) + workerApi.computeFibonacci(n - 2)
+    );
   },
 
   // Heavy synchronous operation 2
@@ -450,7 +451,6 @@ const workerApi: HeavyWorkerApi = {
 
 // Expose the API to Comlink
 Comlink.expose(workerApi);
-
 ```
 
 ---
@@ -465,9 +465,9 @@ Wrap Comlink initialization in a custom hook to manage worker lifecycle (instant
 
 ```typescript
 // src/hooks/useHeavyWorker.ts
-import { useEffect, useRef } from 'react';
-import * as Comlink from 'comlink';
-import type { HeavyWorkerApi } from '../workers/heavyWorker';
+import { useEffect, useRef } from "react";
+import * as Comlink from "comlink";
+import type { HeavyWorkerApi } from "../workers/heavyWorker";
 
 export function useHeavyWorker() {
   const workerRef = useRef<Worker | null>(null);
@@ -476,8 +476,8 @@ export function useHeavyWorker() {
   useEffect(() => {
     // 1. Initialize Worker using Webpack 5 / Vite standard syntax
     const worker = new Worker(
-      new URL('../workers/heavyWorker.ts', import.meta.url),
-      { type: 'module' }
+      new URL("../workers/heavyWorker.ts", import.meta.url),
+      { type: "module" },
     );
 
     // 2. Wrap worker with Comlink
@@ -494,21 +494,20 @@ export function useHeavyWorker() {
 
   return comlinkRef;
 }
-
 ```
 
 ---
 
 ### Step 4: Complete React Component Example
 
-```tsx
+```js
 // src/components/WorkerDemo.tsx
-import React, { useState } from 'react';
-import { useHeavyWorker } from '../hooks/useHeavyWorker';
+import React, { useState } from "react";
+import { useHeavyWorker } from "../hooks/useHeavyWorker";
 
 export default function WorkerDemo() {
   const workerRef = useHeavyWorker();
-  const [result, setResult] = useState<number | null>(null);
+  const [result, setResult] = (useState < number) | (null > null);
   const [isCalculating, setIsCalculating] = useState(false);
   const [counter, setCounter] = useState(0);
 
@@ -521,39 +520,46 @@ export default function WorkerDemo() {
     try {
       // Execute worker function like a standard async function
       const startTime = performance.now();
-      
+
       // Computing Fibonacci(42) synchronously on main thread would freeze the UI for ~2 seconds.
       // In a Web Worker, it runs completely off-main-thread!
       const calcResult = await workerRef.current.computeFibonacci(42);
-      
+
       const endTime = performance.now();
       console.log(`Task took ${(endTime - startTime).toFixed(2)}ms`);
 
       setResult(calcResult);
     } catch (error) {
-      console.error('Worker error:', error);
+      console.error("Worker error:", error);
     } finally {
       setIsCalculating(false);
     }
   };
 
   return (
-    <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+    <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
       <h2>Comlink + Web Worker in React</h2>
 
       {/* Test UI Responsiveness */}
-      <div style={{ marginBottom: '20px', padding: '10px', background: '#e0f2fe' }}>
-        <p><strong>Main Thread Responsiveness Test:</strong></p>
+      <div
+        style={{ marginBottom: "20px", padding: "10px", background: "#e0f2fe" }}
+      >
+        <p>
+          <strong>Main Thread Responsiveness Test:</strong>
+        </p>
         <button onClick={() => setCounter((c) => c + 1)}>
           Click me while calculating! Counter: {counter}
         </button>
-        <p style={{ fontSize: '12px', color: '#0369a1' }}>
-          If the button responds instantly while calculating, the main thread is 100% free!
+        <p style={{ fontSize: "12px", color: "#0369a1" }}>
+          If the button responds instantly while calculating, the main thread is
+          100% free!
         </p>
       </div>
 
       <button onClick={handleRunHeavyTask} disabled={isCalculating}>
-        {isCalculating ? 'Computing in Background...' : 'Run Heavy Task (Fibonacci 42)'}
+        {isCalculating
+          ? "Computing in Background..."
+          : "Run Heavy Task (Fibonacci 42)"}
       </button>
 
       {result !== null && (
@@ -564,7 +570,6 @@ export default function WorkerDemo() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -578,13 +583,12 @@ export default function WorkerDemo() {
 // Main thread: Transfers underlying buffer zero-copy
 const buffer = new Uint8Array(100_000_000);
 await workerApi.processBuffer(Comlink.transfer(buffer, [buffer.buffer]));
-
 ```
 
 1. **Bundler Configurations:**
 
-* **Vite:** Works out-of-the-box using `new Worker(new URL(...), { type: 'module' })`.
-* **Next.js / Webpack 5:** Fully supported natively without extra plugins (`worker-loader` is obsolete in Webpack 5).
+- **Vite:** Works out-of-the-box using `new Worker(new URL(...), { type: 'module' })`.
+- **Next.js / Webpack 5:** Fully supported natively without extra plugins (`worker-loader` is obsolete in Webpack 5).
 
 When passing large datasets—such as multi-megabyte `ArrayBuffer`, `Uint8Array`, or `Float32Array` objects—between the main UI thread and a Web Worker, standard structured cloning creates a full copy of the data in memory. For a 100 MB buffer, copying can block the main thread for 50–100 ms, defeating the purpose of using a Web Worker.
 
@@ -607,30 +611,34 @@ Inside the worker, accept the `ArrayBuffer` as a parameter. To return a result b
 
 ```typescript
 // src/workers/imageProcessor.worker.ts
-import * as Comlink from 'comlink';
+import * as Comlink from "comlink";
 
 export interface ImageProcessorApi {
   applyGrayscale: (
     buffer: Uint8Array,
     width: number,
-    height: number
+    height: number,
   ) => Uint8Array;
 }
 
 const workerApi: ImageProcessorApi = {
-  applyGrayscale(pixelData: Uint8Array, width: number, height: number): Uint8Array {
+  applyGrayscale(
+    pixelData: Uint8Array,
+    width: number,
+    height: number,
+  ): Uint8Array {
     // 1. Process the pixel array directly on the worker thread
     const totalPixels = width * height;
-    
+
     for (let i = 0; i < totalPixels * 4; i += 4) {
       const r = pixelData[i];
       const g = pixelData[i + 1];
       const b = pixelData[i + 2];
-      
+
       // Calculate luminosity grayscale
       const gray = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      
-      pixelData[i] = gray;     // R
+
+      pixelData[i] = gray; // R
       pixelData[i + 1] = gray; // G
       pixelData[i + 2] = gray; // B
       // Alpha channel at [i + 3] remains unchanged
@@ -642,7 +650,6 @@ const workerApi: ImageProcessorApi = {
 };
 
 Comlink.expose(workerApi);
-
 ```
 
 ---
@@ -651,7 +658,7 @@ Comlink.expose(workerApi);
 
 When passing the `Uint8Array` to the worker, wrap the payload in `Comlink.transfer(value, transferables)`. The second argument specifies an array of `Transferable` references (typically `buffer.buffer`).
 
-```tsx
+```js
 // src/components/ImageProcessor.tsx
 import React, { useState, useEffect, useRef } from 'react';
 import * as Comlink from 'comlink';
@@ -678,7 +685,7 @@ export default function ImageProcessor() {
     // 1. Create a 100 MB ArrayBuffer (100,000,000 bytes)
     const sizeInBytes = 100 * 1024 * 1024;
     let pixelData = new Uint8Array(sizeInBytes);
-    
+
     // Fill with dummy pixel values
     pixelData.fill(128);
 
@@ -698,11 +705,11 @@ export default function ImageProcessor() {
     const endTime = performance.now();
 
     // 3. Inspect Detached State of Original Reference
-    console.log(`Original Buffer Length (After Transfer): ${pixelData.byteLength} bytes`); 
+    console.log(`Original Buffer Length (After Transfer): ${pixelData.byteLength} bytes`);
     // -> Output: 0 (Buffer was detached and transferred!)
 
     console.log(`Returned Buffer Length: ${processedBuffer.byteLength} bytes`);
-    
+
     setStatus(
       `Done! Processed and transferred 100 MB in ${(endTime - startTime).toFixed(2)} ms`
     );
@@ -744,11 +751,11 @@ Time Taken: ~0.1ms - 0.5ms
 
 Besides `ArrayBuffer` and TypedArrays (`Uint8Array`, `Float32Array`, etc.), you can pass these objects using `Comlink.transfer()`:
 
-* **`ArrayBuffer` / `SharedArrayBuffer**`
-* **`MessagePort`**
-* **`ImageBitmap`** (Great for decoding images off-main-thread)
-* **`OffscreenCanvas`** (For drawing graphics entirely inside workers)
-* **`ReadableStream` / `WritableStream**`
+- **`ArrayBuffer` / `SharedArrayBuffer**`
+- **`MessagePort`**
+- **`ImageBitmap`** (Great for decoding images off-main-thread)
+- **`OffscreenCanvas`** (For drawing graphics entirely inside workers)
+- **`ReadableStream` / `WritableStream**`
 
 Using `OffscreenCanvas` with Web Workers and Comlink allows you to perform heavy rendering tasks—like complex 2D animations, canvas filters, or 3D WebGL scenes—entirely off the main UI thread. This guarantees 60 FPS UI interactions without main thread jank.
 
@@ -762,7 +769,7 @@ Inside the worker, define a function that accepts the `OffscreenCanvas` object. 
 
 ```typescript
 // src/workers/canvasWorker.ts
-import * as Comlink from 'comlink';
+import * as Comlink from "comlink";
 
 export interface CanvasWorkerApi {
   initAndAnimate: (canvas: OffscreenCanvas) => void;
@@ -773,7 +780,7 @@ let animationFrameId: number | null = null;
 
 const workerApi: CanvasWorkerApi = {
   initAndAnimate(canvas: OffscreenCanvas) {
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     let x = 0;
@@ -782,14 +789,14 @@ const workerApi: CanvasWorkerApi = {
 
     function render() {
       // Clear background
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = "#0f172a";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // Draw animated glowing circle
       ctx.beginPath();
       ctx.arc(x, y, 20, 0, Math.PI * 2);
-      ctx.fillStyle = '#38bdf8';
-      ctx.shadowColor = '#38bdf8';
+      ctx.fillStyle = "#38bdf8";
+      ctx.shadowColor = "#38bdf8";
       ctx.shadowBlur = 15;
       ctx.fill();
 
@@ -815,7 +822,6 @@ const workerApi: CanvasWorkerApi = {
 };
 
 Comlink.expose(workerApi);
-
 ```
 
 ---
@@ -827,7 +833,7 @@ In your React component, attach a `ref` to a `<canvas>` element. When the compon
 1. Call `canvasRef.current.transferControlToOffscreen()`.
 2. Transfer the resulting `OffscreenCanvas` object to the worker using `Comlink.transfer(offscreen, [offscreen])`.
 
-```tsx
+```js
 // src/components/OffscreenCanvasDemo.tsx
 import React, { useEffect, useRef, useState } from 'react';
 import * as Comlink from 'comlink';
@@ -922,7 +928,6 @@ export default function OffscreenCanvasDemo() {
 const handleResize = (width: number, height: number) => {
   workerRef.current?.resizeCanvas(width, height);
 };
-
 ```
 
 Inside the worker:

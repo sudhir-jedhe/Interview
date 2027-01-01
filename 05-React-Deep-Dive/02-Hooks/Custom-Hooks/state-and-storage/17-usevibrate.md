@@ -2,7 +2,7 @@ Here is a production-ready `useVibrate` React hook that triggers haptic feedback
 
 It supports single burst durations, repeating vibration pattern arrays (`[200, 100, 200]`), loop intervals, feature detection, and automatic cancellation on unmount.
 
-```jsx
+```js
 import { useState, useEffect, useCallback, useRef } from "react";
 
 /**
@@ -84,7 +84,7 @@ export function useVibrate(pattern = 200, options = {}) {
 
       return success;
     },
-    [isSupported, stop]
+    [isSupported, stop],
   );
 
   // Stop vibration if component unmounts
@@ -96,7 +96,6 @@ export function useVibrate(pattern = 200, options = {}) {
 
   return { vibrate, stop, isVibrating, isSupported };
 }
-
 ```
 
 ---
@@ -105,7 +104,7 @@ export function useVibrate(pattern = 200, options = {}) {
 
 #### 1. Form Haptic Feedback (Success & Error Patterns)
 
-```jsx
+```js
 function SubmitForm() {
   const { vibrate, isSupported } = useVibrate();
 
@@ -127,12 +126,11 @@ function SubmitForm() {
     </div>
   );
 }
-
 ```
 
 #### 2. Looping Alarm / Incoming Notification
 
-```jsx
+```js
 function AlarmNotification() {
   // Loops pattern [300ms vibrate, 100ms pause, 300ms vibrate] every 1000ms
   const { vibrate, stop, isVibrating } = useVibrate([300, 100, 300], {
@@ -150,14 +148,13 @@ function AlarmNotification() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Custom Overrides:** Pass a custom pattern directly into `vibrate([200, 100, 200])` on execution to override default component options.
-* **Loop Support:** Seamlessly handles repeating alarms and notifications using internal interval scheduling.
-* **Feature & SSR Protection:** Safely evaluates `navigator.vibrate` support without breaking server-side builds or unsupported desktop browsers.
-* **Automatic Teardown:** Clears active interval loops and invokes `navigator.vibrate(0)` when the component unmounts to prevent runaway vibrations.
+- **Custom Overrides:** Pass a custom pattern directly into `vibrate([200, 100, 200])` on execution to override default component options.
+- **Loop Support:** Seamlessly handles repeating alarms and notifications using internal interval scheduling.
+- **Feature & SSR Protection:** Safely evaluates `navigator.vibrate` support without breaking server-side builds or unsupported desktop browsers.
+- **Automatic Teardown:** Clears active interval loops and invokes `navigator.vibrate(0)` when the component unmounts to prevent runaway vibrations.

@@ -32,13 +32,13 @@ npm install react-window
 
 Instead of:
 
-```jsx
+```js
 images.map(...)
 ```
 
 Use:
 
-```jsx
+```js
 import { FixedSizeGrid } from "react-window";
 ```
 
@@ -64,7 +64,7 @@ Only 20–50 visible DOM Nodes
 
 ## Example
 
-```jsx
+```js
 import { FixedSizeGrid } from "react-window";
 
 <FixedSizeGrid
@@ -80,4 +80,3 @@ import { FixedSizeGrid } from "react-window";
 ```
 
 ---
-

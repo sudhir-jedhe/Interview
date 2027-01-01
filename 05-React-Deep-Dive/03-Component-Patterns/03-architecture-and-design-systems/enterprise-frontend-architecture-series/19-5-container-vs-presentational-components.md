@@ -11,17 +11,15 @@ It separates:
 
 A presentational component receives data through props and displays it.
 
-```jsx
+```js
 function EmployeeList({ employees, onSelect }) {
   return (
     <ul>
-      {employees.map(employee => (
+      {employees.map((employee) => (
         <li key={employee.id}>
           {employee.name}
 
-          <button onClick={() => onSelect(employee)}>
-            View
-          </button>
+          <button onClick={() => onSelect(employee)}>View</button>
         </li>
       ))}
     </ul>
@@ -40,7 +38,7 @@ Responsibilities:
 
 A container handles data and passes it to the presentational component.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function EmployeeContainer() {
@@ -53,7 +51,7 @@ function EmployeeContainer() {
     async function fetchEmployees() {
       try {
         const response = await fetch("/api/employees", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -69,7 +67,7 @@ function EmployeeContainer() {
       }
     }
 
-    fetchEmployees().catch(error => {
+    fetchEmployees().catch((error) => {
       if (error.name !== "AbortError") {
         console.error(error);
       }
@@ -86,12 +84,7 @@ function EmployeeContainer() {
     return <p>Loading employees...</p>;
   }
 
-  return (
-    <EmployeeList
-      employees={employees}
-      onSelect={handleSelect}
-    />
-  );
+  return <EmployeeList employees={employees} onSelect={handleSelect} />;
 }
 ```
 
@@ -137,7 +130,7 @@ Modern React encourages composition and custom hooks. A component can handle dat
 
 For example:
 
-```jsx
+```js
 function EmployeeListContainer() {
   const { employees, loading } = useEmployees();
 
@@ -150,4 +143,3 @@ function EmployeeListContainer() {
 Here, the custom hook separates data logic while the container remains small.
 
 **Senior interview answer:** I use this separation when it improves reuse and testability, but I do not create a container for every component. Custom hooks and composition often provide a cleaner modern alternative.
-

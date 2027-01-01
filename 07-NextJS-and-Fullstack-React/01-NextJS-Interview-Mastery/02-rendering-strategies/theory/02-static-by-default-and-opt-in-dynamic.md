@@ -8,36 +8,36 @@ The things that force a route into **dynamic rendering** (rendered per-request, 
 2. **Uncached data requests** — using `fetch(url, { cache: 'no-store' })`, or setting `export const dynamic = 'force-dynamic'` at the route segment level, explicitly disables static optimization for that route.
 3. **Dynamic segment configuration** — the route segment config options `export const dynamic`, `export const revalidate = 0`, and `export const fetchCache` can each force dynamic behavior explicitly.
 
-```tsx
+```js
 // app/dashboard/page.tsx — forced dynamic via a dynamic function
-import { cookies } from 'next/headers'
+import { cookies } from "next/headers";
 
 export default async function DashboardPage() {
-  const theme = cookies().get('theme')?.value ?? 'light'
-  return <Dashboard theme={theme} />
+  const theme = cookies().get("theme")?.value ?? "light";
+  return <Dashboard theme={theme} />;
 }
 ```
 
-```tsx
+```js
 // app/status/page.tsx — forced dynamic via explicit config
-export const dynamic = 'force-dynamic'
+export const dynamic = "force-dynamic";
 
 export default async function StatusPage() {
-  const status = await getLiveSystemStatus()
-  return <StatusBanner status={status} />
+  const status = await getLiveSystemStatus();
+  return <StatusBanner status={status} />;
 }
 ```
 
 Conversely, a route stays **static** (SSG, or ISR if `revalidate` is set) when every Server Component in it only does things compatible with build-time execution — plain `fetch()` calls with the default caching behavior, no `cookies()`/`headers()`, no `force-dynamic`.
 
-```tsx
+```js
 // app/about/page.tsx — statically generated, no opt-outs present
 export default async function AboutPage() {
-  const content = await getAboutContent() // fetch() default = cache: 'force-cache'
-  return <article>{content}</article>
+  const content = await getAboutContent(); // fetch() default = cache: 'force-cache'
+  return <article>{content}</article>;
 }
 ```
 
-A subtlety worth internalizing: this decision is made **per route segment**, and it's somewhat "infectious" upward — if any component rendered as part of a route's server render tree uses a dynamic function, the *entire route* becomes dynamic, not just that one component. You can't have "half a page" statically generated and "half" dynamically rendered within a single request/response cycle at the route level (though you *can* combine static shells with dynamic islands using `<Suspense>` and Partial Prerendering in newer Next.js versions, which streams the dynamic parts in separately).
+A subtlety worth internalizing: this decision is made **per route segment**, and it's somewhat "infectious" upward — if any component rendered as part of a route's server render tree uses a dynamic function, the _entire route_ becomes dynamic, not just that one component. You can't have "half a page" statically generated and "half" dynamically rendered within a single request/response cycle at the route level (though you _can_ combine static shells with dynamic islands using `<Suspense>` and Partial Prerendering in newer Next.js versions, which streams the dynamic parts in separately).
 
 Practically, this means during code review you should treat any `cookies()`, `headers()`, `searchParams` usage, or `no-store`/`force-dynamic` config as a flag to explicitly ask: "do we actually need this route to be dynamic, or did this creep in accidentally and silently kill our static optimization for the whole page?"

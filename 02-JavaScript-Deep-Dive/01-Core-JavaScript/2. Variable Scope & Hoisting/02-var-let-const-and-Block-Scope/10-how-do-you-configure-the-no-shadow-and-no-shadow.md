@@ -4,8 +4,8 @@ In large codebases, configuring variable shadowing rules prevents subtle bugs (l
 
 ### 1. The Two Shadowing Rules Explained
 
-* **`no-shadow-restricted-names` (Zero-Tolerance Security Rule):** Disallows redefining/shadowing global built-ins and restricted keywords (such as `undefined`, `NaN`, `Infinity`, `arguments`, `eval`).
-* **`no-shadow` (Scope Collision Rule):** Disallows declaring variables in inner scopes that share names with variables in outer enclosing scopes.
+- **`no-shadow-restricted-names` (Zero-Tolerance Security Rule):** Disallows redefining/shadowing global built-ins and restricted keywords (such as `undefined`, `NaN`, `Infinity`, `arguments`, `eval`).
+- **`no-shadow` (Scope Collision Rule):** Disallows declaring variables in inner scopes that share names with variables in outer enclosing scopes.
 
 ---
 
@@ -15,9 +15,9 @@ If you use TypeScript, the core ESLint `no-shadow` rule **must be disabled** and
 
 The core rule does not understand TypeScript constructs and will trigger false positives on:
 
-* Enums (e.g., `enum Status { Active, Inactive }`)
-* Generics / Type parameters (`<T>`)
-* Interface & Type declarations
+- Enums (e.g., `enum Status { Active, Inactive }`)
+- Generics / Type parameters (`<T>`)
+- Interface & Type declarations
 
 ---
 
@@ -27,50 +27,50 @@ The core rule does not understand TypeScript constructs and will trigger false p
 
 ```javascript
 // eslint.config.js
-import tsPlugin from '@typescript-eslint/eslint-plugin';
-import tsParser from '@typescript-eslint/parser';
+import tsPlugin from "@typescript-eslint/eslint-plugin";
+import tsParser from "@typescript-eslint/parser";
 
 export default [
   {
-    files: ['**/*.{ts,tsx,js,jsx}'],
+    files: ["**/*.{ts,tsx,js,jsx}"],
     languageOptions: {
       parser: tsParser,
     },
     plugins: {
-      '@typescript-eslint': tsPlugin,
+      "@typescript-eslint": tsPlugin,
     },
     rules: {
       // 1. Enforce strict rejection of overwriting restricted globals
-      'no-shadow-restricted-names': 'error',
+      "no-shadow-restricted-names": "error",
 
       // 2. Disable core ESLint rule (prevents TypeScript false positives)
-      'no-shadow': 'off',
+      "no-shadow": "off",
 
       // 3. Enable TypeScript-aware shadowing rule with production tuning
-      '@typescript-eslint/no-shadow': [
-        'error',
+      "@typescript-eslint/no-shadow": [
+        "error",
         {
-          builtinGlobals: true,             // Flag shadowing of globals like 'fetch', 'event', 'status'
-          hoist: 'all',                     // Check both functions and variables
-          allow: [                          // Allow harmless conventional callback variable names
-            'err',
-            'error',
-            'res',
-            'resolve',
-            'reject',
-            'next',
-            'cb',
-            'item',
-            'index',
+          builtinGlobals: true, // Flag shadowing of globals like 'fetch', 'event', 'status'
+          hoist: "all", // Check both functions and variables
+          allow: [
+            // Allow harmless conventional callback variable names
+            "err",
+            "error",
+            "res",
+            "resolve",
+            "reject",
+            "next",
+            "cb",
+            "item",
+            "index",
           ],
-          ignoreTypeValueShadow: true,      // Allow a type and a const to share a name
+          ignoreTypeValueShadow: true, // Allow a type and a const to share a name
           ignoreFunctionTypeParameterNameValueShadow: true, // Allow param names in type definitions
         },
       ],
     },
   },
 ];
-
 ```
 
 #### B. Legacy Configuration (`.eslintrc.cjs` / `.eslintrc.json`)
@@ -87,14 +87,23 @@ export default [
       {
         "builtinGlobals": true,
         "hoist": "all",
-        "allow": ["err", "error", "res", "resolve", "reject", "next", "cb", "item", "index"],
+        "allow": [
+          "err",
+          "error",
+          "res",
+          "resolve",
+          "reject",
+          "next",
+          "cb",
+          "item",
+          "index"
+        ],
         "ignoreTypeValueShadow": true,
         "ignoreFunctionTypeParameterNameValueShadow": true
       }
     ]
   }
 }
-
 ```
 
 ---
@@ -129,7 +138,7 @@ If enabling `@typescript-eslint/no-shadow` across a large repository produces hu
 
 1. **Step 3: Run automated lint fixes** or apply granular `allow` rules for recurring domain terms before switching the entire repo to `'error'`.
 
-*****************
+---
 
 # **Configure **`no-shadow`** and **`no-shadow-restricted-names`** in Large JavaScript/TypeScript Codebases**
 
@@ -186,8 +195,8 @@ Prevents declarations that use restricted names.
 
 ```js
 const undefined = "some value"; // Error
-const NaN = 100;                 // Error
-const Infinity = 500;            // Error
+const NaN = 100; // Error
+const Infinity = 500; // Error
 ```
 
 These names have special significance in JavaScript.
@@ -196,8 +205,8 @@ For example:
 
 ```js
 console.log(undefined); // undefined
-console.log(NaN);       // NaN
-console.log(Infinity);  // Infinity
+console.log(NaN); // NaN
+console.log(Infinity); // Infinity
 ```
 
 Redeclaring or shadowing these names can make code misleading.
@@ -241,9 +250,9 @@ function calculate() {
 }
 ```
 
-With `builtinGlobals: true`, `no-shadow` reports shadowing built-in globals such as `Array`, `Object`, and `Number`. 
+With `builtinGlobals: true`, `no-shadow` reports shadowing built-in globals such as `Array`, `Object`, and `Number`.
 
-[image](https://www.google.com/s2/favicons?domain=https://eslint.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://eslint.org&sz=32)
 
 Pluggable JavaScript Linter+1
 
@@ -263,7 +272,7 @@ For example:
 // no-shadow-restricted-names
 
 const undefined = 100; // Error
-const NaN = 200;        // Error
+const NaN = 200; // Error
 
 // no-shadow with builtinGlobals: true
 
@@ -274,13 +283,13 @@ function process() {
 
 A useful distinction:
 
-* `fetch`, `event`, `history`, and `status` are not all ECMAScript built-in globals.
-* Some are browser globals, some are environment-specific, and some names may be ordinary application variables.
-* To lint environment-specific names, configure the appropriate globals and verify how the selected rule and parser handle them.
+- `fetch`, `event`, `history`, and `status` are not all ECMAScript built-in globals.
+- Some are browser globals, some are environment-specific, and some names may be ordinary application variables.
+- To lint environment-specific names, configure the appropriate globals and verify how the selected rule and parser handle them.
 
-Also, `no-shadow-restricted-names` is a naming-correctness rule, not a security rule. ESLint documents `globalThis`, `NaN`, `Infinity`, `undefined`, `eval`, and `arguments` as restricted names. 
+Also, `no-shadow-restricted-names` is a naming-correctness rule, not a security rule. ESLint documents `globalThis`, `NaN`, `Infinity`, `undefined`, `eval`, and `arguments` as restricted names.
 
-[image](https://www.google.com/s2/favicons?domain=https://eslint.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://eslint.org&sz=32)
 
 Pluggable JavaScript Linter+1
 
@@ -297,9 +306,9 @@ npm install --save-dev \
   globals
 ```
 
-The `typescript-eslint` package provides the parser, plugin, and recommended configurations through a single entry point. 
+The `typescript-eslint` package provides the parser, plugin, and recommended configurations through a single entry point.
 
-[image](https://www.google.com/s2/favicons?domain=https://typescript-eslint.io\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://typescript-eslint.io&sz=32)
 
 typescript-eslint+1
 
@@ -308,24 +317,19 @@ typescript-eslint+1
 Create `eslint.config.mjs`:
 
 ```js
-import js from '@eslint/js';
-import tseslint from 'typescript-eslint';
-import globals from 'globals';
+import js from "@eslint/js";
+import tseslint from "typescript-eslint";
+import globals from "globals";
 
 export default [
   // 1. Global ignores
   {
-    ignores: [
-      'dist/**',
-      'build/**',
-      'coverage/**',
-      'node_modules/**',
-    ],
+    ignores: ["dist/**", "build/**", "coverage/**", "node_modules/**"],
   },
 
   // 2. JavaScript configuration
   {
-    files: ['**/*.{js,jsx,mjs,cjs}'],
+    files: ["**/*.{js,jsx,mjs,cjs}"],
 
     languageOptions: {
       globals: {
@@ -338,14 +342,14 @@ export default [
       ...js.configs.recommended.rules,
 
       // Prevent restricted identifiers
-      'no-shadow-restricted-names': 'error',
+      "no-shadow-restricted-names": "error",
 
       // Detect nested variable shadowing
-      'no-shadow': [
-        'error',
+      "no-shadow": [
+        "error",
         {
           builtinGlobals: true,
-          hoist: 'all',
+          hoist: "all",
           allow: [],
         },
       ],
@@ -354,25 +358,22 @@ export default [
 
   // 3. TypeScript configuration
   {
-    files: ['**/*.{ts,tsx,mts,cts}'],
+    files: ["**/*.{ts,tsx,mts,cts}"],
 
-    extends: [
-      js.configs.recommended,
-      ...tseslint.configs.recommended,
-    ],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
 
     rules: {
-      'no-shadow-restricted-names': 'error',
+      "no-shadow-restricted-names": "error",
 
       // Disable core rule for TypeScript
-      'no-shadow': 'off',
+      "no-shadow": "off",
 
       // Enable TypeScript-aware rule
-      '@typescript-eslint/no-shadow': [
-        'error',
+      "@typescript-eslint/no-shadow": [
+        "error",
         {
           builtinGlobals: true,
-          hoist: 'all',
+          hoist: "all",
           allow: [],
           ignoreTypeValueShadow: true,
           ignoreFunctionTypeParameterNameValueShadow: true,
@@ -387,14 +388,14 @@ This configuration intentionally separates JavaScript and TypeScript files.
 
 **Why?**
 
-* JavaScript uses ESLint's core `no-shadow`.
-* TypeScript uses `@typescript-eslint/no-shadow`.
-* Both use `no-shadow-restricted-names`.
-* TypeScript's extension rule understands TypeScript-specific declarations and namespaces.
+- JavaScript uses ESLint's core `no-shadow`.
+- TypeScript uses `@typescript-eslint/no-shadow`.
+- Both use `no-shadow-restricted-names`.
+- TypeScript's extension rule understands TypeScript-specific declarations and namespaces.
 
-The typescript-eslint documentation explicitly recommends disabling the core rule when using its extension rule to avoid incorrect reports. 
+The typescript-eslint documentation explicitly recommends disabling the core rule when using its extension rule to avoid incorrect reports.
 
-[image](https://www.google.com/s2/favicons?domain=https://typescripteslint.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://typescripteslint.com&sz=32)
 
 typescript-eslint+1
 
@@ -408,9 +409,9 @@ typescript-eslint+1
 | `ignoreTypeValueShadow`                      | `true`        | Ignore permitted type/value namespace overlaps  |
 | `ignoreFunctionTypeParameterNameValueShadow` | `true`        | Ignore function-type parameter name overlaps    |
 
-**A note about **`hoist: 'all'`**:** This is stricter than the default. It detects shadowing even when the outer declaration appears later in the source. The TypeScript extension also supports additional hoisting modes such as `types` and `functions-and-types`. 
+**A note about **`hoist: 'all'`**:** This is stricter than the default. It detects shadowing even when the outer declaration appears later in the source. The TypeScript extension also supports additional hoisting modes such as `types` and `functions-and-types`.
 
-[image](https://www.google.com/s2/favicons?domain=https://typescripteslint.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://typescripteslint.com&sz=32)
 
 typescript-eslint+1
 
@@ -430,7 +431,7 @@ type User = {
 
 const User = {
   id: 1,
-  name: 'Sudhir',
+  name: "Sudhir",
 };
 ```
 
@@ -444,9 +445,9 @@ ignoreTypeValueShadow: true
 
 the TypeScript-aware rule ignores this kind of overlap.
 
-This option defaults to `true`, and it is generally reasonable to keep it enabled. 
+This option defaults to `true`, and it is generally reasonable to keep it enabled.
 
-[image](https://www.google.com/s2/favicons?domain=https://typescripteslint.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://typescripteslint.com&sz=32)
 
 typescript-eslint+1
 
@@ -455,9 +456,7 @@ typescript-eslint+1
 ```ts
 const userId = 100;
 
-type UserFetcher = (
-  userId: string
-) => typeof userId;
+type UserFetcher = (userId: string) => typeof userId;
 ```
 
 The `userId` inside the function type is a parameter binding, not an ordinary nested application variable.
@@ -489,9 +488,9 @@ Inside an enum, an unqualified reference to `ACTIVE` can refer to the enum membe
 
 This is a meaningful shadowing situation, not necessarily a false positive.
 
-**Interview takeaway:** TypeScript-aware linting understands TypeScript namespaces and syntax; it does not mean every same-name declaration is automatically ignored. 
+**Interview takeaway:** TypeScript-aware linting understands TypeScript namespaces and syntax; it does not mean every same-name declaration is automatically ignored.
 
-[image](https://www.google.com/s2/favicons?domain=https://typescripteslint.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://typescripteslint.com&sz=32)
 
 typescript-eslint+1
 
@@ -554,22 +553,20 @@ For projects still using `.eslintrc.cjs`:
 
 ```js
 module.exports = {
-  parser: '@typescript-eslint/parser',
+  parser: "@typescript-eslint/parser",
 
-  plugins: [
-    '@typescript-eslint',
-  ],
+  plugins: ["@typescript-eslint"],
 
   rules: {
-    'no-shadow-restricted-names': 'error',
+    "no-shadow-restricted-names": "error",
 
-    'no-shadow': 'off',
+    "no-shadow": "off",
 
-    '@typescript-eslint/no-shadow': [
-      'error',
+    "@typescript-eslint/no-shadow": [
+      "error",
       {
         builtinGlobals: true,
-        hoist: 'all',
+        hoist: "all",
         allow: [],
         ignoreTypeValueShadow: true,
         ignoreFunctionTypeParameterNameValueShadow: true,
@@ -613,6 +610,7 @@ I recommend a phased migration.
 3. **Phase 3 — Fix legacy violations**
 
    Rename confusing variables, review exceptions, and avoid unnecessary whitelist entries.
+
 4. **Phase 4 — Enforce repository-wide**
 
    Switch the rule to error across the entire codebase and enforce it in CI.
@@ -636,7 +634,7 @@ Note: `no-shadow` generally requires manual renaming; do not expect `--fix` to r
 
 ### **Example 1: Shadowing React state**
 
-```jsx
+```js
 function UserProfile() {
   const [user, setUser] = useState(null);
 
@@ -652,7 +650,7 @@ Here the function parameter `user` shadows the React state variable.
 
 A clearer implementation:
 
-```jsx
+```js
 function UserProfile() {
   const [user, setUser] = useState(null);
 
@@ -660,18 +658,14 @@ function UserProfile() {
     setUser(updatedUser);
   }
 
-  return (
-    <button onClick={() => updateUser(user)}>
-      Update
-    </button>
-  );
+  return <button onClick={() => updateUser(user)}>Update</button>;
 }
 ```
 
 ### **Example 2: Shadowing an API response**
 
 ```js
-const response = await fetch('/api/users');
+const response = await fetch("/api/users");
 
 function processUsers(response) {
   return response.data;
@@ -683,7 +677,7 @@ The parameter `response` shadows the outer response variable.
 Better:
 
 ```js
-const response = await fetch('/api/users');
+const response = await fetch("/api/users");
 
 function processUsers(apiResponse) {
   return apiResponse.data;
@@ -694,7 +688,7 @@ function processUsers(apiResponse) {
 
 ```js
 function navigate(history) {
-  history.pushState({}, '', '/dashboard');
+  history.pushState({}, "", "/dashboard");
 }
 ```
 
@@ -704,7 +698,7 @@ A better name:
 
 ```js
 function navigate(routerHistory) {
-  routerHistory.pushState({}, '', '/dashboard');
+  routerHistory.pushState({}, "", "/dashboard");
 }
 ```
 

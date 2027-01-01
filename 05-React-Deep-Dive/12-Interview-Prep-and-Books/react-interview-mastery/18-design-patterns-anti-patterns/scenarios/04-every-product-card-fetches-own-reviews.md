@@ -4,12 +4,14 @@ A product listing page renders 40 `ProductCard` components, and each one indepen
 
 **Approach:** Lift the fetch to the parent (batch-fetch all summaries in one request if the API supports it) or introduce a shared cache/dedup layer so identical concurrent requests collapse into one, then pass the relevant summary down as a prop.
 
-```jsx
+```js
 // Before: each card fetches independently
 function ProductCard({ product }) {
   const [summary, setSummary] = useState(null);
   useEffect(() => {
-    fetch(`/api/reviews/summary?productId=${product.id}`).then((r) => r.json()).then(setSummary);
+    fetch(`/api/reviews/summary?productId=${product.id}`)
+      .then((r) => r.json())
+      .then(setSummary);
   }, [product.id]);
   // ...
 }
@@ -22,7 +24,9 @@ function ProductList({ products }) {
     const ids = products.map((p) => p.id).join(",");
     fetch(`/api/reviews/summary?productIds=${ids}`)
       .then((r) => r.json())
-      .then((data) => setSummaries(Object.fromEntries(data.map((s) => [s.productId, s]))));
+      .then((data) =>
+        setSummaries(Object.fromEntries(data.map((s) => [s.productId, s]))),
+      );
   }, [products]);
 
   return (

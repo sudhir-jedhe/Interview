@@ -665,16 +665,17 @@ There's no single "isVisible" flag --- "visible" can mean **CSS-hidden**, **zero
 
 ## 1\. `getComputedStyle()` --- Check CSS Properties
 
-The most explicit way. It reads the *final applied* styles (inline + stylesheet + inherited). citeturn8search38turn8search36
+The most explicit way. It reads the _final applied_ styles (inline + stylesheet + inherited). citeturn8search38turn8search36
 
 ```js
 function isHidden(el) {
-    const style = window.getComputedStyle(el);
-    return style.display === "none" ||
-           style.visibility === "hidden" ||
-           style.opacity === "0";
+  const style = window.getComputedStyle(el);
+  return (
+    style.display === "none" ||
+    style.visibility === "hidden" ||
+    style.opacity === "0"
+  );
 }
-
 ```
 
 **Know the difference between the three CSS hides:** citeturn8search40turn8search36
@@ -693,9 +694,8 @@ function isHidden(el) {
 
 ```js
 function isHidden(el) {
-    return el.offsetParent === null;
+  return el.offsetParent === null;
 }
-
 ```
 
 ⚠️ **Caveat:** This gives a false "hidden" for `position: fixed` elements (their `offsetParent` is also `null`), and it does **not** catch `visibility: hidden`. Use `getComputedStyle` if fixed elements are in play. citeturn8search38turn8search41
@@ -708,9 +708,8 @@ Replicates how jQuery's `:visible` works --- an element with no rendered box has
 
 ```js
 function isVisible(el) {
-    return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+  return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
 }
-
 ```
 
 ---
@@ -739,15 +738,14 @@ For **"is the element on screen right now?"**, compare its rectangle to the view
 
 ```js
 function isInViewport(el) {
-    const rect = el.getBoundingClientRect();
-    return (
-        rect.top >= 0 &&
-        rect.left >= 0 &&
-        rect.bottom <= window.innerHeight &&
-        rect.right <= window.innerWidth
-    );
+  const rect = el.getBoundingClientRect();
+  return (
+    rect.top >= 0 &&
+    rect.left >= 0 &&
+    rect.bottom <= window.innerHeight &&
+    rect.right <= window.innerWidth
+  );
 }
-
 ```
 
 Returns **fractional** values and is scroll-aware --- more precise than `offsetTop`. citeturn8search44
@@ -759,18 +757,20 @@ Returns **fractional** values and is scroll-aware --- more precise than `offsetT
 For lazy-loading, infinite scroll, animations, or ad-tracking, this is the recommended approach. It runs **off the main thread** and fires only when visibility crosses a threshold --- far more performant than polling scroll events. citeturn8search34turn8search37
 
 ```js
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            console.log("Element is visible in viewport!");
-        } else {
-            console.log("Element is hidden from viewport.");
-        }
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        console.log("Element is visible in viewport!");
+      } else {
+        console.log("Element is hidden from viewport.");
+      }
     });
-}, { threshold: 0.5 }); // 50% visible
+  },
+  { threshold: 0.5 },
+); // 50% visible
 
 observer.observe(document.querySelector(".target"));
-
 ```
 
 ---
@@ -952,7 +952,7 @@ window.addEventListener("scroll", () => {
 
 # Handling Scroll Events in JavaScript
 
-Scroll events fire when the user scrolls a page or an element. Since they can fire **60+ times per second**, the key challenge isn't *how* to listen — it's how to do it **without killing performance**.
+Scroll events fire when the user scrolls a page or an element. Since they can fire **60+ times per second**, the key challenge isn't _how_ to listen — it's how to do it **without killing performance**.
 
 ---
 
@@ -1078,7 +1078,7 @@ document.addEventListener("scroll", () => {
 window.addEventListener("scroll", handleScroll, { passive: true });
 ```
 
-> Use this whenever you're only *reading* scroll state (not blocking the scroll).
+> Use this whenever you're only _reading_ scroll state (not blocking the scroll).
 
 ---
 
@@ -1102,7 +1102,7 @@ document.querySelectorAll(".lazy").forEach((el) => observer.observe(el));
 
 ---
 
-## 8. Detecting Scroll *End*
+## 8. Detecting Scroll _End_
 
 ```javascript
 document.addEventListener("scrollend", () => {
@@ -1283,7 +1283,7 @@ In React, you rarely use either directly because React manages DOM updates throu
 
 The closest React equivalent is:
 
-```jsx
+```js
 <>
   <Header />
   <Content />

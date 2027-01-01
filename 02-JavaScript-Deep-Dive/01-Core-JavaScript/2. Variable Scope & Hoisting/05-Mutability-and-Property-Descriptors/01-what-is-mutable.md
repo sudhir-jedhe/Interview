@@ -33,18 +33,17 @@ When you modify an object or array, you mutate the data in the existing memory h
 ```javascript
 // Arrays are mutable
 const numbers = [1, 2, 3];
-numbers.push(4);      // Mutated in-place
-numbers[0] = 99;      // Mutated in-place
+numbers.push(4); // Mutated in-place
+numbers[0] = 99; // Mutated in-place
 
 console.log(numbers); // [99, 2, 3, 4] (Same array reference)
 
 // Objects are mutable
 const user = { name: "Alice" };
-user.name = "Bob";    // Mutated property
-user.age = 30;        // Added property
+user.name = "Bob"; // Mutated property
+user.age = 30; // Added property
 
-console.log(user);    // { name: "Bob", age: 30 }
-
+console.log(user); // { name: "Bob", age: 30 }
 ```
 
 ---
@@ -57,10 +56,9 @@ Because mutable objects are passed by reference (pointing to the same memory add
 const original = { theme: "light" };
 const copy = original; // Copies the REFERENCE, not the data
 
-copy.theme = "dark";   // Mutates the shared object
+copy.theme = "dark"; // Mutates the shared object
 
 console.log(original.theme); // "dark" (Unintended side effect!)
-
 ```
 
 ---
@@ -78,9 +76,8 @@ console.log(str); // "hello" (Unchanged)
 
 // String methods return a NEW string; they do not mutate `str`
 const upper = str.toUpperCase();
-console.log(str);   // "hello" (Original remains untouched)
+console.log(str); // "hello" (Original remains untouched)
 console.log(upper); // "HELLO" (New memory allocation)
-
 ```
 
 ---
@@ -102,10 +99,10 @@ Here is your **Array Method Mutability Cheat Sheet**, cleanly organized for quic
 
 Historically, you had to manually copy an array (e.g., `[...arr].sort()`) to avoid mutating it when sorting or reversing. The newest methods (the `to...` prefix and `with()`) do this automatically:
 
-* **`toSorted()`**: Returns a new sorted array.
-* **`toReversed()`**: Returns a new reversed array.
-* **`toSpliced()`**: Returns a new array with elements removed/replaced.
-* **`with()`**: Returns a new array with a specific index replaced (e.g., `arr.with(1, "newVal")` instead of `arr[1] = "newVal"`).        |
+- **`toSorted()`**: Returns a new sorted array.
+- **`toReversed()`**: Returns a new reversed array.
+- **`toSpliced()`**: Returns a new array with elements removed/replaced.
+- **`with()`**: Returns a new array with a specific index replaced (e.g., `arr.with(1, "newVal")` instead of `arr[1] = "newVal"`). |
 
 In JavaScript, **`const` prevents variable reassignment**, but it **does not make objects immutable**. To make object values immutable, you must use methods like `Object.freeze()`, `Object.seal()`, or deep-freezing utilities.
 
@@ -127,10 +124,10 @@ user.role = "Admin";
 delete user.name;
 
 console.log(user); // { age: 26, role: 'Admin' }
-
 ```
 
 ---
+
 Note: Object.freeze doe shallow object freeze not nested oject
 
 ### 2. Making Objects Immutable: Methods Comparison
@@ -139,10 +136,10 @@ JavaScript provides native `Object` methods with increasing levels of immutabili
 
 | Method                              | Add New Properties? | Delete Properties? | Modify Existing Values? | Reconfigure Descriptors? |
 | ----------------------------------- | ------------------- | ------------------ | ----------------------- | ------------------------ |
-| **Normal Object**                   | ✅ Yes               | ✅ Yes              | ✅ Yes                   | ✅ Yes                    |
-| **`Object.preventExtensions(obj)`** | ❌ No                | ✅ Yes              | ✅ Yes                   | ✅ Yes                    |
-| **`Object.seal(obj)`**              | ❌ No                | ❌ No               | ✅ Yes                   | ❌ No                     |
-| **`Object.freeze(obj)`**            | ❌ No                | ❌ No               | ❌ No                    | ❌ No                     |
+| **Normal Object**                   | ✅ Yes              | ✅ Yes             | ✅ Yes                  | ✅ Yes                   |
+| **`Object.preventExtensions(obj)`** | ❌ No               | ✅ Yes             | ✅ Yes                  | ✅ Yes                   |
+| **`Object.seal(obj)`**              | ❌ No               | ❌ No              | ✅ Yes                  | ❌ No                    |
+| **`Object.freeze(obj)`**            | ❌ No               | ❌ No              | ❌ No                   | ❌ No                    |
 
 ---
 
@@ -157,11 +154,10 @@ const config = Object.freeze({
 });
 
 config.timeout = 10000; // Ignored in non-strict mode; throws TypeError in "use strict"
-config.retries = 3;     // ❌ Cannot add
+config.retries = 3; // ❌ Cannot add
 delete config.endpoint; // ❌ Cannot delete
 
 console.log(config.timeout); // 5000
-
 ```
 
 ---
@@ -180,7 +176,6 @@ const profile = Object.freeze({
 
 profile.preferences.theme = "light"; // ✅ Allowed!
 console.log(profile.preferences.theme); // "light"
-
 ```
 
 #### Solution: Recursive Deep Freeze Function
@@ -207,18 +202,17 @@ const safeProfile = deepFreeze({
 });
 
 safeProfile.preferences.theme = "light"; // ❌ Cannot mutate nested values
-
 ```
 
 ---
 
 ### Summary
 
-* **`const`**: Protects the **variable identifier** from reassignment (prevents `user = ...`).
-* **`Object.freeze()`**: Protects the **top-level object properties** from mutation, addition, or deletion.
-* **`deepFreeze()` / Immutable libraries (e.g., Immer, Immutable.js)**: Protects the **entire nested data structure**.
+- **`const`**: Protects the **variable identifier** from reassignment (prevents `user = ...`).
+- **`Object.freeze()`**: Protects the **top-level object properties** from mutation, addition, or deletion.
+- **`deepFreeze()` / Immutable libraries (e.g., Immer, Immutable.js)**: Protects the **entire nested data structure**.
 
-*********************
+---
 
 # **2.3.4 What Is Mutable in JavaScript? – Senior React Developer Interview Preparation**
 
@@ -235,7 +229,7 @@ Example:
 ```js
 const user = {
   name: "Alice",
-  age: 25
+  age: 25,
 };
 
 // Mutating existing object
@@ -252,15 +246,15 @@ We modified the existing object without creating a replacement object.
 ```js
 const user = {
   name: "Alice",
-  age: 25
+  age: 25,
 };
 
 const updatedUser = {
   ...user,
-  age: 30
+  age: 30,
 };
 
-console.log(user.age);        // 25
+console.log(user.age); // 25
 console.log(updatedUser.age); // 30
 
 console.log(user === updatedUser); // false
@@ -294,7 +288,7 @@ Consider two variables referencing the same object.
 
 ```js
 const original = {
-  name: "Alice"
+  name: "Alice",
 };
 
 const copy = original;
@@ -302,7 +296,7 @@ const copy = original;
 copy.name = "Bob";
 
 console.log(original.name); // Bob
-console.log(copy.name);     // Bob
+console.log(copy.name); // Bob
 
 console.log(original === copy); // true
 ```
@@ -331,7 +325,7 @@ When an object is passed to a function, the value being copied is the object ref
 
 ```js
 const user = {
-  name: "Alice"
+  name: "Alice",
 };
 
 function updateUser(person) {
@@ -349,12 +343,12 @@ But reassignment behaves differently:
 
 ```js
 const user = {
-  name: "Alice"
+  name: "Alice",
 };
 
 function replaceUser(person) {
   person = {
-    name: "Bob"
+    name: "Bob",
   };
 }
 
@@ -387,7 +381,7 @@ const original = "hello";
 const updated = original.toUpperCase();
 
 console.log(original); // hello
-console.log(updated);  // HELLO
+console.log(updated); // HELLO
 ```
 
 Another example:
@@ -411,7 +405,7 @@ This is one of the most important interview concepts.
 ```js
 const user = {
   name: "Alice",
-  age: 25
+  age: 25,
 };
 
 // Allowed
@@ -422,7 +416,7 @@ user.role = "Admin";
 
 // Not allowed
 user = {
-  name: "Bob"
+  name: "Bob",
 };
 
 console.log(user);
@@ -495,8 +489,8 @@ const numbers = [3, 1, 2];
 
 const sortedNumbers = numbers.toSorted();
 
-console.log(numbers);        // [3, 1, 2]
-console.log(sortedNumbers);  // [1, 2, 3]
+console.log(numbers); // [3, 1, 2]
+console.log(sortedNumbers); // [1, 2, 3]
 ```
 
 The copying methods `toSorted()`, `toReversed()`, `toSpliced()`, and `with()` were introduced in ES2023.
@@ -506,10 +500,10 @@ The copying methods `toSorted()`, `toReversed()`, `toSpliced()`, and `with()` we
 ```js
 const users = [
   { id: 1, name: "Alice" },
-  { id: 2, name: "Bob" }
+  { id: 2, name: "Bob" },
 ];
 
-const updatedUsers = users.map(user => user);
+const updatedUsers = users.map((user) => user);
 
 updatedUsers[0].name = "John";
 
@@ -523,10 +517,8 @@ Why?
 Correct approach:
 
 ```js
-const updatedUsers = users.map(user =>
-  user.id === 1
-    ? { ...user, name: "John" }
-    : user
+const updatedUsers = users.map((user) =>
+  user.id === 1 ? { ...user, name: "John" } : user,
 );
 ```
 
@@ -552,13 +544,13 @@ Prevents adding new properties, but existing properties remain mutable and confi
 
 ```js
 const user = {
-  name: "Alice"
+  name: "Alice",
 };
 
 Object.preventExtensions(user);
 
 user.name = "Bob"; // Allowed
-delete user.name;  // Allowed
+delete user.name; // Allowed
 
 user.age = 30; // Blocked
 
@@ -572,13 +564,13 @@ Prevents adding and deleting properties, and prevents reconfiguring existing pro
 ```js
 const user = {
   name: "Alice",
-  age: 25
+  age: 25,
 };
 
 Object.seal(user);
 
 user.name = "Bob"; // Allowed
-delete user.age;   // Blocked
+delete user.age; // Blocked
 user.role = "Admin"; // Blocked
 
 console.log(user);
@@ -591,7 +583,7 @@ Prevents adding, deleting, and changing own data property values.
 ```js
 const user = Object.freeze({
   name: "Alice",
-  age: 25
+  age: 25,
 });
 
 user.age = 30;
@@ -608,8 +600,8 @@ console.log(user);
 const profile = Object.freeze({
   name: "Alice",
   preferences: {
-    theme: "dark"
-  }
+    theme: "dark",
+  },
 });
 
 profile.name = "Bob"; // Blocked
@@ -627,19 +619,14 @@ A more robust implementation can recursively freeze nested objects and handle ci
 
 ```js
 function deepFreeze(obj, seen = new WeakSet()) {
-  if (
-    obj === null ||
-    typeof obj !== "object" ||
-    seen.has(obj)
-  ) {
+  if (obj === null || typeof obj !== "object" || seen.has(obj)) {
     return obj;
   }
 
   seen.add(obj);
 
   for (const key of Reflect.ownKeys(obj)) {
-    const descriptor =
-      Object.getOwnPropertyDescriptor(obj, key);
+    const descriptor = Object.getOwnPropertyDescriptor(obj, key);
 
     if (
       descriptor &&
@@ -657,8 +644,8 @@ function deepFreeze(obj, seen = new WeakSet()) {
 const profile = deepFreeze({
   name: "Alice",
   preferences: {
-    theme: "dark"
-  }
+    theme: "dark",
+  },
 });
 
 profile.preferences.theme = "light";
@@ -668,11 +655,11 @@ console.log(profile.preferences.theme); // dark
 
 This implementation:
 
-* Handles nested objects.
-* Handles arrays.
-* Handles circular references through `WeakSet`.
-* Traverses symbol and non-enumerable properties through `Reflect.ownKeys()`.
-* Avoids invoking getters while traversing data properties.
+- Handles nested objects.
+- Handles arrays.
+- Handles circular references through `WeakSet`.
+- Traverses symbol and non-enumerable properties through `Reflect.ownKeys()`.
+- Avoids invoking getters while traversing data properties.
 
 **Senior-level caveat:** This is not a universal deep-immutability solution. `Map`, `Set`, `Date`, typed arrays, proxies, and accessor side effects require special consideration. `Object.freeze()` does not prevent changes to `Map` or `Set` internal entries.
 
@@ -684,12 +671,12 @@ React frequently uses object identity to determine whether state or props have c
 
 ### **Scenario 1: Incorrect state mutation**
 
-```jsx
+```js
 import { useState } from "react";
 
 function Account() {
   const [account, setAccount] = useState({
-    balance: 5000
+    balance: 5000,
   });
 
   function updateBalance() {
@@ -702,9 +689,7 @@ function Account() {
     <div>
       <p>Balance: {account.balance}</p>
 
-      <button onClick={updateBalance}>
-        Update Balance
-      </button>
+      <button onClick={updateBalance}>Update Balance</button>
     </div>
   );
 }
@@ -712,24 +697,24 @@ function Account() {
 
 **Problem:**
 
-* Existing state object is mutated.
-* Same object reference is passed to `setAccount`.
-* React may skip the update because the new state is `Object.is`-equal to the previous state.
+- Existing state object is mutated.
+- Same object reference is passed to `setAccount`.
+- React may skip the update because the new state is `Object.is`-equal to the previous state.
 
 ### **Correct implementation**
 
-```jsx
+```js
 import { useState } from "react";
 
 function Account() {
   const [account, setAccount] = useState({
-    balance: 5000
+    balance: 5000,
   });
 
   function updateBalance() {
-    setAccount(previous => ({
+    setAccount((previous) => ({
       ...previous,
-      balance: 6000
+      balance: 6000,
     }));
   }
 
@@ -737,9 +722,7 @@ function Account() {
     <div>
       <p>Balance: {account.balance}</p>
 
-      <button onClick={updateBalance}>
-        Update Balance
-      </button>
+      <button onClick={updateBalance}>Update Balance</button>
     </div>
   );
 }
@@ -757,9 +740,9 @@ const customer = {
   profile: {
     name: "Alice",
     address: {
-      city: "Pune"
-    }
-  }
+      city: "Pune",
+    },
+  },
 };
 ```
 
@@ -778,12 +761,12 @@ const updatedCustomer = {
     ...customer.profile,
     address: {
       ...customer.profile.address,
-      city: "Mumbai"
-    }
-  }
+      city: "Mumbai",
+    },
+  },
 };
 
-console.log(customer.profile.address.city); 
+console.log(customer.profile.address.city);
 // Pune
 
 console.log(updatedCustomer.profile.address.city);
@@ -833,9 +816,9 @@ If the parent mutates `user` but passes the same reference, `React.memo` may ski
 A new object reference makes the change detectable:
 
 ```js
-setUser(previous => ({
+setUser((previous) => ({
   ...previous,
-  name: "John"
+  name: "John",
 }));
 ```
 
@@ -855,12 +838,12 @@ const account = {
   profile: {
     name: "Alice",
     address: {
-      city: "Pune"
-    }
-  }
+      city: "Pune",
+    },
+  },
 };
 
-const updatedAccount = produce(account, draft => {
+const updatedAccount = produce(account, (draft) => {
   draft.profile.address.city = "Mumbai";
 });
 
@@ -873,11 +856,11 @@ console.log(updatedAccount.profile.address.city);
 
 Why use Immer?
 
-* Simplifies nested updates.
-* Preserves the original state.
-* Uses structural sharing.
-* Helps reduce repetitive spread syntax.
-* Commonly used through Redux Toolkit.
+- Simplifies nested updates.
+- Preserves the original state.
+- Uses structural sharing.
+- Helps reduce repetitive spread syntax.
+- Commonly used through Redux Toolkit.
 
 Remember: Immer's draft is mutable-looking, but the produced state is immutable from the application's perspective.
 

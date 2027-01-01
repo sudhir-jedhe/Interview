@@ -1,6 +1,6 @@
 Here is a production-ready `useOrientation` React hook that tracks device screen orientation (portrait vs. landscape, exact angle) using `screen.orientation` and `useSyncExternalStore` (React 18+) for concurrent safety and zero layout tearing.
 
-```jsx
+```js
 import { useSyncExternalStore, useCallback } from "react";
 
 const DEFAULT_ORIENTATION = {
@@ -57,14 +57,10 @@ export function useOrientation(serverFallback = DEFAULT_ORIENTATION) {
   }, [serverFallback]);
 
   // Server snapshot reader
-  const getServerSnapshot = useCallback(
-    () => serverFallback,
-    [serverFallback]
-  );
+  const getServerSnapshot = useCallback(() => serverFallback, [serverFallback]);
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
-
 ```
 
 ---
@@ -73,7 +69,7 @@ export function useOrientation(serverFallback = DEFAULT_ORIENTATION) {
 
 #### 1. Adaptive Video Player / Media Layout
 
-```jsx
+```js
 function VideoPlayer() {
   const { isLandscape, angle, type } = useOrientation();
 
@@ -92,12 +88,11 @@ function VideoPlayer() {
     </div>
   );
 }
-
 ```
 
 #### 2. Mobile Fullscreen Mode Notice
 
-```jsx
+```js
 function GameCanvas() {
   const { isPortrait } = useOrientation();
 
@@ -111,14 +106,13 @@ function GameCanvas() {
 
   return <canvas id="game-stage" width={1280} height={720} />;
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **React 18 Concurrent-Safe:** Uses `useSyncExternalStore` to ensure orientation state updates cleanly without layout tearing or synchronization glitches across concurrent renders.
-* **Modern `ScreenOrientation` API:** Uses `screen.orientation` (`type` and `angle`) rather than deprecated `window.orientation` or `window.onorientationchange`.
-* **Convenience Booleans:** Exposes pre-computed `isPortrait` and `isLandscape` flags alongside exact angles ($0^\circ, 90^\circ, 180^\circ, 270^\circ$).
-* **SSR Safe:** Accepts a `serverFallback` default to prevent client-server hydration mismatch errors during SSR (Next.js, Remix, Gatsby).
+- **React 18 Concurrent-Safe:** Uses `useSyncExternalStore` to ensure orientation state updates cleanly without layout tearing or synchronization glitches across concurrent renders.
+- **Modern `ScreenOrientation` API:** Uses `screen.orientation` (`type` and `angle`) rather than deprecated `window.orientation` or `window.onorientationchange`.
+- **Convenience Booleans:** Exposes pre-computed `isPortrait` and `isLandscape` flags alongside exact angles ($0^\circ, 90^\circ, 180^\circ, 270^\circ$).
+- **SSR Safe:** Accepts a `serverFallback` default to prevent client-server hydration mismatch errors during SSR (Next.js, Remix, Gatsby).

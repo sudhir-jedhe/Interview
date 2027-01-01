@@ -10,7 +10,7 @@ Your internal React material explains that React:
 
 Practical optimisations:
 
-```jsx
+```js
 React.memo
 useMemo
 useCallback
@@ -21,4 +21,3 @@ Code Splitting
 These reduce unnecessary rendering and DOM mutations.
 
 ---
-

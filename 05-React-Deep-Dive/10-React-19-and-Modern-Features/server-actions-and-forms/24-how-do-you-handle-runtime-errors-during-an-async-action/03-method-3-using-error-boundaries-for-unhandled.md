@@ -4,7 +4,7 @@ If an async action throws an uncaught error (or if you intentionally re-throw an
 
 This is best for **fatal errors** (e.g., database connection down, unauthorized access) where rendering a fallback UI for the entire section is preferred.
 
-```tsx
+```js
 import { Component, ReactNode } from 'react';
 
 interface Props {
@@ -37,7 +37,7 @@ export class ActionErrorBoundary extends Component<Props, State> {
 
 ### Wrapping the Action Form in an Error Boundary
 
-```tsx
+```js
 import { ActionErrorBoundary } from './ActionErrorBoundary';
 
 async function fatalAction(formData: FormData) {
@@ -59,4 +59,3 @@ export function App() {
 ```
 
 ---
-

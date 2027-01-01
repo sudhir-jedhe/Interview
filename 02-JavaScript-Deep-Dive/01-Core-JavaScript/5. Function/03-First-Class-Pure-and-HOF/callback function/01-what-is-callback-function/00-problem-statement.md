@@ -19,7 +19,7 @@ function outerFunction(callback) {
 outerFunction(callbackFunction);
 ```
 
-- **Explanation**:  
+- **Explanation**:
   - `callbackFunction(name)` is passed as an argument to `outerFunction`.
   - Inside `outerFunction`, the callback is invoked with the `name` entered by the user.
 
@@ -53,7 +53,7 @@ Second function called
 First function called
 ```
 
-- **Explanation**:  
+- **Explanation**:
   - The `firstFunction` does not block the execution of the second function because it is asynchronous (handled by `setTimeout`).
   - JavaScript continues executing `secondFunction` immediately after calling `firstFunction` without waiting for the `setTimeout` to finish.
 
@@ -77,7 +77,7 @@ async1(function () {
 });
 ```
 
-- **Explanation**:  
+- **Explanation**:
   - This kind of nested structure quickly becomes hard to maintain, especially when you have many asynchronous operations.
   - In this case, each asynchronous function calls another function, leading to a pyramid-like structure, which makes the code difficult to follow.
 
@@ -104,7 +104,7 @@ loadScript("/script1.js", function (script) {
 });
 ```
 
-- **Explanation**:  
+- **Explanation**:
   - Here, each script is loaded sequentially, one after the other.
   - The next script is loaded only after the previous one has finished, making sure each script executes in order.
 
@@ -146,12 +146,12 @@ Hello Sudhir
 Here:
 
 ```javascript
-greet
+greet;
 ```
 
 is the callback function.
 
-***
+---
 
 # Anonymous Callback
 
@@ -160,7 +160,7 @@ function processUser(callback) {
   callback("Sudhir");
 }
 
-processUser(function(name) {
+processUser(function (name) {
   console.log(name);
 });
 ```
@@ -171,7 +171,7 @@ Output:
 Sudhir
 ```
 
-***
+---
 
 # Arrow Function Callback
 
@@ -180,9 +180,7 @@ function processUser(callback) {
   callback("Sudhir");
 }
 
-processUser(
-  name => console.log(name)
-);
+processUser((name) => console.log(name));
 ```
 
 Output:
@@ -191,7 +189,7 @@ Output:
 Sudhir
 ```
 
-***
+---
 
 # Callback with Array Methods
 
@@ -200,7 +198,7 @@ Sudhir
 ```javascript
 const nums = [1, 2, 3];
 
-nums.forEach(num => {
+nums.forEach((num) => {
   console.log(num);
 });
 ```
@@ -215,17 +213,14 @@ Output:
 
 The function passed to `forEach()` is a callback.
 
-***
+---
 
 ## `map()`
 
 ```javascript
 const nums = [1, 2, 3];
 
-const doubled =
-  nums.map(
-    num => num * 2
-  );
+const doubled = nums.map((num) => num * 2);
 
 console.log(doubled);
 ```
@@ -233,10 +228,10 @@ console.log(doubled);
 Output:
 
 ```javascript
-[2, 4, 6]
+[2, 4, 6];
 ```
 
-***
+---
 
 # Asynchronous Callback
 
@@ -263,31 +258,28 @@ API Response
 The function passed to:
 
 ```javascript
-setTimeout()
+setTimeout();
 ```
 
 is a callback.
 
-***
+---
 
 # Real API Style Example
 
 ```javascript
 function fetchData(callback) {
-
   setTimeout(() => {
-
     const data = {
       id: 1,
-      name: "Sudhir"
+      name: "Sudhir",
     };
 
     callback(data);
-
   }, 1000);
 }
 
-fetchData(user => {
+fetchData((user) => {
   console.log(user);
 });
 ```
@@ -301,28 +293,19 @@ Output:
 }
 ```
 
-***
+---
 
 # Callback Hell
 
 When callbacks become deeply nested.
 
 ```javascript
-getUser(user => {
-
-  getOrders(user.id, orders => {
-
-    getPayment(
-      orders[0].id,
-      payment => {
-
-        console.log(payment);
-
-      }
-    );
-
+getUser((user) => {
+  getOrders(user.id, (orders) => {
+    getPayment(orders[0].id, (payment) => {
+      console.log(payment);
+    });
   });
-
 });
 ```
 
@@ -343,7 +326,7 @@ Pyramid of Doom
 
 and is one reason Promises and async/await became popular.
 
-***
+---
 
 # Modern Alternative: Promise
 
@@ -356,37 +339,29 @@ fetchUser(callback);
 ### Promise
 
 ```javascript
-fetchUser()
-  .then(user => {
-    console.log(user);
-  });
+fetchUser().then((user) => {
+  console.log(user);
+});
 ```
 
-***
+---
 
 # Modern Alternative: Async/Await
 
 ```javascript
 async function loadUser() {
-
-  const user =
-    await fetchUser();
+  const user = await fetchUser();
 
   console.log(user);
 }
 ```
 
-***
+---
 
 # Callback vs Higher-Order Function
 
 ```javascript
-function calculate(
-  a,
-  b,
-  operation
-) {
-
+function calculate(a, b, operation) {
   return operation(a, b);
 }
 ```
@@ -394,8 +369,7 @@ function calculate(
 Callback:
 
 ```javascript
-const add =
-  (a, b) => a + b;
+const add = (a, b) => a + b;
 
 calculate(10, 20, add);
 ```
@@ -406,46 +380,27 @@ Output:
 30
 ```
 
-***
+---
 
 # React Example
 
-```jsx
-function Child({
-  onClick
-}) {
-
-  return (
-    <button
-      onClick={onClick}
-    >
-      Click
-    </button>
-  );
+```js
+function Child({ onClick }) {
+  return <button onClick={onClick}>Click</button>;
 }
 
 function Parent() {
+  const handleClick = () => {
+    console.log("Clicked");
+  };
 
-  const handleClick =
-    () => {
-      console.log(
-        "Clicked"
-      );
-    };
-
-  return (
-    <Child
-      onClick={
-        handleClick
-      }
-    />
-  );
+  return <Child onClick={handleClick} />;
 }
 ```
 
 `handleClick` is passed as a callback prop.
 
-***
+---
 
 # Interview Answer
 
@@ -463,7 +418,7 @@ function execute(callback) {
 
 Here, `callback` is simply a function that another function executes later.
 
-***************************
+---
 
 # **What Is a Callback Function in JavaScript?**
 
@@ -512,7 +467,7 @@ Explanation:
 Notice the difference:
 
 ```javascript
-processUser(greet);   // Pass function reference
+processUser(greet); // Pass function reference
 processUser(greet()); // Execute immediately and pass return value
 ```
 
@@ -661,7 +616,7 @@ console.log(doubled);
 Output:
 
 ```javascript
-[2, 4, 6]
+[2, 4, 6];
 ```
 
 ### **C. **`filter()`** — select matching elements**
@@ -677,7 +632,7 @@ console.log(evenNumbers);
 Output:
 
 ```javascript
-[2, 4]
+[2, 4];
 ```
 
 ### **D. **`reduce()`** — accumulate a single result**
@@ -837,4 +792,3 @@ The problem becomes more significant when every operation needs separate error h
 - Changes to the workflow can become harder.
 
 This structure is commonly called callback hell or the Pyramid of Doom.
-

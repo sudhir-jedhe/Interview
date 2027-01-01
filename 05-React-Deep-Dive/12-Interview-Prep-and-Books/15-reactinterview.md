@@ -6,7 +6,7 @@ Here are comprehensive, interview-ready answers with clear code examples for the
 
 In React, inline styles are written as JavaScript objects rather than raw CSS strings. CSS property names are written in camelCase (e.g., `backgroundColor` instead of `background-color`).
 
-```jsx
+```js
 function StyledButton() {
   const buttonStyle = {
     backgroundColor: "#007bff",
@@ -29,7 +29,7 @@ Inline conditional expressions allow you to render UI elements dynamically insid
 1. **Ternary Operator (`condition ? trueJSX : falseJSX`):** For if-else rendering.
 2. **Logical AND Operator (`condition && trueJSX`):** For conditional rendering when there is no "else" branch.
 
-```jsx
+```js
 function UserStatus({ isLoggedIn, userRole }) {
   return (
     <div>
@@ -49,7 +49,7 @@ function UserStatus({ isLoggedIn, userRole }) {
 
 A **Stateful component** is a component that manages, retains, and updates its own local state over time. In modern React, functional components become stateful using the `useState` or `useReducer` hooks.
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -117,7 +117,7 @@ When `setState` (or a `useState` setter function) is invoked:
 
 A **Higher-Order Component** is an advanced pattern in React for reusing component logic. An HOC is a pure function that takes a component as an argument and returns a new enhanced component.
 
-```jsx
+```js
 // HOC Definition
 function withLogger(WrappedComponent) {
   return function EnhancedComponent(props) {
@@ -179,7 +179,7 @@ const UserProfileWithLogger = withLogger(UserProfile);
 2. Triggering imperative animations.
 3. Integrating third-party non-React DOM libraries.
 
-```jsx
+```js
 import { useRef } from "react";
 
 function TextInputWithFocusButton() {
@@ -211,14 +211,14 @@ _(Refer to Section I for detailed comparison)._
 
 - **Controlled Component:** Form inputs whose value is driven by React local state (`useState`). React is the single source of truth.
 
-```jsx
+```js
 const [val, setVal] = useState("");
 <input value={val} onChange={(e) => setVal(e.target.value)} />;
 ```
 
 - **Uncontrolled Component:** Form inputs whose data is handled directly by the browser DOM itself. Values are read on-demand using `useRef`.
 
-```jsx
+```js
 const inputRef = useRef();
 <input ref={inputRef} defaultValue="John" />;
 ```
@@ -229,7 +229,7 @@ const inputRef = useRef();
 
 `useState` is a basic React Hook that allows functional components to hold local state. It accepts an initial state value and returns an array with two elements: the current state value and an updater function.
 
-```jsx
+```js
 const [count, setCount] = useState(0);
 ```
 
@@ -259,7 +259,7 @@ const [count, setCount] = useState(0);
 
 Pass a **callback function** as a prop from the Parent component to the Child component. The Child component then calls this callback function with the data as an argument.
 
-```jsx
+```js
 // Parent
 function Parent() {
   const handleDataFromChild = (data) => console.log("Data received:", data);
@@ -278,7 +278,7 @@ function Child({ sendData }) {
 
 Passing an inline function call with parentheses `()` directly into an event handler prop instead of passing a function reference.
 
-```jsx
+```js
 // BAD: Invokes handleDelete() immediately on every render!
 <button onClick={handleDelete(id)}>Delete</button>
 
@@ -296,7 +296,7 @@ An **Error Boundary** is a component that catches JavaScript errors anywhere in 
 - **Class implementation:** Must implement `componentDidCatch` or `static getDerivedStateFromError`.
 - **Functional Component usage:** Functional components cannot act as Error Boundaries natively; you must use a class component wrapper or community libraries like `react-error-boundary`.
 
-```jsx
+```js
 import { ErrorBoundary } from "react-error-boundary";
 
 function Fallback({ error }) {
@@ -322,7 +322,7 @@ function Fallback({ error }) {
 - **`useState`:** Best for simple, independent primitive state values (strings, booleans, numbers).
 - **`useReducer`:** Best for complex state objects, nested data, or when the next state depends heavily on the previous state via defined actions.
 
-```jsx
+```js
 // useReducer Example
 const initialState = { count: 0 };
 function reducer(state, action) {
@@ -356,7 +356,7 @@ function Counter() {
 
 Component Composition is the design pattern of building complex UIs by nesting smaller components together using props or the `children` prop, favoring composition over OOP inheritance.
 
-```jsx
+```js
 function Card({ children }) {
   return <div className="card-wrapper">{children}</div>;
 }
@@ -405,7 +405,7 @@ Lifting State Up means moving shared state up to the **closest common ancestor c
 - **Pure Component (Class):** Implements a shallow props and state comparison in `shouldComponentUpdate`.
 - **`React.memo()` (Functional):** A Higher-Order Component that memoizes a functional component, preventing re-renders if its props have not changed.
 
-```jsx
+```js
 const MyComponent = React.memo(function MyComponent(props) {
   return <div>{props.name}</div>;
 });
@@ -452,7 +452,7 @@ While possible via JavaScript class extension, **React strongly discourages comp
 
 Use the **`useRef()`** hook. Mutating `.current` on a ref object persists data across component renders without triggering a re-render pass.
 
-```jsx
+```js
 const timerId = useRef(null); // Stores instance reference
 ```
 

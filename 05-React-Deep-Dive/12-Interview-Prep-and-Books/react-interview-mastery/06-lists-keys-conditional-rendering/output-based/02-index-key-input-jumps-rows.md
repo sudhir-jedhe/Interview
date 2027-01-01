@@ -1,11 +1,11 @@
 # Output-Based: Index-keyed input state jumps to the wrong row after a removal
 
-```jsx
+```js
 function List() {
-  const [items, setItems] = useState(['a', 'b', 'c']);
+  const [items, setItems] = useState(["a", "b", "c"]);
   return (
     <div>
-      <button onClick={() => setItems((prev) => prev.filter((i) => i !== 'a'))}>
+      <button onClick={() => setItems((prev) => prev.filter((i) => i !== "a"))}>
         Remove a
       </button>
       {items.map((item, index) => (
@@ -16,7 +16,7 @@ function List() {
 }
 
 function RowWithInput({ label }) {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
   return (
     <div>
       {label}: <input value={text} onChange={(e) => setText(e.target.value)} />

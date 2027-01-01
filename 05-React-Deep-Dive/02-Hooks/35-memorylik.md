@@ -12,7 +12,7 @@ A closure "remembers" the variables in its outer scope. In React hooks like `use
 
 If you register a listener (or a `setInterval`) inside `useEffect` that closes over large data or state, and you **forget to unmount/clean it up**, JavaScript can never garbage-collect that closure—or anything referenced inside it.
 
-```jsx
+```js
 function HeavyComponent() {
   const [largeDataset] = useState(new Array(1000000).fill("Data"));
 
@@ -37,7 +37,7 @@ function HeavyComponent() {
 
 Always return a cleanup function to detach listeners or clear timers:
 
-```jsx
+```js
 useEffect(() => {
   const handleScroll = () => console.log(largeDataset.length);
   window.addEventListener("scroll", handleScroll);
@@ -56,7 +56,7 @@ Unlike state updates which re-run components, `useRef` holds a **mutable object 
 
 If you attach DOM nodes, third-party library instances (like Chart.js, Leaflet, or WebGL contexts), or heavy data structures to a `ref`, they won't automatically release memory when the component unmounts.
 
-```jsx
+```js
 function MapComponent() {
   const mapInstanceRef = useRef(null);
 
@@ -80,7 +80,7 @@ If a ref points to a DOM element, and you manually remove that element from the 
 
 Clean up external instances and reset refs in `useEffect`:
 
-```jsx
+```js
 useEffect(() => {
   mapInstanceRef.current = new HeavyMapLibrary("#map");
 
@@ -106,7 +106,7 @@ How do I use Chrome DevTools Memory Heap Snapshots to detect and debug a React m
 While both issues stem from how JavaScript closures interact with React's render cycles, they are fundamental opposites in terms of **what goes wrong with memory**:
 
 - **A stale closure bug** happens when code accesses **old, outdated data** that shouldn't exist anymore.
-- **A memory leak** happens when code retains **active references to data** that *should* have been thrown away, preventing garbage collection.
+- **A memory leak** happens when code retains **active references to data** that _should_ have been thrown away, preventing garbage collection.
 
 Here is a side-by-side comparison of how they behave and how to fix them.
 
@@ -118,7 +118,7 @@ A stale closure occurs when a function (like an event handler, timer callback, o
 
 The memory itself isn't necessarily leaking—the problem is that your code is **reading stale snapshot data**.
 
-```jsx
+```js
 function StaleCounter() {
   const [count, setCount] = useState(0);
 
@@ -148,7 +148,7 @@ A memory leak occurs when a component unmounts or re-renders, but something ling
 
 Because the browser's Garbage Collector sees that the object is still reachable from a root node, **it cannot free the memory**.
 
-```jsx
+```js
 function LeakyComponent() {
   const [largeData] = useState(new Array(5000000).fill("💥"));
 
@@ -200,7 +200,7 @@ To reliably detect a leak, you need to compare two snapshots: one taken **before
 
 1. Open your React application in Google Chrome.
 2. Open DevTools (`F12` or `Cmd + Option + I` on Mac) and select the **Memory** tab.
-3. Use an **Incognito Window** with all browser extensions disabled. *(Extensions inject their own DOM nodes and listeners, creating noise in heap dumps.)*
+3. Use an **Incognito Window** with all browser extensions disabled. _(Extensions inject their own DOM nodes and listeners, creating noise in heap dumps.)_
 4. Ensure you run your app in **Production mode** (or disable React DevTools extension during profiling) because React's development mode intentionally holds onto additional fiber nodes and logs for debugging.
 
 ---
@@ -281,7 +281,7 @@ If a fetch request is pending when a component unmounts, the promise resolves la
 
 ### The Problematic Code
 
-```jsx
+```js
 function UserProfile({ userId }) {
   const [user, setUser] = useState(null);
 
@@ -303,7 +303,7 @@ function UserProfile({ userId }) {
 
 Cancel the network request in the `useEffect` cleanup function using `AbortController`:
 
-```jsx
+```js
 useEffect(() => {
   const controller = new AbortController();
 
@@ -329,7 +329,7 @@ When you attach an event listener to a global object like `window` or `document`
 
 ### The Problematic Code
 
-```jsx
+```js
 function WindowTracker() {
   const [width, setWidth] = useState(window.innerWidth);
 
@@ -348,7 +348,7 @@ function WindowTracker() {
 
 Always pass the exact same function reference to `removeEventListener` in your cleanup function:
 
-```jsx
+```js
 useEffect(() => {
   const handleResize = () => setWidth(window.innerWidth);
 
@@ -369,7 +369,7 @@ If you start a recurring interval and do not clear it, the browser keeps executi
 
 ### The Problematic Code
 
-```jsx
+```js
 function TimerComponent() {
   const [seconds, setSeconds] = useState(0);
 
@@ -388,7 +388,7 @@ function TimerComponent() {
 
 Store the timer ID and clear it using `clearInterval` or `clearTimeout`:
 
-```jsx
+```js
 useEffect(() => {
   const timerId = setInterval(() => {
     setSeconds((prev) => prev + 1);
@@ -407,7 +407,7 @@ To avoid memory leaks in React, treat the `useEffect` cleanup function as mandat
 
 > **Rule of Thumb:** If an effect connects to an external source (timers, event listeners, websockets, or fetch requests), return a function that cancels or disconnects it.
 
-```jsx
+```js
 useEffect(() => {
   // 1. Subscribe / Start
   const subscription = externalSource.subscribe();
@@ -486,7 +486,7 @@ export function useEventListener<K extends keyof WindowEventMap>(
 
 A common pitfall when building `useEventListener` is passing `handler` directly into the `useEffect` dependency array:
 
-```jsx
+```js
 // ❌ Problematic Pattern
 useEffect(() => {
   target.addEventListener(eventName, handler);
@@ -507,7 +507,7 @@ By keeping `savedHandler` in a `useRef`:
 
 ### 1. Global Window Listener (e.g., Key Press)
 
-```jsx
+```js
 import { useState } from "react";
 import { useEventListener } from "./useEventListener";
 
@@ -525,7 +525,7 @@ function KeyLogger() {
 
 ### 2. Specific Element Ref Listener
 
-```jsx
+```js
 import { useRef } from "react";
 import { useEventListener } from "./useEventListener";
 

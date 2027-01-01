@@ -1,14 +1,14 @@
 # Output-Based: Inline Handler Defeats React.memo
 
-```jsx
+```js
 const Child = React.memo(function Child({ onClick }) {
-  console.log('Child render');
+  console.log("Child render");
   return <button onClick={onClick}>Click</button>;
 });
 
 function Parent() {
   const [count, setCount] = useState(0);
-  const handleClick = () => console.log('clicked');
+  const handleClick = () => console.log("clicked");
 
   return (
     <>

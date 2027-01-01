@@ -15,7 +15,7 @@ It includes:
 
 ```typescript
 // types/list.ts
-import React from 'react';
+import React from "react";
 
 export interface BaseListProps extends React.HTMLAttributes<HTMLUListElement> {
   dense?: boolean;
@@ -24,7 +24,7 @@ export interface BaseListProps extends React.HTMLAttributes<HTMLUListElement> {
 }
 
 export interface ListItemProps extends React.HTMLAttributes<HTMLLIElement> {
-  alignItems?: 'center' | 'flex-start';
+  alignItems?: "center" | "flex-start";
   dense?: boolean;
   disableGutters?: boolean;
   disablePadding?: boolean;
@@ -34,7 +34,7 @@ export interface ListItemProps extends React.HTMLAttributes<HTMLLIElement> {
 }
 
 export interface ListItemButtonProps extends React.ButtonHTMLAttributes<HTMLDivElement> {
-  alignItems?: 'center' | 'flex-start';
+  alignItems?: "center" | "flex-start";
   dense?: boolean;
   disabled?: boolean;
   disableGutters?: boolean;
@@ -52,19 +52,18 @@ export interface ListItemTextProps {
 }
 
 export interface ListSubheaderProps extends React.HTMLAttributes<HTMLDivElement> {
-  color?: 'default' | 'primary' | 'inherit';
+  color?: "default" | "primary" | "inherit";
   disableGutters?: boolean;
   disableSticky?: boolean;
   inset?: boolean;
 }
-
 ```
 
 ---
 
 ### 2. Core List Components
 
-```tsx
+```js
 // components/List.tsx
 import React, { createContext, useContext } from 'react';
 import {
@@ -409,7 +408,7 @@ export const Divider: React.FC<{ inset?: boolean; style?: React.CSSProperties }>
 
 Renders only the elements currently inside the scroll viewport with overscan buffers to support large datasets smoothly.
 
-```tsx
+```js
 // components/VirtualizedList.tsx
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { List } from './List';
@@ -496,7 +495,7 @@ export function VirtualizedList<T>({
 
 ### 4. Interactive Showcase (All 15+ Patterns)
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import {

@@ -7,20 +7,20 @@ An oversized Flight payload inflates network transfer size, spikes memory usage,
 ### Step-by-Step Inspection in Chrome DevTools
 
 1. **Filter Network Requests by Fetch/XHR:**
-Open Chrome DevTools (`F12` or `Cmd + Option + I`) $\rightarrow$ **Network** tab. Enable the **Fetch/XHR** filter.
+   Open Chrome DevTools (`F12` or `Cmd + Option + I`) $\rightarrow$ **Network** tab. Enable the **Fetch/XHR** filter.
 
 2. **Perform a Soft Client-Side Navigation:**
-Click a link (`<Link href="...">`) in your app to trigger a soft route transition. Look for the request corresponding to the route:
+   Click a link (`<Link href="...">`) in your app to trigger a soft route transition. Look for the request corresponding to the route:
 
-* In Next.js App Router, these requests include the query parameter `?_rsc=...` or request header `RSC: 1`.
+- In Next.js App Router, these requests include the query parameter `?_rsc=...` or request header `RSC: 1`.
 
 1. **Inspect the Response / Flight Stream:**
-Click on the request and open the **Response** tab. You will see serialized Flight lines starting with `0:`, `1:`, `M:`, `I:`, or `$`:
+   Click on the request and open the **Response** tab. You will see serialized Flight lines starting with `0:`, `1:`, `M:`, `I:`, or `$`:
 
-* Look for large JSON blobs inside prop definitions (e.g., thousands of unpruned database fields or huge nested arrays).
+- Look for large JSON blobs inside prop definitions (e.g., thousands of unpruned database fields or huge nested arrays).
 
 1. **Inspect Initial SSR Embedded Payload:**
-For the initial page load, switch to the main document request $\rightarrow$ **Response** tab and search for `self.__next_f.push` or `react-server-dom` script tags to see the initial payload embedded directly into the HTML.
+   For the initial page load, switch to the main document request $\rightarrow$ **Response** tab and search for `self.__next_f.push` or `react-server-dom` script tags to see the initial payload embedded directly into the HTML.
 
 ---
 
@@ -30,7 +30,7 @@ For the initial page load, switch to the main document request $\rightarrow$ **R
 
 Passing raw ORM records (Prisma, Drizzle, Mongoose) or complete API responses directly across the boundary forces React to serialize entire tables—including unused fields like audit timestamps, internal flags, and heavy text fields.
 
-```jsx
+```js
 // ❌ BAD: Serializes 40+ unused DB columns into the Flight stream
 export default async function ProductPage({ params }) {
   const product = await db.product.findUnique({ where: { id: params.id } });
@@ -59,7 +59,7 @@ export default async function ProductPage({ params }) {
 
 Every prop passed from a Server Component to a Client Component is serialized into the Flight payload. If you mark a top-level parent component as `'use client'`, all data passed into that component is serialized.
 
-```jsx
+```js
 // ❌ BAD: Large page container marked as 'use client' forces all feed data into Flight payload
 'use client';
 export default function Feed({ posts }) {
@@ -97,7 +97,7 @@ export default async function Feed() {
 
 When a Server Component is passed as `children` to a Client Component, the Server Component is executed on the server, and only its static virtual DOM markup descriptor is transmitted. Its server dependencies and internal data models are not serialized into client props.
 
-```jsx
+```js
 // Sidebar.client.jsx ('use client')
 export function CollapsibleSidebar({ children }) {
   const [isOpen, setIsOpen] = useState(true);
@@ -119,7 +119,6 @@ export default async function Page() {
     </CollapsibleSidebar>
   );
 }
-
 ```
 
 ---
@@ -128,7 +127,7 @@ export default async function Page() {
 
 If multiple sibling Client Components need parts of a dataset, avoid passing the entire parent object to each child:
 
-```jsx
+```js
 // ❌ BAD: Serializes full user profile 3 times in the Flight stream
 <UserAvatar user={user} />
 <UserBio user={user} />

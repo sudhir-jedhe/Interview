@@ -19,15 +19,15 @@ let myPromise = new Promise((resolve, reject) => {
   const success = true;
 
   if (success) {
-    resolve("Operation was successful!");  // Successfully resolved
+    resolve("Operation was successful!"); // Successfully resolved
   } else {
-    reject("Operation failed!");  // Error occurred, rejected
+    reject("Operation failed!"); // Error occurred, rejected
   }
 });
 
 myPromise
-  .then(result => console.log(result))  // Handle resolved promise
-  .catch(error => console.log(error));  // Handle rejected promise
+  .then((result) => console.log(result)) // Handle resolved promise
+  .catch((error) => console.log(error)); // Handle rejected promise
 ```
 
 ### **Purpose of Promises**
@@ -123,11 +123,11 @@ handleData();
 ```javascript
 // A simple promise that resolves after 2 seconds
 const delay = (ms) => {
-  return new Promise(resolve => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, ms));
 };
 
 delay(2000).then(() => {
-  console.log('2 seconds have passed!');
+  console.log("2 seconds have passed!");
 });
 ```
 
@@ -135,23 +135,25 @@ delay(2000).then(() => {
 
 ```javascript
 // Fetch data from an API using Promise
-fetch('https://api.example.com/data')
-  .then(response => {
+fetch("https://api.example.com/data")
+  .then((response) => {
     if (!response.ok) {
-      throw new Error('Network response was not ok');
+      throw new Error("Network response was not ok");
     }
     return response.json();
   })
-  .then(data => console.log(data))
-  .catch(error => console.error('There was a problem with the fetch operation:', error));
+  .then((data) => console.log(data))
+  .catch((error) =>
+    console.error("There was a problem with the fetch operation:", error),
+  );
 ```
 
 #### **3. React Example Using Promises**
 
 In React, you can use promises in `useEffect` to fetch data when a component mounts.
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function App() {
   const [data, setData] = useState(null);
@@ -159,10 +161,10 @@ function App() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('https://api.example.com/data')
+    fetch("https://api.example.com/data")
       .then((response) => {
         if (!response.ok) {
-          throw new Error('Network response was not ok');
+          throw new Error("Network response was not ok");
         }
         return response.json();
       })
@@ -199,8 +201,8 @@ export default App;
 
 Using `async/await` in React for asynchronous operations makes the code more readable.
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function App() {
   const [data, setData] = useState(null);
@@ -210,9 +212,9 @@ function App() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch('https://api.example.com/data');
+        const response = await fetch("https://api.example.com/data");
         if (!response.ok) {
-          throw new Error('Network response was not ok');
+          throw new Error("Network response was not ok");
         }
         const result = await response.json();
         setData(result);
@@ -250,24 +252,24 @@ export default App;
 1. **Resolved Promise**: A Promise that has been resolved successfully.
 
 ```javascript
-let resolvedPromise = Promise.resolve('Resolved!');
-resolvedPromise.then((value) => console.log(value));  // "Resolved!"
+let resolvedPromise = Promise.resolve("Resolved!");
+resolvedPromise.then((value) => console.log(value)); // "Resolved!"
 ```
 
 1. **Rejected Promise**: A Promise that has been rejected due to an error or failure.
 
 ```javascript
-let rejectedPromise = Promise.reject('Rejected!');
-rejectedPromise.catch((error) => console.log(error));  // "Rejected!"
+let rejectedPromise = Promise.reject("Rejected!");
+rejectedPromise.catch((error) => console.log(error)); // "Rejected!"
 ```
 
 1. **Pending Promise**: A Promise that is still in progress and has neither been resolved nor rejected.
 
 ```javascript
 let pendingPromise = new Promise((resolve, reject) => {
-  setTimeout(() => resolve('Success after 2 seconds'), 2000);
+  setTimeout(() => resolve("Success after 2 seconds"), 2000);
 });
-pendingPromise.then((value) => console.log(value));  // "Success after 2 seconds"
+pendingPromise.then((value) => console.log(value)); // "Success after 2 seconds"
 ```
 
 ### **Chaining Multiple Promises**
@@ -275,18 +277,20 @@ pendingPromise.then((value) => console.log(value));  // "Success after 2 seconds
 Promises can be chained together to handle multiple asynchronous operations sequentially.
 
 ```javascript
-const task1 = () => new Promise((resolve) => setTimeout(() => resolve('Task 1 completed'), 1000));
-const task2 = () => new Promise((resolve) => setTimeout(() => resolve('Task 2 completed'), 1000));
+const task1 = () =>
+  new Promise((resolve) => setTimeout(() => resolve("Task 1 completed"), 1000));
+const task2 = () =>
+  new Promise((resolve) => setTimeout(() => resolve("Task 2 completed"), 1000));
 
 task1()
   .then((result) => {
     console.log(result);
-    return task2();  // chaining task2 after task1
+    return task2(); // chaining task2 after task1
   })
   .then((result) => {
-    console.log(result);  // logs "Task 2 completed"
+    console.log(result); // logs "Task 2 completed"
   })
-  .catch((error) => console.log('Error:', error));
+  .catch((error) => console.log("Error:", error));
 ```
 
 ### **Promise.all()**

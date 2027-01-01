@@ -1,6 +1,6 @@
 # 01-usestate-null-inference
 
-```tsx
+```js
 interface Product {
   id: string;
   price: number;

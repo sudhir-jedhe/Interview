@@ -101,7 +101,6 @@ export async function POST(req: Request) {
 
   return result.toDataStreamResponse();
 }
-
 ```
 
 ---
@@ -110,7 +109,7 @@ export async function POST(req: Request) {
 
 Using `useChat` on the frontend, React inspects incoming message annotations, tool invocations, and intermediate steps:
 
-```tsx
+```js
 // components/AgentWorkflowRunner.tsx
 "use client";
 
@@ -119,9 +118,10 @@ import { useChat } from "ai/react";
 import { CheckCircle2, Loader2, Play, Terminal, Wrench } from "lucide-react";
 
 export function AgentWorkflowRunner() {
-  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
-    api: "/api/agent",
-  });
+  const { messages, input, handleInputChange, handleSubmit, isLoading } =
+    useChat({
+      api: "/api/agent",
+    });
 
   return (
     <div className="mx-auto max-w-3xl p-6 space-y-6">
@@ -130,7 +130,8 @@ export function AgentWorkflowRunner() {
           Agentic Operations Assistant
         </h1>
         <p className="text-xs text-slate-500">
-          Agent plans tasks, calls tools autonomously, and updates interface state.
+          Agent plans tasks, calls tools autonomously, and updates interface
+          state.
         </p>
       </header>
 
@@ -150,7 +151,9 @@ export function AgentWorkflowRunner() {
             </div>
 
             {/* Agent Thought / Final Text Output */}
-            {m.content && <p className="leading-relaxed whitespace-pre-wrap">{m.content}</p>}
+            {m.content && (
+              <p className="leading-relaxed whitespace-pre-wrap">{m.content}</p>
+            )}
 
             {/* Tool Invocations & Step Visualizer */}
             {m.toolInvocations?.map((toolInvocation) => {
@@ -164,7 +167,10 @@ export function AgentWorkflowRunner() {
                   <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
                     <span className="inline-flex items-center gap-1.5 font-bold">
                       <Wrench className="h-3.5 w-3.5 text-indigo-500" />
-                      Tool Call: <code className="text-indigo-600 dark:text-indigo-400">{toolName}</code>
+                      Tool Call:{" "}
+                      <code className="text-indigo-600 dark:text-indigo-400">
+                        {toolName}
+                      </code>
                     </span>
                     <span className="flex items-center gap-1">
                       {state === "result" ? (
@@ -173,7 +179,8 @@ export function AgentWorkflowRunner() {
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 text-amber-500 animate-pulse">
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" /> Executing
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />{" "}
+                          Executing
                         </span>
                       )}
                     </span>
@@ -187,7 +194,8 @@ export function AgentWorkflowRunner() {
                   {/* Tool Results (if available) */}
                   {"result" in toolInvocation && (
                     <div className="text-emerald-700 dark:text-emerald-300 overflow-x-auto p-1.5 rounded bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200/50 dark:border-emerald-800/50">
-                      <strong>Result:</strong> {JSON.stringify(toolInvocation.result)}
+                      <strong>Result:</strong>{" "}
+                      {JSON.stringify(toolInvocation.result)}
                     </div>
                   )}
                 </div>
@@ -223,7 +231,6 @@ export function AgentWorkflowRunner() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -232,38 +239,51 @@ export function AgentWorkflowRunner() {
 
 For critical operations (e.g., approving money transfers or destructive actions), the agent pauses tool execution on the server and yields a confirmation state to the React client:
 
-```tsx
+```js
 // Example HITL Component snippet
-{toolInvocation.toolName === "transferFunds" && !("result" in toolInvocation) && (
-  <div className="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-xl space-y-2">
-    <p className="text-xs font-semibold text-amber-900 dark:text-amber-200">
-      Approval Required: Transfer {toolInvocation.args.amount} to account {toolInvocation.args.recipientId}?
-    </p>
-    <div className="flex gap-2">
-      <button
-        onClick={() => addToolResult({ toolCallId: toolInvocation.toolCallId, result: "APPROVED" })}
-        className="px-3 py-1 bg-emerald-600 text-white rounded text-xs font-semibold"
-      >
-        Approve
-      </button>
-      <button
-        onClick={() => addToolResult({ toolCallId: toolInvocation.toolCallId, result: "REJECTED_BY_USER" })}
-        className="px-3 py-1 bg-rose-600 text-white rounded text-xs font-semibold"
-      >
-        Reject
-      </button>
-    </div>
-  </div>
-)}
-
+{
+  toolInvocation.toolName === "transferFunds" &&
+    !("result" in toolInvocation) && (
+      <div className="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-xl space-y-2">
+        <p className="text-xs font-semibold text-amber-900 dark:text-amber-200">
+          Approval Required: Transfer {toolInvocation.args.amount} to account{" "}
+          {toolInvocation.args.recipientId}?
+        </p>
+        <div className="flex gap-2">
+          <button
+            onClick={() =>
+              addToolResult({
+                toolCallId: toolInvocation.toolCallId,
+                result: "APPROVED",
+              })
+            }
+            className="px-3 py-1 bg-emerald-600 text-white rounded text-xs font-semibold"
+          >
+            Approve
+          </button>
+          <button
+            onClick={() =>
+              addToolResult({
+                toolCallId: toolInvocation.toolCallId,
+                result: "REJECTED_BY_USER",
+              })
+            }
+            className="px-3 py-1 bg-rose-600 text-white rounded text-xs font-semibold"
+          >
+            Reject
+          </button>
+        </div>
+      </div>
+    );
+}
 ```
 
 ---
 
 ### Standard Tech Stack for Agentic React Apps
 
-* **Framework:** Next.js (App Router)
-* **Agent Engine:** Vercel AI SDK (`ai`, `@ai-sdk/openai`, `@ai-sdk/anthropic`) or LangGraph.js
-* **Validation & Schemas:** Zod
-* **State Management / Cache:** TanStack Query + Zustand
-* **Component UI:** Tailwind CSS v4 + Radix UI / Shadcn UI
+- **Framework:** Next.js (App Router)
+- **Agent Engine:** Vercel AI SDK (`ai`, `@ai-sdk/openai`, `@ai-sdk/anthropic`) or LangGraph.js
+- **Validation & Schemas:** Zod
+- **State Management / Cache:** TanStack Query + Zustand
+- **Component UI:** Tailwind CSS v4 + Radix UI / Shadcn UI

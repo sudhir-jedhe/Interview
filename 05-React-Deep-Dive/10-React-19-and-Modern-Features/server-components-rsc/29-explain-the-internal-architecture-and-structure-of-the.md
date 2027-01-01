@@ -80,7 +80,7 @@ Row 0 (VDOM):    0:["$","div",null,{"children":["$","$L1",null,{"src":"/user.png
 
 ```
 
-*When the client parser encounters `"$L1"`, it instructs the browser's module loader to fetch `/chunks/avatar.js` and hydrate the `Avatar` component with props `{src: "/user.png"}`.*
+_When the client parser encounters `"$L1"`, it instructs the browser's module loader to fetch `/chunks/avatar.js` and hydrate the `Avatar` component with props `{src: "/user.png"}`._
 
 ### C. Deferred Data / Suspense Promises: `"$@"` or `"$F"`
 
@@ -94,11 +94,11 @@ When a Server Component uses `async/await` inside a `<Suspense>` boundary:
 
 To pass non-JSON primitives across the wire without data loss:
 
-* **`"$D"`:** `Date` objects (e.g., `"$D2026-08-05T02:37:55.000Z"`).
-* **`"$K"`:** `Map` and `Set` collections.
-* **`"$u"`:** `undefined` values (which standard JSON normally strips).
-* **`"$n"`:** `BigInt` primitives (e.g., `"$n9007199254740991"`).
-* **`"$S"`:** `Symbol.for(...)` registry references.
+- **`"$D"`:** `Date` objects (e.g., `"$D2026-08-05T02:37:55.000Z"`).
+- **`"$K"`:** `Map` and `Set` collections.
+- **`"$u"`:** `undefined` values (which standard JSON normally strips).
+- **`"$n"`:** `BigInt` primitives (e.g., `"$n9007199254740991"`).
+- **`"$S"`:** `Symbol.for(...)` registry references.
 
 ---
 
@@ -106,9 +106,9 @@ To pass non-JSON primitives across the wire without data loss:
 
 Consider this Server/Client component setup:
 
-```tsx
+```js
 // ServerComponent.tsx
-import ClientCard from './ClientCard';
+import ClientCard from "./ClientCard";
 
 export default async function Feed() {
   const user = { name: "Sudhir", role: "Developer" };
@@ -119,7 +119,6 @@ export default async function Feed() {
     </main>
   );
 }
-
 ```
 
 ### The Streamed RSC Wire Payload Output

@@ -3,7 +3,7 @@
 // On the stop click, pause the counter.
 // When the start is clicked again, resume the counter.
 
-```jsx
+```js
 import React, {
   useState,
   useRef,
@@ -108,7 +108,8 @@ const App = () => {
 ReactDOM.render(<App />, document.getElementById("root"));
 ```
 
-*****************
+---
+
 Your counter examples demonstrate two important React concepts: **stale closures** and **timer cleanup**.
 
 Both approaches are useful interview topics, but there are a few bugs in your implementations that should be corrected.
@@ -141,8 +142,7 @@ The counter becomes `1` and remains there.
 
 ### **Correct implementation**
 
-```jsx
-
+```js
 import React, { useState, useRef, useEffect } from "react";
 
 function App() {
@@ -180,7 +180,6 @@ function App() {
 }
 
 export default App;
-
 ```
 
 ### **Why use functional state updates?**
@@ -240,8 +239,7 @@ You created a cleanup function but did not return it.
 
 ### **Correct implementation**
 
-```jsx
-
+```js
 import React, { useState, useEffect } from "react";
 
 function App() {
@@ -279,7 +277,6 @@ function App() {
 }
 
 export default App;
-
 ```
 
 **Important correction:** The cleanup function runs before the effect executes again and when the component unmounts. It does not run automatically just because the component is about to render.
@@ -353,7 +350,7 @@ Interactive counter example
 
 Paused
 
- Reset
+Reset
 
 This is an illustrative live demo. Its timer is independent of the code snippets above.
 

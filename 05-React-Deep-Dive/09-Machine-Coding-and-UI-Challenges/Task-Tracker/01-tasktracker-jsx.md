@@ -1,43 +1,43 @@
 Here is a complete, self-contained **Task Tracker** component written in modern React (with hooks). It includes:
 
-* Adding new tasks with basic validation.
-* Toggling completion status.
-* Deleting tasks.
-* Filtering (`All`, `Active`, `Completed`).
-* Persistent state using `localStorage`.
-* Styled using clean, responsive Tailwind CSS (or inline styles/classes easily swappable).
+- Adding new tasks with basic validation.
+- Toggling completion status.
+- Deleting tasks.
+- Filtering (`All`, `Active`, `Completed`).
+- Persistent state using `localStorage`.
+- Styled using clean, responsive Tailwind CSS (or inline styles/classes easily swappable).
 
 ---
 
 ### `TaskTracker.jsx`
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 export default function TaskTracker() {
   // Initialize state from localStorage or fallback to default sample tasks
   const [tasks, setTasks] = useState(() => {
-    const saved = localStorage.getItem('react_tasks');
+    const saved = localStorage.getItem("react_tasks");
     if (saved) {
       try {
         return JSON.parse(saved);
       } catch (e) {
-        console.error('Failed to parse saved tasks', e);
+        console.error("Failed to parse saved tasks", e);
       }
     }
     return [
-      { id: 1, text: 'Set up Vite and Tailwind CSS', completed: true },
-      { id: 2, text: 'Implement task filtering logic', completed: false },
-      { id: 3, text: 'Connect state to localStorage', completed: false },
+      { id: 1, text: "Set up Vite and Tailwind CSS", completed: true },
+      { id: 2, text: "Implement task filtering logic", completed: false },
+      { id: 3, text: "Connect state to localStorage", completed: false },
     ];
   });
 
-  const [inputVal, setInputVal] = useState('');
-  const [filter, setFilter] = useState('all'); // 'all' | 'active' | 'completed'
+  const [inputVal, setInputVal] = useState("");
+  const [filter, setFilter] = useState("all"); // 'all' | 'active' | 'completed'
 
   // Persist tasks whenever they change
   useEffect(() => {
-    localStorage.setItem('react_tasks', JSON.stringify(tasks));
+    localStorage.setItem("react_tasks", JSON.stringify(tasks));
   }, [tasks]);
 
   // Handler: Add a new task
@@ -53,15 +53,15 @@ export default function TaskTracker() {
     };
 
     setTasks((prev) => [newTask, ...prev]);
-    setInputVal('');
+    setInputVal("");
   };
 
   // Handler: Toggle complete status
   const handleToggleTask = (id) => {
     setTasks((prev) =>
       prev.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task
-      )
+        task.id === id ? { ...task, completed: !task.completed } : task,
+      ),
     );
   };
 
@@ -72,8 +72,8 @@ export default function TaskTracker() {
 
   // Filtered task computation
   const filteredTasks = tasks.filter((task) => {
-    if (filter === 'active') return !task.completed;
-    if (filter === 'completed') return task.completed;
+    if (filter === "active") return !task.completed;
+    if (filter === "completed") return task.completed;
     return true;
   });
 
@@ -84,7 +84,7 @@ export default function TaskTracker() {
       <header className="mb-6">
         <h1 className="text-2xl font-bold text-slate-800">Task Tracker</h1>
         <p className="text-sm text-slate-500">
-          {activeCount} {activeCount === 1 ? 'task' : 'tasks'} remaining
+          {activeCount} {activeCount === 1 ? "task" : "tasks"} remaining
         </p>
       </header>
 
@@ -107,14 +107,14 @@ export default function TaskTracker() {
 
       {/* Filter Tabs */}
       <div className="flex justify-center gap-2 mb-4 p-1 bg-slate-100 rounded-lg text-xs font-medium">
-        {['all', 'active', 'completed'].map((type) => (
+        {["all", "active", "completed"].map((type) => (
           <button
             key={type}
             onClick={() => setFilter(type)}
             className={`flex-1 py-1.5 capitalize rounded-md transition ${
               filter === type
-                ? 'bg-white text-slate-800 shadow-sm font-semibold'
-                : 'text-slate-500 hover:text-slate-700'
+                ? "bg-white text-slate-800 shadow-sm font-semibold"
+                : "text-slate-500 hover:text-slate-700"
             }`}
           >
             {type}
@@ -126,7 +126,7 @@ export default function TaskTracker() {
       <ul className="divide-y divide-slate-100">
         {filteredTasks.length === 0 ? (
           <li className="py-8 text-center text-sm text-slate-400">
-            No {filter !== 'all' ? filter : ''} tasks found.
+            No {filter !== "all" ? filter : ""} tasks found.
           </li>
         ) : (
           filteredTasks.map((task) => (
@@ -144,8 +144,8 @@ export default function TaskTracker() {
                 <span
                   className={`text-sm truncate select-none ${
                     task.completed
-                      ? 'line-through text-slate-400'
-                      : 'text-slate-700'
+                      ? "line-through text-slate-400"
+                      : "text-slate-700"
                   }`}
                 >
                   {task.text}
@@ -178,7 +178,6 @@ export default function TaskTracker() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -190,7 +189,7 @@ export default function TaskTracker() {
 3. **Controlled Component:** The input box binds its value directly to `inputVal` and updates via `onChange`.
 4. **Immutable Updates:** State setters update arrays using the spread operator (`[...prev]`) and array methods like `.map()` and `.filter()`.
 
-******************
+---
 
 Your Task Tracker is a good example of a React CRUD application. Let's review it from a **Senior React Developer interview perspective**, including production improvements and real-world scenarios.
 
@@ -258,11 +257,12 @@ function loadTasks() {
 
     if (!Array.isArray(parsed)) return [];
 
-    return parsed.filter(task =>
-      task &&
-      typeof task.id === "string" &&
-      typeof task.text === "string" &&
-      typeof task.completed === "boolean"
+    return parsed.filter(
+      (task) =>
+        task &&
+        typeof task.id === "string" &&
+        typeof task.text === "string" &&
+        typeof task.completed === "boolean",
     );
   } catch {
     return [];
@@ -348,10 +348,10 @@ React Application
 
 Suppose two employees open the same task at version 5.
 
-* Employee A updates the title.
-* Employee B updates the description.
-* Employee A saves version 6.
-* Employee B tries to save using version 5.
+- Employee A updates the title.
+- Employee B updates the description.
+- Employee A saves version 6.
+- Employee B tries to save using version 5.
 
 The backend should detect the stale version.
 
@@ -361,16 +361,16 @@ Example:
 const result = await Task.updateOne(
   {
     _id: taskId,
-    version: expectedVersion
+    version: expectedVersion,
   },
   {
     $set: {
-      description: newDescription
+      description: newDescription,
     },
     $inc: {
-      version: 1
-    }
-  }
+      version: 1,
+    },
+  },
 );
 
 if (result.modifiedCount === 0) {
@@ -390,7 +390,7 @@ const channel = new BroadcastChannel("task_updates");
 channel.postMessage({
   type: "TASK_UPDATED",
   taskId: "task-101",
-  version: 6
+  version: 6,
 });
 ```
 
@@ -444,10 +444,10 @@ Events:
 
 How would you design conflict resolution so that:
 
-* Tab B does not lose its unsaved title.
-* The old WebSocket message cannot overwrite version 11.
-* Independent field updates can be preserved when safe.
-* Concurrent updates to the same field are detected.
-* Undo/redo still works correctly?
+- Tab B does not lose its unsaved title.
+- The old WebSocket message cannot overwrite version 11.
+- Independent field updates can be preserved when safe.
+- Concurrent updates to the same field are detected.
+- Undo/redo still works correctly?
 
 This is an excellent senior React + Node.js + MongoDB concurrency interview problem.

@@ -2,8 +2,8 @@
 
 **1. Quick Sort**
 
-* **Prompt:** Implement a recursive quick sort function that sorts an array of numbers in ascending order.
-* **Example:**
+- **Prompt:** Implement a recursive quick sort function that sorts an array of numbers in ascending order.
+- **Example:**
 
 ```javascript
 function quickSort(arr) {
@@ -26,15 +26,14 @@ function quickSort(arr) {
 
 // Usage:
 // quickSort([5, 3, 7, 6, 2, 9]); // [2, 3, 5, 6, 7, 9]
-
 ```
 
 ---
 
 **2. Selection Sort**
 
-* **Prompt:** Implement an in-place selection sort algorithm that iteratively finds the minimum element and places it at the sorted boundary.
-* **Example:**
+- **Prompt:** Implement an in-place selection sort algorithm that iteratively finds the minimum element and places it at the sorted boundary.
+- **Example:**
 
 ```javascript
 function selectionSort(arr) {
@@ -55,18 +54,17 @@ function selectionSort(arr) {
 
 // Usage:
 // selectionSort([64, 25, 12, 22, 11]); // [11, 12, 22, 25, 64]
-
 ```
 
 ---
 
 **3. Accordion / Accordion II / Accordion III**
 
-* **Prompt:** Build a collapsible accordion component featuring title/content sections with full ARIA accessibility roles and keyboard navigation (Arrow keys, Home, End).
-* **Example:**
+- **Prompt:** Build a collapsible accordion component featuring title/content sections with full ARIA accessibility roles and keyboard navigation (Arrow keys, Home, End).
+- **Example:**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function Accordion({ items }) {
   const [openIndex, setOpenIndex] = useState(null);
@@ -105,18 +103,17 @@ function Accordion({ items }) {
     </div>
   );
 }
-
 ```
 
 ---
 
 **4. Progress Bars (I, II, III, IV)**
 
-* **Prompt:** Build progress bars with sequential/concurrent limits and pause/resume capabilities.
-* **Example:**
+- **Prompt:** Build progress bars with sequential/concurrent limits and pause/resume capabilities.
+- **Example:**
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function ProgressBar({ duration = 2000, onComplete }) {
   const [progress, setProgress] = useState(0);
@@ -137,30 +134,36 @@ function ProgressBar({ duration = 2000, onComplete }) {
   }, [duration, onComplete]);
 
   return (
-    <div style={{ width: '100%', background: '#eee', height: '12px', borderRadius: '4px' }}>
+    <div
+      style={{
+        width: "100%",
+        background: "#eee",
+        height: "12px",
+        borderRadius: "4px",
+      }}
+    >
       <div
         style={{
           width: `${progress}%`,
-          background: '#4caf50',
-          height: '100%',
-          transition: 'width 50ms linear'
+          background: "#4caf50",
+          height: "100%",
+          transition: "width 50ms linear",
         }}
       />
     </div>
   );
 }
-
 ```
 
 ---
 
 **5. Grid Lights**
 
-* **Prompt:** Build an interactive grid where clicked lights activate, and upon filling the target set, deactivate in the exact reverse order of activation.
-* **Example:**
+- **Prompt:** Build an interactive grid where clicked lights activate, and upon filling the target set, deactivate in the exact reverse order of activation.
+- **Example:**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function GridLights() {
   const [order, setOrder] = useState([]);
@@ -189,33 +192,38 @@ function GridLights() {
   };
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 60px)', gap: '10px' }}>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(3, 60px)",
+        gap: "10px",
+      }}
+    >
       {Array.from({ length: totalCells }).map((_, idx) => (
         <button
           key={idx}
           onClick={() => handleClick(idx)}
           style={{
-            width: '60px',
-            height: '60px',
-            background: order.includes(idx) ? '#00e676' : '#fff'
+            width: "60px",
+            height: "60px",
+            background: order.includes(idx) ? "#00e676" : "#fff",
           }}
         />
       ))}
     </div>
   );
 }
-
 ```
 
 ---
 
 **6. Tabs / Tabs II / Tabs III**
 
-* **Prompt:** Build an accessible tab panel switcher with appropriate `role="tablist"`, `role="tab"`, `aria-selected`, and keyboard navigation support.
-* **Example:**
+- **Prompt:** Build an accessible tab panel switcher with appropriate `role="tablist"`, `role="tab"`, `aria-selected`, and keyboard navigation support.
+- **Example:**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function Tabs({ tabs }) {
   const [activeTab, setActiveTab] = useState(0);
@@ -247,18 +255,17 @@ function Tabs({ tabs }) {
     </div>
   );
 }
-
 ```
 
 ---
 
 **7. Like Button**
 
-* **Prompt:** Build an interactive Like button with idle, hover, active, and loading/liked state management.
-* **Example:**
+- **Prompt:** Build an interactive Like button with idle, hover, active, and loading/liked state management.
+- **Example:**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function LikeButton() {
   const [liked, setLiked] = useState(false);
@@ -277,26 +284,25 @@ function LikeButton() {
       onClick={handleLike}
       disabled={isPending}
       style={{
-        color: liked ? '#e91e63' : '#666',
-        borderColor: liked ? '#e91e63' : '#ccc'
+        color: liked ? "#e91e63" : "#666",
+        borderColor: liked ? "#e91e63" : "#ccc",
       }}
     >
-      {isPending ? 'Processing...' : liked ? '❤️ Liked' : '🤍 Like'}
+      {isPending ? "Processing..." : liked ? "❤️ Liked" : "🤍 Like"}
     </button>
   );
 }
-
 ```
 
 ---
 
 **8. Stopwatch**
 
-* **Prompt:** Build a stopwatch widget tracking elapsed time with Start, Stop/Pause, and Reset controls.
-* **Example:**
+- **Prompt:** Build a stopwatch widget tracking elapsed time with Start, Stop/Pause, and Reset controls.
+- **Example:**
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function Stopwatch() {
   const [time, setTime] = useState(0);
@@ -315,25 +321,31 @@ function Stopwatch() {
       <h2>{(time / 1000).toFixed(2)}s</h2>
       <button onClick={() => setIsRunning(true)}>Start</button>
       <button onClick={() => setIsRunning(false)}>Stop</button>
-      <button onClick={() => { setIsRunning(false); setTime(0); }}>Reset</button>
+      <button
+        onClick={() => {
+          setIsRunning(false);
+          setTime(0);
+        }}
+      >
+        Reset
+      </button>
     </div>
   );
 }
-
 ```
 
 ---
 
 **9. Limit**
 
-* **Prompt:** Implement `limit(fn, n)` to restrict execution of a target callback to at most $N$ times, returning the result of the last successful invocation thereafter.
-* **Example:**
+- **Prompt:** Implement `limit(fn, n)` to restrict execution of a target callback to at most $N$ times, returning the result of the last successful invocation thereafter.
+- **Example:**
 
 ```javascript
 function limit(fn, n) {
   let count = 0;
   let lastResult;
-  
+
   return function (...args) {
     if (count < n) {
       count += 1;
@@ -348,21 +360,20 @@ function limit(fn, n) {
 // limitedLog(2); // 4
 // limitedLog(3); // 6
 // limitedLog(4); // 6 (retains last result)
-
 ```
 
 ---
 
 **10. Once**
 
-* **Prompt:** Implement `once(fn)` ensuring that a callback executes only on the initial call and returns that cached return value on all subsequent calls.
-* **Example:**
+- **Prompt:** Implement `once(fn)` ensuring that a callback executes only on the initial call and returns that cached return value on all subsequent calls.
+- **Example:**
 
 ```javascript
 function once(fn) {
   let called = false;
   let result;
-  
+
   return function (...args) {
     if (!called) {
       called = true;
@@ -376,27 +387,26 @@ function once(fn) {
 // const init = once(() => console.log('Init DB'));
 // init(); // 'Init DB'
 // init(); // No output
-
 ```
 
 ---
 
 **11. Traffic Light**
 
-* **Prompt:** Build a traffic light component cycling continuously between green, yellow, and red using timed intervals.
-* **Example:**
+- **Prompt:** Build a traffic light component cycling continuously between green, yellow, and red using timed intervals.
+- **Example:**
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 const LIGHT_CONFIG = {
-  red: { next: 'green', duration: 4000 },
-  yellow: { next: 'red', duration: 1000 },
-  green: { next: 'yellow', duration: 3000 }
+  red: { next: "green", duration: 4000 },
+  yellow: { next: "red", duration: 1000 },
+  green: { next: "yellow", duration: 3000 },
 };
 
 function TrafficLight() {
-  const [currentLight, setCurrentLight] = useState('green');
+  const [currentLight, setCurrentLight] = useState("green");
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -407,31 +417,39 @@ function TrafficLight() {
   }, [currentLight]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', width: '40px', gap: '8px', background: '#333', padding: '8px' }}>
-      {['red', 'yellow', 'green'].map((color) => (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        width: "40px",
+        gap: "8px",
+        background: "#333",
+        padding: "8px",
+      }}
+    >
+      {["red", "yellow", "green"].map((color) => (
         <div
           key={color}
           style={{
-            width: '40px',
-            height: '40px',
-            borderRadius: '50%',
+            width: "40px",
+            height: "40px",
+            borderRadius: "50%",
             backgroundColor: color,
-            opacity: currentLight === color ? 1 : 0.2
+            opacity: currentLight === color ? 1 : 0.2,
           }}
         />
       ))}
     </div>
   );
 }
-
 ```
 
 ---
 
 **12. Debounce II**
 
-* **Prompt:** Implement a debounce utility with `.cancel()` and `.flush()` methods to abort pending executions or invoke them immediately.
-* **Example:**
+- **Prompt:** Implement a debounce utility with `.cancel()` and `.flush()` methods to abort pending executions or invoke them immediately.
+- **Example:**
 
 ```javascript
 function debounce(fn, delay) {
@@ -464,15 +482,14 @@ function debounce(fn, delay) {
 
   return debounced;
 }
-
 ```
 
 ---
 
 **13. Curry / Curry II / Curry III**
 
-* **Prompt:** Implement variadic and recursive currying functions that accumulate parameters across calls until evaluated.
-* **Example:**
+- **Prompt:** Implement variadic and recursive currying functions that accumulate parameters across calls until evaluated.
+- **Example:**
 
 ```javascript
 function curry(fn) {
@@ -491,15 +508,14 @@ function curry(fn) {
 // const curriedSum = curry(sum3);
 // curriedSum(1)(2)(3); // 6
 // curriedSum(1, 2)(3); // 6
-
 ```
 
 ---
 
 **14. Queue**
 
-* **Prompt:** Implement a standard Queue data structure with `enqueue`, `dequeue`, `peek`, `isEmpty`, and `size` methods.
-* **Example:**
+- **Prompt:** Implement a standard Queue data structure with `enqueue`, `dequeue`, `peek`, `isEmpty`, and `size` methods.
+- **Example:**
 
 ```javascript
 class Queue {
@@ -532,18 +548,17 @@ class Queue {
     return this.tail - this.head;
   }
 }
-
 ```
 
 ---
 
 **15. Analog Clock**
 
-* **Prompt:** Build an analog clock UI with rotating hour, minute, and second hands synced to the current system time.
-* **Example:**
+- **Prompt:** Build an analog clock UI with rotating hour, minute, and second hands synced to the current system time.
+- **Example:**
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function AnalogClock() {
   const [time, setTime] = useState(new Date());
@@ -558,22 +573,62 @@ function AnalogClock() {
   const hrDeg = (time.getHours() % 12) * 30 + time.getMinutes() * 0.5;
 
   return (
-    <div style={{ width: 150, height: 150, borderRadius: '50%', border: '2px solid #000', position: 'relative' }}>
-      <div style={{ position: 'absolute', top: '50%', left: '50%', width: '40%', height: '2px', background: '#000', transformOrigin: '0% 50%', transform: `rotate(${hrDeg - 90}deg)` }} />
-      <div style={{ position: 'absolute', top: '50%', left: '50%', width: '48%', height: '2px', background: '#666', transformOrigin: '0% 50%', transform: `rotate(${minDeg - 90}deg)` }} />
-      <div style={{ position: 'absolute', top: '50%', left: '50%', width: '48%', height: '1px', background: '#e91e63', transformOrigin: '0% 50%', transform: `rotate(${secDeg - 90}deg)` }} />
+    <div
+      style={{
+        width: 150,
+        height: 150,
+        borderRadius: "50%",
+        border: "2px solid #000",
+        position: "relative",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          top: "50%",
+          left: "50%",
+          width: "40%",
+          height: "2px",
+          background: "#000",
+          transformOrigin: "0% 50%",
+          transform: `rotate(${hrDeg - 90}deg)`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: "50%",
+          left: "50%",
+          width: "48%",
+          height: "2px",
+          background: "#666",
+          transformOrigin: "0% 50%",
+          transform: `rotate(${minDeg - 90}deg)`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: "50%",
+          left: "50%",
+          width: "48%",
+          height: "1px",
+          background: "#e91e63",
+          transformOrigin: "0% 50%",
+          transform: `rotate(${secDeg - 90}deg)`,
+        }}
+      />
     </div>
   );
 }
-
 ```
 
 ---
 
 **16. Stack**
 
-* **Prompt:** Implement a Stack data structure with `push`, `pop`, `peek`, `isEmpty`, and `size` operations.
-* **Example:**
+- **Prompt:** Implement a Stack data structure with `push`, `pop`, `peek`, `isEmpty`, and `size` operations.
+- **Example:**
 
 ```javascript
 class Stack {
@@ -601,15 +656,14 @@ class Stack {
     return this.items.length;
   }
 }
-
 ```
 
 ---
 
 **17. Event Emitter / Event Emitter II**
 
-* **Prompt:** Implement an EventEmitter class supporting `on(eventName, listener)`, `emit(eventName, ...args)`, and an `unsubscribe()` method returned by subscription.
-* **Example:**
+- **Prompt:** Implement an EventEmitter class supporting `on(eventName, listener)`, `emit(eventName, ...args)`, and an `unsubscribe()` method returned by subscription.
+- **Example:**
 
 ```javascript
 class EventEmitter {
@@ -625,7 +679,7 @@ class EventEmitter {
     listeners.add(callback);
 
     return {
-      unsubscribe: () => listeners.delete(callback)
+      unsubscribe: () => listeners.delete(callback),
     };
   }
 
@@ -638,27 +692,35 @@ class EventEmitter {
     return results;
   }
 }
-
 ```
 
 ---
 
 **18. Deep Equal**
 
-* **Prompt:** Implement a function `deepEqual(a, b)` that deeply compares primitives, arrays, nested objects, and distinct reference types for equality.
-* **Example:**
+- **Prompt:** Implement a function `deepEqual(a, b)` that deeply compares primitives, arrays, nested objects, and distinct reference types for equality.
+- **Example:**
 
 ```javascript
 function deepEqual(a, b) {
   if (Object.is(a, b)) return true;
-  if (typeof a !== 'object' || a === null || typeof b !== 'object' || b === null) return false;
+  if (
+    typeof a !== "object" ||
+    a === null ||
+    typeof b !== "object" ||
+    b === null
+  )
+    return false;
 
   const keysA = Object.keys(a);
   const keysB = Object.keys(b);
   if (keysA.length !== keysB.length) return false;
 
   for (const key of keysA) {
-    if (!Object.prototype.hasOwnProperty.call(b, key) || !deepEqual(a[key], b[key])) {
+    if (
+      !Object.prototype.hasOwnProperty.call(b, key) ||
+      !deepEqual(a[key], b[key])
+    ) {
       return false;
     }
   }
@@ -668,31 +730,34 @@ function deepEqual(a, b) {
 
 // Usage:
 // deepEqual({ x: [1, 2] }, { x: [1, 2] }); // true
-
 ```
 
 ---
 
 **19. Contact Form & Signup Form**
 
-* **Prompt:** Build an interactive form capturing inputs with local field validation and mock asynchronous API dispatch.
-* **Example:**
+- **Prompt:** Build an interactive form capturing inputs with local field validation and mock asynchronous API dispatch.
+- **Example:**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function ContactForm() {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('');
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [status, setStatus] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email) {
-      setStatus('Please fill required fields.');
+      setStatus("Please fill required fields.");
       return;
     }
-    setStatus('Sending...');
-    setTimeout(() => setStatus('Message sent successfully!'), 600);
+    setStatus("Sending...");
+    setTimeout(() => setStatus("Message sent successfully!"), 600);
   };
 
   return (
@@ -719,52 +784,86 @@ function ContactForm() {
     </form>
   );
 }
-
 ```
 
 ---
 
 **20. Holy Grail Layout**
 
-* **Prompt:** Build the classic Holy Grail layout using CSS Grid or Flexbox featuring header, footer, and 3 fluid columns (left nav, center content, right sidebar).
-* **Example:**
+- **Prompt:** Build the classic Holy Grail layout using CSS Grid or Flexbox featuring header, footer, and 3 fluid columns (left nav, center content, right sidebar).
+- **Example:**
 
-```jsx
+```js
 function HolyGrail() {
   return (
-    <div style={{ display: 'grid', gridTemplateRows: 'auto 1fr auto', minHeight: '100vh' }}>
-      <header style={{ background: '#333', color: '#fff', padding: '1rem' }}>Header</header>
-      <div style={{ display: 'flex', flex: 1 }}>
-        <nav style={{ width: '200px', background: '#f4f4f4', padding: '1rem' }}>Nav</nav>
-        <main style={{ flex: 1, padding: '1rem' }}>Main Content</main>
-        <aside style={{ width: '200px', background: '#f4f4f4', padding: '1rem' }}>Sidebar</aside>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateRows: "auto 1fr auto",
+        minHeight: "100vh",
+      }}
+    >
+      <header style={{ background: "#333", color: "#fff", padding: "1rem" }}>
+        Header
+      </header>
+      <div style={{ display: "flex", flex: 1 }}>
+        <nav style={{ width: "200px", background: "#f4f4f4", padding: "1rem" }}>
+          Nav
+        </nav>
+        <main style={{ flex: 1, padding: "1rem" }}>Main Content</main>
+        <aside
+          style={{ width: "200px", background: "#f4f4f4", padding: "1rem" }}
+        >
+          Sidebar
+        </aside>
       </div>
-      <footer style={{ background: '#333', color: '#fff', padding: '1rem' }}>Footer</footer>
+      <footer style={{ background: "#333", color: "#fff", padding: "1rem" }}>
+        Footer
+      </footer>
     </div>
   );
 }
-
 ```
 
 ---
 
 **21. Tweet Component**
 
-* **Prompt:** Build a tweet card containing avatar, username, handle, timestamp, body text, and interactive action buttons (Reply, Retweet, Like).
-* **Example:**
+- **Prompt:** Build a tweet card containing avatar, username, handle, timestamp, body text, and interactive action buttons (Reply, Retweet, Like).
+- **Example:**
 
-```jsx
+```js
 function Tweet({ avatar, name, handle, date, content }) {
   return (
-    <article style={{ border: '1px solid #e1e8ed', borderRadius: '12px', padding: '12px', maxWidth: '400px' }}>
-      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-        <img src={avatar} alt={name} style={{ width: 40, height: 40, borderRadius: '50%' }} />
+    <article
+      style={{
+        border: "1px solid #e1e8ed",
+        borderRadius: "12px",
+        padding: "12px",
+        maxWidth: "400px",
+      }}
+    >
+      <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+        <img
+          src={avatar}
+          alt={name}
+          style={{ width: 40, height: 40, borderRadius: "50%" }}
+        />
         <div>
-          <strong>{name}</strong> <span style={{ color: '#657786' }}>@{handle} · {date}</span>
+          <strong>{name}</strong>{" "}
+          <span style={{ color: "#657786" }}>
+            @{handle} · {date}
+          </span>
         </div>
       </div>
-      <p style={{ margin: '8px 0' }}>{content}</p>
-      <div style={{ display: 'flex', justifyContent: 'space-between', color: '#657786' }}>
+      <p style={{ margin: "8px 0" }}>{content}</p>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          color: "#657786",
+        }}
+      >
         <button>💬</button>
         <button>🔁</button>
         <button>❤️</button>
@@ -772,15 +871,14 @@ function Tweet({ avatar, name, handle, date, content }) {
     </article>
   );
 }
-
 ```
 
 ---
 
 **22. Array.prototype.at**
 
-* **Prompt:** Implement polyfill `Array.prototype.at(index)` to support negative and zero-based array indexing.
-* **Example:**
+- **Prompt:** Implement polyfill `Array.prototype.at(index)` to support negative and zero-based array indexing.
+- **Example:**
 
 ```javascript
 Array.prototype.myAt = function (index) {
@@ -792,18 +890,17 @@ Array.prototype.myAt = function (index) {
 
 // Usage:
 // [10, 20, 30].myAt(-1); // 30
-
 ```
 
 ---
 
 **23. Star Rating**
 
-* **Prompt:** Build an interactive 5-star rating widget supporting click-to-select, hover highlights, and reset.
-* **Example:**
+- **Prompt:** Build an interactive 5-star rating widget supporting click-to-select, hover highlights, and reset.
+- **Example:**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function StarRating({ totalStars = 5 }) {
   const [rating, setRating] = useState(0);
@@ -820,11 +917,11 @@ function StarRating({ totalStars = 5 }) {
             onMouseEnter={() => setHover(starValue)}
             onMouseLeave={() => setHover(0)}
             style={{
-              cursor: 'pointer',
-              color: starValue <= (hover || rating) ? '#ffc107' : '#e4e5e9',
-              fontSize: '24px',
-              border: 'none',
-              background: 'transparent'
+              cursor: "pointer",
+              color: starValue <= (hover || rating) ? "#ffc107" : "#e4e5e9",
+              fontSize: "24px",
+              border: "none",
+              background: "transparent",
             }}
           >
             ★
@@ -834,59 +931,69 @@ function StarRating({ totalStars = 5 }) {
     </div>
   );
 }
-
 ```
 
 ---
 
 **24. Temperature Converter**
 
-* **Prompt:** Build a bi-directional temperature converter updating Celsius and Fahrenheit synchronously ($F = C \times \frac{9}{5} + 32$).
-* **Example:**
+- **Prompt:** Build a bi-directional temperature converter updating Celsius and Fahrenheit synchronously ($F = C \times \frac{9}{5} + 32$).
+- **Example:**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function TemperatureConverter() {
-  const [celsius, setCelsius] = useState('');
-  const [fahrenheit, setFahrenheit] = useState('');
+  const [celsius, setCelsius] = useState("");
+  const [fahrenheit, setFahrenheit] = useState("");
 
   const handleCChange = (val) => {
     setCelsius(val);
-    setFahrenheit(val === '' ? '' : String(((parseFloat(val) * 9) / 5 + 32).toFixed(2)));
+    setFahrenheit(
+      val === "" ? "" : String(((parseFloat(val) * 9) / 5 + 32).toFixed(2)),
+    );
   };
 
   const handleFChange = (val) => {
     setFahrenheit(val);
-    setCelsius(val === '' ? '' : String((((parseFloat(val) - 32) * 5) / 9).toFixed(2)));
+    setCelsius(
+      val === "" ? "" : String((((parseFloat(val) - 32) * 5) / 9).toFixed(2)),
+    );
   };
 
   return (
     <div>
       <label>
         Celsius:
-        <input type="number" value={celsius} onChange={(e) => handleCChange(e.target.value)} />
+        <input
+          type="number"
+          value={celsius}
+          onChange={(e) => handleCChange(e.target.value)}
+        />
       </label>
       <span> = </span>
       <label>
         Fahrenheit:
-        <input type="number" value={fahrenheit} onChange={(e) => handleFChange(e.target.value)} />
+        <input
+          type="number"
+          value={fahrenheit}
+          onChange={(e) => handleFChange(e.target.value)}
+        />
       </label>
     </div>
   );
 }
-
 ```
 
 ---
 
 **25. Digital Clock**
 
-* **Prompt:** Build a digital clock component that displays time formatted in `HH:MM:SS`.
-* **Example:**
+- **Prompt:** Build a digital clock component that displays time formatted in `HH:MM:SS`.
+- **Example:**
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function DigitalClock() {
   const [time, setTime] = useState(new Date());
@@ -896,34 +1003,37 @@ function DigitalClock() {
     return () => clearInterval(timer);
   }, []);
 
-  const format = (n) => String(n).padStart(2, '0');
+  const format = (n) => String(n).padStart(2, "0");
   const hours = format(time.getHours());
   const minutes = format(time.getMinutes());
   const seconds = format(time.getSeconds());
 
-  return <div style={{ fontSize: '2rem', fontFamily: 'monospace' }}>{`${hours}:${minutes}:${seconds}`}</div>;
+  return (
+    <div
+      style={{ fontSize: "2rem", fontFamily: "monospace" }}
+    >{`${hours}:${minutes}:${seconds}`}</div>
+  );
 }
-
 ```
 
 ---
 
 **26. Todo List**
 
-* **Prompt:** Build a todo list where items can be created, marked complete, and removed from state.
-* **Example:**
+- **Prompt:** Build a todo list where items can be created, marked complete, and removed from state.
+- **Example:**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function TodoList() {
   const [todos, setTodos] = useState([]);
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
 
   const addTodo = () => {
     if (!input.trim()) return;
     setTodos([...todos, { id: Date.now(), text: input }]);
-    setInput('');
+    setInput("");
   };
 
   const deleteTodo = (id) => {
@@ -944,23 +1054,22 @@ function TodoList() {
     </div>
   );
 }
-
 ```
 
 ---
 
 **27. Camel Case Keys**
 
-* **Prompt:** Implement a recursive helper `camelCaseKeys(obj)` converting snake_case or kebab-case keys into camelCase.
-* **Example:**
+- **Prompt:** Implement a recursive helper `camelCaseKeys(obj)` converting snake_case or kebab-case keys into camelCase.
+- **Example:**
 
 ```javascript
 function camelCaseKeys(obj) {
   if (Array.isArray(obj)) return obj.map(camelCaseKeys);
-  if (obj !== null && typeof obj === 'object') {
+  if (obj !== null && typeof obj === "object") {
     return Object.keys(obj).reduce((acc, key) => {
       const camelKey = key.replace(/([-_][a-z])/gi, ($1) =>
-        $1.toUpperCase().replace('-', '').replace('_', '')
+        $1.toUpperCase().replace("-", "").replace("_", ""),
       );
       acc[camelKey] = camelCaseKeys(obj[key]);
       return acc;
@@ -972,36 +1081,34 @@ function camelCaseKeys(obj) {
 // Usage:
 // camelCaseKeys({ first_name: 'John', contact_details: { phone_number: '123' } });
 // Output: { firstName: 'John', contactDetails: { phoneNumber: '123' } }
-
 ```
 
 ---
 
 **28. Text Search / Text Search II**
 
-* **Prompt:** Implement `textSearch(text, queries)` highlighting all matching query words within a text string by wrapping them with `<b>` tags.
-* **Example:**
+- **Prompt:** Implement `textSearch(text, queries)` highlighting all matching query words within a text string by wrapping them with `<b>` tags.
+- **Example:**
 
 ```javascript
 function textSearch(text, queries) {
   if (!text || !queries || queries.length === 0) return text;
   const words = Array.isArray(queries) ? queries : [queries];
-  const regex = new RegExp(`(${words.join('|')})`, 'gi');
-  return text.replace(regex, '<b>$1</b>');
+  const regex = new RegExp(`(${words.join("|")})`, "gi");
+  return text.replace(regex, "<b>$1</b>");
 }
 
 // Usage:
 // textSearch('The quick brown fox', ['quick', 'fox']);
 // Output: "The <b>quick</b> brown <b>fox</b>"
-
 ```
 
 ---
 
 **29. Array.prototype.filter**
 
-* **Prompt:** Implement a custom `myFilter(callback, thisArg)` on the Array prototype.
-* **Example:**
+- **Prompt:** Implement a custom `myFilter(callback, thisArg)` on the Array prototype.
+- **Example:**
 
 ```javascript
 Array.prototype.myFilter = function (callback, thisArg) {
@@ -1016,15 +1123,14 @@ Array.prototype.myFilter = function (callback, thisArg) {
 
 // Usage:
 // [1, 2, 3, 4].myFilter(x => x % 2 === 0); // [2, 4]
-
 ```
 
 ---
 
 **30. Function.prototype.bind**
 
-* **Prompt:** Implement a custom `myBind(thisArg, ...boundArgs)` polyfill on the Function prototype.
-* **Example:**
+- **Prompt:** Implement a custom `myBind(thisArg, ...boundArgs)` polyfill on the Function prototype.
+- **Example:**
 
 ```javascript
 Function.prototype.myBind = function (thisArg, ...boundArgs) {
@@ -1032,24 +1138,23 @@ Function.prototype.myBind = function (thisArg, ...boundArgs) {
   return function (...args) {
     return fn.apply(thisArg, [...boundArgs, ...args]);
   };
-}
+};
 
 // Usage:
 // function greet(greeting) { return `${greeting}, ${this.name}`; }
 // const bindGreet = greet.myBind({ name: 'Alex' }, 'Hello');
 // bindGreet(); // "Hello, Alex"
-
 ```
 
 ---
 
 **31. Counter (Warmup)**
 
-* **Prompt:** Build a simple counter component incrementing and decrementing numerical state on button clicks.
-* **Example:**
+- **Prompt:** Build a simple counter component incrementing and decrementing numerical state on button clicks.
+- **Example:**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function Counter() {
   const [count, setCount] = useState(0);
@@ -1062,15 +1167,14 @@ function Counter() {
     </div>
   );
 }
-
 ```
 
 ---
 
 **32. Promise.race**
 
-* **Prompt:** Implement `promiseRace(iterable)` that settles immediately with the value or reason of the first resolving or rejecting promise.
-* **Example:**
+- **Prompt:** Implement `promiseRace(iterable)` that settles immediately with the value or reason of the first resolving or rejecting promise.
+- **Example:**
 
 ```javascript
 function promiseRace(iterable) {
@@ -1084,47 +1188,47 @@ function promiseRace(iterable) {
 // Usage:
 // promiseRace([new Promise(res => setTimeout(() => res('fast'), 100)), new Promise(res => setTimeout(() => res('slow'), 500))]).then(console.log);
 // Output: 'fast'
-
 ```
 
 ---
 
 **33. Promise.any**
 
-* **Prompt:** Implement `promiseAny(iterable)` that resolves as soon as any promise fulfills, or rejects with an `AggregateError` if all reject.
-* **Example:**
+- **Prompt:** Implement `promiseAny(iterable)` that resolves as soon as any promise fulfills, or rejects with an `AggregateError` if all reject.
+- **Example:**
 
 ```javascript
 function promiseAny(iterable) {
   return new Promise((resolve, reject) => {
     const promises = Array.from(iterable);
     if (promises.length === 0) {
-      return reject(new AggregateError([], 'All promises were rejected'));
+      return reject(new AggregateError([], "All promises were rejected"));
     }
 
     const errors = [];
     let rejectedCount = 0;
 
     promises.forEach((p, idx) => {
-      Promise.resolve(p).then(resolve).catch((err) => {
-        errors[idx] = err;
-        rejectedCount += 1;
-        if (rejectedCount === promises.length) {
-          reject(new AggregateError(errors, 'All promises were rejected'));
-        }
-      });
+      Promise.resolve(p)
+        .then(resolve)
+        .catch((err) => {
+          errors[idx] = err;
+          rejectedCount += 1;
+          if (rejectedCount === promises.length) {
+            reject(new AggregateError(errors, "All promises were rejected"));
+          }
+        });
     });
   });
 }
-
 ```
 
 ---
 
 **34. Data Selection**
 
-* **Prompt:** Implement a query evaluation function `selectData(rows, criteria)` to filter an array of dataset objects matching various logical constraints.
-* **Example:**
+- **Prompt:** Implement a query evaluation function `selectData(rows, criteria)` to filter an array of dataset objects matching various logical constraints.
+- **Example:**
 
 ```javascript
 function selectData(rows, { minAge, role } = {}) {
@@ -1138,5 +1242,4 @@ function selectData(rows, { minAge, role } = {}) {
 // Usage:
 // const users = [{ age: 20, role: 'admin' }, { age: 30, role: 'user' }];
 // selectData(users, { minAge: 25 }); // [{ age: 30, role: 'user' }]
-
 ```

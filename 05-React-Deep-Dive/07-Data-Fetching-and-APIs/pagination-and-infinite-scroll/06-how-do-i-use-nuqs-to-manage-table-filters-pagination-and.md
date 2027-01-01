@@ -13,7 +13,7 @@ npm install nuqs
 
 If you are using a standard Single Page App (SPA) with **React Router**, wrap your router with `NuqsAdapter`:
 
-```tsx
+```js
 import React from 'react';
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v6'; // or /v7, /next/app, /remix
 
@@ -36,36 +36,39 @@ import {
   parseAsStringEnum,
   parseAsArrayOf,
   createSearchParamsCache,
-} from 'nuqs';
+} from "nuqs";
 
-export const USER_ROLES = ['admin', 'manager', 'editor', 'viewer'] as const;
+export const USER_ROLES = ["admin", "manager", "editor", "viewer"] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
-export const SORT_FIELDS = ['name', 'createdAt', 'role'] as const;
+export const SORT_FIELDS = ["name", "createdAt", "role"] as const;
 export type SortField = (typeof SORT_FIELDS)[number];
 
 export const tableSearchParams = {
   // Search query (cleared if empty string)
-  q: parseAsString.withDefault('').withOptions({
+  q: parseAsString.withDefault("").withOptions({
     throttleMs: 400, // Throttles URL updates during typing
-    shallow: true,   // Avoids full page/loader refreshes
+    shallow: true, // Avoids full page/loader refreshes
   }),
 
   // Multi-select status/role filter (e.g. ?roles=admin,manager)
-  roles: parseAsArrayOf(parseAsStringEnum<UserRole>(Object.values(USER_ROLES))).withDefault([]),
+  roles: parseAsArrayOf(
+    parseAsStringEnum<UserRole>(Object.values(USER_ROLES)),
+  ).withDefault([]),
 
   // Pagination (1-indexed)
   page: parseAsInteger.withDefault(1),
   pageSize: parseAsInteger.withDefault(10),
 
   // Sorting
-  sortBy: parseAsStringEnum<SortField>(Object.values(SORT_FIELDS)).withDefault('createdAt'),
-  sortOrder: parseAsStringEnum(['asc', 'desc'] as const).withDefault('desc'),
+  sortBy: parseAsStringEnum<SortField>(Object.values(SORT_FIELDS)).withDefault(
+    "createdAt",
+  ),
+  sortOrder: parseAsStringEnum(["asc", "desc"] as const).withDefault("desc"),
 };
 
 // Optional: For server-side rendering / route loaders
 export const searchParamsCache = createSearchParamsCache(tableSearchParams);
-
 ```
 
 ---
@@ -74,7 +77,7 @@ export const searchParamsCache = createSearchParamsCache(tableSearchParams);
 
 `useQueryStates` binds your table inputs to the URL search params simultaneously.
 
-```tsx
+```js
 import React from 'react';
 import { useQueryStates } from 'nuqs';
 import { tableSearchParams, USER_ROLES, UserRole, SORT_FIELDS, SortField } from './tableParams';
@@ -287,27 +290,27 @@ export function UsersDataTable({ data, totalCount }: UsersDataTableProps) {
 
 Feed `params` directly into your query key to achieve automatic refetching, query cancellation, and caching per filter combination:
 
-```tsx
-import React from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useQueryStates } from 'nuqs';
-import { tableSearchParams } from './tableParams';
-import { UsersDataTable } from './UsersDataTable';
+```js
+import React from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useQueryStates } from "nuqs";
+import { tableSearchParams } from "./tableParams";
+import { UsersDataTable } from "./UsersDataTable";
 
 export function UsersPage() {
   const [params] = useQueryStates(tableSearchParams);
 
   // TanStack Query refetches automatically whenever any URL parameter changes
   const { data, isLoading } = useQuery({
-    queryKey: ['users', params],
+    queryKey: ["users", params],
     queryFn: async () => {
       const query = new URLSearchParams();
-      if (params.q) query.set('q', params.q);
-      if (params.roles.length) query.set('roles', params.roles.join(','));
-      query.set('page', String(params.page));
-      query.set('pageSize', String(params.pageSize));
-      query.set('sortBy', params.sortBy);
-      query.set('sortOrder', params.sortOrder);
+      if (params.q) query.set("q", params.q);
+      if (params.roles.length) query.set("roles", params.roles.join(","));
+      query.set("page", String(params.page));
+      query.set("pageSize", String(params.pageSize));
+      query.set("sortBy", params.sortBy);
+      query.set("sortOrder", params.sortOrder);
 
       const res = await fetch(`/api/users?${query.toString()}`);
       return res.json();
@@ -316,15 +319,16 @@ export function UsersPage() {
 
   if (isLoading) return <div>Loading users...</div>;
 
-  return <UsersDataTable data={data?.items ?? []} totalCount={data?.total ?? 0} />;
+  return (
+    <UsersDataTable data={data?.items ?? []} totalCount={data?.total ?? 0} />
+  );
 }
-
 ```
 
 ---
 
 ### Key Advantages of this Setup
 
-* **Clean URL Formatting:** Setting a value to `null` or its configured `withDefault()` value removes the key from the query string (e.g. `?page=1` is stripped, leaving clean URLs like `/users`).
-* **Built-in Throttling:** `throttleMs: 400` avoids flooding browser history entries on fast keystrokes while keeping user typing responsive.
-* **Shallow Routing:** `shallow: true` avoids remounting route layouts or triggering top-level data loaders.
+- **Clean URL Formatting:** Setting a value to `null` or its configured `withDefault()` value removes the key from the query string (e.g. `?page=1` is stripped, leaving clean URLs like `/users`).
+- **Built-in Throttling:** `throttleMs: 400` avoids flooding browser history entries on fast keystrokes while keeping user typing responsive.
+- **Shallow Routing:** `shallow: true` avoids remounting route layouts or triggering top-level data loaders.

@@ -17,7 +17,7 @@ npm install class-variance-authority clsx tailwind-merge
 
 **`src/components/Button.jsx`**
 
-```jsx
+```js
 import { cva } from "class-variance-authority";
 import { twMerge } from "tailwind-merge";
 import { clsx } from "clsx";
@@ -32,10 +32,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:ring-indigo-500",
-        secondary: "bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100",
-        outline: "border border-slate-300 bg-transparent hover:bg-slate-100 dark:border-slate-700",
-        destructive: "bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500",
+        primary:
+          "bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:ring-indigo-500",
+        secondary:
+          "bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100",
+        outline:
+          "border border-slate-300 bg-transparent hover:bg-slate-100 dark:border-slate-700",
+        destructive:
+          "bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500",
       },
       size: {
         sm: "h-8 px-3 text-xs rounded-md",
@@ -47,7 +51,7 @@ const buttonVariants = cva(
       variant: "primary",
       size: "md",
     },
-  }
+  },
 );
 
 export function Button({ className, variant, size, children, ...props }) {
@@ -60,12 +64,11 @@ export function Button({ className, variant, size, children, ...props }) {
     </button>
   );
 }
-
 ```
 
 **Usage:**
 
-```jsx
+```js
 <Button variant="primary" size="md">Save Changes</Button>
 <Button variant="outline" size="sm" className="w-full">Cancel</Button>
 
@@ -79,12 +82,15 @@ For composite UI elements (like form fields with labels, error states, and helpe
 
 **`src/components/InputField.jsx`**
 
-```jsx
+```js
 export function InputField({ label, error, id, ...props }) {
   return (
     <div className="flex flex-col gap-1.5 w-full">
       {label && (
-        <label htmlFor={id} className="text-sm font-medium text-slate-700 dark:text-slate-300">
+        <label
+          htmlFor={id}
+          className="text-sm font-medium text-slate-700 dark:text-slate-300"
+        >
           {label}
         </label>
       )}
@@ -94,7 +100,7 @@ export function InputField({ label, error, id, ...props }) {
           "w-full rounded-lg border px-3.5 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all",
           error
             ? "border-red-500 focus:ring-red-400/30 focus:border-red-500"
-            : "border-slate-300 dark:border-slate-700 focus:ring-indigo-500/30 focus:border-indigo-500"
+            : "border-slate-300 dark:border-slate-700 focus:ring-indigo-500/30 focus:border-indigo-500",
         )}
         {...props}
       />
@@ -102,7 +108,6 @@ export function InputField({ label, error, id, ...props }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -125,14 +130,12 @@ If you are not using a JS component framework (e.g., standard HTML templates or 
   transition-property: color, background-color, border-color;
   transition-duration: 150ms;
 }
-
 ```
 
 ```html
 <button class="btn-base bg-indigo-600 text-white hover:bg-indigo-700">
   Submit
 </button>
-
 ```
 
 ---

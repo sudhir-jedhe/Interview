@@ -10,7 +10,7 @@ Below is a production-grade, accessible Accordion component that supports both *
 
 ### Step 1: Define Context & Types (`AccordionContext.tsx`)
 
-```tsx
+```js
 import React, { createContext, useContext } from 'react';
 
 // 1. Context State Interface
@@ -43,7 +43,7 @@ export { AccordionContext };
 
 The parent component holds the state (which item IDs are currently open) and exposes the `AccordionContext.Provider`.
 
-```tsx
+```js
 import React, { useState, useCallback } from 'react';
 import { AccordionContext } from './AccordionContext';
 
@@ -97,7 +97,7 @@ export function Accordion({
 
 Each sub-component consumes shared context via `useAccordionContext()`.
 
-```tsx
+```js
 import React, { createContext, useContext } from 'react';
 import { useAccordionContext } from './AccordionContext';
 
@@ -201,12 +201,11 @@ export function AccordionContent({ children }: AccordionContentProps) {
 
 Assign the sub-components static properties on `Accordion` for clean, dot-notation imports.
 
-```tsx
+```js
 // Attach sub-components
 Accordion.Item = AccordionItem;
 Accordion.Header = AccordionHeader;
 Accordion.Content = AccordionContent;
-
 ```
 
 ---
@@ -215,44 +214,44 @@ Accordion.Content = AccordionContent;
 
 Consumers can arrange and style the accordion sub-components without worrying about wiring state or event handlers.
 
-```tsx
-import React from 'react';
-import { Accordion } from './Accordion';
+```js
+import React from "react";
+import { Accordion } from "./Accordion";
 
 export function FAQSection() {
   return (
-    <div style={{ maxWidth: '600px', margin: '40px auto' }}>
+    <div style={{ maxWidth: "600px", margin: "40px auto" }}>
       <h2>Frequently Asked Questions</h2>
 
       <Accordion defaultValue="item-1">
         <Accordion.Item value="item-1">
           <Accordion.Header>What is React Context API?</Accordion.Header>
           <Accordion.Content>
-            React Context API allows you to share state globally or across a component tree
-            without passing props manually down every level.
+            React Context API allows you to share state globally or across a
+            component tree without passing props manually down every level.
           </Accordion.Content>
         </Accordion.Item>
 
         <Accordion.Item value="item-2">
           <Accordion.Header>Why use Compound Components?</Accordion.Header>
           <Accordion.Content>
-            Compound Components give component consumers complete control over UI layout and structure
-            while delegating state management internally.
+            Compound Components give component consumers complete control over
+            UI layout and structure while delegating state management
+            internally.
           </Accordion.Content>
         </Accordion.Item>
 
         <Accordion.Item value="item-3">
           <Accordion.Header>Is TypeScript required?</Accordion.Header>
           <Accordion.Content>
-            TypeScript provides strict compile-time checks for context providers and sub-component prop structures,
-            preventing runtime errors.
+            TypeScript provides strict compile-time checks for context providers
+            and sub-component prop structures, preventing runtime errors.
           </Accordion.Content>
         </Accordion.Item>
       </Accordion>
     </div>
   );
 }
-
 ```
 
 ---

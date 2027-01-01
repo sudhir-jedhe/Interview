@@ -22,7 +22,12 @@ Create **`db.json`** in the root directory. Each top-level key becomes a REST re
     { "id": "2", "name": "Diya Nair", "role": "editor", "active": true }
   ],
   "posts": [
-    { "id": "101", "title": "Getting Started with json-server", "views": 120, "userId": "1" },
+    {
+      "id": "101",
+      "title": "Getting Started with json-server",
+      "views": 120,
+      "userId": "1"
+    },
     { "id": "102", "title": "Mocking REST APIs", "views": 85, "userId": "2" }
   ],
   "settings": {
@@ -30,7 +35,6 @@ Create **`db.json`** in the root directory. Each top-level key becomes a REST re
     "version": "1.0.0"
   }
 }
-
 ```
 
 Start the server (default port is `3000`):
@@ -40,7 +44,7 @@ npx json-server db.json
 
 ```
 
-*(Tip: Add `"api": "json-server db.json --port 4000"` to `package.json` under `"scripts"` to customize the port.)*
+_(Tip: Add `"api": "json-server db.json --port 4000"` to `package.json` under `"scripts"` to customize the port.)_
 
 ---
 
@@ -64,29 +68,29 @@ npx json-server db.json
 
 `json-server` (v1+) supports rich query parameters out of the box:
 
-* **Filter by exact field:** `GET /posts?userId=1` or nested fields `GET /users?address.city=Mumbai`
-* **Comparison operators (`_gt`, `_gte`, `_lt`, `_lte`, `_ne`):**
+- **Filter by exact field:** `GET /posts?userId=1` or nested fields `GET /users?address.city=Mumbai`
+- **Comparison operators (`_gt`, `_gte`, `_lt`, `_lte`, `_ne`):**
 
 ```http
 GET /posts?views_gte=100
 
 ```
 
-* **Pagination (`_page` and `_per_page`):**
+- **Pagination (`_page` and `_per_page`):**
 
 ```http
 GET /posts?_page=1&_per_page=5
 
 ```
 
-* **Sorting (`_sort` — prefix with `-` for descending):**
+- **Sorting (`_sort` — prefix with `-` for descending):**
 
 ```http
 GET /posts?_sort=-views,title
 
 ```
 
-* **Relationships (`_embed`):** Include child records using foreign keys (`<parentSingular>Id`, e.g., `userId`):
+- **Relationships (`_embed`):** Include child records using foreign keys (`<parentSingular>Id`, e.g., `userId`):
 
 ```http
 GET /users/1?_embed=posts
@@ -97,9 +101,9 @@ GET /users/1?_embed=posts
 
 ### 4. Practical Tips for Frontend Development
 
-* **Simulate Network Latency:** Use browser DevTools throttling or wrap `fetch` calls with a small delay helper when testing loading spinners and skeletons.
-* **Resetting Data Easily:** Keep a `db.seed.json` copy alongside `db.json` so you can restore clean test data anytime during automated tests or demos.
-* **String IDs Recommended:** In `json-server` v1+, storing `"id": "1"` as strings avoids type-mismatch issues when querying `/posts/1` via URL parameters.
+- **Simulate Network Latency:** Use browser DevTools throttling or wrap `fetch` calls with a small delay helper when testing loading spinners and skeletons.
+- **Resetting Data Easily:** Keep a `db.seed.json` copy alongside `db.json` so you can restore clean test data anytime during automated tests or demos.
+- **String IDs Recommended:** In `json-server` v1+, storing `"id": "1"` as strings avoids type-mismatch issues when querying `/posts/1` via URL parameters.
 
   Here is a complete guide covering all three areas: extending `json-server` with custom routes and auth middleware, comparing `json-server` with Mock Service Worker (MSW), and connecting a React app with clean `fetch` and error handling.
 
@@ -109,7 +113,7 @@ GET /users/1?_embed=posts
 
 When you need custom URL paths (such as `/api/v1/*`), simulated network latency, or bearer-token authentication checks, configure `json-server` programmatically or via a `routes.json` file.
 
-*(Note: In `json-server` v1+, the CLI moved away from `--middlewares` and `--routes` flags in favor of programmatic usage or Express/Polka wrappers. If using `json-server@0.17.4` or custom Express/Node wrappers, the pattern below gives you full control.)*
+_(Note: In `json-server` v1+, the CLI moved away from `--middlewares` and `--routes` flags in favor of programmatic usage or Express/Polka wrappers. If using `json-server@0.17.4` or custom Express/Node wrappers, the pattern below gives you full control.)_
 
 ### A. Custom Route Rewrites (`routes.json`)
 
@@ -121,7 +125,6 @@ Create a `routes.json` file to map clean API prefixes or custom endpoints to you
   "/posts/:id/comments": "/comments?postId=:id",
   "/articles?tag=:tag": "/posts?category=:tag"
 }
-
 ```
 
 ### B. Programmatic Server with Auth Middleware & Artificial Delay (`server.js`)
@@ -151,7 +154,7 @@ server.use((req, res, next) => {
   if (isMutation && authHeader !== "Bearer demo-secret-token") {
     return res.status(401).json({
       error: "Unauthorized",
-      message: "Missing or invalid Bearer token."
+      message: "Missing or invalid Bearer token.",
     });
   }
 
@@ -175,15 +178,14 @@ server.post("/api/v1/login", (req, res) => {
 // 5. Apply custom route rewrites & mount router
 server.use(
   jsonServer.rewriter({
-    "/api/v1/*": "/$1"
-  })
+    "/api/v1/*": "/$1",
+  }),
 );
 server.use(router);
 
 server.listen(4000, () => {
   console.log("Demo API running at http://localhost:4000/api/v1");
 });
-
 ```
 
 Run it with `node server.js`.
@@ -205,8 +207,8 @@ Both tools let you build against realistic HTTP endpoints before a backend exist
 
 **When to choose which:**
 
-* **Choose `json-server**` when you want instant persistent CRUD prototyping without writing handler boilerplate, or when multiple local clients (web + mobile emulator) need to share the same mock backend.
-* **Choose MSW** when you want your mocks version-controlled alongside frontend code, zero extra terminal processes, and seamless reuse in unit/integration tests.
+- **Choose `json-server**` when you want instant persistent CRUD prototyping without writing handler boilerplate, or when multiple local clients (web + mobile emulator) need to share the same mock backend.
+- **Choose MSW** when you want your mocks version-controlled alongside frontend code, zero extra terminal processes, and seamless reuse in unit/integration tests.
 
 ---
 
@@ -214,7 +216,7 @@ Both tools let you build against realistic HTTP endpoints before a backend exist
 
 Remember that `fetch()` **does not reject on HTTP error statuses** (`401`, `404`, `500`)—it only rejects on network failures. Always check `response.ok` and support `AbortController` to cancel stale requests when components unmount.
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 const API_BASE = "http://localhost:4000/api/v1";
@@ -227,15 +229,18 @@ async function apiClient(endpoint, options = {}) {
     headers: {
       "Content-Type": "application/json",
       Authorization: AUTH_TOKEN,
-      ...(options.headers ?? {})
-    }
+      ...(options.headers ?? {}),
+    },
   });
 
   // Parse body safely (204 No Content has an empty body)
-  const data = response.status !== 204 ? await response.json().catch(() => null) : null;
+  const data =
+    response.status !== 204 ? await response.json().catch(() => null) : null;
 
   if (!response.ok) {
-    throw new Error(data?.message ?? `Request failed with status ${response.status}`);
+    throw new Error(
+      data?.message ?? `Request failed with status ${response.status}`,
+    );
   }
 
   return data;
@@ -282,7 +287,7 @@ export default function PostsManager() {
       setError(null);
       const created = await apiClient("/posts", {
         method: "POST",
-        body: JSON.stringify({ title: trimmed, views: 0 })
+        body: JSON.stringify({ title: trimmed, views: 0 }),
       });
       setPosts((prev) => [...prev, created]);
       setTitle("");
@@ -310,7 +315,11 @@ export default function PostsManager() {
     <div>
       <h2>Demo API Posts</h2>
 
-      {error && <p role="alert" style={{ color: "crimson" }}>Error: {error}</p>}
+      {error && (
+        <p role="alert" style={{ color: "crimson" }}>
+          Error: {error}
+        </p>
+      )}
 
       <form onSubmit={handleAddPost}>
         <input
@@ -335,7 +344,6 @@ export default function PostsManager() {
     </div>
   );
 }
-
 ```
 
 Here is a complete, end-to-end setup covering all three enhancements: seeding `json-server` with realistic relational data using Faker.js, extracting a reusable `useApi` hook with `AbortController` and retry support, and wiring up optimistic UI updates with automatic rollback.
@@ -361,13 +369,17 @@ import { faker } from "@faker-js/faker";
 // Lock seed for reproducible datasets (remove for random data every run)
 faker.seed(42);
 
-function generateDatabase({ userCount = 5, postsPerUser = 3, commentsPerPost = 2 } = {}) {
+function generateDatabase({
+  userCount = 5,
+  postsPerUser = 3,
+  commentsPerPost = 2,
+} = {}) {
   const users = Array.from({ length: userCount }, (_, i) => ({
     id: String(i + 1),
     name: faker.person.fullName(),
     email: faker.internet.email().toLowerCase(),
     avatar: faker.image.avatar(),
-    role: i === 0 ? "admin" : faker.helpers.arrayElement(["editor", "viewer"])
+    role: i === 0 ? "admin" : faker.helpers.arrayElement(["editor", "viewer"]),
   }));
 
   const posts = [];
@@ -385,7 +397,7 @@ function generateDatabase({ userCount = 5, postsPerUser = 3, commentsPerPost = 2
         body: faker.lorem.paragraphs(2),
         views: faker.number.int({ min: 10, max: 5000 }),
         published: faker.datatype.boolean(0.8),
-        createdAt: faker.date.recent({ days: 30 }).toISOString()
+        createdAt: faker.date.recent({ days: 30 }).toISOString(),
       });
 
       for (let c = 0; c < commentsPerPost; c++) {
@@ -395,7 +407,7 @@ function generateDatabase({ userCount = 5, postsPerUser = 3, commentsPerPost = 2
           postId,
           userId: commenter.id,
           text: faker.lorem.sentence(),
-          createdAt: faker.date.recent({ days: 7 }).toISOString()
+          createdAt: faker.date.recent({ days: 7 }).toISOString(),
         });
       }
     }
@@ -407,9 +419,8 @@ function generateDatabase({ userCount = 5, postsPerUser = 3, commentsPerPost = 2
 const db = generateDatabase();
 writeFileSync("db.json", JSON.stringify(db, null, 2));
 console.log(
-  `Seeded db.json: ${db.users.length} users, ${db.posts.length} posts, ${db.comments.length} comments.`
+  `Seeded db.json: ${db.users.length} users, ${db.posts.length} posts, ${db.comments.length} comments.`,
 );
-
 ```
 
 Add convenient scripts to **`package.json`** so you can reset and launch in one command:
@@ -422,7 +433,6 @@ Add convenient scripts to **`package.json`** so you can reset and launch in one 
     "api:fresh": "npm run seed && npm run api"
   }
 }
-
 ```
 
 ---
@@ -445,8 +455,8 @@ export async function apiRequest(endpoint, options = {}) {
     headers: {
       "Content-Type": "application/json",
       Authorization: AUTH_TOKEN,
-      ...(options.headers ?? {})
-    }
+      ...(options.headers ?? {}),
+    },
   });
 
   const payload =
@@ -454,7 +464,7 @@ export async function apiRequest(endpoint, options = {}) {
 
   if (!response.ok) {
     throw new Error(
-      payload?.message ?? `HTTP ${response.status}: ${response.statusText}`
+      payload?.message ?? `HTTP ${response.status}: ${response.statusText}`,
     );
   }
 
@@ -503,10 +513,9 @@ export function useFetch(endpoint, { immediate = true } = {}) {
     setData, // Exposed so parent components can perform optimistic updates
     loading,
     error,
-    refetch: execute
+    refetch: execute,
   };
 }
-
 ```
 
 ---
@@ -515,7 +524,7 @@ export function useFetch(endpoint, { immediate = true } = {}) {
 
 With **optimistic updates**, the UI reflects creates, toggles, and deletes **immediately** before the server responds. If `apiRequest` throws an error (e.g., `401 Unauthorized` or `500 Server Error`), the `catch` block restores the previous snapshot and surfaces an error banner.
 
-```jsx
+```js
 // components/OptimisticPostsBoard.jsx
 import { useState } from "react";
 import { useFetch, apiRequest } from "../hooks/useFetch";
@@ -526,7 +535,7 @@ export default function OptimisticPostsBoard() {
     setData: setPosts,
     loading,
     error: fetchError,
-    refetch
+    refetch,
   } = useFetch("/posts?_sort=-createdAt");
 
   const [title, setTitle] = useState("");
@@ -549,7 +558,7 @@ export default function OptimisticPostsBoard() {
       views: 0,
       published: true,
       createdAt: new Date().toISOString(),
-      _isOptimistic: true
+      _isOptimistic: true,
     };
 
     // Update UI immediately
@@ -561,12 +570,12 @@ export default function OptimisticPostsBoard() {
       const { _isOptimistic, id, ...payload } = optimisticPost;
       const savedPost = await apiRequest("/posts", {
         method: "POST",
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
       });
 
       // Swap temporary item with real persisted record from json-server
       setPosts((current) =>
-        (current ?? []).map((item) => (item.id === tempId ? savedPost : item))
+        (current ?? []).map((item) => (item.id === tempId ? savedPost : item)),
       );
     } catch (err) {
       // Rollback to snapshot on failure
@@ -583,15 +592,15 @@ export default function OptimisticPostsBoard() {
 
     setPosts(
       previousPosts.map((item) =>
-        item.id === post.id ? { ...item, published: nextPublished } : item
-      )
+        item.id === post.id ? { ...item, published: nextPublished } : item,
+      ),
     );
     setMutationError(null);
 
     try {
       await apiRequest(`/posts/${post.id}`, {
         method: "PATCH",
-        body: JSON.stringify({ published: nextPublished })
+        body: JSON.stringify({ published: nextPublished }),
       });
     } catch (err) {
       // Rollback toggle on failure
@@ -624,7 +633,15 @@ export default function OptimisticPostsBoard() {
       <h2>Posts Feed (Optimistic UI)</h2>
 
       {(fetchError || mutationError) && (
-        <div role="alert" style={{ padding: 12, background: "#ffe6e6", color: "#900", marginBottom: 12 }}>
+        <div
+          role="alert"
+          style={{
+            padding: 12,
+            background: "#ffe6e6",
+            color: "#900",
+            marginBottom: 12,
+          }}
+        >
           <span>{fetchError ?? mutationError}</span>
           {fetchError && (
             <button onClick={refetch} style={{ marginLeft: 8 }}>
@@ -634,7 +651,10 @@ export default function OptimisticPostsBoard() {
         </div>
       )}
 
-      <form onSubmit={handleCreatePost} style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+      <form
+        onSubmit={handleCreatePost}
+        style={{ display: "flex", gap: 8, marginBottom: 16 }}
+      >
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -656,7 +676,7 @@ export default function OptimisticPostsBoard() {
               opacity: post._isOptimistic ? 0.6 : 1,
               display: "flex",
               justifyContent: "space-between",
-              alignItems: "center"
+              alignItems: "center",
             }}
           >
             <div>
@@ -687,7 +707,6 @@ export default function OptimisticPostsBoard() {
     </div>
   );
 }
-
 ```
 
 ### Why This Pattern Works Cleanly
@@ -699,7 +718,7 @@ Show how to add debounced search querying and pagination controls to the React p
 
 To add **debounced search querying** and **pagination** against `json-server`, pair a small `useDebounce` hook (to avoid firing a network request on every keystroke) with URL query parameters (`_page`, `_per_page`, and search/filter parameters) passed dynamically to your `useFetch` hook.
 
-*(Note: `json-server` v1+ uses `_page` and `_per_page` and returns a paginated envelope `{ data, pages, items, next, prev }`, whereas `json-server@0.17.x` uses `_page`, `_limit`, `q`, and the `X-Total-Count` response header. The implementation below supports **both** automatically.)*
+_(Note: `json-server` v1+ uses `_page` and `_per_page` and returns a paginated envelope `{ data, pages, items, next, prev }`, whereas `json-server@0.17.x` uses `_page`, `_limit`, `q`, and the `X-Total-Count` response header. The implementation below supports **both** automatically.)_
 
 ---
 
@@ -724,7 +743,6 @@ export function useDebounce(value, delay = 350) {
 
   return debouncedValue;
 }
-
 ```
 
 ---
@@ -744,8 +762,8 @@ export async function apiRequest(endpoint, options = {}) {
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...(options.headers ?? {})
-    }
+      ...(options.headers ?? {}),
+    },
   });
 
   const payload =
@@ -759,7 +777,7 @@ export async function apiRequest(endpoint, options = {}) {
   const headerTotal = response.headers.get("X-Total-Count");
   return {
     payload,
-    headerTotal: headerTotal !== null ? Number(headerTotal) : null
+    headerTotal: headerTotal !== null ? Number(headerTotal) : null,
   };
 }
 
@@ -780,7 +798,7 @@ export function useFetch(endpoint) {
       setError(null);
 
       const { payload, headerTotal } = await apiRequest(endpoint, {
-        signal: controller.signal
+        signal: controller.signal,
       });
 
       // Normalize json-server v1 paginated envelope vs v0.17 array response
@@ -810,7 +828,6 @@ export function useFetch(endpoint) {
 
   return { data, totalItems, loading, error, refetch: execute };
 }
-
 ```
 
 ---
@@ -819,11 +836,11 @@ export function useFetch(endpoint) {
 
 Key UX details included below:
 
-* **Reset to Page 1 on Search:** Whenever `debouncedSearch` changes, reset `page` back to `1` so the user never gets stranded on an empty page (e.g., Page 4 of 1 when results shrink).
-* **Clean Query Building (`URLSearchParams`):** Avoids brittle string concatenation and automatically encodes special characters.
-* **Subtle Refetch Indicator:** Keeps previous results visible while fetching the next page or search term instead of flashing a jarring full-page spinner.
+- **Reset to Page 1 on Search:** Whenever `debouncedSearch` changes, reset `page` back to `1` so the user never gets stranded on an empty page (e.g., Page 4 of 1 when results shrink).
+- **Clean Query Building (`URLSearchParams`):** Avoids brittle string concatenation and automatically encodes special characters.
+- **Subtle Refetch Indicator:** Keeps previous results visible while fetching the next page or search term instead of flashing a jarring full-page spinner.
 
-```jsx
+```js
 // components/PaginatedPostsFeed.jsx
 import { useState, useEffect, useMemo } from "react";
 import { useFetch } from "../hooks/useFetch";
@@ -849,7 +866,7 @@ export default function PaginatedPostsFeed() {
     const params = new URLSearchParams({
       _page: String(page),
       _per_page: String(PAGE_SIZE),
-      _sort: sortOrder
+      _sort: sortOrder,
     });
 
     // Note: json-server v1 supports field-specific filtering (e.g., title);
@@ -861,7 +878,13 @@ export default function PaginatedPostsFeed() {
     return `/posts?${params.toString()}`;
   }, [page, sortOrder, debouncedSearch]);
 
-  const { data: posts, totalItems, loading, error, refetch } = useFetch(endpoint);
+  const {
+    data: posts,
+    totalItems,
+    loading,
+    error,
+    refetch,
+  } = useFetch(endpoint);
 
   const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
   const safePosts = posts ?? [];
@@ -900,7 +923,15 @@ export default function PaginatedPostsFeed() {
 
       {/* Error State */}
       {error && (
-        <div role="alert" style={{ padding: 12, background: "#ffe6e6", color: "#900", marginBottom: 12 }}>
+        <div
+          role="alert"
+          style={{
+            padding: 12,
+            background: "#ffe6e6",
+            color: "#900",
+            marginBottom: 12,
+          }}
+        >
           <span>Error: {error}</span>
           <button onClick={refetch} style={{ marginLeft: 8 }}>
             Retry
@@ -909,10 +940,16 @@ export default function PaginatedPostsFeed() {
       )}
 
       {/* Results List (dims gently during background page/search transitions) */}
-      <div style={{ opacity: loading ? 0.55 : 1, transition: "opacity 150ms ease" }}>
+      <div
+        style={{
+          opacity: loading ? 0.55 : 1,
+          transition: "opacity 150ms ease",
+        }}
+      >
         {!loading && safePosts.length === 0 ? (
           <p style={{ color: "#666", padding: "24px 0" }}>
-            No posts matched {debouncedSearch ? `"${debouncedSearch}"` : "your query"}.
+            No posts matched{" "}
+            {debouncedSearch ? `"${debouncedSearch}"` : "your query"}.
           </p>
         ) : (
           <ul style={{ listStyle: "none", padding: 0 }}>
@@ -923,7 +960,8 @@ export default function PaginatedPostsFeed() {
               >
                 <strong>{post.title}</strong>
                 <div style={{ fontSize: 13, color: "#666", marginTop: 4 }}>
-                  {post.views} views • {new Date(post.createdAt).toLocaleDateString()}
+                  {post.views} views •{" "}
+                  {new Date(post.createdAt).toLocaleDateString()}
                 </div>
               </li>
             ))}
@@ -937,11 +975,12 @@ export default function PaginatedPostsFeed() {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          marginTop: 16
+          marginTop: 16,
         }}
       >
         <span style={{ fontSize: 14, color: "#555" }}>
-          Page <strong>{page}</strong> of <strong>{totalPages}</strong> ({totalItems} total)
+          Page <strong>{page}</strong> of <strong>{totalPages}</strong> (
+          {totalItems} total)
         </span>
 
         <div style={{ display: "flex", gap: 8 }}>
@@ -962,13 +1001,12 @@ export default function PaginatedPostsFeed() {
     </div>
   );
 }
-
 ```
 
 ### `json-server` v1 vs. v0.17 Search Note
 
-* **`json-server` v1+** removed the global `?q=` substring search parameter and matches exact field values (`?title=...`). If you want partial/substring search in v1+, either add a custom Express/Polka filter route or filter the fetched dataset client-side with `.filter((p) => p.title.toLowerCase().includes(query.toLowerCase()))`.
-* **`json-server@0.17.4`** supports full-text substring search out of the box via `params.set("q", debouncedSearch)`.
+- **`json-server` v1+** removed the global `?q=` substring search parameter and matches exact field values (`?title=...`). If you want partial/substring search in v1+, either add a custom Express/Polka filter route or filter the fetched dataset client-side with `.filter((p) => p.title.toLowerCase().includes(query.toLowerCase()))`.
+- **`json-server@0.17.4`** supports full-text substring search out of the box via `params.set("q", debouncedSearch)`.
 
 Show how to replace Next/Previous pagination buttons with infinite scroll in React using IntersectionObserver and json-server.
 
@@ -987,7 +1025,7 @@ import { useEffect, useState } from "react";
 export function useIntersectionObserver({
   threshold = 0,
   rootMargin = "200px", // Pre-fetch 200px before reaching the bottom
-  enabled = true
+  enabled = true,
 } = {}) {
   const [targetElement, setTargetElement] = useState(null);
   const [isIntersecting, setIsIntersecting] = useState(false);
@@ -1002,7 +1040,7 @@ export function useIntersectionObserver({
       ([entry]) => {
         setIsIntersecting(entry.isIntersecting);
       },
-      { threshold, rootMargin }
+      { threshold, rootMargin },
     );
 
     observer.observe(targetElement);
@@ -1012,7 +1050,6 @@ export function useIntersectionObserver({
   // Pass `sentinelRef` to the `ref` prop of your bottom loader element
   return { sentinelRef: setTargetElement, isIntersecting };
 }
-
 ```
 
 ---
@@ -1025,7 +1062,7 @@ Three critical safeguards prevent common infinite-scroll bugs:
 2. **Deduplication by `id`:** Merging pages with a `Map` guarantees that even if a new post is inserted on the backend while scrolling (shifting pagination offsets), duplicate items never trigger React key warnings.
 3. **Guarding Against Rapid Fire:** Only increment `page` when `isIntersecting` is `true`, `!loading`, `!error`, and `hasMore` is `true`.
 
-```jsx
+```js
 // components/InfinitePostsFeed.jsx
 import { useState, useEffect, useMemo } from "react";
 import { useFetch } from "../hooks/useFetch";
@@ -1053,7 +1090,7 @@ export default function InfinitePostsFeed() {
     const params = new URLSearchParams({
       _page: String(page),
       _per_page: String(PAGE_SIZE),
-      _sort: sortOrder
+      _sort: sortOrder,
     });
 
     if (debouncedSearch) {
@@ -1063,7 +1100,13 @@ export default function InfinitePostsFeed() {
     return `/posts?${params.toString()}`;
   }, [page, sortOrder, debouncedSearch]);
 
-  const { data: pagePosts, totalItems, loading, error, refetch } = useFetch(endpoint);
+  const {
+    data: pagePosts,
+    totalItems,
+    loading,
+    error,
+    refetch,
+  } = useFetch(endpoint);
 
   // 3. Append newly fetched page items and deduplicate by ID
   useEffect(() => {
@@ -1084,7 +1127,7 @@ export default function InfinitePostsFeed() {
   // 4. Observe bottom sentinel to trigger loading the next page
   const { sentinelRef, isIntersecting } = useIntersectionObserver({
     rootMargin: "200px",
-    enabled: hasMore && !loading && !error
+    enabled: hasMore && !loading && !error,
   });
 
   useEffect(() => {
@@ -1144,7 +1187,8 @@ export default function InfinitePostsFeed() {
               {post.body}
             </p>
             <div style={{ fontSize: 12, color: "#777" }}>
-              {post.views} views • {new Date(post.createdAt).toLocaleDateString()}
+              {post.views} views •{" "}
+              {new Date(post.createdAt).toLocaleDateString()}
             </div>
           </li>
         ))}
@@ -1154,7 +1198,12 @@ export default function InfinitePostsFeed() {
       {error && (
         <div
           role="alert"
-          style={{ padding: 12, background: "#ffe6e6", color: "#900", marginTop: 16 }}
+          style={{
+            padding: 12,
+            background: "#ffe6e6",
+            color: "#900",
+            marginTop: 16,
+          }}
         >
           <span>Error loading posts: {error}</span>
           <button onClick={refetch} style={{ marginLeft: 8 }}>
@@ -1166,7 +1215,12 @@ export default function InfinitePostsFeed() {
       {/* Sentinel Element & Footer Status */}
       <div
         ref={sentinelRef}
-        style={{ padding: "24px 0", textAlign: "center", color: "#666", fontSize: 14 }}
+        style={{
+          padding: "24px 0",
+          textAlign: "center",
+          color: "#666",
+          fontSize: 14,
+        }}
       >
         {loading && <span>Loading more posts...</span>}
         {!loading && !error && !hasMore && accumulatedPosts.length > 0 && (
@@ -1176,7 +1230,6 @@ export default function InfinitePostsFeed() {
     </div>
   );
 }
-
 ```
 
 ### Why `rootMargin: "200px"` Matters

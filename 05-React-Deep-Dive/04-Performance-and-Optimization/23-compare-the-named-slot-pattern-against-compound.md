@@ -2,22 +2,22 @@
 
 Both patterns solve the problem of flexible, multi-part component design, but they target different architectural needs.
 
-* **Named Slots** treat child sections as independent, pre-evaluated React Elements passed via props.
-* **Compound Components** expose a set of coordinated sub-components that share implicit state and behavior via React Context.
+- **Named Slots** treat child sections as independent, pre-evaluated React Elements passed via props.
+- **Compound Components** expose a set of coordinated sub-components that share implicit state and behavior via React Context.
 
 ---
 
 **1. API Ergonomics Comparison**
 
-* **Named Slots (`<Card header="{<Header"/>} body={<Body/>} />`)**
-* **Explicit Structure:** The parent component defines exact prop targets (`header`, `sidebar`, `footer`), making the required layout zones clear in TypeScript types.
-* **Rigid Placement:** The layout shell dictates exactly where each slot renders. The consumer cannot easily reorder sections or insert intermediate DOM wrappers without extending the slot props API.
-* **Zero Inversion of Control:** Slot elements cannot easily consume internal layout state unless you transition the slot to a render-prop callback (`header={(state) => <Header {...state}/>}`).
+- **Named Slots (`<Card header="{<Header"/>} body={<Body/>} />`)**
+- **Explicit Structure:** The parent component defines exact prop targets (`header`, `sidebar`, `footer`), making the required layout zones clear in TypeScript types.
+- **Rigid Placement:** The layout shell dictates exactly where each slot renders. The consumer cannot easily reorder sections or insert intermediate DOM wrappers without extending the slot props API.
+- **Zero Inversion of Control:** Slot elements cannot easily consume internal layout state unless you transition the slot to a render-prop callback (`header={(state) => <Header {...state}/>}`).
 
-* **Compound Components (`<Select><Select.Trigger/><Select.List/></Select>`)**
-* **Declarative & Flexible:** Consumers assemble the UI structure using natural JSX hierarchy, freely rearranging parts or adding custom wrapper `div`s.
-* **Implicit State Sharing:** Sub-components consume shared state (active tab index, open/closed toggle, keyboard focus) through Context without manual prop drilling.
-* **Discovery via Dot Notation:** Attaching sub-components directly to the root namespace (`Tabs.List`, `Tabs.Trigger`) makes the entire component API discoverable via autocomplete.
+- **Compound Components (`<Select><Select.Trigger/><Select.List/></Select>`)**
+- **Declarative & Flexible:** Consumers assemble the UI structure using natural JSX hierarchy, freely rearranging parts or adding custom wrapper `div`s.
+- **Implicit State Sharing:** Sub-components consume shared state (active tab index, open/closed toggle, keyboard focus) through Context without manual prop drilling.
+- **Discovery via Dot Notation:** Attaching sub-components directly to the root namespace (`Tabs.List`, `Tabs.Trigger`) makes the entire component API discoverable via autocomplete.
 
 ---
 
@@ -36,19 +36,18 @@ Both patterns solve the problem of flexible, multi-part component design, but th
 
 **Named Slot Approach**
 
-```tsx
+```js
 // Ergonomics: Fixed slots, zero Context, automatic performance bailout
 <DashboardLayout
   navbar={<Navbar user={user} />}
   sidebar={<Sidebar menu={menu} />}
   content={<DataTable data={data} />}
 />
-
 ```
 
 **Compound Component Approach**
 
-```tsx
+```js
 // Ergonomics: High flexibility, implicit coordination, uses Context internally
 <Tabs defaultValue="account">
   <Tabs.List>
@@ -56,26 +55,29 @@ Both patterns solve the problem of flexible, multi-part component design, but th
     <Tabs.Trigger value="password">Password</Tabs.Trigger>
   </Tabs.List>
   <div className="tab-body-wrapper">
-    <Tabs.Content value="account"><AccountForm /></Tabs.Content>
-    <Tabs.Content value="password"><PasswordForm /></Tabs.Content>
+    <Tabs.Content value="account">
+      <AccountForm />
+    </Tabs.Content>
+    <Tabs.Content value="password">
+      <PasswordForm />
+    </Tabs.Content>
   </div>
 </Tabs>
-
 ```
 
 ---
 
 **When to Choose Which**
 
-* **Choose Named Slots when:**
-* Building structural page/screen shells, modal frames, split-panes, or dashboard layouts.
-* The injected sub-trees are heavy (e.g., charts, grids) and do not need to share internal layout state.
-* You want out-of-the-box render bailouts without managing Context providers.
+- **Choose Named Slots when:**
+- Building structural page/screen shells, modal frames, split-panes, or dashboard layouts.
+- The injected sub-trees are heavy (e.g., charts, grids) and do not need to share internal layout state.
+- You want out-of-the-box render bailouts without managing Context providers.
 
-* **Choose Compound Components when:**
-* Building interactive UI widgets (Tabs, Accordions, Select/Dropdown menus, Steppers, Menubars).
-* Sub-components need to coordinate state, keyboard navigation, or accessibility attributes (`aria-expanded`, `aria-controls`) seamlessly.
-* The consumer needs total control over markup placement, ordering, and nested DOM wrappers.
+- **Choose Compound Components when:**
+- Building interactive UI widgets (Tabs, Accordions, Select/Dropdown menus, Steppers, Menubars).
+- Sub-components need to coordinate state, keyboard navigation, or accessibility attributes (`aria-expanded`, `aria-controls`) seamlessly.
+- The consumer needs total control over markup placement, ordering, and nested DOM wrappers.
 
 # **Named Slots vs Compound Components with React Context – Senior-Level Review**
 
@@ -135,11 +137,11 @@ Usage:
 
 **Advantages:**
 
-* Explicit API.
-* Easy TypeScript definitions.
-* Layout ownership remains with the parent.
-* Consumers can inject independently developed components.
-* No Context required just to place content.
+- Explicit API.
+- Easy TypeScript definitions.
+- Layout ownership remains with the parent.
+- Consumers can inject independently developed components.
+- No Context required just to place content.
 
 **Limitation:** The layout defines the available slots. If consumers need additional regions, you must extend the API or use a different composition approach.
 
@@ -187,11 +189,11 @@ The root manages shared state, while children consume it.
 
 **Advantages:**
 
-* Natural JSX composition.
-* Shared behavior without manually passing props through every level.
-* Flexible markup.
-* Centralized keyboard and accessibility behavior.
-* Reusable interactive component API.
+- Natural JSX composition.
+- Shared behavior without manually passing props through every level.
+- Flexible markup.
+- Centralized keyboard and accessibility behavior.
+- Reusable interactive component API.
 
 **Limitation:** Consumers need to understand the component's composition rules. Context changes can also cause additional rendering work.
 
@@ -250,17 +252,18 @@ There are two different update scenarios.
 
 DataTable can skip rendering
 
-* DashboardLayout renders again.
-* Its `content` prop still references the same React element.
-* React can reuse the existing DataTable subtree without executing DataTable again.
+- DashboardLayout renders again.
+- Its `content` prop still references the same React element.
+- React can reuse the existing DataTable subtree without executing DataTable again.
 
   **Scenario B: App updates its state**
 
   DataTable may render again
-* App executes again.
-* `<DataTable />` creates a new React element.
-* DashboardLayout receives a new `content` prop.
-* Reconciliation can execute DataTable again.
+
+- App executes again.
+- `<DataTable />` creates a new React element.
+- DashboardLayout receives a new `content` prop.
+- Reconciliation can execute DataTable again.
 
 This is why element identity matters.
 
@@ -295,11 +298,11 @@ const DashboardLayout = React.memo(
 
 But remember:
 
-* `React.memo` compares props shallowly by default.
-* A newly created React element is a new object.
-* Context changes can still render consumers.
-* Own state changes still render the component.
-* Memoization does not guarantee that React will never render a component.
+- `React.memo` compares props shallowly by default.
+- A newly created React element is a new object.
+- Context changes can still render consumers.
+- Own state changes still render the component.
+- Memoization does not guarantee that React will never render a component.
 
 ## **3. Compound components: Context re-render behavior**
 

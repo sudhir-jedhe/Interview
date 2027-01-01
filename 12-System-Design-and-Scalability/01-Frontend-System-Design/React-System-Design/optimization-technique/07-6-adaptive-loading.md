@@ -18,7 +18,7 @@ Load different resources based on:
 
 ## Example
 
-```jsx
+```js
 const { effectiveType } = navigator.connection;
 
 if (effectiveType === "4g") {
@@ -36,4 +36,3 @@ Adaptive loading is used by:
 - Facebook
 
 ---
-

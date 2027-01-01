@@ -8,15 +8,15 @@ $$\text{EMI} = \frac{P \times r \times (1 + r)^n}{(1 + r)^n - 1}$$
 
 Where:
 
-* $P$ = Principal Loan Amount
-* $r$ = Monthly interest rate ($\frac{\text{Annual Rate}}{12 \times 100}$)
-* $n$ = Loan tenure in months ($\text{Years} \times 12$)
+- $P$ = Principal Loan Amount
+- $r$ = Monthly interest rate ($\frac{\text{Annual Rate}}{12 \times 100}$)
+- $n$ = Loan tenure in months ($\text{Years} \times 12$)
 
 ---
 
 ### Implementation
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 
 export const EmiCalculator: React.FC = () => {

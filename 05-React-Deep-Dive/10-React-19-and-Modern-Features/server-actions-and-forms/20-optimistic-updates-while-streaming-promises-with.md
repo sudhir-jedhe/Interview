@@ -1,4 +1,4 @@
-Combining **streamed promises via `use()**` with **`useOptimistic`** allows you to render server-streamed data progressively while simultaneously providing zero-latency optimistic updates when the user triggers mutations.
+Combining **streamed promises via `use()**` with **`useOptimistic`\*\* allows you to render server-streamed data progressively while simultaneously providing zero-latency optimistic updates when the user triggers mutations.
 
 The key architecture pattern is establishing a **two-layer state pipeline**:
 
@@ -37,11 +37,11 @@ The key architecture pattern is establishing a **two-layer state pipeline**:
 
 The Server Component kicks off the data fetch without awaiting it and passes the raw Promise down:
 
-```tsx
+```js
 // app/todos/page.tsx (Server Component)
-import { Suspense } from 'react';
-import { TodoListClient } from './TodoListClient';
-import { fetchTodos } from '@/lib/api';
+import { Suspense } from "react";
+import { TodoListClient } from "./TodoListClient";
+import { fetchTodos } from "@/lib/api";
 
 export default function TodosPage() {
   // Fire the promise on the server (do NOT await)
@@ -66,7 +66,6 @@ function TodoSkeleton() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -75,7 +74,7 @@ function TodoSkeleton() {
 
 Unwrap the streamed Promise with `use()`, pass the unwrapped items as the base to `useOptimistic`, and dispatch mutations via an Action:
 
-```tsx
+```js
 // app/todos/TodoListClient.tsx
 'use client';
 
@@ -177,9 +176,9 @@ The Server Action persists the record and triggers cache revalidation:
 
 ```typescript
 // app/actions/todos.ts
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
 export async function addTodoAction(text: string) {
   // Simulate network latency / DB write
@@ -191,15 +190,14 @@ export async function addTodoAction(text: string) {
   });
 
   // Revalidate the route so subsequent renders get fresh server data
-  revalidatePath('/todos');
+  revalidatePath("/todos");
 }
-
 ```
 
 ---
 
 ### Why This Combination Works Seamlessly
 
-* **No Premature Mounts:** `use(todosPromise)` guarantees that `useOptimistic` is initialized with the true server data **before** the client view becomes interactive.
-* **Automatic Rollback:** If `addTodoAction` throws a server exception or validation fails, React drops the transition and rolls `optimisticTodos` back to the actual `serverTodos` array automatically.
-* **Zero Prop Drilling / Redux Overhead:** You eliminate custom client stores, `useEffect` synchronization chains, and manual `previousState` rollback tracking.
+- **No Premature Mounts:** `use(todosPromise)` guarantees that `useOptimistic` is initialized with the true server data **before** the client view becomes interactive.
+- **Automatic Rollback:** If `addTodoAction` throws a server exception or validation fails, React drops the transition and rolls `optimisticTodos` back to the actual `serverTodos` array automatically.
+- **Zero Prop Drilling / Redux Overhead:** You eliminate custom client stores, `useEffect` synchronization chains, and manual `previousState` rollback tracking.

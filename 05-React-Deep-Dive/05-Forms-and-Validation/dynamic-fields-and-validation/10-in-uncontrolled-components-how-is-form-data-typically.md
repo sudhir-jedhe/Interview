@@ -4,7 +4,7 @@ We typically access the input values using **React refs (**`useRef`**)** when we
 
 ### **Example**
 
-```jsx
+```js
 import React, { useRef } from "react";
 
 function LoginForm() {
@@ -29,11 +29,7 @@ function LoginForm() {
         defaultValue=""
       />
 
-      <input
-        type="password"
-        placeholder="Password"
-        ref={passwordRef}
-      />
+      <input type="password" placeholder="Password" ref={passwordRef} />
 
       <button type="submit">Login</button>
     </form>
@@ -68,7 +64,7 @@ export default LoginForm;
 
 **Real-world use case:** A simple contact form where we only need to collect the user's name, email and message when they click Submit.
 
-**Uncontrolled components offer a more *imperative* approach to handling form inputs, suitable for simpler form requirements.**
+**Uncontrolled components offer a more _imperative_ approach to handling form inputs, suitable for simpler form requirements.**
 
 They let the DOM manage input values, and React accesses those values using refs when needed.
 
@@ -79,7 +75,7 @@ Correct! **Uncontrolled components offer a more imperative approach** to handlin
 
 **Example – Uncontrolled component:**
 
-```jsx
+```js
 import { useRef } from "react";
 
 function LoginForm() {
@@ -101,7 +97,7 @@ function LoginForm() {
 
 **Interview tip:** Uncontrolled components are useful for simple forms, while controlled components are preferable when you need real-time validation, conditional rendering, or dynamic input handling.
 
-*****************
+---
 
 Your explanation is correct. For a Senior React Developer interview, I would add a few important details and correct one misconception about performance.
 

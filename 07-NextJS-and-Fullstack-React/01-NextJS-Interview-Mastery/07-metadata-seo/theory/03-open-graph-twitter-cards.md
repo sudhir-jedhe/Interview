@@ -11,31 +11,31 @@ measurably hurts click-through rate on shared links.
 In the Metadata API, both are plain nested objects on the `metadata` export
 or `generateMetadata()` return value:
 
-```jsx
+```js
 export const metadata = {
-  title: 'Next.js Interview Mastery',
-  description: 'A hands-on guide to Next.js App Router concepts.',
+  title: "Next.js Interview Mastery",
+  description: "A hands-on guide to Next.js App Router concepts.",
   openGraph: {
-    title: 'Next.js Interview Mastery',
-    description: 'A hands-on guide to Next.js App Router concepts.',
-    url: 'https://example.com',
-    siteName: 'Next.js Interview Mastery',
+    title: "Next.js Interview Mastery",
+    description: "A hands-on guide to Next.js App Router concepts.",
+    url: "https://example.com",
+    siteName: "Next.js Interview Mastery",
     images: [
       {
-        url: 'https://example.com/og-default.png',
+        url: "https://example.com/og-default.png",
         width: 1200,
         height: 630,
-        alt: 'Next.js Interview Mastery',
+        alt: "Next.js Interview Mastery",
       },
     ],
-    locale: 'en_US',
-    type: 'website',
+    locale: "en_US",
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Next.js Interview Mastery',
-    description: 'A hands-on guide to Next.js App Router concepts.',
-    images: ['https://example.com/og-default.png'],
+    card: "summary_large_image",
+    title: "Next.js Interview Mastery",
+    description: "A hands-on guide to Next.js App Router concepts.",
+    images: ["https://example.com/og-default.png"],
   },
 };
 ```
@@ -49,10 +49,10 @@ relative URLs against a `<base>` tag reliably) fail silently on a relative
 use relative paths everywhere else and have Next.js resolve them to absolute
 URLs automatically:
 
-```jsx
+```js
 // app/layout.jsx
 export const metadata = {
-  metadataBase: new URL('https://example.com'),
+  metadataBase: new URL("https://example.com"),
   // now `images: ['/og-default.png']` elsewhere resolves correctly
 };
 ```

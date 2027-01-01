@@ -1,11 +1,11 @@
 # The Legacy `connect(mapStateToProps, mapDispatchToProps)` Pattern
 
-Before hooks existed in React (pre-16.8) and before `react-redux` added hook support, `connect` was the *only* way to wire a component to the Redux store. It's still common in older, unmigrated codebases, and interviewers test it specifically because you may need to read (or migrate) legacy code.
+Before hooks existed in React (pre-16.8) and before `react-redux` added hook support, `connect` was the _only_ way to wire a component to the Redux store. It's still common in older, unmigrated codebases, and interviewers test it specifically because you may need to read (or migrate) legacy code.
 
 ## The shape
 
-```jsx
-import { connect } from 'react-redux';
+```js
+import { connect } from "react-redux";
 
 class CartBadge extends React.Component {
   render() {
@@ -18,7 +18,7 @@ const mapStateToProps = (state) => ({
 });
 
 const mapDispatchToProps = (dispatch) => ({
-  clearCart: () => dispatch({ type: 'cart/cleared' }),
+  clearCart: () => dispatch({ type: "cart/cleared" }),
 });
 
 export default connect(mapStateToProps, mapDispatchToProps)(CartBadge);
@@ -30,8 +30,8 @@ export default connect(mapStateToProps, mapDispatchToProps)(CartBadge);
 
 A common shorthand: passing an object of action creators directly instead of a function, letting `connect` auto-wrap each one in `dispatch(...)` for you:
 
-```jsx
-import { itemAdded, itemRemoved } from './cartSlice';
+```js
+import { itemAdded, itemRemoved } from "./cartSlice";
 
 // Object shorthand — connect wraps each action creator with dispatch automatically
 export default connect(mapStateToProps, { itemAdded, itemRemoved })(CartBadge);
@@ -42,8 +42,8 @@ export default connect(mapStateToProps, { itemAdded, itemRemoved })(CartBadge);
 
 - **Less indirection**: `connect` requires defining `mapStateToProps`/`mapDispatchToProps` as separate functions, then wrapping the component — three moving pieces for even a simple case. `useSelector`/`useDispatch` let you read state and dispatch actions directly inline in the component body, function-call style.
 - **Composability**: stacking multiple HOCs (`connect(...)( withRouter( withStyles(...)(Component) ) )`) creates deeply nested wrapper trees that are harder to trace in React DevTools and awkward to type in TypeScript (each HOC's prop types have to compose correctly). Hooks avoid the wrapper-component layer entirely.
-- **Granularity**: with `connect`, a single `mapStateToProps` computing multiple fields means the whole component re-renders if *any* of those fields change; with multiple separate `useSelector` calls, each one is independently compared, which can (with care) be finer-grained — though `connect`'s default shallow-equality check across its combined props object is often comparable in practice.
-- **No class component requirement**: `connect` works with either class or function components, but was the *only* option for class components (since hooks don't exist there) — so class components in a codebase will always use `connect`, not `useSelector`/`useDispatch`, and won't be migrated to hooks without also converting the component to a function component.
+- **Granularity**: with `connect`, a single `mapStateToProps` computing multiple fields means the whole component re-renders if _any_ of those fields change; with multiple separate `useSelector` calls, each one is independently compared, which can (with care) be finer-grained — though `connect`'s default shallow-equality check across its combined props object is often comparable in practice.
+- **No class component requirement**: `connect` works with either class or function components, but was the _only_ option for class components (since hooks don't exist there) — so class components in a codebase will always use `connect`, not `useSelector`/`useDispatch`, and won't be migrated to hooks without also converting the component to a function component.
 
 ## When you'll still see `connect` today
 

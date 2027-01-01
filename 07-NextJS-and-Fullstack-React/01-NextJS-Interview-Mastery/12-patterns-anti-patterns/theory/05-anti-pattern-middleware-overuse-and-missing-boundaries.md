@@ -1,13 +1,13 @@
 # Anti-Patterns: Overusing Middleware, and Missing Loading/Error Boundaries
 
-Two smaller but very common anti-patterns rounding out this topic — both are about *not using the right built-in mechanism* for a job, either by reaching for a tool that's too broad (middleware) or by skipping a mechanism that costs almost nothing to add (route-level boundaries).
+Two smaller but very common anti-patterns rounding out this topic — both are about _not using the right built-in mechanism_ for a job, either by reaching for a tool that's too broad (middleware) or by skipping a mechanism that costs almost nothing to add (route-level boundaries).
 
 ## Overusing middleware for logic that belongs in a Route Handler
 
 ```ts
 // middleware.ts — BEFORE: doing real business logic here
 export async function middleware(request: NextRequest) {
-  if (request.nextUrl.pathname === '/api/orders' && request.method === 'POST') {
+  if (request.nextUrl.pathname === "/api/orders" && request.method === "POST") {
     const body = await request.json();
     const order = await db.orders.create(body); // heavy DB write, in middleware
     await sendConfirmationEmail(order); // external API call, in middleware
@@ -17,14 +17,14 @@ export async function middleware(request: NextRequest) {
 }
 ```
 
-Middleware runs on the Edge Runtime for *every matching request*, before routing even resolves to a page or Route Handler — it's designed for lightweight, fast decisions: auth gating, redirects, header manipulation, A/B test bucketing, geolocation-based routing. Putting genuine business logic (database writes, calling third-party APIs, complex validation) in middleware couples that logic to Edge Runtime constraints (no Node-native DB drivers in many cases), makes it harder to test in isolation (middleware has a different invocation model than a Route Handler), and can silently slow down *every single request* that matches the middleware's path matcher, including ones that don't need this logic at all if the matcher is too broad.
+Middleware runs on the Edge Runtime for _every matching request_, before routing even resolves to a page or Route Handler — it's designed for lightweight, fast decisions: auth gating, redirects, header manipulation, A/B test bucketing, geolocation-based routing. Putting genuine business logic (database writes, calling third-party APIs, complex validation) in middleware couples that logic to Edge Runtime constraints (no Node-native DB drivers in many cases), makes it harder to test in isolation (middleware has a different invocation model than a Route Handler), and can silently slow down _every single request_ that matches the middleware's path matcher, including ones that don't need this logic at all if the matcher is too broad.
 
 ```ts
 // middleware.ts — AFTER: middleware does only what middleware should
 export async function middleware(request: NextRequest) {
-  const isAuthed = Boolean(request.cookies.get('session'));
-  if (!isAuthed && request.nextUrl.pathname.startsWith('/dashboard')) {
-    return NextResponse.redirect(new URL('/login', request.url));
+  const isAuthed = Boolean(request.cookies.get("session"));
+  if (!isAuthed && request.nextUrl.pathname.startsWith("/dashboard")) {
+    return NextResponse.redirect(new URL("/login", request.url));
   }
   return NextResponse.next();
 }
@@ -47,7 +47,7 @@ app/
     page.tsx    <- does a slow data fetch, no fallback UI
 ```
 
-Without a `loading.tsx`, navigating to a route with a slow data fetch shows nothing — no visual feedback, no skeleton — until the entire page's data resolves, which reads to users as the app being frozen or broken, especially on a slow connection. Without an `error.tsx`, an unhandled error during rendering or data fetching crashes the *entire* application shell (or at minimum a very broad section of it) rather than being contained to just the failing route segment, taking down shared UI (navigation, sidebars) that had nothing to do with the failure.
+Without a `loading.tsx`, navigating to a route with a slow data fetch shows nothing — no visual feedback, no skeleton — until the entire page's data resolves, which reads to users as the app being frozen or broken, especially on a slow connection. Without an `error.tsx`, an unhandled error during rendering or data fetching crashes the _entire_ application shell (or at minimum a very broad section of it) rather than being contained to just the failing route segment, taking down shared UI (navigation, sidebars) that had nothing to do with the failure.
 
 ```text
 // AFTER
@@ -58,7 +58,7 @@ app/
     error.tsx        <- Client Component Error Boundary scoped to this segment
 ```
 
-```tsx
+```js
 // app/dashboard/loading.tsx
 export default function DashboardLoading() {
   return <DashboardSkeleton />;

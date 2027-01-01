@@ -12,12 +12,12 @@ Building a custom router means handling the logic of matching URLs to components
 
 **Example:**
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 const routes = [
-  { path: '/', component: Home },
-  { path: '/about', component: About },
+  { path: "/", component: Home },
+  { path: "/about", component: About },
 ];
 
 function Router() {
@@ -26,11 +26,11 @@ function Router() {
   useEffect(() => {
     const onPopState = () => setCurrentPath(window.location.pathname);
 
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
-  const matchRoute = routes.find(route => route.path === currentPath);
+  const matchRoute = routes.find((route) => route.path === currentPath);
   const CurrentComponent = matchRoute ? matchRoute.component : NotFound;
 
   return <CurrentComponent />;
@@ -57,8 +57,8 @@ Custom state management can be done by using the `useState` hook or creating you
 
 #### Example: Custom Global State with Context API
 
-```jsx
-import React, { createContext, useState, useContext } from 'react';
+```js
+import React, { createContext, useState, useContext } from "react";
 
 // Create a Context
 const StateContext = createContext();
@@ -125,15 +125,15 @@ A Progressive Web App (PWA) is a web application that uses modern web capabiliti
 - **Service Worker Registration in `index.js`:**
 
 ```javascript
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register('/service-worker.js')
+      .register("/service-worker.js")
       .then((registration) => {
-        console.log('Service Worker registered:', registration);
+        console.log("Service Worker registered:", registration);
       })
       .catch((error) => {
-        console.log('Service Worker registration failed:', error);
+        console.log("Service Worker registration failed:", error);
       });
   });
 }
@@ -145,23 +145,32 @@ This functionality is useful for filtering data as the user types in a search bo
 
 **Example:**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function SearchFilter() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
 
-  const data = ['Apple', 'Banana', 'Orange', 'Grapes', 'Pineapple'];
+  const data = ["Apple", "Banana", "Orange", "Grapes", "Pineapple"];
 
   const handleSearch = (event) => {
     setQuery(event.target.value);
-    setResults(data.filter(item => item.toLowerCase().includes(event.target.value.toLowerCase())));
+    setResults(
+      data.filter((item) =>
+        item.toLowerCase().includes(event.target.value.toLowerCase()),
+      ),
+    );
   };
 
   return (
     <div>
-      <input type="text" value={query} onChange={handleSearch} placeholder="Search..." />
+      <input
+        type="text"
+        value={query}
+        onChange={handleSearch}
+        placeholder="Search..."
+      />
       <ul>
         {results.map((item, index) => (
           <li key={index}>{item}</li>
@@ -178,8 +187,8 @@ You can create an undo/redo functionality by maintaining a history stack and all
 
 #### Example: Simple Undo/Redo Hook
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function useUndoRedo(initialState) {
   const [history, setHistory] = useState([initialState]);
@@ -227,8 +236,8 @@ Building a simple UI library involves creating reusable components like buttons,
 
 #### Example: Simple Button Component
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 function Button({ children, onClick, style }) {
   return (
@@ -249,8 +258,8 @@ Infinite scroll involves fetching new data when the user scrolls to the bottom o
 
 **Example:**
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function InfiniteScroll() {
   const [data, setData] = useState([]);
@@ -258,7 +267,7 @@ function InfiniteScroll() {
 
   const fetchData = async () => {
     setLoading(true);
-    const response = await fetch('https://jsonplaceholder.typicode.com/posts');
+    const response = await fetch("https://jsonplaceholder.typicode.com/posts");
     const newData = await response.json();
     setData((prevData) => [...prevData, ...newData]);
     setLoading(false);
@@ -269,13 +278,16 @@ function InfiniteScroll() {
   }, []);
 
   const handleScroll = (e) => {
-    if (e.target.scrollHeight === e.target.scrollTop + e.target.clientHeight && !loading) {
+    if (
+      e.target.scrollHeight === e.target.scrollTop + e.target.clientHeight &&
+      !loading
+    ) {
       fetchData();
     }
   };
 
   return (
-    <div onScroll={handleScroll} style={{ height: '400px', overflowY: 'auto' }}>
+    <div onScroll={handleScroll} style={{ height: "400px", overflowY: "auto" }}>
       {data.map((item) => (
         <div key={item.id}>{item.title}</div>
       ))}

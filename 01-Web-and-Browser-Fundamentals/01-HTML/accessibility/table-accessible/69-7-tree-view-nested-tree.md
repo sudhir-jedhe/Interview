@@ -8,34 +8,20 @@ role="treeitem"
 aria-expanded
 ```
 
-```jsx
+```js
 function TreeView() {
-  const [open, setOpen] =
-    React.useState(false);
+  const [open, setOpen] = React.useState(false);
 
   return (
     <ul role="tree">
-      <li
-        role="treeitem"
-        aria-expanded={open}
-      >
-        <button
-          onClick={() =>
-            setOpen(!open)
-          }
-        >
-          Frontend
-        </button>
+      <li role="treeitem" aria-expanded={open}>
+        <button onClick={() => setOpen(!open)}>Frontend</button>
 
         {open && (
           <ul role="group">
-            <li role="treeitem">
-              React
-            </li>
+            <li role="treeitem">React</li>
 
-            <li role="treeitem">
-              Angular
-            </li>
+            <li role="treeitem">Angular</li>
           </ul>
         )}
       </li>
@@ -44,5 +30,4 @@ function TreeView() {
 }
 ```
 
-***
-
+---

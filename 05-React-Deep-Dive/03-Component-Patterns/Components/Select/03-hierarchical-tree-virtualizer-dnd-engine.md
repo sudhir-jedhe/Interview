@@ -12,7 +12,12 @@ This module flattens tree structures based on collapse states, provides tree tra
 
 ```typescript
 // utils/virtualTreeEngine.ts
-import { GroupedOptionNode, SelectionState, getNodeSelectionState, getAllLeafIds } from '../types/groupedSelect';
+import {
+  GroupedOptionNode,
+  SelectionState,
+  getNodeSelectionState,
+  getAllLeafIds,
+} from "../types/groupedSelect";
 
 export interface FlatVirtualNode {
   id: string;
@@ -30,7 +35,7 @@ export function flattenTreeForVirtualization(
   nodes: GroupedOptionNode[],
   collapsedSet: Set<string>,
   depth = 0,
-  parentId: string | null = null
+  parentId: string | null = null,
 ): FlatVirtualNode[] {
   const result: FlatVirtualNode[] = [];
 
@@ -48,7 +53,14 @@ export function flattenTreeForVirtualization(
     });
 
     if (hasChildren && !isCollapsed && node.children) {
-      result.push(...flattenTreeForVirtualization(node.children, collapsedSet, depth + 1, node.id));
+      result.push(
+        ...flattenTreeForVirtualization(
+          node.children,
+          collapsedSet,
+          depth + 1,
+          node.id,
+        ),
+      );
     }
   }
 
@@ -62,7 +74,7 @@ export function moveTreeNode(
   tree: GroupedOptionNode[],
   draggedId: string,
   targetId: string,
-  position: 'before' | 'after' | 'inside'
+  position: "before" | "after" | "inside",
 ): GroupedOptionNode[] {
   let draggedNode: GroupedOptionNode | null = null;
 
@@ -89,12 +101,12 @@ export function moveTreeNode(
     const next: GroupedOptionNode[] = [];
     for (const node of nodes) {
       if (node.id === targetId) {
-        if (position === 'inside') {
+        if (position === "inside") {
           next.push({
             ...node,
             children: [...(node.children || []), draggedNode!],
           });
-        } else if (position === 'before') {
+        } else if (position === "before") {
           next.push(draggedNode!);
           next.push(node);
         } else {
@@ -112,14 +124,13 @@ export function moveTreeNode(
 
   return insertNode(cleanTree);
 }
-
 ```
 
 ---
 
 ### 2. Virtualized Draggable Hierarchical Tree Dropdown
 
-```tsx
+```js
 // components/VirtualizedDraggableGroupSelect.tsx
 import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { GroupedOptionNode, getNodeSelectionState, getAllLeafIds, filterGroupTree } from '../types/groupedSelect';
@@ -493,7 +504,7 @@ export const VirtualizedDraggableGroupSelect: React.FC<VirtualizedDraggableGroup
 
 This adapter translates the live hierarchical tree and selected leaf IDs into multi-level `colspan`/`rowspan` header matrices and dynamically renders only the active table columns.
 
-```tsx
+```js
 // components/TableColumnGroupManager.tsx
 import React, { useState, useMemo } from 'react';
 import { GroupedOptionNode } from '../types/groupedSelect';
@@ -680,7 +691,7 @@ export const TableColumnGroupManager: React.FC = () => {
 
 Add this story into `src/stories/EnterpriseTable.stories.tsx`:
 
-```tsx
+```js
 // src/stories/EnterpriseTable.stories.tsx (append)
 import { TableColumnGroupManager } from '../components/TableColumnGroupManager';
 

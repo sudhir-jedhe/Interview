@@ -153,7 +153,7 @@ Here's my take: To build a custom **Event Loop** from scratch in JavaScript, you
 An event loop continuously coordinates four main pieces:
 
 1. **Call Stack:** Executes synchronous functions immediately.
-2. **Microtask Queue (`queueMicrotask`, Promises):** High-priority queue drained completely after *every* call stack turn before moving to macrotasks.
+2. **Microtask Queue (`queueMicrotask`, Promises):** High-priority queue drained completely after _every_ call stack turn before moving to macrotasks.
 3. **Macrotask Queue (`setTimeout`, timers):** Lower-priority queue executed one task at a time per tick.
 4. **Timer Web APIs:** Background handler that tracks delays and moves callbacks to the macrotask queue when ready.
 
@@ -334,7 +334,7 @@ loop.start();
 
 ### Key Execution Rules Modeled
 
-1. **Microtask Starvation Prevention:** `_drainMicrotasks()` runs continuously until the queue is zero. If a microtask schedules *another* microtask, it will execute before any `setTimeout` macrotask.
+1. **Microtask Starvation Prevention:** `_drainMicrotasks()` runs continuously until the queue is zero. If a microtask schedules _another_ microtask, it will execute before any `setTimeout` macrotask.
 2. **One Macrotask per Loop:** Only a single macrotask is processed per loop tick, followed immediately by a microtask flush.
 3. **Call Stack Priority:** Synchronous operations execute immediately before any queued tasks can begin.
 
@@ -357,7 +357,7 @@ In Node.js, one full rotation through these phases is called a **tick**:
 
 - Calculates how long it should block for I/O.
 - Processes I/O callbacks (file system reads, incoming network connections, HTTP requests).
-- If the poll queue becomes empty, Node.js stays here waiting for new I/O *unless* `setImmediate()` timers exist in the Check phase.
+- If the poll queue becomes empty, Node.js stays here waiting for new I/O _unless_ `setImmediate()` timers exist in the Check phase.
 
 1. **Check Phase:** Executes callbacks scheduled specifically by **`setImmediate()`**.
 2. **Close Callbacks Phase:** Handles resource teardown callbacks (e.g., `socket.on('close', ...)`).
@@ -373,7 +373,7 @@ Unlike the 6 phases above (which process macrotasks), microtasks in Node.js belo
 
 #### The Interruption Rule
 
-Whenever Node.js finishes a task in *any* phase (or transitions between phases), it immediately pauses the event loop, completely drains the `process.nextTick()` queue, and then completely drains the Promise queue before resuming the phase execution.
+Whenever Node.js finishes a task in _any_ phase (or transitions between phases), it immediately pauses the event loop, completely drains the `process.nextTick()` queue, and then completely drains the Promise queue before resuming the phase execution.
 
 ---
 
@@ -384,7 +384,7 @@ Whenever Node.js finishes a task in *any* phase (or transitions between phases),
 | **Underlying Engine**    | Powered by **libuv** (C library).                                                                     | Driven by the browser's HTML Living Standard event loop spec.                                                |
 | **Phase Structure**      | **Multi-Phase Pipeline:** Fixed loop order (Timers $\to$ Pending $\to$ Poll $\to$ Check $\to$ Close). | **Two-Queue System:** Task/Macrotask Queue vs. Microtask Queue.                                              |
 | **`setImmediate()`**     | Supported natively (runs specifically in the **Check Phase** right after I/O).                        | Not supported in standard modern browsers.                                                                   |
-| **`process.nextTick()`** | Exists as an ultra-high priority microtask queue that runs *before* Promise microtasks.               | Does not exist in browser runtimes.                                                                          |
+| **`process.nextTick()`** | Exists as an ultra-high priority microtask queue that runs _before_ Promise microtasks.               | Does not exist in browser runtimes.                                                                          |
 | **Render Steps**         | No rendering pipeline; runs backend server code until the event loop dies or process exits.           | Includes a dedicated **RequestAnimationFrame / Render Step** to sync with screen refresh rates (60Hz/120Hz). |
 | **I/O Strategy**         | Optimized for background threadpool work (`libuv`), non-blocking socket handling, and disk access.    | Optimized for DOM manipulation, network fetching, and user interaction events (clicks, input).               |
 
@@ -400,7 +400,7 @@ setImmediate(() => console.log("setImmediate"));
 ```
 
 - **Output:** Order is **non-deterministic** (can log either order depending on system CPU performance).
-- *Why?* Entering the Timers phase requires checking if `1ms` (the default minimum delay) has elapsed. If CPU setup takes $>1\text{ms}$, `setTimeout` runs first; otherwise, the loop passes Timers and hits `setImmediate` in the Check phase first.
+- _Why?_ Entering the Timers phase requires checking if `1ms` (the default minimum delay) has elapsed. If CPU setup takes $>1\text{ms}$, `setTimeout` runs first; otherwise, the loop passes Timers and hits `setImmediate` in the Check phase first.
 
 #### Scenario 2: Inside an I/O Cycle (Guaranteed Order)
 
@@ -421,7 +421,7 @@ setTimeout
 
 ```
 
-- *Why?* File I/O completes inside the **Poll phase**. From the Poll phase, the loop moves *directly* to the **Check phase** next, guaranteeing `setImmediate()` executes before returning around to the **Timers phase**!
+- _Why?_ File I/O completes inside the **Poll phase**. From the Poll phase, the loop moves _directly_ to the **Check phase** next, guaranteeing `setImmediate()` executes before returning around to the **Timers phase**!
 
 How can we write a custom Promise implementation from scratch that integrates with our custom event loop?
 
@@ -627,7 +627,7 @@ loop.start();
 1. **Microtask Enclosure:** `CustomPromise` delegates all `.then()` handlers to `eventLoop.queueMicrotask()`. Even if a promise is already fulfilled, `.then()` callbacks are forced to run asynchronously in the next microtask turn.
 2. **Chainability:** Every `.then()` call creates and returns a new `CustomPromise` instance bound to the same `CustomEventLoop`, maintaining proper microtask ordering across deep promise chains.
 
-*****************************************
+---
 
 # **Custom Event Loop Simulation in JavaScript — Review and Interview Notes**
 
@@ -895,7 +895,7 @@ Consider:
 const thenable = {
   then(resolve) {
     resolve("Success");
-  }
+  },
 };
 ```
 
@@ -1041,7 +1041,7 @@ Understanding the Event Loop is useful when debugging React applications.
 
 Consider an API request:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function UserProfile() {
@@ -1139,6 +1139,6 @@ No. It suspends the execution of the async function while allowing other JavaScr
 
 **My recommendation:** Keep this topic as an advanced JavaScript interview chapter. Focus on explaining the real Event Loop accurately, then use the custom simulator to demonstrate your understanding. You do not need to memorize every line of a custom Promise implementation.
 
-*Source reviewed: your uploaded `custom event loop simulation.md` notes.* 
+_Source reviewed: your uploaded `custom event loop simulation.md` notes._
 
 Pasted text(9).txt

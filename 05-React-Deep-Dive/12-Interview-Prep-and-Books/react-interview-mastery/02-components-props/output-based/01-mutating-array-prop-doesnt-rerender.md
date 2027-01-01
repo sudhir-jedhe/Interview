@@ -1,14 +1,18 @@
 # What Happens on Click?
 
-```jsx
+```js
 function List({ items }) {
   function handleClick() {
-    items.push('new item');
+    items.push("new item");
     console.log(items);
   }
   return (
     <div>
-      <ul>{items.map((i, idx) => <li key={idx}>{i}</li>)}</ul>
+      <ul>
+        {items.map((i, idx) => (
+          <li key={idx}>{i}</li>
+        ))}
+      </ul>
       <button onClick={handleClick}>Add</button>
     </div>
   );

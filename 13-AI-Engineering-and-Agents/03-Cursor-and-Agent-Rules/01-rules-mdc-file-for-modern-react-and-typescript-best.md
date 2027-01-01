@@ -4,7 +4,7 @@ Save this file as **`.cursor/rules/react-typescript.mdc`** in your repository.
 
 ---
 
-```markdown
+````markdown
 ---
 description: Comprehensive coding standards for React 19, TypeScript, state management, and performance
 globs: "**/*.{ts,tsx}"
@@ -45,6 +45,7 @@ You are an expert Senior Frontend Engineer specializing in React 19, TypeScript,
    - Use union types and discriminated unions over booleans (`type Status = 'idle' | 'loading' | 'success' | 'error'`).
 
 2. **Prop Interfaces & Export Standards:**
+
    ```typescript
    // ✅ Good: Explicit prop interface, export component directly
    export interface UserProfileProps {
@@ -53,15 +54,19 @@ You are an expert Senior Frontend Engineer specializing in React 19, TypeScript,
      children?: React.ReactNode;
    }
 
-   export function UserProfile({ userId, onUpdate, children }: UserProfileProps) {
+   export function UserProfile({
+     userId,
+     onUpdate,
+     children,
+   }: UserProfileProps) {
      // ...
    }
-
-```
+   ```
+````
 
 1. **Immutable Props & Event Handlers:**
 
-* Type event handlers accurately: `React.MouseEvent<HTMLButtonElement>`, `React.ChangeEvent<HTMLInputElement>`.
+- Type event handlers accurately: `React.MouseEvent<HTMLButtonElement>`, `React.ChangeEvent<HTMLInputElement>`.
 
 ---
 
@@ -69,25 +74,24 @@ You are an expert Senior Frontend Engineer specializing in React 19, TypeScript,
 
 1. **File & Export Conventions:**
 
-* Use **PascalCase** for React component files (`UserProfile.tsx`).
-* Use **camelCase** for utilities, hooks, and helper files (`useAuth.ts`, `formatCurrency.ts`).
-* Use **Named Exports** (`export function UserCard()`) instead of default exports.
+- Use **PascalCase** for React component files (`UserProfile.tsx`).
+- Use **camelCase** for utilities, hooks, and helper files (`useAuth.ts`, `formatCurrency.ts`).
+- Use **Named Exports** (`export function UserCard()`) instead of default exports.
 
 1. **Component File Layout Order:**
 
 ```typescript
 // 1. Directive
-'use client';
+"use client";
 
 // 2. Imports (External libraries -> Internal modules -> Components -> Types)
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import type { UserProfileProps } from './types';
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import type { UserProfileProps } from "./types";
 
 // 3. Types / Interfaces
 // 4. Main Component Export
 // 5. Local Sub-components / Helper Functions
-
 ```
 
 ---
@@ -96,13 +100,13 @@ import type { UserProfileProps } from './types';
 
 1. **State Co-location:**
 
-* Keep state as local as possible. Do not lift state to global contexts unless shared across non-adjacent routes or deep subtrees.
-* Group related state in `useReducer` or an object rather than spamming individual `useState` hooks.
+- Keep state as local as possible. Do not lift state to global contexts unless shared across non-adjacent routes or deep subtrees.
+- Group related state in `useReducer` or an object rather than spamming individual `useState` hooks.
 
 1. **Custom Hooks:**
 
-* Extract complex stateful logic into custom hooks prefixed with `use` (e.g., `useDebounce`, `useMediaQuery`).
-* Always return typed tuples or object shapes from custom hooks.
+- Extract complex stateful logic into custom hooks prefixed with `use` (e.g., `useDebounce`, `useMediaQuery`).
+- Always return typed tuples or object shapes from custom hooks.
 
 ---
 
@@ -110,12 +114,12 @@ import type { UserProfileProps } from './types';
 
 1. **Component Design:**
 
-* Use existing UI design system primitives (`@/components/ui/*`) like Radix UI or shadcn/ui. Do not re-invent standard interactive elements.
-* Ensure semantic HTML (`<main>`, `<nav>`, `<article>`, `<section>`, `<button>`).
+- Use existing UI design system primitives (`@/components/ui/*`) like Radix UI or shadcn/ui. Do not re-invent standard interactive elements.
+- Ensure semantic HTML (`<main>`, `<nav>`, `<article>`, `<section>`, `<button>`).
 
 1. **Tailwind CSS Practices:**
 
-* Use `clsx` or `cn()` (Tailwind Merge) utility for dynamic class merging:
+- Use `clsx` or `cn()` (Tailwind Merge) utility for dynamic class merging:
 
 ```typescript
 import { cn } from '@/lib/utils';
@@ -126,18 +130,18 @@ export function Card({ className, ...props }: CardProps) {
 
 ```
 
-* Avoid inline styles (`style={{ ... }}`) unless dynamic CSS variables are required.
+- Avoid inline styles (`style={{ ... }}`) unless dynamic CSS variables are required.
 
 ---
 
 ## 6. Guardrails & Safety Invariants
 
-* **Do NOT** alter existing exported interface keys or API contracts unless explicitly instructed.
-* **Do NOT** suppress TypeScript errors with `@ts-ignore` or `@ts-nocheck`. Fix the underlying type signature.
-* **Do NOT** add external npm dependencies without evaluating if standard browser APIs or existing utilities suffice.
-* **Do NOT** write hardcoded strings or credentials; use typed environment variables (`process.env.NEXT_PUBLIC_*`).
+- **Do NOT** alter existing exported interface keys or API contracts unless explicitly instructed.
+- **Do NOT** suppress TypeScript errors with `@ts-ignore` or `@ts-nocheck`. Fix the underlying type signature.
+- **Do NOT** add external npm dependencies without evaluating if standard browser APIs or existing utilities suffice.
+- **Do NOT** write hardcoded strings or credentials; use typed environment variables (`process.env.NEXT_PUBLIC_*`).
 
-```jsx
+```js
 
 ---
 

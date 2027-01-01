@@ -1,14 +1,14 @@
 # Snippet: useCallback Keeping a Handler Reference Stable Across Renders
 
-```jsx
+```js
 function SearchBox({ onSearch }) {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
   const handleSubmit = useCallback(
     (e) => {
       e.preventDefault();
       onSearch(text);
     },
-    [text, onSearch]
+    [text, onSearch],
   );
   return (
     <form onSubmit={handleSubmit}>

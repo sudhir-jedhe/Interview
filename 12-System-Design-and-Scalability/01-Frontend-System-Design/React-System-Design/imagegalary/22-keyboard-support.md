@@ -21,7 +21,7 @@ Escape
 
 ---
 
-```jsx
+```js
 useEffect(() => {
   function handleKeyDown(event) {
     if (event.key === "Escape") {
@@ -44,4 +44,3 @@ useEffect(() => {
 ```
 
 ---
-

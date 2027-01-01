@@ -4,7 +4,7 @@ Every `page.tsx` under a dynamic segment receives a `params` prop, and every pag
 
 ## `params`: path segment values
 
-```tsx
+```js
 // app/blog/[slug]/page.tsx
 export default async function BlogPost({
   params,
@@ -22,7 +22,7 @@ In Next.js 15, `params` (and `searchParams`) are **Promises** — you must `awai
 
 ## `searchParams`: the query string
 
-```tsx
+```js
 // app/products/page.tsx
 export default async function ProductsPage({
   searchParams,
@@ -48,4 +48,4 @@ Reading `searchParams` opts a page into **dynamic rendering** at request time, b
 
 `params` and `searchParams` are only injected into `page.tsx` and `layout.tsx` (params only, layouts never receive `searchParams` — that's intentional, since layouts persist across sibling pages with different query strings and re-rendering a layout on every search param change would defeat the purpose of layout persistence). If a deeply nested Server Component needs the slug, pass it down as a regular prop from the page rather than trying to re-read route params from an arbitrary component — there's no hook for that on the server.
 
-The interview-ready summary: params describe *where* you are (path shape, known at build or request time), searchParams describe *how* you're viewing it (filters, pagination, sort — usually only known at request time), and that distinction is exactly why one participates in static generation and the other forces dynamic rendering.
+The interview-ready summary: params describe _where_ you are (path shape, known at build or request time), searchParams describe _how_ you're viewing it (filters, pagination, sort — usually only known at request time), and that distinction is exactly why one participates in static generation and the other forces dynamic rendering.

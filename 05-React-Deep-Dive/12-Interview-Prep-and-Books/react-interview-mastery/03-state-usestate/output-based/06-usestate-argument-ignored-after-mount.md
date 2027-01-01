@@ -1,12 +1,12 @@
 # Does Clicking "Reset" Actually Reset `count` Visually? What's the Surprise?
 
-```jsx
+```js
 function Timer({ initialCount }) {
   const [count, setCount] = React.useState(initialCount);
   return (
     <div>
       <p>{count}</p>
-      <button onClick={() => setCount(c => c + 1)}>+1</button>
+      <button onClick={() => setCount((c) => c + 1)}>+1</button>
       <button onClick={() => setCount(initialCount)}>Reset</button>
     </div>
   );

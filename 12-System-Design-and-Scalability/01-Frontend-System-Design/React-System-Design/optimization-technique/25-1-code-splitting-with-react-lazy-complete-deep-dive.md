@@ -84,7 +84,7 @@ Uses:
 
 ## Example — Basic React.lazy
 
-```jsx
+```js
 import React, { Suspense, lazy } from "react";
 
 const Profile = lazy(() => import("./Profile"));
@@ -111,7 +111,7 @@ Result:
 
 ## Example — Route-Based Splitting
 
-```jsx
+```js
 import React, { Suspense, lazy } from "react";
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
@@ -157,7 +157,7 @@ Used in Vercel dashboard, LinkedIn feed, Slack workspace.
 
 ### Example 1 — Delayed loading (chunk name)
 
-```jsx
+```js
 const Chart = lazy(
   () =>
     import(
@@ -175,7 +175,7 @@ Bundlers name chunks for better dev experience.
 
 ### Example 2 — Multiple lazy components
 
-```jsx
+```js
 const Modal = lazy(() => import("./Modal"));
 
 const Notifications = lazy(() => import("./Notifications"));
@@ -192,7 +192,7 @@ React Suspense wraps them together.
 
 ### Example 3 — Preload before user needs
 
-```jsx
+```js
 const Chart = lazy(() => import("./Chart"));
 
 function preload() {
@@ -202,7 +202,7 @@ function preload() {
 
 Trigger `preload()` on hover:
 
-```jsx
+```js
 <button onMouseEnter={preload}>Show Chart</button>
 ```
 
@@ -224,13 +224,13 @@ Fallback should be:
 
 Bad fallback:
 
-```jsx
+```js
 <p>Loading everything...</p>
 ```
 
 Great fallback:
 
-```jsx
+```js
 <Skeleton width={200} height={80} />
 ```
 
@@ -281,4 +281,3 @@ Reduces CLS.
 Result: sub-second interactions on large enterprise apps.
 
 ---
-

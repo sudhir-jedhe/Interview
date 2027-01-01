@@ -15,25 +15,20 @@ In React, components define the UI. You can write them as **Functions** (the mod
 
 ### Code Comparison
 
-```tsx
+```js
 // ✅ Modern Function Component
-import { useState } from 'react';
+import { useState } from "react";
 
 function FunctionalCounter({ initialCount }) {
   const [count, setCount] = useState(initialCount);
 
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
 }
-
 ```
 
-```tsx
+```js
 // ⚠️ Legacy Class Component
-import React, { Component } from 'react';
+import React, { Component } from "react";
 
 class ClassCounter extends Component {
   constructor(props) {
@@ -49,7 +44,6 @@ class ClassCounter extends Component {
     );
   }
 }
-
 ```
 
 ---
@@ -70,7 +64,7 @@ Both **State** and **Props** hold data that determines what a component renders,
 
 ## Visualizing Props vs. State
 
-```jsx
+```js
 ┌─────────────────────────────────────────────────────────────┐
 │ PARENT COMPONENT                                            │
 │   const [theme, setTheme] = useState('dark');  <-- State    │

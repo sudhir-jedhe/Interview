@@ -10,7 +10,7 @@ React automatically discovers these tags, hoists them to the document `<head>`, 
 
 You no longer need to manage top-level wrappers or state lifecycles to set page metadata. Simply declare the `<title>` and `<meta>` tags inside the component that requires them:
 
-```tsx
+```js
 export function BlogPost({ post }: { post: { title: string; summary: string } }) {
   return (
     <article>
@@ -36,7 +36,7 @@ When rendered, React prevents these tags from appearing in the DOM `<body>` and 
 
 When multiple components in the tree define a `<title>` or the same `<meta>` tag, React applies a **nearest-leaf / deepest-component-wins** rule:
 
-```tsx
+```js
 // 1. Root Layout sets the default title
 function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -61,8 +61,8 @@ function SettingsPage() {
 
 ```
 
-* When `SettingsPage` mounts, the document title becomes **"User Settings"**.
-* If `SettingsPage` unmounts (e.g., the user navigates away), React automatically reverts the `<title>` back to **"Default App Title"**.
+- When `SettingsPage` mounts, the document title becomes **"User Settings"**.
+- If `SettingsPage` unmounts (e.g., the user navigates away), React automatically reverts the `<title>` back to **"Default App Title"**.
 
 ---
 
@@ -70,10 +70,10 @@ function SettingsPage() {
 
 React matches and deduplicates metadata based on standard HTML identifying attributes:
 
-* **Named Meta:** `<meta name="...">` is keyed and deduplicated by its `name` attribute.
-* **Open Graph / Property Meta:** `<meta property="...">` is keyed by its `property` attribute.
-* **HTTP Equiv:** `<meta http-equiv="...">` is keyed by `http-equiv`.
-* **Rel Links:** `<link rel="...">` is keyed by `rel` and `href`.
+- **Named Meta:** `<meta name="...">` is keyed and deduplicated by its `name` attribute.
+- **Open Graph / Property Meta:** `<meta property="...">` is keyed by its `property` attribute.
+- **HTTP Equiv:** `<meta http-equiv="...">` is keyed by `http-equiv`.
+- **Rel Links:** `<link rel="...">` is keyed by `rel` and `href`.
 
 If two mounted components define `<meta name="description" content="...">`, the deeper component's `content` value overrides the ancestor's value in `<head>`.
 
@@ -83,9 +83,9 @@ If two mounted components define `<meta name="description" content="...">`, the 
 
 During Server-Side Rendering or React Server Components (RSC) execution:
 
-* React discovers all `<title>` and `<meta>` tags during the server render pass.
-* It places them into the initial `<head>` chunk of the streamed HTML response before the body chunks are sent.
-* **SEO-Ready:** Search engine crawlers receive fully populated, accurate `<title>` and Open Graph tags in the initial HTML payload without requiring client-side JavaScript execution.
+- React discovers all `<title>` and `<meta>` tags during the server render pass.
+- It places them into the initial `<head>` chunk of the streamed HTML response before the body chunks are sent.
+- **SEO-Ready:** Search engine crawlers receive fully populated, accurate `<title>` and Open Graph tags in the initial HTML payload without requiring client-side JavaScript execution.
 
 ---
 

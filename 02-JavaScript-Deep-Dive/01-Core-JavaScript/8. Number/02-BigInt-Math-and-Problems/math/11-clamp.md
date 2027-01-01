@@ -22,7 +22,7 @@ console.log(clampNumber(-2, -1, 0)); // -1
 - `Math.min(num, Math.max(a, b))` ensures `num` is not larger than the largest of `a` or `b`.
 - `Math.min(a, b)` returns the smaller of the two numbers.
 - The outer `Math.max` ensures that `num` is not smaller than the smallest of `a` or `b`.
-  
+
 The function effectively "clamps" the number within the range `[min(a, b), max(a, b)]`.
 
 ### 2. **Convert a Number to a Safe Integer**
@@ -32,12 +32,12 @@ JavaScript has a concept of "safe integers" defined by `Number.MIN_SAFE_INTEGER`
 #### Implementation
 
 ```javascript
-const toSafeInteger = num =>
+const toSafeInteger = (num) =>
   Math.round(
-    Math.max(Math.min(num, Number.MAX_SAFE_INTEGER), Number.MIN_SAFE_INTEGER)
+    Math.max(Math.min(num, Number.MAX_SAFE_INTEGER), Number.MIN_SAFE_INTEGER),
   );
 
-console.log(toSafeInteger('3.2')); // 3
+console.log(toSafeInteger("3.2")); // 3
 console.log(toSafeInteger(Infinity)); // 9007199254740991
 console.log(toSafeInteger(-Infinity)); // -9007199254740991
 console.log(toSafeInteger(9007199254740992)); // 9007199254740991 (out of safe integer range)
@@ -86,7 +86,7 @@ Here's a summary of each function:
 
 These functions are commonly used in scenarios like bounding values within a certain range, ensuring numeric precision, and scaling or normalizing values.
 
-*******************
+---
 
 # `clamp.md`** – Detailed JavaScript Explanation**
 
@@ -121,9 +121,9 @@ Your implementation is correct and supports bounds supplied in either order.
 const clampNumber = (num, a, b) =>
   Math.max(Math.min(num, Math.max(a, b)), Math.min(a, b));
 
-console.log(clampNumber(2, 3, 5));   // 3
+console.log(clampNumber(2, 3, 5)); // 3
 console.log(clampNumber(1, -1, -5)); // -1
-console.log(clampNumber(10, 5, 7));  // 7
+console.log(clampNumber(10, 5, 7)); // 7
 console.log(clampNumber(-2, -1, 0)); // -1
 ```
 
@@ -141,7 +141,7 @@ function clampNumber(num, a, b) {
 
 console.log(clampNumber(12, 0, 10)); // 10
 console.log(clampNumber(-5, 0, 10)); // 0
-console.log(clampNumber(5, 0, 10));  // 5
+console.log(clampNumber(5, 0, 10)); // 5
 ```
 
 ### **Dry run**
@@ -171,7 +171,7 @@ Final result: `10`.
 
 For example, in React:
 
-```jsx
+```js
 function VolumeControl() {
   const [volume, setVolume] = React.useState(50);
 
@@ -203,7 +203,7 @@ However, JavaScript cannot represent every integer precisely beyond a certain li
 
 The safe integer range is:
 
-\\[  - (2^{53}-1) \leq n \leq 2^{53}-1  \\]
+\\[ - (2^{53}-1) \leq n \leq 2^{53}-1 \\]
 
 These are the built-in constants:
 
@@ -227,15 +227,12 @@ Both expressions evaluate to the same JavaScript number because the second integ
 ### **Your implementation**
 
 ```javascript
-const toSafeInteger = num =>
+const toSafeInteger = (num) =>
   Math.round(
-    Math.max(
-      Math.min(num, Number.MAX_SAFE_INTEGER),
-      Number.MIN_SAFE_INTEGER
-    )
+    Math.max(Math.min(num, Number.MAX_SAFE_INTEGER), Number.MIN_SAFE_INTEGER),
   );
 
-console.log(toSafeInteger('3.2')); // 3
+console.log(toSafeInteger("3.2")); // 3
 console.log(toSafeInteger(Infinity)); // 9007199254740991
 console.log(toSafeInteger(-Infinity)); // -9007199254740991
 console.log(toSafeInteger(9007199254740992));
@@ -263,15 +260,12 @@ function toSafeInteger(value) {
   }
 
   return Math.round(
-    Math.max(
-      Number.MIN_SAFE_INTEGER,
-      Math.min(num, Number.MAX_SAFE_INTEGER)
-    )
+    Math.max(Number.MIN_SAFE_INTEGER, Math.min(num, Number.MAX_SAFE_INTEGER)),
   );
 }
 
-console.log(toSafeInteger('3.7')); // 4
-console.log(toSafeInteger('abc')); // 0
+console.log(toSafeInteger("3.7")); // 4
+console.log(toSafeInteger("abc")); // 0
 console.log(toSafeInteger(Infinity)); // 9007199254740991
 console.log(toSafeInteger(-Infinity)); // -9007199254740991
 ```
@@ -329,14 +323,12 @@ The input value is halfway through its range, so the output is also halfway thro
 
 ```javascript
 const mapNumRange = (num, inMin, inMax, outMin, outMax) =>
-  ((num - inMin) * (outMax - outMin)) /
-    (inMax - inMin) +
-  outMin;
+  ((num - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
 
-console.log(mapNumRange(5, 0, 10, 0, 100));   // 50
-console.log(mapNumRange(7, 0, 10, 0, 100));   // 70
-console.log(mapNumRange(0, 0, 100, 0, 1));    // 0
-console.log(mapNumRange(100, 0, 100, 0, 1));  // 1
+console.log(mapNumRange(5, 0, 10, 0, 100)); // 50
+console.log(mapNumRange(7, 0, 10, 0, 100)); // 70
+console.log(mapNumRange(0, 0, 100, 0, 1)); // 0
+console.log(mapNumRange(100, 0, 100, 0, 1)); // 1
 ```
 
 ### **Dry run**
@@ -407,14 +399,10 @@ A safer implementation:
 ```javascript
 function mapNumRange(num, inMin, inMax, outMin, outMax) {
   if (inMin === inMax) {
-    throw new Error('Input range cannot have identical endpoints');
+    throw new Error("Input range cannot have identical endpoints");
   }
 
-  return (
-    ((num - inMin) * (outMax - outMin)) /
-      (inMax - inMin) +
-    outMin
-  );
+  return ((num - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
 }
 ```
 

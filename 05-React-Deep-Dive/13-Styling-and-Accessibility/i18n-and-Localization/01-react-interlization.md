@@ -72,7 +72,7 @@ Import this `i18n.js` file at the root entry point of your application (e.g., `m
 
 Use the `useTranslation` hook inside your components to retrieve the translation function (`t`) and the language-switching function (`i18n.changeLanguage`).
 
-```jsx
+```js
 import React from "react";
 import { useTranslation } from "react-i18next";
 
@@ -158,7 +158,7 @@ Rather than reinventing how dates, numbers, or pluralization rules work across d
 - `<FormattedMessage>`: Translates text strings using unique IDs and supports variable interpolation.
 - `<FormattedNumber>`: Formats raw numbers, percentages, and currencies based on regional rules (e.g., currency symbols, decimal vs. comma separators).
 - `<FormattedDate>` & `<FormattedTime>`: Converts raw JavaScript `Date` objects into localized date and time strings.
-- `<FormattedRelativeTime>`: Automatically displays relative time expressions like *"2 days ago"* or *"in 5 minutes"* and can update dynamically over time.
+- `<FormattedRelativeTime>`: Automatically displays relative time expressions like _"2 days ago"_ or _"in 5 minutes"_ and can update dynamically over time.
 - `<FormattedList>`: Joins arrays of strings or components into a grammatically correct localized list (e.g., "A, B, and C" vs. "A, B y C").
 
 #### 2. Native Support for ICU MessageFormat
@@ -167,7 +167,7 @@ One of `react-intl`'s strongest features is its full support for the **ICU Messa
 
 - **Pluralization:** Automatically handling singular, plural, and zero-count variations depending on the language's specific rules (some languages have multiple plural forms).
 
-```jsx
+```js
 <FormattedMessage
   id="cart.items"
   defaultMessage="{count, plural, one {1 item} other {# items}}"
@@ -175,13 +175,13 @@ One of `react-intl`'s strongest features is its full support for the **ICU Messa
 />
 ```
 
-- **Select/Gender Conditioning:** Switching text based on variables like gender or user status (e.g., *"{gender, select, male {He liked this} female {She liked this} other {They liked this}}"*).
+- **Select/Gender Conditioning:** Switching text based on variables like gender or user status (e.g., _"{gender, select, male {He liked this} female {She liked this} other {They liked this}}"_).
 
 #### 3. The `useIntl` Hook (Imperative API)
 
 While components are great for UI trees, you often need formatted strings outside of JSX—such as for HTML `title` tags, `aria-label` attributes, form validation errors, or browser notifications. The `useIntl` hook gives you direct access to formatting functions like `intl.formatMessage()` and `intl.formatDate()` anywhere inside your functional components.
 
-```jsx
+```js
 import { useIntl } from "react-intl";
 
 function MyComponent() {

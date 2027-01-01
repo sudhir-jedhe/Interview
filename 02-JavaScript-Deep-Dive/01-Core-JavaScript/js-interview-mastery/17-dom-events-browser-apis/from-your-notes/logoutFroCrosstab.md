@@ -1,4 +1,4 @@
-To immediately log a user out of **all open tabs and windows** simultaneously—including the current tab where the logout button was clicked—you can combine the `storage` event listener with a **`BroadcastChannel` API** or a **`storage` event trick** (since the native `storage` event only fires in *other* tabs, not the tab that made the change).
+To immediately log a user out of **all open tabs and windows** simultaneously—including the current tab where the logout button was clicked—you can combine the `storage` event listener with a **`BroadcastChannel` API** or a **`storage` event trick** (since the native `storage` event only fires in _other_ tabs, not the tab that made the change).
 
 Here is the complete implementation using **React, Redux Toolkit, and React Router**.
 
@@ -8,14 +8,14 @@ Here is the complete implementation using **React, Redux Toolkit, and React Rout
 
 Using the `BroadcastChannel` API is the most reliable modern way to communicate instantly across all tabs (including the active one).
 
-```jsx
-import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { logout } from './authSlice'; // Path to your Redux auth slice
+```js
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { logout } from "./authSlice"; // Path to your Redux auth slice
 
 // Create a unique channel for auth events
-const authChannel = new BroadcastChannel('auth_channel');
+const authChannel = new BroadcastChannel("auth_channel");
 
 export const useGlobalLogout = () => {
   const dispatch = useDispatch();
@@ -23,15 +23,15 @@ export const useGlobalLogout = () => {
 
   useEffect(() => {
     const handleLogoutBroadcast = (event) => {
-      if (event.data === 'LOGOUT') {
+      if (event.data === "LOGOUT") {
         // 1. Clear local storage token if not already cleared
-        localStorage.removeItem('auth_token');
+        localStorage.removeItem("auth_token");
 
         // 2. Clear Redux state
         dispatch(logout());
 
         // 3. Redirect to login screen across all tabs
-        navigate('/login', { replace: true });
+        navigate("/login", { replace: true });
       }
     };
 
@@ -47,21 +47,20 @@ export const useGlobalLogout = () => {
   // Function to trigger logout globally across all tabs
   const triggerGlobalLogout = () => {
     // 1. Clear LocalStorage
-    localStorage.removeItem('auth_token');
+    localStorage.removeItem("auth_token");
 
     // 2. Clear local Redux state
     dispatch(logout());
 
     // 3. Broadcast logout signal to all OTHER tabs
-    authChannel.postMessage('LOGOUT');
+    authChannel.postMessage("LOGOUT");
 
     // 4. Redirect current tab
-    navigate('/login', { replace: true });
+    navigate("/login", { replace: true });
   };
 
   return { triggerGlobalLogout };
 };
-
 ```
 
 ---
@@ -70,10 +69,10 @@ export const useGlobalLogout = () => {
 
 Wrap your authenticated router structure with a layout component that calls the hook so the listener is always active.
 
-```jsx
-import React from 'react';
-import { Outlet } from 'react-router-dom';
-import { useGlobalLogout } from './useGlobalLogout';
+```js
+import React from "react";
+import { Outlet } from "react-router-dom";
+import { useGlobalLogout } from "./useGlobalLogout";
 
 const AuthAppLayout = () => {
   // Keeps the cross-tab listener active on all protected views
@@ -89,7 +88,6 @@ const AuthAppLayout = () => {
 };
 
 export default AuthAppLayout;
-
 ```
 
 ---
@@ -98,16 +96,16 @@ export default AuthAppLayout;
 
 Now, whenever a user clicks "Log Out" in any tab, `triggerGlobalLogout` will clear local storage, dispatch Redux clearance, push the broadcast signal, and route every open window to `/login` instantaneously.
 
-```jsx
-import React from 'react';
-import { useGlobalLogout } from './useGlobalLogout';
+```js
+import React from "react";
+import { useGlobalLogout } from "./useGlobalLogout";
 
 const UserProfile = () => {
   const { triggerGlobalLogout } = useGlobalLogout();
 
   return (
-    <button 
-      onClick={triggerGlobalLogout} 
+    <button
+      onClick={triggerGlobalLogout}
       className="bg-red-600 text-white px-4 py-2 rounded font-medium hover:bg-red-700"
     >
       Log Out From All Tabs
@@ -116,5 +114,4 @@ const UserProfile = () => {
 };
 
 export default UserProfile;
-
 ```

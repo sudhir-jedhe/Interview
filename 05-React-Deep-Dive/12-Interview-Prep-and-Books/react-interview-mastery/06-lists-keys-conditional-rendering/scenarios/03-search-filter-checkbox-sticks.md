@@ -1,19 +1,19 @@
 # Scenario: Search-filtered list causes checkboxes to "stick" to the wrong row
 
-You're building a multi-select table with a search box that filters visible rows. Users report that after typing a search term, checking a box, then clearing the search, a *different* row than the one they checked appears checked.
+You're building a multi-select table with a search box that filters visible rows. Users report that after typing a search term, checking a box, then clearing the search, a _different_ row than the one they checked appears checked.
 
 **Approach:** The filtered rows are being rendered with index-based keys, so filtering (which changes which items occupy which index) reassigns each row's component instance — and its local checkbox state — to whatever item now lands at that index:
 
-```jsx
+```js
 // Buggy: filtering changes indices, state sticks to position
-{filteredRows.map((row, i) => (
-  <Row key={i} row={row} />
-))}
+{
+  filteredRows.map((row, i) => <Row key={i} row={row} />);
+}
 ```
 
 The fix, as usual, is a stable key from the data, and — more importantly for this case — lifting "checked" state out of the row component entirely into a parent-level `Set` of selected IDs, so the checked state is tied to the row's identity rather than to any component instance:
 
-```jsx
+```js
 function Table({ rows }) {
   const [selected, setSelected] = useState(new Set());
   const toggle = (id) =>

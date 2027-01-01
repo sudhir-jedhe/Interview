@@ -8,9 +8,9 @@ The hook accepts a `getKey` function `(pageIndex, previousPageData) => key | nul
 
 ```javascript
 // useSWRInfinite.js
-import { useState, useCallback, useEffect, useRef } from 'react';
-import { useSWR } from './useSWR';
-import { globalSWRStore } from './swrStore';
+import { useState, useCallback, useEffect, useRef } from "react";
+import { useSWR } from "./useSWR";
+import { globalSWRStore } from "./swrStore";
 
 export function useSWRInfinite(getKey, fetcher, options = {}) {
   const [size, setSize] = useState(1);
@@ -64,13 +64,14 @@ export function useSWRInfinite(getKey, fetcher, options = {}) {
         globalSWRStore.revalidate(key, fetcherRef.current);
       }
     });
-  }, [pageKeys.join(',')]);
+  }, [pageKeys.join(",")]);
 
   // 4. Determine if reaching the end
   const isEmpty = data?.[0]?.length === 0;
   const isReachingEnd =
     isEmpty ||
-    (data.length > 0 && getKeyRef.current(data.length, data[data.length - 1]) === null);
+    (data.length > 0 &&
+      getKeyRef.current(data.length, data[data.length - 1]) === null);
 
   const loadMore = useCallback(() => {
     if (!isReachingEnd && !isValidating) {
@@ -82,8 +83,8 @@ export function useSWRInfinite(getKey, fetcher, options = {}) {
   const flatData = data.flat();
 
   return {
-    data,              // 2D Array of pages
-    flatData,          // Flattened 1D Array of all items
+    data, // 2D Array of pages
+    flatData, // Flattened 1D Array of all items
     error,
     size,
     setSize,
@@ -93,16 +94,15 @@ export function useSWRInfinite(getKey, fetcher, options = {}) {
     isReachingEnd,
   };
 }
-
 ```
 
 ---
 
 ### Step 2: Use in an Infinite Scrolling Component
 
-```jsx
-import React, { useRef, useEffect } from 'react';
-import { useSWRInfinite } from './useSWRInfinite';
+```js
+import React, { useRef, useEffect } from "react";
+import { useSWRInfinite } from "./useSWRInfinite";
 
 const PAGE_SIZE = 10;
 
@@ -144,30 +144,31 @@ export function InfinitePostList() {
   }, [loadMore, isReachingEnd, isValidating]);
 
   return (
-    <div style={{ maxWidth: 600, margin: '0 auto' }}>
+    <div style={{ maxWidth: 600, margin: "0 auto" }}>
       <h2>Infinite Posts Feed</h2>
 
       {isLoading && <p>Loading initial posts...</p>}
-      {error && <p style={{ color: 'red' }}>Error: {error.message}</p>}
+      {error && <p style={{ color: "red" }}>Error: {error.message}</p>}
 
       <ul>
         {posts.map((post) => (
           <li key={post.id} style={{ marginBottom: 12 }}>
-            <strong>#{post.id}: {post.title}</strong>
+            <strong>
+              #{post.id}: {post.title}
+            </strong>
             <p>{post.body}</p>
           </li>
         ))}
       </ul>
 
       {/* Intersection Sentinel */}
-      <div ref={sentinelRef} style={{ height: 20, textAlign: 'center' }}>
+      <div ref={sentinelRef} style={{ height: 20, textAlign: "center" }}>
         {isValidating && <p>Loading next page...</p>}
         {isReachingEnd && <p>🎉 You have reached the end!</p>}
       </div>
     </div>
   );
 }
-
 ```
 
 ---
@@ -185,5 +186,5 @@ getKey returns null ────────────────────
 
 ```
 
-* **Independent Page Caching:** Each page key (e.g., `_page=1`, `_page=2`) is stored independently in `SWRStore`, enabling instant back-navigation and individual cache revalidation.
-* **Auto-Termination:** Returning `null` from `getKey` cleanly stops observers and buttons from dispatching redundant requests.
+- **Independent Page Caching:** Each page key (e.g., `_page=1`, `_page=2`) is stored independently in `SWRStore`, enabling instant back-navigation and individual cache revalidation.
+- **Auto-Termination:** Returning `null` from `getKey` cleanly stops observers and buttons from dispatching redundant requests.

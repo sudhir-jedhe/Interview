@@ -4,9 +4,9 @@
 
 ## DOM node refs: the `null` initial value pattern
 
-```tsx
+```js
 function TextInput() {
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef < HTMLInputElement > null;
 
   const focus = () => {
     inputRef.current?.focus(); // must optional-chain: current might still be null
@@ -25,7 +25,7 @@ Always initialize DOM refs with `null` and type them as `useRef<HTMLInputElement
 
 **A common mistake:** passing a non-null initial value or asserting the type as non-nullable to avoid the optional chaining:
 
-```tsx
+```js
 // Avoid: lies about current always being present
 const inputRef = useRef<HTMLInputElement>(null!);
 inputRef.current.focus(); // compiles, but crashes if called before mount
@@ -35,9 +35,9 @@ This is the same class of risk as the `!` non-null assertion operator covered in
 
 ## Mutable value refs: for values, not DOM nodes
 
-```tsx
+```js
 function StopwatchTimer() {
-  const intervalRef = useRef<number | null>(null);
+  const intervalRef = (useRef < number) | (null > null);
 
   const start = () => {
     intervalRef.current = window.setInterval(() => {
@@ -67,7 +67,7 @@ Here, `useRef<number | null>(null)` holds a plain mutable value (an interval ID)
 
 `useRef`'s overloads change behavior based on what you pass:
 
-```tsx
+```js
 useRef<T>(initialValue: T): MutableRefObject<T>;         // current: T, always mutable
 useRef<T>(initialValue: T | null): RefObject<T>;         // current: T | null, read-only .current in the type (React sets it)
 useRef<T = undefined>(): MutableRefObject<T | undefined>; // no initial value at all
@@ -77,4 +77,4 @@ Calling `useRef<HTMLInputElement>(null)` matches the second overload, producing 
 
 ## Interview framing
 
-The key distinction to articulate: a DOM ref's `null` represents "not yet mounted / already unmounted," managed entirely by React, and should always be handled with `?.` or an explicit guard. A mutable value ref's type (including any `null` in it) is *your* domain model, assigned and read directly by your own code, with no React lifecycle semantics attached to it.
+The key distinction to articulate: a DOM ref's `null` represents "not yet mounted / already unmounted," managed entirely by React, and should always be handled with `?.` or an explicit guard. A mutable value ref's type (including any `null` in it) is _your_ domain model, assigned and read directly by your own code, with no React lifecycle semantics attached to it.

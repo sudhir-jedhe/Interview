@@ -20,16 +20,14 @@ Add your custom utilities to your main CSS file (e.g., `globals.css` or `index.c
 @utility content-auto {
   content-visibility: auto;
 }
-
 ```
 
 **Usage in HTML / JSX:**
 
-```jsx
+```js
 <pre className="tab-4 hover:content-auto">
   <code>const x = 10;</code>
 </pre>
-
 ```
 
 ---
@@ -48,16 +46,12 @@ You can reference design tokens defined in your `@theme` block inside a `@utilit
 @utility neon-glow {
   box-shadow: 0 0 15px var(--color-neon-cyan);
 }
-
 ```
 
 **Usage:**
 
-```jsx
-<button className="neon-glow hover:opacity-80">
-  Glowing Action
-</button>
-
+```js
+<button className="neon-glow hover:opacity-80">Glowing Action</button>
 ```
 
 ---
@@ -78,22 +72,18 @@ For utilities that should accept dynamic or custom scale values (like `inset-sha
 @utility perspective-* {
   perspective: --value(integer);
 }
-
 ```
 
 **Usage:**
 
-```jsx
-<div className="scroll-m-4 hover:perspective-500">
-  Content
-</div>
-
+```js
+<div className="scroll-m-4 hover:perspective-500">Content</div>
 ```
 
 ---
 
 ### Key Advantages of `@utility` over Standard CSS Classes
 
-* **Full Variant Compatibility:** Standard custom CSS classes like `.my-button` cannot be prefixed with `hover:my-button` or `md:my-button` out of the box. Utilities declared via `@utility` integrate directly into the compiler's variant pipeline.
-* **Dead Code Pruning:** Tailwind will only include the `@utility` in your compiled bundle if the class name is actually used in your template files.
-* **No `tailwind.config.js` Plugins Needed:** Replaces the legacy `addUtilities()` JavaScript plugin API with a pure CSS approach.
+- **Full Variant Compatibility:** Standard custom CSS classes like `.my-button` cannot be prefixed with `hover:my-button` or `md:my-button` out of the box. Utilities declared via `@utility` integrate directly into the compiler's variant pipeline.
+- **Dead Code Pruning:** Tailwind will only include the `@utility` in your compiled bundle if the class name is actually used in your template files.
+- **No `tailwind.config.js` Plugins Needed:** Replaces the legacy `addUtilities()` JavaScript plugin API with a pure CSS approach.

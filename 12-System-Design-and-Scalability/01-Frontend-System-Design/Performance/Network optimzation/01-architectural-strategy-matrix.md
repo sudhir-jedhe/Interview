@@ -1,7 +1,7 @@
 In Front-End System Design, **Latency Minimization** and **Data Transfer Optimization** are twin objectives aimed at eliminating round-trip delays ($RTT$) and reducing payload sizes over the wire.
 
-* **Latency Minimization** focuses on reducing the time it takes for a request to travel, execute, and return (improving TTFB and interactive readiness).
-* **Data Transfer Optimization** focuses on reducing the actual byte size of payloads sent over the network (conserving bandwidth and lowering parse times).
+- **Latency Minimization** focuses on reducing the time it takes for a request to travel, execute, and return (improving TTFB and interactive readiness).
+- **Data Transfer Optimization** focuses on reducing the actual byte size of payloads sent over the network (conserving bandwidth and lowering parse times).
 
 ---
 
@@ -28,13 +28,13 @@ In Front-End System Design, **Latency Minimization** and **Data Transfer Optimiz
 
 Serving assets or pre-rendering HTML from a single centralized server forces remote users to endure massive round-trip latencies ($RTT$).
 
-* **Edge SSR / Edge Functions:** Deploy server-side rendering or API middleware to CDN edge nodes (e.g., Cloudflare Workers, Vercel Edge, AWS CloudFront Functions). The request is processed physically close to the user, drastically lowering Time to First Byte (TTFB).
+- **Edge SSR / Edge Functions:** Deploy server-side rendering or API middleware to CDN edge nodes (e.g., Cloudflare Workers, Vercel Edge, AWS CloudFront Functions). The request is processed physically close to the user, drastically lowering Time to First Byte (TTFB).
 
 ### B. Protocol Modernization (HTTP/3 & QUIC)
 
 Upgrading server configurations from HTTP/1.1 or HTTP/2 to **HTTP/3 (QUIC)** eliminates Head-of-Line (HoL) blocking at the transport layer.
 
-* **Benefits:** QUIC operates over UDP with built-in encryption handshakes, reducing TLS connection setup times from 2-3 $RTT$ to 0-1 $RTT$, and gracefully handles packet loss on volatile mobile networks.
+- **Benefits:** QUIC operates over UDP with built-in encryption handshakes, reducing TLS connection setup times from 2-3 $RTT$ to 0-1 $RTT$, and gracefully handles packet loss on volatile mobile networks.
 
 ### C. Resource Prioritization & Speculative Loading
 
@@ -49,16 +49,15 @@ Do not wait for the browser parser to discover critical assets or for a user to 
 
 <!-- Speculative Rules API: Pre-renders next likely page in background -->
 <script type="speculationrules">
-{
-  "prerender": [
-    {
-      "source": "list",
-      "urls": ["/checkout", "/profile"]
-    }
-  ]
-}
+  {
+    "prerender": [
+      {
+        "source": "list",
+        "urls": ["/checkout", "/profile"]
+      }
+    ]
+  }
 </script>
-
 ```
 
 ---
@@ -69,22 +68,22 @@ Do not wait for the browser parser to discover critical assets or for a user to 
 
 Text assets (HTML, CSS, JS, JSON) should reach the browser using modern compression algorithms.
 
-* **Brotli (`br`):** Replace standard Gzip with Brotli. Brotli routinely achieves **15–25% smaller payload sizes** than Gzip for web text assets.
-* **Binary Serialization (Protobuf / FlatBuffers):** For data-intensive APIs (e.g., financial dashboards, real-time analytics), replace large JSON strings with binary payloads using **Protocol Buffers (Protobuf)**. Binary data eliminates JSON string parsing overhead and reduces wire payload sizes by up to 60%.
+- **Brotli (`br`):** Replace standard Gzip with Brotli. Brotli routinely achieves **15–25% smaller payload sizes** than Gzip for web text assets.
+- **Binary Serialization (Protobuf / FlatBuffers):** For data-intensive APIs (e.g., financial dashboards, real-time analytics), replace large JSON strings with binary payloads using **Protocol Buffers (Protobuf)**. Binary data eliminates JSON string parsing overhead and reduces wire payload sizes by up to 60%.
 
 ### B. Payload Shaping & Precision Querying
 
 Over-fetching (requesting unused fields) and under-fetching (making multiple chained requests) waste bandwidth and introduce waterfall latency.
 
-* **GraphQL Field Selection:** Allow front-end clients to request *only* the specific fields needed for the current component tree.
-* **JSON Masking / Sparse Fieldsets (REST):** Implement field filtering query parameters in REST endpoints (`GET /users?fields=id,name,avatar`).
+- **GraphQL Field Selection:** Allow front-end clients to request _only_ the specific fields needed for the current component tree.
+- **JSON Masking / Sparse Fieldsets (REST):** Implement field filtering query parameters in REST endpoints (`GET /users?fields=id,name,avatar`).
 
 ### C. Automated Image & Media Optimization
 
 Images account for over 50% of the average web application's total transfer size.
 
-* Convert legacy PNG/JPEG images to **AVIF** or **WebP** formats.
-* Serve responsive variants using `srcset` and `sizes` so mobile devices don't download desktop-resolution media.
+- Convert legacy PNG/JPEG images to **AVIF** or **WebP** formats.
+- Serve responsive variants using `srcset` and `sizes` so mobile devices don't download desktop-resolution media.
 
 ---
 
@@ -96,7 +95,11 @@ When multiple UI components mount simultaneously, firing individual HTTP request
 
 ```typescript
 // src/network/batchFetcher.ts
-type RequestTask = { id: string; resolve: (data: any) => void; reject: (err: any) => void };
+type RequestTask = {
+  id: string;
+  resolve: (data: any) => void;
+  reject: (err: any) => void;
+};
 
 let requestQueue: RequestTask[] = [];
 let batchTimeout: NodeJS.Timeout | null = null;
@@ -121,7 +124,7 @@ async function flushBatch() {
 
   try {
     // Single network call fetches all requested IDs in one trip
-    const response = await fetch(`/api/v1/users/batch?ids=${ids.join(',')}`);
+    const response = await fetch(`/api/v1/users/batch?ids=${ids.join(",")}`);
     const dataMap = await response.json(); // Returns { "1": {...}, "2": {...} }
 
     currentQueue.forEach((task) => {
@@ -135,7 +138,6 @@ async function flushBatch() {
     currentQueue.forEach((task) => task.reject(err));
   }
 }
-
 ```
 
 ---
@@ -144,7 +146,7 @@ async function flushBatch() {
 
 Eliminate data fetching latency entirely for return views by returning cached data instantly while asynchronously revalidating in the background.
 
-```tsx
+```js
 // Using TanStack Query (React Query) / SWR for zero-latency client state
 import { useQuery } from '@tanstack/react-query';
 
@@ -171,15 +173,15 @@ Intercept network calls at the browser kernel level using a Service Worker to se
 
 ```javascript
 // service-worker.js
-const CACHE_NAME = 'api-cache-v1';
+const CACHE_NAME = "api-cache-v1";
 
-self.addEventListener('fetch', (event) => {
+self.addEventListener("fetch", (event) => {
   // Only intercept GET API requests
-  if (event.request.url.includes('/api/v1/catalog')) {
+  if (event.request.url.includes("/api/v1/catalog")) {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
         const cachedResponse = await cache.match(event.request);
-        
+
         // Fetch fresh copy in background
         const networkFetch = fetch(event.request).then((networkResponse) => {
           cache.put(event.request, networkResponse.clone());
@@ -188,11 +190,10 @@ self.addEventListener('fetch', (event) => {
 
         // Return instant cached response if available; fallback to network
         return cachedResponse || networkFetch;
-      })
+      }),
     );
   }
 });
-
 ```
 
 ---

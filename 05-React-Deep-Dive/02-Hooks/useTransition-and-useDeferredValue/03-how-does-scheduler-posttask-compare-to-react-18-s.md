@@ -9,7 +9,7 @@
 | **Layer**            | Browser engine level (W3C native API)                                                           | React Virtual DOM runtime level                                                      |
 | **Scope**            | Arbitrary JavaScript functions (API calls, analytics, calculations)                             | React state updates & component rendering                                            |
 | **Execution Model**  | Queues tasks into distinct browser priority queues (macrotasks)                                 | Breaks VDOM reconciliation into interruptible time-slices (micro-yields)             |
-| **Interruption**     | Cannot interrupt a task that is *currently running* (runs to completion unless cancelled prior) | **Interruptible**: Can pause/abort in-progress rendering if urgent user input occurs |
+| **Interruption**     | Cannot interrupt a task that is _currently running_ (runs to completion unless cancelled prior) | **Interruptible**: Can pause/abort in-progress rendering if urgent user input occurs |
 | **UI State Pending** | No built-in reactive UI state (manual tracking)                                                 | Provides `isPending` boolean to show spinners or keep old UI responsive              |
 | **Granularity**      | 3 levels: `'user-blocking'`, `'user-visible'`, `'background'`                                   | 2 levels: Urgent (direct state updates) vs. Transition (non-urgent)                  |
 
@@ -17,13 +17,13 @@
 
 ### 1. React `startTransition` (Render-Centric Priority)
 
-`startTransition` tells React: *"This state update is non-urgent. If the user clicks or types while you are rendering this, interrupt the render, handle the user event, and discard/resume the transition."*
+`startTransition` tells React: _"This state update is non-urgent. If the user clicks or types while you are rendering this, interrupt the render, handle the user event, and discard/resume the transition."_
 
-```jsx
-import { useState, useTransition } from 'react';
+```js
+import { useState, useTransition } from "react";
 
 function SearchComponent() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const [isPending, startTransition] = useTransition();
 
@@ -45,7 +45,6 @@ function SearchComponent() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -60,7 +59,7 @@ async function handleDataSync(rawPayload) {
   // Run parsing at background priority
   const processedData = await scheduler.postTask(
     () => parseHeavyPayload(rawPayload),
-    { priority: 'background' }
+    { priority: "background" },
   );
 
   // Once parsed, trigger React transition or state update
@@ -68,7 +67,6 @@ async function handleDataSync(rawPayload) {
     setAppState(processedData);
   });
 }
-
 ```
 
 ---
@@ -80,7 +78,7 @@ They are complementary rather than competing:
 ```text
 User Event (e.g., File Upload / Data Fetch)
    │
-   ├─► scheduler.postTask(..., { priority: 'background' }) 
+   ├─► scheduler.postTask(..., { priority: 'background' })
    │   └─► Offloads expensive JS calculation / parsing to low-priority browser queue
    │
    └─► React startTransition(() => setProcessedState(data))
@@ -88,5 +86,5 @@ User Event (e.g., File Upload / Data Fetch)
 
 ```
 
-* Use **`startTransition`** whenever the bottleneck is **React component tree rendering or heavy JSX reconciliation**.
-* Use **`scheduler.postTask`** whenever the bottleneck is **non-React JavaScript execution** (data crunching, telemetry, third-party scripts) that you want the browser engine to prioritize appropriately.
+- Use **`startTransition`** whenever the bottleneck is **React component tree rendering or heavy JSX reconciliation**.
+- Use **`scheduler.postTask`** whenever the bottleneck is **non-React JavaScript execution** (data crunching, telemetry, third-party scripts) that you want the browser engine to prioritize appropriately.

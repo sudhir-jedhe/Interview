@@ -1,6 +1,6 @@
 Combining React 19's **`useActionState`** and **`useOptimistic`** creates a seamless user experience for asynchronous form submissions:
 
-1. **`useOptimistic`** instantly updates the UI with expected data *before* the network request completes.
+1. **`useOptimistic`** instantly updates the UI with expected data _before_ the network request completes.
 2. **`useActionState`** handles the actual asynchronous mutation, managing server state return values, error handling, and the pending status.
 3. If the server request fails, `useOptimistic` automatically **rolls back** the UI to match the real server state.
 
@@ -10,7 +10,7 @@ Combining React 19's **`useActionState`** and **`useOptimistic`** creates a seam
 
 Here is a complete, working example of an instant comment feed where new comments appear immediately upon clicking submit, even if the backend API takes a few seconds to respond.
 
-```tsx
+```js
 import React, { useActionState, useOptimistic, useRef } from 'react';
 
 export interface Comment {
@@ -163,10 +163,10 @@ export function CommentFeed() {
        │
        └── 4. API Request Completes
              │
-             ├── SUCCESS: Server state updates (state.comments). 
+             ├── SUCCESS: Server state updates (state.comments).
              │   `useOptimistic` switches from temporary item to confirmed server item seamlessly.
              │
-             └── FAILURE: Server returns error (state.error). 
+             └── FAILURE: Server returns error (state.error).
                  `useOptimistic` automatically rolls back the temporary comment from UI!
 
 ```

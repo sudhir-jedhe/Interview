@@ -2,22 +2,21 @@
 
 ## Data
 
-```jsx
+```js
 const files = [
   {
     id: 1,
-    name: "Documents"
+    name: "Documents",
   },
   {
     id: 2,
-    name: "Images"
+    name: "Images",
   },
   {
     id: 3,
-    name: "Videos"
-  }
+    name: "Videos",
+  },
 ];
 ```
 
-***
-
+---

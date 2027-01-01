@@ -13,10 +13,14 @@ BEM stands for Block, Element, Modifier. It is a CSS naming methodology used to 
 Example:
 
 ```css
-.card {}                  /* Block */
-.card__title {}           /* Element */
-.card__button {}          /* Element */
-.card__button--primary {} /* Modifier */
+.card {
+} /* Block */
+.card__title {
+} /* Element */
+.card__button {
+} /* Element */
+.card__button--primary {
+} /* Modifier */
 ```
 
 ## **2. What is the difference between Block, Element, and Modifier?**
@@ -35,15 +39,9 @@ In React, I generally map BEM blocks to reusable components and use modifiers fo
 
 Example:
 
-```jsx
+```js
 function Button({ variant = "primary", children }) {
-  return (
-    <button
-      className={`button button--${variant}`}
-    >
-      {children}
-    </button>
-  );
+  return <button className={`button button--${variant}`}>{children}</button>;
 }
 
 export default Button;
@@ -77,9 +75,9 @@ CSS:
 Usage:
 
 ```html
-<Button variant="primary">Submit</Button>
-<Button variant="secondary">Cancel</Button>
-<Button variant="danger">Delete</Button>
+<button variant="primary">Submit</button>
+<button variant="secondary">Cancel</button>
+<button variant="danger">Delete</button>
 ```
 
 This makes styling consistent across the application.
@@ -105,15 +103,11 @@ This makes styling consistent across the application.
 
 CSS Modules example:
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button() {
-  return (
-    <button className={styles.primary}>
-      Submit
-    </button>
-  );
+  return <button className={styles.primary}>Submit</button>;
 }
 ```
 
@@ -125,13 +119,15 @@ I use modifiers to represent component states such as active, disabled, loading,
 
 Example:
 
-```jsx
+```js
 function Input({ error, disabled }) {
   const className = [
     "input",
     error && "input--error",
-    disabled && "input--disabled"
-  ].filter(Boolean).join(" ");
+    disabled && "input--disabled",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <input
@@ -174,13 +170,15 @@ This separates the component's base styling from its variations.
 For example, avoid:
 
 ```css
-.card__content__title__text {}
+.card__content__title__text {
+}
 ```
 
 Prefer:
 
 ```css
-.card__title {}
+.card__title {
+}
 ```
 
 BEM does not require mirroring the entire HTML hierarchy.
@@ -194,17 +192,26 @@ I use BEM to establish predictable CSS ownership and naming conventions.
 For example:
 
 ```css
-.dashboard {}
-.dashboard__header {}
-.dashboard__content {}
+.dashboard {
+}
+.dashboard__header {
+}
+.dashboard__content {
+}
 
-.transaction-table {}
-.transaction-table__row {}
-.transaction-table__amount {}
+.transaction-table {
+}
+.transaction-table__row {
+}
+.transaction-table__amount {
+}
 
-.login-form {}
-.login-form__input {}
-.login-form__submit {}
+.login-form {
+}
+.login-form__input {
+}
+.login-form__submit {
+}
 ```
 
 This helps reduce unintended styling conflicts between independent modules.
@@ -236,10 +243,14 @@ Example:
 Compiled CSS:
 
 ```css
-.card {}
-.card__title {}
-.card__image {}
-.card--featured {}
+.card {
+}
+.card__title {
+}
+.card__image {
+}
+.card--featured {
+}
 ```
 
 SCSS nesting improves authoring convenience while preserving BEM naming.
@@ -284,7 +295,7 @@ I divide the class names into three parts:
 
 For example, consider a reusable Button component:
 
-```jsx
+```js
 const Button = ({ variant = "primary", disabled, children }) => {
   return (
     <button
@@ -327,12 +338,18 @@ export default Button;
 For a larger component such as a Card, I use elements:
 
 ```css
-.card {}
-.card__header {}
-.card__title {}
-.card__content {}
-.card__footer {}
-.card--highlighted {}
+.card {
+}
+.card__header {
+}
+.card__title {
+}
+.card__content {
+}
+.card__footer {
+}
+.card--highlighted {
+}
 ```
 
 I also document reusable components through Storybook so developers understand the available variants, states, and usage.
@@ -418,17 +435,13 @@ For example:
 
 React implementation:
 
-```jsx
+```js
 function App() {
   const [theme, setTheme] = React.useState("light");
 
   return (
     <div data-theme={theme}>
-      <button
-        onClick={() =>
-          setTheme(theme === "light" ? "dark" : "light")
-        }
-      >
+      <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
         Toggle Theme
       </button>
 
@@ -461,7 +474,7 @@ Example:
 
 **Button.jsx**
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button({ children, variant = "primary" }) {
@@ -646,7 +659,7 @@ Best when component-driven styling and dynamic theme-based styling are important
 - Dynamic styling through props and themes.
 - Runtime styling overhead and library dependency should be considered.
 
-[Tailwind CSS Logo PNG Vector (AI,  SVG) Free Download](https://images.openai.com/static-rsc-4/hCunqWZtSTQOp6kyRy6etYyXPd4hgXgCzyX8xJ4lU5Afpi5X5R1-IRiOZnp4l7GyJ7cfpvqnsgI1Enss4MD3W12uAfvVfaNzZix938uaP-BA39hy-D_Y-glDNRx_NI09r3_Uhr1FI5ooexE7ImJgRF7zHMNC14HvZapPIE6qTkI?purpose=inline)
+[Tailwind CSS Logo PNG Vector (AI, SVG) Free Download](https://images.openai.com/static-rsc-4/hCunqWZtSTQOp6kyRy6etYyXPd4hgXgCzyX8xJ4lU5Afpi5X5R1-IRiOZnp4l7GyJ7cfpvqnsgI1Enss4MD3W12uAfvVfaNzZix938uaP-BA39hy-D_Y-glDNRx_NI09r3_Uhr1FI5ooexE7ImJgRF7zHMNC14HvZapPIE6qTkI?purpose=inline)
 
 **Tailwind CSS**
 
@@ -981,23 +994,17 @@ We can change the value dynamically:
 
 ### **React example: Dynamic theme**
 
-```jsx
+```js
 function App() {
   const [theme, setTheme] = React.useState("light");
 
   return (
     <div data-theme={theme}>
-      <button
-        onClick={() =>
-          setTheme(theme === "light" ? "dark" : "light")
-        }
-      >
+      <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
         Change Theme
       </button>
 
-      <div className="dashboard">
-        Financial Dashboard
-      </div>
+      <div className="dashboard">Financial Dashboard</div>
     </div>
   );
 }
@@ -1083,9 +1090,12 @@ This helps control the precedence of normal declarations.
 Avoid generic selectors such as:
 
 ```css
-div {}
-button {}
-input {}
+div {
+}
+button {
+}
+input {
+}
 ```
 
 Prefer component-specific classes.
@@ -1197,17 +1207,10 @@ design-system/
 
 ### **3. Build reusable React components**
 
-```jsx
-export function Button({
-  variant = "primary",
-  children,
-  ...props
-}) {
+```js
+export function Button({ variant = "primary", children, ...props }) {
   return (
-    <button
-      className={`button button--${variant}`}
-      {...props}
-    >
+    <button className={`button button--${variant}`} {...props}>
       {children}
     </button>
   );
@@ -1330,25 +1333,21 @@ CSS Modules will scope these class names locally.
 
 Before:
 
-```jsx
+```js
 <div className="dashboard">
-  <div className="header">
-    Dashboard
-  </div>
+  <div className="header">Dashboard</div>
 </div>
 ```
 
 After:
 
-```jsx
+```js
 import styles from "./Dashboard.module.scss";
 
 function Dashboard() {
   return (
     <div className={styles.dashboard}>
-      <div className={styles.header}>
-        Dashboard
-      </div>
+      <div className={styles.header}>Dashboard</div>
     </div>
   );
 }

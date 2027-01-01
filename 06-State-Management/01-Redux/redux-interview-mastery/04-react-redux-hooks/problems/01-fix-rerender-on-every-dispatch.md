@@ -6,12 +6,12 @@ The component below is meant to show the names of "active" todos (not completed)
 
 ## Given (buggy) code
 
-```jsx
-import { useSelector } from 'react-redux';
+```js
+import { useSelector } from "react-redux";
 
 function ActiveTodoNames() {
   const activeNames = useSelector((state) =>
-    state.todos.items.filter((t) => !t.completed).map((t) => t.text)
+    state.todos.items.filter((t) => !t.completed).map((t) => t.text),
   );
 
   return (
@@ -30,13 +30,13 @@ The selector chains `.filter(...).map(...)`, both of which construct brand-new a
 
 ## Fix option 1: `shallowEqual` (cheapest fix, minimal code change)
 
-```jsx
-import { useSelector, shallowEqual } from 'react-redux';
+```js
+import { useSelector, shallowEqual } from "react-redux";
 
 function ActiveTodoNames() {
   const activeNames = useSelector(
     (state) => state.todos.items.filter((t) => !t.completed).map((t) => t.text),
-    shallowEqual
+    shallowEqual,
   );
 
   return (
@@ -53,13 +53,13 @@ This stops the re-render (the resulting array's elements are compared one level 
 
 ## Fix option 2: memoized selector via `reselect` (avoids recomputation too)
 
-```jsx
-import { useSelector } from 'react-redux';
-import { createSelector } from '@reduxjs/toolkit';
+```js
+import { useSelector } from "react-redux";
+import { createSelector } from "@reduxjs/toolkit";
 
 const selectActiveTodoNames = createSelector(
   (state) => state.todos.items,
-  (items) => items.filter((t) => !t.completed).map((t) => t.text)
+  (items) => items.filter((t) => !t.completed).map((t) => t.text),
 );
 
 function ActiveTodoNames() {

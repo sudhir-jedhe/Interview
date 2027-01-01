@@ -4,7 +4,7 @@
 
 Use debounce:
 
-```jsx
+```js
 useDebounce(search, 300);
 ```
 
@@ -12,7 +12,7 @@ useDebounce(search, 300);
 
 ### Gallery
 
-```jsx
+```js
 React.memo(ImageCard);
 ```
 
@@ -32,4 +32,3 @@ react-virtualized
 &lt;img loading="lazy" /&gt;![Visualization](../../../../Assets/images/extracted/24-performance-optimisations-483e20e9-01.png)
 
 ---
-

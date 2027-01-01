@@ -1,8 +1,8 @@
 # Output-Based: Will memo Prevent the Re-Render Here?
 
-```jsx
+```js
 const Child = React.memo(function Child({ items }) {
-  console.log('Child render');
+  console.log("Child render");
   return <span>{items.length}</span>;
 });
 function Parent() {
@@ -10,7 +10,7 @@ function Parent() {
   const items = [1, 2, 3]; // recreated every render
   return (
     <>
-      <button onClick={() => setTick(t => t + 1)}>{tick}</button>
+      <button onClick={() => setTick((t) => t + 1)}>{tick}</button>
       <Child items={items} />
     </>
   );

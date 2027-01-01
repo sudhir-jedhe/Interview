@@ -12,14 +12,17 @@ Instead of creating abstract semantic classes like `.card`, `.btn-primary`, or `
 <!-- HTML -->
 <div class="chat-notification">
   <div class="chat-notification-logo-wrapper">
-    <img class="chat-notification-logo" src="/img/logo.svg" alt="ChitChat Logo">
+    <img
+      class="chat-notification-logo"
+      src="/img/logo.svg"
+      alt="ChitChat Logo"
+    />
   </div>
   <div class="chat-notification-content">
     <h4 class="chat-notification-title">ChitChat</h4>
     <p class="chat-notification-message">You have a new message!</p>
   </div>
 </div>
-
 ```
 
 ```css
@@ -34,22 +37,22 @@ Instead of creating abstract semantic classes like `.card`, `.btn-primary`, or `
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
 /* ...50+ more lines of custom CSS selectors */
-
 ```
 
 **The Utility-First Approach (Tailwind CSS):**
 
 ```html
-<div class="mx-auto flex max-w-sm items-center gap-x-4 rounded-xl bg-white p-6 shadow-lg">
+<div
+  class="mx-auto flex max-w-sm items-center gap-x-4 rounded-xl bg-white p-6 shadow-lg"
+>
   <div class="shrink-0">
-    <img class="size-12" src="/img/logo.svg" alt="ChitChat Logo">
+    <img class="size-12" src="/img/logo.svg" alt="ChitChat Logo" />
   </div>
   <div>
     <div class="text-xl font-medium text-black">ChitChat</div>
     <p class="text-slate-500">You have a new message!</p>
   </div>
 </div>
-
 ```
 
 ---
@@ -70,7 +73,7 @@ Instead of creating abstract semantic classes like `.card`, `.btn-primary`, or `
 
 The primary critique of utility-first is "ugly, crowded HTML." In modern web development, this is managed by encapsulating repetitive utility strings at the **component template layer** (e.g., React, Vue, Svelte, or Blade components) rather than duplicating strings:
 
-```tsx
+```js
 // Reusable abstraction via UI Component, not CSS
 export function PrimaryButton({ children, ...props }: ButtonProps) {
   return (

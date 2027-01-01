@@ -8,12 +8,12 @@ Your React application has 100 API endpoints.
 
 Every request needs:
 
-* Authorization token.
-* Common headers.
-* Request logging.
-* HTTP error handling.
-* Token refresh handling.
-* Consistent response parsing.
+- Authorization token.
+- Common headers.
+- Request logging.
+- HTTP error handling.
+- Token refresh handling.
+- Consistent response parsing.
 
 You don't want to repeat this logic in every component.
 
@@ -38,22 +38,17 @@ async function apiClient(endpoint, options = {}) {
       "Content-Type": "application/json",
       ...options.headers,
       ...(token && {
-        Authorization: `Bearer ${token}`
-      })
-    }
+        Authorization: `Bearer ${token}`,
+      }),
+    },
   };
 
   try {
-    const response = await fetch(
-      `${BASE_URL}${endpoint}`,
-      requestOptions
-    );
+    const response = await fetch(`${BASE_URL}${endpoint}`, requestOptions);
 
     // Response interceptor logic
     if (!response.ok) {
-      const error = new Error(
-        `HTTP Error: ${response.status}`
-      );
+      const error = new Error(`HTTP Error: ${response.status}`);
 
       error.status = response.status;
 
@@ -65,7 +60,6 @@ async function apiClient(endpoint, options = {}) {
     }
 
     return await response.json();
-
   } catch (error) {
     console.error("API Error:", error);
     throw error;
@@ -90,20 +84,20 @@ const result = await apiClient("/customers", {
   method: "POST",
   body: JSON.stringify({
     name: "Sudhir",
-    email: "user@example.com"
-  })
+    email: "user@example.com",
+  }),
 });
 ```
 
 **Senior-level improvements:**
 
-* Support FormData without forcing JSON headers.
-* Support AbortController.
-* Implement refresh-token coordination.
-* Normalize error responses.
-* Add request correlation IDs.
-* Never log authorization tokens.
-* Handle different response content types.
+- Support FormData without forcing JSON headers.
+- Support AbortController.
+- Implement refresh-token coordination.
+- Normalize error responses.
+- Add request correlation IDs.
+- Never log authorization tokens.
+- Handle different response content types.
 
 **Important security note:** For production browser authentication, prefer secure HttpOnly cookies when the architecture supports them. Avoid storing sensitive authentication tokens in localStorage.
 
@@ -130,9 +124,9 @@ async function refreshAccessToken() {
   if (!refreshPromise) {
     refreshPromise = fetch("/api/auth/refresh", {
       method: "POST",
-      credentials: "include"
+      credentials: "include",
     })
-      .then(async response => {
+      .then(async (response) => {
         if (!response.ok) {
           throw new Error("Token refresh failed");
         }
@@ -154,7 +148,7 @@ Now create an API wrapper:
 async function apiFetch(url, options = {}) {
   let response = await fetch(url, {
     ...options,
-    credentials: "include"
+    credentials: "include",
   });
 
   if (response.status === 401) {
@@ -162,7 +156,7 @@ async function apiFetch(url, options = {}) {
 
     response = await fetch(url, {
       ...options,
-      credentials: "include"
+      credentials: "include",
     });
   }
 
@@ -182,13 +176,13 @@ One refresh request
 
 **Production considerations:**
 
-* Prevent infinite retry loops.
-* Retry only once.
-* Do not retry failed refresh requests.
-* Handle refresh-token expiration.
-* Redirect to login when refresh fails.
-* Coordinate refresh across browser tabs if necessary.
-* Use the same idempotency strategy for retried mutations.
+- Prevent infinite retry loops.
+- Retry only once.
+- Do not retry failed refresh requests.
+- Handle refresh-token expiration.
+- Redirect to login when refresh fails.
+- Coordinate refresh across browser tabs if necessary.
+- Use the same idempotency strategy for retried mutations.
 
 **Senior-level point:** This pattern is called a single-flight token refresh mechanism.
 
@@ -199,7 +193,7 @@ One refresh request
 Three components request:
 
 ```javascript
-GET /api/customers/101
+GET / api / customers / 101;
 ```
 
 at almost the same time.
@@ -219,7 +213,7 @@ function deduplicatedFetch(url, options = {}) {
   }
 
   const promise = fetch(url, options)
-    .then(async response => {
+    .then(async (response) => {
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
@@ -239,17 +233,11 @@ function deduplicatedFetch(url, options = {}) {
 Usage:
 
 ```javascript
-const customer1 = deduplicatedFetch(
-  "/api/customers/101"
-);
+const customer1 = deduplicatedFetch("/api/customers/101");
 
-const customer2 = deduplicatedFetch(
-  "/api/customers/101"
-);
+const customer2 = deduplicatedFetch("/api/customers/101");
 
-const customer3 = deduplicatedFetch(
-  "/api/customers/101"
-);
+const customer3 = deduplicatedFetch("/api/customers/101");
 ```
 
 All three receive the same result from one request.
@@ -260,12 +248,12 @@ The example is a simplified GET implementation.
 
 A production implementation should:
 
-* Deduplicate only safe, equivalent requests.
-* Include relevant query parameters and authentication context in the cache key.
-* Avoid deduplicating mutations by default.
-* Clean up failed requests.
-* Handle cancellation by individual consumers.
-* Add caching separately if completed responses should be reused.
+- Deduplicate only safe, equivalent requests.
+- Include relevant query parameters and authentication context in the cache key.
+- Avoid deduplicating mutations by default.
+- Clean up failed requests.
+- Handle cancellation by individual consumers.
+- Add caching separately if completed responses should be reused.
 
 **Senior-level point:** Request deduplication and response caching are different concepts.
 
@@ -300,10 +288,9 @@ function subscribeCustomer(customerId) {
   if (!request) {
     const controller = new AbortController();
 
-    const promise = fetch(
-      `/api/customers/${customerId}`,
-      { signal: controller.signal }
-    ).then(async response => {
+    const promise = fetch(`/api/customers/${customerId}`, {
+      signal: controller.signal,
+    }).then(async (response) => {
       if (!response.ok) {
         throw new Error("Customer API failed");
       }
@@ -314,16 +301,18 @@ function subscribeCustomer(customerId) {
     request = {
       controller,
       promise,
-      subscribers: 0
+      subscribers: 0,
     };
 
     requests.set(customerId, request);
 
-    promise.finally(() => {
-      if (request.subscribers === 0) {
-        requests.delete(customerId);
-      }
-    }).catch(() => {});
+    promise
+      .finally(() => {
+        if (request.subscribers === 0) {
+          requests.delete(customerId);
+        }
+      })
+      .catch(() => {});
   }
 
   request.subscribers++;
@@ -343,7 +332,7 @@ function subscribeCustomer(customerId) {
         request.controller.abort();
         requests.delete(customerId);
       }
-    }
+    },
   };
 }
 ```
@@ -353,7 +342,7 @@ Usage:
 ```javascript
 const subscription = subscribeCustomer(101);
 
-subscription.promise.then(data => {
+subscription.promise.then((data) => {
   console.log(data);
 });
 
@@ -383,7 +372,7 @@ If the API fails, restore the previous state.
 
 **Implementation:**
 
-```jsx
+```js
 import { useState } from "react";
 
 function CustomerProfile() {
@@ -401,11 +390,11 @@ function CustomerProfile() {
       const response = await fetch("/api/customer/101", {
         method: "PATCH",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name: newName
-        })
+          name: newName,
+        }),
       });
 
       if (!response.ok) {
@@ -415,7 +404,6 @@ function CustomerProfile() {
       const result = await response.json();
 
       setName(result.name);
-
     } catch (error) {
       // Rollback
       setName(previousName);
@@ -427,9 +415,7 @@ function CustomerProfile() {
     <>
       <h2>{name}</h2>
 
-      <button onClick={() => updateName("Sudhir Jedhe")}>
-        Update Name
-      </button>
+      <button onClick={() => updateName("Sudhir Jedhe")}>Update Name</button>
 
       {error && <p>{error}</p>}
     </>
@@ -503,10 +489,9 @@ Example:
 
 ```javascript
 async function getPaymentStatus(transactionId) {
-  const response = await fetch(
-    `/api/payments/${transactionId}`,
-    { credentials: "include" }
-  );
+  const response = await fetch(`/api/payments/${transactionId}`, {
+    credentials: "include",
+  });
 
   if (!response.ok) {
     throw new Error("Unable to retrieve payment status");
@@ -520,12 +505,12 @@ async function getPaymentStatus(transactionId) {
 
 For critical mutations, implement:
 
-* Server-side transaction persistence.
-* Idempotency keys.
-* Payment-provider reconciliation.
-* Webhooks.
-* Transaction status polling.
-* Durable background processing.
+- Server-side transaction persistence.
+- Idempotency keys.
+- Payment-provider reconciliation.
+- Webhooks.
+- Transaction status polling.
+- Durable background processing.
 
 Browser refresh must never cause a second debit.
 
@@ -545,7 +530,7 @@ Use multiple layers of protection.
 
 **Frontend protection:**
 
-```jsx
+```js
 import { useState } from "react";
 
 function PaymentForm() {
@@ -560,11 +545,11 @@ function PaymentForm() {
       const response = await fetch("/api/payments", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          amount: 5000
-        })
+          amount: 5000,
+        }),
       });
 
       if (!response.ok) {
@@ -574,7 +559,6 @@ function PaymentForm() {
       const result = await response.json();
 
       console.log(result);
-
     } catch (error) {
       console.error(error);
     } finally {
@@ -599,11 +583,11 @@ await fetch("/api/payments", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
-    "Idempotency-Key": idempotencyKey
+    "Idempotency-Key": idempotencyKey,
   },
   body: JSON.stringify({
-    amount: 5000
-  })
+    amount: 5000,
+  }),
 });
 ```
 
@@ -647,9 +631,9 @@ SameSite=Lax;
 Path=/
 ```
 
-* `HttpOnly`: JavaScript cannot read the cookie.
-* `Secure`: Cookie is sent over HTTPS.
-* `SameSite`: Restricts cross-site cookie sending.
+- `HttpOnly`: JavaScript cannot read the cookie.
+- `Secure`: Cookie is sent over HTTPS.
+- `SameSite`: Restricts cross-site cookie sending.
 
 **2. Implement CSRF token validation**
 
@@ -664,9 +648,9 @@ async function updateCustomer(data, csrfToken) {
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
-      "X-CSRF-Token": csrfToken
+      "X-CSRF-Token": csrfToken,
     },
-    body: JSON.stringify(data)
+    body: JSON.stringify(data),
   });
 
   if (!response.ok) {
@@ -683,10 +667,10 @@ The server checks whether the supplied token matches the expected token for that
 
 **Additional protections:**
 
-* Validate Origin and, where appropriate, Referer.
-* Restrict CORS to trusted origins.
-* Avoid state-changing GET requests.
-* Use appropriate SameSite cookie settings.
+- Validate Origin and, where appropriate, Referer.
+- Restrict CORS to trusted origins.
+- Avoid state-changing GET requests.
+- Use appropriate SameSite cookie settings.
 
 **Senior-level point:**
 
@@ -700,11 +684,11 @@ Your financial application sends API error objects to a centralized logging serv
 
 The logs accidentally contain:
 
-* Access tokens.
-* Customer email addresses.
-* Bank account numbers.
-* Payment information.
-* Passwords.
+- Access tokens.
+- Customer email addresses.
+- Bank account numbers.
+- Payment information.
+- Passwords.
 
 This creates a serious security risk.
 
@@ -722,7 +706,7 @@ const sensitiveFields = [
   "refreshToken",
   "accountNumber",
   "cardNumber",
-  "authorization"
+  "authorization",
 ];
 
 function sanitizeData(data) {
@@ -734,10 +718,8 @@ function sanitizeData(data) {
     return Object.fromEntries(
       Object.entries(data).map(([key, value]) => [
         key,
-        sensitiveFields.includes(key)
-          ? "[REDACTED]"
-          : sanitizeData(value)
-      ])
+        sensitiveFields.includes(key) ? "[REDACTED]" : sanitizeData(value),
+      ]),
     );
   }
 
@@ -754,7 +736,7 @@ try {
   const safeError = sanitizeData({
     message: error.message,
     status: error.status,
-    requestId: error.requestId
+    requestId: error.requestId,
   });
 
   console.error(safeError);
@@ -786,14 +768,14 @@ Your React application has grown significantly.
 
 You have implemented:
 
-* API caching.
-* Request deduplication.
-* Loading states.
-* Retry handling.
-* Error handling.
-* Request cancellation.
-* Background refetching.
-* Cache invalidation.
+- API caching.
+- Request deduplication.
+- Loading states.
+- Retry handling.
+- Error handling.
+- Request cancellation.
+- Background refetching.
+- Cache invalidation.
 
 Maintaining all this custom logic has become difficult.
 
@@ -814,19 +796,16 @@ npm install @tanstack/react-query
 **Step 1: Configure QueryClient**
 
 ```javascript
-import {
-  QueryClient,
-  QueryClientProvider
-} from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 60000,
       retry: 2,
-      refetchOnWindowFocus: true
-    }
-  }
+      refetchOnWindowFocus: true,
+    },
+  },
 });
 
 function App() {
@@ -845,7 +824,7 @@ export default App;
 ```javascript
 export async function fetchCustomer({ signal }) {
   const response = await fetch("/api/customers/101", {
-    signal
+    signal,
   });
 
   if (!response.ok) {
@@ -863,14 +842,9 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchCustomer } from "./api";
 
 function CustomerProfile() {
-  const {
-    data,
-    isLoading,
-    isError,
-    error
-  } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["customer", 101],
-    queryFn: fetchCustomer
+    queryFn: fetchCustomer,
   });
 
   if (isLoading) return <p>Loading...</p>;
@@ -885,27 +859,21 @@ function CustomerProfile() {
 
 **Step 4: Implement mutation and cache invalidation**
 
-```jsx
-import {
-  useMutation,
-  useQueryClient
-} from "@tanstack/react-query";
+```js
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 function UpdateCustomer() {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: async updatedCustomer => {
-      const response = await fetch(
-        "/api/customers/101",
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(updatedCustomer)
-        }
-      );
+    mutationFn: async (updatedCustomer) => {
+      const response = await fetch("/api/customers/101", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(updatedCustomer),
+      });
 
       if (!response.ok) {
         throw new Error("Update failed");
@@ -916,9 +884,9 @@ function UpdateCustomer() {
 
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["customer", 101]
+        queryKey: ["customer", 101],
       });
-    }
+    },
   });
 
   return (
@@ -951,33 +919,30 @@ export const customerApi = createApi({
   reducerPath: "customerApi",
 
   baseQuery: fetchBaseQuery({
-    baseUrl: "/api"
+    baseUrl: "/api",
   }),
 
   tagTypes: ["Customer"],
 
-  endpoints: builder => ({
+  endpoints: (builder) => ({
     getCustomer: builder.query({
-      query: id => `/customers/${id}`,
-      providesTags: ["Customer"]
+      query: (id) => `/customers/${id}`,
+      providesTags: ["Customer"],
     }),
 
     updateCustomer: builder.mutation({
       query: ({ id, ...body }) => ({
         url: `/customers/${id}`,
         method: "PATCH",
-        body
+        body,
       }),
 
-      invalidatesTags: ["Customer"]
-    })
-  })
+      invalidatesTags: ["Customer"],
+    }),
+  }),
 });
 
-export const {
-  useGetCustomerQuery,
-  useUpdateCustomerMutation
-} = customerApi;
+export const { useGetCustomerQuery, useUpdateCustomerMutation } = customerApi;
 ```
 
 **Step 2: Configure Redux store**
@@ -988,13 +953,11 @@ import { customerApi } from "./customerApi";
 
 export const store = configureStore({
   reducer: {
-    [customerApi.reducerPath]: customerApi.reducer
+    [customerApi.reducerPath]: customerApi.reducer,
   },
 
-  middleware: getDefaultMiddleware =>
-    getDefaultMiddleware().concat(
-      customerApi.middleware
-    )
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(customerApi.middleware),
 });
 ```
 
@@ -1002,11 +965,7 @@ export const store = configureStore({
 
 ```javascript
 function CustomerProfile() {
-  const {
-    data,
-    isLoading,
-    isError
-  } = useGetCustomerQuery(101);
+  const { data, isLoading, isError } = useGetCustomerQuery(101);
 
   if (isLoading) return <p>Loading...</p>;
 
@@ -1032,9 +991,8 @@ function CustomerProfile() {
 
 **My senior-level approach:**
 
-* Use TanStack Query when the primary requirement is server-state management without needing Redux.
-* Use RTK Query when Redux Toolkit is already the application's central state-management solution.
-* Keep local UI state in `useState` or `useReducer`.
-* Keep server data in the query library.
-* Avoid duplicating the same server data in Redux and TanStack Query.
-
+- Use TanStack Query when the primary requirement is server-state management without needing Redux.
+- Use RTK Query when Redux Toolkit is already the application's central state-management solution.
+- Keep local UI state in `useState` or `useReducer`.
+- Keep server data in the query library.
+- Avoid duplicating the same server data in Redux and TanStack Query.

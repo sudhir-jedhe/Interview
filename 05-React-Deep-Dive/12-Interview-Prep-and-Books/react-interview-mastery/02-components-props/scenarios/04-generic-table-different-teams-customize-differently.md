@@ -4,7 +4,7 @@
 
 **Approach:** Move from "data-in, fixed-markup-out" props to composition/render-based props for the parts that vary structurally, while keeping simple scalar props for things that are genuinely just values:
 
-```jsx
+```js
 function Table({ columns, data, renderEmpty, children }) {
   if (data.length === 0) {
     return renderEmpty ? renderEmpty() : <p>No data</p>;
@@ -15,7 +15,9 @@ function Table({ columns, data, renderEmpty, children }) {
       <tbody>
         {data.map((row, i) => (
           <tr key={row.id ?? i}>
-            {columns.map(col => <td key={col.key}>{col.render(row)}</td>)}
+            {columns.map((col) => (
+              <td key={col.key}>{col.render(row)}</td>
+            ))}
           </tr>
         ))}
       </tbody>
@@ -26,14 +28,17 @@ function Table({ columns, data, renderEmpty, children }) {
 // usage — each team supplies its own header markup and column renderers
 <Table
   columns={[
-    { key: 'name', render: row => <strong>{row.name}</strong> },
-    { key: 'status', render: row => <StatusPill status={row.status} /> },
+    { key: "name", render: (row) => <strong>{row.name}</strong> },
+    { key: "status", render: (row) => <StatusPill status={row.status} /> },
   ]}
   data={users}
   renderEmpty={() => <EmptyState icon="users" text="No users yet" />}
 >
-  <tr><th>Name</th><th>Status</th></tr>
-</Table>
+  <tr>
+    <th>Name</th>
+    <th>Status</th>
+  </tr>
+</Table>;
 ```
 
 This keeps `Table`'s core prop surface (columns, data) simple while letting consumers inject custom markup for the parts that legitimately differ per use case, instead of the component trying to anticipate every formatting need with more scalar props.

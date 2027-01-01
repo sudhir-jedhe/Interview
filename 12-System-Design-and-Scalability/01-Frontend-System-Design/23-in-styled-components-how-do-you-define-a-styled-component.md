@@ -8,8 +8,7 @@ This is useful when the styling depends on component state, user interaction, th
 import styled from "styled-components";
 
 const Button = styled.button`
-  background-color: ${(props) =>
-    props.primary ? "blue" : "gray"};
+  background-color: ${(props) => (props.primary ? "blue" : "gray")};
 
   color: white;
   padding: 10px 20px;
@@ -49,30 +48,19 @@ const Button = styled.button`
 
   color: ${(props) => props.textColor || "white"};
 
-  padding: ${(props) => props.size === "large"
-    ? "15px 30px"
-    : "8px 16px"};
+  padding: ${(props) => (props.size === "large" ? "15px 30px" : "8px 16px")};
 
-  font-size: ${(props) => props.size === "large"
-    ? "18px"
-    : "14px"};
+  font-size: ${(props) => (props.size === "large" ? "18px" : "14px")};
 `;
 
 function App() {
   return (
     <>
-      <Button
-        bgColor="green"
-        textColor="white"
-        size="large"
-      >
+      <Button bgColor="green" textColor="white" size="large">
         Submit
       </Button>
 
-      <Button
-        bgColor="gray"
-        size="small"
-      >
+      <Button bgColor="gray" size="small">
         Cancel
       </Button>
     </>
@@ -84,13 +72,12 @@ function App() {
 
 We can combine React state with Styled Components.
 
-```jsx
+```js
 import { useState } from "react";
 import styled from "styled-components";
 
 const ToggleButton = styled.button`
-  background-color: ${(props) =>
-    props.active ? "green" : "red"};
+  background-color: ${(props) => (props.active ? "green" : "red")};
 
   color: white;
   padding: 10px 20px;
@@ -100,10 +87,7 @@ function App() {
   const [active, setActive] = useState(false);
 
   return (
-    <ToggleButton
-      active={active}
-      onClick={() => setActive(!active)}
-    >
+    <ToggleButton active={active} onClick={() => setActive(!active)}>
       {active ? "Active" : "Inactive"}
     </ToggleButton>
   );
@@ -126,13 +110,12 @@ import styled, { ThemeProvider } from "styled-components";
 const theme = {
   colors: {
     primary: "#2563eb",
-    secondary: "#64748b"
-  }
+    secondary: "#64748b",
+  },
 };
 
 const Button = styled.button`
-  background-color: ${(props) =>
-    props.theme.colors.primary};
+  background-color: ${(props) => props.theme.colors.primary};
 
   color: white;
   padding: 10px 20px;
@@ -208,11 +191,10 @@ Example:
 
 ```javascript
 const Button = styled.button`
-  background: ${(props) =>
-    props.$active ? "green" : "gray"};
+  background: ${(props) => (props.$active ? "green" : "gray")};
 `;
 
-<Button $active={true}>Submit</Button>
+<Button $active={true}>Submit</Button>;
 ```
 
 The `$active` transient prop is consumed by Styled Components rather than forwarded as a normal DOM attribute.

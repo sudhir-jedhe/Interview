@@ -6,11 +6,11 @@
 
 ## Before: inline object literal defeats memo
 
-```jsx
-import { useState, useEffect } from 'react';
+```js
+import { useState, useEffect } from "react";
 
 const UserCard = React.memo(function UserCard({ user, style }) {
-  console.log('UserCard render');
+  console.log("UserCard render");
   return (
     <div style={style}>
       <h3>{user.name}</h3>
@@ -20,7 +20,7 @@ const UserCard = React.memo(function UserCard({ user, style }) {
 });
 
 function DashboardBefore() {
-  const [user] = useState({ name: 'Ada Lovelace', email: 'ada@example.com' });
+  const [user] = useState({ name: "Ada Lovelace", email: "ada@example.com" });
   const [notifications, setNotifications] = useState(0);
 
   // Simulates an unrelated periodic update elsewhere in the app.
@@ -33,13 +33,13 @@ function DashboardBefore() {
     <div>
       <p>Notifications: {notifications}</p>
       {/* New {} literal every DashboardBefore render — defeats UserCard's memo */}
-      <UserCard user={user} style={{ border: '1px solid #ccc', padding: 12 }} />
+      <UserCard user={user} style={{ border: "1px solid #ccc", padding: 12 }} />
     </div>
   );
 }
 ```
 
-Every 2 seconds, `notifications` changes, `DashboardBefore` re-renders, and `UserCard` re-renders right along with it — `"UserCard render"` logs every 2 seconds — even though neither `user` nor the *contents* of `style` ever change. `style` is a fresh object reference each time, so `React.memo`'s shallow prop comparison always reports "changed."
+Every 2 seconds, `notifications` changes, `DashboardBefore` re-renders, and `UserCard` re-renders right along with it — `"UserCard render"` logs every 2 seconds — even though neither `user` nor the _contents_ of `style` ever change. `style` is a fresh object reference each time, so `React.memo`'s shallow prop comparison always reports "changed."
 
 ## After: hoist or memoize the object so its reference is stable
 
@@ -47,11 +47,11 @@ Two valid fixes, depending on whether the object is truly constant or derived fr
 
 **Option A — the object is a true constant: hoist it outside the component.**
 
-```jsx
-const CARD_STYLE = { border: '1px solid #ccc', padding: 12 }; // module-level, created once ever
+```js
+const CARD_STYLE = { border: "1px solid #ccc", padding: 12 }; // module-level, created once ever
 
 function DashboardAfterHoisted() {
-  const [user] = useState({ name: 'Ada Lovelace', email: 'ada@example.com' });
+  const [user] = useState({ name: "Ada Lovelace", email: "ada@example.com" });
   const [notifications, setNotifications] = useState(0);
 
   useEffect(() => {
@@ -70,11 +70,11 @@ function DashboardAfterHoisted() {
 
 **Option B — the object depends on component state/props: wrap it in `useMemo`.**
 
-```jsx
-import { useMemo } from 'react';
+```js
+import { useMemo } from "react";
 
 function DashboardAfterMemoized({ highlight }) {
-  const [user] = useState({ name: 'Ada Lovelace', email: 'ada@example.com' });
+  const [user] = useState({ name: "Ada Lovelace", email: "ada@example.com" });
   const [notifications, setNotifications] = useState(0);
 
   useEffect(() => {
@@ -86,10 +86,10 @@ function DashboardAfterMemoized({ highlight }) {
   // notifications-driven re-renders.
   const style = useMemo(
     () => ({
-      border: highlight ? '2px solid gold' : '1px solid #ccc',
+      border: highlight ? "2px solid gold" : "1px solid #ccc",
       padding: 12,
     }),
-    [highlight]
+    [highlight],
   );
 
   return (

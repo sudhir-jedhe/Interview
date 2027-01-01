@@ -212,13 +212,13 @@ Difficulty:- Easy.
 Task
 A web app that translates text from one language to another using google translate API.
 
- 1. Speech to text.
+1.  Speech to text.
     Difficulty:- Easy.
 
 Task
 A web app that translates speech to text.
 
- 1. Team collaboration / messaging app like slack, teams.
+1.  Team collaboration / messaging app like slack, teams.
     Difficulty:- Medium.
 
 Task
@@ -272,7 +272,7 @@ A dual-player tic-tac-toe game with an option to play with a bot.
 Reference.
 Tic tac toe game in javascript with bot.
 
- 1. 2048 game.
+1.  2048 game.
     Difficulty:- Medium.
 
 Task
@@ -281,7 +281,7 @@ A single player 2048 game.
 Reference.
 2048 game.
 
- 1. Chrome’s dino game.
+1.  Chrome’s dino game.
     Difficulty:- Medium.
 
 Task
@@ -290,7 +290,7 @@ Chrome’s dino game.
 Reference.
 Chrome’s Dino game.
 
- 1. Collaborative text editor.
+1.  Collaborative text editor.
     Difficulty:- Hard.
 
 Task
@@ -305,7 +305,7 @@ How would you handle latency?.
 Reference.
 Conclave Case Study. -> It got them job offer from Google.
 
- 1. GitHub Issues Page.
+1.  GitHub Issues Page.
     Difficulty:- Medium.
 
 Task
@@ -396,7 +396,7 @@ To give you complete, functional, and copy-pasteable React code immediately, her
 
 Generates dynamic input elements and validations based on a JSON schema.
 
-```tsx
+```js
 import React, { useState } from "react";
 
 interface FieldSchema {
@@ -578,7 +578,7 @@ export const DynamicForm: React.FC = () => {
 
 Sandboxes JS code execution in the browser using dynamic evaluation and captures custom console output.
 
-```tsx
+```js
 import React, { useState } from "react";
 
 export const JSOnlineJudge: React.FC = () => {
@@ -703,7 +703,7 @@ export const JSOnlineJudge: React.FC = () => {
 
 Calculates multi-column CSS grid masonry layouts dynamically for mixed aspect-ratio images.
 
-```tsx
+```js
 import React, { useState } from "react";
 
 interface Pin {
@@ -835,7 +835,7 @@ export const PinterestMasonry: React.FC = () => {
 
 HTML5 Canvas loop using `requestAnimationFrame` with collision detection and jumping logic.
 
-```tsx
+```js
 import React, { useRef, useEffect, useState } from "react";
 
 export const DinoGame: React.FC = () => {
@@ -974,7 +974,7 @@ Here are complete, production-ready React implementations for **7 major complex 
 
 Uses native **HTML5 Drag and Drop API** for column reordering and card transfers.
 
-```tsx
+```js
 import React, { useState } from "react";
 
 interface Card {
@@ -1099,7 +1099,7 @@ export const TrelloBoard: React.FC = () => {
 
 Step-by-step sorting algorithm visualizer with asynchronous execution controls.
 
-```tsx
+```js
 import React, { useState } from "react";
 
 export const AlgorithmVisualizer: React.FC = () => {
@@ -1204,7 +1204,7 @@ export const AlgorithmVisualizer: React.FC = () => {
 
 Features a recursive **Minimax AI** decision tree that guarantees the bot never loses.
 
-```tsx
+```js
 import React, { useState } from "react";
 
 type BoardState = (string | null)[];
@@ -1344,7 +1344,7 @@ export const TicTacToeBot: React.FC = () => {
 
 A Calendly clone for selecting dates and reserving meeting time slots.
 
-```tsx
+```js
 import React, { useState } from "react";
 
 export const MeetingScheduler: React.FC = () => {
@@ -1461,7 +1461,7 @@ export const MeetingScheduler: React.FC = () => {
 
 Grid slide-and-merge mechanics for 2048.
 
-```tsx
+```js
 import React, { useState, useEffect, useCallback } from "react";
 
 type Grid = number[][];
@@ -1571,7 +1571,7 @@ export const Game2048: React.FC = () => {
 
 Uses native **Web Speech API** (`webkitSpeechRecognition`) for continuous speech rendering.
 
-```tsx
+```js
 import React, { useState, useEffect } from "react";
 
 export const SpeechToText: React.FC = () => {
@@ -1651,7 +1651,7 @@ export const SpeechToText: React.FC = () => {
 
 Real-time voting widget with state-calculated dynamic percentage bar animations.
 
-```tsx
+```js
 import React, { useState } from "react";
 
 interface PollOption {

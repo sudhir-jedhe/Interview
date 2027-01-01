@@ -37,7 +37,7 @@ Here is a complete, production-ready example of creating a **Theme Context** (Li
 
 It is best practice to bundle the Context, Provider component, and a custom consumption hook in a single file:
 
-```tsx
+```js
 // src/ThemeContext.tsx
 import React, { createContext, useContext, useState } from 'react';
 
@@ -83,17 +83,17 @@ export function useTheme() {
 
 Wrap the parent component (or root layout) with `<ThemeProvider>` so all child components can access the state:
 
-```tsx
+```js
 // src/App.tsx
-import React from 'react';
-import { ThemeProvider } from './ThemeContext';
-import { Header } from './Header';
-import { MainContent } from './MainContent';
+import React from "react";
+import { ThemeProvider } from "./ThemeContext";
+import { Header } from "./Header";
+import { MainContent } from "./MainContent";
 
 export function App() {
   return (
     <ThemeProvider>
-      <div style={{ minHeight: '100vh' }}>
+      <div style={{ minHeight: "100vh" }}>
         <Header />
         <MainContent />
       </div>
@@ -102,7 +102,6 @@ export function App() {
 }
 
 export default App;
-
 ```
 
 ---
@@ -111,10 +110,10 @@ export default App;
 
 Any component nested inside `<ThemeProvider>` can read and update the context state using `useTheme()` directly:
 
-```tsx
+```js
 // src/Header.tsx
-import React from 'react';
-import { useTheme } from './ThemeContext';
+import React from "react";
+import { useTheme } from "./ThemeContext";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
@@ -122,32 +121,31 @@ export function Header() {
   return (
     <header
       style={{
-        padding: '16px 24px',
-        backgroundColor: theme === 'light' ? '#f8fafc' : '#1e293b',
-        color: theme === 'light' ? '#0f172a' : '#f8fafc',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
+        padding: "16px 24px",
+        backgroundColor: theme === "light" ? "#f8fafc" : "#1e293b",
+        color: theme === "light" ? "#0f172a" : "#f8fafc",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
       }}
     >
       <h2>My Application</h2>
       <button
         onClick={toggleTheme}
         style={{
-          padding: '8px 16px',
-          cursor: 'pointer',
-          borderRadius: '6px',
-          border: 'none',
-          backgroundColor: theme === 'light' ? '#0f172a' : '#f8fafc',
-          color: theme === 'light' ? '#f8fafc' : '#0f172a',
+          padding: "8px 16px",
+          cursor: "pointer",
+          borderRadius: "6px",
+          border: "none",
+          backgroundColor: theme === "light" ? "#0f172a" : "#f8fafc",
+          color: theme === "light" ? "#f8fafc" : "#0f172a",
         }}
       >
-        Switch to {theme === 'light' ? 'Dark' : 'Light'} Mode
+        Switch to {theme === "light" ? "Dark" : "Light"} Mode
       </button>
     </header>
   );
 }
-
 ```
 
 ---
@@ -156,16 +154,16 @@ export function Header() {
 
 ### Good Use Cases
 
-* **Global App Themes:** Light/Dark mode toggles or accent colors.
-* **User Authentication:** Logged-in user profiles, roles, and auth tokens.
-* **Locale / i18n:** Preferred language and currency settings.
-* **Compound Components:** Shared state within complex UI widgets (e.g., Accordion, Tabs, Dropdown menus).
+- **Global App Themes:** Light/Dark mode toggles or accent colors.
+- **User Authentication:** Logged-in user profiles, roles, and auth tokens.
+- **Locale / i18n:** Preferred language and currency settings.
+- **Compound Components:** Shared state within complex UI widgets (e.g., Accordion, Tabs, Dropdown menus).
 
 ### When NOT to Use Context
 
-* **High-Frequency State Updates:** If state updates multiple times per second (e.g., text inputs, mouse coordinates, real-time animation values), Context will trigger re-renders across all consumer components.
-* **To Avoid Simple Prop Drilling (1-2 levels):** Passing props down 1 or 2 components is completely fine. Don't over-engineer with Context prematurely.
-* **Complex Global Data Management:** For large applications with complex side-effects, undo history, or normalized caches, specialized state management libraries (like Zustand, Redux Toolkit, or TanStack Query) are better suited.
+- **High-Frequency State Updates:** If state updates multiple times per second (e.g., text inputs, mouse coordinates, real-time animation values), Context will trigger re-renders across all consumer components.
+- **To Avoid Simple Prop Drilling (1-2 levels):** Passing props down 1 or 2 components is completely fine. Don't over-engineer with Context prematurely.
+- **Complex Global Data Management:** For large applications with complex side-effects, undo history, or normalized caches, specialized state management libraries (like Zustand, Redux Toolkit, or TanStack Query) are better suited.
 
 ---
 
@@ -175,7 +173,7 @@ When a Context value changes, **every component calling `useContext(Context)` re
 
 To prevent unnecessary re-renders in components that only dispatch actions (e.g., buttons that call `toggleTheme` but don't need to read `theme`), split the state and dispatch into two separate Contexts:
 
-```tsx
+```js
 // Separate Contexts for value and actions
 const ThemeStateContext = createContext<'light' | 'dark' | undefined>(undefined);
 const ThemeDispatchContext = createContext<(() => void) | undefined>(undefined);
@@ -220,7 +218,7 @@ If you create an object or function inline inside the `value` prop of a Provider
 
 ### ❌ The Anti-Pattern (Inline Object)
 
-```tsx
+```js
 // Every time App re-renders, a NEW object reference is passed to value.
 // EVERY consumer re-renders!
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -239,7 +237,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
 Wrap the `value` object in `useMemo` (and setter functions in `useCallback` if defined separately) so the reference stays stable unless the actual state changes:
 
-```tsx
+```js
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState('light');
 
@@ -272,7 +270,7 @@ Many components only need to **trigger an action** (e.g., clicking a "Toggle Mod
 
 Split the read-only state and write-only dispatch functions into two distinct Contexts:
 
-```tsx
+```js
 import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
 
 // Context 1: Holds changing state
@@ -329,7 +327,7 @@ A dashboard component consumes a `UserContext` containing `{ name, email, avatar
 
 ### ✅ The Fix: Component Extraction + `React.memo`
 
-```tsx
+```js
 // 1. Parent reads context and extracts primitive value
 function UserGreetingContainer() {
   const { user } = useUserContext(); // Triggers parent render on user updates
@@ -349,7 +347,7 @@ const UserGreetingName = React.memo(({ name }: { name: string }) => {
 
 Instead of putting all context data into one giant global `AppContext.Provider` at the root of your app (`index.tsx`), wrap only the sub-trees that actually need the data.
 
-```tsx
+```js
 // ❌ Don't wrap the entire app in every feature provider
 <AppProvider>
   <DashboardProvider>
@@ -357,7 +355,7 @@ Instead of putting all context data into one giant global `AppContext.Provider` 
       <App />
     </CartProvider>
   </DashboardProvider>
-</AppProvider>
+</AppProvider>;
 
 // ✅ Keep Context providers local to where they are consumed
 function ShoppingSection() {
@@ -368,7 +366,6 @@ function ShoppingSection() {
     </CartProvider>
   );
 }
-
 ```
 
 ---
@@ -385,8 +382,8 @@ function ShoppingSection() {
 
 Both **React Context API** and **Zustand** are popular choices for managing global state in React, but they are built for different use cases and scales.
 
-* **React Context API** is a built-in React mechanism designed for broad, low-frequency data (like themes or auth tokens).
-* **Zustand** is a lightweight (~1kB), unopinionated external state management library built on top of an external store with atomic subscriptions, designed for high-performance and frequent updates.
+- **React Context API** is a built-in React mechanism designed for broad, low-frequency data (like themes or auth tokens).
+- **Zustand** is a lightweight (~1kB), unopinionated external state management library built on top of an external store with atomic subscriptions, designed for high-performance and frequent updates.
 
 ---
 
@@ -395,7 +392,7 @@ Both **React Context API** and **Zustand** are popular choices for managing glob
 | Feature                   | React Context API                                                                          | Zustand                                                                                                               |
 | ------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | **Setup & Boilerplate**   | Native to React (no installation), requires `createContext` and `<Provider>` wrappers.     | Small third-party dependency (`npm i zustand`), zero `<Provider>` wrappers needed.                                    |
-| **Re-render Behavior**    | **Coarse-grained:** Any value change re-renders **all** components calling `useContext()`. | **Fine-grained:** Components subscribe via **atomic selectors** and *only* re-render if their selected state changes. |
+| **Re-render Behavior**    | **Coarse-grained:** Any value change re-renders **all** components calling `useContext()`. | **Fine-grained:** Components subscribe via **atomic selectors** and _only_ re-render if their selected state changes. |
 | **Update Frequency**      | Ideal for low-frequency updates (Theme, Locale, Auth User).                                | Suitable for high-frequency or complex updates (Inputs, Forms, Interactive Canvas, Shopping Carts).                   |
 | **Usage Outside React**   | Cannot be read or modified outside React components/hooks.                                 | Can be read/updated **anywhere** (in API interceptors, utilities, or vanilla JS).                                     |
 | **DevTools & Middleware** | No built-in devtools or middleware.                                                        | Native support for Redux DevTools, `persist` (localStorage auto-sync), and custom middleware.                         |
@@ -410,7 +407,7 @@ Here is how to build a simple shopping cart with **items** and an **`addItem` ac
 
 Context requires creating a Provider, holding state inside a component, memoizing values, and wrapping the component tree.
 
-```tsx
+```js
 // CartContext.tsx
 import React, { createContext, useContext, useState, useMemo, useCallback } from 'react';
 
@@ -450,7 +447,7 @@ export function useCart() {
 
 #### Consumption in Components
 
-```tsx
+```js
 // 1. Wrap parent tree
 function App() {
   return (
@@ -463,8 +460,8 @@ function App() {
 
 // 2. Add Button Component
 function AddToCartButton({ product }: { product: CartItem }) {
-  const { addItem } = useCart(); 
-  // ⚠️ Issue: Even though this button only uses `addItem`, it will STILL 
+  const { addItem } = useCart();
+  // ⚠️ Issue: Even though this button only uses `addItem`, it will STILL
   // re-render every time `cart` changes because it consumes the same Context!
   return <button onClick={() => addItem(product)}>Add to Cart</button>;
 }
@@ -483,7 +480,7 @@ function CartBadge() {
 
 Zustand creates a central hook-based store directly. No Providers required.
 
-```tsx
+```js
 // useCartStore.ts
 import { create } from 'zustand';
 
@@ -508,7 +505,7 @@ export const useCartStore = create<CartStore>((set) => ({
 
 #### Consumption in Components
 
-```tsx
+```js
 // 1. No <Provider> required at the root!
 function App() {
   return (
@@ -523,7 +520,7 @@ function App() {
 function AddToCartButton({ product }: { product: CartItem }) {
   // Subscribe ONLY to the `addItem` action
   const addItem = useCartStore((state) => state.addItem);
-  
+
   // ✅ Performance Win: This button will NEVER re-render when items are added to `cart`!
   return <button onClick={() => addItem(product)}>Add to Cart</button>;
 }
@@ -544,8 +541,8 @@ function CartBadge() {
 Zustand makes persistence effortless. Wrapping your store in `persist` automatically saves state to `localStorage` and rehydrates it on page reload—something that requires manual `useEffect` logic in Context API:
 
 ```typescript
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 export const useCartStore = create<CartStore>()(
   persist(
@@ -554,11 +551,10 @@ export const useCartStore = create<CartStore>()(
       addItem: (item) => set((state) => ({ cart: [...state.cart, item] })),
     }),
     {
-      name: 'shopping-cart-storage', // Key in localStorage
-    }
-  )
+      name: "shopping-cart-storage", // Key in localStorage
+    },
+  ),
 );
-
 ```
 
 ---
@@ -567,14 +563,14 @@ export const useCartStore = create<CartStore>()(
 
 ### Use **React Context API** if
 
-* You want to avoid adding third-party npm packages.
-* The state is static or changes infrequently (e.g., Theme, Locale/Language, User Session).
-* You are building a standalone library or UI widget that shouldn't dictate global dependencies to consumers.
-* You need scope isolation (e.g., each instances of a Tab/Accordion component needs its own independent state tree).
+- You want to avoid adding third-party npm packages.
+- The state is static or changes infrequently (e.g., Theme, Locale/Language, User Session).
+- You are building a standalone library or UI widget that shouldn't dictate global dependencies to consumers.
+- You need scope isolation (e.g., each instances of a Tab/Accordion component needs its own independent state tree).
 
 ### Use **Zustand** if
 
-* Your state updates frequently or contains complex nested collections (Shopping Carts, Dashboards, Form Wizards).
-* You want to avoid "Provider Hell" (`<AuthProvider><ThemeProvider><UserProvider>...`) at the root of your application.
-* You want selective re-rendering out of the box without manually writing `useMemo`, `useCallback`, or splitting Contexts.
-* You need features like `localStorage` persistence, Redux DevTools tracking, or access to state outside React components (e.g., inside an Axios request interceptor).
+- Your state updates frequently or contains complex nested collections (Shopping Carts, Dashboards, Form Wizards).
+- You want to avoid "Provider Hell" (`<AuthProvider><ThemeProvider><UserProvider>...`) at the root of your application.
+- You want selective re-rendering out of the box without manually writing `useMemo`, `useCallback`, or splitting Contexts.
+- You need features like `localStorage` persistence, Redux DevTools tracking, or access to state outside React components (e.g., inside an Axios request interceptor).

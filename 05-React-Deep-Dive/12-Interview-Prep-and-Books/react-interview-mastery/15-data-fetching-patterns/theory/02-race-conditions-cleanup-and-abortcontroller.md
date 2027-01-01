@@ -8,7 +8,7 @@ If `userId` changes quickly (fast tab clicks, a search box, arrow-key navigation
 
 If the component unmounts (or the effect re-runs) before the promise resolves, calling `setData` afterward is a no-op in React 18 (no crash, and React 18 removed the old "Can't perform a React state update on an unmounted component" warning because it was overly aggressive) — but it's still wasted work and a code smell worth fixing, since it can mask stale-closure issues. Always guard with a cleanup flag or abort the request.
 
-```jsx
+```js
 useEffect(() => {
   let cancelled = false;
   fetch(`/api/users/${userId}`)
@@ -26,7 +26,7 @@ useEffect(() => {
 
 `AbortController` cancels the underlying network request (not just the state update), which is strictly better: it saves bandwidth and lets the server stop working on a response nobody wants.
 
-```jsx
+```js
 useEffect(() => {
   const controller = new AbortController();
 
@@ -57,15 +57,15 @@ The cleanup function returned from `useEffect` runs before the effect re-runs (w
 
 ## Cleanup flag vs AbortController
 
-| Aspect | Cancelled flag (`let cancelled = false`) | AbortController |
-| --- | --- | --- |
-| What it stops | Only the `setState` call after resolution | The actual network request/response |
-| Server cost | Server still does full work, response is wasted | Server can stop processing (if it respects the signal) |
-| Browser support | Universal, no API needed | Native in all modern browsers, needs `fetch`/library support |
-| Common mistake | Fine for correctness but leaves it looking like an unresolved perf issue in review | Forgetting to special-case `AbortError` in `.catch`, turning cancellations into false error states |
+| Aspect          | Cancelled flag (`let cancelled = false`)                                           | AbortController                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| What it stops   | Only the `setState` call after resolution                                          | The actual network request/response                                                                |
+| Server cost     | Server still does full work, response is wasted                                    | Server can stop processing (if it respects the signal)                                             |
+| Browser support | Universal, no API needed                                                           | Native in all modern browsers, needs `fetch`/library support                                       |
+| Common mistake  | Fine for correctness but leaves it looking like an unresolved perf issue in review | Forgetting to special-case `AbortError` in `.catch`, turning cancellations into false error states |
 
 Use `AbortController` whenever you're using `fetch` directly — it's strictly better and barely more code. Use a plain cancelled flag only when your fetching function doesn't support cancellation (e.g., some older SDKs).
 
 ## Loading state doesn't fix correctness
 
-Setting `loading` back to `true` on every dependency change is fine for the spinner, but if you don't also handle stale responses, the underlying race condition (an old, slow request resolving after a newer, fast one) still exists — the loading indicator disappearing doesn't mean the *correct* data was the one that arrived. Loading state and correctness are separate problems; fixing the spinner doesn't fix the race.
+Setting `loading` back to `true` on every dependency change is fine for the spinner, but if you don't also handle stale responses, the underlying race condition (an old, slow request resolving after a newer, fast one) still exists — the loading indicator disappearing doesn't mean the _correct_ data was the one that arrived. Loading state and correctness are separate problems; fixing the spinner doesn't fix the race.

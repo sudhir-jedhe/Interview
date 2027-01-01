@@ -15,7 +15,7 @@ You can use regular JavaScript `if` or `if-else` statements to conditionally ren
 
 #### Example
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function App() {
@@ -49,7 +49,7 @@ The **ternary operator** (`condition ? expr1 : expr2`) is a shorthand for `if-el
 
 #### Example
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function App() {
@@ -78,7 +78,7 @@ You can use the logical AND (`&&`) operator for rendering elements conditionally
 
 #### Example
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function App() {
@@ -109,7 +109,7 @@ For more complex conditions, you can use a `switch` statement within the render 
 
 #### Example
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function App() {
@@ -155,7 +155,7 @@ You can also render whole components conditionally, just like rendering regular 
 
 #### Example
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function AdminPanel() {
@@ -191,7 +191,7 @@ If you don't want to render anything in some conditions, you can simply return `
 
 #### Example
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function App() {
@@ -217,7 +217,7 @@ In this case:
 1. **Avoid unnecessary conditions**: If there are too many conditional renderings, consider creating multiple components to break up the logic.
 2. **Return early**: If a certain condition stops further rendering, return early from the function. This makes the code more readable.
 
-   ```jsx
+   ```js
    if (!isLoggedIn) {
      return <p>Please log in to continue</p>;
    }
@@ -256,11 +256,7 @@ This is one of the most frequently asked React interview questions.
 
 ```javascript
 function ProductList({ products }) {
-  return (
-    <div>
-      {products.length && <ProductItems products={products} />}
-    </div>
-  );
+  return <div>{products.length && <ProductItems products={products} />}</div>;
 }
 ```
 
@@ -271,33 +267,35 @@ Why? Because JavaScript's `&&` operator returns the first falsy operand rather t
 **Correct:**
 
 ```javascript
-{products.length > 0 && (
-  <ProductItems products={products} />
-)}
+{
+  products.length > 0 && <ProductItems products={products} />;
+}
 ```
 
 Other safe alternatives:
 
 ```javascript
-{!!products.length && <ProductItems products={products} />}
+{
+  !!products.length && <ProductItems products={products} />;
+}
 
-{products.length ? <ProductItems products={products} /> : null}
+{
+  products.length ? <ProductItems products={products} /> : null;
+}
 ```
 
 ### **B. Conditional rendering affects component state**
 
 Consider:
 
-```jsx
+```js
 function App() {
   const [show, setShow] = useState(true);
 
   return (
     <div>
       {show && <UserForm />}
-      <button onClick={() => setShow(!show)}>
-        Toggle
-      </button>
+      <button onClick={() => setShow(!show)}>Toggle</button>
     </div>
   );
 }
@@ -323,14 +321,14 @@ Avoid deeply nested ternary operators.
 **Difficult to maintain:**
 
 ```javascript
-return (
-  isLoading
-    ? <Loader />
-    : isError
-      ? <ErrorMessage />
-      : products.length
-        ? <ProductList products={products} />
-        : <EmptyState />
+return isLoading ? (
+  <Loader />
+) : isError ? (
+  <ErrorMessage />
+) : products.length ? (
+  <ProductList products={products} />
+) : (
+  <EmptyState />
 );
 ```
 
@@ -363,7 +361,7 @@ The API can return four different states:
 
 A clean implementation:
 
-```jsx
+```js
 function ProductPage() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -383,10 +381,8 @@ function ProductPage() {
 
   return (
     <div>
-      {products.map(product => (
-        <div key={product.id}>
-          {product.name}
-        </div>
+      {products.map((product) => (
+        <div key={product.id}>{product.name}</div>
       ))}
     </div>
   );
@@ -404,9 +400,8 @@ React uses component type, position in the tree, and keys to determine whether t
 For example:
 
 ```javascript
-{isAdmin
-  ? <AdminDashboard />
-  : <UserDashboard />
+{
+  isAdmin ? <AdminDashboard /> : <UserDashboard />;
 }
 ```
 
@@ -415,9 +410,8 @@ When switching between these components, React unmounts the old component and mo
 However:
 
 ```javascript
-{isAdmin
-  ? <Dashboard role="admin" />
-  : <Dashboard role="user" />
+{
+  isAdmin ? <Dashboard role="admin" /> : <Dashboard role="user" />;
 }
 ```
 
@@ -436,7 +430,7 @@ const statusComponents = {
   loading: <Loader />,
   success: <SuccessMessage />,
   error: <ErrorMessage />,
-  empty: <EmptyState />
+  empty: <EmptyState />,
 };
 
 function Status({ status }) {
@@ -512,11 +506,7 @@ Both are used to conditionally render UI, but their behavior is slightly differe
 
 ```javascript
 function App({ isLoggedIn }) {
-  return (
-    <div>
-      {isLoggedIn && <Dashboard />}
-    </div>
-  );
+  return <div>{isLoggedIn && <Dashboard />}</div>;
 }
 ```
 
@@ -527,11 +517,7 @@ function App({ isLoggedIn }) {
 
 ```javascript
 function App({ isLoggedIn }) {
-  return (
-    <div>
-      {isLoggedIn ? <Dashboard /> : null}
-    </div>
-  );
+  return <div>{isLoggedIn ? <Dashboard /> : null}</div>;
 }
 ```
 
@@ -557,17 +543,13 @@ Example:
 ```javascript
 const array = [];
 
-return (
-  <div>
-    {array.length && <List />}
-  </div>
-);
+return <div>{array.length && <List />}</div>;
 ```
 
 Evaluation:
 
 ```javascript
-0 && <List />
+0 && <List />;
 ```
 
 The result is `0`, not `false`.
@@ -577,19 +559,25 @@ React renders the number `0` as text.
 **Correct approaches:**
 
 ```javascript
-{array.length > 0 && <List />}
+{
+  array.length > 0 && <List />;
+}
 ```
 
 Or:
 
 ```javascript
-{!!array.length && <List />}
+{
+  !!array.length && <List />;
+}
 ```
 
 Or:
 
 ```javascript
-{array.length ? <List /> : null}
+{
+  array.length ? <List /> : null;
+}
 ```
 
 **Interview takeaway:** Be careful when using `&&` with numbers, strings, and other values that can be falsy. Explicit Boolean conditions are safer.
@@ -600,7 +588,7 @@ When a component is removed from the React tree, React unmounts it and discards 
 
 Example:
 
-```jsx
+```js
 function App() {
   const [show, setShow] = useState(true);
 
@@ -608,9 +596,7 @@ function App() {
     <>
       {show && <UserForm />}
 
-      <button onClick={() => setShow(!show)}>
-        Toggle Form
-      </button>
+      <button onClick={() => setShow(!show)}>Toggle Form</button>
     </>
   );
 }
@@ -618,12 +604,7 @@ function App() {
 function UserForm() {
   const [name, setName] = useState("");
 
-  return (
-    <input
-      value={name}
-      onChange={e => setName(e.target.value)}
-    />
-  );
+  return <input value={name} onChange={(e) => setName(e.target.value)} />;
 }
 ```
 
@@ -648,4 +629,3 @@ Other consequences:
 ## **Q4. How can you hide a component without resetting its local state?**
 
 Keep the component mounted and hide its visual representation.
-

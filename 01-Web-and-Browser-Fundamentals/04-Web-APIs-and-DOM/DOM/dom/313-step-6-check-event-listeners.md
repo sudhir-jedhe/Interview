@@ -2,7 +2,7 @@
 
 Common leak:
 
-```jsx
+```js
 useEffect(() => {
   window.addEventListener("resize", handleResize);
 }, []);
@@ -10,7 +10,7 @@ useEffect(() => {
 
 Missing cleanup:
 
-```jsx
+```js
 return () => {
   window.removeEventListener("resize", handleResize);
 };
@@ -19,4 +19,3 @@ return () => {
 Event listeners are one of the most common reasons components remain in memory after unmount.
 
 ---
-

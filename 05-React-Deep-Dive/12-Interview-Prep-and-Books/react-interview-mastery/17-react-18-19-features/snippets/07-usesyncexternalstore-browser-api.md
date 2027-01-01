@@ -1,6 +1,6 @@
 # useSyncExternalStore Subscribing to a Browser API
 
-```jsx
+```js
 function useOnlineStatus() {
   return useSyncExternalStore(
     (callback) => {
@@ -12,7 +12,7 @@ function useOnlineStatus() {
       };
     },
     () => navigator.onLine, // client snapshot
-    () => true // server snapshot (SSR fallback)
+    () => true, // server snapshot (SSR fallback)
   );
 }
 

@@ -8,7 +8,7 @@ you lose built-in accessibility.
 
 If you create:
 
-```jsx
+```js
 <button>▶</button>
 ```
 
@@ -26,5 +26,4 @@ you must manually implement:
 
 ✅ ARIA attributes
 
-***
-
+---

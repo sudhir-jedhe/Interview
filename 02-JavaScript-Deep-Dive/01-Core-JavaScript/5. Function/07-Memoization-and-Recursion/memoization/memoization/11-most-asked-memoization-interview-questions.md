@@ -4,7 +4,7 @@
 
 > Caching function results to avoid recomputation for the same inputs.
 
-***
+---
 
 ### Difference between `useMemo` and `useCallback`?
 
@@ -15,25 +15,17 @@
 
 **useMemo**
 
-```jsx
-const total =
-  useMemo(
-    () => calculate(),
-    []
-  );
+```js
+const total = useMemo(() => calculate(), []);
 ```
 
 **useCallback**
 
-```jsx
-const handler =
-  useCallback(
-    () => {},
-    []
-  );
+```js
+const handler = useCallback(() => {}, []);
 ```
 
-***
+---
 
 ### Difference between `React.memo` and `useMemo`?
 
@@ -42,7 +34,7 @@ const handler =
 | Component level    | Value level            |
 | Prevents re-render | Prevents recalculation |
 
-***
+---
 
 ### Does `useMemo` guarantee no recalculation?
 
@@ -52,7 +44,7 @@ React may discard cache when necessary.
 
 It's a performance optimisation, not a correctness mechanism.
 
-***
+---
 
 ### Real-world example?
 
@@ -71,16 +63,15 @@ search
 Memoize:
 
 ```javascript
-filteredProducts
+filteredProducts;
 ```
 
 using:
 
 ```javascript
-useMemo()
+useMemo();
 ```
 
 to avoid recomputing on unrelated state changes.
 
-***
-
+---

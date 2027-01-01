@@ -5,7 +5,7 @@ A reusable, type-safe `useCounter` hook designed to eliminate stale closures, en
 ### `useCounter.ts`
 
 ```typescript
-import { useCallback, useState } from 'react';
+import { useCallback, useState } from "react";
 
 export interface UseCounterOptions {
   /** Minimum allowed value (inclusive) */
@@ -31,7 +31,7 @@ const clamp = (value: number, min: number, max: number): number =>
 
 export function useCounter(
   initialValue = 0,
-  options: UseCounterOptions = {}
+  options: UseCounterOptions = {},
 ): UseCounterReturn {
   const {
     min = Number.NEGATIVE_INFINITY,
@@ -40,44 +40,49 @@ export function useCounter(
   } = options;
 
   if (min > max) {
-    throw new RangeError(`useCounter: min (${min}) cannot be greater than max (${max}).`);
+    throw new RangeError(
+      `useCounter: min (${min}) cannot be greater than max (${max}).`,
+    );
   }
 
   // Clamp initial value once on mount via lazy initializer
-  const [count, setCount] = useState<number>(() => clamp(initialValue, min, max));
+  const [count, setCount] = useState<number>(() =>
+    clamp(initialValue, min, max),
+  );
 
   const set = useCallback(
     (value: number | ((prev: number) => number)) => {
       setCount((prev) => {
-        const nextValue = typeof value === 'function' ? value(prev) : value;
+        const nextValue = typeof value === "function" ? value(prev) : value;
         return clamp(nextValue, min, max);
       });
     },
-    [min, max]
+    [min, max],
   );
 
   const increment = useCallback(
     (customStep?: number) => {
-      const delta = typeof customStep === 'number' ? customStep : defaultStep;
+      const delta = typeof customStep === "number" ? customStep : defaultStep;
       setCount((prev) => clamp(prev + delta, min, max));
     },
-    [defaultStep, min, max]
+    [defaultStep, min, max],
   );
 
   const decrement = useCallback(
     (customStep?: number) => {
-      const delta = typeof customStep === 'number' ? customStep : defaultStep;
+      const delta = typeof customStep === "number" ? customStep : defaultStep;
       setCount((prev) => clamp(prev - delta, min, max));
     },
-    [defaultStep, min, max]
+    [defaultStep, min, max],
   );
 
   const reset = useCallback(
     (newInitialValue?: number) => {
-      const target = typeof newInitialValue === 'number' ? newInitialValue : initialValue;
+      const target =
+        typeof newInitialValue === "number" ? newInitialValue : initialValue;
       setCount(clamp(target, min, max));
     },
-    [initialValue, min, max]
+    [initialValue, min, max],
   );
 
   return {
@@ -90,25 +95,18 @@ export function useCounter(
     canDecrement: count > min,
   };
 }
-
 ```
 
 ---
 
 ### Usage Example (Quantity Stepper Component)
 
-```tsx
-import { useCounter } from './useCounter';
+```js
+import { useCounter } from "./useCounter";
 
 export function QuantityStepper() {
-  const {
-    count,
-    increment,
-    decrement,
-    reset,
-    canIncrement,
-    canDecrement,
-  } = useCounter(1, { min: 1, max: 10, step: 1 });
+  const { count, increment, decrement, reset, canIncrement, canDecrement } =
+    useCounter(1, { min: 1, max: 10, step: 1 });
 
   return (
     <div role="group" aria-label="Item quantity">
@@ -133,7 +131,11 @@ export function QuantityStepper() {
       </button>
 
       {/* Jump by custom step override */}
-      <button type="button" onClick={() => increment(5)} disabled={!canIncrement}>
+      <button
+        type="button"
+        onClick={() => increment(5)}
+        disabled={!canIncrement}
+      >
         +5
       </button>
 
@@ -143,16 +145,15 @@ export function QuantityStepper() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Architectural Details
 
-* **Zero Stale Closures:** Every state transition uses `setCount((prev) => ...)`, so `increment`, `decrement`, and `set` never depend on `count` in their dependency arrays. Their references remain stable across counter updates.
-* **Event-Safe `customStep` Guard:** Checking `typeof customStep === 'number'` instead of relying solely on default parameters prevents runtime `NaN` bugs if someone accidentally passes `onClick={increment}` directly (where React passes a `SyntheticEvent` object as the first argument).
-* **Derived Boundary Flags (`canIncrement`, `canDecrement`):** Computed directly during render rather than stored in separate boolean state, ensuring button `disabled` states can never drift out of sync with `count`.
+- **Zero Stale Closures:** Every state transition uses `setCount((prev) => ...)`, so `increment`, `decrement`, and `set` never depend on `count` in their dependency arrays. Their references remain stable across counter updates.
+- **Event-Safe `customStep` Guard:** Checking `typeof customStep === 'number'` instead of relying solely on default parameters prevents runtime `NaN` bugs if someone accidentally passes `onClick={increment}` directly (where React passes a `SyntheticEvent` object as the first argument).
+- **Derived Boundary Flags (`canIncrement`, `canDecrement`):** Computed directly during render rather than stored in separate boolean state, ensuring button `disabled` states can never drift out of sync with `count`.
 
 Show how to combine useCounter with an interval hook or pointer events to support smooth press-and-hold incrementing with acceleration.
 
@@ -169,7 +170,7 @@ To support **smooth press-and-hold incrementing with acceleration**, you need to
 This hook encapsulates the timer lifecycle, acceleration curve, and automatic cleanup on unmount or `disabled` state changes.
 
 ```typescript
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from "react";
 
 export interface UsePressAndHoldOptions {
   /** Initial delay (ms) before auto-repeat kicks in (default: 400ms) */
@@ -186,7 +187,7 @@ export interface UsePressAndHoldOptions {
 
 export function usePressAndHold(
   callback: (tickCount: number) => void,
-  options: UsePressAndHoldOptions = {}
+  options: UsePressAndHoldOptions = {},
 ) {
   const {
     initialDelay = 400,
@@ -222,7 +223,7 @@ export function usePressAndHold(
   const start = useCallback(
     (e: React.PointerEvent<HTMLElement>) => {
       // Ignore secondary mouse buttons (e.g. right-click) or disabled state
-      if (disabled || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      if (disabled || (e.pointerType === "mouse" && e.button !== 0)) return;
 
       // Capture pointer so moving slightly outside the button doesn't break hold,
       // while releasing anywhere reliably fires `onPointerUp` / `onLostPointerCapture`
@@ -245,25 +246,35 @@ export function usePressAndHold(
         latestCallback.current(tickCount);
 
         // Accelerate next tick by shrinking delay down to `minInterval`
-        currentDelay = Math.max(minInterval, Math.round(currentDelay * accelerationFactor));
+        currentDelay = Math.max(
+          minInterval,
+          Math.round(currentDelay * accelerationFactor),
+        );
         timerRef.current = window.setTimeout(scheduleNextTick, currentDelay);
       };
 
       timerRef.current = window.setTimeout(scheduleNextTick, initialDelay);
     },
-    [disabled, initialDelay, startInterval, minInterval, accelerationFactor, stop]
+    [
+      disabled,
+      initialDelay,
+      startInterval,
+      minInterval,
+      accelerationFactor,
+      stop,
+    ],
   );
 
   // Keyboard accessibility: trigger single step on Space/Enter without double-firing
   const onKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLElement>) => {
       if (disabled) return;
-      if (e.key === ' ' || e.key === 'Enter') {
+      if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
         latestCallback.current(0);
       }
     },
-    [disabled]
+    [disabled],
   );
 
   return {
@@ -274,7 +285,6 @@ export function usePressAndHold(
     onKeyDown,
   };
 }
-
 ```
 
 ---
@@ -283,7 +293,7 @@ export function usePressAndHold(
 
 Notice how `usePressAndHold` passes `tickCount` to its callback. You can combine **frequency acceleration** (faster ticks) with **step-size acceleration** (jumping by `+1`, then `+5`, then `+10` as `tickCount` climbs) for large ranges like `0` to `1,000`:
 
-```tsx
+```js
 import { useCounter } from './useCounter';
 import { usePressAndHold } from './usePressAndHold';
 
@@ -353,7 +363,7 @@ export function AcceleratedStepper() {
 
 ### Key Implementation Safeguards
 
-* **`setPointerCapture` + `onLostPointerCapture`:** On mobile touchscreens or trackpads, users often drift their finger slightly while holding a button. `setPointerCapture` keeps pointer events routed to the button, while `onLostPointerCapture` acts as a guaranteed fallback to clear the timeout if the OS interrupts the gesture (e.g., incoming notification or tab switch).
-* **`touchAction: 'none'` & `userSelect: 'none'`:** Prevents mobile browsers from interpreting a long press as text selection or scrolling, which would otherwise trigger `onPointerCancel` prematurely.
-* **Automatic Stop at Bounds (`disabled: !canIncrement`):** As soon as `count` reaches `max` (`1000`), `canIncrement` flips to `false`, triggering the `useEffect` cleanup inside `usePressAndHold` to stop scheduling unnecessary background timeouts.
-* **Why `setTimeout` Beats `setInterval` Here:** `setInterval` locks in a single delay at creation time—changing speed requires clearing and recreating intervals on every tick. Chained `setTimeout` calls naturally recalculate `currentDelay * accelerationFactor` on every step with zero drift.
+- **`setPointerCapture` + `onLostPointerCapture`:** On mobile touchscreens or trackpads, users often drift their finger slightly while holding a button. `setPointerCapture` keeps pointer events routed to the button, while `onLostPointerCapture` acts as a guaranteed fallback to clear the timeout if the OS interrupts the gesture (e.g., incoming notification or tab switch).
+- **`touchAction: 'none'` & `userSelect: 'none'`:** Prevents mobile browsers from interpreting a long press as text selection or scrolling, which would otherwise trigger `onPointerCancel` prematurely.
+- **Automatic Stop at Bounds (`disabled: !canIncrement`):** As soon as `count` reaches `max` (`1000`), `canIncrement` flips to `false`, triggering the `useEffect` cleanup inside `usePressAndHold` to stop scheduling unnecessary background timeouts.
+- **Why `setTimeout` Beats `setInterval` Here:** `setInterval` locks in a single delay at creation time—changing speed requires clearing and recreating intervals on every tick. Chained `setTimeout` calls naturally recalculate `currentDelay * accelerationFactor` on every step with zero drift.

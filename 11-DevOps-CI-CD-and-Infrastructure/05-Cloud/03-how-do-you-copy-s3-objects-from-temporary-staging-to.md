@@ -10,7 +10,11 @@ Create a helper function using the `@aws-sdk/client-s3` package that copies the 
 
 ```typescript
 // lib/s3-storage.ts
-import { S3Client, CopyObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
+import {
+  S3Client,
+  CopyObjectCommand,
+  DeleteObjectCommand,
+} from "@aws-sdk/client-s3";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -30,14 +34,17 @@ export interface PromoteObjectResult {
 /**
  * Copies an S3 object from temporary staging to a permanent path and deletes the temp source.
  */
-export async function promoteS3Object(tempKey: string, entityId: string): Promise<PromoteObjectResult> {
+export async function promoteS3Object(
+  tempKey: string,
+  entityId: string,
+): Promise<PromoteObjectResult> {
   // Validate that the key originates from the temp directory to prevent arbitrary copying
-  if (!tempKey.startsWith('uploads/temp/')) {
-    throw new Error('Invalid temporary S3 key path');
+  if (!tempKey.startsWith("uploads/temp/")) {
+    throw new Error("Invalid temporary S3 key path");
   }
 
   // Extract raw filename
-  const fileName = tempKey.split('/').pop() || 'file';
+  const fileName = tempKey.split("/").pop() || "file";
   const permanentKey = `documents/permanent/${entityId}/${fileName}`;
 
   // 1. Copy object inside S3 (Server-side copy within AWS)
@@ -46,8 +53,8 @@ export async function promoteS3Object(tempKey: string, entityId: string): Promis
       Bucket: BUCKET_NAME,
       CopySource: `${BUCKET_NAME}/${encodeURIComponent(tempKey)}`,
       Key: permanentKey,
-      MetadataDirective: 'COPY',
-    })
+      MetadataDirective: "COPY",
+    }),
   );
 
   // 2. Remove the temporary staging object
@@ -55,12 +62,11 @@ export async function promoteS3Object(tempKey: string, entityId: string): Promis
     new DeleteObjectCommand({
       Bucket: BUCKET_NAME,
       Key: tempKey,
-    })
+    }),
   );
 
   return { permanentKey, sourceKey: tempKey };
 }
-
 ```
 
 ---
@@ -71,40 +77,40 @@ Call the promotion helper inside a database transaction during the final submiss
 
 ```typescript
 // app/actions/finalize-upload.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
-import { promoteS3Object } from '@/lib/s3-storage';
-import db from '@/lib/db';
+import { z } from "zod";
+import { promoteS3Object } from "@/lib/s3-storage";
+import db from "@/lib/db";
 
 const FinalizeSchema = z.object({
   title: z.string().min(3),
-  tempKey: z.string().startsWith('uploads/temp/'),
+  tempKey: z.string().startsWith("uploads/temp/"),
   fileName: z.string().min(1),
   fileSize: z.coerce.number().positive(),
 });
 
 export type FinalizeState = {
-  status: 'idle' | 'success' | 'error';
+  status: "idle" | "success" | "error";
   error?: string | null;
   documentId?: string;
 };
 
 export async function finalizeDocumentSubmissionAction(
   prevState: FinalizeState,
-  formData: FormData
+  formData: FormData,
 ): Promise<FinalizeState> {
   const parsed = FinalizeSchema.safeParse({
-    title: formData.get('title'),
-    tempKey: formData.get('tempKey'),
-    fileName: formData.get('fileName'),
-    fileSize: formData.get('fileSize'),
+    title: formData.get("title"),
+    tempKey: formData.get("tempKey"),
+    fileName: formData.get("fileName"),
+    fileSize: formData.get("fileSize"),
   });
 
   if (!parsed.success) {
     return {
-      status: 'error',
-      error: 'Invalid submission data or missing temporary file.',
+      status: "error",
+      error: "Invalid submission data or missing temporary file.",
     };
   }
 
@@ -129,25 +135,24 @@ export async function finalizeDocumentSubmissionAction(
     });
 
     return {
-      status: 'success',
+      status: "success",
       documentId,
     };
   } catch (err: any) {
-    console.error('Failed to finalize document submission:', err);
+    console.error("Failed to finalize document submission:", err);
     return {
-      status: 'error',
-      error: err.message || 'Failed to move file to permanent storage.',
+      status: "error",
+      error: err.message || "Failed to move file to permanent storage.",
     };
   }
 }
-
 ```
 
 ---
 
 ### Step 3: Wire with `useActionState` in the Client
 
-```tsx
+```js
 // app/components/FinalizeStepForm.tsx
 'use client';
 
@@ -223,6 +228,6 @@ export function FinalizeStepForm({
 
 ### Key Operational Protections
 
-* **URL Encoding in `CopySource`:** The `CopySource` parameter format is `${bucketName}/${objectKey}`. If the filename or folder contains spaces or non-ASCII characters, URI-encode the key (`encodeURIComponent(tempKey)`) to prevent AWS S3 parsing errors.
-* **Staging Auto-Pruning via S3 Lifecycle Rules:** Configure an S3 Lifecycle Rule on the prefix `uploads/temp/` to automatically delete objects older than 1–3 days. If users abandon the wizard before reaching the final submit step, S3 cleans up the orphan files at zero compute cost.
-* **Strict Source Key Guardrails:** Always validate that `tempKey` explicitly begins with `uploads/temp/` inside the server action to prevent malicious clients from moving or overwriting unauthorized objects in other bucket folders.
+- **URL Encoding in `CopySource`:** The `CopySource` parameter format is `${bucketName}/${objectKey}`. If the filename or folder contains spaces or non-ASCII characters, URI-encode the key (`encodeURIComponent(tempKey)`) to prevent AWS S3 parsing errors.
+- **Staging Auto-Pruning via S3 Lifecycle Rules:** Configure an S3 Lifecycle Rule on the prefix `uploads/temp/` to automatically delete objects older than 1–3 days. If users abandon the wizard before reaching the final submit step, S3 cleans up the orphan files at zero compute cost.
+- **Strict Source Key Guardrails:** Always validate that `tempKey` explicitly begins with `uploads/temp/` inside the server action to prevent malicious clients from moving or overwriting unauthorized objects in other bucket folders.

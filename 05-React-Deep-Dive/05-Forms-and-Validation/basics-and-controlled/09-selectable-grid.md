@@ -4,7 +4,7 @@ A Selectable Grid allows users to drag a 2D bounding selection box across matrix
 
 ### Component Implementation
 
-```tsx
+```js
 import React, { useState, useRef, useCallback } from 'react';
 
 interface Position {
@@ -136,6 +136,6 @@ export const SelectableGrid: React.FC<SelectableGridProps> = ({
 
 ### Core Mechanics
 
-* **2D Matrix Coordinates**: Maps 1D index positions to 2D $(r, c)$ coordinates via $\text{index} = r \times \text{cols} + c + 1$.
-* **Range Bounding Box Calculation**: Computes $\min/\max$ bounds for both rows and columns between `startCellRef` and the active hover cell to select all enclosed cells in $O(\Delta r \times \Delta c)$.
-* **Global Mouse-Up Handler**: Attaching `onMouseUp` on the outer wrapper ensures the selection stops cleanly even if released outside a specific cell.
+- **2D Matrix Coordinates**: Maps 1D index positions to 2D $(r, c)$ coordinates via $\text{index} = r \times \text{cols} + c + 1$.
+- **Range Bounding Box Calculation**: Computes $\min/\max$ bounds for both rows and columns between `startCellRef` and the active hover cell to select all enclosed cells in $O(\Delta r \times \Delta c)$.
+- **Global Mouse-Up Handler**: Attaching `onMouseUp` on the outer wrapper ensures the selection stops cleanly even if released outside a specific cell.

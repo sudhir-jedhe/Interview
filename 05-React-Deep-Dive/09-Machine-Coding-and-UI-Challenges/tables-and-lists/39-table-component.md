@@ -54,22 +54,34 @@ You can structure your project like this:
 
 This will be the main component that coordinates everything.
 
-```jsx
+```js
 // Table.js
-import React, { useState, useEffect } from 'react';
-import TableHeader from './TableHeader';
-import TableBody from './TableBody';
-import Pagination from './Pagination';
-import useSorting from '../hooks/useSorting';
-import usePagination from '../hooks/usePagination';
-import useFiltering from '../hooks/useFiltering';
+import React, { useState, useEffect } from "react";
+import TableHeader from "./TableHeader";
+import TableBody from "./TableBody";
+import Pagination from "./Pagination";
+import useSorting from "../hooks/useSorting";
+import usePagination from "../hooks/usePagination";
+import useFiltering from "../hooks/useFiltering";
 
-const Table = ({ columns, data, serverSideData, pageSize = 10, isControlledState = false }) => {
+const Table = ({
+  columns,
+  data,
+  serverSideData,
+  pageSize = 10,
+  isControlledState = false,
+}) => {
   const [tableData, setTableData] = useState(data);
   const { sortedData, sortBy, setSortBy } = useSorting(tableData, columns);
-  const { paginatedData, currentPage, setCurrentPage } = usePagination(sortedData, pageSize);
-  const { filteredData, filters, setFilters } = useFiltering(paginatedData, columns);
-  
+  const { paginatedData, currentPage, setCurrentPage } = usePagination(
+    sortedData,
+    pageSize,
+  );
+  const { filteredData, filters, setFilters } = useFiltering(
+    paginatedData,
+    columns,
+  );
+
   useEffect(() => {
     if (serverSideData) {
       // Handle server-side data fetching
@@ -107,17 +119,17 @@ export default Table;
 
 ```js
 // useSorting.js
-import { useState } from 'react';
+import { useState } from "react";
 
 const useSorting = (data, columns) => {
-  const [sortBy, setSortBy] = useState({ column: null, direction: 'asc' });
+  const [sortBy, setSortBy] = useState({ column: null, direction: "asc" });
 
   const sortedData = data.sort((a, b) => {
     if (sortBy.column) {
       const aValue = a[sortBy.column];
       const bValue = b[sortBy.column];
-      if (aValue < bValue) return sortBy.direction === 'asc' ? -1 : 1;
-      if (aValue > bValue) return sortBy.direction === 'asc' ? 1 : -1;
+      if (aValue < bValue) return sortBy.direction === "asc" ? -1 : 1;
+      if (aValue > bValue) return sortBy.direction === "asc" ? 1 : -1;
       return 0;
     }
     return 0;
@@ -135,12 +147,15 @@ export default useSorting;
 
 ```js
 // usePagination.js
-import { useState } from 'react';
+import { useState } from "react";
 
 const usePagination = (data, pageSize) => {
   const [currentPage, setCurrentPage] = useState(1);
 
-  const paginatedData = data.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const paginatedData = data.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize,
+  );
 
   return { paginatedData, currentPage, setCurrentPage };
 };
@@ -154,7 +169,7 @@ export default usePagination;
 
 ```js
 // useFiltering.js
-import { useState } from 'react';
+import { useState } from "react";
 
 const useFiltering = (data, columns) => {
   const [filters, setFilters] = useState({});
@@ -177,10 +192,10 @@ export default useFiltering;
 
 #### 5. **Table Header (`TableHeader.js`)**
 
-```jsx
+```js
 // TableHeader.js
-import React from 'react';
-import ColumnFilter from './ColumnFilter';
+import React from "react";
+import ColumnFilter from "./ColumnFilter";
 
 const TableHeader = ({ columns, onSort, filters, setFilters }) => {
   return (
@@ -190,14 +205,18 @@ const TableHeader = ({ columns, onSort, filters, setFilters }) => {
           <th key={col.accessor}>
             <div>
               <span
-                onClick={() => onSort({ column: col.accessor, direction: 'asc' })}
+                onClick={() =>
+                  onSort({ column: col.accessor, direction: "asc" })
+                }
               >
                 {col.Header}
               </span>
               <ColumnFilter
                 column={col}
-                filterValue={filters[col.accessor] || ''}
-                onChange={(value) => setFilters({ ...filters, [col.accessor]: value })}
+                filterValue={filters[col.accessor] || ""}
+                onChange={(value) =>
+                  setFilters({ ...filters, [col.accessor]: value })
+                }
               />
             </div>
           </th>
@@ -214,9 +233,9 @@ export default TableHeader;
 
 #### 6. **Column Filter Component (`ColumnFilter.js`)**
 
-```jsx
+```js
 // ColumnFilter.js
-import React from 'react';
+import React from "react";
 
 const ColumnFilter = ({ column, filterValue, onChange }) => {
   return (
@@ -236,10 +255,10 @@ export default ColumnFilter;
 
 #### 7. **Table Body (`TableBody.js`)**
 
-```jsx
+```js
 // TableBody.js
-import React from 'react';
-import TableRow from './TableRow';
+import React from "react";
+import TableRow from "./TableRow";
 
 const TableBody = ({ columns, data }) => {
   return (
@@ -258,10 +277,10 @@ export default TableBody;
 
 #### 8. **Table Row (`TableRow.js`)**
 
-```jsx
+```js
 // TableRow.js
-import React from 'react';
-import TableCell from './TableCell';
+import React from "react";
+import TableCell from "./TableCell";
 
 const TableRow = ({ row, columns }) => {
   return (
@@ -280,9 +299,9 @@ export default TableRow;
 
 #### 9. **Table Cell (`TableCell.js`)**
 
-```jsx
+```js
 // TableCell.js
-import React from 'react';
+import React from "react";
 
 const TableCell = ({ value }) => {
   return <td>{value}</td>;
@@ -309,14 +328,14 @@ const fetchDataFromServer = async (filters) => {
   columns={columns}
   data={data} // Initial Data
   serverSideData={fetchDataFromServer}
-/>
+/>;
 ```
 
 ### Final Remarks
 
 This is a simplified example of how to build a fully-featured, customizable table in React. Features like **column resizing**, **row expansion**, **virtualization**, **row grouping**, and **aggregation** can be added as separate components or hooks. Each of those features can be complex, so consider breaking the logic into smaller, reusable hooks or components to keep your code maintainable.
 
---------------------------------------------
+---
 
 Adding accessibility (a11y) to your table is essential to ensure that it is usable by people with disabilities, including those using screen readers or keyboard navigation. Here are some of the best practices and modifications we can implement in the table for improved accessibility.
 
@@ -337,22 +356,34 @@ Let's update the table implementation to include these accessibility features.
 
 We will add ARIA roles and ensure proper keyboard navigation support.
 
-```jsx
+```js
 // Table.js
-import React, { useState, useEffect } from 'react';
-import TableHeader from './TableHeader';
-import TableBody from './TableBody';
-import Pagination from './Pagination';
-import useSorting from '../hooks/useSorting';
-import usePagination from '../hooks/usePagination';
-import useFiltering from '../hooks/useFiltering';
+import React, { useState, useEffect } from "react";
+import TableHeader from "./TableHeader";
+import TableBody from "./TableBody";
+import Pagination from "./Pagination";
+import useSorting from "../hooks/useSorting";
+import usePagination from "../hooks/usePagination";
+import useFiltering from "../hooks/useFiltering";
 
-const Table = ({ columns, data, serverSideData, pageSize = 10, isControlledState = false }) => {
+const Table = ({
+  columns,
+  data,
+  serverSideData,
+  pageSize = 10,
+  isControlledState = false,
+}) => {
   const [tableData, setTableData] = useState(data);
   const { sortedData, sortBy, setSortBy } = useSorting(tableData, columns);
-  const { paginatedData, currentPage, setCurrentPage } = usePagination(sortedData, pageSize);
-  const { filteredData, filters, setFilters } = useFiltering(paginatedData, columns);
-  
+  const { paginatedData, currentPage, setCurrentPage } = usePagination(
+    sortedData,
+    pageSize,
+  );
+  const { filteredData, filters, setFilters } = useFiltering(
+    paginatedData,
+    columns,
+  );
+
   useEffect(() => {
     if (serverSideData) {
       // Handle server-side data fetching
@@ -391,20 +422,20 @@ export default Table;
 
 We need to indicate whether a column is sortable, add `aria-sort` for sortable columns, and ensure that keyboard focus can be applied correctly.
 
-```jsx
+```js
 // TableHeader.js
-import React from 'react';
-import ColumnFilter from './ColumnFilter';
+import React from "react";
+import ColumnFilter from "./ColumnFilter";
 
 const TableHeader = ({ columns, onSort, filters, setFilters, sortBy }) => {
   const handleSort = (column) => {
     if (sortBy.column === column) {
       onSort({
         column,
-        direction: sortBy.direction === 'asc' ? 'desc' : 'asc',
+        direction: sortBy.direction === "asc" ? "desc" : "asc",
       });
     } else {
-      onSort({ column, direction: 'asc' });
+      onSort({ column, direction: "asc" });
     }
   };
 
@@ -415,7 +446,9 @@ const TableHeader = ({ columns, onSort, filters, setFilters, sortBy }) => {
           <th
             key={col.accessor}
             scope="col"
-            aria-sort={sortBy.column === col.accessor ? sortBy.direction : 'none'}
+            aria-sort={
+              sortBy.column === col.accessor ? sortBy.direction : "none"
+            }
             onClick={() => handleSort(col.accessor)}
             tabIndex="0"
             role="columnheader"
@@ -424,13 +457,15 @@ const TableHeader = ({ columns, onSort, filters, setFilters, sortBy }) => {
             <div>
               {col.Header}
               {sortBy.column === col.accessor && (
-                <span>{sortBy.direction === 'asc' ? ' ↑' : ' ↓'}</span>
+                <span>{sortBy.direction === "asc" ? " ↑" : " ↓"}</span>
               )}
             </div>
             <ColumnFilter
               column={col}
-              filterValue={filters[col.accessor] || ''}
-              onChange={(value) => setFilters({ ...filters, [col.accessor]: value })}
+              filterValue={filters[col.accessor] || ""}
+              onChange={(value) =>
+                setFilters({ ...filters, [col.accessor]: value })
+              }
             />
           </th>
         ))}
@@ -452,10 +487,10 @@ export default TableHeader;
 
 Make sure each row is accessible by associating each cell with the correct header for screen readers. For example, we can use `scope="row"` for row header cells.
 
-```jsx
+```js
 // TableRow.js
-import React from 'react';
-import TableCell from './TableCell';
+import React from "react";
+import TableCell from "./TableCell";
 
 const TableRow = ({ row, columns }) => {
   return (
@@ -474,9 +509,9 @@ export default TableRow;
 
 Each cell should be associated with its header via `aria-labelledby` if needed.
 
-```jsx
+```js
 // TableCell.js
-import React from 'react';
+import React from "react";
 
 const TableCell = ({ value, column }) => {
   return (
@@ -493,9 +528,9 @@ export default TableCell;
 
 Provide proper roles for pagination controls so that they are understandable by screen readers.
 
-```jsx
+```js
 // Pagination.js
-import React from 'react';
+import React from "react";
 
 const Pagination = ({ totalItems, pageSize, currentPage, setPage }) => {
   const totalPages = Math.ceil(totalItems / pageSize);
@@ -517,7 +552,9 @@ const Pagination = ({ totalItems, pageSize, currentPage, setPage }) => {
       >
         Previous
       </button>
-      <span>Page {currentPage} of {totalPages}</span>
+      <span>
+        Page {currentPage} of {totalPages}
+      </span>
       <button
         onClick={handleNextPage}
         disabled={currentPage === totalPages}
@@ -538,19 +575,19 @@ We can enhance keyboard navigation by allowing users to move through the table u
 
 Add this functionality in the `TableRow` component:
 
-```jsx
+```js
 // TableRow.js (Updated)
-import React, { useState } from 'react';
-import TableCell from './TableCell';
+import React, { useState } from "react";
+import TableCell from "./TableCell";
 
 const TableRow = ({ row, columns }) => {
   const [selectedRowIndex, setSelectedRowIndex] = useState(null);
 
   const handleKeyDown = (e) => {
-    if (e.key === 'ArrowDown') {
-      setSelectedRowIndex((prev) => prev + 1);  // Move to the next row
-    } else if (e.key === 'ArrowUp') {
-      setSelectedRowIndex((prev) => prev - 1);  // Move to the previous row
+    if (e.key === "ArrowDown") {
+      setSelectedRowIndex((prev) => prev + 1); // Move to the next row
+    } else if (e.key === "ArrowUp") {
+      setSelectedRowIndex((prev) => prev - 1); // Move to the previous row
     }
   };
 
@@ -559,8 +596,8 @@ const TableRow = ({ row, columns }) => {
       role="row"
       tabIndex="0"
       onKeyDown={handleKeyDown}
-      aria-selected={selectedRowIndex ? 'true' : 'false'}
-      style={{ backgroundColor: selectedRowIndex ? '#ddd' : 'transparent' }}
+      aria-selected={selectedRowIndex ? "true" : "false"}
+      style={{ backgroundColor: selectedRowIndex ? "#ddd" : "transparent" }}
     >
       {columns.map((col, index) => (
         <TableCell key={index} value={row[col.accessor]} column={col} />
@@ -578,11 +615,14 @@ Ensure that elements like buttons and table headers have sufficient color contra
 
 ```css
 /* Add this to your CSS */
-button:focus, th:focus, td:focus {
+button:focus,
+th:focus,
+td:focus {
   outline: 3px solid #005fcc; /* Visible focus indicator */
 }
 
-th, td {
+th,
+td {
   background-color: #fff;
   padding: 10px;
 }
@@ -603,9 +643,10 @@ With these updates, the table is more accessible to users with disabilities:
 
 To further enhance the accessibility, you can implement additional features like **live region updates** (`aria-live`), better **focus management** (e.g., focus the first cell on page load), and improve
 
- **color contrast**.
+**color contrast**.
 
-------------------------------------------------------------------------------
+---
+
 Adding a **Column Ordering** feature allows users to drag and drop columns to reorder them dynamically. This feature is very useful for tables where users need to adjust the display to their preferences. We'll break down the implementation and add it to your existing table component.
 
 ### Steps to Implement Column Ordering
@@ -627,23 +668,37 @@ We'll update the `Table.js` component to handle the column ordering state.
 
 #### **Updated Table.js with Column Ordering:**
 
-```jsx
+```js
 // Table.js
-import React, { useState, useEffect } from 'react';
-import TableHeader from './TableHeader';
-import TableBody from './TableBody';
-import Pagination from './Pagination';
-import useSorting from '../hooks/useSorting';
-import usePagination from '../hooks/usePagination';
-import useFiltering from '../hooks/useFiltering';
+import React, { useState, useEffect } from "react";
+import TableHeader from "./TableHeader";
+import TableBody from "./TableBody";
+import Pagination from "./Pagination";
+import useSorting from "../hooks/useSorting";
+import usePagination from "../hooks/usePagination";
+import useFiltering from "../hooks/useFiltering";
 
-const Table = ({ columns, data, serverSideData, pageSize = 10, isControlledState = false }) => {
+const Table = ({
+  columns,
+  data,
+  serverSideData,
+  pageSize = 10,
+  isControlledState = false,
+}) => {
   const [tableData, setTableData] = useState(data);
-  const [columnOrder, setColumnOrder] = useState(columns.map(col => col.accessor));  // Column order state
+  const [columnOrder, setColumnOrder] = useState(
+    columns.map((col) => col.accessor),
+  ); // Column order state
   const { sortedData, sortBy, setSortBy } = useSorting(tableData, columns);
-  const { paginatedData, currentPage, setCurrentPage } = usePagination(sortedData, pageSize);
-  const { filteredData, filters, setFilters } = useFiltering(paginatedData, columns);
-  
+  const { paginatedData, currentPage, setCurrentPage } = usePagination(
+    sortedData,
+    pageSize,
+  );
+  const { filteredData, filters, setFilters } = useFiltering(
+    paginatedData,
+    columns,
+  );
+
   useEffect(() => {
     if (serverSideData) {
       // Handle server-side data fetching
@@ -672,7 +727,11 @@ const Table = ({ columns, data, serverSideData, pageSize = 10, isControlledState
           setFilters={setFilters}
           sortBy={sortBy}
         />
-        <TableBody columns={columns} columnOrder={columnOrder} data={filteredData} />
+        <TableBody
+          columns={columns}
+          columnOrder={columnOrder}
+          data={filteredData}
+        />
       </table>
       <Pagination
         totalItems={filteredData.length}
@@ -700,29 +759,37 @@ Next, we need to allow the columns to be draggable. We'll use the native HTML5 d
 
 #### **Updated TableHeader.js with Drag-and-Drop Column Ordering:**
 
-```jsx
+```js
 // TableHeader.js
-import React from 'react';
-import ColumnFilter from './ColumnFilter';
+import React from "react";
+import ColumnFilter from "./ColumnFilter";
 
-const TableHeader = ({ columns, columnOrder, onSort, onColumnOrderChange, filters, setFilters, sortBy }) => {
+const TableHeader = ({
+  columns,
+  columnOrder,
+  onSort,
+  onColumnOrderChange,
+  filters,
+  setFilters,
+  sortBy,
+}) => {
   const handleSort = (column) => {
     if (sortBy.column === column) {
       onSort({
         column,
-        direction: sortBy.direction === 'asc' ? 'desc' : 'asc',
+        direction: sortBy.direction === "asc" ? "desc" : "asc",
       });
     } else {
-      onSort({ column, direction: 'asc' });
+      onSort({ column, direction: "asc" });
     }
   };
 
   const handleDragStart = (e, columnIndex) => {
-    e.dataTransfer.setData('text/plain', columnIndex);
+    e.dataTransfer.setData("text/plain", columnIndex);
   };
 
   const handleDrop = (e, targetIndex) => {
-    const draggedIndex = parseInt(e.dataTransfer.getData('text/plain'), 10);
+    const draggedIndex = parseInt(e.dataTransfer.getData("text/plain"), 10);
     if (draggedIndex !== targetIndex) {
       onColumnOrderChange(draggedIndex, targetIndex);
     }
@@ -742,7 +809,9 @@ const TableHeader = ({ columns, columnOrder, onSort, onColumnOrderChange, filter
             <th
               key={columnId}
               scope="col"
-              aria-sort={sortBy.column === column.accessor ? sortBy.direction : 'none'}
+              aria-sort={
+                sortBy.column === column.accessor ? sortBy.direction : "none"
+              }
               onClick={() => handleSort(column.accessor)}
               tabIndex="0"
               role="columnheader"
@@ -751,18 +820,20 @@ const TableHeader = ({ columns, columnOrder, onSort, onColumnOrderChange, filter
               onDragStart={(e) => handleDragStart(e, columnIndex)}
               onDragOver={handleDragOver}
               onDrop={(e) => handleDrop(e, columnIndex)}
-              style={{ cursor: 'move' }} // Add a cursor style to indicate draggable columns
+              style={{ cursor: "move" }} // Add a cursor style to indicate draggable columns
             >
               <div>
                 {column.Header}
                 {sortBy.column === column.accessor && (
-                  <span>{sortBy.direction === 'asc' ? ' ↑' : ' ↓'}</span>
+                  <span>{sortBy.direction === "asc" ? " ↑" : " ↓"}</span>
                 )}
               </div>
               <ColumnFilter
                 column={column}
-                filterValue={filters[column.accessor] || ''}
-                onChange={(value) => setFilters({ ...filters, [column.accessor]: value })}
+                filterValue={filters[column.accessor] || ""}
+                onChange={(value) =>
+                  setFilters({ ...filters, [column.accessor]: value })
+                }
               />
             </th>
           );
@@ -792,16 +863,21 @@ Since we've modified the order of the columns in the `columnOrder` state, we nee
 
 #### **Updated TableBody.js:**
 
-```jsx
+```js
 // TableBody.js
-import React from 'react';
-import TableRow from './TableRow';
+import React from "react";
+import TableRow from "./TableRow";
 
 const TableBody = ({ columns, columnOrder, data }) => {
   return (
     <tbody>
       {data.map((row, index) => (
-        <TableRow key={index} row={row} columns={columns} columnOrder={columnOrder} />
+        <TableRow
+          key={index}
+          row={row}
+          columns={columns}
+          columnOrder={columnOrder}
+        />
       ))}
     </tbody>
   );
@@ -812,17 +888,19 @@ export default TableBody;
 
 #### **TableRow.js** (also needs to render columns based on `columnOrder`)
 
-```jsx
+```js
 // TableRow.js
-import React from 'react';
-import TableCell from './TableCell';
+import React from "react";
+import TableCell from "./TableCell";
 
 const TableRow = ({ row, columns, columnOrder }) => {
   return (
     <tr role="row">
       {columnOrder.map((columnId, index) => {
         const column = columns.find((col) => col.accessor === columnId);
-        return <TableCell key={index} value={row[column.accessor]} column={column} />;
+        return (
+          <TableCell key={index} value={row[column.accessor]} column={column} />
+        );
       })}
     </tr>
   );
@@ -875,9 +953,9 @@ If you want further improvements, you can:
 - Implement **keyboard navigation for reordering** (e.g., using the arrow keys).
 - Support for **multiple columns reordering** (though
 
- this requires more sophisticated drag handling).
+this requires more sophisticated drag handling).
 
----------------------------------------
+---
 
 **Column Pinning** is a feature that allows users to "pin" certain columns to the left or right of the table, ensuring that they remain visible as the user scrolls horizontally through the table. This is useful when dealing with wide tables where the first few columns are important (e.g., ID, name, etc.), and users might want to keep them always visible.
 
@@ -905,24 +983,38 @@ We need to maintain the state for which columns are pinned to the left or right.
 
 #### **Updated Table.js with Column Pinning State**
 
-```jsx
+```js
 // Table.js
-import React, { useState, useEffect } from 'react';
-import TableHeader from './TableHeader';
-import TableBody from './TableBody';
-import Pagination from './Pagination';
-import useSorting from '../hooks/useSorting';
-import usePagination from '../hooks/usePagination';
-import useFiltering from '../hooks/useFiltering';
+import React, { useState, useEffect } from "react";
+import TableHeader from "./TableHeader";
+import TableBody from "./TableBody";
+import Pagination from "./Pagination";
+import useSorting from "../hooks/useSorting";
+import usePagination from "../hooks/usePagination";
+import useFiltering from "../hooks/useFiltering";
 
-const Table = ({ columns, data, serverSideData, pageSize = 10, isControlledState = false }) => {
+const Table = ({
+  columns,
+  data,
+  serverSideData,
+  pageSize = 10,
+  isControlledState = false,
+}) => {
   const [tableData, setTableData] = useState(data);
-  const [columnOrder, setColumnOrder] = useState(columns.map(col => col.accessor));  // Column order state
-  const [pinnedColumns, setPinnedColumns] = useState({ left: [], right: [] });  // Pinned columns state
+  const [columnOrder, setColumnOrder] = useState(
+    columns.map((col) => col.accessor),
+  ); // Column order state
+  const [pinnedColumns, setPinnedColumns] = useState({ left: [], right: [] }); // Pinned columns state
   const { sortedData, sortBy, setSortBy } = useSorting(tableData, columns);
-  const { paginatedData, currentPage, setCurrentPage } = usePagination(sortedData, pageSize);
-  const { filteredData, filters, setFilters } = useFiltering(paginatedData, columns);
-  
+  const { paginatedData, currentPage, setCurrentPage } = usePagination(
+    sortedData,
+    pageSize,
+  );
+  const { filteredData, filters, setFilters } = useFiltering(
+    paginatedData,
+    columns,
+  );
+
   useEffect(() => {
     if (serverSideData) {
       serverSideData(filters).then((fetchedData) => {
@@ -943,15 +1035,15 @@ const Table = ({ columns, data, serverSideData, pageSize = 10, isControlledState
       const { left, right } = prevState;
       let newLeft = [...left];
       let newRight = [...right];
-      
+
       // Unpin the column from any direction first
-      newLeft = newLeft.filter(id => id !== columnId);
-      newRight = newRight.filter(id => id !== columnId);
+      newLeft = newLeft.filter((id) => id !== columnId);
+      newRight = newRight.filter((id) => id !== columnId);
 
       // Pin to the selected direction
-      if (pinDirection === 'left') {
+      if (pinDirection === "left") {
         newLeft.push(columnId);
-      } else if (pinDirection === 'right') {
+      } else if (pinDirection === "right") {
         newRight.push(columnId);
       }
 
@@ -960,7 +1052,7 @@ const Table = ({ columns, data, serverSideData, pageSize = 10, isControlledState
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column' }}>
+    <div style={{ display: "flex", flexDirection: "column" }}>
       <table aria-live="polite" role="grid">
         <TableHeader
           columns={columns}
@@ -1007,29 +1099,39 @@ In the `TableHeader.js`, we need to allow users to pin columns via a UI interact
 
 #### **Updated TableHeader.js**
 
-```jsx
+```js
 // TableHeader.js
-import React from 'react';
-import ColumnFilter from './ColumnFilter';
+import React from "react";
+import ColumnFilter from "./ColumnFilter";
 
-const TableHeader = ({ columns, columnOrder, pinnedColumns, onSort, onColumnOrderChange, onPinColumn, filters, setFilters, sortBy }) => {
+const TableHeader = ({
+  columns,
+  columnOrder,
+  pinnedColumns,
+  onSort,
+  onColumnOrderChange,
+  onPinColumn,
+  filters,
+  setFilters,
+  sortBy,
+}) => {
   const handleSort = (column) => {
     if (sortBy.column === column) {
       onSort({
         column,
-        direction: sortBy.direction === 'asc' ? 'desc' : 'asc',
+        direction: sortBy.direction === "asc" ? "desc" : "asc",
       });
     } else {
-      onSort({ column, direction: 'asc' });
+      onSort({ column, direction: "asc" });
     }
   };
 
   const handleDragStart = (e, columnIndex) => {
-    e.dataTransfer.setData('text/plain', columnIndex);
+    e.dataTransfer.setData("text/plain", columnIndex);
   };
 
   const handleDrop = (e, targetIndex) => {
-    const draggedIndex = parseInt(e.dataTransfer.getData('text/plain'), 10);
+    const draggedIndex = parseInt(e.dataTransfer.getData("text/plain"), 10);
     if (draggedIndex !== targetIndex) {
       onColumnOrderChange(draggedIndex, targetIndex);
     }
@@ -1051,7 +1153,9 @@ const TableHeader = ({ columns, columnOrder, pinnedColumns, onSort, onColumnOrde
             <th
               key={columnId}
               scope="col"
-              aria-sort={sortBy.column === column.accessor ? sortBy.direction : 'none'}
+              aria-sort={
+                sortBy.column === column.accessor ? sortBy.direction : "none"
+              }
               onClick={() => handleSort(column.accessor)}
               tabIndex="0"
               role="columnheader"
@@ -1060,31 +1164,46 @@ const TableHeader = ({ columns, columnOrder, pinnedColumns, onSort, onColumnOrde
               onDragStart={(e) => handleDragStart(e, columnIndex)}
               onDragOver={handleDragOver}
               onDrop={(e) => handleDrop(e, columnIndex)}
-              style={{ cursor: 'move', position: isPinnedLeft ? 'sticky' : 'relative', left: isPinnedLeft ? 0 : undefined, zIndex: isPinnedLeft ? 1 : undefined }}
+              style={{
+                cursor: "move",
+                position: isPinnedLeft ? "sticky" : "relative",
+                left: isPinnedLeft ? 0 : undefined,
+                zIndex: isPinnedLeft ? 1 : undefined,
+              }}
             >
               <div>
                 {column.Header}
                 {sortBy.column === column.accessor && (
-                  <span>{sortBy.direction === 'asc' ? ' ↑' : ' ↓'}</span>
+                  <span>{sortBy.direction === "asc" ? " ↑" : " ↓"}</span>
                 )}
               </div>
               <ColumnFilter
                 column={column}
-                filterValue={filters[column.accessor] || ''}
-                onChange={(value) => setFilters({ ...filters, [column.accessor]: value })}
+                filterValue={filters[column.accessor] || ""}
+                onChange={(value) =>
+                  setFilters({ ...filters, [column.accessor]: value })
+                }
               />
               {/* Pinning Controls */}
               {!isPinnedLeft && !isPinnedRight && (
-                <button onClick={() => onPinColumn(columnId, 'left')}>Pin Left</button>
+                <button onClick={() => onPinColumn(columnId, "left")}>
+                  Pin Left
+                </button>
               )}
               {!isPinnedRight && !isPinnedLeft && (
-                <button onClick={() => onPinColumn(columnId, 'right')}>Pin Right</button>
+                <button onClick={() => onPinColumn(columnId, "right")}>
+                  Pin Right
+                </button>
               )}
               {isPinnedLeft && (
-                <button onClick={() => onPinColumn(columnId, null)}>Unpin</button>
+                <button onClick={() => onPinColumn(columnId, null)}>
+                  Unpin
+                </button>
               )}
               {isPinnedRight && (
-                <button onClick={() => onPinColumn(columnId, null)}>Unpin</button>
+                <button onClick={() => onPinColumn(columnId, null)}>
+                  Unpin
+                </button>
               )}
             </th>
           );
@@ -1112,12 +1231,10 @@ We also need to adjust the table body so that pinned columns remain fixed while 
 
 #### **Updated TableBody.js**
 
-```jsx
+```js
 // TableBody.js
-import React from 'react';
-import TableRow
-
- from './TableRow';
+import React from "react";
+import TableRow from "./TableRow";
 
 const TableBody = ({ columns, columnOrder, pinnedColumns, data }) => {
   return (
@@ -1142,10 +1259,10 @@ export default TableBody;
 
 Here, we need to render the cells in the proper order, respecting the pinned columns.
 
-```jsx
+```js
 // TableRow.js
-import React from 'react';
-import TableCell from './TableCell';
+import React from "react";
+import TableCell from "./TableCell";
 
 const TableRow = ({ row, columns, columnOrder, pinnedColumns }) => {
   return (
@@ -1212,7 +1329,7 @@ td[style*="sticky"] {
 
 With this, the table now supports column pinning, and users can freely pin columns as needed while scrolling.
 
--------------------------------
+---
 
 Let's fill in the missing logic for all the functionalities you requested: column ordering, column pinning, sticky columns, column visibility, filters (faceted, fuzzy, and range), editable data, row selection, grouping, pagination, and virtualization.
 
@@ -1230,19 +1347,19 @@ To handle all the features you want, we'll keep each feature encapsulated in reu
 
 This will be the central component that handles everything and renders the table, pagination, and other features.
 
-```jsx
-import React, { useState, useEffect, useMemo } from 'react';
-import TableHeader from './TableHeader';
-import TableBody from './TableBody';
-import Pagination from './Pagination';
-import { useSorting } from '../hooks/useSorting';
-import { usePagination } from '../hooks/usePagination';
-import { useFiltering } from '../hooks/useFiltering';
-import { useEditableData } from '../hooks/useEditableData';
-import { useRowSelection } from '../hooks/useRowSelection';
-import { matchSorter } from 'match-sorter'; // For fuzzy search
-import ColumnPinning from './ColumnPinning';
-import ColumnOrdering from './ColumnOrdering';
+```js
+import React, { useState, useEffect, useMemo } from "react";
+import TableHeader from "./TableHeader";
+import TableBody from "./TableBody";
+import Pagination from "./Pagination";
+import { useSorting } from "../hooks/useSorting";
+import { usePagination } from "../hooks/usePagination";
+import { useFiltering } from "../hooks/useFiltering";
+import { useEditableData } from "../hooks/useEditableData";
+import { useRowSelection } from "../hooks/useRowSelection";
+import { matchSorter } from "match-sorter"; // For fuzzy search
+import ColumnPinning from "./ColumnPinning";
+import ColumnOrdering from "./ColumnOrdering";
 
 const Table = ({
   columns,
@@ -1256,7 +1373,9 @@ const Table = ({
 }) => {
   // Local state
   const [tableData, setTableData] = useState(data);
-  const [columnOrder, setColumnOrder] = useState(columns.map(col => col.accessor));
+  const [columnOrder, setColumnOrder] = useState(
+    columns.map((col) => col.accessor),
+  );
   const [pinnedColumns, setPinnedColumns] = useState({ left: [], right: [] });
   const [filters, setFilters] = useState({});
   const [columnVisibility, setColumnVisibility] = useState({}); // Column visibility state
@@ -1265,10 +1384,17 @@ const Table = ({
   const { sortedData, sortBy, setSortBy } = useSorting(tableData, columns);
 
   // Pagination
-  const { paginatedData, currentPage, setCurrentPage } = usePagination(sortedData, pageSize);
+  const { paginatedData, currentPage, setCurrentPage } = usePagination(
+    sortedData,
+    pageSize,
+  );
 
   // Filters
-  const { filteredData, setFilters: setGlobalFilters } = useFiltering(paginatedData, filters, columns);
+  const { filteredData, setFilters: setGlobalFilters } = useFiltering(
+    paginatedData,
+    filters,
+    columns,
+  );
 
   // Editable Data Hook (for inline editing)
   const { editableData, updateEditableData } = useEditableData(filteredData);
@@ -1279,25 +1405,27 @@ const Table = ({
   // Fuzzy Search (match-sorter) for filtering
   const fuzzySearchData = useMemo(() => {
     if (filters?.search) {
-      return matchSorter(filteredData, filters.search, { keys: columns.map(col => col.accessor) });
+      return matchSorter(filteredData, filters.search, {
+        keys: columns.map((col) => col.accessor),
+      });
     }
     return filteredData;
   }, [filters, filteredData]);
 
   useEffect(() => {
     if (serverSideData) {
-      serverSideData(filters).then(fetchedData => {
+      serverSideData(filters).then((fetchedData) => {
         setTableData(fetchedData);
       });
     }
   }, [filters, serverSideData]);
 
   const handlePinColumn = (columnId, direction) => {
-    setPinnedColumns(prev => {
+    setPinnedColumns((prev) => {
       const newPinned = { ...prev };
-      if (direction === 'left') {
+      if (direction === "left") {
         newPinned.left.push(columnId);
-      } else if (direction === 'right') {
+      } else if (direction === "right") {
         newPinned.right.push(columnId);
       }
       return newPinned;
@@ -1305,7 +1433,7 @@ const Table = ({
   };
 
   const handleColumnVisibility = (columnId, isVisible) => {
-    setColumnVisibility(prev => ({
+    setColumnVisibility((prev) => ({
       ...prev,
       [columnId]: isVisible,
     }));
@@ -1356,18 +1484,18 @@ export default Table;
 
 This component manages the pinning of columns to the left or right of the table.
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 const ColumnPinning = ({ columns, pinnedColumns, onPinColumn }) => {
   return (
     <div className="column-pinning">
-      {columns.map(col => (
+      {columns.map((col) => (
         <div key={col.accessor} className="pinning-controls">
-          <button onClick={() => onPinColumn(col.accessor, 'left')}>
+          <button onClick={() => onPinColumn(col.accessor, "left")}>
             Pin {col.Header} Left
           </button>
-          <button onClick={() => onPinColumn(col.accessor, 'right')}>
+          <button onClick={() => onPinColumn(col.accessor, "right")}>
             Pin {col.Header} Right
           </button>
           <button onClick={() => onPinColumn(col.accessor, null)}>
@@ -1386,16 +1514,16 @@ export default ColumnPinning;
 
 Column ordering allows users to drag and drop columns to reorder them.
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 const ColumnOrdering = ({ columns, columnOrder, onColumnOrderChange }) => {
   const handleDragStart = (e, columnIndex) => {
-    e.dataTransfer.setData('text/plain', columnIndex);
+    e.dataTransfer.setData("text/plain", columnIndex);
   };
 
   const handleDrop = (e, targetIndex) => {
-    const draggedIndex = parseInt(e.dataTransfer.getData('text/plain'), 10);
+    const draggedIndex = parseInt(e.dataTransfer.getData("text/plain"), 10);
     if (draggedIndex !== targetIndex) {
       onColumnOrderChange(draggedIndex, targetIndex);
     }
@@ -1404,7 +1532,7 @@ const ColumnOrdering = ({ columns, columnOrder, onColumnOrderChange }) => {
   return (
     <div className="column-ordering">
       {columnOrder.map((columnId, index) => {
-        const column = columns.find(c => c.accessor === columnId);
+        const column = columns.find((c) => c.accessor === columnId);
         return (
           <div
             key={columnId}
@@ -1428,22 +1556,30 @@ export default ColumnOrdering;
 
 This component handles sorting, column visibility toggling, and pinning.
 
-```jsx
-import React from 'react';
-import ColumnFilter from './ColumnFilter';
+```js
+import React from "react";
+import ColumnFilter from "./ColumnFilter";
 
-const TableHeader = ({ 
-  columns, columnOrder, pinnedColumns, onSort, onPinColumn, 
-  columnVisibility, onColumnVisibilityChange, filters, setFilters, sortBy 
+const TableHeader = ({
+  columns,
+  columnOrder,
+  pinnedColumns,
+  onSort,
+  onPinColumn,
+  columnVisibility,
+  onColumnVisibilityChange,
+  filters,
+  setFilters,
+  sortBy,
 }) => {
   const handleSort = (column) => {
     if (sortBy.column === column) {
       onSort({
         column,
-        direction: sortBy.direction === 'asc' ? 'desc' : 'asc',
+        direction: sortBy.direction === "asc" ? "desc" : "asc",
       });
     } else {
-      onSort({ column, direction: 'asc' });
+      onSort({ column, direction: "asc" });
     }
   };
 
@@ -1451,22 +1587,30 @@ const TableHeader = ({
     <thead>
       <tr>
         {columnOrder.map((columnId) => {
-          const column = columns.find(c => c.accessor === columnId);
+          const column = columns.find((c) => c.accessor === columnId);
           const isVisible = columnVisibility[columnId] !== false;
 
           return (
             <th key={columnId}>
               {column.Header}
               <button onClick={() => handleSort(column.accessor)}>
-                {sortBy.column === column.accessor ? (sortBy.direction === 'asc' ? '↓' : '↑') : '↕'}
+                {sortBy.column === column.accessor
+                  ? sortBy.direction === "asc"
+                    ? "↓"
+                    : "↑"
+                  : "↕"}
               </button>
               <ColumnFilter
                 column={column}
-                filterValue={filters[column.accessor] || ''}
-                onChange={(value) => setFilters({ ...filters, [column.accessor]: value })}
+                filterValue={filters[column.accessor] || ""}
+                onChange={(value) =>
+                  setFilters({ ...filters, [column.accessor]: value })
+                }
               />
-              <button onClick={() => onColumnVisibilityChange(columnId, !isVisible)}>
-                {isVisible ? 'Hide' : 'Show'}
+              <button
+                onClick={() => onColumnVisibilityChange(columnId, !isVisible)}
+              >
+                {isVisible ? "Hide" : "Show"}
               </button>
             </th>
           );
@@ -1483,27 +1627,32 @@ export default TableHeader;
 
 This handles rendering the table rows and applying the visibility, pinning, and sorting logic.
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
-const TableBody = ({ columns, data, columnOrder, pinnedColumns, columnVisibility, isVirtualized }) => {
+const TableBody = ({
+  columns,
+  data,
+  columnOrder,
+  pinnedColumns,
+  columnVisibility,
+  isVirtualized,
+}) => {
   return (
     <tbody>
       {data.map((row, rowIndex) => (
         <tr key={rowIndex}>
           {columnOrder.map((colId, colIndex) => {
-            const column = columns.find(c => c.accessor === colId);
+            const column = columns.find((c) => c.accessor === colId);
             const isPinnedLeft = pinnedColumns.left.includes(colId);
-            const isPinnedRight = pinnedColumns
-
-.right.includes(colId);
+            const isPinnedRight = pinnedColumns.right.includes(colId);
             const isVisible = columnVisibility[colId] !== false;
             if (!isVisible) return null;
 
             return (
               <td
                 key={colIndex}
-                className={`${isPinnedLeft ? 'sticky-left' : ''} ${isPinnedRight ? 'sticky-right' : ''}`}
+                className={`${isPinnedLeft ? "sticky-left" : ""} ${isPinnedRight ? "sticky-right" : ""}`}
                 style={{ zIndex: isPinnedLeft ? 1 : isPinnedRight ? 2 : 0 }}
               >
                 {row[column.accessor]}
@@ -1523,17 +1672,29 @@ export default TableBody;
 
 This component handles pagination.
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 const Pagination = ({ totalItems, pageSize, currentPage, setPage }) => {
   const totalPages = Math.ceil(totalItems / pageSize);
 
   return (
     <div className="pagination">
-      <button disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Prev</button>
-      <span>{currentPage} / {totalPages}</span>
-      <button disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>Next</button>
+      <button
+        disabled={currentPage === 1}
+        onClick={() => setPage(currentPage - 1)}
+      >
+        Prev
+      </button>
+      <span>
+        {currentPage} / {totalPages}
+      </span>
+      <button
+        disabled={currentPage === totalPages}
+        onClick={() => setPage(currentPage + 1)}
+      >
+        Next
+      </button>
     </div>
   );
 };
@@ -1549,8 +1710,8 @@ Here we’ll implement a **basic filter system**, along with **fuzzy search** us
 
 #### `ColumnFilter.js`
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 const ColumnFilter = ({ column, filterValue, onChange }) => {
   return (
@@ -1568,8 +1729,8 @@ export default ColumnFilter;
 
 ### Filtering Hook (`useFiltering.js`)
 
-```jsx
-import { useMemo } from 'react';
+```js
+import { useMemo } from "react";
 
 export const useFiltering = (data, filters, columns) => {
   const filteredData = useMemo(() => {
@@ -1578,14 +1739,18 @@ export const useFiltering = (data, filters, columns) => {
     // Apply global search filter
     if (filters.search) {
       result = result.filter((row) => {
-        return Object.values(row).some(val => String(val).toLowerCase().includes(filters.search.toLowerCase()));
+        return Object.values(row).some((val) =>
+          String(val).toLowerCase().includes(filters.search.toLowerCase()),
+        );
       });
     }
 
     // Apply individual column filters
     Object.keys(filters).forEach((key) => {
       if (filters[key]) {
-        result = result.filter((row) => String(row[key]).includes(filters[key]));
+        result = result.filter((row) =>
+          String(row[key]).includes(filters[key]),
+        );
       }
     });
 
@@ -1600,8 +1765,8 @@ export const useFiltering = (data, filters, columns) => {
 
 This hook allows for editing the table's data inline.
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export const useEditableData = (data) => {
   const [editableData, setEditableData] = useState(data);
@@ -1614,7 +1779,7 @@ export const useEditableData = (data) => {
 
   return {
     editableData,
-    updateEditableData
+    updateEditableData,
   };
 };
 ```
@@ -1625,8 +1790,8 @@ export const useEditableData = (data) => {
 
 This hook manages row selection for checkboxes.
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export const useRowSelection = (data) => {
   const [selectedRows, setSelectedRows] = useState(new Set());
@@ -1661,7 +1826,7 @@ export const useRowSelection = (data) => {
 
 This setup is highly extensible. You can easily add more features (e.g., **grouping**, **virtualization**) as required.
 
----------------------------------------
+---
 
 Let's add **grouping** and **virtualization** features to the table. These features will significantly enhance the performance and usability of the table when dealing with large datasets.
 
@@ -1690,8 +1855,8 @@ We need to add a `useGrouping` hook that will handle the grouping of rows. This 
 
 This hook will allow grouping and collapsing of groups.
 
-```jsx
-import { useState, useMemo } from 'react';
+```js
+import { useState, useMemo } from "react";
 
 export const useGrouping = (data, columns, groupByColumns = []) => {
   const [expandedGroups, setExpandedGroups] = useState(new Set());
@@ -1701,7 +1866,7 @@ export const useGrouping = (data, columns, groupByColumns = []) => {
 
     // Group rows by the specified columns
     const groupedData = data.reduce((acc, row) => {
-      const groupKey = groupByColumns.map(col => row[col]).join('-');
+      const groupKey = groupByColumns.map((col) => row[col]).join("-");
       if (!acc[groupKey]) {
         acc[groupKey] = { groupKey, rows: [], aggregatedData: {} };
       }
@@ -1761,20 +1926,20 @@ We’ll update the `Table.js` component to include grouping functionality. It wi
 
 ### **`Table.js`**
 
-```jsx
-import React, { useState, useMemo, useEffect } from 'react';
-import TableHeader from './TableHeader';
-import TableBody from './TableBody';
-import Pagination from './Pagination';
-import { useSorting } from '../hooks/useSorting';
-import { usePagination } from '../hooks/usePagination';
-import { useFiltering } from '../hooks/useFiltering';
-import { useEditableData } from '../hooks/useEditableData';
-import { useRowSelection } from '../hooks/useRowSelection';
-import { useGrouping } from '../hooks/useGrouping';
-import { matchSorter } from 'match-sorter'; // For fuzzy search
-import ColumnPinning from './ColumnPinning';
-import ColumnOrdering from './ColumnOrdering';
+```js
+import React, { useState, useMemo, useEffect } from "react";
+import TableHeader from "./TableHeader";
+import TableBody from "./TableBody";
+import Pagination from "./Pagination";
+import { useSorting } from "../hooks/useSorting";
+import { usePagination } from "../hooks/usePagination";
+import { useFiltering } from "../hooks/useFiltering";
+import { useEditableData } from "../hooks/useEditableData";
+import { useRowSelection } from "../hooks/useRowSelection";
+import { useGrouping } from "../hooks/useGrouping";
+import { matchSorter } from "match-sorter"; // For fuzzy search
+import ColumnPinning from "./ColumnPinning";
+import ColumnOrdering from "./ColumnOrdering";
 
 const Table = ({
   columns,
@@ -1789,7 +1954,9 @@ const Table = ({
 }) => {
   // Local state
   const [tableData, setTableData] = useState(data);
-  const [columnOrder, setColumnOrder] = useState(columns.map(col => col.accessor));
+  const [columnOrder, setColumnOrder] = useState(
+    columns.map((col) => col.accessor),
+  );
   const [pinnedColumns, setPinnedColumns] = useState({ left: [], right: [] });
   const [filters, setFilters] = useState({});
   const [columnVisibility, setColumnVisibility] = useState({}); // Column visibility state
@@ -1798,13 +1965,24 @@ const Table = ({
   const { sortedData, sortBy, setSortBy } = useSorting(tableData, columns);
 
   // Pagination
-  const { paginatedData, currentPage, setCurrentPage } = usePagination(sortedData, pageSize);
+  const { paginatedData, currentPage, setCurrentPage } = usePagination(
+    sortedData,
+    pageSize,
+  );
 
   // Filters
-  const { filteredData, setFilters: setGlobalFilters } = useFiltering(paginatedData, filters, columns);
+  const { filteredData, setFilters: setGlobalFilters } = useFiltering(
+    paginatedData,
+    filters,
+    columns,
+  );
 
   // Grouping
-  const { groupedData, renderGroupedRows } = useGrouping(filteredData, columns, groupByColumns);
+  const { groupedData, renderGroupedRows } = useGrouping(
+    filteredData,
+    columns,
+    groupByColumns,
+  );
 
   // Editable Data Hook (for inline editing)
   const { editableData, updateEditableData } = useEditableData(filteredData);
@@ -1815,25 +1993,27 @@ const Table = ({
   // Fuzzy Search (match-sorter) for filtering
   const fuzzySearchData = useMemo(() => {
     if (filters?.search) {
-      return matchSorter(filteredData, filters.search, { keys: columns.map(col => col.accessor) });
+      return matchSorter(filteredData, filters.search, {
+        keys: columns.map((col) => col.accessor),
+      });
     }
     return filteredData;
   }, [filters, filteredData]);
 
   useEffect(() => {
     if (serverSideData) {
-      serverSideData(filters).then(fetchedData => {
+      serverSideData(filters).then((fetchedData) => {
         setTableData(fetchedData);
       });
     }
   }, [filters, serverSideData]);
 
   const handlePinColumn = (columnId, direction) => {
-    setPinnedColumns(prev => {
+    setPinnedColumns((prev) => {
       const newPinned = { ...prev };
-      if (direction === 'left') {
+      if (direction === "left") {
         newPinned.left.push(columnId);
-      } else if (direction === 'right') {
+      } else if (direction === "right") {
         newPinned.right.push(columnId);
       }
       return newPinned;
@@ -1841,7 +2021,7 @@ const Table = ({
   };
 
   const handleColumnVisibility = (columnId, isVisible) => {
-    setColumnVisibility(prev => ({
+    setColumnVisibility((prev) => ({
       ...prev,
       [columnId]: isVisible,
     }));
@@ -1893,9 +2073,9 @@ export default Table;
 
 This component will render both normal rows and grouped rows.
 
-```jsx
-import React from 'react';
-import { FixedSizeList as List } from 'react-window';
+```js
+import React from "react";
+import { FixedSizeList as List } from "react-window";
 
 const TableBody = ({
   columns,
@@ -1927,7 +2107,7 @@ const TableBody = ({
       )}
     </List>
   ) : (
-    groupedData.map(group => renderGroupedRows(group))
+    groupedData.map((group) => renderGroupedRows(group))
   );
 
   return <tbody>{renderRows}</tbody>;
@@ -1940,13 +2120,13 @@ export default TableBody;
 
 We will use `react-window` for virtualization. The `TableBody` component uses `FixedSizeList` from `react-window` to render only the visible rows for performance optimization.
 
-### **Adding Virtualization in `TableBody.js
+### \*\*Adding Virtualization in `TableBody.js
 
-`**
+`\*\*
 
-```jsx
-import React from 'react';
-import { FixedSizeList as List } from 'react-window';
+```js
+import React from "react";
+import { FixedSizeList as List } from "react-window";
 
 const TableBody = ({
   columns,
@@ -1984,7 +2164,7 @@ const TableBody = ({
       }}
     </List>
   ) : (
-    groupedData.map(group => renderGroupedRows(group))
+    groupedData.map((group) => renderGroupedRows(group))
   );
 
   return <tbody>{renderRows}</tbody>;

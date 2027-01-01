@@ -17,7 +17,7 @@ app/
       page.tsx
 ```
 
-```tsx
+```js
 // app/dashboard/layout.tsx
 export default function DashboardLayout({
   children,
@@ -63,14 +63,14 @@ app/
 
 ## The classic combo: photo-in-modal, direct-link-to-page
 
-```tsx
+```js
 // app/feed/page.tsx — the grid, links use normal <Link>
 <Link href={`/photo/${photo.id}`}>
   <img src={photo.thumbnailUrl} />
 </Link>
 ```
 
-```tsx
+```js
 // app/feed/@modal/(.)photo/[id]/page.tsx — rendered when navigated
 // to /photo/[id] FROM within /feed
 export default function PhotoModal({ params }: { params: Promise<{ id: string }> }) {
@@ -82,7 +82,7 @@ export default function PhotoModal({ params }: { params: Promise<{ id: string }>
 }
 ```
 
-```tsx
+```js
 // app/photo/[id]/page.tsx — the real, full-page route
 export default function PhotoPage({ params }: { params: Promise<{ id: string }> }) {
   return <FullPhotoLayout id={params} />;

@@ -26,7 +26,7 @@ Reflow
 
 DOM operations are comparatively expensive.
 
-***
+---
 
 ## Virtual DOM Approach
 
@@ -58,7 +58,7 @@ React creates a lightweight JavaScript representation.
 }
 ```
 
-***
+---
 
 ## Diffing Process
 
@@ -86,26 +86,19 @@ Angular → Angular 20![Visualization](../../../../Assets/images/extracted/12-1-
 
 instead of rebuilding the whole UI.
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 function Counter() {
-  const [count, setCount] =
-    useState(0);
+  const [count, setCount] = useState(0);
 
   return (
     <>
       <h1>{count}</h1>
 
-      <button
-        onClick={() =>
-          setCount(count + 1)
-        }
-      >
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
     </>
   );
 }
@@ -125,5 +118,4 @@ Diffing
 Update Only h1 Text
 ```
 
-***
-
+---

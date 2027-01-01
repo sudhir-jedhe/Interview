@@ -14,7 +14,7 @@ This covers:
 
 ### 1. Types & Headless Context Engine
 
-```tsx
+```js
 // types/tabs.ts
 import React from 'react';
 
@@ -36,26 +36,28 @@ export interface TabsContextValue {
 
 ```
 
-```tsx
+```js
 // context/TabsContext.tsx
-import React, { createContext, useContext } from 'react';
-import { TabsContextValue } from '../types/tabs';
+import React, { createContext, useContext } from "react";
+import { TabsContextValue } from "../types/tabs";
 
-export const TabsContext = createContext<TabsContextValue | null>(null);
+export const TabsContext = (createContext < TabsContextValue) | (null > null);
 
 export const useTabsContext = () => {
   const ctx = useContext(TabsContext);
-  if (!ctx) throw new Error('Tab components must be rendered within a <Tabs /> container.');
+  if (!ctx)
+    throw new Error(
+      "Tab components must be rendered within a <Tabs /> container.",
+    );
   return ctx;
 };
-
 ```
 
 ---
 
 ### 2. Core Tabs & Sliding Indicator Engine
 
-```tsx
+```js
 // components/Tabs.tsx
 import React, { useState, useRef, useEffect, useCallback, useId } from 'react';
 import { TabsContext } from '../context/TabsContext';
@@ -340,7 +342,7 @@ const scrollBtnStyle = (disabled: boolean): React.CSSProperties => ({
 
 ### 3. Core `Tab` Component (Polymorphic, Icons, Wrapped Labels)
 
-```tsx
+```js
 // components/Tab.tsx
 import React, { forwardRef, useEffect, useRef } from 'react';
 import { useTabsContext } from '../context/TabsContext';
@@ -477,7 +479,7 @@ Tab.displayName = 'Tab';
 
 ### 4. `TabPanel` & `TabContext` (Experimental Compound Pattern)
 
-```tsx
+```js
 // components/TabPanel.tsx
 import React, { createContext, useContext } from 'react';
 
@@ -545,7 +547,7 @@ export const TabPanel: React.FC<TabPanelProps> = ({
 
 ### 5. Third-Party Router Adapter Example
 
-```tsx
+```js
 // adapters/RouterTabLink.tsx
 import React, { forwardRef } from 'react';
 import { Tab } from '../components/Tab';
@@ -571,7 +573,7 @@ MockRouterLink.displayName = 'MockRouterLink';
 
 ### 6. Interactive Demo Showcase (All Features)
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { Tabs } from './components/Tabs';

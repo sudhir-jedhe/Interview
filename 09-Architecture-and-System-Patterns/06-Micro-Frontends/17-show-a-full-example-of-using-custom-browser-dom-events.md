@@ -26,8 +26,8 @@ export interface CartItemPayload {
 
 // 2. Define Unique Event Names
 export const MFE_EVENTS = {
-  ADD_TO_CART: 'mfe:cart:add_item',
-  CLEAR_CART: 'mfe:cart:clear',
+  ADD_TO_CART: "mfe:cart:add_item",
+  CLEAR_CART: "mfe:cart:clear",
 } as const;
 
 // 3. Define the Custom Event Type
@@ -39,12 +39,11 @@ export interface AddToCartCustomEvent extends CustomEvent<CartItemPayload> {
 export const dispatchAddToCart = (payload: CartItemPayload) => {
   const event = new CustomEvent<CartItemPayload>(MFE_EVENTS.ADD_TO_CART, {
     detail: payload,
-    bubbles: true,   // Allows event to bubble up the DOM tree
-    composed: true,  // Crosses Shadow DOM boundaries if Shadow DOM is used
+    bubbles: true, // Allows event to bubble up the DOM tree
+    composed: true, // Crosses Shadow DOM boundaries if Shadow DOM is used
   });
   window.dispatchEvent(event);
 };
-
 ```
 
 ---
@@ -53,7 +52,7 @@ export const dispatchAddToCart = (payload: CartItemPayload) => {
 
 This MFE contains a product list. When the user clicks "Add to Cart", it calls the `dispatchAddToCart` helper to broadcast a custom DOM event on the `window` object.
 
-```tsx
+```js
 // ProductCatalogMFE/src/ProductCard.tsx
 import React from 'react';
 import { dispatchAddToCart, CartItemPayload } from './shared/events';
@@ -82,7 +81,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ id, title, price }) =>
     <div style={{ border: '1px solid #e2e8f0', padding: '16px', borderRadius: '8px' }}>
       <h3>{title}</h3>
       <p>Price: ${price.toFixed(2)}</p>
-      <button 
+      <button
         onClick={handleAddToCart}
         style={{ backgroundColor: '#2563eb', color: '#fff', padding: '8px 16px', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
       >
@@ -102,11 +101,11 @@ In the receiving MFE, encapsulate the DOM event listener inside a custom React h
 
 ```typescript
 // HeaderCartMFE/src/hooks/useMfeEventListener.ts
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 export function useMfeEventListener<T>(
   eventName: string,
-  handler: (payload: T) => void
+  handler: (payload: T) => void,
 ) {
   useEffect(() => {
     // Event listener bridge
@@ -124,7 +123,6 @@ export function useMfeEventListener<T>(
     };
   }, [eventName, handler]);
 }
-
 ```
 
 ---
@@ -133,7 +131,7 @@ export function useMfeEventListener<T>(
 
 This MFE sits in the top navigation bar. It uses `useMfeEventListener` to listen for `mfe:cart:add_item` events and updates its internal React state when an event arrives.
 
-```tsx
+```js
 // HeaderCartMFE/src/HeaderCartBadge.tsx
 import React, { useState, useCallback } from 'react';
 import { MFE_EVENTS, CartItemPayload } from './shared/events';
@@ -169,11 +167,11 @@ export const HeaderCartBadge: React.FC = () => {
 
 Here is how both independent components operate inside a single Host Shell application:
 
-```tsx
+```js
 // HostShell/src/App.tsx
-import React from 'react';
-import { HeaderCartBadge } from 'header_cart_mfe/HeaderCartBadge';
-import { ProductCard } from 'product_catalog_mfe/ProductCard';
+import React from "react";
+import { HeaderCartBadge } from "header_cart_mfe/HeaderCartBadge";
+import { ProductCard } from "product_catalog_mfe/ProductCard";
 
 export default function App() {
   return (
@@ -181,15 +179,14 @@ export default function App() {
       {/* Receiver MFE */}
       <HeaderCartBadge />
 
-      <main style={{ padding: '24px', display: 'flex', gap: '16px' }}>
+      <main style={{ padding: "24px", display: "flex", gap: "16px" }}>
         {/* Sender MFE components */}
         <ProductCard id="p-101" title="Wireless Headphones" price={99.99} />
-        <ProductCard id="p-102" title="Mechanical Keyboard" price={149.50} />
+        <ProductCard id="p-102" title="Mechanical Keyboard" price={149.5} />
       </main>
     </div>
   );
 }
-
 ```
 
 ---

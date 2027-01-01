@@ -35,7 +35,7 @@ Client-side errors occur in user browsers that developers cannot access directly
 
 React applications crash silently or display a white screen when an unhandled rendering error occurs. Use **Error Boundaries** to catch component render failures, log them to telemetry services (e.g., Sentry, Datadog, LogRocket), and render a graceful fallback UI.
 
-```tsx
+```js
 // src/components/ErrorBoundary.tsx
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 
@@ -58,7 +58,7 @@ export class ErrorBoundary extends Component<Props, State> {
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     // Send error stack trace and component stack tree to logging telemetry
     console.error('Unhandled UI Error:', error, errorInfo);
-    
+
     // Example: Dispatch to external logging service
     if (window.telemetry) {
       window.telemetry.logError(error, {
@@ -93,9 +93,9 @@ Capture errors occurring outside the React render tree (such as unhandled Promis
 // src/logging/globalErrorHandler.ts
 export function initializeGlobalLogging() {
   // Capture unhandled JavaScript exceptions
-  window.addEventListener('error', (event) => {
+  window.addEventListener("error", (event) => {
     reportToTelemetry({
-      type: 'UNHANDLED_EXCEPTION',
+      type: "UNHANDLED_EXCEPTION",
       message: event.message,
       filename: event.filename,
       lineno: event.lineno,
@@ -105,15 +105,14 @@ export function initializeGlobalLogging() {
   });
 
   // Capture rejected promises (e.g., failed async/await calls without try/catch)
-  window.addEventListener('unhandledrejection', (event) => {
+  window.addEventListener("unhandledrejection", (event) => {
     reportToTelemetry({
-      type: 'UNHANDLED_PROMISE_REJECTION',
+      type: "UNHANDLED_PROMISE_REJECTION",
       reason: event.reason?.message || event.reason,
       stack: event.reason?.stack,
     });
   });
 }
-
 ```
 
 ---
@@ -124,9 +123,9 @@ export function initializeGlobalLogging() {
 
 Monitoring focuses heavily on Google's **Core Web Vitals**:
 
-* **LCP (Largest Contentful Paint):** Measures loading performance (Target: $\le 2.5\text{s}$).
-* **INP (Interaction to Next Paint):** Measures interactivity and main-thread responsiveness (Target: $\le 200\text{ms}$).
-* **CLS (Cumulative Layout Shift):** Measures visual stability (Target: $\le 0.1$).
+- **LCP (Largest Contentful Paint):** Measures loading performance (Target: $\le 2.5\text{s}$).
+- **INP (Interaction to Next Paint):** Measures interactivity and main-thread responsiveness (Target: $\le 200\text{ms}$).
+- **CLS (Cumulative Layout Shift):** Measures visual stability (Target: $\le 0.1$).
 
 ### Measuring Core Web Vitals Programmatically
 
@@ -134,7 +133,7 @@ Using the official `web-vitals` library, you can log real user performance direc
 
 ```typescript
 // src/logging/vitals.ts
-import { onLCP, onINP, onCLS } from 'web-vitals';
+import { onLCP, onINP, onCLS } from "web-vitals";
 
 function sendToAnalytics(metric: any) {
   const body = JSON.stringify({
@@ -147,13 +146,13 @@ function sendToAnalytics(metric: any) {
 
   // Use sendBeacon to ensure data is transmitted even if the page unloads
   if (navigator.sendBeacon) {
-    navigator.sendBeacon('/api/v1/telemetry/vitals', body);
+    navigator.sendBeacon("/api/v1/telemetry/vitals", body);
   } else {
-    fetch('/api/v1/telemetry/vitals', {
+    fetch("/api/v1/telemetry/vitals", {
       body,
-      method: 'POST',
+      method: "POST",
       keepalive: true,
-      headers: { 'Content-Type': 'application/json' },
+      headers: { "Content-Type": "application/json" },
     });
   }
 }
@@ -163,14 +162,13 @@ export function reportWebVitals() {
   onINP(sendToAnalytics);
   onCLS(sendToAnalytics);
 }
-
 ```
 
 ---
 
 ## 3. Contextual Breadcrumbs & Session Replays
 
-When an error occurs, knowing *only* the error message is often insufficient to reproduce the bug. Modern front-end monitoring tools capture **Breadcrumbs**—a chronological timeline of events leading up to the error:
+When an error occurs, knowing _only_ the error message is often insufficient to reproduce the bug. Modern front-end monitoring tools capture **Breadcrumbs**—a chronological timeline of events leading up to the error:
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -184,7 +182,7 @@ When an error occurs, knowing *only* the error message is often insufficient to 
 
 ```
 
-* **Session Replay (LogRocket, Sentry Replay, FullStory):** Reconstructs a DOM-level video playback of the user's session preceding a crash, showing exact mouse movements, scroll behavior, and UI interactions without recording sensitive personal input fields.
+- **Session Replay (LogRocket, Sentry Replay, FullStory):** Reconstructs a DOM-level video playback of the user's session preceding a crash, showing exact mouse movements, scroll behavior, and UI interactions without recording sensitive personal input fields.
 
 ---
 
@@ -194,13 +192,13 @@ Client-side monitoring runs inside the user's browser, introducing two critical 
 
 1. **PII Scrubbing & Sanitization (Privacy):**
 
-* **Never log sensitive data:** Passwords, credit card numbers, JWT auth tokens, or Personally Identifiable Information (PII) must be masked or scrubbed on the client *before* being sent to logging servers.
-* Configure loggers to sanitize input values and Authorization headers automatically.
+- **Never log sensitive data:** Passwords, credit card numbers, JWT auth tokens, or Personally Identifiable Information (PII) must be masked or scrubbed on the client _before_ being sent to logging servers.
+- Configure loggers to sanitize input values and Authorization headers automatically.
 
 1. **Performance Overhead & Batching:**
 
-* Sending an HTTP request for every single console log or click event overburdens network resources and drains mobile device battery power.
-* **Batching Strategy:** Queue logs locally in memory or `IndexedDB` and send them periodically in batches using **`navigator.sendBeacon()`** (which runs asynchronously without blocking page unloads or main-thread rendering).
+- Sending an HTTP request for every single console log or click event overburdens network resources and drains mobile device battery power.
+- **Batching Strategy:** Queue logs locally in memory or `IndexedDB` and send them periodically in batches using **`navigator.sendBeacon()`** (which runs asynchronously without blocking page unloads or main-thread rendering).
 
 ---
 

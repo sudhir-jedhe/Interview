@@ -5,34 +5,42 @@ Here is a complete, production-ready React **Counter Application** built with **
 This store manages the counter state and provides actions for all scenarios.
 
 ```javascript
-import { create } from 'zustand';
+import { create } from "zustand";
 
 export const useCounterStore = create((set) => ({
   count: 0,
-  
+
   increment: () => set((state) => ({ count: state.count + 1 })),
   decrement: () => set((state) => ({ count: state.count - 1 })),
   reset: () => set({ count: 0 }),
-  
-  // Increment by a specific numeric value
-  incrementByAmount: (amount) => set((state) => ({ count: state.count + amount })),
-  
-  // Decrement by a specific numeric value
-  decrementByAmount: (amount) => set((state) => ({ count: state.count - amount })),
-}));
 
+  // Increment by a specific numeric value
+  incrementByAmount: (amount) =>
+    set((state) => ({ count: state.count + amount })),
+
+  // Decrement by a specific numeric value
+  decrementByAmount: (amount) =>
+    set((state) => ({ count: state.count - amount })),
+}));
 ```
 
 ---
 
 ### 2. Counter Component (`CounterApp.jsx`)
 
-```jsx
-import React, { useState } from 'react';
-import { useCounterStore } from './counterStore';
+```js
+import React, { useState } from "react";
+import { useCounterStore } from "./counterStore";
 
 export default function CounterApp() {
-  const { count, increment, decrement, reset, incrementByAmount, decrementByAmount } = useCounterStore();
+  const {
+    count,
+    increment,
+    decrement,
+    reset,
+    incrementByAmount,
+    decrementByAmount,
+  } = useCounterStore();
   const [customValue, setCustomValue] = useState(5);
 
   const handleCustomChange = (e) => {
@@ -42,8 +50,12 @@ export default function CounterApp() {
 
   return (
     <div className="max-w-md mx-auto mt-16 p-8 bg-white rounded-2xl shadow-xl border border-gray-100 font-sans text-center">
-      <h1 className="text-2xl font-bold text-gray-800 mb-2">Advanced Counter</h1>
-      <p className="text-xs text-gray-400 mb-6">Manage states with increment, decrement, reset, and custom values.</p>
+      <h1 className="text-2xl font-bold text-gray-800 mb-2">
+        Advanced Counter
+      </h1>
+      <p className="text-xs text-gray-400 mb-6">
+        Manage states with increment, decrement, reset, and custom values.
+      </p>
 
       {/* Display Counter Value */}
       <div className="text-6xl font-extrabold text-blue-600 mb-8 tracking-tight">
@@ -81,7 +93,9 @@ export default function CounterApp() {
       {/* Custom Value Controls */}
       <div className="space-y-3">
         <div className="flex items-center justify-center gap-2">
-          <span className="text-xs text-gray-500 font-medium">Custom Value:</span>
+          <span className="text-xs text-gray-500 font-medium">
+            Custom Value:
+          </span>
           <input
             type="number"
             value={customValue}
@@ -108,7 +122,6 @@ export default function CounterApp() {
     </div>
   );
 }
-
 ```
 
 ### Scenarios Covered

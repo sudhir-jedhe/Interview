@@ -110,7 +110,7 @@ For example, in a banking application, authentication allows a customer to log i
 - Authentication = Identity verification.
 - Authorization = Access control.
 
-**Authentication** proves *who* you are (identity verification); **authorization** decides *what* you are allowed to do (permission enforcement). Authentication always comes first, and in a React + TypeScript/Node.js architecture, conflating the two—or enforcing authorization only in UI components—is a classic security bug.
+**Authentication** proves _who_ you are (identity verification); **authorization** decides _what_ you are allowed to do (permission enforcement). Authentication always comes first, and in a React + TypeScript/Node.js architecture, conflating the two—or enforcing authorization only in UI components—is a classic security bug.
 
 ---
 
@@ -121,7 +121,7 @@ For example, in a banking application, authentication allows a customer to log i
 | **Core question**    | Who is making this request?                                 | Is this identity allowed to perform this action on this resource?            |
 | **Typical inputs**   | Passwords, OAuth/OIDC tokens, passkeys, MFA, API keys       | Roles (`RBAC`), permissions/scopes, attributes (`ABAC`), ownership/tenant ID |
 | **Failure status**   | `401 Unauthorized` (missing/invalid credentials)            | `403 Forbidden` (valid identity, insufficient rights)                        |
-| **Client-side role** | Session bootstrap, login/refresh flows, redirect to sign-in | Hiding/disabling controls for UX *only* (never a security boundary)          |
+| **Client-side role** | Session bootstrap, login/refresh flows, redirect to sign-in | Hiding/disabling controls for UX _only_ (never a security boundary)          |
 | **Server/API role**  | Verify signature, issuer, expiry, revocation                | Re-check permissions, tenant scope, and resource ownership per request       |
 
 ---
@@ -153,7 +153,7 @@ For example, in a banking application, authentication allows a customer to log i
 
 As a senior React architect, design RBAC plus ABAC and multi-tenant authorization checks for React and Node.js APIs.
 
-Design authorization around **explicit capabilities (permissions)** evaluated on the server—combining **tenant scoping** (hard isolation), **RBAC** (coarse org roles), and **ABAC** (contextual, resource, and ownership predicates). In React, capability flags only drive *UX visibility*; in Node.js/Express, a **policy engine + query-level tenant filter** is the security boundary.
+Design authorization around **explicit capabilities (permissions)** evaluated on the server—combining **tenant scoping** (hard isolation), **RBAC** (coarse org roles), and **ABAC** (contextual, resource, and ownership predicates). In React, capability flags only drive _UX visibility_; in Node.js/Express, a **policy engine + query-level tenant filter** is the security boundary.
 
 ---
 
@@ -182,10 +182,10 @@ Keep capability names and policy inputs shared between React and Node.js (e.g., 
 
 ```ts
 export type Action =
-  | 'invoice:read'
-  | 'invoice:approve'
-  | 'project:delete'
-  | 'member:invite';
+  | "invoice:read"
+  | "invoice:approve"
+  | "project:delete"
+  | "member:invite";
 
 export interface AuthSubject {
   userId: string;
@@ -197,12 +197,12 @@ export interface AuthSubject {
 }
 
 export interface ResourceAttrs {
-  type: 'invoice' | 'project' | 'member';
+  type: "invoice" | "project" | "member";
   tenantId: string;
   ownerId?: string;
   department?: string;
   amountCents?: number;
-  status?: 'draft' | 'pending' | 'approved' | 'locked';
+  status?: "draft" | "pending" | "approved" | "locked";
 }
 
 export interface PolicyContext {
@@ -210,7 +210,6 @@ export interface PolicyContext {
   resource: ResourceAttrs;
   env?: { ip?: string; nowIso?: string };
 }
-
 ```
 
 ---
@@ -219,7 +218,7 @@ export interface PolicyContext {
 
 ### 1. Policy Evaluator + Resource Loader
 
-Load the resource *inside* the handler or guard so ABAC sees real DB attributes—never client-supplied `ownerId` or `tenantId`.
+Load the resource _inside_ the handler or guard so ABAC sees real DB attributes—never client-supplied `ownerId` or `tenantId`.
 
 ```ts
 export function evaluatePolicy(action: Action, ctx: PolicyContext): boolean {
@@ -232,33 +231,36 @@ export function evaluatePolicy(action: Action, ctx: PolicyContext): boolean {
   const hasRole = (r: string) => subject.roles.includes(r);
 
   switch (action) {
-    case 'invoice:read':
+    case "invoice:read":
       return (
-        hasRole('finance_admin') ||
-        (hasRole('finance_analyst') && resource.department === subject.department) ||
+        hasRole("finance_admin") ||
+        (hasRole("finance_analyst") &&
+          resource.department === subject.department) ||
         resource.ownerId === subject.userId
       );
 
-    case 'invoice:approve':
+    case "invoice:approve":
       return (
-        hasRole('finance_approver') &&
+        hasRole("finance_approver") &&
         Boolean(subject.mfaVerified) &&
-        resource.status === 'pending' &&
+        resource.status === "pending" &&
         (resource.amountCents ?? 0) <= 5_000_000 &&
         resource.ownerId !== subject.userId // separation of duties
       );
 
-    case 'project:delete':
-      return hasRole('org_admin') || (hasRole('project_lead') && resource.ownerId === subject.userId);
+    case "project:delete":
+      return (
+        hasRole("org_admin") ||
+        (hasRole("project_lead") && resource.ownerId === subject.userId)
+      );
 
-    case 'member:invite':
-      return hasRole('org_admin') || hasRole('hr_admin');
+    case "member:invite":
+      return hasRole("org_admin") || hasRole("hr_admin");
 
     default:
       return false;
   }
 }
-
 ```
 
 ### 2. Route Middleware & Repository Scoping
@@ -267,18 +269,20 @@ export function evaluatePolicy(action: Action, ctx: PolicyContext): boolean {
 - Pass `tenantId` into every repository call; return `404` (or `403` when membership is confirmed) consistently to avoid leaking existence across tenants.
 
 ```ts
-export function authorizeInvoiceApproval(loadInvoice: (id: string, tenantId: string) => Promise<Invoice | null>) {
+export function authorizeInvoiceApproval(
+  loadInvoice: (id: string, tenantId: string) => Promise<Invoice | null>,
+) {
   return async (req: Request, res: Response, next: NextFunction) => {
     const subject = req.auth; // populated by AuthN middleware
-    if (!subject) return res.status(401).json({ error: 'Unauthenticated' });
+    if (!subject) return res.status(401).json({ error: "Unauthenticated" });
 
     const invoice = await loadInvoice(req.params.id, subject.tenantId);
-    if (!invoice) return res.status(404).json({ error: 'Not found' });
+    if (!invoice) return res.status(404).json({ error: "Not found" });
 
-    const allowed = evaluatePolicy('invoice:approve', {
+    const allowed = evaluatePolicy("invoice:approve", {
       subject,
       resource: {
-        type: 'invoice',
+        type: "invoice",
         tenantId: invoice.tenantId,
         ownerId: invoice.createdBy,
         department: invoice.department,
@@ -287,13 +291,12 @@ export function authorizeInvoiceApproval(loadInvoice: (id: string, tenantId: str
       },
     });
 
-    if (!allowed) return res.status(403).json({ error: 'Forbidden' });
+    if (!allowed) return res.status(403).json({ error: "Forbidden" });
 
     req.invoice = invoice;
     return next();
   };
 }
-
 ```
 
 ---
@@ -305,7 +308,7 @@ export function authorizeInvoiceApproval(loadInvoice: (id: string, tenantId: str
 - Fetch **effective capabilities** (or role + policy summary) from `/api/me/permissions` scoped to `activeTenantId`, and invalidate/refetch on tenant switch, role change, or `403` responses.
 - Use a `<Can/>` component for buttons/menus and a route guard for views—both default to **deny** while loading.
 
-```tsx
+```js
 export function Can({
   action,
   resource,
@@ -339,4 +342,3 @@ export function Can({
 - Key server-cache entries (and Redux/RTK slices if used) by `tenantId`—e.g., `['invoices', tenantId, filters]`—so switching tenants never flashes prior-tenant rows.
 - On a `403` from a mutation, surface a clear permission state and re-sync `/api/me/permissions` in case an admin downgraded the user's role or MFA expired.
 - Keep E2E/integration tests (Playwright + API fixtures) asserting **both** UI hiding and direct `403`/`404` API rejection for cross-tenant and ABAC edge cases (like self-approval).
-

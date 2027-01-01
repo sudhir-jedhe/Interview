@@ -52,7 +52,7 @@ const items = [
 
 Recursion is key.
 
-```jsx
+```js
 export default function Accordion({ item, isOpen, onToggle }) {
   const hasChildren = Array.isArray(item.children);
 
@@ -109,7 +109,7 @@ Any depth is supported.
 
 Add left margin per depth:
 
-```jsx
+```js
 <AccordionGroup
   items={item.children}
   style={{
@@ -119,4 +119,3 @@ Add left margin per depth:
 ```
 
 ---
-

@@ -4,15 +4,15 @@
 
 **Approach:** This is the index-as-key problem. If the list is rendered with `key={index}`, reordering changes which index each task occupies, so React reuses the DOM `<input>` at each index for whatever task now sits there — including its uncontrolled `defaultValue` or controlled `value` state — rather than moving the actual DOM node with its task. Fix by keying on the task's stable id:
 
-```jsx
+```js
 function TaskList({ tasks, onReorder }) {
   return (
     <ul>
-      {tasks.map(task => (
+      {tasks.map((task) => (
         <li key={task.id}>
           <input
             value={task.title}
-            onChange={e => updateTitle(task.id, e.target.value)}
+            onChange={(e) => updateTitle(task.id, e.target.value)}
           />
         </li>
       ))}

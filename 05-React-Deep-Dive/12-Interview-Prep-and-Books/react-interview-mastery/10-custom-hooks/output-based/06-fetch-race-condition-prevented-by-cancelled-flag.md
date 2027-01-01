@@ -1,21 +1,25 @@
 # Output-Based: A `cancelled` Flag Prevents a Stale-Response Race Condition
 
-```jsx
+```js
 function useFetch(url) {
   const [data, setData] = useState(null);
   useEffect(() => {
     let cancelled = false;
-    fetch(url).then((r) => r.json()).then((json) => {
-      if (!cancelled) setData(json);
-    });
-    return () => { cancelled = true; };
+    fetch(url)
+      .then((r) => r.json())
+      .then((json) => {
+        if (!cancelled) setData(json);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [url]);
   return data;
 }
 
 function Profile({ userId }) {
   const data = useFetch(`/api/users/${userId}`);
-  return <p>{data ? data.name : 'Loading...'}</p>;
+  return <p>{data ? data.name : "Loading..."}</p>;
 }
 ```
 

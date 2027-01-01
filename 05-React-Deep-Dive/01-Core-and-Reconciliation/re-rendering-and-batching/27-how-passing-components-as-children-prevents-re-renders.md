@@ -8,7 +8,7 @@ When you pass a component as `children`, the React Element (the lightweight Java
 
 Let's look at the failing pattern first.
 
-```jsx
+```js
 // ❌ Failing Pattern: Wrapper state forces the heavy component to re-render
 function Wrapper() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,18 +16,17 @@ function Wrapper() {
   return (
     <div onClick={() => setIsOpen(!isOpen)}>
       {isOpen ? "Open" : "Closed"}
-      <HeavyComponent /> 
+      <HeavyComponent />
     </div>
   );
 }
-
 ```
 
 In the failing pattern, every time `setIsOpen` is called, `Wrapper` executes again. During execution, it evaluates `<HeavyComponent/>`, creating a brand-new React Element object (`{ type: HeavyComponent, props: {} }`). React sees a new object reference and forces `<HeavyComponent/>` to re-render.
 
 Now, let's look at the composition pattern.
 
-```jsx
+```js
 // ✅ Success Pattern: Wrapper only manages its own state
 function Wrapper({ children }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -35,7 +34,7 @@ function Wrapper({ children }) {
   return (
     <div onClick={() => setIsOpen(!isOpen)}>
       {isOpen ? "Open" : "Closed"}
-      {children} 
+      {children}
     </div>
   );
 }
@@ -48,14 +47,13 @@ function App() {
     </Wrapper>
   );
 }
-
 ```
 
 **Why This Works (Step-by-Step):**
 
 1. **Element Creation:** `App` renders once. It evaluates the JSX and creates a React Element object for `<HeavyComponent/>`. It passes this object into `Wrapper` as `props.children`.
 2. **State Change:** When `setIsOpen` is triggered inside `Wrapper`, React queues a re-render for `Wrapper`.
-3. **The Bailout:** During `Wrapper`'s re-render, React looks at `props.children`. The `App` component did *not* re-render, so the `children` object reference is the exact same one created during step 1.
+3. **The Bailout:** During `Wrapper`'s re-render, React looks at `props.children`. The `App` component did _not_ re-render, so the `children` object reference is the exact same one created during step 1.
 4. **Skipping the Render:** Because `prevProps.children === nextProps.children` (referential equality via `Object.is`), React knows the output cannot have changed. It bails out and completely skips executing the `HeavyComponent` function.
 
 ---
@@ -78,15 +76,13 @@ Let's understand the important distinction.
 
 ## **1. Without composition**
 
-```jsx
+```js
 function Wrapper() {
   const [count, setCount] = useState(0);
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>{count}</button>
 
       <HeavyComponent />
     </>
@@ -104,15 +100,13 @@ function Wrapper() {
 
 ## **2. With composition (children)**
 
-```jsx
+```js
 function Wrapper({ children }) {
   const [count, setCount] = useState(0);
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>{count}</button>
 
       {children}
     </>
@@ -141,7 +135,7 @@ function App() {
 
 Consider this:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 

@@ -15,10 +15,8 @@ Images
 
 Focus is controlled via:
 
-```jsx
-nodeRefs.current[index]
-      ?.focus();
+```js
+nodeRefs.current[index]?.focus();
 ```
 
-***
-
+---

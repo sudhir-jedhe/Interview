@@ -1,13 +1,13 @@
 # Output-Based: What's logged when the inner button is clicked?
 
-```jsx
+```js
 function App() {
   function handleOuterClick() {
-    console.log('outer clicked');
+    console.log("outer clicked");
   }
   function handleInnerClick(e) {
     e.stopPropagation();
-    console.log('inner clicked');
+    console.log("inner clicked");
   }
   return (
     <div onClick={handleOuterClick}>

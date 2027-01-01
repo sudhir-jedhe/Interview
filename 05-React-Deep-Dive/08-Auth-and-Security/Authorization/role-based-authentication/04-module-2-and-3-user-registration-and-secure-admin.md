@@ -46,7 +46,6 @@ Keep secrets outside source control. Use a secrets manager in production.
 Create `validators/authValidator.js`.
 
 ```javascript
-
 const { z } = require("zod");
 
 const registerSchema = z.object({
@@ -56,7 +55,6 @@ const registerSchema = z.object({
 });
 
 module.exports = { registerSchema };
-
 ```
 
 This validates incoming data before it reaches the database. Password length is enforced without imposing arbitrary composition rules.
@@ -66,7 +64,6 @@ This validates incoming data before it reaches the database. Password length is 
 Create `services/authService.js`.
 
 ```javascript
-
 const bcrypt = require("bcrypt");
 const User = require("../models/User");
 const Role = require("../models/Role");
@@ -115,7 +112,6 @@ const registerUser = async ({ name, email, password }) => {
 };
 
 module.exports = { registerUser };
-
 ```
 
 **Important:** The database's unique email index is the final protection against concurrent duplicate registrations. The initial `findOne()` check improves the error message but cannot prevent a race by itself.
@@ -125,7 +121,6 @@ module.exports = { registerUser };
 Create `controllers/authController.js`.
 
 ```javascript
-
 const { registerSchema } = require("../validators/authValidator");
 const { registerUser } = require("../services/authService");
 
@@ -158,7 +153,6 @@ const register = async (req, res, next) => {
 };
 
 module.exports = { register };
-
 ```
 
 ## **6. Registration route**
@@ -166,7 +160,6 @@ module.exports = { register };
 Create `routes/authRoutes.js`.
 
 ```javascript
-
 const express = require("express");
 const { register } = require("../controllers/authController");
 
@@ -175,13 +168,11 @@ const router = express.Router();
 router.post("/register", register);
 
 module.exports = router;
-
 ```
 
 In `app.js`:
 
 ```javascript
-
 const express = require("express");
 const authRoutes = require("./routes/authRoutes");
 
@@ -203,7 +194,6 @@ app.use((err, req, res, next) => {
 });
 
 module.exports = app;
-
 ```
 
 ## **7. Seed the default User role**
@@ -213,7 +203,6 @@ Before registration can work, create the default role.
 Create `scripts/seedRoles.js`.
 
 ```javascript
-
 require("dotenv").config();
 
 const mongoose = require("mongoose");
@@ -234,7 +223,7 @@ async function seedRoles() {
         isActive: true,
       },
     },
-    { upsert: true }
+    { upsert: true },
   );
 
   console.log("Default User role is ready");
@@ -247,7 +236,6 @@ seedRoles().catch(async (error) => {
   await mongoose.disconnect();
   process.exitCode = 1;
 });
-
 ```
 
 Run:
@@ -261,7 +249,7 @@ node scripts/seedRoles.js
 Do not expose an endpoint such as:
 
 ```javascript
-POST /api/auth/register-admin
+POST / api / auth / register - admin;
 ```
 
 Instead, create a command-line bootstrap script that an authorized operator runs during deployment.
@@ -269,7 +257,6 @@ Instead, create a command-line bootstrap script that an authorized operator runs
 Create `scripts/bootstrapAdmin.js`.
 
 ```javascript
-
 require("dotenv").config();
 
 const mongoose = require("mongoose");
@@ -313,10 +300,7 @@ async function bootstrapAdmin() {
     });
   }
 
-  const hashedPassword = await bcrypt.hash(
-    ADMIN_PASSWORD,
-    12
-  );
+  const hashedPassword = await bcrypt.hash(ADMIN_PASSWORD, 12);
 
   await User.create({
     name: "System Administrator",
@@ -334,7 +318,6 @@ bootstrapAdmin()
   .finally(async () => {
     await mongoose.disconnect();
   });
-
 ```
 
 Run this script only in a controlled environment with securely supplied environment variables:
@@ -370,8 +353,7 @@ export default api;
 
 Create `Register.jsx`:
 
-```jsx
-
+```js
 import { useState } from "react";
 import api from "./services/api";
 
@@ -398,10 +380,7 @@ export default function Register() {
     setMessage("");
 
     try {
-      const response = await api.post(
-        "/auth/register",
-        form
-      );
+      const response = await api.post("/auth/register", form);
 
       setMessage(response.data.message);
 
@@ -411,10 +390,7 @@ export default function Register() {
         password: "",
       });
     } catch (error) {
-      setMessage(
-        error.response?.data?.message ||
-        "Registration failed"
-      );
+      setMessage(error.response?.data?.message || "Registration failed");
     } finally {
       setLoading(false);
     }
@@ -457,7 +433,6 @@ export default function Register() {
     </form>
   );
 }
-
 ```
 
 ## **10. Test the registration API**
@@ -531,4 +506,3 @@ Before moving on, remember these additional production requirements:
 **Next: Module 4 – User Login with JWT Token.**
 
 We'll implement password verification, access-token generation, refresh-token handling, secure cookies, and login response design.
-

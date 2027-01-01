@@ -2,29 +2,15 @@
 
 Event propagation means an event travels up the DOM tree through the bubbling phase. React's `onClick` participates in bubbling by default.
 
-***
+---
 
 ## Without stopPropagation
 
-```jsx
+```js
 function App() {
-
   return (
-
-    <div
-      onClick={() =>
-        console.log("Parent")
-      }
-    >
-
-      <button
-        onClick={() =>
-          console.log("Button")
-        }
-      >
-        Click
-      </button>
-
+    <div onClick={() => console.log("Parent")}>
+      <button onClick={() => console.log("Button")}>Click</button>
     </div>
   );
 }
@@ -47,39 +33,21 @@ Bubble Up
 Parent Click
 ```
 
-***
+---
 
 ## With stopPropagation
 
-```jsx
+```js
 function App() {
+  const handleButtonClick = (e) => {
+    e.stopPropagation();
 
-  const handleButtonClick =
-    (e) => {
-
-      e.stopPropagation();
-
-      console.log(
-        "Button"
-      );
-    };
+    console.log("Button");
+  };
 
   return (
-
-    <div
-      onClick={() =>
-        console.log("Parent")
-      }
-    >
-
-      <button
-        onClick={
-          handleButtonClick
-        }
-      >
-        Click
-      </button>
-
+    <div onClick={() => console.log("Parent")}>
+      <button onClick={handleButtonClick}>Click</button>
     </div>
   );
 }
@@ -103,5 +71,4 @@ and never reaches:
 Parent
 ```
 
-***
-
+---

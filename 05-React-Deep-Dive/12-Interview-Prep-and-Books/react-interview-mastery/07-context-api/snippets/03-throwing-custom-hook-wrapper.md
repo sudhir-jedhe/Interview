@@ -1,12 +1,12 @@
 # Snippet: Custom hook wrapper that throws if used outside its Provider
 
-```jsx
+```js
 const AuthContext = createContext(undefined);
 
 function useAuth() {
   const ctx = useContext(AuthContext);
   if (ctx === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
   return ctx;
 }

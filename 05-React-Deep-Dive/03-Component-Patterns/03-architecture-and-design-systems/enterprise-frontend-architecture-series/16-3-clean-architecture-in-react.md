@@ -85,10 +85,7 @@ We can separate the responsibilities.
 `domain/transfer.js`
 
 ```js
-export function validateTransfer({
-  amount,
-  availableBalance
-}) {
+export function validateTransfer({ amount, availableBalance }) {
   if (amount <= 0) {
     throw new Error("Amount must be greater than zero");
   }
@@ -104,9 +101,7 @@ export function validateTransfer({
 `application/transferMoney.js`
 
 ```js
-export function createTransferMoney({
-  transferRepository
-}) {
+export function createTransferMoney({ transferRepository }) {
   return async function transferMoney(input) {
     validateTransfer(input);
 
@@ -121,26 +116,23 @@ export function createTransferMoney({
 export function createTransferRepository(httpClient) {
   return {
     async transfer(input) {
-      const response = await httpClient.post(
-        "/api/transfers",
-        input
-      );
+      const response = await httpClient.post("/api/transfers", input);
 
       return response.data;
-    }
+    },
   };
 }
 ```
 
 `presentation/TransferForm.jsx`
 
-```jsx
+```js
 function TransferForm({ transferMoney }) {
   async function handleSubmit() {
     try {
       await transferMoney({
         amount: 10000,
-        availableBalance: 50000
+        availableBalance: 50000,
       });
 
       alert("Transfer submitted");
@@ -149,11 +141,7 @@ function TransferForm({ transferMoney }) {
     }
   }
 
-  return (
-    <button onClick={handleSubmit}>
-      Transfer Money
-    </button>
-  );
+  return <button onClick={handleSubmit}>Transfer Money</button>;
 }
 ```
 
@@ -198,4 +186,3 @@ src/
 - Reduced coupling.
 
 **Senior interview point:** Clean Architecture is not about creating as many folders as possible. It is about controlling dependency direction and keeping business rules independent of infrastructure.
-

@@ -4,7 +4,7 @@ Here is a production-ready `useKeyPress` hook (and `useKeyCombo`) for listening 
 
 ### `useKeyPress` & `useKeyCombo`
 
-```jsx
+```js
 import { useEffect, useRef, useCallback } from "react";
 
 /**
@@ -23,8 +23,10 @@ function parseCombo(combo) {
 
   parts.forEach((part) => {
     if (part === "ctrl" || part === "control") keys.ctrlKey = true;
-    else if (part === "cmd" || part === "command" || part === "meta") keys.metaKey = true;
-    else if (part === "mod") keys.ctrlOrMeta = true; // Meta on Mac, Ctrl on Win/Linux
+    else if (part === "cmd" || part === "command" || part === "meta")
+      keys.metaKey = true;
+    else if (part === "mod")
+      keys.ctrlOrMeta = true; // Meta on Mac, Ctrl on Win/Linux
     else if (part === "shift") keys.shiftKey = true;
     else if (part === "alt" || part === "option") keys.altKey = true;
     else keys.key = part;
@@ -77,7 +79,9 @@ export function useKeyPress(keyCombo, handler, options = {}) {
         if (isInput) return;
       }
 
-      const isMac = typeof navigator !== "undefined" && /Mac|iPod|iPhone|iPad/.test(navigator.platform);
+      const isMac =
+        typeof navigator !== "undefined" &&
+        /Mac|iPod|iPhone|iPad/.test(navigator.platform);
       const pressedKey = event.key ? event.key.toLowerCase() : "";
 
       const matches = combosRef.current.some((combo) => {
@@ -109,12 +113,13 @@ export function useKeyPress(keyCombo, handler, options = {}) {
         }
       }
     },
-    [preventDefault, enableInInputs]
+    [preventDefault, enableInInputs],
   );
 
   useEffect(() => {
     const element = target && "current" in target ? target.current : target;
-    const eventTarget = element ?? (typeof window !== "undefined" ? window : null);
+    const eventTarget =
+      element ?? (typeof window !== "undefined" ? window : null);
 
     if (!eventTarget?.addEventListener) return;
 
@@ -125,7 +130,6 @@ export function useKeyPress(keyCombo, handler, options = {}) {
     };
   }, [target, eventType, handleKeyDown]);
 }
-
 ```
 
 ---
@@ -134,7 +138,7 @@ export function useKeyPress(keyCombo, handler, options = {}) {
 
 #### 1. Platform-Agnostic Shortcut (`Mod+K` Command Palette)
 
-```jsx
+```js
 function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -148,17 +152,19 @@ function CommandPalette() {
 
   return (
     <div>
-      <p>Press <kbd>Cmd</kbd> + <kbd>K</kbd> / <kbd>Ctrl</kbd> + <kbd>K</kbd> to toggle palette</p>
+      <p>
+        Press <kbd>Cmd</kbd> + <kbd>K</kbd> / <kbd>Ctrl</kbd> + <kbd>K</kbd> to
+        toggle palette
+      </p>
       {isOpen && <div className="modal">Command Palette Modal</div>}
     </div>
   );
 }
-
 ```
 
 #### 2. Multiple Save Combos (`Mod+S` or `Control+S`)
 
-```jsx
+```js
 function CodeEditor() {
   const handleSave = (e) => {
     console.log("Saving document...");
@@ -168,12 +174,11 @@ function CodeEditor() {
 
   return <textarea placeholder="Type code here..." />;
 }
-
 ```
 
 #### 3. Keyboard Navigation with Input Exclusions
 
-```jsx
+```js
 function SearchableList() {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -183,14 +188,13 @@ function SearchableList() {
 
   return <div>Selected Index: {selectedIndex}</div>;
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Platform-Agnostic Modifier (`Mod`):** Using `"Mod+S"` binds to `Cmd+S` on macOS and `Ctrl+S` on Windows/Linux out of the box.
-* **Input Element Guard (`enableInInputs`):** Defaults to ignoring global shortcuts when users are typing inside `<input>`, `<textarea>`, or `contentEditable` fields to prevent interference with text entry.
-* **Multi-Combo Array Support:** Accepts array input (`["Mod+S", "Control+S"]`) to handle multiple trigger combinations effortlessly.
-* **Ref Handler Mirroring:** Captures handler references in `useRef` so event listeners remain bound without resetting or missing state updates.
+- **Platform-Agnostic Modifier (`Mod`):** Using `"Mod+S"` binds to `Cmd+S` on macOS and `Ctrl+S` on Windows/Linux out of the box.
+- **Input Element Guard (`enableInInputs`):** Defaults to ignoring global shortcuts when users are typing inside `<input>`, `<textarea>`, or `contentEditable` fields to prevent interference with text entry.
+- **Multi-Combo Array Support:** Accepts array input (`["Mod+S", "Control+S"]`) to handle multiple trigger combinations effortlessly.
+- **Ref Handler Mirroring:** Captures handler references in `useRef` so event listeners remain bound without resetting or missing state updates.

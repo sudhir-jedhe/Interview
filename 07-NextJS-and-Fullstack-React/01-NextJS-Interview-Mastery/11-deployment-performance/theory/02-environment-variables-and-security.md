@@ -10,7 +10,7 @@ DATABASE_URL=postgres://user:pass@host/db
 STRIPE_SECRET_KEY=sk_live_abc123
 ```
 
-```tsx
+```js
 // app/api/checkout/route.ts (Route Handler, server-only)
 export async function POST(request: Request) {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!); // fine -- server only
@@ -28,8 +28,8 @@ NEXT_PUBLIC_ANALYTICS_ID=UA-12345
 NEXT_PUBLIC_API_BASE_URL=https://api.example.com
 ```
 
-```tsx
-'use client';
+```js
+"use client";
 export function AnalyticsScript() {
   const id = process.env.NEXT_PUBLIC_ANALYTICS_ID; // works -- inlined at build time
   // ...
@@ -50,5 +50,5 @@ The moment a genuinely secret value (an API secret key, a database connection st
 ## Practical safeguards
 
 - Treat the naming convention as load-bearing, not cosmetic: never bulk-rename or template `.env` files in a way that could accidentally add `NEXT_PUBLIC_` to a secret.
-- Keep genuinely public config (feature flags meant for client logic, publishable/publishable-by-design API keys like Stripe's *publishable* key — which is safe by design, unlike the *secret* key) clearly separated in `.env` files from anything server-only, ideally with a naming or file-grouping convention that makes the split visually obvious during review.
+- Keep genuinely public config (feature flags meant for client logic, publishable/publishable-by-design API keys like Stripe's _publishable_ key — which is safe by design, unlike the _secret_ key) clearly separated in `.env` files from anything server-only, ideally with a naming or file-grouping convention that makes the split visually obvious during review.
 - In code review, treat any new `NEXT_PUBLIC_` variable as a question worth asking explicitly: "is this genuinely meant to be public?" rather than assuming the prefix was applied correctly.

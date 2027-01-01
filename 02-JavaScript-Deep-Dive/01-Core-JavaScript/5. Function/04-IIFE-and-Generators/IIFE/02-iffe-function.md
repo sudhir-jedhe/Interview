@@ -49,7 +49,7 @@ const counter = (function () {
   return {
     increment: () => ++count,
     decrement: () => --count,
-    getCount: () => count
+    getCount: () => count,
   };
 })();
 
@@ -97,7 +97,7 @@ const MathModule = (function () {
   const pi = 3.14159; // Private variable
   return {
     areaOfCircle: (radius) => pi * radius * radius,
-    circumference: (radius) => 2 * pi * radius
+    circumference: (radius) => 2 * pi * radius,
   };
 })();
 
@@ -129,11 +129,14 @@ IIFE executes different logic based on the input.
 ### 9. **IIFE with Event Listeners**
 
 ```javascript
-document.addEventListener("DOMContentLoaded", (function () {
-  return function () {
-    console.log("DOM fully loaded and parsed");
-  };
-})());
+document.addEventListener(
+  "DOMContentLoaded",
+  (function () {
+    return function () {
+      console.log("DOM fully loaded and parsed");
+    };
+  })(),
+);
 ```
 
 The IIFE returns a function to handle the event.
@@ -206,7 +209,7 @@ const chainable = (function () {
     method2: () => {
       console.log("Method 2");
       return chainable;
-    }
+    },
   };
 })();
 
@@ -233,9 +236,9 @@ An IIFE initializes and provides a chainable interface.
 
 # IIFE (Immediately Invoked Function Expression)
 
-An **IIFE** is a JavaScript function that is **defined and executed immediately after it is created**. The term "Immediately-Called Function Expressions" (IIFE) is also referenced in JavaScript tooling documentation found in your environment. [\[md__d___p_..._e_a_d_m_e \| HTML\]](https://persistentsystems.sharepoint.com/sites/GEMSTraining498/Shared%20Documents/General/Assignment%20Submissions/Prasad_kulkarni_55249/END%20TO%20END%20LAB/Developer%20Productivity/html/md__d___p_e_s_1__m_e_a_n_mean_stack_example_client_node_modules_terser__r_e_a_d_m_e.html?web=1), [\[md__d__git..._e_a_d_m_e \| HTML\]](https://persistentsystems.sharepoint.com/sites/GEMSTraining498/Shared%20Documents/General/Assignment%20Submissions/Pavan_bollepalli_44859/End%20to%20End/devoloper%20productivity/documentation%20using%20doxygen/meanstack%20client/html/md__d__github_projects_mean_stack_example_client_node_modules_terser__r_e_a_d_m_e.html?web=1)
+An **IIFE** is a JavaScript function that is **defined and executed immediately after it is created**. The term "Immediately-Called Function Expressions" (IIFE) is also referenced in JavaScript tooling documentation found in your environment. [\[md**d\_**p\_...\_e_a_d_m_e \| HTML\]](https://persistentsystems.sharepoint.com/sites/GEMSTraining498/Shared%20Documents/General/Assignment%20Submissions/Prasad_kulkarni_55249/END%20TO%20END%20LAB/Developer%20Productivity/html/md__d___p_e_s_1__m_e_a_n_mean_stack_example_client_node_modules_terser__r_e_a_d_m_e.html?web=1), [\[md**d**git...\_e_a_d_m_e \| HTML\]](https://persistentsystems.sharepoint.com/sites/GEMSTraining498/Shared%20Documents/General/Assignment%20Submissions/Pavan_bollepalli_44859/End%20to%20End/devoloper%20productivity/documentation%20using%20doxygen/meanstack%20client/html/md__d__github_projects_mean_stack_example_client_node_modules_terser__r_e_a_d_m_e.html?web=1)
 
-***
+---
 
 ## Basic Syntax
 
@@ -259,10 +262,10 @@ IIFE Executed
 })();
 ```
 
-* First `()` → Converts function declaration to function expression
-* Second `()` → Immediately invokes the function
+- First `()` → Converts function declaration to function expression
+- Second `()` → Immediately invokes the function
 
-***
+---
 
 ## IIFE with Parameters
 
@@ -278,7 +281,7 @@ Output:
 Hello Sudhir
 ```
 
-***
+---
 
 ## Arrow Function IIFE
 
@@ -296,7 +299,7 @@ Output:
 Arrow IIFE
 ```
 
-***
+---
 
 # Why Use IIFE?
 
@@ -311,22 +314,20 @@ var counter = 0;
 Global variable:
 
 ```javascript
-window.counter
+window.counter;
 ```
 
 exists.
 
-***
+---
 
 With IIFE:
 
 ```javascript
 (function () {
-
   var counter = 0;
 
   console.log(counter);
-
 })();
 ```
 
@@ -348,35 +349,29 @@ Output:
 ReferenceError
 ```
 
-***
+---
 
 ## 2. Create Private Variables
 
 ```javascript
 const counter = (function () {
-
   let count = 0;
 
   return {
     increment() {
       count++;
       return count;
-    }
+    },
   };
-
 })();
 ```
 
 Usage:
 
 ```javascript
-console.log(
-  counter.increment()
-);
+console.log(counter.increment());
 
-console.log(
-  counter.increment()
-);
+console.log(counter.increment());
 ```
 
 Output:
@@ -388,27 +383,23 @@ Output:
 
 `count` remains private.
 
-***
+---
 
 ## 3. Module Pattern (Before ES6 Modules)
 
 ```javascript
 const UserModule = (function () {
-
   let users = [];
 
   return {
-
     add(user) {
       users.push(user);
     },
 
     getUsers() {
       return users;
-    }
-
+    },
   };
-
 })();
 ```
 
@@ -417,18 +408,16 @@ Usage:
 ```javascript
 UserModule.add("Sudhir");
 
-console.log(
-  UserModule.getUsers()
-);
+console.log(UserModule.getUsers());
 ```
 
 Output:
 
 ```javascript
-["Sudhir"]
+["Sudhir"];
 ```
 
-***
+---
 
 # IIFE with Async/Await
 
@@ -436,14 +425,9 @@ Useful when top-level `await` isn't available.
 
 ```javascript
 (async function () {
-
-  const data =
-    await Promise.resolve(
-      "API Response"
-    );
+  const data = await Promise.resolve("API Response");
 
   console.log(data);
-
 })();
 ```
 
@@ -453,38 +437,29 @@ Output:
 API Response
 ```
 
-***
+---
 
 # React Usage
 
 In modern React, IIFEs are not very common, but sometimes used inside JSX for complex conditional rendering.
 
-```jsx
+```js
 function App({ role }) {
-
   return (
-
     <div>
+      {(() => {
+        if (role === "admin") {
+          return <h1>Admin</h1>;
+        }
 
-      {
-        (() => {
-
-          if (role === "admin") {
-            return <h1>Admin</h1>;
-          }
-
-          return <h1>User</h1>;
-
-        })()
-      }
-
+        return <h1>User</h1>;
+      })()}
     </div>
-
   );
 }
 ```
 
-***
+---
 
 # IIFE vs Normal Function
 
@@ -500,7 +475,7 @@ greet();
 
 Needs explicit call.
 
-***
+---
 
 ### IIFE
 
@@ -512,19 +487,19 @@ Needs explicit call.
 
 Runs automatically.
 
-***
+---
 
 # Common Interview Questions
 
 ### Why do we wrap the function in parentheses?
 
 ```javascript
-(function () {})
+(function () {});
 ```
 
 Because JavaScript treats it as an **expression**, not a function declaration.
 
-***
+---
 
 ### Can Arrow Functions Be Used as IIFE?
 
@@ -536,7 +511,7 @@ Because JavaScript treats it as an **expression**, not a function declaration.
 
 ✅ Yes
 
-***
+---
 
 ### Is IIFE Still Relevant?
 
@@ -558,11 +533,11 @@ However, IIFEs are still useful for:
 ✅ Interview questions
 ```
 
-***
+---
 
 # Senior Interview Answer
 
-> An **IIFE (Immediately Invoked Function Expression)** is a function expression that executes as soon as it is defined. It is typically used to create a private scope, avoid global namespace pollution, encapsulate variables, and implement module-like patterns. Before ES6 modules and block-scoped variables (`let` and `const`), IIFEs were widely used to achieve data privacy and isolation. Today they are still useful for one-time initialization logic and interview discussions. [\[md__d___p_..._e_a_d_m_e \| HTML\]](https://persistentsystems.sharepoint.com/sites/GEMSTraining498/Shared%20Documents/General/Assignment%20Submissions/Prasad_kulkarni_55249/END%20TO%20END%20LAB/Developer%20Productivity/html/md__d___p_e_s_1__m_e_a_n_mean_stack_example_client_node_modules_terser__r_e_a_d_m_e.html?web=1), [\[md__d__git..._e_a_d_m_e \| HTML\]](https://persistentsystems.sharepoint.com/sites/GEMSTraining498/Shared%20Documents/General/Assignment%20Submissions/Pavan_bollepalli_44859/End%20to%20End/devoloper%20productivity/documentation%20using%20doxygen/meanstack%20client/html/md__d__github_projects_mean_stack_example_client_node_modules_terser__r_e_a_d_m_e.html?web=1)
+> An **IIFE (Immediately Invoked Function Expression)** is a function expression that executes as soon as it is defined. It is typically used to create a private scope, avoid global namespace pollution, encapsulate variables, and implement module-like patterns. Before ES6 modules and block-scoped variables (`let` and `const`), IIFEs were widely used to achieve data privacy and isolation. Today they are still useful for one-time initialization logic and interview discussions. [\[md**d\_**p\_...\_e_a_d_m_e \| HTML\]](https://persistentsystems.sharepoint.com/sites/GEMSTraining498/Shared%20Documents/General/Assignment%20Submissions/Prasad_kulkarni_55249/END%20TO%20END%20LAB/Developer%20Productivity/html/md__d___p_e_s_1__m_e_a_n_mean_stack_example_client_node_modules_terser__r_e_a_d_m_e.html?web=1), [\[md**d**git...\_e_a_d_m_e \| HTML\]](https://persistentsystems.sharepoint.com/sites/GEMSTraining498/Shared%20Documents/General/Assignment%20Submissions/Pavan_bollepalli_44859/End%20to%20End/devoloper%20productivity/documentation%20using%20doxygen/meanstack%20client/html/md__d__github_projects_mean_stack_example_client_node_modules_terser__r_e_a_d_m_e.html?web=1)
 
 # 1. IIFE with Parameters
 
@@ -572,19 +547,10 @@ An IIFE (Immediately Invoked Function Expression) can accept arguments just like
 
 ```javascript
 (function (name, role) {
+  console.log(`Name: ${name}`);
 
-  console.log(
-    `Name: ${name}`
-  );
-
-  console.log(
-    `Role: ${role}`
-  );
-
-})(
-  "Sudhir",
-  "Project Lead"
-);
+  console.log(`Role: ${role}`);
+})("Sudhir", "Project Lead");
 ```
 
 Output:
@@ -594,21 +560,14 @@ Name: Sudhir
 Role: Project Lead
 ```
 
-***
+---
 
 ### Arrow Function IIFE
 
 ```javascript
 ((name, city) => {
-
-  console.log(
-    `${name} from ${city}`
-  );
-
-})(
-  "Sudhir",
-  "Pune"
-);
+  console.log(`${name} from ${city}`);
+})("Sudhir", "Pune");
 ```
 
 Output:
@@ -617,18 +576,14 @@ Output:
 Sudhir from Pune
 ```
 
-***
+---
 
 ### Returning a Value
 
 ```javascript
-const total = (
-  function (a, b) {
-
-    return a + b;
-
-  }
-)(10, 20);
+const total = (function (a, b) {
+  return a + b;
+})(10, 20);
 
 console.log(total);
 ```
@@ -639,7 +594,7 @@ Output:
 30
 ```
 
-***
+---
 
 # 2. IIFE Use Cases in React
 
@@ -654,83 +609,63 @@ Modern React rarely needs IIFEs because we have:
 
 However, IIFEs are still occasionally useful.
 
-***
+---
 
 ## Conditional Rendering
 
 Instead of complex ternary chains:
 
-```jsx
+```js
 function Dashboard({ role }) {
-
   return (
-
     <div>
+      {(() => {
+        if (role === "admin") {
+          return <Admin />;
+        }
 
-      {
-        (() => {
+        if (role === "manager") {
+          return <Manager />;
+        }
 
-          if (role === "admin") {
-            return <Admin />;
-          }
-
-          if (role === "manager") {
-            return <Manager />;
-          }
-
-          return <User />;
-        })()
-      }
-
+        return <User />;
+      })()}
     </div>
-
   );
 }
 ```
 
-***
+---
 
 ## One-Time Initialization
 
 ```javascript
 const config = (() => {
-
   const env = "prod";
 
   return {
-    apiUrl:
-      env === "prod"
-        ? "https://api.com"
-        : "http://localhost"
+    apiUrl: env === "prod" ? "https://api.com" : "http://localhost",
   };
-
 })();
 ```
 
 This runs only once.
 
-***
+---
 
 ## Private Configuration
 
 ```javascript
 const Logger = (() => {
-
   let count = 0;
 
   return {
-
     log(msg) {
-
       count++;
 
-      console.log(
-        `${count}: ${msg}`
-      );
-    }
-
+      console.log(`${count}: ${msg}`);
+    },
   };
-
 })();
 ```
 
@@ -748,7 +683,7 @@ Output:
 2: Loaded
 ```
 
-***
+---
 
 # 3. IIFE vs ES6 Modules
 
@@ -758,21 +693,17 @@ Before ES6 modules existed, developers commonly used IIFEs to avoid polluting th
 
 ```javascript
 const UserModule = (() => {
-
   const users = [];
 
   return {
-
     add(user) {
       users.push(user);
     },
 
     getUsers() {
       return users;
-    }
-
+    },
   };
-
 })();
 ```
 
@@ -782,7 +713,7 @@ Usage:
 UserModule.add("Sudhir");
 ```
 
-***
+---
 
 ## ES6 Module
 
@@ -803,33 +734,28 @@ export function getUsers() {
 ### app.js
 
 ```javascript
-import {
-  add,
-  getUsers
-} from "./user.js";
+import { add, getUsers } from "./user.js";
 
 add("Sudhir");
 
-console.log(
-  getUsers()
-);
+console.log(getUsers());
 ```
 
-***
+---
 
 # Comparison
 
 | Feature                  | IIFE | ES6 Modules |
 | ------------------------ | ---- | ----------- |
-| Creates Private Scope    | ✅    | ✅           |
-| Avoids Global Pollution  | ✅    | ✅           |
-| Import / Export          | ❌    | ✅           |
-| Tree Shaking             | ❌    | ✅           |
-| Static Analysis          | ❌    | ✅           |
-| Browser Support (Modern) | ✅    | ✅           |
-| Recommended Today        | ❌    | ✅           |
+| Creates Private Scope    | ✅   | ✅          |
+| Avoids Global Pollution  | ✅   | ✅          |
+| Import / Export          | ❌   | ✅          |
+| Tree Shaking             | ❌   | ✅          |
+| Static Analysis          | ❌   | ✅          |
+| Browser Support (Modern) | ✅   | ✅          |
+| Recommended Today        | ❌   | ✅          |
 
-***
+---
 
 # When to Use Which?
 
@@ -852,7 +778,7 @@ console.log(
 ✅ Production Projects
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -862,23 +788,21 @@ console.log(
 
 Although React usually uses ternary operators or separate components for conditional rendering, an IIFE can be useful when the logic becomes more complex. IIFEs (Immediately Invoked Function Expressions) are JavaScript function expressions that execute immediately after being defined.
 
-```jsx
+```js
 function Dashboard({ role }) {
   return (
     <div>
-      {
-        (() => {
-          if (role === "admin") {
-            return <h1>Admin Dashboard</h1>;
-          }
+      {(() => {
+        if (role === "admin") {
+          return <h1>Admin Dashboard</h1>;
+        }
 
-          if (role === "manager") {
-            return <h1>Manager Dashboard</h1>;
-          }
+        if (role === "manager") {
+          return <h1>Manager Dashboard</h1>;
+        }
 
-          return <h1>User Dashboard</h1>;
-        })()
-      }
+        return <h1>User Dashboard</h1>;
+      })()}
     </div>
   );
 }
@@ -886,7 +810,7 @@ function Dashboard({ role }) {
 
 > **Output:**
 
-```jsx
+```js
 <Dashboard role="admin" />
 ```
 
@@ -896,27 +820,25 @@ Displays:
 Admin Dashboard
 ```
 
-***
+---
 
 ## Another Practical React Example
 
-```jsx
+```js
 function UserStatus({ user }) {
   return (
     <div>
-      {
-        (() => {
-          if (!user) {
-            return <p>Loading...</p>;
-          }
+      {(() => {
+        if (!user) {
+          return <p>Loading...</p>;
+        }
 
-          if (!user.isActive) {
-            return <p>User is inactive</p>;
-          }
+        if (!user.isActive) {
+          return <p>User is inactive</p>;
+        }
 
-          return <p>Welcome {user.name}</p>;
-        })()
-      }
+        return <p>Welcome {user.name}</p>;
+      })()}
     </div>
   );
 }
@@ -924,7 +846,7 @@ function UserStatus({ user }) {
 
 This avoids deeply nested ternary operators.
 
-***
+---
 
 # How IIFE Helps with Private Variables
 
@@ -948,13 +870,12 @@ count = 100;
 
 Anyone can modify it.
 
-***
+---
 
 ## With IIFE
 
 ```javascript
 const Counter = (function () {
-
   let count = 0;
 
   return {
@@ -965,26 +886,19 @@ const Counter = (function () {
 
     getCount() {
       return count;
-    }
+    },
   };
-
 })();
 ```
 
 Usage:
 
 ```javascript
-console.log(
-  Counter.increment()
-);
+console.log(Counter.increment());
 
-console.log(
-  Counter.increment()
-);
+console.log(Counter.increment());
 
-console.log(
-  Counter.getCount()
-);
+console.log(Counter.getCount());
 ```
 
 Output:
@@ -995,7 +909,7 @@ Output:
 2
 ```
 
-***
+---
 
 ## Why Is `count` Private?
 
@@ -1019,61 +933,55 @@ from outside.
 
 Only the returned methods can access it through **closure**.
 
-***
+---
 
 # Real-World Module Pattern
 
 ```javascript
 const UserModule = (() => {
-
   const users = [];
 
   return {
-
     addUser(user) {
       users.push(user);
     },
 
     getUsers() {
       return [...users];
-    }
-
+    },
   };
-
 })();
 ```
 
 ```javascript
 UserModule.addUser("Sudhir");
 
-console.log(
-  UserModule.getUsers()
-);
+console.log(UserModule.getUsers());
 ```
 
 Output:
 
 ```javascript
-["Sudhir"]
+["Sudhir"];
 ```
 
 The `users` array remains private and cannot be modified directly from outside the module.
 
-***
+---
 
 # Interview Answer
 
 > An IIFE (Immediately Invoked Function Expression) executes immediately after being defined. In React, it can be used for complex conditional rendering inside JSX when ternary operators become difficult to read. In JavaScript, IIFEs create a private scope, allowing variables to remain inaccessible from the global scope while still being available through closures. Before ES6 modules, IIFEs were widely used to implement the module pattern and encapsulate private state.
->
+
 # 1. More React Examples Using IIFE
 
 IIFEs are not common in modern React, but they can be useful when JSX conditions become complex.
 
-***
+---
 
 ## Role-Based Rendering
 
-```jsx
+```js
 function Dashboard({ role }) {
   return (
     <div>
@@ -1097,18 +1005,17 @@ function Dashboard({ role }) {
 }
 ```
 
-***
+---
 
 ## Multiple Conditions
 
 Instead of nested ternaries:
 
-```jsx
+```js
 function UserCard({ user }) {
   return (
     <div>
       {(() => {
-
         if (!user) {
           return <Loading />;
         }
@@ -1122,18 +1029,17 @@ function UserCard({ user }) {
         }
 
         return <RegularProfile user={user} />;
-
       })()}
     </div>
   );
 }
 ```
 
-***
+---
 
 ## Dynamic Button Actions
 
-```jsx
+```js
 function ActionButton({ status }) {
   return (
     <>
@@ -1153,7 +1059,7 @@ function ActionButton({ status }) {
 }
 ```
 
-***
+---
 
 # 2. Closure with IIFE in JavaScript
 
@@ -1187,17 +1093,15 @@ count = 1000;
 
 Anybody can modify it.
 
-***
+---
 
 ## Example With IIFE + Closure
 
 ```javascript
 const Counter = (function () {
-
   let count = 0;
 
   return {
-
     increment() {
       count++;
       return count;
@@ -1205,27 +1109,19 @@ const Counter = (function () {
 
     getCount() {
       return count;
-    }
-
+    },
   };
-
 })();
 ```
 
 Usage:
 
 ```javascript
-console.log(
-  Counter.increment()
-);
+console.log(Counter.increment());
 
-console.log(
-  Counter.increment()
-);
+console.log(Counter.increment());
 
-console.log(
-  Counter.getCount()
-);
+console.log(Counter.getCount());
 ```
 
 Output:
@@ -1236,7 +1132,7 @@ Output:
 2
 ```
 
-***
+---
 
 ## Why Does This Work?
 
@@ -1257,8 +1153,8 @@ count should disappear
 But returned functions still reference it.
 
 ```javascript
-increment()
-getCount()
+increment();
+getCount();
 ```
 
 This is called a **closure**.
@@ -1269,36 +1165,30 @@ from its outer scope even after
 that scope has finished executing.
 ```
 
-***
+---
 
 ## Real Module Pattern
 
 ```javascript
 const UserModule = (function () {
-
   const users = [];
 
   return {
-
     addUser(user) {
       users.push(user);
     },
 
     getUsers() {
       return [...users];
-    }
-
+    },
   };
-
 })();
 ```
 
 Outside access:
 
 ```javascript
-console.log(
-  UserModule.users
-);
+console.log(UserModule.users);
 ```
 
 Output:
@@ -1309,7 +1199,7 @@ undefined
 
 The array remains private.
 
-***
+---
 
 # 3. IIFE vs React Hooks for Encapsulation
 
@@ -1323,27 +1213,23 @@ React Hooks
 
 because both help encapsulate state/logic, but they solve different problems.
 
-***
+---
 
 ## IIFE
 
 ```javascript
 const Counter = (() => {
-
   let count = 0;
 
   return {
-
     increment() {
       count++;
     },
 
     getCount() {
       return count;
-    }
-
+    },
   };
-
 })();
 ```
 
@@ -1357,27 +1243,15 @@ Characteristics:
 ❌ No React re-render
 ```
 
-***
+---
 
 ## React Hook
 
-```jsx
+```js
 function Counter() {
+  const [count, setCount] = useState(0);
 
-  const [count, setCount] =
-    useState(0);
-
-  return (
-    <button
-      onClick={() =>
-        setCount(
-          count + 1
-        )
-      }
-    >
-      {count}
-    </button>
-  );
+  return <button onClick={() => setCount(count + 1)}>{count}</button>;
 }
 ```
 
@@ -1390,68 +1264,50 @@ Characteristics:
 ✅ Lifecycle integration
 ```
 
-***
+---
 
 ## Custom Hook
 
 This is the modern React equivalent of the old module pattern.
 
-```jsx
+```js
 function useCounter() {
+  const [count, setCount] = useState(0);
 
-  const [count,
-         setCount] =
-    useState(0);
-
-  const increment =
-    () =>
-      setCount(
-        prev =>
-          prev + 1
-      );
+  const increment = () => setCount((prev) => prev + 1);
 
   return {
     count,
-    increment
+    increment,
   };
 }
 ```
 
 Usage:
 
-```jsx
+```js
 function App() {
+  const { count, increment } = useCounter();
 
-  const {
-    count,
-    increment
-  } = useCounter();
-
-  return (
-    <button
-      onClick={increment}
-    >
-      {count}
-    </button>
-  );
+  return <button onClick={increment}>{count}</button>;
 }
 ```
 
-***
+---
 
 # IIFE vs Hooks Comparison
 
 | Feature             | IIFE | React Hook |
 | ------------------- | ---- | ---------- |
-| Private Variables   | ✅    | ✅          |
-| Closure Support     | ✅    | ✅          |
-| Encapsulation       | ✅    | ✅          |
-| State Updates UI    | ❌    | ✅          |
-| Re-render Component | ❌    | ✅          |
-| Lifecycle Access    | ❌    | ✅          |
-| React Recommended   | ❌    | ✅          |
+| Private Variables   | ✅   | ✅         |
+| Closure Support     | ✅   | ✅         |
+| Encapsulation       | ✅   | ✅         |
+| State Updates UI    | ❌   | ✅         |
+| Re-render Component | ❌   | ✅         |
+| Lifecycle Access    | ❌   | ✅         |
+| React Recommended   | ❌   | ✅         |
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1461,44 +1317,28 @@ function App() {
 
 In React, you'll often see an async function declared inside `useEffect`. An async IIFE is another way to execute asynchronous code immediately.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Users() {
+  const [users, setUsers] = useState([]);
 
-  const [users, setUsers] =
-    useState([]);
-
-  const [loading, setLoading] =
-    useState(true);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-
     (async () => {
-
       try {
+        const response = await fetch("/api/users");
 
-        const response =
-          await fetch(
-            "/api/users"
-          );
-
-        const data =
-          await response.json();
+        const data = await response.json();
 
         setUsers(data);
-
       } catch (error) {
-
         console.error(error);
-
       } finally {
-
         setLoading(false);
       }
-
     })();
-
   }, []);
 
   if (loading) {
@@ -1507,10 +1347,8 @@ function Users() {
 
   return (
     <ul>
-      {users.map(user => (
-        <li key={user.id}>
-          {user.name}
-        </li>
+      {users.map((user) => (
+        <li key={user.id}>{user.name}</li>
       ))}
     </ul>
   );
@@ -1523,7 +1361,7 @@ function Users() {
 
 ❌ Don't do this:
 
-```jsx
+```js
 useEffect(async () => {
   // warning
 }, []);
@@ -1531,41 +1369,36 @@ useEffect(async () => {
 
 ✅ Instead:
 
-```jsx
+```js
 useEffect(() => {
-
   (async () => {
     // await code
   })();
-
 }, []);
 ```
 
-***
+---
 
 # 2. Closure Benefits with More JavaScript Examples
 
 A **closure** occurs when a function remembers variables from its outer scope even after the outer function has finished executing.
 
-***
+---
 
 ## Example 1: Private Counter
 
 ```javascript
 function createCounter() {
-
   let count = 0;
 
   return function () {
-
     count++;
 
     return count;
   };
 }
 
-const counter =
-  createCounter();
+const counter = createCounter();
 
 console.log(counter());
 console.log(counter());
@@ -1583,29 +1416,25 @@ Output:
 ### Why?
 
 ```javascript
-count
+count;
 ```
 
 still exists because the returned function forms a closure over it.
 
-***
+---
 
 ## Example 2: Function Factory
 
 ```javascript
 function multiply(x) {
-
-  return function(y) {
-
+  return function (y) {
     return x * y;
   };
 }
 
-const double =
-  multiply(2);
+const double = multiply(2);
 
-const triple =
-  multiply(3);
+const triple = multiply(3);
 
 console.log(double(5));
 console.log(triple(5));
@@ -1621,36 +1450,29 @@ Output:
 Each function remembers its own value of:
 
 ```javascript
-x
+x;
 ```
 
-***
+---
 
 ## Example 3: Private Configuration
 
 ```javascript
 const Config = (() => {
-
-  const secretKey =
-    "abc123";
+  const secretKey = "abc123";
 
   return {
-
     getKey() {
       return secretKey;
-    }
-
+    },
   };
-
 })();
 ```
 
 Access:
 
 ```javascript
-console.log(
-  Config.getKey()
-);
+console.log(Config.getKey());
 ```
 
 Output:
@@ -1671,71 +1493,53 @@ Output:
 ReferenceError
 ```
 
-***
+---
 
 # Real-Life Closure Example in React
 
-```jsx
+```js
 function Counter() {
+  const [count, setCount] = useState(0);
 
-  const [count,
-         setCount] =
-    useState(0);
+  const increment = () => {
+    setCount((current) => current + 1);
+  };
 
-  const increment =
-    () => {
-
-      setCount(
-        current =>
-          current + 1
-      );
-    };
-
-  return (
-    <button
-      onClick={increment}
-    >
-      {count}
-    </button>
-  );
+  return <button onClick={increment}>{count}</button>;
 }
 ```
 
 The updater function:
 
 ```javascript
-current => current + 1
+(current) => current + 1;
 ```
 
 uses closure concepts to access state safely.
 
-***
+---
 
 # 3. IIFE vs React Context for Encapsulation
 
 These solve different problems.
 
-***
+---
 
 ## IIFE
 
 ```javascript
 const Counter = (() => {
-
   let count = 0;
 
   return {
-
     increment() {
       count++;
     },
 
     getCount() {
       return count;
-    }
-
+    },
   };
-
 })();
 ```
 
@@ -1751,27 +1555,21 @@ Provides:
 ❌ No React Integration
 ```
 
-***
+---
 
 ## React Context
 
-```jsx
-const AuthContext =
-  createContext();
+```js
+const AuthContext = createContext();
 
-function AuthProvider({
-  children
-}) {
-
-  const [user,
-         setUser] =
-    useState(null);
+function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
 
   return (
     <AuthContext.Provider
       value={{
         user,
-        setUser
+        setUser,
       }}
     >
       {children}
@@ -1789,23 +1587,15 @@ Provides:
 ✅ React Integration
 ```
 
-***
+---
 
 ## Example Usage
 
-```jsx
+```js
 function Header() {
+  const { user } = useContext(AuthContext);
 
-  const { user } =
-    useContext(
-      AuthContext
-    );
-
-  return (
-    <h1>
-      {user?.name}
-    </h1>
-  );
+  return <h1>{user?.name}</h1>;
 }
 ```
 
@@ -1823,38 +1613,37 @@ Header Re-renders Automatically
 
 An IIFE cannot do this.
 
-***
+---
 
 # IIFE vs Context Comparison
 
 | Feature                  | IIFE | React Context |
 | ------------------------ | ---- | ------------- |
-| Private Variables        | ✅    | ❌             |
-| Closures                 | ✅    | ❌             |
-| Encapsulation            | ✅    | ✅             |
-| Shared Across Components | ❌    | ✅             |
-| Triggers Re-render       | ❌    | ✅             |
-| React Aware              | ❌    | ✅             |
-| State Management         | ❌    | ✅             |
-| Modern React Solution    | ❌    | ✅             |
+| Private Variables        | ✅   | ❌            |
+| Closures                 | ✅   | ❌            |
+| Encapsulation            | ✅   | ✅            |
+| Shared Across Components | ❌   | ✅            |
+| Triggers Re-render       | ❌   | ✅            |
+| React Aware              | ❌   | ✅            |
+| State Management         | ❌   | ✅            |
+| Modern React Solution    | ❌   | ✅            |
 
-***
+---
 
 # Senior React Interview Answer
 
 > IIFEs create a private scope and use closures to preserve internal variables. They were historically used to implement module patterns and encapsulation before ES6 modules existed. React Context solves a different problem: sharing state across a component tree while supporting automatic re-renders. In modern React applications, Context and custom hooks are preferred for state encapsulation, while IIFEs are mostly limited to one-time initialization logic, closure demonstrations, or occasional complex JSX rendering scenarios.
->
+
 # Closure with Nested Functions
 
 A **closure** happens when an inner function remembers and can access variables from its outer function **even after the outer function has finished executing**. Closures are a core JavaScript concept and are commonly discussed alongside callback functions, higher-order functions, and scope in interview preparation materials.
 
-***
+---
 
 ## Basic Nested Function Example
 
 ```javascript
 function outer() {
-
   let message = "Hello Sudhir";
 
   function inner() {
@@ -1875,13 +1664,12 @@ fn();
 Hello Sudhir
 ```
 
-***
+---
 
 ## What Happens Internally?
 
 ```javascript
 function outer() {
-
   let message = "Hello";
 
   return function inner() {
@@ -1908,26 +1696,22 @@ BUT inner() remembers it
 
 This "remembering" behaviour is called a **closure**.
 
-***
+---
 
 # Example: Counter Using Closure
 
 ```javascript
 function createCounter() {
-
   let count = 0;
 
   return function () {
-
     count++;
 
     return count;
-
   };
 }
 
-const counter =
-  createCounter();
+const counter = createCounter();
 
 console.log(counter());
 console.log(counter());
@@ -1945,28 +1729,25 @@ console.log(counter());
 The variable:
 
 ```javascript
-count
+count;
 ```
 
 is private and can only be accessed through the returned function.
 
-***
+---
 
 # Multiple Closures
 
 ```javascript
 function multiplier(x) {
-
-  return function(y) {
+  return function (y) {
     return x * y;
   };
 }
 
-const double =
-  multiplier(2);
+const double = multiplier(2);
 
-const triple =
-  multiplier(3);
+const triple = multiplier(3);
 
 console.log(double(5));
 console.log(triple(5));
@@ -1982,33 +1763,24 @@ console.log(triple(5));
 Each closure keeps its own copy of:
 
 ```javascript
-x
+x;
 ```
 
-***
+---
 
 # Closure with Multiple Nested Functions
 
 ```javascript
 function grandParent() {
-
-  let grandParentVar =
-    "Grand Parent";
+  let grandParentVar = "Grand Parent";
 
   function parent() {
-
-    let parentVar =
-      "Parent";
+    let parentVar = "Parent";
 
     function child() {
+      console.log(grandParentVar);
 
-      console.log(
-        grandParentVar
-      );
-
-      console.log(
-        parentVar
-      );
+      console.log(parentVar);
     }
 
     return child;
@@ -2017,8 +1789,7 @@ function grandParent() {
   return parent();
 }
 
-const fn =
-  grandParent();
+const fn = grandParent();
 
 fn();
 ```
@@ -2040,36 +1811,30 @@ The innermost function can access:
 
 This is called the **lexical scope chain**.
 
-***
+---
 
 # Real-World Example: Private Data
 
 ```javascript
 function createBankAccount() {
-
   let balance = 1000;
 
   return {
-
     deposit(amount) {
       balance += amount;
     },
 
     getBalance() {
       return balance;
-    }
-
+    },
   };
 }
 
-const account =
-  createBankAccount();
+const account = createBankAccount();
 
 account.deposit(500);
 
-console.log(
-  account.getBalance()
-);
+console.log(account.getBalance());
 ```
 
 > **Output:**
@@ -2092,43 +1857,31 @@ ReferenceError
 
 Because `balance` is protected by a closure.
 
-***
+---
 
 # Closure in React
 
-```jsx
+```js
 function Counter() {
-
-  const [count, setCount] =
-    useState(0);
+  const [count, setCount] = useState(0);
 
   const increment = () => {
-
-    setCount(prev =>
-      prev + 1
-    );
-
+    setCount((prev) => prev + 1);
   };
 
-  return (
-    <button
-      onClick={increment}
-    >
-      {count}
-    </button>
-  );
+  return <button onClick={increment}>{count}</button>;
 }
 ```
 
 The event handler:
 
 ```javascript
-increment
+increment;
 ```
 
 forms a closure over component state and variables available in its scope.
 
-***
+---
 
 # Interview Definition
 
@@ -2146,10 +1899,9 @@ Example:
 
 ```javascript
 function outer() {
-
   let x = 10;
 
-  return function() {
+  return function () {
     console.log(x);
   };
 }
@@ -2157,7 +1909,7 @@ function outer() {
 
 The returned function "remembers" `x` forever through a closure.
 
-**********************
+---
 
 # **IIFE (Immediately Invoked Function Expression) – Complete Explanation**
 
@@ -2191,8 +1943,8 @@ There are two important parts:
 })();
 ```
 
-* First parentheses `(function () {})` make the function a function expression.
-* Second parentheses `()` invoke the function immediately.
+- First parentheses `(function () {})` make the function a function expression.
+- Second parentheses `()` invoke the function immediately.
 
 ### **Why do we need the first parentheses?**
 
@@ -2217,15 +1969,15 @@ Other valid IIFE syntax variations:
 
 (function () {
   console.log("IIFE 2");
-}());
+})();
 
-!function () {
+!(function () {
   console.log("IIFE 3");
-}();
+})();
 
-+function () {
++(function () {
   console.log("IIFE 4");
-}();
+})();
 ```
 
 The first form is generally the clearest and most readable.
@@ -2283,13 +2035,13 @@ const counter = (function () {
 
     getCount() {
       return count;
-    }
+    },
   };
 })();
 
 console.log(counter.increment()); // 1
 console.log(counter.increment()); // 2
-console.log(counter.getCount());  // 2
+console.log(counter.getCount()); // 2
 console.log(counter.decrement()); // 1
 ```
 
@@ -2351,10 +2103,10 @@ The variable is local to the function.
 
 **Important interview distinction:**
 
-* `var` inside an IIFE is function-scoped.
-* `let` and `const` inside an IIFE are also local to that function.
-* Top-level `let` and `const` in browser classic scripts do not become `window` properties.
-* ES modules have their own module scope.
+- `var` inside an IIFE is function-scoped.
+- `let` and `const` inside an IIFE are also local to that function.
+- Top-level `let` and `const` in browser classic scripts do not become `window` properties.
+- ES modules have their own module scope.
 
 Therefore, modern JavaScript doesn't need IIFEs just to avoid global variables.
 
@@ -2376,7 +2128,7 @@ const UserModule = (function () {
 
   return {
     addUser,
-    getUsers
+    getUsers,
   };
 })();
 
@@ -2420,17 +2172,17 @@ const UserModule = (function () {
 
   return {
     add: addUser,
-    get: getUsers
+    get: getUsers,
   };
 })();
 ```
 
 Here:
 
-* `users` is private.
-* `addUser`, `getUsers`, and `clearUsers` are private function declarations.
-* Only selected functions are exposed.
-* The public API uses different names for two of the exposed functions.
+- `users` is private.
+- `addUser`, `getUsers`, and `clearUsers` are private function declarations.
+- Only selected functions are exposed.
+- The public API uses different names for two of the exposed functions.
 
 This is useful when you want to control exactly which operations consumers can perform.
 
@@ -2440,8 +2192,7 @@ Suppose configuration requires multiple conditions and intermediate calculations
 
 ```javascript
 const databaseConfig = (() => {
-  const isProduction =
-    process.env.NODE_ENV === "production";
+  const isProduction = process.env.NODE_ENV === "production";
 
   const poolSize = isProduction ? 50 : 5;
 
@@ -2450,7 +2201,7 @@ const databaseConfig = (() => {
   return Object.freeze({
     poolSize,
     timeout,
-    ssl: isProduction
+    ssl: isProduction,
   });
 })();
 
@@ -2535,7 +2286,7 @@ useEffect(async () => {
 
 Correct using an async IIFE:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Users() {
@@ -2580,7 +2331,7 @@ function Users() {
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -2603,7 +2354,7 @@ useEffect(() => {
   async function loadUsers() {
     try {
       const response = await fetch("/api/users", {
-        signal: controller.signal
+        signal: controller.signal,
       });
 
       if (!response.ok) {
@@ -2659,13 +2410,7 @@ For simple conditions, use a ternary:
 
 ```javascript
 function Dashboard({ role }) {
-  return (
-    <div>
-      {role === "admin"
-        ? <Admin />
-        : <User />}
-    </div>
-  );
+  return <div>{role === "admin" ? <Admin /> : <User />}</div>;
 }
 ```
 
@@ -2720,10 +2465,10 @@ Output:
 
 Why?
 
-* `var` is function-scoped.
-* All callbacks refer to the same `i` variable.
-* The loop finishes before the callbacks execute.
-* By then, `i` equals `5`.
+- `var` is function-scoped.
+- All callbacks refer to the same `i` variable.
+- The loop finishes before the callbacks execute.
+- By then, `i` equals `5`.
 
 With IIFE:
 
@@ -2798,7 +2543,7 @@ const chainable = (function () {
     method2() {
       console.log("Method 2");
       return this;
-    }
+    },
   };
 })();
 
@@ -2827,7 +2572,7 @@ document.addEventListener(
     return function () {
       console.log(message);
     };
-  })()
+  })(),
 );
 ```
 
@@ -2884,12 +2629,12 @@ function useCounter() {
   const [count, setCount] = useState(0);
 
   function increment() {
-    setCount(previous => previous + 1);
+    setCount((previous) => previous + 1);
   }
 
   return {
     count,
-    increment
+    increment,
   };
 }
 ```
@@ -2918,7 +2663,7 @@ const UserModule = (() => {
 
   return {
     addUser,
-    getUsers
+    getUsers,
   };
 })();
 ```
@@ -3061,8 +2806,8 @@ Try these without running the code first.
 Code
 
 let result = (function () {\
-  let x = 10;\
-  return x \* 2;\
+ let x = 10;\
+ return x \* 2;\
 })();\
 console.log(result);
 
@@ -3083,8 +2828,8 @@ The IIFE returns 20, which is assigned to result.
 Code
 
 const counter = (() => {\
-  let count = 0;\
-  return () => ++count;\
+ let count = 0;\
+ return () => ++count;\
 })();\
 console.log(counter());\
 console.log(counter());
@@ -3106,9 +2851,9 @@ Both calls use the same retained count binding.
 Code
 
 for (var i = 0; i < 3; i++) {\
-  ((value) => {\
-    setTimeout(() => console.log(value), 0);\
-  })(i);\
+ ((value) => {\
+ setTimeout(() => console.log(value), 0);\
+ })(i);\
 }
 
 3, 3, 3
@@ -3128,7 +2873,7 @@ Each IIFE invocation creates a separate parameter binding.
 Code
 
 useEffect(async () => {\
-  await loadData();\
+ await loadData();\
 }, []);
 
 React does not support async functions

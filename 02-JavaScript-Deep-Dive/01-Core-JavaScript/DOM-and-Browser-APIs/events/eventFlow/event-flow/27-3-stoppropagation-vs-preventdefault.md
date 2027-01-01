@@ -2,7 +2,7 @@
 
 Many developers confuse these.
 
-***
+---
 
 ## stopPropagation()
 
@@ -14,25 +14,17 @@ Stop Event Bubbling
 
 ### Example
 
-```jsx
-<div
-  onClick={() =>
-    console.log("Parent")
-  }
->
-
+```js
+<div onClick={() => console.log("Parent")}>
   <button
     onClick={(e) => {
-
       e.stopPropagation();
 
       console.log("Child");
-
     }}
   >
     Click
   </button>
-
 </div>
 ```
 
@@ -44,7 +36,7 @@ Child
 
 Parent never executes.
 
-***
+---
 
 ## preventDefault()
 
@@ -56,7 +48,7 @@ Stop Browser Default Action
 
 ### Example
 
-```jsx
+```js
 /home => {
 
     e.preventDefault();
@@ -78,5 +70,4 @@ Navigation Blocked
 
 Browser does not navigate.
 
-***
-
+---

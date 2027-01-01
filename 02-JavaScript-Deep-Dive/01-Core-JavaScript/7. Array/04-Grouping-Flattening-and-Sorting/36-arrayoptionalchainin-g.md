@@ -4,11 +4,11 @@ Let's break down the two different versions of your `transform` function and und
 
 ```javascript
 function transform(arr) {
-    console.log(arr?.[99]);  // Optional chaining to prevent error if `arr` is undefined or has no index 99
+  console.log(arr?.[99]); // Optional chaining to prevent error if `arr` is undefined or has no index 99
 }
 
-transform([1, 2, 3]);  // Pass an array to the function
-transform();            // Call without passing an array
+transform([1, 2, 3]); // Pass an array to the function
+transform(); // Call without passing an array
 ```
 
 ### Explanation
@@ -36,11 +36,11 @@ undefined
 
 ```javascript
 function transform(arr) {
-    console.log(arr[99]);  // index 99
+  console.log(arr[99]); // index 99
 }
 
-transform([1, 2, 3]);  // Pass an array to the function
-transform();            // Call without passing an array
+transform([1, 2, 3]); // Pass an array to the function
+transform(); // Call without passing an array
 ```
 
 ### Explanation
@@ -95,7 +95,7 @@ Your example:
 
 ```javascript
 function transform(arr) {
-    console.log(arr?.[99]);
+  console.log(arr?.[99]);
 }
 
 transform([1, 2, 3]);
@@ -105,8 +105,8 @@ transform();
 Output:
 
 ```javascript
-undefined
-undefined
+undefined;
+undefined;
 ```
 
 There are two different reasons for `undefined`:
@@ -124,9 +124,9 @@ JavaScript supports three commonly used forms.
 
 ```javascript
 const user = {
-    profile: {
-        name: "John"
-    }
+  profile: {
+    name: "John",
+  },
 };
 
 console.log(user?.profile?.name);
@@ -162,7 +162,7 @@ console.log(users?.[0]?.name);
 
 ```javascript
 const user = {
-    name: "John"
+  name: "John",
 };
 
 user.getDetails?.();
@@ -173,7 +173,7 @@ If the property exists but is not a function:
 
 ```javascript
 const user = {
-    getDetails: "Hello"
+  getDetails: "Hello",
 };
 
 user.getDetails?.();
@@ -202,9 +202,9 @@ There is an important difference:
 
 ```javascript
 const user = {
-    profile: {
-        name: ""
-    }
+  profile: {
+    name: "",
+  },
 };
 
 console.log(user?.profile?.name);
@@ -218,7 +218,7 @@ For intermediate falsy values:
 
 ```javascript
 const data = {
-    count: 0
+  count: 0,
 };
 
 console.log(data?.count);
@@ -257,15 +257,15 @@ This is a very common combination in real-world applications.
 
 ```javascript
 const user = {
-    name: "John",
-    age: null
+  name: "John",
+  age: null,
 };
 
 const name = user?.name ?? "Guest";
 const age = user?.age ?? 18;
 
 console.log(name); // John
-console.log(age);  // 18
+console.log(age); // 18
 ```
 
 The `??` operator provides a default only when the value is `null` or `undefined`.
@@ -290,17 +290,15 @@ Imagine an API response where the products property may be missing.
 
 ```javascript
 const response = {
-    data: {
-        products: [
-            { id: 1, name: "Laptop" },
-            { id: 2, name: "Mobile" }
-        ]
-    }
+  data: {
+    products: [
+      { id: 1, name: "Laptop" },
+      { id: 2, name: "Mobile" },
+    ],
+  },
 };
 
-const names = response?.data?.products?.map(
-    product => product.name
-) ?? [];
+const names = response?.data?.products?.map((product) => product.name) ?? [];
 
 console.log(names);
 // ["Laptop", "Mobile"]
@@ -312,12 +310,12 @@ However, optional chaining does not protect against an invalid type:
 
 ```javascript
 const response = {
-    data: {
-        products: "Laptop"
-    }
+  data: {
+    products: "Laptop",
+  },
 };
 
-response?.data?.products?.map(product => product);
+response?.data?.products?.map((product) => product);
 // TypeError: products.map is not a function
 ```
 
@@ -325,8 +323,8 @@ For untrusted API data, validate the type:
 
 ```javascript
 const products = Array.isArray(response?.data?.products)
-    ? response.data.products
-    : [];
+  ? response.data.products
+  : [];
 ```
 
 ## **6. Important interview traps**
@@ -345,7 +343,7 @@ Correct:
 
 ```javascript
 if (user) {
-    user.name = "Alice";
+  user.name = "Alice";
 }
 ```
 
@@ -353,7 +351,7 @@ if (user) {
 
 ```javascript
 const user = {
-    profile: 10
+  profile: 10,
 };
 
 console.log(user?.profile?.name);
@@ -366,7 +364,7 @@ But:
 
 ```javascript
 const user = {
-    profile: null
+  profile: null,
 };
 
 console.log(user?.profile.name);
@@ -396,7 +394,7 @@ Optional chaining does not protect against undeclared identifiers.
 
 ```javascript
 const user = {
-    name: "John"
+  name: "John",
 };
 
 delete user?.name;
@@ -413,12 +411,12 @@ This is valid JavaScript.
 
 ```javascript
 function UserProfile({ user }) {
-    return (
-        <div>
-            <h2>{user?.profile?.name ?? "Guest"}</h2>
-            <p>{user?.profile?.email ?? "Email unavailable"}</p>
-        </div>
-    );
+  return (
+    <div>
+      <h2>{user?.profile?.name ?? "Guest"}</h2>
+      <p>{user?.profile?.email ?? "Email unavailable"}</p>
+    </div>
+  );
 }
 ```
 
@@ -426,31 +424,25 @@ function UserProfile({ user }) {
 
 ```javascript
 function ProductList({ response }) {
-    const products = Array.isArray(response?.data?.products)
-        ? response.data.products
-        : [];
+  const products = Array.isArray(response?.data?.products)
+    ? response.data.products
+    : [];
 
-    return (
-        <ul>
-            {products.map(product => (
-                <li key={product.id}>
-                    {product.name}
-                </li>
-            ))}
-        </ul>
-    );
+  return (
+    <ul>
+      {products.map((product) => (
+        <li key={product.id}>{product.name}</li>
+      ))}
+    </ul>
+  );
 }
 ```
 
 ### **Scenario 3: Safely execute optional callbacks**
 
-```jsx
+```js
 function SaveButton({ onSave }) {
-    return (
-        <button onClick={() => onSave?.()}>
-            Save
-        </button>
-    );
+  return <button onClick={() => onSave?.()}>Save</button>;
 }
 ```
 
@@ -458,15 +450,14 @@ function SaveButton({ onSave }) {
 
 ```javascript
 const config = {
-    api: {
-        endpoints: {
-            users: "/api/users"
-        }
-    }
+  api: {
+    endpoints: {
+      users: "/api/users",
+    },
+  },
 };
 
-const endpoint =
-    config?.api?.endpoints?.users ?? "/api/default";
+const endpoint = config?.api?.endpoints?.users ?? "/api/default";
 ```
 
 ## **8. Advanced interview questions**

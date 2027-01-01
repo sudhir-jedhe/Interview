@@ -11,7 +11,7 @@ Default Navigation (Urgent Update):
 [ Active Tab A ] ──(setState)──► [ Tab A Unmounts ] ──► [ <Suspense> Fallback Spinner ] ──► [ Tab B Mounts ]
 
 With useTransition (Deferred Commit):
-[ Active Tab A (Stays Visible & Interactive) ] ──(startTransition)──► [ Tab B Pre-renders in Memory ] 
+[ Active Tab A (Stays Visible & Interactive) ] ──(startTransition)──► [ Tab B Pre-renders in Memory ]
          │                                                                     │
          ├─► isPending = true (Shows subtle progress bar)                      │
          └───────────────────────── (When Tab B data resolves) ◄───────────────┘
@@ -29,12 +29,12 @@ With useTransition (Deferred Commit):
 
 A component that suspends by throwing a Promise (via TanStack Query, React 19 `use()`, or React.lazy):
 
-```jsx
+```js
 // PostsTab.jsx
-import { use } from 'react';
+import { use } from "react";
 
 // Simulated cached async resource
-const fetchPostsPromise = fetch('/api/posts').then(res => res.json());
+const fetchPostsPromise = fetch("/api/posts").then((res) => res.json());
 
 export function PostsTab() {
   // `use()` reads the promise and suspends until resolved
@@ -42,28 +42,27 @@ export function PostsTab() {
 
   return (
     <ul className="posts-list">
-      {posts.map(post => (
+      {posts.map((post) => (
         <li key={post.id}>{post.title}</li>
       ))}
     </ul>
   );
 }
-
 ```
 
 ---
 
 #### 2. The Parent Controller with `useTransition` & `<Suspense>`
 
-```jsx
+```js
 // TabContainer.jsx
-import { useState, useTransition, Suspense, lazy } from 'react';
+import { useState, useTransition, Suspense, lazy } from "react";
 
-const ProfileTab = lazy(() => import('./ProfileTab'));
-const PostsTab = lazy(() => import('./PostsTab'));
+const ProfileTab = lazy(() => import("./ProfileTab"));
+const PostsTab = lazy(() => import("./PostsTab"));
 
 export function TabContainer() {
-  const [tab, setTab] = useState('profile');
+  const [tab, setTab] = useState("profile");
   const [isPending, startTransition] = useTransition();
 
   const handleTabSelect = (nextTab) => {
@@ -77,53 +76,56 @@ export function TabContainer() {
     <div className="container">
       {/* Navigation Bar */}
       <nav className="tab-nav">
-        <button 
-          className={tab === 'profile' ? 'active' : ''} 
-          onClick={() => handleTabSelect('profile')}
+        <button
+          className={tab === "profile" ? "active" : ""}
+          onClick={() => handleTabSelect("profile")}
         >
           Profile
         </button>
-        <button 
-          className={tab === 'posts' ? 'active' : ''} 
-          onClick={() => handleTabSelect('posts')}
+        <button
+          className={tab === "posts" ? "active" : ""}
+          onClick={() => handleTabSelect("posts")}
         >
           Posts
         </button>
 
         {/* Non-intrusive progress indicator */}
-        {isPending && <span className="spinner-inline"> Fetching new tab...</span>}
+        {isPending && (
+          <span className="spinner-inline"> Fetching new tab...</span>
+        )}
       </nav>
 
       {/* Main Content Area */}
       <main className="tab-content" style={{ opacity: isPending ? 0.6 : 1 }}>
-        <Suspense fallback={<div className="skeleton">Initial loading skeleton...</div>}>
-          {tab === 'profile' && <ProfileTab />}
-          {tab === 'posts' && <PostsTab />}
+        <Suspense
+          fallback={<div className="skeleton">Initial loading skeleton...</div>}
+        >
+          {tab === "profile" && <ProfileTab />}
+          {tab === "posts" && <PostsTab />}
         </Suspense>
       </main>
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Behavioral Rules
 
-* **Initial Mount vs. Subsequent Navigation:**
-* **Initial Mount:** The `<Suspense>` fallback **will** show because there is no pre-existing UI to display.
-* **Subsequent Navigations inside `startTransition`:** The `<Suspense>` fallback is **skipped entirely**; the current UI remains visible until all suspended data/code is loaded.
+- **Initial Mount vs. Subsequent Navigation:**
+- **Initial Mount:** The `<Suspense>` fallback **will** show because there is no pre-existing UI to display.
+- **Subsequent Navigations inside `startTransition`:** The `<Suspense>` fallback is **skipped entirely**; the current UI remains visible until all suspended data/code is loaded.
 
-* **Nested `<Suspense>` Boundaries:** If the target component has an inner `<Suspense>` boundary, the transition coordinates with the *outermost* boundary. The outer page renders immediately once its own data is ready, and the nested boundary displays its localized fallback independently.
-* **Interrupted Navigation:** If a user clicks `Posts`, and then immediately clicks `Settings` while `Posts` is still suspending in memory, React discards the off-screen `Posts` fiber tree and pivots immediately to rendering `Settings`.
+- **Nested `<Suspense>` Boundaries:** If the target component has an inner `<Suspense>` boundary, the transition coordinates with the _outermost_ boundary. The outer page renders immediately once its own data is ready, and the nested boundary displays its localized fallback independently.
+- **Interrupted Navigation:** If a user clicks `Posts`, and then immediately clicks `Settings` while `Posts` is still suspending in memory, React discards the off-screen `Posts` fiber tree and pivots immediately to rendering `Settings`.
 
 ---
 
 ### Best UX Practices
 
-* **Visual Pending Cues:** Always bind `isPending` to a visual cue (such as dimming the container via CSS `opacity: isPending ? 0.7 : 1` or showing an inline spinner) so the user knows their action was received.
-* **Avoid Urgent Setters for Router Changes:** When implementing custom routing or tab bars, always route state mutations through `startTransition` or framework-native transition routers (e.g., Next.js, React Router v6+).
+- **Visual Pending Cues:** Always bind `isPending` to a visual cue (such as dimming the container via CSS `opacity: isPending ? 0.7 : 1` or showing an inline spinner) so the user knows their action was received.
+- **Avoid Urgent Setters for Router Changes:** When implementing custom routing or tab bars, always route state mutations through `startTransition` or framework-native transition routers (e.g., Next.js, React Router v6+).
 
 # **Combining **`useTransition`** with Suspense Boundaries – Senior React Review**
 
@@ -198,17 +200,17 @@ This only marks the state update as a transition.
 
 It does not:
 
-* Fetch API data.
-* Cache API responses.
-* Automatically create Suspense-compatible resources.
-* Guarantee that a request completes in the background.
+- Fetch API data.
+- Cache API responses.
+- Automatically create Suspense-compatible resources.
+- Guarantee that a request completes in the background.
 
 The component must use a Suspense-compatible data source, such as:
 
-* React `lazy()` for component code.
-* TanStack Query with Suspense enabled.
-* A supported Promise resource consumed using React's `use()` API.
-* A framework's integrated data-loading mechanism.
+- React `lazy()` for component code.
+- TanStack Query with Suspense enabled.
+- A supported Promise resource consumed using React's `use()` API.
+- A framework's integrated data-loading mechanism.
 
 ### **Issue 2: Suspense boundaries don't always skip their fallback**
 
@@ -222,10 +224,10 @@ When a transition causes an already-revealed Suspense boundary to suspend, React
 
 However:
 
-* A newly mounted Suspense boundary can still show its fallback.
-* A nested boundary can show its own fallback.
-* A boundary that has not previously revealed content can show its fallback.
-* Different Suspense boundaries can behave independently.
+- A newly mounted Suspense boundary can still show its fallback.
+- A nested boundary can show its own fallback.
+- A boundary that has not previously revealed content can show its fallback.
+- Different Suspense boundaries can behave independently.
 
 ### **Issue 3: Nested Suspense boundaries**
 
@@ -251,9 +253,9 @@ Consider:
 
 Here:
 
-* The outer boundary handles suspension in the dashboard outside the nested boundaries.
-* The chart boundary handles chart suspension.
-* The table boundary handles table suspension.
+- The outer boundary handles suspension in the dashboard outside the nested boundaries.
+- The chart boundary handles chart suspension.
+- The table boundary handles table suspension.
 
 This lets different parts of the screen load independently.
 
@@ -262,18 +264,17 @@ This lets different parts of the screen load independently.
 Your example:
 
 ```javascript
-const fetchPostsPromise = fetch("/api/posts")
-  .then(res => res.json());
+const fetchPostsPromise = fetch("/api/posts").then((res) => res.json());
 ```
 
 This creates a module-level Promise.
 
 It can be reused, but it has limitations:
 
-* It starts fetching when the module is evaluated.
-* It can remain cached for the lifetime of that module.
-* It doesn't provide a complete cache invalidation strategy.
-* It doesn't handle failed requests with a retry mechanism.
+- It starts fetching when the module is evaluated.
+- It can remain cached for the lifetime of that module.
+- It doesn't provide a complete cache invalidation strategy.
+- It doesn't handle failed requests with a retry mechanism.
 
 For production applications, prefer a proper data cache or framework-supported data-loading approach.
 
@@ -311,27 +312,17 @@ export default function PostsTab() {
 
 **TabContainer.jsx**
 
-```jsx
-import {
-  lazy,
-  Suspense,
-  useState,
-  useTransition
-} from "react";
+```js
+import { lazy, Suspense, useState, useTransition } from "react";
 
-const ProfileTab = lazy(
-  () => import("./ProfileTab")
-);
+const ProfileTab = lazy(() => import("./ProfileTab"));
 
-const PostsTab = lazy(
-  () => import("./PostsTab")
-);
+const PostsTab = lazy(() => import("./PostsTab"));
 
 export default function TabContainer() {
   const [tab, setTab] = useState("profile");
 
-  const [isPending, startTransition] =
-    useTransition();
+  const [isPending, startTransition] = useTransition();
 
   function handleTabChange(nextTab) {
     startTransition(() => {
@@ -359,16 +350,10 @@ export default function TabContainer() {
         </button>
       </nav>
 
-      {isPending && (
-        <p role="status">
-          Loading selected tab...
-        </p>
-      )}
+      {isPending && <p role="status">Loading selected tab...</p>}
 
       <main aria-busy={isPending}>
-        <Suspense
-          fallback={<p>Loading tab content...</p>}
-        >
+        <Suspense fallback={<p>Loading tab content...</p>}>
           {tab === "profile" && <ProfileTab />}
 
           {tab === "posts" && <PostsTab />}
@@ -406,31 +391,21 @@ These two hooks are frequently confused in interviews.
 
 Suppose a user searches through 50,000 records.
 
-```jsx
-import {
-  useState,
-  useDeferredValue
-} from "react";
+```js
+import { useState, useDeferredValue } from "react";
 
 function SearchPage({ items }) {
   const [query, setQuery] = useState("");
 
   const deferredQuery = useDeferredValue(query);
 
-  const filteredItems = items.filter(item =>
-    item.name
-      .toLowerCase()
-      .includes(deferredQuery.toLowerCase())
+  const filteredItems = items.filter((item) =>
+    item.name.toLowerCase().includes(deferredQuery.toLowerCase()),
   );
 
   return (
     <>
-      <input
-        value={query}
-        onChange={event =>
-          setQuery(event.target.value)
-        }
-      />
+      <input value={query} onChange={(event) => setQuery(event.target.value)} />
 
       <Results items={filteredItems} />
     </>
@@ -440,9 +415,9 @@ function SearchPage({ items }) {
 
 Here:
 
-* The input updates immediately.
-* Expensive result rendering can lag behind.
-* React can prioritize typing over rendering the filtered results.
+- The input updates immediately.
+- Expensive result rendering can lag behind.
+- React can prioritize typing over rendering the filtered results.
 
 For an especially expensive filtering operation, consider a Web Worker or server-side search as well.
 
@@ -480,9 +455,9 @@ Therefore, the Suspense fallback can appear during initial loading.
 
 Suppose the dashboard contains:
 
-* Header
-* Chart
-* Transaction table
+- Header
+- Chart
+- Transaction table
 
 The chart can suspend independently of the table.
 
@@ -518,9 +493,9 @@ Its local state will generally be lost.
 
 If you need to preserve tab state, consider:
 
-* Keeping tab components mounted and hiding inactive ones.
-* Moving state to the parent.
-* Using a suitable state store.
+- Keeping tab components mounted and hiding inactive ones.
+- Moving state to the parent.
+- Using a suitable state store.
 
 ### **Scenario 8: What if the new tab loads but the user clicks another tab?**
 

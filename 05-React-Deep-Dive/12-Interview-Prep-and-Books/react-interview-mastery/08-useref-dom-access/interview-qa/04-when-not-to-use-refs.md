@@ -4,7 +4,7 @@
 
 Yes, a common pattern uses a ref as a boolean flag:
 
-```jsx
+```js
 function useSkipFirstEffect(callback, deps) {
   const isFirst = useRef(true);
   useEffect(() => {

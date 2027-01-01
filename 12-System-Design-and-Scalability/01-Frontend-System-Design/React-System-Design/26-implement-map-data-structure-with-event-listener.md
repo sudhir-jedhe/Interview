@@ -705,7 +705,7 @@ export const cart = new ReactiveMap();
 
 ## Custom Hook
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 export function useReactiveMap(map, key) {
@@ -735,7 +735,7 @@ export function useReactiveMap(map, key) {
 
 Watches entire map, not a single key:
 
-```jsx
+```js
 export function useReactiveMapAll(map) {
   const [snapshot, setSnapshot] = useState(() => Object.fromEntries(map.store));
 
@@ -762,7 +762,7 @@ export function useReactiveMapAll(map) {
 
 ## Component Example
 
-```jsx
+```js
 import { useReactiveMap } from "./useReactiveMap";
 
 import { userMap } from "./userMap";
@@ -802,7 +802,7 @@ UI updates automatically:
 
 ## Reactive Snapshot Example
 
-```jsx
+```js
 import { useReactiveMapAll } from "./hooks";
 
 import { userMap } from "./userMap";
@@ -1136,7 +1136,7 @@ Benefits:
 
 Never create maps inside components:
 
-```jsx
+```js
 const map = new ReactiveMap(); // ❌ BAD
 ```
 
@@ -1156,7 +1156,7 @@ Import globally.
 
 Always return unsubscribe:
 
-```jsx
+```js
 useEffect(() => {
   const unsub = userMap.on("change", handler);
 
@@ -1269,7 +1269,7 @@ if (process.env.NODE_ENV !== "production") {
 
 Read hook:
 
-```jsx
+```js
 useReactiveMap(map, key);
 ```
 

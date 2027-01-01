@@ -15,7 +15,7 @@ export interface FilterOptionsConfig<T> {
   ignoreAccents?: boolean;
   ignoreCase?: boolean;
   limit?: number;
-  matchFrom?: 'any' | 'start';
+  matchFrom?: "any" | "start";
   stringify?: (option: T) => string;
   trim?: boolean;
 }
@@ -29,13 +29,16 @@ export interface HighlightSegment {
  * Strips diacritics and accents (e.g. "café" -> "cafe")
  */
 export function stripDiacritics(str: string): string {
-  return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
 /**
  * Generates match slices for rendering bold/highlighted search tokens
  */
-export function parseHighlight(text: string, query: string): HighlightSegment[] {
+export function parseHighlight(
+  text: string,
+  query: string,
+): HighlightSegment[] {
   if (!query.trim()) {
     return [{ text, highlight: false }];
   }
@@ -72,8 +75,9 @@ export function createFilterOptions<T>(config: FilterOptionsConfig<T> = {}) {
     ignoreAccents = true,
     ignoreCase = true,
     limit,
-    matchFrom = 'any',
-    stringify = (opt: any) => (typeof opt === 'string' ? opt : opt.label ?? ''),
+    matchFrom = "any",
+    stringify = (opt: any) =>
+      typeof opt === "string" ? opt : (opt.label ?? ""),
     trim = true,
   } = config;
 
@@ -93,7 +97,7 @@ export function createFilterOptions<T>(config: FilterOptionsConfig<T> = {}) {
       if (ignoreAccents) candidate = stripDiacritics(candidate);
 
       const isMatch =
-        matchFrom === 'start'
+        matchFrom === "start"
           ? candidate.startsWith(cleanInput)
           : candidate.includes(cleanInput);
 
@@ -106,7 +110,6 @@ export function createFilterOptions<T>(config: FilterOptionsConfig<T> = {}) {
     return filtered;
   };
 }
-
 ```
 
 ---
@@ -117,21 +120,36 @@ The headless engine manages input states, keyboard interactions (Home/End/Arrows
 
 ```typescript
 // hooks/useAutocomplete.ts
-import { useState, useRef, useEffect, useMemo, useCallback, useId } from 'react';
-import { createFilterOptions } from '../utils/autocompleteFilters';
+import {
+  useState,
+  useRef,
+  useEffect,
+  useMemo,
+  useCallback,
+  useId,
+} from "react";
+import { createFilterOptions } from "../utils/autocompleteFilters";
 
 export interface UseAutocompleteProps<
   T,
   Multiple extends boolean = false,
   DisableClearable extends boolean = false,
-  FreeSolo extends boolean = false
+  FreeSolo extends boolean = false,
 > {
   options: T[];
   value?: Multiple extends true ? T[] : T | null;
   defaultValue?: Multiple extends true ? T[] : T | null;
-  onChange?: (event: React.SyntheticEvent, value: any, reason: AutocompleteChangeReason) => void;
+  onChange?: (
+    event: React.SyntheticEvent,
+    value: any,
+    reason: AutocompleteChangeReason,
+  ) => void;
   inputValue?: string;
-  onInputChange?: (event: React.SyntheticEvent, value: string, reason: AutocompleteInputChangeReason) => void;
+  onInputChange?: (
+    event: React.SyntheticEvent,
+    value: string,
+    reason: AutocompleteInputChangeReason,
+  ) => void;
   multiple?: Multiple;
   freeSolo?: FreeSolo;
   disableClearable?: DisableClearable;
@@ -141,7 +159,10 @@ export interface UseAutocompleteProps<
   clearOnBlur?: boolean;
   clearOnEscape?: boolean;
   openOnFocus?: boolean;
-  filterOptions?: (options: T[], state: { inputValue: string; getOptionLabel: (opt: T) => string }) => T[];
+  filterOptions?: (
+    options: T[],
+    state: { inputValue: string; getOptionLabel: (opt: T) => string },
+  ) => T[];
   getOptionLabel?: (option: T | string) => string;
   isOptionEqualToValue?: (option: T, value: T) => boolean;
   getOptionDisabled?: (option: T) => boolean;
@@ -150,8 +171,13 @@ export interface UseAutocompleteProps<
   id?: string;
 }
 
-export type AutocompleteChangeReason = 'selectOption' | 'removeOption' | 'clear' | 'createOption' | 'blur';
-export type AutocompleteInputChangeReason = 'input' | 'reset' | 'clear';
+export type AutocompleteChangeReason =
+  | "selectOption"
+  | "removeOption"
+  | "clear"
+  | "createOption"
+  | "blur";
+export type AutocompleteInputChangeReason = "input" | "reset" | "clear";
 
 export interface GroupedOption<T> {
   key: string;
@@ -163,7 +189,7 @@ export function useAutocomplete<
   T,
   Multiple extends boolean = false,
   DisableClearable extends boolean = false,
-  FreeSolo extends boolean = false
+  FreeSolo extends boolean = false,
 >(props: UseAutocompleteProps<T, Multiple, DisableClearable, FreeSolo>) {
   const {
     options = [],
@@ -181,8 +207,10 @@ export function useAutocomplete<
     clearOnBlur = !freeSolo,
     clearOnEscape = false,
     openOnFocus = false,
-    getOptionLabel = (opt: any) => (typeof opt === 'string' ? opt : opt?.label ?? ''),
-    isOptionEqualToValue = (opt: any, val: any) => opt === val || opt?.id === val?.id,
+    getOptionLabel = (opt: any) =>
+      typeof opt === "string" ? opt : (opt?.label ?? ""),
+    isOptionEqualToValue = (opt: any, val: any) =>
+      opt === val || opt?.id === val?.id,
     getOptionDisabled = () => false,
     groupBy,
     loading = false,
@@ -191,7 +219,7 @@ export function useAutocomplete<
 
   const defaultFilter = useMemo(
     () => createFilterOptions<T>({ stringify: (opt) => getOptionLabel(opt) }),
-    [getOptionLabel]
+    [getOptionLabel],
   );
   const filterOptions = props.filterOptions || defaultFilter;
 
@@ -205,8 +233,9 @@ export function useAutocomplete<
   });
   const value = controlledValue !== undefined ? controlledValue : valueState;
 
-  const [inputValueState, setInputValueState] = useState<string>('');
-  const inputValue = controlledInputValue !== undefined ? controlledInputValue : inputValueState;
+  const [inputValueState, setInputValueState] = useState<string>("");
+  const inputValue =
+    controlledInputValue !== undefined ? controlledInputValue : inputValueState;
 
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
@@ -241,38 +270,54 @@ export function useAutocomplete<
   // Sync Auto-Highlight index
   useEffect(() => {
     if (isOpen && autoHighlight && filteredOptions.length > 0) {
-      const firstEnabled = filteredOptions.findIndex((opt) => !getOptionDisabled(opt));
+      const firstEnabled = filteredOptions.findIndex(
+        (opt) => !getOptionDisabled(opt),
+      );
       setHighlightedIndex(firstEnabled !== -1 ? firstEnabled : 0);
     } else if (!isOpen) {
       setHighlightedIndex(-1);
     }
   }, [isOpen, autoHighlight, filteredOptions, getOptionDisabled]);
 
-  const handleValueChange = (event: React.SyntheticEvent, newValue: any, reason: AutocompleteChangeReason) => {
+  const handleValueChange = (
+    event: React.SyntheticEvent,
+    newValue: any,
+    reason: AutocompleteChangeReason,
+  ) => {
     if (controlledValue === undefined) {
       setValueState(newValue);
     }
     onChange?.(event, newValue, reason);
   };
 
-  const handleInputChange = (event: React.SyntheticEvent, nextInput: string, reason: AutocompleteInputChangeReason) => {
+  const handleInputChange = (
+    event: React.SyntheticEvent,
+    nextInput: string,
+    reason: AutocompleteInputChangeReason,
+  ) => {
     if (controlledInputValue === undefined) {
       setInputValueState(nextInput);
     }
     onInputChange?.(event, nextInput, reason);
   };
 
-  const selectNewOption = (event: React.SyntheticEvent, option: T | string, reason: AutocompleteChangeReason = 'selectOption') => {
+  const selectNewOption = (
+    event: React.SyntheticEvent,
+    option: T | string,
+    reason: AutocompleteChangeReason = "selectOption",
+  ) => {
     if (multiple) {
       const currentVals = Array.isArray(value) ? value : [];
-      const isPresent = currentVals.some((v) => isOptionEqualToValue(v, option as T));
+      const isPresent = currentVals.some((v) =>
+        isOptionEqualToValue(v, option as T),
+      );
       const next = isPresent
         ? currentVals.filter((v) => !isOptionEqualToValue(v, option as T))
         : [...currentVals, option];
       handleValueChange(event, next, reason);
     } else {
       handleValueChange(event, option, reason);
-      handleInputChange(event, getOptionLabel(option), 'reset');
+      handleInputChange(event, getOptionLabel(option), "reset");
       setIsOpen(false);
     }
   };
@@ -280,14 +325,14 @@ export function useAutocomplete<
   const removeSelectedOption = (event: React.SyntheticEvent, option: T) => {
     if (!multiple || !Array.isArray(value)) return;
     const next = value.filter((v) => !isOptionEqualToValue(v, option));
-    handleValueChange(event, next, 'removeOption');
+    handleValueChange(event, next, "removeOption");
   };
 
   const clearAll = (event: React.SyntheticEvent) => {
     event.stopPropagation();
     const next = multiple ? [] : null;
-    handleValueChange(event, next, 'clear');
-    handleInputChange(event, '', 'clear');
+    handleValueChange(event, next, "clear");
+    handleInputChange(event, "", "clear");
     inputRef.current?.focus();
   };
 
@@ -296,20 +341,23 @@ export function useAutocomplete<
     if (disabled) return;
 
     switch (event.key) {
-      case 'ArrowDown': {
+      case "ArrowDown": {
         event.preventDefault();
         if (!isOpen) {
           setIsOpen(true);
         } else if (filteredOptions.length > 0) {
           let next = highlightedIndex + 1;
-          while (next < filteredOptions.length && getOptionDisabled(filteredOptions[next])) {
+          while (
+            next < filteredOptions.length &&
+            getOptionDisabled(filteredOptions[next])
+          ) {
             next++;
           }
           setHighlightedIndex(next < filteredOptions.length ? next : 0);
         }
         break;
       }
-      case 'ArrowUp': {
+      case "ArrowUp": {
         event.preventDefault();
         if (!isOpen) {
           setIsOpen(true);
@@ -322,8 +370,12 @@ export function useAutocomplete<
         }
         break;
       }
-      case 'Enter': {
-        if (isOpen && highlightedIndex >= 0 && highlightedIndex < filteredOptions.length) {
+      case "Enter": {
+        if (
+          isOpen &&
+          highlightedIndex >= 0 &&
+          highlightedIndex < filteredOptions.length
+        ) {
           event.preventDefault();
           const target = filteredOptions[highlightedIndex];
           if (!getOptionDisabled(target)) {
@@ -331,11 +383,11 @@ export function useAutocomplete<
           }
         } else if (freeSolo && inputValue.trim()) {
           event.preventDefault();
-          selectNewOption(event, inputValue as any, 'createOption');
+          selectNewOption(event, inputValue as any, "createOption");
         }
         break;
       }
-      case 'Escape': {
+      case "Escape": {
         if (isOpen) {
           event.preventDefault();
           event.stopPropagation();
@@ -345,27 +397,32 @@ export function useAutocomplete<
         }
         break;
       }
-      case 'Backspace': {
-        if (multiple && inputValue === '' && Array.isArray(value) && value.length > 0) {
+      case "Backspace": {
+        if (
+          multiple &&
+          inputValue === "" &&
+          Array.isArray(value) &&
+          value.length > 0
+        ) {
           removeSelectedOption(event, value[value.length - 1]);
         }
         break;
       }
-      case 'Home': {
+      case "Home": {
         if (isOpen) {
           event.preventDefault();
           setHighlightedIndex(0);
         }
         break;
       }
-      case 'End': {
+      case "End": {
         if (isOpen) {
           event.preventDefault();
           setHighlightedIndex(filteredOptions.length - 1);
         }
         break;
       }
-      case 'Tab': {
+      case "Tab": {
         if (isOpen && autoSelect && highlightedIndex >= 0) {
           selectNewOption(event, filteredOptions[highlightedIndex]);
         }
@@ -377,10 +434,10 @@ export function useAutocomplete<
 
   // Prop Getters
   const getRootProps = () => ({
-    role: 'combobox' as const,
-    'aria-expanded': isOpen,
-    'aria-owns': isOpen ? `${id}-listbox` : undefined,
-    'aria-haspopup': 'listbox' as const,
+    role: "combobox" as const,
+    "aria-expanded": isOpen,
+    "aria-owns": isOpen ? `${id}-listbox` : undefined,
+    "aria-haspopup": "listbox" as const,
   });
 
   const getInputProps = () => ({
@@ -388,10 +445,12 @@ export function useAutocomplete<
     ref: inputRef,
     value: inputValue,
     disabled,
-    'aria-autocomplete': 'list' as const,
-    'aria-controls': isOpen ? `${id}-listbox` : undefined,
-    'aria-activedescendant':
-      isOpen && highlightedIndex >= 0 ? `${id}-option-${highlightedIndex}` : undefined,
+    "aria-autocomplete": "list" as const,
+    "aria-controls": isOpen ? `${id}-listbox` : undefined,
+    "aria-activedescendant":
+      isOpen && highlightedIndex >= 0
+        ? `${id}-option-${highlightedIndex}`
+        : undefined,
     onFocus: (e: React.FocusEvent<HTMLInputElement>) => {
       isInputFocusedRef.current = true;
       if (openOnFocus) setIsOpen(true);
@@ -404,15 +463,15 @@ export function useAutocomplete<
           if (clearOnBlur) {
             handleInputChange(
               e,
-              !multiple && value ? getOptionLabel(value) : '',
-              'reset'
+              !multiple && value ? getOptionLabel(value) : "",
+              "reset",
             );
           }
         }
       }, 100);
     },
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
-      handleInputChange(e, e.target.value, 'input');
+      handleInputChange(e, e.target.value, "input");
       if (!isOpen) setIsOpen(true);
     },
     onKeyDown: handleKeyDown,
@@ -421,23 +480,24 @@ export function useAutocomplete<
   const getListboxProps = () => ({
     id: `${id}-listbox`,
     ref: listboxRef,
-    role: 'listbox' as const,
-    'aria-multiselectable': multiple ? true : undefined,
+    role: "listbox" as const,
+    "aria-multiselectable": multiple ? true : undefined,
     tabIndex: -1,
   });
 
   const getOptionProps = ({ option, index }: { option: T; index: number }) => {
     const isSelected = multiple
-      ? Array.isArray(value) && value.some((v) => isOptionEqualToValue(v, option))
+      ? Array.isArray(value) &&
+        value.some((v) => isOptionEqualToValue(v, option))
       : value !== null && isOptionEqualToValue(value, option);
     const isDisabled = getOptionDisabled(option);
 
     return {
       id: `${id}-option-${index}`,
-      role: 'option' as const,
-      'aria-selected': isSelected,
-      'aria-disabled': isDisabled,
-      'data-option-index': index,
+      role: "option" as const,
+      "aria-selected": isSelected,
+      "aria-disabled": isDisabled,
+      "data-option-index": index,
       onClick: (e: React.MouseEvent) => {
         if (isDisabled) return;
         selectNewOption(e, option);
@@ -471,7 +531,6 @@ export function useAutocomplete<
     listboxRef,
   };
 }
-
 ```
 
 ---
@@ -480,7 +539,7 @@ export function useAutocomplete<
 
 This component incorporates high-performance windowing directly into the combobox popup, executing seamless scrolling across 20,000+ items at 60 FPS.
 
-```tsx
+```js
 // components/VirtualizedListbox.tsx
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 
@@ -593,7 +652,7 @@ export function VirtualizedListbox<T>({
 
 ### 4. Master Autocomplete Component (All Features & Customizations)
 
-```tsx
+```js
 // components/Autocomplete.tsx
 import React, { ReactNode } from 'react';
 import { useAutocomplete, UseAutocompleteProps } from '../hooks/useAutocomplete';
@@ -1052,7 +1111,7 @@ export function Autocomplete<
 
 ### 5. Advanced Examples & Real-World Domain Implementations
 
-```tsx
+```js
 // ShowcaseApp.tsx
 import React, { useState, useEffect } from 'react';
 import { Autocomplete } from './components/Autocomplete';
@@ -1282,18 +1341,18 @@ export const VirtualizedComboboxExample = () => {
 
 1. **WAI-ARIA 1.2 Combobox Conformance:**
 
-* **Roles:** Root wrapper declares `role="combobox"`, input is linked via `aria-controls` to `role="listbox"`, and items declare `role="option"` with `aria-selected` tracking active selection.
-* **Active Descendant:** The input tracks dynamic focus via `aria-activedescendant="[id]-option-[index]"`, preserving native keyboard typing focus while shifting visual highlights through the list.
+- **Roles:** Root wrapper declares `role="combobox"`, input is linked via `aria-controls` to `role="listbox"`, and items declare `role="option"` with `aria-selected` tracking active selection.
+- **Active Descendant:** The input tracks dynamic focus via `aria-activedescendant="[id]-option-[index]"`, preserving native keyboard typing focus while shifting visual highlights through the list.
 
 1. **iOS VoiceOver & Touch Optimization:**
 
-* iOS VoiceOver requires explicit pointer capture prevention on background elements. By keeping the input focused and rendering the virtual list without removing DOM input focus, VoiceOver reads dynamic value changes announced through `aria-activedescendant`.
-* Clear icons and popup chevrons have explicit `aria-label` tags and `tabindex="-1"` so screen reader focus is not trapped when users swipe between input fields.
+- iOS VoiceOver requires explicit pointer capture prevention on background elements. By keeping the input focused and rendering the virtual list without removing DOM input focus, VoiceOver reads dynamic value changes announced through `aria-activedescendant`.
+- Clear icons and popup chevrons have explicit `aria-label` tags and `tabindex="-1"` so screen reader focus is not trapped when users swipe between input fields.
 
 1. **Browser Autofill & Autocomplete Handling:**
 
-* Standard browser autofill overlays often collide with custom dropdown popups. Setting `autoComplete="off"`, `autoCorrect="off"`, and `spellCheck={false}` on the native `<input>` prevents dual-rendering conflicts.
+- Standard browser autofill overlays often collide with custom dropdown popups. Setting `autoComplete="off"`, `autoCorrect="off"`, and `spellCheck={false}` on the native `<input>` prevents dual-rendering conflicts.
 
 1. **FreeSolo / Creatable Mode:**
 
-* In `freeSolo` mode, pressing `Enter` with a non-matching custom string emits a `'createOption'` event reason, enabling tag creation and ad-hoc searches without breaking type integrity.
+- In `freeSolo` mode, pressing `Enter` with a non-matching custom string emits a `'createOption'` event reason, enabling tag creation and ad-hoc searches without breaking type integrity.

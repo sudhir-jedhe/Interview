@@ -8,10 +8,10 @@ Here are the major breaking changes you need to address during migration:
 
 The traditional root rendering methods from `react-dom` have been completely removed in favor of the Concurrent Root APIs introduced in React 18.
 
-* **Removed:** `ReactDOM.render` and `ReactDOM.hydrate`.
-* **Replacement:** Use `createRoot` and `hydrateRoot` from `react-dom/client`.
+- **Removed:** `ReactDOM.render` and `ReactDOM.hydrate`.
+- **Replacement:** Use `createRoot` and `hydrateRoot` from `react-dom/client`.
 
-```tsx
+```js
 // ❌ Removed in React 19
 import ReactDOM from 'react-dom';
 ReactDOM.render(<App />, document.getElementById('root'));
@@ -29,16 +29,15 @@ root.render(<App />);
 
 `ReactDOM.unmountComponentAtNode` has been removed.
 
-* **Replacement:** Call `.unmount()` on the root instance created by `createRoot`:
+- **Replacement:** Call `.unmount()` on the root instance created by `createRoot`:
 
-```tsx
+```js
 // ❌ Removed
 ReactDOM.unmountComponentAtNode(container);
 
 // ✅ React 19
 const root = createRoot(container);
 root.unmount();
-
 ```
 
 ---
@@ -47,9 +46,9 @@ root.unmount();
 
 Function components can now receive `ref` directly as a standard prop. `forwardRef` is deprecated and will be removed in a future major release.
 
-* **Change:** Access `ref` directly in component arguments without wrapping in `forwardRef`.
+- **Change:** Access `ref` directly in component arguments without wrapping in `forwardRef`.
 
-```tsx
+```js
 // ❌ Old Way
 const CustomInput = forwardRef((props, ref) => <input ref={ref} {...props} />);
 
@@ -66,7 +65,7 @@ function CustomInput({ ref, ...props }: { ref?: React.Ref<HTMLInputElement> }) {
 
 In React 19, ref callbacks can return a **cleanup function** (similar to `useEffect`). Because returning anything else triggers a type or runtime issue, **implicit arrow function returns in callback refs will throw errors**.
 
-```tsx
+```js
 // ❌ Broken in React 19 (Implicit return of the node instance)
 <div ref={(node) => (instanceRef.current = node)} />
 
@@ -91,9 +90,9 @@ In React 19, ref callbacks can return a **cleanup function** (similar to `useEff
 
 You no longer need to use `.Provider` on Context objects. You can render `<Context>` directly as a provider.
 
-* **Change:** `<MyContext.Provider value="{val}">` can be replaced with `<MyContext value="{val}">`.
+- **Change:** `<MyContext.Provider value="{val}">` can be replaced with `<MyContext value="{val}">`.
 
-```tsx
+```js
 // ❌ Old Way
 <ThemeContext.Provider value="dark">
   <App />
@@ -112,7 +111,7 @@ You no longer need to use `.Provider` on Context objects. You can render `<Conte
 
 The legacy Context APIs for class components (`childContextTypes` and `contextTypes`) have been completely removed.
 
-* **Replacement:** Migrate to `static contextType` in class components or convert components to functional components using `useContext` or the `use()` API.
+- **Replacement:** Migrate to `static contextType` in class components or convert components to functional components using `useContext` or the `use()` API.
 
 ---
 
@@ -120,24 +119,24 @@ The legacy Context APIs for class components (`childContextTypes` and `contextTy
 
 If you use TypeScript, `@types/react` 19 includes significant cleanup:
 
-* **`React.FC` / `React.FunctionComponent`:** No longer implicitly includes the `children` prop. You must explicitly declare `children` in your props interface.
+- **`React.FC` / `React.FunctionComponent`:** No longer implicitly includes the `children` prop. You must explicitly declare `children` in your props interface.
 
-```tsx
+```js
 interface Props {
   children?: React.ReactNode;
 }
 
 ```
 
-* **`useRef` Initial Values:** Calling `useRef()` without arguments no longer defaults to `undefined`. You must pass an explicit initial value like `useRef(null)` or `useRef<T>()`.
-* **Removal of `React.ElementRef`:** Replaced by `React.ComponentPropsWithRef` or native element type lookups.
+- **`useRef` Initial Values:** Calling `useRef()` without arguments no longer defaults to `undefined`. You must pass an explicit initial value like `useRef(null)` or `useRef<T>()`.
+- **Removal of `React.ElementRef`:** Replaced by `React.ComponentPropsWithRef` or native element type lookups.
 
 ---
 
 ### 8. Async Ref Errors & Error Boundary Changes
 
-* Errors thrown during render or during state updates in transitions will now be reported to the nearest Error Boundary or unhandled error listeners.
-* In React 19, if an error is caught by an Error Boundary, React no longer logs duplicate error messages to `console.error` during development for errors it recovered from.
+- Errors thrown during render or during state updates in transitions will now be reported to the nearest Error Boundary or unhandled error listeners.
+- In React 19, if an error is caught by an Error Boundary, React no longer logs duplicate error messages to `console.error` during development for errors it recovered from.
 
 ---
 

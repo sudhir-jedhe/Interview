@@ -1,19 +1,19 @@
 ```js
-const timeEl = document.querySelector('.time');
-const durationButtons = document.querySelectorAll('.duration-button');
-const breakElConf = document.querySelector('#breaklen');
-const sessElConf = document.querySelector('#sesslen');
-const minEl = document.querySelector('#minute');
-const secEl = document.querySelector('#second');
-const playButton = document.querySelector('#play');
-const resetButton = document.querySelector('#reset');
-const timerHeader = document.querySelector('.timer-header');
-const beep = document.querySelector('#beep');
-const playIcon = document.querySelector('#playicon');
+const timeEl = document.querySelector(".time");
+const durationButtons = document.querySelectorAll(".duration-button");
+const breakElConf = document.querySelector("#breaklen");
+const sessElConf = document.querySelector("#sesslen");
+const minEl = document.querySelector("#minute");
+const secEl = document.querySelector("#second");
+const playButton = document.querySelector("#play");
+const resetButton = document.querySelector("#reset");
+const timerHeader = document.querySelector(".timer-header");
+const beep = document.querySelector("#beep");
+const playIcon = document.querySelector("#playicon");
 
 class Timer {
   constructor() {
-    this.state = 'session'; // session | break;
+    this.state = "session"; // session | break;
     this.session = {
       time: 25,
       interval: [5, 60],
@@ -34,15 +34,15 @@ class Timer {
   start() {
     this.isRunning = true;
     this.startInterval = setInterval(() => this.run(), 1000);
-    playIcon.classList.remove('fa-play');
-    playIcon.classList.add('fa-pause');
+    playIcon.classList.remove("fa-play");
+    playIcon.classList.add("fa-pause");
   }
 
   pause() {
     clearInterval(this.startInterval);
     this.isRunning = false;
-    playIcon.classList.remove('fa-pause');
-    playIcon.classList.add('fa-play');
+    playIcon.classList.remove("fa-pause");
+    playIcon.classList.add("fa-play");
   }
 
   reset() {
@@ -50,7 +50,7 @@ class Timer {
     this.timeLeft = [25, 0];
     this.break.time = 5;
     this.session.time = 25;
-    this.state = 'session';
+    this.state = "session";
 
     this.render();
   }
@@ -62,14 +62,14 @@ class Timer {
         dataset: { target, direction },
       },
     } = e;
-    const increment = direction === 'up' ? 1 : -1;
+    const increment = direction === "up" ? 1 : -1;
     // prevent increment and decrement outside the range
     const { time, interval } = this[target];
     const newTime = time + increment;
     const [bottom, top] = interval;
     if (newTime > top || newTime < bottom) return;
 
-    this[target]['time'] = newTime;
+    this[target]["time"] = newTime;
     if (this.state == target) {
       this.timeLeft[0] = newTime;
     }
@@ -82,11 +82,11 @@ class Timer {
     if (sec === 0) {
       this.timeLeft[1] = 59;
       if (min === 0) {
-        if (this.state === 'session') {
-          this.state = 'break';
+        if (this.state === "session") {
+          this.state = "break";
           this.timeLeft[0] = this.break.time - 1;
         } else {
-          this.state = 'session';
+          this.state = "session";
           this.timeLeft[0] = this.session.time - 1;
         }
       } else {
@@ -100,7 +100,7 @@ class Timer {
 
   render() {
     const [t, ...r] = this.state;
-    timerHeader.innerText = `${t.toUpperCase()}${r.join('')}`;
+    timerHeader.innerText = `${t.toUpperCase()}${r.join("")}`;
 
     const [min, sec] = this.timeLeft;
     breakElConf.innerText = this.#prependZero(this.break.time);
@@ -108,9 +108,9 @@ class Timer {
     minEl.innerText = this.#prependZero(min);
     secEl.innerText = this.#prependZero(sec);
     if (min === 0) {
-      timeEl.classList.add('last-minute');
+      timeEl.classList.add("last-minute");
     } else {
-      timeEl.classList.remove('last-minute');
+      timeEl.classList.remove("last-minute");
     }
     if (min === 0 && sec === 59) beep.play();
   }
@@ -120,10 +120,10 @@ const timer = new Timer();
 timer.render();
 
 durationButtons.forEach((button) => {
-  button.addEventListener('click', (e) => timer.setTime(e));
+  button.addEventListener("click", (e) => timer.setTime(e));
 });
 
-playButton.addEventListener('click', () => {
+playButton.addEventListener("click", () => {
   if (timer.isRunning) {
     timer.pause();
   } else {
@@ -131,8 +131,7 @@ playButton.addEventListener('click', () => {
   }
 });
 
-resetButton.addEventListener('click', () => timer.reset());
-
+resetButton.addEventListener("click", () => timer.reset());
 ```
 
 Would you like me to **convert this Pomodoro Timer into a complete React application using functional components and hooks**, preserving the existing features?
@@ -182,7 +181,6 @@ We use:
 - `Date.now()` to avoid inaccurate countdowns caused by delayed intervals.
 
 ```javascript
-
 import { useState, useEffect, useRef } from "react";
 
 const INITIAL_SESSION = 25;
@@ -193,9 +191,7 @@ export function usePomodoroTimer() {
   const [breakTime, setBreakTime] = useState(INITIAL_BREAK);
 
   const [mode, setMode] = useState("session");
-  const [secondsLeft, setSecondsLeft] = useState(
-    INITIAL_SESSION * 60
-  );
+  const [secondsLeft, setSecondsLeft] = useState(INITIAL_SESSION * 60);
 
   const [isRunning, setIsRunning] = useState(false);
 
@@ -204,14 +200,14 @@ export function usePomodoroTimer() {
   const modeRef = useRef("session");
   const durationsRef = useRef({
     session: INITIAL_SESSION,
-    break: INITIAL_BREAK
+    break: INITIAL_BREAK,
   });
 
   useEffect(() => {
     modeRef.current = mode;
     durationsRef.current = {
       session,
-      break: breakTime
+      break: breakTime,
     };
   }, [mode, session, breakTime]);
 
@@ -221,17 +217,15 @@ export function usePomodoroTimer() {
     const tick = () => {
       const remaining = Math.max(
         0,
-        Math.ceil((deadlineRef.current - Date.now()) / 1000)
+        Math.ceil((deadlineRef.current - Date.now()) / 1000),
       );
 
       setSecondsLeft(remaining);
 
       if (remaining === 0) {
-        const nextMode =
-          modeRef.current === "session" ? "break" : "session";
+        const nextMode = modeRef.current === "session" ? "break" : "session";
 
-        const nextDuration =
-          durationsRef.current[nextMode] * 60;
+        const nextDuration = durationsRef.current[nextMode] * 60;
 
         modeRef.current = nextMode;
         setMode(nextMode);
@@ -291,10 +285,7 @@ export function usePomodoroTimer() {
     const min = isSession ? 5 : 2;
     const max = isSession ? 60 : 20;
 
-    const updated = Math.min(
-      max,
-      Math.max(min, current + direction)
-    );
+    const updated = Math.min(max, Math.max(min, current + direction));
 
     if (isSession) {
       setSession(updated);
@@ -324,56 +315,46 @@ export function usePomodoroTimer() {
     audioRef,
     startPause,
     reset,
-    adjustDuration
+    adjustDuration,
   };
 }
-
 ```
 
 ## **3. DurationControl.jsx**
 
 Reusable component for session and break duration.
 
-```jsx
-
+```js
 export default function DurationControl({
   title,
   value,
   type,
   onAdjust,
-  disabled
+  disabled,
 }) {
   return (
     <div className="duration-control">
       <h3>{title}</h3>
 
-      <button
-        disabled={disabled}
-        onClick={() => onAdjust(type, -1)}
-      >
+      <button disabled={disabled} onClick={() => onAdjust(type, -1)}>
         -
       </button>
 
       <span>{String(value).padStart(2, "0")}</span>
 
-      <button
-        disabled={disabled}
-        onClick={() => onAdjust(type, 1)}
-      >
+      <button disabled={disabled} onClick={() => onAdjust(type, 1)}>
         +
       </button>
     </div>
   );
 }
-
 ```
 
 ## **4. TimerDisplay.jsx**
 
 Displays the current session, countdown, and controls.
 
-```jsx
-
+```js
 export default function TimerDisplay({
   mode,
   minutes,
@@ -381,7 +362,7 @@ export default function TimerDisplay({
   isRunning,
   onStartPause,
   onReset,
-  audioRef
+  audioRef,
 }) {
   const formattedTime =
     `${String(minutes).padStart(2, "0")}:` +
@@ -389,31 +370,18 @@ export default function TimerDisplay({
 
   return (
     <div className="timer-display">
-      <h2>
-        {mode === "session" ? "Session" : "Break"}
-      </h2>
+      <h2>{mode === "session" ? "Session" : "Break"}</h2>
 
-      <h1 className={minutes === 0 ? "last-minute" : ""}>
-        {formattedTime}
-      </h1>
+      <h1 className={minutes === 0 ? "last-minute" : ""}>{formattedTime}</h1>
 
-      <button onClick={onStartPause}>
-        {isRunning ? "Pause" : "Start"}
-      </button>
+      <button onClick={onStartPause}>{isRunning ? "Pause" : "Start"}</button>
 
-      <button onClick={onReset}>
-        Reset
-      </button>
+      <button onClick={onReset}>Reset</button>
 
-      <audio
-        ref={audioRef}
-        src="/sounds/beep.mp3"
-        preload="auto"
-      />
+      <audio ref={audioRef} src="/sounds/beep.mp3" preload="auto" />
     </div>
   );
 }
-
 ```
 
 Place your own notification audio file at `public/sounds/beep.mp3`.
@@ -422,8 +390,7 @@ Place your own notification audio file at `public/sounds/beep.mp3`.
 
 Combines the reusable components and custom hook.
 
-```jsx
-
+```js
 import { usePomodoroTimer } from "../hooks/usePomodoroTimer";
 import DurationControl from "./DurationControl";
 import TimerDisplay from "./TimerDisplay";
@@ -465,7 +432,6 @@ export default function Timer() {
     </div>
   );
 }
-
 ```
 
 ## **6. App.jsx**
@@ -482,7 +448,6 @@ export default function App() {
 ## **7. App.css**
 
 ```css
-
 * {
   box-sizing: border-box;
 }
@@ -542,7 +507,6 @@ button:disabled {
 .last-minute {
   color: #ff7777;
 }
-
 ```
 
 ## **8. How the React hooks work**
@@ -602,7 +566,7 @@ useEffect(() => {
   if (!isRunning) return;
 
   const intervalId = setInterval(() => {
-    setSecondsLeft(prev => Math.max(0, prev - 1));
+    setSecondsLeft((prev) => Math.max(0, prev - 1));
   }, 1000);
 
   return () => {
@@ -634,7 +598,7 @@ const startTimer = () => {
   if (intervalRef.current !== null) return;
 
   intervalRef.current = setInterval(() => {
-    setSecondsLeft(prev => Math.max(0, prev - 1));
+    setSecondsLeft((prev) => Math.max(0, prev - 1));
   }, 1000);
 };
 
@@ -705,8 +669,8 @@ function saveTimer(deadline, mode, isRunning) {
     JSON.stringify({
       deadline,
       mode,
-      isRunning
-    })
+      isRunning,
+    }),
   );
 }
 ```
@@ -726,8 +690,8 @@ function restoreTimer() {
       ...timer,
       remainingSeconds: Math.max(
         0,
-        Math.ceil((timer.deadline - Date.now()) / 1000)
-      )
+        Math.ceil((timer.deadline - Date.now()) / 1000),
+      ),
     };
   }
 
@@ -784,8 +748,8 @@ channel.postMessage({
   payload: {
     mode: "session",
     deadline: Date.now() + 15 * 60 * 1000,
-    version: 10
-  }
+    version: 10,
+  },
 });
 ```
 
@@ -806,13 +770,10 @@ channel.onmessage = (event) => {
 Use the Web Locks API:
 
 ```javascript
-navigator.locks.request(
-  "pomodoro-leader",
-  async () => {
-    // This tab owns the timer while holding the lock.
-    await runTimerUntilStopped();
-  }
-);
+navigator.locks.request("pomodoro-leader", async () => {
+  // This tab owns the timer while holding the lock.
+  await runTimerUntilStopped();
+});
 ```
 
 The lock is released when the callback finishes or the tab is terminated.
@@ -900,7 +861,7 @@ It can repeatedly use stale state.
 **Solution 1: Functional state update**
 
 ```javascript
-setSecondsLeft(prev => prev - 1);
+setSecondsLeft((prev) => prev - 1);
 ```
 
 React supplies the latest state value.
@@ -932,9 +893,7 @@ const start = () => {
 const pause = () => {
   const remaining = Math.max(
     0,
-    Math.ceil(
-      (deadlineRef.current - Date.now()) / 1000
-    )
+    Math.ceil((deadlineRef.current - Date.now()) / 1000),
   );
 
   setSecondsLeft(remaining);
@@ -1053,7 +1012,7 @@ async function acquireLeadership() {
     { mode: "exclusive" },
     async () => {
       await becomeLeader();
-    }
+    },
   );
 }
 ```
@@ -1118,7 +1077,7 @@ const channel = new BroadcastChannel("pomodoro-sync");
 function publishState(state) {
   channel.postMessage({
     type: "TIMER_STATE",
-    payload: state
+    payload: state,
   });
 }
 
@@ -1134,10 +1093,7 @@ channel.onmessage = (event) => {
 Only the leader changes the timer state. Followers calculate the countdown using the shared deadline.
 
 ```javascript
-const remainingSeconds = Math.max(
-  0,
-  Math.ceil((deadline - Date.now()) / 1000)
-);
+const remainingSeconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
 ```
 
 ## **5. Crash recovery**
@@ -1149,7 +1105,7 @@ setInterval(() => {
   channel.postMessage({
     type: "HEARTBEAT",
     leaderId,
-    epoch
+    epoch,
   });
 }, 2000);
 ```
@@ -1271,8 +1227,7 @@ Example record:
 Each transition receives a deterministic event ID.
 
 ```javascript
-const transitionId =
-  `session-end-${timer.version}`;
+const transitionId = `session-end-${timer.version}`;
 ```
 
 For version 25:
@@ -1291,50 +1246,46 @@ Conceptually:
 
 ```javascript
 async function transitionToBreak(expectedState) {
-  return db.transaction(
-    "readwrite",
-    async (store) => {
-      const current = await store.get("pomodoro");
+  return db.transaction("readwrite", async (store) => {
+    const current = await store.get("pomodoro");
 
-      if (
-        current.version !== expectedState.version ||
-        current.mode !== "session" ||
-        current.isRunning !== true
-      ) {
-        return {
-          success: false,
-          reason: "STATE_CHANGED"
-        };
-      }
-
-      if (Date.now() < current.deadline) {
-        return {
-          success: false,
-          reason: "NOT_EXPIRED"
-        };
-      }
-
-      const transitionId =
-        `session-end-${current.version}`;
-
-      const nextState = {
-        ...current,
-        mode: "break",
-        deadline: Date.now() + 5 * 60 * 1000,
-        isRunning: true,
-        version: current.version + 1,
-        lastTransitionId: transitionId
-      };
-
-      await store.put(nextState);
-
+    if (
+      current.version !== expectedState.version ||
+      current.mode !== "session" ||
+      current.isRunning !== true
+    ) {
       return {
-        success: true,
-        state: nextState,
-        transitionId
+        success: false,
+        reason: "STATE_CHANGED",
       };
     }
-  );
+
+    if (Date.now() < current.deadline) {
+      return {
+        success: false,
+        reason: "NOT_EXPIRED",
+      };
+    }
+
+    const transitionId = `session-end-${current.version}`;
+
+    const nextState = {
+      ...current,
+      mode: "break",
+      deadline: Date.now() + 5 * 60 * 1000,
+      isRunning: true,
+      version: current.version + 1,
+      lastTransitionId: transitionId,
+    };
+
+    await store.put(nextState);
+
+    return {
+      success: true,
+      state: nextState,
+      transitionId,
+    };
+  });
 }
 ```
 
@@ -1430,8 +1381,7 @@ Maintain a unique event ID in an event store.
 
 ```javascript
 async function processCompletion(event) {
-  const alreadyProcessed =
-    await eventStore.get(event.eventId);
+  const alreadyProcessed = await eventStore.get(event.eventId);
 
   if (alreadyProcessed) {
     return;
@@ -1439,7 +1389,7 @@ async function processCompletion(event) {
 
   await eventStore.add({
     eventId: event.eventId,
-    processedAt: Date.now()
+    processedAt: Date.now(),
   });
 
   // Trigger application-level completion handling.
@@ -1510,13 +1460,10 @@ async function recoverTimerAsLeader() {
   let state = await loadTimerState();
 
   // 4. Recover expired transitions.
-  if (
-    state.isRunning &&
-    Date.now() >= state.deadline
-  ) {
+  if (state.isRunning && Date.now() >= state.deadline) {
     const result = await performAtomicTransition({
       expectedVersion: state.version,
-      expectedEpoch: leadership.epoch
+      expectedEpoch: leadership.epoch,
     });
 
     if (result.success) {
@@ -1721,17 +1668,13 @@ The leader records its local monotonic start time:
 ```javascript
 const timerRef = {
   start: performance.now(),
-  duration: 25 * 60 * 1000
+  duration: 25 * 60 * 1000,
 };
 
 function getRemainingTime() {
-  const elapsed =
-    performance.now() - timerRef.start;
+  const elapsed = performance.now() - timerRef.start;
 
-  return Math.max(
-    0,
-    timerRef.duration - elapsed
-  );
+  return Math.max(0, timerRef.duration - elapsed);
 }
 ```
 
@@ -1753,8 +1696,8 @@ channel.postMessage({
     observedWallTime: Date.now(),
     wallDeadline: Date.now() + 900000,
     epoch: 12,
-    version: 26
-  }
+    version: 26,
+  },
 });
 ```
 
@@ -1766,7 +1709,7 @@ function applyTimerSync(payload) {
 
   followerTimerRef.current = {
     remainingMs: payload.remainingMs,
-    receivedAt
+    receivedAt,
   };
 }
 ```
@@ -1779,10 +1722,7 @@ function getFollowerRemainingTime() {
 
   const elapsed = performance.now() - timer.receivedAt;
 
-  return Math.max(
-    0,
-    timer.remainingMs - elapsed
-  );
+  return Math.max(0, timer.remainingMs - elapsed);
 }
 ```
 
@@ -1834,12 +1774,9 @@ let previousMono = performance.now();
 function detectClockChange() {
   const wallElapsed = Date.now() - previousWall;
 
-  const monoElapsed =
-    performance.now() - previousMono;
+  const monoElapsed = performance.now() - previousMono;
 
-  const difference = Math.abs(
-    wallElapsed - monoElapsed
-  );
+  const difference = Math.abs(wallElapsed - monoElapsed);
 
   if (difference > 5000) {
     console.warn("Possible system clock adjustment");
@@ -1865,6 +1802,7 @@ Recommended for Pomodoro
 - Switch sessions or breaks if their deadlines have passed.
 
   **Policy B: Active-time timer**
+
 - Timer pauses while the device sleeps.
 - Remaining time is preserved.
 - User explicitly resumes it.
@@ -1992,8 +1930,8 @@ channel.postMessage({
     isRunning: true,
     deadline: 1790000600000,
     epoch: 12,
-    version: 45
-  }
+    version: 45,
+  },
 });
 ```
 
@@ -2025,8 +1963,7 @@ function shouldAcceptSnapshot(current, incoming) {
     return false;
   }
 
-  if (incoming.epoch === current.epoch &&
-      incoming.version <= current.version) {
+  if (incoming.epoch === current.epoch && incoming.version <= current.version) {
     return false;
   }
 
@@ -2147,7 +2084,7 @@ BroadcastChannel is an optimization for fast notification, not the source of tru
 
 React components should render from synchronized timer state, rather than independently maintaining their own countdown truth.
 
-```jsx
+```js
 function TimerDisplay({ timer }) {
   const [remainingMs, setRemainingMs] = useState(0);
 
@@ -2158,9 +2095,7 @@ function TimerDisplay({ timer }) {
     }
 
     const update = () => {
-      setRemainingMs(
-        Math.max(0, timer.deadline - Date.now())
-      );
+      setRemainingMs(Math.max(0, timer.deadline - Date.now()));
     };
 
     update();
@@ -2170,11 +2105,7 @@ function TimerDisplay({ timer }) {
     return () => clearInterval(interval);
   }, [timer]);
 
-  return (
-    <div>
-      {formatTime(remainingMs)}
-    </div>
-  );
+  return <div>{formatTime(remainingMs)}</div>;
 }
 ```
 
@@ -2313,7 +2244,7 @@ const storageStatus = {
   lastKnownVersion: 45,
   lastKnownEpoch: 12,
   lastCommittedState: null,
-  lastStorageError: null
+  lastStorageError: null,
 };
 ```
 
@@ -2364,12 +2295,12 @@ async function transitionToBreak(expectedVersion) {
     const result = await commitTransition({
       expectedVersion,
       expectedMode: "session",
-      nextMode: "break"
+      nextMode: "break",
     });
 
     channel.postMessage({
       type: "TIMER_STATE",
-      payload: result
+      payload: result,
     });
 
     return result;
@@ -2378,7 +2309,7 @@ async function transitionToBreak(expectedVersion) {
 
     return {
       committed: false,
-      reason: "STORAGE_UNAVAILABLE"
+      reason: "STORAGE_UNAVAILABLE",
     };
   }
 }
@@ -2399,6 +2330,7 @@ Storage unavailable
 - Reports degraded status.
 
   **Tab B — Follower**
+
 - Rejects stale or uncommitted snapshots.
 - Continues local countdown from the last trusted state.
 - Shows synchronization warning.
@@ -2406,6 +2338,7 @@ Storage unavailable
   **Tab C — Reloaded**
 
   No trusted snapshot
+
 - Cannot reconstruct authoritative state.
 - Shows recovery or unavailable state.
 - Does not invent a new session or break.
@@ -2459,7 +2392,7 @@ async function recoverTimer() {
 
   channel.postMessage({
     type: "TIMER_STATE",
-    payload: result
+    payload: result,
   });
 
   return result;
@@ -2481,8 +2414,7 @@ Both attempts must not create two logical transitions.
 I would use a deterministic transition ID:
 
 ```javascript
-const transitionId =
-  `${timerId}:${sessionId}:session-to-break`;
+const transitionId = `${timerId}:${sessionId}:session-to-break`;
 ```
 
 The transaction checks whether this transition has already been committed.
@@ -2490,11 +2422,7 @@ The transaction checks whether this transition has already been committed.
 Illustrative pseudocode:
 
 ```javascript
-async function commitTransition({
-  transitionId,
-  expectedVersion,
-  nextMode
-}) {
+async function commitTransition({ transitionId, expectedVersion, nextMode }) {
   return runIndexedDBTransaction(async (tx) => {
     const state = await tx.getTimerState();
 
@@ -2502,8 +2430,7 @@ async function commitTransition({
       throw new Error("VERSION_CONFLICT");
     }
 
-    const existing =
-      await tx.getTransition(transitionId);
+    const existing = await tx.getTransition(transitionId);
 
     if (existing) {
       return state;
@@ -2512,14 +2439,14 @@ async function commitTransition({
     const nextState = {
       ...state,
       mode: nextMode,
-      version: state.version + 1
+      version: state.version + 1,
     };
 
     await tx.putTimerState(nextState);
 
     await tx.putTransition({
       transitionId,
-      committedVersion: nextState.version
+      committedVersion: nextState.version,
     });
 
     return nextState;
@@ -2547,6 +2474,7 @@ Safest
 - Resume after durable recovery.
 
   **Option B: Best-effort offline operation**
+
 - Continue a local countdown.
 - Record a provisional transition in memory.
 - Do not broadcast it as committed.
@@ -2699,7 +2627,7 @@ async function updateTimer(expectedVersion, nextState) {
 
     const committedState = {
       ...nextState,
-      version: current.version + 1
+      version: current.version + 1,
     };
 
     await tx.putTimerState(committedState);
@@ -2817,14 +2745,14 @@ const messageA = {
   epoch: 12,
   version: 51,
   deadline: 1790000700000,
-  commitId: "commit-A"
+  commitId: "commit-A",
 };
 
 const messageB = {
   epoch: 13,
   version: 51,
   deadline: 1790000600000,
-  commitId: "commit-B"
+  commitId: "commit-B",
 };
 ```
 
@@ -2852,10 +2780,7 @@ async function handleTimerMessage(message) {
 
   if (message.epoch < local.epoch) return;
 
-  if (
-    message.epoch === local.epoch &&
-    message.version < local.version
-  ) {
+  if (message.epoch === local.epoch && message.version < local.version) {
     return;
   }
 
@@ -3021,7 +2946,7 @@ No timer state found
 Is this a new installation?
         |
     Yes | No / Unknown
-        | 
+        |
  Create  | Recovery required
  new     |
  timer   |
@@ -3074,7 +2999,7 @@ It can respond to Tab C's recovery request:
 channel.postMessage({
   type: "RECOVERY_REQUEST",
   requesterId: "tab-C",
-  knownGeneration: null
+  knownGeneration: null,
 });
 ```
 
@@ -3089,8 +3014,8 @@ channel.postMessage({
     mode: "session",
     deadline: 1790000600000,
     epoch: 13,
-    version: 51
-  }
+    version: 51,
+  },
 });
 ```
 
@@ -3245,9 +3170,7 @@ After recovery establishes generation G2:
 
 ```javascript
 function validateMessage(message, currentState) {
-  if (
-    message.generationId !== currentState.generationId
-  ) {
+  if (message.generationId !== currentState.generationId) {
     return false;
   }
 
@@ -3478,20 +3401,20 @@ async function pauseTimer(timerId, expectedVersion) {
     {
       timerId,
       version: expectedVersion,
-      isRunning: true
+      isRunning: true,
     },
     {
       $set: {
         isRunning: false,
-        remainingMs: 15 * 60 * 1000
+        remainingMs: 15 * 60 * 1000,
       },
       $inc: {
-        version: 1
-      }
+        version: 1,
+      },
     },
     {
-      new: true
-    }
+      new: true,
+    },
   );
 
   if (!result) {
@@ -3709,10 +3632,7 @@ If Mobile B pauses a running timer, the backend should calculate the remaining t
 Conceptually:
 
 ```javascript
-const remainingMs = Math.max(
-  0,
-  timer.deadline.getTime() - serverNow.getTime()
-);
+const remainingMs = Math.max(0, timer.deadline.getTime() - serverNow.getTime());
 ```
 
 Then it commits:

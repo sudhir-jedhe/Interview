@@ -14,15 +14,15 @@ In Node.js, you can implement pagination by accepting query parameters (`page` a
 
 ```javascript
 // Example using Express and MongoDB
-const express = require('express');
-const mongoose = require('mongoose');
+const express = require("express");
+const mongoose = require("mongoose");
 const app = express();
 const port = 3000;
 
 // Example schema
-const Item = mongoose.model('Item', { name: String });
+const Item = mongoose.model("Item", { name: String });
 
-app.get('/items', async (req, res) => {
+app.get("/items", async (req, res) => {
   const { page = 1, limit = 10 } = req.query;
   const items = await Item.find()
     .skip((page - 1) * limit)
@@ -37,8 +37,8 @@ app.listen(port, () => console.log(`Server running on port ${port}`));
 
 On the client side, you can fetch data with pagination parameters.
 
-```jsx
-import { useState, useEffect } from 'react';
+```js
+import { useState, useEffect } from "react";
 
 const PaginatedList = () => {
   const [items, setItems] = useState([]);
@@ -60,16 +60,17 @@ const PaginatedList = () => {
   return (
     <div>
       <ul>
-        {items.map(item => (
+        {items.map((item) => (
           <li key={item._id}>{item.name}</li>
         ))}
       </ul>
-      <button onClick={() => setPage(prevPage => prevPage - 1)} disabled={page <= 1}>
+      <button
+        onClick={() => setPage((prevPage) => prevPage - 1)}
+        disabled={page <= 1}
+      >
         Previous
       </button>
-      <button onClick={() => setPage(prevPage => prevPage + 1)}>
-        Next
-      </button>
+      <button onClick={() => setPage((prevPage) => prevPage + 1)}>Next</button>
       {loading && <p>Loading...</p>}
     </div>
   );
@@ -88,13 +89,13 @@ Using async/await for non-blocking operations.
 
 ```javascript
 // Fetch data asynchronously from an external API
-app.get('/data', async (req, res) => {
+app.get("/data", async (req, res) => {
   try {
-    const response = await fetch('https://api.example.com/data');
+    const response = await fetch("https://api.example.com/data");
     const data = await response.json();
     res.json(data);
   } catch (err) {
-    res.status(500).json({ error: 'Failed to fetch data' });
+    res.status(500).json({ error: "Failed to fetch data" });
   }
 });
 ```
@@ -106,11 +107,11 @@ React uses asynchronous functions to handle API calls efficiently.
 ```javascript
 const fetchData = async () => {
   try {
-    const response = await fetch('/data');
+    const response = await fetch("/data");
     const data = await response.json();
     console.log(data);
   } catch (error) {
-    console.error('Error fetching data', error);
+    console.error("Error fetching data", error);
   }
 };
 
@@ -130,21 +131,21 @@ Caching helps to avoid unnecessary requests to external resources by storing res
 You can use **Redis** for caching API responses.
 
 ```javascript
-const redis = require('redis');
+const redis = require("redis");
 const client = redis.createClient();
 
-app.get('/data', async (req, res) => {
-  const cacheKey = 'dataKey';
-  
+app.get("/data", async (req, res) => {
+  const cacheKey = "dataKey";
+
   client.get(cacheKey, async (err, cachedData) => {
     if (cachedData) {
-      return res.json(JSON.parse(cachedData));  // Return cached response
+      return res.json(JSON.parse(cachedData)); // Return cached response
     }
 
-    const response = await fetch('https://api.example.com/data');
+    const response = await fetch("https://api.example.com/data");
     const data = await response.json();
 
-    client.setex(cacheKey, 3600, JSON.stringify(data));  // Cache data for 1 hour
+    client.setex(cacheKey, 3600, JSON.stringify(data)); // Cache data for 1 hour
     res.json(data);
   });
 });
@@ -156,16 +157,16 @@ On the client side, you can cache responses using **localStorage** or **sessionS
 
 ```javascript
 const fetchData = async () => {
-  const cachedData = localStorage.getItem('dataKey');
-  
+  const cachedData = localStorage.getItem("dataKey");
+
   if (cachedData) {
-    setData(JSON.parse(cachedData));  // Use cached data
+    setData(JSON.parse(cachedData)); // Use cached data
     return;
   }
 
-  const response = await fetch('/data');
+  const response = await fetch("/data");
   const data = await response.json();
-  localStorage.setItem('dataKey', JSON.stringify(data));  // Cache data
+  localStorage.setItem("dataKey", JSON.stringify(data)); // Cache data
   setData(data);
 };
 ```
@@ -181,12 +182,12 @@ Connection pooling allows reusing database connections instead of establishing n
 Use **Mongoose** for MongoDB connection pooling.
 
 ```javascript
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-mongoose.connect('mongodb://localhost/mydb', {
+mongoose.connect("mongodb://localhost/mydb", {
   useNewUrlParser: true,
   useUnifiedTopology: true,
-  poolSize: 10,  // Set pool size to 10
+  poolSize: 10, // Set pool size to 10
 });
 ```
 
@@ -237,8 +238,8 @@ To optimize database queries:
 
 ```javascript
 // Using indexing to optimize query performance
-app.get('/items', async (req, res) => {
-  const items = await Item.find({}).select('name price');  // Only select necessary fields
+app.get("/items", async (req, res) => {
+  const items = await Item.find({}).select("name price"); // Only select necessary fields
   res.json(items);
 });
 ```
@@ -254,7 +255,7 @@ Minifying and compressing responses helps reduce payload size, leading to faster
 Use **compression middleware** to gzip responses.
 
 ```javascript
-const compression = require('compression');
+const compression = require("compression");
 app.use(compression());
 ```
 
@@ -269,18 +270,21 @@ HTTP/2 improves performance by allowing multiplexing (sending multiple requests 
 Node.js supports HTTP/2, so you can enable it as follows:
 
 ```javascript
-const http2 = require('http2');
-const fs = require('fs');
+const http2 = require("http2");
+const fs = require("fs");
 const app = express();
 
 // Load SSL certificates for HTTP/2
-const server = http2.createSecureServer({
-  cert: fs.readFileSync('cert.pem'),
-  key: fs.readFileSync('key.pem'),
-}, app);
+const server = http2.createSecureServer(
+  {
+    cert: fs.readFileSync("cert.pem"),
+    key: fs.readFileSync("key.pem"),
+  },
+  app,
+);
 
 server.listen(3000, () => {
-  console.log('Server running on HTTP/2');
+  console.log("Server running on HTTP/2");
 });
 ```
 
@@ -296,13 +300,13 @@ You can use **Prometheus**, **New Relic**, or **Datadog** for monitoring.
 
 ```javascript
 // Example: Using Prometheus with Node.js
-const promClient = require('prom-client');
+const promClient = require("prom-client");
 const collectDefaultMetrics = promClient.collectDefaultMetrics;
 
 collectDefaultMetrics();
 
-app.get('/metrics', (req, res) => {
-  res.set('Content-Type', promClient.register.contentType);
+app.get("/metrics", (req, res) => {
+  res.set("Content-Type", promClient.register.contentType);
   res.end(promClient.register.metrics());
 });
 ```
@@ -311,26 +315,24 @@ app.get('/metrics', (req, res) => {
 
 On the React client, use tools like **Google Analytics** or **Sentry** for error tracking and user interaction monitoring.
 
-```jsx
-import { useEffect } from 'react';
-import * as Sentry from '@sentry/react';
+```js
+import { useEffect } from "react";
+import * as Sentry from "@sentry/react";
 
 const App = () => {
   useEffect(() => {
-    Sentry.init({ dsn: 'your_dsn_here' });
+    Sentry.init({ dsn: "your_dsn_here" });
   }, []);
 
   const handleClick = () => {
     try {
-      throw new Error('Button Click Error');
+      throw new Error("Button Click Error");
     } catch (error) {
       Sentry.captureException(error);
     }
   };
 
-  return (
-    <button onClick={handleClick}>Click me</button>
-  );
+  return <button onClick={handleClick}>Click me</button>;
 };
 ```
 

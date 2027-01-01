@@ -22,12 +22,10 @@ These methods are invoked in this order when the component is first created and 
 
 - **constructor(props)**:
   - The first method called when a class component is created. It is used to initialize state and bind event handlers.
-  
 - **static getDerivedStateFromProps(props, state)**:
   - Called before every render, including the initial render. It is used to update state based on changes to props.
   - This method can be used to **synchronize state with props**.
   - **Returns**: A state object or `null` to update state, or nothing.
-  
 - **render()**:
   - This is the required method. It returns the JSX that defines the UI of the component.
   - Called after `getDerivedStateFromProps` and before the actual rendering of the component to the DOM.
@@ -61,7 +59,7 @@ These methods are invoked when the component’s state or props change, causing 
 - **componentDidUpdate(prevProps, prevState, snapshot)**:
   - Called after the component’s updates have been rendered to the DOM.
   - Useful for **performing side effects** based on prop or state changes, such as fetching new data when props change.
-  
+
 ---
 
 #### **3. Unmounting Phase (When the component is being removed)**
@@ -76,45 +74,45 @@ This phase occurs when a component is removed from the DOM, usually during unmou
 
 ### **Class Component Lifecycle Example:**
 
-```jsx
-import React, { Component } from 'react';
+```js
+import React, { Component } from "react";
 
 class MyComponent extends Component {
   constructor(props) {
     super(props);
     this.state = { count: 0 };
-    console.log('constructor');
+    console.log("constructor");
   }
 
   static getDerivedStateFromProps(nextProps, nextState) {
-    console.log('getDerivedStateFromProps');
+    console.log("getDerivedStateFromProps");
     return null; // No state update
   }
 
   shouldComponentUpdate(nextProps, nextState) {
-    console.log('shouldComponentUpdate');
+    console.log("shouldComponentUpdate");
     return true; // Always re-render
   }
 
   getSnapshotBeforeUpdate(prevProps, prevState) {
-    console.log('getSnapshotBeforeUpdate');
+    console.log("getSnapshotBeforeUpdate");
     return null;
   }
 
   componentDidMount() {
-    console.log('componentDidMount');
+    console.log("componentDidMount");
   }
 
   componentDidUpdate(prevProps, prevState, snapshot) {
-    console.log('componentDidUpdate');
+    console.log("componentDidUpdate");
   }
 
   componentWillUnmount() {
-    console.log('componentWillUnmount');
+    console.log("componentWillUnmount");
   }
 
   render() {
-    console.log('render');
+    console.log("render");
     return (
       <div>
         <h1>{this.state.count}</h1>
@@ -143,7 +141,6 @@ In **function components**, we primarily use **`useEffect`** to handle side effe
 
 - **useState(initialState)**:
   - Initializes state in the component.
-  
 - **useEffect(() => { ... }, [])**:
   - This hook replaces `componentDidMount` in class components.
   - It runs after the component mounts and can be used for **side effects** like fetching data or subscribing to a service.
@@ -159,7 +156,7 @@ In **function components**, we primarily use **`useEffect`** to handle side effe
 
 - **useState()**:
   - The `useState` hook allows you to manage and update state during re-renders.
-  
+
 ---
 
 #### **3. Unmounting Phase (When the component is removed)**
@@ -172,25 +169,25 @@ In **function components**, we primarily use **`useEffect`** to handle side effe
 
 ### **Function Component Lifecycle Example:**
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 const MyComponent = () => {
   const [count, setCount] = useState(0);
 
   // Simulating componentDidMount
   useEffect(() => {
-    console.log('Component mounted');
-    
+    console.log("Component mounted");
+
     // Cleanup equivalent to componentWillUnmount
     return () => {
-      console.log('Component unmounted');
+      console.log("Component unmounted");
     };
   }, []); // Empty array means run only once (on mount and unmount)
 
   // Simulating componentDidUpdate
   useEffect(() => {
-    console.log('Component updated');
+    console.log("Component updated");
   }, [count]); // Only runs when 'count' changes
 
   return (
@@ -208,11 +205,11 @@ export default MyComponent;
 
 ### **Summary of Key Differences:**
 
-| **Lifecycle Phase**        | **Class Component**                                    | **Function Component**                                      |
-|----------------------------|--------------------------------------------------------|-------------------------------------------------------------|
-| **Mounting**                | `constructor`, `getDerivedStateFromProps`, `render`, `componentDidMount` | `useState`, `useEffect` (with empty dependencies)            |
-| **Updating**                | `getDerivedStateFromProps`, `shouldComponentUpdate`, `render`, `getSnapshotBeforeUpdate`, `componentDidUpdate` | `useState`, `useEffect` (with state/props dependencies)      |
-| **Unmounting**              | `componentWillUnmount`                                 | `useEffect` (cleanup function in return statement)           |
+| **Lifecycle Phase** | **Class Component**                                                                                            | **Function Component**                                  |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| **Mounting**        | `constructor`, `getDerivedStateFromProps`, `render`, `componentDidMount`                                       | `useState`, `useEffect` (with empty dependencies)       |
+| **Updating**        | `getDerivedStateFromProps`, `shouldComponentUpdate`, `render`, `getSnapshotBeforeUpdate`, `componentDidUpdate` | `useState`, `useEffect` (with state/props dependencies) |
+| **Unmounting**      | `componentWillUnmount`                                                                                         | `useEffect` (cleanup function in return statement)      |
 
 - **Class Components**: Have more explicit lifecycle methods like `componentDidMount`, `componentDidUpdate`, and `componentWillUnmount`.
 - **Function Components**: Use **Hooks** like `useEffect` to manage side effects and simulate lifecycle behavior.

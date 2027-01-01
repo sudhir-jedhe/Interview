@@ -1960,7 +1960,7 @@ This component uses:
 2. `useDebounce` to wait 500ms after the user stops typing before making a network call.
 3. `useFetch` to query GitHub's user API using the debounced search string.
 
-```tsx
+```js
 import React, { useState, useEffect } from "react";
 import { useLocalStorage, useDebounce, useFetch } from "./hooks";
 

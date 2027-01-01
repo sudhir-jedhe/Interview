@@ -11,7 +11,7 @@ The implementation needs to:
 ### 1. The Multi-Key Hook (`hooks/useKeySequence.ts`)
 
 ```typescript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 export interface KeySequenceBinding {
   /**
@@ -32,7 +32,7 @@ interface UseKeySequenceOptions {
 
 export function useKeySequence(
   bindings: KeySequenceBinding[],
-  options: UseKeySequenceOptions = {}
+  options: UseKeySequenceOptions = {},
 ) {
   const { timeout = 800, enabled = true } = options;
 
@@ -51,8 +51,10 @@ export function useKeySequence(
     const isEditableElement = (element: Element | null): boolean => {
       if (!element) return false;
       const tagName = element.tagName.toLowerCase();
-      const isInput = tagName === 'input' || tagName === 'textarea' || tagName === 'select';
-      const isContentEditable = element.getAttribute('contenteditable') === 'true';
+      const isInput =
+        tagName === "input" || tagName === "textarea" || tagName === "select";
+      const isContentEditable =
+        element.getAttribute("contenteditable") === "true";
       return isInput || isContentEditable;
     };
 
@@ -113,15 +115,14 @@ export function useKeySequence(
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown);
       if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, [timeout, enabled]);
 }
-
 ```
 
 ---
@@ -130,7 +131,7 @@ export function useKeySequence(
 
 Attach global sequence navigation chords across the entire dashboard:
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useKeySequence } from './hooks/useKeySequence';
@@ -215,6 +216,6 @@ export function NavigationShortcutManager({ children }: { children: React.ReactN
 
 ### Architectural Highlights
 
-* **Prefix Pruning:** If a user presses `g` followed by an invalid key (e.g. `g` $\rightarrow$ `x`), the hook detects that no registered sequence begins with `['g', 'x']` and immediately discards the buffer without waiting for the timeout.
-* **Form Safety:** Checks `isEditableElement(document.activeElement)` so typing letters like `"great design"` into a search bar or form will not inadvertently trigger page navigation.
-* **Ref-Stabilized Callbacks:** Keeps callbacks inside `bindingsRef` so you can use closure values and navigation methods without constantly rebinding the `window.addEventListener` listener on every render.
+- **Prefix Pruning:** If a user presses `g` followed by an invalid key (e.g. `g` $\rightarrow$ `x`), the hook detects that no registered sequence begins with `['g', 'x']` and immediately discards the buffer without waiting for the timeout.
+- **Form Safety:** Checks `isEditableElement(document.activeElement)` so typing letters like `"great design"` into a search bar or form will not inadvertently trigger page navigation.
+- **Ref-Stabilized Callbacks:** Keeps callbacks inside `bindingsRef` so you can use closure values and navigation methods without constantly rebinding the `window.addEventListener` listener on every render.

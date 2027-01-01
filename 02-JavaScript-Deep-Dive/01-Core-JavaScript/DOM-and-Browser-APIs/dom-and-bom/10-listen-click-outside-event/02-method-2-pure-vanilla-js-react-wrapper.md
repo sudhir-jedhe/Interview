@@ -4,7 +4,7 @@
 
 If you prefer a self-contained wrapper component without creating custom hooks:
 
-```tsx
+```js
 import React, { useRef, useEffect } from "react";
 
 interface ClickOutsideProps {
@@ -49,7 +49,7 @@ export const ClickOutside: React.FC<ClickOutsideProps> = ({
 
 #### Usage
 
-```tsx
+```js
 <ClickOutside onClickOutside={() => setIsOpen(false)}>
   <div className="modal">
     <h2>Modal Title</h2>

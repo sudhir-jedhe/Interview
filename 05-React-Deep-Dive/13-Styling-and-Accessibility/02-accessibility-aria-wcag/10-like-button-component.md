@@ -4,7 +4,7 @@ An interactive, accessible React Like Button component with toggle animation, li
 
 ### Implementation
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 interface LikeButtonProps {
@@ -115,7 +115,7 @@ export const LikeButton: React.FC<LikeButtonProps> = ({
 
 ### Usage Example
 
-```tsx
+```js
 export const App = () => {
   const handleApiSync = async (isLiked: boolean, count: number) => {
     // Simulate backend network latency
@@ -136,6 +136,6 @@ export const App = () => {
 
 ### Key Features
 
-* **`aria-pressed={liked}`**: Informs screen readers of the binary toggle state.
-* **Optimistic Updates**: Changes the UI instantly and rolls back if an asynchronous API call fails.
-* **SVG Scaling**: Dynamic SVG heart fill with CSS scale animations on click.
+- **`aria-pressed={liked}`**: Informs screen readers of the binary toggle state.
+- **Optimistic Updates**: Changes the UI instantly and rolls back if an asynchronous API call fails.
+- **SVG Scaling**: Dynamic SVG heart fill with CSS scale animations on click.

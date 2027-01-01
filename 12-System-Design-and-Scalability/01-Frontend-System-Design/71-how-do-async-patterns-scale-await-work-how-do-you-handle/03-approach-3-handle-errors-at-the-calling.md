@@ -27,7 +27,7 @@ async function handleUsers() {
 
 **Scenario:** You are developing a user dashboard. When the component loads, you need to call an API and display user information.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function UserList() {
@@ -50,7 +50,6 @@ function UserList() {
         const data = await response.json();
 
         setUsers(data);
-
       } catch (error) {
         setError(error.message);
       } finally {
@@ -69,7 +68,7 @@ function UserList() {
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -134,11 +133,10 @@ async function getDashboardData() {
     const [users, products, orders] = await Promise.all([
       fetchUsers(),
       fetchProducts(),
-      fetchOrders()
+      fetchOrders(),
     ]);
 
     return { users, products, orders };
-
   } catch (error) {
     console.error(error);
   }
@@ -163,10 +161,10 @@ Example:
 const results = await Promise.allSettled([
   fetchUsers(),
   fetchProducts(),
-  fetchOrders()
+  fetchOrders(),
 ]);
 
-results.forEach(result => {
+results.forEach((result) => {
   if (result.status === "fulfilled") {
     console.log(result.value);
   } else {
@@ -190,7 +188,7 @@ Always handle errors at an appropriate application boundary.
 **1. What is the output?**
 
 async function test() {\
-  return 10;\
+ return 10;\
 }\
 console.log(test());
 

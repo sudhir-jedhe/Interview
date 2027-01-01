@@ -111,7 +111,7 @@ Implements sendEmail()
 
 One of the simplest forms of dependency injection in React is passing dependencies through props.
 
-```jsx
+```js
 function UserList({ userService }) {
   const [users, setUsers] = React.useState([]);
 
@@ -121,7 +121,7 @@ function UserList({ userService }) {
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -143,7 +143,7 @@ const userService = {
     }
 
     return response.json();
-  }
+  },
 };
 
 export default userService;
@@ -151,7 +151,7 @@ export default userService;
 
 Inject it into the component:
 
-```jsx
+```js
 import UserList from "./UserList";
 import userService from "./userService";
 
@@ -171,13 +171,13 @@ const mockUserService = {
   async getUsers() {
     return [
       { id: 1, name: "Sudhir" },
-      { id: 2, name: "Amit" }
+      { id: 2, name: "Amit" },
     ];
-  }
+  },
 };
 ```
 
-```jsx
+```js
 function UserListTest() {
   return <UserList userService={mockUserService} />;
 }
@@ -189,11 +189,8 @@ The component does not need to know whether it is using a real API service or a 
 
 When multiple deeply nested components need the same dependency, Context can provide it.
 
-```jsx
-import {
-  createContext,
-  useContext
-} from "react";
+```js
+import { createContext, useContext } from "react";
 
 const UserServiceContext = createContext(null);
 
@@ -230,11 +227,10 @@ function UserProfile() {
 
 Provider usage:
 
-```jsx
+```js
 <UserServiceProvider service={userService}>
   <UserProfile />
 </UserServiceProvider>
 ```
 
 **Important:** React Context is a dependency-provision mechanism, not a complete dependency injection framework. Props and custom hooks can also be used for dependency injection.
-

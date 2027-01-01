@@ -701,8 +701,8 @@ By starting at the bottom leaf nodes (individual contributors) and bubbling up t
 
 ### The Two Core Metrics
 
-1. **Direct Reports (`directCount`):** The number of employees who report *immediately* to this manager (`managerId === manager.id`). This is simply `node.children.length`.
-2. **Indirect Reports (`indirectCount`):** The total number of employees in the entire reporting tree below this manager, *excluding* direct reports.
+1. **Direct Reports (`directCount`):** The number of employees who report _immediately_ to this manager (`managerId === manager.id`). This is simply `node.children.length`.
+2. **Indirect Reports (`indirectCount`):** The total number of employees in the entire reporting tree below this manager, _excluding_ direct reports.
 
 - **Total Headcount Managed (`totalCount`):** $\text{directCount} + \text{indirectCount}$.
 
@@ -887,7 +887,7 @@ To handle **expand/collapse state**, each node manages its own local boolean sta
 
 Here is a modern, styled component example using standard HTML/CSS and Lucide icons (represented here with standard SVG/text symbols for clean portability).
 
-```jsx
+```js
 import React, { useState } from "react";
 
 // Sample Nested Org Data
@@ -1138,8 +1138,8 @@ By starting at the bottom leaf nodes (individual contributors) and bubbling up t
 
 ### The Two Core Metrics
 
-1. **Direct Reports (`directCount`):** The number of employees who report *immediately* to this manager (`managerId === manager.id`). This is simply `node.children.length`.
-2. **Indirect Reports (`indirectCount`):** The total number of employees in the entire reporting tree below this manager, *excluding* direct reports.
+1. **Direct Reports (`directCount`):** The number of employees who report _immediately_ to this manager (`managerId === manager.id`). This is simply `node.children.length`.
+2. **Indirect Reports (`indirectCount`):** The total number of employees in the entire reporting tree below this manager, _excluding_ direct reports.
 
 - **Total Headcount Managed (`totalCount`):** $\text{directCount} + \text{indirectCount}$.
 

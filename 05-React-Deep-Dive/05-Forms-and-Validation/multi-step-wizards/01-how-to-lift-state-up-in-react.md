@@ -63,23 +63,25 @@ export function toFahrenheit(celsius: number): number {
   return (celsius * 9) / 5 + 32;
 }
 
-export function tryConvert(temperature: string, convertFunc: (input: number) => number): string {
+export function tryConvert(
+  temperature: string,
+  convertFunc: (input: number) => number,
+): string {
   const input = parseFloat(temperature);
   if (Number.isNaN(input)) {
-    return '';
+    return "";
   }
   const output = convertFunc(input);
   const rounded = Math.round(output * 1000) / 1000;
   return rounded.toString();
 }
-
 ```
 
 ### Step 2: Child Input Component (Stateless / Controlled)
 
 This child component accepts its current value and an `onChange` callback via **props**. It doesn't hold any local state.
 
-```tsx
+```js
 // components/TemperatureInput.tsx
 import React from 'react';
 
@@ -124,7 +126,7 @@ export function TemperatureInput({
 
 The parent maintains the single source of truth for the temperature and scale. It calculates the values for both children on the fly during rendering.
 
-```tsx
+```js
 // components/Calculator.tsx
 import React, { useState } from 'react';
 import { TemperatureInput } from './TemperatureInput';

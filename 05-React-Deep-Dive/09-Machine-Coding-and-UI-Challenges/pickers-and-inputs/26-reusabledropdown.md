@@ -10,11 +10,11 @@ For a **Senior React / Frontend System Design interview**, a **Reusable Searchab
 ✅ Controlled & Uncontrolled Modes\
 ✅ Custom Rendering
 
-***
+---
 
 # Component API
 
-```tsx
+```js
 <Dropdown
   items={skills}
   searchable
@@ -24,11 +24,11 @@ For a **Senior React / Frontend System Design interview**, a **Reusable Searchab
 />
 ```
 
-***
+---
 
 # Option Type
 
-```tsx
+```js
 export interface DropdownOption {
   label: string;
   value: string;
@@ -36,11 +36,11 @@ export interface DropdownOption {
 }
 ```
 
-***
+---
 
 # Dropdown.tsx
 
-```tsx
+```js
 import React, {
   useEffect,
   useMemo,
@@ -312,7 +312,7 @@ function highlightMatch(
 }
 ```
 
-***
+---
 
 # CSS
 
@@ -340,17 +340,14 @@ function highlightMatch(
   border-radius: 6px;
   margin-top: 4px;
   z-index: 1000;
-  box-shadow:
-    0 4px 12px
-    rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .dropdown-search {
   width: 100%;
   padding: 10px;
   border: none;
-  border-bottom: 1px solid
-    #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .dropdown-list {
@@ -386,11 +383,11 @@ mark {
 }
 ```
 
-***
+---
 
 # Usage
 
-```tsx
+```js
 import { useState } from "react";
 import Dropdown from "./Dropdown";
 
@@ -414,8 +411,7 @@ const skills = [
 ];
 
 export default function App() {
-  const [value, setValue] =
-    useState("");
+  const [value, setValue] = useState("");
 
   return (
     <Dropdown
@@ -429,30 +425,26 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # Advanced Features (Interview Discussion)
 
 ### Async Search
 
-```tsx
-<Dropdown
-  loadOptions={searchUsers}
-/>
+```js
+<Dropdown loadOptions={searchUsers} />
 ```
 
 ### Multi Select
 
-```tsx
-<Dropdown
-  multiSelect
-/>
+```js
+<Dropdown multiSelect />
 ```
 
 ### Virtualised List
 
-```tsx
-react-window
+```js
+react - window;
 ```
 
 For:
@@ -463,7 +455,7 @@ For:
 
 ### LRU Cache
 
-```tsx
+```js
 Search Query
      ↓
 Cache Hit
@@ -473,11 +465,11 @@ Return Results
 
 ### Design System Features
 
-```tsx
-size="sm|md|lg"
-placement="top|bottom"
-align="start|center|end"
-variant="outlined|filled"
+```js
+size = "sm|md|lg";
+placement = "top|bottom";
+align = "start|center|end";
+variant = "outlined|filled";
 ```
 
 ### Accessibility
@@ -522,7 +514,7 @@ For a **Senior React / Frontend System Design interview**, a truly reusable drop
 ✅ Empty State  
 ✅ Virtualisation Ready
 
-***
+---
 
 # Project Structure
 
@@ -536,11 +528,11 @@ src/
 └── main.tsx
 ```
 
-***
+---
 
 # useDebounce.ts
 
-```tsx
+```js
 import { useEffect, useState } from "react";
 
 export function useDebounce<T>(
@@ -562,11 +554,11 @@ export function useDebounce<T>(
 }
 ```
 
-***
+---
 
 # Dropdown.tsx
 
-```tsx
+```js
 import React, {
   useEffect,
   useMemo,
@@ -937,7 +929,7 @@ function highlightMatch(
 }
 ```
 
-***
+---
 
 # Dropdown.css
 
@@ -972,9 +964,7 @@ function highlightMatch(
   border: 1px solid #d1d5db;
   border-radius: 8px;
 
-  box-shadow:
-    0 10px 20px
-    rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 
   z-index: 1000;
 }
@@ -1036,11 +1026,11 @@ mark {
 }
 ```
 
-***
+---
 
 # App.tsx
 
-```tsx
+```js
 import { useState } from "react";
 import Dropdown from "./components/Dropdown";
 
@@ -1068,8 +1058,7 @@ const skills = [
 ];
 
 export default function App() {
-  const [value, setValue] =
-    useState("");
+  const [value, setValue] = useState("");
 
   return (
     <div
@@ -1077,9 +1066,7 @@ export default function App() {
         padding: 100,
       }}
     >
-      <h2>
-        Searchable Dropdown
-      </h2>
+      <h2>Searchable Dropdown</h2>
 
       <Dropdown
         items={skills}
@@ -1093,7 +1080,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # Senior Frontend Enhancements (Interview Discussion)
 

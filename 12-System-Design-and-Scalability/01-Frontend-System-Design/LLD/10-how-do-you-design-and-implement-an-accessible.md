@@ -12,10 +12,10 @@ Without proper Low-Level Design (LLD), autocomplete widgets often suffer from ra
 2. **Race Condition Prevention:** Cancel stale in-flight requests when a new query is typed (`AbortController`).
 3. **Full Keyboard Navigation:**
 
-* `ArrowDown` / `ArrowUp`: Move focus through suggestions.
-* `Enter`: Select highlighted option.
-* `Escape`: Close dropdown and clear selection focus.
-* `Home` / `End`: Jump to first/last suggestion.
+- `ArrowDown` / `ArrowUp`: Move focus through suggestions.
+- `Enter`: Select highlighted option.
+- `Escape`: Close dropdown and clear selection focus.
+- `Home` / `End`: Jump to first/last suggestion.
 
 1. **Active Selection Display:** Sync selection back to input or trigger an `onSelect` callback.
 
@@ -23,13 +23,13 @@ Without proper Low-Level Design (LLD), autocomplete widgets often suffer from ra
 
 To conform to the **W3C ARIA 1.2 Combobox Pattern**:
 
-* **`role="combobox"`** on the input container or input element.
-* **`aria-expanded="true|false"`**: Indicates if the suggestions popup is open.
-* **`aria-haspopup="listbox"`**: Informs screen readers that the popup is a list of options.
-* **`aria-autocomplete="list"`**: Indicates that suggestions filter dynamically.
-* **`aria-controls="listbox-id"`**: Links input to the options list container.
-* **`aria-activedescendant="option-id"`**: Tells screen readers which option is currently highlighted without physically moving DOM focus away from the input element.
-* **`role="listbox"`** on the suggestions container and **`role="option"`** on each list item.
+- **`role="combobox"`** on the input container or input element.
+- **`aria-expanded="true|false"`**: Indicates if the suggestions popup is open.
+- **`aria-haspopup="listbox"`**: Informs screen readers that the popup is a list of options.
+- **`aria-autocomplete="list"`**: Indicates that suggestions filter dynamically.
+- **`aria-controls="listbox-id"`**: Links input to the options list container.
+- **`aria-activedescendant="option-id"`**: Tells screen readers which option is currently highlighted without physically moving DOM focus away from the input element.
+- **`role="listbox"`** on the suggestions container and **`role="option"`** on each list item.
 
 ---
 
@@ -37,7 +37,7 @@ To conform to the **W3C ARIA 1.2 Combobox Pattern**:
 
 ```typescript
 // Autocomplete.types.ts
-import { ReactNode } from 'react';
+import { ReactNode } from "react";
 
 export interface AutocompleteOption {
   id: string | number;
@@ -53,7 +53,6 @@ export interface AutocompleteProps<T extends AutocompleteOption> {
   minChars?: number;
   renderOption?: (option: T, isHighlighted: boolean) => ReactNode;
 }
-
 ```
 
 ---
@@ -66,7 +65,7 @@ To keep code modular, we separate **debouncing** and **fetching with cancellatio
 
 ```typescript
 // useDebounce.ts
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useDebounce<T>(value: T, delay: number): T {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -78,25 +77,24 @@ export function useDebounce<T>(value: T, delay: number): T {
 
   return debouncedValue;
 }
-
 ```
 
 ### Custom Hook 2: `useAutocompleteFetch` (Prevents Race Conditions)
 
 ```typescript
 // useAutocompleteFetch.ts
-import { useState, useEffect, useRef } from 'react';
-import { AutocompleteOption } from './Autocomplete.types';
+import { useState, useEffect, useRef } from "react";
+import { AutocompleteOption } from "./Autocomplete.types";
 
 export function useAutocompleteFetch<T extends AutocompleteOption>(
   query: string,
   fetchOptions: (query: string, signal: AbortSignal) => Promise<T[]>,
-  minChars: number
+  minChars: number,
 ) {
   const [options, setOptions] = useState<T[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
-  
+
   // Track active AbortController across renders
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -124,7 +122,7 @@ export function useAutocompleteFetch<T extends AutocompleteOption>(
         setIsLoading(false);
       })
       .catch((err) => {
-        if (err.name !== 'AbortError') {
+        if (err.name !== "AbortError") {
           setError(err);
           setIsLoading(false);
         }
@@ -137,14 +135,13 @@ export function useAutocompleteFetch<T extends AutocompleteOption>(
 
   return { options, isLoading, error };
 }
-
 ```
 
 ---
 
 ## 4. Production-Ready Accessible Component Implementation
 
-```tsx
+```js
 // Autocomplete.tsx
 import React, { useState, useRef, useId, KeyboardEvent, ChangeEvent } from 'react';
 import { AutocompleteProps, AutocompleteOption } from './Autocomplete.types';
@@ -202,14 +199,14 @@ export function Autocomplete<T extends AutocompleteOption>({
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();
-        setHighlightedIndex((prev) => 
+        setHighlightedIndex((prev) =>
           prev < options.length - 1 ? prev + 1 : 0
         );
         break;
 
       case 'ArrowUp':
         e.preventDefault();
-        setHighlightedIndex((prev) => 
+        setHighlightedIndex((prev) =>
           prev > 0 ? prev - 1 : options.length - 1
         );
         break;
@@ -369,7 +366,7 @@ export function Autocomplete<T extends AutocompleteOption>({
 
 ## 5. Usage Example
 
-```tsx
+```js
 // App.tsx
 import React from 'react';
 import { Autocomplete } from './Autocomplete';
@@ -395,7 +392,7 @@ export default function App() {
       <label htmlFor="movie-search" style={{ display: 'block', marginBottom: '8px' }}>
         Search Movies:
       </label>
-      
+
       <Autocomplete<MovieOption>
         fetchOptions={fetchMovies}
         onSelect={(movie) => console.log('Selected Movie:', movie)}

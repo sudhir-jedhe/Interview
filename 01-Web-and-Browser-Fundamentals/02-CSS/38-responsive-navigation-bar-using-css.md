@@ -81,17 +81,14 @@ The viewport meta tag tells the browser how to size and scale the page on mobile
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  />
-  <title>Responsive Navigation</title>
-</head>
-<body>
-  <div id="root"></div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive Navigation</title>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>
 ```
 
@@ -125,9 +122,7 @@ Mobile browsers may use a wider, desktop-like layout viewport and scale the page
     <li><a href="/profile">Profile</a></li>
   </ul>
 
-  <button class="menu-toggle" aria-label="Open navigation">
-    ☰
-  </button>
+  <button class="menu-toggle" aria-label="Open navigation">☰</button>
 </nav>
 ```
 
@@ -197,7 +192,7 @@ This is a more realistic implementation for a React application.
 
 **ResponsiveNavbar.jsx**
 
-```jsx
+```js
 import { useState } from "react";
 import "./ResponsiveNavbar.css";
 
@@ -224,10 +219,26 @@ function ResponsiveNavbar() {
         id="primary-navigation"
         className={`nav-links ${menuOpen ? "active" : ""}`}
       >
-        <li><a href="/" onClick={closeMenu}>Home</a></li>
-        <li><a href="/accounts" onClick={closeMenu}>Accounts</a></li>
-        <li><a href="/payments" onClick={closeMenu}>Payments</a></li>
-        <li><a href="/profile" onClick={closeMenu}>Profile</a></li>
+        <li>
+          <a href="/" onClick={closeMenu}>
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="/accounts" onClick={closeMenu}>
+            Accounts
+          </a>
+        </li>
+        <li>
+          <a href="/payments" onClick={closeMenu}>
+            Payments
+          </a>
+        </li>
+        <li>
+          <a href="/profile" onClick={closeMenu}>
+            Profile
+          </a>
+        </li>
       </ul>
     </nav>
   );

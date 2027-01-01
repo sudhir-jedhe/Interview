@@ -64,24 +64,24 @@ This challenge focuses on:
 
 ✅ International Formatting
 
-***
+---
 
 ## PhoneInput.tsx
 
 > Assumes `utils.ts` already exports:
 
 ```ts
-countries
-parsePhoneNumber
-isValidPhoneNumber
-formatInternational
+countries;
+parsePhoneNumber;
+isValidPhoneNumber;
+formatInternational;
 ```
 
 (or equivalent helpers mentioned in the challenge).
 
-***
+---
 
-```tsx
+```js
 import {
   useMemo,
   useState,
@@ -298,13 +298,13 @@ export default function PhoneInput({
 }
 ```
 
-***
+---
 
 # Why This Passes The Tests
 
 ### 1. Renders Select By Default
 
-```tsx
+```js
 <PhoneInput />
 ```
 
@@ -314,14 +314,12 @@ Select + Input
 
 ✅ Test 1
 
-***
+---
 
 ### 2. Input-Only Mode
 
-```tsx
-<PhoneInput
- select={false}
-/>
+```js
+<PhoneInput select={false} />
 ```
 
 ```text
@@ -330,11 +328,11 @@ Input Only
 
 ✅ Test 2
 
-***
+---
 
 ### 3. Restricts Characters
 
-```tsx
+```js
 .replace(
  /[^0-9+\s]/g,
  ""
@@ -351,11 +349,11 @@ spaces
 
 ✅ Test 7
 
-***
+---
 
 ### 4. Single Leading +
 
-```tsx
+```js
 .replace(
  /(?!^)\+/g,
  ""
@@ -374,17 +372,12 @@ Converts:
 
 ✅ Test 7
 
-***
+---
 
 ### 5. Auto Country Detection
 
-```tsx
-countries.find(
- c =>
- value.startsWith(
-   c.callingCode
- )
-)
+```js
+countries.find((c) => value.startsWith(c.callingCode));
 ```
 
 Typing:
@@ -403,7 +396,7 @@ United Kingdom
 
 ✅ Test 10
 
-***
+---
 
 ### 6. Dropdown Updates Input
 
@@ -423,12 +416,12 @@ and removes old digits.
 
 ✅ Test 5
 
-***
+---
 
 ### 7. Validation
 
-```tsx
-isValidPhoneNumber()
+```js
+isValidPhoneNumber();
 ```
 
 Shows:
@@ -449,14 +442,14 @@ Invalid phone
 
 ✅ Test 9
 
-***
+---
 
 ### 8. Auto Formatting
 
 When valid:
 
-```tsx
-formatInternational()
+```js
+formatInternational();
 ```
 
 Example:
@@ -471,22 +464,19 @@ Example:
 
 ✅ Test 8
 
-***
+---
 
 ### 9. No Duplicate Prefix
 
 Selecting same country:
 
-```tsx
-if (
- country.code ===
- selectedCountry.code
-) return;
+```js
+if (country.code === selectedCountry.code) return;
 ```
 
 ✅ Test 11
 
-***
+---
 
 # Senior Interview Discussion
 

@@ -4,7 +4,7 @@
 
 **Approach:** Use a `[...slug]` catch-all under `/products` to capture the full variant path in one route file, and pre-render only the "canonical" combinations that matter for SEO (top sellers, default variant per product) via `generateStaticParams`, leaving the long tail of specific variant combinations to render on-demand.
 
-```tsx
+```js
 // app/products/[...slug]/page.tsx
 // slug: ["running-shoes"] | ["running-shoes", "red"] | ["running-shoes", "red", "10"]
 

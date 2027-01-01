@@ -2,13 +2,13 @@
 
 Pair `useHistoryShortcuts` directly with `useHistoryState`:
 
-```jsx
-import { useHistoryState } from '@uidotdev/usehooks';
-import { useHistoryShortcuts } from './useHistoryShortcuts';
+```js
+import { useHistoryState } from "@uidotdev/usehooks";
+import { useHistoryShortcuts } from "./useHistoryShortcuts";
 
 function KanbanBoardWithShortcuts() {
   const { state, set, undo, redo, clear, canUndo, canRedo } = useHistoryState({
-    items: ['Design system', 'API integration'],
+    items: ["Design system", "API integration"],
   });
 
   // Wired once on mount; never suffers from stale `canUndo` / `canRedo` closures
@@ -28,7 +28,7 @@ function KanbanBoardWithShortcuts() {
 
   return (
     <div>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+      <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
         <button type="button" onClick={addItem}>
           + Add Task
         </button>
@@ -51,15 +51,14 @@ function KanbanBoardWithShortcuts() {
     </div>
   );
 }
-
 ```
 
 ### Key Pitfalls Prevented
 
-* **Native `<input>` / `<textarea>` collision (`ignoreInputs`):** Without checking `target.isContentEditable` or `INPUT` / `TEXTAREA`, pressing `Cmd+Z` while typing inside a search bar would hijack the browser's native text undo and revert your app-level state instead.
-* **Cross-platform Redo parity:** macOS users universally use `Cmd+Shift+Z`, whereas Windows and Linux users expect both `Ctrl+Shift+Z` and `Ctrl+Y`. Supporting both (while ignoring `Cmd+Y`, which opens browser History on macOS) feels native on every OS.
-* **Modifier key isolation (`!event.altKey`):** Rejecting `Alt` prevents accidental triggers on international keyboards where `Ctrl+Alt+Z` (AltGr) produces special characters.
-* **No-op `preventDefault()` guard:** Only calling `event.preventDefault()` when `canUndo` or `canRedo` is actually `true` avoids swallowing keystrokes unnecessarily when the stack is empty.
+- **Native `<input>` / `<textarea>` collision (`ignoreInputs`):** Without checking `target.isContentEditable` or `INPUT` / `TEXTAREA`, pressing `Cmd+Z` while typing inside a search bar would hijack the browser's native text undo and revert your app-level state instead.
+- **Cross-platform Redo parity:** macOS users universally use `Cmd+Shift+Z`, whereas Windows and Linux users expect both `Ctrl+Shift+Z` and `Ctrl+Y`. Supporting both (while ignoring `Cmd+Y`, which opens browser History on macOS) feels native on every OS.
+- **Modifier key isolation (`!event.altKey`):** Rejecting `Alt` prevents accidental triggers on international keyboards where `Ctrl+Alt+Z` (AltGr) produces special characters.
+- **No-op `preventDefault()` guard:** Only calling `event.preventDefault()` when `canUndo` or `canRedo` is actually `true` avoids swallowing keystrokes unnecessarily when the stack is empty.
 
 | Shortcut                                | Platform        | Action                                     |
 | --------------------------------------- | --------------- | ------------------------------------------ |

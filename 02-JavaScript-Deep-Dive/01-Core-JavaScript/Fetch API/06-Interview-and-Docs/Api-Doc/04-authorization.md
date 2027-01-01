@@ -2,7 +2,7 @@
 
 Since you've worked with JWT Authentication & Authorization in React applications, this is a common interview topic.
 
-***
+---
 
 # 1. Authentication
 
@@ -40,7 +40,7 @@ Example JWT:
 }
 ```
 
-***
+---
 
 # 2. Authorization
 
@@ -65,7 +65,7 @@ JWT:
 }
 ```
 
-***
+---
 
 # 3. Role-Based Access Control (RBAC)
 
@@ -82,44 +82,39 @@ Example:
 
 | Role     | View Dashboard | Create User | Delete User |
 | -------- | -------------- | ----------- | ----------- |
-| Admin    | ✅              | ✅           | ✅           |
-| Manager  | ✅              | ❌           | ❌           |
-| Employee | ✅              | ❌           | ❌           |
+| Admin    | ✅             | ✅          | ✅          |
+| Manager  | ✅             | ❌          | ❌          |
+| Employee | ✅             | ❌          | ❌          |
 
-***
+---
 
 # React Example
 
 ## User Object
 
-```jsx
+```js
 const user = {
   id: 1,
   name: "Sudhir",
-  role: "admin"
+  role: "admin",
 };
 ```
 
-***
+---
 
 ## Conditional UI Rendering
 
-```jsx
+```js
 function Dashboard() {
-
   const user = {
-    role: "admin"
+    role: "admin",
   };
 
   return (
     <>
       <h1>Dashboard</h1>
 
-      {user.role === "admin" && (
-        <button>
-          Delete User
-        </button>
-      )}
+      {user.role === "admin" && <button>Delete User</button>}
     </>
   );
 }
@@ -131,7 +126,7 @@ Only Admin sees:
 Delete User
 ```
 
-***
+---
 
 # Multiple Roles
 
@@ -140,74 +135,48 @@ JWT:
 ```json
 {
   "id": 101,
-  "roles": [
-    "admin",
-    "manager"
-  ]
+  "roles": ["admin", "manager"]
 }
 ```
 
 React:
 
-```jsx
-const hasRole =
-  (...roles) =>
-    roles.some(role =>
-      user.roles.includes(role)
-    );
+```js
+const hasRole = (...roles) => roles.some((role) => user.roles.includes(role));
 
 {
-  hasRole(
-    "admin",
-    "manager"
-  ) && (
-    <button>
-      Export Report
-    </button>
-  );
+  hasRole("admin", "manager") && <button>Export Report</button>;
 }
 ```
 
-***
+---
 
 # Protected Route by Role
 
-```jsx
-function ProtectedRoute({
-  roles,
-  children
-}) {
+```js
+function ProtectedRoute({ roles, children }) {
+  const { user } = useAuth();
 
-  const { user } =
-    useAuth();
+  const allowed = roles.includes(user.role);
 
-  const allowed =
-    roles.includes(
-      user.role
-    );
-
-  return allowed
-    ? children
-    : <Navigate to="/403" />;
+  return allowed ? children : <Navigate to="/403" />;
 }
 ```
 
 Usage:
 
-```jsx
+```js
 <Route
   path="/admin"
   element={
-    <ProtectedRoute
-      roles={["admin"]}
-    >
+    <ProtectedRoute roles={["admin"]}>
       <AdminPage />
     </ProtectedRoute>
   }
 />
 ```
 
-***
+---
 
 # Interview Answer
 
@@ -253,44 +222,29 @@ For enterprise React applications, a common pattern is to store user roles (deco
 
 ## AuthContext.jsx
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useState
-} from "react";
+```js
+import { createContext, useContext, useState } from "react";
 
-const AuthContext =
-  createContext();
+const AuthContext = createContext();
 
-export const useAuth =
-  () => useContext(AuthContext);
+export const useAuth = () => useContext(AuthContext);
 
-export function AuthProvider({
-  children
-}) {
-
-  const [user, setUser] =
-    useState({
-      id: 101,
-      name: "Sudhir",
-      roles: [
-        "admin",
-        "manager"
-      ]
-    });
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState({
+    id: 101,
+    name: "Sudhir",
+    roles: ["admin", "manager"],
+  });
 
   const hasRole = (...roles) => {
-    return roles.some(role =>
-      user?.roles?.includes(role)
-    );
+    return roles.some((role) => user?.roles?.includes(role));
   };
 
   return (
     <AuthContext.Provider
       value={{
         user,
-        hasRole
+        hasRole,
       }}
     >
       {children}
@@ -299,49 +253,28 @@ export function AuthProvider({
 }
 ```
 
-***
+---
 
 # 2. ProtectedRoute with Role Check
 
 ## ProtectedRoute.jsx
 
-```jsx
-import {
-  Navigate
-} from "react-router-dom";
+```js
+import { Navigate } from "react-router-dom";
 
-import {
-  useAuth
-} from "./AuthContext";
+import { useAuth } from "./AuthContext";
 
-function ProtectedRoute({
-  roles,
-  children
-}) {
-
-  const {
-    user
-  } = useAuth();
+function ProtectedRoute({ roles, children }) {
+  const { user } = useAuth();
 
   if (!user) {
-    return (
-      <Navigate
-        to="/login"
-      />
-    );
+    return <Navigate to="/login" />;
   }
 
-  const allowed =
-    roles.some(role =>
-      user.roles.includes(role)
-    );
+  const allowed = roles.some((role) => user.roles.includes(role));
 
   if (!allowed) {
-    return (
-      <Navigate
-        to="/403"
-      />
-    );
+    return <Navigate to="/403" />;
   }
 
   return children;
@@ -350,24 +283,18 @@ function ProtectedRoute({
 export default ProtectedRoute;
 ```
 
-***
+---
 
 ## Route Configuration
 
-```jsx
-import {
-  Routes,
-  Route
-} from "react-router-dom";
+```js
+import { Routes, Route } from "react-router-dom";
 
 <Routes>
-
   <Route
     path="/admin"
     element={
-      <ProtectedRoute
-        roles={["admin"]}
-      >
+      <ProtectedRoute roles={["admin"]}>
         <AdminPage />
       </ProtectedRoute>
     }
@@ -376,18 +303,12 @@ import {
   <Route
     path="/reports"
     element={
-      <ProtectedRoute
-        roles={[
-          "admin",
-          "manager"
-        ]}
-      >
+      <ProtectedRoute roles={["admin", "manager"]}>
         <ReportsPage />
       </ProtectedRoute>
     }
   />
-
-</Routes>
+</Routes>;
 ```
 
 ### Access
@@ -403,81 +324,44 @@ admin ✅
 manager ✅
 ```
 
-***
+---
 
 # 3. Conditional UI Rendering
 
 ## Navigation Menu
 
-```jsx
-import { useAuth }
-  from "./AuthContext";
+```js
+import { useAuth } from "./AuthContext";
 
 function Navigation() {
-
-  const {
-    hasRole
-  } = useAuth();
+  const { hasRole } = useAuth();
 
   return (
-
     <nav>
+      <a href="/">Home</a>
 
-      <a href="/">
-        Home
-      </a>
+      {hasRole("admin") && <a href="/admin">Admin</a>}
 
-      {hasRole("admin") && (
-        <a href="/admin">
-          Admin
-        </a>
-      )}
-
-      {hasRole(
-        "admin",
-        "manager"
-      ) && (
-        <a href="/reports">
-          Reports
-        </a>
-      )}
-
+      {hasRole("admin", "manager") && <a href="/reports">Reports</a>}
     </nav>
-
   );
 }
 ```
 
-***
+---
 
 # Admin vs Manager Buttons
 
-```jsx
+```js
 function UserActions() {
-
-  const {
-    hasRole
-  } = useAuth();
+  const { hasRole } = useAuth();
 
   return (
-
     <>
-      {hasRole("admin") && (
-        <button>
-          Delete User
-        </button>
-      )}
+      {hasRole("admin") && <button>Delete User</button>}
 
-      {hasRole(
-        "admin",
-        "manager"
-      ) && (
-        <button>
-          Export Report
-        </button>
-      )}
+      {hasRole("admin", "manager") && <button>Export Report</button>}
     </>
-
   );
 }
 ```
@@ -494,62 +378,37 @@ Manager
  └─ Export Report ✅
 ```
 
-***
+---
 
 # Enterprise-Style Permission Matrix
 
-```jsx
+```js
 const permissions = {
-  admin: [
-    "deleteUser",
-    "editUser",
-    "viewReports"
-  ],
+  admin: ["deleteUser", "editUser", "viewReports"],
 
-  manager: [
-    "viewReports"
-  ],
+  manager: ["viewReports"],
 
-  employee: [
-    "viewProfile"
-  ]
+  employee: ["viewProfile"],
 };
 ```
 
 Helper:
 
-```jsx
-function canAccess(
-  user,
-  permission
-) {
-
-  return user.roles.some(
-    role =>
-      permissions[role]
-        ?.includes(
-          permission
-        )
-  );
+```js
+function canAccess(user, permission) {
+  return user.roles.some((role) => permissions[role]?.includes(permission));
 }
 ```
 
 Usage:
 
-```jsx
+```js
 {
-  canAccess(
-    user,
-    "deleteUser"
-  ) && (
-    <button>
-      Delete
-    </button>
-  );
+  canAccess(user, "deleteUser") && <button>Delete</button>;
 }
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -582,15 +441,11 @@ Instead of checking a single role, allow access if the user has **any** of the r
 
 ## ProtectedRoute.jsx
 
-```jsx
+```js
 import { Navigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
-function ProtectedRoute({
-  children,
-  allowedRoles = []
-}) {
-
+function ProtectedRoute({ children, allowedRoles = [] }) {
   const { user } = useAuth();
 
   // Not logged in
@@ -598,10 +453,7 @@ function ProtectedRoute({
     return <Navigate to="/login" replace />;
   }
 
-  const hasPermission =
-    allowedRoles.some(role =>
-      user.roles.includes(role)
-    );
+  const hasPermission = allowedRoles.some((role) => user.roles.includes(role));
 
   if (!hasPermission) {
     return <Navigate to="/403" replace />;
@@ -615,15 +467,12 @@ export default ProtectedRoute;
 
 ## Route Configuration
 
-```jsx
+```js
 <Routes>
-
   <Route
     path="/admin"
     element={
-      <ProtectedRoute
-        allowedRoles={["admin"]}
-      >
+      <ProtectedRoute allowedRoles={["admin"]}>
         <AdminPage />
       </ProtectedRoute>
     }
@@ -632,21 +481,15 @@ export default ProtectedRoute;
   <Route
     path="/reports"
     element={
-      <ProtectedRoute
-        allowedRoles={[
-          "admin",
-          "manager"
-        ]}
-      >
+      <ProtectedRoute allowedRoles={["admin", "manager"]}>
         <ReportsPage />
       </ProtectedRoute>
     }
   />
-
 </Routes>
 ```
 
-***
+---
 
 # 2. Dynamically Update Roles in AuthContext
 
@@ -660,44 +503,28 @@ SSO Provider
 
 ## AuthContext.jsx
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useState
-} from "react";
+```js
+import { createContext, useContext, useState } from "react";
 
-const AuthContext =
-  createContext();
+const AuthContext = createContext();
 
-export const useAuth =
-  () => useContext(AuthContext);
+export const useAuth = () => useContext(AuthContext);
 
-export function AuthProvider({
-  children
-}) {
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState({
+    id: 101,
+    name: "Sudhir",
+    roles: ["manager"],
+  });
 
-  const [user, setUser] =
-    useState({
-      id: 101,
-      name: "Sudhir",
-      roles: ["manager"]
-    });
+  const updateRoles = (roles) => {
+    setUser((prev) => ({
+      ...prev,
+      roles,
+    }));
+  };
 
-  const updateRoles =
-    (roles) => {
-
-      setUser(prev => ({
-        ...prev,
-        roles
-      }));
-    };
-
-  const hasRole =
-    (...roles) =>
-      roles.some(role =>
-        user.roles.includes(role)
-      );
+  const hasRole = (...roles) => roles.some((role) => user.roles.includes(role));
 
   return (
     <AuthContext.Provider
@@ -705,7 +532,7 @@ export function AuthProvider({
         user,
         setUser,
         updateRoles,
-        hasRole
+        hasRole,
       }}
     >
       {children}
@@ -714,111 +541,68 @@ export function AuthProvider({
 }
 ```
 
-***
+---
 
 ## Promote User to Admin
 
-```jsx
+```js
 function AdminTools() {
-
-  const { updateRoles } =
-    useAuth();
+  const { updateRoles } = useAuth();
 
   const promoteUser = () => {
-
-    updateRoles([
-      "admin",
-      "manager"
-    ]);
+    updateRoles(["admin", "manager"]);
   };
 
-  return (
-    <button
-      onClick={promoteUser}
-    >
-      Make Admin
-    </button>
-  );
+  return <button onClick={promoteUser}>Make Admin</button>;
 }
 ```
 
-***
+---
 
 # 3. UI Rendering for Admin and Manager
 
 Suppose:
 
-```jsx
+```js
 const user = {
-  roles: [
-    "admin",
-    "manager"
-  ]
+  roles: ["admin", "manager"],
 };
 ```
 
-***
+---
 
 ## Role Helper
 
-```jsx
-const hasRole =
-  (...roles) =>
-    roles.some(role =>
-      user.roles.includes(role)
-    );
+```js
+const hasRole = (...roles) => roles.some((role) => user.roles.includes(role));
 ```
 
-***
+---
 
 ## Dashboard Buttons
 
-```jsx
+```js
 function DashboardActions() {
-
-  const { hasRole } =
-    useAuth();
+  const { hasRole } = useAuth();
 
   return (
-
     <div>
-
       {/* Admin Only */}
-      {hasRole("admin") && (
-        <button>
-          Delete User
-        </button>
-      )}
+      {hasRole("admin") && <button>Delete User</button>}
 
       {/* Admin + Manager */}
-      {hasRole(
-        "admin",
-        "manager"
-      ) && (
-        <button>
-          Export Report
-        </button>
-      )}
+      {hasRole("admin", "manager") && <button>Export Report</button>}
 
       {/* Manager Only */}
-      {hasRole(
-        "manager"
-      ) &&
-      !hasRole(
-        "admin"
-      ) && (
-        <button>
-          Team Dashboard
-        </button>
+      {hasRole("manager") && !hasRole("admin") && (
+        <button>Team Dashboard</button>
       )}
-
     </div>
-
   );
 }
 ```
 
-***
+---
 
 ## Output Examples
 
@@ -838,7 +622,7 @@ Visible:
 ❌ Team Dashboard
 ```
 
-***
+---
 
 ### Manager User
 
@@ -856,16 +640,13 @@ Visible:
 ✅ Team Dashboard
 ```
 
-***
+---
 
 ### Admin + Manager
 
 ```json
 {
-  "roles": [
-    "admin",
-    "manager"
-  ]
+  "roles": ["admin", "manager"]
 }
 ```
 
@@ -877,7 +658,7 @@ Visible:
 ✅ Team Dashboard
 ```
 
-***
+---
 
 # Senior React Interview Pattern
 
@@ -915,7 +696,7 @@ which is the most scalable approach for enterprise React applications.
 
 Below is a common **production React RBAC (Role-Based Access Control)** implementation.
 
-***
+---
 
 # 1. Update Roles Dynamically After Login
 
@@ -936,55 +717,35 @@ Typically the backend returns roles after authentication.
 
 ## AuthContext
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useState
-} from "react";
+```js
+import { createContext, useContext, useState } from "react";
 
-const AuthContext =
-  createContext();
+const AuthContext = createContext();
 
-export const useAuth =
-  () => useContext(AuthContext);
+export const useAuth = () => useContext(AuthContext);
 
-export function AuthProvider({
-  children
-}) {
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
 
-  const [user, setUser] =
-    useState(null);
+  const login = async (email, password) => {
+    const response = await api.login(email, password);
 
-  const login =
-    async (email, password) => {
+    setUser(response.user);
+  };
 
-      const response =
-        await api.login(
-          email,
-          password
-        );
-
-      setUser(
-        response.user
-      );
-    };
-
-  const updateRoles =
-    (roles) => {
-
-      setUser(prev => ({
-        ...prev,
-        roles
-      }));
-    };
+  const updateRoles = (roles) => {
+    setUser((prev) => ({
+      ...prev,
+      roles,
+    }));
+  };
 
   return (
     <AuthContext.Provider
       value={{
         user,
         login,
-        updateRoles
+        updateRoles,
       }}
     >
       {children}
@@ -993,19 +754,14 @@ export function AuthProvider({
 }
 ```
 
-***
+---
 
 ## Promote User
 
-```jsx
-const {
-  updateRoles
-} = useAuth();
+```js
+const { updateRoles } = useAuth();
 
-updateRoles([
-  "admin",
-  "manager"
-]);
+updateRoles(["admin", "manager"]);
 ```
 
 Before:
@@ -1020,7 +776,7 @@ After:
 ["admin", "manager"]
 ```
 
-***
+---
 
 # 2. Role-Based Route Redirection
 
@@ -1034,71 +790,39 @@ User:
 
 Route:
 
-```jsx
-<ProtectedRoute
-  allowedRoles={[
-    "admin"
-  ]}
->
+```js
+<ProtectedRoute allowedRoles={["admin"]}>
   <AdminPage />
 </ProtectedRoute>
 ```
 
-***
+---
 
 ## ProtectedRoute
 
-```jsx
-import {
-  Navigate
-} from "react-router-dom";
+```js
+import { Navigate } from "react-router-dom";
 
-import {
-  useAuth
-} from "./AuthContext";
+import { useAuth } from "./AuthContext";
 
-function ProtectedRoute({
-  allowedRoles,
-  children
-}) {
-
-  const {
-    user
-  } = useAuth();
+function ProtectedRoute({ allowedRoles, children }) {
+  const { user } = useAuth();
 
   if (!user) {
-
-    return (
-      <Navigate
-        to="/login"
-        replace
-      />
-    );
+    return <Navigate to="/login" replace />;
   }
 
-  const canAccess =
-    allowedRoles.some(
-      role =>
-        user.roles.includes(
-          role
-        )
-    );
+  const canAccess = allowedRoles.some((role) => user.roles.includes(role));
 
   if (!canAccess) {
-
-    return (
-      <Navigate
-        to="/403"
-        replace
-      />
-    );
+    return <Navigate to="/403" replace />;
   }
 
   return children;
 }
 ```
 
-***
+---
 
 ## Flow
 
@@ -1118,7 +842,7 @@ and role allowed
 Protected Page
 ```
 
-***
+---
 
 # 3. UI Rendering for User with No Roles
 
@@ -1134,104 +858,53 @@ Example:
 }
 ```
 
-***
+---
 
 ## Dashboard
 
-```jsx
+```js
 function Dashboard() {
+  const { user } = useAuth();
 
-  const {
-    user
-  } = useAuth();
-
-  if (
-    !user.roles.length
-  ) {
-
+  if (!user.roles.length) {
     return (
-
       <div>
-
-        <h2>
-          Access Pending
-        </h2>
+        <h2>Access Pending</h2>
 
         <p>
-          Your account has
-          been created,
-          but no roles have
-          been assigned yet.
+          Your account has been created, but no roles have been assigned yet.
         </p>
-
       </div>
-
     );
   }
 
-  return (
-    <RoleBasedUI />
-  );
+  return <RoleBasedUI />;
 }
 ```
 
-***
+---
 
 # Admin + Manager UI
 
-```jsx
+```js
 function RoleBasedUI() {
+  const { user } = useAuth();
 
-  const {
-    user
-  } = useAuth();
-
-  const hasRole =
-    (...roles) =>
-      roles.some(role =>
-        user.roles.includes(
-          role
-        )
-      );
+  const hasRole = (...roles) => roles.some((role) => user.roles.includes(role));
 
   return (
-
     <>
-      {hasRole("admin") && (
+      {hasRole("admin") && <button>Delete User</button>}
 
-        <button>
-          Delete User
-        </button>
+      {hasRole("admin", "manager") && <button>Export Report</button>}
 
-      )}
-
-      {hasRole(
-        "admin",
-        "manager"
-      ) && (
-
-        <button>
-          Export Report
-        </button>
-
-      )}
-
-      {hasRole(
-        "manager"
-      ) && (
-
-        <button>
-          Team Dashboard
-        </button>
-
-      )}
+      {hasRole("manager") && <button>Team Dashboard</button>}
     </>
-
   );
 }
 ```
 
-***
+---
 
 # Output Examples
 
@@ -1251,7 +924,7 @@ Visible:
 ❌ Team Dashboard
 ```
 
-***
+---
 
 ### Manager
 
@@ -1269,16 +942,13 @@ Visible:
 ✅ Team Dashboard
 ```
 
-***
+---
 
 ### Admin + Manager
 
 ```json
 {
-  "roles": [
-    "admin",
-    "manager"
-  ]
+  "roles": ["admin", "manager"]
 }
 ```
 
@@ -1290,7 +960,7 @@ Visible:
 ✅ Team Dashboard
 ```
 
-***
+---
 
 ### No Roles
 
@@ -1307,7 +977,7 @@ Access Pending
 Please contact administrator
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1374,42 +1044,29 @@ roles = ["admin", "manager"]
 
 ## AuthContext
 
-```jsx
-const AuthContext =
-  createContext();
+```js
+const AuthContext = createContext();
 
-export function AuthProvider({
-  children
-}) {
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
 
-  const [user, setUser] =
-    useState(null);
+  const refreshAuth = async () => {
+    const response = await api.refreshToken();
 
-  const refreshAuth =
-    async () => {
+    const { accessToken, user } = response.data;
 
-      const response =
-        await api.refreshToken();
+    // Update token
+    setAccessToken(accessToken);
 
-      const {
-        accessToken,
-        user
-      } = response.data;
-
-      // Update token
-      setAccessToken(
-        accessToken
-      );
-
-      // Update roles
-      setUser(user);
-    };
+    // Update roles
+    setUser(user);
+  };
 
   return (
     <AuthContext.Provider
       value={{
         user,
-        refreshAuth
+        refreshAuth,
       }}
     >
       {children}
@@ -1432,7 +1089,7 @@ New Roles
 
 UI automatically re-renders.
 
-***
+---
 
 # 2. Redirect Logic for Unauthorized Users
 
@@ -1446,51 +1103,29 @@ Typically there are three states:
 
 ## ProtectedRoute
 
-```jsx
-import {
-  Navigate
-} from "react-router-dom";
+```js
+import { Navigate } from "react-router-dom";
 
-function ProtectedRoute({
-  allowedRoles,
-  children
-}) {
-
-  const { user } =
-    useAuth();
+function ProtectedRoute({ allowedRoles, children }) {
+  const { user } = useAuth();
 
   // Not authenticated
   if (!user) {
-
-    return (
-      <Navigate
-        to="/login"
-        replace
-      />
-    );
+    return <Navigate to="/login" replace />;
   }
 
-  const hasRole =
-    allowedRoles.some(role =>
-      user.roles.includes(role)
-    );
+  const hasRole = allowedRoles.some((role) => user.roles.includes(role));
 
   // Authenticated but forbidden
   if (!hasRole) {
-
-    return (
-      <Navigate
-        to="/403"
-        replace
-      />
-    );
+    return <Navigate to="/403" replace />;
   }
 
   return children;
 }
 ```
 
-***
+---
 
 ## Route Behaviour
 
@@ -1522,7 +1157,7 @@ Result:
 403 Access Denied
 ```
 
-***
+---
 
 ### User Logged In
 
@@ -1544,30 +1179,19 @@ Result:
 Admin Dashboard
 ```
 
-***
+---
 
 # 3. Role-Based Redirect After Login
 
 Some applications redirect users to different dashboards depending on their role. This aligns with role-based dashboard concepts described in the enterprise documentation.
 
-```jsx
+```js
 function redirectUser(user) {
-
-  if (
-    user.roles.includes(
-      "admin"
-    )
-  ) {
-
+  if (user.roles.includes("admin")) {
     return "/admin-dashboard";
   }
 
-  if (
-    user.roles.includes(
-      "manager"
-    )
-  ) {
-
+  if (user.roles.includes("manager")) {
     return "/manager-dashboard";
   }
 
@@ -1577,14 +1201,13 @@ function redirectUser(user) {
 
 Usage:
 
-```jsx
-const path =
-  redirectUser(user);
+```js
+const path = redirectUser(user);
 
 navigate(path);
 ```
 
-***
+---
 
 # Complete Flow
 
@@ -1614,51 +1237,33 @@ Role changes are common in enterprise applications. A user might log in as a **M
 
 ## AuthContext
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useState
-} from "react";
+```js
+import { createContext, useContext, useState } from "react";
 
-const AuthContext =
-  createContext();
+const AuthContext = createContext();
 
-export const useAuth =
-  () => useContext(AuthContext);
+export const useAuth = () => useContext(AuthContext);
 
-export function AuthProvider({
-  children
-}) {
-
-  const [user, setUser] =
-    useState({
-      id: 101,
-      name: "Sudhir",
-      roles: [
-        "admin",
-        "manager"
-      ]
-    });
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState({
+    id: 101,
+    name: "Sudhir",
+    roles: ["admin", "manager"],
+  });
 
   // Remove Role
-  const removeRole =
-    roleToRemove => {
-
-      setUser(prev => ({
-        ...prev,
-        roles: prev.roles.filter(
-          role =>
-            role !== roleToRemove
-        )
-      }));
-    };
+  const removeRole = (roleToRemove) => {
+    setUser((prev) => ({
+      ...prev,
+      roles: prev.roles.filter((role) => role !== roleToRemove),
+    }));
+  };
 
   return (
     <AuthContext.Provider
       value={{
         user,
-        removeRole
+        removeRole,
       }}
     >
       {children}
@@ -1667,13 +1272,12 @@ export function AuthProvider({
 }
 ```
 
-***
+---
 
 ## Usage
 
-```jsx
-const { removeRole } =
-  useAuth();
+```js
+const { removeRole } = useAuth();
 
 removeRole("admin");
 ```
@@ -1682,10 +1286,7 @@ Before:
 
 ```json
 {
-  "roles": [
-    "admin",
-    "manager"
-  ]
+  "roles": ["admin", "manager"]
 }
 ```
 
@@ -1693,15 +1294,13 @@ After:
 
 ```json
 {
-  "roles": [
-    "manager"
-  ]
+  "roles": ["manager"]
 }
 ```
 
 React automatically re-renders.
 
-***
+---
 
 # 2. Handle Role Changes Dynamically
 
@@ -1716,17 +1315,12 @@ Permission Service
 
 ## Refresh User Profile
 
-```jsx
-const refreshUser =
-  async () => {
+```js
+const refreshUser = async () => {
+  const response = await api.get("/me");
 
-    const response =
-      await api.get("/me");
-
-    setUser(
-      response.data.user
-    );
-  };
+  setUser(response.data.user);
+};
 ```
 
 Example:
@@ -1743,22 +1337,19 @@ Example:
 
 ```json
 {
-  "roles": [
-    "admin",
-    "manager"
-  ]
+  "roles": ["admin", "manager"]
 }
 ```
 
 ### After Refresh
 
-```jsx
+```js
 setUser(updatedUser);
 ```
 
 UI automatically updates.
 
-***
+---
 
 ## Why This Works
 
@@ -1774,7 +1365,7 @@ Components Re-render
 Menus / Routes Update
 ```
 
-***
+---
 
 # 3. Redirect After Login Based on Multiple Roles
 
@@ -1785,43 +1376,25 @@ Many enterprise applications send users to different dashboards depending on the
 ```json
 {
   "name": "Sudhir",
-  "roles": [
-    "admin",
-    "manager"
-  ]
+  "roles": ["admin", "manager"]
 }
 ```
 
-***
+---
 
 ## Redirect Function
 
-```jsx
-function getLandingPage(
-  user
-) {
-
-  if (
-    user.roles.includes(
-      "admin"
-    )
-  ) {
+```js
+function getLandingPage(user) {
+  if (user.roles.includes("admin")) {
     return "/admin-dashboard";
   }
 
-  if (
-    user.roles.includes(
-      "manager"
-    )
-  ) {
+  if (user.roles.includes("manager")) {
     return "/manager-dashboard";
   }
 
-  if (
-    user.roles.includes(
-      "employee"
-    )
-  ) {
+  if (user.roles.includes("employee")) {
     return "/employee-dashboard";
   }
 
@@ -1829,33 +1402,23 @@ function getLandingPage(
 }
 ```
 
-***
+---
 
 ## Login Flow
 
-```jsx
-const login =
-  async credentials => {
+```js
+const login = async (credentials) => {
+  const response = await api.login(credentials);
 
-    const response =
-      await api.login(
-        credentials
-      );
+  const user = response.data.user;
 
-    const user =
-      response.data.user;
+  setUser(user);
 
-    setUser(user);
-
-    navigate(
-      getLandingPage(
-        user
-      )
-    );
-  };
+  navigate(getLandingPage(user));
+};
 ```
 
-***
+---
 
 # Example Results
 
@@ -1873,7 +1436,7 @@ Redirect:
 /admin-dashboard
 ```
 
-***
+---
 
 ### Manager
 
@@ -1889,16 +1452,13 @@ Redirect:
 /manager-dashboard
 ```
 
-***
+---
 
 ### Admin + Manager
 
 ```json
 {
-  "roles": [
-    "admin",
-    "manager"
-  ]
+  "roles": ["admin", "manager"]
 }
 ```
 
@@ -1910,7 +1470,7 @@ Redirect:
 
 (Admin takes priority.)
 
-***
+---
 
 ### No Roles
 
@@ -1926,35 +1486,20 @@ Redirect:
 /access-pending
 ```
 
-***
+---
 
 # UI Rendering Example
 
-```jsx
+```js
 function DashboardActions() {
-
-  const { user } =
-    useAuth();
+  const { user } = useAuth();
 
   return (
     <>
-      {user.roles.includes(
-        "admin"
-      ) && (
-        <button>
-          Delete User
-        </button>
-      )}
+      {user.roles.includes("admin") && <button>Delete User</button>}
 
-      {user.roles.some(role =>
-        [
-          "admin",
-          "manager"
-        ].includes(role)
-      ) && (
-        <button>
-          Export Report
-        </button>
+      {user.roles.some((role) => ["admin", "manager"].includes(role)) && (
+        <button>Export Report</button>
       )}
     </>
   );
@@ -1999,7 +1544,7 @@ After login, users are typically redirected to different dashboards based on rol
 
 Below is a **production-style React RBAC implementation**.
 
-***
+---
 
 # 1. Add a Role in AuthContext
 
@@ -2023,50 +1568,33 @@ and after a token refresh the backend returns:
 
 ## AuthContext
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useState
-} from "react";
+```js
+import { createContext, useContext, useState } from "react";
 
-const AuthContext =
-  createContext();
+const AuthContext = createContext();
 
-export const useAuth =
-  () => useContext(AuthContext);
+export const useAuth = () => useContext(AuthContext);
 
-export function AuthProvider({
-  children
-}) {
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState({
+    id: 101,
+    roles: ["manager"],
+  });
 
-  const [user, setUser] =
-    useState({
-      id: 101,
-      roles: ["manager"]
-    });
+  const addRole = (role) => {
+    setUser((prev) => ({
+      ...prev,
 
-  const addRole =
-    role => {
-
-      setUser(prev => ({
-        ...prev,
-
-        roles: [
-          ...new Set([
-            ...prev.roles,
-            role
-          ])
-        ]
-      }));
-    };
+      roles: [...new Set([...prev.roles, role])],
+    }));
+  };
 
   return (
     <AuthContext.Provider
       value={{
         user,
         addRole,
-        setUser
+        setUser,
       }}
     >
       {children}
@@ -2077,9 +1605,8 @@ export function AuthProvider({
 
 ## Usage
 
-```jsx
-const { addRole } =
-  useAuth();
+```js
+const { addRole } = useAuth();
 
 addRole("admin");
 ```
@@ -2096,7 +1623,7 @@ After:
 ["manager", "admin"]
 ```
 
-***
+---
 
 # 2. Handle Logout on Role Removal
 
@@ -2114,71 +1641,50 @@ Logout User
 
 ## Remove Role
 
-```jsx
-const removeRole =
-  roleToRemove => {
+```js
+const removeRole = (roleToRemove) => {
+  setUser((prev) => {
+    const updatedRoles = prev.roles.filter((role) => role !== roleToRemove);
 
-    setUser(prev => {
+    // No roles left
+    if (updatedRoles.length === 0) {
+      logout();
 
-      const updatedRoles =
-        prev.roles.filter(
-          role =>
-            role !== roleToRemove
-        );
+      return null;
+    }
 
-      // No roles left
-      if (
-        updatedRoles.length === 0
-      ) {
-
-        logout();
-
-        return null;
-      }
-
-      return {
-        ...prev,
-        roles: updatedRoles
-      };
-    });
-  };
+    return {
+      ...prev,
+      roles: updatedRoles,
+    };
+  });
+};
 ```
 
-***
+---
 
 ## Alternative
 
 Only logout if Admin role removed.
 
-```jsx
-const removeRole =
-  roleToRemove => {
+```js
+const removeRole = (roleToRemove) => {
+  setUser((prev) => {
+    const updatedRoles = prev.roles.filter((role) => role !== roleToRemove);
 
-    setUser(prev => {
+    if (roleToRemove === "admin") {
+      logout();
+    }
 
-      const updatedRoles =
-        prev.roles.filter(
-          role =>
-            role !== roleToRemove
-        );
-
-      if (
-        roleToRemove ===
-        "admin"
-      ) {
-
-        logout();
-      }
-
-      return {
-        ...prev,
-        roles: updatedRoles
-      };
-    });
-  };
+    return {
+      ...prev,
+      roles: updatedRoles,
+    };
+  });
+};
 ```
 
-***
+---
 
 # 3. Redirect User After Losing Admin Role
 
@@ -2191,89 +1697,50 @@ User currently on:
 Current roles:
 
 ```json
-[
-  "admin",
-  "manager"
-]
+["admin", "manager"]
 ```
 
 Backend updates:
 
 ```json
-[
-  "manager"
-]
+["manager"]
 ```
 
-***
+---
 
 ## Route Guard
 
-```jsx
-import {
-  Navigate
-} from "react-router-dom";
+```js
+import { Navigate } from "react-router-dom";
 
-function AdminRoute({
-  children
-}) {
+function AdminRoute({ children }) {
+  const { user } = useAuth();
 
-  const {
-    user
-  } = useAuth();
-
-  const isAdmin =
-    user?.roles?.includes(
-      "admin"
-    );
+  const isAdmin = user?.roles?.includes("admin");
 
   if (!isAdmin) {
-
-    return (
-      <Navigate
-        to="/manager-dashboard"
-        replace
-      />
-    );
+    return <Navigate to="/manager-dashboard" replace />;
   }
 
   return children;
 }
 ```
 
-***
+---
 
 ## Dynamic Redirect
 
-```jsx
-function getLandingPage(
-  user
-) {
-
-  if (
-    user.roles.includes(
-      "admin"
-    )
-  ) {
-
+```js
+function getLandingPage(user) {
+  if (user.roles.includes("admin")) {
     return "/admin-dashboard";
   }
 
-  if (
-    user.roles.includes(
-      "manager"
-    )
-  ) {
-
+  if (user.roles.includes("manager")) {
     return "/manager-dashboard";
   }
 
-  if (
-    user.roles.includes(
-      "employee"
-    )
-  ) {
-
+  if (user.roles.includes("employee")) {
     return "/employee-dashboard";
   }
 
@@ -2281,26 +1748,21 @@ function getLandingPage(
 }
 ```
 
-***
+---
 
 ## React Effect
 
 Whenever roles change:
 
-```jsx
-const navigate =
-  useNavigate();
+```js
+const navigate = useNavigate();
 
 useEffect(() => {
-
-  navigate(
-    getLandingPage(user)
-  );
-
+  navigate(getLandingPage(user));
 }, [user.roles]);
 ```
 
-***
+---
 
 # Real Enterprise Flow
 
@@ -2334,34 +1796,24 @@ Redirect
 /manager-dashboard
 ```
 
-***
+---
 
 # Complete Example
 
-```jsx
+```js
 useEffect(() => {
-
   if (!user) {
-
     navigate("/login");
     return;
   }
 
-  if (
-    !user.roles.includes(
-      "admin"
-    )
-  ) {
-
-    navigate(
-      getLandingPage(user)
-    );
+  if (!user.roles.includes("admin")) {
+    navigate(getLandingPage(user));
   }
-
 }, [user]);
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -2417,53 +1869,32 @@ role.
 
 ## AuthContext
 
-```jsx
-const removeRole = (
-  roleToRemove
-) => {
+```js
+const removeRole = (roleToRemove) => {
+  setUser((prev) => {
+    const updatedRoles = prev.roles.filter((role) => role !== roleToRemove);
 
-  setUser(prev => {
-
-    const updatedRoles =
-      prev.roles.filter(
-        role =>
-          role !== roleToRemove
-      );
-
-    if (
-      roleToRemove === "admin"
-    ) {
-
-      setNotification(
-        "Your administrator privileges have been removed."
-      );
+    if (roleToRemove === "admin") {
+      setNotification("Your administrator privileges have been removed.");
     }
 
     return {
       ...prev,
-      roles: updatedRoles
+      roles: updatedRoles,
     };
   });
 };
 ```
 
-***
+---
 
 ## Notification Component
 
-```jsx
-function Toast({
-  message
-}) {
+```js
+function Toast({ message }) {
+  if (!message) return null;
 
-  if (!message)
-    return null;
-
-  return (
-    <div className="toast">
-      {message}
-    </div>
-  );
+  return <div className="toast">{message}</div>;
 }
 ```
 
@@ -2474,39 +1905,22 @@ Result:
   have been removed.
 ```
 
-***
+---
 
 # 2. Delayed Redirect
 
 Allow the user to see the message.
 
-```jsx
+```js
 useEffect(() => {
+  if (notification) {
+    const timer = setTimeout(() => {
+      navigate(getLandingPage(user));
+    }, 3000);
 
-  if (
-    notification
-  ) {
-
-    const timer =
-      setTimeout(() => {
-
-        navigate(
-          getLandingPage(
-            user
-          )
-        );
-
-      }, 3000);
-
-    return () =>
-      clearTimeout(
-        timer
-      );
+    return () => clearTimeout(timer);
   }
-
-}, [
-  notification
-]);
+}, [notification]);
 ```
 
 Flow:
@@ -2521,7 +1935,7 @@ Toast Displayed
 Redirect
 ```
 
-***
+---
 
 # 3. Dynamic ProtectedRoute
 
@@ -2529,50 +1943,22 @@ ProtectedRoute should automatically react when roles change.
 
 ## ProtectedRoute.jsx
 
-```jsx
-import {
-  Navigate
-} from "react-router-dom";
+```js
+import { Navigate } from "react-router-dom";
 
-import {
-  useAuth
-} from "./AuthContext";
+import { useAuth } from "./AuthContext";
 
-function ProtectedRoute({
-  allowedRoles,
-  children
-}) {
-
-  const {
-    user
-  } = useAuth();
+function ProtectedRoute({ allowedRoles, children }) {
+  const { user } = useAuth();
 
   if (!user) {
-
-    return (
-      <Navigate
-        to="/login"
-        replace
-      />
-    );
+    return <Navigate to="/login" replace />;
   }
 
-  const hasAccess =
-    allowedRoles.some(
-      role =>
-        user.roles.includes(
-          role
-        )
-    );
+  const hasAccess = allowedRoles.some((role) => user.roles.includes(role));
 
   if (!hasAccess) {
-
-    return (
-      <Navigate
-        to="/403"
-        replace
-      />
-    );
+    return <Navigate to="/403" replace />;
   }
 
   return children;
@@ -2581,13 +1967,13 @@ function ProtectedRoute({
 
 Whenever:
 
-```jsx
+```js
 setUser(...)
 ```
 
 changes roles, React re-renders and `ProtectedRoute` immediately re-evaluates permissions.
 
-***
+---
 
 # Example Role Change
 
@@ -2595,10 +1981,7 @@ changes roles, React re-renders and `ProtectedRoute` immediately re-evaluates pe
 
 ```json
 {
-  "roles": [
-    "admin",
-    "manager"
-  ]
+  "roles": ["admin", "manager"]
 }
 ```
 
@@ -2608,29 +1991,25 @@ Current page:
 /admin-dashboard
 ```
 
-***
+---
 
 ## Backend Response
 
 ```json
 {
-  "roles": [
-    "manager"
-  ]
+  "roles": ["manager"]
 }
 ```
 
-***
+---
 
 ## Auth Context Update
 
-```jsx
-setUser(
-  response.data.user
-);
+```js
+setUser(response.data.user);
 ```
 
-***
+---
 
 ## Result
 
@@ -2644,38 +2023,23 @@ Access denied
 Redirect
 ```
 
-***
+---
 
 # Smart Redirect Instead of 403
 
 Rather than sending users to a generic forbidden page, redirect them to the highest role they still possess.
 
-```jsx
-function getLandingPage(
-  user
-) {
-
-  if (
-    user.roles.includes(
-      "admin"
-    )
-  ) {
+```js
+function getLandingPage(user) {
+  if (user.roles.includes("admin")) {
     return "/admin-dashboard";
   }
 
-  if (
-    user.roles.includes(
-      "manager"
-    )
-  ) {
+  if (user.roles.includes("manager")) {
     return "/manager-dashboard";
   }
 
-  if (
-    user.roles.includes(
-      "employee"
-    )
-  ) {
+  if (user.roles.includes("employee")) {
     return "/employee-dashboard";
   }
 
@@ -2683,27 +2047,17 @@ function getLandingPage(
 }
 ```
 
-***
+---
 
 ## Enhanced ProtectedRoute
 
-```jsx
+```js
 if (!hasAccess) {
-
-  return (
-    <Navigate
-      to={
-        getLandingPage(
-          user
-        )
-      }
-      replace
-    />
-  );
+  return <Navigate to={getLandingPage(user)} replace />;
 }
 ```
 
-***
+---
 
 # Complete Enterprise Flow
 
@@ -2735,65 +2089,49 @@ When a user loses the `admin` role, show a warning message before redirecting th
 
 ## AuthContext.jsx
 
-```jsx
-const [notification, setNotification] =
-  useState("");
+```js
+const [notification, setNotification] = useState("");
 
 const removeRole = (roleToRemove) => {
-
-  setUser(prev => {
-
-    const updatedRoles =
-      prev.roles.filter(
-        role => role !== roleToRemove
-      );
+  setUser((prev) => {
+    const updatedRoles = prev.roles.filter((role) => role !== roleToRemove);
 
     if (roleToRemove === "admin") {
-
       setNotification(
-        "Your administrator access has been removed. You will be redirected."
+        "Your administrator access has been removed. You will be redirected.",
       );
     }
 
     return {
       ...prev,
-      roles: updatedRoles
+      roles: updatedRoles,
     };
   });
 };
 ```
 
-***
+---
 
 ## Toast Component
 
-```jsx
-function Toast({
-  message,
-  type = "warning"
-}) {
-
+```js
+function Toast({ message, type = "warning" }) {
   if (!message) return null;
 
   return (
-    <div
-      className={`toast ${type}`}
-      role="alert"
-    >
+    <div className={`toast ${type}`} role="alert">
       {message}
     </div>
   );
 }
 ```
 
-***
+---
 
 ## Usage
 
-```jsx
-<Toast
-  message={notification}
-/>
+```js
+<Toast message={notification} />
 ```
 
 Result:
@@ -2803,15 +2141,14 @@ Result:
 ⚠ You will be redirected.
 ```
 
-***
+---
 
 # Delayed Redirect After Role Change
 
 ## Helper Function
 
-```jsx
+```js
 function getLandingPage(user) {
-
   if (user.roles.includes("admin")) {
     return "/admin-dashboard";
   }
@@ -2828,43 +2165,27 @@ function getLandingPage(user) {
 }
 ```
 
-***
+---
 
 ## Role Change Effect
 
-```jsx
-import {
-  useNavigate
-} from "react-router-dom";
+```js
+import { useNavigate } from "react-router-dom";
 
-const navigate =
-  useNavigate();
+const navigate = useNavigate();
 
 useEffect(() => {
-
   if (!notification) return;
 
-  const timer =
-    setTimeout(() => {
+  const timer = setTimeout(() => {
+    navigate(getLandingPage(user), { replace: true });
+  }, 3000);
 
-      navigate(
-        getLandingPage(user),
-        { replace: true }
-      );
-
-    }, 3000);
-
-  return () =>
-    clearTimeout(timer);
-
-}, [
-  notification,
-  user,
-  navigate
-]);
+  return () => clearTimeout(timer);
+}, [notification, user, navigate]);
 ```
 
-***
+---
 
 # Complete Flow
 
@@ -2887,44 +2208,22 @@ Redirect
 Manager Dashboard
 ```
 
-***
+---
 
 # ProtectedRoute Handling Dynamic Role Changes
 
-```jsx
-function ProtectedRoute({
-  allowedRoles,
-  children
-}) {
-
-  const {
-    user
-  } = useAuth();
+```js
+function ProtectedRoute({ allowedRoles, children }) {
+  const { user } = useAuth();
 
   if (!user) {
-
-    return (
-      <Navigate
-        to="/login"
-        replace
-      />
-    );
+    return <Navigate to="/login" replace />;
   }
 
-  const hasAccess =
-    allowedRoles.some(
-      role =>
-        user.roles.includes(role)
-    );
+  const hasAccess = allowedRoles.some((role) => user.roles.includes(role));
 
   if (!hasAccess) {
-
-    return (
-      <Navigate
-        to={getLandingPage(user)}
-        replace
-      />
-    );
+    return <Navigate to={getLandingPage(user)} replace />;
   }
 
   return children;
@@ -2937,10 +2236,7 @@ Before refresh:
 
 ```json
 {
-  "roles": [
-    "admin",
-    "manager"
-  ]
+  "roles": ["admin", "manager"]
 }
 ```
 
@@ -2948,9 +2244,7 @@ After refresh:
 
 ```json
 {
-  "roles": [
-    "manager"
-  ]
+  "roles": ["manager"]
 }
 ```
 
@@ -2985,303 +2279,178 @@ Here's a **production-ready AuthContext** that demonstrates:
 ✅ Dynamic Role Refresh  
 ✅ RBAC Helper Methods
 
-***
+---
 
 # AuthContext.jsx
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect
-} from "react";
+```js
+import { createContext, useContext, useState, useEffect } from "react";
 
-import {
-  useNavigate
-} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-const AuthContext =
-  createContext();
+const AuthContext = createContext();
 
-export const useAuth =
-  () => useContext(AuthContext);
+export const useAuth = () => useContext(AuthContext);
 
-export function AuthProvider({
-  children
-}) {
+export function AuthProvider({ children }) {
+  const navigate = useNavigate();
 
-  const navigate =
-    useNavigate();
+  const [user, setUser] = useState(null);
 
-  const [user, setUser] =
-    useState(null);
+  const [token, setToken] = useState(null);
 
-  const [token, setToken] =
-    useState(null);
-
-  const [toast,
-         setToast] =
-    useState(null);
+  const [toast, setToast] = useState(null);
 
   //----------------------------------
   // Login
   //----------------------------------
 
-  const login =
-    async (email, password) => {
+  const login = async (email, password) => {
+    const response = await fetch("/api/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        password,
+      }),
+      credentials: "include",
+    });
 
-      const response =
-        await fetch("/api/login", {
-          method: "POST",
-          headers: {
-            "Content-Type":
-              "application/json"
-          },
-          body: JSON.stringify({
-            email,
-            password
-          }),
-          credentials: "include"
-        });
+    const data = await response.json();
 
-      const data =
-        await response.json();
+    setUser(data.user);
 
-      setUser(data.user);
+    setToken(data.accessToken);
 
-      setToken(
-        data.accessToken
-      );
-
-      localStorage.setItem(
-        "user",
-        JSON.stringify(
-          data.user
-        )
-      );
-    };
+    localStorage.setItem("user", JSON.stringify(data.user));
+  };
 
   //----------------------------------
   // Logout
   //----------------------------------
 
-  const logout =
-    async () => {
+  const logout = async () => {
+    try {
+      await fetch("/api/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch (error) {
+      console.error(error);
+    }
 
-      try {
+    setUser(null);
 
-        await fetch(
-          "/api/logout",
-          {
-            method: "POST",
-            credentials: "include"
-          }
-        );
+    setToken(null);
 
-      } catch (error) {
+    localStorage.clear();
 
-        console.error(error);
-      }
-
-      setUser(null);
-
-      setToken(null);
-
-      localStorage.clear();
-
-      navigate(
-        "/login",
-        { replace: true }
-      );
-    };
+    navigate("/login", { replace: true });
+  };
 
   //----------------------------------
   // Role Helpers
   //----------------------------------
 
-  const hasRole =
-    (...roles) =>
-      roles.some(role =>
-        user?.roles?.includes(
-          role
-        )
-      );
+  const hasRole = (...roles) =>
+    roles.some((role) => user?.roles?.includes(role));
 
   //----------------------------------
   // Add Role
   //----------------------------------
 
-  const addRole =
-    role => {
-
-      setUser(prev => ({
-        ...prev,
-        roles: [
-          ...new Set([
-            ...prev.roles,
-            role
-          ])
-        ]
-      }));
-    };
+  const addRole = (role) => {
+    setUser((prev) => ({
+      ...prev,
+      roles: [...new Set([...prev.roles, role])],
+    }));
+  };
 
   //----------------------------------
   // Remove Role
   //----------------------------------
 
-  const removeRole =
-    roleToRemove => {
+  const removeRole = (roleToRemove) => {
+    setUser((prev) => {
+      const updatedRoles = prev.roles.filter((role) => role !== roleToRemove);
 
-      setUser(prev => {
+      if (roleToRemove === "admin") {
+        setToast({
+          type: "warning",
+          message: "Administrator access removed. Redirecting...",
+        });
+      }
 
-        const updatedRoles =
-          prev.roles.filter(
-            role =>
-              role !==
-              roleToRemove
-          );
-
-        if (
-          roleToRemove ===
-          "admin"
-        ) {
-
-          setToast({
-            type:
-              "warning",
-            message:
-              "Administrator access removed. Redirecting..."
-          });
-        }
-
-        return {
-          ...prev,
-          roles:
-            updatedRoles
-        };
-      });
-    };
+      return {
+        ...prev,
+        roles: updatedRoles,
+      };
+    });
+  };
 
   //----------------------------------
   // Get Landing Page
   //----------------------------------
 
-  const getLandingPage =
-    currentUser => {
+  const getLandingPage = (currentUser) => {
+    if (currentUser?.roles?.includes("admin")) {
+      return "/admin-dashboard";
+    }
 
-      if (
-        currentUser?.roles?.includes(
-          "admin"
-        )
-      ) {
-        return (
-          "/admin-dashboard"
-        );
-      }
+    if (currentUser?.roles?.includes("manager")) {
+      return "/manager-dashboard";
+    }
 
-      if (
-        currentUser?.roles?.includes(
-          "manager"
-        )
-      ) {
-        return (
-          "/manager-dashboard"
-        );
-      }
+    if (currentUser?.roles?.includes("employee")) {
+      return "/employee-dashboard";
+    }
 
-      if (
-        currentUser?.roles?.includes(
-          "employee"
-        )
-      ) {
-        return (
-          "/employee-dashboard"
-        );
-      }
-
-      return (
-        "/access-pending"
-      );
-    };
+    return "/access-pending";
+  };
 
   //----------------------------------
   // Redirect After Role Change
   //----------------------------------
 
   useEffect(() => {
-
-    if (
-      !toast ||
-      !user
-    ) {
+    if (!toast || !user) {
       return;
     }
 
-    const timer =
-      setTimeout(() => {
+    const timer = setTimeout(() => {
+      navigate(getLandingPage(user), {
+        replace: true,
+      });
 
-        navigate(
-          getLandingPage(
-            user
-          ),
-          {
-            replace: true
-          }
-        );
+      setToast(null);
+    }, 3000);
 
-        setToast(
-          null
-        );
-
-      }, 3000);
-
-    return () =>
-      clearTimeout(
-        timer
-      );
-
-  }, [
-    toast,
-    user,
-    navigate
-  ]);
+    return () => clearTimeout(timer);
+  }, [toast, user, navigate]);
 
   //----------------------------------
   // Refresh User
   //----------------------------------
 
-  const refreshUser =
-    async () => {
+  const refreshUser = async () => {
+    try {
+      const response = await fetch("/api/me", {
+        credentials: "include",
+      });
 
-      try {
+      const data = await response.json();
 
-        const response =
-          await fetch(
-            "/api/me",
-            {
-              credentials:
-                "include"
-            }
-          );
-
-        const data =
-          await response.json();
-
-        setUser(
-          data.user
-        );
-
-      } catch (error) {
-
-        console.error(error);
-      }
-    };
+      setUser(data.user);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   //----------------------------------
 
   return (
-
     <AuthContext.Provider
       value={{
         user,
@@ -3295,108 +2464,58 @@ export function AuthProvider({
 
         refreshUser,
 
-        hasRole
+        hasRole,
       }}
     >
       {children}
 
-      {toast && (
-
-        <Toast
-          type={
-            toast.type
-          }
-          message={
-            toast.message
-          }
-        />
-
-      )}
-
+      {toast && <Toast type={toast.type} message={toast.message} />}
     </AuthContext.Provider>
-
   );
 }
 ```
 
-***
+---
 
 # Toast Component
 
-```jsx
-function Toast({
-  message,
-  type
-}) {
-
+```js
+function Toast({ message, type }) {
   return (
-
-    <div
-      className={`toast ${type}`}
-      role="alert"
-    >
+    <div className={`toast ${type}`} role="alert">
       {message}
     </div>
-
   );
 }
 ```
 
-***
+---
 
 # ProtectedRoute
 
-```jsx
-import {
-  Navigate
-} from "react-router-dom";
+```js
+import { Navigate } from "react-router-dom";
 
-import {
-  useAuth
-} from "./AuthContext";
+import { useAuth } from "./AuthContext";
 
-export default function ProtectedRoute({
-  children,
-  allowedRoles
-}) {
-
-  const {
-    user
-  } = useAuth();
+export default function ProtectedRoute({ children, allowedRoles }) {
+  const { user } = useAuth();
 
   if (!user) {
-
-    return (
-      <Navigate
-        to="/login"
-        replace
-      />
-    );
+    return <Navigate to="/login" replace />;
   }
 
-  const allowed =
-    allowedRoles.some(
-      role =>
-        user.roles.includes(
-          role
-        )
-    );
+  const allowed = allowedRoles.some((role) => user.roles.includes(role));
 
   if (!allowed) {
-
-    return (
-      <Navigate
-        to="/403"
-        replace
-      />
-    );
+    return <Navigate to="/403" replace />;
   }
 
   return children;
 }
 ```
 
-***
+---
 
 # Dynamic Role Change Flow
 
@@ -3428,7 +2547,7 @@ Redirect
 /manager-dashboard
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -3449,7 +2568,7 @@ This pattern works well with React Router, JWT Authentication, Context API, Redu
 
 For a production React application, I recommend using **react-hot-toast** or **react-toastify** because they support accessibility, positioning, custom themes, and auto-dismiss behaviour.
 
-***
+---
 
 # 1. Integrate Toast into a React App
 
@@ -3459,11 +2578,11 @@ For a production React application, I recommend using **react-hot-toast** or **r
 npm install react-hot-toast
 ```
 
-***
+---
 
 ## App.jsx
 
-```jsx
+```js
 import { Toaster } from "react-hot-toast";
 import Dashboard from "./Dashboard";
 
@@ -3472,10 +2591,7 @@ function App() {
     <>
       <Dashboard />
 
-      <Toaster
-        position="top-right"
-        reverseOrder={false}
-      />
+      <Toaster position="top-right" reverseOrder={false} />
     </>
   );
 }
@@ -3483,135 +2599,101 @@ function App() {
 export default App;
 ```
 
-***
+---
 
 ## Trigger Toast
 
-```jsx
+```js
 import toast from "react-hot-toast";
 
 function Dashboard() {
+  const handleRoleRemoved = () => {
+    toast.error("Administrator access removed");
+  };
 
-  const handleRoleRemoved =
-    () => {
-
-      toast.error(
-        "Administrator access removed"
-      );
-    };
-
-  return (
-    <button
-      onClick={
-        handleRoleRemoved
-      }
-    >
-      Remove Role
-    </button>
-  );
+  return <button onClick={handleRoleRemoved}>Remove Role</button>;
 }
 ```
 
-***
+---
 
 # 2. Custom Toast Styles
 
 ## Success Toast
 
-```jsx
-toast.success(
-  "Role Updated",
-  {
-    duration: 4000,
+```js
+toast.success("Role Updated", {
+  duration: 4000,
 
-    style: {
-      background: "#22c55e",
-      color: "#fff",
-      padding: "16px"
-    }
-  }
-);
+  style: {
+    background: "#22c55e",
+    color: "#fff",
+    padding: "16px",
+  },
+});
 ```
 
-***
+---
 
 ## Error Toast
 
-```jsx
-toast.error(
-  "Admin Access Removed",
-  {
-    duration: 5000,
+```js
+toast.error("Admin Access Removed", {
+  duration: 5000,
 
-    style: {
-      background: "#ef4444",
-      color: "white"
-    }
-  }
-);
+  style: {
+    background: "#ef4444",
+    color: "white",
+  },
+});
 ```
 
-***
+---
 
 ## Warning Toast
 
-```jsx
-toast(
-  "Your permissions changed",
-  {
-    icon: "⚠️",
+```js
+toast("Your permissions changed", {
+  icon: "⚠️",
 
-    style: {
-      background: "#f59e0b",
-      color: "#fff"
-    }
-  }
-);
+  style: {
+    background: "#f59e0b",
+    color: "#fff",
+  },
+});
 ```
 
-***
+---
 
 # 3. Toast with Role Removal + Delayed Redirect
 
 ## AuthContext
 
-```jsx
-import toast
-  from "react-hot-toast";
+```js
+import toast from "react-hot-toast";
 
-const removeRole =
-  roleToRemove => {
+const removeRole = (roleToRemove) => {
+  const updatedRoles = user.roles.filter((role) => role !== roleToRemove);
 
-    const updatedRoles =
-      user.roles.filter(
-        role =>
-          role !== roleToRemove
-      );
+  setUser({
+    ...user,
+    roles: updatedRoles,
+  });
 
-    setUser({
-      ...user,
-      roles: updatedRoles
-    });
+  toast.error("Admin access removed. Redirecting...");
 
-    toast.error(
-      "Admin access removed. Redirecting..."
+  setTimeout(() => {
+    navigate(
+      getLandingPage({
+        ...user,
+        roles: updatedRoles,
+      }),
     );
-
-    setTimeout(() => {
-
-      navigate(
-        getLandingPage({
-          ...user,
-          roles:
-            updatedRoles
-        })
-      );
-
-    }, 3000);
-  };
+  }, 3000);
+};
 ```
 
-***
+---
 
 ## Flow
 
@@ -3625,94 +2707,53 @@ Wait 3 Seconds
 Redirect Manager Dashboard
 ```
 
-***
+---
 
 # 4. Test Role Change Notifications
 
 ## Dashboard Component
 
-```jsx
+```js
 function Dashboard() {
+  const { removeRole } = useAuth();
 
-  const {
-    removeRole
-  } = useAuth();
-
-  return (
-    <button
-      onClick={() =>
-        removeRole(
-          "admin"
-        )
-      }
-    >
-      Remove Admin
-    </button>
-  );
+  return <button onClick={() => removeRole("admin")}>Remove Admin</button>;
 }
 ```
 
-***
+---
 
 # Jest + React Testing Library
 
-```jsx
-import {
-  render,
-  screen,
-  fireEvent
-} from "@testing-library/react";
+```js
+import { render, screen, fireEvent } from "@testing-library/react";
 
-test(
-  "shows role removal toast",
-  () => {
+test("shows role removal toast", () => {
+  render(<Dashboard />);
 
-    render(<Dashboard />);
+  fireEvent.click(screen.getByText("Remove Admin"));
 
-    fireEvent.click(
-      screen.getByText(
-        "Remove Admin"
-      )
-    );
-
-    expect(
-      screen.getByText(
-        /admin access removed/i
-      )
-    ).toBeInTheDocument();
-
-  }
-);
+  expect(screen.getByText(/admin access removed/i)).toBeInTheDocument();
+});
 ```
 
-***
+---
 
 # Test Redirect After Delay
 
-```jsx
+```js
 jest.useFakeTimers();
 
-test(
-  "redirects after role removal",
-  () => {
+test("redirects after role removal", () => {
+  removeRole("admin");
 
-    removeRole("admin");
+  jest.advanceTimersByTime(3000);
 
-    jest.advanceTimersByTime(
-      3000
-    );
-
-    expect(
-      mockNavigate
-    ).toHaveBeenCalledWith(
-      "/manager-dashboard"
-    );
-
-  }
-);
+  expect(mockNavigate).toHaveBeenCalledWith("/manager-dashboard");
+});
 ```
 
-***
+---
 
 # Enterprise Production Pattern
 
@@ -3732,7 +2773,7 @@ Redirect
 Dashboard Updated
 ```
 
-***
+---
 
 # Senior React Interview Answer
 

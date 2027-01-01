@@ -55,7 +55,7 @@ button.remove();
 
 Bad:
 
-```jsx
+```js
 useEffect(() => {
   window.addEventListener("resize", onResize);
 }, []);
@@ -67,7 +67,7 @@ Leaks after unmount.
 
 Good:
 
-```jsx
+```js
 useEffect(() => {
   window.addEventListener("resize", onResize);
 
@@ -80,4 +80,3 @@ useEffect(() => {
 Proper cleanup of event listeners is a common solution to memory leaks in React applications. [8](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HLS-SLF%20AI-interview%20reports/Myriad/AI_Inteview_Evaluation_Ankita%20Malviya_00003253.pdf?web=1)[2](https://frontendchecklist.io/rules/javascript/memory-leaks)
 
 ---
-

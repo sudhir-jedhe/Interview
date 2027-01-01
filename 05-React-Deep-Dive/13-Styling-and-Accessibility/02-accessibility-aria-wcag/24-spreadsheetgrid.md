@@ -2,46 +2,46 @@ Below is a **React + TypeScript Spreadsheet Grid** implementation suitable for f
 
 It covers:
 
-* Editable cells
-* Row/column headers
-* Keyboard navigation
-* Cell selection
-* Formula support like `=A1+B1`
-* Copy-friendly state structure
-* Scalable architecture discussion
+- Editable cells
+- Row/column headers
+- Keyboard navigation
+- Cell selection
+- Formula support like `=A1+B1`
+- Copy-friendly state structure
+- Scalable architecture discussion
 
-***
+---
 
 # Spreadsheet Grid Requirements
 
 ## Functional Requirements
 
-* Display grid with rows and columns
-* User can edit any cell
-* Support keyboard navigation:
-  * `ArrowUp`
-  * `ArrowDown`
-  * `ArrowLeft`
-  * `ArrowRight`
-  * `Enter`
-  * `Tab`
-* Support formulas:
-  * `=A1+B1`
-  * `=A1*B1`
-  * `=A1-B1`
-  * `=A1/B1`
-* Show computed value when cell is not editing
-* Show raw value while editing
+- Display grid with rows and columns
+- User can edit any cell
+- Support keyboard navigation:
+  - `ArrowUp`
+  - `ArrowDown`
+  - `ArrowLeft`
+  - `ArrowRight`
+  - `Enter`
+  - `Tab`
+- Support formulas:
+  - `=A1+B1`
+  - `=A1*B1`
+  - `=A1-B1`
+  - `=A1/B1`
+- Show computed value when cell is not editing
+- Show raw value while editing
 
 ## Non-Functional Requirements
 
-* Efficient rendering
-* Extensible for large data
-* Easy formula evaluation
-* Accessible table-like layout
-* Can be enhanced with virtualisation
+- Efficient rendering
+- Extensible for large data
+- Easy formula evaluation
+- Accessible table-like layout
+- Can be enhanced with virtualisation
 
-***
+---
 
 # Data Model
 
@@ -69,7 +69,7 @@ Example:
 }
 ```
 
-***
+---
 
 # Helper Functions
 
@@ -98,7 +98,7 @@ export function isFormula(value: string): boolean {
 
 export function getCellNumericValue(
   cellId: string,
-  gridData: Record<string, { rawValue: string; computedValue: string }>
+  gridData: Record<string, { rawValue: string; computedValue: string }>,
 ): number {
   const cell = gridData[cellId];
 
@@ -110,7 +110,7 @@ export function getCellNumericValue(
 }
 ```
 
-***
+---
 
 # Formula Evaluator
 
@@ -128,10 +128,7 @@ type Cell = {
 
 type GridData = Record<string, Cell>;
 
-export function evaluateFormula(
-  formula: string,
-  gridData: GridData
-): string {
+export function evaluateFormula(formula: string, gridData: GridData): string {
   try {
     let expression = formula.slice(1);
 
@@ -159,10 +156,7 @@ export function evaluateFormula(
   }
 }
 
-export function computeCellValue(
-  rawValue: string,
-  gridData: GridData
-): string {
+export function computeCellValue(rawValue: string, gridData: GridData): string {
   if (!rawValue) return "";
 
   if (rawValue.startsWith("=")) {
@@ -175,13 +169,13 @@ export function computeCellValue(
 
 > Interview note: In production, avoid `Function()` and use a real parser or expression evaluator. For interviews, this is acceptable if you mention the security trade-off.
 
-***
+---
 
 # Spreadsheet Component
 
 ## `SpreadsheetGrid.tsx`
 
-```tsx
+```js
 import React, { KeyboardEvent, useMemo, useState } from "react";
 import "./SpreadsheetGrid.css";
 import { computeCellValue } from "./formulaEvaluator";
@@ -394,7 +388,7 @@ const SpreadsheetGrid: React.FC<SpreadsheetGridProps> = ({
 export default SpreadsheetGrid;
 ```
 
-***
+---
 
 # CSS
 
@@ -470,13 +464,13 @@ export default SpreadsheetGrid;
 }
 ```
 
-***
+---
 
 # Usage
 
 ## `App.tsx`
 
-```tsx
+```js
 import SpreadsheetGrid from "./SpreadsheetGrid";
 
 export default function App() {
@@ -490,7 +484,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # Example Inputs
 
@@ -510,7 +504,7 @@ C1 = 30
 D1 = 60
 ```
 
-***
+---
 
 # Key Design Decisions
 
@@ -525,7 +519,7 @@ Cell[][]
 we store only edited cells:
 
 ```ts
-Record<string, Cell>
+Record<string, Cell>;
 ```
 
 This is memory efficient.
@@ -539,15 +533,15 @@ This is memory efficient.
 
 Useful for large spreadsheets where most cells are empty.
 
-***
+---
 
 ## 2. Raw Value vs Computed Value
 
 Each cell stores:
 
 ```ts
-rawValue
-computedValue
+rawValue;
+computedValue;
 ```
 
 Example:
@@ -561,11 +555,11 @@ Example:
 
 This allows:
 
-* Editing formulas
-* Displaying calculated results
-* Recalculating dependent cells
+- Editing formulas
+- Displaying calculated results
+- Recalculating dependent cells
 
-***
+---
 
 ## 3. Formula Evaluation
 
@@ -585,13 +579,13 @@ Then evaluated.
 
 In production, you would use:
 
-* Formula parser
-* Dependency graph
-* Cycle detection
-* Topological sorting
-* Worker thread for heavy calculation
+- Formula parser
+- Dependency graph
+- Cycle detection
+- Topological sorting
+- Worker thread for heavy calculation
 
-***
+---
 
 # Important Interview Follow-Ups
 
@@ -625,11 +619,11 @@ Render only visible cells
 
 Libraries:
 
-* `react-window`
-* `react-virtualized`
-* `@tanstack/react-virtual`
+- `react-window`
+- `react-virtualized`
+- `@tanstack/react-virtual`
 
-***
+---
 
 ## 2. How to Handle Formula Dependencies?
 
@@ -651,7 +645,7 @@ A1 → B1 → C1
 
 Then recalculate in topological order.
 
-***
+---
 
 ## 3. How to Detect Circular References?
 
@@ -674,7 +668,7 @@ BLACK = visited
 
 If we revisit a `GREY` node, there is a circular dependency.
 
-***
+---
 
 # Production Architecture
 
@@ -700,7 +694,7 @@ Grid Store
 Virtualised Renderer
 ```
 
-***
+---
 
 # Senior Interview Explanation
 
@@ -708,20 +702,20 @@ You can explain it like this:
 
 > I would model the spreadsheet using a sparse object map where each key is a cell ID like `A1` or `B2`. Each cell keeps both the raw input and computed value. For simple formulas, I parse references like `A1`, replace them with computed values, and evaluate the expression. For production scale, I would introduce a formula parser, dependency graph, cycle detection, and virtualised rendering to support thousands of rows efficiently.
 
-***
+---
 
 # Features to Add Next
 
 If you want to make this more advanced, add:
 
-* Cell range selection
-* Drag fill handle
-* Copy/paste support
-* Undo/redo stack
-* Formula autocomplete
-* Frozen rows and columns
-* Column resizing
-* Row resizing
-* Cell formatting
-* CSV import/export
-* Virtual scrolling
+- Cell range selection
+- Drag fill handle
+- Copy/paste support
+- Undo/redo stack
+- Formula autocomplete
+- Frozen rows and columns
+- Column resizing
+- Row resizing
+- Cell formatting
+- CSV import/export
+- Virtual scrolling

@@ -68,7 +68,7 @@ In the above test case, the timers for "One", "Two", "Three", and "Four" are set
 
 By overriding `setTimeout` and `clearTimeout`, you can capture all the timer IDs and clear them when needed with `clearAllTimeout()`. Depending on your requirements, you can use an array, a `Set`, or any other suitable data structure to store the timer IDs. This solution ensures that all active timers can be cleared efficiently before a page transition or any other event where cleanup is necessary.
 
-************************
+---
 
 # `clearAllTimeout.md`** – Detailed JavaScript Explanation**
 
@@ -128,11 +128,7 @@ Your first solution is the strongest of the three because it:
       callback.apply(this, callbackArgs);
     };
 
-    timerId = originalSetTimeout(
-      wrappedCallback,
-      delay,
-      ...args
-    );
+    timerId = originalSetTimeout(wrappedCallback, delay, ...args);
 
     timers.add(timerId);
 
@@ -200,11 +196,7 @@ window.setTimeout = function (callback, delay, ...args) {
     callback.apply(this, callbackArgs);
   };
 
-  timerId = originalSetTimeout(
-    wrappedCallback,
-    delay,
-    ...args
-  );
+  timerId = originalSetTimeout(wrappedCallback, delay, ...args);
 
   timers.add(timerId);
 
@@ -295,7 +287,7 @@ let timeoutIds = [];
 
 window.setTimeout = function (callback, delay, ...args) {
   const timerId = originalSetTimeout(() => {
-    timeoutIds = timeoutIds.filter(id => id !== timerId);
+    timeoutIds = timeoutIds.filter((id) => id !== timerId);
     callback(...args);
   }, delay);
 
@@ -307,11 +299,11 @@ window.setTimeout = function (callback, delay, ...args) {
 window.clearTimeout = function (timerId) {
   originalClearTimeout(timerId);
 
-  timeoutIds = timeoutIds.filter(id => id !== timerId);
+  timeoutIds = timeoutIds.filter((id) => id !== timerId);
 };
 
 function clearAllTimeout() {
-  timeoutIds.forEach(id => originalClearTimeout(id));
+  timeoutIds.forEach((id) => originalClearTimeout(id));
   timeoutIds = [];
 }
 ```
@@ -356,7 +348,7 @@ const timers = [];
 })();
 
 function clearAllTimeout() {
-  timers.forEach(timerId => clearTimeout(timerId));
+  timers.forEach((timerId) => clearTimeout(timerId));
 }
 ```
 
@@ -446,7 +438,7 @@ JavaScript executes callbacks on its event loop. Once a callback starts executin
 
 Imagine a component schedules multiple delayed actions.
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function Notification() {
@@ -632,7 +624,7 @@ const timers = [];
 timers.push(101);
 timers.push(102);
 
-timers = timers.filter(id => id !== 101);
+timers = timers.filter((id) => id !== 101);
 ```
 
 **Using a Set:**
@@ -682,7 +674,7 @@ function createTimerManager() {
 
   return {
     addTimer,
-    clearAllTimeout
+    clearAllTimeout,
   };
 }
 
@@ -842,7 +834,7 @@ const controller = new AbortController();
 async function loadData() {
   try {
     const response = await fetch("/api/users", {
-      signal: controller.signal
+      signal: controller.signal,
     });
 
     const data = await response.json();
@@ -913,11 +905,7 @@ The logic is similar to `clearAllTimeout()`, but we track interval IDs.
   const intervals = new Set();
 
   window.setInterval = function (callback, delay, ...args) {
-    const intervalId = originalSetInterval(
-      callback,
-      delay,
-      ...args
-    );
+    const intervalId = originalSetInterval(callback, delay, ...args);
 
     intervals.add(intervalId);
 
@@ -968,11 +956,7 @@ This is a more advanced question about JavaScript's `this` binding and function 
 Consider:
 
 ```javascript
-window.setTimeout.call(
-  window,
-  () => console.log("Hello"),
-  1000
-);
+window.setTimeout.call(window, () => console.log("Hello"), 1000);
 ```
 
 When overriding `setTimeout`, we should preserve the invocation context where possible.
@@ -997,11 +981,11 @@ A robust wrapper can use `Reflect.apply()`:
       return callback.apply(this, callbackArgs);
     };
 
-    timerId = Reflect.apply(
-      originalSetTimeout,
-      context,
-      [wrappedCallback, delay, ...args]
-    );
+    timerId = Reflect.apply(originalSetTimeout, context, [
+      wrappedCallback,
+      delay,
+      ...args,
+    ]);
 
     timers.add(timerId);
 
@@ -1039,11 +1023,7 @@ Reflect.apply(greet, user, ["Hello"]);
 In our timer wrapper:
 
 ```javascript
-Reflect.apply(
-  originalSetTimeout,
-  context,
-  [wrappedCallback, delay, ...args]
-);
+Reflect.apply(originalSetTimeout, context, [wrappedCallback, delay, ...args]);
 ```
 
 We preserve the receiver used when the replacement function was invoked.
@@ -1090,7 +1070,7 @@ Global modifications can leak between tests and create unexpected behavior.
 
 Manage timers locally within the component that creates them.
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function SearchNotification() {

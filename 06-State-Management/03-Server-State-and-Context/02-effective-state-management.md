@@ -6,7 +6,7 @@ Instead of using multiple separate state variables for related data, consider gr
 
 **Example:**
 
-```jsx
+```js
 // Instead of separate state variables:
 const [name, setName] = useState("");
 const [age, setAge] = useState("");
@@ -29,7 +29,7 @@ State variables should not contradict each other, as this could introduce bugs a
 
 If you have a `isLoggedIn` state and a `user` state, ensure that the user state is only updated when `isLoggedIn` is true. Don't store contradictory data that would require complex checks to keep everything in sync.
 
-```jsx
+```js
 const [isLoggedIn, setIsLoggedIn] = useState(false);
 const [user, setUser] = useState(null);
 
@@ -49,7 +49,7 @@ If a piece of data can be derived from other state or props, there's no need to 
 
 **Example:**
 
-```jsx
+```js
 const [price, setPrice] = useState(100);
 const [quantity, setQuantity] = useState(2);
 
@@ -65,7 +65,7 @@ Avoid duplicating data across multiple state variables. Redundant state makes it
 
 **Example:**
 
-```jsx
+```js
 const [firstName, setFirstName] = useState("");
 const [lastName, setLastName] = useState("");
 const [fullName, setFullName] = useState("");
@@ -84,7 +84,7 @@ Deeply nested state can lead to more complicated updates, as React’s state set
 
 Instead of:
 
-```jsx
+```js
 const [user, setUser] = useState({
   name: { first: "", last: "" },
   address: { street: "", city: "" },
@@ -93,7 +93,7 @@ const [user, setUser] = useState({
 
 Flatten it to:
 
-```jsx
+```js
 const [user, setUser] = useState({
   firstName: "",
   lastName: "",

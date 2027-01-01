@@ -14,7 +14,7 @@ Top → Bottom
 Bottom → Top
 ```
 
-***
+---
 
 ### Default Phase?
 
@@ -22,25 +22,21 @@ Bottom → Top
 Bubbling
 ```
 
-***
+---
 
 ### How to Enable Capture?
 
 ```javascript
-addEventListener(
-  "click",
-  handler,
-  true
-);
+addEventListener("click", handler, true);
 ```
 
 or in React:
 
-```jsx
-onClickCapture
+```js
+onClickCapture;
 ```
 
-***
+---
 
 ### Why Event Delegation?
 
@@ -50,5 +46,4 @@ Better Performance
 Handles Dynamic Elements
 ```
 
-***
-
+---

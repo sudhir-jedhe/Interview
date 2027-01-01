@@ -113,9 +113,9 @@ export default defineConfig({
     react(),
     visualizer({
       open: true,
-      filename: "stats.html"
-    })
-  ]
+      filename: "stats.html",
+    }),
+  ],
 });
 ```
 
@@ -155,15 +155,15 @@ Suppose you have this JavaScript code:
 
 ```javascript
 function formatCurrency(amount) {
-    return "₹" + amount;
+  return "₹" + amount;
 }
 
 function formatDate(date) {
-    return new Date(date).toLocaleDateString();
+  return new Date(date).toLocaleDateString();
 }
 
 function calculateTax(amount) {
-    return amount * 0.18;
+  return amount * 0.18;
 }
 
 console.log(formatCurrency(5000));
@@ -175,7 +175,7 @@ Removes unused functions such as `formatDate()` and `calculateTax()`.
 
 ```javascript
 function formatCurrency(amount) {
-    return "₹" + amount;
+  return "₹" + amount;
 }
 
 console.log(formatCurrency(5000));
@@ -186,7 +186,10 @@ console.log(formatCurrency(5000));
 Shortens and compresses the remaining code:
 
 ```javascript
-function a(b){return"₹"+b}console.log(a(5000));
+function a(b) {
+  return "₹" + b;
+}
+console.log(a(5000));
 ```
 
 ### **2. Comparison table**
@@ -267,7 +270,7 @@ The bundler can remove the unused `formatDate` and `calculateTax` exports.
 
 Result
 
- Smaller production bundle by eliminating unused code.
+Smaller production bundle by eliminating unused code.
 
 ## **2. Code Splitting – Divide the bundle**
 
@@ -311,7 +314,7 @@ The bundler can create a separate chunk for `Reports`.
 
 Result
 
- Smaller initial JavaScript bundle.
+Smaller initial JavaScript bundle.
 
 ## **3. Lazy Loading – Load when required**
 
@@ -361,7 +364,7 @@ When the user visits `/reports`, React loads the Reports component's JavaScript 
 
 Result
 
- Reports JavaScript is downloaded when needed instead of being required for the initial dashboard load.
+Reports JavaScript is downloaded when needed instead of being required for the initial dashboard load.
 
 ## **4. Comparison table**
 
@@ -395,7 +398,7 @@ Download chunks when required
 
 **Optimized initial application loading**
 
-*Note: This is a conceptual sequence. In practice, bundlers perform tree shaking and chunk generation during the same build process.*
+_Note: This is a conceptual sequence. In practice, bundlers perform tree shaking and chunk generation during the same build process._
 
 ## **6. Senior React interview answer**
 
@@ -431,7 +434,7 @@ Let's use a banking dashboard with Dashboard, Accounts, Transactions, Investment
 
 Interview approach
 
- Measure → Analyze → Optimize → Verify.
+Measure → Analyze → Optimize → Verify.
 
 ### **Step 1: Analyze the bundle**
 
@@ -463,9 +466,9 @@ export default defineConfig({
       filename: "stats.html",
       open: true,
       gzipSize: true,
-      brotliSize: true
-    })
-  ]
+      brotliSize: true,
+    }),
+  ],
 });
 ```
 
@@ -544,9 +547,11 @@ Incorrect implementation:
 ```javascript
 import Reports from "./Reports";
 
-const LazyReports = lazy(() => Promise.resolve({
-  default: Reports
-}));
+const LazyReports = lazy(() =>
+  Promise.resolve({
+    default: Reports,
+  }),
+);
 ```
 
 In the incorrect example, `Reports` is already statically imported, so its code may remain in the initial bundle.
@@ -590,7 +595,7 @@ Finally, I would compare the initial JavaScript transfer size before and after t
 
 Main solution
 
- Suspense fallback + Error Boundary.
+Suspense fallback + Error Boundary.
 
 A blank screen usually indicates that the application does not provide appropriate loading UI while the lazy component is being downloaded, or that a loading failure is not handled.
 
@@ -598,7 +603,7 @@ A blank screen usually indicates that the application does not provide appropria
 
 Instead of showing a blank screen, display a skeleton or loading component.
 
-```jsx
+```js
 import { lazy, Suspense } from "react";
 
 const Reports = lazy(() => import("./Reports"));
@@ -628,7 +633,7 @@ What happens if the chunk download fails because of a network problem?
 
 `Suspense` handles the loading state, but it does not handle rejected lazy imports. An Error Boundary can catch the resulting rendering error.
 
-```jsx
+```js
 import React from "react";
 
 class ErrorBoundary extends React.Component {
@@ -646,9 +651,7 @@ class ErrorBoundary extends React.Component {
       return (
         <div>
           <h3>Unable to load Reports</h3>
-          <button onClick={() => window.location.reload()}>
-            Retry
-          </button>
+          <button onClick={() => window.location.reload()}>Retry</button>
         </div>
       );
     }
@@ -742,7 +745,7 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/banking/"
+  base: "/banking/",
 });
 ```
 
@@ -833,9 +836,7 @@ In a banking application:
 ```javascript
 import { lazy, Suspense } from "react";
 
-const InvestmentChart = lazy(
-  () => import("./InvestmentChart")
-);
+const InvestmentChart = lazy(() => import("./InvestmentChart"));
 
 function InvestmentPage() {
   return (
@@ -899,7 +900,7 @@ My approach is to use route-based code splitting as the primary strategy and com
 4. How would you implement route-based code splitting with React Router?
 5. How would you measure whether code splitting actually improved LCP?
 
-These five follow-ups are useful next steps for mastering production-level React performance. 
+These five follow-ups are useful next steps for mastering production-level React performance.
 
 # **Senior React Developer – Advanced Code Splitting & Lazy Loading**
 
@@ -924,9 +925,7 @@ Imagine a banking dashboard.
 ```javascript
 import { lazy, Suspense } from "react";
 
-const InvestmentChart = lazy(
-  () => import("./InvestmentChart")
-);
+const InvestmentChart = lazy(() => import("./InvestmentChart"));
 
 function InvestmentPage() {
   return (
@@ -958,11 +957,7 @@ const loadReports = () => import("./Reports");
 
 function ReportsLink() {
   return (
-    <a
-      href="/reports"
-      onMouseEnter={loadReports}
-      onFocus={loadReports}
-    >
+    <a href="/reports" onMouseEnter={loadReports} onFocus={loadReports}>
       Reports
     </a>
   );
@@ -1013,7 +1008,7 @@ class LazyErrorBoundary extends React.Component {
     super(props);
 
     this.state = {
-      hasError: false
+      hasError: false,
     };
   }
 
@@ -1037,19 +1032,15 @@ One important detail: simply resetting the Error Boundary may not retry the fail
 
 For a retryable feature, we can create a lazy component factory and use a new component identity for each retry.
 
-```jsx
+```js
 import React, { lazy, Suspense, useState } from "react";
 
-const createReportsComponent = () =>
-  lazy(() => import("./Reports"));
+const createReportsComponent = () => lazy(() => import("./Reports"));
 
 function ReportsFeature() {
   const [attempt, setAttempt] = useState(0);
 
-  const Reports = React.useMemo(
-    () => createReportsComponent(),
-    [attempt]
-  );
+  const Reports = React.useMemo(() => createReportsComponent(), [attempt]);
 
   return (
     <LazyErrorBoundary
@@ -1057,9 +1048,7 @@ function ReportsFeature() {
       fallback={
         <div>
           <p>Unable to load Reports.</p>
-          <button onClick={() => setAttempt(v => v + 1)}>
-            Retry
-          </button>
+          <button onClick={() => setAttempt((v) => v + 1)}>Retry</button>
         </div>
       }
     >
@@ -1110,9 +1099,7 @@ This is a good question for testing deeper React knowledge.
 When we write:
 
 ```javascript
-const Reports = React.lazy(
-  () => import("./Reports")
-);
+const Reports = React.lazy(() => import("./Reports"));
 ```
 
 React does not immediately download the Reports module.
@@ -1126,18 +1113,23 @@ Consider this sequence:
 1. **React starts rendering Reports**
 
    React encounters the lazy component.
+
 2. **Module is not loaded yet**
 
    React.lazy starts the dynamic import and its promise is pending.
+
 3. **React suspends rendering**
 
    The lazy component communicates the pending promise (a thenable) to React.
+
 4. **Suspense displays fallback**
 
    React renders the nearest Suspense fallback, such as a skeleton loader.
+
 5. **Module download completes**
 
    The import promise resolves, and React schedules the suspended rendering work again.
+
 6. **Reports component renders**
 
    React uses the loaded module and displays the actual component.
@@ -1224,11 +1216,7 @@ src/
 
 ```javascript
 import { lazy, Suspense } from "react";
-import {
-  BrowserRouter,
-  Routes,
-  Route
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Accounts = lazy(() => import("./pages/Accounts"));
@@ -1271,28 +1259,25 @@ Each route can have a separate JavaScript chunk, although bundlers may also crea
 For an application using React Router's data router APIs, we can use its `lazy` route property.
 
 ```javascript
-import {
-  createBrowserRouter,
-  RouterProvider
-} from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    lazy: () => import("./pages/Dashboard")
+    lazy: () => import("./pages/Dashboard"),
   },
   {
     path: "/accounts",
-    lazy: () => import("./pages/Accounts")
+    lazy: () => import("./pages/Accounts"),
   },
   {
     path: "/transactions",
-    lazy: () => import("./pages/Transactions")
+    lazy: () => import("./pages/Transactions"),
   },
   {
     path: "/reports",
-    lazy: () => import("./pages/Reports")
-  }
+    lazy: () => import("./pages/Reports"),
+  },
 ]);
 
 function App() {
@@ -1355,7 +1340,7 @@ Good LCP target:
 
 Good LCP
 
- ≤ 2.5 seconds at the 75th percentile.
+≤ 2.5 seconds at the 75th percentile.
 
 ### **Step 1: Measure before optimization**
 
@@ -1591,11 +1576,7 @@ const loadReports = () => import("./Reports");
 
 function ReportsLink() {
   return (
-    <Link
-      to="/reports"
-      onMouseEnter={loadReports}
-      onFocus={loadReports}
-    >
+    <Link to="/reports" onMouseEnter={loadReports} onFocus={loadReports}>
       Reports
     </Link>
   );
@@ -1668,14 +1649,16 @@ import { test, expect } from "@playwright/test";
 test("Reports navigation works", async ({ page }) => {
   await page.goto("/");
 
-  await page.getByRole("link", {
-    name: "Reports"
-  }).click();
+  await page
+    .getByRole("link", {
+      name: "Reports",
+    })
+    .click();
 
   await expect(
     page.getByRole("heading", {
-      name: "Reports"
-    })
+      name: "Reports",
+    }),
   ).toBeVisible();
 });
 ```
@@ -1797,7 +1780,7 @@ function handleReportsClick() {
 
 Inside the Reports page:
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function Reports() {
@@ -1807,17 +1790,14 @@ function Reports() {
     performance.measure(
       "reports-navigation",
       "reports-navigation-start",
-      "reports-navigation-ready"
+      "reports-navigation-ready",
     );
 
-    const measurement = performance.getEntriesByName(
-      "reports-navigation"
-    ).at(-1);
+    const measurement = performance
+      .getEntriesByName("reports-navigation")
+      .at(-1);
 
-    console.log(
-      "Reports navigation:",
-      measurement?.duration
-    );
+    console.log("Reports navigation:", measurement?.duration);
   }, []);
 
   return <h1>Reports</h1>;
@@ -1841,13 +1821,9 @@ Example prefetch:
 ```javascript
 const loadReports = () => import("./Reports");
 
-<Link
-  to="/reports"
-  onMouseEnter={loadReports}
-  onFocus={loadReports}
->
+<Link to="/reports" onMouseEnter={loadReports} onFocus={loadReports}>
   Reports
-</Link>
+</Link>;
 ```
 
 Then repeat the same navigation tests.
@@ -1885,26 +1861,22 @@ npm install web-vitals
 Create `performanceMonitoring.js`:
 
 ```javascript
-import {
-  onLCP,
-  onINP,
-  onCLS
-} from "web-vitals";
+import { onLCP, onINP, onCLS } from "web-vitals";
 
 function sendMetric(metric) {
   fetch("/api/performance-metrics", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       name: metric.name,
       value: metric.value,
       rating: metric.rating,
       id: metric.id,
-      page: window.location.pathname
+      page: window.location.pathname,
     }),
-    keepalive: true
+    keepalive: true,
   });
 }
 
@@ -1982,9 +1954,9 @@ Example performance budgets:
 ```javascript
 const performanceBudget = {
   initialJsTransfer: 2000, // KB
-  lcp: 2500,                // ms
-  inp: 200,                 // ms
-  cls: 0.1
+  lcp: 2500, // ms
+  inp: 200, // ms
+  cls: 0.1,
 };
 ```
 

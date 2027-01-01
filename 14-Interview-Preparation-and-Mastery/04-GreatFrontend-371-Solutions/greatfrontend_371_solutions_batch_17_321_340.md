@@ -12,8 +12,8 @@ Implement an `EventEmitter` class with `on(eventName, listener)`, `off(eventName
 
 ### Input / Output
 
-* **Input:** `emitter.on('foo', fn); emitter.emit('foo', 1, 2); emitter.off('foo', fn);`
-* **Output:** `emit` returns `true` if the event had listeners, `false` otherwise.
+- **Input:** `emitter.on('foo', fn); emitter.emit('foo', 1, 2); emitter.off('foo', fn);`
+- **Output:** `emit` returns `true` if the event had listeners, `false` otherwise.
 
 ### Solution (JS)
 
@@ -58,8 +58,8 @@ Implement `deepEqual(valueA, valueB)` to determine whether two values (primitive
 
 ### Input / Output
 
-* **Input:** `deepEqual({ a: [1, 2] }, { a: [1, 2] })`
-* **Output:** `true`
+- **Input:** `deepEqual({ a: [1, 2] }, { a: [1, 2] })`
+- **Output:** `true`
 
 ### Solution (JS)
 
@@ -70,8 +70,8 @@ export function deepEqual(valueA, valueB) {
   if (
     valueA === null ||
     valueB === null ||
-    typeof valueA !== 'object' ||
-    typeof valueB !== 'object'
+    typeof valueA !== "object" ||
+    typeof valueB !== "object"
   ) {
     return false;
   }
@@ -92,7 +92,7 @@ export function deepEqual(valueA, valueB) {
   return keysA.every(
     (key) =>
       Object.prototype.hasOwnProperty.call(valueB, key) &&
-      deepEqual(valueA[key], valueB[key])
+      deepEqual(valueA[key], valueB[key]),
   );
 }
 ```
@@ -107,40 +107,43 @@ Build a contact form with `name`, `email`, and `message` fields that submits use
 
 ### Input / Output
 
-* **Input:** User fills out form fields and clicks "Send".
-* **Output:** Submits JSON payload and displays a success/error alert.
+- **Input:** User fills out form fields and clicks "Send".
+- **Output:** Submits JSON payload and displays a success/error alert.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function ContactForm({ apiUrl }) {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const [status, setStatus] = useState('');
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState("");
 
   async function handleSubmit(e) {
     e.preventDefault();
     try {
       const res = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message }),
       });
-      if (!res.ok) throw new Error('Submission failed');
-      setStatus('Thank you! Your message has been sent.');
-      setName('');
-      setEmail('');
-      setMessage('');
+      if (!res.ok) throw new Error("Submission failed");
+      setStatus("Thank you! Your message has been sent.");
+      setName("");
+      setEmail("");
+      setMessage("");
     } catch {
-      setStatus('Error submitting form. Please try again.');
+      setStatus("Error submitting form. Please try again.");
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 8, maxWidth: 320 }}>
+    <form
+      onSubmit={handleSubmit}
+      style={{ display: "grid", gap: 8, maxWidth: 320 }}
+    >
       <input
         type="text"
         name="name"
@@ -181,30 +184,30 @@ Build a signup form with client-side validation for `username`, `email`, `passwo
 
 ### Input / Output
 
-* **Input:** Form fields (`username`, `email`, `password`, `confirmPassword`).
-* **Output:** Displays validation errors or submits to API.
+- **Input:** Form fields (`username`, `email`, `password`, `confirmPassword`).
+- **Output:** Displays validation errors or submits to API.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function SignupForm({ apiUrl }) {
   const [form, setForm] = useState({
-    username: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
+    username: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
   });
   const [errors, setErrors] = useState({});
 
   function validate() {
     const errs = {};
-    if (form.username.length < 4) errs.username = 'Min 4 characters';
-    if (!/\S+@\S+\.\S+/.test(form.email)) errs.email = 'Invalid email';
-    if (form.password.length < 6) errs.password = 'Min 6 characters';
+    if (form.username.length < 4) errs.username = "Min 4 characters";
+    if (!/\S+@\S+\.\S+/.test(form.email)) errs.email = "Invalid email";
+    if (form.password.length < 6) errs.password = "Min 6 characters";
     if (form.password !== form.confirmPassword) {
-      errs.confirmPassword = 'Passwords do not match';
+      errs.confirmPassword = "Passwords do not match";
     }
     return errs;
   }
@@ -216,8 +219,8 @@ export function SignupForm({ apiUrl }) {
     if (Object.keys(errs).length > 0) return;
 
     await fetch(apiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),
     });
   }
@@ -226,15 +229,43 @@ export function SignupForm({ apiUrl }) {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 8, maxWidth: 320 }}>
-      <input placeholder="Username" value={form.username} onChange={onChange('username')} />
-      {errors.username && <small style={{ color: 'red' }}>{errors.username}</small>}
-      <input type="email" placeholder="Email" value={form.email} onChange={onChange('email')} />
-      {errors.email && <small style={{ color: 'red' }}>{errors.email}</small>}
-      <input type="password" placeholder="Password" value={form.password} onChange={onChange('password')} />
-      {errors.password && <small style={{ color: 'red' }}>{errors.password}</small>}
-      <input type="password" placeholder="Confirm Password" value={form.confirmPassword} onChange={onChange('confirmPassword')} />
-      {errors.confirmPassword && <small style={{ color: 'red' }}>{errors.confirmPassword}</small>}
+    <form
+      onSubmit={handleSubmit}
+      style={{ display: "grid", gap: 8, maxWidth: 320 }}
+    >
+      <input
+        placeholder="Username"
+        value={form.username}
+        onChange={onChange("username")}
+      />
+      {errors.username && (
+        <small style={{ color: "red" }}>{errors.username}</small>
+      )}
+      <input
+        type="email"
+        placeholder="Email"
+        value={form.email}
+        onChange={onChange("email")}
+      />
+      {errors.email && <small style={{ color: "red" }}>{errors.email}</small>}
+      <input
+        type="password"
+        placeholder="Password"
+        value={form.password}
+        onChange={onChange("password")}
+      />
+      {errors.password && (
+        <small style={{ color: "red" }}>{errors.password}</small>
+      )}
+      <input
+        type="password"
+        placeholder="Confirm Password"
+        value={form.confirmPassword}
+        onChange={onChange("confirmPassword")}
+      />
+      {errors.confirmPassword && (
+        <small style={{ color: "red" }}>{errors.confirmPassword}</small>
+      )}
       <button type="submit">Sign Up</button>
     </form>
   );
@@ -251,22 +282,34 @@ Build the classic Holy Grail layout consisting of a full-width header, a 3-colum
 
 ### Input / Output
 
-* **Input:** None.
-* **Output:** Full-viewport responsive flexbox/grid layout.
+- **Input:** None.
+- **Output:** Full-viewport responsive flexbox/grid layout.
 
 ### Solution (React)
 
-```jsx
+```js
 export function HolyGrail() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      <header style={{ background: '#fb923c', height: 60, padding: 12 }}>Header</header>
-      <div style={{ display: 'flex', flex: 1 }}>
-        <nav style={{ background: '#f87171', width: 120, padding: 12 }}>Navigation</nav>
-        <main style={{ background: '#fef08a', flex: 1, padding: 12 }}>Main Content</main>
-        <aside style={{ background: '#f87171', width: 120, padding: 12 }}>Sidebar</aside>
+    <div
+      style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}
+    >
+      <header style={{ background: "#fb923c", height: 60, padding: 12 }}>
+        Header
+      </header>
+      <div style={{ display: "flex", flex: 1 }}>
+        <nav style={{ background: "#f87171", width: 120, padding: 12 }}>
+          Navigation
+        </nav>
+        <main style={{ background: "#fef08a", flex: 1, padding: 12 }}>
+          Main Content
+        </main>
+        <aside style={{ background: "#f87171", width: 120, padding: 12 }}>
+          Sidebar
+        </aside>
       </div>
-      <footer style={{ background: '#9ca3af', height: 80, padding: 12 }}>Footer</footer>
+      <footer style={{ background: "#9ca3af", height: 80, padding: 12 }}>
+        Footer
+      </footer>
     </div>
   );
 }
@@ -282,12 +325,12 @@ Build a social post card component displaying the author's avatar, name, handle,
 
 ### Input / Output
 
-* **Input:** `{ avatar, name, handle, date, message, replyCount, retweetCount, likeCount }`
-* **Output:** Styled social post card.
+- **Input:** `{ avatar, name, handle, date, message, replyCount, retweetCount, likeCount }`
+- **Output:** Styled social post card.
 
 ### Solution (React)
 
-```jsx
+```js
 export function Tweet({
   avatar,
   name,
@@ -299,16 +342,31 @@ export function Tweet({
   likeCount = 0,
 }) {
   return (
-    <article style={{ display: 'flex', gap: 12, padding: 16, border: '1px solid #e5e7eb', borderRadius: 12, maxWidth: 480 }}>
-      <img src={avatar} alt={name} style={{ width: 48, height: 48, borderRadius: '50%' }} />
+    <article
+      style={{
+        display: "flex",
+        gap: 12,
+        padding: 16,
+        border: "1px solid #e5e7eb",
+        borderRadius: 12,
+        maxWidth: 480,
+      }}
+    >
+      <img
+        src={avatar}
+        alt={name}
+        style={{ width: 48, height: 48, borderRadius: "50%" }}
+      />
       <div style={{ flex: 1 }}>
-        <div style={{ display: 'flex', gap: 6, alignItems: 'baseline' }}>
+        <div style={{ display: "flex", gap: 6, alignItems: "baseline" }}>
           <strong>{name}</strong>
-          <span style={{ color: '#6b7280' }}>@{handle}</span>
-          <span style={{ color: '#6b7280' }}>· {date}</span>
+          <span style={{ color: "#6b7280" }}>@{handle}</span>
+          <span style={{ color: "#6b7280" }}>· {date}</span>
         </div>
-        <p style={{ margin: '6px 0' }}>{message}</p>
-        <div style={{ display: 'flex', gap: 24, color: '#6b7280', fontSize: 14 }}>
+        <p style={{ margin: "6px 0" }}>{message}</p>
+        <div
+          style={{ display: "flex", gap: 24, color: "#6b7280", fontSize: 14 }}
+        >
           <span>💬 {replyCount}</span>
           <span>🔁 {retweetCount}</span>
           <span>❤️ {likeCount}</span>
@@ -329,8 +387,8 @@ Implement a polyfill `myAt(index)` on `Array.prototype` that returns the element
 
 ### Input / Output
 
-* **Input:** `[10, 20, 30].myAt(-1)`
-* **Output:** `30`
+- **Input:** `[10, 20, 30].myAt(-1)`
+- **Output:** `30`
 
 ### Solution (JS)
 
@@ -353,20 +411,20 @@ Build a star rating component showing a row of star icons where users can hover 
 
 ### Input / Output
 
-* **Input:** `{ max = 5, value, onChange }`
-* **Output:** Interactive React Star Rating widget.
+- **Input:** `{ max = 5, value, onChange }`
+- **Output:** Interactive React Star Rating widget.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function StarRating({ max = 5, value = 0, onChange }) {
   const [hovered, setHovered] = useState(null);
   const displayRating = hovered ?? value;
 
   return (
-    <div style={{ display: 'flex', gap: 4 }}>
+    <div style={{ display: "flex", gap: 4 }}>
       {Array.from({ length: max }, (_, i) => {
         const starVal = i + 1;
         return (
@@ -378,11 +436,11 @@ export function StarRating({ max = 5, value = 0, onChange }) {
             onMouseEnter={() => setHovered(starVal)}
             onMouseLeave={() => setHovered(null)}
             style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
+              background: "none",
+              border: "none",
+              cursor: "pointer",
               fontSize: 28,
-              color: starVal <= displayRating ? '#eab308' : '#d1d5db',
+              color: starVal <= displayRating ? "#eab308" : "#d1d5db",
             }}
           >
             ★
@@ -404,17 +462,17 @@ Build a temperature converter widget that converts bidirectionally between Celsi
 
 ### Input / Output
 
-* **Input:** Numeric input in either Celsius or Fahrenheit field.
-* **Output:** Corresponding converted value rounded to 4 decimal places.
+- **Input:** Numeric input in either Celsius or Fahrenheit field.
+- **Output:** Corresponding converted value rounded to 4 decimal places.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function TemperatureConverter() {
-  const [celsius, setCelsius] = useState('');
-  const [fahrenheit, setFahrenheit] = useState('');
+  const [celsius, setCelsius] = useState("");
+  const [fahrenheit, setFahrenheit] = useState("");
 
   function format(num) {
     return /\.\d{5}/.test(String(num)) ? Number(num.toFixed(4)) : num;
@@ -423,8 +481,8 @@ export function TemperatureConverter() {
   function onCelsiusChange(e) {
     const val = e.target.value;
     setCelsius(val);
-    if (val === '' || Number.isNaN(Number(val))) {
-      setFahrenheit('');
+    if (val === "" || Number.isNaN(Number(val))) {
+      setFahrenheit("");
     } else {
       setFahrenheit(String(format((Number(val) * 9) / 5 + 32)));
     }
@@ -433,21 +491,23 @@ export function TemperatureConverter() {
   function onFahrenheitChange(e) {
     const val = e.target.value;
     setFahrenheit(val);
-    if (val === '' || Number.isNaN(Number(val))) {
-      setCelsius('');
+    if (val === "" || Number.isNaN(Number(val))) {
+      setCelsius("");
     } else {
       setCelsius(String(format(((Number(val) - 32) * 5) / 9)));
     }
   }
 
   return (
-    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+    <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
       <label>
-        Celsius: <input type="number" value={celsius} onChange={onCelsiusChange} />
+        Celsius:{" "}
+        <input type="number" value={celsius} onChange={onCelsiusChange} />
       </label>
       <span>=</span>
       <label>
-        Fahrenheit: <input type="number" value={fahrenheit} onChange={onFahrenheitChange} />
+        Fahrenheit:{" "}
+        <input type="number" value={fahrenheit} onChange={onFahrenheitChange} />
       </label>
     </div>
   );
@@ -464,16 +524,16 @@ Build a live digital clock that displays the current time in `HH:MM:SS` format u
 
 ### Input / Output
 
-* **Input:** System clock.
-* **Output:** Live `HH:MM:SS` digital clock component.
+- **Input:** System clock.
+- **Output:** Live `HH:MM:SS` digital clock component.
 
 ### Solution (React)
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 function pad(n) {
-  return String(n).padStart(2, '0');
+  return String(n).padStart(2, "0");
 }
 
 export function DigitalClock() {
@@ -492,12 +552,12 @@ export function DigitalClock() {
     <time
       dateTime={`${hours}:${minutes}:${seconds}`}
       style={{
-        display: 'inline-block',
-        fontFamily: 'monospace',
+        display: "inline-block",
+        fontFamily: "monospace",
         fontSize: 36,
-        padding: '12px 24px',
-        background: '#111827',
-        color: '#22c55e',
+        padding: "12px 24px",
+        background: "#111827",
+        color: "#22c55e",
         borderRadius: 8,
       }}
     >
@@ -517,12 +577,12 @@ Build a Progress Bar component that displays the percentage completion of an ope
 
 ### Input / Output
 
-* **Input:** `{ value: number }` (0 to 100)
-* **Output:** Accessible progress bar (`role="progressbar"`).
+- **Input:** `{ value: number }` (0 to 100)
+- **Output:** Accessible progress bar (`role="progressbar"`).
 
 ### Solution (React)
 
-```jsx
+```js
 const MIN = 0;
 const MAX = 100;
 
@@ -530,7 +590,15 @@ export function ProgressBar({ value = 0 }) {
   const clamped = Math.min(Math.max(value, MIN), MAX);
 
   return (
-    <div style={{ width: '100%', height: 20, background: '#e5e7eb', borderRadius: 8, overflow: 'hidden' }}>
+    <div
+      style={{
+        width: "100%",
+        height: 20,
+        background: "#e5e7eb",
+        borderRadius: 8,
+        overflow: "hidden",
+      }}
+    >
       <div
         role="progressbar"
         aria-valuenow={clamped}
@@ -538,13 +606,13 @@ export function ProgressBar({ value = 0 }) {
         aria-valuemax={MAX}
         style={{
           width: `${clamped}%`,
-          height: '100%',
-          background: '#2563eb',
-          color: '#fff',
-          textAlign: 'center',
+          height: "100%",
+          background: "#2563eb",
+          color: "#fff",
+          textAlign: "center",
           fontSize: 12,
-          lineHeight: '20px',
-          transition: 'width 200ms ease',
+          lineHeight: "20px",
+          transition: "width 200ms ease",
         }}
       >
         {clamped}%
@@ -564,27 +632,27 @@ Build a Todo List component allowing users to add new tasks and delete existing 
 
 ### Input / Output
 
-* **Input:** Text input for new task + Submit / Delete button clicks.
-* **Output:** Interactive React Todo List.
+- **Input:** Text input for new task + Submit / Delete button clicks.
+- **Output:** Interactive React Todo List.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function TodoList() {
   const [tasks, setTasks] = useState([
-    { id: 1, label: 'Walk the dog' },
-    { id: 2, label: 'Water the plants' },
+    { id: 1, label: "Walk the dog" },
+    { id: 2, label: "Water the plants" },
   ]);
-  const [newTask, setNewTask] = useState('');
+  const [newTask, setNewTask] = useState("");
 
   function addTask(e) {
     e.preventDefault();
     const trimmed = newTask.trim();
     if (!trimmed) return;
     setTasks((prev) => [...prev, { id: Date.now(), label: trimmed }]);
-    setNewTask('');
+    setNewTask("");
   }
 
   function deleteTask(id) {
@@ -625,23 +693,21 @@ Implement `camelCaseKeys(object)` to recursively convert all `snake_case` keys i
 
 ### Input / Output
 
-* **Input:** `camelCaseKeys({ foo_bar: true, nested_obj: { hello_world: 1 } })`
-* **Output:** `{ fooBar: true, nestedObj: { helloWorld: 1 } }`
+- **Input:** `camelCaseKeys({ foo_bar: true, nested_obj: { hello_world: 1 } })`
+- **Output:** `{ fooBar: true, nestedObj: { helloWorld: 1 } }`
 
 ### Solution (JS)
 
 ```javascript
 function toCamelCase(str) {
-  return str
-    .toLowerCase()
-    .replace(/_([a-z])/g, (_, ch) => ch.toUpperCase());
+  return str.toLowerCase().replace(/_([a-z])/g, (_, ch) => ch.toUpperCase());
 }
 
 export function camelCaseKeys(object) {
   if (Array.isArray(object)) {
     return object.map((item) => camelCaseKeys(item));
   }
-  if (object !== null && typeof object === 'object') {
+  if (object !== null && typeof object === "object") {
     const result = {};
     for (const [key, value] of Object.entries(object)) {
       result[toCamelCase(key)] = camelCaseKeys(value);
@@ -662,8 +728,8 @@ Implement `textSearch(text, query)` to wrap all case-insensitive occurrences of 
 
 ### Input / Output
 
-* **Input:** `textSearch('The Quick Brown Fox', 'fox')`
-* **Output:** `'The Quick Brown <b>Fox</b>'`
+- **Input:** `textSearch('The Quick Brown Fox', 'fox')`
+- **Output:** `'The Quick Brown <b>Fox</b>'`
 
 ### Solution (JS)
 
@@ -683,15 +749,15 @@ export function textSearch(text, query) {
     i = idx + query.length;
   }
 
-  let result = '';
+  let result = "";
   for (let j = 0; j < text.length; j++) {
     const isBold = boldChars[j];
     const prevBold = j > 0 && boldChars[j - 1];
-    if (isBold && !prevBold) result += '<b>';
-    if (!isBold && prevBold) result += '</b>';
+    if (isBold && !prevBold) result += "<b>";
+    if (!isBold && prevBold) result += "</b>";
     result += text[j];
   }
-  if (boldChars[text.length - 1]) result += '</b>';
+  if (boldChars[text.length - 1]) result += "</b>";
 
   return result;
 }
@@ -707,8 +773,8 @@ Extend `textSearch` to accept an array of `queries`, highlighting all case-insen
 
 ### Input / Output
 
-* **Input:** `textSearchII('The quick brown fox', ['quick', 'fox'])`
-* **Output:** `'The <b>quick</b> brown <b>fox</b>'`
+- **Input:** `textSearchII('The quick brown fox', ['quick', 'fox'])`
+- **Output:** `'The <b>quick</b> brown <b>fox</b>'`
 
 ### Solution (JS)
 
@@ -731,15 +797,15 @@ export function textSearchII(text, queries) {
     }
   }
 
-  let result = '';
+  let result = "";
   for (let j = 0; j < text.length; j++) {
     const isBold = boldChars[j];
     const prevBold = j > 0 && boldChars[j - 1];
-    if (isBold && !prevBold) result += '<b>';
-    if (!isBold && prevBold) result += '</b>';
+    if (isBold && !prevBold) result += "<b>";
+    if (!isBold && prevBold) result += "</b>";
     result += text[j];
   }
-  if (boldChars[text.length - 1]) result += '</b>';
+  if (boldChars[text.length - 1]) result += "</b>";
 
   return result;
 }
@@ -755,8 +821,8 @@ Implement a polyfill `myFilter(callbackFn, thisArg)` on `Array.prototype`.
 
 ### Input / Output
 
-* **Input:** `[1, 2, 3, 4].myFilter((n) => n % 2 === 0)`
-* **Output:** `[2, 4]`
+- **Input:** `[1, 2, 3, 4].myFilter((n) => n % 2 === 0)`
+- **Output:** `[2, 4]`
 
 ### Solution (JS)
 
@@ -782,8 +848,8 @@ Implement a polyfill `myBind(thisArg, ...boundArgs)` on `Function.prototype` tha
 
 ### Input / Output
 
-* **Input:** `const bound = fn.myBind({ x: 10 }, 1); bound(2);`
-* **Output:** Invokes `fn` with `this = { x: 10 }` and args `(1, 2)`.
+- **Input:** `const bound = fn.myBind({ x: 10 }, 1); bound(2);`
+- **Output:** Invokes `fn` with `this = { x: 10 }` and args `(1, 2)`.
 
 ### Solution (JS)
 
@@ -806,21 +872,19 @@ Build a simple Counter component that displays the current count and increments 
 
 ### Input / Output
 
-* **Input:** Button click.
-* **Output:** Updated count text (`Clicks: N`).
+- **Input:** Button click.
+- **Output:** Updated count text (`Clicks: N`).
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function Counter() {
   const [count, setCount] = useState(0);
 
   return (
-    <button onClick={() => setCount((c) => c + 1)}>
-      Clicks: {count}
-    </button>
+    <button onClick={() => setCount((c) => c + 1)}>Clicks: {count}</button>
   );
 }
 ```
@@ -835,8 +899,8 @@ Implement `promiseRace(iterable)` returning a `Promise` that fulfills or rejects
 
 ### Input / Output
 
-* **Input:** `await promiseRace([slowPromise, fastPromise])`
-* **Output:** Result (or rejection) of the first settled promise.
+- **Input:** `await promiseRace([slowPromise, fastPromise])`
+- **Output:** Result (or rejection) of the first settled promise.
 
 ### Solution (JS)
 
@@ -860,8 +924,8 @@ Implement `promiseAny(iterable)` returning a `Promise` that resolves as soon as 
 
 ### Input / Output
 
-* **Input:** `await promiseAny([Promise.reject('e'), Promise.resolve(42)])`
-* **Output:** `42`
+- **Input:** `await promiseAny([Promise.reject('e'), Promise.resolve(42)])`
+- **Output:** `42`
 
 ### Solution (JS)
 
@@ -870,7 +934,7 @@ export function promiseAny(iterable) {
   const items = Array.from(iterable);
   return new Promise((resolve, reject) => {
     if (items.length === 0) {
-      reject(new AggregateError([], 'All promises were rejected'));
+      reject(new AggregateError([], "All promises were rejected"));
       return;
     }
 
@@ -882,7 +946,7 @@ export function promiseAny(iterable) {
         errors[i] = err;
         rejectedCount++;
         if (rejectedCount === items.length) {
-          reject(new AggregateError(errors, 'All promises were rejected'));
+          reject(new AggregateError(errors, "All promises were rejected"));
         }
       });
     });

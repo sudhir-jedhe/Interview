@@ -6,14 +6,14 @@ Build a controlled signup form with fields `username`, `email`, `password`, and 
 
 ## Solution
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 const initialForm = {
-  username: '',
-  email: '',
-  password: '',
-  role: 'member',
+  username: "",
+  email: "",
+  password: "",
+  role: "member",
 };
 
 function SignupForm() {
@@ -26,7 +26,7 @@ function SignupForm() {
     const { name, value, type, checked } = e.target;
     setForm((prev) => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value,
+      [name]: type === "checkbox" ? checked : value,
     }));
   }
 
@@ -72,9 +72,7 @@ function SignupForm() {
 
       <button type="submit">Create account</button>
 
-      {submitted && (
-        <pre>{JSON.stringify(submitted, null, 2)}</pre>
-      )}
+      {submitted && <pre>{JSON.stringify(submitted, null, 2)}</pre>}
     </form>
   );
 }

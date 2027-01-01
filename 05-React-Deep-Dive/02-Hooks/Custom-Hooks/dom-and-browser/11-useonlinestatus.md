@@ -1,6 +1,6 @@
 Here is a production-ready `useOnlineStatus` hook built using `useSyncExternalStore` (React 18+). It provides real-time monitoring of browser online/offline status, zero layout tearing in concurrent mode, and full SSR hydration safety.
 
-```jsx
+```js
 import { useSyncExternalStore, useCallback } from "react";
 
 /**
@@ -35,14 +35,10 @@ export function useOnlineStatus(serverFallback = true) {
   }, [serverFallback]);
 
   // Server snapshot reader
-  const getServerSnapshot = useCallback(
-    () => serverFallback,
-    [serverFallback]
-  );
+  const getServerSnapshot = useCallback(() => serverFallback, [serverFallback]);
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
-
 ```
 
 ---
@@ -51,7 +47,7 @@ export function useOnlineStatus(serverFallback = true) {
 
 #### 1. Network Status Banner
 
-```jsx
+```js
 function NetworkBanner() {
   const isOnline = useOnlineStatus();
 
@@ -71,12 +67,11 @@ function NetworkBanner() {
     </div>
   );
 }
-
 ```
 
 #### 2. Disabling Action Buttons When Offline
 
-```jsx
+```js
 function SubmitForm() {
   const isOnline = useOnlineStatus();
 
@@ -89,14 +84,13 @@ function SubmitForm() {
     </form>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **React 18 Concurrent-Safe:** Uses `useSyncExternalStore` to prevent state tearing and ensure instant synchronization across all mounted components when network status changes.
-* **SSR Hydration Safe:** Accepts `serverFallback` (defaulting to `true` to match standard web server assumptions) to prevent hydration mismatches in Next.js, Remix, or Gatsby.
-* **Zero Event Thrashing:** Efficiently listens only to native browser `online` and `offline` DOM events without polling loops or background network requests.
-* **Leak-Free Event Cleanup:** Properly detaches `window` listeners when components unmount.
+- **React 18 Concurrent-Safe:** Uses `useSyncExternalStore` to prevent state tearing and ensure instant synchronization across all mounted components when network status changes.
+- **SSR Hydration Safe:** Accepts `serverFallback` (defaulting to `true` to match standard web server assumptions) to prevent hydration mismatches in Next.js, Remix, or Gatsby.
+- **Zero Event Thrashing:** Efficiently listens only to native browser `online` and `offline` DOM events without polling loops or background network requests.
+- **Leak-Free Event Cleanup:** Properly detaches `window` listeners when components unmount.

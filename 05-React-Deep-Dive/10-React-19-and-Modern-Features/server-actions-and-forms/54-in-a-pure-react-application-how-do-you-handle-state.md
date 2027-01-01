@@ -17,7 +17,7 @@ Even without Next.js form actions, React 19 Actions work natively with client-si
 
 In this scenario, a user can reorder widgets or change layout positions. The UI updates **instantly** (0ms latency), while the updated layout configuration is saved to a custom REST API in the background.
 
-```tsx
+```js
 import React, { useState, useOptimistic, useTransition } from 'react';
 
 // 1. Types for custom API layout
@@ -168,7 +168,7 @@ export function CustomDashboardLayout({ initialWidgets }: { initialWidgets: Widg
 
 If your custom API layout updates are submitted via standard forms or inputs (e.g., editing layout dimensions or names), you can use **`useActionState`** directly with a client-side `fetch` function:
 
-```tsx
+```js
 import { useActionState } from 'react';
 
 interface LayoutState {

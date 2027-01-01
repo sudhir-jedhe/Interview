@@ -6,7 +6,7 @@ Suppose a form contains 100 fields.
 
 Each keystroke updates one state variable in a parent component, causing many child components to render.
 
-```jsx
+```js
 function Form() {
   const [values, setValues] = useState({});
 
@@ -190,7 +190,7 @@ The exact ordering of the animation callback relative to timers depends on the b
 
 Consider:
 
-```jsx
+```js
 function Dashboard() {
   const [selectedTab, setSelectedTab] = useState("overview");
 
@@ -754,4 +754,3 @@ A deeply nested tree can make state and data flow difficult to understand.
 8. Avoid creating excessive Context dependencies.
 
 **Senior takeaway:** Component depth alone is not a reliable performance metric. The more important factors are component count, render cost, update frequency, DOM size and dependency relationships.
-

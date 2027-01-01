@@ -4,7 +4,7 @@
 
 Review the following small project (a "saved articles" reading-list feature) and produce a written audit: list every anti-pattern present, why it's a problem, and the fix — following the same format as the worked example in `scenarios/03-audit-project-anti-patterns.md`.
 
-```tsx
+```js
 // app/layout.tsx
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

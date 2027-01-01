@@ -64,7 +64,9 @@ function func(a, b, c) {
   if (func.length === arguments.length) {
     console.log("Number of arguments passed match the expected arguments");
   } else {
-    throw new Error("Number of arguments passed do not match the expected arguments");
+    throw new Error(
+      "Number of arguments passed do not match the expected arguments",
+    );
   }
 }
 
@@ -208,7 +210,8 @@ console.log(randomNumber);
 
 ```javascript
 function multipleValueReturnFunc() {
-  const a = 5, b = 10;
+  const a = 5,
+    b = 10;
   return [a, b]; // Returning as array
 }
 
@@ -218,7 +221,8 @@ const [x, y] = multipleValueReturnFunc();
 
 ```javascript
 function multipleValueReturnFunc() {
-  const a = "Java", b = "Script";
+  const a = "Java",
+    b = "Script";
   return { a, b }; // Returning as object
 }
 
@@ -227,7 +231,8 @@ const { a: x, b: y } = multipleValueReturnFunc();
 
 ```javascript
 function* multipleValueReturnFunc() {
-  const a = 5, b = 10;
+  const a = 5,
+    b = 10;
   yield a;
   yield b;
 }
@@ -351,9 +356,7 @@ child.prototype.getMyName = function () {
 };
 
 // driver code
-const fk = new
-
- child("FK");
+const fk = new child("FK");
 console.log(fk.getName()); // FK
 ```
 
@@ -395,8 +398,16 @@ function mixin(sourceObj, targetObj) {
 }
 
 // driver code
-const obj1 = { task1() { console.log("Task1"); } };
-const obj2 = { task2() { console.log("Task2"); } };
+const obj1 = {
+  task1() {
+    console.log("Task1");
+  },
+};
+const obj2 = {
+  task2() {
+    console.log("Task2");
+  },
+};
 let mixinObj = mixin(obj1, {});
 mixinObj = mixin(obj2, mixinObj);
 mixinObj.task1(); // Task1
@@ -411,13 +422,15 @@ mixinObj.task2(); // Task2
 
 ```javascript
 const proxy = new Proxy(
-  function () { console.log(arguments); },
+  function () {
+    console.log(arguments);
+  },
   {
     apply(target, context, args) {
       console.log("Proxy apply invoked on target with arguments:", args);
       return target.apply(context, args);
-    }
-  }
+    },
+  },
 );
 
 proxy(1, 2, 3); // Proxy apply invoked on target with arguments: [1, 2, 3]
@@ -449,7 +462,7 @@ function add(a, b)
 
 is the **function declaration**.
 
-***
+---
 
 # 2. Function Invocation (Function Call)
 
@@ -466,7 +479,7 @@ Function Invocation
 Function Call
 ```
 
-***
+---
 
 # 3. Parameters
 
@@ -481,13 +494,13 @@ function add(a, b) {
 Parameters are:
 
 ```javascript
-a
-b
+a;
+b;
 ```
 
 Parameters receive values when the function is called. Type definitions are often applied to function parameters in TypeScript projects. [\[Mitali Mul...282_1-71-1 \| PDF\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HLS-SLF%20AI-interview%20reports/Myriad/Mitali%20Mulgaonkar_PSL201282_1-71-1.pdf?web=1), [\[AI_Intevie...r_00003224 \| PDF\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HLS-SLF%20AI-interview%20reports/Myriad/AI_Inteview_Evaluation_Mitali%20Mulgaonkar_00003224.pdf?web=1)
 
-***
+---
 
 # 4. Arguments
 
@@ -500,22 +513,22 @@ add(10, 20);
 Arguments are:
 
 ```javascript
-10
-20
+10;
+20;
 ```
 
 ### Parameter vs Argument
 
 ```javascript
 function greet(name) {
-           // parameter
+  // parameter
 }
 
 greet("Sudhir");
 //    argument
 ```
 
-***
+---
 
 # 5. Return Statement
 
@@ -528,17 +541,16 @@ function add(a, b) {
 ```
 
 ```javascript
-const result =
-  add(10, 20);
+const result = add(10, 20);
 ```
 
 Output:
 
 ```javascript
-30
+30;
 ```
 
-***
+---
 
 # 6. Expression
 
@@ -547,27 +559,27 @@ Anything that produces a value.
 ### Examples
 
 ```javascript
-10 + 20
+10 + 20;
 ```
 
 ```javascript
-true && false
+true && false;
 ```
 
 ```javascript
-add(1, 2)
+add(1, 2);
 ```
 
 All are expressions because they evaluate to a value.
 
-***
+---
 
 # 7. Function Expression
 
 A function assigned to a variable.
 
 ```javascript
-const add = function(a, b) {
+const add = function (a, b) {
   return a + b;
 };
 ```
@@ -583,17 +595,15 @@ function add() {}
 ### Function Expression
 
 ```javascript
-const add =
-  function() {};
+const add = function () {};
 ```
 
-***
+---
 
 # 8. Arrow Function Expression
 
 ```javascript
-const add =
-  (a, b) => a + b;
+const add = (a, b) => a + b;
 ```
 
 Equivalent to:
@@ -604,21 +614,18 @@ function add(a, b) {
 }
 ```
 
-Arrow functions are a common JavaScript interview topic. [\[UI_Intervi..._Questions \| Word\]](https://persistentsystems.sharepoint.com/sites/interviewquestions/_layouts/15/Doc.aspx?sourcedoc=%7B5A47BCB6-A3FC-4EAF-A505-7DD1A0BF3308%7D&file=UI_Interview_Questions.docx&action=default&mobileredirect=true&DefaultItemOpen=1)
+Arrow functions are a common JavaScript interview topic. [\[UI_Intervi...\_Questions \| Word\]](https://persistentsystems.sharepoint.com/sites/interviewquestions/_layouts/15/Doc.aspx?sourcedoc=%7B5A47BCB6-A3FC-4EAF-A505-7DD1A0BF3308%7D&file=UI_Interview_Questions.docx&action=default&mobileredirect=true&DefaultItemOpen=1)
 
-***
+---
 
 # Complete Example
 
 ```javascript
 function add(a, b) {
-
   return a + b;
-
 }
 
-const result =
-  add(10, 20);
+const result = add(10, 20);
 
 console.log(result);
 ```
@@ -632,36 +639,36 @@ function add(a, b)
 → Function Declaration
 
 ```javascript
-a, b
+(a, b);
 ```
 
 → Parameters
 
 ```javascript
-add(10,20)
+add(10, 20);
 ```
 
 → Function Invocation
 
 ```javascript
-10,20
+(10, 20);
 ```
 
 → Arguments
 
 ```javascript
-return a + b
+return a + b;
 ```
 
 → Return Statement
 
 ```javascript
-a + b
+a + b;
 ```
 
 → Expression
 
-***
+---
 
 # Interview Quick Answer
 
@@ -726,14 +733,14 @@ Works because function declarations are hoisted.
 
 ✅ Yes, due to hoisting.
 
-***
+---
 
 # 2. Function Expression
 
 A function assigned to a variable.
 
 ```javascript
-const greet = function(name) {
+const greet = function (name) {
   return `Hello ${name}`;
 };
 
@@ -747,7 +754,7 @@ console.log(greet("Sudhir"));
 ```javascript
 greet();
 
-const greet = function() {
+const greet = function () {
   console.log("Hello");
 };
 ```
@@ -758,7 +765,7 @@ Output:
 ReferenceError
 ```
 
-***
+---
 
 # Named Function Expression
 
@@ -775,7 +782,7 @@ Debugging
 Recursion
 ```
 
-***
+---
 
 # 3. Arrow Functions (ES6)
 
@@ -796,8 +803,7 @@ const add = (a, b) => a + b;
 ### Example
 
 ```javascript
-const square =
-  num => num * num;
+const square = (num) => num * num;
 
 console.log(square(5));
 ```
@@ -818,39 +824,28 @@ Arrow functions:
 
 ❌ Cannot be constructors
 
-***
+---
 
 ### React Example
 
-```jsx
+```js
 const Button = () => {
-  return (
-    <button>
-      Click
-    </button>
-  );
+  return <button>Click</button>;
 };
 ```
 
 Very common in React.
 
-***
+---
 
 # 4. Function Constructor
 
 Rarely used in modern applications.
 
 ```javascript
-const add =
-  new Function(
-    "a",
-    "b",
-    "return a + b"
-  );
+const add = new Function("a", "b", "return a + b");
 
-console.log(
-  add(10, 20)
-);
+console.log(add(10, 20));
 ```
 
 Output:
@@ -867,7 +862,7 @@ function add(a, b) {
 }
 ```
 
-***
+---
 
 ### Why Is It Rare?
 
@@ -885,19 +880,19 @@ Code Generated At Runtime
 
 Most teams avoid it.
 
-***
+---
 
 # Comparison Table
 
 | Feature         | Function Declaration | Function Expression | Arrow Function        | Function Constructor |
 | --------------- | -------------------- | ------------------- | --------------------- | -------------------- |
-| Hoisted         | ✅                    | ❌                   | ❌                     | ❌                    |
-| Has Name        | ✅                    | Optional            | Usually Variable Name | ❌                    |
-| Has own `this`  | ✅                    | ✅                   | ❌                     | ✅                    |
-| Constructor     | ✅                    | ✅                   | ❌                     | ✅                    |
-| Common in React | ⚠️                    | ✅                   | ✅✅                    | ❌                    |
+| Hoisted         | ✅                   | ❌                  | ❌                    | ❌                   |
+| Has Name        | ✅                   | Optional            | Usually Variable Name | ❌                   |
+| Has own `this`  | ✅                   | ✅                  | ❌                    | ✅                   |
+| Constructor     | ✅                   | ✅                  | ❌                    | ✅                   |
+| Common in React | ⚠️                   | ✅                  | ✅✅                  | ❌                   |
 
-***
+---
 
 # Most Asked Interview Questions
 
@@ -910,7 +905,7 @@ function fn() {}
 vs
 
 ```javascript
-const fn = function() {};
+const fn = function () {};
 ```
 
 Difference:
@@ -921,7 +916,7 @@ Declaration → Hoisted
 Expression → Not Hoisted
 ```
 
-***
+---
 
 ### Q2: Arrow Function vs Normal Function?
 
@@ -933,15 +928,14 @@ No arguments object
 Cannot use new
 ```
 
-***
+---
 
 ### Q3: Can Arrow Functions Be Constructors?
 
 ```javascript
-const Person =
-  (name) => {
-    this.name = name;
-  };
+const Person = (name) => {
+  this.name = name;
+};
 
 new Person("Sudhir");
 ```
@@ -950,7 +944,7 @@ new Person("Sudhir");
 
 Arrow functions cannot be used with `new`.
 
-***
+---
 
 ### Q4: Which Function Type Is Most Used in React?
 
@@ -961,7 +955,7 @@ Function Components ✅
 
 Example:
 
-```jsx
+```js
 const UserCard = () => {
   return <div>User</div>;
 };
@@ -975,7 +969,7 @@ const UserCard = () => {
 
 This is one of the most commonly asked JavaScript interview questions.
 
-***
+---
 
 # 1. Syntax Difference
 
@@ -995,12 +989,12 @@ function add(a, b) {
 
 ✅ Can be called before definition
 
-***
+---
 
 ## Function Expression
 
 ```javascript
-const add = function(a, b) {
+const add = function (a, b) {
   return a + b;
 };
 ```
@@ -1013,7 +1007,7 @@ const add = function(a, b) {
 
 ✅ Executed after assignment
 
-***
+---
 
 # 2. Hoisting Difference (Most Asked)
 
@@ -1039,17 +1033,16 @@ Reason:
 Entire function is hoisted
 ```
 
-***
+---
 
 ## Function Expression
 
 ```javascript
 sayHello();
 
-const sayHello =
-  function() {
-    console.log("Hello");
-  };
+const sayHello = function () {
+  console.log("Hello");
+};
 ```
 
 Output:
@@ -1066,15 +1059,14 @@ Variable exists
 Function assignment doesn't
 ```
 
-***
+---
 
 # 3. Readability
 
 ## Declaration
 
 ```javascript
-function calculateTax() {
-}
+function calculateTax() {}
 ```
 
 Easy to identify.
@@ -1089,14 +1081,12 @@ Reusable functions
 Helper methods
 ```
 
-***
+---
 
 ## Expression
 
 ```javascript
-const calculateTax =
-  function() {
-  };
+const calculateTax = function () {};
 ```
 
 Often used when:
@@ -1109,7 +1099,7 @@ Callbacks
 Higher-order functions
 ```
 
-***
+---
 
 # 4. Conditional Functions
 
@@ -1119,58 +1109,39 @@ Function declarations can behave unexpectedly inside conditions.
 
 ```javascript
 if (true) {
-
-  function test() {
-  }
-
+  function test() {}
 }
 ```
 
-***
+---
 
 ### Preferred
 
 ```javascript
-const test =
-  function() {
-  };
+const test = function () {};
 
 if (condition) {
-
   test();
-
 }
 ```
 
-***
+---
 
 # 5. React Example
 
 Most React code uses expressions.
 
-```jsx
+```js
 const UserCard = () => {
-
-  return (
-    <div>
-      User
-    </div>
-  );
-
+  return <div>User</div>;
 };
 ```
 
 Instead of:
 
-```jsx
+```js
 function UserCard() {
-
-  return (
-    <div>
-      User
-    </div>
-  );
-
+  return <div>User</div>;
 }
 ```
 
@@ -1184,19 +1155,19 @@ Arrow Function Expressions
 
 for consistency.
 
-***
+---
 
 # Declaration vs Expression Summary
 
 | Feature                    | Function Declaration | Function Expression |
 | -------------------------- | -------------------- | ------------------- |
-| Hoisted                    | ✅ Yes                | ❌ No                |
-| Can Call Before Definition | ✅ Yes                | ❌ No                |
-| Assigned to Variable       | ❌ No                 | ✅ Yes               |
-| Good for Utilities         | ✅                    | ✅                   |
-| Common in React            | ⚠️                    | ✅                   |
+| Hoisted                    | ✅ Yes               | ❌ No               |
+| Can Call Before Definition | ✅ Yes               | ❌ No               |
+| Assigned to Variable       | ❌ No                | ✅ Yes              |
+| Good for Utilities         | ✅                   | ✅                  |
+| Common in React            | ⚠️                   | ✅                  |
 
-***
+---
 
 # Function Constructors
 
@@ -1205,16 +1176,9 @@ for consistency.
 JavaScript allows creating functions dynamically.
 
 ```javascript
-const add =
-  new Function(
-    "a",
-    "b",
-    "return a + b"
-  );
+const add = new Function("a", "b", "return a + b");
 
-console.log(
-  add(10, 20)
-);
+console.log(add(10, 20));
 ```
 
 Output:
@@ -1223,7 +1187,7 @@ Output:
 30
 ```
 
-***
+---
 
 # Equivalent Normal Function
 
@@ -1233,7 +1197,7 @@ function add(a, b) {
 }
 ```
 
-***
+---
 
 # Pros of Function Constructors
 
@@ -1248,28 +1212,22 @@ Function logic known only at runtime
 Example:
 
 ```javascript
-const operation =
-  "a * b";
+const operation = "a * b";
 
-const multiply =
-  new Function(
-    "a",
-    "b",
-    `return ${operation}`
-  );
+const multiply = new Function("a", "b", `return ${operation}`);
 ```
 
 Output:
 
 ```javascript
-multiply(2,3)
+multiply(2, 3);
 ```
 
 ```text
 6
 ```
 
-***
+---
 
 ## 2. Runtime Code Generation
 
@@ -1283,24 +1241,19 @@ Expression Evaluators
 Code Generators
 ```
 
-***
+---
 
 ## 3. Flexible Configuration
 
 Example:
 
 ```javascript
-const formula =
-  "salary * 0.10";
+const formula = "salary * 0.10";
 
-const calculateBonus =
-  new Function(
-    "salary",
-    `return ${formula}`
-  );
+const calculateBonus = new Function("salary", `return ${formula}`);
 ```
 
-***
+---
 
 # Cons of Function Constructors (Very Important)
 
@@ -1324,7 +1277,7 @@ Slower than:
 function add() {}
 ```
 
-***
+---
 
 ## 2. Security Risk
 
@@ -1333,8 +1286,7 @@ Huge interview point.
 Example:
 
 ```javascript
-const userInput =
-  "alert('Hacked')";
+const userInput = "alert('Hacked')";
 
 new Function(userInput);
 ```
@@ -1348,10 +1300,10 @@ Code Injection
 Similar risk to:
 
 ```javascript
-eval()
+eval();
 ```
 
-***
+---
 
 ## 3. Harder Debugging
 
@@ -1363,7 +1315,7 @@ creates anonymous runtime code.
 
 Stack traces are harder to understand.
 
-***
+---
 
 ## 4. No Closure Access
 
@@ -1373,26 +1325,20 @@ Normal Function:
 const tax = 18;
 
 function calc(price) {
-
   return price * tax;
-
 }
 ```
 
 Works.
 
-***
+---
 
 Function Constructor:
 
 ```javascript
 const tax = 18;
 
-const calc =
-  new Function(
-    "price",
-    "return price * tax"
-  );
+const calc = new Function("price", "return price * tax");
 ```
 
 Output:
@@ -1408,7 +1354,7 @@ Function Constructor
 does not capture local scope.
 ```
 
-***
+---
 
 ## 5. Not Recommended
 
@@ -1422,7 +1368,7 @@ Function Expression
 Arrow Functions
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -1430,13 +1376,13 @@ Arrow Functions
 
 Because JavaScript loads the entire function definition into memory during the creation phase.
 
-***
+---
 
 ### Why use Function Expressions?
 
 Because they provide better control over execution order and are useful for callbacks and React components.
 
-***
+---
 
 ### Is Function Constructor Similar to eval()?
 
@@ -1450,7 +1396,7 @@ Generate executable code dynamically.
 
 Both should generally be avoided.
 
-***
+---
 
 ### When Would You Use Function Constructor?
 
@@ -1468,7 +1414,7 @@ Dynamic Expression Parsers
 
 Never for normal application code.
 
-***
+---
 
 # Senior Interview Answer
 
@@ -1483,7 +1429,7 @@ This is a very common JavaScript interview question.
 ### Function Expression
 
 ```javascript
-const add = function(a, b) {
+const add = function (a, b) {
   return a + b;
 };
 ```
@@ -1502,7 +1448,7 @@ Short form:
 const add = (a, b) => a + b;
 ```
 
-***
+---
 
 # 2. `this` Binding (Most Important Difference)
 
@@ -1512,15 +1458,11 @@ Has its **own `this`**.
 
 ```javascript
 const person = {
-
   name: "Sudhir",
 
-  greet: function() {
-
+  greet: function () {
     console.log(this.name);
-
-  }
-
+  },
 };
 
 person.greet();
@@ -1532,7 +1474,7 @@ Output:
 Sudhir
 ```
 
-***
+---
 
 ## Arrow Function
 
@@ -1542,15 +1484,11 @@ It inherits `this` from the surrounding scope.
 
 ```javascript
 const person = {
-
   name: "Sudhir",
 
   greet: () => {
-
     console.log(this.name);
-
-  }
-
+  },
 };
 
 person.greet();
@@ -1572,7 +1510,7 @@ Arrow Function → Lexical this
 
 Arrow functions are frequently discussed as a distinct JavaScript function type in front-end interview question sets. [\[Siddhi Ahi...Evaluation \| PDF\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HiTech-SLF%20AI-interview%20reports/Siddhi%20Ahire_00002425_AI_Inteview_Evaluation.pdf?web=1)
 
-***
+---
 
 # 3. arguments Object
 
@@ -1581,10 +1519,8 @@ Arrow functions are frequently discussed as a distinct JavaScript function type 
 Supports `arguments`.
 
 ```javascript
-const sum = function() {
-
+const sum = function () {
   console.log(arguments);
-
 };
 
 sum(1, 2, 3);
@@ -1596,7 +1532,7 @@ Output:
 [1, 2, 3]
 ```
 
-***
+---
 
 ## Arrow Function
 
@@ -1604,9 +1540,7 @@ No `arguments` object.
 
 ```javascript
 const sum = () => {
-
   console.log(arguments);
-
 };
 ```
 
@@ -1620,13 +1554,11 @@ Use rest parameters instead:
 
 ```javascript
 const sum = (...args) => {
-
   console.log(args);
-
 };
 ```
 
-***
+---
 
 # 4. Constructor Support
 
@@ -1635,14 +1567,11 @@ const sum = (...args) => {
 Can be used with `new`.
 
 ```javascript
-const Person = function(name) {
-
+const Person = function (name) {
   this.name = name;
-
 };
 
-const p =
-  new Person("Sudhir");
+const p = new Person("Sudhir");
 
 console.log(p.name);
 ```
@@ -1653,7 +1582,7 @@ Output:
 Sudhir
 ```
 
-***
+---
 
 ## Arrow Function
 
@@ -1661,9 +1590,7 @@ Cannot be used as constructor.
 
 ```javascript
 const Person = (name) => {
-
   this.name = name;
-
 };
 
 new Person("Sudhir");
@@ -1675,7 +1602,7 @@ Output:
 TypeError
 ```
 
-***
+---
 
 # 5. Hoisting
 
@@ -1690,8 +1617,7 @@ Therefore neither can be used before initialization.
 ```javascript
 sayHello();
 
-const sayHello =
-  () => {};
+const sayHello = () => {};
 ```
 
 Output:
@@ -1700,75 +1626,67 @@ Output:
 ReferenceError
 ```
 
-***
+---
 
 # 6. Implicit Return
 
 ## Function Expression
 
 ```javascript
-const square =
-  function(num) {
-
-    return num * num;
-
-  };
+const square = function (num) {
+  return num * num;
+};
 ```
 
-***
+---
 
 ## Arrow Function
 
 ```javascript
-const square =
-  num => num * num;
+const square = (num) => num * num;
 ```
 
 Shorter and cleaner.
 
-***
+---
 
 # 7. React Usage
 
 ### Function Expression
 
-```jsx
-const UserCard = function() {
-
+```js
+const UserCard = function () {
   return <div>User</div>;
-
 };
 ```
 
-***
+---
 
 ### Arrow Function
 
-```jsx
+```js
 const UserCard = () => {
-
   return <div>User</div>;
-
 };
 ```
 
 Arrow functions are more commonly used in modern React projects because of their concise syntax and lexical `this`.
 
-***
+---
 
 # Comparison Table
 
 | Feature             | Function Expression | Arrow Function |
 | ------------------- | ------------------- | -------------- |
 | Syntax              | Longer              | Shorter        |
-| Own `this`          | ✅ Yes               | ❌ No           |
-| Own `arguments`     | ✅ Yes               | ❌ No           |
-| Constructor Support | ✅ Yes               | ❌ No           |
-| Implicit Return     | ❌ No                | ✅ Yes          |
-| React Usage         | ✅                   | ✅✅ Common      |
-| Lexical `this`      | ❌ No                | ✅ Yes          |
+| Own `this`          | ✅ Yes              | ❌ No          |
+| Own `arguments`     | ✅ Yes              | ❌ No          |
+| Constructor Support | ✅ Yes              | ❌ No          |
+| Implicit Return     | ❌ No               | ✅ Yes         |
+| React Usage         | ✅                  | ✅✅ Common    |
+| Lexical `this`      | ❌ No               | ✅ Yes         |
 
-***
+---
 
 # When to Use Function Expressions
 
@@ -1776,7 +1694,7 @@ Arrow functions are more commonly used in modern React projects because of their
 
 ```javascript
 const user = {
-  login: function() {}
+  login: function () {},
 };
 ```
 
@@ -1788,19 +1706,19 @@ function Person() {}
 
 ✅ When you need `arguments`
 
-***
+---
 
 # When to Use Arrow Functions
 
 ✅ Array methods
 
 ```javascript
-arr.map(item => item.id);
+arr.map((item) => item.id);
 ```
 
 ✅ React components
 
-```jsx
+```js
 const Dashboard = () => {};
 ```
 
@@ -1814,7 +1732,7 @@ setTimeout(() => {
 
 ✅ When you want lexical `this`
 
-***
+---
 
 # Interview Question
 
@@ -1832,13 +1750,13 @@ Cleaner callbacks
 Better readability
 ```
 
-***
+---
 
 # Senior Interview Answer
 
 > The biggest difference is that function expressions have their own `this`, `arguments`, and can be used as constructors, whereas arrow functions do not. Arrow functions inherit `this` from the surrounding scope (lexical `this`), support concise syntax with implicit returns, and are commonly used in React components, callbacks, and array operations. Function expressions are preferred when constructor behaviour, dynamic `this`, or the `arguments` object is required. [\[Siddhi Ahi...Evaluation \| PDF\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HiTech-SLF%20AI-interview%20reports/Siddhi%20Ahire_00002425_AI_Inteview_Evaluation.pdf?web=1)
 
-***********************
+---
 
 JavaScript Functions – Complete Senior Interview Preparation
 Your notes cover many important JavaScript function concepts. They are a good foundation for senior JavaScript and React interviews.
@@ -1846,16 +1764,16 @@ Your notes cover many important JavaScript function concepts. They are a good fo
 However, there are a few inaccuracies and some advanced concepts worth adding. I'll organize them into a learning guide, correct the code, and highlight the questions interviewers commonly ask.
 
 1. Higher-order functions
-A higher-order function (HOF) is a function that does at least one of these:
+   A higher-order function (HOF) is a function that does at least one of these:
 1. Accepts another function as an argument.
 1. Returns another function.
-A. Function returning another function
-function higherOrderFunction() {
-  function displayHello() {
-    console.log("Hello");
-  }
+   A. Function returning another function
+   function higherOrderFunction() {
+   function displayHello() {
+   console.log("Hello");
+   }
 
-  return displayHello;
+return displayHello;
 }
 
 const func = higherOrderFunction();
@@ -1868,18 +1786,18 @@ return displayHello;
 We return the function reference, not its execution result.
 
 Compare:
-return displayHello;   // Returns function
+return displayHello; // Returns function
 return displayHello(); // Executes function and returns its result
 
 B. Function accepting another function
 function callbackExecutor(callback) {
-  if (typeof callback === "function") {
-    callback();
-  }
+if (typeof callback === "function") {
+callback();
+}
 }
 
 function callbackFunc() {
-  console.log("Callback executed");
+console.log("Callback executed");
 }
 
 callbackExecutor(callbackFunc);
@@ -1889,9 +1807,9 @@ Callback executed
 
 Real-world React example
 const users = [
-  { id: 1, name: "John", active: true },
-  { id: 2, name: "David", active: false },
-  { id: 3, name: "Smith", active: true }
+{ id: 1, name: "John", active: true },
+{ id: 2, name: "David", active: false },
+{ id: 3, name: "Smith", active: true }
 ];
 
 const activeUsers = users.filter(user => user.active);
@@ -1900,12 +1818,11 @@ console.log(activeUsers);
 
 Here, filter() is a higher-order function because it accepts a callback.
 
-Interview takeaway: map(), filter(), reduce(), forEach(), setTimeout() and custom callback executors are common examples of higher-order function usage.
-2. Arguments object vs Rest parameters
+Interview takeaway: map(), filter(), reduce(), forEach(), setTimeout() and custom callback executors are common examples of higher-order function usage. 2. Arguments object vs Rest parameters
 Your explanation is correct, but there are some important differences.
 A. Arguments object
 function printArguments() {
-  console.log(arguments);
+console.log(arguments);
 }
 
 printArguments(10, "Hello", true);
@@ -1919,16 +1836,16 @@ Important characteristics:
 - Array-like, but not a real array.
 - Contains all arguments passed to the function.
 - Not available as its own binding inside arrow functions.
-Convert it into an array:
-function printArguments() {
+  Convert it into an array:
+  function printArguments() {
   const args = Array.from(arguments);
 
   args.forEach(value => console.log(value));
-}
+  }
 
 B. Rest parameters
 function printArguments(...args) {
-  console.log(args);
+console.log(args);
 }
 
 printArguments(10, "Hello", true);
@@ -1943,12 +1860,11 @@ Available in regular functions Yes Yes
 Own binding in arrow functions No Yes, if declared
 Array methods Not directly Yes
 Syntax arguments ...args
-Recommendation: Prefer rest parameters in modern JavaScript.
-3. Function length vs arguments.length
+Recommendation: Prefer rest parameters in modern JavaScript. 3. Function length vs arguments.length
 Your fourth example works for its specific case, but there is an important distinction.
 function sum(a, b, c) {
-  console.log(sum.length);
-  console.log(arguments.length);
+console.log(sum.length);
+console.log(arguments.length);
 }
 
 sum(10, 20, 30);
@@ -1959,11 +1875,11 @@ Output:
 
 - sum.length gives the number of formal parameters before the first default parameter or rest parameter.
 - arguments.length gives the actual number of arguments passed.
-Example: Different number of arguments
-function sum(a, b, c) {
+  Example: Different number of arguments
+  function sum(a, b, c) {
   console.log(sum.length);
   console.log(arguments.length);
-}
+  }
 
 sum(10, 20);
 
@@ -1973,7 +1889,7 @@ Output:
 
 Default parameter example
 function calculate(a, b = 10, c) {
-  console.log(calculate.length);
+console.log(calculate.length);
 }
 
 calculate(5);
@@ -1984,7 +1900,7 @@ Output:
 Why? The function's length stops counting at the first default parameter.
 Rest parameter example
 function calculate(a, b, ...rest) {
-  console.log(calculate.length);
+console.log(calculate.length);
 }
 
 calculate(1, 2, 3, 4);
@@ -1994,11 +1910,10 @@ Output:
 
 Interview question: Does JavaScript enforce the number of function arguments?
 
-No. JavaScript functions can receive fewer or more arguments than declared. Missing parameters become undefined unless defaults apply.
-4. Four common ways to create functions
+No. JavaScript functions can receive fewer or more arguments than declared. Missing parameters become undefined unless defaults apply. 4. Four common ways to create functions
 A. Function declaration
 function add(a, b) {
-  return a + b;
+return a + b;
 }
 
 console.log(add(10, 20));
@@ -2008,10 +1923,10 @@ Characteristics:
 - Named function.
 - Hoisted with its function definition.
 - Can be called before its declaration in the applicable scope.
-sayHello();
+  sayHello();
 
 function sayHello() {
-  console.log("Hello");
+console.log("Hello");
 }
 
 Output:
@@ -2019,7 +1934,7 @@ Hello
 
 B. Function expression
 const add = function(a, b) {
-  return a + b;
+return a + b;
 };
 
 Characteristics:
@@ -2027,8 +1942,8 @@ Characteristics:
 - Function assigned to a variable.
 - Can be anonymous or named.
 - Cannot be invoked through that variable before initialization when declared with const or let.
-C. Arrow function
-const add = (a, b) => a + b;
+  C. Arrow function
+  const add = (a, b) => a + b;
 
 Characteristics:
 
@@ -2037,12 +1952,12 @@ Characteristics:
 - No own arguments.
 - Cannot be used as a constructor.
 - Supports implicit return for expression bodies.
-D. Function constructor
-const add = new Function(
+  D. Function constructor
+  const add = new Function(
   "a",
   "b",
   "return a + b"
-);
+  );
 
 console.log(add(10, 20)); // 30
 
@@ -2052,26 +1967,26 @@ Characteristics:
 - Does not capture local lexical variables.
 - Parses function source dynamically.
 - Can introduce code-injection risks when constructed from untrusted input.
-Avoid it in ordinary application code.
-Comparison
-Feature Declaration Expression Arrow Constructor
-Function definition Yes Yes Yes Dynamic
-Own this Yes Yes No Yes
-Own arguments Yes Yes No Yes
-Can use new Yes Usually yes No Yes
-Lexical this No No Yes No
-Captures lexical scope Yes Yes Yes No
-Note: Function expressions can be anonymous or named. Generator and async functions are additional function forms, so these four are common forms rather than an exhaustive list.
+  Avoid it in ordinary application code.
+  Comparison
+  Feature Declaration Expression Arrow Constructor
+  Function definition Yes Yes Yes Dynamic
+  Own this Yes Yes No Yes
+  Own arguments Yes Yes No Yes
+  Can use new Yes Usually yes No Yes
+  Lexical this No No Yes No
+  Captures lexical scope Yes Yes Yes No
+  Note: Function expressions can be anonymous or named. Generator and async functions are additional function forms, so these four are common forms rather than an exhaustive list.
 
 5. Hoisting – Important interview concept
-JavaScript creates execution contexts before executing code.
+   JavaScript creates execution contexts before executing code.
 
 During this process, declarations are processed according to their type.
 Function declaration
 printHello();
 
 function printHello() {
-  console.log("Hello");
+console.log("Hello");
 }
 
 Output:
@@ -2082,7 +1997,7 @@ Function expression with var
 console.log(printHello);
 
 var printHello = function() {
-  console.log("Hello");
+console.log("Hello");
 };
 
 printHello();
@@ -2098,7 +2013,7 @@ Function expression with let or const
 printHello();
 
 const printHello = function() {
-  console.log("Hello");
+console.log("Hello");
 };
 
 Output:
@@ -2113,26 +2028,26 @@ Say:
 Function expressions themselves are not hoisted as callable function definitions. Their containing variable declarations follow their own hoisting rules.
 
 1. Arrow functions vs normal functions
-This is particularly important for React interviews.
-A. this
-Normal function:
-const person = {
-  name: "John",
+   This is particularly important for React interviews.
+   A. this
+   Normal function:
+   const person = {
+   name: "John",
 
-  greet: function() {
-    console.log(this.name);
-  }
+greet: function() {
+console.log(this.name);
+}
 };
 
 person.greet(); // John
 
 Arrow function:
 const person = {
-  name: "John",
+name: "John",
 
-  greet: () => {
-    console.log(this.name);
-  }
+greet: () => {
+console.log(this.name);
+}
 };
 
 person.greet(); // Does not refer to person.name
@@ -2140,14 +2055,14 @@ person.greet(); // Does not refer to person.name
 B. Arguments
 Normal function:
 function print() {
-  console.log(arguments);
+console.log(arguments);
 }
 
 print(10, 20, 30);
 
 Arrow function:
 const print = (...args) => {
-  console.log(args);
+console.log(args);
 };
 
 print(10, 20, 30);
@@ -2155,7 +2070,7 @@ print(10, 20, 30);
 C. Constructor
 Normal function:
 function Person(name) {
-  this.name = name;
+this.name = name;
 }
 
 const person = new Person("John");
@@ -2164,7 +2079,7 @@ console.log(person.name); // John
 
 Arrow function:
 const Person = name => {
-  this.name = name;
+this.name = name;
 };
 
 const person = new Person("John"); // TypeError
@@ -2175,7 +2090,7 @@ function normalFunction() {}
 const arrowFunction = () => {};
 
 console.log(normalFunction.prototype); // Object
-console.log(arrowFunction.prototype);  // undefined
+console.log(arrowFunction.prototype); // undefined
 
 Normal constructible functions generally have a prototype property. Arrow functions do not.
 Comparison
@@ -2186,12 +2101,11 @@ Constructor Yes, if constructible No
 Own prototype property Usually yes if constructible No
 call/apply/bind can change this Yes No
 Implicit return No Yes
-Generator form Possible with function* Not supported
-One correction: Not every normal function is constructible. For example, generator functions and async functions cannot be used with new.
-7. IIFE – Immediately Invoked Function Expression
+Generator form Possible with function\* Not supported
+One correction: Not every normal function is constructible. For example, generator functions and async functions cannot be used with new. 7. IIFE – Immediately Invoked Function Expression
 IIFE executes immediately after being defined.
 (function() {
-  console.log("IIFE executed");
+console.log("IIFE executed");
 })();
 
 Output:
@@ -2200,16 +2114,16 @@ IIFE executed
 Why use IIFE?
 Traditionally, IIFEs were used to create private scopes and avoid polluting the global namespace.
 (function() {
-  const secret = "private";
+const secret = "private";
 
-  console.log(secret);
+console.log(secret);
 })();
 
 console.log(secret); // ReferenceError
 
 IIFE with arguments
 (function(name) {
-  console.log(`Hello ${name}`);
+console.log(`Hello ${name}`);
 })("John");
 
 Output:
@@ -2217,7 +2131,7 @@ Hello John
 
 IIFE returning a value
 const randomNumber = (function() {
-  return Math.floor(Math.random() * 100);
+return Math.floor(Math.random() \* 100);
 })();
 
 console.log(randomNumber);
@@ -2225,18 +2139,17 @@ console.log(randomNumber);
 Async IIFE
 Useful when you need to use await inside a non-async outer context.
 (async function() {
-  const response = await fetch("/api/users");
-  const users = await response.json();
+const response = await fetch("/api/users");
+const users = await response.json();
 
-  console.log(users);
+console.log(users);
 })();
 
-Modern JavaScript modules already provide their own scope, so IIFEs are less necessary for basic scope isolation.
-8. Returning multiple values
+Modern JavaScript modules already provide their own scope, so IIFEs are less necessary for basic scope isolation. 8. Returning multiple values
 JavaScript functions return one value. But that value can contain multiple pieces of data.
 A. Array
 function getValues() {
-  return [10, 20];
+return [10, 20];
 }
 
 const [a, b] = getValues();
@@ -2245,18 +2158,18 @@ console.log(a, b); // 10 20
 
 B. Object
 function getUser() {
-  return {
-    name: "John",
-    age: 30
-  };
+return {
+name: "John",
+age: 30
+};
 }
 
 const { name, age } = getUser();
 
 C. Generator
-function* getValues() {
-  yield 10;
-  yield 20;
+function\* getValues() {
+yield 10;
+yield 20;
 }
 
 const iterator = getValues();
@@ -2265,37 +2178,36 @@ console.log(iterator.next()); // { value: 10, done: false }
 console.log(iterator.next()); // { value: 20, done: false }
 console.log(iterator.next()); // { value: undefined, done: true }
 
-Important: yield produces values over time; it is not the same as returning an array of values.
-9. Default parameters
+Important: yield produces values over time; it is not the same as returning an array of values. 9. Default parameters
 function calculate(a = 10, b = 20) {
-  return a + b;
+return a + b;
 }
 
-console.log(calculate());          // 30
-console.log(calculate(5));         // 25
-console.log(calculate(5, 10));     // 15
+console.log(calculate()); // 30
+console.log(calculate(5)); // 25
+console.log(calculate(5, 10)); // 15
 console.log(calculate(undefined)); // 30
-console.log(calculate(null));      // 20
+console.log(calculate(null)); // 20
 
 Important distinction:
 
 - undefined triggers the default parameter.
 - null does not trigger the default parameter.
-Default parameters can reference earlier parameters
-function calculate(a, b = 10, total = a + b) {
+  Default parameters can reference earlier parameters
+  function calculate(a, b = 10, total = a + b) {
   return total;
-}
+  }
 
 console.log(calculate(5)); // 15
 
- 1. call(), apply() and bind()
-All three are used to control the this value of regular functions.
-function display(value1, value2) {
-  console.log(this.name, value1, value2);
-}
+1.  call(), apply() and bind()
+    All three are used to control the this value of regular functions.
+    function display(value1, value2) {
+    console.log(this.name, value1, value2);
+    }
 
 const user = {
-  name: "John"
+name: "John"
 };
 
 call():
@@ -2316,19 +2228,18 @@ Method Execution Arguments
 call Immediately Individual
 apply Immediately Array-like
 bind Returns new function Individual
-Remember: call, apply and bind cannot change the lexical this of an arrow function.
-11. Constructor functions and prototypal inheritance
+Remember: call, apply and bind cannot change the lexical this of an arrow function. 11. Constructor functions and prototypal inheritance
 Your example is correct. Let's understand the prototype relationship.
 function Employee(id) {
-  this.id = id;
+this.id = id;
 }
 
 Employee.prototype.setSalary = function(salary) {
-  this.salary = salary;
+this.salary = salary;
 };
 
 Employee.prototype.getSalary = function() {
-  return this.salary;
+return this.salary;
 };
 
 const emp = new Employee(1);
@@ -2343,8 +2254,8 @@ When we use new Employee(1), JavaScript:
 2. Links the object's prototype to Employee.prototype.
 3. Calls Employee with this referring to the new object.
 4. Returns the new object, unless the constructor explicitly returns another object.
-Check:
-console.log(emp.**proto** === Employee.prototype); // true
+   Check:
+   console.log(emp.**proto** === Employee.prototype); // true
 
 Prefer:
 console.log(Object.getPrototypeOf(emp) === Employee.prototype);
@@ -2355,32 +2266,32 @@ const emp2 = new Employee(2);
 
 console.log(emp1.getSalary === emp2.getSalary); // true
 
-Both instances share the same method instead of creating a separate method for every instance.
-12. Factory functions
+Both instances share the same method instead of creating a separate method for every instance. 12. Factory functions
 A factory function creates and returns objects without using new.
 function createUser(username, isAdmin = false) {
-  return {
-    username,
-    isAdmin,
-    created: new Date()
-  };
+return {
+username,
+isAdmin,
+created: new Date()
+};
 }
 
 const user = createUser("admin", true);
 
 Factory function with private data
 function createBankAccount(initialBalance) {
-  let balance = initialBalance;
+let balance = initialBalance;
 
-  return {
-    deposit(amount) {
-      balance += amount;
-    },
+return {
+deposit(amount) {
+balance += amount;
+},
 
     getBalance() {
       return balance;
     }
-  };
+
+};
 }
 
 const account = createBankAccount(1000);
@@ -2388,21 +2299,20 @@ const account = createBankAccount(1000);
 account.deposit(500);
 
 console.log(account.getBalance()); // 1500
-console.log(account.balance);      // undefined
+console.log(account.balance); // undefined
 
 Here, closure provides private state.
 
-This is useful when you want controlled access to data without exposing internal variables.
-13. Currying vs partial application
+This is useful when you want controlled access to data without exposing internal variables. 13. Currying vs partial application
 These two concepts are often confused.
 Currying
 Converts a function taking multiple arguments into a sequence of functions, each taking one argument.
 function multiply(a) {
-  return function(b) {
-    return function(c) {
-      return a *b* c;
-    };
-  };
+return function(b) {
+return function(c) {
+return a _b_ c;
+};
+};
 }
 
 console.log(multiply(2)(3)(4)); // 24
@@ -2410,13 +2320,13 @@ console.log(multiply(2)(3)(4)); // 24
 Partial application
 Fixes some arguments of a function, returning another function that accepts the remaining arguments.
 function multiply(a, b, c) {
-  return a *b* c;
+return a _b_ c;
 }
 
 function partialMultiply(a) {
-  return function(b, c) {
-    return multiply(a, b, c);
-  };
+return function(b, c) {
+return multiply(a, b, c);
+};
 }
 
 console.log(partialMultiply(2)(3, 4)); // 24
@@ -2425,31 +2335,30 @@ Difference:
 
 - Currying transforms the function into nested single-argument functions.
 - Partial application fixes some arguments and leaves the rest to be supplied later.
-React example
-const createApiUrl = baseUrl => endpoint => {
+  React example
+  const createApiUrl = baseUrl => endpoint => {
   return `${baseUrl}/${endpoint}`;
-};
+  };
 
 const createUserApi = createApiUrl("/api");
 
 console.log(createUserApi("users"));
 console.log(createUserApi("products"));
 
-This is a practical use of currying to configure reusable functions.
-14. Mixin
+This is a practical use of currying to configure reusable functions. 14. Mixin
 A mixin allows an object to receive functionality from another object.
 
 Your example uses Object.assign(), which performs a shallow copy.
 const canWalk = {
-  walk() {
-    console.log("Walking");
-  }
+walk() {
+console.log("Walking");
+}
 };
 
 const canEat = {
-  eat() {
-    console.log("Eating");
-  }
+eat() {
+console.log("Eating");
+}
 };
 
 const person = Object.assign({}, canWalk, canEat);
@@ -2461,26 +2370,26 @@ Output:
 Walking
 Eating
 
-Important: Object.assign() copies enumerable own properties, not inherited properties, and does not perform a deep clone.
-15. Proxy for functions
+Important: Object.assign() copies enumerable own properties, not inherited properties, and does not perform a deep clone. 15. Proxy for functions
 Your example demonstrates the apply trap.
 
 A Proxy allows us to intercept function calls.
 const originalFunction = function(...args) {
-  console.log("Original function:", args);
-  return args.reduce((sum, value) => sum + value, 0);
+console.log("Original function:", args);
+return args.reduce((sum, value) => sum + value, 0);
 };
 
 const proxy = new Proxy(originalFunction, {
-  apply(target, thisArg, args) {
-    console.log("Before function execution");
+apply(target, thisArg, args) {
+console.log("Before function execution");
 
     const result = Reflect.apply(target, thisArg, args);
 
     console.log("After function execution");
 
     return result;
-  }
+
+}
 });
 
 console.log(proxy(10, 20, 30));
@@ -2498,23 +2407,24 @@ Real-world use cases:
 - Input validation.
 - Access control.
 - Instrumentation and debugging.
- 1. Additional senior-level function concepts
-These are important topics missing from your notes.
-A. Pure function
-A pure function:
+
+1.  Additional senior-level function concepts
+    These are important topics missing from your notes.
+    A. Pure function
+    A pure function:
 
 - Returns the same output for the same input.
 - Does not produce observable side effects.
-function add(a, b) {
+  function add(a, b) {
   return a + b;
-}
+  }
 
 An impure function:
 let total = 0;
 
 function addToTotal(value) {
-  total += value;
-  return total;
+total += value;
+return total;
 }
 
 Why important in React?
@@ -2523,9 +2433,9 @@ Pure rendering and predictable state updates help prevent bugs and make componen
 B. Recursive function
 A recursive function calls itself.
 function factorial(n) {
-  if (n <= 1) return 1;
+if (n <= 1) return 1;
 
-  return n * factorial(n - 1);
+return n \* factorial(n - 1);
 }
 
 console.log(factorial(5)); // 120
@@ -2533,20 +2443,20 @@ console.log(factorial(5)); // 120
 Every recursive function needs a base case to stop recursion.
 C. Generator function
 A generator can pause and resume execution using yield.
-function* generateNumbers() {
-  yield 1;
-  yield 2;
-  yield 3;
+function\* generateNumbers() {
+yield 1;
+yield 2;
+yield 3;
 }
 
 for (const value of generateNumbers()) {
-  console.log(value);
+console.log(value);
 }
 
 D. Async function
 An async function always returns a Promise.
 async function getUser() {
-  return { id: 1, name: "John" };
+return { id: 1, name: "John" };
 }
 
 getUser().then(console.log);
@@ -2557,15 +2467,16 @@ These are common real-world frontend interview topics.
 
 Debounce: Execute a function after the user stops triggering it for a specified duration.
 function debounce(callback, delay) {
-  let timer;
+let timer;
 
-  return function(...args) {
-    clearTimeout(timer);
+return function(...args) {
+clearTimeout(timer);
 
     timer = setTimeout(() => {
       callback.apply(this, args);
     }, delay);
-  };
+
+};
 }
 
 Use cases:
@@ -2573,19 +2484,20 @@ Use cases:
 - Search input.
 - API calls after typing.
 - Form validation.
-Throttle: Limit how frequently a function executes.
-function throttle(callback, delay) {
+  Throttle: Limit how frequently a function executes.
+  function throttle(callback, delay) {
   let lastExecution = 0;
 
   return function(...args) {
-    const now = Date.now();
+  const now = Date.now();
 
-    if (now - lastExecution >= delay) {
-      lastExecution = now;
-      return callback.apply(this, args);
-    }
+      if (now - lastExecution >= delay) {
+        lastExecution = now;
+        return callback.apply(this, args);
+      }
+
   };
-}
+  }
 
 Use cases:
 
@@ -2594,72 +2506,72 @@ Use cases:
 - Mouse movement tracking.
 
 17. Corrections to your original notes
-These are the important corrections to retain.
-Your note Correct understanding
-Function expressions are not hoisted The variable declaration is hoisted according to var/let/const; the function assignment happens during execution.
-func.length is expected arguments It counts formal parameters before the first default or rest parameter.
-Arrow function is equivalent to normal function It differs in this, arguments, super, new.target and constructor support.
-All normal functions can be constructors Some normal function forms, such as generators and async functions, cannot be constructors.
-IIFE is needed to avoid global scope pollution ES modules already provide their own scope; IIFEs remain useful in certain situations.
-Function constructor is always slower Dynamic parsing and creation have overhead; avoid making an absolute performance claim without benchmarking.
-Function constructor always has security risk Risk depends on how the generated source is constructed; untrusted input can create code-injection vulnerabilities.
-Partial application always returns a function taking multiple arguments It returns a function with some arguments already supplied; the remaining arguments can be one or more.
-2. Senior JavaScript interview questions
-Use these as your revision checklist.
-Interview revision
-15/15 revealed
+    These are the important corrections to retain.
+    Your note Correct understanding
+    Function expressions are not hoisted The variable declaration is hoisted according to var/let/const; the function assignment happens during execution.
+    func.length is expected arguments It counts formal parameters before the first default or rest parameter.
+    Arrow function is equivalent to normal function It differs in this, arguments, super, new.target and constructor support.
+    All normal functions can be constructors Some normal function forms, such as generators and async functions, cannot be constructors.
+    IIFE is needed to avoid global scope pollution ES modules already provide their own scope; IIFEs remain useful in certain situations.
+    Function constructor is always slower Dynamic parsing and creation have overhead; avoid making an absolute performance claim without benchmarking.
+    Function constructor always has security risk Risk depends on how the generated source is constructed; untrusted input can create code-injection vulnerabilities.
+    Partial application always returns a function taking multiple arguments It returns a function with some arguments already supplied; the remaining arguments can be one or more.
+18. Senior JavaScript interview questions
+    Use these as your revision checklist.
+    Interview revision
+    15/15 revealed
 
-3. What is a higher-order function?
-Hide answerA function that accepts another function as an argument or returns another function.
+19. What is a higher-order function?
+    Hide answerA function that accepts another function as an argument or returns another function.
 
-4. What is the difference between arguments and rest parameters?
-Hide answerarguments is an array-like object available in regular functions. Rest parameters create a real array and work in arrow functions too.
+20. What is the difference between arguments and rest parameters?
+    Hide answerarguments is an array-like object available in regular functions. Rest parameters create a real array and work in arrow functions too.
 
-5. What is the difference between function.length and arguments.length?
-Hide answerFunction.length counts formal parameters before the first default or rest parameter. arguments.length counts the actual arguments passed.
+21. What is the difference between function.length and arguments.length?
+    Hide answerFunction.length counts formal parameters before the first default or rest parameter. arguments.length counts the actual arguments passed.
 
-6. Why can't arrow functions be used as constructors?
-Hide answerThey do not have the internal construct capability required by the new operator.
+22. Why can't arrow functions be used as constructors?
+    Hide answerThey do not have the internal construct capability required by the new operator.
 
-7. Can we override this using bind() on an arrow function?
-Hide answerNo. Arrow functions capture this lexically, so bind cannot replace it.
+23. Can we override this using bind() on an arrow function?
+    Hide answerNo. Arrow functions capture this lexically, so bind cannot replace it.
 
-8. What is the difference between call, apply and bind?
-Hide answercall and apply invoke immediately; bind returns a new function with a bound this and optionally preset arguments.
+24. What is the difference between call, apply and bind?
+    Hide answercall and apply invoke immediately; bind returns a new function with a bound this and optionally preset arguments.
 
-9. What is an IIFE?
-Hide answerAn Immediately Invoked Function Expression: a function expression that is invoked immediately after creation.
+25. What is an IIFE?
+    Hide answerAn Immediately Invoked Function Expression: a function expression that is invoked immediately after creation.
 
-10. What is the difference between currying and partial application?
-Hide answerCurrying transforms a multi-argument function into nested single-argument functions. Partial application fixes some arguments and returns a function for the remaining ones.
+26. What is the difference between currying and partial application?
+    Hide answerCurrying transforms a multi-argument function into nested single-argument functions. Partial application fixes some arguments and returns a function for the remaining ones.
 
-11. What is a closure?
-Hide answerA function retains access to variables from its lexical scope even after the outer function has finished executing.
+27. What is a closure?
+    Hide answerA function retains access to variables from its lexical scope even after the outer function has finished executing.
 
-12. What is a pure function?
-Hide answerA function that produces the same output for the same inputs and has no observable side effects.
+28. What is a pure function?
+    Hide answerA function that produces the same output for the same inputs and has no observable side effects.
 
-13. What does an async function return?
-Hide answerA Promise. A returned value becomes the fulfilled value of that Promise.
+29. What does an async function return?
+    Hide answerA Promise. A returned value becomes the fulfilled value of that Promise.
 
-14. What is the difference between debounce and throttle?
-Hide answerDebounce waits until triggering stops for a specified delay. Throttle limits execution frequency during repeated triggering.
+30. What is the difference between debounce and throttle?
+    Hide answerDebounce waits until triggering stops for a specified delay. Throttle limits execution frequency during repeated triggering.
 
-15. What is the difference between a constructor and factory function?
-Hide answerA constructor is generally invoked with new and initializes this. A factory function creates and returns an object directly.
+31. What is the difference between a constructor and factory function?
+    Hide answerA constructor is generally invoked with new and initializes this. A factory function creates and returns an object directly.
 
-16. Why are functions first-class citizens in JavaScript?
-Hide answerThey can be assigned to variables, passed as arguments, returned from functions, and stored in data structures.
+32. Why are functions first-class citizens in JavaScript?
+    Hide answerThey can be assigned to variables, passed as arguments, returned from functions, and stored in data structures.
 
-17. What is the difference between a function declaration and a named function expression?
-Hide answerA declaration defines a function in its scope. A named function expression creates a function whose name is available inside its own function body, useful for recursion and debugging.
+33. What is the difference between a function declaration and a named function expression?
+    Hide answerA declaration defines a function in its scope. A named function expression creates a function whose name is available inside its own function body, useful for recursion and debugging.
 
-18. What I recommend prioritizing for a senior React developer interview
-Priority Topics
-High Closures, HOF, callbacks, this, hoisting
-High Arrow functions, call/apply/bind, promises, async functions
-High Currying, debounce, throttle, pure functions
-Medium IIFE, generators, recursion, factory functions
-Medium Proxies, mixins, constructor functions, prototype inheritance
-Lower Function constructor and unusual IIFE invocation syntax
-My suggestion: Don't just memorize the definitions. Practise implementing debounce, throttle, curry, once, memoize, compose, and pipe from scratch. These are particularly useful coding exercises for senior JavaScript and React interviews.
+34. What I recommend prioritizing for a senior React developer interview
+    Priority Topics
+    High Closures, HOF, callbacks, this, hoisting
+    High Arrow functions, call/apply/bind, promises, async functions
+    High Currying, debounce, throttle, pure functions
+    Medium IIFE, generators, recursion, factory functions
+    Medium Proxies, mixins, constructor functions, prototype inheritance
+    Lower Function constructor and unusual IIFE invocation syntax
+    My suggestion: Don't just memorize the definitions. Practise implementing debounce, throttle, curry, once, memoize, compose, and pipe from scratch. These are particularly useful coding exercises for senior JavaScript and React interviews.

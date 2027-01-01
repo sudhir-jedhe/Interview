@@ -4,7 +4,7 @@ If you are using plain React state (`useState` + `useEffect`) without third-part
 
 Instead, write a single `async` function inside `useEffect` and await each API call sequentially.
 
-```tsx
+```js
 import { useState, useEffect } from "react";
 
 export function DependentFetchComponent({ userId }: { userId: string }) {
@@ -85,4 +85,3 @@ export function DependentFetchComponent({ userId }: { userId: string }) {
 - **Race Condition Safe:** Uses `AbortController` to cancel all pending requests in the chain if `userId` changes mid-flight.
 
 ---
-

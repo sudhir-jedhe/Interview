@@ -2,7 +2,7 @@
 
 Image carousel questions are extremely common in Senior React interviews. Interviewers often ask for **multiple variants**, autoplay, swipe support, lazy loading, accessibility, and different transition effects.
 
-***
+---
 
 # 1. Basic Carousel
 
@@ -15,72 +15,47 @@ Features:
 ✅ Loop
 ```
 
-```jsx
+```js
 import { useState } from "react";
 
 function Carousel({ images }) {
-  const [index, setIndex] =
-    useState(0);
+  const [index, setIndex] = useState(0);
 
-  const next = () =>
-    setIndex(
-      (prev) =>
-        (prev + 1) %
-        images.length
-    );
+  const next = () => setIndex((prev) => (prev + 1) % images.length);
 
   const prev = () =>
-    setIndex(
-      (prev) =>
-        (prev -
-          1 +
-          images.length) %
-        images.length
-    );
+    setIndex((prev) => (prev - 1 + images.length) % images.length);
 
   return (
     <div>
       {images[index]}
 
-      <button
-        onClick={prev}
-      >
-        Prev
-      </button>
+      <button onClick={prev}>Prev</button>
 
-      <button
-        onClick={next}
-      >
-        Next
-      </button>
+      <button onClick={next}>Next</button>
 
       <div>
-        {images.map(
-          (_, i) => (
-            <button
-              key={i}
-              onClick={() =>
-                setIndex(i)
-              }
-            >
-              ●
-            </button>
-          )
-        )}
+        {images.map((_, i) => (
+          <button key={i} onClick={() => setIndex(i)}>
+            ●
+          </button>
+        ))}
       </div>
     </div>
   );
 }
 ```
 
-***
+---
 
 # 2. Fade Transition
 
 Most commonly asked.
 
-```jsx
-{images[index]}
+```js
+{
+  images[index];
+}
 ```
 
 CSS
@@ -88,8 +63,7 @@ CSS
 ```css
 .slide {
   opacity: 0;
-  transition:
-    opacity 0.5s ease;
+  transition: opacity 0.5s ease;
 }
 
 .slide.active {
@@ -106,22 +80,20 @@ Image B
 ↓ fade in
 ```
 
-***
+---
 
 # 3. Slide Transition
 
 Netflix / Amazon style.
 
-```jsx
+```js
 <div
   className="track"
   style={{
     transform: `translateX(-${index * 100}%)`,
   }}
 >
-  {images.map(img => (
-    {img}
-  ))}
+  {images.map((img) => ({ img }))}
 </div>
 ```
 
@@ -134,9 +106,7 @@ CSS
 
 .track {
   display: flex;
-  transition:
-    transform
-    400ms ease;
+  transition: transform 400ms ease;
 }
 ```
 
@@ -147,19 +117,17 @@ Effect:
 → Image
 ```
 
-***
+---
 
 # 4. AutoPlay Carousel
 
-```jsx
+```js
 useEffect(() => {
-  const timer =
-    setInterval(() => {
-      next();
-    }, 3000);
+  const timer = setInterval(() => {
+    next();
+  }, 3000);
 
-  return () =>
-    clearInterval(timer);
+  return () => clearInterval(timer);
 }, []);
 ```
 
@@ -169,37 +137,30 @@ Features:
 Auto Slide Every 3s
 ```
 
-***
+---
 
 # 5. Pause On Hover
 
-```jsx
-const [paused, setPaused] =
-  useState(false);
+```js
+const [paused, setPaused] = useState(false);
 
 useEffect(() => {
   if (paused) return;
 
-  const timer =
-    setInterval(next, 3000);
+  const timer = setInterval(next, 3000);
 
-  return () =>
-    clearInterval(timer);
+  return () => clearInterval(timer);
 }, [paused]);
 ```
 
-```jsx
+```js
 <div
-  onMouseEnter={() =>
-    setPaused(true)
-  }
-  onMouseLeave={() =>
-    setPaused(false)
-  }
+  onMouseEnter={() => setPaused(true)}
+  onMouseLeave={() => setPaused(false)}
 />
 ```
 
-***
+---
 
 # 6. Infinite Carousel
 
@@ -219,15 +180,10 @@ Clone First
 
 Then reset:
 
-```jsx
-if (
-  currentIndex ===
-  images.length + 1
-) {
+```js
+if (currentIndex === images.length + 1) {
   setTimeout(() => {
-    setTransition(
-      false
-    );
+    setTransition(false);
 
     setIndex(1);
   }, 300);
@@ -242,58 +198,39 @@ Swiper
 Embla
 ```
 
-***
+---
 
 # 7. Swipe Carousel
 
 Mobile Interview Favourite
 
-```jsx
-const [
-  touchStart,
-  setTouchStart,
-] = useState(0);
+```js
+const [touchStart, setTouchStart] = useState(0);
 
-const handleTouchStart =
-  e => {
-    setTouchStart(
-      e
-        .targetTouches[0]
-        .clientX
-    );
-  };
+const handleTouchStart = (e) => {
+  setTouchStart(e.targetTouches[0].clientX);
+};
 
-const handleTouchEnd =
-  e => {
-    const end =
-      e.changedTouches[0]
-        .clientX;
+const handleTouchEnd = (e) => {
+  const end = e.changedTouches[0].clientX;
 
-    if (
-      touchStart -
-        end >
-      50
-    ) {
-      next();
-    }
+  if (touchStart - end > 50) {
+    next();
+  }
 
-    if (
-      end -
-        touchStart >
-      50
-    ) {
-      prev();
-    }
-  };
+  if (end - touchStart > 50) {
+    prev();
+  }
+};
 ```
 
-***
+---
 
 # 8. Parallax Carousel
 
 Apple-style animation.
 
-```jsx
+```js
 <div
   style={{
     transform:
@@ -309,13 +246,13 @@ Image moves slower
 than content
 ```
 
-***
+---
 
 # 9. Coverflow Carousel
 
 Spotify / Apple Music style.
 
-```jsx
+```js
 transform:
  rotateY(40deg)
  scale(0.8);
@@ -329,13 +266,12 @@ Large
 Sides smaller
 ```
 
-***
+---
 
 # 10. 3D Cube Carousel
 
 ```css
-transform:
- rotateY(90deg);
+transform: rotateY(90deg);
 ```
 
 Effects:
@@ -345,7 +281,7 @@ Cube rotates
 between slides
 ```
 
-***
+---
 
 # 11. Thumbnail Carousel
 
@@ -357,7 +293,7 @@ between slides
 [1][2][3][4]
 ```
 
-```jsx
+```js
 {images.map(
   (img, i) => (
     {img} =>
@@ -368,14 +304,14 @@ between slides
 )}
 ```
 
-***
+---
 
 # 12. Zoom Carousel
 
 E-commerce Product Gallery
 
-```jsx
-onMouseMove()
+```js
+onMouseMove();
 ```
 
 ```css
@@ -390,7 +326,7 @@ Flipkart
 Myntra
 ```
 
-***
+---
 
 # 13. Virtualized Carousel
 
@@ -406,19 +342,15 @@ Next
 
 Only.
 
-```jsx
-const visible =
-  images.slice(
-    index - 1,
-    index + 2
-  );
+```js
+const visible = images.slice(index - 1, index + 2);
 ```
 
-***
+---
 
 # 14. Framer Motion Carousel (Senior)
 
-```jsx
+```js
 <motion.img
   key={index}
   initial={{
@@ -444,7 +376,7 @@ Physics
 Spring Animation
 ```
 
-***
+---
 
 # Production Features
 
@@ -478,7 +410,7 @@ Spring Animation
 ✅ Virtualisation
 ```
 
-***
+---
 
 # Interview Question
 
@@ -541,11 +473,11 @@ Features:
 ✅ Responsive
 ```
 
-***
+---
 
 # App.jsx
 
-```jsx
+```js
 import React from "react";
 import Carousel from "./Carousel";
 
@@ -562,12 +494,7 @@ export default function App() {
     <div>
       <h1>Image Carousel Variants</h1>
 
-      <Carousel
-        images={images}
-        variant="slide"
-        autoPlay
-        interval={3000}
-      />
+      <Carousel images={images} variant="slide" autoPlay interval={3000} />
 
       {/* Other Variants */}
 
@@ -579,11 +506,11 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # Carousel.jsx
 
-```jsx
+```js
 import React,
 {
   useEffect,
@@ -807,7 +734,7 @@ export default function Carousel({
 }
 ```
 
-***
+---
 
 # carousel.css
 
@@ -821,8 +748,7 @@ export default function Carousel({
 
 .track {
   display: flex;
-  transition:
-    transform 500ms ease;
+  transition: transform 500ms ease;
 }
 
 .slide-image {
@@ -845,16 +771,14 @@ export default function Carousel({
 /* FADE */
 
 .fade {
-  transition:
-    opacity 500ms ease;
+  transition: opacity 500ms ease;
 }
 
 /* ZOOM */
 
 .zoom {
   transform: scale(0.9);
-  transition:
-    all 500ms ease;
+  transition: all 500ms ease;
 }
 
 .zoom.active {
@@ -915,17 +839,14 @@ export default function Carousel({
 }
 ```
 
-***
+---
 
 # Supported Variants
 
 ## Slide Carousel
 
-```jsx
-<Carousel
-  images={images}
-  variant="slide"
-/>
+```js
+<Carousel images={images} variant="slide" />
 ```
 
 Effect:
@@ -935,15 +856,12 @@ Effect:
 → Slide Right
 ```
 
-***
+---
 
 ## Fade Carousel
 
-```jsx
-<Carousel
-  images={images}
-  variant="fade"
-/>
+```js
+<Carousel images={images} variant="fade" />
 ```
 
 Effect:
@@ -953,15 +871,12 @@ Image fade out
 Image fade in
 ```
 
-***
+---
 
 ## Zoom Carousel
 
-```jsx
-<Carousel
-  images={images}
-  variant="zoom"
-/>
+```js
+<Carousel images={images} variant="zoom" />
 ```
 
 Effect:
@@ -970,7 +885,7 @@ Effect:
 Scale 0.9 → 1
 ```
 
-***
+---
 
 # Advanced Variants You Can Add
 

@@ -10,12 +10,17 @@ We add a `mutate` method that takes either an optimistic payload or an async pro
 // swrStore.js
 class SWRStore {
   constructor() {
-    this.cache = new Map();     // key -> { data, error, isValidating, cachedAt }
+    this.cache = new Map(); // key -> { data, error, isValidating, cachedAt }
     this.listeners = new Map(); // key -> Set<listenerCallback>
-    this.inFlight = new Map();  // key -> Promise
+    this.inFlight = new Map(); // key -> Promise
   }
 
-  static DEFAULT_STATE = { data: undefined, error: null, isValidating: false, cachedAt: 0 };
+  static DEFAULT_STATE = {
+    data: undefined,
+    error: null,
+    isValidating: false,
+    cachedAt: 0,
+  };
 
   getSnapshot(key) {
     if (!key) return SWRStore.DEFAULT_STATE;
@@ -68,7 +73,7 @@ class SWRStore {
     // 2. Apply optimistic data immediately to UI
     if (optimisticData !== undefined) {
       const formattedData =
-        typeof optimisticData === 'function'
+        typeof optimisticData === "function"
           ? optimisticData(previousSnapshot.data)
           : optimisticData;
 
@@ -78,7 +83,7 @@ class SWRStore {
     try {
       // 3. Execute the actual mutation (if provided)
       let result;
-      if (typeof dataOrPromise === 'function') {
+      if (typeof dataOrPromise === "function") {
         result = await dataOrPromise(previousSnapshot.data);
       } else if (dataOrPromise !== undefined) {
         result = await dataOrPromise;
@@ -86,7 +91,11 @@ class SWRStore {
 
       // If mutation returned concrete data, update store
       if (result !== undefined) {
-        this._setEntry(key, { data: result, error: null, cachedAt: Date.now() });
+        this._setEntry(key, {
+          data: result,
+          error: null,
+          cachedAt: Date.now(),
+        });
       }
 
       // 4. Optionally trigger background revalidation to guarantee server sync
@@ -108,7 +117,7 @@ class SWRStore {
   }
 
   revalidate(key, fetcher) {
-    if (!key || typeof fetcher !== 'function') return;
+    if (!key || typeof fetcher !== "function") return;
     if (this.inFlight.has(key)) return this.inFlight.get(key);
 
     this._setEntry(key, { isValidating: true });
@@ -136,7 +145,6 @@ class SWRStore {
 }
 
 export const globalSWRStore = new SWRStore();
-
 ```
 
 ---
@@ -145,8 +153,8 @@ export const globalSWRStore = new SWRStore();
 
 ```javascript
 // useSWR.js
-import { useSyncExternalStore, useEffect, useCallback, useRef } from 'react';
-import { globalSWRStore } from './swrStore';
+import { useSyncExternalStore, useEffect, useCallback, useRef } from "react";
+import { globalSWRStore } from "./swrStore";
 
 export function useSWR(key, fetcher, options = {}) {
   const { dedupingInterval = 2000 } = options;
@@ -155,13 +163,10 @@ export function useSWR(key, fetcher, options = {}) {
 
   const subscribe = useCallback(
     (onStoreChange) => globalSWRStore.subscribe(key, onStoreChange),
-    [key]
+    [key],
   );
 
-  const getSnapshot = useCallback(
-    () => globalSWRStore.getSnapshot(key),
-    [key]
-  );
+  const getSnapshot = useCallback(() => globalSWRStore.getSnapshot(key), [key]);
 
   const state = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 
@@ -173,12 +178,15 @@ export function useSWR(key, fetcher, options = {}) {
         ...mutateOptions,
       });
     },
-    [key]
+    [key],
   );
 
   useEffect(() => {
     if (!key) return;
-    if (state.data === undefined || Date.now() - state.cachedAt > dedupingInterval) {
+    if (
+      state.data === undefined ||
+      Date.now() - state.cachedAt > dedupingInterval
+    ) {
       globalSWRStore.revalidate(key, fetcherRef.current);
     }
   }, [key, state.data, state.cachedAt, dedupingInterval]);
@@ -191,16 +199,15 @@ export function useSWR(key, fetcher, options = {}) {
     mutate,
   };
 }
-
 ```
 
 ---
 
 ### Step 3: Usage in a React Component (e.g., Todo List)
 
-```jsx
-import React, { useState } from 'react';
-import { useSWR } from './useSWR';
+```js
+import React, { useState } from "react";
+import { useSWR } from "./useSWR";
 
 const fetchTodos = async (url) => {
   const res = await fetch(url);
@@ -208,8 +215,8 @@ const fetchTodos = async (url) => {
 };
 
 export function TodoList() {
-  const [text, setText] = useState('');
-  const { data: todos, error, mutate } = useSWR('/api/todos', fetchTodos);
+  const [text, setText] = useState("");
+  const { data: todos, error, mutate } = useSWR("/api/todos", fetchTodos);
 
   const handleAddTodo = async (e) => {
     e.preventDefault();
@@ -217,23 +224,23 @@ export function TodoList() {
 
     const newTodo = { id: Date.now(), text, completed: false };
     const optimisticTodos = [...(todos || []), newTodo];
-    setText('');
+    setText("");
 
     try {
       await mutate(
         // The async API call
-        fetch('/api/todos', {
-          method: 'POST',
+        fetch("/api/todos", {
+          method: "POST",
           body: JSON.stringify(newTodo),
         }).then((res) => res.json()),
         {
           optimisticData: optimisticTodos, // 1. Instant UI update
-          rollbackOnError: true,           // 2. Auto rollback if POST fails
-          revalidate: true,                // 3. Sync with DB response
-        }
+          rollbackOnError: true, // 2. Auto rollback if POST fails
+          revalidate: true, // 3. Sync with DB response
+        },
       );
     } catch (err) {
-      alert('Failed to add todo! Reverting UI.');
+      alert("Failed to add todo! Reverting UI.");
     }
   };
 
@@ -244,7 +251,7 @@ export function TodoList() {
         <button type="submit">Add Todo</button>
       </form>
 
-      {error && <p style={{ color: 'red' }}>Error: {error.message}</p>}
+      {error && <p style={{ color: "red" }}>Error: {error.message}</p>}
 
       <ul>
         {todos?.map((item) => (
@@ -254,7 +261,6 @@ export function TodoList() {
     </div>
   );
 }
-
 ```
 
 ---

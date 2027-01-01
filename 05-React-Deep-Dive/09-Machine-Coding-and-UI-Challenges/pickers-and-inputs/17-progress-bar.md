@@ -22,7 +22,7 @@ A common **React Machine Coding / Frontend Interview** question.
 
 ✅ Accessibility
 
-***
+---
 
 ## Demo Behaviour
 
@@ -42,33 +42,25 @@ Resume
 Completed
 ```
 
-***
+---
 
 # ProgressBar.tsx
 
-```tsx
-import React, {
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+```js
+import React, { useEffect, useRef, useState } from "react";
 
 import "./ProgressBar.css";
 
 const MAX_PROGRESS = 100;
 
 export default function ProgressBar() {
-  const [progress, setProgress] =
-    useState(0);
+  const [progress, setProgress] = useState(0);
 
-  const [isRunning, setIsRunning] =
-    useState(false);
+  const [isRunning, setIsRunning] = useState(false);
 
-  const [speed, setSpeed] =
-    useState(100);
+  const [speed, setSpeed] = useState(100);
 
-  const intervalRef =
-    useRef<number | null>(null);
+  const intervalRef = (useRef < number) | (null > null);
 
   const start = () => {
     if (progress >= MAX_PROGRESS) {
@@ -88,15 +80,11 @@ export default function ProgressBar() {
   };
 
   const increaseSpeed = () => {
-    setSpeed((prev) =>
-      Math.max(20, prev - 20)
-    );
+    setSpeed((prev) => Math.max(20, prev - 20));
   };
 
   const decreaseSpeed = () => {
-    setSpeed((prev) =>
-      prev + 20
-    );
+    setSpeed((prev) => prev + 20);
   };
 
   useEffect(() => {
@@ -126,8 +114,7 @@ export default function ProgressBar() {
     };
   }, [isRunning, speed]);
 
-  const isCompleted =
-    progress === MAX_PROGRESS;
+  const isCompleted = progress === MAX_PROGRESS;
 
   return (
     <div className="progress-container">
@@ -148,62 +135,33 @@ export default function ProgressBar() {
         />
       </div>
 
-      <div className="progress-label">
-        {progress}%
-      </div>
+      <div className="progress-label">{progress}%</div>
 
       <div className="controls">
-        <button
-          onClick={start}
-          disabled={
-            isRunning ||
-            isCompleted
-          }
-        >
+        <button onClick={start} disabled={isRunning || isCompleted}>
           Start
         </button>
 
-        <button
-          onClick={pause}
-          disabled={!isRunning}
-        >
+        <button onClick={pause} disabled={!isRunning}>
           Pause
         </button>
 
-        <button
-          onClick={reset}
-        >
-          Reset
-        </button>
+        <button onClick={reset}>Reset</button>
 
-        <button
-          onClick={increaseSpeed}
-        >
-          Faster
-        </button>
+        <button onClick={increaseSpeed}>Faster</button>
 
-        <button
-          onClick={decreaseSpeed}
-        >
-          Slower
-        </button>
+        <button onClick={decreaseSpeed}>Slower</button>
       </div>
 
-      <div className="speed-info">
-        Interval: {speed}ms
-      </div>
+      <div className="speed-info">Interval: {speed}ms</div>
 
-      {isCompleted && (
-        <div className="success">
-          ✅ Completed
-        </div>
-      )}
+      {isCompleted && <div className="success">✅ Completed</div>}
     </div>
   );
 }
 ```
 
-***
+---
 
 # ProgressBar.css
 
@@ -227,8 +185,7 @@ export default function ProgressBar() {
   height: 100%;
   background: #2563eb;
 
-  transition:
-    width 0.1s linear;
+  transition: width 0.1s linear;
 }
 
 .progress-label {
@@ -263,11 +220,11 @@ button:disabled {
 }
 ```
 
-***
+---
 
 # App.tsx
 
-```tsx
+```js
 import ProgressBar from "./ProgressBar";
 
 function App() {
@@ -281,13 +238,13 @@ function App() {
 export default App;
 ```
 
-***
+---
 
 # Advanced Interview Version
 
 ## Multi Progress Bars
 
-```tsx
+```js
 <ProgressBar
   id="upload1"
 />
@@ -297,42 +254,34 @@ export default App;
 />
 ```
 
-***
+---
 
 ## Controlled Component
 
-```tsx
-<ProgressBar
-  value={progress}
-  onChange={setProgress}
-/>
+```js
+<ProgressBar value={progress} onChange={setProgress} />
 ```
 
-***
+---
 
 ## Upload Progress
 
-```tsx
+```js
 axios.post(url, file, {
-  onUploadProgress:
-    event => {
-      const percent =
-        Math.round(
-          (event.loaded * 100) /
-          event.total
-        );
+  onUploadProgress: (event) => {
+    const percent = Math.round((event.loaded * 100) / event.total);
 
-      setProgress(percent);
-    },
+    setProgress(percent);
+  },
 });
 ```
 
-***
+---
 
 ## API Polling Progress
 
-```tsx
-GET /job-status
+```js
+GET / job - status;
 ```
 
 Response:
@@ -345,20 +294,15 @@ Response:
 
 UI updates automatically.
 
-***
+---
 
 ## Custom Hook
 
-```tsx
-const {
-  progress,
-  start,
-  pause,
-  reset,
-} = useProgress();
+```js
+const { progress, start, pause, reset } = useProgress();
 ```
 
-***
+---
 
 # Senior Frontend Discussion Points
 
@@ -430,11 +374,11 @@ Absolutely. For interview preparation, I recommend implementing these **6 progre
 5. ✅ Indeterminate Progress Bar
 6. ✅ Segmented Progress Bar
 
-***
+---
 
 # 1. Linear Progress Bar
 
-```tsx
+```js
 interface ProgressProps {
   value: number;
 }
@@ -470,34 +414,23 @@ export default function LinearProgress({
 
 Usage
 
-```tsx
+```js
 <LinearProgress value={70} />
 ```
 
-***
+---
 
 # 2. Animated Progress Bar
 
-```tsx
+```js
 import { useState } from "react";
 
 export default function AnimatedProgress() {
-  const [progress, setProgress] =
-    useState(0);
+  const [progress, setProgress] = useState(0);
 
   return (
     <>
-      <button
-        onClick={() =>
-          setProgress(
-            prev =>
-              Math.min(
-                prev + 10,
-                100
-              )
-          )
-        }
-      >
+      <button onClick={() => setProgress((prev) => Math.min(prev + 10, 100))}>
         Increase
       </button>
 
@@ -516,16 +449,15 @@ export default function AnimatedProgress() {
 
 ```css
 .animated {
-  transition:
-    width 0.4s ease;
+  transition: width 0.4s ease;
 }
 ```
 
-***
+---
 
 # 3. Step Progress Bar
 
-```tsx
+```js
 interface Props {
   currentStep: number;
   steps: string[];
@@ -568,15 +500,10 @@ export default function StepProgress({
 
 Usage
 
-```tsx
+```js
 <StepProgress
   currentStep={1}
-  steps={[
-    "Profile",
-    "Address",
-    "Payment",
-    "Confirm",
-  ]}
+  steps={["Profile", "Address", "Payment", "Confirm"]}
 />
 ```
 
@@ -603,11 +530,11 @@ Usage
 }
 ```
 
-***
+---
 
 # 4. Circular SVG Progress Bar
 
-```tsx
+```js
 interface Props {
   value: number;
 }
@@ -671,15 +598,15 @@ export default function CircularProgress({
 
 Usage
 
-```tsx
+```js
 <CircularProgress value={75} />
 ```
 
-***
+---
 
 # 5. Indeterminate Progress Bar
 
-```tsx
+```js
 export default function LoadingProgress() {
   return (
     <div className="loading-bar">
@@ -721,15 +648,15 @@ export default function LoadingProgress() {
 
 Usage
 
-```tsx
+```js
 <LoadingProgress />
 ```
 
-***
+---
 
 # 6. Segmented Progress Bar
 
-```tsx
+```js
 interface Props {
   total: number;
   completed: number;
@@ -780,20 +707,17 @@ export default function SegmentedProgress({
 
 Usage
 
-```tsx
-<SegmentedProgress
-  total={10}
-  completed={6}
-/>
+```js
+<SegmentedProgress total={10} completed={6} />
 ```
 
-***
+---
 
 # Design System Version
 
 A production-ready component would expose:
 
-```tsx
+```js
 <Progress
   variant="linear"
   value={70}

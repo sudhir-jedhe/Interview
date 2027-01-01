@@ -29,7 +29,7 @@ You can answer based on your actual involvement:
 | Planning and estimation             | 10%                |
 | Deployment and production support   | 5%                 |
 
-*These are illustrative percentages; adjust them to match your actual experience.*
+_These are illustrative percentages; adjust them to match your actual experience._
 
 **Important:** As a senior developer, don't position yourself as someone who only assigns tasks or reviews code. Emphasize that you remain hands-on while taking ownership of code quality, mentoring and delivery.
 
@@ -73,7 +73,7 @@ Your responsibility would include:
 
 **Example React implementation:**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function PortfolioDashboard() {
@@ -87,7 +87,7 @@ function PortfolioDashboard() {
     async function fetchPortfolio() {
       try {
         const response = await fetch("/api/portfolio", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -179,9 +179,7 @@ function UserList({ users = [] }) {
   return (
     <div>
       {users.map((user) => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+        <div key={user.id}>{user.name}</div>
       ))}
     </div>
   );
@@ -329,21 +327,27 @@ As a senior React developer, you may not personally manage the entire deployment
 1. **Development**
 
    Developer completes code changes in a feature branch.
+
 2. **Pull Request**
 
    Code review, approvals and automated checks.
+
 3. **Build**
 
    CI pipeline installs dependencies and runs tests and production build.
+
 4. **QA environment**
 
    QA team validates functionality and reports bugs.
+
 5. **Staging**
 
    Final release validation in a production-like environment.
+
 6. **Production**
 
    Approved application version is released to customers.
+
 7. **Post-deployment validation**
 
    Verify application functionality, logs and errors.
@@ -460,9 +464,7 @@ function AccountBalance({ account }) {
   return (
     <div>
       <h3>Available Balance</h3>
-      <p>
-        ₹{Number(account.balance ?? 0).toLocaleString("en-IN")}
-      </p>
+      <p>₹{Number(account.balance ?? 0).toLocaleString("en-IN")}</p>
     </div>
   );
 }
@@ -634,9 +636,7 @@ function TransactionList({ transactions }) {
   return (
     <div>
       {transactions.map((transaction) => (
-        <div>
-          {transaction.amount}
-        </div>
+        <div>{transaction.amount}</div>
       ))}
     </div>
   );
@@ -656,9 +656,7 @@ function TransactionList({ transactions = [] }) {
   return (
     <div>
       {transactions.map((transaction) => (
-        <div key={transaction.id}>
-          {transaction.amount}
-        </div>
+        <div key={transaction.id}>{transaction.amount}</div>
       ))}
     </div>
   );
@@ -1094,7 +1092,7 @@ For production releases, we follow the release process using a release branch or
 
 We use meaningful commit messages, regular synchronization with the target branch and pull request reviews to maintain code quality.
 
-*Note:* GitFlow is not mandatory. Some organizations use trunk-based development with short-lived feature branches. Explain the strategy your actual project follows.
+_Note:_ GitFlow is not mandatory. Some organizations use trunk-based development with short-lived feature branches. Explain the strategy your actual project follows.
 
 ## **8. Explain your CI/CD deployment process.**
 
@@ -1112,24 +1110,31 @@ They want to know whether you understand how code moves from development to prod
 1. **Developer pushes code**
 
    Feature branch is pushed to GitHub or Bitbucket.
+
 2. **CI pipeline starts**
 
    Install dependencies and check code quality.
+
 3. **Automated tests**
 
    Run linting, unit tests and integration tests.
+
 4. **Production build**
 
    Execute `npm run build`.
+
 5. **Deploy to QA**
 
    Publish the build for functional testing.
+
 6. **Staging validation**
 
    Perform regression and release validation.
+
 7. **Production release**
 
    Deploy after the required approvals.
+
 8. **Monitoring**
 
    Verify application health and production behavior.
@@ -1340,15 +1345,12 @@ Example: If a large transaction list is causing rendering problems, use paginati
 
 Example of memoizing an expensive calculation:
 
-```jsx
+```js
 import { useMemo } from "react";
 
 function TransactionSummary({ transactions }) {
   const totalAmount = useMemo(() => {
-    return transactions.reduce(
-      (total, item) => total + item.amount,
-      0
-    );
+    return transactions.reduce((total, item) => total + item.amount, 0);
   }, [transactions]);
 
   return <h3>Total: {totalAmount}</h3>;

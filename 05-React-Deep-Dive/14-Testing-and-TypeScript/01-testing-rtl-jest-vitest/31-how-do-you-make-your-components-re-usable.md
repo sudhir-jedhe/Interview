@@ -23,7 +23,7 @@ Suppose you are developing a banking dashboard with these pages:
 
 You will notice that many pages use similar UI elements.
 
-[Avapay - Banking Dashboard by Ananto Nugroho Putra for Korsa  on Dribbble](https://images.openai.com/static-rsc-4/fSXDhZD6bp5bufl_H_J6xifxHp3dDwI3l9iTcnNJacCxnCOUvf_YwXK0oQPVnvdVS4r7pczDj0IkC-J4ysW4geWAR8McBhJ7GM0ncEG9DhpNZ_p3Gt-dE-91tvksPWyfQL4DbQdrCaDkCpH0lrNrRchNb6aEz0g0eSkYevbXIWk?purpose=inline)
+[Avapay - Banking Dashboard by Ananto Nugroho Putra for Korsa on Dribbble](https://images.openai.com/static-rsc-4/fSXDhZD6bp5bufl_H_J6xifxHp3dDwI3l9iTcnNJacCxnCOUvf_YwXK0oQPVnvdVS4r7pczDj0IkC-J4ysW4geWAR8McBhJ7GM0ncEG9DhpNZ_p3Gt-dE-91tvksPWyfQL4DbQdrCaDkCpH0lrNrRchNb6aEz0g0eSkYevbXIWk?purpose=inline)
 
 **Button**
 
@@ -56,23 +56,18 @@ Instead of creating these components separately for every page, create them once
 Avoid creating separate components:
 
 ```javascript
-LoginButton.jsx
-SubmitButton.jsx
-TransferButton.jsx
-DownloadButton.jsx
+LoginButton.jsx;
+SubmitButton.jsx;
+TransferButton.jsx;
+DownloadButton.jsx;
 ```
 
 Instead, create one reusable component.
 
 **Button.jsx**
 
-```jsx
-function Button({
-  label,
-  variant = "primary",
-  disabled = false,
-  onClick
-}) {
+```js
+function Button({ label, variant = "primary", disabled = false, onClick }) {
   return (
     <button
       className={`btn btn-${variant}`}
@@ -89,7 +84,7 @@ export default Button;
 
 **Reuse it in different pages:**
 
-```jsx
+```js
 // Login page
 <Button
   label="Login"
@@ -121,14 +116,12 @@ Instead of hardcoding content, use the `children` prop.
 
 **Card.jsx**
 
-```jsx
+```js
 function Card({ title, children }) {
   return (
     <div className="card">
       <h3>{title}</h3>
-      <div className="card-content">
-        {children}
-      </div>
+      <div className="card-content">{children}</div>
     </div>
   );
 }
@@ -195,34 +188,32 @@ const formConfig = [
     name: "accountNumber",
     label: "Account Number",
     type: "text",
-    required: true
+    required: true,
   },
   {
     name: "amount",
     label: "Transfer Amount",
     type: "number",
-    required: true
+    required: true,
   },
   {
     name: "remarks",
     label: "Remarks",
     type: "text",
-    required: false
-  }
+    required: false,
+  },
 ];
 ```
 
 Reusable form component:
 
-```jsx
+```js
 function DynamicForm({ fields }) {
   return (
     <form>
       {fields.map((field) => (
         <div key={field.name}>
-          <label htmlFor={field.name}>
-            {field.label}
-          </label>
+          <label htmlFor={field.name}>{field.label}</label>
 
           <input
             id={field.name}
@@ -472,8 +463,8 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: "./src/test/setup.js",
-    css: true
-  }
+    css: true,
+  },
 });
 ```
 
@@ -534,7 +525,7 @@ The button should support:
 
 ### **Button.jsx**
 
-```jsx
+```js
 import "./Button.css";
 
 export default function Button({
@@ -544,7 +535,7 @@ export default function Button({
   disabled = false,
   loading = false,
   type = "button",
-  onClick
+  onClick,
 }) {
   return (
     <button
@@ -610,7 +601,7 @@ export default function Button({
 
 ### **Usage**
 
-```jsx
+```js
 <Button onClick={handleLogin}>
   Login
 </Button>
@@ -630,7 +621,7 @@ export default function Button({
 
 ### **Button.test.jsx**
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
@@ -640,18 +631,14 @@ describe("Button component", () => {
   it("renders button text", () => {
     render(<Button>Login</Button>);
 
-    expect(
-      screen.getByRole("button", { name: "Login" })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Login" })).toBeInTheDocument();
   });
 
   it("calls onClick", async () => {
     const user = userEvent.setup();
     const handleClick = vi.fn();
 
-    render(
-      <Button onClick={handleClick}>Login</Button>
-    );
+    render(<Button onClick={handleClick}>Login</Button>);
 
     await user.click(screen.getByRole("button"));
 
@@ -661,19 +648,13 @@ describe("Button component", () => {
   it("disables button when loading", () => {
     render(<Button loading>Transfer</Button>);
 
-    expect(
-      screen.getByRole("button")
-    ).toBeDisabled();
+    expect(screen.getByRole("button")).toBeDisabled();
   });
 
   it("supports different variants", () => {
-    render(
-      <Button variant="danger">Delete</Button>
-    );
+    render(<Button variant="danger">Delete</Button>);
 
-    expect(
-      screen.getByRole("button")
-    ).toHaveClass("btn-danger");
+    expect(screen.getByRole("button")).toHaveClass("btn-danger");
   });
 });
 ```
@@ -695,7 +676,7 @@ Form foundation
 
 ### **Input.jsx**
 
-```jsx
+```js
 import "./Input.css";
 
 export default function Input({
@@ -707,7 +688,7 @@ export default function Input({
   required = false,
   disabled = false,
   error,
-  onChange
+  onChange,
 }) {
   const errorId = `${name}-error`;
 
@@ -743,7 +724,7 @@ export default function Input({
 
 ### **Usage**
 
-```jsx
+```js
 <Input
   label="Account Number"
   name="accountNumber"
@@ -764,20 +745,16 @@ export default function Input({
 
 ### **Input.test.jsx**
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { it, expect, vi } from "vitest";
 import Input from "./Input";
 
 it("renders input with label", () => {
-  render(
-    <Input label="Account Number" name="account" value="" />
-  );
+  render(<Input label="Account Number" name="account" value="" />);
 
-  expect(
-    screen.getByLabelText("Account Number")
-  ).toBeInTheDocument();
+  expect(screen.getByLabelText("Account Number")).toBeInTheDocument();
 });
 
 it("calls onChange when user types", async () => {
@@ -785,12 +762,7 @@ it("calls onChange when user types", async () => {
   const handleChange = vi.fn();
 
   render(
-    <Input
-      label="Amount"
-      name="amount"
-      value=""
-      onChange={handleChange}
-    />
+    <Input label="Amount" name="amount" value="" onChange={handleChange} />,
   );
 
   await user.type(screen.getByLabelText("Amount"), "5000");
@@ -800,21 +772,15 @@ it("calls onChange when user types", async () => {
 
 it("displays validation error", () => {
   render(
-    <Input
-      label="Amount"
-      name="amount"
-      value=""
-      error="Amount is required"
-    />
+    <Input label="Amount" name="amount" value="" error="Amount is required" />,
   );
 
-  expect(
-    screen.getByRole("alert")
-  ).toHaveTextContent("Amount is required");
+  expect(screen.getByRole("alert")).toHaveTextContent("Amount is required");
 
-  expect(
-    screen.getByLabelText("Amount")
-  ).toHaveAttribute("aria-invalid", "true");
+  expect(screen.getByLabelText("Amount")).toHaveAttribute(
+    "aria-invalid",
+    "true",
+  );
 });
 ```
 
@@ -833,7 +799,7 @@ it("displays validation error", () => {
 
 ### **Dropdown.jsx**
 
-```jsx
+```js
 export default function Dropdown({
   label,
   name,
@@ -843,7 +809,7 @@ export default function Dropdown({
   required = false,
   disabled = false,
   error,
-  onChange
+  onChange,
 }) {
   return (
     <div className="form-field">
@@ -880,10 +846,10 @@ export default function Dropdown({
 
 ### **Usage: Bank account dropdown**
 
-```jsx
+```js
 const accounts = [
   { value: "101", label: "Savings - XXXX1234" },
-  { value: "102", label: "Current - XXXX5678" }
+  { value: "102", label: "Current - XXXX5678" },
 ];
 
 <Dropdown
@@ -892,12 +858,12 @@ const accounts = [
   value={fromAccount}
   options={accounts}
   onChange={(e) => setFromAccount(e.target.value)}
-/>
+/>;
 ```
 
 ### **Dropdown.test.jsx**
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { it, expect, vi } from "vitest";
@@ -909,16 +875,14 @@ it("renders dropdown options", () => {
       label="From Account"
       name="account"
       value=""
-      options={[
-        { value: "101", label: "Savings Account" }
-      ]}
-    />
+      options={[{ value: "101", label: "Savings Account" }]}
+    />,
   );
 
   expect(
     screen.getByRole("option", {
-      name: "Savings Account"
-    })
+      name: "Savings Account",
+    }),
   ).toBeInTheDocument();
 });
 
@@ -931,17 +895,12 @@ it("calls onChange when option changes", async () => {
       label="From Account"
       name="account"
       value=""
-      options={[
-        { value: "101", label: "Savings Account" }
-      ]}
+      options={[{ value: "101", label: "Savings Account" }]}
       onChange={handleChange}
-    />
+    />,
   );
 
-  await user.selectOptions(
-    screen.getByLabelText("From Account"),
-    "101"
-  );
+  await user.selectOptions(screen.getByLabelText("From Account"), "101");
 
   expect(handleChange).toHaveBeenCalled();
 });
@@ -964,16 +923,10 @@ For a production-quality modal, use a native HTML `<dialog>` element or a mature
 
 ### **Modal.jsx**
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
-export default function Modal({
-  open,
-  title,
-  children,
-  onClose,
-  onConfirm
-}) {
+export default function Modal({ open, title, children, onClose, onConfirm }) {
   const dialogRef = useRef(null);
 
   useEffect(() => {
@@ -987,11 +940,7 @@ export default function Modal({
   }, [open]);
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby="modal-title"
-      onClose={onClose}
-    >
+    <dialog ref={dialogRef} aria-labelledby="modal-title" onClose={onClose}>
       <h2 id="modal-title">{title}</h2>
 
       <div>{children}</div>
@@ -1010,7 +959,7 @@ export default function Modal({
 
 ### **Usage**
 
-```jsx
+```js
 const [open, setOpen] = useState(false);
 
 <Modal
@@ -1020,7 +969,7 @@ const [open, setOpen] = useState(false);
   onConfirm={handleTransfer}
 >
   Are you sure you want to transfer ₹5,000?
-</Modal>
+</Modal>;
 ```
 
 ### **Modal.test.jsx**
@@ -1033,23 +982,14 @@ import Modal from "./Modal";
 
 it("displays modal content when opened", () => {
   render(
-    <Modal
-      open
-      title="Confirm Transfer"
-      onClose={vi.fn()}
-      onConfirm={vi.fn()}
-    >
+    <Modal open title="Confirm Transfer" onClose={vi.fn()} onConfirm={vi.fn()}>
       Confirm ₹5000 transfer?
-    </Modal>
+    </Modal>,
   );
 
-  expect(
-    screen.getByRole("dialog")
-  ).toBeInTheDocument();
+  expect(screen.getByRole("dialog")).toBeInTheDocument();
 
-  expect(
-    screen.getByText("Confirm ₹5000 transfer?")
-  ).toBeInTheDocument();
+  expect(screen.getByText("Confirm ₹5000 transfer?")).toBeInTheDocument();
 });
 
 it("calls confirm callback", async () => {
@@ -1062,12 +1002,10 @@ it("calls confirm callback", async () => {
       title="Confirm Transfer"
       onClose={vi.fn()}
       onConfirm={handleConfirm}
-    />
+    />,
   );
 
-  await user.click(
-    screen.getByRole("button", { name: "Confirm" })
-  );
+  await user.click(screen.getByRole("button", { name: "Confirm" }));
 
   expect(handleConfirm).toHaveBeenCalledTimes(1);
 });
@@ -1092,7 +1030,7 @@ it("calls confirm callback", async () => {
 export default function Table({
   columns,
   data,
-  emptyMessage = "No records found"
+  emptyMessage = "No records found",
 }) {
   if (!data.length) {
     return <p role="status">{emptyMessage}</p>;
@@ -1137,8 +1075,8 @@ const columns = [
   {
     key: "amount",
     label: "Amount",
-    render: (value) => `₹${value.toLocaleString("en-IN")}`
-  }
+    render: (value) => `₹${value.toLocaleString("en-IN")}`,
+  },
 ];
 
 const transactions = [
@@ -1146,17 +1084,17 @@ const transactions = [
     id: 1,
     date: "26-12-2026",
     description: "Salary Credit",
-    amount: 50000
+    amount: 50000,
   },
   {
     id: 2,
     date: "25-12-2026",
     description: "Electricity Bill",
-    amount: -2000
-  }
+    amount: -2000,
+  },
 ];
 
-<Table columns={columns} data={transactions} />
+<Table columns={columns} data={transactions} />;
 ```
 
 ### **Table.test.jsx**
@@ -1169,38 +1107,24 @@ import Table from "./Table";
 it("renders table headers and rows", () => {
   render(
     <Table
-      columns={[
-        { key: "description", label: "Description" }
-      ]}
-      data={[
-        { id: 1, description: "Salary Credit" }
-      ]}
-    />
+      columns={[{ key: "description", label: "Description" }]}
+      data={[{ id: 1, description: "Salary Credit" }]}
+    />,
   );
 
   expect(
     screen.getByRole("columnheader", {
-      name: "Description"
-    })
+      name: "Description",
+    }),
   ).toBeInTheDocument();
 
-  expect(
-    screen.getByText("Salary Credit")
-  ).toBeInTheDocument();
+  expect(screen.getByText("Salary Credit")).toBeInTheDocument();
 });
 
 it("shows empty message", () => {
-  render(
-    <Table
-      columns={[]}
-      data={[]}
-      emptyMessage="No transactions"
-    />
-  );
+  render(<Table columns={[]} data={[]} emptyMessage="No transactions" />);
 
-  expect(
-    screen.getByRole("status")
-  ).toHaveTextContent("No transactions");
+  expect(screen.getByRole("status")).toHaveTextContent("No transactions");
 });
 ```
 
@@ -1235,8 +1159,8 @@ export const transferConfig = [
     required: true,
     options: [
       { value: "101", label: "Savings - 1234" },
-      { value: "102", label: "Current - 5678" }
-    ]
+      { value: "102", label: "Current - 5678" },
+    ],
   },
   {
     name: "amount",
@@ -1244,14 +1168,14 @@ export const transferConfig = [
     type: "number",
     required: true,
     min: 1,
-    max: 100000
+    max: 100000,
   },
   {
     name: "remarks",
     label: "Remarks",
     type: "text",
-    required: false
-  }
+    required: false,
+  },
 ];
 ```
 
@@ -1259,15 +1183,12 @@ export const transferConfig = [
 
 `DynamicForm.jsx`
 
-```jsx
+```js
 import { useState } from "react";
 
-export default function DynamicForm({
-  fields,
-  onSubmit
-}) {
+export default function DynamicForm({ fields, onSubmit }) {
   const initialValues = Object.fromEntries(
-    fields.map((field) => [field.name, ""])
+    fields.map((field) => [field.name, ""]),
   );
 
   const [values, setValues] = useState(initialValues);
@@ -1276,7 +1197,7 @@ export default function DynamicForm({
   const handleChange = (name, value) => {
     setValues((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -1287,8 +1208,7 @@ export default function DynamicForm({
       const value = values[field.name];
 
       if (field.required && !String(value).trim()) {
-        newErrors[field.name] =
-          `${field.label} is required`;
+        newErrors[field.name] = `${field.label} is required`;
       }
 
       if (
@@ -1296,8 +1216,7 @@ export default function DynamicForm({
         value !== "" &&
         Number(value) < (field.min ?? -Infinity)
       ) {
-        newErrors[field.name] =
-          `Minimum value is ${field.min}`;
+        newErrors[field.name] = `Minimum value is ${field.min}`;
       }
 
       if (
@@ -1305,8 +1224,7 @@ export default function DynamicForm({
         value !== "" &&
         Number(value) > (field.max ?? Infinity)
       ) {
-        newErrors[field.name] =
-          `Maximum value is ${field.max}`;
+        newErrors[field.name] = `Maximum value is ${field.max}`;
       }
     });
 
@@ -1329,9 +1247,7 @@ export default function DynamicForm({
         <div key={field.name}>
           <label htmlFor={field.name}>
             {field.label}
-            {field.required && (
-              <span aria-hidden="true"> *</span>
-            )}
+            {field.required && <span aria-hidden="true"> *</span>}
           </label>
 
           {field.type === "select" ? (
@@ -1342,21 +1258,14 @@ export default function DynamicForm({
               required={field.required}
               aria-invalid={Boolean(errors[field.name])}
               aria-describedby={
-                errors[field.name]
-                  ? `${field.name}-error`
-                  : undefined
+                errors[field.name] ? `${field.name}-error` : undefined
               }
-              onChange={(event) =>
-                handleChange(field.name, event.target.value)
-              }
+              onChange={(event) => handleChange(field.name, event.target.value)}
             >
               <option value="">Select {field.label}</option>
 
               {field.options.map((option) => (
-                <option
-                  key={option.value}
-                  value={option.value}
-                >
+                <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
               ))}
@@ -1372,13 +1281,9 @@ export default function DynamicForm({
               max={field.max}
               aria-invalid={Boolean(errors[field.name])}
               aria-describedby={
-                errors[field.name]
-                  ? `${field.name}-error`
-                  : undefined
+                errors[field.name] ? `${field.name}-error` : undefined
               }
-              onChange={(event) =>
-                handleChange(field.name, event.target.value)
-              }
+              onChange={(event) => handleChange(field.name, event.target.value)}
             />
           )}
 
@@ -1398,7 +1303,7 @@ export default function DynamicForm({
 
 ## **Step 3: Use DynamicForm**
 
-```jsx
+```js
 import DynamicForm from "./DynamicForm";
 import { transferConfig } from "./transferConfig";
 
@@ -1407,12 +1312,7 @@ function FundTransferPage() {
     console.log("Transfer details:", formData);
   };
 
-  return (
-    <DynamicForm
-      fields={transferConfig}
-      onSubmit={handleTransfer}
-    />
-  );
+  return <DynamicForm fields={transferConfig} onSubmit={handleTransfer} />;
 }
 
 export default FundTransferPage;
@@ -1424,7 +1324,7 @@ Now you can create another form simply by changing the configuration.
 
 `DynamicForm.test.jsx`
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
@@ -1437,59 +1337,39 @@ const fields = [
     type: "number",
     required: true,
     min: 1,
-    max: 100000
-  }
+    max: 100000,
+  },
 ];
 
 describe("DynamicForm", () => {
   it("renders configured fields", () => {
-    render(
-      <DynamicForm fields={fields} onSubmit={vi.fn()} />
-    );
+    render(<DynamicForm fields={fields} onSubmit={vi.fn()} />);
 
-    expect(
-      screen.getByLabelText("Amount")
-    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Amount")).toBeInTheDocument();
   });
 
   it("shows required validation error", async () => {
     const user = userEvent.setup();
 
-    render(
-      <DynamicForm fields={fields} onSubmit={vi.fn()} />
-    );
+    render(<DynamicForm fields={fields} onSubmit={vi.fn()} />);
 
-    await user.click(
-      screen.getByRole("button", { name: "Submit" })
-    );
+    await user.click(screen.getByRole("button", { name: "Submit" }));
 
-    expect(
-      screen.getByRole("alert")
-    ).toHaveTextContent("Amount is required");
+    expect(screen.getByRole("alert")).toHaveTextContent("Amount is required");
   });
 
   it("submits valid form data", async () => {
     const user = userEvent.setup();
     const handleSubmit = vi.fn();
 
-    render(
-      <DynamicForm
-        fields={fields}
-        onSubmit={handleSubmit}
-      />
-    );
+    render(<DynamicForm fields={fields} onSubmit={handleSubmit} />);
 
-    await user.type(
-      screen.getByLabelText("Amount"),
-      "5000"
-    );
+    await user.type(screen.getByLabelText("Amount"), "5000");
 
-    await user.click(
-      screen.getByRole("button", { name: "Submit" })
-    );
+    await user.click(screen.getByRole("button", { name: "Submit" }));
 
     expect(handleSubmit).toHaveBeenCalledWith({
-      amount: "5000"
+      amount: "5000",
     });
   });
 
@@ -1497,25 +1377,13 @@ describe("DynamicForm", () => {
     const user = userEvent.setup();
     const handleSubmit = vi.fn();
 
-    render(
-      <DynamicForm
-        fields={fields}
-        onSubmit={handleSubmit}
-      />
-    );
+    render(<DynamicForm fields={fields} onSubmit={handleSubmit} />);
 
-    await user.type(
-      screen.getByLabelText("Amount"),
-      "0"
-    );
+    await user.type(screen.getByLabelText("Amount"), "0");
 
-    await user.click(
-      screen.getByRole("button", { name: "Submit" })
-    );
+    await user.click(screen.getByRole("button", { name: "Submit" }));
 
-    expect(
-      screen.getByRole("alert")
-    ).toHaveTextContent("Minimum value is 1");
+    expect(screen.getByRole("alert")).toHaveTextContent("Minimum value is 1");
 
     expect(handleSubmit).not.toHaveBeenCalled();
   });
@@ -1546,39 +1414,23 @@ Interactive UI illustration only; no bank API or actual money transfer is connec
 
 In your React project, the composition would look like:
 
-```jsx
+```js
 function FundTransferPage() {
   return (
     <div className="transfer-page">
       <h1>Fund Transfer</h1>
 
-      <Dropdown
-        label="From Account"
-        options={accounts}
-      />
+      <Dropdown label="From Account" options={accounts} />
 
-      <Dropdown
-        label="To Account"
-        options={accounts}
-      />
+      <Dropdown label="To Account" options={accounts} />
 
-      <Input
-        label="Transfer Amount"
-        type="number"
-      />
+      <Input label="Transfer Amount" type="number" />
 
-      <Input
-        label="Remarks"
-      />
+      <Input label="Remarks" />
 
-      <Button onClick={handleTransfer}>
-        Transfer
-      </Button>
+      <Button onClick={handleTransfer}>Transfer</Button>
 
-      <Modal
-        title="Confirm Transfer"
-        open={showModal}
-      >
+      <Modal title="Confirm Transfer" open={showModal}>
         Confirm your transaction?
       </Modal>
     </div>
@@ -2032,7 +1884,7 @@ import { Button } from "./Button";
 const meta = {
   title: "Components/Button",
   component: Button,
-  tags: ["autodocs"]
+  tags: ["autodocs"],
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -2042,29 +1894,29 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     children: "Transfer Now",
-    variant: "primary"
-  }
+    variant: "primary",
+  },
 };
 
 export const Secondary: Story = {
   args: {
     children: "Cancel",
-    variant: "secondary"
-  }
+    variant: "secondary",
+  },
 };
 
 export const Loading: Story = {
   args: {
     children: "Transfer Now",
-    loading: true
-  }
+    loading: true,
+  },
 };
 
 export const Disabled: Story = {
   args: {
     children: "Transfer Now",
-    disabled: true
-  }
+    disabled: true,
+  },
 };
 ```
 

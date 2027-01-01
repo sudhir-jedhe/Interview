@@ -1,9 +1,8 @@
 ```js
+const calculatorEl = document.querySelector(".calculator");
+const displayEl = document.querySelector(".display");
 
-const calculatorEl = document.querySelector('.calculator');
-const displayEl = document.querySelector('.display');
-
-let currentValue = '';
+let currentValue = "";
 let previousValue = null;
 let recentValue = null;
 let prevOperator = null;
@@ -11,51 +10,51 @@ let clearNext = false;
 let isResultCalculated = false;
 
 const appendSymbol = (value, symbol) => {
-  if (symbol === '.') {
-    if (value?.includes('.')) {
+  if (symbol === ".") {
+    if (value?.includes(".")) {
       return value;
     }
-    if (value === '') {
-      return '0.';
+    if (value === "") {
+      return "0.";
     }
     return currentValue + symbol;
   }
 
-  if (currentValue === '' || currentValue === '0') {
+  if (currentValue === "" || currentValue === "0") {
     return symbol;
   }
 
   return currentValue + symbol;
 };
 
-const updateDisplay = value => {
+const updateDisplay = (value) => {
   displayEl.textContent = value;
 };
 
 const performOperation = (operator, a = +previousValue, b = +currentValue) => {
   switch (operator) {
-    case '+':
+    case "+":
       return a + b;
-    case '-':
+    case "-":
       return a - b;
-    case 'x':
+    case "x":
       return a * b;
-    case '/':
+    case "/":
       return a / b;
   }
 };
 
-calculatorEl.addEventListener('click', e => {
-  if (!e.target.classList.contains('btn')) {
+calculatorEl.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("btn")) {
     return;
   }
 
   const symbol = e.target.dataset.value;
 
-  if (!Number.isNaN(+symbol) || symbol === '.') {
+  if (!Number.isNaN(+symbol) || symbol === ".") {
     if (clearNext) {
       previousValue = currentValue;
-      currentValue = '';
+      currentValue = "";
       clearNext = false;
       isResultCalculated = false;
     }
@@ -65,35 +64,37 @@ calculatorEl.addEventListener('click', e => {
     return;
   }
 
-  if (symbol === 'c') {
-    currentValue = '';
+  if (symbol === "c") {
+    currentValue = "";
     recentValue = null;
     previousValue = null;
     prevOperator = null;
-    updateDisplay('0');
+    updateDisplay("0");
     return;
   }
 
-  if (!isResultCalculated && (symbol === '=' || prevOperator) && previousValue) {
+  if (
+    !isResultCalculated &&
+    (symbol === "=" || prevOperator) &&
+    previousValue
+  ) {
     isResultCalculated = true;
     recentValue = currentValue;
     currentValue = performOperation(prevOperator);
     updateDisplay(currentValue);
-  } else if (symbol === '=' && prevOperator) {
+  } else if (symbol === "=" && prevOperator) {
     currentValue = performOperation(prevOperator, +currentValue, +recentValue);
     updateDisplay(currentValue);
   }
 
-  if (symbol !== '=') {
+  if (symbol !== "=") {
     prevOperator = symbol;
   }
 
   clearNext = true;
 });
 
-updateDisplay('0');
-
-
+updateDisplay("0");
 ```
 
 This is a **JavaScript calculator using event delegation and state variables**. It supports:
@@ -137,12 +138,15 @@ Example
 1. Enter `10`
 
    `currentValue = 10`
+
 2. Press `+`
 
    `prevOperator = +`
+
 3. Enter `5`
 
    `currentValue = 5`
+
 4. Press `=`
 
    `10 + 5 = 15`
@@ -186,8 +190,7 @@ Calculator
 
 For React, I recommend using a reducer because calculator operations involve multiple related state values.
 
-```jsx
-
+```js
 import React, { useReducer } from "react";
 
 const initialState = {
@@ -197,7 +200,7 @@ const initialState = {
   waitingForOperand: true,
   lastOperator: null,
   lastOperand: null,
-  error: null
+  error: null,
 };
 
 function calculate(a, operator, b) {
@@ -227,7 +230,7 @@ function calculatorReducer(state, action) {
         return {
           ...initialState,
           display: value === "." ? "0." : value,
-          waitingForOperand: false
+          waitingForOperand: false,
         };
       }
 
@@ -237,7 +240,7 @@ function calculatorReducer(state, action) {
           display: value === "." ? "0." : value,
           waitingForOperand: false,
           lastOperator: null,
-          lastOperand: null
+          lastOperand: null,
         };
       }
 
@@ -252,7 +255,7 @@ function calculatorReducer(state, action) {
             ? state.display + "."
             : state.display === "0"
               ? value
-              : state.display + value
+              : state.display + value,
       };
     }
 
@@ -263,11 +266,7 @@ function calculatorReducer(state, action) {
 
       if (state.operator && !state.waitingForOperand) {
         try {
-          const result = calculate(
-            state.accumulator,
-            state.operator,
-            input
-          );
+          const result = calculate(state.accumulator, state.operator, input);
 
           return {
             ...state,
@@ -276,12 +275,12 @@ function calculatorReducer(state, action) {
             operator: action.value,
             waitingForOperand: true,
             lastOperator: null,
-            lastOperand: null
+            lastOperand: null,
           };
         } catch (error) {
           return {
             ...state,
-            error: error.message
+            error: error.message,
           };
         }
       }
@@ -289,13 +288,11 @@ function calculatorReducer(state, action) {
       return {
         ...state,
         accumulator:
-          state.operator && state.waitingForOperand
-            ? state.accumulator
-            : input,
+          state.operator && state.waitingForOperand ? state.accumulator : input,
         operator: action.value,
         waitingForOperand: true,
         lastOperator: null,
-        lastOperand: null
+        lastOperand: null,
       };
     }
 
@@ -332,12 +329,12 @@ function calculatorReducer(state, action) {
           operator: null,
           waitingForOperand: true,
           lastOperator: operator,
-          lastOperand: b
+          lastOperand: b,
         };
       } catch (error) {
         return {
           ...state,
-          error: error.message
+          error: error.message,
         };
       }
     }
@@ -352,7 +349,7 @@ function calculatorReducer(state, action) {
 
       return {
         ...state,
-        display: !next || next === "-" ? "0" : next
+        display: !next || next === "-" ? "0" : next,
       };
     }
 
@@ -362,20 +359,30 @@ function calculatorReducer(state, action) {
 }
 
 export default function Calculator() {
-  const [state, dispatch] = useReducer(
-    calculatorReducer,
-    initialState
-  );
+  const [state, dispatch] = useReducer(calculatorReducer, initialState);
 
   const buttons = [
-    "7", "8", "9", "/",
-    "4", "5", "6", "x",
-    "1", "2", "3", "-",
-    "0", ".", "=", "+",
-    "C", "⌫"
+    "7",
+    "8",
+    "9",
+    "/",
+    "4",
+    "5",
+    "6",
+    "x",
+    "1",
+    "2",
+    "3",
+    "-",
+    "0",
+    ".",
+    "=",
+    "+",
+    "C",
+    "⌫",
   ];
 
-  const handleClick = value => {
+  const handleClick = (value) => {
     if (/^[0-9.]$/.test(value)) {
       dispatch({ type: "INPUT", value });
     } else if (["+", "-", "x", "/"].includes(value)) {
@@ -396,7 +403,7 @@ export default function Calculator() {
       </div>
 
       <div className="keypad">
-        {buttons.map(button => (
+        {buttons.map((button) => (
           <button
             key={button}
             type="button"
@@ -410,7 +417,6 @@ export default function Calculator() {
     </div>
   );
 }
-
 ```
 
 This is an educational reducer implementation. A production calculator should also define numeric precision, overflow, formatting, and complete operator semantics.
@@ -421,13 +427,13 @@ Consider the calculator state:
 
 ```javascript
 {
-  display,
-  accumulator,
-  operator,
-  waitingForOperand,
-  lastOperator,
-  lastOperand,
-  error
+  (display,
+    accumulator,
+    operator,
+    waitingForOperand,
+    lastOperator,
+    lastOperand,
+    error);
 }
 ```
 
@@ -448,7 +454,7 @@ With `useReducer`:
 ```javascript
 dispatch({
   type: "OPERATOR",
-  value: "+"
+  value: "+",
 });
 ```
 
@@ -518,14 +524,11 @@ With multiple `useState` calls, related updates can become scattered across even
 With `useReducer`, all state transitions are centralized.
 
 ```javascript
-const [state, dispatch] = useReducer(
-  calculatorReducer,
-  initialState
-);
+const [state, dispatch] = useReducer(calculatorReducer, initialState);
 
 dispatch({
   type: "OPERATOR",
-  value: "+"
+  value: "+",
 });
 ```
 
@@ -536,8 +539,8 @@ dispatch({
 Use functional state updates or reducer dispatches.
 
 ```javascript
-setCount(previous => previous + 1);
-setCount(previous => previous + 1);
+setCount((previous) => previous + 1);
+setCount((previous) => previous + 1);
 ```
 
 For a calculator:
@@ -560,18 +563,18 @@ Use `useEffect` with cleanup.
 
 ```javascript
 useEffect(() => {
-  const handleKeyDown = event => {
+  const handleKeyDown = (event) => {
     if (/^[0-9.]$/.test(event.key)) {
       dispatch({
         type: "INPUT",
-        value: event.key
+        value: event.key,
       });
     }
 
     if (["+", "-", "*", "/"].includes(event.key)) {
       dispatch({
         type: "OPERATOR",
-        value: event.key === "*" ? "x" : event.key
+        value: event.key === "*" ? "x" : event.key,
       });
     }
 
@@ -726,21 +729,14 @@ Separate the business logic from the presentation.
 
 ```javascript
 function useCalculator() {
-  const [state, dispatch] = useReducer(
-    calculatorReducer,
-    initialState
-  );
+  const [state, dispatch] = useReducer(calculatorReducer, initialState);
 
   return {
     state,
-    input: value =>
-      dispatch({ type: "INPUT", value }),
-    calculate: () =>
-      dispatch({ type: "EQUALS" }),
-    clear: () =>
-      dispatch({ type: "CLEAR" }),
-    setOperator: value =>
-      dispatch({ type: "OPERATOR", value })
+    input: (value) => dispatch({ type: "INPUT", value }),
+    calculate: () => dispatch({ type: "EQUALS" }),
+    clear: () => dispatch({ type: "CLEAR" }),
+    setOperator: (value) => dispatch({ type: "OPERATOR", value }),
   };
 }
 ```
@@ -771,11 +767,11 @@ describe("calculatorReducer", () => {
       waitingForOperand: true,
       lastOperator: null,
       lastOperand: null,
-      error: null
+      error: null,
     };
 
     const result = calculatorReducer(state, {
-      type: "CLEAR"
+      type: "CLEAR",
     });
 
     expect(result.display).toBe("0");
@@ -837,13 +833,13 @@ const operations = {
     return a / b;
   },
   POWER: (a, b) => Math.pow(a, b),
-  SQRT: a => {
+  SQRT: (a) => {
     if (a < 0) {
       throw new Error("Invalid square root");
     }
 
     return Math.sqrt(a);
-  }
+  },
 };
 ```
 
@@ -892,25 +888,25 @@ const calculatorState = {
   fields: {
     investmentAmount: {
       value: 100000,
-      version: 5
+      version: 5,
     },
 
     annualReturnRate: {
       value: 8,
-      version: 3
+      version: 3,
     },
 
     durationYears: {
       value: 10,
-      version: 8
-    }
+      version: 8,
+    },
   },
 
   calculation: {
     inputRevision: 20,
     result: 215892.5,
-    status: "COMPLETED"
-  }
+    status: "COMPLETED",
+  },
 };
 ```
 
@@ -1012,17 +1008,17 @@ Conceptual database operation:
 const result = await Calculator.updateOne(
   {
     _id: calculatorId,
-    "fields.investmentAmount.version": 5
+    "fields.investmentAmount.version": 5,
   },
   {
     $set: {
-      "fields.investmentAmount.value": 150000
+      "fields.investmentAmount.value": 150000,
     },
     $inc: {
       "fields.investmentAmount.version": 1,
-      revision: 1
-    }
-  }
+      revision: 1,
+    },
+  },
 );
 ```
 
@@ -1112,7 +1108,7 @@ function applyServerEvent(state, event) {
   if (event.revision !== state.revision + 1) {
     return {
       ...state,
-      needsResync: true
+      needsResync: true,
     };
   }
 
@@ -1123,9 +1119,9 @@ function applyServerEvent(state, event) {
       ...state.fields,
       [event.field]: {
         value: event.value,
-        version: event.fieldVersion
-      }
-    }
+        version: event.fieldVersion,
+      },
+    },
   };
 }
 ```
@@ -1163,17 +1159,14 @@ const calculationRequest = {
   inputRevision: 22,
   investmentAmount: 150000,
   durationYears: 15,
-  annualReturnRate: 8
+  annualReturnRate: 8,
 };
 ```
 
 When calculation completes, publish the result only if its input revision still matches the current document revision.
 
 ```javascript
-if (
-  result.inputRevision ===
-  currentCalculator.revision
-) {
+if (result.inputRevision === currentCalculator.revision) {
   publishResult(result);
 } else {
   // Ignore stale result.

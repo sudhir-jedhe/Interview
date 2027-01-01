@@ -6,7 +6,7 @@ First, write code that reproduces the "functions cannot be passed directly to Cl
 
 ## Step 1 — Reproduce the error
 
-```tsx
+```js
 // app/newsletter/page.tsx — Server Component
 import { SubscribeForm } from './SubscribeForm'
 import { db } from '@/lib/db'
@@ -21,7 +21,7 @@ export default function NewsletterPage() {
 }
 ```
 
-```tsx
+```js
 // app/newsletter/SubscribeForm.tsx
 'use client'
 import { useState } from 'react'
@@ -47,7 +47,7 @@ Running this build throws: `Error: Functions cannot be passed directly to Client
 
 ## Step 2 — Fix with a Server Action
 
-```tsx
+```js
 // app/newsletter/actions.ts
 'use server'
 
@@ -58,13 +58,13 @@ export async function subscribe(email: string) {
 }
 ```
 
-```tsx
+```js
 // app/newsletter/page.tsx — fixed
-import { SubscribeForm } from './SubscribeForm'
-import { subscribe } from './actions'
+import { SubscribeForm } from "./SubscribeForm";
+import { subscribe } from "./actions";
 
 export default function NewsletterPage() {
-  return <SubscribeForm onSubscribe={subscribe} /> // ✅ Server Action reference, serializes fine
+  return <SubscribeForm onSubscribe={subscribe} />; // ✅ Server Action reference, serializes fine
 }
 ```
 

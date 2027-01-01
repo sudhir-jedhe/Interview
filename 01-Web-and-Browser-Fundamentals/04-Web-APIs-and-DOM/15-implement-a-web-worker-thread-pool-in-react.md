@@ -36,20 +36,20 @@ self.onmessage = async (e) => {
     let result;
 
     switch (type) {
-      case 'HEAVY_MATH':
+      case "HEAVY_MATH":
         // Example: CPU-bound operation (e.g. prime calculation or hash)
         result = runExpensiveCalculation(payload);
         break;
-      case 'IMAGE_FILTER':
+      case "IMAGE_FILTER":
         result = applyFilter(payload);
         break;
       default:
         throw new Error(`Unknown job type: ${type}`);
     }
 
-    self.postMessage({ id, status: 'SUCCESS', result });
+    self.postMessage({ id, status: "SUCCESS", result });
   } catch (error) {
-    self.postMessage({ id, status: 'ERROR', error: error.message });
+    self.postMessage({ id, status: "ERROR", error: error.message });
   }
 };
 
@@ -67,7 +67,6 @@ function runExpensiveCalculation(num) {
   }
   return count;
 }
-
 ```
 
 ---
@@ -91,8 +90,8 @@ export class WorkerPool {
 
   _init() {
     for (let i = 0; i < this.poolSize; i++) {
-      const worker = new Worker(this.workerUrl, { type: 'module' });
-      
+      const worker = new Worker(this.workerUrl, { type: "module" });
+
       worker.onmessage = (e) => this._onMessage(i, e.data);
       worker.onerror = (err) => this._onError(i, err);
 
@@ -134,7 +133,7 @@ export class WorkerPool {
     const task = this.activeTasks.get(workerIndex);
     if (!task) return;
 
-    if (data.status === 'SUCCESS') {
+    if (data.status === "SUCCESS") {
       task.resolve(data.result);
     } else {
       task.reject(new Error(data.error));
@@ -172,7 +171,6 @@ export class WorkerPool {
     this.activeTasks.clear();
   }
 }
-
 ```
 
 ---
@@ -183,8 +181,8 @@ Manage pool initialization and lifecycle cleanup safely inside React:
 
 ```javascript
 // useWorkerPool.js
-import { useEffect, useRef, useCallback, useState } from 'react';
-import { WorkerPool } from './WorkerPool';
+import { useEffect, useRef, useCallback, useState } from "react";
+import { WorkerPool } from "./WorkerPool";
 
 export function useWorkerPool(workerScriptUrl, poolSize) {
   const poolRef = useRef(null);
@@ -206,14 +204,13 @@ export function useWorkerPool(workerScriptUrl, poolSize) {
 
   const runTask = useCallback((type, payload) => {
     if (!poolRef.current) {
-      return Promise.reject(new Error('Worker pool is not initialized'));
+      return Promise.reject(new Error("Worker pool is not initialized"));
     }
     return poolRef.current.exec(type, payload);
   }, []);
 
   return { runTask, isReady };
 }
-
 ```
 
 ---
@@ -222,12 +219,12 @@ export function useWorkerPool(workerScriptUrl, poolSize) {
 
 Execute dozens of batch tasks across the pool in parallel:
 
-```jsx
+```js
 // BatchProcessingDashboard.jsx
-import { useState } from 'react';
-import { useWorkerPool } from './useWorkerPool';
+import { useState } from "react";
+import { useWorkerPool } from "./useWorkerPool";
 
-const WORKER_URL = new URL('./compute.worker.js', import.meta.url);
+const WORKER_URL = new URL("./compute.worker.js", import.meta.url);
 
 export function BatchProcessingDashboard() {
   const { runTask, isReady } = useWorkerPool(WORKER_URL, 4);
@@ -238,7 +235,7 @@ export function BatchProcessingDashboard() {
   const handleRunBatch = async () => {
     setRunning(true);
     setResults([]);
-    
+
     // Create a batch of 20 CPU-heavy calculations
     const jobs = Array.from({ length: 20 }, (_, idx) => 500000 + idx * 25000);
     setProgress({ completed: 0, total: jobs.length });
@@ -247,11 +244,11 @@ export function BatchProcessingDashboard() {
 
     // Dispatch all tasks in parallel; WorkerPool automatically queues and throttles
     const taskPromises = jobs.map(async (num, index) => {
-      const result = await runTask('HEAVY_MATH', num);
-      
+      const result = await runTask("HEAVY_MATH", num);
+
       completedCount++;
       setProgress((prev) => ({ ...prev, completed: completedCount }));
-      
+
       return { index: index + 1, input: num, result };
     });
 
@@ -263,36 +260,42 @@ export function BatchProcessingDashboard() {
   return (
     <div className="p-4 space-y-4">
       <h2>Parallel Thread Pool Dashboard</h2>
-      
-      <button 
-        onClick={handleRunBatch} 
+
+      <button
+        onClick={handleRunBatch}
         disabled={!isReady || running}
         className="btn-primary"
       >
-        {running ? `Processing (${progress.completed}/${progress.total})...` : 'Run 20 Batch Jobs'}
+        {running
+          ? `Processing (${progress.completed}/${progress.total})...`
+          : "Run 20 Batch Jobs"}
       </button>
 
       {running && (
-        <progress value={progress.completed} max={progress.total} style={{ width: '100%' }} />
+        <progress
+          value={progress.completed}
+          max={progress.total}
+          style={{ width: "100%" }}
+        />
       )}
 
       <ul>
         {results.map((item) => (
           <li key={item.index}>
-            Job #{item.index} (Input: {item.input}) $\rightarrow$ Primes: {item.result}
+            Job #{item.index} (Input: {item.input}) $\rightarrow$ Primes:{" "}
+            {item.result}
           </li>
         ))}
       </ul>
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Operational Guidelines
 
-* **Sizing the Pool:** Cap `poolSize` to `navigator.hardwareConcurrency || 4`. Creating more workers than physical CPU threads adds OS context switching overhead rather than speed.
-* **Avoid Payload Overhead on Small Tasks:** For small computations ($< 5\text{ ms}$), thread communication overhead (`postMessage` serialization) exceeds the cost of running directly on the main thread. Reserve thread pools for tasks $> 20\text{ ms}$.
-* **Transferable Objects for Zero-Copy:** If passing large `ArrayBuffer` instances or `ImageData`, pass them in the transfer list of `postMessage` to transfer ownership without cloning memory.
+- **Sizing the Pool:** Cap `poolSize` to `navigator.hardwareConcurrency || 4`. Creating more workers than physical CPU threads adds OS context switching overhead rather than speed.
+- **Avoid Payload Overhead on Small Tasks:** For small computations ($< 5\text{ ms}$), thread communication overhead (`postMessage` serialization) exceeds the cost of running directly on the main thread. Reserve thread pools for tasks $> 20\text{ ms}$.
+- **Transferable Objects for Zero-Copy:** If passing large `ArrayBuffer` instances or `ImageData`, pass them in the transfer list of `postMessage` to transfer ownership without cloning memory.

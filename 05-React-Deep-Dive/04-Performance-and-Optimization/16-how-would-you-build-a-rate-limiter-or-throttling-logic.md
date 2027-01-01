@@ -1,8 +1,8 @@
- 𝗛𝗼𝘄 𝘄𝗼𝘂𝗹𝗱 𝘆𝗼𝘂 𝗯𝘂𝗶𝗹𝗱 𝗮 𝗿𝗮𝘁𝗲 𝗹𝗶𝗺𝗶𝘁𝗲𝗿 𝗼𝗿 𝘁𝗵𝗿𝗼𝘁𝘁𝗹𝗶𝗻𝗴 𝗹𝗼𝗴𝗶𝗰 𝗳𝗼𝗿 𝗮 𝗯𝘂𝘁𝘁𝗼𝗻 𝗰𝗹𝗶𝗰𝗸?
+𝗛𝗼𝘄 𝘄𝗼𝘂𝗹𝗱 𝘆𝗼𝘂 𝗯𝘂𝗶𝗹𝗱 𝗮 𝗿𝗮𝘁𝗲 𝗹𝗶𝗺𝗶𝘁𝗲𝗿 𝗼𝗿 𝘁𝗵𝗿𝗼𝘁𝘁𝗹𝗶𝗻𝗴 𝗹𝗼𝗴𝗶𝗰 𝗳𝗼𝗿 𝗮 𝗯𝘂𝘁𝘁𝗼𝗻 𝗰𝗹𝗶𝗰𝗸?
 
 - How would you prevent multiple API hits on rapid user interaction?
 - Would you use lodash throttle, debounce, or custom logic?
-Preventing multiple API hits during rapid user interactions (such as repeated button clicks) is a fundamental requirement for building resilient, user-friendly React interfaces.
+  Preventing multiple API hits during rapid user interactions (such as repeated button clicks) is a fundamental requirement for building resilient, user-friendly React interfaces.
 
 Below is a complete System Design and Low-Level Design (LLD) breakdown, an architectural comparison, and a production-grade TypeScript implementation.
 
@@ -21,7 +21,7 @@ Below is a complete System Design and Low-Level Design (LLD) breakdown, an archi
 
 | Technique                                | How It Works                                                                                                                                                       | Best Used For                                                | Drawbacks for Action Buttons                                                                                                                                                                  |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Debounce**                             | Delays function execution until $N\text{ ms}$ have passed **after the last interaction**.                                                                          | Search inputs, auto-save drafts, window resize handlers.     | **Poor UX for buttons:** The API call is delayed *after* the user stops clicking. If a user clicks a "Submit Order" button once, they must wait $N\text{ ms}$ before the request even starts. |
+| **Debounce**                             | Delays function execution until $N\text{ ms}$ have passed **after the last interaction**.                                                                          | Search inputs, auto-save drafts, window resize handlers.     | **Poor UX for buttons:** The API call is delayed _after_ the user stops clicking. If a user clicks a "Submit Order" button once, they must wait $N\text{ ms}$ before the request even starts. |
 | **Throttle**                             | Guarantees execution **at most once every $N\text{ ms}$**, regardless of click frequency.                                                                          | Infinite scroll, window scroll/resize, like/upvote buttons.  | First click fires immediately, but subsequent rapid clicks during the cooldown window are silently ignored or queued.                                                                         |
 | **Leading Edge + Disable (Recommended)** | **Fires immediately on the first click**, then instantly disables the button or ignores subsequent clicks until the async operation settles or a cooldown expires. | Form submissions, payment processing, transactional actions. | **Best Practice.** Gives immediate feedback while physically preventing duplicate network dispatches.                                                                                         |
 
@@ -45,7 +45,7 @@ Here are the two industry-standard patterns for button rate limiting.
 Fires the click handler **immediately on the first click**, then blocks all further clicks until the specified cooldown period ($N\text{ ms}$) expires.
 
 ```typescript
-import { useRef, useCallback, useEffect } from 'react';
+import { useRef, useCallback, useEffect } from "react";
 
 /**
  * Custom hook that creates a leading-edge throttled click handler.
@@ -54,7 +54,7 @@ import { useRef, useCallback, useEffect } from 'react';
  */
 export function useThrottledCallback<T extends (...args: any[]) => any>(
   callback: T,
-  delay = 1000
+  delay = 1000,
 ) {
   const lastRunRef = useRef<number>(0);
   const callbackRef = useRef<T>(callback);
@@ -73,13 +73,14 @@ export function useThrottledCallback<T extends (...args: any[]) => any>(
         lastRunRef.current = now;
         callbackRef.current(...args);
       } else {
-        console.warn(`[Rate Limiter] Click ignored. Cooldown active (${delay}ms).`);
+        console.warn(
+          `[Rate Limiter] Click ignored. Cooldown active (${delay}ms).`,
+        );
       }
     },
-    [delay]
+    [delay],
   );
 }
-
 ```
 
 ---
@@ -91,9 +92,11 @@ For transactional buttons (e.g., "Submit Order" or "Pay Now"), rate-limiting via
 This pattern **locks the button for the entire duration of the async Promise execution** and unlocks it only when the API call resolves or fails.
 
 ```typescript
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback } from "react";
 
-export function useAsyncLock<T extends (...args: any[]) => Promise<any>>(asyncFn: T) {
+export function useAsyncLock<T extends (...args: any[]) => Promise<any>>(
+  asyncFn: T,
+) {
   const [isLoading, setIsLoading] = useState(false);
   const isExecutingRef = useRef(false);
 
@@ -101,7 +104,9 @@ export function useAsyncLock<T extends (...args: any[]) => Promise<any>>(asyncFn
     async (...args: Parameters<T>) => {
       // Prevent execution if request is already in-flight
       if (isExecutingRef.current) {
-        console.warn('[Rate Limiter] Operation already in progress. Ignoring click.');
+        console.warn(
+          "[Rate Limiter] Operation already in progress. Ignoring click.",
+        );
         return;
       }
 
@@ -115,19 +120,18 @@ export function useAsyncLock<T extends (...args: any[]) => Promise<any>>(asyncFn
         setIsLoading(false);
       }
     },
-    [asyncFn]
+    [asyncFn],
   );
 
   return { execute, isLoading };
 }
-
 ```
 
 ---
 
 ## 4. UI Usage Example
 
-```tsx
+```js
 import React from 'react';
 import { useThrottledCallback } from './useThrottledCallback';
 import { useAsyncLock } from './useAsyncLock';
@@ -187,7 +191,7 @@ export const RateLimitedButtonDemo: React.FC = () => {
 2. **Combine Lock States with Visual Disabling:** Always reflect the locked or throttled state visually (`disabled={isLoading}` or `aria-disabled="true"`) so the user understands why subsequent clicks aren't registering.
 3. **Use AbortController for In-Flight Cancellations:** For high-frequency action buttons (like toggling bookmark/favorite), combine custom throttling with `AbortController` to cancel stale in-flight HTTP requests.
 
-******************
+---
 
 # **Senior React Developer Interview – Rate Limiter / Button Throttling**
 
@@ -231,7 +235,7 @@ const execute = useCallback(
       setIsLoading(false);
     }
   },
-  [asyncFn]
+  [asyncFn],
 );
 ```
 
@@ -246,15 +250,10 @@ Here is an improved version.
 ### **Production-oriented useAsyncLock hook**
 
 ```typescript
-import {
-  useState,
-  useRef,
-  useCallback,
-  useEffect
-} from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 
 export function useAsyncLock<T extends (...args: any[]) => Promise<any>>(
-  asyncFn: T
+  asyncFn: T,
 ) {
   const [isLoading, setIsLoading] = useState(false);
 
@@ -265,28 +264,25 @@ export function useAsyncLock<T extends (...args: any[]) => Promise<any>>(
     callbackRef.current = asyncFn;
   }, [asyncFn]);
 
-  const execute = useCallback(
-    async (...args: Parameters<T>) => {
-      if (isExecutingRef.current) {
-        return;
-      }
+  const execute = useCallback(async (...args: Parameters<T>) => {
+    if (isExecutingRef.current) {
+      return;
+    }
 
-      isExecutingRef.current = true;
-      setIsLoading(true);
+    isExecutingRef.current = true;
+    setIsLoading(true);
 
-      try {
-        return await callbackRef.current(...args);
-      } finally {
-        isExecutingRef.current = false;
-        setIsLoading(false);
-      }
-    },
-    []
-  );
+    try {
+      return await callbackRef.current(...args);
+    } finally {
+      isExecutingRef.current = false;
+      setIsLoading(false);
+    }
+  }, []);
 
   return {
     execute,
-    isLoading
+    isLoading,
   };
 }
 ```
@@ -330,11 +326,11 @@ const processPayment = async () => {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Idempotency-Key": idempotencyKey
+      "Idempotency-Key": idempotencyKey,
     },
     body: JSON.stringify({
-      amount: 5000
-    })
+      amount: 5000,
+    }),
   });
 
   if (!response.ok) {

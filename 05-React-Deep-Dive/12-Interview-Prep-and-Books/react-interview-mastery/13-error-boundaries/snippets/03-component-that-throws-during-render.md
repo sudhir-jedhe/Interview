@@ -1,6 +1,6 @@
 # A Component That Throws During Render (Will Be Caught)
 
-```jsx
+```js
 function Buggy({ user }) {
   return <p>{user.profile.name}</p>; // throws if user.profile is undefined
 }

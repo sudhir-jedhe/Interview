@@ -22,7 +22,7 @@ Show full content.
 
 # React Example
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function App() {
@@ -50,7 +50,7 @@ export default function App() {
 
 # Multiple Cards Example
 
-```jsx
+```js
 import { useState } from "react";
 
 function Post({ text }) {
@@ -80,7 +80,7 @@ function Post({ text }) {
 }
 ```
 
-```jsx
+```js
 <p className="truncate">Very long content...</p>
 ```
 
@@ -104,7 +104,7 @@ Very long conten...
 }
 ```
 
-```jsx
+```js
 <p className="truncate-3">Long article content...</p>
 ```
 
@@ -120,7 +120,7 @@ Shows only:
 
 Frequently asked in React interviews.
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const data = [
@@ -206,7 +206,7 @@ For **multi-line content**, use `line-clamp`.
 
 ## React Example
 
-```jsx
+```js
 export default function Card() {
   const content = `
     React is a JavaScript library for building
@@ -239,7 +239,7 @@ Only 3 lines are shown.
 
 # Expand / Collapse (Read More)
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Post() {
@@ -289,7 +289,7 @@ records in React, performance can degrade significantly.
 
 ❌ Bad
 
-```jsx
+```js
 users.map((user) => <UserCard {...user} />);
 ```
 
@@ -303,7 +303,7 @@ Rendering:
 
 ✅ Better
 
-```jsx
+```js
 users
   .slice(currentPage * 20, currentPage * 20 + 20)
   .map((user) => <UserCard {...user} />);
@@ -315,7 +315,7 @@ Render only 20 rows.
 
 # 2. Load More Pattern
 
-```jsx
+```js
 const [visibleItems,
        setVisibleItems] =
   useState(20);
@@ -327,7 +327,7 @@ users
 
 Button:
 
-```jsx
+```js
 <button onClick={() => setVisibleItems((prev) => prev + 20)}>Load More</button>
 ```
 
@@ -345,7 +345,7 @@ TanStack Virtual
 
 Example:
 
-```jsx
+```js
 import { FixedSizeList } from "react-window";
 
 <FixedSizeList height={500} width={400} itemSize={35} itemCount={10000}>
@@ -367,7 +367,7 @@ Huge performance gain.
 
 # 4. Memoise Expensive Rows
 
-```jsx
+```js
 const UserRow = React.memo(({ user }) => {
   return <div>{user.name}</div>;
 });
@@ -381,7 +381,7 @@ Prevents unnecessary rerenders.
 
 ❌ Bad
 
-```jsx
+```js
 users.map((user, index) => <Row key={index} />);
 ```
 
@@ -389,7 +389,7 @@ users.map((user, index) => <Row key={index} />);
 
 ✅ Good
 
-```jsx
+```js
 users.map((user) => <Row key={user.id} />);
 ```
 
@@ -397,7 +397,7 @@ users.map((user) => <Row key={user.id} />);
 
 # 6. Use `useMemo`
 
-```jsx
+```js
 const filteredUsers = useMemo(
   () => users.filter((user) => user.name.toLowerCase().includes(search)),
   [users, search],
@@ -412,7 +412,7 @@ Avoids filtering on every render.
 
 ❌
 
-```jsx
+```js
 onChange={() =>
   filterUsers()
 }
@@ -424,7 +424,7 @@ Runs on every keystroke.
 
 ✅
 
-```jsx
+```js
 const debouncedSearch = useDebounce(search, 300);
 ```
 
@@ -436,7 +436,7 @@ Only filter after typing stops.
 
 ❌
 
-```jsx
+```js
 users.map((user) => <button onClick={() => deleteUser(user.id)} />);
 ```
 
@@ -446,7 +446,7 @@ Creates thousands of functions.
 
 ✅
 
-```jsx
+```js
 const handleDelete = useCallback((id) => {
   deleteUser(id);
 }, []);
@@ -541,7 +541,7 @@ If you mean **"how Medium.com locks content and shows only a truncated preview"*
 
 Bad approach:
 
-```jsx
+```js
 <p className="truncate">{fullArticle}</p>
 ```
 
@@ -566,7 +566,7 @@ Backend returns:
 
 React:
 
-```jsx
+```js
 function Article({ article }) {
   return (
     <>
@@ -596,7 +596,7 @@ Only preview is sent.
 
 ## React Component
 
-```jsx
+```js
 function Article({ content, locked }) {
   return (
     <div>
@@ -669,7 +669,7 @@ CSS:
 
 For public content:
 
-```jsx
+```js
 const [showFull,
        setShowFull] =
   useState(false);
@@ -742,4 +742,3 @@ NO → Preview Content
 Here are the two primary ways to implement a **Truncate with Read More / Load More** component in React.
 
 ---
-

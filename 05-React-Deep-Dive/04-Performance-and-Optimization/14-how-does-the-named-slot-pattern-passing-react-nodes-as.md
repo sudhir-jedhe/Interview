@@ -10,7 +10,7 @@ Instead of passing raw data/config or instantiating child components inside the 
 
 When layout containers instantiate their children internally or accept state-driven data props, any state change in the layout shell forces the entire page hierarchy to re-render.
 
-```jsx
+```js
 // ❌ Anti-pattern: SplitLayout re-renders both heavy children when its internal state changes
 function SplitLayout({ user, feedItems }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -18,12 +18,11 @@ function SplitLayout({ user, feedItems }) {
   return (
     <div className="layout">
       <button onClick={() => setCollapsed(!collapsed)}>Toggle</button>
-      {!collapsed && <Sidebar user={user} />}      {/* Re-renders on collapse */}
-      <MainContent items={feedItems} />           {/* Re-renders on collapse */}
+      {!collapsed && <Sidebar user={user} />} {/* Re-renders on collapse */}
+      <MainContent items={feedItems} /> {/* Re-renders on collapse */}
     </div>
   );
 }
-
 ```
 
 ---
@@ -32,7 +31,7 @@ function SplitLayout({ user, feedItems }) {
 
 Define props that accept `React.ReactNode` for each distinct layout region:
 
-```tsx
+```js
 // ✅ SplitLayout acts purely as a structural shell with its own localized state
 interface SplitLayoutProps {
   sidebar: React.ReactNode;
@@ -46,23 +45,20 @@ function SplitLayout({ sidebar, main, header }: SplitLayoutProps) {
   return (
     <div className="layout-grid">
       {header && <header className="layout-header">{header}</header>}
-      
+
       <div className="layout-body">
-        <button onClick={() => setCollapsed(prev => !prev)}>Toggle Sidebar</button>
-        <aside className={collapsed ? 'hidden' : 'visible'}>
-          {sidebar}
-        </aside>
-        <main className="layout-main">
-          {main}
-        </main>
+        <button onClick={() => setCollapsed((prev) => !prev)}>
+          Toggle Sidebar
+        </button>
+        <aside className={collapsed ? "hidden" : "visible"}>{sidebar}</aside>
+        <main className="layout-main">{main}</main>
       </div>
     </div>
   );
 }
-
 ```
 
-```tsx
+```js
 // Consuming in the parent view:
 function DashboardPage() {
   const [user, setUser] = useState(/* ... */);
@@ -76,19 +72,18 @@ function DashboardPage() {
     />
   );
 }
-
 ```
 
 ---
 
 **Why It Optimizes Performance**
 
-* **Referential Stability Across Re-renders:**
-When `SplitLayout` toggles `collapsed`, `SplitLayout` re-renders. However, because `DashboardPage` did **not** re-render, the React Element objects passed into `sidebar`, `main`, and `header` (`jsx(ComplexSidebar, ...)`, `jsx(HeavyDataGrid, ...)`) retain their exact referential identity (`Object.is(prevProps.main, nextProps.main) === true`).
-* **Subtree Diffing Bailout:**
-React compares the Fiber nodes for the slots, sees that the element references have not changed, and skips the entire reconciliation pass for `HeavyDataGrid` and `ComplexSidebar`.
-* **Zero Prop-Drilling / Intermediate Wrapper Churn:**
-The shell doesn't need to know what props `ComplexSidebar` or `HeavyDataGrid` require. It merely positions them in the DOM.
+- **Referential Stability Across Re-renders:**
+  When `SplitLayout` toggles `collapsed`, `SplitLayout` re-renders. However, because `DashboardPage` did **not** re-render, the React Element objects passed into `sidebar`, `main`, and `header` (`jsx(ComplexSidebar, ...)`, `jsx(HeavyDataGrid, ...)`) retain their exact referential identity (`Object.is(prevProps.main, nextProps.main) === true`).
+- **Subtree Diffing Bailout:**
+  React compares the Fiber nodes for the slots, sees that the element references have not changed, and skips the entire reconciliation pass for `HeavyDataGrid` and `ComplexSidebar`.
+- **Zero Prop-Drilling / Intermediate Wrapper Churn:**
+  The shell doesn't need to know what props `ComplexSidebar` or `HeavyDataGrid` require. It merely positions them in the DOM.
 
 ---
 

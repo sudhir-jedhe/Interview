@@ -1,6 +1,6 @@
 # 6. Example Usage
 
-```jsx
+```js
 <Tabs defaultTab="home">
   <Tabs.List>
     <Tabs.Tab tabKey="home">Home</Tabs.Tab>
@@ -23,4 +23,3 @@
 Notice how clean the API is.
 
 ---
-

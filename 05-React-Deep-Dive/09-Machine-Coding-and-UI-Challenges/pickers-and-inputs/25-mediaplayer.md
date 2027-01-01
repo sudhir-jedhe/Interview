@@ -2,7 +2,7 @@ Here is the updated implementation adding a custom volume slider, a mute toggle 
 
 ### Updated Component (`MediaPlayer.jsx`)
 
-```jsx
+```js
 import React, { useRef, useState, useEffect } from "react";
 import "./SeekBar.css";
 
@@ -145,7 +145,11 @@ export default function MediaPlayer() {
 
         {/* Volume Control Group */}
         <div className="volume-group">
-          <button className="icon-btn volume-btn" onClick={toggleMute} aria-label="Toggle mute">
+          <button
+            className="icon-btn volume-btn"
+            onClick={toggleMute}
+            aria-label="Toggle mute"
+          >
             {isMuted || volume === 0 ? "🔇" : volume < 0.5 ? "🔉" : "🔊"}
           </button>
 
@@ -199,7 +203,6 @@ export default function MediaPlayer() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -216,7 +219,10 @@ export default function MediaPlayer() {
   padding: 16px;
   background: #18181b;
   border-radius: 8px;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   color: #fafafa;
 }
 
@@ -356,22 +362,21 @@ export default function MediaPlayer() {
   border: 1px solid #3f3f46;
   white-space: nowrap;
 }
-
 ```
 
 ---
 
 ### Core Mechanics
 
-* **Lazy State Initialization:** `useState(() => localStorage.getItem(...))` parses stored values synchronously during initial render without hydration flash or layout jumps.
-* **Volume Memory (`prevVolume`):** When clicking the mute button, `prevVolume` stores the previous gain level so unmuting restores the exact user preference instead of defaulting to maximum.
-* **Declarative Syncing:** The `useEffect` keeps the real HTML5 `audio.volume` and `audio.muted` DOM properties matched with React's state while persisting updates to `localStorage`.
+- **Lazy State Initialization:** `useState(() => localStorage.getItem(...))` parses stored values synchronously during initial render without hydration flash or layout jumps.
+- **Volume Memory (`prevVolume`):** When clicking the mute button, `prevVolume` stores the previous gain level so unmuting restores the exact user preference instead of defaulting to maximum.
+- **Declarative Syncing:** The `useEffect` keeps the real HTML5 `audio.volume` and `audio.muted` DOM properties matched with React's state while persisting updates to `localStorage`.
 
 Here is the updated implementation adding a custom volume slider, a mute toggle that remembers the previous volume level, and `localStorage` persistence.
 
 ### Updated Component (`MediaPlayer.jsx`)
 
-```jsx
+```js
 import React, { useRef, useState, useEffect } from "react";
 import "./SeekBar.css";
 
@@ -514,7 +519,11 @@ export default function MediaPlayer() {
 
         {/* Volume Control Group */}
         <div className="volume-group">
-          <button className="icon-btn volume-btn" onClick={toggleMute} aria-label="Toggle mute">
+          <button
+            className="icon-btn volume-btn"
+            onClick={toggleMute}
+            aria-label="Toggle mute"
+          >
             {isMuted || volume === 0 ? "🔇" : volume < 0.5 ? "🔉" : "🔊"}
           </button>
 
@@ -568,7 +577,6 @@ export default function MediaPlayer() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -585,7 +593,10 @@ export default function MediaPlayer() {
   padding: 16px;
   background: #18181b;
   border-radius: 8px;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   color: #fafafa;
 }
 
@@ -725,13 +736,12 @@ export default function MediaPlayer() {
   border: 1px solid #3f3f46;
   white-space: nowrap;
 }
-
 ```
 
 ---
 
 ### Core Mechanics
 
-* **Lazy State Initialization:** `useState(() => localStorage.getItem(...))` parses stored values synchronously during initial render without hydration flash or layout jumps.
-* **Volume Memory (`prevVolume`):** When clicking the mute button, `prevVolume` stores the previous gain level so unmuting restores the exact user preference instead of defaulting to maximum.
-* **Declarative Syncing:** The `useEffect` keeps the real HTML5 `audio.volume` and `audio.muted` DOM properties matched with React's state while persisting updates to `localStorage`.
+- **Lazy State Initialization:** `useState(() => localStorage.getItem(...))` parses stored values synchronously during initial render without hydration flash or layout jumps.
+- **Volume Memory (`prevVolume`):** When clicking the mute button, `prevVolume` stores the previous gain level so unmuting restores the exact user preference instead of defaulting to maximum.
+- **Declarative Syncing:** The `useEffect` keeps the real HTML5 `audio.volume` and `audio.muted` DOM properties matched with React's state while persisting updates to `localStorage`.

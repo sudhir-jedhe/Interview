@@ -4,12 +4,12 @@ Server Actions are async functions that run exclusively on the server but can be
 
 ```js
 // app/actions/create-note.js
-'use server';
+"use server";
 
 export async function createNote(formData) {
-  const title = formData.get('title');
+  const title = formData.get("title");
   if (!title || title.length < 1) {
-    return { error: 'Title is required' };
+    return { error: "Title is required" };
   }
 
   // direct DB/ORM call — no HTTP hop, no route file
@@ -18,12 +18,12 @@ export async function createNote(formData) {
 }
 ```
 
-```jsx
+```js
 // app/new-note-form.jsx
-'use client';
+"use client";
 
-import { createNote } from './actions/create-note';
-import { useFormState } from 'react-dom';
+import { createNote } from "./actions/create-note";
+import { useFormState } from "react-dom";
 
 export default function NewNoteForm() {
   const [state, formAction] = useFormState(createNote, {});
@@ -40,9 +40,9 @@ export default function NewNoteForm() {
 
 Two invocation styles matter. The idiomatic one is passing the action straight to a `<form action={...}>` — React and Next.js handle serializing the `FormData`, progressive enhancement (it still works with JS disabled, since it's a real form submission under the hood), and pending/error states via `useFormState`/`useFormStatus`. The second style is calling the action like a normal async function from an event handler:
 
-```jsx
-'use client';
-import { deleteNote } from './actions/delete-note';
+```js
+"use client";
+import { deleteNote } from "./actions/delete-note";
 
 export default function DeleteButton({ id }) {
   return <button onClick={() => deleteNote(id)}>Delete</button>;

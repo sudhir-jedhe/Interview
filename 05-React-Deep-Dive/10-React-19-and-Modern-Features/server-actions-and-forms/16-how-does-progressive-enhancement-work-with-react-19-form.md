@@ -29,23 +29,25 @@ A standard Server Action with `'use server'` can be consumed directly by `<form>
 
 ```typescript
 // app/actions.ts
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath } from "next/cache";
 
-export async function addComment(prevState: { message?: string }, formData: FormData) {
-  const comment = formData.get('comment') as string;
+export async function addComment(
+  prevState: { message?: string },
+  formData: FormData,
+) {
+  const comment = formData.get("comment") as string;
 
   if (!comment || comment.trim().length === 0) {
-    return { message: 'Comment cannot be empty' };
+    return { message: "Comment cannot be empty" };
   }
 
   await db.comment.create({ data: { text: comment } });
-  revalidatePath('/comments');
+  revalidatePath("/comments");
 
-  return { message: 'Comment added successfully!' };
+  return { message: "Comment added successfully!" };
 }
-
 ```
 
 ---
@@ -54,9 +56,9 @@ export async function addComment(prevState: { message?: string }, formData: Form
 
 When rendered inside a Server Component, passing the action directly to `<form action={...}>` generates a native HTML form with an encrypted server action endpoint:
 
-```tsx
+```js
 // app/comments/page.tsx (Server Component)
-import { addComment } from '../actions';
+import { addComment } from "../actions";
 
 export default async function CommentsPage() {
   const comments = await db.comment.findMany();
@@ -73,20 +75,24 @@ export default async function CommentsPage() {
           placeholder="Write a comment..."
           className="w-full border p-2 rounded"
         />
-        <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">
+        <button
+          type="submit"
+          className="bg-blue-600 text-white px-4 py-2 rounded"
+        >
           Post Comment
         </button>
       </form>
 
       <ul>
         {comments.map((c) => (
-          <li key={c.id} className="py-1 border-b">{c.text}</li>
+          <li key={c.id} className="py-1 border-b">
+            {c.text}
+          </li>
         ))}
       </ul>
     </main>
   );
 }
-
 ```
 
 #### What HTML the Browser Receives
@@ -98,11 +104,10 @@ export default async function CommentsPage() {
   <textarea name="comment" required></textarea>
   <button type="submit">Post Comment</button>
 </form>
-
 ```
 
-* **With JS Disabled:** Clicking submit issues a standard browser `POST`. The server runs `addComment`, re-renders the page with the updated list, and returns fresh HTML.
-* **With JS Enabled:** React automatically intercepts the submit event, posts the payload in the background, and seamlessly streams only the updated components into the DOM.
+- **With JS Disabled:** Clicking submit issues a standard browser `POST`. The server runs `addComment`, re-renders the page with the updated list, and returns fresh HTML.
+- **With JS Enabled:** React automatically intercepts the submit event, posts the payload in the background, and seamlessly streams only the updated components into the DOM.
 
 ---
 
@@ -110,24 +115,26 @@ export default async function CommentsPage() {
 
 When you use the `useActionState` hook in a **Client Component**, React needs to know what URL to submit to if JavaScript is disabled. This is handled by the third argument: the **`permalink`**.
 
-```tsx
+```js
 // app/components/SignupForm.tsx
-'use client';
+"use client";
 
-import { useActionState } from 'react';
-import { signupAction } from '@/app/actions';
+import { useActionState } from "react";
+import { signupAction } from "@/app/actions";
 
 export function SignupForm() {
   // Pass the target route URL as the 3rd argument (permalink)
   const [state, formAction, isPending] = useActionState(
     signupAction,
     { message: null },
-    '/signup' // 👈 Permalink for JavaScript-disabled fallback
+    "/signup", // 👈 Permalink for JavaScript-disabled fallback
   );
 
   return (
     <form action={formAction} className="space-y-4">
-      {state.message && <p className="text-sm text-blue-600">{state.message}</p>}
+      {state.message && (
+        <p className="text-sm text-blue-600">{state.message}</p>
+      )}
 
       <input
         name="email"
@@ -142,12 +149,11 @@ export function SignupForm() {
         disabled={isPending}
         className="bg-green-600 text-white px-4 py-2 rounded"
       >
-        {isPending ? 'Submitting...' : 'Sign Up'}
+        {isPending ? "Submitting..." : "Sign Up"}
       </button>
     </form>
   );
 }
-
 ```
 
 #### How the `permalink` Works

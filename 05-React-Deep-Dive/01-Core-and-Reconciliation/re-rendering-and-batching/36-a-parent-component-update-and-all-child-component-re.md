@@ -8,17 +8,20 @@ Here is a step-by-step breakdown of how to prevent unnecessary re-renders.
 
 `React.memo` is a Higher-Order Component (HOC) that memoizes the child component. React will skip rendering the child if its incoming `props` are shallowly equal to the previous render's props.
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 // Child only re-renders if 'title' or 'count' actually changes
 const ChildComponent = React.memo(({ title, count }) => {
-  console.log('Child Rendered');
-  return <div>{title}: {count}</div>;
+  console.log("Child Rendered");
+  return (
+    <div>
+      {title}: {count}
+    </div>
+  );
 });
 
 export default ChildComponent;
-
 ```
 
 ---
@@ -31,42 +34,44 @@ Wrap handler functions in `useCallback` to preserve their memory reference:
 
 #### ❌ Before (Breaks `React.memo`)
 
-```jsx
+```js
 function Parent() {
   const [parentState, setParentState] = useState(0);
 
   // New function instance created on EVERY render!
-  const handleClick = () => console.log('Clicked');
+  const handleClick = () => console.log("Clicked");
 
   return (
     <div>
-      <button onClick={() => setParentState(prev => prev + 1)}>Update Parent</button>
+      <button onClick={() => setParentState((prev) => prev + 1)}>
+        Update Parent
+      </button>
       <ChildComponent onClick={handleClick} /> {/* Re-renders every time! */}
     </div>
   );
 }
-
 ```
 
 #### ✅ After (Fixed with `useCallback`)
 
-```jsx
+```js
 function Parent() {
   const [parentState, setParentState] = useState(0);
 
   // Reference stays stable across parent renders
   const handleClick = useCallback(() => {
-    console.log('Clicked');
+    console.log("Clicked");
   }, []);
 
   return (
     <div>
-      <button onClick={() => setParentState(prev => prev + 1)}>Update Parent</button>
+      <button onClick={() => setParentState((prev) => prev + 1)}>
+        Update Parent
+      </button>
       <ChildComponent onClick={handleClick} /> {/* Will NOT re-render! */}
     </div>
   );
 }
-
 ```
 
 ---
@@ -77,16 +82,15 @@ Passing literal objects or arrays directly as props (e.g., `style={{ color: 'red
 
 Wrap complex data structures in `useMemo`:
 
-```jsx
+```js
 function Parent() {
   const [parentState, setParentState] = useState(0);
 
   // Keeps object reference identical unless 'user.id' changes
-  const userData = useMemo(() => ({ name: 'Alex', role: 'Admin' }), []);
+  const userData = useMemo(() => ({ name: "Alex", role: "Admin" }), []);
 
   return <ChildComponent user={userData} />;
 }
-
 ```
 
 ---
@@ -97,9 +101,9 @@ Often, state belongs to a tiny sub-part of the UI, but it's defined in a high-le
 
 #### ❌ Bad (Typing in input re-renders `<HeavyChild/>`)
 
-```jsx
+```js
 function Parent() {
-  const [text, setText] = useState(''); // State at parent level
+  const [text, setText] = useState(""); // State at parent level
 
   return (
     <div>
@@ -108,14 +112,13 @@ function Parent() {
     </div>
   );
 }
-
 ```
 
 #### ✅ Good (State isolated to `FormInput`)
 
-```jsx
+```js
 function FormInput() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
   return <input value={text} onChange={(e) => setText(e.target.value)} />;
 }
 
@@ -127,7 +130,6 @@ function Parent() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -136,7 +138,7 @@ function Parent() {
 
 If a parent component manages frequent state changes (e.g., scroll position, mouse movement, or animations), pass non-state-dependent children using the `children` prop. React knows that `children` created in the outer scope have not changed.
 
-```jsx
+```js
 function ScrollWrapper({ children }) {
   const [scrollTop, setScrollTop] = useState(0);
 
@@ -156,7 +158,6 @@ function App() {
     </ScrollWrapper>
   );
 }
-
 ```
 
 ---
@@ -181,7 +182,7 @@ By default, when a parent component renders again, React also evaluates its chil
 
 Example:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -189,9 +190,7 @@ function Parent() {
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        Update Parent
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Update Parent</button>
 
       <Child />
     </>
@@ -258,10 +257,13 @@ With `useCallback`, React can reuse the cached function while dependencies remai
 Correct.
 
 ```javascript
-const user = useMemo(() => ({
-  name: "Alex",
-  role: "Admin"
-}), []);
+const user = useMemo(
+  () => ({
+    name: "Alex",
+    role: "Admin",
+  }),
+  [],
+);
 ```
 
 Without `useMemo`, this creates a new object on each render:
@@ -282,16 +284,13 @@ This is particularly important in large applications.
 
 Instead of keeping input state in a large parent:
 
-```jsx
+```js
 function Parent() {
   const [text, setText] = useState("");
 
   return (
     <>
-      <input
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-      />
+      <input value={text} onChange={(e) => setText(e.target.value)} />
 
       <HeavyChild />
     </>
@@ -301,16 +300,11 @@ function Parent() {
 
 Isolate the input state:
 
-```jsx
+```js
 function FormInput() {
   const [text, setText] = useState("");
 
-  return (
-    <input
-      value={text}
-      onChange={(e) => setText(e.target.value)}
-    />
-  );
+  return <input value={text} onChange={(e) => setText(e.target.value)} />;
 }
 
 function Parent() {
@@ -331,7 +325,7 @@ This avoids unnecessary rendering work without requiring memoization.
 
 Your `children` example is correct, but let's understand why it works.
 
-```jsx
+```js
 function ScrollWrapper({ children }) {
   const [scrollTop, setScrollTop] = useState(0);
 
@@ -378,7 +372,7 @@ The live counter updates every second.
 
 Instead of placing the live counter state in the dashboard parent, isolate it:
 
-```jsx
+```js
 function Dashboard() {
   return (
     <>
@@ -396,7 +390,7 @@ function LiveCounter() {
 
   useEffect(() => {
     const id = setInterval(() => {
-      setCount(c => c + 1);
+      setCount((c) => c + 1);
     }, 1000);
 
     return () => clearInterval(id);

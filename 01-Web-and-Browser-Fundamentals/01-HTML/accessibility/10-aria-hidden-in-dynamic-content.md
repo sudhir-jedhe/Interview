@@ -33,25 +33,25 @@ Let's say we have a dynamic sidebar that toggles visibility based on user intera
 
 ```javascript
 // Get references to elements
-const toggleButton = document.getElementById('toggle-sidebar');
-const sidebar = document.getElementById('sidebar');
+const toggleButton = document.getElementById("toggle-sidebar");
+const sidebar = document.getElementById("sidebar");
 
 // Function to toggle the sidebar visibility
 function toggleSidebar() {
-  const isSidebarVisible = sidebar.style.display === 'block';
+  const isSidebarVisible = sidebar.style.display === "block";
 
   // Toggle sidebar visibility
   if (isSidebarVisible) {
-    sidebar.style.display = 'none';
-    sidebar.setAttribute('aria-hidden', 'true'); // Hide from screen readers
+    sidebar.style.display = "none";
+    sidebar.setAttribute("aria-hidden", "true"); // Hide from screen readers
   } else {
-    sidebar.style.display = 'block';
-    sidebar.setAttribute('aria-hidden', 'false'); // Make it visible to screen readers
+    sidebar.style.display = "block";
+    sidebar.setAttribute("aria-hidden", "false"); // Make it visible to screen readers
   }
 }
 
 // Add event listener to the toggle button
-toggleButton.addEventListener('click', toggleSidebar);
+toggleButton.addEventListener("click", toggleSidebar);
 ```
 
 ### **Explanation of the Code**
@@ -73,17 +73,35 @@ Imagine a scenario where you have a dynamic accordion. Only one section is expan
 
 ```html
 <div class="accordion">
-  <button class="accordion-button" aria-expanded="false" aria-controls="section1">Section 1</button>
+  <button
+    class="accordion-button"
+    aria-expanded="false"
+    aria-controls="section1"
+  >
+    Section 1
+  </button>
   <div id="section1" class="accordion-content" aria-hidden="true">
     <p>Content of Section 1</p>
   </div>
-  
-  <button class="accordion-button" aria-expanded="false" aria-controls="section2">Section 2</button>
+
+  <button
+    class="accordion-button"
+    aria-expanded="false"
+    aria-controls="section2"
+  >
+    Section 2
+  </button>
   <div id="section2" class="accordion-content" aria-hidden="true">
     <p>Content of Section 2</p>
   </div>
 
-  <button class="accordion-button" aria-expanded="false" aria-controls="section3">Section 3</button>
+  <button
+    class="accordion-button"
+    aria-expanded="false"
+    aria-controls="section3"
+  >
+    Section 3
+  </button>
   <div id="section3" class="accordion-content" aria-hidden="true">
     <p>Content of Section 3</p>
   </div>
@@ -93,28 +111,28 @@ Imagine a scenario where you have a dynamic accordion. Only one section is expan
 #### **JavaScript for Accordion Toggle**
 
 ```javascript
-const accordionButtons = document.querySelectorAll('.accordion-button');
+const accordionButtons = document.querySelectorAll(".accordion-button");
 
-accordionButtons.forEach(button => {
-  button.addEventListener('click', function() {
-    const sectionId = this.getAttribute('aria-controls');
+accordionButtons.forEach((button) => {
+  button.addEventListener("click", function () {
+    const sectionId = this.getAttribute("aria-controls");
     const section = document.getElementById(sectionId);
-    const isExpanded = this.getAttribute('aria-expanded') === 'true';
+    const isExpanded = this.getAttribute("aria-expanded") === "true";
 
     // Close all sections and set aria-hidden
-    document.querySelectorAll('.accordion-content').forEach(content => {
-      content.style.display = 'none';
-      content.setAttribute('aria-hidden', 'true');
+    document.querySelectorAll(".accordion-content").forEach((content) => {
+      content.style.display = "none";
+      content.setAttribute("aria-hidden", "true");
     });
-    
+
     // Toggle the clicked section
     if (!isExpanded) {
-      section.style.display = 'block';
-      section.setAttribute('aria-hidden', 'false');
+      section.style.display = "block";
+      section.setAttribute("aria-hidden", "false");
     }
-    
+
     // Update button's aria-expanded state
-    this.setAttribute('aria-expanded', !isExpanded);
+    this.setAttribute("aria-expanded", !isExpanded);
   });
 });
 ```
@@ -151,8 +169,8 @@ In **React**, you can manage dynamic content and ensure accessibility using `ari
 
 In this example, we have a button that toggles the visibility of a section. We also update `aria-hidden` dynamically based on whether the section is visible.
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function App() {
   const [isVisible, setIsVisible] = useState(false);
@@ -165,15 +183,18 @@ function App() {
   return (
     <div>
       <button onClick={toggleVisibility}>
-        {isVisible ? 'Hide' : 'Show'} Content
+        {isVisible ? "Hide" : "Show"} Content
       </button>
 
       <div
-        aria-hidden={!isVisible}  // Update aria-hidden based on visibility
-        style={{ display: isVisible ? 'block' : 'none' }}
+        aria-hidden={!isVisible} // Update aria-hidden based on visibility
+        style={{ display: isVisible ? "block" : "none" }}
       >
         <h2>This is some dynamic content</h2>
-        <p>Only visible and accessible to screen readers when the section is shown.</p>
+        <p>
+          Only visible and accessible to screen readers when the section is
+          shown.
+        </p>
       </div>
     </div>
   );
@@ -194,8 +215,8 @@ export default App;
 
 Let's create a simple accordion component in React that manages the visibility of content and uses `aria-hidden` for screen readers.
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function Accordion() {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -216,8 +237,8 @@ function Accordion() {
         </button>
         <div
           id="section1"
-          aria-hidden={activeIndex !== 0}  // Hide section for screen readers when not active
-          style={{ display: activeIndex === 0 ? 'block' : 'none' }}
+          aria-hidden={activeIndex !== 0} // Hide section for screen readers when not active
+          style={{ display: activeIndex === 0 ? "block" : "none" }}
         >
           <p>This is the content of Section 1</p>
         </div>
@@ -234,7 +255,7 @@ function Accordion() {
         <div
           id="section2"
           aria-hidden={activeIndex !== 1}
-          style={{ display: activeIndex === 1 ? 'block' : 'none' }}
+          style={{ display: activeIndex === 1 ? "block" : "none" }}
         >
           <p>This is the content of Section 2</p>
         </div>
@@ -251,7 +272,7 @@ function Accordion() {
         <div
           id="section3"
           aria-hidden={activeIndex !== 2}
-          style={{ display: activeIndex === 2 ? 'block' : 'none' }}
+          style={{ display: activeIndex === 2 ? "block" : "none" }}
         >
           <p>This is the content of Section 3</p>
         </div>
@@ -275,20 +296,20 @@ export default Accordion;
 
 A common use case is managing the visibility of a modal and making sure content outside the modal is hidden from screen readers when the modal is open.
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function Modal() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const openModal = () => {
     setIsModalOpen(true);
-    document.body.style.overflow = 'hidden';  // Prevent body scrolling when modal is open
+    document.body.style.overflow = "hidden"; // Prevent body scrolling when modal is open
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
-    document.body.style.overflow = 'auto';  // Restore body scrolling when modal is closed
+    document.body.style.overflow = "auto"; // Restore body scrolling when modal is closed
   };
 
   return (
@@ -298,28 +319,28 @@ function Modal() {
       {isModalOpen && (
         <div
           role="dialog"
-          aria-hidden={!isModalOpen}  // Hide modal content from screen readers when closed
+          aria-hidden={!isModalOpen} // Hide modal content from screen readers when closed
           style={{
-            position: 'fixed',
+            position: "fixed",
             top: 0,
             left: 0,
-            width: '100%',
-            height: '100%',
-            background: 'rgba(0, 0, 0, 0.5)',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
+            width: "100%",
+            height: "100%",
+            background: "rgba(0, 0, 0, 0.5)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
           }}
         >
           <div
             role="document"
             aria-hidden="false"
             style={{
-              background: 'white',
-              padding: '20px',
-              borderRadius: '5px',
-              maxWidth: '500px',
-              width: '100%',
+              background: "white",
+              padding: "20px",
+              borderRadius: "5px",
+              maxWidth: "500px",
+              width: "100%",
             }}
           >
             <h2>Modal Title</h2>
@@ -331,7 +352,9 @@ function Modal() {
 
       <div aria-hidden={isModalOpen}>
         {/* This content is hidden from screen readers when the modal is open */}
-        <p>This content is hidden from screen readers when the modal is open.</p>
+        <p>
+          This content is hidden from screen readers when the modal is open.
+        </p>
       </div>
     </div>
   );

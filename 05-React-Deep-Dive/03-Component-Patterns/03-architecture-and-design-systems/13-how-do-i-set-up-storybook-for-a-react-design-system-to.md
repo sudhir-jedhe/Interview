@@ -24,10 +24,10 @@ To ensure Storybook renders your custom CVA styles and Tailwind utility classes 
 ### `.storybook/preview.ts`
 
 ```typescript
-import type { Preview } from '@storybook/react';
+import type { Preview } from "@storybook/react";
 
 // Import your design system's global styles / Tailwind CSS
-import '../src/index.css'; 
+import "../src/index.css";
 
 const preview: Preview = {
   parameters: {
@@ -39,17 +39,16 @@ const preview: Preview = {
     },
     // Add custom background options for dark/light mode testing
     backgrounds: {
-      default: 'light',
+      default: "light",
       values: [
-        { name: 'light', value: '#ffffff' },
-        { name: 'dark', value: '#0f172a' },
+        { name: "light", value: "#ffffff" },
+        { name: "dark", value: "#0f172a" },
       ],
     },
   },
 };
 
 export default preview;
-
 ```
 
 ---
@@ -123,7 +122,7 @@ Storybook automatically generates interactive UI dropdowns and toggles for types
 
 ### `src/components/Button/Button.stories.tsx`
 
-```tsx
+```js
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from './Button';
 
@@ -231,30 +230,29 @@ If you want to avoid manually maintaining `options: ['primary', 'secondary', ...
 
 ```typescript
 // src/components/Button/Button.stories.tsx
-import type { Meta } from '@storybook/react';
-import { Button, buttonVariants } from './Button';
+import type { Meta } from "@storybook/react";
+import { Button, buttonVariants } from "./Button";
 
 // Extract keys dynamically from CVA configuration
 const variantOptions = Object.keys(buttonVariants.variants.variant);
 const sizeOptions = Object.keys(buttonVariants.variants.size);
 
 const meta: Meta<typeof Button> = {
-  title: 'Design System/Primitives/Button',
+  title: "Design System/Primitives/Button",
   component: Button,
   argTypes: {
     variant: {
-      control: 'select',
+      control: "select",
       options: variantOptions, // Dynamically sourced from CVA!
     },
     size: {
-      control: 'radio',
-      options: sizeOptions,    // Dynamically sourced from CVA!
+      control: "radio",
+      options: sizeOptions, // Dynamically sourced from CVA!
     },
   },
 };
 
 export default meta;
-
 ```
 
 ---

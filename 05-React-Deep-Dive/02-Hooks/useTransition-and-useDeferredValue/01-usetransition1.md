@@ -6,8 +6,8 @@
 
 ### `const [isPending, startTransition] = useTransition()`
 
-* **`isPending`**: A boolean flag indicating whether there is a pending transition in flight. You can use this to show loading indicators (e.g., dimming the UI or showing a spinner).
-* **`startTransition(action)`**: A function that wraps your state update(s), marking them as non-blocking transitions.
+- **`isPending`**: A boolean flag indicating whether there is a pending transition in flight. You can use this to show loading indicators (e.g., dimming the UI or showing a spinner).
+- **`startTransition(action)`**: A function that wraps your state update(s), marking them as non-blocking transitions.
 
 ---
 
@@ -17,12 +17,12 @@
 
 When a state update triggers a massive re-render (like filtering a heavy list or switching tabs), wrapping the update in `startTransition` tells React that user inputs take higher priority.
 
-```jsx
-import { useState, useTransition } from 'react';
+```js
+import { useState, useTransition } from "react";
 
 function TabContainer() {
   const [isPending, startTransition] = useTransition();
-  const [tab, setTab] = useState('home');
+  const [tab, setTab] = useState("home");
 
   function selectTab(nextTab) {
     startTransition(() => {
@@ -32,15 +32,14 @@ function TabContainer() {
 
   return (
     <div>
-      <button onClick={() => selectTab('home')}>Home</button>
-      <button onClick={() => selectTab('posts')} disabled={isPending}>
-        {isPending ? 'Loading...' : 'Posts'}
+      <button onClick={() => selectTab("home")}>Home</button>
+      <button onClick={() => selectTab("posts")} disabled={isPending}>
+        {isPending ? "Loading..." : "Posts"}
       </button>
-      {tab === 'posts' && <HeavyPostList />}
+      {tab === "posts" && <HeavyPostList />}
     </div>
   );
 }
-
 ```
 
 ---
@@ -49,10 +48,10 @@ function TabContainer() {
 
 ### Updating an input in a Transition doesn’t work
 
-* **Cause:** If you wrap the state update of a controlled input (`e.target.value`) in a transition, the typing will feel sluggish or lag behind because React deprioritizes it.
-* **Fix:** Split your state. Keep the input text state immediate/urgent, and wrap only the *expensive filtering or downstream search action* in the transition.
+- **Cause:** If you wrap the state update of a controlled input (`e.target.value`) in a transition, the typing will feel sluggish or lag behind because React deprioritizes it.
+- **Fix:** Split your state. Keep the input text state immediate/urgent, and wrap only the _expensive filtering or downstream search action_ in the transition.
 
 ### React doesn’t treat my state update as a Transition after an `await`
 
-* **Cause:** Transitions rely on synchronous call stacks. If you place `startTransition` *after* an asynchronous `await` statement, React loses the transition context.
-* **Fix:** Place `startTransition` around the state setter directly, or invoke it *before* any `await` calls.
+- **Cause:** Transitions rely on synchronous call stacks. If you place `startTransition` _after_ an asynchronous `await` statement, React loses the transition context.
+- **Fix:** Place `startTransition` around the state setter directly, or invoke it _before_ any `await` calls.

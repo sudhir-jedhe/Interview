@@ -16,7 +16,7 @@ Let’s go through each benefit.
 
 Consumers write:
 
-```jsx
+```js
 <Menu>
   <Menu.Trigger />
   <Menu.List>
@@ -27,7 +27,7 @@ Consumers write:
 
 Not:
 
-```jsx
+```js
 <Menu
   triggerLabel="..."
   items={[...]}
@@ -59,7 +59,7 @@ Cleaner in large apps.
 
 Consumers can rearrange, wrap, or extend children freely:
 
-```jsx
+```js
 <Tabs>
   <Toolbar>
     <Tabs.List />
@@ -133,7 +133,7 @@ Because:
 
 Testing:
 
-```jsx
+```js
 render(<Tabs>...</Tabs>);
 ```
 
@@ -170,7 +170,7 @@ Perfect for scaling.
 
 Instead of monolithic components:
 
-```jsx
+```js
 <Tabs
   tabs={[...]}
   onChange={...}
@@ -179,7 +179,7 @@ Instead of monolithic components:
 
 Compound pattern encourages:
 
-```jsx
+```js
 <Tabs>
   <Tabs.List>
     <Tabs.Tab />
@@ -212,4 +212,3 @@ Because:
 ✅ Governance
 
 ---
-

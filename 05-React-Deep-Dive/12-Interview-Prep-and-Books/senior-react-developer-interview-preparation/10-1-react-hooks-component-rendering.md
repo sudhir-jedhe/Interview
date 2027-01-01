@@ -6,7 +6,7 @@ An infinite loop happens when an effect updates state, that update causes a rend
 
 ### **Example: Missing dependency array**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -28,7 +28,7 @@ Why does it happen?
 
 ### **Example: Incorrect dependency**
 
-```jsx
+```js
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -46,7 +46,7 @@ Every update creates a new array reference, so the dependency changes again.
 
 **Approach 1: Avoid unnecessary effects**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -87,7 +87,7 @@ You don't need an effect to keep `fullName` synchronized with `firstName` and `l
 
 Suppose a tooltip must be positioned based on an element's dimensions.
 
-```jsx
+```js
 function Tooltip() {
   const ref = useRef(null);
   const [height, setHeight] = useState(0);
@@ -124,7 +124,7 @@ Common strategies:
 
 ### **Example: Context causing excessive re-renders**
 
-```jsx
+```js
 const AppContext = createContext(null);
 
 function AppProvider({ children }) {
@@ -184,4 +184,3 @@ Useful when the calculation is expensive and its dependencies remain unchanged b
 ### **Interview answer**
 
 "I use `useCallback` to preserve function identity when that identity matters, particularly for memoized children or hook dependencies. I use `useMemo` to cache an expensive calculation or stabilize a value. I don't use either automatically because memoization also has costs."
-

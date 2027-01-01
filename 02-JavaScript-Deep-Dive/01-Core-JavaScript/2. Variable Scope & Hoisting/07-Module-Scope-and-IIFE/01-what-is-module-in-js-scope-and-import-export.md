@@ -8,9 +8,9 @@ Instead of dumping every variable into the global namespace, modules provide iso
 
 In a regular JavaScript script, top-level variables pollute the global scope (`window` or `globalThis`). In contrast, **modules have their own top-level scope**:
 
-* Variables, functions, and classes declared inside a module are **private by default**.
-* Modules always execute in **Strict Mode (`"use strict"`)** automatically.
-* Top-level `this` inside a module is `undefined` (not `window`).
+- Variables, functions, and classes declared inside a module are **private by default**.
+- Modules always execute in **Strict Mode (`"use strict"`)** automatically.
+- Top-level `this` inside a module is `undefined` (not `window`).
 
 ```javascript
 // mathUtils.js (Module Scope)
@@ -19,7 +19,6 @@ const secretFactor = 1.5; // Private to this module
 export function multiply(a, b) {
   return a * b * secretFactor;
 }
-
 ```
 
 ---
@@ -44,7 +43,6 @@ export function formatCurrency(amount) {
 // 2. Export list syntax (with optional renaming)
 const helper = () => {};
 export { helper as customHelper };
-
 ```
 
 #### B. Default Export (Exactly one per file)
@@ -56,7 +54,6 @@ Used when a module represents a single primary responsibility (e.g., a React com
 export default function UserProfile({ name }) {
   return `<div>User: ${name}</div>`;
 }
-
 ```
 
 #### C. Aggregating / Re-exporting
@@ -65,10 +62,9 @@ Used in `index.js` files to create clean entry points:
 
 ```javascript
 // index.js (Barrel file)
-export { multiply } from './mathUtils.js';
-export { default as UserProfile } from './UserProfile.js';
-export * from './constants.js';
-
+export { multiply } from "./mathUtils.js";
+export { default as UserProfile } from "./UserProfile.js";
+export * from "./constants.js";
 ```
 
 ---
@@ -80,11 +76,10 @@ export * from './constants.js';
 Named imports must use curly braces `{}` and match the exported names (or use `as` to rename):
 
 ```javascript
-import { API_URL, formatCurrency as format } from './utils.js';
+import { API_URL, formatCurrency as format } from "./utils.js";
 
 console.log(API_URL);
 console.log(format(42));
-
 ```
 
 #### B. Importing Default Exports
@@ -92,8 +87,7 @@ console.log(format(42));
 Default imports do not use curly braces and can be given any local identifier name:
 
 ```javascript
-import UserProfile from './UserProfile.js';
-
+import UserProfile from "./UserProfile.js";
 ```
 
 #### C. Namespace Imports (Import Everything)
@@ -101,11 +95,10 @@ import UserProfile from './UserProfile.js';
 Imports all named exports as a single object:
 
 ```javascript
-import * as Utils from './utils.js';
+import * as Utils from "./utils.js";
 
 console.log(Utils.API_URL);
 console.log(Utils.formatCurrency(50));
-
 ```
 
 #### D. Dynamic Imports (`import()`)
@@ -114,26 +107,24 @@ Static `import` statements must be placed at the top level of a file. For code-s
 
 ```javascript
 async function loadAnalytics() {
-  const { trackEvent } = await import('./analytics.js');
-  trackEvent('button_click');
+  const { trackEvent } = await import("./analytics.js");
+  trackEvent("button_click");
 }
-
 ```
 
 ---
 
 ### 4. How to Enable Modules in Runtimes
 
-* **In the Browser:** Add `type="module"` to the `<script>` tag:
+- **In the Browser:** Add `type="module"` to the `<script>` tag:
 
 ```html
 <script type="module" src="./main.js"></script>
-
 ```
 
-* **In Node.js:**
-* Add `"type": "module"` in your `package.json`, or
-* Use the `.mjs` file extension (e.g., `server.mjs`).
+- **In Node.js:**
+- Add `"type": "module"` in your `package.json`, or
+- Use the `.mjs` file extension (e.g., `server.mjs`).
 
 ---
 
@@ -147,7 +138,7 @@ async function loadAnalytics() {
 | **Top-Level `await**` | Native support                                | Not supported (requires async wrappers)  |
 | **Bindings**          | **Live bindings** (reflects exported changes) | **Value copies** (cached upon require)   |
 
-*************************
+---
 
 # **2.14. JavaScript Modules, Module Scope, Import and Export**
 
@@ -159,11 +150,11 @@ A **JavaScript module** is a reusable, independent file that encapsulates variab
 
 Modules allow us to:
 
-* Separate application code into logical files.
-* Maintain private module-level variables.
-* Share functionality through `export` and `import`.
-* Avoid unnecessary global namespace pollution.
-* Organize large applications into maintainable components.
+- Separate application code into logical files.
+- Maintain private module-level variables.
+- Share functionality through `export` and `import`.
+- Avoid unnecessary global namespace pollution.
+- Organize large applications into maintainable components.
 
 For example:
 
@@ -255,7 +246,7 @@ let b = 20;
 
 console.log(window.a); // undefined
 console.log(window.b); // undefined
-console.log(this);     // undefined
+console.log(this); // undefined
 ```
 
 Even `var` does not become a property of `window` in an ES module.
@@ -272,7 +263,7 @@ export const companyName = "ABC Technologies";
 export function getEmployee(id) {
   return {
     id,
-    name: "John"
+    name: "John",
   };
 }
 
@@ -288,11 +279,7 @@ Importing:
 ```js
 // main.js
 
-import {
-  companyName,
-  getEmployee,
-  Employee
-} from "./employeeUtils.js";
+import { companyName, getEmployee, Employee } from "./employeeUtils.js";
 
 console.log(companyName);
 
@@ -316,9 +303,7 @@ You can also rename exports:
 ```js
 const calculateSalary = () => 50000;
 
-export {
-  calculateSalary as getSalary
-};
+export { calculateSalary as getSalary };
 ```
 
 ## **4. Default Exports**
@@ -422,14 +407,14 @@ async function loadReports() {
 
 It is useful for:
 
-* Code splitting.
-* Lazy loading.
-* Conditional feature loading.
-* Reducing initial bundle size.
+- Code splitting.
+- Lazy loading.
+- Conditional feature loading.
+- Reducing initial bundle size.
 
 React example:
 
-```jsx
+```js
 import { lazy, Suspense } from "react";
 
 const Reports = lazy(() => import("./Reports"));
@@ -574,8 +559,8 @@ import {
 
 JavaScript has two major module systems.
 
-* ESM: Standard JavaScript module system.
-* CommonJS: Traditionally used in Node.js.
+- ESM: Standard JavaScript module system.
+- CommonJS: Traditionally used in Node.js.
 
 | Feature         | ESM                            | CommonJS                                 |
 | --------------- | ------------------------------ | ---------------------------------------- |
@@ -598,7 +583,7 @@ function add(a, b) {
 }
 
 module.exports = {
-  add
+  add,
 };
 ```
 
@@ -708,11 +693,11 @@ Circular dependencies are not automatically errors in ESM. However, accessing a 
 
 **How to avoid them:**
 
-* Separate shared logic into a third module.
-* Avoid tightly coupled modules.
-* Use dependency inversion.
-* Keep module responsibilities clear.
-* Review dependency graphs in large applications.
+- Separate shared logic into a third module.
+- Avoid tightly coupled modules.
+- Use dependency inversion.
+- Keep module responsibilities clear.
+- Review dependency graphs in large applications.
 
 ## **12. Real-World React Application Example**
 
@@ -750,7 +735,7 @@ src/
 ```js
 export async function getAccounts(signal) {
   const response = await fetch("/api/accounts", {
-    signal
+    signal,
   });
 
   if (!response.ok) {
@@ -901,11 +886,11 @@ The **Module Pattern** is a JavaScript design pattern that uses closures and fun
 
 Before ES Modules became standard, developers commonly used the Module Pattern to:
 
-* Hide internal variables.
-* Create private functions.
-* Expose public methods.
-* Avoid global namespace pollution.
-* Maintain application state safely.
+- Hide internal variables.
+- Create private functions.
+- Expose public methods.
+- Avoid global namespace pollution.
+- Maintain application state safely.
 
 ### **Example: Without Module Pattern**
 
@@ -927,9 +912,9 @@ console.log(balance); // 15000
 
 Problem:
 
-* `balance` is globally accessible if declared in a classic script's global scope.
-* Other scripts can modify it directly.
-* There is no controlled access to the data.
+- `balance` is globally accessible if declared in a classic script's global scope.
+- Other scripts can modify it directly.
+- There is no controlled access to the data.
 
 ### **Example: With Module Pattern (IIFE)**
 
@@ -959,7 +944,7 @@ const BankAccount = (function () {
 
     getBalance() {
       return balance;
-    }
+    },
   };
 })();
 
@@ -1026,10 +1011,10 @@ Why was IIFE useful?
 
 Before ES Modules, JavaScript developers used IIFEs to:
 
-* Create isolated scopes.
-* Prevent global variable collisions.
-* Encapsulate application logic.
-* Implement the Module Pattern.
+- Create isolated scopes.
+- Prevent global variable collisions.
+- Encapsulate application logic.
+- Implement the Module Pattern.
 
 Example:
 
@@ -1120,7 +1105,7 @@ function createUser() {
   return {
     getPassword() {
       return password;
-    }
+    },
   };
 }
 
@@ -1145,7 +1130,7 @@ function createBankAccount(initialBalance) {
 
     getBalance() {
       return balance;
-    }
+    },
   };
 }
 
@@ -1241,7 +1226,7 @@ const EmployeeModule = (function () {
   // Reveal only selected functions
   return {
     getEmployeeName,
-    updateName
+    updateName,
   };
 })();
 
@@ -1256,11 +1241,11 @@ console.log(EmployeeModule.validateName); // undefined
 
 Here:
 
-* `employeeName` is private.
-* `validateName()` is private.
-* `updateEmployeeName()` is private.
-* `getEmployeeName()` is public.
-* `updateName()` is public.
+- `employeeName` is private.
+- `validateName()` is private.
+- `updateEmployeeName()` is private.
+- `getEmployeeName()` is public.
+- `updateName()` is public.
 
 ### **Module Pattern vs Revealing Module Pattern**
 
@@ -1291,7 +1276,7 @@ const CounterModule = (function () {
 
   return {
     increment,
-    getCount
+    getCount,
   };
 })();
 ```
@@ -1314,7 +1299,7 @@ const Module = (function () {
 
   return {
     getName,
-    updateName
+    updateName,
   };
 })();
 ```
@@ -1335,7 +1320,7 @@ const Module = (function () {
 
   return {
     publicMethod,
-    privateMethod
+    privateMethod,
   };
 })();
 
@@ -1383,10 +1368,7 @@ export function getBalance() {
 `main.js`
 
 ```js
-import {
-  deposit,
-  getBalance
-} from "./bankAccount.js";
+import { deposit, getBalance } from "./bankAccount.js";
 
 deposit(5000);
 
@@ -1395,11 +1377,11 @@ console.log(getBalance()); // 15000
 
 Notice:
 
-* `balance` is private because it is not exported.
-* `validateAmount()` is private.
-* `deposit()` and `getBalance()` are public exports.
-* No IIFE is required.
-* The module has its own scope automatically.
+- `balance` is private because it is not exported.
+- `validateAmount()` is private.
+- `deposit()` and `getBalance()` are public exports.
+- No IIFE is required.
+- The module has its own scope automatically.
 
 ### **Comparison**
 
@@ -1434,7 +1416,7 @@ const Counter = (function () {
 
     getCount() {
       return count;
-    }
+    },
   };
 })();
 ```
@@ -1471,7 +1453,7 @@ function createCounter() {
 
     getCount() {
       return count;
-    }
+    },
   };
 }
 
@@ -1522,7 +1504,7 @@ const AuthModule = (function () {
   return {
     login,
     logout,
-    getCurrentUser
+    getCurrentUser,
   };
 })();
 ```
@@ -1532,7 +1514,7 @@ Usage:
 ```js
 AuthModule.login({
   id: 101,
-  email: "john@example.com"
+  email: "john@example.com",
 });
 
 console.log(AuthModule.getCurrentUser());
@@ -1550,7 +1532,7 @@ Closures are extremely important in React because event handlers, effects, and c
 
 ### **Example 1: Event handler closure**
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -1560,11 +1542,7 @@ function Counter() {
     setCount(count + 1);
   }
 
-  return (
-    <button onClick={handleClick}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={handleClick}>Count: {count}</button>;
 }
 ```
 
@@ -1572,7 +1550,7 @@ function Counter() {
 
 ### **Example 2: Stale closure problem**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -1594,7 +1572,7 @@ function Counter() {
 
 ### **Correct solution: Functional state update**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -1602,7 +1580,7 @@ function Counter() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCount(previousCount => previousCount + 1);
+      setCount((previousCount) => previousCount + 1);
     }, 1000);
 
     return () => clearInterval(timer);
@@ -1623,17 +1601,17 @@ function useCounter(initialValue = 0) {
   const [count, setCount] = useState(initialValue);
 
   function increment() {
-    setCount(previous => previous + 1);
+    setCount((previous) => previous + 1);
   }
 
   function decrement() {
-    setCount(previous => previous - 1);
+    setCount((previous) => previous - 1);
   }
 
   return {
     count,
     increment,
-    decrement
+    decrement,
   };
 }
 ```

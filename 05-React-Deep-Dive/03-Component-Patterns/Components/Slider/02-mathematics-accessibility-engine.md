@@ -56,7 +56,7 @@ export function clamp(val: number, min: number, max: number): number {
 // Snaps value to fractional step increments while avoiding floating-point drift
 export function quantizeStep(val: number, step: number, min: number): number {
   if (step <= 0) return val;
-  const stepDecimals = (step.toString().split('.')[1] || '').length;
+  const stepDecimals = (step.toString().split(".")[1] || "").length;
   const stepsCount = Math.round((val - min) / step);
   const quantized = min + stepsCount * step;
   return Number(quantized.toFixed(stepDecimals));
@@ -66,7 +66,7 @@ export function quantizeStep(val: number, step: number, min: number): number {
 export function snapToClosest(val: number, allowedValues: number[]): number {
   if (allowedValues.length === 0) return val;
   return allowedValues.reduce((prev, curr) =>
-    Math.abs(curr - val) < Math.abs(prev - val) ? curr : prev
+    Math.abs(curr - val) < Math.abs(prev - val) ? curr : prev,
   );
 }
 
@@ -75,11 +75,13 @@ export function calculatePointerPercentage(
   e: MouseEvent | TouchEvent | React.MouseEvent | React.TouchEvent,
   trackElement: HTMLElement,
   vertical: boolean,
-  inverted: boolean
+  inverted: boolean,
 ): number {
   const rect = trackElement.getBoundingClientRect();
-  const clientX = 'touches' in e ? e.touches[0].clientX : (e as MouseEvent).clientX;
-  const clientY = 'touches' in e ? e.touches[0].clientY : (e as MouseEvent).clientY;
+  const clientX =
+    "touches" in e ? e.touches[0].clientX : (e as MouseEvent).clientX;
+  const clientY =
+    "touches" in e ? e.touches[0].clientY : (e as MouseEvent).clientY;
 
   let pct = 0;
   if (vertical) {
@@ -91,14 +93,13 @@ export function calculatePointerPercentage(
   pct = clamp(pct, 0, 1);
   return inverted ? 1 - pct : pct;
 }
-
 ```
 
 ---
 
 ### 2. Universal Slider Core Component
 
-```tsx
+```js
 // components/Slider.tsx
 import React, { useState, useRef, useEffect, useCallback, useId } from 'react';
 import {
@@ -649,7 +650,7 @@ export const Slider: React.FC<SliderProps> = ({
 
 A synchronized controller combining dual input fields with the core range slider.
 
-```tsx
+```js
 // components/SliderWithInput.tsx
 import React from 'react';
 import { Slider } from './Slider';
@@ -765,7 +766,7 @@ export const SliderWithInput: React.FC<SliderWithInputProps> = ({
 
 A specialized, styled media scrubber with time-formatting, custom playback tracks, and interactive volume controls.
 
-```tsx
+```js
 // components/MusicPlayerSlider.tsx
 import React, { useState } from 'react';
 import { Slider } from './Slider';
@@ -885,7 +886,7 @@ export const MusicPlayerSlider: React.FC = () => {
 
 Below is the demo showcase organizing every requested slider pattern into a unified explorer.
 
-```tsx
+```js
 // ShowcaseApp.tsx
 import React, { useState } from 'react';
 import { Slider } from './components/Slider';

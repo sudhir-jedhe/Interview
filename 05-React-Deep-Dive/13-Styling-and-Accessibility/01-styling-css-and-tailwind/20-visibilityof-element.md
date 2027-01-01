@@ -12,7 +12,7 @@ This is the standard React approach. The element is **completely removed from or
 
 Best for simple toggle states where an element should appear only when a condition is `true`.
 
-```tsx
+```js
 import { useState } from "react";
 
 export function InlineToggle() {
@@ -35,7 +35,7 @@ export function InlineToggle() {
 
 Best when you need an **If / Else** scenario (show Component A vs. Component B).
 
-```tsx
+```js
 export function StatusDisplay({ isLoggedIn }: { isLoggedIn: boolean }) {
   return (
     <div>
@@ -53,7 +53,7 @@ export function StatusDisplay({ isLoggedIn }: { isLoggedIn: boolean }) {
 
 Best for whole components that shouldn't render while waiting for data or permissions.
 
-```tsx
+```js
 export function UserProfile({
   user,
   isLoading,
@@ -78,7 +78,7 @@ Sometimes removing an element from the DOM destroys internal component state (li
 
 Completely hides the element and **removes it from the visual document flow** (doesn't take up layout space).
 
-```tsx
+```js
 export function DisplayHide({ isVisible }: { isVisible: boolean }) {
   return (
     <div style={{ display: isVisible ? "block" : "none" }}>
@@ -93,7 +93,7 @@ export function DisplayHide({ isVisible }: { isVisible: boolean }) {
 
 Hides the element visually, but **keeps its physical space/dimensions in the page layout**.
 
-```tsx
+```js
 export function VisibilityHide({ isVisible }: { isVisible: boolean }) {
   return (
     <div style={{ visibility: isVisible ? "visible" : "hidden" }}>
@@ -111,7 +111,7 @@ Conditional rendering (`isVisible && <Child/>`) snaps elements in and out instan
 
 To smoothly animate an element in and out, use CSS opacity + transitions:
 
-```tsx
+```js
 import { useState } from "react";
 
 export function AnimatedToggle() {
@@ -142,7 +142,7 @@ export function AnimatedToggle() {
 
 For elements that need to appear over the rest of the application (like modals, dropdowns, or tooltips) without being clipped by parent `overflow: hidden` or `z-index` contexts, use `ReactDOM.createPortal`.
 
-```tsx
+```js
 import { createPortal } from "react-dom";
 
 export function ModalOverlay({
@@ -201,11 +201,11 @@ Historically, developers faced a trade-off when toggling UI elements like tabs, 
 
 The `<Activity>` component accepts a `mode` prop: either `'visible'` or `'hidden'`.
 
-```tsx
+```js
 import { Activity, useState } from "react";
 
 export function TabSystem() {
-  const [activeTab, setActiveTab] = useState<"feed" | "profile">("feed");
+  const [activeTab, setActiveTab] = (useState < "feed") | ("profile" > "feed");
 
   return (
     <div>

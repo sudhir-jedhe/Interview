@@ -4,7 +4,7 @@
 
 Refactor the following Client Component so its data fetching happens server-side instead, and describe the conceptual client bundle size difference before and after.
 
-```tsx
+```js
 'use client';
 import { useState, useEffect } from 'react';
 

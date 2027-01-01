@@ -7,18 +7,18 @@ Here are the **advantages** of using `React.Fragment`:
 - **Key Advantage**: React Fragments do not add any extra nodes to the DOM, unlike traditional wrappers like `<div>`.
 - **Why it's useful**: In many situations, you want to group elements in your JSX for logical or styling reasons but don't want to introduce unnecessary DOM elements. Using a Fragment helps keep your DOM tree clean, reducing extra nodes that could interfere with CSS styling or increase DOM complexity.
 
-   **Example**:
+  **Example**:
 
-   ```jsx
-   return (
-     <React.Fragment>
-       <h1>Title</h1>
-       <p>Description</p>
-     </React.Fragment>
-   );
-   ```
+  ```js
+  return (
+    <React.Fragment>
+      <h1>Title</h1>
+      <p>Description</p>
+    </React.Fragment>
+  );
+  ```
 
-   In this example, no extra wrapper (`<div>`) is added in the DOM, only `<h1>` and `<p>` elements are rendered.
+  In this example, no extra wrapper (`<div>`) is added in the DOM, only `<h1>` and `<p>` elements are rendered.
 
 ### 2. **Improved Performance**
 
@@ -30,25 +30,25 @@ Here are the **advantages** of using `React.Fragment`:
 - **Key Advantage**: It provides a clean and minimalistic way to return multiple elements without needing to wrap them in an additional container element (like a `div`).
 - **Why it's useful**: Your JSX code looks cleaner, and you avoid unnecessary HTML elements that are often used solely for grouping purposes.
 
-   **Example**:
+  **Example**:
 
-   ```jsx
-   // Without Fragment (adding unnecessary div)
-   return (
-     <div>
-       <h1>Title</h1>
-       <p>Description</p>
-     </div>
-   );
+  ```js
+  // Without Fragment (adding unnecessary div)
+  return (
+    <div>
+      <h1>Title</h1>
+      <p>Description</p>
+    </div>
+  );
 
-   // With Fragment (no extra div wrapper)
-   return (
-     <React.Fragment>
-       <h1>Title</h1>
-       <p>Description</p>
-     </React.Fragment>
-   );
-   ```
+  // With Fragment (no extra div wrapper)
+  return (
+    <React.Fragment>
+      <h1>Title</h1>
+      <p>Description</p>
+    </React.Fragment>
+  );
+  ```
 
 ### 4. **No Impact on Styling or Layout**
 
@@ -60,55 +60,55 @@ Here are the **advantages** of using `React.Fragment`:
 - **Key Advantage**: Fragments allow you to return multiple child elements from a component without needing to wrap them in a single parent element.
 - **Why it's useful**: It simplifies the structure of your JSX and avoids the need to clutter your components with unnecessary parent elements just for grouping purposes.
 
-   **Example**:
+  **Example**:
 
-   ```jsx
-   return (
-     <React.Fragment>
-       <h1>Header</h1>
-       <p>Content</p>
-       <footer>Footer</footer>
-     </React.Fragment>
-   );
-   ```
+  ```js
+  return (
+    <React.Fragment>
+      <h1>Header</h1>
+      <p>Content</p>
+      <footer>Footer</footer>
+    </React.Fragment>
+  );
+  ```
 
 ### 6. **Useful for Lists of Children in `map()`**
 
 - **Key Advantage**: When rendering lists of items using `.map()`, React Fragment helps in situations where each item is wrapped in multiple elements, but you don’t want to add extra nodes around the list items.
 - **Why it's useful**: You can avoid extra wrapper elements around each list item, ensuring you don't create an unnecessarily deep DOM structure.
 
-   **Example**:
+  **Example**:
 
-   ```jsx
-   return (
-     <>
-       {items.map(item => (
-         <React.Fragment key={item.id}>
-           <h2>{item.title}</h2>
-           <p>{item.description}</p>
-         </React.Fragment>
-       ))}
-     </>
-   );
-   ```
+  ```js
+  return (
+    <>
+      {items.map((item) => (
+        <React.Fragment key={item.id}>
+          <h2>{item.title}</h2>
+          <p>{item.description}</p>
+        </React.Fragment>
+      ))}
+    </>
+  );
+  ```
 
-   In this case, there is no additional wrapper element like `div` around each `h2` and `p`, just the `h2` and `p` themselves.
+  In this case, there is no additional wrapper element like `div` around each `h2` and `p`, just the `h2` and `p` themselves.
 
 ### 7. **Short Syntax (`<>...</>`)**
 
 - **Key Advantage**: React also provides a shorter syntax for fragments as `<>...</>`, which is more concise and can be used for wrapping multiple elements.
 - **Why it's useful**: It reduces the boilerplate code and makes your JSX even cleaner, while still providing the same benefits as `React.Fragment`.
 
-   **Example**:
+  **Example**:
 
-   ```jsx
-   return (
-     <>
-       <h1>Header</h1>
-       <p>Content</p>
-     </>
-   );
-   ```
+  ```js
+  return (
+    <>
+      <h1>Header</h1>
+      <p>Content</p>
+    </>
+  );
+  ```
 
 ### 8. **Better for Portals and Modals**
 

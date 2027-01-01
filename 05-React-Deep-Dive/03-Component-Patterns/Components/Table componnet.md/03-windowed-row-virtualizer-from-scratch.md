@@ -8,7 +8,7 @@ This hook computes scroll offsets, dynamically slices visible rows based on cont
 
 ```typescript
 // hooks/useRowVirtualizer.ts
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from "react";
 
 interface VirtualizerOptions {
   count: number;
@@ -16,7 +16,11 @@ interface VirtualizerOptions {
   overscan?: number;
 }
 
-export function useRowVirtualizer({ count, itemHeight, overscan = 5 }: VirtualizerOptions) {
+export function useRowVirtualizer({
+  count,
+  itemHeight,
+  overscan = 5,
+}: VirtualizerOptions) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [scrollTop, setScrollTop] = useState(0);
   const [containerHeight, setContainerHeight] = useState(600);
@@ -35,11 +39,11 @@ export function useRowVirtualizer({ count, itemHeight, overscan = 5 }: Virtualiz
       }
     });
 
-    element.addEventListener('scroll', handleScroll, { passive: true });
+    element.addEventListener("scroll", handleScroll, { passive: true });
     resizeObserver.observe(element);
 
     return () => {
-      element.removeEventListener('scroll', handleScroll);
+      element.removeEventListener("scroll", handleScroll);
       resizeObserver.disconnect();
     };
   }, []);
@@ -48,7 +52,7 @@ export function useRowVirtualizer({ count, itemHeight, overscan = 5 }: Virtualiz
   const startIndex = Math.max(0, Math.floor(scrollTop / itemHeight) - overscan);
   const endIndex = Math.min(
     count - 1,
-    Math.floor((scrollTop + containerHeight) / itemHeight) + overscan
+    Math.floor((scrollTop + containerHeight) / itemHeight) + overscan,
   );
 
   const virtualItems = [];
@@ -66,7 +70,7 @@ export function useRowVirtualizer({ count, itemHeight, overscan = 5 }: Virtualiz
         containerRef.current.scrollTop = index * itemHeight;
       }
     },
-    [itemHeight]
+    [itemHeight],
   );
 
   return {
@@ -78,7 +82,6 @@ export function useRowVirtualizer({ count, itemHeight, overscan = 5 }: Virtualiz
     scrollToIndex,
   };
 }
-
 ```
 
 ---
@@ -95,7 +98,7 @@ export interface HierarchicalColumnDef<T> {
   accessorKey?: keyof T;
   columns?: HierarchicalColumnDef<T>[];
   width?: number;
-  pin?: 'left' | 'right' | false;
+  pin?: "left" | "right" | false;
 }
 
 export interface TreeRowNode<T> {
@@ -121,12 +124,16 @@ export interface ColumnHeaderCell<T> {
   depth: number;
   isLeaf: boolean;
 }
-
 ```
 
 ```typescript
 // utils/treeAndColumns.ts
-import { HierarchicalColumnDef, ColumnHeaderCell, TreeRowNode, FlattenedTreeRow } from '../types/treeAndGrouping';
+import {
+  HierarchicalColumnDef,
+  ColumnHeaderCell,
+  TreeRowNode,
+  FlattenedTreeRow,
+} from "../types/treeAndGrouping";
 
 export function getHeaderDepth<T>(columns: HierarchicalColumnDef<T>[]): number {
   let maxDepth = 0;
@@ -143,7 +150,9 @@ export function getHeaderDepth<T>(columns: HierarchicalColumnDef<T>[]): number {
   return maxDepth;
 }
 
-export function getLeafColumns<T>(columns: HierarchicalColumnDef<T>[]): HierarchicalColumnDef<T>[] {
+export function getLeafColumns<T>(
+  columns: HierarchicalColumnDef<T>[],
+): HierarchicalColumnDef<T>[] {
   const leaves: HierarchicalColumnDef<T>[] = [];
   function traverse(cols: HierarchicalColumnDef<T>[]) {
     for (const col of cols) {
@@ -158,9 +167,14 @@ export function getLeafColumns<T>(columns: HierarchicalColumnDef<T>[]): Hierarch
   return leaves;
 }
 
-export function buildHeaderMatrix<T>(columns: HierarchicalColumnDef<T>[]): ColumnHeaderCell<T>[][] {
+export function buildHeaderMatrix<T>(
+  columns: HierarchicalColumnDef<T>[],
+): ColumnHeaderCell<T>[][] {
   const maxDepth = getHeaderDepth(columns);
-  const matrix: ColumnHeaderCell<T>[][] = Array.from({ length: maxDepth }, () => []);
+  const matrix: ColumnHeaderCell<T>[][] = Array.from(
+    { length: maxDepth },
+    () => [],
+  );
 
   function calculateColSpan(col: HierarchicalColumnDef<T>): number {
     if (!col.columns || col.columns.length === 0) return 1;
@@ -195,7 +209,7 @@ export function flattenTreeRows<T>(
   nodes: TreeRowNode<T>[],
   expandedMap: Set<string | number>,
   depth = 0,
-  parentId: string | number | null = null
+  parentId: string | number | null = null,
 ): FlattenedTreeRow<T>[] {
   const result: FlattenedTreeRow<T>[] = [];
 
@@ -213,13 +227,14 @@ export function flattenTreeRows<T>(
     });
 
     if (hasChildren && isExpanded && node.children) {
-      result.push(...flattenTreeRows(node.children, expandedMap, depth + 1, node.id));
+      result.push(
+        ...flattenTreeRows(node.children, expandedMap, depth + 1, node.id),
+      );
     }
   }
 
   return result;
 }
-
 ```
 
 ---
@@ -228,7 +243,7 @@ export function flattenTreeRows<T>(
 
 This component handles multi-level nested headers, sub-row collapsing/expanding, dynamic cell rendering, and high-performance row virtualization.
 
-```tsx
+```js
 // components/VirtualizedTreeTable.tsx
 import React, { useState, useMemo } from 'react';
 import { useRowVirtualizer } from '../hooks/useRowVirtualizer';
@@ -440,47 +455,45 @@ export function VirtualizedTreeTable<T extends Record<string, any>>({
 
 ```typescript
 // .storybook/main.ts
-import type { StorybookConfig } from '@storybook/react-vite';
+import type { StorybookConfig } from "@storybook/react-vite";
 
 const config: StorybookConfig = {
-  stories: ['../src/**/*.stories.@(js|jsx|ts|tsx)'],
+  stories: ["../src/**/*.stories.@(js|jsx|ts|tsx)"],
   addons: [
-    '@storybook/addon-links',
-    '@storybook/addon-essentials',
-    '@storybook/addon-interactions',
+    "@storybook/addon-links",
+    "@storybook/addon-essentials",
+    "@storybook/addon-interactions",
   ],
   framework: {
-    name: '@storybook/react-vite',
+    name: "@storybook/react-vite",
     options: {},
   },
   docs: {
-    autodocs: 'tag',
+    autodocs: "tag",
   },
 };
 
 export default config;
-
 ```
 
 ```typescript
 // .storybook/preview.ts
-import type { Preview } from '@storybook/react';
+import type { Preview } from "@storybook/react";
 
 const preview: Preview = {
   parameters: {
-    actions: { argTypesRegex: '^on[A-Z].*' },
+    actions: { argTypesRegex: "^on[A-Z].*" },
     controls: {
       matchers: {
         color: /(background|color)$/i,
         date: /Date$/,
       },
     },
-    layout: 'padded',
+    layout: "padded",
   },
 };
 
 export default preview;
-
 ```
 
 ---
@@ -489,7 +502,7 @@ export default preview;
 
 This single story file exports interactive implementations for Large-Scale Virtualization (50,000 items), Multi-Level Column Grouping, Deeply Nested Tree Rows, Faceted Filter Panels, and Inline Dynamic Cell Editing.
 
-```tsx
+```js
 // src/stories/EnterpriseTable.stories.tsx
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';

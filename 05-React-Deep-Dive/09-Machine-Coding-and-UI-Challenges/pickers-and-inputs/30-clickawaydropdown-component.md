@@ -14,7 +14,7 @@ Let’s create a React component where a dropdown closes if the user clicks outs
 
 #### 1. **Creating a ClickawayDropdown Component**
 
-```jsx
+```js
 import React, { useState, useEffect, useRef } from "react";
 
 // ClickawayDropdown component
@@ -195,7 +195,7 @@ If you prefer not to implement this from scratch, you can use a third-party libr
 
 2. Use it in your component:
 
-   ```jsx
+   ```js
    import React, { useState } from "react";
    import ClickAwayListener from "react-clickaway-listener";
 
@@ -248,7 +248,7 @@ With this approach, `react-clickaway-listener` abstracts away the logic for dete
 
 The **Clickaway** pattern is very useful for closing dropdowns, modals, and other UI components when the user clicks outside of them. You can either implement this yourself using `useRef` and `useEffect`, or use third-party libraries like `react-clickaway-listener` for a more streamlined solution. Both methods provide a solid way to manage this behavior in React components.
 
-*******************
+---
 
 # **ClickAway Dropdown Component – Senior React Developer Review**
 
@@ -288,18 +288,13 @@ This version includes:
 - Disabled options.
 - Stable option values.
 
-```jsx
-import React, {
-  useState,
-  useRef,
-  useEffect,
-  useId
-} from "react";
+```js
+import React, { useState, useRef, useEffect, useId } from "react";
 
 export default function ClickAwayDropdown({
   options = [],
   label = "Choose an option",
-  onSelect
+  onSelect,
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
@@ -317,25 +312,16 @@ export default function ClickAwayDropdown({
     if (!isOpen) return;
 
     const handlePointerDown = (event) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target)
-      ) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsOpen(false);
         setHighlightedIndex(-1);
       }
     };
 
-    document.addEventListener(
-      "pointerdown",
-      handlePointerDown
-    );
+    document.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
-      document.removeEventListener(
-        "pointerdown",
-        handlePointerDown
-      );
+      document.removeEventListener("pointerdown", handlePointerDown);
     };
   }, [isOpen]);
 
@@ -350,20 +336,12 @@ export default function ClickAwayDropdown({
     setIsOpen(true);
 
     const selectedIndex = options.findIndex(
-      option =>
-        option.value === selectedOption?.value &&
-        !option.disabled
+      (option) => option.value === selectedOption?.value && !option.disabled,
     );
 
-    const firstEnabledIndex = options.findIndex(
-      option => !option.disabled
-    );
+    const firstEnabledIndex = options.findIndex((option) => !option.disabled);
 
-    setHighlightedIndex(
-      selectedIndex >= 0
-        ? selectedIndex
-        : firstEnabledIndex
-    );
+    setHighlightedIndex(selectedIndex >= 0 ? selectedIndex : firstEnabledIndex);
   };
 
   const closeDropdown = (restoreFocus = false) => {
@@ -389,9 +367,7 @@ export default function ClickAwayDropdown({
     let nextIndex = highlightedIndex;
 
     for (let i = 0; i < options.length; i++) {
-      nextIndex =
-        (nextIndex + direction + options.length) %
-        options.length;
+      nextIndex = (nextIndex + direction + options.length) % options.length;
 
       if (!options[nextIndex].disabled) {
         setHighlightedIndex(nextIndex);
@@ -427,15 +403,13 @@ export default function ClickAwayDropdown({
 
       case "Home":
         event.preventDefault();
-        setHighlightedIndex(
-          options.findIndex(option => !option.disabled)
-        );
+        setHighlightedIndex(options.findIndex((option) => !option.disabled));
         break;
 
       case "End":
         event.preventDefault();
         setHighlightedIndex(
-          options.findLastIndex(option => !option.disabled)
+          options.findLastIndex((option) => !option.disabled),
         );
         break;
 
@@ -463,14 +437,8 @@ export default function ClickAwayDropdown({
   };
 
   return (
-    <div
-      className="dropdown"
-      ref={dropdownRef}
-      onKeyDown={handleKeyDown}
-    >
-      <label className="dropdown-label">
-        {label}
-      </label>
+    <div className="dropdown" ref={dropdownRef} onKeyDown={handleKeyDown}>
+      <label className="dropdown-label">{label}</label>
 
       <button
         ref={triggerRef}
@@ -500,20 +468,14 @@ export default function ClickAwayDropdown({
           {options.map((option, index) => (
             <li
               key={option.value}
-              ref={element => {
+              ref={(element) => {
                 optionRefs.current[index] = element;
               }}
               role="option"
-              aria-selected={
-                selectedOption?.value === option.value
-              }
+              aria-selected={selectedOption?.value === option.value}
               aria-disabled={option.disabled || undefined}
-              tabIndex={
-                highlightedIndex === index ? 0 : -1
-              }
-              className={`dropdown-item ${
-                option.disabled ? "disabled" : ""
-              }`}
+              tabIndex={highlightedIndex === index ? 0 : -1}
+              className={`dropdown-item ${option.disabled ? "disabled" : ""}`}
               onClick={() => handleSelect(option)}
               onMouseEnter={() => {
                 if (!option.disabled) {
@@ -541,17 +503,17 @@ const options = [
   {
     value: "svelte",
     label: "Svelte",
-    disabled: true
-  }
+    disabled: true,
+  },
 ];
 
 <ClickAwayDropdown
   label="Select Framework"
   options={options}
-  onSelect={option => {
+  onSelect={(option) => {
     console.log(option.value);
   }}
-/>
+/>;
 ```
 
 **Important accessibility note:** This is an illustrative implementation, not a fully conformant production listbox. A real listbox needs carefully coordinated focus behavior, type-ahead support, screen-reader testing, and handling of dynamic options. Also, `findLastIndex` requires a sufficiently modern JavaScript runtime or a fallback implementation.
@@ -582,16 +544,13 @@ These are the scenarios an interviewer may ask after you demonstrate your compon
 Example:
 
 ```javascript
-createPortal(
-  <DropdownMenu />,
-  document.body
-);
+createPortal(<DropdownMenu />, document.body);
 ```
 
 Your current check:
 
 ```javascript
-dropdownRef.current.contains(event.target)
+dropdownRef.current.contains(event.target);
 ```
 
 will consider the portaled menu outside the dropdown container.
@@ -621,7 +580,7 @@ Each dropdown should have its own outside-click boundary. A shared overlay or ce
 Example:
 
 ```html
-<div ref={dropdownRef}>
+<div ref="{dropdownRef}">
   <DropdownHeader />
   <SearchInput />
   <DropdownOptions />
@@ -672,8 +631,8 @@ function useClickAway(refs, callback, enabled = true) {
     if (!enabled) return;
 
     const handlePointerDown = (event) => {
-      const clickedInside = refs.some(
-        ref => ref.current?.contains(event.target)
+      const clickedInside = refs.some((ref) =>
+        ref.current?.contains(event.target),
       );
 
       if (!clickedInside) {
@@ -681,16 +640,10 @@ function useClickAway(refs, callback, enabled = true) {
       }
     };
 
-    document.addEventListener(
-      "pointerdown",
-      handlePointerDown
-    );
+    document.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
-      document.removeEventListener(
-        "pointerdown",
-        handlePointerDown
-      );
+      document.removeEventListener("pointerdown", handlePointerDown);
     };
   }, [refs, callback, enabled]);
 }
@@ -707,11 +660,7 @@ const handleClickAway = useCallback(() => {
   setIsOpen(false);
 }, []);
 
-useClickAway(
-  [dropdownRef],
-  handleClickAway,
-  isOpen
-);
+useClickAway([dropdownRef], handleClickAway, isOpen);
 ```
 
 For this Hook, keep the `refs` array stable with `useMemo` or define it outside the component where possible. Otherwise, the effect will be re-registered on every render.

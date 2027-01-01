@@ -38,7 +38,7 @@ With `use(MyContext)`, you can wrap context consumption inside `if` statements, 
 
 ### Code Example: Conditional Context Consumption
 
-```tsx
+```js
 import { use } from 'react';
 import { ThemeContext } from './ThemeContext';
 import { UserContext } from './UserContext';
@@ -87,20 +87,20 @@ export function ProfileCard({ showDetails, userRole }: ProfileProps) {
 
 Passing a Promise to `use(promise)` tells React to **pause (suspend) component rendering** until the Promise resolves.
 
-* **Pending:** Component suspends and hands rendering control over to the nearest `<Suspense>` fallback.
-* **Resolved:** React resumes rendering and `use()` returns the unwrapped data value.
-* **Rejected:** React throws the rejection error up to the nearest **Error Boundary**.
+- **Pending:** Component suspends and hands rendering control over to the nearest `<Suspense>` fallback.
+- **Resolved:** React resumes rendering and `use()` returns the unwrapped data value.
+- **Rejected:** React throws the rejection error up to the nearest **Error Boundary**.
 
 ### Code Example: Conditional Promise Resolution & Suspense
 
-```tsx
+```js
 import { use, Suspense } from 'react';
 
 // Promise created outside render or cached via framework (e.g. Next.js / React cache)
-function UserDetails({ 
-  userPromise, 
-  loadExtraDetails 
-}: { 
+function UserDetails({
+  userPromise,
+  loadExtraDetails
+}: {
   userPromise: Promise<{ name: string; id: string }>;
   loadExtraDetails: boolean;
   extraDetailsPromise?: Promise<{ bio: string }>;
@@ -109,7 +109,7 @@ function UserDetails({
   const user = use(userPromise);
 
   let bio = "No bio requested";
-  
+
   // 2. ✅ Conditionally unwrap a secondary promise ONLY if requested!
   if (loadExtraDetails && extraDetailsPromise) {
     const extra = use(extraDetailsPromise);
@@ -145,27 +145,26 @@ While `use()` breaks the classic "Rules of Hooks," it introduces its own set of 
 
 You **cannot** construct a new Promise directly inside the render body passed to `use()`.
 
-```tsx
+```js
 // ❌ WRONG: Creates a new Promise on EVERY render!
 // Causes an infinite loop of Suspense fallbacks.
 function BadComponent() {
-  const data = use(fetch('/api/data').then(res => res.json())); 
+  const data = use(fetch("/api/data").then((res) => res.json()));
 }
 
 // ✅ CORRECT: Promise created outside render, passed as prop, or cached via `cache()`
-const cachedPromise = fetch('/api/data').then(res => res.json());
+const cachedPromise = fetch("/api/data").then((res) => res.json());
 
 function GoodComponent({ dataPromise = cachedPromise }) {
   const data = use(dataPromise); // Reuses the exact same Promise instance across renders
 }
-
 ```
 
 ### Rule 2: `use()` CANNOT Be Called Inside `try...catch` Blocks
 
 Because `use(promise)` works under the hood by throwing a Promise exception to trigger Suspense, placing `use()` inside a standard `try...catch` block will accidentally catch React's internal Suspense trigger.
 
-```tsx
+```js
 // ❌ WRONG: Intercepts React's internal Suspense signal
 function BadErrorHandling({ dataPromise }: { dataPromise: Promise<any> }) {
   try {
@@ -188,10 +187,10 @@ function BadErrorHandling({ dataPromise }: { dataPromise: Promise<any> }) {
 
 ## Summary Matrix
 
-| Metric                        | `useContext(Context)` | `use(Context)`       | `use(Promise)`                                     |
-| ----------------------------- | --------------------- | -------------------- | -------------------------------------------------- |
-| **Input Resource**            | React Context Object  | React Context Object | JavaScript `Promise` instance                      |
-| **Can Be Conditional (`if`)** | ❌ No                  | ✅ **Yes**            | ✅ **Yes**                                          |
-| **Can Be in Loops (`for`)**   | ❌ No                  | ✅ **Yes**            | ✅ **Yes**                                          |
+| Metric                        | `useContext(Context)` | `use(Context)`       | `use(Promise)`                                      |
+| ----------------------------- | --------------------- | -------------------- | --------------------------------------------------- |
+| **Input Resource**            | React Context Object  | React Context Object | JavaScript `Promise` instance                       |
+| **Can Be Conditional (`if`)** | ❌ No                 | ✅ **Yes**           | ✅ **Yes**                                          |
+| **Can Be in Loops (`for`)**   | ❌ No                 | ✅ **Yes**           | ✅ **Yes**                                          |
 | **Suspense Integration**      | N/A                   | N/A                  | ✅ **Triggers `<Suspense>` fallback** while pending |
-| **Error Handling**            | N/A                   | N/A                  | Triggered via **Error Boundaries** on rejection    |
+| **Error Handling**            | N/A                   | N/A                  | Triggered via **Error Boundaries** on rejection     |

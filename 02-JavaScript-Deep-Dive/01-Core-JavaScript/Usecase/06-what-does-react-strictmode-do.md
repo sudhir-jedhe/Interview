@@ -1,4 +1,4 @@
-# What Does  Do?
+# What Does Do?
 
 **`<React.StrictMode>`** is a built-in development-only tool in React that acts as an "alarm system" for your application. It helps you catch common bugs early during development before they hit production.
 
@@ -10,7 +10,7 @@ It carries **zero runtime overhead in production** because it only runs in devel
 
 When you wrap a section of your app in `<React.StrictMode>`, React enables extra checks and warnings for the component tree inside it:
 
-```tsx
+```js
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
@@ -33,7 +33,7 @@ In development mode, React intentionally **runs component functions twice** and 
 - **Why?** React does this to reveal missing cleanup logic in your `useEffect` hooks and catch accidental side effects during rendering (e.g., mutating global variables or pushing to external arrays inside the component body).
 - **What you see:** `console.log()` calls inside your components or `useEffect` triggers twice in development.
 
-```tsx
+```js
 // ❌ Dangerous Effect: Missing cleanup function
 useEffect(() => {
   const subscription = api.subscribe();
@@ -79,9 +79,9 @@ By running render functions twice, StrictMode helps identify impure renders befo
 
 | Myth                                               | Fact                                                                                                            |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| *"StrictMode slows down my production app."*       | **False.** StrictMode logic is completely stripped out in production builds (`NODE_ENV=production`).            |
-| *"Why is my API call running twice on page load?"* | This is caused by StrictMode's **double-mounting** in development. In production, it only runs once.            |
-| *"Does StrictMode affect the entire app?"*         | Only the components wrapped inside `<React.StrictMode>`. You can wrap your entire app or just a single subtree. |
+| _"StrictMode slows down my production app."_       | **False.** StrictMode logic is completely stripped out in production builds (`NODE_ENV=production`).            |
+| _"Why is my API call running twice on page load?"_ | This is caused by StrictMode's **double-mounting** in development. In production, it only runs once.            |
+| _"Does StrictMode affect the entire app?"_         | Only the components wrapped inside `<React.StrictMode>`. You can wrap your entire app or just a single subtree. |
 
 ---
 

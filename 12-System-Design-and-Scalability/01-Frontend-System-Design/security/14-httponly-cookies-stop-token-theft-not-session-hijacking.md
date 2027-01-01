@@ -2,7 +2,7 @@
 
 🚨 **`HttpOnly` cookies are a strong security baseline. But they aren’t a complete authentication strategy.**
 
-Every frontend engineer eventually faces the same architecture question: *Where should we store auth tokens?*
+Every frontend engineer eventually faces the same architecture question: _Where should we store auth tokens?_
 
 Storing a JWT in `localStorage` is easy, until an XSS vulnerability lets malicious JavaScript run `localStorage.getItem('token')` and exfiltrate the user's credentials to an external server.
 
@@ -17,13 +17,13 @@ This blocks `document.cookie` from reading the token. **Problem solved, right?**
 
 Not quite. There is a critical distinction many teams overlook:
 
-> **Preventing an attacker from *stealing* a token is not the same as preventing them from *using* an authenticated session.**
+> **Preventing an attacker from _stealing_ a token is not the same as preventing them from _using_ an authenticated session.**
 
 Consider how two distinct attack vectors still behave when `HttpOnly` is enabled:
 
 ### 1. Cross-Site Scripting (XSS) — "Riding" the Session
 
-If malicious JS executes inside your app's origin, it doesn't *need* to read the cookie. It can simply trigger `fetch('/api/transfer-funds', { method: 'POST', credentials: 'include' })`. The browser automatically attaches the `HttpOnly` cookie, and your backend sees a valid session.
+If malicious JS executes inside your app's origin, it doesn't _need_ to read the cookie. It can simply trigger `fetch('/api/transfer-funds', { method: 'POST', credentials: 'include' })`. The browser automatically attaches the `HttpOnly` cookie, and your backend sees a valid session.
 
 ### 2. Cross-Site Request Forgery (CSRF) — Cross-Origin Abuse
 
@@ -35,10 +35,10 @@ If a user visits a malicious external site that submits a hidden request to your
 
 No single flag secures browser authentication. Each mechanism solves one specific piece of the threat model:
 
-* **`HttpOnly` + `Secure`:** Prevents raw token exfiltration via JS and enforces HTTPS transit.
-* **Strict Content Security Policy (CSP):** Restricts inline scripts and untrusted origins to stop XSS before it executes.
-* **`SameSite=Strict` (or `Lax`) + Anti-CSRF Tokens / `Origin` checks:** Ensures state-changing requests genuinely originate from your frontend.
-* **Short-Lived Tokens + Refresh Rotation:** Limits the blast radius if an active session is abused, allowing immediate backend revocation.
+- **`HttpOnly` + `Secure`:** Prevents raw token exfiltration via JS and enforces HTTPS transit.
+- **Strict Content Security Policy (CSP):** Restricts inline scripts and untrusted origins to stop XSS before it executes.
+- **`SameSite=Strict` (or `Lax`) + Anti-CSRF Tokens / `Origin` checks:** Ensures state-changing requests genuinely originate from your frontend.
+- **Short-Lived Tokens + Refresh Rotation:** Limits the blast radius if an active session is abused, allowing immediate backend revocation.
 
 💡 **The Takeaway:**
 
@@ -68,16 +68,16 @@ npm install express cookie-parser cors jsonwebtoken
 ```
 
 ```javascript
-import express from 'express';
-import cookieParser from 'cookie-parser';
-import cors from 'cors';
-import crypto from 'crypto';
-import jwt from 'jsonwebtoken';
+import express from "express";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+import crypto from "crypto";
+import jwt from "jsonwebtoken";
 
 const app = express();
 const PORT = 4000;
-const JWT_SECRET = process.env.JWT_SECRET || 'replace-with-strong-secret';
-const ALLOWED_ORIGIN = 'http://localhost:5173'; // Your React app URL
+const JWT_SECRET = process.env.JWT_SECRET || "replace-with-strong-secret";
+const ALLOWED_ORIGIN = "http://localhost:5173"; // Your React app URL
 
 app.use(express.json());
 app.use(cookieParser());
@@ -87,30 +87,30 @@ app.use(
   cors({
     origin: ALLOWED_ORIGIN,
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'X-CSRF-Token'],
-  })
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "X-CSRF-Token"],
+  }),
 );
 
 // 2. Origin Validation & Double-Submit CSRF Middleware
 function verifyCsrfAndOrigin(req, res, next) {
   // Safe read-only methods don't mutate state
-  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+  if (["GET", "HEAD", "OPTIONS"].includes(req.method)) {
     return next();
   }
 
   // Layer A: Strict Origin Check
-  const origin = req.get('Origin');
+  const origin = req.get("Origin");
   if (!origin || origin !== ALLOWED_ORIGIN) {
-    return res.status(403).json({ error: 'Invalid or missing Origin header' });
+    return res.status(403).json({ error: "Invalid or missing Origin header" });
   }
 
   // Layer B: Double-Submit CSRF Token Check
   const csrfCookie = req.cookies.csrf_token;
-  const csrfHeader = req.get('X-CSRF-Token');
+  const csrfHeader = req.get("X-CSRF-Token");
 
   if (!csrfCookie || !csrfHeader || csrfCookie !== csrfHeader) {
-    return res.status(403).json({ error: 'Invalid or missing CSRF token' });
+    return res.status(403).json({ error: "Invalid or missing CSRF token" });
   }
 
   next();
@@ -120,69 +120,68 @@ function verifyCsrfAndOrigin(req, res, next) {
 function requireAuth(req, res, next) {
   const token = req.cookies.auth_token;
   if (!token) {
-    return res.status(401).json({ error: 'Unauthenticated' });
+    return res.status(401).json({ error: "Unauthenticated" });
   }
 
   try {
     req.user = jwt.verify(token, JWT_SECRET);
     next();
   } catch {
-    return res.status(401).json({ error: 'Invalid or expired session' });
+    return res.status(401).json({ error: "Invalid or expired session" });
   }
 }
 
 // --- ROUTES ---
 
 // Login: Issues both the HttpOnly Auth Cookie and the Readable CSRF Cookie
-app.post('/api/login', (req, res) => {
+app.post("/api/login", (req, res) => {
   const { email } = req.body; // Assume credentials verified
 
-  const authToken = jwt.sign({ email, role: 'user' }, JWT_SECRET, {
-    expiresIn: '1h',
+  const authToken = jwt.sign({ email, role: "user" }, JWT_SECRET, {
+    expiresIn: "1h",
   });
-  const csrfToken = crypto.randomBytes(32).toString('hex');
+  const csrfToken = crypto.randomBytes(32).toString("hex");
 
-  const isProd = process.env.NODE_ENV === 'production';
+  const isProd = process.env.NODE_ENV === "production";
 
   // Sensitive JWT: HttpOnly prevents JS access
-  res.cookie('auth_token', authToken, {
+  res.cookie("auth_token", authToken, {
     httpOnly: true,
     secure: isProd, // True in production (HTTPS)
-    sameSite: 'lax', // Protects top-level navigation while allowing SPA API calls
+    sameSite: "lax", // Protects top-level navigation while allowing SPA API calls
     maxAge: 60 * 60 * 1000, // 1 hour
-    path: '/',
+    path: "/",
   });
 
   // Anti-CSRF Token: Readable by JS so React can send it in X-CSRF-Token header
-  res.cookie('csrf_token', csrfToken, {
+  res.cookie("csrf_token", csrfToken, {
     httpOnly: false,
     secure: isProd,
-    sameSite: 'lax',
+    sameSite: "lax",
     maxAge: 60 * 60 * 1000,
-    path: '/',
+    path: "/",
   });
 
-  res.json({ message: 'Logged in successfully', user: { email } });
+  res.json({ message: "Logged in successfully", user: { email } });
 });
 
 // Protected State-Changing Endpoint
-app.post('/api/transfer', verifyCsrfAndOrigin, requireAuth, (req, res) => {
+app.post("/api/transfer", verifyCsrfAndOrigin, requireAuth, (req, res) => {
   const { amount, toAccount } = req.body;
   res.json({
-    status: 'success',
+    status: "success",
     message: `Transferred $${amount} to ${toAccount} by ${req.user.email}`,
   });
 });
 
 // Logout: Clear both cookies
-app.post('/api/logout', verifyCsrfAndOrigin, (req, res) => {
-  res.clearCookie('auth_token', { path: '/' });
-  res.clearCookie('csrf_token', { path: '/' });
-  res.json({ message: 'Logged out' });
+app.post("/api/logout", verifyCsrfAndOrigin, (req, res) => {
+  res.clearCookie("auth_token", { path: "/" });
+  res.clearCookie("csrf_token", { path: "/" });
+  res.json({ message: "Logged out" });
 });
 
 app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
-
 ```
 
 ---
@@ -192,7 +191,7 @@ app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
 Create a lightweight `fetch` wrapper that automatically attaches cookies (`credentials: 'include'`) and injects the `X-CSRF-Token` header on mutating requests.
 
 ```javascript
-const API_BASE_URL = 'http://localhost:4000';
+const API_BASE_URL = "http://localhost:4000";
 
 // Helper to read a specific non-HttpOnly cookie by name
 function getCookie(name) {
@@ -201,17 +200,17 @@ function getCookie(name) {
 }
 
 export async function apiRequest(endpoint, options = {}) {
-  const method = (options.method || 'GET').toUpperCase();
+  const method = (options.method || "GET").toUpperCase();
   const headers = {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
     ...options.headers,
   };
 
   // Attach CSRF header for state-changing requests
-  if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
-    const csrfToken = getCookie('csrf_token');
+  if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
+    const csrfToken = getCookie("csrf_token");
     if (csrfToken) {
-      headers['X-CSRF-Token'] = csrfToken;
+      headers["X-CSRF-Token"] = csrfToken;
     }
   }
 
@@ -220,35 +219,34 @@ export async function apiRequest(endpoint, options = {}) {
     method,
     headers,
     // Crucial: tells the browser to send and receive cookies cross-origin
-    credentials: 'include',
+    credentials: "include",
   });
 
   const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.error || 'Request failed');
+    throw new Error(data.error || "Request failed");
   }
 
   return data;
 }
-
 ```
 
 ---
 
 ### 3. React Component Usage (`TransferForm.jsx`)
 
-```jsx
-import { useState } from 'react';
-import { apiRequest } from './apiClient';
+```js
+import { useState } from "react";
+import { apiRequest } from "./apiClient";
 
 export default function TransferForm() {
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState("");
 
   async function handleLogin() {
     try {
-      const res = await apiRequest('/api/login', {
-        method: 'POST',
-        body: JSON.stringify({ email: 'dev@example.com' }),
+      const res = await apiRequest("/api/login", {
+        method: "POST",
+        body: JSON.stringify({ email: "dev@example.com" }),
       });
       setStatus(res.message);
     } catch (err) {
@@ -259,9 +257,9 @@ export default function TransferForm() {
   async function handleTransfer() {
     try {
       // Automatically sends HttpOnly auth_token + X-CSRF-Token + Origin header
-      const res = await apiRequest('/api/transfer', {
-        method: 'POST',
-        body: JSON.stringify({ amount: 250, toAccount: 'ACC-9876' }),
+      const res = await apiRequest("/api/transfer", {
+        method: "POST",
+        body: JSON.stringify({ amount: 250, toAccount: "ACC-9876" }),
       });
       setStatus(res.message);
     } catch (err) {
@@ -277,16 +275,15 @@ export default function TransferForm() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Security Notes for Production
 
-* **Cross-Site Subdomains vs. Separate Domains:** If your React app (`app.example.com`) and API (`api.example.com`) share the same root domain, `SameSite=Lax` works seamlessly. If they are on completely different domains (`frontend.com` vs `backend.com`), browsers require `SameSite=None; Secure`, making the **Origin validation + CSRF token** layers strictly mandatory.
-* **Constant-Time Comparison:** In high-security Node.js backends, compare `csrfCookie` and `csrfHeader` using `crypto.timingSafeEqual()` rather than `!==` to prevent timing side-channel attacks.
-* **Pair with CSP:** Because XSS can still make authenticated requests via `apiRequest()`, always serve a strict `Content-Security-Policy` header from your frontend host to block unauthorized scripts.
+- **Cross-Site Subdomains vs. Separate Domains:** If your React app (`app.example.com`) and API (`api.example.com`) share the same root domain, `SameSite=Lax` works seamlessly. If they are on completely different domains (`frontend.com` vs `backend.com`), browsers require `SameSite=None; Secure`, making the **Origin validation + CSRF token** layers strictly mandatory.
+- **Constant-Time Comparison:** In high-security Node.js backends, compare `csrfCookie` and `csrfHeader` using `crypto.timingSafeEqual()` rather than `!==` to prevent timing side-channel attacks.
+- **Pair with CSP:** Because XSS can still make authenticated requests via `apiRequest()`, always serve a strict `Content-Security-Policy` header from your frontend host to block unauthorized scripts.
 
 To harden the Express and React setup from the previous example, here are both layers implemented cleanly: **Silent Refresh Token Rotation** (with reuse detection) and a **Strict Content-Security-Policy (CSP)** to prevent XSS execution.
 
@@ -302,16 +299,16 @@ Instead of a single 1-hour cookie, split authentication into two `HttpOnly` cook
 #### 1. Backend: Rotation & Reuse Detection (`server.js`)
 
 ```javascript
-import express from 'express';
-import cookieParser from 'cookie-parser';
-import cors from 'cors';
-import crypto from 'crypto';
-import jwt from 'jsonwebtoken';
+import express from "express";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+import crypto from "crypto";
+import jwt from "jsonwebtoken";
 
 const app = express();
-const ACCESS_SECRET = process.env.ACCESS_SECRET || 'access-secret-key';
-const REFRESH_SECRET = process.env.REFRESH_SECRET || 'refresh-secret-key';
-const ALLOWED_ORIGIN = 'http://localhost:5173';
+const ACCESS_SECRET = process.env.ACCESS_SECRET || "access-secret-key";
+const REFRESH_SECRET = process.env.REFRESH_SECRET || "refresh-secret-key";
+const ALLOWED_ORIGIN = "http://localhost:5173";
 
 // In production, store active refresh token IDs (jti) in Redis or your DB
 const activeRefreshTokens = new Map(); // userId -> Set of valid jti strings
@@ -326,13 +323,13 @@ function issueTokenPair(res, user) {
   const accessToken = jwt.sign(
     { sub: user.id, email: user.email },
     ACCESS_SECRET,
-    { expiresIn: '15m' }
+    { expiresIn: "15m" },
   );
 
   const refreshToken = jwt.sign(
     { sub: user.id, email: user.email, jti },
     REFRESH_SECRET,
-    { expiresIn: '7d' }
+    { expiresIn: "7d" },
   );
 
   // Track valid refresh token ID
@@ -341,44 +338,44 @@ function issueTokenPair(res, user) {
   }
   activeRefreshTokens.get(user.id).add(jti);
 
-  const isProd = process.env.NODE_ENV === 'production';
+  const isProd = process.env.NODE_ENV === "production";
 
   // 1. Short-lived Access Cookie
-  res.cookie('access_token', accessToken, {
+  res.cookie("access_token", accessToken, {
     httpOnly: true,
     secure: isProd,
-    sameSite: 'lax',
+    sameSite: "lax",
     maxAge: 15 * 60 * 1000,
-    path: '/',
+    path: "/",
   });
 
   // 2. Scoped Refresh Cookie (only sent to /api/auth/refresh)
-  res.cookie('refresh_token', refreshToken, {
+  res.cookie("refresh_token", refreshToken, {
     httpOnly: true,
     secure: isProd,
-    sameSite: 'lax',
+    sameSite: "lax",
     maxAge: 7 * 24 * 60 * 60 * 1000,
-    path: '/api/auth/refresh',
+    path: "/api/auth/refresh",
   });
 }
 
 // Login Endpoint
-app.post('/api/login', (req, res) => {
-  const user = { id: 'user_123', email: req.body.email };
+app.post("/api/login", (req, res) => {
+  const user = { id: "user_123", email: req.body.email };
   issueTokenPair(res, user);
-  res.json({ message: 'Authenticated', user });
+  res.json({ message: "Authenticated", user });
 });
 
 // Silent Refresh Endpoint with Reuse Detection
-app.post('/api/auth/refresh', (req, res) => {
-  const origin = req.get('Origin');
+app.post("/api/auth/refresh", (req, res) => {
+  const origin = req.get("Origin");
   if (!origin || origin !== ALLOWED_ORIGIN) {
-    return res.status(403).json({ error: 'Invalid Origin' });
+    return res.status(403).json({ error: "Invalid Origin" });
   }
 
   const token = req.cookies.refresh_token;
   if (!token) {
-    return res.status(401).json({ error: 'Missing refresh token' });
+    return res.status(401).json({ error: "Missing refresh token" });
   }
 
   try {
@@ -389,21 +386,20 @@ app.post('/api/auth/refresh', (req, res) => {
     if (!userTokens || !userTokens.has(payload.jti)) {
       // Compromised token detected — revoke ALL active sessions for this user
       activeRefreshTokens.delete(payload.sub);
-      res.clearCookie('access_token', { path: '/' });
-      res.clearCookie('refresh_token', { path: '/api/auth/refresh' });
-      return res.status(403).json({ error: 'Refresh token reuse detected' });
+      res.clearCookie("access_token", { path: "/" });
+      res.clearCookie("refresh_token", { path: "/api/auth/refresh" });
+      return res.status(403).json({ error: "Refresh token reuse detected" });
     }
 
     // Rotate: Invalidate used jti and issue a fresh pair
     userTokens.delete(payload.jti);
     issueTokenPair(res, { id: payload.sub, email: payload.email });
 
-    return res.json({ message: 'Session rotated' });
+    return res.json({ message: "Session rotated" });
   } catch {
-    return res.status(401).json({ error: 'Expired or invalid refresh token' });
+    return res.status(401).json({ error: "Expired or invalid refresh token" });
   }
 });
-
 ```
 
 #### 2. Frontend: Silent Interceptor with Request Queue (`apiClient.js`)
@@ -411,17 +407,17 @@ app.post('/api/auth/refresh', (req, res) => {
 If multiple React components fire API calls simultaneously when the 15-minute access token expires, you must deduplicate the `/api/auth/refresh` call using a shared promise (`refreshPromise`) so you don't accidentally trigger your own reuse detector.
 
 ```javascript
-const API_BASE_URL = 'http://localhost:4000';
+const API_BASE_URL = "http://localhost:4000";
 let refreshPromise = null;
 
 async function refreshSession() {
   if (!refreshPromise) {
     refreshPromise = fetch(`${API_BASE_URL}/api/auth/refresh`, {
-      method: 'POST',
-      credentials: 'include',
+      method: "POST",
+      credentials: "include",
     })
       .then((res) => {
-        if (!res.ok) throw new Error('Session expired');
+        if (!res.ok) throw new Error("Session expired");
       })
       .finally(() => {
         refreshPromise = null;
@@ -434,30 +430,29 @@ export async function apiRequest(endpoint, options = {}, isRetry = false) {
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
       ...options.headers,
     },
-    credentials: 'include',
+    credentials: "include",
   });
 
   // Intercept 401 Unauthorized and attempt one silent refresh
-  if (response.status === 401 && !isRetry && endpoint !== '/api/auth/refresh') {
+  if (response.status === 401 && !isRetry && endpoint !== "/api/auth/refresh") {
     try {
       await refreshSession();
       // Retry the original request transparently with the new access_token cookie
       return apiRequest(endpoint, options, true);
     } catch {
       // Refresh failed — redirect user to login screen
-      window.location.href = '/login';
-      throw new Error('Please log in again');
+      window.location.href = "/login";
+      throw new Error("Please log in again");
     }
   }
 
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'Request failed');
+  if (!response.ok) throw new Error(data.error || "Request failed");
   return data;
 }
-
 ```
 
 ---
@@ -471,11 +466,11 @@ Because `HttpOnly` cookies cannot stop an XSS payload from calling `apiRequest()
 Modern React builds (Vite / Webpack) often inject a small inline runtime script or style. Using a per-request **cryptographic nonce** lets your legitimate React scripts run while blocking injected XSS scripts.
 
 ```javascript
-import crypto from 'crypto';
+import crypto from "crypto";
 
 app.use((req, res, next) => {
   // Generate a unique nonce per HTML page load
-  const nonce = crypto.randomBytes(16).toString('base64');
+  const nonce = crypto.randomBytes(16).toString("base64");
   res.locals.cspNonce = nonce;
 
   const cspDirectives = [
@@ -499,10 +494,9 @@ app.use((req, res, next) => {
     "upgrade-insecure-requests",
   ];
 
-  res.setHeader('Content-Security-Policy', cspDirectives.join('; '));
+  res.setHeader("Content-Security-Policy", cspDirectives.join("; "));
   next();
 });
-
 ```
 
 #### Wiring the Nonce into Vite / React
@@ -522,10 +516,9 @@ If you serve your `index.html` dynamically from Express (or via SSR), inject `re
     <script type="module" nonce="{{CSP_NONCE}}" src="/src/main.jsx"></script>
   </body>
 </html>
-
 ```
 
-*(Tip: Before enforcing a strict CSP in production, deploy it using the `Content-Security-Policy-Report-Only` header with a `report-uri` or `report-to` endpoint so you can catch any third-party analytics or font domains without breaking real users.)*
+_(Tip: Before enforcing a strict CSP in production, deploy it using the `Content-Security-Policy-Report-Only` header with a `report-uri` or `report-to` endpoint so you can catch any third-party analytics or font domains without breaking real users.)_
 
 Here is a complete integration test suite using **Jest** and **Supertest** to verify all three security controls (`Origin` header validation, Double-Submit CSRF protection, and Refresh Token Reuse Detection).
 
@@ -535,16 +528,16 @@ To test cleanly with Supertest without port conflicts, separate your Express `ap
 
 ```javascript
 // app.js
-import express from 'express';
-import cookieParser from 'cookie-parser';
-import cors from 'cors';
-import crypto from 'crypto';
-import jwt from 'jsonwebtoken';
+import express from "express";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+import crypto from "crypto";
+import jwt from "jsonwebtoken";
 
 const app = express();
-export const ACCESS_SECRET = 'test-access-secret';
-export const REFRESH_SECRET = 'test-refresh-secret';
-export const ALLOWED_ORIGIN = 'http://localhost:5173';
+export const ACCESS_SECRET = "test-access-secret";
+export const REFRESH_SECRET = "test-refresh-secret";
+export const ALLOWED_ORIGIN = "http://localhost:5173";
 
 // Exported so tests can inspect/reset token state between test runs
 export const activeRefreshTokens = new Map();
@@ -554,17 +547,17 @@ app.use(cookieParser());
 app.use(cors({ origin: ALLOWED_ORIGIN, credentials: true }));
 
 function verifyCsrfAndOrigin(req, res, next) {
-  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
+  if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
 
-  const origin = req.get('Origin');
+  const origin = req.get("Origin");
   if (!origin || origin !== ALLOWED_ORIGIN) {
-    return res.status(403).json({ error: 'Invalid or missing Origin header' });
+    return res.status(403).json({ error: "Invalid or missing Origin header" });
   }
 
   const csrfCookie = req.cookies.csrf_token;
-  const csrfHeader = req.get('X-CSRF-Token');
+  const csrfHeader = req.get("X-CSRF-Token");
   if (!csrfCookie || !csrfHeader || csrfCookie !== csrfHeader) {
-    return res.status(403).json({ error: 'Invalid or missing CSRF token' });
+    return res.status(403).json({ error: "Invalid or missing CSRF token" });
   }
 
   next();
@@ -572,61 +565,77 @@ function verifyCsrfAndOrigin(req, res, next) {
 
 function requireAuth(req, res, next) {
   const token = req.cookies.access_token;
-  if (!token) return res.status(401).json({ error: 'Unauthenticated' });
+  if (!token) return res.status(401).json({ error: "Unauthenticated" });
 
   try {
     req.user = jwt.verify(token, ACCESS_SECRET);
     next();
   } catch {
-    return res.status(401).json({ error: 'Expired or invalid access token' });
+    return res.status(401).json({ error: "Expired or invalid access token" });
   }
 }
 
 function issueSessionCookies(res, user) {
   const jti = crypto.randomUUID();
-  const csrfToken = crypto.randomBytes(32).toString('hex');
+  const csrfToken = crypto.randomBytes(32).toString("hex");
 
-  const accessToken = jwt.sign({ sub: user.id, email: user.email }, ACCESS_SECRET, {
-    expiresIn: '15m',
-  });
-  const refreshToken = jwt.sign({ sub: user.id, email: user.email, jti }, REFRESH_SECRET, {
-    expiresIn: '7d',
-  });
+  const accessToken = jwt.sign(
+    { sub: user.id, email: user.email },
+    ACCESS_SECRET,
+    {
+      expiresIn: "15m",
+    },
+  );
+  const refreshToken = jwt.sign(
+    { sub: user.id, email: user.email, jti },
+    REFRESH_SECRET,
+    {
+      expiresIn: "7d",
+    },
+  );
 
   if (!activeRefreshTokens.has(user.id)) {
     activeRefreshTokens.set(user.id, new Set());
   }
   activeRefreshTokens.get(user.id).add(jti);
 
-  res.cookie('access_token', accessToken, { httpOnly: true, sameSite: 'lax', path: '/' });
-  res.cookie('refresh_token', refreshToken, {
+  res.cookie("access_token", accessToken, {
     httpOnly: true,
-    sameSite: 'lax',
-    path: '/api/auth/refresh',
+    sameSite: "lax",
+    path: "/",
   });
-  res.cookie('csrf_token', csrfToken, { httpOnly: false, sameSite: 'lax', path: '/' });
+  res.cookie("refresh_token", refreshToken, {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/api/auth/refresh",
+  });
+  res.cookie("csrf_token", csrfToken, {
+    httpOnly: false,
+    sameSite: "lax",
+    path: "/",
+  });
 
   return { csrfToken };
 }
 
-app.post('/api/login', (req, res) => {
-  const user = { id: 'user_123', email: req.body.email || 'dev@example.com' };
+app.post("/api/login", (req, res) => {
+  const user = { id: "user_123", email: req.body.email || "dev@example.com" };
   issueSessionCookies(res, user);
-  res.json({ message: 'Logged in', user });
+  res.json({ message: "Logged in", user });
 });
 
-app.post('/api/transfer', verifyCsrfAndOrigin, requireAuth, (req, res) => {
-  res.json({ status: 'success', amount: req.body.amount });
+app.post("/api/transfer", verifyCsrfAndOrigin, requireAuth, (req, res) => {
+  res.json({ status: "success", amount: req.body.amount });
 });
 
-app.post('/api/auth/refresh', (req, res) => {
-  const origin = req.get('Origin');
+app.post("/api/auth/refresh", (req, res) => {
+  const origin = req.get("Origin");
   if (!origin || origin !== ALLOWED_ORIGIN) {
-    return res.status(403).json({ error: 'Invalid Origin' });
+    return res.status(403).json({ error: "Invalid Origin" });
   }
 
   const token = req.cookies.refresh_token;
-  if (!token) return res.status(401).json({ error: 'Missing refresh token' });
+  if (!token) return res.status(401).json({ error: "Missing refresh token" });
 
   try {
     const payload = jwt.verify(token, REFRESH_SECRET);
@@ -635,21 +644,20 @@ app.post('/api/auth/refresh', (req, res) => {
     // Reuse detection check
     if (!userTokens || !userTokens.has(payload.jti)) {
       activeRefreshTokens.delete(payload.sub);
-      res.clearCookie('access_token', { path: '/' });
-      res.clearCookie('refresh_token', { path: '/api/auth/refresh' });
-      return res.status(403).json({ error: 'Refresh token reuse detected' });
+      res.clearCookie("access_token", { path: "/" });
+      res.clearCookie("refresh_token", { path: "/api/auth/refresh" });
+      return res.status(403).json({ error: "Refresh token reuse detected" });
     }
 
     userTokens.delete(payload.jti);
     issueSessionCookies(res, { id: payload.sub, email: payload.email });
-    return res.json({ message: 'Session rotated' });
+    return res.json({ message: "Session rotated" });
   } catch {
-    return res.status(401).json({ error: 'Invalid refresh token' });
+    return res.status(401).json({ error: "Invalid refresh token" });
   }
 });
 
 export default app;
-
 ```
 
 ---
@@ -663,43 +671,43 @@ npm install --save-dev jest supertest
 
 ```
 
-*(Ensure `"type": "module"` is set in your `package.json`, and run Jest with `NODE_OPTIONS=--experimental-vm-modules npx jest`.)*
+_(Ensure `"type": "module"` is set in your `package.json`, and run Jest with `NODE_OPTIONS=--experimental-vm-modules npx jest`.)_
 
 ```javascript
 // auth.security.test.js
-import request from 'supertest';
-import app, { ALLOWED_ORIGIN, activeRefreshTokens } from './app.js';
+import request from "supertest";
+import app, { ALLOWED_ORIGIN, activeRefreshTokens } from "./app.js";
 
 // Helper to extract Set-Cookie headers into a name -> value map
 function parseCookies(setCookieHeaders = []) {
   const cookies = {};
   for (const header of setCookieHeaders) {
-    const [pair] = header.split(';');
-    const [name, value] = pair.split('=');
+    const [pair] = header.split(";");
+    const [name, value] = pair.split("=");
     cookies[name.trim()] = value.trim();
   }
   return cookies;
 }
 
-describe('Authentication & Browser Security Integration Tests', () => {
+describe("Authentication & Browser Security Integration Tests", () => {
   beforeEach(() => {
     activeRefreshTokens.clear();
   });
 
-  describe('1. Origin Header Validation', () => {
-    it('rejects state-changing requests with a missing Origin header (403)', async () => {
+  describe("1. Origin Header Validation", () => {
+    it("rejects state-changing requests with a missing Origin header (403)", async () => {
       const res = await request(app)
-        .post('/api/transfer')
+        .post("/api/transfer")
         .send({ amount: 100 });
 
       expect(res.status).toBe(403);
       expect(res.body.error).toMatch(/Origin/i);
     });
 
-    it('rejects state-changing requests from an untrusted Origin (403)', async () => {
+    it("rejects state-changing requests from an untrusted Origin (403)", async () => {
       const res = await request(app)
-        .post('/api/transfer')
-        .set('Origin', 'https://evil-attacker.com')
+        .post("/api/transfer")
+        .set("Origin", "https://evil-attacker.com")
         .send({ amount: 100 });
 
       expect(res.status).toBe(403);
@@ -707,20 +715,20 @@ describe('Authentication & Browser Security Integration Tests', () => {
     });
   });
 
-  describe('2. Double-Submit CSRF Protection', () => {
-    it('rejects authenticated requests when X-CSRF-Token header is missing (403)', async () => {
+  describe("2. Double-Submit CSRF Protection", () => {
+    it("rejects authenticated requests when X-CSRF-Token header is missing (403)", async () => {
       // Step 1: Log in to receive cookies
       const loginRes = await request(app)
-        .post('/api/login')
-        .send({ email: 'dev@example.com' });
+        .post("/api/login")
+        .send({ email: "dev@example.com" });
 
-      const cookies = parseCookies(loginRes.headers['set-cookie']);
+      const cookies = parseCookies(loginRes.headers["set-cookie"]);
 
       // Step 2: Send request with valid Origin & cookies, but omit X-CSRF-Token
       const res = await request(app)
-        .post('/api/transfer')
-        .set('Origin', ALLOWED_ORIGIN)
-        .set('Cookie', [
+        .post("/api/transfer")
+        .set("Origin", ALLOWED_ORIGIN)
+        .set("Cookie", [
           `access_token=${cookies.access_token}`,
           `csrf_token=${cookies.csrf_token}`,
         ])
@@ -730,102 +738,103 @@ describe('Authentication & Browser Security Integration Tests', () => {
       expect(res.body.error).toMatch(/CSRF/i);
     });
 
-    it('rejects authenticated requests when X-CSRF-Token does not match csrf_token cookie (403)', async () => {
+    it("rejects authenticated requests when X-CSRF-Token does not match csrf_token cookie (403)", async () => {
       const loginRes = await request(app)
-        .post('/api/login')
-        .send({ email: 'dev@example.com' });
+        .post("/api/login")
+        .send({ email: "dev@example.com" });
 
-      const cookies = parseCookies(loginRes.headers['set-cookie']);
+      const cookies = parseCookies(loginRes.headers["set-cookie"]);
 
       const res = await request(app)
-        .post('/api/transfer')
-        .set('Origin', ALLOWED_ORIGIN)
-        .set('Cookie', [
+        .post("/api/transfer")
+        .set("Origin", ALLOWED_ORIGIN)
+        .set("Cookie", [
           `access_token=${cookies.access_token}`,
           `csrf_token=${cookies.csrf_token}`,
         ])
-        .set('X-CSRF-Token', 'forged-or-mismatched-token')
+        .set("X-CSRF-Token", "forged-or-mismatched-token")
         .send({ amount: 250 });
 
       expect(res.status).toBe(403);
       expect(res.body.error).toMatch(/CSRF/i);
     });
 
-    it('allows authenticated requests when Origin, HttpOnly cookie, and CSRF pair all match (200)', async () => {
+    it("allows authenticated requests when Origin, HttpOnly cookie, and CSRF pair all match (200)", async () => {
       const loginRes = await request(app)
-        .post('/api/login')
-        .send({ email: 'dev@example.com' });
+        .post("/api/login")
+        .send({ email: "dev@example.com" });
 
-      const cookies = parseCookies(loginRes.headers['set-cookie']);
+      const cookies = parseCookies(loginRes.headers["set-cookie"]);
 
       // Verify HttpOnly flag is actually enforced on sensitive cookies
-      expect(loginRes.headers['set-cookie'].join(';')).toMatch(/access_token=.*HttpOnly/i);
+      expect(loginRes.headers["set-cookie"].join(";")).toMatch(
+        /access_token=.*HttpOnly/i,
+      );
 
       const res = await request(app)
-        .post('/api/transfer')
-        .set('Origin', ALLOWED_ORIGIN)
-        .set('Cookie', [
+        .post("/api/transfer")
+        .set("Origin", ALLOWED_ORIGIN)
+        .set("Cookie", [
           `access_token=${cookies.access_token}`,
           `csrf_token=${cookies.csrf_token}`,
         ])
-        .set('X-CSRF-Token', cookies.csrf_token)
+        .set("X-CSRF-Token", cookies.csrf_token)
         .send({ amount: 250 });
 
       expect(res.status).toBe(200);
-      expect(res.body).toEqual({ status: 'success', amount: 250 });
+      expect(res.body).toEqual({ status: "success", amount: 250 });
     });
   });
 
-  describe('3. Refresh Token Rotation & Reuse Detection', () => {
-    it('rotates tokens cleanly on valid refresh and revokes the entire session if a used token is replayed', async () => {
+  describe("3. Refresh Token Rotation & Reuse Detection", () => {
+    it("rotates tokens cleanly on valid refresh and revokes the entire session if a used token is replayed", async () => {
       // 1. Initial Login -> get Token Pair #1
       const loginRes = await request(app)
-        .post('/api/login')
-        .send({ email: 'dev@example.com' });
+        .post("/api/login")
+        .send({ email: "dev@example.com" });
 
-      const pair1 = parseCookies(loginRes.headers['set-cookie']);
-      expect(activeRefreshTokens.get('user_123').size).toBe(1);
+      const pair1 = parseCookies(loginRes.headers["set-cookie"]);
+      expect(activeRefreshTokens.get("user_123").size).toBe(1);
 
       // 2. Legitimate Refresh -> exchanges Refresh Token #1 for Token Pair #2
       const refreshRes1 = await request(app)
-        .post('/api/auth/refresh')
-        .set('Origin', ALLOWED_ORIGIN)
-        .set('Cookie', [`refresh_token=${pair1.refresh_token}`]);
+        .post("/api/auth/refresh")
+        .set("Origin", ALLOWED_ORIGIN)
+        .set("Cookie", [`refresh_token=${pair1.refresh_token}`]);
 
       expect(refreshRes1.status).toBe(200);
-      const pair2 = parseCookies(refreshRes1.headers['set-cookie']);
+      const pair2 = parseCookies(refreshRes1.headers["set-cookie"]);
       expect(pair2.refresh_token).not.toBe(pair1.refresh_token);
 
       // 3. Replay Attack: Attacker (or victim) tries to reuse Refresh Token #1
       const replayRes = await request(app)
-        .post('/api/auth/refresh')
-        .set('Origin', ALLOWED_ORIGIN)
-        .set('Cookie', [`refresh_token=${pair1.refresh_token}`]);
+        .post("/api/auth/refresh")
+        .set("Origin", ALLOWED_ORIGIN)
+        .set("Cookie", [`refresh_token=${pair1.refresh_token}`]);
 
       expect(replayRes.status).toBe(403);
       expect(replayRes.body.error).toMatch(/reuse detected/i);
 
       // 4. Verify Blast-Radius Containment: Even the newer Refresh Token #2 is now revoked!
-      expect(activeRefreshTokens.has('user_123')).toBe(false);
+      expect(activeRefreshTokens.has("user_123")).toBe(false);
 
       const subsequentRefreshRes = await request(app)
-        .post('/api/auth/refresh')
-        .set('Origin', ALLOWED_ORIGIN)
-        .set('Cookie', [`refresh_token=${pair2.refresh_token}`]);
+        .post("/api/auth/refresh")
+        .set("Origin", ALLOWED_ORIGIN)
+        .set("Cookie", [`refresh_token=${pair2.refresh_token}`]);
 
       expect(subsequentRefreshRes.status).toBe(403);
     });
   });
 });
-
 ```
 
 ### What This Suite Validates
 
-* **Cookie Attribute Assertions:** Confirms `HttpOnly` is explicitly present on the `Set-Cookie` header for `access_token`.
-* **Cross-Origin Blocking:** Tests both missing `Origin` headers (e.g., non-browser scripts or stripped referrers) and malicious third-party origins.
-* **CSRF Boundary:** Confirms that having a valid `access_token` cookie is **not enough** on its own—omitting or mismatching `X-CSRF-Token` triggers a `403 Forbidden`.
-* **Token Family Invalidation:** Simulates a real token-theft replay attack where Token #1 is used twice, proving that the server immediately revokes Token #2 as well.
+- **Cookie Attribute Assertions:** Confirms `HttpOnly` is explicitly present on the `Set-Cookie` header for `access_token`.
+- **Cross-Origin Blocking:** Tests both missing `Origin` headers (e.g., non-browser scripts or stripped referrers) and malicious third-party origins.
+- **CSRF Boundary:** Confirms that having a valid `access_token` cookie is **not enough** on its own—omitting or mismatching `X-CSRF-Token` triggers a `403 Forbidden`.
+- **Token Family Invalidation:** Simulates a real token-theft replay attack where Token #1 is used twice, proving that the server immediately revokes Token #2 as well.
 
 To protect `/api/login` and `/api/auth/refresh` from brute-force credential stuffing, password spraying, and token replay flooding, combine two complementary layers:
 
@@ -841,7 +850,7 @@ npm install express-rate-limit
 
 ```
 
-*(In production with multiple Node instances, pass a Redis store such as `rate-limit-redis` into `rateLimit({ store: ... })` so counters are shared across servers.)*
+_(In production with multiple Node instances, pass a Redis store such as `rate-limit-redis` into `rateLimit({ store: ... })` so counters are shared across servers.)_
 
 ---
 
@@ -849,18 +858,19 @@ npm install express-rate-limit
 
 ```javascript
 // rateLimitAndLockout.js
-import rateLimit from 'express-rate-limit';
+import rateLimit from "express-rate-limit";
 
 // 1. IP Rate Limiter for /api/login
 // Blocks noisy automated traffic before password verification
 export const loginIpLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15-minute window
   max: 10, // Max 10 login attempts per IP per 15 mins
-  standardHeaders: 'draft-7', // Sends RateLimit-Limit, Remaining, Reset headers
+  standardHeaders: "draft-7", // Sends RateLimit-Limit, Remaining, Reset headers
   legacyHeaders: false,
   skipSuccessfulRequests: true, // Only count failed logins (401/403)
   message: {
-    error: 'Too many login attempts from this IP. Please try again in 15 minutes.',
+    error:
+      "Too many login attempts from this IP. Please try again in 15 minutes.",
   },
 });
 
@@ -869,10 +879,10 @@ export const loginIpLimiter = rateLimit({
 export const refreshIpLimiter = rateLimit({
   windowMs: 5 * 60 * 1000, // 5-minute window
   max: 20, // Max 20 refresh calls per IP per 5 mins
-  standardHeaders: 'draft-7',
+  standardHeaders: "draft-7",
   legacyHeaders: false,
   message: {
-    error: 'Too many session refresh requests. Please try again shortly.',
+    error: "Too many session refresh requests. Please try again shortly.",
   },
 });
 
@@ -885,13 +895,17 @@ const BASE_LOCK_MS = 30 * 1000; // 30 seconds initial lockout
 const MAX_LOCK_MS = 30 * 60 * 1000; // Cap lockout at 30 minutes
 
 export function checkAccountLockout(req, res, next) {
-  const email = String(req.body?.email || '').trim().toLowerCase();
+  const email = String(req.body?.email || "")
+    .trim()
+    .toLowerCase();
   if (!email) return next();
 
   const record = failedLoginStore.get(email);
   if (record && record.lockedUntil > Date.now()) {
-    const retryAfterSeconds = Math.ceil((record.lockedUntil - Date.now()) / 1000);
-    res.set('Retry-After', String(retryAfterSeconds));
+    const retryAfterSeconds = Math.ceil(
+      (record.lockedUntil - Date.now()) / 1000,
+    );
+    res.set("Retry-After", String(retryAfterSeconds));
     return res.status(429).json({
       error: `Account temporarily locked due to repeated failed logins. Try again in ${retryAfterSeconds}s.`,
       retryAfterSeconds,
@@ -902,7 +916,9 @@ export function checkAccountLockout(req, res, next) {
 }
 
 export function recordFailedLogin(email) {
-  const key = String(email || '').trim().toLowerCase();
+  const key = String(email || "")
+    .trim()
+    .toLowerCase();
   if (!key) return;
 
   const current = failedLoginStore.get(key) || { attempts: 0, lockedUntil: 0 };
@@ -920,10 +936,11 @@ export function recordFailedLogin(email) {
 }
 
 export function clearFailedLogins(email) {
-  const key = String(email || '').trim().toLowerCase();
+  const key = String(email || "")
+    .trim()
+    .toLowerCase();
   failedLoginStore.delete(key);
 }
-
 ```
 
 ---
@@ -933,67 +950,71 @@ export function clearFailedLogins(email) {
 Order matters: run the **IP limiter** first (cheapest check), then **account lockout check**, and finally your **credential verification**.
 
 ```javascript
-import express from 'express';
-import cookieParser from 'cookie-parser';
+import express from "express";
+import cookieParser from "cookie-parser";
 import {
   loginIpLimiter,
   refreshIpLimiter,
   checkAccountLockout,
   recordFailedLogin,
   clearFailedLogins,
-} from './rateLimitAndLockout.js';
+} from "./rateLimitAndLockout.js";
 
 const app = express();
 
 // Essential if behind Nginx, Cloudflare, AWS ALB, or Vercel so req.ip is the real client IP
-app.set('trust proxy', 1);
+app.set("trust proxy", 1);
 
 app.use(express.json());
 app.use(cookieParser());
 
 // Mock user verification (replace with DB lookup + bcrypt/argon2 compare)
 async function verifyCredentials(email, password) {
-  return email === 'dev@example.com' && password === 'SuperSecret123!';
+  return email === "dev@example.com" && password === "SuperSecret123!";
 }
 
 // Protected Login Route
-app.post('/api/login', loginIpLimiter, checkAccountLockout, async (req, res) => {
-  const { email, password } = req.body;
+app.post(
+  "/api/login",
+  loginIpLimiter,
+  checkAccountLockout,
+  async (req, res) => {
+    const { email, password } = req.body;
 
-  const isValid = await verifyCredentials(email, password);
-  if (!isValid) {
-    recordFailedLogin(email);
-    // Use a generic message so attackers cannot enumerate valid vs. invalid emails
-    return res.status(401).json({ error: 'Invalid email or password' });
-  }
+    const isValid = await verifyCredentials(email, password);
+    if (!isValid) {
+      recordFailedLogin(email);
+      // Use a generic message so attackers cannot enumerate valid vs. invalid emails
+      return res.status(401).json({ error: "Invalid email or password" });
+    }
 
-  // Reset progressive lockout counter upon successful login
-  clearFailedLogins(email);
+    // Reset progressive lockout counter upon successful login
+    clearFailedLogins(email);
 
-  // Issue HttpOnly access_token, refresh_token, and csrf_token cookies...
-  return res.json({ message: 'Logged in successfully' });
-});
+    // Issue HttpOnly access_token, refresh_token, and csrf_token cookies...
+    return res.json({ message: "Logged in successfully" });
+  },
+);
 
 // Protected Refresh Route
-app.post('/api/auth/refresh', refreshIpLimiter, (req, res) => {
+app.post("/api/auth/refresh", refreshIpLimiter, (req, res) => {
   // Origin check + refresh token rotation & reuse detection logic...
-  return res.json({ message: 'Session rotated' });
+  return res.json({ message: "Session rotated" });
 });
 
 export default app;
-
 ```
 
 ---
 
 ### Key Security Subtlety to Watch Out For
 
-* **Configure `trust proxy` accurately:** If your Express app sits behind a reverse proxy or CDN without `app.set('trust proxy', 1)`, `express-rate-limit` sees every user as having the proxy's internal IP—meaning one attacker locks out your entire user base.
-* **Prevent Account Lockout DoS:** Because progressive lockout keys off `email`, a malicious actor could intentionally fail logins for a known VIP's email to keep them locked out. Mitigate this in high-security apps by:
-* Capping the exponential backoff (e.g., `MAX_LOCK_MS = 30m`) rather than permanent lockouts requiring manual support intervention.
-* Pairing lockouts with a CAPTCHA challenge or magic-link unlock email after threshold breaches.
+- **Configure `trust proxy` accurately:** If your Express app sits behind a reverse proxy or CDN without `app.set('trust proxy', 1)`, `express-rate-limit` sees every user as having the proxy's internal IP—meaning one attacker locks out your entire user base.
+- **Prevent Account Lockout DoS:** Because progressive lockout keys off `email`, a malicious actor could intentionally fail logins for a known VIP's email to keep them locked out. Mitigate this in high-security apps by:
+- Capping the exponential backoff (e.g., `MAX_LOCK_MS = 30m`) rather than permanent lockouts requiring manual support intervention.
+- Pairing lockouts with a CAPTCHA challenge or magic-link unlock email after threshold breaches.
 
-* **Constant-Time Password Checks:** Always run `bcrypt.compare()` or `argon2.verify()` even when the email doesn't exist in your database (using a dummy hash) so response latency doesn't leak whether an account is registered.
+- **Constant-Time Password Checks:** Always run `bcrypt.compare()` or `argon2.verify()` even when the email doesn't exist in your database (using a dummy hash) so response latency doesn't leak whether an account is registered.
 
 To make your rate limiting, progressive lockouts, and refresh token rotation work reliably across multiple Node.js instances (horizontal scaling behind a load balancer) and survive server restarts, replace the in-memory `Map` objects with **Redis**.
 
@@ -1016,19 +1037,18 @@ Create a single shared Redis connection instance with sensible retry handling:
 
 ```javascript
 // redisClient.js
-import Redis from 'ioredis';
+import Redis from "ioredis";
 
-const redis = new Redis(process.env.REDIS_URL || 'redis://127.0.0.1:6379', {
+const redis = new Redis(process.env.REDIS_URL || "redis://127.0.0.1:6379", {
   maxRetriesPerRequest: 3,
   enableReadyCheck: true,
 });
 
-redis.on('error', (err) => {
-  console.error('[Redis Error]:', err.message);
+redis.on("error", (err) => {
+  console.error("[Redis Error]:", err.message);
 });
 
 export default redis;
-
 ```
 
 ---
@@ -1039,9 +1059,9 @@ Using Redis **Hashes (`HSET` / `HGETALL`)** with **`EXPIRE`** gives you atomic l
 
 ```javascript
 // redisSecurity.js
-import rateLimit from 'express-rate-limit';
-import { RedisStore } from 'rate-limit-redis';
-import redis from './redisClient.js';
+import rateLimit from "express-rate-limit";
+import { RedisStore } from "rate-limit-redis";
+import redis from "./redisClient.js";
 
 // Helper to bind rate-limit-redis to ioredis
 const createRedisStore = (prefix) =>
@@ -1054,12 +1074,13 @@ const createRedisStore = (prefix) =>
 export const loginIpLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 10,
-  standardHeaders: 'draft-7',
+  standardHeaders: "draft-7",
   legacyHeaders: false,
   skipSuccessfulRequests: true,
-  store: createRedisStore('rl:login:'),
+  store: createRedisStore("rl:login:"),
   message: {
-    error: 'Too many login attempts from this IP. Please try again in 15 minutes.',
+    error:
+      "Too many login attempts from this IP. Please try again in 15 minutes.",
   },
 });
 
@@ -1067,11 +1088,11 @@ export const loginIpLimiter = rateLimit({
 export const refreshIpLimiter = rateLimit({
   windowMs: 5 * 60 * 1000, // 5 minutes
   max: 20,
-  standardHeaders: 'draft-7',
+  standardHeaders: "draft-7",
   legacyHeaders: false,
-  store: createRedisStore('rl:refresh:'),
+  store: createRedisStore("rl:refresh:"),
   message: {
-    error: 'Too many session refresh requests. Please try again shortly.',
+    error: "Too many session refresh requests. Please try again shortly.",
   },
 });
 
@@ -1085,7 +1106,9 @@ const lockoutKey = (email) => `auth:lockout:${email.trim().toLowerCase()}`;
 
 export async function checkAccountLockout(req, res, next) {
   try {
-    const email = String(req.body?.email || '').trim().toLowerCase();
+    const email = String(req.body?.email || "")
+      .trim()
+      .toLowerCase();
     if (!email) return next();
 
     const data = await redis.hgetall(lockoutKey(email));
@@ -1093,7 +1116,7 @@ export async function checkAccountLockout(req, res, next) {
 
     if (lockedUntil > Date.now()) {
       const retryAfterSeconds = Math.ceil((lockedUntil - Date.now()) / 1000);
-      res.set('Retry-After', String(retryAfterSeconds));
+      res.set("Retry-After", String(retryAfterSeconds));
       return res.status(429).json({
         error: `Account temporarily locked. Try again in ${retryAfterSeconds}s.`,
         retryAfterSeconds,
@@ -1112,7 +1135,7 @@ export async function recordFailedLogin(email) {
   const key = lockoutKey(email);
 
   // Atomically increment failed attempt count
-  const attempts = await redis.hincrby(key, 'attempts', 1);
+  const attempts = await redis.hincrby(key, "attempts", 1);
 
   let lockedUntil = 0;
   if (attempts >= LOCKOUT_THRESHOLD) {
@@ -1123,7 +1146,7 @@ export async function recordFailedLogin(email) {
 
   // Store lockedUntil and refresh the 24-hour expiration window
   const pipeline = redis.pipeline();
-  pipeline.hset(key, 'lockedUntil', String(lockedUntil));
+  pipeline.hset(key, "lockedUntil", String(lockedUntil));
   pipeline.expire(key, RECORD_TTL_SECONDS);
   await pipeline.exec();
 }
@@ -1132,7 +1155,6 @@ export async function clearFailedLogins(email) {
   if (!email) return;
   await redis.del(lockoutKey(email));
 }
-
 ```
 
 ---
@@ -1143,7 +1165,7 @@ While migrating off in-memory `Map`s, you should also store active refresh token
 
 ```javascript
 // redisTokenStore.js
-import redis from './redisClient.js';
+import redis from "./redisClient.js";
 
 const REFRESH_TTL_SECONDS = 7 * 24 * 60 * 60; // Match 7-day refresh cookie maxAge
 const userTokensKey = (userId) => `auth:refresh_jtis:${userId}`;
@@ -1166,7 +1188,6 @@ export async function consumeRefreshTokenId(userId, jti) {
 export async function revokeAllUserSessions(userId) {
   await redis.del(userTokensKey(userId));
 }
-
 ```
 
 ---
@@ -1175,77 +1196,91 @@ export async function revokeAllUserSessions(userId) {
 
 ```javascript
 // app.js
-import express from 'express';
-import cookieParser from 'cookie-parser';
-import crypto from 'crypto';
-import jwt from 'jsonwebtoken';
+import express from "express";
+import cookieParser from "cookie-parser";
+import crypto from "crypto";
+import jwt from "jsonwebtoken";
 import {
   loginIpLimiter,
   refreshIpLimiter,
   checkAccountLockout,
   recordFailedLogin,
   clearFailedLogins,
-} from './redisSecurity.js';
+} from "./redisSecurity.js";
 import {
   storeRefreshTokenId,
   consumeRefreshTokenId,
   revokeAllUserSessions,
-} from './redisTokenStore.js';
+} from "./redisTokenStore.js";
 
 const app = express();
-const ACCESS_SECRET = process.env.ACCESS_SECRET || 'access-secret';
-const REFRESH_SECRET = process.env.REFRESH_SECRET || 'refresh-secret';
+const ACCESS_SECRET = process.env.ACCESS_SECRET || "access-secret";
+const REFRESH_SECRET = process.env.REFRESH_SECRET || "refresh-secret";
 
-app.set('trust proxy', 1);
+app.set("trust proxy", 1);
 app.use(express.json());
 app.use(cookieParser());
 
 async function issueTokens(res, user) {
   const jti = crypto.randomUUID();
-  const accessToken = jwt.sign({ sub: user.id, email: user.email }, ACCESS_SECRET, {
-    expiresIn: '15m',
-  });
-  const refreshToken = jwt.sign({ sub: user.id, email: user.email, jti }, REFRESH_SECRET, {
-    expiresIn: '7d',
-  });
+  const accessToken = jwt.sign(
+    { sub: user.id, email: user.email },
+    ACCESS_SECRET,
+    {
+      expiresIn: "15m",
+    },
+  );
+  const refreshToken = jwt.sign(
+    { sub: user.id, email: user.email, jti },
+    REFRESH_SECRET,
+    {
+      expiresIn: "7d",
+    },
+  );
 
   await storeRefreshTokenId(user.id, jti);
 
-  res.cookie('access_token', accessToken, {
+  res.cookie("access_token", accessToken, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
     maxAge: 15 * 60 * 1000,
-    path: '/',
+    path: "/",
   });
-  res.cookie('refresh_token', refreshToken, {
+  res.cookie("refresh_token", refreshToken, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
     maxAge: 7 * 24 * 60 * 60 * 1000,
-    path: '/api/auth/refresh',
+    path: "/api/auth/refresh",
   });
 }
 
 // Login Route
-app.post('/api/login', loginIpLimiter, checkAccountLockout, async (req, res) => {
-  const { email, password } = req.body;
-  const isValid = email === 'dev@example.com' && password === 'SuperSecret123!';
+app.post(
+  "/api/login",
+  loginIpLimiter,
+  checkAccountLockout,
+  async (req, res) => {
+    const { email, password } = req.body;
+    const isValid =
+      email === "dev@example.com" && password === "SuperSecret123!";
 
-  if (!isValid) {
-    await recordFailedLogin(email);
-    return res.status(401).json({ error: 'Invalid email or password' });
-  }
+    if (!isValid) {
+      await recordFailedLogin(email);
+      return res.status(401).json({ error: "Invalid email or password" });
+    }
 
-  await clearFailedLogins(email);
-  await issueTokens(res, { id: 'user_123', email });
-  return res.json({ message: 'Logged in successfully' });
-});
+    await clearFailedLogins(email);
+    await issueTokens(res, { id: "user_123", email });
+    return res.json({ message: "Logged in successfully" });
+  },
+);
 
 // Refresh Route with Atomic Reuse Detection
-app.post('/api/auth/refresh', refreshIpLimiter, async (req, res) => {
+app.post("/api/auth/refresh", refreshIpLimiter, async (req, res) => {
   const token = req.cookies.refresh_token;
-  if (!token) return res.status(401).json({ error: 'Missing refresh token' });
+  if (!token) return res.status(401).json({ error: "Missing refresh token" });
 
   try {
     const payload = jwt.verify(token, REFRESH_SECRET);
@@ -1255,23 +1290,22 @@ app.post('/api/auth/refresh', refreshIpLimiter, async (req, res) => {
 
     if (!wasValid) {
       await revokeAllUserSessions(payload.sub);
-      res.clearCookie('access_token', { path: '/' });
-      res.clearCookie('refresh_token', { path: '/api/auth/refresh' });
-      return res.status(403).json({ error: 'Refresh token reuse detected' });
+      res.clearCookie("access_token", { path: "/" });
+      res.clearCookie("refresh_token", { path: "/api/auth/refresh" });
+      return res.status(403).json({ error: "Refresh token reuse detected" });
     }
 
     await issueTokens(res, { id: payload.sub, email: payload.email });
-    return res.json({ message: 'Session rotated' });
+    return res.json({ message: "Session rotated" });
   } catch {
-    return res.status(401).json({ error: 'Invalid or expired refresh token' });
+    return res.status(401).json({ error: "Invalid or expired refresh token" });
   }
 });
 
 export default app;
-
 ```
 
 ### Why Redis `SREM` + `HINCRBY` Solves Race Conditions
 
-* **Atomic Token Consumption (`SREM`):** In an in-memory `Map`, two simultaneous refresh requests arriving within the same millisecond on different Node processes could both read `has(jti) === true` before either deletes it. Redis executes `SREM` single-threadedly—only the **first** caller receives `1`, while the second receives `0` and triggers reuse detection.
-* **Automatic Memory Hygiene (`EXPIRE`):** Every lockout hash and token set has a strict TTL, ensuring inactive user keys never bloat Redis RAM.
+- **Atomic Token Consumption (`SREM`):** In an in-memory `Map`, two simultaneous refresh requests arriving within the same millisecond on different Node processes could both read `has(jti) === true` before either deletes it. Redis executes `SREM` single-threadedly—only the **first** caller receives `1`, while the second receives `0` and triggers reuse detection.
+- **Automatic Memory Hygiene (`EXPIRE`):** Every lockout hash and token set has a strict TTL, ensuring inactive user keys never bloat Redis RAM.

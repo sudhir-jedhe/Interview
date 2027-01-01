@@ -18,43 +18,41 @@ When you wrap a child component in `React.memo`, React checks its props. If the 
 
 `React.memo` only checks incoming props. If the memoized component updates its **own internal state**, it will re-render regardless of whether its props changed.
 
-```tsx
+```js
 const MemoizedCounter = React.memo(() => {
   const [count, setCount] = useState(0); // 👈 Internal State
-  
+
   // Clicking this will STILL force a re-render!
   return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
 });
-
 ```
 
 #### 2. Subscribed Context Changes (`useContext`)
 
 If a memoized component consumes a React Context using `useContext` (or `<Context.Consumer>`), it will **always re-render when the context value changes**, even if its props remain identical.
 
-```tsx
+```js
 const MemoizedProfile = React.memo(() => {
   const theme = useContext(ThemeContext); // 👈 Context Subscription
-  
+
   // Re-renders every time ThemeContext value changes!
   return <div className={theme}>User Profile</div>;
 });
-
 ```
 
 #### 3. Unstable Prop References (Functions, Objects, Arrays)
 
 By default, `React.memo` performs a **shallow equality check** (`Object.is`) on props. In JavaScript, inline objects, arrays, and function declarations create **new memory references** on every render.
 
-```tsx
+```js
 function Parent() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
 
   // ❌ Inline function reference changes on every Parent render!
-  const handleClick = () => console.log('Clicked');
+  const handleClick = () => console.log("Clicked");
 
   // ❌ Inline object reference changes on every Parent render!
-  const user = { name: 'Alex' };
+  const user = { name: "Alex" };
 
   return (
     <div>
@@ -64,10 +62,9 @@ function Parent() {
     </div>
   );
 }
-
 ```
 
-* **How to Fix:** Wrap functions in **`useCallback`** and objects/arrays in **`useMemo`** in the parent component to keep their memory references stable.
+- **How to Fix:** Wrap functions in **`useCallback`** and objects/arrays in **`useMemo`** in the parent component to keep their memory references stable.
 
 ---
 
@@ -75,7 +72,7 @@ function Parent() {
 
 If you are passing complex or deeply nested props, you can pass a custom comparison function as the second argument to `React.memo`:
 
-```tsx
+```js
 function arePropsEqual(prevProps, nextProps) {
   // Return TRUE if passing nextProps to render would yield the same result
   // Return FALSE if props changed and component SHOULD re-render
@@ -83,7 +80,6 @@ function arePropsEqual(prevProps, nextProps) {
 }
 
 const MemoizedItem = React.memo(MyItemComponent, arePropsEqual);
-
 ```
 
 ---
@@ -92,10 +88,10 @@ const MemoizedItem = React.memo(MyItemComponent, arePropsEqual);
 
 | Trigger                                                               | Does `React.memo` Stop the Re-render? |
 | --------------------------------------------------------------------- | ------------------------------------- |
-| **Parent re-renders, props UNCHANGED (primitives/stable references)** | ✅ **YES** (Re-render skipped)         |
-| **Parent re-renders, props CHANGED (new object/function reference)**  | ❌ **NO** (Re-renders)                 |
-| **Internal component state changes (`useState`)**                     | ❌ **NO** (Re-renders)                 |
-| **Subscribed React Context value changes (`useContext`)**             | ❌ **NO** (Re-renders)                 |
+| **Parent re-renders, props UNCHANGED (primitives/stable references)** | ✅ **YES** (Re-render skipped)        |
+| **Parent re-renders, props CHANGED (new object/function reference)**  | ❌ **NO** (Re-renders)                |
+| **Internal component state changes (`useState`)**                     | ❌ **NO** (Re-renders)                |
+| **Subscribed React Context value changes (`useContext`)**             | ❌ **NO** (Re-renders)                |
 
 By default, `React.memo` uses **shallow comparison** (specifically using JavaScript's **`Object.is`** algorithm) to compare the component's previous props with its new props.
 
@@ -122,13 +118,12 @@ function shallowEqual(prevProps, nextProps) {
 
   return true; // Props are identical -> Skip re-render!
 }
-
 ```
 
 Because it uses `Object.is`:
 
-* **Primitive values** (`number`, `string`, `boolean`, `null`, `undefined`, `symbol`) are compared by their actual **value**.
-* **Reference values** (`objects`, `arrays`, `functions`) are compared by their **memory address/reference**, not their deep content.
+- **Primitive values** (`number`, `string`, `boolean`, `null`, `undefined`, `symbol`) are compared by their actual **value**.
+- **Reference values** (`objects`, `arrays`, `functions`) are compared by their **memory address/reference**, not their deep content.
 
 ---
 
@@ -136,38 +131,36 @@ Because it uses `Object.is`:
 
 ### Primitive Props (Works as expected)
 
-```tsx
+```js
 // Re-render skipped if name and age values haven't changed
 <MemoizedUser name="Alex" age={25} />
-
 ```
 
-* `"Alex" === "Alex"` ➔ `true`
-* `25 === 25` ➔ `true`
-* **Result:** **No re-render** ✅
+- `"Alex" === "Alex"` ➔ `true`
+- `25 === 25` ➔ `true`
+- **Result:** **No re-render** ✅
 
 ---
 
 ### Object/Array/Function Props (The Shallow Trap)
 
-```tsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   // New object reference created on every Parent render!
-  const user = { name: 'Alex' }; 
+  const user = { name: "Alex" };
 
   // New function reference created on every Parent render!
-  const handleClick = () => console.log('hi'); 
+  const handleClick = () => console.log("hi");
 
   return <MemoizedUser user={user} onClick={handleClick} />;
 }
-
 ```
 
-* `{ name: 'Alex' } === { name: 'Alex' }` ➔ `false` (Different object references in memory)
-* `handleClick === handleClick` ➔ `false` (Different function instances)
-* **Result:** **Triggers re-render anyway** ❌ *(Unless you stabilize references using `useMemo` and `useCallback` in the parent component).*
+- `{ name: 'Alex' } === { name: 'Alex' }` ➔ `false` (Different object references in memory)
+- `handleClick === handleClick` ➔ `false` (Different function instances)
+- **Result:** **Triggers re-render anyway** ❌ _(Unless you stabilize references using `useMemo` and `useCallback` in the parent component)._
 
 ---
 
@@ -177,12 +170,10 @@ If you want to override the default shallow comparison (for example, to do a dee
 
 > ⚠️ **Important:** Unlike `Array.prototype.sort` or `shouldComponentUpdate`, the return boolean for `React.memo` is **inverted**:
 >
-> * Return **`true`** if props are equal ➔ **Skip re-render**
-> * Return **`false`** if props are different ➔ **Trigger re-render**
->
->
+> - Return **`true`** if props are equal ➔ **Skip re-render**
+> - Return **`false`** if props are different ➔ **Trigger re-render**
 
-```tsx
+```js
 interface Props {
   user: { id: string; name: string; age: number };
 }
@@ -214,8 +205,8 @@ Adding `React.memo` is not a free performance upgrade—it adds extra memory all
 
 If a component's props change almost every time its parent renders (e.g., passing dynamic mouse coordinates, scroll positions, or rapid timer ticks), `React.memo` will fail its shallow check every time.
 
-* **What happens:** React runs the `Object.is` prop check, finds differences, and re-renders anyway.
-* **The penalty:** You waste CPU cycles doing a prop check that consistently returns `false`.
+- **What happens:** React runs the `Object.is` prop check, finds differences, and re-renders anyway.
+- **The penalty:** You waste CPU cycles doing a prop check that consistently returns `false`.
 
 ---
 
@@ -223,15 +214,14 @@ If a component's props change almost every time its parent renders (e.g., passin
 
 For simple UI elements like plain buttons, basic icons, typography elements, or short text containers, React’s Virtual DOM diffing is virtually instantaneous.
 
-```tsx
+```js
 // ❌ OVERKILL: Checking props takes more work than rendering a simple button!
 const Button = React.memo(({ label, onClick }) => {
   return <button onClick={onClick}>{label}</button>;
 });
-
 ```
 
-* **Why avoid it:** The overhead of storing prop states in memory and performing JavaScript shallow comparisons is often **slower** than letting React re-render a small, fast DOM element.
+- **Why avoid it:** The overhead of storing prop states in memory and performing JavaScript shallow comparisons is often **slower** than letting React re-render a small, fast DOM element.
 
 ---
 
@@ -239,20 +229,19 @@ const Button = React.memo(({ label, onClick }) => {
 
 If parent components pass inline functions, object literals, or array literals directly into a child, `React.memo` will fail to stop re-renders because `Object.is` evaluates new references as `false`.
 
-```tsx
+```js
 // ❌ USELESS: Inline function and object force MemoizedChild to re-render anyway!
 function Parent() {
   return (
-    <MemoizedChild 
-      onClick={() => console.log('click')} // New function reference every render
-      options={{ color: 'blue' }}          // New object reference every render
+    <MemoizedChild
+      onClick={() => console.log("click")} // New function reference every render
+      options={{ color: "blue" }} // New object reference every render
     />
   );
 }
-
 ```
 
-* **Why avoid it:** `React.memo` provides zero optimization unless you also wrap all non-primitive props in `useCallback` and `useMemo` in the parent component. Adding three hooks to make one `React.memo` work adds unnecessary complexity.
+- **Why avoid it:** `React.memo` provides zero optimization unless you also wrap all non-primitive props in `useCallback` and `useMemo` in the parent component. Adding three hooks to make one `React.memo` work adds unnecessary complexity.
 
 ---
 
@@ -260,7 +249,7 @@ function Parent() {
 
 If a component accepts `children` as a prop and wraps JSX (e.g., `<Card><p>Hello</p></Card>`), the `children` prop receives a **new React element object reference** on every parent render pass.
 
-```tsx
+```js
 // ❌ FAILS: JSX children create a new object reference every render pass
 const Card = React.memo(({ children }) => {
   return <div className="card">{children}</div>;
@@ -269,14 +258,15 @@ const Card = React.memo(({ children }) => {
 function App() {
   return (
     <Card>
-      <p>This text creates a new JSX element object reference on every render!</p>
+      <p>
+        This text creates a new JSX element object reference on every render!
+      </p>
     </Card>
   );
 }
-
 ```
 
-* **Why avoid it:** Unless the JSX passed into `children` is also wrapped in `useMemo`, `React.memo` will evaluate `prevProps.children === nextProps.children` as `false` and re-render.
+- **Why avoid it:** Unless the JSX passed into `children` is also wrapped in `useMemo`, `React.memo` will evaluate `prevProps.children === nextProps.children` as `false` and re-render.
 
 ---
 
@@ -284,12 +274,11 @@ function App() {
 
 If a component calls `useContext`, it will **always re-render when the context value changes**, bypassing `React.memo` entirely.
 
-```tsx
+```js
 const UserProfile = React.memo(() => {
   const user = useContext(UserContext); // 👈 Bypasses React.memo on context update
   return <div>{user.name}</div>;
 });
-
 ```
 
 ---
@@ -309,7 +298,7 @@ Is the component rendering slow/expensive (complex charts, virtual lists, heavy 
                                │                                     │
                             YES (Frequent)                        NO (Infrequent)
                                │                                     │
-                        Do NOT use memo                      Use `React.memo` 
+                        Do NOT use memo                      Use `React.memo`
                                                              (Ensure props are stable!)
 
 ```
@@ -340,7 +329,7 @@ If the calculation inside `useMemo` is cheaper than the cost of dependency check
 
 Basic operations like filtering short lists, mapping over small arrays (< 100 items), string concatenations, or basic math are executed by JavaScript engines in **microseconds**.
 
-```tsx
+```js
 // ❌ BAD: Memory & dependency checking overhead cost MORE than array slicing!
 const topThree = useMemo(() => {
   return items.slice(0, 3);
@@ -348,33 +337,30 @@ const topThree = useMemo(() => {
 
 // ✅ BETTER: Execute directly in render body. It's virtually instantaneous!
 const topThree = items.slice(0, 3);
-
 ```
 
 #### B. Changing Dependencies on Every Render
 
 If one or more items in the dependency array change on almost every render pass, `useMemo` will consistently fail its cache check.
 
-```tsx
+```js
 // ❌ BAD: `searchTerm` changes on every keystroke, forcing recalculation EVERY TIME.
 // You pay the memory/dependency overhead PLUS the calculation cost!
 const filteredList = useMemo(() => {
   return hugeList.filter((item) => item.includes(searchTerm));
 }, [hugeList, searchTerm]);
-
 ```
 
 #### C. Primitive Values
 
 Primitive values (`string`, `number`, `boolean`, `null`, `undefined`) are compared by value, not reference. Using `useMemo` solely to preserve a primitive value is completely redundant.
 
-```tsx
+```js
 // ❌ BAD: Numbers are already primitive values compared by value!
 const totalCost = useMemo(() => price * quantity, [price, quantity]);
 
 // ✅ BETTER:
 const totalCost = price * quantity;
-
 ```
 
 ---
@@ -387,12 +373,11 @@ There are only **two main valid reasons** to use `useMemo`:
 
 If an operation performs heavy CPU tasks—such as processing thousands of array items, running complex data transformations, or parsing massive JSON datasets—that visibly lag the main UI thread.
 
-```tsx
+```js
 // ✅ GOOD: Sorting 10,000 items takes noticeable CPU time
 const sortedData = useMemo(() => {
   return bigDataArray.slice().sort((a, b) => b.value - a.value);
 }, [bigDataArray]);
-
 ```
 
 #### 2. Preserving Referential Equality for Child Components (`React.memo`)
@@ -401,16 +386,15 @@ In JavaScript, `{}` or `[]` creates a **new object reference** in memory on ever
 
 `useMemo` preserves object reference identity across renders:
 
-```tsx
+```js
 function ParentDashboard({ userId, theme }) {
   // ✅ GOOD: Preserves object reference so <HeavyChart> doesn't re-render when `userId` changes
   const chartOptions = useMemo(() => {
-    return { color: theme === 'dark' ? '#fff' : '#000', grid: true };
+    return { color: theme === "dark" ? "#fff" : "#000", grid: true };
   }, [theme]);
 
   return <HeavyChart options={chartOptions} />; // HeavyChart is wrapped in React.memo
 }
-
 ```
 
 ---
@@ -460,11 +444,11 @@ Use **`useMemo`** inside a component when you want to avoid re-running an expens
 1. **Expensive Data Processing:** Filtering, sorting, or mapping over large arrays (1,000+ items).
 2. **Preserving Reference Identity:** Keeping an object or array reference stable so it doesn't trigger re-renders when passed down to a `React.memo` child component or passed into a `useEffect` dependency array.
 
-```tsx
-import { useState, useMemo } from 'react';
+```js
+import { useState, useMemo } from "react";
 
 function ProductCatalog({ products, category }) {
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
 
   // ✅ useMemo caches the filtered array result.
   // It ONLY re-runs when `products` or `category` changes, ignoring `search` updates!
@@ -479,7 +463,6 @@ function ProductCatalog({ products, category }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -493,13 +476,13 @@ Use **`React.memo`** to wrap a component when you want React to skip re-renderin
 1. **Expensive Child Components:** Complex UI subtrees, heavy charts, or virtual lists that take noticeable CPU time to render.
 2. **Pure Presentational Components:** Components that render often with identical props because a parent higher up the tree re-renders frequently.
 
-```tsx
-import React from 'react';
+```js
+import React from "react";
 
 // ✅ React.memo wraps the component.
 // If the Parent re-renders, HeavyChart skips re-rendering UNLESS `data` or `title` changes!
 export const HeavyChart = React.memo(function HeavyChart({ data, title }) {
-  console.log('Rendering HeavyChart...');
+  console.log("Rendering HeavyChart...");
   return (
     <div>
       <h3>{title}</h3>
@@ -507,7 +490,6 @@ export const HeavyChart = React.memo(function HeavyChart({ data, title }) {
     </div>
   );
 });
-
 ```
 
 ---
@@ -518,18 +500,17 @@ export const HeavyChart = React.memo(function HeavyChart({ data, title }) {
 
 If a parent component passes an un-memoized object prop into a `React.memo` child, the child will re-render anyway. You use **`useMemo` in the parent** to make **`React.memo` work in the child**:
 
-```tsx
+```js
 function ParentDashboard({ userId, theme }) {
   // 1. Parent uses useMemo to keep the object reference stable
   const chartOptions = useMemo(() => {
-    return { color: theme === 'dark' ? '#fff' : '#000', grid: true };
+    return { color: theme === "dark" ? "#fff" : "#000", grid: true };
   }, [theme]);
 
   // 2. Child is wrapped in React.memo
   // When `userId` updates, <HeavyChart> SKIPS re-render because `options` reference was preserved!
   return <HeavyChart options={chartOptions} />;
 }
-
 ```
 
 ---
@@ -549,14 +530,14 @@ function ParentDashboard({ userId, theme }) {
 
 ```
 
-* **Use `useMemo` when:**
-* Filtering/sorting/computing data takes > 10ms.
-* You need to pass a stable object or array into a `React.memo` child or a `useEffect` dependency array.
+- **Use `useMemo` when:**
+- Filtering/sorting/computing data takes > 10ms.
+- You need to pass a stable object or array into a `React.memo` child or a `useEffect` dependency array.
 
-* **Use `React.memo` when:**
-* A component renders often with the exact same props.
-* The component is computationally heavy or renders a complex DOM structure.
+- **Use `React.memo` when:**
+- A component renders often with the exact same props.
+- The component is computationally heavy or renders a complex DOM structure.
 
-* **Avoid both when:**
-* Operations are fast and simple (e.g., small arrays under 100 items).
-* Props or dependencies change on almost every render pass anyway.
+- **Avoid both when:**
+- Operations are fast and simple (e.g., small arrays under 100 items).
+- Props or dependencies change on almost every render pass anyway.

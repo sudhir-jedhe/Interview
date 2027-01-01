@@ -8,7 +8,7 @@ In React, each render creates its own state and callback environment.
 
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -39,4 +39,3 @@ useEffect(() => {
 ```
 
 The functional state update uses the latest queued state.
-

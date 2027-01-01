@@ -10,19 +10,16 @@ Focus disappears
 
 Bad UX.
 
-***
+---
 
 ## Recommended Solution
 
 After sort:
 
-```jsx
+```js
 useEffect(() => {
   sortButtonRef.current?.focus();
-}, [
-  sortColumn,
-  sortDirection
-]);
+}, [sortColumn, sortDirection]);
 ```
 
 Benefits:
@@ -33,7 +30,7 @@ Benefits:
 
 ✅ Keyboard users don't get lost
 
-***
+---
 
 ## Keyboard Navigation Flow
 
@@ -54,5 +51,4 @@ TAB
 Role Sort Button
 ```
 
-***
-
+---

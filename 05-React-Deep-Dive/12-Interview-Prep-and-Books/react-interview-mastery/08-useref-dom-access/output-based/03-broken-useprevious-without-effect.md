@@ -1,6 +1,6 @@
 # Output-Based: What breaks when `usePrevious` updates the ref during render instead of in an effect?
 
-```jsx
+```js
 function usePrevious(value) {
   const ref = useRef();
   ref.current = value; // set directly during render, no useEffect
@@ -9,7 +9,11 @@ function usePrevious(value) {
 
 function Display({ value }) {
   const previous = usePrevious(value);
-  return <p>current: {value}, previous: {previous}</p>;
+  return (
+    <p>
+      current: {value}, previous: {previous}
+    </p>
+  );
 }
 ```
 
@@ -17,4 +21,4 @@ function Display({ value }) {
 
 **Answer:** `2`, not `1` — the bug is that `previous` always equals `current`.
 
-**Why:** Setting `ref.current = value` directly in the render body updates it *before* the return statement reads `ref.current`, so you're immediately overwriting the old value with the new one in the same render pass. The correct `usePrevious` pattern updates the ref inside a `useEffect` (which runs *after* render/commit), so during the current render, `ref.current` still holds the value from the previous render — only after that render commits does the effect update it for next time.
+**Why:** Setting `ref.current = value` directly in the render body updates it _before_ the return statement reads `ref.current`, so you're immediately overwriting the old value with the new one in the same render pass. The correct `usePrevious` pattern updates the ref inside a `useEffect` (which runs _after_ render/commit), so during the current render, `ref.current` still holds the value from the previous render — only after that render commits does the effect update it for next time.

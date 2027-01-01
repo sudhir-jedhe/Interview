@@ -10,14 +10,14 @@ Here is a curated list of top **Micro Frontend (MFE) interview questions for Rea
 
 A Micro Frontend architecture breaks a large frontend application into smaller, semi-independent micro-apps managed by distinct teams.
 
-* **Monolith:** Single codebase, single build pipeline, single deployment artifact. A change in one feature requires rebuilding and redeploying the entire app.
-* **Micro Frontend:** Multiple independent repositories/builds deployed separately. Each micro-app owns a specific domain (e.g., Auth, Checkout, Search) and mounts dynamically into a container/shell application.
+- **Monolith:** Single codebase, single build pipeline, single deployment artifact. A change in one feature requires rebuilding and redeploying the entire app.
+- **Micro Frontend:** Multiple independent repositories/builds deployed separately. Each micro-app owns a specific domain (e.g., Auth, Checkout, Search) and mounts dynamically into a container/shell application.
 
 #### Q2: What are the main integration strategies for Micro Frontends in React?
 
 > **Answer:**
 
-1. **Build-Time Integration (NPM Packages / Monorepo):** Micro-apps are published as npm packages and installed as dependencies. *(Downside: Requires re-building the host app on every update).*
+1. **Build-Time Integration (NPM Packages / Monorepo):** Micro-apps are published as npm packages and installed as dependencies. _(Downside: Requires re-building the host app on every update)._
 2. **Runtime Integration via IFrames:** Simple and isolated, but introduces poor UX, heavy memory consumption, difficult deep linking, and layout constraints.
 3. **Runtime Integration via Web Components:** Micro-apps are wrapped inside Custom Elements (`<checkout-widget></checkout-widget>`). Framework-agnostic and fully isolated via Shadow DOM.
 4. **Runtime Integration via Module Federation (Standard for React):** Webpack 5 / Vite Module Federation dynamically fetches remote JavaScript bundles (`remoteEntry.js`) at runtime while sharing React instances in memory.
@@ -32,7 +32,7 @@ A Micro Frontend architecture breaks a large frontend application into smaller, 
 
 If the Host app and a Remote MFE both load their own separate copies of `react` and `react-dom`:
 
-1. **Broken React Context & Hooks:** React hooks (`useState`, `useContext`) rely on a single global React dispatcher instance. Multiple instances break hooks and throw runtime errors (e.g., *"Invalid hook call"*).
+1. **Broken React Context & Hooks:** React hooks (`useState`, `useContext`) rely on a single global React dispatcher instance. Multiple instances break hooks and throw runtime errors (e.g., _"Invalid hook call"_).
 2. **Bloated Bundle Size:** Users end up downloading double or triple the size of React.
 
 **Solution:** Declare `react` and `react-dom` as **Singletons** in your Module Federation configuration:
@@ -41,11 +41,10 @@ If the Host app and a Remote MFE both load their own separate copies of `react` 
 // webpack.config.js
 new ModuleFederationPlugin({
   shared: {
-    react: { singleton: true, requiredVersion: '^18.0.0', eager: false },
-    'react-dom': { singleton: true, requiredVersion: '^18.0.0', eager: false },
+    react: { singleton: true, requiredVersion: "^18.0.0", eager: false },
+    "react-dom": { singleton: true, requiredVersion: "^18.0.0", eager: false },
   },
 });
-
 ```
 
 #### Q4: How do you handle routing across different React Micro Frontends?
@@ -63,12 +62,12 @@ Cross-MFE routing requires a clear division of labor:
 
 Remote MFEs are loaded asynchronously over the network, so they can fail due to network drops or server outages. In React, you wrap remote imports with **`React.lazy`**, **`React.Suspense`**, and **`ErrorBoundary`**:
 
-```jsx
-import React, { Suspense, lazy } from 'react';
-import ErrorBoundary from './ErrorBoundary';
+```js
+import React, { Suspense, lazy } from "react";
+import ErrorBoundary from "./ErrorBoundary";
 
 // Asynchronously fetch remote component exposed via Module Federation
-const RemoteCart = lazy(() => import('cartApp/CartWidget'));
+const RemoteCart = lazy(() => import("cartApp/CartWidget"));
 
 export function CartWrapper() {
   return (
@@ -79,7 +78,6 @@ export function CartWrapper() {
     </ErrorBoundary>
   );
 }
-
 ```
 
 ---
@@ -102,10 +100,10 @@ There are 3 primary patterns:
 
 Without isolation, styles from MFE-A can leak into MFE-B. Solutions include:
 
-* **CSS Modules / Tailwind CSS:** Unique hashed class names prevent collision (e.g., `.button_a8f9d`).
-* **Scoped CSS-in-JS (Emotion / Styled Components):** Generates unique class names per component instance.
-* **CSS Scoping/Namespacing:** Prepend custom class namespaces per team/app (e.g., `.cart-mfe .btn`).
-* **Shadow DOM:** Complete DOM & CSS encapsulation (used in Web Components).
+- **CSS Modules / Tailwind CSS:** Unique hashed class names prevent collision (e.g., `.button_a8f9d`).
+- **Scoped CSS-in-JS (Emotion / Styled Components):** Generates unique class names per component instance.
+- **CSS Scoping/Namespacing:** Prepend custom class namespaces per team/app (e.g., `.cart-mfe .btn`).
+- **Shadow DOM:** Complete DOM & CSS encapsulation (used in Web Components).
 
 ---
 

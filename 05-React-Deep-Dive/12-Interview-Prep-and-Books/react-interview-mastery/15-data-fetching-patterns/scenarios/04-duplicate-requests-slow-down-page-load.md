@@ -4,7 +4,7 @@ Multiple independent components on the same page (a header avatar, a profile car
 
 **Approach:** The root problem is that fetching is duplicated per-component with no shared cache. Two viable fixes: lift the fetch to a common ancestor and pass data down via props/context, or introduce a small cache layer (or adopt React Query/SWR) so identical in-flight requests are deduped automatically. For a lightweight fix without a library:
 
-```jsx
+```js
 const userCache = new Map();
 
 function useCurrentUser() {

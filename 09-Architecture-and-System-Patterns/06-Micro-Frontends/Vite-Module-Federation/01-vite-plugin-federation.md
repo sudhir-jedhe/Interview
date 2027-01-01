@@ -20,28 +20,28 @@ The Remote app exposes components for other applications to use and generates an
 #### `remote/vite.config.ts`
 
 ```typescript
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import federation from '@originjs/vite-plugin-federation';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import federation from "@originjs/vite-plugin-federation";
 
 export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: 'remote_app',
-      filename: 'remoteEntry.js',
+      name: "remote_app",
+      filename: "remoteEntry.js",
       // Modules to expose
       exposes: {
-        './Button': './src/components/Button.tsx',
-        './Header': './src/components/Header.tsx',
+        "./Button": "./src/components/Button.tsx",
+        "./Header": "./src/components/Header.tsx",
       },
       // Shared libraries to avoid loading multiple instances
-      shared: ['react', 'react-dom'],
+      shared: ["react", "react-dom"],
     }),
   ],
   build: {
     // Required: set target to ESNext or modern browser to support top-level await
-    target: 'esnext',
+    target: "esnext",
     modulePreload: false,
     minify: false,
     cssCodeSplit: false,
@@ -55,12 +55,11 @@ export default defineConfig({
     cors: true,
   },
 });
-
 ```
 
 #### Expose a Component (`remote/src/components/Button.tsx`)
 
-```tsx
+```js
 import React from 'react';
 
 export interface ButtonProps {
@@ -99,30 +98,29 @@ The Host defines the URL where the Remote's `remoteEntry.js` is hosted and speci
 #### `host/vite.config.ts`
 
 ```typescript
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import federation from '@originjs/vite-plugin-federation';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import federation from "@originjs/vite-plugin-federation";
 
 export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: 'host_app',
+      name: "host_app",
       remotes: {
         // Points to the Remote app's entry file
-        remoteApp: 'http://localhost:5001/assets/remoteEntry.js',
+        remoteApp: "http://localhost:5001/assets/remoteEntry.js",
       },
-      shared: ['react', 'react-dom'],
+      shared: ["react", "react-dom"],
     }),
   ],
   build: {
-    target: 'esnext',
+    target: "esnext",
   },
   server: {
     port: 5000, // Run Host on port 5000
   },
 });
-
 ```
 
 ---
@@ -134,18 +132,17 @@ If using TypeScript, the Host will throw a type error when importing from `remot
 Create `host/src/declarations.d.ts`:
 
 ```typescript
-declare module 'remoteApp/Button' {
-  import { ComponentType } from 'react';
-  
+declare module "remoteApp/Button" {
+  import { ComponentType } from "react";
+
   export interface ButtonProps {
     label: string;
     onClick?: () => void;
   }
-  
+
   export const Button: ComponentType<ButtonProps>;
   export default Button;
 }
-
 ```
 
 ---
@@ -156,24 +153,30 @@ Use React's `lazy` and `Suspense` to dynamically load the federated module:
 
 #### `host/src/App.tsx`
 
-```tsx
-import React, { Suspense, lazy } from 'react';
+```js
+import React, { Suspense, lazy } from "react";
 
 // Dynamic import of the remote component
-const RemoteButton = lazy(() => import('remoteApp/Button'));
+const RemoteButton = lazy(() => import("remoteApp/Button"));
 
 export function App() {
   return (
-    <div style={{ padding: '24px', fontFamily: 'sans-serif' }}>
+    <div style={{ padding: "24px", fontFamily: "sans-serif" }}>
       <h1>Host Application</h1>
       <p>This is rendered in the Host shell.</p>
 
-      <div style={{ marginTop: '16px', padding: '16px', border: '1px dashed #ccc' }}>
+      <div
+        style={{
+          marginTop: "16px",
+          padding: "16px",
+          border: "1px dashed #ccc",
+        }}
+      >
         <h3>Federated Remote Component:</h3>
         <Suspense fallback={<div>Loading Remote Button...</div>}>
           <RemoteButton
             label="Click Me"
-            onClick={() => alert('Clicked remote button inside host!')}
+            onClick={() => alert("Clicked remote button inside host!")}
           />
         </Suspense>
       </div>
@@ -182,7 +185,6 @@ export function App() {
 }
 
 export default App;
-
 ```
 
 ---

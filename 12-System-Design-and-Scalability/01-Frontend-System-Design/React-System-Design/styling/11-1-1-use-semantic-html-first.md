@@ -10,7 +10,7 @@ Screen readers understand semantic elements better than divs.
 
 ### Bad
 
-```jsx
+```js
 <div
   role="button"
   onClick={...}
@@ -32,4 +32,3 @@ Semantic HTML provides:
 Enterprise standards require semantic HTML wherever possible.
 
 ---
-

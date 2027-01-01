@@ -13,11 +13,11 @@ Designing a **Toast Notification System** requires building a global, non-blocki
 
 ### WAI-ARIA Accessibility Requirements
 
-* **`role="status"`** or **`role="alert"`**: Informs screen readers of dynamic updates.
-* Use `role="status"` (`aria-live="polite"`) for general info/success messages.
-* Use `role="alert"` (`aria-live="assertive"`) for urgent errors.
+- **`role="status"`** or **`role="alert"`**: Informs screen readers of dynamic updates.
+- Use `role="status"` (`aria-live="polite"`) for general info/success messages.
+- Use `role="alert"` (`aria-live="assertive"`) for urgent errors.
 
-* **`aria-atomic="true"`**: Ensures screen readers announce the entire toast message content rather than partial updates.
+- **`aria-atomic="true"`**: Ensures screen readers announce the entire toast message content rather than partial updates.
 
 ---
 
@@ -25,10 +25,14 @@ Designing a **Toast Notification System** requires building a global, non-blocki
 
 ```typescript
 // toast.types.ts
-import { ReactNode } from 'react';
+import { ReactNode } from "react";
 
-export type ToastType = 'success' | 'error' | 'info' | 'warning';
-export type ToastPosition = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
+export type ToastType = "success" | "error" | "info" | "warning";
+export type ToastPosition =
+  | "top-right"
+  | "top-left"
+  | "bottom-right"
+  | "bottom-left";
 
 export interface ToastItem {
   id: string;
@@ -41,7 +45,6 @@ export interface ToastOptions {
   type?: ToastType;
   duration?: number;
 }
-
 ```
 
 ---
@@ -52,7 +55,7 @@ To allow triggering toasts from non-React JavaScript code (e.g., API clients), w
 
 ```typescript
 // toastStore.ts
-import { ToastItem, ToastOptions } from './toast.types';
+import { ToastItem, ToastOptions } from "./toast.types";
 
 type Listener = (toasts: ToastItem[]) => void;
 
@@ -65,7 +68,7 @@ class ToastStore {
     this.listeners.add(listener);
     // Initial call
     listener(this.toasts);
-    
+
     return () => {
       this.listeners.delete(listener);
     };
@@ -80,7 +83,7 @@ class ToastStore {
     const newToast: ToastItem = {
       id,
       message,
-      type: options.type || 'info',
+      type: options.type || "info",
       duration: options.duration ?? 4000,
     };
 
@@ -96,24 +99,23 @@ class ToastStore {
 
   // Convenience helper methods
   public success(message: string, duration?: number) {
-    this.addToast(message, { type: 'success', duration });
+    this.addToast(message, { type: "success", duration });
   }
 
   public error(message: string, duration?: number) {
-    this.addToast(message, { type: 'error', duration });
+    this.addToast(message, { type: "error", duration });
   }
 
   public info(message: string, duration?: number) {
-    this.addToast(message, { type: 'info', duration });
+    this.addToast(message, { type: "info", duration });
   }
 
   public warning(message: string, duration?: number) {
-    this.addToast(message, { type: 'warning', duration });
+    this.addToast(message, { type: "warning", duration });
   }
 }
 
 export const toast = new ToastStore();
-
 ```
 
 ---
@@ -122,7 +124,7 @@ export const toast = new ToastStore();
 
 Handles individual timer logic, hover pause state, and cleanup.
 
-```tsx
+```js
 // ToastElement.tsx
 import React, { useEffect, useRef, useState } from 'react';
 import { ToastItem } from './toast.types';
@@ -214,7 +216,7 @@ export const ToastElement: React.FC<ToastElementProps> = ({ item }) => {
 
 Renders active toasts dynamically into `document.body` via a Portal.
 
-```tsx
+```js
 // ToastContainer.tsx
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -279,10 +281,10 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
 
 ### Step A: Mount Container at App Root
 
-```tsx
+```js
 // App.tsx
-import React from 'react';
-import { ToastContainer } from './ToastContainer';
+import React from "react";
+import { ToastContainer } from "./ToastContainer";
 
 export default function App() {
   return (
@@ -293,42 +295,39 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 ### Step B: Trigger Toasts from Components or Axios Interceptors
 
 ```typescript
 // api/client.ts (Non-React File)
-import { toast } from './toastStore';
+import { toast } from "./toastStore";
 
 export async function fetchUserData() {
   try {
-    const res = await fetch('/api/user');
-    if (!res.ok) throw new Error('Failed to load profile');
+    const res = await fetch("/api/user");
+    if (!res.ok) throw new Error("Failed to load profile");
     return await res.json();
   } catch (err: any) {
     // Trigger toast outside of React components
-    toast.error(err.message || 'Network error occurred');
+    toast.error(err.message || "Network error occurred");
   }
 }
-
 ```
 
-```tsx
+```js
 // UserProfile.tsx (React Component)
-import React from 'react';
-import { toast } from './toastStore';
+import React from "react";
+import { toast } from "./toastStore";
 
 export function UserProfile() {
   const handleSave = () => {
     // Save logic...
-    toast.success('Profile settings updated successfully!');
+    toast.success("Profile settings updated successfully!");
   };
 
   return <button onClick={handleSave}>Save Profile</button>;
 }
-
 ```
 
 ---
@@ -358,7 +357,7 @@ Below is the production-ready implementation of the **Unmounted-State Deferral P
 ## 1. High-Level Lifecycle Flow
 
 ```text
-[Trigger Dismiss] ──> Set internal state `isExiting = true` 
+[Trigger Dismiss] ──> Set internal state `isExiting = true`
                              │
                              ▼
                     Apply `.toast-exit` CSS class
@@ -384,10 +383,11 @@ Define CSS transitions using standard hardware-accelerated properties (`transfor
 .toast-item {
   transform: translate3d(0, 0, 0);
   opacity: 1;
-  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 300ms cubic-bezier(0.16, 1, 0.3, 1),
-              max-height 300ms ease-in-out,
-              margin 300ms ease-in-out;
+  transition:
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    max-height 300ms ease-in-out,
+    margin 300ms ease-in-out;
   max-height: 100px; /* Upper bound for collapsing space smoothly */
   will-change: transform, opacity, max-height;
 }
@@ -414,7 +414,6 @@ Define CSS transitions using standard hardware-accelerated properties (`transfor
   padding-bottom: 0 !important;
   overflow: hidden;
 }
-
 ```
 
 ---
@@ -425,11 +424,11 @@ This hook tracks two internal states: **entering** (for the initial trigger) and
 
 ```typescript
 // useToastAnimation.ts
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef } from "react";
 
 export function useToastAnimation(
   onAnimationEnd: () => void,
-  animationDuration = 300
+  animationDuration = 300,
 ) {
   const [isEntering, setIsEntering] = useState(true);
   const [isExiting, setIsExiting] = useState(false);
@@ -468,7 +467,6 @@ export function useToastAnimation(
     triggerExit,
   };
 }
-
 ```
 
 ---
@@ -477,7 +475,7 @@ export function useToastAnimation(
 
 Integrate `useToastAnimation` with the hover-pause and auto-dismiss logic.
 
-```tsx
+```js
 // ToastElement.tsx
 import React, { useEffect, useRef, useState } from 'react';
 import { ToastItem } from './toast.types';
@@ -576,9 +574,9 @@ export const ToastElement: React.FC<ToastElementProps> = ({ item }) => {
 
 If you prefer pure JavaScript without maintaining class lists or external CSS files, use the native **Web Animations API** inside a `useRef` hook:
 
-```tsx
+```js
 // WAAPI implementation variant inside ToastElement
-const toastRef = useRef<HTMLDivElement>(null);
+const toastRef = useRef < HTMLDivElement > null;
 
 const triggerNativeExit = () => {
   const element = toastRef.current;
@@ -587,14 +585,14 @@ const triggerNativeExit = () => {
   // Keyframe animation executed directly by browser compositor thread
   const animation = element.animate(
     [
-      { opacity: 1, transform: 'translate3d(0, 0, 0)', maxHeight: '100px' },
-      { opacity: 0, transform: 'translate3d(100%, 0, 0)', maxHeight: '0px' },
+      { opacity: 1, transform: "translate3d(0, 0, 0)", maxHeight: "100px" },
+      { opacity: 0, transform: "translate3d(100%, 0, 0)", maxHeight: "0px" },
     ],
     {
       duration: 300,
-      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-      fill: 'forwards',
-    }
+      easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+      fill: "forwards",
+    },
   );
 
   // Listen for native animation completion event
@@ -602,7 +600,6 @@ const triggerNativeExit = () => {
     toast.removeToast(item.id);
   };
 };
-
 ```
 
 ---

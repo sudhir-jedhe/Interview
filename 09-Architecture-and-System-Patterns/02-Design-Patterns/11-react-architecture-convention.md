@@ -55,7 +55,7 @@ Custom hooks should always start with `use`.
 
 **Event handler naming**
 
-```jsx
+```js
 function UserForm() {
   const handleSubmit = () => {
     console.log("Form submitted");
@@ -424,12 +424,10 @@ This creates tight coupling and can cause initialization issues, difficult testi
 
 ```typescript
 // accounts/AccountDetails.tsx
-import { getTransactionDetails }
-from "../transactions/transactionService";
+import { getTransactionDetails } from "../transactions/transactionService";
 
 // transactions/TransactionList.tsx
-import { getAccountDetails }
-from "../accounts/accountService";
+import { getAccountDetails } from "../accounts/accountService";
 ```
 
 If these dependencies form a cycle through other modules, I would refactor the architecture.
@@ -626,7 +624,7 @@ interface AccountState {
 
 const initialState: AccountState = {
   accounts: [],
-  loading: false
+  loading: false,
 };
 
 const accountSlice = createSlice({
@@ -639,14 +637,11 @@ const accountSlice = createSlice({
 
     setLoading(state, action: PayloadAction<boolean>) {
       state.loading = action.payload;
-    }
-  }
+    },
+  },
 });
 
-export const {
-  setAccounts,
-  setLoading
-} = accountSlice.actions;
+export const { setAccounts, setLoading } = accountSlice.actions;
 
 export default accountSlice.reducer;
 ```
@@ -661,8 +656,8 @@ import authReducer from "@/features/authentication/store/authSlice";
 export const store = configureStore({
   reducer: {
     accounts: accountReducer,
-    auth: authReducer
-  }
+    auth: authReducer,
+  },
 });
 ```
 
@@ -765,21 +760,27 @@ A complete rewrite can introduce unnecessary risk, especially in an application 
 1. **Step 1: Analyze existing structure**
 
    Identify components, API services, hooks, Redux slices and dependencies.
+
 2. **Step 2: Identify business features**
 
    Group code into authentication, accounts, payments and transactions.
+
 3. **Step 3: Create feature folders**
 
    Introduce the new architecture without breaking existing imports.
+
 4. **Step 4: Migrate one feature**
 
    Move one module, including components, services, hooks and tests.
+
 5. **Step 5: Update imports and dependencies**
 
    Establish clear public exports and remove unnecessary cross-feature dependencies.
+
 6. **Step 6: Test and validate**
 
    Run unit, integration and regression tests.
+
 7. **Step 7: Repeat migration**
 
    Migrate remaining features gradually and remove obsolete folders.
@@ -848,9 +849,9 @@ export default [
       "no-console": "warn",
       "no-unused-vars": "error",
       "react-hooks/rules-of-hooks": "error",
-      "react-hooks/exhaustive-deps": "warn"
-    }
-  }
+      "react-hooks/exhaustive-deps": "warn",
+    },
+  },
 ];
 ```
 

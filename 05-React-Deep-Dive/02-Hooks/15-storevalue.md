@@ -8,20 +8,19 @@ Here is a breakdown of the primary ways to store values in React:
 
 Used for values that are local to a specific component and **must trigger a re-render** when updated (e.g., input fields, toggles, counters).
 
-```tsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function Counter() {
   const [count, setCount] = useState(0);
 
   return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
 }
-
 ```
 
-* **Re-renders UI?** Yes.
-* **Persists across re-renders?** Yes.
-* **Resets on unmount?** Yes.
+- **Re-renders UI?** Yes.
+- **Persists across re-renders?** Yes.
+- **Resets on unmount?** Yes.
 
 ---
 
@@ -29,26 +28,25 @@ function Counter() {
 
 Used for storing values that need to persist across re-renders **without triggering a re-render** when changed. Common for DOM element references, timer IDs, or tracking previous values.
 
-```tsx
-import { useRef } from 'react';
+```js
+import { useRef } from "react";
 
 function Timer() {
-  const timerId = useRef<NodeJS.Timeout | null>(null);
+  const timerId = (useRef < NodeJS.Timeout) | (null > null);
 
   const startTimer = () => {
     timerId.current = setInterval(() => {
-      console.log('Tick');
+      console.log("Tick");
     }, 1000);
   };
 
   return <button onClick={startTimer}>Start Timer</button>;
 }
-
 ```
 
-* **Re-renders UI?** No.
-* **Persists across re-renders?** Yes.
-* **Resets on unmount?** Yes.
+- **Re-renders UI?** No.
+- **Persists across re-renders?** Yes.
+- **Resets on unmount?** Yes.
 
 ---
 
@@ -56,7 +54,7 @@ function Timer() {
 
 An alternative to `useState` for managing complex state logic involving multiple sub-values or next-state calculations dependent on previous states (e.g., forms, multi-step wizards).
 
-```tsx
+```js
 import { useReducer } from 'react';
 
 function reducer(state: { count: number }, action: { type: 'inc' | 'dec' }) {
@@ -74,9 +72,9 @@ function Counter() {
 
 ```
 
-* **Re-renders UI?** Yes.
-* **Persists across re-renders?** Yes.
-* **Resets on unmount?** Yes.
+- **Re-renders UI?** Yes.
+- **Persists across re-renders?** Yes.
+- **Resets on unmount?** Yes.
 
 ---
 
@@ -84,10 +82,10 @@ function Counter() {
 
 Used for passing values down the component tree **without prop drilling** (e.g., current theme, logged-in user details, active locale).
 
-```tsx
-import { createContext, useContext, useState } from 'react';
+```js
+import { createContext, useContext, useState } from "react";
 
-const ThemeContext = createContext('light');
+const ThemeContext = createContext("light");
 
 function App() {
   return (
@@ -101,11 +99,10 @@ function Toolbar() {
   const theme = useContext(ThemeContext);
   return <div>Current Theme: {theme}</div>;
 }
-
 ```
 
-* **Re-renders UI?** Yes (re-renders all consuming components when value changes).
-* **Scope:** Shared across a wrapped component subtree.
+- **Re-renders UI?** Yes (re-renders all consuming components when value changes).
+- **Scope:** Shared across a wrapped component subtree.
 
 ---
 
@@ -113,9 +110,9 @@ function Toolbar() {
 
 Used for managing complex global state accessed across completely unrelated components or pages (e.g., shopping cart, active modal popups, user permissions).
 
-```tsx
+```js
 // Example using Zustand
-import { create } from 'zustand';
+import { create } from "zustand";
 
 const useCartStore = create((set) => ({
   cartCount: 0,
@@ -126,11 +123,10 @@ function AddButton() {
   const addToCart = useCartStore((state) => state.addToCart);
   return <button onClick={addToCart}>Add to Cart</button>;
 }
-
 ```
 
-* **Re-renders UI?** Yes (only components subscribing to the changed state slice).
-* **Persists across routes?** Yes (entire SPA session).
+- **Re-renders UI?** Yes (only components subscribing to the changed state slice).
+- **Persists across routes?** Yes (entire SPA session).
 
 ---
 
@@ -138,7 +134,7 @@ function AddButton() {
 
 Used for managing remote API data, caching, loading/error states, and background refetching. Avoid storing raw API responses in `useState` or Redux.
 
-```tsx
+```js
 import { useQuery } from '@tanstack/react-query';
 
 function UserProfile({ userId }: { userId: string }) {
@@ -153,8 +149,8 @@ function UserProfile({ userId }: { userId: string }) {
 
 ```
 
-* **Re-renders UI?** Yes.
-* **Persists?** Cached in memory according to `staleTime`/`gcTime`.
+- **Re-renders UI?** Yes.
+- **Persists?** Cached in memory according to `staleTime`/`gcTime`.
 
 ---
 
@@ -162,7 +158,7 @@ function UserProfile({ userId }: { userId: string }) {
 
 Used to store data that must survive page refreshes or browser restarts (e.g., auth tokens, theme preferences, draft inputs).
 
-```tsx
+```js
 // Reading initial value from localStorage safely
 const [theme, setTheme] = useState(() => {
   return localStorage.getItem('app_theme') || 'light';
@@ -176,8 +172,8 @@ const toggleTheme = (newTheme: string) => {
 
 ```
 
-* **Re-renders UI?** Reading/writing to browser storage alone does **not** trigger re-renders; sync it with React state or custom hooks.
-* **Persists across refreshes?** Yes (`localStorage` survives browser restarts; `sessionStorage` survives tab refreshes).
+- **Re-renders UI?** Reading/writing to browser storage alone does **not** trigger re-renders; sync it with React state or custom hooks.
+- **Persists across refreshes?** Yes (`localStorage` survives browser restarts; `sessionStorage` survives tab refreshes).
 
 ---
 
@@ -185,12 +181,12 @@ const toggleTheme = (newTheme: string) => {
 
 Used for state that should be bookmarkable or shareable via links (e.g., search queries, active tab, table filters, pagination numbers).
 
-```tsx
-import { useSearchParams } from 'react-router-dom';
+```js
+import { useSearchParams } from "react-router-dom";
 
 function FilterableList() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const query = searchParams.get('q') || '';
+  const query = searchParams.get("q") || "";
 
   return (
     <input
@@ -199,11 +195,10 @@ function FilterableList() {
     />
   );
 }
-
 ```
 
-* **Re-renders UI?** Yes (triggers route updates).
-* **Persists?** Yes, embedded in the URL.
+- **Re-renders UI?** Yes (triggers route updates).
+- **Persists?** Yes, embedded in the URL.
 
 ---
 

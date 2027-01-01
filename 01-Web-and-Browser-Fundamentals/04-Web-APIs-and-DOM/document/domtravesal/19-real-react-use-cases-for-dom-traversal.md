@@ -2,44 +2,40 @@
 
 ### Focus Management
 
-```jsx
+```js
 inputRef.current.focus();
 ```
 
-***
+---
 
 ### Scroll to Element
 
-```jsx
+```js
 sectionRef.current.scrollIntoView();
 ```
 
-***
+---
 
 ### Measuring Elements
 
-```jsx
-const width =
-  divRef.current.offsetWidth;
+```js
+const width = divRef.current.offsetWidth;
 ```
 
-***
+---
 
 ### Drag & Drop
 
-```jsx
+```js
 itemRef.current.parentElement;
 ```
 
-***
+---
 
 ### Event Delegation in Lists
 
-```jsx
-event.target.closest(
-  ".list-item"
-);
+```js
+event.target.closest(".list-item");
 ```
 
-***
-
+---

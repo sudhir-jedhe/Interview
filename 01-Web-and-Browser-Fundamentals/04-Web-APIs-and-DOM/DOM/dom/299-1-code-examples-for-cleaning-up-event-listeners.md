@@ -54,7 +54,7 @@ button.remove();
 
 ### ❌ Wrong
 
-```jsx
+```js
 useEffect(() => {
   window.addEventListener("resize", onResize);
 }, []);
@@ -66,7 +66,7 @@ The listener remains after component unmount.
 
 ### ✅ Correct
 
-```jsx
+```js
 useEffect(() => {
   function onResize() {
     console.log(window.innerWidth);
@@ -100,4 +100,3 @@ controller.abort();
 ```
 
 ---
-

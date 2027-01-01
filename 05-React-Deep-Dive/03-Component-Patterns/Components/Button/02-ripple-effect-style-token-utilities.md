@@ -15,7 +15,7 @@ It includes:
 
 ```typescript
 // utils/buttonUtils.ts
-import React from 'react';
+import React from "react";
 
 export interface RippleInstance {
   id: number;
@@ -26,7 +26,7 @@ export interface RippleInstance {
 
 export const createRippleEffect = (
   e: React.MouseEvent<HTMLElement>,
-  addRipple: (ripple: RippleInstance) => void
+  addRipple: (ripple: RippleInstance) => void,
 ) => {
   const element = e.currentTarget;
   const rect = element.getBoundingClientRect();
@@ -44,30 +44,65 @@ export const createRippleEffect = (
   addRipple(newRipple);
 };
 
-export type ButtonVariant = 'contained' | 'outlined' | 'text';
-export type ButtonColor = 'primary' | 'secondary' | 'success' | 'error' | 'warning' | 'inherit';
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonVariant = "contained" | "outlined" | "text";
+export type ButtonColor =
+  | "primary"
+  | "secondary"
+  | "success"
+  | "error"
+  | "warning"
+  | "inherit";
+export type ButtonSize = "sm" | "md" | "lg";
 
 // Theme Color Palettes
 export const COLOR_PALETTES: Record<
   ButtonColor,
   { main: string; hover: string; light: string; contrastText: string }
 > = {
-  primary: { main: '#2563eb', hover: '#1d4ed8', light: '#eff6ff', contrastText: '#ffffff' },
-  secondary: { main: '#475569', hover: '#334155', light: '#f8fafc', contrastText: '#ffffff' },
-  success: { main: '#16a34a', hover: '#15803d', light: '#f0fdf4', contrastText: '#ffffff' },
-  error: { main: '#dc2626', hover: '#b91c1c', light: '#fef2f2', contrastText: '#ffffff' },
-  warning: { main: '#d97706', hover: '#b45309', light: '#fffbeb', contrastText: '#ffffff' },
-  inherit: { main: '#0f172a', hover: '#1e293b', light: '#f1f5f9', contrastText: '#ffffff' },
+  primary: {
+    main: "#2563eb",
+    hover: "#1d4ed8",
+    light: "#eff6ff",
+    contrastText: "#ffffff",
+  },
+  secondary: {
+    main: "#475569",
+    hover: "#334155",
+    light: "#f8fafc",
+    contrastText: "#ffffff",
+  },
+  success: {
+    main: "#16a34a",
+    hover: "#15803d",
+    light: "#f0fdf4",
+    contrastText: "#ffffff",
+  },
+  error: {
+    main: "#dc2626",
+    hover: "#b91c1c",
+    light: "#fef2f2",
+    contrastText: "#ffffff",
+  },
+  warning: {
+    main: "#d97706",
+    hover: "#b45309",
+    light: "#fffbeb",
+    contrastText: "#ffffff",
+  },
+  inherit: {
+    main: "#0f172a",
+    hover: "#1e293b",
+    light: "#f1f5f9",
+    contrastText: "#ffffff",
+  },
 };
-
 ```
 
 ---
 
 ### 2. Polymorphic Core Button Component
 
-```tsx
+```js
 // components/Button.tsx
 import React, { useState, forwardRef } from 'react';
 import {
@@ -282,7 +317,7 @@ Button.displayName = 'Button';
 
 ### 3. Dedicated `IconButton` Component
 
-```tsx
+```js
 // components/IconButton.tsx
 import React, { useState, forwardRef } from 'react';
 import {
@@ -422,7 +457,7 @@ IconButton.displayName = 'IconButton';
 
 ### 4. `Badge` Overlay Component
 
-```tsx
+```js
 // components/Badge.tsx
 import React from 'react';
 import { ButtonColor, COLOR_PALETTES } from '../utils/buttonUtils';
@@ -493,7 +528,7 @@ export const Badge: React.FC<BadgeProps> = ({
 
 ### 5. `FileUploadButton` Trigger Component
 
-```tsx
+```js
 // components/FileUploadButton.tsx
 import React, { useRef } from 'react';
 import { Button, BaseButtonProps } from './Button';
@@ -547,7 +582,7 @@ export const FileUploadButton: React.FC<FileUploadButtonProps> = ({
 
 ### 6. Complex Split Button & Live Action Buttons
 
-```tsx
+```js
 // components/ComplexButtons.tsx
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from './Button';
@@ -666,7 +701,7 @@ export const SplitButton: React.FC<SplitButtonProps> = ({
 
 ### 7. Interactive Demo Showcase (All Variants, States & Scenarios)
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { Button } from './components/Button';

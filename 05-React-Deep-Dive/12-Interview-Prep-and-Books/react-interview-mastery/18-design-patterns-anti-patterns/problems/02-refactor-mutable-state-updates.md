@@ -6,7 +6,7 @@ The shopping cart component below mutates `state.items` directly in multiple pla
 
 ## Starting point (the anti-pattern)
 
-```jsx
+```js
 function ShoppingCart() {
   const [cart, setCart] = useState({ items: [], total: 0 });
 
@@ -34,13 +34,24 @@ function ShoppingCart() {
         {cart.items.map((item) => (
           <li key={item.id}>
             {item.name} × {item.quantity}
-            <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
+            <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>
+              +
+            </button>
             <button onClick={() => removeItem(item.id)}>Remove</button>
           </li>
         ))}
       </ul>
       <p>Total: ${cart.total.toFixed(2)}</p>
-      <button onClick={() => addItem({ id: Date.now(), name: "New Item", price: 9.99, quantity: 1 })}>
+      <button
+        onClick={() =>
+          addItem({
+            id: Date.now(),
+            name: "New Item",
+            price: 9.99,
+            quantity: 1,
+          })
+        }
+      >
         Add item
       </button>
     </div>
@@ -50,7 +61,7 @@ function ShoppingCart() {
 
 ## Refactored solution
 
-```jsx
+```js
 function ShoppingCart() {
   const [cart, setCart] = useState({ items: [], total: 0 });
 
@@ -74,9 +85,12 @@ function ShoppingCart() {
   function updateQuantity(id, quantity) {
     setCart((prev) => {
       const items = prev.items.map((item) =>
-        item.id === id ? { ...item, quantity } : item
+        item.id === id ? { ...item, quantity } : item,
       );
-      const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const total = items.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0,
+      );
       return { items, total };
     });
   }
@@ -87,13 +101,24 @@ function ShoppingCart() {
         {cart.items.map((item) => (
           <li key={item.id}>
             {item.name} × {item.quantity}
-            <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
+            <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>
+              +
+            </button>
             <button onClick={() => removeItem(item.id)}>Remove</button>
           </li>
         ))}
       </ul>
       <p>Total: ${cart.total.toFixed(2)}</p>
-      <button onClick={() => addItem({ id: Date.now(), name: "New Item", price: 9.99, quantity: 1 })}>
+      <button
+        onClick={() =>
+          addItem({
+            id: Date.now(),
+            name: "New Item",
+            price: 9.99,
+            quantity: 1,
+          })
+        }
+      >
         Add item
       </button>
     </div>
@@ -110,6 +135,6 @@ function ShoppingCart() {
 
 ## Things to watch out for
 
-- `[...prev.items, item]` copies the array by reference for its *elements* — this is fine as long as you don't then mutate an existing item object in place elsewhere; `updateQuantity` above avoids that by spreading the changed item too (`{ ...item, quantity }`).
-- For deeply nested state, spreading only fixes the level you explicitly spread — spreading `cart` but then doing `cart.items.push(...)` on the copy would still mutate the *same* inner array, since a shallow spread doesn't deep-clone. Every level that changes needs its own new reference.
+- `[...prev.items, item]` copies the array by reference for its _elements_ — this is fine as long as you don't then mutate an existing item object in place elsewhere; `updateQuantity` above avoids that by spreading the changed item too (`{ ...item, quantity }`).
+- For deeply nested state, spreading only fixes the level you explicitly spread — spreading `cart` but then doing `cart.items.push(...)` on the copy would still mutate the _same_ inner array, since a shallow spread doesn't deep-clone. Every level that changes needs its own new reference.
 - If this pattern shows up a lot, a reducer (`useReducer`) or an immutability-helper library (Immer) can make the "return a new object from every branch" discipline easier to enforce than hand-writing spreads everywhere.

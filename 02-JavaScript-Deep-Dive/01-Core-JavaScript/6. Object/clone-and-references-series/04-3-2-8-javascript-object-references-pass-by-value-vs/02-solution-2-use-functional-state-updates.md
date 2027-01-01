@@ -50,7 +50,7 @@ const fn = useCallback(() => doSomething(), [dependency]);
 
 Suppose a banking application displays customer information and transaction details.
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const CustomerDetails = React.memo(function CustomerDetails({ customer }) {
@@ -64,16 +64,14 @@ function BankingDashboard() {
 
   const customer = {
     id: 101,
-    name: "Sudhir"
+    name: "Sudhir",
   };
 
   return (
     <div>
       <h1>Balance: {balance}</h1>
 
-      <button onClick={() => setBalance(balance + 1000)}>
-        Add money
-      </button>
+      <button onClick={() => setBalance(balance + 1000)}>Add money</button>
 
       <CustomerDetails customer={customer} />
     </div>
@@ -87,7 +85,7 @@ Because `customer` is recreated on every parent render.
 
 ### **Optimized implementation**
 
-```jsx
+```js
 import React, { useMemo, useState } from "react";
 
 const CustomerDetails = React.memo(function CustomerDetails({ customer }) {
@@ -99,18 +97,19 @@ const CustomerDetails = React.memo(function CustomerDetails({ customer }) {
 function BankingDashboard() {
   const [balance, setBalance] = useState(50000);
 
-  const customer = useMemo(() => ({
-    id: 101,
-    name: "Sudhir"
-  }), []);
+  const customer = useMemo(
+    () => ({
+      id: 101,
+      name: "Sudhir",
+    }),
+    [],
+  );
 
   return (
     <div>
       <h1>Balance: {balance}</h1>
 
-      <button onClick={() => setBalance(balance + 1000)}>
-        Add money
-      </button>
+      <button onClick={() => setBalance(balance + 1000)}>Add money</button>
 
       <CustomerDetails customer={customer} />
     </div>
@@ -241,4 +240,3 @@ Assign prev to a new variable
 **Correct**
 
 Copying the changed path provides immutable updates and structural sharing.
-

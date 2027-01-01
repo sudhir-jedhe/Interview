@@ -8,7 +8,7 @@ If you have written state logic that **directly mutates variables outside of sta
 
 #### ❌ The Bug (Direct Mutation or Impure Increments)
 
-```jsx
+```js
 let globalCount = 0; // External variable
 
 function Counter() {
@@ -21,14 +21,13 @@ function Counter() {
 
   return <button onClick={handleClick}>Count: {count}</button>;
 }
-
 ```
 
 #### ✅ The Fix
 
 Always use functional state updates based strictly on the previous React state value:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -38,7 +37,6 @@ function Counter() {
 
   return <button onClick={handleClick}>Count: {count}</button>;
 }
-
 ```
 
 ---
@@ -49,17 +47,16 @@ A very common beginner mistake is placing parentheses `()` after the function na
 
 #### ❌ The Bug
 
-```jsx
+```js
 // ❌ Instantly runs on render, NOT on click!
 <button onClick={handleClick()}>Increment</button>
-
 ```
 
 #### ✅ The Fix
 
 Pass the function reference without parentheses, or wrap it in an anonymous callback:
 
-```jsx
+```js
 // ✅ Correct: Passes the function reference
 <button onClick={handleClick}>Increment</button>
 
@@ -72,61 +69,59 @@ Pass the function reference without parentheses, or wrap it in an anonymous call
 
 ### 3. Event Bubbling (Duplicate Listeners on Parent & Child)
 
-If your button is nested inside another element (like a `<div>`, `<form>`, or `<card>`) that *also* has a click listener, clicking the button triggers **both** click handlers due to DOM event bubbling.
+If your button is nested inside another element (like a `<div>`, `<form>`, or `<card>`) that _also_ has a click listener, clicking the button triggers **both** click handlers due to DOM event bubbling.
 
 #### ❌ The Bug
 
-```jsx
-<div onClick={handleIncrement}> {/* Listener 1 */}
+```js
+<div onClick={handleIncrement}>
+  {" "}
+  {/* Listener 1 */}
   <button onClick={handleIncrement}>Increment</button> {/* Listener 2 */}
 </div>
-
 ```
 
-*Clicking the button fires `handleIncrement` twice (once for button, once for parent div).*
+_Clicking the button fires `handleIncrement` twice (once for button, once for parent div)._
 
 #### ✅ The Fix
 
 Stop propagation in the child button's handler:
 
-```jsx
+```js
 const handleButtonClick = (e) => {
   e.stopPropagation(); // Prevents event from bubbling up to parent
   setCount((prev) => prev + 1);
 };
-
 ```
 
 ---
 
 ### 4. Duplicate Event Listeners Attached in `useEffect`
 
-If you are attaching a global native DOM event listener inside `useEffect` (e.g., `window.addEventListener('click', ...)`), and you forget to provide a **cleanup function**, every single render will attach *another* event listener to the window.
+If you are attaching a global native DOM event listener inside `useEffect` (e.g., `window.addEventListener('click', ...)`), and you forget to provide a **cleanup function**, every single render will attach _another_ event listener to the window.
 
 #### ❌ The Bug
 
-```jsx
+```js
 useEffect(() => {
-  window.addEventListener('click', handleIncrement);
+  window.addEventListener("click", handleIncrement);
   // Missing cleanup! Every re-render adds another listener!
 });
-
 ```
 
 #### ✅ The Fix
 
 Add a cleanup function and appropriate dependency array:
 
-```jsx
+```js
 useEffect(() => {
-  window.addEventListener('click', handleIncrement);
+  window.addEventListener("click", handleIncrement);
 
   // Cleanup function removes listener when component unmounts or updates
   return () => {
-    window.removeEventListener('click', handleIncrement);
+    window.removeEventListener("click", handleIncrement);
   };
 }, []);
-
 ```
 
 ---
@@ -150,7 +145,7 @@ However, how automatic batching behaves when you update state multiple times in 
 
 If you call `setCount(c + 1)` multiple times synchronously inside an event handler:
 
-```jsx
+```js
 const [count, setCount] = useState(0);
 
 const handleClick = () => {
@@ -158,7 +153,6 @@ const handleClick = () => {
   setCount(count + 1); // setCount(0 + 1) -> 1
   setCount(count + 1); // setCount(0 + 1) -> 1
 };
-
 ```
 
 #### What Happens
@@ -174,7 +168,7 @@ const handleClick = () => {
 
 If you pass an updater function (`c => c + 1`):
 
-```jsx
+```js
 const [count, setCount] = useState(0);
 
 const handleClick = () => {
@@ -182,7 +176,6 @@ const handleClick = () => {
   setCount((c) => c + 1); // Queue: [c => c + 1]
   setCount((c) => c + 1); // Queue: [c => c + 1]
 };
-
 ```
 
 #### What Happens
@@ -191,9 +184,9 @@ const handleClick = () => {
 2. React **still batches** all three calls so that **only 1 re-render occurs**.
 3. During that single re-render, React processes the queue sequentially:
 
-* First function receives `0` $\rightarrow$ returns `1`
-* Second function receives `1` $\rightarrow$ returns `2`
-* Third function receives `2` $\rightarrow$ returns `3`
+- First function receives `0` $\rightarrow$ returns `1`
+- Second function receives `1` $\rightarrow$ returns `2`
+- Third function receives `2` $\rightarrow$ returns `3`
 
 1. **Final Result:** `count` becomes **`3`** (after a single re-render).
 
@@ -205,14 +198,13 @@ Before React 18, batching only worked inside native React event handlers (like b
 
 In React 18, **all state updates are automatically batched everywhere**:
 
-```jsx
+```js
 // React 18 automatically batches ALL of these into 1 single re-render:
 setTimeout(() => {
   setCount((c) => c + 1);
   setFlag((f) => !f);
   // React 18 batches both updates -> Only 1 re-render occurs!
 }, 1000);
-
 ```
 
 ---
@@ -221,21 +213,20 @@ setTimeout(() => {
 
 In rare edge cases where you need a state update to immediately flush to the DOM and force a re-render before running subsequent code, React 18 provides `flushSync`:
 
-```jsx
-import { flushSync } from 'react-dom';
+```js
+import { flushSync } from "react-dom";
 
 const handleClick = () => {
   // Forces React to flush this state change and re-render the DOM immediately
   flushSync(() => {
     setCount((c) => c + 1);
   });
-  
+
   // Runs after the DOM has been updated for the first count change
   flushSync(() => {
     setFlag((f) => !f);
   });
 };
-
 ```
 
 ---
@@ -248,7 +239,7 @@ const handleClick = () => {
 | `setCount(c => c + 1)` $\times 3$       | **Yes**                   | **`3`** (Queued functional updates) |
 | Async / `setTimeout` updates (React 18) | **Yes**                   | Batched automatically               |
 
-*******************************
+---
 
 Your explanation is well structured and covers the main reasons a React counter can increment unexpectedly. However, there are a few **important technical corrections** to make it accurate for a Senior React Developer interview.
 
@@ -262,9 +253,9 @@ React 18+ StrictMode does **not** intentionally invoke event handlers twice.
 
 In development, StrictMode may:
 
-* Render components an extra time.
-* Re-run Effects to detect missing cleanup.
-* Invoke state updater functions more than once to detect impure logic.
+- Render components an extra time.
+- Re-run Effects to detect missing cleanup.
+- Invoke state updater functions more than once to detect impure logic.
 
 But a normal button click handler executes once per click.
 
@@ -274,10 +265,10 @@ Your example with `globalCount++` is therefore not a valid example of StrictMode
 
 If a count increments twice in development, investigate:
 
-* Whether an Effect is registering duplicate listeners.
-* Whether the click handler is attached more than once.
-* Whether parent and child handlers both execute.
-* Whether the state updater contains side effects.
+- Whether an Effect is registering duplicate listeners.
+- Whether the click handler is attached more than once.
+- Whether parent and child handlers both execute.
+- Whether the state updater contains side effects.
 
 Use functional updates for reliable state calculations, but they do not fix duplicate event handlers.
 
@@ -285,11 +276,9 @@ Use functional updates for reliable state calculations, but they do not fix dupl
 
 Your example is correct:
 
-```jsx
+```js
 <div onClick={handleIncrement}>
-  <button onClick={handleIncrement}>
-    Increment
-  </button>
+  <button onClick={handleIncrement}>Increment</button>
 </div>
 ```
 
@@ -354,9 +343,7 @@ React 18 automatic batching applies when using the modern root API:
 ```javascript
 import { createRoot } from "react-dom/client";
 
-createRoot(document.getElementById("root")).render(
-  <App />
-);
+createRoot(document.getElementById("root")).render(<App />);
 ```
 
 It batches updates from React events, promises, timers and native event handlers.
@@ -392,7 +379,7 @@ It can hurt performance and should not be used to solve ordinary state-update pr
 
 Consider this code:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -409,9 +396,7 @@ function Counter() {
   }, []);
 
   return (
-    <button onClick={() => setCount((prev) => prev + 1)}>
-      Count: {count}
-    </button>
+    <button onClick={() => setCount((prev) => prev + 1)}>Count: {count}</button>
   );
 }
 ```
@@ -457,7 +442,7 @@ This is a good **Senior React Developer debugging checklist**. Here is a practic
 
 ## **Correct implementation**
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -467,11 +452,7 @@ function Counter() {
     setCount((prevCount) => prevCount + 1);
   };
 
-  return (
-    <button onClick={handleClick}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={handleClick}>Count: {count}</button>;
 }
 
 export default Counter;
@@ -479,10 +460,10 @@ export default Counter;
 
 ## **Important interview distinction**
 
-* **Re-render:** React executes a component again.
-* **State update:** A request to update React state.
-* **DOM update:** React commits the necessary changes to the browser.
-* **Automatic batching:** React groups eligible state updates to reduce rendering work.
+- **Re-render:** React executes a component again.
+- **State update:** A request to update React state.
+- **DOM update:** React commits the necessary changes to the browser.
+- **Automatic batching:** React groups eligible state updates to reduce rendering work.
 
 These are different operations. One re-render does not mean one state update, and multiple state updates do not necessarily mean multiple re-renders.
 

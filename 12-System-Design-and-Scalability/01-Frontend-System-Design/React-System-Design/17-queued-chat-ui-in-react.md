@@ -151,7 +151,7 @@ src/
 
 # 1. useChatEngine Hook
 
-```jsx
+```js
 import { useState, useRef, useCallback } from "react";
 
 export function useChatEngine() {
@@ -291,7 +291,7 @@ export async function streamResponse(message, onChunk) {
 
 # 3. ChatInput.jsx
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function ChatInput({ onSend }) {
@@ -328,7 +328,7 @@ export default function ChatInput({ onSend }) {
 
 # 4. MessageList.jsx
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 export default function MessageList({ messages }) {
@@ -362,7 +362,7 @@ export default function MessageList({ messages }) {
 
 # 5. ChatWindow\.jsx
 
-```jsx
+```js
 import { useChatEngine } from "./useChatEngine";
 
 import MessageList from "./MessageList";
@@ -388,7 +388,7 @@ export default function ChatWindow() {
 
 # 6. App.jsx
 
-```jsx
+```js
 import ChatWindow from "./chat/ChatWindow";
 import "./styles.css";
 
@@ -692,7 +692,7 @@ AbortController
 
 ## Update useChatEngine
 
-```jsx
+```js
 const abortRef = useRef(null);
 ```
 
@@ -700,7 +700,7 @@ const abortRef = useRef(null);
 
 ## Cancel Function
 
-```jsx
+```js
 const cancelStreaming = useCallback(() => {
   abortRef.current?.abort();
 }, []);
@@ -710,7 +710,7 @@ const cancelStreaming = useCallback(() => {
 
 ## Retry Function
 
-```jsx
+```js
 const retryMessage = useCallback(
   (messageText) => {
     sendMessage(messageText);
@@ -723,7 +723,7 @@ const retryMessage = useCallback(
 
 ## Modify Streaming Function
 
-```jsx
+```js
 export async function streamResponse(message, onChunk, signal) {
   const words = message.split(" ");
 
@@ -743,7 +743,7 @@ export async function streamResponse(message, onChunk, signal) {
 
 ## Use Inside Engine
 
-```jsx
+```js
 try {
   const controller = new AbortController();
 
@@ -789,7 +789,7 @@ try {
 
 ## Cancel Button
 
-```jsx
+```js
 {
   isProcessing && <button onClick={cancelStreaming}>Stop</button>;
 }
@@ -799,7 +799,7 @@ try {
 
 ## Retry Button
 
-```jsx
+```js
 {
   msg.failed && (
     <button onClick={() => retryMessage(msg.userMessage)}>Retry</button>
@@ -841,7 +841,7 @@ Browser Restart
 
 ## Load On Mount
 
-```jsx
+```js
 const [messages, setMessages] = useState(() => {
   const saved = localStorage.getItem("chat-history");
 
@@ -853,7 +853,7 @@ const [messages, setMessages] = useState(() => {
 
 ## Save On Change
 
-```jsx
+```js
 useEffect(() => {
   localStorage.setItem("chat-history", JSON.stringify(messages));
 }, [messages]);
@@ -863,7 +863,7 @@ useEffect(() => {
 
 ## Clear History Button
 
-```jsx
+```js
 function clearChat() {
   setMessages([]);
 
@@ -891,7 +891,7 @@ Restore Full Conversation
 
 ### Handle Storage Errors
 
-```jsx
+```js
 try {
   localStorage.setItem("chat-history", JSON.stringify(messages));
 } catch (error) {
@@ -945,7 +945,7 @@ npm install react-markdown remark-gfm
 
 ## Import
 
-```jsx
+```js
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 ```
@@ -956,13 +956,13 @@ import remarkGfm from "remark-gfm";
 
 Currently:
 
-```jsx
+```js
 <p>{msg.content}</p>
 ```
 
 Update to:
 
-```jsx
+```js
 <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.content}</ReactMarkdown>
 ```
 
@@ -1031,7 +1031,7 @@ Table:
 
 ## Custom Code Block Styling
 
-```jsx
+```js
 <ReactMarkdown
   components={{
     code({ node, inline, className, children }) {
@@ -1063,7 +1063,7 @@ npm install react-syntax-highlighter
 
 Then wrap `code` in:
 
-```jsx
+```js
 <SyntaxHighlighter language={language} style={atomDark}>
   {String(children)}
 </SyntaxHighlighter>
@@ -1144,7 +1144,7 @@ npm install react-markdown remark-gfm react-syntax-highlighter
 
 # 2. Chat Message Component
 
-```jsx
+```js
 import ReactMarkdown from "react-markdown";
 
 import remarkGfm from "remark-gfm";
@@ -1160,7 +1160,7 @@ import { useState } from "react";
 
 # 3. Custom CodeBlock Component
 
-```jsx
+```js
 function CodeBlock({ inline, className, children }) {
   const [copied, setCopied] = useState(false);
 
@@ -1209,7 +1209,7 @@ function CodeBlock({ inline, className, children }) {
 
 # 4. Markdown Renderer
 
-```jsx
+```js
 export default function ChatMessage({ content }) {
   return (
     <ReactMarkdown
@@ -1228,7 +1228,7 @@ export default function ChatMessage({ content }) {
 
 # 5. Example Usage
 
-```jsx
+```js
 const message = `
 Here is a React example:
 
@@ -1341,7 +1341,7 @@ Use `useState` for local state.
 
 ### Handle Empty Language
 
-```jsx
+```js
 const language = className ? className.replace("language-", "") : "text";
 ```
 
@@ -1351,7 +1351,7 @@ const language = className ? className.replace("language-", "") : "text";
 
 Enable:
 
-```jsx
+```js
 wrapLongLines;
 ```
 
@@ -1368,7 +1368,7 @@ vsDark
 
 Example:
 
-```jsx
+```js
 import { dracula } from "react-syntax-highlighter/dist/esm/styles/prism";
 ```
 
@@ -1376,13 +1376,13 @@ import { dracula } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 ### Add Icon (Optional)
 
-```jsx
+```js
 import { Copy, CheckCircle } from "lucide-react";
 ```
 
 Button:
 
-```jsx
+```js
 {
   copied ? <CheckCircle /> : <Copy />;
 }

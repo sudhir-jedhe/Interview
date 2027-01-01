@@ -21,10 +21,10 @@ Here is a common scenario-based React Router interview question regarding **Prot
 
 #### 1. Define the Authentication Context & Protected Route Guard
 
-```jsx
+```js
 // src/components/RequireAuth.jsx
-import { useLocation, Navigate, Outlet } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useLocation, Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 export default function RequireAuth({ allowedRoles }) {
   const { user } = useAuth();
@@ -43,7 +43,6 @@ export default function RequireAuth({ allowedRoles }) {
   // 3. Authenticated & Authorized -> Render nested child routes
   return <Outlet />;
 }
-
 ```
 
 ---
@@ -52,15 +51,15 @@ export default function RequireAuth({ allowedRoles }) {
 
 Using React Router v6 `<Outlet/>`, you can group protected routes cleanly without wrapping every single individual route component.
 
-```jsx
+```js
 // src/App.jsx
-import { Routes, Route } from 'react-router-dom';
-import RequireAuth from './components/RequireAuth';
-import Layout from './components/Layout';
-import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import AdminPanel from './pages/AdminPanel';
-import Unauthorized from './pages/Unauthorized';
+import { Routes, Route } from "react-router-dom";
+import RequireAuth from "./components/RequireAuth";
+import Layout from "./components/Layout";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import AdminPanel from "./pages/AdminPanel";
+import Unauthorized from "./pages/Unauthorized";
 
 export default function App() {
   return (
@@ -70,14 +69,14 @@ export default function App() {
       <Route path="/unauthorized" element={<Unauthorized />} />
 
       {/* Protected Routes for ALL logged-in users */}
-      <Route element={<RequireAuth allowedRoles={['User', 'Admin']} />}>
+      <Route element={<RequireAuth allowedRoles={["User", "Admin"]} />}>
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
         </Route>
       </Route>
 
       {/* Protected Routes for ADMIN ONLY */}
-      <Route element={<RequireAuth allowedRoles={['Admin']} />}>
+      <Route element={<RequireAuth allowedRoles={["Admin"]} />}>
         <Route element={<Layout />}>
           <Route path="/admin" element={<AdminPanel />} />
         </Route>
@@ -85,7 +84,6 @@ export default function App() {
     </Routes>
   );
 }
-
 ```
 
 ---
@@ -94,10 +92,10 @@ export default function App() {
 
 In the Login page component, read the preserved location state and redirect back after authenticating.
 
-```jsx
+```js
 // src/pages/Login.jsx
-import { useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
   const { login } = useAuth();
@@ -105,10 +103,10 @@ export default function Login() {
   const location = useLocation();
 
   // Retrieve the original page the user tried to visit (default to /dashboard)
-  const from = location.state?.from?.pathname || '/dashboard';
+  const from = location.state?.from?.pathname || "/dashboard";
 
   const handleLogin = async () => {
-    await login({ username: 'alex', role: 'Admin' });
+    await login({ username: "alex", role: "Admin" });
     // Replace history entry so pressing "Back" doesn't take them back to /login
     navigate(from, { replace: true });
   };
@@ -120,7 +118,6 @@ export default function Login() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -142,8 +139,8 @@ Here are the top React Router interview questions—ranging from fundamental con
 
 ### Q1: What is the difference between client-side routing (React Router) and traditional server-side routing?
 
-* **Server-side Routing:** Every URL change sends a request to the server, which responds with a completely new HTML document. This causes a full browser refresh and re-executes all JS scripts.
-* **Client-side Routing:** The browser downloads a single HTML/JS bundle on initial load. Changing URLs updates the browser history and dynamically updates DOM components using React state—**without reloading the page**.
+- **Server-side Routing:** Every URL change sends a request to the server, which responds with a completely new HTML document. This causes a full browser refresh and re-executes all JS scripts.
+- **Client-side Routing:** The browser downloads a single HTML/JS bundle on initial load. Changing URLs updates the browser history and dynamically updates DOM components using React state—**without reloading the page**.
 
 ---
 
@@ -163,14 +160,14 @@ Here are the top React Router interview questions—ranging from fundamental con
 
 Nested routes allow parent components to act as "layouts" that persist UI elements (like navbars or sidebars) while sub-routes render dynamic body content inside an `<Outlet/>`.
 
-```jsx
+```js
 // App.jsx
 <Routes>
   <Route path="/" element={<DashboardLayout />}>
-    <Route index element={<Home />} />           {/* Default sub-route */}
+    <Route index element={<Home />} /> {/* Default sub-route */}
     <Route path="analytics" element={<Analytics />} />
   </Route>
-</Routes>
+</Routes>;
 
 // DashboardLayout.jsx
 export function DashboardLayout() {
@@ -182,29 +179,26 @@ export function DashboardLayout() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Q4: What is the difference between `useNavigate()` and `<Navigate/>`?
 
-* **`useNavigate()` (Imperative):** A hook used inside event handlers, `useEffect`, or async functions (e.g., navigating after submitting a form).
+- **`useNavigate()` (Imperative):** A hook used inside event handlers, `useEffect`, or async functions (e.g., navigating after submitting a form).
 
 ```javascript
 const navigate = useNavigate();
 const handleSubmit = async () => {
   await submitForm();
-  navigate('/dashboard', { replace: true });
+  navigate("/dashboard", { replace: true });
 };
-
 ```
 
-* **`<Navigate/>` (Declarative):** A React component rendered conditionally to trigger immediate navigation (e.g., redirecting inside a route guard).
+- **`<Navigate/>` (Declarative):** A React component rendered conditionally to trigger immediate navigation (e.g., redirecting inside a route guard).
 
-```jsx
+```js
 if (!user) return <Navigate to="/login" replace />;
-
 ```
 
 ---
@@ -213,24 +207,28 @@ if (!user) return <Navigate to="/login" replace />;
 
 ### Q5: How do Data Loaders (`createBrowserRouter`) improve application performance?
 
-Traditionally, React components fetched data in `useEffect` **after** the component rendered (*Fetch-on-Render*), leading to loading waterfalls (Component renders -> shows spinner -> fetches data -> renders child -> repeat).
+Traditionally, React components fetched data in `useEffect` **after** the component rendered (_Fetch-on-Render_), leading to loading waterfalls (Component renders -> shows spinner -> fetches data -> renders child -> repeat).
 
-With React Router v6.4+ **Data Loaders**, routing and data fetching happen in parallel (*Render-as-You-Fetch*):
+With React Router v6.4+ **Data Loaders**, routing and data fetching happen in parallel (_Render-as-You-Fetch_):
 
 1. User clicks link to `/users`.
 2. Router executes the `loader()` function **before** rendering the component.
 3. Component receives resolved data via `useLoaderData()`.
 
-```jsx
-import { createBrowserRouter, RouterProvider, useLoaderData } from 'react-router-dom';
+```js
+import {
+  createBrowserRouter,
+  RouterProvider,
+  useLoaderData,
+} from "react-router-dom";
 
 const router = createBrowserRouter([
   {
-    path: '/users',
+    path: "/users",
     element: <UsersList />,
     loader: async () => {
-      const res = await fetch('/api/users');
-      if (!res.ok) throw new Response('Failed', { status: res.status });
+      const res = await fetch("/api/users");
+      if (!res.ok) throw new Response("Failed", { status: res.status });
       return res.json();
     },
     errorElement: <ErrorBoundary />, // Catches loader & render errors
@@ -239,9 +237,14 @@ const router = createBrowserRouter([
 
 function UsersList() {
   const users = useLoaderData(); // Accesses pre-fetched loader data directly
-  return <ul>{users.map(u => <li key={u.id}>{u.name}</li>)}</ul>;
+  return (
+    <ul>
+      {users.map((u) => (
+        <li key={u.id}>{u.name}</li>
+      ))}
+    </ul>
+  );
 }
-
 ```
 
 ---
@@ -250,11 +253,11 @@ function UsersList() {
 
 ### Q6: Scenario: Deep links fail with a 404 error on page refresh in production (Nginx/Netlify/Vercel). Why does this happen and how do you fix it?
 
-* **The Problem:** When accessing `[example.com/dashboard](https://example.com/dashboard)` directly, the browser sends a GET request to the hosting server looking for a file named `/dashboard/index.html`. Since it's a Single Page Application (SPA), only a single `index.html` exists at root level, so the server throws a 404.
-* **The Solution:** Configure the web server to rewrite all fallback route requests back to `/index.html`:
-* **Nginx:** Add `try_files $uri $uri/ /index.html;` inside `location /`.
-* **Netlify:** Add a `_redirects` file with `/*  /index.html  200`.
-* **Vercel / Firebase:** Add rewrites configuration in `vercel.json` or `firebase.json`.
+- **The Problem:** When accessing `[example.com/dashboard](https://example.com/dashboard)` directly, the browser sends a GET request to the hosting server looking for a file named `/dashboard/index.html`. Since it's a Single Page Application (SPA), only a single `index.html` exists at root level, so the server throws a 404.
+- **The Solution:** Configure the web server to rewrite all fallback route requests back to `/index.html`:
+- **Nginx:** Add `try_files $uri $uri/ /index.html;` inside `location /`.
+- **Netlify:** Add a `_redirects` file with `/*  /index.html  200`.
+- **Vercel / Firebase:** Add rewrites configuration in `vercel.json` or `firebase.json`.
 
 ---
 
@@ -262,12 +265,12 @@ function UsersList() {
 
 Combine React's `lazy()` and `<Suspense>` with React Router to split bundle sizes across page boundaries:
 
-```jsx
-import React, { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+```js
+import React, { lazy, Suspense } from "react";
+import { Routes, Route } from "react-router-dom";
 
 // Lazy load route components
-const Analytics = lazy(() => import('./pages/Analytics'));
+const Analytics = lazy(() => import("./pages/Analytics"));
 
 export default function App() {
   return (
@@ -278,7 +281,6 @@ export default function App() {
     </Suspense>
   );
 }
-
 ```
 
 ---

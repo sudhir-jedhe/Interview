@@ -54,21 +54,15 @@ Use the HTML `<picture>` element.
 
 9
 
-```jsx
+```js
 function ResponsiveBanner() {
   return (
     <picture>
       {/* Mobile */}
-      <source
-        media="(max-width: 480px)"
-        srcSet="/images/banner-mobile.jpg"
-      />
+      <source media="(max-width: 480px)" srcSet="/images/banner-mobile.jpg" />
 
       {/* Tablet */}
-      <source
-        media="(max-width: 1024px)"
-        srcSet="/images/banner-tablet.jpg"
-      />
+      <source media="(max-width: 1024px)" srcSet="/images/banner-tablet.jpg" />
 
       {/* Desktop fallback */}
       <img
@@ -125,9 +119,15 @@ You can also achieve this using CSS background images.
 }
 ```
 
-```jsx
+```js
 function Banner() {
-  return <div className="banner" role="img" aria-label="Banking promotional banner" />;
+  return (
+    <div
+      className="banner"
+      role="img"
+      aria-label="Banking promotional banner"
+    />
+  );
 }
 ```
 

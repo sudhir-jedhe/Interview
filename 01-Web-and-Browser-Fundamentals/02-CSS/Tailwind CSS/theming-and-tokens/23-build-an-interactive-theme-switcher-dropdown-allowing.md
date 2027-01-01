@@ -38,7 +38,10 @@ export function getLuminance(hex: string): number {
 }
 
 // Calculate contrast ratio between two hex colors
-export function getContrastRatio(foreground: string, background: string): number {
+export function getContrastRatio(
+  foreground: string,
+  background: string,
+): number {
   const lum1 = getLuminance(foreground);
   const lum2 = getLuminance(background);
   const lighter = Math.max(lum1, lum2);
@@ -56,14 +59,13 @@ export function getWcagRating(ratio: number) {
     aaaLarge: ratio >= 4.5,
   };
 }
-
 ```
 
 ---
 
 ### 2. The Complete React Theme Switcher Component
 
-```tsx
+```js
 import * as React from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { getContrastRatio, getWcagRating } from "./utils/contrast";
@@ -146,7 +148,7 @@ export function ThemeSwitcher() {
 
   return (
     <div className="flex flex-col gap-6 max-w-xl mx-auto p-6 bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
-      
+
       {/* Dropdown Selector */}
       <div className="flex items-center justify-between gap-4">
         <div>

@@ -16,11 +16,11 @@ Instead of letting both network requests finish and trying to figure out which o
 
 Using the modern `AbortController`:
 
-```jsx
-import { useState, useEffect, useRef } from 'react';
+```js
+import { useState, useEffect, useRef } from "react";
 
 const SearchComponent = () => {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const abortControllerRef = useRef(null);
 
@@ -48,8 +48,8 @@ const SearchComponent = () => {
         setResults(data);
       } catch (error) {
         // Ignore errors caused by intentional cancellation
-        if (error.name !== 'AbortError') {
-          console.error('Search failed:', error);
+        if (error.name !== "AbortError") {
+          console.error("Search failed:", error);
         }
       }
     };
@@ -62,19 +62,20 @@ const SearchComponent = () => {
 
   return (
     <div>
-      <input 
-        type="text" 
-        value={query} 
-        onChange={(e) => setQuery(e.target.value)} 
+      <input
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
         placeholder="Search..."
       />
       <ul>
-        {results.map((item, index) => <li key={index}>{item.name}</li>)}
+        {results.map((item, index) => (
+          <li key={index}>{item.name}</li>
+        ))}
       </ul>
     </div>
   );
 };
-
 ```
 
 ---
@@ -83,7 +84,7 @@ const SearchComponent = () => {
 
 If your API client or architecture doesn't easily support request cancellation, you can use a tracking variable to ignore any response that belongs to an outdated search query.
 
-```jsx
+```js
 let latestRequestId = 0;
 
 const handleSearch = async (searchTerm) => {
@@ -100,10 +101,9 @@ const handleSearch = async (searchTerm) => {
     console.log(`Discarding stale response for: ${searchTerm}`);
   }
 };
-
 ```
 
-* **What happens with "React" then "Angular":**
+- **What happens with "React" then "Angular":**
 
 1. User types "React" (`requestId = 1`). Request goes out slowly.
 2. User types "Angular" (`requestId = 2`). Request goes out quickly.

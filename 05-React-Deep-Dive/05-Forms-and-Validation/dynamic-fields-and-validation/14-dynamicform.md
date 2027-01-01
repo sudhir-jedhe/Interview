@@ -6,7 +6,7 @@ It dynamically initializes state based on the JSON configuration, handles field 
 
 ## 1. Dynamic Form Component
 
-```jsx
+```js
 import React, { useState } from "react";
 
 export function DynamicForm({ config, onSubmit }) {
@@ -225,7 +225,7 @@ export function DynamicForm({ config, onSubmit }) {
 
 Here is how you structure `formConfig` using your requested example with conditional dependency (`dependsOn` and `showIf`):
 
-```jsx
+```js
 import React from "react";
 import { DynamicForm } from "./DynamicForm";
 
@@ -304,7 +304,7 @@ export default function App() {
 
 How can I dynamically update the options array of a dropdown based on another selected dropdown value?
 
-To make dropdown options update dynamically based on another dropdown's selection (for example, selecting **India** populates States like *Maharashtra, Karnataka*, while selecting **USA** populates *California, Texas*), you can enhance your `formConfig` JSON in two ways:
+To make dropdown options update dynamically based on another dropdown's selection (for example, selecting **India** populates States like _Maharashtra, Karnataka_, while selecting **USA** populates _California, Texas_), you can enhance your `formConfig` JSON in two ways:
 
 1. **Option Map Pattern (Cleanest JSON):** Define an `optionsMap` object inside the field config keyed by the parent field's values.
 2. **Dynamic Resolver Function:** Allow `options` to be a function that receives the current `formData` and returns the matching array.
@@ -317,7 +317,7 @@ Here is how to implement both techniques in your custom React form engine.
 
 Update your field rendering logic for `<select>` inputs so that it dynamically resolves options based on the parent field's current value in `formData`.
 
-```jsx
+```js
 // Helper function inside or outside DynamicForm component
 const getResolvedOptions = (field, formData) => {
   // Pattern 1: Function resolver (allows complex custom logic)
@@ -340,7 +340,7 @@ const getResolvedOptions = (field, formData) => {
 
 Replace the simple `field.options.map(...)` block with:
 
-```jsx
+```js
 {
   /* Input Type: Select Dropdown */
 }
@@ -377,11 +377,11 @@ Replace the simple `field.options.map(...)` block with:
 
 ## 2. Resetting Child Values on Parent Change
 
-When a user changes the parent dropdown (e.g., changes country from *India* to *USA*), any previously selected child value (like *Maharashtra*) becomes invalid.
+When a user changes the parent dropdown (e.g., changes country from _India_ to _USA_), any previously selected child value (like _Maharashtra_) becomes invalid.
 
 Update `handleChange` inside `DynamicForm` to reset dependent fields automatically:
 
-```jsx
+```js
 const handleChange = (e, field) => {
   const { type, name, value, checked } = e.target;
   const fieldValue = type === "checkbox" ? checked : value;
@@ -493,7 +493,7 @@ Adding asynchronous validation (like querying an API endpoint to verify if a use
 
 Here is the updated component with debounced async validation and loading states:
 
-```jsx
+```js
 import React, { useState, useRef, useCallback } from "react";
 
 export function DynamicForm({ config, onSubmit }) {
@@ -749,7 +749,7 @@ export function DynamicForm({ config, onSubmit }) {
 
 Here is how you define `validateAsync` in your form configuration:
 
-```jsx
+```js
 // Mock API call simulating a backend database check
 const checkUsernameAvailability = async (username) => {
   return new Promise((resolve) => {

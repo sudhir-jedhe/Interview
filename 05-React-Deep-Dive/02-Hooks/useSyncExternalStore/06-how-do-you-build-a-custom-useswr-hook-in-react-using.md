@@ -10,13 +10,18 @@ The store handles caching, subscriber notifications, and deduplicating concurren
 // swrStore.js
 class SWRStore {
   constructor() {
-    this.cache = new Map();         // key -> { data, error, isValidating, cachedAt }
-    this.listeners = new Map();     // key -> Set<listenerCallback>
-    this.inFlight = new Map();      // key -> Promise
+    this.cache = new Map(); // key -> { data, error, isValidating, cachedAt }
+    this.listeners = new Map(); // key -> Set<listenerCallback>
+    this.inFlight = new Map(); // key -> Promise
   }
 
   // Stable default state
-  static DEFAULT_STATE = { data: undefined, error: null, isValidating: false, cachedAt: 0 };
+  static DEFAULT_STATE = {
+    data: undefined,
+    error: null,
+    isValidating: false,
+    cachedAt: 0,
+  };
 
   getSnapshot(key) {
     if (!key) return SWRStore.DEFAULT_STATE;
@@ -55,7 +60,7 @@ class SWRStore {
   }
 
   revalidate(key, fetcher) {
-    if (!key || typeof fetcher !== 'function') return;
+    if (!key || typeof fetcher !== "function") return;
 
     // Deduplicate in-flight fetch requests for the same key
     if (this.inFlight.has(key)) return this.inFlight.get(key);
@@ -88,7 +93,6 @@ class SWRStore {
 }
 
 export const globalSWRStore = new SWRStore();
-
 ```
 
 ---
@@ -99,8 +103,8 @@ We bind `useSyncExternalStore` and trigger the SWR revalidation logic in `useEff
 
 ```javascript
 // useSWR.js
-import { useSyncExternalStore, useEffect, useCallback, useRef } from 'react';
-import { globalSWRStore } from './swrStore';
+import { useSyncExternalStore, useEffect, useCallback, useRef } from "react";
+import { globalSWRStore } from "./swrStore";
 
 export function useSWR(key, fetcher, options = {}) {
   const { dedupingInterval = 2000, revalidateOnFocus = true } = options;
@@ -110,21 +114,18 @@ export function useSWR(key, fetcher, options = {}) {
   // 1. Subscribe to external store changes for this key
   const subscribe = useCallback(
     (onStoreChange) => globalSWRStore.subscribe(key, onStoreChange),
-    [key]
+    [key],
   );
 
   // 2. Read snapshot from store
-  const getSnapshot = useCallback(
-    () => globalSWRStore.getSnapshot(key),
-    [key]
-  );
+  const getSnapshot = useCallback(() => globalSWRStore.getSnapshot(key), [key]);
 
   const state = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 
   // 3. Stale-While-Revalidate Trigger
   const mutate = useCallback(
     () => globalSWRStore.revalidate(key, fetcherRef.current),
-    [key]
+    [key],
   );
 
   useEffect(() => {
@@ -149,8 +150,8 @@ export function useSWR(key, fetcher, options = {}) {
       }
     };
 
-    window.addEventListener('focus', handleFocus);
-    return () => window.removeEventListener('focus', handleFocus);
+    window.addEventListener("focus", handleFocus);
+    return () => window.removeEventListener("focus", handleFocus);
   }, [key, state.cachedAt, dedupingInterval, revalidateOnFocus, mutate]);
 
   return {
@@ -161,27 +162,26 @@ export function useSWR(key, fetcher, options = {}) {
     mutate,
   };
 }
-
 ```
 
 ---
 
 ### Step 3: Usage in Components
 
-```jsx
-import React from 'react';
-import { useSWR } from './useSWR';
+```js
+import React from "react";
+import { useSWR } from "./useSWR";
 
 const fetchUser = async (url) => {
   const res = await fetch(url);
-  if (!res.ok) throw new Error('Failed to fetch');
+  if (!res.ok) throw new Error("Failed to fetch");
   return res.json();
 };
 
 export function UserProfile({ userId }) {
   const { data, error, isLoading, isValidating, mutate } = useSWR(
     `https://jsonplaceholder.typicode.com/users/${userId}`,
-    fetchUser
+    fetchUser,
   );
 
   if (isLoading) return <p>Initial loading spinner...</p>;
@@ -191,7 +191,9 @@ export function UserProfile({ userId }) {
     <div>
       <h3>{data.name}</h3>
       <p>Email: {data.email}</p>
-      {isValidating && <small style={{ color: 'orange' }}>Refreshing in background...</small>}
+      {isValidating && (
+        <small style={{ color: "orange" }}>Refreshing in background...</small>
+      )}
 
       <button onClick={() => mutate()} disabled={isValidating}>
         Force Refresh
@@ -199,16 +201,15 @@ export function UserProfile({ userId }) {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### What Makes This Architecture Resilient?
 
-* **No Tearing:** `useSyncExternalStore` reads synchronously, guaranteeing no stale or partially updated frames during concurrent rendering.
-* **Shared State Across Components:** If two separate components invoke `useSWR('/api/user/1', fetcher)`:
-* Only **one** network request is sent.
-* Both components re-render simultaneously once the background fetch resolves.
+- **No Tearing:** `useSyncExternalStore` reads synchronously, guaranteeing no stale or partially updated frames during concurrent rendering.
+- **Shared State Across Components:** If two separate components invoke `useSWR('/api/user/1', fetcher)`:
+- Only **one** network request is sent.
+- Both components re-render simultaneously once the background fetch resolves.
 
-* **Instant Mounts (Stale Data):** When navigating back to a previously mounted route, `data` is immediately available from cache while revalidating in the background.
+- **Instant Mounts (Stale Data):** When navigating back to a previously mounted route, `data` is immediately available from cache while revalidating in the background.

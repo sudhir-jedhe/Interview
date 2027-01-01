@@ -27,15 +27,15 @@ Because `useOptimistic` drops the temporary payload from its queue the exact mom
 
 ```
 
-```jsx
+```js
 // actions.js
 export async function createPostAction(previousPosts, formData) {
-  const text = formData.get('text');
+  const text = formData.get("text");
 
-  const res = await fetch('/api/posts', {
-    method: 'POST',
+  const res = await fetch("/api/posts", {
+    method: "POST",
     body: JSON.stringify({ text }),
-    headers: { 'Content-Type': 'application/json' },
+    headers: { "Content-Type": "application/json" },
   });
 
   const serverPost = await res.json(); // { id: "real-999", text: "Hello", createdAt: ... }
@@ -43,14 +43,13 @@ export async function createPostAction(previousPosts, formData) {
   // Appending the real server post to base state
   return [...previousPosts, serverPost];
 }
-
 ```
 
 ---
 
 ### Strategy 2: The `clientId` / `tempId` Envelope Pattern (For Out-of-Order & Nested Actions)
 
-If a user can interact with an item *while it is still sending* (e.g., editing or deleting an optimistic comment), the client must send a `clientAssignedId` to the backend. The backend stores or reflects this ID back in the response.
+If a user can interact with an item _while it is still sending_ (e.g., editing or deleting an optimistic comment), the client must send a `clientAssignedId` to the backend. The backend stores or reflects this ID back in the response.
 
 ```text
 Client generates `clientAssignedId: "temp-abc"` ──► Server creates DB row ──► Server returns { id: 501, clientAssignedId: "temp-abc" }
@@ -59,15 +58,15 @@ Client generates `clientAssignedId: "temp-abc"` ──► Server creates DB row 
 
 #### Implementation Pattern
 
-```jsx
+```js
 // 1. Action returns server object preserving client tracking ID
 async function addMessageAction(prevMessages, formData) {
-  const text = formData.get('text');
-  const tempId = formData.get('tempId');
+  const text = formData.get("text");
+  const tempId = formData.get("tempId");
 
-  const res = await fetch('/api/messages', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+  const res = await fetch("/api/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text, clientAssignedId: tempId }),
   });
 
@@ -79,29 +78,34 @@ async function addMessageAction(prevMessages, formData) {
 
 // 2. Component deduplication in updateFn
 export function Chat({ initialMessages }) {
-  const [messages, formAction] = useActionState(addMessageAction, initialMessages);
+  const [messages, formAction] = useActionState(
+    addMessageAction,
+    initialMessages,
+  );
 
   const [optimisticMessages, setOptimistic] = useOptimistic(
     messages,
     (currentMessages, newOptimisticMsg) => {
       // Deduplication safeguard: check if base state already received this item
       const alreadyExists = currentMessages.some(
-        (m) => m.clientAssignedId === newOptimisticMsg.clientAssignedId || m.id === newOptimisticMsg.id
+        (m) =>
+          m.clientAssignedId === newOptimisticMsg.clientAssignedId ||
+          m.id === newOptimisticMsg.id,
       );
 
       if (alreadyExists) return currentMessages;
       return [...currentMessages, newOptimisticMsg];
-    }
+    },
   );
 
   const handleSend = async (formData) => {
     const tempId = crypto.randomUUID();
-    formData.append('tempId', tempId);
+    formData.append("tempId", tempId);
 
     setOptimistic({
       id: tempId,
       clientAssignedId: tempId,
-      text: formData.get('text'),
+      text: formData.get("text"),
       isPending: true,
     });
 
@@ -113,13 +117,12 @@ export function Chat({ initialMessages }) {
       {optimisticMessages.map((msg) => (
         // Use clientAssignedId or fallback to persistent ID for stable React reconciliation
         <li key={msg.clientAssignedId || msg.id}>
-          {msg.text} {msg.isPending && '(Sending...)'}
+          {msg.text} {msg.isPending && "(Sending...)"}
         </li>
       ))}
     </ul>
   );
 }
-
 ```
 
 ---
@@ -128,19 +131,15 @@ export function Chat({ initialMessages }) {
 
 When an item transitions from `temp-123` to `real-999`, changing the React `key` from `key="temp-123"` to `key="real-999"` causes React to **unmount and remount the DOM element**, which:
 
-* Kills active CSS animations/transitions.
-* Resets internal focus or local component state.
-* Triggers layout shifts.
+- Kills active CSS animations/transitions.
+- Resets internal focus or local component state.
+- Triggers layout shifts.
 
 **Solution:** Always preserve the original client identifier as a permanent property on the item:
 
-```jsx
+```js
 // In your render loop:
-<MessageItem 
-  key={message.clientAssignedId || message.id} 
-  message={message} 
-/>
-
+<MessageItem key={message.clientAssignedId || message.id} message={message} />
 ```
 
 Because `clientAssignedId` remains identical before and after server confirmation, React re-renders the component in place rather than destroying and recreating the DOM node.
@@ -150,8 +149,8 @@ Because `clientAssignedId` remains identical before and after server confirmatio
 ### Summary Checklist for ID Reconciliation
 
 | Challenge                               | Best Practice Solution                                                                                                |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --- | ------------------------------------- |
 | **Race Conditions / Rapid Submissions** | Send a `tempId` generated via `crypto.randomUUID()` in the `FormData`.                                                |
-| **DOM Flickering / Animation Resets**   | Keep `key={item.clientAssignedId                                                                                      |  | item.id}` stable across server swaps. |
+| **DOM Flickering / Animation Resets**   | Keep `key={item.clientAssignedId                                                                                      |     | item.id}` stable across server swaps. |
 | **Chained Actions on Pending Items**    | Pass `clientAssignedId` to child actions so the backend can resolve parent dependencies.                              |
 | **Network Failure**                     | React automatically clears the optimistic item; capture the failed `tempId` in a `catch` block to highlight or retry. |

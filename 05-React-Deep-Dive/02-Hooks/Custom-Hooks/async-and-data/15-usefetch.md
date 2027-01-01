@@ -12,7 +12,7 @@ A **`useFetch`** hook is one of the most common Senior React interview questions
 
 # Basic useFetch Hook
 
-```tsx
+```js
 import { useEffect, useState } from "react";
 
 export function useFetch<T>(url: string) {
@@ -56,7 +56,7 @@ export function useFetch<T>(url: string) {
 
 # Usage
 
-```tsx
+```js
 type User = {
   id: number;
   name: string;
@@ -92,7 +92,7 @@ Supports:
 - Generic types
 - Proper cleanup
 
-```tsx
+```js
 import { useCallback, useEffect, useState } from "react";
 
 interface UseFetchState<T> {
@@ -169,7 +169,7 @@ export function useFetch<T>(url: string, options?: RequestInit) {
 
 # Usage with Refetch
 
-```tsx
+```js
 function Users() {
   const { data, loading, error, refetch } = useFetch<User[]>("/api/users");
 
@@ -195,11 +195,11 @@ function Users() {
 
 ## 1. Cache Responses
 
-```tsx
+```js
 const cache = new Map();
 ```
 
-```tsx
+```js
 if (cache.has(url)) {
   return cache.get(url);
 }
@@ -215,7 +215,7 @@ Useful for:
 
 ## 2. Request Deduplication
 
-```tsx
+```js
 const pendingRequests = new Map();
 ```
 
@@ -233,7 +233,7 @@ Only one network call.
 
 ## 3. Retry Logic
 
-```tsx
+```js
 async function retryFetch(retries = 3) {
   try {
     return await fetch(url);
@@ -251,7 +251,7 @@ async function retryFetch(retries = 3) {
 
 ## 4. Polling
 
-```tsx
+```js
 setInterval(() => {
   fetchData();
 }, 30000);
@@ -279,7 +279,7 @@ Very common in enterprise applications.
 
 Instead of hardcoding `fetch`, create a reusable API layer.
 
-```tsx
+```js
 const apiClient = {
   get: (url: string) => fetch(url).then((r) => r.json()),
 
@@ -293,7 +293,7 @@ const apiClient = {
 
 Hook:
 
-```tsx
+```js
 const { data } = useFetch<User[]>("/api/users");
 ```
 
@@ -341,7 +341,7 @@ If you're interviewing for a **React Lead / Frontend Architect** role, explain t
 
 Here is a production-ready `useFetch` hook built with native `AbortController` cancellation, automated retry logic with exponential backoff, state management, and refetch capabilities.
 
-```jsx
+```js
 import { useState, useEffect, useRef, useCallback } from "react";
 
 /**
@@ -410,7 +410,9 @@ export function useFetch(url, options = {}) {
           const response = await fetch(targetUrl, mergedOptions);
 
           if (!response.ok) {
-            throw new Error(`HTTP Error: ${response.status} ${response.statusText}`);
+            throw new Error(
+              `HTTP Error: ${response.status} ${response.statusText}`,
+            );
           }
 
           const result = await response.json();
@@ -448,7 +450,7 @@ export function useFetch(url, options = {}) {
         }
       }
     },
-    [url, retries, retryDelay]
+    [url, retries, retryDelay],
   );
 
   useEffect(() => {
@@ -471,7 +473,6 @@ export function useFetch(url, options = {}) {
     abort: () => abortControllerRef.current?.abort(),
   };
 }
-
 ```
 
 ---
@@ -480,7 +481,7 @@ export function useFetch(url, options = {}) {
 
 #### 1. Automatic Auto-Fetch with Retry Logic
 
-```jsx
+```js
 function UserProfile({ userId }) {
   const { data, isLoading, error, refetch } = useFetch(
     `https://api.example.com/users/${userId}`,
@@ -488,24 +489,28 @@ function UserProfile({ userId }) {
       retries: 3, // Retries up to 3 times on network failure
       retryDelay: 500, // 500ms, 1000ms, 2000ms exponential backoff
       onSuccess: (data) => console.log("Loaded profile:", data),
-    }
+    },
   );
 
   if (isLoading) return <div>Loading profile...</div>;
-  if (error) return <div>Error: {error.message} <button onClick={refetch}>Retry</button></div>;
+  if (error)
+    return (
+      <div>
+        Error: {error.message} <button onClick={refetch}>Retry</button>
+      </div>
+    );
 
   return <div>Welcome, {data?.name}</div>;
 }
-
 ```
 
 #### 2. Manual Trigger (Form Submission / Mutation)
 
-```jsx
+```js
 function CreatePost() {
   const { execute, isLoading, error } = useFetch(
     "https://api.example.com/posts",
-    { manual: true }
+    { manual: true },
   );
 
   const handleSubmit = async (e) => {
@@ -526,7 +531,6 @@ function CreatePost() {
     </form>
   );
 }
-
 ```
 
 ---

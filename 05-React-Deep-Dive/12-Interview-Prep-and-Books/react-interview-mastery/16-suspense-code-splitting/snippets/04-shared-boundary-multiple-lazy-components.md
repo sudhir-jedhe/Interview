@@ -1,6 +1,6 @@
 # Multiple Lazy Components Under One Shared Boundary
 
-```jsx
+```js
 const Sidebar = React.lazy(() => import("./Sidebar"));
 const MainContent = React.lazy(() => import("./MainContent"));
 

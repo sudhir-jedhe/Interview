@@ -1,4 +1,4 @@
-**Reflow** (also known as *Layout*) and **Repaint** are two distinct stages in the browser’s rendering pipeline that occur whenever the structure, geometry, or visual styles of a webpage change.
+**Reflow** (also known as _Layout_) and **Repaint** are two distinct stages in the browser’s rendering pipeline that occur whenever the structure, geometry, or visual styles of a webpage change.
 
 ---
 
@@ -15,12 +15,12 @@ CSS   ──▶  CSSOM Tree
 
 ```
 
-* **DOM (Document Object Model):** The parsed tree structure of HTML elements.
-* **CSSOM (CSS Object Model):** The parsed tree of style rules applied to those elements.
-* **Render Tree:** The combination of DOM and CSSOM. It contains only visibly rendered elements (elements with `display: none` are omitted; `visibility: hidden` is included).
-* **Reflow (Layout):** The browser calculates the exact geometry—width, height, and coordinates—of every node in the render tree.
-* **Repaint (Paint):** The browser fills in pixels for colors, borders, shadows, text, and images onto visual layers.
-* **Composite:** The browser draws different painted layers onto the screen in the correct stacking order (Z-index, transforms).
+- **DOM (Document Object Model):** The parsed tree structure of HTML elements.
+- **CSSOM (CSS Object Model):** The parsed tree of style rules applied to those elements.
+- **Render Tree:** The combination of DOM and CSSOM. It contains only visibly rendered elements (elements with `display: none` are omitted; `visibility: hidden` is included).
+- **Reflow (Layout):** The browser calculates the exact geometry—width, height, and coordinates—of every node in the render tree.
+- **Repaint (Paint):** The browser fills in pixels for colors, borders, shadows, text, and images onto visual layers.
+- **Composite:** The browser draws different painted layers onto the screen in the correct stacking order (Z-index, transforms).
 
 ---
 
@@ -49,13 +49,13 @@ CSS   ──▶  CSSOM Tree
 
 ### How to Minimize Reflows and Repaints
 
-* **Use `transform` and `opacity` for animations:** These bypass both Reflow and Paint by running directly on the GPU in the **Compositing** stage.
-* **Batch DOM modifications:** Use `DocumentFragment` or modify elements off-screen before appending them to the active DOM.
-* **Avoid layout thrashing:** Separate DOM read operations (e.g., `getBoundingClientRect()`, `scrollTop`) from DOM write operations (e.g., `element.style.width = ...`).
-* **Use `will-change` sparingly:** Informs the browser to promote an element to its own rendering layer ahead of time.
-* **Hide before large updates:** Setting an element to `display: none` triggers 1 reflow, lets you make multiple sub-tree updates, and unhiding triggers 1 reflow—rather than triggering reflows on each individual change.
+- **Use `transform` and `opacity` for animations:** These bypass both Reflow and Paint by running directly on the GPU in the **Compositing** stage.
+- **Batch DOM modifications:** Use `DocumentFragment` or modify elements off-screen before appending them to the active DOM.
+- **Avoid layout thrashing:** Separate DOM read operations (e.g., `getBoundingClientRect()`, `scrollTop`) from DOM write operations (e.g., `element.style.width = ...`).
+- **Use `will-change` sparingly:** Informs the browser to promote an element to its own rendering layer ahead of time.
+- **Hide before large updates:** Setting an element to `display: none` triggers 1 reflow, lets you make multiple sub-tree updates, and unhiding triggers 1 reflow—rather than triggering reflows on each individual change.
 
-******************************************
+---
 
 # **Reflow and Repaint in the Browser — React Performance**
 
@@ -63,9 +63,9 @@ Your notes are largely correct. This is an important topic for Senior React Deve
 
 **The key difference:**
 
-* **Reflow (Layout):** The browser recalculates the size and position of elements.
-* **Repaint (Paint):** The browser redraws the visual appearance of elements.
-* **Composite:** The browser combines rendered layers to display the final frame.
+- **Reflow (Layout):** The browser recalculates the size and position of elements.
+- **Repaint (Paint):** The browser redraws the visual appearance of elements.
+- **Composite:** The browser combines rendered layers to display the final frame.
 
 ## **1. Understand the browser rendering pipeline**
 
@@ -108,9 +108,9 @@ Combine layers and display the frame
 
 Important details:
 
-* `display: none` elements aren't included in the render tree.
-* `visibility: hidden` elements generally participate in layout but aren't visibly painted.
-* The browser doesn't necessarily rebuild the entire render tree for every change.
+- `display: none` elements aren't included in the render tree.
+- `visibility: hidden` elements generally participate in layout but aren't visibly painted.
+- The browser doesn't necessarily rebuild the entire render tree for every change.
 
 ## **2. What is Reflow (Layout)?**
 
@@ -127,10 +127,10 @@ box.style.height = "300px";
 
 The browser may need to calculate:
 
-* New width and height.
-* Element position.
-* Child element positions.
-* Whether surrounding elements need to move.
+- New width and height.
+- Element position.
+- Child element positions.
+- Whether surrounding elements need to move.
 
 [Frontend Byte #2 — What’s the Difference Between Reflow and Repaint? | by Sanjeevani Bhandari | Dec, 2025 | Medium](https://images.openai.com/static-rsc-4/1odk6WzaEAmWlLCfSUtSt2Jb5tYtebjvK0oEYXmk9-ZCtYLrl7eDjSSl5MDvQYQY5A0am7Bur6FBTZUuB_xuBL2HAYzuZwS2A17YJiuaN6zF81tDkE1RKGVhyVOneEyKC6sUf_C70mBhESS8bDmy2A_LeE9EBXvClWzPYKJoTKk?purpose=inline)
 
@@ -138,12 +138,12 @@ The browser may need to calculate:
 
 Common triggers:
 
-* Changing width or height.
-* Changing margin or padding.
-* Changing font size.
-* Adding or removing DOM elements.
-* Changing the display property.
-* Resizing the browser window.
+- Changing width or height.
+- Changing margin or padding.
+- Changing font size.
+- Adding or removing DOM elements.
+- Changing the display property.
+- Resizing the browser window.
 
 **Why expensive?** A layout change can affect other elements, so the browser may need to recalculate a larger part of the layout tree.
 
@@ -168,11 +168,11 @@ The browser needs to redraw the affected visual content, but the element's dimen
 
 Common triggers:
 
-* `color`
-* `background-color`
-* `box-shadow`
-* `border-color`
-* `visibility`
+- `color`
+- `background-color`
+- `box-shadow`
+- `border-color`
+- `visibility`
 
 A repaint is generally less expensive than a layout recalculation, although the actual cost depends on the area and complexity being painted.
 
@@ -210,7 +210,7 @@ This can force the browser to perform synchronous layout calculations repeatedly
 ```javascript
 const boxes = document.querySelectorAll(".box");
 
-boxes.forEach(box => {
+boxes.forEach((box) => {
   box.style.width = "200px";
 
   // Forces the browser to provide up-to-date layout
@@ -226,7 +226,7 @@ Repeated read/write operations can cause unnecessary layout calculations.
 const boxes = document.querySelectorAll(".box");
 
 // First: read all measurements
-const heights = Array.from(boxes, box => box.offsetHeight);
+const heights = Array.from(boxes, (box) => box.offsetHeight);
 
 // Then: write styles
 boxes.forEach((box, index) => {
@@ -242,19 +242,15 @@ React has its own rendering process, but the browser still has to calculate layo
 
 For example:
 
-```jsx
+```js
 function Box() {
   const [width, setWidth] = useState(200);
 
   return (
     <div>
-      <div style={{ width, height: 100 }}>
-        Content
-      </div>
+      <div style={{ width, height: 100 }}>Content</div>
 
-      <button onClick={() => setWidth(w => w + 50)}>
-        Increase Width
-      </button>
+      <button onClick={() => setWidth((w) => w + 50)}>Increase Width</button>
     </div>
   );
 }
@@ -270,9 +266,9 @@ When the button is clicked:
 
 **Senior interview point:** React optimization and browser rendering optimization are related but different.
 
-* `React.memo` can reduce unnecessary component rendering.
-* Reducing DOM updates can reduce browser rendering work.
-* CSS transforms can avoid layout recalculation for many animations.
+- `React.memo` can reduce unnecessary component rendering.
+- Reducing DOM updates can reduce browser rendering work.
+- CSS transforms can avoid layout recalculation for many animations.
 
 ## **7. How to optimize animations?**
 
@@ -316,12 +312,12 @@ Example:
 
 Other optimization techniques:
 
-* Batch DOM reads and writes.
-* Avoid unnecessary DOM manipulation.
-* Use CSS animations for suitable visual effects.
-* Use `will-change` sparingly; excessive layer promotion consumes memory.
-* Avoid animating layout properties when transform or opacity can achieve the same effect.
-* Use `requestAnimationFrame` for JavaScript-driven visual updates.
+- Batch DOM reads and writes.
+- Avoid unnecessary DOM manipulation.
+- Use CSS animations for suitable visual effects.
+- Use `will-change` sparingly; excessive layer promotion consumes memory.
+- Avoid animating layout properties when transform or opacity can achieve the same effect.
+- Use `requestAnimationFrame` for JavaScript-driven visual updates.
 
 ## **8. How does this affect Core Web Vitals?**
 

@@ -18,7 +18,7 @@ app.get("/api/users/profile", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 useEffect(() => {
   fetch("/api/users/profile")
     .then((res) => {
@@ -41,7 +41,7 @@ app.post("/api/products", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const createProduct = async (productData) => {
   const res = await fetch("/api/products", {
     method: "POST",
@@ -69,7 +69,7 @@ app.post("/api/export-pdf", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const triggerExport = async () => {
   const res = await fetch("/api/export-pdf", { method: "POST" });
   if (res.status === 202) {
@@ -92,7 +92,7 @@ app.delete("/api/items/:id", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const deleteItem = async (id) => {
   const res = await fetch(`/api/items/${id}`, { method: "DELETE" });
   if (res.status === 204) {
@@ -118,7 +118,7 @@ app.get("/old-api/v1/users", (req, res) => {
 - **Frontend (React):**
   > _Note: Browsers automatically follow 301 redirects transparently. The fetch response URL updates to the target._
 
-```jsx
+```js
 const fetchUsers = async () => {
   const res = await fetch("/old-api/v1/users");
   console.log(res.redirected); // true
@@ -139,7 +139,7 @@ app.get("/login-oauth", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const handleOAuthLogin = () => {
   // Direct window location navigation for temporary auth redirects
   window.location.href = "/login-oauth";
@@ -166,7 +166,7 @@ app.get("/api/static-config", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 // Browsers automatically handle 304 and supply cached body transparently
 useEffect(() => {
   fetch("/api/static-config")
@@ -195,7 +195,7 @@ app.post("/api/register", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const handleRegister = async (formData) => {
   const res = await fetch("/api/register", {
     method: "POST",
@@ -228,7 +228,7 @@ app.get("/api/dashboard", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const fetchDashboard = async () => {
   const res = await fetch("/api/dashboard", {
     headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
@@ -259,7 +259,7 @@ app.delete("/api/admin/users/:id", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const deleteUser = async (userId) => {
   const res = await fetch(`/api/admin/users/${userId}`, { method: "DELETE" });
   if (res.status === 403) {
@@ -284,7 +284,7 @@ app.get("/api/orders/:id", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const loadOrder = async (orderId) => {
   const res = await fetch(`/api/orders/${orderId}`);
   if (res.status === 404) {
@@ -311,7 +311,7 @@ app
 
 - **Frontend (React):**
 
-```jsx
+```js
 const updateContact = async () => {
   // Incorrectly using PUT on a POST-only endpoint
   const res = await fetch("/api/contact", { method: "PUT" });
@@ -335,7 +335,7 @@ app.post("/api/large-upload", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const uploadData = async (payload) => {
   const res = await fetch("/api/large-upload", {
     method: "POST",
@@ -369,7 +369,7 @@ app.get("/api/crash", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const fetchData = async () => {
   const res = await fetch("/api/crash");
   if (res.status === 500) {
@@ -391,7 +391,7 @@ app.patch("/api/users/avatar", (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const updateAvatar = async () => {
   const res = await fetch("/api/users/avatar", { method: "PATCH" });
   if (res.status === 501) {
@@ -411,19 +411,17 @@ app.get("/api/microservice-data", async (req, res) => {
     const microserviceRes = await fetch("http://internal-service:8080");
     if (!microserviceRes.ok) throw new Error("Bad Upstream");
   } catch (err) {
-    res
-      .status(502)
-      .json({
-        error:
-          "Bad Gateway: Upstream microservice unreachable or returned invalid response.",
-      });
+    res.status(502).json({
+      error:
+        "Bad Gateway: Upstream microservice unreachable or returned invalid response.",
+    });
   }
 });
 ```
 
 - **Frontend (React):**
 
-```jsx
+```js
 const fetchServiceData = async () => {
   const res = await fetch("/api/microservice-data");
   if (res.status === 502) {
@@ -452,7 +450,7 @@ app.use((req, res, next) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const handleApiCall = async () => {
   const res = await fetch("/api/data");
   if (res.status === 503) {
@@ -481,11 +479,9 @@ app.get("/api/slow-report", async (req, res) => {
     res.json(data);
   } catch (err) {
     if (err.name === "AbortError") {
-      res
-        .status(504)
-        .json({
-          error: "Gateway Timeout: Upstream database took too long to respond.",
-        });
+      res.status(504).json({
+        error: "Gateway Timeout: Upstream database took too long to respond.",
+      });
     }
   } finally {
     clearTimeout(timeout);
@@ -495,7 +491,7 @@ app.get("/api/slow-report", async (req, res) => {
 
 - **Frontend (React):**
 
-```jsx
+```js
 const generateReport = async () => {
   const res = await fetch("/api/slow-report");
   if (res.status === 504) {
@@ -656,7 +652,7 @@ export default api;
 
 ### 3. Consuming in a React Component with UI Error States
 
-```jsx
+```js
 // src/components/UserProfile.jsx
 import React, { useState, useEffect } from "react";
 import api from "../api/axiosClient";

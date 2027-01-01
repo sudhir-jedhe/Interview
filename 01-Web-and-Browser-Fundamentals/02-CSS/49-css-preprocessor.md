@@ -282,15 +282,11 @@ $primary-color: #2563eb;
 
 Use it in React:
 
-```jsx
+```js
 import "./Button.scss";
 
 function Button() {
-  return (
-    <button className="primary-button">
-      Submit
-    </button>
-  );
+  return <button className="primary-button">Submit</button>;
 }
 
 export default Button;
@@ -510,10 +506,7 @@ Example:
 $primary-color: #2563eb;
 
 .button {
-  background: color.adjust(
-    $primary-color,
-    $lightness: 15%
-  );
+  background: color.adjust($primary-color, $lightness: 15%);
 }
 ```
 
@@ -704,24 +697,18 @@ Because both use the global `.button` class, styles can conflict depending on th
 
 React component:
 
-```jsx
+```js
 import styles from "./Header.module.css";
 
 function Header() {
-  return (
-    <button className={styles.button}>
-      Submit
-    </button>
-  );
+  return <button className={styles.button}>Submit</button>;
 }
 ```
 
 The build tooling generates a locally scoped class name, for example:
 
 ```html
-<button class="Header_button_x7k2">
-  Submit
-</button>
+<button class="Header_button_x7k2">Submit</button>
 ```
 
 ### **C. Can we use CSS Modules with SASS?**
@@ -747,15 +734,11 @@ $primary-color: blue;
 
 React:
 
-```jsx
+```js
 import styles from "./Header.module.scss";
 
 function Header() {
-  return (
-    <button className={styles.button}>
-      Submit
-    </button>
-  );
+  return <button className={styles.button}>Submit</button>;
 }
 ```
 
@@ -814,8 +797,7 @@ $desktop: 1024px;
 }
 
 @mixin tablet {
-  @media (min-width: 768px) and
-         (max-width: bp.$tablet) {
+  @media (min-width: 768px) and (max-width: bp.$tablet) {
     @content;
   }
 }

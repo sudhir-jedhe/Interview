@@ -5,7 +5,7 @@ Two rules, enforced by convention + lint rule, not by the JS runtime itself:
 1. **Only call hooks at the top level.** Never inside loops, conditionals, or nested functions.
 2. **Only call hooks from React function components or other custom hooks.** Never from regular JS functions, class components, or outside the render flow.
 
-```jsx
+```js
 // Violates rule 1 — conditional hook call
 function Bad({ show }) {
   if (show) {
@@ -18,15 +18,15 @@ function Bad({ show }) {
 
 React tracks hook state by **call order**, not by variable name or any explicit identifier. Internally, each component instance has a linked list of "hook slots," and every render, React walks that list in the same sequence your hook calls appear in the function body, matching the first `useState` call this render to the first `useState` call last render, the second to the second, and so on.
 
-If a hook call is conditionally skipped on some renders, every hook call *after* it shifts by one slot, and React ends up matching the wrong stored state to the wrong `useState` call — corrupting state silently or throwing "Rendered more hooks than during the previous render." This is why hooks can never live inside `if` blocks, loops, or be called conditionally — the *number and order* of hook calls must be identical on every render of a given component instance.
+If a hook call is conditionally skipped on some renders, every hook call _after_ it shifts by one slot, and React ends up matching the wrong stored state to the wrong `useState` call — corrupting state silently or throwing "Rendered more hooks than during the previous render." This is why hooks can never live inside `if` blocks, loops, or be called conditionally — the _number and order_ of hook calls must be identical on every render of a given component instance.
 
-```jsx
+```js
 function Counter({ skip }) {
   // if `skip` toggles between renders, call order changes and React desyncs state
   if (!skip) {
     const [count, setCount] = useState(0);
   }
-  const [other, setOther] = useState('x'); // shifts slots when `skip` flips
+  const [other, setOther] = useState("x"); // shifts slots when `skip` flips
 }
 ```
 

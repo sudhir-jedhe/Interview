@@ -10,20 +10,20 @@ The Server Action validates data, introduces potential errors, and returns a str
 
 ```typescript
 // app/actions/todos.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
+import { z } from "zod";
 
 const TodoSchema = z.object({
   id: z.string(),
-  text: z.string().min(3, 'Todo must be at least 3 characters long'),
+  text: z.string().min(3, "Todo must be at least 3 characters long"),
   completed: z.boolean().default(false),
 });
 
 export type Todo = z.infer<typeof TodoSchema>;
 
 export type TodoActionState = {
-  status: 'idle' | 'success' | 'error';
+  status: "idle" | "success" | "error";
   todos: Todo[];
   error?: string | null;
   fieldErrors?: Record<string, string[]>;
@@ -31,9 +31,9 @@ export type TodoActionState = {
 
 export async function createTodoAction(
   prevState: TodoActionState,
-  formData: FormData
+  formData: FormData,
 ): Promise<TodoActionState> {
-  const text = formData.get('text') as string;
+  const text = formData.get("text") as string;
 
   // 1. Zod Validation
   const parsed = TodoSchema.safeParse({
@@ -45,18 +45,18 @@ export async function createTodoAction(
   if (!parsed.success) {
     return {
       ...prevState,
-      status: 'error',
-      error: 'Please fix validation errors.',
+      status: "error",
+      error: "Please fix validation errors.",
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
 
   // 2. Simulate potential server/network failure
-  if (parsed.data.text.toLowerCase().includes('fail')) {
+  if (parsed.data.text.toLowerCase().includes("fail")) {
     return {
       ...prevState,
-      status: 'error',
-      error: 'Server error: Simulated network failure on write.',
+      status: "error",
+      error: "Server error: Simulated network failure on write.",
     };
   }
 
@@ -66,13 +66,12 @@ export async function createTodoAction(
   // 3. Successful database insertion
   const newTodo = parsed.data;
   return {
-    status: 'success',
+    status: "success",
     todos: [...prevState.todos, newTodo],
     error: null,
     fieldErrors: undefined,
   };
 }
-
 ```
 
 ---
@@ -85,7 +84,7 @@ To trigger both `useOptimistic` and `useActionState` within a single transition:
 2. Wrap `formAction` in a custom `formSubmitHandler` using `startTransition`.
 3. Call `setOptimisticTodos` immediately inside the transition before invoking `formAction(formData)`.
 
-```tsx
+```js
 // app/components/OptimisticTodoManager.tsx
 'use client';
 
@@ -219,7 +218,7 @@ export function OptimisticTodoManager({ initialTodos }: Props) {
 
 ### Step 3: Server Component Page Setup
 
-```tsx
+```js
 // app/todos/page.tsx (Server Component)
 import { OptimisticTodoManager } from '@/app/components/OptimisticTodoManager';
 import type { Todo } from '@/app/actions/todos';
@@ -243,7 +242,7 @@ export default async function TodosPage() {
 
 ### How Error Rollback & State Synchronization Work
 
-1. **Keystroke / Submit:** When the user clicks *Add*, `setOptimisticTodos` immediately pushes the new item to `optimisticTodos`. The item paints on screen with 50% opacity and a `"Saving..."` badge.
+1. **Keystroke / Submit:** When the user clicks _Add_, `setOptimisticTodos` immediately pushes the new item to `optimisticTodos`. The item paints on screen with 50% opacity and a `"Saving..."` badge.
 2. **Success Flow:** If the Server Action succeeds, `useActionState` receives the new server-confirmed state `{ todos: [...prev, newTodo] }`. When the transition ends, `useOptimistic` reconciles against the newly updated base state, replacing the temporary ID (`temp-uuid`) with the real database ID without layout shifts.
 3. **Failure / Rollback Flow:** If the Server Action throws or returns `{ status: 'error' }`, `state.todos` does not include the new item. When the transition concludes, `useOptimistic` automatically drops the temporary item and snaps back to the original `state.todos`, while `state.error` is populated to render the error banner.
 
@@ -398,15 +397,13 @@ You can also track a submission ID or previous successful result to determine wh
 Your client uses:
 
 ```typescript
-const text = (
-  formData.get("text") as string
-)?.trim();
+const text = (formData.get("text") as string)?.trim();
 ```
 
 But the Server Action validates the original value:
 
 ```typescript
-text: z.string().min(3)
+text: z.string().min(3);
 ```
 
 This can produce inconsistent behavior.
@@ -418,9 +415,7 @@ Use normalization in the schema:
 ```typescript
 const TodoSchema = z.object({
   id: z.string(),
-  text: z.string()
-    .trim()
-    .min(3, "Todo must contain at least 3 characters"),
+  text: z.string().trim().min(3, "Todo must contain at least 3 characters"),
   completed: z.boolean().default(false),
 });
 ```

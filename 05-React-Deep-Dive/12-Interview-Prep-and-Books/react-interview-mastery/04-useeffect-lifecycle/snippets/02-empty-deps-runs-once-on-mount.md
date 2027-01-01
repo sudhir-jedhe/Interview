@@ -1,9 +1,9 @@
 # Empty Dependency Array — Runs Once, on Mount Only
 
-```jsx
+```js
 function MountLogger() {
   React.useEffect(() => {
-    console.log('mounted');
+    console.log("mounted");
   }, []);
   return <p>Loaded</p>;
 }

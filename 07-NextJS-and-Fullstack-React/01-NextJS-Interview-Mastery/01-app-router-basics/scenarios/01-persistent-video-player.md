@@ -6,7 +6,7 @@ Product complains that with the current implementation, every time a user clicks
 
 **Approach:** The root cause is almost always that the player is being rendered inside `page.tsx` (or a component that only exists on some pages) instead of a shared `layout.tsx`. Anything rendered inside `page.tsx` unmounts and remounts on every navigation, because `page.tsx` is precisely the part of the tree the App Router replaces. The fix is to lift the player into `app/course/[id]/layout.tsx`, which persists across navigation between all lesson routes nested under that course ID.
 
-```tsx
+```js
 // app/course/[id]/layout.tsx
 import { PersistentPlayer } from './PersistentPlayer'
 
@@ -27,7 +27,7 @@ export default function CourseLayout({
 }
 ```
 
-```tsx
+```js
 // app/course/[id]/PersistentPlayer.tsx
 'use client'
 import { useRef } from 'react'
@@ -41,4 +41,4 @@ export function PersistentPlayer({ courseId }: { courseId: string }) {
 }
 ```
 
-One caveat to flag to the team: this only holds for navigation *within* `/course/[id]/*` — going from one course to a different course (`id` changes) means a different `params.id`, and since the segment matched by `[id]` itself changes, React treats it as a different route tree position and remounts the layout (and the player) fresh. If you need the player to survive across different course IDs too, it needs to live even higher, e.g. in the root layout, with the course ID passed down via client state instead of route params.
+One caveat to flag to the team: this only holds for navigation _within_ `/course/[id]/*` — going from one course to a different course (`id` changes) means a different `params.id`, and since the segment matched by `[id]` itself changes, React treats it as a different route tree position and remounts the layout (and the player) fresh. If you need the player to survive across different course IDs too, it needs to live even higher, e.g. in the root layout, with the course ID passed down via client state instead of route params.

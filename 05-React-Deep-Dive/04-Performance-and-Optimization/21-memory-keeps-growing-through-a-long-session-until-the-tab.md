@@ -8,9 +8,9 @@ Here is what is actually holding onto the memory and preventing garbage collecti
 
 The component unmounts and removes its DOM elements from the page tree, but JavaScript still holds a reference to a single child node. Because every DOM node maintains a pointer to its parent and root, **holding one `<div>` retains the entire unmounted component tree**.
 
-* **Third-Party Widgets:** Charting libraries (Chart.js, Highcharts), map SDKs (Mapbox, Leaflet), or code editors (Monaco) attach internal references to canvas/container elements and keep rendering loops active if their `.destroy()` method is not invoked.
-* **Storing DOM in State/Store:** Storing elements, event objects (`event.target`), or raw `ref.current` inside a global state store (Redux, Zustand) or module-level array.
-* **`console.log` in Development:** Modern browser consoles retain active heap references to any logged DOM node or object until the console is cleared.
+- **Third-Party Widgets:** Charting libraries (Chart.js, Highcharts), map SDKs (Mapbox, Leaflet), or code editors (Monaco) attach internal references to canvas/container elements and keep rendering loops active if their `.destroy()` method is not invoked.
+- **Storing DOM in State/Store:** Storing elements, event objects (`event.target`), or raw `ref.current` inside a global state store (Redux, Zustand) or module-level array.
+- **`console.log` in Development:** Modern browser consoles retain active heap references to any logged DOM node or object until the console is cleared.
 
 ---
 
@@ -20,11 +20,11 @@ V8 creates a **single shared closure context** for all functions declared in the
 
 ```typescript
 function setupComponent() {
-  const massiveDataArray = new Array(1_000_000).fill('leak'); // 10MB+
+  const massiveDataArray = new Array(1_000_000).fill("leak"); // 10MB+
 
   // Leaked callback:
-  window.addEventListener('resize', () => {
-    console.log('resized'); // Doesn't use massiveDataArray
+  window.addEventListener("resize", () => {
+    console.log("resized"); // Doesn't use massiveDataArray
   });
 
   // Unused closure in same scope:
@@ -32,30 +32,29 @@ function setupComponent() {
     return massiveDataArray; // Forces V8 to keep massiveDataArray in the shared scope!
   };
 }
-
 ```
 
-* **The Result:** Because `unused` references `massiveDataArray`, V8 bundles `massiveDataArray` into the shared lexical context. Since the `resize` listener is never removed, `massiveDataArray` can never be garbage-collected.
+- **The Result:** Because `unused` references `massiveDataArray`, V8 bundles `massiveDataArray` into the shared lexical context. Since the `resize` listener is never removed, `massiveDataArray` can never be garbage-collected.
 
 ---
 
 ### 3. Duplicated Event Listeners & Global Subscriptions
 
-* **Event Emitter Leaks:** Subscribing to an app-level event bus, WebSocket manager, or PubSub system (`bus.on('event', handler)`) inside a component or hook where the listener is re-registered on re-renders or token refreshes without unsubscribing.
-* **WebSocket / SSE Reconnection Loops:** Every time the network blips and reconnects, new message listeners are attached to the socket instance without tearing down the old ones.
+- **Event Emitter Leaks:** Subscribing to an app-level event bus, WebSocket manager, or PubSub system (`bus.on('event', handler)`) inside a component or hook where the listener is re-registered on re-renders or token refreshes without unsubscribing.
+- **WebSocket / SSE Reconnection Loops:** Every time the network blips and reconnects, new message listeners are attached to the socket instance without tearing down the old ones.
 
 ---
 
 ### 4. Unbounded Module-Level Caches (Strong Maps)
 
-* **`Map` instead of `WeakMap`:** Using a standard `new Map()` or `new Set()` at the module level to memoize functions, cache processed data, or track active request abort controllers. Standard `Map` keys and values hold strong references and will never be garbage collected.
-* **Unbounded React Query / Apollo Cache:** High-frequency polling or searching dynamic query keys without configuring `gcTime` (garbage collection time) or cache eviction limits causes the client cache to store every historical response in RAM indefinitely.
+- **`Map` instead of `WeakMap`:** Using a standard `new Map()` or `new Set()` at the module level to memoize functions, cache processed data, or track active request abort controllers. Standard `Map` keys and values hold strong references and will never be garbage collected.
+- **Unbounded React Query / Apollo Cache:** High-frequency polling or searching dynamic query keys without configuring `gcTime` (garbage collection time) or cache eviction limits causes the client cache to store every historical response in RAM indefinitely.
 
 ---
 
 ### 5. Session Replay & Telemetry Buffering
 
-* **Session Recorders (Sentry Replay, LogRocket, Hotjar):** Tools that record DOM mutations buffer mutation events and snapshot trees in memory before batch-uploading. If network requests slow down or the DOM undergoes high-frequency updates, these buffers grow continuously until memory is exhausted.
+- **Session Recorders (Sentry Replay, LogRocket, Hotjar):** Tools that record DOM mutations buffer mutation events and snapshot trees in memory before batch-uploading. If network requests slow down or the DOM undergoes high-frequency updates, these buffers grow continuously until memory is exhausted.
 
 ---
 
@@ -71,16 +70,16 @@ function setupComponent() {
 
 #### Step 2: Compare Snapshots & Find Retainers
 
-1. Select **Snapshot 3** and switch the perspective dropdown from *Summary* to **Comparison** (comparing against Snapshot 1).
+1. Select **Snapshot 3** and switch the perspective dropdown from _Summary_ to **Comparison** (comparing against Snapshot 1).
 2. Sort by **# Alloc** or **Size Delta** descending.
 3. In the class filter, search for:
 
-* `Detached`: Look for `Detached HTMLDivElement` or `Detached FiberNode`.
-* `closure`: Inspect retained function contexts.
+- `Detached`: Look for `Detached HTMLDivElement` or `Detached FiberNode`.
+- `closure`: Inspect retained function contexts.
 
 1. Expand the leaked object and inspect the bottom **Retainers panel** (look for lines in **bold yellow/red**):
 
-* This traces the exact chain of references leading from the garbage collection root (`Window` or global `Map`) to your component.
+- This traces the exact chain of references leading from the garbage collection root (`Window` or global `Map`) to your component.
 
 How do I read and interpret the Chrome DevTools Retainers tree to fix detached DOM memory leaks?
 
@@ -96,7 +95,7 @@ Here is how to interpret the Chrome DevTools **Retainers Tree** to trace leaks b
 2. Click **Collect garbage** (the trash can icon) $\rightarrow$ Take **Snapshot 1** (Baseline).
 3. Perform the leaky action (e.g., open a modal, mount a complex component, then close/unmount it).
 4. Click **Collect garbage** again $\rightarrow$ Take **Snapshot 2**.
-5. Select **Snapshot 2** and change the view dropdown at the top from *Summary* to **Comparison** (comparing against *Snapshot 1*).
+5. Select **Snapshot 2** and change the view dropdown at the top from _Summary_ to **Comparison** (comparing against _Snapshot 1_).
 6. In the **Class filter**, type `Detached`:
 
 ```text
@@ -115,9 +114,9 @@ Click on any leaked detached element (e.g., `@183921`). The bottom half of the s
 
 The Retainers tree works **from the bottom up**:
 
-* **Top line:** The leaked detached object you selected.
-* **Middle lines:** The chain of references holding it in memory.
-* **Bottom line:** The **GC Root** (usually `Window`, a module closure, or an active event listener) that refuses to let it go.
+- **Top line:** The leaked detached object you selected.
+- **Middle lines:** The chain of references holding it in memory.
+- **Bottom line:** The **GC Root** (usually `Window`, a module closure, or an active event listener) that refuses to let it go.
 
 ```text
 Retainers Panel
@@ -158,17 +157,16 @@ Retainers Tree:
 
 ```
 
-* **Diagnosis:** A charting library or resize listener was mounted, but the cleanup function did not call `.destroy()` or `removeEventListener`.
-* **Fix:**
+- **Diagnosis:** A charting library or resize listener was mounted, but the cleanup function did not call `.destroy()` or `removeEventListener`.
+- **Fix:**
 
-```tsx
+```js
 useEffect(() => {
   const chart = new Chart(canvasRef.current, config);
   return () => {
     chart.destroy(); // Releases DOM references inside the library
   };
 }, []);
-
 ```
 
 ---
@@ -184,10 +182,10 @@ Retainers Tree:
 
 ```
 
-* **Diagnosis:** A `setInterval` or long-lived callback was created in the same scope as a variable holding the DOM element. Even if the interval never calls `rootElement`, V8 preserves the entire lexical scope.
-* **Fix:** Clear timers on unmount and avoid defining long-lived listeners inside component render closures:
+- **Diagnosis:** A `setInterval` or long-lived callback was created in the same scope as a variable holding the DOM element. Even if the interval never calls `rootElement`, V8 preserves the entire lexical scope.
+- **Fix:** Clear timers on unmount and avoid defining long-lived listeners inside component render closures:
 
-```tsx
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     fetchLatestTelemetry();
@@ -195,7 +193,6 @@ useEffect(() => {
 
   return () => clearInterval(timer); // Release timer from Window root
 }, []);
-
 ```
 
 ---
@@ -211,10 +208,10 @@ Retainers Tree:
 
 ```
 
-* **Diagnosis:** An `IntersectionObserver` or `ResizeObserver` observed the element when mounted, but `observer.unobserve(element)` or `observer.disconnect()` was never called when the component unmounted.
-* **Fix:**
+- **Diagnosis:** An `IntersectionObserver` or `ResizeObserver` observed the element when mounted, but `observer.unobserve(element)` or `observer.disconnect()` was never called when the component unmounted.
+- **Fix:**
 
-```tsx
+```js
 useEffect(() => {
   const observer = new IntersectionObserver((entries) => { ... });
   if (elementRef.current) observer.observe(elementRef.current);

@@ -43,7 +43,7 @@ Mountain
 
 ## Search State
 
-```jsx
+```js
 const [search, setSearch] = useState("");
 ```
 
@@ -51,7 +51,7 @@ const [search, setSearch] = useState("");
 
 ## Search Input
 
-```jsx
+```js
 <input
   type="text"
   placeholder="Search images..."
@@ -64,7 +64,7 @@ const [search, setSearch] = useState("");
 
 ## Filter Images
 
-```jsx
+```js
 const filteredImages = images.filter((image) =>
   image.title.toLowerCase().includes(search.toLowerCase()),
 );
@@ -74,7 +74,7 @@ const filteredImages = images.filter((image) =>
 
 ## Render
 
-```jsx
+```js
 <Gallery images={filteredImages} />
 ```
 
@@ -112,4 +112,3 @@ Forest
 ```
 
 ---
-

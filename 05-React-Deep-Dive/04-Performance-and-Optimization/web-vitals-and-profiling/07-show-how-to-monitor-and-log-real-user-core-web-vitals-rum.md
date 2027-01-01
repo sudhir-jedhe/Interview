@@ -19,17 +19,17 @@ Create a utility module that listens for metrics and flushes them reliably witho
 
 ```typescript
 // src/reportWebVitals.ts
-import { onCLS, onINP, onLCP, onFCP, onTTFB, type Metric } from 'web-vitals';
+import { onCLS, onINP, onLCP, onFCP, onTTFB, type Metric } from "web-vitals";
 
-const ANALYTICS_ENDPOINT = '/api/analytics/vitals';
+const ANALYTICS_ENDPOINT = "/api/analytics/vitals";
 
 function sendToAnalytics(metric: Metric) {
   const body = JSON.stringify({
-    name: metric.name,                  // 'LCP' | 'INP' | 'CLS' | 'FCP' | 'TTFB'
-    value: metric.value,                // Numeric score (e.g. milliseconds or shift score)
-    rating: metric.rating,              // 'good' | 'needs-improvement' | 'poor'
-    delta: metric.delta,                // Change since last measurement
-    id: metric.id,                      // Unique ID for current page load
+    name: metric.name, // 'LCP' | 'INP' | 'CLS' | 'FCP' | 'TTFB'
+    value: metric.value, // Numeric score (e.g. milliseconds or shift score)
+    rating: metric.rating, // 'good' | 'needs-improvement' | 'poor'
+    delta: metric.delta, // Change since last measurement
+    id: metric.id, // Unique ID for current page load
     navigationType: metric.navigationType, // 'navigate' | 'reload' | 'back-forward' | 'prerender'
     page: window.location.pathname,
     timestamp: Date.now(),
@@ -41,9 +41,9 @@ function sendToAnalytics(metric: Metric) {
   } else {
     fetch(ANALYTICS_ENDPOINT, {
       body,
-      method: 'POST',
+      method: "POST",
       keepalive: true,
-      headers: { 'Content-Type': 'application/json' },
+      headers: { "Content-Type": "application/json" },
     });
   }
 }
@@ -56,7 +56,6 @@ export function initWebVitals(onPerfEntry = sendToAnalytics) {
   onFCP(onPerfEntry);
   onTTFB(onPerfEntry);
 }
-
 ```
 
 ---
@@ -98,27 +97,26 @@ initWebVitals((metric) => {
 
 If you use the Next.js App Router, Next.js provides the `useReportWebVitals` hook natively without needing manual `web-vitals` setup:
 
-```tsx
+```js
 // app/_components/WebVitals.tsx
-'use client';
+"use client";
 
-import { useReportWebVitals } from 'next/web-vitals';
+import { useReportWebVitals } from "next/web-vitals";
 
 export function WebVitals() {
   useReportWebVitals((metric) => {
     const body = JSON.stringify(metric);
-    const url = '/api/analytics/vitals';
+    const url = "/api/analytics/vitals";
 
     if (navigator.sendBeacon) {
       navigator.sendBeacon(url, body);
     } else {
-      fetch(url, { body, method: 'POST', keepalive: true });
+      fetch(url, { body, method: "POST", keepalive: true });
     }
   });
 
   return null;
 }
-
 ```
 
 Add `<WebVitals/>` to your root layout (`app/layout.tsx`).
@@ -130,12 +128,20 @@ Add `<WebVitals/>` to your root layout (`app/layout.tsx`).
 To identify the exact DOM node or script causing high INP, LCP, or CLS, import from `web-vitals/attribution`:
 
 ```typescript
-import { onINP, onLCP, onCLS, type INP墮MetricWithAttribution } from 'web-vitals/attribution';
+import {
+  onINP,
+  onLCP,
+  onCLS,
+  type INP墮MetricWithAttribution,
+} from "web-vitals/attribution";
 
 onINP((metric) => {
-  console.log('Slowest interaction target:', metric.attribution.interactionTarget);
-  console.log('Interaction type:', metric.attribution.interactionType); // 'pointer' | 'keyboard'
-  console.log('Load/Event delays:', {
+  console.log(
+    "Slowest interaction target:",
+    metric.attribution.interactionTarget,
+  );
+  console.log("Interaction type:", metric.attribution.interactionType); // 'pointer' | 'keyboard'
+  console.log("Load/Event delays:", {
     inputDelay: metric.attribution.inputDelay,
     processingDuration: metric.attribution.processingDuration,
     presentationDelay: metric.attribution.presentationDelay,
@@ -143,8 +149,7 @@ onINP((metric) => {
 });
 
 onLCP((metric) => {
-  console.log('LCP Element selector:', metric.attribution.element);
-  console.log('LCP Resource URL:', metric.attribution.url);
+  console.log("LCP Element selector:", metric.attribution.element);
+  console.log("LCP Resource URL:", metric.attribution.url);
 });
-
 ```

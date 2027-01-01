@@ -36,11 +36,10 @@ Limits layout recalculations to specific sections of the page.
 
 # 8. Memoize React Components
 
-```jsx
+```js
 export default React.memo(Row);
 ```
 
 Reduces unnecessary rerenders.
 
 ---
-

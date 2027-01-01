@@ -6,7 +6,7 @@ Two smaller React 18 hooks worth knowing by name and purpose, even though they c
 
 `useId` generates a stable, unique ID string, primarily for accessibility attributes (`aria-describedby`, label/input pairing) that must match between server-rendered and client-hydrated HTML:
 
-```jsx
+```js
 function LabeledInput() {
   const id = useId();
   return (
@@ -28,11 +28,11 @@ Most app code doesn't call it directly; it's primarily a low-level primitive tha
 
 ## useEffect vs. useSyncExternalStore for external stores
 
-| Aspect | `useEffect` + `useState` (manual subscription) | `useSyncExternalStore` |
-| --- | --- | --- |
-| Concurrent-rendering safety | Can "tear" — different components may read inconsistent snapshots mid-concurrent-render | Designed specifically to avoid tearing, guarantees a consistent snapshot |
-| Boilerplate | You write subscribe/unsubscribe and state syncing yourself | Purpose-built hook, less code once you know the API |
-| When to use | Rare cases where you're not actually reading a shared external mutable store | Any time you subscribe a component to state that lives outside React (browser APIs, external stores, some state libraries) |
-| Common mistake | Using `useEffect` to sync external store state, which works most of the time but can subtly tear under concurrent features | Reaching for it for ordinary React state, where it's unnecessary — it's meant for genuinely external stores |
+| Aspect                      | `useEffect` + `useState` (manual subscription)                                                                             | `useSyncExternalStore`                                                                                                     |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Concurrent-rendering safety | Can "tear" — different components may read inconsistent snapshots mid-concurrent-render                                    | Designed specifically to avoid tearing, guarantees a consistent snapshot                                                   |
+| Boilerplate                 | You write subscribe/unsubscribe and state syncing yourself                                                                 | Purpose-built hook, less code once you know the API                                                                        |
+| When to use                 | Rare cases where you're not actually reading a shared external mutable store                                               | Any time you subscribe a component to state that lives outside React (browser APIs, external stores, some state libraries) |
+| Common mistake              | Using `useEffect` to sync external store state, which works most of the time but can subtly tear under concurrent features | Reaching for it for ordinary React state, where it's unnecessary — it's meant for genuinely external stores                |
 
 Most app developers won't call `useSyncExternalStore` directly — it mainly matters when writing or evaluating a state-management library's internals.

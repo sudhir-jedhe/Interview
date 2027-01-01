@@ -2,7 +2,7 @@
 
 If independent APIs are required, use `Promise.allSettled()` so one failed widget doesn't prevent other widgets from displaying.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Dashboard() {
@@ -17,23 +17,22 @@ function Dashboard() {
         "portfolio",
         "investments",
         "transactions",
-        "insurance"
+        "insurance",
       ];
 
       try {
         const results = await Promise.allSettled(
           endpoints.map(async (endpoint) => {
-            const response = await fetch(
-              `/api/${endpoint}`,
-              { signal: controller.signal }
-            );
+            const response = await fetch(`/api/${endpoint}`, {
+              signal: controller.signal,
+            });
 
             if (!response.ok) {
               throw new Error(`${endpoint} API failed`);
             }
 
             return response.json();
-          })
+          }),
         );
 
         if (controller.signal.aborted) return;
@@ -43,14 +42,10 @@ function Dashboard() {
         endpoints.forEach((endpoint, index) => {
           const item = results[index];
 
-          result[endpoint] =
-            item.status === "fulfilled"
-              ? item.value
-              : null;
+          result[endpoint] = item.status === "fulfilled" ? item.value : null;
         });
 
         setDashboardData(result);
-
       } catch (error) {
         if (error.name !== "AbortError") {
           console.error(error);
@@ -65,7 +60,6 @@ function Dashboard() {
     fetchDashboard();
 
     return () => controller.abort();
-
   }, []);
 
   if (loading) return <p>Loading dashboard...</p>;
@@ -91,4 +85,3 @@ function Dashboard() {
   );
 }
 ```
-

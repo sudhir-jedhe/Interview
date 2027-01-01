@@ -1,6 +1,6 @@
 # DragNDrop
 
-```jsx
+```js
 import React, { Component } from "react";
 import {
   sortableContainer,

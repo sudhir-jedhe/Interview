@@ -15,13 +15,13 @@ const createStore = (reducer, initialState) => {
     subscribe: (listener) => {
       listeners.push(listener);
       return () => {
-        listeners = listeners.filter((l) => l !== listener);  // This should be updated to modify `listeners` correctly
+        listeners = listeners.filter((l) => l !== listener); // This should be updated to modify `listeners` correctly
       };
     },
     getState: () => state,
     dispatch: (action) => {
       state = reducer(state, action);
-      listeners.forEach((listener) => listener());  // Notify all listeners after state change
+      listeners.forEach((listener) => listener()); // Notify all listeners after state change
     },
   };
 };
@@ -48,7 +48,7 @@ In the `subscribe` function, you have a bug when unsubscribing a listener. The `
 return () => {
   const index = listeners.indexOf(listener);
   if (index > -1) {
-    listeners.splice(index, 1);  // Remove the listener from the array
+    listeners.splice(index, 1); // Remove the listener from the array
   }
 };
 ```
@@ -142,13 +142,13 @@ const createStore = (reducer, initialState) => {
     subscribe: (listener) => {
       listeners.push(listener);
       return () => {
-        listeners = listeners.filter((l) => l !== listener);  // Fix unsubscribe
+        listeners = listeners.filter((l) => l !== listener); // Fix unsubscribe
       };
     },
     getState: () => state,
     dispatch: (action) => {
       state = reducer(state, action);
-      listeners.forEach((listener) => listener());  // Notify listeners after state change
+      listeners.forEach((listener) => listener()); // Notify listeners after state change
     },
   };
 };
@@ -201,7 +201,7 @@ console.log(store.getState()); // { user: { id: 1, name: 'Yomesh Gupta' } }
 
 This pattern is a simplified version of Redux’s state management approach, and it helps understand how state changes and updates propagate through the application.
 
-***********************************
+---
 
 # **Custom Redux Store – Complete JavaScript Explanation**
 
@@ -276,10 +276,10 @@ subscribe: (listener) => {
 
   return () => {
     listeners = listeners.filter(
-      currentListener => currentListener !== listener
+      (currentListener) => currentListener !== listener,
     );
   };
-}
+};
 ```
 
 This method does two things:
@@ -305,7 +305,7 @@ This is a closure-based cleanup mechanism. The returned function retains access 
 ### **D. Get state**
 
 ```javascript
-getState: () => state
+getState: () => state;
 ```
 
 Returns the current state without exposing a method to directly change the store's state.
@@ -316,8 +316,8 @@ Returns the current state without exposing a method to directly change the store
 dispatch: (action) => {
   state = reducer(state, action);
 
-  listeners.forEach(listener => listener());
-}
+  listeners.forEach((listener) => listener());
+};
 ```
 
 This is the central operation.
@@ -339,7 +339,7 @@ This version is incorrect:
 const listeners = [];
 
 return () => {
-  listeners = listeners.filter(listener => listener !== callback);
+  listeners = listeners.filter((listener) => listener !== callback);
 };
 ```
 
@@ -353,9 +353,7 @@ Two valid solutions:
 let listeners = [];
 
 return () => {
-  listeners = listeners.filter(
-    listener => listener !== callback
-  );
+  listeners = listeners.filter((listener) => listener !== callback);
 };
 ```
 
@@ -412,7 +410,7 @@ A good store implementation uses a snapshot of the listeners for each dispatch:
 ```javascript
 const currentListeners = listeners.slice();
 
-currentListeners.forEach(listener => {
+currentListeners.forEach((listener) => {
   listener();
 });
 ```
@@ -437,7 +435,7 @@ function userReducer(state = {}, action) {
     case "ADD_USER":
       return {
         ...state,
-        user: action.payload
+        user: action.payload,
       };
 
     default:
@@ -501,7 +499,7 @@ function createStore(reducer, preloadedState) {
 
   // Initialize the store through the reducer.
   state = reducer(preloadedState, {
-    type: "@@redux/INIT"
+    type: "@@redux/INIT",
   });
 
   if (state === undefined) {
@@ -510,9 +508,7 @@ function createStore(reducer, preloadedState) {
 
   function getState() {
     if (isReducing) {
-      throw new Error(
-        "Cannot get state while reducer is executing"
-      );
+      throw new Error("Cannot get state while reducer is executing");
     }
 
     return state;
@@ -524,9 +520,7 @@ function createStore(reducer, preloadedState) {
     }
 
     if (isReducing) {
-      throw new Error(
-        "Cannot subscribe while reducer is executing"
-      );
+      throw new Error("Cannot subscribe while reducer is executing");
     }
 
     listeners.push(listener);
@@ -537,9 +531,7 @@ function createStore(reducer, preloadedState) {
       if (!subscribed) return;
 
       if (isReducing) {
-        throw new Error(
-          "Cannot unsubscribe while reducer is executing"
-        );
+        throw new Error("Cannot unsubscribe while reducer is executing");
       }
 
       subscribed = false;
@@ -559,15 +551,11 @@ function createStore(reducer, preloadedState) {
       Array.isArray(action) ||
       action.type === undefined
     ) {
-      throw new TypeError(
-        "Actions must be objects with a type"
-      );
+      throw new TypeError("Actions must be objects with a type");
     }
 
     if (isReducing) {
-      throw new Error(
-        "Reducers cannot dispatch actions"
-      );
+      throw new Error("Reducers cannot dispatch actions");
     }
 
     try {
@@ -576,9 +564,7 @@ function createStore(reducer, preloadedState) {
       const nextState = reducer(state, action);
 
       if (nextState === undefined) {
-        throw new Error(
-          "Reducer returned undefined"
-        );
+        throw new Error("Reducer returned undefined");
       }
 
       state = nextState;
@@ -588,7 +574,7 @@ function createStore(reducer, preloadedState) {
 
     const currentListeners = listeners.slice();
 
-    currentListeners.forEach(listener => {
+    currentListeners.forEach((listener) => {
       listener();
     });
 
@@ -598,14 +584,14 @@ function createStore(reducer, preloadedState) {
   return {
     getState,
     subscribe,
-    dispatch
+    dispatch,
   };
 }
 ```
 
 Important
 
- This is an educational Redux-like implementation, not a complete replacement for Redux. It omits middleware, enhancers, observable interoperability, and some of Redux's internal subscription mechanics. It also uses a simplified initialization action.
+This is an educational Redux-like implementation, not a complete replacement for Redux. It omits middleware, enhancers, observable interoperability, and some of Redux's internal subscription mechanics. It also uses a simplified initialization action.
 
 ### **Test the implementation**
 
@@ -615,13 +601,13 @@ function rootReducer(state = {}, action) {
     case "ADD_USER":
       return {
         ...state,
-        user: action.payload
+        user: action.payload,
       };
 
     case "REMOVE_USER":
       return {
         ...state,
-        user: null
+        user: null,
       };
 
     default:
@@ -641,14 +627,14 @@ store.dispatch({
   type: "ADD_USER",
   payload: {
     id: 1,
-    name: "John"
-  }
+    name: "John",
+  },
 });
 
 unsubscribe();
 
 store.dispatch({
-  type: "REMOVE_USER"
+  type: "REMOVE_USER",
 });
 ```
 
@@ -684,8 +670,8 @@ store.dispatch({
   type: "ADD_USER",
   payload: {
     id: 101,
-    name: "Sarah"
-  }
+    name: "Sarah",
+  },
 });
 
 console.log(store.getState());
@@ -737,16 +723,16 @@ Consider:
 ```javascript
 const previousState = {
   user: {
-    name: "John"
-  }
+    name: "John",
+  },
 };
 
 const nextState = {
   ...previousState,
   user: {
     ...previousState.user,
-    name: "Sarah"
-  }
+    name: "Sarah",
+  },
 };
 ```
 
@@ -789,11 +775,11 @@ Side effects belong in middleware, thunks, listener middleware, or other appropr
 
 In modern React applications, use React-Redux rather than manually subscribing to the store in every component.
 
-```jsx
+```js
 import { useSelector, useDispatch } from "react-redux";
 
 function UserProfile() {
-  const user = useSelector(state => state.user);
+  const user = useSelector((state) => state.user);
   const dispatch = useDispatch();
 
   const addUser = () => {
@@ -801,8 +787,8 @@ function UserProfile() {
       type: "ADD_USER",
       payload: {
         id: 1,
-        name: "John"
-      }
+        name: "John",
+      },
     });
   };
 
@@ -810,9 +796,7 @@ function UserProfile() {
     <div>
       <h2>{user?.name}</h2>
 
-      <button onClick={addUser}>
-        Add User
-      </button>
+      <button onClick={addUser}>Add User</button>
     </div>
   );
 }
@@ -860,7 +844,7 @@ function useCustomStore(store, selector) {
   const state = useSyncExternalStore(
     store.subscribe,
     store.getState,
-    store.getState
+    store.getState,
   );
 
   return selector(state);
@@ -943,21 +927,19 @@ With Redux:
 const initialState = {
   user: {
     id: 101,
-    name: "John"
+    name: "John",
   },
   account: {
-    balance: 50000
+    balance: 50000,
   },
-  transactions: []
+  transactions: [],
 };
 ```
 
 All components can access the shared state.
 
 ```javascript
-const balance = useSelector(
-  state => state.account.balance
-);
+const balance = useSelector((state) => state.account.balance);
 ```
 
 ### **Benefits**
@@ -1044,8 +1026,8 @@ Example:
 ```javascript
 const initialState = {
   user: {
-    name: "John"
-  }
+    name: "John",
+  },
 };
 
 function reducer(state = initialState, action) {
@@ -1067,7 +1049,7 @@ const previousState = initialState;
 
 const nextState = reducer(initialState, {
   type: "UPDATE_NAME",
-  payload: "Sarah"
+  payload: "Sarah",
 });
 
 console.log(previousState.user.name);
@@ -1097,8 +1079,8 @@ function reducer(state = initialState, action) {
         ...state,
         user: {
           ...state.user,
-          name: action.payload
-        }
+          name: action.payload,
+        },
       };
 
     default:
@@ -1122,13 +1104,13 @@ Example:
 const userSlice = createSlice({
   name: "user",
   initialState: {
-    name: "John"
+    name: "John",
   },
   reducers: {
     updateName(state, action) {
       state.name = action.payload;
-    }
-  }
+    },
+  },
 });
 ```
 
@@ -1150,7 +1132,7 @@ const unsubscribe = store.subscribe(() => {
 });
 
 store.dispatch({
-  type: "INCREMENT"
+  type: "INCREMENT",
 });
 
 // Remove subscription
@@ -1192,7 +1174,7 @@ Consider this implementation:
 const listeners = [];
 
 function dispatch() {
-  listeners.forEach(listener => listener());
+  listeners.forEach((listener) => listener());
 }
 ```
 
@@ -1220,7 +1202,7 @@ JavaScript's `forEach()` captures the array length when iteration begins, so new
 function dispatch() {
   const currentListeners = listeners.slice();
 
-  currentListeners.forEach(listener => {
+  currentListeners.forEach((listener) => {
     listener();
   });
 }
@@ -1248,7 +1230,7 @@ Example:
 function reducer(state = 0, action) {
   if (action.type === "INCREMENT") {
     store.dispatch({
-      type: "LOG_ACTION"
+      type: "LOG_ACTION",
     });
 
     return state + 1;
@@ -1275,13 +1257,13 @@ It should not initiate another state transition.
 Dispatch additional actions from middleware or application logic.
 
 ```javascript
-const incrementAndLog = () => dispatch => {
+const incrementAndLog = () => (dispatch) => {
   dispatch({
-    type: "INCREMENT"
+    type: "INCREMENT",
   });
 
   dispatch({
-    type: "LOG_ACTION"
+    type: "LOG_ACTION",
   });
 };
 ```
@@ -1302,7 +1284,7 @@ store.subscribe(() => {
 
   if (state.counter === 5) {
     store.dispatch({
-      type: "RESET"
+      type: "RESET",
     });
   }
 });
@@ -1334,7 +1316,7 @@ Subscribers are notified again
 ```javascript
 store.subscribe(() => {
   store.dispatch({
-    type: "INCREMENT"
+    type: "INCREMENT",
   });
 });
 ```
@@ -1373,7 +1355,7 @@ store.subscribe(() => {
 });
 
 store.dispatch({
-  type: "UNKNOWN_ACTION"
+  type: "UNKNOWN_ACTION",
 });
 ```
 
@@ -1394,7 +1376,7 @@ React-Redux uses selector results and equality checks to determine whether a par
 For example:
 
 ```javascript
-const count = useSelector(state => state.counter);
+const count = useSelector((state) => state.counter);
 ```
 
 If the selected value is unchanged, React-Redux can avoid scheduling an unnecessary component update.
@@ -1430,7 +1412,7 @@ function reducer(state = [], action) {
 ### **Middleware**
 
 ```javascript
-const loggerMiddleware = store => next => action => {
+const loggerMiddleware = (store) => (next) => (action) => {
   console.log("Previous state:", store.getState());
 
   const result = next(action);
@@ -1489,10 +1471,10 @@ This allows asynchronous operations to dispatch actions when appropriate.
 ### **Example: Fetch users**
 
 ```javascript
-const fetchUsers = () => async dispatch => {
+const fetchUsers = () => async (dispatch) => {
   try {
     dispatch({
-      type: "FETCH_USERS_REQUEST"
+      type: "FETCH_USERS_REQUEST",
     });
 
     const response = await fetch("/api/users");
@@ -1505,12 +1487,12 @@ const fetchUsers = () => async dispatch => {
 
     dispatch({
       type: "FETCH_USERS_SUCCESS",
-      payload: users
+      payload: users,
     });
   } catch (error) {
     dispatch({
       type: "FETCH_USERS_FAILURE",
-      payload: error.message
+      payload: error.message,
     });
   }
 };
@@ -1528,7 +1510,7 @@ store.dispatch(fetchUsers());
 const initialState = {
   users: [],
   loading: false,
-  error: null
+  error: null,
 };
 
 function usersReducer(state = initialState, action) {
@@ -1537,21 +1519,21 @@ function usersReducer(state = initialState, action) {
       return {
         ...state,
         loading: true,
-        error: null
+        error: null,
       };
 
     case "FETCH_USERS_SUCCESS":
       return {
         ...state,
         loading: false,
-        users: action.payload
+        users: action.payload,
       };
 
     case "FETCH_USERS_FAILURE":
       return {
         ...state,
         loading: false,
-        error: action.payload
+        error: action.payload,
       };
 
     default:
@@ -1614,7 +1596,7 @@ Example:
 
 ```javascript
 function UserName() {
-  const name = useSelector(state => state.user.name);
+  const name = useSelector((state) => state.user.name);
 
   return <h2>{name}</h2>;
 }
@@ -1649,9 +1631,9 @@ React-Redux uses strict reference equality (`===`) by default for the selected r
 ### **Problem: Returning a new object each time**
 
 ```javascript
-const userData = useSelector(state => ({
+const userData = useSelector((state) => ({
   name: state.user.name,
-  email: state.user.email
+  email: state.user.email,
 }));
 ```
 
@@ -1664,4 +1646,3 @@ Even when the properties haven't changed:
 ```
 
 This can cause unnecessary re-renders.
-

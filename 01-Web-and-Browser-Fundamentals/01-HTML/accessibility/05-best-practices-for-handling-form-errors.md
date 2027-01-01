@@ -36,12 +36,12 @@ Here are **best practices** for handling **form errors** to ensure they are acce
 
 Here's a simple example of how to implement accessible form error handling:
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const AccessibleForm = () => {
-  const [formData, setFormData] = useState({ email: '', password: '' });
-  const [errors, setErrors] = useState({ email: '', password: '' });
+  const [formData, setFormData] = useState({ email: "", password: "" });
+  const [errors, setErrors] = useState({ email: "", password: "" });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   // Form validation function
@@ -64,9 +64,9 @@ const AccessibleForm = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitted(true);
-    
+
     if (validate()) {
-      console.log('Form submitted successfully');
+      console.log("Form submitted successfully");
       // handle form submission logic
     }
   };
@@ -89,12 +89,17 @@ const AccessibleForm = () => {
           aria-invalid={errors.email ? "true" : "false"}
         />
         {errors.email && (
-          <div id="email-error" role="alert" aria-live="assertive" style={{ color: 'red' }}>
+          <div
+            id="email-error"
+            role="alert"
+            aria-live="assertive"
+            style={{ color: "red" }}
+          >
             {errors.email}
           </div>
         )}
       </div>
-      
+
       <div>
         <label htmlFor="password">Password:</label>
         <input
@@ -107,7 +112,12 @@ const AccessibleForm = () => {
           aria-invalid={errors.password ? "true" : "false"}
         />
         {errors.password && (
-          <div id="password-error" role="alert" aria-live="assertive" style={{ color: 'red' }}>
+          <div
+            id="password-error"
+            role="alert"
+            aria-live="assertive"
+            style={{ color: "red" }}
+          >
             {errors.password}
           </div>
         )}
@@ -147,16 +157,16 @@ export default AccessibleForm;
 ### **Additional Tips:**
 
 - **Error Summary**: For more complex forms, you may want to display a summary of errors at the top of the form (especially if there are multiple errors). This can be done using a `<div>` or `<ul>` and associating it with `aria-live="assertive"`.
-  
-    ```html
-    <div role="alert" aria-live="assertive">
-      <ul>
-        {Object.values(errors).map((error, index) => (
-          <li key={index}>{error}</li>
-        ))}
-      </ul>
-    </div>
-    ```
+
+  ```html
+  <div role="alert" aria-live="assertive">
+    <ul>
+      {Object.values(errors).map((error, index) => (
+      <li key="{index}">{error}</li>
+      ))}
+    </ul>
+  </div>
+  ```
 
 - **Progressive Disclosure of Error Messages**: For advanced scenarios, you can provide users with real-time validation, but ensure that errors are only announced when the user finishes interacting with a field or after submission.
 

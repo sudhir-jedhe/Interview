@@ -11,7 +11,7 @@ https://o[ORG_ID].ingest.sentry.io/api/[PROJECT_ID]/security/?sentry_key=[PUBLIC
 
 ```
 
-*(You can also append optional tracking parameters such as `&sentry_environment=production&sentry_release=v1.2.0`)*.
+_(You can also append optional tracking parameters such as `&sentry_environment=production&sentry_release=v1.2.0`)_.
 
 ---
 
@@ -22,28 +22,31 @@ Modern browsers use the **Reporting API** (`Reporting-Endpoints` / `Report-To`),
 #### Express / Node.js Implementation (`server.js`)
 
 ```javascript
-import express from 'express';
-import crypto from 'crypto';
+import express from "express";
+import crypto from "crypto";
 
 const app = express();
 
 const SENTRY_CSP_ENDPOINT =
-  'https://o123456.ingest.sentry.io/api/987654/security/?sentry_key=abcdef1234567890&sentry_environment=production';
+  "https://o123456.ingest.sentry.io/api/987654/security/?sentry_key=abcdef1234567890&sentry_environment=production";
 
 app.use((req, res, next) => {
-  const nonce = crypto.randomBytes(16).toString('base64');
+  const nonce = crypto.randomBytes(16).toString("base64");
   res.locals.nonce = nonce;
 
   // 1. Modern W3C Reporting API (Chrome 96+, Edge)
-  res.setHeader('Reporting-Endpoints', `sentry-csp-endpoint="${SENTRY_CSP_ENDPOINT}"`);
+  res.setHeader(
+    "Reporting-Endpoints",
+    `sentry-csp-endpoint="${SENTRY_CSP_ENDPOINT}"`,
+  );
 
   // 2. Legacy Reporting API header (fallback)
   const reportToHeader = JSON.stringify({
-    group: 'sentry-csp-endpoint',
+    group: "sentry-csp-endpoint",
     max_age: 10886400,
     endpoints: [{ url: SENTRY_CSP_ENDPOINT }],
   });
-  res.setHeader('Report-To', reportToHeader);
+  res.setHeader("Report-To", reportToHeader);
 
   // 3. CSP Header with Reporting Directives
   // Use "Content-Security-Policy-Report-Only" first if auditing without blocking
@@ -63,11 +66,10 @@ app.use((req, res, next) => {
     `report-uri ${SENTRY_CSP_ENDPOINT}`,
   ];
 
-  res.setHeader('Content-Security-Policy', cspDirectives.join('; '));
+  res.setHeader("Content-Security-Policy", cspDirectives.join("; "));
 
   next();
 });
-
 ```
 
 #### Nginx Configuration Alternative
@@ -88,7 +90,7 @@ add_header Content-Security-Policy "default-src 'self'; script-src 'self' https:
 
 Browsers dispatch a `securitypolicyviolation` DOM event whenever a violation occurs. You can capture this in React with `@sentry/react` to attach user breadcrumbs, session context, and user IDs that HTTP reporting endpoints cannot see:
 
-```tsx
+```js
 // src/components/CspViolationTracker.tsx
 import React, { useEffect } from 'react';
 import * as Sentry from '@sentry/react';
@@ -152,10 +154,10 @@ export function CspViolationTracker({ children }: { children: React.ReactNode })
 
 Wrap your root layout in `App.tsx`:
 
-```tsx
+```js
 // src/App.tsx
-import React from 'react';
-import { CspViolationTracker } from './components/CspViolationTracker';
+import React from "react";
+import { CspViolationTracker } from "./components/CspViolationTracker";
 
 export default function App() {
   return (
@@ -164,7 +166,6 @@ export default function App() {
     </CspViolationTracker>
   );
 }
-
 ```
 
 ---
@@ -173,18 +174,17 @@ export default function App() {
 
 To test if your Sentry endpoint receives reports, create a temporary button that triggers an inline violation:
 
-```tsx
+```js
 <button
   onClick={() => {
     // Intentionally inject a forbidden inline script or eval
-    const script = document.createElement('script');
-    script.src = 'https://unauthorized-evil-cdn.example.com/malicious.js';
+    const script = document.createElement("script");
+    script.src = "https://unauthorized-evil-cdn.example.com/malicious.js";
     document.body.appendChild(script);
   }}
 >
   Test CSP Violation
 </button>
-
 ```
 
 When clicked:
@@ -197,6 +197,6 @@ When clicked:
 
 ### Best Practices
 
-* **Start with `Content-Security-Policy-Report-Only`:** Deploy the policy in report-only mode first for 1–2 weeks. This lets you observe third-party trackers, analytics widgets, or extension noise without breaking functionality for users.
-* **Filter Browser Extensions:** Ad blockers and browser plugins often inject scripts matching `chrome-extension://` or `safari-extension://`. Sentry provides built-in settings under **Inbound Filters** $\rightarrow$ **Filter out browser extension issues** to drop this noise automatically.
-* **Include `connect-src` for Sentry:** Ensure your `connect-src` directive includes `https://*.sentry.io` or your custom ingest domain, so standard client-side error telemetry is never blocked by your own CSP.
+- **Start with `Content-Security-Policy-Report-Only`:** Deploy the policy in report-only mode first for 1–2 weeks. This lets you observe third-party trackers, analytics widgets, or extension noise without breaking functionality for users.
+- **Filter Browser Extensions:** Ad blockers and browser plugins often inject scripts matching `chrome-extension://` or `safari-extension://`. Sentry provides built-in settings under **Inbound Filters** $\rightarrow$ **Filter out browser extension issues** to drop this noise automatically.
+- **Include `connect-src` for Sentry:** Ensure your `connect-src` directive includes `https://*.sentry.io` or your custom ingest domain, so standard client-side error telemetry is never blocked by your own CSP.

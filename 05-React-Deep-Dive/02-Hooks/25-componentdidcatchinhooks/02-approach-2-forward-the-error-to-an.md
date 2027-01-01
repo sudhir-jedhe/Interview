@@ -1,12 +1,12 @@
 ### **Approach 2: Forward the error to an Error Boundary**
 
-```jsx
+```js
 function Users() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
     fetch("/api/users")
-      .then(response => {
+      .then((response) => {
         if (!response.ok) {
           throw new Error("API failed");
         }
@@ -109,31 +109,22 @@ Use a reset mechanism to allow the failed component to render again.
 
 With `react-error-boundary`:
 
-```jsx
-import {
-  ErrorBoundary,
-} from "react-error-boundary";
+```js
+import { ErrorBoundary } from "react-error-boundary";
 
-function ErrorFallback({
-  error,
-  resetErrorBoundary,
-}) {
+function ErrorFallback({ error, resetErrorBoundary }) {
   return (
     <div role="alert">
       <p>{error.message}</p>
 
-      <button onClick={resetErrorBoundary}>
-        Retry
-      </button>
+      <button onClick={resetErrorBoundary}>Retry</button>
     </div>
   );
 }
 
 function App() {
   return (
-    <ErrorBoundary
-      FallbackComponent={ErrorFallback}
-    >
+    <ErrorBoundary FallbackComponent={ErrorFallback}>
       <Dashboard />
     </ErrorBoundary>
   );
@@ -147,10 +138,7 @@ When the user clicks Retry, the boundary resets and attempts to render its child
 You can also reset when a relevant value changes:
 
 ```javascript
-<ErrorBoundary
-  FallbackComponent={ErrorFallback}
-  resetKeys={[userId]}
->
+<ErrorBoundary FallbackComponent={ErrorFallback} resetKeys={[userId]}>
   <UserDashboard userId={userId} />
 </ErrorBoundary>
 ```
@@ -163,17 +151,13 @@ When `userId` changes, the boundary resets.
 
 Consider:
 
-```jsx
+```js
 function Dashboard() {
   const handleClick = () => {
     throw new Error("Button failed");
   };
 
-  return (
-    <button onClick={handleClick}>
-      Click Me
-    </button>
-  );
+  return <button onClick={handleClick}>Click Me</button>;
 }
 ```
 
@@ -181,7 +165,7 @@ An Error Boundary does not catch this event-handler error.
 
 Handle it explicitly:
 
-```jsx
+```js
 function Dashboard() {
   const [error, setError] = useState(null);
 
@@ -195,9 +179,7 @@ function Dashboard() {
 
   return (
     <>
-      <button onClick={handleClick}>
-        Click Me
-      </button>
+      <button onClick={handleClick}>Click Me</button>
 
       {error && <p role="alert">{error}</p>}
     </>
@@ -225,13 +207,11 @@ async function handleSubmit() {
 
 `Suspense` handles the loading state, while an Error Boundary handles a failed lazy import.
 
-```jsx
+```js
 import React, { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
-const Dashboard = React.lazy(
-  () => import("./Dashboard")
-);
+const Dashboard = React.lazy(() => import("./Dashboard"));
 
 function App() {
   return (
@@ -239,9 +219,7 @@ function App() {
       FallbackComponent={({ resetErrorBoundary }) => (
         <div role="alert">
           <p>Unable to load dashboard.</p>
-          <button onClick={resetErrorBoundary}>
-            Retry
-          </button>
+          <button onClick={resetErrorBoundary}>Retry</button>
         </div>
       )}
     >

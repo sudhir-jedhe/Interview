@@ -1,5 +1,5 @@
-```jsx
-// This is a React Quiz from BFE.dev 
+````js
+// This is a React Quiz from BFE.dev
 
 import * as React from 'react'
 import { useState } from 'react'
@@ -26,7 +26,7 @@ function App() {
   fireEvent.click(await screen.findByText('click me'))
 })()
 
-    
+
     ```
 
 
@@ -34,25 +34,25 @@ function App() {
 "App 0"
 "App 2"
 
-```
+````
 
 ### Step-by-Step Breakdown
 
 **1. Initial Render**
 
-* The component initializes `state` with `0`.
-* `console.log("App " + state)` executes and logs **`"App 0"`**.
+- The component initializes `state` with `0`.
+- `console.log("App " + state)` executes and logs **`"App 0"`**.
 
 **2. Click Event & State Updates**
 
-* When the button is clicked, both updater functions are queued into React's update batch:
+- When the button is clicked, both updater functions are queued into React's update batch:
 
 1. `count => count + 1` receives `0` and evaluates to `1`.
 2. `count => count * 2` receives `1` and evaluates to `2`.
 
-* React automatically batches these updates and schedules a single re-render with the final computed state of `2`.
+- React automatically batches these updates and schedules a single re-render with the final computed state of `2`.
 
 **3. Re-render**
 
-* `App` re-renders with `state = 2`.
-* `console.log("App " + state)` executes and logs **`"App 2"`**.
+- `App` re-renders with `state = 2`.
+- `console.log("App " + state)` executes and logs **`"App 2"`**.

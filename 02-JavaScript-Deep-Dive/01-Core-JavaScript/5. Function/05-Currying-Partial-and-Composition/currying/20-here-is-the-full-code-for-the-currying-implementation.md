@@ -12,7 +12,7 @@ let curry = (fn) => {
   let helper = (...args) => {
     // if we've received enough arguments, call the original function
     if (args.length >= fn.length) {
-      return fn(...args);  // call the original function with the accumulated arguments
+      return fn(...args); // call the original function with the accumulated arguments
     } else {
       // otherwise, return a function to collect more arguments
       return (...args2) => {
@@ -30,17 +30,17 @@ let curry = (fn) => {
 let curriedSum = curry(sum);
 
 // Test the curried function with different argument patterns
-console.log(curriedSum(1, 2, 3, 4, 5));  // Output: 10 (all arguments provided at once)
-console.log(curriedSum(1)(2, 3)(4));    // Output: 10 (arguments passed in multiple function calls)
-console.log(curriedSum(1)(2)(3)(4));   // Output: 10 (arguments passed one by one)
+console.log(curriedSum(1, 2, 3, 4, 5)); // Output: 10 (all arguments provided at once)
+console.log(curriedSum(1)(2, 3)(4)); // Output: 10 (arguments passed in multiple function calls)
+console.log(curriedSum(1)(2)(3)(4)); // Output: 10 (arguments passed one by one)
 ```
 
 > **Output:**
 
 ```javascript
-10
-10
-10
+10;
+10;
+10;
 ```
 
 ### Explanation
@@ -56,7 +56,7 @@ console.log(curriedSum(1)(2)(3)(4));   // Output: 10 (arguments passed one by on
 
 By using closures and recursion, this implementation allows you to pass the arguments step by step, accumulating them until all the necessary arguments are provided.
 
-*****************************
+---
 
 # `1.md`** – JavaScript Currying Implementation Using Closures and Recursion**
 
@@ -168,7 +168,7 @@ Output:
 Therefore:
 
 ```javascript
-args.length >= fn.length
+args.length >= fn.length;
 ```
 
 means:
@@ -266,7 +266,7 @@ args = [1];
 Since:
 
 ```javascript
-1 < 4
+1 < 4;
 ```
 
 It returns:
@@ -302,6 +302,7 @@ curriedSum(1)(2, 3)(4);
    ```
 
    Returns another function
+
 2. **Second call: **`(2, 3)`
 
    ```javascript
@@ -321,6 +322,7 @@ curriedSum(1)(2, 3)(4);
    ```
 
    Returns another function
+
 3. **Third call: **`(4)`
 
    ```javascript
@@ -523,14 +525,14 @@ console.log(multiplyByTwo(3, 4)); // 24
 
 Currying can be useful when creating reusable event handlers with predefined configuration.
 
-```jsx
+```js
 function handleUpdate(type) {
   return function (id) {
     return function (event) {
       console.log({
         type,
         id,
-        value: event.target.value
+        value: event.target.value,
       });
     };
   };

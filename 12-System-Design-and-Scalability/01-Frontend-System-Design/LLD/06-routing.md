@@ -16,8 +16,8 @@ The router parses the browser URL (`window.location.pathname`) using the HTML5 H
 
 A **Protected Route** is a structural guard wrapper placed around restricted UI components. It evaluates a dynamic state check (authentication status, JWT validity, user permissions, user roles) before resolving the route:
 
-* **Authenticated/Authorized:** Renders the requested child view.
-* **Unauthenticated/Unauthorized:** Intercepts rendering, redirects the browser to an access control view (e.g., `/login` or `/unauthorized`), and optionally stores the requested URL to perform a post-login redirect back to the intended path.
+- **Authenticated/Authorized:** Renders the requested child view.
+- **Unauthenticated/Unauthorized:** Intercepts rendering, redirects the browser to an access control view (e.g., `/login` or `/unauthorized`), and optionally stores the requested URL to perform a post-login redirect back to the intended path.
 
 ---
 
@@ -38,8 +38,8 @@ Here is a complete, scalable routing setup featuring dynamic auth context, prote
 
 ### Step 1: Auth Context (`AuthContext.js`)
 
-```jsx
-import React, { createContext, useContext, useState, useEffect } from 'react';
+```js
+import React, { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext(null);
 
@@ -49,7 +49,7 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     // Simulate reading session/token from storage or API
-    const storedUser = localStorage.getItem('app_user');
+    const storedUser = localStorage.getItem("app_user");
     if (storedUser) {
       setUser(JSON.parse(storedUser));
     }
@@ -58,33 +58,34 @@ export const AuthProvider = ({ children }) => {
 
   const login = (userData) => {
     setUser(userData);
-    localStorage.setItem('app_user', JSON.stringify(userData));
+    localStorage.setItem("app_user", JSON.stringify(userData));
   };
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem('app_user');
+    localStorage.removeItem("app_user");
   };
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated: !!user, loading, login, logout }}>
+    <AuthContext.Provider
+      value={{ user, isAuthenticated: !!user, loading, login, logout }}
+    >
       {children}
     </AuthContext.Provider>
   );
 };
 
 export const useAuth = () => useContext(AuthContext);
-
 ```
 
 ---
 
 ### Step 2: Protected Route Guard (`ProtectedRoute.js`)
 
-```jsx
-import React from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
-import { useAuth } from './AuthContext';
+```js
+import React from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "./AuthContext";
 
 export const ProtectedRoute = ({ children, requiredRole }) => {
   const { user, isAuthenticated, loading } = useAuth();
@@ -106,15 +107,14 @@ export const ProtectedRoute = ({ children, requiredRole }) => {
 
   return children;
 };
-
 ```
 
 ---
 
 ### Step 3: Seamless Navigation Hook with Route Pre-fetching (`useSeamlessNavigate.js`)
 
-```jsx
-import { useNavigate } from 'react-router-dom';
+```js
+import { useNavigate } from "react-router-dom";
 
 /**
  * Custom hook providing navigation with asset pre-fetching for instant page transitions.
@@ -132,45 +132,50 @@ export const useSeamlessNavigate = () => {
 
   return { navigate, prefetchRoute };
 };
-
 ```
 
 ---
 
 ### Step 4: Scroll Restoration Controller (`ScrollToTop.js`)
 
-```jsx
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+```js
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 export const ScrollToTop = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
   }, [pathname]);
 
   return null;
 };
-
 ```
 
 ---
 
 ### Step 5: Master App Router Assembly (`App.js`)
 
-```jsx
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
-import { AuthProvider, useAuth } from './AuthContext';
-import { ProtectedRoute } from './ProtectedRoute';
-import { ScrollToTop } from './ScrollToTop';
-import { useSeamlessNavigate } from './useSeamlessNavigate';
+```js
+import React, { Suspense, lazy } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
+import { AuthProvider, useAuth } from "./AuthContext";
+import { ProtectedRoute } from "./ProtectedRoute";
+import { ScrollToTop } from "./ScrollToTop";
+import { useSeamlessNavigate } from "./useSeamlessNavigate";
 
 // Lazy-loaded route chunks
-const HomeImport = () => import('./pages/Home');
-const DashboardImport = () => import('./pages/Dashboard');
-const AdminImport = () => import('./pages/Admin');
+const HomeImport = () => import("./pages/Home");
+const DashboardImport = () => import("./pages/Dashboard");
+const AdminImport = () => import("./pages/Admin");
 
 const Home = lazy(HomeImport);
 const Dashboard = lazy(DashboardImport);
@@ -185,34 +190,42 @@ const Navigation = () => {
     <nav style={styles.nav}>
       <h2>Front-End System</h2>
       <div>
-        <Link 
-          to="/" 
+        <Link
+          to="/"
           onMouseEnter={() => prefetchRoute(HomeImport)}
           style={styles.link}
         >
           Home
         </Link>
-        <Link 
-          to="/dashboard" 
+        <Link
+          to="/dashboard"
           onMouseEnter={() => prefetchRoute(DashboardImport)}
           style={styles.link}
         >
           Dashboard (Protected)
         </Link>
-        <Link 
-          to="/admin" 
+        <Link
+          to="/admin"
           onMouseEnter={() => prefetchRoute(AdminImport)}
           style={styles.link}
         >
           Admin (Role Protected)
         </Link>
-        
+
         {isAuthenticated ? (
-          <button onClick={() => { logout(); navigate('/'); }} style={styles.button}>
+          <button
+            onClick={() => {
+              logout();
+              navigate("/");
+            }}
+            style={styles.button}
+          >
             Logout ({user?.name})
           </button>
         ) : (
-          <Link to="/login" style={styles.link}>Login</Link>
+          <Link to="/login" style={styles.link}>
+            Login
+          </Link>
         )}
       </div>
     </nav>
@@ -224,10 +237,10 @@ const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const from = location.state?.from?.pathname || '/dashboard';
+  const from = location.state?.from?.pathname || "/dashboard";
 
   const handleLogin = (role) => {
-    login({ name: 'Jane Doe', role });
+    login({ name: "Jane Doe", role });
     navigate(from, { replace: true });
   };
 
@@ -235,8 +248,15 @@ const Login = () => {
     <div style={styles.page}>
       <h1>Login View</h1>
       <p>Select role to authenticate:</p>
-      <button onClick={() => handleLogin('user')} style={styles.button}>Login as Regular User</button>
-      <button onClick={() => handleLogin('admin')} style={{ ...styles.button, marginLeft: 10 }}>Login as Admin</button>
+      <button onClick={() => handleLogin("user")} style={styles.button}>
+        Login as Regular User
+      </button>
+      <button
+        onClick={() => handleLogin("admin")}
+        style={{ ...styles.button, marginLeft: 10 }}
+      >
+        Login as Admin
+      </button>
     </div>
   );
 };
@@ -247,37 +267,45 @@ export default function App() {
       <BrowserRouter>
         <ScrollToTop />
         <Navigation />
-        
+
         <main style={styles.main}>
           {/* Suspense handles layout stability during chunk fetch */}
-          <Suspense fallback={<div style={styles.skeleton}>Loading view assets...</div>}>
+          <Suspense
+            fallback={<div style={styles.skeleton}>Loading view assets...</div>}
+          >
             <Routes>
               {/* Public Routes */}
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
-              <Route path="/unauthorized" element={<div style={styles.page}>403 - Access Denied</div>} />
+              <Route
+                path="/unauthorized"
+                element={<div style={styles.page}>403 - Access Denied</div>}
+              />
 
               {/* Protected User Route */}
-              <Route 
-                path="/dashboard" 
+              <Route
+                path="/dashboard"
                 element={
                   <ProtectedRoute>
                     <Dashboard />
                   </ProtectedRoute>
-                } 
+                }
               />
 
               {/* Protected Admin Route with RBAC */}
-              <Route 
-                path="/admin" 
+              <Route
+                path="/admin"
                 element={
                   <ProtectedRoute requiredRole="admin">
                     <Admin />
                   </ProtectedRoute>
-                } 
+                }
               />
 
-              <Route path="*" element={<div style={styles.page}>404 - Page Not Found</div>} />
+              <Route
+                path="*"
+                element={<div style={styles.page}>404 - Page Not Found</div>}
+              />
             </Routes>
           </Suspense>
         </main>
@@ -287,14 +315,32 @@ export default function App() {
 }
 
 const styles = {
-  nav: { display: 'flex', justifyContent: 'space-between', padding: '1rem 2rem', background: '#1e293b', color: '#fff' },
-  link: { color: '#38bdf8', marginRight: '1rem', textDecoration: 'none' },
-  button: { padding: '0.5rem 1rem', background: '#0284c7', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' },
-  main: { padding: '2rem' },
-  page: { padding: '2rem', background: '#f8fafc', borderRadius: '8px' },
-  skeleton: { padding: '3rem', textAlign: 'center', background: '#e2e8f0', borderRadius: '8px', color: '#64748b' }
+  nav: {
+    display: "flex",
+    justifyContent: "space-between",
+    padding: "1rem 2rem",
+    background: "#1e293b",
+    color: "#fff",
+  },
+  link: { color: "#38bdf8", marginRight: "1rem", textDecoration: "none" },
+  button: {
+    padding: "0.5rem 1rem",
+    background: "#0284c7",
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+  },
+  main: { padding: "2rem" },
+  page: { padding: "2rem", background: "#f8fafc", borderRadius: "8px" },
+  skeleton: {
+    padding: "3rem",
+    textAlign: "center",
+    background: "#e2e8f0",
+    borderRadius: "8px",
+    color: "#64748b",
+  },
 };
-
 ```
 
 How do you handle automatic JWT token refresh and session expiration handling during route transitions in React?
@@ -329,7 +375,7 @@ The goal is to ensure tokens are silently refreshed before or upon expiration wi
 [Success]          [Failed]                          v
    |                   |                Wait for First Request to finish,
 Store new         Trigger Session       then retry with NEW Token
-Tokens &          Expiration & 
+Tokens &          Expiration &
 Retry Original    Redirect to Login
 Request
 
@@ -339,8 +385,8 @@ Request
 
 ## 2. Token Storage Architecture & Token Lifecycle
 
-* **Access Token (Short-Lived, ~15 mins):** Kept in **In-Memory React State** (or closure variables). Storing access tokens in `localStorage` exposes them to XSS attacks.
-* **Refresh Token (Long-Lived, ~7 days):** Stored in an **`HttpOnly`, `SameSite=Strict`, `Secure` cookie** managed by the server, OR stored in `localStorage` if strictly necessary due to cross-domain setup. Using `HttpOnly` cookies prevents JavaScript from accessing the refresh token directly.
+- **Access Token (Short-Lived, ~15 mins):** Kept in **In-Memory React State** (or closure variables). Storing access tokens in `localStorage` exposes them to XSS attacks.
+- **Refresh Token (Long-Lived, ~7 days):** Stored in an **`HttpOnly`, `SameSite=Strict`, `Secure` cookie** managed by the server, OR stored in `localStorage` if strictly necessary due to cross-domain setup. Using `HttpOnly` cookies prevents JavaScript from accessing the refresh token directly.
 
 ---
 
@@ -348,15 +394,15 @@ Request
 
 ### Step 1: Axios Client with Concurrency Lock & Promise Queue (`apiClient.js`)
 
-When multiple API requests fire simultaneously during a route transition (e.g., fetching user profile, notifications, and analytics on Dashboard mount), an expired token will cause *all* requests to return a `401 Unauthorized`.
+When multiple API requests fire simultaneously during a route transition (e.g., fetching user profile, notifications, and analytics on Dashboard mount), an expired token will cause _all_ requests to return a `401 Unauthorized`.
 
 To avoid making multiple parallel `/refresh` API calls, use a **single-flight refresh queue mechanism**.
 
 ```javascript
-import axios from 'axios';
+import axios from "axios";
 
 export const apiClient = axios.create({
-  baseURL: 'https://api.yourdomain.com',
+  baseURL: "https://api.yourdomain.com",
   withCredentials: true, // Crucial to send HttpOnly Refresh Cookie
 });
 
@@ -391,7 +437,7 @@ apiClient.interceptors.request.use(
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // 2. Response Interceptor: Catch 401 and Handle Silent Refresh
@@ -404,7 +450,7 @@ export const setupResponseInterceptor = (onSessionExpired) => {
       // Check if error is 401 and not already retried
       if (error.response?.status === 401 && !originalRequest._retry) {
         // Prevent infinite loop if refresh token itself returns 401
-        if (originalRequest.url === '/auth/refresh') {
+        if (originalRequest.url === "/auth/refresh") {
           onSessionExpired();
           return Promise.reject(error);
         }
@@ -427,7 +473,7 @@ export const setupResponseInterceptor = (onSessionExpired) => {
 
         try {
           // Call endpoint to fetch a new access token
-          const response = await apiClient.post('/auth/refresh');
+          const response = await apiClient.post("/auth/refresh");
           const { accessToken } = response.data;
 
           setAccessToken(accessToken);
@@ -446,10 +492,9 @@ export const setupResponseInterceptor = (onSessionExpired) => {
       }
 
       return Promise.reject(error);
-    }
+    },
   );
 };
-
 ```
 
 ---
@@ -458,17 +503,27 @@ export const setupResponseInterceptor = (onSessionExpired) => {
 
 Rather than relying purely on reactive `401` interceptors, evaluate JWT payload expiration (`exp`) **proactively** during route transitions.
 
-```jsx
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { setAccessToken, setupResponseInterceptor, apiClient } from './apiClient';
+```js
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
+import {
+  setAccessToken,
+  setupResponseInterceptor,
+  apiClient,
+} from "./apiClient";
 
 const AuthContext = createContext(null);
 
 // Utility to parse JWT claims without external library
 const parseJwt = (token) => {
   try {
-    const base64Url = token.split('.')[1];
-    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const base64Url = token.split(".")[1];
+    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
     return JSON.parse(window.atob(base64));
   } catch (e) {
     return null;
@@ -483,7 +538,7 @@ export const AuthProvider = ({ children }) => {
     setAccessToken(null);
     setUser(null);
     // Optionally trigger API logout to clear HttpOnly cookie
-    apiClient.post('/auth/logout').catch(() => {});
+    apiClient.post("/auth/logout").catch(() => {});
   }, []);
 
   // Setup Axios interceptors on mount
@@ -495,7 +550,7 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const initAuth = async () => {
       try {
-        const response = await apiClient.post('/auth/refresh');
+        const response = await apiClient.post("/auth/refresh");
         const { accessToken, userData } = response.data;
         setAccessToken(accessToken);
         setUser(userData);
@@ -526,7 +581,7 @@ export const AuthProvider = ({ children }) => {
     // Token has less than 30 seconds left -> Refresh proactively
     if (timeUntilExpiry < 30) {
       try {
-        const res = await apiClient.post('/auth/refresh');
+        const res = await apiClient.post("/auth/refresh");
         setAccessToken(res.data.accessToken);
         return true;
       } catch (e) {
@@ -554,7 +609,6 @@ export const AuthProvider = ({ children }) => {
 };
 
 export const useAuth = () => useContext(AuthContext);
-
 ```
 
 ---
@@ -563,10 +617,10 @@ export const useAuth = () => useContext(AuthContext);
 
 Wrap sensitive routes with an async validation step that checks and refreshes credentials **before** mounting the target view component.
 
-```jsx
-import React, { useEffect, useState } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
-import { useAuth } from './AuthContext';
+```js
+import React, { useEffect, useState } from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "./AuthContext";
 
 export const ProtectedRoute = ({ children }) => {
   const { user, isInitializing, checkOrRefreshToken } = useAuth();
@@ -609,7 +663,6 @@ export const ProtectedRoute = ({ children }) => {
 
   return children;
 };
-
 ```
 
 ---
@@ -659,7 +712,7 @@ Here is a production-ready design using React, `BroadcastChannel`, and Axios.
 A standardized message schema prevents race conditions and type errors:
 
 ```typescript
-type AuthEventType = 'LOGOUT' | 'LOGIN' | 'TOKEN_REFRESHED';
+type AuthEventType = "LOGOUT" | "LOGIN" | "TOKEN_REFRESHED";
 
 interface AuthChannelMessage {
   type: AuthEventType;
@@ -669,7 +722,6 @@ interface AuthChannelMessage {
     timestamp: number;
   };
 }
-
 ```
 
 ---
@@ -681,9 +733,9 @@ interface AuthChannelMessage {
 Using a custom React hook encapsulates `BroadcastChannel` initialization, message dispatching, and teardown logic on unmount.
 
 ```javascript
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useCallback } from "react";
 
-const CHANNEL_NAME = 'auth_channel';
+const CHANNEL_NAME = "auth_channel";
 
 export const useAuthBroadcast = (onMessageReceived) => {
   const channelRef = useRef(null);
@@ -721,7 +773,6 @@ export const useAuthBroadcast = (onMessageReceived) => {
 
   return { broadcast };
 };
-
 ```
 
 ---
@@ -730,10 +781,10 @@ export const useAuthBroadcast = (onMessageReceived) => {
 
 Integrate `BroadcastChannel` into your global `AuthContext` so that when a user logs in, logs out, or receives a new access token in Tab A, all other open tabs immediately sync their local state.
 
-```jsx
-import React, { createContext, useContext, useState, useCallback } from 'react';
-import { useAuthBroadcast } from './useAuthBroadcast';
-import { setAccessToken, apiClient } from './apiClient';
+```js
+import React, { createContext, useContext, useState, useCallback } from "react";
+import { useAuthBroadcast } from "./useAuthBroadcast";
+import { setAccessToken, apiClient } from "./apiClient";
 
 const AuthContext = createContext(null);
 
@@ -747,63 +798,75 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   // Handle messages received from other tabs
-  const handleCrossTabMessage = useCallback((message) => {
-    switch (message.type) {
-      case 'LOGOUT':
-        // Another tab logged out -> Purge local memory & state immediately
-        clearLocalAuth();
-        break;
+  const handleCrossTabMessage = useCallback(
+    (message) => {
+      switch (message.type) {
+        case "LOGOUT":
+          // Another tab logged out -> Purge local memory & state immediately
+          clearLocalAuth();
+          break;
 
-      case 'LOGIN':
-        // Another tab logged in -> Update user profile and token
-        setAccessToken(message.payload.accessToken);
-        setUser(message.payload.user);
-        break;
+        case "LOGIN":
+          // Another tab logged in -> Update user profile and token
+          setAccessToken(message.payload.accessToken);
+          setUser(message.payload.user);
+          break;
 
-      case 'TOKEN_REFRESHED':
-        // Another tab ran silent refresh -> Sync token to memory
-        setAccessToken(message.payload.accessToken);
-        break;
+        case "TOKEN_REFRESHED":
+          // Another tab ran silent refresh -> Sync token to memory
+          setAccessToken(message.payload.accessToken);
+          break;
 
-      default:
-        break;
-    }
-  }, [clearLocalAuth]);
+        default:
+          break;
+      }
+    },
+    [clearLocalAuth],
+  );
 
   // Initialize Broadcast Channel hook
   const { broadcast } = useAuthBroadcast(handleCrossTabMessage);
 
   // 1. Triggered on explicit user logout OR session expiration
-  const logout = useCallback(async (notifyOthers = true) => {
-    clearLocalAuth();
+  const logout = useCallback(
+    async (notifyOthers = true) => {
+      clearLocalAuth();
 
-    // Call server to invalidate HttpOnly cookie / session
-    try {
-      await apiClient.post('/auth/logout');
-    } catch (e) {
-      // Ignore network errors on logout
-    }
+      // Call server to invalidate HttpOnly cookie / session
+      try {
+        await apiClient.post("/auth/logout");
+      } catch (e) {
+        // Ignore network errors on logout
+      }
 
-    if (notifyOthers) {
-      // Broadcast logout event to all other open tabs
-      broadcast('LOGOUT');
-    }
-  }, [clearLocalAuth, broadcast]);
+      if (notifyOthers) {
+        // Broadcast logout event to all other open tabs
+        broadcast("LOGOUT");
+      }
+    },
+    [clearLocalAuth, broadcast],
+  );
 
   // 2. Triggered on successful login
-  const login = useCallback((userData, accessToken) => {
-    setAccessToken(accessToken);
-    setUser(userData);
+  const login = useCallback(
+    (userData, accessToken) => {
+      setAccessToken(accessToken);
+      setUser(userData);
 
-    // Notify other tabs to log in automatically
-    broadcast('LOGIN', { user: userData, accessToken });
-  }, [broadcast]);
+      // Notify other tabs to log in automatically
+      broadcast("LOGIN", { user: userData, accessToken });
+    },
+    [broadcast],
+  );
 
   // 3. Triggered when token refresh completes in one tab
-  const notifyTokenRefreshed = useCallback((newAccessToken) => {
-    setAccessToken(newAccessToken);
-    broadcast('TOKEN_REFRESHED', { accessToken: newAccessToken });
-  }, [broadcast]);
+  const notifyTokenRefreshed = useCallback(
+    (newAccessToken) => {
+      setAccessToken(newAccessToken);
+      broadcast("TOKEN_REFRESHED", { accessToken: newAccessToken });
+    },
+    [broadcast],
+  );
 
   return (
     <AuthContext.Provider value={{ user, login, logout, notifyTokenRefreshed }}>
@@ -813,7 +876,6 @@ export const AuthProvider = ({ children }) => {
 };
 
 export const useAuth = () => useContext(AuthContext);
-
 ```
 
 ---
@@ -823,33 +885,32 @@ export const useAuth = () => useContext(AuthContext);
 While `BroadcastChannel` is supported across all modern browsers, you can build a clean fallback using the `window.addEventListener('storage')` event.
 
 ```javascript
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 // Fallback utility for legacy environments
 export const useStorageFallback = (onLogout) => {
   useEffect(() => {
-    if (typeof BroadcastChannel !== 'undefined') return; // Skip if BroadcastChannel is supported
+    if (typeof BroadcastChannel !== "undefined") return; // Skip if BroadcastChannel is supported
 
     const handleStorageChange = (event) => {
       // Fires when localStorage is altered in another tab
-      if (event.key === 'app_logout_signal') {
+      if (event.key === "app_logout_signal") {
         onLogout();
       }
     };
 
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
   }, [onLogout]);
 
   const triggerStorageLogout = () => {
-    if (typeof BroadcastChannel === 'undefined') {
-      localStorage.setItem('app_logout_signal', Date.now().toString());
+    if (typeof BroadcastChannel === "undefined") {
+      localStorage.setItem("app_logout_signal", Date.now().toString());
     }
   };
 
   return { triggerStorageLogout };
 };
-
 ```
 
 ---
@@ -858,7 +919,7 @@ export const useStorageFallback = (onLogout) => {
 
 | Challenge                                   | Solution Strategy                                                                                                                                                                                                                                 |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Self-Messaging Avoidance**                | `BroadcastChannel.postMessage()` **automatically skips sending to itself** by design. Only *other* tabs listening on the channel receive the event.                                                                                               |
+| **Self-Messaging Avoidance**                | `BroadcastChannel.postMessage()` **automatically skips sending to itself** by design. Only _other_ tabs listening on the channel receive the event.                                                                                               |
 | **Duplicate `/auth/refresh` Calls**         | When access tokens expire, only **one tab** should send a request to the server. Use `BroadcastChannel` to emit `TOKEN_REFRESHED` so background tabs update their in-memory token instantly without making redundant HTTP calls.                  |
 | **Handling Tab Inactivity / Sleeping Tabs** | Web browsers throttle JS execution in background tabs. When a user switches back to an inactive tab, combine `BroadcastChannel` state updates with a quick `document.addEventListener('visibilitychange')` check to ensure credentials are valid. |
 
@@ -889,7 +950,7 @@ Broadcasts: TOKEN_REFRESHED ------------------------------>| Receives TOKEN_REFR
       [ Lock RELEASED ]                                    |
                                                     [ Lock GRANTED ]
                                                            |
-                                                Detects fresh token already 
+                                                Detects fresh token already
                                                 acquired -> Bypasses API call!
 
 ```
@@ -901,15 +962,16 @@ Broadcasts: TOKEN_REFRESHED ------------------------------>| Receives TOKEN_REFR
 This module encapsulates the Web Locks API coordination with a `BroadcastChannel` notification network and a fallback for legacy browsers without Web Locks support.
 
 ```javascript
-import { getAccessToken, setAccessToken } from './apiClient';
+import { getAccessToken, setAccessToken } from "./apiClient";
 
-const LOCK_NAME = 'cross_tab_auth_refresh_lock';
-const CHANNEL_NAME = 'cross_tab_auth_channel';
+const LOCK_NAME = "cross_tab_auth_refresh_lock";
+const CHANNEL_NAME = "cross_tab_auth_channel";
 
 // Central BroadcastChannel for dynamic token sync across tabs
-const authChannel = typeof BroadcastChannel !== 'undefined' 
-  ? new BroadcastChannel(CHANNEL_NAME) 
-  : null;
+const authChannel =
+  typeof BroadcastChannel !== "undefined"
+    ? new BroadcastChannel(CHANNEL_NAME)
+    : null;
 
 /**
  * Main cross-tab single-flight refresh coordinator.
@@ -920,7 +982,7 @@ export async function executeSingleFlightRefresh(refreshApiCall) {
   const initialToken = getAccessToken();
 
   // 1. Check if Web Locks API is supported natively
-  if ('locks' in navigator) {
+  if ("locks" in navigator) {
     return navigator.locks.request(LOCK_NAME, async () => {
       // INSIDE THE LOCK:
       // Another tab might have acquired the lock first and refreshed the token while we were waiting!
@@ -953,7 +1015,7 @@ async function performRefreshAndBroadcast(refreshApiCall) {
     // Broadcast new token to all follower tabs
     if (authChannel) {
       authChannel.postMessage({
-        type: 'TOKEN_REFRESHED',
+        type: "TOKEN_REFRESHED",
         accessToken,
         timestamp: Date.now(),
       });
@@ -964,7 +1026,7 @@ async function performRefreshAndBroadcast(refreshApiCall) {
     // Notify follower tabs if refresh failed completely
     if (authChannel) {
       authChannel.postMessage({
-        type: 'TOKEN_REFRESH_FAILED',
+        type: "TOKEN_REFRESH_FAILED",
         error: error.message,
         timestamp: Date.now(),
       });
@@ -984,12 +1046,12 @@ function fallbackSingleFlightRefresh(refreshApiCall, initialToken) {
     const handleMessage = (event) => {
       if (resolved) return;
 
-      if (event.data?.type === 'TOKEN_REFRESHED') {
+      if (event.data?.type === "TOKEN_REFRESHED") {
         resolved = true;
         cleanup();
         setAccessToken(event.data.accessToken);
         resolve(event.data.accessToken);
-      } else if (event.data?.type === 'TOKEN_REFRESH_FAILED') {
+      } else if (event.data?.type === "TOKEN_REFRESH_FAILED") {
         resolved = true;
         cleanup();
         reject(new Error(event.data.error));
@@ -998,48 +1060,50 @@ function fallbackSingleFlightRefresh(refreshApiCall, initialToken) {
 
     const cleanup = () => {
       if (authChannel) {
-        authChannel.removeEventListener('message', handleMessage);
+        authChannel.removeEventListener("message", handleMessage);
       }
     };
 
     if (authChannel) {
-      authChannel.addEventListener('message', handleMessage);
+      authChannel.addEventListener("message", handleMessage);
     }
 
     // Set a small delay before attempting to execute to give leader tab precedence
-    setTimeout(async () => {
-      if (resolved) return;
+    setTimeout(
+      async () => {
+        if (resolved) return;
 
-      const currentToken = getAccessToken();
-      if (currentToken && currentToken !== initialToken) {
-        resolved = true;
-        cleanup();
-        return resolve(currentToken);
-      }
+        const currentToken = getAccessToken();
+        if (currentToken && currentToken !== initialToken) {
+          resolved = true;
+          cleanup();
+          return resolve(currentToken);
+        }
 
-      try {
-        const newToken = await performRefreshAndBroadcast(refreshApiCall);
-        resolved = true;
-        cleanup();
-        resolve(newToken);
-      } catch (err) {
-        resolved = true;
-        cleanup();
-        reject(err);
-      }
-    }, Math.floor(Math.random() * 50)); // Jitter delay
+        try {
+          const newToken = await performRefreshAndBroadcast(refreshApiCall);
+          resolved = true;
+          cleanup();
+          resolve(newToken);
+        } catch (err) {
+          resolved = true;
+          cleanup();
+          reject(err);
+        }
+      },
+      Math.floor(Math.random() * 50),
+    ); // Jitter delay
   });
 }
 
 // Global listener to update token in background tabs as soon as broadcast arrives
 if (authChannel) {
-  authChannel.addEventListener('message', (event) => {
-    if (event.data?.type === 'TOKEN_REFRESHED') {
+  authChannel.addEventListener("message", (event) => {
+    if (event.data?.type === "TOKEN_REFRESHED") {
       setAccessToken(event.data.accessToken);
     }
   });
 }
-
 ```
 
 ---
@@ -1049,11 +1113,11 @@ if (authChannel) {
 Plug `executeSingleFlightRefresh` directly into your Axios response interceptor. This makes intra-tab and cross-tab concurrency handling completely transparent to your UI components.
 
 ```javascript
-import axios from 'axios';
-import { executeSingleFlightRefresh } from './tokenRefreshLock';
+import axios from "axios";
+import { executeSingleFlightRefresh } from "./tokenRefreshLock";
 
 export const apiClient = axios.create({
-  baseURL: 'https://api.yourdomain.com',
+  baseURL: "https://api.yourdomain.com",
   withCredentials: true, // Sends HttpOnly cookie containing Refresh Token
 });
 
@@ -1082,7 +1146,7 @@ apiClient.interceptors.response.use(
     const originalRequest = error.config;
 
     if (error.response?.status === 401 && !originalRequest._retry) {
-      if (originalRequest.url === '/auth/refresh') {
+      if (originalRequest.url === "/auth/refresh") {
         // Refresh token failed -> Force Logout across all tabs
         return Promise.reject(error);
       }
@@ -1093,7 +1157,7 @@ apiClient.interceptors.response.use(
         // Deduplicate requests within the SAME tab
         if (!intraTabRefreshingPromise) {
           intraTabRefreshingPromise = executeSingleFlightRefresh(() =>
-            apiClient.post('/auth/refresh')
+            apiClient.post("/auth/refresh"),
           ).finally(() => {
             intraTabRefreshingPromise = null;
           });
@@ -1110,9 +1174,8 @@ apiClient.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
-
 ```
 
 ---

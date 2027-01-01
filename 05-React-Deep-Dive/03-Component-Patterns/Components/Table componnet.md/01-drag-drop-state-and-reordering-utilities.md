@@ -6,25 +6,28 @@ Here is the implementation for **Column Reordering (Drag & Drop)** and **Row Reo
 
 ```typescript
 // utils/dnd.ts
-export type DragType = 'column' | 'row';
+export type DragType = "column" | "row";
 
 export interface DragState {
   type: DragType | null;
   draggedIndex: number | null;
   targetIndex: number | null;
-  dropPosition: 'top' | 'bottom' | 'left' | 'right' | null;
+  dropPosition: "top" | "bottom" | "left" | "right" | null;
 }
 
 /**
  * Immutably moves an item from one index to another in an array
  */
-export function reorderArray<T>(list: T[], startIndex: number, endIndex: number): T[] {
+export function reorderArray<T>(
+  list: T[],
+  startIndex: number,
+  endIndex: number,
+): T[] {
   const result = Array.from(list);
   const [removed] = result.splice(startIndex, 1);
   result.splice(endIndex, 0, removed);
   return result;
 }
-
 ```
 
 ---
@@ -37,7 +40,7 @@ This component includes:
 2. **Row Dragging:** Drag a dedicated grab handle (`⠿`) on each row. It displays a horizontal drop indicator.
 3. **Optimized Event Prevention:** Native event lifecycles (`onDragStart`, `onDragOver`, `onDragLeave`, `onDrop`, `onDragEnd`) with state isolation so row and column drags do not conflict.
 
-```tsx
+```js
 // components/DraggableEnterpriseTable.tsx
 import React, { useState, useMemo } from 'react';
 import { useTableEngine } from '../hooks/useTableEngine';
@@ -307,7 +310,7 @@ export const DraggableEnterpriseTable: React.FC = () => {
 
 Add this story into `src/stories/EnterpriseTable.stories.tsx`:
 
-```tsx
+```js
 // src/stories/EnterpriseTable.stories.tsx (append)
 import { DraggableEnterpriseTable } from '../components/DraggableEnterpriseTable';
 

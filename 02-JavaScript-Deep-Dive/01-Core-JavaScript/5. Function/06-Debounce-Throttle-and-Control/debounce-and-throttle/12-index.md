@@ -3,12 +3,12 @@
 // with a wait time of X milliseconds, it must wait until after X
 // milliseconds have elapsed since the debounced function was last called.
 // You almost certainly have encountered debouncing in your daily lives
-//  before — when entering an elevator. Only after X duration of not
+// before — when entering an elevator. Only after X duration of not
 // pressing the "Door open" button (the debounced function not being called)
 // will the elevator door actually close (the callback function is executed).
 
 // Implement a debounce function which accepts a callback function
-//  and a wait duration. Calling debounce() returns a function
+// and a wait duration. Calling debounce() returns a function
 // which has debounced invocations of the callback function following the behavior described above.
 
 Implement a debounce function which accepts a callback function and a wait duration. Calling debounce() returns a function which has debounced invocations of the callback function following the behavior described above.
@@ -155,7 +155,7 @@ Mouse Move
 API Search
 ```
 
-***
+---
 
 # 1. Debouncing
 
@@ -177,45 +177,34 @@ API Call
 
 Only **one call** is made.
 
-***
+---
 
 ## Debounce Implementation
 
 ```javascript
-function debounce(
-  fn,
-  delay
-) {
-
+function debounce(fn, delay) {
   let timer;
 
-  return function(...args) {
-
+  return function (...args) {
     clearTimeout(timer);
 
     timer = setTimeout(() => {
-
       fn.apply(this, args);
-
     }, delay);
   };
 }
 ```
 
-***
+---
 
 ## Example
 
 ```javascript
 function search(val) {
-  console.log(
-    "API:",
-    val
-  );
+  console.log("API:", val);
 }
 
-const debounceSearch =
-  debounce(search, 1000);
+const debounceSearch = debounce(search, 1000);
 
 debounceSearch("R");
 debounceSearch("Re");
@@ -231,37 +220,24 @@ API: React
 
 Only last call executes.
 
-***
+---
 
 # React Search Example
 
-```jsx
+```js
 function Search() {
+  const [query, setQuery] = useState("");
 
-  const [query,
-         setQuery] =
-    useState("");
-
-  const searchApi =
-    debounce(value => {
-
-      console.log(
-        "Searching:",
-        value
-      );
-
-    }, 500);
+  const searchApi = debounce((value) => {
+    console.log("Searching:", value);
+  }, 500);
 
   return (
     <input
-      onChange={e => {
-        setQuery(
-          e.target.value
-        );
+      onChange={(e) => {
+        setQuery(e.target.value);
 
-        searchApi(
-          e.target.value
-        );
+        searchApi(e.target.value);
       }}
     />
   );
@@ -277,7 +253,7 @@ function Search() {
 ✅ Typeahead
 ```
 
-***
+---
 
 # 2. Throttling
 
@@ -297,59 +273,40 @@ Wait 1 sec
 
 Function executes periodically.
 
-***
+---
 
 ## Throttle Implementation
 
 ```javascript
-function throttle(
-  fn,
-  delay
-) {
+function throttle(fn, delay) {
+  let shouldWait = false;
 
-  let shouldWait =
-    false;
-
-  return function(...args) {
-
-    if (shouldWait)
-      return;
+  return function (...args) {
+    if (shouldWait) return;
 
     fn.apply(this, args);
 
     shouldWait = true;
 
     setTimeout(() => {
-
       shouldWait = false;
-
     }, delay);
   };
 }
 ```
 
-***
+---
 
 ## Example
 
 ```javascript
 function trackScroll() {
-
-  console.log(
-    "Scroll Event"
-  );
+  console.log("Scroll Event");
 }
 
-const throttledScroll =
-  throttle(
-    trackScroll,
-    1000
-  );
+const throttledScroll = throttle(trackScroll, 1000);
 
-window.addEventListener(
-  "scroll",
-  throttledScroll
-);
+window.addEventListener("scroll", throttledScroll);
 ```
 
 Output:
@@ -358,33 +315,19 @@ Output:
 1 call every second
 ```
 
-***
+---
 
 # React Scroll Example
 
-```jsx
+```js
 useEffect(() => {
+  const handleScroll = throttle(() => {
+    console.log(window.scrollY);
+  }, 500);
 
-  const handleScroll =
-    throttle(() => {
+  window.addEventListener("scroll", handleScroll);
 
-      console.log(
-        window.scrollY
-      );
-
-    }, 500);
-
-  window.addEventListener(
-    "scroll",
-    handleScroll
-  );
-
-  return () =>
-    window.removeEventListener(
-      "scroll",
-      handleScroll
-    );
-
+  return () => window.removeEventListener("scroll", handleScroll);
 }, []);
 ```
 
@@ -398,7 +341,7 @@ useEffect(() => {
 ✅ Scroll Progress
 ```
 
-***
+---
 
 # Visual Difference
 
@@ -416,7 +359,7 @@ Wait
 Execute Once
 ```
 
-***
+---
 
 ## Throttle
 
@@ -432,56 +375,42 @@ Execute
 Every N ms
 ```
 
-***
+---
 
 # Interview Comparison
 
 | Feature       | Debounce         | Throttle                  |
 | ------------- | ---------------- | ------------------------- |
 | Executes      | After user stops | At fixed interval         |
-| API Search    | ✅ Best           | ❌                         |
-| Scroll Events | ❌                | ✅ Best                    |
-| Resize Events | ❌                | ✅                         |
-| Auto Save     | ✅                | ❌                         |
+| API Search    | ✅ Best          | ❌                        |
+| Scroll Events | ❌               | ✅ Best                   |
+| Resize Events | ❌               | ✅                        |
+| Auto Save     | ✅               | ❌                        |
 | Frequency     | One final call   | Multiple controlled calls |
 
-***
+---
 
 # Lodash Example
 
 ### Debounce
 
 ```javascript
-import debounce
-from "lodash/debounce";
+import debounce from "lodash/debounce";
 
-const search =
-  debounce(
-    value =>
-      console.log(value),
-    500
-  );
+const search = debounce((value) => console.log(value), 500);
 ```
 
-***
+---
 
 ### Throttle
 
 ```javascript
-import throttle
-from "lodash/throttle";
+import throttle from "lodash/throttle";
 
-const scroll =
-  throttle(
-    () =>
-      console.log(
-        "scroll"
-      ),
-    1000
-  );
+const scroll = throttle(() => console.log("scroll"), 1000);
 ```
 
-***
+---
 
 # Real Interview Scenario
 
@@ -502,7 +431,7 @@ With Debounce
 ✅ 1 API Call
 ```
 
-***
+---
 
 ### Infinite Scroll
 
@@ -516,7 +445,7 @@ With Throttle
 ✅ 1 execution every 500ms
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -550,7 +479,7 @@ Throttle = Limit
 
 Since you're preparing for **Senior React JS interviews**, here are the most commonly asked **Debounce & Throttle interview questions** with expected answers.
 
-***
+---
 
 # 1. What is Debouncing?
 
@@ -585,7 +514,7 @@ Only one API call is made.
 ✅ Typeahead Suggestions
 ```
 
-***
+---
 
 # 2. What is Throttling?
 
@@ -617,7 +546,7 @@ Runs every N milliseconds.
 ✅ Infinite Scroll
 ```
 
-***
+---
 
 # 3. Difference Between Debounce and Throttle?
 
@@ -636,28 +565,20 @@ Debounce waits.
 Throttle limits.
 ```
 
-***
+---
 
 # 4. Implement Debounce
 
 ```javascript
-function debounce(
-  fn,
-  delay
-) {
-
+function debounce(fn, delay) {
   let timer;
 
   return (...args) => {
-
     clearTimeout(timer);
 
-    timer =
-      setTimeout(() => {
-
-        fn(...args);
-
-      }, delay);
+    timer = setTimeout(() => {
+      fn(...args);
+    }, delay);
   };
 }
 ```
@@ -665,47 +586,32 @@ function debounce(
 Usage:
 
 ```javascript
-const debouncedSearch =
-  debounce(
-    value =>
-      console.log(value),
-    500
-  );
+const debouncedSearch = debounce((value) => console.log(value), 500);
 ```
 
-***
+---
 
 # 5. Implement Throttle
 
 ```javascript
-function throttle(
-  fn,
-  delay
-) {
-
-  let shouldWait =
-    false;
+function throttle(fn, delay) {
+  let shouldWait = false;
 
   return (...args) => {
-
-    if (shouldWait)
-      return;
+    if (shouldWait) return;
 
     fn(...args);
 
     shouldWait = true;
 
     setTimeout(() => {
-
       shouldWait = false;
-
     }, delay);
-
   };
 }
 ```
 
-***
+---
 
 # 6. Search Bar: Debounce or Throttle?
 
@@ -727,7 +633,7 @@ With debounce:
 1 API call.
 ```
 
-***
+---
 
 # 7. Infinite Scroll: Debounce or Throttle?
 
@@ -744,7 +650,7 @@ Need periodic updates
 while user is scrolling.
 ```
 
-***
+---
 
 # 8. What Problem Does Debounce Solve?
 
@@ -759,7 +665,7 @@ Improves performance.
 Prevents excessive API requests.
 ```
 
-***
+---
 
 # 9. What Problem Does Throttle Solve?
 
@@ -770,64 +676,41 @@ Prevents expensive functions
 from executing too frequently.
 ```
 
-***
+---
 
 # 10. React Search Example
 
-```jsx
-const search =
-  debounce(value => {
+```js
+const search = debounce((value) => {
+  fetchUsers(value);
+}, 500);
 
-    fetchUsers(value);
-
-  }, 500);
-
-<input
-  onChange={e =>
-    search(
-      e.target.value
-    )
-  }
-/>
+<input onChange={(e) => search(e.target.value)} />;
 ```
 
-***
+---
 
 # 11. React Scroll Example
 
-```jsx
+```js
 useEffect(() => {
+  const handleScroll = throttle(() => {
+    console.log(window.scrollY);
+  }, 500);
 
-  const handleScroll =
-    throttle(() => {
+  window.addEventListener("scroll", handleScroll);
 
-      console.log(
-        window.scrollY
-      );
-
-    }, 500);
-
-  window.addEventListener(
-    "scroll",
-    handleScroll
-  );
-
-  return () =>
-    window.removeEventListener(
-      "scroll",
-      handleScroll
-    );
-
+  return () => window.removeEventListener("scroll", handleScroll);
 }, []);
 ```
 
-***
+---
 
 # 12. Why Use `useCallback` with Debounce?
 
 ### Interview Question
 
-```jsx
+```js
 const search =
   debounce(...);
 ```
@@ -841,20 +724,16 @@ new debounce function.
 
 Solution:
 
-```jsx
-const search =
-  useCallback(
-    debounce(
-      value => {
-        fetchData(value);
-      },
-      500
-    ),
-    []
-  );
+```js
+const search = useCallback(
+  debounce((value) => {
+    fetchData(value);
+  }, 500),
+  [],
+);
 ```
 
-***
+---
 
 # 13. Debounce with API Search Scenario
 
@@ -875,20 +754,19 @@ an employee search box?
 5. Cancel previous request
 ```
 
-***
+---
 
 # 14. Can Debounced Function Be Cancelled?
 
 ```javascript
-const debouncedFn =
-  debounce(fn, 500);
+const debouncedFn = debounce(fn, 500);
 
 debouncedFn.cancel();
 ```
 
 (Lodash implementation)
 
-***
+---
 
 # 15. Why is Lodash Debounce Preferred?
 
@@ -901,11 +779,10 @@ debouncedFn.cancel();
 ```
 
 ```javascript
-import debounce
-from "lodash/debounce";
+import debounce from "lodash/debounce";
 ```
 
-***
+---
 
 # 16. Senior React Scenario
 
@@ -933,7 +810,7 @@ Show Suggestions
 Cancel Previous Request
 ```
 
-***
+---
 
 # 17. Follow-up Coding Question (Very Common)
 
@@ -950,13 +827,13 @@ Time: O(1)
 Space: O(1)
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
 > Debouncing delays execution until the user stops triggering an event, making it ideal for search inputs and form validation. Throttling limits execution to once per interval, making it ideal for scroll, resize, and mouse events. In React applications, debouncing is commonly used with API calls to reduce server load, while throttling is used to improve rendering performance during high-frequency browser events. The most common implementation uses closures and `setTimeout`, and production applications often use Lodash's `debounce` and `throttle` utilities.
 
-*********************
+---
 
 # **Debouncing vs Throttling — JavaScript & Senior React Interview Notes**
 
@@ -1152,7 +1029,7 @@ Your React example creates a new debounced function on every render:
 function Search() {
   const [query, setQuery] = useState("");
 
-  const searchApi = debounce(value => {
+  const searchApi = debounce((value) => {
     console.log("Searching:", value);
   }, 500);
 
@@ -1164,7 +1041,7 @@ This is problematic because each render creates a new timer closure. Previous ti
 
 ### **Better approach: useMemo and cleanup**
 
-```jsx
+```js
 import { useEffect, useMemo, useState } from "react";
 
 function Search() {
@@ -1175,7 +1052,7 @@ function Search() {
       debounce((value) => {
         console.log("Searching:", value);
       }, 500),
-    []
+    [],
   );
 
   useEffect(() => {
@@ -1214,7 +1091,7 @@ function Search() {
 
 For React applications, you can also debounce the state value instead of the event handler.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function useDebounce(value, delay) {
@@ -1273,7 +1150,7 @@ Consider this sequence:
 
 Use `AbortController` to cancel the previous request:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function EmployeeSearch() {
@@ -1294,7 +1171,7 @@ function EmployeeSearch() {
       try {
         const response = await fetch(
           `/api/employees?search=${encodeURIComponent(debouncedQuery)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -1346,7 +1223,7 @@ For production applications, also consider loading states, error messages, cachi
 
 Your scroll example removes the event listener, but a pending trailing timer could still execute after the component unmounts.
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function ScrollTracker() {
@@ -1417,7 +1294,7 @@ There are two timing details worth correcting.
 
 ```javascript
 debouncedIncrement(); // t = 0
-setTimeout(() => debouncedIncrement(), 50);  // t = 50
+setTimeout(() => debouncedIncrement(), 50); // t = 50
 setTimeout(() => debouncedIncrement(), 150); // t = 150
 ```
 

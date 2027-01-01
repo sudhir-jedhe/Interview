@@ -4,14 +4,14 @@ Both of the examples you've provided implement a function called `classNames` th
 
 ### **First Implementation (joinClassNames)**
 
-```jsx
+```js
 function joinClassNames(...classNames) {
   // Flatten the classNames array into a single array of strings.
   const flattenedClassNames = classNames.flat();
 
   // Remove any empty strings from the array.
   const filteredClassNames = flattenedClassNames.filter(
-    (className) => className
+    (className) => className,
   );
 
   // Deduplicate the array of class names.
@@ -79,25 +79,28 @@ const button = (
 
 ```javascript
 function classNames(...args) {
-  return args.flat(Infinity).reduce((result, item) => {
-    if (item === null) return result;
-    
-    switch (typeof item) {
-      case 'string':
-      case 'number':
-        result.push(item);
-        break;
-      case 'object':
-        for (let [key, value] of Object.entries(item)) {
-          if (!!value) {
-            result.push(key);
+  return args
+    .flat(Infinity)
+    .reduce((result, item) => {
+      if (item === null) return result;
+
+      switch (typeof item) {
+        case "string":
+        case "number":
+          result.push(item);
+          break;
+        case "object":
+          for (let [key, value] of Object.entries(item)) {
+            if (!!value) {
+              result.push(key);
+            }
           }
-        }
-        break;
-    }
-    
-    return result;
-  }, []).join(' ');
+          break;
+      }
+
+      return result;
+    }, [])
+    .join(" ");
 }
 ```
 
@@ -132,9 +135,7 @@ function classNames(...args) {
 ### **Comparison**
 
 - **Flexibility**: The second implementation is more flexible and supports a wider range of types, including strings, numbers, arrays, and objects. It works well if you want to support dynamic classes that depend on truthy values.
-  
 - **Simplicity**: The first implementation is more straightforward if you only need to handle basic strings, arrays, and functions, and if the input doesn’t involve objects with truthy/falsey checks.
-  
 - **Performance**: The first implementation uses a `Set` for deduplication, which is efficient for small arrays but can have performance overhead for large datasets. The second implementation uses `reduce()` and checks types directly, which is more efficient in terms of iteration, but the `flat(Infinity)` can still be expensive if arrays are deeply nested.
 
 ---

@@ -12,32 +12,26 @@ These three methods look similar, but their completion and rejection behavior is
 
 ```javascript
 function customPromiseRace(iterable) {
-    return new Promise((resolve, reject) => {
-        for (const item of iterable) {
-            Promise.resolve(item).then(resolve, reject);
-        }
-    });
+  return new Promise((resolve, reject) => {
+    for (const item of iterable) {
+      Promise.resolve(item).then(resolve, reject);
+    }
+  });
 }
 ```
 
 Example:
 
 ```javascript
-const p1 = new Promise(resolve =>
-    setTimeout(() => resolve('First'), 3000)
-);
+const p1 = new Promise((resolve) => setTimeout(() => resolve("First"), 3000));
 
-const p2 = new Promise(resolve =>
-    setTimeout(() => resolve('Second'), 1000)
-);
+const p2 = new Promise((resolve) => setTimeout(() => resolve("Second"), 1000));
 
 const p3 = new Promise((_, reject) =>
-    setTimeout(() => reject('Third failed'), 2000)
+  setTimeout(() => reject("Third failed"), 2000),
 );
 
-customPromiseRace([p1, p2, p3])
-    .then(console.log)
-    .catch(console.error);
+customPromiseRace([p1, p2, p3]).then(console.log).catch(console.error);
 ```
 
 Output:
@@ -58,52 +52,45 @@ Important: If the iterable is empty, the returned promise remains pending foreve
 
 ```javascript
 function customPromiseAny(iterable) {
-    return new Promise((resolve, reject) => {
-        const items = Array.from(iterable);
-        const errors = new Array(items.length);
+  return new Promise((resolve, reject) => {
+    const items = Array.from(iterable);
+    const errors = new Array(items.length);
 
-        if (items.length === 0) {
-            reject(new AggregateError([], 'All promises were rejected'));
-            return;
-        }
+    if (items.length === 0) {
+      reject(new AggregateError([], "All promises were rejected"));
+      return;
+    }
 
-        let rejectedCount = 0;
+    let rejectedCount = 0;
 
-        items.forEach((item, index) => {
-            Promise.resolve(item)
-                .then(resolve)
-                .catch(error => {
-                    errors[index] = error;
-                    rejectedCount++;
+    items.forEach((item, index) => {
+      Promise.resolve(item)
+        .then(resolve)
+        .catch((error) => {
+          errors[index] = error;
+          rejectedCount++;
 
-                    if (rejectedCount === items.length) {
-                        reject(
-                            new AggregateError(
-                                errors,
-                                'All promises were rejected'
-                            )
-                        );
-                    }
-                });
+          if (rejectedCount === items.length) {
+            reject(new AggregateError(errors, "All promises were rejected"));
+          }
         });
     });
+  });
 }
 ```
 
 Example:
 
 ```javascript
-const p1 = Promise.reject('Server 1 failed');
+const p1 = Promise.reject("Server 1 failed");
 
-const p2 = new Promise(resolve =>
-    setTimeout(() => resolve('Server 2 success'), 2000)
+const p2 = new Promise((resolve) =>
+  setTimeout(() => resolve("Server 2 success"), 2000),
 );
 
-const p3 = Promise.reject('Server 3 failed');
+const p3 = Promise.reject("Server 3 failed");
 
-customPromiseAny([p1, p2, p3])
-    .then(console.log)
-    .catch(console.error);
+customPromiseAny([p1, p2, p3]).then(console.log).catch(console.error);
 ```
 
 Output:
@@ -115,21 +102,18 @@ Server 2 success
 If all promises reject:
 
 ```javascript
-customPromiseAny([
-    Promise.reject('Error 1'),
-    Promise.reject('Error 2')
-])
-.catch(error => {
+customPromiseAny([Promise.reject("Error 1"), Promise.reject("Error 2")]).catch(
+  (error) => {
     console.log(error instanceof AggregateError); // true
     console.log(error.errors);
-});
+  },
+);
 ```
 
 Output:
 
 ```javascript
-true
-['Error 1', 'Error 2']
+true[("Error 1", "Error 2")];
 ```
 
 ### **C. Custom **`Promise.allSettled()`
@@ -138,22 +122,22 @@ true
 
 ```javascript
 function customPromiseAllSettled(iterable) {
-    const items = Array.from(iterable);
+  const items = Array.from(iterable);
 
-    return Promise.all(
-        items.map(item =>
-            Promise.resolve(item).then(
-                value => ({
-                    status: 'fulfilled',
-                    value
-                }),
-                reason => ({
-                    status: 'rejected',
-                    reason
-                })
-            )
-        )
-    );
+  return Promise.all(
+    items.map((item) =>
+      Promise.resolve(item).then(
+        (value) => ({
+          status: "fulfilled",
+          value,
+        }),
+        (reason) => ({
+          status: "rejected",
+          reason,
+        }),
+      ),
+    ),
+  );
 }
 ```
 
@@ -161,9 +145,9 @@ Example:
 
 ```javascript
 customPromiseAllSettled([
-    Promise.resolve('Success'),
-    Promise.reject('API failed'),
-    100
+  Promise.resolve("Success"),
+  Promise.reject("API failed"),
+  100,
 ]).then(console.log);
 ```
 
@@ -171,10 +155,10 @@ Output:
 
 ```javascript
 [
-    { status: 'fulfilled', value: 'Success' },
-    { status: 'rejected', reason: 'API failed' },
-    { status: 'fulfilled', value: 100 }
-]
+  { status: "fulfilled", value: "Success" },
+  { status: "rejected", reason: "API failed" },
+  { status: "fulfilled", value: 100 },
+];
 ```
 
 ### **Comparison**
@@ -191,11 +175,7 @@ Output:
 Inputs:
 
 ```javascript
-[
-    Promise.reject('A'),
-    Promise.resolve('B'),
-    Promise.resolve('C')
-]
+[Promise.reject("A"), Promise.resolve("B"), Promise.resolve("C")];
 ```
 
 | Method         | Result                               |
@@ -234,60 +214,57 @@ This is a commonly used approach.
 
 ```javascript
 async function promisePool(tasks, concurrency = 5) {
-    if (!Number.isInteger(concurrency) || concurrency < 1) {
-        throw new RangeError('Concurrency must be a positive integer');
+  if (!Number.isInteger(concurrency) || concurrency < 1) {
+    throw new RangeError("Concurrency must be a positive integer");
+  }
+
+  const results = new Array(tasks.length);
+  let nextIndex = 0;
+
+  async function worker() {
+    while (true) {
+      const index = nextIndex++;
+
+      if (index >= tasks.length) {
+        return;
+      }
+
+      try {
+        results[index] = await tasks[index]();
+      } catch (error) {
+        results[index] = {
+          error: error.message,
+        };
+      }
     }
+  }
 
-    const results = new Array(tasks.length);
-    let nextIndex = 0;
+  const workers = Array.from(
+    { length: Math.min(concurrency, tasks.length) },
+    () => worker(),
+  );
 
-    async function worker() {
-        while (true) {
-            const index = nextIndex++;
+  await Promise.all(workers);
 
-            if (index >= tasks.length) {
-                return;
-            }
-
-            try {
-                results[index] = await tasks[index]();
-            } catch (error) {
-                results[index] = {
-                    error: error.message
-                };
-            }
-        }
-    }
-
-    const workers = Array.from(
-        { length: Math.min(concurrency, tasks.length) },
-        () => worker()
-    );
-
-    await Promise.all(workers);
-
-    return results;
+  return results;
 }
 ```
 
 ### **Usage**
 
 ```javascript
-const tasks = Array.from(
-    { length: 100 },
-    (_, index) => async () => {
-        const response = await fetch(`/api/users/${index + 1}`);
+const tasks = Array.from({ length: 100 }, (_, index) => async () => {
+  const response = await fetch(`/api/users/${index + 1}`);
 
-        if (!response.ok) {
-            throw new Error(`Request ${index + 1} failed`);
-        }
+  if (!response.ok) {
+    throw new Error(`Request ${index + 1} failed`);
+  }
 
-        return response.json();
-    }
-);
+  return response.json();
+});
 
-promisePool(tasks, 5).then(results => {
-    console.log(results);
+promisePool(tasks, 5).then((results) => {
+  console.log(results);
 });
 ```
 
@@ -347,19 +324,17 @@ A simpler alternative is to divide requests into batches of five.
 
 ```javascript
 async function batchPool(tasks, limit = 5) {
-    const results = [];
+  const results = [];
 
-    for (let i = 0; i < tasks.length; i += limit) {
-        const batch = tasks.slice(i, i + limit);
+  for (let i = 0; i < tasks.length; i += limit) {
+    const batch = tasks.slice(i, i + limit);
 
-        const batchResults = await Promise.allSettled(
-            batch.map(task => task())
-        );
+    const batchResults = await Promise.allSettled(batch.map((task) => task()));
 
-        results.push(...batchResults);
-    }
+    results.push(...batchResults);
+  }
 
-    return results;
+  return results;
 }
 ```
 
@@ -376,33 +351,33 @@ Sometimes you want a reusable limiter for individual operations.
 
 ```javascript
 function createLimiter(limit) {
-    let activeCount = 0;
-    const queue = [];
+  let activeCount = 0;
+  const queue = [];
 
-    function runNext() {
-        if (activeCount >= limit || queue.length === 0) {
-            return;
-        }
-
-        const { task, resolve, reject } = queue.shift();
-
-        activeCount++;
-
-        Promise.resolve()
-            .then(task)
-            .then(resolve, reject)
-            .finally(() => {
-                activeCount--;
-                runNext();
-            });
+  function runNext() {
+    if (activeCount >= limit || queue.length === 0) {
+      return;
     }
 
-    return function limitTask(task) {
-        return new Promise((resolve, reject) => {
-            queue.push({ task, resolve, reject });
-            runNext();
-        });
-    };
+    const { task, resolve, reject } = queue.shift();
+
+    activeCount++;
+
+    Promise.resolve()
+      .then(task)
+      .then(resolve, reject)
+      .finally(() => {
+        activeCount--;
+        runNext();
+      });
+  }
+
+  return function limitTask(task) {
+    return new Promise((resolve, reject) => {
+      queue.push({ task, resolve, reject });
+      runNext();
+    });
+  };
 }
 ```
 
@@ -412,7 +387,7 @@ Usage:
 const limit = createLimiter(5);
 
 const requests = Array.from({ length: 100 }, (_, index) =>
-    limit(() => fetch(`/api/users/${index + 1}`))
+  limit(() => fetch(`/api/users/${index + 1}`)),
 );
 
 const results = await Promise.allSettled(requests);
@@ -508,37 +483,34 @@ Example using Webpack Module Federation:
 // webpack.config.js
 
 const ModuleFederationPlugin =
-    require('webpack').container.ModuleFederationPlugin;
+  require("webpack").container.ModuleFederationPlugin;
 
 module.exports = {
-    plugins: [
-        new ModuleFederationPlugin({
-            name: 'shell',
+  plugins: [
+    new ModuleFederationPlugin({
+      name: "shell",
 
-            remotes: {
-                dashboard:
-                    'dashboard@http://localhost:3001/remoteEntry.js',
+      remotes: {
+        dashboard: "dashboard@http://localhost:3001/remoteEntry.js",
 
-                payments:
-                    'payments@http://localhost:3002/remoteEntry.js',
+        payments: "payments@http://localhost:3002/remoteEntry.js",
 
-                customers:
-                    'customers@http://localhost:3003/remoteEntry.js'
-            },
+        customers: "customers@http://localhost:3003/remoteEntry.js",
+      },
 
-            shared: {
-                react: {
-                    singleton: true,
-                    requiredVersion: '^18.0.0'
-                },
+      shared: {
+        react: {
+          singleton: true,
+          requiredVersion: "^18.0.0",
+        },
 
-                'react-dom': {
-                    singleton: true,
-                    requiredVersion: '^18.0.0'
-                }
-            }
-        })
-    ]
+        "react-dom": {
+          singleton: true,
+          requiredVersion: "^18.0.0",
+        },
+      },
+    }),
+  ],
 };
 ```
 
@@ -550,45 +522,45 @@ Example remote configuration:
 // Dashboard remote webpack configuration
 
 new ModuleFederationPlugin({
-    name: 'dashboard',
+  name: "dashboard",
 
-    filename: 'remoteEntry.js',
+  filename: "remoteEntry.js",
 
-    exposes: {
-        './Dashboard': './src/Dashboard'
-    },
+  exposes: {
+    "./Dashboard": "./src/Dashboard",
+  },
 
-    shared: {
-        react: { singleton: true },
-        'react-dom': { singleton: true }
-    }
+  shared: {
+    react: { singleton: true },
+    "react-dom": { singleton: true },
+  },
 });
 ```
 
 ### **Step 3: Load micro-frontends in the shell**
 
 ```javascript
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React, { Suspense, lazy } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-const Dashboard = lazy(() => import('dashboard/Dashboard'));
-const Payments = lazy(() => import('payments/Payments'));
-const Customers = lazy(() => import('customers/Customers'));
+const Dashboard = lazy(() => import("dashboard/Dashboard"));
+const Payments = lazy(() => import("payments/Payments"));
+const Customers = lazy(() => import("customers/Customers"));
 
 function App() {
-    return (
-        <BrowserRouter>
-            <Navigation />
+  return (
+    <BrowserRouter>
+      <Navigation />
 
-            <Suspense fallback={<div>Loading module...</div>}>
-                <Routes>
-                    <Route path="/dashboard" element={<Dashboard />} />
-                    <Route path="/payments" element={<Payments />} />
-                    <Route path="/customers" element={<Customers />} />
-                </Routes>
-            </Suspense>
-        </BrowserRouter>
-    );
+      <Suspense fallback={<div>Loading module...</div>}>
+        <Routes>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/payments" element={<Payments />} />
+          <Route path="/customers" element={<Customers />} />
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
+  );
 }
 ```
 
@@ -628,17 +600,17 @@ The shell can expose a small authentication interface.
 
 ```javascript
 const authService = {
-    getCurrentUser() {
-        return currentUser;
-    },
+  getCurrentUser() {
+    return currentUser;
+  },
 
-    isAuthenticated() {
-        return Boolean(currentUser);
-    },
+  isAuthenticated() {
+    return Boolean(currentUser);
+  },
 
-    hasPermission(permission) {
-        return currentUser?.permissions?.includes(permission) ?? false;
-    }
+  hasPermission(permission) {
+    return currentUser?.permissions?.includes(permission) ?? false;
+  },
 };
 
 export default authService;
@@ -650,15 +622,15 @@ For example:
 
 ```javascript
 function Payments({ auth }) {
-    if (!auth.isAuthenticated()) {
-        return <div>Please sign in.</div>;
-    }
+  if (!auth.isAuthenticated()) {
+    return <div>Please sign in.</div>;
+  }
 
-    if (!auth.hasPermission('PAYMENTS_VIEW')) {
-        return <div>Access denied.</div>;
-    }
+  if (!auth.hasPermission("PAYMENTS_VIEW")) {
+    return <div>Access denied.</div>;
+  }
 
-    return <PaymentsDashboard />;
+  return <PaymentsDashboard />;
 }
 ```
 
@@ -762,89 +734,81 @@ Send API request
 
 ### **Approach 1: React useState with rollback**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function TaskList() {
-    const [tasks, setTasks] = useState([
-        { id: 1, title: 'Learn React', completed: false },
-        { id: 2, title: 'Learn JavaScript', completed: false }
-    ]);
+  const [tasks, setTasks] = useState([
+    { id: 1, title: "Learn React", completed: false },
+    { id: 2, title: "Learn JavaScript", completed: false },
+  ]);
 
-    const [pendingIds, setPendingIds] = useState([]);
+  const [pendingIds, setPendingIds] = useState([]);
 
-    async function toggleTask(id) {
-        const previousTask = tasks.find(task => task.id === id);
+  async function toggleTask(id) {
+    const previousTask = tasks.find((task) => task.id === id);
 
-        if (!previousTask) return;
+    if (!previousTask) return;
 
-        // 1. Optimistic update
-        setTasks(previous =>
-            previous.map(task =>
-                task.id === id
-                    ? { ...task, completed: !task.completed }
-                    : task
-            )
-        );
-
-        setPendingIds(previous => [...previous, id]);
-
-        try {
-            // 2. API request
-            const response = await fetch(`/api/tasks/${id}`, {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    completed: !previousTask.completed
-                })
-            });
-
-            if (!response.ok) {
-                throw new Error('Unable to update task');
-            }
-
-            const updatedTask = await response.json();
-
-            // 3. Synchronize with server response
-            setTasks(previous =>
-                previous.map(task =>
-                    task.id === id ? updatedTask : task
-                )
-            );
-        } catch (error) {
-            // 4. Rollback
-            setTasks(previous =>
-                previous.map(task =>
-                    task.id === id ? previousTask : task
-                )
-            );
-
-            console.error(error);
-        } finally {
-            setPendingIds(previous =>
-                previous.filter(taskId => taskId !== id)
-            );
-        }
-    }
-
-    return (
-        <div>
-            {tasks.map(task => (
-                <div key={task.id}>
-                    <span>{task.title}</span>
-
-                    <button
-                        disabled={pendingIds.includes(task.id)}
-                        onClick={() => toggleTask(task.id)}
-                    >
-                        {task.completed ? 'Completed' : 'Complete'}
-                    </button>
-                </div>
-            ))}
-        </div>
+    // 1. Optimistic update
+    setTasks((previous) =>
+      previous.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task,
+      ),
     );
+
+    setPendingIds((previous) => [...previous, id]);
+
+    try {
+      // 2. API request
+      const response = await fetch(`/api/tasks/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          completed: !previousTask.completed,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Unable to update task");
+      }
+
+      const updatedTask = await response.json();
+
+      // 3. Synchronize with server response
+      setTasks((previous) =>
+        previous.map((task) => (task.id === id ? updatedTask : task)),
+      );
+    } catch (error) {
+      // 4. Rollback
+      setTasks((previous) =>
+        previous.map((task) => (task.id === id ? previousTask : task)),
+      );
+
+      console.error(error);
+    } finally {
+      setPendingIds((previous) => previous.filter((taskId) => taskId !== id));
+    }
+  }
+
+  return (
+    <div>
+      {tasks.map((task) => (
+        <div key={task.id}>
+          <span>{task.title}</span>
+
+          <button
+            disabled={pendingIds.includes(task.id)}
+            onClick={() => toggleTask(task.id)}
+          >
+            {task.completed ? "Completed" : "Complete"}
+          </button>
+        </div>
+      ))}
+    </div>
+  );
 }
 ```
 
@@ -857,83 +821,75 @@ For production applications, a server-state library can simplify optimistic upda
 Using TanStack Query:
 
 ```javascript
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 function useUpdateTask() {
-    const queryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
-    return useMutation({
-        mutationFn: async ({ id, completed }) => {
-            const response = await fetch(`/api/tasks/${id}`, {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ completed })
-            });
-
-            if (!response.ok) {
-                throw new Error('Update failed');
-            }
-
-            return response.json();
+  return useMutation({
+    mutationFn: async ({ id, completed }) => {
+      const response = await fetch(`/api/tasks/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
         },
+        body: JSON.stringify({ completed }),
+      });
 
-        onMutate: async ({ id, completed }) => {
-            await queryClient.cancelQueries({
-                queryKey: ['tasks']
-            });
+      if (!response.ok) {
+        throw new Error("Update failed");
+      }
 
-            const previousTasks =
-                queryClient.getQueryData(['tasks']);
+      return response.json();
+    },
 
-            queryClient.setQueryData(
-                ['tasks'],
-                previous =>
-                    previous?.map(task =>
-                        task.id === id
-                            ? { ...task, completed }
-                            : task
-                    )
-            );
+    onMutate: async ({ id, completed }) => {
+      await queryClient.cancelQueries({
+        queryKey: ["tasks"],
+      });
 
-            return { previousTasks };
-        },
+      const previousTasks = queryClient.getQueryData(["tasks"]);
 
-        onError: (_error, _variables, context) => {
-            queryClient.setQueryData(
-                ['tasks'],
-                context?.previousTasks
-            );
-        },
+      queryClient.setQueryData(["tasks"], (previous) =>
+        previous?.map((task) =>
+          task.id === id ? { ...task, completed } : task,
+        ),
+      );
 
-        onSettled: () => {
-            queryClient.invalidateQueries({
-                queryKey: ['tasks']
-            });
-        }
-    });
+      return { previousTasks };
+    },
+
+    onError: (_error, _variables, context) => {
+      queryClient.setQueryData(["tasks"], context?.previousTasks);
+    },
+
+    onSettled: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["tasks"],
+      });
+    },
+  });
 }
 ```
 
 Usage:
 
-```jsx
+```js
 function TaskItem({ task }) {
-    const updateTask = useUpdateTask();
+  const updateTask = useUpdateTask();
 
-    return (
-        <button
-            onClick={() =>
-                updateTask.mutate({
-                    id: task.id,
-                    completed: !task.completed
-                })
-            }
-        >
-            {task.completed ? 'Completed' : 'Complete'}
-        </button>
-    );
+  return (
+    <button
+      onClick={() =>
+        updateTask.mutate({
+          id: task.id,
+          completed: !task.completed,
+        })
+      }
+    >
+      {task.completed ? "Completed" : "Complete"}
+    </button>
+  );
 }
 ```
 
@@ -941,68 +897,60 @@ function TaskItem({ task }) {
 
 React also provides the `useOptimistic` Hook for optimistic UI state.
 
-```jsx
-import React, { useOptimistic, useState } from 'react';
+```js
+import React, { useOptimistic, useState } from "react";
 
 function TaskList({ initialTasks }) {
-    const [tasks, setTasks] = useState(initialTasks);
+  const [tasks, setTasks] = useState(initialTasks);
 
-    const [optimisticTasks, updateOptimisticTasks] =
-        useOptimistic(
-            tasks,
-            (currentTasks, updatedTask) =>
-                currentTasks.map(task =>
-                    task.id === updatedTask.id
-                        ? { ...task, ...updatedTask }
-                        : task
-                )
-        );
+  const [optimisticTasks, updateOptimisticTasks] = useOptimistic(
+    tasks,
+    (currentTasks, updatedTask) =>
+      currentTasks.map((task) =>
+        task.id === updatedTask.id ? { ...task, ...updatedTask } : task,
+      ),
+  );
 
-    async function updateTask(id, completed) {
-        updateOptimisticTasks({ id, completed });
+  async function updateTask(id, completed) {
+    updateOptimisticTasks({ id, completed });
 
-        try {
-            const response = await fetch(`/api/tasks/${id}`, {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ completed })
-            });
+    try {
+      const response = await fetch(`/api/tasks/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ completed }),
+      });
 
-            if (!response.ok) {
-                throw new Error('Update failed');
-            }
+      if (!response.ok) {
+        throw new Error("Update failed");
+      }
 
-            const updatedTask = await response.json();
+      const updatedTask = await response.json();
 
-            setTasks(previous =>
-                previous.map(task =>
-                    task.id === id ? updatedTask : task
-                )
-            );
-        } catch (error) {
-            console.error(error);
-            // When the Action finishes, the optimistic state
-            // falls back to the underlying tasks state.
-        }
+      setTasks((previous) =>
+        previous.map((task) => (task.id === id ? updatedTask : task)),
+      );
+    } catch (error) {
+      console.error(error);
+      // When the Action finishes, the optimistic state
+      // falls back to the underlying tasks state.
     }
+  }
 
-    return (
-        <div>
-            {optimisticTasks.map(task => (
-                <button
-                    key={task.id}
-                    onClick={() => updateTask(
-                        task.id,
-                        !task.completed
-                    )}
-                >
-                    {task.title}: {task.completed ? 'Done' : 'Pending'}
-                </button>
-            ))}
-        </div>
-    );
+  return (
+    <div>
+      {optimisticTasks.map((task) => (
+        <button
+          key={task.id}
+          onClick={() => updateTask(task.id, !task.completed)}
+        >
+          {task.title}: {task.completed ? "Done" : "Pending"}
+        </button>
+      ))}
+    </div>
+  );
 }
 ```
 
@@ -1228,51 +1176,51 @@ For large systems, avoid creating excessive Redis channels without considering s
 Simplified Node.js example using the `ws` package:
 
 ```javascript
-import WebSocket, { WebSocketServer } from 'ws';
+import WebSocket, { WebSocketServer } from "ws";
 
 const wss = new WebSocketServer({
-    port: 8080
+  port: 8080,
 });
 
 const userConnections = new Map();
 
-wss.on('connection', (socket, request) => {
-    // Authentication must happen before associating
-    // a socket with a user.
-    const userId = authenticateConnection(request);
+wss.on("connection", (socket, request) => {
+  // Authentication must happen before associating
+  // a socket with a user.
+  const userId = authenticateConnection(request);
 
-    if (!userId) {
-        socket.close(1008, 'Unauthorized');
-        return;
+  if (!userId) {
+    socket.close(1008, "Unauthorized");
+    return;
+  }
+
+  if (!userConnections.has(userId)) {
+    userConnections.set(userId, new Set());
+  }
+
+  const connections = userConnections.get(userId);
+
+  connections.add(socket);
+
+  socket.on("close", () => {
+    connections.delete(socket);
+
+    if (connections.size === 0) {
+      userConnections.delete(userId);
     }
-
-    if (!userConnections.has(userId)) {
-        userConnections.set(userId, new Set());
-    }
-
-    const connections = userConnections.get(userId);
-
-    connections.add(socket);
-
-    socket.on('close', () => {
-        connections.delete(socket);
-
-        if (connections.size === 0) {
-            userConnections.delete(userId);
-        }
-    });
+  });
 });
 
 function sendNotification(userId, notification) {
-    const connections = userConnections.get(userId);
+  const connections = userConnections.get(userId);
 
-    if (!connections) return;
+  if (!connections) return;
 
-    for (const socket of connections) {
-        if (socket.readyState === WebSocket.OPEN) {
-            socket.send(JSON.stringify(notification));
-        }
+  for (const socket of connections) {
+    if (socket.readyState === WebSocket.OPEN) {
+      socket.send(JSON.stringify(notification));
     }
+  }
 }
 ```
 
@@ -1282,58 +1230,50 @@ The `authenticateConnection` function is intentionally abstract: authentication 
 
 ### **Step 7: React notification component**
 
-```jsx
-import React, { useEffect, useState } from 'react';
+```js
+import React, { useEffect, useState } from "react";
 
 function NotificationCenter() {
-    const [notifications, setNotifications] = useState([]);
+  const [notifications, setNotifications] = useState([]);
 
-    useEffect(() => {
-        const socket = new WebSocket(
-            'wss://example.com/notifications'
-        );
+  useEffect(() => {
+    const socket = new WebSocket("wss://example.com/notifications");
 
-        socket.onmessage = event => {
-            const notification = JSON.parse(event.data);
+    socket.onmessage = (event) => {
+      const notification = JSON.parse(event.data);
 
-            setNotifications(previous => {
-                if (
-                    previous.some(
-                        item => item.id === notification.id
-                    )
-                ) {
-                    return previous;
-                }
+      setNotifications((previous) => {
+        if (previous.some((item) => item.id === notification.id)) {
+          return previous;
+        }
 
-                return [notification, ...previous];
-            });
-        };
+        return [notification, ...previous];
+      });
+    };
 
-        return () => {
-            socket.close();
-        };
-    }, []);
+    return () => {
+      socket.close();
+    };
+  }, []);
 
-    const unreadCount = notifications.filter(
-        notification => !notification.read
-    ).length;
+  const unreadCount = notifications.filter(
+    (notification) => !notification.read,
+  ).length;
 
-    return (
-        <div>
-            <button>
-                Notifications ({unreadCount})
-            </button>
+  return (
+    <div>
+      <button>Notifications ({unreadCount})</button>
 
-            <ul>
-                {notifications.map(notification => (
-                    <li key={notification.id}>
-                        <strong>{notification.title}</strong>
-                        <p>{notification.message}</p>
-                    </li>
-                ))}
-            </ul>
-        </div>
-    );
+      <ul>
+        {notifications.map((notification) => (
+          <li key={notification.id}>
+            <strong>{notification.title}</strong>
+            <p>{notification.message}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 export default NotificationCenter;
@@ -1347,16 +1287,13 @@ Frontend:
 
 ```javascript
 async function markAsRead(notificationId) {
-    const response = await fetch(
-        `/api/notifications/${notificationId}/read`,
-        {
-            method: 'PATCH'
-        }
-    );
+  const response = await fetch(`/api/notifications/${notificationId}/read`, {
+    method: "PATCH",
+  });
 
-    if (!response.ok) {
-        throw new Error('Unable to update notification');
-    }
+  if (!response.ok) {
+    throw new Error("Unable to update notification");
+  }
 }
 ```
 
@@ -1466,4 +1403,3 @@ For a large deployment:
 Kafka is the durable event pipeline. Redis Pub/Sub is a live distribution mechanism. The database is the notification history. WebSockets deliver events to currently connected browsers.
 
 These responsibilities should not be confused.
-

@@ -6,7 +6,7 @@ Here is the complete zero-dependency implementation for **Dynamic Click-to-Add &
 
 This component allows clicking anywhere along an empty track to insert a new split point (automatically sorted) and double-clicking any thumb to remove it (enforcing a minimum thumb guard).
 
-```tsx
+```js
 // components/DynamicMultiSlider.tsx
 import React, { useState, useRef, useCallback } from 'react';
 
@@ -221,7 +221,7 @@ export const DynamicMultiSlider: React.FC<DynamicMultiSliderProps> = ({
 
 This widget takes arbitrary segment divisions, dynamically computes monetary shares from a live total pool, and renders real-time synchronized progress cards.
 
-```tsx
+```js
 // components/ResourceAllocationPanel.tsx
 import React, { useState } from 'react';
 import { DynamicMultiSlider } from './DynamicMultiSlider';
@@ -360,7 +360,7 @@ export const ResourceAllocationPanel: React.FC = () => {
 
 A responsive audio DSP mixer with 10 standard ISO octave center frequencies (32Hz to 16kHz), dB gain markers ($-12\text{dB}$ to $+12\text{dB}$), an interactive SVG frequency curve, and EQ presets (Flat, Bass Boost, Vocal, Electronic).
 
-```tsx
+```js
 // components/GraphicEqualizer.tsx
 import React, { useState } from 'react';
 import { Slider } from './Slider';
@@ -516,15 +516,25 @@ export const GraphicEqualizer: React.FC = () => {
 
 ### 4. Consolidated Demo Showcase
 
-```tsx
+```js
 // App.tsx
-import React from 'react';
-import { ResourceAllocationPanel } from './components/ResourceAllocationPanel';
-import { GraphicEqualizer } from './components/GraphicEqualizer';
+import React from "react";
+import { ResourceAllocationPanel } from "./components/ResourceAllocationPanel";
+import { GraphicEqualizer } from "./components/GraphicEqualizer";
 
 export default function App() {
   return (
-    <div style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 36, alignItems: 'center', background: '#f1f5f9', minHeight: '100vh' }}>
+    <div
+      style={{
+        padding: 32,
+        display: "flex",
+        flexDirection: "column",
+        gap: 36,
+        alignItems: "center",
+        background: "#f1f5f9",
+        minHeight: "100vh",
+      }}
+    >
       {/* 1. Budget & Resource Allocation */}
       <ResourceAllocationPanel />
 
@@ -533,5 +543,4 @@ export default function App() {
     </div>
   );
 }
-
 ```

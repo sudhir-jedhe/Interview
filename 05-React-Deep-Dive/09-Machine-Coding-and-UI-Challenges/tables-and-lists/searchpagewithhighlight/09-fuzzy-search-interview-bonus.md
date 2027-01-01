@@ -24,15 +24,14 @@ Use:
 npm install fuse.js
 ```
 
-```tsx
+```js
 import Fuse from "fuse.js";
 ```
 
-```tsx
+```js
 const fuse = new Fuse(data, {
-  keys: ["title"]
+  keys: ["title"],
 });
 ```
 
-***
-
+---

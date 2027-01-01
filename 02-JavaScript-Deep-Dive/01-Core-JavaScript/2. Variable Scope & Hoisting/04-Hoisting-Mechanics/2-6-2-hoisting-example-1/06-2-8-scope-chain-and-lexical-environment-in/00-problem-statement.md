@@ -609,7 +609,7 @@ function createBankAccount(initialBalance) {
 
     getBalance() {
       return balance;
-    }
+    },
   };
 }
 
@@ -724,7 +724,7 @@ One of the most important applications of closures in React is understanding sta
 
 Consider:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -738,11 +738,7 @@ function Counter() {
     return () => clearInterval(timer);
   }, []);
 
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
 }
 ```
 
@@ -762,4 +758,3 @@ Even after clicking the button, the callback continues logging:
 ```
 
 This is commonly called a **stale closure**.
-

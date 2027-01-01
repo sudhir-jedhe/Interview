@@ -7,16 +7,16 @@ The code below renders a Kanban board with multiple columns. Each `<Column>` rea
 ## Buggy starting point
 
 ```javascript
-import { createSelector } from '@reduxjs/toolkit';
-import { useSelector } from 'react-redux';
+import { createSelector } from "@reduxjs/toolkit";
+import { useSelector } from "react-redux";
 
 // BUG: one shared instance, used by every <Column>, regardless of columnId
 const selectItemsByColumn = createSelector(
   [(state) => state.board.items, (state, columnId) => columnId],
   (items, columnId) => {
-    console.log('recomputing for', columnId); // fires far more than expected
+    console.log("recomputing for", columnId); // fires far more than expected
     return items.filter((item) => item.columnId === columnId);
-  }
+  },
 );
 
 function Column({ columnId, title }) {
@@ -24,7 +24,11 @@ function Column({ columnId, title }) {
   return (
     <div>
       <h3>{title}</h3>
-      <ul>{items.map((i) => <li key={i.id}>{i.text}</li>)}</ul>
+      <ul>
+        {items.map((i) => (
+          <li key={i.id}>{i.text}</li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -44,19 +48,19 @@ With three columns rendering in sequence, every single render pass logs `'recomp
 
 ## Fixed version
 
-```jsx
-import { createSelector } from '@reduxjs/toolkit';
-import { useSelector } from 'react-redux';
-import { useMemo } from 'react';
+```js
+import { createSelector } from "@reduxjs/toolkit";
+import { useSelector } from "react-redux";
+import { useMemo } from "react";
 
 // A factory: each call produces a fresh, independently-cached selector
 const makeSelectItemsByColumn = () =>
   createSelector(
     [(state) => state.board.items, (state, columnId) => columnId],
     (items, columnId) => {
-      console.log('recomputing for', columnId);
+      console.log("recomputing for", columnId);
       return items.filter((item) => item.columnId === columnId);
-    }
+    },
   );
 
 function Column({ columnId, title }) {
@@ -67,7 +71,11 @@ function Column({ columnId, title }) {
   return (
     <div>
       <h3>{title}</h3>
-      <ul>{items.map((i) => <li key={i.id}>{i.text}</li>)}</ul>
+      <ul>
+        {items.map((i) => (
+          <li key={i.id}>{i.text}</li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -82,11 +90,11 @@ After the fix, `'recomputing for ...'` logs only once per column, on mount (or w
 const selectorA = makeSelectItemsByColumn();
 const selectorB = makeSelectItemsByColumn();
 
-const state = { board: { items: [{ id: 1, columnId: 'todo', text: 'x' }] } };
+const state = { board: { items: [{ id: 1, columnId: "todo", text: "x" }] } };
 
-const resultA1 = selectorA(state, 'todo');
-const resultB1 = selectorB(state, 'doing');
-const resultA2 = selectorA(state, 'todo'); // same state, same columnId as resultA1
+const resultA1 = selectorA(state, "todo");
+const resultB1 = selectorB(state, "doing");
+const resultA2 = selectorA(state, "todo"); // same state, same columnId as resultA1
 
 console.log(resultA1 === resultA2); // true — selectorA's own cache hit, unaffected by selectorB's call
 ```

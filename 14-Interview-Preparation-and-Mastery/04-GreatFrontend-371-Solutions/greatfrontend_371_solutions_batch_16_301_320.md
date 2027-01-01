@@ -12,13 +12,13 @@ Build a fully accessible Accordion component that supports ARIA attributes and k
 
 ### Input / Output
 
-* **Input:** `sections: Array<{ value, title, contents }>`
-* **Output:** Fully accessible React Accordion with keyboard support.
+- **Input:** `sections: Array<{ value, title, contents }>`
+- **Output:** Fully accessible React Accordion with keyboard support.
 
 ### Solution (React)
 
-```jsx
-import { useId, useRef, useState } from 'react';
+```js
+import { useId, useRef, useState } from "react";
 
 export function AccordionIII({ sections }) {
   const baseId = useId();
@@ -36,16 +36,16 @@ export function AccordionIII({ sections }) {
 
   function onKeyDown(e, index) {
     const count = sections.length;
-    if (e.key === 'ArrowDown') {
+    if (e.key === "ArrowDown") {
       e.preventDefault();
       headerRefs.current[(index + 1) % count]?.focus();
-    } else if (e.key === 'ArrowUp') {
+    } else if (e.key === "ArrowUp") {
       e.preventDefault();
       headerRefs.current[(index - 1 + count) % count]?.focus();
-    } else if (e.key === 'Home') {
+    } else if (e.key === "Home") {
       e.preventDefault();
       headerRefs.current[0]?.focus();
-    } else if (e.key === 'End') {
+    } else if (e.key === "End") {
       e.preventDefault();
       headerRefs.current[count - 1]?.focus();
     }
@@ -72,7 +72,12 @@ export function AccordionIII({ sections }) {
                 {title}
               </button>
             </h3>
-            <div id={panelId} role="region" aria-labelledby={headerId} hidden={!isOpen}>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={headerId}
+              hidden={!isOpen}
+            >
               {contents}
             </div>
           </div>
@@ -93,13 +98,13 @@ Build an app with an "Add" button that spawns a new progress bar each time it is
 
 ### Input / Output
 
-* **Input:** User clicks "Add".
-* **Output:** List of animated progress bars filling independently.
+- **Input:** User clicks "Add".
+- **Output:** List of animated progress bars filling independently.
 
 ### Solution (React)
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 function Bar() {
   const [filled, setFilled] = useState(false);
@@ -110,14 +115,22 @@ function Bar() {
   }, []);
 
   return (
-    <div style={{ width: '100%', height: 12, background: '#e5e7eb', overflow: 'hidden', margin: '8px 0' }}>
+    <div
+      style={{
+        width: "100%",
+        height: 12,
+        background: "#e5e7eb",
+        overflow: "hidden",
+        margin: "8px 0",
+      }}
+    >
       <div
         style={{
-          height: '100%',
-          background: '#22c55e',
-          transformOrigin: 'left',
-          transform: filled ? 'scaleX(1)' : 'scaleX(0)',
-          transition: 'transform 2000ms linear',
+          height: "100%",
+          background: "#22c55e",
+          transformOrigin: "left",
+          transform: filled ? "scaleX(1)" : "scaleX(0)",
+          transition: "transform 2000ms linear",
         }}
       />
     </div>
@@ -148,13 +161,13 @@ Build a list of progress bars that fill up gradually **in sequence**, one at a t
 
 ### Input / Output
 
-* **Input:** User clicks "Add".
-* **Output:** Sequentially animated React progress bars.
+- **Input:** User clicks "Add".
+- **Output:** Sequentially animated React progress bars.
 
 ### Solution (React)
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 function SequentialBar({ isActive, isDone, onComplete }) {
   useEffect(() => {
@@ -164,14 +177,21 @@ function SequentialBar({ isActive, isDone, onComplete }) {
   }, [isActive, onComplete]);
 
   return (
-    <div style={{ width: '100%', height: 12, background: '#e5e7eb', margin: '8px 0' }}>
+    <div
+      style={{
+        width: "100%",
+        height: 12,
+        background: "#e5e7eb",
+        margin: "8px 0",
+      }}
+    >
       <div
         style={{
-          height: '100%',
-          background: '#22c55e',
-          transformOrigin: 'left',
-          transform: isActive || isDone ? 'scaleX(1)' : 'scaleX(0)',
-          transition: isActive ? 'transform 2000ms linear' : 'none',
+          height: "100%",
+          background: "#22c55e",
+          transformOrigin: "left",
+          transform: isActive || isDone ? "scaleX(1)" : "scaleX(0)",
+          transition: isActive ? "transform 2000ms linear" : "none",
         }}
       />
     </div>
@@ -208,25 +228,32 @@ Build a list of progress bars that fill up gradually and **concurrently**, up to
 
 ### Input / Output
 
-* **Input:** User clicks "Add".
-* **Output:** Progress bars filling with concurrency limit of 3.
+- **Input:** User clicks "Add".
+- **Output:** Progress bars filling with concurrency limit of 3.
 
 ### Solution (React)
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 const CONCURRENCY = 3;
 
 function ConcurrentBar({ progress }) {
   return (
-    <div style={{ width: '100%', height: 12, background: '#e5e7eb', margin: '8px 0' }}>
+    <div
+      style={{
+        width: "100%",
+        height: 12,
+        background: "#e5e7eb",
+        margin: "8px 0",
+      }}
+    >
       <div
         style={{
-          height: '100%',
-          background: '#22c55e',
+          height: "100%",
+          background: "#22c55e",
           width: `${Math.min(100, progress)}%`,
-          transition: 'width 50ms linear',
+          transition: "width 50ms linear",
         }}
       />
     </div>
@@ -274,13 +301,13 @@ Extend Progress Bars III (concurrency limit of 3) to support **pausing and resum
 
 ### Input / Output
 
-* **Input:** User clicks "Add", "Pause"/"Start", or "Reset".
-* **Output:** Pausable concurrent React progress bars.
+- **Input:** User clicks "Add", "Pause"/"Start", or "Reset".
+- **Output:** Pausable concurrent React progress bars.
 
 ### Solution (React)
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 const CONCURRENCY = 3;
 
@@ -309,11 +336,23 @@ export function ProgressBarsIV() {
   return (
     <div>
       <button onClick={() => setBars((b) => [...b, 0])}>Add</button>
-      <button onClick={() => setIsPaused((p) => !p)}>{isPaused ? 'Resume' : 'Pause'}</button>
+      <button onClick={() => setIsPaused((p) => !p)}>
+        {isPaused ? "Resume" : "Pause"}
+      </button>
       <button onClick={() => setBars([])}>Reset</button>
       {bars.map((val, i) => (
-        <div key={i} style={{ width: '100%', height: 12, background: '#e5e7eb', margin: '8px 0' }}>
-          <div style={{ height: '100%', background: '#22c55e', width: `${val}%` }} />
+        <div
+          key={i}
+          style={{
+            width: "100%",
+            height: 12,
+            background: "#e5e7eb",
+            margin: "8px 0",
+          }}
+        >
+          <div
+            style={{ height: "100%", background: "#22c55e", width: `${val}%` }}
+          />
         </div>
       ))}
     </div>
@@ -331,13 +370,13 @@ Build a 3×3 grid of lights (with the center cell empty). Clicking lights activa
 
 ### Input / Output
 
-* **Input:** Clicks on the 8 outer cells.
-* **Output:** Interactive React Grid Lights widget.
+- **Input:** Clicks on the 8 outer cells.
+- **Output:** Interactive React Grid Lights widget.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 const CONFIG = [
   [1, 1, 1],
@@ -372,7 +411,13 @@ export function GridLights() {
   }
 
   return (
-    <div style={{ display: 'inline-grid', gridTemplateColumns: 'repeat(3, 64px)', gap: 8 }}>
+    <div
+      style={{
+        display: "inline-grid",
+        gridTemplateColumns: "repeat(3, 64px)",
+        gap: 8,
+      }}
+    >
       {CONFIG.flat().map((active, i) =>
         active ? (
           <button
@@ -381,14 +426,14 @@ export function GridLights() {
             style={{
               width: 64,
               height: 64,
-              border: '1px solid #333',
-              background: order.includes(i) ? '#22c55e' : '#fff',
-              cursor: 'pointer',
+              border: "1px solid #333",
+              background: order.includes(i) ? "#22c55e" : "#fff",
+              cursor: "pointer",
             }}
           />
         ) : (
           <div key={i} />
-        )
+        ),
       )}
     </div>
   );
@@ -405,13 +450,13 @@ Build a fully accessible Tabs component with ARIA roles (`tablist`, `tab`, `tabp
 
 ### Input / Output
 
-* **Input:** `items: Array<{ value, label, panel }>`
-* **Output:** Accessible React Tabs with keyboard support.
+- **Input:** `items: Array<{ value, label, panel }>`
+- **Output:** Accessible React Tabs with keyboard support.
 
 ### Solution (React)
 
-```jsx
-import { useId, useRef, useState } from 'react';
+```js
+import { useId, useRef, useState } from "react";
 
 export function TabsIII({ items }) {
   const baseId = useId();
@@ -421,10 +466,10 @@ export function TabsIII({ items }) {
   function onKeyDown(e, index) {
     const count = items.length;
     let next = null;
-    if (e.key === 'ArrowRight') next = (index + 1) % count;
-    else if (e.key === 'ArrowLeft') next = (index - 1 + count) % count;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = count - 1;
+    if (e.key === "ArrowRight") next = (index + 1) % count;
+    else if (e.key === "ArrowLeft") next = (index - 1 + count) % count;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = count - 1;
 
     if (next !== null) {
       e.preventDefault();
@@ -435,7 +480,7 @@ export function TabsIII({ items }) {
 
   return (
     <div>
-      <div role="tablist" style={{ display: 'flex', gap: 8 }}>
+      <div role="tablist" style={{ display: "flex", gap: 8 }}>
         {items.map((item, i) => (
           <button
             key={item.value}
@@ -478,13 +523,13 @@ Build a basic Tabs component that displays a list of tab buttons and renders the
 
 ### Input / Output
 
-* **Input:** `items: Array<{ value, label, panel }>`
-* **Output:** Interactive React Tabs component.
+- **Input:** `items: Array<{ value, label, panel }>`
+- **Output:** Interactive React Tabs component.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function Tabs({ items }) {
   const [value, setValue] = useState(items[0]?.value);
@@ -492,12 +537,12 @@ export function Tabs({ items }) {
 
   return (
     <div>
-      <div style={{ display: 'flex', gap: 8 }}>
+      <div style={{ display: "flex", gap: 8 }}>
         {items.map((item) => (
           <button
             key={item.value}
             onClick={() => setValue(item.value)}
-            style={{ fontWeight: item.value === value ? 'bold' : 'normal' }}
+            style={{ fontWeight: item.value === value ? "bold" : "normal" }}
           >
             {item.label}
           </button>
@@ -519,13 +564,13 @@ Build a semi-accessible Tabs component with proper ARIA roles (`tablist`, `tab`,
 
 ### Input / Output
 
-* **Input:** `items: Array<{ value, label, panel }>`
-* **Output:** Semi-accessible React Tabs component.
+- **Input:** `items: Array<{ value, label, panel }>`
+- **Output:** Semi-accessible React Tabs component.
 
 ### Solution (React)
 
-```jsx
-import { useId, useState } from 'react';
+```js
+import { useId, useState } from "react";
 
 export function TabsII({ items }) {
   const baseId = useId();
@@ -533,7 +578,7 @@ export function TabsII({ items }) {
 
   return (
     <div>
-      <div role="tablist" style={{ display: 'flex', gap: 8 }}>
+      <div role="tablist" style={{ display: "flex", gap: 8 }}>
         {items.map((item) => {
           const isSelected = item.value === value;
           return (
@@ -576,13 +621,13 @@ Build a Like button that toggles between default and liked states, shows a loadi
 
 ### Input / Output
 
-* **Input:** User clicks the Like button.
-* **Output:** Stateful React Like button with error handling.
+- **Input:** User clicks the Like button.
+- **Output:** Stateful React Like button with error handling.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function LikeButton({ apiUrl }) {
   const [liked, setLiked] = useState(false);
@@ -595,18 +640,18 @@ export function LikeButton({ apiUrl }) {
     setError(null);
     try {
       const res = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: liked ? 'unlike' : 'like' }),
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: liked ? "unlike" : "like" }),
       });
       if (!res.ok) {
         const data = await res.json();
-        setError(data.message || 'Request failed');
+        setError(data.message || "Request failed");
         return;
       }
       setLiked((prev) => !prev);
     } catch {
-      setError('Network error');
+      setError("Network error");
     } finally {
       setIsPending(false);
     }
@@ -618,16 +663,16 @@ export function LikeButton({ apiUrl }) {
         disabled={isPending}
         onClick={handleClick}
         style={{
-          color: liked ? '#fff' : '#333',
-          background: liked ? '#ef4444' : '#fff',
-          border: `1px solid ${liked ? '#ef4444' : '#999'}`,
-          padding: '6px 14px',
+          color: liked ? "#fff" : "#333",
+          background: liked ? "#ef4444" : "#fff",
+          border: `1px solid ${liked ? "#ef4444" : "#999"}`,
+          padding: "6px 14px",
           borderRadius: 16,
         }}
       >
-        {isPending ? 'Loading...' : liked ? '♥ Liked' : '♡ Like'}
+        {isPending ? "Loading..." : liked ? "♥ Liked" : "♡ Like"}
       </button>
-      {error && <p style={{ color: '#ef4444', margin: '4px 0 0' }}>{error}</p>}
+      {error && <p style={{ color: "#ef4444", margin: "4px 0 0" }}>{error}</p>}
     </div>
   );
 }
@@ -643,13 +688,13 @@ Build a stopwatch widget that measures elapsed time with millisecond precision a
 
 ### Input / Output
 
-* **Input:** User clicks Start/Stop or Reset.
-* **Output:** Live updating stopwatch display (`MM:SS.ms`).
+- **Input:** User clicks Start/Stop or Reset.
+- **Output:** Live updating stopwatch display (`MM:SS.ms`).
 
 ### Solution (React)
 
-```jsx
-import { useEffect, useRef, useState } from 'react';
+```js
+import { useEffect, useRef, useState } from "react";
 
 export function Stopwatch() {
   const [elapsedMs, setElapsedMs] = useState(0);
@@ -673,10 +718,19 @@ export function Stopwatch() {
   return (
     <div>
       <h2>
-        {seconds}.{String(ms).padStart(2, '0')}s
+        {seconds}.{String(ms).padStart(2, "0")}s
       </h2>
-      <button onClick={() => setIsRunning((r) => !r)}>{isRunning ? 'Stop' : 'Start'}</button>
-      <button onClick={() => { setIsRunning(false); setElapsedMs(0); }}>Reset</button>
+      <button onClick={() => setIsRunning((r) => !r)}>
+        {isRunning ? "Stop" : "Start"}
+      </button>
+      <button
+        onClick={() => {
+          setIsRunning(false);
+          setElapsedMs(0);
+        }}
+      >
+        Reset
+      </button>
     </div>
   );
 }
@@ -692,8 +746,8 @@ Implement `limit(func, n)` that restricts `func` to be invoked at most `n` times
 
 ### Input / Output
 
-* **Input:** `const fn = limit((x) => x * 2, 2); fn(2); fn(3); fn(4);`
-* **Output:** `4`, `6`, `6`
+- **Input:** `const fn = limit((x) => x * 2, 2); fn(2); fn(3); fn(4);`
+- **Output:** `4`, `6`, `6`
 
 ### Solution (JS)
 
@@ -722,8 +776,8 @@ Implement `once(func)` that restricts `func` to be invoked at most once. Subsequ
 
 ### Input / Output
 
-* **Input:** `const init = once(() => 42); init(); init();`
-* **Output:** `42`, `42` (original function executes only once)
+- **Input:** `const init = once(() => 42); init(); init();`
+- **Output:** `42`, `42` (original function executes only once)
 
 ### Solution (JS)
 
@@ -752,22 +806,22 @@ Build a traffic light component where lights cycle from green (3s) to yellow (0.
 
 ### Input / Output
 
-* **Input:** None (automatic timer cycle).
-* **Output:** Visual React Traffic Light.
+- **Input:** None (automatic timer cycle).
+- **Output:** Visual React Traffic Light.
 
 ### Solution (React)
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 const CONFIG = {
-  red: { duration: 4000, next: 'green' },
-  yellow: { duration: 500, next: 'red' },
-  green: { duration: 3000, next: 'yellow' },
+  red: { duration: 4000, next: "green" },
+  yellow: { duration: 500, next: "red" },
+  green: { duration: 3000, next: "yellow" },
 };
 
 export function TrafficLight() {
-  const [color, setColor] = useState('green');
+  const [color, setColor] = useState("green");
 
   useEffect(() => {
     const { duration, next } = CONFIG[color];
@@ -776,15 +830,23 @@ export function TrafficLight() {
   }, [color]);
 
   return (
-    <div style={{ display: 'inline-grid', gap: 8, background: '#111', padding: 12, borderRadius: 12 }}>
-      {['red', 'yellow', 'green'].map((light) => (
+    <div
+      style={{
+        display: "inline-grid",
+        gap: 8,
+        background: "#111",
+        padding: 12,
+        borderRadius: 12,
+      }}
+    >
+      {["red", "yellow", "green"].map((light) => (
         <div
           key={light}
           style={{
             width: 48,
             height: 48,
-            borderRadius: '50%',
-            background: color === light ? light : '#333',
+            borderRadius: "50%",
+            background: color === light ? light : "#333",
           }}
         />
       ))}
@@ -803,8 +865,8 @@ Implement a `debounce(func, wait)` function that includes `.cancel()` to cancel 
 
 ### Input / Output
 
-* **Input:** `const d = debounce(fn, 100); d(); d.flush(); d.cancel();`
-* **Output:** Debounced function with `.cancel` and `.flush`.
+- **Input:** `const d = debounce(fn, 100); d(); d.flush(); d.cancel();`
+- **Output:** Debounced function with `.cancel` and `.flush`.
 
 ### Solution (JS)
 
@@ -860,8 +922,8 @@ Implement `curry(func)` for a **variadic** function so the returned function can
 
 ### Input / Output
 
-* **Input:** `const curriedAdd = curry((...args) => args.reduce((a, b) => a + b, 0)); Number(curriedAdd(1)(2, 3)(4));`
-* **Output:** `10`
+- **Input:** `const curriedAdd = curry((...args) => args.reduce((a, b) => a + b, 0)); Number(curriedAdd(1)(2, 3)(4));`
+- **Output:** `10`
 
 ### Solution (JS)
 
@@ -885,8 +947,8 @@ Implement a FIFO `Queue` data structure with `enqueue`, `dequeue`, `front`, `bac
 
 ### Input / Output
 
-* **Input:** `const q = new Queue(); q.enqueue(1); q.enqueue(2); q.dequeue();`
-* **Output:** `1`
+- **Input:** `const q = new Queue(); q.enqueue(1); q.enqueue(2); q.dequeue();`
+- **Output:** `1`
 
 ### Solution (JS)
 
@@ -932,13 +994,13 @@ Build an analog clock whose hour, minute, and second hands update in real time l
 
 ### Input / Output
 
-* **Input:** Current system time.
-* **Output:** Live updating analog clock UI.
+- **Input:** Current system time.
+- **Output:** Live updating analog clock UI.
 
 ### Solution (React)
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 export function AnalogClock() {
   const [date, setDate] = useState(() => new Date());
@@ -953,21 +1015,29 @@ export function AnalogClock() {
   const hours = (date.getHours() % 12) + minutes / 60;
 
   const handStyle = (deg, height, width, color) => ({
-    position: 'absolute',
-    bottom: '50%',
-    left: '50%',
+    position: "absolute",
+    bottom: "50%",
+    left: "50%",
     width,
     height,
     background: color,
-    transformOrigin: 'bottom center',
+    transformOrigin: "bottom center",
     transform: `translateX(-50%) rotate(${deg}deg)`,
   });
 
   return (
-    <div style={{ position: 'relative', width: 160, height: 160, borderRadius: '50%', border: '4px solid #111' }}>
-      <div style={handStyle(hours * 30, 42, 5, '#111')} />
-      <div style={handStyle(minutes * 6, 58, 3, '#333')} />
-      <div style={handStyle(seconds * 6, 66, 1.5, '#ef4444')} />
+    <div
+      style={{
+        position: "relative",
+        width: 160,
+        height: 160,
+        borderRadius: "50%",
+        border: "4px solid #111",
+      }}
+    >
+      <div style={handStyle(hours * 30, 42, 5, "#111")} />
+      <div style={handStyle(minutes * 6, 58, 3, "#333")} />
+      <div style={handStyle(seconds * 6, 66, 1.5, "#ef4444")} />
     </div>
   );
 }
@@ -983,8 +1053,8 @@ Implement a LIFO `Stack` data structure with `push`, `pop`, `peek`, `isEmpty`, a
 
 ### Input / Output
 
-* **Input:** `const s = new Stack(); s.push(1); s.push(2); s.pop();`
-* **Output:** `2`
+- **Input:** `const s = new Stack(); s.push(1); s.push(2); s.pop();`
+- **Output:** `2`
 
 ### Solution (JS)
 
@@ -1026,8 +1096,8 @@ Implement an `EventEmitter` class where `.on(eventName, listener)` returns a sub
 
 ### Input / Output
 
-* **Input:** `const sub = emitter.on('foo', fn); emitter.emit('foo', 1); sub.off();`
-* **Output:** Subscription object `{ off() }`.
+- **Input:** `const sub = emitter.on('foo', fn); emitter.emit('foo', 1); sub.off();`
+- **Output:** Subscription object `{ off() }`.
 
 ### Solution (JS)
 

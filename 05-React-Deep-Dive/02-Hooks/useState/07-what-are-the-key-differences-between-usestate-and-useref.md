@@ -1,7 +1,7 @@
 The fundamental difference between `useState` and `useRef` in React comes down to **re-rendering**:
 
-* **`useState`** is for values that are **rendered in the UI**. Changing a state variable notifies React to re-render the component so the screen reflects the new data.
-* **`useRef`** is for values that **do NOT affect the UI directly** (e.g., DOM references, timer IDs, hit counters). Changing a ref's `.current` value updates silently **without** triggering a re-render.
+- **`useState`** is for values that are **rendered in the UI**. Changing a state variable notifies React to re-render the component so the screen reflects the new data.
+- **`useRef`** is for values that **do NOT affect the UI directly** (e.g., DOM references, timer IDs, hit counters). Changing a ref's `.current` value updates silently **without** triggering a re-render.
 
 ---
 
@@ -23,8 +23,8 @@ The fundamental difference between `useState` and `useRef` in React comes down t
 
 Every time the button is clicked, `count` updates, causing the component to re-render and display the new number on screen:
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 export function StateCounter() {
   const [count, setCount] = useState(0);
@@ -33,7 +33,7 @@ export function StateCounter() {
     setCount((prev) => prev + 1); // Triggers re-render!
   };
 
-  console.log('StateCounter Rendered!'); // Logs on every click
+  console.log("StateCounter Rendered!"); // Logs on every click
 
   return (
     <div>
@@ -42,7 +42,6 @@ export function StateCounter() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -51,8 +50,8 @@ export function StateCounter() {
 
 Clicking the button updates `countRef.current` in memory, but **the UI will not change** until another state update forces a re-render:
 
-```jsx
-import React, { useRef } from 'react';
+```js
+import React, { useRef } from "react";
 
 export function RefCounter() {
   const countRef = useRef(0); // { current: 0 }
@@ -62,7 +61,7 @@ export function RefCounter() {
     console.log(`Current Ref Value: ${countRef.current}`);
   };
 
-  console.log('RefCounter Rendered!'); // Logs ONLY on initial mount
+  console.log("RefCounter Rendered!"); // Logs ONLY on initial mount
 
   return (
     <div>
@@ -72,7 +71,6 @@ export function RefCounter() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -81,8 +79,8 @@ export function RefCounter() {
 
 ##### 1. Accessing and Manipulating DOM Nodes
 
-```jsx
-import React, { useRef } from 'react';
+```js
+import React, { useRef } from "react";
 
 export function TextInputWithFocus() {
   const inputRef = useRef(null);
@@ -99,15 +97,14 @@ export function TextInputWithFocus() {
     </div>
   );
 }
-
 ```
 
 ##### 2. Storing Timer / Interval IDs
 
 When managing a stopwatch or timer, storing the timer ID in `useState` would cause unnecessary re-renders. Storing it in `useRef` keeps it available across renders without UI overhead:
 
-```jsx
-import React, { useState, useRef } from 'react';
+```js
+import React, { useState, useRef } from "react";
 
 export function Timer() {
   const [seconds, setSeconds] = useState(0);
@@ -115,7 +112,7 @@ export function Timer() {
 
   const startTimer = () => {
     if (timerIdRef.current !== null) return;
-    
+
     timerIdRef.current = setInterval(() => {
       setSeconds((prev) => prev + 1);
     }, 1000);
@@ -134,7 +131,6 @@ export function Timer() {
     </div>
   );
 }
-
 ```
 
 ---

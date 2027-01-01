@@ -7,12 +7,12 @@ Useful when checking whether an object explicitly contains a property, even if i
 ```js
 const user = {
   name: "Alice",
-  age: undefined
+  age: undefined,
 };
 
 console.log(user.age); // undefined
 
-console.log(Object.hasOwn(user, "age"));    // true
+console.log(Object.hasOwn(user, "age")); // true
 console.log(Object.hasOwn(user, "salary")); // false
 ```
 
@@ -33,16 +33,16 @@ Both represent an absence of value, but their meanings differ.
 
 ```js
 console.log(typeof undefined); // "undefined"
-console.log(typeof null);      // "object"
+console.log(typeof null); // "object"
 
-console.log(null == undefined);  // true
+console.log(null == undefined); // true
 console.log(null === undefined); // false
 
 console.log(Number(undefined)); // NaN
-console.log(Number(null));      // 0
+console.log(Number(null)); // 0
 
 console.log(10 + undefined); // NaN
-console.log(10 + null);      // 10
+console.log(10 + null); // 10
 ```
 
 **Interview point:** `typeof null === "object"` is a historical JavaScript behavior retained for backward compatibility. `null` itself is a primitive value.
@@ -56,9 +56,9 @@ function welcome(name = "Guest") {
   console.log(`Welcome, ${name}`);
 }
 
-welcome();          // Welcome, Guest
+welcome(); // Welcome, Guest
 welcome(undefined); // Welcome, Guest
-welcome(null);      // Welcome, null
+welcome(null); // Welcome, null
 ```
 
 ### **5.2 Logical OR (**`||`**)**
@@ -128,13 +128,13 @@ You can provide fallback values when destructuring.
 ```js
 const user = {
   name: "Alice",
-  age: undefined
+  age: undefined,
 };
 
 const { name, age = 25 } = user;
 
 console.log(name); // Alice
-console.log(age);  // 25
+console.log(age); // 25
 ```
 
 A default is applied when the property is `undefined`, not when it is `null`.
@@ -154,7 +154,7 @@ Suppose an API returns an incomplete user object.
 ```js
 const user = {
   id: 101,
-  name: "Alice"
+  name: "Alice",
 };
 
 function UserProfile({ user }) {
@@ -173,7 +173,7 @@ This prevents missing values from appearing as `undefined` in the UI.
 
 A reusable component may receive an optional callback.
 
-```jsx
+```js
 function SaveButton({ onSave }) {
   const handleSave = () => {
     onSave?.();
@@ -193,7 +193,7 @@ In a banking application, a balance of zero is valid and must not be replaced wi
 
 ```js
 const account = {
-  balance: 0
+  balance: 0,
 };
 
 const balance = account.balance ?? 1000;
@@ -241,7 +241,7 @@ A declared let variable without an initializer evaluates to undefined after its 
 **Q2. What is the output?**
 
 function test(a = 10) {\
-  return a;\
+ return a;\
 }\
 console.log(test(undefined));
 
@@ -344,7 +344,7 @@ Index 1 is an array hole, not an explicitly present property.
 **Q8. What is the output?**
 
 function getValue() {\
-  return;\
+ return;\
 }\
 console.log(getValue() === undefined);
 
@@ -359,4 +359,3 @@ ReferenceError
 **Correct answer: true**
 
 A return statement without an expression returns undefined.
-

@@ -30,11 +30,11 @@ This solution supports:
 
 ✅ Production Ready Architecture
 
-***
+---
 
 # App.jsx
 
-```jsx
+```js
 import React, {
   useEffect,
   useRef,
@@ -343,7 +343,7 @@ Output:
 30
 ```
 
-***
+---
 
 # Architecture Discussion (Senior Interview)
 
@@ -359,7 +359,7 @@ Output:
 
 Store only raw values.
 
-***
+---
 
 ### Computed Values
 
@@ -371,19 +371,19 @@ useMemo(() => {
 
 Derived, not stored.
 
-***
+---
 
 ### Selection State
 
 ```js
-selectedColumn
-selectedRow
-editingCell
+selectedColumn;
+selectedRow;
+editingCell;
 ```
 
 Independent concerns.
 
-***
+---
 
 ### Complexity
 
@@ -395,7 +395,7 @@ Formula Evaluation
 O(cells)
 ```
 
-***
+---
 
 ### Production Improvements
 

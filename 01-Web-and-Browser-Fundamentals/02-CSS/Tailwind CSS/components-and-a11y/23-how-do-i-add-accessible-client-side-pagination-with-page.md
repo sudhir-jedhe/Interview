@@ -13,7 +13,7 @@ npm install lucide-react
 
 ### Step 2: Build the Paginated Adaptive Table Component
 
-```tsx
+```js
 // components/PaginatedAdaptiveTable.tsx
 "use client";
 
@@ -142,7 +142,7 @@ export function PaginatedAdaptiveTable({ items }: { items: Transaction[] }) {
 
   return (
     <div className="@container w-full space-y-4">
-      
+
       {/* ------------------------------------------------------------------ */}
       {/* 1. FILTER & SEARCH TOOLBAR                                         */}
       {/* ------------------------------------------------------------------ */}
@@ -222,7 +222,7 @@ export function PaginatedAdaptiveTable({ items }: { items: Transaction[] }) {
                   {renderSortIcon("invoice")}
                 </button>
               </th>
-              
+
               <th scope="col" aria-sort={sortField === "customer" ? (sortDirection === "asc" ? "ascending" : "descending") : "none"} className="px-5 py-3.5">
                 <button
                   type="button"
@@ -335,7 +335,7 @@ export function PaginatedAdaptiveTable({ items }: { items: Transaction[] }) {
       {/* 3. ACCESSIBLE PAGINATION & CONTROLS FOOTER                         */}
       {/* ------------------------------------------------------------------ */}
       <div className="flex flex-col @lg:flex-row items-center justify-between gap-4 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs">
-        
+
         {/* Page size & Record status */}
         <div className="flex flex-wrap items-center gap-3 text-slate-600 dark:text-slate-400">
           <label className="flex items-center gap-2">
@@ -365,7 +365,7 @@ export function PaginatedAdaptiveTable({ items }: { items: Transaction[] }) {
 
         {/* Navigation & Jump-to-Page Controls */}
         <div className="flex flex-wrap items-center gap-3">
-          
+
           {/* Jump-to-Page Input Form */}
           <form onSubmit={handleJumpSubmit} className="flex items-center gap-1.5">
             <label htmlFor="jump-page-input" className="text-slate-500 dark:text-slate-400">

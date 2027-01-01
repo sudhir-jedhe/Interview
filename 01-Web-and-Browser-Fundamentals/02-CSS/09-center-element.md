@@ -4,19 +4,17 @@ Use **Flexbox** to center a child element horizontally and vertically inside its
 .parent {
   display: flex;
   justify-content: center; /* Horizontal center */
-  align-items: center;     /* Vertical center */
+  align-items: center; /* Vertical center */
   height: 300px;
   border: 1px solid black;
 }
 ```
 
-```jsx
+```js
 function App() {
   return (
     <div className="parent">
-      <div className="child">
-        I am centered!
-      </div>
+      <div className="child">I am centered!</div>
     </div>
   );
 }

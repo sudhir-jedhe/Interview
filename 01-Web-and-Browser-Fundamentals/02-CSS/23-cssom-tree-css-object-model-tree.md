@@ -109,15 +109,13 @@ This is particularly important in senior frontend interviews.
 
 ### **React example**
 
-```jsx
+```js
 function App() {
   const [active, setActive] = useState(false);
 
   return (
     <div className={active ? "active" : "inactive"}>
-      <button onClick={() => setActive(!active)}>
-        Toggle
-      </button>
+      <button onClick={() => setActive(!active)}>Toggle</button>
     </div>
   );
 }

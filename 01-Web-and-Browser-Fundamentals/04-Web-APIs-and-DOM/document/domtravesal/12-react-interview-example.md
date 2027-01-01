@@ -1,15 +1,10 @@
 # React Interview Example
 
-```jsx
+```js
 const cardRef = useRef();
 
 useEffect(() => {
-
-  console.log(
-    cardRef.current
-      .parentElement
-  );
-
+  console.log(cardRef.current.parentElement);
 }, []);
 ```
 
@@ -23,5 +18,4 @@ Canvas
 Drag & Drop
 ```
 
-***
-
+---

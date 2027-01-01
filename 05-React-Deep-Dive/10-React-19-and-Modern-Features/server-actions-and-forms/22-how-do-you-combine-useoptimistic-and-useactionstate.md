@@ -15,7 +15,7 @@ When combined, `useOptimistic` updates the list for the duration of the transiti
 
 ### Implementation Example: Task Manager with Validation & Optimistic Add
 
-```tsx
+```js
 'use client';
 
 import { useActionState, useOptimistic, useRef } from 'react';
@@ -167,6 +167,6 @@ export function TaskManager({ initialTasks }: { initialTasks: Task[] }) {
 
 ### Best Practices
 
-* **Always preserve inputs on validation failure:** When calling `formRef.current?.reset()` eagerly, return the submitted values in `state.fieldValues` from the action so `defaultValue` can restore what the user typed if the server rejects it.
-* **Keep optimistic reducers pure:** Do not attempt side effects or external mutations inside the `useOptimistic` reducer function.
-* **Visual pending indicators:** Always flag optimistic entries (e.g., lower opacity or a "Saving..." badge) so users understand the data is in flight.
+- **Always preserve inputs on validation failure:** When calling `formRef.current?.reset()` eagerly, return the submitted values in `state.fieldValues` from the action so `defaultValue` can restore what the user typed if the server rejects it.
+- **Keep optimistic reducers pure:** Do not attempt side effects or external mutations inside the `useOptimistic` reducer function.
+- **Visual pending indicators:** Always flag optimistic entries (e.g., lower opacity or a "Saving..." badge) so users understand the data is in flight.

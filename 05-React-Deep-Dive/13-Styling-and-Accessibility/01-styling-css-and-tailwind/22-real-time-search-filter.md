@@ -24,7 +24,7 @@ Now, create components for your search input and the display of filtered results
 
 **App.js** (Main Component):
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./App.css";
@@ -38,7 +38,9 @@ function App() {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const response = await axios.get("https://jsonplaceholder.typicode.com/posts");
+        const response = await axios.get(
+          "https://jsonplaceholder.typicode.com/posts",
+        );
         setPosts(response.data);
         setFilteredPosts(response.data); // Initialize filteredPosts with all posts
       } catch (error) {
@@ -51,9 +53,10 @@ function App() {
 
   // Filter posts based on search query
   useEffect(() => {
-    const filtered = posts.filter(post =>
-      post.title.toLowerCase().includes(query.toLowerCase()) ||
-      post.body.toLowerCase().includes(query.toLowerCase())
+    const filtered = posts.filter(
+      (post) =>
+        post.title.toLowerCase().includes(query.toLowerCase()) ||
+        post.body.toLowerCase().includes(query.toLowerCase()),
     );
     setFilteredPosts(filtered);
   }, [query, posts]);
@@ -79,7 +82,7 @@ function App() {
         {filteredPosts.length === 0 ? (
           <p>No results found</p>
         ) : (
-          filteredPosts.map(post => (
+          filteredPosts.map((post) => (
             <div key={post.id} className="post-card">
               <h3>{post.title}</h3>
               <p>{post.body}</p>
@@ -167,7 +170,6 @@ p {
 ### 4. **How It Works**
 
 - **Fetching Data:** The `useEffect` hook is used to fetch data from the JSONPlaceholder API when the component mounts. The fetched posts are stored in the `posts` state and initially shown in `filteredPosts`.
-  
 - **Real-time Search:** When the user types in the search input, the `handleInputChange` function updates the `query` state. Another `useEffect` hook filters the posts based on the query, using `String.prototype.includes()` to search for the query in both the `title` and `body` of each post. The filter is case-insensitive using `toLowerCase()`.
 
 - **Empty State Handling:** If no posts match the search query, a message "No results found" is shown.
@@ -181,13 +183,16 @@ Now, when you start your React app (`npm start`), you should see a list of posts
 - **Debouncing:** To optimize performance (especially for larger datasets), you can add **debouncing** to the search input, so it doesn't trigger every keystroke. This will reduce the number of filters performed.
 
 ```js
-import { useState, useEffect } from 'react';
-import axios from 'axios';
-import { debounce } from 'lodash';
+import { useState, useEffect } from "react";
+import axios from "axios";
+import { debounce } from "lodash";
 
 // Inside your App component:
-const [query, setQuery] = useState('');
-const handleInputChange = debounce((event) => setQuery(event.target.value), 300);
+const [query, setQuery] = useState("");
+const handleInputChange = debounce(
+  (event) => setQuery(event.target.value),
+  300,
+);
 
 useEffect(() => {
   // Same filtering logic here
@@ -271,7 +276,7 @@ ReactDOM.render(
   <Provider store={store}>
     <App />
   </Provider>,
-  document.getElementById("root")
+  document.getElementById("root"),
 );
 ```
 
@@ -306,7 +311,7 @@ ReactDOM.render(
       <App />
     </QueryClientProvider>
   </Provider>,
-  document.getElementById("root")
+  document.getElementById("root"),
 );
 ```
 
@@ -320,7 +325,7 @@ Now, we will create the component that:
 
 #### Main Component (`src/App.js`)
 
-```jsx
+```js
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useQuery } from "@tanstack/react-query";
@@ -329,7 +334,9 @@ import { setQuery } from "./store/searchSlice";
 
 // Fetch posts from JSONPlaceholder API
 const fetchPosts = async () => {
-  const { data } = await axios.get("https://jsonplaceholder.typicode.com/posts");
+  const { data } = await axios.get(
+    "https://jsonplaceholder.typicode.com/posts",
+  );
   return data;
 };
 
@@ -348,7 +355,7 @@ function App() {
     ? posts.filter(
         (post) =>
           post.title.toLowerCase().includes(query.toLowerCase()) ||
-          post.body.toLowerCase().includes(query.toLowerCase())
+          post.body.toLowerCase().includes(query.toLowerCase()),
       )
     : [];
 
@@ -466,5 +473,5 @@ With **Redux** handling the search query and **TanStack Query** fetching the pos
 - Updates the displayed results as the user types.
 - Filters posts based on the search query (case-insensitive).
 - Handles empty states, loading, and error states.
-  
+
 This setup provides a scalable, maintainable approach for managing state and data fetching in modern React applications.

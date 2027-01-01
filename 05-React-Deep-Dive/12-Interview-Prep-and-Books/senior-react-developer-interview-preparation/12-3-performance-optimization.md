@@ -24,7 +24,7 @@ npm install @tanstack/react-virtual
 
 Implementation:
 
-```jsx
+```js
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
@@ -101,7 +101,7 @@ const UserCard = React.memo(function UserCard({ user }) {
 
 Parent:
 
-```jsx
+```js
 function Dashboard() {
   const [count, setCount] = useState(0);
 
@@ -199,4 +199,3 @@ function App() {
 - `baseDuration`: estimated time to render the subtree without memoization optimizations.
 
 Use profiling builds or appropriate development tools when measuring. Development StrictMode can intentionally invoke render-related logic more than once to help detect problems, so don't treat every development render count as production behavior.
-

@@ -1,6 +1,6 @@
 # What Does This Render for `user = null`?
 
-```jsx
+```js
 function Greeting({ user }) {
   return <div>Hello, {user.name}!</div>;
 }

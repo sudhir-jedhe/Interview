@@ -1,6 +1,6 @@
 # What Renders on First Paint?
 
-```jsx
+```js
 const Heavy = React.lazy(() => import("./Heavy"));
 
 function App() {

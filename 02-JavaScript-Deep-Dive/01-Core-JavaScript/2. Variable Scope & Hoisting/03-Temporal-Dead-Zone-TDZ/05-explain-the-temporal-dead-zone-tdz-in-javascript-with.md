@@ -23,19 +23,18 @@ The TDZ starts when entering the block scope `{}` and ends when execution reache
   // age = 30;         // ❌ ReferenceError              │
   //                                                     │
   let age = 25; // ◄── INITIALIZATION LINE ──────────────┘
-  
+
   // ─── TDZ ENDS HERE ───────────────────────────────────
   console.log(age); // ✅ Output: 25
 }
-
 ```
 
 ---
 
 ### 2. Difference Between `var` vs `let`/`const` in Hoisting
 
-* **`var`:** Hoisted and initialized with `undefined`. Accessible immediately.
-* **`let` / `const`:** Hoisted but kept **uninitialized** in the TDZ.
+- **`var`:** Hoisted and initialized with `undefined`. Accessible immediately.
+- **`let` / `const`:** Hoisted but kept **uninitialized** in the TDZ.
 
 ```javascript
 console.log(aVar); // ✅ Output: undefined (no TDZ)
@@ -43,7 +42,6 @@ var aVar = 10;
 
 console.log(aLet); // ❌ ReferenceError: Cannot access 'aLet' before initialization
 let aLet = 20;
-
 ```
 
 ---
@@ -61,14 +59,13 @@ console.log(typeof nonExistentVar); // ✅ Output: "undefined"
 // Checking a declared let variable inside its TDZ:
 console.log(typeof tdzVar); // ❌ ReferenceError: Cannot access 'tdzVar' before initialization
 let tdzVar = 100;
-
 ```
 
 ---
 
 #### Edge Case B: Self-Referencing Initializers
 
-Attempting to assign a variable to itself during declaration causes a `ReferenceError` because the right-hand side is evaluated *before* the variable leaves the TDZ.
+Attempting to assign a variable to itself during declaration causes a `ReferenceError` because the right-hand side is evaluated _before_ the variable leaves the TDZ.
 
 ```javascript
 // The right side (a) is evaluated while 'a' is still in the TDZ!
@@ -78,7 +75,6 @@ function sum(a = b, b = 2) {
   return a + b;
 }
 sum(); // ❌ ReferenceError: Cannot access 'b' before initialization (b is in TDZ when a evaluates)
-
 ```
 
 ---
@@ -97,20 +93,18 @@ function printMessage() {
 let msg = "Hello World!"; // Initialization line
 
 printMessage(); // Function invoked here (TDZ for 'msg' has already ended)
-
 ```
 
-However, if you invoke the function *before* the initialization line:
+However, if you invoke the function _before_ the initialization line:
 
 ```javascript
 function printMessage() {
-  console.log(msg); 
+  console.log(msg);
 }
 
 printMessage(); // ❌ ReferenceError (invoked while 'msg' is still in TDZ!)
 
 let msg = "Hello World!";
-
 ```
 
 ---
@@ -125,14 +119,13 @@ let count = 10;
 function run() {
   // Inside 'run', the inner 'count' is hoisted to the top of the function scope.
   // It enters the TDZ and SHADOWS the outer 'count = 10'!
-  
+
   console.log(count); // ❌ ReferenceError (hits inner 'count' TDZ, ignores outer count=10)
 
   let count = 20;
 }
 
 run();
-
 ```
 
 ---
@@ -158,21 +151,19 @@ const car = new Vehicle();
 function Vehicle() {
   this.type = "car";
 }
-
 ```
 
 Classes, however, are trapped in the TDZ:
 
 ```javascript
 // ❌ ReferenceError: Cannot access 'Vehicle' before initialization
-const car = new Vehicle(); 
+const car = new Vehicle();
 
 class Vehicle {
   constructor() {
     this.type = "car";
   }
 }
-
 ```
 
 ---
@@ -186,7 +177,6 @@ Because a class declaration registers the identifier in scope without initializi
 console.log(typeof User);
 
 class User {}
-
 ```
 
 ---
@@ -202,28 +192,27 @@ class Child extends Parent {
   constructor() {
     // TDZ for `this` starts here
     console.log(this.name); // ❌ ReferenceError: Must call super constructor before accessing 'this'
-    
-    super(); 
+
+    super();
     // TDZ for `this` ends here
-    
+
     this.name = "Alex"; // ✅ Works
   }
 }
-
 ```
 
 ---
 
 **Summary**
 
-| Construct       | Hoisted? | Initialized at Hoisting?       | Accessible before line executed? |
-| --------------- | -------- | ------------------------------ | -------------------------------- |
-| `function`      | ✔️ Yes    | ✔️ Yes (as the function object) | ✔️ **Yes**                        |
-| `var`           | ✔️ Yes    | ✔️ Yes (as `undefined`)         | ✔️ **Yes** (`undefined`)          |
-| `let` / `const` | ✔️ Yes    | ❌ No (TDZ active)              | ❌ **`ReferenceError`**           |
-| `class`         | ✔️ Yes    | ❌ No (TDZ active)              | ❌ **`ReferenceError`**           |
+| Construct       | Hoisted? | Initialized at Hoisting?        | Accessible before line executed? |
+| --------------- | -------- | ------------------------------- | -------------------------------- |
+| `function`      | ✔️ Yes   | ✔️ Yes (as the function object) | ✔️ **Yes**                       |
+| `var`           | ✔️ Yes   | ✔️ Yes (as `undefined`)         | ✔️ **Yes** (`undefined`)         |
+| `let` / `const` | ✔️ Yes   | ❌ No (TDZ active)              | ❌ **`ReferenceError`**          |
+| `class`         | ✔️ Yes   | ❌ No (TDZ active)              | ❌ **`ReferenceError`**          |
 
-*********************************
+---
 
 # **2.4.2 Temporal Dead Zone (TDZ) – Senior JavaScript / React Interview Preparation**
 
@@ -297,9 +286,9 @@ let userName = "Alex";
 
 Why?
 
-* `unknownVariable` has no binding.
-* `userName` has a binding, but it is uninitialized.
-* Resolving an uninitialized lexical binding throws a `ReferenceError`.
+- `unknownVariable` has no binding.
+- `userName` has a binding, but it is uninitialized.
+- Resolving an uninitialized lexical binding throws a `ReferenceError`.
 
 This is a common senior JavaScript interview question.
 
@@ -627,7 +616,7 @@ function AccountSummary() {
 
 ### **Scenario B: TDZ with hooks and callbacks**
 
-```jsx
+```js
 function UserProfile() {
   const logUser = () => {
     console.log(userId);
@@ -645,7 +634,7 @@ This works because `logUser` executes after `userId` is initialized.
 
 However:
 
-```jsx
+```js
 function UserProfile() {
   const logUser = () => {
     console.log(userId);
@@ -663,7 +652,7 @@ This throws a `ReferenceError`.
 
 ### **Scenario C: TDZ and **`useEffect`
 
-```jsx
+```js
 function UserProfile() {
   useEffect(() => {
     console.log(userId);
@@ -710,8 +699,8 @@ Try these questions without running the code first.
 
 let x = 10;\
 {\
-  console.log(typeof x);\
-  let x = 20;\
+ console.log(typeof x);\
+ let x = 20;\
 }
 
 number
@@ -750,7 +739,7 @@ The right-hand expression accesses a before its initialization.
 **3. What is the output?**
 
 function test(a = 5, b = a + 5) {\
-  return b;\
+ return b;\
 }\
 console.log(test());
 
@@ -792,10 +781,10 @@ The class expression is evaluated and assigned to Admin before typeof accesses i
 
 class Parent {}\
 class Child extends Parent {\
-  constructor() {\
-    this.name = 'Alex';\
-    super();\
-  }\
+ constructor() {\
+ this.name = 'Alex';\
+ super();\
+ }\
 }\
 new Child();
 
@@ -833,15 +822,15 @@ If the interviewer asks, "Explain TDZ in JavaScript with edge cases," you can an
 
 ## **14. Final revision checklist**
 
-* `let`, `const`, and `class` have TDZ.
-* `var` does not have TDZ.
-* TDZ starts when the relevant lexical scope is entered.
-* TDZ ends when the binding is initialized.
-* `typeof` does not bypass TDZ.
-* Self-referencing initializers throw.
-* Default parameters are evaluated left to right.
-* Closures depend on execution timing.
-* Class declarations are not initialized like function declarations.
-* Derived constructors cannot access `this` before `super()`.
+- `let`, `const`, and `class` have TDZ.
+- `var` does not have TDZ.
+- TDZ starts when the relevant lexical scope is entered.
+- TDZ ends when the binding is initialized.
+- `typeof` does not bypass TDZ.
+- Self-referencing initializers throw.
+- Default parameters are evaluated left to right.
+- Closures depend on execution timing.
+- Class declarations are not initialized like function declarations.
+- Derived constructors cannot access `this` before `super()`.
 
 **Most important senior-level distinction:** TDZ is about the initialization state of a binding, not simply the position of a variable declaration in the source code.

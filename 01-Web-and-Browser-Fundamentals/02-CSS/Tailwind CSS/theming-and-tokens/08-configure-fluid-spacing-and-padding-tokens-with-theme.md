@@ -8,8 +8,8 @@ Using linear interpolation ($y = mx + b$) across standard mobile-to-desktop view
 
 $$\text{clamp}(S_{\min}\text{rem},\, y\text{-intercept}\text{rem} + \text{slope} \cdot 100\text{vw},\, S_{\max}\text{rem})$$
 
-* **Slope ($m$):** $\frac{S_{\max} - S_{\min}}{1280 - 375}$
-* **$y$-Intercept ($b$):** $S_{\min} - (375 \times m)$
+- **Slope ($m$):** $\frac{S_{\max} - S_{\min}}{1280 - 375}$
+- **$y$-Intercept ($b$):** $S_{\min} - (375 \times m)$
 
 ---
 
@@ -51,7 +51,6 @@ Define your fluid spacing scale directly inside `@theme` in `app/globals.css`:
   /* Horizontal Page Gutter / Container Inset: 16px (1rem) -> 48px (3rem) */
   --spacing-fluid-gutter: clamp(1rem, 0.1713rem + 3.5359vw, 3rem);
 }
-
 ```
 
 ---
@@ -75,14 +74,13 @@ Declaring `--spacing-fluid-*` inside `@theme` automatically registers the tokens
 
 Use `px-fluid-gutter`, `py-fluid-3xl`, and `gap-fluid-lg` to create fully responsive container and card layouts without breakpoint prefixes:
 
-```tsx
+```js
 // components/FeatureSection.tsx
 export function FeatureSection() {
   return (
     // Outer section with fluid page gutters and vertical rhythm
     <section className="mx-auto max-w-7xl px-fluid-gutter py-fluid-3xl">
       <div className="flex flex-col gap-fluid-xl">
-        
         {/* Section Header */}
         <div className="flex flex-col gap-fluid-xs max-w-2xl">
           <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
@@ -92,16 +90,26 @@ export function FeatureSection() {
             Fluid Spacing & Padding Scale
           </h2>
           <p className="text-slate-600 dark:text-slate-300 text-base">
-            Container padding, internal card insets, and grid gaps scale smoothly across all viewports without manual media queries.
+            Container padding, internal card insets, and grid gaps scale
+            smoothly across all viewports without manual media queries.
           </p>
         </div>
 
         {/* Responsive Grid with Fluid Column Gaps */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-fluid-lg">
           {[
-            { title: "Fluid Insets", desc: "Internal padding scales between 24px and 40px." },
-            { title: "Dynamic Gaps", desc: "Grid separation scales proportionally with screen width." },
-            { title: "Zero Layout Shifts", desc: "Eliminates jarring breakpoint jumps across mobile and desktop." },
+            {
+              title: "Fluid Insets",
+              desc: "Internal padding scales between 24px and 40px.",
+            },
+            {
+              title: "Dynamic Gaps",
+              desc: "Grid separation scales proportionally with screen width.",
+            },
+            {
+              title: "Zero Layout Shifts",
+              desc: "Eliminates jarring breakpoint jumps across mobile and desktop.",
+            },
           ].map((item, index) => (
             <div
               key={index}
@@ -119,18 +127,16 @@ export function FeatureSection() {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
 }
-
 ```
 
 ---
 
 ### Implementation Recommendations
 
-* **Keep Min/Max Boundaries in `rem`:** Ensures that user browser font-scaling and zoom settings remain fully functional for accessibility.
-* **Anchor Macro Gutters with `px-fluid-gutter`:** Avoid hardcoded container side-paddings (`px-4`, `px-6`, `px-8`) by standardizing on `px-fluid-gutter` across page templates.
-* **Combine with `min-w-0` in Flex/Grid Children:** Always pair fluid gaps and padding with `min-w-0` on nested flex/grid children to prevent text overflow blowouts.
+- **Keep Min/Max Boundaries in `rem`:** Ensures that user browser font-scaling and zoom settings remain fully functional for accessibility.
+- **Anchor Macro Gutters with `px-fluid-gutter`:** Avoid hardcoded container side-paddings (`px-4`, `px-6`, `px-8`) by standardizing on `px-fluid-gutter` across page templates.
+- **Combine with `min-w-0` in Flex/Grid Children:** Always pair fluid gaps and padding with `min-w-0` on nested flex/grid children to prevent text overflow blowouts.

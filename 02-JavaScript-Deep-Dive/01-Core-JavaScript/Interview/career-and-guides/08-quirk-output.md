@@ -1057,7 +1057,7 @@ Examples:
 
 Extra: handle also next types of brackes
 
-```jsx
+```js
 <!-- prettier-ignore-end -->
 <>
 ''
@@ -1128,19 +1128,19 @@ METHODS:
 QUESTIONS:
 
 1. Create a basic test application in your chosen programming language that
-    performs the following functions:
+   performs the following functions:
 
-    a) creates an instance of SimplePlayer
+   a) creates an instance of SimplePlayer
 
-    b) invokes the play command
+   b) invokes the play command
 
-    c) logs the playback status to the console
+   c) logs the playback status to the console
 
 2. Extend the code you have written with a "bufferMonitor" function which prints
-    "too much buffering" to the console when the player is buffering continuously
-    for more than one minute
+   "too much buffering" to the console when the player is buffering continuously
+   for more than one minute
 3. If necessary refactor your code so that it is possible to unit test the
-    bufferMonitor function (without mocking of setTimeout via testing frameworks and using of fake timers), then write appropriate unit tests.
+   bufferMonitor function (without mocking of setTimeout via testing frameworks and using of fake timers), then write appropriate unit tests.
 
 ---
 

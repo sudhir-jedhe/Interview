@@ -17,7 +17,7 @@ Food
 
 ## State
 
-```jsx
+```js
 const [selectedCategory, setSelectedCategory] = useState("All");
 ```
 
@@ -25,7 +25,7 @@ const [selectedCategory, setSelectedCategory] = useState("All");
 
 ## Dropdown
 
-```jsx
+```js
 <select
   value={selectedCategory}
   onChange={(e) => setSelectedCategory(e.target.value)}
@@ -41,7 +41,7 @@ const [selectedCategory, setSelectedCategory] = useState("All");
 
 ## Filter Logic
 
-```jsx
+```js
 const filteredImages = images.filter((image) => {
   const searchMatch = image.title.toLowerCase().includes(search.toLowerCase());
 
@@ -86,4 +86,3 @@ Mountain
 ```
 
 ---
-

@@ -49,7 +49,7 @@ Here is how you implement dynamic routing using modern React Router (v6+):
 
 You use a colon (`:`) in your route path to denote a dynamic segment.
 
-```jsx
+```js
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import UserProfile from "./UserProfile";
 
@@ -76,7 +76,7 @@ export default App;
 
 Inside your target component, you retrieve the dynamic value from the URL using the **`useParams()`** hook. You can then use that parameter to fetch data or display specific content.
 
-```jsx
+```js
 import { useParams } from "react-router-dom";
 
 export default function UserProfile() {
@@ -140,7 +140,7 @@ function App() {
 In React Router (v6+), nested routing is achieved by:
 
 1. Nesting `<Route>` elements inside a parent `<Route>`.
-2. Using the **`<Outlet/>`** component inside the parent layout component to tell React Router *where* the child route's element should be rendered.
+2. Using the **`<Outlet/>`** component inside the parent layout component to tell React Router _where_ the child route's element should be rendered.
 
 ---
 
@@ -150,7 +150,7 @@ Imagine a dashboard application where a user can view their profile or settings,
 
 #### 1. Setting Up Nested Routes in `App.jsx`
 
-```jsx
+```js
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import DashboardLayout from "./DashboardLayout";
 import DashboardHome from "./DashboardHome";
@@ -190,7 +190,7 @@ export default App;
 
 The parent component provides persistent UI elements (like a sidebar, top navigation, or wrapper styling) that stay on screen while only the child content inside the `<Outlet/>` swaps out.
 
-```jsx
+```js
 import { Outlet, Link } from "react-router-dom";
 
 export default function DashboardLayout() {
@@ -227,7 +227,7 @@ export default function DashboardLayout() {
 
 Child components like `UserDetail` can access both their own dynamic parameters (using `useParams`) and any parameters belonging to parent routes if needed.
 
-```jsx
+```js
 import { useParams } from "react-router-dom";
 
 export default function UserDetail() {
@@ -421,7 +421,7 @@ The `push` and `replace` methods are core functions used to manipulate the brows
 | **Browser "Back" Button** | Takes the user to the previous page. | Skips the previous page entirely.                             |
 | **Typical Use Case**      | Standard forward navigation.         | Redirects, login transitions, or cleaning up sensitive steps. |
 
-*(Note: In modern React Router v6+, these low-level methods are handled via the `useNavigate` hook, where passing `{ replace: true }` triggers a replacement instead of a push).*
+_(Note: In modern React Router v6+, these low-level methods are handled via the `useNavigate` hook, where passing `{ replace: true }` triggers a replacement instead of a push)._
 
 This [React JS | Programmatically navigate | Routing | history push vs replace](https://www.youtube.com/watch?v=58JwXUEy07w) video provides a helpful overview of how these programmatic navigation methods work in practice.
 
@@ -434,7 +434,7 @@ In modern React Router, programmatic navigation (navigating automatically when a
 
 The `useNavigate` hook returns a navigation function that accepts either a path string or a numeric delta to move through the history stack.
 
-```jsx
+```js
 import { useNavigate } from "react-router-dom";
 
 export default function LoginForm() {
@@ -465,7 +465,7 @@ export default function LoginForm() {
 
 By default, `navigate('/path')` uses a **push** operation. If you want to redirect the user without adding a new entry to the browser history (preventing them from clicking "Back" to return to this screen), pass `{ replace: true }`:
 
-```jsx
+```js
 // Replaces current entry on the history stack (useful for redirects or post-login)
 navigate("/dashboard", { replace: true });
 ```
@@ -474,14 +474,14 @@ navigate("/dashboard", { replace: true });
 
 You can pass custom data into the target route using the `state` option. The target route can read this data using the **`useLocation`** hook.
 
-```jsx
+```js
 // Sending state with navigation
 navigate("/profile", { state: { fromLogin: true, userId: 101 } });
 ```
 
 To read that state on the target page:
 
-```jsx
+```js
 import { useLocation } from "react-router-dom";
 
 function Profile() {
@@ -494,7 +494,7 @@ function Profile() {
 
 You can pass an integer into `navigate()` to move backward or forward through the browser history stack:
 
-```jsx
+```js
 // Go back 1 page (same as clicking browser's "Back" button)
 navigate(-1);
 
@@ -511,7 +511,7 @@ navigate(-2);
 
 If you need to trigger a programmatic redirect purely during a component's render phase (for instance, when enforcing protected routes), use the **`<Navigate/>`** component:
 
-```jsx
+```js
 import { Navigate } from "react-router-dom";
 
 function ProtectedDashboard({ isAuthenticated }) {
@@ -528,7 +528,7 @@ In React Router v6, you can navigate programmatically by using the useNavigate h
 
 For example:
 
-```jsx
+```js
 import { useNavigate } from "react-router-dom";
 
 function MyComponent() {
@@ -542,7 +542,7 @@ In React Router v5, the useHistory hook provides access to the history object, w
 
 For example:
 
-```jsx
+```js
 import { useHistory } from "react-router-dom";
 
 function MyComponent() {
@@ -564,7 +564,7 @@ In modern React Router, programmatic navigation (navigating automatically when a
 
 The `useNavigate` hook returns a navigation function that accepts either a path string or a numeric delta to move through the history stack.
 
-```jsx
+```js
 import { useNavigate } from "react-router-dom";
 
 export default function LoginForm() {
@@ -595,7 +595,7 @@ export default function LoginForm() {
 
 By default, `navigate('/path')` uses a **push** operation. If you want to redirect the user without adding a new entry to the browser history (preventing them from clicking "Back" to return to this screen), pass `{ replace: true }`:
 
-```jsx
+```js
 // Replaces current entry on the history stack (useful for redirects or post-login)
 navigate("/dashboard", { replace: true });
 ```
@@ -604,14 +604,14 @@ navigate("/dashboard", { replace: true });
 
 You can pass custom data into the target route using the `state` option. The target route can read this data using the **`useLocation`** hook.
 
-```jsx
+```js
 // Sending state with navigation
 navigate("/profile", { state: { fromLogin: true, userId: 101 } });
 ```
 
 To read that state on the target page:
 
-```jsx
+```js
 import { useLocation } from "react-router-dom";
 
 function Profile() {
@@ -624,7 +624,7 @@ function Profile() {
 
 You can pass an integer into `navigate()` to move backward or forward through the browser history stack:
 
-```jsx
+```js
 // Go back 1 page (same as clicking browser's "Back" button)
 navigate(-1);
 
@@ -641,7 +641,7 @@ navigate(-2);
 
 If you need to trigger a programmatic redirect purely during a component's render phase (for instance, when enforcing protected routes), use the **`<Navigate/>`** component:
 
-```jsx
+```js
 import { Navigate } from "react-router-dom";
 
 function ProtectedDashboard({ isAuthenticated }) {
@@ -684,7 +684,7 @@ In the React ecosystem, **React Router** is the industry standard for managing r
 - **BrowserRouter & Routes:** Wraps your application to listen to history changes (`window.location`) and renders matching components based on the current path.
 - **Active Link Styling (`NavLink`):** React Router provides a built-in `<NavLink>` component that automatically applies an `active` class (or allows an inline `style` callback) when the current URL matches the link's `to` prop.
 
-```jsx
+```js
 import { NavLink } from "react-router-dom";
 
 function Navigation() {
@@ -713,7 +713,7 @@ When you need to read or react to the current route state inside your components
 - **`useParams()`:** Extracts dynamic route parameters (e.g., `/users/:id`) directly from the URL.
 - **`useSearchParams()`:** Manages query parameters (e.g., `?sort=asc&filter=active`) as reactive state, similar to `useState`.
 
-```jsx
+```js
 import { useLocation, useSearchParams } from "react-router-dom";
 import { useEffect } from "react";
 
@@ -744,7 +744,7 @@ If your "multi-page" React application is built using a modern full-stack framew
 - In Next.js, you use **`usePathname()`** from `next/navigation` to get the current route string and conditionally apply active states.
 - In Remix, hooks like **`useNavigation()`** track whether a page transition or data mutation is actively pending.
 
-```jsx
+```js
 "use client";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -777,7 +777,7 @@ Handling 404 (Not Found) errors in **React Router (v6+)** involves configuring a
 
 React Router allows you to use an asterisk (`*`) as a wildcard in the `path` prop of a `<Route>`. Because React Router evaluates routes in order of specificity, placing the wildcard route at the very **end** of your `<Routes>` block ensures it only triggers if no other routes match.
 
-```jsx
+```js
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./Home";
 import Dashboard from "./Dashboard";
@@ -804,7 +804,7 @@ function App() {
 
 The component rendered by the wildcard route can be a simple page with a friendly message, navigation links back home, or even logic to capture analytics.
 
-```jsx
+```js
 import { Link } from "react-router-dom";
 
 function NotFound() {
@@ -831,7 +831,7 @@ export default NotFound;
 
 If your application uses nested layouts (such as a dashboard layout with a sidebar where only specific sub-pages should trigger a 404), you can place a catch-all route inside the child `<Routes>` block:
 
-```jsx
+```js
 <Routes>
   {/* Parent route with a layout */}
   <Route path="/dashboard/*" element={<DashboardLayout />}>
@@ -867,7 +867,7 @@ The `useSearchParams` hook returns an array with two values:
 1. An **URLSearchParams** object to read current query values.
 2. A **setter function** to update the query parameters in the URL.
 
-```jsx
+```js
 import { useSearchParams } from "react-router-dom";
 
 function ProductFilter() {
@@ -898,7 +898,7 @@ function ProductFilter() {
 
 If you want to update just one query parameter (like changing a page number or search term) while keeping the rest intact, you can clone the existing `searchParams` object:
 
-```jsx
+```js
 import { useSearchParams } from "react-router-dom";
 
 function Pagination() {
@@ -932,7 +932,7 @@ function Pagination() {
 
 If you only need to **read** the raw query string once (for example, passing it to an external analytics tracker or parsing it manually), you can use the `useLocation` hook combined with the native JavaScript `URLSearchParams` constructor:
 
-```jsx
+```js
 import { useLocation } from "react-router-dom";
 
 function AnalyticsTracker() {
@@ -957,7 +957,7 @@ Here are the standard approaches used to handle post-login navigation.
 
 The most common way to redirect after a successful login API call is to use the `useNavigate` hook inside your form submission or authentication handler.
 
-```jsx
+```js
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -1007,7 +1007,7 @@ function Login() {
 
 If your login state is stored globally (e.g., in a Context, Redux, or Zustand store), you can conditionally render the `<Navigate>` component as soon as the authentication state changes to logged-in.
 
-```jsx
+```js
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext"; // Custom auth hook
 
@@ -1038,7 +1038,7 @@ You can handle this using route **location state**:
 
 **Step 1: In your Protected Route wrapper, capture the attempted path:**
 
-```jsx
+```js
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
@@ -1057,7 +1057,7 @@ function RequireAuth({ children }) {
 
 **Step 2: In your Login component, read the state and redirect back:**
 
-```jsx
+```js
 import { useNavigate, useLocation } from "react-router-dom";
 
 function Login() {
@@ -1085,7 +1085,7 @@ In **React Router (v6+)**, passing props to a route component is straightforward
 
 You can pass static or dynamic values straight into the component element inside the `<Route>` definition.
 
-```jsx
+```js
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Profile from "./Profile";
 
@@ -1114,7 +1114,7 @@ If you want to extract dynamic segments from the URL (like a user ID) and pass t
 
 > **Best Practice:** React Router recommends using built-in hooks like `useParams()` directly inside your child component rather than manually parsing and passing them from the router configuration.
 
-```jsx
+```js
 import { Routes, Route, useParams } from "react-router-dom";
 
 // 1. Component uses the hook internally
@@ -1132,9 +1132,9 @@ function App() {
 }
 ```
 
-If you *must* pass route parameters as standard component props (for instance, when wrapping a generic or legacy component), you can create a simple wrapper component:
+If you _must_ pass route parameters as standard component props (for instance, when wrapping a generic or legacy component), you can create a simple wrapper component:
 
-```jsx
+```js
 import { Routes, Route, useParams } from "react-router-dom";
 
 // Wrapper to convert router hooks into traditional props

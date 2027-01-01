@@ -2,7 +2,7 @@
 
 If you are not using React Router (or are in standard React/Vite without routing libraries), use `window.history.replaceState` coupled with the `popstate` event:
 
-```tsx
+```js
 // useNativeUrlPagination.ts
 import { useState, useEffect, useMemo, useCallback } from 'react';
 
@@ -91,7 +91,7 @@ export const useNativeUrlPagination = ({
 
 ### Component Usage
 
-```tsx
+```js
 import React from 'react';
 import { useUrlPagination, ELLIPSIS } from './useUrlPagination';
 
@@ -194,9 +194,9 @@ export const TableView = ({ totalCount }: TableViewProps) => {
 
 ### Notable Edge Case Protections
 
-* **Filter/Search Shrinking:** If a filter reduces total matches from 200 to 5 while the URL still reads `?page=8`, `page` clamps to `1` during render, preventing a blank page. The next user click will re-sync the URL.
-* **History Stack Politeness:** Passing `{ replace: true }` ensures moving between pages updates the URL without forcing the user to press the browser's back button dozens of times to return to the previous site.
-* **Preserving Other Query Params:** Reading from and updating existing `searchParams` ensures filters, search terms (`?q=react&sort=desc`), or view modes already on the page are maintained.
+- **Filter/Search Shrinking:** If a filter reduces total matches from 200 to 5 while the URL still reads `?page=8`, `page` clamps to `1` during render, preventing a blank page. The next user click will re-sync the URL.
+- **History Stack Politeness:** Passing `{ replace: true }` ensures moving between pages updates the URL without forcing the user to press the browser's back button dozens of times to return to the previous site.
+- **Preserving Other Query Params:** Reading from and updating existing `searchParams` ensures filters, search terms (`?q=react&sort=desc`), or view modes already on the page are maintained.
 
 Show me how to build a complete reusable PaginatedTable component that combines this pagination hook with sortable column headers.
 
@@ -206,7 +206,7 @@ Here is a complete, production-ready, and type-safe `PaginatedTable` component. 
 
 ### 1. Table Types & Column Definition (`tableTypes.ts`)
 
-```tsx
+```js
 import React from 'react';
 
 export type SortDirection = 'asc' | 'desc';
@@ -234,7 +234,7 @@ export interface ColumnDef<T> {
 
 ### 2. The `PaginatedTable` Component
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 import { ChevronUp, ChevronDown, ChevronsUpDown } from 'lucide-react';
 import { usePagination, ELLIPSIS } from './usePagination';
@@ -533,7 +533,7 @@ export function PaginatedTable<T extends Record<string, any>>({
 
 ### 3. Usage Example
 
-```tsx
+```js
 import React from 'react';
 import { PaginatedTable } from './PaginatedTable';
 import { ColumnDef } from './tableTypes';
@@ -635,10 +635,10 @@ export const EmployeeDirectory = () => {
 
 ### Key Architectural Behaviors
 
-* **Three-State Sort Toggle:** Clicking a header cycles from **Ascending ($\uparrow$)** $\to$ **Descending ($\downarrow$)** $\to$ **Unsorted**, cleanly restoring the original natural order of the data array.
-* **Natural String & Number Sorting:** Uses `localeCompare` with `{ numeric: true }` so alphanumeric IDs like `"Item 2"` precede `"Item 10"` correctly, while numbers sort mathematically.
-* **Responsive Column Alignment:** Setting `align: 'right'` adjusts both cell text and header icons (`flex-row-reverse`), keeping monetary/numeric columns aligned with standard tabular layouts.
-* **Clamping Synchronization:** If a filter is applied to the incoming `data` prop, `usePagination` recalculates `pageCount` and clamps `offset` during render, preventing empty table slices.
+- **Three-State Sort Toggle:** Clicking a header cycles from **Ascending ($\uparrow$)** $\to$ **Descending ($\downarrow$)** $\to$ **Unsorted**, cleanly restoring the original natural order of the data array.
+- **Natural String & Number Sorting:** Uses `localeCompare` with `{ numeric: true }` so alphanumeric IDs like `"Item 2"` precede `"Item 10"` correctly, while numbers sort mathematically.
+- **Responsive Column Alignment:** Setting `align: 'right'` adjusts both cell text and header icons (`flex-row-reverse`), keeping monetary/numeric columns aligned with standard tabular layouts.
+- **Clamping Synchronization:** If a filter is applied to the incoming `data` prop, `usePagination` recalculates `pageCount` and clamps `offset` during render, preventing empty table slices.
 
 Show me how to add multi-select row checkboxes with select-all and shift-click range selection to PaginatedTable.
 
@@ -654,7 +654,7 @@ Key behaviors to handle:
 
 ### 1. Updated `tableTypes.ts`
 
-```tsx
+```js
 import React from 'react';
 
 export type SortDirection = 'asc' | 'desc';
@@ -682,7 +682,7 @@ export interface ColumnDef<T> {
 
 Native HTML checkboxes require the `indeterminate` DOM property to be set via JavaScript rather than an HTML attribute:
 
-```tsx
+```js
 // IndeterminateCheckbox.tsx
 import React, { useEffect, useRef } from 'react';
 
@@ -720,7 +720,7 @@ export const IndeterminateCheckbox = ({
 
 ### 3. The `PaginatedTable` Component with Selection
 
-```tsx
+```js
 // PaginatedTable.tsx
 import React, { useState, useMemo, useRef, useCallback } from 'react';
 import { ChevronUp, ChevronDown, ChevronsUpDown } from 'lucide-react';
@@ -1159,7 +1159,7 @@ export function PaginatedTable<T extends Record<string, any>>({
 
 ### 4. Usage Example with Bulk Actions
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { PaginatedTable } from './PaginatedTable';
 import { ColumnDef } from './tableTypes';
@@ -1254,9 +1254,9 @@ export const CustomerManagement = () => {
 
 ### How Shift-Click and Checkbox State Operate
 
-* **DOM Indeterminate Binding:** The `IndeterminateCheckbox` uses a `useRef` and `useEffect` to set `input.indeterminate = true` when some (but not all) items on the visible slice are selected, providing visual feedback compliant with WCAG accessibility guidelines.
-* **Shift-Click Event Interception:** The checkbox attaches `onClick` rather than `onChange` because standard mouse click events carry `event.shiftKey`. When detected, it finds the index difference in `pageKeys` and bulk inserts or deletes that range in a single state update.
-* **Cross-Page Selection Preservation:** Selecting items on page 1, navigating to page 2, and selecting items there preserves the page 1 selections in `selectedKeys`. When returning to page 1, the rows re-render with active highlight backgrounds and their checkboxes checked.
+- **DOM Indeterminate Binding:** The `IndeterminateCheckbox` uses a `useRef` and `useEffect` to set `input.indeterminate = true` when some (but not all) items on the visible slice are selected, providing visual feedback compliant with WCAG accessibility guidelines.
+- **Shift-Click Event Interception:** The checkbox attaches `onClick` rather than `onChange` because standard mouse click events carry `event.shiftKey`. When detected, it finds the index difference in `pageKeys` and bulk inserts or deletes that range in a single state update.
+- **Cross-Page Selection Preservation:** Selecting items on page 1, navigating to page 2, and selecting items there preserves the page 1 selections in `selectedKeys`. When returning to page 1, the rows re-render with active highlight backgrounds and their checkboxes checked.
 
 Show me how to add debounced global text filtering and per-column dropdown filters to this PaginatedTable.
 
@@ -1270,7 +1270,7 @@ By feeding the filtered data into `usePagination`, `pageCount` and `offset` clam
 
 ### 1. Debounced Hook (`useDebounce.ts`)
 
-```tsx
+```js
 import { useState, useEffect } from 'react';
 
 export function useDebounce<T>(value: T, delay: number = 300): T {
@@ -1292,7 +1292,7 @@ export function useDebounce<T>(value: T, delay: number = 300): T {
 
 Add configuration for filterable columns:
 
-```tsx
+```js
 import React from 'react';
 
 export type SortDirection = 'asc' | 'desc';
@@ -1329,7 +1329,7 @@ export interface ColumnDef<T> {
 
 ### 3. Updated `PaginatedTable` Component
 
-```tsx
+```js
 import React, { useState, useMemo, useRef, useCallback } from 'react';
 import { ChevronUp, ChevronDown, ChevronsUpDown, Search, Filter, X } from 'lucide-react';
 import { usePagination, ELLIPSIS } from './usePagination';
@@ -1862,7 +1862,7 @@ export function PaginatedTable<T extends Record<string, any>>({
 
 Enable `filterable: true` on columns like **Department** or **Status** to generate header dropdowns:
 
-```tsx
+```js
 import React from 'react';
 import { PaginatedTable } from './PaginatedTable';
 import { ColumnDef } from './tableTypes';
@@ -1962,9 +1962,9 @@ export const ProjectsView = () => {
 
 ### Highlights
 
-* **Debounced Keystrokes:** `useDebounce` postpones filter updates for 300ms while typing, preventing unneeded calculations on huge lists.
-* **Header Event Isolation:** `e.stopPropagation()` on the dropdown container ensures selecting an option never inadvertently triggers header sort toggles.
-* **Automatic Clamping:** When a filter narrows matching records from 100 to 2, `usePagination` snaps `page` to `1` during the render phase without leaving the user stranded on an empty page.
+- **Debounced Keystrokes:** `useDebounce` postpones filter updates for 300ms while typing, preventing unneeded calculations on huge lists.
+- **Header Event Isolation:** `e.stopPropagation()` on the dropdown container ensures selecting an option never inadvertently triggers header sort toggles.
+- **Automatic Clamping:** When a filter narrows matching records from 100 to 2, `usePagination` snaps `page` to `1` during the render phase without leaving the user stranded on an empty page.
 
 How can I add a button to export only the selected table rows or all filtered rows into a CSV file?
 
@@ -1975,7 +1975,7 @@ To export either the selected rows or all filtered rows to CSV, you need an RFC 
 ### 1. CSV Serialisation & Download Utility (`exportCsv.ts`)
 
 ```ts
-import { ColumnDef } from './tableTypes';
+import { ColumnDef } from "./tableTypes";
 
 interface ExportCsvOptions<T> {
   filename?: string;
@@ -1985,7 +1985,7 @@ interface ExportCsvOptions<T> {
 
 /** Escapes special CSV characters per RFC 4180 */
 function formatCsvCell(val: unknown): string {
-  if (val === null || val === undefined) return '';
+  if (val === null || val === undefined) return "";
   const stringVal = String(val);
 
   // If cell contains commas, quotes, or line breaks, enclose in quotes and escape internal quotes
@@ -1996,14 +1996,14 @@ function formatCsvCell(val: unknown): string {
 }
 
 export function exportToCsv<T extends Record<string, any>>({
-  filename = 'export.csv',
+  filename = "export.csv",
   columns,
   data,
 }: ExportCsvOptions<T>): void {
   if (data.length === 0) return;
 
   // 1. Build Header Row
-  const headers = columns.map((col) => formatCsvCell(col.header)).join(',');
+  const headers = columns.map((col) => formatCsvCell(col.header)).join(",");
 
   // 2. Build Data Rows
   const rows = data.map((item) =>
@@ -2012,26 +2012,28 @@ export function exportToCsv<T extends Record<string, any>>({
         const rawValue = item[col.key];
         return formatCsvCell(rawValue);
       })
-      .join(',')
+      .join(","),
   );
 
   // 3. Assemble full document with UTF-8 BOM so Excel opens non-ASCII characters cleanly
-  const csvContent = '\uFEFF' + [headers, ...rows].join('\r\n');
-  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const csvContent = "\uFEFF" + [headers, ...rows].join("\r\n");
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
 
   // 4. Trigger browser download
-  const link = document.createElement('a');
+  const link = document.createElement("a");
   const url = URL.createObjectURL(blob);
-  link.setAttribute('href', url);
-  link.setAttribute('download', filename.endsWith('.csv') ? filename : `${filename}.csv`);
-  link.style.visibility = 'hidden';
+  link.setAttribute("href", url);
+  link.setAttribute(
+    "download",
+    filename.endsWith(".csv") ? filename : `${filename}.csv`,
+  );
+  link.style.visibility = "hidden";
 
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
-
 ```
 
 ---
@@ -2040,7 +2042,7 @@ export function exportToCsv<T extends Record<string, any>>({
 
 Add `enableExport` and `exportFilename` to your table props, and render an export dropdown button in the top control bar alongside search and page size controls.
 
-```tsx
+```js
 // Inside PaginatedTable.tsx
 import { Download } from 'lucide-react';
 import { exportToCsv } from './exportCsv';
@@ -2077,14 +2079,18 @@ const handleExport = (exportType: 'selected' | 'filtered') => {
 
 Place this export menu in the table's toolbar next to the filter reset and page size selector:
 
-```tsx
-{/* Top Toolbar Actions */}
+```js
+{
+  /* Top Toolbar Actions */
+}
 <div className="flex items-center gap-2">
   {enableExport && (
     <div className="inline-flex rounded-md shadow-xs">
       <button
         type="button"
-        onClick={() => handleExport(selectedKeys.size > 0 ? 'selected' : 'filtered')}
+        onClick={() =>
+          handleExport(selectedKeys.size > 0 ? "selected" : "filtered")
+        }
         disabled={sortedData.length === 0}
         className="inline-flex items-center gap-1.5 rounded-l-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-40"
       >
@@ -2098,7 +2104,7 @@ Place this export menu in the table's toolbar next to the filter reset and page 
       {selectedKeys.size > 0 && (
         <button
           type="button"
-          onClick={() => handleExport('filtered')}
+          onClick={() => handleExport("filtered")}
           title="Export all filtered rows instead"
           className="rounded-r-md border-y border-r border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-500 hover:bg-gray-50 hover:text-gray-700"
         >
@@ -2121,15 +2127,14 @@ Place this export menu in the table's toolbar next to the filter reset and page 
       </option>
     ))}
   </select>
-</div>
-
+</div>;
 ```
 
 ---
 
 ### 3. Usage Example
 
-```tsx
+```js
 import React from 'react';
 import { PaginatedTable } from './PaginatedTable';
 import { ColumnDef } from './tableTypes';
@@ -2187,9 +2192,9 @@ export const OrdersTable = () => {
 
 ### Key Operational Safeguards
 
-* **Byte Order Mark (`\uFEFF`):** Prepending the UTF-8 BOM ensures Microsoft Excel parses UTF-8 characters (accents, symbols, emojis, rupee/euro signs) correctly instead of garbling them.
-* **Escaping Special Characters:** Any field containing quotes (`"`), commas (`,`), or carriage returns (`\r\n`) is enclosed in double quotes, with internal quotes escaped as `""` to prevent CSV injection and structural row misalignment.
-* **Exporting Across Pages:** Triggering `handleExport('filtered')` exports the entire search result across all pages rather than limiting the download to the 10 rows currently displayed on the DOM table slice.
+- **Byte Order Mark (`\uFEFF`):** Prepending the UTF-8 BOM ensures Microsoft Excel parses UTF-8 characters (accents, symbols, emojis, rupee/euro signs) correctly instead of garbling them.
+- **Escaping Special Characters:** Any field containing quotes (`"`), commas (`,`), or carriage returns (`\r\n`) is enclosed in double quotes, with internal quotes escaped as `""` to prevent CSV injection and structural row misalignment.
+- **Exporting Across Pages:** Triggering `handleExport('filtered')` exports the entire search result across all pages rather than limiting the download to the 10 rows currently displayed on the DOM table slice.
 
 Show me how to add a column visibility toggle dropdown to show and hide specific table columns dynamically.
 
@@ -2206,7 +2211,7 @@ To add dynamic column visibility, you need:
 
 Add `hideable` and `defaultHidden` to the column definition:
 
-```tsx
+```js
 // tableTypes.ts
 import React from 'react';
 
@@ -2248,7 +2253,7 @@ export interface ColumnDef<T> {
 
 A click-outside-aware dropdown menu (or built with Radix Popover) to toggle columns:
 
-```tsx
+```js
 // ColumnVisibilityMenu.tsx
 import React, { useState, useRef, useEffect } from 'react';
 import { Columns3, Check, RotateCcw } from 'lucide-react';
@@ -2348,7 +2353,7 @@ export function ColumnVisibilityMenu<T>({
 
 Filter the active rendering and CSV export pipelines based on `visibleColumns`:
 
-```tsx
+```js
 // Inside PaginatedTable.tsx
 import { ColumnVisibilityMenu } from './ColumnVisibilityMenu';
 import { exportToCsv } from './exportCsv';
@@ -2438,91 +2443,100 @@ export function PaginatedTable<T extends Record<string, any>>({
 
 Use `visibleColumns` instead of `columns` for the `<thead>` and `<tbody>` mapping, and add `<ColumnVisibilityMenu/>` next to your export buttons:
 
-```tsx
-      {/* Top Toolbar Controls */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        {/* Search Input (same as before) */}
+```js
+{
+  /* Top Toolbar Controls */
+}
+<div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+  {/* Search Input (same as before) */}
 
-        <div className="flex items-center gap-2 self-end sm:self-auto">
-          {/* Column Visibility Menu */}
-          {enableColumnVisibility && (
-            <ColumnVisibilityMenu
-              columns={columns}
-              visibleColumnKeys={visibleColumnKeys}
-              onToggleColumn={toggleColumnVisibility}
-              onReset={resetColumnVisibility}
+  <div className="flex items-center gap-2 self-end sm:self-auto">
+    {/* Column Visibility Menu */}
+    {enableColumnVisibility && (
+      <ColumnVisibilityMenu
+        columns={columns}
+        visibleColumnKeys={visibleColumnKeys}
+        onToggleColumn={toggleColumnVisibility}
+        onReset={resetColumnVisibility}
+      />
+    )}
+
+    {/* Export Action Button */}
+    {enableExport && (
+      <div className="inline-flex rounded-md shadow-xs">
+        <button
+          type="button"
+          onClick={() =>
+            handleExport(selectedKeys.size > 0 ? "selected" : "filtered")
+          }
+          disabled={sortedData.length === 0}
+          className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-40"
+        >
+          <Download className="h-3.5 w-3.5 text-gray-500" />
+          Export
+        </button>
+      </div>
+    )}
+
+    {/* Page Size Selector */}
+    <select
+      value={pager.pageSize}
+      onChange={(e) => pager.setPageSize(Number(e.target.value))}
+      className="rounded-md border border-gray-300 bg-white px-2.5 py-1 text-sm font-medium text-gray-700 focus:border-indigo-500 focus:outline-hidden"
+    >
+      {pageSizeOptions.map((opt) => (
+        <option key={opt} value={opt}>
+          {opt} / page
+        </option>
+      ))}
+    </select>
+  </div>
+</div>;
+
+{
+  /* Main Table using `visibleColumns` */
+}
+<div className="overflow-x-auto rounded-lg border border-gray-200">
+  <table className="min-w-full divide-y divide-gray-200 text-left text-sm">
+    <thead className="bg-gray-50 font-medium text-gray-700">
+      <tr>
+        {selectable && (
+          <th className="w-12 px-4 py-3 text-center select-none">
+            <IndeterminateCheckbox
+              checked={allOnPageSelected}
+              indeterminate={someOnPageSelected}
+              onChange={handleSelectAllOnPage}
             />
+          </th>
+        )}
+
+        {visibleColumns.map((col) => (
+          <th key={String(col.key)} className="px-4 py-3">
+            {/* Sortable Header & Dropdown filter logic */}
+            {col.header}
+          </th>
+        ))}
+      </tr>
+    </thead>
+
+    <tbody className="divide-y divide-gray-200 bg-white">
+      {pageRows.map((row, idx) => (
+        <tr key={getRowKey(row, idx)}>
+          {selectable && (
+            <td className="w-12 px-4 py-3 text-center">{/* Checkbox */}</td>
           )}
-
-          {/* Export Action Button */}
-          {enableExport && (
-            <div className="inline-flex rounded-md shadow-xs">
-              <button
-                type="button"
-                onClick={() => handleExport(selectedKeys.size > 0 ? 'selected' : 'filtered')}
-                disabled={sortedData.length === 0}
-                className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-40"
-              >
-                <Download className="h-3.5 w-3.5 text-gray-500" />
-                Export
-              </button>
-            </div>
-          )}
-
-          {/* Page Size Selector */}
-          <select
-            value={pager.pageSize}
-            onChange={(e) => pager.setPageSize(Number(e.target.value))}
-            className="rounded-md border border-gray-300 bg-white px-2.5 py-1 text-sm font-medium text-gray-700 focus:border-indigo-500 focus:outline-hidden"
-          >
-            {pageSizeOptions.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt} / page
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      {/* Main Table using `visibleColumns` */}
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
-        <table className="min-w-full divide-y divide-gray-200 text-left text-sm">
-          <thead className="bg-gray-50 font-medium text-gray-700">
-            <tr>
-              {selectable && (
-                <th className="w-12 px-4 py-3 text-center select-none">
-                  <IndeterminateCheckbox
-                    checked={allOnPageSelected}
-                    indeterminate={someOnPageSelected}
-                    onChange={handleSelectAllOnPage}
-                  />
-                </th>
-              )}
-
-              {visibleColumns.map((col) => (
-                <th key={String(col.key)} className="px-4 py-3">
-                  {/* Sortable Header & Dropdown filter logic */}
-                  {col.header}
-                </th>
-              ))}
-            </tr>
-          </thead>
-
-          <tbody className="divide-y divide-gray-200 bg-white">
-            {pageRows.map((row, idx) => (
-              <tr key={getRowKey(row, idx)}>
-                {selectable && <td className="w-12 px-4 py-3 text-center">{/* Checkbox */}</td>}
-                {visibleColumns.map((col) => (
-                  <td key={String(col.key)} className="px-4 py-3 text-gray-700">
-                    {col.render ? col.render(row[col.key], row) : String(row[col.key] ?? '—')}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
+          {visibleColumns.map((col) => (
+            <td key={String(col.key)} className="px-4 py-3 text-gray-700">
+              {col.render
+                ? col.render(row[col.key], row)
+                : String(row[col.key] ?? "—")}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>;
 ```
 
 ---
@@ -2531,7 +2545,7 @@ Use `visibleColumns` instead of `columns` for the `<thead>` and `<tbody>` mappin
 
 Demonstrating locked columns (`hideable: false`) and default hidden columns (`defaultHidden: true`):
 
-```tsx
+```js
 import React from 'react';
 import { PaginatedTable } from './PaginatedTable';
 import { ColumnDef } from './tableTypes';
@@ -2610,9 +2624,9 @@ export const UserTableExample = () => {
 
 ### Key Safeguards
 
-* **Zero-Column Lockout Prevention:** The `toggleColumnVisibility` function enforces `next.size <= 1` so users cannot accidentally uncheck every column and collapse the table into empty space.
-* **Locked Critical Columns:** Setting `hideable: false` automatically excludes columns from the toggle menu, ensuring identifiers like `name` or `id` remain locked in place.
-* **Clean CSV Synchronization:** Feeding `visibleColumns` into `exportToCsv()` guarantees that when a user hides dense diagnostic columns (like `lastLoginIp`), their exported CSV file matches what they see on screen.
+- **Zero-Column Lockout Prevention:** The `toggleColumnVisibility` function enforces `next.size <= 1` so users cannot accidentally uncheck every column and collapse the table into empty space.
+- **Locked Critical Columns:** Setting `hideable: false` automatically excludes columns from the toggle menu, ensuring identifiers like `name` or `id` remain locked in place.
+- **Clean CSV Synchronization:** Feeding `visibleColumns` into `exportToCsv()` guarantees that when a user hides dense diagnostic columns (like `lastLoginIp`), their exported CSV file matches what they see on screen.
 
 Show me how to save column visibility preferences to localStorage so columns remain hidden across page reloads.
 
@@ -2626,7 +2640,7 @@ Persisting column visibility in `localStorage` requires handling three edge case
 
 ### 1. The Storage Hook (`useColumnVisibilityStorage.ts`)
 
-```tsx
+```js
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { ColumnDef } from './tableTypes';
 
@@ -2740,7 +2754,7 @@ export function useColumnVisibilityStorage<T>({
 
 Add `columnVisibilityStorageKey` to the props and swap the local state for the persistence hook:
 
-```tsx
+```js
 import React, { useMemo } from 'react';
 import { ColumnDef } from './tableTypes';
 import { ColumnVisibilityMenu } from './ColumnVisibilityMenu';
@@ -2816,7 +2830,7 @@ export function PaginatedTable<T extends Record<string, any>>({
 
 Assign a distinct `columnVisibilityStorageKey` per table instance:
 
-```tsx
+```js
 import React from 'react';
 import { PaginatedTable } from './PaginatedTable';
 import { ColumnDef } from './tableTypes';
@@ -2875,9 +2889,9 @@ export const AssetTracker = () => {
 
 ### Resilience Safeguards
 
-* **Schema Evolution:** When you add a new column to `columns`, comparing the stored array against `validColumnKeys` ensures the table displays the new column rather than permanently hiding it due to an outdated cache.
-* **Storage Wipe on Reset:** Clicking the reset icon in `ColumnVisibilityMenu` calls `window.localStorage.removeItem(storageKey)`, clearing user overrides and restoring original `defaultHidden` defaults.
-* **Corrupt JSON Handling:** `try...catch` blocks catch malformed strings or private browsing storage quota exceptions and fall back to `defaultKeys` without crashing the application.
+- **Schema Evolution:** When you add a new column to `columns`, comparing the stored array against `validColumnKeys` ensures the table displays the new column rather than permanently hiding it due to an outdated cache.
+- **Storage Wipe on Reset:** Clicking the reset icon in `ColumnVisibilityMenu` calls `window.localStorage.removeItem(storageKey)`, clearing user overrides and restoring original `defaultHidden` defaults.
+- **Corrupt JSON Handling:** `try...catch` blocks catch malformed strings or private browsing storage quota exceptions and fall back to `defaultKeys` without crashing the application.
 
 How can I implement drag-and-drop column header reordering in this PaginatedTable with localStorage persistence?
 
@@ -2896,7 +2910,7 @@ Key requirements to handle:
 
 Add `reorderable` to `ColumnDef`:
 
-```tsx
+```js
 import React from 'react';
 
 export type SortDirection = 'asc' | 'desc';
@@ -2935,7 +2949,7 @@ export interface ColumnDef<T> {
 
 ### 2. The Persistent Column Order Hook (`useColumnOrderStorage.ts`)
 
-```tsx
+```js
 import { useState, useCallback, useMemo } from 'react';
 import { ColumnDef } from './tableTypes';
 
@@ -3042,7 +3056,7 @@ export function useColumnOrderStorage<T>({
 
 We attach drag attributes (`draggable`, `onDragStart`, `onDragOver`, `onDragLeave`, `onDrop`, `onDragEnd`) to the `<th>` elements and render dynamic drop guide borders:
 
-```tsx
+```js
 import React, { useState, useMemo, useRef, useCallback } from 'react';
 import {
   ChevronUp,
@@ -3456,7 +3470,7 @@ export function PaginatedTable<T extends Record<string, any>>({
 
 Lock columns like `assetName` with `reorderable: false` so they stay fixed on the left, while other headers can be freely rearranged:
 
-```tsx
+```js
 import React from 'react';
 import { PaginatedTable } from './PaginatedTable';
 import { ColumnDef } from './tableTypes';
@@ -3519,6 +3533,6 @@ export const HardwareInventory = () => {
 
 ### Key Operational Safeguards
 
-* **Bidirectional Drop Guides:** Calculating `midX = rect.left + rect.width / 2` determines whether the user is hovering over the left or right half of the destination header, snapping the drop line (`left-0` vs `right-0`) accurately before releasing the mouse.
-* **Auto-Reconciliation with Code Updates:** If engineers push new columns into the `columns` prop, `useColumnOrderStorage` detects unmapped keys and appends them to the end of the order array rather than ignoring them.
-* **Synchronized CSV Export:** Calling `exportToCsv` with `activeColumns` ensures that when a user swaps "Category" and "Assigned User", the downloaded spreadsheet reflects their custom column ordering.
+- **Bidirectional Drop Guides:** Calculating `midX = rect.left + rect.width / 2` determines whether the user is hovering over the left or right half of the destination header, snapping the drop line (`left-0` vs `right-0`) accurately before releasing the mouse.
+- **Auto-Reconciliation with Code Updates:** If engineers push new columns into the `columns` prop, `useColumnOrderStorage` detects unmapped keys and appends them to the end of the order array rather than ignoring them.
+- **Synchronized CSV Export:** Calling `exportToCsv` with `activeColumns` ensures that when a user swaps "Category" and "Assigned User", the downloaded spreadsheet reflects their custom column ordering.

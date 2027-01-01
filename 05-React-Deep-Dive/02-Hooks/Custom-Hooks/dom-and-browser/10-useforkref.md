@@ -1,6 +1,6 @@
 Here is a production-ready `useForkRef` React hook. It cleanly merges multiple refs (whether function refs or `MutableRefObject` / `RefObject` instances) into a single callback ref, ensuring proper ref assignment and cleanup during unmounts and updates.
 
-```jsx
+```js
 import { useMemo } from "react";
 
 /**
@@ -35,7 +35,6 @@ export function useForkRef(...refs) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, refs);
 }
-
 ```
 
 ---
@@ -44,7 +43,7 @@ export function useForkRef(...refs) {
 
 #### 1. Forwarding Ref while maintaining an Internal Ref
 
-```jsx
+```js
 import { useRef, forwardRef } from "react";
 
 const CustomInput = forwardRef((props, externalRef) => {
@@ -66,17 +65,16 @@ const CustomInput = forwardRef((props, externalRef) => {
 });
 
 CustomInput.displayName = "CustomInput";
-
 ```
 
 #### 2. Combining Custom Hook Refs with Local Component Refs
 
-```jsx
+```js
 import { useRef } from "react";
 
 function MeasureAndHoverCard() {
   const localCardRef = useRef(null);
-  
+
   // Custom hook that returns a callback ref
   const [hoverRef, isHovered] = useHover();
 
@@ -89,13 +87,12 @@ function MeasureAndHoverCard() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Supports All Ref Types:** Seamlessly handles callback refs (`(node) => ...`), `React.useRef()` objects (`{ current: node }`), and handles `null` / `undefined` gracefully.
-* **Stable Memoization:** Uses `useMemo` with ref arguments as dependencies so the returned callback reference remains stable across re-renders unless the underlying refs change.
-* **Component Library Utility:** Essential for building reusable UI library components (`forwardRef`) that also need internal DOM measurements, event listeners, or focus control.
+- **Supports All Ref Types:** Seamlessly handles callback refs (`(node) => ...`), `React.useRef()` objects (`{ current: node }`), and handles `null` / `undefined` gracefully.
+- **Stable Memoization:** Uses `useMemo` with ref arguments as dependencies so the returned callback reference remains stable across re-renders unless the underlying refs change.
+- **Component Library Utility:** Essential for building reusable UI library components (`forwardRef`) that also need internal DOM measurements, event listeners, or focus control.

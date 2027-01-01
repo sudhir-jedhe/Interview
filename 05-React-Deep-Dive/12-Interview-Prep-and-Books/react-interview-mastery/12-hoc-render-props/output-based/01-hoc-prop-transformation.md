@@ -1,6 +1,6 @@
 # Output-Based: What Renders?
 
-```jsx
+```js
 function withUpperCase(Wrapped) {
   return function WithUpperCase({ text, ...rest }) {
     return <Wrapped text={text.toUpperCase()} {...rest} />;

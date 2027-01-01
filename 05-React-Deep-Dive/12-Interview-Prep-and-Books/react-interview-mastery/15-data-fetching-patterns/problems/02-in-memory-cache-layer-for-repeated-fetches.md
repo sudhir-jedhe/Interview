@@ -8,8 +8,8 @@
 
 ## Solution
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 // module-level cache — shared across every component that imports this file
 const cache = new Map(); // url -> { status: 'pending' | 'resolved' | 'rejected', promise, data, error }
@@ -23,17 +23,17 @@ function getCacheEntry(url) {
         return res.json();
       })
       .then((data) => {
-        entry.status = 'resolved';
+        entry.status = "resolved";
         entry.data = data;
         return data;
       })
       .catch((error) => {
-        entry.status = 'rejected';
+        entry.status = "rejected";
         entry.error = error;
         throw error;
       });
 
-    entry = { status: 'pending', promise, data: null, error: null };
+    entry = { status: "pending", promise, data: null, error: null };
     cache.set(url, entry);
   }
   return entry;
@@ -46,7 +46,7 @@ function useCachedFetch(url) {
     let cancelled = false;
     const entry = getCacheEntry(url);
 
-    if (entry.status === 'pending') {
+    if (entry.status === "pending") {
       entry.promise
         .catch(() => {}) // already recorded on the entry; avoid unhandled rejection noise
         .finally(() => {
@@ -62,7 +62,7 @@ function useCachedFetch(url) {
   const entry = cache.get(url) ?? getCacheEntry(url);
   return {
     data: entry.data,
-    loading: entry.status === 'pending',
+    loading: entry.status === "pending",
     error: entry.error,
   };
 }
@@ -78,15 +78,15 @@ export { useCachedFetch, invalidateCache };
 
 ## Usage — deduplication across sibling components
 
-```jsx
+```js
 function HeaderAvatar() {
-  const { data: user, loading } = useCachedFetch('/api/users/me');
+  const { data: user, loading } = useCachedFetch("/api/users/me");
   if (loading) return <Skeleton />;
   return <img src={user.avatarUrl} alt={user.name} />;
 }
 
 function ProfileCard() {
-  const { data: user, loading } = useCachedFetch('/api/users/me');
+  const { data: user, loading } = useCachedFetch("/api/users/me");
   if (loading) return <Skeleton />;
   return <p>{user.name}</p>;
 }

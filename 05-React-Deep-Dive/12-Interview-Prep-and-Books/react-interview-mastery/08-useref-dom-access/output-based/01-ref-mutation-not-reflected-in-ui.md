@@ -1,6 +1,6 @@
 # Output-Based: Does the displayed count update when a ref is mutated on click?
 
-```jsx
+```js
 function Counter() {
   const countRef = useRef(0);
   const [, forceRender] = useState(0);

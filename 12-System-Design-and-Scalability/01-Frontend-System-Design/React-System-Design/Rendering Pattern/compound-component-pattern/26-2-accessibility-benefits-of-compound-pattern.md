@@ -53,7 +53,7 @@ Used by:
 
 Example:
 
-```jsx
+```js
 <Tabs role="tablist">
   <Tabs.Tab role="tab" aria-selected={isActive} />
 
@@ -210,7 +210,7 @@ Without worrying about ARIA.
 
 ## Example: Accessibility in Compound Tabs
 
-```jsx
+```js
 <div
   role="tablist"
   aria-label="Profile Tabs"
@@ -247,7 +247,7 @@ Without worrying about ARIA.
 
 Consumers write only:
 
-```jsx
+```js
 <Tabs.Tab>Posts</Tabs.Tab>
 ```
 
@@ -256,4 +256,3 @@ Accessibility is fully handled.
 Perfect enterprise design.
 
 ---
-

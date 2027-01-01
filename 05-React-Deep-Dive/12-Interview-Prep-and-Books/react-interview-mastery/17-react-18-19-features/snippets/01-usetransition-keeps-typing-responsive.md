@@ -1,6 +1,6 @@
 # useTransition Keeps Typing Responsive During an Expensive Re-render
 
-```jsx
+```js
 function FilterList({ items }) {
   const [text, setText] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -17,7 +17,11 @@ function FilterList({ items }) {
     <div>
       <input value={text} onChange={handleChange} />
       {isPending && <span> updating...</span>}
-      <ul>{filtered.map((i) => <li key={i}>{i}</li>)}</ul>
+      <ul>
+        {filtered.map((i) => (
+          <li key={i}>{i}</li>
+        ))}
+      </ul>
     </div>
   );
 }

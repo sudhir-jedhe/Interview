@@ -4,18 +4,22 @@ You inherit a codebase where every page component is wrapped like `withAuth(with
 
 **Approach:** Migrate incrementally, one HOC at a time, starting with the least risky (analytics is a good first candidate since it's usually side-effect-only, not gating render).
 
-```jsx
+```js
 // Before: the analytics HOC injects nothing into render, just fires an effect
 function withAnalytics(Wrapped) {
   return function WithAnalytics(props) {
-    useEffect(() => { trackPageView(); }, []);
+    useEffect(() => {
+      trackPageView();
+    }, []);
     return <Wrapped {...props} />;
   };
 }
 
 // After: extract to a hook, call it directly inside PageComponent (or a shared layout)
 function useAnalytics() {
-  useEffect(() => { trackPageView(); }, []);
+  useEffect(() => {
+    trackPageView();
+  }, []);
 }
 
 function PageComponent(props) {

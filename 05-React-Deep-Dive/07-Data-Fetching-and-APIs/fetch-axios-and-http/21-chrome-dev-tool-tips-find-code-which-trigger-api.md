@@ -150,13 +150,13 @@ When the event occurs, Chrome pauses execution so you can inspect the handler.
 
 Consider this example:
 
-```jsx
+```js
 function UserList() {
   const [users, setUsers] = useState([]);
 
   useEffect(() => {
     fetch("/api/users")
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(setUsers);
   }, []);
 
@@ -195,15 +195,13 @@ React Strict Mode can run an additional effect setup/cleanup cycle in developmen
 
 Suppose an API is called unexpectedly whenever a parent component renders.
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
 
       <UserDetails />
     </>

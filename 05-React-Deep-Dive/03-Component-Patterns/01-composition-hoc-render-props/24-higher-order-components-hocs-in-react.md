@@ -203,7 +203,7 @@ HOCs can also be used to inject state management logic into components, similar 
 
 #### **Example: `withState` HOC**
 
-```jsx
+```js
 import React from "react";
 
 // Higher-Order Component to add local state
@@ -496,7 +496,7 @@ This HOC injects local state management into a wrapped component.
 
 #### **Example: `withState` HOC**
 
-```jsx
+```js
 import React from "react";
 
 // Higher-Order Component to manage state
@@ -615,7 +615,7 @@ Here's a breakdown of multiple **examples of Higher-Order Components**:
 
 This HOC logs component lifecycle events (rendering, mounting, unmounting) and logs the props.
 
-```jsx
+```js
 import React from "react";
 
 // HOC that logs props and component lifecycle
@@ -641,7 +641,7 @@ export default withLogging;
 
 **Usage**:
 
-```jsx
+```js
 import React from "react";
 import withLogging from "./withLogging";
 
@@ -660,7 +660,7 @@ export default withLogging(HelloWorld);
 
 This HOC can be used to wrap a component and check if the user is authenticated before rendering the wrapped component.
 
-```jsx
+```js
 import React from "react";
 import { Redirect } from "react-router-dom";
 
@@ -681,7 +681,7 @@ export default withAuthProtection;
 
 **Usage**:
 
-```jsx
+```js
 import React from "react";
 import withAuthProtection from "./withAuthProtection";
 
@@ -700,7 +700,7 @@ export default withAuthProtection(Dashboard);
 
 This HOC wraps a component and catches any errors during rendering, in lifecycle methods, or in constructors of the wrapped component tree.
 
-```jsx
+```js
 import React from "react";
 
 function withErrorBoundary(WrappedComponent) {
@@ -733,7 +733,7 @@ export default withErrorBoundary;
 
 **Usage**:
 
-```jsx
+```js
 import React from "react";
 import withErrorBoundary from "./withErrorBoundary";
 
@@ -753,7 +753,7 @@ export default withErrorBoundary(BrokenComponent);
 
 A HOC that adds data fetching logic to a component. It can take a URL or an API call and inject the data into the wrapped component as props.
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 function withDataFetching(WrappedComponent, dataSource) {
@@ -787,7 +787,7 @@ export default withDataFetching;
 
 **Usage**:
 
-```jsx
+```js
 import React from "react";
 import withDataFetching from "./withDataFetching";
 
@@ -815,7 +815,7 @@ export default withDataFetching(
 
 This HOC provides theme-related styling or class names to the wrapped component, based on the current theme.
 
-```jsx
+```js
 import React from "react";
 
 function withTheme(WrappedComponent) {
@@ -835,7 +835,7 @@ export default withTheme;
 
 **Usage**:
 
-```jsx
+```js
 import React from "react";
 import withTheme from "./withTheme";
 
@@ -854,7 +854,7 @@ export default withTheme(ThemedButton);
 
 This HOC adds a timer functionality to the wrapped component and injects time as a prop.
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 function withTimer(WrappedComponent) {
@@ -878,7 +878,7 @@ export default withTimer;
 
 **Usage**:
 
-```jsx
+```js
 import React from "react";
 import withTimer from "./withTimer";
 

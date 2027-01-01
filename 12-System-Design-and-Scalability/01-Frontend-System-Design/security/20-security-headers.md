@@ -24,18 +24,18 @@ From a **Front-End System Design** perspective, headers dictate what the browser
 
 Sent by the **browser to the server** with every outgoing request. They convey context about the client, requested format, authentication state, and session tokens.
 
-* `Authorization: Bearer <token>` — Carries access credentials for authentication.
-* `Cookie: session_id=xyz` — Automatically sends stored, non-expired cookies for the target domain.
-* `Accept`: Informs the server which media types the client can parse (e.g., `application/json`, `text/html`).
-* `Referer`: Specifies the URL of the previous web page from which the request originated.
+- `Authorization: Bearer <token>` — Carries access credentials for authentication.
+- `Cookie: session_id=xyz` — Automatically sends stored, non-expired cookies for the target domain.
+- `Accept`: Informs the server which media types the client can parse (e.g., `application/json`, `text/html`).
+- `Referer`: Specifies the URL of the previous web page from which the request originated.
 
 ### B. Response Headers
 
 Sent by the **server to the browser** in answer to a request. They specify content metadata, server information, and browser behavior instructions.
 
-* `Content-Type: application/json; charset=UTF-8` — Informs the browser how to parse the payload.
-* `Set-Cookie: token=123; HttpOnly; Secure` — Commands the browser to persist a cookie with specific flags.
-* `Cache-Control: no-store` — Directs browser and proxy caching strategies.
+- `Content-Type: application/json; charset=UTF-8` — Informs the browser how to parse the payload.
+- `Set-Cookie: token=123; HttpOnly; Secure` — Commands the browser to persist a cookie with specific flags.
+- `Cache-Control: no-store` — Directs browser and proxy caching strategies.
 
 ### C. Security Headers (Specialized Sub-category of Response Headers)
 
@@ -69,8 +69,8 @@ In Front-End System Design, preventing client-side attacks requires applying sec
 
 ### Attack 1: Cross-Site Scripting (XSS)
 
-* **The Threat:** An attacker injects malicious JavaScript into your site, executing it inside your users' browsers to steal session tokens, manipulate the DOM, or redirect users.
-* **Front-End System Design Prevention:**
+- **The Threat:** An attacker injects malicious JavaScript into your site, executing it inside your users' browsers to steal session tokens, manipulate the DOM, or redirect users.
+- **Front-End System Design Prevention:**
 
 1. **Header Layer:** Enforce a strict **`Content-Security-Policy`** blocking inline scripts and unauthorized external domains:
 
@@ -87,8 +87,8 @@ Content-Security-Policy: default-src 'self'; script-src 'self' https://trusted-c
 
 ### Attack 2: Cross-Site Request Forgery (CSRF)
 
-* **The Threat:** A malicious site tricks an authenticated user's browser into executing an unwanted action (e.g., money transfer, email change) on your application using their existing session cookies.
-* **Front-End System Design Prevention:**
+- **The Threat:** A malicious site tricks an authenticated user's browser into executing an unwanted action (e.g., money transfer, email change) on your application using their existing session cookies.
+- **Front-End System Design Prevention:**
 
 1. **Header Layer:** Configure cookies with **`SameSite=Strict`** or **`SameSite=Lax`**:
 
@@ -103,8 +103,8 @@ Set-Cookie: session_id=xyz; Secure; HttpOnly; SameSite=Strict; Path=/api
 
 ### Attack 3: Clickjacking (UI Redressing)
 
-* **The Threat:** An attacker overlays your website inside an invisible `<iframe>` on their malicious site, tricking users into clicking buttons on your application (e.g., "Delete Account" or "Transfer").
-* **Front-End System Design Prevention:**
+- **The Threat:** An attacker overlays your website inside an invisible `<iframe>` on their malicious site, tricking users into clicking buttons on your application (e.g., "Delete Account" or "Transfer").
+- **Front-End System Design Prevention:**
 
 1. **Header Layer (Primary):** Apply **`frame-ancestors`** in CSP (or `X-Frame-Options: DENY`):
 
@@ -119,8 +119,8 @@ Content-Security-Policy: frame-ancestors 'none';
 
 ### Attack 4: Unauthorized Resource Access (CORS Misconfigurations)
 
-* **The Threat:** An untrusted third-party domain makes unauthorized background `fetch` or `XHR` calls to your API server and reads sensitive user data.
-* **Front-End System Design Prevention:**
+- **The Threat:** An untrusted third-party domain makes unauthorized background `fetch` or `XHR` calls to your API server and reads sensitive user data.
+- **Front-End System Design Prevention:**
 
 1. **Header Layer (Backend / Gateway):** Never set `Access-Control-Allow-Origin: *` with credentials enabled. Restrict CORS origins strictly to trusted front-end domains:
 
@@ -136,24 +136,26 @@ Access-Control-Allow-Credentials: true
 
 ### Attack 5: Unsafe Third-Party Content / Dependency Tampering
 
-* **The Threat:** A compromise in a third-party CDN or an embedded third-party widget (analytics, dynamic ads) exposes your application to malicious code injection.
-* **Front-End System Design Prevention:**
+- **The Threat:** A compromise in a third-party CDN or an embedded third-party widget (analytics, dynamic ads) exposes your application to malicious code injection.
+- **Front-End System Design Prevention:**
 
 1. **Build/HTML Layer:** Apply **Subresource Integrity (SRI)** hash checks to script tags loaded from external CDNs:
 
 ```html
-<script src="https://cdn.example.com/lib.js" integrity="sha384-oqVu..." crossorigin="anonymous"></script>
-
+<script
+  src="https://cdn.example.com/lib.js"
+  integrity="sha384-oqVu..."
+  crossorigin="anonymous"
+></script>
 ```
 
 1. **Layout Component Layer:** Isolate third-party UI components inside sandboxed iframes:
 
 ```html
 <iframe src="https://vendor.com/widget" sandbox="allow-scripts"></iframe>
-
 ```
 
-*(Omitting `allow-same-origin` sets the frame to a unique null origin, isolating it from host cookies and storage).*
+_(Omitting `allow-same-origin` sets the frame to a unique null origin, isolating it from host cookies and storage)._
 
 ---
 
@@ -165,7 +167,7 @@ Access-Control-Allow-Credentials: true
 | **API Gateway / Backend**                   | Sets `HttpOnly`, `Secure`, `SameSite` session cookies; validates JWT signatures and anti-CSRF tokens.                                       |
 | **Front-End SPA / Client Engine**           | Manages in-memory tokens, sanitizes HTML inputs via `DOMPurify`, enforces strict `postMessage` origin checks, isolates third-party iframes. |
 
-When evaluating where security controls and header handling belong, the golden rule of system design is: **Headers are *enforced* by the browser, *configured* by the infrastructure/backend, and *supported* by the front-end application.**
+When evaluating where security controls and header handling belong, the golden rule of system design is: **Headers are _enforced_ by the browser, _configured_ by the infrastructure/backend, and _supported_ by the front-end application.**
 
 Here is the exact responsibility split between Front-End and Back-End/Infrastructure across every major security domain:
 
@@ -177,7 +179,7 @@ Here is the exact responsibility split between Front-End and Back-End/Infrastruc
 | ------------------------- | ----------------------------------- | ------------------- |
 | **Security Headers** <br> |
 
-<br>*(CSP, HSTS, X-Frame-Options)* | **Configured & Emitted Here:** Server, CDN (Cloudflare), or Reverse Proxy (Nginx) sends the response headers with HTML payloads. | **Enforced Here:** Browser reads headers and blocks unsafe scripts, inline styles, or iframe embedding. |
+<br>_(CSP, HSTS, X-Frame-Options)_ | **Configured & Emitted Here:** Server, CDN (Cloudflare), or Reverse Proxy (Nginx) sends the response headers with HTML payloads. | **Enforced Here:** Browser reads headers and blocks unsafe scripts, inline styles, or iframe embedding. |
 | **Cross-Site Scripting (XSS)** | **Sanitizes Inputs & Escapes Outputs:** Validates and cleans API request payloads before persisting to the DB. | **Safe Rendering & Storage:** Uses auto-escaping templates, runs `DOMPurify` on dynamic HTML, and stores tokens in memory instead of `localStorage`. |
 | **CSRF Protection** | **Issues Tokens & Sets Cookie Flags:** Generates Anti-CSRF tokens and sets `HttpOnly; Secure; SameSite=Strict` flags on session cookies. | **Attaches Header:** Axios/Fetch interceptor attaches the Anti-CSRF token or Bearer token to request headers for non-GET requests. |
 | **Frame Protection (Clickjacking)** | **Emits Policy Headers:** Emits `Content-Security-Policy: frame-ancestors 'none'` or `X-Frame-Options: DENY`. | **Sandboxes iFrames & PostMessage:** Applies `sandbox="allow-scripts"` to embedded third-party widgets and validates `event.origin` on `postMessage`. |
@@ -190,45 +192,45 @@ Here is the exact responsibility split between Front-End and Back-End/Infrastruc
 
 ### A. Security Headers (CSP, HSTS, Permissions-Policy)
 
-* **Backend / Infrastructure (100% Configured Here):** Headers **must** be sent in the HTTP response headers by your web server (Nginx, Caddy), CDN (Cloudflare), or API Gateway. The frontend JS running in the browser cannot dynamically set response headers for the page it is currently running on.
-* **Frontend (0% Configured):** The frontend only obeys the rules. The browser's JS engine enforces the rules received from the server headers.
+- **Backend / Infrastructure (100% Configured Here):** Headers **must** be sent in the HTTP response headers by your web server (Nginx, Caddy), CDN (Cloudflare), or API Gateway. The frontend JS running in the browser cannot dynamically set response headers for the page it is currently running on.
+- **Frontend (0% Configured):** The frontend only obeys the rules. The browser's JS engine enforces the rules received from the server headers.
 
 ---
 
 ### B. Cross-Site Scripting (XSS)
 
-* **Backend (Validation & Persistence Layer):**
-* Validates and sanitizes all incoming API payloads before writing to the database.
-* Ensures response headers include `X-Content-Type-Options: nosniff`.
+- **Backend (Validation & Persistence Layer):**
+- Validates and sanitizes all incoming API payloads before writing to the database.
+- Ensures response headers include `X-Content-Type-Options: nosniff`.
 
-* **Frontend (Presentation & Storage Layer):**
-* Avoids dangerous DOM sinks (`innerHTML`, `v-html`, `dangerouslySetInnerHTML`).
-* Sanitizes dynamic HTML strings using `DOMPurify` before mounting them.
-* Configures the **Trusted Types API** to block unapproved string assignments to DOM sinks.
-* Stores session tokens in **memory** rather than `localStorage`.
+- **Frontend (Presentation & Storage Layer):**
+- Avoids dangerous DOM sinks (`innerHTML`, `v-html`, `dangerouslySetInnerHTML`).
+- Sanitizes dynamic HTML strings using `DOMPurify` before mounting them.
+- Configures the **Trusted Types API** to block unapproved string assignments to DOM sinks.
+- Stores session tokens in **memory** rather than `localStorage`.
 
 ---
 
 ### C. Authentication & Session Security
 
-* **Backend (State & Token Generation):**
-* Issues short-lived Access Tokens (5–15 mins) and long-lived Refresh Tokens (7–30 days).
-* Sets the Refresh Token inside an `HttpOnly`, `Secure`, `SameSite=Strict` cookie.
+- **Backend (State & Token Generation):**
+- Issues short-lived Access Tokens (5–15 mins) and long-lived Refresh Tokens (7–30 days).
+- Sets the Refresh Token inside an `HttpOnly`, `Secure`, `SameSite=Strict` cookie.
 
-* **Frontend (Token Management & Orchestration):**
-* Keeps the Access Token stored safely in a JavaScript closure variable (in-memory).
-* Sets up an Axios/Fetch HTTP interceptor to catch `401 Unauthorized` responses and trigger silent `/auth/refresh` calls.
+- **Frontend (Token Management & Orchestration):**
+- Keeps the Access Token stored safely in a JavaScript closure variable (in-memory).
+- Sets up an Axios/Fetch HTTP interceptor to catch `401 Unauthorized` responses and trigger silent `/auth/refresh` calls.
 
 ---
 
 ### D. iFrame Protection (Clickjacking & Sandboxing)
 
-* **Backend (Inbound Protection - Protecting YOUR site from being framed):**
-* Serves `Content-Security-Policy: frame-ancestors 'self'` or `X-Frame-Options: DENY` on all HTML responses to prevent malicious sites from framing your application.
+- **Backend (Inbound Protection - Protecting YOUR site from being framed):**
+- Serves `Content-Security-Policy: frame-ancestors 'self'` or `X-Frame-Options: DENY` on all HTML responses to prevent malicious sites from framing your application.
 
-* **Frontend (Outbound Protection - Safely framing OTHER sites in your app):**
-* Applies strict `<iframe sandbox="allow-scripts">` attributes when embedding external content (like Stripe or video players).
-* Ensures `allow-same-origin` is omitted to isolate the iframe into a unique `null` origin context.
+- **Frontend (Outbound Protection - Safely framing OTHER sites in your app):**
+- Applies strict `<iframe sandbox="allow-scripts">` attributes when embedding external content (like Stripe or video players).
+- Ensures `allow-same-origin` is omitted to isolate the iframe into a unique `null` origin context.
 
 ---
 
@@ -236,17 +238,15 @@ Here is the exact responsibility split between Front-End and Back-End/Infrastruc
 
 > **Rule:** Never trust the frontend for **authorization or validation**, but always use the frontend to **isolate state and render safely**.
 >
-> * **The Backend/Infrastructure** sets the security boundaries (Headers, Cookies, CORS, API Validation).
-> * **The Frontend Engine (Browser)** enforces those boundaries and ensures client code doesn't intentionally break them.
->
->
+> - **The Backend/Infrastructure** sets the security boundaries (Headers, Cookies, CORS, API Validation).
+> - **The Frontend Engine (Browser)** enforces those boundaries and ensures client code doesn't intentionally break them.
 
 Here is a complete, end-to-end practical example showing how a **Real Estate Dashboard Application** implements this architecture.
 
 In this scenario:
 
-* The **Backend / Infrastructure** sets the security boundaries (Headers, Cookies, CORS).
-* The **Frontend** operates safely within those boundaries (In-memory tokens, DOMPurify sanitization, and sandboxed iframes).
+- The **Backend / Infrastructure** sets the security boundaries (Headers, Cookies, CORS).
+- The **Frontend** operates safely within those boundaries (In-memory tokens, DOMPurify sanitization, and sandboxed iframes).
 
 ---
 
@@ -305,27 +305,26 @@ server {
 #### Node.js / Express Auth Controller (`authController.js`)
 
 ```javascript
-import express from 'express';
+import express from "express";
 
 const app = express();
 
-app.post('/api/auth/login', (req, res) => {
+app.post("/api/auth/login", (req, res) => {
   // Validate user credentials...
   const accessToken = generateShortLivedJWT({ userId: 101 }); // Expires in 15 mins
   const refreshToken = generateLongLivedToken({ userId: 101 }); // Expires in 7 days
 
   // 2. Set Refresh Token as an HttpOnly, Secure, SameSite Cookie
-  res.cookie('refresh_token', refreshToken, {
+  res.cookie("refresh_token", refreshToken, {
     httpOnly: true, // Prevents XSS theft via document.cookie
-    secure: true,   // Transmitted over HTTPS only
-    sameSite: 'Strict', // Blocks CSRF attacks
-    path: '/api/auth/refresh', // Restricts scope to refresh endpoint
+    secure: true, // Transmitted over HTTPS only
+    sameSite: "Strict", // Blocks CSRF attacks
+    path: "/api/auth/refresh", // Restricts scope to refresh endpoint
   });
 
   // 3. Return Access Token in JSON Body (Frontend keeps this in memory)
   res.json({ accessToken });
 });
-
 ```
 
 ---
@@ -342,22 +341,25 @@ let inMemoryAccessToken = null;
 
 export const tokenStore = {
   getToken: () => inMemoryAccessToken,
-  setToken: (token) => { inMemoryAccessToken = token; },
-  clearToken: () => { inMemoryAccessToken = null; }
+  setToken: (token) => {
+    inMemoryAccessToken = token;
+  },
+  clearToken: () => {
+    inMemoryAccessToken = null;
+  },
 };
-
 ```
 
 #### B. Safe Component Rendering & iFrame Sandboxing (`PropertyDetails.jsx`)
 
-```jsx
-import React from 'react';
-import DOMPurify from 'dompurify';
+```js
+import React from "react";
+import DOMPurify from "dompurify";
 
 export const PropertyDetails = ({ property }) => {
   // 1. XSS Prevention: Sanitize user-submitted HTML review before rendering
   const cleanReviewHTML = DOMPurify.sanitize(property.userReview, {
-    ALLOWED_TAGS: ['b', 'i', 'p', 'strong'],
+    ALLOWED_TAGS: ["b", "i", "p", "strong"],
   });
 
   return (
@@ -365,9 +367,9 @@ export const PropertyDetails = ({ property }) => {
       <h1>{property.title}</h1>
 
       {/* Render sanitized rich text safely */}
-      <div 
+      <div
         className="user-review"
-        dangerouslySetInnerHTML={{ __html: cleanReviewHTML }} 
+        dangerouslySetInnerHTML={{ __html: cleanReviewHTML }}
       />
 
       {/* 2. Clickjacking / Sandbox Protection for 3rd-party Virtual Tour */}
@@ -389,7 +391,6 @@ export const PropertyDetails = ({ property }) => {
     </div>
   );
 };
-
 ```
 
 ---
@@ -459,8 +460,8 @@ server {
 If you run an Express Node.js backend or Server-Side Rendering (SSR) server, use the **`helmet`** middleware to set security headers automatically.
 
 ```javascript
-import express from 'express';
-import helmet from 'helmet';
+import express from "express";
+import helmet from "helmet";
 
 const app = express();
 
@@ -472,9 +473,9 @@ app.use(
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'", "'wasm-unsafe-eval'"],
         styleSrc: ["'self'", "'unsafe-inline'"],
-        imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
-        fontSrc: ["'self'", 'data:', 'https:'],
-        connectSrc: ["'self'", 'https:', 'wss:'],
+        imgSrc: ["'self'", "data:", "blob:", "https:"],
+        fontSrc: ["'self'", "data:", "https:"],
+        connectSrc: ["'self'", "https:", "wss:"],
         frameAncestors: ["'none'"],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
@@ -488,20 +489,19 @@ app.use(
       preload: true,
     },
     // Prevent clickjacking
-    frameguard: { action: 'deny' },
+    frameguard: { action: "deny" },
     // Stop MIME sniffing
     noSniff: true,
     // Set Referrer policy
-    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
-  })
+    referrerPolicy: { policy: "strict-origin-when-cross-origin" },
+  }),
 );
 
-app.get('/api/v1/data', (req, res) => {
-  res.json({ message: 'Secure response with security headers attached.' });
+app.get("/api/v1/data", (req, res) => {
+  res.json({ message: "Secure response with security headers attached." });
 });
 
-app.listen(3000, () => console.log('Server running on port 3000'));
-
+app.listen(3000, () => console.log("Server running on port 3000"));
 ```
 
 ---
@@ -516,31 +516,32 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/(.*)',
+        source: "/(.*)",
         headers: [
           {
-            key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-ancestors 'none'; object-src 'none';",
+            key: "Content-Security-Policy",
+            value:
+              "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-ancestors 'none'; object-src 'none';",
           },
           {
-            key: 'Strict-Transport-Security',
-            value: 'max-age=31536000; includeSubDomains; preload',
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains; preload",
           },
           {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff',
+            key: "X-Content-Type-Options",
+            value: "nosniff",
           },
           {
-            key: 'X-Frame-Options',
-            value: 'DENY',
+            key: "X-Frame-Options",
+            value: "DENY",
           },
           {
-            key: 'Referrer-Policy',
-            value: 'strict-origin-when-cross-origin',
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
           },
           {
-            key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()',
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
           },
         ],
       },
@@ -549,7 +550,6 @@ const nextConfig = {
 };
 
 module.exports = nextConfig;
-
 ```
 
 ---
@@ -594,8 +594,8 @@ Here is the exact distinction and the role of the front-end repository:
 
 When your front-end code makes an API call using `fetch()` or `axios`:
 
-* **Request Headers:** Your front-end JavaScript sends request headers (e.g., `Authorization: Bearer <token>`, `Content-Type: application/json`).
-* **API Response Headers:** Your backend API sends back data headers (e.g., `Content-Type: application/json`, CORS headers like `Access-Control-Allow-Origin`).
+- **Request Headers:** Your front-end JavaScript sends request headers (e.g., `Authorization: Bearer <token>`, `Content-Type: application/json`).
+- **API Response Headers:** Your backend API sends back data headers (e.g., `Content-Type: application/json`, CORS headers like `Access-Control-Allow-Origin`).
 
 **Security headers (like CSP, HSTS, `X-Frame-Options`) do not protect API JSON data.** They are designed to protect the **HTML document itself** when a user types your URL into their browser. The browser reads these headers when loading the initial HTML page and enforces security rules for the rest of that browser tab's session.
 
@@ -609,8 +609,8 @@ The front-end repo handles security headers **only when it is responsible for se
 
 If your front-end repo contains a Node.js server or SSR framework, **the front-end repository directly owns and configures the security headers.**
 
-* **Where it lives:** Inside front-end config files (e.g., `next.config.js`, `vite.config.js`, or a middleware file like `middleware.ts`).
-* **How it works:** When a user visits your app, the SSR server in your front-end repo generates the HTML and attaches the HTTP security headers directly to the response.
+- **Where it lives:** Inside front-end config files (e.g., `next.config.js`, `vite.config.js`, or a middleware file like `middleware.ts`).
+- **How it works:** When a user visits your app, the SSR server in your front-end repo generates the HTML and attaches the HTTP security headers directly to the response.
 
 ```javascript
 // next.config.js (Inside your FRONTEND repository)
@@ -618,16 +618,15 @@ module.exports = {
   async headers() {
     return [
       {
-        source: '/(.*)',
+        source: "/(.*)",
         headers: [
-          { key: 'Content-Security-Policy', value: "default-src 'self';" },
-          { key: 'X-Frame-Options', value: 'DENY' }
+          { key: "Content-Security-Policy", value: "default-src 'self';" },
+          { key: "X-Frame-Options", value: "DENY" },
         ],
       },
     ];
   },
 };
-
 ```
 
 ---
@@ -636,11 +635,11 @@ module.exports = {
 
 If your front-end repo compiles down to static assets (`index.html`, `main.js`, `styles.css`) that get deployed to S3, Vercel, Netlify, or an Nginx server:
 
-* **The Front-End Code (JS/React):** Has **zero** control over response headers at runtime. JavaScript running inside the browser cannot set HTTP headers on the document it is currently running inside.
-* **The Front-End Repo Config Files:** Modern static hosts read header deployment configuration files stored inside your front-end repository:
-* **Vercel:** `vercel.json` placed in your front-end root repo.
-* **Netlify:** `_headers` or `netlify.toml` placed in your front-end root repo.
-* **AWS CloudFront/S3:** Defined in Infrastructure-as-Code (Terraform/CDK) in your DevOps repo, or via CloudFront Response Headers Policies.
+- **The Front-End Code (JS/React):** Has **zero** control over response headers at runtime. JavaScript running inside the browser cannot set HTTP headers on the document it is currently running inside.
+- **The Front-End Repo Config Files:** Modern static hosts read header deployment configuration files stored inside your front-end repository:
+- **Vercel:** `vercel.json` placed in your front-end root repo.
+- **Netlify:** `_headers` or `netlify.toml` placed in your front-end root repo.
+- **AWS CloudFront/S3:** Defined in Infrastructure-as-Code (Terraform/CDK) in your DevOps repo, or via CloudFront Response Headers Policies.
 
 ```json
 // vercel.json (Inside your static FRONTEND repository)
@@ -655,7 +654,6 @@ If your front-end repo compiles down to static assets (`index.html`, `main.js`, 
     }
   ]
 }
-
 ```
 
 ---
@@ -667,12 +665,14 @@ If you have no control over the web server or CDN settings, the front-end repo c
 ```html
 <!-- Inside public/index.html in your FRONTEND repo -->
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self';">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self';"
+  />
 </head>
-
 ```
 
-*> **Note:** Meta tags are a secondary fallback. Critical security headers like `X-Frame-Options`, `Strict-Transport-Security` (HSTS), and CSP's `frame-ancestors` **cannot** be set via meta tags and must come from the server/CDN.*
+_> **Note:** Meta tags are a secondary fallback. Critical security headers like `X-Frame-Options`, `Strict-Transport-Security` (HSTS), and CSP's `frame-ancestors` **cannot** be set via meta tags and must come from the server/CDN._
 
 ---
 

@@ -24,7 +24,7 @@ React supports two common approaches to managing form inputs.
 
 A controlled input receives its value from React state. React state is the source of truth.
 
-```jsx
+```js
 import { useState } from "react";
 
 function LoginForm() {
@@ -62,7 +62,7 @@ function LoginForm() {
 
 An uncontrolled input manages its current value in the DOM. React accesses the value using a ref when needed.
 
-```jsx
+```js
 import { useRef } from "react";
 
 function LoginForm() {
@@ -76,11 +76,7 @@ function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <input
-        type="email"
-        ref={emailRef}
-        defaultValue=""
-      />
+      <input type="email" ref={emailRef} defaultValue="" />
 
       <button type="submit">Login</button>
     </form>
@@ -209,14 +205,14 @@ npm install react-hook-form
 
 ### **Basic example**
 
-```jsx
+```js
 import { useForm } from "react-hook-form";
 
 function CustomerForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors }
+    formState: { errors },
   } = useForm();
 
   function onSubmit(data) {
@@ -233,14 +229,12 @@ function CustomerForm() {
             required: "Name is required",
             minLength: {
               value: 3,
-              message: "Minimum 3 characters required"
-            }
+              message: "Minimum 3 characters required",
+            },
           })}
         />
 
-        {errors.name && (
-          <p>{errors.name.message}</p>
-        )}
+        {errors.name && <p>{errors.name.message}</p>}
       </div>
 
       <div>
@@ -249,13 +243,11 @@ function CustomerForm() {
         <input
           type="email"
           {...register("email", {
-            required: "Email is required"
+            required: "Email is required",
           })}
         />
 
-        {errors.email && (
-          <p>{errors.email.message}</p>
-        )}
+        {errors.email && <p>{errors.email.message}</p>}
       </div>
 
       <button type="submit">Submit</button>
@@ -306,14 +298,14 @@ Examples:
 
 Use `Controller` to integrate them.
 
-```jsx
+```js
 import { Controller, useForm } from "react-hook-form";
 
 function CountryForm() {
   const { control, handleSubmit } = useForm({
     defaultValues: {
-      country: ""
-    }
+      country: "",
+    },
   });
 
   return (
@@ -329,9 +321,7 @@ function CountryForm() {
               <option value="US">USA</option>
             </select>
 
-            {fieldState.error && (
-              <p>{fieldState.error.message}</p>
-            )}
+            {fieldState.error && <p>{fieldState.error.message}</p>}
           </>
         )}
       />
@@ -356,7 +346,7 @@ npm install formik
 
 ### **Basic Formik example**
 
-```jsx
+```js
 import { Formik, Form, Field, ErrorMessage } from "formik";
 
 function CustomerForm() {
@@ -364,7 +354,7 @@ function CustomerForm() {
     <Formik
       initialValues={{
         name: "",
-        email: ""
+        email: "",
       }}
       validate={(values) => {
         const errors = {};
@@ -480,15 +470,13 @@ export const customerSchema = yup.object({
     .min(18, "You must be at least 18")
     .required("Age is required"),
 
-  mobile: yup
-    .string()
-    .required("Mobile number is required")
+  mobile: yup.string().required("Mobile number is required"),
 });
 ```
 
 Formik integration:
 
-```jsx
+```js
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { customerSchema } from "./customerSchema";
 
@@ -499,7 +487,7 @@ function CustomerForm() {
         name: "",
         email: "",
         age: "",
-        mobile: ""
+        mobile: "",
       }}
       validationSchema={customerSchema}
       onSubmit={(values) => {
@@ -540,29 +528,20 @@ Define a schema:
 import { z } from "zod";
 
 export const customerSchema = z.object({
-  name: z
-    .string()
-    .min(3, "Minimum 3 characters required"),
+  name: z.string().min(3, "Minimum 3 characters required"),
 
-  email: z
-    .string()
-    .email("Enter a valid email"),
+  email: z.string().email("Enter a valid email"),
 
-  age: z
-    .number()
-    .min(18, "You must be at least 18"),
+  age: z.number().min(18, "You must be at least 18"),
 
-  mobile: z
-    .string()
-    .min(1, "Mobile number is required")
+  mobile: z.string().min(1, "Mobile number is required"),
 });
 ```
 
 Zod can infer the TypeScript type from the schema:
 
 ```ts
-export type CustomerFormData =
-  z.infer<typeof customerSchema>;
+export type CustomerFormData = z.infer<typeof customerSchema>;
 ```
 
 This means the schema and TypeScript type can stay aligned without maintaining separate definitions.
@@ -577,7 +556,7 @@ npm install @hookform/resolvers
 
 Implementation:
 
-```tsx
+```js
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -587,7 +566,7 @@ const customerSchema = z.object({
 
   email: z.string().email("Invalid email"),
 
-  age: z.number().min(18, "Minimum age is 18")
+  age: z.number().min(18, "Minimum age is 18"),
 });
 
 type CustomerFormData = z.infer<typeof customerSchema>;
@@ -596,15 +575,15 @@ function CustomerForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors }
+    formState: { errors },
   } = useForm<CustomerFormData>({
     resolver: zodResolver(customerSchema),
 
     defaultValues: {
       name: "",
       email: "",
-      age: 18
-    }
+      age: 18,
+    },
   });
 
   function onSubmit(data: CustomerFormData) {
@@ -619,10 +598,7 @@ function CustomerForm() {
       <input {...register("email")} />
       {errors.email && <p>{errors.email.message}</p>}
 
-      <input
-        type="number"
-        {...register("age", { valueAsNumber: true })}
-      />
+      <input type="number" {...register("age", { valueAsNumber: true })} />
       {errors.age && <p>{errors.age.message}</p>}
 
       <button type="submit">Submit</button>
@@ -661,7 +637,7 @@ Enterprise forms usually need multiple validation strategies.
 ```js
 const schema = z.object({
   firstName: z.string().min(1, "First name is required"),
-  lastName: z.string().min(1, "Last name is required")
+  lastName: z.string().min(1, "Last name is required"),
 });
 ```
 
@@ -672,7 +648,7 @@ const schema = z.object({
   password: z
     .string()
     .min(8, "Minimum 8 characters required")
-    .max(64, "Maximum 64 characters allowed")
+    .max(64, "Maximum 64 characters allowed"),
 });
 ```
 
@@ -680,9 +656,7 @@ const schema = z.object({
 
 ```js
 const schema = z.object({
-  mobile: z
-    .string()
-    .regex(/^[0-9]{10}$/, "Enter a valid 10-digit number")
+  mobile: z.string().regex(/^[0-9]{10}$/, "Enter a valid 10-digit number"),
 });
 ```
 
@@ -697,15 +671,12 @@ const passwordSchema = z
   .object({
     password: z.string().min(8),
 
-    confirmPassword: z.string()
+    confirmPassword: z.string(),
   })
-  .refine(
-    (data) => data.password === data.confirmPassword,
-    {
-      message: "Passwords do not match",
-      path: ["confirmPassword"]
-    }
-  );
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
 ```
 
 ### **E. Conditional validation**
@@ -717,35 +688,26 @@ import { z } from "zod";
 
 const employmentSchema = z
   .object({
-    employmentType: z.enum([
-      "SALARIED",
-      "SELF_EMPLOYED"
-    ]),
+    employmentType: z.enum(["SALARIED", "SELF_EMPLOYED"]),
 
     employerName: z.string().optional(),
 
-    businessName: z.string().optional()
+    businessName: z.string().optional(),
   })
   .superRefine((data, ctx) => {
-    if (
-      data.employmentType === "SALARIED" &&
-      !data.employerName?.trim()
-    ) {
+    if (data.employmentType === "SALARIED" && !data.employerName?.trim()) {
       ctx.addIssue({
         code: "custom",
         path: ["employerName"],
-        message: "Employer name is required"
+        message: "Employer name is required",
       });
     }
 
-    if (
-      data.employmentType === "SELF_EMPLOYED" &&
-      !data.businessName?.trim()
-    ) {
+    if (data.employmentType === "SELF_EMPLOYED" && !data.businessName?.trim()) {
       ctx.addIssue({
         code: "custom",
         path: ["businessName"],
-        message: "Business name is required"
+        message: "Business name is required",
       });
     }
   });
@@ -758,7 +720,7 @@ Scenario: Check whether a username is already registered.
 ```js
 async function checkUsername(username) {
   const response = await fetch(
-    `/api/users/check-username?username=${encodeURIComponent(username)}`
+    `/api/users/check-username?username=${encodeURIComponent(username)}`,
   );
 
   if (!response.ok) {
@@ -790,7 +752,7 @@ React Hook Form configuration:
 ```js
 const methods = useForm({
   mode: "onBlur",
-  reValidateMode: "onChange"
+  reValidateMode: "onChange",
 });
 ```
 
@@ -822,21 +784,17 @@ The displayed fields change based on the selected insurance type.
 
 ### **Example using React Hook Form**
 
-```jsx
+```js
 import { useForm } from "react-hook-form";
 
 function InsuranceForm() {
-  const {
-    register,
-    handleSubmit,
-    watch
-  } = useForm({
+  const { register, handleSubmit, watch } = useForm({
     defaultValues: {
       insuranceType: "",
       nomineeName: "",
       medicalHistory: "",
-      vehicleNumber: ""
-    }
+      vehicleNumber: "",
+    },
   });
 
   const insuranceType = watch("insuranceType");
@@ -857,10 +815,7 @@ function InsuranceForm() {
       </select>
 
       {insuranceType === "LIFE" && (
-        <input
-          {...register("nomineeName")}
-          placeholder="Nominee name"
-        />
+        <input {...register("nomineeName")} placeholder="Nominee name" />
       )}
 
       {insuranceType === "HEALTH" && (
@@ -871,10 +826,7 @@ function InsuranceForm() {
       )}
 
       {insuranceType === "VEHICLE" && (
-        <input
-          {...register("vehicleNumber")}
-          placeholder="Vehicle number"
-        />
+        <input {...register("vehicleNumber")} placeholder="Vehicle number" />
       )}
 
       <button type="submit">Submit</button>
@@ -891,7 +843,7 @@ If you want hidden fields to be removed when unmounted:
 
 ```js
 const methods = useForm({
-  shouldUnregister: true
+  shouldUnregister: true,
 });
 ```
 
@@ -919,36 +871,25 @@ React Hook Form provides `useFieldArray`.
 
 ### **Example: Multiple nominees**
 
-```jsx
-import {
-  useForm,
-  useFieldArray
-} from "react-hook-form";
+```js
+import { useForm, useFieldArray } from "react-hook-form";
 
 function NomineeForm() {
-  const {
-    control,
-    register,
-    handleSubmit
-  } = useForm({
+  const { control, register, handleSubmit } = useForm({
     defaultValues: {
       nominees: [
         {
           name: "",
           relationship: "",
-          percentage: 0
-        }
-      ]
-    }
+          percentage: 0,
+        },
+      ],
+    },
   });
 
-  const {
-    fields,
-    append,
-    remove
-  } = useFieldArray({
+  const { fields, append, remove } = useFieldArray({
     control,
-    name: "nominees"
+    name: "nominees",
   });
 
   function onSubmit(data) {
@@ -961,10 +902,7 @@ function NomineeForm() {
         <div key={field.id}>
           <h3>Nominee {index + 1}</h3>
 
-          <input
-            {...register(`nominees.${index}.name`)}
-            placeholder="Name"
-          />
+          <input {...register(`nominees.${index}.name`)} placeholder="Name" />
 
           <input
             {...register(`nominees.${index}.relationship`)}
@@ -974,14 +912,11 @@ function NomineeForm() {
           <input
             type="number"
             {...register(`nominees.${index}.percentage`, {
-              valueAsNumber: true
+              valueAsNumber: true,
             })}
           />
 
-          <button
-            type="button"
-            onClick={() => remove(index)}
-          >
+          <button type="button" onClick={() => remove(index)}>
             Remove
           </button>
         </div>
@@ -993,7 +928,7 @@ function NomineeForm() {
           append({
             name: "",
             relationship: "",
-            percentage: 0
+            percentage: 0,
           })
         }
       >
@@ -1010,9 +945,7 @@ function NomineeForm() {
 
 ```html
 {fields.map((field, index) => (
-  <div key={field.id}>
-    ...
-  </div>
+<div key="{field.id}">...</div>
 ))}
 ```
 
@@ -1043,22 +976,22 @@ const nomineeSchema = z
         z.object({
           name: z.string().min(1),
           relationship: z.string().min(1),
-          percentage: z.number().min(0).max(100)
-        })
+          percentage: z.number().min(0).max(100),
+        }),
       )
-      .min(1)
+      .min(1),
   })
   .superRefine((data, ctx) => {
     const total = data.nominees.reduce(
       (sum, nominee) => sum + nominee.percentage,
-      0
+      0,
     );
 
     if (total !== 100) {
       ctx.addIssue({
         code: "custom",
         path: ["nominees"],
-        message: `Nominee percentages must total 100%. Current total: ${total}%`
+        message: `Nominee percentages must total 100%. Current total: ${total}%`,
       });
     }
   });
@@ -1090,44 +1023,39 @@ When the country changes, the state and city selections must be reset or revalid
 
 ### **Example using React Hook Form**
 
-```jsx
+```js
 import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
 const statesByCountry = {
   India: ["Maharashtra", "Karnataka"],
-  USA: ["California", "Texas"]
+  USA: ["California", "Texas"],
 };
 
 const citiesByState = {
   Maharashtra: ["Pune", "Mumbai"],
   Karnataka: ["Bengaluru", "Mysuru"],
   California: ["Los Angeles", "San Francisco"],
-  Texas: ["Austin", "Dallas"]
+  Texas: ["Austin", "Dallas"],
 };
 
 function AddressForm() {
-  const {
-    register,
-    control,
-    setValue,
-    handleSubmit
-  } = useForm({
+  const { register, control, setValue, handleSubmit } = useForm({
     defaultValues: {
       country: "",
       state: "",
-      city: ""
-    }
+      city: "",
+    },
   });
 
   const country = useWatch({
     control,
-    name: "country"
+    name: "country",
   });
 
   const state = useWatch({
     control,
-    name: "state"
+    name: "state",
   });
 
   const states = statesByCountry[country] || [];
@@ -1158,10 +1086,7 @@ function AddressForm() {
 
       <label>State</label>
 
-      <select
-        {...register("state")}
-        disabled={!country}
-      >
+      <select {...register("state")} disabled={!country}>
         <option value="">Select state</option>
 
         {states.map((item) => (
@@ -1173,10 +1098,7 @@ function AddressForm() {
 
       <label>City</label>
 
-      <select
-        {...register("city")}
-        disabled={!state}
-      >
+      <select {...register("city")} disabled={!state}>
         <option value="">Select city</option>
 
         {cities.map((item) => (
@@ -1223,15 +1145,19 @@ Multi-step forms divide a large form into smaller sections.
 1. **Personal details**
 
    Name, date of birth, mobile, email
+
 2. **Employment details**
 
    Employment type, employer, income
+
 3. **Financial details**
 
    Existing loans, monthly expenses, assets
+
 4. **Documents**
 
    Identity proof, address proof, income proof
+
 5. **Review and submit**
 
    Verify details and submit application
@@ -1251,14 +1177,14 @@ Common requirements:
 
 ### **Example: React Hook Form with steps**
 
-```jsx
+```js
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 const steps = [
   ["name", "email"],
   ["employmentType", "monthlyIncome"],
-  ["loanAmount"]
+  ["loanAmount"],
 ];
 
 function LoanApplication() {
@@ -1269,7 +1195,7 @@ function LoanApplication() {
     handleSubmit,
     trigger,
     getValues,
-    formState: { errors }
+    formState: { errors },
   } = useForm({
     shouldUnregister: false,
 
@@ -1278,10 +1204,10 @@ function LoanApplication() {
       email: "",
       employmentType: "",
       monthlyIncome: "",
-      loanAmount: ""
+      loanAmount: "",
     },
 
-    mode: "onTouched"
+    mode: "onTouched",
   });
 
   async function nextStep() {
@@ -1302,7 +1228,9 @@ function LoanApplication() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <p>Step {step + 1} of {steps.length}</p>
+      <p>
+        Step {step + 1} of {steps.length}
+      </p>
 
       {step === 0 && (
         <section>
@@ -1311,7 +1239,7 @@ function LoanApplication() {
           <input
             placeholder="Name"
             {...register("name", {
-              required: "Name is required"
+              required: "Name is required",
             })}
           />
 
@@ -1321,7 +1249,7 @@ function LoanApplication() {
             type="email"
             placeholder="Email"
             {...register("email", {
-              required: "Email is required"
+              required: "Email is required",
             })}
           />
 
@@ -1335,7 +1263,7 @@ function LoanApplication() {
 
           <select
             {...register("employmentType", {
-              required: "Select employment type"
+              required: "Select employment type",
             })}
           >
             <option value="">Select type</option>
@@ -1351,8 +1279,8 @@ function LoanApplication() {
               valueAsNumber: true,
               min: {
                 value: 1,
-                message: "Income must be greater than zero"
-              }
+                message: "Income must be greater than zero",
+              },
             })}
           />
         </section>
@@ -1370,14 +1298,12 @@ function LoanApplication() {
               valueAsNumber: true,
               min: {
                 value: 1,
-                message: "Enter a valid amount"
-              }
+                message: "Enter a valid amount",
+              },
             })}
           />
 
-          <pre>
-            {JSON.stringify(getValues(), null, 2)}
-          </pre>
+          <pre>{JSON.stringify(getValues(), null, 2)}</pre>
         </section>
       )}
 
@@ -1441,9 +1367,7 @@ Example:
 const { reset } = useForm();
 
 async function loadDraft(applicationId) {
-  const response = await httpClient.get(
-    `/applications/${applicationId}/draft`
-  );
+  const response = await httpClient.get(`/applications/${applicationId}/draft`);
 
   reset(response.data);
 }
@@ -1488,7 +1412,7 @@ Targeted subscription:
 ```js
 const employmentType = useWatch({
   control,
-  name: "employmentType"
+  name: "employmentType",
 });
 ```
 
@@ -1500,7 +1424,7 @@ The second approach limits the component's subscription to the field it needs.
 function EmploymentSection({ control, register }) {
   const employmentType = useWatch({
     control,
-    name: "employmentType"
+    name: "employmentType",
   });
 
   return (
@@ -1510,9 +1434,7 @@ function EmploymentSection({ control, register }) {
         <option value="SELF_EMPLOYED">Self-employed</option>
       </select>
 
-      {employmentType === "SALARIED" && (
-        <input {...register("employerName")} />
-      )}
+      {employmentType === "SALARIED" && <input {...register("employerName")} />}
     </section>
   );
 }
@@ -1538,7 +1460,7 @@ import React from "react";
 const FormField = React.memo(function FormField({
   label,
   error,
-  registration
+  registration,
 }) {
   return (
     <div>
@@ -1568,12 +1490,10 @@ For complex editable virtualized forms, pay attention to field registration, foc
 
 If the document-upload section is only needed in the final step, load it separately.
 
-```jsx
+```js
 import { lazy, Suspense } from "react";
 
-const DocumentUpload = lazy(
-  () => import("./DocumentUpload")
-);
+const DocumentUpload = lazy(() => import("./DocumentUpload"));
 
 function DocumentStep() {
   return (
@@ -1606,7 +1526,7 @@ Example: A customer uploads identity and address documents.
 
 ### **Basic file upload**
 
-```jsx
+```js
 import { useState } from "react";
 
 function DocumentUpload() {
@@ -1800,18 +1720,16 @@ try {
   await loanService.submit(values);
 } catch (error) {
   if (error.status === 422 && error.details) {
-    Object.entries(error.details).forEach(
-      ([field, message]) => {
-        setError(field, {
-          type: "server",
-          message: String(message)
-        });
-      }
-    );
+    Object.entries(error.details).forEach(([field, message]) => {
+      setError(field, {
+        type: "server",
+        message: String(message),
+      });
+    });
   } else {
     setError("root.server", {
       type: "server",
-      message: "Unable to submit application"
+      message: "Unable to submit application",
     });
   }
 }
@@ -1888,4 +1806,3 @@ The most important architectural principle is to separate **form state, validati
 This makes forms easier to test, maintain, extend, and reuse across enterprise applications.
 
 **Next recommended topic:** React Error Handling Architecture — Error Boundaries, try/catch, API error handling, global error handling, Suspense, fallback UI, logging, monitoring, and production error recovery.
-

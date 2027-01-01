@@ -1,6 +1,6 @@
 # Output-Based: Why must a callback-ref array be reset every render, not just once?
 
-```jsx
+```js
 function List({ items }) {
   const itemRefs = useRef([]);
   itemRefs.current = []; // reset every render
@@ -8,10 +8,7 @@ function List({ items }) {
   return (
     <ul>
       {items.map((item, i) => (
-        <li
-          key={item.id}
-          ref={(el) => (itemRefs.current[i] = el)}
-        >
+        <li key={item.id} ref={(el) => (itemRefs.current[i] = el)}>
           {item.label}
         </li>
       ))}

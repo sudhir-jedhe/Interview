@@ -6,7 +6,7 @@ Let’s break down the examples you've provided and discuss how to manage and av
 
 In your initial example, the data (in this case, the `topic` object) is passed down through multiple layers of components, from `Parent` to `Child` to `Header` and `Main`:
 
-```jsx
+```js
 const Parent = () => {
   const topic = { title: "Tech", articles: [{ title: "web3", content: "" }] };
   return <Child topic={topic} />;
@@ -54,7 +54,7 @@ React’s **Context API** allows you to share values between components without 
 
 Let’s look at an example using the **FeatureFlagProvider** to avoid props drilling:
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 // Create a Context to manage feature flags
@@ -63,7 +63,7 @@ export const FeatureFlag = React.createContext({});
 export const FeatureFlagProvider = ({ children }) => {
   const [features, setFeatures] = useState({
     darkMode: true,
-    chatEnabled: false
+    chatEnabled: false,
   });
 
   useEffect(() => {
@@ -77,9 +77,7 @@ export const FeatureFlagProvider = ({ children }) => {
   }, []);
 
   return (
-    <FeatureFlag.Provider value={{ features }}>
-      {children}
-    </FeatureFlag.Provider>
+    <FeatureFlag.Provider value={{ features }}>{children}</FeatureFlag.Provider>
   );
 };
 
@@ -139,16 +137,22 @@ class FeatureFlag {
 const featureFlag = new FeatureFlag();
 
 // Enable a feature
-featureFlag.enableFeature('newFeature');
+featureFlag.enableFeature("newFeature");
 
 // Check if a feature is enabled
-console.log('Is newFeature enabled?', featureFlag.isFeatureEnabled('newFeature')); // Output: true
+console.log(
+  "Is newFeature enabled?",
+  featureFlag.isFeatureEnabled("newFeature"),
+); // Output: true
 
 // Disable a feature
-featureFlag.disableFeature('newFeature');
+featureFlag.disableFeature("newFeature");
 
 // Check if a feature is enabled after disabling it
-console.log('Is newFeature enabled?', featureFlag.isFeatureEnabled('newFeature')); // Output: false
+console.log(
+  "Is newFeature enabled?",
+  featureFlag.isFeatureEnabled("newFeature"),
+); // Output: false
 ```
 
 #### **Explanation**
@@ -201,7 +205,7 @@ It is built on top of **React Context API** and is used to share state globally 
 
 React itself contains internal concepts such as provider/context types in its implementation. [\[persistent...epoint.com\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/Propeller%20Program/Batch%2024/Propeller%20Group%201/codebase/corporate-learning-system-main/frontend/node_modules/react/umd/react.development.js?web=1), [\[persistent...epoint.com\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/Propeller%20Program/Batch%2024/Propeller%20Group%201/codebase/corporate-learning-system-main/frontend/node_modules/react/cjs/react-jsx-dev-runtime.development.js?web=1)
 
-***
+---
 
 # Problem Without Provider Pattern
 
@@ -219,11 +223,11 @@ UserProfile
 
 Passing user data:
 
-```jsx
+```js
 <App user={user}>
   <Dashboard user={user}>
     <Sidebar user={user}>
-      <UserProfile user={user}/>
+      <UserProfile user={user} />
     </Sidebar>
   </Dashboard>
 </App>
@@ -237,7 +241,7 @@ Prop Drilling
 
 Not scalable.
 
-***
+---
 
 # Provider Pattern Solution
 
@@ -249,51 +253,41 @@ React Context
 Any Component
 ```
 
-***
+---
 
 # Complete Example
 
 ## 1. Create Context
 
-```jsx
+```js
 // context/UserContext.js
 
-import {
-  createContext,
-  useContext,
-  useState
-} from "react";
+import { createContext, useContext, useState } from "react";
 
-const UserContext =
-  createContext(null);
+const UserContext = createContext(null);
 ```
 
-***
+---
 
 ## 2. Create Provider
 
-```jsx
-export function UserProvider({
-  children
-}) {
+```js
+export function UserProvider({ children }) {
+  const [user, setUser] = useState({
+    id: 1,
+    name: "Sudhir",
+    role: "Project Lead",
+  });
 
-  const [user, setUser] =
-    useState({
-      id: 1,
-      name: "Sudhir",
-      role: "Project Lead"
-    });
-
-  const updateUser =
-    updatedUser => {
-      setUser(updatedUser);
-    };
+  const updateUser = (updatedUser) => {
+    setUser(updatedUser);
+  };
 
   return (
     <UserContext.Provider
       value={{
         user,
-        updateUser
+        updateUser,
       }}
     >
       {children}
@@ -302,36 +296,28 @@ export function UserProvider({
 }
 ```
 
-***
+---
 
 ## 3. Create Custom Hook
 
-```jsx
+```js
 export function useUser() {
-
-  const context =
-    useContext(
-      UserContext
-    );
+  const context = useContext(UserContext);
 
   if (!context) {
-    throw new Error(
-      "Must be used within UserProvider"
-    );
+    throw new Error("Must be used within UserProvider");
   }
 
   return context;
 }
 ```
 
-***
+---
 
 ## 4. Wrap App
 
-```jsx
-import {
-  UserProvider
-} from "./context/UserContext";
+```js
+import { UserProvider } from "./context/UserContext";
 
 function App() {
   return (
@@ -342,18 +328,15 @@ function App() {
 }
 ```
 
-***
+---
 
 ## 5. Consume Context Anywhere
 
-```jsx
-import { useUser }
-from "./context/UserContext";
+```js
+import { useUser } from "./context/UserContext";
 
 function UserProfile() {
-
-  const { user } =
-    useUser();
+  const { user } = useUser();
 
   return (
     <>
@@ -365,7 +348,7 @@ function UserProfile() {
 }
 ```
 
-***
+---
 
 # Theme Provider Pattern
 
@@ -373,39 +356,27 @@ Very common in React.
 
 ## Theme Context
 
-```jsx
-const ThemeContext =
-  createContext();
+```js
+const ThemeContext = createContext();
 ```
 
-***
+---
 
 ## Provider
 
-```jsx
-export function ThemeProvider({
-  children
-}) {
+```js
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState("light");
 
-  const [theme, setTheme] =
-    useState("light");
-
-  const toggleTheme =
-    () => {
-
-      setTheme(prev =>
-        prev === "light"
-          ? "dark"
-          : "light"
-      );
-
-    };
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
 
   return (
     <ThemeContext.Provider
       value={{
         theme,
-        toggleTheme
+        toggleTheme,
       }}
     >
       {children}
@@ -414,37 +385,27 @@ export function ThemeProvider({
 }
 ```
 
-***
+---
 
 ## Hook
 
-```jsx
+```js
 export function useTheme() {
-  return useContext(
-    ThemeContext
-  );
+  return useContext(ThemeContext);
 }
 ```
 
-***
+---
 
 ## Consumer
 
-```jsx
+```js
 function Header() {
-
-  const {
-    theme,
-    toggleTheme
-  } = useTheme();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <>
-      <button
-        onClick={toggleTheme}
-      >
-        Toggle
-      </button>
+      <button onClick={toggleTheme}>Toggle</button>
 
       <div>
         Theme:
@@ -455,87 +416,64 @@ function Header() {
 }
 ```
 
-***
+---
 
 # Multiple Providers
 
 Enterprise apps commonly use:
 
-```jsx
+```js
 <AppProviders>
 ```
 
 pattern.
 
-```jsx
-function AppProviders({
-  children
-}) {
-
+```js
+function AppProviders({ children }) {
   return (
-
     <ThemeProvider>
-
       <UserProvider>
-
         <AuthProvider>
-
-          <NotificationProvider>
-
-            {children}
-
-          </NotificationProvider>
-
+          <NotificationProvider>{children}</NotificationProvider>
         </AuthProvider>
-
       </UserProvider>
-
     </ThemeProvider>
-
   );
 }
 ```
 
 Usage:
 
-```jsx
+```js
 root.render(
   <AppProviders>
     <App />
-  </AppProviders>
+  </AppProviders>,
 );
 ```
 
-***
+---
 
 # Provider Pattern for API State
 
-```jsx
-const UsersContext =
-  createContext();
+```js
+const UsersContext = createContext();
 ```
 
-***
+---
 
-```jsx
-export function UsersProvider({
-  children
-}) {
-
-  const [users, setUsers] =
-    useState([]);
+```js
+export function UsersProvider({ children }) {
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-
-    fetchUsers()
-      .then(setUsers);
-
+    fetchUsers().then(setUsers);
   }, []);
 
   return (
     <UsersContext.Provider
       value={{
-        users
+        users,
       }}
     >
       {children}
@@ -544,63 +482,49 @@ export function UsersProvider({
 }
 ```
 
-***
+---
 
 # Auth Provider (Enterprise Example)
 
-```jsx
-const AuthContext =
-  createContext();
+```js
+const AuthContext = createContext();
 ```
 
-```jsx
-export function AuthProvider({
-  children
-}) {
+```js
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
 
-  const [user, setUser] =
-    useState(null);
+  const login = async (credentials) => {
+    const response = await api.login(credentials);
 
-  const login =
-    async credentials => {
-
-      const response =
-        await api.login(
-          credentials
-        );
-
-      setUser(
-        response.user
-      );
-    };
+    setUser(response.user);
+  };
 
   const logout = () => {
     setUser(null);
   };
 
   return (
-
     <AuthContext.Provider
       value={{
         user,
         login,
-        logout
+        logout,
       }}
     >
       {children}
     </AuthContext.Provider>
-
   );
 }
 ```
 
-***
+---
 
 # Performance Optimisation
 
 ### Bad
 
-```jsx
+```js
 value={{
   user,
   updateUser
@@ -609,28 +533,25 @@ value={{
 
 New object every render.
 
-***
+---
 
 ### Better
 
-```jsx
-const value =
-  useMemo(
-    () => ({
-      user,
-      updateUser
-    }),
-    [user]
-  );
+```js
+const value = useMemo(
+  () => ({
+    user,
+    updateUser,
+  }),
+  [user],
+);
 ```
 
-```jsx
-<UserContext.Provider
-  value={value}
-/>
+```js
+<UserContext.Provider value={value} />
 ```
 
-***
+---
 
 # When to Use Provider Pattern
 
@@ -652,7 +573,7 @@ const value =
 
 ✅ Dashboard Filters
 
-***
+---
 
 # Interview Questions
 
@@ -660,32 +581,32 @@ const value =
 
 A pattern that uses React Context to share state across components without prop drilling.
 
-***
+---
 
 ### Q2: Difference Between Context and Provider?
 
 **Context**
 
-```jsx
-createContext()
+```js
+createContext();
 ```
 
 Creates storage.
 
 **Provider**
 
-```jsx
+```js
 <Context.Provider>
 ```
 
 Supplies values.
 
-***
+---
 
 ### Q3: Why Use Custom Hooks?
 
-```jsx
-useUser()
+```js
+useUser();
 ```
 
 Benefits:
@@ -695,7 +616,7 @@ Benefits:
 - Type-safe (TypeScript)
 - Centralised logic
 
-***
+---
 
 ### Q4: Provider Pattern vs Redux
 
@@ -706,7 +627,7 @@ Benefits:
 | Simple State        | Complex State    |
 | Minimal Boilerplate | More Features    |
 
-***
+---
 
 ### Q5: Common Providers in Enterprise Apps?
 
@@ -719,7 +640,7 @@ SettingsProvider
 FeatureFlagProvider
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -727,7 +648,7 @@ FeatureFlagProvider
 
 Let's combine the **Provider Pattern + Dynamic Form + Themed Dashboard Widgets** into a realistic React application.
 
-***
+---
 
 # 1. Form Submission Handling Using Provider Pattern
 
@@ -735,214 +656,140 @@ Instead of managing form state locally, store it globally in a Provider.
 
 ## UserProvider
 
-```jsx
+```js
 // context/UserContext.jsx
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useMemo
-} from "react";
+import { createContext, useContext, useState, useMemo } from "react";
 
-const UserContext =
-  createContext(null);
+const UserContext = createContext(null);
 
-export function UserProvider({
-  children
-}) {
+export function UserProvider({ children }) {
+  const [users, setUsers] = useState([]);
 
-  const [users, setUsers] =
-    useState([]);
-
-  const addUser = user => {
-
-    setUsers(prev => [
+  const addUser = (user) => {
+    setUsers((prev) => [
       ...prev,
       {
         id: Date.now(),
-        ...user
-      }
+        ...user,
+      },
     ]);
   };
 
   const value = useMemo(
     () => ({
       users,
-      addUser
+      addUser,
     }),
-    [users]
+    [users],
   );
 
-  return (
-    <UserContext.Provider
-      value={value}
-    >
-      {children}
-    </UserContext.Provider>
-  );
+  return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 }
 
 export function useUsers() {
-  return useContext(
-    UserContext
-  );
+  return useContext(UserContext);
 }
 ```
 
-***
+---
 
 ## Dynamic Form with Validation
 
-```jsx
-import React,
-{
-  useState
-} from "react";
+```js
+import React, { useState } from "react";
 
-import {
-  useUsers
-} from "./context/UserContext";
+import { useUsers } from "./context/UserContext";
 
 export default function UserForm() {
+  const { addUser } = useUsers();
 
-  const { addUser } =
-    useUsers();
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+  });
 
-  const [form,
-         setForm] =
-    useState({
-      name: "",
-      email: ""
-    });
-
-  const [errors,
-         setErrors] =
-    useState({});
+  const [errors, setErrors] = useState({});
 
   const validate = () => {
+    const validationErrors = {};
 
-    const validationErrors =
-      {};
-
-    if (
-      !form.name.trim()
-    ) {
-      validationErrors.name =
-        "Name required";
+    if (!form.name.trim()) {
+      validationErrors.name = "Name required";
     }
 
-    if (
-      !/\S+@\S+\.\S+/.test(
-        form.email
-      )
-    ) {
-      validationErrors.email =
-        "Invalid email";
+    if (!/\S+@\S+\.\S+/.test(form.email)) {
+      validationErrors.email = "Invalid email";
     }
 
-    setErrors(
-      validationErrors
-    );
+    setErrors(validationErrors);
 
-    return (
-      Object.keys(
-        validationErrors
-      ).length === 0
-    );
+    return Object.keys(validationErrors).length === 0;
   };
 
-  const handleSubmit =
-    e => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-      e.preventDefault();
+    if (!validate()) return;
 
-      if (!validate()) return;
+    addUser(form);
 
-      addUser(form);
-
-      setForm({
-        name: "",
-        email: ""
-      });
-    };
+    setForm({
+      name: "",
+      email: "",
+    });
+  };
 
   return (
-    <form
-      onSubmit={
-        handleSubmit
-      }
-    >
-
+    <form onSubmit={handleSubmit}>
       <input
         value={form.name}
         placeholder="Name"
-        onChange={e =>
-          setForm(prev => ({
+        onChange={(e) =>
+          setForm((prev) => ({
             ...prev,
-            name:
-              e.target.value
+            name: e.target.value,
           }))
         }
       />
 
-      {errors.name &&
-        <p>
-          {errors.name}
-        </p>
-      }
+      {errors.name && <p>{errors.name}</p>}
 
       <input
         value={form.email}
         placeholder="Email"
-        onChange={e =>
-          setForm(prev => ({
+        onChange={(e) =>
+          setForm((prev) => ({
             ...prev,
-            email:
-              e.target.value
+            email: e.target.value,
           }))
         }
       />
 
-      {errors.email &&
-        <p>
-          {errors.email}
-        </p>
-      }
+      {errors.email && <p>{errors.email}</p>}
 
-      <button
-        type="submit"
-      >
-        Save User
-      </button>
-
+      <button type="submit">Save User</button>
     </form>
   );
 }
 ```
 
-***
+---
 
 # User List
 
-```jsx
-import {
-  useUsers
-} from "./context/UserContext";
+```js
+import { useUsers } from "./context/UserContext";
 
 function UserList() {
-
-  const { users } =
-    useUsers();
+  const { users } = useUsers();
 
   return (
     <>
       <h2>Users</h2>
 
-      {users.map(user => (
-        <div
-          key={user.id}
-        >
+      {users.map((user) => (
+        <div key={user.id}>
           {user.name}
           {" - "}
           {user.email}
@@ -953,137 +800,92 @@ function UserList() {
 }
 ```
 
-***
+---
 
 # 2. Theme Multiple Widgets Together
 
 A common enterprise dashboard pattern.
 
-***
+---
 
 ## Theme Provider
 
-```jsx
+```js
 // context/ThemeContext.jsx
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useMemo
-} from "react";
+import { createContext, useContext, useState, useMemo } from "react";
 
-const ThemeContext =
-  createContext(null);
+const ThemeContext = createContext(null);
 
 const themes = {
-
   light: {
-    background:
-      "#ffffff",
+    background: "#ffffff",
 
-    text:
-      "#000000",
+    text: "#000000",
 
-    card:
-      "#f4f4f4"
+    card: "#f4f4f4",
   },
 
   dark: {
-    background:
-      "#1a1a1a",
+    background: "#1a1a1a",
 
-    text:
-      "#ffffff",
+    text: "#ffffff",
 
-    card:
-      "#333333"
-  }
+    card: "#333333",
+  },
 };
 
-export function ThemeProvider({
-  children
-}) {
+export function ThemeProvider({ children }) {
+  const [mode, setMode] = useState("light");
 
-  const [mode,
-         setMode] =
-    useState("light");
-
-  const toggleTheme =
-    () => {
-
-      setMode(prev =>
-        prev === "light"
-          ? "dark"
-          : "light"
-      );
-    };
+  const toggleTheme = () => {
+    setMode((prev) => (prev === "light" ? "dark" : "light"));
+  };
 
   const value = useMemo(
     () => ({
-      theme:
-        themes[mode],
+      theme: themes[mode],
       mode,
-      toggleTheme
+      toggleTheme,
     }),
-    [mode]
+    [mode],
   );
 
   return (
-    <ThemeContext.Provider
-      value={value}
-    >
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 }
 
-export const useTheme =
-  () =>
-    useContext(
-      ThemeContext
-    );
+export const useTheme = () => useContext(ThemeContext);
 ```
 
-***
+---
 
 ## Reusable Widget Component
 
-```jsx
-import {
-  useTheme
-} from "./context/ThemeContext";
+```js
+import { useTheme } from "./context/ThemeContext";
 
-function Widget({
-  title,
-  value
-}) {
-
-  const { theme } =
-    useTheme();
+function Widget({ title, value }) {
+  const { theme } = useTheme();
 
   return (
     <div
       style={{
-        background:
-          theme.card,
+        background: theme.card,
 
-        color:
-          theme.text,
+        color: theme.text,
 
         padding: "20px",
 
-        borderRadius:
-          "10px",
+        borderRadius: "10px",
 
-        width: "250px"
+        width: "250px",
       }}
     >
-
       <h3>{title}</h3>
 
       <h1>{value}</h1>
-
     </div>
   );
 }
@@ -1091,65 +893,43 @@ function Widget({
 export default Widget;
 ```
 
-***
+---
 
 ## Dashboard
 
-```jsx
+```js
 import Widget from "./Widget";
 
 function Dashboard() {
-
   return (
     <div
       style={{
         display: "flex",
-        gap: "20px"
+        gap: "20px",
       }}
     >
+      <Widget title="Users" value="1250" />
 
-      <Widget
-        title="Users"
-        value="1250"
-      />
+      <Widget title="Revenue" value="$80K" />
 
-      <Widget
-        title="Revenue"
-        value="$80K"
-      />
-
-      <Widget
-        title="Orders"
-        value="564"
-      />
-
+      <Widget title="Orders" value="564" />
     </div>
   );
 }
 ```
 
-***
+---
 
 ## Theme Toggle
 
-```jsx
-import {
-  useTheme
-} from "./context/ThemeContext";
+```js
+import { useTheme } from "./context/ThemeContext";
 
 function Header() {
-
-  const {
-    mode,
-    toggleTheme
-  } = useTheme();
+  const { mode, toggleTheme } = useTheme();
 
   return (
-    <button
-      onClick={
-        toggleTheme
-      }
-    >
+    <button onClick={toggleTheme}>
       Current Theme:
       {mode}
     </button>
@@ -1157,27 +937,19 @@ function Header() {
 }
 ```
 
-***
+---
 
 # App Composition
 
-```jsx
-import {
-  ThemeProvider
-} from "./context/ThemeContext";
+```js
+import { ThemeProvider } from "./context/ThemeContext";
 
-import {
-  UserProvider
-} from "./context/UserContext";
+import { UserProvider } from "./context/UserContext";
 
 function App() {
-
   return (
-
     <ThemeProvider>
-
       <UserProvider>
-
         <Header />
 
         <UserForm />
@@ -1185,18 +957,15 @@ function App() {
         <UserList />
 
         <Dashboard />
-
       </UserProvider>
-
     </ThemeProvider>
-
   );
 }
 
 export default App;
 ```
 
-***
+---
 
 # Senior React Interview Explanation
 
@@ -1246,54 +1015,41 @@ This is the exact pattern commonly used in large React applications with dashboa
 
 Enhance the previous `UserForm`.
 
-```jsx
+```js
 import { useState } from "react";
 import { useUsers } from "./context/UserContext";
 
 const initialState = {
   name: "",
-  email: ""
+  email: "",
 };
 
 export default function UserForm() {
   const { addUser } = useUsers();
 
-  const [form, setForm] =
-    useState(initialState);
+  const [form, setForm] = useState(initialState);
 
-  const [errors, setErrors] =
-    useState({});
+  const [errors, setErrors] = useState({});
 
-  const [success, setSuccess] =
-    useState("");
+  const [success, setSuccess] = useState("");
 
   const validate = () => {
     const validationErrors = {};
 
     if (!form.name.trim()) {
-      validationErrors.name =
-        "Name is required";
+      validationErrors.name = "Name is required";
     }
 
-    if (
-      !/\S+@\S+\.\S+/.test(
-        form.email
-      )
-    ) {
-      validationErrors.email =
-        "Invalid email";
+    if (!/\S+@\S+\.\S+/.test(form.email)) {
+      validationErrors.email = "Invalid email";
     }
 
     setErrors(validationErrors);
 
-    return (
-      Object.keys(
-        validationErrors
-      ).length === 0
-    );
+    return Object.keys(validationErrors).length === 0;
   };
 
-  const handleSubmit = e => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
     if (!validate()) return;
@@ -1301,9 +1057,7 @@ export default function UserForm() {
     addUser(form);
 
     // Success Message
-    setSuccess(
-      `User ${form.name} created successfully`
-    );
+    setSuccess(`User ${form.name} created successfully`);
 
     // Reset Form
     setForm(initialState);
@@ -1326,55 +1080,42 @@ export default function UserForm() {
       <input
         value={form.name}
         placeholder="Name"
-        onChange={e =>
-          setForm(prev => ({
+        onChange={(e) =>
+          setForm((prev) => ({
             ...prev,
-            name: e.target.value
+            name: e.target.value,
           }))
         }
       />
 
-      {errors.name && (
-        <p style={{ color: "red" }}>
-          {errors.name}
-        </p>
-      )}
+      {errors.name && <p style={{ color: "red" }}>{errors.name}</p>}
 
       <input
         value={form.email}
         placeholder="Email"
-        onChange={e =>
-          setForm(prev => ({
+        onChange={(e) =>
+          setForm((prev) => ({
             ...prev,
-            email: e.target.value
+            email: e.target.value,
           }))
         }
       />
 
-      {errors.email && (
-        <p style={{ color: "red" }}>
-          {errors.email}
-        </p>
-      )}
+      {errors.email && <p style={{ color: "red" }}>{errors.email}</p>}
 
       {success && (
         <p
           style={{
-            color: "green"
+            color: "green",
           }}
         >
           {success}
         </p>
       )}
 
-      <button type="submit">
-        Save
-      </button>
+      <button type="submit">Save</button>
 
-      <button
-        type="button"
-        onClick={resetForm}
-      >
+      <button type="button" onClick={resetForm}>
         Reset
       </button>
     </form>
@@ -1382,7 +1123,7 @@ export default function UserForm() {
 }
 ```
 
-***
+---
 
 # 2. Sync Theme with System Preference
 
@@ -1396,87 +1137,49 @@ Light Mode
 from:
 
 ```javascript
-window.matchMedia()
+window.matchMedia();
 ```
 
-***
+---
 
 ## ThemeProvider
 
-```jsx
-import {
-  createContext,
-  useState,
-  useEffect,
-  useContext
-} from "react";
+```js
+import { createContext, useState, useEffect, useContext } from "react";
 
-const ThemeContext =
-  createContext();
+const ThemeContext = createContext();
 
-export function ThemeProvider({
-  children
-}) {
-
+export function ThemeProvider({ children }) {
   const getSystemTheme = () =>
-    window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches
+    window.matchMedia("(prefers-color-scheme: dark)").matches
       ? "dark"
       : "light";
 
-  const [theme,
-         setTheme] =
-    useState(
-      getSystemTheme()
-    );
+  const [theme, setTheme] = useState(getSystemTheme());
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
-    const mediaQuery =
-      window.matchMedia(
-        "(prefers-color-scheme: dark)"
-      );
+    const handleChange = (e) => {
+      setTheme(e.matches ? "dark" : "light");
+    };
 
-    const handleChange =
-      e => {
-
-        setTheme(
-          e.matches
-            ? "dark"
-            : "light"
-        );
-      };
-
-    mediaQuery.addEventListener(
-      "change",
-      handleChange
-    );
+    mediaQuery.addEventListener("change", handleChange);
 
     return () => {
-      mediaQuery.removeEventListener(
-        "change",
-        handleChange
-      );
+      mediaQuery.removeEventListener("change", handleChange);
     };
-
   }, []);
 
-  const toggleTheme =
-    () => {
-
-      setTheme(prev =>
-        prev === "light"
-          ? "dark"
-          : "light"
-      );
-    };
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
 
   return (
     <ThemeContext.Provider
       value={{
         theme,
-        toggleTheme
+        toggleTheme,
       }}
     >
       {children}
@@ -1484,48 +1187,34 @@ export function ThemeProvider({
   );
 }
 
-export const useTheme =
-  () =>
-    useContext(
-      ThemeContext
-    );
+export const useTheme = () => useContext(ThemeContext);
 ```
 
-***
+---
 
 ## Usage
 
-```jsx
+```js
 function Header() {
+  const { theme, toggleTheme } = useTheme();
 
-  const {
-    theme,
-    toggleTheme
-  } = useTheme();
-
-  return (
-    <button
-      onClick={toggleTheme}
-    >
-      Theme: {theme}
-    </button>
-  );
+  return <button onClick={toggleTheme}>Theme: {theme}</button>;
 }
 ```
 
-***
+---
 
 # 3. Add New Widget Types
 
 Instead of:
 
-```jsx
+```js
 <Widget />
 ```
 
 create a widget registry.
 
-***
+---
 
 ## Base Widget
 
@@ -1534,11 +1223,11 @@ const widgetPrototype = {
   width: 300,
   height: 200,
   refreshInterval: 30000,
-  showHeader: true
+  showHeader: true,
 };
 ```
 
-***
+---
 
 ## Revenue Widget
 
@@ -1550,11 +1239,11 @@ const revenueWidget = {
 
   title: "Revenue",
 
-  value: "$120K"
+  value: "$120K",
 };
 ```
 
-***
+---
 
 ## User Widget
 
@@ -1566,11 +1255,11 @@ const userWidget = {
 
   title: "Users",
 
-  value: "1250"
+  value: "1250",
 };
 ```
 
-***
+---
 
 ## Chart Widget
 
@@ -1582,48 +1271,25 @@ const chartWidget = {
 
   title: "Monthly Growth",
 
-  data: [
-    20,
-    40,
-    50,
-    75
-  ]
+  data: [20, 40, 50, 75],
 };
 ```
 
-***
+---
 
 # Widget Factory
 
-```jsx
-function WidgetRenderer({
-  widget
-}) {
-
-  switch (
-    widget.type
-  ) {
-
+```js
+function WidgetRenderer({ widget }) {
+  switch (widget.type) {
     case "revenue":
-      return (
-        <RevenueWidget
-          config={widget}
-        />
-      );
+      return <RevenueWidget config={widget} />;
 
     case "users":
-      return (
-        <UsersWidget
-          config={widget}
-        />
-      );
+      return <UsersWidget config={widget} />;
 
     case "chart":
-      return (
-        <ChartWidget
-          config={widget}
-        />
-      );
+      return <ChartWidget config={widget} />;
 
     default:
       return null;
@@ -1631,111 +1297,78 @@ function WidgetRenderer({
 }
 ```
 
-***
+---
 
 # Revenue Widget
 
-```jsx
-function RevenueWidget({
-  config
-}) {
-
+```js
+function RevenueWidget({ config }) {
   return (
     <div>
-      <h3>
-        {config.title}
-      </h3>
+      <h3>{config.title}</h3>
 
-      <h1>
-        {config.value}
-      </h1>
+      <h1>{config.value}</h1>
     </div>
   );
 }
 ```
 
-***
+---
 
 # User Widget
 
-```jsx
-function UsersWidget({
-  config
-}) {
-
+```js
+function UsersWidget({ config }) {
   return (
     <div>
-      <h3>
-        {config.title}
-      </h3>
+      <h3>{config.title}</h3>
 
-      <h1>
-        {config.value}
-      </h1>
+      <h1>{config.value}</h1>
     </div>
   );
 }
 ```
 
-***
+---
 
 # Chart Widget
 
-```jsx
-function ChartWidget({
-  config
-}) {
-
+```js
+function ChartWidget({ config }) {
   return (
     <div>
-      <h3>
-        {config.title}
-      </h3>
+      <h3>{config.title}</h3>
 
-      <pre>
-        {JSON.stringify(
-          config.data
-        )}
-      </pre>
+      <pre>{JSON.stringify(config.data)}</pre>
     </div>
   );
 }
 ```
 
-***
+---
 
 # Dashboard
 
-```jsx
-const widgets = [
-  revenueWidget,
-  userWidget,
-  chartWidget
-];
+```js
+const widgets = [revenueWidget, userWidget, chartWidget];
 
 function Dashboard() {
-
   return (
     <div
       style={{
         display: "flex",
-        gap: "20px"
+        gap: "20px",
       }}
     >
-      {widgets.map(
-        (widget, index) => (
-          <WidgetRenderer
-            key={index}
-            widget={widget}
-          />
-        )
-      )}
+      {widgets.map((widget, index) => (
+        <WidgetRenderer key={index} widget={widget} />
+      ))}
     </div>
   );
 }
 ```
 
-***
+---
 
 # Enterprise Extension Strategy
 
@@ -1763,7 +1396,7 @@ MapWidget
 
 No changes needed elsewhere.
 
-***
+---
 
 # Senior React Interview Answer
 

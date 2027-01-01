@@ -1,11 +1,15 @@
 # Output-Based: Does an Inline Render Prop Get Redefined Every Render, and Does That Matter?
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
   return (
     <DataFetcher url="/api">
-      {({ data }) => <p onClick={() => setCount(c => c + 1)}>{data}, {count}</p>}
+      {({ data }) => (
+        <p onClick={() => setCount((c) => c + 1)}>
+          {data}, {count}
+        </p>
+      )}
     </DataFetcher>
   );
 }

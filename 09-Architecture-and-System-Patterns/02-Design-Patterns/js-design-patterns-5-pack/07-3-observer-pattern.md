@@ -46,13 +46,11 @@ class Subject {
   }
 
   unsubscribe(observer) {
-    this.observers = this.observers.filter(
-      item => item !== observer
-    );
+    this.observers = this.observers.filter((item) => item !== observer);
   }
 
   notify(data) {
-    this.observers.forEach(observer => {
+    this.observers.forEach((observer) => {
       observer(data);
     });
   }
@@ -72,7 +70,7 @@ account.subscribe(updateDashboard);
 account.subscribe(sendNotification);
 
 account.notify({
-  balance: 50000
+  balance: 50000,
 });
 ```
 
@@ -111,7 +109,7 @@ export function subscribe(listener) {
 export function updateBalance(newBalance) {
   balance = newBalance;
 
-  listeners.forEach(listener => listener());
+  listeners.forEach((listener) => listener());
 }
 ```
 
@@ -120,16 +118,10 @@ React component:
 ```js
 import { useSyncExternalStore } from "react";
 
-import {
-  getBalance,
-  subscribe
-} from "./accountStore.js";
+import { getBalance, subscribe } from "./accountStore.js";
 
 function AccountBalance() {
-  const balance = useSyncExternalStore(
-    subscribe,
-    getBalance
-  );
+  const balance = useSyncExternalStore(subscribe, getBalance);
 
   return <h2>Balance: ₹{balance}</h2>;
 }
@@ -139,7 +131,7 @@ export default AccountBalance;
 
 Update balance:
 
-```jsx
+```js
 import { updateBalance } from "./accountStore.js";
 
 function DepositButton() {
@@ -147,11 +139,7 @@ function DepositButton() {
     updateBalance(15000);
   }
 
-  return (
-    <button onClick={handleDeposit}>
-      Update Balance
-    </button>
-  );
+  return <button onClick={handleDeposit}>Update Balance</button>;
 }
 
 export default DepositButton;
@@ -174,4 +162,3 @@ It helps React coordinate external-store updates with its rendering behavior.
 - Keep store snapshots consistent.
 
 **Senior-level interview point:** React's state subscription model, RxJS observables, DOM event listeners, and event emitters can all use observer-like ideas, but their exact APIs and semantics differ.
-

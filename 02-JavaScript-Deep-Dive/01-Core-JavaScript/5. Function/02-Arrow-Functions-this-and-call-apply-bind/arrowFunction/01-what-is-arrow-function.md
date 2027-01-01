@@ -232,7 +232,7 @@ Arrow functions:
 
 ### Event Handler
 
-```jsx
+```js
 function App() {
   const handleClick = () => {
     console.log("Button Clicked");
@@ -246,7 +246,7 @@ function App() {
 
 ### Array Mapping
 
-```jsx
+```js
 const users = ["Sudhir", "John", "Apoorva"];
 
 users.map((user) => console.log(user));
@@ -258,11 +258,11 @@ users.map((user) => console.log(user));
 
 | Feature            | Arrow Function | Normal Function |
 | ------------------ | -------------- | --------------- |
-| Short Syntax       | ✅              | ❌               |
-| Own `this`         | ❌              | ✅               |
-| Constructor        | ❌              | ✅               |
-| Arguments Object   | ❌              | ✅               |
-| Best for Callbacks | ✅              | ✅               |
+| Short Syntax       | ✅             | ❌              |
+| Own `this`         | ❌             | ✅              |
+| Constructor        | ❌             | ✅              |
+| Arguments Object   | ❌             | ✅              |
+| Best for Callbacks | ✅             | ✅              |
 
 ---
 
@@ -439,7 +439,7 @@ They inherit `this` from the surrounding scope.
 
 Before arrow functions:
 
-```jsx
+```js
 class App extends React.Component {
   constructor() {
     super();
@@ -461,7 +461,7 @@ class App extends React.Component {
 
 ## With Arrow Functions
 
-```jsx
+```js
 class App extends React.Component {
   handleClick = () => {
     console.log(this);
@@ -485,7 +485,7 @@ because arrow functions inherit the class instance's `this`.
 
 # Arrow Functions in React Functional Components
 
-```jsx
+```js
 function App() {
   const handleClick = () => {
     console.log("Button Clicked");
@@ -525,7 +525,7 @@ Output:
 
 ### React Rendering with `map()`
 
-```jsx
+```js
 const users = ["Sudhir", "John", "Apoorva"];
 
 function App() {
@@ -640,12 +640,12 @@ Benefits:
 
 | Feature                                      | Arrow Function | Normal Function |
 | -------------------------------------------- | -------------- | --------------- |
-| Short Syntax                                 | ✅              | ❌               |
-| Own `this`                                   | ❌              | ✅               |
-| Needs `bind(this)` in React Class Components | ❌              | ✅               |
-| Constructor (`new`)                          | ❌              | ✅               |
-| `arguments` object                           | ❌              | ✅               |
-| Great for map/filter/reduce                  | ✅              | ✅               |
+| Short Syntax                                 | ✅             | ❌              |
+| Own `this`                                   | ❌             | ✅              |
+| Needs `bind(this)` in React Class Components | ❌             | ✅              |
+| Constructor (`new`)                          | ❌             | ✅              |
+| `arguments` object                           | ❌             | ✅              |
+| Great for map/filter/reduce                  | ✅             | ✅              |
 
 ---
 
@@ -698,7 +698,7 @@ const multiply = (a, b) => a * b; // Automatically returns the result of a * b
 
 | Feature                | Traditional Functions (`function`)                    | Arrow Functions (`=>`)                                                           |
 | ---------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------- |
-| **`this` Binding**     | **Dynamic:** Defined by *how* the function is called. | **Lexical:** Inherits `this` from the enclosing outer scope.                     |
+| **`this` Binding**     | **Dynamic:** Defined by _how_ the function is called. | **Lexical:** Inherits `this` from the enclosing outer scope.                     |
 | **Constructor**        | Can be called with `new` (`new Foo()`).               | **Cannot** be called with `new` (throws `TypeError`).                            |
 | **`arguments` Object** | Has its own built-in `arguments` object.              | Does **not** have its own `arguments` (use Rest parameters `(...args)` instead). |
 | **Prototype**          | Has a `.prototype` property.                          | Does **not** have a `.prototype` property.                                       |
@@ -748,7 +748,7 @@ Arrow functions are heavily used in React for concise inline event handlers, arr
 
 ### Scenario A: Inline Event Handlers
 
-```tsx
+```js
 export function DeleteButton({
   id,
   onDelete,
@@ -763,7 +763,7 @@ export function DeleteButton({
 
 ### Scenario B: Array Mapping in JSX
 
-```tsx
+```js
 export function UserList({ users }: { users: { id: number; name: string }[] }) {
   return (
     <ul>
@@ -805,7 +805,7 @@ Here is an in-depth breakdown of the semantic differences and deliberate design 
 
 ## 1. No Own `this` Binding (Lexical Scoping)
 
-In traditional JavaScript functions, the `this` keyword is **dynamically bound** based on *how* the function is called (the caller context).
+In traditional JavaScript functions, the `this` keyword is **dynamically bound** based on _how_ the function is called (the caller context).
 
 Arrow functions do **not** define their own `this` context. Instead, they capture the `this` value of the **enclosing lexical execution context** at the time they are created.
 
@@ -952,7 +952,7 @@ const invalidFn = () => {
 | **Generator (`yield`)** | Supported (`function*`)      | **SyntaxError**                       |
 | **Method Syntax**       | Standard for objects/classes | Avoid for object methods              |
 
-*********************************
+---
 
 # **What Is an Arrow Function in JavaScript?**
 
@@ -1268,7 +1268,7 @@ The arrow function inherits `this` from `start()`. Since `start()` is invoked as
 
 ### **A. Functional component event handlers**
 
-```jsx
+```js
 function App() {
   const handleClick = () => {
     console.log("Button clicked");
@@ -1282,13 +1282,9 @@ Arrow functions provide concise syntax for event handlers.
 
 ### **B. Passing parameters to event handlers**
 
-```jsx
+```js
 function DeleteButton({ id, onDelete }) {
-  return (
-    <button onClick={() => onDelete(id)}>
-      Delete
-    </button>
-  );
+  return <button onClick={() => onDelete(id)}>Delete</button>;
 }
 ```
 
@@ -1323,9 +1319,7 @@ The arrow function provides the callback for `map()`. React uses the stable `key
 ```javascript
 const users = ["Sudhir", "John", "Sam"];
 
-const result = users.filter((user) =>
-  user.startsWith("S")
-);
+const result = users.filter((user) => user.startsWith("S"));
 
 console.log(result);
 ```
@@ -1333,22 +1327,15 @@ console.log(result);
 Output:
 
 ```javascript
-["Sudhir", "Sam"]
+["Sudhir", "Sam"];
 ```
 
 ### **E. Calculating totals using **`reduce()`
 
 ```javascript
-const cart = [
-  { price: 100 },
-  { price: 200 },
-  { price: 300 },
-];
+const cart = [{ price: 100 }, { price: 200 }, { price: 300 }];
 
-const total = cart.reduce(
-  (sum, item) => sum + item.price,
-  0
-);
+const total = cart.reduce((sum, item) => sum + item.price, 0);
 
 console.log(total);
 ```
@@ -1365,7 +1352,7 @@ Before class-field arrow functions, developers commonly used `bind(this)`.
 
 ### **Traditional method with binding**
 
-```jsx
+```js
 class App extends React.Component {
   constructor(props) {
     super(props);
@@ -1378,29 +1365,21 @@ class App extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Click
-      </button>
-    );
+    return <button onClick={this.handleClick}>Click</button>;
   }
 }
 ```
 
 ### **Class-field arrow function**
 
-```jsx
+```js
 class App extends React.Component {
   handleClick = () => {
     console.log(this);
   };
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Click
-      </button>
-    );
+    return <button onClick={this.handleClick}>Click</button>;
   }
 }
 ```

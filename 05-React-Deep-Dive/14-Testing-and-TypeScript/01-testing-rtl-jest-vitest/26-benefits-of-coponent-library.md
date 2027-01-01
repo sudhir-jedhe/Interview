@@ -184,12 +184,12 @@ import { Button, ThemeProvider, createTheme } from "@mui/material";
 const theme = createTheme({
   palette: {
     primary: {
-      main: "#2563eb"
-    }
+      main: "#2563eb",
+    },
   },
   shape: {
-    borderRadius: 8
-  }
+    borderRadius: 8,
+  },
 });
 
 function AppButton() {
@@ -248,9 +248,7 @@ Potentially problematic import:
 ```javascript
 import * as MUI from "@mui/material";
 
-const App = () => (
-  <MUI.Button>Submit</MUI.Button>
-);
+const App = () => <MUI.Button>Submit</MUI.Button>;
 ```
 
 Prefer direct imports:
@@ -325,7 +323,7 @@ src/
 
 Create a standardized button:
 
-```jsx
+```js
 import Button from "@mui/material/Button";
 
 const AppButton = ({
@@ -333,7 +331,7 @@ const AppButton = ({
   variant = "contained",
   color = "primary",
   onClick,
-  disabled = false
+  disabled = false,
 }) => {
   return (
     <Button
@@ -352,12 +350,10 @@ export default AppButton;
 
 Both teams consume the same component:
 
-```jsx
+```js
 import { AppButton } from "@company/ui";
 
-<AppButton onClick={handleSubmit}>
-  Submit
-</AppButton>
+<AppButton onClick={handleSubmit}>Submit</AppButton>;
 ```
 
 I would additionally introduce:
@@ -390,11 +386,7 @@ For a modal dialog, I would verify:
 **Step 1: Inspect accessibility attributes**
 
 ```html
-<div
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="dialog-title"
->
+<div role="dialog" aria-modal="true" aria-labelledby="dialog-title">
   <h2 id="dialog-title">Confirm Payment</h2>
 </div>
 ```
@@ -433,9 +425,11 @@ test("modal supports keyboard navigation", async () => {
 
   await user.tab();
 
-  expect(screen.getByRole("button", {
-    name: /confirm/i
-  })).toHaveFocus();
+  expect(
+    screen.getByRole("button", {
+      name: /confirm/i,
+    }),
+  ).toHaveFocus();
 });
 ```
 
@@ -493,17 +487,10 @@ src/
 
 For example:
 
-```jsx
-function AppButton({
-  children,
-  variant = "primary",
-  onClick
-}) {
+```js
+function AppButton({ children, variant = "primary", onClick }) {
   return (
-    <button
-      className={`app-button app-button-${variant}`}
-      onClick={onClick}
-    >
+    <button className={`app-button app-button-${variant}`} onClick={onClick}>
       {children}
     </button>
   );
@@ -530,15 +517,19 @@ Example migration:
 1. **Existing application**
 
    50 screens currently using MUI.
+
 2. **Shared UI abstraction**
 
    Introduce common application components.
+
 3. **Pilot migration**
 
    Migrate 2–3 lower-risk screens and validate.
+
 4. **Incremental rollout**
 
    Migrate feature by feature with regression testing.
+
 5. **Final cleanup**
 
    Remove unused MUI dependencies and old overrides.

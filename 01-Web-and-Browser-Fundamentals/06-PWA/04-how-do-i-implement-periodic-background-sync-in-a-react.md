@@ -4,10 +4,10 @@ The **Periodic Background Sync API** enables Progressive Web Apps (PWAs) to peri
 
 ### Prerequisites & Browser Constraints
 
-* **Installed PWA Only:** The web app must be installed as a PWA (added to home screen/desktop).
-* **Site Engagement Score:** The browser uses your site engagement score to determine how frequently it wakes up the Service Worker (usually once a day or every few hours).
-* **Permission Model:** Requires checking the `'periodic-background-sync'` permission via the Permissions API.
-* **Chromium Support:** Supported on Chromium browsers (Chrome, Edge, Samsung Internet, Opera).
+- **Installed PWA Only:** The web app must be installed as a PWA (added to home screen/desktop).
+- **Site Engagement Score:** The browser uses your site engagement score to determine how frequently it wakes up the Service Worker (usually once a day or every few hours).
+- **Permission Model:** Requires checking the `'periodic-background-sync'` permission via the Permissions API.
+- **Chromium Support:** Supported on Chromium browsers (Chrome, Edge, Samsung Internet, Opera).
 
 ---
 
@@ -17,19 +17,19 @@ Listen for the `periodicsync` event inside the Service Worker and update the cac
 
 ```javascript
 // public/sw.js
-const PERIODIC_SYNC_TAG = 'update-daily-content';
-const CACHE_NAME = 'daily-content-v1';
+const PERIODIC_SYNC_TAG = "update-daily-content";
+const CACHE_NAME = "daily-content-v1";
 
-self.addEventListener('install', (event) => {
+self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener("activate", (event) => {
   event.waitUntil(self.clients.claim());
 });
 
 // Handle the periodic background event
-self.addEventListener('periodicsync', (event) => {
+self.addEventListener("periodicsync", (event) => {
   if (event.tag === PERIODIC_SYNC_TAG) {
     event.waitUntil(fetchAndCacheLatestData());
   }
@@ -37,22 +37,24 @@ self.addEventListener('periodicsync', (event) => {
 
 async function fetchAndCacheLatestData() {
   try {
-    const response = await fetch('/api/daily-feed');
+    const response = await fetch("/api/daily-feed");
     if (response.ok) {
       const cache = await caches.open(CACHE_NAME);
-      await cache.put('/api/daily-feed', response);
-      
+      await cache.put("/api/daily-feed", response);
+
       // Optionally notify active windows
       const clients = await self.clients.matchAll();
       clients.forEach((client) => {
-        client.postMessage({ type: 'PERIODIC_SYNC_SUCCESS', tag: PERIODIC_SYNC_TAG });
+        client.postMessage({
+          type: "PERIODIC_SYNC_SUCCESS",
+          tag: PERIODIC_SYNC_TAG,
+        });
       });
     }
   } catch (error) {
-    console.error('Periodic background sync failed to fetch data:', error);
+    console.error("Periodic background sync failed to fetch data:", error);
   }
 }
-
 ```
 
 ---
@@ -62,21 +64,24 @@ async function fetchAndCacheLatestData() {
 This hook verifies browser support, checks site permissions, and registers the periodic sync interval.
 
 ```typescript
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 
 interface PeriodicSyncOptions {
   tag: string;
   minIntervalMs?: number; // Browser default target interval (e.g., 24 hours: 24 * 60 * 60 * 1000)
 }
 
-export function usePeriodicSync({ tag, minIntervalMs = 24 * 60 * 60 * 1000 }: PeriodicSyncOptions) {
+export function usePeriodicSync({
+  tag,
+  minIntervalMs = 24 * 60 * 60 * 1000,
+}: PeriodicSyncOptions) {
   const [isSupported, setIsSupported] = useState(false);
   const [isRegistered, setIsRegistered] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<string>('');
+  const [statusMessage, setStatusMessage] = useState<string>("");
 
   // Check if Periodic Sync is available in the current browser
   const checkStatus = useCallback(async () => {
-    if (!('serviceWorker' in navigator)) {
+    if (!("serviceWorker" in navigator)) {
       setIsSupported(false);
       return;
     }
@@ -84,7 +89,7 @@ export function usePeriodicSync({ tag, minIntervalMs = 24 * 60 * 60 * 1000 }: Pe
     const registration = await navigator.serviceWorker.ready;
 
     // Check if PeriodicSyncManager exists on the SW registration
-    if ('periodicSync' in registration) {
+    if ("periodicSync" in registration) {
       setIsSupported(true);
       // @ts-expect-error periodicSync is not part of standard TS lib.dom.d.ts
       const tags: string[] = await registration.periodicSync.getTags();
@@ -101,17 +106,23 @@ export function usePeriodicSync({ tag, minIntervalMs = 24 * 60 * 60 * 1000 }: Pe
   // Register periodic sync
   const registerSync = useCallback(async () => {
     if (!isSupported) {
-      setStatusMessage('Periodic Background Sync is not supported or the app is not installed.');
+      setStatusMessage(
+        "Periodic Background Sync is not supported or the app is not installed.",
+      );
       return false;
     }
 
     try {
       // 1. Check permissions
       // @ts-expect-error PermissionDescriptor for periodic-background-sync
-      const status = await navigator.permissions.query({ name: 'periodic-background-sync' });
+      const status = await navigator.permissions.query({
+        name: "periodic-background-sync",
+      });
 
-      if (status.state !== 'granted') {
-        setStatusMessage('Permission not granted. Ensure PWA is installed and site engagement is active.');
+      if (status.state !== "granted") {
+        setStatusMessage(
+          "Permission not granted. Ensure PWA is installed and site engagement is active.",
+        );
         return false;
       }
 
@@ -123,7 +134,9 @@ export function usePeriodicSync({ tag, minIntervalMs = 24 * 60 * 60 * 1000 }: Pe
       });
 
       setIsRegistered(true);
-      setStatusMessage(`Periodic sync registered (Interval: ~${minIntervalMs / 3600000}h)`);
+      setStatusMessage(
+        `Periodic sync registered (Interval: ~${minIntervalMs / 3600000}h)`,
+      );
       return true;
     } catch (err: unknown) {
       const error = err instanceof Error ? err.message : String(err);
@@ -136,11 +149,11 @@ export function usePeriodicSync({ tag, minIntervalMs = 24 * 60 * 60 * 1000 }: Pe
   const unregisterSync = useCallback(async () => {
     try {
       const registration = await navigator.serviceWorker.ready;
-      if ('periodicSync' in registration) {
+      if ("periodicSync" in registration) {
         // @ts-expect-error periodicSync API
         await registration.periodicSync.unregister(tag);
         setIsRegistered(false);
-        setStatusMessage('Periodic sync unregistered.');
+        setStatusMessage("Periodic sync unregistered.");
       }
     } catch (err: unknown) {
       const error = err instanceof Error ? err.message : String(err);
@@ -156,14 +169,13 @@ export function usePeriodicSync({ tag, minIntervalMs = 24 * 60 * 60 * 1000 }: Pe
     unregisterSync,
   };
 }
-
 ```
 
 ---
 
 ### 3. PWA Component Integration (`FeedManager.tsx`)
 
-```tsx
+```js
 import React, { useEffect } from 'react';
 import { usePeriodicSync } from './hooks/usePeriodicSync';
 
@@ -239,6 +251,6 @@ Because the browser controls when to trigger periodic syncs in production, you c
 
 1. Open **Chrome DevTools** (`F12`).
 2. Go to the **Application** panel.
-3. Select **Periodic Background Sync** in the left sidebar (under *Background Services*).
+3. Select **Periodic Background Sync** in the left sidebar (under _Background Services_).
 4. Enter the tag name (`update-daily-content`) into the input field and click **Periodic Sync**.
 5. Check the **Console** and the **Cache Storage** section to see your updated data.

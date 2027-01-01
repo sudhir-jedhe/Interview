@@ -1,6 +1,6 @@
 # Lightbox Component
 
-```jsx
+```js
 function Lightbox({ image, onClose }) {
   if (!image) {
     return null;
@@ -22,9 +22,8 @@ function Lightbox({ image, onClose }) {
 
 # Add To App
 
-```jsx
+```js
 <Lightbox image={selectedImage} onClose={() => setSelectedImage(null)} />
 ```
 
 ---
-

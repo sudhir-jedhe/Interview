@@ -2,36 +2,36 @@ I will now generate the Reddit-style threaded comments section application as a 
 
 Here is what is included:
 
-* **Recursive Multi-Level Nesting:** Unlimited depth nesting with interactive left guideline thread bars that highlight on hover and collapse/expand entire child subtrees on click.
-* **Vote Engine:** Functional upvote and downvote system with classic Reddit score calculations, optimistic updates, and authentic styling (Reddit Orange `#FF4500` for upvotes, Reddit Periwinkle `#7193FF` for downvotes).
-* **Sorting Modes:** Instant sorting across Top (highest score), Newest (timestamp), Oldest, and Most Controversial (high volume with balanced up/down ratios).
-* **Inline Editing & Replies:** Contextual reply form at any depth level, inline comment editor with auto-focus, and comment deletion (showing `[deleted]` preserving thread continuity if replies exist).
-* **Author Badges & Flair:** Support for `OP` (Original Poster), `MOD` (Moderator), and custom flair badges.
-* **Theme & Extras:** Integrated Reddit Dark & Light themes, mock post header for context, keyboard shortcuts, markdown formatting helper preview, and rich interactions.
+- **Recursive Multi-Level Nesting:** Unlimited depth nesting with interactive left guideline thread bars that highlight on hover and collapse/expand entire child subtrees on click.
+- **Vote Engine:** Functional upvote and downvote system with classic Reddit score calculations, optimistic updates, and authentic styling (Reddit Orange `#FF4500` for upvotes, Reddit Periwinkle `#7193FF` for downvotes).
+- **Sorting Modes:** Instant sorting across Top (highest score), Newest (timestamp), Oldest, and Most Controversial (high volume with balanced up/down ratios).
+- **Inline Editing & Replies:** Contextual reply form at any depth level, inline comment editor with auto-focus, and comment deletion (showing `[deleted]` preserving thread continuity if replies exist).
+- **Author Badges & Flair:** Support for `OP` (Original Poster), `MOD` (Moderator), and custom flair badges.
+- **Theme & Extras:** Integrated Reddit Dark & Light themes, mock post header for context, keyboard shortcuts, markdown formatting helper preview, and rich interactions.
 
 ### Key Highlights of the Implementation
 
 1. **Interactive Collapsible Indentation Guidelines:**
 
-* Left-hand vertical lines indicate thread depth. Hovering highlights the current line in vibrant Reddit Orange (`#ff4500`).
-* Clicking either the avatar or the guideline cleanly collapses the comment and all its recursive sub-replies into an expandable summary pill indicating how many comments were minimized.
+- Left-hand vertical lines indicate thread depth. Hovering highlights the current line in vibrant Reddit Orange (`#ff4500`).
+- Clicking either the avatar or the guideline cleanly collapses the comment and all its recursive sub-replies into an expandable summary pill indicating how many comments were minimized.
 
 1. **Reddit Vote Engine:**
 
-* Score updates optimistically based on user state toggles (`up`, `down`, or neutral).
-* Authentic Reddit branding: **Orange-red** upvotes and **Periwinkle blue** downvotes.
+- Score updates optimistically based on user state toggles (`up`, `down`, or neutral).
+- Authentic Reddit branding: **Orange-red** upvotes and **Periwinkle blue** downvotes.
 
 1. **Flexible Sorting:**
 
-* **Top:** Highest net upvote score.
-* **Newest:** Sorted chronologically.
-* **Controversial:** Computes a controversy balance ratio based on dense vote activity with balanced up/down distributions.
+- **Top:** Highest net upvote score.
+- **Newest:** Sorted chronologically.
+- **Controversial:** Computes a controversy balance ratio based on dense vote activity with balanced up/down distributions.
 
 1. **Author Badges & Formatting:**
 
-* Dynamic badges for **OP** (Original Poster), **MOD** (Moderator), and current logged-in user (`you`).
-* Relative timestamps with formatting (`2h ago`, `just now`, etc.).
-* Support for soft deletes: deleting a comment with replies converts it into `[comment deleted by user]` to keep the child discussion thread intact.
+- Dynamic badges for **OP** (Original Poster), **MOD** (Moderator), and current logged-in user (`you`).
+- Relative timestamps with formatting (`2h ago`, `just now`, etc.).
+- Support for soft deletes: deleting a comment with replies converts it into `[comment deleted by user]` to keep the child discussion thread intact.
 
 This is a good senior-level React machine-coding project. It tests much more than recursive rendering: state management, tree traversal, optimistic updates, sorting, accessibility, and component architecture.
 
@@ -125,10 +125,10 @@ const rootCommentIds = ["c1"];
 
 Why normalize?
 
-* Updating one comment doesn't require rebuilding the entire nested tree manually.
-* Finding a comment by ID is O(1) average lookup with an object or Map.
-* Deletion and editing are easier to implement.
-* Recursive rendering remains straightforward.
+- Updating one comment doesn't require rebuilding the entire nested tree manually.
+- Finding a comment by ID is O(1) average lookup with an object or Map.
+- Deletion and editing are easier to implement.
+- Recursive rendering remains straightforward.
 
 ## **3. Important implementation decisions**
 
@@ -149,9 +149,9 @@ Why normalize?
 
 Represent votes as:
 
-* `1` = upvote
-* `-1` = downvote
-* `0` = no vote
+- `1` = upvote
+- `-1` = downvote
+- `0` = no vote
 
 ```javascript
 function calculateVote(score, currentVote, nextVote) {
@@ -208,10 +208,10 @@ Let's work through the **8 senior-level edge cases** as interview questions with
 
 > **Solution:**
 
-* Assign a monotonically increasing request version to each comment.
-* Update the UI optimistically.
-* Ignore responses belonging to older versions.
-* Prefer server-side versioning or serialized writes for authoritative consistency.
+- Assign a monotonically increasing request version to each comment.
+- Update the UI optimistically.
+- Ignore responses belonging to older versions.
+- Prefer server-side versioning or serialized writes for authoritative consistency.
 
 ```javascript
 const voteVersions = new Map();
@@ -275,19 +275,17 @@ The parent is deleted while another user submits Reply C.
 Render:
 
 ```javascript
-{comment.isDeleted ? (
-  <p>[comment deleted by user]</p>
-) : (
-  <p>{comment.text}</p>
-)}
+{
+  comment.isDeleted ? <p>[comment deleted by user]</p> : <p>{comment.text}</p>;
+}
 ```
 
 Backend responsibilities:
 
-* Preserve the parent ID for existing replies.
-* Define whether new replies to deleted comments are allowed.
-* Validate the parent still exists.
-* Handle concurrent deletion and reply creation transactionally.
+- Preserve the parent ID for existing replies.
+- Define whether new replies to deleted comments are allowed.
+- Validate the parent still exists.
+- Handle concurrent deletion and reply creation transactionally.
 
 **Interview answer:** I would preserve the comment's structural record and soft-delete its content when replies exist, so the conversation hierarchy remains intact.
 
@@ -305,7 +303,7 @@ Backend responsibilities:
 
 Example:
 
-```jsx
+```js
 function CommentReplies({ commentId, children }) {
   const [visibleCount, setVisibleCount] = useState(20);
 
@@ -353,9 +351,9 @@ There are two approaches:
 Example of conditional rendering:
 
 ```javascript
-{!isCollapsed && (
-  <CommentReplies comments={comment.children} />
-)}
+{
+  !isCollapsed && <CommentReplies comments={comment.children} />;
+}
 ```
 
 If preserving state is important, store editing state higher in the component tree or in a shared reducer.
@@ -392,7 +390,7 @@ async function handleReplySubmit(text) {
 Disable the button:
 
 ```html
-<button disabled={isSubmitting}>
+<button disabled="{isSubmitting}">
   {isSubmitting ? "Submitting..." : "Reply"}
 </button>
 ```
@@ -443,10 +441,10 @@ Backend returns original result
 
 The frontend should:
 
-* Keep the same idempotency key when retrying the same logical operation.
-* Mark the optimistic comment as pending or uncertain.
-* Retry safely.
-* Reconcile using the authoritative server response.
+- Keep the same idempotency key when retrying the same logical operation.
+- Mark the optimistic comment as pending or uncertain.
+- Retry safely.
+- Reconcile using the authoritative server response.
 
 For more complex applications, provide a way to query operation status.
 
@@ -473,9 +471,9 @@ A simple illustrative score:
 
 Where:
 
-* \\(U\\) = upvotes
-* \\(D\\) = downvotes
-* \\(C\\) = controversy score
+- \\(U\\) = upvotes
+- \\(D\\) = downvotes
+- \\(C\\) = controversy score
 
 ```javascript
 function getControversyScore(upvotes, downvotes) {
@@ -503,12 +501,12 @@ Hiding the delete button in React is not security.
 
 **Frontend:**
 
-```jsx
-{currentUser.role === "MOD" && (
-  <button onClick={handleDelete}>
-    Delete comment
-  </button>
-)}
+```js
+{
+  currentUser.role === "MOD" && (
+    <button onClick={handleDelete}>Delete comment</button>
+  );
+}
 ```
 
 **Backend:**
@@ -527,7 +525,7 @@ async function deleteComment(req, res) {
   const isOwner = comment.authorId.equals(user.id);
   const isModerator = await permissionService.canModerate(
     user.id,
-    comment.postId
+    comment.postId,
   );
 
   if (!isOwner && !isModerator) {
@@ -538,7 +536,7 @@ async function deleteComment(req, res) {
 
   await Comment.updateOne(
     { _id: comment.id },
-    { $set: { isDeleted: true, text: null } }
+    { $set: { isDeleted: true, text: null } },
   );
 
   return res.json({ success: true });
@@ -547,12 +545,12 @@ async function deleteComment(req, res) {
 
 **Production considerations:**
 
-* Authenticate every protected request.
-* Check permissions on the server.
-* Scope moderator permissions to the relevant community or post.
-* Use database transactions where concurrent operations matter.
-* Record moderation actions in an audit log.
-* Never trust roles or permissions supplied by the browser.
+- Authenticate every protected request.
+- Check permissions on the server.
+- Scope moderator permissions to the relevant community or post.
+- Use database transactions where concurrent operations matter.
+- Record moderation actions in an audit log.
+- Never trust roles or permissions supplied by the browser.
 
 # **9. Senior interview summary**
 
@@ -645,7 +643,7 @@ function useInfiniteComments(postId) {
 
     try {
       const response = await fetch(
-        `/api/posts/${postId}/comments?limit=20&cursor=${nextCursor ?? ""}`
+        `/api/posts/${postId}/comments?limit=20&cursor=${nextCursor ?? ""}`,
       );
 
       if (!response.ok) throw new Error("Failed to load comments");
@@ -694,13 +692,13 @@ useEffect(() => {
 
 ### **Important senior-level considerations**
 
-* Use stable comment IDs, not array indexes.
-* Deduplicate comments by ID.
-* Prevent concurrent pagination requests.
-* Reset cursor and deduplication state when `postId` changes.
-* Use cursor pagination with deterministic ordering, such as `(createdAt, id)`.
-* Handle failed requests so users can retry.
-* Consider virtualization for thousands of loaded comments.
+- Use stable comment IDs, not array indexes.
+- Deduplicate comments by ID.
+- Prevent concurrent pagination requests.
+- Reset cursor and deduplication state when `postId` changes.
+- Use cursor pagination with deterministic ordering, such as `(createdAt, id)`.
+- Handle failed requests so users can retry.
+- Consider virtualization for thousands of loaded comments.
 
 **Interview answer:** I prefer cursor-based pagination with a stable ordering key, an in-flight request guard, and ID-based deduplication. This prevents duplicate comments when pages overlap or multiple scroll events occur.
 
@@ -710,8 +708,8 @@ useEffect(() => {
 
 A user opens the same Reddit post in two tabs.
 
-* Tab A upvotes a comment.
-* Tab B should reflect the updated vote without requiring a refresh.
+- Tab A upvotes a comment.
+- Tab B should reflect the updated vote without requiring a refresh.
 
 ### **Solution: BroadcastChannel API**
 
@@ -878,10 +876,10 @@ They may miss comments.
 
 Solution:
 
-* Maintain event IDs or sequence numbers.
-* On reconnection, request missed events.
-* Fetch a fresh snapshot if the event history is unavailable.
-* Deduplicate events already received.
+- Maintain event IDs or sequence numbers.
+- On reconnection, request missed events.
+- Fetch a fresh snapshot if the event history is unavailable.
+- Deduplicate events already received.
 
 WebSockets provide transport, not guaranteed durable message delivery.
 
@@ -944,12 +942,12 @@ This is illustrative: production cursor filtering must use the cursor's ordering
 
 **Senior-level considerations:**
 
-* Cache only appropriate data.
-* Avoid caching personalized vote state as if it were shared public data.
-* Use cache invalidation or short TTLs.
-* Protect against cache stampedes.
-* Monitor p95/p99 latency, database connections, cache hit ratio, and error rate.
-* Apply backpressure when the system is overloaded.
+- Cache only appropriate data.
+- Avoid caching personalized vote state as if it were shared public data.
+- Use cache invalidation or short TTLs.
+- Protect against cache stampedes.
+- Monitor p95/p99 latency, database connections, cache hit ratio, and error rate.
+- Apply backpressure when the system is overloaded.
 
 **Interview answer:** I would combine cursor pagination, caching, rate limiting, request deduplication, database indexing, and controlled real-time delivery.
 
@@ -986,9 +984,7 @@ Send API request
 
 ```javascript
 async function editComment(commentId, newText) {
-  const originalComment = comments.find(
-    (comment) => comment.id === commentId
-  );
+  const originalComment = comments.find((comment) => comment.id === commentId);
 
   if (!originalComment) return;
 
@@ -1020,9 +1016,9 @@ async function editComment(commentId, newText) {
 
 Suppose:
 
-* Tab A edits comment to "Hello".
-* Tab B edits the same comment to "Hi".
-* Tab A's response arrives after Tab B's.
+- Tab A edits comment to "Hello".
+- Tab B edits the same comment to "Hi".
+- Tab A's response arrives after Tab B's.
 
 Blind rollback can overwrite newer data.
 
@@ -1073,9 +1069,9 @@ That can be disruptive.
 
 Maintain:
 
-* Current comment data.
-* Displayed ordering.
-* Pending reorder indicator.
+- Current comment data.
+- Displayed ordering.
+- Pending reorder indicator.
 
 ```javascript
 const [sortMode, setSortMode] = useState("top");
@@ -1100,9 +1096,7 @@ When the user chooses to refresh ordering:
 
 ```javascript
 function refreshRanking() {
-  const sorted = [...comments].sort(
-    (a, b) => b.score - a.score
-  );
+  const sorted = [...comments].sort((a, b) => b.score - a.score);
 
   setDisplayedIds(sorted.map((comment) => comment.id));
   setHasNewRanking(false);
@@ -1111,12 +1105,12 @@ function refreshRanking() {
 
 Show a notification:
 
-```jsx
-{hasNewRanking && (
-  <button onClick={refreshRanking}>
-    New comment rankings available
-  </button>
-)}
+```js
+{
+  hasNewRanking && (
+    <button onClick={refreshRanking}>New comment rankings available</button>
+  );
+}
 ```
 
 ### **Important sorting details**
@@ -1126,9 +1120,7 @@ Use deterministic tie-breakers:
 ```javascript
 function compareTop(a, b) {
   return (
-    b.score - a.score ||
-    b.createdAt - a.createdAt ||
-    a.id.localeCompare(b.id)
+    b.score - a.score || b.createdAt - a.createdAt || a.id.localeCompare(b.id)
   );
 }
 ```
@@ -1203,7 +1195,7 @@ Here, `openDraftDatabase()` represents an IndexedDB wrapper, for example using t
 
 ### **React integration**
 
-```jsx
+```js
 function ReplyEditor({ postId, parentId }) {
   const [text, setText] = useState("");
 
@@ -1232,14 +1224,14 @@ function ReplyEditor({ postId, parentId }) {
 
 ### **Senior-level considerations**
 
-* Debounce draft persistence.
-* Handle IndexedDB errors and storage limitations.
-* Support multiple drafts.
-* Associate drafts with the correct account.
-* Clear drafts after successful submission.
-* Handle logout and account switching.
-* Don't automatically publish drafts when the user reconnects.
-* Consider encryption and data sensitivity on shared devices.
+- Debounce draft persistence.
+- Handle IndexedDB errors and storage limitations.
+- Support multiple drafts.
+- Associate drafts with the correct account.
+- Clear drafts after successful submission.
+- Handle logout and account switching.
+- Don't automatically publish drafts when the user reconnects.
+- Consider encryption and data sensitivity on shared devices.
 
 **Important:** Offline draft storage and automatic offline submission are different features. Start with preserving drafts; add an outbox and retry policy only if the product explicitly requires it.
 
@@ -1256,4 +1248,3 @@ Comment 1
 ```
 
 Deep indentation can make the interface difficult to navigate, particularly for keyboard and screen-reader users.
-

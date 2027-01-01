@@ -1,7 +1,7 @@
 In Tailwind CSS v4, custom variant behaviors are handled via two dedicated CSS directives:
 
-* **`@custom-variant`**: Defines a new variant modifier prefix (e.g., `pointer-fine:`, `theme-cyber:`, `active-tab:`).
-* **`@variant`**: Applies an existing variant to standard CSS selectors inside your stylesheet (especially useful for styling third-party widgets).
+- **`@custom-variant`**: Defines a new variant modifier prefix (e.g., `pointer-fine:`, `theme-cyber:`, `active-tab:`).
+- **`@variant`**: Applies an existing variant to standard CSS selectors inside your stylesheet (especially useful for styling third-party widgets).
 
 ---
 
@@ -19,7 +19,6 @@ Use `@custom-variant` to register a new modifier prefix that works directly in y
 
 /* Target devices in high-contrast mode */
 @custom-variant contrast-more (@media (prefers-contrast: more));
-
 ```
 
 #### Example B: Attribute, State, and Selector Variants
@@ -33,16 +32,14 @@ Use `@custom-variant` to register a new modifier prefix that works directly in y
 
 /* Target active tab buttons */
 @custom-variant active-tab (&[aria-selected="true"]);
-
 ```
 
 #### Usage in Markup
 
-```jsx
+```js
 <button className="bg-gray-200 text-gray-700 pointer-fine:hover:scale-105 active-tab:bg-blue-600 active-tab:text-white">
   Tab 1
 </button>
-
 ```
 
 ---
@@ -71,13 +68,12 @@ The `@variant` at-rule applies variant rules directly inside plain CSS classes o
     color: var(--color-slate-100);
   }
 }
-
 ```
 
 ---
 
 ### Key Capabilities
 
-* **Stackable:** Custom variants chain with all built-in modifiers (e.g., `dark:pointer-fine:hover:bg-blue-500`).
-* **Zero Plugin Boilerplate:** Replaces the legacy `addVariant()` plugin API from JavaScript with a single line of standard CSS.
-* **JIT-Compiled:** Variants are compiled on demand and only add bytes to your production build if actually invoked in your source markup.
+- **Stackable:** Custom variants chain with all built-in modifiers (e.g., `dark:pointer-fine:hover:bg-blue-500`).
+- **Zero Plugin Boilerplate:** Replaces the legacy `addVariant()` plugin API from JavaScript with a single line of standard CSS.
+- **JIT-Compiled:** Variants are compiled on demand and only add bytes to your production build if actually invoked in your source markup.

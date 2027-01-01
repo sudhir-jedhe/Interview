@@ -4,7 +4,7 @@
 
 **Approach:** This is a composition problem, not a props-shape problem. Instead of the modal knowing about every possible content type, let it accept `children`:
 
-```jsx
+```js
 function Modal({ isOpen, onClose, title, children }) {
   if (!isOpen) return null;
   return (

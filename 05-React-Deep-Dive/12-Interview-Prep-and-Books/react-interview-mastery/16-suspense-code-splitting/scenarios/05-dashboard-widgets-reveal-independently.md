@@ -4,7 +4,7 @@ Design wants dashboard widgets to load in gracefully rather than showing spinner
 
 **Approach:** Give each independently-loading widget its own nested Suspense boundary so fast widgets appear as soon as they're ready without waiting on slow ones, and use skeleton placeholders sized like the real content instead of centered spinners to reduce layout shift.
 
-```jsx
+```js
 const RevenueWidget = React.lazy(() => import("./widgets/Revenue"));
 const TrafficWidget = React.lazy(() => import("./widgets/Traffic"));
 const ChurnWidget = React.lazy(() => import("./widgets/Churn"));

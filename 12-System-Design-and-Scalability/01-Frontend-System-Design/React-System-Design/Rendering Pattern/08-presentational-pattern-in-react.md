@@ -147,7 +147,7 @@ UserProfile shows data
 
 ### Presentational Component
 
-```jsx
+```js
 export default function UserProfile({
   user,
   onLogout
@@ -194,7 +194,7 @@ Notice:
 
 ### Container Component
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 import UserProfile from "./UserProfile";
@@ -251,7 +251,7 @@ Presentational only renders.
 
 ### Presentational Component
 
-```jsx
+```js
 export default function ProductList({ products, onAddToCart }) {
   return (
     <div className="product-grid">
@@ -273,7 +273,7 @@ export default function ProductList({ products, onAddToCart }) {
 
 ### Container Component
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 import ProductList from "./ProductList";
@@ -311,7 +311,7 @@ However, the pattern still applies as an **architectural mindset**.
 
 ### Custom Hook Alternative
 
-```jsx
+```js
 function useUser() {
   const [user, setUser] = useState(null);
 
@@ -395,7 +395,7 @@ Modern approach → custom hooks + composition.
 
 Presentational component is a **pure function** of props:
 
-```jsx
+```js
 render(<UserProfile user={mockUser} onLogout={jest.fn()} />);
 ```
 
@@ -421,7 +421,7 @@ Presentational components can be shown in Storybook easily.
 
 Example:
 
-```jsx
+```js
 export default {
   title: "UserProfile",
   component: UserProfile,
@@ -442,7 +442,7 @@ Ideal for design systems.
 
 ## ❌ Data fetching in presentational component
 
-```jsx
+```js
 function ProductCard() {
   fetch("/api/products");
   return <div>...</div>;
@@ -451,7 +451,7 @@ function ProductCard() {
 
 ## ❌ Rendering in container
 
-```jsx
+```js
 function UserContainer() {
   return (
     <div>
@@ -469,7 +469,7 @@ Break separation.
 
 ## With Higher-Order Component
 
-```jsx
+```js
 const withUser = (Component) => {
   return function Wrapped(props) {
     const { user, loading } = useUser();
@@ -481,7 +481,7 @@ const withUser = (Component) => {
 
 Then:
 
-```jsx
+```js
 export default withUser(UserProfile);
 ```
 
@@ -489,7 +489,7 @@ export default withUser(UserProfile);
 
 ## With Render Props
 
-```jsx
+```js
 <UserProvider>
   {({ user, loading }) => <UserProfile user={user} />}
 </UserProvider>
@@ -501,7 +501,7 @@ export default withUser(UserProfile);
 
 The modern winner:
 
-```jsx
+```js
 const { user, loading } = useUser();
 ```
 
@@ -641,7 +641,7 @@ Show grid of products
 
 Only renders UI. Reusable.
 
-```jsx
+```js
 export default function ProductList({
   products,
   loading,
@@ -719,7 +719,7 @@ Perfect for design systems and Storybook.
 
 Handles all logic.
 
-```jsx
+```js
 import { useState, useEffect, useCallback } from "react";
 
 import ProductList from "./ProductList";
@@ -806,7 +806,7 @@ Presentational components can be reused with:
 
 Example:
 
-```jsx
+```js
 <ProductList
   products={
     trendingProducts
@@ -834,7 +834,7 @@ Same UI, different data.
 
 Presentational component becomes a pure function of props.
 
-```jsx
+```js
 render(
   <ProductList
     products={mock}
@@ -859,7 +859,7 @@ Container tests focus on:
 
 Presentational components can be shown with mock data instantly:
 
-```jsx
+```js
 export const Default = () => <ProductList products={mockData} />;
 ```
 
@@ -895,7 +895,7 @@ Clear separation.
 
 Presentational components can be memoized easily:
 
-```jsx
+```js
 const ProductList =
   React.memo(function ProductList({
     ...
@@ -928,7 +928,7 @@ Airbnb, Uber, LinkedIn use similar structure.
 
 Presentational components combine easily:
 
-```jsx
+```js
 <ProductList />
 <Pagination />
 <Filters />
@@ -945,7 +945,7 @@ Below is a **typical messy component** most developers write.
 
 ## ❌ Before Refactor — All logic in one file
 
-```jsx
+```js
 import {
   useState,
   useEffect
@@ -1066,7 +1066,7 @@ Problems:
 
 ## ✅ Step 1 — Extract UI Into Presentational
 
-```jsx
+```js
 // ProductList.jsx
 
 export default function ProductList({
@@ -1131,7 +1131,7 @@ Clean, pure, reusable.
 
 ## ✅ Step 2 — Move Logic Into Container
 
-```jsx
+```js
 // ProductPage.container.jsx
 
 import { useState, useEffect } from "react";
@@ -1184,7 +1184,7 @@ export default function ProductPageContainer() {
 
 ## ✅ Step 3 — Optional Modern Refactor: Custom Hook
 
-```jsx
+```js
 // hooks/useProducts.js
 
 import { useState, useEffect } from "react";
@@ -1224,7 +1224,7 @@ export function useProducts() {
 
 Then container becomes simpler:
 
-```jsx
+```js
 export default function ProductPageContainer() {
   const { products, loading, error } = useProducts();
 

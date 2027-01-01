@@ -53,7 +53,7 @@ Babel is configured through a `.babelrc` file or `babel.config.json`. Here’s a
 ```json
 {
   "presets": [
-    "@babel/preset-env",  // Transpiles ES6+ code to ES5
+    "@babel/preset-env", // Transpiles ES6+ code to ES5
     "@babel/preset-react" // Converts JSX to JavaScript
   ]
 }
@@ -91,9 +91,12 @@ Example of using `@babel/preset-env`:
 ```json
 {
   "presets": [
-    ["@babel/preset-env", {
-      "targets": "> 0.25%, not dead" // Browser compatibility criteria
-    }]
+    [
+      "@babel/preset-env",
+      {
+        "targets": "> 0.25%, not dead" // Browser compatibility criteria
+      }
+    ]
   ]
 }
 ```
@@ -137,10 +140,10 @@ npm install --save-dev webpack webpack-cli babel-loader @babel/core @babel/prese
 
 ```js
 module.exports = {
-  entry: './src/index.js',
+  entry: "./src/index.js",
   output: {
-    filename: 'bundle.js',
-    path: __dirname + '/dist',
+    filename: "bundle.js",
+    path: __dirname + "/dist",
   },
   module: {
     rules: [
@@ -148,9 +151,9 @@ module.exports = {
         test: /\.js$/,
         exclude: /node_modules/,
         use: {
-          loader: 'babel-loader',
+          loader: "babel-loader",
           options: {
-            presets: ['@babel/preset-env', '@babel/preset-react'],
+            presets: ["@babel/preset-env", "@babel/preset-react"],
           },
         },
       },
@@ -184,10 +187,13 @@ npm install --save core-js
 ```json
 {
   "presets": [
-    ["@babel/preset-env", {
-      "useBuiltIns": "entry", 
-      "corejs": 3
-    }]
+    [
+      "@babel/preset-env",
+      {
+        "useBuiltIns": "entry",
+        "corejs": 3
+      }
+    ]
   ]
 }
 ```
@@ -237,7 +243,7 @@ For example, let’s take the following ES6 code:
 
 ```javascript
 const greet = () => {
-  return 'Hello, world!';
+  return "Hello, world!";
 };
 ```
 
@@ -249,9 +255,7 @@ In the case of the above code, Babel will break it down into an AST that looks l
 ```json
 {
   "type": "ArrowFunctionExpression",
-  "params": [
-    { "type": "Identifier", "name": "greet" }
-  ],
+  "params": [{ "type": "Identifier", "name": "greet" }],
   "body": {
     "type": "BlockStatement",
     "body": [
@@ -275,7 +279,7 @@ For example, the ES6 **arrow function** in the code:
 
 ```javascript
 const greet = () => {
-  return 'Hello, world!';
+  return "Hello, world!";
 };
 ```
 
@@ -286,9 +290,7 @@ Babel's transformation for the arrow function would change the AST into somethin
 ```json
 {
   "type": "FunctionExpression",
-  "params": [
-    { "type": "Identifier", "name": "greet" }
-  ],
+  "params": [{ "type": "Identifier", "name": "greet" }],
   "body": {
     "type": "BlockStatement",
     "body": [
@@ -313,8 +315,8 @@ After transforming the AST, Babel generates the final **JavaScript code**. This 
 For the example code, the arrow function is converted to a regular function:
 
 ```javascript
-var greet = function() {
-  return 'Hello, world!';
+var greet = function () {
+  return "Hello, world!";
 };
 ```
 
@@ -326,14 +328,14 @@ Babel is also commonly used in **React** to transpile **JSX** (JavaScript XML) s
 
 For example, this JSX code:
 
-```jsx
+```js
 const element = <h1>Hello, world!</h1>;
 ```
 
 Would be transformed by Babel into the following JavaScript code:
 
 ```javascript
-const element = React.createElement('h1', null, 'Hello, world!');
+const element = React.createElement("h1", null, "Hello, world!");
 ```
 
 The `React.createElement` method is a function that React uses to create elements, which it can then render onto the page. Babel essentially translates JSX into these function calls because browsers do not understand JSX natively.
@@ -349,8 +351,8 @@ Here’s a typical **`.babelrc`** configuration for a React project:
 ```json
 {
   "presets": [
-    "@babel/preset-env",   // Transforms modern JavaScript to ES5
-    "@babel/preset-react"  // Transforms JSX into React.createElement calls
+    "@babel/preset-env", // Transforms modern JavaScript to ES5
+    "@babel/preset-react" // Transforms JSX into React.createElement calls
   ]
 }
 ```
@@ -371,9 +373,9 @@ In your `.babelrc` or `babel.config.json` file:
 {
   "presets": [
     [
-      "@babel/preset-env", 
+      "@babel/preset-env",
       {
-        "useBuiltIns": "entry", 
+        "useBuiltIns": "entry",
         "corejs": 3
       }
     ]
@@ -384,7 +386,7 @@ In your `.babelrc` or `babel.config.json` file:
 You also need to import the polyfills in your entry JavaScript file:
 
 ```javascript
-import 'core-js';
+import "core-js";
 ```
 
 ### **Babel and Webpack Integration**

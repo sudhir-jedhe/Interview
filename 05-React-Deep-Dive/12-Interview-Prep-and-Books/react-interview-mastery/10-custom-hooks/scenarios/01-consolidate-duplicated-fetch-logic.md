@@ -4,9 +4,13 @@ You're doing a code review and find five components each with their own copy-pas
 
 **Approach:** Extract a single `useFetch` custom hook that centralizes the correct, once-vetted logic (loading/error/data state, cancellation on unmount or URL change), and have every component delegate to it instead of reimplementing:
 
-```jsx
+```js
 function useFetch(url) {
-  const [state, setState] = useState({ data: null, loading: true, error: null });
+  const [state, setState] = useState({
+    data: null,
+    loading: true,
+    error: null,
+  });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -19,7 +23,7 @@ function useFetch(url) {
       })
       .then((data) => setState({ data, loading: false, error: null }))
       .catch((error) => {
-        if (error.name !== 'AbortError') {
+        if (error.name !== "AbortError") {
           setState({ data: null, loading: false, error });
         }
       });

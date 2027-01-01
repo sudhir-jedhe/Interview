@@ -115,7 +115,7 @@ src/
 
 # 4. FormProvider
 
-```jsx
+```js
 import { createContext, useContext, useState, useCallback } from "react";
 
 const FormContext = createContext();
@@ -209,7 +209,7 @@ export const compose =
 
 # 6. Base Form Field
 
-```jsx
+```js
 import { useForm } from "./FormProvider";
 
 export function FormField({ name, label, as: Component, validate, ...props }) {
@@ -265,7 +265,7 @@ export function FormField({ name, label, as: Component, validate, ...props }) {
 
 ## TextField.jsx
 
-```jsx
+```js
 import { FormField } from "../FormField";
 
 export default function TextField({ name, label, validate, ...props }) {
@@ -285,7 +285,7 @@ export default function TextField({ name, label, validate, ...props }) {
 
 ## SelectField.jsx
 
-```jsx
+```js
 import { FormField } from "../FormField";
 
 export default function SelectField({ name, label, options, validate }) {
@@ -305,7 +305,7 @@ export default function SelectField({ name, label, options, validate }) {
 
 ## CheckboxField.jsx
 
-```jsx
+```js
 import { FormField } from "../FormField";
 
 export default function CheckboxField({ name, label }) {
@@ -317,7 +317,7 @@ export default function CheckboxField({ name, label }) {
 
 # 8. Submit Button
 
-```jsx
+```js
 export default function SubmitButton({ children }) {
   return <button type="submit">{children}</button>;
 }
@@ -329,7 +329,7 @@ export default function SubmitButton({ children }) {
 
 ## App.jsx
 
-```jsx
+```js
 import { FormProvider } from "./form/FormProvider";
 
 import TextField from "./form/fields/TextField";
@@ -468,7 +468,7 @@ Add:
 
 Some libraries follow schema-driven approach:
 
-```jsx
+```js
 const schema = {
   firstName: {
     type: "text",
@@ -488,7 +488,7 @@ const schema = {
 
 Then:
 
-```jsx
+```js
 <GenericForm schema={schema} />
 ```
 
@@ -516,7 +516,7 @@ Per-field state slices
 
 ### 3. Async Validation
 
-```jsx
+```js
 await checkEmailExists(value);
 ```
 
@@ -536,7 +536,7 @@ Joi
 
 ### 5. Accessibility
 
-```jsx
+```js
 aria-invalid={
   Boolean(error)
 }
@@ -618,7 +618,7 @@ Update Error State
 
 ## Async Validator Example
 
-```jsx
+```js
 export async function checkEmailExists(value) {
   await new Promise((resolve) => setTimeout(resolve, 700));
 
@@ -634,7 +634,7 @@ export async function checkEmailExists(value) {
 
 Add async validators to state:
 
-```jsx
+```js
 const [validating, setValidating] = useState({});
 ```
 
@@ -642,7 +642,7 @@ const [validating, setValidating] = useState({});
 
 ## setFieldValueAsync
 
-```jsx
+```js
 async function setFieldValueAsync(name, value, asyncValidator) {
   setFieldValue(name, value);
 
@@ -668,7 +668,7 @@ async function setFieldValueAsync(name, value, asyncValidator) {
 
 ## Async Field Usage
 
-```jsx
+```js
 <TextField
   name="email"
   label="Email"
@@ -683,7 +683,7 @@ async function setFieldValueAsync(name, value, asyncValidator) {
 
 Inside `FormField`:
 
-```jsx
+```js
 async function handleBlur() {
   setFieldTouched(name);
 
@@ -697,7 +697,7 @@ async function handleBlur() {
 
 ## UX Loading State
 
-```jsx
+```js
 {
   validating[name] && <span>Checking...</span>;
 }
@@ -832,7 +832,7 @@ export function setNestedValue(obj, path, value) {
 
 Replace:
 
-```jsx
+```js
 setValues((prev) => ({
   ...prev,
   [name]: value,
@@ -841,7 +841,7 @@ setValues((prev) => ({
 
 With:
 
-```jsx
+```js
 setValues((prev) => setNestedValue(prev, name, value));
 ```
 
@@ -851,7 +851,7 @@ setValues((prev) => setNestedValue(prev, name, value));
 
 Inside FormField:
 
-```jsx
+```js
 const value = getNestedValue(values, name);
 ```
 
@@ -859,7 +859,7 @@ const value = getNestedValue(values, name);
 
 ## Nested Form Example
 
-```jsx
+```js
 <TextField
   name="user.address.city"
   label="City"
@@ -920,4 +920,3 @@ or
 ```
 
 ---
-

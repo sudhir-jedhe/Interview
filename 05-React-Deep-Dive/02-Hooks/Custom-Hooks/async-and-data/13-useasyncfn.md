@@ -4,7 +4,7 @@ Here is a production-ready `useAsync` hook (and its imperative counterpart `useA
 
 ### `useAsync` / `useAsyncFn` Hook
 
-```jsx
+```js
 import { useState, useCallback, useRef, useEffect } from "react";
 
 /**
@@ -78,7 +78,7 @@ export function useAsyncFn(asyncFunction, deps = []) {
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    deps
+    deps,
   );
 
   return [state, execute];
@@ -106,7 +106,6 @@ export function useAsync(asyncFunction, deps = [], { immediate = true } = {}) {
     execute,
   };
 }
-
 ```
 
 ---
@@ -115,7 +114,7 @@ export function useAsync(asyncFunction, deps = [], { immediate = true } = {}) {
 
 #### 1. Auto-Executing Async Task on Mount (`useAsync`)
 
-```jsx
+```js
 const fetchUserProfile = async (userId) => {
   const response = await fetch(`https://api.example.com/users/${userId}`);
   if (!response.ok) throw new Error("Failed to fetch user");
@@ -125,21 +124,25 @@ const fetchUserProfile = async (userId) => {
 function UserCard({ userId }) {
   const { data, isLoading, error, execute } = useAsync(
     () => fetchUserProfile(userId),
-    [userId]
+    [userId],
   );
 
   if (isLoading) return <div>Loading user profile...</div>;
-  if (error) return <div>Error: {error.message} <button onClick={execute}>Retry</button></div>;
+  if (error)
+    return (
+      <div>
+        Error: {error.message} <button onClick={execute}>Retry</button>
+      </div>
+    );
   if (!data) return null;
 
   return <div>Username: {data.name}</div>;
 }
-
 ```
 
 #### 2. Imperative / Manual Action (`useAsyncFn`)
 
-```jsx
+```js
 const processPayment = async (amount) => {
   const response = await fetch("/api/checkout", {
     method: "POST",
@@ -152,7 +155,7 @@ const processPayment = async (amount) => {
 function CheckoutButton({ amount }) {
   const [{ isLoading, isError, isSuccess, error }, handlePayment] = useAsyncFn(
     () => processPayment(amount),
-    [amount]
+    [amount],
   );
 
   return (
@@ -165,20 +168,19 @@ function CheckoutButton({ amount }) {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Race Condition Protection (`callIdRef`):** If multiple async requests trigger in rapid succession, only the resolution of the *latest* call updates state—discarding stale responses.
-* **Unmount Safety (`isMountedRef`):** Discards state updates if the component unmounts before the promise settles, eliminating memory leak warnings.
-* **Dual Design Pattern:**
-* `useAsyncFn` for manual/event-driven actions (buttons, form submissions).
-* `useAsync` for declarative data fetching synchronized with state or dependencies.
+- **Race Condition Protection (`callIdRef`):** If multiple async requests trigger in rapid succession, only the resolution of the _latest_ call updates state—discarding stale responses.
+- **Unmount Safety (`isMountedRef`):** Discards state updates if the component unmounts before the promise settles, eliminating memory leak warnings.
+- **Dual Design Pattern:**
+- `useAsyncFn` for manual/event-driven actions (buttons, form submissions).
+- `useAsync` for declarative data fetching synchronized with state or dependencies.
 
-* **Explicit Status Enum:** Exposes a unified `status` (`idle` | `pending` | `success` | `error`) alongside boolean flags (`isLoading`, `isSuccess`, `isError`) for straightforward UI conditional rendering.
+- **Explicit Status Enum:** Exposes a unified `status` (`idle` | `pending` | `success` | `error`) alongside boolean flags (`isLoading`, `isSuccess`, `isError`) for straightforward UI conditional rendering.
 
 This `useAsyncFn` / `useAsync` pair is clean and well-factored—building the declarative `useAsync` directly on top of the imperative `useAsyncFn` avoids duplicating state, `callIdRef`, and `isMountedRef` logic, and the `deps` parameter mirrors `react-use`'s widely adopted API.
 
@@ -190,26 +192,24 @@ Before dropping it into **`react-use-kit`** (or a production codebase), here are
 
 In `useAsyncFn`, `execute` intentionally re-throws errors (`throw error;`) so imperative callers can `try/catch` them. However, `useAsync` calls `execute()` inside `useEffect` without a `.catch()`:
 
-```jsx
+```js
 useEffect(() => {
   if (immediate) {
     execute(); // Unhandled Promise Rejection in console if asyncFunction rejects!
   }
 }, [execute, immediate]);
-
 ```
 
 Even though `useAsyncFn` stores `error` in state, the browser/Node runtime still logs an **unhandled promise rejection** because the returned promise from `execute()` is ignored.
 
-* **Fix:** Call `execute().catch(() => {});` inside `useAsync`'s `useEffect`.
+- **Fix:** Call `execute().catch(() => {});` inside `useAsync`'s `useEffect`.
 
 ### **2. `Retry` / `onClick={execute}` Passes the `SyntheticEvent` as `args[0]`**
 
 In the `UserCard` example:
 
-```jsx
+```js
 <button onClick={execute}>Retry</button>
-
 ```
 
 If `asyncFunction` ever accepts an optional argument, React will pass the `MouseEvent` object directly as the first argument to `execute(...args)`. Wrapping it as `onClick={() => execute()}` avoids accidental event leaking.

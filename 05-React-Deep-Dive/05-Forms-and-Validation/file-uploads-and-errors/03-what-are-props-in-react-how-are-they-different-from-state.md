@@ -8,7 +8,7 @@ Props are inputs you pass from a parent component down to a child component. The
 
 Think of props like function arguments: a parent component calls a child component and hands it a set of parameters to display.
 
-```jsx
+```js
 // Parent Component passes props
 export default function App() {
   return <UserProfile username="Alice" role="Admin" />;
@@ -62,7 +62,7 @@ Putting derived data into state creates synchronization bugs because you now hav
 
 ### ❌ The Wrong Way (Redundant State)
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Form() {
@@ -86,7 +86,7 @@ export default function Form() {
 
 Calculate `fullName` directly on the fly. It is always perfectly in sync and requires zero extra state hooks.
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Form() {
@@ -110,13 +110,13 @@ export default function Form() {
 
 ## 2. Avoid Duplication in State
 
-**The Rule:** If the exact same data is mirrored across multiple state variables, or inside an object *and* an array, your state is duplicated.
+**The Rule:** If the exact same data is mirrored across multiple state variables, or inside an object _and_ an array, your state is duplicated.
 
 ### ❌ The Wrong Way (Duplicated Data)
 
-Imagine a selection menu where clicking an item stores the *entire item object* in state, but you also have a separate array of all items. If an item's details change elsewhere, your selected item becomes stale.
+Imagine a selection menu where clicking an item stores the _entire item object_ in state, but you also have a separate array of all items. If an item's details change elsewhere, your selected item becomes stale.
 
-```jsx
+```js
 export default function Menu() {
   const [items, setItems] = useState([
     { id: 1, name: "Burger" },
@@ -132,7 +132,7 @@ export default function Menu() {
 
 Store only the unique identifier (`id`) in state, and look up the full item data from your master list when you need it.
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Menu() {
@@ -168,7 +168,7 @@ export default function Menu() {
 
 Trying to update a deeply nested property requires tedious spread syntax (`...`) at every level.
 
-```jsx
+```js
 // Hard to update safely
 const [travelPlan, setTravelPlan] = useState({
   id: 0,
@@ -187,7 +187,7 @@ const [travelPlan, setTravelPlan] = useState({
 
 Flatten your state structure by using IDs as keys pointing to flat records, similar to how a database stores relational data.
 
-```jsx
+```js
 // Flat and easy to look up and update by ID
 const [places, setPlaces] = useState({
   0: { id: 0, title: "(Root)", childIds: [1] },
@@ -225,7 +225,7 @@ function handleClick() {
 **What happens under the hood:**
 
 1. `number` is `0` throughout the entire event handler.
-2. React adds three separate instructions to its queue: *"Replace state with `1`"*.
+2. React adds three separate instructions to its queue: _"Replace state with `1`"_.
 3. React batches them together, processes the queue, and finalizes the state at `1` instead of `3`.
 
 ---
@@ -249,7 +249,7 @@ function handleClick() {
 - **Step 1:** React adds the first function `n => n + 1` to its queue.
 - **Step 2:** React adds the second function `n => n + 1` to its queue.
 - **Step 3:** React adds the third function `n => n + 1` to its queue.
-- **Step 4:** During the next render, React loops through the queue. It takes the previous state (`0`), passes it to the first updater (getting `1`), passes *that* result to the second updater (getting `2`), and finally passes it to the third (getting `3`).
+- **Step 4:** During the next render, React loops through the queue. It takes the previous state (`0`), passes it to the first updater (getting `1`), passes _that_ result to the second updater (getting `2`), and finally passes it to the third (getting `3`).
 
 ---
 
@@ -394,14 +394,12 @@ Instead of storing an entire selected object, store its ID and derive the object
 ```javascript
 const [items, setItems] = useState([
   { id: 1, name: "Burger" },
-  { id: 2, name: "Pizza" }
+  { id: 2, name: "Pizza" },
 ]);
 
 const [selectedId, setSelectedId] = useState(1);
 
-const selectedItem = items.find(
-  item => item.id === selectedId
-);
+const selectedItem = items.find((item) => item.id === selectedId);
 ```
 
 This avoids keeping two separate copies of the same information.
@@ -419,18 +417,18 @@ const [places, setPlaces] = useState({
   0: {
     id: 0,
     title: "Root",
-    childIds: [1]
+    childIds: [1],
   },
   1: {
     id: 1,
     title: "Earth",
-    childIds: [2]
+    childIds: [2],
   },
   2: {
     id: 2,
     title: "Americas",
-    childIds: []
-  }
+    childIds: [],
+  },
 });
 ```
 
@@ -491,9 +489,9 @@ Replace with 1
 
 ```javascript
 function handleClick() {
-  setNumber(n => n + 1);
-  setNumber(n => n + 1);
-  setNumber(n => n + 1);
+  setNumber((n) => n + 1);
+  setNumber((n) => n + 1);
+  setNumber((n) => n + 1);
 }
 ```
 
@@ -533,7 +531,7 @@ const [number, setNumber] = useState(0);
 
 function handleClick() {
   setNumber(number + 5);
-  setNumber(n => n + 1);
+  setNumber((n) => n + 1);
   setNumber(42);
 }
 ```
@@ -580,7 +578,7 @@ For example:
 
 ```javascript
 setTimeout(() => {
-  setCount(c => c + 1);
+  setCount((c) => c + 1);
   setLoading(false);
 }, 1000);
 ```

@@ -15,7 +15,7 @@ npm install @radix-ui/react-dialog @radix-ui/react-dropdown-menu
 
 A modal dialog needs two animated elements: the backdrop overlay (fade in/out) and the content container (zoom/fade/slide).
 
-```tsx
+```js
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cn } from "@/lib/utils";
@@ -77,7 +77,7 @@ DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 For floating popovers and dropdown menus, Radix also exposes `data-[side=...]` (top, bottom, left, right), allowing directional slide-in animations.
 
-```tsx
+```js
 import * as React from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { cn } from "@/lib/utils";
@@ -135,7 +135,7 @@ DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
 
 ### Step 4: Putting Them to Use
 
-```tsx
+```js
 import {
   Dialog,
   DialogTrigger,
@@ -158,8 +158,12 @@ export function UIExample() {
           Open Modal
         </DialogTrigger>
         <DialogContent>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">Edit Profile</h3>
-          <p className="text-sm text-slate-500 mt-1">Make changes to your account details here.</p>
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            Edit Profile
+          </h3>
+          <p className="text-sm text-slate-500 mt-1">
+            Make changes to your account details here.
+          </p>
           <div className="mt-6 flex justify-end gap-2">
             <DialogClose className="px-3 py-1.5 text-sm rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800">
               Close
@@ -176,13 +180,14 @@ export function UIExample() {
         <DropdownMenuContent>
           <DropdownMenuItem>Profile Settings</DropdownMenuItem>
           <DropdownMenuItem>Billing</DropdownMenuItem>
-          <DropdownMenuItem className="text-red-600 dark:text-red-400">Log Out</DropdownMenuItem>
+          <DropdownMenuItem className="text-red-600 dark:text-red-400">
+            Log Out
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
   );
 }
-
 ```
 
 ---

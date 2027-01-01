@@ -10,7 +10,7 @@ React becomes the single source of truth for the input value.
 
 **Example:**
 
-```jsx
+```js
 import { useState } from "react";
 
 function LoginForm() {
@@ -50,7 +50,7 @@ We access the input value using `useRef` when required.
 
 **Example:**
 
-```jsx
+```js
 import { useRef } from "react";
 
 function LoginForm() {
@@ -64,11 +64,7 @@ function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <input
-        type="email"
-        ref={emailRef}
-        defaultValue=""
-      />
+      <input type="email" ref={emailRef} defaultValue="" />
 
       <button type="submit">Login</button>
     </form>
@@ -105,21 +101,16 @@ I prefer controlled components in the following scenarios.
 
 Suppose a registration form requires email validation while the user is typing.
 
-```jsx
+```js
 const [email, setEmail] = useState("");
 
 const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 return (
   <>
-    <input
-      value={email}
-      onChange={(e) => setEmail(e.target.value)}
-    />
+    <input value={email} onChange={(e) => setEmail(e.target.value)} />
 
-    {!isValid && email && (
-      <p>Invalid email address</p>
-    )}
+    {!isValid && email && <p>Invalid email address</p>}
   </>
 );
 ```
@@ -132,7 +123,7 @@ Because we need to validate input dynamically and update the UI immediately.
 
 Suppose selecting an employment type determines which additional fields should appear.
 
-```jsx
+```js
 const [employmentType, setEmploymentType] = useState("");
 
 return (
@@ -146,13 +137,9 @@ return (
       <option value="business">Business</option>
     </select>
 
-    {employmentType === "salaried" && (
-      <input placeholder="Company Name" />
-    )}
+    {employmentType === "salaried" && <input placeholder="Company Name" />}
 
-    {employmentType === "business" && (
-      <input placeholder="Business Name" />
-    )}
+    {employmentType === "business" && <input placeholder="Business Name" />}
   </>
 );
 ```
@@ -191,7 +178,7 @@ Examples:
 
 **Example: File upload**
 
-```jsx
+```js
 function FileUpload() {
   const fileRef = useRef(null);
 
@@ -205,9 +192,7 @@ function FileUpload() {
     <>
       <input type="file" ref={fileRef} />
 
-      <button onClick={handleUpload}>
-        Upload
-      </button>
+      <button onClick={handleUpload}>Upload</button>
     </>
   );
 }
@@ -249,14 +234,14 @@ Why?
 
 Example:
 
-```jsx
+```js
 import { useForm } from "react-hook-form";
 
 function CustomerForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors }
+    formState: { errors },
   } = useForm();
 
   const onSubmit = (data) => {
@@ -267,17 +252,13 @@ function CustomerForm() {
     <form onSubmit={handleSubmit(onSubmit)}>
       <input
         {...register("email", {
-          required: "Email is required"
+          required: "Email is required",
         })}
       />
 
-      {errors.email && (
-        <p>{errors.email.message}</p>
-      )}
+      {errors.email && <p>{errors.email.message}</p>}
 
-      <button type="submit">
-        Submit
-      </button>
+      <button type="submit">Submit</button>
     </form>
   );
 }
@@ -316,7 +297,7 @@ Updating state schedules a re-render of the component.
 
 **Example:**
 
-```jsx
+```js
 import { useState } from "react";
 
 function LoginForm() {
@@ -324,12 +305,7 @@ function LoginForm() {
 
   console.log("Component rendered");
 
-  return (
-    <input
-      value={email}
-      onChange={(e) => setEmail(e.target.value)}
-    />
-  );
+  return <input value={email} onChange={(e) => setEmail(e.target.value)} />;
 }
 ```
 
@@ -374,23 +350,20 @@ Generally, yes. Uncontrolled components can reduce React rendering because the D
 
 **Controlled form:**
 
-```jsx
+```js
 const [name, setName] = useState("");
 
-<input
-  value={name}
-  onChange={(e) => setName(e.target.value)}
-/>
+<input value={name} onChange={(e) => setName(e.target.value)} />;
 ```
 
 Every input change updates React state.
 
 **Uncontrolled form:**
 
-```jsx
+```js
 const nameRef = useRef(null);
 
-<input ref={nameRef} defaultValue="" />
+<input ref={nameRef} defaultValue="" />;
 ```
 
 The browser manages the input value. React doesn't need to update state on every keystroke.
@@ -415,7 +388,7 @@ We can convert an uncontrolled input into a controlled input by moving its value
 
 **Before – Uncontrolled:**
 
-```jsx
+```js
 function UserForm() {
   const nameRef = useRef(null);
 
@@ -427,9 +400,7 @@ function UserForm() {
     <>
       <input ref={nameRef} defaultValue="John" />
 
-      <button onClick={handleSubmit}>
-        Submit
-      </button>
+      <button onClick={handleSubmit}>Submit</button>
     </>
   );
 }
@@ -437,7 +408,7 @@ function UserForm() {
 
 **After – Controlled:**
 
-```jsx
+```js
 function UserForm() {
   const [name, setName] = useState("John");
 
@@ -447,14 +418,9 @@ function UserForm() {
 
   return (
     <>
-      <input
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
+      <input value={name} onChange={(e) => setName(e.target.value)} />
 
-      <button onClick={handleSubmit}>
-        Submit
-      </button>
+      <button onClick={handleSubmit}>Submit</button>
     </>
   );
 }
@@ -498,7 +464,7 @@ React considers the input controlled when `value` is provided.
 
 Example:
 
-```jsx
+```js
 <input
   value={email}
   defaultValue="test@gmail.com"
@@ -510,19 +476,14 @@ React warns that an input should not receive both `value` and `defaultValue`.
 
 **Correct controlled implementation:**
 
-```jsx
-<input
-  value={email}
-  onChange={(e) => setEmail(e.target.value)}
-/>
+```js
+<input value={email} onChange={(e) => setEmail(e.target.value)} />
 ```
 
 **Correct uncontrolled implementation:**
 
 ```html
-<input
-  defaultValue="test@gmail.com"
-/>
+<input defaultValue="test@gmail.com" />
 ```
 
 Remember:
@@ -540,14 +501,14 @@ This helps minimize unnecessary re-renders in large forms.
 
 **Example:**
 
-```jsx
+```js
 import { useForm } from "react-hook-form";
 
 function RegistrationForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors }
+    formState: { errors },
   } = useForm();
 
   const onSubmit = (data) => {
@@ -556,29 +517,23 @@ function RegistrationForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-
       <input
         {...register("name", {
-          required: "Name is required"
+          required: "Name is required",
         })}
       />
 
-      {errors.name && (
-        <p>{errors.name.message}</p>
-      )}
+      {errors.name && <p>{errors.name.message}</p>}
 
       <input
         {...register("email", {
-          required: "Email is required"
+          required: "Email is required",
         })}
       />
 
-      {errors.email && (
-        <p>{errors.email.message}</p>
-      )}
+      {errors.email && <p>{errors.email.message}</p>}
 
       <button type="submit">Submit</button>
-
     </form>
   );
 }
@@ -617,15 +572,15 @@ Examples:
 
 **Example:**
 
-```jsx
+```js
 import { useForm, Controller } from "react-hook-form";
 import { TextField } from "@mui/material";
 
 function UserForm() {
   const { control, handleSubmit } = useForm({
     defaultValues: {
-      email: ""
-    }
+      email: "",
+    },
   });
 
   const onSubmit = (data) => {
@@ -634,12 +589,11 @@ function UserForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-
       <Controller
         name="email"
         control={control}
         rules={{
-          required: "Email is required"
+          required: "Email is required",
         }}
         render={({ field, fieldState }) => (
           <TextField
@@ -652,7 +606,6 @@ function UserForm() {
       />
 
       <button type="submit">Submit</button>
-
     </form>
   );
 }
@@ -685,32 +638,19 @@ I would avoid storing all form values in a single parent-level React state.
 
 **Example:**
 
-```jsx
-import {
-  useForm,
-  useFieldArray
-} from "react-hook-form";
+```js
+import { useForm, useFieldArray } from "react-hook-form";
 
 function DynamicForm() {
-  const {
-    control,
-    register,
-    handleSubmit
-  } = useForm({
+  const { control, register, handleSubmit } = useForm({
     defaultValues: {
-      users: [
-        { name: "", email: "" }
-      ]
-    }
+      users: [{ name: "", email: "" }],
+    },
   });
 
-  const {
-    fields,
-    append,
-    remove
-  } = useFieldArray({
+  const { fields, append, remove } = useFieldArray({
     control,
-    name: "users"
+    name: "users",
   });
 
   const onSubmit = (data) => {
@@ -719,44 +659,31 @@ function DynamicForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-
       {fields.map((field, index) => (
         <div key={field.id}>
+          <input {...register(`users.${index}.name`)} placeholder="Name" />
 
-          <input
-            {...register(`users.${index}.name`)}
-            placeholder="Name"
-          />
+          <input {...register(`users.${index}.email`)} placeholder="Email" />
 
-          <input
-            {...register(`users.${index}.email`)}
-            placeholder="Email"
-          />
-
-          <button
-            type="button"
-            onClick={() => remove(index)}
-          >
+          <button type="button" onClick={() => remove(index)}>
             Remove
           </button>
-
         </div>
       ))}
 
       <button
         type="button"
-        onClick={() => append({
-          name: "",
-          email: ""
-        })}
+        onClick={() =>
+          append({
+            name: "",
+            email: "",
+          })
+        }
       >
         Add User
       </button>
 
-      <button type="submit">
-        Submit
-      </button>
-
+      <button type="submit">Submit</button>
     </form>
   );
 }
@@ -797,15 +724,12 @@ I would use selective state subscriptions and avoid updating the entire form sta
 **Example:**
 
 ```javascript
-import {
-  useForm,
-  useWatch
-} from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 
 function EmailPreview({ control }) {
   const email = useWatch({
     control,
-    name: "email"
+    name: "email",
   });
 
   return <p>Entered email: {email}</p>;
@@ -854,7 +778,7 @@ function useDebounce(value, delay) {
 
 **Using the hook:**
 
-```jsx
+```js
 function EmailForm() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
@@ -876,10 +800,7 @@ function EmailForm() {
 
   return (
     <>
-      <input
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
+      <input value={email} onChange={(e) => setEmail(e.target.value)} />
 
       {error && <p>{error}</p>}
     </>
@@ -912,7 +833,7 @@ Browsers do not allow JavaScript to programmatically assign an arbitrary file to
 
 **Example:**
 
-```jsx
+```js
 import { useRef } from "react";
 
 function FileUpload() {
@@ -932,15 +853,9 @@ function FileUpload() {
 
   return (
     <>
-      <input
-        type="file"
-        ref={fileRef}
-        accept="image/*"
-      />
+      <input type="file" ref={fileRef} accept="image/*" />
 
-      <button onClick={handleUpload}>
-        Upload
-      </button>
+      <button onClick={handleUpload}>Upload</button>
     </>
   );
 }
@@ -950,7 +865,7 @@ function FileUpload() {
 
 Yes. We can store the selected `File` object in React state without controlling the input's `value`.
 
-```jsx
+```js
 function FileUpload() {
   const [file, setFile] = useState(null);
 
@@ -960,10 +875,7 @@ function FileUpload() {
 
   return (
     <>
-      <input
-        type="file"
-        onChange={handleChange}
-      />
+      <input type="file" onChange={handleChange} />
 
       {file && <p>{file.name}</p>}
     </>
@@ -1191,7 +1103,6 @@ First, create a pure calculation function.
 // utils/financialCalculations.ts
 
 export function calculateTax(annualIncome: number) {
-
   // Illustrative calculation only.
   // Actual tax depends on applicable tax rules.
 
@@ -1199,37 +1110,29 @@ export function calculateTax(annualIncome: number) {
     return 0;
   }
 
-  return annualIncome * 0.10;
+  return annualIncome * 0.1;
 }
 ```
 
 Now create a custom hook:
 
 ```typescript
-import {
-  useFormContext,
-  useWatch
-} from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 
 import { useMemo } from "react";
 
 function useTaxCalculation() {
-
-  const { control } =
-    useFormContext<FinancialFormValues>();
+  const { control } = useFormContext<FinancialFormValues>();
 
   const monthlyIncome = useWatch({
     control,
-    name: "monthlyIncome"
+    name: "monthlyIncome",
   });
 
   const tax = useMemo(() => {
-
-    const annualIncome =
-      Number(monthlyIncome || 0) * 12;
+    const annualIncome = Number(monthlyIncome || 0) * 12;
 
     return calculateTax(annualIncome);
-
   }, [monthlyIncome]);
 
   return tax;
@@ -1476,7 +1379,7 @@ I would also use schema-based validation with Zod, useFieldArray for dynamic fie
 
 This architecture improves performance, maintainability, testability and separation of concerns."
 
- Copy answer
+Copy answer
 
 ## **11. Follow-up questions interviewers may ask**
 
@@ -1657,7 +1560,6 @@ const annualIncome = useMemo(() => {
   console.log("Calculating annual income");
 
   return monthlyIncome * 12;
-
 }, [monthlyIncome]);
 ```
 
@@ -1669,7 +1571,7 @@ Example: Create a stable function reference.
 
 ```typescript
 const calculateTax = useCallback((income) => {
-  return income * 0.10;
+  return income * 0.1;
 }, []);
 ```
 
@@ -1690,11 +1592,7 @@ Suppose a financial dashboard has an expensive retirement calculation and a chil
 
 ```typescript
 const retirementCorpus = useMemo(() => {
-  return calculateRetirementCorpus(
-    monthlyInvestment,
-    years,
-    annualReturn
-  );
+  return calculateRetirementCorpus(monthlyInvestment, years, annualReturn);
 }, [monthlyInvestment, years, annualReturn]);
 
 const handleSave = useCallback(() => {
@@ -1858,17 +1756,14 @@ Tax calculation is performed by a backend API.
 ```typescript
 // services/taxService.ts
 
-export async function calculateTaxAPI(
-  payload: object,
-  signal?: AbortSignal
-) {
+export async function calculateTaxAPI(payload: object, signal?: AbortSignal) {
   const response = await fetch("/api/tax/calculate", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
-    signal
+    signal,
   });
 
   if (!response.ok) {
@@ -1886,16 +1781,11 @@ import { useEffect, useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 
 function useTaxCalculation() {
-
   const { control } = useFormContext();
 
   const [income, deductions, regime] = useWatch({
     control,
-    name: [
-      "annualIncome",
-      "deductions",
-      "taxRegime"
-    ]
+    name: ["annualIncome", "deductions", "taxRegime"],
   });
 
   const [tax, setTax] = useState(null);
@@ -1915,11 +1805,14 @@ function useTaxCalculation() {
         setLoading(true);
         setError(null);
 
-        const result = await calculateTaxAPI({
-          income,
-          deductions,
-          regime
-        }, controller.signal);
+        const result = await calculateTaxAPI(
+          {
+            income,
+            deductions,
+            regime,
+          },
+          controller.signal,
+        );
 
         setTax(result.tax);
       } catch (err) {
@@ -1937,7 +1830,6 @@ function useTaxCalculation() {
       clearTimeout(timer);
       controller.abort();
     };
-
   }, [income, deductions, regime]);
 
   return { tax, loading, error };
@@ -2044,7 +1936,7 @@ function useAnnualIncome() {
 
   const monthlyIncome = useWatch({
     control,
-    name: "monthlyIncome"
+    name: "monthlyIncome",
   });
 
   return calculateAnnualIncome(monthlyIncome);
@@ -2107,7 +1999,7 @@ Instead:
 // Subscribe only to required fields
 const income = useWatch({
   control,
-  name: "monthlyIncome"
+  name: "monthlyIncome",
 });
 ```
 

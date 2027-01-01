@@ -4,7 +4,7 @@ You have a custom `useMediaQuery` hook implemented with `useEffect` + `useState`
 
 **Approach:** This is textbook "tearing" — different components reading an external store at slightly different points in a concurrent render see inconsistent snapshots. Replace the manual `useEffect`/`useState` subscription with `useSyncExternalStore`, which is specifically designed to keep all consumers of an external store consistent during concurrent rendering.
 
-```jsx
+```js
 function useMediaQuery(query) {
   return useSyncExternalStore(
     (callback) => {
@@ -13,7 +13,7 @@ function useMediaQuery(query) {
       return () => mql.removeEventListener("change", callback);
     },
     () => window.matchMedia(query).matches, // client snapshot
-    () => false // server snapshot (SSR default)
+    () => false, // server snapshot (SSR default)
   );
 }
 ```

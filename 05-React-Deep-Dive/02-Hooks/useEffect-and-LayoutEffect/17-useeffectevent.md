@@ -10,7 +10,7 @@ Here is a comprehensive breakdown of its API, usage patterns, and troubleshootin
 
 ### `const onEvent = useEffectEvent(callback)`
 
-* **`callback`**: A function containing the logic you want to run. This function has access to the latest props and state of your component.
+- **`callback`**: A function containing the logic you want to run. This function has access to the latest props and state of your component.
 
 **Returns:**
 A new function with a **stable identity**. This means the returned `onEvent` function will never change its memory reference across renders. Because it never changes, **you do not need to (and should not) include it in your Effect's dependency array**, yet calling it will always execute with the absolute latest state and props.
@@ -25,8 +25,11 @@ Imagine you want to log a page visit when a component mounts, and you want to in
 
 `useEffectEvent` bridges this gap.
 
-```jsx
-import { useEffect, experimental_useEffectEvent as useEffectEvent } from 'react';
+```js
+import {
+  useEffect,
+  experimental_useEffectEvent as useEffectEvent,
+} from "react";
 
 function ShoppingCart({ cartCount, roomId }) {
   // 1. Extract the non-reactive logic into an Effect Event
@@ -39,35 +42,33 @@ function ShoppingCart({ cartCount, roomId }) {
     onVisit(roomId);
   }, [roomId]); // ✅ Only re-runs when roomId changes, NOT when cartCount changes
 }
-
 ```
 
 ### Avoid reconnecting to external systems
 
 If you are connecting to a chat room, you want to reconnect if the `roomId` changes. But if you want to show a toast notification using the current `theme` (dark/light) upon connection, changing the theme shouldn't disconnect and reconnect the chat.
 
-```jsx
+```js
 const onConnected = useEffectEvent(() => {
-  showToast('Connected!', { theme: currentTheme });
+  showToast("Connected!", { theme: currentTheme });
 });
 
 useEffect(() => {
   const connection = createConnection(roomId);
-  connection.on('connected', () => {
+  connection.on("connected", () => {
     onConnected();
   });
   connection.connect();
-  
+
   return () => connection.disconnect();
 }, [roomId]); // Changing the theme will not restart the connection
-
 ```
 
 ### Using a timer with latest values
 
 When using `setInterval`, you often want to read the latest state without constantly clearing and resetting the interval on every render.
 
-```jsx
+```js
 const onTick = useEffectEvent(() => {
   console.log("Current count is:", count);
 });
@@ -78,7 +79,6 @@ useEffect(() => {
   }, 1000);
   return () => clearInterval(id);
 }, []); // Interval stays alive, but onTick always reads the latest count
-
 ```
 
 ### Using an event listener with latest values
@@ -96,12 +96,12 @@ When writing custom Hooks, you can use `useEffectEvent` to encapsulate callbacks
 ### I’m getting an error: “A function wrapped in useEffectEvent can’t be called during rendering”
 
 **Cause:** You are calling the returned function directly in the body of your component, like a regular helper function.
-**Fix:** Effect Events are strictly for side effects. You can only call them from *inside* a `useEffect`, or from inside another `useEffectEvent`.
+**Fix:** Effect Events are strictly for side effects. You can only call them from _inside_ a `useEffect`, or from inside another `useEffectEvent`.
 
-```jsx
+```js
 // ❌ BAD: Calling during render
 const onTick = useEffectEvent(() => {...});
-onTick(); 
+onTick();
 
 // ✅ GOOD: Calling inside an Effect
 useEffect(() => {

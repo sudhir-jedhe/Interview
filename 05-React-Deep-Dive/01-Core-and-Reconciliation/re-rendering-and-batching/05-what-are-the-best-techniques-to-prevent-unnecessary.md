@@ -8,7 +8,7 @@ Compound components coordinate shared state across multiple sub-components (e.g.
 
 Sub-components that only dispatch actions (like triggers or close buttons) should never re-render when the active state changes.
 
-```tsx
+```js
 const TabStateContext = createContext<{ activeTab: string } | null>(null);
 const TabDispatchContext = createContext<((tab: string) => void) | null>(null);
 
@@ -38,7 +38,7 @@ Tabs.Trigger = function TabTrigger({ value, children }: { value: string; childre
 
 Instead of consuming the raw active identifier inside the memoized presentation component, isolate the `useContext` read in a lightweight wrapper that passes a boolean primitive down.
 
-```tsx
+```js
 // 1. The heavy presenter only cares if it is active (boolean)
 const TabPanelPresenter = React.memo(function TabPanelPresenter({
   isActive,
@@ -62,10 +62,10 @@ Tabs.Panel = function TabPanel({ value, children }: { value: string; children: R
 
 ```
 
-* When switching from Tab 1 to Tab 2:
-* Tab 1 transitions: `true` $\to$ `false` (re-renders to unmount/hide).
-* Tab 2 transitions: `false` $\to$ `true` (re-renders to display).
-* Tabs 3, 4, and 5 receive `false` $\to$ `false`, so their inner presenter components **completely skip re-rendering**.
+- When switching from Tab 1 to Tab 2:
+- Tab 1 transitions: `true` $\to$ `false` (re-renders to unmount/hide).
+- Tab 2 transitions: `false` $\to$ `true` (re-renders to display).
+- Tabs 3, 4, and 5 receive `false` $\to$ `false`, so their inner presenter components **completely skip re-rendering**.
 
 ---
 
@@ -73,7 +73,7 @@ Tabs.Panel = function TabPanel({ value, children }: { value: string; children: R
 
 For compound components with high update frequency or large lists (e.g., multi-select dropdowns, data grids, command palettes), replace standard Context state with an external store instance exposed via Context.
 
-```tsx
+```js
 // Internal Hook inside sub-components:
 function useCompoundStore<Selected>(selector: (state: CompoundState) => Selected) {
   const store = useContext(CompoundStoreContext)!;
@@ -94,7 +94,7 @@ Tabs.Panel = function TabPanel({ value, children }: { value: string; children: R
 
 ```
 
-* `useSyncExternalStore` evaluates the selector before queuing a render; if the returned boolean has not changed, React aborts rendering that specific child entirely.
+- `useSyncExternalStore` evaluates the selector before queuing a render; if the returned boolean has not changed, React aborts rendering that specific child entirely.
 
 ---
 
@@ -102,8 +102,8 @@ Tabs.Panel = function TabPanel({ value, children }: { value: string; children: R
 
 Do not store purely transient, high-frequency interactions (like keyboard focus rings, hover highlights, or scroll indicators) in React state.
 
-* Manage keyboard focus using native DOM APIs (`element.focus()`) and the roving `tabIndex` technique via refs rather than keeping `focusedIndex` in React Context state.
-* Use CSS pseudo-classes (`:hover`, `:focus-visible`) or CSS custom properties for hover highlight animations instead of JS state.
+- Manage keyboard focus using native DOM APIs (`element.focus()`) and the roving `tabIndex` technique via refs rather than keeping `focusedIndex` in React Context state.
+- Use CSS pseudo-classes (`:hover`, `:focus-visible`) or CSS custom properties for hover highlight animations instead of JS state.
 
 ---
 
@@ -111,7 +111,7 @@ Do not store purely transient, high-frequency interactions (like keyboard focus 
 
 Ensure the root compound component accepts and renders `children` directly rather than constructing JSX inline.
 
-```tsx
+```js
 // ✅ `children` is created in the caller's scope and retains reference equality;
 // updates to internal `Tabs` state will not re-instantiate static sibling elements.
 export function Tabs({ children }: { children: React.ReactNode }) {

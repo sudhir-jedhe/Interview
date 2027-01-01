@@ -97,7 +97,7 @@ The `Box` component dynamically colors boxes when clicked. It uses the `colorSeq
 
 ### **Updated `Shape` Component:**
 
-```jsx
+```js
 const Shape = ({ data }) => {
   const boxes = useMemo(() => data.flat(Infinity), [data]);
   const [selected, setSelected] = useState(new Set());

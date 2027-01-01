@@ -1,13 +1,12 @@
 # 10. Progress Bar
 
-```jsx
+```js
 <div
   role="progressbar"
   aria-valuenow="75"
   aria-valuemin="0"
   aria-valuemax="100"
->
-</div>
+></div>
 ```
 
 Screen reader:
@@ -16,5 +15,4 @@ Screen reader:
 Progress 75 percent
 ```
 
-***
-
+---

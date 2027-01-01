@@ -35,9 +35,9 @@ Here are the primary reasons for input lag and how to fix them using `useMemo`, 
 
 #### ❌ Before (Laggy)
 
-```jsx
+```js
 function BigForm() {
-  const [query, setQuery] = useState(''); // Re-renders entire BigForm on keypress
+  const [query, setQuery] = useState(""); // Re-renders entire BigForm on keypress
 
   return (
     <div>
@@ -47,16 +47,15 @@ function BigForm() {
     </div>
   );
 }
-
 ```
 
 #### ✅ After (Optimized with Component Splitting)
 
 Isolate the input's state inside its own sub-component so typing only re-renders the input itself:
 
-```jsx
+```js
 function IsolatedInput({ onSearch }) {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
 
   const handleChange = (e) => {
     setText(e.target.value);
@@ -75,7 +74,6 @@ function BigForm() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -90,8 +88,8 @@ function BigForm() {
 
 Delays executing the expensive operation until the user stops typing for `300ms`:
 
-```jsx
-import { useState, useEffect } from 'react';
+```js
+import { useState, useEffect } from "react";
 
 function useDebounce(value, delay = 300) {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -106,7 +104,7 @@ function useDebounce(value, delay = 300) {
 
 // Usage in Form Component:
 function SearchForm({ largeDataSet }) {
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
   const debouncedSearch = useDebounce(inputValue, 300);
 
   // Expensive filtering runs only on the debounced value!
@@ -116,23 +114,25 @@ function SearchForm({ largeDataSet }) {
 
   return (
     <div>
-      <input value={inputValue} onChange={(e) => setInputValue(e.target.value)} />
+      <input
+        value={inputValue}
+        onChange={(e) => setInputValue(e.target.value)}
+      />
       <ResultList items={filteredResults} />
     </div>
   );
 }
-
 ```
 
 ##### Approach B: React 18 `useDeferredValue` (Native Concurrent React)
 
 Keeps the input typing responsive by marking the result update as a non-urgent transition:
 
-```jsx
-import { useState, useDeferredValue, useMemo } from 'react';
+```js
+import { useState, useDeferredValue, useMemo } from "react";
 
 function SearchForm({ largeDataSet }) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query); // Non-blocking state update
 
   const filteredResults = useMemo(() => {
@@ -146,7 +146,6 @@ function SearchForm({ largeDataSet }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -159,9 +158,9 @@ function SearchForm({ largeDataSet }) {
 
 Wrap heavy transformations in `useMemo` so they only compute when relevant dependencies change:
 
-```jsx
+```js
 function Form({ items }) {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
 
   // 1. Prevent expensive calculation on every render
   const processedData = useMemo(() => {
@@ -175,7 +174,6 @@ function Form({ items }) {
 const HeavyChild = React.memo(({ data }) => {
   return <div>{/* Complex UI */}</div>;
 });
-
 ```
 
 ---
@@ -188,8 +186,8 @@ const HeavyChild = React.memo(({ data }) => {
 
 Use uncontrolled components with `useRef` to let the browser DOM handle typing state natively, and read values only on form submit:
 
-```jsx
-import { useRef } from 'react';
+```js
+import { useRef } from "react";
 
 function FastForm() {
   const nameRef = useRef();
@@ -213,7 +211,6 @@ function FastForm() {
     </form>
   );
 }
-
 ```
 
 ---
@@ -252,9 +249,9 @@ In React Hook Form, inputs are registered as uncontrolled elements. React does *
 
 #### ❌ Traditional Controlled Input (Re-renders on every keypress)
 
-```jsx
+```js
 function LaggyForm() {
-  const [name, setName] = useState(''); // Re-renders LaggyForm on every character
+  const [name, setName] = useState(""); // Re-renders LaggyForm on every character
 
   return (
     <form>
@@ -263,61 +260,57 @@ function LaggyForm() {
     </form>
   );
 }
-
 ```
 
 #### ✅ React Hook Form Approach (Zero re-renders while typing)
 
-```jsx
-import React from 'react';
-import { useForm } from 'react-hook-form';
+```js
+import React from "react";
+import { useForm } from "react-hook-form";
 
 export function FastForm() {
   const { register, handleSubmit } = useForm();
 
-  console.log('Component Rendered!'); // Fires ONLY on initial mount and form submit!
+  console.log("Component Rendered!"); // Fires ONLY on initial mount and form submit!
 
-  const onSubmit = (data) => console.log('Submitted Data:', data);
+  const onSubmit = (data) => console.log("Submitted Data:", data);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       {/* RHF registers ref natively to manage state under the hood */}
-      <input {...register('firstName')} placeholder="First Name" />
-      <input {...register('lastName')} placeholder="Last Name" />
-
+      <input {...register("firstName")} placeholder="First Name" />
+      <input {...register("lastName")} placeholder="Last Name" />
       <HeavyComponent /> {/* Stays completely untouched while typing */}
-
       <button type="submit">Submit</button>
     </form>
   );
 }
-
 ```
 
 ---
 
 ### 2. Isolated Subscriptions: Re-rendering Only What Needs to Update
 
-Sometimes a specific UI element *does* need to react to input changes (e.g., displaying a character counter, showing a live preview, or validating field-level errors).
+Sometimes a specific UI element _does_ need to react to input changes (e.g., displaying a character counter, showing a live preview, or validating field-level errors).
 
 Instead of re-rendering the whole form, RHF uses an **Observer Pattern (Subscriptions)**. Components subscribe to specific field changes, isolating re-renders to **only the subscribed node**.
 
 #### Example: Using `useWatch` / `useFormContext` for Micro-Re-renders
 
-```jsx
-import React from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+```js
+import React from "react";
+import { useForm, useWatch } from "react-hook-form";
 
 // Sub-component subscribed ONLY to the "bio" field
 function CharacterCount({ control }) {
   // Only THIS sub-component re-renders when "bio" changes
   const bio = useWatch({
     control,
-    name: 'bio',
-    defaultValue: '',
+    name: "bio",
+    defaultValue: "",
   });
 
-  console.log('CharacterCount Rendered');
+  console.log("CharacterCount Rendered");
 
   return <p>Character Count: {bio.length} / 200</p>;
 }
@@ -325,14 +318,14 @@ function CharacterCount({ control }) {
 export function SubscriptionForm() {
   const { register, handleSubmit, control } = useForm();
 
-  console.log('Main Form Rendered'); // Renders ONCE on mount
+  console.log("Main Form Rendered"); // Renders ONCE on mount
 
   return (
     <form onSubmit={handleSubmit((data) => console.log(data))}>
-      <input {...register('username')} placeholder="Username" />
-      
-      <textarea {...register('bio')} placeholder="Tell us about yourself" />
-      
+      <input {...register("username")} placeholder="Username" />
+
+      <textarea {...register("bio")} placeholder="Tell us about yourself" />
+
       {/* Pass control to isolated listener */}
       <CharacterCount control={control} />
 
@@ -340,7 +333,6 @@ export function SubscriptionForm() {
     </form>
   );
 }
-
 ```
 
 ---

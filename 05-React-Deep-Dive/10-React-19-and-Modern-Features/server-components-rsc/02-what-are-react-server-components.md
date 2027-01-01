@@ -1,6 +1,6 @@
 React Server Components (RSCs) are a foundational shift in how React works. They allow you to write UI components that execute **exclusively on the server** and never ship their underlying JavaScript to the user's browser.
 
-While we previously covered how they compare to Client Components, understanding *what they actually are* requires looking at the problem they were built to solve.
+While we previously covered how they compare to Client Components, understanding _what they actually are_ requires looking at the problem they were built to solve.
 
 ## The Problem: The Re-render Tax
 
@@ -24,7 +24,7 @@ Because the code executes on the server, you gain three massive superpowers:
 
 This is the concept that trips up almost every developer. **RSC is not the same thing as SSR.** They are different technologies that work together.
 
-- **Server-Side Rendering (SSR) is an illusion:** SSR generates raw HTML on the server so the user sees the page quickly instead of a blank white screen. However, the browser still has to download the *entire JavaScript bundle* in the background and attach it to the HTML (a process called "hydration") before the page becomes interactive.
+- **Server-Side Rendering (SSR) is an illusion:** SSR generates raw HTML on the server so the user sees the page quickly instead of a blank white screen. However, the browser still has to download the _entire JavaScript bundle_ in the background and attach it to the HTML (a process called "hydration") before the page becomes interactive.
 - **Server Components are structural:** RSCs are a permanent split in the tree. The code inside a Server Component is literally never sent to the browser. It doesn't need to be hydrated because it isn't interactive.
 
 React uses both simultaneously: RSCs generate the UI tree on the backend, and SSR converts that tree into initial HTML so the page loads instantly.
@@ -68,7 +68,7 @@ React does not wait for your entire page to finish loading before sending this p
 
 1. **The Pipeline Opens:** The moment a user requests a page, the server establishes a connection and immediately starts sending the RSC Payload for the parts of the layout that are ready (like the navbar and footer).
 2. **Suspense Boundaries Hold the Line:** If a Server Component is doing something slow (like `await db.query()`), React doesn't freeze. It places a placeholder (a Suspense fallback) in the payload and keeps streaming the rest of the page.
-3. **Popping in Data:** When the slow database query finally finishes milliseconds or seconds later, the server sends a new chunk down the existing open stream. This chunk contains the missing RSC Payload and an instruction that tells the browser, *"Replace that loading spinner with this new data."*
+3. **Popping in Data:** When the slow database query finally finishes milliseconds or seconds later, the server sends a new chunk down the existing open stream. This chunk contains the missing RSC Payload and an instruction that tells the browser, _"Replace that loading spinner with this new data."_
 
 By streaming this specialized payload instead of HTML or JavaScript, React achieves the holy grail: the server does the heavy lifting, the browser reconstructs the exact React tree without losing state, and the user sees the UI build itself progressively without waiting for a massive bundle to download.
 
@@ -86,7 +86,7 @@ Here is exactly what happens when React encounters a Suspense boundary during th
 
 Imagine a dashboard with a fast sidebar and a slow data grid. You wrap the slow component in `<Suspense>`.
 
-```jsx
+```js
 import { Suspense } from "react";
 import Sidebar from "./Sidebar";
 import SlowDataGrid from "./SlowDataGrid";
@@ -129,7 +129,7 @@ It grabs the `fallback` prop (the `<p id="spinner">`) and uses it as a temporary
 </div>
 ```
 
-*The user now sees the layout and a loading spinner, even though the server is still processing the database query.*
+_The user now sees the layout and a loading spinner, even though the server is still processing the database query._
 
 ### 3. The Resolution and The Swap (The Second Chunk)
 
@@ -171,11 +171,11 @@ Here is how Error Boundaries interact with Server Components and the streaming a
 
 ## The Handoff: From Suspense to Error Boundary
 
-Suspense and Error Boundaries work together like a net. Suspense catches the *pending* state of a Promise, and the Error Boundary catches the *rejected* state.
+Suspense and Error Boundaries work together like a net. Suspense catches the _pending_ state of a Promise, and the Error Boundary catches the _rejected_ state.
 
 When a Server Component throws an error, React stops trying to render that specific component. Instead of crashing the whole server response, React looks up the tree for the nearest Error Boundary.
 
-```jsx
+```js
 import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary"; // Or error.js in Next.js
 import SlowDataGrid from "./SlowDataGrid";
@@ -196,13 +196,13 @@ export default function Dashboard() {
 
 ## How Errors Travel Over the Stream
 
-If a Server Component fails *before* any HTML is sent to the browser, the server simply renders the Error Boundary UI instead of the component.
+If a Server Component fails _before_ any HTML is sent to the browser, the server simply renders the Error Boundary UI instead of the component.
 
 However, because of streaming, the server might have **already sent the Suspense fallback** to the browser. It cannot undo the HTML it already shipped. Here is how React handles an error mid-stream:
 
 1. **The Stream is Interrupted:** The database query inside the Server Component fails.
 2. **Stripping Sensitive Data:** React intercepts the error on the server. Because server errors often contain sensitive information (like database credentials or raw SQL queries), React **strips the error details**. It creates a secure hash (a "digest") of the error.
-3. **Sending the Error Instruction:** Down the exact same HTTP connection, React streams a specialized RSC Payload instruction. Instead of saying, *"Swap the loading spinner with this new HTML,"* it says, *"Swap the loading spinner with the nearest Error Boundary, and pass it this error digest."*
+3. **Sending the Error Instruction:** Down the exact same HTTP connection, React streams a specialized RSC Payload instruction. Instead of saying, _"Swap the loading spinner with this new HTML,"_ it says, _"Swap the loading spinner with the nearest Error Boundary, and pass it this error digest."_
 
 ## The Golden Rule: Error Boundaries MUST be Client Components
 
@@ -217,7 +217,7 @@ They cannot be Server Components. Here is why:
 
 Here is what a standard Error Boundary looks like when paired with a failed Server Component. Notice how it receives the error and a `reset` function provided by the framework to attempt recovery.
 
-```jsx
+```js
 "use client"; // Crucial: Must be a Client Component
 
 import { useEffect } from "react";

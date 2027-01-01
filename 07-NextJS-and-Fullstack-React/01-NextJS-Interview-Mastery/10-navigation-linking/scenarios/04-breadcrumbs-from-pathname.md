@@ -4,7 +4,7 @@
 
 **Approach:** Derive breadcrumb segments from `usePathname()`, splitting on `/`, and pair each segment with a human-readable label sourced from a small central map (falling back to a title-cased version of the raw segment for anything not explicitly labeled) — this keeps breadcrumbs correct automatically as routes are added, at the small cost of maintaining the label map for anything that shouldn't just be its raw slug.
 
-```tsx
+```js
 'use client';
 
 import Link from 'next/link';
@@ -55,4 +55,4 @@ export function Breadcrumbs() {
 }
 ```
 
-A worthwhile follow-up discussion point: this approach requires `usePathname`, so `Breadcrumbs` must be a Client Component. If the label map needs to include dynamic data (e.g., showing the actual member's *name* instead of `#42`), that data has to be fetched server-side and passed down as a prop from the page, since a Client Component reading only the raw pathname has no way to resolve `42` into `"Jordan Lee"` without an extra client-side fetch — an alternative worth raising is composing breadcrumbs from `params` passed down through each nested layout instead of parsing `usePathname`, trading automatic-from-URL simplicity for the ability to inject resolved names at each level.
+A worthwhile follow-up discussion point: this approach requires `usePathname`, so `Breadcrumbs` must be a Client Component. If the label map needs to include dynamic data (e.g., showing the actual member's _name_ instead of `#42`), that data has to be fetched server-side and passed down as a prop from the page, since a Client Component reading only the raw pathname has no way to resolve `42` into `"Jordan Lee"` without an extra client-side fetch — an alternative worth raising is composing breadcrumbs from `params` passed down through each nested layout instead of parsing `usePathname`, trading automatic-from-URL simplicity for the ability to inject resolved names at each level.

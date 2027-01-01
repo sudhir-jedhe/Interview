@@ -2,16 +2,11 @@
 
 Provides extra description.
 
-```jsx
+```js
 <>
-  <input
-    id="email"
-    aria-describedby="email-help"
-  />
+  <input id="email" aria-describedby="email-help" />
 
-  <p id="email-help">
-    Enter your work email
-  </p>
+  <p id="email-help">Enter your work email</p>
 </>
 ```
 
@@ -22,5 +17,4 @@ Email edit field
 Enter your work email
 ```
 
-***
-
+---

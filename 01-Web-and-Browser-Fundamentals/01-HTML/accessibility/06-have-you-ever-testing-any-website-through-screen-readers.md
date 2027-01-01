@@ -161,13 +161,11 @@ Check:
 
 React implementation:
 
-```jsx
+```js
 function LoginForm() {
   return (
     <form>
-      <label htmlFor="username">
-        Username
-      </label>
+      <label htmlFor="username">Username</label>
 
       <input
         id="username"
@@ -176,9 +174,7 @@ function LoginForm() {
         autoComplete="username"
       />
 
-      <label htmlFor="password">
-        Password
-      </label>
+      <label htmlFor="password">Password</label>
 
       <input
         id="password"
@@ -187,9 +183,7 @@ function LoginForm() {
         autoComplete="current-password"
       />
 
-      <button type="submit">
-        Login
-      </button>
+      <button type="submit">Login</button>
     </form>
   );
 }
@@ -225,11 +219,9 @@ Expected error announcement:
 React implementation:
 
 ```javascript
-{error && (
-  <p role="alert">
-    {error}
-  </p>
-)}
+{
+  error && <p role="alert">{error}</p>;
+}
 ```
 
 For a validation error associated with an individual field:

@@ -13,7 +13,7 @@ npm install @tanstack/react-table @tanstack/react-virtual
 
 ### 2. Complete Virtualized Accessible Data Table Component (`DataTable.tsx`)
 
-```tsx
+```js
 import React, { useRef, useMemo, useState } from 'react';
 import {
   useReactTable,
@@ -246,7 +246,7 @@ export function DataTable<TData>({
 
 ### 3. Usage Example with Column Definitions & 10,000 Rows
 
-```tsx
+```js
 import React, { useMemo } from 'react';
 import { ColumnDef } from '@tanstack/react-table';
 import { DataTable } from './DataTable';
@@ -344,8 +344,8 @@ export function EmployeeDashboard() {
 
 ### Key Accessibility & Performance Highlights
 
-* **WAI-ARIA `aria-sort`:** Header columns expose `"ascending"`, `"descending"`, or `"none"` dynamically, ensuring screen readers (NVDA, VoiceOver) announce sorting changes immediately.
-* **Hidden `<caption>`:** Enables screen reader users jumping to the table to instantly know what tabular context they are viewing.
-* **Scrollable Region Landmark:** The container `<div>` has `role="region"`, `tabIndex={0}`, and an accessible label so keyboard-only users can focus and scroll the virtual window using directional arrows.
-* **Live Announcement (`aria-live="polite"`):** Filter state updates dynamically announce how many matching rows exist without stealing focus.
-* **`paddingTop` / `paddingBottom` Spacers:** Maintains native browser scrollbar physics and momentum scrolling across 10,000+ rows while keeping DOM nodes under ~30 active elements.
+- **WAI-ARIA `aria-sort`:** Header columns expose `"ascending"`, `"descending"`, or `"none"` dynamically, ensuring screen readers (NVDA, VoiceOver) announce sorting changes immediately.
+- **Hidden `<caption>`:** Enables screen reader users jumping to the table to instantly know what tabular context they are viewing.
+- **Scrollable Region Landmark:** The container `<div>` has `role="region"`, `tabIndex={0}`, and an accessible label so keyboard-only users can focus and scroll the virtual window using directional arrows.
+- **Live Announcement (`aria-live="polite"`):** Filter state updates dynamically announce how many matching rows exist without stealing focus.
+- **`paddingTop` / `paddingBottom` Spacers:** Maintains native browser scrollbar physics and momentum scrolling across 10,000+ rows while keeping DOM nodes under ~30 active elements.

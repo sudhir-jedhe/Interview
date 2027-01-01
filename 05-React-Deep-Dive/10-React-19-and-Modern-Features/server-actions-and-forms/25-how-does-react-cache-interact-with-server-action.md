@@ -6,19 +6,19 @@ Understanding how `React.cache()` interacts with Server Action revalidation (suc
 
 1. **`React.cache()` is Request-Scoped (Memoization per Render Pass):**
 
-* It is scoped strictly to a single incoming HTTP request/render cycle on the server.
-* Its job is deduplication (e.g., preventing three different Server Components on the same page from running the same DB query 3 times during one render pass).
-* It is automatically instantiated at the beginning of a server render and garbage-collected as soon as that render request finishes.
+- It is scoped strictly to a single incoming HTTP request/render cycle on the server.
+- Its job is deduplication (e.g., preventing three different Server Components on the same page from running the same DB query 3 times during one render pass).
+- It is automatically instantiated at the beginning of a server render and garbage-collected as soon as that render request finishes.
 
 1. **Server Action Revalidation (`revalidatePath` / `revalidateTag`):**
 
-* Invalidates persistent/shared data caches (like Next.js Data Cache or full-route cache).
-* Instructs the server to re-render the Server Component tree with fresh data for the client.
+- Invalidates persistent/shared data caches (like Next.js Data Cache or full-route cache).
+- Instructs the server to re-render the Server Component tree with fresh data for the client.
 
 1. **`useOptimistic` (Client-Side Speculative Branch):**
 
-* Lives in the browser Fiber tree.
-* Renders the speculative state instantly during the transition and maintains it until the server response stream commits.
+- Lives in the browser Fiber tree.
+- Renders the speculative state instantly during the transition and maintains it until the server response stream commits.
 
 ---
 
@@ -59,38 +59,36 @@ Understanding how `React.cache()` interacts with Server Action revalidation (suc
 
 ```typescript
 // lib/data.ts
-import { cache } from 'react';
-import db from '@/lib/db';
+import { cache } from "react";
+import db from "@/lib/db";
 
 // React.cache deduplicates calls within the SAME render pass
 export const getTasks = cache(async (userId: string) => {
   return await db.task.findMany({ where: { userId } });
 });
-
 ```
 
 #### 2. Server Action Revalidating Path
 
 ```typescript
 // app/actions/tasks.ts
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import db from '@/lib/db';
+import { revalidatePath } from "next/cache";
+import db from "@/lib/db";
 
 export async function deleteTaskAction(taskId: string) {
   await db.task.delete({ where: { id: taskId } });
 
   // Purges the persistent route cache.
   // Causes Next.js / RSC to trigger a new render pass of the page.
-  revalidatePath('/tasks');
+  revalidatePath("/tasks");
 }
-
 ```
 
 #### 3. Client Component with `useOptimistic`
 
-```tsx
+```js
 // app/tasks/TaskListClient.tsx
 'use client';
 
@@ -139,14 +137,14 @@ export function TaskListClient({ initialTasks }: { initialTasks: Task[] }) {
 
 ### Key Behavioral Guarantees & Edge Cases
 
-* **`React.cache()` Never Serves Stale Data Post-Revalidation:**
-Because `React.cache()` is strictly request-bound, it **does not survive across requests**. When a Server Action calls `revalidatePath()`, the subsequent RSC render runs in a brand-new request lifecycle with a clean memoization cache.
-* **No Cache Collision Between Users:**
-`React.cache()` creates an isolated memory map per request. One user’s mutation and subsequent revalidation will never pollute or read another concurrent user's `React.cache()` state.
-* **Smooth Hand-off (No UI Flicker):**
-Because the mutation is wrapped inside a transition (`startTransition`), React keeps the optimistic UI rendered until the entire server re-render completes and streams down. When the new tree arrives, `useOptimistic` switches from the temporary optimistic state to the new server payload in a single synchronous commit—preventing layout flashes.
-* **Rollback on Action Failure:**
-If the Server Action fails before reaching `revalidatePath` (e.g., database constraint error), the action returns or throws. The transition finishes without new RSC data, and `useOptimistic` automatically drops its branch and snaps back to the original `initialTasks`.
+- **`React.cache()` Never Serves Stale Data Post-Revalidation:**
+  Because `React.cache()` is strictly request-bound, it **does not survive across requests**. When a Server Action calls `revalidatePath()`, the subsequent RSC render runs in a brand-new request lifecycle with a clean memoization cache.
+- **No Cache Collision Between Users:**
+  `React.cache()` creates an isolated memory map per request. One user’s mutation and subsequent revalidation will never pollute or read another concurrent user's `React.cache()` state.
+- **Smooth Hand-off (No UI Flicker):**
+  Because the mutation is wrapped inside a transition (`startTransition`), React keeps the optimistic UI rendered until the entire server re-render completes and streams down. When the new tree arrives, `useOptimistic` switches from the temporary optimistic state to the new server payload in a single synchronous commit—preventing layout flashes.
+- **Rollback on Action Failure:**
+  If the Server Action fails before reaching `revalidatePath` (e.g., database constraint error), the action returns or throws. The transition finishes without new RSC data, and `useOptimistic` automatically drops its branch and snaps back to the original `initialTasks`.
 
 ---
 

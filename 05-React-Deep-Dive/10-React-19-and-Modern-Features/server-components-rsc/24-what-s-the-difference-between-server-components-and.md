@@ -39,19 +39,19 @@ To create a Client Component in modern React (like in the Next.js App Router), y
 
 ## Quick Comparison
 
-| Feature                       | Server Components      | Client Components    |
-| ----------------------------- | ---------------------- | -------------------- |
-| **Execution Environment**     | Server                 | Browser (Client)     |
-| **Directive Needed?**         | No (Default)           | Yes (`"use client"`) |
-| **State (`useState`)**        | ❌ No                   | ✅ Yes                |
-| **Interactivity (`onClick`)** | ❌ No                   | ✅ Yes                |
-| **Access Backend/DB**         | ✅ Yes                  | ❌ No (Needs API)     |
-| **Access `window**`           | ❌ No                   | ✅ Yes                |
-| **Affects Bundle Size?**      | ❌ No (Zero JS shipped) | ✅ Yes                |
+| Feature                       | Server Components       | Client Components    |
+| ----------------------------- | ----------------------- | -------------------- |
+| **Execution Environment**     | Server                  | Browser (Client)     |
+| **Directive Needed?**         | No (Default)            | Yes (`"use client"`) |
+| **State (`useState`)**        | ❌ No                   | ✅ Yes               |
+| **Interactivity (`onClick`)** | ❌ No                   | ✅ Yes               |
+| **Access Backend/DB**         | ✅ Yes                  | ❌ No (Needs API)    |
+| **Access `window**`           | ❌ No                   | ✅ Yes               |
+| **Affects Bundle Size?**      | ❌ No (Zero JS shipped) | ✅ Yes               |
 
 ## The Golden Rule of Composition
 
-You do not build an app using *only* Server Components or *only* Client Components. You weave them together.
+You do not build an app using _only_ Server Components or _only_ Client Components. You weave them together.
 
 The standard architecture is to keep your application primarily Server Components (for fast loading and data fetching) and only sprinkle in Client Components at the "leaves" of your component tree where you actually need interactivity.
 
@@ -65,7 +65,7 @@ However, because the Server Component runs on the backend and the Client Compone
 
 Here is a standard pattern where a Server Component fetches secure data and passes it to an interactive Client Component.
 
-```jsx
+```js
 // 1. page.js (Server Component)
 import InteractiveChart from "./InteractiveChart";
 
@@ -83,7 +83,7 @@ export default async function Dashboard() {
 }
 ```
 
-```jsx
+```js
 // 2. InteractiveChart.js (Client Component)
 "use client"; // Marks this for the browser
 
@@ -133,9 +133,9 @@ You cannot pass anything that relies on the execution environment or memory refe
 
 I mentioned you cannot pass standard functions across the boundary. However, React 19 introduced a massive exception: **Server Actions**.
 
-If you mark an async function with the `"use server"` directive, React will serialize it into a hidden API endpoint. You *can* pass this specific type of function to a Client Component as a prop.
+If you mark an async function with the `"use server"` directive, React will serialize it into a hidden API endpoint. You _can_ pass this specific type of function to a Client Component as a prop.
 
-```jsx
+```js
 // ServerComponent.js
 import { ClientForm } from "./ClientForm";
 
@@ -161,7 +161,7 @@ If you have a Client Component and you try to `import` a Server Component direct
 
 Because the Client Component needs to be bundled and sent to the browser, any file it imports gets bundled and sent to the browser right along with it. Your secure server code is now exposed to the client, and React will likely throw an error if you try to use server-only modules like `fs` or `mysql`.
 
-```jsx
+```js
 // ❌ THE WRONG WAY
 "use client";
 import ServerSideWidget from "./ServerSideWidget"; // React will complain or convert this!
@@ -179,13 +179,13 @@ export default function InteractiveLayout() {
 
 To get around this, you use the `children` prop to create a "hole" in your Client Component.
 
-Instead of the Client Component importing the Server Component, a **Parent Server Component** imports *both* of them, and passes the Server Component into the Client Component's hole.
+Instead of the Client Component importing the Server Component, a **Parent Server Component** imports _both_ of them, and passes the Server Component into the Client Component's hole.
 
 ### Step 1: Create the Client Component wrapper
 
 This component handles the interactivity but doesn't care what goes inside it. It just accepts `children`.
 
-```jsx
+```js
 // 1. ClientWrapper.js
 "use client";
 
@@ -211,7 +211,7 @@ export default function ExpandableSection({ children }) {
 
 Now, in a Server Component (like a Next.js Page), you bring them together. You render the Client Component and pass the Server Component inside it as a child.
 
-```jsx
+```js
 // 2. page.js (Server Component)
 import ExpandableSection from "./ClientWrapper";
 import SecureDatabaseList from "./SecureDatabaseList"; // This is a Server Component
@@ -257,7 +257,7 @@ This creates a "client boundary." When your Server Component imports your wrappe
 
 Create a new file in your project (e.g., `components/SliderWrapper.js`). Put `"use client"` at the very top, and pass all props straight through to the third-party component.
 
-```jsx
+```js
 // components/SliderWrapper.js
 "use client";
 
@@ -274,7 +274,7 @@ export default function SliderWrapper(props) {
 
 Now, inside your Server Component, completely ignore the NPM package. Import your wrapper instead.
 
-```jsx
+```js
 // app/page.js (Server Component)
 import SliderWrapper from "../components/SliderWrapper";
 
@@ -318,7 +318,7 @@ If you are using Next.js (which is the most common environment for Server Compon
 
 You take the wrapper component you created in the previous step and import it dynamically with the `{ ssr: false }` flag.
 
-```jsx
+```js
 // app/page.js
 import dynamic from "next/dynamic";
 
@@ -349,7 +349,7 @@ Because `useEffect` **only runs on the client** and is ignored on the server, yo
 
 ### Step 1: Create a `useIsMounted` hook
 
-```jsx
+```js
 // hooks/useIsMounted.js
 import { useState, useEffect } from "react";
 
@@ -369,7 +369,7 @@ export function useIsMounted() {
 
 In your wrapper component, you check if the component has mounted. If it hasn't (meaning it's currently on the server), you return `null` or a loading skeleton.
 
-```jsx
+```js
 // components/MapWrapper.js
 "use client";
 
@@ -405,7 +405,7 @@ By splitting components into **Server Components** and **Client Components**, Re
 | **Execution Location**    | Executed **only on the server** (at build time or per request).                            | Rendered on the server (SSR HTML) and **hydrated on the client**.                   |
 | **Bundle Size Impact**    | **0 KB added to JS bundle**. Code & dependencies stay on server.                           | Adds JavaScript code and imported npm dependencies to the client bundle.            |
 | **Data Fetching**         | Can directly access databases, file systems, or private microservices using `async/await`. | Fetches data via client-side APIs (`fetch`, SWR, TanStack Query) or Server Actions. |
-| **Interactivity & State** | ❌ Cannot use `useState`, `useEffect`, or event listeners (`onClick`).                      | ✅ Can use all React Hooks (`useState`, `useEffect`, `useReducer`) and DOM events.   |
+| **Interactivity & State** | ❌ Cannot use `useState`, `useEffect`, or event listeners (`onClick`).                     | ✅ Can use all React Hooks (`useState`, `useEffect`, `useReducer`) and DOM events.  |
 | **Security**              | Safe for private tokens, database keys, and sensitive business logic.                      | Code is exposed to the browser bundle; no private API secrets allowed.              |
 
 ---
@@ -416,9 +416,9 @@ By splitting components into **Server Components** and **Client Components**, Re
 
 Server components are async functions that run entirely on the server. They can query databases directly without exposing API routes or secret keys to the browser:
 
-```tsx
+```js
 // ProductList.tsx (Server Component by default)
-import { db } from '@/lib/db'; // Direct database connection
+import { db } from "@/lib/db"; // Direct database connection
 
 export async function ProductList() {
   // Query database directly on the server — zero client bundle overhead!
@@ -437,18 +437,17 @@ export async function ProductList() {
     </div>
   );
 }
-
 ```
 
 ### Client Component (`'use client'`)
 
 When interactive UI elements, browser APIs, or React state hooks are needed, add the `'use client'` directive at the top of the file:
 
-```tsx
+```js
 // AddToCartButton.tsx (Client Component)
-'use client'; // Marks this file and its imports as client boundary
+"use client"; // Marks this file and its imports as client boundary
 
-import { useState } from 'react';
+import { useState } from "react";
 
 export function AddToCartButton({ productId }: { productId: string }) {
   const [isAdded, setIsAdded] = useState(false);
@@ -460,11 +459,10 @@ export function AddToCartButton({ productId }: { productId: string }) {
 
   return (
     <button onClick={handleClick}>
-      {isAdded ? 'Added to Cart!' : 'Add to Cart'}
+      {isAdded ? "Added to Cart!" : "Add to Cart"}
     </button>
   );
 }
-
 ```
 
 ---
@@ -477,11 +475,11 @@ Server Components can import and render Client Components directly. However, a *
 
 To nest a Server Component inside a Client Component (e.g., a modal or layout wrapper), pass it via the `children` prop:
 
-```tsx
+```js
 // ModalWrapper.tsx (Client Component)
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
 export function ModalWrapper({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -495,8 +493,8 @@ export function ModalWrapper({ children }: { children: React.ReactNode }) {
 }
 
 // Page.tsx (Server Component - Parent)
-import { ModalWrapper } from './ModalWrapper';
-import { ProductList } from './ProductList'; // Server Component
+import { ModalWrapper } from "./ModalWrapper";
+import { ProductList } from "./ProductList"; // Server Component
 
 export default async function Page() {
   return (
@@ -506,7 +504,6 @@ export default async function Page() {
     </ModalWrapper>
   );
 }
-
 ```
 
 ---

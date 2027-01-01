@@ -57,7 +57,7 @@ npm i jest-axe
 
 Example test:
 
-```jsx
+```js
 import { axe } from "jest-axe";
 
 test("Form is accessible", async () => {
@@ -248,4 +248,3 @@ Used by:
 - Vercel
 
 ---
-

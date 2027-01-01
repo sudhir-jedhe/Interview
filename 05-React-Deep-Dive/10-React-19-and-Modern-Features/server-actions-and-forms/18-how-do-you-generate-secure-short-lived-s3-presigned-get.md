@@ -14,12 +14,12 @@ Use `@aws-sdk/client-s3` and `@aws-sdk/s3-request-presigner` to create the signe
 
 ```typescript
 // app/actions/documents.ts
-'use server';
+"use server";
 
-import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { auth } from '@/lib/auth';
-import db from '@/lib/db';
+import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { auth } from "@/lib/auth";
+import db from "@/lib/db";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -36,11 +36,13 @@ export type DownloadResult =
 /**
  * Validates user permissions and generates a short-lived S3 download URL.
  */
-export async function getDocumentDownloadUrlAction(documentId: string): Promise<DownloadResult> {
+export async function getDocumentDownloadUrlAction(
+  documentId: string,
+): Promise<DownloadResult> {
   // 1. Authenticate the user
   const session = await auth();
   if (!session?.user?.id) {
-    return { success: false, error: 'Unauthorized. Please sign in.' };
+    return { success: false, error: "Unauthorized. Please sign in." };
   }
 
   // 2. Fetch record and verify authorization/ownership
@@ -50,18 +52,21 @@ export async function getDocumentDownloadUrlAction(documentId: string): Promise<
   });
 
   if (!document) {
-    return { success: false, error: 'Document not found.' };
+    return { success: false, error: "Document not found." };
   }
 
   if (document.userId !== session.user.id) {
-    return { success: false, error: 'Access denied: You do not own this document.' };
+    return {
+      success: false,
+      error: "Access denied: You do not own this document.",
+    };
   }
 
   try {
     // 3. Configure GetObjectCommand with content-disposition override
     // Forces browser download prompt with the original filename
     const safeFileName = encodeURIComponent(document.fileName);
-    
+
     const command = new GetObjectCommand({
       Bucket: process.env.AWS_S3_BUCKET_NAME!,
       Key: document.s3Key,
@@ -77,11 +82,10 @@ export async function getDocumentDownloadUrlAction(documentId: string): Promise<
       fileName: document.fileName,
     };
   } catch (error: any) {
-    console.error('Failed to generate presigned GET URL:', error);
-    return { success: false, error: 'Unable to prepare download link.' };
+    console.error("Failed to generate presigned GET URL:", error);
+    return { success: false, error: "Unable to prepare download link." };
   }
 }
-
 ```
 
 ---
@@ -90,7 +94,7 @@ export async function getDocumentDownloadUrlAction(documentId: string): Promise<
 
 Invoke the Server Action inside a React transition, and dynamically trigger the download in the browser without leaving the page:
 
-```tsx
+```js
 // app/components/DownloadDocumentButton.tsx
 'use client';
 
@@ -170,16 +174,15 @@ const viewCommand = new GetObjectCommand({
   Bucket: process.env.AWS_S3_BUCKET_NAME!,
   Key: document.s3Key,
   ResponseContentDisposition: `inline; filename="${safeFileName}"`,
-  ResponseContentType: 'application/pdf', // Explicit MIME override
+  ResponseContentType: "application/pdf", // Explicit MIME override
 });
-
 ```
 
 ---
 
 ### Security Best Practices Checklist
 
-* **Zero Direct Bucket Access:** Keep S3 bucket settings strictly private with **Block All Public Access** enabled. All client access should resolve through temporary presigned tokens.
-* **Tight Expiration Window (60–120s):** For programmatic downloads triggered immediately via JavaScript, keep the TTL between 60 to 120 seconds. Longer expirations increase the window for link-sharing or token leakage.
-* **Strict Multi-Tenant Checks:** Always query the document record by `(id, userId)` or check permissions before creating the command. Never sign URLs based solely on a client-provided S3 key path.
-* **Sanitize Filenames:** Sanitize `fileName` strings and encode them inside `ResponseContentDisposition` to prevent header injection attacks.
+- **Zero Direct Bucket Access:** Keep S3 bucket settings strictly private with **Block All Public Access** enabled. All client access should resolve through temporary presigned tokens.
+- **Tight Expiration Window (60–120s):** For programmatic downloads triggered immediately via JavaScript, keep the TTL between 60 to 120 seconds. Longer expirations increase the window for link-sharing or token leakage.
+- **Strict Multi-Tenant Checks:** Always query the document record by `(id, userId)` or check permissions before creating the command. Never sign URLs based solely on a client-provided S3 key path.
+- **Sanitize Filenames:** Sanitize `fileName` strings and encode them inside `ResponseContentDisposition` to prevent header injection attacks.

@@ -7,7 +7,7 @@
 
 ## The broken assumption
 
-```jsx
+```js
 class ErrorBoundary extends React.Component {
   state = { hasError: false };
   static getDerivedStateFromError() {
@@ -20,7 +20,7 @@ class ErrorBoundary extends React.Component {
 
 function RiskyButton() {
   function handleClick() {
-    throw new Error('Payment validation failed');
+    throw new Error("Payment validation failed");
   }
   return <button onClick={handleClick}>Pay now</button>;
 }
@@ -38,7 +38,7 @@ Clicking the button throws an **uncaught** exception in the console. The boundar
 
 ## The correct fix: `try/catch` in the handler
 
-```jsx
+```js
 function RiskyButton() {
   const [error, setError] = useState(null);
 
@@ -54,7 +54,11 @@ function RiskyButton() {
   return (
     <div>
       <button onClick={handleClick}>Pay now</button>
-      {error && <p role="alert" className="error-text">{error}</p>}
+      {error && (
+        <p role="alert" className="error-text">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -71,4 +75,4 @@ function App() {
 **Notes:**
 
 - The boundary is still useful here as a safety net for genuinely unexpected render errors elsewhere in the tree — it just isn't the right tool for expected, user-triggered failures like a validation error in a click handler.
-- If you want a *single, uniform* error UI for both render errors and event-handler errors, catch the event handler's error, store it in state, then `throw` it during the next render (`if (error) throw error;`). That converts it into a render-phase error the boundary above genuinely can catch — this is what `react-error-boundary`'s `useErrorHandler` does under the hood.
+- If you want a _single, uniform_ error UI for both render errors and event-handler errors, catch the event handler's error, store it in state, then `throw` it during the next render (`if (error) throw error;`). That converts it into a render-phase error the boundary above genuinely can catch — this is what `react-error-boundary`'s `useErrorHandler` does under the hood.

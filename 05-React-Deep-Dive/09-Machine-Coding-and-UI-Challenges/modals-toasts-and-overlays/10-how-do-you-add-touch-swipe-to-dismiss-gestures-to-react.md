@@ -8,7 +8,7 @@ Using Pointer Events handles both touch screens and mouse drag interactions with
 
 #### 1. The Swipeable Undo Toast Item Component
 
-```tsx
+```js
 // app/components/SwipeableUndoToast.tsx
 'use client';
 
@@ -59,7 +59,7 @@ export function SwipeableUndoToast({
     if (!isDraggingRef.current || startXRef.current === null) return;
 
     const deltaX = e.clientX - startXRef.current;
-    
+
     // Allow swiping only to the right (positive deltaX)
     if (deltaX > 0 && toastRef.current) {
       currentDeltaXRef.current = deltaX;
@@ -173,7 +173,6 @@ export function SwipeableUndoToast({
 .animate-slide-in {
   animation: slide-in-right 0.25s ease-out forwards;
 }
-
 ```
 
 ---
@@ -182,7 +181,7 @@ export function SwipeableUndoToast({
 
 Pass `onDismiss` down so that swiping the toast instantly commits the deletion to the server without waiting for the remainder of the countdown timer:
 
-```tsx
+```js
 // app/components/ToastContainer.tsx
 'use client';
 
@@ -231,7 +230,7 @@ export function ToastContainer({
 
 ### Core Performance & UX Principles
 
-* **`touch-action: none` (or `touch-none` in Tailwind):** Prevents default browser scrolling/gestures from conflicting with the horizontal drag on mobile devices.
-* **Direct DOM Manipulation via `ref`:** Updating `transform` directly inside `handlePointerMove` bypasses React's render loop entirely during the drag, avoiding dropped frames.
-* **`setPointerCapture`:** Guarantees that dragging remains tracked even if the user's cursor or finger moves outside the bounds of the toast element before release.
-* **Instant Immediate Commit on Dismiss:** When dismissed via swipe, call `clearTimeout` on the pending timer and invoke the Server Action immediately so the database mutation isn't delayed.
+- **`touch-action: none` (or `touch-none` in Tailwind):** Prevents default browser scrolling/gestures from conflicting with the horizontal drag on mobile devices.
+- **Direct DOM Manipulation via `ref`:** Updating `transform` directly inside `handlePointerMove` bypasses React's render loop entirely during the drag, avoiding dropped frames.
+- **`setPointerCapture`:** Guarantees that dragging remains tracked even if the user's cursor or finger moves outside the bounds of the toast element before release.
+- **Instant Immediate Commit on Dismiss:** When dismissed via swipe, call `clearTimeout` on the pending timer and invoke the Server Action immediately so the database mutation isn't delayed.

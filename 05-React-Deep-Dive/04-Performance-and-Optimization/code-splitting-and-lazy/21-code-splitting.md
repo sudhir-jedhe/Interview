@@ -49,13 +49,9 @@ Example:
 ```javascript
 import React, { Suspense } from "react";
 
-const Dashboard = React.lazy(
-  () => import("./Dashboard")
-);
+const Dashboard = React.lazy(() => import("./Dashboard"));
 
-const Reports = React.lazy(
-  () => import("./Reports")
-);
+const Reports = React.lazy(() => import("./Reports"));
 
 function App() {
   return (
@@ -77,17 +73,11 @@ This is one of the most useful approaches for enterprise applications.
 import React, { Suspense } from "react";
 import { Routes, Route } from "react-router";
 
-const Dashboard = React.lazy(
-  () => import("./pages/Dashboard")
-);
+const Dashboard = React.lazy(() => import("./pages/Dashboard"));
 
-const Reports = React.lazy(
-  () => import("./pages/Reports")
-);
+const Reports = React.lazy(() => import("./pages/Reports"));
 
-const Payments = React.lazy(
-  () => import("./pages/Payments")
-);
+const Payments = React.lazy(() => import("./pages/Payments"));
 
 function App() {
   return (
@@ -115,9 +105,7 @@ function App() {
 With React Router Data Mode, you can use route-level `lazy`.
 
 ```javascript
-import {
-  createBrowserRouter
-} from "react-router";
+import { createBrowserRouter } from "react-router";
 
 const router = createBrowserRouter([
   {
@@ -126,9 +114,9 @@ const router = createBrowserRouter([
       const module = await import("./pages/Dashboard");
 
       return {
-        Component: module.default
+        Component: module.default,
       };
-    }
+    },
   },
   {
     path: "/reports",
@@ -136,10 +124,10 @@ const router = createBrowserRouter([
       const module = await import("./pages/Reports");
 
       return {
-        Component: module.default
+        Component: module.default,
       };
-    }
-  }
+    },
+  },
 ]);
 ```
 
@@ -219,12 +207,10 @@ Sometimes a page is already loaded, but a particular component is expensive.
 
 For example, load a large investment chart only when the user requests it.
 
-```jsx
+```js
 import React, { lazy, Suspense, useState } from "react";
 
-const InvestmentChart = lazy(
-  () => import("./InvestmentChart")
-);
+const InvestmentChart = lazy(() => import("./InvestmentChart"));
 
 function Portfolio() {
   const [showChart, setShowChart] = useState(false);
@@ -233,9 +219,7 @@ function Portfolio() {
     <>
       <h2>Investment Portfolio</h2>
 
-      <button onClick={() => setShowChart(true)}>
-        View Performance Chart
-      </button>
+      <button onClick={() => setShowChart(true)}>View Performance Chart</button>
 
       {showChart && (
         <Suspense fallback={<p>Loading chart...</p>}>
@@ -284,7 +268,7 @@ What happens if a user navigates to Reports and the network fails while download
 
 Use an Error Boundary around the lazy-loaded component.
 
-```jsx
+```js
 import React from "react";
 
 class ChunkErrorBoundary extends React.Component {
@@ -501,12 +485,15 @@ function App() {
 1. **User opens **`/dashboard`
 
    Browser downloads the application shell and dashboard chunk.
+
 2. **Dashboard renders**
 
    Other feature chunks are not required yet.
+
 3. **User opens **`/reports`
 
    Reports chunk is downloaded.
+
 4. **Reports renders**
 
    Previously downloaded shared chunks can be reused.
@@ -528,16 +515,12 @@ Your investment dashboard contains:
 
 The user initially needs only the portfolio summary.
 
-```jsx
+```js
 import React, { lazy, Suspense, useState } from "react";
 
-const InvestmentChart = lazy(
-  () => import("./InvestmentChart")
-);
+const InvestmentChart = lazy(() => import("./InvestmentChart"));
 
-const PDFViewer = lazy(
-  () => import("./PDFViewer")
-);
+const PDFViewer = lazy(() => import("./PDFViewer"));
 
 function Portfolio() {
   const [showChart, setShowChart] = useState(false);
@@ -549,9 +532,7 @@ function Portfolio() {
 
       <PortfolioSummary />
 
-      <button onClick={() => setShowChart(true)}>
-        View Chart
-      </button>
+      <button onClick={() => setShowChart(true)}>View Chart</button>
 
       {showChart && (
         <Suspense fallback={<p>Loading chart...</p>}>
@@ -559,9 +540,7 @@ function Portfolio() {
         </Suspense>
       )}
 
-      <button onClick={() => setShowPDF(true)}>
-        View Report
-      </button>
+      <button onClick={() => setShowPDF(true)}>View Report</button>
 
       {showPDF && (
         <Suspense fallback={<p>Loading PDF viewer...</p>}>
@@ -660,7 +639,7 @@ Unable to load Reports.
 
 ### **Implementation**
 
-```jsx
+```js
 import React from "react";
 
 class ErrorBoundary extends React.Component {
@@ -668,7 +647,7 @@ class ErrorBoundary extends React.Component {
     super(props);
 
     this.state = {
-      hasError: false
+      hasError: false,
     };
   }
 
@@ -685,11 +664,7 @@ class ErrorBoundary extends React.Component {
       return (
         <div>
           <h2>Something went wrong.</h2>
-          <button
-            onClick={() =>
-              this.setState({ hasError: false })
-            }
-          >
+          <button onClick={() => this.setState({ hasError: false })}>
             Try Again
           </button>
         </div>
@@ -704,9 +679,7 @@ class ErrorBoundary extends React.Component {
 ### **Combine Error Boundary + Suspense + Lazy**
 
 ```javascript
-const Reports = React.lazy(
-  () => import("./Reports")
-);
+const Reports = React.lazy(() => import("./Reports"));
 
 function ReportsPage() {
   return (
@@ -774,9 +747,9 @@ export default defineConfig({
       filename: "stats.html",
       open: true,
       gzipSize: true,
-      brotliSize: true
-    })
-  ]
+      brotliSize: true,
+    }),
+  ],
 });
 ```
 
@@ -859,8 +832,7 @@ The same import promise can be reused when `React.lazy` renders the component.
 ### **Example: Prefetch on idle**
 
 ```javascript
-const loadInvestments = () =>
-  import("./Investments");
+const loadInvestments = () => import("./Investments");
 
 if ("requestIdleCallback" in window) {
   window.requestIdleCallback(() => {
@@ -977,7 +949,7 @@ Submit answers
 
 I’ll build this as a **Vite + React banking dashboard project** with five independently lazy-loaded routes, a separately lazy-loaded investment chart, isolated Suspense fallbacks, feature-level error handling, and a Vite bundle analyzer that generates an HTML treemap report.
 
-The five routes will be Dashboard, Accounts, Transactions, Investments, and Payments. I’ll use mock data so the project runs without a backend. 
+The five routes will be Dashboard, Accounts, Transactions, Investments, and Payments. I’ll use mock data so the project runs without a backend.
 
 # **Northstar Banking Dashboard**
 

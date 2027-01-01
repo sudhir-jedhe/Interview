@@ -6,11 +6,8 @@ Many candidates confuse these.
 
 Memoizes a **value**.
 
-```jsx
-const value = useMemo(
-  () => expensiveCalculation(data),
-  [data]
-);
+```js
+const value = useMemo(() => expensiveCalculation(data), [data]);
 ```
 
 Returns:
@@ -19,19 +16,16 @@ Returns:
 Cached Result
 ```
 
-***
+---
 
 ## useCallback
 
 Memoizes a **function**.
 
-```jsx
-const handleClick =
-  useCallback(() => {
-
-    console.log("Clicked");
-
-  }, []);
+```js
+const handleClick = useCallback(() => {
+  console.log("Clicked");
+}, []);
 ```
 
 Returns:
@@ -40,5 +34,4 @@ Returns:
 Cached Function Reference
 ```
 
-***
-
+---

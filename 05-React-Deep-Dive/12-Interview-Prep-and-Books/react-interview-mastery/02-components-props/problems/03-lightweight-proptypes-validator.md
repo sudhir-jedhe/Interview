@@ -17,7 +17,7 @@ Each validator is a plain function of shape `(props, propName, componentName) =>
 
 ## Solution
 
-```jsx
+```js
 // --- validator factory: wraps a raw type-check into the (props, propName, componentName) shape ---
 function createValidator(typeName, checkFn) {
   const validator = (props, propName, componentName) => {
@@ -41,17 +41,23 @@ function createValidator(typeName, checkFn) {
 }
 
 const PropTypes = {
-  string: createValidator('string', (v) => typeof v === 'string'),
-  number: createValidator('number', (v) => typeof v === 'number' && !Number.isNaN(v)),
-  bool: createValidator('bool', (v) => typeof v === 'boolean'),
-  func: createValidator('func', (v) => typeof v === 'function'),
-  array: createValidator('array', (v) => Array.isArray(v)),
-  object: createValidator('object', (v) => typeof v === 'object' && v !== null && !Array.isArray(v)),
+  string: createValidator("string", (v) => typeof v === "string"),
+  number: createValidator(
+    "number",
+    (v) => typeof v === "number" && !Number.isNaN(v),
+  ),
+  bool: createValidator("bool", (v) => typeof v === "boolean"),
+  func: createValidator("func", (v) => typeof v === "function"),
+  array: createValidator("array", (v) => Array.isArray(v)),
+  object: createValidator(
+    "object",
+    (v) => typeof v === "object" && v !== null && !Array.isArray(v),
+  ),
 };
 
 // --- checkPropTypes: runs every validator in the spec, warns per-failure, dev-only ---
 function checkPropTypes(propTypeSpec, props, componentName) {
-  if (process.env.NODE_ENV === 'production') return;
+  if (process.env.NODE_ENV === "production") return;
 
   Object.keys(propTypeSpec).forEach((propName) => {
     const validator = propTypeSpec[propName];
@@ -71,7 +77,7 @@ function Button({ label, onClick, disabled }) {
       disabled: PropTypes.bool,
     },
     { label, onClick, disabled },
-    'Button'
+    "Button",
   );
 
   return (
@@ -85,7 +91,7 @@ function Button({ label, onClick, disabled }) {
 checkPropTypes(
   { label: PropTypes.string.isRequired, onClick: PropTypes.func.isRequired },
   { label: 42, onClick: undefined },
-  'Button'
+  "Button",
 );
 // console.warn x2:
 // "Warning: Failed prop type: Invalid prop `label` of type `number` supplied to `Button`, expected `string`."
@@ -93,8 +99,8 @@ checkPropTypes(
 
 checkPropTypes(
   { label: PropTypes.string.isRequired, onClick: PropTypes.func.isRequired },
-  { label: 'Save', onClick: () => {} },
-  'Button'
+  { label: "Save", onClick: () => {} },
+  "Button",
 );
 // no warnings — both props are valid
 ```

@@ -292,7 +292,7 @@ export function useCookie(key, initialValue = null) {
 
 ### Example Usage in a React Component
 
-```jsx
+```js
 import React from "react";
 import { useCookie } from "./useCookie";
 
@@ -339,4 +339,3 @@ How do you synchronize custom hook states across multiple browser tabs in React?
 The two best tools for this are the **`BroadcastChannel` API** (ideal for general state synchronization) and the **`storage` event** (ideal for persisting and syncing `localStorage`).
 
 ---
-

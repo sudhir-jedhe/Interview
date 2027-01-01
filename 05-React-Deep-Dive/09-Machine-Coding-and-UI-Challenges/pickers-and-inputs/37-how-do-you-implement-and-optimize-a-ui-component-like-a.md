@@ -6,20 +6,20 @@ Building and optimizing interactive overlay components (like modals, dropdowns, 
 
 #### A. Outside-Click Detection (`useRef` vs. Event Delegation)
 
-* **`useRef` (Target Identification):** Holds a reference to the DOM element without triggering re-renders. We check `ref.current.contains(event.target)` to determine whether an interaction occurred inside or outside the container.
-* **Event Delegation (Window/Document Listener):** Rather than attaching event listeners to every individual outside element, we attach a single global listener (`pointerdown` or `mousedown`) to the `document` or `window`. When an event bubbles up, the single listener inspects the event's origin.
-* **Why `pointerdown` over `click`?** `pointerdown` fires immediately on mouse down, pen contact, or touch before any focus shifts or touch-emulation delays occur, making the dismiss action feel instant.
+- **`useRef` (Target Identification):** Holds a reference to the DOM element without triggering re-renders. We check `ref.current.contains(event.target)` to determine whether an interaction occurred inside or outside the container.
+- **Event Delegation (Window/Document Listener):** Rather than attaching event listeners to every individual outside element, we attach a single global listener (`pointerdown` or `mousedown`) to the `document` or `window`. When an event bubbles up, the single listener inspects the event's origin.
+- **Why `pointerdown` over `click`?** `pointerdown` fires immediately on mouse down, pen contact, or touch before any focus shifts or touch-emulation delays occur, making the dismiss action feel instant.
 
 #### B. Escape Key Handling (`keydown`)
 
-* Modals and dropdowns must close when the user presses `Escape`.
-* Listening to `keydown` on `window` guarantees the keypress is intercepted even if focus is on a child element (e.g., an input inside the modal).
-* Calling `event.stopPropagation()` on nested overlays ensures only the topmost overlay closes per keypress.
+- Modals and dropdowns must close when the user presses `Escape`.
+- Listening to `keydown` on `window` guarantees the keypress is intercepted even if focus is on a child element (e.g., an input inside the modal).
+- Calling `event.stopPropagation()` on nested overlays ensures only the topmost overlay closes per keypress.
 
 #### C. Focus Trapping & Scroll Locking
 
-* **Focus Management:** When a modal opens, focus must shift into the modal, stay trapped inside while tabbing, and restore to the triggering button when closed.
-* **Scroll Locking:** Setting `document.body.style.overflow = 'hidden'` prevents background page scrolling while a modal is mounted.
+- **Focus Management:** When a modal opens, focus must shift into the modal, stay trapped inside while tabbing, and restore to the triggering button when closed.
+- **Scroll Locking:** Setting `document.body.style.overflow = 'hidden'` prevents background page scrolling while a modal is mounted.
 
 ---
 
@@ -28,7 +28,7 @@ Building and optimizing interactive overlay components (like modals, dropdowns, 
 This reusable hook handles outside clicks, `Escape` key presses, and listener cleanup:
 
 ```typescript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 interface UseDismissableOverlayOptions {
   isOpen: boolean;
@@ -50,7 +50,7 @@ export function useDismissableOverlay<T extends HTMLElement>({
     // 1. Outside Click via Event Delegation
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
-      
+
       // Do nothing if click is inside the overlay or inside the trigger button
       if (
         containerRef.current?.contains(target) ||
@@ -64,33 +64,32 @@ export function useDismissableOverlay<T extends HTMLElement>({
 
     // 2. Escape Key Press Handling
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         event.stopPropagation();
         onClose();
       }
     };
 
     // Attach delegated listeners
-    document.addEventListener('pointerdown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
 
     // Cleanup listeners when component unmounts or closes
     return () => {
-      document.removeEventListener('pointerdown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose, ignoreRef]);
 
   return containerRef;
 }
-
 ```
 
 ---
 
 ### 3. Production Dropdown Component Implementation
 
-```tsx
+```js
 import React, { useState, useRef } from 'react';
 import { useDismissableOverlay } from './useDismissableOverlay';
 
@@ -185,7 +184,7 @@ export const Dropdown: React.FC<{ items: DropdownItem[] }> = ({ items }) => {
 
 Modals should render into a **React Portal** (`createPortal`) at `document.body` to avoid clipping caused by parent `overflow: hidden` or `z-index` stacking context traps.
 
-```tsx
+```js
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useDismissableOverlay } from './useDismissableOverlay';
@@ -285,10 +284,10 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }
 ### 5. Performance Optimizations for Overlays
 
 1. **Passive Event Listeners:**
-When using event listeners on scroll/pointer events, use `{ passive: true }` if you do not call `event.preventDefault()`, which prevents blocking the browser's compositor thread.
+   When using event listeners on scroll/pointer events, use `{ passive: true }` if you do not call `event.preventDefault()`, which prevents blocking the browser's compositor thread.
 2. **Conditional Mounting vs. CSS Toggling:**
-Unmount overlay children when closed (`if (!isOpen) return null;`) rather than hiding via `display: none` to release memory, detach DOM subtrees, and stop unnecessary internal re-renders.
+   Unmount overlay children when closed (`if (!isOpen) return null;`) rather than hiding via `display: none` to release memory, detach DOM subtrees, and stop unnecessary internal re-renders.
 3. **GPU Layer Acceleration:**
-Apply `transform: translate3d(0, 0, 0)` or `will-change: transform, opacity` to backdrop and modal transition animations so opening transitions render at 60fps on the GPU without triggering browser reflows/repaints.
+   Apply `transform: translate3d(0, 0, 0)` or `will-change: transform, opacity` to backdrop and modal transition animations so opening transitions render at 60fps on the GPU without triggering browser reflows/repaints.
 4. **Portal Stacking & Layering:**
-Rendering into `document.body` via `createPortal` decouples the overlay from parent DOM trees, bypassing ancestor CSS rules like `transform`, `filter`, or `contain` that create isolated stacking contexts and break fixed-position elements.
+   Rendering into `document.body` via `createPortal` decouples the overlay from parent DOM trees, bypassing ancestor CSS rules like `transform`, `filter`, or `contain` that create isolated stacking contexts and break fixed-position elements.

@@ -2,22 +2,24 @@
 
 Every component under `app/` is a **Server Component** unless you explicitly opt out with `"use client"`. This is a fundamental shift from the React mental model most developers built up over the last decade, where every component eventually runs in the browser. Server Components render entirely on the server (or at build time for static routes) and — critically — **ship zero JavaScript to the client for that component's own code**. The browser receives the rendered HTML/RSC payload, not the component's source or logic.
 
-```tsx
+```js
 // app/products/page.tsx — a Server Component, no directive needed
-import { db } from '@/lib/db'
+import { db } from "@/lib/db";
 
 export default async function ProductsPage() {
   // Direct database access — this code never runs in the browser,
   // so the connection string, query logic, and ORM never ship to the client.
-  const products = await db.product.findMany({ take: 20 })
+  const products = await db.product.findMany({ take: 20 });
 
   return (
     <ul>
       {products.map((p) => (
-        <li key={p.id}>{p.name} — ${p.price}</li>
+        <li key={p.id}>
+          {p.name} — ${p.price}
+        </li>
       ))}
     </ul>
-  )
+  );
 }
 ```
 

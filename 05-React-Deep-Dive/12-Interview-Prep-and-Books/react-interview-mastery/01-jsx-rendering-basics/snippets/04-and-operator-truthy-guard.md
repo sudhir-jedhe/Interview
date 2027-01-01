@@ -1,12 +1,8 @@
 # `&&` Trap: Guard With a Boolean, Not a Raw Number
 
-```jsx
+```js
 function Cart({ items }) {
-  return (
-    <div>
-      {items.length > 0 && <p>{items.length} item(s) in cart</p>}
-    </div>
-  );
+  return <div>{items.length > 0 && <p>{items.length} item(s) in cart</p>}</div>;
 }
 ```
 

@@ -12,9 +12,9 @@ Because `useLayoutEffect` runs synchronously immediately after React commits DOM
 2. Record an interaction that triggers your `useLayoutEffect` or causes UI stutters.
 3. Look for the following indicators in the timeline:
 
-* **Red Triangle Warnings:** Tasks marked with **"Forced Reflow"** or **"Forced Synchronous Layout"**.
-* **Staircase Patterns:** Repeated, interleaved blocks alternating between **"Recalculate Style"** and **"Layout"** within a single JavaScript call stack.
-* Clicking the warning highlights the exact JavaScript line performing the forced measurement.
+- **Red Triangle Warnings:** Tasks marked with **"Forced Reflow"** or **"Forced Synchronous Layout"**.
+- **Staircase Patterns:** Repeated, interleaved blocks alternating between **"Recalculate Style"** and **"Layout"** within a single JavaScript call stack.
+- Clicking the warning highlights the exact JavaScript line performing the forced measurement.
 
 ---
 
@@ -24,7 +24,7 @@ Because `useLayoutEffect` runs synchronously immediately after React commits DOM
 
 Reading DOM geometry, updating state or styles, and immediately reading again inside a loop or parent-child hierarchy forces the browser to recalculate layout on every iteration.
 
-```tsx
+```js
 // ❌ BAD: Forces layout reflow on every item in the loop
 useLayoutEffect(() => {
   cardsRef.current.forEach((card) => {
@@ -32,7 +32,6 @@ useLayoutEffect(() => {
     card.style.height = `${width * 1.5}px`; // 2. WRITE (Invalidates Layout)
   });
 }, []);
-
 ```
 
 **Anti-Pattern B: Nested Components Triggering Cascading Reflows**
@@ -47,4 +46,3 @@ When parent and child components both execute `useLayoutEffect`, cascading layou
 ---
 
 ### 3. Practical Fixes
-

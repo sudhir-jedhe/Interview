@@ -10,16 +10,14 @@ You are correct:
 
 ✅ Skips empty slots in sparse arrays
 
-***
+---
 
 # Native `map()`
 
 ```javascript
 const numbers = [1, 2, 3];
 
-const doubled = numbers.map(
-  num => num * 2
-);
+const doubled = numbers.map((num) => num * 2);
 
 console.log(doubled);
 ```
@@ -27,10 +25,10 @@ console.log(doubled);
 Output:
 
 ```javascript
-[2, 4, 6]
+[2, 4, 6];
 ```
 
-***
+---
 
 # Custom `map()` Implementation
 
@@ -39,9 +37,7 @@ function customMap(arr, callback) {
   const result = [];
 
   for (let i = 0; i < arr.length; i++) {
-    result.push(
-      callback(arr[i], i, arr)
-    );
+    result.push(callback(arr[i], i, arr));
   }
 
   return result;
@@ -53,10 +49,7 @@ function customMap(arr, callback) {
 ```javascript
 const numbers = [1, 2, 3];
 
-const doubled = customMap(
-  numbers,
-  num => num * 2
-);
+const doubled = customMap(numbers, (num) => num * 2);
 
 console.log(doubled);
 ```
@@ -64,10 +57,10 @@ console.log(doubled);
 Output:
 
 ```javascript
-[2, 4, 6]
+[2, 4, 6];
 ```
 
-***
+---
 
 # Improved Polyfill (Matches Native Behaviour)
 
@@ -88,7 +81,7 @@ Output:
 Native:
 
 ```javascript
-arr.map(x => x);
+arr.map((x) => x);
 ```
 
 Output:
@@ -97,7 +90,7 @@ Output:
 [ <3 empty items> ]
 ```
 
-***
+---
 
 ### Correct Polyfill
 
@@ -107,11 +100,7 @@ function customMap(arr, callback) {
 
   for (let i = 0; i < arr.length; i++) {
     if (i in arr) {
-      result[i] = callback(
-        arr[i],
-        i,
-        arr
-      );
+      result[i] = callback(arr[i], i, arr);
     }
   }
 
@@ -119,57 +108,52 @@ function customMap(arr, callback) {
 }
 ```
 
-***
+---
 
 # Callback Parameters
 
 ```javascript
-customMap(
-  [10, 20, 30],
-  (value, index, array) => {
-    console.log(value);
-    console.log(index);
+customMap([10, 20, 30], (value, index, array) => {
+  console.log(value);
+  console.log(index);
 
-    return value * 2;
-  }
-);
+  return value * 2;
+});
 ```
 
 Parameters:
 
 ```javascript
-value
-index
-array
+value;
+index;
+array;
 ```
 
 Same as native `map()`.
 
-***
+---
 
 # React Example
 
 Transform users into JSX.
 
-```jsx
+```js
 const users = [
   {
     id: 1,
-    name: "Sudhir"
+    name: "Sudhir",
   },
   {
     id: 2,
-    name: "John"
-  }
+    name: "John",
+  },
 ];
 
 function customMap(arr, callback) {
   const result = [];
 
   for (let i = 0; i < arr.length; i++) {
-    result.push(
-      callback(arr[i], i)
-    );
+    result.push(callback(arr[i], i));
   }
 
   return result;
@@ -178,30 +162,22 @@ function customMap(arr, callback) {
 function App() {
   return (
     <>
-      {customMap(
-        users,
-        user => (
-          <div key={user.id}>
-            {user.name}
-          </div>
-        )
-      )}
+      {customMap(users, (user) => (
+        <div key={user.id}>{user.name}</div>
+      ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # map() vs forEach()
 
 ### forEach()
 
 ```javascript
-const result =
-  [1,2,3].forEach(
-    x => x * 2
-  );
+const result = [1, 2, 3].forEach((x) => x * 2);
 
 console.log(result);
 ```
@@ -209,18 +185,15 @@ console.log(result);
 Output:
 
 ```javascript
-undefined
+undefined;
 ```
 
-***
+---
 
 ### map()
 
 ```javascript
-const result =
-  [1,2,3].map(
-    x => x * 2
-  );
+const result = [1, 2, 3].map((x) => x * 2);
 
 console.log(result);
 ```
@@ -228,10 +201,10 @@ console.log(result);
 Output:
 
 ```javascript
-[2,4,6]
+[2, 4, 6];
 ```
 
-***
+---
 
 # Time and Space Complexity
 
@@ -255,7 +228,7 @@ O(n)
 
 because a new array is created.
 
-***
+---
 
 # Interview Cheat Sheet
 
@@ -268,9 +241,7 @@ function customMap(arr, cb) {
   const result = [];
 
   for (let i = 0; i < arr.length; i++) {
-    result.push(
-      cb(arr[i], i, arr)
-    );
+    result.push(cb(arr[i], i, arr));
   }
 
   return result;
@@ -299,7 +270,7 @@ Output:
 [ <5 empty items> ]
 ```
 
-***
+---
 
 ### Native `map()`
 
@@ -326,7 +297,7 @@ Notice:
 
 because the callback never executes.
 
-***
+---
 
 ### Custom Map Matching Native Behaviour
 
@@ -336,11 +307,7 @@ function customMap(arr, callback) {
 
   for (let i = 0; i < arr.length; i++) {
     if (i in arr) {
-      result[i] = callback(
-        arr[i],
-        i,
-        arr
-      );
+      result[i] = callback(arr[i], i, arr);
     }
   }
 
@@ -348,17 +315,14 @@ function customMap(arr, callback) {
 }
 ```
 
-***
+---
 
 ### Example
 
 ```javascript
 const sparse = [1, , 3, , 5];
 
-const result = customMap(
-  sparse,
-  (value) => value * 2
-);
+const result = customMap(sparse, (value) => value * 2);
 
 console.log(result);
 ```
@@ -366,28 +330,26 @@ console.log(result);
 Output:
 
 ```javascript
-[2, empty, 6, empty, 10]
+[2, empty, 6, empty, 10];
 ```
 
 This behaves similarly to native `map()`.
 
-***
+---
 
 ## 2. Understanding Map Callback Parameters
 
 ### Syntax
 
 ```javascript
-array.map(
-  (value, index, array) => {
-    return something;
-  }
-);
+array.map((value, index, array) => {
+  return something;
+});
 ```
 
 Map provides **three parameters**.
 
-***
+---
 
 # Parameter 1 → `value`
 
@@ -409,7 +371,7 @@ Output:
 30
 ```
 
-***
+---
 
 # Parameter 2 → `index`
 
@@ -431,23 +393,17 @@ Output:
 2
 ```
 
-***
+---
 
 ### Practical Example
 
 ```javascript
-const users = [
-  "Sudhir",
-  "John",
-  "Mike"
-];
+const users = ["Sudhir", "John", "Mike"];
 
-const result = users.map(
-  (user, index) => ({
-    id: index + 1,
-    name: user
-  })
-);
+const result = users.map((user, index) => ({
+  id: index + 1,
+  name: user,
+}));
 
 console.log(result);
 ```
@@ -458,11 +414,11 @@ Output:
 [
   { id: 1, name: "Sudhir" },
   { id: 2, name: "John" },
-  { id: 3, name: "Mike" }
-]
+  { id: 3, name: "Mike" },
+];
 ```
 
-***
+---
 
 # Parameter 3 → `array`
 
@@ -471,23 +427,19 @@ Reference to the original array.
 ```javascript
 const numbers = [1, 2, 3];
 
-numbers.map(
-  (value, index, array) => {
-    console.log(array);
-    return value;
-  }
-);
+numbers.map((value, index, array) => {
+  console.log(array);
+  return value;
+});
 ```
 
 Output:
 
 ```javascript
-[1, 2, 3]
-[1, 2, 3]
-[1, 2, 3]
+[1, 2, 3][(1, 2, 3)][(1, 2, 3)];
 ```
 
-***
+---
 
 ### Real Scenario
 
@@ -496,16 +448,10 @@ Get percentage of total.
 ```javascript
 const scores = [50, 80, 70];
 
-const total = scores.reduce(
-  (sum, score) => sum + score,
-  0
-);
+const total = scores.reduce((sum, score) => sum + score, 0);
 
-const percentages = scores.map(
-  (score, index, array) =>
-    Math.round(
-      (score / total) * 100
-    )
+const percentages = scores.map((score, index, array) =>
+  Math.round((score / total) * 100),
 );
 
 console.log(percentages);
@@ -514,22 +460,20 @@ console.log(percentages);
 Output:
 
 ```javascript
-[25, 40, 35]
+[25, 40, 35];
 ```
 
-***
+---
 
 ## React Example Using `customMap()`
 
-```jsx
+```js
 function customMap(arr, callback) {
   const result = [];
 
   for (let i = 0; i < arr.length; i++) {
     if (i in arr) {
-      result.push(
-        callback(arr[i], i, arr)
-      );
+      result.push(callback(arr[i], i, arr));
     }
   }
 
@@ -540,22 +484,20 @@ function UserList() {
   const users = [
     { id: 1, name: "Sudhir" },
     { id: 2, name: "John" },
-    { id: 3, name: "Mike" }
+    { id: 3, name: "Mike" },
   ];
 
   return (
     <>
       {customMap(users, (user) => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 ## Interview Question
 
@@ -564,10 +506,7 @@ function UserList() {
 ```javascript
 const arr = [10, 20, 30];
 
-const result = arr.map(
-  (value, index) =>
-    value + index
-);
+const result = arr.map((value, index) => value + index);
 
 console.log(result);
 ```
@@ -575,7 +514,7 @@ console.log(result);
 > **Output:**
 
 ```javascript
-[10, 21, 32]
+[10, 21, 32];
 ```
 
 Calculation:
@@ -586,7 +525,7 @@ Calculation:
 30 + 2 = 32
 ```
 
-***
+---
 
 ## Senior JavaScript Interview Answer
 

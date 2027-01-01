@@ -232,7 +232,7 @@ function curry(func) {
     if (complete) return func.apply(this, args);
     return function (...newArgs) {
       const res = args.map((arg) =>
-        arg === curry.placeholder && newArgs.length ? newArgs.shift() : arg
+        arg === curry.placeholder && newArgs.length ? newArgs.shift() : arg,
       );
       return curried(...res, ...newArgs);
     };
@@ -284,7 +284,7 @@ console.log(add(1, 2, 3, 4, 5)); // Output: 15
 - **Variadic functions** are useful for scenarios where the number of arguments is not fixed and may vary from call to call.
 - The most common and effective use of currying is in scenarios like building reusable functions or partial application, especially when dealing with highly dynamic or configurable functions.
 
-***************************************
+---
 
 # **JavaScript Currying – Complete Explanation and Code Review**
 
@@ -301,7 +301,7 @@ function add(a, b, c) {
 console.log(add(1, 2, 3)); // 6
 
 // Curried function
-const curriedAdd = a => b => c => a + b + c;
+const curriedAdd = (a) => (b) => (c) => a + b + c;
 
 console.log(curriedAdd(1)(2)(3)); // 6
 ```
@@ -357,10 +357,7 @@ function curry(fn, arity = fn.length) {
     const context = this;
 
     return function (...nextArgs) {
-      return curried.apply(
-        context,
-        [...args, ...nextArgs]
-      );
+      return curried.apply(context, [...args, ...nextArgs]);
     };
   }
 
@@ -387,9 +384,7 @@ console.log(calculate.length); // 1
 ```javascript
 function curry(fn) {
   return (first, ...args) =>
-    args.length
-      ? fn(first, ...args)
-      : (...args2) => fn(first, ...args2);
+    args.length ? fn(first, ...args) : (...args2) => fn(first, ...args2);
 }
 ```
 
@@ -422,8 +417,7 @@ function curryr(fn) {
   return (first, ...args) =>
     args.length
       ? fn(first, ...args)
-      : (innerFirst, ...args2) =>
-          fn(innerFirst, first, ...args2);
+      : (innerFirst, ...args2) => fn(innerFirst, first, ...args2);
 }
 ```
 
@@ -455,10 +449,7 @@ function curry(func) {
     }
 
     return function (...args2) {
-      return curried.apply(
-        this,
-        args.concat(args2)
-      );
+      return curried.apply(this, args.concat(args2));
     };
   };
 }
@@ -504,7 +495,7 @@ function multiplyCurried(a) {
 Arrow-function syntax:
 
 ```javascript
-const multiplyCurried = a => b => c => a * b * c;
+const multiplyCurried = (a) => (b) => (c) => a * b * c;
 
 console.log(multiplyCurried(2)(3)(4)); // 24
 ```
@@ -615,10 +606,7 @@ function sum() {
   const args = arguments;
 
   if (args.length === countOfValues) {
-    return Array.prototype.reduce.call(
-      args,
-      (a, b) => a + b
-    );
+    return Array.prototype.reduce.call(args, (a, b) => a + b);
   }
 
   return function () {
@@ -681,9 +669,7 @@ function curry(fn, arity = fn.length) {
   function curried(...args) {
     const complete =
       args.length >= arity &&
-      args.slice(0, arity).every(
-        arg => arg !== curry.placeholder
-      );
+      args.slice(0, arity).every((arg) => arg !== curry.placeholder);
 
     if (complete) {
       return Reflect.apply(fn, this, args);
@@ -696,10 +682,7 @@ function curry(fn, arity = fn.length) {
       let nextIndex = 0;
 
       for (let i = 0; i < merged.length; i++) {
-        if (
-          merged[i] === curry.placeholder &&
-          nextIndex < nextArgs.length
-        ) {
+        if (merged[i] === curry.placeholder && nextIndex < nextArgs.length) {
           merged[i] = nextArgs[nextIndex++];
         }
       }
@@ -759,11 +742,9 @@ A variadic function accepts a variable number of arguments.
 Example:
 
 ```javascript
-const add = variadic((...args) =>
-  args.reduce((sum, num) => sum + num, 0)
-);
+const add = variadic((...args) => args.reduce((sum, num) => sum + num, 0));
 
-console.log(add(1, 2, 3));       // 6
+console.log(add(1, 2, 3)); // 6
 console.log(add(1, 2, 3, 4, 5)); // 15
 ```
 
@@ -790,7 +771,7 @@ function add(a, b, c) {
   return a + b + c;
 }
 
-const curriedAdd = a => b => c => a + b + c;
+const curriedAdd = (a) => (b) => (c) => a + b + c;
 
 console.log(curriedAdd(1)(2)(3)); // 6
 ```
@@ -806,10 +787,7 @@ function multiply(a, b, c) {
 
 function partial(fn, ...presetArgs) {
   return function (...remainingArgs) {
-    return fn.apply(
-      this,
-      [...presetArgs, ...remainingArgs]
-    );
+    return fn.apply(this, [...presetArgs, ...remainingArgs]);
   };
 }
 
@@ -834,17 +812,16 @@ function minAmount(minimum, amount) {
   return amount >= minimum;
 }
 
-const validateMinimum = minimum => amount =>
-  amount >= minimum;
+const validateMinimum = (minimum) => (amount) => amount >= minimum;
 
 const validateDeposit = validateMinimum(500);
 const validateWithdrawal = validateMinimum(1000);
 
-console.log(validateDeposit(600));      // true
-console.log(validateDeposit(300));      // false
+console.log(validateDeposit(600)); // true
+console.log(validateDeposit(300)); // false
 
-console.log(validateWithdrawal(1500));  // true
-console.log(validateWithdrawal(500));  // false
+console.log(validateWithdrawal(1500)); // true
+console.log(validateWithdrawal(500)); // false
 ```
 
 Instead of repeatedly passing the minimum amount, we configure it once and reuse the returned function.
@@ -852,7 +829,7 @@ Instead of repeatedly passing the minimum amount, we configure it once and reuse
 ### **Example 2: API request configuration**
 
 ```javascript
-const fetchData = baseUrl => endpoint => options =>
+const fetchData = (baseUrl) => (endpoint) => (options) =>
   fetch(`${baseUrl}${endpoint}`, options);
 
 const api = fetchData("https://api.example.com");
@@ -868,20 +845,18 @@ The base URL is configured once and reused across API calls.
 
 ### **Example 3: React event handlers**
 
-```jsx
+```js
 function UserList({ users, onDelete }) {
-  const handleDelete = userId => () => {
+  const handleDelete = (userId) => () => {
     onDelete(userId);
   };
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>
           {user.name}
-          <button onClick={handleDelete(user.id)}>
-            Delete
-          </button>
+          <button onClick={handleDelete(user.id)}>Delete</button>
         </li>
       ))}
     </ul>
@@ -945,10 +920,7 @@ function curry(fn, arity = fn.length) {
     const context = this;
 
     return function (...nextArgs) {
-      return curried.apply(context, [
-        ...args,
-        ...nextArgs
-      ]);
+      return curried.apply(context, [...args, ...nextArgs]);
     };
   }
 
@@ -1067,7 +1039,7 @@ Try again
 
 **Interview tip:** Be able to write the generic curry function without memorizing it. Explain argument accumulation, the arity check, and closure behavior while coding. Those are the concepts interviewers are really testing.
 
-******************
+---
 
 Let's build a **generic curry function from scratch**, the way you would explain and write it during a senior JavaScript developer interview.
 
@@ -1154,8 +1126,8 @@ function curried(...args) {
 Examples:
 
 ```javascript
-curried(10);       // [10]
-curried(10, 20);   // [10, 20]
+curried(10); // [10]
+curried(10, 20); // [10, 20]
 curried(10, 20, 30); // [10, 20, 30]
 ```
 
@@ -1214,6 +1186,7 @@ curried(10)(20)(30);
    1 of 3 arguments
 
    Returns another function.
+
 2. **Second call: **`(20)`
 
    `nextArgs = [20]`
@@ -1223,6 +1196,7 @@ curried(10)(20)(30);
    2 of 3 arguments
 
    Returns another function.
+
 3. **Third call: **`(30)`
 
    `nextArgs = [30]`
@@ -1236,7 +1210,7 @@ curried(10)(20)(30);
 The important expression is:
 
 ```javascript
-[...args, ...nextArgs]
+[...args, ...nextArgs];
 ```
 
 It creates a new array containing both sets of arguments.
@@ -1288,7 +1262,6 @@ Interview-ready implementation
 ```javascript
 function curry(fn, arity = fn.length) {
   return function curried(...args) {
-
     // Step 1: Check whether enough arguments are available
     if (args.length >= arity) {
       return fn(...args);
@@ -1296,7 +1269,6 @@ function curry(fn, arity = fn.length) {
 
     // Step 2: Return another function to collect arguments
     return function (...nextArgs) {
-
       // Step 3: Combine old and new arguments
       return curried(...args, ...nextArgs);
     };
@@ -1450,4 +1422,4 @@ Correct — When accumulated argument count reaches arity
 
 Retry quiz
 
-**My recommendation:** In your interview, first write the three steps on a whiteboard: *check arity → return a function → accumulate arguments*. Then write the code. If you can explain those three steps, you understand currying rather than simply memorizing it.
+**My recommendation:** In your interview, first write the three steps on a whiteboard: _check arity → return a function → accumulate arguments_. Then write the code. If you can explain those three steps, you understand currying rather than simply memorizing it.

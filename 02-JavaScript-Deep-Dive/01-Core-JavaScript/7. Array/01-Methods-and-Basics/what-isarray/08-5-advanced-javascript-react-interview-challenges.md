@@ -19,29 +19,26 @@ Implement a custom `flat()` method that:
 
 ```javascript
 function customFlat(array, depth = 1) {
-    const result = [];
+  const result = [];
 
-    function flatten(items, currentDepth) {
-        for (let i = 0; i < items.length; i++) {
-            // Skip sparse-array holes
-            if (!(i in items)) continue;
+  function flatten(items, currentDepth) {
+    for (let i = 0; i < items.length; i++) {
+      // Skip sparse-array holes
+      if (!(i in items)) continue;
 
-            const value = items[i];
+      const value = items[i];
 
-            if (
-                Array.isArray(value) &&
-                currentDepth > 0
-            ) {
-                flatten(value, currentDepth - 1);
-            } else {
-                result.push(value);
-            }
-        }
+      if (Array.isArray(value) && currentDepth > 0) {
+        flatten(value, currentDepth - 1);
+      } else {
+        result.push(value);
+      }
     }
+  }
 
-    flatten(array, depth);
+  flatten(array, depth);
 
-    return result;
+  return result;
 }
 ```
 
@@ -86,7 +83,7 @@ console.log(customFlat(arr, Infinity));
 Input:
 
 ```javascript
-[1, [2, [3, 4]]]
+[1, [2, [3, 4]]];
 ```
 
 Depth = 2.
@@ -103,7 +100,7 @@ Depth = 2.
 Result:
 
 ```javascript
-[1, 2, 3, 4]
+[1, 2, 3, 4];
 ```
 
 ### **Solution 2: Iterative approach**
@@ -112,36 +109,36 @@ Recursion can cause a stack overflow for extremely deeply nested arrays. An iter
 
 ```javascript
 function customFlatIterative(array, depth = 1) {
-    const result = [];
-    const stack = [];
+  const result = [];
+  const stack = [];
 
-    for (let i = array.length - 1; i >= 0; i--) {
-        if (i in array) {
-            stack.push({
-                value: array[i],
-                depth
-            });
-        }
+  for (let i = array.length - 1; i >= 0; i--) {
+    if (i in array) {
+      stack.push({
+        value: array[i],
+        depth,
+      });
     }
+  }
 
-    while (stack.length > 0) {
-        const { value, depth } = stack.pop();
+  while (stack.length > 0) {
+    const { value, depth } = stack.pop();
 
-        if (Array.isArray(value) && depth > 0) {
-            for (let i = value.length - 1; i >= 0; i--) {
-                if (i in value) {
-                    stack.push({
-                        value: value[i],
-                        depth: depth - 1
-                    });
-                }
-            }
-        } else {
-            result.push(value);
+    if (Array.isArray(value) && depth > 0) {
+      for (let i = value.length - 1; i >= 0; i--) {
+        if (i in value) {
+          stack.push({
+            value: value[i],
+            depth: depth - 1,
+          });
         }
+      }
+    } else {
+      result.push(value);
     }
+  }
 
-    return result;
+  return result;
 }
 ```
 
@@ -164,15 +161,15 @@ Suppose we have this object:
 
 ```javascript
 const state = {
-    user: {
-        profile: {
-            name: 'Alice',
-            address: {
-                city: 'Pune',
-                country: 'India'
-            }
-        }
-    }
+  user: {
+    profile: {
+      name: "Alice",
+      address: {
+        city: "Pune",
+        country: "India",
+      },
+    },
+  },
 };
 ```
 
@@ -198,17 +195,17 @@ Expected result:
 
 ```javascript
 const updatedState = {
-    ...state,
-    user: {
-        ...state.user,
-        profile: {
-            ...state.user.profile,
-            address: {
-                ...state.user.profile.address,
-                city: 'Mumbai'
-            }
-        }
-    }
+  ...state,
+  user: {
+    ...state.user,
+    profile: {
+      ...state.user.profile,
+      address: {
+        ...state.user.profile.address,
+        city: "Mumbai",
+      },
+    },
+  },
 };
 ```
 
@@ -227,10 +224,7 @@ console.log(state === updatedState);
 console.log(state.user === updatedState.user);
 // false
 
-console.log(
-    state.user.profile.address ===
-    updatedState.user.profile.address
-);
+console.log(state.user.profile.address === updatedState.user.profile.address);
 // false
 ```
 
@@ -238,8 +232,8 @@ Unchanged branches can retain their references:
 
 ```javascript
 console.log(
-    state.user.profile.address.country ===
-    updatedState.user.profile.address.country
+  state.user.profile.address.country ===
+    updatedState.user.profile.address.country,
 );
 // true
 ```
@@ -250,27 +244,20 @@ Instead of manually writing spread operators for every nested property, create a
 
 ```javascript
 function updateNestedObject(object, path, value) {
-    if (path.length === 0) {
-        return value;
-    }
+  if (path.length === 0) {
+    return value;
+  }
 
-    const [key, ...remainingPath] = path;
+  const [key, ...remainingPath] = path;
 
-    if (
-        object === null ||
-        typeof object !== 'object'
-    ) {
-        throw new TypeError('Invalid object path');
-    }
+  if (object === null || typeof object !== "object") {
+    throw new TypeError("Invalid object path");
+  }
 
-    return {
-        ...object,
-        [key]: updateNestedObject(
-            object[key],
-            remainingPath,
-            value
-        )
-    };
+  return {
+    ...object,
+    [key]: updateNestedObject(object[key], remainingPath, value),
+  };
 }
 ```
 
@@ -278,9 +265,9 @@ Usage:
 
 ```javascript
 const updatedState = updateNestedObject(
-    state,
-    ['user', 'profile', 'address', 'city'],
-    'Mumbai'
+  state,
+  ["user", "profile", "address", "city"],
+  "Mumbai",
 );
 
 console.log(updatedState.user.profile.address.city);
@@ -298,10 +285,10 @@ Original:
 
 ```javascript
 const state = {
-    users: [
-        { id: 1, name: 'Alice' },
-        { id: 2, name: 'Bob' }
-    ]
+  users: [
+    { id: 1, name: "Alice" },
+    { id: 2, name: "Bob" },
+  ],
 };
 ```
 
@@ -309,12 +296,10 @@ Update Bob:
 
 ```javascript
 const updatedState = {
-    ...state,
-    users: state.users.map(user =>
-        user.id === 2
-            ? { ...user, name: 'Robert' }
-            : user
-    )
+  ...state,
+  users: state.users.map((user) =>
+    user.id === 2 ? { ...user, name: "Robert" } : user,
+  ),
 };
 ```
 
@@ -324,13 +309,13 @@ const updatedState = {
 const [state, setState] = useState(initialState);
 
 function updateCity() {
-    setState(previous =>
-        updateNestedObject(
-            previous,
-            ['user', 'profile', 'address', 'city'],
-            'Mumbai'
-        )
-    );
+  setState((previous) =>
+    updateNestedObject(
+      previous,
+      ["user", "profile", "address", "city"],
+      "Mumbai",
+    ),
+  );
 }
 ```
 
@@ -380,50 +365,48 @@ JavaScript `Map` preserves insertion order, which makes it suitable for this imp
 
 ```javascript
 class LRUCache {
-    constructor(capacity) {
-        if (!Number.isInteger(capacity) || capacity <= 0) {
-            throw new RangeError(
-                'Capacity must be a positive integer'
-            );
-        }
-
-        this.capacity = capacity;
-        this.cache = new Map();
+  constructor(capacity) {
+    if (!Number.isInteger(capacity) || capacity <= 0) {
+      throw new RangeError("Capacity must be a positive integer");
     }
 
-    get(key) {
-        if (!this.cache.has(key)) {
-            return -1;
-        }
+    this.capacity = capacity;
+    this.cache = new Map();
+  }
 
-        const value = this.cache.get(key);
-
-        // Move recently accessed key to the end.
-        this.cache.delete(key);
-        this.cache.set(key, value);
-
-        return value;
+  get(key) {
+    if (!this.cache.has(key)) {
+      return -1;
     }
 
-    put(key, value) {
-        // Remove existing key before reinserting.
-        if (this.cache.has(key)) {
-            this.cache.delete(key);
-        }
+    const value = this.cache.get(key);
 
-        this.cache.set(key, value);
+    // Move recently accessed key to the end.
+    this.cache.delete(key);
+    this.cache.set(key, value);
 
-        // Remove least recently used key.
-        if (this.cache.size > this.capacity) {
-            const oldestKey = this.cache.keys().next().value;
+    return value;
+  }
 
-            this.cache.delete(oldestKey);
-        }
+  put(key, value) {
+    // Remove existing key before reinserting.
+    if (this.cache.has(key)) {
+      this.cache.delete(key);
     }
 
-    display() {
-        return [...this.cache.entries()];
+    this.cache.set(key, value);
+
+    // Remove least recently used key.
+    if (this.cache.size > this.capacity) {
+      const oldestKey = this.cache.keys().next().value;
+
+      this.cache.delete(oldestKey);
     }
+  }
+
+  display() {
+    return [...this.cache.entries()];
+  }
 }
 ```
 
@@ -432,25 +415,25 @@ class LRUCache {
 ```javascript
 const cache = new LRUCache(3);
 
-cache.put('A', 10);
-cache.put('B', 20);
-cache.put('C', 30);
+cache.put("A", 10);
+cache.put("B", 20);
+cache.put("C", 30);
 
 console.log(cache.display());
 // [['A', 10], ['B', 20], ['C', 30]]
 
-console.log(cache.get('A'));
+console.log(cache.get("A"));
 // 10
 
 console.log(cache.display());
 // [['B', 20], ['C', 30], ['A', 10]]
 
-cache.put('D', 40);
+cache.put("D", 40);
 
 console.log(cache.display());
 // [['C', 30], ['A', 10], ['D', 40]]
 
-console.log(cache.get('B'));
+console.log(cache.get("B"));
 // -1
 ```
 
@@ -518,47 +501,41 @@ When customer ID 500 changes, ideally:
 
 A basic implementation:
 
-```jsx
-import React, { memo, useCallback, useState } from 'react';
+```js
+import React, { memo, useCallback, useState } from "react";
 
 const UserRow = memo(function UserRow({ user, onToggle }) {
-    console.log('Rendering:', user.id);
+  console.log("Rendering:", user.id);
 
-    return (
-        <div>
-            <span>{user.name}</span>
+  return (
+    <div>
+      <span>{user.name}</span>
 
-            <button onClick={() => onToggle(user.id)}>
-                {user.active ? 'Active' : 'Inactive'}
-            </button>
-        </div>
-    );
+      <button onClick={() => onToggle(user.id)}>
+        {user.active ? "Active" : "Inactive"}
+      </button>
+    </div>
+  );
 });
 
 function UserList({ initialUsers }) {
-    const [users, setUsers] = useState(initialUsers);
+  const [users, setUsers] = useState(initialUsers);
 
-    const toggleUser = useCallback((id) => {
-        setUsers(previous =>
-            previous.map(user =>
-                user.id === id
-                    ? { ...user, active: !user.active }
-                    : user
-            )
-        );
-    }, []);
-
-    return (
-        <div>
-            {users.map(user => (
-                <UserRow
-                    key={user.id}
-                    user={user}
-                    onToggle={toggleUser}
-                />
-            ))}
-        </div>
+  const toggleUser = useCallback((id) => {
+    setUsers((previous) =>
+      previous.map((user) =>
+        user.id === id ? { ...user, active: !user.active } : user,
+      ),
     );
+  }, []);
+
+  return (
+    <div>
+      {users.map((user) => (
+        <UserRow key={user.id} user={user} onToggle={toggleUser} />
+      ))}
+    </div>
+  );
 }
 ```
 
@@ -567,12 +544,10 @@ function UserList({ initialUsers }) {
 When the state changes:
 
 ```javascript
-setUsers(previous =>
-    previous.map(user =>
-        user.id === id
-            ? { ...user, active: !user.active }
-            : user
-    )
+setUsers((previous) =>
+  previous.map((user) =>
+    user.id === id ? { ...user, active: !user.active } : user,
+  ),
 );
 ```
 
@@ -581,14 +556,14 @@ Only the matching object gets a new reference.
 For unchanged users:
 
 ```javascript
-previousUser === updatedUser
+previousUser === updatedUser;
 // true
 ```
 
 For the changed user:
 
 ```javascript
-previousUser === updatedUser
+previousUser === updatedUser;
 // false
 ```
 
@@ -603,16 +578,12 @@ Important
 For large tables, combine memoization with virtualization.
 
 ```javascript
-import { FixedSizeList } from 'react-window';
+import { FixedSizeList } from "react-window";
 
 const Row = memo(({ index, style, data }) => {
-    const user = data[index];
+  const user = data[index];
 
-    return (
-        <div style={style}>
-            {user.name}
-        </div>
-    );
+  return <div style={style}>{user.name}</div>;
 });
 ```
 
@@ -626,85 +597,73 @@ Use a normalized external store where each row subscribes to its own customer re
 
 ```javascript
 function createUserStore(initialUsers) {
-    const users = new Map(
-        initialUsers.map(user => [user.id, user])
-    );
+  const users = new Map(initialUsers.map((user) => [user.id, user]));
 
-    const listeners = new Map();
+  const listeners = new Map();
 
-    return {
-        getUser(id) {
-            return users.get(id);
-        },
+  return {
+    getUser(id) {
+      return users.get(id);
+    },
 
-        subscribe(id, listener) {
-            if (!listeners.has(id)) {
-                listeners.set(id, new Set());
-            }
+    subscribe(id, listener) {
+      if (!listeners.has(id)) {
+        listeners.set(id, new Set());
+      }
 
-            const subscribers = listeners.get(id);
-            subscribers.add(listener);
+      const subscribers = listeners.get(id);
+      subscribers.add(listener);
 
-            return () => {
-                subscribers.delete(listener);
+      return () => {
+        subscribers.delete(listener);
 
-                if (subscribers.size === 0) {
-                    listeners.delete(id);
-                }
-            };
-        },
-
-        updateUser(id, update) {
-            const previous = users.get(id);
-
-            if (!previous) return;
-
-            const next = {
-                ...previous,
-                ...update
-            };
-
-            users.set(id, next);
-
-            listeners.get(id)?.forEach(listener => listener());
+        if (subscribers.size === 0) {
+          listeners.delete(id);
         }
-    };
+      };
+    },
+
+    updateUser(id, update) {
+      const previous = users.get(id);
+
+      if (!previous) return;
+
+      const next = {
+        ...previous,
+        ...update,
+      };
+
+      users.set(id, next);
+
+      listeners.get(id)?.forEach((listener) => listener());
+    },
+  };
 }
 ```
 
 A row subscribes only to its own ID:
 
-```jsx
-import React, {
-    memo,
-    useCallback,
-    useSyncExternalStore
-} from 'react';
+```js
+import React, { memo, useCallback, useSyncExternalStore } from "react";
 
 const UserRow = memo(function UserRow({ id, store }) {
-    const subscribe = useCallback(
-        listener => store.subscribe(id, listener),
-        [id, store]
-    );
+  const subscribe = useCallback(
+    (listener) => store.subscribe(id, listener),
+    [id, store],
+  );
 
-    const getSnapshot = useCallback(
-        () => store.getUser(id),
-        [id, store]
-    );
+  const getSnapshot = useCallback(() => store.getUser(id), [id, store]);
 
-    const user = useSyncExternalStore(
-        subscribe,
-        getSnapshot
-    );
+  const user = useSyncExternalStore(subscribe, getSnapshot);
 
-    if (!user) return null;
+  if (!user) return null;
 
-    return (
-        <div>
-            {user.name}
-            <span>{user.active ? 'Active' : 'Inactive'}</span>
-        </div>
-    );
+  return (
+    <div>
+      {user.name}
+      <span>{user.active ? "Active" : "Inactive"}</span>
+    </div>
+  );
 });
 ```
 
@@ -786,75 +745,72 @@ Instead of storing all customers in a single React array, use a normalized store
 
 ```javascript
 function createCustomerStore(initialCustomers) {
-    const customers = new Map(
-        initialCustomers.map(customer => [
-            customer.id,
-            customer
-        ])
-    );
+  const customers = new Map(
+    initialCustomers.map((customer) => [customer.id, customer]),
+  );
 
-    const listeners = new Map();
+  const listeners = new Map();
 
-    const ids = [...customers.keys()];
-    const idsListeners = new Set();
+  const ids = [...customers.keys()];
+  const idsListeners = new Set();
 
-    return {
-        getIds() {
-            return ids;
-        },
+  return {
+    getIds() {
+      return ids;
+    },
 
-        getCustomer(id) {
-            return customers.get(id);
-        },
+    getCustomer(id) {
+      return customers.get(id);
+    },
 
-        subscribeIds(listener) {
-            idsListeners.add(listener);
+    subscribeIds(listener) {
+      idsListeners.add(listener);
 
-            return () => idsListeners.delete(listener);
-        },
+      return () => idsListeners.delete(listener);
+    },
 
-        subscribeCustomer(id, listener) {
-            if (!listeners.has(id)) {
-                listeners.set(id, new Set());
-            }
+    subscribeCustomer(id, listener) {
+      if (!listeners.has(id)) {
+        listeners.set(id, new Set());
+      }
 
-            const subscribers = listeners.get(id);
-            subscribers.add(listener);
+      const subscribers = listeners.get(id);
+      subscribers.add(listener);
 
-            return () => {
-                subscribers.delete(listener);
+      return () => {
+        subscribers.delete(listener);
 
-                if (subscribers.size === 0) {
-                    listeners.delete(id);
-                }
-            };
-        },
-
-        updateBatch(updates) {
-            const changedIds = new Set();
-
-            for (const update of updates) {
-                const previous = customers.get(update.id);
-
-                if (!previous) continue;
-
-                const next = {
-                    ...previous,
-                    ...update
-                };
-
-                customers.set(update.id, next);
-                changedIds.add(update.id);
-            }
-
-            // Notify only subscribers of changed records.
-            for (const id of changedIds) {
-                listeners.get(id)?.forEach(listener => {
-                    listener();
-                });
-            }
+        if (subscribers.size === 0) {
+          listeners.delete(id);
         }
-    };
+      };
+    },
+
+    updateBatch(updates) {
+      const changedIds = new Set();
+
+      for (const update of updates) {
+        const previous = customers.get(update.id);
+
+        if (!previous) continue;
+
+        const next = {
+          ...previous,
+          ...update,
+        };
+
+        customers.set(update.id, next);
+        changedIds.add(update.id);
+      }
+
+      // Notify only subscribers of changed records.
+      for (const id of changedIds) {
+        listeners.get(id)?.forEach((listener) => {
+          listener();
+        });
+      }
+    },
+  };
 }
 ```
 
@@ -863,11 +819,7 @@ function createCustomerStore(initialCustomers) {
 Instead of:
 
 ```javascript
-users.map(user =>
-    user.id === id
-        ? { ...user, ...update }
-        : user
-);
+users.map((user) => (user.id === id ? { ...user, ...update } : user));
 ```
 
 We can update a particular customer directly:
@@ -888,36 +840,36 @@ Instead, collect incoming messages and process them together.
 
 ```javascript
 function createUpdateBatcher(store) {
-    let pendingUpdates = new Map();
-    let frameScheduled = false;
+  let pendingUpdates = new Map();
+  let frameScheduled = false;
 
-    function flush() {
-        frameScheduled = false;
+  function flush() {
+    frameScheduled = false;
 
-        const updates = [...pendingUpdates.values()];
+    const updates = [...pendingUpdates.values()];
 
-        pendingUpdates.clear();
+    pendingUpdates.clear();
 
-        if (updates.length > 0) {
-            store.updateBatch(updates);
-        }
+    if (updates.length > 0) {
+      store.updateBatch(updates);
     }
+  }
 
-    function enqueue(update) {
-        // Keep the latest update for each customer.
-        pendingUpdates.set(update.id, {
-            ...pendingUpdates.get(update.id),
-            ...update
-        });
+  function enqueue(update) {
+    // Keep the latest update for each customer.
+    pendingUpdates.set(update.id, {
+      ...pendingUpdates.get(update.id),
+      ...update,
+    });
 
-        if (!frameScheduled) {
-            frameScheduled = true;
+    if (!frameScheduled) {
+      frameScheduled = true;
 
-            requestAnimationFrame(flush);
-        }
+      requestAnimationFrame(flush);
     }
+  }
 
-    return { enqueue, flush };
+  return { enqueue, flush };
 }
 ```
 
@@ -925,18 +877,18 @@ Example:
 
 ```javascript
 batcher.enqueue({
-    id: 500,
-    balance: 25000
+  id: 500,
+  balance: 25000,
 });
 
 batcher.enqueue({
-    id: 500,
-    status: 'ACTIVE'
+  id: 500,
+  status: "ACTIVE",
 });
 
 batcher.enqueue({
-    id: 800,
-    balance: 45000
+  id: 800,
+  balance: 45000,
 });
 ```
 
@@ -944,16 +896,16 @@ The batch contains only two customer updates:
 
 ```javascript
 [
-    {
-        id: 500,
-        balance: 25000,
-        status: 'ACTIVE'
-    },
-    {
-        id: 800,
-        balance: 45000
-    }
-]
+  {
+    id: 500,
+    balance: 25000,
+    status: "ACTIVE",
+  },
+  {
+    id: 800,
+    balance: 45000,
+  },
+];
 ```
 
 This reduces repeated processing of the same record.
@@ -965,26 +917,17 @@ This reduces repeated processing of the same record.
 Use React's `useSyncExternalStore` to subscribe to individual records.
 
 ```javascript
-import {
-    useCallback,
-    useSyncExternalStore
-} from 'react';
+import { useCallback, useSyncExternalStore } from "react";
 
 function useCustomer(store, id) {
-    const subscribe = useCallback(
-        listener => store.subscribeCustomer(id, listener),
-        [store, id]
-    );
+  const subscribe = useCallback(
+    (listener) => store.subscribeCustomer(id, listener),
+    [store, id],
+  );
 
-    const getSnapshot = useCallback(
-        () => store.getCustomer(id),
-        [store, id]
-    );
+  const getSnapshot = useCallback(() => store.getCustomer(id), [store, id]);
 
-    return useSyncExternalStore(
-        subscribe,
-        getSnapshot
-    );
+  return useSyncExternalStore(subscribe, getSnapshot);
 }
 ```
 
@@ -996,28 +939,25 @@ Also, `getSnapshot()` must return a cached/stable value when the record has not 
 
 ### **Step 4: Create a customer row**
 
-```jsx
-import React, { memo } from 'react';
+```js
+import React, { memo } from "react";
 
-const CustomerRow = memo(function CustomerRow({
-    id,
-    store
-}) {
-    const customer = useCustomer(store, id);
+const CustomerRow = memo(function CustomerRow({ id, store }) {
+  const customer = useCustomer(store, id);
 
-    if (!customer) return null;
+  if (!customer) return null;
 
-    return (
-        <div className="customer-row">
-            <span>{customer.id}</span>
+  return (
+    <div className="customer-row">
+      <span>{customer.id}</span>
 
-            <span>{customer.name}</span>
+      <span>{customer.name}</span>
 
-            <span>{customer.balance}</span>
+      <span>{customer.balance}</span>
 
-            <span>{customer.status}</span>
-        </div>
-    );
+      <span>{customer.status}</span>
+    </div>
+  );
 });
 ```
 
@@ -1029,111 +969,93 @@ When customer 500 changes:
 
 ### **Step 5: Connect the WebSocket**
 
-```jsx
+```js
 import React, {
-    useEffect,
-    useMemo,
-    useState,
-    useSyncExternalStore
-} from 'react';
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
-import { FixedSizeList } from 'react-window';
+import { FixedSizeList } from "react-window";
 
 function CustomerDashboard({ initialCustomers }) {
-    const [store] = useState(
-        () => createCustomerStore(initialCustomers)
-    );
+  const [store] = useState(() => createCustomerStore(initialCustomers));
 
-    const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
 
-    const subscribeIds = useMemo(
-        () => listener => store.subscribeIds(listener),
-        [store]
-    );
+  const subscribeIds = useMemo(
+    () => (listener) => store.subscribeIds(listener),
+    [store],
+  );
 
-    const getIds = useMemo(
-        () => () => store.getIds(),
-        [store]
-    );
+  const getIds = useMemo(() => () => store.getIds(), [store]);
 
-    const ids = useSyncExternalStore(
-        subscribeIds,
-        getIds
-    );
+  const ids = useSyncExternalStore(subscribeIds, getIds);
 
-    const batcher = useMemo(
-        () => createUpdateBatcher(store),
-        [store]
-    );
+  const batcher = useMemo(() => createUpdateBatcher(store), [store]);
 
-    useEffect(() => {
-        const socket = new WebSocket(
-            'wss://example.com/customers'
-        );
+  useEffect(() => {
+    const socket = new WebSocket("wss://example.com/customers");
 
-        socket.onmessage = event => {
-            const update = JSON.parse(event.data);
+    socket.onmessage = (event) => {
+      const update = JSON.parse(event.data);
 
-            batcher.enqueue(update);
-        };
+      batcher.enqueue(update);
+    };
 
-        return () => {
-            socket.close();
+    return () => {
+      socket.close();
 
-            // Process any updates still waiting.
-            batcher.flush();
-        };
-    }, [batcher]);
+      // Process any updates still waiting.
+      batcher.flush();
+    };
+  }, [batcher]);
 
-    const filteredIds = useMemo(() => {
-        const query = search.trim().toLowerCase();
+  const filteredIds = useMemo(() => {
+    const query = search.trim().toLowerCase();
 
-        if (!query) return ids;
+    if (!query) return ids;
 
-        return ids.filter(id => {
-            const customer = store.getCustomer(id);
+    return ids.filter((id) => {
+      const customer = store.getCustomer(id);
 
-            return (
-                String(id).includes(query) ||
-                customer?.name.toLowerCase().includes(query)
-            );
-        });
-    }, [ids, search, store]);
+      return (
+        String(id).includes(query) ||
+        customer?.name.toLowerCase().includes(query)
+      );
+    });
+  }, [ids, search, store]);
 
-    const Row = ({ index, style }) => (
-        <div style={style}>
-            <CustomerRow
-                id={filteredIds[index]}
-                store={store}
-            />
-        </div>
-    );
+  const Row = ({ index, style }) => (
+    <div style={style}>
+      <CustomerRow id={filteredIds[index]} store={store} />
+    </div>
+  );
 
-    return (
-        <div>
-            <h2>Live Customer Dashboard</h2>
+  return (
+    <div>
+      <h2>Live Customer Dashboard</h2>
 
-            <input
-                value={search}
-                onChange={event => setSearch(event.target.value)}
-                placeholder="Search customers"
-            />
+      <input
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+        placeholder="Search customers"
+      />
 
-            <p>
-                Customers: {filteredIds.length}
-            </p>
+      <p>Customers: {filteredIds.length}</p>
 
-            <FixedSizeList
-                height={500}
-                width="100%"
-                itemCount={filteredIds.length}
-                itemSize={50}
-                itemKey={(index) => filteredIds[index]}
-            >
-                {Row}
-            </FixedSizeList>
-        </div>
-    );
+      <FixedSizeList
+        height={500}
+        width="100%"
+        itemCount={filteredIds.length}
+        itemSize={50}
+        itemKey={(index) => filteredIds[index]}
+      >
+        {Row}
+      </FixedSizeList>
+    </div>
+  );
 }
 ```
 
@@ -1180,14 +1102,14 @@ One solution:
 
 ```javascript
 function applyVersionedUpdate(previous, update) {
-    if (update.version <= previous.version) {
-        return previous;
-    }
+  if (update.version <= previous.version) {
+    return previous;
+  }
 
-    return {
-        ...previous,
-        ...update
-    };
+  return {
+    ...previous,
+    ...update,
+  };
 }
 ```
 
@@ -1204,4 +1126,3 @@ In a production store, perform this check before replacing the record.
 | Virtualized rendering            | O(visible rows + overscan)        |
 
 The Map approach avoids rebuilding the entire dataset. It does not eliminate the cost of rendering affected components or maintaining search indexes.
-

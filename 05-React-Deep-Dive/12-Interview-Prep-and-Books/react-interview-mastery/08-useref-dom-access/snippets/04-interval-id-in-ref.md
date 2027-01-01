@@ -1,6 +1,6 @@
 # Snippet: Storing an interval ID in a ref to clear it from a different handler
 
-```jsx
+```js
 function StopwatchButton() {
   const intervalRef = useRef(null);
   const [seconds, setSeconds] = useState(0);

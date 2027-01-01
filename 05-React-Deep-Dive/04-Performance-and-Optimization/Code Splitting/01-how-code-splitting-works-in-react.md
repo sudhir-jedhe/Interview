@@ -16,7 +16,7 @@ Here’s how to implement code splitting in React.
 
 #### Example
 
-```jsx
+```js
 import React, { Suspense } from "react";
 
 // Lazy loading the HomePage component
@@ -49,7 +49,7 @@ Another common approach for code splitting is at the route level. If your app us
 
 #### Example with React Router
 
-```jsx
+```js
 import React, { Suspense } from "react";
 import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
 
@@ -86,7 +86,7 @@ Sometimes, while lazy loading components, there might be a delay in loading the 
 
 You can also use **Error Boundaries** to gracefully handle any errors that occur while loading the lazy components.
 
-```jsx
+```js
 import React, { Suspense } from "react";
 
 // Lazy load the components
@@ -190,14 +190,13 @@ async function handleExport(data: ReportData[]) {
   const { exportToXLSX } = await import("./excel-exporter");
   exportToXLSX(data);
 }
-
 ```
 
 #### 2. React Route-Level Splitting (`React.lazy` + `Suspense`)
 
 Separates individual page bundles so the user only downloads the current route's code:
 
-```tsx
+```js
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -219,7 +218,6 @@ export function App() {
     </BrowserRouter>
   );
 }
-
 ```
 
 #### 3. Bundler Chunking Strategies (Vite / Rollup)
@@ -238,11 +236,17 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           // Isolate third-party framework runtime into an immutable chunk:
-          if (id.includes("node_modules/react") || id.includes("node_modules/react-dom")) {
+          if (
+            id.includes("node_modules/react") ||
+            id.includes("node_modules/react-dom")
+          ) {
             return "react-core";
           }
           // Group visualization tools:
-          if (id.includes("node_modules/recharts") || id.includes("node_modules/d3")) {
+          if (
+            id.includes("node_modules/recharts") ||
+            id.includes("node_modules/d3")
+          ) {
             return "charting";
           }
         },
@@ -250,7 +254,6 @@ export default defineConfig({
     },
   },
 });
-
 ```
 
 ---
@@ -272,7 +275,6 @@ export function lazyWithRetry(componentImport: () => Promise<any>) {
     }
   });
 }
-
 ```
 
 - **Resource Hints (`<link rel="prefetch">` / `<link rel="modulepreload">`):** To avoid latency when a user clicks a button or link, preload the chunk during browser idle time or on navigation hover (`onMouseEnter={() => import('./route')}`).

@@ -132,7 +132,7 @@ npm install socket.io-client
 
 1. **Connect React App to WebSocket**:
 
-```jsx
+```js
 // WebhookListener.js (React component)
 
 import React, { useEffect, useState } from "react";
@@ -297,7 +297,7 @@ Once your backend receives the Webhook and updates your database, there are **th
 
 When the backend receives the Webhook, it pushes a real-time event to the active React client using WebSockets (Socket.io) or SSE.
 
-```jsx
+```js
 // React Component (WebSocket listener)
 import React, { useEffect, useState } from "react";
 import { io } from "socket.io-client";
@@ -334,7 +334,7 @@ export default PaymentStatus;
 
 Your React component queries your backend API periodically until the Webhook updates the database.
 
-```jsx
+```js
 // React Component (Polling Example)
 import React, { useEffect, useState } from "react";
 

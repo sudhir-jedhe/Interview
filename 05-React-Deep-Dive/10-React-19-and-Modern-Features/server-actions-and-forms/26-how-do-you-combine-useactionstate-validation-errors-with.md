@@ -12,9 +12,9 @@ Validate incoming `FormData` using a schema parser (like Zod). Return structured
 
 ```typescript
 // app/actions/comments.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
+import { z } from "zod";
 
 export interface Comment {
   id: string;
@@ -29,28 +29,30 @@ export interface CommentActionState {
 }
 
 const CommentSchema = z.object({
-  text: z.string().trim().min(3, 'Comment must be at least 3 characters long'),
+  text: z.string().trim().min(3, "Comment must be at least 3 characters long"),
 });
 
 export async function addCommentAction(
   prevState: CommentActionState,
-  formData: FormData
+  formData: FormData,
 ): Promise<CommentActionState> {
-  const text = formData.get('comment') as string;
+  const text = formData.get("comment") as string;
 
   // 1. Server validation
   const validation = CommentSchema.safeParse({ text });
   if (!validation.success) {
     return {
       comments: prevState.comments, // Preserve existing list
-      error: 'Please fix the errors below.',
+      error: "Please fix the errors below.",
       fieldErrors: validation.error.flatten().fieldErrors,
     };
   }
 
   // 2. Perform DB mutation (simulate potential failure or delay)
   try {
-    const saved = await db.comment.create({ data: { text: validation.data.text } });
+    const saved = await db.comment.create({
+      data: { text: validation.data.text },
+    });
 
     return {
       comments: [...prevState.comments, saved],
@@ -60,18 +62,17 @@ export async function addCommentAction(
   } catch (err: any) {
     return {
       comments: prevState.comments,
-      error: err.message || 'Failed to save comment.',
+      error: err.message || "Failed to save comment.",
     };
   }
 }
-
 ```
 
 ---
 
 #### 2. The Client Component (`useActionState` + `useOptimistic`)
 
-```tsx
+```js
 // app/components/CommentSection.tsx
 'use client';
 
@@ -200,6 +201,6 @@ export function CommentSection({ initialComments }: { initialComments: Comment[]
 
 ### Key Best Practices
 
-* **Always Derive `useOptimistic` from `state.data`:** Pass `state.comments` as the base argument to `useOptimistic(...)`. This guarantees that when `useActionState` finishes, the optimistic layer syncs with the latest authoritative state.
-* **Tag Optimistic Entries with Metadata:** Add flags like `sending: true` to optimistic items to dim their opacity, disable delete/edit actions on them, or show inline spinners.
-* **Conditional Form Resetting:** Only call `formRef.current?.reset()` if the action returned without errors. If validation fails, preserving the input text lets the user fix their typo without retyping the whole message.
+- **Always Derive `useOptimistic` from `state.data`:** Pass `state.comments` as the base argument to `useOptimistic(...)`. This guarantees that when `useActionState` finishes, the optimistic layer syncs with the latest authoritative state.
+- **Tag Optimistic Entries with Metadata:** Add flags like `sending: true` to optimistic items to dim their opacity, disable delete/edit actions on them, or show inline spinners.
+- **Conditional Form Resetting:** Only call `formRef.current?.reset()` if the action returned without errors. If validation fails, preserving the input text lets the user fix their typo without retyping the whole message.

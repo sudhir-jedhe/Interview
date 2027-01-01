@@ -35,22 +35,31 @@ const TEN = BigInt(10);
 
 function pow10Big(exp) {
   if (exp <= 0) return ONE;
-  return BigInt('1' + '0'.repeat(exp));
+  return BigInt("1" + "0".repeat(exp));
 }
 
 const SCALE_FACTOR = pow10Big(SCALE);
 const HALF_SCALE = SCALE_FACTOR / TWO;
 
 const SUPERSCRIPTS = {
-  '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³',
-  '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'
+  "-": "⁻",
+  0: "⁰",
+  1: "¹",
+  2: "²",
+  3: "³",
+  4: "⁴",
+  5: "⁵",
+  6: "⁶",
+  7: "⁷",
+  8: "⁸",
+  9: "⁹",
 };
 
 export function toSuperscript(numStr) {
   return String(numStr)
-    .split('')
+    .split("")
     .map((ch) => SUPERSCRIPTS[ch] || ch)
-    .join('');
+    .join("");
 }
 
 export class PrecisionDecimal {
@@ -59,12 +68,12 @@ export class PrecisionDecimal {
       this.scaled = value.scaled;
       return;
     }
-    if (typeof value === 'bigint') {
+    if (typeof value === "bigint") {
       this.scaled = value * SCALE_FACTOR;
       return;
     }
-    const str = String(value ?? '0').trim();
-    if (!str || str === '-' || str === '.' || str === '-.') {
+    const str = String(value ?? "0").trim();
+    if (!str || str === "-" || str === "." || str === "-.") {
       this.scaled = ZERO;
       return;
     }
@@ -75,9 +84,9 @@ export class PrecisionDecimal {
     const match = str.match(/^([+-])?(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/);
     if (!match) return ZERO;
 
-    const sign = match[1] === '-' ? BigInt(-1) : ONE;
-    const intPart = match[2] || '0';
-    const fracPart = match[3] || '';
+    const sign = match[1] === "-" ? BigInt(-1) : ONE;
+    const intPart = match[2] || "0";
+    const fracPart = match[3] || "";
     const exp = match[4] ? parseInt(match[4], 10) : 0;
 
     const digits = intPart + fracPart;
@@ -127,7 +136,7 @@ export class PrecisionDecimal {
   div(other) {
     const o = new PrecisionDecimal(other);
     if (o.scaled === ZERO) return PrecisionDecimal.fromScaled(ZERO);
-    const isNeg = (this.scaled < ZERO) !== (o.scaled < ZERO);
+    const isNeg = this.scaled < ZERO !== o.scaled < ZERO;
     const absA = this.scaled < ZERO ? -this.scaled : this.scaled;
     const absB = o.scaled < ZERO ? -o.scaled : o.scaled;
     const num = absA * SCALE_FACTOR;
@@ -142,11 +151,11 @@ export class PrecisionDecimal {
   }
 
   format(sigDigits = 12) {
-    if (this.scaled === ZERO) return '0';
+    if (this.scaled === ZERO) return "0";
     const isNeg = this.scaled < ZERO;
     const abs = isNeg ? -this.scaled : this.scaled;
 
-    const padded = abs.toString().padStart(SCALE + 1, '0');
+    const padded = abs.toString().padStart(SCALE + 1, "0");
     const intRaw = padded.slice(0, padded.length - SCALE);
     const fracRaw = padded.slice(padded.length - SCALE);
 
@@ -160,16 +169,16 @@ export class PrecisionDecimal {
       sigStr = cleanInt + fracRaw;
     } else {
       const firstNonZeroFrac = fracRaw.search(/[1-9]/);
-      if (firstNonZeroFrac === -1) return '0';
+      if (firstNonZeroFrac === -1) return "0";
       exponent = -(firstNonZeroFrac + 1);
       sigStr = fracRaw.slice(firstNonZeroFrac);
     }
 
     const totalLen = Math.max(sigDigits + 2, sigStr.length);
-    sigStr = sigStr.padEnd(totalLen, '0');
+    sigStr = sigStr.padEnd(totalLen, "0");
 
-    const roundedDigits = sigStr.slice(0, sigDigits).split('').map(Number);
-    const nextDigit = Number(sigStr[sigDigits] || '0');
+    const roundedDigits = sigStr.slice(0, sigDigits).split("").map(Number);
+    const nextDigit = Number(sigStr[sigDigits] || "0");
 
     if (nextDigit >= 5) {
       let carry = 1;
@@ -190,10 +199,10 @@ export class PrecisionDecimal {
     }
 
     const useScientific = exponent < -6 || exponent >= 12;
-    const signStr = isNeg ? '-' : '';
+    const signStr = isNeg ? "-" : "";
 
     if (useScientific) {
-      const trimmed = roundedDigits.join('').replace(/0+$/, '');
+      const trimmed = roundedDigits.join("").replace(/0+$/, "");
       const mantissa =
         trimmed.length > 1 ? `${trimmed[0]}.${trimmed.slice(1)}` : trimmed[0];
       return `${signStr}${mantissa} × 10${toSuperscript(exponent)}`;
@@ -202,22 +211,26 @@ export class PrecisionDecimal {
     if (exponent >= 0) {
       const intLen = exponent + 1;
       const digitsFull = roundedDigits
-        .join('')
-        .padEnd(Math.max(intLen, roundedDigits.length), '0');
+        .join("")
+        .padEnd(Math.max(intLen, roundedDigits.length), "0");
       const intOut = digitsFull.slice(0, intLen);
-      const fracOut = digitsFull.slice(intLen).replace(/0+$/, '');
-      const formattedInt = intOut.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-      return fracOut ? `${signStr}${formattedInt}.${fracOut}` : `${signStr}${formattedInt}`;
+      const fracOut = digitsFull.slice(intLen).replace(/0+$/, "");
+      const formattedInt = intOut.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      return fracOut
+        ? `${signStr}${formattedInt}.${fracOut}`
+        : `${signStr}${formattedInt}`;
     } else {
-      const leadingZeros = '0'.repeat(-exponent - 1);
-      const fracOut = (leadingZeros + roundedDigits.join('')).replace(/0+$/, '');
+      const leadingZeros = "0".repeat(-exponent - 1);
+      const fracOut = (leadingZeros + roundedDigits.join("")).replace(
+        /0+$/,
+        "",
+      );
       return `${signStr}0.${fracOut}`;
     }
   }
 }
 
 export const PD = (val) => new PrecisionDecimal(val);
-
 ```
 
 ---
@@ -227,374 +240,568 @@ export const PD = (val) => new PrecisionDecimal(val);
 Centralizes the 17 measurement domains, linear factors, non-linear temperature formulas, DPI/PPI scaling, and acoustic decibel ratios.
 
 ```javascript
-import { PD } from '../utils/precisionDecimal';
+import { PD } from "../utils/precisionDecimal";
 
-export const PI_40 = '3.1415926535897932384626433832795028841971';
-export const LN10_40 = '2.3025850929940456840179914546843642076011';
+export const PI_40 = "3.1415926535897932384626433832795028841971";
+export const LN10_40 = "2.3025850929940456840179914546843642076011";
 
 export const FALLBACK_FX_RATES = {
-  USD: '1',
-  EUR: '0.9412',
-  GBP: '0.7885',
-  INR: '84.9250',
-  JPY: '153.6500',
-  CAD: '1.4180',
-  AUD: '1.5640',
-  CHF: '0.8895',
-  CNY: '7.2650',
-  SGD: '1.3450'
+  USD: "1",
+  EUR: "0.9412",
+  GBP: "0.7885",
+  INR: "84.9250",
+  JPY: "153.6500",
+  CAD: "1.4180",
+  AUD: "1.5640",
+  CHF: "0.8895",
+  CNY: "7.2650",
+  SGD: "1.3450",
 };
 
 export const CATEGORIES = [
   {
-    id: 'temperature',
-    name: 'Temperature',
-    shortName: 'Temp',
-    description: 'Non-linear thermal scale equations',
-    defaultFrom: 'C',
-    defaultTo: 'F',
+    id: "temperature",
+    name: "Temperature",
+    shortName: "Temp",
+    description: "Non-linear thermal scale equations",
+    defaultFrom: "C",
+    defaultTo: "F",
     isNonLinear: true,
     units: [
-      { id: 'C', name: 'Celsius', symbol: '°C' },
-      { id: 'F', name: 'Fahrenheit', symbol: '°F' },
-      { id: 'K', name: 'Kelvin', symbol: 'K' },
-      { id: 'R', name: 'Rankine', symbol: '°R' }
-    ]
+      { id: "C", name: "Celsius", symbol: "°C" },
+      { id: "F", name: "Fahrenheit", symbol: "°F" },
+      { id: "K", name: "Kelvin", symbol: "K" },
+      { id: "R", name: "Rankine", symbol: "°R" },
+    ],
   },
   {
-    id: 'weight',
-    name: 'Weight / Mass',
-    shortName: 'Mass',
-    description: 'Metric, avoirdupois, and imperial mass units',
-    defaultFrom: 'kg',
-    defaultTo: 'lb',
+    id: "weight",
+    name: "Weight / Mass",
+    shortName: "Mass",
+    description: "Metric, avoirdupois, and imperial mass units",
+    defaultFrom: "kg",
+    defaultTo: "lb",
     units: [
-      { id: 'kg', name: 'Kilogram', symbol: 'kg', toBase: '1' },
-      { id: 'g', name: 'Gram', symbol: 'g', toBase: '0.001' },
-      { id: 'mg', name: 'Milligram', symbol: 'mg', toBase: '0.000001' },
-      { id: 'lb', name: 'Pound', symbol: 'lb', toBase: '0.45359237' },
-      { id: 'oz', name: 'Ounce', symbol: 'oz', toBase: '0.028349523125' },
-      { id: 'st', name: 'Stone', symbol: 'st', toBase: '6.35029318' },
-      { id: 't', name: 'Metric Ton', symbol: 't', toBase: '1000' }
-    ]
+      { id: "kg", name: "Kilogram", symbol: "kg", toBase: "1" },
+      { id: "g", name: "Gram", symbol: "g", toBase: "0.001" },
+      { id: "mg", name: "Milligram", symbol: "mg", toBase: "0.000001" },
+      { id: "lb", name: "Pound", symbol: "lb", toBase: "0.45359237" },
+      { id: "oz", name: "Ounce", symbol: "oz", toBase: "0.028349523125" },
+      { id: "st", name: "Stone", symbol: "st", toBase: "6.35029318" },
+      { id: "t", name: "Metric Ton", symbol: "t", toBase: "1000" },
+    ],
   },
   {
-    id: 'length',
-    name: 'Length / Distance',
-    shortName: 'Length',
-    description: 'SI meters, imperial lengths, and nautical miles',
-    defaultFrom: 'm',
-    defaultTo: 'ft',
+    id: "length",
+    name: "Length / Distance",
+    shortName: "Length",
+    description: "SI meters, imperial lengths, and nautical miles",
+    defaultFrom: "m",
+    defaultTo: "ft",
     units: [
-      { id: 'm', name: 'Meter', symbol: 'm', toBase: '1' },
-      { id: 'km', name: 'Kilometer', symbol: 'km', toBase: '1000' },
-      { id: 'cm', name: 'Centimeter', symbol: 'cm', toBase: '0.01' },
-      { id: 'mm', name: 'Millimeter', symbol: 'mm', toBase: '0.001' },
-      { id: 'mi', name: 'Mile', symbol: 'mi', toBase: '1609.344' },
-      { id: 'yd', name: 'Yard', symbol: 'yd', toBase: '0.9144' },
-      { id: 'ft', name: 'Foot', symbol: 'ft', toBase: '0.3048' },
-      { id: 'in', name: 'Inch', symbol: 'in', toBase: '0.0254' },
-      { id: 'nmi', name: 'Nautical Mile', symbol: 'nmi', toBase: '1852' }
-    ]
+      { id: "m", name: "Meter", symbol: "m", toBase: "1" },
+      { id: "km", name: "Kilometer", symbol: "km", toBase: "1000" },
+      { id: "cm", name: "Centimeter", symbol: "cm", toBase: "0.01" },
+      { id: "mm", name: "Millimeter", symbol: "mm", toBase: "0.001" },
+      { id: "mi", name: "Mile", symbol: "mi", toBase: "1609.344" },
+      { id: "yd", name: "Yard", symbol: "yd", toBase: "0.9144" },
+      { id: "ft", name: "Foot", symbol: "ft", toBase: "0.3048" },
+      { id: "in", name: "Inch", symbol: "in", toBase: "0.0254" },
+      { id: "nmi", name: "Nautical Mile", symbol: "nmi", toBase: "1852" },
+    ],
   },
   {
-    id: 'speed',
-    name: 'Speed',
-    shortName: 'Speed',
-    description: 'Terrestrial, aviation, and maritime velocity',
-    defaultFrom: 'kmh',
-    defaultTo: 'mph',
+    id: "speed",
+    name: "Speed",
+    shortName: "Speed",
+    description: "Terrestrial, aviation, and maritime velocity",
+    defaultFrom: "kmh",
+    defaultTo: "mph",
     units: [
-      { id: 'ms', name: 'Meters per second', symbol: 'm/s', toBase: '1' },
-      { id: 'kmh', name: 'Kilometers per hour', symbol: 'km/h', toBase: '0.27777777777777777777777777777777777778' },
-      { id: 'mph', name: 'Miles per hour', symbol: 'mph', toBase: '0.44704' },
-      { id: 'kt', name: 'Knots', symbol: 'kt', toBase: '0.51444444444444444444444444444444444444' }
-    ]
+      { id: "ms", name: "Meters per second", symbol: "m/s", toBase: "1" },
+      {
+        id: "kmh",
+        name: "Kilometers per hour",
+        symbol: "km/h",
+        toBase: "0.27777777777777777777777777777777777778",
+      },
+      { id: "mph", name: "Miles per hour", symbol: "mph", toBase: "0.44704" },
+      {
+        id: "kt",
+        name: "Knots",
+        symbol: "kt",
+        toBase: "0.51444444444444444444444444444444444444",
+      },
+    ],
   },
   {
-    id: 'currency',
-    name: 'Currency',
-    shortName: 'FX',
-    description: 'Live global exchange rates with offline cache',
-    defaultFrom: 'USD',
-    defaultTo: 'INR',
+    id: "currency",
+    name: "Currency",
+    shortName: "FX",
+    description: "Live global exchange rates with offline cache",
+    defaultFrom: "USD",
+    defaultTo: "INR",
     isLiveCurrency: true,
     units: [
-      { id: 'USD', name: 'US Dollar', symbol: 'USD' },
-      { id: 'EUR', name: 'Euro', symbol: 'EUR' },
-      { id: 'GBP', name: 'British Pound', symbol: 'GBP' },
-      { id: 'INR', name: 'Indian Rupee', symbol: 'INR' },
-      { id: 'JPY', name: 'Japanese Yen', symbol: 'JPY' },
-      { id: 'CAD', name: 'Canadian Dollar', symbol: 'CAD' },
-      { id: 'AUD', name: 'Australian Dollar', symbol: 'AUD' },
-      { id: 'CHF', name: 'Swiss Franc', symbol: 'CHF' },
-      { id: 'CNY', name: 'Chinese Yuan', symbol: 'CNY' },
-      { id: 'SGD', name: 'Singapore Dollar', symbol: 'SGD' }
-    ]
+      { id: "USD", name: "US Dollar", symbol: "USD" },
+      { id: "EUR", name: "Euro", symbol: "EUR" },
+      { id: "GBP", name: "British Pound", symbol: "GBP" },
+      { id: "INR", name: "Indian Rupee", symbol: "INR" },
+      { id: "JPY", name: "Japanese Yen", symbol: "JPY" },
+      { id: "CAD", name: "Canadian Dollar", symbol: "CAD" },
+      { id: "AUD", name: "Australian Dollar", symbol: "AUD" },
+      { id: "CHF", name: "Swiss Franc", symbol: "CHF" },
+      { id: "CNY", name: "Chinese Yuan", symbol: "CNY" },
+      { id: "SGD", name: "Singapore Dollar", symbol: "SGD" },
+    ],
   },
   {
-    id: 'volume',
-    name: 'Volume',
-    shortName: 'Volume',
-    description: 'Metric liters alongside US Customary & UK Imperial',
-    defaultFrom: 'L',
-    defaultTo: 'gal_us',
+    id: "volume",
+    name: "Volume",
+    shortName: "Volume",
+    description: "Metric liters alongside US Customary & UK Imperial",
+    defaultFrom: "L",
+    defaultTo: "gal_us",
     units: [
-      { id: 'L', name: 'Liter', symbol: 'L', toBase: '1' },
-      { id: 'mL', name: 'Milliliter', symbol: 'mL', toBase: '0.001' },
-      { id: 'm3', name: 'Cubic Meter', symbol: 'm³', toBase: '1000' },
-      { id: 'gal_us', name: 'Gallon (US)', symbol: 'gal (US)', toBase: '3.785411784' },
-      { id: 'gal_uk', name: 'Gallon (UK)', symbol: 'gal (UK)', toBase: '4.54609' },
-      { id: 'qt_us', name: 'Quart (US)', symbol: 'qt (US)', toBase: '0.946352946' },
-      { id: 'qt_uk', name: 'Quart (UK)', symbol: 'qt (UK)', toBase: '1.1365225' },
-      { id: 'pt_us', name: 'Pint (US)', symbol: 'pt (US)', toBase: '0.473176473' },
-      { id: 'pt_uk', name: 'Pint (UK)', symbol: 'pt (UK)', toBase: '0.56826125' },
-      { id: 'cup', name: 'Cup (US)', symbol: 'cup', toBase: '0.2365882365' },
-      { id: 'floz_us', name: 'Fluid Ounce (US)', symbol: 'fl oz (US)', toBase: '0.0295735295625' },
-      { id: 'floz_uk', name: 'Fluid Ounce (UK)', symbol: 'fl oz (UK)', toBase: '0.0284130625' }
-    ]
+      { id: "L", name: "Liter", symbol: "L", toBase: "1" },
+      { id: "mL", name: "Milliliter", symbol: "mL", toBase: "0.001" },
+      { id: "m3", name: "Cubic Meter", symbol: "m³", toBase: "1000" },
+      {
+        id: "gal_us",
+        name: "Gallon (US)",
+        symbol: "gal (US)",
+        toBase: "3.785411784",
+      },
+      {
+        id: "gal_uk",
+        name: "Gallon (UK)",
+        symbol: "gal (UK)",
+        toBase: "4.54609",
+      },
+      {
+        id: "qt_us",
+        name: "Quart (US)",
+        symbol: "qt (US)",
+        toBase: "0.946352946",
+      },
+      {
+        id: "qt_uk",
+        name: "Quart (UK)",
+        symbol: "qt (UK)",
+        toBase: "1.1365225",
+      },
+      {
+        id: "pt_us",
+        name: "Pint (US)",
+        symbol: "pt (US)",
+        toBase: "0.473176473",
+      },
+      {
+        id: "pt_uk",
+        name: "Pint (UK)",
+        symbol: "pt (UK)",
+        toBase: "0.56826125",
+      },
+      { id: "cup", name: "Cup (US)", symbol: "cup", toBase: "0.2365882365" },
+      {
+        id: "floz_us",
+        name: "Fluid Ounce (US)",
+        symbol: "fl oz (US)",
+        toBase: "0.0295735295625",
+      },
+      {
+        id: "floz_uk",
+        name: "Fluid Ounce (UK)",
+        symbol: "fl oz (UK)",
+        toBase: "0.0284130625",
+      },
+    ],
   },
   {
-    id: 'time',
-    name: 'Time',
-    shortName: 'Time',
-    description: 'Sub-second intervals through Gregorian years',
-    defaultFrom: 'hr',
-    defaultTo: 's',
+    id: "time",
+    name: "Time",
+    shortName: "Time",
+    description: "Sub-second intervals through Gregorian years",
+    defaultFrom: "hr",
+    defaultTo: "s",
     units: [
-      { id: 'ns', name: 'Nanosecond', symbol: 'ns', toBase: '0.000000001' },
-      { id: 'us', name: 'Microsecond', symbol: 'μs', toBase: '0.000001' },
-      { id: 'ms', name: 'Millisecond', symbol: 'ms', toBase: '0.001' },
-      { id: 's', name: 'Second', symbol: 's', toBase: '1' },
-      { id: 'min', name: 'Minute', symbol: 'min', toBase: '60' },
-      { id: 'hr', name: 'Hour', symbol: 'hr', toBase: '3600' },
-      { id: 'd', name: 'Day', symbol: 'd', toBase: '86400' },
-      { id: 'wk', name: 'Week', symbol: 'wk', toBase: '604800' },
-      { id: 'mo', name: 'Month (Avg Gregorian)', symbol: 'mo', toBase: '2629746' },
-      { id: 'yr', name: 'Year (Gregorian 365.2425d)', symbol: 'yr', toBase: '31556952' }
-    ]
+      { id: "ns", name: "Nanosecond", symbol: "ns", toBase: "0.000000001" },
+      { id: "us", name: "Microsecond", symbol: "μs", toBase: "0.000001" },
+      { id: "ms", name: "Millisecond", symbol: "ms", toBase: "0.001" },
+      { id: "s", name: "Second", symbol: "s", toBase: "1" },
+      { id: "min", name: "Minute", symbol: "min", toBase: "60" },
+      { id: "hr", name: "Hour", symbol: "hr", toBase: "3600" },
+      { id: "d", name: "Day", symbol: "d", toBase: "86400" },
+      { id: "wk", name: "Week", symbol: "wk", toBase: "604800" },
+      {
+        id: "mo",
+        name: "Month (Avg Gregorian)",
+        symbol: "mo",
+        toBase: "2629746",
+      },
+      {
+        id: "yr",
+        name: "Year (Gregorian 365.2425d)",
+        symbol: "yr",
+        toBase: "31556952",
+      },
+    ],
   },
   {
-    id: 'area',
-    name: 'Area',
-    shortName: 'Area',
-    description: 'Land surveying, architectural, and metric surface area',
-    defaultFrom: 'm2',
-    defaultTo: 'ft2',
+    id: "area",
+    name: "Area",
+    shortName: "Area",
+    description: "Land surveying, architectural, and metric surface area",
+    defaultFrom: "m2",
+    defaultTo: "ft2",
     units: [
-      { id: 'm2', name: 'Square Meter', symbol: 'm²', toBase: '1' },
-      { id: 'km2', name: 'Square Kilometer', symbol: 'km²', toBase: '1000000' },
-      { id: 'mi2', name: 'Square Mile', symbol: 'mi²', toBase: '2589988.110336' },
-      { id: 'ac', name: 'Acre', symbol: 'ac', toBase: '4046.8564224' },
-      { id: 'ha', name: 'Hectare', symbol: 'ha', toBase: '10000' },
-      { id: 'ft2', name: 'Square Foot', symbol: 'ft²', toBase: '0.09290304' },
-      { id: 'in2', name: 'Square Inch', symbol: 'in²', toBase: '0.00064516' }
-    ]
+      { id: "m2", name: "Square Meter", symbol: "m²", toBase: "1" },
+      { id: "km2", name: "Square Kilometer", symbol: "km²", toBase: "1000000" },
+      {
+        id: "mi2",
+        name: "Square Mile",
+        symbol: "mi²",
+        toBase: "2589988.110336",
+      },
+      { id: "ac", name: "Acre", symbol: "ac", toBase: "4046.8564224" },
+      { id: "ha", name: "Hectare", symbol: "ha", toBase: "10000" },
+      { id: "ft2", name: "Square Foot", symbol: "ft²", toBase: "0.09290304" },
+      { id: "in2", name: "Square Inch", symbol: "in²", toBase: "0.00064516" },
+    ],
   },
   {
-    id: 'pressure',
-    name: 'Pressure',
-    shortName: 'Pressure',
-    description: 'Atmospheric, barometric, and mechanical stress units',
-    defaultFrom: 'bar',
-    defaultTo: 'psi',
+    id: "pressure",
+    name: "Pressure",
+    shortName: "Pressure",
+    description: "Atmospheric, barometric, and mechanical stress units",
+    defaultFrom: "bar",
+    defaultTo: "psi",
     units: [
-      { id: 'Pa', name: 'Pascal', symbol: 'Pa', toBase: '1' },
-      { id: 'kPa', name: 'Kilopascal', symbol: 'kPa', toBase: '1000' },
-      { id: 'bar', name: 'Bar', symbol: 'bar', toBase: '100000' },
-      { id: 'psi', name: 'Pound per square inch', symbol: 'psi', toBase: '6894.757293168361' },
-      { id: 'atm', name: 'Standard Atmosphere', symbol: 'atm', toBase: '101325' },
-      { id: 'mmHg', name: 'Millimeter of Mercury', symbol: 'mmHg', toBase: '133.322387415' }
-    ]
+      { id: "Pa", name: "Pascal", symbol: "Pa", toBase: "1" },
+      { id: "kPa", name: "Kilopascal", symbol: "kPa", toBase: "1000" },
+      { id: "bar", name: "Bar", symbol: "bar", toBase: "100000" },
+      {
+        id: "psi",
+        name: "Pound per square inch",
+        symbol: "psi",
+        toBase: "6894.757293168361",
+      },
+      {
+        id: "atm",
+        name: "Standard Atmosphere",
+        symbol: "atm",
+        toBase: "101325",
+      },
+      {
+        id: "mmHg",
+        name: "Millimeter of Mercury",
+        symbol: "mmHg",
+        toBase: "133.322387415",
+      },
+    ],
   },
   {
-    id: 'energy',
-    name: 'Energy',
-    shortName: 'Energy',
-    description: 'Thermodynamic, nutritional, electrical, and quantum energy',
-    defaultFrom: 'kWh',
-    defaultTo: 'J',
+    id: "energy",
+    name: "Energy",
+    shortName: "Energy",
+    description: "Thermodynamic, nutritional, electrical, and quantum energy",
+    defaultFrom: "kWh",
+    defaultTo: "J",
     units: [
-      { id: 'J', name: 'Joule', symbol: 'J', toBase: '1' },
-      { id: 'kJ', name: 'Kilojoule', symbol: 'kJ', toBase: '1000' },
-      { id: 'cal', name: 'Thermochemical Calorie', symbol: 'cal', toBase: '4.184' },
-      { id: 'kcal', name: 'Kilocalorie (Food Cal)', symbol: 'kcal', toBase: '4184' },
-      { id: 'Wh', name: 'Watt-hour', symbol: 'Wh', toBase: '3600' },
-      { id: 'kWh', name: 'Kilowatt-hour', symbol: 'kWh', toBase: '3600000' },
-      { id: 'BTU', name: 'British Thermal Unit (IT)', symbol: 'BTU', toBase: '1055.05585262' },
-      { id: 'eV', name: 'Electronvolt', symbol: 'eV', toBase: '0.0000000000000000001602176634' }
-    ]
+      { id: "J", name: "Joule", symbol: "J", toBase: "1" },
+      { id: "kJ", name: "Kilojoule", symbol: "kJ", toBase: "1000" },
+      {
+        id: "cal",
+        name: "Thermochemical Calorie",
+        symbol: "cal",
+        toBase: "4.184",
+      },
+      {
+        id: "kcal",
+        name: "Kilocalorie (Food Cal)",
+        symbol: "kcal",
+        toBase: "4184",
+      },
+      { id: "Wh", name: "Watt-hour", symbol: "Wh", toBase: "3600" },
+      { id: "kWh", name: "Kilowatt-hour", symbol: "kWh", toBase: "3600000" },
+      {
+        id: "BTU",
+        name: "British Thermal Unit (IT)",
+        symbol: "BTU",
+        toBase: "1055.05585262",
+      },
+      {
+        id: "eV",
+        name: "Electronvolt",
+        symbol: "eV",
+        toBase: "0.0000000000000000001602176634",
+      },
+    ],
   },
   {
-    id: 'data',
-    name: 'Data Storage',
-    shortName: 'Data',
-    description: 'Explicit SI Decimal (10³) and IEC Binary (2¹⁰) standards',
-    defaultFrom: 'GB',
-    defaultTo: 'GiB',
+    id: "data",
+    name: "Data Storage",
+    shortName: "Data",
+    description: "Explicit SI Decimal (10³) and IEC Binary (2¹⁰) standards",
+    defaultFrom: "GB",
+    defaultTo: "GiB",
     isDataCategory: true,
     units: [
-      { id: 'b', name: 'Bit', symbol: 'b', standard: 'Base', toBase: '0.125' },
-      { id: 'B', name: 'Byte', symbol: 'B', standard: 'Base', toBase: '1' },
-      { id: 'KB', name: 'Kilobyte (Decimal)', symbol: 'KB', standard: 'SI (10³)', toBase: '1000' },
-      { id: 'KiB', name: 'Kibibyte (Binary)', symbol: 'KiB', standard: 'IEC (2¹⁰)', toBase: '1024' },
-      { id: 'MB', name: 'Megabyte (Decimal)', symbol: 'MB', standard: 'SI (10⁶)', toBase: '1000000' },
-      { id: 'MiB', name: 'Mebibyte (Binary)', symbol: 'MiB', standard: 'IEC (2²⁰)', toBase: '1048576' },
-      { id: 'GB', name: 'Gigabyte (Decimal)', symbol: 'GB', standard: 'SI (10⁹)', toBase: '1000000000' },
-      { id: 'GiB', name: 'Gibibyte (Binary)', symbol: 'GiB', standard: 'IEC (2³⁰)', toBase: '1073741824' },
-      { id: 'TB', name: 'Terabyte (Decimal)', symbol: 'TB', standard: 'SI (10¹²)', toBase: '1000000000000' },
-      { id: 'TiB', name: 'Tebibyte (Binary)', symbol: 'TiB', standard: 'IEC (2⁴⁰)', toBase: '1099511627776' },
-      { id: 'PB', name: 'Petabyte (Decimal)', symbol: 'PB', standard: 'SI (10¹⁵)', toBase: '1000000000000000' },
-      { id: 'PiB', name: 'Pebibyte (Binary)', symbol: 'PiB', standard: 'IEC (2⁵⁰)', toBase: '1125899906842624' }
-    ]
+      { id: "b", name: "Bit", symbol: "b", standard: "Base", toBase: "0.125" },
+      { id: "B", name: "Byte", symbol: "B", standard: "Base", toBase: "1" },
+      {
+        id: "KB",
+        name: "Kilobyte (Decimal)",
+        symbol: "KB",
+        standard: "SI (10³)",
+        toBase: "1000",
+      },
+      {
+        id: "KiB",
+        name: "Kibibyte (Binary)",
+        symbol: "KiB",
+        standard: "IEC (2¹⁰)",
+        toBase: "1024",
+      },
+      {
+        id: "MB",
+        name: "Megabyte (Decimal)",
+        symbol: "MB",
+        standard: "SI (10⁶)",
+        toBase: "1000000",
+      },
+      {
+        id: "MiB",
+        name: "Mebibyte (Binary)",
+        symbol: "MiB",
+        standard: "IEC (2²⁰)",
+        toBase: "1048576",
+      },
+      {
+        id: "GB",
+        name: "Gigabyte (Decimal)",
+        symbol: "GB",
+        standard: "SI (10⁹)",
+        toBase: "1000000000",
+      },
+      {
+        id: "GiB",
+        name: "Gibibyte (Binary)",
+        symbol: "GiB",
+        standard: "IEC (2³⁰)",
+        toBase: "1073741824",
+      },
+      {
+        id: "TB",
+        name: "Terabyte (Decimal)",
+        symbol: "TB",
+        standard: "SI (10¹²)",
+        toBase: "1000000000000",
+      },
+      {
+        id: "TiB",
+        name: "Tebibyte (Binary)",
+        symbol: "TiB",
+        standard: "IEC (2⁴⁰)",
+        toBase: "1099511627776",
+      },
+      {
+        id: "PB",
+        name: "Petabyte (Decimal)",
+        symbol: "PB",
+        standard: "SI (10¹⁵)",
+        toBase: "1000000000000000",
+      },
+      {
+        id: "PiB",
+        name: "Pebibyte (Binary)",
+        symbol: "PiB",
+        standard: "IEC (2⁵⁰)",
+        toBase: "1125899906842624",
+      },
+    ],
   },
   {
-    id: 'current',
-    name: 'Electric Current',
-    shortName: 'Current',
-    description: 'SI base ampere and scaled electrical current units',
-    defaultFrom: 'A',
-    defaultTo: 'mA',
+    id: "current",
+    name: "Electric Current",
+    shortName: "Current",
+    description: "SI base ampere and scaled electrical current units",
+    defaultFrom: "A",
+    defaultTo: "mA",
     units: [
-      { id: 'A', name: 'Ampere', symbol: 'A', toBase: '1' },
-      { id: 'mA', name: 'Milliampere', symbol: 'mA', toBase: '0.001' },
-      { id: 'uA', name: 'Microampere', symbol: 'μA', toBase: '0.000001' },
-      { id: 'kA', name: 'Kiloampere', symbol: 'kA', toBase: '1000' }
-    ]
+      { id: "A", name: "Ampere", symbol: "A", toBase: "1" },
+      { id: "mA", name: "Milliampere", symbol: "mA", toBase: "0.001" },
+      { id: "uA", name: "Microampere", symbol: "μA", toBase: "0.000001" },
+      { id: "kA", name: "Kiloampere", symbol: "kA", toBase: "1000" },
+    ],
   },
   {
-    id: 'force',
-    name: 'Force',
-    shortName: 'Force',
-    description: 'Newtonian mechanics, CGS dynes, and gravitational force',
-    defaultFrom: 'N',
-    defaultTo: 'lbf',
+    id: "force",
+    name: "Force",
+    shortName: "Force",
+    description: "Newtonian mechanics, CGS dynes, and gravitational force",
+    defaultFrom: "N",
+    defaultTo: "lbf",
     units: [
-      { id: 'N', name: 'Newton', symbol: 'N', toBase: '1' },
-      { id: 'kN', name: 'Kilonewton', symbol: 'kN', toBase: '1000' },
-      { id: 'dyn', name: 'Dyne', symbol: 'dyn', toBase: '0.00001' },
-      { id: 'lbf', name: 'Pound-force', symbol: 'lbf', toBase: '4.4482216152605' },
-      { id: 'kgf', name: 'Kilogram-force', symbol: 'kgf', toBase: '9.80665' }
-    ]
+      { id: "N", name: "Newton", symbol: "N", toBase: "1" },
+      { id: "kN", name: "Kilonewton", symbol: "kN", toBase: "1000" },
+      { id: "dyn", name: "Dyne", symbol: "dyn", toBase: "0.00001" },
+      {
+        id: "lbf",
+        name: "Pound-force",
+        symbol: "lbf",
+        toBase: "4.4482216152605",
+      },
+      { id: "kgf", name: "Kilogram-force", symbol: "kgf", toBase: "9.80665" },
+    ],
   },
   {
-    id: 'frequency',
-    name: 'Frequency',
-    shortName: 'Freq',
-    description: 'Periodic cycles per second across RF and clock spectra',
-    defaultFrom: 'MHz',
-    defaultTo: 'GHz',
+    id: "frequency",
+    name: "Frequency",
+    shortName: "Freq",
+    description: "Periodic cycles per second across RF and clock spectra",
+    defaultFrom: "MHz",
+    defaultTo: "GHz",
     units: [
-      { id: 'Hz', name: 'Hertz', symbol: 'Hz', toBase: '1' },
-      { id: 'kHz', name: 'Kilohertz', symbol: 'kHz', toBase: '1000' },
-      { id: 'MHz', name: 'Megahertz', symbol: 'MHz', toBase: '1000000' },
-      { id: 'GHz', name: 'Gigahertz', symbol: 'GHz', toBase: '1000000000' }
-    ]
+      { id: "Hz", name: "Hertz", symbol: "Hz", toBase: "1" },
+      { id: "kHz", name: "Kilohertz", symbol: "kHz", toBase: "1000" },
+      { id: "MHz", name: "Megahertz", symbol: "MHz", toBase: "1000000" },
+      { id: "GHz", name: "Gigahertz", symbol: "GHz", toBase: "1000000000" },
+    ],
   },
   {
-    id: 'resolution',
-    name: 'Image / Digital Resolution',
-    shortName: 'DPI/PX',
-    description: 'Pixel-to-physical print dimensions scaled by DPI / PPI',
-    defaultFrom: 'px',
-    defaultTo: 'in',
+    id: "resolution",
+    name: "Image / Digital Resolution",
+    shortName: "DPI/PX",
+    description: "Pixel-to-physical print dimensions scaled by DPI / PPI",
+    defaultFrom: "px",
+    defaultTo: "in",
     hasDpiParam: true,
     units: [
-      { id: 'px', name: 'Pixels', symbol: 'px' },
-      { id: 'in', name: 'Inches', symbol: 'in' },
-      { id: 'cm', name: 'Centimeters', symbol: 'cm' }
-    ]
+      { id: "px", name: "Pixels", symbol: "px" },
+      { id: "in", name: "Inches", symbol: "in" },
+      { id: "cm", name: "Centimeters", symbol: "cm" },
+    ],
   },
   {
-    id: 'angle',
-    name: 'Angle',
-    shortName: 'Angle',
-    description: 'Planar geometry, radians, gradians, and arc subdivisions',
-    defaultFrom: 'deg',
-    defaultTo: 'rad',
+    id: "angle",
+    name: "Angle",
+    shortName: "Angle",
+    description: "Planar geometry, radians, gradians, and arc subdivisions",
+    defaultFrom: "deg",
+    defaultTo: "rad",
     units: [
-      { id: 'deg', name: 'Degree', symbol: '°', toBase: '1' },
-      { id: 'rad', name: 'Radian', symbol: 'rad', toBase: PD('180').div(PD(PI_40)).scaled },
-      { id: 'grad', name: 'Gradian', symbol: 'grad', toBase: '0.9' },
-      { id: 'arcmin', name: 'Arcminute', symbol: "'", toBase: '0.01666666666666666666666666666666666667' },
-      { id: 'arcsec', name: 'Arcsecond', symbol: '"', toBase: '0.00027777777777777777777777777777777778' }
-    ]
+      { id: "deg", name: "Degree", symbol: "°", toBase: "1" },
+      {
+        id: "rad",
+        name: "Radian",
+        symbol: "rad",
+        toBase: PD("180").div(PD(PI_40)).scaled,
+      },
+      { id: "grad", name: "Gradian", symbol: "grad", toBase: "0.9" },
+      {
+        id: "arcmin",
+        name: "Arcminute",
+        symbol: "'",
+        toBase: "0.01666666666666666666666666666666666667",
+      },
+      {
+        id: "arcsec",
+        name: "Arcsecond",
+        symbol: '"',
+        toBase: "0.00027777777777777777777777777777777778",
+      },
+    ],
   },
   {
-    id: 'acoustic',
-    name: 'Sound / Acoustic Level',
-    shortName: 'Acoustic',
-    description: 'Logarithmic ratios in Decibels, Bels, and Nepers',
-    defaultFrom: 'dB',
-    defaultTo: 'Np',
+    id: "acoustic",
+    name: "Sound / Acoustic Level",
+    shortName: "Acoustic",
+    description: "Logarithmic ratios in Decibels, Bels, and Nepers",
+    defaultFrom: "dB",
+    defaultTo: "Np",
     hasAcousticMode: true,
     units: [
-      { id: 'dB', name: 'Decibel', symbol: 'dB' },
-      { id: 'B', name: 'Bel', symbol: 'B' },
-      { id: 'Np', name: 'Neper', symbol: 'Np' }
-    ]
-  }
+      { id: "dB", name: "Decibel", symbol: "dB" },
+      { id: "B", name: "Bel", symbol: "B" },
+      { id: "Np", name: "Neper", symbol: "Np" },
+    ],
+  },
 ];
 
-export function evaluateConversion(category, valueStr, fromUnitId, toUnitId, options) {
-  if (valueStr === '' || valueStr === '-' || valueStr === '.' || valueStr === '-.') {
+export function evaluateConversion(
+  category,
+  valueStr,
+  fromUnitId,
+  toUnitId,
+  options,
+) {
+  if (
+    valueStr === "" ||
+    valueStr === "-" ||
+    valueStr === "." ||
+    valueStr === "-."
+  ) {
     return PD(0);
   }
   const val = PD(valueStr);
   if (fromUnitId === toUnitId) return val;
 
-  if (category.id === 'temperature') {
+  if (category.id === "temperature") {
     let celsius;
-    if (fromUnitId === 'C') celsius = val;
-    else if (fromUnitId === 'F') celsius = val.sub(PD(32)).mul(PD(5)).div(PD(9));
-    else if (fromUnitId === 'K') celsius = val.sub(PD('273.15'));
-    else if (fromUnitId === 'R') celsius = val.sub(PD('491.67')).mul(PD(5)).div(PD(9));
+    if (fromUnitId === "C") celsius = val;
+    else if (fromUnitId === "F")
+      celsius = val.sub(PD(32)).mul(PD(5)).div(PD(9));
+    else if (fromUnitId === "K") celsius = val.sub(PD("273.15"));
+    else if (fromUnitId === "R")
+      celsius = val.sub(PD("491.67")).mul(PD(5)).div(PD(9));
     else celsius = val;
 
-    if (toUnitId === 'C') return celsius;
-    if (toUnitId === 'F') return celsius.mul(PD(9)).div(PD(5)).add(PD(32));
-    if (toUnitId === 'K') return celsius.add(PD('273.15'));
-    if (toUnitId === 'R') return celsius.add(PD('273.15')).mul(PD(9)).div(PD(5));
+    if (toUnitId === "C") return celsius;
+    if (toUnitId === "F") return celsius.mul(PD(9)).div(PD(5)).add(PD(32));
+    if (toUnitId === "K") return celsius.add(PD("273.15"));
+    if (toUnitId === "R")
+      return celsius.add(PD("273.15")).mul(PD(9)).div(PD(5));
     return celsius;
   }
 
-  if (category.id === 'resolution') {
+  if (category.id === "resolution") {
     const dpiVal = Math.max(1, Number(options.dpi) || 300);
     const dpi = PD(dpiVal);
-    const cmPerInch = PD('2.54');
+    const cmPerInch = PD("2.54");
 
     let inches;
-    if (fromUnitId === 'in') inches = val;
-    else if (fromUnitId === 'px') inches = val.div(dpi);
-    else if (fromUnitId === 'cm') inches = val.div(cmPerInch);
+    if (fromUnitId === "in") inches = val;
+    else if (fromUnitId === "px") inches = val.div(dpi);
+    else if (fromUnitId === "cm") inches = val.div(cmPerInch);
     else inches = val;
 
-    if (toUnitId === 'in') return inches;
-    if (toUnitId === 'px') return inches.mul(dpi);
-    if (toUnitId === 'cm') return inches.mul(cmPerInch);
+    if (toUnitId === "in") return inches;
+    if (toUnitId === "px") return inches.mul(dpi);
+    if (toUnitId === "cm") return inches.mul(cmPerInch);
     return inches;
   }
 
-  if (category.id === 'acoustic') {
+  if (category.id === "acoustic") {
     const ln10 = PD(LN10_40);
-    const npPerBel = options.acousticMode === 'power' ? ln10.div(PD(2)) : ln10;
+    const npPerBel = options.acousticMode === "power" ? ln10.div(PD(2)) : ln10;
 
     let bels;
-    if (fromUnitId === 'B') bels = val;
-    else if (fromUnitId === 'dB') bels = val.div(PD(10));
-    else if (fromUnitId === 'Np') bels = val.div(npPerBel);
+    if (fromUnitId === "B") bels = val;
+    else if (fromUnitId === "dB") bels = val.div(PD(10));
+    else if (fromUnitId === "Np") bels = val.div(npPerBel);
     else bels = val;
 
-    if (toUnitId === 'B') return bels;
-    if (toUnitId === 'dB') return bels.mul(PD(10));
-    if (toUnitId === 'Np') return bels.mul(npPerBel);
+    if (toUnitId === "B") return bels;
+    if (toUnitId === "dB") return bels.mul(PD(10));
+    if (toUnitId === "Np") return bels.mul(npPerBel);
     return bels;
   }
 
-  if (category.id === 'currency') {
+  if (category.id === "currency") {
     const rates = options.fxRates || FALLBACK_FX_RATES;
-    const fromRate = PD(rates[fromUnitId] || '1');
-    const toRate = PD(rates[toUnitId] || '1');
+    const fromRate = PD(rates[fromUnitId] || "1");
+    const toRate = PD(rates[toUnitId] || "1");
     const usdAmount = val.div(fromRate);
     return usdAmount.mul(toRate);
   }
@@ -604,7 +811,7 @@ export function evaluateConversion(category, valueStr, fromUnitId, toUnitId, opt
   if (!fromUnit || !toUnit) return val;
 
   const fromFactor =
-    typeof fromUnit.toBase === 'bigint'
+    typeof fromUnit.toBase === "bigint"
       ? (() => {
           const d = PD(0);
           d.scaled = fromUnit.toBase;
@@ -613,7 +820,7 @@ export function evaluateConversion(category, valueStr, fromUnitId, toUnitId, opt
       : PD(fromUnit.toBase);
 
   const toFactor =
-    typeof toUnit.toBase === 'bigint'
+    typeof toUnit.toBase === "bigint"
       ? (() => {
           const d = PD(0);
           d.scaled = toUnit.toBase;
@@ -625,43 +832,64 @@ export function evaluateConversion(category, valueStr, fromUnitId, toUnitId, opt
 }
 
 export function getConversionFormulaText(category, fromUnit, toUnit, options) {
-  if (!fromUnit || !toUnit) return '';
-  if (fromUnit.id === toUnit.id) return `1 ${fromUnit.symbol} = 1 ${toUnit.symbol}`;
+  if (!fromUnit || !toUnit) return "";
+  if (fromUnit.id === toUnit.id)
+    return `1 ${fromUnit.symbol} = 1 ${toUnit.symbol}`;
 
-  if (category.id === 'temperature') {
+  if (category.id === "temperature") {
     const map = {
-      'C->F': '°F = (°C × 9/5) + 32',
-      'F->C': '°C = (°F − 32) × 5/9',
-      'C->K': 'K = °C + 273.15',
-      'K->C': '°C = K − 273.15',
-      'C->R': '°R = (°C + 273.15) × 9/5',
-      'R->C': '°C = (°R − 491.67) × 5/9',
-      'F->K': 'K = (°F − 32) × 5/9 + 273.15',
-      'K->F': '°F = (K − 273.15) × 9/5 + 32',
-      'F->R': '°R = °F + 459.67',
-      'R->F': '°F = °R − 459.67',
-      'K->R': '°R = K × 9/5',
-      'R->K': 'K = °R × 5/9'
+      "C->F": "°F = (°C × 9/5) + 32",
+      "F->C": "°C = (°F − 32) × 5/9",
+      "C->K": "K = °C + 273.15",
+      "K->C": "°C = K − 273.15",
+      "C->R": "°R = (°C + 273.15) × 9/5",
+      "R->C": "°C = (°R − 491.67) × 5/9",
+      "F->K": "K = (°F − 32) × 5/9 + 273.15",
+      "K->F": "°F = (K − 273.15) × 9/5 + 32",
+      "F->R": "°R = °F + 459.67",
+      "R->F": "°F = °R − 459.67",
+      "K->R": "°R = K × 9/5",
+      "R->K": "K = °R × 5/9",
     };
-    return map[`${fromUnit.id}->${toUnit.id}`] || '';
+    return map[`${fromUnit.id}->${toUnit.id}`] || "";
   }
 
-  if (category.id === 'resolution') {
+  if (category.id === "resolution") {
     const dpi = Math.max(1, Number(options.dpi) || 300);
-    const unitRate = evaluateConversion(category, '1', fromUnit.id, toUnit.id, options);
+    const unitRate = evaluateConversion(
+      category,
+      "1",
+      fromUnit.id,
+      toUnit.id,
+      options,
+    );
     return `1 ${fromUnit.symbol} = ${unitRate.format(8)} ${toUnit.symbol} (at ${dpi} DPI)`;
   }
 
-  if (category.id === 'acoustic') {
-    const modeLabel = options.acousticMode === 'power' ? 'Power ratio (10 log₁₀)' : 'Field/Pressure ratio (20 log₁₀)';
-    const unitRate = evaluateConversion(category, '1', fromUnit.id, toUnit.id, options);
+  if (category.id === "acoustic") {
+    const modeLabel =
+      options.acousticMode === "power"
+        ? "Power ratio (10 log₁₀)"
+        : "Field/Pressure ratio (20 log₁₀)";
+    const unitRate = evaluateConversion(
+      category,
+      "1",
+      fromUnit.id,
+      toUnit.id,
+      options,
+    );
     return `1 ${fromUnit.symbol} = ${unitRate.format(8)} ${toUnit.symbol} • ${modeLabel}`;
   }
 
-  const unitRate = evaluateConversion(category, '1', fromUnit.id, toUnit.id, options);
+  const unitRate = evaluateConversion(
+    category,
+    "1",
+    fromUnit.id,
+    toUnit.id,
+    options,
+  );
   return `1 ${fromUnit.symbol} = ${unitRate.format(10)} ${toUnit.symbol}`;
 }
-
 ```
 
 ---
@@ -671,10 +899,10 @@ export function getConversionFormulaText(category, fromUnit, toUnit, options) {
 Encapsulates live HTTPS FX fetching, configurable polling intervals, and `localStorage` offline caching.
 
 ```javascript
-import { useState, useEffect, useCallback } from 'react';
-import { FALLBACK_FX_RATES } from '../data/categories';
+import { useState, useEffect, useCallback } from "react";
+import { FALLBACK_FX_RATES } from "../data/categories";
 
-const FX_STORAGE_KEY = 'omnimetric_fx_cache_v1';
+const FX_STORAGE_KEY = "omnimetric_fx_cache_v1";
 
 export function useCurrencyRates() {
   const [fxRates, setFxRates] = useState(() => {
@@ -689,9 +917,9 @@ export function useCurrencyRates() {
   });
 
   const [fxStatus, setFxStatus] = useState({
-    mode: 'cached',
-    lastUpdated: 'Dec 2026 Baseline',
-    loading: false
+    mode: "cached",
+    lastUpdated: "Dec 2026 Baseline",
+    loading: false,
   });
 
   const [fxRefreshInterval, setFxRefreshInterval] = useState(3600000);
@@ -701,11 +929,11 @@ export function useCurrencyRates() {
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 5000);
-      const res = await fetch('https://open.er-api.com/v6/latest/USD', {
-        signal: controller.signal
+      const res = await fetch("https://open.er-api.com/v6/latest/USD", {
+        signal: controller.signal,
       });
       clearTimeout(timeoutId);
-      if (!res.ok) throw new Error('FX API unavailable');
+      if (!res.ok) throw new Error("FX API unavailable");
       const data = await res.json();
       if (data && data.rates) {
         const merged = { ...FALLBACK_FX_RATES };
@@ -715,27 +943,27 @@ export function useCurrencyRates() {
           }
         });
         const timestamp = new Date().toLocaleTimeString([], {
-          hour: '2-digit',
-          minute: '2-digit'
+          hour: "2-digit",
+          minute: "2-digit",
         });
         setFxRates(merged);
         setFxStatus({
-          mode: 'live',
+          mode: "live",
           lastUpdated: `Live • ${timestamp}`,
-          loading: false
+          loading: false,
         });
         try {
           localStorage.setItem(
             FX_STORAGE_KEY,
-            JSON.stringify({ rates: merged, updatedAt: Date.now() })
+            JSON.stringify({ rates: merged, updatedAt: Date.now() }),
           );
         } catch (_) {}
       }
     } catch (_) {
       setFxStatus((prev) => ({
-        mode: 'offline',
-        lastUpdated: prev.lastUpdated || 'Offline Cache',
-        loading: false
+        mode: "offline",
+        lastUpdated: prev.lastUpdated || "Offline Cache",
+        loading: false,
       }));
     }
   }, []);
@@ -752,10 +980,9 @@ export function useCurrencyRates() {
     fxStatus,
     fxRefreshInterval,
     setFxRefreshInterval,
-    fetchLiveFxRates
+    fetchLiveFxRates,
   };
 }
-
 ```
 
 ---
@@ -764,16 +991,16 @@ export function useCurrencyRates() {
 
 Displays the application branding, mobile sidebar toggle, significant-digit precision selector, and reset button.
 
-```jsx
-import React from 'react';
-import { Calculator, Menu, X, RotateCcw } from 'lucide-react';
+```js
+import React from "react";
+import { Calculator, Menu, X, RotateCcw } from "lucide-react";
 
 export default function Header({
   mobileMenuOpen,
   setMobileMenuOpen,
   precision,
   setPrecision,
-  onReset
+  onReset,
 }) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -785,7 +1012,11 @@ export default function Header({
             aria-label="Toggle category menu"
             className="rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
 
           <div className="flex items-center gap-2.5">
@@ -810,7 +1041,10 @@ export default function Header({
 
         <div className="flex items-center gap-2 sm:gap-3">
           <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-            <label htmlFor="precision-select" className="text-xs font-medium text-slate-600">
+            <label
+              htmlFor="precision-select"
+              className="text-xs font-medium text-slate-600"
+            >
               Precision
             </label>
             <select
@@ -840,7 +1074,6 @@ export default function Header({
     </header>
   );
 }
-
 ```
 
 ---
@@ -849,10 +1082,10 @@ export default function Header({
 
 Provides the persistent desktop sidebar and responsive mobile slide-over menu with domain search.
 
-```jsx
-import React from 'react';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
-import { CATEGORIES } from '../data/categories';
+```js
+import React from "react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import { CATEGORIES } from "../data/categories";
 
 export default function CategorySidebar({
   selectedCategoryId,
@@ -860,7 +1093,7 @@ export default function CategorySidebar({
   categorySearch,
   setCategorySearch,
   mobileMenuOpen,
-  setMobileMenuOpen
+  setMobileMenuOpen,
 }) {
   const filteredCategories = CATEGORIES.filter(
     (c) =>
@@ -868,8 +1101,8 @@ export default function CategorySidebar({
       c.units.some(
         (u) =>
           u.name.toLowerCase().includes(categorySearch.toLowerCase()) ||
-          u.symbol.toLowerCase().includes(categorySearch.toLowerCase())
-      )
+          u.symbol.toLowerCase().includes(categorySearch.toLowerCase()),
+      ),
   );
 
   const renderList = (isMobile = false) => (
@@ -888,7 +1121,11 @@ export default function CategorySidebar({
 
       <nav
         aria-label="Conversion categories"
-        className={isMobile ? 'space-y-1' : 'max-h-[calc(100vh-11rem)] space-y-1 overflow-y-auto pr-1'}
+        className={
+          isMobile
+            ? "space-y-1"
+            : "max-h-[calc(100vh-11rem)] space-y-1 overflow-y-auto pr-1"
+        }
       >
         {filteredCategories.map((cat) => {
           const isSelected = cat.id === selectedCategoryId;
@@ -900,19 +1137,19 @@ export default function CategorySidebar({
                 onSelectCategory(cat);
                 if (isMobile) setMobileMenuOpen(false);
               }}
-              aria-current={isSelected ? 'page' : undefined}
+              aria-current={isSelected ? "page" : undefined}
               className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition ${
                 isSelected
-                  ? 'bg-indigo-600 font-semibold text-white shadow-sm'
-                  : 'text-slate-700 hover:bg-slate-100'
+                  ? "bg-indigo-600 font-semibold text-white shadow-sm"
+                  : "text-slate-700 hover:bg-slate-100"
               }`}
             >
               <span className="truncate">{cat.name}</span>
               <span
                 className={`ml-2 shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-medium ${
                   isSelected
-                    ? 'bg-indigo-500 text-white'
-                    : 'bg-slate-100 text-slate-600'
+                    ? "bg-indigo-500 text-white"
+                    : "bg-slate-100 text-slate-600"
                 }`}
               >
                 {cat.units.length}
@@ -962,7 +1199,6 @@ export default function CategorySidebar({
     </>
   );
 }
-
 ```
 
 ---
@@ -971,8 +1207,8 @@ export default function CategorySidebar({
 
 Contains the sanitized input field, From/To unit selectors, Swap utility, domain-specific parameters (Currency status/polling, DPI/PPI presets, Acoustic mode), and the active formula strip.
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 import {
   ArrowLeftRight,
   Copy,
@@ -981,8 +1217,8 @@ import {
   Wifi,
   WifiOff,
   SlidersHorizontal,
-  Info
-} from 'lucide-react';
+  Info,
+} from "lucide-react";
 
 export default function ConverterWorkspace({
   currentCategory,
@@ -1009,7 +1245,7 @@ export default function ConverterWorkspace({
   setDpi,
   // Acoustic props
   acousticMode,
-  setAcousticMode
+  setAcousticMode,
 }) {
   return (
     <section
@@ -1043,16 +1279,16 @@ export default function ConverterWorkspace({
         </div>
 
         {/* Live Currency Controls */}
-        {currentCategory.id === 'currency' && (
+        {currentCategory.id === "currency" && (
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
-                fxStatus.mode === 'live'
-                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                  : 'bg-amber-50 text-amber-800 border border-amber-200'
+                fxStatus.mode === "live"
+                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                  : "bg-amber-50 text-amber-800 border border-amber-200"
               }`}
             >
-              {fxStatus.mode === 'live' ? (
+              {fxStatus.mode === "live" ? (
                 <Wifi className="h-3.5 w-3.5" />
               ) : (
                 <WifiOff className="h-3.5 w-3.5" />
@@ -1078,7 +1314,7 @@ export default function ConverterWorkspace({
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 ${fxStatus.loading ? 'animate-spin' : ''}`}
+                className={`h-3.5 w-3.5 ${fxStatus.loading ? "animate-spin" : ""}`}
               />
               Sync
             </button>
@@ -1089,7 +1325,10 @@ export default function ConverterWorkspace({
         {currentCategory.hasDpiParam && (
           <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
             <SlidersHorizontal className="h-4 w-4 text-indigo-600" />
-            <label htmlFor="dpi-input" className="text-xs font-semibold text-slate-700">
+            <label
+              htmlFor="dpi-input"
+              className="text-xs font-semibold text-slate-700"
+            >
               DPI / PPI:
             </label>
             <input
@@ -1109,8 +1348,8 @@ export default function ConverterWorkspace({
                   onClick={() => setDpi(preset)}
                   className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
                     Number(dpi) === preset
-                      ? 'bg-indigo-600 text-white'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                      ? "bg-indigo-600 text-white"
+                      : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
                   }`}
                 >
                   {preset}
@@ -1125,22 +1364,22 @@ export default function ConverterWorkspace({
           <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
             <button
               type="button"
-              onClick={() => setAcousticMode('field')}
+              onClick={() => setAcousticMode("field")}
               className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                acousticMode === 'field'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-700 hover:bg-white'
+                acousticMode === "field"
+                  ? "bg-indigo-600 text-white shadow-xs"
+                  : "text-slate-700 hover:bg-white"
               }`}
             >
               Field / Pressure (20 log₁₀)
             </button>
             <button
               type="button"
-              onClick={() => setAcousticMode('power')}
+              onClick={() => setAcousticMode("power")}
               className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                acousticMode === 'power'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-700 hover:bg-white'
+                acousticMode === "power"
+                  ? "bg-indigo-600 text-white shadow-xs"
+                  : "text-slate-700 hover:bg-white"
               }`}
             >
               Power Ratio (10 log₁₀)
@@ -1154,7 +1393,10 @@ export default function ConverterWorkspace({
         {/* Source Panel */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label htmlFor="from-value-input" className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <label
+              htmlFor="from-value-input"
+              className="text-xs font-semibold uppercase tracking-wider text-slate-500"
+            >
               From Value
             </label>
             <span className="text-xs font-medium text-slate-500">
@@ -1182,7 +1424,7 @@ export default function ConverterWorkspace({
             {currentCategory.units.map((unit) => (
               <option key={unit.id} value={unit.id}>
                 {unit.name} ({unit.symbol})
-                {unit.standard ? ` — ${unit.standard}` : ''}
+                {unit.standard ? ` — ${unit.standard}` : ""}
               </option>
             ))}
           </select>
@@ -1222,11 +1464,11 @@ export default function ConverterWorkspace({
             </output>
             <button
               type="button"
-              onClick={() => onCopy(formattedPrimaryResult, 'primary')}
+              onClick={() => onCopy(formattedPrimaryResult, "primary")}
               aria-label="Copy converted result"
               className="ml-2 shrink-0 rounded-lg border border-indigo-200 bg-white p-1.5 text-indigo-700 transition hover:bg-indigo-600 hover:text-white"
             >
-              {copiedKey === 'primary' ? (
+              {copiedKey === "primary" ? (
                 <Check className="h-4 w-4 text-emerald-600" />
               ) : (
                 <Copy className="h-4 w-4" />
@@ -1244,7 +1486,7 @@ export default function ConverterWorkspace({
             {currentCategory.units.map((unit) => (
               <option key={unit.id} value={unit.id}>
                 {unit.name} ({unit.symbol})
-                {unit.standard ? ` — ${unit.standard}` : ''}
+                {unit.standard ? ` — ${unit.standard}` : ""}
               </option>
             ))}
           </select>
@@ -1258,13 +1500,16 @@ export default function ConverterWorkspace({
           <span>{formulaText}</span>
         </div>
         <span className="text-[11px] text-slate-500">
-          Shortcut: <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono">Alt + S</kbd> to swap
+          Shortcut:{" "}
+          <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono">
+            Alt + S
+          </kbd>{" "}
+          to swap
         </span>
       </div>
     </section>
   );
 }
-
 ```
 
 ---
@@ -1273,9 +1518,9 @@ export default function ConverterWorkspace({
 
 Renders the simultaneous conversion grid across all units in the selected domain, complete with unit filtering and one-click target selection or clipboard copy.
 
-```jsx
-import React from 'react';
-import { Search, Copy, Check } from 'lucide-react';
+```js
+import React from "react";
+import { Search, Copy, Check } from "lucide-react";
 
 export default function AllUnitsMatrix({
   categoryName,
@@ -1287,7 +1532,7 @@ export default function AllUnitsMatrix({
   unitFilter,
   setUnitFilter,
   copiedKey,
-  onCopy
+  onCopy,
 }) {
   return (
     <section
@@ -1296,14 +1541,17 @@ export default function AllUnitsMatrix({
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 id="all-units-heading" className="text-base font-bold text-slate-900">
+          <h3
+            id="all-units-heading"
+            className="text-base font-bold text-slate-900"
+          >
             All-Units Simultaneous Matrix
           </h3>
           <p className="text-xs text-slate-500">
-            Instantaneous conversion of{' '}
+            Instantaneous conversion of{" "}
             <span className="font-mono font-semibold text-slate-800">
-              {inputValue || '0'} {fromUnitSymbol}
-            </span>{' '}
+              {inputValue || "0"} {fromUnitSymbol}
+            </span>{" "}
             across all {categoryName} units
           </p>
         </div>
@@ -1331,15 +1579,15 @@ export default function AllUnitsMatrix({
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
+                if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
                   onSelectTargetUnit(item.id);
                 }
               }}
               className={`group cursor-pointer rounded-xl border p-3.5 transition ${
                 isTarget
-                  ? 'border-indigo-500 bg-indigo-50/40 ring-1 ring-indigo-500'
-                  : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50/70'
+                  ? "border-indigo-500 bg-indigo-50/40 ring-1 ring-indigo-500"
+                  : "border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50/70"
               }`}
             >
               <div className="flex items-start justify-between gap-2">
@@ -1351,11 +1599,11 @@ export default function AllUnitsMatrix({
                     {item.standard && (
                       <span
                         className={`shrink-0 rounded px-1.5 py-0.2 text-[10px] font-semibold ${
-                          item.standard.startsWith('IEC')
-                            ? 'bg-purple-100 text-purple-800'
-                            : item.standard.startsWith('SI')
-                            ? 'bg-sky-100 text-sky-800'
-                            : 'bg-slate-100 text-slate-700'
+                          item.standard.startsWith("IEC")
+                            ? "bg-purple-100 text-purple-800"
+                            : item.standard.startsWith("SI")
+                              ? "bg-sky-100 text-sky-800"
+                              : "bg-slate-100 text-slate-700"
                         }`}
                       >
                         {item.standard}
@@ -1397,7 +1645,6 @@ export default function AllUnitsMatrix({
     </section>
   );
 }
-
 ```
 
 ---
@@ -1406,9 +1653,9 @@ export default function AllUnitsMatrix({
 
 Displays the quick-restore chips for the user's most recent conversions.
 
-```jsx
-import React from 'react';
-import { History } from 'lucide-react';
+```js
+import React from "react";
+import { History } from "lucide-react";
 
 export default function RecentConversionsBar({ history, onRestoreHistory }) {
   if (!history || history.length === 0) return null;
@@ -1430,7 +1677,9 @@ export default function RecentConversionsBar({ history, onRestoreHistory }) {
             onClick={() => onRestoreHistory(item)}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50"
           >
-            <span className="font-semibold text-indigo-700">{item.catName}:</span>
+            <span className="font-semibold text-indigo-700">
+              {item.catName}:
+            </span>
             <span className="font-mono">
               {item.val} {item.fromSym} → {item.res} {item.toSym}
             </span>
@@ -1440,7 +1689,6 @@ export default function RecentConversionsBar({ history, onRestoreHistory }) {
     </section>
   );
 }
-
 ```
 
 ---
@@ -1449,37 +1697,37 @@ export default function RecentConversionsBar({ history, onRestoreHistory }) {
 
 Coordinates application state, input sanitization, keyboard shortcuts, and passes props down to the modular components.
 
-```jsx
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+```js
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
   CATEGORIES,
   evaluateConversion,
-  getConversionFormulaText
-} from './data/categories';
-import { useCurrencyRates } from './hooks/useCurrencyRates';
-import Header from './components/Header';
-import CategorySidebar from './components/CategorySidebar';
-import ConverterWorkspace from './components/ConverterWorkspace';
-import AllUnitsMatrix from './components/AllUnitsMatrix';
-import RecentConversionsBar from './components/RecentConversionsBar';
+  getConversionFormulaText,
+} from "./data/categories";
+import { useCurrencyRates } from "./hooks/useCurrencyRates";
+import Header from "./components/Header";
+import CategorySidebar from "./components/CategorySidebar";
+import ConverterWorkspace from "./components/ConverterWorkspace";
+import AllUnitsMatrix from "./components/AllUnitsMatrix";
+import RecentConversionsBar from "./components/RecentConversionsBar";
 
 export default function App() {
-  const [selectedCategoryId, setSelectedCategoryId] = useState('temperature');
-  const [categorySearch, setCategorySearch] = useState('');
+  const [selectedCategoryId, setSelectedCategoryId] = useState("temperature");
+  const [categorySearch, setCategorySearch] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const currentCategory = useMemo(
     () => CATEGORIES.find((c) => c.id === selectedCategoryId) || CATEGORIES[0],
-    [selectedCategoryId]
+    [selectedCategoryId],
   );
 
-  const [inputValue, setInputValue] = useState('100');
+  const [inputValue, setInputValue] = useState("100");
   const [fromUnitId, setFromUnitId] = useState(currentCategory.defaultFrom);
   const [toUnitId, setToUnitId] = useState(currentCategory.defaultTo);
   const [precision, setPrecision] = useState(12);
   const [dpi, setDpi] = useState(300);
-  const [acousticMode, setAcousticMode] = useState('field');
-  const [unitFilter, setUnitFilter] = useState('');
+  const [acousticMode, setAcousticMode] = useState("field");
+  const [unitFilter, setUnitFilter] = useState("");
   const [copiedKey, setCopiedKey] = useState(null);
   const [history, setHistory] = useState([]);
 
@@ -1488,19 +1736,19 @@ export default function App() {
     fxStatus,
     fxRefreshInterval,
     setFxRefreshInterval,
-    fetchLiveFxRates
+    fetchLiveFxRates,
   } = useCurrencyRates();
 
   const handleSelectCategory = useCallback((cat) => {
     setSelectedCategoryId(cat.id);
     setFromUnitId(cat.defaultFrom);
     setToUnitId(cat.defaultTo);
-    setUnitFilter('');
+    setUnitFilter("");
   }, []);
 
   // Input Sanitization (NFR-4)
   const handleInputChange = (raw) => {
-    let cleaned = raw.replace(/[^0-9eE.+-]/g, '');
+    let cleaned = raw.replace(/[^0-9eE.+-]/g, "");
     if (cleaned.length > 42) cleaned = cleaned.slice(0, 42);
     setInputValue(cleaned);
   };
@@ -1513,18 +1761,18 @@ export default function App() {
   // Keyboard Shortcut (Alt + S)
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.altKey && (e.key === 's' || e.key === 'S')) {
+      if (e.altKey && (e.key === "s" || e.key === "S")) {
         e.preventDefault();
         handleSwap();
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [handleSwap]);
 
   const conversionOptions = useMemo(
     () => ({ dpi, acousticMode, fxRates }),
-    [dpi, acousticMode, fxRates]
+    [dpi, acousticMode, fxRates],
   );
 
   const primaryResult = useMemo(
@@ -1534,29 +1782,40 @@ export default function App() {
         inputValue,
         fromUnitId,
         toUnitId,
-        conversionOptions
+        conversionOptions,
       ),
-    [currentCategory, inputValue, fromUnitId, toUnitId, conversionOptions]
+    [currentCategory, inputValue, fromUnitId, toUnitId, conversionOptions],
   );
 
   const formattedPrimaryResult = useMemo(
     () => primaryResult.format(precision),
-    [primaryResult, precision]
+    [primaryResult, precision],
   );
 
   const fromUnit = useMemo(
-    () => currentCategory.units.find((u) => u.id === fromUnitId) || currentCategory.units[0],
-    [currentCategory, fromUnitId]
+    () =>
+      currentCategory.units.find((u) => u.id === fromUnitId) ||
+      currentCategory.units[0],
+    [currentCategory, fromUnitId],
   );
 
   const toUnit = useMemo(
-    () => currentCategory.units.find((u) => u.id === toUnitId) || currentCategory.units[1] || currentCategory.units[0],
-    [currentCategory, toUnitId]
+    () =>
+      currentCategory.units.find((u) => u.id === toUnitId) ||
+      currentCategory.units[1] ||
+      currentCategory.units[0],
+    [currentCategory, toUnitId],
   );
 
   const formulaText = useMemo(
-    () => getConversionFormulaText(currentCategory, fromUnit, toUnit, conversionOptions),
-    [currentCategory, fromUnit, toUnit, conversionOptions]
+    () =>
+      getConversionFormulaText(
+        currentCategory,
+        fromUnit,
+        toUnit,
+        conversionOptions,
+      ),
+    [currentCategory, fromUnit, toUnit, conversionOptions],
   );
 
   const allUnitsResults = useMemo(() => {
@@ -1564,7 +1823,7 @@ export default function App() {
       .filter(
         (u) =>
           u.name.toLowerCase().includes(unitFilter.toLowerCase()) ||
-          u.symbol.toLowerCase().includes(unitFilter.toLowerCase())
+          u.symbol.toLowerCase().includes(unitFilter.toLowerCase()),
       )
       .map((u) => {
         const res = evaluateConversion(
@@ -1572,14 +1831,21 @@ export default function App() {
           inputValue,
           fromUnitId,
           u.id,
-          conversionOptions
+          conversionOptions,
         );
         return {
           ...u,
-          formatted: res.format(precision)
+          formatted: res.format(precision),
         };
       });
-  }, [currentCategory, inputValue, fromUnitId, conversionOptions, precision, unitFilter]);
+  }, [
+    currentCategory,
+    inputValue,
+    fromUnitId,
+    conversionOptions,
+    precision,
+    unitFilter,
+  ]);
 
   const handleCopy = (text, key) => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1591,7 +1857,7 @@ export default function App() {
 
   // Record recent conversions (debounced)
   useEffect(() => {
-    if (!inputValue || inputValue === '-' || inputValue === '.') return;
+    if (!inputValue || inputValue === "-" || inputValue === ".") return;
     const timer = setTimeout(() => {
       setHistory((prev) => {
         const entry = {
@@ -1602,7 +1868,7 @@ export default function App() {
           fromSym: fromUnit.symbol,
           to: toUnit.id,
           toSym: toUnit.symbol,
-          res: formattedPrimaryResult
+          res: formattedPrimaryResult,
         };
         const filtered = prev.filter(
           (item) =>
@@ -1611,7 +1877,7 @@ export default function App() {
               item.val === entry.val &&
               item.from === entry.from &&
               item.to === entry.to
-            )
+            ),
         );
         return [entry, ...filtered].slice(0, 6);
       });
@@ -1633,7 +1899,7 @@ export default function App() {
         setMobileMenuOpen={setMobileMenuOpen}
         precision={precision}
         setPrecision={setPrecision}
-        onReset={() => setInputValue('1')}
+        onReset={() => setInputValue("1")}
       />
 
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row">
@@ -1694,5 +1960,4 @@ export default function App() {
     </div>
   );
 }
-
 ```

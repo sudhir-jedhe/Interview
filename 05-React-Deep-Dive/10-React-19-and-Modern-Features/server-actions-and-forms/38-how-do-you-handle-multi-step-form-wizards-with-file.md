@@ -15,7 +15,7 @@ The Server Action handles both standard text inputs and binary `File` objects ex
 
 ```typescript
 // app/actions/onboardingWizardAction.ts
-'use server';
+"use server";
 
 export interface WizardState {
   currentStep: number;
@@ -34,13 +34,13 @@ export interface WizardState {
 
 export async function onboardingWizardAction(
   prevState: WizardState,
-  formData: FormData
+  formData: FormData,
 ): Promise<WizardState> {
-  const step = Number(formData.get('step') ?? prevState.currentStep);
-  const direction = formData.get('direction') as 'next' | 'prev';
+  const step = Number(formData.get("step") ?? prevState.currentStep);
+  const direction = formData.get("direction") as "next" | "prev";
 
   // Navigation: Backwards
-  if (direction === 'prev') {
+  if (direction === "prev") {
     return {
       ...prevState,
       currentStep: Math.max(1, step - 1),
@@ -50,13 +50,13 @@ export async function onboardingWizardAction(
 
   // STEP 1: Text Fields
   if (step === 1) {
-    const companyName = (formData.get('companyName') as string)?.trim();
-    const website = (formData.get('website') as string)?.trim();
+    const companyName = (formData.get("companyName") as string)?.trim();
+    const website = (formData.get("website") as string)?.trim();
 
     if (!companyName) {
       return {
         ...prevState,
-        errors: { companyName: 'Company name is required' },
+        errors: { companyName: "Company name is required" },
       };
     }
 
@@ -69,8 +69,8 @@ export async function onboardingWizardAction(
 
   // STEP 2: File Upload (Binary Processing)
   if (step === 2) {
-    const file = formData.get('verificationDoc') as File | null;
-    const existingDocUrl = formData.get('existingDocUrl') as string | null;
+    const file = formData.get("verificationDoc") as File | null;
+    const existingDocUrl = formData.get("existingDocUrl") as string | null;
 
     // If a file was already uploaded previously and user didn't pick a new one
     if ((!file || file.size === 0) && existingDocUrl) {
@@ -85,7 +85,7 @@ export async function onboardingWizardAction(
     if (!file || file.size === 0) {
       return {
         ...prevState,
-        errors: { verificationDoc: 'Please select a verification document' },
+        errors: { verificationDoc: "Please select a verification document" },
       };
     }
 
@@ -93,7 +93,7 @@ export async function onboardingWizardAction(
     if (file.size > 5 * 1024 * 1024) {
       return {
         ...prevState,
-        errors: { verificationDoc: 'File size must be under 5MB' },
+        errors: { verificationDoc: "File size must be under 5MB" },
       };
     }
 
@@ -119,7 +119,7 @@ export async function onboardingWizardAction(
 
   // STEP 3: Final Commit
   if (step === 3) {
-    const billingTier = formData.get('billingTier') as string;
+    const billingTier = formData.get("billingTier") as string;
 
     const finalPayload = {
       ...prevState.data,
@@ -141,7 +141,14 @@ export async function onboardingWizardAction(
 }
 
 // Simulated Cloud/DB Storage handler
-async function stageFileInStorage({ name, buffer }: { name: string; type: string; buffer: Buffer }) {
+async function stageFileInStorage({
+  name,
+  buffer,
+}: {
+  name: string;
+  type: string;
+  buffer: Buffer;
+}) {
   // e.g. PutObjectCommand in AWS S3 or bucket.upload()
   const tempUrl = `https://storage.example.com/temp/${Date.now()}-${name}`;
   return { url: tempUrl };
@@ -150,7 +157,6 @@ async function stageFileInStorage({ name, buffer }: { name: string; type: string
 async function commitRegistrationToDb(payload: any) {
   // Persist record to DB
 }
-
 ```
 
 ---
@@ -159,7 +165,7 @@ async function commitRegistrationToDb(payload: any) {
 
 When rendering Step 2, if a file was previously uploaded, display a preview card with the file name and pass the `documentUrl` via a hidden input so re-navigating doesn't force re-uploading.
 
-```tsx
+```js
 'use client';
 
 import { useActionState } from 'react';
@@ -313,6 +319,6 @@ export function OnboardingWizard() {
 
 ### Key Architectural Guidelines
 
-* **Automatic `enctype` Negotiation:** When passing a native `File` via a `<form action={serverAction}>`, React automatically configures the submission headers as `multipart/form-data` under the hood.
-* **Server Action Body Size Limits:** Frameworks enforce body size limits on Server Actions (e.g., Next.js defaults to 1MB or configured via `serverActions.bodySizeLimit` in `next.config.js`). For uploads larger than 10MB, bypass the Server Action for the raw binary and use a direct-to-S3 signed URL upload, then pass only the resulting URL into the Server Action.
-* **Orphan Cleanup:** Staged files that are uploaded in Step 2 but abandoned before Step 3 should have an automatic TTL/lifecycle expiration rule on your bucket (e.g., auto-delete objects in the `/temp/` prefix after 24 hours).
+- **Automatic `enctype` Negotiation:** When passing a native `File` via a `<form action={serverAction}>`, React automatically configures the submission headers as `multipart/form-data` under the hood.
+- **Server Action Body Size Limits:** Frameworks enforce body size limits on Server Actions (e.g., Next.js defaults to 1MB or configured via `serverActions.bodySizeLimit` in `next.config.js`). For uploads larger than 10MB, bypass the Server Action for the raw binary and use a direct-to-S3 signed URL upload, then pass only the resulting URL into the Server Action.
+- **Orphan Cleanup:** Staged files that are uploaded in Step 2 but abandoned before Step 3 should have an automatic TTL/lifecycle expiration rule on your bucket (e.g., auto-delete objects in the `/temp/` prefix after 24 hours).

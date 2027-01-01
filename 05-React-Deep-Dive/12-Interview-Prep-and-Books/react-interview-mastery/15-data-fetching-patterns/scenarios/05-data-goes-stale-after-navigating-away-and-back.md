@@ -4,7 +4,7 @@ Users navigate from a product list to a product detail page and back; the list s
 
 **Approach:** Decide on a staleness policy: refetch on every mount (simplest, extra network calls), refetch on window focus (catches the common "came back to this tab" case), or cache with a TTL and background-refresh (stale-while-revalidate). For a manual implementation, refetch on mount but show cached data instantly to avoid a loading flash:
 
-```jsx
+```js
 const listCache = new Map();
 
 function ProductList() {
@@ -30,7 +30,13 @@ function ProductList() {
   return (
     <div>
       {loading && !cached && <Spinner />}
-      <ul>{products.map((p) => <li key={p.id}>{p.name}: {p.stock}</li>)}</ul>
+      <ul>
+        {products.map((p) => (
+          <li key={p.id}>
+            {p.name}: {p.stock}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

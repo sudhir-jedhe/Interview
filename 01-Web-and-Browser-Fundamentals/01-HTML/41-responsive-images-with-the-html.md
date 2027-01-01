@@ -12,22 +12,16 @@ The `<picture>` element allows the browser to select an appropriate image based 
 
 **React example:**
 
-```jsx
+```js
 function HeroSection() {
   return (
     <section className="hero">
       <picture>
         {/* Mobile image */}
-        <source
-          media="(max-width: 767px)"
-          srcSet="/images/hero-mobile.png"
-        />
+        <source media="(max-width: 767px)" srcSet="/images/hero-mobile.png" />
 
         {/* Tablet image */}
-        <source
-          media="(max-width: 1024px)"
-          srcSet="/images/hero-tablet.png"
-        />
+        <source media="(max-width: 1024px)" srcSet="/images/hero-tablet.png" />
 
         {/* Desktop fallback */}
         <img
@@ -97,7 +91,7 @@ hero-desktop.png
 
 You can also implement this using CSS background images.
 
-```jsx
+```js
 function HeroSection() {
   return (
     <section className="hero-banner">
@@ -218,11 +212,7 @@ The browser automatically selects the most appropriate image.
 ```html
 <img
   src="image-800.jpg"
-  srcset="
-    image-400.jpg 400w,
-    image-800.jpg 800w,
-    image-1200.jpg 1200w
-  "
+  srcset="image-400.jpg 400w, image-800.jpg 800w, image-1200.jpg 1200w"
   sizes="(max-width: 600px) 100vw,
          (max-width: 1024px) 80vw,
          60vw"
@@ -252,22 +242,13 @@ It is especially useful when the mobile and desktop images have different compos
 ```html
 <picture>
   <!-- Mobile image -->
-  <source
-    media="(max-width: 767px)"
-    srcset="mobile-banner.jpg"
-  />
+  <source media="(max-width: 767px)" srcset="mobile-banner.jpg" />
 
   <!-- Tablet image -->
-  <source
-    media="(max-width: 1024px)"
-    srcset="tablet-banner.jpg"
-  />
+  <source media="(max-width: 1024px)" srcset="tablet-banner.jpg" />
 
   <!-- Desktop fallback -->
-  <img
-    src="desktop-banner.jpg"
-    alt="Banking application banner"
-  />
+  <img src="desktop-banner.jpg" alt="Banking application banner" />
 </picture>
 ```
 
@@ -295,7 +276,7 @@ The design team provides:
 
 React implementation:
 
-```jsx
+```js
 function HeroBanner() {
   return (
     <section className="hero">
@@ -338,20 +319,11 @@ You can also provide modern image formats to improve performance.
 
 ```html
 <picture>
-  <source
-    type="image/avif"
-    srcset="banner.avif"
-  />
+  <source type="image/avif" srcset="banner.avif" />
 
-  <source
-    type="image/webp"
-    srcset="banner.webp"
-  />
+  <source type="image/webp" srcset="banner.webp" />
 
-  <img
-    src="banner.jpg"
-    alt="Banking dashboard"
-  />
+  <img src="banner.jpg" alt="Banking dashboard" />
 </picture>
 ```
 
@@ -397,4 +369,3 @@ They help the browser choose an appropriate image resource rather than simply re
 - `<picture>` = Different image sources, crops or formats.
 - `sizes` = Expected rendered image width.
 - CSS media queries = Responsive styling.
-

@@ -6,7 +6,7 @@ In production applications, data fetching libraries handle race conditions out o
 
 For example, using **TanStack Query (React Query)**:
 
-```jsx
+```js
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -81,7 +81,7 @@ export function useDebounce(value, delay = 300) {
 
 Pass the debounced value into your `useEffect` API trigger. Pairing this with an `AbortController` ensures complete protection against both excessive API calls and race conditions.
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 import { useDebounce } from "./hooks/useDebounce";
 
@@ -161,7 +161,7 @@ export default function SearchComponent() {
 4. **Single Fetch:** The `useEffect` triggers a single API request for `"React"`.
    Redux Toolkit (RTK) Query prevents race conditions automatically by completely changing how data is stored and tracked. Instead of storing response data in a single local state variable (like `const [results, setResults]`), RTK Query uses a **centralized cache dictionary** combined with a **reference-counted subscription system**.
 
-Here is exactly how it solves the *"React" vs. "Redux"* race condition under the hood.
+Here is exactly how it solves the _"React" vs. "Redux"_ race condition under the hood.
 
 ### 1. Cache Key Isolation (No Overwriting)
 
@@ -185,7 +185,7 @@ If the slow `"React"` request eventually finishes, it does not overwrite the `"R
 
 ### 2. Hook Subscriptions
 
-When you use a hook like `useGetSearchQuery(query)`, the component **subscribes** only to the cache key matching the *current* argument.
+When you use a hook like `useGetSearchQuery(query)`, the component **subscribes** only to the cache key matching the _current_ argument.
 
 1. You type `"React"`. The component subscribes to `getSearch("React")`.
 2. You type `"Redux"`. The component immediately **unsubscribes** from `getSearch("React")` and **subscribes** to `getSearch("Redux")`.
@@ -202,7 +202,7 @@ If you type `"Redux"`, the subscription count for the `"React"` query drops to *
 
 What if two completely different components on the screen ask for the exact same data at the same time?
 
-```jsx
+```js
 // Component A
 const { data } = useGetSearchQuery("Redux");
 
@@ -228,7 +228,7 @@ It keeps the input field responsive immediately while rendering the deferred res
 
 When using `useDeferredValue`, you maintain the raw input state and pass it to the hook. You then use the deferred value to compute or fetch the heavy UI content.
 
-```jsx
+```js
 import { useState, useDeferredValue, memo } from 'react';
 
 // Memoizing heavy child components ensures they only re-render
@@ -277,7 +277,7 @@ export default function SearchComponent() {
 
 If you are using `useDeferredValue` to trigger network requests (e.g., with TanStack Query or React Suspense), React automatically coordinates the pending states without requiring manually managed loading spinners.
 
-```jsx
+```js
 import { useState, useDeferredValue, Suspense } from "react";
 import { useQuery } from "@tanstack/react-query";
 

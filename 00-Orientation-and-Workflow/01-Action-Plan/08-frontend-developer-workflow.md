@@ -1358,7 +1358,7 @@ I decide based on state ownership, complexity, update frequency and subscription
 
 ### **Context example**
 
-```jsx
+```js
 const ThemeContext = createContext(null);
 
 function ThemeProvider({ children }) {
@@ -2793,4 +2793,4 @@ For senior-level questions, use this five-part structure:
 
 **My recommendation:** Don't memorize these answers word for word. Be prepared to explain the reasoning behind each decision, implement a small example, identify failure scenarios and discuss trade-offs.
 
-A senior developer is expected not only to build a working React application, but also to make it secure, scalable, maintainable and reliable in production. 
+A senior developer is expected not only to build a working React application, but also to make it secure, scalable, maintainable and reliable in production.

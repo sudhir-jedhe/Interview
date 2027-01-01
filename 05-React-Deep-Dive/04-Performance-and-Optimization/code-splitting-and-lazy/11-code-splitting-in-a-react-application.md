@@ -28,7 +28,7 @@ Because loading a component over the network takes time, `<Suspense>` lets you s
 
 The most common place to apply code splitting is across different pages (routes) of an application.
 
-```jsx
+```js
 import React, { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 
@@ -145,7 +145,7 @@ Modern React frameworks handle code splitting for you. Next.js (App Router) and 
 **Pairing Suspense with error boundaries**
 Suspense only handles the loading state. If the dynamic import fails (network error, deploy mismatch), you need an error boundary to render a fallback and let the user retry:
 
-````jsx
+````js
 <ErrorBoundary fallback={<RetryUI />}>
   <Suspense fallback={<Spinner />}>
     <LazyComponent />

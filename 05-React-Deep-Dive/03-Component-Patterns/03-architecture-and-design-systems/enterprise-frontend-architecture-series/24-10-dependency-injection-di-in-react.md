@@ -48,7 +48,7 @@ const httpClient = {
     }
 
     return response.json();
-  }
+  },
 };
 
 const employeeService = new EmployeeService(httpClient);
@@ -60,13 +60,11 @@ Test implementation:
 const mockHttpClient = {
   get: async () => [
     { id: 1, name: "John" },
-    { id: 2, name: "David" }
-  ]
+    { id: 2, name: "David" },
+  ],
 };
 
-const employeeService = new EmployeeService(
-  mockHttpClient
-);
+const employeeService = new EmployeeService(mockHttpClient);
 ```
 
 Now tests do not need to make real API calls.
@@ -82,22 +80,19 @@ export function createEmployeeService(httpClient) {
   return {
     async getEmployees() {
       return httpClient.get("/api/employees");
-    }
+    },
   };
 }
 ```
 
 Create a dependency provider:
 
-```jsx
+```js
 import { createContext, useContext } from "react";
 
 const ServicesContext = createContext(null);
 
-export function ServicesProvider({
-  services,
-  children
-}) {
+export function ServicesProvider({ services, children }) {
   return (
     <ServicesContext.Provider value={services}>
       {children}
@@ -118,7 +113,7 @@ export function useServices() {
 
 Configure the application:
 
-```jsx
+```js
 const httpClient = {
   async get(url) {
     const response = await fetch(url);
@@ -128,11 +123,11 @@ const httpClient = {
     }
 
     return response.json();
-  }
+  },
 };
 
 const services = {
-  employees: createEmployeeService(httpClient)
+  employees: createEmployeeService(httpClient),
 };
 
 function Root() {
@@ -185,4 +180,3 @@ DI is one way to implement DIP.
 - Supports Clean Architecture.
 
 **Senior interview answer:** I use dependency injection for services, API clients, repositories, and configuration. In React, Context can provide dependencies to components, while business services can receive their dependencies through constructors or function parameters.
-

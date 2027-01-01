@@ -12,13 +12,13 @@ Build a Whack-A-Mole arcade game with a 3×3 grid where moles randomly pop up du
 
 ### Input / Output
 
-* **Input:** User clicks "Start Game" and whacks appearing moles.
-* **Output:** Interactive React game showing score, remaining time, and reset/start button.
+- **Input:** User clicks "Start Game" and whacks appearing moles.
+- **Output:** Interactive React game showing score, remaining time, and reset/start button.
 
 ### Solution (React)
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 const HOLES = 9;
 const GAME_DURATION = 15;
@@ -70,15 +70,24 @@ export function WhackAMole() {
       <div>
         <span>Score: {score}</span> | <span>Time: {timeLeft}s</span>
       </div>
-      <button onClick={startGame}>{isPlaying ? 'Restart' : 'Start Game'}</button>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 80px)', gap: 8, marginTop: 12 }}>
+      <button onClick={startGame}>
+        {isPlaying ? "Restart" : "Start Game"}
+      </button>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 80px)",
+          gap: 8,
+          marginTop: 12,
+        }}
+      >
         {Array.from({ length: HOLES }, (_, i) => (
           <button
             key={i}
             onClick={() => whack(i)}
-            style={{ width: 80, height: 80, fontSize: 32, cursor: 'pointer' }}
+            style={{ width: 80, height: 80, fontSize: 32, cursor: "pointer" }}
           >
-            {activeHole === i ? '🐹' : '🕳️'}
+            {activeHole === i ? "🐹" : "🕳️"}
           </button>
         ))}
       </div>
@@ -97,13 +106,13 @@ Build a card-matching Memory Game where players flip two cards at a time to find
 
 ### Input / Output
 
-* **Input:** `symbols: string[]` (e.g., `['🍎', '🍌', '🍇', '🍒']`)
-* **Output:** Interactive React memory board with move counter and win message.
+- **Input:** `symbols: string[]` (e.g., `['🍎', '🍌', '🍇', '🍒']`)
+- **Output:** Interactive React memory board with move counter and win message.
 
 ### Solution (React)
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 function createDeck(symbols) {
   return [...symbols, ...symbols]
@@ -111,7 +120,7 @@ function createDeck(symbols) {
     .sort((a, b) => a.key - b.key);
 }
 
-export function MemoryGame({ symbols = ['🍎', '🍌', '🍇', '🍒', '🍓', '🍑'] }) {
+export function MemoryGame({ symbols = ["🍎", "🍌", "🍇", "🍒", "🍓", "🍑"] }) {
   const [deck, setDeck] = useState(() => createDeck(symbols));
   const [flipped, setFlipped] = useState([]);
   const [matched, setMatched] = useState(new Set());
@@ -153,18 +162,27 @@ export function MemoryGame({ symbols = ['🍎', '🍌', '🍇', '🍒', '🍓', 
 
   return (
     <div>
-      <div>Moves: {moves} {isWon && '— You won!'}</div>
+      <div>
+        Moves: {moves} {isWon && "— You won!"}
+      </div>
       <button onClick={reset}>Reset</button>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 64px)', gap: 8, marginTop: 12 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(4, 64px)",
+          gap: 8,
+          marginTop: 12,
+        }}
+      >
         {deck.map((card, i) => {
           const isOpen = flipped.includes(i) || matched.has(card.symbol);
           return (
             <button
               key={card.id}
               onClick={() => handleFlip(i)}
-              style={{ width: 64, height: 64, fontSize: 24, cursor: 'pointer' }}
+              style={{ width: 64, height: 64, fontSize: 24, cursor: "pointer" }}
             >
-              {isOpen ? card.symbol : '?'}
+              {isOpen ? card.symbol : "?"}
             </button>
           );
         })}
@@ -184,40 +202,40 @@ Build a Wordle word-guessing game where players have 6 attempts to guess a 5-let
 
 ### Input / Output
 
-* **Input:** `answer: string` (5-letter uppercase word, e.g., `'REACT'`)
-* **Output:** Interactive React Wordle board with submit/reset controls.
+- **Input:** `answer: string` (5-letter uppercase word, e.g., `'REACT'`)
+- **Output:** Interactive React Wordle board with submit/reset controls.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function scoreGuess(guess, answer) {
-  const result = Array(guess.length).fill('gray');
+  const result = Array(guess.length).fill("gray");
   const counts = {};
   for (const ch of answer) counts[ch] = (counts[ch] || 0) + 1;
 
   for (let i = 0; i < guess.length; i++) {
     if (guess[i] === answer[i]) {
-      result[i] = 'green';
+      result[i] = "green";
       counts[guess[i]]--;
     }
   }
   for (let i = 0; i < guess.length; i++) {
-    if (result[i] === 'gray' && counts[guess[i]] > 0) {
-      result[i] = 'yellow';
+    if (result[i] === "gray" && counts[guess[i]] > 0) {
+      result[i] = "yellow";
       counts[guess[i]]--;
     }
   }
   return result;
 }
 
-const COLORS = { green: '#22c55e', yellow: '#eab308', gray: '#9ca3af' };
+const COLORS = { green: "#22c55e", yellow: "#eab308", gray: "#9ca3af" };
 
-export function Wordle({ answer = 'REACT' }) {
+export function Wordle({ answer = "REACT" }) {
   const target = answer.toUpperCase();
   const [guesses, setGuesses] = useState([]);
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
 
   const won = guesses.includes(target);
   const lost = !won && guesses.length >= 6;
@@ -227,7 +245,7 @@ export function Wordle({ answer = 'REACT' }) {
     const word = input.trim().toUpperCase();
     if (won || lost || word.length !== 5) return;
     setGuesses((prev) => [...prev, word]);
-    setInput('');
+    setInput("");
   }
 
   return (
@@ -244,27 +262,27 @@ export function Wordle({ answer = 'REACT' }) {
           Guess
         </button>
       </form>
-      <div style={{ display: 'grid', gap: 6, marginTop: 12 }}>
+      <div style={{ display: "grid", gap: 6, marginTop: 12 }}>
         {Array.from({ length: 6 }, (_, row) => {
-          const word = guesses[row] ?? '';
+          const word = guesses[row] ?? "";
           const scores = word ? scoreGuess(word, target) : [];
           return (
-            <div key={row} style={{ display: 'flex', gap: 6 }}>
+            <div key={row} style={{ display: "flex", gap: 6 }}>
               {Array.from({ length: 5 }, (_, col) => (
                 <div
                   key={col}
                   style={{
                     width: 40,
                     height: 40,
-                    border: '1px solid #d1d5db',
-                    display: 'grid',
-                    placeItems: 'center',
-                    fontWeight: 'bold',
-                    color: word ? '#fff' : '#000',
-                    background: word ? COLORS[scores[col]] : '#fff',
+                    border: "1px solid #d1d5db",
+                    display: "grid",
+                    placeItems: "center",
+                    fontWeight: "bold",
+                    color: word ? "#fff" : "#000",
+                    background: word ? COLORS[scores[col]] : "#fff",
                   }}
                 >
-                  {word[col] ?? ''}
+                  {word[col] ?? ""}
                 </div>
               ))}
             </div>
@@ -288,16 +306,16 @@ Build a job board that fetches job IDs from the Hacker News API (`jobstories.jso
 
 ### Input / Output
 
-* **Input:** None (fetches from Hacker News Firebase API).
-* **Output:** Interactive React job listing with pagination.
+- **Input:** None (fetches from Hacker News Firebase API).
+- **Output:** Interactive React job listing with pagination.
 
 ### Solution (React)
 
-```jsx
-import { useEffect, useState } from 'react';
+```js
+import { useEffect, useState } from "react";
 
 const PAGE_SIZE = 6;
-const API = 'https://hacker-news.firebaseio.com/v0';
+const API = "https://hacker-news.firebaseio.com/v0";
 
 export function JobBoard() {
   const [jobIds, setJobIds] = useState([]);
@@ -318,7 +336,7 @@ export function JobBoard() {
 
     setLoading(true);
     Promise.all(
-      slice.map((id) => fetch(`${API}/item/${id}.json`).then((r) => r.json()))
+      slice.map((id) => fetch(`${API}/item/${id}.json`).then((r) => r.json())),
     )
       .then((items) => setJobs((prev) => [...prev, ...items]))
       .finally(() => setLoading(false));
@@ -333,17 +351,21 @@ export function JobBoard() {
         {jobs.map((job) => (
           <li key={job.id}>
             {job.url ? (
-              <a href={job.url} target="_blank" rel="noreferrer">{job.title}</a>
+              <a href={job.url} target="_blank" rel="noreferrer">
+                {job.title}
+              </a>
             ) : (
               <span>{job.title}</span>
             )}
-            <div><small>By {job.by}</small></div>
+            <div>
+              <small>By {job.by}</small>
+            </div>
           </li>
         ))}
       </ul>
       {hasMore && (
         <button disabled={loading} onClick={() => setPage((p) => p + 1)}>
-          {loading ? 'Loading...' : 'Load more jobs'}
+          {loading ? "Loading..." : "Load more jobs"}
         </button>
       )}
     </div>
@@ -361,18 +383,23 @@ Build a classic 3×3 Tic-Tac-Toe game playable by two players (`X` and `O`) with
 
 ### Input / Output
 
-* **Input:** Player clicks on empty cells.
-* **Output:** Interactive React Tic-Tac-Toe board.
+- **Input:** Player clicks on empty cells.
+- **Output:** Interactive React Tic-Tac-Toe board.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 const LINES = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8],
-  [0, 3, 6], [1, 4, 7], [2, 5, 8],
-  [0, 4, 8], [2, 4, 6],
+  [0, 1, 2],
+  [3, 4, 5],
+  [6, 7, 8],
+  [0, 3, 6],
+  [1, 4, 7],
+  [2, 5, 8],
+  [0, 4, 8],
+  [2, 4, 6],
 ];
 
 function getWinner(board) {
@@ -394,7 +421,7 @@ export function TicTacToe() {
   function handleClick(i) {
     if (board[i] || winner) return;
     const next = [...board];
-    next[i] = isXNext ? 'X' : 'O';
+    next[i] = isXNext ? "X" : "O";
     setBoard(next);
     setIsXNext((prev) => !prev);
   }
@@ -407,14 +434,25 @@ export function TicTacToe() {
   return (
     <div>
       <div>
-        {winner ? `Winner: ${winner}` : isDraw ? 'Draw!' : `Next: ${isXNext ? 'X' : 'O'}`}
+        {winner
+          ? `Winner: ${winner}`
+          : isDraw
+            ? "Draw!"
+            : `Next: ${isXNext ? "X" : "O"}`}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 60px)', gap: 4, margin: '8px 0' }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 60px)",
+          gap: 4,
+          margin: "8px 0",
+        }}
+      >
         {board.map((cell, i) => (
           <button
             key={i}
             onClick={() => handleClick(i)}
-            style={{ width: 60, height: 60, fontSize: 24, fontWeight: 'bold' }}
+            style={{ width: 60, height: 60, fontSize: 24, fontWeight: "bold" }}
           >
             {cell}
           </button>
@@ -436,22 +474,33 @@ Build a generalized $N \times N$ Tic-Tac-Toe game that requires $M$ consecutive 
 
 ### Input / Output
 
-* **Input:** `{ n = 5, m = 4 }`
-* **Output:** Interactive React $N \times N$ board checking for $M$-in-a-row.
+- **Input:** `{ n = 5, m = 4 }`
+- **Output:** Interactive React $N \times N$ board checking for $M$-in-a-row.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function checkWinnerNM(board, n, m, r, c, player) {
-  const dirs = [[0, 1], [1, 0], [1, 1], [1, -1]];
+  const dirs = [
+    [0, 1],
+    [1, 0],
+    [1, 1],
+    [1, -1],
+  ];
   for (const [dr, dc] of dirs) {
     let count = 1;
     for (const sign of [1, -1]) {
       let nr = r + dr * sign;
       let nc = c + dc * sign;
-      while (nr >= 0 && nr < n && nc >= 0 && nc < n && board[nr][nc] === player) {
+      while (
+        nr >= 0 &&
+        nr < n &&
+        nc >= 0 &&
+        nc < n &&
+        board[nr][nc] === player
+      ) {
         count++;
         nr += dr * sign;
         nc += dc * sign;
@@ -465,7 +514,7 @@ function checkWinnerNM(board, n, m, r, c, player) {
 export function TicTacToeII({ n = 5, m = 4 }) {
   const makeBoard = () => Array.from({ length: n }, () => Array(n).fill(null));
   const [board, setBoard] = useState(makeBoard);
-  const [player, setPlayer] = useState('X');
+  const [player, setPlayer] = useState("X");
   const [winner, setWinner] = useState(null);
 
   function handleMove(r, c) {
@@ -476,13 +525,21 @@ export function TicTacToeII({ n = 5, m = 4 }) {
 
     const w = checkWinnerNM(next, n, m, r, c, player);
     if (w) setWinner(w);
-    else setPlayer(player === 'X' ? 'O' : 'X');
+    else setPlayer(player === "X" ? "O" : "X");
   }
 
   return (
     <div>
-      <div>{winner ? `Winner: ${winner}` : `Turn: ${player} (Need ${m} in a row)`}</div>
-      <div style={{ display: 'inline-grid', gridTemplateColumns: `repeat(${n}, 44px)`, gap: 4 }}>
+      <div>
+        {winner ? `Winner: ${winner}` : `Turn: ${player} (Need ${m} in a row)`}
+      </div>
+      <div
+        style={{
+          display: "inline-grid",
+          gridTemplateColumns: `repeat(${n}, 44px)`,
+          gap: 4,
+        }}
+      >
         {board.map((row, r) =>
           row.map((cell, c) => (
             <button
@@ -492,11 +549,17 @@ export function TicTacToeII({ n = 5, m = 4 }) {
             >
               {cell}
             </button>
-          ))
+          )),
         )}
       </div>
       <div>
-        <button onClick={() => { setBoard(makeBoard()); setPlayer('X'); setWinner(null); }}>
+        <button
+          onClick={() => {
+            setBoard(makeBoard());
+            setPlayer("X");
+            setWinner(null);
+          }}
+        >
           Reset
         </button>
       </div>
@@ -515,25 +578,25 @@ Implement `promiseMerge(p1, p2)` that resolves two promises and merges their res
 
 ### Input / Output
 
-* **Input:** `await promiseMerge(Promise.resolve(1), Promise.resolve(2))`
-* **Output:** `3`
+- **Input:** `await promiseMerge(Promise.resolve(1), Promise.resolve(2))`
+- **Output:** `3`
 
 ### Solution (JS)
 
 ```javascript
 function isPlainObject(v) {
-  if (v == null || typeof v !== 'object') return false;
+  if (v == null || typeof v !== "object") return false;
   const proto = Object.getPrototypeOf(v);
   return proto === null || proto === Object.prototype;
 }
 
 export async function promiseMerge(p1, p2) {
   const [a, b] = await Promise.all([p1, p2]);
-  if (typeof a === 'number' && typeof b === 'number') return a + b;
-  if (typeof a === 'string' && typeof b === 'string') return a + b;
+  if (typeof a === "number" && typeof b === "number") return a + b;
+  if (typeof a === "string" && typeof b === "string") return a + b;
   if (Array.isArray(a) && Array.isArray(b)) return [...a, ...b];
   if (isPlainObject(a) && isPlainObject(b)) return { ...a, ...b };
-  throw new Error('Unsupported data types');
+  throw new Error("Unsupported data types");
 }
 ```
 
@@ -547,8 +610,8 @@ Implement `clamp(value, lower, upper)` that restricts a number within the inclus
 
 ### Input / Output
 
-* **Input:** `clamp(-10, -5, 5)` → `-5` | `clamp(10, -5, 5)` → `5`
-* **Output:** `number`
+- **Input:** `clamp(-10, -5, 5)` → `-5` | `clamp(10, -5, 5)` → `5`
+- **Output:** `number`
 
 ### Solution (JS)
 
@@ -568,8 +631,8 @@ Implement `functionLength(fn)` to return the number of parameters expected by `f
 
 ### Input / Output
 
-* **Input:** `functionLength((a, b, c) => {})`
-* **Output:** `3`
+- **Input:** `functionLength((a, b, c) => {})`
+- **Output:** `3`
 
 ### Solution (JS)
 
@@ -589,8 +652,8 @@ Implement `inRange(value, start, end)` to check whether `value` is between `star
 
 ### Input / Output
 
-* **Input:** `inRange(3, 2, 4)` → `true` | `inRange(4, 8)` → `true`
-* **Output:** `boolean`
+- **Input:** `inRange(3, 2, 4)` → `true` | `inRange(4, 8)` → `true`
+- **Output:** `boolean`
 
 ### Solution (JS)
 
@@ -616,21 +679,21 @@ Implement `isEmpty(value)` to check if a value is an empty object, array, string
 
 ### Input / Output
 
-* **Input:** `isEmpty(null)` → `true` | `isEmpty([])` → `true` | `isEmpty({ a: 1 })` → `false`
-* **Output:** `boolean`
+- **Input:** `isEmpty(null)` → `true` | `isEmpty([])` → `true` | `isEmpty({ a: 1 })` → `false`
+- **Output:** `boolean`
 
 ### Solution (JS)
 
 ```javascript
 export function isEmpty(value) {
   if (value == null) return true;
-  if (Array.isArray(value) || typeof value === 'string') {
+  if (Array.isArray(value) || typeof value === "string") {
     return value.length === 0;
   }
   if (value instanceof Map || value instanceof Set) {
     return value.size === 0;
   }
-  if (typeof value === 'object') {
+  if (typeof value === "object") {
     return Object.keys(value).length === 0;
   }
   return true;
@@ -647,8 +710,8 @@ Implement `makeCounter(initialValue = 0)` that returns a function returning `ini
 
 ### Input / Output
 
-* **Input:** `const count = makeCounter(5); count(); count();`
-* **Output:** `5`, then `6`
+- **Input:** `const count = makeCounter(5); count(); count();`
+- **Output:** `5`, then `6`
 
 ### Solution (JS)
 
@@ -669,8 +732,8 @@ Implement `makeCounterII(initialValue = 0)` returning an object with `get()`, `i
 
 ### Input / Output
 
-* **Input:** `const c = makeCounterII(5); c.increment(); c.get(); c.reset();`
-* **Output:** `6`, then `5`
+- **Input:** `const c = makeCounterII(5); c.increment(); c.get(); c.reset();`
+- **Output:** `6`, then `5`
 
 ### Solution (JS)
 
@@ -696,8 +759,8 @@ Implement `numberOfArguments(...args)` to return the total number of arguments p
 
 ### Input / Output
 
-* **Input:** `numberOfArguments(1, 'a', true)`
-* **Output:** `3`
+- **Input:** `numberOfArguments(1, 'a', true)`
+- **Output:** `3`
 
 ### Solution (JS)
 
@@ -717,8 +780,8 @@ Implement `sleep(duration)` that returns a `Promise` resolving after `duration` 
 
 ### Input / Output
 
-* **Input:** `await sleep(1000)`
-* **Output:** Resolves with `undefined` after 1000ms.
+- **Input:** `await sleep(1000)`
+- **Output:** Resolves with `undefined` after 1000ms.
 
 ### Solution (JS)
 
@@ -738,27 +801,37 @@ Build a dual transfer list allowing users to transfer selected or all items betw
 
 ### Input / Output
 
-* **Input:** Two initial item arrays (`leftItems`, `rightItems`).
-* **Output:** Interactive React Transfer List II widget.
+- **Input:** Two initial item arrays (`leftItems`, `rightItems`).
+- **Output:** Interactive React Transfer List II widget.
 
 ### Solution (React)
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function TransferListII({
-  initialLeft = ['HTML', 'CSS', 'JavaScript'],
-  initialRight = ['React', 'Vue', 'Angular'],
+  initialLeft = ["HTML", "CSS", "JavaScript"],
+  initialRight = ["React", "Vue", "Angular"],
 }) {
-  const [left, setLeft] = useState(initialLeft.map((label) => ({ label, checked: false })));
-  const [right, setRight] = useState(initialRight.map((label) => ({ label, checked: false })));
-  const [newItem, setNewItem] = useState('');
+  const [left, setLeft] = useState(
+    initialLeft.map((label) => ({ label, checked: false })),
+  );
+  const [right, setRight] = useState(
+    initialRight.map((label) => ({ label, checked: false })),
+  );
+  const [newItem, setNewItem] = useState("");
 
   const toggle = (setter, idx) =>
-    setter((list) => list.map((item, i) => (i === idx ? { ...item, checked: !item.checked } : item)));
+    setter((list) =>
+      list.map((item, i) =>
+        i === idx ? { ...item, checked: !item.checked } : item,
+      ),
+    );
 
   const transfer = (from, setFrom, setTo, all = false) => {
-    const moving = from.filter((item) => all || item.checked).map((item) => ({ ...item, checked: false }));
+    const moving = from
+      .filter((item) => all || item.checked)
+      .map((item) => ({ ...item, checked: false }));
     const staying = from.filter((item) => !(all || item.checked));
     setFrom(staying);
     setTo((list) => [...list, ...moving]);
@@ -768,34 +841,54 @@ export function TransferListII({
     e.preventDefault();
     if (!newItem.trim()) return;
     setLeft((list) => [...list, { label: newItem.trim(), checked: false }]);
-    setNewItem('');
+    setNewItem("");
   };
 
   return (
     <div>
       <form onSubmit={addLeft}>
-        <input value={newItem} onChange={(e) => setNewItem(e.target.value)} placeholder="Add item..." />
+        <input
+          value={newItem}
+          onChange={(e) => setNewItem(e.target.value)}
+          placeholder="Add item..."
+        />
         <button type="submit">Add to Left</button>
       </form>
-      <div style={{ display: 'flex', gap: 16, marginTop: 12 }}>
+      <div style={{ display: "flex", gap: 16, marginTop: 12 }}>
         <div>
           {left.map((item, i) => (
-            <label key={item.label + i} style={{ display: 'block' }}>
-              <input type="checkbox" checked={item.checked} onChange={() => toggle(setLeft, i)} />
+            <label key={item.label + i} style={{ display: "block" }}>
+              <input
+                type="checkbox"
+                checked={item.checked}
+                onChange={() => toggle(setLeft, i)}
+              />
               {item.label}
             </label>
           ))}
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <button onClick={() => transfer(left, setLeft, setRight, true)}>{'>>'}</button>
-          <button onClick={() => transfer(left, setLeft, setRight, false)}>{'>'}</button>
-          <button onClick={() => transfer(right, setRight, setLeft, false)}>{'<'}</button>
-          <button onClick={() => transfer(right, setRight, setLeft, true)}>{'<<'}</button>
+        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+          <button onClick={() => transfer(left, setLeft, setRight, true)}>
+            {">>"}
+          </button>
+          <button onClick={() => transfer(left, setLeft, setRight, false)}>
+            {">"}
+          </button>
+          <button onClick={() => transfer(right, setRight, setLeft, false)}>
+            {"<"}
+          </button>
+          <button onClick={() => transfer(right, setRight, setLeft, true)}>
+            {"<<"}
+          </button>
         </div>
         <div>
           {right.map((item, i) => (
-            <label key={item.label + i} style={{ display: 'block' }}>
-              <input type="checkbox" checked={item.checked} onChange={() => toggle(setRight, i)} />
+            <label key={item.label + i} style={{ display: "block" }}>
+              <input
+                type="checkbox"
+                checked={item.checked}
+                onChange={() => toggle(setRight, i)}
+              />
               {item.label}
             </label>
           ))}
@@ -816,14 +909,15 @@ Implement `findIndex(array, predicate, fromIndex = 0)` to return the index of th
 
 ### Input / Output
 
-* **Input:** `findIndex([4, 12, 8, 130], (n) => n > 10)`
-* **Output:** `1`
+- **Input:** `findIndex([4, 12, 8, 130], (n) => n > 10)`
+- **Output:** `1`
 
 ### Solution (JS)
 
 ```javascript
 export function findIndex(array, predicate, fromIndex = 0) {
-  const start = fromIndex < 0 ? Math.max(array.length + fromIndex, 0) : fromIndex;
+  const start =
+    fromIndex < 0 ? Math.max(array.length + fromIndex, 0) : fromIndex;
   for (let i = start; i < array.length; i++) {
     if (predicate(array[i], i, array)) return i;
   }
@@ -841,8 +935,8 @@ Implement `findLastIndex(array, predicate, fromIndex)` to return the index of th
 
 ### Input / Output
 
-* **Input:** `findLastIndex([4, 12, 8, 130], (n) => n > 10)`
-* **Output:** `3`
+- **Input:** `findLastIndex([4, 12, 8, 130], (n) => n > 10)`
+- **Output:** `3`
 
 ### Solution (JS)
 
@@ -870,8 +964,8 @@ Implement `chunk(array, size = 1)` that splits `array` into groups of length `si
 
 ### Input / Output
 
-* **Input:** `chunk(['a', 'b', 'c', 'd'], 2)`
-* **Output:** `[['a', 'b'], ['c', 'd']]`
+- **Input:** `chunk(['a', 'b', 'c', 'd'], 2)`
+- **Output:** `[['a', 'b'], ['c', 'd']]`
 
 ### Solution (JS)
 
@@ -896,8 +990,8 @@ Implement `compact(array)` that returns a new array with all falsy values (`fals
 
 ### Input / Output
 
-* **Input:** `compact([0, 1, false, 2, '', 3])`
-* **Output:** `[1, 2, 3]`
+- **Input:** `compact([0, 1, false, 2, '', 3])`
+- **Output:** `[1, 2, 3]`
 
 ### Solution (JS)
 

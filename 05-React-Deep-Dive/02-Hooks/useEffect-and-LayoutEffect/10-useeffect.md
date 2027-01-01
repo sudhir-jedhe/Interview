@@ -8,8 +8,8 @@ It bridges the **React rendering cycle** with **side effects** that happen outsi
 
 `useEffect` takes an **effect function** (which can return a cleanup function) and an optional **dependencies array**:
 
-```tsx
-import { useEffect } from 'react';
+```js
+import { useEffect } from "react";
 
 useEffect(() => {
   // 1. Setup / Side Effect Logic
@@ -20,7 +20,6 @@ useEffect(() => {
     subscription.unsubscribe();
   };
 }, [id]); // 3. Dependencies Array
-
 ```
 
 ---
@@ -41,7 +40,7 @@ The execution timing of `useEffect` depends on what you pass in the second argum
 
 1. **Render Phase:** React renders the component and updates the DOM.
 2. **Browser Paint:** The browser paints the updated DOM on screen.
-3. **Cleanup Phase:** If dependencies changed, React runs the cleanup function from the *previous* render.
+3. **Cleanup Phase:** If dependencies changed, React runs the cleanup function from the _previous_ render.
 4. **Effect Phase:** React runs the new `useEffect` logic.
 
 ---
@@ -50,28 +49,27 @@ The execution timing of `useEffect` depends on what you pass in the second argum
 
 ### A. Subscribing to Browser Events (with Cleanup)
 
-```tsx
-import { useState, useEffect } from 'react';
+```js
+import { useState, useEffect } from "react";
 
 function WindowWidth() {
   const [width, setWidth] = useState(window.innerWidth);
 
   useEffect(() => {
     const handleResize = () => setWidth(window.innerWidth);
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
 
     // Cleanup: Prevents memory leaks and duplicate listeners
-    return () => window.removeEventListener('resize', handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []); // Empty array = setup once on mount
 
   return <p>Window width: {width}px</p>;
 }
-
 ```
 
 ### B. Fetching Data with Race Condition Guard
 
-```tsx
+```js
 import { useState, useEffect } from 'react';
 
 function UserProfile({ userId }: { userId: string }) {
@@ -103,4 +101,4 @@ function UserProfile({ userId }: { userId: string }) {
 1. **Don't use it to transform data for rendering:** Calculate values directly during render or use `useMemo`.
 2. **Don't use it for user event handlers:** Place logic inside `onClick` or `onSubmit` handlers rather than setting state and listening for it in `useEffect`.
 3. **Don't omit dependencies:** Omitting dependencies used inside the effect leads to stale closures and bugs. Always include all reactive values or re-architect the logic.
-q
+   q

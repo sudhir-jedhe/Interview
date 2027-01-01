@@ -12,7 +12,7 @@ Some components don't know their children ahead of time—such as generic layout
 
 - You can use the special **`props.children`** property to pass arbitrary JSX children directly into your wrapper components.
 
-```jsx
+```js
 // 1. Generic Container Component
 function Card({ children, title }) {
   return (
@@ -42,7 +42,7 @@ Sometimes you want a component to be a "specialized" version of a more general c
 
 - You achieve this through composition by having the generic component render a more specific one, passing configuration via props.
 
-```jsx
+```js
 function Dialog({ title, message }) {
   return (
     <div className="dialog-box">
@@ -67,7 +67,7 @@ function WelcomeDialog() {
 
 If a component needs multiple placeholder areas (like a header, body, and footer), you aren't restricted to just `props.children`. You can pass any JSX element into custom prop names.
 
-```jsx
+```js
 function SplitPane({ left, right }) {
   return (
     <div className="split-pane">
@@ -87,7 +87,7 @@ function App() {
 
 ### Why Composition is Powerful
 
-- **Maximum Reusability:** Because components like `Card` or `SplitPane` don't care *what* is inside them, you can reuse them across entirely different parts of your application with different content.
+- **Maximum Reusability:** Because components like `Card` or `SplitPane` don't care _what_ is inside them, you can reuse them across entirely different parts of your application with different content.
 - **Flatter Component Trees:** Composition avoids "wrapper hell" (excessive nesting of HOCs or render props) by keeping relationships explicit and declarative.
 - **Easier Maintenance:** Bugs are easier to isolate because each component has a single, well-defined responsibility.
 
@@ -101,7 +101,7 @@ Composition is a design principle that involves combining smaller, reusable comp
 **Passing components as children**
 One common way to use composition is by passing components as children to other components. This allows you to nest components and create a hierarchy.
 
-```jsx
+```js
 function Dialog(props) {
   return <div className="dialog">{props.children}</div>;
 }
@@ -119,7 +119,7 @@ function WelcomeDialog() {
 **Passing components as props**
 Another way to achieve composition is by passing components as props. This allows for more flexibility and customization.
 
-```jsx
+```js
 function SplitPane(props) {
   return (
     <div className="split-pane">
@@ -137,7 +137,7 @@ function App() {
 **Specialization via props**
 A specialized component wraps a generic one and fixes some of its props. This is React's preferred alternative to subclassing.
 
-```jsx
+```js
 function Dialog({ title, children }) {
   return (
     <div className="dialog">
@@ -161,7 +161,7 @@ WelcomeDialog is a Dialog with a fixed title — no inheritance required.
 **Render props / children as a function**
 Sometimes the parent owns state but wants the consumer to decide how to render it. Passing a function as children (or as a named prop) gives the consumer full control:
 
-```jsx
+```js
 function MouseTracker({ children }) {
   const [pos, setPos] = useState({ x: 0, y: 0 });
   return (
@@ -251,14 +251,12 @@ Each component has a specific responsibility.
 
 Use this when a component needs to display arbitrary content inside a predefined layout.
 
-```jsx
+```js
 function Card({ title, children }) {
   return (
     <div className="card">
       <h2>{title}</h2>
-      <div className="card-body">
-        {children}
-      </div>
+      <div className="card-body">{children}</div>
     </div>
   );
 }
@@ -289,7 +287,7 @@ The `Card` doesn't need to know whether its children are text, buttons, forms, o
 
 Use named slots when a component needs multiple customizable content areas.
 
-```jsx
+```js
 function DashboardLayout({ header, sidebar, content, footer }) {
   return (
     <div>
@@ -330,7 +328,7 @@ function App() {
 
 Specialization means creating a specific component by configuring a more generic component.
 
-```jsx
+```js
 function Button({ variant = "primary", children, ...props }) {
   return (
     <button className={`btn btn-${variant}`} {...props}>
@@ -375,7 +373,7 @@ One design consideration: decide which props consumers are allowed to override. 
 
 Use render props when a component manages behavior or state but allows the consumer to decide how the UI should look.
 
-```jsx
+```js
 import { useState } from "react";
 
 function MouseTracker({ children }) {
@@ -433,10 +431,7 @@ function useMousePosition() {
     window.addEventListener("mousemove", handleMouseMove);
 
     return () => {
-      window.removeEventListener(
-        "mousemove",
-        handleMouseMove
-      );
+      window.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
 
@@ -462,22 +457,14 @@ Example: Tabs.
 ```javascript
 <Tabs defaultValue="profile">
   <Tabs.List>
-    <Tabs.Trigger value="profile">
-      Profile
-    </Tabs.Trigger>
+    <Tabs.Trigger value="profile">Profile</Tabs.Trigger>
 
-    <Tabs.Trigger value="settings">
-      Settings
-    </Tabs.Trigger>
+    <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
   </Tabs.List>
 
-  <Tabs.Panel value="profile">
-    Profile content
-  </Tabs.Panel>
+  <Tabs.Panel value="profile">Profile content</Tabs.Panel>
 
-  <Tabs.Panel value="settings">
-    Settings content
-  </Tabs.Panel>
+  <Tabs.Panel value="settings">Settings content</Tabs.Panel>
 </Tabs>
 ```
 
@@ -485,12 +472,8 @@ The parent manages the selected tab, while child components consume that shared 
 
 A simplified implementation:
 
-```jsx
-import React, {
-  createContext,
-  useContext,
-  useState,
-} from "react";
+```js
+import React, { createContext, useContext, useState } from "react";
 
 const TabsContext = createContext(null);
 
@@ -498,9 +481,7 @@ function Tabs({ defaultValue, children }) {
   const [activeTab, setActiveTab] = useState(defaultValue);
 
   return (
-    <TabsContext.Provider
-      value={{ activeTab, setActiveTab }}
-    >
+    <TabsContext.Provider value={{ activeTab, setActiveTab }}>
       <div>{children}</div>
     </TabsContext.Provider>
   );
@@ -538,9 +519,9 @@ function Panel({ value, children }) {
     throw new Error("Tabs.Panel must be inside Tabs");
   }
 
-  return context.activeTab === value
-    ? <div role="tabpanel">{children}</div>
-    : null;
+  return context.activeTab === value ? (
+    <div role="tabpanel">{children}</div>
+  ) : null;
 }
 
 Tabs.List = List;
@@ -628,15 +609,13 @@ Composition does not automatically make an application faster.
 
 Consider:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   return (
     <div>
-      <button onClick={() => setCount(count + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>{count}</button>
 
       <Card>
         <ExpensiveComponent />
@@ -705,15 +684,8 @@ These questions test component API design, composition, Context, rendering optim
 
 A Modal has multiple independent content areas, so named slots provide a clear and flexible API.
 
-```jsx
-function Modal({
-  isOpen,
-  title,
-  header,
-  children,
-  footer,
-  onClose,
-}) {
+```js
+function Modal({ isOpen, title, header, children, footer, onClose }) {
   if (!isOpen) return null;
 
   return (
@@ -746,7 +718,7 @@ function Modal({
 
 Usage:
 
-```jsx
+```js
 <Modal
   isOpen={true}
   title="Delete Task"
@@ -774,21 +746,14 @@ Usage:
 
 **Answer: Use named slots with optional configuration props.**
 
-```jsx
-function DashboardLayout({
-  header,
-  sidebar,
-  children,
-  footer,
-}) {
+```js
+function DashboardLayout({ header, sidebar, children, footer }) {
   return (
     <div className="dashboard">
       <header>{header}</header>
 
       <div className="dashboard-content">
-        {sidebar && (
-          <aside>{sidebar}</aside>
-        )}
+        {sidebar && <aside>{sidebar}</aside>}
 
         <main>{children}</main>
       </div>
@@ -816,10 +781,7 @@ function AdminDashboard() {
 
 function CustomerDashboard() {
   return (
-    <DashboardLayout
-      header={<CustomerHeader />}
-      sidebar={<CustomerSidebar />}
-    >
+    <DashboardLayout header={<CustomerHeader />} sidebar={<CustomerSidebar />}>
       <CustomerContent />
     </DashboardLayout>
   );
@@ -844,12 +806,8 @@ A good reusable layout owns structure, not page-specific business rules.
 
 The parent owns the active tab, while nested components access it through Context.
 
-```jsx
-import React, {
-  createContext,
-  useContext,
-  useState,
-} from "react";
+```js
+import React, { createContext, useContext, useState } from "react";
 
 const TabsContext = createContext(null);
 
@@ -857,9 +815,7 @@ function useTabsContext() {
   const context = useContext(TabsContext);
 
   if (!context) {
-    throw new Error(
-      "Tabs components must be used inside Tabs"
-    );
+    throw new Error("Tabs components must be used inside Tabs");
   }
 
   return context;
@@ -869,9 +825,7 @@ function Tabs({ defaultValue, children }) {
   const [activeTab, setActiveTab] = useState(defaultValue);
 
   return (
-    <TabsContext.Provider
-      value={{ activeTab, setActiveTab }}
-    >
+    <TabsContext.Provider value={{ activeTab, setActiveTab }}>
       <div>{children}</div>
     </TabsContext.Provider>
   );
@@ -918,22 +872,14 @@ Usage:
 ```javascript
 <Tabs defaultValue="profile">
   <Tabs.List>
-    <Tabs.Trigger value="profile">
-      Profile
-    </Tabs.Trigger>
+    <Tabs.Trigger value="profile">Profile</Tabs.Trigger>
 
-    <Tabs.Trigger value="settings">
-      Settings
-    </Tabs.Trigger>
+    <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
   </Tabs.List>
 
-  <Tabs.Panel value="profile">
-    Profile content
-  </Tabs.Panel>
+  <Tabs.Panel value="profile">Profile content</Tabs.Panel>
 
-  <Tabs.Panel value="settings">
-    Settings content
-  </Tabs.Panel>
+  <Tabs.Panel value="settings">Settings content</Tabs.Panel>
 </Tabs>
 ```
 
@@ -961,12 +907,9 @@ When a Context provider's value changes, its consumers are notified.
 Consider:
 
 ```javascript
-<TabsContext.Provider
-  value={{ activeTab, setActiveTab }}
->
+<TabsContext.Provider value={{ activeTab, setActiveTab }}>
   {children}
 </TabsContext.Provider>
 ```
 
 A new object is created on each provider render.
-

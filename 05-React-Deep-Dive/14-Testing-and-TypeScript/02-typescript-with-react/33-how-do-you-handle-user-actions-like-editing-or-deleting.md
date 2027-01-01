@@ -13,14 +13,12 @@ Instead of throwing errors or disabling buttons, attach a **Promise chain or act
 3. Once the server returns the permanent `serverId`, automatically drain the queue using that ID.
 
 ```typescript
-type Action = 
-  | { type: "EDIT"; text: string }
-  | { type: "DELETE" };
+type Action = { type: "EDIT"; text: string } | { type: "DELETE" };
 
 class OptimisticActionQueue {
   // Map of clientId -> Promise resolving to the permanent serverId
   private pendingCreations = new Map<string, Promise<string>>();
-  
+
   // Map of clientId -> queued operations to run once created
   private actionQueues = new Map<string, Action[]>();
 
@@ -47,7 +45,11 @@ class OptimisticActionQueue {
   }
 
   // Queue or immediately execute an edit/delete
-  async dispatch(clientId: string, serverId: string | undefined, action: Action) {
+  async dispatch(
+    clientId: string,
+    serverId: string | undefined,
+    action: Action,
+  ) {
     const inFlightCreation = this.pendingCreations.get(clientId);
 
     if (inFlightCreation) {
@@ -77,7 +79,6 @@ class OptimisticActionQueue {
 }
 
 export const actionQueue = new OptimisticActionQueue();
-
 ```
 
 ---
@@ -86,14 +87,14 @@ export const actionQueue = new OptimisticActionQueue();
 
 The cleanest architectural solution bypasses server-generated IDs entirely. Have your backend accept client-generated UUIDs (`crypto.randomUUID()`) as the primary key.
 
-* **Create:** `PUT /items/uuid-123` (or `POST /items` with `{ id: "uuid-123" }`)
-* **Edit:** `PATCH /items/uuid-123`
-* **Delete:** `DELETE /items/uuid-123`
+- **Create:** `PUT /items/uuid-123` (or `POST /items` with `{ id: "uuid-123" }`)
+- **Edit:** `PATCH /items/uuid-123`
+- **Delete:** `DELETE /items/uuid-123`
 
 Because both client and server agree on the ID before the item even reaches the network:
 
-* A `DELETE /items/uuid-123` can be fired immediately.
-* If the backend receives requests out of order (or via an idempotent queue like SQLite / Postgres with Upsert), the operations resolve without needing any ID translation.
+- A `DELETE /items/uuid-123` can be fired immediately.
+- If the backend receives requests out of order (or via an idempotent queue like SQLite / Postgres with Upsert), the operations resolve without needing any ID translation.
 
 ---
 
@@ -105,7 +106,7 @@ If the user clicks **Delete** on an item that is still creating:
 2. Abort the in-flight `fetch` request using an `AbortController`.
 3. If the request was already committed by the server before the abort took effect, let the chained `DELETE` fire once the server finishes.
 
-```tsx
+```js
 import React, { useState, useRef } from "react";
 
 interface Item {
@@ -176,9 +177,9 @@ export function ItemManager() {
 
 ### Edge Cases & Best Practices
 
-* **Edit Squashing (Debouncing):** If a user edits an item 5 times while creation is still pending, don't fire 5 PATCH requests once it resolves. Overwrite the queued `EDIT` action in memory so only the latest value is sent.
-* **Delete Cancellation:** If an item is deleted while pending, cancel any queued edits for that `clientId`. There is no reason to patch an item you are about to delete.
-* **Failed Creation Rollback:** If the initial `POST` fails with a `500`, discard all queued edits and deletions for that `clientId`, mark the item as failed, and prompt the user with a "Retry creation" button.
+- **Edit Squashing (Debouncing):** If a user edits an item 5 times while creation is still pending, don't fire 5 PATCH requests once it resolves. Overwrite the queued `EDIT` action in memory so only the latest value is sent.
+- **Delete Cancellation:** If an item is deleted while pending, cancel any queued edits for that `clientId`. There is no reason to patch an item you are about to delete.
+- **Failed Creation Rollback:** If the initial `POST` fails with a `500`, discard all queued edits and deletions for that `clientId`, mark the item as failed, and prompt the user with a "Retry creation" button.
 
 How do you implement action squashing so multiple rapid edits during a pending creation only send a single update request?
 
@@ -198,8 +199,8 @@ If multiple edits arrive while creation is in-flight:
 type EditPayload = Record<string, any>;
 
 interface QueuedItemState {
-  initialText: string;             // Baseline value sent to server during POST
-  latestText: string;              // Accumulated dirty state
+  initialText: string; // Baseline value sent to server during POST
+  latestText: string; // Accumulated dirty state
   isDeleted: boolean;
   creationPromise: Promise<string>;
 }
@@ -210,7 +211,11 @@ class SquashingActionQueue {
   /**
    * 1. Register a new creation with its initial baseline payload
    */
-  registerCreation(clientId: string, initialText: string, creationPromise: Promise<string>) {
+  registerCreation(
+    clientId: string,
+    initialText: string,
+    creationPromise: Promise<string>,
+  ) {
     const state: QueuedItemState = {
       initialText,
       latestText: initialText,
@@ -247,7 +252,11 @@ class SquashingActionQueue {
   /**
    * 2. Squash an incoming edit into the existing state
    */
-  dispatchEdit(clientId: string, serverId: string | undefined, newText: string) {
+  dispatchEdit(
+    clientId: string,
+    serverId: string | undefined,
+    newText: string,
+  ) {
     const pending = this.queue.get(clientId);
 
     if (pending) {
@@ -282,7 +291,6 @@ class SquashingActionQueue {
 }
 
 export const squashingQueue = new SquashingActionQueue();
-
 ```
 
 ---
@@ -329,7 +337,11 @@ interface MultiFieldQueuedState {
   isDeleted: boolean;
 }
 
-function recordFieldEdit(state: MultiFieldQueuedState, field: string, value: any) {
+function recordFieldEdit(
+  state: MultiFieldQueuedState,
+  field: string,
+  value: any,
+) {
   // If the user changes a field back to its initial creation value, remove the diff key
   if (state.initialPayload[field] === value) {
     delete state.diffs[field];
@@ -342,20 +354,19 @@ function recordFieldEdit(state: MultiFieldQueuedState, field: string, value: any
 if (Object.keys(state.diffs).length > 0) {
   await api.patchItem(serverId, state.diffs); // Only modified fields sent
 }
-
 ```
 
 ---
 
 ### Core Advantages
 
-* **No Redundant Traffic:** Prevents queue bloat and server CPU spikes during text input or slider dragging.
-* **Deterministic Sequencing:** Ensures the server never processes out-of-order patches where an older edit arrives after a newer edit.
-* **Clean Cancellation:** Deleting an item automatically neutralizes all pending update operations before they ever make it to the wire.
+- **No Redundant Traffic:** Prevents queue bloat and server CPU spikes during text input or slider dragging.
+- **Deterministic Sequencing:** Ensures the server never processes out-of-order patches where an older edit arrives after a newer edit.
+- **Clean Cancellation:** Deleting an item automatically neutralizes all pending update operations before they ever make it to the wire.
 
 How do you implement trailing debouncing with AbortController for edits on items that are already synced to the server?
 
-When an item is already synced on the server and has a stable `serverId`, debouncing keystrokes isn't enough on its own. If network latency fluctuates, **request race conditions** occur: an earlier, slower request can resolve *after* a later, faster request, silently overwriting newer data with stale data.
+When an item is already synced on the server and has a stable `serverId`, debouncing keystrokes isn't enough on its own. If network latency fluctuates, **request race conditions** occur: an earlier, slower request can resolve _after_ a later, faster request, silently overwriting newer data with stale data.
 
 Combining a **trailing debounce** with an **`AbortController`** solves two distinct problems:
 
@@ -369,7 +380,11 @@ Combining a **trailing debounce** with an **`AbortController`** solves two disti
 Because users can edit multiple list rows concurrently, the timer and `AbortController` must be tracked **per item ID**, not as a single global ref.
 
 ```typescript
-type PatchFn<T> = (id: string, payload: Partial<T>, signal: AbortSignal) => Promise<any>;
+type PatchFn<T> = (
+  id: string,
+  payload: Partial<T>,
+  signal: AbortSignal,
+) => Promise<any>;
 
 interface InFlightTask<T> {
   timeoutId: ReturnType<typeof setTimeout>;
@@ -420,7 +435,7 @@ export class DebouncedItemUpdater<T extends Record<string, any>> {
 
       try {
         await this.patchFn(id, currentTask.pendingPayload, controller.signal);
-        
+
         // Clean up task entry if this request wasn't superseded
         if (this.tasks.get(id)?.abortController === controller) {
           this.tasks.delete(id);
@@ -479,7 +494,6 @@ export class DebouncedItemUpdater<T extends Record<string, any>> {
     }
   }
 }
-
 ```
 
 ---
@@ -488,7 +502,7 @@ export class DebouncedItemUpdater<T extends Record<string, any>> {
 
 Wrap the class in a lifecycle-safe custom hook that automatically cleans up in-flight requests and timers when components unmount:
 
-```tsx
+```js
 import { useEffect, useRef } from "react";
 
 export function useDebouncedItemPatch<T extends Record<string, any>>(
@@ -522,7 +536,7 @@ export function useDebouncedItemPatch<T extends Record<string, any>>(
 
 Here is how an input binds optimistic local state while the background network requests debounce and cancel cleanly:
 
-```tsx
+```js
 interface Todo {
   id: string; // serverId
   title: string;
@@ -544,7 +558,7 @@ export function TodoItemRow({ todo }: { todo: Todo }) {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const nextVal = e.target.value;
-    
+
     // 1. Instant optimistic visual update
     setLocalTitle(nextVal);
 
@@ -584,14 +598,14 @@ export function TodoItemRow({ todo }: { todo: Todo }) {
 
 This guarantees that:
 
-* **The server drops work** on aborted requests (if HTTP/2 or streaming body is supported).
-* **The client never applies stale out-of-order responses**, because aborted requests reject immediately inside the browser before their body can resolve into state.
+- **The server drops work** on aborted requests (if HTTP/2 or streaming body is supported).
+- **The client never applies stale out-of-order responses**, because aborted requests reject immediately inside the browser before their body can resolve into state.
 
 How do you coordinate 'Saving...', 'Saved', and 'Error' UI status badges with a debounced AbortController patch queue?
 
 To coordinate sync status badges (`"idle" | "pending" | "saving" | "saved" | "error"`) with debounced and aborted network requests, the key challenge is **preventing race conditions and stale statuses**.
 
-When an older in-flight request is aborted by a newer keystroke, its rejection must **not** trigger the `"error"` state. Similarly, when a slow patch resolves *after* the user resumed typing, its resolution must **not** flip the UI to `"saved"`.
+When an older in-flight request is aborted by a newer keystroke, its rejection must **not** trigger the `"error"` state. Similarly, when a slow patch resolves _after_ the user resumed typing, its resolution must **not** flip the UI to `"saved"`.
 
 ---
 
@@ -637,15 +651,31 @@ interface TaskEntry<T> {
 
 export class StatusItemUpdater<T extends Record<string, any>> {
   private tasks = new Map<string, TaskEntry<T>>();
-  private patchFn: (id: string, payload: Partial<T>, signal: AbortSignal) => Promise<any>;
+  private patchFn: (
+    id: string,
+    payload: Partial<T>,
+    signal: AbortSignal,
+  ) => Promise<any>;
   private delay: number;
-  private onStatusChange: (id: string, status: SyncStatus, errorMessage?: string) => void;
+  private onStatusChange: (
+    id: string,
+    status: SyncStatus,
+    errorMessage?: string,
+  ) => void;
   private requestCounter = 0;
 
   constructor(
-    patchFn: (id: string, payload: Partial<T>, signal: AbortSignal) => Promise<any>,
-    onStatusChange: (id: string, status: SyncStatus, errorMessage?: string) => void,
-    delay = 500
+    patchFn: (
+      id: string,
+      payload: Partial<T>,
+      signal: AbortSignal,
+    ) => Promise<any>,
+    onStatusChange: (
+      id: string,
+      status: SyncStatus,
+      errorMessage?: string,
+    ) => void,
+    delay = 500,
   ) {
     this.patchFn = patchFn;
     this.onStatusChange = onStatusChange;
@@ -740,14 +770,13 @@ export class StatusItemUpdater<T extends Record<string, any>> {
     this.onStatusChange(id, "idle");
   }
 }
-
 ```
 
 ---
 
 ### React Component Integration
 
-```tsx
+```js
 import React, { useState, useRef, useEffect, useCallback } from "react";
 
 interface DocumentItem {
@@ -798,7 +827,7 @@ export function EditableDocumentRow({ doc }: { doc: DocumentItem }) {
         onChange={handleChange}
         style={{ padding: "0.4rem 0.6rem", fontSize: "0.95rem" }}
       />
-      
+
       <StatusBadge status={status} errorMessage={errorMsg} />
     </div>
   );
@@ -831,9 +860,9 @@ function StatusBadge({ status, errorMessage }: { status: SyncStatus; errorMessag
 
 ### Core Guarantees of This Pattern
 
-* **No False Errors:** Interrupted requests explicitly check `err.name === "AbortError"` or `controller.signal.aborted` and silently exit rather than triggering the error badge.
-* **No Stale Overwrites:** The incrementing `activeRequestId` counter ensures that when an earlier, slower network request finally finishes after an abort, its completion callback cannot flip the badge to `"saved"` if newer input has already initiated another cycle.
-* **Non-Persistent Success Badges:** The `"saved"` confirmation persists for 2 seconds to reassure the user, then dims cleanly to `"idle"` without interfering with new edits.
+- **No False Errors:** Interrupted requests explicitly check `err.name === "AbortError"` or `controller.signal.aborted` and silently exit rather than triggering the error badge.
+- **No Stale Overwrites:** The incrementing `activeRequestId` counter ensures that when an earlier, slower network request finally finishes after an abort, its completion callback cannot flip the badge to `"saved"` if newer input has already initiated another cycle.
+- **Non-Persistent Success Badges:** The `"saved"` confirmation persists for 2 seconds to reassure the user, then dims cleanly to `"idle"` without interfering with new edits.
 
 How do you implement an accessible ARIA live region for 'Saving...', 'Saved', and 'Error' status updates without creating screen reader noise?
 
@@ -851,7 +880,7 @@ To build an accessible live region that informs without annoying:
 
 ### Accessible Live Region Component
 
-```tsx
+```js
 import React, { useEffect, useState, useRef } from "react";
 import type { SyncStatus } from "./StatusItemUpdater";
 
@@ -958,7 +987,6 @@ Ensure the announcer nodes remain in the layout tree and accessible to assistive
   white-space: nowrap;
   border-width: 0;
 }
-
 ```
 
 ---
@@ -967,8 +995,8 @@ Ensure the announcer nodes remain in the layout tree and accessible to assistive
 
 | Status        | Visual UI           | Live Region Role             | Announced to Assistive Tech                                       |
 | ------------- | ------------------- | ---------------------------- | ----------------------------------------------------------------- |
-| **`idle`**    | Nothing             | None                         | *Silent*                                                          |
-| **`pending`** | `"Unsaved changes"` | `aria-hidden="true"`         | *Silent* (Prevents repetitive keystroke collision)                |
+| **`idle`**    | Nothing             | None                         | _Silent_                                                          |
+| **`pending`** | `"Unsaved changes"` | `aria-hidden="true"`         | _Silent_ (Prevents repetitive keystroke collision)                |
 | **`saving`**  | `"Saving..."`       | `role="status"` (`polite`)   | `"Saving Document title..."` (Only if save takes $>500\text{ms}$) |
 | **`saved`**   | `"✓ Saved"`         | `role="status"` (`polite`)   | `"Document title saved"` (Read once user pauses)                  |
 | **`error`**   | `"✕ Save failed"`   | `role="alert"` (`assertive`) | **Immediate announcement:** `"Error saving Document title: ..."`  |
@@ -985,15 +1013,15 @@ The accessible solution involves three parts:
 2. **Provide an explicit inline retry button** that appears directly adjacent to the field in DOM order so the next natural `Tab` stop is the recovery action.
 3. **Manage focus intentionally during the retry execution:**
 
-* When the user clicks **Retry**, retain focus on the retry button while retrying.
-* If the retry **succeeds**, transition focus back to the input field so the user can continue their work.
-* If the user chooses to **Discard**, revert the value and return focus to the input.
+- When the user clicks **Retry**, retain focus on the retry button while retrying.
+- If the retry **succeeds**, transition focus back to the input field so the user can continue their work.
+- If the user chooses to **Discard**, revert the value and return focus to the input.
 
 ---
 
 ### Implementation: Accessible Error & Retry Component
 
-```tsx
+```js
 import React, { useState, useRef, useId } from "react";
 
 interface EditableFieldProps {
@@ -1029,7 +1057,7 @@ export function AccessibleEditableField({
 
     try {
       await onSave(valToSave, controller.signal);
-      
+
       // Save succeeded!
       setCommittedValue(valToSave);
       setStatus("idle");
@@ -1041,7 +1069,7 @@ export function AccessibleEditableField({
       }
     } catch (err: any) {
       if (err.name === "AbortError") return;
-      
+
       setStatus("error");
       setErrorMessage(err.message || "Failed to save changes.");
       // DO NOT steal focus here! The assertive live region handles speech.
@@ -1064,7 +1092,7 @@ export function AccessibleEditableField({
     setValue(committedValue);
     setStatus("idle");
     setErrorMessage(null);
-    
+
     // Return keyboard focus to the input field
     inputRef.current?.focus();
   };
@@ -1173,14 +1201,14 @@ export function AccessibleEditableField({
 
 ### Core Accessibility Details
 
-* **`aria-invalid="true"`**: Informs screen readers immediately that the field is in an invalid/uncommitted state when focused.
-* **`aria-describedby` linkage**: Ties the input directly to the error message box. If the user tabs back to the input later, the screen reader automatically reads the input label, value, and the full error message in sequence.
-* **DOM Sequencing (Natural Tab Order)**: The error message and its buttons (`Retry`, `Discard`) sit immediately after the `<input>` in the DOM. A keyboard user navigating forward with `Tab` lands straight onto **Retry** without hunting through the page.
-* **Predictable Focus Hand-off**:
-* Clicking **Retry** does not move focus anywhere initially; the user retains focus on the retry button while the request re-runs.
-* Once the retry resolves successfully, focus shifts cleanly back to the input (`inputRef.current?.focus()`), maintaining flow and preventing focus from dropping to `<body>`.
+- **`aria-invalid="true"`**: Informs screen readers immediately that the field is in an invalid/uncommitted state when focused.
+- **`aria-describedby` linkage**: Ties the input directly to the error message box. If the user tabs back to the input later, the screen reader automatically reads the input label, value, and the full error message in sequence.
+- **DOM Sequencing (Natural Tab Order)**: The error message and its buttons (`Retry`, `Discard`) sit immediately after the `<input>` in the DOM. A keyboard user navigating forward with `Tab` lands straight onto **Retry** without hunting through the page.
+- **Predictable Focus Hand-off**:
+- Clicking **Retry** does not move focus anywhere initially; the user retains focus on the retry button while the request re-runs.
+- Once the retry resolves successfully, focus shifts cleanly back to the input (`inputRef.current?.focus()`), maintaining flow and preventing focus from dropping to `<body>`.
 
-* **Keyboard Escape Hatch (`Esc`)**: Pressing `Escape` provides a fast keyboard shortcut to revert dirty state and clear the error box.
+- **Keyboard Escape Hatch (`Esc`)**: Pressing `Escape` provides a fast keyboard shortcut to revert dirty state and clear the error box.
 
 How do you manage focus and screen reader announcements when multiple optimistic field updates fail simultaneously in a large form?
 
@@ -1212,7 +1240,7 @@ export interface FieldError {
 }
 
 export function useBatchErrors() {
-  const [errors, setErrors] = useState>(new Map());
+  const [errors, setErrors] = useState > new Map();
 
   const registerError = useCallback((error: FieldError) => {
     setErrors((prev) => {
@@ -1235,9 +1263,13 @@ export function useBatchErrors() {
     setErrors(new Map());
   }, []);
 
-  return { errors: Array.from(errors.values()), registerError, clearError, clearAllErrors };
+  return {
+    errors: Array.from(errors.values()),
+    registerError,
+    clearError,
+    clearAllErrors,
+  };
 }
-
 ```
 
 ---
@@ -1246,7 +1278,7 @@ export function useBatchErrors() {
 
 This component sits at the top of the form, announces the aggregate failure via `role="alert"`, and provides jump navigation.
 
-```tsx
+```js
 import React, { useEffect, useRef } from "react";
 
 interface BatchErrorSummaryProps {
@@ -1377,7 +1409,7 @@ export function BatchErrorSummary({
 
 Each individual field connects to both its own local accessibility tree and the centralized collector:
 
-```tsx
+```js
 export function BatchTrackedField({
   id,
   label,
@@ -1517,13 +1549,13 @@ export interface RetryResult {
 }
 
 export async function executePartialBatchRetry(
-  errors: FieldError[]
+  errors: FieldError[],
 ): Promise<RetryResult> {
   const settled = await Promise.allSettled(
     errors.map(async (err) => {
       await err.retry();
       return err.fieldId;
-    })
+    }),
   );
 
   const result: RetryResult = {
@@ -1545,7 +1577,6 @@ export async function executePartialBatchRetry(
 
   return result;
 }
-
 ```
 
 ---
@@ -1554,11 +1585,11 @@ export async function executePartialBatchRetry(
 
 When executing "Retry All":
 
-* **Keep focus on the summary banner or the active retry trigger** while requests are in flight.
-* **If all succeed:** Unmount the summary banner and transition focus to a polite announcement or the top-level form container.
-* **If some fail:** Keep focus on the summary banner, announce the *delta* (e.g., *"3 fields saved. 2 fields still require attention"*), and dynamically prune the jump list.
+- **Keep focus on the summary banner or the active retry trigger** while requests are in flight.
+- **If all succeed:** Unmount the summary banner and transition focus to a polite announcement or the top-level form container.
+- **If some fail:** Keep focus on the summary banner, announce the _delta_ (e.g., _"3 fields saved. 2 fields still require attention"_), and dynamically prune the jump list.
 
-```tsx
+```js
 import React, { useState, useRef } from "react";
 
 export function BatchFormManager({
@@ -1701,7 +1732,7 @@ export function BatchFormManager({
 
 When a field succeeds during a partial retry, its corresponding component must seamlessly drop its error styling and update its internal `initialValueRef` baseline without waiting for a global form remount:
 
-```tsx
+```js
 // Inside each form field row:
 useEffect(() => {
   // If this field is no longer present in the parent error map, clear local state
@@ -1712,7 +1743,6 @@ useEffect(() => {
     initialValueRef.current = currentValue;
   }
 }, [hasGlobalError(id), status, currentValue]);
-
 ```
 
 ---
@@ -1773,9 +1803,9 @@ $$t_{\text{sleep}} = \text{random}(0, \; \min(t_{\text{max}}, \; t_{\text{base}}
 
 Where:
 
-* $t_{\text{base}}$: Starting delay (e.g., $1000\text{ms}$).
-* $t_{\text{max}}$: Upper ceiling to prevent infinite delays (e.g., $30\,000\text{ms}$).
-* $\text{attempt}$: Current retry count for that specific field ($0, 1, 2, \dots$).
+- $t_{\text{base}}$: Starting delay (e.g., $1000\text{ms}$).
+- $t_{\text{max}}$: Upper ceiling to prevent infinite delays (e.g., $30\,000\text{ms}$).
+- $\text{attempt}$: Current retry count for that specific field ($0, 1, 2, \dots$).
 
 ---
 
@@ -1785,9 +1815,9 @@ This class manages individual retry counters, backoff timers, and abortable life
 
 ```typescript
 export interface RetryOptions {
-  baseDelayMs?: number;   // Initial wait (default: 1000ms)
-  maxDelayMs?: number;    // Maximum backoff ceiling (default: 30000ms)
-  maxAttempts?: number;   // Maximum retry attempts before giving up (default: 5)
+  baseDelayMs?: number; // Initial wait (default: 1000ms)
+  maxDelayMs?: number; // Maximum backoff ceiling (default: 30000ms)
+  maxAttempts?: number; // Maximum retry attempts before giving up (default: 5)
 }
 
 interface QueuedFieldTask {
@@ -1818,7 +1848,7 @@ export class FieldRetryQueue {
   private computeDelay(attempt: number): number {
     const exponentialCap = Math.min(
       this.maxDelayMs,
-      this.baseDelayMs * Math.pow(2, attempt)
+      this.baseDelayMs * Math.pow(2, attempt),
     );
     // Full Jitter: randomize uniformly between 0 and exponentialCap
     return Math.floor(Math.random() * exponentialCap);
@@ -1831,7 +1861,7 @@ export class FieldRetryQueue {
     fieldId: string,
     action: (signal: AbortSignal) => Promise<void>,
     onSuccess: () => void,
-    onError: (err: any, nextAttemptInMs: number | null) => void
+    onError: (err: any, nextAttemptInMs: number | null) => void,
   ) {
     // If a retry is already running or scheduled for this field, cancel it first
     this.cancel(fieldId);
@@ -1853,7 +1883,10 @@ export class FieldRetryQueue {
   private scheduleNext(task: QueuedFieldTask) {
     if (task.attempt >= this.maxAttempts) {
       // Reached threshold: give up automatic attempts and require manual user retry
-      task.onError(new Error(`Failed after ${this.maxAttempts} automatic retries`), null);
+      task.onError(
+        new Error(`Failed after ${this.maxAttempts} automatic retries`),
+        null,
+      );
       this.tasks.delete(task.fieldId);
       return;
     }
@@ -1861,14 +1894,17 @@ export class FieldRetryQueue {
     const delay = this.computeDelay(task.attempt);
 
     // Notify listeners of the upcoming backoff wait (for accessible countdowns/badges)
-    task.onError(new Error("Connection error, retrying automatically..."), delay);
+    task.onError(
+      new Error("Connection error, retrying automatically..."),
+      delay,
+    );
 
     task.timerId = setTimeout(async () => {
       task.abortController = new AbortController();
 
       try {
         await task.action(task.abortController.signal);
-        
+
         // Succeeded! Remove from queue and notify
         task.onSuccess();
         this.tasks.delete(task.fieldId);
@@ -1878,7 +1914,12 @@ export class FieldRetryQueue {
         }
 
         // Check for non-retryable 4xx client errors (e.g. 400 Bad Request, 422 Validation Error)
-        if (err.status && err.status >= 400 && err.status < 500 && err.status !== 429) {
+        if (
+          err.status &&
+          err.status >= 400 &&
+          err.status < 500 &&
+          err.status !== 429
+        ) {
           task.onError(err, null);
           this.tasks.delete(task.fieldId);
           return;
@@ -1903,7 +1944,8 @@ export class FieldRetryQueue {
 
     // Trigger immediately without incrementing backoff exponent
     task.abortController = new AbortController();
-    task.action(task.abortController.signal)
+    task
+      .action(task.abortController.signal)
       .then(() => {
         task.onSuccess();
         this.tasks.delete(fieldId);
@@ -1929,7 +1971,6 @@ export class FieldRetryQueue {
     }
   }
 }
-
 ```
 
 ---
@@ -1938,7 +1979,7 @@ export class FieldRetryQueue {
 
 Expose backoff state to UI components so users are informed of automatic background retries without causing screen reader spam:
 
-```tsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 export function useFieldRetry(fieldId: string, queue: FieldRetryQueue) {
@@ -1990,7 +2031,7 @@ export function useFieldRetry(fieldId: string, queue: FieldRetryQueue) {
 
 ### 4. UI Row Component with Live Polling Indicator
 
-```tsx
+```js
 export function AutoRetryingFieldRow({
   fieldId,
   label,
@@ -2072,9 +2113,9 @@ export function AutoRetryingFieldRow({
 
 ### Core Guarantees
 
-* **Server Protection (No Thundering Herds):** Randomizing within $[0, \text{exponentialCap}]$ prevents 50 failed inputs from synchronizing and hammering the API on the exact same second.
-* **Filter Non-Retryable Errors:** Client errors ($400, 422$) bypass backoff cycles completely since retrying identical payloads without user correction will never succeed.
-* **Graceful Degradation:** Once `maxAttempts` is reached, automatic timers shut down and fall back to manual keyboard-triggered recovery.
+- **Server Protection (No Thundering Herds):** Randomizing within $[0, \text{exponentialCap}]$ prevents 50 failed inputs from synchronizing and hammering the API on the exact same second.
+- **Filter Non-Retryable Errors:** Client errors ($400, 422$) bypass backoff cycles completely since retrying identical payloads without user correction will never succeed.
+- **Graceful Degradation:** Once `maxAttempts` is reached, automatic timers shut down and fall back to manual keyboard-triggered recovery.
 
 How do you integrate navigator.onLine and offline window events into the exponential backoff queue to halt retries when disconnected?
 
@@ -2173,7 +2214,7 @@ export class NetworkAwareRetryQueue {
   private computeJitterDelay(attempt: number): number {
     const exponentialCap = Math.min(
       this.maxDelayMs,
-      this.baseDelayMs * Math.pow(2, attempt)
+      this.baseDelayMs * Math.pow(2, attempt),
     );
     // Full Jitter
     return Math.floor(Math.random() * exponentialCap);
@@ -2186,7 +2227,7 @@ export class NetworkAwareRetryQueue {
     fieldId: string,
     action: (signal: AbortSignal) => Promise<void>,
     onSuccess: () => void,
-    onError: (err: any, isPaused: boolean, nextDelayMs: number | null) => void
+    onError: (err: any, isPaused: boolean, nextDelayMs: number | null) => void,
   ) {
     this.cancel(fieldId);
 
@@ -2213,7 +2254,11 @@ export class NetworkAwareRetryQueue {
 
   private schedule(task: QueuedTask) {
     if (task.attempt >= this.maxAttempts) {
-      task.onError(new Error(`Failed after ${this.maxAttempts} attempts`), false, null);
+      task.onError(
+        new Error(`Failed after ${this.maxAttempts} attempts`),
+        false,
+        null,
+      );
       this.tasks.delete(task.fieldId);
       return;
     }
@@ -2241,7 +2286,12 @@ export class NetworkAwareRetryQueue {
         }
 
         // Fatal client error: don't retry 4xx
-        if (err.status && err.status >= 400 && err.status < 500 && err.status !== 429) {
+        if (
+          err.status &&
+          err.status >= 400 &&
+          err.status < 500 &&
+          err.status !== 429
+        ) {
           task.onError(err, false, null);
           this.tasks.delete(task.fieldId);
           return;
@@ -2309,7 +2359,6 @@ export class NetworkAwareRetryQueue {
     }
   }
 }
-
 ```
 
 ---
@@ -2318,7 +2367,7 @@ export class NetworkAwareRetryQueue {
 
 When a user disconnects, the UI changes from displaying countdown timers to displaying a paused status, suppressing active error toasts to avoid screen reader spam:
 
-```tsx
+```js
 import React, { useState, useEffect, useRef } from "react";
 
 export function NetworkResilientInput({
@@ -2382,7 +2431,7 @@ export function NetworkResilientInput({
       <label htmlFor={id} style={{ display: "block", fontWeight: 600 }}>
         {label}
       </label>
-      
+
       <input
         id={id}
         value={text}
@@ -2417,6 +2466,6 @@ export function NetworkResilientInput({
 
 ### Core Guarantees
 
-* **Zero Budget Burn:** The retry attempt count (`task.attempt`) never increments when an offline event aborts an in-flight request or cancels a timer.
-* **Server Throttling via Staggered Resumption:** `resumeAll()` injects an initial 0–800ms random offset across queued items to prevent hundreds of fields from firing in the same millisecond when the connection returns.
-* **Graceful Degradation:** Users continue editing with optimistic state in memory without being bombarded by connection error alerts while in subway tunnels or dead zones.
+- **Zero Budget Burn:** The retry attempt count (`task.attempt`) never increments when an offline event aborts an in-flight request or cancels a timer.
+- **Server Throttling via Staggered Resumption:** `resumeAll()` injects an initial 0–800ms random offset across queued items to prevent hundreds of fields from firing in the same millisecond when the connection returns.
+- **Graceful Degradation:** Users continue editing with optimistic state in memory without being bombarded by connection error alerts while in subway tunnels or dead zones.

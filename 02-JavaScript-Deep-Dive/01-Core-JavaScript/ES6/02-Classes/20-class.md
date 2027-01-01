@@ -28,7 +28,6 @@ console.log(counter.#value);
 ```
 
 - **Private Field:** `#value` is a private field that can only be accessed within the class. Trying to directly access `counter.#value` outside the class results in an error because private fields are not accessible outside the class context.
-  
 - **Public Variable:** `Count` is a public property, which can be accessed directly (e.g., `counter.Count`).
 
 - **Issue:**
@@ -62,12 +61,9 @@ console.log(user1.Person("Mark", 35));
 ```
 
 - **Private Static Fields:** `static #name` and `static #age` are private static fields, meaning they are tied to the class and not to any instance of the class.
-  
 - **Method Issue:**
   - `Person` is used as a method name, but it's misleading because it looks like it should be a constructor. In JavaScript, constructors are usually named `constructor`. If `Person` is meant to be a method, that's fine, but its name might be confusing.
-  
   - A common pattern is to initialize static fields within a constructor or class methods, but private static fields are shared by all instances of the class. Changing `User.#name` and `User.#age` using `Person` is not typical behavior since these fields should not change per instance.
-  
   - Additionally, the line `console.log(user1.Person("Mark", 35));` will not print "Mark 35" because you are calling `Person` on `user1`, but `user1` has the `#name` and `#age` values set as "John" and `45` from the first call. Static fields are shared across instances.
 
 - **Improvements:**
@@ -107,8 +103,8 @@ console.log(counter.value);
   - The final output will be:
 
     ```javascript
-    1
-    2
+    1;
+    2;
     ```
 
 ### 4. **Example (Public Static Field)**
@@ -135,8 +131,8 @@ console.log(Example.value === 42);
 - **Output:**
 
   ```javascript
-  42
-  true
+  42;
+  true;
   ```
 
 ### Final Code (with minor fixes and improvements)
@@ -212,7 +208,7 @@ console.log(Example.value === 42); // true
 
 A JavaScript class is syntactic sugar over **prototype-based inheritance**. Modern JavaScript (ES6 → ES2022+) introduced several powerful class features that are commonly asked in senior frontend interviews.
 
-***
+---
 
 # 1. Basic Class
 
@@ -228,10 +224,7 @@ class Employee {
   }
 }
 
-const emp = new Employee(
-  "Sudhir",
-  "Project Lead"
-);
+const emp = new Employee("Sudhir", "Project Lead");
 
 console.log(emp.getDetails());
 ```
@@ -242,7 +235,7 @@ Output:
 Sudhir - Project Lead
 ```
 
-***
+---
 
 # 2. Class Fields (ES2022)
 
@@ -269,7 +262,7 @@ const user = new User();
 console.log(user.name);
 ```
 
-***
+---
 
 # 3. Private Fields (`#`)
 
@@ -284,21 +277,18 @@ class BankAccount {
   }
 }
 
-const account =
-  new BankAccount();
+const account = new BankAccount();
 
-console.log(
-  account.getBalance()
-);
+console.log(account.getBalance());
 ```
 
 Output:
 
 ```javascript
-1000
+1000;
 ```
 
-***
+---
 
 ## Private Field Access
 
@@ -309,12 +299,12 @@ console.log(account.#balance);
 Output:
 
 ```javascript
-SyntaxError
+SyntaxError;
 ```
 
 Cannot be accessed outside class.
 
-***
+---
 
 # 4. Private Methods
 
@@ -329,15 +319,12 @@ class BankAccount {
   }
 }
 
-const account =
-  new BankAccount();
+const account = new BankAccount();
 
-console.log(
-  account.getTax()
-);
+console.log(account.getTax());
 ```
 
-***
+---
 
 # 5. Getters and Setters
 
@@ -351,9 +338,7 @@ class Employee {
 
   set salary(amount) {
     if (amount < 0) {
-      throw new Error(
-        "Invalid Salary"
-      );
+      throw new Error("Invalid Salary");
     }
 
     this.#salary = amount;
@@ -370,10 +355,10 @@ console.log(emp.salary);
 Output:
 
 ```javascript
-50000
+50000;
 ```
 
-***
+---
 
 # 6. Static Properties
 
@@ -381,26 +366,23 @@ Belong to the class, not instances.
 
 ```javascript
 class User {
-  static company =
-    "Persistent";
+  static company = "Persistent";
 
   static getCompany() {
     return User.company;
   }
 }
 
-console.log(
-  User.getCompany()
-);
+console.log(User.getCompany());
 ```
 
 Output:
 
 ```javascript
-Persistent
+Persistent;
 ```
 
-***
+---
 
 # 7. Static Initialization Block
 
@@ -411,18 +393,13 @@ class Config {
   static appName;
 
   static {
-    Config.appName =
-      "Employee Portal";
+    Config.appName = "Employee Portal";
 
-    console.log(
-      "Static Block Executed"
-    );
+    console.log("Static Block Executed");
   }
 }
 
-console.log(
-  Config.appName
-);
+console.log(Config.appName);
 ```
 
 Output:
@@ -432,7 +409,7 @@ Static Block Executed
 Employee Portal
 ```
 
-***
+---
 
 # 8. Inheritance
 
@@ -453,19 +430,14 @@ class Manager extends Employee {
   }
 }
 
-const manager =
-  new Manager("Sudhir");
+const manager = new Manager("Sudhir");
 
-console.log(
-  manager.greet()
-);
+console.log(manager.greet());
 
-console.log(
-  manager.approveLeave()
-);
+console.log(manager.approveLeave());
 ```
 
-***
+---
 
 # 9. Method Overriding
 
@@ -484,18 +456,16 @@ class Dog extends Animal {
 
 const dog = new Dog();
 
-console.log(
-  dog.speak()
-);
+console.log(dog.speak());
 ```
 
 Output:
 
 ```javascript
-Bark
+Bark;
 ```
 
-***
+---
 
 # 10. Super Keyword
 
@@ -514,14 +484,10 @@ class Manager extends Employee {
   }
 }
 
-const m =
-  new Manager(
-    "Sudhir",
-    "Frontend"
-  );
+const m = new Manager("Sudhir", "Frontend");
 ```
 
-***
+---
 
 # 11. Modern Class with Private Fields
 
@@ -529,10 +495,7 @@ const m =
 class Employee {
   #salary;
 
-  constructor(
-    name,
-    salary
-  ) {
+  constructor(name, salary) {
     this.name = name;
     this.#salary = salary;
   }
@@ -542,34 +505,26 @@ class Employee {
   }
 }
 
-const emp =
-  new Employee(
-    "Sudhir",
-    50000
-  );
+const emp = new Employee("Sudhir", 50000);
 
-console.log(
-  emp.getSalary()
-);
+console.log(emp.getSalary());
 ```
 
-***
+---
 
 # 12. Class Expression
 
 ```javascript
-const Employee =
-  class {
-    constructor(name) {
-      this.name = name;
-    }
-  };
+const Employee = class {
+  constructor(name) {
+    this.name = name;
+  }
+};
 
-const emp =
-  new Employee("Sudhir");
+const emp = new Employee("Sudhir");
 ```
 
-***
+---
 
 # 13. Abstract Class Pattern
 
@@ -578,19 +533,13 @@ JavaScript doesn't have true abstract classes.
 ```javascript
 class Shape {
   constructor() {
-    if (
-      this.constructor === Shape
-    ) {
-      throw new Error(
-        "Cannot instantiate"
-      );
+    if (this.constructor === Shape) {
+      throw new Error("Cannot instantiate");
     }
   }
 
   draw() {
-    throw new Error(
-      "Must implement"
-    );
+    throw new Error("Must implement");
   }
 }
 
@@ -601,7 +550,7 @@ class Circle extends Shape {
 }
 ```
 
-***
+---
 
 # React Example with Classes
 
@@ -609,31 +558,23 @@ Although functional components with hooks are preferred, class syntax still appe
 
 ## Error Boundaries
 
-```jsx
+```js
 import React from "react";
 
-class ErrorBoundary
-  extends React.Component {
-
+class ErrorBoundary extends React.Component {
   state = {
-    hasError: false
+    hasError: false,
   };
 
   static getDerivedStateFromError() {
     return {
-      hasError: true
+      hasError: true,
     };
   }
 
   render() {
-    if (
-      this.state.hasError
-    ) {
-      return (
-        <h2>
-          Something went wrong
-        </h2>
-      );
+    if (this.state.hasError) {
+      return <h2>Something went wrong</h2>;
     }
 
     return this.props.children;
@@ -641,36 +582,32 @@ class ErrorBoundary
 }
 ```
 
-***
+---
 
 # Interview Comparison
 
 | Feature            | ES6 | ES2022 |
 | ------------------ | --- | ------ |
-| Constructor        | ✅   | ✅      |
-| Inheritance        | ✅   | ✅      |
-| Static Methods     | ✅   | ✅      |
-| Getters/Setters    | ✅   | ✅      |
-| Class Fields       | ❌   | ✅      |
-| Private Fields (#) | ❌   | ✅      |
-| Private Methods    | ❌   | ✅      |
-| Static Blocks      | ❌   | ✅      |
+| Constructor        | ✅  | ✅     |
+| Inheritance        | ✅  | ✅     |
+| Static Methods     | ✅  | ✅     |
+| Getters/Setters    | ✅  | ✅     |
+| Class Fields       | ❌  | ✅     |
+| Private Fields (#) | ❌  | ✅     |
+| Private Methods    | ❌  | ✅     |
+| Static Blocks      | ❌  | ✅     |
 
-***
+---
 
 # Senior Frontend Interview Example
 
 ```javascript
 class Employee {
-  static company =
-    "Persistent";
+  static company = "Persistent";
 
   #salary;
 
-  constructor(
-    name,
-    salary
-  ) {
+  constructor(name, salary) {
     this.name = name;
     this.#salary = salary;
   }
@@ -681,9 +618,7 @@ class Employee {
 
   set salary(value) {
     if (value < 0) {
-      throw new Error(
-        "Invalid Salary"
-      );
+      throw new Error("Invalid Salary");
     }
 
     this.#salary = value;
@@ -694,16 +629,10 @@ class Employee {
   }
 }
 
-const emp =
-  new Employee(
-    "Sudhir",
-    100000
-  );
+const emp = new Employee("Sudhir", 100000);
 
 console.log(emp.salary);
-console.log(
-  Employee.getCompany()
-);
+console.log(Employee.getCompany());
 ```
 
 ### Senior Interview One-Liner
@@ -731,7 +660,7 @@ console.log(account.balance);
 Output:
 
 ```javascript
-5000
+5000;
 ```
 
 Anyone can modify it:
@@ -740,7 +669,7 @@ Anyone can modify it:
 account.balance = -1000;
 ```
 
-***
+---
 
 ## Using Private Fields
 
@@ -761,39 +690,34 @@ class BankAccount {
   }
 }
 
-const account =
-  new BankAccount(5000);
+const account = new BankAccount(5000);
 
-console.log(
-  account.getBalance()
-);
+console.log(account.getBalance());
 ```
 
 Output:
 
 ```javascript
-5000
+5000;
 ```
 
-***
+---
 
 ## Accessing Private Field Directly
 
 ```javascript
-console.log(
-  account.#balance
-);
+console.log(account.#balance);
 ```
 
 Output:
 
 ```javascript
-SyntaxError
+SyntaxError;
 ```
 
 Private fields can only be accessed inside the class.
 
-***
+---
 
 ## Private Methods
 
@@ -804,16 +728,14 @@ class User {
   }
 
   save(name) {
-    if (
-      this.#validate(name)
-    ) {
+    if (this.#validate(name)) {
       console.log("Saved");
     }
   }
 }
 ```
 
-***
+---
 
 # 2. Class Inheritance with Modern Features
 
@@ -838,7 +760,7 @@ class Employee {
 }
 ```
 
-***
+---
 
 ## Child Class
 
@@ -846,15 +768,10 @@ class Employee {
 class Manager extends Employee {
   department;
 
-  constructor(
-    name,
-    salary,
-    department
-  ) {
+  constructor(name, salary, department) {
     super(name, salary);
 
-    this.department =
-      department;
+    this.department = department;
   }
 
   getDepartment() {
@@ -863,42 +780,31 @@ class Manager extends Employee {
 }
 ```
 
-***
+---
 
 ## Usage
 
 ```javascript
-const manager =
-  new Manager(
-    "Sudhir",
-    100000,
-    "Frontend"
-  );
+const manager = new Manager("Sudhir", 100000, "Frontend");
 
-console.log(
-  manager.getDetails()
-);
+console.log(manager.getDetails());
 
-console.log(
-  manager.getDepartment()
-);
+console.log(manager.getDepartment());
 
-console.log(
-  manager.getSalary()
-);
+console.log(manager.getSalary());
 ```
 
 Output:
 
 ```javascript
-Sudhir
+Sudhir;
 
-Frontend
+Frontend;
 
-100000
+100000;
 ```
 
-***
+---
 
 ## Method Overriding
 
@@ -909,29 +815,24 @@ class Employee {
   }
 }
 
-class Manager
-  extends Employee {
-
+class Manager extends Employee {
   greet() {
     return "Manager";
   }
 }
 
-const manager =
-  new Manager();
+const manager = new Manager();
 
-console.log(
-  manager.greet()
-);
+console.log(manager.greet());
 ```
 
 Output:
 
 ```javascript
-Manager
+Manager;
 ```
 
-***
+---
 
 ## Using `super`
 
@@ -942,23 +843,15 @@ class Employee {
   }
 }
 
-class Manager
-  extends Employee {
-
+class Manager extends Employee {
   greet() {
-    return (
-      super.greet() +
-      " and Manager"
-    );
+    return super.greet() + " and Manager";
   }
 }
 
-const manager =
-  new Manager();
+const manager = new Manager();
 
-console.log(
-  manager.greet()
-);
+console.log(manager.greet());
 ```
 
 Output:
@@ -967,14 +860,13 @@ Output:
 Hello Employee and Manager
 ```
 
-***
+---
 
 # Static Fields + Private Fields
 
 ```javascript
 class Employee {
-  static company =
-    "Persistent";
+  static company = "Persistent";
 
   #salary;
 
@@ -992,18 +884,16 @@ class Employee {
   }
 }
 
-console.log(
-  Employee.getCompany()
-);
+console.log(Employee.getCompany());
 ```
 
 Output:
 
 ```javascript
-Persistent
+Persistent;
 ```
 
-***
+---
 
 # 3. React Class Component Using Private Fields
 
@@ -1011,21 +901,19 @@ Private fields work in modern React class components as well.
 
 ## Counter Example
 
-```jsx
+```js
 import React from "react";
 
 class Counter extends React.Component {
   #incrementValue = 1;
 
   state = {
-    count: 0
+    count: 0,
   };
 
   increment = () => {
-    this.setState(prev => ({
-      count:
-        prev.count +
-        this.#incrementValue
+    this.setState((prev) => ({
+      count: prev.count + this.#incrementValue,
     }));
   };
 
@@ -1037,13 +925,7 @@ class Counter extends React.Component {
           {this.state.count}
         </h2>
 
-        <button
-          onClick={
-            this.increment
-          }
-        >
-          Increment
-        </button>
+        <button onClick={this.increment}>Increment</button>
       </div>
     );
   }
@@ -1052,25 +934,20 @@ class Counter extends React.Component {
 export default Counter;
 ```
 
-***
+---
 
 ## Private Configuration Example
 
-```jsx
+```js
 import React from "react";
 
-class EmployeeCard
-  extends React.Component {
-
-  #company =
-    "Persistent";
+class EmployeeCard extends React.Component {
+  #company = "Persistent";
 
   render() {
     return (
       <div>
-        <h2>
-          {this.props.name}
-        </h2>
+        <h2>{this.props.name}</h2>
 
         <p>
           Company:
@@ -1084,10 +961,8 @@ class EmployeeCard
 
 Usage:
 
-```jsx
-<EmployeeCard
-  name="Sudhir"
-/>
+```js
+<EmployeeCard name="Sudhir" />
 ```
 
 Output:
@@ -1097,7 +972,7 @@ Sudhir
 Company: Persistent
 ```
 
-***
+---
 
 # Advanced Example: Private Field + Getter/Setter
 
@@ -1111,17 +986,14 @@ class Employee {
 
   set salary(value) {
     if (value < 0) {
-      throw new Error(
-        "Salary cannot be negative"
-      );
+      throw new Error("Salary cannot be negative");
     }
 
     this.#salary = value;
   }
 }
 
-const emp =
-  new Employee();
+const emp = new Employee();
 
 emp.salary = 50000;
 
@@ -1131,10 +1003,10 @@ console.log(emp.salary);
 Output:
 
 ```javascript
-50000
+50000;
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -1147,20 +1019,19 @@ class Parent {
 ```
 
 ```javascript
-class Child
-  extends Parent {}
+class Child extends Parent {}
 ```
 
 The child **cannot directly access** `#value`.
 
 Private fields belong only to the class where they are declared.
 
-***
+---
 
 ### Q2: Difference Between `_salary` and `#salary`
 
 ```javascript
-_salary
+_salary;
 ```
 
 Convention only.
@@ -1168,12 +1039,12 @@ Convention only.
 Can still be accessed.
 
 ```javascript
-employee._salary
+employee._salary;
 ```
 
 Works.
 
-***
+---
 
 ```javascript
 #salary
@@ -1183,7 +1054,7 @@ True private field.
 
 Cannot be accessed outside the class.
 
-***
+---
 
 # Senior Frontend Interview Answer
 

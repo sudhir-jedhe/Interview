@@ -84,7 +84,7 @@ StarRating
 
 # 3. Data Model
 
-```jsx
+```js
 <StarRating
   value={3}
   onChange={fn}
@@ -99,7 +99,7 @@ StarRating
 
 # 4. Base Component (Full Star)
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function StarRating({
@@ -174,7 +174,7 @@ export default function StarRating({
 
 # 5. Usage Example
 
-```jsx
+```js
 import { useState } from "react";
 import StarRating from "./StarRating";
 
@@ -268,7 +268,7 @@ Right Half → 1.0
 
 ## Half Star Star Component
 
-```jsx
+```js
 function Star({ index, value, hover, onSelect }) {
   const filledFull = (hover || value) >= index;
 
@@ -351,7 +351,7 @@ function Star({ index, value, hover, onSelect }) {
 
 ## Usage With Half Stars
 
-```jsx
+```js
 <StarRating value={3.5} allowHalf />
 ```
 
@@ -369,7 +369,7 @@ Real applications submit rating to server.
 
 Example:
 
-```jsx
+```js
 async function handleSubmit(newValue) {
   setRating(newValue);
 
@@ -392,7 +392,7 @@ async function handleSubmit(newValue) {
 
 ### ✅ Multiple Icons
 
-```jsx
+```js
 icon={<Heart />}
 ```
 
@@ -402,7 +402,7 @@ Custom SVG/emoji.
 
 ### ✅ Custom Max
 
-```jsx
+```js
 max={10}
 ```
 
@@ -412,7 +412,7 @@ Netflix-style.
 
 ### ✅ Read-Only
 
-```jsx
+```js
 <StarRating value={4.2} readOnly />
 ```
 
@@ -541,7 +541,7 @@ Right → sets value = index
 
 ## Star Sub-Component
 
-```jsx
+```js
 function Star({ index, value, hover, onSelect, onHover, onLeave, size }) {
   const rating = hover || value;
 
@@ -682,7 +682,7 @@ Screen readers
 
 ## Add Focusable Wrapper
 
-```jsx
+```js
 <div
   className="star-rating"
   role="slider"
@@ -698,7 +698,7 @@ Screen readers
 
 ## Keyboard Handler
 
-```jsx
+```js
 function handleKeyDown(event) {
   if (readOnly) return;
 
@@ -749,7 +749,7 @@ function handleKeyDown(event) {
 
 ## Screen Reader Announcement
 
-```jsx
+```js
 <span className="sr-only" aria-live="polite">
   {value}
   stars selected
@@ -795,7 +795,7 @@ Zomato Restaurants
 
 ## API Function
 
-```jsx
+```js
 export async function submitRating(productId, rating, signal) {
   const response = await fetch(`/api/rate/${productId}`, {
     method: "POST",
@@ -820,7 +820,7 @@ export async function submitRating(productId, rating, signal) {
 
 ## App Component
 
-```jsx
+```js
 import { useState, useRef } from "react";
 
 import StarRating from "./StarRating";
@@ -1016,4 +1016,3 @@ Comment Ratings
 Add a **Reset button** or allow clicking the same star to reset.
 
 Two Options:
-

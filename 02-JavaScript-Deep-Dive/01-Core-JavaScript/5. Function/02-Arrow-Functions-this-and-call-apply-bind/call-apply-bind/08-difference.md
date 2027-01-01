@@ -18,11 +18,13 @@ var employee1 = { firstName: "John", lastName: "Rodson" };
 var employee2 = { firstName: "Jimmy", lastName: "Baily" };
 
 function invite(greeting1, greeting2) {
-  console.log(greeting1 + " " + this.firstName + " " + this.lastName + ", " + greeting2);
+  console.log(
+    greeting1 + " " + this.firstName + " " + this.lastName + ", " + greeting2,
+  );
 }
 
-invite.call(employee1, "Hello", "How are you?");  // Hello John Rodson, How are you?
-invite.call(employee2, "Hello", "How are you?");  // Hello Jimmy Baily, How are you?
+invite.call(employee1, "Hello", "How are you?"); // Hello John Rodson, How are you?
+invite.call(employee2, "Hello", "How are you?"); // Hello Jimmy Baily, How are you?
 ```
 
 - **Key Point:** The arguments are passed individually after the `this` context (i.e., `employee1` or `employee2`).
@@ -45,11 +47,13 @@ var employee1 = { firstName: "John", lastName: "Rodson" };
 var employee2 = { firstName: "Jimmy", lastName: "Baily" };
 
 function invite(greeting1, greeting2) {
-  console.log(greeting1 + " " + this.firstName + " " + this.lastName + ", " + greeting2);
+  console.log(
+    greeting1 + " " + this.firstName + " " + this.lastName + ", " + greeting2,
+  );
 }
 
-invite.apply(employee1, ["Hello", "How are you?"]);  // Hello John Rodson, How are you?
-invite.apply(employee2, ["Hello", "How are you?"]);  // Hello Jimmy Baily, How are you?
+invite.apply(employee1, ["Hello", "How are you?"]); // Hello John Rodson, How are you?
+invite.apply(employee2, ["Hello", "How are you?"]); // Hello Jimmy Baily, How are you?
 ```
 
 - **Key Point:** The arguments are passed as an array (or array-like object), i.e., `["Hello", "How are you?"]`.
@@ -72,14 +76,16 @@ var employee1 = { firstName: "John", lastName: "Rodson" };
 var employee2 = { firstName: "Jimmy", lastName: "Baily" };
 
 function invite(greeting1, greeting2) {
-  console.log(greeting1 + " " + this.firstName + " " + this.lastName + ", " + greeting2);
+  console.log(
+    greeting1 + " " + this.firstName + " " + this.lastName + ", " + greeting2,
+  );
 }
 
-var inviteEmployee1 = invite.bind(employee1);  // Bound to employee1
-var inviteEmployee2 = invite.bind(employee2);  // Bound to employee2
+var inviteEmployee1 = invite.bind(employee1); // Bound to employee1
+var inviteEmployee2 = invite.bind(employee2); // Bound to employee2
 
-inviteEmployee1("Hello", "How are you?");  // Hello John Rodson, How are you?
-inviteEmployee2("Hello", "How are you?");  // Hello Jimmy Baily, How are you?
+inviteEmployee1("Hello", "How are you?"); // Hello John Rodson, How are you?
+inviteEmployee2("Hello", "How are you?"); // Hello Jimmy Baily, How are you?
 ```
 
 - **Key Point:** `bind()` creates a new function, and the original function is not invoked immediately. You can invoke the bound function later, and it will always use the same `this` value.
@@ -104,7 +110,7 @@ inviteEmployee2("Hello", "How are you?");  // Hello Jimmy Baily, How are you?
 - Use `call()` and `apply()` when you need to invoke the function immediately with a specific `this` context and arguments.
 - Use `bind()` when you want to create a new function with a fixed `this` and pass arguments later, or when you need to use the function as a callback or event handler.
 
-*************************
+---
 
 # **Difference Between **`call()`**, **`apply()`**, and **`bind()`** in JavaScript**
 
@@ -151,13 +157,9 @@ function invite(greeting, message) {
   return `${greeting} ${this.firstName} ${this.lastName}, ${message}`;
 }
 
-console.log(
-  invite.call(employee1, "Hello", "How are you?")
-);
+console.log(invite.call(employee1, "Hello", "How are you?"));
 
-console.log(
-  invite.call(employee2, "Hi", "Welcome!")
-);
+console.log(invite.call(employee2, "Hi", "Welcome!"));
 ```
 
 Output:
@@ -185,9 +187,7 @@ function invite(greeting, message) {
 
 const argumentsArray = ["Hello", "How are you?"];
 
-console.log(
-  invite.apply(employee, argumentsArray)
-);
+console.log(invite.apply(employee, argumentsArray));
 ```
 
 Output:
@@ -232,10 +232,7 @@ function invite(greeting, message) {
   return `${greeting} ${this.firstName} ${this.lastName}, ${message}`;
 }
 
-const boundInvite = invite.bind(
-  employee,
-  "Hello"
-);
+const boundInvite = invite.bind(employee, "Hello");
 
 console.log(boundInvite("How are you?"));
 ```
@@ -319,10 +316,7 @@ const employeeContext = {
   department: "IT",
 };
 
-const BoundEmployee = Employee.bind(
-  employeeContext,
-  "Sudhir"
-);
+const BoundEmployee = Employee.bind(employeeContext, "Sudhir");
 
 const employee = new BoundEmployee();
 
@@ -376,7 +370,7 @@ In strict mode, `null` and `undefined` are preserved as the `this` value. In non
 
 ### **Scenario 1: Binding class component event handlers**
 
-```jsx
+```js
 import React from "react";
 
 class Employee extends React.Component {
@@ -395,11 +389,7 @@ class Employee extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Show Employee
-      </button>
-    );
+    return <button onClick={this.handleClick}>Show Employee</button>;
   }
 }
 
@@ -639,10 +629,7 @@ const account = Object.create(null);
 account.accountId = 101;
 account.balance = 50000;
 
-const hasBalance = Object.prototype.hasOwnProperty.call(
-  account,
-  "balance"
-);
+const hasBalance = Object.prototype.hasOwnProperty.call(account, "balance");
 
 console.log(hasBalance);
 
@@ -689,7 +676,7 @@ You can implement partial application using closures or `bind()`.
 
 ```js
 function calculateTotal(price, tax, discount) {
-  return price + (price * tax) - discount;
+  return price + price * tax - discount;
 }
 
 // Fix the tax rate and discount
@@ -741,14 +728,9 @@ function createMessage(greeting, name, role) {
   return `${greeting}, ${name}. Your role is ${role}.`;
 }
 
-const createWelcomeMessage = partial(
-  createMessage,
-  "Welcome"
-);
+const createWelcomeMessage = partial(createMessage, "Welcome");
 
-console.log(
-  createWelcomeMessage("Sudhir", "Developer")
-);
+console.log(createWelcomeMessage("Sudhir", "Developer"));
 
 // Welcome, Sudhir. Your role is Developer.
 ```
@@ -771,25 +753,13 @@ function auditLog(module, action, userId, details) {
 }
 
 // Fix the module and action
-const logPayment = partial(
-  auditLog,
-  "Payments",
-  "Payment Created"
-);
+const logPayment = partial(auditLog, "Payments", "Payment Created");
 
-const logTransfer = partial(
-  auditLog,
-  "Transfers",
-  "Transfer Created"
-);
+const logTransfer = partial(auditLog, "Transfers", "Transfer Created");
 
-console.log(
-  logPayment(101, { amount: 5000 })
-);
+console.log(logPayment(101, { amount: 5000 }));
 
-console.log(
-  logTransfer(102, { amount: 10000 })
-);
+console.log(logTransfer(102, { amount: 10000 }));
 ```
 
 Benefits:
@@ -809,7 +779,7 @@ Currying is a technique that transforms a function accepting multiple arguments 
 
 ```js
 function calculateTotal(price, tax, discount) {
-  return price + (price * tax) - discount;
+  return price + price * tax - discount;
 }
 
 console.log(calculateTotal(1000, 0.18, 100));
@@ -825,14 +795,12 @@ The function receives three arguments together.
 function calculateTotal(price) {
   return function (tax) {
     return function (discount) {
-      return price + (price * tax) - discount;
+      return price + price * tax - discount;
     };
   };
 }
 
-console.log(
-  calculateTotal(1000)(0.18)(100)
-);
+console.log(calculateTotal(1000)(0.18)(100));
 
 // 1080
 ```
@@ -860,7 +828,7 @@ Final result
 ### **Example 2: Currying with arrow functions**
 
 ```js
-const add = a => b => c => a + b + c;
+const add = (a) => (b) => (c) => a + b + c;
 
 console.log(add(10)(20)(30));
 
@@ -997,7 +965,7 @@ const accounts = Array.from(apiResponse);
 
 Suppose you have a table with multiple transaction rows. Each row has its own transaction ID.
 
-```jsx
+```js
 function TransactionList({ transactions }) {
   const handleApprove = (transactionId, status) => {
     console.log(transactionId, status);
@@ -1028,17 +996,14 @@ function partial(fn, ...presetArgs) {
 
 Usage:
 
-```jsx
+```js
 function TransactionList({ transactions }) {
   const handleApprove = (transactionId, status) => {
     console.log(transactionId, status);
   };
 
   return transactions.map((transaction) => {
-    const approveTransaction = partial(
-      handleApprove,
-      transaction.id
-    );
+    const approveTransaction = partial(handleApprove, transaction.id);
 
     return (
       <button
@@ -1075,7 +1040,7 @@ function apiRequest(baseUrl, endpoint, method, payload) {
 You can curry this function:
 
 ```js
-const apiRequest = baseUrl => endpoint => method => payload => {
+const apiRequest = (baseUrl) => (endpoint) => (method) => (payload) => {
   console.log({
     url: `${baseUrl}${endpoint}`,
     method,
@@ -1117,18 +1082,16 @@ In production, this should be combined with authentication, response validation,
 Consider a banking application with multiple validation rules.
 
 ```js
-const validateMinLength = minLength => value => {
+const validateMinLength = (minLength) => (value) => {
   return value.length >= minLength;
 };
 
-const validateMaxLength = maxLength => value => {
+const validateMaxLength = (maxLength) => (value) => {
   return value.length <= maxLength;
 };
 
-const validateRequired = value => {
-  return value !== null &&
-    value !== undefined &&
-    value.trim() !== "";
+const validateRequired = (value) => {
+  return value !== null && value !== undefined && value.trim() !== "";
 };
 ```
 

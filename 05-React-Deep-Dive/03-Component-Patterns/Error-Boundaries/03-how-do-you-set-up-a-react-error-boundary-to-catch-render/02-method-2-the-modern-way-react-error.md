@@ -11,15 +11,15 @@ npm install react-error-boundary
 
 #### 2. Implementation
 
-```jsx
-import { ErrorBoundary } from 'react-error-boundary';
+```js
+import { ErrorBoundary } from "react-error-boundary";
 
 // 1. Create a Fallback UI Component
 function ErrorFallback({ error, resetErrorBoundary }) {
   return (
-    <div role="alert" style={{ padding: '20px', background: '#fee' }}>
+    <div role="alert" style={{ padding: "20px", background: "#fee" }}>
       <h2>UI Crashed!</h2>
-      <pre style={{ color: 'red' }}>{error.message}</pre>
+      <pre style={{ color: "red" }}>{error.message}</pre>
       {/* Clicking this button attempts to re-render the component */}
       <button onClick={resetErrorBoundary}>Try again</button>
     </div>
@@ -33,8 +33,8 @@ function App() {
   };
 
   return (
-    <ErrorBoundary 
-      FallbackComponent={ErrorFallback} 
+    <ErrorBoundary
+      FallbackComponent={ErrorFallback}
       onError={logError}
       onReset={() => {
         // Reset any state that caused the error here before re-rendering
@@ -44,7 +44,6 @@ function App() {
     </ErrorBoundary>
   );
 }
-
 ```
 
 ---
@@ -60,10 +59,10 @@ Error boundaries specifically catch **render-phase errors** (errors thrown while
 
 #### How to catch Async / Event Handler errors in a Boundary anyway?
 
-If you *want* an API failure or an event handler crash to trigger your Error Boundary, you can use the `useErrorBoundary` hook from `react-error-boundary`:
+If you _want_ an API failure or an event handler crash to trigger your Error Boundary, you can use the `useErrorBoundary` hook from `react-error-boundary`:
 
-```jsx
-import { useErrorBoundary } from 'react-error-boundary';
+```js
+import { useErrorBoundary } from "react-error-boundary";
 
 function UserProfile() {
   const { showBoundary } = useErrorBoundary();
@@ -73,11 +72,10 @@ function UserProfile() {
       await saveUser();
     } catch (error) {
       // This forces the Error Boundary to catch the async error and show the fallback UI!
-      showBoundary(error); 
+      showBoundary(error);
     }
   };
 
   return <button onClick={handleSave}>Save</button>;
 }
-
 ```

@@ -80,7 +80,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   user: null,
-  isAuthenticated: false
+  isAuthenticated: false,
 };
 
 const authSlice = createSlice({
@@ -95,8 +95,8 @@ const authSlice = createSlice({
     logout: (state) => {
       state.user = null;
       state.isAuthenticated = false;
-    }
-  }
+    },
+  },
 });
 
 export const { login, logout } = authSlice.actions;
@@ -162,8 +162,8 @@ Caches expensive computed values.
 
 ```javascript
 const filteredUsers = useMemo(() => {
-  return users.filter(user =>
-    user.name.toLowerCase().includes(search.toLowerCase())
+  return users.filter((user) =>
+    user.name.toLowerCase().includes(search.toLowerCase()),
   );
 }, [users, search]);
 ```
@@ -174,7 +174,7 @@ Caches function references when stable references are useful.
 
 ```javascript
 const handleDelete = useCallback((id) => {
-  setUsers(prev => prev.filter(user => user.id !== id));
+  setUsers((prev) => prev.filter((user) => user.id !== id));
 }, []);
 ```
 
@@ -220,15 +220,13 @@ function Users() {
 
       return response.json();
     },
-    staleTime: 60_000
+    staleTime: 60_000,
   });
 
   if (isLoading) return <p>Loading...</p>;
   if (isError) return <p>Something went wrong</p>;
 
-  return data.map(user => (
-    <p key={user.id}>{user.name}</p>
-  ));
+  return data.map((user) => <p key={user.id}>{user.name}</p>);
 }
 ```
 
@@ -254,7 +252,7 @@ shared/components/
 
 For example:
 
-```jsx
+```js
 <Button
   variant="primary"
   size="medium"
@@ -425,6 +423,6 @@ Finally, I would monitor production errors and Core Web Vitals to continuously i
 | Security issues            | Backend authorization                  |
 | Deployment risks           | CI/CD and automated testing            |
 
-**My recommendation:** For a senior React interview, prepare to explain not only which technology you would use, but also *why you chose it, what trade-offs it introduces, and when you would avoid it.*
+**My recommendation:** For a senior React interview, prepare to explain not only which technology you would use, but also _why you chose it, what trade-offs it introduces, and when you would avoid it._
 
 I can also walk through a practical architecture for scaling a React banking or wealth-management application from a single application to a large enterprise platform.

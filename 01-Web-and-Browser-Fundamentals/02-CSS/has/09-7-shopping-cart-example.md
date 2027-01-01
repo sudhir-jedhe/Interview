@@ -2,11 +2,9 @@
 
 ### React
 
-```jsx
+```js
 <div className="product">
-  <input
-    type="checkbox"
-  />
+  <input type="checkbox" />
 
   <h3>MacBook Pro</h3>
 </div>
@@ -15,13 +13,9 @@
 ### CSS
 
 ```css
-.product:has(
-  input:checked
-) {
-  border:
-    3px solid green;
+.product:has(input:checked) {
+  border: 3px solid green;
 }
 ```
 
-***
-
+---

@@ -1,6 +1,6 @@
 # LoadingIndicator
 
-```jsx
+```js
 import "./LoadingIndicator.css";
 import LoadingIndicator from "./LoadingIndicator";
 import React from "react";

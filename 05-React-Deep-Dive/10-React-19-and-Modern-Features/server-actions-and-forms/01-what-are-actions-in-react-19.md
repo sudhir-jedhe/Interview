@@ -20,7 +20,7 @@ An **Action** is simply a JavaScript function (which can be asynchronous) that R
 
 Here is how clean a form becomes using React 19 Actions. Notice there is no `onSubmit`, no `e.preventDefault()`, and no manual state management for loading.
 
-```jsx
+```js
 import { useActionState } from "react";
 
 // This is an Action (can be a Server Action or run on the client)

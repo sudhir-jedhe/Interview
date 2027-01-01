@@ -8,7 +8,7 @@ Because JavaScript compares objects, arrays, and functions by reference, not str
 
 **Q: Give a concrete example of an inline prop defeating `React.memo`.**
 
-```jsx
+```js
 const Child = React.memo(function Child({ onClick }) {
   return <button onClick={onClick}>Click</button>;
 });
@@ -18,7 +18,8 @@ function Parent() {
   return (
     <>
       <button onClick={() => setCount((c) => c + 1)}>{count}</button>
-      <Child onClick={() => console.log('clicked')} /> {/* new function every render */}
+      <Child onClick={() => console.log("clicked")} />{" "}
+      {/* new function every render */}
     </>
   );
 }

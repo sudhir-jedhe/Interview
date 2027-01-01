@@ -42,19 +42,16 @@ For example, a user clicks the Login button in a React application.
 
 ```javascript
 async function login() {
-  const response = await fetch(
-    "https://api.example.com/login",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        email: "user@example.com",
-        password: "password123",
-      }),
-    }
-  );
+  const response = await fetch("https://api.example.com/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      email: "user@example.com",
+      password: "password123",
+    }),
+  });
 
   const data = await response.json();
   console.log(data);
@@ -160,7 +157,7 @@ An HTTP response contains:
 
 React updates the application state and renders the UI.
 
-```jsx
+```js
 import { useState } from "react";
 
 function Login() {
@@ -171,19 +168,16 @@ function Login() {
     try {
       setLoading(true);
 
-      const response = await fetch(
-        "https://api.example.com/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email: "user@example.com",
-            password: "password123",
-          }),
-        }
-      );
+      const response = await fetch("https://api.example.com/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: "user@example.com",
+          password: "password123",
+        }),
+      });
 
       if (!response.ok) {
         throw new Error("Login failed");
@@ -200,9 +194,7 @@ function Login() {
 
   return (
     <div>
-      <button onClick={handleLogin}>
-        Login
-      </button>
+      <button onClick={handleLogin}>Login</button>
 
       {loading && <p>Loading...</p>}
 
@@ -279,9 +271,7 @@ These questions cover browser internals, networking, API communication, security
 Example:
 
 ```javascript
-const response = await fetch(
-  "https://api.example.com/users"
-);
+const response = await fetch("https://api.example.com/users");
 
 const data = await response.json();
 
@@ -293,21 +283,27 @@ console.log(data);
 1. **Fetch is invoked**
 
    Browser validates the URL and request options.
+
 2. **Request processing**
 
    Browser applies request policies, credentials, headers, CORS rules, and cache behavior.
+
 3. **Network communication**
 
    Browser may reuse an existing connection or establish a new one, resolve DNS if needed, and communicate with the server.
+
 4. **Server processing**
 
    Server receives the request and executes backend logic.
+
 5. **Response received**
 
    Fetch Promise resolves to a `Response` object when response headers are available.
+
 6. **Read response body**
 
    Methods such as `.json()`, `.text()`, and `.blob()` asynchronously consume the response body.
+
 7. **Update React state**
 
    React processes the state update and renders the UI.
@@ -408,18 +404,23 @@ Connect to server
 1. **Browser DNS cache**
 
    Browser checks whether it already knows the IP address.
+
 2. **Operating system cache**
 
    If unavailable, the operating system checks its DNS cache and configured resolver information.
+
 3. **DNS resolver**
 
    A recursive DNS resolver is queried, often through your ISP or a configured DNS provider.
+
 4. **DNS hierarchy**
 
    If necessary, the resolver queries root, TLD, and authoritative DNS servers.
+
 5. **IP address returned**
 
    The resolver returns the DNS record, commonly an A record for IPv4 or AAAA for IPv6.
+
 6. **Connection established**
 
    Browser can now connect to the destination server.
@@ -631,7 +632,7 @@ It allows you to cancel fetch requests that are no longer required.
 
 ### **Example using useEffect**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Users() {
@@ -671,7 +672,7 @@ function Users() {
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -708,7 +709,7 @@ useEffect(() => {
     try {
       const response = await fetch(
         `/api/search?q=${encodeURIComponent(searchTerm)}`,
-        { signal: controller.signal }
+        { signal: controller.signal },
       );
 
       if (!response.ok) {
@@ -1227,7 +1228,7 @@ fetch("https://api.example.com/users", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
-    "Authorization": "Bearer token123",
+    Authorization: "Bearer token123",
   },
   body: JSON.stringify({
     name: "John",
@@ -1353,7 +1354,7 @@ Incorrect UI state
 
 Cancel the previous request whenever the search term changes.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function SearchUsers({ searchTerm }) {
@@ -1371,7 +1372,7 @@ function SearchUsers({ searchTerm }) {
       try {
         const response = await fetch(
           `/api/search?q=${encodeURIComponent(searchTerm)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -1395,7 +1396,7 @@ function SearchUsers({ searchTerm }) {
 
   return (
     <ul>
-      {results.map(item => (
+      {results.map((item) => (
         <li key={item.id}>{item.name}</li>
       ))}
     </ul>
@@ -1423,9 +1424,7 @@ function SearchUsers() {
   async function search(term) {
     const currentRequestId = ++requestId.current;
 
-    const response = await fetch(
-      `/api/search?q=${encodeURIComponent(term)}`
-    );
+    const response = await fetch(`/api/search?q=${encodeURIComponent(term)}`);
 
     if (!response.ok) {
       throw new Error("Search failed");
@@ -1666,17 +1665,14 @@ Server validates the session.
 
 ```javascript
 async function login(credentials) {
-  const response = await fetch(
-    "https://api.example.com/login",
-    {
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(credentials),
-    }
-  );
+  const response = await fetch("https://api.example.com/login", {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(credentials),
+  });
 
   if (!response.ok) {
     throw new Error("Login failed");
@@ -1702,7 +1698,7 @@ The browser stores the cookie.
 React cannot access it using:
 
 ```javascript
-document.cookie
+document.cookie;
 ```
 
 because it is marked `HttpOnly`.
@@ -1711,12 +1707,9 @@ because it is marked `HttpOnly`.
 
 ```javascript
 async function getProfile() {
-  const response = await fetch(
-    "https://api.example.com/profile",
-    {
-      credentials: "include",
-    }
-  );
+  const response = await fetch("https://api.example.com/profile", {
+    credentials: "include",
+  });
 
   if (!response.ok) {
     throw new Error("Unable to load profile");

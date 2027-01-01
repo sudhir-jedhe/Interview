@@ -1,6 +1,6 @@
 # Snippet: Uncontrolled input read via ref on submit
 
-```jsx
+```js
 function UncontrolledForm() {
   const nameRef = React.useRef(null);
   function handleSubmit(e) {

@@ -6,7 +6,7 @@ It guarantees that your components subscribe to external stores safely without c
 
 ## Syntax
 
-```tsx
+```js
 const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot?);
 
 ```
@@ -33,7 +33,7 @@ If an external store (like a global Redux store or browser window width) mutates
 
 A common use case is subscribing to browser state (like `navigator.onLine`) without needing `useEffect` + `useState`.
 
-```tsx
+```js
 import { useSyncExternalStore } from "react";
 
 // 1. Subscribe function: Registers native browser listener
@@ -70,7 +70,7 @@ export function ChatStatus() {
 
 If you want to build a lightweight, Redux-like global store without third-party dependencies:
 
-```tsx
+```js
 import { useSyncExternalStore } from "react";
 
 // 1. Create a minimal store class
@@ -136,7 +136,7 @@ Subscribing to CSS media queries using `useSyncExternalStore` and `window.matchM
 
 Here is a reusable `useMediaQuery` custom hook built with `useSyncExternalStore`:
 
-```tsx
+```js
 import { useSyncExternalStore, useCallback } from "react";
 
 export function useMediaQuery(query: string): boolean {
@@ -176,7 +176,7 @@ export function useMediaQuery(query: string): boolean {
 
 You can now use this hook directly in any component to conditionally render layout elements or trigger logic based on screen breakpoints:
 
-```tsx
+```js
 import { useMediaQuery } from "./useMediaQuery";
 
 export function NavigationBar() {
@@ -299,7 +299,7 @@ In traditional React Context, updating any value in the context value object tri
 
 With Zustand:
 
-```tsx
+```js
 // This component ONLY re-renders when `bears` changes!
 // Changes to `fish`, `userName`, or other state fields are completely ignored.
 const bears = useBearStore((state) => state.bears);

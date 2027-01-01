@@ -12,13 +12,13 @@ Here’s a breakdown of React **class component lifecycle methods** and their eq
 
 - **`useEffect` with an empty dependency array (`[]`)**: This hook is called once after the initial render, similar to `componentDidMount`.
 
-```jsx
-import React, { useEffect } from 'react';
+```js
+import React, { useEffect } from "react";
 
 function Example() {
   useEffect(() => {
     // This code runs once after the component mounts
-    console.log('Component mounted');
+    console.log("Component mounted");
   }, []); // Empty array ensures the effect runs only once after the first render
 
   return <div>Hello, world!</div>;
@@ -35,15 +35,15 @@ function Example() {
 
 - **`useEffect` with specific dependencies**: You can control when the effect runs by specifying dependencies in the dependency array. If any value in the array changes, the effect will run.
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function Example() {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     // This code runs after the component updates
-    console.log('Component updated. Current count:', count);
+    console.log("Component updated. Current count:", count);
   }, [count]); // Runs every time `count` changes
 
   return (
@@ -65,17 +65,17 @@ function Example() {
 
 - **`useEffect` Cleanup**: You can return a cleanup function from `useEffect`, which acts as the equivalent of `componentWillUnmount`. This function will run when the component unmounts or when the dependencies change.
 
-```jsx
-import React, { useEffect } from 'react';
+```js
+import React, { useEffect } from "react";
 
 function Example() {
   useEffect(() => {
     // Set up side effects (e.g., subscriptions or timers)
-    console.log('Component mounted');
+    console.log("Component mounted");
 
     // Cleanup function (equivalent to `componentWillUnmount`)
     return () => {
-      console.log('Component will unmount');
+      console.log("Component will unmount");
     };
   }, []); // Empty array ensures the effect is run only once
 
@@ -94,10 +94,10 @@ function Example() {
 - **`React.memo`**: For functional components, `React.memo` is used to prevent unnecessary re-renders based on props. If the props don’t change, React skips the render.
 
 ```javascript
-import React from 'react';
+import React from "react";
 
 const MyComponent = React.memo(function MyComponent({ value }) {
-  console.log('Rendering MyComponent');
+  console.log("Rendering MyComponent");
   return <div>{value}</div>;
 });
 
@@ -106,12 +106,12 @@ const MyComponent = React.memo(function MyComponent({ value }) {
 
 - **`useMemo` or `useCallback`**: These hooks can also be used to optimize performance by memoizing values or functions and avoiding unnecessary recalculations/re-creations.
 
-```jsx
-import React, { useMemo } from 'react';
+```js
+import React, { useMemo } from "react";
 
 function ExpensiveComponent({ count }) {
   const expensiveValue = useMemo(() => {
-    console.log('Computing expensive value');
+    console.log("Computing expensive value");
     return count * 1000;
   }, [count]);
 
@@ -129,8 +129,8 @@ function ExpensiveComponent({ count }) {
 
 - **`useEffect` with props**: If you need to update the state based on props changes, you can use `useEffect` and handle state changes inside it.
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function Example({ propValue }) {
   const [stateValue, setStateValue] = useState(propValue);
@@ -153,8 +153,8 @@ function Example({ propValue }) {
 
 - **`useRef` + `useEffect`**: You can achieve similar functionality by using `useRef` to store DOM values before the update, and then using `useEffect` to perform actions after the update.
 
-```jsx
-import React, { useState, useRef, useEffect } from 'react';
+```js
+import React, { useState, useRef, useEffect } from "react";
 
 function Example() {
   const [count, setCount] = useState(0);

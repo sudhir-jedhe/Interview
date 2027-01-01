@@ -13,8 +13,8 @@ Both the main React thread and the Service Worker need shared access to the same
 
 ```javascript
 // public/idb-queue.js (or bundled shared module)
-const DB_NAME = 'bg_sync_db';
-const STORE_NAME = 'sync_queue';
+const DB_NAME = "bg_sync_db";
+const STORE_NAME = "sync_queue";
 const DB_VERSION = 1;
 
 export function openQueueDB() {
@@ -23,7 +23,7 @@ export function openQueueDB() {
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        db.createObjectStore(STORE_NAME, { keyPath: "id" });
       }
     };
     request.onsuccess = () => resolve(request.result);
@@ -34,7 +34,7 @@ export function openQueueDB() {
 export async function addToQueue(item) {
   const db = await openQueueDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const tx = db.transaction(STORE_NAME, "readwrite");
     tx.objectStore(STORE_NAME).put(item);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
@@ -44,7 +44,7 @@ export async function addToQueue(item) {
 export async function getQueue() {
   const db = await openQueueDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readonly');
+    const tx = db.transaction(STORE_NAME, "readonly");
     const req = tx.objectStore(STORE_NAME).getAll();
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -54,13 +54,12 @@ export async function getQueue() {
 export async function removeFromQueue(id) {
   const db = await openQueueDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const tx = db.transaction(STORE_NAME, "readwrite");
     tx.objectStore(STORE_NAME).delete(id);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
 }
-
 ```
 
 ---
@@ -71,19 +70,19 @@ The Service Worker listens for the `sync` event. When the browser confirms conne
 
 ```javascript
 // public/sw.js
-import { getQueue, removeFromQueue } from './idb-queue.js';
+import { getQueue, removeFromQueue } from "./idb-queue.js";
 
-const SYNC_TAG = 'sync-messages';
+const SYNC_TAG = "sync-messages";
 
-self.addEventListener('install', (event) => {
+self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener("activate", (event) => {
   event.waitUntil(self.clients.claim());
 });
 
-self.addEventListener('sync', (event) => {
+self.addEventListener("sync", (event) => {
   if (event.tag === SYNC_TAG) {
     event.waitUntil(flushPendingRequests());
   }
@@ -95,8 +94,11 @@ async function flushPendingRequests() {
   for (const item of queue) {
     try {
       const response = await fetch(item.url, {
-        method: item.method || 'POST',
-        headers: { 'Content-Type': 'application/json', ...(item.headers || {}) },
+        method: item.method || "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(item.headers || {}),
+        },
         body: JSON.stringify(item.body),
       });
 
@@ -107,19 +109,21 @@ async function flushPendingRequests() {
         // Notify active clients in React of the sync outcome
         const clients = await self.clients.matchAll();
         clients.forEach((client) => {
-          client.postMessage({ type: 'SYNC_COMPLETED', id: item.id });
+          client.postMessage({ type: "SYNC_COMPLETED", id: item.id });
         });
       } else {
         // 5xx Server Error: throw to tell browser to retry background sync later
         throw new Error(`Server returned status: ${response.status}`);
       }
     } catch (err) {
-      console.warn(`Background sync failed for item ${item.id}, will retry later.`, err);
+      console.warn(
+        `Background sync failed for item ${item.id}, will retry later.`,
+        err,
+      );
       throw err; // Re-throw triggers browser-managed exponential retry
     }
   }
 }
-
 ```
 
 ---
@@ -128,22 +132,21 @@ async function flushPendingRequests() {
 
 ```typescript
 export async function registerServiceWorker(): Promise<ServiceWorkerRegistration | null> {
-  if (!('serviceWorker' in navigator)) {
-    console.warn('Service Workers are not supported in this browser.');
+  if (!("serviceWorker" in navigator)) {
+    console.warn("Service Workers are not supported in this browser.");
     return null;
   }
 
   try {
-    const registration = await navigator.serviceWorker.register('/sw.js', {
-      type: 'module', // If using ES imports in the SW
+    const registration = await navigator.serviceWorker.register("/sw.js", {
+      type: "module", // If using ES imports in the SW
     });
     return registration;
   } catch (error) {
-    console.error('Service Worker registration failed:', error);
+    console.error("Service Worker registration failed:", error);
     return null;
   }
 }
-
 ```
 
 ---
@@ -153,30 +156,36 @@ export async function registerServiceWorker(): Promise<ServiceWorkerRegistration
 This hook checks if `SyncManager` is supported. If supported, it enqueues to IndexedDB and triggers `registration.sync.register()`. If unsupported (like in Safari/Firefox), it falls back to direct execution or a standard window `online` listener.
 
 ```typescript
-import { useCallback, useEffect } from 'react';
-import { addToQueue } from '../utils/idb-queue';
+import { useCallback, useEffect } from "react";
+import { addToQueue } from "../utils/idb-queue";
 
-export function useBackgroundSync(syncTag = 'sync-messages') {
+export function useBackgroundSync(syncTag = "sync-messages") {
   // Listen for sync completion messages dispatched from Service Worker
   useEffect(() => {
-    if (!('serviceWorker' in navigator)) return;
+    if (!("serviceWorker" in navigator)) return;
 
     const handleMessage = (event: MessageEvent) => {
-      if (event.data?.type === 'SYNC_COMPLETED') {
+      if (event.data?.type === "SYNC_COMPLETED") {
         console.log(`Item ${event.data.id} synchronized in background.`);
       }
     };
 
-    navigator.serviceWorker.addEventListener('message', handleMessage);
-    return () => navigator.serviceWorker.removeEventListener('message', handleMessage);
+    navigator.serviceWorker.addEventListener("message", handleMessage);
+    return () =>
+      navigator.serviceWorker.removeEventListener("message", handleMessage);
   }, []);
 
   const triggerBackgroundSync = useCallback(
-    async (payload: { url: string; method?: string; body: any; headers?: Record<string, string> }) => {
+    async (payload: {
+      url: string;
+      method?: string;
+      body: any;
+      headers?: Record<string, string>;
+    }) => {
       const item = {
         id: crypto.randomUUID(),
         url: payload.url,
-        method: payload.method || 'POST',
+        method: payload.method || "POST",
         headers: payload.headers || {},
         body: payload.body,
         createdAt: Date.now(),
@@ -186,7 +195,7 @@ export function useBackgroundSync(syncTag = 'sync-messages') {
       await addToQueue(item);
 
       // 2. Check for native Background Sync API support
-      if ('serviceWorker' in navigator && 'SyncManager' in window) {
+      if ("serviceWorker" in navigator && "SyncManager" in window) {
         const registration = await navigator.serviceWorker.ready;
         // @ts-expect-error SyncManager is not in default TS lib DOM
         await registration.sync.register(syncTag);
@@ -196,28 +205,29 @@ export function useBackgroundSync(syncTag = 'sync-messages') {
           try {
             await fetch(item.url, {
               method: item.method,
-              headers: { 'Content-Type': 'application/json', ...item.headers },
+              headers: { "Content-Type": "application/json", ...item.headers },
               body: JSON.stringify(item.body),
             });
           } catch (e) {
-            console.warn('Direct fetch failed, item remains in IndexedDB fallback queue.');
+            console.warn(
+              "Direct fetch failed, item remains in IndexedDB fallback queue.",
+            );
           }
         }
       }
     },
-    [syncTag]
+    [syncTag],
   );
 
   return { triggerBackgroundSync };
 }
-
 ```
 
 ---
 
 ### 5. UI Component Example (`ChatComposer.tsx`)
 
-```tsx
+```js
 import React, { useState, useEffect } from 'react';
 import { registerServiceWorker } from './registerServiceWorker';
 import { useBackgroundSync } from './hooks/useBackgroundSync';
@@ -267,7 +277,7 @@ export function ChatComposer() {
 
 ### Key Technical Details
 
-* **`event.waitUntil()` lifecycle:** Guarantees the browser will keep the Service Worker alive until the network Promise settles.
-* **Browser-Managed Retries:** If `flushPendingRequests()` throws or rejects (due to no internet or a 500 error), the browser automatically reschedules another `sync` event with exponential backoff.
-* **HTTPS Requirement:** Background Sync and Service Workers are strictly available in secure contexts (`https://` or `localhost`).
-* **Browser Support Fallback:** Chromium-based browsers (Chrome, Edge, Opera, Samsung Internet) fully support the Background Sync API. For Safari and Firefox, the hook falls back to a standard `navigator.onLine` / `window.addEventListener('online')` handler.
+- **`event.waitUntil()` lifecycle:** Guarantees the browser will keep the Service Worker alive until the network Promise settles.
+- **Browser-Managed Retries:** If `flushPendingRequests()` throws or rejects (due to no internet or a 500 error), the browser automatically reschedules another `sync` event with exponential backoff.
+- **HTTPS Requirement:** Background Sync and Service Workers are strictly available in secure contexts (`https://` or `localhost`).
+- **Browser Support Fallback:** Chromium-based browsers (Chrome, Edge, Opera, Samsung Internet) fully support the Background Sync API. For Safari and Firefox, the hook falls back to a standard `navigator.onLine` / `window.addEventListener('online')` handler.

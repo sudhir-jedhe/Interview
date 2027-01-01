@@ -6,11 +6,11 @@ Because Vite builds standard ECMAScript modules (`esnext`), you can load exposed
 
 ```typescript
 // host/src/utils/dynamicFederation.ts
-import { ComponentType, lazy } from 'react';
+import { ComponentType, lazy } from "react";
 
 interface DynamicRemoteOptions {
-  remoteUrl: string;       // e.g. "https://cdn.example.com/assets/remoteEntry.js"
-  moduleName: string;      // e.g. "./Button"
+  remoteUrl: string; // e.g. "https://cdn.example.com/assets/remoteEntry.js"
+  moduleName: string; // e.g. "./Button"
 }
 
 // Memory cache so remoteEntry is only fetched once
@@ -28,7 +28,7 @@ export function importDynamicRemote<T = any>({
       const container = await import(/* @vite-ignore */ remoteUrl);
 
       // 2. Initialize the container if using standard federation protocol
-      if (typeof container.get === 'function') {
+      if (typeof container.get === "function") {
         const factory = await container.get(moduleName);
         return factory();
       }
@@ -46,19 +46,18 @@ export function importDynamicRemote<T = any>({
 // React lazy wrapper helper
 export function createDynamicRemoteComponent<T = any>(
   getUrl: () => string | Promise<string>,
-  moduleName: string
+  moduleName: string,
 ) {
   return lazy(async () => {
     const remoteUrl = await getUrl();
     return importDynamicRemote<T>({ remoteUrl, moduleName });
   });
 }
-
 ```
 
 #### 2. Using Dynamic Loader with Async Discovery / Service APIs (`host/src/App.tsx`)
 
-```tsx
+```js
 import React, { Suspense } from 'react';
 import { createDynamicRemoteComponent } from './utils/dynamicFederation';
 
@@ -101,6 +100,6 @@ export default App;
 
 #### Critical Production Rules
 
-* **Ensure Remote CORS:** Ensure the CDN serving `remoteEntry.js` sends `Access-Control-Allow-Origin: *` headers.
-* **Cache-Control for `remoteEntry.js`:** Configure the remote entry file with `Cache-Control: no-cache, no-store, must-revalidate` so clients always resolve the newest chunk hashes, while hashed asset chunks (`Button-[hash].js`) can have `max-age=31536000, immutable`.
-* **Shared Singleton Fallback:** Always ensure `shared: ['react', 'react-dom']` is defined in the host's `vite.config.ts` so dynamically loaded modules hook into the host's React instance.
+- **Ensure Remote CORS:** Ensure the CDN serving `remoteEntry.js` sends `Access-Control-Allow-Origin: *` headers.
+- **Cache-Control for `remoteEntry.js`:** Configure the remote entry file with `Cache-Control: no-cache, no-store, must-revalidate` so clients always resolve the newest chunk hashes, while hashed asset chunks (`Button-[hash].js`) can have `max-age=31536000, immutable`.
+- **Shared Singleton Fallback:** Always ensure `shared: ['react', 'react-dom']` is defined in the host's `vite.config.ts` so dynamically loaded modules hook into the host's React instance.

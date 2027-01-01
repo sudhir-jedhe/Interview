@@ -4,7 +4,7 @@ Here is a complete, production-ready **Searchable Data Table** built with React 
 
 ### Implementation (`SearchableDataTable.tsx`)
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 
 // --- Type Definitions ---
@@ -239,7 +239,7 @@ export function SearchableDataTable<T extends Record<string, any>>({
 
 ### Example Usage (`App.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import { SearchableDataTable, Column } from './SearchableDataTable';
 
@@ -376,10 +376,10 @@ If the value is `0`, it returns `false` without searching.
 Better:
 
 ```typescript
-return val != null &&
-  String(val)
-    .toLowerCase()
-    .includes(searchTerm.trim().toLowerCase());
+return (
+  val != null &&
+  String(val).toLowerCase().includes(searchTerm.trim().toLowerCase())
+);
 ```
 
 ## **Issue 2: Null sorting is inconsistent**
@@ -433,19 +433,13 @@ Your current code resets the page when search changes, which helps. But other ch
 Use a derived safe page:
 
 ```typescript
-const totalPages = Math.max(
-  1,
-  Math.ceil(sortedData.length / pageSize)
-);
+const totalPages = Math.max(1, Math.ceil(sortedData.length / pageSize));
 
 const safePage = Math.min(currentPage, totalPages);
 
 const startIndex = (safePage - 1) * pageSize;
 
-const paginatedData = sortedData.slice(
-  startIndex,
-  startIndex + pageSize
-);
+const paginatedData = sortedData.slice(startIndex, startIndex + pageSize);
 ```
 
 This prevents the table from rendering an empty page just because the underlying data changed.
@@ -564,9 +558,7 @@ Your component accepts `initialPageSize` from its parent.
 Protect against invalid values:
 
 ```typescript
-const [pageSize, setPageSize] = useState(() =>
-  Math.max(1, initialPageSize)
-);
+const [pageSize, setPageSize] = useState(() => Math.max(1, initialPageSize));
 ```
 
 Also ensure the page-size selector only accepts valid positive numbers.

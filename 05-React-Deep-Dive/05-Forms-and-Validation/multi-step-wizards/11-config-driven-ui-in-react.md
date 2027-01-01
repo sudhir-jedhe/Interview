@@ -24,14 +24,14 @@ const formConfig = [
     name: "firstName",
     label: "First Name",
     placeholder: "Enter first name",
-    required: true
+    required: true,
   },
   {
     type: "email",
     name: "email",
     label: "Email",
     placeholder: "Enter email",
-    required: true
+    required: true,
   },
   {
     type: "select",
@@ -40,20 +40,20 @@ const formConfig = [
     options: [
       { label: "IT", value: "IT" },
       { label: "HR", value: "HR" },
-      { label: "Finance", value: "Finance" }
-    ]
+      { label: "Finance", value: "Finance" },
+    ],
   },
   {
     type: "checkbox",
     name: "active",
-    label: "Active Employee"
-  }
+    label: "Active Employee",
+  },
 ];
 ```
 
 ### **Step 2: Create a reusable dynamic renderer**
 
-```jsx
+```js
 function DynamicForm({ config, values, onChange }) {
   return (
     <form>
@@ -64,17 +64,12 @@ function DynamicForm({ config, values, onChange }) {
           {field.type === "select" ? (
             <select
               value={values[field.name] ?? ""}
-              onChange={(e) =>
-                onChange(field.name, e.target.value)
-              }
+              onChange={(e) => onChange(field.name, e.target.value)}
             >
               <option value="">Select</option>
 
               {field.options.map((option) => (
-                <option
-                  key={option.value}
-                  value={option.value}
-                >
+                <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
               ))}
@@ -83,9 +78,7 @@ function DynamicForm({ config, values, onChange }) {
             <input
               type="checkbox"
               checked={values[field.name] ?? false}
-              onChange={(e) =>
-                onChange(field.name, e.target.checked)
-              }
+              onChange={(e) => onChange(field.name, e.target.checked)}
             />
           ) : (
             <input
@@ -94,9 +87,7 @@ function DynamicForm({ config, values, onChange }) {
               placeholder={field.placeholder}
               required={field.required}
               value={values[field.name] ?? ""}
-              onChange={(e) =>
-                onChange(field.name, e.target.value)
-              }
+              onChange={(e) => onChange(field.name, e.target.value)}
             />
           )}
         </div>
@@ -108,7 +99,7 @@ function DynamicForm({ config, values, onChange }) {
 
 ### **Step 3: Use it in the parent component**
 
-```jsx
+```js
 import { useState } from "react";
 
 function EmployeeForm() {
@@ -117,7 +108,7 @@ function EmployeeForm() {
   const handleChange = (name, value) => {
     setValues((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -232,19 +223,19 @@ const config = [
   {
     type: "text",
     name: "employeeName",
-    label: "Employee Name"
+    label: "Employee Name",
   },
   {
     type: "email",
     name: "email",
-    label: "Email"
+    label: "Email",
   },
   {
     type: "select",
     name: "department",
     label: "Department",
-    options: ["IT", "HR"]
-  }
+    options: ["IT", "HR"],
+  },
 ];
 ```
 
@@ -275,19 +266,19 @@ const fields = [
   {
     type: "text",
     name: "firstName",
-    label: "First Name"
+    label: "First Name",
   },
   {
     type: "select",
     name: "country",
     label: "Country",
-    options: ["India", "USA"]
+    options: ["India", "USA"],
   },
   {
     type: "checkbox",
     name: "isActive",
-    label: "Active"
-  }
+    label: "Active",
+  },
 ];
 ```
 
@@ -323,13 +314,13 @@ function CheckboxField(props) {
 const componentRegistry = {
   text: TextField,
   select: SelectField,
-  checkbox: CheckboxField
+  checkbox: CheckboxField,
 };
 ```
 
 ### **Step 4: Dynamic renderer**
 
-```jsx
+```js
 function DynamicRenderer({ fields, values, onChange }) {
   return (
     <>
@@ -347,9 +338,7 @@ function DynamicRenderer({ fields, values, onChange }) {
             <Component
               options={field.options}
               value={values[field.name] ?? ""}
-              onChange={(e) =>
-                onChange(field.name, e.target.value)
-              }
+              onChange={(e) => onChange(field.name, e.target.value)}
             />
           </div>
         );
@@ -379,7 +368,7 @@ const fields = [
     type: "select",
     name: "country",
     label: "Country",
-    options: ["India", "USA"]
+    options: ["India", "USA"],
   },
   {
     type: "select",
@@ -388,10 +377,10 @@ const fields = [
     visibleWhen: {
       field: "country",
       operator: "equals",
-      value: "India"
+      value: "India",
     },
-    options: ["Maharashtra", "Gujarat", "Karnataka"]
-  }
+    options: ["Maharashtra", "Gujarat", "Karnataka"],
+  },
 ];
 ```
 
@@ -411,8 +400,9 @@ function evaluateCondition(condition, values) {
       return actualValue !== condition.value;
 
     case "includes":
-      return Array.isArray(actualValue) &&
-        actualValue.includes(condition.value);
+      return (
+        Array.isArray(actualValue) && actualValue.includes(condition.value)
+      );
 
     default:
       return false;
@@ -423,18 +413,15 @@ function evaluateCondition(condition, values) {
 ### **Rendering**
 
 ```javascript
-{fields.map((field) => {
-  if (!evaluateCondition(field.visibleWhen, values)) {
-    return null;
-  }
+{
+  fields.map((field) => {
+    if (!evaluateCondition(field.visibleWhen, values)) {
+      return null;
+    }
 
-  return (
-    <FieldRenderer
-      key={field.name}
-      field={field}
-    />
-  );
-})}
+    return <FieldRenderer key={field.name} field={field} />;
+  });
+}
 ```
 
 **Real-world scenario:**
@@ -472,7 +459,7 @@ Example:
 const config = {
   country: {
     type: "select",
-    options: ["India", "USA"]
+    options: ["India", "USA"],
   },
 
   state: {
@@ -480,8 +467,8 @@ const config = {
     dependsOn: "country",
     options: {
       India: ["Maharashtra", "Gujarat"],
-      USA: ["California", "Texas"]
-    }
+      USA: ["California", "Texas"],
+    },
   },
 
   city: {
@@ -491,29 +478,29 @@ const config = {
       Maharashtra: ["Pune", "Mumbai"],
       Gujarat: ["Ahmedabad", "Surat"],
       California: ["Los Angeles", "San Francisco"],
-      Texas: ["Austin", "Dallas"]
-    }
-  }
+      Texas: ["Austin", "Dallas"],
+    },
+  },
 };
 ```
 
 ### **React implementation**
 
-```jsx
+```js
 import { useState } from "react";
 
 function LocationForm() {
   const [values, setValues] = useState({
     country: "",
     state: "",
-    city: ""
+    city: "",
   });
 
   const handleCountryChange = (country) => {
     setValues({
       country,
       state: "",
-      city: ""
+      city: "",
     });
   };
 
@@ -521,7 +508,7 @@ function LocationForm() {
     setValues((prev) => ({
       ...prev,
       state,
-      city: ""
+      city: "",
     }));
   };
 
@@ -562,7 +549,7 @@ function LocationForm() {
         onChange={(e) =>
           setValues((prev) => ({
             ...prev,
-            city: e.target.value
+            city: e.target.value,
           }))
         }
       >
@@ -604,8 +591,8 @@ const formConfig = [
     label: "Name",
     validation: {
       required: true,
-      minLength: 3
-    }
+      minLength: 3,
+    },
   },
   {
     name: "email",
@@ -613,8 +600,8 @@ const formConfig = [
     label: "Email",
     validation: {
       required: true,
-      pattern: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
-    }
+      pattern: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+    },
   },
   {
     name: "age",
@@ -623,9 +610,9 @@ const formConfig = [
     validation: {
       required: true,
       min: 18,
-      max: 60
-    }
-  }
+      max: 60,
+    },
+  },
 ];
 ```
 
@@ -715,14 +702,14 @@ const formConfig = [
       {
         type: "text",
         name: "firstName",
-        label: "First Name"
+        label: "First Name",
       },
       {
         type: "email",
         name: "email",
-        label: "Email"
-      }
-    ]
+        label: "Email",
+      },
+    ],
   },
   {
     type: "section",
@@ -731,15 +718,15 @@ const formConfig = [
       {
         type: "text",
         name: "address.city",
-        label: "City"
+        label: "City",
       },
       {
         type: "text",
         name: "address.zipCode",
-        label: "Zip Code"
-      }
-    ]
-  }
+        label: "Zip Code",
+      },
+    ],
+  },
 ];
 ```
 
@@ -823,7 +810,7 @@ This is especially useful when different customers, products, or user roles need
 
 ### **React implementation**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function DynamicForm() {
@@ -837,7 +824,7 @@ function DynamicForm() {
     async function fetchConfig() {
       try {
         const response = await fetch("/api/form-config", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -900,19 +887,15 @@ I would optimize using:
 
 **Without optimization:**
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
-  const config = [
-    { name: "firstName", type: "text" }
-  ];
+  const config = [{ name: "firstName", type: "text" }];
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>{count}</button>
 
       <DynamicForm config={config} />
     </>
@@ -924,32 +907,23 @@ Here, a new configuration array is created every time the parent renders.
 
 **Optimized version:**
 
-```jsx
+```js
 import { memo, useMemo, useState } from "react";
 
 const DynamicForm = memo(function DynamicForm({ config }) {
   console.log("DynamicForm rendered");
 
-  return config.map((field) => (
-    <input key={field.name} type={field.type} />
-  ));
+  return config.map((field) => <input key={field.name} type={field.type} />);
 });
 
 function Parent() {
   const [count, setCount] = useState(0);
 
-  const config = useMemo(
-    () => [
-      { name: "firstName", type: "text" }
-    ],
-    []
-  );
+  const config = useMemo(() => [{ name: "firstName", type: "text" }], []);
 
   return (
     <>
-      <button onClick={() => setCount((prev) => prev + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount((prev) => prev + 1)}>{count}</button>
 
       <DynamicForm config={config} />
     </>
@@ -981,20 +955,20 @@ const config = [
     type: "button",
     name: "createUser",
     label: "Create User",
-    permissions: ["ADMIN"]
+    permissions: ["ADMIN"],
   },
   {
     type: "button",
     name: "approveLoan",
     label: "Approve Loan",
-    permissions: ["ADMIN", "MANAGER"]
+    permissions: ["ADMIN", "MANAGER"],
   },
   {
     type: "button",
     name: "viewProfile",
     label: "View Profile",
-    permissions: ["ADMIN", "MANAGER", "EMPLOYEE"]
-  }
+    permissions: ["ADMIN", "MANAGER", "EMPLOYEE"],
+  },
 ];
 ```
 
@@ -1005,7 +979,7 @@ function hasPermission(field, userPermissions) {
   if (!field.permissions) return true;
 
   return field.permissions.some((permission) =>
-    userPermissions.includes(permission)
+    userPermissions.includes(permission),
   );
 }
 ```
@@ -1016,11 +990,7 @@ function hasPermission(field, userPermissions) {
 function ActionRenderer({ config, userPermissions }) {
   return config
     .filter((field) => hasPermission(field, userPermissions))
-    .map((field) => (
-      <button key={field.name}>
-        {field.label}
-      </button>
-    ));
+    .map((field) => <button key={field.name}>{field.label}</button>);
 }
 ```
 

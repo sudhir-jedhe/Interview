@@ -8,21 +8,31 @@
 
 ## Solution
 
-```jsx
-import { Outlet, NavLink } from 'react-router-dom';
+```js
+import { Outlet, NavLink } from "react-router-dom";
 
 function DashboardLayout() {
   return (
     <div className="dashboard">
       <aside className="sidebar">
         <nav>
-          <NavLink to="/dashboard" end className={({ isActive }) => isActive ? 'active' : ''}>
+          <NavLink
+            to="/dashboard"
+            end
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
             Overview
           </NavLink>
-          <NavLink to="/dashboard/settings" className={({ isActive }) => isActive ? 'active' : ''}>
+          <NavLink
+            to="/dashboard/settings"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
             Settings
           </NavLink>
-          <NavLink to="/dashboard/billing" className={({ isActive }) => isActive ? 'active' : ''}>
+          <NavLink
+            to="/dashboard/billing"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
             Billing
           </NavLink>
         </nav>
@@ -49,7 +59,7 @@ function Billing() {
 }
 ```
 
-```jsx
+```js
 // route setup
 <Routes>
   <Route path="/dashboard" element={<DashboardLayout />}>

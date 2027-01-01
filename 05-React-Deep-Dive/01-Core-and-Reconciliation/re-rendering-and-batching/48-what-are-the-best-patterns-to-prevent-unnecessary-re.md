@@ -8,7 +8,7 @@ When a React Context value updates, **every component that calls `useContext(MyC
 
 The most effective pattern is separating frequently changing values (data/state) from completely static values (updater functions or `dispatch`).
 
-```jsx
+```js
 const UserStateContext = createContext(null);
 const UserDispatchContext = createContext(null);
 
@@ -27,12 +27,11 @@ export function UserProvider({ children }) {
 // Components that only trigger actions never re-render when state changes
 export function ActionButton() {
   const dispatch = useContext(UserDispatchContext);
-  return <button onClick={() => dispatch({ type: 'LOGOUT' })}>Log Out</button>;
+  return <button onClick={() => dispatch({ type: "LOGOUT" })}>Log Out</button>;
 }
-
 ```
 
-* **Why it works:** `dispatch` from `useReducer` has a guaranteed stable identity across the lifetime of the application. Components consuming only `UserDispatchContext` will never re-render when `state` updates.
+- **Why it works:** `dispatch` from `useReducer` has a guaranteed stable identity across the lifetime of the application. Components consuming only `UserDispatchContext` will never re-render when `state` updates.
 
 ---
 
@@ -40,9 +39,9 @@ export function ActionButton() {
 
 If your context value is an object or array created inline inside the Provider component, it receives a brand-new reference on every Provider render, forcing all consumers to re-render even if the actual data hasn't changed.
 
-```jsx
+```js
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState("dark");
 
   // ❌ Anti-pattern: value={{ theme, setTheme }} creates a new object every render
 
@@ -55,7 +54,6 @@ export function ThemeProvider({ children }) {
     </ThemeContext.Provider>
   );
 }
-
 ```
 
 ---
@@ -64,8 +62,8 @@ export function ThemeProvider({ children }) {
 
 Avoid grouping multiple unrelated application concerns into a single "God Context" (e.g., combining `user`, `cart`, `theme`, and `notifications`).
 
-* **Anti-Pattern:** Updating `cart` forces components that only read `theme` to re-render.
-* **Pattern:** Create separate providers (`CartContext`, `ThemeContext`, `NotificationContext`). Compose them cleanly using a small wrapper component.
+- **Anti-Pattern:** Updating `cart` forces components that only read `theme` to re-render.
+- **Pattern:** Create separate providers (`CartContext`, `ThemeContext`, `NotificationContext`). Compose them cleanly using a small wrapper component.
 
 ---
 
@@ -73,7 +71,7 @@ Avoid grouping multiple unrelated application concerns into a single "God Contex
 
 If a component needs only a small primitive or derived value from a large context, isolate the `useContext` call in a child or wrapper component and pass the primitive down to a `React.memo`-wrapped presenter.
 
-```jsx
+```js
 const ExpensiveChild = React.memo(function ExpensiveChild({ name }) {
   // Only re-renders if `name` actually changes
   return <h1>{name}</h1>;
@@ -83,7 +81,6 @@ export function ChildContainer() {
   const user = useContext(UserContext); // Re-renders whenever any user field changes
   return <ExpensiveChild name={user.name} />;
 }
-
 ```
 
 ---
@@ -92,7 +89,7 @@ export function ChildContainer() {
 
 If the Provider itself manages state and re-renders frequently, ensure you pass nested UI via the `children` prop rather than rendering JSX directly inside the Provider body.
 
-```jsx
+```js
 // ✅ `children` is created in the parent scope and retains reference equality;
 // React skips re-rendering `children` when CounterProvider updates its own state.
 export function CounterProvider({ children }) {
@@ -100,12 +97,11 @@ export function CounterProvider({ children }) {
 
   return (
     <CounterContext.Provider value={count}>
-      <button onClick={() => setCount(c => c + 1)}>Increment</button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
       {children}
     </CounterContext.Provider>
   );
 }
-
 ```
 
 ---

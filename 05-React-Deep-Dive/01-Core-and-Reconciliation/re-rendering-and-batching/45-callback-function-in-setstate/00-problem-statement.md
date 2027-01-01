@@ -22,7 +22,7 @@ this.setState({ key: newValue }, () => {
 
 ### Example
 
-```jsx
+```js
 class Counter extends React.Component {
   constructor(props) {
     super(props);
@@ -63,12 +63,9 @@ Your explanation is correct for **React class components**, but there are a few 
 In class components, `this.setState()` accepts two arguments:
 
 ```javascript
-this.setState(
-  { count: 10 },
-  () => {
-    console.log("Updated count:", this.state.count);
-  }
-);
+this.setState({ count: 10 }, () => {
+  console.log("Updated count:", this.state.count);
+});
 ```
 
 - First argument: Object or updater function used to calculate the next state.
@@ -82,7 +79,7 @@ Your example uses:
 
 ```javascript
 this.setState({
-  count: this.state.count + 1
+  count: this.state.count + 1,
 });
 ```
 
@@ -93,11 +90,11 @@ For example:
 ```javascript
 increment = () => {
   this.setState({
-    count: this.state.count + 1
+    count: this.state.count + 1,
   });
 
   this.setState({
-    count: this.state.count + 1
+    count: this.state.count + 1,
   });
 };
 ```
@@ -110,11 +107,11 @@ Both updates may read the same previous value.
 increment = () => {
   this.setState(
     (prevState) => ({
-      count: prevState.count + 1
+      count: prevState.count + 1,
     }),
     () => {
       console.log("Updated count:", this.state.count);
-    }
+    },
   );
 };
 ```
@@ -123,22 +120,22 @@ The functional updater ensures that each update calculates its value from the la
 
 ## **3. Complete example**
 
-```jsx
+```js
 import React from "react";
 
 class Counter extends React.Component {
   state = {
-    count: 0
+    count: 0,
   };
 
   increment = () => {
     this.setState(
       (prevState) => ({
-        count: prevState.count + 1
+        count: prevState.count + 1,
       }),
       () => {
         console.log("Updated state:", this.state.count);
-      }
+      },
     );
   };
 
@@ -147,9 +144,7 @@ class Counter extends React.Component {
       <div>
         <h2>Count: {this.state.count}</h2>
 
-        <button onClick={this.increment}>
-          Increment
-        </button>
+        <button onClick={this.increment}>Increment</button>
       </div>
     );
   }
@@ -174,7 +169,7 @@ setCount(count + 1, () => {
 
 Instead, use `useEffect()` when you need to run an effect after a state change.
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 function Counter() {
@@ -185,9 +180,7 @@ function Counter() {
   }, [count]);
 
   return (
-    <button onClick={() => setCount(prev => prev + 1)}>
-      Count: {count}
-    </button>
+    <button onClick={() => setCount((prev) => prev + 1)}>Count: {count}</button>
   );
 }
 ```
@@ -232,7 +225,7 @@ Instead of rendering the component after every state update, React can group mul
 
 **Example:**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function Counter() {
@@ -240,7 +233,7 @@ function Counter() {
   const [name, setName] = useState("React");
 
   const handleClick = () => {
-    setCount(prev => prev + 1);
+    setCount((prev) => prev + 1);
     setName("JavaScript");
   };
 
@@ -285,11 +278,11 @@ The second approach uses the functional updater, which receives the latest pendi
 ```javascript
 increment = () => {
   this.setState({
-    count: this.state.count + 1
+    count: this.state.count + 1,
   });
 
   this.setState({
-    count: this.state.count + 1
+    count: this.state.count + 1,
   });
 };
 ```
@@ -308,12 +301,12 @@ The final count may be `1`, not `2`.
 
 ```javascript
 increment = () => {
-  this.setState(prevState => ({
-    count: prevState.count + 1
+  this.setState((prevState) => ({
+    count: prevState.count + 1,
   }));
 
-  this.setState(prevState => ({
-    count: prevState.count + 1
+  this.setState((prevState) => ({
+    count: prevState.count + 1,
   }));
 };
 ```
@@ -327,7 +320,7 @@ React processes the updater functions using the previous pending state:
 
 Recommended
 
- Use functional updates when the next state depends on the previous state.
+Use functional updates when the next state depends on the previous state.
 
 **Interview takeaway:** Functional updates protect against stale state calculations when updates are batched.
 
@@ -339,16 +332,16 @@ The class component `setState` callback executes after React commits the update 
 
 Example:
 
-```jsx
+```js
 class Counter extends React.Component {
   state = {
-    count: 0
+    count: 0,
   };
 
   increment = () => {
     this.setState(
-      prevState => ({
-        count: prevState.count + 1
+      (prevState) => ({
+        count: prevState.count + 1,
       }),
       () => {
         console.log("Updated state:", this.state.count);
@@ -356,7 +349,7 @@ class Counter extends React.Component {
         const element = document.getElementById("count");
 
         console.log("Updated DOM:", element.textContent);
-      }
+      },
     );
   };
 
@@ -365,9 +358,7 @@ class Counter extends React.Component {
       <div>
         <h2 id="count">{this.state.count}</h2>
 
-        <button onClick={this.increment}>
-          Increment
-        </button>
+        <button onClick={this.increment}>Increment</button>
       </div>
     );
   }
@@ -406,7 +397,7 @@ React uses effects to handle operations that need to run after a state update.
 
 **Correct approach:**
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 function Counter() {
@@ -417,9 +408,7 @@ function Counter() {
   }, [count]);
 
   return (
-    <button onClick={() => setCount(prev => prev + 1)}>
-      Count: {count}
-    </button>
+    <button onClick={() => setCount((prev) => prev + 1)}>Count: {count}</button>
   );
 }
 ```
@@ -445,10 +434,10 @@ React can batch multiple updates within an event handler.
 
 Consider this example:
 
-```jsx
+```js
 class Counter extends React.Component {
   state = {
-    count: 0
+    count: 0,
   };
 
   handleClick = () => {
@@ -460,11 +449,7 @@ class Counter extends React.Component {
   render() {
     console.log("Rendered");
 
-    return (
-      <button onClick={this.handleClick}>
-        {this.state.count}
-      </button>
-    );
+    return <button onClick={this.handleClick}>{this.state.count}</button>;
   }
 }
 ```
@@ -479,16 +464,16 @@ Now consider functional updates:
 
 ```javascript
 handleClick = () => {
-  this.setState(prev => ({
-    count: prev.count + 1
+  this.setState((prev) => ({
+    count: prev.count + 1,
   }));
 
-  this.setState(prev => ({
-    count: prev.count + 1
+  this.setState((prev) => ({
+    count: prev.count + 1,
   }));
 
-  this.setState(prev => ({
-    count: prev.count + 1
+  this.setState((prev) => ({
+    count: prev.count + 1,
   }));
 };
 ```
@@ -533,7 +518,7 @@ Useful for:
 
 Suppose a tooltip must be positioned based on its actual DOM dimensions.
 
-```jsx
+```js
 import { useLayoutEffect, useRef, useState } from "react";
 
 function Tooltip() {
@@ -548,11 +533,7 @@ function Tooltip() {
     }
   }, []);
 
-  return (
-    <div ref={tooltipRef}>
-      Tooltip height: {height}px
-    </div>
-  );
+  return <div ref={tooltipRef}>Tooltip height: {height}px</div>;
 }
 ```
 
@@ -570,31 +551,27 @@ No. The callback executes after the particular state update associated with that
 
 Example:
 
-```jsx
+```js
 class Counter extends React.Component {
   state = {
-    count: 0
+    count: 0,
   };
 
   increment = () => {
     this.setState(
-      prev => ({
-        count: prev.count + 1
+      (prev) => ({
+        count: prev.count + 1,
       }),
       () => {
         console.log("setState callback executed");
-      }
+      },
     );
   };
 
   render() {
     console.log("Component rendered");
 
-    return (
-      <button onClick={this.increment}>
-        {this.state.count}
-      </button>
-    );
+    return <button onClick={this.increment}>{this.state.count}</button>;
   }
 }
 ```
@@ -681,7 +658,7 @@ Assume React Router v6+.
 
 **BookingPage.jsx**
 
-```jsx
+```js
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -692,7 +669,7 @@ function BookingPage() {
 
   const [booking, setBooking] = useState({
     status: "pending",
-    confirmationId: null
+    confirmationId: null,
   });
 
   const [loading, setLoading] = useState(false);
@@ -708,11 +685,11 @@ function BookingPage() {
       const response = await fetch("/api/bookings/confirm", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          bookingId: "BOOKING_101"
-        })
+          bookingId: "BOOKING_101",
+        }),
       });
 
       if (!response.ok) {
@@ -724,9 +701,8 @@ function BookingPage() {
       // Update state only after successful API confirmation.
       setBooking({
         status: "confirmed",
-        confirmationId: data.confirmationId
+        confirmationId: data.confirmationId,
       });
-
     } catch (err) {
       setError(err.message);
     } finally {
@@ -743,14 +719,10 @@ function BookingPage() {
 
   // Navigate after successful booking state update.
   useEffect(() => {
-    if (
-      booking.status === "confirmed" &&
-      booking.confirmationId
-    ) {
-      navigate(
-        `/booking-confirmation/${booking.confirmationId}`,
-        { replace: true }
-      );
+    if (booking.status === "confirmed" && booking.confirmationId) {
+      navigate(`/booking-confirmation/${booking.confirmationId}`, {
+        replace: true,
+      });
     }
   }, [booking.status, booking.confirmationId, navigate]);
 
@@ -768,16 +740,9 @@ function BookingPage() {
       {error && <p role="alert">{error}</p>}
 
       {booking.status === "confirmed" && (
-        <div
-          ref={confirmationRef}
-          tabIndex={-1}
-          role="status"
-        >
+        <div ref={confirmationRef} tabIndex={-1} role="status">
           Booking Confirmed!
-
-          <p>
-            Confirmation ID: {booking.confirmationId}
-          </p>
+          <p>Confirmation ID: {booking.confirmationId}</p>
         </div>
       )}
     </div>
@@ -847,7 +812,7 @@ A better user experience is often to navigate first and focus the confirmation h
 
 For example:
 
-```jsx
+```js
 // ConfirmationPage.jsx
 
 function ConfirmationPage() {
@@ -880,12 +845,10 @@ const data = await response.json();
 
 setBooking({
   status: "confirmed",
-  confirmationId: data.confirmationId
+  confirmationId: data.confirmationId,
 });
 
-navigate(
-  `/booking-confirmation/${data.confirmationId}`
-);
+navigate(`/booking-confirmation/${data.confirmationId}`);
 ```
 
 Then focus the heading inside the confirmation page.
@@ -936,7 +899,7 @@ const handleConfirmBooking = async () => {
 
   try {
     const response = await fetch("/api/bookings/confirm", {
-      method: "POST"
+      method: "POST",
     });
 
     if (!response.ok) {
@@ -946,7 +909,6 @@ const handleConfirmBooking = async () => {
     const data = await response.json();
 
     navigate(`/booking-confirmation/${data.confirmationId}`);
-
   } catch (error) {
     console.error(error);
   } finally {
@@ -956,11 +918,8 @@ const handleConfirmBooking = async () => {
 };
 ```
 
-```jsx
-<button
-  disabled={loading}
-  onClick={handleConfirmBooking}
->
+```js
+<button disabled={loading} onClick={handleConfirmBooking}>
   {loading ? "Confirming..." : "Confirm Booking"}
 </button>
 ```
@@ -994,19 +953,17 @@ This is called an **ambiguous request outcome**.
 Generate an idempotency key for the booking operation:
 
 ```javascript
-const idempotencyKey = useRef(
-  crypto.randomUUID()
-);
+const idempotencyKey = useRef(crypto.randomUUID());
 
 const response = await fetch("/api/bookings/confirm", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
-    "Idempotency-Key": idempotencyKey.current
+    "Idempotency-Key": idempotencyKey.current,
   },
   body: JSON.stringify({
-    bookingId: "BOOKING_101"
-  })
+    bookingId: "BOOKING_101",
+  }),
 });
 ```
 
@@ -1050,13 +1007,10 @@ useEffect(() => {
 
   async function confirmBooking() {
     try {
-      const response = await fetch(
-        "/api/bookings/confirm",
-        {
-          method: "POST",
-          signal: controller.signal
-        }
-      );
+      const response = await fetch("/api/bookings/confirm", {
+        method: "POST",
+        signal: controller.signal,
+      });
 
       if (!response.ok) {
         throw new Error("Booking failed");
@@ -1064,10 +1018,7 @@ useEffect(() => {
 
       const data = await response.json();
 
-      navigate(
-        `/booking-confirmation/${data.confirmationId}`
-      );
-
+      navigate(`/booking-confirmation/${data.confirmationId}`);
     } catch (error) {
       if (error.name === "AbortError") {
         return;
@@ -1176,7 +1127,7 @@ Focus confirmation heading
 
 Example:
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function ConfirmationPage() {
@@ -1188,10 +1139,7 @@ function ConfirmationPage() {
 
   return (
     <main>
-      <h1
-        ref={headingRef}
-        tabIndex={-1}
-      >
+      <h1 ref={headingRef} tabIndex={-1}>
         Booking Confirmed!
       </h1>
 
@@ -1220,7 +1168,7 @@ In modern React, a state update after unmount is generally ignored; it does not 
 
 **Solution: Use AbortController and cleanup.**
 
-```jsx
+```js
 function BookingPage() {
   const [booking, setBooking] = useState(null);
   const navigate = useNavigate();
@@ -1239,13 +1187,10 @@ function BookingPage() {
     controllerRef.current = controller;
 
     try {
-      const response = await fetch(
-        "/api/bookings/confirm",
-        {
-          method: "POST",
-          signal: controller.signal
-        }
-      );
+      const response = await fetch("/api/bookings/confirm", {
+        method: "POST",
+        signal: controller.signal,
+      });
 
       if (!response.ok) {
         throw new Error("Booking failed");
@@ -1257,10 +1202,7 @@ function BookingPage() {
 
       setBooking(data);
 
-      navigate(
-        `/booking-confirmation/${data.confirmationId}`
-      );
-
+      navigate(`/booking-confirmation/${data.confirmationId}`);
     } catch (error) {
       if (error.name !== "AbortError") {
         console.error(error);
@@ -1268,11 +1210,7 @@ function BookingPage() {
     }
   };
 
-  return (
-    <button onClick={handleConfirm}>
-      Confirm Booking
-    </button>
-  );
+  return <button onClick={handleConfirm}>Confirm Booking</button>;
 }
 ```
 
@@ -1345,4 +1283,3 @@ It depends on how widely the booking information is shared and how complex its l
 | Local state (`useState`) | Booking data used only inside one page                                    |
 | React Context            | Booking data shared across a small group of related components            |
 | Redux Toolkit            | Complex shared state, multiple workflows, predictable centralized updates |
-

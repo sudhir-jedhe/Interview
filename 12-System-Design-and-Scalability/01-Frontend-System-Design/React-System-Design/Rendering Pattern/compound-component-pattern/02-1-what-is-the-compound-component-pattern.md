@@ -10,7 +10,7 @@ A Compound Component is a **parent-child pattern** where:
 
 The API feels declarative:
 
-```jsx
+```js
 <Tabs>
   <Tabs.List>
     <Tabs.Tab>Home</Tabs.Tab>
@@ -41,4 +41,3 @@ Children behave in a way controlled by the parent (`<select>`), but consumers ju
 React Compound Components mimic this.
 
 ---
-

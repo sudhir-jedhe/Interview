@@ -8,8 +8,8 @@ Here's how to implement this in a React component:
 
 ### Example with `Promise.all()`
 
-```jsx
-import React, { useEffect, useState } from 'react';
+```js
+import React, { useEffect, useState } from "react";
 
 const ConcurrentApiCalls = () => {
   const [data, setData] = useState(null);
@@ -20,15 +20,15 @@ const ConcurrentApiCalls = () => {
     const fetchData = async () => {
       try {
         // Start multiple API calls concurrently
-        const response1 = fetch('https://api.example.com/data1');
-        const response2 = fetch('https://api.example.com/data2');
-        const response3 = fetch('https://api.example.com/data3');
+        const response1 = fetch("https://api.example.com/data1");
+        const response2 = fetch("https://api.example.com/data2");
+        const response3 = fetch("https://api.example.com/data3");
 
         // Wait for all API calls to finish
         const [data1, data2, data3] = await Promise.all([
-          response1, 
-          response2, 
-          response3
+          response1,
+          response2,
+          response3,
         ]);
 
         // Parse the responses as JSON
@@ -39,7 +39,7 @@ const ConcurrentApiCalls = () => {
         // Combine the results into one object or array
         setData({ data1: data1Json, data2: data2Json, data3: data3Json });
       } catch (err) {
-        setError('Error fetching data');
+        setError("Error fetching data");
         console.error(err);
       } finally {
         setLoading(false);
@@ -76,8 +76,8 @@ export default ConcurrentApiCalls;
 
 ### Example with `Promise.allSettled()`
 
-```jsx
-import React, { useEffect, useState } from 'react';
+```js
+import React, { useEffect, useState } from "react";
 
 const ConcurrentApiCalls = () => {
   const [data, setData] = useState(null);
@@ -88,43 +88,42 @@ const ConcurrentApiCalls = () => {
     const fetchData = async () => {
       try {
         // Start multiple API calls concurrently
-        const response1 = fetch('https://api.example.com/data1');
-        const response2 = fetch('https://api.example.com/data2');
-        const response3 = fetch('https://api.example.com/data3');
+        const response1 = fetch("https://api.example.com/data1");
+        const response2 = fetch("https://api.example.com/data2");
+        const response3 = fetch("https://api.example.com/data3");
 
         // Wait for all promises to settle
         const results = await Promise.allSettled([
-          response1, 
-          response2, 
-          response3
+          response1,
+          response2,
+          response3,
         ]);
 
         // Handle the results
         const [data1, data2, data3] = results;
 
-        if (data1.status === 'fulfilled') {
+        if (data1.status === "fulfilled") {
           const data1Json = await data1.value.json();
-          setData(prevData => ({ ...prevData, data1: data1Json }));
+          setData((prevData) => ({ ...prevData, data1: data1Json }));
         } else {
-          setError('Error with data1');
+          setError("Error with data1");
         }
 
-        if (data2.status === 'fulfilled') {
+        if (data2.status === "fulfilled") {
           const data2Json = await data2.value.json();
-          setData(prevData => ({ ...prevData, data2: data2Json }));
+          setData((prevData) => ({ ...prevData, data2: data2Json }));
         } else {
-          setError('Error with data2');
+          setError("Error with data2");
         }
 
-        if (data3.status === 'fulfilled') {
+        if (data3.status === "fulfilled") {
           const data3Json = await data3.value.json();
-          setData(prevData => ({ ...prevData, data3: data3Json }));
+          setData((prevData) => ({ ...prevData, data3: data3Json }));
         } else {
-          setError('Error with data3');
+          setError("Error with data3");
         }
-
       } catch (err) {
-        setError('Error fetching data');
+        setError("Error fetching data");
         console.error(err);
       } finally {
         setLoading(false);

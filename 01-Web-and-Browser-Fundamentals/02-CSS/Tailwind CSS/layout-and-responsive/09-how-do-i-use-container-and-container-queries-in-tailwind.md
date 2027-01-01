@@ -27,7 +27,7 @@ Container queries allow components to adapt their internal layout based on the w
 
 Here is a self-contained product card that dynamically changes its layout, image aspect ratio, and typography solely based on its container size:
 
-```tsx
+```js
 // components/ModularUserCard.tsx
 export function ModularUserCard() {
   return (
@@ -39,7 +39,6 @@ export function ModularUserCard() {
         - @lg (>= 512px): Expands avatar size, reveals extended bio, and increases padding
       */}
       <article className="flex flex-col @sm:flex-row items-start @sm:items-center gap-4 p-4 @lg:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-        
         {/* Avatar / Thumbnail */}
         <div className="relative w-12 h-12 @lg:w-16 @lg:h-16 rounded-full overflow-hidden shrink-0 bg-slate-100">
           <img
@@ -66,7 +65,8 @@ export function ModularUserCard() {
 
           {/* Extended description: hidden in narrow containers, visible at @lg */}
           <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 hidden @lg:block pt-1">
-            Focusing on accessible design systems, fluid responsive typography, and cross-platform token architecture.
+            Focusing on accessible design systems, fluid responsive typography,
+            and cross-platform token architecture.
           </p>
         </div>
 
@@ -77,12 +77,10 @@ export function ModularUserCard() {
         >
           View Profile
         </button>
-
       </article>
     </div>
   );
 }
-
 ```
 
 ---
@@ -91,30 +89,31 @@ export function ModularUserCard() {
 
 Because the component relies on `@container`, you can drop the exact same component into a narrow sidebar and a wide dashboard without writing any viewport media queries:
 
-```tsx
+```js
 // app/dashboard/page.tsx
 import { ModularUserCard } from "@/components/ModularUserCard";
 
 export default function DashboardPage() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 p-6 max-w-7xl mx-auto">
-      
       {/* Narrow Sidebar: Renders as compact vertical stack */}
       <aside className="lg:col-span-1 space-y-4">
-        <h2 className="text-sm font-bold text-slate-500 uppercase">Team Sidebar</h2>
+        <h2 className="text-sm font-bold text-slate-500 uppercase">
+          Team Sidebar
+        </h2>
         <ModularUserCard />
       </aside>
 
       {/* Wide Main Content: Renders as spacious horizontal card */}
       <main className="lg:col-span-2 space-y-4">
-        <h2 className="text-sm font-bold text-slate-500 uppercase">Main Feed</h2>
+        <h2 className="text-sm font-bold text-slate-500 uppercase">
+          Main Feed
+        </h2>
         <ModularUserCard />
       </main>
-
     </div>
   );
 }
-
 ```
 
 ---
@@ -139,7 +138,6 @@ When you have nested containers and want a deeply nested element to query an out
     </div>
   </div>
 </div>
-
 ```
 
 ---
@@ -156,5 +154,4 @@ Override or extend container breakpoint tokens inside `@theme` in `globals.css`:
   --container-2xs: 16rem; /* 256px -> usable as @2xs: */
   --container-3xl: 64rem; /* 1024px -> usable as @3xl: */
 }
-
 ```

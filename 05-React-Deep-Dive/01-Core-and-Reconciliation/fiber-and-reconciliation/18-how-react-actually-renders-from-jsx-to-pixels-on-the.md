@@ -59,7 +59,7 @@ One correction: React does not necessarily perform a complete tree comparison on
 
 Consider:
 
-```jsx
+```js
 const element = <button className="btn">Click</button>;
 ```
 
@@ -209,7 +209,7 @@ React needs to decide which updates should receive priority.
 
 For example:
 
-```jsx
+```js
 function Search() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
@@ -265,7 +265,7 @@ React prioritizes React updates based on its scheduling rules. Network requests 
 
 Consider:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -325,13 +325,13 @@ React replaces the host element and its affected subtree. The previous `Counter`
 
 Old:
 
-```jsx
+```js
 <div className="old">Hello</div>
 ```
 
 New:
 
-```jsx
+```js
 <div className="new">Hello</div>
 ```
 
@@ -401,7 +401,7 @@ The commit phase itself is not interruptible in the same way as concurrent rende
 
 ### **Example**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -449,7 +449,7 @@ One important nuance: `useEffect` is not guaranteed to run strictly after a visi
 
 ### **Example: Measure an element before painting**
 
-```jsx
+```js
 function Tooltip() {
   const ref = useRef(null);
   const [height, setHeight] = useState(0);
@@ -517,7 +517,7 @@ This distinction is essential for frontend performance optimization.
 
 Consider:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -615,7 +615,7 @@ It preserves the function reference between renders while dependencies remain un
 
 Example:
 
-```jsx
+```js
 const AuthContext = createContext(null);
 
 function App() {
@@ -641,7 +641,7 @@ This creates a new object on every render.
 
 Possible improvement:
 
-```jsx
+```js
 const authValue = useMemo(() => ({ user, setUser }), [user]);
 
 return (
@@ -663,7 +663,7 @@ The JavaScript execution model is still fundamentally single-threaded for normal
 
 ### **startTransition**
 
-```jsx
+```js
 function Search({ users }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("");
@@ -725,7 +725,7 @@ These capabilities improve the experience of server-rendered applications, espec
 
 Consider a dashboard with a counter.
 
-```jsx
+```js
 function Dashboard() {
   const [count, setCount] = useState(0);
 

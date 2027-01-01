@@ -1,7 +1,7 @@
 # Ternary for Two-Branch Conditional Rendering
 
-```jsx
+```js
 function StatusBadge({ isOnline }) {
-  return <span>{isOnline ? '🟢 Online' : '⚪ Offline'}</span>;
+  return <span>{isOnline ? "🟢 Online" : "⚪ Offline"}</span>;
 }
 ```

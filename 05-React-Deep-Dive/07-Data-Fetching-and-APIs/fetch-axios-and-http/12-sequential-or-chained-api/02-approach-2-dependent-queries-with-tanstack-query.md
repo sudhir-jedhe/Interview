@@ -4,7 +4,7 @@ If you use a data-fetching library like **TanStack Query** (recommended for mode
 
 This approach automatically handles caching, retries, deduplication, and loading states without writing manual `useEffect` logic.
 
-```tsx
+```js
 import { useQuery } from "@tanstack/react-query";
 
 export function DependentQueryComponent({ userId }: { userId: string }) {
@@ -55,4 +55,3 @@ export function DependentQueryComponent({ userId }: { userId: string }) {
 ```
 
 ---
-

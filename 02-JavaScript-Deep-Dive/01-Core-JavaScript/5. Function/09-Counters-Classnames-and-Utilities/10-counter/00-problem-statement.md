@@ -79,7 +79,7 @@ function createCounter() {
   return {
     get count() {
       return count++;
-    }
+    },
   };
 }
 
@@ -97,13 +97,13 @@ console.log(counter.count); // 3
 This version allows incrementing, decrementing, and resetting the counter to its initial value.
 
 ```javascript
-var createCounter = function(init) {
+var createCounter = function (init) {
   let cnt = init;
   return {
-    increment: () => cnt += 1,
-    decrement: () => cnt -= 1,
-    reset: () => cnt = init,
-    get: () => cnt
+    increment: () => (cnt += 1),
+    decrement: () => (cnt -= 1),
+    reset: () => (cnt = init),
+    get: () => cnt,
   };
 };
 
@@ -124,7 +124,7 @@ console.log(counter.decrement()); // 4
 
 These are all valid approaches depending on how you want the counter to behave and whether you need to maintain encapsulation, control access, or expose the counter directly.
 
-/******************/
+/**\*\*\*\***\*\***\*\*\*\***/
 
 # Function Call Counter (JavaScript Interview)
 
@@ -138,7 +138,7 @@ A **Function Call Counter** is a common interview problem that tests:
 
 Common approaches include using a counter variable, wrapper functions, closures, or ES6 Proxy objects. [\[geeksforgeeks.org\]](https://www.geeksforgeeks.org/javascript/how-to-find-out-how-many-times-a-function-is-called-with-javascript/), [\[xjavascript.com\]](https://www.xjavascript.com/blog/how-do-i-find-out-how-many-times-a-function-is-called-with-javascript-jquery/)
 
-***
+---
 
 # Problem Statement
 
@@ -160,7 +160,7 @@ Output:
 3
 ```
 
-***
+---
 
 # Solution 1: Closure-Based Counter (Most Common)
 
@@ -184,21 +184,16 @@ function createCounter(fn) {
 
 ```js
 function greet(name) {
-  console.log(
-    `Hello ${name}`
-  );
+  console.log(`Hello ${name}`);
 }
 
-const countedGreet =
-  createCounter(greet);
+const countedGreet = createCounter(greet);
 
 countedGreet("Sudhir");
 countedGreet("John");
 countedGreet("Mike");
 
-console.log(
-  countedGreet.getCount()
-);
+console.log(countedGreet.getCount());
 ```
 
 Output:
@@ -213,7 +208,7 @@ Hello Mike
 
 This uses a closure to keep a private counter while forwarding calls to the original function. [\[stackoverflow.com\]](https://stackoverflow.com/questions/7243101/function-count-calls), [\[github.com\]](https://github.com/javascript-tutorial/en.javascript.info/blob/master/1-js/06-advanced-functions/09-call-apply-decorators/article.md)
 
-***
+---
 
 # Solution 2: Return Call Count Every Time
 
@@ -230,8 +225,7 @@ function createCounter() {
 Usage:
 
 ```js
-const counter =
-  createCounter();
+const counter = createCounter();
 
 console.log(counter());
 console.log(counter());
@@ -241,12 +235,12 @@ console.log(counter());
 Output:
 
 ```js
-1
-2
-3
+1;
+2;
+3;
 ```
 
-***
+---
 
 # Solution 3: Function Property
 
@@ -254,8 +248,7 @@ JavaScript functions are objects, so they can store state.
 
 ```js
 function greet() {
-  greet.count =
-    (greet.count || 0) + 1;
+  greet.count = (greet.count || 0) + 1;
 
   console.log("Hello");
 }
@@ -268,9 +261,7 @@ greet();
 greet();
 greet();
 
-console.log(
-  greet.count
-);
+console.log(greet.count);
 ```
 
 Output:
@@ -281,40 +272,26 @@ Output:
 
 Function-object counters are another frequently used technique. [\[stackoverflow.com\]](https://stackoverflow.com/questions/31740692/count-functions-calls-with-javascript), [\[stackoverflow.com\]](https://stackoverflow.com/questions/7243101/function-count-calls)
 
-***
+---
 
 # Solution 4: Proxy Based (Senior Level)
 
 ```js
 function greet(name) {
-  console.log(
-    `Hello ${name}`
-  );
+  console.log(`Hello ${name}`);
 }
 
 let count = 0;
 
-const trackedGreet =
-  new Proxy(greet, {
-    apply(
-      target,
-      thisArg,
-      args
-    ) {
-      count++;
+const trackedGreet = new Proxy(greet, {
+  apply(target, thisArg, args) {
+    count++;
 
-      console.log(
-        "Call:",
-        count
-      );
+    console.log("Call:", count);
 
-      return Reflect.apply(
-        target,
-        thisArg,
-        args
-      );
-    },
-  });
+    return Reflect.apply(target, thisArg, args);
+  },
+});
 ```
 
 Usage:
@@ -340,72 +317,59 @@ Hello Mike
 
 Using a Proxy allows interception of function calls without modifying the original function. [\[geeksforgeeks.org\]](https://www.geeksforgeeks.org/javascript/how-to-find-out-how-many-times-a-function-is-called-with-javascript/), [\[xjavascript.com\]](https://www.xjavascript.com/blog/how-do-i-find-out-how-many-times-a-function-is-called-with-javascript-jquery/)
 
-***
+---
 
 # React Hook Version
 
-```tsx
+```js
 import { useRef } from "react";
 
 function useCallCounter() {
-  const countRef =
-    useRef(0);
+  const countRef = useRef(0);
 
-  const increment =
-    () => {
-      countRef.current++;
-    };
+  const increment = () => {
+    countRef.current++;
+  };
 
   return {
     increment,
-    getCount: () =>
-      countRef.current,
+    getCount: () => countRef.current,
   };
 }
 ```
 
 Usage:
 
-```tsx
-const {
-  increment,
-  getCount,
-} = useCallCounter();
+```js
+const { increment, getCount } = useCallCounter();
 
 increment();
 increment();
 
-console.log(
-  getCount()
-);
+console.log(getCount());
 ```
 
-***
+---
 
 # TypeScript Version
 
 ```ts
-function createCounter<T>(
-  fn: (...args: any[]) => T
-) {
+function createCounter<T>(fn: (...args: any[]) => T) {
   let count = 0;
 
-  const wrapper = (
-    ...args: any[]
-  ): T => {
+  const wrapper = (...args: any[]): T => {
     count++;
 
     return fn(...args);
   };
 
-  wrapper.getCount =
-    (): number => count;
+  wrapper.getCount = (): number => count;
 
   return wrapper;
 }
 ```
 
-***
+---
 
 # Follow-Up Interview Question
 
@@ -428,28 +392,19 @@ Output:
 
 ```js
 function trackCalls(fn) {
-  const calls =
-    new Map();
+  const calls = new Map();
 
-  return function (
-    arg
-  ) {
-    calls.set(
-      arg,
-      (calls.get(arg) ||
-        0) + 1
-    );
+  return function (arg) {
+    calls.set(arg, (calls.get(arg) || 0) + 1);
 
-    console.log(
-      calls
-    );
+    console.log(calls);
 
     return fn(arg);
   };
 }
 ```
 
-***
+---
 
 # Complexity
 
@@ -461,13 +416,13 @@ Time:  O(1)
 Space: O(1)
 ```
 
-***
+---
 
 # Senior Interview Answer
 
 > The cleanest solution is to create a higher-order function that wraps the original function and stores a private counter inside a closure. Every invocation increments the counter before forwarding the call. This keeps counting logic separate from business logic and follows the decorator pattern. [\[github.com\]](https://github.com/javascript-tutorial/en.javascript.info/blob/master/1-js/06-advanced-functions/09-call-apply-decorators/article.md), [\[geeksforgeeks.org\]](https://www.geeksforgeeks.org/javascript/how-to-find-out-how-many-times-a-function-is-called-with-javascript/)
 
-**************************
+---
 
 # `counter.md`** – JavaScript Counter Patterns Explained**
 
@@ -500,7 +455,7 @@ function Counter() {
     },
     decrement() {
       count--;
-    }
+    },
   };
 }
 
@@ -625,7 +580,7 @@ function createCounter() {
   return {
     get count() {
       return count++;
-    }
+    },
   };
 }
 
@@ -685,7 +640,7 @@ function createCounter() {
 
     get count() {
       return count;
-    }
+    },
   };
 }
 ```
@@ -704,15 +659,15 @@ function createCounter(init) {
     increment: () => ++cnt,
     decrement: () => --cnt,
     reset: () => (cnt = init),
-    get: () => cnt
+    get: () => cnt,
   };
 }
 
 const counter = createCounter(5);
 
-console.log(counter.get());       // 5
+console.log(counter.get()); // 5
 console.log(counter.increment()); // 6
-console.log(counter.reset());     // 5
+console.log(counter.reset()); // 5
 console.log(counter.decrement()); // 4
 ```
 
@@ -759,7 +714,7 @@ function createCounter(init = 0) {
 
     get() {
       return count;
-    }
+    },
   };
 }
 ```
@@ -824,7 +779,7 @@ const user = {
 
   greet(message) {
     return `${message}, ${this.name}`;
-  }
+  },
 };
 
 const countedGreet = createCounter(user.greet);
@@ -963,7 +918,7 @@ const trackedGreet = new Proxy(greet, {
     console.log("Call:", count);
 
     return Reflect.apply(target, thisArg, args);
-  }
+  },
 });
 ```
 
@@ -1031,7 +986,7 @@ function useCallCounter() {
 
   return {
     increment,
-    getCount: () => countRef.current
+    getCount: () => countRef.current,
   };
 }
 ```
@@ -1108,7 +1063,7 @@ function createCounter<T extends (...args: any[]) => any>(fn: T) {
   }
 
   return Object.assign(wrapper, {
-    getCount: (): number => count
+    getCount: (): number => count,
   });
 }
 ```
@@ -1123,7 +1078,7 @@ function add(a: number, b: number): number {
 const countedAdd = createCounter(add);
 
 console.log(countedAdd(10, 20)); // 30
-console.log(countedAdd(5, 10));  // 15
+console.log(countedAdd(5, 10)); // 15
 
 console.log(countedAdd.getCount()); // 2
 ```
@@ -1171,10 +1126,7 @@ function trackCalls(fn) {
   const calls = new Map();
 
   function wrapper(arg) {
-    calls.set(
-      arg,
-      (calls.get(arg) || 0) + 1
-    );
+    calls.set(arg, (calls.get(arg) || 0) + 1);
 
     return Reflect.apply(fn, this, [arg]);
   }
@@ -1252,7 +1204,7 @@ function trackApiCalls(apiFunction) {
       return apiFunction(...args);
     },
 
-    getCount: () => count
+    getCount: () => count,
   };
 }
 ```
@@ -1421,7 +1373,7 @@ function greet(message) {
 }
 
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 console.log(Reflect.apply(greet, user, ["Hello"]));
@@ -1455,7 +1407,7 @@ All three control the `this` value of a function.
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 function greet(city, country) {
@@ -1468,9 +1420,7 @@ function greet(city, country) {
 Invokes the function immediately. Arguments are passed individually.
 
 ```javascript
-console.log(
-  greet.call(user, "Pune", "India")
-);
+console.log(greet.call(user, "Pune", "India"));
 
 // Sudhir from Pune, India
 ```
@@ -1480,9 +1430,7 @@ console.log(
 Invokes the function immediately. Arguments are passed as an array-like object.
 
 ```javascript
-console.log(
-  greet.apply(user, ["Pune", "India"])
-);
+console.log(greet.apply(user, ["Pune", "India"]));
 
 // Sudhir from Pune, India
 ```
@@ -1536,7 +1484,7 @@ const TrackedPerson = new Proxy(Person, {
     console.log("Constructor called");
 
     return Reflect.construct(target, args, newTarget);
-  }
+  },
 });
 ```
 
@@ -1723,10 +1671,7 @@ function createUserCallCounter() {
   const userCounts = new Map();
 
   function trackCall(userId) {
-    userCounts.set(
-      userId,
-      (userCounts.get(userId) ?? 0) + 1
-    );
+    userCounts.set(userId, (userCounts.get(userId) ?? 0) + 1);
 
     return userCounts.get(userId);
   }
@@ -1785,7 +1730,7 @@ React does not track changes to `.current` as state updates.
 
 Example:
 
-```jsx
+```js
 import { useRef } from "react";
 
 function Counter() {
@@ -1796,11 +1741,7 @@ function Counter() {
     console.log(countRef.current);
   }
 
-  return (
-    <button onClick={increment}>
-      Increment
-    </button>
-  );
+  return <button onClick={increment}>Increment</button>;
 }
 ```
 
@@ -1816,16 +1757,14 @@ Changing `countRef.current`:
 
 React state behaves differently:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
   const [count, setCount] = useState(0);
 
   return (
-    <button onClick={() => setCount(prev => prev + 1)}>
-      Count: {count}
-    </button>
+    <button onClick={() => setCount((prev) => prev + 1)}>Count: {count}</button>
   );
 }
 ```
@@ -1875,7 +1814,7 @@ function add(a, b) {
 const countedAdd = createCounter(add);
 
 console.log(countedAdd(10, 20)); // 30
-console.log(countedAdd(5, 10));  // 15
+console.log(countedAdd(5, 10)); // 15
 
 console.log(countedAdd.getCount()); // 2
 
@@ -1907,4 +1846,3 @@ Number.MAX_SAFE_INTEGER;
 ```
 
 Beyond this limit, integer values may no longer be represented precisely.
-

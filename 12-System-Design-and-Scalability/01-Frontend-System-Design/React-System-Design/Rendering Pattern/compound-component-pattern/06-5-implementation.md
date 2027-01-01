@@ -2,7 +2,7 @@
 
 ## Step 1 — Create Context
 
-```jsx
+```js
 import { createContext, useContext, useState } from "react";
 
 const TabsContext = createContext();
@@ -12,7 +12,7 @@ const TabsContext = createContext();
 
 ## Step 2 — Parent Tabs Component
 
-```jsx
+```js
 function Tabs({ children, defaultTab }) {
   const [activeTab, setActiveTab] = useState(defaultTab);
 
@@ -29,7 +29,7 @@ function Tabs({ children, defaultTab }) {
 
 ## Step 3 — Tabs.List
 
-```jsx
+```js
 function TabsList({ children }) {
   return <div className="tab-list">{children}</div>;
 }
@@ -39,7 +39,7 @@ function TabsList({ children }) {
 
 ## Step 4 — Tabs.Tab
 
-```jsx
+```js
 function TabsTab({ tabKey, children }) {
   const { activeTab, setActiveTab } = useContext(TabsContext);
 
@@ -60,7 +60,7 @@ function TabsTab({ tabKey, children }) {
 
 ## Step 5 — Tabs.Panels
 
-```jsx
+```js
 function TabsPanels({ children }) {
   return <div className="panels">{children}</div>;
 }
@@ -70,7 +70,7 @@ function TabsPanels({ children }) {
 
 ## Step 6 — Tabs.Panel
 
-```jsx
+```js
 function TabsPanel({ tabKey, children }) {
   const { activeTab } = useContext(TabsContext);
 
@@ -82,7 +82,7 @@ function TabsPanel({ tabKey, children }) {
 
 ## Step 7 — Attach as Namespaced Compound
 
-```jsx
+```js
 Tabs.List = TabsList;
 Tabs.Tab = TabsTab;
 Tabs.Panels = TabsPanels;
@@ -94,4 +94,3 @@ export default Tabs;
 Now consumers can use `<Tabs.List>`, `<Tabs.Tab>`, `<Tabs.Panels>`, `<Tabs.Panel>` cleanly.
 
 ---
-

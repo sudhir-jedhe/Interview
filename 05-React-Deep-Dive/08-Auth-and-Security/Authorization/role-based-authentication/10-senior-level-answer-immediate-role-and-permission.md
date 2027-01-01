@@ -41,10 +41,12 @@ const UserSchema = new mongoose.Schema({
   name: String,
   email: String,
 
-  roles: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Role",
-  }],
+  roles: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Role",
+    },
+  ],
 
   authorizationVersion: {
     type: Number,
@@ -68,7 +70,7 @@ const accessToken = jwt.sign(
     issuer: "auth-service",
     audience: "my-api",
     algorithm: "HS256",
-  }
+  },
 );
 ```
 
@@ -92,7 +94,7 @@ await User.updateOne(
     $inc: {
       authorizationVersion: 1,
     },
-  }
+  },
 );
 ```
 
@@ -132,8 +134,7 @@ const authorize = async (req, res, next) => {
       audience: "my-api",
     });
 
-    const user = await User.findById(decoded.sub)
-      .populate("roles");
+    const user = await User.findById(decoded.sub).populate("roles");
 
     if (!user || !user.isActive) {
       return res.status(401).json({
@@ -141,9 +142,7 @@ const authorize = async (req, res, next) => {
       });
     }
 
-    if (
-      decoded.authVersion !== user.authorizationVersion
-    ) {
+    if (decoded.authVersion !== user.authorizationVersion) {
       return res.status(401).json({
         code: "AUTHORIZATION_CHANGED",
         message: "Your permissions have changed",
@@ -172,9 +171,7 @@ After validating the authorization context, check the required permission.
 ```javascript
 const requirePermission = (permission) => {
   return async (req, res, next) => {
-    const permissions = await getCurrentPermissions(
-      req.user._id
-    );
+    const permissions = await getCurrentPermissions(req.user._id);
 
     if (!permissions.includes(permission)) {
       return res.status(403).json({
@@ -195,7 +192,7 @@ router.put(
   "/users/:id",
   authenticate,
   requirePermission("users:update"),
-  updateUser
+  updateUser,
 );
 ```
 
@@ -242,9 +239,7 @@ React listens:
 
 ```javascript
 useEffect(() => {
-  const socket = new WebSocket(
-    "wss://api.example.com/auth-events"
-  );
+  const socket = new WebSocket("wss://api.example.com/auth-events");
 
   socket.onmessage = async (event) => {
     const message = JSON.parse(event.data);
@@ -274,20 +269,19 @@ const refreshAuthorizationContext = async () => {
     ...previous,
     user: response.data.user,
     permissions: response.data.permissions,
-    authorizationVersion:
-      response.data.authorizationVersion,
+    authorizationVersion: response.data.authorizationVersion,
   }));
 };
 ```
 
 The UI automatically updates:
 
-```jsx
-{permissions.includes("users:update") && (
-  <button onClick={updateUser}>
-    Update User
-  </button>
-)}
+```js
+{
+  permissions.includes("users:update") && (
+    <button onClick={updateUser}>Update User</button>
+  );
+}
 ```
 
 The Manager-only button disappears after the updated permission state is received.
@@ -345,4 +339,3 @@ For example, a financial transfer should not commit using an authorization decis
 "I would use authorization versioning to detect stale JWT authorization context. Every role or permission change increments the user's authorization version. Backend middleware validates that version and retrieves current permissions rather than trusting old JWT claims.
 
 I would combine this with Redis cache invalidation and WebSocket notifications so React can refresh its permission state immediately. If a notification is missed, backend validation still protects the API. The user remains authenticated, but their newly restricted permissions take effect."
-

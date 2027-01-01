@@ -2,9 +2,13 @@
 
 A HOC that shows a spinner while a `loading` prop is `true`, and otherwise renders the wrapped component with the rest of its props passed through untouched.
 
-```jsx
+```js
 function Spinner() {
-  return <div className="spinner" role="status" aria-label="Loading">Loading…</div>;
+  return (
+    <div className="spinner" role="status" aria-label="Loading">
+      Loading…
+    </div>
+  );
 }
 
 function withLoading(WrappedComponent) {
@@ -17,7 +21,7 @@ function withLoading(WrappedComponent) {
 
   // Debuggable in React DevTools instead of showing up as an anonymous component.
   WithLoading.displayName = `withLoading(${
-    WrappedComponent.displayName || WrappedComponent.name || 'Component'
+    WrappedComponent.displayName || WrappedComponent.name || "Component"
   })`;
 
   return WithLoading;
@@ -26,7 +30,7 @@ function withLoading(WrappedComponent) {
 
 ## Usage
 
-```jsx
+```js
 function UserProfile({ user }) {
   return (
     <div>

@@ -33,16 +33,14 @@ export function add(a, b) {
 export function multiply(a, b) {
   return a * b;
 }
-
 ```
 
 ```javascript
 // app.js - Importing specific named utilities
-import { PI, add, multiply } from './mathUtils.js';
+import { PI, add, multiply } from "./mathUtils.js";
 
 console.log(add(5, 10)); // 15
 console.log(multiply(2, PI)); // 6.28318
-
 ```
 
 ---
@@ -56,16 +54,14 @@ export default class Logger {
     console.log(`[LOG]: ${message}`);
   }
 }
-
 ```
 
 ```javascript
 // app.js - Import default export (no curly braces, can rename freely)
-import CustomLogger from './Logger.js';
+import CustomLogger from "./Logger.js";
 
 const logger = new CustomLogger();
 logger.log("App initialized");
-
 ```
 
 ---
@@ -80,15 +76,13 @@ export default class User {
   }
 }
 
-export const USER_ROLE_ADMIN = 'ADMIN';
-export const USER_ROLE_GUEST = 'GUEST';
-
+export const USER_ROLE_ADMIN = "ADMIN";
+export const USER_ROLE_GUEST = "GUEST";
 ```
 
 ```javascript
 // app.js
-import User, { USER_ROLE_ADMIN, USER_ROLE_GUEST } from './User.js';
-
+import User, { USER_ROLE_ADMIN, USER_ROLE_GUEST } from "./User.js";
 ```
 
 ---
@@ -98,20 +92,18 @@ import User, { USER_ROLE_ADMIN, USER_ROLE_GUEST } from './User.js';
 ### Renaming Imports (`as`)
 
 ```javascript
-import { add as sum, multiply as product } from './mathUtils.js';
+import { add as sum, multiply as product } from "./mathUtils.js";
 
 console.log(sum(10, 20)); // 30
-
 ```
 
 ### Importing Everything as a Namespace Object
 
 ```javascript
-import * as MathUtils from './mathUtils.js';
+import * as MathUtils from "./mathUtils.js";
 
 console.log(MathUtils.PI);
 console.log(MathUtils.add(3, 4));
-
 ```
 
 ### Re-exporting (Barrel Pattern)
@@ -120,15 +112,13 @@ Consolidate exports from multiple sub-modules into a single entry point:
 
 ```javascript
 // utils/index.js
-export { add, multiply } from './mathUtils.js';
-export { default as Logger } from './Logger.js';
-
+export { add, multiply } from "./mathUtils.js";
+export { default as Logger } from "./Logger.js";
 ```
 
 ```javascript
 // app.js
-import { add, Logger } from './utils/index.js';
-
+import { add, Logger } from "./utils/index.js";
 ```
 
 ---
@@ -150,7 +140,6 @@ button.addEventListener("click", async () => {
     console.error("Failed to load analytics module:", error);
   }
 });
-
 ```
 
 ---
@@ -163,7 +152,6 @@ Include `type="module"` in your `<script>` tag. Browser modules are automaticall
 
 ```html
 <script type="module" src="app.js"></script>
-
 ```
 
 ### B. In Node.js
@@ -182,12 +170,12 @@ To use ES Modules in Node.js (v12+):
 | **Syntax**               | `import` / `export`              | `require()` / `module.exports` |
 | **Environment**          | Native Browsers & Modern Node.js | Legacy Node.js                 |
 | **Module Resolution**    | Asynchronous / Static analysis   | Synchronous / Dynamic runtime  |
-| **Tree Shaking Support** | ✅ Excellent (Dead code removal)  | ❌ Poor                         |
-| **Top-Level `await**`    | ✅ Supported                      | ❌ Not Supported                |
+| **Tree Shaking Support** | ✅ Excellent (Dead code removal) | ❌ Poor                        |
+| **Top-Level `await**`    | ✅ Supported                     | ❌ Not Supported               |
 
 Explain Top-Level await in ES Modules with code examples
 
-**Top-Level `await**` allows developers to use the `await` keyword directly at the top level of an **ES Module** without wrapping it inside an `async` function or an Immediately Invoked Function Expression (IIFE).
+**Top-Level `await**`allows developers to use the`await`keyword directly at the top level of an **ES Module** without wrapping it inside an`async` function or an Immediately Invoked Function Expression (IIFE).
 
 It enables modules to act like big async functions: an ES Module that uses top-level `await` will pause its execution—and delay the execution of any parent modules importing it—until the awaited Promise resolves.
 
@@ -199,13 +187,12 @@ Prior to Top-Level `await`, JavaScript required all asynchronous operations to b
 
 ```javascript
 // ❌ Old Way (Required IIFE wrapper to use await)
-import { connectDB } from './db.js';
+import { connectDB } from "./db.js";
 
 (async () => {
   const db = await connectDB();
-  db.query('SELECT * FROM users');
+  db.query("SELECT * FROM users");
 })();
-
 ```
 
 If another module imported this file, it had no native way of knowing when the database connection finished initializing, leading to race conditions. Top-Level `await` solves this by orchestrating module loading dependency trees asynchronously.
@@ -220,28 +207,26 @@ A module can pause its export execution until a remote resource or connection is
 
 ```javascript
 // dbConnection.js
-import { createConnection } from 'database-driver';
+import { createConnection } from "database-driver";
 
-console.log('1. Initiating DB connection...');
+console.log("1. Initiating DB connection...");
 
 // Pauses execution of dbConnection.js until connected
 export const db = await createConnection({
-  host: 'localhost',
+  host: "localhost",
   port: 5432,
 });
 
-console.log('2. DB connection established successfully!');
-
+console.log("2. DB connection established successfully!");
 ```
 
 ```javascript
 // app.js
-import { db } from './dbConnection.js';
+import { db } from "./dbConnection.js";
 
 // Guaranteed to run ONLY AFTER db connection is ready
-const users = await db.query('SELECT * FROM users');
-console.log('3. Fetched users:', users);
-
+const users = await db.query("SELECT * FROM users");
+console.log("3. Fetched users:", users);
 ```
 
 ---
@@ -256,17 +241,16 @@ let messages;
 
 try {
   // Attempt to fetch dynamic translation file over network
-  const response = await fetch('/api/translations/es');
+  const response = await fetch("/api/translations/es");
   messages = await response.json();
 } catch (error) {
-  console.warn('Network failed. Falling back to local default translations.');
+  console.warn("Network failed. Falling back to local default translations.");
   // Dynamic import fallback
-  const fallback = await import('./locales/en.js');
+  const fallback = await import("./locales/en.js");
   messages = fallback.default;
 }
 
 export { messages };
-
 ```
 
 ---
@@ -277,17 +261,19 @@ Prepare configuration objects asynchronously before export:
 
 ```javascript
 // config.js
-const processEnv = typeof process !== 'undefined' ? process.env : {};
+const processEnv = typeof process !== "undefined" ? process.env : {};
 
 // Fetch remote configuration flags before exporting
-const configResponse = await fetch('/api/config');
+const configResponse = await fetch("/api/config");
 const remoteConfig = await configResponse.json();
 
 export const CONFIG = {
-  apiUrl: remoteConfig.API_URL || processEnv.API_URL || 'https://fallback.example.com',
+  apiUrl:
+    remoteConfig.API_URL ||
+    processEnv.API_URL ||
+    "https://fallback.example.com",
   enableFeatureX: remoteConfig.FLAGS?.FEATURE_X ?? false,
 };
-
 ```
 
 ---
@@ -328,14 +314,13 @@ If a top-level `await` promise rejects, the entire module fails to evaluate, thr
 export let data;
 
 try {
-  const response = await fetch('https://api.example.com/data');
+  const response = await fetch("https://api.example.com/data");
   if (!response.ok) throw new Error(`HTTP Error ${response.status}`);
   data = await response.json();
 } catch (error) {
-  console.error('Failed to load initial data:', error.message);
+  console.error("Failed to load initial data:", error.message);
   data = []; // Fallback value
 }
-
 ```
 
 ---
@@ -344,9 +329,9 @@ try {
 
 Top-Level `await` is supported out of the box in:
 
-* **Browsers:** All modern evergreen browsers (Chrome 89+, Safari 15+, Firefox 89+, Edge 89+).
-* **Node.js:** Node.js v14.8+ (when using ES Modules via `"type": "module"` in `package.json` or `.mjs` files).
-* **Bundlers:** Vite, Webpack 5+, Rollup, and Esbuild natively support top-level `await`.
+- **Browsers:** All modern evergreen browsers (Chrome 89+, Safari 15+, Firefox 89+, Edge 89+).
+- **Node.js:** Node.js v14.8+ (when using ES Modules via `"type": "module"` in `package.json` or `.mjs` files).
+- **Bundlers:** Vite, Webpack 5+, Rollup, and Esbuild natively support top-level `await`.
 
 Explain Dynamic Imports and Code Splitting in JavaScript with code examples
 
@@ -358,8 +343,8 @@ This reduces the initial page bundle size, speeds up **Initial Page Load** and *
 
 ## 1. Static vs. Dynamic Imports
 
-* **Static Import (`import x from 'y'`):** Loaded synchronously at the top of a file during initial module evaluation. All code imported statically is bundled together into the main JavaScript entry file.
-* **Dynamic Import (`import('y')`):** A function-like expression that loads an ES Module asynchronously. It returns a **Promise** that resolves to the module object, triggering code bundlers (like Vite, Webpack, or Rollup) to split that file into a separate "chunk".
+- **Static Import (`import x from 'y'`):** Loaded synchronously at the top of a file during initial module evaluation. All code imported statically is bundled together into the main JavaScript entry file.
+- **Dynamic Import (`import('y')`):** A function-like expression that loads an ES Module asynchronously. It returns a **Promise** that resolves to the module object, triggering code bundlers (like Vite, Webpack, or Rollup) to split that file into a separate "chunk".
 
 ---
 
@@ -368,13 +353,12 @@ This reduces the initial page bundle size, speeds up **Initial Page Load** and *
 ```javascript
 // math.js - A separate utility module
 export function calculateHeavyData(data) {
-  return data.map(x => x * 42);
+  return data.map((x) => x * 42);
 }
 
 export function unusedHelper() {
   console.log("This won't be loaded until requested!");
 }
-
 ```
 
 ```javascript
@@ -389,12 +373,10 @@ button.addEventListener("click", async () => {
     // 2. Call the exported functions on the returned module object
     const result = mathModule.calculateHeavyData([1, 2, 3]);
     console.log("Calculation Result:", result);
-
   } catch (error) {
     console.error("Failed to dynamically load module:", error);
   }
 });
-
 ```
 
 ---
@@ -430,7 +412,6 @@ async function navigate(path) {
 
 // User navigates to dashboard
 navigate("/dashboard");
-
 ```
 
 ---
@@ -441,17 +422,18 @@ If your application uses heavy libraries (like Chart.js, PDF generators, or rich
 
 ```javascript
 // pdfExporter.js
-document.getElementById("export-pdf-btn").addEventListener("click", async () => {
-  // Download pdfmake library (~500KB) only when user clicks "Export PDF"
-  const { default: pdfMake } = await import("pdfmake/build/pdfmake");
-  const { default: pdfFonts } = await import("pdfmake/build/vfs_fonts");
+document
+  .getElementById("export-pdf-btn")
+  .addEventListener("click", async () => {
+    // Download pdfmake library (~500KB) only when user clicks "Export PDF"
+    const { default: pdfMake } = await import("pdfmake/build/pdfmake");
+    const { default: pdfFonts } = await import("pdfmake/build/vfs_fonts");
 
-  pdfMake.vfs = pdfFonts.pdfMake.vfs;
+    pdfMake.vfs = pdfFonts.pdfMake.vfs;
 
-  const docDefinition = { content: 'Dynamic PDF Document Generation' };
-  pdfMake.createPdf(docDefinition).download("export.pdf");
-});
-
+    const docDefinition = { content: "Dynamic PDF Document Generation" };
+    pdfMake.createPdf(docDefinition).download("export.pdf");
+  });
 ```
 
 ---
@@ -472,7 +454,6 @@ async function loadDeviceSpecificUI() {
 }
 
 loadDeviceSpecificUI();
-
 ```
 
 ---
@@ -481,11 +462,11 @@ loadDeviceSpecificUI();
 
 ### React (`React.lazy` & `Suspense`)
 
-```jsx
-import React, { Suspense, lazy } from 'react';
+```js
+import React, { Suspense, lazy } from "react";
 
 // Lazy load the heavy chart component
-const HeavyAnalyticsChart = lazy(() => import('./HeavyAnalyticsChart'));
+const HeavyAnalyticsChart = lazy(() => import("./HeavyAnalyticsChart"));
 
 function Dashboard() {
   return (
@@ -499,7 +480,6 @@ function Dashboard() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -513,16 +493,15 @@ You can give hints to the browser to download dynamic chunks during idle time be
 ```javascript
 // Prefetch: Downloads in the background during browser idle time
 const ChartModule = await import(
-  /* webpackPrefetch: true */ 
-  './HeavyChart.js'
+  /* webpackPrefetch: true */
+  "./HeavyChart.js"
 );
 
 // Preload: Downloads in parallel with the parent chunk
 const CriticalModule = await import(
-  /* webpackPreload: true */ 
-  './CriticalModal.js'
+  /* webpackPreload: true */
+  "./CriticalModal.js"
 );
-
 ```
 
 ---

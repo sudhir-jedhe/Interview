@@ -1,4 +1,4 @@
-````jsx
+````js
 import React, { Component } from "react";
 import PropTypes from "prop-types";
 import cx from "classnames";
@@ -202,7 +202,7 @@ Perfect — let’s finish this off by making the **progress bar color match the
 
 ## 📄 Full Merged Code (with Variant-Colored Progress Bar)
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import cx from "classnames";
@@ -497,7 +497,7 @@ export default AlertStack;
 
 Would you like me to also show how to make the alerts **slide horizontally** (like toast notifications from the side) instead of vertical fade, for a more modern AlertBox style?
 
-************************
+---
 
 This is a good senior React interview exercise because it covers **class components, lifecycle methods, timers,&#x20;**`useEffect`**, controlled state, cleanup, reusable components, and toast notifications**.
 
@@ -520,7 +520,7 @@ You have:
 
 ```typescript
 state = {
-  show: this.props.show
+  show: this.props.show,
 };
 ```
 
@@ -840,7 +840,7 @@ setAlerts([...alerts, newAlert]);
 Use:
 
 ```typescript
-setAlerts(previous => [...previous, newAlert]);
+setAlerts((previous) => [...previous, newAlert]);
 ```
 
 This ensures the update uses the latest state, which is particularly important when multiple notifications are triggered close together.

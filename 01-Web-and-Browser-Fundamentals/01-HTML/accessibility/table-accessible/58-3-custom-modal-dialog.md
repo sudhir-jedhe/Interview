@@ -7,11 +7,8 @@ role="dialog"
 aria-modal="true"
 ```
 
-```jsx
-function Modal({
-  isOpen,
-  onClose
-}) {
+```js
+function Modal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
@@ -21,27 +18,16 @@ function Modal({
       aria-labelledby="dialog-title"
       className="modal"
     >
-      <h2 id="dialog-title">
-        Delete User
-      </h2>
+      <h2 id="dialog-title">Delete User</h2>
 
-      <p>
-        Are you sure?
-      </p>
+      <p>Are you sure?</p>
 
-      <button>
-        Confirm
-      </button>
+      <button>Confirm</button>
 
-      <button
-        onClick={onClose}
-      >
-        Cancel
-      </button>
+      <button onClick={onClose}>Cancel</button>
     </div>
   );
 }
 ```
 
-***
-
+---

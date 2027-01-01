@@ -265,7 +265,7 @@ Hello, World!
 console.log(greet); // Output?
 console.log(greet()); // Output?
 
-var greet = function() {
+var greet = function () {
   return "Hello, World!";
 };
 ```
@@ -322,7 +322,7 @@ ReferenceError: Cannot access 'x' before initialization
 
 ```javascript
 console.log(foo()); // Output?
-console.log(bar);   // Output?
+console.log(bar); // Output?
 
 function foo() {
   return "I'm a function!";
@@ -395,7 +395,7 @@ function foo() {
   console.log("I'm foo!");
 }
 
-var bar = function() {
+var bar = function () {
   console.log("I'm bar!");
 };
 ```
@@ -508,7 +508,7 @@ ReferenceError: Cannot access 'b' before initialization
 - Variables declared with `let` and `const` are hoisted but uninitialized, causing a **ReferenceError** when accessed before their declaration.
 - Function expressions and arrow functions are not hoisted.
 
-*****************************
+---
 
 # **2.6. What Is Hoisting? – Senior JavaScript / React Interview Preparation**
 
@@ -1210,7 +1210,7 @@ The `const getUser` binding is in the TDZ when it is accessed.
 
 ### **Scenario 3: Component declaration**
 
-```jsx
+```js
 function App() {
   return <UserProfile />;
 }
@@ -1224,7 +1224,7 @@ This works because `UserProfile` is a function declaration.
 
 But this does not work:
 
-```jsx
+```js
 function App() {
   return <UserProfile />;
 }
@@ -1448,8 +1448,8 @@ foo is undefined when called, so JavaScript throws TypeError.
 **3. What is the output?**
 
 function test() {\
-  console.log(a);\
-  var a = 20;\
+ console.log(a);\
+ var a = 20;\
 }\
 var a = 10;\
 test();

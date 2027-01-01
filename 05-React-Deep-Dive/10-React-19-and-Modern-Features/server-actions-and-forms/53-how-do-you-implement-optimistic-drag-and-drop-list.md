@@ -10,9 +10,9 @@ The Server Action receives the reordered array with new index rankings, updates 
 
 ```typescript
 // app/actions/reorder.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
+import { z } from "zod";
 
 export const TaskItemSchema = z.object({
   id: z.string(),
@@ -23,7 +23,7 @@ export const TaskItemSchema = z.object({
 export type TaskItem = z.infer<typeof TaskItemSchema>;
 
 export async function reorderTasksAction(
-  reorderedTasks: TaskItem[]
+  reorderedTasks: TaskItem[],
 ): Promise<{ success: boolean; data: TaskItem[]; error?: string }> {
   try {
     // 1. Assign sequential order indexes (0, 1, 2, ...)
@@ -48,11 +48,10 @@ export async function reorderTasksAction(
     return {
       success: false,
       data: reorderedTasks,
-      error: err.message || 'Failed to persist task order',
+      error: err.message || "Failed to persist task order",
     };
   }
 }
-
 ```
 
 ---
@@ -61,13 +60,16 @@ export async function reorderTasksAction(
 
 ```typescript
 // lib/array-utils.ts
-export function reorderArray<T>(list: T[], startIndex: number, endIndex: number): T[] {
+export function reorderArray<T>(
+  list: T[],
+  startIndex: number,
+  endIndex: number,
+): T[] {
   const result = Array.from(list);
   const [removed] = result.splice(startIndex, 1);
   result.splice(endIndex, 0, removed);
   return result;
 }
-
 ```
 
 ---
@@ -76,7 +78,7 @@ export function reorderArray<T>(list: T[], startIndex: number, endIndex: number)
 
 Using `@hello-pangea/dnd` (the actively maintained fork of `react-beautiful-dnd` with full React 18/19 support):
 
-```tsx
+```js
 // app/components/OptimisticKanbanList.tsx
 'use client';
 
@@ -197,7 +199,7 @@ export function OptimisticKanbanList({ initialTasks }: Props) {
 
 Render the client component on the server, passing initial ordered rows from your database:
 
-```tsx
+```js
 // app/tasks/page.tsx (Server Component)
 import { OptimisticKanbanList } from '@/app/components/OptimisticKanbanList';
 import type { TaskItem } from '@/app/actions/reorder';
@@ -224,6 +226,6 @@ export default async function TasksPage() {
 
 ### Core Resilience Checklist
 
-* **Zero Drag-Flicker:** Passing `optimisticTasks` to the list rendering loop guarantees that once the drop event fires, items don't snap back to their old index while awaiting the HTTP response.
-* **Automatic Error Rollback:** If the Server Action returns `{ success: false }` or throws an unhandled rejection, `serverTasks` remains unchanged. Once `startTransition` completes, `useOptimistic` discards the temporary state and snaps the list back to its original database order.
-* **Fractional Indexing Optimization (Alternative for High-Frequency Reordering):** For large lists ($>1{,}000$ items), instead of updating every item's integer order ($0, 1, 2, 3\dots$), assign fractional LexoRank / floating-point ranks (e.g., placing an item between rank $1.0$ and $2.0$ assigns $1.5$) so only a single database row is mutated per drop.
+- **Zero Drag-Flicker:** Passing `optimisticTasks` to the list rendering loop guarantees that once the drop event fires, items don't snap back to their old index while awaiting the HTTP response.
+- **Automatic Error Rollback:** If the Server Action returns `{ success: false }` or throws an unhandled rejection, `serverTasks` remains unchanged. Once `startTransition` completes, `useOptimistic` discards the temporary state and snaps the list back to its original database order.
+- **Fractional Indexing Optimization (Alternative for High-Frequency Reordering):** For large lists ($>1{,}000$ items), instead of updating every item's integer order ($0, 1, 2, 3\dots$), assign fractional LexoRank / floating-point ranks (e.g., placing an item between rank $1.0$ and $2.0$ assigns $1.5$) so only a single database row is mutated per drop.

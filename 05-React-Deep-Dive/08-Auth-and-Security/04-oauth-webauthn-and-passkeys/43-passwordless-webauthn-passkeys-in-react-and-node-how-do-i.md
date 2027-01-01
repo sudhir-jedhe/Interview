@@ -6,9 +6,9 @@ The industry standard library for Node.js and React is **`@simplewebauthn`**, wh
 
 ### Prerequisites & Architecture
 
-* **RP ID (Relying Party ID):** The domain of your application without scheme or port (e.g. `example.com` or `localhost`).
-* **Origin:** The exact protocol, host, and port (e.g. `[https://example.com](https://example.com)` or `http://localhost:5173`).
-* **HTTPS Requirement:** WebAuthn strictly requires HTTPS (except on `localhost`).
+- **RP ID (Relying Party ID):** The domain of your application without scheme or port (e.g. `example.com` or `localhost`).
+- **Origin:** The exact protocol, host, and port (e.g. `[https://example.com](https://example.com)` or `http://localhost:5173`).
+- **HTTPS Requirement:** WebAuthn strictly requires HTTPS (except on `localhost`).
 
 ```text
 ┌─────────────────┐                                  ┌────────────────────┐
@@ -44,8 +44,8 @@ npm install @simplewebauthn/browser
 ### 2. Node.js Backend Implementation (`server.ts`)
 
 ```typescript
-import express, { Request, Response } from 'express';
-import session from 'express-session';
+import express, { Request, Response } from "express";
+import session from "express-session";
 import {
   generateRegistrationOptions,
   verifyRegistrationResponse,
@@ -53,28 +53,28 @@ import {
   verifyAuthenticationResponse,
   VerifiedRegistrationResponse,
   VerifiedAuthenticationResponse,
-} from '@simplewebauthn/server';
+} from "@simplewebauthn/server";
 import type {
   RegistrationResponseJSON,
   AuthenticationResponseJSON,
   AuthenticatorTransportFuture,
-} from '@simplewebauthn/types';
+} from "@simplewebauthn/types";
 
 const app = express();
 app.use(express.json());
 app.use(
   session({
-    secret: 'webauthn-session-secret',
+    secret: "webauthn-session-secret",
     resave: false,
     saveUninitialized: false,
-    cookie: { secure: process.env.NODE_ENV === 'production', httpOnly: true },
-  })
+    cookie: { secure: process.env.NODE_ENV === "production", httpOnly: true },
+  }),
 );
 
 // --- Configuration ---
-const RP_NAME = 'My Modern App';
-const RP_ID = process.env.RP_ID || 'localhost';
-const EXPECTED_ORIGIN = process.env.ORIGIN || 'http://localhost:5173';
+const RP_NAME = "My Modern App";
+const RP_ID = process.env.RP_ID || "localhost";
+const EXPECTED_ORIGIN = process.env.ORIGIN || "http://localhost:5173";
 
 // In-Memory Database (Replace with PostgreSQL / MongoDB in production)
 interface StoredPasskey {
@@ -97,95 +97,106 @@ const usersDb = new Map<string, UserRecord>();
 // ─────────────────────────────────────────────────────────────
 
 // Step 1: Generate Registration Options
-app.post('/api/passkey/register-options', async (req: Request, res: Response) => {
-  const { email } = req.body;
+app.post(
+  "/api/passkey/register-options",
+  async (req: Request, res: Response) => {
+    const { email } = req.body;
 
-  let user = usersDb.get(email);
-  if (!user) {
-    user = { id: Buffer.from(email).toString('base64url'), email, passkeys: [] };
-    usersDb.set(email, user);
-  }
+    let user = usersDb.get(email);
+    if (!user) {
+      user = {
+        id: Buffer.from(email).toString("base64url"),
+        email,
+        passkeys: [],
+      };
+      usersDb.set(email, user);
+    }
 
-  const options = await generateRegistrationOptions({
-    rpName: RP_NAME,
-    rpID: RP_ID,
-    userID: Buffer.from(user.id),
-    userName: user.email,
-    userDisplayName: user.email.split('@')[0],
-    attestationType: 'none',
-    // Require discoverable credentials for Passwordless / Passkeys
-    authenticatorSelection: {
-      residentKey: 'required',
-      userVerification: 'preferred',
-      authenticatorAttachment: 'platform', // Uses Touch ID / Face ID / Windows Hello
-    },
-    // Exclude credentials the user already registered to avoid duplicates
-    excludeCredentials: user.passkeys.map((pk) => ({
-      id: pk.id,
-      transports: pk.transports,
-    })),
-  });
+    const options = await generateRegistrationOptions({
+      rpName: RP_NAME,
+      rpID: RP_ID,
+      userID: Buffer.from(user.id),
+      userName: user.email,
+      userDisplayName: user.email.split("@")[0],
+      attestationType: "none",
+      // Require discoverable credentials for Passwordless / Passkeys
+      authenticatorSelection: {
+        residentKey: "required",
+        userVerification: "preferred",
+        authenticatorAttachment: "platform", // Uses Touch ID / Face ID / Windows Hello
+      },
+      // Exclude credentials the user already registered to avoid duplicates
+      excludeCredentials: user.passkeys.map((pk) => ({
+        id: pk.id,
+        transports: pk.transports,
+      })),
+    });
 
-  // Temporarily store the challenge in the session for verification
-  (req.session as any).currentChallenge = options.challenge;
-  (req.session as any).registeringUserEmail = email;
+    // Temporarily store the challenge in the session for verification
+    (req.session as any).currentChallenge = options.challenge;
+    (req.session as any).registeringUserEmail = email;
 
-  res.json(options);
-});
+    res.json(options);
+  },
+);
 
 // Step 2: Verify Registration Response
-app.post('/api/passkey/register-verify', async (req: Request, res: Response) => {
-  const body: RegistrationResponseJSON = req.body;
-  const expectedChallenge = (req.session as any).currentChallenge;
-  const email = (req.session as any).registeringUserEmail;
+app.post(
+  "/api/passkey/register-verify",
+  async (req: Request, res: Response) => {
+    const body: RegistrationResponseJSON = req.body;
+    const expectedChallenge = (req.session as any).currentChallenge;
+    const email = (req.session as any).registeringUserEmail;
 
-  const user = usersDb.get(email);
-  if (!user || !expectedChallenge) {
-    return res.status(400).json({ error: 'Session expired or invalid user' });
-  }
+    const user = usersDb.get(email);
+    if (!user || !expectedChallenge) {
+      return res.status(400).json({ error: "Session expired or invalid user" });
+    }
 
-  let verification: VerifiedRegistrationResponse;
-  try {
-    verification = await verifyRegistrationResponse({
-      response: body,
-      expectedChallenge,
-      expectedOrigin: EXPECTED_ORIGIN,
-      expectedRPID: RP_ID,
-      requireUserVerification: false,
-    });
-  } catch (error: any) {
-    return res.status(400).json({ error: error.message });
-  }
+    let verification: VerifiedRegistrationResponse;
+    try {
+      verification = await verifyRegistrationResponse({
+        response: body,
+        expectedChallenge,
+        expectedOrigin: EXPECTED_ORIGIN,
+        expectedRPID: RP_ID,
+        requireUserVerification: false,
+      });
+    } catch (error: any) {
+      return res.status(400).json({ error: error.message });
+    }
 
-  if (verification.verified && verification.registrationInfo) {
-    const { credential, credentialDeviceType, credentialBackedUp } = verification.registrationInfo;
+    if (verification.verified && verification.registrationInfo) {
+      const { credential, credentialDeviceType, credentialBackedUp } =
+        verification.registrationInfo;
 
-    // Save the new Passkey public key and counter
-    user.passkeys.push({
-      id: credential.id,
-      publicKey: credential.publicKey,
-      counter: credential.counter,
-      transports: body.response.transports as AuthenticatorTransportFuture[],
-    });
+      // Save the new Passkey public key and counter
+      user.passkeys.push({
+        id: credential.id,
+        publicKey: credential.publicKey,
+        counter: credential.counter,
+        transports: body.response.transports as AuthenticatorTransportFuture[],
+      });
 
-    (req.session as any).currentChallenge = null;
-    (req.session as any).userId = user.id;
+      (req.session as any).currentChallenge = null;
+      (req.session as any).userId = user.id;
 
-    return res.json({ success: true, verified: true });
-  }
+      return res.json({ success: true, verified: true });
+    }
 
-  return res.status(400).json({ error: 'Verification failed' });
-});
+    return res.status(400).json({ error: "Verification failed" });
+  },
+);
 
 // ─────────────────────────────────────────────────────────────
 // 2. PASSKEY AUTHENTICATION CEREMONY (DISCOVERABLE LOGIN)
 // ─────────────────────────────────────────────────────────────
 
 // Step 1: Generate Authentication Options
-app.post('/api/passkey/login-options', async (req: Request, res: Response) => {
+app.post("/api/passkey/login-options", async (req: Request, res: Response) => {
   const options = await generateAuthenticationOptions({
     rpID: RP_ID,
-    userVerification: 'preferred',
+    userVerification: "preferred",
     // Passing an empty allowCredentials array allows "discoverable credentials" (one-click passkey selection)
     allowCredentials: [],
   });
@@ -195,12 +206,12 @@ app.post('/api/passkey/login-options', async (req: Request, res: Response) => {
 });
 
 // Step 2: Verify Authentication Response
-app.post('/api/passkey/login-verify', async (req: Request, res: Response) => {
+app.post("/api/passkey/login-verify", async (req: Request, res: Response) => {
   const body: AuthenticationResponseJSON = req.body;
   const expectedChallenge = (req.session as any).currentChallenge;
 
   if (!expectedChallenge) {
-    return res.status(400).json({ error: 'Missing challenge in session' });
+    return res.status(400).json({ error: "Missing challenge in session" });
   }
 
   // Find the passkey across all users by its Base64URL credential ID
@@ -217,7 +228,7 @@ app.post('/api/passkey/login-verify', async (req: Request, res: Response) => {
   }
 
   if (!foundUser || !storedPasskey) {
-    return res.status(400).json({ error: 'Passkey credential not recognized' });
+    return res.status(400).json({ error: "Passkey credential not recognized" });
   }
 
   let verification: VerifiedAuthenticationResponse;
@@ -248,11 +259,10 @@ app.post('/api/passkey/login-verify', async (req: Request, res: Response) => {
     return res.json({ success: true, user: { email: foundUser.email } });
   }
 
-  return res.status(400).json({ error: 'Authentication failed' });
+  return res.status(400).json({ error: "Authentication failed" });
 });
 
-app.listen(3000, () => console.log('WebAuthn server listening on port 3000'));
-
+app.listen(3000, () => console.log("WebAuthn server listening on port 3000"));
 ```
 
 ---
@@ -261,7 +271,7 @@ app.listen(3000, () => console.log('WebAuthn server listening on port 3000'));
 
 `@simplewebauthn/browser` exposes `startRegistration()` and `startAuthentication()`, handling all communication with the browser's native `navigator.credentials.create()` and `navigator.credentials.get()` APIs.
 
-```tsx
+```js
 import React, { useState, useEffect } from 'react';
 import {
   startRegistration,
@@ -429,6 +439,6 @@ export function PasskeyAuth() {
 
 ### Key Security & Production Considerations
 
-* **Signature Counter Verification:** WebAuthn authenticators increment an internal signature counter on every sign-in. Storing and validating that `newCounter > storedCounter` protects against physical authenticator cloning.
-* **Syncable (Multi-Device) Passkeys:** Apple Keychain, Google Password Manager, and 1Password sync credentials across a user's devices. In this scenario, `counter` might stay at `0` for cloud-synced keys (which `@simplewebauthn/server` handles automatically).
-* **Conditional UI (`autoComplete="username webauthn"`):** Adding `autoComplete="username webauthn"` to your email input enables native OS passkey suggestions directly in browser autofill dropdowns without forcing users to click a separate button.
+- **Signature Counter Verification:** WebAuthn authenticators increment an internal signature counter on every sign-in. Storing and validating that `newCounter > storedCounter` protects against physical authenticator cloning.
+- **Syncable (Multi-Device) Passkeys:** Apple Keychain, Google Password Manager, and 1Password sync credentials across a user's devices. In this scenario, `counter` might stay at `0` for cloud-synced keys (which `@simplewebauthn/server` handles automatically).
+- **Conditional UI (`autoComplete="username webauthn"`):** Adding `autoComplete="username webauthn"` to your email input enables native OS passkey suggestions directly in browser autofill dropdowns without forcing users to click a separate button.

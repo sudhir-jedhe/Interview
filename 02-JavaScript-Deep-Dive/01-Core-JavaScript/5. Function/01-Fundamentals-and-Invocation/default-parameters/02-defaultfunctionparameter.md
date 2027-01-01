@@ -4,7 +4,7 @@ In your code, you're calling the `sum` function with arguments `null` and `20`, 
 
 ```javascript
 function sum(a = 5, b = 7) {
-    console.log(a + b);
+  console.log(a + b);
 }
 
 sum(null, 20);
@@ -22,7 +22,7 @@ sum(null, 20);
    - In JavaScript, the default value mechanism only kicks in if the argument is **`undefined`**, **not `null`**.
    - `null` is considered a **valid value**, and it's **not replaced by the default value**. Thus, `a` will be `null`, and `b` will be `20`.
 
-3. **Inside the function**:  
+3. **Inside the function**:
    - `a + 20` will be evaluated, where `a = null`.
    - In JavaScript, **`null` is treated as `0` when used in arithmetic operations**.
    - So, `null + 20` will be interpreted as `0 + 20`, which evaluates to `20`.
@@ -33,7 +33,7 @@ sum(null, 20);
 > **Output:**
 
 ```javascript
-20
+20;
 ```
 
 ### Explanation
@@ -44,7 +44,7 @@ sum(null, 20);
 ### What would happen if `undefined` were passed for `a`?
 
 ```javascript
-sum(undefined, 20);  // This would use the default value of 5 for 'a'
+sum(undefined, 20); // This would use the default value of 5 for 'a'
 ```
 
 - In this case, the result would be `5 + 20`, so it would log `25` to the console, because `undefined` would cause `a` to take the default value `5`.
@@ -58,7 +58,7 @@ sum(undefined, 20);  // This would use the default value of 5 for 'a'
 
 Default parameters allow you to assign default values to function parameters when no argument (or `undefined`) is passed.
 
-***
+---
 
 # Basic Syntax
 
@@ -78,7 +78,7 @@ Hello Guest
 Hello Sudhir
 ```
 
-***
+---
 
 # Before ES6
 
@@ -108,7 +108,7 @@ because:
 "" => false
 ```
 
-***
+---
 
 # Modern Solution
 
@@ -123,23 +123,20 @@ console.log(greet(""));
 Output:
 
 ```javascript
-Hello
+Hello;
 ```
 
 Correct behaviour.
 
-***
+---
 
 # Multiple Default Parameters
 
 ```javascript
-function createUser(
-  name = "Guest",
-  role = "User"
-) {
+function createUser(name = "Guest", role = "User") {
   return {
     name,
-    role
+    role,
   };
 }
 
@@ -155,30 +152,25 @@ Output:
 }
 ```
 
-***
+---
 
 # Default Parameter as Expression
 
 ```javascript
-function calculateTax(
-  amount,
-  taxRate = 0.18
-) {
+function calculateTax(amount, taxRate = 0.18) {
   return amount * taxRate;
 }
 
-console.log(
-  calculateTax(1000)
-);
+console.log(calculateTax(1000));
 ```
 
 Output:
 
 ```javascript
-180
+180;
 ```
 
-***
+---
 
 # Using Function Call as Default
 
@@ -187,9 +179,7 @@ function getCurrentYear() {
   return new Date().getFullYear();
 }
 
-function createReport(
-  year = getCurrentYear()
-) {
+function createReport(year = getCurrentYear()) {
   console.log(year);
 }
 
@@ -199,24 +189,19 @@ createReport();
 Output:
 
 ```javascript
-2026
+2026;
 ```
 
-***
+---
 
 # Parameter Depends on Earlier Parameter
 
 ```javascript
-function welcome(
-  name,
-  message = `Hello ${name}`
-) {
+function welcome(name, message = `Hello ${name}`) {
   return message;
 }
 
-console.log(
-  welcome("Sudhir")
-);
+console.log(welcome("Sudhir"));
 ```
 
 Output:
@@ -225,18 +210,13 @@ Output:
 Hello Sudhir
 ```
 
-***
+---
 
 # Default Array Parameter
 
 ```javascript
-function sum(
-  numbers = []
-) {
-  return numbers.reduce(
-    (acc, num) => acc + num,
-    0
-  );
+function sum(numbers = []) {
+  return numbers.reduce((acc, num) => acc + num, 0);
 }
 
 console.log(sum());
@@ -245,31 +225,24 @@ console.log(sum());
 Output:
 
 ```javascript
-0
+0;
 ```
 
-***
+---
 
 # Default Object Parameter
 
 ```javascript
-function createEmployee(
-  employee = {}
-) {
-  const {
-    name = "Unknown",
-    role = "Developer"
-  } = employee;
+function createEmployee(employee = {}) {
+  const { name = "Unknown", role = "Developer" } = employee;
 
   return {
     name,
-    role
+    role,
   };
 }
 
-console.log(
-  createEmployee()
-);
+console.log(createEmployee());
 ```
 
 Output:
@@ -281,20 +254,17 @@ Output:
 }
 ```
 
-***
+---
 
 # Destructuring + Default Parameters
 
 Very common React interview question.
 
 ```javascript
-function createUser({
-  name = "Guest",
-  role = "User"
-} = {}) {
+function createUser({ name = "Guest", role = "User" } = {}) {
   return {
     name,
-    role
+    role,
   };
 }
 
@@ -310,28 +280,19 @@ Output:
 }
 ```
 
-***
+---
 
 # React Component Example
 
-```jsx
-function Button({
-  text = "Submit",
-  variant = "primary"
-}) {
-  return (
-    <button
-      className={variant}
-    >
-      {text}
-    </button>
-  );
+```js
+function Button({ text = "Submit", variant = "primary" }) {
+  return <button className={variant}>{text}</button>;
 }
 ```
 
 Usage:
 
-```jsx
+```js
 <Button />
 ```
 
@@ -341,82 +302,67 @@ Output:
 Submit
 ```
 
-***
+---
 
 # Custom Hook Example
 
-```jsx
-function useCounter(
-  initialValue = 0
-) {
-  const [count, setCount] =
-    React.useState(
-      initialValue
-    );
+```js
+function useCounter(initialValue = 0) {
+  const [count, setCount] = React.useState(initialValue);
 
-  const increment = () =>
-    setCount(
-      prev => prev + 1
-    );
+  const increment = () => setCount((prev) => prev + 1);
 
   return {
     count,
-    increment
+    increment,
   };
 }
 ```
 
 Usage:
 
-```jsx
-const counter =
-  useCounter();
+```js
+const counter = useCounter();
 ```
 
 Count starts at:
 
 ```javascript
-0
+0;
 ```
 
-***
+---
 
 # `undefined` vs `null`
 
 ### With `undefined`
 
 ```javascript
-function greet(
-  name = "Guest"
-) {
+function greet(name = "Guest") {
   return name;
 }
 
-console.log(
-  greet(undefined)
-);
+console.log(greet(undefined));
 ```
 
 Output:
 
 ```javascript
-Guest
+Guest;
 ```
 
-***
+---
 
 ### With `null`
 
 ```javascript
-console.log(
-  greet(null)
-);
+console.log(greet(null));
 ```
 
 Output:
 
 ```javascript
-null
+null;
 ```
 
 Important:
@@ -425,15 +371,12 @@ Important:
 Default parameters apply ONLY to undefined.
 ```
 
-***
+---
 
 # Interview Tricky Question
 
 ```javascript
-function test(
-  a = 10,
-  b = a * 2
-) {
+function test(a = 10, b = a * 2) {
   return [a, b];
 }
 
@@ -443,24 +386,16 @@ console.log(test());
 Output:
 
 ```javascript
-[10, 20]
+[10, 20];
 ```
 
-***
+---
 
 # Real Interview Example
 
 ```javascript
-function fetchUsers(
-  page = 1,
-  pageSize = 10,
-  sortBy = "name"
-) {
-  console.log(
-    page,
-    pageSize,
-    sortBy
-  );
+function fetchUsers(page = 1, pageSize = 10, sortBy = "name") {
+  console.log(page, pageSize, sortBy);
 }
 
 fetchUsers();
@@ -472,16 +407,14 @@ Output:
 1 10 name
 ```
 
-***
+---
 
 # Senior Interview Answer
 
 Default parameters are an ES6 feature that allows function parameters to be initialised with default values when the argument is `undefined`.
 
 ```javascript
-function greet(
-  name = "Guest"
-) {
+function greet(name = "Guest") {
   return name;
 }
 ```
@@ -511,48 +444,35 @@ function greet(
 
 ## Custom Counter Hook
 
-```jsx
+```js
 import { useState } from "react";
 
-function useCounter(
-  initialValue = 0,
-  step = 1
-) {
-  const [count, setCount] =
-    useState(initialValue);
+function useCounter(initialValue = 0, step = 1) {
+  const [count, setCount] = useState(initialValue);
 
   const increment = () => {
-    setCount(prev => prev + step);
+    setCount((prev) => prev + step);
   };
 
   const decrement = () => {
-    setCount(prev => prev - step);
+    setCount((prev) => prev - step);
   };
 
   return {
     count,
     increment,
-    decrement
+    decrement,
   };
 }
 
 function App() {
-  const counter =
-    useCounter();
+  const counter = useCounter();
 
   return (
     <>
-      <h2>
-        Count: {counter.count}
-      </h2>
+      <h2>Count: {counter.count}</h2>
 
-      <button
-        onClick={
-          counter.increment
-        }
-      >
-        +
-      </button>
+      <button onClick={counter.increment}>+</button>
     </>
   );
 }
@@ -567,30 +487,26 @@ useCounter();
 Uses:
 
 ```javascript
-initialValue = 0
-step = 1
+initialValue = 0;
+step = 1;
 ```
 
-***
+---
 
 ## Custom Hook with Options Object
 
 Very common in enterprise React apps.
 
-```jsx
-function usePagination({
-  pageSize = 10,
-  initialPage = 1
-} = {}) {
-  const [page, setPage] =
-    useState(initialPage);
+```js
+function usePagination({ pageSize = 10, initialPage = 1 } = {}) {
+  const [page, setPage] = useState(initialPage);
 
   return {
     page,
     pageSize,
     nextPage() {
-      setPage(p => p + 1);
-    }
+      setPage((p) => p + 1);
+    },
   };
 }
 ```
@@ -601,35 +517,25 @@ Usage:
 usePagination();
 
 usePagination({
-  pageSize: 25
+  pageSize: 25,
 });
 ```
 
-***
+---
 
 # 2. React Props Defaults
 
 ## Component Props
 
-```jsx
-function Button({
-  text = "Submit",
-  variant = "primary",
-  disabled = false
-}) {
-  return (
-    <button
-      disabled={disabled}
-    >
-      {text}
-    </button>
-  );
+```js
+function Button({ text = "Submit", variant = "primary", disabled = false }) {
+  return <button disabled={disabled}>{text}</button>;
 }
 ```
 
 Usage:
 
-```jsx
+```js
 <Button />
 ```
 
@@ -639,7 +545,7 @@ Output:
 Submit
 ```
 
-***
+---
 
 # 3. API Utility Functions
 
@@ -648,15 +554,10 @@ Very common interview question.
 ## API Request Helper
 
 ```javascript
-async function fetchUsers(
-  page = 1,
-  limit = 10,
-  sortBy = "name"
-) {
-  const response =
-    await fetch(
-      `/api/users?page=${page}&limit=${limit}&sortBy=${sortBy}`
-    );
+async function fetchUsers(page = 1, limit = 10, sortBy = "name") {
+  const response = await fetch(
+    `/api/users?page=${page}&limit=${limit}&sortBy=${sortBy}`,
+  );
 
   return response.json();
 }
@@ -671,14 +572,10 @@ fetchUsers();
 Becomes:
 
 ```javascript
-fetchUsers(
-  1,
-  10,
-  "name"
-);
+fetchUsers(1, 10, "name");
 ```
 
-***
+---
 
 ## Configuration Object Pattern
 
@@ -689,14 +586,9 @@ async function fetchProducts({
   page = 1,
   pageSize = 20,
   search = "",
-  sort = "name"
+  sort = "name",
 } = {}) {
-  console.log(
-    page,
-    pageSize,
-    search,
-    sort
-  );
+  console.log(page, pageSize, search, sort);
 }
 ```
 
@@ -704,7 +596,7 @@ Usage:
 
 ```javascript
 fetchProducts({
-  search: "react"
+  search: "react",
 });
 ```
 
@@ -714,72 +606,64 @@ Output:
 1 20 react name
 ```
 
-***
+---
 
 # 4. undefined vs null
 
 The most common interview trick question.
 
-***
+---
 
 ## undefined Triggers Default
 
 ```javascript
-function greet(
-  name = "Guest"
-) {
+function greet(name = "Guest") {
   return name;
 }
 
-console.log(
-  greet(undefined)
-);
+console.log(greet(undefined));
 ```
 
 Output:
 
 ```javascript
-Guest
+Guest;
 ```
 
 Because:
 
 ```javascript
-undefined
+undefined;
 ```
 
 activates the default value.
 
-***
+---
 
 ## null Does NOT Trigger Default
 
 ```javascript
-console.log(
-  greet(null)
-);
+console.log(greet(null));
 ```
 
 Output:
 
 ```javascript
-null
+null;
 ```
 
 Because:
 
 ```javascript
-null !== undefined
+null !== undefined;
 ```
 
-***
+---
 
 ## Example
 
 ```javascript
-function test(
-  value = 100
-) {
+function test(value = 100) {
   console.log(value);
 }
 
@@ -789,10 +673,10 @@ test();
 Output:
 
 ```javascript
-100
+100;
 ```
 
-***
+---
 
 ```javascript
 test(undefined);
@@ -801,10 +685,10 @@ test(undefined);
 Output:
 
 ```javascript
-100
+100;
 ```
 
-***
+---
 
 ```javascript
 test(null);
@@ -813,10 +697,10 @@ test(null);
 Output:
 
 ```javascript
-null
+null;
 ```
 
-***
+---
 
 # 5. Tips for API Functions
 
@@ -825,13 +709,7 @@ null
 Instead of:
 
 ```javascript
-fetchUsers(
-  1,
-  20,
-  "react",
-  "name",
-  true
-);
+fetchUsers(1, 20, "react", "name", true);
 ```
 
 Use:
@@ -840,20 +718,18 @@ Use:
 fetchUsers({
   page: 1,
   pageSize: 20,
-  search: "react"
+  search: "react",
 });
 ```
 
-***
+---
 
 ## ✅ Default Empty Object
 
 Avoid:
 
 ```javascript
-function fetchUsers({
-  page = 1
-}) {}
+function fetchUsers({ page = 1 }) {}
 ```
 
 This crashes:
@@ -869,40 +745,32 @@ Cannot destructure
 undefined
 ```
 
-***
+---
 
 ### Correct
 
 ```javascript
-function fetchUsers({
-  page = 1
-} = {}) {}
+function fetchUsers({ page = 1 } = {}) {}
 ```
 
-***
+---
 
 ## ✅ Keep Defaults Close to API
 
 ```javascript
-function getStudents({
-  page = 1,
-  pageSize = 20,
-  active = true
-} = {}) {}
+function getStudents({ page = 1, pageSize = 20, active = true } = {}) {}
 ```
 
 Makes behaviour predictable.
 
-***
+---
 
 ## ✅ Avoid Mutable Defaults
 
 ❌
 
 ```javascript
-function addUser(
-  users = []
-) {
+function addUser(users = []) {
   users.push("Sudhir");
 }
 ```
@@ -910,86 +778,71 @@ function addUser(
 Safer:
 
 ```javascript
-function addUser(
-  users = []
-) {
-  return [
-    ...users,
-    "Sudhir"
-  ];
+function addUser(users = []) {
+  return [...users, "Sudhir"];
 }
 ```
 
-***
+---
 
 ## ✅ Use Meaningful Defaults
 
 Bad:
 
 ```javascript
-pageSize = 9999
+pageSize = 9999;
 ```
 
 Good:
 
 ```javascript
-pageSize = 20
+pageSize = 20;
 ```
 
-***
+---
 
 # Interview Questions
 
 ## Q1
 
 ```javascript
-function test(
-  x = 10
-) {
+function test(x = 10) {
   return x;
 }
 
-console.log(
-  test(null)
-);
+console.log(test(null));
 ```
 
 Output:
 
 ```javascript
-null
+null;
 ```
 
-***
+---
 
 ## Q2
 
 ```javascript
-function test(
-  x = 10
-) {
+function test(x = 10) {
   return x;
 }
 
-console.log(
-  test(undefined)
-);
+console.log(test(undefined));
 ```
 
 Output:
 
 ```javascript
-10
+10;
 ```
 
-***
+---
 
 ## Q3
 
 ```javascript
-function fetchData({
-  page = 1
-} = {}) {
+function fetchData({ page = 1 } = {}) {
   console.log(page);
 }
 
@@ -999,10 +852,10 @@ fetchData();
 Output:
 
 ```javascript
-1
+1;
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1025,11 +878,7 @@ null does NOT trigger the default.
 For production React applications, prefer:
 
 ```javascript
-function apiCall({
-  page = 1,
-  pageSize = 20,
-  sort = "name"
-} = {}) {}
+function apiCall({ page = 1, pageSize = 20, sort = "name" } = {}) {}
 ```
 
 because it makes APIs self-documenting, scalable, and easy to extend without breaking existing callers.
@@ -1048,7 +897,7 @@ function greet(name = "Guest") {
 }
 ```
 
-***
+---
 
 # Mistake 1: Expecting `null` to Use Default Value
 
@@ -1065,22 +914,22 @@ console.log(greet(null));
 Output:
 
 ```javascript
-null
+null;
 ```
 
 Many developers expect:
 
 ```javascript
-"Guest"
+"Guest";
 ```
 
 But default parameters only work for:
 
 ```javascript
-undefined
+undefined;
 ```
 
-***
+---
 
 ## ✅ Actual Behaviour
 
@@ -1091,10 +940,10 @@ console.log(greet(undefined));
 Output:
 
 ```javascript
-Guest
+Guest;
 ```
 
-***
+---
 
 # Mistake 2: API Response Returns `null`
 
@@ -1102,7 +951,7 @@ Imagine:
 
 ```javascript
 const response = {
-  theme: null
+  theme: null,
 };
 
 function setup(theme = "dark") {
@@ -1115,23 +964,22 @@ setup(response.theme);
 Output:
 
 ```javascript
-null
+null;
 ```
 
 Not:
 
 ```javascript
-dark
+dark;
 ```
 
-***
+---
 
 ## ✅ Fix with Nullish Coalescing
 
 ```javascript
 function setup(theme) {
-  const finalTheme =
-    theme ?? "dark";
+  const finalTheme = theme ?? "dark";
 
   console.log(finalTheme);
 }
@@ -1146,24 +994,22 @@ setup(null);
 Output:
 
 ```javascript
-dark
+dark;
 ```
 
-***
+---
 
 # Mistake 3: React Props
 
-```jsx
-function Button({
-  text = "Submit"
-}) {
+```js
+function Button({ text = "Submit" }) {
   return <button>{text}</button>;
 }
 ```
 
 ### Works
 
-```jsx
+```js
 <Button />
 ```
 
@@ -1173,11 +1019,11 @@ Output:
 Submit
 ```
 
-***
+---
 
 ### Works
 
-```jsx
+```js
 <Button text={undefined} />
 ```
 
@@ -1187,11 +1033,11 @@ Output:
 Submit
 ```
 
-***
+---
 
 ### Problem
 
-```jsx
+```js
 <Button text={null} />
 ```
 
@@ -1204,37 +1050,29 @@ Output:
 Because:
 
 ```javascript
-null
+null;
 ```
 
 does not trigger the default.
 
-***
+---
 
 ## Fix
 
-```jsx
-function Button({
-  text
-}) {
-  return (
-    <button>
-      {text ?? "Submit"}
-    </button>
-  );
+```js
+function Button({ text }) {
+  return <button>{text ?? "Submit"}</button>;
 }
 ```
 
-***
+---
 
 # Mistake 4: Destructuring Without Default Object
 
 ## ❌ Crash
 
 ```javascript
-function fetchUsers({
-  page = 1
-}) {
+function fetchUsers({ page = 1 }) {
   console.log(page);
 }
 
@@ -1244,17 +1082,15 @@ fetchUsers();
 Output:
 
 ```javascript
-TypeError
+TypeError;
 ```
 
-***
+---
 
 ## ✅ Correct
 
 ```javascript
-function fetchUsers({
-  page = 1
-} = {}) {
+function fetchUsers({ page = 1 } = {}) {
   console.log(page);
 }
 
@@ -1264,10 +1100,10 @@ fetchUsers();
 Output:
 
 ```javascript
-1
+1;
 ```
 
-***
+---
 
 # Mistake 5: Using `||` Instead of Defaults
 
@@ -1279,7 +1115,7 @@ function getValue(value) {
 }
 ```
 
-***
+---
 
 ### Problem
 
@@ -1290,19 +1126,17 @@ getValue(0);
 Output:
 
 ```javascript
-100
+100;
 ```
 
 Wrong because `0` is valid.
 
-***
+---
 
 ## ✅ Better
 
 ```javascript
-function getValue(
-  value = 100
-) {
+function getValue(value = 100) {
   return value;
 }
 ```
@@ -1315,7 +1149,7 @@ function getValue(value) {
 }
 ```
 
-***
+---
 
 # Compare `||` vs `??`
 
@@ -1327,18 +1161,15 @@ function getValue(value) {
 | 0         | default              | 0                  |
 | false     | default              | false              |
 
-***
+---
 
 # React Hook Example
 
-```jsx
-function usePagination({
-  page = 1,
-  pageSize = 20
-} = {}) {
+```js
+function usePagination({ page = 1, pageSize = 20 } = {}) {
   return {
     page,
-    pageSize
+    pageSize,
   };
 }
 ```
@@ -1358,13 +1189,13 @@ Output:
 }
 ```
 
-***
+---
 
 ### Problem
 
 ```javascript
 usePagination({
-  page: null
+  page: null,
 });
 ```
 
@@ -1372,30 +1203,26 @@ Output:
 
 ```javascript
 {
-  page: null
+  page: null;
 }
 ```
 
 Default is ignored.
 
-***
+---
 
 ## Fix
 
 ```javascript
-function usePagination({
-  page,
-  pageSize
-} = {}) {
+function usePagination({ page, pageSize } = {}) {
   return {
     page: page ?? 1,
-    pageSize:
-      pageSize ?? 20
+    pageSize: pageSize ?? 20,
   };
 }
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -1412,10 +1239,10 @@ console.log(test(undefined));
 Output:
 
 ```javascript
-10
+10;
 ```
 
-***
+---
 
 ### Q2
 
@@ -1426,10 +1253,10 @@ console.log(test(null));
 Output:
 
 ```javascript
-null
+null;
 ```
 
-***
+---
 
 ### Q3
 
@@ -1440,18 +1267,17 @@ console.log(test(0));
 Output:
 
 ```javascript
-0
+0;
 ```
 
-***
+---
 
 # Senior Interview Answer
 
 > A common mistake is assuming that `null` triggers default parameters. In JavaScript, default parameters are only applied when an argument is `undefined`. If you need both `null` and `undefined` to fall back to a default value, use the nullish coalescing operator (`??`).
 
 ```javascript
-const value =
-  userInput ?? "default";
+const value = userInput ?? "default";
 ```
 
 Use:

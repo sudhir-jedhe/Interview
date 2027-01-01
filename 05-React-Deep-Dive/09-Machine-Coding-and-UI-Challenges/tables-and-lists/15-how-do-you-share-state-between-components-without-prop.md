@@ -6,7 +6,7 @@ State can be shared without prop drilling or React Context by using **component 
 
 Pass fully formed JSX elements instead of passing data down multiple layers. This keeps state local to a parent without intermediate components needing to know about the props.
 
-```jsx
+```js
 function Page() {
   const [user, setUser] = useState({ name: "Alex" });
   return (
@@ -20,7 +20,6 @@ function Page() {
 function Layout({ children }) {
   return <main className="container">{children}</main>;
 }
-
 ```
 
 ---
@@ -31,20 +30,19 @@ Micro-state libraries operate outside the React component tree and use `useSyncE
 
 ```javascript
 // store.js (Zustand)
-import { create } from 'zustand';
+import { create } from "zustand";
 
 export const useUserStore = create((set) => ({
   user: null,
   setUser: (user) => set({ user }),
 }));
-
 ```
 
-```jsx
+```js
 // ComponentA.jsx
 function LoginButton() {
   const setUser = useUserStore((state) => state.setUser);
-  return <button onClick={() => setUser({ name: 'Alex' })}>Log In</button>;
+  return <button onClick={() => setUser({ name: "Alex" })}>Log In</button>;
 }
 
 // ComponentB.jsx (Can live anywhere in the tree)
@@ -52,7 +50,6 @@ function NavProfile() {
   const user = useUserStore((state) => state.user);
   return <span>{user?.name}</span>;
 }
-
 ```
 
 ---
@@ -61,8 +58,8 @@ function NavProfile() {
 
 For state that determines view configuration (filters, active tabs, pagination, search queries), serialize state directly into the browser URL.
 
-* **Benefits:** Shareable links, browser history support (`back`/`forward`), zero tree-traversal overhead.
-* **Implementation:** Use `useSearchParams` from React Router / Next.js, or native `URLSearchParams` with `window.history.pushState`.
+- **Benefits:** Shareable links, browser history support (`back`/`forward`), zero tree-traversal overhead.
+- **Implementation:** Use `useSearchParams` from React Router / Next.js, or native `URLSearchParams` with `window.history.pushState`.
 
 ---
 
@@ -82,18 +79,18 @@ export const emitter = {
     return () => {
       this.events[event] = this.events[event].filter((fn) => fn !== cb);
     };
-  }
+  },
 };
-
 ```
 
-```jsx
+```js
 // Subscriber.jsx
 useEffect(() => {
-  const unsubscribe = emitter.subscribe('themeChange', (newTheme) => setTheme(newTheme));
+  const unsubscribe = emitter.subscribe("themeChange", (newTheme) =>
+    setTheme(newTheme),
+  );
   return () => unsubscribe();
 }, []);
-
 ```
 
 ---
@@ -111,7 +108,7 @@ A custom hook alone does **not** share state between multiple components.
 
 When you call a custom hook containing `useState` or `useReducer` in two separate components, React creates an **isolated, independent instance of state** for each component call. Updating the state in Component A will have zero effect on Component B.
 
-```jsx
+```js
 // ❌ Misconception: This does NOT share state between components
 function useCounter() {
   const [count, setCount] = useState(0); // Each caller gets its own count
@@ -127,7 +124,6 @@ function ComponentB() {
   const { count } = useCounter(); // Instance 2 (remains 0 when A updates)
   return <div>B: {count}</div>;
 }
-
 ```
 
 ---
@@ -152,28 +148,29 @@ export const countStore = {
     return () => listeners.delete(listener);
   },
 };
-
 ```
 
-```jsx
+```js
 // useSharedCounter.js
-import { useSyncExternalStore } from 'react';
-import { countStore } from './store';
+import { useSyncExternalStore } from "react";
+import { countStore } from "./store";
 
 export function useSharedCounter() {
-  const state = useSyncExternalStore(countStore.subscribe, countStore.getSnapshot);
+  const state = useSyncExternalStore(
+    countStore.subscribe,
+    countStore.getSnapshot,
+  );
   return { count: state.count, setCount: countStore.setCount };
 }
-
 ```
 
 ---
 
 **Valid Alternatives Without Prop Drilling or Context**
 
-* **External State Libraries:** Libraries like **Zustand** or **Jotai** implement custom hooks powered by external singletons under the hood.
-* **Component Composition (Slots):** Pass pre-rendered child JSX elements via props (`children`) directly to the top-level parent holding the state.
-* **URL Search Params:** Read and write shared filter/view state into the query string (`?filter=active`).
+- **External State Libraries:** Libraries like **Zustand** or **Jotai** implement custom hooks powered by external singletons under the hood.
+- **Component Composition (Slots):** Pass pre-rendered child JSX elements via props (`children`) directly to the top-level parent holding the state.
+- **URL Search Params:** Read and write shared filter/view state into the query string (`?filter=active`).
 
 ---
 

@@ -8,7 +8,7 @@ The `toString()` method converts an array into a **comma-separated string**.
 arr.toString();
 ```
 
-***
+---
 
 ## Basic Example
 
@@ -21,84 +21,71 @@ console.log(arr.toString());
 > **Output:**
 
 ```javascript
-"1,2,3,4"
+"1,2,3,4";
 ```
 
-***
+---
 
 ## String Array Example
 
 ```javascript
-const fruits = [
-  "Apple",
-  "Banana",
-  "Orange"
-];
+const fruits = ["Apple", "Banana", "Orange"];
 
-console.log(
-  fruits.toString()
-);
+console.log(fruits.toString());
 ```
 
 > **Output:**
 
 ```javascript
-"Apple,Banana,Orange"
+"Apple,Banana,Orange";
 ```
 
-***
+---
 
 ## Array of Objects
 
 ```javascript
-const users = [
-  { name: "Sudhir" },
-  { name: "John" }
-];
+const users = [{ name: "Sudhir" }, { name: "John" }];
 
-console.log(
-  users.toString()
-);
+console.log(users.toString());
 ```
 
 > **Output:**
 
 ```javascript
-"[object Object],[object Object]"
+"[object Object],[object Object]";
 ```
 
 Reason:
 
 ```javascript
-Object.prototype.toString()
+Object.prototype.toString();
 ```
 
 is called on each object.
 
-***
+---
 
 ## Nested Arrays
 
 ```javascript
 const arr = [
   [1, 2],
-  [3, 4]
+  [3, 4],
 ];
 
-console.log(
-  arr.toString()
-);
+console.log(arr.toString());
 ```
 
 > **Output:**
 
 ```javascript
-"1,2,3,4"
+"1,2,3,4";
 ```
 
 Notice nested arrays are flattened into the string output.
 
-***
+---
 
 ## Compare with `join()`
 
@@ -107,31 +94,27 @@ Notice nested arrays are flattened into the string output.
 ```javascript
 const arr = [1, 2, 3];
 
-console.log(
-  arr.toString()
-);
+console.log(arr.toString());
 ```
 
 Output:
 
 ```javascript
-"1,2,3"
+"1,2,3";
 ```
 
-***
+---
 
 ### `join()`
 
 ```javascript
-console.log(
-  arr.join(" - ")
-);
+console.log(arr.join(" - "));
 ```
 
 Output:
 
 ```javascript
-"1 - 2 - 3"
+"1 - 2 - 3";
 ```
 
 `toString()` internally behaves like:
@@ -140,43 +123,33 @@ Output:
 arr.join(",");
 ```
 
-***
+---
 
 ## Empty Array
 
 ```javascript
 const arr = [];
 
-console.log(
-  arr.toString()
-);
+console.log(arr.toString());
 ```
 
 > **Output:**
 
 ```javascript
-""
+"";
 ```
 
 Empty string.
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 function Skills() {
-  const skills = [
-    "React",
-    "TypeScript",
-    "Node.js"
-  ];
+  const skills = ["React", "TypeScript", "Node.js"];
 
-  return (
-    <div>
-      {skills.toString()}
-    </div>
-  );
+  return <div>{skills.toString()}</div>;
 }
 ```
 
@@ -188,8 +161,10 @@ React,TypeScript,Node.js
 
 Better:
 
-```jsx
-{skills.join(", ")}
+```js
+{
+  skills.join(", ");
+}
 ```
 
 Output:
@@ -198,65 +173,56 @@ Output:
 React, TypeScript, Node.js
 ```
 
-***
+---
 
 ## Custom `toString()` for Arrays
 
 Interview-style override:
 
 ```javascript
-Array.prototype.customToString =
-  function () {
-    return this.join(",");
-  };
+Array.prototype.customToString = function () {
+  return this.join(",");
+};
 
 const arr = [1, 2, 3];
 
-console.log(
-  arr.customToString()
-);
+console.log(arr.customToString());
 ```
 
 Output:
 
 ```javascript
-"1,2,3"
+"1,2,3";
 ```
 
-***
+---
 
 ## Interview Questions
 
 ### What is the output?
 
 ```javascript
-console.log(
-  [1, 2, [3, 4]]
-    .toString()
-);
+console.log([1, 2, [3, 4]].toString());
 ```
 
 Output:
 
 ```javascript
-"1,2,3,4"
+"1,2,3,4";
 ```
 
-***
+---
 
 ### What is the output?
 
 ```javascript
-console.log(
-  [null, undefined]
-    .toString()
-);
+console.log([null, undefined].toString());
 ```
 
 Output:
 
 ```javascript
-","
+",";
 ```
 
 Because:
@@ -269,10 +235,10 @@ undefined -> ""
 Result:
 
 ```javascript
-","
+",";
 ```
 
-***
+---
 
 ## Comparison
 
@@ -295,15 +261,15 @@ console.log(JSON.stringify(arr));
 Output:
 
 ```javascript
-"1,2,3"
+"1,2,3";
 
-"[1,2,3]"
+"[1,2,3]";
 ```
 
 ### Interview One-Liner
 
 > `Array.prototype.toString()` converts an array into a comma-separated string by internally using `join(",")`. It does not modify the original array and is commonly used for implicit string conversion, although `join()` is preferred when a custom separator is needed.
->
+
 ## 1. Using `join()` with a Custom Separator
 
 `join()` lets you choose how array elements are separated.
@@ -319,10 +285,10 @@ console.log(skills.join(", "));
 Output:
 
 ```javascript
-"React, TypeScript, Node.js"
+"React, TypeScript, Node.js";
 ```
 
-***
+---
 
 ### Pipe Separator
 
@@ -335,10 +301,10 @@ console.log(skills.join(" | "));
 Output:
 
 ```javascript
-"React | TypeScript | Node.js"
+"React | TypeScript | Node.js";
 ```
 
-***
+---
 
 ### Arrow Separator
 
@@ -351,20 +317,17 @@ console.log(steps.join(" → "));
 Output:
 
 ```javascript
-"Login → Dashboard → Checkout"
+"Login → Dashboard → Checkout";
 ```
 
-***
+---
 
 ## 2. Customising `toString()` for Array Objects
 
 By default:
 
 ```javascript
-const users = [
-  { name: "Sudhir" },
-  { name: "John" }
-];
+const users = [{ name: "Sudhir" }, { name: "John" }];
 
 console.log(users.toString());
 ```
@@ -372,12 +335,12 @@ console.log(users.toString());
 Output:
 
 ```javascript
-"[object Object],[object Object]"
+"[object Object],[object Object]";
 ```
 
 Because JavaScript calls each object's `toString()` method.
 
-***
+---
 
 ### Custom Object `toString()`
 
@@ -392,10 +355,7 @@ class User {
   }
 }
 
-const users = [
-  new User("Sudhir"),
-  new User("John")
-];
+const users = [new User("Sudhir"), new User("John")];
 
 console.log(users.toString());
 ```
@@ -403,25 +363,21 @@ console.log(users.toString());
 Output:
 
 ```javascript
-"Sudhir,John"
+"Sudhir,John";
 ```
 
-***
+---
 
 ### Custom Array Wrapper
 
 ```javascript
 class UserList extends Array {
   toString() {
-    return this.map(user => user.name)
-      .join(" | ");
+    return this.map((user) => user.name).join(" | ");
   }
 }
 
-const users = new UserList(
-  { name: "Sudhir" },
-  { name: "John" }
-);
+const users = new UserList({ name: "Sudhir" }, { name: "John" });
 
 console.log(String(users));
 ```
@@ -429,10 +385,10 @@ console.log(String(users));
 Output:
 
 ```javascript
-"Sudhir | John"
+"Sudhir | John";
 ```
 
-***
+---
 
 ## 3. `toString()` vs `JSON.stringify()`
 
@@ -448,19 +404,19 @@ console.log(JSON.stringify(arr));
 Output:
 
 ```javascript
-"1,2,3"
+"1,2,3";
 
-"[1,2,3]"
+"[1,2,3]";
 ```
 
-***
+---
 
 ### Array of Objects
 
 ```javascript
 const users = [
   { id: 1, name: "Sudhir" },
-  { id: 2, name: "John" }
+  { id: 2, name: "John" },
 ];
 
 console.log(users.toString());
@@ -470,16 +426,16 @@ console.log(JSON.stringify(users));
 Output:
 
 ```javascript
-"[object Object],[object Object]"
+"[object Object],[object Object]";
 
-'[{"id":1,"name":"Sudhir"},{"id":2,"name":"John"}]'
+'[{"id":1,"name":"Sudhir"},{"id":2,"name":"John"}]';
 ```
 
 ✅ `JSON.stringify()` preserves structure.
 
 ❌ `toString()` loses object details.
 
-***
+---
 
 ### Nested Arrays
 
@@ -493,17 +449,17 @@ console.log(JSON.stringify(arr));
 Output:
 
 ```javascript
-"1,2,3,4,5,6"
+"1,2,3,4,5,6";
 
-"[1,[2,3],[4,[5,6]]]"
+"[1,[2,3],[4,[5,6]]]";
 ```
 
 Notice:
 
-* `toString()` flattens the visual representation.
-* `JSON.stringify()` preserves nesting.
+- `toString()` flattens the visual representation.
+- `JSON.stringify()` preserves nesting.
 
-***
+---
 
 ### Null and Undefined
 
@@ -517,41 +473,33 @@ console.log(JSON.stringify(arr));
 Output:
 
 ```javascript
-",,React"
+",,React";
 
-'[null,null,"React"]'
+'[null,null,"React"]';
 ```
 
-***
+---
 
 ## Comparison Table
 
-| Feature                 | `toString()`   | `JSON.stringify()` |
-| ----------------------- | -------------- | ------------------ |
-| Returns String          | ✅              | ✅                  |
-| Comma-separated values  | ✅              | ❌                  |
-| Preserves Objects       | ❌              | ✅                  |
-| Preserves Nested Arrays | ❌              | ✅                  |
-| Good for Debugging      | ❌              | ✅                  |
-| Custom Separator        | ❌ (use `join`) | ❌                  |
+| Feature                 | `toString()`    | `JSON.stringify()` |
+| ----------------------- | --------------- | ------------------ |
+| Returns String          | ✅              | ✅                 |
+| Comma-separated values  | ✅              | ❌                 |
+| Preserves Objects       | ❌              | ✅                 |
+| Preserves Nested Arrays | ❌              | ✅                 |
+| Good for Debugging      | ❌              | ✅                 |
+| Custom Separator        | ❌ (use `join`) | ❌                 |
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 function SkillsList() {
-  const skills = [
-    "React",
-    "TypeScript",
-    "Node.js"
-  ];
+  const skills = ["React", "TypeScript", "Node.js"];
 
-  return (
-    <div>
-      {skills.join(" • ")}
-    </div>
-  );
+  return <div>{skills.join(" • ")}</div>;
 }
 ```
 
@@ -582,10 +530,10 @@ console.log(arr.join(", "));
 Output:
 
 ```javascript
-"React, Node, TypeScript"
+"React, Node, TypeScript";
 ```
 
-***
+---
 
 ### Pipe Separator
 
@@ -596,10 +544,10 @@ console.log(arr.join(" | "));
 Output:
 
 ```javascript
-"React | Node | TypeScript"
+"React | Node | TypeScript";
 ```
 
-***
+---
 
 ### Arrow Separator
 
@@ -612,10 +560,10 @@ console.log(steps.join(" -> "));
 Output:
 
 ```javascript
-"Login -> Dashboard -> Checkout"
+"Login -> Dashboard -> Checkout";
 ```
 
-***
+---
 
 ### New Line Separator
 
@@ -633,7 +581,7 @@ Redux
 Node
 ```
 
-***
+---
 
 ### Empty Separator
 
@@ -646,10 +594,10 @@ console.log(chars.join(""));
 Output:
 
 ```javascript
-"Hello"
+"Hello";
 ```
 
-***
+---
 
 # 2. Customising `toString()` for Nested Arrays
 
@@ -658,7 +606,7 @@ Default behaviour:
 ```javascript
 const arr = [
   [1, 2],
-  [3, 4]
+  [3, 4],
 ];
 
 console.log(arr.toString());
@@ -667,30 +615,25 @@ console.log(arr.toString());
 Output:
 
 ```javascript
-"1,2,3,4"
+"1,2,3,4";
 ```
 
 Notice that nesting information is lost.
 
-***
+---
 
 ## Custom Nested Array `toString()`
 
 ```javascript
 class NestedArray extends Array {
   toString() {
-    return this.map(item =>
-      Array.isArray(item)
-        ? `[${item.join(",")}]`
-        : item
+    return this.map((item) =>
+      Array.isArray(item) ? `[${item.join(",")}]` : item,
     ).join(" | ");
   }
 }
 
-const arr = new NestedArray(
-  [1, 2],
-  [3, 4]
-);
+const arr = new NestedArray([1, 2], [3, 4]);
 
 console.log(String(arr));
 ```
@@ -698,27 +641,21 @@ console.log(String(arr));
 Output:
 
 ```javascript
-"[1,2] | [3,4]"
+"[1,2] | [3,4]";
 ```
 
-***
+---
 
 ## Deep Recursive Version
 
 ```javascript
 function stringifyNested(arr) {
-  return `[${arr.map(item =>
-    Array.isArray(item)
-      ? stringifyNested(item)
-      : item
-  ).join(",")}]`;
+  return `[${arr
+    .map((item) => (Array.isArray(item) ? stringifyNested(item) : item))
+    .join(",")}]`;
 }
 
-const arr = [
-  1,
-  [2, 3],
-  [4, [5, 6]]
-];
+const arr = [1, [2, 3], [4, [5, 6]]];
 
 console.log(stringifyNested(arr));
 ```
@@ -726,18 +663,18 @@ console.log(stringifyNested(arr));
 Output:
 
 ```javascript
-"[1,[2,3],[4,[5,6]]]"
+"[1,[2,3],[4,[5,6]]]";
 ```
 
 Similar to:
 
 ```javascript
-JSON.stringify(arr)
+JSON.stringify(arr);
 ```
 
 but fully customisable.
 
-***
+---
 
 # 3. `JSON.stringify()` vs `join()` for Objects
 
@@ -747,16 +684,16 @@ but fully customisable.
 const users = [
   {
     id: 1,
-    name: "Sudhir"
+    name: "Sudhir",
   },
   {
     id: 2,
-    name: "John"
-  }
+    name: "John",
+  },
 ];
 ```
 
-***
+---
 
 ## Using `join()`
 
@@ -767,7 +704,7 @@ console.log(users.join(", "));
 Output:
 
 ```javascript
-"[object Object], [object Object]"
+"[object Object], [object Object]";
 ```
 
 Why?
@@ -775,31 +712,29 @@ Why?
 Each object becomes:
 
 ```javascript
-obj.toString()
+obj.toString();
 ```
 
 which defaults to:
 
 ```javascript
-"[object Object]"
+"[object Object]";
 ```
 
-***
+---
 
 ## Using `JSON.stringify()`
 
 ```javascript
-console.log(
-  JSON.stringify(users)
-);
+console.log(JSON.stringify(users));
 ```
 
 Output:
 
 ```json
 [
-  {"id":1,"name":"Sudhir"},
-  {"id":2,"name":"John"}
+  { "id": 1, "name": "Sudhir" },
+  { "id": 2, "name": "John" }
 ]
 ```
 
@@ -809,27 +744,23 @@ Output:
 
 ✅ Useful for APIs and debugging
 
-***
+---
 
 ## Better Alternative to `join()`
 
 If you want readable object data:
 
 ```javascript
-console.log(
-  users
-    .map(user => user.name)
-    .join(", ")
-);
+console.log(users.map((user) => user.name).join(", "));
 ```
 
 Output:
 
 ```javascript
-"Sudhir, John"
+"Sudhir, John";
 ```
 
-***
+---
 
 ## Nested Object Example
 
@@ -839,12 +770,12 @@ Output:
 const data = [
   {
     name: "Sudhir",
-    skills: ["React", "Node"]
-  }
+    skills: ["React", "Node"],
+  },
 ];
 ```
 
-***
+---
 
 ### join()
 
@@ -855,64 +786,52 @@ console.log(data.join());
 Output:
 
 ```javascript
-"[object Object]"
+"[object Object]";
 ```
 
-***
+---
 
 ### JSON.stringify()
 
 ```javascript
-console.log(
-  JSON.stringify(data)
-);
+console.log(JSON.stringify(data));
 ```
 
 Output:
 
 ```javascript
-'[{"name":"Sudhir","skills":["React","Node"]}]'
+'[{"name":"Sudhir","skills":["React","Node"]}]';
 ```
 
 ✅ Nested arrays preserved
 
 ✅ Nested objects preserved
 
-***
+---
 
 # Comparison Table
 
 | Feature                                 | `join()` | `JSON.stringify()` |
 | --------------------------------------- | -------- | ------------------ |
-| Works well for primitives               | ✅        | ✅                  |
-| Supports custom separator               | ✅        | ❌                  |
-| Preserves object properties             | ❌        | ✅                  |
-| Preserves nested arrays                 | ❌        | ✅                  |
-| API payloads                            | ❌        | ✅                  |
-| Human-readable object data              | ❌        | ✅                  |
-| Converts array to custom display string | ✅        | ❌                  |
+| Works well for primitives               | ✅       | ✅                 |
+| Supports custom separator               | ✅       | ❌                 |
+| Preserves object properties             | ❌       | ✅                 |
+| Preserves nested arrays                 | ❌       | ✅                 |
+| API payloads                            | ❌       | ✅                 |
+| Human-readable object data              | ❌       | ✅                 |
+| Converts array to custom display string | ✅       | ❌                 |
 
-***
+---
 
 # React Example
 
 ### Display User Names
 
-```jsx
+```js
 function UserNames() {
-  const users = [
-    { name: "Sudhir" },
-    { name: "John" },
-    { name: "Mike" }
-  ];
+  const users = [{ name: "Sudhir" }, { name: "John" }, { name: "Mike" }];
 
-  return (
-    <div>
-      {users
-        .map(user => user.name)
-        .join(" | ")}
-    </div>
-  );
+  return <div>{users.map((user) => user.name).join(" | ")}</div>;
 }
 ```
 
@@ -922,18 +841,12 @@ Output:
 Sudhir | John | Mike
 ```
 
-***
+---
 
 ### Debugging State
 
-```jsx
-<pre>
-  {JSON.stringify(
-    users,
-    null,
-    2
-  )}
-</pre>
+```js
+<pre>{JSON.stringify(users, null, 2)}</pre>
 ```
 
 Output:

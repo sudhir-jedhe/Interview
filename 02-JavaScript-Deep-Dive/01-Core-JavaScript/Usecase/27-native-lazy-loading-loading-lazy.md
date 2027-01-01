@@ -85,7 +85,7 @@ Use modern compressed formats like **AVIF** or **WebP** instead of standard JPEG
 
 ## 5. Prevent Layout Shifts (CLS Fix)
 
-Always include explicit `width` and `height` attributes (or CSS `aspect-ratio`). This allows the browser to calculate aspect ratio spaces on the page *before* the image downloads, eliminating annoying visual page jumps.
+Always include explicit `width` and `height` attributes (or CSS `aspect-ratio`). This allows the browser to calculate aspect ratio spaces on the page _before_ the image downloads, eliminating annoying visual page jumps.
 
 ```css
 /* CSS aspect ratio handling */
@@ -309,7 +309,7 @@ If you pass `placeholder="blur"`, Next.js generates a tiny ($\sim 10\text{px}$) 
 
 By default, Next.js uses its Node.js server engine to process images. However, if you deploy on edge networks or use specialized image CDNs (like Cloudinary, Imgix, or AWS CloudFront), you can define a custom **`loader`** function:
 
-```tsx
+```js
 // Redirects Next.js image requests directly to an external image CDN
 const cdnLoader = ({
   src,

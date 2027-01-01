@@ -6,7 +6,7 @@ The **`useReducer`** hook is an alternative built-in React hook to `useState` fo
 
 `useReducer` accepts two (or three) arguments:
 
-1. **A reducer function:** A pure function that specifies *how* the state updates. It takes the current `state` and an `action`, processes them, and returns the *new* state: `(state, action) => newState`.
+1. **A reducer function:** A pure function that specifies _how_ the state updates. It takes the current `state` and an `action`, processes them, and returns the _new_ state: `(state, action) => newState`.
 2. **An initial state:** The starting value of your state.
 
 It returns an array containing two elements:
@@ -14,7 +14,7 @@ It returns an array containing two elements:
 1. The **current state**.
 2. A **`dispatch` function** that lets you "dispatch" actions (usually objects containing a `type` and optional payload) to trigger state changes.
 
-```jsx
+```js
 import { useReducer } from "react";
 
 // 1. Define the reducer function
@@ -91,7 +91,7 @@ const [state, dispatch] = useReducer(reducer, initialState);
 **Reducer function**
 The reducer function is a pure function that takes the current state and an action as arguments and returns the new state. The action is an object that typically has a type property and an optional payload.
 
-```jsx
+```js
 function reducer(state, action) {
   switch (action.type) {
     case "increment":

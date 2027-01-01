@@ -8,21 +8,15 @@ role="listbox"
 role="option"
 ```
 
-```jsx
+```js
 import { useState } from "react";
 
 function CustomDropdown() {
-  const [open, setOpen] =
-    useState(false);
+  const [open, setOpen] = useState(false);
 
-  const [selected, setSelected] =
-    useState("React");
+  const [selected, setSelected] = useState("React");
 
-  const options = [
-    "React",
-    "Angular",
-    "Vue"
-  ];
+  const options = ["React", "Angular", "Vue"];
 
   return (
     <div>
@@ -30,29 +24,20 @@ function CustomDropdown() {
         role="combobox"
         aria-expanded={open}
         aria-controls="skills-list"
-        onClick={() =>
-          setOpen(!open)
-        }
+        onClick={() => setOpen(!open)}
       >
         {selected}
       </button>
 
       {open && (
-        <ul
-          id="skills-list"
-          role="listbox"
-        >
-          {options.map(option => (
+        <ul id="skills-list" role="listbox">
+          {options.map((option) => (
             <li
               key={option}
               role="option"
-              aria-selected={
-                selected === option
-              }
+              aria-selected={selected === option}
               onClick={() => {
-                setSelected(
-                  option
-                );
+                setSelected(option);
                 setOpen(false);
               }}
             >
@@ -66,33 +51,28 @@ function CustomDropdown() {
 }
 ```
 
-***
+---
 
 # 6. Loading Status Widget
 
 ### ARIA Role
 
-```jsx
-<div role="status">
-  Saving changes...
-</div>
+```js
+<div role="status">Saving changes...</div>
 ```
 
 Screen reader announces politely.
 
-***
+---
 
 # 7. Error Message Widget
 
 ### ARIA Role
 
-```jsx
-<div role="alert">
-  Failed to save data
-</div>
+```js
+<div role="alert">Failed to save data</div>
 ```
 
 Screen reader announces immediately.
 
-***
-
+---

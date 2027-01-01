@@ -158,15 +158,14 @@ Thunk allows you to dispatch **functions** instead of plain action objects. Insi
 ```javascript
 // Thunk Action Creator
 const fetchUser = (id) => async (dispatch) => {
-  dispatch({ type: 'USER_FETCH_REQUESTED' });
+  dispatch({ type: "USER_FETCH_REQUESTED" });
   try {
     const response = await api.getUser(id);
-    dispatch({ type: 'USER_FETCH_SUCCEEDED', payload: response.data });
+    dispatch({ type: "USER_FETCH_SUCCEEDED", payload: response.data });
   } catch (error) {
-    dispatch({ type: 'USER_FETCH_FAILED', error: error.message });
+    dispatch({ type: "USER_FETCH_FAILED", error: error.message });
   }
 };
-
 ```
 
 ---
@@ -182,24 +181,23 @@ Saga uses **ES6 Generator functions** (`function*` with `yield`) to make asynchr
 - **Control Flow:** Handled via built-in saga effects.
 
 ```javascript
-import { call, put, takeEvery } from 'redux-saga/effects';
+import { call, put, takeEvery } from "redux-saga/effects";
 
 // Worker Saga: handles the async task
 function* fetchUserWorker(action) {
   try {
     // Yield 'call' yields a description of the function call, not the execution itself
     const response = yield call(api.getUser, action.payload.id);
-    yield put({ type: 'USER_FETCH_SUCCEEDED', payload: response.data });
+    yield put({ type: "USER_FETCH_SUCCEEDED", payload: response.data });
   } catch (error) {
-    yield put({ type: 'USER_FETCH_FAILED', error: error.message });
+    yield put({ type: "USER_FETCH_FAILED", error: error.message });
   }
 }
 
 // Watcher Saga: listens for actions
 export function* watchFetchUser() {
-  yield takeEvery('USER_FETCH_REQUESTED', fetchUserWorker);
+  yield takeEvery("USER_FETCH_REQUESTED", fetchUserWorker);
 }
-
 ```
 
 ---
@@ -231,8 +229,8 @@ Here are practical, production-ready code examples demonstrating how **Redux Sag
 The `debounce` effect delays execution until a specified time (e.g., 500 ms) has passed since the user last triggered the action. If the user types another character before the timer expires, the previous timer resets automatically.
 
 ```javascript
-import { debounce, call, put } from 'redux-saga/effects';
-import { api } from './api';
+import { debounce, call, put } from "redux-saga/effects";
+import { api } from "./api";
 
 // Worker Saga: executes after debouncing period
 function* handleSearch(action) {
@@ -241,17 +239,16 @@ function* handleSearch(action) {
     if (!searchTerm.trim()) return;
 
     const results = yield call(api.searchProducts, searchTerm);
-    yield put({ type: 'SEARCH_SUCCESS', payload: results });
+    yield put({ type: "SEARCH_SUCCESS", payload: results });
   } catch (error) {
-    yield put({ type: 'SEARCH_FAILURE', error: error.message });
+    yield put({ type: "SEARCH_FAILURE", error: error.message });
   }
 }
 
 // Watcher Saga: listens for input changes and debounces them by 500ms
 export function* watchSearchInput() {
-  yield debounce(500, 'SEARCH_INPUT_CHANGED', handleSearch);
+  yield debounce(500, "SEARCH_INPUT_CHANGED", handleSearch);
 }
-
 ```
 
 ---
@@ -261,8 +258,8 @@ export function* watchSearchInput() {
 The `race` effect lets you run multiple asynchronous tasks in parallel. As soon as **one task finishes**, Saga automatically cancels all other running tasks in the race and returns only the winner's result.
 
 ```javascript
-import { race, call, put, delay } from 'redux-saga/effects';
-import { api } from './api';
+import { race, call, put, delay } from "redux-saga/effects";
+import { api } from "./api";
 
 function* fetchUserWithTimeout(action) {
   try {
@@ -273,16 +270,18 @@ function* fetchUserWithTimeout(action) {
     });
 
     if (response) {
-      yield put({ type: 'FETCH_PROFILE_SUCCESS', payload: response.data });
+      yield put({ type: "FETCH_PROFILE_SUCCESS", payload: response.data });
     } else {
       // The timeout won the race
-      yield put({ type: 'FETCH_PROFILE_TIMEOUT', error: 'Request timed out after 5s' });
+      yield put({
+        type: "FETCH_PROFILE_TIMEOUT",
+        error: "Request timed out after 5s",
+      });
     }
   } catch (error) {
-    yield put({ type: 'FETCH_PROFILE_FAILURE', error: error.message });
+    yield put({ type: "FETCH_PROFILE_FAILURE", error: error.message });
   }
 }
-
 ```
 
 ---
@@ -292,21 +291,21 @@ function* fetchUserWithTimeout(action) {
 Saga allows you to fork a background task (non-blocking call) and store a reference to it. When a specific action occurs—like the user clicking a "Cancel" button or navigating away—you can pass that reference to `cancel()` to interrupt the execution midway.
 
 ```javascript
-import { take, fork, cancel, call, put, cancelled } from 'redux-saga/effects';
-import { api } from './api';
+import { take, fork, cancel, call, put, cancelled } from "redux-saga/effects";
+import { api } from "./api";
 
 // Worker Saga: long-running background download
 function* backgroundSyncTask() {
   try {
-    yield put({ type: 'SYNC_STARTED' });
+    yield put({ type: "SYNC_STARTED" });
     const data = yield call(api.performLongSync);
-    yield put({ type: 'SYNC_COMPLETED', payload: data });
+    yield put({ type: "SYNC_COMPLETED", payload: data });
   } catch (error) {
-    yield put({ type: 'SYNC_FAILED', error: error.message });
+    yield put({ type: "SYNC_FAILED", error: error.message });
   } finally {
     // Checks if the saga was cancelled mid-flight via cancel()
     if (yield cancelled()) {
-      yield put({ type: 'SYNC_CANCELLED_BY_USER' });
+      yield put({ type: "SYNC_CANCELLED_BY_USER" });
     }
   }
 }
@@ -315,19 +314,18 @@ function* backgroundSyncTask() {
 export function* watchSyncManager() {
   while (true) {
     // 1. Wait for start action
-    yield take('START_SYNC');
+    yield take("START_SYNC");
 
     // 2. Fork worker saga in background without blocking this loop
     const syncTask = yield fork(backgroundSyncTask);
 
     // 3. Wait for either a cancel action or task completion
-    yield take(['CANCEL_SYNC', 'SYNC_COMPLETED', 'SYNC_FAILED']);
+    yield take(["CANCEL_SYNC", "SYNC_COMPLETED", "SYNC_FAILED"]);
 
     // 4. Cancel task if it is still running
     yield cancel(syncTask);
   }
 }
-
 ```
 
 ---
@@ -353,15 +351,19 @@ Redux Toolkit (RTK) handles all of these complex patterns directly—often with 
 RTK's listener middleware has built-in support for debouncing through `listenerApi.delay()`. If a new action arrives while `delay()` is waiting, the previous listener is automatically canceled.
 
 ```javascript
-import { createSlice, createListenerMiddleware, createAsyncThunk } from '@reduxjs/toolkit';
+import {
+  createSlice,
+  createListenerMiddleware,
+  createAsyncThunk,
+} from "@reduxjs/toolkit";
 
 // 1. Async Thunk for search API call
 export const fetchSearchResults = createAsyncThunk(
-  'search/fetchResults',
+  "search/fetchResults",
   async (searchTerm) => {
     const response = await fetch(`/api/search?q=${searchTerm}`);
     return await response.json();
-  }
+  },
 );
 
 // 2. Create Listener Middleware
@@ -380,7 +382,6 @@ listenerMiddleware.startListening({
     }
   },
 });
-
 ```
 
 ---
@@ -390,21 +391,21 @@ listenerMiddleware.startListening({
 To implement an API timeout in RTK, combine `createAsyncThunk` with `AbortController` and `Promise.race()` (or `setTimeout`).
 
 ```javascript
-import { createAsyncThunk } from '@reduxjs/toolkit';
+import { createAsyncThunk } from "@reduxjs/toolkit";
 
 export const fetchUserWithTimeout = createAsyncThunk(
-  'user/fetchWithTimeout',
+  "user/fetchWithTimeout",
   async (userId, { rejectWithValue, signal }) => {
     // 1. Create a timeout promise that rejects after 5000ms
     const timeoutPromise = new Promise((_, reject) =>
-      setTimeout(() => reject(new Error('Request timed out after 5s')), 5000)
+      setTimeout(() => reject(new Error("Request timed out after 5s")), 5000),
     );
 
     try {
       // 2. Race between fetch and timeout
       // Pass RTK's built-in `signal` so native fetch cancels if aborted externally
-      const fetchPromise = fetch(`/api/users/${userId}`, { signal }).then((res) =>
-        res.json()
+      const fetchPromise = fetch(`/api/users/${userId}`, { signal }).then(
+        (res) => res.json(),
       );
 
       const data = await Promise.race([fetchPromise, timeoutPromise]);
@@ -412,9 +413,8 @@ export const fetchUserWithTimeout = createAsyncThunk(
     } catch (error) {
       return rejectWithValue(error.message);
     }
-  }
+  },
 );
-
 ```
 
 ---
@@ -426,27 +426,26 @@ RTK `createAsyncThunk` automatically injects a `signal` (an `AbortSignal` instan
 ### Async Thunk Setup
 
 ```javascript
-import { createAsyncThunk } from '@reduxjs/toolkit';
+import { createAsyncThunk } from "@reduxjs/toolkit";
 
 export const performLongSync = createAsyncThunk(
-  'sync/performSync',
+  "sync/performSync",
   async (_, { signal }) => {
     // Pass `signal` to fetch so the network request drops when aborted
-    const response = await fetch('/api/perform-long-sync', { signal });
+    const response = await fetch("/api/perform-long-sync", { signal });
     return await response.json();
-  }
+  },
 );
-
 ```
 
 ### Component Triggering & Canceling
 
 When you dispatch `performLongSync()`, RTK returns a promise with an `.abort()` method attached:
 
-```jsx
-import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { performLongSync } from './syncSlice';
+```js
+import React, { useState } from "react";
+import { useDispatch } from "react-redux";
+import { performLongSync } from "./syncSlice";
 
 export function SyncButton() {
   const dispatch = useDispatch();
@@ -461,7 +460,7 @@ export function SyncButton() {
   const handleCancelSync = () => {
     if (promiseRef) {
       // Abort running thunk & underlying HTTP request
-      promiseRef.abort('Canceled by user');
+      promiseRef.abort("Canceled by user");
       setPromiseRef(null);
     }
   };
@@ -473,7 +472,6 @@ export function SyncButton() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -499,14 +497,13 @@ Using `.prepend()` ensures the listener middleware processes dispatched actions 
 Create a dedicated file (e.g., `src/app/listenerMiddleware.js`) to instantiate and export the middleware:
 
 ```javascript
-import { createListenerMiddleware } from '@reduxjs/toolkit';
+import { createListenerMiddleware } from "@reduxjs/toolkit";
 
 // 1. Create the middleware instance
 export const listenerMiddleware = createListenerMiddleware();
 
 // 2. Export a typed helper function if using TypeScript (optional)
 // export const startAppListening = listenerMiddleware.startListening;
-
 ```
 
 ---
@@ -516,9 +513,9 @@ export const listenerMiddleware = createListenerMiddleware();
 Import your `listenerMiddleware` into your main store file (e.g., `src/app/store.js`) and pass its `.middleware` property to the middleware pipeline:
 
 ```javascript
-import { configureStore } from '@reduxjs/toolkit';
-import counterReducer from '../features/counter/counterSlice';
-import { listenerMiddleware } from './listenerMiddleware';
+import { configureStore } from "@reduxjs/toolkit";
+import counterReducer from "../features/counter/counterSlice";
+import { listenerMiddleware } from "./listenerMiddleware";
 
 export const store = configureStore({
   reducer: {
@@ -528,7 +525,6 @@ export const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().prepend(listenerMiddleware.middleware),
 });
-
 ```
 
 ---
@@ -542,8 +538,11 @@ You can register listeners in two ways depending on your application structure:
 Create a `src/app/listeners.js` file where you define all side-effects and import it into your store setup once:
 
 ```javascript
-import { listenerMiddleware } from './listenerMiddleware';
-import { setSearchTerm, fetchSearchResults } from '../features/search/searchSlice';
+import { listenerMiddleware } from "./listenerMiddleware";
+import {
+  setSearchTerm,
+  fetchSearchResults,
+} from "../features/search/searchSlice";
 
 export function setupListeners() {
   listenerMiddleware.startListening({
@@ -559,17 +558,16 @@ export function setupListeners() {
     },
   });
 }
-
 ```
 
 Then call `setupListeners()` when initializing the app:
 
 ```javascript
 // src/app/store.js
-import { configureStore } from '@reduxjs/toolkit';
-import searchReducer from '../features/search/searchSlice';
-import { listenerMiddleware } from './listenerMiddleware';
-import { setupListeners } from './listeners';
+import { configureStore } from "@reduxjs/toolkit";
+import searchReducer from "../features/search/searchSlice";
+import { listenerMiddleware } from "./listenerMiddleware";
+import { setupListeners } from "./listeners";
 
 // Register listeners before store initialization
 setupListeners();
@@ -581,7 +579,6 @@ export const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().prepend(listenerMiddleware.middleware),
 });
-
 ```
 
 ---
@@ -592,11 +589,11 @@ If you prefer keeping side-effect logic scoped within a feature folder, define t
 
 ```javascript
 // src/features/counter/counterSlice.js
-import { createSlice } from '@reduxjs/toolkit';
-import { listenerMiddleware } from '../../app/listenerMiddleware';
+import { createSlice } from "@reduxjs/toolkit";
+import { listenerMiddleware } from "../../app/listenerMiddleware";
 
 const counterSlice = createSlice({
-  name: 'counter',
+  name: "counter",
   initialState: { value: 0 },
   reducers: {
     increment: (state) => {
@@ -618,7 +615,6 @@ listenerMiddleware.startListening({
 });
 
 export default counterSlice.reducer;
-
 ```
 
 ---
@@ -648,20 +644,19 @@ When you call `listenerMiddleware.startListening()`, it returns an **unsubscribe
 Calling `startListening` returns `unsubscribe`:
 
 ```javascript
-import { listenerMiddleware } from './listenerMiddleware';
-import { userLoggedIn } from './authSlice';
+import { listenerMiddleware } from "./listenerMiddleware";
+import { userLoggedIn } from "./authSlice";
 
 // 1. Add listener dynamically
 const unsubscribe = listenerMiddleware.startListening({
   actionCreator: userLoggedIn,
   effect: async (action, listenerApi) => {
-    console.log('User logged in:', action.payload);
+    console.log("User logged in:", action.payload);
   },
 });
 
 // 2. Remove/unsubscribe the listener when no longer needed
 unsubscribe();
-
 ```
 
 ---
@@ -670,10 +665,10 @@ unsubscribe();
 
 To tie a listener's lifecycle directly to a component's mount/unmount cycle, register the listener inside `useEffect` and return `unsubscribe` as the cleanup function:
 
-```jsx
-import React, { useEffect } from 'react';
-import { listenerMiddleware } from '../app/listenerMiddleware';
-import { itemAddedToCart } from '../features/cart/cartSlice';
+```js
+import React, { useEffect } from "react";
+import { listenerMiddleware } from "../app/listenerMiddleware";
+import { itemAddedToCart } from "../features/cart/cartSlice";
 
 export function CartNotificationBanner() {
   useEffect(() => {
@@ -694,7 +689,6 @@ export function CartNotificationBanner() {
 
   return <div>Cart Banner Active</div>;
 }
-
 ```
 
 ---
@@ -709,8 +703,8 @@ Instead of keeping track of the returned `unsubscribe` function reference, you c
 ### Option A: Match by Action or Matcher
 
 ```javascript
-import { listenerMiddleware } from './listenerMiddleware';
-import { pageViewed } from './analyticsSlice';
+import { listenerMiddleware } from "./listenerMiddleware";
+import { pageViewed } from "./analyticsSlice";
 
 // Add listener
 listenerMiddleware.startListening({
@@ -722,7 +716,6 @@ listenerMiddleware.startListening({
 listenerMiddleware.stopListening({
   actionCreator: pageViewed,
 });
-
 ```
 
 ### Option B: Match by Unique Listener ID or Name
@@ -730,39 +723,38 @@ listenerMiddleware.stopListening({
 Assigning a custom string name or ID makes targeted removal much cleaner across different files:
 
 ```javascript
-import { listenerMiddleware } from './listenerMiddleware';
-import { itemAddedToCart } from './cartSlice';
+import { listenerMiddleware } from "./listenerMiddleware";
+import { itemAddedToCart } from "./cartSlice";
 
 // Add listener with a specific ID/name
 listenerMiddleware.startListening({
   actionCreator: itemAddedToCart,
-  type: 'cart/analytics-tracker', // Custom identifier
+  type: "cart/analytics-tracker", // Custom identifier
   effect: (action) => {
-    console.log('Tracking analytics:', action.payload);
+    console.log("Tracking analytics:", action.payload);
   },
 });
 
 // Remove the listener using its custom identifier
 listenerMiddleware.stopListening({
-  type: 'cart/analytics-tracker',
+  type: "cart/analytics-tracker",
 });
-
 ```
 
 ---
 
 ## 4. Self-Unsubscribing Listeners (One-Time Listeners)
 
-If a side-effect should run **only once** (like waiting for an initial setup or one-off onboarding trigger), you can unsubscribe from *inside* the listener's `effect` function using `listenerApi.unsubscribe()`:
+If a side-effect should run **only once** (like waiting for an initial setup or one-off onboarding trigger), you can unsubscribe from _inside_ the listener's `effect` function using `listenerApi.unsubscribe()`:
 
 ```javascript
-import { listenerMiddleware } from './listenerMiddleware';
-import { appInitialized } from './appSlice';
+import { listenerMiddleware } from "./listenerMiddleware";
+import { appInitialized } from "./appSlice";
 
 listenerMiddleware.startListening({
   actionCreator: appInitialized,
   effect: async (action, listenerApi) => {
-    console.log('App initialized! Running one-time setup...');
+    console.log("App initialized! Running one-time setup...");
 
     // Perform one-time side effect
     await fetchInitialAppData();
@@ -771,7 +763,6 @@ listenerMiddleware.startListening({
     listenerApi.unsubscribe();
   },
 });
-
 ```
 
 ---
@@ -783,7 +774,7 @@ listenerMiddleware.startListening({
 | **`const unsubscribe = startListening(...)`** | Module scope or `useEffect` | Returns an unsubscribe function to stop the listener directly.                                                |
 | **`stopListening({ actionCreator })`**        | Anywhere                    | Stops listeners matching specified action criteria or ID.                                                     |
 | **`listenerApi.unsubscribe()`**               | Inside `effect` callback    | Causes the active listener to unregister itself after running.                                                |
-| **`listenerApi.cancelActiveListeners()`**     | Inside `effect` callback    | Cancels *in-flight async execution instances* of the same listener without unregistering the listener itself. |
+| **`listenerApi.cancelActiveListeners()`**     | Inside `effect` callback    | Cancels _in-flight async execution instances_ of the same listener without unregistering the listener itself. |
 
 Show how to use listenerApi.take() in Redux Toolkit to build saga-like sequential workflows that wait for specific actions.
 
@@ -802,9 +793,8 @@ If the parent listener is canceled before the waited-for action fires, the promi
 ```javascript
 const [nextAction, nextState, previousState] = await listenerApi.take(
   actionCreator,
-  timeoutMs // Optional timeout in milliseconds
+  timeoutMs, // Optional timeout in milliseconds
 );
-
 ```
 
 ---
@@ -817,31 +807,31 @@ Imagine a flow where clicking "Pay" opens a modal. The application must wait for
 
 ```javascript
 // features/checkout/checkoutSlice.js
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
 const checkoutSlice = createSlice({
-  name: 'checkout',
-  initialState: { status: 'idle', orderId: null, error: null },
+  name: "checkout",
+  initialState: { status: "idle", orderId: null, error: null },
   reducers: {
     // User clicks "Pay Now"
     checkoutInitiated: (state, action) => {
-      state.status = 'awaiting_confirmation';
+      state.status = "awaiting_confirmation";
       state.orderId = action.payload.orderId;
     },
     // User clicks "Confirm" in modal
     checkoutConfirmed: (state) => {
-      state.status = 'processing';
+      state.status = "processing";
     },
     // User clicks "Cancel" in modal
     checkoutCanceled: (state) => {
-      state.status = 'canceled';
+      state.status = "canceled";
     },
     // Status updates from background API listener
     checkoutSuccess: (state) => {
-      state.status = 'completed';
+      state.status = "completed";
     },
     checkoutFailed: (state, action) => {
-      state.status = 'failed';
+      state.status = "failed";
       state.error = action.payload;
     },
   },
@@ -856,7 +846,6 @@ export const {
 } = checkoutSlice.actions;
 
 export default checkoutSlice.reducer;
-
 ```
 
 ---
@@ -934,7 +923,7 @@ listenerMiddleware.startListening({
     // Pause until state.auth.isLoggedIn becomes true (or times out after 10s)
     const isNowLoggedIn = await listenerApi.condition(
       (state) => state.auth.isLoggedIn,
-      10000 // Timeout
+      10000, // Timeout
     );
 
     if (isNowLoggedIn) {
@@ -946,7 +935,6 @@ listenerMiddleware.startListening({
     }
   },
 });
-
 ```
 
 ---
@@ -954,9 +942,9 @@ listenerMiddleware.startListening({
 ## Summary: Saga vs RTK Sequential Controls
 
 | Workflow Need                        | Redux Saga                                             | RTK Listener Equivalent                                                 |
-| ------------------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- |
+| ------------------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------- | --- | ---------------- |
 | **Wait for next action**             | `yield take('ACTION_TYPE')`                            | `await listenerApi.take(actionCreator)`                                 |
-| **Wait for one of multiple actions** | `yield take(['ACTION_A', 'ACTION_B'])`                 | `await listenerApi.take(action => matchA(action)                        |  | matchB(action))` |
+| **Wait for one of multiple actions** | `yield take(['ACTION_A', 'ACTION_B'])`                 | `await listenerApi.take(action => matchA(action)                        |     | matchB(action))` |
 | **Wait for state condition**         | `yield select(getState)` in loop                       | `await listenerApi.condition(state => condition)`                       |
 | **Timeout on waiting**               | `yield race({ action: take(...), delay: delay(...) })` | Pass `timeoutMs` directly as 2nd parameter to `take()` or `condition()` |
 
@@ -986,15 +974,14 @@ RTK Query normalizes all API requests into a global Redux slice structured aroun
 ```javascript
 // Caching is fully declarative:
 export const apiSlice = createApi({
-  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
+  baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
   keepUnusedDataFor: 30, // Unused cache purges after 30 seconds
   endpoints: (builder) => ({
     getUsers: builder.query({
-      query: () => '/users',
+      query: () => "/users",
     }),
   }),
 });
-
 ```
 
 ---
@@ -1013,7 +1000,6 @@ RTK Query leverages native browser `AbortController` signals under the hood.
 // Manual cancellation can also be triggered from hook result references:
 const { data, refetch } = useGetUsersQuery();
 // Calling refetch().abort() cancels the in-flight HTTP request explicitly
-
 ```
 
 ---
@@ -1026,13 +1012,13 @@ While RTK Query executes API requests based on query arguments passed into React
 
 Because RTK Query hooks automatically fetch whenever their input arguments change, you simply **debounce the state value passed into the hook** rather than writing a debounced thunk.
 
-```jsx
-import React, { useState, useEffect } from 'react';
-import { useSearchProductsQuery } from './apiSlice';
+```js
+import React, { useState, useEffect } from "react";
+import { useSearchProductsQuery } from "./apiSlice";
 
 export function SearchComponent() {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [debouncedTerm, setDebouncedTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
 
   // 1. Debounce local search input state using standard timer
   useEffect(() => {
@@ -1065,7 +1051,6 @@ export function SearchComponent() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -1080,20 +1065,19 @@ Instead of hand-writing thunks that re-fetch data after a mutation (e.g., updati
 
 ```javascript
 export const api = createApi({
-  baseQuery: fetchBaseQuery({ baseUrl: '/' }),
-  tagTypes: ['Post'], // Declare tag types
+  baseQuery: fetchBaseQuery({ baseUrl: "/" }),
+  tagTypes: ["Post"], // Declare tag types
   endpoints: (build) => ({
     getPosts: build.query({
-      query: () => '/posts',
-      providesTags: ['Post'], // Label cache with 'Post' tag
+      query: () => "/posts",
+      providesTags: ["Post"], // Label cache with 'Post' tag
     }),
     addPost: build.mutation({
-      query: (body) => ({ url: '/posts', method: 'POST', body }),
-      invalidatesTags: ['Post'], // Invalidate 'Post' tag -> auto-refetches getPosts!
+      query: (body) => ({ url: "/posts", method: "POST", body }),
+      invalidatesTags: ["Post"], // Invalidate 'Post' tag -> auto-refetches getPosts!
     }),
   }),
 });
-
 ```
 
 ---
@@ -1120,11 +1104,11 @@ By using `onQueryStarted`, you can dispatch `api.util.updateQueryData` to immedi
 Here is a complete, production-ready example of performing an optimistic update when a user clicks a "Like" button on a post.
 
 ```javascript
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const postApi = createApi({
-  reducerPath: 'postApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
+  reducerPath: "postApi",
+  baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
   endpoints: (builder) => ({
     // 1. Query Endpoint
     getPostById: builder.query({
@@ -1135,17 +1119,17 @@ export const postApi = createApi({
     likePost: builder.mutation({
       query: ({ postId }) => ({
         url: `/posts/${postId}/like`,
-        method: 'POST',
+        method: "POST",
       }),
       // Lifecycle handler triggered as soon as the mutation request starts
       async onQueryStarted({ postId }, { dispatch, queryFulfilled }) {
         // Step A: Perform the optimistic update on the local cache
         const patchResult = dispatch(
-          postApi.util.updateQueryData('getPostById', postId, (draft) => {
+          postApi.util.updateQueryData("getPostById", postId, (draft) => {
             // Modify the Immer 'draft' directly
             draft.likesCount += 1;
             draft.isLiked = true;
-          })
+          }),
         );
 
         try {
@@ -1161,7 +1145,6 @@ export const postApi = createApi({
 });
 
 export const { useGetPostByIdQuery, useLikePostMutation } = postApi;
-
 ```
 
 ---
@@ -1243,11 +1226,11 @@ By using `onQueryStarted`, you can dispatch `api.util.updateQueryData` to immedi
 Here is a complete, production-ready example of performing an optimistic update when a user clicks a "Like" button on a post.
 
 ```javascript
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const postApi = createApi({
-  reducerPath: 'postApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
+  reducerPath: "postApi",
+  baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
   endpoints: (builder) => ({
     // 1. Query Endpoint
     getPostById: builder.query({
@@ -1258,17 +1241,17 @@ export const postApi = createApi({
     likePost: builder.mutation({
       query: ({ postId }) => ({
         url: `/posts/${postId}/like`,
-        method: 'POST',
+        method: "POST",
       }),
       // Lifecycle handler triggered as soon as the mutation request starts
       async onQueryStarted({ postId }, { dispatch, queryFulfilled }) {
         // Step A: Perform the optimistic update on the local cache
         const patchResult = dispatch(
-          postApi.util.updateQueryData('getPostById', postId, (draft) => {
+          postApi.util.updateQueryData("getPostById", postId, (draft) => {
             // Modify the Immer 'draft' directly
             draft.likesCount += 1;
             draft.isLiked = true;
-          })
+          }),
         );
 
         try {
@@ -1284,7 +1267,6 @@ export const postApi = createApi({
 });
 
 export const { useGetPostByIdQuery, useLikePostMutation } = postApi;
-
 ```
 
 ---
@@ -1371,41 +1353,38 @@ Instead of returning a static array of strings like `['Posts']`, pass a function
 ### Helper Function Strategy (Recommended)
 
 ```javascript
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 // Helper function to build dynamic tags for collections
 function providesList(resultsWithIds, tagType) {
   return resultsWithIds
     ? [
-        { type: tagType, id: 'LIST' },
+        { type: tagType, id: "LIST" },
         ...resultsWithIds.map(({ id }) => ({ type: tagType, id })),
       ]
-    : [{ type: tagType, id: 'LIST' }];
+    : [{ type: tagType, id: "LIST" }];
 }
 
 export const postApi = createApi({
-  reducerPath: 'postApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
-  tagTypes: ['Posts'], // Declare tag type
+  reducerPath: "postApi",
+  baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
+  tagTypes: ["Posts"], // Declare tag type
   endpoints: (builder) => ({
-    
     // Query 1: Get list of posts
     getPosts: builder.query({
-      query: () => '/posts',
+      query: () => "/posts",
       // Dynamic tags generated: [{ type: 'Posts', id: 'LIST' }, { type: 'Posts', id: 1 }, { type: 'Posts', id: 2 }, ...]
-      providesTags: (result) => providesList(result, 'Posts'),
+      providesTags: (result) => providesList(result, "Posts"),
     }),
 
     // Query 2: Get a single post by ID
     getPostById: builder.query({
       query: (id) => `/posts/${id}`,
       // Dynamic tag generated for a single item: [{ type: 'Posts', id: 1 }]
-      providesTags: (result, error, id) => [{ type: 'Posts', id }],
+      providesTags: (result, error, id) => [{ type: "Posts", id }],
     }),
-
   }),
 });
-
 ```
 
 ---
@@ -1485,7 +1464,7 @@ In RTK Query, **tag invalidation** and **optimistic updates** are two complement
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | **UI Responsiveness**              | Delayed (waits for API response to finish).                                                           | **Instant** (UI updates on button click).                                                    |
 | **Server Load**                    | Higher (triggers additional GET network requests).                                                    | **Lower** (no follow-up GET request needed).                                                 |
-| **Server Predictability Required** | **Low:** Server can modify, transform, or generate values (e.g., timestamps, IDs, calculated fields). | **High:** The client must know *exactly* what the updated state should look like beforehand. |
+| **Server Predictability Required** | **Low:** Server can modify, transform, or generate values (e.g., timestamps, IDs, calculated fields). | **High:** The client must know _exactly_ what the updated state should look like beforehand. |
 | **Failure Handling**               | Built-in (if mutation fails, UI simply doesn't change or shows error).                                | Requires explicit rollback logic (`patchResult.undo()`).                                     |
 | **Implementation Complexity**      | **Low:** Standard `providesTags` and `invalidatesTags` definitions.                                   | **Moderate/High:** Writing manual `updateQueryData` recipes in `onQueryStarted`.             |
 
@@ -1505,17 +1484,16 @@ Tag invalidation relies on the server as the single source of truth: after a mut
 ```javascript
 // Example: Creating a new user (Tag Invalidation)
 addUser: builder.mutation({
-  query: (body) => ({ url: '/users', method: 'POST', body }),
-  invalidatesTags: [{ type: 'Users', id: 'LIST' }], // Auto-refetches getUsers
-})
-
+  query: (body) => ({ url: "/users", method: "POST", body }),
+  invalidatesTags: [{ type: "Users", id: "LIST" }], // Auto-refetches getUsers
+});
 ```
 
 ---
 
 ## 2. When to Use Optimistic Updates
 
-Optimistic updates immediately modify the local Redux cache *before* the server responds, providing zero-latency UI updates.
+Optimistic updates immediately modify the local Redux cache _before_ the server responds, providing zero-latency UI updates.
 
 ### Ideal Use Cases
 
@@ -1526,14 +1504,14 @@ Optimistic updates immediately modify the local Redux cache *before* the server 
 ```javascript
 // Example: Toggling a like button (Optimistic Update)
 likePost: builder.mutation({
-  query: ({ postId }) => ({ url: `/posts/${postId}/like`, method: 'POST' }),
+  query: ({ postId }) => ({ url: `/posts/${postId}/like`, method: "POST" }),
   async onQueryStarted({ postId }, { dispatch, queryFulfilled }) {
     // 1. Instantly update UI cache
     const patchResult = dispatch(
-      api.util.updateQueryData('getPostById', postId, (draft) => {
+      api.util.updateQueryData("getPostById", postId, (draft) => {
         draft.isLiked = !draft.isLiked;
         draft.likesCount += draft.isLiked ? 1 : -1;
-      })
+      }),
     );
     try {
       await queryFulfilled;
@@ -1542,8 +1520,7 @@ likePost: builder.mutation({
       patchResult.undo();
     }
   },
-})
-
+});
 ```
 
 ---
@@ -1592,13 +1569,12 @@ Unlike **tag invalidation** (which triggers a secondary GET network request to f
 When creating a new comment, the server generates a unique `id` and a `createdAt` timestamp. We wait for the server response, then append the newly returned comment directly into the cached comments list.
 
 ```javascript
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const commentApi = createApi({
-  reducerPath: 'commentApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
+  reducerPath: "commentApi",
+  baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
   endpoints: (builder) => ({
-    
     // 1. Query Endpoint: Fetches list of comments for a post
     getCommentsByPostId: builder.query({
       query: (postId) => `/posts/${postId}/comments`,
@@ -1608,7 +1584,7 @@ export const commentApi = createApi({
     addComment: builder.mutation({
       query: ({ postId, content }) => ({
         url: `/posts/${postId}/comments`,
-        method: 'POST',
+        method: "POST",
         body: { content },
       }),
       async onQueryStarted({ postId }, { dispatch, queryFulfilled }) {
@@ -1619,13 +1595,13 @@ export const commentApi = createApi({
           // STEP 2: Update the 'getCommentsByPostId' cache directly with server data
           dispatch(
             commentApi.util.updateQueryData(
-              'getCommentsByPostId',
+              "getCommentsByPostId",
               postId, // Must match the query argument used by the query hook
               (draftComments) => {
                 // Safely push the server-validated comment into the Immer draft
                 draftComments.push(newComment);
-              }
-            )
+              },
+            ),
           );
         } catch {
           // STEP 3: If the mutation fails, queryFulfilled throws an error.
@@ -1634,12 +1610,11 @@ export const commentApi = createApi({
         }
       },
     }),
-
   }),
 });
 
-export const { useGetCommentsByPostIdQuery, useAddCommentMutation } = commentApi;
-
+export const { useGetCommentsByPostIdQuery, useAddCommentMutation } =
+  commentApi;
 ```
 
 ---
@@ -1699,21 +1674,21 @@ npm install async-mutex
 
 ```javascript
 // api/baseQueryWithReauth.js
-import { fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Mutex } from 'async-mutex';
-import { tokenReceived, loggedOut } from '../features/auth/authSlice';
+import { fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { Mutex } from "async-mutex";
+import { tokenReceived, loggedOut } from "../features/auth/authSlice";
 
 // Create a mutex instance to lock concurrent refresh attempts
 const mutex = new Mutex();
 
 // 1. Standard baseQuery with header injection
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl: 'https://api.example.com',
+  baseUrl: "https://api.example.com",
   prepareHeaders: (headers, { getState }) => {
     // Retrieve token from Redux auth state
     const token = getState().auth.accessToken;
     if (token) {
-      headers.set('authorization', `Bearer ${token}`);
+      headers.set("authorization", `Bearer ${token}`);
     }
     return headers;
   },
@@ -1739,12 +1714,12 @@ export const baseQueryWithReauth = async (args, api, extraOptions) => {
         // Attempt to refresh the access token
         const refreshResult = await rawBaseQuery(
           {
-            url: '/auth/refresh',
-            method: 'POST',
+            url: "/auth/refresh",
+            method: "POST",
             body: { refreshToken },
           },
           api,
-          extraOptions
+          extraOptions,
         );
 
         if (refreshResult.data) {
@@ -1770,7 +1745,6 @@ export const baseQueryWithReauth = async (args, api, extraOptions) => {
 
   return result;
 };
-
 ```
 
 ---
@@ -1781,22 +1755,21 @@ Pass `baseQueryWithReauth` as the `baseQuery` option when initializing your API 
 
 ```javascript
 // api/apiSlice.js
-import { createApi } from '@reduxjs/toolkit/query/react';
-import { baseQueryWithReauth } from './baseQueryWithReauth';
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQueryWithReauth } from "./baseQueryWithReauth";
 
 export const apiSlice = createApi({
-  reducerPath: 'api',
+  reducerPath: "api",
   baseQuery: baseQueryWithReauth, // Use custom wrapper
-  tagTypes: ['User', 'Post'],
+  tagTypes: ["User", "Post"],
   endpoints: (builder) => ({
     getUserProfile: builder.query({
-      query: () => '/user/profile',
+      query: () => "/user/profile",
     }),
   }),
 });
 
 export const { useGetUserProfileQuery } = apiSlice;
-
 ```
 
 ---
@@ -1870,21 +1843,21 @@ npm install async-mutex
 
 ```javascript
 // api/baseQueryWithReauth.js
-import { fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { Mutex } from 'async-mutex';
-import { tokenReceived, loggedOut } from '../features/auth/authSlice';
+import { fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { Mutex } from "async-mutex";
+import { tokenReceived, loggedOut } from "../features/auth/authSlice";
 
 // Create a mutex instance to lock concurrent refresh attempts
 const mutex = new Mutex();
 
 // 1. Standard baseQuery with header injection
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl: 'https://api.example.com',
+  baseUrl: "https://api.example.com",
   prepareHeaders: (headers, { getState }) => {
     // Retrieve token from Redux auth state
     const token = getState().auth.accessToken;
     if (token) {
-      headers.set('authorization', `Bearer ${token}`);
+      headers.set("authorization", `Bearer ${token}`);
     }
     return headers;
   },
@@ -1910,12 +1883,12 @@ export const baseQueryWithReauth = async (args, api, extraOptions) => {
         // Attempt to refresh the access token
         const refreshResult = await rawBaseQuery(
           {
-            url: '/auth/refresh',
-            method: 'POST',
+            url: "/auth/refresh",
+            method: "POST",
             body: { refreshToken },
           },
           api,
-          extraOptions
+          extraOptions,
         );
 
         if (refreshResult.data) {
@@ -1941,7 +1914,6 @@ export const baseQueryWithReauth = async (args, api, extraOptions) => {
 
   return result;
 };
-
 ```
 
 ---
@@ -1952,22 +1924,21 @@ Pass `baseQueryWithReauth` as the `baseQuery` option when initializing your API 
 
 ```javascript
 // api/apiSlice.js
-import { createApi } from '@reduxjs/toolkit/query/react';
-import { baseQueryWithReauth } from './baseQueryWithReauth';
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQueryWithReauth } from "./baseQueryWithReauth";
 
 export const apiSlice = createApi({
-  reducerPath: 'api',
+  reducerPath: "api",
   baseQuery: baseQueryWithReauth, // Use custom wrapper
-  tagTypes: ['User', 'Post'],
+  tagTypes: ["User", "Post"],
   endpoints: (builder) => ({
     getUserProfile: builder.query({
-      query: () => '/user/profile',
+      query: () => "/user/profile",
     }),
   }),
 });
 
 export const { useGetUserProfileQuery } = apiSlice;
-
 ```
 
 ---
@@ -2021,4 +1992,3 @@ Handling **pagination** or **infinite scroll** in RTK Query can be approached in
 While the built-in `merge` API handles standard infinite scrolling out of the box, `updateQueryData` is used when you need **manual cache manipulation**—such as inserting a newly created item at the top of an infinite list or removing a deleted item without triggering a full refetch.
 
 ---
-

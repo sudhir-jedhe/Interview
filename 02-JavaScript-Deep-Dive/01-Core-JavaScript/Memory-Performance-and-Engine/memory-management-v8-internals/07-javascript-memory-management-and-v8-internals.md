@@ -115,7 +115,7 @@ RangeError: Maximum call stack size exceeded
 
 ### **Real-world example: accidental recursive React function**
 
-```jsx
+```js
 function UserProfile() {
   function loadProfile() {
     loadProfile(); // Incorrect: calls itself indefinitely
@@ -148,7 +148,7 @@ function createUser() {
   const user = {
     name: "Sudhir",
     role: "Developer",
-    skills: ["React", "JavaScript"]
+    skills: ["React", "JavaScript"],
   };
 
   return user;
@@ -262,7 +262,7 @@ JavaScript developers generally do not call `free()` or manually delete allocate
 function createEmployee() {
   const employee = {
     name: "John",
-    department: "IT"
+    department: "IT",
   };
 }
 
@@ -276,7 +276,7 @@ After the function finishes, if no other reachable reference points to the emplo
 ```js
 let employee = {
   name: "John",
-  department: "IT"
+  department: "IT",
 };
 
 let manager = employee;
@@ -326,12 +326,12 @@ The collector identifies unmarked objects and reclaims memory that is no longer 
 
 ```js
 let employee = {
-  name: "John"
+  name: "John",
 };
 
 let manager = {
   name: "David",
-  employee: employee
+  employee: employee,
 };
 
 employee = null;
@@ -385,9 +385,9 @@ For example:
 
 ```js
 function calculateTotal(items) {
-  const result = items.map(item => ({
+  const result = items.map((item) => ({
     id: item.id,
-    total: item.price * item.quantity
+    total: item.price * item.quantity,
   }));
 
   return result;
@@ -577,7 +577,7 @@ A component that mounts and unmounts repeatedly must not leave unnecessary liste
 
 Incorrect:
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function WindowResize() {
@@ -595,7 +595,7 @@ The listener is never removed.
 
 Correct:
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function WindowResize() {
@@ -619,7 +619,7 @@ export default WindowResize;
 
 ### **9.2 Cleanup for Intervals**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Timer() {
@@ -627,7 +627,7 @@ function Timer() {
 
   useEffect(() => {
     const timerId = setInterval(() => {
-      setCount(previous => previous + 1);
+      setCount((previous) => previous + 1);
     }, 1000);
 
     return () => clearInterval(timerId);
@@ -643,7 +643,7 @@ The cleanup runs when the component unmounts and before the effect is re-establi
 
 ### **9.3 Cleanup for API Requests**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Users() {
@@ -656,7 +656,7 @@ function Users() {
     async function loadUsers() {
       try {
         const response = await fetch("/api/users", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -681,7 +681,7 @@ function Users() {
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -834,7 +834,7 @@ function createUser(name, age) {
   return {
     name,
     age,
-    active: true
+    active: true,
   };
 }
 
@@ -847,14 +847,14 @@ Avoid unnecessarily creating objects with inconsistent property structures:
 ```js
 const user1 = {
   name: "John",
-  age: 30
+  age: 30,
 };
 
 user1.active = true;
 
 const user2 = {
   age: 35,
-  name: "David"
+  name: "David",
 };
 ```
 
@@ -1035,4 +1035,3 @@ It is automatically reattached to the document
 Correct
 
 The global array keeps the detached DOM node reachable.
-

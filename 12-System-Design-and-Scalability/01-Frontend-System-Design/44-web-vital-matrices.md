@@ -21,10 +21,10 @@ Auditing and optimizing Core Web Vitals (**LCP**, **INP**, and **CLS**) in a pro
 
 Field data captures real-world interactions (75th percentile of user sessions) and is the only data that impacts Google ranking and true user conversion.
 
-* **Metric Attribution Library:** Integrate Google's `web-vitals` library to log metric attributions directly to your analytics or telemetry APM (e.g., Datadog, New Relic, Grafana).
+- **Metric Attribution Library:** Integrate Google's `web-vitals` library to log metric attributions directly to your analytics or telemetry APM (e.g., Datadog, New Relic, Grafana).
 
 ```typescript
-import { onLCP, onINP, onCLS, Metric } from 'web-vitals';
+import { onLCP, onINP, onCLS, Metric } from "web-vitals";
 
 function sendToAnalytics(metric: Metric) {
   const body = JSON.stringify({
@@ -34,25 +34,24 @@ function sendToAnalytics(metric: Metric) {
     delta: metric.delta,
     id: metric.id,
     // Metric attribution helps pinpoint exact DOM nodes causing issues
-    attribution: (metric as any).attribution, 
+    attribution: (metric as any).attribution,
   });
 
   // Use sendBeacon to ensure telemetry delivers even during page unload
   if (navigator.sendBeacon) {
-    navigator.sendBeacon('/api/analytics/vitals', body);
+    navigator.sendBeacon("/api/analytics/vitals", body);
   }
 }
 
 onLCP(sendToAnalytics);
 onINP(sendToAnalytics);
 onCLS(sendToAnalytics);
-
 ```
 
 ### Lab Data Strategy (Synthetic Debugging)
 
-* **Chrome DevTools Performance Panel:** Record user interactions to inspect CPU task duration, layout shifts, and main-thread blocking calls.
-* **Performance Observer API:** Programmatically log performance entries during local development or staging E2E tests.
+- **Chrome DevTools Performance Panel:** Record user interactions to inspect CPU task duration, layout shifts, and main-thread blocking calls.
+- **Performance Observer API:** Programmatically log performance entries during local development or staging E2E tests.
 
 ---
 
@@ -80,32 +79,36 @@ $$\text{LCP} = \text{TTFB} + \text{Resource Load Delay} + \text{Resource Load Du
 
 1. **Eliminate Resource Load Delay (Pre-discover LCP Image):**
 
-* **Issue:** If an LCP image is defined inside a CSS file or lazy-loaded via JS, the browser can't discover it until CSS/JS parses.
-* **Fix:** Expose the image URL in HTML or pre-load it in `<head>`.
+- **Issue:** If an LCP image is defined inside a CSS file or lazy-loaded via JS, the browser can't discover it until CSS/JS parses.
+- **Fix:** Expose the image URL in HTML or pre-load it in `<head>`.
 
 ```html
 <!-- High-priority pre-loading for LCP Hero image -->
-<link rel="preload" fetchpriority="high" as="image" href="/hero.webp" type="image/webp">
-
+<link
+  rel="preload"
+  fetchpriority="high"
+  as="image"
+  href="/hero.webp"
+  type="image/webp"
+/>
 ```
 
 1. **Disable Lazy-Loading on the LCP Element:**
 
-* Never apply `loading="lazy"` to LCP images. Set `fetchpriority="high"` directly on the `<img>` tag:
+- Never apply `loading="lazy"` to LCP images. Set `fetchpriority="high"` directly on the `<img>` tag:
 
 ```html
 <img src="/hero.webp" alt="Hero Banner" fetchpriority="high" loading="eager" />
-
 ```
 
 1. **Optimize TTFB & Edge Delivery:**
 
-* Cache static HTML at the CDN Edge (e.g., Cloudflare Workers, Fastly).
-* Utilize `Server-Timing` headers to identify backend database latency vs. edge latency.
+- Cache static HTML at the CDN Edge (e.g., Cloudflare Workers, Fastly).
+- Utilize `Server-Timing` headers to identify backend database latency vs. edge latency.
 
 1. **Serve Modern Formats with Responsive Srcset:**
 
-* Serve WebP/AVIF images scaled to the user's viewport width to minimize byte transfers.
+- Serve WebP/AVIF images scaled to the user's viewport width to minimize byte transfers.
 
 ---
 
@@ -128,7 +131,7 @@ $$\text{INP} = \text{Input Delay} + \text{Processing Duration} + \text{Presentat
 
 1. **Break Up Long Tasks ($\gt$ 50ms):**
 
-* Yield execution back to the main thread during heavy JavaScript processing using `scheduler.yield()` or `setTimeout`.
+- Yield execution back to the main thread during heavy JavaScript processing using `scheduler.yield()` or `setTimeout`.
 
 ```typescript
 async function processLargeDataset(items: Array<any>) {
@@ -137,7 +140,7 @@ async function processLargeDataset(items: Array<any>) {
 
     // Periodically yield control back to the main thread every 50ms
     if (i % 100 === 0 && performance.now() - lastYield > 50) {
-      if ('scheduler' in window && 'yield' in (window as any).scheduler) {
+      if ("scheduler" in window && "yield" in (window as any).scheduler) {
         await (window as any).scheduler.yield();
       } else {
         await new Promise((resolve) => setTimeout(resolve, 0));
@@ -146,14 +149,13 @@ async function processLargeDataset(items: Array<any>) {
     }
   }
 }
-
 ```
 
 1. **Optimize React Render Cycles:**
 
-* Wrap non-urgent state updates in `startTransition` to allow browser paints to interrupt heavy re-renders.
+- Wrap non-urgent state updates in `startTransition` to allow browser paints to interrupt heavy re-renders.
 
-```tsx
+```js
 import { useState, useTransition } from 'react';
 
 function FilterList() {
@@ -177,7 +179,7 @@ function FilterList() {
 
 1. **Avoid Layout Thrashing:**
 
-* Batch DOM read and write operations. Reading `element.offsetHeight` immediately after setting `element.style.width` forces a synchronous layout calculation inside the event handler.
+- Batch DOM read and write operations. Reading `element.offsetHeight` immediately after setting `element.style.width` forces a synchronous layout calculation inside the event handler.
 
 ---
 
@@ -189,7 +191,7 @@ CLS measures visual stability by calculating unexpected layout shifts that occur
 
 1. **Explicit Dimensions on Images & Media:**
 
-* Always define `width` and `height` attributes or use CSS `aspect-ratio` to ensure the browser reserves correct layout space *before* assets download.
+- Always define `width` and `height` attributes or use CSS `aspect-ratio` to ensure the browser reserves correct layout space _before_ assets download.
 
 ```css
 .card-image {
@@ -197,40 +199,37 @@ CLS measures visual stability by calculating unexpected layout shifts that occur
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
-
 ```
 
 1. **Reserve Space for Dynamic UI Content (Ads, Banners, Skeletons):**
 
-* Reserve min-height spaces for asynchronous content (like banner ads, cookie notices, or live chat widgets).
+- Reserve min-height spaces for asynchronous content (like banner ads, cookie notices, or live chat widgets).
 
 ```html
 <!-- Reserve container space so page content below doesn't jump when ad loads -->
 <div id="ad-slot-header" style="min-height: 90px; background-color: #f3f4f6;">
   <!-- Dynamically injected ad -->
 </div>
-
 ```
 
 1. **Font Rendering & FOUT/FOIT Prevention:**
 
-* Custom web fonts cause layout shifts when swapping from fallback system fonts to downloaded web fonts. Use `font-display: swap` paired with metric overrides (`size-adjust`, `ascent-override`) to match fallback font geometry.
+- Custom web fonts cause layout shifts when swapping from fallback system fonts to downloaded web fonts. Use `font-display: swap` paired with metric overrides (`size-adjust`, `ascent-override`) to match fallback font geometry.
 
 ```css
 @font-face {
-  font-family: 'CustomFont';
-  src: url('/fonts/custom.woff2') format('woff2');
+  font-family: "CustomFont";
+  src: url("/fonts/custom.woff2") format("woff2");
   font-display: swap;
 }
 
 /* Matches fallback font metric size to prevent visual jump on font swap */
 @font-face {
-  font-family: 'FallbackFont';
-  src: local('Arial');
+  font-family: "FallbackFont";
+  src: local("Arial");
   ascent-override: 90%;
   size-adjust: 98%;
 }
-
 ```
 
 ---
@@ -273,47 +272,46 @@ module.exports = {
   ci: {
     collect: {
       // Command to start your production preview server
-      startServerCommand: 'npm run preview',
+      startServerCommand: "npm run preview",
       // The local URL to run Lighthouse audits against
-      url: ['http://localhost:3000/'],
+      url: ["http://localhost:3000/"],
       // Run 3 passes to average out execution noise
       numberOfRuns: 3,
       settings: {
         // Run mobile emulation by default (stricter CPU/throttling)
-        preset: 'desktop', 
+        preset: "desktop",
       },
     },
     assert: {
       assertions: {
         // Ensure overall category scores pass minimum thresholds
-        'categories:performance': ['error', { minScore: 0.9 }],
-        'categories:accessibility': ['error', { minScore: 0.95 }],
+        "categories:performance": ["error", { minScore: 0.9 }],
+        "categories:accessibility": ["error", { minScore: 0.95 }],
 
         // CORE WEB VITALS PERFORMANCE BUDGETS
         // Largest Contentful Paint (LCP) <= 2500ms
-        'largest-contentful-paint': ['error', { maxNumericValue: 2500 }],
-        
+        "largest-contentful-paint": ["error", { maxNumericValue: 2500 }],
+
         // Interaction to Next Paint (INP) <= 200ms
-        'interaction-to-next-paint': ['error', { maxNumericValue: 200 }],
-        
+        "interaction-to-next-paint": ["error", { maxNumericValue: 200 }],
+
         // Cumulative Layout Shift (CLS) <= 0.1
-        'cumulative-layout-shift': ['error', { maxNumericValue: 0.1 }],
-        
+        "cumulative-layout-shift": ["error", { maxNumericValue: 0.1 }],
+
         // Total Blocking Time (TBT) <= 200ms
-        'total-blocking-time': ['error', { maxNumericValue: 200 }],
+        "total-blocking-time": ["error", { maxNumericValue: 200 }],
 
         // ASSET BUNDLE BUDGETS
         // Enforce max JavaScript bundle size across all assets (in bytes)
-        'resource-summary:script:size': ['error', { maxNumericValue: 300000 }], // 300 KB max
+        "resource-summary:script:size": ["error", { maxNumericValue: 300000 }], // 300 KB max
       },
     },
     upload: {
       // Upload report artifact directly to GitHub PR summary
-      target: 'temporary-public-storage',
+      target: "temporary-public-storage",
     },
   },
 };
-
 ```
 
 ---
@@ -342,7 +340,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
+          cache: "npm"
 
       - name: Install Dependencies
         run: npm ci
@@ -356,7 +354,6 @@ jobs:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
         run: |
           npx @lhci/cli@0.13.x autorun
-
 ```
 
 ---

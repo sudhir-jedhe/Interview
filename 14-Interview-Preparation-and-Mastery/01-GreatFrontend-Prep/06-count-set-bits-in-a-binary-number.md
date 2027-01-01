@@ -14,7 +14,6 @@ function countSetBits(n: number): number {
 
   return count;
 }
-
 ```
 
 Here is how to count set bits (the number of `1` bits, also called **Hamming weight**) in JavaScript.
@@ -35,8 +34,7 @@ function countSetBits(n) {
 
 // Examples:
 console.log(countSetBits(13)); // 3  (13 in binary is 1101)
-console.log(countSetBits(0));  // 0
-
+console.log(countSetBits(0)); // 0
 ```
 
 ### 2. Using `BigInt` (Arbitrary-precision / Large Integers)
@@ -47,7 +45,9 @@ Standard JavaScript bitwise operators truncate numbers to **32-bit** signed inte
 function countSetBitsBig(n) {
   let num = BigInt(n);
   if (num < 0n) {
-    throw new RangeError("Expected a non-negative integer for arbitrary-precision bit counting.");
+    throw new RangeError(
+      "Expected a non-negative integer for arbitrary-precision bit counting.",
+    );
   }
   let count = 0;
   while (num > 0n) {
@@ -58,13 +58,12 @@ function countSetBitsBig(n) {
 }
 
 console.log(countSetBitsBig(9007199254740991)); // 53 (Number.MAX_SAFE_INTEGER)
-
 ```
 
 ### Complexity
 
-* **Time Complexity:** $O(k)$, where $k$ is the number of set bits (at most $32$ for 32-bit integers).
-* **Space Complexity:** $O(1)$.
+- **Time Complexity:** $O(k)$, where $k$ is the number of set bits (at most $32$ for 32-bit integers).
+- **Space Complexity:** $O(1)$.
 
 ---
 
@@ -101,7 +100,6 @@ function search(nums: number[], target: number): number {
 
   return -1;
 }
-
 ```
 
 ---
@@ -119,7 +117,6 @@ function missingNumber(nums: number[]): number {
 
   return expectedSum - actualSum;
 }
-
 ```
 
 ---
@@ -152,7 +149,6 @@ function hasCycle(head: ListNode | null): boolean {
 
   return false;
 }
-
 ```
 
 ---
@@ -179,7 +175,6 @@ function findMin(nums: number[]): number {
 
   return nums[left];
 }
-
 ```
 
 ---
@@ -192,13 +187,12 @@ function findMin(nums: number[]): number {
 function getSum(a: number, b: number): number {
   while (b !== 0) {
     const carry = (a & b) << 1; // Compute carry bits
-    a = a ^ b;                  // XOR sum without carry
-    b = carry;                  // Shift carry for next iteration
+    a = a ^ b; // XOR sum without carry
+    b = carry; // Shift carry for next iteration
   }
 
   return a;
 }
-
 ```
 
 ### 1. `useClickAnywhere`
@@ -206,7 +200,7 @@ function getSum(a: number, b: number): number {
 > **Problem Statement:** Implement a hook that handles click events anywhere in the window.
 
 ```typescript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 export function useClickAnywhere(handler: (event: MouseEvent) => void): void {
   const savedHandler = useRef(handler);
@@ -220,13 +214,12 @@ export function useClickAnywhere(handler: (event: MouseEvent) => void): void {
       savedHandler.current(event);
     };
 
-    window.addEventListener('click', listener);
+    window.addEventListener("click", listener);
     return () => {
-      window.removeEventListener('click', listener);
+      window.removeEventListener("click", listener);
     };
   }, []);
 }
-
 ```
 
 ---
@@ -236,11 +229,11 @@ export function useClickAnywhere(handler: (event: MouseEvent) => void): void {
 > **Problem Statement:** Implement a hook that detects clicks outside of a specified element.
 
 ```typescript
-import { useEffect, useRef, RefObject } from 'react';
+import { useEffect, useRef, RefObject } from "react";
 
 export function useClickOutside<T extends HTMLElement>(
   ref: RefObject<T | null>,
-  handler: (event: MouseEvent | TouchEvent) => void
+  handler: (event: MouseEvent | TouchEvent) => void,
 ): void {
   const savedHandler = useRef(handler);
 
@@ -257,16 +250,15 @@ export function useClickOutside<T extends HTMLElement>(
       savedHandler.current(event);
     };
 
-    document.addEventListener('mousedown', listener);
-    document.addEventListener('touchstart', listener);
+    document.addEventListener("mousedown", listener);
+    document.addEventListener("touchstart", listener);
 
     return () => {
-      document.removeEventListener('mousedown', listener);
-      document.removeEventListener('touchstart', listener);
+      document.removeEventListener("mousedown", listener);
+      document.removeEventListener("touchstart", listener);
     };
   }, [ref]);
 }
-
 ```
 
 ---
@@ -276,7 +268,7 @@ export function useClickOutside<T extends HTMLElement>(
 > **Problem Statement:** Implement a hook that debounces a value.
 
 ```typescript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useDebounce<T>(value: T, delay: number): T {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -293,7 +285,6 @@ export function useDebounce<T>(value: T, delay: number): T {
 
   return debouncedValue;
 }
-
 ```
 
 ---
@@ -303,7 +294,7 @@ export function useDebounce<T>(value: T, delay: number): T {
 > **Problem Statement:** Implement a hook that runs an effect only once.
 
 ```typescript
-import { useEffect, useRef, EffectCallback } from 'react';
+import { useEffect, useRef, EffectCallback } from "react";
 
 export function useEffectOnce(effect: EffectCallback): void {
   const effectRef = useRef(effect);
@@ -323,7 +314,6 @@ export function useEffectOnce(effect: EffectCallback): void {
     };
   }, []);
 }
-
 ```
 
 ---
@@ -333,28 +323,28 @@ export function useEffectOnce(effect: EffectCallback): void {
 > **Problem Statement:** Implement a hook that subscribes to browser events.
 
 ```typescript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 export function useEventListener<K extends keyof WindowEventMap>(
   eventName: K,
   handler: (event: WindowEventMap[K]) => void,
   element?: undefined,
-  options?: boolean | AddEventListenerOptions
+  options?: boolean | AddEventListenerOptions,
 ): void;
 export function useEventListener<
   K extends keyof HTMLElementEventMap,
-  T extends HTMLElement = HTMLElement
+  T extends HTMLElement = HTMLElement,
 >(
   eventName: K,
   handler: (event: HTMLElementEventMap[K]) => void,
   element: React.RefObject<T | null> | T | null,
-  options?: boolean | AddEventListenerOptions
+  options?: boolean | AddEventListenerOptions,
 ): void;
 export function useEventListener(
   eventName: string,
   handler: (event: Event) => void,
   element?: any,
-  options?: boolean | AddEventListenerOptions
+  options?: boolean | AddEventListenerOptions,
 ): void {
   const savedHandler = useRef(handler);
 
@@ -364,7 +354,7 @@ export function useEventListener(
 
   useEffect(() => {
     const targetElement: EventTarget =
-      element && 'current' in element ? element.current : element || window;
+      element && "current" in element ? element.current : element || window;
 
     if (!targetElement?.addEventListener) return;
 
@@ -377,7 +367,6 @@ export function useEventListener(
     };
   }, [eventName, element, options]);
 }
-
 ```
 
 ---
@@ -387,11 +376,11 @@ export function useEventListener(
 > **Problem Statement:** Implement a hook that enables focusing an element programmatically.
 
 ```typescript
-import { useRef, useCallback, RefObject } from 'react';
+import { useRef, useCallback, RefObject } from "react";
 
 export function useFocus<T extends HTMLElement = HTMLElement>(): [
   RefObject<T | null>,
-  () => void
+  () => void,
 ] {
   const ref = useRef<T | null>(null);
 
@@ -401,7 +390,6 @@ export function useFocus<T extends HTMLElement = HTMLElement>(): [
 
   return [ref, setFocus];
 }
-
 ```
 
 ### 1. `useThrottle`
@@ -409,7 +397,7 @@ export function useFocus<T extends HTMLElement = HTMLElement>(): [
 > **Problem Statement:** Implement a hook that throttles a value.
 
 ```typescript
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 
 export function useThrottle<T>(value: T, interval: number = 500): T {
   const [throttledValue, setThrottledValue] = useState<T>(value);
@@ -433,7 +421,6 @@ export function useThrottle<T>(value: T, interval: number = 500): T {
 
   return throttledValue;
 }
-
 ```
 
 ---
@@ -443,22 +430,21 @@ export function useThrottle<T>(value: T, interval: number = 500): T {
 > **Problem Statement:** Implement a hook that manages a boolean toggle state.
 
 ```typescript
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 export function useToggle(
-  defaultValue: boolean = false
+  defaultValue: boolean = false,
 ): [boolean, (value?: boolean) => void] {
   const [value, setValue] = useState<boolean>(defaultValue);
 
   const toggle = useCallback((customValue?: boolean) => {
     setValue((current) =>
-      typeof customValue === 'boolean' ? customValue : !current
+      typeof customValue === "boolean" ? customValue : !current,
     );
   }, []);
 
   return [value, toggle];
 }
-
 ```
 
 ---
@@ -468,7 +454,7 @@ export function useToggle(
 > **Problem Statement:** Implement a hook that returns the current height and width of the window.
 
 ```typescript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 interface WindowSize {
   width: number;
@@ -477,8 +463,8 @@ interface WindowSize {
 
 export function useWindowSize(): WindowSize {
   const [windowSize, setWindowSize] = useState<WindowSize>(() => ({
-    width: typeof window !== 'undefined' ? window.innerWidth : 0,
-    height: typeof window !== 'undefined' ? window.innerHeight : 0,
+    width: typeof window !== "undefined" ? window.innerWidth : 0,
+    height: typeof window !== "undefined" ? window.innerHeight : 0,
   }));
 
   useEffect(() => {
@@ -489,15 +475,14 @@ export function useWindowSize(): WindowSize {
       });
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
     handleResize(); // Initial measurement
 
-    return () => window.removeEventListener('resize', handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return windowSize;
 }
-
 ```
 
 ---
@@ -531,7 +516,6 @@ export function lengthOfLIS(nums: number[]): number {
 
   return tails.length;
 }
-
 ```
 
 ---
@@ -555,7 +539,6 @@ export function coinChange(coins: number[], amount: number): number {
 
   return dp[amount] === Infinity ? -1 : dp[amount];
 }
-
 ```
 
 ---
@@ -587,7 +570,6 @@ export function leastInterval(tasks: string[], n: number): number {
 
   return Math.max(tasks.length, emptySlots);
 }
-
 ```
 
 ### 1. Mini Object-Relational Mapper (Basic CRUD)
@@ -606,7 +588,9 @@ class ModelDelegate<T extends { id: string | number }> {
     return record;
   }
 
-  async findUnique(args: { where: { id: string | number } }): Promise<T | null> {
+  async findUnique(args: {
+    where: { id: string | number };
+  }): Promise<T | null> {
     return this.records.get(args.where.id) ?? null;
   }
 
@@ -615,13 +599,16 @@ class ModelDelegate<T extends { id: string | number }> {
     if (!args?.where) return all;
 
     return all.filter((item) =>
-      Object.entries(args.where!).every(([k, v]) => item[k as keyof T] === v)
+      Object.entries(args.where!).every(([k, v]) => item[k as keyof T] === v),
     );
   }
 
-  async update(args: { where: { id: string | number }; data: Partial<T> }): Promise<T> {
+  async update(args: {
+    where: { id: string | number };
+    data: Partial<T>;
+  }): Promise<T> {
     const record = this.records.get(args.where.id);
-    if (!record) throw new Error('Record not found');
+    if (!record) throw new Error("Record not found");
 
     const updated = { ...record, ...args.data };
     this.records.set(args.where.id, updated);
@@ -630,7 +617,7 @@ class ModelDelegate<T extends { id: string | number }> {
 
   async delete(args: { where: { id: string | number } }): Promise<T> {
     const record = this.records.get(args.where.id);
-    if (!record) throw new Error('Record not found');
+    if (!record) throw new Error("Record not found");
 
     this.records.delete(args.where.id);
     return record;
@@ -646,7 +633,6 @@ export class MiniORM {
     }
   }
 }
-
 ```
 
 ---
@@ -678,7 +664,7 @@ type ComplexWhere<T> = {
 };
 
 type OrderBy<T> = {
-  [K in keyof T]?: 'asc' | 'desc';
+  [K in keyof T]?: "asc" | "desc";
 };
 
 export class AdvancedModelDelegate<T extends { id: string | number }> {
@@ -692,7 +678,7 @@ export class AdvancedModelDelegate<T extends { id: string | number }> {
 
   private matchesCondition(val: any, cond: any): boolean {
     if (cond === undefined) return true;
-    if (typeof cond !== 'object' || cond === null || Array.isArray(cond)) {
+    if (typeof cond !== "object" || cond === null || Array.isArray(cond)) {
       return val === cond;
     }
 
@@ -704,9 +690,12 @@ export class AdvancedModelDelegate<T extends { id: string | number }> {
     if (ops.gte !== undefined && val < ops.gte) return false;
     if (ops.lt !== undefined && val >= ops.lt) return false;
     if (ops.lte !== undefined && val > ops.lte) return false;
-    if (ops.contains !== undefined && !String(val).includes(ops.contains)) return false;
-    if (ops.startsWith !== undefined && !String(val).startsWith(ops.startsWith)) return false;
-    if (ops.endsWith !== undefined && !String(val).endsWith(ops.endsWith)) return false;
+    if (ops.contains !== undefined && !String(val).includes(ops.contains))
+      return false;
+    if (ops.startsWith !== undefined && !String(val).startsWith(ops.startsWith))
+      return false;
+    if (ops.endsWith !== undefined && !String(val).endsWith(ops.endsWith))
+      return false;
 
     return true;
   }
@@ -714,12 +703,14 @@ export class AdvancedModelDelegate<T extends { id: string | number }> {
   private evaluateWhere(item: T, where?: ComplexWhere<T>): boolean {
     if (!where) return true;
 
-    if (where.AND && !where.AND.every((w) => this.evaluateWhere(item, w))) return false;
-    if (where.OR && !where.OR.some((w) => this.evaluateWhere(item, w))) return false;
+    if (where.AND && !where.AND.every((w) => this.evaluateWhere(item, w)))
+      return false;
+    if (where.OR && !where.OR.some((w) => this.evaluateWhere(item, w)))
+      return false;
     if (where.NOT && this.evaluateWhere(item, where.NOT)) return false;
 
     for (const [key, cond] of Object.entries(where)) {
-      if (['AND', 'OR', 'NOT'].includes(key)) continue;
+      if (["AND", "OR", "NOT"].includes(key)) continue;
       if (!this.matchesCondition(item[key as keyof T], cond)) return false;
     }
 
@@ -733,14 +724,17 @@ export class AdvancedModelDelegate<T extends { id: string | number }> {
     take?: number;
   }): Promise<T[]> {
     let list = Array.from(this.records.values()).filter((item) =>
-      this.evaluateWhere(item, args?.where)
+      this.evaluateWhere(item, args?.where),
     );
 
     if (args?.orderBy) {
-      const [field, direction] = Object.entries(args.orderBy)[0] as [keyof T, 'asc' | 'desc'];
+      const [field, direction] = Object.entries(args.orderBy)[0] as [
+        keyof T,
+        "asc" | "desc",
+      ];
       list.sort((a, b) => {
-        if (a[field] < b[field]) return direction === 'asc' ? -1 : 1;
-        if (a[field] > b[field]) return direction === 'asc' ? 1 : -1;
+        if (a[field] < b[field]) return direction === "asc" ? -1 : 1;
+        if (a[field] > b[field]) return direction === "asc" ? 1 : -1;
         return 0;
       });
     }
@@ -751,7 +745,6 @@ export class AdvancedModelDelegate<T extends { id: string | number }> {
     return list;
   }
 }
-
 ```
 
 ---
@@ -766,7 +759,7 @@ export interface SchemaConfig {
     [modelName: string]: {
       relations?: {
         [relationName: string]: {
-          type: 'hasMany' | 'belongsTo';
+          type: "hasMany" | "belongsTo";
           targetModel: string;
           foreignKey: string;
           referenceKey?: string; // default 'id'
@@ -817,13 +810,13 @@ export class RelationalORM {
             const targetTable = this.tables.get(rel.targetModel)!;
             const targetRows = Array.from(targetTable.values());
 
-            if (rel.type === 'belongsTo') {
+            if (rel.type === "belongsTo") {
               const refId = row[rel.foreignKey];
               result[relName] = targetTable.get(refId) ?? null;
-            } else if (rel.type === 'hasMany') {
-              const ownKey = rel.referenceKey || 'id';
+            } else if (rel.type === "hasMany") {
+              const ownKey = rel.referenceKey || "id";
               result[relName] = targetRows.filter(
-                (tr) => tr[rel.foreignKey] === row[ownKey]
+                (tr) => tr[rel.foreignKey] === row[ownKey],
               );
             }
           }
@@ -845,7 +838,6 @@ export class RelationalORM {
     };
   }
 }
-
 ```
 
 ---
@@ -858,7 +850,7 @@ export class RelationalORM {
 export interface StyleRange {
   start: number;
   end: number;
-  style: 'b' | 'i' | 'u' | 'em' | 'strong' | 's' | string;
+  style: "b" | "i" | "u" | "em" | "strong" | "s" | string;
 }
 
 export function richTextToHTML(text: string, ranges: StyleRange[]): string {
@@ -879,7 +871,7 @@ export function richTextToHTML(text: string, ranges: StyleRange[]): string {
     tagClose.get(clampedEnd)!.push(style);
   }
 
-  let html = '';
+  let html = "";
   const activeStack: string[] = [];
 
   for (let i = 0; i <= text.length; i++) {
@@ -914,9 +906,9 @@ export function richTextToHTML(text: string, ranges: StyleRange[]): string {
     // 3. Append current character
     if (i < text.length) {
       const char = text[i];
-      if (char === '&') html += '&amp;';
-      else if (char === '<') html += '&lt;';
-      else if (char === '>') html += '&gt;';
+      if (char === "&") html += "&amp;";
+      else if (char === "<") html += "&lt;";
+      else if (char === ">") html += "&gt;";
       else html += char;
     }
   }
@@ -928,7 +920,6 @@ export function richTextToHTML(text: string, ranges: StyleRange[]): string {
 
   return html;
 }
-
 ```
 
 ### 1. `useHover`
@@ -936,11 +927,11 @@ export function richTextToHTML(text: string, ranges: StyleRange[]): string {
 > **Problem Statement:** Implement a hook that tracks whether an element is being hovered.
 
 ```typescript
-import { useState, useRef, useEffect, RefObject } from 'react';
+import { useState, useRef, useEffect, RefObject } from "react";
 
 export function useHover<T extends HTMLElement = HTMLElement>(): [
   RefObject<T | null>,
-  boolean
+  boolean,
 ] {
   const [isHovered, setIsHovered] = useState(false);
   const ref = useRef<T | null>(null);
@@ -952,18 +943,17 @@ export function useHover<T extends HTMLElement = HTMLElement>(): [
     const handleMouseEnter = () => setIsHovered(true);
     const handleMouseLeave = () => setIsHovered(false);
 
-    node.addEventListener('mouseenter', handleMouseEnter);
-    node.addEventListener('mouseleave', handleMouseLeave);
+    node.addEventListener("mouseenter", handleMouseEnter);
+    node.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
-      node.removeEventListener('mouseenter', handleMouseEnter);
-      node.removeEventListener('mouseleave', handleMouseLeave);
+      node.removeEventListener("mouseenter", handleMouseEnter);
+      node.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, []);
 
   return [ref, isHovered];
 }
-
 ```
 
 ---
@@ -973,19 +963,19 @@ export function useHover<T extends HTMLElement = HTMLElement>(): [
 > **Problem Statement:** Implement a hook that detects user inactivity.
 
 ```typescript
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 
 const DEFAULT_EVENTS: (keyof WindowEventMap)[] = [
-  'mousemove',
-  'mousedown',
-  'keydown',
-  'touchstart',
-  'scroll',
+  "mousemove",
+  "mousedown",
+  "keydown",
+  "touchstart",
+  "scroll",
 ];
 
 export function useIdle(
   ms: number = 60000,
-  events: (keyof WindowEventMap)[] = DEFAULT_EVENTS
+  events: (keyof WindowEventMap)[] = DEFAULT_EVENTS,
 ): boolean {
   const [isIdle, setIsIdle] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1020,7 +1010,6 @@ export function useIdle(
 
   return isIdle;
 }
-
 ```
 
 ---
@@ -1030,7 +1019,7 @@ export function useIdle(
 > **Problem Statement:** Implement a hook that manages a controlled input value and tracks its dirty and touched state.
 
 ```typescript
-import { useState, useCallback, ChangeEvent } from 'react';
+import { useState, useCallback, ChangeEvent } from "react";
 
 export interface InputControlOptions<T> {
   initialValue: T;
@@ -1039,7 +1028,7 @@ export interface InputControlOptions<T> {
 
 export function useInputControl<T extends string | number = string>(
   initialValue: T,
-  validate?: (value: T) => boolean
+  validate?: (value: T) => boolean,
 ) {
   const [value, setValue] = useState<T>(initialValue);
   const [isTouched, setIsTouched] = useState(false);
@@ -1048,14 +1037,14 @@ export function useInputControl<T extends string | number = string>(
   const onChange = useCallback(
     (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement> | T) => {
       const nextValue =
-        typeof e === 'object' && e !== null && 'target' in e
+        typeof e === "object" && e !== null && "target" in e
           ? (e.target.value as T)
           : e;
 
       setValue(nextValue);
       setIsDirty(nextValue !== initialValue);
     },
-    [initialValue]
+    [initialValue],
   );
 
   const onBlur = useCallback(() => {
@@ -1084,7 +1073,6 @@ export function useInputControl<T extends string | number = string>(
     reset,
   };
 }
-
 ```
 
 ---
@@ -1094,12 +1082,9 @@ export function useInputControl<T extends string | number = string>(
 > **Problem Statement:** Implement a hook that creates an interval that invokes a callback function at a specified delay.
 
 ```typescript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
-export function useInterval(
-  callback: () => void,
-  delay: number | null
-): void {
+export function useInterval(callback: () => void, delay: number | null): void {
   const savedCallback = useRef(callback);
 
   useEffect(() => {
@@ -1115,7 +1100,6 @@ export function useInterval(
     return () => clearInterval(id);
   }, [delay]);
 }
-
 ```
 
 ---
@@ -1125,12 +1109,12 @@ export function useInterval(
 > **Problem Statement:** Implement a hook that subscribes to keyboard events.
 
 ```typescript
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 
 export function useKeyPress(
   targetKey: string,
   onKeyDown?: (event: KeyboardEvent) => void,
-  onKeyUp?: (event: KeyboardEvent) => void
+  onKeyUp?: (event: KeyboardEvent) => void,
 ): boolean {
   const [keyPressed, setKeyPressed] = useState(false);
 
@@ -1157,18 +1141,17 @@ export function useKeyPress(
       }
     };
 
-    window.addEventListener('keydown', downHandler);
-    window.addEventListener('keyup', upHandler);
+    window.addEventListener("keydown", downHandler);
+    window.addEventListener("keyup", upHandler);
 
     return () => {
-      window.removeEventListener('keydown', downHandler);
-      window.removeEventListener('keyup', upHandler);
+      window.removeEventListener("keydown", downHandler);
+      window.removeEventListener("keyup", upHandler);
     };
   }, [targetKey]);
 
   return keyPressed;
 }
-
 ```
 
 ### 1. Palindromic Substrings
@@ -1188,13 +1171,12 @@ function countSubstrings(s: string): number {
   };
 
   for (let i = 0; i < s.length; i++) {
-    expandAroundCenter(i, i);     // Odd-length palindromes
+    expandAroundCenter(i, i); // Odd-length palindromes
     expandAroundCenter(i, i + 1); // Even-length palindromes
   }
 
   return count;
 }
-
 ```
 
 ---
@@ -1205,7 +1187,7 @@ function countSubstrings(s: string): number {
 
 ```typescript
 function minWindow(s: string, t: string): string {
-  if (s.length === 0 || t.length === 0) return '';
+  if (s.length === 0 || t.length === 0) return "";
 
   const targetCounts = new Map<string, number>();
   for (const char of t) {
@@ -1224,7 +1206,10 @@ function minWindow(s: string, t: string): string {
     const char = s[right];
     windowCounts.set(char, (windowCounts.get(char) || 0) + 1);
 
-    if (targetCounts.has(char) && windowCounts.get(char) === targetCounts.get(char)) {
+    if (
+      targetCounts.has(char) &&
+      windowCounts.get(char) === targetCounts.get(char)
+    ) {
       have++;
     }
 
@@ -1236,16 +1221,20 @@ function minWindow(s: string, t: string): string {
 
       const leftChar = s[left];
       windowCounts.set(leftChar, windowCounts.get(leftChar)! - 1);
-      if (targetCounts.has(leftChar) && windowCounts.get(leftChar)! < targetCounts.get(leftChar)!) {
+      if (
+        targetCounts.has(leftChar) &&
+        windowCounts.get(leftChar)! < targetCounts.get(leftChar)!
+      ) {
         have--;
       }
       left++;
     }
   }
 
-  return minLen === Infinity ? '' : s.slice(minWindowIndices[0], minWindowIndices[1] + 1);
+  return minLen === Infinity
+    ? ""
+    : s.slice(minWindowIndices[0], minWindowIndices[1] + 1);
 }
-
 ```
 
 ---
@@ -1259,7 +1248,7 @@ function groupAnagrams(strs: string[]): string[][] {
   const map = new Map<string, string[]>();
 
   for (const str of strs) {
-    const key = str.split('').sort().join('');
+    const key = str.split("").sort().join("");
     if (!map.has(key)) {
       map.set(key, []);
     }
@@ -1268,7 +1257,6 @@ function groupAnagrams(strs: string[]): string[][] {
 
   return Array.from(map.values());
 }
-
 ```
 
 ---
@@ -1281,15 +1269,15 @@ function groupAnagrams(strs: string[]): string[][] {
 function isBalanced(s: string): boolean {
   const stack: string[] = [];
   const matching: Record<string, string> = {
-    ')': '(',
-    '}': '{',
-    ']': '[',
+    ")": "(",
+    "}": "{",
+    "]": "[",
   };
 
   for (const char of s) {
-    if (char === '(' || char === '{' || char === '[') {
+    if (char === "(" || char === "{" || char === "[") {
       stack.push(char);
-    } else if (char === ')' || char === '}' || char === ']') {
+    } else if (char === ")" || char === "}" || char === "]") {
       if (stack.length === 0 || stack.pop() !== matching[char]) {
         return false;
       }
@@ -1298,7 +1286,6 @@ function isBalanced(s: string): boolean {
 
   return stack.length === 0;
 }
-
 ```
 
 ---
@@ -1325,7 +1312,7 @@ function exist(board: string[][], word: string): boolean {
     }
 
     const temp = board[r][c];
-    board[r][c] = '#'; // Mark cell as visited
+    board[r][c] = "#"; // Mark cell as visited
 
     const found =
       backtrack(r + 1, c, index + 1) ||
@@ -1347,7 +1334,6 @@ function exist(board: string[][], word: string): boolean {
 
   return false;
 }
-
 ```
 
 ---
@@ -1373,7 +1359,6 @@ function isAnagram(s: string, t: string): boolean {
 
   return true;
 }
-
 ```
 
 ### 1. `useMap`
@@ -1381,7 +1366,7 @@ function isAnagram(s: string, t: string): boolean {
 > **Problem Statement:** Implement a hook that manages a JavaScript map.
 
 ```typescript
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 export interface MapActions<K, V> {
   set: (key: K, value: V) => void;
@@ -1392,7 +1377,7 @@ export interface MapActions<K, V> {
 }
 
 export function useMap<K, V>(
-  initialEntries?: Iterable<readonly [K, V]>
+  initialEntries?: Iterable<readonly [K, V]>,
 ): [Map<K, V>, MapActions<K, V>] {
   const [map, setMap] = useState(() => new Map<K, V>(initialEntries));
 
@@ -1432,7 +1417,6 @@ export function useMap<K, V>(
 
   return [map, actions];
 }
-
 ```
 
 ---
@@ -1442,11 +1426,11 @@ export function useMap<K, V>(
 > **Problem Statement:** Implement a hook that invokes a callback function after a specified delay.
 
 ```typescript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 export function useTimeout(
   callback: () => void,
-  delay: number | null
+  delay: number | null,
 ): { clear: () => void; reset: () => void } {
   const savedCallback = useRef(callback);
   const timeoutId = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1478,7 +1462,6 @@ export function useTimeout(
 
   return { clear, reset: set };
 }
-
 ```
 
 ---
@@ -1488,7 +1471,7 @@ export function useTimeout(
 > **Problem Statement:** Implement a hook that manages a countdown.
 
 ```typescript
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from "react";
 
 export interface CountdownOptions {
   countStart: number;
@@ -1544,7 +1527,6 @@ export function useCountdown({
 
   return { count, isRunning, start, pause, reset };
 }
-
 ```
 
 ---
@@ -1554,7 +1536,7 @@ export function useCountdown({
 > **Problem Statement:** Implement an optimized version of the useBoolean hook.
 
 ```typescript
-import { useState, useMemo } from 'react';
+import { useState, useMemo } from "react";
 
 export interface UseBooleanOutputHandlers {
   setTrue: () => void;
@@ -1563,7 +1545,7 @@ export interface UseBooleanOutputHandlers {
 }
 
 export function useBoolean(
-  initialValue: boolean = false
+  initialValue: boolean = false,
 ): [boolean, UseBooleanOutputHandlers] {
   const [value, setValue] = useState(initialValue);
 
@@ -1573,12 +1555,11 @@ export function useBoolean(
       setFalse: () => setValue(false),
       toggle: () => setValue((prev) => !prev),
     }),
-    []
+    [],
   );
 
   return [value, handlers];
 }
-
 ```
 
 ---
@@ -1588,7 +1569,7 @@ export function useBoolean(
 > **Problem Statement:** Implement a hook that returns the current breakpoint name based on the current window width.
 
 ```typescript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export type BreakpointConfig = Record<string, number>;
 
@@ -1598,13 +1579,13 @@ const defaultBreakpoints: BreakpointConfig = {
   md: 768,
   lg: 1024,
   xl: 1280,
-  '2xl': 1536,
+  "2xl": 1536,
 };
 
 export function useBreakpoint(
-  breakpoints: BreakpointConfig = defaultBreakpoints
+  breakpoints: BreakpointConfig = defaultBreakpoints,
 ): string {
-  const [breakpoint, setBreakpoint] = useState<string>('');
+  const [breakpoint, setBreakpoint] = useState<string>("");
 
   useEffect(() => {
     // Sort descending by min-width to match largest valid breakpoint first
@@ -1617,14 +1598,13 @@ export function useBreakpoint(
     };
 
     updateBreakpoint();
-    window.addEventListener('resize', updateBreakpoint);
+    window.addEventListener("resize", updateBreakpoint);
 
-    return () => window.removeEventListener('resize', updateBreakpoint);
+    return () => window.removeEventListener("resize", updateBreakpoint);
   }, [breakpoints]);
 
   return breakpoint;
 }
-
 ```
 
 ### 1. Flip Binary Tree (Invert Binary Tree)
@@ -1647,7 +1627,6 @@ function invertTree(root: TreeNode | null): TreeNode | null {
 
   return root;
 }
-
 ```
 
 ---
@@ -1663,7 +1642,6 @@ function isSameTree(p: TreeNode | null, q: TreeNode | null): boolean {
 
   return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
 }
-
 ```
 
 ---
@@ -1696,7 +1674,6 @@ function levelOrder(root: TreeNode | null): number[][] {
 
   return result;
 }
-
 ```
 
 ---
@@ -1714,7 +1691,6 @@ function maxDepth(root: TreeNode | null): number {
 
   return 1 + Math.max(leftDepth, rightDepth);
 }
-
 ```
 
 ---
@@ -1743,13 +1719,12 @@ function longestPalindrome(s: string): string {
   };
 
   for (let i = 0; i < s.length; i++) {
-    expand(i, i);     // Odd-length palindromes
+    expand(i, i); // Odd-length palindromes
     expand(i, i + 1); // Even-length palindromes
   }
 
   return s.substring(start, start + maxLen);
 }
-
 ```
 
 ---
@@ -1777,7 +1752,6 @@ function lengthOfLongestSubstring(s: string): number {
 
   return maxLen;
 }
-
 ```
 
 ### 1. Binary Tree Maximum Total Path (Binary Tree Maximum Path Sum)
@@ -1812,7 +1786,6 @@ function maxPathSum(root: TreeNode | null): number {
   getBranchMax(root);
   return globalMax;
 }
-
 ```
 
 ---
@@ -1835,7 +1808,6 @@ function isSameTree(p: TreeNode | null, q: TreeNode | null): boolean {
 
   return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
 }
-
 ```
 
 ---
@@ -1848,13 +1820,13 @@ function isSameTree(p: TreeNode | null, q: TreeNode | null): boolean {
 function getElementsByStyle(
   property: string,
   value: string,
-  root: Element = document.body
+  root: Element = document.body,
 ): Element[] {
   const matchingElements: Element[] = [];
 
   const traverse = (element: Element) => {
     const computedStyle = window.getComputedStyle(element);
-    
+
     // Check computed style property value
     if (computedStyle.getPropertyValue(property) === value) {
       matchingElements.push(element);
@@ -1868,7 +1840,6 @@ function getElementsByStyle(
   if (root) traverse(root);
   return matchingElements;
 }
-
 ```
 
 ---
@@ -1877,7 +1848,7 @@ function getElementsByStyle(
 
 > **Problem Statement:** Build an image carousel that displays a sequence of images.
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 interface CarouselProps {
@@ -1946,7 +1917,7 @@ export const ImageCarousel: React.FC<CarouselProps> = ({ images }) => {
 
 > **Problem Statement:** Build an image carousel that smoothly transitions between images.
 
-```tsx
+```js
 import React, { useState, useEffect, useRef } from 'react';
 
 interface CarouselIIProps {

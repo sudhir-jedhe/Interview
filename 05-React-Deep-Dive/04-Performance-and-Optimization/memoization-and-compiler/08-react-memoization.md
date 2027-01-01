@@ -22,24 +22,26 @@ When `React.memo()` is applied to a component, React will only re-render that co
 
 #### **Example:**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 // Simple component
 const ChildComponent = React.memo(({ count }) => {
-  console.log('Child component re-rendered');
+  console.log("Child component re-rendered");
   return <div>{count}</div>;
 });
 
 const ParentComponent = () => {
   const [count, setCount] = useState(0);
-  const [name, setName] = useState('John');
+  const [name, setName] = useState("John");
 
   return (
     <div>
       <ChildComponent count={count} />
       <button onClick={() => setCount(count + 1)}>Increment</button>
-      <button onClick={() => setName(name === 'John' ? 'Jane' : 'John')}>Change Name</button>
+      <button onClick={() => setName(name === "John" ? "Jane" : "John")}>
+        Change Name
+      </button>
     </div>
   );
 };
@@ -62,12 +64,19 @@ export default ParentComponent;
 You can also pass a custom comparison function as a second argument to `React.memo()` to determine whether the component should re-render based on prop changes.
 
 ```js
-const ChildComponent = React.memo(({ count, name }) => {
-  console.log('Child component re-rendered');
-  return <div>{name}: {count}</div>;
-}, (prevProps, nextProps) => {
-  return prevProps.count === nextProps.count; // Only re-render if `count` changes
-});
+const ChildComponent = React.memo(
+  ({ count, name }) => {
+    console.log("Child component re-rendered");
+    return (
+      <div>
+        {name}: {count}
+      </div>
+    );
+  },
+  (prevProps, nextProps) => {
+    return prevProps.count === nextProps.count; // Only re-render if `count` changes
+  },
+);
 ```
 
 In this example, `ChildComponent` will only re-render when the `count` prop changes. If the `name` prop changes, the component will not re-render.
@@ -84,22 +93,26 @@ The hook returns a memoized value, which is recalculated only when one or more d
 
 #### **Example:**
 
-```jsx
-import React, { useState, useMemo } from 'react';
+```js
+import React, { useState, useMemo } from "react";
 
 const ExpensiveComponent = ({ number }) => {
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
 
   // Expensive computation
   const expensiveComputation = useMemo(() => {
-    console.log('Expensive computation re-calculated');
+    console.log("Expensive computation re-calculated");
     return number * 2;
   }, [number]); // Recalculates only when `number` changes
 
   return (
     <div>
       <h2>Expensive Computation: {expensiveComputation}</h2>
-      <input type="text" value={input} onChange={(e) => setInput(e.target.value)} />
+      <input
+        type="text"
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+      />
     </div>
   );
 };
@@ -128,11 +141,11 @@ The hook returns a memoized version of the callback function that only changes i
 
 #### **Example:**
 
-```jsx
-import React, { useState, useCallback } from 'react';
+```js
+import React, { useState, useCallback } from "react";
 
 const ChildComponent = React.memo(({ onClick }) => {
-  console.log('Child component re-rendered');
+  console.log("Child component re-rendered");
   return <button onClick={onClick}>Click me</button>;
 });
 

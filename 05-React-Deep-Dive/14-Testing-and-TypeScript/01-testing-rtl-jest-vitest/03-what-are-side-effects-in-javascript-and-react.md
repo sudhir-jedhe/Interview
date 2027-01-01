@@ -55,7 +55,7 @@ React provides the `useEffect` hook to synchronize a component with external sys
 
 **Example: Fetching API data**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function UserProfile() {
@@ -198,7 +198,7 @@ However, it causes React to schedule another render.
 
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -206,11 +206,7 @@ function Counter() {
     setCount(count + 1);
   }
 
-  return (
-    <button onClick={increment}>
-      {count}
-    </button>
-  );
+  return <button onClick={increment}>{count}</button>;
 }
 ```
 
@@ -228,7 +224,7 @@ Here:
 
 Example:
 
-```jsx
+```js
 function Dashboard() {
   useEffect(() => {
     console.log("Effect executed");
@@ -292,13 +288,13 @@ Technically, JavaScript allows you to write a `fetch()` call inside a component 
 
 Example of incorrect implementation:
 
-```jsx
+```js
 function Users() {
   const [users, setUsers] = useState([]);
 
   fetch("/api/users")
-    .then(res => res.json())
-    .then(data => setUsers(data));
+    .then((res) => res.json())
+    .then((data) => setUsers(data));
 
   return <div>Users</div>;
 }
@@ -314,7 +310,7 @@ function Users() {
 
 **Correct implementation:**
 
-```jsx
+```js
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -324,7 +320,7 @@ function Users() {
     async function fetchUsers() {
       try {
         const response = await fetch("/api/users", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -374,7 +370,7 @@ useEffect(() => {
 
 Suppose you need to measure a tooltip's height and position it correctly before the browser displays it.
 
-```jsx
+```js
 import { useLayoutEffect, useRef, useState } from "react";
 
 function Tooltip() {
@@ -382,17 +378,12 @@ function Tooltip() {
   const [height, setHeight] = useState(0);
 
   useLayoutEffect(() => {
-    const measuredHeight =
-      tooltipRef.current.getBoundingClientRect().height;
+    const measuredHeight = tooltipRef.current.getBoundingClientRect().height;
 
     setHeight(measuredHeight);
   }, []);
 
-  return (
-    <div ref={tooltipRef}>
-      Tooltip height: {height}px
-    </div>
-  );
+  return <div ref={tooltipRef}>Tooltip height: {height}px</div>;
 }
 ```
 

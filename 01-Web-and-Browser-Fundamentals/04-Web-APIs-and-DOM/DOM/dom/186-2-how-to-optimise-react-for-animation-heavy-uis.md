@@ -14,7 +14,7 @@ They combine them.
 
 Bad:
 
-```jsx
+```js
 setX(x + 1);
 ```
 
@@ -28,7 +28,7 @@ requestAnimationFrame(update);
 
 Use refs:
 
-```jsx
+```js
 const boxRef = useRef();
 ```
 
@@ -70,7 +70,7 @@ Benefits:
 
 ## Strategy #3: React.memo()
 
-```jsx
+```js
 const Particle = React.memo(Component);
 ```
 
@@ -82,7 +82,7 @@ React's rendering performance guidance highlights built-in optimisation mechanis
 
 ## Strategy #4: useMemo()
 
-```jsx
+```js
 const data = useMemo(computeData, [input]);
 ```
 
@@ -92,7 +92,7 @@ Avoid expensive recalculations.
 
 ## Strategy #5: useCallback()
 
-```jsx
+```js
 const handleMove = useCallback(() => {}, []);
 ```
 
@@ -124,13 +124,13 @@ Render only visible items.
 
 Modern React supports:
 
-```jsx
+```js
 startTransition();
 ```
 
 and
 
-```jsx
+```js
 useTransition();
 ```
 
@@ -140,7 +140,7 @@ React's internal Fiber architecture supports prioritised rendering and concurren
 
 Example:
 
-```jsx
+```js
 startTransition(() => {
    setFilteredRows(...)
 });
@@ -168,4 +168,3 @@ Canvas/WebGL
 This is how many high-performance products are architected.
 
 ---
-

@@ -54,7 +54,7 @@ export default function classNames(...args: Array<ClassValue>): string {
       const argType = typeof arg;
 
       // Handle string and number types
-      if (argType === 'string' || argType === 'number') {
+      if (argType === "string" || argType === "number") {
         classes.add(String(arg)); // Use add to handle de-duplication
         return;
       }
@@ -66,7 +66,7 @@ export default function classNames(...args: Array<ClassValue>): string {
       }
 
       // Handle objects (check for truthy values)
-      if (argType === 'object') {
+      if (argType === "object") {
         const objArg = arg as ClassDictionary;
         for (const key in objArg) {
           // Only process own properties and truthy values
@@ -83,7 +83,7 @@ export default function classNames(...args: Array<ClassValue>): string {
   classNamesImpl(...args);
 
   // Convert Set to Array and join to form the final string
-  return Array.from(classes).join(' ');
+  return Array.from(classes).join(" ");
 }
 ```
 
@@ -100,10 +100,12 @@ export default function classNames(...args: Array<ClassValue>): string {
 ### Example Usage
 
 ```typescript
-console.log(classNames('foo', 'bar', { foo: true, baz: false }, ['qux', 'foo']));
+console.log(
+  classNames("foo", "bar", { foo: true, baz: false }, ["qux", "foo"]),
+);
 // Output: "foo bar qux"
 
-console.log(classNames('foo', { bar: true, baz: false }, ['qux', 'bar']));
+console.log(classNames("foo", { bar: true, baz: false }, ["qux", "bar"]));
 // Output: "foo bar qux"
 ```
 
@@ -121,7 +123,7 @@ console.log(classNames('foo', { bar: true, baz: false }, ['qux', 'bar']));
 
 This solution addresses the problem efficiently while ensuring that the output is as expected, even with various types of inputs and multiple nested structures.
 
-*****************
+---
 
 # `classNames()`** Function in JavaScript / TypeScript**
 
@@ -132,11 +134,10 @@ It is commonly used in React applications when CSS classes depend on component p
 For example:
 
 ```javascript
-const classes = classNames(
-  "button",
-  "primary",
-  { disabled: false, active: true }
-);
+const classes = classNames("button", "primary", {
+  disabled: false,
+  active: true,
+});
 
 console.log(classes);
 ```
@@ -197,9 +198,7 @@ function classNames(...args) {
   return classes.join(" ");
 }
 
-console.log(
-  classNames("btn", { active: true, disabled: false })
-);
+console.log(classNames("btn", { active: true, disabled: false }));
 ```
 
 Output:
@@ -236,9 +235,7 @@ function classNames(...args) {
   return classes.join(" ");
 }
 
-console.log(
-  classNames("btn", ["primary", ["active", "large"]])
-);
+console.log(classNames("btn", ["primary", ["active", "large"]]));
 ```
 
 Output:
@@ -274,9 +271,7 @@ export type ClassValue =
   | ClassDictionary
   | ClassValue[];
 
-export default function classNames(
-  ...args: ClassValue[]
-): string {
+export default function classNames(...args: ClassValue[]): string {
   const classes = new Set<string>();
   const visitedArrays = new WeakSet<object>();
 
@@ -335,8 +330,8 @@ console.log(
       active: true,
       disabled: false,
     },
-    ["large", "btn", ["rounded", "active"]]
-  )
+    ["large", "btn", ["rounded", "active"]],
+  ),
 );
 ```
 
@@ -374,7 +369,7 @@ console.log([...classes]);
 Output:
 
 ```javascript
-["btn", "primary"]
+["btn", "primary"];
 ```
 
 A `Set` preserves insertion order and stores each unique value only once.
@@ -476,21 +471,13 @@ The `WeakSet` in the improved implementation prevents that.
 
 Suppose you are developing a reusable button component with multiple states.
 
-```jsx
-function Button({
-  primary,
-  disabled,
-  loading,
-  children,
-}) {
-  const className = classNames(
-    "button",
-    {
-      "button-primary": primary,
-      "button-disabled": disabled,
-      "button-loading": loading,
-    }
-  );
+```js
+function Button({ primary, disabled, loading, children }) {
+  const className = classNames("button", {
+    "button-primary": primary,
+    "button-disabled": disabled,
+    "button-loading": loading,
+  });
 
   return (
     <button className={className} disabled={disabled}>
@@ -503,9 +490,7 @@ function Button({
 Usage:
 
 ```html
-<Button primary disabled={false} loading>
-  Submit
-</Button>
+<button primary disabled="{false}" loading>Submit</button>
 ```
 
 Generated class name:
@@ -574,8 +559,8 @@ console.log(
   classNames(
     "header",
     ["container", ["active", "visible"]],
-    ["footer", ["header", "dark"]]
-  )
+    ["footer", ["header", "dark"]],
+  ),
 );
 ```
 
@@ -614,7 +599,7 @@ console.log(
     hidden: "",
     loading: null,
     error: undefined,
-  })
+  }),
 );
 ```
 
@@ -658,8 +643,8 @@ console.log(
     {
       selected: true,
       disabled: false,
-    }
-  )
+    },
+  ),
 );
 ```
 
@@ -712,7 +697,7 @@ own active
 The implementation uses:
 
 ```javascript
-Object.hasOwn(obj, key)
+Object.hasOwn(obj, key);
 ```
 
 This ensures that only the object's own properties are considered.
@@ -749,8 +734,8 @@ console.log(
       },
       ["rounded", "responsive"],
     ],
-    "responsive"
-  )
+    "responsive",
+  ),
 );
 ```
 
@@ -953,8 +938,8 @@ console.log(
     ["primary", "active"],
     { active: true, disabled: false },
     100n,
-    100n
-  )
+    100n,
+  ),
 );
 ```
 

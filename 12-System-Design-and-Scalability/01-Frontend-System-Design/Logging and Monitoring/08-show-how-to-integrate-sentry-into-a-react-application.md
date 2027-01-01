@@ -61,7 +61,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 
 Sentry provides an out-of-the-box `<Sentry.ErrorBoundary>` component, but creating a custom wrapper gives you full control over the fallback UI, user feedback dialogs, and manual reset handlers.
 
-```tsx
+```js
 // src/components/CustomErrorBoundary.tsx
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import * as Sentry from '@sentry/react';
@@ -109,7 +109,7 @@ export class CustomErrorBoundary extends Component<Props, State> {
         <div role="alert" style={{ padding: '2rem', textAlign: 'center' }}>
           <h2>Oops! Something went wrong.</h2>
           <p>Our team has been notified of this issue.</p>
-          
+
           <div style={{ marginTop: '1rem', display: 'flex', gap: '10px', justifyContent: 'center' }}>
             <button onClick={this.handleReset}>Try Again</button>
             <button
@@ -138,7 +138,7 @@ export class CustomErrorBoundary extends Component<Props, State> {
 
 ### A. Recording Manual Breadcrumbs & Setting User Context
 
-```tsx
+```js
 // src/services/checkoutService.ts
 import * as Sentry from '@sentry/react';
 
@@ -202,34 +202,39 @@ export async function processPayment(cartId: string, amount: number) {
 
 Wrap critical feature views or your entire root application tree in the custom Error Boundary.
 
-```tsx
+```js
 // src/App.tsx
-import React, { useEffect } from 'react';
-import { CustomErrorBoundary } from './components/CustomErrorBoundary';
-import { setAuthenticatedUser, processPayment } from './services/checkoutService';
+import React, { useEffect } from "react";
+import { CustomErrorBoundary } from "./components/CustomErrorBoundary";
+import {
+  setAuthenticatedUser,
+  processPayment,
+} from "./services/checkoutService";
 
 export default function App() {
   useEffect(() => {
     // Set user context on mount
     setAuthenticatedUser({
-      id: 'usr_9876',
-      email: 'alex@example.com',
-      role: 'premium',
+      id: "usr_9876",
+      email: "alex@example.com",
+      role: "premium",
     });
   }, []);
 
   const handleCheckout = async () => {
-    await processPayment('cart_123', 99.99);
+    await processPayment("cart_123", 99.99);
   };
 
   return (
     <CustomErrorBoundary>
-      <main style={{ padding: '2rem' }}>
+      <main style={{ padding: "2rem" }}>
         <h1>Enterprise Dashboard</h1>
         <button onClick={handleCheckout}>Process Order</button>
-        
+
         {/* Child component wrapped in its own error boundary */}
-        <CustomErrorBoundary fallback={<div>Failed to load metrics widget.</div>}>
+        <CustomErrorBoundary
+          fallback={<div>Failed to load metrics widget.</div>}
+        >
           <ComplexWidget />
         </CustomErrorBoundary>
       </main>
@@ -241,7 +246,6 @@ function ComplexWidget() {
   // Simulated component render error
   return <div>Metrics Loaded Successfully</div>;
 }
-
 ```
 
 ---

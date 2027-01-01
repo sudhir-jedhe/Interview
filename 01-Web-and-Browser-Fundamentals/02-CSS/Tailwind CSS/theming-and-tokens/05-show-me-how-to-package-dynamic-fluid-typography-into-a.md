@@ -19,62 +19,92 @@ Create a standalone CSS file—for instance, `packages/tailwind-fluid-preset/ind
 
   /* Universal Fluid Calculation Engine */
   --fluid-engine: calc(
-    (var(--min-font) * 1rem) + 
-    (var(--max-font) - var(--min-font)) * 
-    (100cqi - (var(--fluid-min-w) * 1rem)) / 
-    (var(--fluid-max-w) - var(--fluid-min-w))
+    (var(--min-font) * 1rem) + (var(--max-font) - var(--min-font)) *
+      (100cqi - (var(--fluid-min-w) * 1rem)) /
+      (var(--fluid-max-w) - var(--fluid-min-w))
   );
 }
 
 /* 2. Parametric Typography Utilities */
 @utility text-fluid-xs {
-  --min-font: 0.75;  /* 12px */
+  --min-font: 0.75; /* 12px */
   --max-font: 0.875; /* 14px */
-  font-size: clamp(calc(var(--min-font) * 1rem), var(--fluid-engine), calc(var(--max-font) * 1rem));
+  font-size: clamp(
+    calc(var(--min-font) * 1rem),
+    var(--fluid-engine),
+    calc(var(--max-font) * 1rem)
+  );
 }
 
 @utility text-fluid-sm {
   --min-font: 0.875; /* 14px */
-  --max-font: 1;     /* 16px */
-  font-size: clamp(calc(var(--min-font) * 1rem), var(--fluid-engine), calc(var(--max-font) * 1rem));
+  --max-font: 1; /* 16px */
+  font-size: clamp(
+    calc(var(--min-font) * 1rem),
+    var(--fluid-engine),
+    calc(var(--max-font) * 1rem)
+  );
 }
 
 @utility text-fluid-base {
-  --min-font: 1;     /* 16px */
+  --min-font: 1; /* 16px */
   --max-font: 1.125; /* 18px */
-  font-size: clamp(calc(var(--min-font) * 1rem), var(--fluid-engine), calc(var(--max-font) * 1rem));
+  font-size: clamp(
+    calc(var(--min-font) * 1rem),
+    var(--fluid-engine),
+    calc(var(--max-font) * 1rem)
+  );
 }
 
 @utility text-fluid-lg {
   --min-font: 1.125; /* 18px */
   --max-font: 1.375; /* 22px */
-  font-size: clamp(calc(var(--min-font) * 1rem), var(--fluid-engine), calc(var(--max-font) * 1rem));
+  font-size: clamp(
+    calc(var(--min-font) * 1rem),
+    var(--fluid-engine),
+    calc(var(--max-font) * 1rem)
+  );
 }
 
 @utility text-fluid-xl {
-  --min-font: 1.25;  /* 20px */
-  --max-font: 1.75;  /* 28px */
-  font-size: clamp(calc(var(--min-font) * 1rem), var(--fluid-engine), calc(var(--max-font) * 1rem));
+  --min-font: 1.25; /* 20px */
+  --max-font: 1.75; /* 28px */
+  font-size: clamp(
+    calc(var(--min-font) * 1rem),
+    var(--fluid-engine),
+    calc(var(--max-font) * 1rem)
+  );
 }
 
 @utility text-fluid-2xl {
-  --min-font: 1.5;   /* 24px */
-  --max-font: 2.25;  /* 36px */
-  font-size: clamp(calc(var(--min-font) * 1rem), var(--fluid-engine), calc(var(--max-font) * 1rem));
+  --min-font: 1.5; /* 24px */
+  --max-font: 2.25; /* 36px */
+  font-size: clamp(
+    calc(var(--min-font) * 1rem),
+    var(--fluid-engine),
+    calc(var(--max-font) * 1rem)
+  );
 }
 
 @utility text-fluid-3xl {
   --min-font: 1.875; /* 30px */
-  --max-font: 3;     /* 48px */
-  font-size: clamp(calc(var(--min-font) * 1rem), var(--fluid-engine), calc(var(--max-font) * 1rem));
+  --max-font: 3; /* 48px */
+  font-size: clamp(
+    calc(var(--min-font) * 1rem),
+    var(--fluid-engine),
+    calc(var(--max-font) * 1rem)
+  );
 }
 
 @utility text-fluid-display {
-  --min-font: 2.25;  /* 36px */
-  --max-font: 4.5;   /* 72px */
-  font-size: clamp(calc(var(--min-font) * 1rem), var(--fluid-engine), calc(var(--max-font) * 1rem));
+  --min-font: 2.25; /* 36px */
+  --max-font: 4.5; /* 72px */
+  font-size: clamp(
+    calc(var(--min-font) * 1rem),
+    var(--fluid-engine),
+    calc(var(--max-font) * 1rem)
+  );
 }
-
 ```
 
 ---
@@ -92,14 +122,11 @@ If publishing to npm or a private registry, structure `package.json` with an exp
   "exports": {
     ".": "./index.css"
   },
-  "files": [
-    "index.css"
-  ],
+  "files": ["index.css"],
   "peerDependencies": {
     "tailwindcss": ">=4.0.0"
   }
 }
-
 ```
 
 ---
@@ -115,22 +142,20 @@ In any project using Tailwind CSS v4, import your preset directly into the globa
 
 /* Optional: Override container boundaries globally */
 :root {
-  --fluid-min-w: 24;  /* Start scaling at 384px */
-  --fluid-max-w: 90;  /* Stop scaling at 1440px */
+  --fluid-min-w: 24; /* Start scaling at 384px */
+  --fluid-max-w: 90; /* Stop scaling at 1440px */
 }
-
 ```
 
 ---
 
 ### Step 4: Component Usage
 
-```jsx
+```js
 export function HeroBanner() {
   return (
     <div className="@container w-full">
       <div className="p-6 @md:p-12 bg-slate-950 text-white rounded-2xl">
-        
         {/* Scales fluidly across container dimensions */}
         <h1 className="text-fluid-display font-extrabold tracking-tight">
           Adaptive Architecture
@@ -146,10 +171,8 @@ export function HeroBanner() {
             Custom Bounds Override
           </h3>
         </div>
-
       </div>
     </div>
   );
 }
-
 ```

@@ -6,7 +6,7 @@ A React component re-renders whenever its output needs to be recalculated. In Re
 
 Whenever a state updater function (`setCount` or `dispatch`) is called and passes a value that is **referentially different** from the previous state (checked via `Object.is`), React schedules a re-render for that component.
 
-* **Bailing Out:** If you call `setState` with the exact same primitive value or object reference (`Object.is(prev, next) === true`), React skips rendering the component and its children.
+- **Bailing Out:** If you call `setState` with the exact same primitive value or object reference (`Object.is(prev, next) === true`), React skips rendering the component and its children.
 
 ---
 
@@ -14,22 +14,21 @@ Whenever a state updater function (`setCount` or `dispatch`) is called and passe
 
 By default in React, **when a parent component re-renders, all of its child components re-render recursively**, regardless of whether their props have changed.
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   return (
     <div>
-      <button onClick={() => setCount(c => c + 1)}>Increment</button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
       {/* Child will re-render every time Parent re-renders */}
-      <Child /> 
+      <Child />
     </div>
   );
 }
-
 ```
 
-* *Exception:* A child will skip re-rendering only if it is wrapped in `React.memo` and all its props remain shallowly equal to the previous render, or if it is passed via the `children` prop from a stable ancestor.
+- _Exception:_ A child will skip re-rendering only if it is wrapped in `React.memo` and all its props remain shallowly equal to the previous render, or if it is passed via the `children` prop from a stable ancestor.
 
 ---
 
@@ -37,7 +36,7 @@ function Parent() {
 
 When the `value` passed to a `<MyContext.Provider value="{...}">` changes (by `Object.is` reference equality), **every single component consuming that context via `useContext(MyContext)` re-renders immediately**.
 
-* This re-render occurs even if the consumer is wrapped in `React.memo` or if intermediate parent components skipped rendering.
+- This re-render occurs even if the consumer is wrapped in `React.memo` or if intermediate parent components skipped rendering.
 
 ---
 
@@ -49,9 +48,9 @@ Custom hooks do not possess isolated state; they share the state of the componen
 
 ### Secondary & Edge-Case Triggers
 
-* **Key Prop Changes:** If the `key` prop on a component instance changes, React unmounts the previous component instance and mounts a fresh instance from scratch (a complete re-mount rather than a standard re-render).
-* **Forced Updates (`useForceUpdate` / Class `this.forceUpdate()`):** Forcing a re-render directly bypassing state comparisons. In functional components, this is typically simulated via `const [, forceUpdate] = useReducer(x => x + 1, 0)`.
-* **External Store Subscriptions (`useSyncExternalStore`):** When an external store (like Zustand, Redux, or a custom event emitter) notifies React that its snapshot has changed, the subscribed component re-renders.
+- **Key Prop Changes:** If the `key` prop on a component instance changes, React unmounts the previous component instance and mounts a fresh instance from scratch (a complete re-mount rather than a standard re-render).
+- **Forced Updates (`useForceUpdate` / Class `this.forceUpdate()`):** Forcing a re-render directly bypassing state comparisons. In functional components, this is typically simulated via `const [, forceUpdate] = useReducer(x => x + 1, 0)`.
+- **External Store Subscriptions (`useSyncExternalStore`):** When an external store (like Zustand, Redux, or a custom event emitter) notifies React that its snapshot has changed, the subscribed component re-renders.
 
 ---
 

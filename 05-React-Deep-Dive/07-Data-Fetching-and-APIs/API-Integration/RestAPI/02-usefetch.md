@@ -8,7 +8,7 @@ Here is a complete, production-ready implementation of a custom `useFetch` hook 
 
 ```javascript
 // src/hooks/useFetch.js
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from "react";
 
 // In-memory cache shared across hook instances
 const cache = new Map();
@@ -21,7 +21,11 @@ const cache = new Map();
  * @param {boolean} [config.skip=false] - Skip immediate fetching on mount.
  * @param {boolean} [config.useCache=true] - Toggle caching behavior.
  */
-export function useFetch(url, options = {}, config = { skip: false, useCache: true }) {
+export function useFetch(
+  url,
+  options = {},
+  config = { skip: false, useCache: true },
+) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(!config.skip && Boolean(url));
   const [error, setError] = useState(null);
@@ -36,7 +40,7 @@ export function useFetch(url, options = {}, config = { skip: false, useCache: tr
     async (overrideUrl = url, isRefetch = false) => {
       if (!overrideUrl) return;
 
-      const cacheKey = `${optionsRef.current.method || 'GET'}:${overrideUrl}`;
+      const cacheKey = `${optionsRef.current.method || "GET"}:${overrideUrl}`;
 
       // 1. Serve from cache if available and not explicitly refetching
       if (config.useCache !== false && !isRefetch && cache.has(cacheKey)) {
@@ -58,7 +62,9 @@ export function useFetch(url, options = {}, config = { skip: false, useCache: tr
         });
 
         if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status} (${response.statusText})`);
+          throw new Error(
+            `HTTP error! Status: ${response.status} (${response.statusText})`,
+          );
         }
 
         const result = await response.json();
@@ -70,8 +76,8 @@ export function useFetch(url, options = {}, config = { skip: false, useCache: tr
 
         setData(result);
       } catch (err) {
-        if (err.name !== 'AbortError') {
-          setError(err.message || 'Something went wrong');
+        if (err.name !== "AbortError") {
+          setError(err.message || "Something went wrong");
         }
       } finally {
         setLoading(false);
@@ -79,7 +85,7 @@ export function useFetch(url, options = {}, config = { skip: false, useCache: tr
 
       return () => controller.abort();
     },
-    [url, config.useCache]
+    [url, config.useCache],
   );
 
   useEffect(() => {
@@ -88,7 +94,7 @@ export function useFetch(url, options = {}, config = { skip: false, useCache: tr
     const controller = new AbortController();
 
     async function execute() {
-      const cacheKey = `${optionsRef.current.method || 'GET'}:${url}`;
+      const cacheKey = `${optionsRef.current.method || "GET"}:${url}`;
 
       if (config.useCache !== false && cache.has(cacheKey)) {
         setData(cache.get(cacheKey));
@@ -118,8 +124,8 @@ export function useFetch(url, options = {}, config = { skip: false, useCache: tr
 
         setData(result);
       } catch (err) {
-        if (err.name !== 'AbortError') {
-          setError(err.message || 'Something went wrong');
+        if (err.name !== "AbortError") {
+          setError(err.message || "Something went wrong");
         }
       } finally {
         setLoading(false);
@@ -138,60 +144,76 @@ export function useFetch(url, options = {}, config = { skip: false, useCache: tr
 
   return { data, loading, error, refetch };
 }
-
 ```
 
 ---
 
 **2. Example Usage Component (`UserList.jsx`)**
 
-```jsx
+```js
 // src/components/UserList.jsx
-import React, { useState } from 'react';
-import { useFetch } from '../hooks/useFetch';
+import React, { useState } from "react";
+import { useFetch } from "../hooks/useFetch";
 
 export default function UserList() {
-  const [userId, setUserId] = useState('1');
+  const [userId, setUserId] = useState("1");
 
-  const { data: user, loading, error, refetch } = useFetch(
+  const {
+    data: user,
+    loading,
+    error,
+    refetch,
+  } = useFetch(
     `https://jsonplaceholder.typicode.com/users/${userId}`,
-    { headers: { Accept: 'application/json' } },
-    { useCache: true }
+    { headers: { Accept: "application/json" } },
+    { useCache: true },
   );
 
   return (
-    <div style={{ maxWidth: '450px', padding: '1.5rem', border: '1px solid #ccc', borderRadius: '8px' }}>
+    <div
+      style={{
+        maxWidth: "450px",
+        padding: "1.5rem",
+        border: "1px solid #ccc",
+        borderRadius: "8px",
+      }}
+    >
       <h3>User Inspector</h3>
 
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '1rem' }}>
-        <button onClick={() => setUserId('1')}>User 1</button>
-        <button onClick={() => setUserId('2')}>User 2</button>
-        <button onClick={() => setUserId('3')}>User 3</button>
+      <div style={{ display: "flex", gap: "8px", marginBottom: "1rem" }}>
+        <button onClick={() => setUserId("1")}>User 1</button>
+        <button onClick={() => setUserId("2")}>User 2</button>
+        <button onClick={() => setUserId("3")}>User 3</button>
         <button onClick={() => refetch()}>Force Refetch</button>
       </div>
 
       {loading && <p>Loading user data...</p>}
-      {error && <p style={{ color: 'red' }}>Error: {error}</p>}
+      {error && <p style={{ color: "red" }}>Error: {error}</p>}
 
       {user && !loading && (
         <div>
           <h4>{user.name}</h4>
-          <p><strong>Email:</strong> {user.email}</p>
-          <p><strong>City:</strong> {user.address?.city}</p>
-          <p><strong>Company:</strong> {user.company?.name}</p>
+          <p>
+            <strong>Email:</strong> {user.email}
+          </p>
+          <p>
+            <strong>City:</strong> {user.address?.city}
+          </p>
+          <p>
+            <strong>Company:</strong> {user.company?.name}
+          </p>
         </div>
       )}
     </div>
   );
 }
-
 ```
 
 ---
 
 **Key Features Included**
 
-* **Automatic Cleanup:** Binds an `AbortController` signal to every fetch call to cleanly abort pending requests if the component unmounts or the URL changes before completion.
-* **In-Memory Cache:** Avoids duplicate network calls when toggling between already-fetched URLs.
-* **Manual Cache Busting:** The exposed `refetch()` method forces a fresh network call, bypassing and updating the cache entry.
-* **Race Condition Protection:** Fast switching between IDs cancels the previous request before updating the active state.
+- **Automatic Cleanup:** Binds an `AbortController` signal to every fetch call to cleanly abort pending requests if the component unmounts or the URL changes before completion.
+- **In-Memory Cache:** Avoids duplicate network calls when toggling between already-fetched URLs.
+- **Manual Cache Busting:** The exposed `refetch()` method forces a fresh network call, bypassing and updating the cache entry.
+- **Race Condition Protection:** Fast switching between IDs cancels the previous request before updating the active state.

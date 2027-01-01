@@ -12,7 +12,7 @@ By default, loading an entire web application upfront forces users to download c
 
 In React, you lazy-load components using **`React.lazy()`** combined with the **`<Suspense>`** component. This splits your code into separate JavaScript bundles that are fetched over the network only when the component is rendered.
 
-```jsx
+```js
 import React, { lazy, Suspense } from "react";
 
 // Lazily load a heavy dashboard component
@@ -38,7 +38,7 @@ function App() {
 
 Loading dozens of high-resolution images below the fold can severely hurt performance. You can lazy-load images in React using the native browser HTML attribute **`loading="lazy"`**, which tells the browser not to fetch the image until it is close to entering the viewport.
 
-```jsx
+```js
 function ImageGallery() {
   return (
     <div>
@@ -88,7 +88,7 @@ function App() {
 
 In this example, LazyComponent is loaded only when it's rendered, and while loading, a fallback UI (Loading...) is displayed.
 
-********************
+---
 
 Your explanation is correct. For a **Senior React Developer interview**, you should understand lazy loading beyond `React.lazy()`—especially route-level splitting, Suspense boundaries, Intersection Observer, error handling, and performance trade-offs.
 
@@ -105,9 +105,7 @@ The component's code is included in the application's initial dependency graph a
 With lazy loading:
 
 ```javascript
-const Dashboard = React.lazy(
-  () => import("./Dashboard")
-);
+const Dashboard = React.lazy(() => import("./Dashboard"));
 ```
 
 The dynamic import allows the bundler to create a separate JavaScript chunk.
@@ -148,23 +146,13 @@ We don't want every page's JavaScript to load during the initial application loa
 
 ```javascript
 import { lazy, Suspense } from "react";
-import {
-  BrowserRouter,
-  Routes,
-  Route
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-const Dashboard = lazy(
-  () => import("./pages/Dashboard")
-);
+const Dashboard = lazy(() => import("./pages/Dashboard"));
 
-const Customers = lazy(
-  () => import("./pages/Customers")
-);
+const Customers = lazy(() => import("./pages/Customers"));
 
-const Reports = lazy(
-  () => import("./pages/Reports")
-);
+const Reports = lazy(() => import("./pages/Reports"));
 
 function App() {
   return (
@@ -207,9 +195,7 @@ These concepts are related but not identical.
 ```javascript
 import { lazy, Suspense } from "react";
 
-const Reports = lazy(
-  () => import("./Reports")
-);
+const Reports = lazy(() => import("./Reports"));
 
 function App() {
   return (
@@ -234,7 +220,7 @@ Possible fallback UI:
 
 For this, use an **Error Boundary**.
 
-```jsx
+```js
 import React from "react";
 
 class ErrorBoundary extends React.Component {
@@ -249,9 +235,7 @@ class ErrorBoundary extends React.Component {
       return (
         <div>
           Failed to load component.
-          <button onClick={() => window.location.reload()}>
-            Retry
-          </button>
+          <button onClick={() => window.location.reload()}>Retry</button>
         </div>
       );
     }
@@ -294,7 +278,7 @@ It is useful for:
 
 Example:
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function LazySection() {
@@ -309,7 +293,7 @@ function LazySection() {
           observer.disconnect();
         }
       },
-      { rootMargin: "200px" }
+      { rootMargin: "200px" },
     );
 
     const element = sectionRef.current;
@@ -349,7 +333,7 @@ I would use:
 
 Example:
 
-```jsx
+```js
 function ProductCard({ product }) {
   return (
     <div className="product-card">
@@ -446,4 +430,3 @@ Set width and height or aspect-ratio and use a placeholder with the same reserve
 Reset answers
 
 **My recommendation for interview preparation:** Focus especially on route-based code splitting, Suspense vs Error Boundaries, Intersection Observer, lazy loading versus virtualization, and the impact on Core Web Vitals. These demonstrate practical performance knowledge expected from a senior React developer.
-

@@ -2,18 +2,18 @@
 
 React Query automatically handles loading states, error states, retries, and caching out of the box.
 
-```jsx
-import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
+```js
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 
 const fetchUsers = async () => {
-  const res = await axios.get('https://api.example.com/users');
+  const res = await axios.get("https://api.example.com/users");
   return res.data;
 };
 
 function UserList() {
   const { data, isLoading, isError, error, refetch } = useQuery({
-    queryKey: ['users'],
+    queryKey: ["users"],
     queryFn: fetchUsers,
     retry: 2, // Auto-retry failed requests twice
   });
@@ -36,7 +36,6 @@ function UserList() {
     </ul>
   );
 }
-
 ```
 
 ---
@@ -47,16 +46,16 @@ When an API fails, returns unexpected data, or gets stuck on loading, follow the
 
 #### Step 1: Browser DevTools — Network Tab (Primary Tool)
 
-* **Status Codes:**
-* `200 OK`: Request succeeded.
-* `400 Bad Request`: Invalid payload parameters sent by the client.
-* `401 / 403`: Missing, invalid, or expired Bearer Token in request headers.
-* `404 Not Found`: Incorrect API URL endpoint.
-* `500 Internal Server Error`: Server/backend code crashed.
+- **Status Codes:**
+- `200 OK`: Request succeeded.
+- `400 Bad Request`: Invalid payload parameters sent by the client.
+- `401 / 403`: Missing, invalid, or expired Bearer Token in request headers.
+- `404 Not Found`: Incorrect API URL endpoint.
+- `500 Internal Server Error`: Server/backend code crashed.
 
-* **Inspect Headers:** Ensure `Authorization: Bearer <token>` and `Content-Type: application/json` are sent correctly.
-* **Inspect Response Preview:** View the exact JSON payload or server error stack trace returned by the backend.
-* **Copy as cURL:** Right-click the failing request $\rightarrow$ **Copy as cURL** to isolate and test the endpoint directly in Postman or terminal.
+- **Inspect Headers:** Ensure `Authorization: Bearer <token>` and `Content-Type: application/json` are sent correctly.
+- **Inspect Response Preview:** View the exact JSON payload or server error stack trace returned by the backend.
+- **Copy as cURL:** Right-click the failing request $\rightarrow$ **Copy as cURL** to isolate and test the endpoint directly in Postman or terminal.
 
 #### Step 2: Use Axios Interceptors for Global Logging
 
@@ -64,13 +63,16 @@ Set up global logging interceptors to inspect outgoing requests and incoming err
 
 ```javascript
 // api/axiosClient.js
-import axios from 'axios';
+import axios from "axios";
 
-const api = axios.create({ baseURL: 'https://api.example.com' });
+const api = axios.create({ baseURL: "https://api.example.com" });
 
 // Request Interceptor
 api.interceptors.request.use((config) => {
-  console.log(`[API Request] ${config.method?.toUpperCase()} ${config.url}`, config.data);
+  console.log(
+    `[API Request] ${config.method?.toUpperCase()} ${config.url}`,
+    config.data,
+  );
   return config;
 });
 
@@ -78,23 +80,22 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    console.error('[API Error Detail]:', {
+    console.error("[API Error Detail]:", {
       url: error.config?.url,
       status: error.response?.status,
       responseData: error.response?.data,
       message: error.message,
     });
     return Promise.reject(error);
-  }
+  },
 );
-
 ```
 
 #### Step 3: Network Throttling (Simulate Slow Connections)
 
-* Open **DevTools** $\rightarrow$ **Network Tab**.
-* Change **No throttling** to **Slow 3G** or **Fast 3G**.
-* Test whether your UI shows the loading spinner gracefully or crashes due to slow response times.
+- Open **DevTools** $\rightarrow$ **Network Tab**.
+- Change **No throttling** to **Slow 3G** or **Fast 3G**.
+- Test whether your UI shows the loading spinner gracefully or crashes due to slow response times.
 
 #### Step 4: Inspecting Error Objects with `console.dir`
 

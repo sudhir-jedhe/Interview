@@ -4,11 +4,11 @@
 
 **Approach:** This is textbook prop drilling. Since `theme` is cross-cutting and low-frequency-changing, it's a good fit for Context, which lets `WidgetHeader` read it directly without every intermediate component's signature being coupled to it:
 
-```jsx
-const ThemeContext = React.createContext('light');
+```js
+const ThemeContext = React.createContext("light");
 
 function App() {
-  const [theme] = React.useState('dark');
+  const [theme] = React.useState("dark");
   return (
     <ThemeContext.Provider value={theme}>
       <Dashboard />
@@ -16,9 +16,15 @@ function App() {
   );
 }
 
-function Dashboard() { return <Panel />; }
-function Panel() { return <Widget />; }
-function Widget() { return <WidgetHeader />; }
+function Dashboard() {
+  return <Panel />;
+}
+function Panel() {
+  return <Widget />;
+}
+function Widget() {
+  return <WidgetHeader />;
+}
 
 function WidgetHeader() {
   const theme = React.useContext(ThemeContext);

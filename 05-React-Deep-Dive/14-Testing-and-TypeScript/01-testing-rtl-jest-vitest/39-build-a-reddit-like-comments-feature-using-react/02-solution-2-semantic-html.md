@@ -2,7 +2,7 @@
 
 Use semantic buttons and appropriate labels.
 
-```jsx
+```js
 <button
   type="button"
   aria-expanded={!isCollapsed}
@@ -15,7 +15,7 @@ Use semantic buttons and appropriate labels.
 
 For vote controls:
 
-```jsx
+```js
 <button
   type="button"
   aria-label={`Upvote comment by ${comment.author}`}
@@ -25,4 +25,3 @@ For vote controls:
   Upvote
 </button>
 ```
-

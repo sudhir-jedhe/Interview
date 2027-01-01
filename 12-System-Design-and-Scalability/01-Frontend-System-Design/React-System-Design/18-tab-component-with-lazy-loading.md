@@ -96,7 +96,7 @@ Tabs Container
 
 # 4. State Design
 
-```jsx
+```js
 const [activeTab, setActiveTab] = useState(defaultTab);
 
 const [loadedTabs, setLoadedTabs] = useState(new Set([defaultTab]));
@@ -110,7 +110,7 @@ Because once loaded, we should **keep them** to avoid reloading.
 
 # 5. Data Model
 
-```jsx
+```js
 const tabs = [
   {
     id: "home",
@@ -148,7 +148,7 @@ TabsGroup
 
 # 7. Basic Tabs Component
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Tabs({ tabs, defaultTab }) {
@@ -210,7 +210,7 @@ export default function Tabs({ tabs, defaultTab }) {
 
 Simulate async lazy loading using React.lazy:
 
-```jsx
+```js
 import React, { Suspense, lazy } from "react";
 
 const HomePanel = lazy(() => import("./panels/HomePanel"));
@@ -224,7 +224,7 @@ const SettingsPanel = lazy(() => import("./panels/SettingsPanel"));
 
 ## HomePanel.jsx
 
-```jsx
+```js
 export default function HomePanel() {
   return <div>Welcome to Home Panel</div>;
 }
@@ -234,7 +234,7 @@ export default function HomePanel() {
 
 ## ProfilePanel.jsx
 
-```jsx
+```js
 export default function ProfilePanel() {
   return <div>User Profile Info</div>;
 }
@@ -244,7 +244,7 @@ export default function ProfilePanel() {
 
 ## SettingsPanel.jsx
 
-```jsx
+```js
 export default function SettingsPanel() {
   return <div>App Settings Content</div>;
 }
@@ -254,7 +254,7 @@ export default function SettingsPanel() {
 
 # 9. Full App.jsx
 
-```jsx
+```js
 import React, { Suspense, lazy } from "react";
 
 import Tabs from "./Tabs";
@@ -397,7 +397,7 @@ Perfect for scaling.
 
 Because we render loaded tabs but hide them:
 
-```jsx
+```js
 hidden={activeTab !== tab.id}
 ```
 
@@ -407,7 +407,7 @@ Alternative:
 
 Unmount tabs to save memory:
 
-```jsx
+```js
 {
   activeTab === tab.id && tab.content;
 }
@@ -448,7 +448,7 @@ Enter/Space → Activate Tab
 
 ## Keyboard Handler
 
-```jsx
+```js
 function handleKeyDown(event, index) {
   const { key } = event;
 
@@ -485,7 +485,7 @@ function handleKeyDown(event, index) {
 
 Attach to tab button:
 
-```jsx
+```js
 onKeyDown={(e) =>
   handleKeyDown(e, index)
 }
@@ -497,7 +497,7 @@ Now fully accessible.
 
 # 14. ARIA Attributes
 
-```jsx
+```js
 role = "tablist";
 role = "tab";
 role = "tabpanel";
@@ -563,7 +563,7 @@ Very efficient.
 
 For instant switching:
 
-```jsx
+```js
 useEffect(() => {
   const idx = tabs.findIndex((t) => t.id === activeTab);
 
@@ -579,7 +579,7 @@ useEffect(() => {
 
 ## Persist Tab in URL
 
-```jsx
+```js
 useEffect(() => {
   const params = new URLSearchParams(window.location.search);
 
@@ -595,7 +595,7 @@ Users can refresh and stay on same tab.
 
 ## Save Scroll Position
 
-```jsx
+```js
 const scrollMap = useRef({});
 
 useEffect(() => {
@@ -607,7 +607,7 @@ useEffect(() => {
 
 Restore on switch:
 
-```jsx
+```js
 useEffect(() => {
   window.scrollTo(0, scrollMap.current[activeTab] || 0);
 }, [activeTab]);
@@ -694,7 +694,7 @@ Keyboard-only users
 
 Enables focus management.
 
-```jsx
+```js
 const tabRefs = useRef([]);
 ```
 
@@ -702,7 +702,7 @@ const tabRefs = useRef([]);
 
 ## Keyboard Handler
 
-```jsx
+```js
 function handleKeyDown(event, index) {
   const key = event.key;
   const total = tabs.length;
@@ -750,7 +750,7 @@ function handleKeyDown(event, index) {
 
 ## Attach to Tab Buttons
 
-```jsx
+```js
 <button
   ref={(el) => (tabRefs.current[index] = el)}
   role="tab"
@@ -799,7 +799,7 @@ Critical for accessibility.
 
 ## Screen Reader Announcements
 
-```jsx
+```js
 <div aria-live="polite" className="sr-only">
   {activeTabLabel}
   tab selected
@@ -847,7 +847,7 @@ Switching tabs restores previous scroll.
 
 Store scroll position per tab.
 
-```jsx
+```js
 const scrollPositions = useRef({});
 ```
 
@@ -855,7 +855,7 @@ const scrollPositions = useRef({});
 
 ## Save Scroll Before Switch
 
-```jsx
+```js
 function saveScroll(tabId) {
   scrollPositions.current[tabId] = window.scrollY;
 }
@@ -865,7 +865,7 @@ function saveScroll(tabId) {
 
 ## Restore Scroll After Switch
 
-```jsx
+```js
 function restoreScroll(tabId) {
   const savedY = scrollPositions.current[tabId] || 0;
 
@@ -877,7 +877,7 @@ function restoreScroll(tabId) {
 
 ## Add Effects
 
-```jsx
+```js
 useEffect(() => {
   restoreScroll(activeTab);
 
@@ -889,7 +889,7 @@ useEffect(() => {
 
 Or handle it inside `handleTabChange`:
 
-```jsx
+```js
 function handleTabChange(newTab) {
   saveScroll(activeTab);
 
@@ -905,7 +905,7 @@ Then restore in `useEffect`.
 
 If tab content is scrollable inside a container instead of window:
 
-```jsx
+```js
 const contentRef = useRef(null);
 
 function saveScroll(tabId) {
@@ -990,7 +990,7 @@ Users usually navigate to adjacent tabs, so preloading nearby tabs improves UX s
 
 ## Preload Function
 
-```jsx
+```js
 function preloadTab(tab) {
   if (tab?.preload) {
     tab.preload();
@@ -1002,7 +1002,7 @@ function preloadTab(tab) {
 
 ## Add Preload Property to Tabs Data
 
-```jsx
+```js
 const HomePanel = React.lazy(() => import("./panels/HomePanel"));
 
 const ProfilePanel = React.lazy(() => import("./panels/ProfilePanel"));
@@ -1037,7 +1037,7 @@ const tabs = [
 
 Trigger preload whenever active tab changes.
 
-```jsx
+```js
 useEffect(() => {
   const idx = tabs.findIndex((t) => t.id === activeTab);
 
@@ -1053,7 +1053,7 @@ useEffect(() => {
 
 Optional aggressive strategy:
 
-```jsx
+```js
 useEffect(() => {
   const timer = setTimeout(() => {
     tabs.forEach(preloadTab);
@@ -1077,7 +1077,7 @@ Critical UX
 
 Very common pattern used by Notion and Gmail.
 
-```jsx
+```js
 <button onMouseEnter={() => preloadTab(tab)}>{tab.label}</button>
 ```
 
@@ -1101,7 +1101,7 @@ Preload only on fast networks
 
 Example:
 
-```jsx
+```js
 if (navigator.connection?.effectiveType === "4g") {
   tabs.forEach(preloadTab);
 }
@@ -1142,7 +1142,7 @@ Fast, accessible, seamless UX
 
 Combining all three features:
 
-```jsx
+```js
 export default function Tabs({ tabs, defaultTab }) {
   const [activeTab, setActiveTab] = useState(defaultTab || tabs[0].id);
 

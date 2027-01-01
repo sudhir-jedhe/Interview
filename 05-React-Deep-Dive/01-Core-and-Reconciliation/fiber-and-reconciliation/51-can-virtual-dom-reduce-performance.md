@@ -1,6 +1,6 @@
 **Yes, the Virtual DOM can actually reduce performance** in certain scenarios compared to direct, highly targeted real DOM updates or compiled fine-grained reactivity frameworks.
 
-While the Virtual DOM is great at preventing *naive* layout thrashing in large applications, it comes with inherent memory and CPU trade-offs.
+While the Virtual DOM is great at preventing _naive_ layout thrashing in large applications, it comes with inherent memory and CPU trade-offs.
 
 ---
 
@@ -16,7 +16,7 @@ Because of this runtime processing, the VDOM creates performance bottlenecks in 
 
 If an event fires 60+ times per second (e.g., mouse move tracking, drag-and-drop, audio visualizers, or scroll position listeners), creating and diffing virtual DOM trees on every single frame places massive work on the JavaScript main thread, causing frame drops and visual stutter.
 
-* **Why it's slower:** Direct DOM manipulation (`element.style.transform = ...`) or CSS animations bypass the VDOM entirely and run at native speed.
+- **Why it's slower:** Direct DOM manipulation (`element.style.transform = ...`) or CSS animations bypass the VDOM entirely and run at native speed.
 
 ---
 
@@ -40,15 +40,15 @@ In large or rapidly updating applications, creating and throwing away thousands 
 
 Modern "No-VDOM" frameworks prove that Virtual DOM runtime overhead can be avoided completely:
 
-* **Svelte / Svelte 5:** Compiles components ahead-of-time into precise, imperative DOM statements. When state changes, only the specific DOM node bound to that variable updates—no VDOM tree is built, and no diffing occurs.
-* **SolidJS:** Uses fine-grained signals (`createSignal`). The component function runs **only once** on initial mount. State updates directly trigger updates to individual text nodes or attributes without running component render bodies again.
+- **Svelte / Svelte 5:** Compiles components ahead-of-time into precise, imperative DOM statements. When state changes, only the specific DOM node bound to that variable updates—no VDOM tree is built, and no diffing occurs.
+- **SolidJS:** Uses fine-grained signals (`createSignal`). The component function runs **only once** on initial mount. State updates directly trigger updates to individual text nodes or attributes without running component render bodies again.
 
 ---
 
 ## When Virtual DOM Performance Suffers vs. Alternatives
 
-| Scenario                                    | Virtual DOM (React)                                             | Direct DOM / Fine-Grained Signals (SolidJS, Svelte)            |
-| ------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------- |
+| Scenario                                    | Virtual DOM (React)                                              | Direct DOM / Fine-Grained Signals (SolidJS, Svelte)             |
+| ------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------- |
 | **Initial Memory Footprint**                | 🔴 Higher (Stores old & new VDOM objects in heap).               | 🟢 Lower (Holds direct DOM references and lightweight signals). |
 | **High-Frequency Inputs (e.g. mouse drag)** | 🔴 Slower (Triggers repeated VDOM render and diff cycles).       | 🟢 Faster (Direct attribute mutations).                         |
 | **Large Data Lists (10,000 items)**         | 🔴 Slower (Diffing 10k items takes measurable main-thread time). | 🟢 Faster (Direct node swaps or list virtualization).           |
@@ -65,7 +65,7 @@ If you are building in React and hit Virtual DOM performance limits, apply these
 3. **Move State Down:** Prevent root-level re-render cascades by keeping state in leaf components.
 4. **Defer Updates:** Use `useTransition` or `useDeferredValue` so heavy VDOM diffing yields to browser paint cycles and input events.
 
-*******************
+---
 
 Your explanation is conceptually correct: **Virtual DOM is not always faster than direct DOM updates.** However, a few statements need correction to make this technically accurate for a senior React interview.
 
@@ -94,16 +94,16 @@ This is somewhat misleading.
 
 When a component renders, React normally considers its descendants for reconciliation. However, several optimizations can skip work:
 
-* `React.memo`
-* `useMemo`
-* `shouldComponentUpdate`
-* `PureComponent`
-* Component state placement
-* React Compiler optimizations, when applicable
+- `React.memo`
+- `useMemo`
+- `shouldComponentUpdate`
+- `PureComponent`
+- Component state placement
+- React Compiler optimizations, when applicable
 
 Example:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -144,7 +144,7 @@ Layout thrashing usually occurs when JavaScript repeatedly alternates DOM writes
 Example of problematic code:
 
 ```javascript
-elements.forEach(element => {
+elements.forEach((element) => {
   element.style.width = "200px";
 
   const height = element.offsetHeight;
@@ -155,12 +155,10 @@ Better approach:
 
 ```javascript
 // Read phase
-const heights = elements.map(
-  element => element.offsetHeight
-);
+const heights = elements.map((element) => element.offsetHeight);
 
 // Write phase
-elements.forEach(element => {
+elements.forEach((element) => {
   element.style.width = "200px";
 });
 ```
@@ -193,10 +191,10 @@ You can create inconsistent UI because React's internal representation and the a
 
 Use direct DOM manipulation only for clearly isolated imperative responsibilities, such as:
 
-* Canvas drawing.
-* Third-party visualization libraries.
-* Animation engines.
-* Specialized drag interactions.
+- Canvas drawing.
+- Third-party visualization libraries.
+- Animation engines.
+- Specialized drag interactions.
 
 # **3. Real-world React performance scenarios**
 
@@ -208,35 +206,32 @@ Potential bottleneck
 
 Problematic approach:
 
-```jsx
+```js
 function MouseTracker() {
   const [position, setPosition] = useState({
     x: 0,
-    y: 0
+    y: 0,
   });
 
   useEffect(() => {
     const handleMouseMove = (event) => {
       setPosition({
         x: event.clientX,
-        y: event.clientY
+        y: event.clientY,
       });
     };
 
     window.addEventListener("mousemove", handleMouseMove);
 
     return () => {
-      window.removeEventListener(
-        "mousemove",
-        handleMouseMove
-      );
+      window.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
 
   return (
     <div
       style={{
-        transform: `translate(${position.x}px, ${position.y}px)`
+        transform: `translate(${position.x}px, ${position.y}px)`,
       }}
     >
       Tracking
@@ -251,7 +246,7 @@ For a high-frequency interaction, this can create unnecessary rendering work.
 
 **Alternative: use a ref and update the DOM imperatively.**
 
-```jsx
+```js
 function MouseTracker() {
   const elementRef = useRef(null);
 
@@ -265,8 +260,7 @@ function MouseTracker() {
 
       frameId = requestAnimationFrame(() => {
         if (elementRef.current) {
-          elementRef.current.style.transform =
-            `translate(${clientX}px, ${clientY}px)`;
+          elementRef.current.style.transform = `translate(${clientX}px, ${clientY}px)`;
         }
       });
     };
@@ -274,10 +268,7 @@ function MouseTracker() {
     window.addEventListener("mousemove", handleMouseMove);
 
     return () => {
-      window.removeEventListener(
-        "mousemove",
-        handleMouseMove
-      );
+      window.removeEventListener("mousemove", handleMouseMove);
 
       cancelAnimationFrame(frameId);
     };
@@ -298,12 +289,11 @@ Suppose an application displays 10,000 customer records.
 Problem:
 
 ```javascript
-{customers.map(customer => (
-  <CustomerRow
-    key={customer.id}
-    customer={customer}
-  />
-))}
+{
+  customers.map((customer) => (
+    <CustomerRow key={customer.id} customer={customer} />
+  ));
+}
 ```
 
 React must manage a large number of elements.
@@ -322,8 +312,8 @@ Instead of rendering all 10,000 rows, render only the visible rows and a small o
 
 Important distinction:
 
-* Virtual DOM: React's representation of UI.
-* List virtualization: Rendering only the visible portion of a large list.
+- Virtual DOM: React's representation of UI.
+- List virtualization: Rendering only the visible portion of a large list.
 
 These are completely different concepts.
 
@@ -335,10 +325,10 @@ When the provider value changes, all 50 consumers can re-render.
 
 Possible solutions:
 
-* Split Context by responsibility.
-* Keep frequently changing state closer to consumers.
-* Use memoized context values where appropriate.
-* Use selector-based state management where appropriate.
+- Split Context by responsibility.
+- Keep frequently changing state closer to consumers.
+- Use memoized context values where appropriate.
+- Use selector-based state management where appropriate.
 
 This reduces unnecessary component rendering, rather than eliminating the Virtual DOM.
 
@@ -416,14 +406,12 @@ Consider two approaches:
 
 **React approach:**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
   return (
-    <button onClick={() => setCount(prev => prev + 1)}>
-      Count: {count}
-    </button>
+    <button onClick={() => setCount((prev) => prev + 1)}>Count: {count}</button>
   );
 }
 ```
@@ -474,7 +462,7 @@ During the commit phase, React applies necessary changes to the actual DOM.
 
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -485,9 +473,7 @@ function Counter() {
       <h2>{count}</h2>
       <p>Hello React</p>
 
-      <button onClick={() => setCount(prev => prev + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((prev) => prev + 1)}>Increment</button>
     </div>
   );
 }
@@ -495,11 +481,11 @@ function Counter() {
 
 When the button is clicked:
 
-* The component function executes again.
-* React calculates the new element tree.
-* React reconciles the result.
-* React updates the count text in the DOM.
-* The unchanged paragraph does not need a DOM update.
+- The component function executes again.
+- React calculates the new element tree.
+- React reconciles the result.
+- React updates the count text in the DOM.
+- The unchanged paragraph does not need a DOM update.
 
 **React update process**
 
@@ -521,7 +507,7 @@ React may execute a component again because its state or props changed, but the 
 
 Example:
 
-```jsx
+```js
 function UserProfile() {
   const [count, setCount] = useState(0);
 
@@ -530,7 +516,7 @@ function UserProfile() {
       <h2>John</h2>
       <p>Developer</p>
 
-      <button onClick={() => setCount(prev => prev + 1)}>
+      <button onClick={() => setCount((prev) => prev + 1)}>
         Update: {count}
       </button>
     </div>
@@ -542,21 +528,19 @@ Here, the component renders again when `count` changes.
 
 However:
 
-* The heading remains unchanged.
-* The paragraph remains unchanged.
-* Only the button's text needs updating.
+- The heading remains unchanged.
+- The paragraph remains unchanged.
+- Only the button's text needs updating.
 
 Another example:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   return (
     <>
-      <button onClick={() => setCount(prev => prev + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount((prev) => prev + 1)}>{count}</button>
 
       <Child />
     </>
@@ -592,19 +576,17 @@ const UserCard = React.memo(function UserCard({ user }) {
 
 Parent:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   const user = {
-    name: "John"
+    name: "John",
   };
 
   return (
     <>
-      <button onClick={() => setCount(prev => prev + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount((prev) => prev + 1)}>{count}</button>
 
       <UserCard user={user} />
     </>
@@ -618,19 +600,20 @@ React.memo sees a different object reference, so `UserCard` renders again.
 
 **Solution: useMemo**
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
-  const user = useMemo(() => ({
-    name: "John"
-  }), []);
+  const user = useMemo(
+    () => ({
+      name: "John",
+    }),
+    [],
+  );
 
   return (
     <>
-      <button onClick={() => setCount(prev => prev + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount((prev) => prev + 1)}>{count}</button>
 
       <UserCard user={user} />
     </>
@@ -658,7 +641,7 @@ When a Context provider's value changes, components consuming that Context are n
 
 Example:
 
-```jsx
+```js
 const AppContext = createContext(null);
 
 function AppProvider({ children }) {
@@ -666,9 +649,7 @@ function AppProvider({ children }) {
   const [theme, setTheme] = useState("light");
 
   return (
-    <AppContext.Provider
-      value={{ user, theme, setUser, setTheme }}
-    >
+    <AppContext.Provider value={{ user, theme, setUser, setTheme }}>
       {children}
     </AppContext.Provider>
   );
@@ -684,7 +665,9 @@ Why?
 Because the provider value is a new object:
 
 ```javascript
-{ user, theme, setUser, setTheme }
+{
+  (user, theme, setUser, setTheme);
+}
 ```
 
 React compares Context values using `Object.is`.
@@ -701,12 +684,15 @@ Now components subscribe only to the data they need.
 ### **Solution 2: Memoize provider value**
 
 ```javascript
-const contextValue = useMemo(() => ({
-  user,
-  theme,
-  setUser,
-  setTheme
-}), [user, theme]);
+const contextValue = useMemo(
+  () => ({
+    user,
+    theme,
+    setUser,
+    setTheme,
+  }),
+  [user, theme],
+);
 ```
 
 This prevents a new provider value object when its dependencies haven't changed.
@@ -739,10 +725,8 @@ Without virtualization:
 function UserList({ users }) {
   return (
     <div>
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </div>
   );
@@ -766,8 +750,8 @@ With list virtualization, only the visible rows and a small overscan region are 
 
 Popular libraries:
 
-* `@tanstack/react-virtual`
-* `react-window`
+- `@tanstack/react-virtual`
+- `react-window`
 
 **Interview takeaway:** Virtual DOM optimizes how React manages UI updates. List virtualization reduces how much UI is rendered in the first place.
 
@@ -795,15 +779,15 @@ Fiber introduced a more flexible architecture that supports:
 
 Suppose a search application has:
 
-* An input field.
-* A large filtered result list.
-* Thousands of records.
+- An input field.
+- A large filtered result list.
+- Thousands of records.
 
 When the user types, input responsiveness should be more important than updating the entire result list immediately.
 
 React can use transitions to mark the result update as non-urgent.
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function SearchApp({ items }) {
@@ -822,22 +806,17 @@ function SearchApp({ items }) {
     });
   };
 
-  const filteredItems = items.filter(item =>
-    item.name.toLowerCase().includes(
-      filteredQuery.toLowerCase()
-    )
+  const filteredItems = items.filter((item) =>
+    item.name.toLowerCase().includes(filteredQuery.toLowerCase()),
   );
 
   return (
     <>
-      <input
-        value={query}
-        onChange={handleChange}
-      />
+      <input value={query} onChange={handleChange} />
 
       {isPending && <p>Updating results...</p>}
 
-      {filteredItems.map(item => (
+      {filteredItems.map((item) => (
         <p key={item.id}>{item.name}</p>
       ))}
     </>
@@ -863,7 +842,7 @@ React maintains its own representation of the UI. If we modify DOM elements dire
 
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -875,13 +854,9 @@ function Counter() {
     <>
       <h2 id="count">{count}</h2>
 
-      <button onClick={updateDOM}>
-        Change DOM
-      </button>
+      <button onClick={updateDOM}>Change DOM</button>
 
-      <button onClick={() => setCount(1)}>
-        Update React State
-      </button>
+      <button onClick={() => setCount(1)}>Update React State</button>
     </>
   );
 }
@@ -907,7 +882,7 @@ A later React update may overwrite the manual change, but React does not guarant
 
 **Better approach:**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -915,9 +890,7 @@ function Counter() {
     <>
       <h2>{count}</h2>
 
-      <button onClick={() => setCount(100)}>
-        Change Count
-      </button>
+      <button onClick={() => setCount(100)}>Change Count</button>
     </>
   );
 }
@@ -933,11 +906,11 @@ Use refs for controlled imperative integrations, such as focusing inputs, canvas
 
 Imagine a financial dashboard displaying:
 
-* Live stock prices.
-* Transaction status.
-* Portfolio values.
-* Real-time charts.
-* Notifications.
+- Live stock prices.
+- Transaction status.
+- Portfolio values.
+- Real-time charts.
+- Notifications.
 
 The backend sends 100 updates every second.
 
@@ -968,9 +941,9 @@ function useLivePrices() {
 
           pendingUpdates.current = {};
 
-          setPrices(prev => ({
+          setPrices((prev) => ({
             ...prev,
-            ...updates
+            ...updates,
           }));
 
           frameId = null;
@@ -998,10 +971,7 @@ This example batches updates to the next animation frame.
 Prevent unrelated components from rendering unnecessarily.
 
 ```javascript
-const StockPrice = React.memo(function StockPrice({
-  symbol,
-  price
-}) {
+const StockPrice = React.memo(function StockPrice({ symbol, price }) {
   return (
     <div>
       {symbol}: {price}
@@ -1026,10 +996,10 @@ Use `useTransition` for expensive result views that don't need to update immedia
 
 Use:
 
-* React DevTools Profiler.
-* Chrome Performance panel.
-* Browser Performance Monitor.
-* Web Vitals measurements.
+- React DevTools Profiler.
+- Chrome Performance panel.
+- Browser Performance Monitor.
+- Web Vitals measurements.
 
 **Senior-level takeaway:** Don't render every incoming backend event independently. Batch updates, minimize React work, virtualize large lists, and choose an appropriate rendering technology for charts.
 
@@ -1045,11 +1015,11 @@ React optimizations reduce unnecessary component rendering. They do not automati
 
 A dashboard receives 100,000 transaction records and must calculate:
 
-* Portfolio totals.
-* Risk scores.
-* Aggregated statistics.
-* Complex filtering.
-* Data transformations.
+- Portfolio totals.
+- Risk scores.
+- Aggregated statistics.
+- Complex filtering.
+- Data transformations.
 
 Performing these calculations synchronously on the main thread can make the UI unresponsive.
 
@@ -1071,10 +1041,9 @@ If the calculation takes a long time, it blocks other JavaScript work on the mai
 Main thread:
 
 ```javascript
-const worker = new Worker(
-  new URL("./portfolio.worker.js", import.meta.url),
-  { type: "module" }
-);
+const worker = new Worker(new URL("./portfolio.worker.js", import.meta.url), {
+  type: "module",
+});
 
 worker.postMessage(transactions);
 
@@ -1091,7 +1060,7 @@ self.onmessage = (event) => {
 
   const total = transactions.reduce(
     (sum, transaction) => sum + transaction.amount,
-    0
+    0,
   );
 
   self.postMessage(total);
@@ -1210,11 +1179,11 @@ Assume the server sends events like:
 
 I would implement:
 
-* Event ID deduplication to ignore repeated messages.
-* Transaction version checks to reject stale updates.
-* A pending update buffer.
-* Batched state updates, for example once per animation frame.
-* A bounded queue and backpressure strategy if incoming events exceed processing capacity.
+- Event ID deduplication to ignore repeated messages.
+- Transaction version checks to reject stale updates.
+- A pending update buffer.
+- Batched state updates, for example once per animation frame.
+- A bounded queue and backpressure strategy if incoming events exceed processing capacity.
 
 Example:
 
@@ -1236,10 +1205,7 @@ function useTransactionStream(socket, dispatch) {
 
       seenEventsRef.current.add(message.eventId);
 
-      pendingRef.current.set(
-        message.transactionId,
-        message
-      );
+      pendingRef.current.set(message.transactionId, message);
 
       if (!frameRef.current) {
         frameRef.current = requestAnimationFrame(() => {
@@ -1250,7 +1216,7 @@ function useTransactionStream(socket, dispatch) {
 
           dispatch({
             type: "APPLY_BATCH",
-            payload: updates
+            payload: updates,
           });
         });
       }
@@ -1288,21 +1254,18 @@ const initialState = {
       id: "txn-1001",
       amount: 5000,
       status: "COMPLETED",
-      version: 12
+      version: 12,
     },
 
     "txn-1002": {
       id: "txn-1002",
       amount: 2500,
       status: "PENDING",
-      version: 4
-    }
+      version: 4,
+    },
   },
 
-  transactionIds: [
-    "txn-1001",
-    "txn-1002"
-  ]
+  transactionIds: ["txn-1001", "txn-1002"],
 };
 ```
 
@@ -1334,7 +1297,7 @@ function transactionReducer(state, action) {
         nextById[id] = {
           ...current,
           ...event.payload,
-          version: event.version
+          version: event.version,
         };
 
         changed = true;
@@ -1344,7 +1307,7 @@ function transactionReducer(state, action) {
 
       return {
         ...state,
-        transactionsById: nextById
+        transactionsById: nextById,
       };
     }
 
@@ -1366,7 +1329,7 @@ I would use `@tanstack/react-virtual` to render only visible rows plus a small o
 
 Example:
 
-```jsx
+```js
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useRef } from "react";
 
@@ -1377,7 +1340,7 @@ function TransactionTable({ transactions }) {
     count: transactions.length,
     getScrollElement: () => parentRef.current,
     estimateSize: () => 48,
-    overscan: 10
+    overscan: 10,
   });
 
   return (
@@ -1385,16 +1348,16 @@ function TransactionTable({ transactions }) {
       ref={parentRef}
       style={{
         height: 600,
-        overflow: "auto"
+        overflow: "auto",
       }}
     >
       <div
         style={{
           height: virtualizer.getTotalSize(),
-          position: "relative"
+          position: "relative",
         }}
       >
-        {virtualizer.getVirtualItems().map(item => {
+        {virtualizer.getVirtualItems().map((item) => {
           const transaction = transactions[item.index];
 
           return (
@@ -1406,7 +1369,7 @@ function TransactionTable({ transactions }) {
                 left: 0,
                 width: "100%",
                 height: item.size,
-                transform: `translateY(${item.start}px)`
+                transform: `translateY(${item.start}px)`,
               }}
             >
               <TransactionRow transaction={transaction} />
@@ -1421,10 +1384,10 @@ function TransactionTable({ transactions }) {
 
 **Why this helps:**
 
-* The browser manages far fewer DOM elements.
-* Scrolling requires less layout and paint work.
-* React has fewer visible row components to reconcile.
-* Memory used by mounted row components is reduced.
+- The browser manages far fewer DOM elements.
+- Scrolling requires less layout and paint work.
+- React has fewer visible row components to reconcile.
+- Memory used by mounted row components is reduced.
 
 Keep stable transaction IDs as React keys. Avoid using array indexes when sorting or filtering can change row positions.
 
@@ -1452,7 +1415,7 @@ function useDebouncedValue(value, delay = 300) {
 
 Usage:
 
-```jsx
+```js
 function TransactionSearch({ onSearch }) {
   const [search, setSearch] = useState("");
 
@@ -1465,7 +1428,7 @@ function TransactionSearch({ onSearch }) {
   return (
     <input
       value={search}
-      onChange={event => setSearch(event.target.value)}
+      onChange={(event) => setSearch(event.target.value)}
       placeholder="Search transactions..."
     />
   );
@@ -1474,11 +1437,11 @@ function TransactionSearch({ onSearch }) {
 
 For efficient filtering and sorting:
 
-* Normalize searchable fields where appropriate.
-* Avoid repeatedly transforming all 50,000 records on every keystroke.
-* Memoize derived results when the input references are stable.
-* Use appropriate indexes for frequent lookup operations.
-* Move expensive search or aggregation to a Worker or backend.
+- Normalize searchable fields where appropriate.
+- Avoid repeatedly transforming all 50,000 records on every keystroke.
+- Memoize derived results when the input references are stable.
+- Use appropriate indexes for frequent lookup operations.
+- Move expensive search or aggregation to a Worker or backend.
 
 For a large dataset, I would not assume that `useMemo` alone makes filtering fast. It avoids recalculation when dependencies are unchanged; it does not make a calculation cheaper when it must run.
 
@@ -1486,10 +1449,10 @@ For a large dataset, I would not assume that `useMemo` alone makes filtering fas
 
 I would use Web Workers for CPU-heavy tasks, such as:
 
-* Complex transaction aggregation.
-* Large report calculations.
-* Expensive filtering and sorting.
-* CSV generation and data transformation.
+- Complex transaction aggregation.
+- Large report calculations.
+- Expensive filtering and sorting.
+- CSV generation and data transformation.
 
 Example:
 
@@ -1502,7 +1465,7 @@ function useTransactionWorker() {
   useEffect(() => {
     const worker = new Worker(
       new URL("./transaction.worker.js", import.meta.url),
-      { type: "module" }
+      { type: "module" },
     );
 
     workerRef.current = worker;
@@ -1516,7 +1479,7 @@ function useTransactionWorker() {
   const calculateTotal = (transactions) => {
     workerRef.current?.postMessage({
       type: "CALCULATE_TOTAL",
-      transactions
+      transactions,
     });
   };
 
@@ -1533,12 +1496,12 @@ self.onmessage = (event) => {
   if (type === "CALCULATE_TOTAL") {
     const total = transactions.reduce(
       (sum, transaction) => sum + transaction.amount,
-      0
+      0,
     );
 
     self.postMessage({
       type: "TOTAL_RESULT",
-      total
+      total,
     });
   }
 };
@@ -1552,29 +1515,30 @@ For exporting 50,000 or more records, I would prefer a backend export job when t
 
 I would isolate each transaction row and prevent unrelated rows from rendering unnecessarily.
 
-```jsx
-const TransactionRow = React.memo(
-  function TransactionRow({ transaction, onSelect }) {
-    return (
-      <div onClick={() => onSelect(transaction.id)}>
-        <span>{transaction.id}</span>
-        <span>{transaction.amount}</span>
-        <span>{transaction.status}</span>
-      </div>
-    );
-  }
-);
+```js
+const TransactionRow = React.memo(function TransactionRow({
+  transaction,
+  onSelect,
+}) {
+  return (
+    <div onClick={() => onSelect(transaction.id)}>
+      <span>{transaction.id}</span>
+      <span>{transaction.amount}</span>
+      <span>{transaction.status}</span>
+    </div>
+  );
+});
 ```
 
 Parent:
 
-```jsx
+```js
 function Transactions({ transactions }) {
   const handleSelect = useCallback((id) => {
     console.log("Selected:", id);
   }, []);
 
-  return transactions.map(transaction => (
+  return transactions.map((transaction) => (
     <TransactionRow
       key={transaction.id}
       transaction={transaction}
@@ -1596,11 +1560,11 @@ I would not necessarily load all 50,000 records into the browser.
 
 The decision depends on:
 
-* How many records the user needs to browse.
-* How frequently the data changes.
-* Whether the server supports filtering and sorting.
-* Whether users need a complete export.
-* Browser memory and performance constraints.
+- How many records the user needs to browse.
+- How frequently the data changes.
+- Whether the server supports filtering and sorting.
+- Whether users need a complete export.
+- Browser memory and performance constraints.
 
 Example API:
 
@@ -1634,9 +1598,9 @@ GET /api/transactions?limit=100&cursor=abc123
 
 Why cursor pagination?
 
-* More stable when new transactions arrive.
-* Avoids some offset-pagination performance problems.
-* Reduces duplicate or skipped records caused by changing page positions.
+- More stable when new transactions arrive.
+- Avoids some offset-pagination performance problems.
+- Reduces duplicate or skipped records caused by changing page positions.
 
 I would also define how live updates interact with the current query. For example, a transaction changing from `PENDING` to `COMPLETED` might need to disappear from a filtered pending list.
 
@@ -1699,11 +1663,11 @@ I would measure performance before deciding which optimization to apply.
 
 Important metrics:
 
-* **INP:** How quickly the interface responds to user interactions.
-* **LCP:** How quickly the main page content appears.
-* **Long tasks:** JavaScript work that blocks the main thread.
-* **WebSocket processing latency:** Time between receiving an event and applying it to the UI.
-* **Dropped or delayed updates:** Whether the client is keeping up with the event stream.
+- **INP:** How quickly the interface responds to user interactions.
+- **LCP:** How quickly the main page content appears.
+- **Long tasks:** JavaScript work that blocks the main thread.
+- **WebSocket processing latency:** Time between receiving an event and applying it to the UI.
+- **Dropped or delayed updates:** Whether the client is keeping up with the event stream.
 
 I would also measure performance under realistic conditions, with 50,000 records and sustained incoming events—not just a small development dataset.
 
@@ -1852,7 +1816,7 @@ function processEventQueue() {
     // Latest UI projection for this transaction.
     pendingUIUpdates.set(
       event.transactionId,
-      getLatestTransaction(event.transactionId)
+      getLatestTransaction(event.transactionId),
     );
   }
 }
@@ -1864,7 +1828,7 @@ function flushUIUpdates() {
 
   store.dispatch({
     type: "APPLY_BATCH",
-    payload: updates
+    payload: updates,
   });
 }
 ```
@@ -1873,11 +1837,11 @@ This is conceptual code; a production queue should use bounded storage, efficien
 
 **Senior-level considerations:**
 
-* Don't discard financial ledger events.
-* Deduplicate using unique event IDs.
-* Use sequence numbers to detect missing events.
-* Coalesce only when intermediate states are not required.
-* Apply backpressure or request a snapshot if processing falls behind.
+- Don't discard financial ledger events.
+- Deduplicate using unique event IDs.
+- Use sequence numbers to detect missing events.
+- Coalesce only when intermediate states are not required.
+- Apply backpressure or request a snapshot if processing falls behind.
 
 **Interview answer:** I would preserve the event stream independently from React rendering. UI updates can be batched, but important business events must not be dropped.
 
@@ -1913,7 +1877,7 @@ No. It should disappear from the filtered results once the updated data is appli
 
 ```javascript
 const filteredTransactions = useMemo(() => {
-  return Object.values(transactionsById).filter(transaction => {
+  return Object.values(transactionsById).filter((transaction) => {
     return transaction.status === selectedStatus;
   });
 }, [transactionsById, selectedStatus]);
@@ -1955,8 +1919,8 @@ Both searches are sent to a Web Worker.
 
 Suppose:
 
-* Search A takes 2 seconds.
-* Search B takes 500 milliseconds.
+- Search A takes 2 seconds.
+- Search B takes 500 milliseconds.
 
 Search B finishes first, but Search A finishes later.
 
@@ -1974,10 +1938,9 @@ function useSearchWorker() {
   const [results, setResults] = useState([]);
 
   useEffect(() => {
-    const worker = new Worker(
-      new URL("./search.worker.js", import.meta.url),
-      { type: "module" }
-    );
+    const worker = new Worker(new URL("./search.worker.js", import.meta.url), {
+      type: "module",
+    });
 
     workerRef.current = worker;
 
@@ -2003,7 +1966,7 @@ function useSearchWorker() {
     workerRef.current?.postMessage({
       requestId,
       query,
-      transactions
+      transactions,
     });
   };
 
@@ -2017,15 +1980,13 @@ Worker:
 self.onmessage = (event) => {
   const { requestId, query, transactions } = event.data;
 
-  const results = transactions.filter(transaction =>
-    transaction.description
-      .toLowerCase()
-      .includes(query.toLowerCase())
+  const results = transactions.filter((transaction) =>
+    transaction.description.toLowerCase().includes(query.toLowerCase()),
   );
 
   self.postMessage({
     requestId,
-    results
+    results,
   });
 };
 ```
@@ -2069,10 +2030,7 @@ function getReconnectDelay(attempt) {
   const baseDelay = 1000;
   const maxDelay = 30000;
 
-  const exponentialDelay = Math.min(
-    baseDelay * 2 ** attempt,
-    maxDelay
-  );
+  const exponentialDelay = Math.min(baseDelay * 2 ** attempt, maxDelay);
 
   const jitter = Math.random() * 1000;
 
@@ -2088,7 +2046,7 @@ I would use a sequence number or cursor:
 
 ```javascript
 {
-  lastProcessedSequence: 10500
+  lastProcessedSequence: 10500;
 }
 ```
 
@@ -2131,12 +2089,12 @@ GET /api/transactions
 
 Loading one million records can cause:
 
-* High browser memory consumption.
-* Large network payloads.
-* Expensive object creation.
-* Slow sorting and filtering.
-* Long garbage collection pauses.
-* Slow application initialization.
+- High browser memory consumption.
+- Large network payloads.
+- Expensive object creation.
+- Slow sorting and filtering.
+- Long garbage collection pauses.
+- Slow application initialization.
 
 ### **What about virtualization?**
 
@@ -2153,9 +2111,9 @@ This is a particularly important performance question.
 Consider:
 
 ```javascript
-setTransactions(prev => ({
+setTransactions((prev) => ({
   ...prev,
-  [id]: updatedTransaction
+  [id]: updatedTransaction,
 }));
 ```
 
@@ -2170,8 +2128,7 @@ If we do this every animation frame, we can create unnecessary memory allocation
 For example, Redux Toolkit with entity adapters:
 
 ```javascript
-const transactionsAdapter =
-  createEntityAdapter();
+const transactionsAdapter = createEntityAdapter();
 
 const initialState = transactionsAdapter.getInitialState();
 
@@ -2179,8 +2136,8 @@ const transactionsSlice = createSlice({
   name: "transactions",
   initialState,
   reducers: {
-    transactionUpdated: transactionsAdapter.upsertOne
-  }
+    transactionUpdated: transactionsAdapter.upsertOne,
+  },
 });
 ```
 
@@ -2188,10 +2145,8 @@ Components can subscribe to individual entities using selectors:
 
 ```javascript
 function TransactionRow({ id }) {
-  const transaction = useSelector(state =>
-    transactionsAdapter
-      .getSelectors()
-      .selectById(state.transactions, id)
+  const transaction = useSelector((state) =>
+    transactionsAdapter.getSelectors().selectById(state.transactions, id),
   );
 
   if (!transaction) return null;
@@ -2282,10 +2237,10 @@ For small datasets, client-side export is reasonable.
 
 However, for large financial datasets, server-side export is preferable because:
 
-* It can include records not currently loaded in the browser.
-* It can use a consistent snapshot.
-* It avoids large browser memory allocations.
-* It can apply server-side authorization and audit controls.
+- It can include records not currently loaded in the browser.
+- It can use a consistent snapshot.
+- It avoids large browser memory allocations.
+- It can apply server-side authorization and audit controls.
 
 **Important:** A timestamp alone does not guarantee a consistent snapshot. The backend needs a defined snapshot/versioning strategy, such as database snapshot isolation or an immutable export dataset.
 
@@ -2332,8 +2287,7 @@ Example:
 
 ```javascript
 function handleTransactionUpdate(state, event) {
-  const existing =
-    state.transactionsById[event.transactionId];
+  const existing = state.transactionsById[event.transactionId];
 
   if (!existing) {
     return state;
@@ -2350,9 +2304,9 @@ function handleTransactionUpdate(state, event) {
       [event.transactionId]: {
         ...existing,
         ...event.payload,
-        version: event.version
-      }
-    }
+        version: event.version,
+      },
+    },
   };
 }
 ```
@@ -2367,9 +2321,9 @@ Even if the transaction is not loaded, summary cards may need updating.
 
 I would use one of these strategies:
 
-* Receive authoritative aggregate updates from the backend.
-* Fetch refreshed summary statistics.
-* Maintain aggregates from a complete, correctly ordered event stream if the backend guarantees the necessary event semantics.
+- Receive authoritative aggregate updates from the backend.
+- Fetch refreshed summary statistics.
+- Maintain aggregates from a complete, correctly ordered event stream if the backend guarantees the necessary event semantics.
 
 I would not calculate global financial totals from only the currently loaded page.
 

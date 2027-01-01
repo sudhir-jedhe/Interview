@@ -1,6 +1,6 @@
 # Nested Suspense Boundaries for Staggered Loading
 
-```jsx
+```js
 const Comments = React.lazy(() => import("./Comments"));
 
 function Article({ post }) {

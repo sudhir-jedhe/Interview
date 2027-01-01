@@ -1,6 +1,6 @@
 # What Does `useParams()` Return Here, and What Happens With a Malformed Param?
 
-```jsx
+```js
 // <Route path="/users/:userId" element={<UserProfile />} />
 function UserProfile() {
   const { userId } = useParams();

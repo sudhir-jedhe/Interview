@@ -27,16 +27,16 @@ To enable **Strict Mode**, simply wrap your root component (or any part of your 
 
 #### **Example: Using Strict Mode**
 
-```jsx
-import React from 'react';
-import ReactDOM from 'react-dom';
-import App from './App';
+```js
+import React from "react";
+import ReactDOM from "react-dom";
+import App from "./App";
 
 ReactDOM.render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,
-  document.getElementById('root')
+  document.getElementById("root"),
 );
 ```
 
@@ -67,7 +67,6 @@ In this example:
 
 - **Development Time Only**:
   - Strict Mode only runs in development builds and doesn’t affect production performance. So, you should use it during development to ensure that your app remains future-proof and free of potential issues.
-  
 - **New Projects or Refactoring**:
   - It is recommended to use `StrictMode` in new React projects or when refactoring legacy code to ensure that you're writing modern, clean, and future-compatible code.
 
@@ -80,7 +79,7 @@ In this example:
    - If you use deprecated lifecycle methods in a class component, you will get a warning like:
 
      ```text
-     Warning: Unsafe lifecycle methods were found within a strict mode tree: 
+     Warning: Unsafe lifecycle methods were found within a strict mode tree:
      componentWillMount, componentWillUpdate, componentWillReceiveProps
      ```
 

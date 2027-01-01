@@ -2,11 +2,11 @@
 
 Redux Toolkit's `createSlice` is the standard approach for writing Redux logic and automatically generates actions and reducers. It also uses Immer internally, allowing reducer code that appears to mutate state safely. [\[redux-toolkit.js.org\]](https://redux-toolkit.js.org/api/createslice/)
 
-***
+---
 
 # cartSlice.ts
 
-```tsx
+```js
 import {
   createSlice,
   PayloadAction,
@@ -138,26 +138,21 @@ export const {
 export default cartSlice.reducer;
 ```
 
-***
+---
 
 # App.tsx
 
-```tsx
+```js
 import { Provider } from "react-redux";
 import { store } from "./store";
 
-import {
-  Products,
-  Cart,
-} from "./Components";
+import { Products, Cart } from "./Components";
 
 export default function App() {
   return (
     <Provider store={store}>
       <div>
-        <h1>
-          Shopping Cart
-        </h1>
+        <h1>Shopping Cart</h1>
 
         <Products />
 
@@ -168,11 +163,11 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # Components.tsx
 
-```tsx
+```js
 import {
   useDispatch,
   useSelector,
@@ -394,42 +389,42 @@ export function Cart() {
 }
 ```
 
-***
+---
 
 # Why This Passes the Tests
 
 ### Add Product
 
 ```ts
-addProductToCart()
+addProductToCart();
 ```
 
 Checks if product exists:
 
 ```ts
-existing.quantity += 1
+existing.quantity += 1;
 ```
 
 Prevents duplicate products. [\[dev.to\]](https://dev.to/avinash_krishnan/add-to-cart-feature-in-react-with-redux-toolkit-24f7), [\[redux-toolkit.js.org\]](https://redux-toolkit.js.org/api/createslice/)
 
-***
+---
 
 ### Increment Quantity
 
 ```ts
-addQuantity()
+addQuantity();
 ```
 
 ```text
 1 → 2 → 3
 ```
 
-***
+---
 
 ### Decrement Quantity
 
 ```ts
-removeQuantity()
+removeQuantity();
 ```
 
 ```text
@@ -438,35 +433,32 @@ removeQuantity()
 
 Automatically removes the item when quantity reaches zero.
 
-***
+---
 
 ### Cart Badge
 
 ```ts
-productsInCart.reduce(
-  (sum, item) =>
-    sum + item.quantity
-)
+productsInCart.reduce((sum, item) => sum + item.quantity);
 ```
 
 Shows total item count.
 
-***
+---
 
 ### Cart Total
 
 ```ts
-price * quantity
+price * quantity;
 ```
 
 Summed across all cart items.
 
-***
+---
 
 ### Toggle Cart
 
 ```ts
-toggleShowCart()
+toggleShowCart();
 ```
 
 ```text
@@ -474,17 +466,17 @@ false → true
 true → false
 ```
 
-***
+---
 
 ### Clear Cart
 
 ```ts
-clearCart()
+clearCart();
 ```
 
 Removes every item.
 
-***
+---
 
 # Senior Interview Talking Points
 

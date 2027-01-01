@@ -1,6 +1,6 @@
 # Immutable State Update for a Nested Object
 
-```jsx
+```js
 function updateAddress(setUser, city) {
   setUser((prev) => ({
     ...prev,

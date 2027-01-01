@@ -1,4 +1,4 @@
-  To build a component library package that dozens of teams can safely consume and upgrade across major release cycles, architectural defensive design matters just as much as functional code.
+To build a component library package that dozens of teams can safely consume and upgrade across major release cycles, architectural defensive design matters just as much as functional code.
 
 The strategy below outlines the **Architecture Rules for Non-Breaking Components**, followed by a production-ready, extensible **`Button`** component (the foundational atom of any design system) featuring slot composition, strict tokenization, polymorphism, and forward compatibility.
 
@@ -18,7 +18,7 @@ The strategy below outlines the **Architecture Rules for Non-Breaking Components
 
 #### 1. Slot Primitive (Polymorphic Delegation)
 
-```tsx
+```js
 // src/primitives/Slot.tsx
 import React, { Children, cloneElement, isValidElement, forwardRef } from "react";
 
@@ -73,7 +73,7 @@ function mergeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
 
 #### 2. Component Core & Strict Variants
 
-```tsx
+```js
 // src/components/Button/Button.tsx
 import React, { forwardRef } from "react";
 import { Slot } from "../../primitives/Slot";
@@ -203,7 +203,10 @@ Using data attributes and CSS variables guarantees zero selector clashes with co
   cursor: pointer;
   white-space: nowrap;
   box-sizing: border-box;
-  transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
 
   height: var(--ds-btn-height);
   padding: 0 var(--ds-btn-px);
@@ -273,16 +276,17 @@ Using data attributes and CSS variables guarantees zero selector clashes with co
   animation: ds-spin 1s linear infinite;
 }
 @keyframes ds-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
-
 ```
 
 ---
 
 ### Consumption Matrix Across Different Teams
 
-```tsx
+```js
 // Team A: Standard form submission
 <Button type="submit" variant="primary" loading={isSubmitting}>
   Save Changes
@@ -296,8 +300,8 @@ import Link from "next/link";
 </Button>
 
 // Team C: Design Override via CSS tokens (zero stylesheet collisions)
-<Button 
-  variant="primary" 
+<Button
+  variant="primary"
   style={{ "--ds-btn-bg": "#8b5cf6", "--ds-btn-radius": "9999px" } as React.CSSProperties}
 >
   Purple Pill Action
@@ -326,9 +330,7 @@ The modern standard relies on the `exports` map, ensuring bundlers (Vite, Next.j
   "version": "1.0.0",
   "description": "Enterprise-ready headless & styled React components",
   "type": "module",
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "sideEffects": ["**/*.css"],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -340,9 +342,7 @@ The modern standard relies on the `exports` map, ensuring bundlers (Vite, Next.j
     },
     "./styles.css": "./dist/index.css"
   },
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "scripts": {
     "dev": "tsup --watch",
     "build": "tsup",
@@ -367,7 +367,6 @@ The modern standard relies on the `exports` map, ensuring bundlers (Vite, Next.j
     "typescript": "^5.4.0"
   }
 }
-
 ```
 
 ---
@@ -403,7 +402,6 @@ export default defineConfig({
     };
   },
 });
-
 ```
 
 ---
@@ -432,7 +430,6 @@ Ensure your TypeScript settings match modern bundler resolution requirements so 
   "include": ["src"],
   "exclude": ["node_modules", "dist", "**/*.test.tsx", "**/*.stories.tsx"]
 }
-
 ```
 
 ---
@@ -450,12 +447,19 @@ export * from "./components/Select/Select";
 export * from "./primitives/Slot";
 
 // Type definitions
-export type { ButtonProps, ButtonVariant, ButtonSize } from "./components/Button/Button";
-export type { SelectProps, SelectOption, SelectValue } from "./components/Select/Select";
+export type {
+  ButtonProps,
+  ButtonVariant,
+  ButtonSize,
+} from "./components/Button/Button";
+export type {
+  SelectProps,
+  SelectOption,
+  SelectValue,
+} from "./components/Select/Select";
 
 // Component styles
 import "./components/Button/Button.css";
-
 ```
 
 ---
@@ -493,7 +497,6 @@ This generates a `.changeset/` folder containing `config.json`. Configure it to 
   "updateInternalDependencies": "patch",
   "ignore": []
 }
-
 ```
 
 ---
@@ -521,10 +524,9 @@ Add the changeset release scripts and configure the package for provenance gener
     "release": "changeset publish"
   }
 }
-
 ```
 
-*Setting `"provenance": true` inside `publishConfig` and declaring the `repository` field are required for npm to verify build signatures back to your GitHub workflow.*
+_Setting `"provenance": true` inside `publishConfig` and declaring the `repository` field are required for npm to verify build signatures back to your GitHub workflow._
 
 ---
 
@@ -547,9 +549,9 @@ on:
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 permissions:
-  contents: write      # Required to push git tags & commits
+  contents: write # Required to push git tags & commits
   pull-requests: write # Required to create & update the "Version Packages" PR
-  id-token: write      # Required for npm provenance attestations
+  id-token: write # Required for npm provenance attestations
 
 jobs:
   release:
@@ -565,7 +567,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          registry-url: 'https://registry.npmjs.org'
+          registry-url: "https://registry.npmjs.org"
 
       - name: Install Dependencies
         run: npm ci
@@ -584,7 +586,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
 ```
 
 ---
@@ -593,18 +594,18 @@ jobs:
 
 1. **Create an npm Automation Token:**
 
-* Log into [npmjs.com](https://www.npmjs.com/) $\rightarrow$ **Access Tokens** $\rightarrow$ **Generate New Token**.
-* Select **Automation** (or Granular Access Token with Read and Write permissions for your target package).
+- Log into [npmjs.com](https://www.npmjs.com/) $\rightarrow$ **Access Tokens** $\rightarrow$ **Generate New Token**.
+- Select **Automation** (or Granular Access Token with Read and Write permissions for your target package).
 
 1. **Add to GitHub Repository Secrets:**
 
-* Go to **Settings** $\rightarrow$ **Secrets and variables** $\rightarrow$ **Actions**.
-* Create a new repository secret named `NPM_TOKEN` and paste your npm token.
+- Go to **Settings** $\rightarrow$ **Secrets and variables** $\rightarrow$ **Actions**.
+- Create a new repository secret named `NPM_TOKEN` and paste your npm token.
 
 1. **Allow GitHub Actions to Create PRs:**
 
-* Navigate to **Settings** $\rightarrow$ **Actions** $\rightarrow$ **General**.
-* Under **Workflow permissions**, select **"Read and write permissions"** and check **"Allow GitHub Actions to create and approve pull requests"**.
+- Navigate to **Settings** $\rightarrow$ **Actions** $\rightarrow$ **General**.
+- Under **Workflow permissions**, select **"Read and write permissions"** and check **"Allow GitHub Actions to create and approve pull requests"**.
 
 ---
 
@@ -614,7 +615,7 @@ jobs:
 2. Run `npx changeset` locally, pick `major`, `minor`, or `patch`, and type a changelog summary.
 3. Commit the generated markdown file inside `.changeset/` along with the code and open a PR.
 4. When the PR merges into `main`, the `release.yml` workflow generates a tracking PR titled `chore: version packages`.
-5. Once you are ready to cut the release, merge that Version PR. The action runs `npm run release`, generates provenance metadata via Sigstore, publishes to npm, and tags the git commit.  
+5. Once you are ready to cut the release, merge that Version PR. The action runs `npm run release`, generates provenance metadata via Sigstore, publishes to npm, and tags the git commit.
 
 How do I verify the npm provenance attestation using the npm CLI and Sigstore?
 
@@ -629,7 +630,7 @@ npm audit signatures
 
 ```
 
-* **Pass Output:**
+- **Pass Output:**
 
 ```text
 audited 284 packages in 1s
@@ -640,7 +641,7 @@ audited 284 packages in 1s
 
 ```
 
-* If a package's cryptographic envelope has been tampered with or does not match the package tarball hash, the command exits with a non-zero exit code and flags the compromised dependency.
+- If a package's cryptographic envelope has been tampered with or does not match the package tarball hash, the command exits with a non-zero exit code and flags the compromised dependency.
 
 ---
 
@@ -662,10 +663,10 @@ npm view @your-org/ui-kit@1.0.0 dist.attestations --json | jq -r '.attestations[
 
 This returns the in-toto predicate containing:
 
-* **`builder.id`**: The hosted runner URL (e.g., `[https://github.com/actions/runner](https://github.com/actions/runner)`).
-* **`invocation.configSource.uri`**: The repository git URL and path to the workflow (e.g., `.github/workflows/release.yml`).
-* **`invocation.configSource.digest.sha1`**: The exact git commit hash that triggered the build.
-* **`subject`**: The SHA-512 digest of the published `.tgz` tarball.
+- **`builder.id`**: The hosted runner URL (e.g., `[https://github.com/actions/runner](https://github.com/actions/runner)`).
+- **`invocation.configSource.uri`**: The repository git URL and path to the workflow (e.g., `.github/workflows/release.yml`).
+- **`invocation.configSource.digest.sha1`**: The exact git commit hash that triggered the build.
+- **`subject`**: The SHA-512 digest of the published `.tgz` tarball.
 
 ---
 
@@ -687,7 +688,7 @@ gh attestation verify ui-kit-1.0.0.tgz --owner your-org
 
 ```
 
-* Output confirms the Fulcio certificate authority issued the signing certificate to your repository's workflow and that the signature was timestamped in the Rekor transparency log.
+- Output confirms the Fulcio certificate authority issued the signing certificate to your repository's workflow and that the signature was timestamped in the Rekor transparency log.
 
 ---
 
@@ -710,11 +711,10 @@ rekor-cli search --sha <SHA256_HASH_FROM_ABOVE>
 ```
 
 1. **Or inspect via the web UI:**
-Navigate to [search.sigstore.dev](https://search.sigstore.dev) and paste the SHA-256 hash to inspect the inclusion proof, the Fulcio X.509 certificate, and the entry's log index.
+   Navigate to [search.sigstore.dev](https://search.sigstore.dev) and paste the SHA-256 hash to inspect the inclusion proof, the Fulcio X.509 certificate, and the entry's log index.
 
 How do I configure npm to strictly require provenance attestations during npm install or CI builds?
 
 The standard `npm install` and `npm ci` commands do not currently feature a native `--require-provenance` flag that halts execution out-of-the-box. Because npm treats signature verification as a validation audit layer rather than a hard install blocker, enforcing provenance requires chaining verification steps or employing policy-enforcement wrappers.
 
 ---
-

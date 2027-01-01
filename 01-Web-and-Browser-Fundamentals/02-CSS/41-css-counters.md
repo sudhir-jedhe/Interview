@@ -30,7 +30,7 @@ body {
 
 /* Each section will increment the counter */
 h2::before {
-  counter-increment: section;  /* Increment the counter for each h2 element */
+  counter-increment: section; /* Increment the counter for each h2 element */
   content: "Section " counter(section) ": "; /* Display the counter value */
 }
 
@@ -146,13 +146,13 @@ ol {
 
 /* Style for each list item */
 ol li {
-  counter-increment: list;  /* Increment the counter for each list item */
+  counter-increment: list; /* Increment the counter for each list item */
   margin-bottom: 10px;
 }
 
 /* Add the counter value before each list item */
 ol li::before {
-  content: "Item " counter(list) ": ";  /* Display the counter value */
+  content: "Item " counter(list) ": "; /* Display the counter value */
   font-weight: bold;
   color: #333;
 }
@@ -646,7 +646,7 @@ We need to display numbered steps dynamically.
 
 **OnboardingSteps.jsx**
 
-```jsx
+```js
 import "./OnboardingSteps.css";
 
 const steps = [

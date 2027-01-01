@@ -1,15 +1,17 @@
 # Output-Based: Effect Cleanup Removes Listeners on Unmount
 
-```jsx
+```js
 function useOnlineStatus() {
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   useEffect(() => {
-    function update() { setIsOnline(navigator.onLine); }
-    window.addEventListener('online', update);
-    window.addEventListener('offline', update);
+    function update() {
+      setIsOnline(navigator.onLine);
+    }
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
     return () => {
-      window.removeEventListener('online', update);
-      window.removeEventListener('offline', update);
+      window.removeEventListener("online", update);
+      window.removeEventListener("offline", update);
     };
   }, []);
   return isOnline;
@@ -17,7 +19,7 @@ function useOnlineStatus() {
 
 function StatusBanner() {
   const isOnline = useOnlineStatus();
-  return <p>{isOnline ? 'Online' : 'Offline'}</p>;
+  return <p>{isOnline ? "Online" : "Offline"}</p>;
 }
 
 function App() {

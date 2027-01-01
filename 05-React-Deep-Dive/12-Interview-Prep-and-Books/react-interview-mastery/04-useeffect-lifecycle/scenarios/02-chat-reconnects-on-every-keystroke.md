@@ -4,9 +4,9 @@
 
 **Approach:** The WebSocket effect's dependency array likely includes something that changes on every keystroke (e.g., an inline options object built fresh each render, or the draft message text itself accidentally included as a dependency). Isolate the connection effect so it only depends on the room id, and keep typing-related state completely separate:
 
-```jsx
+```js
 function ChatRoom({ roomId }) {
-  const [draft, setDraft] = React.useState('');
+  const [draft, setDraft] = React.useState("");
 
   // Connection: depends ONLY on roomId, unaffected by typing
   React.useEffect(() => {
@@ -18,7 +18,7 @@ function ChatRoom({ roomId }) {
   return (
     <div>
       <MessageList roomId={roomId} />
-      <input value={draft} onChange={e => setDraft(e.target.value)} />
+      <input value={draft} onChange={(e) => setDraft(e.target.value)} />
     </div>
   );
 }
@@ -30,10 +30,10 @@ The key fix is separating concerns: the connection-lifecycle effect and the typi
 
 **Approach:** Store the socket instance in a `ref` so other effects/handlers can use it without needing it as a dependency (refs are stable and don't trigger effect re-runs):
 
-```jsx
+```js
 function ChatRoom({ roomId }) {
   const socketRef = React.useRef(null);
-  const [draft, setDraft] = React.useState('');
+  const [draft, setDraft] = React.useState("");
 
   React.useEffect(() => {
     const socket = createSocket(roomId);
@@ -44,7 +44,7 @@ function ChatRoom({ roomId }) {
 
   function handleChange(e) {
     setDraft(e.target.value);
-    socketRef.current?.emit('typing');
+    socketRef.current?.emit("typing");
   }
 
   return <input value={draft} onChange={handleChange} />;

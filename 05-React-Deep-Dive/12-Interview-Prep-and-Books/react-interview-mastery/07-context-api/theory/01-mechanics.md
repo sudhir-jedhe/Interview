@@ -2,11 +2,11 @@
 
 Context has three parts: create it, provide a value somewhere in the tree, and consume it anywhere below.
 
-```jsx
-const ThemeContext = createContext('light'); // default value, used if no Provider is above
+```js
+const ThemeContext = createContext("light"); // default value, used if no Provider is above
 
 function App() {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState("dark");
   return (
     <ThemeContext.Provider value={theme}>
       <Toolbar />
@@ -30,4 +30,4 @@ The default value passed to `createContext(defaultValue)` is only used when a co
 
 ## Multiple providers, nearest wins
 
-A consumer reads from the *nearest* Provider above it in the tree. You can nest Providers of the same context to override its value for a specific subtree (e.g. a "preview mode" section using a different theme than the rest of the app) without affecting siblings outside that subtree.
+A consumer reads from the _nearest_ Provider above it in the tree. You can nest Providers of the same context to override its value for a specific subtree (e.g. a "preview mode" section using a different theme than the rest of the app) without affecting siblings outside that subtree.

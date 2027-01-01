@@ -40,7 +40,6 @@ export const tabContentVariants: Variants = {
     },
   }),
 };
-
 ```
 
 ---
@@ -49,7 +48,7 @@ export const tabContentVariants: Variants = {
 
 Using Radix's `Tabs.Root` with `forceMount` on the active panel allows Framer Motion's `AnimatePresence` to orchestrate enter/exit transitions smoothly:
 
-```tsx
+```js
 import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { motion, AnimatePresence } from "framer-motion";
@@ -155,7 +154,7 @@ export function DirectionalAnimatedTabs({
 
 ### Step 4: Component Usage
 
-```tsx
+```js
 import { DirectionalAnimatedTabs, type TabConfig } from "@/components/DirectionalAnimatedTabs";
 
 const DEMO_TABS: TabConfig[] = [
@@ -211,7 +210,7 @@ export function Page() {
 
 ### Key Takeaways
 
-* **`custom={direction}` Prop:** Passes the numerical direction (`1` or `-1`) directly into the enter/exit variants to determine slide polarity.
-* **`mode="wait"` on `AnimatePresence`:** Ensures the exiting panel completes its departure before the incoming panel begins entering, preventing layout overlap.
-* **`forceMount` on `TabsPrimitive.Content`:** Keeps the panel mounted so Framer Motion can complete exit transitions before unmounting.
-* **`overflow-hidden` on Container:** Prevents horizontal scrollbars from appearing during the slide animations.
+- **`custom={direction}` Prop:** Passes the numerical direction (`1` or `-1`) directly into the enter/exit variants to determine slide polarity.
+- **`mode="wait"` on `AnimatePresence`:** Ensures the exiting panel completes its departure before the incoming panel begins entering, preventing layout overlap.
+- **`forceMount` on `TabsPrimitive.Content`:** Keeps the panel mounted so Framer Motion can complete exit transitions before unmounting.
+- **`overflow-hidden` on Container:** Prevents horizontal scrollbars from appearing during the slide animations.

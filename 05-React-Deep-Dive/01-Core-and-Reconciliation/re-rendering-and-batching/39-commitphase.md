@@ -157,10 +157,7 @@ class Chat extends React.Component {
   containerRef = React.createRef();
 
   getSnapshotBeforeUpdate(prevProps) {
-    if (
-      prevProps.messages.length <
-      this.props.messages.length
-    ) {
+    if (prevProps.messages.length < this.props.messages.length) {
       const element = this.containerRef.current;
 
       return element.scrollHeight - element.scrollTop;
@@ -173,18 +170,15 @@ class Chat extends React.Component {
     if (snapshot !== null) {
       const element = this.containerRef.current;
 
-      element.scrollTop =
-        element.scrollHeight - snapshot;
+      element.scrollTop = element.scrollHeight - snapshot;
     }
   }
 
   render() {
     return (
       <div ref={this.containerRef}>
-        {this.props.messages.map(message => (
-          <div key={message.id}>
-            {message.text}
-          </div>
+        {this.props.messages.map((message) => (
+          <div key={message.id}>{message.text}</div>
         ))}
       </div>
     );
@@ -261,12 +255,8 @@ This is where important operations include:
 
 Example:
 
-```jsx
-import {
-  useLayoutEffect,
-  useRef,
-  useState
-} from "react";
+```js
+import { useLayoutEffect, useRef, useState } from "react";
 
 function Tooltip() {
   const tooltipRef = useRef(null);
@@ -276,17 +266,11 @@ function Tooltip() {
     const element = tooltipRef.current;
 
     if (element) {
-      setHeight(
-        element.getBoundingClientRect().height
-      );
+      setHeight(element.getBoundingClientRect().height);
     }
   }, []);
 
-  return (
-    <div ref={tooltipRef}>
-      Tooltip height: {height}
-    </div>
-  );
+  return <div ref={tooltipRef}>Tooltip height: {height}</div>;
 }
 ```
 
@@ -326,7 +310,7 @@ For ordinary UI synchronization, `useEffect` is generally preferred. Use `useLay
 
 Here is a simplified conceptual example.
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -352,9 +336,7 @@ function Counter() {
     <div>
       <h1 ref={ref}>{count}</h1>
 
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
     </div>
   );
 }
@@ -365,15 +347,19 @@ On an update, the conceptual sequence is:
 1. **Render Phase**
 
    React calculates the updated component output.
+
 2. **Before Mutation**
 
    React performs applicable pre-mutation work.
+
 3. **Mutation**
 
    React updates the DOM.
+
 4. **Layout**
 
    Relevant refs and layout effects are processed. Previous layout-effect cleanup runs before its replacement setup.
+
 5. **Passive Effects**
 
    Previous passive-effect cleanup and new passive-effect setup are processed when React flushes passive effects.

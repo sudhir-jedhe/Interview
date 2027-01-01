@@ -18,7 +18,6 @@ const name = "Global Scope";
 }
 
 console.log("Outside block:", name); // "Outside block: Global Scope"
-
 ```
 
 ---
@@ -43,7 +42,6 @@ if (true) {
 }
 
 console.log("Back to Global:", count); // 10
-
 ```
 
 ---
@@ -62,7 +60,6 @@ function greet(user) {
 
 greet("Bob"); // "Hello, Bob"
 console.log("Current user:", user); // "Current user: Alice"
-
 ```
 
 ---
@@ -78,11 +75,10 @@ var status = "active";
 
 if (true) {
   let status = "pending"; // ✅ Legal: Scoped strictly to this block
-  console.log(status);   // "pending"
+  console.log(status); // "pending"
 }
 
-console.log(status);     // "active"
-
+console.log(status); // "active"
 ```
 
 #### 2. Illegal Shadowing (SyntaxError)
@@ -94,29 +90,27 @@ let score = 100;
 
 if (true) {
   // ❌ SyntaxError: Identifier 'score' has already been declared
-  var score = 50; 
+  var score = 50;
 }
-
 ```
 
-* **Why it fails:** `var` ignores the `if` block boundary and attempts to hoist to the enclosing function/global scope where `let score` is already bound in the same lexical environment.
+- **Why it fails:** `var` ignores the `if` block boundary and attempts to hoist to the enclosing function/global scope where `let score` is already bound in the same lexical environment.
 
 ---
 
 ### Shadowing and the Temporal Dead Zone (TDZ)
 
-When an inner variable shadows an outer one, the engine binds the identifier to the inner scope immediately during the parsing phase. If you try to access the variable inside the inner block *before* its declaration line, it hits the **TDZ**—it will **not** fall back to the outer variable:
+When an inner variable shadows an outer one, the engine binds the identifier to the inner scope immediately during the parsing phase. If you try to access the variable inside the inner block _before_ its declaration line, it hits the **TDZ**—it will **not** fall back to the outer variable:
 
 ```javascript
 const value = "Outer Value";
 
 {
   // ❌ ReferenceError: Cannot access 'value' before initialization
-  console.log(value); 
+  console.log(value);
 
   const value = "Inner Value"; // Declaration hoists locally to top of this block
 }
-
 ```
 
 ---
@@ -131,7 +125,7 @@ const value = "Outer Value";
 | **`var` Crossing `let**`     | `var` inside a block cannot shadow a parent `let`/`const` (Throws `SyntaxError`).                           |
 | **TDZ Enforcement**          | Inner declaration hoists to the top of its block, shadowing the outer variable throughout the entire block. |
 
-*******************
+---
 
 # **Variable Shadowing in JavaScript with **`let`**, **`const`**, and Nested Blocks**
 
@@ -319,9 +313,9 @@ console.log(status); // active
 
 Why is this legal?
 
-* `var` belongs to the enclosing function or global scope.
-* `let` belongs to the nested block.
-* These are separate bindings in different environments.
+- `var` belongs to the enclosing function or global scope.
+- `let` belongs to the nested block.
+- These are separate bindings in different environments.
 
 ### **B. Illegal shadowing: outer **`let`** with inner **`var`
 
@@ -388,22 +382,25 @@ However, that binding has not yet been initialized.
 
 Therefore:
 
-* JavaScript finds the inner `name`.
-* It does not continue searching for the outer `name`.
-* The inner binding is still in its Temporal Dead Zone.
-* Accessing it throws a `ReferenceError`.
+- JavaScript finds the inner `name`.
+- It does not continue searching for the outer `name`.
+- The inner binding is still in its Temporal Dead Zone.
+- Accessing it throws a `ReferenceError`.
 
 **TDZ execution timeline**
 
 1. **Enter the block**
 
    Inner `name` binding is created but uninitialized.
+
 2. **Execute **`console.log(name)`
 
    Identifier resolves to the inner binding.
+
 3. ReferenceError
 
    The binding is in its TDZ. Outer `name` is not used as a fallback.
+
 4. **Execute declaration**
 
    `const name = "Inner"` initializes the binding, if execution reaches it.
@@ -444,7 +441,7 @@ for (let i = 0; i < 3; i++) {
   callbacks.push(() => console.log(i));
 }
 
-callbacks.forEach(callback => callback());
+callbacks.forEach((callback) => callback());
 ```
 
 Output:
@@ -464,7 +461,7 @@ for (var i = 0; i < 3; i++) {
   callbacks.push(() => console.log(i));
 }
 
-callbacks.forEach(callback => callback());
+callbacks.forEach((callback) => callback());
 ```
 
 Output:
@@ -481,7 +478,7 @@ Here, all callbacks close over the same function-scoped `i` binding.
 
 Consider a React component that has a user state and receives API data.
 
-```jsx
+```js
 import { useState } from "react";
 
 function UserProfile() {
@@ -508,7 +505,7 @@ Calling `updateUser()` does not update React state. It only creates a local vari
 
 A better implementation is:
 
-```jsx
+```js
 import { useState } from "react";
 
 function UserProfile() {
@@ -541,11 +538,11 @@ export default [
         "error",
         {
           builtinGlobals: true,
-          hoist: "all"
-        }
-      ]
-    }
-  }
+          hoist: "all",
+        },
+      ],
+    },
+  },
 ];
 ```
 
@@ -589,8 +586,8 @@ This helps maintain code quality in large React applications.
 
 let x = 10;\
 {\
-  let x = 20;\
-  console.log(x);\
+ let x = 20;\
+ console.log(x);\
 }\
 console.log(x);
 
@@ -610,8 +607,8 @@ The inner x shadows the outer x only inside the block.
 
 const value = "Outer";\
 {\
-  console.log(value);\
-  const value = "Inner";\
+ console.log(value);\
+ const value = "Inner";\
 }
 
 Outer
@@ -630,7 +627,7 @@ The inner binding exists but is uninitialized when accessed. It is in the TDZ.
 
 let count = 10;\
 if (true) {\
-  // Which declaration is invalid?\
+ // Which declaration is invalid?\
 }
 
 let count = 20
@@ -649,7 +646,7 @@ The nested var declaration targets the enclosing variable scope and conflicts wi
 
 const user = "Alice";\
 function greet(user) {\
-  console.log(user);\
+ console.log(user);\
 }\
 greet("Bob");
 

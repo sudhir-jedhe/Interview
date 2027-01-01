@@ -104,7 +104,7 @@ app.listen(3000);
 
 #### Q: How do you handle 404 Not Found errors and global error handling correctly in an Express router pipeline?
 
-- **Answer:** In Express, order matters. A 404 handler should be placed *after* all valid route definitions but *before* the global error-handling middleware.
+- **Answer:** In Express, order matters. A 404 handler should be placed _after_ all valid route definitions but _before_ the global error-handling middleware.
 - **Code Example:**
 
 ```javascript
@@ -153,45 +153,45 @@ Here is a comprehensive master list of **50 advanced routing scenarios and inter
 
 ### Category 2: React Router Performance, Code Splitting & Architecture
 
- 1. **Granular Bundle Splitting:** How do you architect route chunks so that shared layout code isn't duplicated across dynamic sub-routes?
- 2. **Prefetching Route Chunks:** How can you trigger programmatic prefetching of code-split route chunks on mouse hover over a navigation link?
- 3. **ErrorBoundary Sub-tree Isolation:** How do you configure React Router error elements so a failure in a single nested widget doesn't crash the entire application layout?
- 4. **Micro-Frontend Routing Conflicts:** How do you prevent host-app and remote-app path collision when mounting independent routers via Module Federation?
- 5. **Memory Leak Abort Signals:** How do you tie React Router's request `signal` to Axios/Fetch calls inside loaders to cancel stale background queries on rapid navigation?
- 6. **Server-Side Rendering (SSR) Hydration:** How do you pass static context down from a Node/Express SSR renderer to match client-side React hydration routes?
- 7. **Dynamic Route Registration:** Can you dynamically inject new route definitions into an active React Router tree at runtime? (And how to approach module plugin systems instead).
- 8. **Base URL Configuration:** How do you deploy a React Router app successfully to a subdirectory (e.g., `[domain.com/app/](https://domain.com/app/)`) using `basename`?
- 9. **Path-to-RegExp Custom Matchers:** How do you write advanced custom constraint matchers for parameters (e.g., ensuring an ID route parameter matches only valid UUIDv4 patterns)?
+1.  **Granular Bundle Splitting:** How do you architect route chunks so that shared layout code isn't duplicated across dynamic sub-routes?
+2.  **Prefetching Route Chunks:** How can you trigger programmatic prefetching of code-split route chunks on mouse hover over a navigation link?
+3.  **ErrorBoundary Sub-tree Isolation:** How do you configure React Router error elements so a failure in a single nested widget doesn't crash the entire application layout?
+4.  **Micro-Frontend Routing Conflicts:** How do you prevent host-app and remote-app path collision when mounting independent routers via Module Federation?
+5.  **Memory Leak Abort Signals:** How do you tie React Router's request `signal` to Axios/Fetch calls inside loaders to cancel stale background queries on rapid navigation?
+6.  **Server-Side Rendering (SSR) Hydration:** How do you pass static context down from a Node/Express SSR renderer to match client-side React hydration routes?
+7.  **Dynamic Route Registration:** Can you dynamically inject new route definitions into an active React Router tree at runtime? (And how to approach module plugin systems instead).
+8.  **Base URL Configuration:** How do you deploy a React Router app successfully to a subdirectory (e.g., `[domain.com/app/](https://domain.com/app/)`) using `basename`?
+9.  **Path-to-RegExp Custom Matchers:** How do you write advanced custom constraint matchers for parameters (e.g., ensuring an ID route parameter matches only valid UUIDv4 patterns)?
 10. **Concurrent Mode Transitions:** How do React 18 transition APIs interact with route switches to keep user input responsive during heavy rendering?
 
 ---
 
 ### Category 3: Express Router Advanced Middleware & Execution Pipelines
 
- 1. **Route Parameter Pre-conditions (`router.param`):** How do you use `router.param()` middleware to automatically fetch a database document whenever a specific route parameter (like `:id`) appears?
- 2. **Async Route Error Handlers in Express 4 vs 5:** Why do async/await route functions throw unhandled rejections in Express 4, and how does Express 5 natively fix this?
- 3. **Skipping Route Stacks (`next('route')`):** How do you bypass remaining handlers in a single route block and jump directly to the next matching route definition using `next('route')`?
- 4. **Sub-App Mount Path Discovery (`req.baseUrl`):** When mounting modular routers using `app.use('/api/v1', subRouter)`, how do you inspect the parent mount prefix inside the child handler?
- 5. **Strict Routing and Case Sensitivity:** How do you configure Express router settings (`case sensitive routing`, `strict routing`) to treat `/Users` and `/users` as distinct endpoints?
- 6. **Complex Regex Route Matching:** How do you build an Express route path using regular expression patterns to match localized multi-language URL paths?
- 7. **Method-Specific Middleware Ordering:** How do you attach middleware exclusively to `POST` and `PUT` methods without affecting `GET` requests on the same path?
- 8. **Request Body Parsing Scope:** How do you restrict heavy JSON body parsers (`express.json()`) from running on public webhook endpoints that require raw request buffers (like Stripe webhooks)?
- 9. **Route-Level Rate Limiting Granularity:** How do you apply distinct rate-limiting thresholds dynamically based on the matched route segment size or sensitivity?
+1.  **Route Parameter Pre-conditions (`router.param`):** How do you use `router.param()` middleware to automatically fetch a database document whenever a specific route parameter (like `:id`) appears?
+2.  **Async Route Error Handlers in Express 4 vs 5:** Why do async/await route functions throw unhandled rejections in Express 4, and how does Express 5 natively fix this?
+3.  **Skipping Route Stacks (`next('route')`):** How do you bypass remaining handlers in a single route block and jump directly to the next matching route definition using `next('route')`?
+4.  **Sub-App Mount Path Discovery (`req.baseUrl`):** When mounting modular routers using `app.use('/api/v1', subRouter)`, how do you inspect the parent mount prefix inside the child handler?
+5.  **Strict Routing and Case Sensitivity:** How do you configure Express router settings (`case sensitive routing`, `strict routing`) to treat `/Users` and `/users` as distinct endpoints?
+6.  **Complex Regex Route Matching:** How do you build an Express route path using regular expression patterns to match localized multi-language URL paths?
+7.  **Method-Specific Middleware Ordering:** How do you attach middleware exclusively to `POST` and `PUT` methods without affecting `GET` requests on the same path?
+8.  **Request Body Parsing Scope:** How do you restrict heavy JSON body parsers (`express.json()`) from running on public webhook endpoints that require raw request buffers (like Stripe webhooks)?
+9.  **Route-Level Rate Limiting Granularity:** How do you apply distinct rate-limiting thresholds dynamically based on the matched route segment size or sensitivity?
 10. **Response Header Pollution Security:** How do Express routers handle duplicate query keys, and how do you protect against query parameter pollution (HPP) attacks?
 
 ---
 
 ### Category 4: Express Router Microservices, Scaling & Security
 
- 1. **API Versioning Strategies:** What are the trade-offs between URL path versioning (`/api/v1/`), header versioning (`Accept: application/vnd.app.v1+json`), and query parameter versioning in Express?
- 2. **Proxy Trust Configurations (`app.set('trust proxy', true)`):** Why is configuring `trust proxy` essential when your Express API sits behind an Nginx load balancer or Cloudflare CDN for correct routing/IP logging?
- 3. **Graceful Shutdown Routing Drain:** When an Express server receives a `SIGTERM` signal, how do you stop accepting new router connections while allowing active requests to finish?
- 4. **Internal API Gateway Routing:** How do you design an Express-based API gateway router that dynamically proxies requests to downstream microservices using `http-proxy-middleware`?
- 5. **CORS Preflight Route Optimization:** Why do `OPTIONS` preflight requests hit Express routers, and how do you optimize CORS middleware placement to prevent unnecessary controller executions?
- 6. **Response Time Monitoring Middleware:** How do you write custom router-level instrumentation middleware to log execution duration metrics for slow endpoint identification?
- 7. **File Streaming Route Architecture:** How do you route large file downloads using Node streams (`fs.createReadStream`) without exhausting server RAM?
- 8. **Trailing Slash Redirection Loops:** How do you prevent infinite redirect loops when Express static file routers interact with custom trailing-slash rules?
- 9. **Dynamic Controller Loading:** How do you auto-load routes dynamically by reading the file system directory structure (file-based routing similar to Next.js) in a custom Express setup?
+1.  **API Versioning Strategies:** What are the trade-offs between URL path versioning (`/api/v1/`), header versioning (`Accept: application/vnd.app.v1+json`), and query parameter versioning in Express?
+2.  **Proxy Trust Configurations (`app.set('trust proxy', true)`):** Why is configuring `trust proxy` essential when your Express API sits behind an Nginx load balancer or Cloudflare CDN for correct routing/IP logging?
+3.  **Graceful Shutdown Routing Drain:** When an Express server receives a `SIGTERM` signal, how do you stop accepting new router connections while allowing active requests to finish?
+4.  **Internal API Gateway Routing:** How do you design an Express-based API gateway router that dynamically proxies requests to downstream microservices using `http-proxy-middleware`?
+5.  **CORS Preflight Route Optimization:** Why do `OPTIONS` preflight requests hit Express routers, and how do you optimize CORS middleware placement to prevent unnecessary controller executions?
+6.  **Response Time Monitoring Middleware:** How do you write custom router-level instrumentation middleware to log execution duration metrics for slow endpoint identification?
+7.  **File Streaming Route Architecture:** How do you route large file downloads using Node streams (`fs.createReadStream`) without exhausting server RAM?
+8.  **Trailing Slash Redirection Loops:** How do you prevent infinite redirect loops when Express static file routers interact with custom trailing-slash rules?
+9.  **Dynamic Controller Loading:** How do you auto-load routes dynamically by reading the file system directory structure (file-based routing similar to Next.js) in a custom Express setup?
 10. **Multi-Tenant Subdomain Routing:** How do you extract wildcard subdomains (`*.tenant.com`) using Express routing parameters to dynamically database-switch per tenant?
 11. **Route-Based Content Negotiation:** How do you use `req.accepts()` inside an Express router to serve JSON, XML, or HTML views from a single URI endpoint?
 12. **Preventing ReDoS (Regular Expression Denial of Service):** How can maliciously crafted URL parameters crash an Express path-to-regexp parser, and how do you write safe paths?
@@ -203,7 +203,7 @@ Here is a comprehensive master list of **50 advanced routing scenarios and inter
 
 #### 1. Route Transition Animations (`framer-motion`)
 
-```jsx
+```js
 import { motion } from "framer-motion";
 const AnimatedPage = () => (
   <motion.div
@@ -218,7 +218,7 @@ const AnimatedPage = () => (
 
 #### 2. Scroll Restoration
 
-```jsx
+```js
 import { ScrollRestoration } from "react-router-dom";
 export default function App() {
   return (
@@ -232,7 +232,7 @@ export default function App() {
 
 #### 3. Query Parameter State Sync
 
-```jsx
+```js
 import { useSearchParams } from "react-router-dom";
 const FilterComponent = () => {
   const [params, setParams] = useSearchParams();
@@ -242,7 +242,7 @@ const FilterComponent = () => {
 
 #### 4. Programmatic Navigation Hooks
 
-```jsx
+```js
 import { useNavigate } from "react-router-dom";
 const SubmitButton = () => {
   const navigate = useNavigate();
@@ -256,7 +256,7 @@ const SubmitButton = () => {
 
 #### 5. Catch-All and Splat Routes
 
-```jsx
+```js
 <Routes>
   <Route path="/docs/*" element={<DocViewer />} />
 </Routes>
@@ -264,14 +264,14 @@ const SubmitButton = () => {
 
 #### 6. Relative Path Linking
 
-```jsx
+```js
 import { Link } from "react-router-dom";
 const ChildComponent = () => <Link to="..">Back to Parent</Link>;
 ```
 
 #### 7. Multiple Router Instances (Testing)
 
-```jsx
+```js
 import { MemoryRouter } from "react-router-dom";
 const TestWrapper = () => (
   <MemoryRouter initialEntries={["/dashboard"]}>
@@ -282,7 +282,7 @@ const TestWrapper = () => (
 
 #### 8. Preventing Accidental Navigation (`useBlocker`)
 
-```jsx
+```js
 import { useBlocker } from "react-router-dom";
 const Form = () => {
   const [isDirty, setIsDirty] = useState(true);
@@ -295,7 +295,7 @@ const Form = () => {
 
 #### 9. Index Routes
 
-```jsx
+```js
 <Route path="dashboard" element={<DashboardLayout />}>
   <Route index element={<DashboardHome />} />
 </Route>
@@ -303,7 +303,7 @@ const Form = () => {
 
 #### 10. Trailing Slash Normalization
 
-```jsx
+```js
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 const NormalizeSlash = () => {
@@ -318,7 +318,7 @@ const NormalizeSlash = () => {
 
 #### 11. HashRouter vs BrowserRouter
 
-```jsx
+```js
 import { HashRouter, Routes, Route } from "react-router-dom";
 export default function App() {
   return (
@@ -333,7 +333,7 @@ export default function App() {
 
 #### 12. Route-Level Data Loading
 
-```jsx
+```js
 const router = createBrowserRouter([
   { path: "/user", element: <User />, loader: async () => fetch("/api/user") },
 ]);
@@ -341,7 +341,7 @@ const router = createBrowserRouter([
 
 #### 13. Action Submissions
 
-```jsx
+```js
 const router = createBrowserRouter([
   {
     path: "/edit",
@@ -356,7 +356,7 @@ const router = createBrowserRouter([
 
 #### 14. Pending Navigation Indicators
 
-```jsx
+```js
 import { useNavigation } from "react-router-dom";
 const GlobalLoader = () => {
   const navigation = useNavigation();
@@ -366,7 +366,7 @@ const GlobalLoader = () => {
 
 #### 15. Deep Link State Preservation
 
-```jsx
+```js
 navigate("/details", { state: { secretKey: "xyz" } });
 // Retrieval: const { state } = useLocation();
 ```
@@ -377,14 +377,14 @@ navigate("/details", { state: { secretKey: "xyz" } });
 
 #### 16. Granular Bundle Splitting
 
-```jsx
+```js
 const HeavyDashboard = lazy(() => import("./HeavyDashboard"));
 // Wrapped inside Suspense at route boundary
 ```
 
 #### 17. Prefetching Route Chunks
 
-```jsx
+```js
 <Link to="/settings" onMouseEnter={() => import("./Settings")}>
   Settings
 </Link>
@@ -392,13 +392,13 @@ const HeavyDashboard = lazy(() => import("./HeavyDashboard"));
 
 #### 18. ErrorBoundary Sub-tree Isolation
 
-```jsx
+```js
 <Route path="/widget" element={<Widget />} errorElement={<WidgetError />} />
 ```
 
 #### 19. Micro-Frontend Routing Conflicts
 
-```jsx
+```js
 <Routes>
   <Route path="/remote-app/*" element={<RemoteMicroApp />} />
 </Routes>
@@ -406,14 +406,14 @@ const HeavyDashboard = lazy(() => import("./HeavyDashboard"));
 
 #### 20. Memory Leak Abort Signals
 
-```jsx
+```js
 const loader = async ({ request }) =>
   fetch("/api/data", { signal: request.signal });
 ```
 
 #### 21. Server-Side Rendering (SSR) Hydration
 
-```jsx
+```js
 import { hydrateRoot } from "react-dom/client";
 hydrateRoot(
   document.getElementById("root"),
@@ -423,28 +423,28 @@ hydrateRoot(
 
 #### 22. Dynamic Route Registration
 
-```jsx
+```js
 // Use patchRoutes option in modern createBrowserRouter architectures
 router.patchRoutes(parentRouteId, newRoutesArray);
 ```
 
 #### 23. Base URL Configuration
 
-```jsx
+```js
 <BrowserRouter basename="/my-app">
 
 ```
 
 #### 24. Path-to-RegExp Custom Matchers
 
-```jsx
+```js
 <Route path="/user/:id([0-9a-f]{8}-[0-9a-f]{4})">
 
 ```
 
 #### 25. Concurrent Mode Transitions
 
-```jsx
+```js
 import { startTransition } from "react";
 startTransition(() => navigate("/next-page"));
 ```

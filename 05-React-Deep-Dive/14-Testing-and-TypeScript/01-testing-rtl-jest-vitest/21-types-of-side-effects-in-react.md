@@ -21,15 +21,15 @@ Fetching data from a server (e.g., API calls) is a common side effect in React. 
 
 #### Example
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function DataFetchingComponent() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('https://api.example.com/data')
+    fetch("https://api.example.com/data")
       .then((response) => response.json())
       .then((data) => {
         setData(data);
@@ -56,15 +56,15 @@ Side effects also include subscribing to data streams (e.g., WebSockets or event
 
 #### Example
 
-```jsx
-import React, { useEffect } from 'react';
+```js
+import React, { useEffect } from "react";
 
 function WebSocketComponent() {
   useEffect(() => {
-    const socket = new WebSocket('wss://example.com/socket');
+    const socket = new WebSocket("wss://example.com/socket");
 
     socket.onmessage = (event) => {
-      console.log('Message from server:', event.data);
+      console.log("Message from server:", event.data);
     };
 
     return () => {
@@ -87,8 +87,8 @@ React controls the DOM for you, but sometimes you need to manually interact with
 
 #### Example
 
-```jsx
-import React, { useEffect, useRef } from 'react';
+```js
+import React, { useEffect, useRef } from "react";
 
 function FocusInputComponent() {
   const inputRef = useRef(null);
@@ -112,8 +112,8 @@ Setting up timers (using `setTimeout` or `setInterval`) is a classic side effect
 
 #### Example
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function TimerComponent() {
   const [seconds, setSeconds] = useState(0);
@@ -141,14 +141,14 @@ Logging or debugging is a side effect that is usually used for development purpo
 
 #### Example
 
-```jsx
-import React, { useEffect } from 'react';
+```js
+import React, { useEffect } from "react";
 
 function LoggingComponent() {
   useEffect(() => {
-    console.log('Component has mounted');
+    console.log("Component has mounted");
     return () => {
-      console.log('Component will unmount');
+      console.log("Component will unmount");
     };
   }, []); // Runs once on mount and unmount
 
@@ -167,8 +167,8 @@ Sometimes you may need to synchronize state across components or make sure one s
 
 #### Example
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function SynchronizeStateComponent() {
   const [value, setValue] = useState(0);
@@ -199,19 +199,19 @@ Adding and removing event listeners (e.g., `resize`, `scroll`, etc.) is a common
 
 #### Example
 
-```jsx
-import React, { useEffect } from 'react';
+```js
+import React, { useEffect } from "react";
 
 function ResizeListenerComponent() {
   useEffect(() => {
     const handleResize = () => {
-      console.log('Window resized:', window.innerWidth);
+      console.log("Window resized:", window.innerWidth);
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      window.removeEventListener('resize', handleResize); // Cleanup
+      window.removeEventListener("resize", handleResize); // Cleanup
     };
   }, []); // Runs once when the component mounts
 
@@ -230,18 +230,18 @@ Sometimes components may need to handle errors, either globally (using `Error Bo
 
 #### Example
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function ErrorHandlingComponent() {
   const [data, setData] = useState(null);
 
   useEffect(() => {
     try {
-      throw new Error('Something went wrong!');
+      throw new Error("Something went wrong!");
     } catch (error) {
       console.error(error.message);
-      setData('Failed to load data');
+      setData("Failed to load data");
     }
   }, []);
 

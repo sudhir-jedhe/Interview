@@ -8,7 +8,7 @@ Here is how each of the five state design principles translates into production 
 
 When tracking async lifecycles, multiple booleans allow catastrophic edge states: `isSubmitting && isSubmitted` (showing a spinner and a success badge concurrently) or `isSubmitting && isError` (retry attempts showing contradictory alerts).
 
-```tsx
+```js
 // ❌ Bug prone: 2^3 = 8 theoretical permutations, 4 of which are invalid
 const [isSubmitting, setIsSubmitting] = useState(false);
 const [isSubmitted, setIsSubmitted] = useState(false);
@@ -27,7 +27,7 @@ type FormState =
 
 ```
 
-* **Interview Signal:** Strong candidates immediately reach for string literal unions or discriminated unions for async state, eliminating impossible states by design rather than writing defensive `if (!isSubmitting && isError)` guards.
+- **Interview Signal:** Strong candidates immediately reach for string literal unions or discriminated unions for async state, eliminating impossible states by design rather than writing defensive `if (!isSubmitting && isError)` guards.
 
 ---
 
@@ -35,7 +35,7 @@ type FormState =
 
 When two or more state variables invariably update at the exact same time, treating them as disparate primitives causes synchronization drift and fragmented re-renders.
 
-```tsx
+```js
 // ❌ Split state: High risk of updating one and forgetting the other
 const [cursorX, setCursorX] = useState(0);
 const [cursorY, setCursorY] = useState(0);
@@ -48,7 +48,7 @@ const [state, dispatch] = useReducer(formReducer, initialFormState);
 
 ```
 
-* **Interview Signal:** Look at whether state updates represent atomic business actions (`dispatch({ type: 'SUBMIT_FAILED', error })`) or a waterfall of three separate `setX`, `setY`, `setZ` calls scattered across a callback.
+- **Interview Signal:** Look at whether state updates represent atomic business actions (`dispatch({ type: 'SUBMIT_FAILED', error })`) or a waterfall of three separate `setX`, `setY`, `setZ` calls scattered across a callback.
 
 ---
 
@@ -56,7 +56,7 @@ const [state, dispatch] = useReducer(formReducer, initialFormState);
 
 Storing computed values in local state creates duplication and synchronization bugs, typically leading to unnecessary `useEffect` calls to keep state in sync.
 
-```tsx
+```js
 // ❌ Stored redundant state: requires sync effects, creates stale renders
 const [items, setItems] = useState<Item[]>([]);
 const [filteredItems, setFilteredItems] = useState<Item[]>([]);
@@ -74,7 +74,7 @@ const totalCount = filteredItems.length;
 
 ```
 
-* **Interview Signal:** Redundant state and "syncing effects" (`useEffect(() => setFiltered(items.filter(...)), [items])`) are the clearest signs of brittle state architecture.
+- **Interview Signal:** Redundant state and "syncing effects" (`useEffect(() => setFiltered(items.filter(...)), [items])`) are the clearest signs of brittle state architecture.
 
 ---
 
@@ -82,10 +82,10 @@ const totalCount = filteredItems.length;
 
 Lifting state prematurely is a common architectural misstep. Lifting state to a parent tree forces every child in that tree to re-render whenever the state changes.
 
-```tsx
+```js
 // ❌ Premature hoisting: Whole dashboard rerenders on every keystroke
 function Dashboard() {
-  const [searchFilter, setSearchFilter] = useState(''); // Only used by Table
+  const [searchFilter, setSearchFilter] = useState(""); // Only used by Table
   return (
     <>
       <Header />
@@ -105,10 +105,9 @@ function Dashboard() {
     </>
   );
 }
-
 ```
 
-* **Interview Signal:** Candidates who default to global stores (Redux, Zustand, Context) for local UI concerns (e.g., accordions, dropdowns, input inputs) signal a lack of re-render and component tree boundary awareness.
+- **Interview Signal:** Candidates who default to global stores (Redux, Zustand, Context) for local UI concerns (e.g., accordions, dropdowns, input inputs) signal a lack of re-render and component tree boundary awareness.
 
 ---
 
@@ -121,7 +120,7 @@ The distinction between who holds the ground truth—the DOM node or the React r
 | **Controlled**   | React State                 | Dynamic input masking, instant validation on every keystroke, conditional multi-field dependencies. | Re-renders component on every keystroke; requires explicit synchronization handlers. |
 | **Uncontrolled** | DOM (`useRef` / `FormData`) | Massive large-scale forms, simple submit-and-forget forms, non-real-time validation.                | Zero re-renders during typing; reads values imperatively on submit.                  |
 
-```tsx
+```js
 // Uncontrolled Form with FormData (Cleanest for standard forms)
 function LoginForm({ onSubmit }: { onSubmit: (data: LoginPayload) => void }) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -141,11 +140,11 @@ function LoginForm({ onSubmit }: { onSubmit: (data: LoginPayload) => void }) {
 
 ```
 
-* **Interview Signal:** Recognizing that simple forms do not need 15 `useState` hooks for every `<input>` demonstrates real-world balance between idiomatic React and platform standards.
+- **Interview Signal:** Recognizing that simple forms do not need 15 `useState` hooks for every `<input>` demonstrates real-world balance between idiomatic React and platform standards.
 
 Here is the unified implementation showing all 5 state design decisions working together in production code:
 
-```tsx
+```js
 import React, { useState, useReducer, useMemo, useRef } from 'react';
 
 // ============================================================================

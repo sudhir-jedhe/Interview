@@ -6,7 +6,7 @@ Implement a small app with three routes (`Home`, `Dashboard`, `Settings`) where 
 
 ## Solution
 
-```jsx
+```js
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 

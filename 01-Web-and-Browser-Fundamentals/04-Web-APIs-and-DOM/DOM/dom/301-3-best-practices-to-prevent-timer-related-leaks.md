@@ -30,7 +30,7 @@ clearTimeout(timerId);
 
 ## ✅ Cleanup Timers in React
 
-```jsx
+```js
 useEffect(() => {
   const id = setInterval(() => {
     refresh();
@@ -128,4 +128,3 @@ clearInterval(heartbeatTimer);
 Timers tied to subscriptions should always be cleaned up when the subscription ends.
 
 ---
-

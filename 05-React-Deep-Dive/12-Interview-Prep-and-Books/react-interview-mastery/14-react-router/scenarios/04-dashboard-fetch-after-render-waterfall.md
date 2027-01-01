@@ -4,11 +4,15 @@ Performance testing shows the `/dashboard` route (behind a login) fetches its da
 
 **Approach:** Move data fetching to a route `loader`, so the fetch starts as part of route matching/navigation rather than after the component has already mounted and run its first render.
 
-```jsx
+```js
 const router = createBrowserRouter([
   {
-    path: '/dashboard',
-    element: <RequireAuth><Dashboard /></RequireAuth>,
+    path: "/dashboard",
+    element: (
+      <RequireAuth>
+        <Dashboard />
+      </RequireAuth>
+    ),
     loader: async () => {
       const [user, stats] = await Promise.all([fetchUser(), fetchStats()]);
       return { user, stats };

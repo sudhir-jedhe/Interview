@@ -2,7 +2,7 @@
 
 Calling the setter doesn't update `count` synchronously in the current closure — it schedules an update. React processes state updates and re-renders as a batch, typically at the end of the current event handler (and, since React 18, in timeouts/promises/native handlers too — "automatic batching"):
 
-```jsx
+```js
 function Example() {
   const [count, setCount] = React.useState(0);
 

@@ -1,7 +1,7 @@
 # Using `react-error-boundary` for a Function-Component-Only Workflow
 
-```jsx
-import { ErrorBoundary } from 'react-error-boundary';
+```js
+import { ErrorBoundary } from "react-error-boundary";
 
 function Fallback({ error, resetErrorBoundary }) {
   return (
@@ -14,7 +14,10 @@ function Fallback({ error, resetErrorBoundary }) {
 
 function App() {
   return (
-    <ErrorBoundary FallbackComponent={Fallback} onReset={() => window.location.reload()}>
+    <ErrorBoundary
+      FallbackComponent={Fallback}
+      onReset={() => window.location.reload()}
+    >
       <Dashboard />
     </ErrorBoundary>
   );

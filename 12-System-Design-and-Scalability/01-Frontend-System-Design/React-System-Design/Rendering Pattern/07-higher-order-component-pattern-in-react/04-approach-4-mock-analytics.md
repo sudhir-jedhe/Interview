@@ -1,6 +1,6 @@
 ### Approach 4: Mock analytics
 
-```jsx
+```js
 jest.mock("./analytics", () => ({
   track: jest.fn()
 }));
@@ -33,7 +33,7 @@ expect(analytics.track)
 
 Example:
 
-```jsx
+```js
 EnhancedProduct.displayName = "withAuth(ProductPage)";
 ```
 
@@ -43,7 +43,7 @@ EnhancedProduct.displayName = "withAuth(ProductPage)";
 
 For consistent test setup:
 
-```jsx
+```js
 function renderWithProviders(ui, { user = mockUser, isLoading = false } = {}) {
   return render(<AuthContext.Provider value={user}>{ui}</AuthContext.Provider>);
 }
@@ -128,7 +128,7 @@ But some patterns still need HOCs.
 
 ### Using HOC (Old)
 
-```jsx
+```js
 function withUser(Wrapped) {
   return function (props) {
     const user = fetchUser();
@@ -140,7 +140,7 @@ function withUser(Wrapped) {
 
 Usage:
 
-```jsx
+```js
 const Profile = withUser(ProfilePage);
 ```
 
@@ -148,7 +148,7 @@ const Profile = withUser(ProfilePage);
 
 ### Using Hook (Modern)
 
-```jsx
+```js
 function ProfilePage() {
   const user = useUser();
 
@@ -176,7 +176,7 @@ Hooks can’t:
 
 Example:
 
-```jsx
+```js
 withPermission("admin")(Component);
 ```
 

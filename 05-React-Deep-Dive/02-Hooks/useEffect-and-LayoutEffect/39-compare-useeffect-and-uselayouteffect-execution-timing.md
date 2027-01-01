@@ -10,19 +10,18 @@ Inside a Fiber node's `memoizedState` linked list, both hooks create an `Effect`
 
 ```typescript
 type Effect = {
-  tag: HookFlags,       // HasPassive (useEffect) vs HasLayout (useLayoutEffect)
-  create: () => any,    // The effect callback function
-  destroy: () => any,   // Cleanup function returned by create()
-  deps: Array<any>|null,// Dependencies array
-  next: Effect,         // Pointer to NEXT effect in a circular linked list
+  tag: HookFlags; // HasPassive (useEffect) vs HasLayout (useLayoutEffect)
+  create: () => any; // The effect callback function
+  destroy: () => any; // Cleanup function returned by create()
+  deps: Array<any> | null; // Dependencies array
+  next: Effect; // Pointer to NEXT effect in a circular linked list
 };
-
 ```
 
 #### How Effects are Queued on the Fiber
 
-* **Passive Effects (`useEffect`):** Marked with the `Passive` tag (`HookPassive = 0b1000`). Stored in a global passive effect queue managed by the Fiber scheduler.
-* **Layout Effects (`useLayoutEffect`):** Marked with the `Layout` tag (`HookLayout = 0b0100`). Stored on `fiber.updateQueue` and processed synchronously during the Commit Phase.
+- **Passive Effects (`useEffect`):** Marked with the `Passive` tag (`HookPassive = 0b1000`). Stored in a global passive effect queue managed by the Fiber scheduler.
+- **Layout Effects (`useLayoutEffect`):** Marked with the `Layout` tag (`HookLayout = 0b0100`). Stored on `fiber.updateQueue` and processed synchronously during the Commit Phase.
 
 ---
 
@@ -66,12 +65,12 @@ The Commit Phase is divided into three distinct sub-phases: **Before Mutation**,
 Because `useLayoutEffect` runs synchronously before browser paint, its execution blocks the main thread.
 
 1. **Mutation Phase (Cleanups):**
-React traverses the Fiber tree. If a component is updating or unmounting, React calls `commitHookEffectListUnmount(HookLayout)`. This fires all `useLayoutEffect` cleanup (`destroy`) functions **after** DOM mutations are made, but **before** layout effects create.
+   React traverses the Fiber tree. If a component is updating or unmounting, React calls `commitHookEffectListUnmount(HookLayout)`. This fires all `useLayoutEffect` cleanup (`destroy`) functions **after** DOM mutations are made, but **before** layout effects create.
 2. **Layout Phase (Executions):**
-Immediately after DOM mutations finish, React traverses the tree again and calls `commitHookEffectListMount(HookLayout)`.
+   Immediately after DOM mutations finish, React traverses the tree again and calls `commitHookEffectListMount(HookLayout)`.
 
-* The `create()` callback executes synchronously.
-* If `useLayoutEffect` triggers a state update (`setState`), React cancels the current paint, invalidates the work, and restarts the render pipeline **immediately** before the browser can draw pixels to the screen. This guarantees zero visual flickering.
+- The `create()` callback executes synchronously.
+- If `useLayoutEffect` triggers a state update (`setState`), React cancels the current paint, invalidates the work, and restarts the render pipeline **immediately** before the browser can draw pixels to the screen. This guarantees zero visual flickering.
 
 ---
 
@@ -80,12 +79,12 @@ Immediately after DOM mutations finish, React traverses the tree again and calls
 To keep user interactions fast and prevent input lag, `useEffect` is designed to be **non-blocking** and asynchronous.
 
 1. **Scheduling during Layout Phase:**
-When React processes `useEffect` in the Layout Phase, it doesn't run the callback. Instead, it registers the effect on a global queue (`root.pendingPassiveEffects`) and schedules a task with the **Scheduler** at `NormalPriority`.
+   When React processes `useEffect` in the Layout Phase, it doesn't run the callback. Instead, it registers the effect on a global queue (`root.pendingPassiveEffects`) and schedules a task with the **Scheduler** at `NormalPriority`.
 2. **Asynchronous Flushing (Post-Paint):**
-The Scheduler uses `MessageChannel` (or `postMessage`) to yield control back to the browser so it can perform the paint.
+   The Scheduler uses `MessageChannel` (or `postMessage`) to yield control back to the browser so it can perform the paint.
 
-* Once the paint completes and the browser event loop picks up the queued macro-task, `flushPassiveEffects()` is executed.
-* **Order of Execution inside `flushPassiveEffects()`:**
+- Once the paint completes and the browser event loop picks up the queued macro-task, `flushPassiveEffects()` is executed.
+- **Order of Execution inside `flushPassiveEffects()`:**
 
 1. Runs **ALL** cleanup functions (`destroy`) for all pending passive effects in the component tree.
 2. Runs **ALL** setup functions (`create`) for all pending passive effects in the component tree.
@@ -190,8 +189,8 @@ The browser gets an opportunity to display the committed DOM.
 
 **4. Passive Effect Flush**
 
-* Run relevant previous passive-effect cleanup functions.
-* Run new passive-effect setup functions.
+- Run relevant previous passive-effect cleanup functions.
+- Run new passive-effect setup functions.
 
   Usually scheduled so the browser can paint first, but not guaranteed in every interaction scenario.
 
@@ -201,11 +200,8 @@ One detail: React can flush previous pending passive effects before beginning an
 
 Example:
 
-```jsx
-import {
-  useLayoutEffect,
-  useState
-} from "react";
+```js
+import { useLayoutEffect, useState } from "react";
 
 function Example() {
   const [count, setCount] = useState(0);
@@ -218,11 +214,7 @@ function Example() {
     };
   }, [count]);
 
-  return (
-    <button onClick={() => setCount(c => c + 1)}>
-      {count}
-    </button>
-  );
+  return <button onClick={() => setCount((c) => c + 1)}>{count}</button>;
 }
 ```
 
@@ -274,23 +266,20 @@ This is a useful conceptual sequence. The exact internal ordering of effect clea
 
 Consider:
 
-```jsx
+```js
 function Tooltip() {
   const tooltipRef = useRef(null);
   const [height, setHeight] = useState(0);
 
   useLayoutEffect(() => {
-    const rect =
-      tooltipRef.current.getBoundingClientRect();
+    const rect = tooltipRef.current.getBoundingClientRect();
 
     setHeight(rect.height);
   }, []);
 
   return (
     <div>
-      <div ref={tooltipRef}>
-        Tooltip content
-      </div>
+      <div ref={tooltipRef}>Tooltip content</div>
 
       <p>Height: {height}px</p>
     </div>
@@ -308,7 +297,7 @@ If the layout effect schedules a state update, React processes that update immed
 
 Example:
 
-```jsx
+```js
 function Example() {
   const [count, setCount] = useState(0);
 
@@ -320,11 +309,7 @@ function Example() {
     };
   }, [count]);
 
-  return (
-    <button onClick={() => setCount(c => c + 1)}>
-      {count}
-    </button>
-  );
+  return <button onClick={() => setCount((c) => c + 1)}>{count}</button>;
 }
 ```
 
@@ -394,8 +379,8 @@ For multiple effects, React's commit processing determines the traversal and cle
 
 ### **A useful rule**
 
-* `useLayoutEffect`: I need to measure or correct something before the user sees it.
-* `useEffect`: I need to synchronize with an external system after rendering.
+- `useLayoutEffect`: I need to measure or correct something before the user sees it.
+- `useEffect`: I need to synchronize with an external system after rendering.
 
 ## **6. Practical example: visual flicker**
 
@@ -483,7 +468,7 @@ Also, if a layout effect schedules a state update, React can flush remaining eff
 
 Example:
 
-```jsx
+```js
 function Example() {
   const [count, setCount] = useState(0);
 
@@ -546,7 +531,7 @@ useEffect(() => {
   const controller = new AbortController();
 
   fetch("/api/users", {
-    signal: controller.signal
+    signal: controller.signal,
   });
 
   return () => {

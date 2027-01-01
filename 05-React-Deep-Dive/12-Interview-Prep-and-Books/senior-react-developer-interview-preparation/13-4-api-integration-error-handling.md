@@ -65,7 +65,7 @@ const details = await getOrderDetails(orders[0].id);
 
 Use `AbortController`.
 
-```jsx
+```js
 function UserDetails({ userId }) {
   const [user, setUser] = useState(null);
   const [error, setError] = useState(null);
@@ -217,4 +217,3 @@ For more complex applications, distinguish:
 - Offline state.
 
 Avoid replacing existing useful data with a full-page spinner every time a background refetch occurs.
-

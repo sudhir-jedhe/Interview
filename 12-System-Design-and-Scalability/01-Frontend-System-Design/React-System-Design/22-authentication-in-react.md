@@ -202,7 +202,7 @@ export async function refresh() {
 
 # 6. AuthProvider (Context)
 
-```jsx
+```js
 import {
   createContext,
   useState,
@@ -279,7 +279,7 @@ export function useAuth() {
 
 # 7. Login Component
 
-```jsx
+```js
 import { useState } from "react";
 import { useAuth } from "./AuthProvider";
 
@@ -324,7 +324,7 @@ export default function LoginPage() {
 
 # 8. Private Route
 
-```jsx
+```js
 import { useAuth } from "./AuthProvider";
 import LoginPage from "./LoginPage";
 
@@ -423,7 +423,7 @@ Cached tokens
 
 ## Storing Offline User
 
-```jsx
+```js
 useEffect(() => {
   if (user) {
     localStorage.setItem("cached_user", JSON.stringify(user));
@@ -435,7 +435,7 @@ useEffect(() => {
 
 Load on init:
 
-```jsx
+```js
 const cached = localStorage.getItem("cached_user");
 
 if (cached) {
@@ -447,7 +447,7 @@ if (cached) {
 
 ## Offline Detection
 
-```jsx
+```js
 useEffect(() => {
   function updateStatus() {
     setOffline(!navigator.onLine);
@@ -472,7 +472,7 @@ Login in one tab should authenticate all tabs.
 
 Use `storage` event:
 
-```jsx
+```js
 useEffect(() => {
   function onStorage(e) {
     if (e.key === "access_token") {
@@ -514,7 +514,7 @@ Prevents JavaScript access.
 
 Refresh token before expiry.
 
-```jsx
+```js
 setTimeout(async () => {
   await refresh();
 }, expiresIn - 60_000);
@@ -526,7 +526,7 @@ setTimeout(async () => {
 
 Prevents provider rerender.
 
-```jsx
+```js
 const value = useMemo(
   () => ({
     user,
@@ -830,7 +830,7 @@ function getExpiry(token) {
 
 Schedule refresh 60s before expiry:
 
-```jsx
+```js
 useEffect(() => {
   if (!accessToken) return;
 
@@ -872,7 +872,7 @@ Auto logout occurs when:
 
 ## Inactivity Auto Logout
 
-```jsx
+```js
 useEffect(() => {
   let timer;
 
@@ -909,7 +909,7 @@ useEffect(() => {
 
 If user logs out in one tab, all tabs should logout.
 
-```jsx
+```js
 useEffect(() => {
   function handleStorage(event) {
     if (event.key === "logout-event") {
@@ -1068,7 +1068,7 @@ export async function getCache(key) {
 
 ## Use in AuthProvider
 
-```jsx
+```js
 useEffect(() => {
   async function init() {
     const session = await getSession();
@@ -1108,7 +1108,7 @@ await db.clear("session");
 
 Detect offline:
 
-```jsx
+```js
 useEffect(() => {
   function updateStatus() {
     setOffline(!navigator.onLine);
@@ -1130,7 +1130,7 @@ useEffect(() => {
 
 Show offline notice:
 
-```jsx
+```js
 {
   offline && <div className="banner">You are offline</div>;
 }
@@ -1161,7 +1161,7 @@ If AuthProvider re-renders unnecessarily:
 
 Prevents context consumers from unnecessary rerenders.
 
-```jsx
+```js
 const value = useMemo(
   () => ({
     user,
@@ -1182,7 +1182,7 @@ Now consumers only rerender when values actually change.
 
 Ensures login/logout functions don't change on every render.
 
-```jsx
+```js
 const login =
   useCallback(async (
     email,
@@ -1198,7 +1198,7 @@ const login =
 
 Avoid layout shift when app initializes.
 
-```jsx
+```js
 <Suspense fallback={<AppSkeleton />}>
   <AuthProvider>
     <App />
@@ -1212,7 +1212,7 @@ Avoid layout shift when app initializes.
 
 Split login page from main bundle:
 
-```jsx
+```js
 const LoginPage = React.lazy(() => import("./LoginPage"));
 ```
 
@@ -1222,7 +1222,7 @@ const LoginPage = React.lazy(() => import("./LoginPage"));
 
 Instead of one big context:
 
-```jsx
+```js
 UserContext;
 AccessTokenContext;
 LoadingContext;
@@ -1238,7 +1238,7 @@ Used in production-grade auth systems.
 
 Prevent unnecessary rerenders of route wrappers.
 
-```jsx
+```js
 export default React.memo(PrivateRoute);
 ```
 
@@ -1260,7 +1260,7 @@ Only re-render when user changes.
 
 Reduce loading spinners.
 
-```jsx
+```js
 async function login(
   ...
 ) {
@@ -1285,7 +1285,7 @@ React 18+:
 
 Use:
 
-```jsx
+```js
 startTransition(() => {
   setUser(...);
 });
@@ -1299,7 +1299,7 @@ Non-urgent state updates run smoother.
 
 Run in background without blocking UI.
 
-```jsx
+```js
 setTimeout(async () => {
   await refresh();
 }, expiresIn - 60_000);
@@ -1551,7 +1551,7 @@ window.dispatchEvent(new Event("auth:logout"));
 
 React app listens and clears state:
 
-```jsx
+```js
 useEffect(() => {
   function handleLogout() {
     logout();
@@ -1569,7 +1569,7 @@ useEffect(() => {
 
 Refresh before expiry:
 
-```jsx
+```js
 useEffect(() => {
   if (!accessToken) return;
 
@@ -1638,7 +1638,7 @@ localStorage.removeItem("access_token");
 
 ## Listen in Every Tab
 
-```jsx
+```js
 useEffect(() => {
   function handleStorage(event) {
     if (event.key === "logout-event") {
@@ -1684,7 +1684,7 @@ localStorage.setItem("login-event", Date.now().toString());
 
 Listen in other tabs:
 
-```jsx
+```js
 if (event.key === "login-event") {
   initSessionFromServer();
 }

@@ -15,7 +15,7 @@ If the heavy task is purely computational (e.g., massive data parsing, encryptio
 ```javascript
 self.onmessage = function (e) {
   const data = e.data;
-  
+
   // Perform your heavy synchronous loop/calculation here safely out of the main thread
   let result = 0;
   for (let i = 0; i < 1e9; i++) {
@@ -25,13 +25,12 @@ self.onmessage = function (e) {
   // Send the result back to the main thread
   self.postMessage(result);
 };
-
 ```
 
 #### 2. Trigger It from Your React Component
 
-```jsx
-import React, { useState, useEffect, useRef } from 'react';
+```js
+import React, { useState, useEffect, useRef } from "react";
 
 const HeavyComponent = () => {
   const [loading, setLoading] = useState(false);
@@ -40,7 +39,9 @@ const HeavyComponent = () => {
 
   useEffect(() => {
     // Initialize the worker on mount
-    workerRef.current = new Worker(new URL('./heavyTask.worker.js', import.meta.url));
+    workerRef.current = new Worker(
+      new URL("./heavyTask.worker.js", import.meta.url),
+    );
 
     workerRef.current.onmessage = (event) => {
       setResult(event.data);
@@ -55,13 +56,13 @@ const HeavyComponent = () => {
   const handleClick = () => {
     setLoading(true);
     // Send data to the worker; main thread remains fully unblocked!
-    workerRef.current.postMessage('start');
+    workerRef.current.postMessage("start");
   };
 
   return (
     <div>
       <button onClick={handleClick} disabled={loading}>
-        {loading ? 'Processing...' : 'Run Heavy Task'}
+        {loading ? "Processing..." : "Run Heavy Task"}
       </button>
       {result && <p>Result: {result}</p>}
     </div>
@@ -69,7 +70,6 @@ const HeavyComponent = () => {
 };
 
 export default HeavyComponent;
-
 ```
 
 ---
@@ -83,12 +83,11 @@ Instead of running a 5-second continuous loop:
 ```javascript
 // ❌ BLOCKS THE MAIN THREAD FOR 5 SECONDS
 function handleHeavyTask(items) {
-  items.forEach(item => {
+  items.forEach((item) => {
     // Heavy synchronous computation per item
     expensiveOperation(item);
   });
 }
-
 ```
 
 Break it into chunks using async iterators or `setTimeout`:
@@ -103,7 +102,7 @@ const handleChunkedTask = async (items) => {
 
   const processChunk = () => {
     const end = Math.min(index + chunkSize, items.length);
-    
+
     // Process a small batch
     for (let i = index; i < end; i++) {
       expensiveOperation(items[i]);
@@ -113,16 +112,15 @@ const handleChunkedTask = async (items) => {
 
     if (index < items.length) {
       // Yield control back to the main thread so UI can update/render
-      setTimeout(processChunk, 0); 
+      setTimeout(processChunk, 0);
     } else {
       setLoading(false);
-      console.log('Task completed smoothly!');
+      console.log("Task completed smoothly!");
     }
   };
 
   processChunk();
 };
-
 ```
 
 ### Summary of Best Practices

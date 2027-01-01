@@ -22,45 +22,47 @@ The asynchronous iteratee function will accept a input and a callback. The callb
 function getUserById(id, callback) {
   // simulating async request
   const randomRequestTime = Math.floor(Math.random() * 100) + 200;
- 
+
   setTimeout(() => {
-    callback("User" + id)
+    callback("User" + id);
   }, randomRequestTime);
 }
 
 function mapLimit(inputs, limit, iterateeFn, callback) {
-    executeMap(inputs, limit, iterateeFn).then(results => callback(results));
-  }
+  executeMap(inputs, limit, iterateeFn).then((results) => callback(results));
+}
 
-  async function executeMap(inputs, limit, iterateeFn) {
-    let results = [];
-    let i = 0;
-    while (i < inputs.length) {
-      let currentCall = [];
-      while (currentCall.length < limit) {
-        if (i < inputs.length) {
-          currentCall.push(inputs[i++]);
-        } else {
-          break;
-        }
+async function executeMap(inputs, limit, iterateeFn) {
+  let results = [];
+  let i = 0;
+  while (i < inputs.length) {
+    let currentCall = [];
+    while (currentCall.length < limit) {
+      if (i < inputs.length) {
+        currentCall.push(inputs[i++]);
+      } else {
+        break;
       }
-      const currentResults = await Promise.all(currentCall.map(val => executeRequest(val, iterateeFn)));
-      currentResults.forEach(result => results.push(result));
     }
-    return results;
+    const currentResults = await Promise.all(
+      currentCall.map((val) => executeRequest(val, iterateeFn)),
+    );
+    currentResults.forEach((result) => results.push(result));
   }
-  
-  function executeRequest(input, iterateeFn) {
-    return new Promise(resolve => {
-      iterateeFn(input, val => {
-        resolve(val);
-      });
+  return results;
+}
+
+function executeRequest(input, iterateeFn) {
+  return new Promise((resolve) => {
+    iterateeFn(input, (val) => {
+      resolve(val);
     });
-  }
-  
-  mapLimit([1,2,3,4,5], 2, getUserById, (allResults) => {
-    console.log('output:', allResults) // ["User1", "User2", "User3", "User4", "User5"]
-  })
+  });
+}
+
+mapLimit([1, 2, 3, 4, 5], 2, getUserById, (allResults) => {
+  console.log("output:", allResults); // ["User1", "User2", "User3", "User4", "User5"]
+});
 ```
 
 ```js
@@ -160,7 +162,6 @@ console.log(results); // [2, 4, 6, 8, 10]
 // numbers to an array of numbers that are twice as large, while not exceeding a
 // concurrency limit of 2. The function returns an array of the results, which
 // is then logged to the console.
-
 ```
 
 This is a popular **JavaScript interview question** (similar to `async.mapLimit` from the `async` library).
@@ -170,17 +171,17 @@ This is a popular **JavaScript interview question** (similar to `async.mapLimit`
 Implement a `mapLimit()` function that accepts:
 
 ```javascript
-mapLimit(inputs, limit, asyncFn, callback)
+mapLimit(inputs, limit, asyncFn, callback);
 ```
 
 #### Arguments
 
-* `inputs` → Array of items
-* `limit` → Maximum concurrent operations
-* `asyncFn` → Async function to execute for each item
-* `callback` → Called when all operations complete
+- `inputs` → Array of items
+- `limit` → Maximum concurrent operations
+- `asyncFn` → Async function to execute for each item
+- `callback` → Called when all operations complete
 
-***
+---
 
 ## Example Usage
 
@@ -191,35 +192,25 @@ function asyncSquare(num, cb) {
   }, 1000);
 }
 
-mapLimit(
-  [1, 2, 3, 4, 5],
-  2,
-  asyncSquare,
-  (err, results) => {
-    console.log(results);
-  }
-);
+mapLimit([1, 2, 3, 4, 5], 2, asyncSquare, (err, results) => {
+  console.log(results);
+});
 ```
 
 > **Expected Output:**
 
 ```javascript
-[1, 4, 9, 16, 25]
+[1, 4, 9, 16, 25];
 ```
 
 Only **2 async operations run simultaneously**.
 
-***
+---
 
 # Solution
 
 ```javascript
-function mapLimit(
-  inputs,
-  limit,
-  asyncFn,
-  callback
-) {
+function mapLimit(inputs, limit, asyncFn, callback) {
   const results = new Array(inputs.length);
 
   let completed = 0;
@@ -233,10 +224,7 @@ function mapLimit(
     }
 
     // Fill available slots
-    while (
-      running < limit &&
-      index < inputs.length
-    ) {
+    while (running < limit && index < inputs.length) {
       const currentIndex = index;
       const input = inputs[index];
 
@@ -262,13 +250,13 @@ function mapLimit(
 }
 ```
 
-***
+---
 
 # Dry Run
 
 ```javascript
-inputs = [1,2,3,4,5]
-limit = 2
+inputs = [1, 2, 3, 4, 5];
+limit = 2;
 ```
 
 ### Start
@@ -290,7 +278,7 @@ Now:
 running = 2
 ```
 
-***
+---
 
 ### Task 1 finishes
 
@@ -311,7 +299,7 @@ Now:
 running = 2
 ```
 
-***
+---
 
 ### Task 2 finishes
 
@@ -329,23 +317,19 @@ Maximum concurrent tasks remains:
 2
 ```
 
-***
+---
 
 # Promise-Based Version (Modern JavaScript)
 
 ```javascript
-async function mapLimit(
-  inputs,
-  limit,
-  asyncFn
-) {
+async function mapLimit(inputs, limit, asyncFn) {
   const results = [];
   const executing = [];
 
   for (const [index, item] of inputs.entries()) {
     const promise = Promise.resolve()
       .then(() => asyncFn(item))
-      .then(result => {
+      .then((result) => {
         results[index] = result;
       });
 
@@ -355,10 +339,8 @@ async function mapLimit(
       await Promise.race(executing);
 
       executing.splice(
-        executing.findIndex(
-          p => p === promise
-        ),
-        1
+        executing.findIndex((p) => p === promise),
+        1,
       );
     }
   }
@@ -373,28 +355,21 @@ async function mapLimit(
 
 ```javascript
 async function square(num) {
-  return new Promise(resolve => {
-    setTimeout(
-      () => resolve(num * num),
-      1000
-    );
+  return new Promise((resolve) => {
+    setTimeout(() => resolve(num * num), 1000);
   });
 }
 
-mapLimit(
-  [1, 2, 3, 4, 5],
-  2,
-  square
-).then(console.log);
+mapLimit([1, 2, 3, 4, 5], 2, square).then(console.log);
 ```
 
 Output:
 
 ```javascript
-[1, 4, 9, 16, 25]
+[1, 4, 9, 16, 25];
 ```
 
-***
+---
 
 # Time Complexity
 
@@ -405,7 +380,7 @@ O(n)
 where:
 
 ```javascript
-n = inputs.length
+n = inputs.length;
 ```
 
 ### Space Complexity
@@ -416,7 +391,7 @@ O(n)
 
 for storing results.
 
-***
+---
 
 # Senior Frontend Interview Answer
 
@@ -430,11 +405,11 @@ The key idea is:
 
 This pattern is commonly used for:
 
-* API rate limiting
-* File uploads
-* Bulk data processing
-* Controlled parallel requests
-* Playwright/WebDriver test execution queues
+- API rate limiting
+- File uploads
+- Bulk data processing
+- Controlled parallel requests
+- Playwright/WebDriver test execution queues
 
 ## `mapLimit()` with `async/await` (Modern Implementation)
 
@@ -451,14 +426,11 @@ async function mapLimit(inputs, limit, asyncFn) {
     while (nextIndex < inputs.length) {
       const currentIndex = nextIndex++;
 
-      results[currentIndex] =
-        await asyncFn(inputs[currentIndex]);
+      results[currentIndex] = await asyncFn(inputs[currentIndex]);
     }
   }
 
-  const workers = Array(
-    Math.min(limit, inputs.length)
-  )
+  const workers = Array(Math.min(limit, inputs.length))
     .fill(null)
     .map(() => worker());
 
@@ -468,25 +440,19 @@ async function mapLimit(inputs, limit, asyncFn) {
 }
 ```
 
-***
+---
 
 ## Usage Example
 
 ```javascript
 async function fetchUser(id) {
-  await new Promise(resolve =>
-    setTimeout(resolve, 1000)
-  );
+  await new Promise((resolve) => setTimeout(resolve, 1000));
 
   return `User-${id}`;
 }
 
 (async () => {
-  const result = await mapLimit(
-    [1, 2, 3, 4, 5],
-    2,
-    fetchUser
-  );
+  const result = await mapLimit([1, 2, 3, 4, 5], 2, fetchUser);
 
   console.log(result);
 })();
@@ -495,18 +461,12 @@ async function fetchUser(id) {
 > **Output:**
 
 ```javascript
-[
-  "User-1",
-  "User-2",
-  "User-3",
-  "User-4",
-  "User-5"
-]
+["User-1", "User-2", "User-3", "User-4", "User-5"];
 ```
 
 Only **2 requests run concurrently**.
 
-***
+---
 
 # Error Handling in `mapLimit`
 
@@ -523,19 +483,15 @@ async function mapLimit(inputs, limit, asyncFn) {
     while (nextIndex < inputs.length) {
       const currentIndex = nextIndex++;
 
-      results[currentIndex] =
-        await asyncFn(inputs[currentIndex]);
+      results[currentIndex] = await asyncFn(inputs[currentIndex]);
     }
   }
 
-  const workers = Array(
-    Math.min(limit, inputs.length)
-  )
+  const workers = Array(Math.min(limit, inputs.length))
     .fill(null)
     .map(() => worker());
 
-  return Promise.all(workers)
-    .then(() => results);
+  return Promise.all(workers).then(() => results);
 }
 ```
 
@@ -551,11 +507,7 @@ async function task(num) {
 }
 
 try {
-  const result = await mapLimit(
-    [1, 2, 3, 4],
-    2,
-    task
-  );
+  const result = await mapLimit([1, 2, 3, 4], 2, task);
 } catch (error) {
   console.log(error.message);
 }
@@ -567,7 +519,7 @@ Output:
 Failed
 ```
 
-***
+---
 
 # Continue Processing Even if Some Tasks Fail
 
@@ -583,21 +535,16 @@ async function mapLimit(inputs, limit, asyncFn) {
       const currentIndex = nextIndex++;
 
       try {
-        results[currentIndex] =
-          await asyncFn(
-            inputs[currentIndex]
-          );
+        results[currentIndex] = await asyncFn(inputs[currentIndex]);
       } catch (error) {
         results[currentIndex] = {
-          error: error.message
+          error: error.message,
         };
       }
     }
   }
 
-  const workers = Array(
-    Math.min(limit, inputs.length)
-  )
+  const workers = Array(Math.min(limit, inputs.length))
     .fill(null)
     .map(() => worker());
 
@@ -610,15 +557,10 @@ async function mapLimit(inputs, limit, asyncFn) {
 ### Output Example
 
 ```javascript
-[
-  2,
-  4,
-  { error: "Failed" },
-  8
-]
+[2, 4, { error: "Failed" }, 8];
 ```
 
-***
+---
 
 # Optimising `mapLimit()` for Large Arrays
 
@@ -634,7 +576,7 @@ For very large input arrays:
 
 creating many promises at once can consume significant memory.
 
-***
+---
 
 ## Efficient Worker Pool Approach
 
@@ -652,20 +594,13 @@ async function mapLimit(inputs, limit, asyncFn) {
         return;
       }
 
-      results[currentIndex] =
-        await asyncFn(
-          inputs[currentIndex]
-        );
+      results[currentIndex] = await asyncFn(inputs[currentIndex]);
     }
   }
 
   const workers = [];
 
-  for (
-    let i = 0;
-    i < Math.min(limit, inputs.length);
-    i++
-  ) {
+  for (let i = 0; i < Math.min(limit, inputs.length); i++) {
     workers.push(worker());
   }
 
@@ -692,7 +627,7 @@ limit promises
 Example:
 
 ```javascript
-limit = 5
+limit = 5;
 ```
 
 Only:
@@ -705,58 +640,46 @@ exist throughout execution.
 
 Memory usage remains stable.
 
-***
+---
 
 # Real-World Use Cases
 
 ### API Rate Limiting
 
 ```javascript
-await mapLimit(
-  userIds,
-  5,
-  fetchUser
-);
+await mapLimit(userIds, 5, fetchUser);
 ```
 
 Only 5 API calls run simultaneously.
 
-***
+---
 
 ### File Uploads
 
 ```javascript
-await mapLimit(
-  files,
-  3,
-  uploadFile
-);
+await mapLimit(files, 3, uploadFile);
 ```
 
 Only 3 uploads at a time.
 
-***
+---
 
 ### Playwright Automation
 
 ```javascript
-await mapLimit(
-  urls,
-  4,
-  scrapePage
-);
+await mapLimit(urls, 4, scrapePage);
 ```
 
 Prevents browser overload.
 
-***
+---
 
 # Time Complexity
 
 For:
 
 ```javascript
-n = inputs.length
+n = inputs.length;
 ```
 
 ### Time
@@ -772,30 +695,25 @@ O(n) results
 O(limit) active workers
 ```
 
-***
+---
 
 ## Senior Frontend Interview Answer
 
 > `mapLimit()` combines the behaviour of `map()` and concurrency control. The most scalable implementation uses a worker-pool pattern, where only `limit` async workers run at any time. For production systems, I generally add error handling (fail-fast or collect-errors mode), preserve result ordering, and minimise memory usage by keeping only a fixed number of active promises regardless of input size.
->
+
 ## 1. `mapLimit()` with Cancellation Support (AbortController)
 
 In real-world applications, you may want to cancel pending operations when:
 
-* User navigates away
-* Component unmounts
-* Search term changes
-* Request timeout occurs
+- User navigates away
+- Component unmounts
+- Search term changes
+- Request timeout occurs
 
 ### Implementation
 
 ```javascript
-async function mapLimit(
-  inputs,
-  limit,
-  asyncFn,
-  signal
-) {
+async function mapLimit(inputs, limit, asyncFn, signal) {
   const results = new Array(inputs.length);
   let nextIndex = 0;
 
@@ -807,17 +725,11 @@ async function mapLimit(
 
       const currentIndex = nextIndex++;
 
-      results[currentIndex] =
-        await asyncFn(
-          inputs[currentIndex],
-          signal
-        );
+      results[currentIndex] = await asyncFn(inputs[currentIndex], signal);
     }
   }
 
-  const workers = Array(
-    Math.min(limit, inputs.length)
-  )
+  const workers = Array(Math.min(limit, inputs.length))
     .fill(null)
     .map(() => worker());
 
@@ -827,13 +739,12 @@ async function mapLimit(
 }
 ```
 
-***
+---
 
 ### Usage
 
 ```javascript
-const controller =
-  new AbortController();
+const controller = new AbortController();
 
 setTimeout(() => {
   controller.abort();
@@ -844,7 +755,7 @@ try {
     [1, 2, 3, 4, 5],
     2,
     asyncTask,
-    controller.signal
+    controller.signal,
   );
 } catch (error) {
   console.log(error.message);
@@ -857,14 +768,14 @@ Output:
 Operation cancelled
 ```
 
-***
+---
 
 # 2. Understanding Concurrency with Examples
 
 Assume:
 
 ```javascript
-inputs = [1,2,3,4,5]
+inputs = [1, 2, 3, 4, 5];
 ```
 
 Each task takes:
@@ -873,16 +784,12 @@ Each task takes:
 1 second
 ```
 
-***
+---
 
 ## Limit = 1
 
 ```javascript
-await mapLimit(
-  inputs,
-  1,
-  asyncTask
-);
+await mapLimit(inputs, 1, asyncTask);
 ```
 
 Execution:
@@ -901,16 +808,12 @@ Total:
 ≈ 5 seconds
 ```
 
-***
+---
 
 ## Limit = 2
 
 ```javascript
-await mapLimit(
-  inputs,
-  2,
-  asyncTask
-);
+await mapLimit(inputs, 2, asyncTask);
 ```
 
 Execution:
@@ -935,16 +838,12 @@ Total:
 ≈ 3 seconds
 ```
 
-***
+---
 
 ## Limit = 5
 
 ```javascript
-await mapLimit(
-  inputs,
-  5,
-  asyncTask
-);
+await mapLimit(inputs, 5, asyncTask);
 ```
 
 Execution:
@@ -961,7 +860,7 @@ Total:
 ≈ 1 second
 ```
 
-***
+---
 
 ## Visual Diagram
 
@@ -981,7 +880,7 @@ Maximum concurrent tasks:
 
 Always.
 
-***
+---
 
 # 3. React Example: Using mapLimit in a Component
 
@@ -991,38 +890,27 @@ Imagine fetching user details.
 
 ```javascript
 async function fetchUser(id) {
-  const response =
-    await fetch(`/api/users/${id}`);
+  const response = await fetch(`/api/users/${id}`);
 
   return response.json();
 }
 ```
 
-***
+---
 
 ### React Component
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
 function UsersList() {
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
     async function loadUsers() {
-      const userIds =
-        [1, 2, 3, 4, 5];
+      const userIds = [1, 2, 3, 4, 5];
 
-      const result =
-        await mapLimit(
-          userIds,
-          2,
-          fetchUser
-        );
+      const result = await mapLimit(userIds, 2, fetchUser);
 
       setUsers(result);
     }
@@ -1032,36 +920,32 @@ function UsersList() {
 
   return (
     <>
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # React Example with Cancellation
 
 Very important during interviews.
 
-```jsx
+```js
 useEffect(() => {
-  const controller =
-    new AbortController();
+  const controller = new AbortController();
 
   async function loadUsers() {
     try {
-      const result =
-        await mapLimit(
-          [1,2,3,4,5],
-          2,
-          fetchUser,
-          controller.signal
-        );
+      const result = await mapLimit(
+        [1, 2, 3, 4, 5],
+        2,
+        fetchUser,
+        controller.signal,
+      );
 
       setUsers(result);
     } catch (error) {
@@ -1085,56 +969,44 @@ Benefits:
 
 ✅ Cancels unnecessary API requests
 
-***
+---
 
 # Production Use Cases
 
 ### File Uploads
 
 ```javascript
-await mapLimit(
-  files,
-  3,
-  uploadFile
-);
+await mapLimit(files, 3, uploadFile);
 ```
 
 Only 3 uploads at once.
 
-***
+---
 
 ### API Rate Limiting
 
 ```javascript
-await mapLimit(
-  userIds,
-  5,
-  fetchUser
-);
+await mapLimit(userIds, 5, fetchUser);
 ```
 
 Prevents overwhelming the backend.
 
-***
+---
 
 ### Playwright Automation
 
 ```javascript
-await mapLimit(
-  urls,
-  4,
-  scrapePage
-);
+await mapLimit(urls, 4, scrapePage);
 ```
 
 Controls browser resource consumption.
 
-***
+---
 
 # Senior Frontend Interview Answer
 
 > `mapLimit()` is a concurrency-control utility that processes items similarly to `map()`, but limits the number of async operations running simultaneously. In production React applications, I typically implement it using a worker-pool pattern, support cancellation with `AbortController`, preserve result ordering, and use it for controlled API calls, file uploads, bulk processing, and rate-limited workflows. The key advantage is balancing throughput and resource usage while avoiding overwhelming APIs or the browser.
->
+
 ## 1. `mapLimit()` with Partial Error Handling
 
 Instead of failing the entire operation when one task fails, collect both successes and failures.
@@ -1149,26 +1021,22 @@ async function mapLimit(inputs, limit, asyncFn) {
       const currentIndex = nextIndex++;
 
       try {
-        const data = await asyncFn(
-          inputs[currentIndex]
-        );
+        const data = await asyncFn(inputs[currentIndex]);
 
         results[currentIndex] = {
           success: true,
-          data
+          data,
         };
       } catch (error) {
         results[currentIndex] = {
           success: false,
-          error: error.message
+          error: error.message,
         };
       }
     }
   }
 
-  const workers = Array(
-    Math.min(limit, inputs.length)
-  )
+  const workers = Array(Math.min(limit, inputs.length))
     .fill(null)
     .map(() => worker());
 
@@ -1189,11 +1057,7 @@ async function fetchUser(id) {
   return `User-${id}`;
 }
 
-const result = await mapLimit(
-  [1, 2, 3, 4],
-  2,
-  fetchUser
-);
+const result = await mapLimit([1, 2, 3, 4], 2, fetchUser);
 
 console.log(result);
 ```
@@ -1206,32 +1070,27 @@ console.log(result);
   { success: true, data: "User-2" },
   {
     success: false,
-    error: "User Not Found"
+    error: "User Not Found",
   },
-  { success: true, data: "User-4" }
-]
+  { success: true, data: "User-4" },
+];
 ```
 
-***
+---
 
 # 2. `mapLimit()` with Progress Reporting
 
 Very useful for:
 
-* File uploads
-* Bulk API processing
-* Image processing
-* Migration scripts
+- File uploads
+- Bulk API processing
+- Image processing
+- Migration scripts
 
 ### Implementation
 
 ```javascript
-async function mapLimit(
-  inputs,
-  limit,
-  asyncFn,
-  onProgress
-) {
+async function mapLimit(inputs, limit, asyncFn, onProgress) {
   const results = new Array(inputs.length);
 
   let nextIndex = 0;
@@ -1242,30 +1101,20 @@ async function mapLimit(
       const currentIndex = nextIndex++;
 
       try {
-        results[currentIndex] =
-          await asyncFn(
-            inputs[currentIndex]
-          );
+        results[currentIndex] = await asyncFn(inputs[currentIndex]);
       } finally {
         completed++;
 
         onProgress?.({
           completed,
           total: inputs.length,
-          percent:
-            Math.round(
-              (completed /
-                inputs.length) *
-                100
-            )
+          percent: Math.round((completed / inputs.length) * 100),
         });
       }
     }
   }
 
-  const workers = Array(
-    Math.min(limit, inputs.length)
-  )
+  const workers = Array(Math.min(limit, inputs.length))
     .fill(null)
     .map(() => worker());
 
@@ -1278,16 +1127,9 @@ async function mapLimit(
 ### Usage
 
 ```javascript
-await mapLimit(
-  [1, 2, 3, 4, 5],
-  2,
-  asyncTask,
-  progress => {
-    console.log(
-      `${progress.percent}% Complete`
-    );
-  }
-);
+await mapLimit([1, 2, 3, 4, 5], 2, asyncTask, (progress) => {
+  console.log(`${progress.percent}% Complete`);
+});
 ```
 
 Output:
@@ -1300,31 +1142,23 @@ Output:
 100% Complete
 ```
 
-***
+---
 
 # React Progress Bar Example
 
-```jsx
-const [progress, setProgress] =
-  useState(0);
+```js
+const [progress, setProgress] = useState(0);
 
-await mapLimit(
-  files,
-  3,
-  uploadFile,
-  ({ percent }) => {
-    setProgress(percent);
-  }
-);
+await mapLimit(files, 3, uploadFile, ({ percent }) => {
+  setProgress(percent);
+});
 ```
 
-```jsx
-<div>
-  Progress: {progress}%
-</div>
+```js
+<div>Progress: {progress}%</div>
 ```
 
-***
+---
 
 # 3. `mapLimit()` Cancellation Cleanup in React
 
@@ -1342,47 +1176,34 @@ React warning
 Memory leak
 ```
 
-***
+---
 
 ## Correct Cleanup Pattern
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
 function UsersPage() {
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-    const controller =
-      new AbortController();
+    const controller = new AbortController();
 
     async function loadUsers() {
       try {
-        const result =
-          await mapLimit(
-            [1, 2, 3, 4, 5],
-            2,
-            (id) =>
-              fetch(
-                `/api/users/${id}`,
-                {
-                  signal:
-                    controller.signal
-                }
-              ).then(r => r.json()),
-            controller.signal
-          );
+        const result = await mapLimit(
+          [1, 2, 3, 4, 5],
+          2,
+          (id) =>
+            fetch(`/api/users/${id}`, {
+              signal: controller.signal,
+            }).then((r) => r.json()),
+          controller.signal,
+        );
 
         setUsers(result);
       } catch (error) {
-        if (
-          error.name !==
-          "AbortError"
-        ) {
+        if (error.name !== "AbortError") {
           console.error(error);
         }
       }
@@ -1397,17 +1218,15 @@ function UsersPage() {
 
   return (
     <>
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 ## Why Cleanup Matters
 
@@ -1429,7 +1248,7 @@ Race conditions
 Stale data
 ```
 
-***
+---
 
 ## Additional Protection
 
@@ -1451,12 +1270,12 @@ try {
 Most modern applications prefer:
 
 ```javascript
-AbortController
+AbortController;
 ```
 
 because it cancels the actual network request.
 
-***
+---
 
 # Concurrency + Progress Visualisation
 
@@ -1478,18 +1297,18 @@ Progress:
 
 Only two tasks run at any moment while progress updates continuously.
 
-***
+---
 
 # Senior Frontend Interview Answer
 
 > In production, a robust `mapLimit()` implementation should support:
 >
-> * ✅ Concurrency limits
-> * ✅ Result ordering
-> * ✅ Partial error collection
-> * ✅ Progress reporting
-> * ✅ Cancellation via `AbortController`
-> * ✅ React cleanup on unmount
+> - ✅ Concurrency limits
+> - ✅ Result ordering
+> - ✅ Partial error collection
+> - ✅ Progress reporting
+> - ✅ Cancellation via `AbortController`
+> - ✅ React cleanup on unmount
 >
 > This pattern is commonly used for bulk API requests, file uploads, data imports, Playwright automation execution, and any rate-limited workload where controlled parallelism is required.
 
@@ -1507,7 +1326,7 @@ Here is the complete guide and solution for LeetCode #2721: **Execute Asynchrono
  * @param {Array<Function>} functions - Array of functions that return a promise.
  * @return {Promise<any>} Promise resolving to array of results.
  */
-var promiseAll = function(functions) {
+var promiseAll = function (functions) {
   return new Promise((resolve, reject) => {
     const results = new Array(functions.length);
     let completedCount = 0;
@@ -1533,7 +1352,6 @@ var promiseAll = function(functions) {
     });
   });
 };
-
 ```
 
 ---
@@ -1545,7 +1363,7 @@ var promiseAll = function(functions) {
 Instead of `.forEach()`, an explicit `for` loop executes all asynchronous functions concurrently and tracks their completion:
 
 ```javascript
-var promiseAll = function(functions) {
+var promiseAll = function (functions) {
   return new Promise((resolve, reject) => {
     if (functions.length === 0) {
       return resolve([]);
@@ -1567,7 +1385,6 @@ var promiseAll = function(functions) {
     }
   });
 };
-
 ```
 
 ---
@@ -1578,35 +1395,32 @@ var promiseAll = function(functions) {
 
 ```javascript
 const promise = promiseAll([
-  () => new Promise(res => setTimeout(() => res(5), 200)),
-  () => new Promise(res => setTimeout(() => res(1), 50)),
-  () => new Promise(res => setTimeout(() => res(10), 100))
+  () => new Promise((res) => setTimeout(() => res(5), 200)),
+  () => new Promise((res) => setTimeout(() => res(1), 50)),
+  () => new Promise((res) => setTimeout(() => res(10), 100)),
 ]);
 
-promise.then(console.log); 
+promise.then(console.log);
 // Output: [5, 1, 10] (Resolved in 200ms total, preserving original order!)
-
 ```
 
 #### Example 2: Fast Rejection on Error
 
 ```javascript
 const promise = promiseAll([
-  () => new Promise(res => setTimeout(() => res(42), 500)),
-  () => new Promise((_, rej) => setTimeout(() => rej("Error occurred"), 100))
+  () => new Promise((res) => setTimeout(() => res(42), 500)),
+  () => new Promise((_, rej) => setTimeout(() => rej("Error occurred"), 100)),
 ]);
 
-promise.catch(console.error); 
+promise.catch(console.error);
 // Output: "Error occurred" (Rejects after 100ms without waiting for the 500ms promise)
-
 ```
 
 #### Example 3: Empty Functions Array Base Case
 
 ```javascript
-promiseAll([]).then(console.log); 
+promiseAll([]).then(console.log);
 // Output: []
-
 ```
 
 ---

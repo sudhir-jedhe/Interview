@@ -19,14 +19,14 @@ Unlike standard React hooks (`useState`, `useEffect`, `useContext`), **`use()` c
 
 When passed a Promise, `use()` intercepts the promise state and coordinates automatically with the nearest `<Suspense>` and `ErrorBoundary` components:
 
-* **Pending:** `use()` suspends the component, triggering the nearest `<Suspense fallback="{...}">`.
-* **Fulfilled:** `use()` unwraps the Promise and returns the resolved value synchronously to the component.
-* **Rejected:** `use()` throws the rejection error to the nearest `<ErrorBoundary>`.
+- **Pending:** `use()` suspends the component, triggering the nearest `<Suspense fallback="{...}">`.
+- **Fulfilled:** `use()` unwraps the Promise and returns the resolved value synchronously to the component.
+- **Rejected:** `use()` throws the rejection error to the nearest `<ErrorBoundary>`.
 
 #### Basic Example with `<Suspense>`
 
-```jsx
-import { use, Suspense } from 'react';
+```js
+import { use, Suspense } from "react";
 
 // A component that reads an active Promise directly
 function UserProfile({ userPromise }) {
@@ -52,7 +52,6 @@ export function App() {
     </Suspense>
   );
 }
-
 ```
 
 ---
@@ -61,8 +60,8 @@ export function App() {
 
 Because `use()` is an API rather than a rigid hook, you can call it inside `if` statements to conditionally bypass network requests or unnecessary work.
 
-```jsx
-import { use } from 'react';
+```js
+import { use } from "react";
 
 function Dashboard({ commentsPromise, shouldShowComments }) {
   if (!shouldShowComments) {
@@ -80,7 +79,6 @@ function Dashboard({ commentsPromise, shouldShowComments }) {
     </ul>
   );
 }
-
 ```
 
 ---
@@ -89,13 +87,13 @@ function Dashboard({ commentsPromise, shouldShowComments }) {
 
 `use(ThemeContext)` serves as a direct, flexible replacement for `useContext(ThemeContext)`. Its primary advantage is that it can also be used inside conditional logic.
 
-```jsx
-import { use, createContext } from 'react';
+```js
+import { use, createContext } from "react";
 
-const ThemeContext = createContext('light');
+const ThemeContext = createContext("light");
 
 function Panel({ showCustomTheme }) {
-  let theme = 'default';
+  let theme = "default";
 
   if (showCustomTheme) {
     // Valid: Read context only when a condition is met
@@ -104,7 +102,6 @@ function Panel({ showCustomTheme }) {
 
   return <div className={`panel-${theme}`}>Panel Content</div>;
 }
-
 ```
 
 ---
@@ -113,13 +110,12 @@ function Panel({ showCustomTheme }) {
 
 `use()` does **not** create or memoize Promises. If you create a new Promise directly inside a component body on every render, `use()` will trigger an infinite re-render loop:
 
-```jsx
+```js
 // ❌ WRONG: Creates a new Promise reference on every single render
 function BadComponent() {
-  const data = use(fetch('/api/data').then(res => res.json())); 
+  const data = use(fetch("/api/data").then((res) => res.json()));
   return <div>{data.title}</div>;
 }
-
 ```
 
 #### Proper Patterns for Creating Promises
@@ -128,11 +124,10 @@ function BadComponent() {
 2. **Global / Module-level Data Stores:** Use a query cache (e.g., TanStack Query, cached fetch).
 3. **Memoize with `useMemo` / React `cache()`:**
 
-```jsx
+```js
 function GoodComponent({ id }) {
   const dataPromise = useMemo(() => fetchItem(id), [id]);
   const data = use(dataPromise);
   return <div>{data.title}</div>;
 }
-
 ```

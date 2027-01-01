@@ -8,8 +8,8 @@ Using the linear interpolation formula ($y = mx + b$) across standard viewports 
 
 $$\text{clamp}(S_{\min}\text{rem},\, y\text{-intercept}\text{rem} + \text{slope} \cdot 100\text{vw},\, S_{\max}\text{rem})$$
 
-* **Slope ($m$):** $\frac{S_{\max} - S_{\min}}{1280 - 375}$
-* **$y$-intercept ($b$):** $S_{\min} - (375 \times m)$
+- **Slope ($m$):** $\frac{S_{\max} - S_{\min}}{1280 - 375}$
+- **$y$-intercept ($b$):** $S_{\min} - (375 \times m)$
 
 ---
 
@@ -51,7 +51,6 @@ Define your fluid spacing scale directly inside `@theme` in `app/globals.css`:
   /* Page Horizontal Gutter: 16px (1rem) -> 48px (3rem) */
   --spacing-fluid-gutter: clamp(1rem, 0.1713rem + 3.5359vw, 3rem);
 }
-
 ```
 
 ---
@@ -74,14 +73,13 @@ Declaring `--spacing-fluid-*` activates the scale across all Tailwind spacing ut
 
 Use `px-fluid-gutter` and `py-fluid-3xl` to build responsive container layouts without breakpoint prefixes (`md:px-8`, `lg:px-12`):
 
-```tsx
+```js
 // components/MarketingSection.tsx
 export function MarketingSection() {
   return (
     // Outer container with responsive gutters and vertical spacing
     <section className="mx-auto max-w-7xl px-fluid-gutter py-fluid-3xl">
       <div className="flex flex-col gap-fluid-xl">
-        
         {/* Section Header */}
         <div className="flex flex-col gap-fluid-xs max-w-2xl">
           <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
@@ -91,7 +89,8 @@ export function MarketingSection() {
             Proportional spacing across all screens.
           </h2>
           <p className="text-slate-600 dark:text-slate-300">
-            Page gutters, grid column gaps, and card insets adjust dynamically without fixed media queries.
+            Page gutters, grid column gaps, and card insets adjust dynamically
+            without fixed media queries.
           </p>
         </div>
 
@@ -109,15 +108,14 @@ export function MarketingSection() {
                 Card Module {item}
               </h3>
               <p className="text-sm text-slate-500 dark:text-slate-400">
-                Internal card padding scales from 24px on mobile to 40px on desktop screens.
+                Internal card padding scales from 24px on mobile to 40px on
+                desktop screens.
               </p>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
 }
-
 ```

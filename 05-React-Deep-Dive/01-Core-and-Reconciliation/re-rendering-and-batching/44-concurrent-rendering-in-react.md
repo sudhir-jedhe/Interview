@@ -21,7 +21,7 @@ Automatic batching is another improvement introduced in React 18, which allows R
 
 **Example:**
 
-```jsx
+```js
 // React 17 and earlier: Separate renders for each update
 setState1(true);
 setState2(true);
@@ -39,7 +39,7 @@ When an update is wrapped in a transition, React gives priority to **urgent** up
 
 **How it's used:**
 
-```jsx
+```js
 import { startTransition } from "react";
 
 const handleClick = () => {
@@ -70,7 +70,7 @@ const handleClick = () => {
 
 4. **`use` Hook for Suspense**: React 18 introduces a new `use` hook for Suspense. This hook allows components to suspend execution until asynchronous operations (such as data fetching) are complete, simplifying the way developers use Suspense for data fetching.
 
-```jsx
+```js
 import { Suspense } from "react";
 
 const MyComponent = () => (
@@ -137,14 +137,17 @@ React can prioritize urgent updates over non-urgent rendering work.
    Urgent update
 
    Update the input immediately.
+
 2. **React starts rendering filtered results**
 
    Non-urgent update
 
    Prepare the updated result list.
+
 3. **Another keystroke arrives**
 
    React can interrupt or restart the background rendering work.
+
 4. **React completes the latest rendering work**
 
    The updated results are committed to the DOM.
@@ -191,9 +194,7 @@ With a React 18 root created using `createRoot`, automatic batching also applies
 ```javascript
 import { createRoot } from "react-dom/client";
 
-createRoot(document.getElementById("root")).render(
-  <App />
-);
+createRoot(document.getElementById("root")).render(<App />);
 ```
 
 Now:
@@ -211,7 +212,7 @@ React can batch these updates into one render.
 
 ### **More practical example**
 
-```jsx
+```js
 function Dashboard() {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
@@ -284,7 +285,7 @@ There are two commonly used APIs:
 
 Useful when you don't need the pending state returned by the Hook.
 
-```jsx
+```js
 import { startTransition, useState } from "react";
 
 function Tabs() {
@@ -298,17 +299,11 @@ function Tabs() {
 
   return (
     <div>
-      <button onClick={() => handleTabChange("home")}>
-        Home
-      </button>
+      <button onClick={() => handleTabChange("home")}>Home</button>
 
-      <button onClick={() => handleTabChange("reports")}>
-        Reports
-      </button>
+      <button onClick={() => handleTabChange("reports")}>Reports</button>
 
-      <button onClick={() => handleTabChange("settings")}>
-        Settings
-      </button>
+      <button onClick={() => handleTabChange("settings")}>Settings</button>
 
       <TabContent tab={tab} />
     </div>
@@ -322,7 +317,7 @@ The tab update is marked as non-urgent.
 
 Useful when you want to display a pending indicator.
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function SearchPage() {
@@ -587,7 +582,7 @@ Use `useDeferredValue` or `useTransition` so React can prioritize typing while d
 
 ### **Example using **`useDeferredValue`
 
-```jsx
+```js
 import { useState, useDeferredValue, useMemo } from "react";
 
 function SearchPage({ records }) {
@@ -597,9 +592,7 @@ function SearchPage({ records }) {
 
   const filteredRecords = useMemo(() => {
     return records.filter((record) =>
-      record.name
-        .toLowerCase()
-        .includes(deferredSearch.toLowerCase())
+      record.name.toLowerCase().includes(deferredSearch.toLowerCase()),
     );
   }, [records, deferredSearch]);
 
@@ -633,7 +626,7 @@ React can interrupt the lower-priority rendering work to process the urgent upda
 
 Example:
 
-```jsx
+```js
 function Search() {
   const [input, setInput] = useState("");
   const [results, setResults] = useState([]);
@@ -744,7 +737,7 @@ Automatic batching groups eligible state updates into fewer rendering passes, bu
 
 Example:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
   const [name, setName] = useState("");
@@ -796,7 +789,7 @@ function handleClick() {
 
 ### `useTransition`
 
-```jsx
+```js
 import { useTransition } from "react";
 
 function Tabs() {
@@ -825,7 +818,7 @@ Because controlled inputs must update synchronously from the perspective of thei
 
 Incorrect:
 
-```jsx
+```js
 function Search() {
   const [search, setSearch] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -844,7 +837,7 @@ React does not support using Transition updates to control text inputs. The inpu
 
 Correct:
 
-```jsx
+```js
 function Search() {
   const [search, setSearch] = useState("");
   const [resultsQuery, setResultsQuery] = useState("");
@@ -865,10 +858,7 @@ function Search() {
 
   return (
     <>
-      <input
-        value={search}
-        onChange={handleChange}
-      />
+      <input value={search} onChange={handleChange} />
 
       {isPending && <p>Updating results...</p>}
 
@@ -888,7 +878,7 @@ Suspense does not automatically detect ordinary asynchronous requests inside `us
 
 Example:
 
-```jsx
+```js
 function UserProfile() {
   const [user, setUser] = useState(null);
 
@@ -994,22 +984,17 @@ Both help prioritize rendering, but they solve the problem differently.
 
 ### `useDeferredValue`
 
-```jsx
+```js
 function Search({ items }) {
   const [query, setQuery] = useState("");
 
   const deferredQuery = useDeferredValue(query);
 
-  const results = items.filter((item) =>
-    item.name.includes(deferredQuery)
-  );
+  const results = items.filter((item) => item.name.includes(deferredQuery));
 
   return (
     <>
-      <input
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
+      <input value={query} onChange={(e) => setQuery(e.target.value)} />
 
       <Results items={results} />
     </>
@@ -1019,7 +1004,7 @@ function Search({ items }) {
 
 ### `useTransition`
 
-```jsx
+```js
 function Search({ items }) {
   const [query, setQuery] = useState("");
   const [resultsQuery, setResultsQuery] = useState("");
@@ -1038,10 +1023,7 @@ function Search({ items }) {
 
   return (
     <>
-      <input
-        value={query}
-        onChange={handleChange}
-      />
+      <input value={query} onChange={handleChange} />
 
       {isPending && <p>Updating...</p>}
 
@@ -1146,7 +1128,7 @@ If React retries rendering, the analytics event may be sent more than once.
 
 ### **Correct approach**
 
-```jsx
+```js
 function Dashboard() {
   useEffect(() => {
     analytics.track("Dashboard mounted");

@@ -18,13 +18,9 @@
 }
 ```
 
-```jsx
+```js
 function Transaction({ status }) {
-  return (
-    <div className={`transaction ${status}`}>
-      Transaction Details
-    </div>
-  );
+  return <div className={`transaction ${status}`}>Transaction Details</div>;
 }
 ```
 
@@ -53,7 +49,7 @@ Dynamic props, theming, component-scoped styles.
 
 Locally scoped CSS classes with minimal runtime styling overhead.
 
-[Tailwind CSS Logo PNG Vector (AI,  SVG) Free Download](https://images.openai.com/static-rsc-4/hCunqWZtSTQOp6kyRy6etYyXPd4hgXgCzyX8xJ4lU5Afpi5X5R1-IRiOZnp4l7GyJ7cfpvqnsgI1Enss4MD3W12uAfvVfaNzZix938uaP-BA39hy-D_Y-glDNRx_NI09r3_Uhr1FI5ooexE7ImJgRF7zHMNC14HvZapPIE6qTkI?purpose=inline)
+[Tailwind CSS Logo PNG Vector (AI, SVG) Free Download](https://images.openai.com/static-rsc-4/hCunqWZtSTQOp6kyRy6etYyXPd4hgXgCzyX8xJ4lU5Afpi5X5R1-IRiOZnp4l7GyJ7cfpvqnsgI1Enss4MD3W12uAfvVfaNzZix938uaP-BA39hy-D_Y-glDNRx_NI09r3_Uhr1FI5ooexE7ImJgRF7zHMNC14HvZapPIE6qTkI?purpose=inline)
 
 **Tailwind CSS**
 
@@ -104,16 +100,14 @@ Use unique transaction IDs rather than array indexes when rendering a changing l
 
 Example:
 
-```jsx
-const TransactionRow = React.memo(
-  function TransactionRow({ transaction }) {
-    return (
-      <div className={`transaction ${transaction.status}`}>
-        {transaction.description}
-      </div>
-    );
-  }
-);
+```js
+const TransactionRow = React.memo(function TransactionRow({ transaction }) {
+  return (
+    <div className={`transaction ${transaction.status}`}>
+      {transaction.description}
+    </div>
+  );
+});
 ```
 
 ## **6. What additional CSS performance techniques would you implement?**
@@ -156,15 +150,19 @@ I would approach the problem in stages:
 1. **Identify**
 
    Use React Profiler and Chrome Performance to identify excessive renders, style recalculations and layout operations.
+
 2. **Analyze**
 
    Check styled component definitions, dynamic styling, bundle size and unused CSS.
+
 3. **Optimize**
 
    Move styled component definitions outside render, simplify dynamic styles, use CSS classes for static variants and virtualize transaction lists.
+
 4. **Validate**
 
    Compare before-and-after render duration, JavaScript execution, CSS size and Core Web Vitals.
+
 5. **Monitor**
 
    Track production performance using Real User Monitoring and error monitoring.

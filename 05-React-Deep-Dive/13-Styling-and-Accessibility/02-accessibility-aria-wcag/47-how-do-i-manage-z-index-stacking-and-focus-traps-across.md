@@ -10,7 +10,7 @@ Managing nested modals requires solving three distinct challenges:
 
 A global stack tracks the active modal instances. When a new modal registers, it receives an incremented $z$-index offset, and only the modal at the top of the stack (`modalId === activeModalId`) activates its focus trap and `Escape` listeners.
 
-```tsx
+```js
 import React, { createContext, useContext, useState, useCallback, useId } from 'react';
 
 interface ModalStackContextType {
@@ -72,21 +72,21 @@ export const useModalStack = () => {
 This hook checks `isTopModal(id)`. If this modal is buried under a nested modal, it suspends its `Tab` cycling and `Escape` handlers until the nested modal closes.
 
 ```typescript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 const FOCUSABLE_ELEMENTS = [
-  'a[href]',
+  "a[href]",
   'button:not([disabled]):not([aria-hidden="true"])',
   'textarea:not([disabled]):not([aria-hidden="true"])',
   'input:not([disabled]):not([type="hidden"]):not([aria-hidden="true"])',
   'select:not([disabled]):not([aria-hidden="true"])',
   '[tabindex]:not([tabindex="-1"])',
-].join(', ');
+].join(", ");
 
 export function useStackedFocusTrap<T extends HTMLElement>(
   isOpen: boolean,
   isTop: boolean,
-  onClose: () => void
+  onClose: () => void,
 ) {
   const containerRef = useRef<T | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -104,7 +104,8 @@ export function useStackedFocusTrap<T extends HTMLElement>(
 
     // Only autofocus and trap if this modal is currently at the top of the stack
     if (isTop) {
-      const focusable = container.querySelectorAll<HTMLElement>(FOCUSABLE_ELEMENTS);
+      const focusable =
+        container.querySelectorAll<HTMLElement>(FOCUSABLE_ELEMENTS);
       if (focusable.length > 0) {
         focusable[0].focus();
       } else {
@@ -116,15 +117,15 @@ export function useStackedFocusTrap<T extends HTMLElement>(
       // Only the topmost modal handles ESC and Tab cycling
       if (!isTop) return;
 
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         event.stopPropagation();
         onClose();
         return;
       }
 
-      if (event.key === 'Tab') {
+      if (event.key === "Tab") {
         const focusableNodes = Array.from(
-          container.querySelectorAll<HTMLElement>(FOCUSABLE_ELEMENTS)
+          container.querySelectorAll<HTMLElement>(FOCUSABLE_ELEMENTS),
         ).filter((el) => el.offsetWidth > 0 || el.offsetHeight > 0);
 
         if (focusableNodes.length === 0) {
@@ -136,12 +137,18 @@ export function useStackedFocusTrap<T extends HTMLElement>(
         const last = focusableNodes[focusableNodes.length - 1];
 
         if (event.shiftKey) {
-          if (document.activeElement === first || !container.contains(document.activeElement)) {
+          if (
+            document.activeElement === first ||
+            !container.contains(document.activeElement)
+          ) {
             event.preventDefault();
             last.focus();
           }
         } else {
-          if (document.activeElement === last || !container.contains(document.activeElement)) {
+          if (
+            document.activeElement === last ||
+            !container.contains(document.activeElement)
+          ) {
             event.preventDefault();
             first.focus();
           }
@@ -149,10 +156,10 @@ export function useStackedFocusTrap<T extends HTMLElement>(
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, isTop, onClose]);
 
@@ -167,14 +174,13 @@ export function useStackedFocusTrap<T extends HTMLElement>(
 
   return containerRef;
 }
-
 ```
 
 ---
 
 ### 3. Nested Modal Component (`components/Modal.tsx`)
 
-```tsx
+```js
 import React, { useEffect, useId } from 'react';
 import { createPortal } from 'react-dom';
 import { useModalStack } from '../context/ModalStackContext';
@@ -277,21 +283,21 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }
 
 ### 4. Nested Modals in Action
 
-```tsx
-import React, { useState } from 'react';
-import { ModalStackProvider } from './context/ModalStackContext';
-import { Modal } from './components/Modal';
+```js
+import React, { useState } from "react";
+import { ModalStackProvider } from "./context/ModalStackContext";
+import { Modal } from "./components/Modal";
 
 function DemoAppContent() {
   const [isParentOpen, setIsParentOpen] = useState(false);
   const [isChildOpen, setIsChildOpen] = useState(false);
 
   return (
-    <div style={{ padding: '40px', fontFamily: 'sans-serif' }}>
+    <div style={{ padding: "40px", fontFamily: "sans-serif" }}>
       <button
         type="button"
         onClick={() => setIsParentOpen(true)}
-        style={{ padding: '10px 18px', cursor: 'pointer' }}
+        style={{ padding: "10px 18px", cursor: "pointer" }}
       >
         Open Parent Modal
       </button>
@@ -306,7 +312,7 @@ function DemoAppContent() {
         <button
           type="button"
           onClick={() => setIsChildOpen(true)}
-          style={{ padding: '8px 14px', marginTop: '12px', cursor: 'pointer' }}
+          style={{ padding: "8px 14px", marginTop: "12px", cursor: "pointer" }}
         >
           Open Nested Confirmation
         </button>
@@ -317,8 +323,11 @@ function DemoAppContent() {
           onClose={() => setIsChildOpen(false)}
           title="Confirm Nested Action"
         >
-          <p>This child modal stacks on top ($z$-index: 1020). Pressing <code>ESC</code> or <code>Tab</code> controls only this box.</p>
-          <div style={{ display: 'flex', gap: '8px', marginTop: '16px' }}>
+          <p>
+            This child modal stacks on top ($z$-index: 1020). Pressing{" "}
+            <code>ESC</code> or <code>Tab</code> controls only this box.
+          </p>
+          <div style={{ display: "flex", gap: "8px", marginTop: "16px" }}>
             <button type="button" onClick={() => setIsChildOpen(false)}>
               Cancel
             </button>
@@ -328,7 +337,13 @@ function DemoAppContent() {
                 setIsChildOpen(false);
                 setIsParentOpen(false);
               }}
-              style={{ background: '#ef4444', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '4px' }}
+              style={{
+                background: "#ef4444",
+                color: "#fff",
+                border: "none",
+                padding: "6px 12px",
+                borderRadius: "4px",
+              }}
             >
               Confirm & Close All
             </button>
@@ -346,13 +361,12 @@ export default function App() {
     </ModalStackProvider>
   );
 }
-
 ```
 
 ---
 
 ### Architectural Highlights
 
-* **Single Escape Key Interception:** `event.stopPropagation()` on the active topmost modal ensures pressing `Escape` closes only the innermost child rather than dismissing the entire modal stack simultaneously.
-* **Assistive Tech Isolation:** Setting `aria-hidden={!isTop}` and `pointer-events: none` on underlying modals prevents screen readers and touch events from interacting with background dialogs.
-* **Portal Stacking:** Rendering every modal directly into `document.body` ensures DOM siblings stack cleanly by CSS `z-index` without clipping from parent container overflow boundaries.
+- **Single Escape Key Interception:** `event.stopPropagation()` on the active topmost modal ensures pressing `Escape` closes only the innermost child rather than dismissing the entire modal stack simultaneously.
+- **Assistive Tech Isolation:** Setting `aria-hidden={!isTop}` and `pointer-events: none` on underlying modals prevents screen readers and touch events from interacting with background dialogs.
+- **Portal Stacking:** Rendering every modal directly into `document.body` ensures DOM siblings stack cleanly by CSS `z-index` without clipping from parent container overflow boundaries.

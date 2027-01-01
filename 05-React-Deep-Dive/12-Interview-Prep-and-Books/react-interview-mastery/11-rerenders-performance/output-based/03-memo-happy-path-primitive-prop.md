@@ -1,9 +1,9 @@
 # Output-Based: What Logs When the Button Is Clicked Once?
 
-```jsx
+```js
 function Parent() {
   const [n, setN] = useState(0);
-  console.log('Parent render');
+  console.log("Parent render");
   return (
     <div>
       <button onClick={() => setN(n + 1)}>inc</button>
@@ -12,7 +12,7 @@ function Parent() {
   );
 }
 const MemoChild = React.memo(function MemoChild({ n }) {
-  console.log('MemoChild render', n);
+  console.log("MemoChild render", n);
   return <p>{n}</p>;
 });
 ```

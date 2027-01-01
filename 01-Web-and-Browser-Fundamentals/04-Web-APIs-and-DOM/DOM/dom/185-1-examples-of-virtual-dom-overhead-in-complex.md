@@ -49,7 +49,7 @@ Mouse moves:
 
 Bad React approach:
 
-```jsx
+```js
 setPosition({
   x: mouseX,
   y: mouseY,
@@ -168,4 +168,3 @@ element.setAttribute("x", newX);
 may be much cheaper.
 
 ---
-

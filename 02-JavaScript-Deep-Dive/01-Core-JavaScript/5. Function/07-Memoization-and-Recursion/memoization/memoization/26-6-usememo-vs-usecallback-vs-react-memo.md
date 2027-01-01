@@ -9,25 +9,17 @@
 
 An easy way to remember:
 
-```jsx
+```js
 // Value
-const total = useMemo(
-  () => calculateTotal(products),
-  [products]
-);
+const total = useMemo(() => calculateTotal(products), [products]);
 
 // Function
-const handleClick = useCallback(
-  () => saveData(id),
-  [id]
-);
+const handleClick = useCallback(() => saveData(id), [id]);
 
 // Component
-const ProductCard = React.memo(
-  function ProductCard({ product }) {
-    return <div>{product.name}</div>;
-  }
-);
+const ProductCard = React.memo(function ProductCard({ product }) {
+  return <div>{product.name}</div>;
+});
 ```
 
 ### **Bonus: Relationship between useMemo and useCallback**
@@ -45,4 +37,3 @@ useMemo(() => fn, dependencies);
 ```
 
 Both preserve a reference based on dependencies.
-

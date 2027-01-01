@@ -77,7 +77,10 @@ function debounce(func, delay, options = { leading: false, trailing: true }) {
 
 // Example usage
 const logEvent = () => console.log("Debounced with options");
-const debouncedEvent = debounce(logEvent, 1000, { leading: true, trailing: false });
+const debouncedEvent = debounce(logEvent, 1000, {
+  leading: true,
+  trailing: false,
+});
 
 // Immediate execution (leading)
 debouncedEvent();
@@ -134,7 +137,7 @@ window.addEventListener("mousemove", debouncedMouseMove);
 
 These examples demonstrate how to implement debounce in various scenarios, allowing you to tailor the behavior to specific requirements.
 
-*********
+---
 
 # **JavaScript Debounce – Basic, Leading, Trailing & Advanced Implementations**
 
@@ -242,10 +245,7 @@ Usually, when both options are enabled, the trailing invocation should happen on
 
 ```javascript
 function debounce(func, delay, options = {}) {
-  const {
-    leading = false,
-    trailing = true
-  } = options;
+  const { leading = false, trailing = true } = options;
 
   let timeout = null;
   let lastArgs;
@@ -320,11 +320,10 @@ function debounce(func, delay, options = {}) {
 ### **Example 1: Leading only**
 
 ```javascript
-const log = debounce(
-  (value) => console.log(value),
-  1000,
-  { leading: true, trailing: false }
-);
+const log = debounce((value) => console.log(value), 1000, {
+  leading: true,
+  trailing: false,
+});
 
 log("A"); // Immediately executes A
 log("B"); // No execution
@@ -334,11 +333,10 @@ log("C"); // No execution
 ### **Example 2: Trailing only**
 
 ```javascript
-const log = debounce(
-  (value) => console.log(value),
-  1000,
-  { leading: false, trailing: true }
-);
+const log = debounce((value) => console.log(value), 1000, {
+  leading: false,
+  trailing: true,
+});
 
 log("A");
 log("B");
@@ -351,11 +349,10 @@ log("C");
 ### **Example 3: Both leading and trailing**
 
 ```javascript
-const log = debounce(
-  (value) => console.log(value),
-  1000,
-  { leading: true, trailing: true }
-);
+const log = debounce((value) => console.log(value), 1000, {
+  leading: true,
+  trailing: true,
+});
 
 log("A"); // Immediately executes A
 
@@ -380,10 +377,7 @@ This is an important extension of your previous `cancel.md` topic.
 Example:
 
 ```javascript
-const save = debounce(
-  (value) => console.log("Saved:", value),
-  2000
-);
+const save = debounce((value) => console.log("Saved:", value), 2000);
 
 save("Employee data");
 
@@ -394,10 +388,7 @@ save.cancel();
 Another example:
 
 ```javascript
-const save = debounce(
-  (value) => console.log("Saved:", value),
-  2000
-);
+const save = debounce((value) => console.log("Saved:", value), 2000);
 
 save("Employee data");
 
@@ -483,11 +474,7 @@ function debounce(func, wait, maxWait) {
 Usage:
 
 ```javascript
-const search = debounce(
-  (value) => console.log("Search:", value),
-  500,
-  2000
-);
+const search = debounce((value) => console.log("Search:", value), 500, 2000);
 ```
 
 - `wait = 500`: Execute after 500 ms of inactivity.
@@ -522,7 +509,7 @@ Limits execution frequency to a time interval.
 
 In React, you can implement debouncing with `useEffect`.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function useDebounce(value, delay) {

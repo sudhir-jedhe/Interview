@@ -22,7 +22,7 @@ Below is a **complete React.js E-Commerce Product Listing Page** implementation 
 
 ✅ Interview Ready
 
-***
+---
 
 # Folder Structure
 
@@ -38,7 +38,7 @@ src/
 └── data.js
 ```
 
-***
+---
 
 # data.js
 
@@ -49,94 +49,64 @@ export const initialProducts = [
     name: "iPhone 15",
     category: "Mobile",
     price: 900,
-    image:
-      "https://picsum.photos/id/1/200/200"
+    image: "https://picsum.photos/id/1/200/200",
   },
   {
     id: 2,
     name: "MacBook Pro",
     category: "Laptop",
     price: 1800,
-    image:
-      "https://picsum.photos/id/2/200/200"
+    image: "https://picsum.photos/id/2/200/200",
   },
   {
     id: 3,
     name: "AirPods",
     category: "Accessories",
     price: 200,
-    image:
-      "https://picsum.photos/id/3/200/200"
-  }
+    image: "https://picsum.photos/id/3/200/200",
+  },
 ];
 ```
 
-***
+---
 
 # ProductCard.js
 
-```jsx
+```js
 import React from "react";
 
-function ProductCard({
-  product,
-  onEdit,
-  onDelete
-}) {
+function ProductCard({ product, onEdit, onDelete }) {
   return (
     <div className="card">
-      <img
-        src={product.image}
-        alt={product.name}
-      />
+      <img src={product.image} alt={product.name} />
 
       <h3>{product.name}</h3>
 
       <p>{product.category}</p>
 
-      <h4>
-        ${product.price}
-      </h4>
+      <h4>${product.price}</h4>
 
-      <button
-        onClick={() =>
-          onEdit(product)
-        }
-      >
-        Edit
-      </button>
+      <button onClick={() => onEdit(product)}>Edit</button>
 
-      <button
-        onClick={() =>
-          onDelete(product.id)
-        }
-      >
-        Delete
-      </button>
+      <button onClick={() => onDelete(product.id)}>Delete</button>
     </div>
   );
 }
 
-export default React.memo(
-  ProductCard
-);
+export default React.memo(ProductCard);
 ```
 
-***
+---
 
 # ProductList.js
 
-```jsx
+```js
 import ProductCard from "./ProductCard";
 
-function ProductList({
-  products,
-  onEdit,
-  onDelete
-}) {
+function ProductList({ products, onEdit, onDelete }) {
   return (
     <div className="grid">
-      {products.map(product => (
+      {products.map((product) => (
         <ProductCard
           key={product.id}
           product={product}
@@ -151,65 +121,42 @@ function ProductList({
 export default ProductList;
 ```
 
-***
+---
 
 # FilterBar.js
 
-```jsx
+```js
 function FilterBar({
   search,
   setSearch,
   category,
   setCategory,
   maxPrice,
-  setMaxPrice
+  setMaxPrice,
 }) {
   return (
     <div className="filters">
       <input
         placeholder="Search..."
         value={search}
-        onChange={e =>
-          setSearch(
-            e.target.value
-          )
-        }
+        onChange={(e) => setSearch(e.target.value)}
       />
 
-      <select
-        value={category}
-        onChange={e =>
-          setCategory(
-            e.target.value
-          )
-        }
-      >
-        <option value="">
-          All Categories
-        </option>
+      <select value={category} onChange={(e) => setCategory(e.target.value)}>
+        <option value="">All Categories</option>
 
-        <option value="Mobile">
-          Mobile
-        </option>
+        <option value="Mobile">Mobile</option>
 
-        <option value="Laptop">
-          Laptop
-        </option>
+        <option value="Laptop">Laptop</option>
 
-        <option value="Accessories">
-          Accessories
-        </option>
+        <option value="Accessories">Accessories</option>
       </select>
 
       <input
         type="number"
         placeholder="Max Price"
         value={maxPrice}
-        onChange={e =>
-          setMaxPrice(
-            e.target.value
-          )
-        }
+        onChange={(e) => setMaxPrice(e.target.value)}
       />
     </div>
   );
@@ -218,28 +165,24 @@ function FilterBar({
 export default FilterBar;
 ```
 
-***
+---
 
 # ProductForm.js
 
-```jsx
-import React, {
-  useEffect,
-  useState
-} from "react";
+```js
+import React, { useEffect, useState } from "react";
 
 export default function ProductForm({
   addProduct,
   editingProduct,
-  updateProduct
+  updateProduct,
 }) {
-  const [form, setForm] =
-    useState({
-      name: "",
-      category: "",
-      price: "",
-      image: ""
-    });
+  const [form, setForm] = useState({
+    name: "",
+    category: "",
+    price: "",
+    image: "",
+  });
 
   useEffect(() => {
     if (editingProduct) {
@@ -247,7 +190,7 @@ export default function ProductForm({
     }
   }, [editingProduct]);
 
-  const handleSubmit = e => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
     if (editingProduct) {
@@ -260,23 +203,19 @@ export default function ProductForm({
       name: "",
       category: "",
       price: "",
-      image: ""
+      image: "",
     });
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="form"
-    >
+    <form onSubmit={handleSubmit} className="form">
       <input
         placeholder="Name"
         value={form.name}
-        onChange={e =>
+        onChange={(e) =>
           setForm({
             ...form,
-            name:
-              e.target.value
+            name: e.target.value,
           })
         }
       />
@@ -284,11 +223,10 @@ export default function ProductForm({
       <input
         placeholder="Category"
         value={form.category}
-        onChange={e =>
+        onChange={(e) =>
           setForm({
             ...form,
-            category:
-              e.target.value
+            category: e.target.value,
           })
         }
       />
@@ -297,11 +235,10 @@ export default function ProductForm({
         placeholder="Price"
         type="number"
         value={form.price}
-        onChange={e =>
+        onChange={(e) =>
           setForm({
             ...form,
-            price:
-              e.target.value
+            price: e.target.value,
           })
         }
       />
@@ -309,207 +246,113 @@ export default function ProductForm({
       <input
         placeholder="Image URL"
         value={form.image}
-        onChange={e =>
+        onChange={(e) =>
           setForm({
             ...form,
-            image:
-              e.target.value
+            image: e.target.value,
           })
         }
       />
 
-      <button type="submit">
-        {editingProduct
-          ? "Update"
-          : "Add Product"}
-      </button>
+      <button type="submit">{editingProduct ? "Update" : "Add Product"}</button>
     </form>
   );
 }
 ```
 
-***
+---
 
 # App.js
 
-```jsx
-import React,
-{
-  useMemo,
-  useState
-} from "react";
+```js
+import React, { useMemo, useState } from "react";
 
 import "./styles.css";
 
-import {
-  initialProducts
-} from "./data";
+import { initialProducts } from "./data";
 
 import ProductList from "./ProductList";
 import ProductForm from "./ProductForm";
 import FilterBar from "./FilterBar";
 
 export default function App() {
-  const [
-    products,
-    setProducts
-  ] = useState(
-    initialProducts
-  );
+  const [products, setProducts] = useState(initialProducts);
 
-  const [
-    search,
-    setSearch
-  ] = useState("");
+  const [search, setSearch] = useState("");
 
-  const [
-    category,
-    setCategory
-  ] = useState("");
+  const [category, setCategory] = useState("");
 
-  const [
-    maxPrice,
-    setMaxPrice
-  ] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
 
-  const [
-    editingProduct,
-    setEditingProduct
-  ] = useState(null);
+  const [editingProduct, setEditingProduct] = useState(null);
 
-  const filteredProducts =
-    useMemo(() => {
-      return products.filter(
-        product => {
-          const matchesSearch =
-            product.name
-              .toLowerCase()
-              .includes(
-                search.toLowerCase()
-              );
+  const filteredProducts = useMemo(() => {
+    return products.filter((product) => {
+      const matchesSearch = product.name
+        .toLowerCase()
+        .includes(search.toLowerCase());
 
-          const matchesCategory =
-            !category ||
-            product.category ===
-              category;
+      const matchesCategory = !category || product.category === category;
 
-          const matchesPrice =
-            !maxPrice ||
-            product.price <=
-              Number(
-                maxPrice
-              );
+      const matchesPrice = !maxPrice || product.price <= Number(maxPrice);
 
-          return (
-            matchesSearch &&
-            matchesCategory &&
-            matchesPrice
-          );
-        }
-      );
-    }, [
-      products,
-      search,
-      category,
-      maxPrice
+      return matchesSearch && matchesCategory && matchesPrice;
+    });
+  }, [products, search, category, maxPrice]);
+
+  const addProduct = (product) => {
+    setProducts((prev) => [
+      ...prev,
+      {
+        ...product,
+        id: Date.now(),
+        price: Number(product.price),
+      },
     ]);
+  };
 
-  const addProduct =
-    product => {
-      setProducts(prev => [
-        ...prev,
-        {
-          ...product,
-          id: Date.now(),
-          price:
-            Number(
-              product.price
-            )
-        }
-      ]);
-    };
+  const updateProduct = (updated) => {
+    setProducts((prev) =>
+      prev.map((product) => (product.id === updated.id ? updated : product)),
+    );
 
-  const updateProduct =
-    updated => {
-      setProducts(prev =>
-        prev.map(product =>
-          product.id ===
-          updated.id
-            ? updated
-            : product
-        )
-      );
+    setEditingProduct(null);
+  };
 
-      setEditingProduct(
-        null
-      );
-    };
-
-  const deleteProduct =
-    id => {
-      setProducts(prev =>
-        prev.filter(
-          product =>
-            product.id !==
-            id
-        )
-      );
-    };
+  const deleteProduct = (id) => {
+    setProducts((prev) => prev.filter((product) => product.id !== id));
+  };
 
   return (
     <div className="container">
-      <h1>
-        E-Commerce Store
-      </h1>
+      <h1>E-Commerce Store</h1>
 
       <ProductForm
-        addProduct={
-          addProduct
-        }
-        editingProduct={
-          editingProduct
-        }
-        updateProduct={
-          updateProduct
-        }
+        addProduct={addProduct}
+        editingProduct={editingProduct}
+        updateProduct={updateProduct}
       />
 
       <FilterBar
         search={search}
-        setSearch={
-          setSearch
-        }
-        category={
-          category
-        }
-        setCategory={
-          setCategory
-        }
-        maxPrice={
-          maxPrice
-        }
-        setMaxPrice={
-          setMaxPrice
-        }
+        setSearch={setSearch}
+        category={category}
+        setCategory={setCategory}
+        maxPrice={maxPrice}
+        setMaxPrice={setMaxPrice}
       />
 
       <ProductList
-        products={
-          filteredProducts
-        }
-        onEdit={
-          setEditingProduct
-        }
-        onDelete={
-          deleteProduct
-        }
+        products={filteredProducts}
+        onEdit={setEditingProduct}
+        onDelete={deleteProduct}
       />
     </div>
   );
 }
 ```
 
-***
+---
 
 # styles.css
 
@@ -538,14 +381,7 @@ button {
 .grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      auto-fill,
-      minmax(
-        250px,
-        1fr
-      )
-    );
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 
   gap: 20px;
 }
@@ -573,7 +409,7 @@ button {
 }
 ```
 
-***
+---
 
 # Senior-Level Enhancements
 

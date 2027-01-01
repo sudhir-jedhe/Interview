@@ -1,6 +1,6 @@
 # Snippet: Focusing an input on mount
 
-```jsx
+```js
 function AutoFocusInput() {
   const inputRef = useRef(null);
   useEffect(() => {

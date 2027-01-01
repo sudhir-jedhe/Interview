@@ -25,7 +25,7 @@ Requirements:
 ✅ Large dataset support
 ```
 
-***
+---
 
 # Folder Structure
 
@@ -39,111 +39,80 @@ src/
 └── styles.css
 ```
 
-***
+---
 
 # Mock Data
 
-```jsx
+```js
 // users.js
 
 export const users = [
   {
     id: 1,
-    name: "Sudhir Jedhe"
+    name: "Sudhir Jedhe",
   },
   {
     id: 2,
-    name: "Apoorva Verma"
+    name: "Apoorva Verma",
   },
   {
     id: 3,
-    name: "John Luckachan"
+    name: "John Luckachan",
   },
   {
     id: 4,
-    name: "Pawan Kumar"
+    name: "Pawan Kumar",
   },
   {
     id: 5,
-    name: "Mahendra Aanjna"
-  }
+    name: "Mahendra Aanjna",
+  },
 ];
 ```
 
-***
+---
 
 # useDebounce.js
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
-export default function useDebounce(
-  value,
-  delay = 300
-) {
-  const [
-    debounced,
-    setDebounced
-  ] = useState(value);
+export default function useDebounce(value, delay = 300) {
+  const [debounced, setDebounced] = useState(value);
 
   useEffect(() => {
-    const timer =
-      setTimeout(() => {
-        setDebounced(value);
-      }, delay);
+    const timer = setTimeout(() => {
+      setDebounced(value);
+    }, delay);
 
-    return () =>
-      clearTimeout(timer);
+    return () => clearTimeout(timer);
   }, [value, delay]);
 
   return debounced;
 }
 ```
 
-***
+---
 
 # MentionDropdown.jsx
 
-```jsx
-function MentionDropdown({
-  suggestions,
-  focusedIndex,
-  onSelect
-}) {
-  if (
-    suggestions.length === 0
-  ) {
+```js
+function MentionDropdown({ suggestions, focusedIndex, onSelect }) {
+  if (suggestions.length === 0) {
     return null;
   }
 
   return (
     <ul className="dropdown">
-      {suggestions.map(
-        (
-          user,
-          index
-        ) => (
-          <li
-            key={user.id}
-            className={
-              focusedIndex ===
-              index
-                ? "active"
-                : ""
-            }
-            onMouseDown={() =>
-              onSelect(
-                user
-              )
-            }
-          >
-            {user.name}
-          </li>
-        )
-      )}
+      {suggestions.map((user, index) => (
+        <li
+          key={user.id}
+          className={focusedIndex === index ? "active" : ""}
+          onMouseDown={() => onSelect(user)}
+        >
+          {user.name}
+        </li>
+      ))}
     </ul>
   );
 }
@@ -151,198 +120,109 @@ function MentionDropdown({
 export default MentionDropdown;
 ```
 
-***
+---
 
 # MentionsInput.jsx
 
-```jsx
-import {
-  useMemo,
-  useState
-} from "react";
+```js
+import { useMemo, useState } from "react";
 
-import useDebounce
-  from "./useDebounce";
+import useDebounce from "./useDebounce";
 
-import MentionDropdown
-  from "./MentionDropdown";
+import MentionDropdown from "./MentionDropdown";
 
-import { users }
-  from "./users";
+import { users } from "./users";
 
 export default function MentionsInput() {
+  const [value, setValue] = useState("");
 
-  const [
-    value,
-    setValue
-  ] = useState("");
+  const [mentionTerm, setMentionTerm] = useState("");
 
-  const [
-    mentionTerm,
-    setMentionTerm
-  ] = useState("");
+  const [dropdownVisible, setDropdownVisible] = useState(false);
 
-  const [
-    dropdownVisible,
-    setDropdownVisible
-  ] = useState(false);
+  const [focusedIndex, setFocusedIndex] = useState(0);
 
-  const [
-    focusedIndex,
-    setFocusedIndex
-  ] = useState(0);
+  const debouncedTerm = useDebounce(mentionTerm);
 
-  const debouncedTerm =
-    useDebounce(
-      mentionTerm
+  const suggestions = useMemo(() => {
+    if (!debouncedTerm) return [];
+
+    return users.filter((user) =>
+      user.name.toLowerCase().includes(debouncedTerm.toLowerCase()),
     );
+  }, [debouncedTerm]);
 
-  const suggestions =
-    useMemo(() => {
-      if (
-        !debouncedTerm
-      )
-        return [];
+  const handleChange = (e) => {
+    const text = e.target.value;
 
-      return users.filter(
-        user =>
-          user.name
-            .toLowerCase()
-            .includes(
-              debouncedTerm.toLowerCase()
-            )
-      );
-    }, [
-      debouncedTerm
-    ]);
+    setValue(text);
 
-  const handleChange =
-    e => {
-      const text =
-        e.target.value;
+    const lastWord = text.split(" ").pop();
 
-      setValue(text);
+    if (lastWord.startsWith("@")) {
+      setMentionTerm(lastWord.slice(1));
 
-      const lastWord =
-        text.split(" ")
-          .pop();
+      setDropdownVisible(true);
+    } else {
+      setDropdownVisible(false);
+    }
+  };
 
-      if (
-        lastWord.startsWith(
-          "@"
-        )
-      ) {
-        setMentionTerm(
-          lastWord.slice(
-            1
-          )
-        );
+  const insertMention = (user) => {
+    const words = value.split(" ");
 
-        setDropdownVisible(
-          true
-        );
-      } else {
-        setDropdownVisible(
-          false
-        );
-      }
-    };
+    words.pop();
 
-  const insertMention =
-    user => {
-      const words =
-        value.split(" ");
+    words.push(`@${user.name}`);
 
-      words.pop();
+    setValue(words.join(" ") + " ");
 
-      words.push(
-        `@${user.name}`
-      );
+    setDropdownVisible(false);
+  };
 
-      setValue(
-        words.join(" ") +
-          " "
-      );
+  const onKeyDown = (e) => {
+    if (!dropdownVisible) return;
 
-      setDropdownVisible(
-        false
-      );
-    };
+    switch (e.key) {
+      case "ArrowDown":
+        e.preventDefault();
 
-  const onKeyDown =
-    e => {
-      if (
-        !dropdownVisible
-      )
-        return;
+        setFocusedIndex((prev) => Math.min(prev + 1, suggestions.length - 1));
+        break;
 
-      switch (e.key) {
-        case "ArrowDown":
-          e.preventDefault();
+      case "ArrowUp":
+        e.preventDefault();
 
-          setFocusedIndex(
-            prev =>
-              Math.min(
-                prev + 1,
-                suggestions.length -
-                  1
-              )
-          );
-          break;
+        setFocusedIndex((prev) => Math.max(prev - 1, 0));
+        break;
 
-        case "ArrowUp":
-          e.preventDefault();
+      case "Enter":
+        e.preventDefault();
 
-          setFocusedIndex(
-            prev =>
-              Math.max(
-                prev - 1,
-                0
-              )
-          );
-          break;
+        insertMention(suggestions[focusedIndex]);
+        break;
 
-        case "Enter":
-          e.preventDefault();
-
-          insertMention(
-            suggestions[
-              focusedIndex
-            ]
-          );
-          break;
-
-        default:
-          break;
-      }
-    };
+      default:
+        break;
+    }
+  };
 
   return (
     <div className="mentions-container">
       <textarea
         rows={6}
         value={value}
-        onChange={
-          handleChange
-        }
-        onKeyDown={
-          onKeyDown
-        }
+        onChange={handleChange}
+        onKeyDown={onKeyDown}
         placeholder="Type @ to mention someone"
         aria-label="Mentions Input"
       />
 
       {dropdownVisible && (
         <MentionDropdown
-          suggestions={
-            suggestions
-          }
-          focusedIndex={
-            focusedIndex
-          }
-          onSelect={
-            insertMention
-          }
+          suggestions={suggestions}
+          focusedIndex={focusedIndex}
+          onSelect={insertMention}
         />
       )}
     </div>
@@ -350,20 +230,17 @@ export default function MentionsInput() {
 }
 ```
 
-***
+---
 
 # App.jsx
 
-```jsx
-import MentionsInput
-  from "./MentionsInput";
+```js
+import MentionsInput from "./MentionsInput";
 
 export default function App() {
   return (
     <div>
-      <h1>
-        Mentions Component
-      </h1>
+      <h1>Mentions Component</h1>
 
       <MentionsInput />
     </div>
@@ -371,7 +248,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # styles.css
 
@@ -411,7 +288,7 @@ textarea {
 }
 ```
 
-***
+---
 
 # Senior-Level Follow-Up Discussion
 
@@ -419,7 +296,7 @@ textarea {
 
 Don't load all users:
 
-```jsx
+```js
 GET /users?q=apo
 ```
 
@@ -432,7 +309,7 @@ Virtualisation
 Caching
 ```
 
-***
+---
 
 ### How would you highlight mentions?
 
@@ -440,16 +317,16 @@ Store:
 
 ```js
 [
- {
-   id: 1,
-   label: "Sudhir Jedhe"
- }
-]
+  {
+    id: 1,
+    label: "Sudhir Jedhe",
+  },
+];
 ```
 
 Instead of plain text.
 
-***
+---
 
 ### Mention Data Model
 
@@ -469,7 +346,7 @@ Instead of plain text.
 }
 ```
 
-***
+---
 
 ### Enterprise Features
 

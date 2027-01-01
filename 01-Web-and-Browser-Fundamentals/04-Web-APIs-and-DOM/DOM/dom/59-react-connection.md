@@ -4,7 +4,7 @@ React generally avoids direct `innerHTML` usage.
 
 Instead:
 
-```jsx
+```js
 <div>{name}</div>
 ```
 
@@ -12,11 +12,10 @@ React creates and updates DOM nodes internally using its rendering engine and Vi
 
 React only uses HTML injection explicitly through:
 
-```jsx
+```js
 dangerouslySetInnerHTML;
 ```
 
 which is intentionally named to highlight security concerns.
 
 ---
-

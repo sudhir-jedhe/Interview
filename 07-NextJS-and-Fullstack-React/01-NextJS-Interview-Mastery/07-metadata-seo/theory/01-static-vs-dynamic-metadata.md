@@ -11,11 +11,11 @@ client.
 anything fetched at request time — an about page, a pricing page, the root
 layout's site-wide defaults:
 
-```jsx
+```js
 // app/about/page.jsx
 export const metadata = {
-  title: 'About Us',
-  description: 'Learn about our mission and team.',
+  title: "About Us",
+  description: "Learn about our mission and team.",
 };
 
 export default function AboutPage() {
@@ -31,13 +31,13 @@ data you have to fetch — most commonly a dynamic route like a blog post or
 product page, where the `<title>` should be the actual post title, not a
 generic placeholder:
 
-```jsx
+```js
 // app/blog/[slug]/page.jsx
 export async function generateMetadata({ params }) {
   const post = await getPost(params.slug);
 
   if (!post) {
-    return { title: 'Post Not Found' };
+    return { title: "Post Not Found" };
   }
 
   return {
@@ -53,13 +53,13 @@ export default async function BlogPostPage({ params }) {
 ```
 
 A subtlety worth internalizing: `generateMetadata()` and the page component
-often need the *same* data (here, `getPost(params.slug)` runs in both). This
+often need the _same_ data (here, `getPost(params.slug)` runs in both). This
 looks wasteful — two fetches for the same post — but Next.js automatically
 **deduplicates identical `fetch()` calls** made during the same render pass
 (request memoization), so as long as you're using `fetch` (or wrap a
 non-fetch data source with React's `cache()` function), the second call
 resolves from an in-memory cache for that render rather than hitting the
-network/database twice. This is why the idiomatic pattern is to *not*
+network/database twice. This is why the idiomatic pattern is to _not_
 prematurely "optimize" by trying to pass fetched data from `generateMetadata`
 into the page component — just call the same data-fetching function in both
 places and let deduplication handle it.

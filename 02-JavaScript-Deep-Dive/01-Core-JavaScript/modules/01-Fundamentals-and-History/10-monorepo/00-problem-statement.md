@@ -652,7 +652,7 @@ Next, create a `turbo.json` file in the root to define your build pipeline and t
 }
 ```
 
-> **Note:** `"dependsOn": ["^build"]` tells Turborepo to build a project's dependencies *before* building the project itself.
+> **Note:** `"dependsOn": ["^build"]` tells Turborepo to build a project's dependencies _before_ building the project itself.
 
 Add root execution scripts to your root `package.json`:
 
@@ -706,7 +706,7 @@ Inside `packages/ui/package.json`, set the package name to a scoped workspace na
 
 Create a sample React component at `packages/ui/src/button.tsx`:
 
-```tsx
+```js
 import * as React from "react";
 
 export interface ButtonProps {
@@ -772,7 +772,7 @@ This adds the local package dependency using `pnpm`'s `workspace:*` syntax:
 
 In `apps/web/src/app/page.tsx`, import and use the `<Button/>` component from `@repo/ui/button`:
 
-```tsx
+```js
 import { Button } from "@repo/ui/button";
 
 export default function Home() {
@@ -1330,7 +1330,7 @@ npx turbo run build --filter=web...[HEAD^1]
 
 For server backends or custom container infrastructure, sending an entire monorepo into a Docker build context leads to massive image sizes and slow builds.
 
-Turborepo solves this using **`turbo prune`**, which extracts *only* the specific app and its dependent internal packages into a clean output folder (`out/`).
+Turborepo solves this using **`turbo prune`**, which extracts _only_ the specific app and its dependent internal packages into a clean output folder (`out/`).
 
 ### Dockerfile for an Individual App (`apps/web/Dockerfile`)
 
@@ -1548,4 +1548,3 @@ Placing a reverse proxy in front of your self-hosted Turborepo cache gives you a
 **Caddy** is the easiest option because it provisions and renews Let's Encrypt SSL certificates automatically with zero configuration. **Nginx** is great if you prefer fine-grained control or already have Certbot running in your stack.
 
 ---
-

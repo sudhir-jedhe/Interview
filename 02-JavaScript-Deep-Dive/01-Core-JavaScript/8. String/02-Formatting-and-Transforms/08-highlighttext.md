@@ -13,7 +13,7 @@ This is a pure JavaScript function that allows highlighting of text on a webpage
 - **Step 3:** It then loops through each of these elements.
 - **Step 4:** For each element, it retrieves the text content and checks if it contains the `searchTerm` using a regular expression with the `gi` flag (global and case-insensitive).
 - **Step 5:** If the text contains the search term, it replaces all instances of the search term with a `<mark>` tag wrapping the highlighted text. This ensures that all occurrences of the search term are visually highlighted.
-  
+
 ```javascript
 function highlightText(searchTerm) {
   // Get all elements on the page that are not scripts.
@@ -32,7 +32,7 @@ function highlightText(searchTerm) {
       // Highlight all occurrences of the search term.
       element.innerHTML = text.replace(
         regex,
-        `<mark class="highlight">$&</mark>`
+        `<mark class="highlight">$&</mark>`,
       );
     }
   });
@@ -85,7 +85,7 @@ const TextHighlighter = ({ text = "", highlight = "" }) => {
 - Works well within a React environment and avoids directly manipulating the DOM.
 - It maintains the React component lifecycle and avoids issues like breaking event listeners.
 - You can easily style the highlighted text via CSS or inline styles (e.g., `<b>{highlight}</b>` can be styled as `font-weight: bold` or using a custom class for more advanced highlighting).
-  
+
 **Cons:**
 
 - It requires a React environment to work.
@@ -95,23 +95,23 @@ const TextHighlighter = ({ text = "", highlight = "" }) => {
 
 ### **Comparison of Both Approaches**
 
-| **Feature**                    | **DOM Manipulation (`highlightText`)** | **React Component (`TextHighlighter`)** |
-|---------------------------------|---------------------------------------|-----------------------------------------|
-| **Environment**                 | Vanilla JavaScript (browser)          | React (JSX component)                  |
-| **Text Handling**               | Replaces `innerHTML` with highlighted HTML | Splits and re-renders text using JSX   |
-| **DOM Manipulation**            | Directly manipulates the DOM          | Doesn't manipulate the DOM directly; uses JSX |
-| **Efficiency**                  | Can be inefficient for large pages, affects event listeners | Efficient in React, doesn't require full DOM manipulation |
-| **Flexibility**                 | Works anywhere in the browser         | Works only in React components         |
-| **Complexity**                  | Simpler in terms of implementation    | More complex but safer and more reusable in React |
-| **Performance**                 | Can cause reflows/repaints when modifying `innerHTML` | React optimizes re-renders and DOM updates |
-| **CSS Styling**                 | Requires extra CSS classes or inline styles for `mark` | You can directly style the highlighted parts in JSX |
+| **Feature**          | **DOM Manipulation (`highlightText`)**                      | **React Component (`TextHighlighter`)**                   |
+| -------------------- | ----------------------------------------------------------- | --------------------------------------------------------- |
+| **Environment**      | Vanilla JavaScript (browser)                                | React (JSX component)                                     |
+| **Text Handling**    | Replaces `innerHTML` with highlighted HTML                  | Splits and re-renders text using JSX                      |
+| **DOM Manipulation** | Directly manipulates the DOM                                | Doesn't manipulate the DOM directly; uses JSX             |
+| **Efficiency**       | Can be inefficient for large pages, affects event listeners | Efficient in React, doesn't require full DOM manipulation |
+| **Flexibility**      | Works anywhere in the browser                               | Works only in React components                            |
+| **Complexity**       | Simpler in terms of implementation                          | More complex but safer and more reusable in React         |
+| **Performance**      | Can cause reflows/repaints when modifying `innerHTML`       | React optimizes re-renders and DOM updates                |
+| **CSS Styling**      | Requires extra CSS classes or inline styles for `mark`      | You can directly style the highlighted parts in JSX       |
 
 ---
 
 ### **Suggested Improvements for `highlightText`**
 
 1. **Preserve HTML structure**: When manipulating `innerHTML`, you may unintentionally break embedded HTML or event listeners attached to elements. Consider preserving the inner structure or using `textNode` operations for highlighting.
-  
+
 2. **Use `createElement` for `mark` tags**: Instead of directly modifying `innerHTML`, which can be risky, you could dynamically create a `<mark>` element and append it to the text nodes.
 
 3. **Handle overlapping terms**: The current approach doesn't handle overlapping search terms well. You could create a more sophisticated regex that accounts for multiple overlapping occurrences.
@@ -128,8 +128,11 @@ const TextHighlighter = ({ text = "", highlight = "" }) => {
 
 ### **Example Usage for React Component**
 
-```jsx
-<TextHighlighter text="This is a test sentence for highlighting." highlight="test" />
+```js
+<TextHighlighter
+  text="This is a test sentence for highlighting."
+  highlight="test"
+/>
 ```
 
 This would return a `span` element with the text where the word "test" is highlighted:

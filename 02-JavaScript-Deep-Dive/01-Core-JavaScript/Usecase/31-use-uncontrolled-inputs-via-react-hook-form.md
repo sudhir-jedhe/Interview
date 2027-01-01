@@ -12,7 +12,7 @@ The most effective way to handle 20+ fields is with **React Hook Form (RHF)**. I
 
 ### Complete Example with Schema Validation (Zod)
 
-```tsx
+```js
 import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -89,11 +89,11 @@ Instead of placing all 20+ inputs inside a single giant component file, break th
 
 ### Step A: Wrap Parent in `FormProvider`
 
-```tsx
+```js
 import { useForm, FormProvider } from "react-hook-form";
 
 export function MasterForm() {
-  const methods = useForm<FormValues>({ mode: "onBlur" });
+  const methods = useForm < FormValues > { mode: "onBlur" };
 
   return (
     <FormProvider {...methods}>
@@ -110,7 +110,7 @@ export function MasterForm() {
 
 ### Step B: Create Isolated Section Components
 
-```tsx
+```js
 import { useFormContext } from "react-hook-form";
 
 export function AddressSection() {
@@ -146,7 +146,7 @@ export function AddressSection() {
 
 For 20+ fields, showing all fields at once creates visual overload for the user. Grouping fields into a **Multi-step Wizard** (`Step 1: Account`, `Step 2: Address`, `Step 3: Payment`) improves both UX and DOM rendering performance.
 
-```tsx
+```js
 function MultiStepForm() {
   const [step, setStep] = useState(1);
   const methods = useForm({ mode: "onTouched" });
@@ -221,7 +221,7 @@ Here is an end-to-end implementation featuring **React Hook Form**, **Zod**, a s
 
 #### 1. Define the Schema with Zod (Including Conditional Rules)
 
-```tsx
+```js
 import { z } from "zod";
 
 export const formSchema = z
@@ -260,7 +260,7 @@ export type FormSchema = z.infer<typeof formSchema>;
 
 #### 2. Build the Multi-Step Component
 
-```tsx
+```js
 import React, { useState } from "react";
 import { useForm, FormProvider, useFormContext } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -387,7 +387,7 @@ export function MultiStepForm() {
 
 ##### Step 1: Account Type (With Conditional Rendering)
 
-```tsx
+```js
 function Step1AccountType() {
   const {
     register,
@@ -436,7 +436,7 @@ function Step1AccountType() {
 
 ##### Step 2: Personal Details
 
-```tsx
+```js
 function Step2UserDetails() {
   const {
     register,
@@ -478,7 +478,7 @@ function Step2UserDetails() {
 
 ##### Step 3: Preferences
 
-```tsx
+```js
 function Step3Preferences() {
   const { register } = useFormContext<FormSchema>();
 

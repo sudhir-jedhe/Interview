@@ -8,12 +8,12 @@ To send data from a child component to a parent component in React, you can use 
 
 In the parent component, define a function that will handle the data passed from the child. Pass this function as a prop to the child component.
 
-```jsx
-import React, { useState } from 'react';
-import Child from './Child';
+```js
+import React, { useState } from "react";
+import Child from "./Child";
 
 function Parent() {
-  const [dataFromChild, setDataFromChild] = useState('');
+  const [dataFromChild, setDataFromChild] = useState("");
 
   // Callback function to receive data from the child
   const handleDataFromChild = (data) => {
@@ -36,11 +36,11 @@ export default Parent;
 
 In the child component, call the function passed by the parent with the data you want to send back.
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function Child({ sendDataToParent }) {
-  const [inputData, setInputData] = useState('');
+  const [inputData, setInputData] = useState("");
 
   const handleChange = (e) => {
     setInputData(e.target.value);
@@ -53,10 +53,10 @@ function Child({ sendDataToParent }) {
   return (
     <div>
       <h2>Child Component</h2>
-      <input 
-        type="text" 
-        value={inputData} 
-        onChange={handleChange} 
+      <input
+        type="text"
+        value={inputData}
+        onChange={handleChange}
         placeholder="Enter some data"
       />
       <button onClick={sendData}>Send to Parent</button>
@@ -85,13 +85,13 @@ Another way to send data from a child to a parent in React is using `useRef`. `u
 
 In the parent component, create a reference (`useRef`) to the child component and access a method or data from it.
 
-```jsx
-import React, { useRef, useState } from 'react';
-import Child from './Child';
+```js
+import React, { useRef, useState } from "react";
+import Child from "./Child";
 
 function Parent() {
   const childRef = useRef(null);
-  const [dataFromChild, setDataFromChild] = useState('');
+  const [dataFromChild, setDataFromChild] = useState("");
 
   const getDataFromChild = () => {
     // Access child method using ref
@@ -116,11 +116,11 @@ export default Parent;
 
 In the child component, define a method that will return the data you want to send to the parent. Use `useImperativeHandle` to expose the method to the parent.
 
-```jsx
-import React, { useState, useImperativeHandle, forwardRef } from 'react';
+```js
+import React, { useState, useImperativeHandle, forwardRef } from "react";
 
 const Child = forwardRef((props, ref) => {
-  const [inputData, setInputData] = useState('');
+  const [inputData, setInputData] = useState("");
 
   useImperativeHandle(ref, () => ({
     getData() {
@@ -135,10 +135,10 @@ const Child = forwardRef((props, ref) => {
   return (
     <div>
       <h2>Child Component</h2>
-      <input 
-        type="text" 
-        value={inputData} 
-        onChange={handleChange} 
+      <input
+        type="text"
+        value={inputData}
+        onChange={handleChange}
         placeholder="Enter some data"
       />
     </div>

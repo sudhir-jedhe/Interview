@@ -47,11 +47,11 @@ reset filters
 
 ✅ Production Ready
 
-***
+---
 
 # App.jsx
 
-```jsx
+```js
 import React, {
   useMemo,
   useState,
@@ -400,7 +400,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # Test Cases
 
@@ -412,7 +412,7 @@ id 1
 id 4
 ```
 
-***
+---
 
 ### 2. Color = red + Size = large, AND
 
@@ -421,7 +421,7 @@ Result:
 id 4
 ```
 
-***
+---
 
 ### 3. Color = red + Size = large + Shape = square, AND
 
@@ -430,7 +430,7 @@ Result:
 id 4
 ```
 
-***
+---
 
 ### 4. Color = red + Size = large, OR
 
@@ -443,7 +443,7 @@ id 4
 
 (Anything matching either condition.)
 
-***
+---
 
 ### 5. Color = red + Size = large + Shape = circle, OR
 
@@ -456,7 +456,7 @@ id 5
 
 (Matches any one filter.)
 
-***
+---
 
 ### 6. Clear
 
@@ -469,7 +469,7 @@ filterType = and
 
 returns all items.
 
-***
+---
 
 # Senior Interview Discussion
 
@@ -481,7 +481,7 @@ checks.every(Boolean);
 
 All conditions must pass.
 
-***
+---
 
 ### Why `some()` for OR?
 
@@ -491,7 +491,7 @@ checks.some(Boolean);
 
 At least one condition passes.
 
-***
+---
 
 ### Why ignore `"all"`?
 
@@ -501,11 +501,11 @@ if(filters.color !== "all")
 
 Prevents unnecessary checks.
 
-***
+---
 
 ### Performance
 
-```jsx
+```js
 useMemo(
   () =>
     filterItems(...),
@@ -515,7 +515,7 @@ useMemo(
 
 Avoids recalculating on every render.
 
-***
+---
 
 ### Follow-up Asked in Interviews
 

@@ -16,7 +16,7 @@ Instead of checking internal state or component methods, we verify what users ca
 
 Imagine a banking application with a login form.
 
-```jsx
+```js
 function Login() {
   const [username, setUsername] = React.useState("");
 
@@ -27,12 +27,10 @@ function Login() {
       <input
         id="username"
         value={username}
-        onChange={e => setUsername(e.target.value)}
+        onChange={(e) => setUsername(e.target.value)}
       />
 
-      <button onClick={() => alert("Login successful")}>
-        Login
-      </button>
+      <button onClick={() => alert("Login successful")}>Login</button>
     </div>
   );
 }
@@ -53,16 +51,14 @@ test("user can enter username and click login", async () => {
   render(<Login />);
 
   const usernameInput = screen.getByRole("textbox", {
-    name: /username/i
+    name: /username/i,
   });
 
   await user.type(usernameInput, "Sudhir");
 
   expect(usernameInput).toHaveValue("Sudhir");
 
-  await user.click(
-    screen.getByRole("button", { name: /login/i })
-  );
+  await user.click(screen.getByRole("button", { name: /login/i }));
 });
 ```
 

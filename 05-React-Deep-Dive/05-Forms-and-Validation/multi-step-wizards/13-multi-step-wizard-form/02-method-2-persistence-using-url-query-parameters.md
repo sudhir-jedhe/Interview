@@ -4,7 +4,7 @@ This approach stores step counters and non-sensitive options directly in the URL
 
 ### Code Example (React Router / Next.js / Standard Web API)
 
-```tsx
+```js
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -37,10 +37,10 @@ export function UrlPersistedWizard() {
   useEffect(() => {
     const subscription = watch((values) => {
       const params = new URLSearchParams(window.location.search);
-      
+
       if (values.category) params.set('category', values.category);
       if (values.budget) params.set('budget', values.budget.toString());
-      
+
       const newUrl = `${window.location.pathname}?${params.toString()}`;
       window.history.replaceState(null, '', newUrl); // Updates URL without adding history stack noise
     });
@@ -161,22 +161,21 @@ Below is a type-safe example demonstrating how to structure deeply nested form s
 ### Step 1: Define Zod Schema & Types (`schema.ts`)
 
 ```typescript
-import { z } from 'zod';
+import { z } from "zod";
 
 export const userProfileSchema = z.object({
   personal: z.object({
-    fullName: z.string().min(2, 'Full name must be at least 2 characters'),
-    email: z.string().email('Invalid email address'),
+    fullName: z.string().min(2, "Full name must be at least 2 characters"),
+    email: z.string().email("Invalid email address"),
   }),
   address: z.object({
-    street: z.string().min(1, 'Street is required'),
-    city: z.string().min(1, 'City is required'),
-    zipCode: z.string().min(5, 'Zip code must be at least 5 digits'),
+    street: z.string().min(1, "Street is required"),
+    city: z.string().min(1, "City is required"),
+    zipCode: z.string().min(5, "Zip code must be at least 5 digits"),
   }),
 });
 
 export type UserProfileFormData = z.infer<typeof userProfileSchema>;
-
 ```
 
 ---
@@ -185,7 +184,7 @@ export type UserProfileFormData = z.infer<typeof userProfileSchema>;
 
 Instead of accepting `register` or `errors` as props, child components call **`useFormContext<UserProfileFormData>()`** to retrieve form methods directly.
 
-```tsx
+```js
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
 import { UserProfileFormData } from './schema';
@@ -303,7 +302,7 @@ export function AddressSection() {
 
 Initialize `useForm` at the top level and pass all returned methods to `<FormProvider {...methods}>`.
 
-```tsx
+```js
 import React from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -374,7 +373,7 @@ export function UserProfileForm() {
 
 You can also build generic, accessible form input elements that subscribe to context automatically.
 
-```tsx
+```js
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
 
@@ -418,7 +417,7 @@ export function FormInput({ name, label, type = 'text' }: FormInputProps) {
 
 ### Usage anywhere inside `<FormProvider>`
 
-```tsx
+```js
 <FormInput name="personal.fullName" label="Full Name" />
 <FormInput name="address.city" label="City" />
 
@@ -430,10 +429,10 @@ export function FormInput({ name, label, type = 'text' }: FormInputProps) {
 
 | Scenario                                                     | Use Props | Use `FormProvider` |
 | ------------------------------------------------------------ | --------- | ------------------ |
-| **Simple form (1 layer of inputs)**                          | ✅         | ❌ (Overkill)       |
-| **Medium form (1–2 shallow sub-components)**                 | ✅         | ❌                  |
-| **Deeply nested form sections (Tabs, Accordions, Steps)**    | ❌         | ✅                  |
-| **Reusable custom input library (`<FormInput name="...">`)** | ❌         | ✅                  |
+| **Simple form (1 layer of inputs)**                          | ✅        | ❌ (Overkill)      |
+| **Medium form (1–2 shallow sub-components)**                 | ✅        | ❌                 |
+| **Deeply nested form sections (Tabs, Accordions, Steps)**    | ❌        | ✅                 |
+| **Reusable custom input library (`<FormInput name="...">`)** | ❌        | ✅                 |
 
 Show me how to use useWatch and useFormState in React Hook Form to optimize re-renders in large forms.
 
@@ -447,28 +446,27 @@ React Hook Form provides two isolated hooks—**`useWatch`** and **`useFormState
 
 ### The Problem with Root `watch()`
 
-```tsx
+```js
 // ❌ BAD: Re-renders ParentForm AND all 50 child inputs on EVERY keystroke in "firstName"
 export function ParentForm() {
   const { watch, register } = useForm();
-  const firstName = watch('firstName'); // Causes root re-render
+  const firstName = watch("firstName"); // Causes root re-render
 
   return (
     <form>
-      <input {...register('firstName')} />
+      <input {...register("firstName")} />
       <ExpensiveList /> {/* Re-renders unnecessarily! */}
       <Preview name={firstName} />
     </form>
   );
 }
-
 ```
 
 ### The Solution: `useWatch` in a Child Component
 
 By moving the subscription into a dedicated child component, **only that child re-renders** when the target field changes.
 
-```tsx
+```js
 import React from 'react';
 import { useForm, useWatch, Control } from 'react-hook-form';
 
@@ -529,7 +527,7 @@ Destructuring `formState` (like `isDirty`, `isValid`, or `isSubmitting`) at the 
 
 Use `useFormState` in dedicated child components (like a Save button or Status badge) to ensure status changes only re-render that specific UI element.
 
-```tsx
+```js
 import React from 'react';
 import { useForm, useFormState, Control } from 'react-hook-form';
 
@@ -606,17 +604,23 @@ export function IsolatedStateForm() {
 
 When working with deeply nested form trees, you don't even need to pass `control` as a prop. Child components can access `control` implicitly using **`useFormContext()`**.
 
-```tsx
-import React from 'react';
-import { useForm, FormProvider, useFormContext, useWatch, useFormState } from 'react-hook-form';
+```js
+import React from "react";
+import {
+  useForm,
+  FormProvider,
+  useFormContext,
+  useWatch,
+  useFormState,
+} from "react-hook-form";
 
 // Deep child subscribing via Context + useWatch
 function RealTimeTotal() {
   const { control } = useFormContext(); // Reads control from FormProvider
-  
+
   const [quantity, price] = useWatch({
     control,
-    name: ['quantity', 'price'],
+    name: ["quantity", "price"],
   });
 
   const total = (Number(quantity) || 0) * (Number(price) || 0);
@@ -640,8 +644,8 @@ export function LargeFormDashboard() {
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit((data) => console.log(data))}>
-        <input type="number" {...methods.register('quantity')} />
-        <input type="number" {...methods.register('price')} />
+        <input type="number" {...methods.register("quantity")} />
+        <input type="number" {...methods.register("price")} />
 
         {/* These components isolate their own re-renders */}
         <RealTimeTotal />
@@ -652,7 +656,6 @@ export function LargeFormDashboard() {
     </FormProvider>
   );
 }
-
 ```
 
 ---
@@ -700,22 +703,21 @@ React Hook Form provides **`FormProvider`** and **`useFormContext`** to solve th
 Define a nested validation schema using **Zod** and infer the TypeScript type:
 
 ```typescript
-import { z } from 'zod';
+import { z } from "zod";
 
 export const userProfileSchema = z.object({
   personal: z.object({
-    fullName: z.string().min(2, 'Full name must be at least 2 characters'),
-    email: z.string().email('Invalid email address'),
+    fullName: z.string().min(2, "Full name must be at least 2 characters"),
+    email: z.string().email("Invalid email address"),
   }),
   address: z.object({
-    street: z.string().min(1, 'Street address is required'),
-    city: z.string().min(1, 'City is required'),
-    zipCode: z.string().min(5, 'Zip code must be at least 5 digits'),
+    street: z.string().min(1, "Street address is required"),
+    city: z.string().min(1, "City is required"),
+    zipCode: z.string().min(5, "Zip code must be at least 5 digits"),
   }),
 });
 
 export type UserProfileFormData = z.infer<typeof userProfileSchema>;
-
 ```
 
 ---
@@ -724,7 +726,7 @@ export type UserProfileFormData = z.infer<typeof userProfileSchema>;
 
 Instead of taking `register` or `errors` via props, child components call **`useFormContext<UserProfileFormData>()`** to pull methods straight from context:
 
-```tsx
+```js
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
 import { UserProfileFormData } from './schema';
@@ -841,7 +843,7 @@ export function AddressSection() {
 
 Initialize `useForm` at the top level and spread all methods (`{...methods}`) into `<FormProvider>`:
 
-```tsx
+```js
 import React from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -912,7 +914,7 @@ export function UserProfileForm() {
 
 You can also create self-contained input primitives that automatically subscribe to the parent form context:
 
-```tsx
+```js
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
 
@@ -956,7 +958,7 @@ export function FormInput({ name, label, type = 'text' }: FormInputProps) {
 
 ### Usage anywhere inside `<FormProvider>`
 
-```tsx
+```js
 <FormInput name="personal.fullName" label="Full Name" />
 <FormInput name="address.city" label="City" />
 
@@ -966,9 +968,9 @@ export function FormInput({ name, label, type = 'text' }: FormInputProps) {
 
 ## When to Use `FormProvider`
 
-| Scenario                                          | Standard Props  | `FormProvider` |
-| ------------------------------------------------- | --------------- | -------------- |
-| **Simple Form (1 layer of components)**           | ✅ Preferred     | ❌ Overkill     |
-| **Medium Form (Shallow sub-components)**          | ✅ Preferred     | ❌              |
-| **Deeply Nested Trees (Tabs, Steps, Accordions)** | ❌ Prop Drilling | ✅ Recommended  |
-| **Reusable Design System Input Library**          | ❌               | ✅ Recommended  |
+| Scenario                                          | Standard Props   | `FormProvider` |
+| ------------------------------------------------- | ---------------- | -------------- |
+| **Simple Form (1 layer of components)**           | ✅ Preferred     | ❌ Overkill    |
+| **Medium Form (Shallow sub-components)**          | ✅ Preferred     | ❌             |
+| **Deeply Nested Trees (Tabs, Steps, Accordions)** | ❌ Prop Drilling | ✅ Recommended |
+| **Reusable Design System Input Library**          | ❌               | ✅ Recommended |

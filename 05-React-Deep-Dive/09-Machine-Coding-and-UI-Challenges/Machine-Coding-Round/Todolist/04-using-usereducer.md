@@ -2,15 +2,15 @@ Here is the refactored **To-Do List** application converted from `useState` to *
 
 ### `TodoListReducer.jsx`
 
-```jsx
-import React, { useReducer, useState, useEffect } from 'react';
+```js
+import React, { useReducer, useState, useEffect } from "react";
 
 // 1. Define Action Types
 const ACTIONS = {
-  ADD_TODO: 'add_todo',
-  TOGGLE_TODO: 'toggle_todo',
-  DELETE_TODO: 'delete_todo',
-  CLEAR_COMPLETED: 'clear_completed',
+  ADD_TODO: "add_todo",
+  TOGGLE_TODO: "toggle_todo",
+  DELETE_TODO: "delete_todo",
+  CLEAR_COMPLETED: "clear_completed",
 };
 
 // 2. Define the Reducer Function
@@ -31,7 +31,7 @@ function todoReducer(state, action) {
       return state.map((todo) =>
         todo.id === action.payload.id
           ? { ...todo, completed: !todo.completed }
-          : todo
+          : todo,
       );
 
     case ACTIONS.DELETE_TODO:
@@ -47,12 +47,12 @@ function todoReducer(state, action) {
 
 // 3. Initializer function to load from localStorage safely
 const initLocalStorage = () => {
-  const savedTodos = localStorage.getItem('react_todos_reducer');
+  const savedTodos = localStorage.getItem("react_todos_reducer");
   if (savedTodos) {
     try {
       return JSON.parse(savedTodos);
     } catch (e) {
-      console.error('Failed to parse todos from localStorage', e);
+      console.error("Failed to parse todos from localStorage", e);
       return [];
     }
   }
@@ -62,25 +62,25 @@ const initLocalStorage = () => {
 export default function TodoListReducer() {
   // Initialize useReducer with lazy local storage loading
   const [todos, dispatch] = useReducer(todoReducer, [], initLocalStorage);
-  const [input, setInput] = useState('');
-  const [filter, setFilter] = useState('all'); // 'all' | 'active' | 'completed'
+  const [input, setInput] = useState("");
+  const [filter, setFilter] = useState("all"); // 'all' | 'active' | 'completed'
 
   // Sync state changes to localStorage
   useEffect(() => {
-    localStorage.setItem('react_todos_reducer', JSON.stringify(todos));
+    localStorage.setItem("react_todos_reducer", JSON.stringify(todos));
   }, [todos]);
 
   // Handle Form Submission
   const handleAddTodo = (e) => {
     e.preventDefault();
     dispatch({ type: ACTIONS.ADD_TODO, payload: { text: input } });
-    setInput('');
+    setInput("");
   };
 
   // Filtered Todos computation
   const filteredTodos = todos.filter((todo) => {
-    if (filter === 'active') return !todo.completed;
-    if (filter === 'completed') return todo.completed;
+    if (filter === "active") return !todo.completed;
+    if (filter === "completed") return todo.completed;
     return true; // 'all'
   });
 
@@ -111,14 +111,14 @@ export default function TodoListReducer() {
 
       {/* Filter Tabs */}
       <div className="flex justify-center gap-2 mb-4 bg-gray-50 p-1 rounded-lg">
-        {['all', 'active', 'completed'].map((tab) => (
+        {["all", "active", "completed"].map((tab) => (
           <button
             key={tab}
             onClick={() => setFilter(tab)}
             className={`capitalize px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
               filter === tab
-                ? 'bg-white text-blue-600 shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
+                ? "bg-white text-blue-600 shadow-sm"
+                : "text-gray-600 hover:text-gray-900"
             }`}
           >
             {tab}
@@ -129,7 +129,9 @@ export default function TodoListReducer() {
       {/* Task List */}
       <ul className="space-y-2 mb-4 max-h-60 overflow-y-auto pr-1">
         {filteredTodos.length === 0 ? (
-          <p className="text-center text-gray-400 py-6 text-sm">No tasks found.</p>
+          <p className="text-center text-gray-400 py-6 text-sm">
+            No tasks found.
+          </p>
         ) : (
           filteredTodos.map((todo) => (
             <li
@@ -150,7 +152,9 @@ export default function TodoListReducer() {
                 />
                 <span
                   className={`text-sm truncate ${
-                    todo.completed ? 'line-through text-gray-400' : 'text-gray-700'
+                    todo.completed
+                      ? "line-through text-gray-400"
+                      : "text-gray-700"
                   }`}
                 >
                   {todo.text}
@@ -187,11 +191,10 @@ export default function TodoListReducer() {
     </div>
   );
 }
-
 ```
 
 ### Why Use `useReducer` Here?
 
 1. **Separation of Concerns:** Business logic (state transitions) lives in the `todoReducer` function outside the component, making it pure and very easy to unit test.
-2. **Predictable Updates:** Instead of scattering `setTodos` logic with array methods across multiple handlers, actions (`dispatch`) explicitly declare *what happened*.
-3. **Easily Scalable:** Adding new actions (like *Edit Todo*, *Reorder*, or *Mark All Complete*) just requires adding a new `case` inside the reducer function.
+2. **Predictable Updates:** Instead of scattering `setTodos` logic with array methods across multiple handlers, actions (`dispatch`) explicitly declare _what happened_.
+3. **Easily Scalable:** Adding new actions (like _Edit Todo_, _Reorder_, or _Mark All Complete_) just requires adding a new `case` inside the reducer function.

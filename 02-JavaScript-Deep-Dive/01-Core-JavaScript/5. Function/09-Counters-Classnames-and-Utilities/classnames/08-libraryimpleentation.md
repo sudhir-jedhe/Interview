@@ -31,7 +31,7 @@ export default function classNames() {
     // Handle string and number types: directly add them to the class array
     if (argType === "string" || argType === "number") {
       classes.push(arg);
-    } 
+    }
     // Handle arrays: recursively apply classNames on nested arrays
     else if (Array.isArray(arg)) {
       if (arg.length) {
@@ -40,7 +40,7 @@ export default function classNames() {
           classes.push(inner);
         }
       }
-    } 
+    }
     // Handle objects: process the keys with truthy values
     else if (argType === "object") {
       // Check if it's a plain object (not a custom object with a `toString` method)
@@ -67,7 +67,7 @@ export default function classNames() {
 For the following example:
 
 ```javascript
-console.log(classNames('foo', { bar: true }, ['baz', { qux: true }]));
+console.log(classNames("foo", { bar: true }, ["baz", { qux: true }]));
 ```
 
 1. **'foo'**: This is a string, so it's added directly to the `classes` array.
@@ -79,20 +79,22 @@ console.log(classNames('foo', { bar: true }, ['baz', { qux: true }]));
 Final result:
 
 ```javascript
-'foo bar baz qux'
+"foo bar baz qux";
 ```
 
 ### Example Outputs
 
 ```javascript
-console.log(classNames('foo', 'bar')); // 'foo bar'
-console.log(classNames('foo', { bar: true })); // 'foo bar'
-console.log(classNames({ 'foo-bar': true })); // 'foo-bar'
-console.log(classNames({ 'foo-bar': false })); // ''
+console.log(classNames("foo", "bar")); // 'foo bar'
+console.log(classNames("foo", { bar: true })); // 'foo bar'
+console.log(classNames({ "foo-bar": true })); // 'foo-bar'
+console.log(classNames({ "foo-bar": false })); // ''
 console.log(classNames({ foo: true }, { bar: true })); // 'foo bar'
-console.log(classNames('a', ['b', { c: true, d: false }])); // 'a b c'
-console.log(classNames('foo', { bar: true, duck: false }, 'baz', { quux: true })); // 'foo bar baz quux'
-console.log(classNames(null, false, 'bar', undefined, { baz: null }, '')); // 'bar'
+console.log(classNames("a", ["b", { c: true, d: false }])); // 'a b c'
+console.log(
+  classNames("foo", { bar: true, duck: false }, "baz", { quux: true }),
+); // 'foo bar baz quux'
+console.log(classNames(null, false, "bar", undefined, { baz: null }, "")); // 'bar'
 ```
 
 ### Explanation of the Logic
@@ -112,7 +114,7 @@ console.log(classNames(null, false, 'bar', undefined, { baz: null }, '')); // 'b
 
 This approach is another efficient way of constructing a space-separated string of class names, with recursion being used for arrays and objects. The usage of `hasOwnProperty` ensures that only the object's own properties are considered, avoiding potential issues with inherited properties.
 
-*********
+---
 
 # `libraryImpleentation.md`** – Understanding the Library-Style **`classNames()`** Implementation**
 
@@ -307,7 +309,7 @@ Example of a dictionary:
 ```javascript
 const styles = {
   active: true,
-  disabled: false
+  disabled: false,
 };
 
 console.log(styles.toString === Object.prototype.toString);
@@ -325,7 +327,7 @@ Example of an object with a custom `toString()`:
 const customValue = {
   toString() {
     return "custom-class";
-  }
+  },
 };
 
 console.log(customValue.toString === Object.prototype.toString);
@@ -356,9 +358,7 @@ custom-class
 Consider:
 
 ```javascript
-console.log(
-  classNames("foo", { bar: true }, ["baz", { qux: true }])
-);
+console.log(classNames("foo", { bar: true }, ["baz", { qux: true }]));
 ```
 
 ### **First function invocation**
@@ -374,7 +374,7 @@ The original call receives three arguments:
 At this point, the outer `classes` array contains:
 
 ```javascript
-["foo", "bar"]
+["foo", "bar"];
 ```
 
 ### **Recursive invocation**
@@ -413,7 +413,7 @@ classes.push(inner);
 The outer array becomes:
 
 ```javascript
-["foo", "bar", "baz qux"]
+["foo", "bar", "baz qux"];
 ```
 
 Finally:
@@ -473,7 +473,7 @@ The implementation is useful for understanding library-style utilities, but it h
 The condition:
 
 ```javascript
-arg.toString === Object.prototype.toString
+arg.toString === Object.prototype.toString;
 ```
 
 does not prove that an object is a plain object.
@@ -514,10 +514,7 @@ function isPlainObject(value) {
 
   const prototype = Object.getPrototypeOf(value);
 
-  return (
-    prototype === Object.prototype ||
-    prototype === null
-  );
+  return prototype === Object.prototype || prototype === null;
 }
 ```
 
@@ -564,7 +561,7 @@ classNames({
   active: true,
   disabled: false,
   loading: 1,
-  hidden: 0
+  hidden: 0,
 });
 ```
 
@@ -600,10 +597,7 @@ function isPlainObject(value) {
 
   const prototype = Object.getPrototypeOf(value);
 
-  return (
-    prototype === Object.prototype ||
-    prototype === null
-  );
+  return prototype === Object.prototype || prototype === null;
 }
 
 export default function classNames(...args) {
@@ -655,22 +649,16 @@ This version still does not protect against cyclic arrays. If cycle protection i
 
 A `classNames()` utility is commonly used to conditionally apply CSS classes to React components.
 
-```jsx
+```js
 function Button({ primary, disabled, loading, children }) {
-  const buttonClass = classNames(
-    "btn",
-    {
-      "btn-primary": primary,
-      "btn-disabled": disabled,
-      "btn-loading": loading
-    }
-  );
+  const buttonClass = classNames("btn", {
+    "btn-primary": primary,
+    "btn-disabled": disabled,
+    "btn-loading": loading,
+  });
 
   return (
-    <button
-      className={buttonClass}
-      disabled={disabled || loading}
-    >
+    <button className={buttonClass} disabled={disabled || loading}>
       {children}
     </button>
   );
@@ -680,9 +668,7 @@ function Button({ primary, disabled, loading, children }) {
 Usage:
 
 ```html
-<Button primary loading>
-  Submit
-</Button>
+<button primary loading>Submit</button>
 ```
 
 Generated class string:

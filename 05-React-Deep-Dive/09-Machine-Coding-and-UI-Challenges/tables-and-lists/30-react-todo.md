@@ -16,7 +16,13 @@ Create `src/Todo.module.css` for clean, responsive, and locally-scoped styles:
   background-color: #ffffff;
   border-radius: 12px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   color: #1e293b;
 }
 
@@ -41,7 +47,9 @@ Create `src/Todo.module.css` for clean, responsive, and locally-scoped styles:
   border-radius: 8px;
   font-size: 1rem;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .input:focus {
@@ -221,7 +229,6 @@ Create `src/Todo.module.css` for clean, responsive, and locally-scoped styles:
   color: #94a3b8;
   font-size: 0.95rem;
 }
-
 ```
 
 ---
@@ -230,7 +237,7 @@ Create `src/Todo.module.css` for clean, responsive, and locally-scoped styles:
 
 Create `src/TodoApp.tsx`:
 
-```tsx
+```js
 import React, { useState, useEffect } from 'react';
 import styles from './Todo.module.css';
 
@@ -460,20 +467,25 @@ export function TodoApp() {
 
 In `src/App.tsx`, simply render the `TodoApp`:
 
-```tsx
-import React from 'react';
-import { TodoApp } from './TodoApp';
+```js
+import React from "react";
+import { TodoApp } from "./TodoApp";
 
 export function App() {
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9', padding: '20px 0' }}>
+    <div
+      style={{
+        minHeight: "100vh",
+        backgroundColor: "#f1f5f9",
+        padding: "20px 0",
+      }}
+    >
       <TodoApp />
     </div>
   );
 }
 
 export default App;
-
 ```
 
 ---

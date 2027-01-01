@@ -8,24 +8,23 @@ Define the single-item schema and wrap it in `z.array()` with refine rules for i
 
 ```typescript
 // types/invoice.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 export const LineItemSchema = z.object({
-  description: z.string().min(1, 'Description is required'),
-  quantity: z.coerce.number().int().positive('Quantity must be at least 1'),
-  unitPrice: z.coerce.number().positive('Unit price must be greater than 0'),
+  description: z.string().min(1, "Description is required"),
+  quantity: z.coerce.number().int().positive("Quantity must be at least 1"),
+  unitPrice: z.coerce.number().positive("Unit price must be greater than 0"),
 });
 
 export const InvoiceSchema = z.object({
-  clientName: z.string().min(2, 'Client name is required'),
+  clientName: z.string().min(2, "Client name is required"),
   items: z
     .array(LineItemSchema)
-    .min(1, 'Invoice must have at least one line item')
-    .max(50, 'Maximum 50 items allowed'),
+    .min(1, "Invoice must have at least one line item")
+    .max(50, "Maximum 50 items allowed"),
 });
 
 export type InvoiceFormData = z.infer<typeof InvoiceSchema>;
-
 ```
 
 ---
@@ -70,7 +69,6 @@ export function parseNestedFormData(formData: FormData): Record<string, any> {
 
   return result;
 }
-
 ```
 
 ---
@@ -81,14 +79,14 @@ Use `z.format()` or `flatten()` to return item-specific path errors (e.g., `item
 
 ```typescript
 // app/actions/invoice.ts
-'use server';
+"use server";
 
-import { InvoiceSchema, type InvoiceFormData } from '@/types/invoice';
-import { parseNestedFormData } from '@/lib/form-parser';
-import db from '@/lib/db';
+import { InvoiceSchema, type InvoiceFormData } from "@/types/invoice";
+import { parseNestedFormData } from "@/lib/form-parser";
+import db from "@/lib/db";
 
 export type ActionState = {
-  status: 'idle' | 'success' | 'error';
+  status: "idle" | "success" | "error";
   message?: string;
   fieldErrors?: Record<string, string[]>;
   data?: InvoiceFormData;
@@ -96,7 +94,7 @@ export type ActionState = {
 
 export async function createInvoiceAction(
   prevState: ActionState,
-  formData: FormData
+  formData: FormData,
 ): Promise<ActionState> {
   // 1. Convert indexed FormData entries into nested JS object
   const rawData = parseNestedFormData(formData);
@@ -109,7 +107,7 @@ export async function createInvoiceAction(
     const fieldErrors: Record<string, string[]> = {};
 
     for (const issue of parsed.error.issues) {
-      const pathKey = issue.path.join('.');
+      const pathKey = issue.path.join(".");
       if (!fieldErrors[pathKey]) {
         fieldErrors[pathKey] = [];
       }
@@ -117,8 +115,8 @@ export async function createInvoiceAction(
     }
 
     return {
-      status: 'error',
-      message: 'Please resolve errors in the line items.',
+      status: "error",
+      message: "Please resolve errors in the line items.",
       fieldErrors,
       data: rawData as InvoiceFormData,
     };
@@ -136,17 +134,16 @@ export async function createInvoiceAction(
     });
 
     return {
-      status: 'success',
-      message: 'Invoice created successfully!',
+      status: "success",
+      message: "Invoice created successfully!",
     };
   } catch (err: any) {
     return {
-      status: 'error',
-      message: err.message || 'Database transaction failed',
+      status: "error",
+      message: err.message || "Database transaction failed",
     };
   }
 }
-
 ```
 
 ---
@@ -155,7 +152,7 @@ export async function createInvoiceAction(
 
 Maintain dynamic item keys on the client using stable identifiers (`crypto.randomUUID()`) to prevent uncontrolled input index desynchronization:
 
-```tsx
+```js
 // app/components/InvoiceForm.tsx
 'use client';
 
@@ -318,6 +315,6 @@ export function InvoiceForm() {
 
 ### Key Best Practices
 
-* **Use Stable Key IDs for React Rows:** When mapping dynamic input rows, use stable identifiers (`crypto.randomUUID()`) for `key={item.keyId}`. Using the array index as the React `key` causes inputs to retain old DOM values when intermediate rows are removed.
-* **Filter Sparse Indices:** When converting `items[0]`, `items[2]` from `FormData` after row deletion, filter empty slots (`array.filter(Boolean)`) before validation so Zod receives a contiguous array.
-* **Map Error Paths with `issue.path.join('.')`:** Standardizing error paths as `items.0.description` makes lookup in the client view straightforward via direct property indexing (`state.fieldErrors?.[items.${index}.description]`).
+- **Use Stable Key IDs for React Rows:** When mapping dynamic input rows, use stable identifiers (`crypto.randomUUID()`) for `key={item.keyId}`. Using the array index as the React `key` causes inputs to retain old DOM values when intermediate rows are removed.
+- **Filter Sparse Indices:** When converting `items[0]`, `items[2]` from `FormData` after row deletion, filter empty slots (`array.filter(Boolean)`) before validation so Zod receives a contiguous array.
+- **Map Error Paths with `issue.path.join('.')`:** Standardizing error paths as `items.0.description` makes lookup in the client view straightforward via direct property indexing (`state.fieldErrors?.[items.${index}.description]`).

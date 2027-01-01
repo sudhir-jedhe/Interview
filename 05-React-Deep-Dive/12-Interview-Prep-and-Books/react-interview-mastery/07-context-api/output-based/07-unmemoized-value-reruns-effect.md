@@ -1,11 +1,11 @@
 # Output-Based: Does an unmemoized context value re-run an effect that depends on it?
 
-```jsx
+```js
 const ConfigContext = createContext();
 
 function ConfigProvider({ children }) {
   return (
-    <ConfigContext.Provider value={{ apiUrl: 'https://api.example.com' }}>
+    <ConfigContext.Provider value={{ apiUrl: "https://api.example.com" }}>
       {children}
     </ConfigContext.Provider>
   );
@@ -14,7 +14,7 @@ function ConfigProvider({ children }) {
 function Widget() {
   const config = useContext(ConfigContext);
   useEffect(() => {
-    console.log('fetching from', config.apiUrl);
+    console.log("fetching from", config.apiUrl);
   }, [config]);
   return null;
 }

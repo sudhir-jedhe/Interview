@@ -4,7 +4,7 @@
 
 It caches the return value of a function across renders, only recomputing when one of the values in its dependency array changes. On renders where the dependencies are unchanged, React skips calling the function and returns the previously cached value.
 
-```jsx
+```js
 const filtered = useMemo(() => items.filter((i) => i.active), [items]);
 ```
 

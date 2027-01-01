@@ -46,7 +46,7 @@ Here is a production-ready, accessible, and customizable `Button` component buil
 
 ### Utility Helper (`src/utils/cx.ts`)
 
-```tsx
+```js
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -58,7 +58,7 @@ export function cx(...inputs: ClassValue[]) {
 
 ### Component Code (`src/components/Button/Button.tsx`)
 
-```tsx
+```js
 import React, { forwardRef } from 'react';
 import { cx } from '../../utils/cx';
 
@@ -130,10 +130,10 @@ Button.displayName = 'Button';
 
 ## 4. Best Practices for Scaling Your Library
 
-* **Document with Storybook:** Use Storybook to develop, test, and showcase components in isolation with interactive controls.
-* **Write Unit Tests:** Test component accessibility and user interactions using **React Testing Library** and **Jest / Vitest**.
-* **Establish Design Tokens:** Centralize colors, spacing, breakpoints, and typography in JSON or TypeScript files so they can be shared across web and mobile apps.
-* **Build and Publish:** Use **Vite** (in Library Mode) or **Rollup** to bundle your components into ES Modules (`.js` / `.esm.js`) along with generated TypeScript declaration files (`.d.ts`).
+- **Document with Storybook:** Use Storybook to develop, test, and showcase components in isolation with interactive controls.
+- **Write Unit Tests:** Test component accessibility and user interactions using **React Testing Library** and **Jest / Vitest**.
+- **Establish Design Tokens:** Centralize colors, spacing, breakpoints, and typography in JSON or TypeScript files so they can be shared across web and mobile apps.
+- **Build and Publish:** Use **Vite** (in Library Mode) or **Rollup** to bundle your components into ES Modules (`.js` / `.esm.js`) along with generated TypeScript declaration files (`.d.ts`).
 
 Building a massive, enterprise-grade React 18 component library with **over 200 components** entirely from scratch is a monumental engineering undertaking. To accomplish this efficiently without writing millions of lines of boilerplate manually, you need a **modular component architecture, factory patterns, token-driven design, and build tooling**.
 
@@ -168,9 +168,9 @@ packages/ui-library/src/
 
 Never bundle 200 components into a single monolithic file or unoptimized folder. Use a monorepo setup:
 
-* `/packages/tokens`: Design tokens (CSS variables, Tailwind config, theme JSON).
-* `/packages/core`: The 200+ React 18 components.
-* `/apps/docs`: Documentation site (Storybook or Next.js app showcasing all 200 components).
+- `/packages/tokens`: Design tokens (CSS variables, Tailwind config, theme JSON).
+- `/packages/core`: The 200+ React 18 components.
+- `/apps/docs`: Documentation site (Storybook or Next.js app showcasing all 200 components).
 
 ### B. Automated Component Factory Pattern
 
@@ -178,7 +178,7 @@ To avoid repeating `forwardRef`, accessibility attributes, and className merging
 
 #### Base Component Factory (`src/utils/createComponent.tsx`)
 
-```tsx
+```js
 import React, { forwardRef } from 'react';
 import { twMerge } from 'tailwind-merge';
 import clsx from 'clsx';
@@ -215,7 +215,7 @@ export function createComponent<P extends BaseProps>(
 
 A high-performance virtualized or paginated data table handling sorting, filtering, and row selection.
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 
@@ -313,10 +313,10 @@ export function DataGrid<T extends { id: string | number }>({
 To ensure your 200+ components load instantly without bloating consumer bundles:
 
 1. **Vite Library Mode (`vite.config.ts`)**:
-Configure Vite to output individual ESM files for every single component so consumers can do `import { Button } from 'my-lib/Button'` and trigger pure tree-shaking.
+   Configure Vite to output individual ESM files for every single component so consumers can do `import { Button } from 'my-lib/Button'` and trigger pure tree-shaking.
 2. **Automated Entry Point Generator (`scripts/build-entries.js`)**:
-Write a lightweight Node script that reads your component directory and automatically exports all 200+ components in `src/index.ts`.
-To build a robust, enterprise-grade React 18 component library with **200+ distinct components** without bloated bundles or unmaintainable code, we use a **Modular Factory Architecture**.
+   Write a lightweight Node script that reads your component directory and automatically exports all 200+ components in `src/index.ts`.
+   To build a robust, enterprise-grade React 18 component library with **200+ distinct components** without bloated bundles or unmaintainable code, we use a **Modular Factory Architecture**.
 
 Below is the complete blueprint, taxonomy breakdown, factory implementation, and generator script you can use to produce and scale all 200 components cleanly.
 
@@ -345,7 +345,7 @@ Writing `forwardRef`, accessibility attributes, and Tailwind merging 200 times i
 
 ### Factory Utility (`src/utils/createComponent.tsx`)
 
-```tsx
+```js
 import React, { forwardRef } from 'react';
 import { twMerge } from 'tailwind-merge';
 import clsx from 'clsx';
@@ -380,33 +380,223 @@ export function createComponent<P extends BaseProps>(
 To create all 200 component files instantly without manual typing, run this Node.js script (`scripts/generate-components.js`) in your project:
 
 ```javascript
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
 const components = [
   // Primitives
-  'Box', 'Flex', 'Grid', 'Stack', 'Container', 'Spacer', 'Center', 'Divider', 'Text', 'Heading', 'Code', 'Kbd', 'Portal', 'AspectRatio', 'VisuallyHidden',
+  "Box",
+  "Flex",
+  "Grid",
+  "Stack",
+  "Container",
+  "Spacer",
+  "Center",
+  "Divider",
+  "Text",
+  "Heading",
+  "Code",
+  "Kbd",
+  "Portal",
+  "AspectRatio",
+  "VisuallyHidden",
   // Actions
-  'Button', 'IconButton', 'ButtonGroup', 'SplitButton', 'FloatingActionButton', 'LinkButton', 'ToggleButton', 'ToggleButtonGroup', 'MenuButton', 'DropdownButton', 'LoadingButton', 'CopyButton', 'DownloadButton', 'UploadButton', 'ActionList',
+  "Button",
+  "IconButton",
+  "ButtonGroup",
+  "SplitButton",
+  "FloatingActionButton",
+  "LinkButton",
+  "ToggleButton",
+  "ToggleButtonGroup",
+  "MenuButton",
+  "DropdownButton",
+  "LoadingButton",
+  "CopyButton",
+  "DownloadButton",
+  "UploadButton",
+  "ActionList",
   // Inputs
-  'TextField', 'Textarea', 'Checkbox', 'Radio', 'RadioGroup', 'Switch', 'Slider', 'RangeSlider', 'Select', 'MultiSelect', 'Combobox', 'Autocomplete', 'PinInput', 'NumberInput', 'PasswordInput', 'SearchInput', 'ColorPicker', 'FileUpload', 'Dropzone', 'Rating', 'DatePicker', 'TimePicker', 'DateTimePicker', 'DateRangePicker', 'DialPad', 'SignaturePad', 'Form', 'FormControl', 'FormLabel', 'FormErrorMessage',
+  "TextField",
+  "Textarea",
+  "Checkbox",
+  "Radio",
+  "RadioGroup",
+  "Switch",
+  "Slider",
+  "RangeSlider",
+  "Select",
+  "MultiSelect",
+  "Combobox",
+  "Autocomplete",
+  "PinInput",
+  "NumberInput",
+  "PasswordInput",
+  "SearchInput",
+  "ColorPicker",
+  "FileUpload",
+  "Dropzone",
+  "Rating",
+  "DatePicker",
+  "TimePicker",
+  "DateTimePicker",
+  "DateRangePicker",
+  "DialPad",
+  "SignaturePad",
+  "Form",
+  "FormControl",
+  "FormLabel",
+  "FormErrorMessage",
   // Navigation
-  'Breadcrumbs', 'Tabs', 'TabList', 'TabPanel', 'Menu', 'MenuBar', 'ContextMenu', 'Pagination', 'Stepper', 'Step', 'Sidebar', 'TreeView', 'TreeItem', 'NavigationMenu', 'Navbar', 'Toolbar', 'CommandPalette', 'SpeedDial', 'SkipNavLink', 'Anchor',
+  "Breadcrumbs",
+  "Tabs",
+  "TabList",
+  "TabPanel",
+  "Menu",
+  "MenuBar",
+  "ContextMenu",
+  "Pagination",
+  "Stepper",
+  "Step",
+  "Sidebar",
+  "TreeView",
+  "TreeItem",
+  "NavigationMenu",
+  "Navbar",
+  "Toolbar",
+  "CommandPalette",
+  "SpeedDial",
+  "SkipNavLink",
+  "Anchor",
   // Feedback
-  'Alert', 'Banner', 'Toast', 'Snackbar', 'Spinner', 'CircularProgress', 'LinearProgress', 'Skeleton', 'SkeletonText', 'SkeletonCircle', 'ProgressBar', 'Badge', 'Tag', 'Tooltip', 'EmptyState',
+  "Alert",
+  "Banner",
+  "Toast",
+  "Snackbar",
+  "Spinner",
+  "CircularProgress",
+  "LinearProgress",
+  "Skeleton",
+  "SkeletonText",
+  "SkeletonCircle",
+  "ProgressBar",
+  "Badge",
+  "Tag",
+  "Tooltip",
+  "EmptyState",
   // Data Display
-  'Avatar', 'AvatarGroup', 'Card', 'CardHeader', 'CardBody', 'CardFooter', 'Table', 'DataGrid', 'List', 'ListItem', 'Accordion', 'AccordionItem', 'Collapsible', 'Timeline', 'TimelineItem', 'Calendar', 'Stat', 'Statistic', 'PriceTag', 'Chip', 'TreeTable', 'Carousel', 'Image', 'Gallery', 'QRScanner',
+  "Avatar",
+  "AvatarGroup",
+  "Card",
+  "CardHeader",
+  "CardBody",
+  "CardFooter",
+  "Table",
+  "DataGrid",
+  "List",
+  "ListItem",
+  "Accordion",
+  "AccordionItem",
+  "Collapsible",
+  "Timeline",
+  "TimelineItem",
+  "Calendar",
+  "Stat",
+  "Statistic",
+  "PriceTag",
+  "Chip",
+  "TreeTable",
+  "Carousel",
+  "Image",
+  "Gallery",
+  "QRScanner",
   // Overlays
-  'Modal', 'Dialog', 'Drawer', 'Sheet', 'Popover', 'HoverCard', 'TooltipOverlay', 'Lightbox', 'BottomSheet', 'NotificationCenter', 'Backdrop', 'Overlay', 'Popup', 'Flyout', 'DialogTrigger',
+  "Modal",
+  "Dialog",
+  "Drawer",
+  "Sheet",
+  "Popover",
+  "HoverCard",
+  "TooltipOverlay",
+  "Lightbox",
+  "BottomSheet",
+  "NotificationCenter",
+  "Backdrop",
+  "Overlay",
+  "Popup",
+  "Flyout",
+  "DialogTrigger",
   // Layouts
-  'AppShell', 'Header', 'Footer', 'Hero', 'Splitter', 'Resizable', 'ScrollArea', 'SimpleGrid', 'AbsoluteCenter', 'FlexGrid', 'Panel', 'CardGrid', 'PageHeader', 'DashboardLayout', 'SidebarLayout', 'SplitScreen', 'StackLayout', 'GridItem', 'Column', 'Row',
+  "AppShell",
+  "Header",
+  "Footer",
+  "Hero",
+  "Splitter",
+  "Resizable",
+  "ScrollArea",
+  "SimpleGrid",
+  "AbsoluteCenter",
+  "FlexGrid",
+  "Panel",
+  "CardGrid",
+  "PageHeader",
+  "DashboardLayout",
+  "SidebarLayout",
+  "SplitScreen",
+  "StackLayout",
+  "GridItem",
+  "Column",
+  "Row",
   // Advanced
-  'RichTextEditor', 'CodeEditor', 'MarkdownPreviewer', 'KanbanBoard', 'GanttChart', 'ImageCropper', 'VirtualList', 'VirtualGrid', 'ColorSwatch', 'AudioPlayer', 'VideoPlayer', 'PDFViewer', 'SignatureCanvas', 'CountdownTimer', 'Stopwatch', 'ChartContainer', 'Sparkline', 'Heatmap', 'MapContainer', 'TreeViewAdvanced', 'StepperAdvanced', 'FileViewer', 'DiffViewer', 'CodeDiff', 'Terminal',
+  "RichTextEditor",
+  "CodeEditor",
+  "MarkdownPreviewer",
+  "KanbanBoard",
+  "GanttChart",
+  "ImageCropper",
+  "VirtualList",
+  "VirtualGrid",
+  "ColorSwatch",
+  "AudioPlayer",
+  "VideoPlayer",
+  "PDFViewer",
+  "SignatureCanvas",
+  "CountdownTimer",
+  "Stopwatch",
+  "ChartContainer",
+  "Sparkline",
+  "Heatmap",
+  "MapContainer",
+  "TreeViewAdvanced",
+  "StepperAdvanced",
+  "FileViewer",
+  "DiffViewer",
+  "CodeDiff",
+  "Terminal",
   // AI & Smart
-  'AIChatBox', 'AIPromptInput', 'AICodeAssistant', 'AISuggestionPill', 'AIStreamingText', 'AISummaryCard', 'SmartTable', 'SmartForm', 'VoiceAssistantNode', 'VoiceWaveform', 'SentimentBadge', 'SmartSearch', 'AIImageCard', 'AITypingIndicator', 'PromptBuilder', 'TokenCounter', 'ModelSelector', 'AIFeedback', 'SmartToolbar', 'AIArtifactViewer'
+  "AIChatBox",
+  "AIPromptInput",
+  "AICodeAssistant",
+  "AISuggestionPill",
+  "AIStreamingText",
+  "AISummaryCard",
+  "SmartTable",
+  "SmartForm",
+  "VoiceAssistantNode",
+  "VoiceWaveform",
+  "SentimentBadge",
+  "SmartSearch",
+  "AIImageCard",
+  "AITypingIndicator",
+  "PromptBuilder",
+  "TokenCounter",
+  "ModelSelector",
+  "AIFeedback",
+  "SmartToolbar",
+  "AIArtifactViewer",
 ];
 
-const targetDir = path.join(__dirname, '../src/components');
+const targetDir = path.join(__dirname, "../src/components");
 
 if (!fs.existsSync(targetDir)) {
   fs.mkdirSync(targetDir, { recursive: true });
@@ -432,15 +622,21 @@ ${name}.displayName = '${name}';
 `;
 
   fs.writeFileSync(path.join(compDir, `${name}.tsx`), componentCode);
-  fs.writeFileSync(path.join(compDir, `index.ts`), `export * from './${name}';\n`);
+  fs.writeFileSync(
+    path.join(compDir, `index.ts`),
+    `export * from './${name}';\n`,
+  );
 });
 
 // Generate main entry point exporting all 200 components
-const indexExports = components.map(name => `export * from './components/${name}';`).join('\n');
-fs.writeFileSync(path.join(__dirname, '../src/index.ts'), indexExports + '\n');
+const indexExports = components
+  .map((name) => `export * from './components/${name}';`)
+  .join("\n");
+fs.writeFileSync(path.join(__dirname, "../src/index.ts"), indexExports + "\n");
 
-console.log(`Successfully generated ${components.length} components with TypeScript and React 18 support!`);
-
+console.log(
+  `Successfully generated ${components.length} components with TypeScript and React 18 support!`,
+);
 ```
 
 ---
@@ -450,32 +646,31 @@ console.log(`Successfully generated ${components.length} components with TypeScr
 To ensure consumers can import any of the 200 components without bundle bloat (`import { Button } from 'my-lib'`), configure **Vite Library Mode** (`vite.config.ts`):
 
 ```typescript
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import dts from 'vite-plugin-dts';
-import { resolve } from 'path';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import dts from "vite-plugin-dts";
+import { resolve } from "path";
 
 export default defineConfig({
-  plugins: [react(), dts({ include: ['src'] })],
+  plugins: [react(), dts({ include: ["src"] })],
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
-      name: 'EnterpriseUI',
-      formats: ['es', 'cjs'],
-      fileName: 'enterprise-ui',
+      entry: resolve(__dirname, "src/index.ts"),
+      name: "EnterpriseUI",
+      formats: ["es", "cjs"],
+      fileName: "enterprise-ui",
     },
     rollupOptions: {
-      external: ['react', 'react-dom'],
+      external: ["react", "react-dom"],
       output: {
         globals: {
-          react: 'React',
-          'react-dom': 'ReactDOM',
+          react: "React",
+          "react-dom": "ReactDOM",
         },
       },
     },
   },
 });
-
 ```
 
 Implementing over 200 components from scratch using the **Compound Component Pattern** (the gold standard used by libraries like Radix UI, Headless UI, and Shadcn) gives consumers maximum flexibility over styling and internal state while keeping APIs clean and intuitive.
@@ -490,12 +685,12 @@ Compound components (like `<Tabs><Tabs.List><Tabs.Tab>...</Tabs.Tab></Tabs.List>
 
 ### Core Architecture (`src/utils/createCompoundContext.tsx`)
 
-```tsx
+```js
 import React, { createContext, useContext } from 'react';
 
 export function createCompoundContext<T>(name: string) {
   const Context = createContext<T | undefined>(undefined);
-  
+
   function useCompoundContext() {
     const context = useContext(Context);
     if (!context) {
@@ -515,7 +710,7 @@ export function createCompoundContext<T>(name: string) {
 
 ### A. Tabs Component (`src/components/Tabs/Tabs.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { createCompoundContext } from '../../utils/createCompoundContext';
 
@@ -554,8 +749,8 @@ export function Tab({ id, children, className = '' }: { id: string; children: Re
     <button
       onClick={() => setActiveTab(id)}
       className={`px-4 py-2 font-medium text-sm transition border-b-2 ${
-        isActive 
-          ? 'border-indigo-500 text-indigo-400' 
+        isActive
+          ? 'border-indigo-500 text-indigo-400'
           : 'border-transparent text-slate-400 hover:text-slate-200'
       } ${className}`}
     >
@@ -581,7 +776,7 @@ Tabs.Panel = TabPanel;
 
 ### B. Accordion Component (`src/components/Accordion/Accordion.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { createCompoundContext } from '../../utils/createCompoundContext';
 import { ChevronDown } from 'lucide-react';
@@ -643,23 +838,213 @@ Accordion.Content = AccordionContent;
 Run this enhanced Node.js script (`scripts/generate-compound-components.js`) to automatically scaffold all **200+ components** with proper compound sub-component exports and TypeScript bindings:
 
 ```javascript
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
 const components = [
-  'Box', 'Flex', 'Grid', 'Stack', 'Container', 'Spacer', 'Center', 'Divider', 'Text', 'Heading', 'Code', 'Kbd', 'Portal', 'AspectRatio', 'VisuallyHidden',
-  'Button', 'IconButton', 'ButtonGroup', 'SplitButton', 'FloatingActionButton', 'LinkButton', 'ToggleButton', 'ToggleButtonGroup', 'MenuButton', 'DropdownButton', 'LoadingButton', 'CopyButton', 'DownloadButton', 'UploadButton', 'ActionList',
-  'TextField', 'Textarea', 'Checkbox', 'Radio', 'RadioGroup', 'Switch', 'Slider', 'RangeSlider', 'Select', 'MultiSelect', 'Combobox', 'Autocomplete', 'PinInput', 'NumberInput', 'PasswordInput', 'SearchInput', 'ColorPicker', 'FileUpload', 'Dropzone', 'Rating', 'DatePicker', 'TimePicker', 'DateTimePicker', 'DateRangePicker', 'DialPad', 'SignaturePad', 'Form', 'FormControl', 'FormLabel', 'FormErrorMessage',
-  'Breadcrumbs', 'Tabs', 'TabList', 'TabPanel', 'Menu', 'MenuBar', 'ContextMenu', 'Pagination', 'Stepper', 'Step', 'Sidebar', 'TreeView', 'TreeItem', 'NavigationMenu', 'Navbar', 'Toolbar', 'CommandPalette', 'SpeedDial', 'SkipNavLink', 'Anchor',
-  'Alert', 'Banner', 'Toast', 'Snackbar', 'Spinner', 'CircularProgress', 'LinearProgress', 'Skeleton', 'SkeletonText', 'SkeletonCircle', 'ProgressBar', 'Badge', 'Tag', 'Tooltip', 'EmptyState',
-  'Avatar', 'AvatarGroup', 'Card', 'CardHeader', 'CardBody', 'CardFooter', 'Table', 'DataGrid', 'List', 'ListItem', 'Accordion', 'AccordionItem', 'Collapsible', 'Timeline', 'TimelineItem', 'Calendar', 'Stat', 'Statistic', 'PriceTag', 'Chip', 'TreeTable', 'Carousel', 'Image', 'Gallery', 'QRScanner',
-  'Modal', 'Dialog', 'Drawer', 'Sheet', 'Popover', 'HoverCard', 'TooltipOverlay', 'Lightbox', 'BottomSheet', 'NotificationCenter', 'Backdrop', 'Overlay', 'Popup', 'Flyout', 'DialogTrigger',
-  'AppShell', 'Header', 'Footer', 'Hero', 'Splitter', 'Resizable', 'ScrollArea', 'SimpleGrid', 'AbsoluteCenter', 'FlexGrid', 'Panel', 'CardGrid', 'PageHeader', 'DashboardLayout', 'SidebarLayout', 'SplitScreen', 'StackLayout', 'GridItem', 'Column', 'Row',
-  'RichTextEditor', 'CodeEditor', 'MarkdownPreviewer', 'KanbanBoard', 'GanttChart', 'ImageCropper', 'VirtualList', 'VirtualGrid', 'ColorSwatch', 'AudioPlayer', 'VideoPlayer', 'PDFViewer', 'SignatureCanvas', 'CountdownTimer', 'Stopwatch', 'ChartContainer', 'Sparkline', 'Heatmap', 'MapContainer', 'TreeViewAdvanced', 'StepperAdvanced', 'FileViewer', 'DiffViewer', 'CodeDiff', 'Terminal',
-  'AIChatBox', 'AIPromptInput', 'AICodeAssistant', 'AISuggestionPill', 'AIStreamingText', 'AISummaryCard', 'SmartTable', 'SmartForm', 'VoiceAssistantNode', 'VoiceWaveform', 'SentimentBadge', 'SmartSearch', 'AIImageCard', 'AITypingIndicator', 'PromptBuilder', 'TokenCounter', 'ModelSelector', 'AIFeedback', 'SmartToolbar', 'AIArtifactViewer'
+  "Box",
+  "Flex",
+  "Grid",
+  "Stack",
+  "Container",
+  "Spacer",
+  "Center",
+  "Divider",
+  "Text",
+  "Heading",
+  "Code",
+  "Kbd",
+  "Portal",
+  "AspectRatio",
+  "VisuallyHidden",
+  "Button",
+  "IconButton",
+  "ButtonGroup",
+  "SplitButton",
+  "FloatingActionButton",
+  "LinkButton",
+  "ToggleButton",
+  "ToggleButtonGroup",
+  "MenuButton",
+  "DropdownButton",
+  "LoadingButton",
+  "CopyButton",
+  "DownloadButton",
+  "UploadButton",
+  "ActionList",
+  "TextField",
+  "Textarea",
+  "Checkbox",
+  "Radio",
+  "RadioGroup",
+  "Switch",
+  "Slider",
+  "RangeSlider",
+  "Select",
+  "MultiSelect",
+  "Combobox",
+  "Autocomplete",
+  "PinInput",
+  "NumberInput",
+  "PasswordInput",
+  "SearchInput",
+  "ColorPicker",
+  "FileUpload",
+  "Dropzone",
+  "Rating",
+  "DatePicker",
+  "TimePicker",
+  "DateTimePicker",
+  "DateRangePicker",
+  "DialPad",
+  "SignaturePad",
+  "Form",
+  "FormControl",
+  "FormLabel",
+  "FormErrorMessage",
+  "Breadcrumbs",
+  "Tabs",
+  "TabList",
+  "TabPanel",
+  "Menu",
+  "MenuBar",
+  "ContextMenu",
+  "Pagination",
+  "Stepper",
+  "Step",
+  "Sidebar",
+  "TreeView",
+  "TreeItem",
+  "NavigationMenu",
+  "Navbar",
+  "Toolbar",
+  "CommandPalette",
+  "SpeedDial",
+  "SkipNavLink",
+  "Anchor",
+  "Alert",
+  "Banner",
+  "Toast",
+  "Snackbar",
+  "Spinner",
+  "CircularProgress",
+  "LinearProgress",
+  "Skeleton",
+  "SkeletonText",
+  "SkeletonCircle",
+  "ProgressBar",
+  "Badge",
+  "Tag",
+  "Tooltip",
+  "EmptyState",
+  "Avatar",
+  "AvatarGroup",
+  "Card",
+  "CardHeader",
+  "CardBody",
+  "CardFooter",
+  "Table",
+  "DataGrid",
+  "List",
+  "ListItem",
+  "Accordion",
+  "AccordionItem",
+  "Collapsible",
+  "Timeline",
+  "TimelineItem",
+  "Calendar",
+  "Stat",
+  "Statistic",
+  "PriceTag",
+  "Chip",
+  "TreeTable",
+  "Carousel",
+  "Image",
+  "Gallery",
+  "QRScanner",
+  "Modal",
+  "Dialog",
+  "Drawer",
+  "Sheet",
+  "Popover",
+  "HoverCard",
+  "TooltipOverlay",
+  "Lightbox",
+  "BottomSheet",
+  "NotificationCenter",
+  "Backdrop",
+  "Overlay",
+  "Popup",
+  "Flyout",
+  "DialogTrigger",
+  "AppShell",
+  "Header",
+  "Footer",
+  "Hero",
+  "Splitter",
+  "Resizable",
+  "ScrollArea",
+  "SimpleGrid",
+  "AbsoluteCenter",
+  "FlexGrid",
+  "Panel",
+  "CardGrid",
+  "PageHeader",
+  "DashboardLayout",
+  "SidebarLayout",
+  "SplitScreen",
+  "StackLayout",
+  "GridItem",
+  "Column",
+  "Row",
+  "RichTextEditor",
+  "CodeEditor",
+  "MarkdownPreviewer",
+  "KanbanBoard",
+  "GanttChart",
+  "ImageCropper",
+  "VirtualList",
+  "VirtualGrid",
+  "ColorSwatch",
+  "AudioPlayer",
+  "VideoPlayer",
+  "PDFViewer",
+  "SignatureCanvas",
+  "CountdownTimer",
+  "Stopwatch",
+  "ChartContainer",
+  "Sparkline",
+  "Heatmap",
+  "MapContainer",
+  "TreeViewAdvanced",
+  "StepperAdvanced",
+  "FileViewer",
+  "DiffViewer",
+  "CodeDiff",
+  "Terminal",
+  "AIChatBox",
+  "AIPromptInput",
+  "AICodeAssistant",
+  "AISuggestionPill",
+  "AIStreamingText",
+  "AISummaryCard",
+  "SmartTable",
+  "SmartForm",
+  "VoiceAssistantNode",
+  "VoiceWaveform",
+  "SentimentBadge",
+  "SmartSearch",
+  "AIImageCard",
+  "AITypingIndicator",
+  "PromptBuilder",
+  "TokenCounter",
+  "ModelSelector",
+  "AIFeedback",
+  "SmartToolbar",
+  "AIArtifactViewer",
 ];
 
-const targetDir = path.join(__dirname, '../src/components');
+const targetDir = path.join(__dirname, "../src/components");
 if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true });
 
 components.forEach((name) => {
@@ -692,12 +1077,16 @@ ${name}.displayName = '${name}';
 `;
 
   fs.writeFileSync(path.join(compDir, `${name}.tsx`), code);
-  fs.writeFileSync(path.join(compDir, `index.ts`), `export * from './${name}';\n`);
+  fs.writeFileSync(
+    path.join(compDir, `index.ts`),
+    `export * from './${name}';\n`,
+  );
 });
 
-const indexExports = components.map(n => `export * from './components/${n}';`).join('\n');
-fs.writeFileSync(path.join(__dirname, '../src/index.ts'), indexExports + '\n');
+const indexExports = components
+  .map((n) => `export * from './components/${n}';`)
+  .join("\n");
+fs.writeFileSync(path.join(__dirname, "../src/index.ts"), indexExports + "\n");
 
 console.log(`Generated ${components.length} compound components successfully!`);
-
 ```

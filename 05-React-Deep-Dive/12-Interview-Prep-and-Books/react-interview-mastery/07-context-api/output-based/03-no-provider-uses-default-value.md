@@ -1,11 +1,11 @@
 # Output-Based: `useContext` with no Provider above
 
-```jsx
+```js
 const DataContext = createContext(null);
 
 function Consumer() {
   const data = useContext(DataContext);
-  return <p>{data ?? 'no provider'}</p>;
+  return <p>{data ?? "no provider"}</p>;
 }
 
 function App() {

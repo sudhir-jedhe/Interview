@@ -6,8 +6,8 @@
 
 ## Before: inline function defeats memo
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function expensiveRender(label) {
   // Simulate real render cost
@@ -17,8 +17,8 @@ function expensiveRender(label) {
 }
 
 const ExpensiveChild = React.memo(function ExpensiveChild({ onSave }) {
-  console.log('ExpensiveChild render');
-  const label = expensiveRender('ExpensiveChild');
+  console.log("ExpensiveChild render");
+  const label = expensiveRender("ExpensiveChild");
   return (
     <div>
       <p>{label}</p>
@@ -32,11 +32,13 @@ function ToolbarBefore() {
 
   // New function identity on every ToolbarBefore render — defeats
   // ExpensiveChild's React.memo every single time.
-  const handleSave = () => console.log('saved');
+  const handleSave = () => console.log("saved");
 
   return (
     <div>
-      <button onClick={() => setCount((c) => c + 1)}>Unrelated count: {count}</button>
+      <button onClick={() => setCount((c) => c + 1)}>
+        Unrelated count: {count}
+      </button>
       <ExpensiveChild onSave={handleSave} />
     </div>
   );
@@ -47,19 +49,21 @@ Clicking "Unrelated count" logs `"ExpensiveChild render"` every single time, and
 
 ## After: `useCallback` stabilizes the reference
 
-```jsx
-import { useState, useCallback } from 'react';
+```js
+import { useState, useCallback } from "react";
 
 function ToolbarAfter() {
   const [count, setCount] = useState(0);
 
   // Same function reference across renders — React.memo can now
   // actually see that ExpensiveChild's props haven't changed.
-  const handleSave = useCallback(() => console.log('saved'), []);
+  const handleSave = useCallback(() => console.log("saved"), []);
 
   return (
     <div>
-      <button onClick={() => setCount((c) => c + 1)}>Unrelated count: {count}</button>
+      <button onClick={() => setCount((c) => c + 1)}>
+        Unrelated count: {count}
+      </button>
       <ExpensiveChild onSave={handleSave} />
     </div>
   );

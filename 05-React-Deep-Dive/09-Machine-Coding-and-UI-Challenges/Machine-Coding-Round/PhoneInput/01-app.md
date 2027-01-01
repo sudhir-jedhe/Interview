@@ -1,6 +1,6 @@
 # app
 
-```jsx
+```js
 import PhoneInput from "./PhoneInput";
 import React, { useState } from "react";
 

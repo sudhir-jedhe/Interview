@@ -16,7 +16,7 @@ In React, both `useEffect` and `useLayoutEffect` are hooks that allow you to per
 
 #### **Example**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function MyComponent() {
@@ -53,7 +53,7 @@ In this example, the side effect (data fetching) is performed after the componen
 
 #### **Example**
 
-```jsx
+```js
 import { useLayoutEffect, useState, useRef } from "react";
 
 function MyComponent() {
@@ -97,7 +97,7 @@ In this example, `useLayoutEffect` is used to measure the width of a DOM element
 
 Imagine you have a case where you need to measure an element's size and apply some styles based on that measurement. If you use `useEffect`, the element might be painted before the styles are applied, causing a layout shift. To avoid this, you can use `useLayoutEffect` to ensure that styles are applied before the paint.
 
-```jsx
+```js
 import { useLayoutEffect, useState, useRef } from "react";
 
 function MyComponent() {
@@ -143,12 +143,12 @@ Here is a breakdown of how they compare within the React rendering pipeline.
 As shown in "image*5f399a.jpg", both hooks fire \_after* React has calculated the UI (Render Phase), updated the real DOM (DOM Mutation), and attached refs (Ref Attachment). The divergence happens right around the **Browser Paint** step.
 
 - **`useLayoutEffect` (Before Paint)**
-- **Timing:** It runs **synchronously** immediately after the DOM is mutated, but *before* the browser is allowed to paint those changes to the screen. The user cannot see the UI yet.
+- **Timing:** It runs **synchronously** immediately after the DOM is mutated, but _before_ the browser is allowed to paint those changes to the screen. The user cannot see the UI yet.
 - **Behavior:** It physically blocks the browser from painting until the code inside the hook finishes executing.
 - **When to use it:** Use this strictly for layout reads, DOM measurements (like checking the exact scroll position or the width of a `div`), and visual DOM mutations that must happen before the user sees anything to prevent layout shifts or flickering.
 
 - **`useEffect` (After Paint)**
-- **Timing:** It runs **asynchronously** *after* the browser has painted the pixels to the screen. The user already sees the UI.
+- **Timing:** It runs **asynchronously** _after_ the browser has painted the pixels to the screen. The user already sees the UI.
 - **Behavior:** It does not block the paint process. It runs during the browser's idle time, keeping your application responsive and fast.
 - **When to use it:** Use this for non-visual side effects. This is the perfect place for data fetching, setting up event listeners, logging, analytics, and subscriptions.
 
@@ -238,7 +238,7 @@ React blocks painting until it finishes.
 
 ## Example 1: DOM Measurement
 
-```jsx
+```js
 function Tooltip() {
   const ref = useRef();
 
@@ -263,7 +263,7 @@ Before user sees UI
 
 ## Example 2: Focus Management
 
-```jsx
+```js
 function Login() {
   const inputRef = useRef();
 
@@ -286,7 +286,7 @@ No visual flicker
 
 ## Example 3: Scroll Restoration
 
-```jsx
+```js
 function ChatWindow() {
   const chatRef = useRef();
 
@@ -313,7 +313,7 @@ because scrolling happens before the user sees the screen.
 
 ## Example 4: Prevent Layout Shift
 
-```jsx
+```js
 useLayoutEffect(() => {
   const height = headerRef.current.offsetHeight;
 
@@ -347,7 +347,7 @@ The user already sees the page.
 
 ## Example 1: Data Fetching
 
-```jsx
+```js
 useEffect(() => {
   fetchUsers();
 }, []);
@@ -361,7 +361,7 @@ No need to block paint.
 
 ## Example 2: Analytics
 
-```jsx
+```js
 useEffect(() => {
   analytics.track("Page Viewed");
 }, []);
@@ -373,7 +373,7 @@ User doesn't need to wait.
 
 ## Example 3: Subscriptions
 
-```jsx
+```js
 useEffect(() => {
   socket.connect();
 
@@ -387,7 +387,7 @@ useEffect(() => {
 
 ## Example 4: Logging
 
-```jsx
+```js
 useEffect(() => {
   console.log("Component Mounted");
 }, []);
@@ -399,7 +399,7 @@ useEffect(() => {
 
 ## Wrong: Measurement Inside useEffect
 
-```jsx
+```js
 useEffect(() => {
   const rect = ref.current.getBoundingClientRect();
 
@@ -431,7 +431,7 @@ Poor UX
 
 ## Correct: Measurement Inside useLayoutEffect
 
-```jsx
+```js
 useLayoutEffect(() => {
   const rect = ref.current.getBoundingClientRect();
 
@@ -469,7 +469,7 @@ Use sparingly
 
 Bad:
 
-```jsx
+```js
 useLayoutEffect(() => {
   fetch("/api/users");
 });
@@ -522,7 +522,7 @@ Move to useLayoutEffect only when:
 
 ## Which runs first?
 
-```jsx
+```js
 useLayoutEffect(() => {
   console.log("layout");
 });
@@ -544,7 +544,7 @@ effect
 
 ## When is ref.current available?
 
-```jsx
+```js
 useLayoutEffect(() => {
   console.log(ref.current);
 });
@@ -578,9 +578,9 @@ Imagine you want to render a tooltip directly below a button. You don't know the
 
 ### The Problem: `useEffect` Causes a Flicker
 
-If we use `useEffect`, React will paint the tooltip at its initial position (let's say `top: 0`), and *then* measure it and move it. The user's eye will catch this jump.
+If we use `useEffect`, React will paint the tooltip at its initial position (let's say `top: 0`), and _then_ measure it and move it. The user's eye will catch this jump.
 
-```jsx
+```js
 import { useState, useEffect, useRef } from "react";
 
 function TooltipWithFlicker({ children }) {
@@ -608,7 +608,7 @@ function TooltipWithFlicker({ children }) {
 
 By swapping to `useLayoutEffect`, we intercept the browser right before it paints the pixels to the screen.
 
-```jsx
+```js
 import { useState, useLayoutEffect, useRef } from "react";
 
 function TooltipWithoutFlicker({ children }) {

@@ -8,17 +8,14 @@ Imagine rendering 1,000 list items.
 
 ### ❌ Without Event Delegation
 
-```jsx
-{users.map(user => (
-  <button
-    key={user.id}
-    onClick={() =>
-      console.log(user.name)
-    }
-  >
-    {user.name}
-  </button>
-))}
+```js
+{
+  users.map((user) => (
+    <button key={user.id} onClick={() => console.log(user.name)}>
+      {user.name}
+    </button>
+  ));
+}
 ```
 
 Conceptually:
@@ -28,37 +25,31 @@ Conceptually:
 1000 Event Handlers
 ```
 
-***
+---
 
 ### ✅ With Event Delegation
 
 Attach one handler to the parent.
 
-```jsx
+```js
 function UserList() {
   const users = [
     { id: 1, name: "Sudhir" },
-    { id: 2, name: "John" }
+    { id: 2, name: "John" },
   ];
 
   const handleClick = (e) => {
-    const item =
-      e.target.closest("[data-id]");
+    const item = e.target.closest("[data-id]");
 
     if (!item) return;
 
-    console.log(
-      item.dataset.id
-    );
+    console.log(item.dataset.id);
   };
 
   return (
     <div onClick={handleClick}>
-      {users.map(user => (
-        <button
-          key={user.id}
-          data-id={user.id}
-        >
+      {users.map((user) => (
+        <button key={user.id} data-id={user.id}>
           {user.name}
         </button>
       ))}
@@ -77,5 +68,4 @@ Benefits:
 ✅ Fewer event listeners
 ```
 
-***
-
+---

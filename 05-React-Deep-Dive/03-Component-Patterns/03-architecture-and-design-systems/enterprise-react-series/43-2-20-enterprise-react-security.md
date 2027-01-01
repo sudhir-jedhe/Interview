@@ -67,7 +67,7 @@ Even after login, a customer must not be able to access an administrator's funct
 
 ### **React implementation example**
 
-```jsx
+```js
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
 
@@ -85,7 +85,7 @@ function ProtectedRoute({ children }) {
 
 Role-based route protection:
 
-```jsx
+```js
 function RoleProtectedRoute({ allowedRoles, children }) {
   const { user, loading } = useAuth();
 
@@ -107,7 +107,7 @@ function RoleProtectedRoute({ allowedRoles, children }) {
 
 Usage:
 
-```jsx
+```js
 <Route
   path="/admin"
   element={
@@ -120,7 +120,7 @@ Usage:
 
 Critical security rule
 
- Frontend route protection only controls the user interface. The backend must independently verify authorization on every protected API request. Never trust a role or permission supplied by the browser.
+Frontend route protection only controls the user interface. The backend must independently verify authorization on every protected API request. Never trust a role or permission supplied by the browser.
 
 ## **2. Cross-Site Scripting (XSS)**
 
@@ -135,7 +135,9 @@ Imagine a banking application that allows users to add comments to investment tr
 A user submits this content:
 
 ```html
-<script>alert("Your account is compromised");</script>
+<script>
+  alert("Your account is compromised");
+</script>
 ```
 
 If the application renders the content as executable HTML, the script may run in another user's browser.
@@ -209,9 +211,7 @@ Unsafe example:
 
 ```js
 function CustomerComment({ comment }) {
-  return (
-    <div dangerouslySetInnerHTML={{ __html: comment }} />
-  );
+  return <div dangerouslySetInnerHTML={{ __html: comment }} />;
 }
 ```
 
@@ -225,9 +225,7 @@ import DOMPurify from "dompurify";
 function CustomerComment({ comment }) {
   const cleanHTML = DOMPurify.sanitize(comment);
 
-  return (
-    <div dangerouslySetInnerHTML={{ __html: cleanHTML }} />
-  );
+  return <div dangerouslySetInnerHTML={{ __html: cleanHTML }} />;
 }
 ```
 
@@ -297,9 +295,9 @@ async function transferMoney(transferData, csrfToken) {
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
-      "X-CSRF-Token": csrfToken
+      "X-CSRF-Token": csrfToken,
     },
-    body: JSON.stringify(transferData)
+    body: JSON.stringify(transferData),
   });
 
   if (!response.ok) {
@@ -411,18 +409,23 @@ Common claims:
 1. **User logs in**
 
    React sends credentials to the authentication endpoint over HTTPS.
+
 2. **Backend validates credentials**
 
    The server verifies the user and authentication requirements.
+
 3. **Backend issues tokens or establishes a session**
 
    It may issue a short-lived access token and a refresh token, or create a server-side session.
+
 4. **Browser stores authentication credentials**
 
    The application follows the chosen secure cookie or token-storage strategy.
+
 5. **Frontend makes authenticated API requests**
 
    The credential is sent using the configured authentication mechanism.
+
 6. **Backend validates each request**
 
    It verifies token integrity, expiry, issuer, audience, and authorization.
@@ -458,8 +461,8 @@ Therefore:
 async function getCustomerProfile(accessToken) {
   const response = await fetch("/api/customer/profile", {
     headers: {
-      Authorization: `Bearer ${accessToken}`
-    }
+      Authorization: `Bearer ${accessToken}`,
+    },
   });
 
   if (!response.ok) {
@@ -506,7 +509,7 @@ The value should be a strong, unpredictable session identifier, not a password o
 Consider:
 
 ```js
-document.cookie
+document.cookie;
 ```
 
 JavaScript cannot read an `HttpOnly` cookie.
@@ -664,18 +667,18 @@ async function getCustomerProfile(req, res) {
 
   if (!customer) {
     return res.status(404).json({
-      message: "Customer not found"
+      message: "Customer not found",
     });
   }
 
   const allowed = await authorizationService.canViewCustomer(
     req.user,
-    customer
+    customer,
   );
 
   if (!allowed) {
     return res.status(403).json({
-      message: "Access denied"
+      message: "Access denied",
     });
   }
 
@@ -707,7 +710,7 @@ React should also handle unexpected responses safely.
 ```js
 async function getInvestments() {
   const response = await fetch("/api/investments", {
-    credentials: "include"
+    credentials: "include",
   });
 
   if (!response.ok) {
@@ -763,7 +766,7 @@ Important rules:
 
 Interview trap
 
- CORS is not authentication or authorization. It does not prevent attackers from directly calling your backend using tools or their own servers. The backend must enforce access control independently.
+CORS is not authentication or authorization. It does not prevent attackers from directly calling your backend using tools or their own servers. The backend must enforce access control independently.
 
 ## **8. Frontend Security Best Practices**
 
@@ -793,7 +796,7 @@ Use frontend environment variables for public configuration only. Keep private c
 
 Example:
 
-```jsx
+```js
 function InvestmentForm() {
   const [amount, setAmount] = useState("");
 
@@ -839,11 +842,7 @@ window.location.href = searchParams.get("redirect");
 A safer approach is to allow only known destinations:
 
 ```js
-const allowedPaths = [
-  "/dashboard",
-  "/profile",
-  "/investments"
-];
+const allowedPaths = ["/dashboard", "/profile", "/investments"];
 
 function safeRedirect(path) {
   if (allowedPaths.includes(path)) {
@@ -864,7 +863,7 @@ Logging out should invalidate the server-side session or refresh-token family, n
 async function logout() {
   const response = await fetch("/api/logout", {
     method: "POST",
-    credentials: "include"
+    credentials: "include",
   });
 
   if (!response.ok) {
@@ -987,7 +986,7 @@ HSTS should be enabled only after confirming HTTPS is correctly configured for t
 
 The interviewer asks:
 
-*How would you secure this application?*
+_How would you secure this application?_
 
 ### **My approach**
 
@@ -1016,9 +1015,9 @@ async function transferMoney(transferData, csrfToken) {
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
-      "X-CSRF-Token": csrfToken
+      "X-CSRF-Token": csrfToken,
     },
-    body: JSON.stringify(transferData)
+    body: JSON.stringify(transferData),
   });
 
   if (!response.ok) {
@@ -1218,4 +1217,3 @@ Only in localStorage
 **Correct answer: On the backend for every protected operation**
 
 Frontend checks can be bypassed. The backend must enforce resource-level authorization.
-

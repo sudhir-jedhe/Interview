@@ -15,7 +15,7 @@ In a controlled component, the form input's value is controlled by the state of 
 
 ### **Example: Simple Controlled Form**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function MyForm() {
@@ -86,7 +86,7 @@ In contrast to controlled components, an **uncontrolled component** does not rel
 
 ### **Example: Simple Uncontrolled Form**
 
-```jsx
+```js
 import React, { useRef } from "react";
 
 function UncontrolledForm() {
@@ -146,7 +146,7 @@ Form validation is an essential part of form handling. With **controlled compone
 
 #### **Example of Form Validation in Controlled Components:**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function ValidatedForm() {

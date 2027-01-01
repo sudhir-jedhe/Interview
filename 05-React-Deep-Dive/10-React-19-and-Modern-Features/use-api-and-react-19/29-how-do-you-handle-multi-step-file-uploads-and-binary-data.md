@@ -12,10 +12,10 @@ The industry-standard pattern is **Two-Phase Binary Staging**:
 
 ```typescript
 // app/actions/upload-wizard.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
-import { uploadToTempStorage, commitTempFile } from '@/lib/storage';
+import { z } from "zod";
+import { uploadToTempStorage, commitTempFile } from "@/lib/storage";
 
 export interface WizardFormState {
   currentStep: number;
@@ -34,15 +34,15 @@ export interface WizardFormState {
 }
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
-const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
+const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "application/pdf"];
 
 export async function processWizardAction(
   prevState: WizardFormState,
-  formData: FormData
+  formData: FormData,
 ): Promise<WizardFormState> {
-  const intent = formData.get('intent') as 'next' | 'back' | 'submit';
+  const intent = formData.get("intent") as "next" | "back" | "submit";
 
-  if (intent === 'back') {
+  if (intent === "back") {
     return {
       ...prevState,
       currentStep: Math.max(1, prevState.currentStep - 1),
@@ -52,11 +52,11 @@ export async function processWizardAction(
 
   // STEP 1: Project Metadata
   if (prevState.currentStep === 1) {
-    const projectName = formData.get('projectName') as string;
+    const projectName = formData.get("projectName") as string;
     if (!projectName || projectName.trim().length < 3) {
       return {
         ...prevState,
-        errors: { projectName: ['Project name must be at least 3 characters'] },
+        errors: { projectName: ["Project name must be at least 3 characters"] },
       };
     }
     return {
@@ -68,7 +68,7 @@ export async function processWizardAction(
 
   // STEP 2: File Upload / Binary Handling
   if (prevState.currentStep === 2) {
-    const file = formData.get('file') as File | null;
+    const file = formData.get("file") as File | null;
 
     // Check if user already uploaded a file and is just clicking "Next"
     if (!file || file.size === 0) {
@@ -77,7 +77,7 @@ export async function processWizardAction(
       }
       return {
         ...prevState,
-        errors: { file: ['Please select a file to upload'] },
+        errors: { file: ["Please select a file to upload"] },
       };
     }
 
@@ -85,13 +85,13 @@ export async function processWizardAction(
     if (file.size > MAX_FILE_SIZE) {
       return {
         ...prevState,
-        errors: { file: ['File size must be under 5MB'] },
+        errors: { file: ["File size must be under 5MB"] },
       };
     }
     if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
       return {
         ...prevState,
-        errors: { file: ['Only JPEG, PNG, or PDF files are supported'] },
+        errors: { file: ["Only JPEG, PNG, or PDF files are supported"] },
       };
     }
 
@@ -117,13 +117,13 @@ export async function processWizardAction(
 
   // STEP 3: Final Review & Permanent Commit
   if (prevState.currentStep === 3) {
-    const notes = formData.get('notes') as string;
+    const notes = formData.get("notes") as string;
 
     if (!prevState.data.fileKey) {
       return {
         ...prevState,
         currentStep: 2,
-        errors: { file: ['File upload is missing or expired'] },
+        errors: { file: ["File upload is missing or expired"] },
       };
     }
 
@@ -150,14 +150,13 @@ export async function processWizardAction(
 
   return prevState;
 }
-
 ```
 
 ---
 
 ### Step 2: Client Wizard Form Component
 
-```tsx
+```js
 // app/components/FileUploadWizard.tsx
 'use client';
 
@@ -217,7 +216,7 @@ export function FileUploadWizard() {
       {state.currentStep === 2 && (
         <div className="space-y-3">
           <label className="block text-sm font-medium">Upload Document / Image</label>
-          
+
           {state.data.fileName && (
             <div className="p-2 bg-gray-50 border rounded text-xs flex justify-between items-center">
               <span>Attached: <strong>{state.data.fileName}</strong></span>
@@ -295,6 +294,6 @@ export function FileUploadWizard() {
 
 ### Core Best Practices for Binary Data in Actions
 
-* **Always Specify `encType="multipart/form-data"`:** Without this attribute on `<form>`, the browser serializes `FormData` as urlencoded text, stripping the binary payload.
-* **Stage, Don't Re-stream:** Never attempt to pass raw `File` or `ArrayBuffer` instances down into component props or storage states across steps. Server Actions should upload immediately and pass back a reference key (`fileKey`).
-* **Handle S3 Direct Upload Alternative for Huge Files (>10MB):** For large binaries, avoid routing bytes through your server action compute instance. Instead, have the Server Action generate a pre-signed S3/GCS PUT URL, upload directly from client JavaScript, and pass the resulting URL into the wizard state.
+- **Always Specify `encType="multipart/form-data"`:** Without this attribute on `<form>`, the browser serializes `FormData` as urlencoded text, stripping the binary payload.
+- **Stage, Don't Re-stream:** Never attempt to pass raw `File` or `ArrayBuffer` instances down into component props or storage states across steps. Server Actions should upload immediately and pass back a reference key (`fileKey`).
+- **Handle S3 Direct Upload Alternative for Huge Files (>10MB):** For large binaries, avoid routing bytes through your server action compute instance. Instead, have the Server Action generate a pre-signed S3/GCS PUT URL, upload directly from client JavaScript, and pass the resulting URL into the wizard state.

@@ -1,11 +1,13 @@
 # What's Wrong With the Dependency Array?
 
-```jsx
+```js
 function Orders({ userId }) {
   const options = { headers: { Authorization: `Bearer ${token}` } };
 
   useEffect(() => {
-    fetch(`/api/orders?user=${userId}`, options).then((r) => r.json()).then(setOrders);
+    fetch(`/api/orders?user=${userId}`, options)
+      .then((r) => r.json())
+      .then(setOrders);
   }, [userId, options]);
 
   // ...

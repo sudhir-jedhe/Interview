@@ -20,9 +20,9 @@ A render prop is a technique for sharing stateful code or UI behaviors between c
 
 ### Purpose
 
-* **Logic Reuse:** Encapsulates stateful logic (mouse tracking, form state, data fetching) in one place.
-* **Separation of Concerns:** Separates **data management** from **UI rendering**.
-* **Flexibility & Composition:** Allows consumers to render completely different UIs using the exact same underlying logic without changing the parent component.
+- **Logic Reuse:** Encapsulates stateful logic (mouse tracking, form state, data fetching) in one place.
+- **Separation of Concerns:** Separates **data management** from **UI rendering**.
+- **Flexibility & Composition:** Allows consumers to render completely different UIs using the exact same underlying logic without changing the parent component.
 
 ---
 
@@ -30,8 +30,8 @@ A render prop is a technique for sharing stateful code or UI behaviors between c
 
 ### Example 1: Named `render` Prop (`MouseTracker`)
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 // 1. Logic Component (tracks mouse coordinates)
 function MouseTracker({ render }) {
@@ -42,7 +42,7 @@ function MouseTracker({ render }) {
   };
 
   return (
-    <div style={{ height: '100vh' }} onMouseMove={handleMouseMove}>
+    <div style={{ height: "100vh" }} onMouseMove={handleMouseMove}>
       {/* Delegates rendering to the function passed via the 'render' prop */}
       {render(position)}
     </div>
@@ -54,12 +54,13 @@ export default function App() {
   return (
     <MouseTracker
       render={({ x, y }) => (
-        <h1>The current mouse position is ({x}, {y})</h1>
+        <h1>
+          The current mouse position is ({x}, {y})
+        </h1>
       )}
     />
   );
 }
-
 ```
 
 ---
@@ -68,8 +69,8 @@ export default function App() {
 
 Passing the function directly between the component tags makes the syntax read more naturally:
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 // Component that handles data fetching logic
 function DataFetcher({ url, children }) {
@@ -95,7 +96,6 @@ function UserProfile() {
     </DataFetcher>
   );
 }
-
 ```
 
 ---
@@ -125,14 +125,13 @@ In modern React, **Custom Hooks** have largely replaced render props for pure lo
 
 Defining an inline function inside JSX creates a new function reference on **every single render** of the parent component:
 
-```jsx
+```js
 // A new anonymous function is created on every render:
 <MouseTracker render={({ x, y }) => <Display x={x} y={y} />} />
-
 ```
 
-* **Impact:** This new function reference breaks optimizations like `React.memo` on the target component because the prop will fail referential equality checks (`oldProp !== newProp`).
-* **Workarounds:**
+- **Impact:** This new function reference breaks optimizations like `React.memo` on the target component because the prop will fail referential equality checks (`oldProp !== newProp`).
+- **Workarounds:**
 
 1. Wrap the inline render function in `useCallback`.
 2. Hoist static render functions outside the component scope.
@@ -150,8 +149,8 @@ Let's look at how both patterns solve the exact same requirement: **tracking win
 
 An HOC is a **pure function that accepts a component and returns a new enhanced component**.
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 // 1. The HOC (Factory Function)
 function withScrollPosition(WrappedComponent) {
@@ -160,8 +159,8 @@ function withScrollPosition(WrappedComponent) {
 
     useEffect(() => {
       const handleScroll = () => setScrollY(window.scrollY);
-      window.addEventListener('scroll', handleScroll);
-      return () => window.removeEventListener('scroll', handleScroll);
+      window.addEventListener("scroll", handleScroll);
+      return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
     // Passes injected scroll state down as a prop, forwarding existing props
@@ -172,7 +171,7 @@ function withScrollPosition(WrappedComponent) {
 // 2. Base UI Component
 function Header({ scrollY, title }) {
   return (
-    <header className={scrollY > 100 ? 'compact' : 'expanded'}>
+    <header className={scrollY > 100 ? "compact" : "expanded"}>
       <h1>{title}</h1>
       <p>Scrolled: {scrollY}px</p>
     </header>
@@ -181,7 +180,6 @@ function Header({ scrollY, title }) {
 
 // 3. Export the Wrapped Component
 export default withScrollPosition(Header);
-
 ```
 
 ---
@@ -190,8 +188,8 @@ export default withScrollPosition(Header);
 
 A Render Prop component **delegates its rendering responsibility to a function prop**.
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 // 1. The Logic Component
 function ScrollTracker({ children }) {
@@ -199,8 +197,8 @@ function ScrollTracker({ children }) {
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Executes children as a function, passing internal state
@@ -212,7 +210,7 @@ export default function App() {
   return (
     <ScrollTracker>
       {(scrollY) => (
-        <header className={scrollY > 100 ? 'compact' : 'expanded'}>
+        <header className={scrollY > 100 ? "compact" : "expanded"}>
           <h1>My Dashboard</h1>
           <p>Scrolled: {scrollY}px</p>
         </header>
@@ -220,19 +218,18 @@ export default function App() {
     </ScrollTracker>
   );
 }
-
 ```
 
 ---
 
 ## 2. Trade-offs & Differences
 
-| Feature / Issue              | Higher-Order Components (HOCs)                                                                                          | Render Props Pattern                                                                                      |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| **How logic is passed**      | Injected invisibly via `props`                                                                                          | Passed explicitly via function parameters                                                                 |
+| Feature / Issue              | Higher-Order Components (HOCs)                                                                                           | Render Props Pattern                                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| **How logic is passed**      | Injected invisibly via `props`                                                                                           | Passed explicitly via function parameters                                                                  |
 | **Prop Naming Collisions**   | ❌ **High Risk:** If two HOCs inject a prop named `scrollY`, the outer HOC silently overrides the inner one.             | ✅ **No Risk:** The consumer explicitly names variables in the function parameter list `(scrollY) => ...`. |
 | **React DevTools Tree**      | ❌ **Wrapper Hell / Nesting:** Creates multiple layers of anonymous wrapper components (`WithScroll(WithAuth(Header))`). | ⚠️ **JSX Nesting:** Adds JSX wrapper tags, but fewer hidden component abstractions in DevTools.            |
-| **Static Composition**       | Composed **outside** the component rendering pipeline at module load time.                                              | Composed **dynamically** inside the JSX rendering flow.                                                   |
+| **Static Composition**       | Composed **outside** the component rendering pipeline at module load time.                                               | Composed **dynamically** inside the JSX rendering flow.                                                    |
 | **Type Safety (TypeScript)** | ❌ Difficult to type accurately due to dynamic prop injection and wrapping.                                              | ✅ Straightforward to type (standard function argument types).                                             |
 
 ---
@@ -243,9 +240,9 @@ export default function App() {
 
 HOCs were the standard approach promoted by major React libraries in the early days:
 
-* **Redux:** `connect(mapStateToProps)(MyComponent)`
-* **React Router v4:** `withRouter(MyComponent)`
-* **Relay / Apollo:** `graphql(query)(MyComponent)`
+- **Redux:** `connect(mapStateToProps)(MyComponent)`
+- **React Router v4:** `withRouter(MyComponent)`
+- **Relay / Apollo:** `graphql(query)(MyComponent)`
 
 **Why HOCs lost popularity:** The "black box" nature of injected props caused severe debugging friction in large applications. Tracking where a prop originated in a component wrapped in 4 different HOCs was tedious.
 
@@ -253,9 +250,9 @@ HOCs were the standard approach promoted by major React libraries in the early d
 
 Render props surged in popularity as a direct alternative to HOCs because they made data flow **explicit and traceable**.
 
-* **Formik:** `<Formik>{(props) => <form ... />}</Formik>`
-* **React Router v5:** `<Route render="{(props)"> <MyComponent {...props}/>} />`
-* **Downshift:** Autocomplete and dropdown UI primitives.
+- **Formik:** `<Formik>{(props) => <form ... />}</Formik>`
+- **React Router v5:** `<Route render="{(props)"> <MyComponent {...props}/>} />`
+- **Downshift:** Autocomplete and dropdown UI primitives.
 
 ---
 
@@ -263,15 +260,15 @@ Render props surged in popularity as a direct alternative to HOCs because they m
 
 Today, both patterns have been largely superseded by **Custom Hooks**, which extract stateful logic into plain functions without adding any UI or component wrapper overhead:
 
-```jsx
+```js
 // Modern Hook Approach
 function useScrollPosition() {
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return scrollY;
@@ -282,18 +279,17 @@ function Header({ title }) {
   const scrollY = useScrollPosition(); // Pure, zero nesting!
 
   return (
-    <header className={scrollY > 100 ? 'compact' : 'expanded'}>
+    <header className={scrollY > 100 ? "compact" : "expanded"}>
       <h1>{title}</h1>
     </header>
   );
 }
-
 ```
 
 ### Is either pattern still relevant today?
 
-* **HOCs:** Rarely used in new code bases. Occasionally seen in top-level page wrappers (e.g., `withAuthGuard(DashboardPage)`).
-* **Render Props:** Still actively used in **Headless UI Component Libraries** (such as *TanStack Virtual*, *Radix UI*, or *React Aria*) where a component owns DOM event listeners or layout calculations but gives the developer total rendering freedom.
+- **HOCs:** Rarely used in new code bases. Occasionally seen in top-level page wrappers (e.g., `withAuthGuard(DashboardPage)`).
+- **Render Props:** Still actively used in **Headless UI Component Libraries** (such as _TanStack Virtual_, _Radix UI_, or _React Aria_) where a component owns DOM event listeners or layout calculations but gives the developer total rendering freedom.
 
 Converting legacy **Render Prop components** or **Higher-Order Components (HOCs)** into modern **Custom Hooks** eliminates component wrapping overhead, avoids prop-name collisions, and makes stateful logic easier to read and test.
 
@@ -307,9 +303,9 @@ Here is a step-by-step migration guide showing how to refactor both patterns.
 
 In the Render Prop approach, the logic is tied to JSX rendering via a function child:
 
-```jsx
+```js
 // ❌ Legacy Render Prop Component
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 function DataFetcher({ url, children }) {
   const [data, setData] = useState(null);
@@ -346,7 +342,6 @@ function UserProfile({ userId }) {
     </DataFetcher>
   );
 }
-
 ```
 
 ---
@@ -359,9 +354,9 @@ To create a Custom Hook:
 2. Rename the function so it starts with `use` (e.g., `useFetch`).
 3. Return the state data directly (as an object or array) instead of calling `children(...)`.
 
-```jsx
+```js
 // ✅ Step 1: Create the Custom Hook
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useFetch(url) {
   const [data, setData] = useState(null);
@@ -385,7 +380,6 @@ export function useFetch(url) {
   // Return raw state instead of rendering JSX
   return { data, loading, error };
 }
-
 ```
 
 ---
@@ -394,7 +388,7 @@ export function useFetch(url) {
 
 Now consume the hook directly inside any functional component—zero extra component nodes or wrapper tags in the React DevTools tree:
 
-```jsx
+```js
 // ✅ Step 2: Consume in Component
 function UserProfile({ userId }) {
   const { data, loading, error } = useFetch(`/api/users/${userId}`);
@@ -404,7 +398,6 @@ function UserProfile({ userId }) {
 
   return <h1>{data.name}</h1>;
 }
-
 ```
 
 ---
@@ -415,9 +408,9 @@ function UserProfile({ userId }) {
 
 In an HOC, state is injected into a wrapped component via props:
 
-```jsx
+```js
 // ❌ Legacy HOC Pattern
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 function withWindowSize(WrappedComponent) {
   return function WithWindowSize(props) {
@@ -431,8 +424,8 @@ function withWindowSize(WrappedComponent) {
         setSize({ width: window.innerWidth, height: window.innerHeight });
       };
 
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
+      window.addEventListener("resize", handleResize);
+      return () => window.removeEventListener("resize", handleResize);
     }, []);
 
     // Injects 'windowSize' as a prop
@@ -451,7 +444,6 @@ function Dashboard({ windowSize, title }) {
 }
 
 export default withWindowSize(Dashboard);
-
 ```
 
 ---
@@ -462,9 +454,9 @@ export default withWindowSize(Dashboard);
 2. Rename the function to start with `use` (e.g., `useWindowSize`).
 3. Return the state directly instead of passing it as a prop.
 
-```jsx
+```js
 // ✅ Step 1: Create the Custom Hook
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useWindowSize() {
   const [size, setSize] = useState({
@@ -477,20 +469,19 @@ export function useWindowSize() {
       setSize({ width: window.innerWidth, height: window.innerHeight });
     };
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return size;
 }
-
 ```
 
 ---
 
 ### After: Clean Usage with Custom Hook
 
-```jsx
+```js
 // ✅ Step 2: Call inside the component directly
 export default function Dashboard({ title }) {
   const windowSize = useWindowSize();
@@ -502,7 +493,6 @@ export default function Dashboard({ title }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -513,7 +503,7 @@ If you have legacy codebases where hundreds of components still consume a Render
 
 **Best Practice:** Re-write the underlying logic as a **Custom Hook first**, then implement the Render Prop or HOC as a lightweight wrapper around that hook:
 
-```jsx
+```js
 // 1. Core Logic (Custom Hook)
 export function useFetch(url) {
   /* ... state & effect logic ... */
@@ -534,12 +524,11 @@ export function withFetch(url) {
     };
   };
 }
-
 ```
 
 This strategy gives you the best of both worlds: modern components can consume `useFetch()` directly, while existing components continue working uninterrupted.
 
-While **Custom Hooks** have largely replaced Render Props for pure state and logic sharing, modern **Headless UI libraries** (such as *Radix UI*, *TanStack Table/Virtual*, *Downshift*, and *React Aria*) heavily combine **Render Props** and **Compound Components** to achieve total visual flexibility without sacrificing complex accessibility (a11y) and keyboard navigation behaviors.
+While **Custom Hooks** have largely replaced Render Props for pure state and logic sharing, modern **Headless UI libraries** (such as _Radix UI_, _TanStack Table/Virtual_, _Downshift_, and _React Aria_) heavily combine **Render Props** and **Compound Components** to achieve total visual flexibility without sacrificing complex accessibility (a11y) and keyboard navigation behaviors.
 
 Here is a detailed look at how these two patterns work together in production today.
 
@@ -549,9 +538,9 @@ Here is a detailed look at how these two patterns work together in production to
 
 A **Headless UI Component** handles all the hard, invisible engineering work:
 
-* ARIA roles and state management (`aria-expanded`, `aria-selected`, `aria-controls`).
-* Complex keyboard interaction (Arrow keys, Escape, Home/End focus trapping).
-* State management (open/closed, active item tracking, selections).
+- ARIA roles and state management (`aria-expanded`, `aria-selected`, `aria-controls`).
+- Complex keyboard interaction (Arrow keys, Escape, Home/End focus trapping).
+- State management (open/closed, active item tracking, selections).
 
 It leaves **100% of the styling, HTML structure, and rendering** to you. To do this seamlessly, it relies on two patterns working in tandem:
 
@@ -566,15 +555,16 @@ Here is a complete, working example of how a modern headless UI library construc
 
 ### The Headless Component Implementation
 
-```jsx
-import React, { createContext, useContext, useState } from 'react';
+```js
+import React, { createContext, useContext, useState } from "react";
 
 // 1. Create Context for state sharing across Compound Components
 const SelectContext = createContext(null);
 
 function useSelectContext() {
   const context = useContext(SelectContext);
-  if (!context) throw new Error('Select sub-components must be rendered within <Select>');
+  if (!context)
+    throw new Error("Select sub-components must be rendered within <Select>");
   return context;
 }
 
@@ -587,7 +577,9 @@ export function Select({ children, defaultValue = null }) {
   const close = () => setIsOpen(false);
 
   return (
-    <SelectContext.Provider value={{ isOpen, toggle, close, selectedValue, setSelectedValue }}>
+    <SelectContext.Provider
+      value={{ isOpen, toggle, close, selectedValue, setSelectedValue }}
+    >
       <div className="headless-select-container">{children}</div>
     </SelectContext.Provider>
   );
@@ -598,9 +590,10 @@ Select.Trigger = function SelectTrigger({ children }) {
   const { isOpen, toggle, selectedValue } = useSelectContext();
 
   // If children is a function, execute it as a Render Prop!
-  const renderedContent = typeof children === 'function' 
-    ? children({ isOpen, selectedValue }) 
-    : children;
+  const renderedContent =
+    typeof children === "function"
+      ? children({ isOpen, selectedValue })
+      : children;
 
   return (
     <button
@@ -619,7 +612,11 @@ Select.List = function SelectList({ children }) {
   const { isOpen } = useSelectContext();
   if (!isOpen) return null;
 
-  return <ul className="select-dropdown-menu" role="listbox">{children}</ul>;
+  return (
+    <ul className="select-dropdown-menu" role="listbox">
+      {children}
+    </ul>
+  );
 };
 
 // 5. Option Item Sub-Component (Uses Render Prop)
@@ -632,9 +629,8 @@ Select.Item = function SelectItem({ value, children }) {
     close();
   };
 
-  const renderedContent = typeof children === 'function'
-    ? children({ isSelected })
-    : children;
+  const renderedContent =
+    typeof children === "function" ? children({ isSelected }) : children;
 
   return (
     <li
@@ -647,7 +643,6 @@ Select.Item = function SelectItem({ value, children }) {
     </li>
   );
 };
-
 ```
 
 ---
@@ -656,7 +651,7 @@ Select.Item = function SelectItem({ value, children }) {
 
 Because of the Render Props and Compound Component pattern, consumer code looks clean, declarative, and allows custom Tailwind classes or CSS conditional styling based on internal state:
 
-```jsx
+```js
 export default function App() {
   return (
     <Select defaultValue="dark">
@@ -665,7 +660,11 @@ export default function App() {
         {({ isOpen, selectedValue }) => (
           <div className="flex items-center justify-between p-2 border rounded">
             <span>Theme: {selectedValue}</span>
-            <span className={`transform transition ${isOpen ? 'rotate-180' : ''}`}>▼</span>
+            <span
+              className={`transform transition ${isOpen ? "rotate-180" : ""}`}
+            >
+              ▼
+            </span>
           </div>
         )}
       </Select.Trigger>
@@ -674,16 +673,20 @@ export default function App() {
       <Select.List>
         <Select.Item value="light">
           {({ isSelected }) => (
-            <div className={`p-2 ${isSelected ? 'bg-blue-500 text-white' : 'bg-white'}`}>
-              ☀️ Light Mode {isSelected && '✓'}
+            <div
+              className={`p-2 ${isSelected ? "bg-blue-500 text-white" : "bg-white"}`}
+            >
+              ☀️ Light Mode {isSelected && "✓"}
             </div>
           )}
         </Select.Item>
 
         <Select.Item value="dark">
           {({ isSelected }) => (
-            <div className={`p-2 ${isSelected ? 'bg-blue-500 text-white' : 'bg-white'}`}>
-              🌙 Dark Mode {isSelected && '✓'}
+            <div
+              className={`p-2 ${isSelected ? "bg-blue-500 text-white" : "bg-white"}`}
+            >
+              🌙 Dark Mode {isSelected && "✓"}
             </div>
           )}
         </Select.Item>
@@ -691,14 +694,13 @@ export default function App() {
     </Select>
   );
 }
-
 ```
 
 ---
 
 ## 3. Why This Hybrid Approach Outperforms Pure Hooks
 
-You might wonder: *If Custom Hooks exist, why don't headless libraries use ONLY hooks?*
+You might wonder: _If Custom Hooks exist, why don't headless libraries use ONLY hooks?_
 
 Consider TanStack Table (`useReactTable`) vs Radix UI (`<Dialog.Root>`):
 
@@ -728,7 +730,7 @@ Components like Modals or Tooltips need to render into `document.body` via a Rea
 With custom hooks, you must manually spread props (`<button {...getTriggerProps()}>`).
 With Headless Compound Components, the ARIA wiring happens **inside** `Select.Trigger`, keeping the user's JSX code clean while exposing state via Render Props.
 
-*********************
+---
 
 Your notes provide a strong overview of the **Render Props pattern**, including its relationship with HOCs, custom Hooks, and headless UI architecture.
 
@@ -736,10 +738,10 @@ For a Senior React Developer interview, I would keep the main concept but correc
 
 The most important distinction is:
 
-* **Render Props:** Share logic by passing a function that decides what UI to render.
-* **HOC:** Share behavior by wrapping a component and returning an enhanced component.
-* **Custom Hook:** Share stateful logic without introducing another component wrapper.
-* **Compound Components:** Organize related UI components around a shared API and state.
+- **Render Props:** Share logic by passing a function that decides what UI to render.
+- **HOC:** Share behavior by wrapping a component and returning an enhanced component.
+- **Custom Hook:** Share stateful logic without introducing another component wrapper.
+- **Compound Components:** Organize related UI components around a shared API and state.
 
 # **1. What are Render Props?**
 
@@ -749,26 +751,21 @@ The function can receive internal state, calculated values, or event handlers.
 
 For example:
 
-```jsx
-
+```js
 function MouseTracker({ render }) {
   const [position, setPosition] = useState({
     x: 0,
-    y: 0
+    y: 0,
   });
 
   function handleMouseMove(event) {
     setPosition({
       x: event.clientX,
-      y: event.clientY
+      y: event.clientY,
     });
   }
 
-  return (
-    <div onMouseMove={handleMouseMove}>
-      {render(position)}
-    </div>
-  );
+  return <div onMouseMove={handleMouseMove}>{render(position)}</div>;
 }
 
 function App() {
@@ -782,7 +779,6 @@ function App() {
     />
   );
 }
-
 ```
 
 **Execution flow:**
@@ -802,17 +798,13 @@ There are two common styles.
 **A. Named render prop**
 
 ```javascript
-<DataProvider
-  render={(data) => <UserProfile user={data} />}
-/>
+<DataProvider render={(data) => <UserProfile user={data} />} />
 ```
 
 **B. Function as children (FACC)**
 
 ```javascript
-<DataProvider>
-  {(data) => <UserProfile user={data} />}
-</DataProvider>
+<DataProvider>{(data) => <UserProfile user={data} />}</DataProvider>
 ```
 
 Both are Render Props patterns. The function doesn't have to be named `render`.
@@ -838,9 +830,7 @@ This is particularly important for senior interviews.
 **Render Props**
 
 ```javascript
-<ScrollTracker>
-  {(scrollY) => <Header scrollY={scrollY} />}
-</ScrollTracker>
+<ScrollTracker>{(scrollY) => <Header scrollY={scrollY} />}</ScrollTracker>
 ```
 
 **HOC**
@@ -861,9 +851,9 @@ function Header() {
 
 ### **Which one should you choose?**
 
-* Use a custom Hook when you only need to share stateful logic.
-* Use Render Props when consumers need control over rendering through a function.
-* Use an HOC when you need to enhance or wrap existing components, particularly when integrating with established APIs.
+- Use a custom Hook when you only need to share stateful logic.
+- Use Render Props when consumers need control over rendering through a function.
+- Use an HOC when you need to enhance or wrap existing components, particularly when integrating with established APIs.
 
 Render Props and HOCs are not obsolete. They are simply less commonly needed for ordinary logic reuse now that Hooks exist.
 
@@ -876,9 +866,7 @@ These are the points I would be careful about in an interview.
 Your performance observation is valid, but the impact needs more precision.
 
 ```javascript
-<MouseTracker
-  render={(position) => <Display position={position} />}
-/>
+<MouseTracker render={(position) => <Display position={position} />} />
 ```
 
 A new function is created whenever the parent renders.
@@ -887,16 +875,16 @@ However, this does **not automatically cause a performance problem**.
 
 It matters when:
 
-* A memoized component receives the function as a prop.
-* The component uses function identity to decide whether to skip rendering.
-* The function is passed further down to memoized children.
+- A memoized component receives the function as a prop.
+- The component uses function identity to decide whether to skip rendering.
+- The function is passed further down to memoized children.
 
 You can stabilize the function with `useCallback`:
 
-```jsx
+```js
 const renderPosition = useCallback(
   (position) => <Display position={position} />,
-  []
+  [],
 );
 
 return <MouseTracker render={renderPosition} />;
@@ -926,9 +914,9 @@ The order of spread props matters.
 
 Your notes mention wrapper overhead. More precisely:
 
-* Render Props introduce an additional React component in the component tree.
-* They don't necessarily introduce an additional DOM element.
-* A Render Prop component can return a Fragment or the result of its render function directly.
+- Render Props introduce an additional React component in the component tree.
+- They don't necessarily introduce an additional DOM element.
+- A Render Prop component can return a Fragment or the result of its render function directly.
 
 For example:
 
@@ -958,9 +946,7 @@ For example, Radix Dialog commonly uses:
 ```html
 <Dialog.Root>
   <Dialog.Trigger>Open</Dialog.Trigger>
-  <Dialog.Content>
-    Dialog content
-  </Dialog.Content>
+  <Dialog.Content> Dialog content </Dialog.Content>
 </Dialog.Root>
 ```
 
@@ -974,20 +960,19 @@ Your DataFetcher example is useful, but it needs some production improvements.
 
 The original example has a few issues:
 
-* It doesn't check `response.ok`.
-* It doesn't cancel an outdated request when the URL changes.
-* It doesn't handle stale data carefully.
-* It assumes `children` is always a function.
+- It doesn't check `response.ok`.
+- It doesn't cancel an outdated request when the URL changes.
+- It doesn't handle stale data carefully.
+- It assumes `children` is always a function.
 
 Here is an improved version:
 
 ```javascript
-
 function DataFetcher({ url, children }) {
   const [state, setState] = useState({
     data: null,
     loading: true,
-    error: null
+    error: null,
   });
 
   useEffect(() => {
@@ -997,12 +982,12 @@ function DataFetcher({ url, children }) {
       setState({
         data: null,
         loading: true,
-        error: null
+        error: null,
       });
 
       try {
         const response = await fetch(url, {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -1014,7 +999,7 @@ function DataFetcher({ url, children }) {
         setState({
           data: result,
           loading: false,
-          error: null
+          error: null,
         });
       } catch (error) {
         if (error.name === "AbortError") return;
@@ -1022,7 +1007,7 @@ function DataFetcher({ url, children }) {
         setState({
           data: null,
           loading: false,
-          error
+          error,
         });
       }
     }
@@ -1034,7 +1019,6 @@ function DataFetcher({ url, children }) {
 
   return children(state);
 }
-
 ```
 
 Usage:
@@ -1064,19 +1048,18 @@ Your migration approach is correct, with one important principle:
 
 **Extract the underlying logic first, then let different APIs consume it.**
 
-```jsx
-
+```js
 function useMousePosition() {
   const [position, setPosition] = useState({
     x: 0,
-    y: 0
+    y: 0,
   });
 
   useEffect(() => {
     function handleMouseMove(event) {
       setPosition({
         x: event.clientX,
-        y: event.clientY
+        y: event.clientY,
       });
     }
 
@@ -1094,9 +1077,12 @@ function useMousePosition() {
 function MouseDisplay() {
   const { x, y } = useMousePosition();
 
-  return <h2>{x}, {y}</h2>;
+  return (
+    <h2>
+      {x}, {y}
+    </h2>
+  );
 }
-
 ```
 
 A custom Hook shares the stateful logic, but each component calling it gets its own Hook state. It does not automatically share one common state instance between multiple components.
@@ -1120,13 +1106,11 @@ Here are practical examples that are useful in senior interviews.
 
 One particularly useful case is a reusable autocomplete component:
 
-```jsx
+```js
 <Autocomplete
   items={users}
   renderItem={(user, isSelected) => (
-    <div className={isSelected ? "active" : ""}>
-      {user.name}
-    </div>
+    <div className={isSelected ? "active" : ""}>{user.name}</div>
   )}
 />
 ```

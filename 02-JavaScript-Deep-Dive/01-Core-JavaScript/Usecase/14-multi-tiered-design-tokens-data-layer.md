@@ -29,7 +29,7 @@ Never hardcode values like `red` or `#FF0000` into your components. A robust des
 ```
 
 - **Tier 1: Primitive Tokens (Option Layer):** Global raw values (`brand-red: #ef4444`, `spacing-4: 1rem`). These are strictly **private** and never used directly in components.
-- **Tier 2: Semantic Tokens (Decision Layer):** Maps values to *intent* (`color-danger`, `color-bg-surface`, `border-radius-card`).
+- **Tier 2: Semantic Tokens (Decision Layer):** Maps values to _intent_ (`color-danger`, `color-bg-surface`, `border-radius-card`).
 - **Tier 3: Component Tokens:** Component-specific bindings (`button-danger-bg: var(--color-danger)`).
 
 ---
@@ -40,7 +40,7 @@ Building accessible components from scratch (handling keyboard navigation, ARIA 
 
 Using headless libraries like **Radix UI** or **Headless UI** provides unstyled, accessible primitives out of the box.
 
-```tsx
+```js
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 
 // Radix handles focus management, escape keys, and ARIA attributes
@@ -84,7 +84,7 @@ Rigid components that pack all logic into massive prop lists (`<Form hasSubmitBu
 
 ### Bad: Monolithic Rigid Props
 
-```tsx
+```js
 // ❌ Rigid: Hard to extend, messy conditional logic
 <CustomInput label="Email" error="Invalid email" icon="mail" isRequired />
 ```
@@ -93,7 +93,7 @@ Rigid components that pack all logic into massive prop lists (`<Form hasSubmitBu
 
 Break UI components down into small, composable building blocks that share implicit state via React Context:
 
-```tsx
+```js
 // ✅ Flexible: Fully customizable layout and accessibility bindings
 <Form.Field name="email">
   <Form.Label>Email Address</Form.Label>

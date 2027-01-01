@@ -4,7 +4,7 @@ You're converting a product page to use React Server Components for performance.
 
 **Approach:** Split the concerns: keep the page itself a Server Component that fetches data directly, and extract the interactive button into its own file marked `"use client"`, passing down only the plain-data props it needs (not functions or non-serializable values from the server).
 
-```jsx
+```js
 // ProductPage.jsx (Server Component, default in an RSC framework)
 async function ProductPage({ id }) {
   const product = await db.products.findById(id);
@@ -18,7 +18,7 @@ async function ProductPage({ id }) {
 }
 
 // WishlistButton.jsx (Client Component)
-"use client";
+("use client");
 function WishlistButton({ productId }) {
   const [added, setAdded] = useState(false);
 
@@ -30,7 +30,11 @@ function WishlistButton({ productId }) {
     });
   }
 
-  return <button onClick={handleClick}>{added ? "Saved" : "Save to wishlist"}</button>;
+  return (
+    <button onClick={handleClick}>
+      {added ? "Saved" : "Save to wishlist"}
+    </button>
+  );
 }
 ```
 

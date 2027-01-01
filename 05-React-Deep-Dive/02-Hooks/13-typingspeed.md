@@ -10,11 +10,11 @@ Features:
 ✅ Auto-focus input  
 ✅ Clean architecture for interview discussions
 
-***
+---
 
 ## TypingSpeedTest.tsx
 
-```tsx
+```js
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./TypingSpeedTest.css";
 
@@ -177,7 +177,7 @@ export default function TypingSpeedTest() {
 }
 ```
 
-***
+---
 
 ## TypingSpeedTest.css
 
@@ -234,11 +234,11 @@ button {
 }
 ```
 
-***
+---
 
 ## App.tsx
 
-```tsx
+```js
 import TypingSpeedTest from "./TypingSpeedTest";
 
 export default function App() {
@@ -246,24 +246,24 @@ export default function App() {
 }
 ```
 
-***
+---
 
 ## Interview Enhancements
 
 For a Senior Frontend interview, mention:
 
-* Virtualised rendering for large text passages
-* Multiple difficulty levels
-* Real-time WPM graph
-* Caret positioning
-* Backspace tracking
-* Mistake heatmap
-* Leaderboard API
-* LocalStorage persistence
-* Custom Hook (`useTypingTest`)
-* Context API / Zustand state management
-* Analytics tracking
-* Accessibility (`aria-live`, screen reader support)
+- Virtualised rendering for large text passages
+- Multiple difficulty levels
+- Real-time WPM graph
+- Caret positioning
+- Backspace tracking
+- Mistake heatmap
+- Leaderboard API
+- LocalStorage persistence
+- Custom Hook (`useTypingTest`)
+- Context API / Zustand state management
+- Analytics tracking
+- Accessibility (`aria-live`, screen reader support)
 
 ### WPM Formula
 

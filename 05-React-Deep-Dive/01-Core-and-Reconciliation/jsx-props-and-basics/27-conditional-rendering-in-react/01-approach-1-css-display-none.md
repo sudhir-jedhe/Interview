@@ -1,6 +1,6 @@
 ### **Approach 1: CSS **`display: none`
 
-```jsx
+```js
 function App() {
   const [show, setShow] = useState(true);
 
@@ -10,13 +10,10 @@ function App() {
         <UserForm />
       </div>
 
-      <button onClick={() => setShow(!show)}>
-        Toggle Form
-      </button>
+      <button onClick={() => setShow(!show)}>Toggle Form</button>
     </>
   );
 }
 ```
 
 Because `UserForm` remains mounted, its local state is preserved.
-

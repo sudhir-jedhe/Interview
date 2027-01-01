@@ -38,15 +38,14 @@ Image 3
 
 The implementation uses:
 
-```jsx
+```js
 window.addEventListener("keydown", handleKeyDown);
 ```
 
 and updates:
 
-```jsx
+```js
 setCurrentIndex(...)
 ```
 
 ---
-

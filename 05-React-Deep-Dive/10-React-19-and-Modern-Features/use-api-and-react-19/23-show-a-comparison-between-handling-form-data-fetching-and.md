@@ -14,7 +14,7 @@ We need to handle the form input, trigger an async network request, display a pe
 
 In React 18, you must manually manage loading states, handle event object preventions, set up `try/catch/finally` blocks, and pass loading states down through prop drilling (or custom wrappers) to child components.
 
-```tsx
+```js
 // React 18: ProfileForm.tsx
 import React, { useState } from 'react';
 
@@ -84,7 +84,7 @@ function SubmitButton({ isPending }: { isPending: boolean }) {
 
 React 19 native **Actions** take over the lifecycle. `useActionState` manages the returned state and pending status automatically, `FormData` is passed directly, and child components read the pending status directly via `useFormStatus` without props.
 
-```tsx
+```js
 // React 19: ProfileForm.tsx
 import React, { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
@@ -164,10 +164,10 @@ function SubmitButton() {
 
 When adding **Optimistic UI updates** (showing the change immediately before the server responds):
 
-* **React 18:** Requires maintaining duplicate temporary state variables, writing custom rollback handlers inside `.catch()`, and manually syncing local state when the API request finishes.
-* **React 19:** `useOptimistic` encapsulates this in two lines:
+- **React 18:** Requires maintaining duplicate temporary state variables, writing custom rollback handlers inside `.catch()`, and manually syncing local state when the API request finishes.
+- **React 19:** `useOptimistic` encapsulates this in two lines:
 
-```tsx
+```js
 // React 19 Optimistic Pattern
 const [optimisticName, setOptimisticName] = useOptimistic(
   realName,

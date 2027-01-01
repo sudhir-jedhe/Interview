@@ -22,7 +22,6 @@ function showUser() {
 
 showUser();
 console.log(name); // "Global Alice"
-
 ```
 
 ---
@@ -31,8 +30,8 @@ console.log(name); // "Global Alice"
 
 #### 1. Valid Shadowing Patterns
 
-| Outer Scope     | Inner Scope      | Valid?    | Why                                                                 |
-| --------------- | ---------------- | --------- | ------------------------------------------------------------------- |
+| Outer Scope     | Inner Scope      | Valid?     | Why                                                                 |
+| --------------- | ---------------- | ---------- | ------------------------------------------------------------------- |
 | `var`           | `let` / `const`  | ✅ **Yes** | Block-scoped declaration is confined inside the block.              |
 | `let` / `const` | `let` / `const`  | ✅ **Yes** | Inner block creates an isolated lexical scope.                      |
 | `var`           | `var` (Function) | ✅ **Yes** | Inner `var` is bound to the child function's `VariableEnvironment`. |
@@ -42,10 +41,9 @@ console.log(name); // "Global Alice"
 var status = "active";
 {
   let status = "pending"; // ✅ OK: status is scoped to this block
-  console.log(status);   // "pending"
+  console.log(status); // "pending"
 }
-console.log(status);     // "active"
-
+console.log(status); // "active"
 ```
 
 ---
@@ -58,10 +56,9 @@ You **cannot** shadow an outer `let` or `const` using a `var` within the same fu
 let count = 10;
 
 {
-  var count = 20; 
+  var count = 20;
   // ❌ SyntaxError: Identifier 'count' has already been declared
 }
-
 ```
 
 **Why this fails:** `var` does not respect block scopes `{}` and hoists directly to the enclosing function or global scope. Because `let count` already occupies that same function/global lexical environment, the hoisted `var count` causes a compile-time collision.
@@ -83,17 +80,15 @@ function calculate(total) {
 }
 
 calculate(100);
-
 ```
 
 However, redeclaring a parameter using `let` or `const` at the top level of the function body produces an error:
 
 ```javascript
 function greet(user) {
-  let user = "Alice"; 
+  let user = "Alice";
   // ❌ SyntaxError: Identifier 'user' has already been declared
 }
-
 ```
 
 ---
@@ -315,7 +310,7 @@ console.log(count); // 10
 
 ### **Scenario 1: Shadowing in a React component**
 
-```jsx
+```js
 function UserProfile() {
   const user = "Admin";
 
@@ -341,10 +336,7 @@ The `user` variable inside `displayUser` shadows the component-level `user` vari
 ### **Scenario 2: Shadowing in array callbacks**
 
 ```js
-const users = [
-  { name: "John" },
-  { name: "David" }
-];
+const users = [{ name: "John" }, { name: "David" }];
 
 const name = "Admin";
 
@@ -363,7 +355,7 @@ The callback's `name` declaration shadows the outer `name` only within the callb
 
 Consider this React example:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -379,12 +371,8 @@ function Counter() {
   return (
     <>
       <p>{count}</p>
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
-      <button onClick={handleClick}>
-        Display
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+      <button onClick={handleClick}>Display</button>
     </>
   );
 }
@@ -459,8 +447,8 @@ Try predicting the output before revealing the answer.
 
 let value = 10;\
 function test() {\
-  let value = 20;\
-  console.log(value);\
+ let value = 20;\
+ console.log(value);\
 }\
 test();\
 console.log(value);
@@ -475,7 +463,7 @@ Hide answer
 
 var price = 100;\
 {\
-  let price = 200;\
+ let price = 200;\
 }\
 console.log(price);
 
@@ -489,7 +477,7 @@ Hide answer
 
 let amount = 100;\
 {\
-  var amount = 200;\
+ var amount = 200;\
 }
 
 **Answer**
@@ -502,8 +490,8 @@ Hide answer
 
 const user = 'Admin';\
 function display() {\
-  console.log(user);\
-  const user = 'Customer';\
+ console.log(user);\
+ const user = 'Customer';\
 }\
 display();
 
@@ -517,10 +505,10 @@ Hide answer
 
 const count = 10;\
 function outer() {\
-  const count = 20;\
-  return function inner() {\
-    console.log(count);\
-  };\
+ const count = 20;\
+ return function inner() {\
+ console.log(count);\
+ };\
 }\
 outer()();
 

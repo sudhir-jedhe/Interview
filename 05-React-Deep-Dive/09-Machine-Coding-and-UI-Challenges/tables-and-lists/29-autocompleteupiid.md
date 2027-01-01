@@ -1,4 +1,4 @@
-```jsx
+```js
 import React, { useState } from "react";
 
 const UpiAutoComplete = ({ upiIds }) => {
@@ -61,7 +61,7 @@ const UpiAutoComplete = ({ upiIds }) => {
 export default UpiAutoComplete;
 ```
 
-*************************
+---
 
 Your UPI autocomplete component is a good starting point for a React machine-coding round. It handles basic filtering and suggestion selection.
 
@@ -93,8 +93,7 @@ This implementation supports:
 - Duplicate-free suggestions.
 - Configurable result limit.
 
-```jsx
-
+```js
 import React, { useMemo, useState, useRef, useEffect } from "react";
 
 const UpiAutoComplete = ({ upiIds = [], maxResults = 10 }) => {
@@ -113,9 +112,7 @@ const UpiAutoComplete = ({ upiIds = [], maxResults = 10 }) => {
     if (!query) return [];
 
     return [...new Set(upiIds)]
-      .filter((upiId) =>
-        upiId.toLowerCase().includes(query)
-      )
+      .filter((upiId) => upiId.toLowerCase().includes(query))
       .slice(0, maxResults);
   }, [upiIds, inputValue, maxResults]);
 
@@ -134,10 +131,7 @@ const UpiAutoComplete = ({ upiIds = [], maxResults = 10 }) => {
     document.addEventListener("mousedown", handleOutsideClick);
 
     return () => {
-      document.removeEventListener(
-        "mousedown",
-        handleOutsideClick
-      );
+      document.removeEventListener("mousedown", handleOutsideClick);
     };
   }, []);
 
@@ -162,9 +156,7 @@ const UpiAutoComplete = ({ upiIds = [], maxResults = 10 }) => {
 
       setIsOpen(true);
       setActiveIndex((current) =>
-        current >= filteredUpiIds.length - 1
-          ? 0
-          : current + 1
+        current >= filteredUpiIds.length - 1 ? 0 : current + 1,
       );
     }
 
@@ -175,9 +167,7 @@ const UpiAutoComplete = ({ upiIds = [], maxResults = 10 }) => {
 
       setIsOpen(true);
       setActiveIndex((current) =>
-        current <= 0
-          ? filteredUpiIds.length - 1
-          : current - 1
+        current <= 0 ? filteredUpiIds.length - 1 : current - 1,
       );
     }
 
@@ -205,9 +195,7 @@ const UpiAutoComplete = ({ upiIds = [], maxResults = 10 }) => {
         aria-expanded={isOpen && filteredUpiIds.length > 0}
         aria-controls={listboxId}
         aria-activedescendant={
-          activeIndex >= 0
-            ? `upi-option-${activeIndex}`
-            : undefined
+          activeIndex >= 0 ? `upi-option-${activeIndex}` : undefined
         }
         value={inputValue}
         onChange={handleChange}
@@ -228,9 +216,7 @@ const UpiAutoComplete = ({ upiIds = [], maxResults = 10 }) => {
                 key={upiId}
                 role="option"
                 aria-selected={activeIndex === index}
-                className={
-                  activeIndex === index ? "active" : ""
-                }
+                className={activeIndex === index ? "active" : ""}
                 onMouseDown={(event) => {
                   // Prevent input blur before selection.
                   event.preventDefault();
@@ -241,9 +227,7 @@ const UpiAutoComplete = ({ upiIds = [], maxResults = 10 }) => {
               </li>
             ))
           ) : (
-            <li role="presentation">
-              No suggestions found
-            </li>
+            <li role="presentation">No suggestions found</li>
           )}
         </ul>
       )}
@@ -252,7 +236,6 @@ const UpiAutoComplete = ({ upiIds = [], maxResults = 10 }) => {
 };
 
 export default UpiAutoComplete;
-
 ```
 
 # **3. How keyboard navigation works**

@@ -6,12 +6,23 @@ Building an enterprise data table engine from scratch requires modular architect
 
 ```typescript
 // types/table.ts
-export type ColumnPin = 'left' | 'right' | false;
+export type ColumnPin = "left" | "right" | false;
 
 export type FilterOperator =
-  | 'fuzzy' | 'contains' | 'startsWith' | 'endsWith'
-  | 'equals' | 'notEquals' | 'between' | 'betweenInclusive'
-  | 'gt' | 'gte' | 'lt' | 'lte' | 'empty' | 'notEmpty';
+  | "fuzzy"
+  | "contains"
+  | "startsWith"
+  | "endsWith"
+  | "equals"
+  | "notEquals"
+  | "between"
+  | "betweenInclusive"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "empty"
+  | "notEmpty";
 
 export interface FilterCondition {
   operator: FilterOperator;
@@ -45,11 +56,10 @@ export interface TableState<T> {
   columnVisibility: Record<string, boolean>;
   columnPinning: Record<string, ColumnPin>;
   grouping: string[];
-  theme: 'light' | 'dark' | 'corporate';
+  theme: "light" | "dark" | "corporate";
   pageIndex: number;
   pageSize: number;
 }
-
 ```
 
 ---
@@ -58,7 +68,7 @@ export interface TableState<T> {
 
 ```typescript
 // utils/filters.ts
-import { FilterOperator, FilterCondition } from '../types/table';
+import { FilterOperator, FilterCondition } from "../types/table";
 
 export function fuzzyMatch(pattern: string, text: string): boolean {
   pattern = pattern.toLowerCase();
@@ -72,48 +82,69 @@ export function fuzzyMatch(pattern: string, text: string): boolean {
   return pIdx === pattern.length;
 }
 
-export function evaluateFilter(cellValue: any, filter: FilterCondition): boolean {
+export function evaluateFilter(
+  cellValue: any,
+  filter: FilterCondition,
+): boolean {
   const { operator, value, endValue } = filter;
-  const isNil = cellValue === null || cellValue === undefined || cellValue === '';
+  const isNil =
+    cellValue === null || cellValue === undefined || cellValue === "";
 
   switch (operator) {
-    case 'empty':
+    case "empty":
       return isNil;
-    case 'notEmpty':
+    case "notEmpty":
       return !isNil;
-    case 'fuzzy':
+    case "fuzzy":
       return isNil ? false : fuzzyMatch(String(value), String(cellValue));
-    case 'contains':
-      return isNil ? false : String(cellValue).toLowerCase().includes(String(value).toLowerCase());
-    case 'startsWith':
-      return isNil ? false : String(cellValue).toLowerCase().startsWith(String(value).toLowerCase());
-    case 'endsWith':
-      return isNil ? false : String(cellValue).toLowerCase().endsWith(String(value).toLowerCase());
-    case 'equals':
-      return cellValue === value || String(cellValue).toLowerCase() === String(value).toLowerCase();
-    case 'notEquals':
-      return cellValue !== value && String(cellValue).toLowerCase() !== String(value).toLowerCase();
-    case 'between': {
-      const v = Number(cellValue), s = Number(value), e = Number(endValue);
+    case "contains":
+      return isNil
+        ? false
+        : String(cellValue).toLowerCase().includes(String(value).toLowerCase());
+    case "startsWith":
+      return isNil
+        ? false
+        : String(cellValue)
+            .toLowerCase()
+            .startsWith(String(value).toLowerCase());
+    case "endsWith":
+      return isNil
+        ? false
+        : String(cellValue).toLowerCase().endsWith(String(value).toLowerCase());
+    case "equals":
+      return (
+        cellValue === value ||
+        String(cellValue).toLowerCase() === String(value).toLowerCase()
+      );
+    case "notEquals":
+      return (
+        cellValue !== value &&
+        String(cellValue).toLowerCase() !== String(value).toLowerCase()
+      );
+    case "between": {
+      const v = Number(cellValue),
+        s = Number(value),
+        e = Number(endValue);
       return !isNaN(v) && v > s && v < e;
     }
-    case 'betweenInclusive': {
-      const v = Number(cellValue), s = Number(value), e = Number(endValue);
+    case "betweenInclusive": {
+      const v = Number(cellValue),
+        s = Number(value),
+        e = Number(endValue);
       return !isNaN(v) && v >= s && v <= e;
     }
-    case 'gt':
+    case "gt":
       return Number(cellValue) > Number(value);
-    case 'gte':
+    case "gte":
       return Number(cellValue) >= Number(value);
-    case 'lt':
+    case "lt":
       return Number(cellValue) < Number(value);
-    case 'lte':
+    case "lte":
       return Number(cellValue) <= Number(value);
     default:
       return true;
   }
 }
-
 ```
 
 ---
@@ -122,32 +153,44 @@ export function evaluateFilter(cellValue: any, filter: FilterCondition): boolean
 
 ```typescript
 // hooks/useTableEngine.ts
-import { useState, useMemo, useCallback } from 'react';
-import { ColumnDef, TableState, FilterCondition } from '../types/table';
-import { evaluateFilter } from '../utils/filters';
+import { useState, useMemo, useCallback } from "react";
+import { ColumnDef, TableState, FilterCondition } from "../types/table";
+import { evaluateFilter } from "../utils/filters";
 
 export function useTableEngine<T extends { id: string | number }>(
   initialData: T[],
-  initialColumns: ColumnDef<T>[]
+  initialColumns: ColumnDef<T>[],
 ) {
   const [data, setData] = useState<T[]>(initialData);
   const [columns, setColumns] = useState<ColumnDef<T>[]>(initialColumns);
-  const [selectedRowIds, setSelectedRowIds] = useState<Set<string | number>>(new Set());
-  const [sorting, setSorting] = useState<{ columnId: string; desc: boolean }[]>([]);
+  const [selectedRowIds, setSelectedRowIds] = useState<Set<string | number>>(
+    new Set(),
+  );
+  const [sorting, setSorting] = useState<{ columnId: string; desc: boolean }[]>(
+    [],
+  );
   const [filters, setFilters] = useState<Record<string, FilterCondition>>({});
-  const [globalSearch, setGlobalSearch] = useState('');
-  const [columnOrder, setColumnOrder] = useState<string[]>(initialColumns.map((c) => c.id));
-  const [columnVisibility, setColumnVisibility] = useState<Record<string, boolean>>({});
-  const [columnPinning, setColumnPinning] = useState<Record<string, 'left' | 'right' | false>>({});
+  const [globalSearch, setGlobalSearch] = useState("");
+  const [columnOrder, setColumnOrder] = useState<string[]>(
+    initialColumns.map((c) => c.id),
+  );
+  const [columnVisibility, setColumnVisibility] = useState<
+    Record<string, boolean>
+  >({});
+  const [columnPinning, setColumnPinning] = useState<
+    Record<string, "left" | "right" | false>
+  >({});
   const [grouping, setGrouping] = useState<string[]>([]);
   const [pageIndex, setPageIndex] = useState(0);
   const [pageSize, setPageSize] = useState(10);
-  const [theme, setTheme] = useState<'light' | 'dark' | 'corporate'>('light');
+  const [theme, setTheme] = useState<"light" | "dark" | "corporate">("light");
 
   // CRUD Operations
   const addRow = useCallback((row: T) => setData((prev) => [row, ...prev]), []);
   const updateRow = useCallback((id: string | number, updated: Partial<T>) => {
-    setData((prev) => prev.map((r) => (r.id === id ? { ...r, ...updated } : r)));
+    setData((prev) =>
+      prev.map((r) => (r.id === id ? { ...r, ...updated } : r)),
+    );
   }, []);
   const deleteRow = useCallback((id: string | number) => {
     setData((prev) => prev.filter((r) => r.id !== id));
@@ -171,13 +214,15 @@ export function useTableEngine<T extends { id: string | number }>(
     return data.filter((row) => {
       if (globalSearch) {
         const matchesGlobal = Object.values(row).some((val) =>
-          String(val).toLowerCase().includes(globalSearch.toLowerCase())
+          String(val).toLowerCase().includes(globalSearch.toLowerCase()),
         );
         if (!matchesGlobal) return false;
       }
       for (const [colId, condition] of Object.entries(filters)) {
         const col = columns.find((c) => c.id === colId);
-        const cellValue = col?.accessorKey ? row[col.accessorKey] : col?.accessorFn?.(row);
+        const cellValue = col?.accessorKey
+          ? row[col.accessorKey]
+          : col?.accessorFn?.(row);
         if (!evaluateFilter(cellValue, condition)) return false;
       }
       return true;
@@ -190,8 +235,12 @@ export function useTableEngine<T extends { id: string | number }>(
     return [...filteredData].sort((a, b) => {
       for (const sort of sorting) {
         const col = columns.find((c) => c.id === sort.columnId);
-        const aVal = col?.accessorKey ? a[col.accessorKey] : col?.accessorFn?.(a);
-        const bVal = col?.accessorKey ? b[col.accessorKey] : col?.accessorFn?.(b);
+        const aVal = col?.accessorKey
+          ? a[col.accessorKey]
+          : col?.accessorFn?.(a);
+        const bVal = col?.accessorKey
+          ? b[col.accessorKey]
+          : col?.accessorFn?.(b);
         if (aVal < bVal) return sort.desc ? 1 : -1;
         if (aVal > bVal) return sort.desc ? -1 : 1;
       }
@@ -256,7 +305,6 @@ export function useTableEngine<T extends { id: string | number }>(
     deleteColumn,
   };
 }
-
 ```
 
 ---
@@ -265,33 +313,33 @@ export function useTableEngine<T extends { id: string | number }>(
 
 ```typescript
 // utils/export.ts
-export function exportToCSV<T>(rows: T[], filename = 'export.csv') {
+export function exportToCSV<T>(rows: T[], filename = "export.csv") {
   if (!rows.length) return;
   const headers = Object.keys(rows[0] as Record<string, any>);
   const csvContent = [
-    headers.join(','),
+    headers.join(","),
     ...rows.map((row) =>
       headers
         .map((header) => {
           const val = (row as Record<string, any>)[header];
-          return `"${String(val ?? '').replace(/"/g, '""')}"`;
+          return `"${String(val ?? "").replace(/"/g, '""')}"`;
         })
-        .join(',')
+        .join(","),
     ),
-  ].join('\r\n');
+  ].join("\r\n");
 
-  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.setAttribute('href', url);
-  link.setAttribute('download', filename);
+  const link = document.createElement("a");
+  link.setAttribute("href", url);
+  link.setAttribute("download", filename);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
 }
 
-export function exportToPDF<T>(rows: T[], title = 'Data Export') {
-  const printWindow = window.open('', '_blank');
+export function exportToPDF<T>(rows: T[], title = "Data Export") {
+  const printWindow = window.open("", "_blank");
   if (!printWindow || !rows.length) return;
   const headers = Object.keys(rows[0] as Record<string, any>);
   const html = `
@@ -307,14 +355,14 @@ export function exportToPDF<T>(rows: T[], title = 'Data Export') {
       <body>
         <h2>${title}</h2>
         <table>
-          <thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
+          <thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
           <tbody>
             ${rows
               .map(
                 (r) =>
-                  `<tr>${headers.map((h) => `<td>${(r as any)[h] ?? ''}</td>`).join('')}</tr>`
+                  `<tr>${headers.map((h) => `<td>${(r as any)[h] ?? ""}</td>`).join("")}</tr>`,
               )
-              .join('')}
+              .join("")}
           </tbody>
         </table>
       </body>
@@ -324,7 +372,6 @@ export function exportToPDF<T>(rows: T[], title = 'Data Export') {
   printWindow.document.close();
   printWindow.print();
 }
-
 ```
 
 ---
@@ -333,19 +380,19 @@ export function exportToPDF<T>(rows: T[], title = 'Data Export') {
 
 | Category                   | Example Focus                             | Implementation Blueprint                                                                                                                                                                                                           |
 | -------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Foundations**            | *Basic / Minimal / Custom Headless*       | Decouple state management into a custom React hook `useTableEngine`. Use standard semantic HTML `<table>`, `<thead>`, `<tbody>` wrapped with accessors.                                                                            |
-| **Exports**                | *CSV, PDF, Selective Export*              | Pass either `data` (all), `paginatedData` (page-only), or `data.filter(r => selectedRowIds.has(r.id))` to CSV/PDF helpers.                                                                                                         |
-| **Ordering & Dragging**    | *Column / Row Reordering*                 | Use HTML5 Drag & Drop API (`draggable`, `onDragStart`, `onDragOver`, `onDrop`) to swap indices in `columnOrder` or `data` arrays.                                                                                                  |
-| **Editing Modes**          | *Inline Cell, Row, Modal, Tree*           | Maintain an `editingRowId` or `editingCellKey` state. Render text/select inputs on active edit targets and commit via `updateRow()`.                                                                                               |
-| **Grouping & Aggregation** | *Tree Rows, Column Groups, Aggregations*  | Group data recursively by a key (e.g. `groupKey`), calculate aggregate sums/averages for parent nodes, and track `expandedRowIds: Set<string>`.                                                                                    |
-| **Filtering & Pinning**    | *Faceted, Popover, Pin Left/Right*        | Pin columns using CSS `position: sticky` with calculated horizontal offsets (`left: 0`, `right: 0`). Attach popovers on column headers updating the `filters` state.                                                               |
-| **Virtualization & Async** | *Row/Col Virtualization, Infinite Scroll* | Compute dynamic offsets based on `scrollTop` and fixed `rowHeight` (e.g. `Math.floor(scrollTop / rowHeight)`), rendering only the viewport slice. Fetch async data using `useEffect` or `@tanstack/react-query` cursor pagination. |
+| **Foundations**            | _Basic / Minimal / Custom Headless_       | Decouple state management into a custom React hook `useTableEngine`. Use standard semantic HTML `<table>`, `<thead>`, `<tbody>` wrapped with accessors.                                                                            |
+| **Exports**                | _CSV, PDF, Selective Export_              | Pass either `data` (all), `paginatedData` (page-only), or `data.filter(r => selectedRowIds.has(r.id))` to CSV/PDF helpers.                                                                                                         |
+| **Ordering & Dragging**    | _Column / Row Reordering_                 | Use HTML5 Drag & Drop API (`draggable`, `onDragStart`, `onDragOver`, `onDrop`) to swap indices in `columnOrder` or `data` arrays.                                                                                                  |
+| **Editing Modes**          | _Inline Cell, Row, Modal, Tree_           | Maintain an `editingRowId` or `editingCellKey` state. Render text/select inputs on active edit targets and commit via `updateRow()`.                                                                                               |
+| **Grouping & Aggregation** | _Tree Rows, Column Groups, Aggregations_  | Group data recursively by a key (e.g. `groupKey`), calculate aggregate sums/averages for parent nodes, and track `expandedRowIds: Set<string>`.                                                                                    |
+| **Filtering & Pinning**    | _Faceted, Popover, Pin Left/Right_        | Pin columns using CSS `position: sticky` with calculated horizontal offsets (`left: 0`, `right: 0`). Attach popovers on column headers updating the `filters` state.                                                               |
+| **Virtualization & Async** | _Row/Col Virtualization, Infinite Scroll_ | Compute dynamic offsets based on `scrollTop` and fixed `rowHeight` (e.g. `Math.floor(scrollTop / rowHeight)`), rendering only the viewport slice. Fetch async data using `useEffect` or `@tanstack/react-query` cursor pagination. |
 
 ---
 
 ## 6. Full Interactive Implementation Example
 
-```tsx
+```js
 // components/EnterpriseTable.tsx
 import React, { useState } from 'react';
 import { useTableEngine } from '../hooks/useTableEngine';

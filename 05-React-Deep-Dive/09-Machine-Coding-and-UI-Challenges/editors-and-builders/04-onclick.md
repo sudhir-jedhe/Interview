@@ -4,17 +4,13 @@ There are different ways to implement it depending on the requirement.
 
 ## **1. Basic onClick event**
 
-```jsx
+```js
 function LoginButton() {
   function handleClick() {
     alert("Login button clicked!");
   }
 
-  return (
-    <button onClick={handleClick}>
-      Login
-    </button>
-  );
+  return <button onClick={handleClick}>Login</button>;
 }
 
 export default LoginButton;
@@ -24,17 +20,13 @@ export default LoginButton;
 
 ## **2. onClick with parameters**
 
-```jsx
+```js
 function AccountButton() {
   const handleClick = (accountId) => {
     console.log("Account ID:", accountId);
   };
 
-  return (
-    <button onClick={() => handleClick(101)}>
-      View Account
-    </button>
-  );
+  return <button onClick={() => handleClick(101)}>View Account</button>;
 }
 ```
 
@@ -42,7 +34,7 @@ function AccountButton() {
 
 Example: Show or hide account balance.
 
-```jsx
+```js
 import { useState } from "react";
 
 function AccountBalance() {
@@ -50,7 +42,7 @@ function AccountBalance() {
 
   return (
     <>
-      <button onClick={() => setShowBalance(prev => !prev)}>
+      <button onClick={() => setShowBalance((prev) => !prev)}>
         {showBalance ? "Hide Balance" : "Show Balance"}
       </button>
 
@@ -62,14 +54,10 @@ function AccountBalance() {
 
 ## **4. Reusable Button component**
 
-```jsx
+```js
 function Button({ label, onClick, disabled = false }) {
   return (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      type="button"
-    >
+    <button onClick={onClick} disabled={disabled} type="button">
       {label}
     </button>
   );
@@ -80,12 +68,7 @@ function App() {
     console.log("Login clicked");
   };
 
-  return (
-    <Button
-      label="Login"
-      onClick={handleLogin}
-    />
-  );
+  return <Button label="Login" onClick={handleLogin} />;
 }
 ```
 

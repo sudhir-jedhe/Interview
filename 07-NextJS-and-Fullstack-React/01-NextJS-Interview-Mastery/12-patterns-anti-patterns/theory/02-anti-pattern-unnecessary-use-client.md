@@ -4,7 +4,7 @@ This is the single most common App Router anti-pattern, and it's usually introdu
 
 ## Before: the whole page opts into client rendering
 
-```tsx
+```js
 // app/products/[id]/page.tsx
 'use client';
 
@@ -37,7 +37,7 @@ The consequence isn't just "unnecessary" — it's a cascade of real costs: the e
 
 ## After: isolate the client boundary to the interactive leaf
 
-```tsx
+```js
 // app/products/[id]/page.tsx (Server Component — no 'use client')
 import { AddToCartForm } from './add-to-cart-form';
 
@@ -59,7 +59,7 @@ export default async function ProductPage({
 }
 ```
 
-```tsx
+```js
 // app/products/[id]/add-to-cart-form.tsx
 'use client';
 
@@ -80,4 +80,4 @@ Only `AddToCartForm`'s (small) JS ships to the client; the product name, descrip
 
 ## The mental check to apply
 
-Before adding `'use client'`, ask: what *specifically* needs interactivity, state, or a browser-only API here? Mark only that piece, as far down the tree as possible, and pass whatever server-fetched data it needs down as props (Server Components can render Client Components and pass serializable props to them, but not the reverse — a Client Component cannot import and directly render a Server Component as a child, though it can accept one via a `children`/prop slot passed down from a Server Component ancestor). Treat `'use client'` as a boundary you draw deliberately and narrowly, not a blanket fix for "this file uses `useState` somewhere."
+Before adding `'use client'`, ask: what _specifically_ needs interactivity, state, or a browser-only API here? Mark only that piece, as far down the tree as possible, and pass whatever server-fetched data it needs down as props (Server Components can render Client Components and pass serializable props to them, but not the reverse — a Client Component cannot import and directly render a Server Component as a child, though it can accept one via a `children`/prop slot passed down from a Server Component ancestor). Treat `'use client'` as a boundary you draw deliberately and narrowly, not a blanket fix for "this file uses `useState` somewhere."

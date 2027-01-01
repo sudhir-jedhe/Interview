@@ -66,7 +66,7 @@ console.log(result);
 ```javascript
 const people2 = [
   { name: "Alice", age: "28" },
-  { name: "Bob", age: 28 }
+  { name: "Bob", age: 28 },
 ];
 
 const result2 = groupBy(people2, "age");
@@ -113,8 +113,7 @@ obj["28"] = "string key";
 obj[28] = "number key";
 
 console.log(Object.keys(obj)); // ['28'] -> Only ONE key exists!
-console.log(obj["28"]);        // "number key" (Overwritten!)
-
+console.log(obj["28"]); // "number key" (Overwritten!)
 ```
 
 Therefore, your original `groupBy` function **already groups `"28"` and `28` together automatically**, even without adding explicit `String(obj[key])` coercion!
@@ -127,7 +126,7 @@ Therefore, your original `groupBy` function **already groups `"28"` and `28` tog
 
 In your edge case section, you noted:
 
-> *"If you pass a key that doesn’t exist in any of the objects, the result will be an empty object (`{}`)."*
+> _"If you pass a key that doesn’t exist in any of the objects, the result will be an empty object (`{}`)."_
 
 In practice, if the key doesn't exist on an object, `obj[key]` evaluates to `undefined`. The function coerces `undefined` to the string `"undefined"` and groups all items under that key:
 
@@ -139,7 +138,6 @@ console.log(groupBy(people, "missingKey"));
 // {
 //   undefined: [ { name: 'Alice' }, { name: 'Bob' } ]
 // }
-
 ```
 
 To omit objects that don't possess the specified key, you can add an explicit check:
@@ -154,7 +152,6 @@ const groupBy = (array, key) => {
     return rv;
   }, {});
 };
-
 ```
 
 ---
@@ -253,10 +250,7 @@ Both values refer to the same property.
 Consider:
 
 ```javascript
-const people = [
-  { name: "Alice" },
-  { name: "Bob" }
-];
+const people = [{ name: "Alice" }, { name: "Bob" }];
 
 console.log(groupBy(people, "age"));
 ```
@@ -313,7 +307,7 @@ Example:
 ```javascript
 const people = [
   { name: "Alice", age: "28" },
-  { name: "Bob", age: 28 }
+  { name: "Bob", age: 28 },
 ];
 
 const grouped = groupByMap(people, "age");
@@ -332,10 +326,7 @@ console.log(grouped.get(28));
 Modern JavaScript provides a built-in grouping method.
 
 ```javascript
-const grouped = Object.groupBy(
-  people,
-  person => person.age
-);
+const grouped = Object.groupBy(people, (person) => person.age);
 
 console.log(grouped);
 ```
@@ -343,19 +334,13 @@ console.log(grouped);
 You can also group by a property dynamically:
 
 ```javascript
-const grouped = Object.groupBy(
-  people,
-  person => person["age"]
-);
+const grouped = Object.groupBy(people, (person) => person["age"]);
 ```
 
 For arbitrary key types, use `Map.groupBy()`:
 
 ```javascript
-const grouped = Map.groupBy(
-  people,
-  person => person.age
-);
+const grouped = Map.groupBy(people, (person) => person.age);
 ```
 
 | Feature                   | `Object.groupBy()`         | `Map.groupBy()`                |
@@ -378,26 +363,20 @@ const orders = [
   { id: 1, status: "Pending", amount: 500 },
   { id: 2, status: "Completed", amount: 1200 },
   { id: 3, status: "Pending", amount: 800 },
-  { id: 4, status: "Cancelled", amount: 300 }
+  { id: 4, status: "Cancelled", amount: 300 },
 ];
 
-const groupedOrders = Object.groupBy(
-  orders,
-  order => order.status
-);
+const groupedOrders = Object.groupBy(orders, (order) => order.status);
 
 console.log(groupedOrders.Pending);
 ```
 
 In React:
 
-```jsx
+```js
 function OrderDashboard({ orders }) {
   const groupedOrders = React.useMemo(() => {
-    return Object.groupBy(
-      orders,
-      order => order.status
-    );
+    return Object.groupBy(orders, (order) => order.status);
   }, [orders]);
 
   return (
@@ -406,7 +385,7 @@ function OrderDashboard({ orders }) {
         <section key={status}>
           <h2>{status}</h2>
 
-          {items.map(order => (
+          {items.map((order) => (
             <p key={order.id}>
               Order #{order.id} - ₹{order.amount}
             </p>

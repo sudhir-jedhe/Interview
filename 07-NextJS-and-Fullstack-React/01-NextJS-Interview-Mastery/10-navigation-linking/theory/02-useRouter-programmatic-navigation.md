@@ -1,10 +1,10 @@
 # `useRouter()` for Programmatic Navigation
 
-`<Link>` covers declarative navigation (something the user clicks), but plenty of navigation needs to happen as a *side effect* of code — after a form submits successfully, after auth state resolves, after a timer expires. That's what `useRouter()` (from `next/navigation`, not `next/router` — the Pages Router hook of the same name is a different, incompatible API) is for.
+`<Link>` covers declarative navigation (something the user clicks), but plenty of navigation needs to happen as a _side effect_ of code — after a form submits successfully, after auth state resolves, after a timer expires. That's what `useRouter()` (from `next/navigation`, not `next/router` — the Pages Router hook of the same name is a different, incompatible API) is for.
 
 ## The hook is Client-Component only
 
-```tsx
+```js
 'use client';
 
 import { useRouter } from 'next/navigation';
@@ -33,7 +33,7 @@ export function DeletePostButton({ postId }: { postId: string }) {
 
 ## `push` vs. `replace` vs. `refresh`: a common mix-up
 
-```tsx
+```js
 'use client';
 
 async function handleSubmit(formData: FormData) {

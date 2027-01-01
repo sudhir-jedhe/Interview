@@ -1,4 +1,4 @@
-```jsx
+```js
 import React, { useEffect, useState, useRef } from "react";
 
 //setTimeout
@@ -430,9 +430,7 @@ This section has the most important problems.
 Your code:
 
 ```javascript
-window.cancelAnimationFrame(
-  window.requestAnimationFrame(step)
-);
+window.cancelAnimationFrame(window.requestAnimationFrame(step));
 ```
 
 This schedules a new animation frame and immediately cancels that newly scheduled frame.
@@ -488,8 +486,7 @@ Store the animation ID and cancel it during effect cleanup.
 
 This version uses React state for rendering and properly cleans up the animation.
 
-```jsx
-
+```js
 import React, { useEffect, useState } from "react";
 
 function CountAnimate({ number, duration, runId }) {
@@ -526,14 +523,9 @@ function CountAnimate({ number, duration, runId }) {
 
       const elapsed = timestamp - startTime;
 
-      const progress = Math.min(
-        elapsed / durationMs,
-        1
-      );
+      const progress = Math.min(elapsed / durationMs, 1);
 
-      const currentCount = Math.floor(
-        progress * target
-      );
+      const currentCount = Math.floor(progress * target);
 
       setCount(currentCount);
 
@@ -556,17 +548,12 @@ function CountAnimate({ number, duration, runId }) {
     <div>
       <h2>{count}</h2>
 
-      {timeTaken !== null && (
-        <p>
-          Took: {timeTaken.toFixed(2)} seconds
-        </p>
-      )}
+      {timeTaken !== null && <p>Took: {timeTaken.toFixed(2)} seconds</p>}
     </div>
   );
 }
 
 export default CountAnimate;
-
 ```
 
 **Why this implementation is better:**
@@ -620,7 +607,7 @@ const startHandler = () => {
     countRef.current,
     0,
     parseInt(inputValue),
-    parseInt(duration) * 1000
+    parseInt(duration) * 1000,
   );
 };
 ```
@@ -644,7 +631,7 @@ Instead, reset the React state responsible for displaying the count.
 You use:
 
 ```javascript
-parseInt(duration)
+parseInt(duration);
 ```
 
 This removes decimal precision.
@@ -653,7 +640,7 @@ For example:
 
 ```javascript
 parseInt("2.5"); // 2
-Number("2.5");   // 2.5
+Number("2.5"); // 2.5
 ```
 
 Use `Number()` when decimal durations are allowed.
@@ -662,8 +649,7 @@ Use `Number()` when decimal durations are allowed.
 
 This example uses the corrected `CountAnimate` component above.
 
-```jsx
-
+```js
 import React, { useState } from "react";
 import CountAnimate from "./CountAnimate";
 
@@ -742,7 +728,6 @@ function App() {
 }
 
 export default App;
-
 ```
 
 Here, changing `runId` gives each animation a new component identity. The previous animation is unmounted and its cleanup cancels its pending animation frame.

@@ -1,14 +1,14 @@
 ### Question 20: What is a React Fragment?
 
-* **Category:** Concept | **Level:** Beginner
-* **Direct Answer:** A React Fragment (`<>...</>` or `<Fragment>...</Fragment>`) groups multiple sibling JSX elements without injecting an extra wrapper node into the real DOM.
-* **Detailed Explanation:**
-* Prevents breaking CSS Grid/Flexbox layouts or invalid HTML nesting (such as wrapping `<td>` elements inside a `<div>`).
-* Use the explicit `<Fragment key="{item.id}">` syntax when returning grouped siblings inside a `.map()` loop.
+- **Category:** Concept | **Level:** Beginner
+- **Direct Answer:** A React Fragment (`<>...</>` or `<Fragment>...</Fragment>`) groups multiple sibling JSX elements without injecting an extra wrapper node into the real DOM.
+- **Detailed Explanation:**
+- Prevents breaking CSS Grid/Flexbox layouts or invalid HTML nesting (such as wrapping `<td>` elements inside a `<div>`).
+- Use the explicit `<Fragment key="{item.id}">` syntax when returning grouped siblings inside a `.map()` loop.
 
-* **Example:**
+- **Example:**
 
-```jsx
+```js
 import { Fragment } from "react";
 
 function Glossary({ terms }) {
@@ -23,10 +23,8 @@ function Glossary({ terms }) {
     </dl>
   );
 }
-
 ```
 
-* **Interview Tip:** Fragments satisfy JSX's single-root rule while keeping the rendered DOM clean and semantic.
+- **Interview Tip:** Fragments satisfy JSX's single-root rule while keeping the rendered DOM clean and semantic.
 
 ---
-

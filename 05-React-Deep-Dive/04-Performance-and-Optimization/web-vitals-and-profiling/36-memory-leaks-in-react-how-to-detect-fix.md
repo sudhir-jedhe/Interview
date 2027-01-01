@@ -26,7 +26,7 @@ This is the most reliable way to confirm and pinpoint memory leaks:
 4. Close the modal or navigate away (triggering component unmount).
 5. Force Garbage Collection by clicking the **Trash Can icon** in the top-left corner of DevTools.
 6. Take a second heap snapshot (Snapshot 2).
-7. Change the snapshot view from *Summary* to **Comparison** or **Objects allocated between Snapshot 1 and 2**.
+7. Change the snapshot view from _Summary_ to **Comparison** or **Objects allocated between Snapshot 1 and 2**.
 8. Filter by component names or objects. If unmounted component DOM nodes or React Fibre nodes still exist in memory (highlighted as **Detached HTMLDivElement** or **Detached FiberNode**), you have a memory leak.
 
 #### Method 2: Chrome DevTools Performance Monitor
@@ -42,50 +42,47 @@ This is the most reliable way to confirm and pinpoint memory leaks:
 
 #### 1. Fix: Event Listener Cleanup
 
-* **The Leak:**
+- **The Leak:**
 
-```tsx
+```js
 // ❌ LEAK: Event listener attached continuously on re-renders/unmount
 useEffect(() => {
-  window.addEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
 }, []);
-
 ```
 
-* **The Fix:** Return a cleanup function from `useEffect` to remove the listener.
+- **The Fix:** Return a cleanup function from `useEffect` to remove the listener.
 
-```tsx
+```js
 // ✅ FIXED: Listener removed on component unmount
 useEffect(() => {
   const handleResize = () => setWindowWidth(window.innerWidth);
-  window.addEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
 
   return () => {
-    window.removeEventListener('resize', handleResize);
+    window.removeEventListener("resize", handleResize);
   };
 }, []);
-
 ```
 
 ---
 
 #### 2. Fix: Timers & Intervals
 
-* **The Leak:**
+- **The Leak:**
 
-```tsx
+```js
 // ❌ LEAK: Interval continues running in the background after unmount
 useEffect(() => {
   setInterval(() => {
     setCount((prev) => prev + 1);
   }, 1000);
 }, []);
-
 ```
 
-* **The Fix:** Store the timer ID and clear it in the cleanup function.
+- **The Fix:** Store the timer ID and clear it in the cleanup function.
 
-```tsx
+```js
 // ✅ FIXED: Interval cleared on unmount
 useEffect(() => {
   const timerId = setInterval(() => {
@@ -96,18 +93,17 @@ useEffect(() => {
     clearInterval(timerId);
   };
 }, []);
-
 ```
 
 ---
 
 #### 3. Fix: Pending Async API Requests (`AbortController`)
 
-* **The Leak:**
-If an API call takes 5 seconds to resolve and the user navigates away after 1 second, the resolved Promise will still attempt to update state on an unmounted component or hold closure references in memory.
-* **The Fix:** Cancel the network request using `AbortController`.
+- **The Leak:**
+  If an API call takes 5 seconds to resolve and the user navigates away after 1 second, the resolved Promise will still attempt to update state on an unmounted component or hold closure references in memory.
+- **The Fix:** Cancel the network request using `AbortController`.
 
-```tsx
+```js
 // ✅ FIXED: Cancels fetch request if component unmounts mid-request
 useEffect(() => {
   const controller = new AbortController();
@@ -139,30 +135,28 @@ useEffect(() => {
 
 #### 4. Fix: Global Event Subscriptions & WebSockets
 
-* **The Leak:**
+- **The Leak:**
 
-```tsx
+```js
 // ❌ LEAK: WebSocket socket connection remains open
 useEffect(() => {
-  const socket = new WebSocket('wss://api.example.com');
+  const socket = new WebSocket("wss://api.example.com");
   socket.onmessage = (event) => setMessage(event.data);
 }, []);
-
 ```
 
-* **The Fix:** Close connections and remove subscribers on cleanup.
+- **The Fix:** Close connections and remove subscribers on cleanup.
 
-```tsx
+```js
 // ✅ FIXED: WebSocket connection closed properly
 useEffect(() => {
-  const socket = new WebSocket('wss://api.example.com');
+  const socket = new WebSocket("wss://api.example.com");
   socket.onmessage = (event) => setMessage(event.data);
 
   return () => {
     socket.close();
   };
 }, []);
-
 ```
 
 ---

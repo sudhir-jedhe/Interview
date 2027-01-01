@@ -1,6 +1,6 @@
 # React Focus Trap Example
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function Modal({ isOpen, onClose }) {
@@ -53,4 +53,3 @@ function Modal({ isOpen, onClose }) {
 ```
 
 ---
-

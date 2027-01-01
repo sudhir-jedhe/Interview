@@ -1,4 +1,4 @@
-```jsx
+```js
 import React, { useState, useEffect, useRef } from "react";
 import styles from "./index.module.css";
 import { useTransition, animated } from "@react-spring/web";
@@ -170,7 +170,7 @@ ReactDOM.render(
 serviceWorker.unregister();
 ```
 
-************************
+---
 
 # **React Carousel – Code Review and Senior-Level Improvements**
 
@@ -230,7 +230,7 @@ This version fixes timer management and adds:
 
 ### **Carousel.jsx**
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 import { useTransition, animated } from "@react-spring/web";
 import styles from "./index.module.css";
@@ -239,23 +239,23 @@ const slides = [
   {
     id: 1,
     src: "https://cdn.pixabay.com/photo/2019/12/30/13/10/lost-places-4729640_1280.jpg",
-    alt: "Abandoned building"
+    alt: "Abandoned building",
   },
   {
     id: 2,
     src: "https://cdn.pixabay.com/photo/2018/09/16/15/31/boy-3681679_1280.jpg",
-    alt: "Person outdoors"
+    alt: "Person outdoors",
   },
   {
     id: 3,
     src: "https://cdn.pixabay.com/photo/2018/09/11/00/47/trunks-3668420_1280.jpg",
-    alt: "Forest scene"
+    alt: "Forest scene",
   },
   {
     id: 4,
     src: "https://cdn.pixabay.com/photo/2018/11/14/12/13/young-3815082_1280.jpg",
-    alt: "Portrait photograph"
-  }
+    alt: "Portrait photograph",
+  },
 ];
 
 const AUTO_SLIDE_DELAY = 3500;
@@ -268,9 +268,7 @@ const Carousel = () => {
 
   // Detect user's reduced-motion preference.
   useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const updatePreference = () => {
       setReducedMotion(mediaQuery.matches);
@@ -309,10 +307,7 @@ const Carousel = () => {
     setDirection(moveDirection);
 
     setCurrent((previous) => {
-      return (
-        (previous + moveDirection + slides.length) %
-        slides.length
-      );
+      return (previous + moveDirection + slides.length) % slides.length;
     });
   };
 
@@ -325,12 +320,12 @@ const Carousel = () => {
       transform:
         direction === 1
           ? "translate3d(100%, 0, 0)"
-          : "translate3d(-100%, 0, 0)"
+          : "translate3d(-100%, 0, 0)",
     },
 
     enter: {
       opacity: 1,
-      transform: "translate3d(0%, 0, 0)"
+      transform: "translate3d(0%, 0, 0)",
     },
 
     leave: {
@@ -338,10 +333,10 @@ const Carousel = () => {
       transform:
         direction === 1
           ? "translate3d(-100%, 0, 0)"
-          : "translate3d(100%, 0, 0)"
+          : "translate3d(100%, 0, 0)",
     },
 
-    immediate: reducedMotion
+    immediate: reducedMotion,
   });
 
   return (
@@ -477,18 +472,23 @@ Here's the execution sequence:
 1. **Component renders**
 
    Current slide is displayed.
+
 2. **useEffect executes**
 
    A 3.5-second timeout is created.
+
 3. **Timeout completes**
 
    Current slide index is updated.
+
 4. **Component renders again**
 
    React Spring animates the new slide.
+
 5. **Previous effect cleanup runs**
 
    The previous timer is cleared before the next effect setup.
+
 6. **Process repeats**
 
    Unless the user pauses or reduced-motion preference is enabled.
@@ -520,16 +520,10 @@ useEffect(() => {
     setIsPaused(document.hidden);
   };
 
-  document.addEventListener(
-    "visibilitychange",
-    handleVisibilityChange
-  );
+  document.addEventListener("visibilitychange", handleVisibilityChange);
 
   return () => {
-    document.removeEventListener(
-      "visibilitychange",
-      handleVisibilityChange
-    );
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
   };
 }, []);
 ```
@@ -764,26 +758,18 @@ We can listen for the `visibilitychange` event.
 
 ```javascript
 const [isPageVisible, setIsPageVisible] = useState(
-  () => document.visibilityState === "visible"
+  () => document.visibilityState === "visible",
 );
 
 useEffect(() => {
   const handleVisibilityChange = () => {
-    setIsPageVisible(
-      document.visibilityState === "visible"
-    );
+    setIsPageVisible(document.visibilityState === "visible");
   };
 
-  document.addEventListener(
-    "visibilitychange",
-    handleVisibilityChange
-  );
+  document.addEventListener("visibilitychange", handleVisibilityChange);
 
   return () => {
-    document.removeEventListener(
-      "visibilitychange",
-      handleVisibilityChange
-    );
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
   };
 }, []);
 ```
@@ -829,9 +815,7 @@ const nextSlide = () => {
 };
 
 const previousSlide = () => {
-  setCurrent((prev) =>
-    (prev - 1 + list.length) % list.length
-  );
+  setCurrent((prev) => (prev - 1 + list.length) % list.length);
 };
 ```
 
@@ -868,11 +852,7 @@ When moving from the last real slide to the cloned first slide, reset the track 
 Implementation concept:
 
 ```javascript
-const extendedList = [
-  list[list.length - 1],
-  ...list,
-  list[0]
-];
+const extendedList = [list[list.length - 1], ...list, list[0]];
 
 const [index, setIndex] = useState(1);
 
@@ -915,8 +895,7 @@ const handlePointerDown = (event) => {
 };
 
 const handlePointerUp = (event) => {
-  const difference =
-    event.clientX - touchStartX.current;
+  const difference = event.clientX - touchStartX.current;
 
   const threshold = 50;
 
@@ -930,7 +909,7 @@ const handlePointerUp = (event) => {
 
 Attach the handlers:
 
-```jsx
+```js
 <div
   className="wrapper"
   onPointerDown={handlePointerDown}
@@ -971,12 +950,7 @@ Use lazy loading, responsive images, and image preloading for nearby slides.
 **1. Native lazy loading**
 
 ```html
-<img
-  src={image}
-  alt="Product"
-  loading="lazy"
-  decoding="async"
-/>
+<img src="{image}" alt="Product" loading="lazy" decoding="async" />
 ```
 
 The browser decides when to fetch the image based on its proximity to the viewport.
@@ -986,9 +960,9 @@ The browser decides when to fetch the image based on its proximity to the viewpo
 ```html
 <img
   src="/images/product-800.jpg"
-  srcSet="
-    /images/product-400.jpg 400w,
-    /images/product-800.jpg 800w,
+  srcset="
+    /images/product-400.jpg   400w,
+    /images/product-800.jpg   800w,
     /images/product-1200.jpg 1200w
   "
   sizes="(max-width: 600px) 100vw, 80vw"
@@ -1029,7 +1003,7 @@ A `<button>` provides native keyboard and accessibility behavior.
 
 Your original code:
 
-```jsx
+```js
 <span onClick={handleNext}>Next</span>
 ```
 
@@ -1042,7 +1016,7 @@ Problems:
 
 **Correct implementation:**
 
-```jsx
+```js
 <button
   type="button"
   onClick={handlePrev}
@@ -1062,7 +1036,7 @@ Problems:
 
 For a carousel with a pause control:
 
-```jsx
+```js
 <button
   type="button"
   onClick={() => setIsPlaying((prev) => !prev)}
@@ -1133,9 +1107,7 @@ describe("Carousel", () => {
 For this test, the component needs accessible slide content, such as:
 
 ```html
-<div role="group" aria-roledescription="slide">
-  Slide {current + 1}
-</div>
+<div role="group" aria-roledescription="slide">Slide {current + 1}</div>
 ```
 
 ### **What should you test?**

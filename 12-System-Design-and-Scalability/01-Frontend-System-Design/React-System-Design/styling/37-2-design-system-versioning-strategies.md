@@ -119,7 +119,7 @@ For breaking changes:
 
 Example:
 
-```tsx
+```js
 /**
  * @deprecated Use <Alert /> instead.
  */
@@ -235,4 +235,3 @@ Used by:
 Enterprise design systems require systematic engineering.
 
 ---
-

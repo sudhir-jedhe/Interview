@@ -6,11 +6,10 @@ Here is a prompt you can copy and use to generate a production-ready accordion c
 > Act as a senior frontend engineer and accessibility specialist. Build a production-ready, reusable **Accordion** component.
 > **Tech Stack:**
 >
-> * [React / Next.js / Vue / Vanilla HTML+CSS+JS]
-> * [TypeScript / JavaScript]
-> * [Tailwind CSS / CSS Modules / Vanilla CSS]
-> *(Specify your choices above)*
->
+> - [React / Next.js / Vue / Vanilla HTML+CSS+JS]
+> - [TypeScript / JavaScript]
+> - [Tailwind CSS / CSS Modules / Vanilla CSS]
+>   _(Specify your choices above)_
 >
 > **Functional Requirements:**
 >
@@ -20,32 +19,24 @@ Here is a prompt you can copy and use to generate a production-ready accordion c
 > 4. **Fluid Animation:** Smoothly animate panel expand/collapse transitions (e.g., using CSS grid `grid-template-rows: 0fr -> 1fr`, CSS max-height transitions, or Framer Motion) without layout jumps or arbitrary height cutoffs.
 > 5. **Indicator Icon:** Include a chevron icon that smoothly rotates 180° when expanded.
 >
->
 > **Accessibility & Standards (WAI-ARIA Accordion Pattern):**
 >
-> * Use proper semantic HTML (`<button>` headers nested inside appropriate heading levels like `<h3>`).
-> * Add necessary ARIA attributes:
-> * `aria-expanded="true|false"` on the trigger button.
-> * `aria-controls` on the button pointing to the corresponding panel ID.
-> * `id` and `aria-labelledby` linking each panel back to its header button.
-> * `role="region"` on the panel containers.
->
->
-> * Keyboard navigation:
-> * Full `Tab` / `Shift+Tab` focus order.
-> * Trigger on `Enter` and `Space`.
-> * Arrow key navigation (`ArrowDown`, `ArrowUp`, `Home`, `End`) between accordion headers.
->
->
->
+> - Use proper semantic HTML (`<button>` headers nested inside appropriate heading levels like `<h3>`).
+> - Add necessary ARIA attributes:
+> - `aria-expanded="true|false"` on the trigger button.
+> - `aria-controls` on the button pointing to the corresponding panel ID.
+> - `id` and `aria-labelledby` linking each panel back to its header button.
+> - `role="region"` on the panel containers.
+> - Keyboard navigation:
+> - Full `Tab` / `Shift+Tab` focus order.
+> - Trigger on `Enter` and `Space`.
+> - Arrow key navigation (`ArrowDown`, `ArrowUp`, `Home`, `End`) between accordion headers.
 >
 > **Output Deliverables:**
 >
 > 1. Complete component code with TypeScript interfaces.
 > 2. Styling code (clean, modern design with hover, focus-visible, and disabled states).
 > 3. An example usage implementation showcasing 3–4 dummy FAQ items.
->
->
 
 ---
 
@@ -53,9 +44,9 @@ Here is a prompt you can copy and use to generate a production-ready accordion c
 
 When sending this prompt, customize these brackets to match your exact setup:
 
-* **Framework:** React 19 / Next.js (App Router) / Vue 3 / Svelte 5 / Plain Web Component
-* **Styling:** Tailwind CSS v4 / Vanilla CSS / styled-components
-* **Icons:** Lucide React / Heroicons / Raw SVG
+- **Framework:** React 19 / Next.js (App Router) / Vue 3 / Svelte 5 / Plain Web Component
+- **Styling:** Tailwind CSS v4 / Vanilla CSS / styled-components
+- **Icons:** Lucide React / Heroicons / Raw SVG
 
 Here is a production-ready, accessible Accordion component implementing the WAI-ARIA Accordion design pattern using React, TypeScript, and Tailwind CSS. It uses the modern CSS Grid animation technique (`grid-template-rows: 0fr` to `1fr`) to ensure smooth height transitions without hardcoding `max-height`.
 
@@ -63,7 +54,7 @@ Here is a production-ready, accessible Accordion component implementing the WAI-
 
 ### 1. The Accordion Component (`Accordion.tsx`)
 
-```tsx
+```js
 import React, {
   createContext,
   useContext,
@@ -360,37 +351,37 @@ export function AccordionContent({ children, className = '' }: AccordionContentP
 
 ### 2. Usage Example (`FaqSection.tsx`)
 
-```tsx
-import React from 'react';
+```js
+import React from "react";
 import {
   Accordion,
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
-} from './Accordion';
+} from "./Accordion";
 
 const FAQ_ITEMS = [
   {
-    id: 'item-1',
-    question: 'Can I expand multiple accordion items at once?',
+    id: "item-1",
+    question: "Can I expand multiple accordion items at once?",
     answer:
-      'Yes. By setting the allowMultiple prop on the parent Accordion, multiple panels can be expanded simultaneously.',
+      "Yes. By setting the allowMultiple prop on the parent Accordion, multiple panels can be expanded simultaneously.",
   },
   {
-    id: 'item-2',
-    question: 'How does keyboard navigation work?',
+    id: "item-2",
+    question: "How does keyboard navigation work?",
     answer:
-      'Focus the headers with Tab, then use the Up and Down arrow keys to navigate between headers. Press Home to jump to the first item, End for the last item, and Enter or Space to toggle.',
+      "Focus the headers with Tab, then use the Up and Down arrow keys to navigate between headers. Press Home to jump to the first item, End for the last item, and Enter or Space to toggle.",
   },
   {
-    id: 'item-3',
-    question: 'How is the smooth height animation achieved?',
+    id: "item-3",
+    question: "How is the smooth height animation achieved?",
     answer:
-      'It leverages CSS Grid rows (grid-rows-[0fr] transitioning to grid-rows-[1fr]) wrapping an inner overflow-hidden container, preventing CSS height clipping bugs.',
+      "It leverages CSS Grid rows (grid-rows-[0fr] transitioning to grid-rows-[1fr]) wrapping an inner overflow-hidden container, preventing CSS height clipping bugs.",
   },
   {
-    id: 'item-4',
-    question: 'Is this component screen reader accessible?',
+    id: "item-4",
+    question: "Is this component screen reader accessible?",
     answer:
       'Yes. It strictly adheres to the WAI-ARIA Accordion pattern with aria-expanded, aria-controls, aria-labelledby, and role="region".',
   },
@@ -403,10 +394,12 @@ export function FaqSection() {
         Frequently Asked Questions
       </h2>
 
-      <Accordion defaultValue={['item-1']} allowMultiple>
+      <Accordion defaultValue={["item-1"]} allowMultiple>
         {FAQ_ITEMS.map((item) => (
           <AccordionItem key={item.id} value={item.id}>
-            <AccordionTrigger headingLevel="h3">{item.question}</AccordionTrigger>
+            <AccordionTrigger headingLevel="h3">
+              {item.question}
+            </AccordionTrigger>
             <AccordionContent>{item.answer}</AccordionContent>
           </AccordionItem>
         ))}
@@ -414,7 +407,6 @@ export function FaqSection() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -423,21 +415,21 @@ export function FaqSection() {
 
 1. **WAI-ARIA Conformance:**
 
-* Each trigger is wrapped inside a semantic heading tag (`<h2>`-`<h6>` selectable via `headingLevel`).
-* The trigger has an accessible `aria-expanded="true|false"` flag and an `aria-controls` referencing the content panel ID.
-* Content panels declare `role="region"` and `aria-labelledby` referencing their header trigger button.
+- Each trigger is wrapped inside a semantic heading tag (`<h2>`-`<h6>` selectable via `headingLevel`).
+- The trigger has an accessible `aria-expanded="true|false"` flag and an `aria-controls` referencing the content panel ID.
+- Content panels declare `role="region"` and `aria-labelledby` referencing their header trigger button.
 
 1. **Keyboard Navigation:**
 
-* Full keyboard arrow loop: `ArrowDown` moves to the next trigger, `ArrowUp` moves backward, `Home` jumps to the first, and `End` jumps to the last. Disabled triggers are automatically skipped.
+- Full keyboard arrow loop: `ArrowDown` moves to the next trigger, `ArrowUp` moves backward, `Home` jumps to the first, and `End` jumps to the last. Disabled triggers are automatically skipped.
 
 1. **No-Jank CSS Grid Height Transition:**
 
-* Rather than measuring scroll heights in JavaScript or using arbitrary `max-height: 9999px` values (which cause delayed animation timing), the panel animates using `grid-template-rows: 0fr` to `1fr` in pure CSS.
+- Rather than measuring scroll heights in JavaScript or using arbitrary `max-height: 9999px` values (which cause delayed animation timing), the panel animates using `grid-template-rows: 0fr` to `1fr` in pure CSS.
 
 1. **Motion Preference:**
 
-* The chevron rotation and grid expansion transitions respect user system settings via Tailwind's `motion-reduce:transition-none`.
+- The chevron rotation and grid expansion transitions respect user system settings via Tailwind's `motion-reduce:transition-none`.
 
 To package the accordion into a compound component with dot-notation exports (e.g., `<Accordion.Item>`, `<Accordion.Trigger>`, `<Accordion.Content>`), you attach the child sub-components directly as static properties to the main `Accordion` component using `Object.assign`.
 
@@ -449,7 +441,7 @@ Here is the TypeScript implementation pattern.
 
 Keep your sub-components (`AccordionItem`, `AccordionTrigger`, `AccordionContent`) as they are, and attach them to `AccordionRoot`:
 
-```tsx
+```js
 import React from 'react';
 import {
   Accordion as AccordionRoot,
@@ -495,7 +487,7 @@ export type {
 
 To ensure consumers can pass a `ref` directly to `<Accordion ref="{containerRef}">`, wrap the root component with `React.forwardRef`:
 
-```tsx
+```js
 export const AccordionRoot = React.forwardRef<HTMLDivElement, AccordionProps>(
   function Accordion(
     {
@@ -538,20 +530,20 @@ export const AccordionRoot = React.forwardRef<HTMLDivElement, AccordionProps>(
 
 Consumers only need a single import statement to access the entire compound API:
 
-```tsx
-import React from 'react';
-import { Accordion } from './Accordion';
+```js
+import React from "react";
+import { Accordion } from "./Accordion";
 
 export function FAQ() {
   return (
-    <Accordion defaultValue={['faq-1']} allowMultiple>
+    <Accordion defaultValue={["faq-1"]} allowMultiple>
       <Accordion.Item value="faq-1">
         <Accordion.Trigger headingLevel="h3">
           What is compound component dot notation?
         </Accordion.Trigger>
         <Accordion.Content>
-          It attaches sub-components directly to the parent component,
-          reducing import noise and establishing a clear hierarchy.
+          It attaches sub-components directly to the parent component, reducing
+          import noise and establishing a clear hierarchy.
         </Accordion.Content>
       </Accordion.Item>
 
@@ -561,23 +553,22 @@ export function FAQ() {
         </Accordion.Trigger>
         <Accordion.Content>
           For tightly coupled components like Accordion, Tabs, or Select,
-          sub-components are almost always used together, so bundling them
-          as a cohesive unit has virtually zero negative bundle impact.
+          sub-components are almost always used together, so bundling them as a
+          cohesive unit has virtually zero negative bundle impact.
         </Accordion.Content>
       </Accordion.Item>
     </Accordion>
   );
 }
-
 ```
 
 ---
 
 ### Key Advantages of This Approach
 
-* **Single Import Surface:** Consumers import one symbol (`import { Accordion } from '@/components/ui/Accordion'`) instead of cluttering file headers with four separate named imports.
-* **Namespace Protection:** Names like `Item`, `Trigger`, and `Content` are scoped under `Accordion`, preventing collisions with other components (e.g., `Dialog.Trigger`, `Tabs.Content`).
-* **Preserved Direct Imports:** You can still export `AccordionItem`, `AccordionTrigger`, and `AccordionContent` as standalone named exports in case a consumer prefers named imports.
+- **Single Import Surface:** Consumers import one symbol (`import { Accordion } from '@/components/ui/Accordion'`) instead of cluttering file headers with four separate named imports.
+- **Namespace Protection:** Names like `Item`, `Trigger`, and `Content` are scoped under `Accordion`, preventing collisions with other components (e.g., `Dialog.Trigger`, `Tabs.Content`).
+- **Preserved Direct Imports:** You can still export `AccordionItem`, `AccordionTrigger`, and `AccordionContent` as standalone named exports in case a consumer prefers named imports.
 
 How do I enforce at runtime or compile-time that Accordion.Trigger can only be placed inside Accordion.Item?
 
@@ -591,7 +582,7 @@ In React, compile-time JSX children typing cannot strictly inspect arbitrary nes
 
 #### The Item Context and Guard Hook
 
-```tsx
+```js
 import { createContext, useContext } from 'react';
 
 export interface AccordionItemContextType {
@@ -622,7 +613,7 @@ export function useAccordionItemContext(componentName: string): AccordionItemCon
 
 #### Consuming the Guard in `Accordion.Trigger` and `Accordion.Content`
 
-```tsx
+```js
 export function AccordionTrigger({ children, ...props }: AccordionTriggerProps) {
   // If placed outside <Accordion.Item>, execution stops here with the custom error
   const { value, triggerId, panelId, isOpen, disabled } = useAccordionItemContext('Accordion.Trigger');
@@ -664,7 +655,7 @@ TypeScript cannot validate that deep, nested descendants exist only inside certa
 
 Restrict `Accordion.Item` to only accept a tuple of specific element types as its direct children:
 
-```tsx
+```js
 import React, { ReactElement } from 'react';
 
 type TriggerElement = ReactElement<AccordionTriggerProps, typeof AccordionTrigger>;
@@ -685,9 +676,9 @@ export function AccordionItemStrict({ children, value, disabled }: AccordionItem
 
 ```
 
-*What happens at compile time:*
+_What happens at compile time:_
 
-```tsx
+```js
 // ✅ PASSES: Direct children are Accordion.Trigger and Accordion.Content
 <Accordion.Item value="1">
   <Accordion.Trigger>Title</Accordion.Trigger>
@@ -708,9 +699,9 @@ export function AccordionItemStrict({ children, value, disabled }: AccordionItem
 
 #### Approach B: Scoped Factory (The Slot / Render Callback Pattern)
 
-Enforce that `Trigger` can *only* exist through the scope passed by `Accordion.Item`:
+Enforce that `Trigger` can _only_ exist through the scope passed by `Accordion.Item`:
 
-```tsx
+```js
 import React, { ReactNode } from 'react';
 
 interface RenderItemProps {
@@ -742,9 +733,9 @@ export function AccordionItemScoped({ value, children }: AccordionItemScopedProp
 
 ```
 
-*Usage:*
+_Usage:_
 
-```tsx
+```js
 <Accordion>
   <Accordion.Item value="1">
     {({ Trigger, Content }) => (
@@ -755,7 +746,6 @@ export function AccordionItemScoped({ value, children }: AccordionItemScopedProp
     )}
   </Accordion.Item>
 </Accordion>
-
 ```
 
 Because the components are delivered within the callback scope, consuming them elsewhere is syntactically impossible without deliberate scope leakage.

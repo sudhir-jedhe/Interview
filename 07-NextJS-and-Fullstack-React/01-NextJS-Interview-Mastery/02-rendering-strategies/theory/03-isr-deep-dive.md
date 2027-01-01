@@ -1,14 +1,14 @@
 # ISR Deep Dive: `revalidate` and the Stale-While-Revalidate Lifecycle
 
-Incremental Static Regeneration is static generation with a self-refresh timer. You set a `revalidate` interval, and Next.js keeps serving the cached static HTML instantly until that interval elapses — at which point the *behavior on the next request* depends on whether you're on a platform with background regeneration support (like Vercel) or the more literal open-source Next.js behavior.
+Incremental Static Regeneration is static generation with a self-refresh timer. You set a `revalidate` interval, and Next.js keeps serving the cached static HTML instantly until that interval elapses — at which point the _behavior on the next request_ depends on whether you're on a platform with background regeneration support (like Vercel) or the more literal open-source Next.js behavior.
 
-```tsx
+```js
 // app/news/page.tsx
-export const revalidate = 300 // regenerate at most every 5 minutes
+export const revalidate = 300; // regenerate at most every 5 minutes
 
 export default async function NewsPage() {
-  const articles = await getLatestArticles()
-  return <ArticleList articles={articles} />
+  const articles = await getLatestArticles();
+  return <ArticleList articles={articles} />;
 }
 ```
 
@@ -20,7 +20,7 @@ The request lifecycle for a stale ISR page, conceptually:
 4. **Regeneration completes** shortly after, and the cache is updated.
 5. **Request at t=302s (or whenever it lands after regeneration finishes):** Gets the newly regenerated version. Everyone before that point continued to see the old (slightly stale) content.
 
-This is the "stale-while-revalidate" pattern: you never make a user wait for a rebuild; you serve what you have and quietly refresh in the background for the *next* visitor. It trades a bounded window of staleness for consistently fast responses.
+This is the "stale-while-revalidate" pattern: you never make a user wait for a rebuild; you serve what you have and quietly refresh in the background for the _next_ visitor. It trades a bounded window of staleness for consistently fast responses.
 
 Per-path granularity matters for dynamic routes like `app/products/[id]/page.tsx` — each distinct `id` gets its own independently cached and independently timed regeneration; a spike in traffic to `/products/42` doesn't affect the cache freshness of `/products/7`.
 

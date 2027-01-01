@@ -56,19 +56,19 @@ Configure `globals.css` with `@theme` tokens in Tailwind v4. Define brand accent
 [data-brand="emerald"] {
   --primary: oklch(0.58 0.19 155);
   --primary-foreground: oklch(0.99 0 0);
-  --primary-hover: oklch(0.50 0.19 155);
+  --primary-hover: oklch(0.5 0.19 155);
 }
 .dark[data-brand="emerald"],
 [data-brand="emerald"] .dark,
 [data-brand="emerald"].dark {
-  --primary: oklch(0.70 0.16 155);
-  --primary-foreground: oklch(0.10 0.03 155);
+  --primary: oklch(0.7 0.16 155);
+  --primary-foreground: oklch(0.1 0.03 155);
   --primary-hover: oklch(0.76 0.14 155);
 }
 
 /* Rose Brand */
 [data-brand="rose"] {
-  --primary: oklch(0.60 0.22 15);
+  --primary: oklch(0.6 0.22 15);
   --primary-foreground: oklch(0.99 0 0);
   --primary-hover: oklch(0.52 0.22 15);
 }
@@ -76,10 +76,9 @@ Configure `globals.css` with `@theme` tokens in Tailwind v4. Define brand accent
 [data-brand="rose"] .dark,
 [data-brand="rose"].dark {
   --primary: oklch(0.72 0.19 15);
-  --primary-foreground: oklch(0.10 0.03 15);
+  --primary-foreground: oklch(0.1 0.03 15);
   --primary-hover: oklch(0.78 0.17 15);
 }
-
 ```
 
 ---
@@ -88,7 +87,7 @@ Configure `globals.css` with `@theme` tokens in Tailwind v4. Define brand accent
 
 Configure `next-themes` to manage the `.dark` class, and extend the context to persist brand selection in `localStorage`.
 
-```tsx
+```js
 // components/providers/theme-provider.tsx
 "use client";
 
@@ -178,7 +177,7 @@ export function useAppTheme() {
     setTheme: nextTheme.setTheme,
     resolvedTheme: brandContext.resolvedMode,
     systemTheme: nextTheme.systemTheme as "light" | "dark",
-    
+
     // Brand controls (indigo | emerald | rose)
     brand: brandContext.brand,
     setBrand: brandContext.setBrand,
@@ -193,7 +192,7 @@ export function useAppTheme() {
 
 Wrap your application in `AppThemeProvider` and add `suppressHydrationWarning` to the `<html>` root tag:
 
-```tsx
+```js
 // app/layout.tsx
 import "@/app/globals.css";
 import { AppThemeProvider } from "@/components/providers/theme-provider";
@@ -216,7 +215,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 This component renders mode switches (`System`, `Light`, `Dark`) and live brand pills. It displays real-time badges indicating the resolved OS state.
 
-```tsx
+```js
 // components/theme-switcher.tsx
 "use client";
 
@@ -317,7 +316,9 @@ Automate verification that changing the OS color scheme triggers real-time class
 import { test, expect } from "@playwright/test";
 
 test.describe("System Theme Auto-Switching", () => {
-  test("reacts immediately to OS prefers-color-scheme changes", async ({ page }) => {
+  test("reacts immediately to OS prefers-color-scheme changes", async ({
+    page,
+  }) => {
     // 1. Initial OS state: Light
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/");
@@ -327,7 +328,7 @@ test.describe("System Theme Auto-Switching", () => {
 
     // 2. Simulate OS auto-switch to Dark Mode
     await page.emulateMedia({ colorScheme: "dark" });
-    
+
     // next-themes listener catches event without reload
     await expect(html).toHaveClass(/dark/);
 
@@ -336,13 +337,12 @@ test.describe("System Theme Auto-Switching", () => {
     await expect(html).not.toHaveClass(/dark/);
   });
 });
-
 ```
 
 ---
 
 ### Summary of System Synchronization Behaviors
 
-* **`enableSystem={true}`:** Adds a listener to `window.matchMedia('(prefers-color-scheme: dark)')` to mirror OS dark mode schedules (e.g., sunset-to-sunrise).
-* **`defaultTheme="system"`:** Guarantees first-time visitors automatically get the theme configured on their operating system.
-* **Instant Re-Theming with CSS Variables:** Changing system appearance only flips the `.dark` class; OKLCH tokens adjust their values instantly without re-rendering the React virtual DOM.
+- **`enableSystem={true}`:** Adds a listener to `window.matchMedia('(prefers-color-scheme: dark)')` to mirror OS dark mode schedules (e.g., sunset-to-sunrise).
+- **`defaultTheme="system"`:** Guarantees first-time visitors automatically get the theme configured on their operating system.
+- **Instant Re-Theming with CSS Variables:** Changing system appearance only flips the `.dark` class; OKLCH tokens adjust their values instantly without re-rendering the React virtual DOM.

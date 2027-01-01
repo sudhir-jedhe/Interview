@@ -6,7 +6,7 @@ Here is a clean TypeScript implementation of a `withScroll` HOC (along with how 
 
 This wrapper attaches a scroll listener (using `passive: true` for smooth scrolling performance and `requestAnimationFrame` to avoid excessive re-renders) and injects `scrollTop`, `scrollHeight`, `clientHeight`, and `isAtBottom` as props.
 
-```tsx
+```js
 import React, { useEffect, useState, useRef, ComponentType } from "react";
 
 export interface ScrollProps {
@@ -64,7 +64,7 @@ export function withScroll<P extends object>(
 
 ### Usage Example
 
-```tsx
+```js
 interface FeedProps extends ScrollProps {
   title: string;
 }
@@ -91,12 +91,12 @@ const FeedWithScroll = withScroll(Feed);
 
 In modern React, a custom hook is usually preferred over an HOC because it avoids wrapper nesting, prop-naming collisions, and extra component layers:
 
-```tsx
+```js
 import { useEffect, useState, useRef } from "react";
 
 export function useScroll(threshold = 50) {
   const [state, setState] = useState({ scrollTop: 0, isAtBottom: false });
-  const rafRef = useRef<number | null>(null);
+  const rafRef = (useRef < number) | (null > null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -766,7 +766,7 @@ Would you like a reusable React custom hook (`useInView`) built on `Intersection
 
 It looks like you pasted back the previous message—if you'd like the reusable React `useInView` custom hook built on `IntersectionObserver`, here is a clean TypeScript implementation:
 
-```tsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 interface UseInViewOptions extends IntersectionObserverInit {
@@ -816,13 +816,16 @@ export function useInView<T extends Element = HTMLDivElement>({
 
 ### Usage Example
 
-```tsx
+```js
 function LazySection() {
-  const { ref, isInView } = useInView<HTMLElement>({
-    rootMargin: "100px",
-    threshold: 0.1,
-    triggerOnce: true,
-  });
+  const { ref, isInView } =
+    useInView <
+    HTMLElement >
+    {
+      rootMargin: "100px",
+      threshold: 0.1,
+      triggerOnce: true,
+    };
 
   return (
     <section ref={ref}>

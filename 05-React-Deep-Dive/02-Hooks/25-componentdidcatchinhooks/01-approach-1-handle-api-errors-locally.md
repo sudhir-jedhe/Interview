@@ -1,12 +1,12 @@
 ### **Approach 1: Handle API errors locally**
 
-```jsx
+```js
 function Users() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
     fetch("/api/users")
-      .then(response => {
+      .then((response) => {
         if (!response.ok) {
           throw new Error("API request failed");
         }
@@ -23,4 +23,3 @@ function Users() {
   return <div>Users loaded</div>;
 }
 ```
-

@@ -23,7 +23,7 @@ src/
 
 ```
 
-* **Module Boundaries:** Enforce import boundaries using ESLint (e.g., `eslint-plugin-boundaries` or Nx Module Boundaries) so `features/billing` cannot directly import internal subcomponents from `features/analytics`. Cross-feature sharing must go through public APIs (`index.ts`) or `shared/`.
+- **Module Boundaries:** Enforce import boundaries using ESLint (e.g., `eslint-plugin-boundaries` or Nx Module Boundaries) so `features/billing` cannot directly import internal subcomponents from `features/analytics`. Cross-feature sharing must go through public APIs (`index.ts`) or `shared/`.
 
 ---
 
@@ -31,22 +31,25 @@ src/
 
 For 100+ pages, bundling everything together creates an unacceptably large initial JavaScript payload.
 
-* **Route-Level Code Splitting:** Every page is dynamically imported via `React.lazy()` or Vite/Next.js/React Router `lazy` route definitions:
+- **Route-Level Code Splitting:** Every page is dynamically imported via `React.lazy()` or Vite/Next.js/React Router `lazy` route definitions:
 
-```tsx
-const AnalyticsOverview = React.lazy(() => import('@/features/analytics/pages/OverviewPage'));
-
+```js
+const AnalyticsOverview = React.lazy(
+  () => import("@/features/analytics/pages/OverviewPage"),
+);
 ```
 
-* **Intelligent Pre-fetching on Intent:** Preload page chunks when the user hovers over a navigation link or sidebar item:
+- **Intelligent Pre-fetching on Intent:** Preload page chunks when the user hovers over a navigation link or sidebar item:
 
-```tsx
-const preloadAnalytics = () => import('@/features/analytics/pages/OverviewPage');
-<SidebarLink onMouseEnter={preloadAnalytics} to="/analytics">Analytics</SidebarLink>
-
+```js
+const preloadAnalytics = () =>
+  import("@/features/analytics/pages/OverviewPage");
+<SidebarLink onMouseEnter={preloadAnalytics} to="/analytics">
+  Analytics
+</SidebarLink>;
 ```
 
-* **Shared Vendor Chunking (Vite / Webpack / Rspack):** Separate heavy third-party libraries (e.g., D3/ECharts, SheetJS, Monaco Editor) into isolated chunks so they are only downloaded when entering a page that requires them.
+- **Shared Vendor Chunking (Vite / Webpack / Rspack):** Separate heavy third-party libraries (e.g., D3/ECharts, SheetJS, Monaco Editor) into isolated chunks so they are only downloaded when entering a page that requires them.
 
 ---
 
@@ -61,14 +64,13 @@ export interface AppRouteConfig {
   requiredPermissions: Permission[];
   title: string;
   icon?: string;
-  layout?: 'default' | 'fullscreen' | 'compact';
+  layout?: "default" | "fullscreen" | "compact";
   children?: AppRouteConfig[];
 }
-
 ```
 
-* **Dynamic Sidebar Generation:** The sidebar reads the route registry and filters out items the current user doesn't have permissions to see.
-* **Breadcrumb & Page Title Engine:** Dynamically generated from the matched route tree, eliminating repetitive title/breadcrumb code across 100+ page files.
+- **Dynamic Sidebar Generation:** The sidebar reads the route registry and filters out items the current user doesn't have permissions to see.
+- **Breadcrumb & Page Title Engine:** Dynamically generated from the matched route tree, eliminating repetitive title/breadcrumb code across 100+ page files.
 
 ---
 
@@ -76,7 +78,7 @@ export interface AppRouteConfig {
 
 With 100+ pages, permissions must be enforced at both the **route level** and the **component level**.
 
-```tsx
+```js
 // 1. Route Guard
 export function ProtectedRoute({ requiredPermissions, children }: RouteGuardProps) {
   const { hasPermissions, isLoading } = useAuth();
@@ -113,15 +115,15 @@ Mixing server data and client state causes massive overhead and unnecessary re-r
 
 ```
 
-* **URL as the Single Source of Truth:** Filters, active tabs, page numbers, date ranges, and sorting must live in URL search parameters (`useSearchParams`). This enables deep linking, browser history support, and prevents state synchronization bugs.
+- **URL as the Single Source of Truth:** Filters, active tabs, page numbers, date ranges, and sorting must live in URL search parameters (`useSearchParams`). This enables deep linking, browser history support, and prevents state synchronization bugs.
 
 ---
 
 ### 6. Design System & Virtualization for Data Grids
 
-* **Headless / Composable UI Components:** Build on top of headless foundations (e.g., Radix UI, React Aria) styled with Tailwind CSS or CSS Modules to ensure accessibility, keyboard navigation, and theme flexibility.
-* **Virtualized Lists and Tables:** Large dashboards handle large datasets. Render tables and select lists using `@tanstack/react-virtual` to keep DOM node counts minimal regardless of data volume.
-* **Micro-Skeleton Loaders:** Instead of a full-page blocking spinner, provide localized skeleton layouts matching the shape of charts/cards to reduce perceived latency.
+- **Headless / Composable UI Components:** Build on top of headless foundations (e.g., Radix UI, React Aria) styled with Tailwind CSS or CSS Modules to ensure accessibility, keyboard navigation, and theme flexibility.
+- **Virtualized Lists and Tables:** Large dashboards handle large datasets. Render tables and select lists using `@tanstack/react-virtual` to keep DOM node counts minimal regardless of data volume.
+- **Micro-Skeleton Loaders:** Instead of a full-page blocking spinner, provide localized skeleton layouts matching the shape of charts/cards to reduce perceived latency.
 
 ---
 
@@ -139,5 +141,5 @@ Mixing server data and client state causes massive overhead and unnecessary re-r
 
 ### 8. Micro-Frontends vs. Modular Monorepo
 
-* **Monorepo (Turborepo / Nx) with Vite/Rspack (Recommended):** Keeps CI/CD simple, shares a unified design system and TypeScript types, and avoids micro-frontend runtime routing complexity while maintaining modular feature boundaries.
-* **Micro-Frontends (Module Federation):** Only consider this if distinct independent teams (e.g., 5+ autonomous engineering squads) must deploy their features independently on different release cycles.
+- **Monorepo (Turborepo / Nx) with Vite/Rspack (Recommended):** Keeps CI/CD simple, shares a unified design system and TypeScript types, and avoids micro-frontend runtime routing complexity while maintaining modular feature boundaries.
+- **Micro-Frontends (Module Federation):** Only consider this if distinct independent teams (e.g., 5+ autonomous engineering squads) must deploy their features independently on different release cycles.

@@ -2,21 +2,13 @@
 
 ## Problem
 
-```jsx
+```js
 function Parent() {
+  const handleClick = () => {
+    console.log("Clicked");
+  };
 
-  const handleClick =
-    () => {
-
-      console.log("Clicked");
-
-    };
-
-  return (
-    <Child
-      onClick={handleClick}
-    />
-  );
+  return <Child onClick={handleClick} />;
 }
 ```
 
@@ -32,17 +24,14 @@ Therefore:
 Child Re-renders
 ```
 
-***
+---
 
 > **Solution:**
 
-```jsx
-const handleClick =
-  useCallback(() => {
-
-    console.log("Clicked");
-
-  }, []);
+```js
+const handleClick = useCallback(() => {
+  console.log("Clicked");
+}, []);
 ```
 
 Now:
@@ -51,5 +40,4 @@ Now:
 Function Reference Stays Same
 ```
 
-***
-
+---

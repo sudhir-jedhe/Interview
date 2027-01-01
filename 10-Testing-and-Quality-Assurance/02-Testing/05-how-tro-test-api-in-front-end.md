@@ -75,7 +75,7 @@ Integration tests ensure that components or functions interact correctly with th
 
 Let’s say you have a component that fetches user data and displays it:
 
-```jsx
+```js
 // UserProfile.js
 import React, { useEffect, useState } from "react";
 import { fetchUserData } from "./api";

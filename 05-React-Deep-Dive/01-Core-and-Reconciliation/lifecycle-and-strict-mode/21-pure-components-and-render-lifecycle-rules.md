@@ -21,44 +21,59 @@ Props + State + Context ──▶ [ Pure Calculation ] ──▶ Returns JSX Ele
 
 A component should never mutate variables, objects, or arrays that existed before the render call started.
 
-```tsx
+```js
 // ❌ IMPURE: Mutates a variable outside the component
 let renderCount = 0;
 function Header({ title }: { title: string }) {
   renderCount++; // Side effect!
-  return <h1>{title} (Rendered {renderCount} times)</h1>;
+  return (
+    <h1>
+      {title} (Rendered {renderCount} times)
+    </h1>
+  );
 }
 
 // ❌ IMPURE: Mutates incoming props
 function UserList({ users }: { users: User[] }) {
-  users.push({ id: 'guest', name: 'Guest' }); // Mutates parent's array!
-  return <ul>{users.map(u => <li key={u.id}>{u.name}</li>)}</ul>;
+  users.push({ id: "guest", name: "Guest" }); // Mutates parent's array!
+  return (
+    <ul>
+      {users.map((u) => (
+        <li key={u.id}>{u.name}</li>
+      ))}
+    </ul>
+  );
 }
 
 // ✅ PURE: Local mutations created WITHIN the render are completely fine
 function UserListPure({ users }: { users: User[] }) {
-  const localUsers = [...users, { id: 'guest', name: 'Guest' }]; // Fresh array
-  return <ul>{localUsers.map(u => <li key={u.id}>{u.name}</li>)}</ul>;
+  const localUsers = [...users, { id: "guest", name: "Guest" }]; // Fresh array
+  return (
+    <ul>
+      {localUsers.map((u) => (
+        <li key={u.id}>{u.name}</li>
+      ))}
+    </ul>
+  );
 }
-
 ```
 
 #### 2. Same Inputs, Same Output (Deterministic Calculation)
 
 Given identical props, state, and context, the component must render identical JSX.
 
-* **Never generate random values in render:** Calling `Math.random()`, `crypto.randomUUID()`, or `Date.now()` during render produces hydration mismatches and non-deterministic trees. Use `useId()` for stable IDs or pass timestamps as props.
-* **Never read non-reactive browser state during render:** Reading `window.innerWidth`, `document.cookie`, or `localStorage` during render breaks determinism across environments (SSR vs Client).
+- **Never generate random values in render:** Calling `Math.random()`, `crypto.randomUUID()`, or `Date.now()` during render produces hydration mismatches and non-deterministic trees. Use `useId()` for stable IDs or pass timestamps as props.
+- **Never read non-reactive browser state during render:** Reading `window.innerWidth`, `document.cookie`, or `localStorage` during render breaks determinism across environments (SSR vs Client).
 
 #### 3. No Side Effects in the Component Body
 
 The body of your component function should only calculate JSX. Side effects belong strictly in **Event Handlers** (e.g., `onClick`, `onSubmit`) or **Effects** (`useEffect`).
 
-```tsx
+```js
 function BadProfile({ userId }: { userId: string }) {
   // ❌ IMPURE: Network requests and DOM writes directly in render body
   fetch(`/api/user/${userId}`);
-  document.title = 'Profile Page';
+  document.title = "Profile Page";
 
   return <div>Profile</div>;
 }
@@ -66,12 +81,11 @@ function BadProfile({ userId }: { userId: string }) {
 function GoodProfile({ userId }: { userId: string }) {
   // ✅ PURE: Side effects delegated to useEffect
   useEffect(() => {
-    document.title = 'Profile Page';
+    document.title = "Profile Page";
   }, []);
 
   return <div>Profile</div>;
 }
-
 ```
 
 ---
@@ -80,18 +94,21 @@ function GoodProfile({ userId }: { userId: string }) {
 
 In React, the term **Pure Component** refers to both the mathematical purity of the render function and the performance optimization technique of skipping renders when props have not changed.
 
-* **Class Components:** `React.PureComponent` implemented a shallow comparison of `props` and `state` inside `shouldComponentUpdate`.
-* **Functional Components:** `React.memo(Component)` performs a shallow comparison of current vs. previous props:
+- **Class Components:** `React.PureComponent` implemented a shallow comparison of `props` and `state` inside `shouldComponentUpdate`.
+- **Functional Components:** `React.memo(Component)` performs a shallow comparison of current vs. previous props:
 
-```tsx
-import React, { memo } from 'react';
+```js
+import React, { memo } from "react";
 
 interface CardProps {
   title: string;
   count: number;
 }
 
-export const MetricCard = memo(function MetricCard({ title, count }: CardProps) {
+export const MetricCard = memo(function MetricCard({
+  title,
+  count,
+}: CardProps) {
   return (
     <div className="metric-box">
       <h3>{title}</h3>
@@ -99,25 +116,24 @@ export const MetricCard = memo(function MetricCard({ title, count }: CardProps) 
     </div>
   );
 });
-
 ```
 
-* If `props.title === prevProps.title` and `props.count === prevProps.count`, React skips executing `MetricCard` entirely and reuses the previous rendered output.
-* *Note:* `React.memo` only works reliably if the component adheres to the **pure rendering rules** above.
+- If `props.title === prevProps.title` and `props.count === prevProps.count`, React skips executing `MetricCard` entirely and reuses the previous rendered output.
+- _Note:_ `React.memo` only works reliably if the component adheres to the **pure rendering rules** above.
 
 ---
 
 ### Summary: What Belongs Where
 
-| Code Action                                  | Render Body          | Event Handler (`onClick`) | `useEffect` |
-| -------------------------------------------- | -------------------- | ------------------------- | ----------- |
-| **Calculate JSX markup**                     | ✅ Yes                | ❌ No                      | ❌ No        |
-| **Transform / Filter data**                  | ✅ Yes                | ❌ No                      | ❌ No        |
-| **Mutate local variables created in render** | ✅ Yes                | ✅ Yes                     | ✅ Yes       |
-| **Mutate external / global variables**       | ❌ **Forbidden**      | ✅ Yes                     | ✅ Yes       |
-| **Update React State (`setState`)**          | ⚠️ *Conditional only* | ✅ Yes                     | ✅ Yes       |
-| **Fetch data / Network calls**               | ❌ **Forbidden**      | ✅ Yes                     | ✅ Yes       |
-| **Attach DOM / Browser listeners**           | ❌ **Forbidden**      | ❌ No                      | ✅ Yes       |
+| Code Action                                  | Render Body           | Event Handler (`onClick`) | `useEffect` |
+| -------------------------------------------- | --------------------- | ------------------------- | ----------- |
+| **Calculate JSX markup**                     | ✅ Yes                | ❌ No                     | ❌ No       |
+| **Transform / Filter data**                  | ✅ Yes                | ❌ No                     | ❌ No       |
+| **Mutate local variables created in render** | ✅ Yes                | ✅ Yes                    | ✅ Yes      |
+| **Mutate external / global variables**       | ❌ **Forbidden**      | ✅ Yes                    | ✅ Yes      |
+| **Update React State (`setState`)**          | ⚠️ _Conditional only_ | ✅ Yes                    | ✅ Yes      |
+| **Fetch data / Network calls**               | ❌ **Forbidden**      | ✅ Yes                    | ✅ Yes      |
+| **Attach DOM / Browser listeners**           | ❌ **Forbidden**      | ❌ No                     | ✅ Yes      |
 
 This is a very important React concept for a **Senior React Developer interview**. Your explanation is mostly correct. Let's go deeper into render purity, why React requires it, and some tricky interview scenarios.
 
@@ -145,11 +161,11 @@ React may execute a component multiple times before committing the result.
 
 For example:
 
-* A parent component re-renders.
-* State changes.
-* Context changes.
-* React Strict Mode checks component behavior.
-* Concurrent rendering may be interrupted and restarted.
+- A parent component re-renders.
+- State changes.
+- Context changes.
+- React Strict Mode checks component behavior.
+- Concurrent rendering may be interrupted and restarted.
 
 If rendering contains side effects, repeated execution can cause unexpected behavior.
 
@@ -161,7 +177,7 @@ If rendering contains side effects, repeated execution can cause unexpected beha
 
 Consider this example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -183,7 +199,7 @@ Why?
 
 Correct implementation:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -191,9 +207,7 @@ function Counter() {
     <>
       <h1>{count}</h1>
 
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
     </>
   );
 }
@@ -209,16 +223,12 @@ Correct
 
 ```javascript
 function ProductList({ products }) {
-  const sortedProducts = [...products].sort(
-    (a, b) => a.price - b.price
-  );
+  const sortedProducts = [...products].sort((a, b) => a.price - b.price);
 
   return (
     <ul>
-      {sortedProducts.map(product => (
-        <li key={product.id}>
-          {product.name}
-        </li>
+      {sortedProducts.map((product) => (
+        <li key={product.id}>{product.name}</li>
       ))}
     </ul>
   );
@@ -233,10 +243,8 @@ function ProductList({ products }) {
 
   return (
     <ul>
-      {products.map(product => (
-        <li key={product.id}>
-          {product.name}
-        </li>
+      {products.map((product) => (
+        <li key={product.id}>{product.name}</li>
       ))}
     </ul>
   );
@@ -270,7 +278,7 @@ This is a common senior-level interview question.
 
 Example:
 
-```jsx
+```js
 function Profile() {
   console.log("Render phase");
 
@@ -296,7 +304,7 @@ import { StrictMode } from "react";
 root.render(
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 );
 ```
 
@@ -314,9 +322,9 @@ You may see the render log twice during initial mounting in development.
 
 **Important:**
 
-* This is a development-only check.
-* It does not mean React always renders twice in production.
-* Effects also receive an additional setup/cleanup cycle during the relevant Strict Mode development checks.
+- This is a development-only check.
+- It does not mean React always renders twice in production.
+- Effects also receive an additional setup/cleanup cycle during the relevant Strict Mode development checks.
 
 A good interview answer:
 
@@ -373,7 +381,7 @@ This is incorrect because every render can initiate another API request.
 
 Instead:
 
-```jsx
+```js
 function AccountDetails({ accountId }) {
   const [account, setAccount] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -385,10 +393,9 @@ function AccountDetails({ accountId }) {
       try {
         setLoading(true);
 
-        const response = await fetch(
-          `/api/accounts/${accountId}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/accounts/${accountId}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Failed to load account");

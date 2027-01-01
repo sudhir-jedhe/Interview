@@ -1,10 +1,11 @@
 # What Does the Console Print?
 
-```jsx
+```js
 useEffect(() => {
   const controller = new AbortController();
-  fetch("/api/slow", { signal: controller.signal })
-    .catch((e) => console.log(e.name));
+  fetch("/api/slow", { signal: controller.signal }).catch((e) =>
+    console.log(e.name),
+  );
   controller.abort();
 }, []);
 ```

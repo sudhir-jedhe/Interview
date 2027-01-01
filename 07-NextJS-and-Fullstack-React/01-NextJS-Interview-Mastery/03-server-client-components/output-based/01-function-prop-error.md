@@ -1,20 +1,20 @@
 # Output: Does This Throw?
 
-```tsx
+```js
 // app/page.tsx — Server Component
-import { RefreshButton } from './RefreshButton'
+import { RefreshButton } from "./RefreshButton";
 
 async function refreshData() {
-  await fetch('https://api.example.com/refresh', { method: 'POST' })
-  console.log('refreshed')
+  await fetch("https://api.example.com/refresh", { method: "POST" });
+  console.log("refreshed");
 }
 
 export default async function Page() {
-  return <RefreshButton onRefresh={refreshData} />
+  return <RefreshButton onRefresh={refreshData} />;
 }
 ```
 
-```tsx
+```js
 // app/RefreshButton.tsx
 'use client'
 

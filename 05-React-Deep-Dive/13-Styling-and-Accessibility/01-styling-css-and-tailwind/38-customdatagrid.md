@@ -19,9 +19,9 @@ Below is a complete, production-grade custom Data Grid component built with **Re
 
 ```typescript
 // src/components/DataGrid/types.ts
-import React from 'react';
+import React from "react";
 
-export type SortDirection = 'asc' | 'desc' | null;
+export type SortDirection = "asc" | "desc" | null;
 
 export interface ColumnDef<T> {
   id: string;
@@ -31,7 +31,7 @@ export interface ColumnDef<T> {
   width?: number; // Initial width in pixels
   minWidth?: number;
   sortable?: boolean;
-  pinned?: 'left' | 'right';
+  pinned?: "left" | "right";
 }
 
 export interface DataGridProps<T> {
@@ -42,14 +42,13 @@ export interface DataGridProps<T> {
   onSelectionChange?: (selectedKeys: Array<string | number>) => void;
   height?: string;
 }
-
 ```
 
 ---
 
 ### Step 2: Implementation (`src/components/DataGrid/DataGrid.tsx`)
 
-```tsx
+```js
 // src/components/DataGrid/DataGrid.tsx
 import * as React from 'react';
 import { ColumnDef, DataGridProps, SortDirection } from './types';
@@ -309,7 +308,7 @@ export function DataGrid<T extends Record<string, any>>({
 
 ### Step 3: Usage Example
 
-```tsx
+```js
 import React from 'react';
 import { DataGrid } from './components/DataGrid/DataGrid';
 import { ColumnDef } from './components/DataGrid/types';
@@ -414,7 +413,7 @@ npm install @tanstack/react-virtual
 
 This updated version replaces standard `<tr>` mapping with `useVirtualizer`. The scrollable container acts as the virtual viewport host, and absolute positioning shifts visible rows dynamically as the user scrolls.
 
-```tsx
+```js
 // src/components/DataGrid/VirtualizedDataGrid.tsx
 import * as React from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
@@ -697,7 +696,7 @@ export function VirtualizedDataGrid<T extends Record<string, any>>({
 
 Generating 100,000 objects in memory and mounting them with `VirtualizedDataGrid`:
 
-```tsx
+```js
 import React, { useMemo } from 'react';
 import { VirtualizedDataGrid } from './components/DataGrid/VirtualizedDataGrid';
 import { ColumnDef } from './components/DataGrid/types';
@@ -793,50 +792,53 @@ Create a utility function (`src/utils/csvExport.ts`) that extracts data accordin
 
 ```typescript
 // src/utils/csvExport.ts
-import { ColumnDef } from '../components/DataGrid/types';
+import { ColumnDef } from "../components/DataGrid/types";
 
 export function exportToCsv<T extends Record<string, any>>(
   data: T[],
   columns: ColumnDef<T>[],
-  filename: string = 'export.csv'
+  filename: string = "export.csv",
 ) {
   if (!data || data.length === 0) return;
 
   // 1. Filter out columns without headers/accessorKeys (e.g. selection checkboxes)
-  const exportableColumns = columns.filter((col) => col.header && (col.accessorKey || col.cell));
+  const exportableColumns = columns.filter(
+    (col) => col.header && (col.accessorKey || col.cell),
+  );
 
   // 2. Format Header Row
-  const headers = exportableColumns.map((col) => `"${col.header.replace(/"/g, '""')}"`).join(',');
+  const headers = exportableColumns
+    .map((col) => `"${col.header.replace(/"/g, '""')}"`)
+    .join(",");
 
   // 3. Format Data Rows
   const rows = data.map((row) =>
     exportableColumns
       .map((col) => {
-        let value = col.accessorKey ? row[col.accessorKey] : '';
-        if (value === null || value === undefined) value = '';
-        
+        let value = col.accessorKey ? row[col.accessorKey] : "";
+        if (value === null || value === undefined) value = "";
+
         // Sanitize string to prevent CSV injection / broken formatting
         const stringVal = String(value).replace(/"/g, '""');
         return `"${stringVal}"`;
       })
-      .join(',')
+      .join(","),
   );
 
   // 4. Combine into single CSV string with UTF-8 BOM for Excel compatibility
-  const csvContent = '\uFEFF' + [headers, ...rows].join('\r\n');
+  const csvContent = "\uFEFF" + [headers, ...rows].join("\r\n");
 
   // 5. Trigger Browser Download via Blob URL
-  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.setAttribute('href', url);
-  link.setAttribute('download', filename);
+  const link = document.createElement("a");
+  link.setAttribute("href", url);
+  link.setAttribute("download", filename);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
-
 ```
 
 ---
@@ -845,7 +847,7 @@ export function exportToCsv<T extends Record<string, any>>(
 
 This complete updated Data Grid incorporates client-side **pagination calculation**, **page size controls**, and a **"Export to CSV"** button in the header toolbar.
 
-```tsx
+```js
 // src/components/DataGrid/DataGridWithPagination.tsx
 import * as React from 'react';
 import { ColumnDef, SortDirection } from './types';
@@ -1185,7 +1187,7 @@ export function DataGridWithPagination<T extends Record<string, any>>({
 
 ### Step 3: Usage Showcase
 
-```tsx
+```js
 import React from 'react';
 import { DataGridWithPagination } from './components/DataGrid/DataGridWithPagination';
 import { ColumnDef } from './components/DataGrid/types';

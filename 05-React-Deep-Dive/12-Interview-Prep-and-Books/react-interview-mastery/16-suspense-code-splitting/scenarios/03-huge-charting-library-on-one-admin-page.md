@@ -4,7 +4,7 @@ The main bundle includes a charting library (~300KB gzipped) that's only rendere
 
 **Approach:** Lazy-load the chart component specifically, not the whole admin page (if the admin page has other lightweight content worth showing immediately), and add a skeleton fallback matching the chart's dimensions to avoid layout shift.
 
-```jsx
+```js
 const RevenueChart = React.lazy(() => import("./charts/RevenueChart"));
 
 function AdminAnalytics({ data }) {

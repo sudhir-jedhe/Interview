@@ -8,8 +8,8 @@ One of the most common use cases of `useEffect` is for fetching data from an API
 
 #### Example
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function DataFetching() {
   const [data, setData] = useState([]);
@@ -17,14 +17,14 @@ function DataFetching() {
 
   useEffect(() => {
     // Fetch data when component mounts
-    fetch('https://api.example.com/data')
+    fetch("https://api.example.com/data")
       .then((response) => response.json())
       .then((result) => {
         setData(result);
         setLoading(false);
       })
       .catch((error) => {
-        console.error('Error fetching data:', error);
+        console.error("Error fetching data:", error);
         setLoading(false);
       });
   }, []); // Empty dependency array ensures this runs once when the component mounts
@@ -33,7 +33,13 @@ function DataFetching() {
     return <p>Loading...</p>;
   }
 
-  return <ul>{data.map((item) => <li key={item.id}>{item.name}</li>)}</ul>;
+  return (
+    <ul>
+      {data.map((item) => (
+        <li key={item.id}>{item.name}</li>
+      ))}
+    </ul>
+  );
 }
 
 export default DataFetching;
@@ -45,20 +51,20 @@ You can add event listeners (like `scroll`, `resize`, etc.) within `useEffect` a
 
 #### Example
 
-```jsx
-import React, { useEffect } from 'react';
+```js
+import React, { useEffect } from "react";
 
 function WindowResizeListener() {
   useEffect(() => {
     const handleResize = () => {
-      console.log('Window resized');
+      console.log("Window resized");
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
 
     // Clean up the event listener on unmount
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
     };
   }, []); // Empty array ensures the effect runs only once on mount
 
@@ -74,14 +80,14 @@ When working with subscriptions (e.g., WebSocket, Firebase), you can establish a
 
 #### Example
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function WebSocketComponent() {
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
-    const socket = new WebSocket('ws://example.com/socket');
+    const socket = new WebSocket("ws://example.com/socket");
 
     socket.onmessage = (event) => {
       setMessage(event.data);
@@ -105,8 +111,8 @@ You can trigger animations in response to state changes by utilizing `useEffect`
 
 #### Example
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function AnimateComponent() {
   const [isVisible, setIsVisible] = useState(false);
@@ -114,7 +120,7 @@ function AnimateComponent() {
   useEffect(() => {
     if (isVisible) {
       const timer = setTimeout(() => {
-        alert('Element is visible!');
+        alert("Element is visible!");
       }, 500); // Simulate animation or delay
       return () => clearTimeout(timer); // Cleanup
     }
@@ -139,8 +145,8 @@ export default AnimateComponent;
 
 #### Example
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function DocumentTitleUpdater() {
   const [count, setCount] = useState(0);
@@ -151,7 +157,7 @@ function DocumentTitleUpdater() {
 
     // Optionally, return a cleanup function to reset the title on unmount
     return () => {
-      document.title = 'React App'; // Reset to default title when component unmounts
+      document.title = "React App"; // Reset to default title when component unmounts
     };
   }, [count]); // Effect runs whenever `count` changes
 
@@ -172,8 +178,8 @@ You can set up timers like `setInterval` or `setTimeout` inside `useEffect`, and
 
 #### Example
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function TimerComponent() {
   const [seconds, setSeconds] = useState(0);
@@ -199,11 +205,11 @@ You can trigger side effects based on state changes, such as re-fetching data wh
 
 #### Example
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 function DataFetcher() {
-  const [query, setQuery] = useState('react');
+  const [query, setQuery] = useState("react");
   const [data, setData] = useState([]);
 
   useEffect(() => {
@@ -242,19 +248,19 @@ You can use the cleanup function to prevent memory leaks when components are unm
 
 #### Example
 
-```jsx
-import React, { useEffect } from 'react';
+```js
+import React, { useEffect } from "react";
 
 function CleanupExample() {
   useEffect(() => {
     const timer = setInterval(() => {
-      console.log('Timer running');
+      console.log("Timer running");
     }, 1000);
 
     // Cleanup on unmount
     return () => {
       clearInterval(timer);
-      console.log('Cleanup: Timer cleared');
+      console.log("Cleanup: Timer cleared");
     };
   }, []); // Effect runs once on mount
 

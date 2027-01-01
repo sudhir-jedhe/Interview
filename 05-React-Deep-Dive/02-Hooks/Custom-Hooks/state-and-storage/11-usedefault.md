@@ -3,7 +3,7 @@
 ### Implementation
 
 ```javascript
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 export function useDefault(initialValue, defaultValue) {
   const [state, setState] = useState(initialValue);
@@ -17,19 +17,18 @@ export function useDefault(initialValue, defaultValue) {
 
   return [resolvedState, setDefaultState];
 }
-
 ```
 
 ### Usage Example: User Profile & Theme Selector
 
 `useDefault` shines when working with nullable API responses, removable user preferences, or clearable form selections where clearing a value (`setState(null)`) should immediately restore a safe fallback:
 
-```jsx
-import { useDefault } from './useDefault';
+```js
+import { useDefault } from "./useDefault";
 
 function DisplayNameSettings() {
   // Starts as 'Alex', falls back to 'Anonymous Guest' whenever set to null or undefined
-  const [displayName, setDisplayName] = useDefault('Alex', 'Anonymous Guest');
+  const [displayName, setDisplayName] = useDefault("Alex", "Anonymous Guest");
 
   return (
     <div>
@@ -37,8 +36,8 @@ function DisplayNameSettings() {
         Active Display Name: <strong>{displayName}</strong>
       </p>
 
-      <div style={{ display: 'flex', gap: 8 }}>
-        <button type="button" onClick={() => setDisplayName('Jordan')}>
+      <div style={{ display: "flex", gap: 8 }}>
+        <button type="button" onClick={() => setDisplayName("Jordan")}>
           Set to &quot;Jordan&quot;
         </button>
 
@@ -48,21 +47,20 @@ function DisplayNameSettings() {
         </button>
 
         {/* Falsy values like '' or 0 are preserved intentionally */}
-        <button type="button" onClick={() => setDisplayName('')}>
+        <button type="button" onClick={() => setDisplayName("")}>
           Set Empty String
         </button>
       </div>
     </div>
   );
 }
-
 ```
 
 ### Key Design Details & Edge Cases
 
-* **Nullish-only fallback (`null` and `undefined`):** Checking `state === undefined || state === null` (equivalent to `state ?? defaultValue`) ensures valid falsy values—such as `0`, `false`, `""`, or `NaN`—are preserved rather than accidentally overwritten by `defaultValue`.
-* **Derived resolution during render:** Computing `resolvedState` directly during render instead of intercepting inside `setState` means that if `defaultValue` is a dynamic prop from a parent component and changes later while `state` is `null`, the component immediately reflects the updated `defaultValue` without needing an extra effect.
-* **Functional updater compatibility:** Because `setDefaultState` forwards directly to `useState`'s setter, functional updates like `setCount((prev) => prev + 1)` work out of the box. Note that `prev` inside the updater receives the raw internal `state` (which could be `null` or `undefined`), so use `setCount((prev) => (prev ?? defaultValue) + 1)` if performing arithmetic on a nullable state.
+- **Nullish-only fallback (`null` and `undefined`):** Checking `state === undefined || state === null` (equivalent to `state ?? defaultValue`) ensures valid falsy values—such as `0`, `false`, `""`, or `NaN`—are preserved rather than accidentally overwritten by `defaultValue`.
+- **Derived resolution during render:** Computing `resolvedState` directly during render instead of intercepting inside `setState` means that if `defaultValue` is a dynamic prop from a parent component and changes later while `state` is `null`, the component immediately reflects the updated `defaultValue` without needing an extra effect.
+- **Functional updater compatibility:** Because `setDefaultState` forwards directly to `useState`'s setter, functional updates like `setCount((prev) => prev + 1)` work out of the box. Note that `prev` inside the updater receives the raw internal `state` (which could be `null` or `undefined`), so use `setCount((prev) => (prev ?? defaultValue) + 1)` if performing arithmetic on a nullable state.
 
 | Input / Action                      | Internal `state` | Returned `resolvedState`            |
 | ----------------------------------- | ---------------- | ----------------------------------- |

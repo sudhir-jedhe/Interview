@@ -176,7 +176,7 @@ function shortestKnightPath(start, target) {
 
 # React State
 
-```tsx
+```js
 const [start, setStart] = useState(null);
 
 const [target, setTarget] = useState(null);
@@ -188,7 +188,7 @@ const [path, setPath] = useState([]);
 
 # Board Rendering
 
-```tsx
+```js
 <div className="board">
   {Array.from({ length: 8 }).map((_, row) =>
     Array.from({ length: 8 }).map((_, col) => (
@@ -202,7 +202,7 @@ const [path, setPath] = useState([]);
 
 # Visualise Path
 
-```tsx
+```js
 {
   path.map((position, index) => (
     <div key={index} className="path">

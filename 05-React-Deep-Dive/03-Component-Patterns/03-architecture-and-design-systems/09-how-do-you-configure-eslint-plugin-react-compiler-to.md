@@ -22,21 +22,20 @@ yarn add -D eslint-plugin-react-compiler
 #### Flat Config (`eslint.config.js` / `eslint.config.mjs` — ESLint v9+)
 
 ```javascript
-import reactCompiler from 'eslint-plugin-react-compiler';
+import reactCompiler from "eslint-plugin-react-compiler";
 
 export default [
   // Other configs (e.g., js.configs.recommended, typescript-eslint)...
   {
     plugins: {
-      'react-compiler': reactCompiler,
+      "react-compiler": reactCompiler,
     },
     rules: {
       // Enables compiler error detection for invalid React patterns
-      'react-compiler/react-compiler': 'error',
+      "react-compiler/react-compiler": "error",
     },
   },
 ];
-
 ```
 
 #### Legacy Config (`.eslintrc.json` / `.eslintrc.js` — ESLint v8)
@@ -48,7 +47,6 @@ export default [
     "react-compiler/react-compiler": "error"
   }
 }
-
 ```
 
 ---
@@ -62,26 +60,25 @@ If your application uses custom hooks that manage state or return memoized value
 export default [
   {
     plugins: {
-      'react-compiler': reactCompiler,
+      "react-compiler": reactCompiler,
     },
     rules: {
-      'react-compiler/react-compiler': [
-        'error',
+      "react-compiler/react-compiler": [
+        "error",
         {
           // Add custom hook names that follow hook rules
           sources: (filename) => {
-            return filename.includes('src/');
+            return filename.includes("src/");
           },
         },
       ],
     },
   },
 ];
-
 ```
 
-* **`"error"` (Recommended for CI):** Prevents merging code that violates the Rules of React or causes compiler compilation failures.
-* **`"warn"` (Recommended for initial adoption):** Surfaces existing bailouts across a legacy codebase without breaking builds.
+- **`"error"` (Recommended for CI):** Prevents merging code that violates the Rules of React or causes compiler compilation failures.
+- **`"warn"` (Recommended for initial adoption):** Surfaces existing bailouts across a legacy codebase without breaking builds.
 
 ---
 
@@ -91,7 +88,7 @@ The plugin identifies specific anti-patterns that prevent safe compiler optimiza
 
 #### A. Mutating Props or Existing State Variables
 
-```tsx
+```js
 function ItemList({ items }: { items: string[] }) {
   // ❌ ESLint Error: Mutating a prop or value created outside this render
   items.push('New Item');
@@ -101,11 +98,11 @@ function ItemList({ items }: { items: string[] }) {
 
 ```
 
-* **Fix:** Create a new copy instead (`const nextItems = [...items, 'New Item']`).
+- **Fix:** Create a new copy instead (`const nextItems = [...items, 'New Item']`).
 
 #### B. Reading/Writing `ref.current` During Render
 
-```tsx
+```js
 function Timer({ duration }: { duration: number }) {
   const countRef = useRef(0);
 
@@ -117,11 +114,11 @@ function Timer({ duration }: { duration: number }) {
 
 ```
 
-* **Fix:** Read and mutate `ref.current` exclusively inside event handlers or `useEffect`.
+- **Fix:** Read and mutate `ref.current` exclusively inside event handlers or `useEffect`.
 
 #### C. Mutating Variables After Passing to Hooks / JSX
 
-```tsx
+```js
 function Profile({ user }: { user: User }) {
   const formattedUser = { ...user };
   useCustomEffect(formattedUser);
@@ -147,7 +144,6 @@ Add a dedicated linting script to your `package.json` to verify that no bailouts
     "lint:compiler": "eslint . --rule 'react-compiler/react-compiler: error'"
   }
 }
-
 ```
 
 Running `npm run lint` in your GitHub Actions or GitLab CI pipeline will flag any purity violations or code that prevents automatic memoization before merging.

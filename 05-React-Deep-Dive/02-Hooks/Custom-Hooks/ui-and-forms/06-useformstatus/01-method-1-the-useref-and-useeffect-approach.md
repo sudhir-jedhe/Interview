@@ -2,17 +2,17 @@
 
 The most common approach is to attach a React `ref` to the `<form>` element. You can then watch the `state` returned by your action using a `useEffect` hook. When the state indicates a success, you trigger the native HTML `reset()` method.
 
-```tsx
-import { useActionState, useRef, useEffect } from 'react';
+```js
+import { useActionState, useRef, useEffect } from "react";
 
 async function sendMessage(prevState, formData) {
-  const message = formData.get('message');
-  
+  const message = formData.get("message");
+
   // Simulate network request
   await new Promise((resolve) => setTimeout(resolve, 1000));
 
   if (!message) {
-    return { success: false, error: 'Message cannot be empty.' };
+    return { success: false, error: "Message cannot be empty." };
   }
 
   return { success: true, error: null };
@@ -20,10 +20,10 @@ async function sendMessage(prevState, formData) {
 
 export default function ContactForm() {
   const [state, formAction, isPending] = useActionState(sendMessage, {
-    success: false, 
-    error: null 
+    success: false,
+    error: null,
   });
-  
+
   // 1. Create a reference to the form
   const formRef = useRef(null);
 
@@ -43,16 +43,14 @@ export default function ContactForm() {
       </label>
 
       <button type="submit" disabled={isPending}>
-        {isPending ? 'Sending...' : 'Send Message'}
+        {isPending ? "Sending..." : "Send Message"}
       </button>
 
-      {state.success && <p style={{ color: 'green' }}>Message sent!</p>}
-      {state.error && <p style={{ color: 'red' }}>{state.error}</p>}
+      {state.success && <p style={{ color: "green" }}>Message sent!</p>}
+      {state.error && <p style={{ color: "red" }}>{state.error}</p>}
     </form>
   );
 }
-
 ```
 
 ---
-

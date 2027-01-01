@@ -30,7 +30,7 @@ Only the final query is executed after the delay.
 
 **React implementation:**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Search() {
@@ -85,4 +85,3 @@ function Search() {
 ```
 
 **Senior follow-up:** Debouncing reduces requests, while cancellation and request identity protect against outdated responses.
-

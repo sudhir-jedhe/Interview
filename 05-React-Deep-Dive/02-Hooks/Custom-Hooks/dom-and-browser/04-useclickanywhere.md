@@ -1,6 +1,6 @@
 Here is a production-ready `useClickAnywhere` hook that listens for global pointer clicks (`mousedown` or `pointerdown`) and triggers a callback with the click event.
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 export function useClickAnywhere(handler, { eventType = "pointerdown" } = {}) {
@@ -27,14 +27,13 @@ export function useClickAnywhere(handler, { eventType = "pointerdown" } = {}) {
     };
   }, [eventType]);
 }
-
 ```
 
 ### Usage Examples
 
 #### 1. Close Menu or Overlay on Outside Click
 
-```jsx
+```js
 import { useState, useRef } from "react";
 
 function Dropdown() {
@@ -51,16 +50,20 @@ function Dropdown() {
   return (
     <div ref={containerRef}>
       <button onClick={() => setIsOpen((prev) => !prev)}>Toggle Menu</button>
-      {isOpen && <ul><li>Option 1</li><li>Option 2</li></ul>}
+      {isOpen && (
+        <ul>
+          <li>Option 1</li>
+          <li>Option 2</li>
+        </ul>
+      )}
     </div>
   );
 }
-
 ```
 
 #### 2. Global Analytics / Idle Trigger
 
-```jsx
+```js
 function App() {
   // Log global interaction coordinates
   useClickAnywhere((event) => {
@@ -69,11 +72,10 @@ function App() {
 
   return <div>App Content</div>;
 }
-
 ```
 
 ### Key Features
 
-* **Stale Closure Prevention:** Uses `useRef` to cache the latest handler, avoiding unnecessary removal and re-binding of global event listeners when the handler changes.
-* **Modern Event Support:** Defaults to `pointerdown` for fast response across mobile touch, pen, and mouse inputs (configurable to `mousedown` or `click`).
-* **SSR Safe:** Guards against `window` being undefined during server-side rendering.
+- **Stale Closure Prevention:** Uses `useRef` to cache the latest handler, avoiding unnecessary removal and re-binding of global event listeners when the handler changes.
+- **Modern Event Support:** Defaults to `pointerdown` for fast response across mobile touch, pen, and mouse inputs (configurable to `mousedown` or `click`).
+- **SSR Safe:** Guards against `window` being undefined during server-side rendering.

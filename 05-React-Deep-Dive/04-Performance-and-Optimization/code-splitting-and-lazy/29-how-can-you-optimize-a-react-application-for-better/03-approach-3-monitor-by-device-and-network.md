@@ -114,7 +114,7 @@ Use:
 const [users, products, reports] = await Promise.all([
   fetchUsers(),
   fetchProducts(),
-  fetchReports()
+  fetchReports(),
 ]);
 ```
 
@@ -258,15 +258,15 @@ function reportMetric(metric) {
   fetch("/api/rum", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       name: metric.name,
       value: metric.value,
       rating: metric.rating,
-      route: location.pathname
+      route: location.pathname,
     }),
-    keepalive: true
+    keepalive: true,
   });
 }
 
@@ -419,13 +419,15 @@ const CACHE_NAME = "banking-app-v2";
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
-    )
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key)),
+        ),
+      ),
   );
 });
 ```
@@ -517,9 +519,9 @@ export default defineConfig({
       filename: "dist/stats.html",
       gzipSize: true,
       brotliSize: true,
-      open: false
-    })
-  ]
+      open: false,
+    }),
+  ],
 });
 ```
 
@@ -658,7 +660,7 @@ const results = await Promise.all([
   fetchAccountBalance(),
   fetchPortfolio(),
   fetchTransactions(),
-  fetchLoanDetails()
+  fetchLoanDetails(),
 ]);
 ```
 
@@ -679,7 +681,7 @@ function AccountBalance() {
   const { data, isLoading, isError } = useQuery({
     queryKey: ["account-balance"],
     queryFn: fetchAccountBalance,
-    staleTime: 60_000
+    staleTime: 60_000,
   });
 
   if (isLoading) return <p>Loading balance...</p>;
@@ -698,12 +700,8 @@ The `staleTime` should be selected according to the data's freshness requirement
 
 One failed widget should not break the entire dashboard.
 
-```jsx
-function DashboardWidget({
-  loading,
-  error,
-  children
-}) {
+```js
+function DashboardWidget({ loading, error, children }) {
   if (loading) {
     return <div className="skeleton">Loading...</div>;
   }
@@ -723,9 +721,7 @@ Use appropriate error boundaries for rendering errors as well.
 ```javascript
 import { lazy, Suspense } from "react";
 
-const TaxReport = lazy(
-  () => import("./widgets/TaxReport")
-);
+const TaxReport = lazy(() => import("./widgets/TaxReport"));
 
 function Dashboard() {
   return (
@@ -905,14 +901,14 @@ new ModuleFederationPlugin({
   shared: {
     react: {
       singleton: true,
-      requiredVersion: "^18.0.0"
+      requiredVersion: "^18.0.0",
     },
 
     "react-dom": {
       singleton: true,
-      requiredVersion: "^18.0.0"
-    }
-  }
+      requiredVersion: "^18.0.0",
+    },
+  },
 });
 ```
 

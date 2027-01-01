@@ -11,14 +11,14 @@ The most basic and common use of **ReactDOM** is rendering React components into
 #### Example
 
 ```javascript
-import React from 'react';
-import ReactDOM from 'react-dom';
+import React from "react";
+import ReactDOM from "react-dom";
 
 function App() {
   return <h1>Hello, React!</h1>;
 }
 
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.render(<App />, document.getElementById("root"));
 ```
 
 This renders the `App` component into the `root` element of the HTML document.
@@ -26,10 +26,10 @@ This renders the `App` component into the `root` element of the HTML document.
 In React 18 and later, the preferred method is to use `createRoot` for better performance with Concurrent Mode:
 
 ```javascript
-import React from 'react';
-import ReactDOM from 'react-dom/client';
+import React from "react";
+import ReactDOM from "react-dom/client";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App />);
 ```
 
@@ -42,15 +42,15 @@ In server-side rendering (SSR), HTML is generated on the server and sent to the 
 #### Example
 
 ```javascript
-import React from 'react';
-import ReactDOM from 'react-dom';
+import React from "react";
+import ReactDOM from "react-dom";
 
 function App() {
   return <h1>Welcome to SSR with React!</h1>;
 }
 
 // Hydrate the SSR content with React
-ReactDOM.hydrate(<App />, document.getElementById('root'));
+ReactDOM.hydrate(<App />, document.getElementById("root"));
 ```
 
 This allows React to take over static HTML (already generated on the server) and make it interactive on the client-side, without re-rendering the entire content.
@@ -64,14 +64,14 @@ This allows React to take over static HTML (already generated on the server) and
 #### Example
 
 ```javascript
-import React from 'react';
-import ReactDOM from 'react-dom';
+import React from "react";
+import ReactDOM from "react-dom";
 
 function App() {
   return <h1>Hello, React!</h1>;
 }
 
-const rootNode = document.getElementById('root');
+const rootNode = document.getElementById("root");
 ReactDOM.render(<App />, rootNode);
 
 // Unmount the component later
@@ -88,14 +88,14 @@ A **React Portal** is a feature that allows you to render a child component into
 
 #### Example
 
-```jsx
-import React from 'react';
-import ReactDOM from 'react-dom';
+```js
+import React from "react";
+import ReactDOM from "react-dom";
 
 function Modal({ children }) {
   return ReactDOM.createPortal(
     children, // Content to be rendered in the portal
-    document.getElementById('modal-root') // Target DOM node outside of the component tree
+    document.getElementById("modal-root"), // Target DOM node outside of the component tree
   );
 }
 
@@ -112,7 +112,7 @@ function App() {
   );
 }
 
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.render(<App />, document.getElementById("root"));
 ```
 
 Here, the `Modal` component is rendered outside of the parent `App` component in the DOM element with `id="modal-root"`. This allows you to render elements like modals in a different part of the DOM for better layout and styling flexibility.
@@ -126,8 +126,8 @@ Here, the `Modal` component is rendered outside of the parent `App` component in
 #### Example
 
 ```javascript
-import React from 'react';
-import ReactDOM from 'react-dom';
+import React from "react";
+import ReactDOM from "react-dom";
 
 function App() {
   return <h1>Hello, React with Strict Mode!</h1>;
@@ -138,7 +138,7 @@ ReactDOM.render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,
-  document.getElementById('root')
+  document.getElementById("root"),
 );
 ```
 
@@ -153,15 +153,15 @@ React's **Concurrent Mode** allows React to work on multiple tasks at once, givi
 #### Example
 
 ```javascript
-import React from 'react';
-import ReactDOM from 'react-dom/client';
+import React from "react";
+import ReactDOM from "react-dom/client";
 
 function App() {
   return <h1>React Concurrent Mode</h1>;
 }
 
 // Enable Concurrent Mode with createRoot
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App />);
 ```
 
@@ -176,10 +176,10 @@ React **Suspense** is a feature that allows you to "suspend" the rendering of a 
 #### Example using Suspense with Lazy Loading
 
 ```javascript
-import React, { Suspense } from 'react';
-import ReactDOM from 'react-dom';
+import React, { Suspense } from "react";
+import ReactDOM from "react-dom";
 
-const LazyComponent = React.lazy(() => import('./LazyComponent'));
+const LazyComponent = React.lazy(() => import("./LazyComponent"));
 
 function App() {
   return (
@@ -189,7 +189,7 @@ function App() {
   );
 }
 
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.render(<App />, document.getElementById("root"));
 ```
 
 In this example, `React.lazy()` is used to dynamically load the `LazyComponent`, and `Suspense` displays a loading spinner until the component is loaded.
@@ -203,8 +203,8 @@ Error boundaries are a way to handle JavaScript errors in React components witho
 #### Example of Error Boundary
 
 ```javascript
-import React, { Component } from 'react';
-import ReactDOM from 'react-dom';
+import React, { Component } from "react";
+import ReactDOM from "react-dom";
 
 class ErrorBoundary extends Component {
   state = { hasError: false };
@@ -233,7 +233,7 @@ function App() {
   );
 }
 
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.render(<App />, document.getElementById("root"));
 ```
 
 If `ComponentThatMayThrow` causes an error, the `ErrorBoundary` will catch it and display a fallback UI, preventing the whole app from crashing.
@@ -247,7 +247,7 @@ You can manually unmount components that were rendered at specific DOM nodes, pa
 For example, unmounting a modal component when it's closed:
 
 ```javascript
-ReactDOM.unmountComponentAtNode(document.getElementById('modal-root'));
+ReactDOM.unmountComponentAtNode(document.getElementById("modal-root"));
 ```
 
 This cleans up the modal, removing it from the DOM entirely.

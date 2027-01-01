@@ -28,14 +28,14 @@ Create a dynamic Route Handler (`app/api/documents/[id]/download/route.ts`). Con
 
 ```typescript
 // app/api/documents/[id]/download/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
-import { Readable } from 'node:stream';
-import { auth } from '@/lib/auth';
-import db from '@/lib/db';
+import { NextRequest, NextResponse } from "next/server";
+import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
+import { Readable } from "node:stream";
+import { auth } from "@/lib/auth";
+import db from "@/lib/db";
 
-export const runtime = 'nodejs';
-export const dynamic = 'force-dynamic';
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -55,21 +55,28 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
   // 1. Authenticate user session
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   // 2. Fetch document metadata and check authorization
   const document = await db.document.findUnique({
     where: { id: documentId },
-    select: { id: true, userId: true, s3Key: true, fileName: true, mimeType: true, fileSize: true },
+    select: {
+      id: true,
+      userId: true,
+      s3Key: true,
+      fileName: true,
+      mimeType: true,
+      fileSize: true,
+    },
   });
 
   if (!document) {
-    return NextResponse.json({ error: 'Document not found' }, { status: 404 });
+    return NextResponse.json({ error: "Document not found" }, { status: 404 });
   }
 
-  if (document.userId !== session.user.id && session.user.role !== 'AUDITOR') {
-    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  if (document.userId !== session.user.id && session.user.role !== "AUDITOR") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
   try {
@@ -78,11 +85,14 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       new GetObjectCommand({
         Bucket: process.env.AWS_S3_BUCKET_NAME!,
         Key: document.s3Key,
-      })
+      }),
     );
 
     if (!s3Response.Body) {
-      return NextResponse.json({ error: 'File content is empty' }, { status: 404 });
+      return NextResponse.json(
+        { error: "File content is empty" },
+        { status: 404 },
+      );
     }
 
     const nodeStream = s3Response.Body as Readable;
@@ -91,9 +101,9 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     let bytesStreamed = 0;
     const startTime = Date.now();
     const clientIp =
-      request.headers.get('cf-connecting-ip') ||
-      request.headers.get('x-forwarded-for')?.split(',')[0].trim() ||
-      '127.0.0.1';
+      request.headers.get("cf-connecting-ip") ||
+      request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+      "127.0.0.1";
 
     const auditTransformStream = new TransformStream({
       transform(chunk: Uint8Array, controller) {
@@ -107,11 +117,11 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
           data: {
             documentId: document.id,
             userId: session.user.id,
-            action: 'DOCUMENT_DOWNLOAD_COMPLETED',
+            action: "DOCUMENT_DOWNLOAD_COMPLETED",
             bytesTransferred: bytesStreamed,
             durationMs,
             ipAddress: clientIp,
-            userAgent: request.headers.get('user-agent') || 'unknown',
+            userAgent: request.headers.get("user-agent") || "unknown",
             createdAt: new Date(),
           },
         });
@@ -119,47 +129,56 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     });
 
     // Convert Node.js Readable stream to Web ReadableStream and pipe through the audit transformer
-    const webStream = Readable.toWeb(nodeStream).pipeThrough(auditTransformStream);
+    const webStream =
+      Readable.toWeb(nodeStream).pipeThrough(auditTransformStream);
 
     // 5. Construct secure streaming response headers
     const safeFileName = encodeURIComponent(document.fileName);
     const headers = new Headers();
-    headers.set('Content-Type', document.mimeType || 'application/octet-stream');
     headers.set(
-      'Content-Disposition',
-      `attachment; filename="${safeFileName}"; filename*=UTF-8''${safeFileName}`
+      "Content-Type",
+      document.mimeType || "application/octet-stream",
+    );
+    headers.set(
+      "Content-Disposition",
+      `attachment; filename="${safeFileName}"; filename*=UTF-8''${safeFileName}`,
     );
     if (s3Response.ContentLength) {
-      headers.set('Content-Length', s3Response.ContentLength.toString());
+      headers.set("Content-Length", s3Response.ContentLength.toString());
     }
     // Prevent caching intermediate proxies from retaining private documents
-    headers.set('Cache-Control', 'private, no-cache, no-store, must-revalidate');
-    headers.set('Pragma', 'no-cache');
-    headers.set('Expires', '0');
+    headers.set(
+      "Cache-Control",
+      "private, no-cache, no-store, must-revalidate",
+    );
+    headers.set("Pragma", "no-cache");
+    headers.set("Expires", "0");
 
     return new Response(webStream, {
       status: 200,
       headers,
     });
   } catch (error: any) {
-    console.error('Streaming error from S3:', error);
+    console.error("Streaming error from S3:", error);
 
     // Log the failed download attempt
     await db.auditLog.create({
       data: {
         documentId: document.id,
         userId: session.user.id,
-        action: 'DOCUMENT_DOWNLOAD_FAILED',
+        action: "DOCUMENT_DOWNLOAD_FAILED",
         errorDetails: error.message,
-        ipAddress: request.headers.get('x-forwarded-for') || '127.0.0.1',
+        ipAddress: request.headers.get("x-forwarded-for") || "127.0.0.1",
         createdAt: new Date(),
       },
     });
 
-    return NextResponse.json({ error: 'Failed to stream document' }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to stream document" },
+      { status: 500 },
+    );
   }
 }
-
 ```
 
 ---
@@ -204,7 +223,7 @@ model AuditLog {
 
 Trigger downloads natively through the streaming endpoint without page unmounts:
 
-```tsx
+```js
 // app/components/AuditDownloadButton.tsx
 'use client';
 
@@ -283,6 +302,6 @@ export function AuditDownloadButton({ documentId, fileName }: AuditDownloadButto
 
 ### Key Operational Guarantees
 
-* **Memory Safety via `Readable.toWeb()`:** Using `Readable.toWeb(nodeStream)` avoids buffering files into Node.js buffer memory, allowing files of several gigabytes to stream within modest server memory limits.
-* **Strict Anti-Caching Headers:** Setting `Cache-Control: private, no-store, no-cache` ensures intermediary proxies or CDNs never store and re-serve the binary without hitting your authentication checks.
-* **Handling Aborted Downloads:** If the user closes their browser mid-download, `flush()` won't fire. You can add a `cancel()` callback to `TransformStream` to log partial transfers (`action: 'DOCUMENT_DOWNLOAD_ABORTED'`).
+- **Memory Safety via `Readable.toWeb()`:** Using `Readable.toWeb(nodeStream)` avoids buffering files into Node.js buffer memory, allowing files of several gigabytes to stream within modest server memory limits.
+- **Strict Anti-Caching Headers:** Setting `Cache-Control: private, no-store, no-cache` ensures intermediary proxies or CDNs never store and re-serve the binary without hitting your authentication checks.
+- **Handling Aborted Downloads:** If the user closes their browser mid-download, `flush()` won't fire. You can add a `cancel()` callback to `TransformStream` to log partial transfers (`action: 'DOCUMENT_DOWNLOAD_ABORTED'`).

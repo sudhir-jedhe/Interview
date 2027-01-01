@@ -28,7 +28,7 @@ Here’s a breakdown of how the function works:
 Given the following example:
 
 ```typescript
-console.log(classNames('foo', { bar: true }, ['baz', { qux: true }]));
+console.log(classNames("foo", { bar: true }, ["baz", { qux: true }]));
 ```
 
 1. `'foo'` is a string, so it is added to the `classes` array.
@@ -40,7 +40,7 @@ console.log(classNames('foo', { bar: true }, ['baz', { qux: true }]));
 Thus, the final result is:
 
 ```javascript
-'foo bar baz qux'
+"foo bar baz qux";
 ```
 
 ### Example Code
@@ -70,7 +70,7 @@ export default function classNames(...args: Array<ClassValue>): string {
       const argType = typeof arg;
 
       // Handle string and numbers.
-      if (argType === 'string' || argType === 'number') {
+      if (argType === "string" || argType === "number") {
         classes.push(String(arg));
         return;
       }
@@ -84,7 +84,7 @@ export default function classNames(...args: Array<ClassValue>): string {
       }
 
       // Handle objects.
-      if (argType === 'object') {
+      if (argType === "object") {
         const objArg = arg as ClassDictionary;
         for (const key in objArg) {
           // Only process non-inherited keys.
@@ -99,21 +99,23 @@ export default function classNames(...args: Array<ClassValue>): string {
 
   classNamesImpl(...args);
 
-  return classes.join(' ');
+  return classes.join(" ");
 }
 ```
 
 ### Example Outputs
 
 ```typescript
-console.log(classNames('foo', 'bar')); // 'foo bar'
-console.log(classNames('foo', { bar: true })); // 'foo bar'
-console.log(classNames({ 'foo-bar': true })); // 'foo-bar'
-console.log(classNames({ 'foo-bar': false })); // ''
+console.log(classNames("foo", "bar")); // 'foo bar'
+console.log(classNames("foo", { bar: true })); // 'foo bar'
+console.log(classNames({ "foo-bar": true })); // 'foo-bar'
+console.log(classNames({ "foo-bar": false })); // ''
 console.log(classNames({ foo: true }, { bar: true })); // 'foo bar'
-console.log(classNames('a', ['b', { c: true, d: false }])); // 'a b c'
-console.log(classNames('foo', { bar: true, duck: false }, 'baz', { quux: true })); // 'foo bar baz quux'
-console.log(classNames(null, false, 'bar', undefined, { baz: null }, '')); // 'bar'
+console.log(classNames("a", ["b", { c: true, d: false }])); // 'a b c'
+console.log(
+  classNames("foo", { bar: true, duck: false }, "baz", { quux: true }),
+); // 'foo bar baz quux'
+console.log(classNames(null, false, "bar", undefined, { baz: null }, "")); // 'bar'
 ```
 
 ### Advantages
@@ -124,7 +126,7 @@ console.log(classNames(null, false, 'bar', undefined, { baz: null }, '')); // 'b
 
 This implementation ensures that the class names are computed efficiently and correctly according to the rules you've described.
 
-*************************
+---
 
 # `InnerRecursiveHelper2.md`** — Inner Recursive Helper Function in JavaScript**
 
@@ -210,9 +212,7 @@ This is called a closure.
 Consider this input:
 
 ```javascript
-console.log(
-  classNames("foo", { bar: true }, ["baz", { qux: true }])
-);
+console.log(classNames("foo", { bar: true }, ["baz", { qux: true }]));
 ```
 
 Execution sequence:
@@ -316,9 +316,7 @@ Explanation: The array allows duplicates.
 ### **Question 2: Nested arrays**
 
 ```javascript
-console.log(
-  classNames(["a", ["b", ["c", "d"]]])
-);
+console.log(classNames(["a", ["b", ["c", "d"]]]));
 ```
 
 Answer
@@ -339,7 +337,7 @@ console.log(
     selected: 1,
     hidden: 0,
     loading: "yes",
-  })
+  }),
 );
 ```
 
@@ -375,9 +373,7 @@ Explanation: `Object.hasOwn()` excludes inherited properties.
 ### **Question 5: Falsy values**
 
 ```javascript
-console.log(
-  classNames(null, false, undefined, "", 0, NaN, "React")
-);
+console.log(classNames(null, false, undefined, "", 0, NaN, "React"));
 ```
 
 Answer
@@ -405,16 +401,12 @@ The original implementation eventually throws a stack overflow error because it 
 
 A reusable button component can use this utility to manage conditional classes.
 
-```jsx
+```js
 function Button({ variant, disabled, loading, children }) {
-  const className = classNames(
-    "btn",
-    `btn-${variant}`,
-    {
-      "btn-disabled": disabled,
-      "btn-loading": loading,
-    }
-  );
+  const className = classNames("btn", `btn-${variant}`, {
+    "btn-disabled": disabled,
+    "btn-loading": loading,
+  });
 
   return (
     <button className={className} disabled={disabled}>
@@ -427,9 +419,7 @@ function Button({ variant, disabled, loading, children }) {
 Usage:
 
 ```html
-<Button variant="primary" loading>
-  Save
-</Button>
+<button variant="primary" loading>Save</button>
 ```
 
 Generated class:

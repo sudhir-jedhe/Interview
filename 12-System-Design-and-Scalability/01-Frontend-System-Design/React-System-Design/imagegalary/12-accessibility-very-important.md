@@ -1,12 +1,12 @@
 # Accessibility (Very Important)
 
-```jsx
+```js
 <img alt={image.title} />
 ```
 
 Keyboard close:
 
-```jsx
+```js
 useEffect(() => {
   function handleKeyDown(e) {
     if (e.key === "Escape") {
@@ -21,4 +21,3 @@ useEffect(() => {
 ```
 
 ---
-

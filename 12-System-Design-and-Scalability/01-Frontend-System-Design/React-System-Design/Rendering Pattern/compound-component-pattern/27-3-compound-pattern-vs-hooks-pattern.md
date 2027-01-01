@@ -32,7 +32,7 @@ Used for:
 
 Example:
 
-```jsx
+```js
 function useTabs(defaultTab) {
   const [tab, setTab] = useState(defaultTab);
 
@@ -42,7 +42,7 @@ function useTabs(defaultTab) {
 
 Consumer:
 
-```jsx
+```js
 const { tab, setTab } = useTabs("home");
 ```
 
@@ -70,7 +70,7 @@ Used for:
 
 Example:
 
-```jsx
+```js
 <Tabs>
   <Tabs.List>
     <Tabs.Tab />
@@ -154,7 +154,7 @@ Modern libraries combine both:
 
 Example: Radix UI:
 
-```jsx
+```js
 <Dialog.Root>
   <Dialog.Trigger />
   <Dialog.Content>...</Dialog.Content>
@@ -212,4 +212,3 @@ Hooks are needed for logic reuse.
 They complement each other.
 
 ---
-

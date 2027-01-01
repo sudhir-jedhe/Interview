@@ -6,25 +6,24 @@ Rather than treating items as new components, React uses keys for its reconcilia
 
 **What Actually Breaks**
 
-* **Uncontrolled Internal State:** Form inputs, text selections, or components with local `useState` retain values based on index position. If you delete the first item at index `0`, the new item moving into index `0` inherits the deleted item's uncontrolled state (e.g., entered text or focused input).
-* **Broken Animations & Transitions:** Layout shifts and list transition animations rely on stable keys to calculate positional deltas. Indices mask which item actually moved, causing visual jumps or broken animations.
-* **Degraded Performance:** Inserting an item at the beginning shifts every subsequent index (`0 -> 1`, `1 -> 2`, etc.). React assumes every single child mutated and forces a full re-render of the entire list instead of inserting a single DOM node.
+- **Uncontrolled Internal State:** Form inputs, text selections, or components with local `useState` retain values based on index position. If you delete the first item at index `0`, the new item moving into index `0` inherits the deleted item's uncontrolled state (e.g., entered text or focused input).
+- **Broken Animations & Transitions:** Layout shifts and list transition animations rely on stable keys to calculate positional deltas. Indices mask which item actually moved, causing visual jumps or broken animations.
+- **Degraded Performance:** Inserting an item at the beginning shifts every subsequent index (`0 -> 1`, `1 -> 2`, etc.). React assumes every single child mutated and forces a full re-render of the entire list instead of inserting a single DOM node.
 
 ---
 
 **Example Breakdown**
 
-```jsx
+```js
 // ❌ Anti-pattern: Index as key
-{todos.map((todo, index) => (
-  <TodoItem key={index} text={todo.text} />
-))}
+{
+  todos.map((todo, index) => <TodoItem key={index} text={todo.text} />);
+}
 
 // ✅ Recommended: Stable, unique ID
-{todos.map((todo) => (
-  <TodoItem key={todo.id} text={todo.text} />
-))}
-
+{
+  todos.map((todo) => <TodoItem key={todo.id} text={todo.text} />);
+}
 ```
 
 ---

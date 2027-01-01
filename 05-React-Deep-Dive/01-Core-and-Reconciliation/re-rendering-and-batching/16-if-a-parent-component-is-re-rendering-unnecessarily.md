@@ -8,17 +8,16 @@ If a parent component is re-rendering unnecessarily—or causing its children to
 
 If a child component's props have not changed, wrapping it in `React.memo` prevents it from re-rendering when its parent updates.
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 // Child only re-renders if its props ('title') change
 const ChildComponent = React.memo(({ title }) => {
-  console.log('Child Rendered');
+  console.log("Child Rendered");
   return <h3>{title}</h3>;
 });
 
 export default ChildComponent;
-
 ```
 
 ---
@@ -27,28 +26,27 @@ export default ChildComponent;
 
 Passing inline functions or handlers (like `onClick`) from parent to child breaks `React.memo` because JavaScript creates a new function reference on every parent render. Wrap callback functions with `useCallback`:
 
-```jsx
-import React, { useState, useCallback } from 'react';
-import ChildComponent from './ChildComponent';
+```js
+import React, { useState, useCallback } from "react";
+import ChildComponent from "./ChildComponent";
 
 function ParentComponent() {
   const [count, setCount] = useState(0);
 
   // Memoize the function reference across renders
   const handleClick = useCallback(() => {
-    console.log('Button clicked');
+    console.log("Button clicked");
   }, []); // Empty dependency array means stable reference
 
   return (
     <div>
       <button onClick={() => setCount(count + 1)}>Count: {count}</button>
-      
+
       {/* ChildComponent will NOT re-render when count updates */}
       <ChildComponent title="Dashboard" onClick={handleClick} />
     </div>
   );
 }
-
 ```
 
 ---
@@ -57,12 +55,11 @@ function ParentComponent() {
 
 Passing object literals or arrays as props (e.g., `user={{ name: 'Alex' }}`) creates a new reference on every render. Wrap complex prop values in `useMemo`:
 
-```jsx
+```js
 // Keeps object reference identical in memory unless dependencies change
-const userData = useMemo(() => ({ name: 'Alex', role: 'Admin' }), []);
+const userData = useMemo(() => ({ name: "Alex", role: "Admin" }), []);
 
 return <ChildComponent user={userData} />;
-
 ```
 
 ---
@@ -73,9 +70,9 @@ If a state variable only affects a small input or toggle UI, isolate that state 
 
 #### Bad (Causes full parent tree to re-render on every keystroke)
 
-```jsx
+```js
 function Parent() {
-  const [text, setText] = useState(''); // Typing here re-renders HeavyComponent!
+  const [text, setText] = useState(""); // Typing here re-renders HeavyComponent!
 
   return (
     <div>
@@ -84,14 +81,13 @@ function Parent() {
     </div>
   );
 }
-
 ```
 
 #### Good (State is isolated to `FormInput`)
 
-```jsx
+```js
 function FormInput() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState("");
   return <input value={text} onChange={(e) => setText(e.target.value)} />;
 }
 
@@ -103,7 +99,6 @@ function Parent() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -112,7 +107,7 @@ function Parent() {
 
 If a parent manages frequent state updates (like scroll events or mouse position), pass heavy child components as `children`. React recognizes that `children` haven't changed and skips their re-renders.
 
-```jsx
+```js
 function ScrollContainer({ children }) {
   const [scrollPos, setScrollPos] = useState(0);
 
@@ -127,8 +122,7 @@ function ScrollContainer({ children }) {
 // Usage:
 <ScrollContainer>
   <HeavyComponent />
-</ScrollContainer>
-
+</ScrollContainer>;
 ```
 
 ---

@@ -10,7 +10,7 @@ React Portals provide a way to render children into a DOM node that exists outsi
 Modals
 Modals often need to be rendered outside the parent component to avoid issues with z-index and overflow. By using a portal, you can ensure the modal is rendered at the top level of the DOM, making it easier to manage its visibility and positioning.
 
-```jsx
+```js
 import { createPortal } from "react-dom";
 
 const Modal = ({ isOpen, children }) => {
@@ -26,7 +26,7 @@ const Modal = ({ isOpen, children }) => {
 **Tooltips**
 Tooltips need to be rendered outside the parent component to avoid being clipped by overflow settings. Using a portal lets the tooltip escape ancestor overflow: hidden and stacking-context constraints. To position the tooltip relative to its target element, use getBoundingClientRect() (which gives viewport-relative coordinates) and add the current scroll offsets — offsetTop / offsetLeft are relative to the nearest positioned ancestor (offsetParent) and produce the wrong values once the tooltip is portaled into document.body.
 
-```jsx
+```js
 import { useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -54,7 +54,7 @@ const Tooltip = ({ text, targetRef }) => {
 **Dropdowns and popovers**
 Dropdown menus, comboboxes, and other popover-style UIs benefit from portals for the same reason as tooltips: they often need to escape an ancestor's overflow: hidden, transform, or stacking context. A portal lets the menu render at the top of the DOM while still being part of the React tree, which means clicks and keyboard events still bubble up to the parent dropdown component for state handling.
 
-```jsx
+```js
 import { createPortal } from "react-dom";
 
 const Dropdown = ({ isOpen, children }) => {

@@ -39,7 +39,7 @@ However, excessive dynamic styling or incorrect component definitions can introd
 
 Avoid this pattern
 
-```jsx
+```js
 function UserProfile() {
   const [active, setActive] = useState(false);
 
@@ -48,11 +48,7 @@ function UserProfile() {
     padding: 20px;
   `;
 
-  return (
-    <ProfileCard>
-      User Profile
-    </ProfileCard>
-  );
+  return <ProfileCard>User Profile</ProfileCard>;
 }
 ```
 
@@ -67,12 +63,11 @@ function UserProfile() {
 
 Recommended approach
 
-```jsx
+```js
 import styled from "styled-components";
 
 const ProfileCard = styled.div`
-  background: ${({ $active }) =>
-    $active ? "green" : "gray"};
+  background: ${({ $active }) => ($active ? "green" : "gray")};
 
   padding: 20px;
 `;
@@ -80,11 +75,7 @@ const ProfileCard = styled.div`
 function UserProfile() {
   const [active, setActive] = useState(false);
 
-  return (
-    <ProfileCard $active={active}>
-      User Profile
-    </ProfileCard>
-  );
+  return <ProfileCard $active={active}>User Profile</ProfileCard>;
 }
 ```
 
@@ -99,13 +90,8 @@ Consider a dashboard containing hundreds of transaction records, each having a d
 ```javascript
 const Transaction = styled.div`
   color: ${({ status }) =>
-    status === "success"
-      ? "green"
-      : status === "failed"
-      ? "red"
-      : "orange"};
+    status === "success" ? "green" : status === "failed" ? "red" : "orange"};
 `;
 ```
 
 When dynamic styling is used excessively, it can increase runtime style-processing overhead. Depending on the library and version, frequently changing values may also generate additional CSS rules.
-

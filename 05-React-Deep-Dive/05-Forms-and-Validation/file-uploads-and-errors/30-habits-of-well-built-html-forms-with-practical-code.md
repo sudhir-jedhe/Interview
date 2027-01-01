@@ -6,7 +6,7 @@ Most frontend bugs and accessibility failures in forms happen when developers re
 
 ### 1. Wrap Fields in a `<form>`
 
-* **Why it matters:** Grouping controls inside a semantic `<form>` enables native form submission when the user presses `Enter` inside a text input (provided a submit button exists), and allows `FormData` to collect values cleanly.
+- **Why it matters:** Grouping controls inside a semantic `<form>` enables native form submission when the user presses `Enter` inside a text input (provided a submit button exists), and allows `FormData` to collect values cleanly.
 
 ```html
 <form action="/users/create" method="post">
@@ -14,26 +14,24 @@ Most frontend bugs and accessibility failures in forms happen when developers re
   <input type="email" name="email" value="ada@example.com" />
   <button type="submit">Create Account</button>
 </form>
-
 ```
 
 ---
 
 ### 2. Label Every `<input>`
 
-* **Why it matters:** Connecting a `<label>` via matching `for` and `id` attributes expands the clickable/tappable hit area to the label text and ensures screen readers announce the field's purpose on focus.
+- **Why it matters:** Connecting a `<label>` via matching `for` and `id` attributes expands the clickable/tappable hit area to the label text and ensures screen readers announce the field's purpose on focus.
 
 ```html
 <label for="email">Email address</label>
 <input id="email" name="email" type="email" />
-
 ```
 
 ---
 
 ### 3. Group Related Fields with `<fieldset>` and `<legend>`
 
-* **Why it matters:** Radio buttons and checkboxes need shared context. Wrapping them in a `<fieldset>` with a `<legend>` gives the entire group a single accessible name so assistive technologies read the question alongside each option.
+- **Why it matters:** Radio buttons and checkboxes need shared context. Wrapping them in a `<fieldset>` with a `<legend>` gives the entire group a single accessible name so assistive technologies read the question alongside each option.
 
 ```html
 <fieldset>
@@ -42,27 +40,25 @@ Most frontend bugs and accessibility failures in forms happen when developers re
   <label><input type="radio" name="plan" value="pro" checked /> Pro</label>
   <label><input type="radio" name="plan" value="team" /> Team</label>
 </fieldset>
-
 ```
 
 ---
 
 ### 4. Pick the Right `type`
 
-* **Why it matters:** Using specific input types like `email`, `tel`, and `date` triggers context-aware mobile keyboards (like the `@` key for emails or dial pad for phones) and native date pickers without third-party libraries.
+- **Why it matters:** Using specific input types like `email`, `tel`, and `date` triggers context-aware mobile keyboards (like the `@` key for emails or dial pad for phones) and native date pickers without third-party libraries.
 
 ```html
 <input type="email" name="email" placeholder="ada@example.com" />
 <input type="tel" name="phone" placeholder="+1 555 0100" />
 <input type="date" name="startDate" value="2026-12-10" />
-
 ```
 
 ---
 
 ### 5. Set `inputmode` for Numeric Codes
 
-* **Why it matters:** Avoid `type="number"` for OTPs, PINs, or ZIP codes (it adds spinner arrows and strips leading zeros). Instead, keep `type="text"` and add `inputmode="numeric"` so mobile devices open a clean number pad.
+- **Why it matters:** Avoid `type="number"` for OTPs, PINs, or ZIP codes (it adds spinner arrows and strips leading zeros). Instead, keep `type="text"` and add `inputmode="numeric"` so mobile devices open a clean number pad.
 
 ```html
 <label for="otp">Verification Code</label>
@@ -74,27 +70,25 @@ Most frontend bugs and accessibility failures in forms happen when developers re
   pattern="[0-9]{6}"
   maxlength="6"
 />
-
 ```
 
 ---
 
 ### 6. Turn On `autocomplete`
 
-* **Why it matters:** Explicit `autocomplete` tokens let browsers and password managers accurately fill saved names, emails, shipping addresses, and one-time codes—reducing friction and form abandonment.
+- **Why it matters:** Explicit `autocomplete` tokens let browsers and password managers accurately fill saved names, emails, shipping addresses, and one-time codes—reducing friction and form abandonment.
 
 ```html
 <input type="text" name="name" autocomplete="name" />
 <input type="email" name="email" autocomplete="email" />
 <input type="text" name="otp" autocomplete="one-time-code" />
-
 ```
 
 ---
 
 ### 7. Validate Natively First
 
-* **Why it matters:** Attributes like `required`, `minlength`, and `pattern` run built-in browser validation before submission, blocking invalid payloads even before JavaScript executes.
+- **Why it matters:** Attributes like `required`, `minlength`, and `pattern` run built-in browser validation before submission, blocking invalid payloads even before JavaScript executes.
 
 ```html
 <input
@@ -104,14 +98,13 @@ Most frontend bugs and accessibility failures in forms happen when developers re
   minlength="4"
   pattern="[a-zA-Z0-9_]+"
 />
-
 ```
 
 ---
 
 ### 8. Wait to Show Validation Errors (`:user-invalid`)
 
-* **Why it matters:** Standard `:invalid` styles highlight fields as broken before the user even types a character. The modern `:user-invalid` CSS pseudo-class applies only *after* a user has interacted with and blurred the field.
+- **Why it matters:** Standard `:invalid` styles highlight fields as broken before the user even types a character. The modern `:user-invalid` CSS pseudo-class applies only _after_ a user has interacted with and blurred the field.
 
 ```css
 /* Only turns red after the user edits and leaves an invalid field */
@@ -119,14 +112,13 @@ input:user-invalid {
   border-color: #dc2626;
   background-color: #fef2f2;
 }
-
 ```
 
 ---
 
 ### 9. Link Hints and Error Messages with `aria-describedby`
 
-* **Why it matters:** Helper text placed visually below an input is invisible to screen reader users tabbing through fields unless linked programmatically via `aria-describedby`.
+- **Why it matters:** Helper text placed visually below an input is invisible to screen reader users tabbing through fields unless linked programmatically via `aria-describedby`.
 
 ```html
 <label for="password">Password</label>
@@ -138,46 +130,42 @@ input:user-invalid {
   aria-describedby="password-hint"
 />
 <small id="password-hint">At least 8 characters</small>
-
 ```
 
 ---
 
 ### 10. Name Every Field
 
-* **Why it matters:** Controls without a `name` attribute are completely ignored during native form submission and omitted from `new FormData(form)`.
+- **Why it matters:** Controls without a `name` attribute are completely ignored during native form submission and omitted from `new FormData(form)`.
 
 ```html
 <!-- Submits as: email=ada%40example.com&plan=pro -->
 <input type="email" name="email" value="ada@example.com" />
 <input type="hidden" name="plan" value="pro" />
-
 ```
 
 ---
 
 ### 11. Be Explicit With Button Types
 
-* **Why it matters:** Inside a `<form>`, a `<button>` defaults to `type="submit"`. Always set `type="submit"` on your primary action and explicitly set `type="button"` on secondary actions like "Cancel" or "Show Password" so they don't accidentally submit the form.
+- **Why it matters:** Inside a `<form>`, a `<button>` defaults to `type="submit"`. Always set `type="submit"` on your primary action and explicitly set `type="button"` on secondary actions like "Cancel" or "Show Password" so they don't accidentally submit the form.
 
 ```html
 <button type="submit">Submit</button>
 <button type="button" onclick="resetForm()">Cancel</button>
-
 ```
 
 ---
 
 ### 12. Set `method` and `action`
 
-* **Why it matters:** Defining `action` and `method` (typically `post` for mutations) gives your form a resilient baseline URL and HTTP method—supporting progressive enhancement even before client-side JS hydrates.
+- **Why it matters:** Defining `action` and `method` (typically `post` for mutations) gives your form a resilient baseline URL and HTTP method—supporting progressive enhancement even before client-side JS hydrates.
 
 ```html
 <form action="/users/create" method="post">
   <!-- Form controls -->
   <button type="submit">Save User</button>
 </form>
-
 ```
 
 ---
@@ -240,7 +228,6 @@ input:user-invalid {
     <button type="button">Cancel</button>
   </div>
 </form>
-
 ```
 
 ![alt text](image-2.png)
@@ -273,12 +260,12 @@ I would keep your 12 sections, but make a few technical corrections and add some
 
 In React, you should understand two approaches:
 
-* **Controlled components:** React state controls the input value.
-* **Uncontrolled components:** The DOM maintains the input value; React accesses it using a ref or `FormData`.
+- **Controlled components:** React state controls the input value.
+- **Uncontrolled components:** The DOM maintains the input value; React accesses it using a ref or `FormData`.
 
 ### **Example A: Controlled form**
 
-```jsx
+```js
 import { useState } from "react";
 
 function RegistrationForm() {
@@ -292,7 +279,7 @@ function RegistrationForm() {
   function handleChange(event) {
     const { name, value } = event.target;
 
-    setForm(prev => ({
+    setForm((prev) => ({
       ...prev,
       [name]: value,
     }));
@@ -373,18 +360,18 @@ export default RegistrationForm;
 
 **Senior-level points:**
 
-* `htmlFor` connects a React label to an input.
-* `value` and `onChange` make an input controlled.
-* `preventDefault()` prevents the browser's normal navigation-based submission.
-* `aria-invalid` communicates the validation state.
-* `aria-describedby` associates the error message with the input.
-* Server-side validation is still required.
+- `htmlFor` connects a React label to an input.
+- `value` and `onChange` make an input controlled.
+- `preventDefault()` prevents the browser's normal navigation-based submission.
+- `aria-invalid` communicates the validation state.
+- `aria-describedby` associates the error message with the input.
+- Server-side validation is still required.
 
 ### **Example B: Uncontrolled form using FormData**
 
 For simpler forms, you don't always need separate state for every input.
 
-```jsx
+```js
 function RegistrationForm() {
   function handleSubmit(event) {
     event.preventDefault();
@@ -399,20 +386,10 @@ function RegistrationForm() {
   return (
     <form onSubmit={handleSubmit}>
       <label htmlFor="name">Name</label>
-      <input
-        id="name"
-        name="name"
-        required
-        defaultValue=""
-      />
+      <input id="name" name="name" required defaultValue="" />
 
       <label htmlFor="email">Email</label>
-      <input
-        id="email"
-        name="email"
-        type="email"
-        required
-      />
+      <input id="email" name="email" type="email" required />
 
       <button type="submit">Submit</button>
     </form>
@@ -448,7 +425,7 @@ These are the types of questions I would expect in a senior frontend interview.
 
 **Answer:** Use the semantic HTML `form` element and an `onSubmit` handler. Don't depend exclusively on the button's `onClick`.
 
-```jsx
+```js
 <form onSubmit={handleSubmit}>
   <input name="email" type="email" />
   <button type="submit">Submit</button>
@@ -522,9 +499,9 @@ form.submit();
 form.requestSubmit();
 ```
 
-* Behaves more like activating a submit button.
-* Runs constraint validation.
-* Dispatches the submit event if validation succeeds.
+- Behaves more like activating a submit button.
+- Runs constraint validation.
+- Dispatches the submit event if validation succeeds.
 
 # **6. React form interview quiz**
 

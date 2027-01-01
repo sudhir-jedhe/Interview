@@ -1,6 +1,6 @@
 # Snippet: useToggle — Boolean State With a Stable Toggle Function
 
-```jsx
+```js
 function useToggle(initialValue = false) {
   const [value, setValue] = useState(initialValue);
   const toggle = useCallback(() => setValue((v) => !v), []);
@@ -10,7 +10,7 @@ function useToggle(initialValue = false) {
 function Accordion() {
   const [expanded, toggleExpanded] = useToggle(false);
   return (
-    <button onClick={toggleExpanded}>{expanded ? 'Collapse' : 'Expand'}</button>
+    <button onClick={toggleExpanded}>{expanded ? "Collapse" : "Expand"}</button>
   );
 }
 ```

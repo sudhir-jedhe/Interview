@@ -11,8 +11,7 @@ The **`tabindex`** attribute defines the order in which elements receive focus w
    - This can be useful when you want to customize the tab order beyond the default document order.
 
    ```html
-   <input type="text" tabindex="1" />
-   <input type="text" tabindex="2" />
+   <input type="text" tabindex="1" /> <input type="text" tabindex="2" />
    ```
 
    In this case, the first input field will be focused when the user presses **Tab** for the first time, and the second input field will be focused next.
@@ -22,8 +21,7 @@ The **`tabindex`** attribute defines the order in which elements receive focus w
    - This is the most common use case for interactive elements (like form fields, buttons, links) to ensure they can be tabbed to in the natural order of the page.
 
    ```html
-   <input type="text" tabindex="0" />
-   <button tabindex="0">Click me</button>
+   <input type="text" tabindex="0" /> <button tabindex="0">Click me</button>
    ```
 
 3. **`tabindex="-1"`**:
@@ -82,100 +80,111 @@ Here’s an example that demonstrates proper **focus management** in a modal dia
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modal Focus Management</title>
-  <style>
-    .modal {
-      display: none;
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background-color: white;
-      padding: 20px;
-      border: 1px solid #ccc;
-      z-index: 1000;
-    }
-    .overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: none;
-      z-index: 999;
-    }
-  </style>
-</head>
-<body>
-  <button id="openModal">Open Modal</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modal Focus Management</title>
+    <style>
+      .modal {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: white;
+        padding: 20px;
+        border: 1px solid #ccc;
+        z-index: 1000;
+      }
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        z-index: 999;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="openModal">Open Modal</button>
 
-  <div id="modal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
-    <h2 id="modalTitle">Modal Title</h2>
-    <p>This is a modal content.</p>
-    <button id="closeModal">Close Modal</button>
-  </div>
-  <div id="overlay" class="overlay"></div>
+    <div
+      id="modal"
+      class="modal"
+      role="dialog"
+      aria-labelledby="modalTitle"
+      aria-hidden="true"
+    >
+      <h2 id="modalTitle">Modal Title</h2>
+      <p>This is a modal content.</p>
+      <button id="closeModal">Close Modal</button>
+    </div>
+    <div id="overlay" class="overlay"></div>
 
-  <script>
-    const openModalButton = document.getElementById('openModal');
-    const modal = document.getElementById('modal');
-    const overlay = document.getElementById('overlay');
-    const closeModalButton = document.getElementById('closeModal');
-    
-    // Function to open the modal
-    openModalButton.addEventListener('click', () => {
-      modal.style.display = 'block';
-      overlay.style.display = 'block';
-      modal.setAttribute('aria-hidden', 'false');
-      
-      // Set focus to the modal
-      closeModalButton.focus();
-      
-      // Trap focus inside modal
-      trapFocus(modal);
-    });
-    
-    // Function to close the modal
-    closeModalButton.addEventListener('click', () => {
-      modal.style.display = 'none';
-      overlay.style.display = 'none';
-      modal.setAttribute('aria-hidden', 'true');
-      
-      // Return focus to the opening button
-      openModalButton.focus();
-    });
+    <script>
+      const openModalButton = document.getElementById("openModal");
+      const modal = document.getElementById("modal");
+      const overlay = document.getElementById("overlay");
+      const closeModalButton = document.getElementById("closeModal");
 
-    // Trap focus within modal
-    function trapFocus(modal) {
-      const focusableElements = modal.querySelectorAll('button, a, input, textarea, select, [tabindex]:not([tabindex="-1"])');
-      const firstFocusableElement = focusableElements[0];
-      const lastFocusableElement = focusableElements[focusableElements.length - 1];
+      // Function to open the modal
+      openModalButton.addEventListener("click", () => {
+        modal.style.display = "block";
+        overlay.style.display = "block";
+        modal.setAttribute("aria-hidden", "false");
 
-      firstFocusableElement.focus();
+        // Set focus to the modal
+        closeModalButton.focus();
 
-      modal.addEventListener('keydown', (e) => {
-        const isTabPressed = e.key === 'Tab';
-        if (!isTabPressed) return;
-
-        if (e.shiftKey) { // Shift + Tab
-          if (document.activeElement === firstFocusableElement) {
-            lastFocusableElement.focus();
-            e.preventDefault();
-          }
-        } else { // Tab
-          if (document.activeElement === lastFocusableElement) {
-            firstFocusableElement.focus();
-            e.preventDefault();
-          }
-        }
+        // Trap focus inside modal
+        trapFocus(modal);
       });
-    }
-  </script>
-</body>
+
+      // Function to close the modal
+      closeModalButton.addEventListener("click", () => {
+        modal.style.display = "none";
+        overlay.style.display = "none";
+        modal.setAttribute("aria-hidden", "true");
+
+        // Return focus to the opening button
+        openModalButton.focus();
+      });
+
+      // Trap focus within modal
+      function trapFocus(modal) {
+        const focusableElements = modal.querySelectorAll(
+          'button, a, input, textarea, select, [tabindex]:not([tabindex="-1"])',
+        );
+        const firstFocusableElement = focusableElements[0];
+        const lastFocusableElement =
+          focusableElements[focusableElements.length - 1];
+
+        firstFocusableElement.focus();
+
+        modal.addEventListener("keydown", (e) => {
+          const isTabPressed = e.key === "Tab";
+          if (!isTabPressed) return;
+
+          if (e.shiftKey) {
+            // Shift + Tab
+            if (document.activeElement === firstFocusableElement) {
+              lastFocusableElement.focus();
+              e.preventDefault();
+            }
+          } else {
+            // Tab
+            if (document.activeElement === lastFocusableElement) {
+              firstFocusableElement.focus();
+              e.preventDefault();
+            }
+          }
+        });
+      }
+    </script>
+  </body>
 </html>
 ```
 
@@ -202,7 +211,6 @@ In React, managing `tabindex` and focus order is crucial for maintaining accessi
 
 1. **Understanding the `tabindex` Attribute**:
    The `tabindex` attribute controls the order in which elements are focused when the user presses the **Tab** key.
-
    - **`tabindex="0"`**: Adds the element to the normal tab order based on its position in the document.
    - **Positive `tabindex`**: Adds the element to the tab order with the specified priority (lower numbers are focused first).
    - **`tabindex="-1"`**: Removes the element from the tab order, but the element can still be focused programmatically using JavaScript.
@@ -213,8 +221,8 @@ In React forms, you may want to control the tab order by dynamically setting `ta
 
 #### **Example: Managing `tabindex` in a React Form**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function Form() {
   const [activeField, setActiveField] = useState(0);
@@ -234,7 +242,7 @@ function Form() {
         onFocus={() => setActiveField(1)}
       />
       <button
-        onClick={() => alert('Form Submitted')}
+        onClick={() => alert("Form Submitted")}
         tabindex={activeField === 2 ? 0 : -1}
       >
         Submit
@@ -261,8 +269,8 @@ When working with **popups** or **modals** in React, it’s important to manage 
 
 ### **Example: Managing Focus in a Modal (Popup)**
 
-```jsx
-import React, { useState, useEffect, useRef } from 'react';
+```js
+import React, { useState, useEffect, useRef } from "react";
 
 function Modal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -281,7 +289,7 @@ function Modal() {
   useEffect(() => {
     if (isOpen) {
       // Set focus to the close button when the modal opens
-      const closeButton = modalRef.current.querySelector('#closeModalButton');
+      const closeButton = modalRef.current.querySelector("#closeModalButton");
       closeButton.focus();
     } else {
       // Return focus to the button that opened the modal
@@ -301,13 +309,13 @@ function Modal() {
           aria-labelledby="modalTitle"
           aria-hidden={!isOpen}
           style={{
-            position: 'fixed',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            backgroundColor: 'white',
-            padding: '20px',
-            border: '1px solid #ccc',
+            position: "fixed",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            backgroundColor: "white",
+            padding: "20px",
+            border: "1px solid #ccc",
             zIndex: 1000,
           }}
           ref={modalRef}
@@ -323,12 +331,12 @@ function Modal() {
       {isOpen && (
         <div
           style={{
-            position: 'fixed',
+            position: "fixed",
             top: 0,
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
             zIndex: 999,
           }}
         ></div>
@@ -358,8 +366,8 @@ In a modal or popup, it’s essential to trap focus so that when the user presse
 
 Here's an enhancement to the previous modal example, where we add **focus trapping** using the `Tab` key.
 
-```jsx
-import React, { useState, useRef, useEffect } from 'react';
+```js
+import React, { useState, useRef, useEffect } from "react";
 
 function Modal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -377,24 +385,27 @@ function Modal() {
   useEffect(() => {
     if (isOpen) {
       // Focus the close button when modal opens
-      const closeButton = modalRef.current.querySelector('#closeModalButton');
+      const closeButton = modalRef.current.querySelector("#closeModalButton");
       closeButton.focus();
 
       // Trap focus inside the modal
       const focusableElements = modalRef.current.querySelectorAll(
-        'button, input, a, select, textarea, [tabindex]:not([tabindex="-1"])'
+        'button, input, a, select, textarea, [tabindex]:not([tabindex="-1"])',
       );
       const firstFocusableElement = focusableElements[0];
-      const lastFocusableElement = focusableElements[focusableElements.length - 1];
+      const lastFocusableElement =
+        focusableElements[focusableElements.length - 1];
 
       const handleTab = (e) => {
-        if (e.key === 'Tab') {
-          if (e.shiftKey) { // Shift + Tab
+        if (e.key === "Tab") {
+          if (e.shiftKey) {
+            // Shift + Tab
             if (document.activeElement === firstFocusableElement) {
               lastFocusableElement.focus();
               e.preventDefault();
             }
-          } else { // Tab
+          } else {
+            // Tab
             if (document.activeElement === lastFocusableElement) {
               firstFocusableElement.focus();
               e.preventDefault();
@@ -403,11 +414,11 @@ function Modal() {
         }
       };
 
-      document.addEventListener('keydown', handleTab);
+      document.addEventListener("keydown", handleTab);
 
       // Cleanup event listener
       return () => {
-        document.removeEventListener('keydown', handleTab);
+        document.removeEventListener("keydown", handleTab);
       };
     } else {
       // Return focus to the opening button
@@ -427,13 +438,13 @@ function Modal() {
           aria-labelledby="modalTitle"
           aria-hidden={!isOpen}
           style={{
-            position: 'fixed',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            backgroundColor: 'white',
-            padding: '20px',
-            border: '1px solid #ccc',
+            position: "fixed",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            backgroundColor: "white",
+            padding: "20px",
+            border: "1px solid #ccc",
             zIndex: 1000,
           }}
           ref={modalRef}
@@ -449,12 +460,12 @@ function Modal() {
       {isOpen && (
         <div
           style={{
-            position: 'fixed',
+            position: "fixed",
             top: 0,
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
             zIndex: 999,
           }}
         ></div>

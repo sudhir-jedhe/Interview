@@ -4,7 +4,7 @@
 
 ## Syntax & Return Values
 
-```tsx
+```js
 const [isPending, startTransition] = useTransition();
 ```
 
@@ -28,7 +28,7 @@ In standard React, all state updates are urgent. If a state update triggers a he
 
 In this example, clicking a tab updates the active tab immediately, while rendering the heavy tab content happens in the background.
 
-```tsx
+```js
 import { useState, useTransition } from "react";
 import HeavyTabContent from "./HeavyTabContent";
 
@@ -74,7 +74,7 @@ export function TabContainer() {
 
 1. **Synchronous Callbacks Only:** The function passed to `startTransition` must be strictly synchronous. You cannot put `setTimeout` or `await` inside `startTransition`.
 
-```tsx
+```js
 // ❌ WRONG
 startTransition(async () => {
   await fetchData();

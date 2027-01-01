@@ -2,10 +2,10 @@
 
 A product catalog page lets users filter by category, price range, and a free-text search, and sort by name/price/popularity — applied client-side against an in-memory list of ~5,000 products already loaded into Redux state. Typing in the search box causes a visible, janky pause on every keystroke. Profiling shows the culprit: a plain (non-memoized) selector doing `.filter(...).filter(...).filter(...).sort(...)` over all 5,000 items, called from `useSelector`, re-running on every render — including renders triggered by totally unrelated state changes elsewhere in the app (a live notification badge updating in the header, for instance).
 
-**Approach:** Memoize the derivation with `createSelector`, composed as a small pipeline so each filtering step only recomputes when its actual relevant inputs change, and make sure the *inputs themselves* (the filter state object) aren't recreated on every render at the call site.
+**Approach:** Memoize the derivation with `createSelector`, composed as a small pipeline so each filtering step only recomputes when its actual relevant inputs change, and make sure the _inputs themselves_ (the filter state object) aren't recreated on every render at the call site.
 
 ```javascript
-import { createSelector } from '@reduxjs/toolkit';
+import { createSelector } from "@reduxjs/toolkit";
 
 const selectAllProducts = (state) => state.catalog.products;
 const selectCategory = (state) => state.catalog.filters.category;
@@ -15,39 +15,54 @@ const selectSortBy = (state) => state.catalog.sortBy;
 
 const selectCategoryFiltered = createSelector(
   [selectAllProducts, selectCategory],
-  (products, category) => (category === 'all' ? products : products.filter((p) => p.category === category))
+  (products, category) =>
+    category === "all"
+      ? products
+      : products.filter((p) => p.category === category),
 );
 
 const selectPriceFiltered = createSelector(
   [selectCategoryFiltered, selectPriceRange],
-  (products, [min, max]) => products.filter((p) => p.price >= min && p.price <= max)
+  (products, [min, max]) =>
+    products.filter((p) => p.price >= min && p.price <= max),
 );
 
 const selectSearchFiltered = createSelector(
   [selectPriceFiltered, selectSearchQuery],
   (products, query) =>
-    query ? products.filter((p) => p.name.toLowerCase().includes(query.toLowerCase())) : products
+    query
+      ? products.filter((p) =>
+          p.name.toLowerCase().includes(query.toLowerCase()),
+        )
+      : products,
 );
 
 export const selectVisibleProducts = createSelector(
   [selectSearchFiltered, selectSortBy],
   (products, sortBy) => {
     const sorted = [...products]; // never sort the upstream array in place
-    if (sortBy === 'price') sorted.sort((a, b) => a.price - b.price);
-    else if (sortBy === 'popularity') sorted.sort((a, b) => b.popularity - a.popularity);
+    if (sortBy === "price") sorted.sort((a, b) => a.price - b.price);
+    else if (sortBy === "popularity")
+      sorted.sort((a, b) => b.popularity - a.popularity);
     else sorted.sort((a, b) => a.name.localeCompare(b.name));
     return sorted;
-  }
+  },
 );
 ```
 
-```jsx
+```js
 function ProductList() {
   // selectVisibleProducts only recomputes when catalog.products, filters, or
   // sortBy actually change — an unrelated header badge updating no longer
   // triggers this component to re-run the full filter/sort pipeline at all.
   const products = useSelector(selectVisibleProducts);
-  return <ul>{products.map((p) => <li key={p.id}>{p.name}</li>)}</ul>;
+  return (
+    <ul>
+      {products.map((p) => (
+        <li key={p.id}>{p.name}</li>
+      ))}
+    </ul>
+  );
 }
 ```
 

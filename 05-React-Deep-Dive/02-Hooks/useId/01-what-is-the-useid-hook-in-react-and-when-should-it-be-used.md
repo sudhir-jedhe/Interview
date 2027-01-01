@@ -46,7 +46,7 @@ The same option exists on hydrateRoot.
 When to use useId
 The most common use is associating a <label> with its form control for accessibility:
 
-```jsx
+```js
 import { useId } from "react";
 
 function NameField() {
@@ -65,7 +65,7 @@ It is also useful for ARIA attributes such as aria-describedby, aria-labelledby,
 Pairing inputs with aria-describedby and aria-labelledby
 A common useId pattern for accessibility is connecting an input to a hint, an error message, or an external label via aria-describedby or aria-labelledby. Call useId once per component and append suffixes for each related element. This keeps related IDs grouped, saves hook calls, and makes the relationships clear in the markup:
 
-```jsx
+```js
 function PasswordField() {
   const id = useId();
   return (
@@ -97,7 +97,7 @@ Concatenate suffixes for related controls instead of calling useId repeatedly.
 Set identifierPrefix on each root if your app mounts more than one.
 Reach for useId only when you actually need a generated id; many components can simply accept an id prop from the parent.
 
-*********************
+---
 
 Your notes are **mostly correct and cover the important senior-level details of **`useId`. The key concept to remember is that `useId` generates stable IDs for **accessibility relationships**, especially when an application uses SSR and hydration.
 
@@ -107,7 +107,7 @@ There are a few nuances worth correcting or emphasizing.
 
 `useId` is a React hook introduced in React 18. It generates a unique ID associated with a component instance that remains stable across re-renders and supports matching IDs between server rendering and client hydration.
 
-```jsx
+```js
 import { useId } from "react";
 
 function NameField() {
@@ -132,7 +132,7 @@ Consider a form containing multiple reusable input components.
 
 Without `useId`, developers might hardcode IDs:
 
-```jsx
+```js
 function InputField() {
   return (
     <>
@@ -147,7 +147,7 @@ If you render this component multiple times, you create duplicate HTML IDs.
 
 With `useId`:
 
-```jsx
+```js
 function InputField({ label }) {
   const id = useId();
 
@@ -174,7 +174,7 @@ Each component instance gets its own ID.
 
 Main benefit
 
- IDs remain stable across renders and can match between server-rendered HTML and client hydration.
+IDs remain stable across renders and can match between server-rendered HTML and client hydration.
 
 ## **3. Practical example: **`aria-describedby`
 
@@ -182,7 +182,7 @@ This is a particularly useful real-world example.
 
 Imagine a banking application where a user enters a password. The input has helper text and an error message.
 
-```jsx
+```js
 import { useId } from "react";
 
 function PasswordField({ error }) {
@@ -190,9 +190,7 @@ function PasswordField({ error }) {
 
   return (
     <div>
-      <label htmlFor={`${id}-password`}>
-        Password
-      </label>
+      <label htmlFor={`${id}-password`}>Password</label>
 
       <input
         id={`${id}-password`}
@@ -200,15 +198,9 @@ function PasswordField({ error }) {
         aria-describedby={`${id}-hint ${id}-error`}
       />
 
-      <p id={`${id}-hint`}>
-        Password must meet the required criteria.
-      </p>
+      <p id={`${id}-hint`}>Password must meet the required criteria.</p>
 
-      {error && (
-        <p id={`${id}-error`}>
-          {error}
-        </p>
-      )}
+      {error && <p id={`${id}-error`}>{error}</p>}
     </div>
   );
 }
@@ -241,11 +233,7 @@ Incorrect:
 function UserList({ users }) {
   const id = useId();
 
-  return users.map((user) => (
-    <div key={id}>
-      {user.name}
-    </div>
-  ));
+  return users.map((user) => <div key={id}>{user.name}</div>);
 }
 ```
 
@@ -253,11 +241,7 @@ Correct:
 
 ```javascript
 function UserList({ users }) {
-  return users.map((user) => (
-    <div key={user.id}>
-      {user.name}
-    </div>
-  ));
+  return users.map((user) => <div key={user.id}>{user.name}</div>);
 }
 ```
 

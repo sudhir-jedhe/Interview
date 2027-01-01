@@ -23,7 +23,7 @@ const circuitBreaker = (fn, failureCount, timeThreshold) => {
     // If the circuit is open (service is unavailable)
     if (!isClosed) {
       const diff = Date.now() - timeSinceLastFailure;
-      
+
       // If the time since the last failure exceeds the threshold, close the circuit
       if (diff > timeThreshold) {
         isClosed = true; // Opened circuit should now be reset and closed
@@ -137,7 +137,7 @@ Wait Recovery Period
 Try Again
 ```
 
-***
+---
 
 # Why Do We Need It?
 
@@ -153,7 +153,7 @@ Product Service
 If one service is down:
 
 ```javascript
-fetch("/api/users")
+fetch("/api/users");
 ```
 
 fails every time.
@@ -176,7 +176,7 @@ API overwhelmed
 Complete system failure
 ```
 
-***
+---
 
 # Circuit Breaker States
 
@@ -196,7 +196,7 @@ Success → Closed
 Failure → Open
 ```
 
-***
+---
 
 # State 1: Closed
 
@@ -212,7 +212,7 @@ API Call ✅
 API Call ✅
 ```
 
-***
+---
 
 # State 2: Open
 
@@ -229,7 +229,7 @@ Service unavailable
 
 No network request is sent.
 
-***
+---
 
 # State 3: Half Open
 
@@ -251,20 +251,15 @@ If failure:
 Circuit opens again
 ```
 
-***
+---
 
 # Simple JavaScript Implementation
 
 ```javascript
 class CircuitBreaker {
-  constructor(
-    fn,
-    failureThreshold = 3,
-    timeout = 5000
-  ) {
+  constructor(fn, failureThreshold = 3, timeout = 5000) {
     this.fn = fn;
-    this.failureThreshold =
-      failureThreshold;
+    this.failureThreshold = failureThreshold;
 
     this.timeout = timeout;
 
@@ -276,50 +271,29 @@ class CircuitBreaker {
   }
 
   async call(...args) {
-
-    if (
-      this.state === "OPEN"
-    ) {
-
-      if (
-        Date.now() >
-        this.nextAttempt
-      ) {
-        this.state =
-          "HALF_OPEN";
+    if (this.state === "OPEN") {
+      if (Date.now() > this.nextAttempt) {
+        this.state = "HALF_OPEN";
       } else {
-        throw new Error(
-          "Circuit Open"
-        );
+        throw new Error("Circuit Open");
       }
     }
 
     try {
-
-      const result =
-        await this.fn(...args);
+      const result = await this.fn(...args);
 
       this.failures = 0;
 
-      this.state =
-        "CLOSED";
+      this.state = "CLOSED";
 
       return result;
-
     } catch (error) {
-
       this.failures++;
 
-      if (
-        this.failures >=
-        this.failureThreshold
-      ) {
-
+      if (this.failures >= this.failureThreshold) {
         this.state = "OPEN";
 
-        this.nextAttempt =
-          Date.now() +
-          this.timeout;
+        this.nextAttempt = Date.now() + this.timeout;
       }
 
       throw error;
@@ -328,42 +302,34 @@ class CircuitBreaker {
 }
 ```
 
-***
+---
 
 # Usage
 
 ```javascript
 async function fetchUsers() {
-  const response =
-    await fetch("/api/users");
+  const response = await fetch("/api/users");
 
   if (!response.ok) {
-    throw new Error(
-      "API Failed"
-    );
+    throw new Error("API Failed");
   }
 
   return response.json();
 }
 
-const breaker =
-  new CircuitBreaker(
-    fetchUsers
-  );
+const breaker = new CircuitBreaker(fetchUsers);
 
 breaker.call();
 ```
 
-***
+---
 
 # React Example
 
 ## API Hook with Circuit Breaker
 
-```jsx
-import {
-  useState
-} from "react";
+```js
+import { useState } from "react";
 
 class CircuitBreaker {
   constructor(fn) {
@@ -373,31 +339,21 @@ class CircuitBreaker {
   }
 
   async execute() {
-
-    if (
-      this.state === "OPEN"
-    ) {
-      throw new Error(
-        "Service temporarily unavailable"
-      );
+    if (this.state === "OPEN") {
+      throw new Error("Service temporarily unavailable");
     }
 
     try {
-      const result =
-        await this.fn();
+      const result = await this.fn();
 
       this.failureCount = 0;
 
       return result;
     } catch (error) {
-
       this.failureCount++;
 
-      if (
-        this.failureCount >= 3
-      ) {
-        this.state =
-          "OPEN";
+      if (this.failureCount >= 3) {
+        this.state = "OPEN";
       }
 
       throw error;
@@ -406,67 +362,45 @@ class CircuitBreaker {
 }
 ```
 
-***
+---
 
 ## Custom Hook
 
-```jsx
+```js
 function useUsers() {
+  const [users, setUsers] = useState([]);
 
-  const [users, setUsers] =
-    useState([]);
+  const [error, setError] = useState("");
 
-  const [error, setError] =
-    useState("");
+  const api = new CircuitBreaker(async () => {
+    const response = await fetch("/api/users");
 
-  const api =
-    new CircuitBreaker(
-      async () => {
+    if (!response.ok) {
+      throw new Error("API Error");
+    }
 
-        const response =
-          await fetch(
-            "/api/users"
-          );
+    return response.json();
+  });
 
-        if (
-          !response.ok
-        ) {
-          throw new Error(
-            "API Error"
-          );
-        }
+  const loadUsers = async () => {
+    try {
+      const data = await api.execute();
 
-        return response.json();
-      }
-    );
-
-  const loadUsers =
-    async () => {
-
-      try {
-
-        const data =
-          await api.execute();
-
-        setUsers(data);
-
-      } catch (error) {
-
-        setError(
-          error.message
-        );
-      }
-    };
+      setUsers(data);
+    } catch (error) {
+      setError(error.message);
+    }
+  };
 
   return {
     users,
     error,
-    loadUsers
+    loadUsers,
   };
 }
 ```
 
-***
+---
 
 # Enterprise Example
 
@@ -502,7 +436,7 @@ Reports ❌
 
 instead of hanging completely.
 
-***
+---
 
 # Circuit Breaker + Retry Pattern
 
@@ -511,8 +445,7 @@ Very common system design interview question.
 ```javascript
 try {
   return await breaker.call();
-}
-catch(error) {
+} catch (error) {
   retry();
 }
 ```
@@ -527,7 +460,7 @@ Still failing
 Open Circuit
 ```
 
-***
+---
 
 # Benefits
 
@@ -541,7 +474,7 @@ Service B down
 Service A protected
 ```
 
-***
+---
 
 ### Faster Response
 
@@ -557,15 +490,12 @@ Immediately:
 Service unavailable
 ```
 
-***
+---
 
 ### Better User Experience
 
-```jsx
-<Card>
-  Reports Currently
-  Unavailable
-</Card>
+```js
+<Card>Reports Currently Unavailable</Card>
 ```
 
 instead of:
@@ -574,7 +504,7 @@ instead of:
 Page Frozen
 ```
 
-***
+---
 
 ### Reduces Server Load
 
@@ -584,7 +514,7 @@ When service is already failing:
 No additional requests sent
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -594,7 +524,7 @@ No additional requests sent
 
 Prevents repeated requests to a failing service and avoids cascading system failures.
 
-***
+---
 
 ## Q2: Circuit Breaker States?
 
@@ -604,7 +534,7 @@ Open
 Half Open
 ```
 
-***
+---
 
 ## Q3: Difference Between Retry and Circuit Breaker?
 
@@ -620,7 +550,7 @@ Keep trying
 Stop trying after failures
 ```
 
-***
+---
 
 ## Q4: Where is it used?
 
@@ -633,7 +563,7 @@ Notification Services
 React Dashboards
 ```
 
-***
+---
 
 # Senior React / System Design Interview Answer
 
@@ -659,23 +589,17 @@ Recovery Timeout
 Half Open
 ```
 
-***
+---
 
 # Step 1: Circuit Breaker Class
 
 ```javascript
 class CircuitBreaker {
-  constructor(
-    apiCall,
-    failureThreshold = 3,
-    resetTimeout = 5000
-  ) {
+  constructor(apiCall, failureThreshold = 3, resetTimeout = 5000) {
     this.apiCall = apiCall;
-    this.failureThreshold =
-      failureThreshold;
+    this.failureThreshold = failureThreshold;
 
-    this.resetTimeout =
-      resetTimeout;
+    this.resetTimeout = resetTimeout;
 
     this.failures = 0;
     this.state = "CLOSED";
@@ -683,42 +607,28 @@ class CircuitBreaker {
   }
 
   async execute(...args) {
-
     if (this.state === "OPEN") {
-
       if (Date.now() < this.nextTry) {
-        throw new Error(
-          "Circuit is OPEN"
-        );
+        throw new Error("Circuit is OPEN");
       }
 
       this.state = "HALF_OPEN";
     }
 
     try {
-
-      const result =
-        await this.apiCall(...args);
+      const result = await this.apiCall(...args);
 
       this.failures = 0;
       this.state = "CLOSED";
 
       return result;
-
     } catch (error) {
-
       this.failures++;
 
-      if (
-        this.failures >=
-        this.failureThreshold
-      ) {
-
+      if (this.failures >= this.failureThreshold) {
         this.state = "OPEN";
 
-        this.nextTry =
-          Date.now() +
-          this.resetTimeout;
+        this.nextTry = Date.now() + this.resetTimeout;
       }
 
       throw error;
@@ -727,24 +637,17 @@ class CircuitBreaker {
 }
 ```
 
-***
+---
 
 # Step 2: Retry Function
 
 Very common interview pattern.
 
 ```javascript
-async function retry(
-  fn,
-  retries = 3
-) {
+async function retry(fn, retries = 3) {
   let lastError;
 
-  for (
-    let i = 0;
-    i < retries;
-    i++
-  ) {
+  for (let i = 0; i < retries; i++) {
     try {
       return await fn();
     } catch (error) {
@@ -756,100 +659,61 @@ async function retry(
 }
 ```
 
-***
+---
 
 # Step 3: React Hook
 
-```jsx
-import {
-  useState,
-  useMemo
-} from "react";
+```js
+import { useState, useMemo } from "react";
 
 function useUsers() {
+  const [users, setUsers] = useState([]);
 
-  const [users, setUsers] =
-    useState([]);
-
-  const [error, setError] =
-    useState("");
+  const [error, setError] = useState("");
 
   const breaker = useMemo(
     () =>
-      new CircuitBreaker(
-        async () => {
+      new CircuitBreaker(async () => {
+        const response = await fetch("/api/users");
 
-          const response =
-            await fetch(
-              "/api/users"
-            );
-
-          if (
-            !response.ok
-          ) {
-            throw new Error(
-              "API Failed"
-            );
-          }
-
-          return response.json();
+        if (!response.ok) {
+          throw new Error("API Failed");
         }
-      ),
-    []
+
+        return response.json();
+      }),
+    [],
   );
 
-  const loadUsers =
-    async () => {
+  const loadUsers = async () => {
+    try {
+      const data = await retry(() => breaker.execute(), 3);
 
-      try {
-
-        const data =
-          await retry(
-            () =>
-              breaker.execute(),
-            3
-          );
-
-        setUsers(data);
-
-      } catch (error) {
-
-        setError(
-          error.message
-        );
-      }
-    };
+      setUsers(data);
+    } catch (error) {
+      setError(error.message);
+    }
+  };
 
   return {
     users,
     error,
-    loadUsers
+    loadUsers,
   };
 }
 ```
 
-***
+---
 
 # Step 4: Component Usage
 
-```jsx
+```js
 export default function UsersPage() {
-
-  const {
-    users,
-    error,
-    loadUsers
-  } = useUsers();
+  const { users, error, loadUsers } = useUsers();
 
   return (
-
     <div>
-
-      <button
-        onClick={loadUsers}
-      >
-        Load Users
-      </button>
+      <button onClick={loadUsers}>Load Users</button>
 
       {error && (
         <p>
@@ -858,20 +722,15 @@ export default function UsersPage() {
         </p>
       )}
 
-      {users.map(user => (
-        <div
-          key={user.id}
-        >
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
-
     </div>
   );
 }
 ```
 
-***
+---
 
 # Retry + Circuit Breaker Flow
 
@@ -910,7 +769,7 @@ YES → CLOSE
 NO  → OPEN
 ```
 
-***
+---
 
 # Enterprise Example
 
@@ -946,7 +805,7 @@ Reports ❌
 
 instead of a completely broken page.
 
-***
+---
 
 # Common Interview Questions
 
@@ -956,7 +815,7 @@ instead of a completely broken page.
 
 Prevents repeated calls to failing services and avoids cascading failures.
 
-***
+---
 
 ## Q2: Circuit Breaker States?
 
@@ -966,7 +825,7 @@ Prevents repeated calls to failing services and avoids cascading failures.
 3. HALF_OPEN
 ```
 
-***
+---
 
 ## Q3: Difference Between Retry and Circuit Breaker?
 
@@ -994,7 +853,7 @@ Example:
 breaker.execute();
 ```
 
-***
+---
 
 ## Q4: Why Use Both Together?
 
@@ -1014,7 +873,7 @@ Downstream API failure
 
 Most enterprise systems use both.
 
-***
+---
 
 ## Q5: Real React Use Cases?
 
@@ -1025,9 +884,9 @@ Most enterprise systems use both.
 - Feature flag services
 - Microservice communication
 
-***
+---
 
-## Q6: What Happens in HALF\_OPEN State?
+## Q6: What Happens in HALF_OPEN State?
 
 ```text
 Allow limited requests
@@ -1045,7 +904,7 @@ If failed:
 HALF_OPEN → OPEN
 ```
 
-***
+---
 
 ## Q7: Difference Between Circuit Breaker and Rate Limiter?
 
@@ -1061,12 +920,12 @@ Protects from failing services
 Controls number of requests
 ```
 
-***
+---
 
 ## Senior React / System Design Interview Answer
 
 > The Circuit Breaker Pattern is a resilience mechanism used to stop requests to a failing service after a configurable failure threshold. It works with three states: Closed, Open, and Half-Open. In React applications, Circuit Breakers are commonly implemented around data-fetching hooks and API clients. They are often combined with Retry and Exponential Backoff patterns to handle transient errors gracefully while preventing cascading failures and reducing load on unhealthy downstream services.
->
+
 # Retry with Exponential Backoff
 
 Instead of retrying immediately:
@@ -1080,21 +939,14 @@ Retry 4 → 8 seconds
 
 This reduces pressure on an overloaded server.
 
-***
+---
 
 ## Basic Implementation
 
 ```javascript
-const sleep = ms =>
-  new Promise(resolve =>
-    setTimeout(resolve, ms)
-  );
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function retryWithBackoff(
-  fn,
-  retries = 5,
-  baseDelay = 1000
-) {
+async function retryWithBackoff(fn, retries = 5, baseDelay = 1000) {
   let attempt = 0;
 
   while (attempt < retries) {
@@ -1107,13 +959,9 @@ async function retryWithBackoff(
         throw error;
       }
 
-      const delay =
-        baseDelay *
-        Math.pow(2, attempt - 1);
+      const delay = baseDelay * Math.pow(2, attempt - 1);
 
-      console.log(
-        `Retry ${attempt} after ${delay}ms`
-      );
+      console.log(`Retry ${attempt} after ${delay}ms`);
 
       await sleep(delay);
     }
@@ -1121,14 +969,13 @@ async function retryWithBackoff(
 }
 ```
 
-***
+---
 
 ## Usage
 
 ```javascript
 async function fetchUsers() {
-  const response =
-    await fetch("/api/users");
+  const response = await fetch("/api/users");
 
   if (!response.ok) {
     throw new Error("API Error");
@@ -1137,13 +984,10 @@ async function fetchUsers() {
   return response.json();
 }
 
-retryWithBackoff(
-  fetchUsers,
-  4
-);
+retryWithBackoff(fetchUsers, 4);
 ```
 
-***
+---
 
 # Retry + Circuit Breaker
 
@@ -1175,19 +1019,13 @@ Example:
 
 ```javascript
 try {
-  const data =
-    await retryWithBackoff(
-      () => breaker.execute(),
-      3
-    );
+  const data = await retryWithBackoff(() => breaker.execute(), 3);
 } catch (error) {
-  console.error(
-    "Service unavailable"
-  );
+  console.error("Service unavailable");
 }
 ```
 
-***
+---
 
 # React Query + Circuit Breaker
 
@@ -1200,89 +1038,65 @@ React Query already supports:
 
 Add Circuit Breaker around the query function.
 
-***
+---
 
 ## Circuit Breaker Instance
 
 ```javascript
-const breaker =
-  new CircuitBreaker(
-    async () => {
-      const response =
-        await fetch("/api/users");
+const breaker = new CircuitBreaker(async () => {
+  const response = await fetch("/api/users");
 
-      if (!response.ok) {
-        throw new Error(
-          "API Error"
-        );
-      }
+  if (!response.ok) {
+    throw new Error("API Error");
+  }
 
-      return response.json();
-    }
-  );
+  return response.json();
+});
 ```
 
-***
+---
 
 ## React Query Integration
 
 ```javascript
-import { useQuery } from
-  "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
 function useUsers() {
   return useQuery({
     queryKey: ["users"],
 
-    queryFn: () =>
-      breaker.execute(),
+    queryFn: () => breaker.execute(),
 
     retry: 3,
 
-    retryDelay: attempt =>
-      Math.min(
-        1000 *
-          Math.pow(
-            2,
-            attempt
-          ),
-        30000
-      )
+    retryDelay: (attempt) => Math.min(1000 * Math.pow(2, attempt), 30000),
   });
 }
 ```
 
-***
+---
 
 ## Usage
 
-```jsx
+```js
 function Users() {
-  const {
-    data,
-    isLoading,
-    error
-  } = useUsers();
+  const { data, isLoading, error } = useUsers();
 
-  if (isLoading)
-    return <p>Loading...</p>;
+  if (isLoading) return <p>Loading...</p>;
 
-  if (error)
-    return <p>{error.message}</p>;
+  if (error) return <p>{error.message}</p>;
 
   return (
     <>
-      {data.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {data.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # Common Circuit Breaker Pitfalls
 
@@ -1305,16 +1119,16 @@ Too aggressive.
 ### Better
 
 ```javascript
-failureThreshold = 3
+failureThreshold = 3;
 ```
 
 or
 
 ```javascript
-failureThreshold = 5
+failureThreshold = 5;
 ```
 
-***
+---
 
 ## ❌ No Recovery Mechanism
 
@@ -1327,7 +1141,7 @@ state = "OPEN";
 but never:
 
 ```javascript
-HALF_OPEN
+HALF_OPEN;
 ```
 
 Result:
@@ -1337,14 +1151,14 @@ Service recovers
 Circuit remains blocked forever
 ```
 
-***
+---
 
 ## ❌ Sharing Failure Count Across APIs
 
 Bad:
 
 ```javascript
-globalCircuitBreaker
+globalCircuitBreaker;
 ```
 
 for:
@@ -1360,12 +1174,12 @@ One API failure breaks all services.
 ### Better
 
 ```javascript
-UsersBreaker
-OrdersBreaker
-ReportsBreaker
+UsersBreaker;
+OrdersBreaker;
+ReportsBreaker;
 ```
 
-***
+---
 
 ## ❌ Retrying Non-Retryable Errors
 
@@ -1389,17 +1203,17 @@ Retry only:
 Network Timeout
 ```
 
-***
+---
 
 ## ❌ No Exponential Backoff
 
 Bad:
 
 ```javascript
-Retry
-Retry
-Retry
-Retry
+Retry;
+Retry;
+Retry;
+Retry;
 ```
 
 immediately.
@@ -1412,13 +1226,13 @@ Retry Storm
 
 and overload the backend.
 
-***
+---
 
 ## ❌ Creating Breaker Inside Component Render
 
 Bad:
 
-```jsx
+```js
 function Users() {
   const breaker =
     new CircuitBreaker(...);
@@ -1438,7 +1252,7 @@ const breaker =
   );
 ```
 
-***
+---
 
 ## ❌ Ignoring Half-Open State
 
@@ -1461,7 +1275,7 @@ Without Half-Open:
 No automatic recovery
 ```
 
-***
+---
 
 # Circuit Breaker Interview Questions
 
@@ -1472,7 +1286,7 @@ No automatic recovery
 3. Difference between Retry and Circuit Breaker?
 4. Why combine Retry + Circuit Breaker?
 
-***
+---
 
 ### Intermediate
 
@@ -1481,7 +1295,7 @@ No automatic recovery
 3. Which HTTP status codes should be retried?
 4. Why use Exponential Backoff?
 
-***
+---
 
 ### Advanced
 
@@ -1492,12 +1306,12 @@ No automatic recovery
 5. How would you track breaker metrics?
 6. How would you handle multiple downstream APIs?
 
-***
+---
 
 # Senior React/System Design Answer
 
 > In modern React applications, a Circuit Breaker is typically placed around API clients or React Query query functions. It is often combined with Retry and Exponential Backoff. Retries handle transient failures, while the Circuit Breaker prevents repeated requests to unhealthy services. The key states are Closed, Open, and Half-Open. Common implementation mistakes include retrying non-retryable errors, omitting exponential backoff, sharing breakers across unrelated services, and failing to support automatic recovery through the Half-Open state.
->
+
 # Monitoring Circuit Breaker State in React
 
 In real-world React applications, simply implementing a Circuit Breaker is not enough. You should also monitor:
@@ -1519,17 +1333,13 @@ This helps with:
 ✅ Incident Investigation  
 ✅ SRE / DevOps Metrics
 
-***
+---
 
 # Enhanced Circuit Breaker
 
 ```javascript
 class CircuitBreaker {
-  constructor(
-    apiCall,
-    threshold = 3,
-    timeout = 10000
-  ) {
+  constructor(apiCall, threshold = 3, timeout = 10000) {
     this.apiCall = apiCall;
 
     this.threshold = threshold;
@@ -1548,22 +1358,14 @@ class CircuitBreaker {
   }
 
   notify() {
-    this.listeners.forEach(
-      listener =>
-        listener(
-          this.getStatus()
-        )
-    );
+    this.listeners.forEach((listener) => listener(this.getStatus()));
   }
 
   subscribe(listener) {
     this.listeners.push(listener);
 
     return () => {
-      this.listeners =
-        this.listeners.filter(
-          l => l !== listener
-        );
+      this.listeners = this.listeners.filter((l) => l !== listener);
     };
   }
 
@@ -1571,69 +1373,44 @@ class CircuitBreaker {
     return {
       state: this.state,
       failures: this.failures,
-      successCount:
-        this.successCount,
-      failureCount:
-        this.failureCount,
-      nextRetry:
-        this.nextRetry
+      successCount: this.successCount,
+      failureCount: this.failureCount,
+      nextRetry: this.nextRetry,
     };
   }
 
   async execute() {
-
-    if (
-      this.state === "OPEN"
-    ) {
-
-      if (
-        Date.now() <
-        this.nextRetry
-      ) {
-        throw new Error(
-          "Circuit Open"
-        );
+    if (this.state === "OPEN") {
+      if (Date.now() < this.nextRetry) {
+        throw new Error("Circuit Open");
       }
 
-      this.state =
-        "HALF_OPEN";
+      this.state = "HALF_OPEN";
 
       this.notify();
     }
 
     try {
-
-      const result =
-        await this.apiCall();
+      const result = await this.apiCall();
 
       this.successCount++;
 
       this.failures = 0;
 
-      this.state =
-        "CLOSED";
+      this.state = "CLOSED";
 
       this.notify();
 
       return result;
-
     } catch (error) {
-
       this.failures++;
 
       this.failureCount++;
 
-      if (
-        this.failures >=
-        this.threshold
-      ) {
+      if (this.failures >= this.threshold) {
+        this.state = "OPEN";
 
-        this.state =
-          "OPEN";
-
-        this.nextRetry =
-          Date.now() +
-          this.timeout;
+        this.nextRetry = Date.now() + this.timeout;
       }
 
       this.notify();
@@ -1644,107 +1421,68 @@ class CircuitBreaker {
 }
 ```
 
-***
+---
 
 # React Hook for Monitoring
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
-function useCircuitMonitor(
-  breaker
-) {
-  const [status, setStatus] =
-    useState(
-      breaker.getStatus()
-    );
+function useCircuitMonitor(breaker) {
+  const [status, setStatus] = useState(breaker.getStatus());
 
   useEffect(() => {
-
-    const unsubscribe =
-      breaker.subscribe(
-        setStatus
-      );
+    const unsubscribe = breaker.subscribe(setStatus);
 
     return unsubscribe;
-
   }, [breaker]);
 
   return status;
 }
 ```
 
-***
+---
 
 # Monitoring Component
 
-```jsx
-function CircuitStatus({
-  breaker
-}) {
-
-  const status =
-    useCircuitMonitor(
-      breaker
-    );
+```js
+function CircuitStatus({ breaker }) {
+  const status = useCircuitMonitor(breaker);
 
   return (
     <div>
-      <h3>
-        Circuit State:
-        {" "}
-        {status.state}
-      </h3>
+      <h3>Circuit State: {status.state}</h3>
 
-      <p>
-        Success:
-        {" "}
-        {status.successCount}
-      </p>
+      <p>Success: {status.successCount}</p>
 
-      <p>
-        Failures:
-        {" "}
-        {status.failureCount}
-      </p>
+      <p>Failures: {status.failureCount}</p>
 
-      <p>
-        Consecutive Failures:
-        {" "}
-        {status.failures}
-      </p>
+      <p>Consecutive Failures: {status.failures}</p>
     </div>
   );
 }
 ```
 
-***
+---
 
 # Visual State Indicator
 
 A common enterprise dashboard pattern:
 
-```jsx
-function StatusBadge({
-  state
-}) {
-
+```js
+function StatusBadge({ state }) {
   const colors = {
     CLOSED: "green",
     OPEN: "red",
-    HALF_OPEN: "orange"
+    HALF_OPEN: "orange",
   };
 
   return (
     <span
       style={{
-        background:
-          colors[state],
+        background: colors[state],
         color: "white",
-        padding: "4px 8px"
+        padding: "4px 8px",
       }}
     >
       {state}
@@ -1753,26 +1491,16 @@ function StatusBadge({
 }
 ```
 
-***
+---
 
 # DevTools Logging
 
 ```javascript
-breaker.subscribe(
-  status => {
+breaker.subscribe((status) => {
+  console.log("[Circuit]", status.state);
 
-    console.log(
-      "[Circuit]",
-      status.state
-    );
-
-    console.log(
-      "Failures:",
-      status.failures
-    );
-
-  }
-);
+  console.log("Failures:", status.failures);
+});
 ```
 
 Sample output:
@@ -1785,69 +1513,47 @@ Sample output:
 [Circuit] HALF_OPEN
 ```
 
-***
+---
 
 # React Query Integration
 
 Monitor breaker state alongside React Query.
 
-```jsx
+```js
 function useUsers() {
+  const status = useCircuitMonitor(breaker);
 
-  const status =
-    useCircuitMonitor(
-      breaker
-    );
-
-  const query =
-    useQuery({
-      queryKey: ["users"],
-      queryFn: () =>
-        breaker.execute()
-    });
+  const query = useQuery({
+    queryKey: ["users"],
+    queryFn: () => breaker.execute(),
+  });
 
   return {
     ...query,
-    circuitState:
-      status.state
+    circuitState: status.state,
   };
 }
 ```
 
-***
+---
 
 # Display Circuit State in UI
 
-```jsx
+```js
 function UsersPage() {
-
-  const {
-    data,
-    circuitState
-  } = useUsers();
+  const { data, circuitState } = useUsers();
 
   return (
     <>
-      <StatusBadge
-        state={
-          circuitState
-        }
-      />
+      <StatusBadge state={circuitState} />
 
-      {circuitState ===
-        "OPEN" && (
-        <div>
-          Service
-          temporarily
-          unavailable
-        </div>
-      )}
+      {circuitState === "OPEN" && <div>Service temporarily unavailable</div>}
     </>
   );
 }
 ```
 
-***
+---
 
 # Production Metrics to Monitor
 
@@ -1876,7 +1582,7 @@ Example:
 }
 ```
 
-***
+---
 
 # Common Monitoring Pitfalls
 
@@ -1894,7 +1600,7 @@ HALF_OPEN
 CLOSED
 ```
 
-***
+---
 
 ### ❌ No Metrics
 
@@ -1906,11 +1612,11 @@ How many failures today?
 How often was circuit open?
 ```
 
-***
+---
 
 ### ❌ Recreating Breaker
 
-```jsx
+```js
 new CircuitBreaker(...)
 ```
 
@@ -1920,7 +1626,7 @@ Metrics reset every render.
 
 Use:
 
-```jsx
+```js
 useMemo(
   () =>
     new CircuitBreaker(...),
@@ -1928,7 +1634,7 @@ useMemo(
 );
 ```
 
-***
+---
 
 # Senior React Interview Answer
 

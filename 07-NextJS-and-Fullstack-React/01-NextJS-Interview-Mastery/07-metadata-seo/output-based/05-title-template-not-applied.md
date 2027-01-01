@@ -1,14 +1,14 @@
 ## Why doesn't the site name suffix show up on this page's title?
 
-```jsx
+```js
 // app/layout.jsx
 export const metadata = {
-  title: { default: 'Acme Inc', template: '%s | Acme Inc' },
+  title: { default: "Acme Inc", template: "%s | Acme Inc" },
 };
 
 // app/careers/page.jsx
 export const metadata = {
-  title: { absolute: 'Careers' },
+  title: { absolute: "Careers" },
 };
 ```
 
@@ -31,8 +31,8 @@ In", not "Sign In | Acme Inc") can get one — but it's easy to reach for
 name suffix somewhere it was actually wanted. The fix here is simply using a
 plain string instead:
 
-```jsx
+```js
 export const metadata = {
-  title: 'Careers', // now templated into "Careers | Acme Inc"
+  title: "Careers", // now templated into "Careers | Acme Inc"
 };
 ```

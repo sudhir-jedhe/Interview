@@ -1,6 +1,6 @@
 # Does This Compile/Render?
 
-```jsx
+```js
 function Header() {
   return (
     <h1>Title</h1>

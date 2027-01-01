@@ -1,13 +1,13 @@
 A production-grade "Remember Me" login implementation in React requires distinct handling across the client and backend:
 
-* **Client-side**: Remembers non-sensitive identifiers (like the user's email/username) using `localStorage`.
-* **Security best practice**: Never store plain-text passwords in `localStorage` or `sessionStorage`. Sensitive authentication tokens should be issued by your backend as persistent `HttpOnly` refresh cookies when "Remember Me" is selected, or as temporary session cookies when unselected.
+- **Client-side**: Remembers non-sensitive identifiers (like the user's email/username) using `localStorage`.
+- **Security best practice**: Never store plain-text passwords in `localStorage` or `sessionStorage`. Sensitive authentication tokens should be issued by your backend as persistent `HttpOnly` refresh cookies when "Remember Me" is selected, or as temporary session cookies when unselected.
 
 ---
 
 ### Component Implementation
 
-```tsx
+```js
 import React, { useState, useEffect, FormEvent } from 'react';
 
 const STORAGE_KEY_EMAIL = 'saved_user_email';
@@ -223,4 +223,4 @@ When the `rememberMe` flag is forwarded to your authentication endpoint:
 | "Remember Me" State     | Token Lifecycle Strategy                                                           | Cookie Config (`Set-Cookie`)                                      |
 | ----------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | **Checked (`true`)**    | Long-lived persistent refresh token (e.g., 30–90 days). Survives browser restarts. | `HttpOnly; Secure; SameSite=Strict; Max-Age=2592000`              |
-| **Unchecked (`false`)** | Session-only refresh token. Destroyed when the browser is closed.                  | `HttpOnly; Secure; SameSite=Strict;` *(omit `Max-Age`/`Expires`)* |
+| **Unchecked (`false`)** | Session-only refresh token. Destroyed when the browser is closed.                  | `HttpOnly; Secure; SameSite=Strict;` _(omit `Max-Age`/`Expires`)_ |

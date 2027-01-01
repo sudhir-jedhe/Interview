@@ -7,40 +7,28 @@ aria-expanded
 aria-controls
 ```
 
-```jsx
+```js
 import { useState } from "react";
 
 function Accordion() {
-  const [expanded, setExpanded] =
-    useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   return (
     <>
       <button
-        aria-expanded={
-          expanded
-        }
+        aria-expanded={expanded}
         aria-controls="details"
-        onClick={() =>
-          setExpanded(
-            !expanded
-          )
-        }
+        onClick={() => setExpanded(!expanded)}
       >
         Show Details
       </button>
 
-      <div
-        id="details"
-        hidden={!expanded}
-      >
-        React Accessibility
-        Content
+      <div id="details" hidden={!expanded}>
+        React Accessibility Content
       </div>
     </>
   );
 }
 ```
 
-***
-
+---

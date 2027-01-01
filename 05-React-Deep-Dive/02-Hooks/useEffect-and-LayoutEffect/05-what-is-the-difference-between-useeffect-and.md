@@ -1,7 +1,7 @@
 The primary difference between `useEffect` and `useLayoutEffect` lies in **when** they execute relative to the browser painting the screen:
 
-- **`useEffect` runs asynchronously *after* the browser has painted the screen.** It does not block visual updates, making it ideal for the vast majority of side effects (like data fetching, event listeners, and logging).
-- **`useLayoutEffect` runs synchronously *immediately after* DOM mutations, but *before* the browser paints the screen.** It blocks the visual update until the effect finishes running.
+- **`useEffect` runs asynchronously _after_ the browser has painted the screen.** It does not block visual updates, making it ideal for the vast majority of side effects (like data fetching, event listeners, and logging).
+- **`useLayoutEffect` runs synchronously _immediately after_ DOM mutations, but _before_ the browser paints the screen.** It blocks the visual update until the effect finishes running.
 
 ---
 
@@ -9,7 +9,7 @@ The primary difference between `useEffect` and `useLayoutEffect` lies in **when*
 
 | Feature              | `useEffect`                                    | `useLayoutEffect`                                                                                      |
 | -------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Execution Timing** | Asynchronous, *after* the browser paints.      | Synchronous, *before* the browser paints.                                                              |
+| **Execution Timing** | Asynchronous, _after_ the browser paints.      | Synchronous, _before_ the browser paints.                                                              |
 | **Blocks Painting?** | No (smooth rendering, prevents layout jank).   | Yes (can cause visual delays if code is slow).                                                         |
 | **Primary Use Case** | Data fetching, subscriptions, timers, logging. | Measuring DOM elements (e.g., width, height), tooltips, animations that require pre-paint adjustments. |
 
@@ -24,20 +24,20 @@ If you need to calculate the position or size of a DOM element and immediately a
 1. React renders your component (DOM is updated).
 2. Browser paints the screen (user sees the unadjusted layout).
 3. `useEffect` runs, measures the DOM element, and updates state.
-4. React re-renders with the new measurements, and the browser paints a second time. *(Result: Visual glitch or layout shift)*
+4. React re-renders with the new measurements, and the browser paints a second time. _(Result: Visual glitch or layout shift)_
 
 #### The Fix with `useLayoutEffect`
 
 1. React renders your component (DOM is updated).
-2. `useLayoutEffect` runs *immediately* before the paint. It measures the DOM and updates state.
+2. `useLayoutEffect` runs _immediately_ before the paint. It measures the DOM and updates state.
 3. React re-renders internally.
-4. The browser paints the screen **once** with the final, correct layout. *(Result: Zero flicker)*
+4. The browser paints the screen **once** with the final, correct layout. _(Result: Zero flicker)_
 
 ---
 
 ### Example: Measuring a DOM Element
 
-```jsx
+```js
 import { useState, useLayoutEffect, useRef } from "react";
 
 export default function TooltipBox() {
@@ -72,7 +72,7 @@ Both accept a dependency array with the same semantics, both fire twice on mount
 
 Code example:
 
-```jsx
+```js
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 function Example() {
@@ -99,7 +99,7 @@ The dependency array controls when it re-fires: [a, b] means "after any render w
 In Strict Mode during development, React mounts, unmounts, and remounts each component once, so effects (and their cleanup) fire twice. This surfaces missing cleanup logic. Production runs each effect once.
 Code example
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function Example() {
@@ -125,7 +125,7 @@ useLayoutEffect runs synchronously during the commit phase, after React has writ
 Use it when you need to read layout (e.g. getBoundingClientRect, offsetWidth) and then synchronously set state or style so the user never sees the "wrong" frame.
 Keep the body cheap — expensive wo
 
-**********************
+---
 
 Your notes are mostly correct and cover an important Senior React Developer interview topic.
 
@@ -134,7 +134,7 @@ The key distinction is:
 - `useEffect`**:** Synchronizes a component with external systems after React commits the DOM. It generally allows the browser to paint before running.
 - `useLayoutEffect`**:** Runs after DOM mutations but before the browser repaints. It is useful when you must measure or adjust the layout before the user sees it.
 
-One important correction: `useEffect` is not guaranteed to run after paint in every situation. For example, effects caused by certain user interactions may run before the browser paints. So avoid describing it as *always asynchronous and after paint*.
+One important correction: `useEffect` is not guaranteed to run after paint in every situation. For example, effects caused by certain user interactions may run before the browser paints. So avoid describing it as _always asynchronous and after paint_.
 
 # **1. Execution lifecycle**
 
@@ -148,7 +148,7 @@ One important correction: `useEffect` is not guaranteed to run after paint in ev
 
 4. useEffect
 
-    Runs after paint in the usual case.
+   Runs after paint in the usual case.
 
 **useLayoutEffect execution**
 
@@ -158,7 +158,7 @@ One important correction: `useEffect` is not guaranteed to run after paint in ev
 
 3. useLayoutEffect
 
-    Runs before browser repaint.
+   Runs before browser repaint.
 
 4. React processes any synchronous state updates caused by the effect.
 
@@ -203,28 +203,22 @@ Using `useLayoutEffect`, React can measure and adjust the position before the br
 
 Here is a more complete example using `useLayoutEffect`.
 
-```jsx
-
-import {
-  useLayoutEffect,
-  useRef,
-  useState
-} from "react";
+```js
+import { useLayoutEffect, useRef, useState } from "react";
 
 function Tooltip() {
   const tooltipRef = useRef(null);
   const [position, setPosition] = useState({
     top: 0,
-    left: 0
+    left: 0,
   });
 
   useLayoutEffect(() => {
-    const rect =
-      tooltipRef.current.getBoundingClientRect();
+    const rect = tooltipRef.current.getBoundingClientRect();
 
     setPosition({
       top: -rect.height,
-      left: 0
+      left: 0,
     });
   }, []);
 
@@ -234,14 +228,13 @@ function Tooltip() {
       style={{
         position: "absolute",
         top: position.top,
-        left: position.left
+        left: position.left,
       }}
     >
       Tooltip content
     </div>
   );
 }
-
 ```
 
 The important sequence:

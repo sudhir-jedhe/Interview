@@ -8,27 +8,27 @@ Use semantic step identifiers (such as `'account' | 'business_details' | 'person
 
 ```typescript
 // types/dynamic-wizard.ts
-import { z } from 'zod';
+import { z } from "zod";
 
-export type AccountType = 'individual' | 'business';
+export type AccountType = "individual" | "business";
 
 export const AccountStepSchema = z.object({
-  accountType: z.enum(['individual', 'business']),
-  email: z.string().email('Invalid email address'),
+  accountType: z.enum(["individual", "business"]),
+  email: z.string().email("Invalid email address"),
 });
 
 export const PersonalDetailsSchema = z.object({
-  fullName: z.string().min(2, 'Full name is required'),
-  dateOfBirth: z.string().min(1, 'Date of birth is required'),
+  fullName: z.string().min(2, "Full name is required"),
+  dateOfBirth: z.string().min(1, "Date of birth is required"),
 });
 
 export const BusinessDetailsSchema = z.object({
-  companyName: z.string().min(2, 'Company name is required'),
-  taxId: z.string().min(4, 'Tax ID is required'),
-  teamSize: z.coerce.number().min(1, 'Team size must be at least 1'),
+  companyName: z.string().min(2, "Company name is required"),
+  taxId: z.string().min(4, "Tax ID is required"),
+  teamSize: z.coerce.number().min(1, "Team size must be at least 1"),
 });
 
-export type StepId = 'account' | 'details' | 'review';
+export type StepId = "account" | "details" | "review";
 
 export interface DynamicWizardState {
   currentStep: StepId;
@@ -45,7 +45,6 @@ export interface DynamicWizardState {
   fieldErrors?: Record<string, string[]>;
   isComplete?: boolean;
 }
-
 ```
 
 ---
@@ -56,38 +55,48 @@ The Server Action validates data using the schema corresponding to the chosen br
 
 ```typescript
 // app/actions/dynamic-wizard.ts
-'use server';
+"use server";
 
 import {
   AccountStepSchema,
   PersonalDetailsSchema,
   BusinessDetailsSchema,
   type DynamicWizardState,
-} from '@/types/dynamic-wizard';
-import db from '@/lib/db';
+} from "@/types/dynamic-wizard";
+import db from "@/lib/db";
 
 export async function dynamicWizardAction(
   prevState: DynamicWizardState,
-  formData: FormData
+  formData: FormData,
 ): Promise<DynamicWizardState> {
-  const intent = formData.get('intent') as 'next' | 'back' | 'submit';
+  const intent = formData.get("intent") as "next" | "back" | "submit";
 
   // 1. Handle Dynamic Back Navigation
-  if (intent === 'back') {
-    if (prevState.currentStep === 'review') {
-      return { ...prevState, currentStep: 'details', error: null, fieldErrors: undefined };
+  if (intent === "back") {
+    if (prevState.currentStep === "review") {
+      return {
+        ...prevState,
+        currentStep: "details",
+        error: null,
+        fieldErrors: undefined,
+      };
     }
-    if (prevState.currentStep === 'details') {
-      return { ...prevState, currentStep: 'account', error: null, fieldErrors: undefined };
+    if (prevState.currentStep === "details") {
+      return {
+        ...prevState,
+        currentStep: "account",
+        error: null,
+        fieldErrors: undefined,
+      };
     }
     return prevState;
   }
 
   // 2. STEP 1: Account Type Selection
-  if (prevState.currentStep === 'account') {
+  if (prevState.currentStep === "account") {
     const raw = {
-      accountType: formData.get('accountType'),
-      email: formData.get('email'),
+      accountType: formData.get("accountType"),
+      email: formData.get("email"),
     };
 
     const parsed = AccountStepSchema.safeParse(raw);
@@ -95,7 +104,7 @@ export async function dynamicWizardAction(
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please fill out all required fields.',
+        error: "Please fill out all required fields.",
       };
     }
 
@@ -106,7 +115,7 @@ export async function dynamicWizardAction(
       : { ...prevState.data, ...parsed.data };
 
     return {
-      currentStep: 'details',
+      currentStep: "details",
       data: sanitizedData,
       error: null,
       fieldErrors: undefined,
@@ -114,14 +123,14 @@ export async function dynamicWizardAction(
   }
 
   // 3. STEP 2: Conditional Details Branching
-  if (prevState.currentStep === 'details') {
+  if (prevState.currentStep === "details") {
     const accountType = prevState.data.accountType;
 
-    if (accountType === 'business') {
+    if (accountType === "business") {
       const rawBusiness = {
-        companyName: formData.get('companyName'),
-        taxId: formData.get('taxId'),
-        teamSize: formData.get('teamSize'),
+        companyName: formData.get("companyName"),
+        taxId: formData.get("taxId"),
+        teamSize: formData.get("teamSize"),
       };
 
       const parsed = BusinessDetailsSchema.safeParse(rawBusiness);
@@ -129,12 +138,12 @@ export async function dynamicWizardAction(
         return {
           ...prevState,
           fieldErrors: parsed.error.flatten().fieldErrors,
-          error: 'Please verify business details.',
+          error: "Please verify business details.",
         };
       }
 
       return {
-        currentStep: 'review',
+        currentStep: "review",
         data: { ...prevState.data, ...parsed.data },
         error: null,
         fieldErrors: undefined,
@@ -142,8 +151,8 @@ export async function dynamicWizardAction(
     } else {
       // Individual Account Branch
       const rawPersonal = {
-        fullName: formData.get('fullName'),
-        dateOfBirth: formData.get('dateOfBirth'),
+        fullName: formData.get("fullName"),
+        dateOfBirth: formData.get("dateOfBirth"),
       };
 
       const parsed = PersonalDetailsSchema.safeParse(rawPersonal);
@@ -151,12 +160,12 @@ export async function dynamicWizardAction(
         return {
           ...prevState,
           fieldErrors: parsed.error.flatten().fieldErrors,
-          error: 'Please verify personal details.',
+          error: "Please verify personal details.",
         };
       }
 
       return {
-        currentStep: 'review',
+        currentStep: "review",
         data: { ...prevState.data, ...parsed.data },
         error: null,
         fieldErrors: undefined,
@@ -165,28 +174,27 @@ export async function dynamicWizardAction(
   }
 
   // 4. STEP 3: Final Submission & Storage
-  if (intent === 'submit' && prevState.currentStep === 'review') {
+  if (intent === "submit" && prevState.currentStep === "review") {
     try {
       await db.registration.create({
         data: prevState.data,
       });
 
       return {
-        currentStep: 'account',
+        currentStep: "account",
         data: {},
         isComplete: true,
       };
     } catch (err: any) {
       return {
         ...prevState,
-        error: err.message || 'Failed to submit registration.',
+        error: err.message || "Failed to submit registration.",
       };
     }
   }
 
   return prevState;
 }
-
 ```
 
 ---
@@ -195,7 +203,7 @@ export async function dynamicWizardAction(
 
 Conditionally render form controls based on `state.currentStep` and `state.data.accountType`:
 
-```tsx
+```js
 // app/components/DynamicWizard.tsx
 'use client';
 
@@ -418,6 +426,6 @@ export function DynamicWizard() {
 
 ### Core Architectural Rules for Dynamic Branching
 
-* **Branch Data Pruning:** If a user navigates back to Step 1 and changes their decision (e.g., switches from `'business'` to `'individual'`), prune the obsolete branch fields (`companyName`, `taxId`) from `state.data` to prevent lingering attributes from polluting final payloads.
-* **Semantic Step Identifiers:** Use semantic strings (`'account' | 'details' | 'review'`) instead of numeric counters to eliminate off-by-one errors when steps are skipped or dynamically inserted.
-* **Branch-Specific Validation Guards:** Validate only the schema matching the active branch on each pass; never run unified schemas until the final `'submit'` phase.
+- **Branch Data Pruning:** If a user navigates back to Step 1 and changes their decision (e.g., switches from `'business'` to `'individual'`), prune the obsolete branch fields (`companyName`, `taxId`) from `state.data` to prevent lingering attributes from polluting final payloads.
+- **Semantic Step Identifiers:** Use semantic strings (`'account' | 'details' | 'review'`) instead of numeric counters to eliminate off-by-one errors when steps are skipped or dynamically inserted.
+- **Branch-Specific Validation Guards:** Validate only the schema matching the active branch on each pass; never run unified schemas until the final `'submit'` phase.

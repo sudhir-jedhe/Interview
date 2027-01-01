@@ -7,13 +7,13 @@ Below is an interactive live preview of the layout so you can test the routing, 
 ### Key Technical Concepts
 
 1. **Dynamic Breadcrumbs (`useLocation`)**:
-Reads the current route's `pathname` via `useLocation()` from `react-router-dom`, splits the path segments, and formats them into clickable link chains automatically.
+   Reads the current route's `pathname` via `useLocation()` from `react-router-dom`, splits the path segments, and formats them into clickable link chains automatically.
 2. **Smooth Scrolling to Content (`scrollIntoView`)**:
-The right TOC links map to the `id` attributes of heading elements in the central content container. Clicking a link executes `document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })`.
+   The right TOC links map to the `id` attributes of heading elements in the central content container. Clicking a link executes `document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })`.
 3. **Scroll Spy (`IntersectionObserver`)**:
-An `IntersectionObserver` tracks which content heading is currently inside the central container's viewport and updates the highlighted state on the right TOC automatically as the user scrolls.
+   An `IntersectionObserver` tracks which content heading is currently inside the central container's viewport and updates the highlighted state on the right TOC automatically as the user scrolls.
 4. **Responsive Hamburger Drawer State**:
-A top-level layout state (`isSidebarOpen`) toggles the slide-in menu visibility across desktop and mobile screens.
+   A top-level layout state (`isSidebarOpen`) toggles the slide-in menu visibility across desktop and mobile screens.
 
 ---
 
@@ -28,24 +28,27 @@ npm install react-router-dom lucide-react
 
 #### 1. Dynamic Breadcrumb Component (`Breadcrumbs.jsx`)
 
-```jsx
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ChevronRight, Home } from 'lucide-react';
+```js
+import React from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ChevronRight, Home } from "lucide-react";
 
 export const Breadcrumbs = () => {
   const location = useLocation();
-  const pathnames = location.pathname.split('/').filter((x) => x);
+  const pathnames = location.pathname.split("/").filter((x) => x);
 
   return (
     <nav className="flex items-center space-x-2 text-sm text-gray-600 mb-6 py-2 px-4 bg-gray-50 rounded-lg border border-gray-200">
-      <Link to="/" className="flex items-center hover:text-blue-600 transition-colors">
+      <Link
+        to="/"
+        className="flex items-center hover:text-blue-600 transition-colors"
+      >
         <Home size={16} className="mr-1" />
         Home
       </Link>
 
       {pathnames.map((name, index) => {
-        const routeTo = `/${pathnames.slice(0, index + 1).join('/')}`;
+        const routeTo = `/${pathnames.slice(0, index + 1).join("/")}`;
         const isLast = index === pathnames.length - 1;
         const formattedName = name.charAt(0).toUpperCase() + name.slice(1);
 
@@ -53,9 +56,14 @@ export const Breadcrumbs = () => {
           <React.Fragment key={routeTo}>
             <ChevronRight size={14} className="text-gray-400" />
             {isLast ? (
-              <span className="font-semibold text-gray-900">{formattedName}</span>
+              <span className="font-semibold text-gray-900">
+                {formattedName}
+              </span>
             ) : (
-              <Link to={routeTo} className="hover:text-blue-600 transition-colors capitalize">
+              <Link
+                to={routeTo}
+                className="hover:text-blue-600 transition-colors capitalize"
+              >
                 {formattedName}
               </Link>
             )}
@@ -65,21 +73,20 @@ export const Breadcrumbs = () => {
     </nav>
   );
 };
-
 ```
 
 #### 2. Right Side Table of Contents (`TableOfContents.jsx`)
 
-```jsx
-import React, { useEffect, useState } from 'react';
+```js
+import React, { useEffect, useState } from "react";
 
 export const TableOfContents = ({ sections, containerRef }) => {
-  const [activeId, setActiveId] = useState('');
+  const [activeId, setActiveId] = useState("");
 
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -94,9 +101,9 @@ export const TableOfContents = ({ sections, containerRef }) => {
       },
       {
         root: containerRef?.current || null,
-        rootMargin: '0px 0px -60% 0px',
+        rootMargin: "0px 0px -60% 0px",
         threshold: 0.1,
-      }
+      },
     );
 
     sections.forEach(({ id }) => {
@@ -121,8 +128,8 @@ export const TableOfContents = ({ sections, containerRef }) => {
               onClick={() => scrollToSection(section.id)}
               className={`block w-full text-left px-3 py-1.5 text-sm rounded-md transition-colors ${
                 isActive
-                  ? 'bg-blue-50 text-blue-600 font-medium border-l-2 border-blue-600'
-                  : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                  ? "bg-blue-50 text-blue-600 font-medium border-l-2 border-blue-600"
+                  : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
               }`}
             >
               {section.title}
@@ -133,26 +140,33 @@ export const TableOfContents = ({ sections, containerRef }) => {
     </aside>
   );
 };
-
 ```
 
 #### 3. Main Master Layout (`MainLayout.jsx`)
 
-```jsx
-import React, { useState, useRef } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
-import { Menu, X, BookOpen, Layers, Settings, Home, Compass } from 'lucide-react';
-import { Breadcrumbs } from './Breadcrumbs';
+```js
+import React, { useState, useRef } from "react";
+import { NavLink, Outlet } from "react-router-dom";
+import {
+  Menu,
+  X,
+  BookOpen,
+  Layers,
+  Settings,
+  Home,
+  Compass,
+} from "lucide-react";
+import { Breadcrumbs } from "./Breadcrumbs";
 
 export const MainLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const mainContentRef = useRef(null);
 
   const navigationItems = [
-    { path: '/', label: 'Overview', icon: Home },
-    { path: '/docs', label: 'Documentation', icon: BookOpen },
-    { path: '/features', label: 'Features', icon: Layers },
-    { path: '/settings', label: 'Settings', icon: Settings },
+    { path: "/", label: "Overview", icon: Home },
+    { path: "/docs", label: "Documentation", icon: BookOpen },
+    { path: "/features", label: "Features", icon: Layers },
+    { path: "/settings", label: "Settings", icon: Settings },
   ];
 
   return (
@@ -184,7 +198,7 @@ export const MainLayout = () => {
         {/* 2. Left Hamburger Drawer Sidebar */}
         <aside
           className={`w-64 bg-white border-r border-gray-200 flex-shrink-0 transition-all duration-300 transform z-20 absolute md:relative h-[calc(100vh-4rem)] ${
-            isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:-ml-64'
+            isSidebarOpen ? "translate-x-0" : "-translate-x-full md:-ml-64"
           }`}
         >
           <nav className="p-4 space-y-1">
@@ -200,8 +214,8 @@ export const MainLayout = () => {
                   className={({ isActive }) =>
                     `flex items-center space-x-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-blue-600 text-white shadow-sm'
-                        : 'text-gray-700 hover:bg-gray-100'
+                        ? "bg-blue-600 text-white shadow-sm"
+                        : "text-gray-700 hover:bg-gray-100"
                     }`
                   }
                 >
@@ -230,24 +244,23 @@ export const MainLayout = () => {
     </div>
   );
 };
-
 ```
 
 #### 4. Route Page with Section Targets (`DocsPage.jsx`)
 
-```jsx
-import React from 'react';
-import { useOutletContext } from 'react-router-dom';
-import { TableOfContents } from './TableOfContents';
+```js
+import React from "react";
+import { useOutletContext } from "react-router-dom";
+import { TableOfContents } from "./TableOfContents";
 
 export const DocsPage = () => {
   const { mainContentRef } = useOutletContext();
 
   const sections = [
-    { id: 'overview', title: '1. Overview' },
-    { id: 'installation', title: '2. Installation' },
-    { id: 'architecture', title: '3. Architecture' },
-    { id: 'api-reference', title: '4. API Reference' },
+    { id: "overview", title: "1. Overview" },
+    { id: "installation", title: "2. Installation" },
+    { id: "architecture", title: "3. Architecture" },
+    { id: "api-reference", title: "4. API Reference" },
   ];
 
   return (
@@ -259,8 +272,9 @@ export const DocsPage = () => {
             1. Overview
           </h1>
           <p className="text-gray-600 leading-relaxed">
-            Welcome to the documentation page. This central panel displays your main content while
-            the right-side Table of Contents provides instant scrolling navigation to sub-sections.
+            Welcome to the documentation page. This central panel displays your
+            main content while the right-side Table of Contents provides instant
+            scrolling navigation to sub-sections.
           </p>
         </section>
 
@@ -281,8 +295,9 @@ export const DocsPage = () => {
             3. Architecture
           </h2>
           <p className="text-gray-600 leading-relaxed">
-            The layout components communicate state via standard React hooks. React Router handles
-            sub-route changes which update the dynamic breadcrumbs seamlessly.
+            The layout components communicate state via standard React hooks.
+            React Router handles sub-route changes which update the dynamic
+            breadcrumbs seamlessly.
           </p>
         </section>
 
@@ -291,8 +306,10 @@ export const DocsPage = () => {
             4. API Reference
           </h2>
           <p className="text-gray-600 leading-relaxed">
-            Explore available hooks such as <code className="text-blue-600 font-mono">useLocation</code> and{' '}
-            <code className="text-blue-600 font-mono">useOutletContext</code> to pass parent DOM references to TOC components.
+            Explore available hooks such as{" "}
+            <code className="text-blue-600 font-mono">useLocation</code> and{" "}
+            <code className="text-blue-600 font-mono">useOutletContext</code> to
+            pass parent DOM references to TOC components.
           </p>
         </section>
       </div>
@@ -302,16 +319,15 @@ export const DocsPage = () => {
     </div>
   );
 };
-
 ```
 
 #### 5. Router Assembly (`App.jsx`)
 
-```jsx
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { MainLayout } from './MainLayout';
-import { DocsPage } from './DocsPage';
+```js
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { MainLayout } from "./MainLayout";
+import { DocsPage } from "./DocsPage";
 
 export default function App() {
   return (
@@ -327,7 +343,6 @@ export default function App() {
     </BrowserRouter>
   );
 }
-
 ```
 
 Add dark mode support and local storage state persistence for the left sidebar drawer state.
@@ -338,14 +353,14 @@ Here is the upgraded layout code with **Dark Mode support** (using Tailwind CSS 
 
 1. **Sidebar State Persistence**:
 
-* Replaced simple `useState` with a custom hook or helper function that synchronizes the drawer open/closed boolean with `localStorage.getItem('sidebar_open')`.
-* On initial load, it recovers the user's preference automatically.
+- Replaced simple `useState` with a custom hook or helper function that synchronizes the drawer open/closed boolean with `localStorage.getItem('sidebar_open')`.
+- On initial load, it recovers the user's preference automatically.
 
 1. **Dark Mode Integration**:
 
-* Added a theme toggle button in the top navigation bar.
-* Synchronizes the dark theme state (`dark` or `light`) with both `localStorage` and the `<html>` root element class list (`document.documentElement.classList.add('dark')`).
-* All components (Navbar, Sidebar, Breadcrumbs, Content, and Table of Contents) now include responsive dark mode styling using Tailwind's `dark:` utility classes.
+- Added a theme toggle button in the top navigation bar.
+- Synchronizes the dark theme state (`dark` or `light`) with both `localStorage` and the `<html>` root element class list (`document.documentElement.classList.add('dark')`).
+- All components (Navbar, Sidebar, Breadcrumbs, Content, and Table of Contents) now include responsive dark mode styling using Tailwind's `dark:` utility classes.
 
 ---
 
@@ -356,7 +371,7 @@ Here is the upgraded layout code with **Dark Mode support** (using Tailwind CSS 
 A small helper hook to handle reading and writing state safely to `localStorage`.
 
 ```javascript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useLocalStorage(key, initialValue) {
   const [storedValue, setStoredValue] = useState(() => {
@@ -379,7 +394,6 @@ export function useLocalStorage(key, initialValue) {
 
   return [storedValue, setStoredValue];
 }
-
 ```
 
 ---
@@ -388,34 +402,45 @@ export function useLocalStorage(key, initialValue) {
 
 Updated with full dark mode color tokens.
 
-```jsx
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ChevronRight, Home } from 'lucide-react';
+```js
+import React from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ChevronRight, Home } from "lucide-react";
 
 export const Breadcrumbs = () => {
   const location = useLocation();
-  const pathnames = location.pathname.split('/').filter((x) => x);
+  const pathnames = location.pathname.split("/").filter((x) => x);
 
   return (
     <nav className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-300 mb-6 py-2 px-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors">
-      <Link to="/" className="flex items-center hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+      <Link
+        to="/"
+        className="flex items-center hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+      >
         <Home size={16} className="mr-1" />
         Home
       </Link>
 
       {pathnames.map((name, index) => {
-        const routeTo = `/${pathnames.slice(0, index + 1).join('/')}`;
+        const routeTo = `/${pathnames.slice(0, index + 1).join("/")}`;
         const isLast = index === pathnames.length - 1;
         const formattedName = name.charAt(0).toUpperCase() + name.slice(1);
 
         return (
           <React.Fragment key={routeTo}>
-            <ChevronRight size={14} className="text-gray-400 dark:text-gray-500" />
+            <ChevronRight
+              size={14}
+              className="text-gray-400 dark:text-gray-500"
+            />
             {isLast ? (
-              <span className="font-semibold text-gray-900 dark:text-gray-100">{formattedName}</span>
+              <span className="font-semibold text-gray-900 dark:text-gray-100">
+                {formattedName}
+              </span>
             ) : (
-              <Link to={routeTo} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors capitalize">
+              <Link
+                to={routeTo}
+                className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors capitalize"
+              >
                 {formattedName}
               </Link>
             )}
@@ -425,7 +450,6 @@ export const Breadcrumbs = () => {
     </nav>
   );
 };
-
 ```
 
 ---
@@ -434,16 +458,16 @@ export const Breadcrumbs = () => {
 
 Added dark mode classes for container background, border, active state highlights, and hover effects.
 
-```jsx
-import React, { useEffect, useState } from 'react';
+```js
+import React, { useEffect, useState } from "react";
 
 export const TableOfContents = ({ sections, containerRef }) => {
-  const [activeId, setActiveId] = useState('');
+  const [activeId, setActiveId] = useState("");
 
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -458,9 +482,9 @@ export const TableOfContents = ({ sections, containerRef }) => {
       },
       {
         root: containerRef?.current || null,
-        rootMargin: '0px 0px -60% 0px',
+        rootMargin: "0px 0px -60% 0px",
         threshold: 0.1,
-      }
+      },
     );
 
     sections.forEach(({ id }) => {
@@ -485,8 +509,8 @@ export const TableOfContents = ({ sections, containerRef }) => {
               onClick={() => scrollToSection(section.id)}
               className={`block w-full text-left px-3 py-1.5 text-sm rounded-md transition-colors ${
                 isActive
-                  ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-medium border-l-2 border-blue-600 dark:border-blue-400'
-                  : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100'
+                  ? "bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-medium border-l-2 border-blue-600 dark:border-blue-400"
+                  : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100"
               }`}
             >
               {section.title}
@@ -497,7 +521,6 @@ export const TableOfContents = ({ sections, containerRef }) => {
     </aside>
   );
 };
-
 ```
 
 ---
@@ -506,19 +529,32 @@ export const TableOfContents = ({ sections, containerRef }) => {
 
 Includes Theme Toggle (Sun/Moon), root class syncing for Dark Mode, and state persistence for `isSidebarOpen`.
 
-```jsx
-import React, { useEffect, useRef } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
-import { Menu, X, BookOpen, Layers, Settings, Home, Compass, Sun, Moon } from 'lucide-react';
-import { Breadcrumbs } from './Breadcrumbs';
-import { useLocalStorage } from './useLocalStorage';
+```js
+import React, { useEffect, useRef } from "react";
+import { NavLink, Outlet } from "react-router-dom";
+import {
+  Menu,
+  X,
+  BookOpen,
+  Layers,
+  Settings,
+  Home,
+  Compass,
+  Sun,
+  Moon,
+} from "lucide-react";
+import { Breadcrumbs } from "./Breadcrumbs";
+import { useLocalStorage } from "./useLocalStorage";
 
 export const MainLayout = () => {
   // 1. Sidebar open/close state with localStorage persistence
-  const [isSidebarOpen, setIsSidebarOpen] = useLocalStorage('sidebar_open', true);
+  const [isSidebarOpen, setIsSidebarOpen] = useLocalStorage(
+    "sidebar_open",
+    true,
+  );
 
   // 2. Dark mode state with localStorage persistence
-  const [isDarkMode, setIsDarkMode] = useLocalStorage('theme_dark', false);
+  const [isDarkMode, setIsDarkMode] = useLocalStorage("theme_dark", false);
 
   const mainContentRef = useRef(null);
 
@@ -526,17 +562,17 @@ export const MainLayout = () => {
   useEffect(() => {
     const root = document.documentElement;
     if (isDarkMode) {
-      root.classList.add('dark');
+      root.classList.add("dark");
     } else {
-      root.classList.remove('dark');
+      root.classList.remove("dark");
     }
   }, [isDarkMode]);
 
   const navigationItems = [
-    { path: '/', label: 'Overview', icon: Home },
-    { path: '/docs', label: 'Documentation', icon: BookOpen },
-    { path: '/features', label: 'Features', icon: Layers },
-    { path: '/settings', label: 'Settings', icon: Settings },
+    { path: "/", label: "Overview", icon: Home },
+    { path: "/docs", label: "Documentation", icon: BookOpen },
+    { path: "/features", label: "Features", icon: Layers },
+    { path: "/settings", label: "Settings", icon: Settings },
   ];
 
   return (
@@ -564,7 +600,11 @@ export const MainLayout = () => {
             className="p-2 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
             aria-label="Toggle Dark Mode"
           >
-            {isDarkMode ? <Sun size={18} className="text-amber-400" /> : <Moon size={18} className="text-slate-600" />}
+            {isDarkMode ? (
+              <Sun size={18} className="text-amber-400" />
+            ) : (
+              <Moon size={18} className="text-slate-600" />
+            )}
           </button>
 
           <span className="bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-300 px-2.5 py-1 rounded-full text-xs font-semibold">
@@ -578,7 +618,7 @@ export const MainLayout = () => {
         {/* Left Drawer Sidebar (Persisted via LocalStorage) */}
         <aside
           className={`w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex-shrink-0 transition-all duration-300 transform z-20 absolute md:relative h-[calc(100vh-4rem)] ${
-            isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:-ml-64'
+            isSidebarOpen ? "translate-x-0" : "-translate-x-full md:-ml-64"
           }`}
         >
           <nav className="p-4 space-y-1">
@@ -594,8 +634,8 @@ export const MainLayout = () => {
                   className={({ isActive }) =>
                     `flex items-center space-x-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-blue-600 text-white shadow-sm dark:bg-blue-600'
-                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                        ? "bg-blue-600 text-white shadow-sm dark:bg-blue-600"
+                        : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                     }`
                   }
                 >
@@ -621,7 +661,6 @@ export const MainLayout = () => {
     </div>
   );
 };
-
 ```
 
 ---
@@ -630,19 +669,19 @@ export const MainLayout = () => {
 
 Styled for dark surfaces with dark borders, high-contrast text, and styled code blocks.
 
-```jsx
-import React from 'react';
-import { useOutletContext } from 'react-router-dom';
-import { TableOfContents } from './TableOfContents';
+```js
+import React from "react";
+import { useOutletContext } from "react-router-dom";
+import { TableOfContents } from "./TableOfContents";
 
 export const DocsPage = () => {
   const { mainContentRef } = useOutletContext();
 
   const sections = [
-    { id: 'overview', title: '1. Overview' },
-    { id: 'installation', title: '2. Installation' },
-    { id: 'architecture', title: '3. Architecture' },
-    { id: 'api-reference', title: '4. API Reference' },
+    { id: "overview", title: "1. Overview" },
+    { id: "installation", title: "2. Installation" },
+    { id: "architecture", title: "3. Architecture" },
+    { id: "api-reference", title: "4. API Reference" },
   ];
 
   return (
@@ -654,7 +693,9 @@ export const DocsPage = () => {
             1. Overview
           </h1>
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-            Welcome to the documentation page. Sidebar visibility state and active theme options are stored in localStorage to preserve preferences across browser reloads.
+            Welcome to the documentation page. Sidebar visibility state and
+            active theme options are stored in localStorage to preserve
+            preferences across browser reloads.
           </p>
         </section>
 
@@ -679,7 +720,11 @@ module.exports = {
             3. Architecture
           </h2>
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-            The layout components dynamically apply the <code className="text-blue-600 dark:text-blue-400 font-mono">dark</code> class to the root element.
+            The layout components dynamically apply the{" "}
+            <code className="text-blue-600 dark:text-blue-400 font-mono">
+              dark
+            </code>{" "}
+            class to the root element.
           </p>
         </section>
 
@@ -688,7 +733,11 @@ module.exports = {
             4. API Reference
           </h2>
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-            Explore available hooks such as <code className="text-blue-600 dark:text-blue-400 font-mono">useLocalStorage</code> for syncing layout UI configurations directly with local storage.
+            Explore available hooks such as{" "}
+            <code className="text-blue-600 dark:text-blue-400 font-mono">
+              useLocalStorage
+            </code>{" "}
+            for syncing layout UI configurations directly with local storage.
           </p>
         </section>
       </div>
@@ -697,7 +746,6 @@ module.exports = {
     </div>
   );
 };
-
 ```
 
 How can I expand the React Router breadcrumbs component to support nested sub-routes with custom titles?
@@ -711,25 +759,25 @@ The cleanest pattern in React Router (v6+) uses the **`handle` prop** on your ro
 
 Attach a `handle` object containing a `crumb` function or title string directly to each route configuration:
 
-```jsx
-import { createBrowserRouter } from 'react-router-dom';
-import { MainLayout } from './MainLayout';
-import { ProjectsList } from './ProjectsList';
-import { ProjectDetails } from './ProjectDetails';
-import { ProjectSettings } from './ProjectSettings';
+```js
+import { createBrowserRouter } from "react-router-dom";
+import { MainLayout } from "./MainLayout";
+import { ProjectsList } from "./ProjectsList";
+import { ProjectDetails } from "./ProjectDetails";
+import { ProjectSettings } from "./ProjectSettings";
 
 export const router = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: <MainLayout />,
     handle: {
-      crumb: () => ({ label: 'Home', path: '/' }),
+      crumb: () => ({ label: "Home", path: "/" }),
     },
     children: [
       {
-        path: 'projects',
+        path: "projects",
         handle: {
-          crumb: () => ({ label: 'Projects', path: '/projects' }),
+          crumb: () => ({ label: "Projects", path: "/projects" }),
         },
         children: [
           {
@@ -737,7 +785,7 @@ export const router = createBrowserRouter([
             element: <ProjectsList />,
           },
           {
-            path: ':projectId',
+            path: ":projectId",
             // Dynamic crumb based on route params or fetched data
             handle: {
               crumb: (data) => ({
@@ -751,11 +799,11 @@ export const router = createBrowserRouter([
                 element: <ProjectDetails />,
               },
               {
-                path: 'settings',
+                path: "settings",
                 element: <ProjectSettings />,
                 handle: {
                   crumb: (data) => ({
-                    label: 'Settings',
+                    label: "Settings",
                     path: `/projects/${data?.projectId}/settings`,
                   }),
                 },
@@ -767,7 +815,6 @@ export const router = createBrowserRouter([
     ],
   },
 ]);
-
 ```
 
 ---
@@ -776,10 +823,10 @@ export const router = createBrowserRouter([
 
 Use `useMatches()` to collect all active route matches in the current tree hierarchy, execute their `handle.crumb` functions, and render the breadcrumb chain.
 
-```jsx
-import React from 'react';
-import { Link, useMatches } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
+```js
+import React from "react";
+import { Link, useMatches } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
 
 export const DynamicBreadcrumbs = ({ extraData }) => {
   const matches = useMatches();
@@ -804,7 +851,7 @@ export const DynamicBreadcrumbs = ({ extraData }) => {
   if (crumbs.length <= 1) return null; // Hide if only 'Home' is matched
 
   return (
-    <nav 
+    <nav
       aria-label="Breadcrumb"
       className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-300 mb-6 py-2 px-4 bg-gray-50 dark:bg-gray-800/60 rounded-lg border border-gray-200 dark:border-gray-700/60 transition-colors"
     >
@@ -814,7 +861,10 @@ export const DynamicBreadcrumbs = ({ extraData }) => {
         return (
           <React.Fragment key={crumb.id}>
             {index > 0 && (
-              <ChevronRight size={14} className="text-gray-400 dark:text-gray-500 flex-shrink-0" />
+              <ChevronRight
+                size={14}
+                className="text-gray-400 dark:text-gray-500 flex-shrink-0"
+              />
             )}
 
             {isLast ? (
@@ -835,7 +885,6 @@ export const DynamicBreadcrumbs = ({ extraData }) => {
     </nav>
   );
 };
-
 ```
 
 ---
@@ -844,9 +893,9 @@ export const DynamicBreadcrumbs = ({ extraData }) => {
 
 If the custom title depends on dynamic data loaded from an API, pass loaded loader data or state into the route's `handle`:
 
-```jsx
+```js
 // Example in ProjectDetails.jsx using React Router loader data
-import { useLoaderData } from 'react-router-dom';
+import { useLoaderData } from "react-router-dom";
 
 export async function projectLoader({ params }) {
   const project = await fetchProject(params.projectId);
@@ -855,9 +904,8 @@ export async function projectLoader({ params }) {
 
 // In your Breadcrumbs call inside MainLayout or Page:
 const matches = useMatches();
-// React Router automatically passes `match.data` (from your route loader) 
+// React Router automatically passes `match.data` (from your route loader)
 // into match.handle.crumb(match.data)!
-
 ```
 
 ### Key Advantages of This Approach
@@ -880,46 +928,46 @@ Here is the complete pattern:
 
 In your route definitions, return data from `loader` functions. Then, read `data` inside `handle.crumb`:
 
-```jsx
-import { createBrowserRouter } from 'react-router-dom';
-import { MainLayout } from './MainLayout';
-import { ProjectPage, projectLoader } from './ProjectPage';
-import { TaskPage, taskLoader } from './TaskPage';
+```js
+import { createBrowserRouter } from "react-router-dom";
+import { MainLayout } from "./MainLayout";
+import { ProjectPage, projectLoader } from "./ProjectPage";
+import { TaskPage, taskLoader } from "./TaskPage";
 
 export const router = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: <MainLayout />,
     handle: {
-      crumb: () => ({ label: 'Home', path: '/' }),
+      crumb: () => ({ label: "Home", path: "/" }),
     },
     children: [
       {
-        path: 'projects',
+        path: "projects",
         handle: {
-          crumb: () => ({ label: 'Projects', path: '/projects' }),
+          crumb: () => ({ label: "Projects", path: "/projects" }),
         },
         children: [
           {
-            path: ':projectId',
+            path: ":projectId",
             element: <ProjectPage />,
             // 1. Fetch data in the loader
             loader: projectLoader,
             // 2. Access loaded data inside handle.crumb
             handle: {
               crumb: (data) => ({
-                label: data?.project?.name || 'Loading Project...',
+                label: data?.project?.name || "Loading Project...",
                 path: `/projects/${data?.project?.id}`,
               }),
             },
             children: [
               {
-                path: 'tasks/:taskId',
+                path: "tasks/:taskId",
                 element: <TaskPage />,
                 loader: taskLoader,
                 handle: {
                   crumb: (data) => ({
-                    label: data?.task?.title || 'Task Details',
+                    label: data?.task?.title || "Task Details",
                     path: `/projects/${data?.projectId}/tasks/${data?.task?.id}`,
                   }),
                 },
@@ -931,7 +979,6 @@ export const router = createBrowserRouter([
     ],
   },
 ]);
-
 ```
 
 ---
@@ -940,15 +987,15 @@ export const router = createBrowserRouter([
 
 Loaders run **before** the route renders. Returning an object from the loader makes it immediately available to `useMatches()`:
 
-```jsx
-import React from 'react';
-import { useLoaderData } from 'react-router-dom';
+```js
+import React from "react";
+import { useLoaderData } from "react-router-dom";
 
 // Loader function fetches data asynchronously
 export async function projectLoader({ params }) {
   const response = await fetch(`/api/projects/${params.projectId}`);
-  if (!response.ok) throw new Response('Project Not Found', { status: 404 });
-  
+  if (!response.ok) throw new Response("Project Not Found", { status: 404 });
+
   const project = await response.json();
   // Whatever you return here becomes match.data
   return { project };
@@ -964,7 +1011,6 @@ export const ProjectPage = () => {
     </div>
   );
 };
-
 ```
 
 ---
@@ -973,10 +1019,10 @@ export const ProjectPage = () => {
 
 In the breadcrumb component, `match.data` contains the output of that route's loader. Pass `match.data` directly into `match.handle.crumb(match.data)`:
 
-```jsx
-import React from 'react';
-import { Link, useMatches } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
+```js
+import React from "react";
+import { Link, useMatches } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
 
 export const DynamicBreadcrumbs = () => {
   const matches = useMatches();
@@ -996,7 +1042,7 @@ export const DynamicBreadcrumbs = () => {
     });
 
   return (
-    <nav 
+    <nav
       aria-label="Breadcrumb"
       className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-300 mb-6 py-2 px-4 bg-gray-50 dark:bg-gray-800/60 rounded-lg border border-gray-200 dark:border-gray-700/60 transition-colors"
     >
@@ -1006,7 +1052,10 @@ export const DynamicBreadcrumbs = () => {
         return (
           <React.Fragment key={crumb.id}>
             {index > 0 && (
-              <ChevronRight size={14} className="text-gray-400 dark:text-gray-500 flex-shrink-0" />
+              <ChevronRight
+                size={14}
+                className="text-gray-400 dark:text-gray-500 flex-shrink-0"
+              />
             )}
 
             {isLast ? (
@@ -1027,7 +1076,6 @@ export const DynamicBreadcrumbs = () => {
     </nav>
   );
 };
-
 ```
 
 ---
@@ -1038,13 +1086,13 @@ export const DynamicBreadcrumbs = () => {
 2. React Router triggers `projectLoader` and `taskLoader` in parallel.
 3. Once resolved, `useMatches()` returns an array of active matches:
 
-* `match[0]` (Home): `match.data = undefined` $\rightarrow$ `crumb()` $\rightarrow$ `"Home"`
-* `match[1]` (Projects): `match.data = undefined` $\rightarrow$ `crumb()` $\rightarrow$ `"Projects"`
-* `match[2]` (Project 42): `match.data = { project: { name: 'Acme Redesign' } }` $\rightarrow$ `crumb(data)` $\rightarrow$ `"Acme Redesign"`
-* `match[3]` (Task 101): `match.data = { task: { title: 'Update Nav' } }` $\rightarrow$ `crumb(data)` $\rightarrow$ `"Update Nav"`
+- `match[0]` (Home): `match.data = undefined` $\rightarrow$ `crumb()` $\rightarrow$ `"Home"`
+- `match[1]` (Projects): `match.data = undefined` $\rightarrow$ `crumb()` $\rightarrow$ `"Projects"`
+- `match[2]` (Project 42): `match.data = { project: { name: 'Acme Redesign' } }` $\rightarrow$ `crumb(data)` $\rightarrow$ `"Acme Redesign"`
+- `match[3]` (Task 101): `match.data = { task: { title: 'Update Nav' } }` $\rightarrow$ `crumb(data)` $\rightarrow$ `"Update Nav"`
 
 1. Your dynamic breadcrumbs instantly render:
-**Home > Projects > Acme Redesign > Update Nav**
+   **Home > Projects > Acme Redesign > Update Nav**
 
 How do I handle loading states or error boundaries for breadcrumbs when React Router loaders are fetching slow data or fail?
 
@@ -1062,13 +1110,14 @@ Instead of blocking the initial render while waiting for a slow API call, defer 
 
 Return a deferred promise from your loader so the route resolves instantly while the data loads in the background:
 
-```jsx
-import { defer, Await } from 'react-router-dom';
+```js
+import { defer, Await } from "react-router-dom";
 
 export async function projectLoader({ params }) {
   // Fast call or immediate promise
-  const projectPromise = fetch(`/api/projects/${params.projectId}`)
-    .then((res) => res.json());
+  const projectPromise = fetch(`/api/projects/${params.projectId}`).then(
+    (res) => res.json(),
+  );
 
   // Return the promise directly without 'await'
   return defer({
@@ -1077,7 +1126,7 @@ export async function projectLoader({ params }) {
 }
 
 export const projectRoute = {
-  path: ':projectId',
+  path: ":projectId",
   element: <ProjectPage />,
   loader: projectLoader,
   handle: {
@@ -1088,17 +1137,16 @@ export const projectRoute = {
     }),
   },
 };
-
 ```
 
 #### Deferred Breadcrumb Rendering (`DynamicBreadcrumbs.jsx`)
 
 In your breadcrumb component, wrap individual crumb labels with React Router's `<Await>` and React `<Suspense>`. This displays a pulse skeleton specifically for that breadcrumb item while the API promise resolves:
 
-```jsx
-import React, { Suspense } from 'react';
-import { Link, useMatches, Await } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
+```js
+import React, { Suspense } from "react";
+import { Link, useMatches, Await } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
 
 // Skeleton fallback for a single breadcrumb label
 const CrumbSkeleton = () => (
@@ -1115,7 +1163,7 @@ export const DynamicBreadcrumbs = () => {
       return {
         id: match.id,
         // Could be a raw string OR a Promise from defer()
-        label: crumbConfig.label, 
+        label: crumbConfig.label,
         path: crumbConfig.path || match.pathname,
       };
     });
@@ -1130,27 +1178,32 @@ export const DynamicBreadcrumbs = () => {
 
         // Render the label inside a Suspense boundary if it's a promise
         const renderLabel = (labelValue) => {
-          if (labelValue && typeof labelValue.then === 'function') {
+          if (labelValue && typeof labelValue.then === "function") {
             return (
               <Suspense fallback={<CrumbSkeleton />}>
-                <Await 
-                  resolve={labelValue} 
+                <Await
+                  resolve={labelValue}
                   errorElement={<span className="text-red-500">Error</span>}
                 >
-                  {(resolvedData) => resolvedData?.name || resolvedData?.title || 'Details'}
+                  {(resolvedData) =>
+                    resolvedData?.name || resolvedData?.title || "Details"
+                  }
                 </Await>
               </Suspense>
             );
           }
 
           // Regular static string
-          return labelValue || 'Details';
+          return labelValue || "Details";
         };
 
         return (
           <React.Fragment key={crumb.id}>
             {index > 0 && (
-              <ChevronRight size={14} className="text-gray-400 dark:text-gray-500 flex-shrink-0" />
+              <ChevronRight
+                size={14}
+                className="text-gray-400 dark:text-gray-500 flex-shrink-0"
+              />
             )}
 
             {isLast ? (
@@ -1171,7 +1224,6 @@ export const DynamicBreadcrumbs = () => {
     </nav>
   );
 };
-
 ```
 
 ---
@@ -1186,7 +1238,7 @@ To keep the breadcrumb trail intact so the user can easily click backward (e.g.,
 
 Provide defensive default fallbacks in `handle.crumb` when `data` is missing or undefined due to a loader failure:
 
-```jsx
+```js
 {
   path: ':projectId',
   element: <ProjectPage />,
@@ -1206,20 +1258,20 @@ Provide defensive default fallbacks in `handle.crumb` when `data` is missing or 
 
 Place your `<DynamicBreadcrumbs/>` component inside your global or sub-route `errorElement`. This ensures the user still has an operational layout with breadcrumbs even on 404 pages:
 
-```jsx
-import { useRouteError, isRouteErrorResponse, Link } from 'react-router-dom';
-import { DynamicBreadcrumbs } from './DynamicBreadcrumbs';
+```js
+import { useRouteError, isRouteErrorResponse, Link } from "react-router-dom";
+import { DynamicBreadcrumbs } from "./DynamicBreadcrumbs";
 
 export const RouteErrorFallback = () => {
   const error = useRouteError();
 
-  let title = 'Unexpected Error';
-  let message = 'Something went wrong while loading this page.';
+  let title = "Unexpected Error";
+  let message = "Something went wrong while loading this page.";
 
   if (isRouteErrorResponse(error)) {
     if (error.status === 404) {
-      title = 'Page / Item Not Found';
-      message = 'The resource you requested could not be located.';
+      title = "Page / Item Not Found";
+      message = "The resource you requested could not be located.";
     }
   }
 
@@ -1229,8 +1281,12 @@ export const RouteErrorFallback = () => {
       <DynamicBreadcrumbs />
 
       <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-xl p-8 text-center max-w-lg mx-auto my-8">
-        <h2 className="text-xl font-bold text-red-700 dark:text-red-400 mb-2">{title}</h2>
-        <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">{message}</p>
+        <h2 className="text-xl font-bold text-red-700 dark:text-red-400 mb-2">
+          {title}
+        </h2>
+        <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
+          {message}
+        </p>
         <Link
           to="/projects"
           className="inline-block px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium text-sm rounded-lg transition-colors"
@@ -1241,7 +1297,6 @@ export const RouteErrorFallback = () => {
     </div>
   );
 };
-
 ```
 
 ---
@@ -1253,6 +1308,7 @@ export const RouteErrorFallback = () => {
 | **Slow API Call**   | Deferred data (`defer()` / Promises) + React `<Suspense>`     | Breadcrumb bar renders immediately; slow titles show animated pulse skeletons.            |
 | **API Error / 404** | Route `errorElement` + defensive `handle.crumb(data, params)` | Breadcrumbs stay visible with fallback IDs/labels so users can navigate back up the tree. |
 | **Global Crash**    | Root Error Boundary                                           | Breadcrumb falls back to static ancestor links (`Home > ...`).                            |
+
 When data fetching gets slow or fails, you don't want your breadcrumb navigation to freeze, break, or disappear entirely. React Router provides clean abstractions—**Deferred Data (`defer` / `Suspense`)** for slow requests and **`useRouteError()`** for failures—that let your breadcrumb component handle both gracefully.
 
 Here is how to make your dynamic breadcrumbs resilient to delays and API errors.
@@ -1267,13 +1323,14 @@ Instead of blocking the initial render while waiting for a slow API call, defer 
 
 Return a deferred promise from your loader so the route resolves instantly while the data loads in the background:
 
-```jsx
-import { defer, Await } from 'react-router-dom';
+```js
+import { defer, Await } from "react-router-dom";
 
 export async function projectLoader({ params }) {
   // Fast call or immediate promise
-  const projectPromise = fetch(`/api/projects/${params.projectId}`)
-    .then((res) => res.json());
+  const projectPromise = fetch(`/api/projects/${params.projectId}`).then(
+    (res) => res.json(),
+  );
 
   // Return the promise directly without 'await'
   return defer({
@@ -1282,7 +1339,7 @@ export async function projectLoader({ params }) {
 }
 
 export const projectRoute = {
-  path: ':projectId',
+  path: ":projectId",
   element: <ProjectPage />,
   loader: projectLoader,
   handle: {
@@ -1293,17 +1350,16 @@ export const projectRoute = {
     }),
   },
 };
-
 ```
 
 #### Deferred Breadcrumb Rendering (`DynamicBreadcrumbs.jsx`)
 
 In your breadcrumb component, wrap individual crumb labels with React Router's `<Await>` and React `<Suspense>`. This displays a pulse skeleton specifically for that breadcrumb item while the API promise resolves:
 
-```jsx
-import React, { Suspense } from 'react';
-import { Link, useMatches, Await } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
+```js
+import React, { Suspense } from "react";
+import { Link, useMatches, Await } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
 
 // Skeleton fallback for a single breadcrumb label
 const CrumbSkeleton = () => (
@@ -1320,7 +1376,7 @@ export const DynamicBreadcrumbs = () => {
       return {
         id: match.id,
         // Could be a raw string OR a Promise from defer()
-        label: crumbConfig.label, 
+        label: crumbConfig.label,
         path: crumbConfig.path || match.pathname,
       };
     });
@@ -1335,27 +1391,32 @@ export const DynamicBreadcrumbs = () => {
 
         // Render the label inside a Suspense boundary if it's a promise
         const renderLabel = (labelValue) => {
-          if (labelValue && typeof labelValue.then === 'function') {
+          if (labelValue && typeof labelValue.then === "function") {
             return (
               <Suspense fallback={<CrumbSkeleton />}>
-                <Await 
-                  resolve={labelValue} 
+                <Await
+                  resolve={labelValue}
                   errorElement={<span className="text-red-500">Error</span>}
                 >
-                  {(resolvedData) => resolvedData?.name || resolvedData?.title || 'Details'}
+                  {(resolvedData) =>
+                    resolvedData?.name || resolvedData?.title || "Details"
+                  }
                 </Await>
               </Suspense>
             );
           }
 
           // Regular static string
-          return labelValue || 'Details';
+          return labelValue || "Details";
         };
 
         return (
           <React.Fragment key={crumb.id}>
             {index > 0 && (
-              <ChevronRight size={14} className="text-gray-400 dark:text-gray-500 flex-shrink-0" />
+              <ChevronRight
+                size={14}
+                className="text-gray-400 dark:text-gray-500 flex-shrink-0"
+              />
             )}
 
             {isLast ? (
@@ -1376,7 +1437,6 @@ export const DynamicBreadcrumbs = () => {
     </nav>
   );
 };
-
 ```
 
 ---
@@ -1391,7 +1451,7 @@ To keep the breadcrumb trail intact so the user can easily click backward (e.g.,
 
 Provide defensive default fallbacks in `handle.crumb` when `data` is missing or undefined due to a loader failure:
 
-```jsx
+```js
 {
   path: ':projectId',
   element: <ProjectPage />,
@@ -1411,20 +1471,20 @@ Provide defensive default fallbacks in `handle.crumb` when `data` is missing or 
 
 Place your `<DynamicBreadcrumbs/>` component inside your global or sub-route `errorElement`. This ensures the user still has an operational layout with breadcrumbs even on 404 pages:
 
-```jsx
-import { useRouteError, isRouteErrorResponse, Link } from 'react-router-dom';
-import { DynamicBreadcrumbs } from './DynamicBreadcrumbs';
+```js
+import { useRouteError, isRouteErrorResponse, Link } from "react-router-dom";
+import { DynamicBreadcrumbs } from "./DynamicBreadcrumbs";
 
 export const RouteErrorFallback = () => {
   const error = useRouteError();
 
-  let title = 'Unexpected Error';
-  let message = 'Something went wrong while loading this page.';
+  let title = "Unexpected Error";
+  let message = "Something went wrong while loading this page.";
 
   if (isRouteErrorResponse(error)) {
     if (error.status === 404) {
-      title = 'Page / Item Not Found';
-      message = 'The resource you requested could not be located.';
+      title = "Page / Item Not Found";
+      message = "The resource you requested could not be located.";
     }
   }
 
@@ -1434,8 +1494,12 @@ export const RouteErrorFallback = () => {
       <DynamicBreadcrumbs />
 
       <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-xl p-8 text-center max-w-lg mx-auto my-8">
-        <h2 className="text-xl font-bold text-red-700 dark:text-red-400 mb-2">{title}</h2>
-        <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">{message}</p>
+        <h2 className="text-xl font-bold text-red-700 dark:text-red-400 mb-2">
+          {title}
+        </h2>
+        <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">
+          {message}
+        </p>
         <Link
           to="/projects"
           className="inline-block px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium text-sm rounded-lg transition-colors"
@@ -1446,7 +1510,6 @@ export const RouteErrorFallback = () => {
     </div>
   );
 };
-
 ```
 
 ---
@@ -1458,6 +1521,7 @@ export const RouteErrorFallback = () => {
 | **Slow API Call**   | Deferred data (`defer()` / Promises) + React `<Suspense>`     | Breadcrumb bar renders immediately; slow titles show animated pulse skeletons.            |
 | **API Error / 404** | Route `errorElement` + defensive `handle.crumb(data, params)` | Breadcrumbs stay visible with fallback IDs/labels so users can navigate back up the tree. |
 | **Global Crash**    | Root Error Boundary                                           | Breadcrumb falls back to static ancestor links (`Home > ...`).                            |
+
 Show me how to prefetch React Router loader data when hovering over breadcrumb links.
 
 Show me how to prefetch React Router loader data when hovering over breadcrumb links.
@@ -1490,7 +1554,10 @@ export async function prefetchRouteData(path, loaderFn, params) {
 
   try {
     // Execute loader manually ahead of navigation
-    const dataPromise = loaderFn({ params, request: new Request(window.location.origin + path) });
+    const dataPromise = loaderFn({
+      params,
+      request: new Request(window.location.origin + path),
+    });
     loaderCache.set(path, dataPromise);
     return await dataPromise;
   } catch (error) {
@@ -1501,16 +1568,15 @@ export async function prefetchRouteData(path, loaderFn, params) {
 export function getCachedData(path) {
   return loaderCache.get(path);
 }
-
 ```
 
 #### 2. Enhanced Breadcrumb Link Component (`PrefetchBreadcrumbLink.jsx`)
 
 Create a wrapper around `<Link>` that triggers prefetching on hover (`onMouseEnter`) or focus (`onFocus` for accessibility):
 
-```jsx
-import React, { useRef } from 'react';
-import { Link, matchRoutes } from 'react-router-dom';
+```js
+import React, { useRef } from "react";
+import { Link, matchRoutes } from "react-router-dom";
 
 export const PrefetchBreadcrumbLink = ({ to, children, routes, className }) => {
   const prefetchedRef = useRef(false);
@@ -1521,7 +1587,7 @@ export const PrefetchBreadcrumbLink = ({ to, children, routes, className }) => {
 
     // 1. Match the target path against your route definitions
     const matches = matchRoutes(routes, to);
-    
+
     if (matches) {
       matches.forEach((match) => {
         // 2. If the matched route has a loader, run it early
@@ -1547,7 +1613,6 @@ export const PrefetchBreadcrumbLink = ({ to, children, routes, className }) => {
     </Link>
   );
 };
-
 ```
 
 ---
@@ -1559,11 +1624,11 @@ If your app uses **TanStack Query** inside your React Router loaders, prefetchin
 #### Loader with React Query (`loaders.js`)
 
 ```javascript
-import { queryClient } from './queryClient';
+import { queryClient } from "./queryClient";
 
 // Query configuration object
 export const projectQuery = (id) => ({
-  queryKey: ['project', id],
+  queryKey: ["project", id],
   queryFn: async () => {
     const res = await fetch(`/api/projects/${id}`);
     return res.json();
@@ -1574,17 +1639,16 @@ export const projectQuery = (id) => ({
 export const projectLoader = async ({ params }) => {
   return queryClient.ensureQueryData(projectQuery(params.projectId));
 };
-
 ```
 
 #### Prefetch-enabled Breadcrumbs (`DynamicBreadcrumbs.jsx`)
 
-```jsx
-import React from 'react';
-import { Link, useMatches } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
-import { useQueryClient } from '@tanstack/react-query';
-import { projectQuery } from './loaders';
+```js
+import React from "react";
+import { Link, useMatches } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { projectQuery } from "./loaders";
 
 export const DynamicBreadcrumbs = () => {
   const matches = useMatches();
@@ -1611,13 +1675,21 @@ export const DynamicBreadcrumbs = () => {
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-300 mb-6 py-2 px-4 bg-gray-50 dark:bg-gray-800/60 rounded-lg border border-gray-200 dark:border-gray-700/60">
+    <nav
+      aria-label="Breadcrumb"
+      className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-300 mb-6 py-2 px-4 bg-gray-50 dark:bg-gray-800/60 rounded-lg border border-gray-200 dark:border-gray-700/60"
+    >
       {crumbs.map((crumb, index) => {
         const isLast = index === crumbs.length - 1;
 
         return (
           <React.Fragment key={crumb.id}>
-            {index > 0 && <ChevronRight size={14} className="text-gray-400 dark:text-gray-500 flex-shrink-0" />}
+            {index > 0 && (
+              <ChevronRight
+                size={14}
+                className="text-gray-400 dark:text-gray-500 flex-shrink-0"
+              />
+            )}
 
             {isLast ? (
               <span className="font-semibold text-gray-900 dark:text-gray-100 truncate">
@@ -1639,7 +1711,6 @@ export const DynamicBreadcrumbs = () => {
     </nav>
   );
 };
-
 ```
 
 ---
@@ -1648,15 +1719,14 @@ export const DynamicBreadcrumbs = () => {
 
 If you are using React Router in a framework setup (or Remix / React Router v7), route prefetching is natively built into the `<Link>` component:
 
-```jsx
-import { Link } from 'react-router-dom';
+```js
+import { Link } from "react-router-dom";
 
-// Specifying prefetch="intent" automatically prefetches the loader JS & data 
+// Specifying prefetch="intent" automatically prefetches the loader JS & data
 // when the user hovers over or focuses on the breadcrumb link.
 <Link to="/projects/102" prefetch="intent">
   Acme Project
-</Link>
-
+</Link>;
 ```
 
 ---
@@ -1676,45 +1746,97 @@ It features keyboard navigation (Up/Down arrow keys, Enter, Escape), dynamic rou
 
 ### Step 1: Create the Command Palette Component (`CommandMenu.jsx`)
 
-```jsx
-import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Search, Command, BookOpen, Layers, Settings, Home, ArrowRight, X } from 'lucide-react';
+```js
+import React, { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  Search,
+  Command,
+  BookOpen,
+  Layers,
+  Settings,
+  Home,
+  ArrowRight,
+  X,
+} from "lucide-react";
 
 export const CommandMenu = ({ isOpen, setIsOpen }) => {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
   const navigate = useNavigate();
 
   // Search items database categorized by section
   const searchItems = [
-    { id: '1', title: 'Overview', category: 'Navigation', icon: Home, path: '/' },
-    { id: '2', title: 'Documentation', category: 'Navigation', icon: BookOpen, path: '/docs' },
-    { id: '3', title: 'Features List', category: 'Navigation', icon: Layers, path: '/features' },
-    { id: '4', title: 'Settings', category: 'Navigation', icon: Settings, path: '/settings' },
-    { id: '5', title: 'Installation Guide', category: 'Documentation', icon: BookOpen, path: '/docs#installation' },
-    { id: '6', title: 'Architecture Overview', category: 'Documentation', icon: BookOpen, path: '/docs#architecture' },
-    { id: '7', title: 'API Reference', category: 'Documentation', icon: BookOpen, path: '/docs#api-reference' },
+    {
+      id: "1",
+      title: "Overview",
+      category: "Navigation",
+      icon: Home,
+      path: "/",
+    },
+    {
+      id: "2",
+      title: "Documentation",
+      category: "Navigation",
+      icon: BookOpen,
+      path: "/docs",
+    },
+    {
+      id: "3",
+      title: "Features List",
+      category: "Navigation",
+      icon: Layers,
+      path: "/features",
+    },
+    {
+      id: "4",
+      title: "Settings",
+      category: "Navigation",
+      icon: Settings,
+      path: "/settings",
+    },
+    {
+      id: "5",
+      title: "Installation Guide",
+      category: "Documentation",
+      icon: BookOpen,
+      path: "/docs#installation",
+    },
+    {
+      id: "6",
+      title: "Architecture Overview",
+      category: "Documentation",
+      icon: BookOpen,
+      path: "/docs#architecture",
+    },
+    {
+      id: "7",
+      title: "API Reference",
+      category: "Documentation",
+      icon: BookOpen,
+      path: "/docs#api-reference",
+    },
   ];
 
   // Filter items based on search input
-  const filteredItems = searchItems.filter((item) =>
-    item.title.toLowerCase().includes(query.toLowerCase()) ||
-    item.category.toLowerCase().includes(query.toLowerCase())
+  const filteredItems = searchItems.filter(
+    (item) =>
+      item.title.toLowerCase().includes(query.toLowerCase()) ||
+      item.category.toLowerCase().includes(query.toLowerCase()),
   );
 
   // 1. Listen for global Cmd+K or Ctrl+K shortcut
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setIsOpen((prev) => !prev);
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [setIsOpen]);
 
   // 2. Focus input whenever modal opens
@@ -1723,24 +1845,28 @@ export const CommandMenu = ({ isOpen, setIsOpen }) => {
       setTimeout(() => inputRef.current?.focus(), 50);
       setSelectedIndex(0);
     } else {
-      setQuery('');
+      setQuery("");
     }
   }, [isOpen]);
 
   // 3. Handle keyboard navigation (Arrow Up, Arrow Down, Enter, Escape)
   const handleKeyDownInModal = (e) => {
-    if (e.key === 'ArrowDown') {
+    if (e.key === "ArrowDown") {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev < filteredItems.length - 1 ? prev + 1 : 0));
-    } else if (e.key === 'ArrowUp') {
+      setSelectedIndex((prev) =>
+        prev < filteredItems.length - 1 ? prev + 1 : 0,
+      );
+    } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev > 0 ? prev - 1 : filteredItems.length - 1));
-    } else if (e.key === 'Enter') {
+      setSelectedIndex((prev) =>
+        prev > 0 ? prev - 1 : filteredItems.length - 1,
+      );
+    } else if (e.key === "Enter") {
       e.preventDefault();
       if (filteredItems[selectedIndex]) {
         handleSelectItem(filteredItems[selectedIndex]);
       }
-    } else if (e.key === 'Escape') {
+    } else if (e.key === "Escape") {
       setIsOpen(false);
     }
   };
@@ -1748,10 +1874,12 @@ export const CommandMenu = ({ isOpen, setIsOpen }) => {
   const handleSelectItem = (item) => {
     setIsOpen(false);
     navigate(item.path);
-    if (item.path.includes('#')) {
-      const targetId = item.path.split('#')[1];
+    if (item.path.includes("#")) {
+      const targetId = item.path.split("#")[1];
       setTimeout(() => {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+        document
+          .getElementById(targetId)
+          ?.scrollIntoView({ behavior: "smooth" });
       }, 100);
     }
   };
@@ -1767,7 +1895,10 @@ export const CommandMenu = ({ isOpen, setIsOpen }) => {
       <div className="relative w-full max-w-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[80vh]">
         {/* Search Header */}
         <div className="flex items-center px-4 py-3 border-b border-gray-200 dark:border-gray-800">
-          <Search size={18} className="text-gray-400 dark:text-gray-500 mr-3 flex-shrink-0" />
+          <Search
+            size={18}
+            className="text-gray-400 dark:text-gray-500 mr-3 flex-shrink-0"
+          />
           <input
             ref={inputRef}
             type="text"
@@ -1792,7 +1923,8 @@ export const CommandMenu = ({ isOpen, setIsOpen }) => {
         <div className="overflow-y-auto p-2 space-y-1 divide-y divide-gray-100 dark:divide-gray-800/50">
           {filteredItems.length === 0 ? (
             <div className="p-8 text-center text-sm text-gray-500 dark:text-gray-400">
-              No results found for <span className="font-semibold">"{query}"</span>
+              No results found for{" "}
+              <span className="font-semibold">"{query}"</span>
             </div>
           ) : (
             filteredItems.map((item, index) => {
@@ -1806,14 +1938,18 @@ export const CommandMenu = ({ isOpen, setIsOpen }) => {
                   onMouseEnter={() => setSelectedIndex(index)}
                   className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors ${
                     isSelected
-                      ? 'bg-blue-600 text-white'
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                      ? "bg-blue-600 text-white"
+                      : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                   }`}
                 >
                   <div className="flex items-center space-x-3 truncate">
                     <Icon
                       size={16}
-                      className={isSelected ? 'text-white' : 'text-gray-400 dark:text-gray-500'}
+                      className={
+                        isSelected
+                          ? "text-white"
+                          : "text-gray-400 dark:text-gray-500"
+                      }
                     />
                     <span className="font-medium truncate">{item.title}</span>
                   </div>
@@ -1822,15 +1958,15 @@ export const CommandMenu = ({ isOpen, setIsOpen }) => {
                     <span
                       className={`text-xs px-2 py-0.5 rounded ${
                         isSelected
-                          ? 'bg-blue-500/40 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400'
+                          ? "bg-blue-500/40 text-white"
+                          : "bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400"
                       }`}
                     >
                       {item.category}
                     </span>
                     <ArrowRight
                       size={14}
-                      className={isSelected ? 'text-white' : 'opacity-0'}
+                      className={isSelected ? "text-white" : "opacity-0"}
                     />
                   </div>
                 </button>
@@ -1843,14 +1979,25 @@ export const CommandMenu = ({ isOpen, setIsOpen }) => {
         <div className="px-4 py-2.5 bg-gray-50 dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
           <div className="flex items-center space-x-3">
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-800 rounded">↑</kbd>
-              <kbd className="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-800 rounded">↓</kbd> navigate
+              <kbd className="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-800 rounded">
+                ↑
+              </kbd>
+              <kbd className="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-800 rounded">
+                ↓
+              </kbd>{" "}
+              navigate
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-800 rounded">↵</kbd> select
+              <kbd className="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-800 rounded">
+                ↵
+              </kbd>{" "}
+              select
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-800 rounded">esc</kbd> close
+              <kbd className="px-1.5 py-0.5 bg-gray-200 dark:bg-gray-800 rounded">
+                esc
+              </kbd>{" "}
+              close
             </span>
           </div>
           <span className="hidden sm:inline">Search Navigation</span>
@@ -1859,7 +2006,6 @@ export const CommandMenu = ({ isOpen, setIsOpen }) => {
     </div>
   );
 };
-
 ```
 
 ---
@@ -1868,19 +2014,33 @@ export const CommandMenu = ({ isOpen, setIsOpen }) => {
 
 Integrate `<CommandMenu/>` into your top navbar and add a trigger button displaying the `⌘K` or `Ctrl+K` shortcut hint badge:
 
-```jsx
-import React, { useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
-import { Menu, X, BookOpen, Layers, Settings, Home, Compass, Sun, Moon, Search } from 'lucide-react';
-import { Breadcrumbs } from './Breadcrumbs';
-import { CommandMenu } from './CommandMenu';
-import { useLocalStorage } from './useLocalStorage';
-import { useTheme } from './useTheme';
+```js
+import React, { useState } from "react";
+import { NavLink, Outlet } from "react-router-dom";
+import {
+  Menu,
+  X,
+  BookOpen,
+  Layers,
+  Settings,
+  Home,
+  Compass,
+  Sun,
+  Moon,
+  Search,
+} from "lucide-react";
+import { Breadcrumbs } from "./Breadcrumbs";
+import { CommandMenu } from "./CommandMenu";
+import { useLocalStorage } from "./useLocalStorage";
+import { useTheme } from "./useTheme";
 
 export const MainLayout = () => {
-  const [isSidebarOpen, setIsSidebarOpen] = useLocalStorage('sidebar_open', true);
+  const [isSidebarOpen, setIsSidebarOpen] = useLocalStorage(
+    "sidebar_open",
+    true,
+  );
   const [isDarkMode, setIsDarkMode] = useTheme();
-  
+
   // State controlling Search Modal visibility
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
@@ -1914,7 +2074,9 @@ export const MainLayout = () => {
             <span>Search docs...</span>
           </div>
           <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-xs font-semibold bg-white dark:bg-gray-900 text-gray-500 dark:text-gray-400 border border-gray-300 dark:border-gray-700 rounded shadow-xs">
-            {navigator.platform.toUpperCase().indexOf('MAC') >= 0 ? '⌘K' : 'Ctrl+K'}
+            {navigator.platform.toUpperCase().indexOf("MAC") >= 0
+              ? "⌘K"
+              : "Ctrl+K"}
           </kbd>
         </button>
 
@@ -1923,7 +2085,11 @@ export const MainLayout = () => {
             onClick={() => setIsDarkMode(!isDarkMode)}
             className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
           >
-            {isDarkMode ? <Sun size={18} className="text-amber-400" /> : <Moon size={18} className="text-slate-600" />}
+            {isDarkMode ? (
+              <Sun size={18} className="text-amber-400" />
+            ) : (
+              <Moon size={18} className="text-slate-600" />
+            )}
           </button>
         </div>
       </header>
@@ -1935,7 +2101,6 @@ export const MainLayout = () => {
     </div>
   );
 };
-
 ```
 
 ### Features Included
@@ -1946,7 +2111,7 @@ export const MainLayout = () => {
 
 How can I add smooth page transition animations using Framer Motion with React Router?
 
-To create smooth page transition animations when navigating between React Router routes, you can use **Framer Motion's `<AnimatePresence>**` paired with React Router's **`useLocation()`** hook.
+To create smooth page transition animations when navigating between React Router routes, you can use **Framer Motion's `<AnimatePresence>**` paired with React Router's **`useLocation()`\*\* hook.
 
 The key to making page transitions work in React Router is passing the current `location` object to `<Routes key="{location.pathname}" location="{location}">`. This lets Framer Motion track when a route is exiting while the new route enters simultaneously.
 
@@ -1965,9 +2130,9 @@ npm install framer-motion
 
 Create a reusable wrapper component that applies enter, exit, and transition props to any route view:
 
-```jsx
-import React from 'react';
-import { motion } from 'framer-motion';
+```js
+import React from "react";
+import { motion } from "framer-motion";
 
 // Defined animation variants
 const pageVariants = {
@@ -1989,8 +2154,8 @@ const pageVariants = {
 };
 
 const pageTransition = {
-  type: 'tween',
-  ease: 'easeInOut',
+  type: "tween",
+  ease: "easeInOut",
   duration: 0.25,
 };
 
@@ -2008,7 +2173,6 @@ export const AnimatedPage = ({ children }) => {
     </motion.div>
   );
 };
-
 ```
 
 ---
@@ -2017,11 +2181,11 @@ export const AnimatedPage = ({ children }) => {
 
 Instead of standard `<Outlet/>`, wrap the current route element with `AnimatePresence`. Passing `location.pathname` as the `key` tells React/Framer Motion that the component hierarchy has changed, triggering exit animations for the old route and enter animations for the new route.
 
-```jsx
-import React from 'react';
-import { useLocation, useOutlet } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
-import { AnimatedPage } from './AnimatedPage';
+```js
+import React from "react";
+import { useLocation, useOutlet } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import { AnimatedPage } from "./AnimatedPage";
 
 export const AnimatedOutlet = () => {
   const location = useLocation();
@@ -2039,10 +2203,9 @@ export const AnimatedOutlet = () => {
     </AnimatePresence>
   );
 };
-
 ```
 
-> **Note on `mode="wait"`:** Setting `mode="wait"` ensures that the old route completes its exit animation *before* the new route starts its enter animation, preventing layout flickering or vertical content stacking.
+> **Note on `mode="wait"`:** Setting `mode="wait"` ensures that the old route completes its exit animation _before_ the new route starts its enter animation, preventing layout flickering or vertical content stacking.
 
 ---
 
@@ -2050,10 +2213,10 @@ export const AnimatedOutlet = () => {
 
 Replace standard `<Outlet/>` in your `MainLayout` with `<AnimatedOutlet/>`:
 
-```jsx
-import React, { useRef } from 'react';
-import { Breadcrumbs } from './Breadcrumbs';
-import { AnimatedOutlet } from './AnimatedOutlet';
+```js
+import React, { useRef } from "react";
+import { Breadcrumbs } from "./Breadcrumbs";
+import { AnimatedOutlet } from "./AnimatedOutlet";
 
 export const MainLayout = () => {
   const mainContentRef = useRef(null);
@@ -2069,7 +2232,7 @@ export const MainLayout = () => {
             className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 scroll-smooth"
           >
             <Breadcrumbs />
-            
+
             {/* Animated Route Container */}
             <AnimatedOutlet />
           </div>
@@ -2078,7 +2241,6 @@ export const MainLayout = () => {
     </div>
   );
 };
-
 ```
 
 ---
@@ -2095,7 +2257,6 @@ const slideVariants = {
   animate: { opacity: 1, x: 0 },
   exit: { opacity: 0, x: -20 },
 };
-
 ```
 
 #### 2. Subtle Fade Only (Minimal / Documentation Sites)
@@ -2106,7 +2267,6 @@ const fadeVariants = {
   animate: { opacity: 1 },
   exit: { opacity: 0 },
 };
-
 ```
 
 #### 3. Scale Zoom Effect (Modal / Dashboard Cards)
@@ -2117,21 +2277,20 @@ const zoomVariants = {
   animate: { opacity: 1, scale: 1 },
   exit: { opacity: 0, scale: 1.05 },
 };
-
 ```
 
 # **Review: Complete React Layout Architecture**
 
 This is a good starting point for a documentation/dashboard application. It combines several important senior React concepts:
 
-* Nested React Router routes and dynamic breadcrumbs.
-* Loader-based data fetching.
-* Deferred data and error boundaries.
-* Hover-based route prefetching.
-* Global command palette (`Ctrl+K` / `Cmd+K`).
-* Dark mode and persistent sidebar preferences.
-* Framer Motion page transitions.
-* IntersectionObserver-based scroll spy.
+- Nested React Router routes and dynamic breadcrumbs.
+- Loader-based data fetching.
+- Deferred data and error boundaries.
+- Hover-based route prefetching.
+- Global command palette (`Ctrl+K` / `Cmd+K`).
+- Dark mode and persistent sidebar preferences.
+- Framer Motion page transitions.
+- IntersectionObserver-based scroll spy.
 
 However, I would not call the implementation production-ready yet. There are several architectural issues, especially around loader data, prefetching, accessibility, scroll behavior and route transitions.
 
@@ -2227,9 +2386,7 @@ This is the approach I recommend.
 
 ```javascript
 // router.jsx
-import {
-  createBrowserRouter
-} from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 
 import { MainLayout } from "./layouts/MainLayout";
 import { ProjectPage } from "./pages/ProjectPage";
@@ -2243,8 +2400,8 @@ export const router = createBrowserRouter([
     handle: {
       crumb: () => ({
         label: "Home",
-        to: "/"
-      })
+        to: "/",
+      }),
     },
     children: [
       {
@@ -2253,8 +2410,8 @@ export const router = createBrowserRouter([
         handle: {
           crumb: () => ({
             label: "Projects",
-            to: "/projects"
-          })
+            to: "/projects",
+          }),
         },
         children: [
           {
@@ -2264,17 +2421,15 @@ export const router = createBrowserRouter([
             element: <ProjectPage />,
             handle: {
               crumb: (data, params) => ({
-                label:
-                  data?.project?.name ??
-                  `Project ${params.projectId}`,
-                to: `/projects/${params.projectId}`
-              })
-            }
-          }
-        ]
-      }
-    ]
-  }
+                label: data?.project?.name ?? `Project ${params.projectId}`,
+                to: `/projects/${params.projectId}`,
+              }),
+            },
+          },
+        ],
+      },
+    ],
+  },
 ]);
 ```
 
@@ -2284,14 +2439,13 @@ export const router = createBrowserRouter([
 // projectService.js
 
 export async function projectLoader({ params, request }) {
-  const response = await fetch(
-    `/api/projects/${params.projectId}`,
-    { signal: request.signal }
-  );
+  const response = await fetch(`/api/projects/${params.projectId}`, {
+    signal: request.signal,
+  });
 
   if (!response.ok) {
     throw new Response("Project not found", {
-      status: response.status
+      status: response.status,
     });
   }
 
@@ -2303,11 +2457,8 @@ export async function projectLoader({ params, request }) {
 
 ### **Breadcrumb component**
 
-```jsx
-import {
-  Link,
-  useMatches
-} from "react-router-dom";
+```js
+import { Link, useMatches } from "react-router-dom";
 
 export function Breadcrumbs() {
   const matches = useMatches();
@@ -2319,11 +2470,13 @@ export function Breadcrumbs() {
 
     const result = crumb(match.data, match.params);
 
-    return [{
-      id: match.id,
-      label: result.label,
-      to: result.to ?? match.pathname
-    }];
+    return [
+      {
+        id: match.id,
+        label: result.label,
+        to: result.to ?? match.pathname,
+      },
+    ];
   });
 
   return (
@@ -2335,13 +2488,9 @@ export function Breadcrumbs() {
           return (
             <li key={crumb.id} className="flex items-center gap-2">
               {isLast ? (
-                <span aria-current="page">
-                  {crumb.label}
-                </span>
+                <span aria-current="page">{crumb.label}</span>
               ) : (
-                <Link to={crumb.to}>
-                  {crumb.label}
-                </Link>
+                <Link to={crumb.to}>{crumb.label}</Link>
               )}
             </li>
           );
@@ -2355,7 +2504,7 @@ export function Breadcrumbs() {
 The important detail is:
 
 ```javascript
-crumb(match.data, match.params)
+crumb(match.data, match.params);
 ```
 
 Each matched route receives its own loader data and route parameters. The project breadcrumb doesn't need to fetch the project again.
@@ -2386,10 +2535,7 @@ export const projectQuery = (projectId) => ({
   queryKey: ["project", projectId],
 
   queryFn: async ({ signal }) => {
-    const response = await fetch(
-      `/api/projects/${projectId}`,
-      { signal }
-    );
+    const response = await fetch(`/api/projects/${projectId}`, { signal });
 
     if (!response.ok) {
       throw new Error("Unable to load project");
@@ -2398,7 +2544,7 @@ export const projectQuery = (projectId) => ({
     return response.json();
   },
 
-  staleTime: 30_000
+  staleTime: 30_000,
 });
 ```
 
@@ -2409,7 +2555,7 @@ export const projectLoader =
   (queryClient) =>
   async ({ params }) => {
     const project = await queryClient.ensureQueryData(
-      projectQuery(params.projectId)
+      projectQuery(params.projectId),
     );
 
     return { project };
@@ -2426,9 +2572,7 @@ export function ProjectBreadcrumb({ projectId, children }) {
   const queryClient = useQueryClient();
 
   const prefetch = () => {
-    queryClient.prefetchQuery(
-      projectQuery(projectId)
-    );
+    queryClient.prefetchQuery(projectQuery(projectId));
   };
 
   return (
@@ -2445,11 +2589,11 @@ export function ProjectBreadcrumb({ projectId, children }) {
 
 This gives you:
 
-* Shared cache between loaders and components.
-* Request deduplication for matching query keys.
-* Configurable stale time.
-* Cancellation support through the query function's signal.
-* Reuse of already-fetched data.
+- Shared cache between loaders and components.
+- Request deduplication for matching query keys.
+- Configurable stale time.
+- Cancellation support through the query function's signal.
+- Reuse of already-fetched data.
 
 One important distinction: TanStack Query's cache is the source of prefetched server data here; React Router still controls navigation and route matching.
 
@@ -2459,11 +2603,11 @@ For routes that don't use a query cache, a Router-aware prefetch strategy is pre
 
 Your custom storage hook needs a few improvements:
 
-* Functional state updates.
-* SSR protection.
-* Safe parsing.
-* Storage write error handling.
-* Cross-tab synchronization if multiple tabs should share the preference.
+- Functional state updates.
+- SSR protection.
+- Safe parsing.
+- Storage write error handling.
+- Cross-tab synchronization if multiple tabs should share the preference.
 
 A simple version:
 
@@ -2479,9 +2623,7 @@ export function useLocalStorage(key, initialValue) {
     try {
       const stored = localStorage.getItem(key);
 
-      return stored === null
-        ? initialValue
-        : JSON.parse(stored);
+      return stored === null ? initialValue : JSON.parse(stored);
     } catch {
       return initialValue;
     }
@@ -2489,10 +2631,7 @@ export function useLocalStorage(key, initialValue) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(
-        key,
-        JSON.stringify(value)
-      );
+      localStorage.setItem(key, JSON.stringify(value));
     } catch {
       // Storage may be unavailable or full.
     }
@@ -2504,9 +2643,7 @@ export function useLocalStorage(key, initialValue) {
 
       try {
         setValue(
-          event.newValue === null
-            ? initialValue
-            : JSON.parse(event.newValue)
+          event.newValue === null ? initialValue : JSON.parse(event.newValue),
         );
       } catch {
         setValue(initialValue);
@@ -2526,17 +2663,16 @@ export function useLocalStorage(key, initialValue) {
 
 Use it like this:
 
-```jsx
-const [isSidebarOpen, setIsSidebarOpen] =
-  useLocalStorage("sidebar_open", true);
+```js
+const [isSidebarOpen, setIsSidebarOpen] = useLocalStorage("sidebar_open", true);
 
 <button
-  onClick={() => setIsSidebarOpen(prev => !prev)}
+  onClick={() => setIsSidebarOpen((prev) => !prev)}
   aria-expanded={isSidebarOpen}
   aria-controls="app-sidebar"
 >
   Toggle sidebar
-</button>
+</button>;
 ```
 
 For an application with SSR, consider whether the initial server-rendered value must match the stored browser preference. A post-hydration read can otherwise cause a visual change.
@@ -2577,8 +2713,7 @@ export function useScrollSpy(sections, containerRef) {
           }
         });
 
-        const candidates = [...visible.entries()]
-          .sort((a, b) => a[1] - b[1]);
+        const candidates = [...visible.entries()].sort((a, b) => a[1] - b[1]);
 
         if (candidates.length > 0) {
           setActiveId(candidates[0][0]);
@@ -2587,8 +2722,8 @@ export function useScrollSpy(sections, containerRef) {
       {
         root,
         rootMargin: "-10% 0px -75% 0px",
-        threshold: 0
-      }
+        threshold: 0,
+      },
     );
 
     sections.forEach(({ id }) => {
@@ -2629,7 +2764,7 @@ For a production application, I recommend using an accessible dialog primitive r
 Also, this expression is unsafe during server rendering:
 
 ```javascript
-navigator.platform
+navigator.platform;
 ```
 
 Prefer feature detection after mounting, or use a server-safe shortcut label with a client-side update.
@@ -2648,7 +2783,7 @@ This can work in some arrangements, but it is clearer to key the actual motion e
 
 ### **Improved **`AnimatedOutlet.jsx`
 
-```jsx
+```js
 import { useLocation, useOutlet } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 

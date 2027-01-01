@@ -6,22 +6,22 @@ Build a page with two separate Server Components that both fetch the same URL (i
 
 ## Solution
 
-```tsx
+```js
 // lib/get-site-config.ts
-let callCount = 0 // module-level counter, for demonstration only
+let callCount = 0; // module-level counter, for demonstration only
 
 export async function getSiteConfig() {
-  callCount++
-  console.log(`getSiteConfig actual fetch attempt #${callCount}`)
-  const res = await fetch('https://api.example.com/site-config')
-  return res.json()
+  callCount++;
+  console.log(`getSiteConfig actual fetch attempt #${callCount}`);
+  const res = await fetch("https://api.example.com/site-config");
+  return res.json();
 }
 ```
 
-```tsx
+```js
 // app/page.tsx
-import { SiteHeader } from './SiteHeader'
-import { SiteFooter } from './SiteFooter'
+import { SiteHeader } from "./SiteHeader";
+import { SiteFooter } from "./SiteFooter";
 
 export default async function HomePage() {
   return (
@@ -30,27 +30,27 @@ export default async function HomePage() {
       <main>Welcome</main>
       <SiteFooter />
     </div>
-  )
+  );
 }
 ```
 
-```tsx
+```js
 // app/SiteHeader.tsx
-import { getSiteConfig } from '@/lib/get-site-config'
+import { getSiteConfig } from "@/lib/get-site-config";
 
 export async function SiteHeader() {
-  const config = await getSiteConfig() // call site #1
-  return <header>{config.siteName}</header>
+  const config = await getSiteConfig(); // call site #1
+  return <header>{config.siteName}</header>;
 }
 ```
 
-```tsx
+```js
 // app/SiteFooter.tsx
-import { getSiteConfig } from '@/lib/get-site-config'
+import { getSiteConfig } from "@/lib/get-site-config";
 
 export async function SiteFooter() {
-  const config = await getSiteConfig() // call site #2, identical fetch
-  return <footer>© {config.siteName}</footer>
+  const config = await getSiteConfig(); // call site #2, identical fetch
+  return <footer>© {config.siteName}</footer>;
 }
 ```
 

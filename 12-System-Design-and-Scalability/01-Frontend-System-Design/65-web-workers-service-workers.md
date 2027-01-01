@@ -46,10 +46,7 @@ Heavy calculations, data processing
 self.onmessage = (event) => {
   const { numbers } = event.data;
 
-  const result = numbers.reduce(
-    (total, number) => total + number,
-    0
-  );
+  const result = numbers.reduce((total, number) => total + number, 0);
 
   self.postMessage(result);
 };
@@ -57,7 +54,7 @@ self.onmessage = (event) => {
 
 **Step 2: Use worker in React**
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function App() {
@@ -65,10 +62,9 @@ function App() {
   const [result, setResult] = useState(0);
 
   useEffect(() => {
-    const worker = new Worker(
-      new URL("./worker.js", import.meta.url),
-      { type: "module" }
-    );
+    const worker = new Worker(new URL("./worker.js", import.meta.url), {
+      type: "module",
+    });
 
     workerRef.current = worker;
 
@@ -83,19 +79,14 @@ function App() {
   }, []);
 
   const calculate = () => {
-    const numbers = Array.from(
-      { length: 1000000 },
-      (_, i) => i + 1
-    );
+    const numbers = Array.from({ length: 1000000 }, (_, i) => i + 1);
 
     workerRef.current?.postMessage({ numbers });
   };
 
   return (
     <div>
-      <button onClick={calculate}>
-        Calculate
-      </button>
+      <button onClick={calculate}>Calculate</button>
 
       <h2>Result: {result}</h2>
     </div>
@@ -148,19 +139,22 @@ With Service Worker:
 
 [Técnicas comuns para criar aplicativos off-line  |  web.dev](https://images.openai.com/static-rsc-4/Ye2tnOeaEGXNdArulWrgtjkxb1GfQ24VDasm3QEQox2x3E7yEY5bYsKT9Siz4j5brnUqgcf_CN_xQpvcxJAIo0020Jai3kKcBnNYPMkksVqPlOnrkDi0a2szsqgI8qxxDiq7M_M5UXnRPAabq80SHSAljF_A3hQpit8C6zs8Ums?purpose=inline)
 
-[web.dev](https://web.dev/articles/offline-cookbook?hl=pt-br\&utm_source=chatgpt.com)
+[web.dev](https://web.dev/articles/offline-cookbook?hl=pt-br&utm_source=chatgpt.com)
 
 ### **Service Worker lifecycle**
 
 1. **Registration**
 
    Browser registers the service worker JavaScript file.
+
 2. **Installation**
 
    Service Worker installs and can cache application resources.
+
 3. **Activation**
 
    New worker activates and can clean up outdated caches.
+
 4. **Fetch**
 
    Intercepts eligible network requests and decides whether to serve from cache or network.
@@ -172,16 +166,13 @@ With Service Worker:
 ```javascript
 const CACHE_NAME = "app-cache-v1";
 
-const STATIC_FILES = [
-  "/",
-  "/index.html",
-];
+const STATIC_FILES = ["/", "/index.html"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(STATIC_FILES);
-    })
+    }),
   );
 
   self.skipWaiting();
@@ -189,13 +180,15 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
-    )
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key)),
+        ),
+      ),
   );
 
   self.clients.claim();
@@ -211,18 +204,15 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
-      return (
-        cachedResponse ||
-        fetch(event.request)
-      );
-    })
+      return cachedResponse || fetch(event.request);
+    }),
   );
 });
 ```
 
 **Step 2: Register in React**
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function App() {
@@ -408,7 +398,7 @@ Can be shared by multiple same-origin browsing contexts, subject to browser and 
 
 [Técnicas comuns para criar aplicativos off-line  |  web.dev](https://images.openai.com/static-rsc-4/Ye2tnOeaEGXNdArulWrgtjkxb1GfQ24VDasm3QEQox2x3E7yEY5bYsKT9Siz4j5brnUqgcf_CN_xQpvcxJAIo0020Jai3kKcBnNYPMkksVqPlOnrkDi0a2szsqgI8qxxDiq7M_M5UXnRPAabq80SHSAljF_A3hQpit8C6zs8Ums?purpose=inline)
 
-[web.dev](https://web.dev/articles/offline-cookbook?hl=pt-br\&utm_source=chatgpt.com)
+[web.dev](https://web.dev/articles/offline-cookbook?hl=pt-br&utm_source=chatgpt.com)
 
 Browser-managed worker that can intercept network requests and support offline experiences.
 
@@ -467,7 +457,7 @@ Displays result in UI
 
 React example:
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function Calculation() {
@@ -475,10 +465,9 @@ function Calculation() {
   const [result, setResult] = useState(null);
 
   useEffect(() => {
-    const worker = new Worker(
-      new URL("./worker.js", import.meta.url),
-      { type: "module" }
-    );
+    const worker = new Worker(new URL("./worker.js", import.meta.url), {
+      type: "module",
+    });
 
     workerRef.current = worker;
 
@@ -529,7 +518,7 @@ Example of `postMessage()`:
 ```javascript
 // Main thread
 worker.postMessage({
-  amount: 1000
+  amount: 1000,
 });
 
 // Worker
@@ -608,22 +597,21 @@ Takes control when the lifecycle allows it
 ### **Example: Detect a new Service Worker**
 
 ```javascript
-navigator.serviceWorker.register("/sw.js")
-  .then((registration) => {
-    registration.addEventListener("updatefound", () => {
-      const newWorker = registration.installing;
+navigator.serviceWorker.register("/sw.js").then((registration) => {
+  registration.addEventListener("updatefound", () => {
+    const newWorker = registration.installing;
 
-      newWorker?.addEventListener("statechange", () => {
-        if (newWorker.state === "installed") {
-          if (navigator.serviceWorker.controller) {
-            console.log("New version available");
-          } else {
-            console.log("App is available offline");
-          }
+    newWorker?.addEventListener("statechange", () => {
+      if (newWorker.state === "installed") {
+        if (navigator.serviceWorker.controller) {
+          console.log("New version available");
+        } else {
+          console.log("App is available offline");
         }
-      });
+      }
     });
   });
+});
 ```
 
 ### **What is **`skipWaiting()`**?**
@@ -673,14 +661,11 @@ const CACHE_NAME = "products-v1";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll([
-        "/",
-        "/index.html",
-        "/assets/app.js",
-        "/assets/app.css",
-      ])
-    )
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        cache.addAll(["/", "/index.html", "/assets/app.js", "/assets/app.css"]),
+      ),
   );
 });
 ```
@@ -719,9 +704,7 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/api/products") &&
     event.request.method === "GET"
   ) {
-    event.respondWith(
-      fetch(event.request)
-    );
+    event.respondWith(fetch(event.request));
   }
 });
 ```
@@ -735,10 +718,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  if (
-    url.pathname === "/api/products" &&
-    request.method === "GET"
-  ) {
+  if (url.pathname === "/api/products" && request.method === "GET") {
     event.respondWith(
       caches.open("products-v1").then(async (cache) => {
         try {
@@ -763,10 +743,10 @@ self.addEventListener("fetch", (event) => {
               headers: {
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
         }
-      })
+      }),
     );
   }
 });
@@ -911,13 +891,15 @@ Delete older versions during Service Worker activation.
 ```javascript
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
-    )
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key)),
+        ),
+      ),
   );
 });
 ```
@@ -1048,40 +1030,34 @@ self.addEventListener("message", (event) => {
 import { useEffect, useState } from "react";
 
 function useServiceWorkerUpdate() {
-  const [waitingWorker, setWaitingWorker] =
-    useState(null);
+  const [waitingWorker, setWaitingWorker] = useState(null);
 
   useEffect(() => {
     let registration;
 
-    navigator.serviceWorker
-      .register("/sw.js")
-      .then((reg) => {
-        registration = reg;
+    navigator.serviceWorker.register("/sw.js").then((reg) => {
+      registration = reg;
 
-        if (reg.waiting) {
-          setWaitingWorker(reg.waiting);
-        }
+      if (reg.waiting) {
+        setWaitingWorker(reg.waiting);
+      }
 
-        reg.addEventListener("updatefound", () => {
-          const worker = reg.installing;
+      reg.addEventListener("updatefound", () => {
+        const worker = reg.installing;
 
-          worker?.addEventListener("statechange", () => {
-            if (
-              worker.state === "installed" &&
-              navigator.serviceWorker.controller
-            ) {
-              setWaitingWorker(worker);
-            }
-          });
+        worker?.addEventListener("statechange", () => {
+          if (
+            worker.state === "installed" &&
+            navigator.serviceWorker.controller
+          ) {
+            setWaitingWorker(worker);
+          }
         });
       });
+    });
 
     return () => {
-      registration?.removeEventListener(
-        "updatefound",
-        () => {}
-      );
+      registration?.removeEventListener("updatefound", () => {});
     };
   }, []);
 
@@ -1091,7 +1067,7 @@ function useServiceWorkerUpdate() {
 
 ### **Step 3: Ask user to update**
 
-```jsx
+```js
 function UpdateNotification() {
   const waitingWorker = useServiceWorkerUpdate();
 
@@ -1107,9 +1083,7 @@ function UpdateNotification() {
     <div>
       <p>A new application version is available.</p>
 
-      <button onClick={updateApplication}>
-        Update Application
-      </button>
+      <button onClick={updateApplication}>Update Application</button>
     </div>
   );
 }
@@ -1118,12 +1092,9 @@ function UpdateNotification() {
 ### **Step 4: Detect controller change**
 
 ```javascript
-navigator.serviceWorker.addEventListener(
-  "controllerchange",
-  () => {
-    window.location.reload();
-  }
-);
+navigator.serviceWorker.addEventListener("controllerchange", () => {
+  window.location.reload();
+});
 ```
 
 This is a simplified single-tab approach. In a multi-tab application, an unconditional reload can cause multiple reloads and inconsistent update behavior.
@@ -1131,9 +1102,7 @@ This is a simplified single-tab approach. In a multi-tab application, an uncondi
 ### **Step 5: Coordinate across tabs**
 
 ```javascript
-const updateChannel = new BroadcastChannel(
-  "app-update"
-);
+const updateChannel = new BroadcastChannel("app-update");
 
 updateChannel.onmessage = (event) => {
   if (event.data?.type === "APP_UPDATE_READY") {

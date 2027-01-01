@@ -2,48 +2,48 @@
 
 ### ✅ Use Tree Roles
 
-```jsx
-role="tree"
-role="treeitem"
+```js
+role = "tree";
+role = "treeitem";
 ```
 
-***
+---
 
 ### ✅ Use aria-expanded
 
-```jsx
+```js
 aria-expanded={true}
 ```
 
 Only for folders.
 
-***
+---
 
 ### ✅ Use aria-selected
 
-```jsx
+```js
 aria-selected={true}
 ```
 
 For current item.
 
-***
+---
 
 ### ✅ Use Roving Tabindex
 
-```jsx
+```js
 tabIndex={0}
 ```
 
 Only active element.
 
-```jsx
+```js
 tabIndex={-1}
 ```
 
 All others.
 
-***
+---
 
 ### ✅ Visual Focus Indicator
 
@@ -55,5 +55,4 @@ All others.
 
 Required for WCAG.
 
-***
-
+---

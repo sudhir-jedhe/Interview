@@ -21,32 +21,32 @@ The browser provides several built-in storage engines, each tailored to specific
 
 ### A. `localStorage` & `sessionStorage` (Web Storage API)
 
-* **Type:** Key-value store (Strings only).
-* **Capacity:** $\approx 5\text{MB}$ per origin.
-* **API Nature:** **Synchronous** (blocks the JavaScript main thread during reads/writes).
-* **Persistence:** `localStorage` persists until explicitly cleared; `sessionStorage` clears when the tab closes.
-* **Best For:** Small, simple preferences (dark mode toggles, small non-sensitive settings).
-* **Limitation:** Synchronous nature causes main-thread blocking if overused. Inaccessible inside Web Workers or Service Workers.
+- **Type:** Key-value store (Strings only).
+- **Capacity:** $\approx 5\text{MB}$ per origin.
+- **API Nature:** **Synchronous** (blocks the JavaScript main thread during reads/writes).
+- **Persistence:** `localStorage` persists until explicitly cleared; `sessionStorage` clears when the tab closes.
+- **Best For:** Small, simple preferences (dark mode toggles, small non-sensitive settings).
+- **Limitation:** Synchronous nature causes main-thread blocking if overused. Inaccessible inside Web Workers or Service Workers.
 
 ---
 
 ### B. IndexedDB
 
-* **Type:** Transactional, NoSQL object-oriented database.
-* **Capacity:** $500\text{MB} - 2\text{GB}+$ (up to 80% of available disk space).
-* **API Nature:** **Asynchronous** (non-blocking, event-driven/Promise-based).
-* **Persistence:** Permanent (until cleared by user or extreme disk pressure).
-* **Best For:** Large JSON datasets, offline drafts, offline product catalogs, files/blobs, and complex key-range queries.
-* **React Ecosystem Libraries:** **Dexie.js** or **localForage** (wraps IndexedDB in a simple Async `localStorage`-like API).
+- **Type:** Transactional, NoSQL object-oriented database.
+- **Capacity:** $500\text{MB} - 2\text{GB}+$ (up to 80% of available disk space).
+- **API Nature:** **Asynchronous** (non-blocking, event-driven/Promise-based).
+- **Persistence:** Permanent (until cleared by user or extreme disk pressure).
+- **Best For:** Large JSON datasets, offline drafts, offline product catalogs, files/blobs, and complex key-range queries.
+- **React Ecosystem Libraries:** **Dexie.js** or **localForage** (wraps IndexedDB in a simple Async `localStorage`-like API).
 
 ---
 
 ### C. CacheStorage API (Service Worker Cache)
 
-* **Type:** HTTP Request/Response pair storage.
-* **Capacity:** Large (shared origin disk quota).
-* **API Nature:** Asynchronous Promises.
-* **Best For:** Caching static assets (HTML, CSS, JS bundles) and network GET API payloads for offline playback.
+- **Type:** HTTP Request/Response pair storage.
+- **Capacity:** Large (shared origin disk quota).
+- **API Nature:** Asynchronous Promises.
+- **Best For:** Caching static assets (HTML, CSS, JS bundles) and network GET API payloads for offline playback.
 
 ---
 
@@ -76,7 +76,7 @@ Instead of writing verbose native IndexedDB code, use **Dexie.js** for type-safe
 
 ```typescript
 // src/db/offlineDb.ts
-import Dexie, { type Table } from 'dexie';
+import Dexie, { type Table } from "dexie";
 
 export interface OfflineDraft {
   id?: number;
@@ -90,16 +90,15 @@ class EnterpriseOfflineDB extends Dexie {
   drafts!: Table<OfflineDraft>;
 
   constructor() {
-    super('EnterpriseOfflineDB');
+    super("EnterpriseOfflineDB");
     // Define schema and indexes
     this.version(1).stores({
-      drafts: '++id, title, updatedAt, synced',
+      drafts: "++id, title, updatedAt, synced",
     });
   }
 }
 
 export const db = new EnterpriseOfflineDB();
-
 ```
 
 ---
@@ -108,7 +107,7 @@ export const db = new EnterpriseOfflineDB();
 
 Create a custom hook that binds IndexedDB live queries directly to React component state:
 
-```tsx
+```js
 // src/hooks/useOfflineDrafts.ts
 import { useState, useEffect } from 'react';
 import { db, type OfflineDraft } from '../db/offlineDb';
@@ -165,10 +164,14 @@ Service Workers run in a background thread, intercepting network fetch requests 
 
 ```typescript
 // src/service-worker.ts
-import { precacheAndRoute } from 'workbox-precaching';
-import { registerRoute } from 'workbox-routing';
-import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from 'workbox-strategies';
-import { ExpirationPlugin } from 'workbox-expiration';
+import { precacheAndRoute } from "workbox-precaching";
+import { registerRoute } from "workbox-routing";
+import {
+  CacheFirst,
+  NetworkFirst,
+  StaleWhileRevalidate,
+} from "workbox-strategies";
+import { ExpirationPlugin } from "workbox-expiration";
 
 declare const self: ServiceWorkerGlobalScope;
 
@@ -177,33 +180,32 @@ precacheAndRoute(self.__WB_MANIFEST);
 
 // 2. Cache API endpoints using Network-First (falls back to CacheStorage if offline)
 registerRoute(
-  ({ url }) => url.pathname.startsWith('/api/v1/products'),
+  ({ url }) => url.pathname.startsWith("/api/v1/products"),
   new NetworkFirst({
-    cacheName: 'api-products-cache',
+    cacheName: "api-products-cache",
     plugins: [
       new ExpirationPlugin({
         maxEntries: 100,
         maxAgeSeconds: 24 * 60 * 60, // 24 Hours
       }),
     ],
-  })
+  }),
 );
 
 // 3. Cache static images using Stale-While-Revalidate
 registerRoute(
-  ({ request }) => request.destination === 'image',
+  ({ request }) => request.destination === "image",
   new StaleWhileRevalidate({
-    cacheName: 'images-cache',
-  })
+    cacheName: "images-cache",
+  }),
 );
-
 ```
 
 ---
 
 ### Step 4: React UI Integration (`src/components/OfflineArticleEditor.tsx`)
 
-```tsx
+```js
 // src/components/OfflineArticleEditor.tsx
 import React, { useState } from 'react';
 import { useOfflineDrafts } from '../hooks/useOfflineDrafts';
@@ -305,7 +307,7 @@ Reading from `localStorage` inside `useState(localStorage.getItem('theme'))` run
 
 Pass a callback function to `useState` so that `localStorage` is read **only once** during initial component mounting.
 
-```tsx
+```js
 // src/hooks/useLocalStorage.ts
 import { useState, useEffect } from 'react';
 
@@ -345,9 +347,9 @@ A user opens your React app in two side-by-side browser tabs. In Tab 1, they log
 
 ### The Solution: The `storage` Event Listener
 
-Listen for the native browser `storage` event, which fires across all *other* open tabs sharing the same origin whenever `localStorage` changes.
+Listen for the native browser `storage` event, which fires across all _other_ open tabs sharing the same origin whenever `localStorage` changes.
 
-```tsx
+```js
 // src/hooks/useSyncTabStorage.ts
 import { useState, useEffect } from 'react';
 
@@ -386,7 +388,7 @@ A user saves large datasets (e.g., offline form drafts, images converted to Base
 Catch `QuotaExceededError` gracefully and migrate heavy data to **IndexedDB** (using a wrapper like `localForage` or `Dexie.js`), which supports hundreds of megabytes.
 
 ```typescript
-import localforage from 'localforage';
+import localforage from "localforage";
 
 export async function safeSaveData(key: string, data: any) {
   const jsonString = JSON.stringify(data);
@@ -397,18 +399,19 @@ export async function safeSaveData(key: string, data: any) {
   } catch (error: any) {
     // Detect quota limit error
     if (
-      error.name === 'QuotaExceededError' ||
-      error.name === 'NS_ERROR_DOM_QUOTA_REACHED'
+      error.name === "QuotaExceededError" ||
+      error.name === "NS_ERROR_DOM_QUOTA_REACHED"
     ) {
-      console.warn('localStorage quota exceeded. Migrating payload to IndexedDB...');
-      
+      console.warn(
+        "localStorage quota exceeded. Migrating payload to IndexedDB...",
+      );
+
       // Clear legacy items and offload heavy storage to IndexedDB
       localStorage.removeItem(key);
       await localforage.setItem(key, data);
     }
   }
 }
-
 ```
 
 ---
@@ -420,16 +423,18 @@ export async function safeSaveData(key: string, data: any) {
 In frameworks like Next.js, HTML is pre-rendered on the server where `window` and `localStorage` do **not** exist. Reading `localStorage` during initial rendering causes a **Hydration Mismatch Error** (`Text content does not match server-rendered HTML`).
 
 ```html
-Server HTML: <div class="theme-light">...</div>
-Client DOM:  <div class="theme-dark">...</div> ──► HYDRATION MISMATCH ERROR
-
+Server HTML:
+<div class="theme-light">...</div>
+Client DOM:
+<div class="theme-dark">...</div>
+──► HYDRATION MISMATCH ERROR
 ```
 
 ### The Solution: Mount Detection (`useEffect`)
 
-Defer reading `localStorage` until *after* client-side hydration completes.
+Defer reading `localStorage` until _after_ client-side hydration completes.
 
-```tsx
+```js
 import { useState, useEffect } from 'react';
 
 export function ClientOnlyThemeWrapper({ children }: { children: React.ReactNode }) {
@@ -469,8 +474,8 @@ Storing sensitive JWT authentication tokens or user PII in `localStorage`.
 
 Never store sensitive JWT access tokens in `localStorage`.
 
-* **Token Strategy:** Move authentication session tokens into **`HttpOnly`**, **`Secure`**, **`SameSite=Lax/Strict`** cookies managed directly by the backend server.
-* **Result:** Browser JavaScript cannot read `HttpOnly` cookies, completely neutralizing XSS token theft vectors.
+- **Token Strategy:** Move authentication session tokens into **`HttpOnly`**, **`Secure`**, **`SameSite=Lax/Strict`** cookies managed directly by the backend server.
+- **Result:** Browser JavaScript cannot read `HttpOnly` cookies, completely neutralizing XSS token theft vectors.
 
 ---
 
@@ -492,8 +497,8 @@ interface StoredStateV2 {
 }
 
 export function getMigratedUserData(): StoredStateV2 {
-  const rawData = localStorage.getItem('app_user_data');
-  if (!rawData) return { version: 2, user: { firstName: '', lastName: '' } };
+  const rawData = localStorage.getItem("app_user_data");
+  if (!rawData) return { version: 2, user: { firstName: "", lastName: "" } };
 
   try {
     const parsed = JSON.parse(rawData);
@@ -503,22 +508,21 @@ export function getMigratedUserData(): StoredStateV2 {
       const migrated: StoredStateV2 = {
         version: 2,
         user: {
-          firstName: parsed.name || '',
-          lastName: '',
+          firstName: parsed.name || "",
+          lastName: "",
         },
       };
-      localStorage.setItem('app_user_data', JSON.stringify(migrated));
+      localStorage.setItem("app_user_data", JSON.stringify(migrated));
       return migrated;
     }
 
     return parsed;
   } catch {
     // If corrupted JSON, clear and return default
-    localStorage.removeItem('app_user_data');
-    return { version: 2, user: { firstName: '', lastName: '' } };
+    localStorage.removeItem("app_user_data");
+    return { version: 2, user: { firstName: "", lastName: "" } };
   }
 }
-
 ```
 
 ---
@@ -552,10 +556,10 @@ A user configures personal interface settings—such as toggling between **Dark 
 
 ### Why `localStorage` is Ideal
 
-* **Cross-Session Continuity:** When the user closes the browser and returns days later, their preferences are remembered immediately.
-* **Cross-Tab Synchronization:** If a user opens three tabs of your app and changes the theme to "Dark Mode" in Tab 1, `localStorage` can emit a `storage` event to update Tab 2 and Tab 3 instantly.
+- **Cross-Session Continuity:** When the user closes the browser and returns days later, their preferences are remembered immediately.
+- **Cross-Tab Synchronization:** If a user opens three tabs of your app and changes the theme to "Dark Mode" in Tab 1, `localStorage` can emit a `storage` event to update Tab 2 and Tab 3 instantly.
 
-```tsx
+```js
 // React Hook for persisting non-sensitive preferences
 import { useState, useEffect } from 'react';
 
@@ -584,22 +588,21 @@ An application needs to coordinate state across multiple open tabs without hitti
 
 ### How It Works
 
-Whenever `localStorage.setItem()` or `localStorage.removeItem()` is called, the browser automatically dispatches a native **`storage` event** to all *other* open tabs/windows sharing the same origin.
+Whenever `localStorage.setItem()` or `localStorage.removeItem()` is called, the browser automatically dispatches a native **`storage` event** to all _other_ open tabs/windows sharing the same origin.
 
 ```typescript
 // Listening for state updates originating from OTHER open tabs
-window.addEventListener('storage', (event) => {
-  if (event.key === 'app_theme') {
+window.addEventListener("storage", (event) => {
+  if (event.key === "app_theme") {
     console.log(`Theme changed in another tab to: ${event.newValue}`);
     applyTheme(event.newValue);
   }
-  
-  if (event.key === 'user_logged_out') {
+
+  if (event.key === "user_logged_out") {
     // Force logout in this tab if user logged out in another tab
-    window.location.href = '/login';
+    window.location.href = "/login";
   }
 });
-
 ```
 
 ---
@@ -617,8 +620,8 @@ Caching this JSON payload in `localStorage` saves network bandwidth and speeds u
 ```typescript
 // Fetching with a client-side localStorage fallback
 async function getCountryCodes() {
-  const cached = localStorage.getItem('country_codes_cache');
-  
+  const cached = localStorage.getItem("country_codes_cache");
+
   if (cached) {
     const { data, timestamp } = JSON.parse(cached);
     // Cache valid for 24 hours
@@ -628,17 +631,19 @@ async function getCountryCodes() {
   }
 
   // Fetch fresh data if missing or expired
-  const res = await fetch('/api/v1/countries');
+  const res = await fetch("/api/v1/countries");
   const freshData = await res.json();
-  
-  localStorage.setItem('country_codes_cache', JSON.stringify({
-    data: freshData,
-    timestamp: Date.now()
-  }));
+
+  localStorage.setItem(
+    "country_codes_cache",
+    JSON.stringify({
+      data: freshData,
+      timestamp: Date.now(),
+    }),
+  );
 
   return freshData;
 }
-
 ```
 
 ---
@@ -661,24 +666,24 @@ Despite its convenience, using `localStorage` incorrectly is one of the most com
 
 ### ❌ Anti-Pattern 1: Storing Sensitive Authentication Tokens (JWTs / Passwords / PII)
 
-* **The Threat:** `localStorage` is completely unencrypted and accessible to **any JavaScript executing on the page** via `window.localStorage`.
-* **The Vulnerability:** If your application, a third-party npm package, or an analytics script suffers a **Cross-Site Scripting (XSS)** injection, an attacker can execute `localStorage.getItem('jwt_token')` and exfiltrate all user sessions instantly.
-* **The Solution:** Store authentication session tokens in **`HttpOnly`**, **`Secure`**, **`SameSite=Lax/Strict`** cookies. JavaScript running on the page cannot read `HttpOnly` cookies, completely mitigating XSS token theft.
+- **The Threat:** `localStorage` is completely unencrypted and accessible to **any JavaScript executing on the page** via `window.localStorage`.
+- **The Vulnerability:** If your application, a third-party npm package, or an analytics script suffers a **Cross-Site Scripting (XSS)** injection, an attacker can execute `localStorage.getItem('jwt_token')` and exfiltrate all user sessions instantly.
+- **The Solution:** Store authentication session tokens in **`HttpOnly`**, **`Secure`**, **`SameSite=Lax/Strict`** cookies. JavaScript running on the page cannot read `HttpOnly` cookies, completely mitigating XSS token theft.
 
 ---
 
 ### ❌ Anti-Pattern 2: Storing Large Datasets ($>5\text{MB}$ or Heavy JSON Arrays)
 
-* **The Problem:** `localStorage` operates **synchronously on the main thread**.
-* **The Impact:** Parsing large JSON strings (`JSON.parse()`) or writing huge strings (`localStorage.setItem()`) blocks the main thread, causing frame drops, frozen UI inputs, and poor **Interaction to Next Paint (INP)** scores. Additionally, exceeding the $\approx 5\text{MB}$ quota throws an unhandled `QuotaExceededError`.
-* **The Solution:** For large datasets, offline databases, or files, use **IndexedDB** (via wrapper libraries like `Dexie.js` or `localForage`). IndexedDB is asynchronous and handles hundreds of megabytes without blocking the UI thread.
+- **The Problem:** `localStorage` operates **synchronously on the main thread**.
+- **The Impact:** Parsing large JSON strings (`JSON.parse()`) or writing huge strings (`localStorage.setItem()`) blocks the main thread, causing frame drops, frozen UI inputs, and poor **Interaction to Next Paint (INP)** scores. Additionally, exceeding the $\approx 5\text{MB}$ quota throws an unhandled `QuotaExceededError`.
+- **The Solution:** For large datasets, offline databases, or files, use **IndexedDB** (via wrapper libraries like `Dexie.js` or `localForage`). IndexedDB is asynchronous and handles hundreds of megabytes without blocking the UI thread.
 
 ---
 
 ### 开启 Anti-Pattern 3: SSR / Next.js Hydration Mismatches
 
-* **The Problem:** In Server-Side Rendering (SSR) frameworks, HTML is generated on the server where `window` and `localStorage` do not exist. Reading `localStorage` during initial component render causes a **Hydration Mismatch Error** because the server-rendered HTML doesn't match the client's local storage state.
-* **The Solution:** Read `localStorage` only inside client-side lifecycle hooks (e.g., React's `useEffect`).
+- **The Problem:** In Server-Side Rendering (SSR) frameworks, HTML is generated on the server where `window` and `localStorage` do not exist. Reading `localStorage` during initial component render causes a **Hydration Mismatch Error** because the server-rendered HTML doesn't match the client's local storage state.
+- **The Solution:** Read `localStorage` only inside client-side lifecycle hooks (e.g., React's `useEffect`).
 
 ---
 
@@ -690,5 +695,5 @@ Despite its convenience, using `localStorage` incorrectly is one of the most com
 | **Scope**            | Same Origin (All tabs)               | Single Tab / Window                   | Same Origin / Subdomains         | Same Origin (All tabs)               |
 | **Storage Capacity** | $\approx 5\text{MB}$                 | $\approx 5\text{MB}$                  | $\approx 4\text{KB}$ per cookie  | $\ge 500\text{MB}+$ (Disk Quota)     |
 | **API Type**         | Synchronous (Blocking)               | Synchronous (Blocking)                | Synchronous / Automatic          | **Asynchronous** (Non-blocking)      |
-| **XSS Protected?**   | ❌ No                                 | ❌ No                                  | **✅ Yes** (via `HttpOnly`)       | ❌ No                                 |
+| **XSS Protected?**   | ❌ No                                | ❌ No                                 | **✅ Yes** (via `HttpOnly`)      | ❌ No                                |
 | **Best Used For**    | Dark mode, non-sensitive UI settings | Multi-step form drafts, tab isolation | **Auth Tokens / Session IDs**    | Large offline datasets, heavy drafts |

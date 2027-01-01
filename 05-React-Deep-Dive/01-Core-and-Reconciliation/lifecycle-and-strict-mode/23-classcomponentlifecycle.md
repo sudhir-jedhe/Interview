@@ -18,7 +18,7 @@ This phase occurs when a component is being created and inserted into the DOM fo
 1. **`constructor(props)`**
 
 - **Purpose:** Used for initializing local state and binding event handlers.
-- *Note:* Avoid side effects (like data fetching) here.
+- _Note:_ Avoid side effects (like data fetching) here.
 
 1. **`static getDerivedStateFromProps(props, state)`**
 
@@ -30,7 +30,7 @@ This phase occurs when a component is being created and inserted into the DOM fo
 
 1. **`componentDidMount()`**
 
-- **Purpose:** Runs immediately *after* the component is inserted into the DOM.
+- **Purpose:** Runs immediately _after_ the component is inserted into the DOM.
 - **When to use:** Ideal for making network requests (API calls), setting up subscriptions, or initializing DOM measurements.
 
 ---
@@ -39,7 +39,7 @@ This phase occurs when a component is being created and inserted into the DOM fo
 
 This phase occurs when a component's props or state change, triggering a re-render. The methods run in this order:
 
-1. **`static getDerivedStateFromProps(props, state)`** *(Also runs here before every render when new props are received).*
+1. **`static getDerivedStateFromProps(props, state)`** _(Also runs here before every render when new props are received)._
 2. **`shouldComponentUpdate(nextProps, nextState)`**
 
 - **Purpose:** Gives you explicit control over performance. By returning `true` or `false`, you tell React whether the component needs to re-render when props or state change. (Usually handled automatically by `React.PureComponent`).
@@ -50,7 +50,7 @@ This phase occurs when a component's props or state change, triggering a re-rend
 
 1. **`getSnapshotBeforeUpdate(prevProps, prevState)`**
 
-- **Purpose:** Runs right *before* the changes from the virtual DOM are actually committed to the real DOM. It allows your component to capture some information from the DOM (like scroll position) before it changes. Whatever value this returns is passed as an argument to `componentDidUpdate`.
+- **Purpose:** Runs right _before_ the changes from the virtual DOM are actually committed to the real DOM. It allows your component to capture some information from the DOM (like scroll position) before it changes. Whatever value this returns is passed as an argument to `componentDidUpdate`.
 
 1. **`componentDidUpdate(prevProps, prevState, snapshot)`**
 
@@ -87,7 +87,7 @@ Here is a complete, working example of a React class component that demonstrates
 
 ### Lifecycle Demo Component
 
-```jsx
+```js
 import React, { Component } from "react";
 
 class LifecycleDemo extends Component {
@@ -386,23 +386,19 @@ There are three improvements I would make.
 
 Your code:
 
-```jsx
-<button
-  onClick={() =>
-    this.setState({ count: this.state.count + 1 })
-  }
->
+```js
+<button onClick={() => this.setState({ count: this.state.count + 1 })}>
   Increment Count
 </button>
 ```
 
 Better:
 
-```jsx
+```js
 <button
   onClick={() =>
-    this.setState(prevState => ({
-      count: prevState.count + 1
+    this.setState((prevState) => ({
+      count: prevState.count + 1,
     }))
   }
 >
@@ -420,15 +416,15 @@ Your code:
 
 ```javascript
 this.setState({
-  showComponent: !this.state.showComponent
+  showComponent: !this.state.showComponent,
 });
 ```
 
 Better:
 
 ```javascript
-this.setState(prevState => ({
-  showComponent: !prevState.showComponent
+this.setState((prevState) => ({
+  showComponent: !prevState.showComponent,
 }));
 ```
 
@@ -454,12 +450,12 @@ Do not interpret every repeated lifecycle log as a production bug.
 
 Here is a cleaner version of your example.
 
-```jsx
+```js
 import React, { Component } from "react";
 
 class LifecycleDemo extends Component {
   state = {
-    count: 0
+    count: 0,
   };
 
   timer = null;
@@ -508,8 +504,8 @@ class LifecycleDemo extends Component {
   }
 
   increment = () => {
-    this.setState(prevState => ({
-      count: prevState.count + 1
+    this.setState((prevState) => ({
+      count: prevState.count + 1,
     }));
   };
 
@@ -522,9 +518,7 @@ class LifecycleDemo extends Component {
 
         <p>Count: {this.state.count}</p>
 
-        <button onClick={this.increment}>
-          Increment
-        </button>
+        <button onClick={this.increment}>Increment</button>
       </div>
     );
   }
@@ -622,10 +616,10 @@ Suppose a user types a document and the application automatically saves it after
 
 A class implementation might look like this:
 
-```jsx
+```js
 class DraftEditor extends React.Component {
   state = {
-    content: ""
+    content: "",
   };
 
   saveTimer = null;
@@ -647,9 +641,9 @@ class DraftEditor extends React.Component {
       await fetch("/api/drafts", {
         method: "PUT",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify({ content })
+        body: JSON.stringify({ content }),
       });
     } catch (error) {
       console.error("Draft save failed", error);
@@ -661,12 +655,7 @@ class DraftEditor extends React.Component {
   }
 
   render() {
-    return (
-      <textarea
-        value={this.state.content}
-        onChange={this.handleChange}
-      />
-    );
+    return <textarea value={this.state.content} onChange={this.handleChange} />;
   }
 }
 ```
@@ -703,9 +692,9 @@ These older methods were marked unsafe because their timing can conflict with mo
 You may see their renamed versions:
 
 ```javascript
-UNSAFE_componentWillMount()
-UNSAFE_componentWillReceiveProps()
-UNSAFE_componentWillUpdate()
+UNSAFE_componentWillMount();
+UNSAFE_componentWillReceiveProps();
+UNSAFE_componentWillUpdate();
 ```
 
 Avoid using them in new code.

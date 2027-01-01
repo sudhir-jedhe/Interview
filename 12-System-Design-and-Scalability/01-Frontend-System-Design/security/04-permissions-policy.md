@@ -35,10 +35,10 @@ Permissions Policy can be set via **HTTP Response Headers** (recommended) or the
 
 ### Directive Allowlist Syntax
 
-* `()` *(Empty List)*: Completely disables the feature for the top-level origin and **all** framed documents.
-* `self`: Restricts feature usage exclusively to your own origin (e.g., `[https://app.yourdomain.com](https://app.yourdomain.com)`).
-* `"[https://trusted.com](https://trusted.com)"`: Grants permission strictly to an explicit origin.
-* `*` *(Wildcard - DANGEROUS)*: Allows any origin to use the feature.
+- `()` _(Empty List)_: Completely disables the feature for the top-level origin and **all** framed documents.
+- `self`: Restricts feature usage exclusively to your own origin (e.g., `[https://app.yourdomain.com](https://app.yourdomain.com)`).
+- `"[https://trusted.com](https://trusted.com)"`: Grants permission strictly to an explicit origin.
+- `*` _(Wildcard - DANGEROUS)_: Allows any origin to use the feature.
 
 ---
 
@@ -73,12 +73,12 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/(.*)',
+        source: "/(.*)",
         headers: [
           {
-            key: 'Permissions-Policy',
+            key: "Permissions-Policy",
             value:
-              'camera=(), microphone=(), geolocation=(self), payment=(self), display-capture=(), usb=()',
+              "camera=(), microphone=(), geolocation=(self), payment=(self), display-capture=(), usb=()",
           },
         ],
       },
@@ -87,7 +87,6 @@ const nextConfig = {
 };
 
 module.exports = nextConfig;
-
 ```
 
 ---
@@ -96,7 +95,7 @@ module.exports = nextConfig;
 
 By default, an `<iframe>` inherits the restrictions of the parent page. If a framed third-party widget (such as a payment portal or identity verification tool) requires access to a hardware feature, you must explicitly delegate access via the `allow` attribute.
 
-```tsx
+```js
 // src/components/IdentityVerificationWidget.tsx
 import React from 'react';
 
@@ -139,22 +138,23 @@ Before invoking powerful browser APIs in JavaScript, verify feature policy statu
 export async function requestUserCamera(): Promise<MediaStream | null> {
   // Check if camera permission is disabled by Permissions-Policy header
   if (
-    'permissionsPolicy' in document &&
-    !(document as any).permissionsPolicy.allowsFeature('camera')
+    "permissionsPolicy" in document &&
+    !(document as any).permissionsPolicy.allowsFeature("camera")
   ) {
-    console.warn('[Security Notice] Camera access is disabled by Permissions-Policy.');
-    alert('Camera features are restricted by security policy.');
+    console.warn(
+      "[Security Notice] Camera access is disabled by Permissions-Policy.",
+    );
+    alert("Camera features are restricted by security policy.");
     return null;
   }
 
   try {
     return await navigator.mediaDevices.getUserMedia({ video: true });
   } catch (err) {
-    console.error('Camera access error or rejected by user:', err);
+    console.error("Camera access error or rejected by user:", err);
     return null;
   }
 }
-
 ```
 
 ---

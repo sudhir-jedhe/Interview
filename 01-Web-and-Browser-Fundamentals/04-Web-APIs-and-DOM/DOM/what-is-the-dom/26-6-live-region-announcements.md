@@ -2,23 +2,18 @@
 
 Announce state changes.
 
-```jsx
-<div
-  aria-live="polite"
-  className="sr-only"
->
+```js
+<div aria-live="polite" className="sr-only">
   {status}
 </div>
 ```
 
-***
+---
 
 ## Example
 
-```jsx
-setStatus(
-  "Video Paused"
-);
+```js
+setStatus("Video Paused");
 ```
 
 Screen Reader announces:
@@ -27,11 +22,11 @@ Screen Reader announces:
 Video Paused
 ```
 
-***
+---
 
 # 7. Volume Control
 
-```jsx
+```js
 <input
   type="range"
   min="0"
@@ -43,5 +38,4 @@ Video Paused
 />
 ```
 
-***
-
+---

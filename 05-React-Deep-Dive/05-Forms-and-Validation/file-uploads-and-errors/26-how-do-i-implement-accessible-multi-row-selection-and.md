@@ -11,7 +11,7 @@ Implementing accessible multi-row selection and batch action toolbars in TanStac
 
 HTML `<input type="checkbox">` elements cannot have an indeterminate state set via HTML attributes—it must be assigned directly to the underlying DOM node's `indeterminate` property.
 
-```tsx
+```js
 import React, { useEffect, useRef, HTMLProps } from 'react';
 
 interface IndeterminateCheckboxProps extends HTMLProps<HTMLInputElement> {
@@ -51,7 +51,7 @@ IndeterminateCheckbox.displayName = 'IndeterminateCheckbox';
 
 Prepend this column definition to your table schema. It generates the header toggle (all/page) and row-level selection inputs:
 
-```tsx
+```js
 import { ColumnDef } from '@tanstack/react-table';
 import { IndeterminateCheckbox } from './IndeterminateCheckbox';
 
@@ -91,7 +91,7 @@ export function getSelectionColumn<TData>(): ColumnDef<TData, any> {
 
 This component renders an interactive floating toolbar with an `aria-live` region so assistive technologies announce changes to the selected count automatically.
 
-```tsx
+```js
 import React from 'react';
 
 interface BatchActionBarProps {
@@ -159,7 +159,7 @@ export const BatchActionBar: React.FC<BatchActionBarProps> = ({
 
 ### 4. Integration into Table (`SelectableDataTable.tsx`)
 
-```tsx
+```js
 import React, { useMemo, useState } from 'react';
 import {
   useReactTable,
@@ -291,8 +291,8 @@ export function SelectableDataTable() {
 
 ### Key Accessibility Requirements Met
 
-* **`aria-selected="true"` on `<tr>`:** Exposes whether a table row is active/selected to screen reader virtual cursors.
-* **`aria-checked="mixed"`:** Informs screen reader users that a subset of rows is selected when the header checkbox is partially checked.
-* **`role="toolbar"` & `aria-label`:** Structures the floating batch actions as a standard ARIA toolbar container.
-* **`aria-live="polite"` Status:** Dynamically notifies users of selection counter changes without cutting off current screen reader speech.
-* **`getRowId: (row) => row.id`:** Anchors row selections to persistent database IDs rather than transient zero-based row indexes (`0, 1, 2`), preventing wrong row selections across pagination and sort updates.
+- **`aria-selected="true"` on `<tr>`:** Exposes whether a table row is active/selected to screen reader virtual cursors.
+- **`aria-checked="mixed"`:** Informs screen reader users that a subset of rows is selected when the header checkbox is partially checked.
+- **`role="toolbar"` & `aria-label`:** Structures the floating batch actions as a standard ARIA toolbar container.
+- **`aria-live="polite"` Status:** Dynamically notifies users of selection counter changes without cutting off current screen reader speech.
+- **`getRowId: (row) => row.id`:** Anchors row selections to persistent database IDs rather than transient zero-based row indexes (`0, 1, 2`), preventing wrong row selections across pagination and sort updates.

@@ -12,7 +12,7 @@ Because server-rendered HTML and client-rendered JavaScript must produce matchin
 
 ### Correct Usage Example
 
-```tsx
+```js
 import { useId } from "react";
 
 export function LoginForm() {
@@ -46,7 +46,7 @@ Using `useId` for list keys causes major bugs for two reasons:
 
 You cannot call `useId` inside a `.map()` loop because React hooks must never be called inside loops, conditions, or nested functions.
 
-```tsx
+```js
 // ❌ WRONG: Violates the Rules of Hooks!
 function WrongList({ items }: { items: string[] }) {
   return (
@@ -68,7 +68,7 @@ function WrongList({ items }: { items: string[] }) {
 2. **Generated Data IDs:** If generating items client-side, attach a unique ID to the data object when created using `crypto.randomUUID()` or `nanoid`.
 3. **Array Index (Fallback):** Use array index (`key={index}`) **only** as a last resort if the list is static (never reordered, filtered, or mutated).
 
-```tsx
+```js
 // ✅ CORRECT: Using stable data IDs for keys
 function CorrectList({ users }: { users: { id: string; name: string }[] }) {
   return (
@@ -155,7 +155,7 @@ In complex form controls or card components, an input or container often needs t
 
 Using a single `useId()` call, you derive unique child IDs by appending descriptive suffixes:
 
-```tsx
+```js
 import { useId } from "react";
 
 interface FormFieldProps {
@@ -222,7 +222,7 @@ An interactive widget like an accordion requires bi-directional linking:
 - The **toggle button** controls the content panel via `aria-controls`.
 - The **content panel** points back to the button heading via `aria-labelledby`.
 
-```tsx
+```js
 import { useState, useId } from "react";
 
 interface AccordionSectionProps {
@@ -302,8 +302,8 @@ React keys must be tied to your actual data from your database (like `item.datab
 
 The most common use case is binding a `<label>` to an `<input>`, or using `aria-describedby` to link an input to an error message. Hardcoding an ID like `id="password"` breaks if you render that same component twice on the same page. `useId` prevents collisions.
 
-```jsx
-import { useId } from 'react';
+```js
+import { useId } from "react";
 
 function PasswordField() {
   const passwordHintId = useId();
@@ -320,15 +320,14 @@ function PasswordField() {
     </div>
   );
 }
-
 ```
 
 ### Generating IDs for several related elements
 
 If your component has multiple inputs, you **do not** need to call `useId` multiple times. That is inefficient. Instead, call it once and append a descriptive suffix to the string.
 
-```jsx
-import { useId } from 'react';
+```js
+import { useId } from "react";
 
 function RegistrationForm() {
   const id = useId();
@@ -339,7 +338,7 @@ function RegistrationForm() {
         <label htmlFor={`${id}-email`}>Email:</label>
         <input id={`${id}-email`} type="email" />
       </div>
-      
+
       <div>
         <label htmlFor={`${id}-password`}>Password:</label>
         <input id={`${id}-password`} type="password" />
@@ -347,7 +346,6 @@ function RegistrationForm() {
     </form>
   );
 }
-
 ```
 
 ### Specifying a shared prefix for all generated IDs
@@ -356,21 +354,20 @@ If you are embedding multiple independent React applications onto a single HTML 
 
 You can prevent this by passing an `identifierPrefix` when you create the React root.
 
-```jsx
-import { createRoot } from 'react-dom/client';
-import Navbar from './Navbar';
-import Cart from './Cart';
+```js
+import { createRoot } from "react-dom/client";
+import Navbar from "./Navbar";
+import Cart from "./Cart";
 
-const navRoot = createRoot(document.getElementById('nav'), {
-  identifierPrefix: 'nav-app-' // IDs will look like: nav-app-:r0:
+const navRoot = createRoot(document.getElementById("nav"), {
+  identifierPrefix: "nav-app-", // IDs will look like: nav-app-:r0:
 });
 navRoot.render(<Navbar />);
 
-const cartRoot = createRoot(document.getElementById('cart'), {
-  identifierPrefix: 'cart-app-' // IDs will look like: cart-app-:r0:
+const cartRoot = createRoot(document.getElementById("cart"), {
+  identifierPrefix: "cart-app-", // IDs will look like: cart-app-:r0:
 });
 cartRoot.render(<Cart />);
-
 ```
 
 ### Using the same ID prefix on the client and the server
@@ -380,26 +377,24 @@ If you are using Server-Side Rendering (SSR) and you configured an `identifierPr
 **On the Server (`react-dom/server`):**
 
 ```javascript
-import { renderToPipeableStream } from 'react-dom/server';
+import { renderToPipeableStream } from "react-dom/server";
 
 const { pipe } = renderToPipeableStream(<App />, {
-  identifierPrefix: 'my-app-', // Match this!
+  identifierPrefix: "my-app-", // Match this!
   onShellReady() {
     pipe(res);
-  }
+  },
 });
-
 ```
 
 **On the Client (`react-dom/client`):**
 
 ```javascript
-import { hydrateRoot } from 'react-dom/client';
+import { hydrateRoot } from "react-dom/client";
 
-hydrateRoot(document.getElementById('root'), <App />, {
-  identifierPrefix: 'my-app-' // Matches the server perfectly
+hydrateRoot(document.getElementById("root"), <App />, {
+  identifierPrefix: "my-app-", // Matches the server perfectly
 });
-
 ```
 
 ---

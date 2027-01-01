@@ -217,7 +217,7 @@ Even with a delay of zero, the timer callback is scheduled as a task. It cannot 
 
 The **Task Queue** contains tasks waiting to be executed by the Event Loop.
 
-It is commonly called the Macrotask Queue in JavaScript learning materials, although the HTML specification generally uses the term *task queues* and organizes tasks into task sources.
+It is commonly called the Macrotask Queue in JavaScript learning materials, although the HTML specification generally uses the term _task queues_ and organizes tasks into task sources.
 
 Examples of operations that schedule tasks include:
 
@@ -340,7 +340,7 @@ const promise = new Promise((resolve, reject) => {
   resolve("Success");
 });
 
-promise.then(result => {
+promise.then((result) => {
   console.log(result);
 });
 
@@ -372,7 +372,7 @@ Promise.resolve()
 
     return "Hello";
   })
-  .then(value => {
+  .then((value) => {
     console.log(value);
     console.log("Second");
   });
@@ -513,18 +513,18 @@ Both approaches use Promises. `async/await` is syntax that makes asynchronous co
 ```js
 function getUser() {
   return fetch("/api/user")
-    .then(response => {
+    .then((response) => {
       if (!response.ok) {
         throw new Error("Failed to fetch user");
       }
 
       return response.json();
     })
-    .then(user => {
+    .then((user) => {
       console.log(user);
       return user;
     })
-    .catch(error => {
+    .catch((error) => {
       console.error(error);
     });
 }
@@ -880,11 +880,11 @@ The browser handles the network operation, and the Promise returned by `fetch()`
 console.log("Start");
 
 fetch("/api/users")
-  .then(response => response.json())
-  .then(data => {
+  .then((response) => response.json())
+  .then((data) => {
     console.log("Users:", data);
   })
-  .catch(error => {
+  .catch((error) => {
     console.error("Error:", error);
   });
 
@@ -909,7 +909,7 @@ Understanding the Event Loop is important for React developers because React app
 
 ### **Scenario 1: API call and UI update**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Users() {
@@ -944,7 +944,7 @@ function Users() {
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -970,7 +970,7 @@ React's scheduling and batching behavior is more sophisticated than a simple one
 
 ### **Scenario 2: Why does **`setTimeout()`** not guarantee React rendering?**
 
-```jsx
+```js
 function Example() {
   const [count, setCount] = useState(0);
 
@@ -984,11 +984,7 @@ function Example() {
     setCount(2);
   }
 
-  return (
-    <button onClick={handleClick}>
-      {count}
-    </button>
-  );
+  return <button onClick={handleClick}>{count}</button>;
 }
 ```
 
@@ -998,7 +994,7 @@ The timer callback is a separate task, but the exact relationship between React'
 
 ### **Scenario 3: Heavy calculation blocks React UI**
 
-```jsx
+```js
 function Dashboard() {
   function handleClick() {
     const start = performance.now();
@@ -1008,11 +1004,7 @@ function Dashboard() {
     }
   }
 
-  return (
-    <button onClick={handleClick}>
-      Run Calculation
-    </button>
-  );
+  return <button onClick={handleClick}>Run Calculation</button>;
 }
 ```
 
@@ -1028,7 +1020,7 @@ While this calculation runs on the main thread:
 
 React provides `useTransition()` to mark certain state updates as non-urgent.
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function Search() {
@@ -1048,12 +1040,12 @@ function Search() {
     <>
       <input
         value={query}
-        onChange={event => handleSearch(event.target.value)}
+        onChange={(event) => handleSearch(event.target.value)}
       />
 
       {isPending && <p>Updating results...</p>}
 
-      {results.map(item => (
+      {results.map((item) => (
         <p key={item.id}>{item.name}</p>
       ))}
     </>
@@ -1262,9 +1254,9 @@ Synchronous statements A and D run first, then the Promise microtask C, then the
 console.log("Start");\
 \
 async function test() {\
-  console.log("Inside");\
-  await 10;\
-  console.log("After await");\
+ console.log("Inside");\
+ await 10;\
+ console.log("After await");\
 }\
 \
 test();\
@@ -1285,8 +1277,8 @@ The async function starts synchronously. Await suspends its continuation, so End
 **3. What is the output?**
 
 Promise.resolve().then(() => {\
-  console.log("A");\
-  queueMicrotask(() => console.log("B"));\
+ console.log("A");\
+ queueMicrotask(() => console.log("B"));\
 });\
 \
 Promise.resolve().then(() => console.log("C"));\
@@ -1320,4 +1312,3 @@ The Event Loop interrupts the calculation
 Correct answer: The calculation blocks the main thread while it executes
 
 Promise callbacks execute on the JavaScript thread. Long synchronous work blocks normal main-thread rendering.
-

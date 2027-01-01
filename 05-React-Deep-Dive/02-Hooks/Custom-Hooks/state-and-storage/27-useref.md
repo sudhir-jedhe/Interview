@@ -9,7 +9,7 @@
 
    Example:
 
-   ```jsx
+   ```js
    const inputRef = useRef(null);
 
    useEffect(() => {
@@ -24,7 +24,7 @@
 
    Example:
 
-   ```jsx
+   ```js
    const count = useRef(0);
 
    const incrementCount = () => {
@@ -38,7 +38,7 @@
 
    Example:
 
-   ```jsx
+   ```js
    const boxRef = useRef(null);
 
    const startAnimation = () => {
@@ -59,7 +59,7 @@
 
    Example:
 
-   ```jsx
+   ```js
    const [count, setCount] = useState(0);
    const prevCountRef = useRef();
 
@@ -81,7 +81,7 @@
 
    Example:
 
-   ```jsx
+   ```js
    const inputRef = useRef();
 
    const handleSubmit = () => {
@@ -103,7 +103,7 @@
 
    Example:
 
-   ```jsx
+   ```js
    const intervalRef = useRef();
 
    useEffect(() => {
@@ -120,7 +120,7 @@
 
    Example:
 
-   ```jsx
+   ```js
    const renderCount = useRef(0);
    renderCount.current += 1;
 
@@ -132,7 +132,7 @@
 
    Example:
 
-   ```jsx
+   ```js
    const canvasRef = useRef();
 
    useEffect(() => {
@@ -149,7 +149,7 @@
 
    Example:
 
-   ```jsx
+   ```js
    const CustomInput = React.forwardRef((props, ref) => {
      return <input ref={ref} {...props} />;
    });
@@ -175,7 +175,7 @@
 
     Example:
 
-    ```jsx
+    ```js
     const scrollRef = useRef();
 
     const scrollToTop = () => {
@@ -203,7 +203,7 @@
 
    Example:
 
-   ```jsx
+   ```js
    const Button = React.forwardRef((props, ref) => {
      return (
        <button ref={ref} {...props}>
@@ -233,7 +233,7 @@
 
    Example:
 
-   ```jsx
+   ```js
    const CustomInput = React.forwardRef((props, ref) => {
      const inputRef = useRef();
      useImperativeHandle(ref, () => ({

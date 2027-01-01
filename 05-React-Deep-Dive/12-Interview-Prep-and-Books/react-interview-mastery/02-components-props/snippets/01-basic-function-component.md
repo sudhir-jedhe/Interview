@@ -1,6 +1,6 @@
 # Basic Function Component With Destructured Props
 
-```jsx
+```js
 function Greeting({ name }) {
   return <h1>Hello, {name}!</h1>;
 }

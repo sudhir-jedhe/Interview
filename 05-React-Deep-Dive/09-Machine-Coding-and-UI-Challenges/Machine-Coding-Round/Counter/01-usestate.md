@@ -2,8 +2,8 @@ Here is a complete, production-ready React **Counter Application** built using *
 
 ### `CounterAppUseState.jsx`
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 export default function CounterAppUseState() {
   const [count, setCount] = useState(0);
@@ -16,8 +16,12 @@ export default function CounterAppUseState() {
 
   return (
     <div className="max-w-md mx-auto mt-16 p-8 bg-white rounded-2xl shadow-xl border border-gray-100 font-sans text-center">
-      <h1 className="text-2xl font-bold text-gray-800 mb-2">Counter (useState)</h1>
-      <p className="text-xs text-gray-400 mb-6">Local component state management using React hooks.</p>
+      <h1 className="text-2xl font-bold text-gray-800 mb-2">
+        Counter (useState)
+      </h1>
+      <p className="text-xs text-gray-400 mb-6">
+        Local component state management using React hooks.
+      </p>
 
       {/* Display Counter Value */}
       <div className="text-6xl font-extrabold text-blue-600 mb-8 tracking-tight">
@@ -55,7 +59,9 @@ export default function CounterAppUseState() {
       {/* Custom Value Controls */}
       <div className="space-y-3">
         <div className="flex items-center justify-center gap-2">
-          <span className="text-xs text-gray-500 font-medium">Custom Value:</span>
+          <span className="text-xs text-gray-500 font-medium">
+            Custom Value:
+          </span>
           <input
             type="number"
             value={customValue}
@@ -82,5 +88,4 @@ export default function CounterAppUseState() {
     </div>
   );
 }
-
 ```

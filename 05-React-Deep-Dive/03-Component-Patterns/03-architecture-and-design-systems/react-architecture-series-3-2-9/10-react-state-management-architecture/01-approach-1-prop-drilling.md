@@ -2,7 +2,7 @@
 
 Pass props through every component.
 
-```jsx
+```js
 <App account={account}>
   <Dashboard account={account}>
     <AccountSummary account={account} />
@@ -11,4 +11,3 @@ Pass props through every component.
 ```
 
 Suitable for small component trees and explicit data ownership.
-

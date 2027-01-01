@@ -1,6 +1,6 @@
 # Output-Based: useCallback Stale Closure
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 

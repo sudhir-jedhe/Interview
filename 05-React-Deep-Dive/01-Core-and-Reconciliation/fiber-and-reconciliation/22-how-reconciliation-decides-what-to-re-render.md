@@ -24,7 +24,7 @@ A generic tree-diff algorithm runs in $O(n^3)$ time. React reduces this to $O(n)
 
 If the `type` field of an element changes between renders, React treats the subtree as completely incompatible:
 
-```jsx
+```js
 // Render 1
 <div>
   <Counter />
@@ -37,8 +37,8 @@ If the `type` field of an element changes between renders, React treats the subt
 
 ```
 
-* React destroys the old `<div>` and unmounts `<Counter/>`, permanently wiping out all of `<Counter/>`'s local state and DOM nodes.
-* React mounts the new `<section>` and mounts a completely fresh `<Counter/>` with initial state.
+- React destroys the old `<div>` and unmounts `<Counter/>`, permanently wiping out all of `<Counter/>`'s local state and DOM nodes.
+- React mounts the new `<section>` and mounts a completely fresh `<Counter/>` with initial state.
 
 > **Common trap:** Declaring a component inside another component creates a new function reference (`type`) on every parent render, forcing React to tear down and reconstruct the child on every update.
 
@@ -46,15 +46,15 @@ If the `type` field of an element changes between renders, React treats the subt
 
 If the `type` is identical, React preserves the underlying DOM node or Fiber instance:
 
-* **DOM elements (`<div className="foo" />` $\to$ `<div className="bar" />`):** React retains the exact DOM node and mutates only the changed attributes (`className`) via host config operations.
-* **Component elements (`<Profile user="{u1}"/>` $\to$ `<Profile user="{u2}"/>`):** React keeps the existing Fiber node, retains its state, updates its `props`, and executes the component function to see what it returns.
+- **DOM elements (`<div className="foo" />` $\to$ `<div className="bar" />`):** React retains the exact DOM node and mutates only the changed attributes (`className`) via host config operations.
+- **Component elements (`<Profile user="{u1}"/>` $\to$ `<Profile user="{u2}"/>`):** React keeps the existing Fiber node, retains its state, updates its `props`, and executes the component function to see what it returns.
 
 #### Rule C: Keys Match Identity Across Siblings
 
 When diffing children arrays, React iterates through old and new children simultaneously:
 
-* **Without keys (or using array index as key):** React compares nodes by index position (`0` vs `0`, `1` vs `1`). If you prepend an item to the list, every single subsequent sibling has its props updated, leading to unnecessary re-renders and potential input state mismatches.
-* **With stable, unique keys:** React maps previous fibers by key into a Map. It matches nodes by identity, shifting existing DOM nodes with `move` operations instead of destroying or re-initializing them.
+- **Without keys (or using array index as key):** React compares nodes by index position (`0` vs `0`, `1` vs `1`). If you prepend an item to the list, every single subsequent sibling has its props updated, leading to unnecessary re-renders and potential input state mismatches.
+- **With stable, unique keys:** React maps previous fibers by key into a Map. It matches nodes by identity, shifting existing DOM nodes with `move` operations instead of destroying or re-initializing them.
 
 ---
 
@@ -87,9 +87,9 @@ React checks three gates before deciding whether to call a component function or
 
 1. **State Eager Bailout (`Object.is`):** If you call `setState(x)` where `Object.is(current, x) === true`, React exits before even entering the render phase for that component.
 2. **`React.memo` / `shouldComponentUpdate`:** Performs a shallow equality check (`===` on each prop key). If props are identical, React reuses the previous Fiber's output and skips executing that component and its entire sub-tree.
-3. **Same-Element Reference Optimization (`props.children` pattern):** If JSX was created in a parent that did *not* re-render (e.g., passed as `children`), `oldFiber.memoizedProps === newFiber.pendingProps`. Because the object reference in memory is identical, React skips re-rendering the child:
+3. **Same-Element Reference Optimization (`props.children` pattern):** If JSX was created in a parent that did _not_ re-render (e.g., passed as `children`), `oldFiber.memoizedProps === newFiber.pendingProps`. Because the object reference in memory is identical, React skips re-rendering the child:
 
-```jsx
+```js
 function ScrollContainer({ children }) {
   const [pos, setPos] = useState(0); // changing pos won't re-render `children`!
   return <div onScroll={...}>{children}</div>;
@@ -118,10 +118,10 @@ Because a full tree or list diff can easily devolve into $O(N^2)$ or $O(N^3)$ op
 
 Before looking at the passes, note the core pointers:
 
-* **`currentFirstChild`**: Head of the existing linked list of Fiber nodes (`fiber.sibling`).
-* **`newChildren`**: The incoming array of React Elements returned from `render()`.
-* **`newIdx`**: Current loop index iterating through `newChildren`.
-* **`lastPlacedIndex`**: The highest index from the *old* list that has already been retained in relative sequence. It is the core mechanism that decides whether a DOM node can stay where it is or must receive a `Placement` flag (a DOM move).
+- **`currentFirstChild`**: Head of the existing linked list of Fiber nodes (`fiber.sibling`).
+- **`newChildren`**: The incoming array of React Elements returned from `render()`.
+- **`newIdx`**: Current loop index iterating through `newChildren`.
+- **`lastPlacedIndex`**: The highest index from the _old_ list that has already been retained in relative sequence. It is the core mechanism that decides whether a DOM node can stay where it is or must receive a `Placement` flag (a DOM move).
 
 ---
 
@@ -140,7 +140,12 @@ for (; oldFiber !== null && newIdx < newChildren.length; newIdx++) {
   }
 
   // updateSlot checks if keys match
-  const newFiber = updateSlot(returnFiber, oldFiber, newChildren[newIdx], lanes);
+  const newFiber = updateSlot(
+    returnFiber,
+    oldFiber,
+    newChildren[newIdx],
+    lanes,
+  );
 
   // KEY MISMATCH: Break immediately
   if (newFiber === null) {
@@ -155,7 +160,6 @@ for (; oldFiber !== null && newIdx < newChildren.length; newIdx++) {
   // ... link newFiber into work-in-progress list ...
   oldFiber = nextOldFiber;
 }
-
 ```
 
 #### What happens inside `updateSlot`
@@ -178,10 +182,9 @@ if (newIdx === newChildren.length) {
   deleteRemainingChildren(returnFiber, oldFiber);
   return resultingFirstChild;
 }
-
 ```
 
-* React traverses the rest of the `oldFiber` sibling chain and tags each with the `ChildDeletion` effect flag.
+- React traverses the rest of the `oldFiber` sibling chain and tags each with the `ChildDeletion` effect flag.
 
 #### Case B: Old fibers are exhausted, but new array remains (Appends/Insertions)
 
@@ -195,10 +198,9 @@ if (oldFiber === null) {
   }
   return resultingFirstChild;
 }
-
 ```
 
-* React instantiates new Fibers tagged with `Placement` (DOM insertions).
+- React instantiates new Fibers tagged with `Placement` (DOM insertions).
 
 ---
 
@@ -210,13 +212,12 @@ If both `oldFiber !== null` and `newIdx < newChildren.length`, the list underwen
 
 ```javascript
 const existingChildren = mapRemainingChildren(returnFiber, oldFiber);
-
 ```
 
 React iterates through the remaining old fibers and maps them:
 
-* If a fiber has a key: `existingChildren.set(fiber.key, fiber)`
-* If no key: `existingChildren.set(fiber.index, fiber)`
+- If a fiber has a key: `existingChildren.set(fiber.key, fiber)`
+- If no key: `existingChildren.set(fiber.index, fiber)`
 
 #### 2. Reconcile Remaining New Elements Against the Map
 
@@ -228,7 +229,7 @@ for (; newIdx < newChildren.length; newIdx++) {
     returnFiber,
     newIdx,
     newChildren[newIdx],
-    lanes
+    lanes,
   );
 
   if (newFiber !== null) {
@@ -243,8 +244,7 @@ for (; newIdx < newChildren.length; newIdx++) {
 }
 
 // 3. Any old fibers left in the map were never referenced in newChildren -> DELETE
-existingChildren.forEach(child => deleteChild(returnFiber, child));
-
+existingChildren.forEach((child) => deleteChild(returnFiber, child));
 ```
 
 ---
@@ -274,41 +274,40 @@ function placeChild(newFiber, lastPlacedIndex, newIndex) {
     return lastPlacedIndex;
   }
 }
-
 ```
 
 #### Step-by-Step Walkthrough of a Reorder
 
 Consider transforming:
 
-* **Old List**: `[A, B, C, D]` (indices: A:0, B:1, C:2, D:3)
-* **New List**: `[A, C, D, B]`
+- **Old List**: `[A, B, C, D]` (indices: A:0, B:1, C:2, D:3)
+- **New List**: `[A, C, D, B]`
 
 1. **Pass 1:**
 
-* Index 0: `A` matches `A`. Reused. `lastPlacedIndex = 0`.
-* Index 1: `C` vs `B` $\to$ Key mismatch! Pass 1 aborts.
+- Index 0: `A` matches `A`. Reused. `lastPlacedIndex = 0`.
+- Index 1: `C` vs `B` $\to$ Key mismatch! Pass 1 aborts.
 
 1. **Pass 2 (Map created):**
 
-* `existingChildren = { B: fiberB(1), C: fiberC(2), D: fiberD(3) }`
+- `existingChildren = { B: fiberB(1), C: fiberC(2), D: fiberD(3) }`
 
 1. **Looping through remaining new items:**
 
-* **Item `C**` (newIndex = 1):
-* Found in Map. `oldIndex = 2`.
-* Is `oldIndex (2) < lastPlacedIndex (0)`? **No**.
-* Result: No DOM move! `lastPlacedIndex` advances to `2`.
+- **Item `C**` (newIndex = 1):
+- Found in Map. `oldIndex = 2`.
+- Is `oldIndex (2) < lastPlacedIndex (0)`? **No**.
+- Result: No DOM move! `lastPlacedIndex` advances to `2`.
 
-* **Item `D**` (newIndex = 2):
-* Found in Map. `oldIndex = 3`.
-* Is `oldIndex (3) < lastPlacedIndex (2)`? **No**.
-* Result: No DOM move! `lastPlacedIndex` advances to `3`.
+- **Item `D**` (newIndex = 2):
+- Found in Map. `oldIndex = 3`.
+- Is `oldIndex (3) < lastPlacedIndex (2)`? **No**.
+- Result: No DOM move! `lastPlacedIndex` advances to `3`.
 
-* **Item `B**` (newIndex = 3):
-* Found in Map. `oldIndex = 1`.
-* Is `oldIndex (1) < lastPlacedIndex (3)`? **YES**.
-* Result: `newFiberB.flags |= Placement`. React marks **only `B**` to be physically shifted in the real DOM.
+- **Item `B**` (newIndex = 3):
+- Found in Map. `oldIndex = 1`.
+- Is `oldIndex (1) < lastPlacedIndex (3)`? **YES**.
+- Result: `newFiberB.flags |= Placement`. React marks **only `B**` to be physically shifted in the real DOM.
 
 > **Why Prepending Is Costly:**
 > If you prepend an item to `[A, B, C, D]` yielding `[E, A, B, C, D]`, Pass 1 breaks immediately at index 0. `E` is inserted (`lastPlacedIndex = 0`). Then `A` (oldIndex 0) has `0 < 0` (False, sets index to 0). But every subsequent old item retains its order relative to 0.
@@ -321,7 +320,6 @@ During the commit phase—specifically inside `commitMutationEffects` (and funct
 ```javascript
 parentDOMNode.insertBefore(childDOMNode, beforeDOMNode);
 // or parentDOMNode.appendChild(childDOMNode) if beforeDOMNode is null
-
 ```
 
 The fundamental challenge React must solve is finding **`beforeDOMNode`** (the anchor).
@@ -344,7 +342,6 @@ function getHostParentFiber(fiber) {
     parent = parent.return;
   }
 }
-
 ```
 
 Once the host parent fiber is found, its `fiber.stateNode` serves as the `parentDOMNode`.
@@ -358,7 +355,7 @@ To find the exact DOM node to pass as the second argument to `insertBefore`, Rea
 The algorithm performs a traversal over the Fiber linked list (`sibling`, `child`, `return`) while navigating two major hurdles:
 
 1. **Skipping uncommitted / placed nodes**: If a sibling fiber also has the `Placement` flag, its DOM node hasn't been inserted into the document yet (or is about to move), so it **cannot** serve as a stable anchor.
-2. **Drilling through & bubbling out of non-host components**: Custom components, Context providers, and Fragments don't have their own DOM nodes. React must search *inside* them or traverse past them.
+2. **Drilling through & bubbling out of non-host components**: Custom components, Context providers, and Fragments don't have their own DOM nodes. React must search _inside_ them or traverse past them.
 
 Here is the logic adapted directly from React's `ReactFiberCommitWork.js`:
 
@@ -382,12 +379,9 @@ function getHostSibling(fiber) {
     node = node.sibling;
 
     // 3. Drill down if the sibling is NOT a host component
-    while (
-      node.tag !== HostComponent &&
-      node.tag !== HostText
-    ) {
+    while (node.tag !== HostComponent && node.tag !== HostText) {
       // CRITICAL CHECK:
-      // If this sibling node itself is flagged for Placement, it's not in the 
+      // If this sibling node itself is flagged for Placement, it's not in the
       // DOM yet or is in transition—it CANNOT be an anchor. Skip it!
       if (node.flags & Placement) {
         continue findSibling;
@@ -411,7 +405,6 @@ function getHostSibling(fiber) {
     }
   }
 }
-
 ```
 
 ---
@@ -471,14 +464,13 @@ function insertOrAppendPlacementNode(node, before, parent) {
     }
   }
 }
-
 ```
 
 ### Summary of Rules
 
-* If `getHostSibling` returns a DOM node: `parentDOM.insertBefore(newDOM, beforeDOM)`.
-* If `getHostSibling` returns `null`: `parentDOM.appendChild(newDOM)`.
-* Any candidate sibling carrying `flags & Placement` is skipped because it is not yet anchored in its final position in the DOM.
+- If `getHostSibling` returns a DOM node: `parentDOM.insertBefore(newDOM, beforeDOM)`.
+- If `getHostSibling` returns `null`: `parentDOM.appendChild(newDOM)`.
+- Any candidate sibling carrying `flags & Placement` is skipped because it is not yet anchored in its final position in the DOM.
 
 How does React process ChildDeletion flags during the commit phase, and how does it clean up refs and effects?
 
@@ -509,7 +501,6 @@ if (flags & ChildDeletion) {
     }
   }
 }
-
 ```
 
 ---
@@ -537,31 +528,30 @@ React traverses every descendant Fiber under `childToDelete`. The process is sep
 
 Before any DOM nodes are removed or layout cleanups run, React detaches refs to prevent components from mutating nodes during unmount:
 
-* For object refs (`useRef`): `ref.current = null`.
-* For callback refs: React invokes the callback with `null` (`ref(null)`).
-* In React 19: If the ref callback returned a cleanup function on attach, that cleanup function is executed instead.
+- For object refs (`useRef`): `ref.current = null`.
+- For callback refs: React invokes the callback with `null` (`ref(null)`).
+- In React 19: If the ref callback returned a cleanup function on attach, that cleanup function is executed instead.
 
 ```javascript
 function safelyDetachRef(current) {
   const ref = current.ref;
   if (ref !== null) {
-    if (typeof ref === 'function') {
+    if (typeof ref === "function") {
       ref(null); // Or call cleanup in React 19
     } else {
       ref.current = null;
     }
   }
 }
-
 ```
 
 #### Step B: Synchronous Cleanups (`useLayoutEffect` & Lifecycle)
 
 React executes cleanup functions synchronously inside the mutation phase:
 
-* **Function Components**: Runs the return function of **`useLayoutEffect`** (and `useInsertionEffect`).
-* **Class Components**: Calls **`componentWillUnmount()`**.
-* **Errors**: Wrapped in `try...catch` so an error in one component's unmount cleanup doesn't abort the deletion of sibling branches (errors are re-thrown to the nearest Error Boundary).
+- **Function Components**: Runs the return function of **`useLayoutEffect`** (and `useInsertionEffect`).
+- **Class Components**: Calls **`componentWillUnmount()`**.
+- **Errors**: Wrapped in `try...catch` so an error in one component's unmount cleanup doesn't abort the deletion of sibling branches (errors are re-thrown to the nearest Error Boundary).
 
 #### Step C: Queuing Asynchronous Cleanups (`useEffect`)
 
@@ -572,10 +562,9 @@ Instead, it extracts the destroy callback from the hook's effect tag (`HookHasEf
 ```javascript
 // Queued, not executed yet:
 root.pendingPassiveHookEffectsUnmount.push(effect);
-
 ```
 
-These cleanups are executed asynchronously *after* the browser paints the screen, preventing heavy unmount logic from delaying visual updates.
+These cleanups are executed asynchronously _after_ the browser paints the screen, preventing heavy unmount logic from delaying visual updates.
 
 ---
 
@@ -589,12 +578,11 @@ React only invokes `removeChild` on the **nearest top-most Host Components** wit
 function removeChildFromContainer(parentDOM, childDOM) {
   parentDOM.removeChild(childDOM);
 }
-
 ```
 
 #### Example
 
-```jsx
+```js
 // Before unmount:
 <ParentHostDiv>        // <div> (HostComponent)
   <UserProfile>        // FunctionComponent (to be deleted)
@@ -619,12 +607,12 @@ When `<UserProfile>` is unmounted:
 
 Once effects are cleaned up and the host DOM node is detached, React breaks internal Fiber references to allow the JavaScript garbage collector to reclaim memory:
 
-* `fiber.child = null`
-* `fiber.sibling = null`
-* `fiber.return = null`
-* `fiber.stateNode = null`
-* `fiber.memoizedState = null` (detaches hook state closures)
-* `fiber.alternate = null` (severs double-buffering link)
+- `fiber.child = null`
+- `fiber.sibling = null`
+- `fiber.return = null`
+- `fiber.stateNode = null`
+- `fiber.memoizedState = null` (detaches hook state closures)
+- `fiber.alternate = null` (severs double-buffering link)
 
 This prevents memory leaks from closures retaining references to unmounted components or stale props.
 
@@ -640,21 +628,20 @@ Instead of tearing down Fibers and running standard unmount deletions, React tra
 
 When a regular component unmounts:
 
-* React tags the parent with `ChildDeletion`.
-* The child Fiber links (`child`, `sibling`, `return`, `stateNode`, `memoizedState`) are severed for garbage collection.
+- React tags the parent with `ChildDeletion`.
+- The child Fiber links (`child`, `sibling`, `return`, `stateNode`, `memoizedState`) are severed for garbage collection.
 
 Under `<Activity mode="hidden">` (or `<Offscreen mode="hidden">`):
 
-* **No `ChildDeletion` is scheduled.**
-* The child Fiber tree remains fully intact in memory along with all its hook states (`useState`, `useReducer`, `useRef`).
-* React updates the Offscreen fiber's `memoizedState` to reflect its hidden visibility state:
+- **No `ChildDeletion` is scheduled.**
+- The child Fiber tree remains fully intact in memory along with all its hook states (`useState`, `useReducer`, `useRef`).
+- React updates the Offscreen fiber's `memoizedState` to reflect its hidden visibility state:
 
 ```typescript
 type OffscreenState = {
   baseLanes: Lanes;
   // Tracks cache/pool state for subtrees
 };
-
 ```
 
 ---
@@ -672,9 +659,8 @@ Inside `ReactFiberCommitWork.js`, when React detects an Offscreen boundary trans
 function hideInstance(instance) {
   // Sets inline style while saving the original display value
   instance._reactRetryDisplay = instance.style.display;
-  instance.style.display = 'none';
+  instance.style.display = "none";
 }
-
 ```
 
 1. When transitioning back to `mode="visible"`:
@@ -682,9 +668,8 @@ function hideInstance(instance) {
 ```javascript
 function unhideInstance(instance, props) {
   // Restores previous inline display style (e.g. 'flex', 'block', or '')
-  instance.style.display = instance._reactRetryDisplay ?? '';
+  instance.style.display = instance._reactRetryDisplay ?? "";
 }
-
 ```
 
 Because the DOM nodes remain connected to the browser's DOM tree (just with `display: none`), scroll positions, iframe states, video playback buffers, and focus contexts are far easier to restore without layout thrashing.
@@ -707,13 +692,13 @@ Normal render priority           OffscreenLane (idle priority)
 
 #### During Hiding
 
-* React executes the cleanup functions for **`useLayoutEffect`** and **`useEffect`**.
-* Refs remain attached to the existing DOM nodes, but effect-driven listeners (e.g., `window.addEventListener`) are dismantled cleanly.
+- React executes the cleanup functions for **`useLayoutEffect`** and **`useEffect`**.
+- Refs remain attached to the existing DOM nodes, but effect-driven listeners (e.g., `window.addEventListener`) are dismantled cleanly.
 
 #### During Revealing
 
-* React re-runs the setup functions for `useLayoutEffect` and `useEffect` as if the component had just mounted.
-* **Component functions do not need to re-execute from scratch** if props/state haven't changed; React simply reactivates the passive and layout effects.
+- React re-runs the setup functions for `useLayoutEffect` and `useEffect` as if the component had just mounted.
+- **Component functions do not need to re-execute from scratch** if props/state haven't changed; React simply reactivates the passive and layout effects.
 
 ---
 
@@ -737,9 +722,9 @@ The most powerful capability of Offscreen is **prerendering**. If state changes 
 | **Effects**              | Destroyed permanently           | Cleanups run; re-run when unhidden      |
 | **Updates While Hidden** | N/A (cannot update)             | Rendered in background at idle priority |
 
-  How does React use the Offscreen component internally when resolving and suspending Suspense boundaries?
+How does React use the Offscreen component internally when resolving and suspending Suspense boundaries?
 
-  React’s modern `<Suspense>` implementation is built directly on top of the internal **`Offscreen`** component (`OffscreenComponent`, tagged `OffscreenComponent = 14` in Fiber).
+React’s modern `<Suspense>` implementation is built directly on top of the internal **`Offscreen`** component (`OffscreenComponent`, tagged `OffscreenComponent = 14` in Fiber).
 
 In legacy React, suspending discarded the suspended tree and rebuilt it from scratch upon resolution. Under modern Concurrent React, `<Suspense>` wraps its primary children inside an internal `Offscreen` boundary. This allows React to preserve partial work, retain client-side DOM nodes, and prerender resolved content in the background without tearing down existing Fiber state.
 
@@ -749,11 +734,10 @@ In legacy React, suspending discarded the suspended tree and rebuilt it from scr
 
 When you write:
 
-```jsx
+```js
 <Suspense fallback={<Spinner />}>
   <UserProfile />
 </Suspense>
-
 ```
 
 React constructs a two-branched Fiber structure beneath the `SuspenseComponent` Fiber:
@@ -770,8 +754,8 @@ React constructs a two-branched Fiber structure beneath the `SuspenseComponent` 
 
 ```
 
-* **The Primary Tree** lives inside an implicit `OffscreenComponent`.
-* **The Fallback Tree** sits alongside it as a conditional sibling.
+- **The Primary Tree** lives inside an implicit `OffscreenComponent`.
+- **The Fallback Tree** sits alongside it as a conditional sibling.
 
 ---
 
@@ -794,12 +778,12 @@ During re-render of the Suspense boundary:
 
 #### C. Preserving Existing DOM (If Already Mounted)
 
-If `<UserProfile>` was *already* visible on screen before suspending (e.g., during an in-place mutation or navigation without `startTransition`):
+If `<UserProfile>` was _already_ visible on screen before suspending (e.g., during an in-place mutation or navigation without `startTransition`):
 
-* React does **not** call `parentDOM.removeChild()`.
-* The mutation phase iterates down the `OffscreenComponent` and applies **`hideInstance()`** (`style.display = "none"`) to the top-level host nodes.
-* Cleanups for `useLayoutEffect` and `useEffect` run to disconnect timers/listeners.
-* Local state (`useState`, `useRef`, scroll state, input focus) is **retained in the Fiber tree**.
+- React does **not** call `parentDOM.removeChild()`.
+- The mutation phase iterates down the `OffscreenComponent` and applies **`hideInstance()`** (`style.display = "none"`) to the top-level host nodes.
+- Cleanups for `useLayoutEffect` and `useEffect` run to disconnect timers/listeners.
+- Local state (`useState`, `useRef`, scroll state, input focus) is **retained in the Fiber tree**.
 
 ---
 
@@ -821,8 +805,8 @@ Once the suspended data is ready and the background work completes:
 2. **Unmounting the Fallback:** React tags the fallback tree (`<Spinner/>`) with `ChildDeletion`, removing it from the DOM.
 3. **Unhiding the Host Instances:**
 
-* React calls `unhideInstance()` on the top-level DOM nodes in the `OffscreenComponent`, restoring their original `display` CSS property.
-* If new DOM nodes were generated while suspended, React inserts them via `commitPlacement`.
+- React calls `unhideInstance()` on the top-level DOM nodes in the `OffscreenComponent`, restoring their original `display` CSS property.
+- If new DOM nodes were generated while suspended, React inserts them via `commitPlacement`.
 
 1. **Re-attaching Effects:** React runs the setup functions for `useLayoutEffect` and `useEffect` across the primary tree.
 
@@ -858,11 +842,10 @@ try {
 } finally {
   ReactSharedInternals.ReactCurrentBatchConfig.transition = prevTransition;
 }
-
 ```
 
-* **Urgent Update (`SyncLane` / `InputContinuousLane`):** Must commit synchronously or in the current microtask. React cannot wait for promises.
-* **Transition Update (`TransitionLane1` ... `TransitionLane16`):** Non-urgent. React treats the incoming tree as a speculative draft.
+- **Urgent Update (`SyncLane` / `InputContinuousLane`):** Must commit synchronously or in the current microtask. React cannot wait for promises.
+- **Transition Update (`TransitionLane1` ... `TransitionLane16`):** Non-urgent. React treats the incoming tree as a speculative draft.
 
 ---
 
@@ -888,20 +871,19 @@ function shouldCaptureSuspense(workInProgress, currentLanes) {
   // 3. Urgent update -> Capture immediately and display fallback
   return true;
 }
-
 ```
 
-* **If `shouldCaptureSuspense` returns `true` (Urgent):**
-* Sets `workInProgress.flags |= DidCapture`.
-* Switches the child `OffscreenComponent` to `mode="hidden"`.
-* Renders and mounts the fallback spinner.
-* Commits the fallback to the screen immediately.
+- **If `shouldCaptureSuspense` returns `true` (Urgent):**
+- Sets `workInProgress.flags |= DidCapture`.
+- Switches the child `OffscreenComponent` to `mode="hidden"`.
+- Renders and mounts the fallback spinner.
+- Commits the fallback to the screen immediately.
 
-* **If `shouldCaptureSuspense` returns `false` (Transition):**
-* `DidCapture` is **not** set.
-* The `OffscreenComponent` remains in `mode="visible"`.
-* The fallback is **not** mounted.
-* React tells the work loop: **"This render tree is suspended. Do not commit it to the real DOM."**
+- **If `shouldCaptureSuspense` returns `false` (Transition):**
+- `DidCapture` is **not** set.
+- The `OffscreenComponent` remains in `mode="visible"`.
+- The fallback is **not** mounted.
+- React tells the work loop: **"This render tree is suspended. Do not commit it to the real DOM."**
 
 ---
 
@@ -915,7 +897,6 @@ Because the transition render did not capture the suspension into a fallback, Re
 
 ```javascript
 promise.then(pingSuspenseBoundary, pingSuspenseBoundary);
-
 ```
 
 1. **Retry on Transition Lane:** When the promise resolves, `pingSuspenseBoundary` wakes up the scheduler. React resumes or restarts rendering the work-in-progress tree on that exact same `TransitionLane`.
@@ -937,7 +918,7 @@ The user experiences a seamless transition: **Old View $\to$ New View**, complet
 ### Summary Comparison
 
 | Aspect                     | Urgent Update (`setState`)                    | Transition Update (`startTransition`)        |
-| -------------------------- | --------------------------------------------- | -------------------------------------------- |
+| -------------------------- | --------------------------------------------- | -------------------------------------------- | ----------------------------- |
 | **Scheduler Priority**     | High / Urgent (`SyncLane`)                    | Low / Non-blocking (`TransitionLane`)        |
 | **On Suspend**             | Captures immediately (`flags                  | = DidCapture`)                               | Defers capture; pauses commit |
 | **Inner `Offscreen` Mode** | Switched to `mode="hidden"` (`display: none`) | Stays `mode="visible"` in memory             |
@@ -964,15 +945,14 @@ function markUpdateLaneFromFiberToRoot(root, updateLane) {
   // Compute when this transition MUST finish
   const currentTime = now();
   const expirationTime = computeExpirationTime(updateLane, currentTime);
-  
+
   // Track the expiration timestamp on the root
   markRootUpdated(root, updateLane, expirationTime);
 }
-
 ```
 
-* **Urgent inputs (`InputContinuousLane`):** Have short timeouts (typically 250ms).
-* **Transitions (`TransitionLanes`):** Have long timeouts (typically 5,000ms).
+- **Urgent inputs (`InputContinuousLane`):** Have short timeouts (typically 250ms).
+- **Transitions (`TransitionLanes`):** Have long timeouts (typically 5,000ms).
 
 As long as the current time is less than the expiration timestamp, the transition yields to any urgent incoming work.
 
@@ -1000,7 +980,6 @@ function getNextLanes(root, wipLanes) {
   // 2. Otherwise, return the highest priority pending lanes (e.g., user inputs)
   return getHighestPriorityLanes(pendingLanes);
 }
-
 ```
 
 Inside `checkForExpiredLanes`:
@@ -1025,7 +1004,6 @@ Under normal concurrent conditions, React checks `shouldYield()` to surrender th
 while (workInProgress !== null && !shouldYield()) {
   performUnitOfWork(workInProgress);
 }
-
 ```
 
 When rendering an **expired lane**, React deliberately bypasses the `shouldYield()` check:
@@ -1038,7 +1016,6 @@ if (includesExpiredLane(root, lanes)) {
     performUnitOfWork(workInProgress);
   } while (workInProgress !== null);
 }
-
 ```
 
 React enters a synchronous blocking loop to force the transition to finish and commit to the DOM. If a user continues typing at this moment, their keystroke is briefly delayed while the starved transition completes. This intentional trade-off accepts a momentary dropped frame to prevent the interface state from falling infinitely behind.
@@ -1088,11 +1065,11 @@ To yield control back to the browser and immediately pick up where it left off, 
 
 When designing cooperative multitasking, React evaluated several browser scheduling primitives:
 
-* **`setTimeout(fn, 0)`**: Clamped to a mandatory minimum delay of **4ms** after nested calls (HTML spec). Wasting 4ms every single time-slice destroys rendering budgets on a 60Hz (16.6ms) or 120Hz (8.3ms) display.
-* **`requestAnimationFrame`**: Fired only once per frame *before* layout and paint. It is coupled to the display refresh cycle and cannot be used to yield and resume repeatedly within the same frame.
-* **`requestIdleCallback`**: Unpredictable execution frequencies (can be starved for hundreds of milliseconds under active user input) and has poor cross-browser support (notably missing in older Safari).
-* **Microtasks (`queueMicrotask` / `Promise.resolve()`):** Run immediately after the current call stack before returning control to the browser. Yielding via a microtask **does not allow the browser to paint or accept user input**, defeating the entire purpose of yielding.
-* **`MessageChannel`**: A **macro-task** mechanism that has **zero artificial clamping delay**, fires immediately after the browser finishes its layout/paint/event cycle, and runs consistently across all modern environments.
+- **`setTimeout(fn, 0)`**: Clamped to a mandatory minimum delay of **4ms** after nested calls (HTML spec). Wasting 4ms every single time-slice destroys rendering budgets on a 60Hz (16.6ms) or 120Hz (8.3ms) display.
+- **`requestAnimationFrame`**: Fired only once per frame _before_ layout and paint. It is coupled to the display refresh cycle and cannot be used to yield and resume repeatedly within the same frame.
+- **`requestIdleCallback`**: Unpredictable execution frequencies (can be starved for hundreds of milliseconds under active user input) and has poor cross-browser support (notably missing in older Safari).
+- **Microtasks (`queueMicrotask` / `Promise.resolve()`):** Run immediately after the current call stack before returning control to the browser. Yielding via a microtask **does not allow the browser to paint or accept user input**, defeating the entire purpose of yielding.
+- **`MessageChannel`**: A **macro-task** mechanism that has **zero artificial clamping delay**, fires immediately after the browser finishes its layout/paint/event cycle, and runs consistently across all modern environments.
 
 ---
 
@@ -1119,7 +1096,6 @@ function requestHostCallback(callback) {
     port2.postMessage(null);
   }
 }
-
 ```
 
 ---
@@ -1143,7 +1119,6 @@ function shouldYieldToHost() {
   // 5ms exceeded: yield control back to browser!
   return true;
 }
-
 ```
 
 ---
@@ -1159,7 +1134,7 @@ function performWorkUntilDeadline() {
   if (scheduledHostCallback !== null) {
     const currentTime = exports.unstable_now();
     startTime = currentTime; // Reset clock for this 5ms slice
-    
+
     let hasMoreWork = true;
     try {
       // Execute React's work loop (workLoopConcurrent)
@@ -1177,7 +1152,6 @@ function performWorkUntilDeadline() {
     isMessageLoopRunning = false;
   }
 }
-
 ```
 
 ---

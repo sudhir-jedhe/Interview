@@ -4,7 +4,7 @@ An accessible, production-ready React Checkout Stepper component covering **Cust
 
 ### Component Implementation
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 interface CheckoutData {
@@ -570,15 +570,19 @@ A better flow is:
 1. **Customer information**
 
    Collect and validate customer details.
+
 2. **Shipping information**
 
    Collect and validate the delivery address.
+
 3. **Payment information**
 
    Collect payment details through a payment provider and obtain a payment-method token.
+
 4. **Review and place order**
 
    Show a summary and ask the user to confirm the order.
+
 5. **Order confirmation**
 
    Display the order ID and the actual status returned by the backend.
@@ -619,14 +623,14 @@ const INITIAL_DATA: CheckoutData = {
   customer: {
     name: "",
     email: "",
-    phone: ""
+    phone: "",
   },
   shipping: {
     address: "",
     city: "",
-    postalCode: ""
+    postalCode: "",
   },
-  paymentMethodId: ""
+  paymentMethodId: "",
 };
 ```
 
@@ -642,9 +646,7 @@ Your existing code:
 
 ```typescript
 if (currentStep === 2) {
-  setOrderId(
-    `ORD-${Math.floor(100000 + Math.random() * 900000)}`
-  );
+  setOrderId(`ORD-${Math.floor(100000 + Math.random() * 900000)}`);
 }
 
 setCurrentStep((prev) => Math.min(prev + 1, 3));
@@ -680,22 +682,22 @@ const handlePlaceOrder = async () => {
       {
         customer: formData.customer,
         shipping: formData.shipping,
-        paymentMethodId: formData.paymentMethodId
+        paymentMethodId: formData.paymentMethodId,
       },
       {
-        idempotencyKey: idempotencyKeyRef.current
-      }
+        idempotencyKey: idempotencyKeyRef.current,
+      },
     );
 
     setOrder({
       orderId: response.orderId,
-      status: response.status
+      status: response.status,
     });
 
     setCurrentStep(3);
   } catch (error) {
     setErrors({
-      form: "We couldn't confirm your order. Please check its status before retrying."
+      form: "We couldn't confirm your order. Please check its status before retrying.",
     });
   } finally {
     submittingRef.current = false;

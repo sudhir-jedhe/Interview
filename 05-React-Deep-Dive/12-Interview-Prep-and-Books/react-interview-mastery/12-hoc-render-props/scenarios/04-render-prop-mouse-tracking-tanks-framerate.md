@@ -4,7 +4,7 @@ A component using the render-props pattern (`<MouseTracker>{(pos) => <Cursor {..
 
 **Approach:** The render-prop function itself is fine — the real issue is that `Cursor` receives a fresh position on every mouse-move event, which is legitimately supposed to update it. If the actual requirement is to throttle visual updates rather than track every pixel, throttle inside the provider:
 
-```jsx
+```js
 function MouseTracker({ children }) {
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const frame = useRef(null);

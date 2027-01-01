@@ -40,7 +40,7 @@ export function calculateClamp(
   maxPx: number,
   minVw = 375,
   maxVw = 1280,
-  rootFont = 16
+  rootFont = 16,
 ): string {
   if (minPx === maxPx) {
     return `${(minPx / rootFont).toFixed(4)}rem`;
@@ -85,7 +85,7 @@ export function generateFluidTokens(options: GeneratorOptions) {
         config.maxPx,
         minViewport,
         maxViewport,
-        rootFontSize
+        rootFontSize,
       );
       lines.push(`  --spacing-${name}: ${clampValue};`);
     }
@@ -101,7 +101,7 @@ export function generateFluidTokens(options: GeneratorOptions) {
         config.maxPx,
         minViewport,
         maxViewport,
-        rootFontSize
+        rootFontSize,
       );
 
       lines.push(`  --text-${name}: ${clampValue};`);
@@ -109,7 +109,9 @@ export function generateFluidTokens(options: GeneratorOptions) {
         lines.push(`  --text-${name}--line-height: ${config.lineHeight};`);
       }
       if (config.letterSpacing !== undefined) {
-        lines.push(`  --text-${name}--letter-spacing: ${config.letterSpacing};`);
+        lines.push(
+          `  --text-${name}--letter-spacing: ${config.letterSpacing};`,
+        );
       }
     }
   }
@@ -132,15 +134,15 @@ export function generateFluidTokens(options: GeneratorOptions) {
 
 const SPACING_SCALE: Record<string, FluidSpacingConfig> = {
   // Component Insets & Micro-gaps
-  "fluid-xs": { minPx: 4, maxPx: 8 },      // e.g. badge & button padding
-  "fluid-sm": { minPx: 8, maxPx: 14 },     // card internal padding
-  "fluid-md": { minPx: 16, maxPx: 24 },    // standard layout gap
-  "fluid-lg": { minPx: 24, maxPx: 40 },    // grid column gaps
-  "fluid-xl": { minPx: 32, maxPx: 64 },    // card section spacing
+  "fluid-xs": { minPx: 4, maxPx: 8 }, // e.g. badge & button padding
+  "fluid-sm": { minPx: 8, maxPx: 14 }, // card internal padding
+  "fluid-md": { minPx: 16, maxPx: 24 }, // standard layout gap
+  "fluid-lg": { minPx: 24, maxPx: 40 }, // grid column gaps
+  "fluid-xl": { minPx: 32, maxPx: 64 }, // card section spacing
 
   // Macro Layout & Section Spacing
-  "fluid-2xl": { minPx: 48, maxPx: 96 },   // section block spacing
-  "fluid-3xl": { minPx: 64, maxPx: 144 },  // hero section padding
+  "fluid-2xl": { minPx: 48, maxPx: 96 }, // section block spacing
+  "fluid-3xl": { minPx: 64, maxPx: 144 }, // hero section padding
 
   // Page Gutters & Container Padding
   "fluid-gutter": { minPx: 16, maxPx: 48 }, // container px (horizontal gutters)
@@ -149,9 +151,24 @@ const SPACING_SCALE: Record<string, FluidSpacingConfig> = {
 const TYPOGRAPHY_SCALE: Record<string, FluidTypographyConfig> = {
   "fluid-sm": { minPx: 13, maxPx: 14, lineHeight: 1.45 },
   "fluid-base": { minPx: 15, maxPx: 18, lineHeight: 1.6 },
-  "fluid-lg": { minPx: 18, maxPx: 22, lineHeight: 1.35, letterSpacing: "-0.01em" },
-  "fluid-2xl": { minPx: 24, maxPx: 34, lineHeight: 1.2, letterSpacing: "-0.02em" },
-  "fluid-hero": { minPx: 40, maxPx: 80, lineHeight: 1.02, letterSpacing: "-0.035em" },
+  "fluid-lg": {
+    minPx: 18,
+    maxPx: 22,
+    lineHeight: 1.35,
+    letterSpacing: "-0.01em",
+  },
+  "fluid-2xl": {
+    minPx: 24,
+    maxPx: 34,
+    lineHeight: 1.2,
+    letterSpacing: "-0.02em",
+  },
+  "fluid-hero": {
+    minPx: 40,
+    maxPx: 80,
+    lineHeight: 1.02,
+    letterSpacing: "-0.035em",
+  },
 };
 
 // Execute Build
@@ -163,7 +180,6 @@ generateFluidTokens({
   typographyTokens: TYPOGRAPHY_SCALE,
   outputPath: "src/styles/fluid-tokens.css",
 });
-
 ```
 
 ---
@@ -201,7 +217,6 @@ Running `npx tsx scripts/generate-fluid-tokens.ts` generates:
   --text-fluid-hero--line-height: 1.02;
   --text-fluid-hero--letter-spacing: -0.035em;
 }
-
 ```
 
 ---
@@ -222,7 +237,7 @@ Declaring `--spacing-fluid-*` inside `@theme` unlocks the token across all spaci
 
 ### Step 4: Component Implementation Example
 
-```tsx
+```js
 // components/HeroSection.tsx
 export function HeroSection() {
   return (
@@ -230,14 +245,14 @@ export function HeroSection() {
     <section className="mx-auto max-w-7xl px-fluid-gutter py-fluid-3xl">
       {/* Fluid grid gap that scales from 16px to 40px */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-fluid-lg items-center">
-        
         {/* Fluid vertical stack spacing */}
         <div className="flex flex-col gap-fluid-md">
           <h1 className="text-fluid-hero font-black text-slate-900 dark:text-white">
             Seamless layouts.
           </h1>
           <p className="text-fluid-base text-slate-600 dark:text-slate-300">
-            Container padding, internal card margins, and typography scale proportionally across viewports.
+            Container padding, internal card margins, and typography scale
+            proportionally across viewports.
           </p>
         </div>
 
@@ -245,13 +260,12 @@ export function HeroSection() {
         <div className="p-fluid-lg rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col gap-fluid-sm">
           <h3 className="text-fluid-2xl font-bold">Responsive Card</h3>
           <p className="text-fluid-sm text-slate-500">
-            Card padding scales smoothly between 24px on mobile and 40px on desktop screens.
+            Card padding scales smoothly between 24px on mobile and 40px on
+            desktop screens.
           </p>
         </div>
-
       </div>
     </section>
   );
 }
-
 ```

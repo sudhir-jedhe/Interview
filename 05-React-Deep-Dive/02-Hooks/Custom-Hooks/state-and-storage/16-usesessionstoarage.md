@@ -1,6 +1,6 @@
 Here is a production-ready `useSessionStorage` React hook. It mirrors the design of `useLocalStorage`, with initial SSR safety, function updater support, error handling, and same-tab synchronization across multiple components.
 
-```jsx
+```js
 import { useState, useEffect, useCallback, useRef } from "react";
 
 /**
@@ -47,7 +47,7 @@ export function useSessionStorage(key, initialValue) {
     (value) => {
       if (typeof window === "undefined") {
         console.warn(
-          `Tried setting sessionStorage key "${key}" even though window is not defined`
+          `Tried setting sessionStorage key "${key}" even though window is not defined`,
         );
         return;
       }
@@ -63,7 +63,7 @@ export function useSessionStorage(key, initialValue) {
           window.dispatchEvent(
             new CustomEvent("session-storage", {
               detail: { key, newValue },
-            })
+            }),
           );
 
           return newValue;
@@ -72,7 +72,7 @@ export function useSessionStorage(key, initialValue) {
         console.warn(`Error setting sessionStorage key "${key}":`, error);
       }
     },
-    [key]
+    [key],
   );
 
   // Sync state across component instances within the same session/tab
@@ -95,7 +95,6 @@ export function useSessionStorage(key, initialValue) {
 
   return [storedValue, setValue];
 }
-
 ```
 
 ---
@@ -104,7 +103,7 @@ export function useSessionStorage(key, initialValue) {
 
 #### 1. Session Form Draft (Cleared when tab closes)
 
-```jsx
+```js
 function CheckoutForm() {
   const [formData, setFormData] = useSessionStorage("checkout_draft", {
     name: "",
@@ -135,12 +134,11 @@ function CheckoutForm() {
     </form>
   );
 }
-
 ```
 
 #### 2. Temporary Auth Token or Step Index
 
-```jsx
+```js
 function MultiStepWizard() {
   const [step, setStep] = useSessionStorage("wizard_step", 1);
 
@@ -152,14 +150,13 @@ function MultiStepWizard() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Session Lifecycle Scope:** Values persist through page refreshes, but clear automatically when the tab or window closes (unlike `localStorage`).
-* **Same-Tab Syncing:** Dispatches a custom `session-storage` event so multiple components on the same page stay synchronized (browser `storage` events don't natively trigger for `sessionStorage` in the same window).
-* **Functional Updater Support:** Supports function updates like `setValue(prev => prev + 1)`.
-* **SSR & Hydration Safe:** Safely handles server-side execution without causing Next.js or Remix hydration warnings.
+- **Session Lifecycle Scope:** Values persist through page refreshes, but clear automatically when the tab or window closes (unlike `localStorage`).
+- **Same-Tab Syncing:** Dispatches a custom `session-storage` event so multiple components on the same page stay synchronized (browser `storage` events don't natively trigger for `sessionStorage` in the same window).
+- **Functional Updater Support:** Supports function updates like `setValue(prev => prev + 1)`.
+- **SSR & Hydration Safe:** Safely handles server-side execution without causing Next.js or Remix hydration warnings.

@@ -1,6 +1,6 @@
 # Output-Based: Do `Card` components re-render when a new array reference has the same items in the same order?
 
-```jsx
+```js
 function Board({ cards }) {
   return (
     <>

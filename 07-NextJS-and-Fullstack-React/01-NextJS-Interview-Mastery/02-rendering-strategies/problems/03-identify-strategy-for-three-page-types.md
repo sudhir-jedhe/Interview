@@ -8,7 +8,7 @@ For each of the following, write the route implementation using the correct rend
 
 ### 1. Blog post — ISR
 
-```tsx
+```js
 // app/blog/[slug]/page.tsx
 //
 // Justification: content is identical for every reader and changes
@@ -39,14 +39,14 @@ export default async function BlogPost({ params }: { params: { slug: string } })
 
 ### 2. Live stock ticker — CSR (island inside a static shell)
 
-```tsx
+```js
 // app/ticker/page.tsx
 //
 // Justification: price data changes multiple times per second and is
 // meaningless if cached — no server rendering strategy can keep pace
 // with that freshness requirement. Server-render the static shell
 // (page chrome) and let a Client Component own the live subscription.
-import { LiveTicker } from './LiveTicker'
+import { LiveTicker } from "./LiveTicker";
 
 export default function TickerPage() {
   return (
@@ -54,11 +54,11 @@ export default function TickerPage() {
       <h1>Live Market Ticker</h1>
       <LiveTicker symbol="ACME" />
     </div>
-  )
+  );
 }
 ```
 
-```tsx
+```js
 // app/ticker/LiveTicker.tsx
 'use client'
 import { useEffect, useState } from 'react'
@@ -78,7 +78,7 @@ export function LiveTicker({ symbol }: { symbol: string }) {
 
 ### 3. Marketing landing page — SSG
 
-```tsx
+```js
 // app/(marketing)/page.tsx
 //
 // Justification: identical content for every visitor, changes only on
@@ -86,7 +86,9 @@ export function LiveTicker({ symbol }: { symbol: string }) {
 // directly tied to conversion rate. No personalization, no live data —
 // there's no reason to pay any per-request rendering cost.
 export default async function LandingPage() {
-  const copy = await fetch('https://cms.example.com/landing').then((r) => r.json())
+  const copy = await fetch("https://cms.example.com/landing").then((r) =>
+    r.json(),
+  );
 
   return (
     <main>
@@ -94,7 +96,7 @@ export default async function LandingPage() {
       <p>{copy.subheadline}</p>
       <a href="/signup">{copy.ctaText}</a>
     </main>
-  )
+  );
 }
 ```
 

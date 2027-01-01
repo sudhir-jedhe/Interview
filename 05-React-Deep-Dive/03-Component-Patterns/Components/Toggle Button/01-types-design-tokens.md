@@ -15,10 +15,16 @@ It covers:
 
 ```typescript
 // types/toggleButton.ts
-import React from 'react';
+import React from "react";
 
-export type ToggleButtonSize = 'sm' | 'md' | 'lg';
-export type ToggleButtonColor = 'primary' | 'secondary' | 'success' | 'error' | 'warning' | 'standard';
+export type ToggleButtonSize = "sm" | "md" | "lg";
+export type ToggleButtonColor =
+  | "primary"
+  | "secondary"
+  | "success"
+  | "error"
+  | "warning"
+  | "standard";
 
 export interface ToggleButtonPalette {
   main: string;
@@ -30,56 +36,55 @@ export interface ToggleButtonPalette {
 
 export const TOGGLE_PALETTES: Record<ToggleButtonColor, ToggleButtonPalette> = {
   standard: {
-    main: '#0f172a',
-    selectedBg: '#f1f5f9',
-    selectedHoverBg: '#e2e8f0',
-    selectedText: '#0f172a',
-    border: '#cbd5e1',
+    main: "#0f172a",
+    selectedBg: "#f1f5f9",
+    selectedHoverBg: "#e2e8f0",
+    selectedText: "#0f172a",
+    border: "#cbd5e1",
   },
   primary: {
-    main: '#2563eb',
-    selectedBg: '#eff6ff',
-    selectedHoverBg: '#dbeafe',
-    selectedText: '#1d4ed8',
-    border: '#bfdbfe',
+    main: "#2563eb",
+    selectedBg: "#eff6ff",
+    selectedHoverBg: "#dbeafe",
+    selectedText: "#1d4ed8",
+    border: "#bfdbfe",
   },
   secondary: {
-    main: '#475569',
-    selectedBg: '#f8fafc',
-    selectedHoverBg: '#f1f5f9',
-    selectedText: '#334155',
-    border: '#cbd5e1',
+    main: "#475569",
+    selectedBg: "#f8fafc",
+    selectedHoverBg: "#f1f5f9",
+    selectedText: "#334155",
+    border: "#cbd5e1",
   },
   success: {
-    main: '#16a34a',
-    selectedBg: '#f0fdf4',
-    selectedHoverBg: '#dcfce7',
-    selectedText: '#15803d',
-    border: '#bbf7d0',
+    main: "#16a34a",
+    selectedBg: "#f0fdf4",
+    selectedHoverBg: "#dcfce7",
+    selectedText: "#15803d",
+    border: "#bbf7d0",
   },
   error: {
-    main: '#dc2626',
-    selectedBg: '#fef2f2',
-    selectedHoverBg: '#fee2e2',
-    selectedText: '#b91c1c',
-    border: '#fecaca',
+    main: "#dc2626",
+    selectedBg: "#fef2f2",
+    selectedHoverBg: "#fee2e2",
+    selectedText: "#b91c1c",
+    border: "#fecaca",
   },
   warning: {
-    main: '#d97706',
-    selectedBg: '#fffbeb',
-    selectedHoverBg: '#fef3c7',
-    selectedText: '#b45309',
-    border: '#fde68a',
+    main: "#d97706",
+    selectedBg: "#fffbeb",
+    selectedHoverBg: "#fef3c7",
+    selectedText: "#b45309",
+    border: "#fde68a",
   },
 };
-
 ```
 
 ---
 
 ### 2. Context & Headless Group Engine
 
-```tsx
+```js
 // context/ToggleButtonGroupContext.tsx
 import React, { createContext, useContext } from 'react';
 import { ToggleButtonSize, ToggleButtonColor } from '../types/toggleButton';
@@ -104,7 +109,7 @@ export const useToggleButtonGroup = () => useContext(ToggleButtonGroupContext);
 
 ### 3. Core `ToggleButton` Component
 
-```tsx
+```js
 // components/ToggleButton.tsx
 import React from 'react';
 import { useToggleButtonGroup } from '../context/ToggleButtonGroupContext';
@@ -238,7 +243,7 @@ ToggleButton.displayName = 'ToggleButton';
 
 ### 4. `ToggleButtonGroup` (Keyboard Roving TabIndex & Modes)
 
-```tsx
+```js
 // components/ToggleButtonGroup.tsx
 import React, { useRef, useId } from 'react';
 import { ToggleButtonGroupContext } from '../context/ToggleButtonGroupContext';
@@ -406,7 +411,7 @@ export const ToggleButtonGroup: React.FC<ToggleButtonGroupProps> = ({
 
 ### 5. Interactive Demo Showcase (All Features)
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { ToggleButtonGroup } from './components/ToggleButtonGroup';
@@ -601,7 +606,7 @@ const statusNoteStyle: React.CSSProperties = {
 ### Key Technical Details
 
 | Feature                        | Implementation Mechanism                                                                                                                                                                      |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
 | **Exclusive vs Multiple**      | `exclusive={true}` treats `value` as a primitive scalar (`string                                                                                                                              | number   | null`), while multiple mode maintains an array of items (`any[]`). |
 | **Enforce Value Set**          | Intercepts click events and blocks state changes when the user attempts to deselect the sole remaining active item.                                                                           |
 | **Seamless Border Merging**    | Uses CSS sibling selectors (`margin-left: -1px` for horizontal, `margin-top: -1px` for vertical) when `spacing={0}`, elevating active/focused elements with `z-index: 2` to prevent clipping. |

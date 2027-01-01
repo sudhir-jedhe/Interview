@@ -12,16 +12,15 @@ However, `useReducer` offers distinct **architectural and optimization advantage
 
 The `dispatch` function returned by `useReducer` is guaranteed by React to be identity-stable across re-renders (it never changes).
 
-* **With `useState`:** When passing callback functions down to child components, you often pass inline handlers or functions defined inside the component. If you forget to wrap them in `useCallback`, child components wrapped in `React.memo` will re-render needlessly.
-* **With `useReducer`:** You can safely pass `dispatch` down through deep component trees (or via Context) without worrying about `useCallback` dependencies.
+- **With `useState`:** When passing callback functions down to child components, you often pass inline handlers or functions defined inside the component. If you forget to wrap them in `useCallback`, child components wrapped in `React.memo` will re-render needlessly.
+- **With `useReducer`:** You can safely pass `dispatch` down through deep component trees (or via Context) without worrying about `useCallback` dependencies.
 
-```jsx
+```js
 // Parent Component
 const [state, dispatch] = useReducer(reducer, initialState);
 
 // 'dispatch' never changes, so Child won't re-render if wrapped in React.memo
 return <Child dispatch={dispatch} />;
-
 ```
 
 #### 2. Avoiding Stale Closures in Complex Callbacks
@@ -30,15 +29,14 @@ When an update depends on multiple existing state variables or previous states, 
 
 With `useReducer`, state transitions are decoupled from the action triggers. The reducer function always receives the **latest state** as its first argument when invoked, eliminating stale closure bugs.
 
-```jsx
+```js
 // useState approach: Requires both 'count' and 'step' in callback dependencies
 const increment = useCallback(() => {
-  setCount(c => c + step);
+  setCount((c) => c + step);
 }, [step]); // Recreated whenever 'step' changes
 
 // useReducer approach: Dispatch is static; reducer accesses current state cleanly
-const increment = () => dispatch({ type: 'INCREMENT' });
-
+const increment = () => dispatch({ type: "INCREMENT" });
 ```
 
 #### 3. Bypassing Re-renders via Early Return
@@ -48,14 +46,13 @@ Inside a reducer, if an action results in state returning the exact same referen
 ```javascript
 function reducer(state, action) {
   switch (action.type) {
-    case 'SET_FILTER':
+    case "SET_FILTER":
       if (state.filter === action.payload) {
         return state; // Same reference -> React skips re-rendering entirely!
       }
       return { ...state, filter: action.payload };
   }
 }
-
 ```
 
 ---
@@ -94,9 +91,9 @@ By creating two separate Contexts—one for `state` and one for `dispatch`—com
 
 Create separate contexts for state and dispatch, and export custom hooks for clean consumer access.
 
-```jsx
+```js
 // TaskContext.jsx
-import { createContext, useContext, useReducer } from 'react';
+import { createContext, useContext, useReducer } from "react";
 
 // 1. Create separate contexts
 const TaskStateContext = createContext(null);
@@ -104,16 +101,18 @@ const TaskDispatchContext = createContext(null);
 
 // Initial state and reducer
 const initialTasks = [
-  { id: 1, text: 'Learn React Context', done: true },
-  { id: 2, text: 'Optimize component re-renders', done: false },
+  { id: 1, text: "Learn React Context", done: true },
+  { id: 2, text: "Optimize component re-renders", done: false },
 ];
 
 function taskReducer(tasks, action) {
   switch (action.type) {
-    case 'ADD':
+    case "ADD":
       return [...tasks, { id: Date.now(), text: action.text, done: false }];
-    case 'TOGGLE':
-      return tasks.map(t => (t.id === action.id ? { ...t, done: !t.done } : t));
+    case "TOGGLE":
+      return tasks.map((t) =>
+        t.id === action.id ? { ...t, done: !t.done } : t,
+      );
     default:
       throw new Error(`Unknown action type: ${action.type}`);
   }
@@ -136,7 +135,7 @@ export function TaskProvider({ children }) {
 export function useTasks() {
   const context = useContext(TaskStateContext);
   if (context === null) {
-    throw new Error('useTasks must be used within a TaskProvider');
+    throw new Error("useTasks must be used within a TaskProvider");
   }
   return context;
 }
@@ -144,11 +143,10 @@ export function useTasks() {
 export function useTaskDispatch() {
   const context = useContext(TaskDispatchContext);
   if (context === null) {
-    throw new Error('useTaskDispatch must be used within a TaskProvider');
+    throw new Error("useTaskDispatch must be used within a TaskProvider");
   }
   return context;
 }
-
 ```
 
 ---
@@ -157,14 +155,14 @@ export function useTaskDispatch() {
 
 Because the contexts are split, the component adding tasks only subscribes to `TaskDispatchContext`. It will **never re-render** when the task list updates.
 
-```jsx
+```js
 // AddTask.jsx
-import { useState } from 'react';
-import { useTaskDispatch } from './TaskContext';
+import { useState } from "react";
+import { useTaskDispatch } from "./TaskContext";
 
 export function AddTask() {
-  const [text, setText] = useState('');
-  
+  const [text, setText] = useState("");
+
   // Subscribes ONLY to dispatch (stable reference)
   // This component DOES NOT re-render when the tasks list changes!
   const dispatch = useTaskDispatch();
@@ -172,28 +170,27 @@ export function AddTask() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!text.trim()) return;
-    
-    dispatch({ type: 'ADD', text });
-    setText('');
+
+    dispatch({ type: "ADD", text });
+    setText("");
   };
 
   return (
     <form onSubmit={handleSubmit}>
-      <input 
-        value={text} 
-        onChange={(e) => setText(e.target.value)} 
-        placeholder="Add a new task..." 
+      <input
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Add a new task..."
       />
       <button type="submit">Add Task</button>
     </form>
   );
 }
-
 ```
 
-```jsx
+```js
 // TaskList.jsx
-import { useTasks, useTaskDispatch } from './TaskContext';
+import { useTasks, useTaskDispatch } from "./TaskContext";
 
 export function TaskList() {
   // Subscribes to state updates (re-renders when tasks change)
@@ -207,7 +204,7 @@ export function TaskList() {
           <input
             type="checkbox"
             checked={task.done}
-            onChange={() => dispatch({ type: 'TOGGLE', id: task.id })}
+            onChange={() => dispatch({ type: "TOGGLE", id: task.id })}
           />
           {task.text}
         </li>
@@ -215,7 +212,6 @@ export function TaskList() {
     </ul>
   );
 }
-
 ```
 
 ---
@@ -250,12 +246,12 @@ Depending on the interview, you might be asked to do this in two different ways.
 
 ## 1. Building `useReducer` using `useState`
 
-This is a very common scenario question. The interviewer will ask: *"React actually builds `useState` on top of `useReducer` internally, but can you do the reverse? Can you write a custom `useReducer` using only `useState`?"*
+This is a very common scenario question. The interviewer will ask: _"React actually builds `useState` on top of `useReducer` internally, but can you do the reverse? Can you write a custom `useReducer` using only `useState`?"_
 
 **The Implementation:**
 
 ```javascript
-import { useState } from 'react';
+import { useState } from "react";
 
 // Custom useReducer implementation
 function useCustomReducer(reducer, initialState) {
@@ -266,7 +262,7 @@ function useCustomReducer(reducer, initialState) {
   function dispatch(action) {
     // 3. Pass current state and action to the reducer to get the new state
     const nextState = reducer(state, action);
-    
+
     // 4. Update the React state
     setState(nextState);
   }
@@ -274,14 +270,13 @@ function useCustomReducer(reducer, initialState) {
   // 5. Return exactly like native useReducer
   return [state, dispatch];
 }
-
 ```
 
 ---
 
 ## 2. Building `useState` from Scratch (Vanilla JS)
 
-Sometimes, an interviewer will say: *"Forget React. Using pure JavaScript, implement how `useState` remembers data between function calls."*
+Sometimes, an interviewer will say: _"Forget React. Using pure JavaScript, implement how `useState` remembers data between function calls."_
 
 This tests your knowledge of **Closures**. Because function variables are wiped out when the function finishes, React uses an external array hidden in a closure to remember your state.
 
@@ -289,21 +284,21 @@ This tests your knowledge of **Closures**. Because function variables are wiped 
 
 ```javascript
 // This represents React's internal memory
-const ReactInternals = (function() {
+const ReactInternals = (function () {
   let hooksArray = []; // Stores all states for a component
-  let cursor = 0;      // Tracks which useState is currently being called
+  let cursor = 0; // Tracks which useState is currently being called
 
   return {
     render(Component) {
       // Reset the cursor every time the component re-renders
-      cursor = 0; 
+      cursor = 0;
       const output = Component();
       return output;
     },
 
     myUseState(initialValue) {
       // Capture the current cursor position for this specific state
-      const currentCursor = cursor; 
+      const currentCursor = cursor;
 
       // Initialize state if it's the first render
       if (hooksArray[currentCursor] === undefined) {
@@ -320,13 +315,12 @@ const ReactInternals = (function() {
       cursor++;
 
       return [hooksArray[currentCursor], setState];
-    }
+    },
   };
 })();
 
 // Extract our custom hook
 const { myUseState, render } = ReactInternals;
-
 ```
 
 ### Why this explains the "Rules of Hooks"
@@ -350,7 +344,7 @@ This is one of the most practical custom hooks you can build, and it frequently 
 ## The Implementation
 
 ```javascript
-import { useState } from 'react';
+import { useState } from "react";
 
 export function useLocalStorage(key, initialValue) {
   // 1. Pass a callback to useState (Lazy Initialization)
@@ -360,7 +354,7 @@ export function useLocalStorage(key, initialValue) {
     try {
       // Check if the item exists in local storage
       const item = window.localStorage.getItem(key);
-      
+
       // Parse stored JSON or return initialValue if nothing is saved
       return item ? JSON.parse(item) : initialValue;
     } catch (error) {
@@ -374,11 +368,12 @@ export function useLocalStorage(key, initialValue) {
   const setValue = (value) => {
     try {
       // Allow value to be a function so we have the same API as useState
-      const valueToStore = value instanceof Function ? value(storedValue) : value;
-      
+      const valueToStore =
+        value instanceof Function ? value(storedValue) : value;
+
       // Update React state
       setStoredValue(valueToStore);
-      
+
       // Update local storage
       window.localStorage.setItem(key, JSON.stringify(valueToStore));
     } catch (error) {
@@ -389,35 +384,38 @@ export function useLocalStorage(key, initialValue) {
   // 3. Return the state and our wrapped setter, just like useState
   return [storedValue, setValue];
 }
-
 ```
 
 ## How to use it in a Component
 
 To the component, this looks and acts exactly like a normal `useState` hook. The synchronization with the browser happens entirely behind the scenes.
 
-```jsx
-import React from 'react';
-import { useLocalStorage } from './hooks/useLocalStorage';
+```js
+import React from "react";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 
 export default function ThemeToggle() {
   // Uses our custom hook instead of useState
   // If 'theme' exists in localStorage, it will use that instead of 'light'
-  const [theme, setTheme] = useLocalStorage('theme', 'light');
+  const [theme, setTheme] = useLocalStorage("theme", "light");
 
   const toggleTheme = () => {
     // We can pass a callback just like normal useState
-    setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
+    setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
   };
 
   return (
-    <div style={{ background: theme === 'light' ? '#fff' : '#333', color: theme === 'light' ? '#000' : '#fff' }}>
+    <div
+      style={{
+        background: theme === "light" ? "#fff" : "#333",
+        color: theme === "light" ? "#000" : "#fff",
+      }}
+    >
       <h1>Current Theme: {theme}</h1>
       <button onClick={toggleTheme}>Toggle Theme</button>
     </div>
   );
 }
-
 ```
 
 ## Key Interview Talking Points
@@ -441,32 +439,33 @@ function dispatch(action) {
   const nextState = reducer(state, action); // Reads closed-over `state`!
   setState(nextState);
 }
-
 ```
 
-* **The trap:** Calling `dispatch` twice inside the same event handler (or inside a `setTimeout` / `useEffect`) reads a **stale `state`**, so the second update overwrites the first.
-* **The fix:** Use a **functional updater** and wrap `dispatch` in `useCallback` so its identity stays stable—matching native `useReducer`:
+- **The trap:** Calling `dispatch` twice inside the same event handler (or inside a `setTimeout` / `useEffect`) reads a **stale `state`**, so the second update overwrites the first.
+- **The fix:** Use a **functional updater** and wrap `dispatch` in `useCallback` so its identity stays stable—matching native `useReducer`:
 
 ```javascript
-const dispatch = useCallback((action) => {
-  setState((prevState) => reducer(prevState, action));
-}, [reducer]);
-
+const dispatch = useCallback(
+  (action) => {
+    setState((prevState) => reducer(prevState, action));
+  },
+  [reducer],
+);
 ```
 
 ---
 
 ### **2. Two Subtle Edge Cases in `useLocalStorage`**
 
-* **Stale closure in `setValue`:** `value(storedValue)` closes over `storedValue`, so rapid consecutive calls like `setCount(c => c + 1); setCount(c => c + 1);` will lose one increment. Prefer `setStoredValue((prev) => { const next = typeof value === 'function' ? value(prev) : value; ... })`.
-* **SSR safety & cross-tab sync:** Reading `window.localStorage` throws a `ReferenceError` during server-side rendering (caught by `try/catch`, though an explicit `if (typeof window === 'undefined') return initialValue;` guard is cleaner). For production apps that need live same-tab and cross-tab syncing without stale closures, prefer the **`useSyncExternalStore`** pattern (`useSyncLocalStorage`).
+- **Stale closure in `setValue`:** `value(storedValue)` closes over `storedValue`, so rapid consecutive calls like `setCount(c => c + 1); setCount(c => c + 1);` will lose one increment. Prefer `setStoredValue((prev) => { const next = typeof value === 'function' ? value(prev) : value; ... })`.
+- **SSR safety & cross-tab sync:** Reading `window.localStorage` throws a `ReferenceError` during server-side rendering (caught by `try/catch`, though an explicit `if (typeof window === 'undefined') return initialValue;` guard is cleaner). For production apps that need live same-tab and cross-tab syncing without stale closures, prefer the **`useSyncExternalStore`** pattern (`useSyncLocalStorage`).
 
 ---
 
 ### **3. Quick Note on `TaskContext` & Vanilla JS `myUseState`**
 
-* In **`TaskContext`**, `Date.now()` can collide if two tasks are added in the same millisecond—prefer `crypto.randomUUID()`.
-* In **`ReactInternals.myUseState`**, storing `undefined` explicitly would accidentally re-initialize on the next render; checking `if (!(currentCursor in hooksArray))` handles `undefined` as a valid state value.
+- In **`TaskContext`**, `Date.now()` can collide if two tasks are added in the same millisecond—prefer `crypto.randomUUID()`.
+- In **`ReactInternals.myUseState`**, storing `undefined` explicitly would accidentally re-initialize on the next render; checking `if (!(currentCursor in hooksArray))` handles `undefined` as a valid state value.
 
 Here are both items from the previous turn: the **TypeScript `useCustomReducer`** (fixing stale closures with functional updaters, `useCallback` stability, and lazy initialization) followed by the **side-by-side comparison** of `useLocalStorage` vs. `useSyncLocalStorage`.
 
@@ -476,36 +475,36 @@ Here are both items from the previous turn: the **TypeScript `useCustomReducer`*
 
 Unlike the naive version that closes over `state`, this version:
 
-* Uses a **functional updater** (`setState((prev) => ...)`) so multiple `dispatch` calls in the same tick or async callback never read stale state.
-* Keeps **`dispatch` identity-stable** with `useCallback` (using a `ref` for the latest reducer so consumers don't re-render even if an inline reducer function is passed).
-* Supports native `useReducer`'s **optional 3rd lazy initializer argument** (`init`).
+- Uses a **functional updater** (`setState((prev) => ...)`) so multiple `dispatch` calls in the same tick or async callback never read stale state.
+- Keeps **`dispatch` identity-stable** with `useCallback` (using a `ref` for the latest reducer so consumers don't re-render even if an inline reducer function is passed).
+- Supports native `useReducer`'s **optional 3rd lazy initializer argument** (`init`).
 
 ```typescript
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from "react";
 
 type Dispatch<A> = (action: A) => void;
 
 // Overload 1: Without lazy initializer
 export function useCustomReducer<S, A>(
   reducer: (state: S, action: A) => S,
-  initialState: S
+  initialState: S,
 ): [S, Dispatch<A>];
 
 // Overload 2: With lazy initializer (3rd argument)
 export function useCustomReducer<S, A, I>(
   reducer: (state: S, action: A) => S,
   initialArg: I,
-  init: (arg: I) => S
+  init: (arg: I) => S,
 ): [S, Dispatch<A>];
 
 export function useCustomReducer<S, A, I>(
   reducer: (state: S, action: A) => S,
   initialArg: S | I,
-  init?: (arg: I) => S
+  init?: (arg: I) => S,
 ): [S, Dispatch<A>] {
   // Lazy initialization runs only on mount
   const [state, setState] = useState<S>(() =>
-    init ? init(initialArg as I) : (initialArg as S)
+    init ? init(initialArg as I) : (initialArg as S),
   );
 
   // Keep latest reducer in a ref so `dispatch` stays identity-stable
@@ -518,22 +517,21 @@ export function useCustomReducer<S, A, I>(
 
   return [state, dispatch];
 }
-
 ```
 
 #### Usage Example
 
 ```typescript
 type State = { count: number };
-type Action = { type: 'INC'; by?: number } | { type: 'RESET' };
+type Action = { type: "INC"; by?: number } | { type: "RESET" };
 
 const init = (start: number): State => ({ count: start });
 
 const reducer = (state: State, action: Action): State => {
   switch (action.type) {
-    case 'INC':
+    case "INC":
       return { count: state.count + (action.by ?? 1) };
-    case 'RESET':
+    case "RESET":
       return { count: 0 };
   }
 };
@@ -543,10 +541,9 @@ const [state, dispatch] = useCustomReducer(reducer, 10, init);
 
 // Calling dispatch twice in the same handler safely produces count = 12 (no stale state!)
 const handleDoubleIncrement = () => {
-  dispatch({ type: 'INC' });
-  dispatch({ type: 'INC' });
+  dispatch({ type: "INC" });
+  dispatch({ type: "INC" });
 };
-
 ```
 
 ---

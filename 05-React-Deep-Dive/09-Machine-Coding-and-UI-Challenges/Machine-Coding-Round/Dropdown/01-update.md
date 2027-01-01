@@ -2,7 +2,7 @@ Absolutely. In a production-grade design system (Material UI, Ant Design, Adobe 
 
 ## Recommended API
 
-```tsx
+```js
 <Dropdown
   items={items}
   // Size
@@ -34,7 +34,7 @@ type DropdownSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 ### Usage
 
-```tsx
+```js
 <Dropdown size="xs" />
 <Dropdown size="sm" />
 <Dropdown size="md" />
@@ -82,7 +82,7 @@ type Placement = "top" | "bottom" | "left" | "right";
 
 ### Examples
 
-```tsx
+```js
 <Dropdown placement="bottom" />
 <Dropdown placement="top" />
 <Dropdown placement="left" />
@@ -101,7 +101,7 @@ type Alignment = "start" | "center" | "end";
 
 ### Examples
 
-```tsx
+```js
 <Dropdown
   placement="bottom"
   align="start"
@@ -166,7 +166,7 @@ type WidthMode = "trigger" | "auto" | "full" | "content";
 
 ### Examples
 
-```tsx
+```js
 <Dropdown width="trigger" />
 ```
 
@@ -174,7 +174,7 @@ Menu width equals trigger width.
 
 ---
 
-```tsx
+```js
 <Dropdown width="auto" />
 ```
 
@@ -182,7 +182,7 @@ Menu grows automatically.
 
 ---
 
-```tsx
+```js
 <Dropdown width="content" />
 ```
 
@@ -190,7 +190,7 @@ Menu width based on longest option.
 
 ---
 
-```tsx
+```js
 <Dropdown width="full" />
 ```
 
@@ -208,7 +208,7 @@ type Variant = "outlined" | "filled" | "ghost" | "borderless";
 
 ### Examples
 
-```tsx
+```js
 <Dropdown variant="outlined" />
 <Dropdown variant="filled" />
 <Dropdown variant="ghost" />
@@ -220,7 +220,7 @@ type Variant = "outlined" | "filled" | "ghost" | "borderless";
 
 Sometimes trigger is compact but menu isn't.
 
-```tsx
+```js
 <Dropdown size="sm" menuSize="lg" />
 ```
 
@@ -234,7 +234,7 @@ type MenuSize = "sm" | "md" | "lg";
 
 Important for mobile.
 
-```tsx
+```js
 <Dropdown
   placement={{
     desktop: "bottom",
@@ -254,7 +254,7 @@ type Placement = "top" | "bottom" | "left" | "right" | "fullScreen";
 
 Gap between trigger and menu.
 
-```tsx
+```js
 <Dropdown placement="bottom" offset={8} />
 ```
 
@@ -274,7 +274,7 @@ Menu
 
 Like Popper.js.
 
-```tsx
+```js
 <Dropdown placement="bottom" flip />
 ```
 

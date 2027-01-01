@@ -14,78 +14,47 @@ A reusable hook for managing a JavaScript `Map`.
 ✅ size
 ```
 
-***
+---
 
 ## useMap.js
 
-```jsx
-import {
-  useState,
-  useCallback,
-} from "react";
+```js
+import { useState, useCallback } from "react";
 
-export function useMap(
-  initialValue = new Map()
-) {
-  const [map, setMap] =
-    useState(
-      new Map(initialValue)
-    );
+export function useMap(initialValue = new Map()) {
+  const [map, setMap] = useState(new Map(initialValue));
 
-  const set = useCallback(
-    (key, value) => {
-      setMap(prev => {
-        const copy =
-          new Map(prev);
+  const set = useCallback((key, value) => {
+    setMap((prev) => {
+      const copy = new Map(prev);
 
-        copy.set(
-          key,
-          value
-        );
+      copy.set(key, value);
 
-        return copy;
-      });
-    },
-    []
-  );
+      return copy;
+    });
+  }, []);
 
-  const remove =
-    useCallback(key => {
-      setMap(prev => {
-        const copy =
-          new Map(prev);
+  const remove = useCallback((key) => {
+    setMap((prev) => {
+      const copy = new Map(prev);
 
-        copy.delete(key);
+      copy.delete(key);
 
-        return copy;
-      });
-    }, []);
+      return copy;
+    });
+  }, []);
 
-  const clear =
-    useCallback(() => {
-      setMap(new Map());
-    }, []);
+  const clear = useCallback(() => {
+    setMap(new Map());
+  }, []);
 
-  const reset =
-    useCallback(() => {
-      setMap(
-        new Map(
-          initialValue
-        )
-      );
-    }, [initialValue]);
+  const reset = useCallback(() => {
+    setMap(new Map(initialValue));
+  }, [initialValue]);
 
-  const get =
-    useCallback(
-      key => map.get(key),
-      [map]
-    );
+  const get = useCallback((key) => map.get(key), [map]);
 
-  const has =
-    useCallback(
-      key => map.has(key),
-      [map]
-    );
+  const has = useCallback((key) => map.has(key), [map]);
 
   return {
     map,
@@ -100,57 +69,33 @@ export function useMap(
 }
 ```
 
-***
+---
 
 ## Usage
 
-```jsx
+```js
 function App() {
-  const {
-    map,
-    set,
-    remove,
-    size,
-  } = useMap();
+  const { map, set, remove, size } = useMap();
 
   return (
     <>
-      <button
-        onClick={() =>
-          set(
-            "name",
-            "Sudhir"
-          )
-        }
-      >
-        Add
-      </button>
+      <button onClick={() => set("name", "Sudhir")}>Add</button>
 
-      <button
-        onClick={() =>
-          remove("name")
-        }
-      >
-        Remove
-      </button>
+      <button onClick={() => remove("name")}>Remove</button>
 
-      <p>
-        Size: {size}
-      </p>
+      <p>Size: {size}</p>
 
-      {[...map.entries()].map(
-        ([key, value]) => (
-          <div key={key}>
-            {key}: {value}
-          </div>
-        )
-      )}
+      {[...map.entries()].map(([key, value]) => (
+        <div key={key}>
+          {key}: {value}
+        </div>
+      ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # `useStateWithReset`
 
@@ -165,114 +110,61 @@ Enhances `useState` with a `reset()` method.
 ✅ reusable
 ```
 
-***
+---
 
 ## useStateWithReset.js
 
-```jsx
-import {
-  useState,
-  useCallback,
-} from "react";
+```js
+import { useState, useCallback } from "react";
 
-export function useStateWithReset(
-  initialValue
-) {
-  const [state, setState] =
-    useState(
-      initialValue
-    );
+export function useStateWithReset(initialValue) {
+  const [state, setState] = useState(initialValue);
 
-  const reset =
-    useCallback(() => {
-      setState(
-        initialValue
-      );
-    }, [initialValue]);
+  const reset = useCallback(() => {
+    setState(initialValue);
+  }, [initialValue]);
 
-  return [
-    state,
-    setState,
-    reset,
-  ];
+  return [state, setState, reset];
 }
 ```
 
-***
+---
 
 ## Usage
 
-```jsx
-import { useStateWithReset }
-  from "./useStateWithReset";
+```js
+import { useStateWithReset } from "./useStateWithReset";
 
 function App() {
-  const [
-    count,
-    setCount,
-    reset,
-  ] =
-    useStateWithReset(
-      0
-    );
+  const [count, setCount, reset] = useStateWithReset(0);
 
   return (
     <>
-      <h2>
-        {count}
-      </h2>
+      <h2>{count}</h2>
 
-      <button
-        onClick={() =>
-          setCount(
-            prev =>
-              prev + 1
-          )
-        }
-      >
-        Increment
-      </button>
+      <button onClick={() => setCount((prev) => prev + 1)}>Increment</button>
 
-      <button
-        onClick={reset}
-      >
-        Reset
-      </button>
+      <button onClick={reset}>Reset</button>
     </>
   );
 }
 ```
 
-***
+---
 
 # Advanced `useStateWithReset`
 
-```jsx
-import {
-  useRef,
-  useState,
-  useCallback,
-} from "react";
+```js
+import { useRef, useState, useCallback } from "react";
 
-export function useStateWithReset(
-  initialValue
-) {
-  const initialRef =
-    useRef(
-      initialValue
-    );
+export function useStateWithReset(initialValue) {
+  const initialRef = useRef(initialValue);
 
-  const [state, setState] =
-    useState(
-      initialValue
-    );
+  const [state, setState] = useState(initialValue);
 
-  const reset =
-    useCallback(() => {
-      setState(
-        initialRef.current
-      );
-    }, []);
+  const reset = useCallback(() => {
+    setState(initialRef.current);
+  }, []);
 
   return {
     state,
@@ -282,7 +174,7 @@ export function useStateWithReset(
 }
 ```
 
-***
+---
 
 # Interview Answer
 

@@ -2,14 +2,14 @@
 
 `useState(initialValue)` returns a pair: the current value and a setter function. Each call to the setter schedules a re-render with the new value:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = React.useState(0);
   return <button onClick={() => setCount(count + 1)}>{count}</button>;
 }
 ```
 
-`initialValue` is only used on the *first* render ever — on every subsequent render, React ignores the argument and returns whatever the current state is. State is preserved across re-renders of the same component instance, and reset when the component unmounts and a fresh instance mounts (or when its `key` changes, forcing React to treat it as a new instance).
+`initialValue` is only used on the _first_ render ever — on every subsequent render, React ignores the argument and returns whatever the current state is. State is preserved across re-renders of the same component instance, and reset when the component unmounts and a fresh instance mounts (or when its `key` changes, forcing React to treat it as a new instance).
 
 ## What React actually returns and how it's used
 

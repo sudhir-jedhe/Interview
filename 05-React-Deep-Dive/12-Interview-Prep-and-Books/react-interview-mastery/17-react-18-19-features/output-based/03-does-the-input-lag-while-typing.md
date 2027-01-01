@@ -1,6 +1,6 @@
 # Does the Input Lag While Typing?
 
-```jsx
+```js
 function Search({ list }) {
   const [text, setText] = useState("");
 

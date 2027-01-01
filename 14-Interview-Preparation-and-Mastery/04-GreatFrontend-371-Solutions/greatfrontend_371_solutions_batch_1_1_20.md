@@ -5,18 +5,22 @@ This file covers questions **1 to 20** with their title, question description, i
 ---
 
 ## 1. useQuery II
+
 **Meta:** Free · JS functions · Medium
 
 ### Question Description
+
 Implement a React hook `useQueryII` with shared query caching and request deduplication across components using the same query key.
 
 ### Input / Output
+
 - **Input:** `(queryKey: string, queryFn: () => Promise<T>, options?: { staleTime?: number })`
 - **Output:** `{ data, error, isLoading, isFetching, refetch }`
 
 ### Solution (React / JS)
-```jsx
-import { useEffect, useState, useCallback } from 'react';
+
+```js
+import { useEffect, useState, useCallback } from "react";
 
 const cache = new Map(); // key -> { data, error, timestamp }
 const inFlight = new Map(); // key -> Promise
@@ -45,7 +49,11 @@ export function useQueryII(queryKey, queryFn, { staleTime = 0 } = {}) {
           return data;
         })
         .catch((error) => {
-          cache.set(queryKey, { data: undefined, error, timestamp: Date.now() });
+          cache.set(queryKey, {
+            data: undefined,
+            error,
+            timestamp: Date.now(),
+          });
           throw error;
         })
         .finally(() => {
@@ -57,7 +65,7 @@ export function useQueryII(queryKey, queryFn, { staleTime = 0 } = {}) {
       notify(queryKey);
       return promise;
     },
-    [queryKey, queryFn, staleTime]
+    [queryKey, queryFn, staleTime],
   );
 
   useEffect(() => {
@@ -88,18 +96,27 @@ export function useQueryII(queryKey, queryFn, { staleTime = 0 } = {}) {
 ---
 
 ## 2. Fetch With Retries
+
 **Meta:** Premium · JS functions · Medium
 
 ### Question Description
+
 Implement a `fetchWithRetries` wrapper that retries rejected requests up to a specified number of retries with an optional delay.
 
 ### Input / Output
+
 - **Input:** `(url, options, maxRetries = 3, delay = 0)`
 - **Output:** `Promise<Response>` (resolves on first success, rejects with the last error if all retries fail)
 
 ### Solution (JS)
+
 ```javascript
-export async function fetchWithRetries(url, options = {}, maxRetries = 3, delay = 0) {
+export async function fetchWithRetries(
+  url,
+  options = {},
+  maxRetries = 3,
+  delay = 0,
+) {
   let lastError;
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
@@ -122,16 +139,20 @@ export async function fetchWithRetries(url, options = {}, maxRetries = 3, delay 
 ---
 
 ## 3. Throttle II
+
 **Meta:** Premium · JS functions · Medium
 
 ### Question Description
+
 Add `leading` and `trailing` options, `cancel()`, and `flush()` methods to a `throttle` utility.
 
 ### Input / Output
+
 - **Input:** `(func, wait, { leading = true, trailing = true } = {})`
 - **Output:** Throttled function with `.cancel()` and `.flush()` methods.
 
 ### Solution (JS)
+
 ```javascript
 export function throttle(func, wait, { leading = true, trailing = true } = {}) {
   let timerId = null;
@@ -195,16 +216,20 @@ export function throttle(func, wait, { leading = true, trailing = true } = {}) {
 ---
 
 ## 4. Toasts Manager
+
 **Meta:** Premium · JS functions · Hard
 
 ### Question Description
+
 Build a headless toast store with subscriptions, adding/updating/dismissing toasts, and promise tracking.
 
 ### Input / Output
+
 - **Input:** Store methods: `add(toast)`, `dismiss(id)`, `update(id, patch)`, `promise(p, messages)`, `subscribe(listener)`, `getToasts()`.
 - **Output:** Unsubscribe function from `subscribe`, toast `id` from `add`, current toast array from `getToasts`.
 
 ### Solution (JS)
+
 ```javascript
 export function createToastManager() {
   let nextId = 1;
@@ -215,7 +240,7 @@ export function createToastManager() {
 
   function add(toast) {
     const id = toast.id ?? String(nextId++);
-    toasts = [...toasts, { id, type: 'info', ...toast }];
+    toasts = [...toasts, { id, type: "info", ...toast }];
     emit();
     return id;
   }
@@ -231,15 +256,15 @@ export function createToastManager() {
   }
 
   async function promise(p, { loading, success, error }) {
-    const id = add({ message: loading, type: 'loading' });
+    const id = add({ message: loading, type: "loading" });
     try {
       const data = await p;
-      const msg = typeof success === 'function' ? success(data) : success;
-      update(id, { message: msg, type: 'success' });
+      const msg = typeof success === "function" ? success(data) : success;
+      update(id, { message: msg, type: "success" });
       return data;
     } catch (err) {
-      const msg = typeof error === 'function' ? error(err) : error;
-      update(id, { message: msg, type: 'error' });
+      const msg = typeof error === "function" ? error(err) : error;
+      update(id, { message: msg, type: "error" });
       throw err;
     }
   }
@@ -260,16 +285,20 @@ export function createToastManager() {
 ---
 
 ## 5. Two-way Binding
+
 **Meta:** Premium · JS functions · Easy
 
 ### Question Description
+
 Synchronize a state object's `value` property with an HTML `<input>` element in both directions.
 
 ### Input / Output
+
 - **Input:** `(state: { value: string }, element: HTMLInputElement)`
 - **Output:** `void` (mutating `state.value` updates `element.value` and typing into `element` updates `state.value`).
 
 ### Solution (JS)
+
 ```javascript
 export function model(state, element) {
   element.value = state.value;
@@ -277,9 +306,9 @@ export function model(state, element) {
   const onInput = (e) => {
     state.value = e.target.value;
   };
-  element.addEventListener('input', onInput);
+  element.addEventListener("input", onInput);
 
-  Object.defineProperty(state, 'value', {
+  Object.defineProperty(state, "value", {
     get() {
       return element.value;
     },
@@ -290,23 +319,27 @@ export function model(state, element) {
     enumerable: true,
   });
 
-  return () => element.removeEventListener('input', onInput);
+  return () => element.removeEventListener("input", onInput);
 }
 ```
 
 ---
 
 ## 6. Async Queue
+
 **Meta:** Premium · JS functions · Medium
 
 ### Question Description
+
 Implement a queue that serializes callback-based asynchronous tasks so they execute one after another in FIFO order.
 
 ### Input / Output
+
 - **Input:** `queue.enqueue((done) => { ... done(); })`
 - **Output:** Tasks execute sequentially; next task starts only after `done()` is called.
 
 ### Solution (JS)
+
 ```javascript
 export class AsyncQueue {
   constructor() {
@@ -341,33 +374,37 @@ export class AsyncQueue {
 ---
 
 ## 7. Promise
+
 **Meta:** Premium · JS functions · Medium
 
 ### Question Description
+
 Implement a simplified `MyPromise` class that supports basic settlement (`resolve`/`reject`) and asynchronous `then` handlers.
 
 ### Input / Output
+
 - **Input:** `new MyPromise((resolve, reject) => { ... })`
 - **Output:** Promise instance with `.then(onFulfilled, onRejected)`.
 
 ### Solution (JS)
+
 ```javascript
 export class MyPromise {
   constructor(executor) {
-    this.state = 'pending';
+    this.state = "pending";
     this.value = undefined;
     this.handlers = [];
 
     const resolve = (val) => {
-      if (this.state !== 'pending') return;
-      this.state = 'fulfilled';
+      if (this.state !== "pending") return;
+      this.state = "fulfilled";
       this.value = val;
       this._flush();
     };
 
     const reject = (reason) => {
-      if (this.state !== 'pending') return;
-      this.state = 'rejected';
+      if (this.state !== "pending") return;
+      this.state = "rejected";
       this.value = reason;
       this._flush();
     };
@@ -383,9 +420,9 @@ export class MyPromise {
     queueMicrotask(() => {
       while (this.handlers.length) {
         const { onFulfilled, onRejected } = this.handlers.shift();
-        if (this.state === 'fulfilled' && onFulfilled) {
+        if (this.state === "fulfilled" && onFulfilled) {
           onFulfilled(this.value);
-        } else if (this.state === 'rejected' && onRejected) {
+        } else if (this.state === "rejected" && onRejected) {
           onRejected(this.value);
         }
       }
@@ -394,7 +431,7 @@ export class MyPromise {
 
   then(onFulfilled, onRejected) {
     this.handlers.push({ onFulfilled, onRejected });
-    if (this.state !== 'pending') this._flush();
+    if (this.state !== "pending") this._flush();
     return this;
   }
 }
@@ -403,37 +440,41 @@ export class MyPromise {
 ---
 
 ## 8. Promise II
+
 **Meta:** Premium · JS functions · Hard
 
 ### Question Description
+
 Extend a simplified Promise class with chaining, error propagation, returned promise adoption, and `catch()`.
 
 ### Input / Output
+
 - **Input:** `new MyPromiseII(executor)` chained with `.then(...).catch(...)`
 - **Output:** New `MyPromiseII` representing the chained resolution or rejection.
 
 ### Solution (JS)
+
 ```javascript
 export class MyPromiseII {
   constructor(executor) {
-    this.state = 'pending';
+    this.state = "pending";
     this.value = undefined;
     this.handlers = [];
 
     const resolve = (val) => {
-      if (this.state !== 'pending') return;
-      if (val && typeof val.then === 'function') {
+      if (this.state !== "pending") return;
+      if (val && typeof val.then === "function") {
         val.then(resolve, reject);
         return;
       }
-      this.state = 'fulfilled';
+      this.state = "fulfilled";
       this.value = val;
       this._flush();
     };
 
     const reject = (reason) => {
-      if (this.state !== 'pending') return;
-      this.state = 'rejected';
+      if (this.state !== "pending") return;
+      this.state = "rejected";
       this.value = reason;
       this._flush();
     };
@@ -448,9 +489,10 @@ export class MyPromiseII {
   _flush() {
     queueMicrotask(() => {
       while (this.handlers.length) {
-        const { onFulfilled, onRejected, resolve, reject } = this.handlers.shift();
+        const { onFulfilled, onRejected, resolve, reject } =
+          this.handlers.shift();
         try {
-          if (this.state === 'fulfilled') {
+          if (this.state === "fulfilled") {
             resolve(onFulfilled ? onFulfilled(this.value) : this.value);
           } else {
             if (onRejected) resolve(onRejected(this.value));
@@ -466,7 +508,7 @@ export class MyPromiseII {
   then(onFulfilled, onRejected) {
     return new MyPromiseII((resolve, reject) => {
       this.handlers.push({ onFulfilled, onRejected, resolve, reject });
-      if (this.state !== 'pending') this._flush();
+      if (this.state !== "pending") this._flush();
     });
   }
 
@@ -479,24 +521,31 @@ export class MyPromiseII {
 ---
 
 ## 9. Promise III
+
 **Meta:** Premium · JS functions · Hard
 
 ### Question Description
+
 Extend `MyPromiseII` with `.finally()` and common static helper methods (`resolve`, `reject`, `all`, `race`).
 
 ### Input / Output
+
 - **Input:** Promise instances or iterable of promises/values.
 - **Output:** Settled `MyPromiseIII` instance.
 
 ### Solution (JS)
+
 ```javascript
-import { MyPromiseII } from './promise-ii';
+import { MyPromiseII } from "./promise-ii";
 
 export class MyPromiseIII extends MyPromiseII {
   finally(onFinally) {
     return this.then(
       (val) => MyPromiseIII.resolve(onFinally()).then(() => val),
-      (err) => MyPromiseIII.resolve(onFinally()).then(() => { throw err; })
+      (err) =>
+        MyPromiseIII.resolve(onFinally()).then(() => {
+          throw err;
+        }),
     );
   }
 
@@ -538,18 +587,22 @@ export class MyPromiseIII extends MyPromiseII {
 ---
 
 ## 10. Class Variance Authority
+
 **Meta:** Premium · JS functions · Medium
 
 ### Question Description
+
 Implement a simplified version of `cva` for generating variant-based CSS class names with default variants.
 
 ### Input / Output
+
 - **Input:** `cva(base, { variants, defaultVariants })`
 - **Output:** Function `(props) => string` returning merged class names.
 
 ### Solution (JS)
+
 ```javascript
-export function cva(base = '', config = {}) {
+export function cva(base = "", config = {}) {
   const { variants = {}, defaultVariants = {} } = config;
 
   return (props = {}) => {
@@ -565,7 +618,7 @@ export function cva(base = '', config = {}) {
     }
 
     if (props.className) classes.push(props.className);
-    return classes.filter(Boolean).join(' ');
+    return classes.filter(Boolean).join(" ");
   };
 }
 ```
@@ -573,21 +626,25 @@ export function cva(base = '', config = {}) {
 ---
 
 ## 11. Drizzle Query Builder
+
 **Meta:** Premium · JS functions · Hard
 
 ### Question Description
+
 Implement a simplified in-memory query builder inspired by Drizzle ORM, with table helpers, filtering (`where`), sorting (`orderBy`), and pagination (`limit`, `offset`).
 
 ### Input / Output
+
 - **Input:** `db.select().from(table).where(pred).orderBy(field, dir).limit(n).offset(m).execute()`
 - **Output:** Array of matching rows.
 
 ### Solution (JS)
+
 ```javascript
 export const eq = (col, val) => (row) => row[col] === val;
 export const gt = (col, val) => (row) => row[col] > val;
-export const asc = (col) => ({ col, dir: 'asc' });
-export const desc = (col) => ({ col, dir: 'desc' });
+export const asc = (col) => ({ col, dir: "asc" });
+export const desc = (col) => ({ col, dir: "desc" });
 
 export function createDb(tables) {
   return {
@@ -620,12 +677,14 @@ export function createDb(tables) {
           return builder;
         },
         execute() {
-          let rows = currentTable.filter((row) => predicates.every((p) => p(row)));
+          let rows = currentTable.filter((row) =>
+            predicates.every((p) => p(row)),
+          );
           if (sortSpec) {
             const { col, dir } = sortSpec;
             rows = [...rows].sort((a, b) => {
-              if (a[col] < b[col]) return dir === 'asc' ? -1 : 1;
-              if (a[col] > b[col]) return dir === 'asc' ? 1 : -1;
+              if (a[col] < b[col]) return dir === "asc" ? -1 : 1;
+              if (a[col] > b[col]) return dir === "asc" ? 1 : -1;
               return 0;
             });
           }
@@ -641,16 +700,20 @@ export function createDb(tables) {
 ---
 
 ## 12. Drizzle Query Builder II
+
 **Meta:** Premium · JS functions · Hard
 
 ### Question Description
+
 Extend the in-memory query builder with support for `select(projection)` column selection and aliases.
 
 ### Input / Output
+
 - **Input:** `db.select({ userId: 'id', name: 'name' }).from('users').execute()`
 - **Output:** Array of projected objects with alias keys.
 
 ### Solution (JS)
+
 ```javascript
 export function projectRow(row, projection) {
   if (!projection) return { ...row };
@@ -665,16 +728,20 @@ export function projectRow(row, projection) {
 ---
 
 ## 13. Drizzle Query Builder III
+
 **Meta:** Premium · JS functions · Hard
 
 ### Question Description
+
 Extend the query builder with `innerJoin()` and `leftJoin()` support between two in-memory tables.
 
 ### Input / Output
+
 - **Input:** `innerJoin(tableA, tableB, onFn)` / `leftJoin(tableA, tableB, onFn)`
 - **Output:** Array of joined row pairs `{ left, right }`.
 
 ### Solution (JS)
+
 ```javascript
 export function innerJoin(leftRows, rightRows, onFn) {
   const result = [];
@@ -705,16 +772,20 @@ export function leftJoin(leftRows, rightRows, onFn) {
 ---
 
 ## 14. Mini Object-relational Mapper
+
 **Meta:** Premium · JS functions · Medium
 
 ### Question Description
+
 Implement a simplified Prisma-like in-memory ORM with model delegates and basic CRUD operations (`create`, `findMany`, `findUnique`, `update`, `delete`).
 
 ### Input / Output
+
 - **Input:** `orm.users.create({ data: { name: 'Ada' } })`
 - **Output:** Created/queried/updated/deleted record(s).
 
 ### Solution (JS)
+
 ```javascript
 export function createORM(initialModels = {}) {
   const orm = {};
@@ -725,13 +796,15 @@ export function createORM(initialModels = {}) {
     orm[name] = {
       findMany({ where = {} } = {}) {
         return rows.filter((r) =>
-          Object.entries(where).every(([k, v]) => r[k] === v)
+          Object.entries(where).every(([k, v]) => r[k] === v),
         );
       },
       findUnique({ where }) {
-        return rows.find((r) =>
-          Object.entries(where).every(([k, v]) => r[k] === v)
-        ) ?? null;
+        return (
+          rows.find((r) =>
+            Object.entries(where).every(([k, v]) => r[k] === v),
+          ) ?? null
+        );
       },
       create({ data }) {
         const record = { id: nextId++, ...data };
@@ -740,7 +813,7 @@ export function createORM(initialModels = {}) {
       },
       update({ where, data }) {
         const target = rows.find((r) =>
-          Object.entries(where).every(([k, v]) => r[k] === v)
+          Object.entries(where).every(([k, v]) => r[k] === v),
         );
         if (!target) return null;
         Object.assign(target, data);
@@ -748,7 +821,7 @@ export function createORM(initialModels = {}) {
       },
       delete({ where }) {
         const idx = rows.findIndex((r) =>
-          Object.entries(where).every(([k, v]) => r[k] === v)
+          Object.entries(where).every(([k, v]) => r[k] === v),
         );
         if (idx === -1) return null;
         const [removed] = rows.splice(idx, 1);
@@ -763,24 +836,29 @@ export function createORM(initialModels = {}) {
 ---
 
 ## 15. Mini Object-relational Mapper II
+
 **Meta:** Premium · JS functions · Medium
 
 ### Question Description
+
 Extend the mini ORM with richer filtering (`gt`, `lt`, `contains`) and `orderBy` sorting.
 
 ### Input / Output
+
 - **Input:** `matchesWhere(row, where)` and `sortRows(rows, orderBy)`
 - **Output:** Boolean match / sorted array.
 
 ### Solution (JS)
+
 ```javascript
 export function matchesWhere(row, where = {}) {
   return Object.entries(where).every(([key, cond]) => {
     const val = row[key];
-    if (cond && typeof cond === 'object') {
-      if ('gt' in cond && !(val > cond.gt)) return false;
-      if ('lt' in cond && !(val < cond.lt)) return false;
-      if ('contains' in cond && !String(val).includes(cond.contains)) return false;
+    if (cond && typeof cond === "object") {
+      if ("gt" in cond && !(val > cond.gt)) return false;
+      if ("lt" in cond && !(val < cond.lt)) return false;
+      if ("contains" in cond && !String(val).includes(cond.contains))
+        return false;
       return true;
     }
     return val === cond;
@@ -792,8 +870,8 @@ export function sortRows(rows, orderBy = {}) {
   if (entries.length === 0) return rows;
   const [col, dir] = entries[0];
   return [...rows].sort((a, b) => {
-    if (a[col] < b[col]) return dir === 'asc' ? -1 : 1;
-    if (a[col] > b[col]) return dir === 'asc' ? 1 : -1;
+    if (a[col] < b[col]) return dir === "asc" ? -1 : 1;
+    if (a[col] > b[col]) return dir === "asc" ? 1 : -1;
     return 0;
   });
 }
@@ -802,18 +880,26 @@ export function sortRows(rows, orderBy = {}) {
 ---
 
 ## 16. Mini Object-relational Mapper III
+
 **Meta:** Premium · JS functions · Hard
 
 ### Question Description
+
 Extend the mini ORM with field `select` projection and relation `include` resolution.
 
 ### Input / Output
+
 - **Input:** `(row, { select, include }, relations)`
 - **Output:** Projected object with included relational records.
 
 ### Solution (JS)
+
 ```javascript
-export function applySelectAndInclude(row, { select, include } = {}, relations = {}) {
+export function applySelectAndInclude(
+  row,
+  { select, include } = {},
+  relations = {},
+) {
   let result;
   if (select) {
     result = {};
@@ -838,18 +924,22 @@ export function applySelectAndInclude(row, { select, include } = {}, relations =
 ---
 
 ## 17. Rich Text to HTML
+
 **Meta:** Premium · JS functions · Hard
 
 ### Question Description
+
 Convert plain text plus styled ranges (`bold`, `italic`, `underline`) into a canonical HTML string.
 
 ### Input / Output
+
 - **Input:** `(text: string, ranges: Array<{ start, end, style }>)`
 - **Output:** HTML string (e.g., `"<b>Hi</b> there"`).
 
 ### Solution (JS)
+
 ```javascript
-const TAG_MAP = { bold: 'b', italic: 'i', underline: 'u' };
+const TAG_MAP = { bold: "b", italic: "i", underline: "u" };
 
 export function richTextToHTML(text, ranges = []) {
   const activeAt = Array.from({ length: text.length }, () => new Set());
@@ -859,11 +949,14 @@ export function richTextToHTML(text, ranges = []) {
     }
   }
 
-  let html = '';
+  let html = "";
   for (let i = 0; i < text.length; i++) {
     const styles = Array.from(activeAt[i]).sort();
-    const open = styles.map((s) => `<${TAG_MAP[s]}>`).join('');
-    const close = [...styles].reverse().map((s) => `</${TAG_MAP[s]}>`).join('');
+    const open = styles.map((s) => `<${TAG_MAP[s]}>`).join("");
+    const close = [...styles]
+      .reverse()
+      .map((s) => `</${TAG_MAP[s]}>`)
+      .join("");
     html += `${open}${text[i]}${close}`;
   }
   return html;
@@ -873,40 +966,45 @@ export function richTextToHTML(text, ranges = []) {
 ---
 
 ## 18. Schema Validator
+
 **Meta:** Premium · JS functions · Medium
 
 ### Question Description
+
 Implement a tiny schema validation library (Zod-like) with primitive schemas (`string`, `number`, `boolean`) and flat `object` shapes.
 
 ### Input / Output
+
 - **Input:** `s.object({ name: s.string(), age: s.number() }).parse(data)`
 - **Output:** Validated data, or throws an `Error` if invalid.
 
 ### Solution (JS)
+
 ```javascript
 export const s = {
   string: () => ({
     parse(val) {
-      if (typeof val !== 'string') throw new Error('Expected string');
+      if (typeof val !== "string") throw new Error("Expected string");
       return val;
     },
   }),
   number: () => ({
     parse(val) {
-      if (typeof val !== 'number' || Number.isNaN(val)) throw new Error('Expected number');
+      if (typeof val !== "number" || Number.isNaN(val))
+        throw new Error("Expected number");
       return val;
     },
   }),
   boolean: () => ({
     parse(val) {
-      if (typeof val !== 'boolean') throw new Error('Expected boolean');
+      if (typeof val !== "boolean") throw new Error("Expected boolean");
       return val;
     },
   }),
   object: (shape) => ({
     parse(val) {
-      if (val === null || typeof val !== 'object' || Array.isArray(val)) {
-        throw new Error('Expected object');
+      if (val === null || typeof val !== "object" || Array.isArray(val)) {
+        throw new Error("Expected object");
       }
       const out = {};
       for (const [key, schema] of Object.entries(shape)) {
@@ -921,30 +1019,38 @@ export const s = {
 ---
 
 ## 19. Schema Validator II
+
 **Meta:** Premium · JS functions · Medium
 
 ### Question Description
+
 Extend the schema validator with chainable `.min()` and `.max()` rules for strings and numbers.
 
 ### Input / Output
+
 - **Input:** `string().min(2).max(10).parse('hi')`
 - **Output:** Validated value or throws `Error`.
 
 ### Solution (JS)
+
 ```javascript
 export function createStringSchema() {
   const checks = [];
   const schema = {
     min(n) {
-      checks.push((v) => { if (v.length < n) throw new Error(`Min length ${n}`); });
+      checks.push((v) => {
+        if (v.length < n) throw new Error(`Min length ${n}`);
+      });
       return schema;
     },
     max(n) {
-      checks.push((v) => { if (v.length > n) throw new Error(`Max length ${n}`); });
+      checks.push((v) => {
+        if (v.length > n) throw new Error(`Max length ${n}`);
+      });
       return schema;
     },
     parse(val) {
-      if (typeof val !== 'string') throw new Error('Expected string');
+      if (typeof val !== "string") throw new Error("Expected string");
       checks.forEach((fn) => fn(val));
       return val;
     },
@@ -956,16 +1062,20 @@ export function createStringSchema() {
 ---
 
 ## 20. Schema Validator III
+
 **Meta:** Premium · JS functions · Hard
 
 ### Question Description
+
 Extend the schema validator with `array(itemSchema)` and `.optional()` support for nested objects.
 
 ### Input / Output
+
 - **Input:** `array(itemSchema).parse([1, 2])` / `schema.optional().parse(undefined)`
 - **Output:** Validated value or `undefined`.
 
 ### Solution (JS)
+
 ```javascript
 export function withOptional(schema) {
   return {
@@ -984,7 +1094,7 @@ export function withOptional(schema) {
 export function arraySchema(itemSchema) {
   return withOptional({
     parse(val) {
-      if (!Array.isArray(val)) throw new Error('Expected array');
+      if (!Array.isArray(val)) throw new Error("Expected array");
       return val.map((item) => itemSchema.parse(item));
     },
   });

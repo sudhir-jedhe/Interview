@@ -43,7 +43,6 @@ When a file or function is marked with `"use server"`, the build compiler (e.g.,
 ```javascript
 // What the client bundle actually receives instead of your function code:
 export const updateUser = createServerReference("$ACTION_ID_12345");
-
 ```
 
 ---
@@ -77,9 +76,9 @@ A core capability of React Server Actions is support for **Progressive Enhanceme
 
 When you pass a Server Action directly to the `action` attribute of a native HTML `<form>` element:
 
-```tsx
+```js
 // ServerComponent.tsx
-import { updateName } from './actions';
+import { updateName } from "./actions";
 
 export default function Profile() {
   return (
@@ -89,7 +88,6 @@ export default function Profile() {
     </form>
   );
 }
-
 ```
 
 ### Scenario A: JavaScript Disabled / Not Yet Loaded (Native HTML Mode)
@@ -98,9 +96,9 @@ export default function Profile() {
 2. The `<form>` `action` attribute is assigned a standard HTTP URL endpoint generated for that action.
 3. When the user clicks "Save Profile":
 
-* The browser executes a **native browser POST navigation submit** (`application/x-www-form-urlencoded` or `multipart/form-data`).
-* The server executes the action, processes data, and responds with a fresh HTML page redirect.
-* **Result:** The action succeeds 100% without client-side JavaScript.
+- The browser executes a **native browser POST navigation submit** (`application/x-www-form-urlencoded` or `multipart/form-data`).
+- The server executes the action, processes data, and responds with a fresh HTML page redirect.
+- **Result:** The action succeeds 100% without client-side JavaScript.
 
 ### Scenario B: JavaScript Enabled & Hydrated (SPA Enhanced Mode)
 
@@ -115,11 +113,11 @@ export default function Profile() {
 
 In interactive Client Components, React provides the **`useActionState`** hook (formerly `useFormState` in React 19) to seamlessly manage pending states, optimistic updates, and server responses:
 
-```tsx
+```js
 "use client";
 
-import { useActionState } from 'react';
-import { updateProfile } from './actions';
+import { useActionState } from "react";
+import { updateProfile } from "./actions";
 
 export function ProfileForm() {
   // state: return value from server action
@@ -137,7 +135,6 @@ export function ProfileForm() {
     </form>
   );
 }
-
 ```
 
 ---
@@ -147,7 +144,7 @@ export function ProfileForm() {
 | Feature                     | Traditional API Routes (`fetch` / REST)                    | React Server Actions (`"use server"`)                                  |
 | --------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------- |
 | **Boilerplate**             | Requires manually creating API route files & endpoint URLs | Zero routes needed; direct function call                               |
-| **Progressive Enhancement** | ❌ Fails without JS (requires client-side `fetch` code)     | ✅ Native fallback via `<form action>`                                  |
+| **Progressive Enhancement** | ❌ Fails without JS (requires client-side `fetch` code)    | ✅ Native fallback via `<form action>`                                 |
 | **Type Safety**             | Requires manual API contract types or OpenAPI/tRPC         | **100% native TypeScript type safety**                                 |
 | **UI Synchronization**      | Must manually trigger state refresh or SWR/React Query     | Automatic revalidation via `revalidatePath` returning fresh RSC stream |
 | **Execution Context**       | Public endpoint accessible by URL                          | Cryptographically hashed RPC reference                                 |

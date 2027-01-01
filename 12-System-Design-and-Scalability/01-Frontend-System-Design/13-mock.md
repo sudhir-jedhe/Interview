@@ -4,7 +4,7 @@ This allows us to test loading, success, and error states independently of the b
 
 ### **1. Component implementation**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -14,8 +14,9 @@ function Users() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    axios.get("/api/users")
-      .then(response => {
+    axios
+      .get("/api/users")
+      .then((response) => {
         setUsers(response.data);
       })
       .catch(() => {
@@ -31,7 +32,7 @@ function Users() {
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -51,14 +52,12 @@ import Users from "./Users";
 jest.mock("axios");
 
 describe("Users Component", () => {
-
   test("displays users when API call succeeds", async () => {
-
     axios.get.mockResolvedValue({
       data: [
         { id: 1, name: "John" },
-        { id: 2, name: "David" }
-      ]
+        { id: 2, name: "David" },
+      ],
     });
 
     render(<Users />);
@@ -72,16 +71,14 @@ describe("Users Component", () => {
   });
 
   test("displays error when API call fails", async () => {
-
     axios.get.mockRejectedValue(new Error("API Error"));
 
     render(<Users />);
 
     expect(
-      await screen.findByText("Failed to fetch users")
+      await screen.findByText("Failed to fetch users"),
     ).toBeInTheDocument();
   });
-
 });
 ```
 

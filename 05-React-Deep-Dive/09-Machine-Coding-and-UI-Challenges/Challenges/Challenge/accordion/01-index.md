@@ -1,32 +1,32 @@
 ```js
 // Get all accordion items
-const accordionItems = document.querySelectorAll('.accordion-item');
+const accordionItems = document.querySelectorAll(".accordion-item");
 // Get the checkbox element by its ID
-const multipleOpenCheckbox = document.getElementById('multiple-open-checkbox');
+const multipleOpenCheckbox = document.getElementById("multiple-open-checkbox");
 let multipleOpenAllowed = false;
 
 const closeAccordion = (accordionPanel, accordionArrow) => {
-  accordionPanel.classList.remove('open');
-  accordionArrow.classList.remove('open');
+  accordionPanel.classList.remove("open");
+  accordionArrow.classList.remove("open");
   accordionPanel.style.maxHeight = null;
 };
 
 const openAccordion = (accordionPanel, accordionArrow) => {
-  accordionPanel.style.maxHeight = accordionPanel.scrollHeight + 'px';
-  accordionPanel.classList.add('open');
-  accordionArrow.classList.add('open');
+  accordionPanel.style.maxHeight = accordionPanel.scrollHeight + "px";
+  accordionPanel.classList.add("open");
+  accordionArrow.classList.add("open");
 };
 
 const closeAllAccordions = () => {
   accordionItems.forEach((item) => {
-    const accordionPanel = item.querySelector('.accordion-panel');
-    const accordionArrow = item.querySelector('.accordion-arrow');
+    const accordionPanel = item.querySelector(".accordion-panel");
+    const accordionArrow = item.querySelector(".accordion-arrow");
     closeAccordion(accordionPanel, accordionArrow);
   });
 };
 
 // Add an event listener to listen for changes (checks/unchecks)
-multipleOpenCheckbox.addEventListener('change', function () {
+multipleOpenCheckbox.addEventListener("change", function () {
   if (multipleOpenCheckbox.checked) {
     // Checkbox is checked
     multipleOpenAllowed = true;
@@ -39,13 +39,13 @@ multipleOpenCheckbox.addEventListener('change', function () {
 
 // Attach click event listener to each accordion header
 accordionItems.forEach((item) => {
-  const accordionHeader = item.querySelector('.accordion-header');
-  const accordionPanel = item.querySelector('.accordion-panel');
-  const accordionArrow = item.querySelector('.accordion-arrow');
+  const accordionHeader = item.querySelector(".accordion-header");
+  const accordionPanel = item.querySelector(".accordion-panel");
+  const accordionArrow = item.querySelector(".accordion-arrow");
 
   // Toggle the open class on click
-  accordionHeader.addEventListener('click', () => {
-    const isOpen = accordionPanel.classList.contains('open');
+  accordionHeader.addEventListener("click", () => {
+    const isOpen = accordionPanel.classList.contains("open");
 
     // Close all other accordion items
     if (!multipleOpenAllowed) {
@@ -59,10 +59,9 @@ accordionItems.forEach((item) => {
     }
   });
 });
-
 ```
 
-***************************
+---
 
 You have shared a vanilla JavaScript accordion implementation. Let's convert it into a **reusable React component using hooks**, while preserving the existing behavior.
 
@@ -80,8 +79,7 @@ Your JavaScript supports:
 
 I would use `useState` instead of directly manipulating DOM classes.
 
-```jsx
-
+```js
 import React, { useState } from "react";
 import "./Accordion.css";
 
@@ -89,24 +87,23 @@ const accordionData = [
   {
     id: 1,
     title: "What is React?",
-    content: "React is a JavaScript library for building user interfaces."
+    content: "React is a JavaScript library for building user interfaces.",
   },
   {
     id: 2,
     title: "What are React Hooks?",
-    content: "Hooks allow function components to use React features."
+    content: "Hooks allow function components to use React features.",
   },
   {
     id: 3,
     title: "What is useEffect?",
-    content: "useEffect handles side effects in React components."
-  }
+    content: "useEffect handles side effects in React components.",
+  },
 ];
 
 function Accordion() {
   const [openItems, setOpenItems] = useState([]);
-  const [multipleOpenAllowed, setMultipleOpenAllowed] =
-    useState(false);
+  const [multipleOpenAllowed, setMultipleOpenAllowed] = useState(false);
 
   const toggleAccordion = (id) => {
     setOpenItems((previousItems) => {
@@ -138,9 +135,7 @@ function Accordion() {
         <input
           type="checkbox"
           checked={multipleOpenAllowed}
-          onChange={(event) =>
-            handleMultipleOpenChange(event.target.checked)
-          }
+          onChange={(event) => handleMultipleOpenChange(event.target.checked)}
         />
         Allow multiple accordions
       </label>
@@ -159,20 +154,14 @@ function Accordion() {
             >
               {item.title}
 
-              <span
-                className={`accordion-arrow ${
-                  isOpen ? "open" : ""
-                }`}
-              >
+              <span className={`accordion-arrow ${isOpen ? "open" : ""}`}>
                 ▼
               </span>
             </button>
 
             <div
               id={`panel-${item.id}`}
-              className={`accordion-panel ${
-                isOpen ? "open" : ""
-              }`}
+              className={`accordion-panel ${isOpen ? "open" : ""}`}
               role="region"
               aria-labelledby={`header-${item.id}`}
               hidden={!isOpen}
@@ -187,13 +176,11 @@ function Accordion() {
 }
 
 export default Accordion;
-
 ```
 
 ## **3. CSS**
 
 ```css
-
 .accordion-container {
   max-width: 600px;
   margin: 20px auto;
@@ -231,7 +218,6 @@ export default Accordion;
 .accordion-panel[hidden] {
   display: none;
 }
-
 ```
 
 ## **4. How React manages the state**
@@ -287,14 +273,10 @@ element.classList.add("open");
 
 **React approach:**
 
-```jsx
+```js
 const [isOpen, setIsOpen] = useState(false);
 
-return (
-  <div className={isOpen ? "open" : ""}>
-    Accordion content
-  </div>
-);
+return <div className={isOpen ? "open" : ""}>Accordion content</div>;
 ```
 
 **Why is React state better?**
@@ -324,10 +306,7 @@ setOpenItems([...openItems, id]);
 **Recommended approach:**
 
 ```javascript
-setOpenItems((previousItems) => [
-  ...previousItems,
-  id
-]);
+setOpenItems((previousItems) => [...previousItems, id]);
 ```
 
 For an accordion toggle:
@@ -336,9 +315,7 @@ For an accordion toggle:
 const toggleAccordion = (id) => {
   setOpenItems((previousItems) => {
     if (previousItems.includes(id)) {
-      return previousItems.filter(
-        (item) => item !== id
-      );
+      return previousItems.filter((item) => item !== id);
     }
 
     return [...previousItems, id];
@@ -357,9 +334,9 @@ React uses keys to identify elements between renders.
 Consider:
 
 ```javascript
-{items.map((item, index) => (
-  <AccordionItem key={index} item={item} />
-))}
+{
+  items.map((item, index) => <AccordionItem key={index} item={item} />);
+}
 ```
 
 Suppose the list is:
@@ -384,12 +361,9 @@ React may reuse component instances incorrectly, potentially associating local c
 **Better approach:**
 
 ```javascript
-{items.map((item) => (
-  <AccordionItem
-    key={item.id}
-    item={item}
-  />
-))}
+{
+  items.map((item) => <AccordionItem key={item.id} item={item} />);
+}
 ```
 
 Benefits:
@@ -409,13 +383,11 @@ I would maintain an array or Set of open item IDs.
 
 For example:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Accordion({ items }) {
-  const [openItems, setOpenItems] = useState(
-    () => new Set()
-  );
+  const [openItems, setOpenItems] = useState(() => new Set());
 
   const toggleAccordion = (id) => {
     setOpenItems((previous) => {
@@ -445,9 +417,7 @@ function Accordion({ items }) {
               {item.title}
             </button>
 
-            {isOpen && (
-              <div>{item.content}</div>
-            )}
+            {isOpen && <div>{item.content}</div>}
           </div>
         );
       })}
@@ -472,7 +442,7 @@ I would use CSS transitions with a React-controlled state.
 
 For example:
 
-```jsx
+```js
 function AccordionItem({ title, children }) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -485,12 +455,8 @@ function AccordionItem({ title, children }) {
         {title}
       </button>
 
-      <div
-        className={`panel ${isOpen ? "expanded" : ""}`}
-      >
-        <div className="panel-content">
-          {children}
-        </div>
+      <div className={`panel ${isOpen ? "expanded" : ""}`}>
+        <div className="panel-content">{children}</div>
       </div>
     </div>
   );
@@ -549,28 +515,20 @@ My optimization strategy:
 
 Example:
 
-```jsx
-const AccordionItem = React.memo(
-  function AccordionItem({
-    item,
-    isOpen,
-    onToggle
-  }) {
-    return (
-      <div>
-        <button
-          onClick={() => onToggle(item.id)}
-        >
-          {item.title}
-        </button>
+```js
+const AccordionItem = React.memo(function AccordionItem({
+  item,
+  isOpen,
+  onToggle,
+}) {
+  return (
+    <div>
+      <button onClick={() => onToggle(item.id)}>{item.title}</button>
 
-        {isOpen && (
-          <div>{item.content}</div>
-        )}
-      </div>
-    );
-  }
-);
+      {isOpen && <div>{item.content}</div>}
+    </div>
+  );
+});
 ```
 
 For 1,000 items, I would consider `react-window` or another virtualization library.
@@ -587,7 +545,7 @@ Each accordion header should be a real button.
 
 Example:
 
-```jsx
+```js
 function AccordionItem({ item, isOpen, onToggle }) {
   const buttonId = `accordion-button-${item.id}`;
   const panelId = `accordion-panel-${item.id}`;
@@ -649,13 +607,10 @@ The custom hook manages:
 **Custom hook:**
 
 ```javascript
-
 import { useCallback, useState } from "react";
 
 function useAccordion(initialOpenItems = []) {
-  const [openItems, setOpenItems] = useState(
-    () => new Set(initialOpenItems)
-  );
+  const [openItems, setOpenItems] = useState(() => new Set(initialOpenItems));
 
   const toggle = useCallback((id) => {
     setOpenItems((previous) => {
@@ -691,10 +646,7 @@ function useAccordion(initialOpenItems = []) {
     setOpenItems(new Set());
   }, []);
 
-  const isOpen = useCallback(
-    (id) => openItems.has(id),
-    [openItems]
-  );
+  const isOpen = useCallback((id) => openItems.has(id), [openItems]);
 
   return {
     openItems,
@@ -702,46 +654,33 @@ function useAccordion(initialOpenItems = []) {
     toggle,
     open,
     close,
-    closeAll
+    closeAll,
   };
 }
 
 export default useAccordion;
-
 ```
 
 **Using the hook:**
 
-```jsx
-
+```js
 function Accordion({ items }) {
-  const {
-    isOpen,
-    toggle,
-    closeAll
-  } = useAccordion();
+  const { isOpen, toggle, closeAll } = useAccordion();
 
   return (
     <div>
-      <button onClick={closeAll}>
-        Close all
-      </button>
+      <button onClick={closeAll}>Close all</button>
 
       {items.map((item) => (
         <div key={item.id}>
-          <button onClick={() => toggle(item.id)}>
-            {item.title}
-          </button>
+          <button onClick={() => toggle(item.id)}>{item.title}</button>
 
-          {isOpen(item.id) && (
-            <div>{item.content}</div>
-          )}
+          {isOpen(item.id) && <div>{item.content}</div>}
         </div>
       ))}
     </div>
   );
 }
-
 ```
 
 The hook is reusable because it contains state-management logic without depending on a particular accordion UI.
@@ -867,22 +806,18 @@ Use the `signal` supplied by TanStack Query.
 ```javascript
 // api/accountApi.js
 
-export async function fetchAccountPanel({
-  accountId,
-  panel,
-  signal
-}) {
+export async function fetchAccountPanel({ accountId, panel, signal }) {
   const endpoints = {
     details: `/api/accounts/${accountId}`,
     transactions: `/api/accounts/${accountId}/transactions`,
     loans: `/api/accounts/${accountId}/loans`,
-    investments: `/api/accounts/${accountId}/investments`
+    investments: `/api/accounts/${accountId}/investments`,
   };
 
   const response = await fetch(endpoints[panel], {
     method: "GET",
     credentials: "include",
-    signal
+    signal,
   });
 
   if (!response.ok) {
@@ -912,8 +847,8 @@ export const accountKeys = {
     tenantId,
     customerId,
     accountId,
-    panel
-  ]
+    panel,
+  ],
 };
 ```
 
@@ -926,7 +861,6 @@ This prevents data belonging to one account or customer from accidentally being 
 This hook supports all four panels.
 
 ```javascript
-
 import { useQuery } from "@tanstack/react-query";
 import { fetchAccountPanel } from "../api/accountApi";
 import { accountKeys } from "../queries/accountQueries";
@@ -936,21 +870,16 @@ export function useAccountPanel({
   customerId,
   accountId,
   panel,
-  enabled
+  enabled,
 }) {
   return useQuery({
-    queryKey: accountKeys.panel(
-      tenantId,
-      customerId,
-      accountId,
-      panel
-    ),
+    queryKey: accountKeys.panel(tenantId, customerId, accountId, panel),
 
     queryFn: ({ signal }) =>
       fetchAccountPanel({
         accountId,
         panel,
-        signal
+        signal,
       }),
 
     enabled,
@@ -961,10 +890,9 @@ export function useAccountPanel({
     // Keep inactive cache entries for 10 minutes.
     gcTime: 10 * 60 * 1000,
 
-    retry: 1
+    retry: 1,
   });
 }
-
 ```
 
 What happens?
@@ -984,7 +912,7 @@ What happens?
 
 Each panel gets its own query. Opening Transaction History does not trigger the Loan or Investment APIs.
 
-```jsx
+```js
 // components/AccountPanel.jsx
 
 import { useAccountPanel } from "../hooks/useAccountPanels";
@@ -993,21 +921,16 @@ const panelConfig = [
   { id: "details", title: "Account Details" },
   { id: "transactions", title: "Transaction History" },
   { id: "loans", title: "Loan Details" },
-  { id: "investments", title: "Investment Details" }
+  { id: "investments", title: "Investment Details" },
 ];
 
-function AccountPanel({
-  tenantId,
-  customerId,
-  accountId,
-  panel
-}) {
+function AccountPanel({ tenantId, customerId, accountId, panel }) {
   const query = useAccountPanel({
     tenantId,
     customerId,
     accountId,
     panel: panel.id,
-    enabled: true
+    enabled: true,
   });
 
   if (query.isPending) {
@@ -1018,9 +941,7 @@ function AccountPanel({
     return (
       <div>
         <p>Unable to load {panel.title}.</p>
-        <button onClick={() => query.refetch()}>
-          Retry
-        </button>
+        <button onClick={() => query.refetch()}>Retry</button>
       </div>
     );
   }
@@ -1032,11 +953,7 @@ function AccountPanel({
   );
 }
 
-export function AccountPanels({
-  tenantId,
-  customerId,
-  accountId
-}) {
+export function AccountPanels({ tenantId, customerId, accountId }) {
   return (
     <div>
       {panelConfig.map((panel) => (
@@ -1061,14 +978,16 @@ In a complete implementation, each panel header would control its own expanded s
 That means:
 
 ```javascript
-{isPanelOpen && (
-  <AccountPanel
-    accountId={accountId}
-    panel={panel}
-    tenantId={tenantId}
-    customerId={customerId}
-  />
-)}
+{
+  isPanelOpen && (
+    <AccountPanel
+      accountId={accountId}
+      panel={panel}
+      tenantId={tenantId}
+      customerId={customerId}
+    />
+  );
+}
 ```
 
 This is the lazy-loading mechanism: the query is not mounted until the user opens that panel.
@@ -1081,9 +1000,7 @@ Keep expansion state separate from the account data and API cache.
 import { useCallback, useState } from "react";
 
 function useExpandedAccounts() {
-  const [expanded, setExpanded] = useState(
-    () => new Set()
-  );
+  const [expanded, setExpanded] = useState(() => new Set());
 
   const toggleAccount = useCallback((id) => {
     setExpanded((previous) => {
@@ -1100,9 +1017,7 @@ function useExpandedAccounts() {
   }, []);
 
   const expandAll = useCallback((accounts) => {
-    setExpanded(
-      new Set(accounts.map((account) => account.id))
-    );
+    setExpanded(new Set(accounts.map((account) => account.id)));
   }, []);
 
   const collapseAll = useCallback(() => {
@@ -1113,7 +1028,7 @@ function useExpandedAccounts() {
     expanded,
     toggleAccount,
     expandAll,
-    collapseAll
+    collapseAll,
   };
 }
 ```
@@ -1146,16 +1061,11 @@ npm install @tanstack/react-virtual
 
 Example:
 
-```jsx
-
+```js
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
-export function VirtualizedAccountList({
-  accounts,
-  expanded,
-  onToggle
-}) {
+export function VirtualizedAccountList({ accounts, expanded, onToggle }) {
   const parentRef = useRef(null);
 
   const virtualizer = useVirtualizer({
@@ -1163,7 +1073,7 @@ export function VirtualizedAccountList({
     getScrollElement: () => parentRef.current,
     estimateSize: () => 90,
     overscan: 5,
-    getItemKey: (index) => accounts[index].id
+    getItemKey: (index) => accounts[index].id,
   });
 
   return (
@@ -1171,13 +1081,13 @@ export function VirtualizedAccountList({
       ref={parentRef}
       style={{
         height: 600,
-        overflow: "auto"
+        overflow: "auto",
       }}
     >
       <div
         style={{
           height: virtualizer.getTotalSize(),
-          position: "relative"
+          position: "relative",
         }}
       >
         {virtualizer.getVirtualItems().map((virtualRow) => {
@@ -1193,7 +1103,7 @@ export function VirtualizedAccountList({
                 top: 0,
                 left: 0,
                 width: "100%",
-                transform: `translateY(${virtualRow.start}px)`
+                transform: `translateY(${virtualRow.start}px)`,
               }}
             >
               <AccountRow
@@ -1208,7 +1118,6 @@ export function VirtualizedAccountList({
     </div>
   );
 }
-
 ```
 
 `measureElement` is important because expanded rows have variable heights.
@@ -1219,14 +1128,10 @@ A fixed row-height assumption would cause incorrect scrolling and overlapping co
 
 Make individual account rows memoized components.
 
-```jsx
+```js
 import React, { memo, useCallback } from "react";
 
-const AccountRow = memo(function AccountRow({
-  account,
-  isExpanded,
-  onToggle
-}) {
+const AccountRow = memo(function AccountRow({ account, isExpanded, onToggle }) {
   const handleToggle = useCallback(() => {
     onToggle(account.id);
   }, [account.id, onToggle]);
@@ -1273,7 +1178,7 @@ For an even larger application, I could use a selector-based external store for 
 
 The following component fixes an important detail: the earlier `AccountPanels` example must not mount all four queries simultaneously.
 
-```jsx
+```js
 import { useState, memo } from "react";
 import { useAccountPanel } from "../hooks/useAccountPanels";
 
@@ -1281,21 +1186,21 @@ const panels = [
   { id: "details", title: "Account Details" },
   { id: "transactions", title: "Transaction History" },
   { id: "loans", title: "Loan Details" },
-  { id: "investments", title: "Investment Details" }
+  { id: "investments", title: "Investment Details" },
 ];
 
 const AccountPanelContent = memo(function AccountPanelContent({
   tenantId,
   customerId,
   accountId,
-  panel
+  panel,
 }) {
   const query = useAccountPanel({
     tenantId,
     customerId,
     accountId,
     panel: panel.id,
-    enabled: true
+    enabled: true,
   });
 
   if (query.isPending) return <p>Loading...</p>;
@@ -1304,9 +1209,7 @@ const AccountPanelContent = memo(function AccountPanelContent({
     return (
       <div>
         <p>Unable to load {panel.title}.</p>
-        <button onClick={() => query.refetch()}>
-          Retry
-        </button>
+        <button onClick={() => query.refetch()}>Retry</button>
       </div>
     );
   }
@@ -1314,14 +1217,8 @@ const AccountPanelContent = memo(function AccountPanelContent({
   return <pre>{JSON.stringify(query.data, null, 2)}</pre>;
 });
 
-export function AccountPanels({
-  tenantId,
-  customerId,
-  accountId
-}) {
-  const [openPanels, setOpenPanels] = useState(
-    () => new Set()
-  );
+export function AccountPanels({ tenantId, customerId, accountId }) {
+  const [openPanels, setOpenPanels] = useState(() => new Set());
 
   function togglePanel(id) {
     setOpenPanels((previous) => {
@@ -1392,26 +1289,17 @@ import { useQueryClient } from "@tanstack/react-query";
 function useRemoveAccount() {
   const queryClient = useQueryClient();
 
-  async function removeAccount({
-    tenantId,
-    customerId,
-    accountId
-  }) {
-    const accountQueryKey = [
-      "accounts",
-      tenantId,
-      customerId,
-      accountId
-    ];
+  async function removeAccount({ tenantId, customerId, accountId }) {
+    const accountQueryKey = ["accounts", tenantId, customerId, accountId];
 
     // Cancel any in-flight requests for this account.
     await queryClient.cancelQueries({
-      queryKey: accountQueryKey
+      queryKey: accountQueryKey,
     });
 
     // Remove cached account data.
     queryClient.removeQueries({
-      queryKey: accountQueryKey
+      queryKey: accountQueryKey,
     });
 
     // Update the account list after the server confirms deletion.
@@ -1443,13 +1331,7 @@ This is particularly important in banking applications.
 Cache keys must include the correct ownership scope:
 
 ```javascript
-[
-  "accounts",
-  tenantId,
-  customerId,
-  accountId,
-  "transactions"
-]
+["accounts", tenantId, customerId, accountId, "transactions"];
 ```
 
 Also:
@@ -1465,21 +1347,27 @@ Also:
 1. **Customer opens the account list**
 
    Fetch account summaries, not all transaction histories.
+
 2. **Customer expands Account A**
 
    Render its panels and mount only the selected panel query.
+
 3. **Transaction API starts**
 
    TanStack Query passes an AbortSignal to the fetch operation.
+
 4. **Customer closes the panel**
 
    The query observer is removed. If no other observer needs the request, cancellation can abort it.
+
 5. **Customer reopens the panel**
 
    Reuse cached data if fresh; otherwise refetch.
+
 6. **Customer removes Account A**
 
    Cancel its outstanding queries and remove its account-specific cache after successful deletion.
+
 7. **Customer expands all accounts**
 
    Update expansion state globally. Virtualization mounts only visible rows, limiting how many panel queries start simultaneously.
@@ -1551,18 +1439,23 @@ Consider this sequence:
 1. **T1 – User opens Transaction History**
 
    React starts `GET /accounts/A/transactions`.
+
 2. **T2 – Backend starts processing**
 
    The request is authorized.
+
 3. **T3 – Administrator revokes permission**
 
    Authorization service publishes a permission-revoked event.
+
 4. **T4 – WebSocket event reaches React**
 
    Frontend immediately blocks the transaction panel and invalidates its authorization state.
+
 5. **T5 – API response arrives**
 
    The old request may still return transaction data.
+
 6. **T6 – Frontend receives the response**
 
    It must not display or retain the revoked data.
@@ -1639,14 +1532,9 @@ Example event:
 React event handler:
 
 ```javascript
-function usePermissionRevocation(
-  queryClient,
-  setAuthorization
-) {
+function usePermissionRevocation(queryClient, setAuthorization) {
   useEffect(() => {
-    const socket = new WebSocket(
-      "wss://api.example.com/permissions"
-    );
+    const socket = new WebSocket("wss://api.example.com/permissions");
 
     socket.onmessage = async (message) => {
       const event = JSON.parse(message.data);
@@ -1660,26 +1548,22 @@ function usePermissionRevocation(
         ...previous,
         [event.accountId]: {
           transactionRead: false,
-          authorizationVersion:
-            event.authorizationVersion
-        }
+          authorizationVersion: event.authorizationVersion,
+        },
       }));
 
-      const queryKey = [
-        "transactions",
-        event.accountId
-      ];
+      const queryKey = ["transactions", event.accountId];
 
       // Cancel in-flight transaction requests.
       await queryClient.cancelQueries({
         queryKey,
-        exact: true
+        exact: true,
       });
 
       // Remove cached transaction data.
       queryClient.removeQueries({
         queryKey,
-        exact: true
+        exact: true,
       });
     };
 
@@ -1697,17 +1581,11 @@ In production, the event handler should also validate the event schema, authenti
 TanStack Query supplies an `AbortSignal` to the query function.
 
 ```javascript
-async function fetchTransactions({
-  accountId,
-  signal
-}) {
-  const response = await fetch(
-    `/api/accounts/${accountId}/transactions`,
-    {
-      method: "GET",
-      signal
-    }
-  );
+async function fetchTransactions({ accountId, signal }) {
+  const response = await fetch(`/api/accounts/${accountId}/transactions`, {
+    method: "GET",
+    signal,
+  });
 
   if (!response.ok) {
     throw new Error("Unable to fetch transactions");
@@ -1727,12 +1605,12 @@ function useTransactions(accountId, canRead) {
     queryFn: ({ signal }) =>
       fetchTransactions({
         accountId,
-        signal
+        signal,
       }),
 
     enabled: Boolean(accountId && canRead),
 
-    staleTime: 30_000
+    staleTime: 30_000,
   });
 }
 ```
@@ -1748,23 +1626,13 @@ This is one of the most important parts.
 Even after cancellation and cache removal, the UI must check authorization before rendering protected data.
 
 ```javascript
-function TransactionPanel({
-  accountId,
-  authorization
-}) {
-  const canRead =
-    authorization[accountId]?.transactionRead === true;
+function TransactionPanel({ accountId, authorization }) {
+  const canRead = authorization[accountId]?.transactionRead === true;
 
-  const { data, isLoading, error } =
-    useTransactions(accountId, canRead);
+  const { data, isLoading, error } = useTransactions(accountId, canRead);
 
   if (!canRead) {
-    return (
-      <div>
-        You no longer have permission
-        to view transactions.
-      </div>
-    );
+    return <div>You no longer have permission to view transactions.</div>;
   }
 
   if (isLoading) {
@@ -1775,9 +1643,7 @@ function TransactionPanel({
     return <div>Unable to load transactions.</div>;
   }
 
-  return (
-    <TransactionList transactions={data ?? []} />
-  );
+  return <TransactionList transactions={data ?? []} />;
 }
 ```
 
@@ -1813,10 +1679,7 @@ const requestVersion = authorizationVersion;
 
 // Fetch transaction data...
 
-if (
-  requestVersion !==
-  currentAuthorizationVersion
-) {
+if (requestVersion !== currentAuthorizationVersion) {
   throw new Error("Authorization changed");
 }
 ```
@@ -1835,7 +1698,7 @@ For example:
 
 ```javascript
 queryClient.removeQueries({
-  queryKey: ["transactions", accountId]
+  queryKey: ["transactions", accountId],
 });
 ```
 
@@ -1855,17 +1718,14 @@ A query-key strategy helps:
 const transactionKeys = {
   all: ["transactions"],
 
-  account: (accountId) => [
-    "transactions",
-    accountId
-  ],
+  account: (accountId) => ["transactions", accountId],
 
   detail: (accountId, transactionId) => [
     "transactions",
     accountId,
     "detail",
-    transactionId
-  ]
+    transactionId,
+  ],
 };
 ```
 
@@ -1873,11 +1733,11 @@ On revocation:
 
 ```javascript
 await queryClient.cancelQueries({
-  queryKey: transactionKeys.account(accountId)
+  queryKey: transactionKeys.account(accountId),
 });
 
 queryClient.removeQueries({
-  queryKey: transactionKeys.account(accountId)
+  queryKey: transactionKeys.account(accountId),
 });
 ```
 
@@ -1893,21 +1753,19 @@ Every transaction API must validate current authorization.
 async function getTransactions(req, res) {
   const accountId = req.params.accountId;
 
-  const allowed =
-    await authorizationService.hasPermission({
-      userId: req.user.id,
-      accountId,
-      permission: "transaction:read"
-    });
+  const allowed = await authorizationService.hasPermission({
+    userId: req.user.id,
+    accountId,
+    permission: "transaction:read",
+  });
 
   if (!allowed) {
     return res.status(403).json({
-      message: "Permission denied"
+      message: "Permission denied",
     });
   }
 
-  const transactions =
-    await Transaction.find({ accountId });
+  const transactions = await Transaction.find({ accountId });
 
   return res.json(transactions);
 }
@@ -2055,29 +1913,18 @@ Create a common query-key factory:
 export const transactionKeys = {
   all: ["transactions"],
 
-  lists: () => [
-    ...transactionKeys.all,
-    "list"
-  ],
+  lists: () => [...transactionKeys.all, "list"],
 
-  history: (accountId) => [
-    ...transactionKeys.lists(),
-    "history",
-    accountId
-  ],
+  history: (accountId) => [...transactionKeys.lists(), "history", accountId],
 
-  recent: (accountId) => [
-    ...transactionKeys.lists(),
-    "recent",
-    accountId
-  ],
+  recent: (accountId) => [...transactionKeys.lists(), "recent", accountId],
 
   monthly: (accountId, year) => [
     ...transactionKeys.all,
     "monthly",
     accountId,
-    year
-  ]
+    year,
+  ],
 };
 ```
 
@@ -2088,21 +1935,21 @@ For example:
 ```javascript
 useQuery({
   queryKey: transactionKeys.history("A"),
-  queryFn: fetchHistory
+  queryFn: fetchHistory,
 });
 ```
 
 ```javascript
 useQuery({
   queryKey: transactionKeys.recent("A"),
-  queryFn: fetchRecent
+  queryFn: fetchRecent,
 });
 ```
 
 ```javascript
 useQuery({
   queryKey: transactionKeys.monthly("A", 2026),
-  queryFn: fetchMonthlySummary
+  queryFn: fetchMonthlySummary,
 });
 ```
 
@@ -2130,7 +1977,7 @@ Example action:
 ```javascript
 permissionRevoked({
   permission: "transaction:read",
-  authorizationVersion: 14
+  authorizationVersion: 14,
 });
 ```
 
@@ -2158,28 +2005,25 @@ async function revokeTransactionAccess({
   accountId,
   authorizationVersion,
   permissionStore,
-  queryClient
+  queryClient,
 }) {
   // 1. Immediately block the UI.
-  permissionStore.getState().revokeTransactionAccess(
-    accountId,
-    authorizationVersion
-  );
+  permissionStore
+    .getState()
+    .revokeTransactionAccess(accountId, authorizationVersion);
 
   // 2. Cancel all transaction-related requests.
   await queryClient.cancelQueries({
-    queryKey: transactionKeys.all
+    queryKey: transactionKeys.all,
   });
 
   // 3. Remove all transaction-related cached data.
   queryClient.removeQueries({
-    queryKey: transactionKeys.all
+    queryKey: transactionKeys.all,
   });
 
   // 4. Clear derived transaction state.
-  permissionStore.getState().clearTransactionDerivedData(
-    accountId
-  );
+  permissionStore.getState().clearTransactionDerivedData(accountId);
 }
 ```
 
@@ -2198,7 +2042,7 @@ Consider:
 ```javascript
 const { data } = useQuery({
   queryKey: transactionKeys.monthly("A", 2026),
-  queryFn: fetchMonthlyTransactions
+  queryFn: fetchMonthlyTransactions,
 });
 
 const [chartData, setChartData] = useState([]);
@@ -2217,14 +2061,14 @@ Removing the query cache does not automatically remove `chartData`.
 
 ### **Better approach: derive the chart data**
 
-```jsx
+```js
 function MonthlySpendingChart({ accountId }) {
   const canRead = useCanReadTransactions(accountId);
 
   const { data } = useQuery({
     queryKey: transactionKeys.monthly(accountId, 2026),
     queryFn: fetchMonthlyTransactions,
-    enabled: canRead
+    enabled: canRead,
   });
 
   const chartData = useMemo(() => {
@@ -2260,24 +2104,15 @@ All three components should use the same permission-aware data-access layer.
 A shared hook can enforce authorization:
 
 ```javascript
-function useAccountTransactions(
-  accountId,
-  queryType,
-  queryFn
-) {
+function useAccountTransactions(accountId, queryType, queryFn) {
   const canRead = useCanReadTransactions(accountId);
 
   return useQuery({
-    queryKey: [
-      ...transactionKeys.all,
-      queryType,
-      accountId
-    ],
+    queryKey: [...transactionKeys.all, queryType, accountId],
 
-    queryFn: ({ signal }) =>
-      queryFn({ accountId, signal }),
+    queryFn: ({ signal }) => queryFn({ accountId, signal }),
 
-    enabled: Boolean(accountId && canRead)
+    enabled: Boolean(accountId && canRead),
   });
 }
 ```
@@ -2291,14 +2126,10 @@ There are two separate protections:
 **Protection A – Abort the request**
 
 ```javascript
-async function fetchTransactions({
-  accountId,
-  signal
-}) {
-  const response = await fetch(
-    `/api/accounts/${accountId}/transactions`,
-    { signal }
-  );
+async function fetchTransactions({ accountId, signal }) {
+  const response = await fetch(`/api/accounts/${accountId}/transactions`, {
+    signal,
+  });
 
   if (!response.ok) {
     throw new Error("Transaction request failed");
@@ -2317,32 +2148,23 @@ The old request must not be accepted as current data.
 Conceptually:
 
 ```javascript
-async function secureTransactionQuery({
-  accountId,
-  signal,
-  permissionStore
-}) {
-  const startVersion =
-    permissionStore.getState()
-      .getAuthorizationVersion(accountId);
+async function secureTransactionQuery({ accountId, signal, permissionStore }) {
+  const startVersion = permissionStore
+    .getState()
+    .getAuthorizationVersion(accountId);
 
   const result = await fetchTransactions({
     accountId,
-    signal
+    signal,
   });
 
   const currentState = permissionStore.getState();
 
-  const stillAllowed =
-    currentState.canReadTransactions(accountId);
+  const stillAllowed = currentState.canReadTransactions(accountId);
 
-  const currentVersion =
-    currentState.getAuthorizationVersion(accountId);
+  const currentVersion = currentState.getAuthorizationVersion(accountId);
 
-  if (
-    !stillAllowed ||
-    currentVersion !== startVersion
-  ) {
+  if (!stillAllowed || currentVersion !== startVersion) {
     throw new Error("Authorization changed");
   }
 
@@ -2355,11 +2177,7 @@ This is a conceptual request guard. In production, the version should also be ch
 A query key can additionally include the authorization version:
 
 ```javascript
-[
-  "transactions",
-  accountId,
-  authorizationVersion
-]
+["transactions", accountId, authorizationVersion];
 ```
 
 This prevents a new permission generation from reusing an old generation's cache entry. It does not replace cache removal.
@@ -2373,9 +2191,7 @@ I would use `BroadcastChannel` to distribute the revocation notification.
 Example:
 
 ```javascript
-const permissionChannel = new BroadcastChannel(
-  "authorization-events"
-);
+const permissionChannel = new BroadcastChannel("authorization-events");
 ```
 
 When the first tab receives the WebSocket event:
@@ -2385,7 +2201,7 @@ permissionChannel.postMessage({
   type: "PERMISSION_REVOKED",
   accountId: "A",
   permission: "transaction:read",
-  authorizationVersion: 14
+  authorizationVersion: 14,
 });
 ```
 
@@ -2403,7 +2219,7 @@ permissionChannel.onmessage = async (event) => {
     accountId: message.accountId,
     authorizationVersion: message.authorizationVersion,
     permissionStore,
-    queryClient
+    queryClient,
   });
 };
 ```

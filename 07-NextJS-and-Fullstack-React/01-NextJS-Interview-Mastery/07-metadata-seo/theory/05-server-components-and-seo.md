@@ -5,7 +5,7 @@ client-side data fetching: a page would render a loading skeleton, then fetch
 data in `useEffect`, then update the DOM once the response arrived. A crawler
 that doesn't fully execute JavaScript (or times out before your fetch
 resolves) would index the skeleton — an essentially empty page — not the real
-content. Even crawlers that *do* execute JS (modern Googlebot does, with
+content. Even crawlers that _do_ execute JS (modern Googlebot does, with
 caveats) pay a real cost: content isn't available in the initial HTML
 response, so it isn't reliably part of what gets indexed quickly or
 consistently.
@@ -14,7 +14,7 @@ Server Components change the default. A Server Component that fetches data
 does so **during server rendering**, before any HTML is sent to the client —
 the fetched content is already baked into the initial HTML response:
 
-```jsx
+```js
 // app/blog/[slug]/page.jsx — a Server Component by default (no "use client")
 export default async function BlogPostPage({ params }) {
   const post = await getPost(params.slug); // runs on the server, before HTML is sent
@@ -35,13 +35,15 @@ true even without any special SEO-specific code; it's simply the default
 behavior of Server Components doing their data fetching server-side. Compare
 this to the older pattern:
 
-```jsx
+```js
 // The old, client-fetching pattern this replaces
-'use client';
+"use client";
 export default function BlogPostPage({ slug }) {
   const [post, setPost] = useState(null);
   useEffect(() => {
-    fetch(`/api/posts/${slug}`).then((r) => r.json()).then(setPost);
+    fetch(`/api/posts/${slug}`)
+      .then((r) => r.json())
+      .then(setPost);
   }, [slug]);
 
   if (!post) return <Skeleton />; // this is what crawlers/first paint actually see
@@ -49,7 +51,7 @@ export default function BlogPostPage({ slug }) {
 }
 ```
 
-The second pattern isn't *broken* for SEO — modern search engines do render
+The second pattern isn't _broken_ for SEO — modern search engines do render
 JavaScript before indexing in many cases — but it's strictly worse: slower
 time-to-indexable-content, dependent on the crawler's JS execution budget and
 timeout behavior, and more fragile (a slow API, a client-side error, or a

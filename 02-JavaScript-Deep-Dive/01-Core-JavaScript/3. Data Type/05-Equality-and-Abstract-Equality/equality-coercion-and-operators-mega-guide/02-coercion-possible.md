@@ -24,9 +24,9 @@ Its important rules:
 
 1. If operand types differ, return `false`.
 2. If both operands are numbers:
-   * `NaN` is never equal to anything, including itself.
-   * Positive zero and negative zero are equal.
-   * Otherwise, compare their numeric values.
+   - `NaN` is never equal to anything, including itself.
+   - Positive zero and negative zero are equal.
+   - Otherwise, compare their numeric values.
 3. If both operands are strings, compare their string contents.
 4. If both are booleans, compare their boolean values.
 5. If both are `null` or both are `undefined`, return `true`.
@@ -148,9 +148,9 @@ console.log(true == "true");
 
 Remember:
 
-* `true` becomes `1`.
-* `false` becomes `0`.
-* `"true"` is a string, and converting it to a number produces `NaN`.
+- `true` becomes `1`.
+- `false` becomes `0`.
+- `"true"` is a string, and converting it to a number produces `NaN`.
 
 ### **C. Null and Undefined**
 
@@ -322,8 +322,8 @@ console.log(first === third);
 
 Why?
 
-* `first` and `second` refer to different array objects.
-* `third` refers to the same array object as `first`.
+- `first` and `second` refer to different array objects.
+- `third` refers to the same array object as `first`.
 
 For deep equality, use an appropriate deep comparison implementation or library rather than `==`.
 
@@ -438,28 +438,24 @@ This is particularly relevant to React developers.
 
 React uses `Object.is` for certain equality checks, including:
 
-* State update equality checks.
-* `useMemo` dependency comparisons.
-* `useCallback` dependency comparisons.
-* Default shallow prop comparisons in `React.memo` (each prop is compared using `Object.is`).
+- State update equality checks.
+- `useMemo` dependency comparisons.
+- `useCallback` dependency comparisons.
+- Default shallow prop comparisons in `React.memo` (each prop is compared using `Object.is`).
 
 Example:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
   const [count, setCount] = useState(0);
 
   const increment = () => {
-    setCount(previous => previous + 1);
+    setCount((previous) => previous + 1);
   };
 
-  return (
-    <button onClick={increment}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={increment}>Count: {count}</button>;
 }
 ```
 
@@ -506,7 +502,7 @@ const response = {
   userId: 101,
   name: "John",
   age: 0,
-  email: null
+  email: null,
 };
 ```
 
@@ -531,10 +527,7 @@ if (response.age == null) {
 Or use strict checks:
 
 ```js
-if (
-  response.age === null ||
-  response.age === undefined
-) {
+if (response.age === null || response.age === undefined) {
   console.log("Age is missing");
 }
 ```
@@ -676,4 +669,3 @@ value == 10
 **Correct**
 
 Nullish coalescing falls back only for null or undefined.
-

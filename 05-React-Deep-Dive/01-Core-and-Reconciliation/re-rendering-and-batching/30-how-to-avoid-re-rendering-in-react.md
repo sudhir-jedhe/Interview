@@ -6,7 +6,7 @@ Preventing unnecessary re-renders in React is crucial for optimizing the perform
 
 #### Example
 
-```jsx
+```js
 const MyComponent = React.memo((props) => {
   console.log("Rendering MyComponent");
   return <div>{props.value}</div>;
@@ -21,7 +21,7 @@ const MyComponent = React.memo((props) => {
 
 #### Example with custom comparison function
 
-```jsx
+```js
 const MyComponent = React.memo(
   (props) => {
     console.log("Rendering MyComponent");
@@ -39,7 +39,7 @@ const MyComponent = React.memo(
 
 #### Example
 
-```jsx
+```js
 import React, { useMemo } from "react";
 
 function ExpensiveComponent({ num }) {
@@ -62,7 +62,7 @@ function ExpensiveComponent({ num }) {
 
 #### Example
 
-```jsx
+```js
 import React, { useCallback } from "react";
 
 function Parent() {
@@ -91,7 +91,7 @@ In React, defining functions inline in JSX can cause unnecessary re-renders beca
 
 #### Example (Inefficient)
 
-```jsx
+```js
 function Parent() {
   return <Child onClick={() => console.log("Clicked")} />;
 }
@@ -103,7 +103,7 @@ function Parent() {
 
 Instead, define the function outside the JSX:
 
-```jsx
+```js
 function Parent() {
   const handleClick = () => {
     console.log("Clicked");
@@ -121,7 +121,7 @@ When rendering lists of components in React, always provide a stable and unique 
 
 #### Example
 
-```jsx
+```js
 const items = ["apple", "banana", "orange"];
 
 function List() {
@@ -144,7 +144,7 @@ React supports **lazy loading** of components via `React.lazy()` and `Suspense`.
 
 #### Example
 
-```jsx
+```js
 import React, { Suspense, lazy } from "react";
 
 const LazyComponent = lazy(() => import("./LazyComponent"));
@@ -168,7 +168,7 @@ In class components, you can use the `shouldComponentUpdate()` lifecycle method 
 
 #### Example
 
-```jsx
+```js
 class MyComponent extends React.Component {
   shouldComponentUpdate(nextProps, nextState) {
     if (this.props.value !== nextProps.value) {
@@ -193,7 +193,7 @@ class MyComponent extends React.Component {
 
 #### Example
 
-```jsx
+```js
 class MyComponent extends React.PureComponent {
   render() {
     return <div>{this.props.value}</div>;
@@ -210,7 +210,7 @@ When using the **Context API**, React re-renders all consumers whenever the cont
 
 #### Example
 
-```jsx
+```js
 const MyContext = React.createContext();
 
 const Parent = () => {

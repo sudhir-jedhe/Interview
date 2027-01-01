@@ -1,4 +1,4 @@
- 𝗛𝗼𝘄 𝘄𝗼𝘂𝗹𝗱 𝘆𝗼𝘂 𝗶𝗺𝗽𝗹𝗲𝗺𝗲𝗻𝘁 𝗮 𝗹𝗶𝘃𝗲 𝗰𝗵𝗮𝘁 𝗳𝗲𝗮𝘁𝘂𝗿𝗲 𝗶𝗻 𝗥𝗲𝗮𝗰𝘁?
+𝗛𝗼𝘄 𝘄𝗼𝘂𝗹𝗱 𝘆𝗼𝘂 𝗶𝗺𝗽𝗹𝗲𝗺𝗲𝗻𝘁 𝗮 𝗹𝗶𝘃𝗲 𝗰𝗵𝗮𝘁 𝗳𝗲𝗮𝘁𝘂𝗿𝗲 𝗶𝗻 𝗥𝗲𝗮𝗰𝘁?
 
 - Describe your approach using WebSockets or polling.
 - How would you manage message state, loading indicators, and typing status?
@@ -52,7 +52,7 @@ To prevent lag and state corruption in a busy chat room, separate **Persistent M
 ```
 
 1. **Typing Status Debouncing:** When a user types, emit `typing_start` immediately, but debounce `typing_stop` by $1.5 - 2\text{ seconds}$ after the last keystroke.
-2. **Auto-Scrolling:** Automatically scroll the chat container to the bottom *only* if the user is already near the bottom. If they scroll up to read history, refrain from snapping them back down when new messages arrive.
+2. **Auto-Scrolling:** Automatically scroll the chat container to the bottom _only_ if the user is already near the bottom. If they scroll up to read history, refrain from snapping them back down when new messages arrive.
 3. **Optimistic Message Delivery:** Append outgoing messages to the local message array immediately with a `status: 'sending'` flag. Update to `status: 'sent'` or `status: 'failed'` based on server acknowledgment.
 
 ---
@@ -62,7 +62,7 @@ To prevent lag and state corruption in a busy chat room, separate **Persistent M
 ### A. Types Definition (`chat.types.ts`)
 
 ```typescript
-export type MessageStatus = 'sending' | 'sent' | 'failed';
+export type MessageStatus = "sending" | "sent" | "failed";
 
 export interface ChatMessage {
   id: string;
@@ -78,7 +78,6 @@ export interface UserTypingPayload {
   userName: string;
   isTyping: boolean;
 }
-
 ```
 
 ---
@@ -88,13 +87,16 @@ export interface UserTypingPayload {
 Encapsulates WebSocket connection lifecycle, message sending, typing status debouncing, and auto-scrolling logic.
 
 ```typescript
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { io, Socket } from 'socket.io-client';
-import { ChatMessage } from './chat.types';
+import { useState, useEffect, useRef, useCallback } from "react";
+import { io, Socket } from "socket.io-client";
+import { ChatMessage } from "./chat.types";
 
-const SOCKET_SERVER_URL = 'http://localhost:4000';
+const SOCKET_SERVER_URL = "http://localhost:4000";
 
-export function useLiveChat(roomId: string, currentUser: { id: string; name: string }) {
+export function useLiveChat(
+  roomId: string,
+  currentUser: { id: string; name: string },
+) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [typingUsers, setTypingUsers] = useState<Set<string>>(new Set());
   const [isConnected, setIsConnected] = useState<boolean>(false);
@@ -106,28 +108,30 @@ export function useLiveChat(roomId: string, currentUser: { id: string; name: str
   useEffect(() => {
     const socket = io(SOCKET_SERVER_URL, {
       query: { roomId, userId: currentUser.id },
-      transports: ['websocket'],
+      transports: ["websocket"],
     });
 
     socketRef.current = socket;
 
-    socket.on('connect', () => setIsConnected(true));
-    socket.on('disconnect', () => setIsConnected(false));
+    socket.on("connect", () => setIsConnected(true));
+    socket.on("disconnect", () => setIsConnected(false));
 
     // Listen for incoming messages from server
-    socket.on('receive_message', (newMessage: ChatMessage) => {
+    socket.on("receive_message", (newMessage: ChatMessage) => {
       setMessages((prev) => {
         // Prevent duplicates if message was optimistically added locally
         const exists = prev.some((m) => m.id === newMessage.id);
         if (exists) {
-          return prev.map((m) => (m.id === newMessage.id ? { ...newMessage, status: 'sent' } : m));
+          return prev.map((m) =>
+            m.id === newMessage.id ? { ...newMessage, status: "sent" } : m,
+          );
         }
-        return [...prev, { ...newMessage, status: 'sent' }];
+        return [...prev, { ...newMessage, status: "sent" }];
       });
     });
 
     // Listen for typing events
-    socket.on('user_typing_status', ({ userId, userName, isTyping }) => {
+    socket.on("user_typing_status", ({ userId, userName, isTyping }) => {
       if (userId === currentUser.id) return;
 
       setTypingUsers((prev) => {
@@ -158,8 +162,11 @@ export function useLiveChat(roomId: string, currentUser: { id: string; name: str
         senderId: currentUser.id,
         senderName: currentUser.name,
         text,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        status: 'sending',
+        timestamp: new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+        status: "sending",
       };
 
       // 1. Optimistically append message to local UI
@@ -169,23 +176,27 @@ export function useLiveChat(roomId: string, currentUser: { id: string; name: str
       emitTypingStatus(false);
 
       // 3. Emit message to WebSocket server with acknowledgment callback
-      socketRef.current.emit('send_message', optimisticMessage, (response: { success: boolean }) => {
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === tempId
-              ? { ...m, status: response.success ? 'sent' : 'failed' }
-              : m
-          )
-        );
-      });
+      socketRef.current.emit(
+        "send_message",
+        optimisticMessage,
+        (response: { success: boolean }) => {
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === tempId
+                ? { ...m, status: response.success ? "sent" : "failed" }
+                : m,
+            ),
+          );
+        },
+      );
     },
-    [currentUser]
+    [currentUser],
   );
 
   // Handle Typing Indicator with Debouncing
   const emitTypingStatus = (isTyping: boolean) => {
     if (!socketRef.current) return;
-    socketRef.current.emit('typing', {
+    socketRef.current.emit("typing", {
       roomId,
       userId: currentUser.id,
       userName: currentUser.name,
@@ -212,7 +223,6 @@ export function useLiveChat(roomId: string, currentUser: { id: string; name: str
     handleInputChange,
   };
 }
-
 ```
 
 ---
@@ -221,7 +231,7 @@ export function useLiveChat(roomId: string, currentUser: { id: string; name: str
 
 Handles rendering, user interactions, and auto-scrolling behavior.
 
-```tsx
+```js
 import React, { useState, useRef, useEffect } from 'react';
 import { useLiveChat } from './useLiveChat';
 

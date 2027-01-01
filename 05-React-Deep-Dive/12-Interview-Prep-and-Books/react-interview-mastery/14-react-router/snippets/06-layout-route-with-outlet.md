@@ -1,6 +1,6 @@
 # Layout Route With `<Outlet />` for Nested Pages
 
-```jsx
+```js
 function AppLayout() {
   return (
     <div>

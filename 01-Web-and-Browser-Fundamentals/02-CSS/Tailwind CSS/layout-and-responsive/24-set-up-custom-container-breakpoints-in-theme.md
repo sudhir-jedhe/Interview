@@ -14,22 +14,21 @@ Add your custom breakpoint tokens inside `@theme` in your main stylesheet (e.g.,
   /* ------------------------------------------------------------------------ */
   /* CUSTOM CONTAINER QUERY BREAKPOINTS (--container-*)                       */
   /* ------------------------------------------------------------------------ */
-  
-  /* Micro cards & sidebar sub-widgets */
-  --container-2xs: 16rem;   /* 256px */
-  --container-xs: 20rem;    /* 320px */
-  --container-sm: 24rem;    /* 384px */
-  
-  /* Standard card layouts & split columns */
-  --container-md: 28rem;    /* 448px */
-  --container-lg: 32rem;    /* 512px */
-  
-  /* Multi-column grid panels & macro regions */
-  --container-xl: 38rem;    /* 608px */
-  --container-2xl: 48rem;   /* 768px */
-  --container-3xl: 64rem;   /* 1024px */
-}
 
+  /* Micro cards & sidebar sub-widgets */
+  --container-2xs: 16rem; /* 256px */
+  --container-xs: 20rem; /* 320px */
+  --container-sm: 24rem; /* 384px */
+
+  /* Standard card layouts & split columns */
+  --container-md: 28rem; /* 448px */
+  --container-lg: 32rem; /* 512px */
+
+  /* Multi-column grid panels & macro regions */
+  --container-xl: 38rem; /* 608px */
+  --container-2xl: 48rem; /* 768px */
+  --container-3xl: 64rem; /* 1024px */
+}
 ```
 
 ---
@@ -55,7 +54,7 @@ Once declared, the `--container-*` tokens generate variant modifiers correspondi
 
 Apply `@container` to the parent wrapper so descendants query the parent's inline size rather than the global viewport window:
 
-```tsx
+```js
 // components/ResponsiveProductCard.tsx
 export function ResponsiveProductCard() {
   return (
@@ -68,7 +67,6 @@ export function ResponsiveProductCard() {
         - @lg  (>= 512px): Expands typography and adds extended description
       */}
       <article className="flex flex-col @sm:flex-row items-start @sm:items-center gap-4 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-        
         {/* Thumbnail: adjusts size based on container width */}
         <div className="relative w-full @sm:w-28 @lg:w-36 aspect-video @sm:aspect-square rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden shrink-0">
           <img
@@ -94,7 +92,8 @@ export function ResponsiveProductCard() {
           </h3>
 
           <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 hidden @lg:block">
-            Engineered with high-fidelity dynamic drivers and adaptive spatial audio calibration.
+            Engineered with high-fidelity dynamic drivers and adaptive spatial
+            audio calibration.
           </p>
 
           <div className="mt-2 flex items-center justify-between gap-2">
@@ -106,12 +105,10 @@ export function ResponsiveProductCard() {
             </button>
           </div>
         </div>
-
       </article>
     </div>
   );
 }
-
 ```
 
 ---
@@ -120,12 +117,11 @@ export function ResponsiveProductCard() {
 
 When targeting a specific outer container across nested layouts, append the container name:
 
-```tsx
+```js
 // components/DashboardLayout.tsx
 export function DashboardLayout() {
   return (
     <div className="flex flex-col md:flex-row min-h-screen">
-      
       {/* Named Sidebar Container */}
       <aside className="@container/sidebar w-full md:w-80 border-r p-4">
         {/* Only switches to horizontal layout when the sidebar specifically exceeds 384px (--container-sm) */}
@@ -145,11 +141,9 @@ export function DashboardLayout() {
           <ResponsiveProductCard />
         </div>
       </main>
-
     </div>
   );
 }
-
 ```
 
 ---
@@ -166,5 +160,4 @@ If an element needs a custom pixel threshold without creating a global token in 
     <div class="w-full @[400px]:w-1/2">Right Column</div>
   </div>
 </div>
-
 ```

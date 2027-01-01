@@ -2,7 +2,7 @@
 
 A HOC is a **function that takes a component and returns a new component**, wrapping the original with extra behavior or props. It's not a React API — it's just a function composition pattern applied to components, analogous to a decorator.
 
-```jsx
+```js
 function withLoading(WrappedComponent) {
   return function WithLoading({ isLoading, ...rest }) {
     if (isLoading) {
@@ -31,7 +31,7 @@ const UserProfileWithLoading = withLoading(UserProfile);
 
 A more realistic HOC injects data rather than just gating render:
 
-```jsx
+```js
 function withUser(WrappedComponent) {
   return function WithUser(props) {
     const [user, setUser] = useState(null);
@@ -45,4 +45,4 @@ function withUser(WrappedComponent) {
 
 ## What must a well-behaved HOC do to avoid breaking the components it wraps?
 
-Pass through unrelated props via `{...rest}`, avoid mutating the wrapped component (never do `Wrapped.someProperty = x`), copy static methods if the wrapped component has any, and set a `displayName` so DevTools shows something readable instead of an anonymous function. Mutating the original component is especially dangerous: since the wrapped component is the *same reference* everywhere it's imported, mutating it leaks the HOC's behavior to every consumer, including ones that never call the HOC.
+Pass through unrelated props via `{...rest}`, avoid mutating the wrapped component (never do `Wrapped.someProperty = x`), copy static methods if the wrapped component has any, and set a `displayName` so DevTools shows something readable instead of an anonymous function. Mutating the original component is especially dangerous: since the wrapped component is the _same reference_ everywhere it's imported, mutating it leaks the HOC's behavior to every consumer, including ones that never call the HOC.

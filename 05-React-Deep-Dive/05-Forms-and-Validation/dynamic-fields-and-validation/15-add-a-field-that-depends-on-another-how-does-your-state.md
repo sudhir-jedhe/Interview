@@ -6,46 +6,44 @@ Here is how your state architecture should evolve to handle field dependencies c
 
 ### 1. The Core Architectural Change: Prefer Derived State Over Duplicate State
 
-The most common anti-pattern when introducing dependent fields is storing both the independent field, the dependent field, and the dependent field's *options or visibility status* separately in state, and then trying to keep them in sync using `useEffect`.
+The most common anti-pattern when introducing dependent fields is storing both the independent field, the dependent field, and the dependent field's _options or visibility status_ separately in state, and then trying to keep them in sync using `useEffect`.
 
 #### ❌ The Anti-Pattern: Duplicated / Sync-Heavy State
 
-```tsx
+```js
 // Anti-Pattern: Trying to keep dependent state in sync with useEffect
-const [country, setCountry] = useState('');
+const [country, setCountry] = useState("");
 const [statesList, setStatesList] = useState([]); // ❌ Unnecessary state
-const [selectedState, setSelectedState] = useState('');
+const [selectedState, setSelectedState] = useState("");
 
 useEffect(() => {
   // Danger: Creates extra re-renders, race conditions, and out-of-sync state
-  if (country === 'India') {
-    setStatesList(['Maharashtra', 'Karnataka', 'Delhi']);
+  if (country === "India") {
+    setStatesList(["Maharashtra", "Karnataka", "Delhi"]);
   } else {
     setStatesList([]);
   }
-  setSelectedState(''); // Forgetting this leaves stale state behind!
+  setSelectedState(""); // Forgetting this leaves stale state behind!
 }, [country]);
-
 ```
 
 #### ✅ The Redesigned Architecture: Derived State
 
 Do not store values in state if they can be calculated on the fly during rendering. Store only the minimal source of truth, and compute dependent values during the render pass (or memoize with `useMemo` if expensive).
 
-```tsx
+```js
 // Source of truth (minimal state)
-const [country, setCountry] = useState<string>('');
-const [selectedState, setSelectedState] = useState<string>('');
+const [country, setCountry] = useState < string > "";
+const [selectedState, setSelectedState] = useState < string > "";
 
 // Derived state (No useEffect required!)
 const statesList = useMemo(() => {
-  if (country === 'India') return ['Maharashtra', 'Karnataka', 'Delhi'];
-  if (country === 'USA') return ['California', 'Texas', 'New York'];
+  if (country === "India") return ["Maharashtra", "Karnataka", "Delhi"];
+  if (country === "USA") return ["California", "Texas", "New York"];
   return [];
 }, [country]);
 
 const isStateFieldVisible = statesList.length > 0;
-
 ```
 
 ---
@@ -60,7 +58,7 @@ Depending on the nature of the dependency, use one of the following state struct
 
 When fields are closely coupled inside a form, combine them into a single object and reset dependent values inside the primary change handler rather than in a `useEffect`.
 
-```tsx
+```js
 interface FormState {
   paymentMethod: 'CREDIT_CARD' | 'UPI' | 'NET_BANKING' | '';
   // Dependent fields:
@@ -92,8 +90,8 @@ export const DependentForm = () => {
 
   return (
     <div>
-      <select 
-        value={form.paymentMethod} 
+      <select
+        value={form.paymentMethod}
         onChange={(e) => handlePaymentMethodChange(e.target.value as any)}
       >
         <option value="">Select Payment Method</option>
@@ -131,7 +129,7 @@ export const DependentForm = () => {
 
 If selecting a field fundamentally changes the schema or shape of the remaining form payload, model your state as a **Discriminated Union**. This enforces that invalid field combinations cannot exist in your type system.
 
-```tsx
+```js
 // State definition enforcing mutually exclusive dependent fields
 type IdentityState =
   | { type: 'NONE' }
@@ -192,31 +190,30 @@ export const IdentityVerification = () => {
 When fields depend on each other, form validation libraries (like `yup` or `zod`) handle conditionally required fields using `.when()` or `.refine()`.
 
 ```typescript
-import * as yup from 'yup';
+import * as yup from "yup";
 
 // Dynamic Schema where validation changes based on 'idType'
 export const dynamicIdSchema = yup.object().shape({
-  idType: yup.string().required('Please select an ID type'),
-  
+  idType: yup.string().required("Please select an ID type"),
+
   // Conditionally required field using yup.when
-  idNumber: yup.string().when('idType', {
-    is: 'PAN',
+  idNumber: yup.string().when("idType", {
+    is: "PAN",
     then: (schema) =>
       schema
-        .required('PAN Card number is required')
-        .matches(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, 'Invalid PAN format'),
+        .required("PAN Card number is required")
+        .matches(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, "Invalid PAN format"),
     otherwise: (schema) =>
-      schema.when('idType', {
-        is: 'PASSPORT',
+      schema.when("idType", {
+        is: "PASSPORT",
         then: (schema) =>
           schema
-            .required('Passport number is required')
-            .min(8, 'Passport must be at least 8 characters'),
+            .required("Passport number is required")
+            .min(8, "Passport must be at least 8 characters"),
         otherwise: (schema) => schema.notRequired(),
       }),
   }),
 });
-
 ```
 
 ---
@@ -228,7 +225,7 @@ export const dynamicIdSchema = yup.object().shape({
 3. **Use Discriminated Unions:** Represent mutually exclusive dependent fields using type unions to prevent impossible state combinations.
 4. **Decouple Validation:** Use schema conditional validation (`yup.when` / `zod.discriminatedUnion`) so hidden dependent fields do not block form submission with validation errors.
 
-*******************
+---
 
 Your approach is fundamentally correct. This is a strong senior-level React scenario because it tests **state normalization, derived state, dependent-field cleanup, TypeScript modeling, and form validation**.
 
@@ -491,10 +488,7 @@ const initialState: PaymentState = {
   bankName: "",
 };
 
-function paymentReducer(
-  state: PaymentState,
-  action: Action
-): PaymentState {
+function paymentReducer(state: PaymentState, action: Action): PaymentState {
   switch (action.type) {
     case "CHANGE_METHOD":
       return {
@@ -517,10 +511,7 @@ function paymentReducer(
 Usage:
 
 ```typescript
-const [form, dispatch] = useReducer(
-  paymentReducer,
-  initialState
-);
+const [form, dispatch] = useReducer(paymentReducer, initialState);
 
 dispatch({
   type: "CHANGE_METHOD",
@@ -962,7 +953,7 @@ Stale dependent values cleared
 
 **Interview takeaway:** The reducer owns state transitions, while rendering derives the dependent UI. This prevents duplicated state and synchronization bugs.
 
-*Note:* This example uses static dropdown data. If the state and city options come from APIs, introduce loading/error state and request cancellation or stale-response protection.
+_Note:_ This example uses static dropdown data. If the state and city options come from APIs, introduce loading/error state and request cancellation or stale-response protection.
 
 Yes. Here are **5 real-world examples of dependent fields** that are commonly used in enterprise React applications and senior developer interviews.
 
@@ -1040,8 +1031,7 @@ const [form, setForm] = useState({
   subcategory: "",
 });
 
-const subcategories =
-  categoryMap[form.category] ?? [];
+const subcategories = categoryMap[form.category] ?? [];
 
 const handleCategoryChange = (category: string) => {
   setForm({
@@ -1083,21 +1073,18 @@ const coverageMap: Record<string, string[]> = {
   Vehicle: ["Third Party", "Comprehensive"],
 };
 
-const coverageOptions =
-  coverageMap[form.policyType] ?? [];
+const coverageOptions = coverageMap[form.policyType] ?? [];
 ```
 
 The premium can be derived:
 
 ```typescript
 const premium =
-  form.policyType === "Health" &&
-  form.coverage === "Family"
+  form.policyType === "Health" && form.coverage === "Family"
     ? 12000
-    : form.policyType === "Vehicle" &&
-      form.coverage === "Comprehensive"
-    ? 8000
-    : 0;
+    : form.policyType === "Vehicle" && form.coverage === "Comprehensive"
+      ? 8000
+      : 0;
 ```
 
 **Interview concept:** Derived calculations versus storing calculated values in state. Real premium calculations should use validated business rules, usually from a trusted backend.
@@ -1134,13 +1121,9 @@ const transactionMap: Record<string, string[]> = {
   Current: ["NEFT", "RTGS"],
 };
 
-const transactionOptions =
-  transactionMap[form.accountType] ?? [];
+const transactionOptions = transactionMap[form.accountType] ?? [];
 
-const showBeneficiary =
-  ["NEFT", "IMPS", "RTGS"].includes(
-    form.transactionType
-  );
+const showBeneficiary = ["NEFT", "IMPS", "RTGS"].includes(form.transactionType);
 ```
 
 **Interview concept:** Conditional rendering, conditional validation, and business-rule enforcement.

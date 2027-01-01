@@ -54,7 +54,7 @@ Screen Size
 
 ### React Example
 
-```jsx
+```js
 <div className="card-container">
   <Card />
 </div>
@@ -463,7 +463,7 @@ Progress
 }
 ```
 
-```jsx
+```js
 function Dashboard() {
   return (
     <div className="dashboard">
@@ -551,7 +551,7 @@ Even if `.button` appears later, `utilities` wins because layers define preceden
 
 ### React Example
 
-```jsx
+```js
 <button className="button text-red">Save</button>
 ```
 
@@ -708,7 +708,7 @@ Parent reacts to child state.
 
 ### React Example
 
-```jsx
+```js
 <div className="card">
   <button>Save</button>
 </div>

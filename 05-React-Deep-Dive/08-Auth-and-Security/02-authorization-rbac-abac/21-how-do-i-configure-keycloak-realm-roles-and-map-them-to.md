@@ -21,10 +21,10 @@ To map user attributes/groups directly to a `permissions` claim:
 1. Navigate to **Clients** $\rightarrow$ select your client $\rightarrow$ **Client Scopes** / **Mappers**.
 2. Add a Mapper of type **User Attribute** or **Hardcoded Claim**:
 
-* **Name:** `ui-permissions`
-* **Token Claim Name:** `permissions`
-* **Claim JSON Type:** `JSON` / `String (multivalued)`
-* **Add to ID Token & Access Token:** `ON`
+- **Name:** `ui-permissions`
+- **Token Claim Name:** `permissions`
+- **Claim JSON Type:** `JSON` / `String (multivalued)`
+- **Add to ID Token & Access Token:** `ON`
 
 The resulting JWT payload will look like this:
 
@@ -40,9 +40,13 @@ The resulting JWT payload will look like this:
       "roles": ["invoice-manager"]
     }
   },
-  "permissions": ["billing:view", "billing:export", "billing:refund", "users:read"]
+  "permissions": [
+    "billing:view",
+    "billing:export",
+    "billing:refund",
+    "users:read"
+  ]
 }
-
 ```
 
 ---
@@ -57,38 +61,29 @@ Define a centralized type-safe contract shared across all MFEs via an npm librar
 // 1. All discrete UI permissions available across the suite
 export type UIPermission =
   // Billing MFE
-  | 'billing:view'
-  | 'billing:create-invoice'
-  | 'billing:refund'
+  | "billing:view"
+  | "billing:create-invoice"
+  | "billing:refund"
   // User Management MFE
-  | 'users:read'
-  | 'users:write'
-  | 'users:delete'
+  | "users:read"
+  | "users:write"
+  | "users:delete"
   // Analytics MFE
-  | 'analytics:view'
-  | 'analytics:export-raw';
+  | "analytics:view"
+  | "analytics:export-raw";
 
 // 2. Client-side Role-to-Permission Mapping Matrix
 export const ROLE_PERMISSION_MATRIX: Record<string, UIPermission[]> = {
   FINANCE_ADMIN: [
-    'billing:view',
-    'billing:create-invoice',
-    'billing:refund',
-    'analytics:view',
-    'analytics:export-raw',
+    "billing:view",
+    "billing:create-invoice",
+    "billing:refund",
+    "analytics:view",
+    "analytics:export-raw",
   ],
-  SUPPORT_AGENT: [
-    'billing:view',
-    'billing:refund',
-    'users:read',
-  ],
-  AUDITOR: [
-    'billing:view',
-    'users:read',
-    'analytics:view',
-  ],
+  SUPPORT_AGENT: ["billing:view", "billing:refund", "users:read"],
+  AUDITOR: ["billing:view", "users:read", "analytics:view"],
 };
-
 ```
 
 ---
@@ -99,8 +94,8 @@ The App Shell inspects the Keycloak token, resolves all applicable permissions, 
 
 ```typescript
 // shell/src/auth/permissionEngine.ts
-import { jwtDecode } from 'jwt-decode';
-import { UIPermission, ROLE_PERMISSION_MATRIX } from '@org/permissions-core';
+import { jwtDecode } from "jwt-decode";
+import { UIPermission, ROLE_PERMISSION_MATRIX } from "@org/permissions-core";
 
 interface KeycloakTokenPayload {
   realm_access?: { roles: string[] };
@@ -135,12 +130,11 @@ export function extractPermissions(accessToken: string): Set<UIPermission> {
       });
     });
   } catch (err) {
-    console.error('Failed to parse permissions from token:', err);
+    console.error("Failed to parse permissions from token:", err);
   }
 
   return permissions;
 }
-
 ```
 
 ---
@@ -149,7 +143,7 @@ export function extractPermissions(accessToken: string): Set<UIPermission> {
 
 #### A. The React Authorization Provider (`PermissionsProvider.tsx`)
 
-```tsx
+```js
 // packages/permissions-core/src/PermissionsProvider.tsx
 import React, { createContext, useContext, useMemo } from 'react';
 import { UIPermission } from './types';
@@ -196,7 +190,7 @@ export const usePermissions = () => {
 
 #### B. Granular Declarative Component (`<Can/>`)
 
-```tsx
+```js
 // packages/permissions-core/src/Can.tsx
 import React from 'react';
 import { UIPermission } from './types';
@@ -229,7 +223,7 @@ Child MFEs receive either the parsed `Set<UIPermission>` or access token via Mod
 
 #### Granular Button / Action Guarding (Billing MFE)
 
-```tsx
+```js
 // billing-mfe/src/components/InvoiceActions.tsx
 import React from 'react';
 import { Can } from '@org/permissions-core';
@@ -266,7 +260,7 @@ export function InvoiceActions({ invoiceId }: { invoiceId: string }) {
 
 #### Route-Level Sub-View Guarding Inside Child Memory Routers
 
-```tsx
+```js
 // billing-mfe/src/routes/BillingRouter.tsx
 import React from 'react';
 import { usePermissions } from '@org/permissions-core';

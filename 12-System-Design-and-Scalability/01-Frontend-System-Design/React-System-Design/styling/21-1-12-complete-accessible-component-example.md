@@ -2,7 +2,7 @@
 
 Accessible Modal:
 
-```jsx
+```js
 function Modal({ open, onClose, title, children }) {
   const modalRef = useRef();
 
@@ -49,4 +49,3 @@ Fully accessible:
 Used in Radix UI, Chakra UI, Salesforce Lightning.
 
 ---
-

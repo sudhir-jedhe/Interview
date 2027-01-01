@@ -4,7 +4,7 @@
 
 In this example, wrapping `handleClick` in `useCallback` does not prevent any re-renders because standard HTML elements like `<button>` do not perform prop comparison, and `RegularChild` is not memoized.
 
-```tsx
+```js
 function ParentComponent() {
   const [count, setCount] = useState(0);
   const [text, setText] = useState('');
@@ -25,7 +25,7 @@ function ParentComponent() {
   return (
     <div>
       <input value={text} onChange={(e) => setText(e.target.value)} />
-      
+
       {/* Native DOM elements don't care about referential stability */}
       <button onClick={handleNativeClick}>Click Me</button>
 
@@ -48,7 +48,7 @@ function RegularChild({ onAction }: { onAction: () => void }) {
 
 `useCallback` works effectively when paired with **`React.memo`** or when the function serves as a dependency in a hook.
 
-```tsx
+```js
 import React, { useState, useCallback, useEffect, memo } from 'react';
 
 // 1. Child component is explicitly memoized
@@ -98,5 +98,5 @@ function ParentContainer() {
 
 **Summary Checklist**
 
-* **Skip `useCallback**` when passing handlers to native elements (`<input>`, `<button>`, `<div>`) or non-memoized components.
-* **Use `useCallback**` only when passing callbacks to `React.memo` components, using them inside `useEffect`/`useMemo` dependency arrays, or returning them from custom hooks.
+- **Skip `useCallback**` when passing handlers to native elements (`<input>`, `<button>`, `<div>`) or non-memoized components.
+- **Use `useCallback**`only when passing callbacks to`React.memo`components, using them inside`useEffect`/`useMemo` dependency arrays, or returning them from custom hooks.

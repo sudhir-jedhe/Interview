@@ -20,7 +20,7 @@ It returns an object:
 
 ### **Example: Accessing a DOM element**
 
-```jsx
+```js
 import { useRef } from "react";
 
 function Search() {
@@ -52,7 +52,7 @@ Common use cases:
 
 **A. Store previous state**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
   const previousCount = useRef();
@@ -168,7 +168,7 @@ useEffect(() => {
 
 ### **Example: Fetch API data**
 
-```jsx
+```js
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -211,7 +211,7 @@ It is commonly used for:
 
 ### **Example: Timer cleanup**
 
-```jsx
+```js
 function Timer() {
   const [count, setCount] = useState(0);
 
@@ -308,4 +308,3 @@ sessionStorage.removeItem("formStep");
 - Short-lived tab-specific data.
 
 **Security note:** Neither storage mechanism should hold sensitive authentication secrets. JavaScript can access both, making them vulnerable to theft through XSS.
-

@@ -41,17 +41,18 @@ Define design tokens at the root level using semantic naming rather than color-s
 body {
   background-color: var(--bg-app);
   color: var(--text-primary);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
 }
-
 ```
 
-* **Tailwind CSS Integration:** If using Tailwind, configure color aliases to reference these CSS variables directly (e.g., `backgroundColor: { app: 'var(--bg-app)' }`) or enable class/attribute-based dark mode (`darkMode: ['selector', '[data-theme="dark"]']`).
+- **Tailwind CSS Integration:** If using Tailwind, configure color aliases to reference these CSS variables directly (e.g., `backgroundColor: { app: 'var(--bg-app)' }`) or enable class/attribute-based dark mode (`darkMode: ['selector', '[data-theme="dark"]']`).
 
 ---
 
@@ -65,16 +66,17 @@ When themes are stored in `localStorage`, waiting for React to mount before appl
   <script>
     (function () {
       try {
-        const savedTheme = localStorage.getItem('app-theme');
-        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        
-        const theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
+        const savedTheme = localStorage.getItem("app-theme");
+        const systemPrefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+
+        const theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
       } catch (e) {}
     })();
   </script>
 </head>
-
 ```
 
 ---
@@ -83,69 +85,78 @@ When themes are stored in `localStorage`, waiting for React to mount before appl
 
 Create a React context to handle:
 
-* Setting explicit theme overrides (`light`, `dark`, `nord`, etc.).
-* Supporting a `"system"` mode that listens to OS-level preference changes (`prefers-color-scheme`).
-* Syncing active choices to `localStorage`.
+- Setting explicit theme overrides (`light`, `dark`, `nord`, etc.).
+- Supporting a `"system"` mode that listens to OS-level preference changes (`prefers-color-scheme`).
+- Syncing active choices to `localStorage`.
 
-```jsx
+```js
 // ThemeContext.jsx
-import React, { createContext, useContext, useEffect, useState, useMemo } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useMemo,
+} from "react";
 
 const ThemeContext = createContext({
-  theme: 'system',
-  resolvedTheme: 'light',
+  theme: "system",
+  resolvedTheme: "light",
   setTheme: () => {},
   availableThemes: [],
 });
 
-const THEMES = ['light', 'dark', 'nord'];
+const THEMES = ["light", "dark", "nord"];
 
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
-    return localStorage.getItem('app-theme') || 'system';
+    return localStorage.getItem("app-theme") || "system";
   });
 
   const [systemDark, setSystemDark] = useState(() => {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
   });
 
   // 1. Listen for OS theme updates in real-time
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = (e) => setSystemDark(e.matches);
 
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
   // 2. Resolve active theme
   const resolvedTheme = useMemo(() => {
-    if (theme === 'system') {
-      return systemDark ? 'dark' : 'light';
+    if (theme === "system") {
+      return systemDark ? "dark" : "light";
     }
     return theme;
   }, [theme, systemDark]);
 
   // 3. Mutate DOM attribute without triggering React subtree re-renders for styles
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', resolvedTheme);
+    document.documentElement.setAttribute("data-theme", resolvedTheme);
   }, [resolvedTheme]);
 
   const setTheme = (newTheme) => {
     setThemeState(newTheme);
-    if (newTheme === 'system') {
-      localStorage.removeItem('app-theme');
+    if (newTheme === "system") {
+      localStorage.removeItem("app-theme");
     } else {
-      localStorage.setItem('app-theme', newTheme);
+      localStorage.setItem("app-theme", newTheme);
     }
   };
 
-  const contextValue = useMemo(() => ({
-    theme,
-    resolvedTheme,
-    setTheme,
-    availableThemes: ['system', ...THEMES],
-  }), [theme, resolvedTheme]);
+  const contextValue = useMemo(
+    () => ({
+      theme,
+      resolvedTheme,
+      setTheme,
+      availableThemes: ["system", ...THEMES],
+    }),
+    [theme, resolvedTheme],
+  );
 
   return (
     <ThemeContext.Provider value={contextValue}>
@@ -155,17 +166,16 @@ export function ThemeProvider({ children }) {
 }
 
 export const useTheme = () => useContext(ThemeContext);
-
 ```
 
 ---
 
 ### 4. Theme Switcher UI Component
 
-```jsx
+```js
 // ThemeSelector.jsx
-import React from 'react';
-import { useTheme } from './ThemeContext';
+import React from "react";
+import { useTheme } from "./ThemeContext";
 
 export function ThemeSelector() {
   const { theme, setTheme, availableThemes } = useTheme();
@@ -178,7 +188,7 @@ export function ThemeSelector() {
           type="button"
           onClick={() => setTheme(t)}
           className={`px-3 py-1 rounded text-sm capitalize border ${
-            theme === t ? 'border-blue-500 font-bold' : 'border-gray-300'
+            theme === t ? "border-blue-500 font-bold" : "border-gray-300"
           }`}
         >
           {t}
@@ -187,7 +197,6 @@ export function ThemeSelector() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -196,14 +205,14 @@ export function ThemeSelector() {
 
 Libraries like Chart.js, Recharts, or Canvas APIs cannot consume CSS variables directly. In these scenarios, use `resolvedTheme` to pass dynamic JS values:
 
-```jsx
-import { useTheme } from './ThemeContext';
+```js
+import { useTheme } from "./ThemeContext";
 
 export function DashboardChart() {
   const { resolvedTheme } = useTheme();
 
-  const gridColor = resolvedTheme === 'dark' ? '#334155' : '#e2e8f0';
-  const textColor = resolvedTheme === 'dark' ? '#94a3b8' : '#64748b';
+  const gridColor = resolvedTheme === "dark" ? "#334155" : "#e2e8f0";
+  const textColor = resolvedTheme === "dark" ? "#94a3b8" : "#64748b";
 
   return (
     <LineChart
@@ -216,7 +225,6 @@ export function DashboardChart() {
     />
   );
 }
-
 ```
 
 Here is how to synthesize **User/System Preferences (`prefers-color-scheme`)**, **Storage (`localStorage`)**, **State Orchestration (Redux vs Context API)**, and **Styling Solutions (CSS Variables vs CSS-in-JS vs Tailwind)** into an enterprise-grade theming architecture.
@@ -237,22 +245,21 @@ $$\mathbf{User\ Manual\ Override\ (localStorage)} \succ \mathbf{OS\ Preference\ 
 
 ### 2. State Strategy: Redux vs Context API
 
-* **Context API (Recommended for pure theming):** Theming is low-frequency state. A lightweight `ThemeContext` passing only `{ theme, setTheme, resolvedTheme }` avoids bloating the global store with presentation flags.
-* **Redux / Redux Toolkit:** Use RTK if the user profile or layout preferences (e.g., density, sidebar visibility, theme) are tied to synced backend user preferences or need to pass through Redux persistence/middleware pipelines:
+- **Context API (Recommended for pure theming):** Theming is low-frequency state. A lightweight `ThemeContext` passing only `{ theme, setTheme, resolvedTheme }` avoids bloating the global store with presentation flags.
+- **Redux / Redux Toolkit:** Use RTK if the user profile or layout preferences (e.g., density, sidebar visibility, theme) are tied to synced backend user preferences or need to pass through Redux persistence/middleware pipelines:
 
 ```javascript
 // uiSlice.js
 const uiSlice = createSlice({
-  name: 'ui',
-  initialState: { themePreference: 'system' }, // 'system' | 'light' | 'dark'
+  name: "ui",
+  initialState: { themePreference: "system" }, // 'system' | 'light' | 'dark'
   reducers: {
     setThemePreference: (state, action) => {
       state.themePreference = action.payload;
-      localStorage.setItem('app-theme', action.payload);
+      localStorage.setItem("app-theme", action.payload);
     },
   },
 });
-
 ```
 
 ---
@@ -281,15 +288,21 @@ Before React or Redux initializes, set the attribute on `<html>` to match user o
   <script>
     (function () {
       try {
-        const stored = localStorage.getItem('app-theme');
-        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const active = stored && stored !== 'system' ? stored : (systemDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', active);
+        const stored = localStorage.getItem("app-theme");
+        const systemDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        const active =
+          stored && stored !== "system"
+            ? stored
+            : systemDark
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", active);
       } catch (e) {}
     })();
   </script>
 </head>
-
 ```
 
 ---
@@ -298,7 +311,8 @@ Before React or Redux initializes, set the attribute on `<html>` to match user o
 
 ```css
 /* tokens.css */
-:root, [data-theme="light"] {
+:root,
+[data-theme="light"] {
   --bg-primary: #ffffff;
   --bg-surface: #f8fafc;
   --text-main: #0f172a;
@@ -322,7 +336,6 @@ Before React or Redux initializes, set the attribute on `<html>` to match user o
   --text-muted: #d8dee9;
   --border-color: #434c5e;
 }
-
 ```
 
 ---
@@ -333,80 +346,77 @@ Before React or Redux initializes, set the attribute on `<html>` to match user o
 // tailwind.config.js
 module.exports = {
   // Use data-theme attribute selector rather than .dark class
-  darkMode: ['selector', '[data-theme="dark"]'],
+  darkMode: ["selector", '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
         app: {
-          DEFAULT: 'var(--bg-primary)',
-          surface: 'var(--bg-surface)',
+          DEFAULT: "var(--bg-primary)",
+          surface: "var(--bg-surface)",
         },
         content: {
-          main: 'var(--text-main)',
-          muted: 'var(--text-muted)',
+          main: "var(--text-main)",
+          muted: "var(--text-muted)",
         },
-        border: 'var(--border-color)',
+        border: "var(--border-color)",
       },
     },
   },
 };
-
 ```
 
 ---
 
 #### Step D: The React Theme Hook & Sync Engine
 
-```jsx
+```js
 // useThemeSync.js
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export function useThemeSync() {
   const [themeMode, setThemeMode] = useState(() => {
-    return localStorage.getItem('app-theme') || 'system';
+    return localStorage.getItem("app-theme") || "system";
   });
 
   const [systemIsDark, setSystemIsDark] = useState(() => {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
   });
 
   // Track real-time OS preference changes
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const updateHandler = (e) => setSystemIsDark(e.matches);
 
-    mediaQuery.addEventListener('change', updateHandler);
-    return () => mediaQuery.removeEventListener('change', updateHandler);
+    mediaQuery.addEventListener("change", updateHandler);
+    return () => mediaQuery.removeEventListener("change", updateHandler);
   }, []);
 
   // Compute active appearance
-  const resolvedTheme = themeMode === 'system' 
-    ? (systemIsDark ? 'dark' : 'light') 
-    : themeMode;
+  const resolvedTheme =
+    themeMode === "system" ? (systemIsDark ? "dark" : "light") : themeMode;
 
   // Apply to DOM without re-rendering presentation components
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', resolvedTheme);
+    document.documentElement.setAttribute("data-theme", resolvedTheme);
   }, [resolvedTheme]);
 
   const changeTheme = (mode) => {
     setThemeMode(mode);
-    if (mode === 'system') {
-      localStorage.removeItem('app-theme');
+    if (mode === "system") {
+      localStorage.removeItem("app-theme");
     } else {
-      localStorage.setItem('app-theme', mode);
+      localStorage.setItem("app-theme", mode);
     }
   };
 
   return { themeMode, resolvedTheme, changeTheme };
 }
-
 ```
 
 ---
 
 ### Why this architecture scales
 
-* **Zero Frame Drops**: Mutating `data-theme` lets the browser recalculate CSS rules natively in C++, bypassing JavaScript reconciliation and React VDOM diffing.
-* **Instant Start**: The inline `<script>` eliminates flash-of-white screens during SSR or client hydration.
-* **Flexibility**: Works identically across raw CSS, Tailwind utilities (`bg-app text-content-main`), or external UI component kits.
+- **Zero Frame Drops**: Mutating `data-theme` lets the browser recalculate CSS rules natively in C++, bypassing JavaScript reconciliation and React VDOM diffing.
+- **Instant Start**: The inline `<script>` eliminates flash-of-white screens during SSR or client hydration.
+- **Flexibility**: Works identically across raw CSS, Tailwind utilities (`bg-app text-content-main`), or external UI component kits.

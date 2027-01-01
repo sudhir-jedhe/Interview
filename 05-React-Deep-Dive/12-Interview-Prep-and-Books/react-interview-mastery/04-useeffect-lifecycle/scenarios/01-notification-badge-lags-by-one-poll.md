@@ -4,7 +4,7 @@
 
 **Approach:** This smells like a stale closure inside a `setInterval` effect that reads state directly instead of using the functional update form, or an effect with an incomplete dependency array that's comparing against a captured old value. Rewrite so the polling effect either has no dependency on stale local state or uses the functional form for any state derived from the previous value:
 
-```jsx
+```js
 function NotificationBell({ userId }) {
   const [unreadCount, setUnreadCount] = React.useState(0);
 

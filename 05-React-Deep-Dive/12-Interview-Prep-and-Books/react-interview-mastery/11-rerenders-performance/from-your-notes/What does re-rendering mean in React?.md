@@ -35,7 +35,7 @@ To understand re-rendering clearly, let's look at a concrete example that shows 
 
 ### Example: A Simple Counter Component
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Counter() {
@@ -79,7 +79,7 @@ When React re-renders the component, it executes the following sequence:
 
 2. **Generating the New Virtual DOM:** The function returns a new JSX tree:
 
-```jsx
+```js
 <div className="card">
   <h2>Count: 1</h2>
   <button onClick={...}>Increment</button>

@@ -14,7 +14,7 @@ All three are browser-side mechanisms used to store data, but they differ in **s
 | Expiration           | No automatic expiry               | Tab session ends                          | Expires or Max-Age                             |
 | Use case             | User preferences, theme           | Temporary form data, tab-specific state   | Session management, authentication cookies     |
 
-*Storage limits vary by browser.*
+_Storage limits vary by browser._
 
 ## **2. Local Storage**
 
@@ -85,8 +85,7 @@ Cookies are small pieces of data stored by the browser and automatically sent to
 Example:
 
 ```javascript
-document.cookie =
-  "theme=dark; Max-Age=3600; Path=/; SameSite=Lax";
+document.cookie = "theme=dark; Max-Age=3600; Path=/; SameSite=Lax";
 ```
 
 Read cookies:
@@ -98,8 +97,7 @@ console.log(document.cookie);
 Delete a cookie:
 
 ```javascript
-document.cookie =
-  "theme=; Max-Age=0; Path=/";
+document.cookie = "theme=; Max-Age=0; Path=/";
 ```
 
 **Real-world example:**
@@ -155,12 +153,12 @@ Also, cookie-based authentication requires appropriate CSRF protection, such as 
 
 ## **6. React practical example**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Dashboard() {
   const [theme, setTheme] = useState(
-    () => localStorage.getItem("theme") || "light"
+    () => localStorage.getItem("theme") || "light",
   );
 
   useEffect(() => {
@@ -171,11 +169,7 @@ function Dashboard() {
     <div>
       <h2>Banking Dashboard</h2>
 
-      <button
-        onClick={() =>
-          setTheme(theme === "light" ? "dark" : "light")
-        }
-      >
+      <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
         Change Theme
       </button>
     </div>

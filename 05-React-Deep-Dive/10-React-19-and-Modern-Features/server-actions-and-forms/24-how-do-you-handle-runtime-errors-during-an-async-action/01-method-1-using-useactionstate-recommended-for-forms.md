@@ -4,7 +4,7 @@ When working with forms or mutations managed by `useActionState`, runtime errors
 
 ### Code Example: Returning Error State
 
-```tsx
+```js
 import { useActionState } from 'react';
 
 // 1. Define action state shape
@@ -70,4 +70,3 @@ export function SearchForm() {
 ```
 
 ---
-

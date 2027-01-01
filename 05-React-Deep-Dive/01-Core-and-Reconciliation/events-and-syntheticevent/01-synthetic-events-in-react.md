@@ -22,7 +22,7 @@
 
 ### Example: Using a Synthetic Event
 
-```jsx
+```js
 export default function Form() {
   function handleSubmit(event) {
     // 'event' here is a React SyntheticEvent wrapping the native submit event
@@ -55,7 +55,7 @@ export default function Form() {
 
 If you ever need to access the underlying browser-specific native event (for example, to use a proprietary property or method not covered by React), you can find it directly on the synthetic object via the **`.nativeEvent`** property:
 
-```jsx
+```js
 function handleClick(event) {
   console.log(event.nativeEvent); // The raw browser DOM event
 }
@@ -65,7 +65,7 @@ Synthetic events in React are a wrapper around native DOM events that ensure con
 
 These events are wrapped in the SyntheticEvent object and expose the usual methods like preventDefault() and stopPropagation(). Since React 17, the root event listener is attached to the React root container (not document), which makes nested React trees work correctly together.
 
-```jsx
+```js
 function MyComponent() {
   const handleClick = (event) => {
     event.preventDefault();

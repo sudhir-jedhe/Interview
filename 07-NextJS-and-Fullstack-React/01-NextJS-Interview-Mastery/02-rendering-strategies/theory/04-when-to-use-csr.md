@@ -2,11 +2,11 @@
 
 It's tempting, once you understand Server Components, to treat client-side rendering as a legacy pattern to avoid. That's wrong — CSR remains the correct choice for a meaningful category of UI, and the App Router doesn't remove it, it just makes it opt-in via `"use client"` rather than the default.
 
-**Genuinely interactive, session-local state.** A drag-and-drop kanban board, a rich text editor, a multi-step form wizard with client-side validation — none of this benefits from server rendering because the "content" *is* the interaction, not the initial HTML. Server-rendering the first frame buys you little when the very next thing that happens is a client-driven state change.
+**Genuinely interactive, session-local state.** A drag-and-drop kanban board, a rich text editor, a multi-step form wizard with client-side validation — none of this benefits from server rendering because the "content" _is_ the interaction, not the initial HTML. Server-rendering the first frame buys you little when the very next thing that happens is a client-driven state change.
 
 **Data that's inherently per-client and highly volatile.** A live-updating stock ticker polling every second, a chat window with WebSocket messages, real-time collaborative cursors — server-rendering a snapshot of this data is stale before the response even reaches the browser. It makes more sense to render a shell server-side and let a Client Component own the live data subscription.
 
-```tsx
+```js
 'use client'
 import { useEffect, useState } from 'react'
 

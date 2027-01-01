@@ -7,7 +7,7 @@ Suppose a banking API returns:
 ```js
 const account = {
   balance: "10000",
-  pendingAmount: "2000"
+  pendingAmount: "2000",
 };
 ```
 
@@ -23,9 +23,7 @@ console.log(total);
 Correct:
 
 ```js
-const total =
-  Number(account.balance) +
-  Number(account.pendingAmount);
+const total = Number(account.balance) + Number(account.pendingAmount);
 
 console.log(total);
 // 12000
@@ -37,11 +35,7 @@ In financial applications, also validate that the values are finite and valid be
 
 ```js
 function EmployeeList({ employees }) {
-  return (
-    <div>
-      {employees.length && <p>Employees found</p>}
-    </div>
-  );
+  return <div>{employees.length && <p>Employees found</p>}</div>;
 }
 ```
 
@@ -53,13 +47,7 @@ Better:
 
 ```js
 function EmployeeList({ employees }) {
-  return (
-    <div>
-      {employees.length > 0 && (
-        <p>Employees found</p>
-      )}
-    </div>
-  );
+  return <div>{employees.length > 0 && <p>Employees found</p>}</div>;
 }
 ```
 
@@ -67,7 +55,7 @@ function EmployeeList({ employees }) {
 
 HTML input values are generally strings.
 
-```jsx
+```js
 function SalaryForm() {
   const [salary, setSalary] = React.useState("");
 
@@ -76,26 +64,19 @@ function SalaryForm() {
   };
 
   const calculateBonus = () => {
-    const bonus = Number(salary) * 0.10;
+    const bonus = Number(salary) * 0.1;
 
     console.log(bonus);
   };
 
   return (
     <>
-      <input
-        type="number"
-        value={salary}
-        onChange={handleChange}
-      />
+      <input type="number" value={salary} onChange={handleChange} />
 
-      <button onClick={calculateBonus}>
-        Calculate Bonus
-      </button>
+      <button onClick={calculateBonus}>Calculate Bonus</button>
     </>
   );
 }
 ```
 
 Even an input with `type="number"` generally gives you a string through `event.target.value`. Use `valueAsNumber` when appropriate, while handling empty input (`NaN`).
-

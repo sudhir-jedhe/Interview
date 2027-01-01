@@ -8,7 +8,7 @@ Updating state directly inside the render phase (in the component body before re
 
 If you call `setState` directly in the component body without conditions, React attempts to re-render immediately. This triggers another `setState`, rapidly exceeding the maximum update limit:
 
-```jsx
+```js
 function BadCounter() {
   const [count, setCount] = useState(0);
 
@@ -17,18 +17,17 @@ function BadCounter() {
 
   return <div>{count}</div>;
 }
-
 ```
 
-* **Result:** React crashes and throws `Too many re-renders. React limits the number of renders to prevent an infinite loop.` (or `Maximum update depth exceeded`).
+- **Result:** React crashes and throws `Too many re-renders. React limits the number of renders to prevent an infinite loop.` (or `Maximum update depth exceeded`).
 
 ---
 
 **2. Guarded Update: Synchronous State Adjustment (Valid Pattern)**
 
-If you call `setState` inside a strict conditional check based on props, React **aborts the current render** and immediately re-runs the component with the new state *before* rendering children or committing changes to the DOM.
+If you call `setState` inside a strict conditional check based on props, React **aborts the current render** and immediately re-runs the component with the new state _before_ rendering children or committing changes to the DOM.
 
-```jsx
+```js
 function Counter({ initialCount }) {
   const [prevCount, setPrevCount] = useState(initialCount);
   const [count, setCount] = useState(initialCount);
@@ -41,11 +40,10 @@ function Counter({ initialCount }) {
 
   return <div>{count}</div>;
 }
-
 ```
 
-* **Behavior:** React stops the render pass as soon as `setState` is called and restarts it with the updated state.
-* **Why it's rarely needed:** Calculating the value directly during render (derived state) or resetting component state using a `key` prop on the parent is almost always cleaner and faster.
+- **Behavior:** React stops the render pass as soon as `setState` is called and restarts it with the updated state.
+- **Why it's rarely needed:** Calculating the value directly during render (derived state) or resetting component state using a `key` prop on the parent is almost always cleaner and faster.
 
 ---
 

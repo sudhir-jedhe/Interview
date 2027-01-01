@@ -2,7 +2,7 @@ Here is the complete implementation of `useStepFlow` matching your exact interfa
 
 ### Hook Implementation
 
-```tsx
+```js
 import React, { useState, useRef, useCallback, ReactNode, ComponentType } from 'react';
 
 export interface StepFlowStepProps<TStepData = unknown> {
@@ -135,7 +135,7 @@ export function useStepFlow<TStepData = unknown>(
 
 Each step component receives `stepIndex`, `isLastStep`, `onNext`, and `onCancel`:
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { StepFlowStepProps } from './useStepFlow';
 
@@ -209,15 +209,16 @@ export const StepTwoPreferences = ({
 
 #### 2. Orchestrate Flow with `await next()`
 
-```tsx
-import React from 'react';
-import { useStepFlow } from './useStepFlow';
-import { StepOneAccount, StepTwoPreferences } from './Steps';
+```js
+import React from "react";
+import { useStepFlow } from "./useStepFlow";
+import { StepOneAccount, StepTwoPreferences } from "./Steps";
 
 const wizardSteps = [StepOneAccount, StepTwoPreferences];
 
 export const OnboardingWizard = () => {
-  const { next, renderCurrentStep, currentStepIndex, isActive } = useStepFlow(wizardSteps);
+  const { next, renderCurrentStep, currentStepIndex, isActive } =
+    useStepFlow(wizardSteps);
 
   const startOnboarding = async () => {
     // Blocks execution until all steps complete or user cancels
@@ -225,9 +226,9 @@ export const OnboardingWizard = () => {
 
     if (result) {
       const [accountData, planData] = result;
-      console.log('Onboarding complete:', { accountData, planData });
+      console.log("Onboarding complete:", { accountData, planData });
     } else {
-      console.log('Onboarding cancelled by user');
+      console.log("Onboarding cancelled by user");
     }
   };
 
@@ -252,16 +253,15 @@ export const OnboardingWizard = () => {
     </div>
   );
 };
-
 ```
 
 ---
 
 ### Key Architectural Behaviors
 
-* **Promise-Driven Workflow:** Callers can `await next()` directly in event handlers or parent hooks; all sequential step transitions happen synchronously without manual boolean state tracking in the parent.
-* **Deterministic Output Array:** The fulfilled array indices match the `steps` array index order (i.e. `result[0]` contains the data returned from Step 0, `result[1]` from Step 1, etc.).
-* **Preemption & Abort Handling:** Calling `cancel()` or re-triggering `next()` while an existing wizard is running safely resolves the pending promise with `null` and frees memory references.
+- **Promise-Driven Workflow:** Callers can `await next()` directly in event handlers or parent hooks; all sequential step transitions happen synchronously without manual boolean state tracking in the parent.
+- **Deterministic Output Array:** The fulfilled array indices match the `steps` array index order (i.e. `result[0]` contains the data returned from Step 0, `result[1]` from Step 1, etc.).
+- **Preemption & Abort Handling:** Calling `cancel()` or re-triggering `next()` while an existing wizard is running safely resolves the pending promise with `null` and frees memory references.
 
 Show me how to update useStepFlow to support navigating back to previous steps while preserving earlier inputs.
 
@@ -275,7 +275,7 @@ To support back-navigation while preserving earlier inputs, `useStepFlow` needs 
 
 ### 1. Updated `useStepFlow.tsx`
 
-```tsx
+```js
 import React, { useState, useRef, useCallback, ReactNode, ComponentType } from 'react';
 
 export interface StepFlowStepProps<TStepData = unknown> {
@@ -430,7 +430,7 @@ export function useStepFlow<TStepData = unknown>(
 
 When stepping back, the step component reads `savedData` as its initial state:
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { StepFlowStepProps } from './useStepFlow';
 
@@ -539,23 +539,24 @@ export const StepTwo = ({
 
 ### 3. Parent Wizard Component
 
-```tsx
-import React from 'react';
-import { useStepFlow } from './useStepFlow';
-import { StepOne, StepTwo } from './WizardSteps';
+```js
+import React from "react";
+import { useStepFlow } from "./useStepFlow";
+import { StepOne, StepTwo } from "./WizardSteps";
 
 const wizardSteps = [StepOne, StepTwo];
 
 export const OnboardingWizard = () => {
-  const { next, renderCurrentStep, currentStepIndex, isActive } = useStepFlow(wizardSteps);
+  const { next, renderCurrentStep, currentStepIndex, isActive } =
+    useStepFlow(wizardSteps);
 
   const handleStart = async () => {
     const results = await next();
     if (results) {
       const [accountInfo, planInfo] = results;
-      console.log('Wizard finalized:', { accountInfo, planInfo });
+      console.log("Wizard finalized:", { accountInfo, planInfo });
     } else {
-      console.log('Wizard was cancelled');
+      console.log("Wizard was cancelled");
     }
   };
 
@@ -580,7 +581,7 @@ export const OnboardingWizard = () => {
                 <div
                   key={i}
                   className={`h-1.5 w-6 rounded-full transition-colors ${
-                    i <= currentStepIndex ? 'bg-indigo-600' : 'bg-gray-200'
+                    i <= currentStepIndex ? "bg-indigo-600" : "bg-gray-200"
                   }`}
                 />
               ))}
@@ -593,7 +594,6 @@ export const OnboardingWizard = () => {
     </div>
   );
 };
-
 ```
 
 How can I update useStepFlow with a goToStep(index) method to allow clicking directly on step headers or breadcrumbs?
@@ -608,7 +608,7 @@ To allow jumping directly to arbitrary steps via breadcrumbs or header tabs, the
 
 ### 1. Updated `useStepFlow.tsx`
 
-```tsx
+```js
 import React, { useState, useRef, useCallback, ReactNode, ComponentType } from 'react';
 
 export interface StepFlowStepProps<TStepData = unknown> {
@@ -820,27 +820,22 @@ export function useStepFlow<TStepData = unknown>(
 
 Consume `stepsMeta` and `goToStep` to build clickable stepper navigation:
 
-```tsx
-import React from 'react';
-import { useStepFlow, StepMeta } from './useStepFlow';
-import { StepOne, StepTwo, StepThree } from './MyWizardSteps';
+```js
+import React from "react";
+import { useStepFlow, StepMeta } from "./useStepFlow";
+import { StepOne, StepTwo, StepThree } from "./MyWizardSteps";
 
 const wizardSteps = [StepOne, StepTwo, StepThree];
-const stepTitles = ['Personal Details', 'Billing Plan', 'Confirmation'];
+const stepTitles = ["Personal Details", "Billing Plan", "Confirmation"];
 
 export const InteractiveWizard = () => {
-  const {
-    next,
-    goToStep,
-    renderCurrentStep,
-    stepsMeta,
-    isActive,
-  } = useStepFlow(wizardSteps, { allowSkipAhead: false });
+  const { next, goToStep, renderCurrentStep, stepsMeta, isActive } =
+    useStepFlow(wizardSteps, { allowSkipAhead: false });
 
   const handleStart = async () => {
     const results = await next();
     if (results) {
-      console.log('Wizard completed with answers:', results);
+      console.log("Wizard completed with answers:", results);
     }
   };
 
@@ -870,22 +865,22 @@ export const InteractiveWizard = () => {
                   onClick={() => goToStep(step.index)}
                   className={`flex items-center gap-2 text-sm font-medium transition ${
                     step.isCurrent
-                      ? 'text-indigo-600 font-bold'
+                      ? "text-indigo-600 font-bold"
                       : step.isClickable
-                      ? 'text-gray-700 hover:text-indigo-500 cursor-pointer'
-                      : 'text-gray-300 cursor-not-allowed'
+                        ? "text-gray-700 hover:text-indigo-500 cursor-pointer"
+                        : "text-gray-300 cursor-not-allowed"
                   }`}
                 >
                   <span
                     className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${
                       step.isCurrent
-                        ? 'bg-indigo-600 text-white'
+                        ? "bg-indigo-600 text-white"
                         : step.isCompleted
-                        ? 'bg-emerald-500 text-white'
-                        : 'bg-gray-100 text-gray-400'
+                          ? "bg-emerald-500 text-white"
+                          : "bg-gray-100 text-gray-400"
                     }`}
                   >
-                    {step.isCompleted && !step.isCurrent ? '✓' : step.index + 1}
+                    {step.isCompleted && !step.isCurrent ? "✓" : step.index + 1}
                   </span>
                   <span>{stepTitles[step.index]}</span>
                 </button>
@@ -900,16 +895,15 @@ export const InteractiveWizard = () => {
     </div>
   );
 };
-
 ```
 
 ---
 
 ### Safeguards Built Into This Setup
 
-* **Prerequisite Enforcement:** With `allowSkipAhead: false` (default), clicking step 3 while on step 1 is a no-op until step 1 and step 2 have actually called `completeStep()`.
-* **State Preservation on Jump:** Stepping between step 0 and step 2 preserves inputs previously submitted in `collectedData` and passes them back through `savedData`.
-* **Index Clamping:** Targets $< 0$ or $\ge \text{steps.length}$ are rejected immediately.
+- **Prerequisite Enforcement:** With `allowSkipAhead: false` (default), clicking step 3 while on step 1 is a no-op until step 1 and step 2 have actually called `completeStep()`.
+- **State Preservation on Jump:** Stepping between step 0 and step 2 preserves inputs previously submitted in `collectedData` and passes them back through `savedData`.
+- **Index Clamping:** Targets $< 0$ or $\ge \text{steps.length}$ are rejected immediately.
 
 How can I adapt useStepFlow to support dynamic step lists where subsequent steps depend on earlier choices?
 
@@ -927,7 +921,7 @@ Key design considerations for dynamic branching:
 
 ### 1. Implementation: Dynamic `useStepFlow.tsx`
 
-```tsx
+```js
 import React, { useState, useRef, useCallback, ReactNode, ComponentType } from 'react';
 
 export interface StepFlowStepProps<TData = any, TAllData = Record<string, any>> {
@@ -1167,7 +1161,7 @@ export function useDynamicStepFlow<TCollected extends Record<string, any> = Reco
 
 In this example, choosing `"business"` dynamically injects **Company Details** and **Tax ID** steps, whereas choosing `"individual"` routes straight to **Personal Details**.
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useDynamicStepFlow, StepFlowStepProps, StepDefinition } from './useStepFlow';
 
@@ -1310,7 +1304,7 @@ const StepSummary = ({ onNext, onBack, allData }: StepFlowStepProps) => {
 
 Define the branch resolution rule in `getSteps`:
 
-```tsx
+```js
 export const RegistrationWizard = () => {
   const { next, renderCurrentStep, stepsMeta, isActive, currentStepIndex } =
     useDynamicStepFlow<OnboardingFormState>((data) => {
@@ -1390,9 +1384,9 @@ export const RegistrationWizard = () => {
 
 ### Why Key-Based Branching Prevents Common Bugs
 
-* **No Obsolete Form Data in API Payloads:** If a user selects "Business", fills in company info, hits "Back", and switches to "Individual", the internal pruning logic automatically drops `businessDetails` so you never send ghost properties to your backend.
-* **Auto-Adjusting Steppers:** `stepsMeta` reflects the active branch length, so if "Individual" has 3 steps and "Business" has 4 steps, the UI breadcrumb count and progress indicators recalculate immediately upon branch selection.
-* **Key-Stabilized Mounting:** `<StepComponent key="{stepDef.id}"/>` forces React to cleanly unmount and remount when branch types flip, avoiding DOM or uncontrolled input state bleed-through.
+- **No Obsolete Form Data in API Payloads:** If a user selects "Business", fills in company info, hits "Back", and switches to "Individual", the internal pruning logic automatically drops `businessDetails` so you never send ghost properties to your backend.
+- **Auto-Adjusting Steppers:** `stepsMeta` reflects the active branch length, so if "Individual" has 3 steps and "Business" has 4 steps, the UI breadcrumb count and progress indicators recalculate immediately upon branch selection.
+- **Key-Stabilized Mounting:** `<StepComponent key="{stepDef.id}"/>` forces React to cleanly unmount and remount when branch types flip, avoiding DOM or uncontrolled input state bleed-through.
 
 How can I update useDynamicStepFlow to persist partial progress in sessionStorage or URL search params so browser refreshes don't lose data?
 
@@ -1410,7 +1404,7 @@ Key edge cases to account for:
 ### 1. Storage Helpers (`storageAdapter.ts`)
 
 ```ts
-export type StorageType = 'sessionStorage' | 'localStorage' | 'url';
+export type StorageType = "sessionStorage" | "localStorage" | "url";
 
 export interface PersistedFlowState<T> {
   currentStepIndex: number;
@@ -1421,23 +1415,29 @@ export interface PersistedFlowState<T> {
 
 export function loadFlowState<T>(
   storageKey: string,
-  storageType: StorageType
+  storageType: StorageType,
 ): PersistedFlowState<T> | null {
-  if (typeof window === 'undefined') return null;
+  if (typeof window === "undefined") return null;
 
   try {
-    if (storageType === 'url') {
+    if (storageType === "url") {
       const params = new URLSearchParams(window.location.search);
       const raw = params.get(storageKey);
       if (!raw) return null;
       return JSON.parse(decodeURIComponent(atob(raw)));
     }
 
-    const storage = storageType === 'localStorage' ? window.localStorage : window.sessionStorage;
+    const storage =
+      storageType === "localStorage"
+        ? window.localStorage
+        : window.sessionStorage;
     const raw = storage.getItem(storageKey);
     return raw ? JSON.parse(raw) : null;
   } catch (err) {
-    console.warn(`[useDynamicStepFlow] Failed to load state from ${storageType}:`, err);
+    console.warn(
+      `[useDynamicStepFlow] Failed to load state from ${storageType}:`,
+      err,
+    );
     return null;
   }
 }
@@ -1445,51 +1445,65 @@ export function loadFlowState<T>(
 export function saveFlowState<T>(
   storageKey: string,
   storageType: StorageType,
-  state: PersistedFlowState<T>
+  state: PersistedFlowState<T>,
 ): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === "undefined") return;
 
   try {
-    if (storageType === 'url') {
+    if (storageType === "url") {
       const url = new URL(window.location.href);
       const encoded = btoa(encodeURIComponent(JSON.stringify(state)));
       url.searchParams.set(storageKey, encoded);
-      window.history.replaceState(null, '', url.toString());
+      window.history.replaceState(null, "", url.toString());
       return;
     }
 
-    const storage = storageType === 'localStorage' ? window.localStorage : window.sessionStorage;
+    const storage =
+      storageType === "localStorage"
+        ? window.localStorage
+        : window.sessionStorage;
     storage.setItem(storageKey, JSON.stringify(state));
   } catch (err) {
-    console.warn(`[useDynamicStepFlow] Failed to save state to ${storageType}:`, err);
+    console.warn(
+      `[useDynamicStepFlow] Failed to save state to ${storageType}:`,
+      err,
+    );
   }
 }
 
-export function clearFlowState(storageKey: string, storageType: StorageType): void {
-  if (typeof window === 'undefined') return;
+export function clearFlowState(
+  storageKey: string,
+  storageType: StorageType,
+): void {
+  if (typeof window === "undefined") return;
 
   try {
-    if (storageType === 'url') {
+    if (storageType === "url") {
       const url = new URL(window.location.href);
       url.searchParams.delete(storageKey);
-      window.history.replaceState(null, '', url.toString());
+      window.history.replaceState(null, "", url.toString());
       return;
     }
 
-    const storage = storageType === 'localStorage' ? window.localStorage : window.sessionStorage;
+    const storage =
+      storageType === "localStorage"
+        ? window.localStorage
+        : window.sessionStorage;
     storage.removeItem(storageKey);
   } catch (err) {
-    console.warn(`[useDynamicStepFlow] Failed to clear state from ${storageType}:`, err);
+    console.warn(
+      `[useDynamicStepFlow] Failed to clear state from ${storageType}:`,
+      err,
+    );
   }
 }
-
 ```
 
 ---
 
 ### 2. Updated `useDynamicStepFlow.tsx`
 
-```tsx
+```js
 import React, { useState, useRef, useCallback, useEffect, ReactNode, ComponentType } from 'react';
 import {
   StorageType,
@@ -1781,31 +1795,29 @@ export function useDynamicStepFlow<TCollected extends Record<string, any> = Reco
 
 Persists across page refreshes, but resets when the user closes the browser tab:
 
-```tsx
+```js
 const wizard = useDynamicStepFlow(getSteps, {
-  persistKey: 'checkout_wizard_state',
-  persistType: 'sessionStorage',
+  persistKey: "checkout_wizard_state",
+  persistType: "sessionStorage",
 });
-
 ```
 
 #### Option B: URL Search Params (Shareable or Deep-Linkable Flows)
 
 Enables users to copy/paste the URL or bookmark mid-step, keeping the exact step and inputs intact:
 
-```tsx
+```js
 const wizard = useDynamicStepFlow(getSteps, {
-  persistKey: 'wizard',
-  persistType: 'url', // Writes ?wizard=eyJjdXJyZW50U3RlcEluZGV4Ijox...
+  persistKey: "wizard",
+  persistType: "url", // Writes ?wizard=eyJjdXJyZW50U3RlcEluZGV4Ijox...
 });
-
 ```
 
 #### Automatic Resume on Mount
 
 If a user refreshes the browser mid-flow, `isActive` automatically initializes to `true`. You can wire a simple mount hook to re-attach the promise or render the active view directly:
 
-```tsx
+```js
 export const CheckoutPage = () => {
   const {
     next,
@@ -1815,15 +1827,15 @@ export const CheckoutPage = () => {
     currentStepIndex,
     cancel,
   } = useDynamicStepFlow(getCheckoutSteps, {
-    persistKey: 'checkout_flow',
-    persistType: 'sessionStorage',
+    persistKey: "checkout_flow",
+    persistType: "sessionStorage",
   });
 
   // Re-arm promise if the page was refreshed while flow was active
   useEffect(() => {
     if (isActive) {
       next().then((results) => {
-        if (results) console.log('Completed restored wizard:', results);
+        if (results) console.log("Completed restored wizard:", results);
       });
     }
   }, [isActive, next]);
@@ -1834,7 +1846,8 @@ export const CheckoutPage = () => {
         <div>
           <div className="flex justify-between items-center mb-6">
             <span className="text-xs text-gray-500 font-mono">
-              Step {currentStepIndex + 1} of {stepsMeta.length} (Restored from session)
+              Step {currentStepIndex + 1} of {stepsMeta.length} (Restored from
+              session)
             </span>
             <button onClick={cancel} className="text-xs text-red-500 underline">
               Reset & Start Over
@@ -1843,14 +1856,16 @@ export const CheckoutPage = () => {
           {renderCurrentStep()}
         </div>
       ) : (
-        <button onClick={() => next()} className="bg-indigo-600 text-white px-4 py-2 rounded">
+        <button
+          onClick={() => next()}
+          className="bg-indigo-600 text-white px-4 py-2 rounded"
+        >
           Begin Checkout
         </button>
       )}
     </div>
   );
 };
-
 ```
 
 ---
@@ -1875,7 +1890,7 @@ To support async validation (like checking email availability, verifying credit 
 
 ### 1. Updated `useDynamicStepFlow.tsx`
 
-```tsx
+```js
 import React, { useState, useRef, useCallback, ReactNode, ComponentType } from 'react';
 import {
   StorageType,
@@ -2223,7 +2238,7 @@ export function useDynamicStepFlow<TCollected extends Record<string, any> = Reco
 
 Attach the asynchronous check directly to the step declaration:
 
-```tsx
+```js
 interface AccountStepData {
   email: string;
   username: string;
@@ -2270,7 +2285,7 @@ export const getRegistrationSteps = () => [
 
 The component receives `isValidating` to disable buttons/show spinners and `validationError` to render error banners:
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { StepFlowStepProps } from './useDynamicStepFlow';
 
@@ -2370,9 +2385,9 @@ export const StepAccount = ({
 
 ### UX Safeguards
 
-* **Double-Submission Prevention:** `completeStep` returns early if `isValidating` is already active, preventing rapid repeated clicks from launching duplicate network requests.
-* **Breadcrumb Navigation Lockout:** `goToStep` and `previousStep` are blocked while `isValidating` is `true`, preventing race conditions while an async check is in flight.
-* **Inline Error Clearing:** `clearValidationError` lets inputs discard stale error messages as soon as the user starts editing fields again.
+- **Double-Submission Prevention:** `completeStep` returns early if `isValidating` is already active, preventing rapid repeated clicks from launching duplicate network requests.
+- **Breadcrumb Navigation Lockout:** `goToStep` and `previousStep` are blocked while `isValidating` is `true`, preventing race conditions while an async check is in flight.
+- **Inline Error Clearing:** `clearValidationError` lets inputs discard stale error messages as soon as the user starts editing fields again.
 
 How can I integrate Zod schema validation into useDynamicStepFlow to automatically parse and type-check each step?
 
@@ -2385,7 +2400,7 @@ Integrating Zod into `useDynamicStepFlow` provides two key advantages:
 
 ### 1. Updated Hook with Zod Validation
 
-```tsx
+```js
 import React, { useState, useRef, useCallback, ReactNode, ComponentType } from 'react';
 import { z, ZodType } from 'zod';
 import {
@@ -2777,7 +2792,7 @@ export function useDynamicStepFlow<TCollected extends Record<string, any> = Reco
 
 You can use standard Zod schemas, transforms, and asynchronous refinements (e.g., verifying usernames with your database) directly in the step definitions:
 
-```tsx
+```js
 import { z } from 'zod';
 import { StepDefinition } from './useDynamicStepFlow';
 import { StepProfile, StepAccount } from './FormSteps';
@@ -2831,7 +2846,7 @@ export const wizardStepDefs: StepDefinition[] = [
 
 Field errors map directly to individual inputs by property name:
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { z } from 'zod';
 import { StepFlowStepProps } from './useDynamicStepFlow';
@@ -2918,9 +2933,9 @@ export const StepAccount = ({
 
 ### Key Safeguards
 
-* **Data Coercion & Stripping:** Calling `result.data` preserves Zod transforms (such as `z.coerce.number()`, `.trim()`, or default values) so the stored state contains clean, parsed data rather than raw strings.
-* **Safe Async Resolving:** Uses `safeParseAsync` so both sync rules and server-side `.refine()` checks work interchangeably without crashing sync flows.
-* **Granular Input Feedback:** Path issues are formatted as dotted strings (`user.address.zip`) so nested sub-objects map to their corresponding form inputs.
+- **Data Coercion & Stripping:** Calling `result.data` preserves Zod transforms (such as `z.coerce.number()`, `.trim()`, or default values) so the stored state contains clean, parsed data rather than raw strings.
+- **Safe Async Resolving:** Uses `safeParseAsync` so both sync rules and server-side `.refine()` checks work interchangeably without crashing sync flows.
+- **Granular Input Feedback:** Path issues are formatted as dotted strings (`user.address.zip`) so nested sub-objects map to their corresponding form inputs.
 
 Show me how to connect React Hook Form with useDynamicStepFlow using this Zod schema setup.
 
@@ -2939,7 +2954,7 @@ npm install react-hook-form @hookform/resolvers zod
 
 Define the schemas for each step. Each schema infers its own local form type:
 
-```tsx
+```js
 // schemas.ts
 import { z } from 'zod';
 
@@ -3002,7 +3017,7 @@ Inside each step component, instantiate `useForm` with `@hookform/resolvers/zod`
 
 #### Step 1: Account Step (Branch Driver)
 
-```tsx
+```js
 // StepAccount.tsx
 import React from 'react';
 import { useForm } from 'react-hook-form';
@@ -3100,7 +3115,7 @@ export const StepAccount = ({
 
 #### Step 2A: Business Details (Conditional Branch)
 
-```tsx
+```js
 // StepBusinessDetails.tsx
 import React from 'react';
 import { useForm } from 'react-hook-form';
@@ -3190,7 +3205,7 @@ export const StepBusinessDetails = ({
 
 #### Step 2B: Personal Details (Conditional Branch)
 
-```tsx
+```js
 // StepPersonalDetails.tsx
 import React from 'react';
 import { useForm } from 'react-hook-form';
@@ -3270,7 +3285,7 @@ export const StepPersonalDetails = ({
 
 `allData` provides typed access to all earlier step outputs to show a complete summary before final submission:
 
-```tsx
+```js
 // StepReview.tsx
 import React from 'react';
 import { useForm } from 'react-hook-form';
@@ -3339,7 +3354,7 @@ export const StepReview = ({
 
 Define the branch routing rules in `getSteps` and start the flow:
 
-```tsx
+```js
 // RegistrationWizard.tsx
 import React from 'react';
 import { useDynamicStepFlow, StepDefinition } from './useDynamicStepFlow';
@@ -3462,9 +3477,9 @@ export const RegistrationWizard = () => {
 
 ### Architectural Highlights
 
-* **Separation of Concerns:** React Hook Form manages live keystrokes, form resets, and synchronous/asynchronous field dirtiness per step. `useDynamicStepFlow` manages the branch logic, history indices, and persistence across refreshes.
-* **Double Validation Defense:** Validation happens first within RHF via `zodResolver` when submitting the form, and is confirmed by the step flow's `completeStep` runner before any navigation occurs.
-* **Auto-Prefill on Back Navigation:** Passing `defaultValues: savedData` ensures that when a user clicks "Back", all previously typed inputs and dropdown selections are restored immediately.
+- **Separation of Concerns:** React Hook Form manages live keystrokes, form resets, and synchronous/asynchronous field dirtiness per step. `useDynamicStepFlow` manages the branch logic, history indices, and persistence across refreshes.
+- **Double Validation Defense:** Validation happens first within RHF via `zodResolver` when submitting the form, and is confirmed by the step flow's `completeStep` runner before any navigation occurs.
+- **Auto-Prefill on Back Navigation:** Passing `defaultValues: savedData` ensures that when a user clicks "Back", all previously typed inputs and dropdown selections are restored immediately.
 
 Show me how to add a debounced auto-save draft indicator to React Hook Form within each step.
 
@@ -3479,7 +3494,7 @@ The pattern relies on two core parts:
 
 ### 1. The `useAutoSaveDraft` Hook
 
-```tsx
+```js
 // useAutoSaveDraft.ts
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { UseFormReturn, FieldValues } from 'react-hook-form';
@@ -3573,7 +3588,7 @@ export function useAutoSaveDraft<T extends FieldValues>({
 
 ### 2. Draft Status Indicator Component
 
-```tsx
+```js
 // DraftStatusBadge.tsx
 import React from 'react';
 import { AutoSaveStatus } from './useAutoSaveDraft';
@@ -3651,7 +3666,7 @@ export const DraftStatusBadge = ({
 
 Attach the hook to your form instance inside the step component. It can update server drafts via API or write to the step flow's persistence buffer:
 
-```tsx
+```js
 // StepBusinessDetails.tsx
 import React from 'react';
 import { useForm } from 'react-hook-form';
@@ -3757,9 +3772,9 @@ export const StepBusinessDetails = ({
 
 ### Key Technical Safeguards
 
-* **`isDirty` Check**: Does not run auto-save when the step mounts with pre-filled `defaultValues`, preventing pointless network or storage writes before the user has touched any input.
-* **`saveImmediately` on Step Submit**: Flushes uncompleted debounce timers before navigating to ensure the final typed character is guaranteed to be saved before changing steps.
-* **Subscription Cleanup**: Uses `watch((values) => ...)` subscription rather than standard React state watches to avoid re-rendering the parent component on every keystroke.
+- **`isDirty` Check**: Does not run auto-save when the step mounts with pre-filled `defaultValues`, preventing pointless network or storage writes before the user has touched any input.
+- **`saveImmediately` on Step Submit**: Flushes uncompleted debounce timers before navigating to ensure the final typed character is guaranteed to be saved before changing steps.
+- **Subscription Cleanup**: Uses `watch((values) => ...)` subscription rather than standard React state watches to avoid re-rendering the parent component on every keystroke.
 
 How can I warn users before leaving the page if a form has pending unsaved draft changes in React Hook Form?
 
@@ -3774,7 +3789,7 @@ To warn users before leaving with unsaved changes in React Hook Form, you need t
 
 This hook checks both RHF's `isDirty` state and any active background saving state.
 
-```tsx
+```js
 // useUnsavedChangesWarning.ts
 import { useEffect } from 'react';
 import { useBlocker } from 'react-router-dom';
@@ -3841,7 +3856,7 @@ export function useUnsavedChangesWarning({
 
 In your form component, pass `formState.isDirty` and any draft saving state to the hook. Once the form is submitted, call `reset(values)` with the newly saved values to mark the form as clean:
 
-```tsx
+```js
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -3948,7 +3963,7 @@ export const EditProfileForm = () => {
 
 In Next.js App Router, router transitions don't emit a global blocker event like React Router. Intercept anchor clicks at the container boundary while still listening to `beforeunload`:
 
-```tsx
+```js
 // useNextUnsavedWarning.ts
 import { useEffect } from 'react';
 
@@ -4000,5 +4015,5 @@ export function useNextUnsavedWarning(shouldWarn: boolean, message?: string) {
 
 ### Key Browser Constraints
 
-* **Browser String Stripping:** Modern browsers (Chrome, Safari, Firefox, Edge) no longer display custom strings inside the `beforeunload` dialog for anti-phishing reasons. They show generic system text (e.g., *"Leave site? Changes that you made may not be saved."*). The custom `message` only renders during in-app SPA transitions.
-* **Always call `reset(submittedValues)` on success:** Calling `reset(values)` with the newly submitted values updates RHF's internal baseline to the current values, which sets `isDirty` back to `false` and releases the blocker immediately.
+- **Browser String Stripping:** Modern browsers (Chrome, Safari, Firefox, Edge) no longer display custom strings inside the `beforeunload` dialog for anti-phishing reasons. They show generic system text (e.g., _"Leave site? Changes that you made may not be saved."_). The custom `message` only renders during in-app SPA transitions.
+- **Always call `reset(submittedValues)` on success:** Calling `reset(values)` with the newly submitted values updates RHF's internal baseline to the current values, which sets `isDirty` back to `false` and releases the blocker immediately.

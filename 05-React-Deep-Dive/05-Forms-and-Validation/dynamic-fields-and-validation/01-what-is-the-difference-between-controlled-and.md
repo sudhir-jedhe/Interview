@@ -20,7 +20,7 @@ In a controlled component, **React is the single source of truth**. Every input 
 
 ### Code Example
 
-```tsx
+```js
 import { useState } from 'react';
 
 export function ControlledForm() {
@@ -50,13 +50,13 @@ export function ControlledForm() {
 
 ### Advantages
 
-* **Instant Feedback:** Easy to build live character counts, conditional input fields, or inline dynamic validation.
-* **Format Control:** Allows restricting or formatting user input in real-time (e.g., auto-formatting credit card numbers).
+- **Instant Feedback:** Easy to build live character counts, conditional input fields, or inline dynamic validation.
+- **Format Control:** Allows restricting or formatting user input in real-time (e.g., auto-formatting credit card numbers).
 
 ### Disadvantages
 
-* **More Boilerplate:** Requires creating a state variable and an `onChange` handler for every input.
-* **Re-render Cost:** Re-renders the component on every single keystroke.
+- **More Boilerplate:** Requires creating a state variable and an `onChange` handler for every input.
+- **Re-render Cost:** Re-renders the component on every single keystroke.
 
 ---
 
@@ -66,11 +66,11 @@ In an uncontrolled component, **the browser DOM is the single source of truth**.
 
 ### Code Example (React 19 `FormData` Pattern)
 
-```tsx
+```js
 export function UncontrolledForm() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
+
     // Read directly from DOM via native FormData
     const formData = new FormData(e.currentTarget);
     const email = formData.get('email');
@@ -94,7 +94,7 @@ export function UncontrolledForm() {
 
 ### Code Example (Using `useRef`)
 
-```tsx
+```js
 import { useRef } from 'react';
 
 export function RefUncontrolledForm() {
@@ -117,14 +117,14 @@ export function RefUncontrolledForm() {
 
 ### Advantages
 
-* **Less Code / Boilerplate:** No need to write state handlers for simple inputs.
-* **Better Initial Performance:** Fewer re-renders while typing.
-* **Native React 19 Alignment:** Uncontrolled components pair seamlessly with React 19 **Actions** (`<form action={...}>`), where React automatically passes the native `FormData` object to your action function.
+- **Less Code / Boilerplate:** No need to write state handlers for simple inputs.
+- **Better Initial Performance:** Fewer re-renders while typing.
+- **Native React 19 Alignment:** Uncontrolled components pair seamlessly with React 19 **Actions** (`<form action={...}>`), where React automatically passes the native `FormData` object to your action function.
 
 ### Disadvantages
 
-* Harder to execute instant, per-keystroke input validation.
-* Harder to clear or manipulate input values imperatively.
+- Harder to execute instant, per-keystroke input validation.
+- Harder to clear or manipulate input values imperatively.
 
 ---
 
@@ -132,15 +132,14 @@ export function RefUncontrolledForm() {
 
 File inputs (`<input type="file" />`) in HTML are **always uncontrolled** because their value is read-only and managed directly by the browser for security reasons.
 
-```tsx
+```js
 // Always uncontrolled!
 <input type="file" ref={fileInputRef} />
-
 ```
 
 ---
 
 ## Which One Should You Choose?
 
-* Use **Uncontrolled Components** by default for standard forms, especially in React 19 when using standard forms or Server Actions where you extract data on submit via `FormData`.
-* Use **Controlled Components** when you explicitly need instant UI updates—such as dynamic field validation as the user types, disabled submit buttons that depend on multiple fields, or inputs with auto-formatting constraints.
+- Use **Uncontrolled Components** by default for standard forms, especially in React 19 when using standard forms or Server Actions where you extract data on submit via `FormData`.
+- Use **Controlled Components** when you explicitly need instant UI updates—such as dynamic field validation as the user types, disabled submit buttons that depend on multiple fields, or inputs with auto-formatting constraints.

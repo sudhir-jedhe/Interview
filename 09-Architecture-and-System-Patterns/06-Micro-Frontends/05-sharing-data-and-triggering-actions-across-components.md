@@ -25,17 +25,16 @@ When two Micro-Frontends (e.g., a **Header MFE** and a **Cart MFE**) run in the 
 ```typescript
 // Inside Header MFE: Trigger an action when user adds an item
 export const emitAddToCart = (item: { id: string; name: string }) => {
-  const event = new CustomEvent('app:cart:add', {
+  const event = new CustomEvent("app:cart:add", {
     detail: item,
   });
   window.dispatchEvent(event);
 };
-
 ```
 
 ### Step 2: Listen & Update Data (in Cart MFE)
 
-```tsx
+```js
 // Inside Cart MFE: Listen for the custom event
 import { useEffect, useState } from 'react';
 
@@ -69,7 +68,7 @@ If your Micro-Frontends need to share continuous data streams or state updates (
 ### Shared Event Bus (`packages/event-bus/index.ts`)
 
 ```typescript
-import { Subject } from 'rxjs';
+import { Subject } from "rxjs";
 
 export interface AppAction {
   type: string;
@@ -85,7 +84,7 @@ export const dispatchAction = (action: AppAction) => {
 
 export const subscribeToAction = (
   actionType: string,
-  callback: (payload: any) => void
+  callback: (payload: any) => void,
 ) => {
   return eventBus$.subscribe((action) => {
     if (action.type === actionType) {
@@ -93,7 +92,6 @@ export const subscribeToAction = (
     }
   });
 };
-
 ```
 
 ---
@@ -102,7 +100,7 @@ export const subscribeToAction = (
 
 For components within the same React application tree, **React Context** is the cleanest way to expose shared state and action handlers together.
 
-```tsx
+```js
 import React, { createContext, useContext, useState } from 'react';
 
 interface AuthContextType {
@@ -140,7 +138,7 @@ export const useAuth = () => {
 
 For data that should persist across page reloads or be shareable via a link (like filter settings, search queries, or active tabs), use the URL as the single source of truth.
 
-```tsx
+```js
 import { useSearchParams } from 'react-router-dom';
 
 export function SearchFilter() {

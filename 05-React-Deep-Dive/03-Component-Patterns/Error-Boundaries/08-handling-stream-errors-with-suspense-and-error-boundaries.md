@@ -20,9 +20,9 @@ To handle both in-flight loading and error states for a streamed segment, place 
 
 ```
 
-* **While streaming (Pending):** `<Suspense>` renders `StreamSkeleton`.
-* **When stream fulfills (Success):** `<StreamedContent>` paints in-place.
-* **When stream rejects (Error):** The error bubbles past `<Suspense>` and is caught by `<ErrorBoundary>`, swapping the skeleton or component for `StreamErrorFallback`.
+- **While streaming (Pending):** `<Suspense>` renders `StreamSkeleton`.
+- **When stream fulfills (Success):** `<StreamedContent>` paints in-place.
+- **When stream rejects (Error):** The error bubbles past `<Suspense>` and is caught by `<ErrorBoundary>`, swapping the skeleton or component for `StreamErrorFallback`.
 
 ---
 
@@ -32,7 +32,7 @@ To handle both in-flight loading and error states for a streamed segment, place 
 
 The consumer component unwraps the streamed promise using `use()`. If the promise rejects, `use()` throws the rejected error up the Fiber tree:
 
-```tsx
+```js
 // app/components/RevenueChart.tsx
 'use client';
 
@@ -77,7 +77,7 @@ export function RevenueChart({
 
 Provide an isolated error UI with a retry trigger:
 
-```tsx
+```js
 // app/components/StreamErrorFallback.tsx
 'use client';
 
@@ -120,7 +120,7 @@ export function StreamErrorFallback({
 
 To allow retrying the stream without reloading the entire page, coordinate `resetBoundary()` with a fresh promise wrapped inside **`startTransition`**:
 
-```tsx
+```js
 // app/components/RevenueSection.tsx
 'use client';
 
@@ -182,10 +182,10 @@ function ChartSkeleton() {
 
 Initiate the async data stream on the server and pass the raw Promise down:
 
-```tsx
+```js
 // app/dashboard/page.tsx (Server Component)
-import { RevenueSection } from '@/app/components/RevenueSection';
-import { fetchRevenueData } from '@/lib/api';
+import { RevenueSection } from "@/app/components/RevenueSection";
+import { fetchRevenueData } from "@/lib/api";
 
 export default function DashboardPage() {
   // Fire the promise on the server without awaiting
@@ -194,13 +194,12 @@ export default function DashboardPage() {
   return (
     <main className="max-w-xl mx-auto p-6 space-y-6">
       <h1 className="text-2xl font-bold">Financial Analytics</h1>
-      
+
       {/* Streamed section operates in complete isolation */}
       <RevenueSection initialPromise={revenuePromise} />
     </main>
   );
 }
-
 ```
 
 ---
@@ -217,15 +216,15 @@ export default function DashboardPage() {
 
 ### Production Best Practices
 
-* **Always Nest `<Suspense>` Inside `<ErrorBoundary>`:** If `<Suspense>` is placed outside `<ErrorBoundary>`, a rejected stream will bubble past the local boundary and trigger a higher-level or root error screen.
-* **Isolate Unrelated Streams:** Give independent UI widgets their own separate `<ErrorBoundary>` + `<Suspense>` pairs so a failure in a non-critical widget (e.g., recommended items) doesn't break critical modules (e.g., checkout details).
-* **Sanitize Production Error Messages:** Next.js and the React Flight protocol redact sensitive error details in production builds. Ensure expected errors are transformed into descriptive user-facing strings before returning them to the client.
+- **Always Nest `<Suspense>` Inside `<ErrorBoundary>`:** If `<Suspense>` is placed outside `<ErrorBoundary>`, a rejected stream will bubble past the local boundary and trigger a higher-level or root error screen.
+- **Isolate Unrelated Streams:** Give independent UI widgets their own separate `<ErrorBoundary>` + `<Suspense>` pairs so a failure in a non-critical widget (e.g., recommended items) doesn't break critical modules (e.g., checkout details).
+- **Sanitize Production Error Messages:** Next.js and the React Flight protocol redact sensitive error details in production builds. Ensure expected errors are transformed into descriptive user-facing strings before returning them to the client.
 
 This is a strong React 19 streaming architecture example. The central concept is correct:
 
-* `Suspense`** handles pending work.**
-* **Error Boundaries handle rendering errors, including rejected promises read through **`use()`**.**
-* **Independent boundaries isolate failures between dashboard sections.**
+- `Suspense`** handles pending work.**
+- **Error Boundaries handle rendering errors, including rejected promises read through **`use()`**.**
+- **Independent boundaries isolate failures between dashboard sections.**
 
 However, there are some important technical corrections for a senior-level interview.
 
@@ -236,12 +235,15 @@ However, there are some important technical corrections for a senior-level inter
 1. **Server starts data fetching**
 
    `const revenuePromise = fetchRevenueData()`
+
 2. **Initial HTML shell is sent**
 
    Dashboard heading and available UI render.
+
 3. **Suspense handles pending data**
 
    `RevenueChart` suspends while `use(revenuePromise)` is pending.
+
 4. **Promise settles**
 
    Resolved
@@ -321,9 +323,9 @@ Consider this production scenario:
 
 A banking dashboard contains three independent widgets:
 
-* Account Balance
-* Transaction History
-* Revenue Analytics
+- Account Balance
+- Transaction History
+- Revenue Analytics
 
 All three use streamed Promises.
 
@@ -341,12 +343,12 @@ Now imagine:
 
 Think about:
 
-* Request IDs / generation numbers.
-* Promise identity.
-* AbortController.
-* Retry deduplication.
-* React transitions.
-* Error Boundary reset behavior.
+- Request IDs / generation numbers.
+- Promise identity.
+- AbortController.
+- Retry deduplication.
+- React transitions.
+- Error Boundary reset behavior.
 
 ## **4. One key principle to remember**
 
@@ -373,19 +375,23 @@ Suppose the user clicks Retry three times.
    Generation = 1
 
    Pending
+
 2. **Request R2 starts**
 
    Generation = 2
 
    Pending
+
 3. **Request R3 starts**
 
    Generation = 3
 
    Latest request
+
 4. **R3 succeeds**
 
    Generation 3 is still current. Accept its result.
+
 5. **R1 rejects late**
 
    Generation 1 is stale. Ignore its result.
@@ -439,12 +445,7 @@ Here is a simplified implementation using a request-generation counter.
 **Revenue request controller**
 
 ```typescript
-import {
-  useCallback,
-  useRef,
-  useState,
-  useTransition,
-} from "react";
+import { useCallback, useRef, useState, useTransition } from "react";
 
 type RevenueData = {
   monthlyTotal: number;
@@ -455,10 +456,8 @@ type RequestState = {
   promise: Promise<RevenueData>;
 };
 
-function fetchRevenueData(
-  signal: AbortSignal
-): Promise<RevenueData> {
-  return fetch("/api/revenue", { signal }).then(response => {
+function fetchRevenueData(signal: AbortSignal): Promise<RevenueData> {
+  return fetch("/api/revenue", { signal }).then((response) => {
     if (!response.ok) {
       throw new Error("Revenue request failed");
     }
@@ -467,9 +466,7 @@ function fetchRevenueData(
   });
 }
 
-export function useRevenueRequest(
-  initialPromise: Promise<RevenueData>
-) {
+export function useRevenueRequest(initialPromise: Promise<RevenueData>) {
   const generationRef = useRef(0);
   const controllerRef = useRef<AbortController | null>(null);
 
@@ -492,12 +489,11 @@ export function useRevenueRequest(
     const controller = new AbortController();
     controllerRef.current = controller;
 
-    const promise = fetchRevenueData(controller.signal)
-      .finally(() => {
-        if (generationRef.current === generation) {
-          controllerRef.current = null;
-        }
-      });
+    const promise = fetchRevenueData(controller.signal).finally(() => {
+      if (generationRef.current === generation) {
+        controllerRef.current = null;
+      }
+    });
 
     startTransition(() => {
       setRequest({
@@ -584,13 +580,13 @@ For a banking dashboard, I would consider using TanStack Query or RTK Query rath
 
 They provide:
 
-* Request deduplication.
-* Query caching.
-* Retry policies.
-* Cancellation integration.
-* Stale-data management.
-* Background refetching.
-* Independent widget loading and error states.
+- Request deduplication.
+- Query caching.
+- Retry policies.
+- Cancellation integration.
+- Stale-data management.
+- Background refetching.
+- Independent widget loading and error states.
 
 For example, with TanStack Query:
 
@@ -616,12 +612,12 @@ Now make the scenario harder:
 
 **Revenue Analytics succeeds on the frontend, but the backend has processed a stale snapshot.**
 
-* Request R1 returns database version 12.
-* Request R2 returns database version 15.
-* R2 finishes first.
-* R1 finishes later.
-* Both requests have valid HTTP 200 responses.
-* The request-generation logic is accidentally reset because the widget remounts.
+- Request R1 returns database version 12.
+- Request R2 returns database version 15.
+- R2 finishes first.
+- R1 finishes later.
+- Both requests have valid HTTP 200 responses.
+- The request-generation logic is accidentally reset because the widget remounts.
 
 How would you prevent version 12 from replacing version 15 even when request-generation tracking is lost?
 

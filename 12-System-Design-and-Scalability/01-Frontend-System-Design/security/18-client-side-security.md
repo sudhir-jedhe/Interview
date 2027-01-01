@@ -49,9 +49,9 @@ In Front-End System Design, **Client-Side Security** focuses on protecting the a
 
 Storing sensitive information (JWTs, Session IDs, PII) in browser storage (`localStorage` or `sessionStorage`) exposes it to XSS attacks because any JavaScript executing on the origin can read `window.localStorage`.
 
-* **In-Memory Access Tokens:** Store short-lived access tokens (~5–15 minutes) inside JavaScript closures or state handlers, making them inaccessible to external scripts.
-* **HttpOnly Refresh Cookies:** Store long-lived session renewal tokens in cookies flagged with `HttpOnly; Secure; SameSite=Strict`. This makes the refresh token unreadable by `document.cookie`.
-* **Data Minimization:** Never cache sensitive user data (SSNs, credit cards, credentials) in `IndexedDB` or `localStorage` without explicit client-side encryption.
+- **In-Memory Access Tokens:** Store short-lived access tokens (~5–15 minutes) inside JavaScript closures or state handlers, making them inaccessible to external scripts.
+- **HttpOnly Refresh Cookies:** Store long-lived session renewal tokens in cookies flagged with `HttpOnly; Secure; SameSite=Strict`. This makes the refresh token unreadable by `document.cookie`.
+- **Data Minimization:** Never cache sensitive user data (SSNs, credit cards, credentials) in `IndexedDB` or `localStorage` without explicit client-side encryption.
 
 ```typescript
 // Example: Isolated In-Memory Token Store Closure
@@ -59,10 +59,13 @@ let accessToken: string | null = null;
 
 export const tokenStore = {
   getToken: () => accessToken,
-  setToken: (token: string) => { accessToken = token; },
-  clearToken: () => { accessToken = null; }
+  setToken: (token: string) => {
+    accessToken = token;
+  },
+  clearToken: () => {
+    accessToken = null;
+  },
 };
-
 ```
 
 ---
@@ -71,18 +74,17 @@ export const tokenStore = {
 
 XSS occurs when untrusted input reaches a dangerous DOM sink (`element.innerHTML`, `document.write()`, `eval()`).
 
-* **Avoid Escape Hatches:** Eliminate dangerous framework bypasses like React's `dangerouslySetInnerHTML` or Vue's `v-html`. Use `.textContent` or standard template bindings (`{value}`) which automatically auto-escape variables.
-* **Sanitize Dynamic HTML:** When rendering user-generated rich text is unavoidable, pass payloads through a client-side sanitizer like **DOMPurify** before mounting.
-* **Enforce Trusted Types:** Configure the browser's native Trusted Types API to lock down DOM sinks, preventing raw string assignments unless they pass through an explicit policy.
+- **Avoid Escape Hatches:** Eliminate dangerous framework bypasses like React's `dangerouslySetInnerHTML` or Vue's `v-html`. Use `.textContent` or standard template bindings (`{value}`) which automatically auto-escape variables.
+- **Sanitize Dynamic HTML:** When rendering user-generated rich text is unavoidable, pass payloads through a client-side sanitizer like **DOMPurify** before mounting.
+- **Enforce Trusted Types:** Configure the browser's native Trusted Types API to lock down DOM sinks, preventing raw string assignments unless they pass through an explicit policy.
 
 ```javascript
-import DOMPurify from 'dompurify';
+import DOMPurify from "dompurify";
 
 // Safe rendering of dynamic rich text
 const cleanHTML = DOMPurify.sanitize(userBioInput, {
-  ALLOWED_TAGS: ['b', 'i', 'p', 'strong'],
+  ALLOWED_TAGS: ["b", "i", "p", "strong"],
 });
-
 ```
 
 ---
@@ -91,27 +93,25 @@ const cleanHTML = DOMPurify.sanitize(userBioInput, {
 
 When integrating third-party widgets, analytics, payment gateways, or user-uploaded plugins, isolate their runtime execution from your main application DOM.
 
-* **Sandboxed iFrames:** Wrap untrusted third-party UI components inside an `<iframe>` with strict sandbox rules:
+- **Sandboxed iFrames:** Wrap untrusted third-party UI components inside an `<iframe>` with strict sandbox rules:
 
 ```html
 <iframe src="https://vendor.com/widget" sandbox="allow-scripts"></iframe>
-
 ```
 
-*Omitting `allow-same-origin` places the frame into a unique `null` origin context, preventing it from accessing your host app's cookies or storage.*
+_Omitting `allow-same-origin` places the frame into a unique `null` origin context, preventing it from accessing your host app's cookies or storage._
 
-* **Strict `postMessage` Contracts:** Always check `event.origin` when receiving messages across iframe boundaries, and explicitly state the target origin when sending messages:
+- **Strict `postMessage` Contracts:** Always check `event.origin` when receiving messages across iframe boundaries, and explicitly state the target origin when sending messages:
 
 ```javascript
 // Receiving
-window.addEventListener('message', (event) => {
-  if (event.origin !== 'https://trusted-vendor.com') return;
+window.addEventListener("message", (event) => {
+  if (event.origin !== "https://trusted-vendor.com") return;
   handleMessage(event.data);
 });
 
 // Sending
-iframeWindow.postMessage(data, 'https://trusted-vendor.com'); // Never pass '*'
-
+iframeWindow.postMessage(data, "https://trusted-vendor.com"); // Never pass '*'
 ```
 
 ---
@@ -120,18 +120,17 @@ iframeWindow.postMessage(data, 'https://trusted-vendor.com'); // Never pass '*'
 
 Modern SPAs rely on hundreds of `npm` dependencies. A single compromised package can introduce a supply-chain attack.
 
-* **Subresource Integrity (SRI):** When loading scripts from external CDNs, include cryptographic hashes in your tags to ensure the file hasn't been tampered with:
+- **Subresource Integrity (SRI):** When loading scripts from external CDNs, include cryptographic hashes in your tags to ensure the file hasn't been tampered with:
 
 ```html
-<script 
-  src="https://cdn.example.com/library.js" 
-  integrity="sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYb15M8w=" 
-  crossorigin="anonymous">
-</script>
-
+<script
+  src="https://cdn.example.com/library.js"
+  integrity="sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYb15M8w="
+  crossorigin="anonymous"
+></script>
 ```
 
-* **Lockfile Pinning & CI Audits:** Commit `package-lock.json` or `pnpm-lock.yaml` to ensure deterministic builds. Integrate `npm audit`, Snyk, or Dependabot into build pipelines to block deployment of vulnerable packages.
+- **Lockfile Pinning & CI Audits:** Commit `package-lock.json` or `pnpm-lock.yaml` to ensure deterministic builds. Integrate `npm audit`, Snyk, or Dependabot into build pipelines to block deployment of vulnerable packages.
 
 ---
 
@@ -139,8 +138,8 @@ Modern SPAs rely on hundreds of `npm` dependencies. A single compromised package
 
 While client-side input validation enhances UX by giving instantaneous feedback, **it is never a security boundary**. Attackers can bypass front-end forms, disable JavaScript, or manipulate network traffic via proxy tools (e.g., Burp Suite).
 
-* **Role of Client-Side Validation:** Form validation (e.g., Zod, Yup) prevents malformed data submissions and improves application usability.
-* **Role of Backend Validation:** All business logic checks, type checks, and authorization rules must be re-validated on the backend server.
+- **Role of Client-Side Validation:** Form validation (e.g., Zod, Yup) prevents malformed data submissions and improves application usability.
+- **Role of Backend Validation:** All business logic checks, type checks, and authorization rules must be re-validated on the backend server.
 
 ---
 
@@ -178,16 +177,15 @@ export const tokenStore = {
     inMemoryAccessToken = null;
   },
 };
-
 ```
 
 ```typescript
 // src/security/apiClient.ts
-import axios from 'axios';
-import { tokenStore } from './tokenStore';
+import axios from "axios";
+import { tokenStore } from "./tokenStore";
 
 export const apiClient = axios.create({
-  baseURL: 'https://api.yourdomain.com/v1',
+  baseURL: "https://api.yourdomain.com/v1",
   withCredentials: true, // Required to automatically send HttpOnly refresh cookies
 });
 
@@ -199,7 +197,6 @@ apiClient.interceptors.request.use((config) => {
   }
   return config;
 });
-
 ```
 
 ---
@@ -210,22 +207,24 @@ Defends against DOM-based XSS when dynamic HTML must be rendered.
 
 ```typescript
 // src/security/trustedTypes.ts
-import DOMPurify from 'dompurify';
+import DOMPurify from "dompurify";
 
 // 1. Initialize Trusted Types Policy
-export const htmlPolicy = window.trustedTypes?.createPolicy('appSanitizerPolicy', {
-  createHTML: (dirtyInput: string) => {
-    // Sanitize string before returning typed TrustedHTML
-    return DOMPurify.sanitize(dirtyInput, {
-      ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'p', 'a'],
-      ALLOWED_ATTR: ['href'],
-    });
+export const htmlPolicy = window.trustedTypes?.createPolicy(
+  "appSanitizerPolicy",
+  {
+    createHTML: (dirtyInput: string) => {
+      // Sanitize string before returning typed TrustedHTML
+      return DOMPurify.sanitize(dirtyInput, {
+        ALLOWED_TAGS: ["b", "i", "em", "strong", "p", "a"],
+        ALLOWED_ATTR: ["href"],
+      });
+    },
   },
-});
-
+);
 ```
 
-```tsx
+```js
 // src/components/UserProfileBio.tsx
 import React from 'react';
 import { htmlPolicy } from '../security/trustedTypes';
@@ -255,7 +254,7 @@ export const UserProfileBio: React.FC<UserBioProps> = ({ rawBio }) => {
 
 Safely embeds third-party widgets without exposing main app storage or cookies.
 
-```tsx
+```js
 // src/components/ThirdPartyWidget.tsx
 import React, { useEffect, useRef } from 'react';
 
@@ -302,7 +301,7 @@ export const ThirdPartyWidget: React.FC = () => {
         title="Third Party Vendor Component"
         width="100%"
         height="400"
-        /* 
+        /*
            SANDBOX FLAGS:
            - 'allow-scripts': Permits JS inside the widget.
            - OMIT 'allow-same-origin': Assigns frame to a unique null origin,
@@ -327,22 +326,21 @@ Enforces cryptographic verification of external third-party JS libraries before 
 <!-- public/index.html -->
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Secure Front-End App</title>
-</head>
-<body>
-  <div id="root"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Secure Front-End App</title>
+  </head>
+  <body>
+    <div id="root"></div>
 
-  <!-- Load CDN script with Subresource Integrity (SRI) hash -->
-  <script 
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
-    crossorigin="anonymous">
-  </script>
-</body>
+    <!-- Load CDN script with Subresource Integrity (SRI) hash -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
 </html>
-
 ```
 
 ---
@@ -353,27 +351,29 @@ Validates form structure on the client for instant UX feedback before sending ne
 
 ```typescript
 // src/schemas/userRegistrationSchema.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 export const userRegistrationSchema = z.object({
-  email: z.string().email('Invalid email address format'),
+  email: z.string().email("Invalid email address format"),
   username: z
     .string()
-    .min(3, 'Username must be at least 3 characters')
-    .max(20, 'Username cannot exceed 20 characters')
-    .regex(/^[a-zA-Z0-9_]+$/, 'Username can only contain alphanumeric characters'),
+    .min(3, "Username must be at least 3 characters")
+    .max(20, "Username cannot exceed 20 characters")
+    .regex(
+      /^[a-zA-Z0-9_]+$/,
+      "Username can only contain alphanumeric characters",
+    ),
   password: z
     .string()
-    .min(8, 'Password must be at least 8 characters long')
-    .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
-    .regex(/[0-9]/, 'Password must contain at least one number'),
+    .min(8, "Password must be at least 8 characters long")
+    .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+    .regex(/[0-9]/, "Password must contain at least one number"),
 });
 
 export type UserRegistrationInput = z.infer<typeof userRegistrationSchema>;
-
 ```
 
-```tsx
+```js
 // src/components/RegistrationForm.tsx
 import React, { useState } from 'react';
 import { userRegistrationSchema } from '../schemas/userRegistrationSchema';

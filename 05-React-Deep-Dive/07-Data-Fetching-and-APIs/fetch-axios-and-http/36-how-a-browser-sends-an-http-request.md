@@ -49,7 +49,7 @@ A robust UI must explicitly map every phase of the asynchronous request lifecycl
 | **Pending / Loading**                            | The request is in flight. Disable submission buttons, display a global loading spinner, render **skeleton screens** for data feeds, and show clear feedback to prevent double-submitting.                            |
 | **Success (`200` / `201`)**                      | The data has arrived or the mutation succeeded. Clear form inputs, update local state or global stores, show temporary success toast notifications, and redirect if necessary.                                       |
 | **Client Error (`400` / `401` / `403` / `404`)** | The client sent invalid data or lacks permission. Render **inline validation errors** next to specific form fields, redirect to a login screen on `401 Unauthorized`, or show a friendly "Not Found" state on `404`. |
-| **Server Error (`500`)**                         | The backend crashed or timed out. Display a global fallback banner or error boundary message (e.g., *"Something went wrong on our servers. Please try again later."*) with a retry action button.                    |
+| **Server Error (`500`)**                         | The backend crashed or timed out. Display a global fallback banner or error boundary message (e.g., _"Something went wrong on our servers. Please try again later."_) with a retry action button.                    |
 
 Designing a robust frontend architecture requires mapping every API interaction to predictable methods, URLs, status codes, state management patterns, and security constraints.
 
@@ -61,11 +61,11 @@ Choosing the correct RESTful endpoint structure ensures semantic clarity and pre
 
 - **Method Selection:** Use `GET` to retrieve resources, `POST` to create resources, `PUT`/`PATCH` to update resources, and `DELETE` to remove resources.
 - **URL Structure:** Use plural nouns representing collections and hierarchical IDs for specific resources.
-- *Fetch a list:* `GET /api/v1/products`
-- *Fetch a single item:* `GET /api/v1/products/42`
-- *Create an item:* `POST /api/v1/products`
-- *Update an item:* `PATCH /api/v1/products/42`
-- *Delete an item:* `DELETE /api/v1/products/42`
+- _Fetch a list:_ `GET /api/v1/products`
+- _Fetch a single item:_ `GET /api/v1/products/42`
+- _Create an item:_ `POST /api/v1/products`
+- _Update an item:_ `PATCH /api/v1/products/42`
+- _Delete an item:_ `DELETE /api/v1/products/42`
 
 ---
 
@@ -89,7 +89,7 @@ The UI should explicitly listen for and branch logic based on specific HTTP stat
 | UI State                           | What Should Happen                                                                                                               |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | **Loading**                        | Disable submission buttons, display spinners, or render skeleton loaders for data grids to prevent double actions.               |
-| **Empty**                          | Render a friendly placeholder UI with a call-to-action (e.g., *"No items found. Create your first project"*).                    |
+| **Empty**                          | Render a friendly placeholder UI with a call-to-action (e.g., _"No items found. Create your first project"_).                    |
 | **Success**                        | Parse response data into local state or global stores, show a temporary success toast notification, and clear or redirect forms. |
 | **Validation Error (`400`/`422`)** | Map backend field errors directly to their corresponding form inputs (inline error text) so the user knows what to fix.          |
 | **Auth Error (`401`)**             | Clear local user context, invalidate stored tokens, and redirect the user back to the login page securely.                       |
@@ -113,7 +113,7 @@ The UI should explicitly listen for and branch logic based on specific HTTP stat
 
 **mplement save profile."PATCH, validation errors, disabled submit, stale UI update**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 export default function EditProfile({ initialUser }) {
@@ -307,7 +307,7 @@ One of the most classic troubleshooting scenarios in web development is discover
 
 ---
 
-### 🛑 Debug Your React Code *Before* Blaming CORS Headers
+### 🛑 Debug Your React Code _Before_ Blaming CORS Headers
 
 Before asking your backend team to change server headers, verify that the bug isn't originating in your own React frontend code. Common frontend mistakes frequently mimic or trigger CORS failures:
 
@@ -320,7 +320,7 @@ If your React app is running on `http://localhost:5173` and you write:
 fetch("/api/users");
 ```
 
-If your backend lives on port `5000` or a remote server, the browser treats `/api/users` as a request to *itself*, causing a 404 or an unexpected HTML response that often manifests as a parsing/CORS illusion.
+If your backend lives on port `5000` or a remote server, the browser treats `/api/users` as a request to _itself_, causing a 404 or an unexpected HTML response that often manifests as a parsing/CORS illusion.
 
 - **The Fix:** Use the absolute backend URL during development or configure a proxy in your build tool (like Vite's `server.proxy`).
 
@@ -373,15 +373,15 @@ Here is why method semantics, URL shareability, and security misconceptions dict
 
 ---
 
-### ⚠️ The Dangerous Misconception: *"POST is more secure than GET"*
+### ⚠️ The Dangerous Misconception: _"POST is more secure than GET"_
 
-A common beginner mistake is choosing `POST` for search because they think: *"Parameters in a `GET` URL are visible in the address bar or server logs, so `POST` is more secure."*
+A common beginner mistake is choosing `POST` for search because they think: _"Parameters in a `GET` URL are visible in the address bar or server logs, so `POST` is more secure."_
 
 **Why this is a flawed argument for search:**
 
 1. **Transport Security (HTTPS):** In modern production web applications, all traffic is encrypted via HTTPS. Anyone snooping on network traffic sees an encrypted stream, whether it's a `GET` URL or a `POST` body.
 2. **Browser History & Logs:** While URLs appear in browser history tabs, server access logs, and HTTP referrer headers, this is standard behavior for navigation.
-3. **When to actually use `POST` for search:** The *only* time `POST` is acceptable for search is if your query payload is exceptionally massive (e.g., passing a complex, deeply nested JSON query object with dozens of multi-select filters and arrays that exceed URL character limits). Even then, standard practice is to send those complex filters inside a `POST` request payload to a dedicated search endpoint (like `/api/search/advanced`).
+3. **When to actually use `POST` for search:** The _only_ time `POST` is acceptable for search is if your query payload is exceptionally massive (e.g., passing a complex, deeply nested JSON query object with dozens of multi-select filters and arrays that exceed URL character limits). Even then, standard practice is to send those complex filters inside a `POST` request payload to a dedicated search endpoint (like `/api/search/advanced`).
 
 When a user double-clicks a "Pay" button, it can trigger two identical requests in rapid succession, risking a catastrophic double-charge. Relying solely on a frontend state flag to disable the button is a fragile security practice.
 
@@ -393,7 +393,7 @@ Protecting a critical financial transaction requires a **defense-in-depth approa
 
 Frontend protections improve the user experience by immediately blocking accidental repeat clicks.
 
-- **Disabling the Button & Loading States:** The moment the user clicks "Pay", toggle a boolean flag (`isSubmitting = true`) that disables the button and displays a spinner or changes text to *"Processing..."*.
+- **Disabling the Button & Loading States:** The moment the user clicks "Pay", toggle a boolean flag (`isSubmitting = true`) that disables the button and displays a spinner or changes text to _"Processing..."_.
 - **Preventing Form Re-submissions:** Ensure form `onSubmit` handlers immediately check if a request is already in flight and abort execution if true.
 
 > **Why Frontend Alone Fails:** A fast double-click, a laggy mobile device touchscreen, or a technical user bypassing your UI via browser developer tools or automated scripts can still fire multiple network requests before React has time to render the disabled state.
@@ -457,7 +457,7 @@ When updating a user profile with partial fields like display name and timezone,
 
 ### Complete React Component Implementation
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 export default function SaveProfileForm({ initialUser }) {
@@ -712,7 +712,7 @@ This implementation of `requestJSON` solves several common pitfalls that junior 
 1. **Handling Non-JSON & Empty Bodies Safely:**
 
 - Many developers blindly write `return response.json()` on every request. If a server returns an empty body (`204 No Content`) or returns a plain text error page (like a gateway HTML page during a `502 Bad Gateway`), `response.json()` throws a frustrating `SyntaxError: Unexpected end of JSON input`.
-- This helper checks the `Content-Type` header and the status code (`204`) *before* attempting to parse the body stream.
+- This helper checks the `Content-Type` header and the status code (`204`) _before_ attempting to parse the body stream.
 
 1. **Strict Error Status Enforcement:**
 
@@ -769,7 +769,7 @@ While this works for completely open, unauthenticated public assets, **it fails 
 
 To support credentialed requests from your React frontend, the server configuration must combine two precise elements:
 
-1. **An Explicit Origin:** The server must dynamically check the incoming request's `Origin` header against an allowed whitelist and echo back that *exact* origin (rather than a `*`).
+1. **An Explicit Origin:** The server must dynamically check the incoming request's `Origin` header against an allowed whitelist and echo back that _exact_ origin (rather than a `*`).
 2. **The Credentials Flag:** The server must explicitly return:
 
 ```http
@@ -794,7 +794,7 @@ To support backend idempotency safely, your frontend code must generate and pass
 
 Modern browsers provide a native cryptographic utility to generate unique identifiers (`crypto.randomUUID()`) on the fly. You can attach this key to a custom request header so the server can safely deduplicate accidental retries.
 
-```jsx
+```js
 import React, { useState } from "react";
 
 export default function CheckoutButton() {
@@ -854,7 +854,7 @@ export default function CheckoutButton() {
 
 ### Why This Architecture Works
 
-1. **Resilience to Network Drops:** If a user clicks "Pay", the request leaves the browser, but a network hiccup causes the connection to drop before the response returns. The user clicks retry. Because the frontend generates a *new* action, or if your state manager reuses the *same* `Idempotency-Key` for the explicit retry attempt, the backend safely recognizes it and prevents a double-charge.
+1. **Resilience to Network Drops:** If a user clicks "Pay", the request leaves the browser, but a network hiccup causes the connection to drop before the response returns. The user clicks retry. Because the frontend generates a _new_ action, or if your state manager reuses the _same_ `Idempotency-Key` for the explicit retry attempt, the backend safely recognizes it and prevents a double-charge.
 2. **Clear Division of Responsibilities:** The frontend handles user experience (disabling buttons, preventing double-clicks, showing status feedback), while the backend and database layer handle business safety (enforcing unique transaction constraints using the idempotency key).
 
 **Scenario 4: Search URL design**

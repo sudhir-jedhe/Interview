@@ -148,7 +148,7 @@ src/
 
 # 5. State
 
-```jsx
+```js
 const [history, setHistory] = useState([]);
 
 const [future, setFuture] = useState([]);
@@ -158,7 +158,7 @@ const [future, setFuture] = useState([]);
 
 # 6. Draw Circle on Click
 
-```jsx
+```js
 function handleCanvasClick(e) {
   const rect = e.currentTarget.getBoundingClientRect();
 
@@ -186,7 +186,7 @@ Redo history must be cleared because the timeline changes.
 
 # 7. Undo Logic
 
-```jsx
+```js
 function handleUndo() {
   if (history.length === 0) return;
 
@@ -202,7 +202,7 @@ function handleUndo() {
 
 # 8. Redo Logic
 
-```jsx
+```js
 function handleRedo() {
   if (future.length === 0) return;
 
@@ -218,7 +218,7 @@ function handleRedo() {
 
 # 9. Reset Logic
 
-```jsx
+```js
 function handleReset() {
   setHistory([]);
   setFuture([]);
@@ -229,7 +229,7 @@ function handleReset() {
 
 # 10. Canvas Component
 
-```jsx
+```js
 export default function Canvas({ circles, onClick }) {
   return (
     <div className="canvas" onClick={onClick}>
@@ -252,7 +252,7 @@ export default function Canvas({ circles, onClick }) {
 
 # 11. Toolbar Component
 
-```jsx
+```js
 export default function Toolbar({ onUndo, onRedo, onReset, canUndo, canRedo }) {
   return (
     <div className="toolbar">
@@ -274,7 +274,7 @@ export default function Toolbar({ onUndo, onRedo, onReset, canUndo, canRedo }) {
 
 # 12. Full App.jsx
 
-```jsx
+```js
 import { useState } from "react";
 import Canvas from "./components/Canvas";
 import Toolbar from "./components/Toolbar";
@@ -546,7 +546,7 @@ Similar to VS Code, Notion, Figma.
 
 Redo history cleared:
 
-```jsx
+```js
 setFuture([]);
 ```
 
@@ -558,7 +558,7 @@ Matches real-world behaviour of undo/redo systems.
 
 Add limit:
 
-```jsx
+```js
 history.slice(-50);
 ```
 
@@ -617,7 +617,7 @@ CSS transitions
 
 # 18. Keyboard Shortcuts (Optional)
 
-```jsx
+```js
 useEffect(() => {
   function handleKey(event) {
     if (event.ctrlKey && event.key === "z") {
@@ -639,7 +639,7 @@ useEffect(() => {
 
 # 19. Persistence (Optional)
 
-```jsx
+```js
 useEffect(() => {
   localStorage.setItem("history", JSON.stringify(history));
 }, [history]);
@@ -647,7 +647,7 @@ useEffect(() => {
 
 Load on mount:
 
-```jsx
+```js
 const [history, setHistory] = useState(() => {
   const saved = localStorage.getItem("history");
 

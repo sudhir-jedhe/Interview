@@ -20,7 +20,7 @@ export interface GroupedOptionNode {
   children?: GroupedOptionNode[];
 }
 
-export type SelectionState = 'checked' | 'unchecked' | 'indeterminate';
+export type SelectionState = "checked" | "unchecked" | "indeterminate";
 
 /**
  * Recursively collects all selectable (leaf) IDs under a given node.
@@ -37,16 +37,16 @@ export function getAllLeafIds(node: GroupedOptionNode): string[] {
  */
 export function getNodeSelectionState(
   node: GroupedOptionNode,
-  selectedSet: Set<string>
+  selectedSet: Set<string>,
 ): SelectionState {
   const leafIds = getAllLeafIds(node);
-  if (leafIds.length === 0) return 'unchecked';
+  if (leafIds.length === 0) return "unchecked";
 
   const selectedCount = leafIds.filter((id) => selectedSet.has(id)).length;
 
-  if (selectedCount === leafIds.length) return 'checked';
-  if (selectedCount > 0) return 'indeterminate';
-  return 'unchecked';
+  if (selectedCount === leafIds.length) return "checked";
+  if (selectedCount > 0) return "indeterminate";
+  return "unchecked";
 }
 
 /**
@@ -54,14 +54,14 @@ export function getNodeSelectionState(
  */
 export function filterGroupTree(
   nodes: GroupedOptionNode[],
-  query: string
+  query: string,
 ): GroupedOptionNode[] {
   const cleanQuery = query.toLowerCase().trim();
   if (!cleanQuery) return nodes;
 
   function filterNode(node: GroupedOptionNode): GroupedOptionNode | null {
     const isSelfMatch = node.label.toLowerCase().includes(cleanQuery);
-    
+
     if (node.children && node.children.length > 0) {
       const filteredChildren = node.children
         .map((child) => filterNode(child))
@@ -81,14 +81,13 @@ export function filterGroupTree(
     .map((node) => filterNode(node))
     .filter((node): node is GroupedOptionNode => node !== null);
 }
-
 ```
 
 ---
 
 ### 2. Recursive Tree Option Item
 
-```tsx
+```js
 // components/GroupedOptionItem.tsx
 import React, { useEffect, useRef } from 'react';
 import { GroupedOptionNode, getNodeSelectionState } from '../types/groupedSelect';
@@ -231,7 +230,7 @@ export const GroupedOptionItem: React.FC<GroupedOptionItemProps> = ({
 
 ### 3. Main Hierarchical Grouped Select Component
 
-```tsx
+```js
 // components/HierarchicalGroupedSelect.tsx
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { GroupedOptionNode, getAllLeafIds, filterGroupTree } from '../types/groupedSelect';
@@ -498,7 +497,7 @@ export const HierarchicalGroupedSelect: React.FC<HierarchicalGroupedSelectProps>
 
 ### 4. Example Usage: Multi-Tier Department & Permissions
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { HierarchicalGroupedSelect } from './components/HierarchicalGroupedSelect';

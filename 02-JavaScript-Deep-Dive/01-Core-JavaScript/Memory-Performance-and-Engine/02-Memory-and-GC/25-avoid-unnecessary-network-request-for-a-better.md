@@ -6,11 +6,11 @@ Beyond network requests, JavaScript performance bottlenecks primarily occur acro
 
 Because JavaScript execution shares a single thread with the browser's style calculations, layout, and rendering loops, blocking the main thread directly degrades responsiveness (causing poor **Interaction to Next Paint / INP** and high **Total Blocking Time / TBT**).
 
-* **Long Tasks (>50ms):** Heavy CPU-bound loops, cryptographic hashing, or large array transformations running synchronously freeze user inputs and animations.
-* *Fix:* Offload heavy work to **Web Workers** or slice tasks using `scheduler.yield()` / `requestIdleCallback()`.
+- **Long Tasks (>50ms):** Heavy CPU-bound loops, cryptographic hashing, or large array transformations running synchronously freeze user inputs and animations.
+- _Fix:_ Offload heavy work to **Web Workers** or slice tasks using `scheduler.yield()` / `requestIdleCallback()`.
 
-* **Microtask Queue Starvation:** Recursively resolving promises or queuing excessive `queueMicrotask()` callbacks starves the browser's rendering phase and event loop.
-* **Over-Serialization & JSON Parsing:** Calling `JSON.parse()` or `JSON.stringify()` on multi-megabyte payloads synchronously halts the main thread during execution.
+- **Microtask Queue Starvation:** Recursively resolving promises or queuing excessive `queueMicrotask()` callbacks starves the browser's rendering phase and event loop.
+- **Over-Serialization & JSON Parsing:** Calling `JSON.parse()` or `JSON.stringify()` on multi-megabyte payloads synchronously halts the main thread during execution.
 
 ---
 
@@ -18,38 +18,37 @@ Because JavaScript execution shares a single thread with the browser's style cal
 
 Interacting with the DOM is significantly more expensive than running pure JavaScript in V8/SpiderMonkey.
 
-* **Forced Synchronous Layout (Layout Thrashing):** Alternating between writing to the DOM and reading layout geometry forces the browser to recalculate styles and geometry immediately instead of batching them:
+- **Forced Synchronous Layout (Layout Thrashing):** Alternating between writing to the DOM and reading layout geometry forces the browser to recalculate styles and geometry immediately instead of batching them:
 
 ```javascript
 // ❌ Bottleneck: Forces a reflow on every iteration
 elements.forEach((el) => {
   const width = el.offsetWidth; // Read (invalidates layout)
-  el.style.width = width + 10 + 'px'; // Write
+  el.style.width = width + 10 + "px"; // Write
 });
 
 // ✅ Fix: Batch all reads first, then batch all writes
 const widths = elements.map((el) => el.offsetWidth);
 elements.forEach((el, i) => {
-  el.style.width = widths[i] + 10 + 'px';
+  el.style.width = widths[i] + 10 + "px";
 });
-
 ```
 
-* **Excessive DOM Node Count:** Rendering un-virtualized lists with thousands of DOM nodes causes high memory consumption and slow style recalculations.
-* *Fix:* Use **virtualization** (`react-window`, `@tanstack/virtual`) to render only visible viewport items.
+- **Excessive DOM Node Count:** Rendering un-virtualized lists with thousands of DOM nodes causes high memory consumption and slow style recalculations.
+- _Fix:_ Use **virtualization** (`react-window`, `@tanstack/virtual`) to render only visible viewport items.
 
-* **Unthrottled High-Frequency Event Handlers:** Attaching un-debounced or un-throttled callbacks to `scroll`, `resize`, or `mousemove` events floods the event loop.
-* *Fix:* Use `requestAnimationFrame` or `debounce`/`throttle` patterns.
+- **Unthrottled High-Frequency Event Handlers:** Attaching un-debounced or un-throttled callbacks to `scroll`, `resize`, or `mousemove` events floods the event loop.
+- _Fix:_ Use `requestAnimationFrame` or `debounce`/`throttle` patterns.
 
 ---
 
 ### 3. Memory Leaks & Garbage Collection Thrashing
 
-* **GC Pressure & Stop-the-World Pauses:** Creating short-lived large objects or arrays inside tight animation frames (60/120 FPS loops) forces the V8 Garbage Collector (Minor GC / Scavenger) to run continuously, causing micro-stutters and frame drops.
-* *Fix:* Reuse object pools, typed arrays (`Float32Array`), or static allocations inside animation loops.
+- **GC Pressure & Stop-the-World Pauses:** Creating short-lived large objects or arrays inside tight animation frames (60/120 FPS loops) forces the V8 Garbage Collector (Minor GC / Scavenger) to run continuously, causing micro-stutters and frame drops.
+- _Fix:_ Reuse object pools, typed arrays (`Float32Array`), or static allocations inside animation loops.
 
-* **Detached DOM Nodes & Forgotten Listeners:** Elements removed from the document tree remain in memory if closures, timers, or global Maps hold strong references.
-* *Fix:* Use `WeakMap`/`WeakSet` for element caching and clean up event listeners via `AbortController`.
+- **Detached DOM Nodes & Forgotten Listeners:** Elements removed from the document tree remain in memory if closures, timers, or global Maps hold strong references.
+- _Fix:_ Use `WeakMap`/`WeakSet` for element caching and clean up event listeners via `AbortController`.
 
 ---
 
@@ -57,16 +56,16 @@ elements.forEach((el, i) => {
 
 In declarative frameworks (React, Vue, Solid), improper component boundary design wastes CPU cycles recalculating untouched components.
 
-* **Unstable Object/Callback References:** Passing new inline object literals (`style={{ margin: 0 }}`) or inline arrow functions into memoized children breaks shallow reference equality (`Object.is`) and forces unnecessary re-renders.
-* **Context Over-Broadcasting:** Storing high-frequency state updates inside a single monolithic Context re-renders every subscriber, regardless of which state slice actually changed.
-* *Fix:* Split contexts or adopt atomic stores/signals (e.g., Zustand, Jotai).
+- **Unstable Object/Callback References:** Passing new inline object literals (`style={{ margin: 0 }}`) or inline arrow functions into memoized children breaks shallow reference equality (`Object.is`) and forces unnecessary re-renders.
+- **Context Over-Broadcasting:** Storing high-frequency state updates inside a single monolithic Context re-renders every subscriber, regardless of which state slice actually changed.
+- _Fix:_ Split contexts or adopt atomic stores/signals (e.g., Zustand, Jotai).
 
 ---
 
 ### 5. Inefficient Data Structures & Algorithms
 
-* **$O(N^2)$ Lookups in Hot Paths:** Using `Array.prototype.find()` or `Array.prototype.includes()` inside an outer `.map()` loop instead of indexing items into a `Set` or `Map` ($O(1)$ lookups).
-* **Deep Object Cloning:** Repeatedly cloning large trees with `structuredClone()` or lodash `cloneDeep` on every state update instead of using shallow copies (`{ ...prev }`) or structural sharing.
+- **$O(N^2)$ Lookups in Hot Paths:** Using `Array.prototype.find()` or `Array.prototype.includes()` inside an outer `.map()` loop instead of indexing items into a `Set` or `Map` ($O(1)$ lookups).
+- **Deep Object Cloning:** Repeatedly cloning large trees with `structuredClone()` or lodash `cloneDeep` on every state update instead of using shallow copies (`{ ...prev }`) or structural sharing.
 
 ---
 
@@ -79,7 +78,7 @@ In declarative frameworks (React, Vue, Solid), improper component boundary desig
 | **GC / Detached Nodes**  | Memory creeps up over time    | **Memory** (Heap Snapshots / Allocation Timeline) |
 | **Component Re-renders** | Input lag during typing       | **React Profiler** ("Why did this render?")       |
 
-*********************
+---
 
 Your notes are strong and cover the major JavaScript performance bottlenecks. For a **Senior React Developer interview**, I would keep this structure but add a few important technical corrections and practical scenarios.
 
@@ -93,11 +92,11 @@ Your statement that JavaScript shares the main thread with browser rendering is 
 
 The browser's main thread commonly handles:
 
-* JavaScript execution.
-* DOM processing.
-* Style calculation.
-* Layout.
-* Some painting and rendering coordination.
+- JavaScript execution.
+- DOM processing.
+- Style calculation.
+- Layout.
+- Some painting and rendering coordination.
 
 However, painting and compositing can involve separate browser processes or threads.
 
@@ -141,7 +140,7 @@ elements.forEach((el, index) => {
 
 This statement needs an important distinction.
 
-```jsx
+```js
 <Child style={{ margin: 0 }} onClick={() => handleClick()} />
 ```
 
@@ -187,14 +186,12 @@ Improved:
 
 ```javascript
 // Build an index once.
-const userMap = new Map(
-  users.map((user) => [user.id, user])
-);
+const userMap = new Map(users.map((user) => [user.id, user]));
 
 // ✅ O(N + M)
 const result = orders.map((order) => ({
   ...order,
-  user: userMap.get(order.userId)
+  user: userMap.get(order.userId),
 }));
 ```
 
@@ -219,26 +216,20 @@ These are important topics missing from your original notes.
 
 Consider a search page with 10,000 products.
 
-```jsx
+```js
 function ProductPage({ products }) {
   const [search, setSearch] = useState("");
 
   const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(search.toLowerCase())
+    product.name.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
     <>
-      <input
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
+      <input value={search} onChange={(e) => setSearch(e.target.value)} />
 
       {filteredProducts.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-        />
+        <ProductCard key={product.id} product={product} />
       ))}
     </>
   );
@@ -255,12 +246,8 @@ function ProductPage({ products }) {
 
 ### **Improved implementation**
 
-```jsx
-import React, {
-  useMemo,
-  useState,
-  useDeferredValue
-} from "react";
+```js
+import React, { useMemo, useState, useDeferredValue } from "react";
 
 function ProductPage({ products }) {
   const [search, setSearch] = useState("");
@@ -271,16 +258,13 @@ function ProductPage({ products }) {
     const query = deferredSearch.toLowerCase();
 
     return products.filter((product) =>
-      product.name.toLowerCase().includes(query)
+      product.name.toLowerCase().includes(query),
     );
   }, [products, deferredSearch]);
 
   return (
     <>
-      <input
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
+      <input value={search} onChange={(e) => setSearch(e.target.value)} />
 
       <ProductList products={filteredProducts} />
     </>
@@ -291,10 +275,7 @@ const ProductList = React.memo(({ products }) => {
   return (
     <div>
       {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-        />
+        <ProductCard key={product.id} product={product} />
       ))}
     </div>
   );
@@ -331,8 +312,8 @@ Measures unexpected visual movement.
 
 Two additional metrics:
 
-* **TBT (Total Blocking Time):** Lab metric that measures blocking time from long tasks during the measured page-load period. It is not a Core Web Vital.
-* **FPS (Frames Per Second):** Useful for understanding animation smoothness. A 60 FPS target gives approximately 16.7ms per frame.
+- **TBT (Total Blocking Time):** Lab metric that measures blocking time from long tasks during the measured page-load period. It is not a Core Web Vital.
+- **FPS (Frames Per Second):** Useful for understanding animation smoothness. A 60 FPS target gives approximately 16.7ms per frame.
 
 # **5. Chrome DevTools: How to identify bottlenecks**
 

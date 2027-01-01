@@ -16,7 +16,7 @@ Screen Reader Support
 
 WCAG recommends following the **WAI-ARIA Combobox Pattern**.
 
-***
+---
 
 # Required ARIA Attributes
 
@@ -31,15 +31,12 @@ WCAG recommends following the **WAI-ARIA Combobox Pattern**.
 | `role="option"`         | Each option                     |
 | `aria-selected`         | Selected option                 |
 
-***
+---
 
 # Complete Accessible React Autocomplete
 
-```jsx
-import React, {
-  useState,
-  useRef
-} from "react";
+```js
+import React, { useState, useRef } from "react";
 
 const skills = [
   "React",
@@ -47,62 +44,43 @@ const skills = [
   "JavaScript",
   "Node.js",
   "Angular",
-  "Vue"
+  "Vue",
 ];
 
 export default function AccessibleAutocomplete() {
-  const [query, setQuery] =
-    useState("");
+  const [query, setQuery] = useState("");
 
-  const [open, setOpen] =
-    useState(false);
+  const [open, setOpen] = useState(false);
 
-  const [activeIndex, setActiveIndex] =
-    useState(-1);
+  const [activeIndex, setActiveIndex] = useState(-1);
 
   const inputRef = useRef(null);
 
-  const filteredOptions =
-    skills.filter(skill =>
-      skill
-        .toLowerCase()
-        .includes(
-          query.toLowerCase()
-        )
-    );
+  const filteredOptions = skills.filter((skill) =>
+    skill.toLowerCase().includes(query.toLowerCase()),
+  );
 
-  const handleKeyDown = e => {
+  const handleKeyDown = (e) => {
     switch (e.key) {
       case "ArrowDown":
         e.preventDefault();
 
         setOpen(true);
 
-        setActiveIndex(prev =>
-          Math.min(
-            prev + 1,
-            filteredOptions.length - 1
-          )
+        setActiveIndex((prev) =>
+          Math.min(prev + 1, filteredOptions.length - 1),
         );
         break;
 
       case "ArrowUp":
         e.preventDefault();
 
-        setActiveIndex(prev =>
-          Math.max(prev - 1, 0)
-        );
+        setActiveIndex((prev) => Math.max(prev - 1, 0));
         break;
 
       case "Enter":
-        if (
-          activeIndex >= 0
-        ) {
-          setQuery(
-            filteredOptions[
-              activeIndex
-            ]
-          );
+        if (activeIndex >= 0) {
+          setQuery(filteredOptions[activeIndex]);
 
           setOpen(false);
 
@@ -123,97 +101,68 @@ export default function AccessibleAutocomplete() {
   return (
     <div
       style={{
-        width: 300
+        width: 300,
       }}
     >
-      <label htmlFor="skill">
-        Skill
-      </label>
+      <label htmlFor="skill">Skill</label>
 
       <input
         ref={inputRef}
         id="skill"
         type="text"
         value={query}
-        onChange={e => {
-          setQuery(
-            e.target.value
-          );
+        onChange={(e) => {
+          setQuery(e.target.value);
           setOpen(true);
         }}
-        onKeyDown={
-          handleKeyDown
-        }
+        onKeyDown={handleKeyDown}
         role="combobox"
         aria-expanded={open}
         aria-controls="skills-listbox"
         aria-autocomplete="list"
         aria-activedescendant={
-          activeIndex >= 0
-            ? `option-${activeIndex}`
-            : undefined
+          activeIndex >= 0 ? `option-${activeIndex}` : undefined
         }
       />
 
-      {open &&
-        filteredOptions
-          .length > 0 && (
-          <ul
-            id="skills-listbox"
-            role="listbox"
-            style={{
-              border:
-                "1px solid #ccc",
-              padding: 0,
-              margin: 0,
-              listStyle:
-                "none"
-            }}
-          >
-            {filteredOptions.map(
-              (
-                option,
-                index
-              ) => (
-                <li
-                  key={option}
-                  id={`option-${index}`}
-                  role="option"
-                  aria-selected={
-                    activeIndex ===
-                    index
-                  }
-                  style={{
-                    padding:
-                      "8px",
-                    background:
-                      activeIndex ===
-                      index
-                        ? "#dbeafe"
-                        : "white"
-                  }}
-                  onMouseDown={() => {
-                    setQuery(
-                      option
-                    );
+      {open && filteredOptions.length > 0 && (
+        <ul
+          id="skills-listbox"
+          role="listbox"
+          style={{
+            border: "1px solid #ccc",
+            padding: 0,
+            margin: 0,
+            listStyle: "none",
+          }}
+        >
+          {filteredOptions.map((option, index) => (
+            <li
+              key={option}
+              id={`option-${index}`}
+              role="option"
+              aria-selected={activeIndex === index}
+              style={{
+                padding: "8px",
+                background: activeIndex === index ? "#dbeafe" : "white",
+              }}
+              onMouseDown={() => {
+                setQuery(option);
 
-                    setOpen(
-                      false
-                    );
-                  }}
-                >
-                  {option}
-                </li>
-              )
-            )}
-          </ul>
-        )}
+                setOpen(false);
+              }}
+            >
+              {option}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
 ```
 
-***
+---
 
 # Keyboard Support
 
@@ -241,7 +190,7 @@ Escape
 Close Dropdown
 ```
 
-***
+---
 
 # Understanding `aria-activedescendant`
 
@@ -253,17 +202,17 @@ Input stays focused
 
 Screen reader is informed which option is active.
 
-```jsx
+```js
 aria-activedescendant="option-1"
 ```
 
-***
+---
 
 # ARIA Autocomplete Values
 
 ## List Autocomplete
 
-```jsx
+```js
 aria-autocomplete="list"
 ```
 
@@ -278,11 +227,11 @@ React
 Redux
 ```
 
-***
+---
 
 ## Inline Autocomplete
 
-```jsx
+```js
 aria-autocomplete="inline"
 ```
 
@@ -296,11 +245,11 @@ React
 
 completion appears inline.
 
-***
+---
 
 ## Both
 
-```jsx
+```js
 aria-autocomplete="both"
 ```
 
@@ -312,7 +261,7 @@ Inline Completion
 Dropdown Suggestions
 ```
 
-***
+---
 
 # Screen Reader Announcement
 
@@ -335,7 +284,7 @@ React
 Redux
 ```
 
-***
+---
 
 # Focus Management Strategy
 
@@ -343,43 +292,43 @@ Redux
 
 Keep focus on input.
 
-```jsx
+```js
 <input />
 ```
 
 Do NOT move focus to listbox.
 
-***
+---
 
 ### Arrow Keys
 
 Update:
 
-```jsx
-aria-activedescendant
+```js
+aria - activedescendant;
 ```
 
 instead of moving focus.
 
-***
+---
 
 ### Enter
 
 Select option.
 
-***
+---
 
 ### Escape
 
 Close dropdown.
 
-***
+---
 
 ### Tab
 
 Accept current value and move to next field.
 
-***
+---
 
 # Real Enterprise Autocomplete Examples
 
@@ -395,41 +344,39 @@ Customer Lookup
 
 Common ARIA Pattern:
 
-```jsx
-role="combobox"
-aria-expanded
-aria-controls
-aria-activedescendant
+```js
+role = "combobox";
+aria - expanded;
+aria - controls;
+aria - activedescendant;
 
-role="listbox"
+role = "listbox";
 
-role="option"
-aria-selected
+role = "option";
+aria - selected;
 ```
 
-***
+---
 
 # Common Accessibility Mistakes
 
 ### ❌ Missing Label
 
-```jsx
+```js
 <input />
 ```
 
 ### ✅
 
-```jsx
-<label htmlFor="skill">
-  Skill
-</label>
+```js
+<label htmlFor="skill">Skill</label>
 ```
 
-***
+---
 
 ### ❌ Clickable Div Dropdown
 
-```jsx
+```js
 <div
   onClick={}
 >
@@ -437,7 +384,7 @@ aria-selected
 
 without keyboard support.
 
-***
+---
 
 ### ❌ Moving Focus into Dropdown
 
@@ -445,17 +392,17 @@ Bad UX.
 
 Focus should remain in:
 
-```jsx
+```js
 <input />
 ```
 
 while using:
 
-```jsx
-aria-activedescendant
+```js
+aria - activedescendant;
 ```
 
-***
+---
 
 ### ❌ Missing Escape Support
 
@@ -465,17 +412,17 @@ Users must be able to close suggestions:
 ESC
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
 > An accessible autocomplete should follow the WAI-ARIA Combobox pattern. The input uses `role="combobox"` with `aria-expanded`, `aria-controls`, and `aria-activedescendant`. Suggestions are rendered inside a `listbox` with `option` elements and keyboard support for Arrow keys, Enter, Escape, and Tab. Focus remains on the input while the active option is communicated through `aria-activedescendant`, ensuring a fully keyboard-accessible and screen-reader-friendly experience.
->
+
 # Accessible React Autocomplete (Combobox) with Keyboard Navigation + `aria-activedescendant` + Form Integration
 
 This is the **WAI-ARIA Authoring Practices compliant Combobox pattern** commonly asked in React, WCAG, and Accessibility interviews.
 
-***
+---
 
 # What is `aria-activedescendant`?
 
@@ -507,13 +454,13 @@ Option 2 highlighted
 
 Screen readers are informed about the active option using:
 
-```jsx
+```js
 aria-activedescendant="option-1"
 ```
 
 The active option is announced even though actual keyboard focus never leaves the input.
 
-***
+---
 
 # Keyboard Navigation Requirements
 
@@ -526,16 +473,12 @@ The active option is announced even though actual keyboard focus never leaves th
 | Escape     | Close list                          |
 | Tab        | Accept value and move to next field |
 
-***
+---
 
 # Complete Accessible React Autocomplete + Form
 
-```jsx
-import React, {
-  useState,
-  useRef,
-  useId
-} from "react";
+```js
+import React, { useState, useRef, useId } from "react";
 
 const SKILLS = [
   "React",
@@ -544,74 +487,53 @@ const SKILLS = [
   "Node.js",
   "TypeScript",
   "JavaScript",
-  "Next.js"
+  "Next.js",
 ];
 
 export default function EmployeeForm() {
-  const [skill, setSkill] =
-    useState("");
+  const [skill, setSkill] = useState("");
 
-  const [open, setOpen] =
-    useState(false);
+  const [open, setOpen] = useState(false);
 
-  const [activeIndex, setActiveIndex] =
-    useState(-1);
+  const [activeIndex, setActiveIndex] = useState(-1);
 
-  const [submitted, setSubmitted] =
-    useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   const inputId = useId();
 
-  const filteredOptions =
-    SKILLS.filter(item =>
-      item
-        .toLowerCase()
-        .includes(
-          skill.toLowerCase()
-        )
-    );
+  const filteredOptions = SKILLS.filter((item) =>
+    item.toLowerCase().includes(skill.toLowerCase()),
+  );
 
-  const selectOption = value => {
+  const selectOption = (value) => {
     setSkill(value);
     setOpen(false);
     setActiveIndex(-1);
   };
 
-  const handleKeyDown = event => {
+  const handleKeyDown = (event) => {
     switch (event.key) {
       case "ArrowDown":
         event.preventDefault();
 
         setOpen(true);
 
-        setActiveIndex(prev =>
-          Math.min(
-            prev + 1,
-            filteredOptions.length - 1
-          )
+        setActiveIndex((prev) =>
+          Math.min(prev + 1, filteredOptions.length - 1),
         );
         break;
 
       case "ArrowUp":
         event.preventDefault();
 
-        setActiveIndex(prev =>
-          Math.max(prev - 1, 0)
-        );
+        setActiveIndex((prev) => Math.max(prev - 1, 0));
         break;
 
       case "Enter":
-        if (
-          open &&
-          activeIndex >= 0
-        ) {
+        if (open && activeIndex >= 0) {
           event.preventDefault();
 
-          selectOption(
-            filteredOptions[
-              activeIndex
-            ]
-          );
+          selectOption(filteredOptions[activeIndex]);
         }
         break;
 
@@ -625,7 +547,7 @@ export default function EmployeeForm() {
     }
   };
 
-  const submitForm = e => {
+  const submitForm = (e) => {
     e.preventDefault();
 
     setSubmitted(true);
@@ -635,156 +557,104 @@ export default function EmployeeForm() {
     <form
       onSubmit={submitForm}
       style={{
-        maxWidth: "400px"
+        maxWidth: "400px",
       }}
     >
-      <h2>
-        Employee Registration
-      </h2>
+      <h2>Employee Registration</h2>
 
       {/* Name */}
 
-      <label htmlFor="name">
-        Employee Name
-      </label>
+      <label htmlFor="name">Employee Name</label>
 
-      <input
-        id="name"
-        type="text"
-      />
+      <input id="name" type="text" />
 
       <br />
       <br />
 
       {/* Accessible Combobox */}
 
-      <label htmlFor={inputId}>
-        Primary Skill
-      </label>
+      <label htmlFor={inputId}>Primary Skill</label>
 
       <input
         id={inputId}
         type="text"
         value={skill}
-        onChange={e => {
-          setSkill(
-            e.target.value
-          );
+        onChange={(e) => {
+          setSkill(e.target.value);
 
           setOpen(true);
 
           setActiveIndex(-1);
         }}
-        onKeyDown={
-          handleKeyDown
-        }
-        onFocus={() =>
-          setOpen(true)
-        }
+        onKeyDown={handleKeyDown}
+        onFocus={() => setOpen(true)}
         role="combobox"
         aria-expanded={open}
         aria-controls="skills-listbox"
         aria-autocomplete="list"
         aria-activedescendant={
-          activeIndex >= 0
-            ? `option-${activeIndex}`
-            : undefined
+          activeIndex >= 0 ? `option-${activeIndex}` : undefined
         }
         aria-describedby="skill-help"
       />
 
-      <div id="skill-help">
-        Use Arrow keys and Enter
-        to select a skill.
-      </div>
+      <div id="skill-help">Use Arrow keys and Enter to select a skill.</div>
 
-      {open &&
-        filteredOptions
-          .length > 0 && (
-          <ul
-            id="skills-listbox"
-            role="listbox"
-            aria-label="Skills"
-            style={{
-              border:
-                "1px solid #ccc",
-              padding: 0,
-              marginTop: 4,
-              listStyle:
-                "none",
-              maxHeight:
-                "200px",
-              overflowY:
-                "auto"
-            }}
-          >
-            {filteredOptions.map(
-              (
-                option,
-                index
-              ) => (
-                <li
-                  key={option}
-                  id={`option-${index}`}
-                  role="option"
-                  aria-selected={
-                    activeIndex ===
-                    index
-                  }
-                  onMouseDown={() =>
-                    selectOption(
-                      option
-                    )
-                  }
-                  style={{
-                    padding:
-                      "8px",
-                    backgroundColor:
-                      activeIndex ===
-                      index
-                        ? "#dbeafe"
-                        : "white",
-                    cursor:
-                      "pointer"
-                  }}
-                >
-                  {option}
-                </li>
-              )
-            )}
-          </ul>
-        )}
+      {open && filteredOptions.length > 0 && (
+        <ul
+          id="skills-listbox"
+          role="listbox"
+          aria-label="Skills"
+          style={{
+            border: "1px solid #ccc",
+            padding: 0,
+            marginTop: 4,
+            listStyle: "none",
+            maxHeight: "200px",
+            overflowY: "auto",
+          }}
+        >
+          {filteredOptions.map((option, index) => (
+            <li
+              key={option}
+              id={`option-${index}`}
+              role="option"
+              aria-selected={activeIndex === index}
+              onMouseDown={() => selectOption(option)}
+              style={{
+                padding: "8px",
+                backgroundColor: activeIndex === index ? "#dbeafe" : "white",
+                cursor: "pointer",
+              }}
+            >
+              {option}
+            </li>
+          ))}
+        </ul>
+      )}
 
       <br />
 
-      <button
-        type="submit"
-      >
-        Submit
-      </button>
+      <button type="submit">Submit</button>
 
       {/* Live Region */}
 
-      <div
-        role="status"
-        aria-live="polite"
-      >
-        {submitted &&
-          `Submitted Skill: ${skill}`}
+      <div role="status" aria-live="polite">
+        {submitted && `Submitted Skill: ${skill}`}
       </div>
     </form>
   );
 }
 ```
 
-***
+---
 
 # Accessibility Features Used
 
 ## Input
 
-```jsx
-role="combobox"
+```js
+role = "combobox";
 ```
 
 Tells screen readers:
@@ -793,11 +663,11 @@ Tells screen readers:
 This is a combobox/autocomplete
 ```
 
-***
+---
 
 ## Dropdown Relationship
 
-```jsx
+```js
 aria-controls="skills-listbox"
 ```
 
@@ -809,11 +679,11 @@ Input
 Dropdown List
 ```
 
-***
+---
 
 ## Dropdown State
 
-```jsx
+```js
 aria-expanded={open}
 ```
 
@@ -829,17 +699,17 @@ or
 Collapsed
 ```
 
-***
+---
 
 ## Active Option
 
-```jsx
-aria-activedescendant
+```js
+aria - activedescendant;
 ```
 
 Example:
 
-```jsx
+```js
 aria-activedescendant="option-2"
 ```
 
@@ -851,31 +721,31 @@ TypeScript
 
 while focus stays on the input.
 
-***
+---
 
 ## Listbox
 
-```jsx
-role="listbox"
+```js
+role = "listbox";
 ```
 
 Identifies suggestions container.
 
-***
+---
 
 ## Option
 
-```jsx
-role="option"
+```js
+role = "option";
 ```
 
 Identifies each selectable item.
 
-***
+---
 
 ## Selected State
 
-```jsx
+```js
 aria-selected={true}
 ```
 
@@ -885,28 +755,28 @@ Announces:
 Selected
 ```
 
-***
+---
 
 ## Instructions
 
-```jsx
-aria-describedby
+```js
+aria - describedby;
 ```
 
 Provides keyboard guidance.
 
-***
+---
 
 ## Submission Status
 
-```jsx
+```js
 role="status"
 aria-live="polite"
 ```
 
 Screen reader announces successful submission without moving focus.
 
-***
+---
 
 # Focus Flow
 
@@ -936,7 +806,7 @@ Tab
 Submit Button
 ```
 
-***
+---
 
 # Senior React Interview Answer
 

@@ -116,7 +116,7 @@ Filters, pagination, selected report, search query
 
 ### **Provider composition example**
 
-```jsx
+```js
 import { Provider } from "react-redux";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { store } from "./store";
@@ -125,9 +125,7 @@ import { queryClient } from "./queryClient";
 function AppProviders({ children }) {
   return (
     <Provider store={store}>
-      <QueryClientProvider client={queryClient}>
-        {children}
-      </QueryClientProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     </Provider>
   );
 }
@@ -158,17 +156,17 @@ const state = {
     {
       id: "A1",
       name: "Savings",
-      balance: 50000
-    }
+      balance: 50000,
+    },
   ],
 
   paymentAccounts: [
     {
       id: "A1",
       name: "Savings",
-      balance: 50000
-    }
-  ]
+      balance: 50000,
+    },
+  ],
 };
 ```
 
@@ -187,10 +185,10 @@ const state = {
       A1: {
         id: "A1",
         name: "Savings",
-        balance: 50000
-      }
-    }
-  }
+        balance: 50000,
+      },
+    },
+  },
 };
 ```
 
@@ -199,10 +197,7 @@ Now the account exists in one canonical location.
 Redux Toolkit provides `createEntityAdapter` to help manage normalized entity collections.
 
 ```js
-import {
-  createEntityAdapter,
-  createSlice
-} from "@reduxjs/toolkit";
+import { createEntityAdapter, createSlice } from "@reduxjs/toolkit";
 
 const accountsAdapter = createEntityAdapter();
 
@@ -214,8 +209,8 @@ const accountsSlice = createSlice({
   reducers: {
     setAccounts: accountsAdapter.setAll,
     updateAccount: accountsAdapter.updateOne,
-    removeAccount: accountsAdapter.removeOne
-  }
+    removeAccount: accountsAdapter.removeOne,
+  },
 });
 ```
 
@@ -246,9 +241,7 @@ The component subscribes to the entire state object and can re-render for many u
 Better:
 
 ```js
-const balance = useSelector(
-  (state) => state.account.balance
-);
+const balance = useSelector((state) => state.account.balance);
 ```
 
 Select only the required data.
@@ -256,9 +249,7 @@ Select only the required data.
 ### **Problem 2: Zustand selector**
 
 ```js
-const balance = useAccountStore(
-  (state) => state.balance
-);
+const balance = useAccountStore((state) => state.balance);
 ```
 
 This subscribes to the selected value. Zustand uses equality checks to determine whether the selection has changed.
@@ -436,4 +427,3 @@ useRef
 **Correct answer: URL search parameters**
 
 Shareable navigation state belongs in the URL.
-

@@ -16,8 +16,8 @@ Here is a comprehensive breakdown of the complete React rendering architecture, 
 
 When you call `setState()` or `dispatch()`, React creates an **Update object** and assigns it a **Lane** based on the event context.
 
-* **Bitmask Priorities:** Lanes are 32-bit integers (`SyncLane`, `InputContinuousLane`, `DefaultLane`, `TransitionLane`). The lower the binary bit value, the higher the priority.
-* **Upward Propagation (`childLanes`):** The lane priority is merged upward into the `childLanes` field of every ancestor fiber up to the root. This allows React to know in $O(1)$ time whether a subtree contains pending work without traversing it.
+- **Bitmask Priorities:** Lanes are 32-bit integers (`SyncLane`, `InputContinuousLane`, `DefaultLane`, `TransitionLane`). The lower the binary bit value, the higher the priority.
+- **Upward Propagation (`childLanes`):** The lane priority is merged upward into the `childLanes` field of every ancestor fiber up to the root. This allows React to know in $O(1)$ time whether a subtree contains pending work without traversing it.
 
 ---
 
@@ -50,14 +50,14 @@ The Render Phase calculates what changes need to be made. It touches **zero live
 1. **`workLoop` & Time Slicing:** React processes one Fiber at a time. After each unit of work, it checks `shouldYield()` from the Scheduler. If the frame budget (~5ms) is exhausted, React yields back to the main thread to keep input/animations smooth.
 2. **`beginWork`:**
 
-* Compares `pendingProps` against `memoizedProps`.
-* If props, state, and context haven't changed (or if wrapped in `React.memo`), React skips (`bails out`) the component and reuses the subtree.
+- Compares `pendingProps` against `memoizedProps`.
+- If props, state, and context haven't changed (or if wrapped in `React.memo`), React skips (`bails out`) the component and reuses the subtree.
 
 1. **`completeWork`:**
 
-* Traverses back up in depth-first post-order.
-* Creates offscreen HTML DOM instances in `fiber.stateNode`.
-* Attaches bitwise side-effect tags to `fiber.flags` (`Placement`, `Update`, `ChildDeletion`, `Passive`).
+- Traverses back up in depth-first post-order.
+- Creates offscreen HTML DOM instances in `fiber.stateNode`.
+- Attaches bitwise side-effect tags to `fiber.flags` (`Placement`, `Update`, `ChildDeletion`, `Passive`).
 
 ---
 
@@ -126,20 +126,26 @@ After the browser paint finishes, React's Scheduler executes all queued **Passiv
 
 Below is a complete, runnable example demonstrating the exact lifecycle execution order across all phases:
 
-```jsx
-import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
+```js
+import React, { useState, useRef, useEffect, useLayoutEffect } from "react";
 
 export function RenderingPipelineDemo() {
   const [count, setCount] = useState(0);
   const boxRef = useRef(null);
 
   // 1. RENDER BODY Execution
-  console.log(`[1. RENDER PHASE] Rendering body. count: ${count}, ref.current:`, boxRef.current);
+  console.log(
+    `[1. RENDER PHASE] Rendering body. count: ${count}, ref.current:`,
+    boxRef.current,
+  );
 
   // 2. LAYOUT EFFECT (Sync, Before Paint)
   useLayoutEffect(() => {
-    console.log(`[3. LAYOUT PHASE] useLayoutEffect runs. ref.current:`, boxRef.current?.getBoundingClientRect());
-    
+    console.log(
+      `[3. LAYOUT PHASE] useLayoutEffect runs. ref.current:`,
+      boxRef.current?.getBoundingClientRect(),
+    );
+
     return () => {
       console.log(`[3. LAYOUT CLEANUP] Synchronous cleanup before paint`);
     };
@@ -147,15 +153,19 @@ export function RenderingPipelineDemo() {
 
   // 3. PASSIVE EFFECT (Async, Post-Paint)
   useEffect(() => {
-    console.log(`[5. PASSIVE PHASE] useEffect runs asynchronously after paint.`);
+    console.log(
+      `[5. PASSIVE PHASE] useEffect runs asynchronously after paint.`,
+    );
 
     return () => {
-      console.log(`[5. PASSIVE CLEANUP] Asynchronous cleanup of previous effect`);
+      console.log(
+        `[5. PASSIVE CLEANUP] Asynchronous cleanup of previous effect`,
+      );
     };
   }, [count]);
 
   return (
-    <div style={{ padding: '20px' }}>
+    <div style={{ padding: "20px" }}>
       <div ref={boxRef} id="box">
         Count: {count}
       </div>
@@ -163,7 +173,6 @@ export function RenderingPipelineDemo() {
     </div>
   );
 }
-
 ```
 
 ### Console Output Timeline on Button Click

@@ -4,7 +4,7 @@ You're building a dark mode toggle. It currently uses plain `useState(false)`, w
 
 **Approach:** Swap the plain `useState` for a `useLocalStorage` custom hook with the same API shape, so the rest of the component's logic doesn't need to change at all:
 
-```jsx
+```js
 function useLocalStorage(key, initialValue) {
   const [value, setValue] = useState(() => {
     try {
@@ -27,14 +27,14 @@ function useLocalStorage(key, initialValue) {
 }
 
 function ThemeToggle() {
-  const [isDarkMode, setIsDarkMode] = useLocalStorage('darkMode', false);
+  const [isDarkMode, setIsDarkMode] = useLocalStorage("darkMode", false);
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDarkMode);
+    document.documentElement.classList.toggle("dark", isDarkMode);
   }, [isDarkMode]);
 
   return (
     <button onClick={() => setIsDarkMode((d) => !d)}>
-      {isDarkMode ? 'Switch to light' : 'Switch to dark'}
+      {isDarkMode ? "Switch to light" : "Switch to dark"}
     </button>
   );
 }

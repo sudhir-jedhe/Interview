@@ -20,7 +20,7 @@ Output:
 3 2
 ```
 
-***
+---
 
 # Custom `forEach()` Implementation
 
@@ -35,12 +35,9 @@ function customForEach(arr, callback) {
 ### Usage
 
 ```javascript
-customForEach(
-  [10, 20, 30],
-  (value, index) => {
-    console.log(value, index);
-  }
-);
+customForEach([10, 20, 30], (value, index) => {
+  console.log(value, index);
+});
 ```
 
 Output:
@@ -51,7 +48,7 @@ Output:
 30 2
 ```
 
-***
+---
 
 # Custom `forEach()` with `thisArg`
 
@@ -60,18 +57,9 @@ Native `forEach()` supports a second argument (`thisArg`).
 ### Polyfill
 
 ```javascript
-function customForEach(
-  arr,
-  callback,
-  thisArg
-) {
+function customForEach(arr, callback, thisArg) {
   for (let i = 0; i < arr.length; i++) {
-    callback.call(
-      thisArg,
-      arr[i],
-      i,
-      arr
-    );
+    callback.call(thisArg, arr[i], i, arr);
   }
 }
 ```
@@ -80,18 +68,15 @@ function customForEach(
 
 ```javascript
 const context = {
-  prefix: "Value:"
+  prefix: "Value:",
 };
 
 customForEach(
   [1, 2, 3],
   function (value) {
-    console.log(
-      this.prefix,
-      value
-    );
+    console.log(this.prefix, value);
   },
-  context
+  context,
 );
 ```
 
@@ -103,15 +88,12 @@ Value: 2
 Value: 3
 ```
 
-***
+---
 
 # `forEach()` Returns `undefined`
 
 ```javascript
-const result =
-  [1, 2, 3].forEach(x =>
-    console.log(x)
-  );
+const result = [1, 2, 3].forEach((x) => console.log(x));
 
 console.log(result);
 ```
@@ -119,20 +101,20 @@ console.log(result);
 Output:
 
 ```javascript
-undefined
+undefined;
 ```
 
 Unlike:
 
 ```javascript
-map()
-filter()
-reduce()
+map();
+filter();
+reduce();
 ```
 
 it doesn't return a transformed array.
 
-***
+---
 
 # Difference Between `forEach()` and `map()`
 
@@ -141,7 +123,7 @@ it doesn't return a transformed array.
 ```javascript
 const arr = [1, 2, 3];
 
-arr.forEach(num => {
+arr.forEach((num) => {
   console.log(num * 2);
 });
 ```
@@ -157,16 +139,15 @@ Output:
 Return value:
 
 ```javascript
-undefined
+undefined;
 ```
 
-***
+---
 
 ### map
 
 ```javascript
-const result =
-  arr.map(num => num * 2);
+const result = arr.map((num) => num * 2);
 
 console.log(result);
 ```
@@ -174,24 +155,21 @@ console.log(result);
 Output:
 
 ```javascript
-[2, 4, 6]
+[2, 4, 6];
 ```
 
-***
+---
 
 # React Example
 
 ### Using `forEach()`
 
 ```javascript
-const users = [
-  { name: "Sudhir" },
-  { name: "John" }
-];
+const users = [{ name: "Sudhir" }, { name: "John" }];
 
 const names = [];
 
-users.forEach(user => {
+users.forEach((user) => {
   names.push(user.name);
 });
 
@@ -201,18 +179,15 @@ console.log(names);
 Output:
 
 ```javascript
-["Sudhir", "John"]
+["Sudhir", "John"];
 ```
 
-***
+---
 
 ### Better with `map()`
 
 ```javascript
-const names =
-  users.map(
-    user => user.name
-  );
+const names = users.map((user) => user.name);
 
 console.log(names);
 ```
@@ -220,13 +195,13 @@ console.log(names);
 Output:
 
 ```javascript
-["Sudhir", "John"]
+["Sudhir", "John"];
 ```
 
 ✅ More concise  
 ✅ Preferred in React
 
-***
+---
 
 # Interview Polyfill (Handles Sparse Arrays)
 
@@ -235,9 +210,7 @@ The native `forEach()` skips empty slots.
 ```javascript
 const arr = new Array(3);
 
-arr.forEach(() =>
-  console.log("run")
-);
+arr.forEach(() => console.log("run"));
 ```
 
 Output:
@@ -249,17 +222,10 @@ Output:
 ### Improved Polyfill
 
 ```javascript
-function customForEach(
-  arr,
-  callback
-) {
+function customForEach(arr, callback) {
   for (let i = 0; i < arr.length; i++) {
     if (i in arr) {
-      callback(
-        arr[i],
-        i,
-        arr
-      );
+      callback(arr[i], i, arr);
     }
   }
 }
@@ -267,7 +233,7 @@ function customForEach(
 
 This behaves like the native implementation.
 
-***
+---
 
 # Interview Cheat Sheet
 
@@ -300,7 +266,7 @@ arr.reduce(callback);
 
 This is one of the most common JavaScript and React interview questions.
 
-***
+---
 
 ## 1. `forEach()`
 
@@ -313,7 +279,7 @@ This is one of the most common JavaScript and React interview questions.
 ```javascript
 const numbers = [1, 2, 3];
 
-const result = numbers.forEach(num => {
+const result = numbers.forEach((num) => {
   console.log(num * 2);
 });
 
@@ -330,7 +296,7 @@ Output:
 undefined
 ```
 
-***
+---
 
 ## 2. `map()`
 
@@ -343,9 +309,7 @@ undefined
 ```javascript
 const numbers = [1, 2, 3];
 
-const result = numbers.map(
-  num => num * 2
-);
+const result = numbers.map((num) => num * 2);
 
 console.log(result);
 ```
@@ -353,38 +317,34 @@ console.log(result);
 Output:
 
 ```javascript
-[2, 4, 6]
+[2, 4, 6];
 ```
 
-***
+---
 
 # Quick Comparison
 
 | Feature                 | forEach() | map() |
 | ----------------------- | --------- | ----- |
-| Iterates array          | ✅         | ✅     |
-| Returns new array       | ❌         | ✅     |
-| Used for transformation | ❌         | ✅     |
-| Used for side effects   | ✅         | ⚠️    |
-| Chainable               | ❌         | ✅     |
-| React JSX rendering     | ❌         | ✅     |
+| Iterates array          | ✅        | ✅    |
+| Returns new array       | ❌        | ✅    |
+| Used for transformation | ❌        | ✅    |
+| Used for side effects   | ✅        | ⚠️    |
+| Chainable               | ❌        | ✅    |
+| React JSX rendering     | ❌        | ✅    |
 
-***
+---
 
 # React Example
 
 ### ❌ Wrong (forEach)
 
-```jsx
+```js
 function UserList({ users }) {
   const elements = [];
 
-  users.forEach(user => {
-    elements.push(
-      <li key={user.id}>
-        {user.name}
-      </li>
-    );
+  users.forEach((user) => {
+    elements.push(<li key={user.id}>{user.name}</li>);
   });
 
   return <ul>{elements}</ul>;
@@ -393,18 +353,16 @@ function UserList({ users }) {
 
 Works, but not preferred.
 
-***
+---
 
 ### ✅ Correct (map)
 
-```jsx
+```js
 function UserList({ users }) {
   return (
     <ul>
-      {users.map(user => (
-        <li key={user.id}>
-          {user.name}
-        </li>
+      {users.map((user) => (
+        <li key={user.id}>{user.name}</li>
       ))}
     </ul>
   );
@@ -413,15 +371,12 @@ function UserList({ users }) {
 
 Cleaner and more idiomatic React.
 
-***
+---
 
 # Custom `forEach()` Implementation
 
 ```javascript
-function customForEach(
-  arr,
-  callback
-) {
+function customForEach(arr, callback) {
   for (let i = 0; i < arr.length; i++) {
     if (i in arr) {
       callback(arr[i], i, arr);
@@ -430,62 +385,42 @@ function customForEach(
 }
 ```
 
-***
+---
 
 # React Example Using `customForEach()`
 
 ### Create Dropdown Options
 
-```jsx
-function customForEach(
-  arr,
-  callback
-) {
+```js
+function customForEach(arr, callback) {
   for (let i = 0; i < arr.length; i++) {
     callback(arr[i], i, arr);
   }
 }
 
 function SkillsDropdown() {
-  const skills = [
-    "React",
-    "TypeScript",
-    "Node.js"
-  ];
+  const skills = ["React", "TypeScript", "Node.js"];
 
   const options = [];
 
-  customForEach(
-    skills,
-    (skill, index) => {
-      options.push(
-        <option
-          key={index}
-          value={skill}
-        >
-          {skill}
-        </option>
-      );
-    }
-  );
+  customForEach(skills, (skill, index) => {
+    options.push(
+      <option key={index} value={skill}>
+        {skill}
+      </option>,
+    );
+  });
 
-  return (
-    <select>
-      {options}
-    </select>
-  );
+  return <select>{options}</select>;
 }
 ```
 
-***
+---
 
 # React Example: Building Table Rows
 
-```jsx
-function customForEach(
-  arr,
-  callback
-) {
+```js
+function customForEach(arr, callback) {
   for (let i = 0; i < arr.length; i++) {
     callback(arr[i], i);
   }
@@ -495,27 +430,24 @@ function UsersTable() {
   const users = [
     {
       id: 1,
-      name: "Sudhir"
+      name: "Sudhir",
     },
     {
       id: 2,
-      name: "John"
-    }
+      name: "John",
+    },
   ];
 
   const rows = [];
 
-  customForEach(
-    users,
-    user => {
-      rows.push(
-        <tr key={user.id}>
-          <td>{user.id}</td>
-          <td>{user.name}</td>
-        </tr>
-      );
-    }
-  );
+  customForEach(users, (user) => {
+    rows.push(
+      <tr key={user.id}>
+        <td>{user.id}</td>
+        <td>{user.name}</td>
+      </tr>,
+    );
+  });
 
   return (
     <table>
@@ -525,7 +457,7 @@ function UsersTable() {
 }
 ```
 
-***
+---
 
 # Interview Question
 
@@ -534,9 +466,7 @@ function UsersTable() {
 ```javascript
 const arr = [1, 2, 3];
 
-const result = arr.forEach(
-  x => x * 2
-);
+const result = arr.forEach((x) => x * 2);
 
 console.log(result);
 ```
@@ -544,23 +474,21 @@ console.log(result);
 Output:
 
 ```javascript
-undefined
+undefined;
 ```
 
 Reason:
 
 `forEach()` always returns `undefined`.
 
-***
+---
 
 ### What about `map()`?
 
 ```javascript
 const arr = [1, 2, 3];
 
-const result = arr.map(
-  x => x * 2
-);
+const result = arr.map((x) => x * 2);
 
 console.log(result);
 ```
@@ -568,10 +496,10 @@ console.log(result);
 Output:
 
 ```javascript
-[2, 4, 6]
+[2, 4, 6];
 ```
 
-***
+---
 
 # Senior React Interview Answer
 

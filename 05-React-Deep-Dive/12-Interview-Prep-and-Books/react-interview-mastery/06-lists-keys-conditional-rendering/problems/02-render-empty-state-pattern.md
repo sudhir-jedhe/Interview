@@ -6,15 +6,15 @@ Build a `<UserList>` component that fetches a list of users and cleanly renders 
 
 ## Solution
 
-```jsx
-import { useState, useEffect } from 'react';
+```js
+import { useState, useEffect } from "react";
 
 // A small state machine for async list data: 'loading' | 'empty' | 'populated' | 'error'
 function useListStatus(items, isLoading, error) {
-  if (isLoading) return 'loading';
-  if (error) return 'error';
-  if (items.length === 0) return 'empty';
-  return 'populated';
+  if (isLoading) return "loading";
+  if (error) return "error";
+  if (items.length === 0) return "empty";
+  return "populated";
 }
 
 function Spinner() {
@@ -46,7 +46,7 @@ function UserList() {
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
 
   function load() {
     setIsLoading(true);
@@ -69,22 +69,22 @@ function UserList() {
         onChange={(e) => setQuery(e.target.value)}
       />
 
-      {status === 'loading' && <Spinner />}
+      {status === "loading" && <Spinner />}
 
-      {status === 'error' && <ErrorState message={error} onRetry={load} />}
+      {status === "error" && <ErrorState message={error} onRetry={load} />}
 
-      {status === 'empty' &&
+      {status === "empty" &&
         renderEmptyState({
-          title: query ? `No users match "${query}"` : 'No users yet',
+          title: query ? `No users match "${query}"` : "No users yet",
           description: query
-            ? 'Try a different search term.'
-            : 'Users you add will show up here.',
+            ? "Try a different search term."
+            : "Users you add will show up here.",
           action: query ? (
-            <button onClick={() => setQuery('')}>Clear search</button>
+            <button onClick={() => setQuery("")}>Clear search</button>
           ) : null,
         })}
 
-      {status === 'populated' && (
+      {status === "populated" && (
         <ul>
           {users.map((u) => (
             <li key={u.id}>{u.name}</li>
@@ -98,16 +98,18 @@ function UserList() {
 // Mock fetch for demonstration purposes.
 function fetchUsers(query) {
   const all = [
-    { id: 'u1', name: 'Priya Shah' },
-    { id: 'u2', name: 'Ahmed Khan' },
-    { id: 'u3', name: 'Bo Chen' },
+    { id: "u1", name: "Priya Shah" },
+    { id: "u2", name: "Ahmed Khan" },
+    { id: "u3", name: "Bo Chen" },
   ];
   return new Promise((resolve) =>
     setTimeout(
       () =>
-        resolve(all.filter((u) => u.name.toLowerCase().includes(query.toLowerCase()))),
-      300
-    )
+        resolve(
+          all.filter((u) => u.name.toLowerCase().includes(query.toLowerCase())),
+        ),
+      300,
+    ),
   );
 }
 

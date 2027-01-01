@@ -4,7 +4,7 @@ You're building a list of items where clicking anywhere on a row navigates to it
 
 **Approach:** The row's `onClick` and the delete button's `onClick` are both firing because the click event bubbles from the button up through the row. Stop it from propagating past the delete button:
 
-```jsx
+```js
 function ListRow({ item, onNavigate, onDelete }) {
   function handleDeleteClick(e) {
     e.stopPropagation(); // prevent the row's onClick from also firing
@@ -14,7 +14,9 @@ function ListRow({ item, onNavigate, onDelete }) {
   return (
     <div className="row" onClick={() => onNavigate(item.id)}>
       <span>{item.name}</span>
-      <button onClick={handleDeleteClick} aria-label="Delete">🗑</button>
+      <button onClick={handleDeleteClick} aria-label="Delete">
+        🗑
+      </button>
     </div>
   );
 }

@@ -55,7 +55,7 @@ App
 
 # 3. State Design
 
-```jsx
+```js
 const [board, setBoard] = useState(Array(9).fill(null));
 
 const [isXNext, setIsXNext] = useState(true);
@@ -104,7 +104,7 @@ const WINNING_COMBINATIONS = [
 
 ## Utility Function
 
-```jsx
+```js
 function calculateWinner(board) {
   for (let line of WINNING_COMBINATIONS) {
     const [a, b, c] = line;
@@ -124,7 +124,7 @@ function calculateWinner(board) {
 
 ## App.jsx
 
-```jsx
+```js
 import { useState } from "react";
 import "./styles.css";
 
@@ -325,7 +325,7 @@ Practically constant.
 
 Common React interview extension.
 
-```jsx
+```js
 const [history, setHistory] = useState([Array(9).fill(null)]);
 ```
 
@@ -343,7 +343,7 @@ User can jump back.
 
 # 9. Undo Feature
 
-```jsx
+```js
 function undo() {
   if (history.length <= 1) {
     return;
@@ -374,7 +374,7 @@ Interviewers may ask:
 
 Use:
 
-```jsx
+```js
 const SIZE = 5;
 
 Array(SIZE * SIZE);
@@ -435,7 +435,7 @@ access
 
 ### Why create new array?
 
-```jsx
+```js
 const nextBoard = [...board];
 ```
 
@@ -447,7 +447,7 @@ React rerenders correctly.
 
 ### Why prevent cell overwrite?
 
-```jsx
+```js
 if (board[index]) return;
 ```
 
@@ -569,7 +569,7 @@ function handleMove(index) {
 
 # Move History UI
 
-```jsx
+```js
 <div>
   <h3>Move History</h3>
 
@@ -639,7 +639,7 @@ function undoMove() {
 
 ## Undo Button
 
-```jsx
+```js
 <button onClick={undoMove}>Undo</button>
 ```
 
@@ -744,7 +744,7 @@ For 5x5:
 
 # Dynamic Rendering
 
-```jsx
+```js
 <div
   style={{
     display: "grid",
@@ -1095,13 +1095,13 @@ Move 3
 
 Instead of storing only current board:
 
-```jsx
+```js
 const [board, setBoard] = useState(Array(9).fill(null));
 ```
 
 Store:
 
-```jsx
+```js
 const [history, setHistory] = useState([Array(9).fill(null)]);
 
 const [currentMove, setCurrentMove] = useState(0);
@@ -1113,7 +1113,7 @@ const [xIsNext, setXIsNext] = useState(true);
 
 # Current Board
 
-```jsx
+```js
 const board = history[currentMove];
 ```
 
@@ -1138,7 +1138,7 @@ Current Board = Board3
 
 Whenever user clicks a square:
 
-```jsx
+```js
 function handleMove(index) {
   const currentBoard = history[currentMove];
 
@@ -1193,7 +1193,7 @@ because timeline changed.
 
 That's why:
 
-```jsx
+```js
 history.slice(0, currentMove + 1);
 ```
 
@@ -1201,7 +1201,7 @@ history.slice(0, currentMove + 1);
 
 # Undo Button
 
-```jsx
+```js
 function undoMove() {
   if (currentMove === 0) {
     return;
@@ -1217,7 +1217,7 @@ function undoMove() {
 
 # Redo Button
 
-```jsx
+```js
 function redoMove() {
   if (currentMove === history.length - 1) {
     return;
@@ -1233,7 +1233,7 @@ function redoMove() {
 
 # Better Version
 
-```jsx
+```js
 function undoMove() {
   if (currentMove > 0) {
     const prevMove = currentMove - 1;
@@ -1247,7 +1247,7 @@ function undoMove() {
 
 ---
 
-```jsx
+```js
 function redoMove() {
   if (currentMove < history.length - 1) {
     const nextMove = currentMove + 1;
@@ -1263,7 +1263,7 @@ function redoMove() {
 
 # Undo & Redo Buttons
 
-```jsx
+```js
 <div className="controls">
   <button onClick={undoMove} disabled={currentMove === 0}>
     Undo
@@ -1279,7 +1279,7 @@ function redoMove() {
 
 # Move History UI
 
-```jsx
+```js
 <div className="history">
   <h3>Move History</h3>
 
@@ -1302,7 +1302,7 @@ function redoMove() {
 
 # Complete Example
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function TicTacToe() {

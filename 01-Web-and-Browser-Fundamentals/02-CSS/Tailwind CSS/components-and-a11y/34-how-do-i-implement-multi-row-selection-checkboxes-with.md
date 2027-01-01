@@ -5,9 +5,9 @@ To build multi-row selection with an **indeterminate master checkbox** and a flo
 3. **Floating Batch Action Bar:** An accessible toolbar (`role="toolbar"`) that animates into view whenever `selectedIds.size > 0`.
 4. **Master Checkbox Logic:**
 
-* **Checked:** All selectable (or current page) items are selected.
-* **Indeterminate:** Some (but not all) selectable items are selected.
-* **Unchecked:** Zero items are selected.
+- **Checked:** All selectable (or current page) items are selected.
+- **Indeterminate:** Some (but not all) selectable items are selected.
+- **Unchecked:** Zero items are selected.
 
 ---
 
@@ -15,7 +15,7 @@ To build multi-row selection with an **indeterminate master checkbox** and a flo
 
 Create `components/ui/IndeterminateCheckbox.tsx` to handle setting the raw DOM `indeterminate` property via `useEffect`:
 
-```tsx
+```js
 // components/ui/IndeterminateCheckbox.tsx
 "use client";
 
@@ -57,7 +57,7 @@ IndeterminateCheckbox.displayName = "IndeterminateCheckbox";
 
 ### Step 2: Build the Multi-Row Selectable Table with Batch Toolbar
 
-```tsx
+```js
 // components/SelectableTable.tsx
 "use client";
 
@@ -136,13 +136,13 @@ export function SelectableTable({ initialData }: { initialData: RecordItem[] }) 
 
   return (
     <div className="@container relative w-full space-y-4">
-      
+
       {/* ------------------------------------------------------------------ */}
       {/* 1. TABLE STRUCTURE                                                 */}
       {/* ------------------------------------------------------------------ */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
         <table className="w-full text-left border-collapse">
-          
+
           {/* Header */}
           <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <tr>
@@ -329,7 +329,7 @@ export function SelectableTable({ initialData }: { initialData: RecordItem[] }) 
 
 ### Step 3: Usage Example
 
-```tsx
+```js
 // app/records/page.tsx
 import { SelectableTable, RecordItem } from "@/components/SelectableTable";
 
@@ -389,7 +389,7 @@ export default function RecordsPage() {
 
 ### Key Technical Details
 
-* **`aria-selected` & Row Click Propagation:** Clicking anywhere on a table row toggles selection, while `e.stopPropagation()` on the checkbox cell prevents firing conflicting double-toggle events.
-* **Floating Fixed Bar (`fixed bottom-6 left-1/2 -translate-x-1/2`):** Stays anchored in view regardless of how far the user has scrolled down a large table.
-* **`pointer-events-none` on Dismiss:** Ensures the hidden action bar does not block mouse clicks on bottom table rows or pagination controls when `selectedIds.size === 0`.
-* **Accessibility Live Feedback:** The polite `role="status"` live region announces selection count shifts to screen reader users without shifting cursor focus.
+- **`aria-selected` & Row Click Propagation:** Clicking anywhere on a table row toggles selection, while `e.stopPropagation()` on the checkbox cell prevents firing conflicting double-toggle events.
+- **Floating Fixed Bar (`fixed bottom-6 left-1/2 -translate-x-1/2`):** Stays anchored in view regardless of how far the user has scrolled down a large table.
+- **`pointer-events-none` on Dismiss:** Ensures the hidden action bar does not block mouse clicks on bottom table rows or pagination controls when `selectedIds.size === 0`.
+- **Accessibility Live Feedback:** The polite `role="status"` live region announces selection count shifts to screen reader users without shifting cursor focus.

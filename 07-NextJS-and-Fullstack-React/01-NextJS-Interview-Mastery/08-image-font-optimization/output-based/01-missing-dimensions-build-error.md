@@ -1,7 +1,7 @@
 ## What happens when this builds?
 
-```jsx
-import Image from 'next/image';
+```js
+import Image from "next/image";
 
 export default function ProductThumb({ product }) {
   return <Image src={product.imageUrl} alt={product.name} />;
@@ -20,15 +20,20 @@ ratio in the DOM ahead of the image loading — the entire CLS-prevention
 mechanism depends on this being non-optional. The fix is either providing
 real dimensions:
 
-```jsx
+```js
 <Image src={product.imageUrl} alt={product.name} width={300} height={300} />
 ```
 
 or switching to `fill` mode if the container's size is meant to be
 responsive/dynamic rather than fixed:
 
-```jsx
+```js
 <div className="relative aspect-square w-full">
-  <Image src={product.imageUrl} alt={product.name} fill className="object-cover" />
+  <Image
+    src={product.imageUrl}
+    alt={product.name}
+    fill
+    className="object-cover"
+  />
 </div>
 ```

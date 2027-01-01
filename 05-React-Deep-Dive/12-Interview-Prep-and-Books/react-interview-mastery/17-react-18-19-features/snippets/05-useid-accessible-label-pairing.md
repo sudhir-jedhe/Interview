@@ -1,6 +1,6 @@
 # useId for Accessible Label/Input Pairing
 
-```jsx
+```js
 function EmailField({ error }) {
   const id = useId();
   const errorId = `${id}-error`;

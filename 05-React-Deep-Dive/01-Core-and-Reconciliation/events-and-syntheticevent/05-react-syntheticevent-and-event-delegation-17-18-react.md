@@ -1,6 +1,6 @@
 Based on the provided code image, here is the exact code snippet along with a complete breakdown of its execution order and output.
 
-```jsx
+```js
 import React, { useState, useEffect, useLayoutEffect } from "react";
 
 class Parent extends React.Component {
@@ -48,7 +48,6 @@ export default function App() {
     </Parent>
   );
 }
-
 ```
 
 ---
@@ -116,7 +115,7 @@ Child passive effect
 
 ## Key Takeaways from React Fiber Execution
 
-* **Render Order (Top-Down):** Parent components evaluate before child components (`Parent render` $\rightarrow$ `Child render`).
-* **Effect Execution Order (Bottom-Up):** Synchronous layout effects and lifecycle methods in child nodes resolve before parent notifications.
-* **`useLayoutEffect` vs `useEffect`:** `useLayoutEffect` fires synchronously in the Commit Layout phase before browser paint to prevent visual flicker. `useEffect` is scheduled asynchronously in the Passive Effects phase after paint.
-* **`getSnapshotBeforeUpdate` Scope:** Only executes during update cycles (re-renders), running in the "Before Mutation" sub-phase before React applies changes to the live DOM.
+- **Render Order (Top-Down):** Parent components evaluate before child components (`Parent render` $\rightarrow$ `Child render`).
+- **Effect Execution Order (Bottom-Up):** Synchronous layout effects and lifecycle methods in child nodes resolve before parent notifications.
+- **`useLayoutEffect` vs `useEffect`:** `useLayoutEffect` fires synchronously in the Commit Layout phase before browser paint to prevent visual flicker. `useEffect` is scheduled asynchronously in the Passive Effects phase after paint.
+- **`getSnapshotBeforeUpdate` Scope:** Only executes during update cycles (re-renders), running in the "Before Mutation" sub-phase before React applies changes to the live DOM.

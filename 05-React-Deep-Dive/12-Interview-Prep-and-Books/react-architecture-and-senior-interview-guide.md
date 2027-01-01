@@ -2,7 +2,7 @@
 
 Explain your React architecture approach for large applications, including state, performance, and component library strategy.
 
-For large React applications, architecture should optimize for **isolation, predictability, and incremental evolution** rather than cleverness. The core rule is to separate *domain boundaries* (features/workflows), *state ownership* (server vs. URL vs. UI), and *visual primitives* (design system) so teams can ship in parallel without cascading re-renders or merge conflicts.
+For large React applications, architecture should optimize for **isolation, predictability, and incremental evolution** rather than cleverness. The core rule is to separate _domain boundaries_ (features/workflows), _state ownership_ (server vs. URL vs. UI), and _visual primitives_ (design system) so teams can ship in parallel without cascading re-renders or merge conflicts.
 
 ---
 
@@ -10,10 +10,10 @@ For large React applications, architecture should optimize for **isolation, pred
 
 Avoid dumping code into horizontal `components/`, `hooks/`, and `services/` buckets once the app grows past a handful of screens.
 
-* **Vertical slices (`features/<domain>/`)**: Group UI, hooks, data adapters, schemas, and tests by business domain.
-* **Explicit public APIs (`index.ts`)**: Cross-feature imports should only go through a feature's barrel export—never deep into internal files.
-* **Shared kernel (`shared/` or `packages/`)**: Truly domain-agnostic utilities, auth/telemetry clients, and design-system primitives.
-* **Enforce boundaries in CI**: Use ESLint import rules or monorepo boundaries to prevent circular dependencies and keep multi-page workflows (even 20–30+ step journeys) decoupled from one another.
+- **Vertical slices (`features/<domain>/`)**: Group UI, hooks, data adapters, schemas, and tests by business domain.
+- **Explicit public APIs (`index.ts`)**: Cross-feature imports should only go through a feature's barrel export—never deep into internal files.
+- **Shared kernel (`shared/` or `packages/`)**: Truly domain-agnostic utilities, auth/telemetry clients, and design-system primitives.
+- **Enforce boundaries in CI**: Use ESLint import rules or monorepo boundaries to prevent circular dependencies and keep multi-page workflows (even 20–30+ step journeys) decoupled from one another.
 
 ---
 
@@ -28,8 +28,8 @@ Most large-app complexity comes from treating every piece of state as global cli
 | **Shared Client / Workflow State** | Multi-step draft state, cross-panel selections, Undo/Redo | Redux Toolkit (for strict reducers/middleware) or Zustand / Signals | Normalize collections (`Record<Id, Entity>` + IDs) to avoid deep cloning. |
 | **Local / Ephemeral State**        | Open dropdown, hover, form input focus                    | `useState`, `useReducer`, refs                                      | Keep as close to the leaf component as possible.                          |
 
-* **Normalized stores for tree/graph UIs**: For recursive structures (like file explorers, nested comments, or org trees), store flat maps keyed by ID with child ID arrays so updating one node does not force sibling subtrees to re-render.
-* **Form state isolation**: Keep high-frequency typing inside form controllers/refs or scoped sub-forms rather than subscribing whole pages to keystrokes.
+- **Normalized stores for tree/graph UIs**: For recursive structures (like file explorers, nested comments, or org trees), store flat maps keyed by ID with child ID arrays so updating one node does not force sibling subtrees to re-render.
+- **Form state isolation**: Keep high-frequency typing inside form controllers/refs or scoped sub-forms rather than subscribing whole pages to keystrokes.
 
 ---
 
@@ -37,12 +37,12 @@ Most large-app complexity comes from treating every piece of state as global cli
 
 Performance work in React is mostly about **render scope**, **payload size**, and **main-thread scheduling**:
 
-* **State & selector granularity**: Subscribe components to narrow slices/selectors; push state down (`state colocation`) and lift only what must be shared.
-* **Composition over premature memoization**: Use `children`/slot composition so wrappers don't re-render children; apply `React.memo`, `useMemo`, and `useCallback` at measured boundaries (large lists, expensive derivations, stable effect deps).
-* **Rendering large datasets**: Virtualize long tables/trees (`@tanstack/react-virtual` or windowed lists), paginate/cursor-load at the API layer, and debounce/cancel stale search requests.
-* **Code splitting & loading**: Route-level and heavy-widget lazy loading (`React.lazy` + Suspense), paired with Error Boundaries per feature/widget so one crash doesn't blank the app.
-* **Concurrent & non-blocking updates**: Use `useTransition` / `useDeferredValue` for filtering/search feedback; keep heavy parsing/diffing off the UI thread when needed.
-* **Observability & testability**: Track Core Web Vitals, bundle budgets, and slow interactions in production; pair unit/integration tests with deterministic E2E selectors (e.g., base page objects or semantic test contracts) across critical multi-page flows.
+- **State & selector granularity**: Subscribe components to narrow slices/selectors; push state down (`state colocation`) and lift only what must be shared.
+- **Composition over premature memoization**: Use `children`/slot composition so wrappers don't re-render children; apply `React.memo`, `useMemo`, and `useCallback` at measured boundaries (large lists, expensive derivations, stable effect deps).
+- **Rendering large datasets**: Virtualize long tables/trees (`@tanstack/react-virtual` or windowed lists), paginate/cursor-load at the API layer, and debounce/cancel stale search requests.
+- **Code splitting & loading**: Route-level and heavy-widget lazy loading (`React.lazy` + Suspense), paired with Error Boundaries per feature/widget so one crash doesn't blank the app.
+- **Concurrent & non-blocking updates**: Use `useTransition` / `useDeferredValue` for filtering/search feedback; keep heavy parsing/diffing off the UI thread when needed.
+- **Observability & testability**: Track Core Web Vitals, bundle budgets, and slow interactions in production; pair unit/integration tests with deterministic E2E selectors (e.g., base page objects or semantic test contracts) across critical multi-page flows.
 
 ---
 
@@ -50,22 +50,22 @@ Performance work in React is mostly about **render scope**, **payload size**, an
 
 Treat the UI library as an internal product with versioning, docs, and accessibility guarantees:
 
-* **Layered architecture**:
+- **Layered architecture**:
 
 1. **Tokens**: Colors, spacing, typography, radii, z-index (ideally CSS variables + theme contract).
 2. **Primitives / Headless behaviors**: Focus management, keyboard nav, ARIA roles, portals (Radix/Base UI patterns or internal equivalents).
 3. **Styled UI components**: Buttons, inputs, modals, tables with explicit variant APIs.
 4. **Composed patterns (in-app or higher tier)**: App shells, filter bars, confirmation flows—keep domain logic out of the base library.
 
-* **API ergonomics & stability**: Favor explicit props and composable subcomponents over boolean-flag explosion (`isPrimarySmallRoundedOutline`).
-* **Contract & visual verification**: Enforce `aria-*` and keyboard checks in CI, snapshot/visual-regression test states (hover, disabled, error, dark/high-contrast), and ship breaking changes with codemods or deprecation windows.
+- **API ergonomics & stability**: Favor explicit props and composable subcomponents over boolean-flag explosion (`isPrimarySmallRoundedOutline`).
+- **Contract & visual verification**: Enforce `aria-*` and keyboard checks in CI, snapshot/visual-regression test states (hover, disabled, error, dark/high-contrast), and ship breaking changes with codemods or deprecation windows.
 
 ---
 
 ## Trade-offs & Migration Reality
 
-* **Monolith vs. Micro-Frontends**: Default to a modular monolith (or monorepo packages) first. Micro-frontends add runtime, dependency-duplication, and UX-consistency tax—only justify them for independent release cadences and strict team autonomy.
-* **Incremental adoption**: Introduce new patterns at boundaries (new features, new routes, strangler-fig wrappers) rather than freezing delivery for a big-bang rewrite.
+- **Monolith vs. Micro-Frontends**: Default to a modular monolith (or monorepo packages) first. Micro-frontends add runtime, dependency-duplication, and UX-consistency tax—only justify them for independent release cadences and strict team autonomy.
+- **Incremental adoption**: Introduce new patterns at boundaries (new features, new routes, strangler-fig wrappers) rather than freezing delivery for a big-bang rewrite.
 
 Below is a production-ready **monorepo + feature-sliced TypeScript layout** designed for strict package boundaries, predictable state ownership, and fast parallel builds. It works cleanly with **pnpm workspaces + Turborepo/Nx** and Vite or Next.js.
 
@@ -193,24 +193,25 @@ In `packages/config-eslint/boundaries.js` (using `eslint-plugin-boundaries` or `
 ```js
 module.exports = {
   rules: {
-    'no-restricted-imports': [
-      'error',
+    "no-restricted-imports": [
+      "error",
       {
         patterns: [
           {
-            group: ['@/features/*/*'],
-            message: 'Import from the feature public API (@/features/<name>) instead of deep internal files.',
+            group: ["@/features/*/*"],
+            message:
+              "Import from the feature public API (@/features/<name>) instead of deep internal files.",
           },
           {
-            group: ['../../features/*/*'],
-            message: 'Cross-feature deep imports are disallowed. Use the feature index.ts barrel.',
+            group: ["../../features/*/*"],
+            message:
+              "Cross-feature deep imports are disallowed. Use the feature index.ts barrel.",
           },
         ],
       },
     ],
   },
 };
-
 ```
 
 ### `tsconfig.json` Path Aliases (`apps/web/tsconfig.json`)
@@ -228,16 +229,15 @@ module.exports = {
     }
   }
 }
-
 ```
 
 ---
 
 ## 5. Practical Rule for Promoting Code
 
-* Start domain-specific code inside `features/<domain>/`.
-* Move it to `shared/` when a **second** feature needs the exact same non-domain logic.
-* Extract it into `packages/<name>/` when a **second app** (or Storybook/docs) needs it, or when you want isolated versioning and cached builds.
+- Start domain-specific code inside `features/<domain>/`.
+- Move it to `shared/` when a **second** feature needs the exact same non-domain logic.
+- Extract it into `packages/<name>/` when a **second app** (or Storybook/docs) needs it, or when you want isolated versioning and cached builds.
 
 Would you like a concrete TypeScript example of `features/file-explorer/state/` showing the normalized `Record<Id, Node>` store and minimal re-render selector hooks?
 
@@ -274,7 +274,7 @@ Prepare these questions because interviewers often go deeper into the concepts m
 9. How do you implement unit testing using Jest and React Testing Library?
 10. How do you improve Core Web Vitals in a React application?
 
-**My interview tip:** Don't just explain which technologies you use. Explain *why you selected them, what problem they solved, and what improvement you achieved*. That is what differentiates a senior developer from a mid-level developer.
+**My interview tip:** Don't just explain which technologies you use. Explain _why you selected them, what problem they solved, and what improvement you achieved_. That is what differentiates a senior developer from a mid-level developer.
 
 I can also help turn this into a realistic senior React interview answer with practical project examples and follow-up answers.
 
@@ -292,28 +292,28 @@ As the candidate, how would you diagnose and fix a React page that becomes slugg
 
 1. **Decouple input state from heavy filtering**:
 
-* Keep the `<input>` value responsive via local state (or controlled input paired with `useDeferredValue` on the query string).
-* For expensive client-side filtering/ranking, wrap the non-urgent list update in `startTransition` / `useDeferredValue` so typing stays immediate while the results catch up.
+- Keep the `<input>` value responsive via local state (or controlled input paired with `useDeferredValue` on the query string).
+- For expensive client-side filtering/ranking, wrap the non-urgent list update in `startTransition` / `useDeferredValue` so typing stays immediate while the results catch up.
 
 1. **Shrink the re-render blast radius**:
 
-* Colocate the filter input state inside a smaller boundary instead of lifting it to the page container.
-* Split broad Redux/Context subscriptions into narrow selectors (or move server-side filtering/pagination to TanStack Query / URL search params).
+- Colocate the filter input state inside a smaller boundary instead of lifting it to the page container.
+- Split broad Redux/Context subscriptions into narrow selectors (or move server-side filtering/pagination to TanStack Query / URL search params).
 
 1. **Eliminate O(N) per-keystroke work & DOM weight**:
 
-* Pre-normalize searchable fields (e.g., lowercased tokens/indexes) outside the render loop instead of recomputing string transforms on every item every time.
-* **Virtualize** long lists or tables (`@tanstack/react-virtual` or windowed rows) so DOM node count stays flat.
-* Only add `React.memo` / `useMemo` / `useCallback` around heavy child subtrees or verified expensive derivations—and verify in the Profiler that props actually stay referentially stable.
+- Pre-normalize searchable fields (e.g., lowercased tokens/indexes) outside the render loop instead of recomputing string transforms on every item every time.
+- **Virtualize** long lists or tables (`@tanstack/react-virtual` or windowed rows) so DOM node count stays flat.
+- Only add `React.memo` / `useMemo` / `useCallback` around heavy child subtrees or verified expensive derivations—and verify in the Profiler that props actually stay referentially stable.
 
 1. **Push heavy work off the main thread if needed**:
 
-* If filtering/sorting tens of thousands of records still blocks typing, move indexing/filtering into a **Web Worker** with request-ID cancellation so stale results never overwrite newer keystrokes.
+- If filtering/sorting tens of thousands of records still blocks typing, move indexing/filtering into a **Web Worker** with request-ID cancellation so stale results never overwrite newer keystrokes.
 
 ### Step 3: Verify the Fix
 
-* Re-run the exact same typing capture in the **React Profiler** and **Performance** panel: confirm input-to-paint latency drops, wasted renders disappear, and no layout shifts are introduced.
-* Add a regression test (RTL + user typing assertions, plus a performance/bundle budget check if it's a core view) so future changes don't re-introduce whole-page subscriptions."
+- Re-run the exact same typing capture in the **React Profiler** and **Performance** panel: confirm input-to-paint latency drops, wasted renders disappear, and no layout shifts are introduced.
+- Add a regression test (RTL + user typing assertions, plus a performance/bundle budget check if it's a core view) so future changes don't re-introduce whole-page subscriptions."
 
 ### Staff Frontend Interviewer Grade: **8 / 10 (Strong Hire / Lean Bar-Raiser)**
 
@@ -323,17 +323,17 @@ Your answer already has the right instinct: **measure first, locate the bottlene
 
 ### What Landed Well
 
-* **Diagnostic discipline:** Using React DevTools Profiler + Chrome Performance timeline before touching code.
-* **Correct concurrency framing:** Pairing `useDeferredValue` / `startTransition` for non-urgent list updates while keeping the input responsive.
-* **Structural awareness:** Mentioning pre-normalized search tokens, virtualization, and Web Workers for heavy datasets.
-* **Verification loop:** Re-profiling and locking in regression tests instead of assuming the fix worked.
+- **Diagnostic discipline:** Using React DevTools Profiler + Chrome Performance timeline before touching code.
+- **Correct concurrency framing:** Pairing `useDeferredValue` / `startTransition` for non-urgent list updates while keeping the input responsive.
+- **Structural awareness:** Mentioning pre-normalized search tokens, virtualization, and Web Workers for heavy datasets.
+- **Verification loop:** Re-profiling and locking in regression tests instead of assuming the fix worked.
 
 ---
 
 ### Gaps to Close for a 9.5–10 / 10
 
 1. **Uncontrolled vs. controlled input & caret/IME edges:** You mentioned keeping input state local, but didn't call out avoiding expensive parent re-renders on every keystroke (e.g., isolating `<FilterInput/>` or using a ref/uncontrolled value for instant paint when needed), nor IME composition edge cases (`onCompositionStart` / `onCompositionEnd`).
-2. **Missing `useEffect` / derived-state trap callout:** You briefly mentioned `useEffect` chains, but a staff interviewer expects you to explicitly say *don't* filter in `useEffect` (extra render pass + stale closure risks)—derive or defer during render/transition instead.
+2. **Missing `useEffect` / derived-state trap callout:** You briefly mentioned `useEffect` chains, but a staff interviewer expects you to explicitly say _don't_ filter in `useEffect` (extra render pass + stale closure risks)—derive or defer during render/transition instead.
 3. **Browser layout / paint specifics:** "Layout thrashing" is a specific mechanism (interleaved reads/writes like `getBoundingClientRect` inside scroll/resize/mutation handlers, or heavy CSS `box-shadow`/backdrop filters on virtualized rows). Name the exact symptom.
 4. **Data structure & index cost:** Pre-normalizing strings is good, but for 10k–100k items, mention **incremental/indexed filtering** (token maps, early exit, avoiding full array re-sorts on every keystroke) and **memory trade-offs** of Web Workers (structured-clone overhead vs. transferable/shared buffers).
 5. **Product/UX trade-offs:** No mention of **empty/loading states** during deferred transitions (`isPending` / stale indicator) or **accessibility** (`aria-live` / result count announcements) so performance fixes don't hurt usability.
@@ -359,28 +359,28 @@ First, I would use Real User Monitoring (RUM) to capture actual user interaction
 I would integrate the `web-vitals` library and capture INP using the `onINP` callback.
 
 ```js
-import { onINP } from 'web-vitals';
+import { onINP } from "web-vitals";
 
 onINP((metric) => {
-  analytics.track('web_vitals', {
+  analytics.track("web_vitals", {
     name: metric.name,
     value: metric.value,
     rating: metric.rating,
     id: metric.id,
-    navigationType: metric.navigationType
+    navigationType: metric.navigationType,
   });
 });
 ```
 
 I would correlate the metric with:
 
-* Application release/version.
-* Device type and hardware characteristics.
-* Browser and operating system.
-* Network conditions.
-* Page route and catalog size.
-* Interaction type (search, filter, sort).
-* User journey and session context.
+- Application release/version.
+- Device type and hardware characteristics.
+- Browser and operating system.
+- Network conditions.
+- Page route and catalog size.
+- Interaction type (search, filter, sort).
+- User journey and session context.
 
 I would compare p75 INP across the previous and current releases, especially for Android users and large catalogs.
 
@@ -411,29 +411,29 @@ Time between completing event processing and the next frame being presented.
 I would use the `web-vitals/attribution` build to capture additional diagnostic information.
 
 ```js
-import { onINP } from 'web-vitals/attribution';
+import { onINP } from "web-vitals/attribution";
 
 onINP((metric) => {
   const { attribution } = metric;
 
-  analytics.track('INP_attribution', {
+  analytics.track("INP_attribution", {
     value: metric.value,
     rating: metric.rating,
     interactionTarget: attribution.interactionTarget,
     interactionType: attribution.interactionType,
     inputDelay: attribution.inputDelay,
     processingDuration: attribution.processingDuration,
-    presentationDelay: attribution.presentationDelay
+    presentationDelay: attribution.presentationDelay,
   });
 });
 ```
 
 This helps answer questions such as:
 
-* Is the search input causing the regression?
-* Is applying filters taking too long?
-* Is JavaScript execution blocking the main thread?
-* Is React rendering or DOM painting taking too long?
+- Is the search input causing the regression?
+- Is applying filters taking too long?
+- Is JavaScript execution blocking the main thread?
+- Is React rendering or DOM painting taking too long?
 
 I would avoid collecting actual search text or personal information in telemetry. The interaction target should be sanitized.
 
@@ -484,11 +484,11 @@ Consider `useDeferredValue` or `startTransition` for non-urgent UI updates, so u
 
 I would use multiple sources of evidence:
 
-* **Chrome Performance traces:** Identify long JavaScript tasks, layout, paint, and main-thread blocking.
-* **React Profiler:** Identify expensive components and unnecessary rendering.
-* **Long Animation Frames API:** Investigate slow rendering frames and script attribution where supported.
-* **RUM dashboards:** Compare interaction latency by release, device class, and catalog size.
-* **Error monitoring:** Check whether the release introduced exceptions or repeated state updates.
+- **Chrome Performance traces:** Identify long JavaScript tasks, layout, paint, and main-thread blocking.
+- **React Profiler:** Identify expensive components and unnecessary rendering.
+- **Long Animation Frames API:** Investigate slow rendering frames and script attribution where supported.
+- **RUM dashboards:** Compare interaction latency by release, device class, and catalog size.
+- **Error monitoring:** Check whether the release introduced exceptions or repeated state updates.
 
 I would also use feature flags to compare the new implementation against the previous implementation for controlled user cohorts.
 
@@ -540,16 +540,16 @@ Senior-level interview tip
 
 **The most important distinction to remember:**
 
-* Lighthouse tells you how your application performs in a controlled environment.
-* RUM tells you how your actual users experience your application.
-* React Profiler tells you which React components are consuming rendering time.
-* Chrome Performance tools help you understand what is blocking the browser's main thread.
+- Lighthouse tells you how your application performs in a controlled environment.
+- RUM tells you how your actual users experience your application.
+- React Profiler tells you which React components are consuming rendering time.
+- Chrome Performance tools help you understand what is blocking the browser's main thread.
 
 Combining these four gives you a much stronger production debugging strategy.
 
 How do you combine RUM INP alerting, canary rollbacks, and Playwright/Lab checks to block filter regressions in CI?
 
-To block filter and search INP regressions without either drowning in false positives or shipping broken builds, treat **CI/Lab** as a *fast structural gate*, **Canary RUM** as a *live safety brake*, and **Production RUM** as the *feedback loop that updates your budgets*.
+To block filter and search INP regressions without either drowning in false positives or shipping broken builds, treat **CI/Lab** as a _fast structural gate_, **Canary RUM** as a _live safety brake_, and **Production RUM** as the _feedback loop that updates your budgets_.
 
 ---
 
@@ -567,13 +567,13 @@ To block filter and search INP regressions without either drowning in false posi
 
 Synthetic runs cannot match every user's phone, so don't gate PRs on a brittle single INP number. Gate on **repeatable proxies + realistic filter scenarios**:
 
-* **Dedicated filter/search fixtures**: Seed a catalog that mirrors your p90/p99 shape (e.g., 10k–50k items, multi-facet filters, nested categories) and test typing, clearing, facet toggling, and sorting—not just initial page load.
-* **Trace-backed assertions (Chromium CDP / Playwright)**:
-* Capture `LongTask` / `PerformanceObserver` entries and total blocking time during the typing burst.
-* Assert DOM node count ceilings (catches accidental removal of `@tanstack/react-virtual`) and bundle/chunk size deltas per route.
-* Run a **CPU-throttled pass** (e.g., 4x–6x slowdown) so mid-tier mobile regressions show up before merge.
+- **Dedicated filter/search fixtures**: Seed a catalog that mirrors your p90/p99 shape (e.g., 10k–50k items, multi-facet filters, nested categories) and test typing, clearing, facet toggling, and sorting—not just initial page load.
+- **Trace-backed assertions (Chromium CDP / Playwright)**:
+- Capture `LongTask` / `PerformanceObserver` entries and total blocking time during the typing burst.
+- Assert DOM node count ceilings (catches accidental removal of `@tanstack/react-virtual`) and bundle/chunk size deltas per route.
+- Run a **CPU-throttled pass** (e.g., 4x–6x slowdown) so mid-tier mobile regressions show up before merge.
 
-* **Keep CI deterministic**: Run full Playwright perf suites on PRs touching `features/*` filter code or `packages/ui`, and keep `allowFailure` off only for high-signal metrics (chunk budget, extreme main-thread spikes) while reporting INP deltas as PR comments.
+- **Keep CI deterministic**: Run full Playwright perf suites on PRs touching `features/*` filter code or `packages/ui`, and keep `allowFailure` off only for high-signal metrics (chunk budget, extreme main-thread spikes) while reporting INP deltas as PR comments.
 
 ---
 
@@ -581,10 +581,10 @@ Synthetic runs cannot match every user's phone, so don't gate PRs on a brittle s
 
 Because lab runs miss real-world contention, wire **release-tagged RUM** directly into progressive delivery:
 
-* **Segment before alerting**: Alert on **route + interaction** (e.g., `route=/catalog`, `interaction=filter-input`), **release SHA**, and **device cohort** (low/mid-tier Android, memory/CPU buckets)—never an unsegmented global average.
-* **Compare against baseline, not a static wall**: Use cohort-matched delta checks (e.g., canary `p75 INP` worse than previous stable release by greater than 25–30% or crossing 200 ms) with **minimum sample guards** (e.g., at least 250–500 interactions in the window) so low-volume traffic doesn't trigger false rollbacks.
-* **Attribute automatically**: Attach `interactionId`, `eventType`, `loadState`, `LongAnimationFrame` script/source hints, and active filter/facet flags to the RUM payload so on-call engineers jump straight to the offending handler.
-* **Progressive rollout automation**:
+- **Segment before alerting**: Alert on **route + interaction** (e.g., `route=/catalog`, `interaction=filter-input`), **release SHA**, and **device cohort** (low/mid-tier Android, memory/CPU buckets)—never an unsegmented global average.
+- **Compare against baseline, not a static wall**: Use cohort-matched delta checks (e.g., canary `p75 INP` worse than previous stable release by greater than 25–30% or crossing 200 ms) with **minimum sample guards** (e.g., at least 250–500 interactions in the window) so low-volume traffic doesn't trigger false rollbacks.
+- **Attribute automatically**: Attach `interactionId`, `eventType`, `loadState`, `LongAnimationFrame` script/source hints, and active filter/facet flags to the RUM payload so on-call engineers jump straight to the offending handler.
+- **Progressive rollout automation**:
 
 1. Ship to **1–5%** canary with a 15–30 min burn-in window.
 2. If burn-in breaches the cohort-matched INP SLO, **pause promotion** first (confirming it isn't a traffic-mix artifact), then **auto-rollback** to the last known-good SHA.
@@ -594,8 +594,8 @@ Because lab runs miss real-world contention, wire **release-tagged RUM** directl
 
 ## 4. Closing the Loop (How Prod Feeds CI)
 
-* **Fixture drift sync**: Whenever a production INP incident stems from a new facet combination or larger payload, add an anonymized version of that scenario to your Playwright filter suite.
-* **Test-selector discipline**: Keep E2E/automation locators decoupled from render churn (e.g., stable `data-testid` or semantic roles, and reusable base page objects for multi-step flows) so perf refactors don't break tests.
+- **Fixture drift sync**: Whenever a production INP incident stems from a new facet combination or larger payload, add an anonymized version of that scenario to your Playwright filter suite.
+- **Test-selector discipline**: Keep E2E/automation locators decoupled from render churn (e.g., stable `data-testid` or semantic roles, and reusable base page objects for multi-step flows) so perf refactors don't break tests.
 
 I would implement a **three-layer performance protection strategy: CI performance gates, canary monitoring using real-user metrics, and automated rollback**.
 
@@ -629,10 +629,10 @@ Small percentage of production traffic
 
 **RUM monitoring**
 
-* p75 INP by release
-* Android device segment
-* Large catalog segment
-* Search and filter interactions
+- p75 INP by release
+- Android device segment
+- Large catalog segment
+- Search and filter interactions
 
 **Healthy**
 
@@ -648,20 +648,20 @@ I would configure Playwright to test the filter page with production-like data, 
 
 My test scenarios would include:
 
-* Typing into the search box.
-* Applying multiple filters.
-* Clearing filters.
-* Sorting a large result set.
-* Rapidly changing filter selections.
-* Checking that the UI remains responsive.
+- Typing into the search box.
+- Applying multiple filters.
+- Clearing filters.
+- Sorting a large result set.
+- Rapidly changing filter selections.
+- Checking that the UI remains responsive.
 
 Example Playwright test:
 
 ```js
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
 
-test('filter interaction should remain responsive', async ({ page }) => {
-  await page.goto('/products');
+test("filter interaction should remain responsive", async ({ page }) => {
+  await page.goto("/products");
 
   await page.evaluate(() => {
     window.inpEvents = [];
@@ -673,17 +673,15 @@ test('filter interaction should remain responsive', async ({ page }) => {
         }
       }
     }).observe({
-      type: 'event',
+      type: "event",
       buffered: true,
-      durationThreshold: 16
+      durationThreshold: 16,
     });
   });
 
-  await page.getByPlaceholder('Search products').fill('laptop');
+  await page.getByPlaceholder("Search products").fill("laptop");
 
-  await expect(
-    page.getByTestId('product-list')
-  ).toBeVisible();
+  await expect(page.getByTestId("product-list")).toBeVisible();
 
   const durations = await page.evaluate(() => window.inpEvents);
 
@@ -718,9 +716,9 @@ Once the CI checks pass, I would deploy the release to a small canary cohort.
 
 For example:
 
-* 5% users receive the new release.
-* 95% users remain on the stable release.
-* Both cohorts are monitored using the same RUM instrumentation.
+- 5% users receive the new release.
+- 95% users remain on the stable release.
+- Both cohorts are monitored using the same RUM instrumentation.
 
 I would compare the following:
 
@@ -732,12 +730,12 @@ I would compare the following:
 
 I would segment the results by:
 
-* Mid-tier Android devices.
-* Large catalogs.
-* Search interactions.
-* Filter interactions.
-* Browser version.
-* Release version.
+- Mid-tier Android devices.
+- Large catalogs.
+- Search interactions.
+- Filter interactions.
+- Browser version.
+- Release version.
 
 I would configure an alert when:
 
@@ -833,7 +831,7 @@ The PR is blocked if mandatory tests or agreed performance budgets fail. Product
 
    Promote
 
-    or 
+   or
 
    Rollback
 
@@ -875,15 +873,15 @@ Below is a grounded example built around your documented experience (stabilizing
 
 ## Structured Answer (STAR)
 
-* **Situation:** Ahead of a critical release window, our end-to-end verification and UI stability across long multi-page workflows—spanning up to 32 pages—became a bottleneck. Ad-hoc test updates and late-breaking UI regressions risked slipping the launch date or letting broken assertions reach production.
-* **Task:** Own the quality stabilization push inside the remaining release window without freezing feature fixes: identify the highest-risk journeys, cut flaky failures, and verify critical transitions fast enough to support daily release candidates.
-* **Action:**
+- **Situation:** Ahead of a critical release window, our end-to-end verification and UI stability across long multi-page workflows—spanning up to 32 pages—became a bottleneck. Ad-hoc test updates and late-breaking UI regressions risked slipping the launch date or letting broken assertions reach production.
+- **Task:** Own the quality stabilization push inside the remaining release window without freezing feature fixes: identify the highest-risk journeys, cut flaky failures, and verify critical transitions fast enough to support daily release candidates.
+- **Action:**
 
 1. **Triaged by blast radius:** Mapped failure logs and user-facing flows to isolate high-risk multi-page paths first instead of chasing low-impact cosmetic diffs.
 2. **Consolidated verification mechanics:** Standardized reusable **common base page objects** and paired them with **custom automation plugins** to automatically capture page scenarios and assertions—eliminating repetitive manual script edits and unstable ad-hoc checks.
 3. **Tightened the release gate:** Focused CI runs on deterministic selectors, clear failure artifacts, and scoped regression checks so engineers got actionable signals before promotion.
 
-* **Result:** Reduced maintenance drag across the 32-page workflow, caught regressions earlier in the release cycle, and gave stakeholders a defensible go/no-go signal before shipping.
+- **Result:** Reduced maintenance drag across the 32-page workflow, caught regressions earlier in the release cycle, and gave stakeholders a defensible go/no-go signal before shipping.
 
 ---
 
@@ -895,9 +893,9 @@ Below is a grounded example built around your documented experience (stabilizing
 
 ## How Interviewers Will Probe This
 
-* **Scope vs. freeze:** Be ready to state what you *explicitly deferred* until post-release (e.g., non-blocking refactors or low-traffic edge cases).
-* **Metrics:** Pair the narrative with concrete before/after numbers from your own logs if you have them (pass rate, suite runtime, escaped defects, or triage time).
-* **Ownership:** Emphasize how you aligned devs, QA, and release owners on a single defect-bar rule.
+- **Scope vs. freeze:** Be ready to state what you _explicitly deferred_ until post-release (e.g., non-blocking refactors or low-traffic edge cases).
+- **Metrics:** Pair the narrative with concrete before/after numbers from your own logs if you have them (pass rate, suite runtime, escaped defects, or triage time).
+- **Ownership:** Emphasize how you aligned devs, QA, and release owners on a single defect-bar rule.
 
 For a Senior React Developer interview, I recommend answering this using the **STAR method (Situation, Task, Action, Result)**. The answer should demonstrate technical leadership, ownership, teamwork, and measurable improvement.
 
@@ -940,7 +938,7 @@ Make this answer stronger by adding actual project metrics if you have them:
 | Test coverage          | 65% → 85%       |
 | Critical defects       | 12 → 3          |
 
-*These are illustrative numbers, not claims to use unless they match your actual project.*
+_These are illustrative numbers, not claims to use unless they match your actual project._
 
 **My advice:** As a senior React developer, emphasize three things: **I identified the problem, I drove the solution with the team, and I ensured release readiness.** That's the leadership aspect the interviewer is looking for.
 
@@ -950,10 +948,10 @@ That is a solid end-to-end story—you hit **performance**, **quality gates**, *
 
 ### Quick Polish & Accuracy Fixes
 
-* **"lazy coding" → "lazy loading"** (`React.lazy` + `Suspense` at route/module boundaries).
-* **"constant rendering approach" → "virtualized / windowed list rendering"** (keeping rendered DOM nodes roughly constant regardless of dataset size).
-* **"I used to memoize..." → "I applied `useMemo` and `useCallback` where profiling showed expensive derivations or unstable references..."** (shows discipline instead of blanket memoization).
-* **"reduced the initial load time subsequently" → "significantly / measurably reduced initial load time"** (and plug in your real % or ms figure if you recall it).
+- **"lazy coding" → "lazy loading"** (`React.lazy` + `Suspense` at route/module boundaries).
+- **"constant rendering approach" → "virtualized / windowed list rendering"** (keeping rendered DOM nodes roughly constant regardless of dataset size).
+- **"I used to memoize..." → "I applied `useMemo` and `useCallback` where profiling showed expensive derivations or unstable references..."** (shows discipline instead of blanket memoization).
+- **"reduced the initial load time subsequently" → "significantly / measurably reduced initial load time"** (and plug in your real % or ms figure if you recall it).
 
 ---
 
@@ -968,8 +966,8 @@ That is a solid end-to-end story—you hit **performance**, **quality gates**, *
 
 ### How to Make It Unbeatable in Q&A
 
-* **Bring 1–2 concrete numbers** (e.g., bundle size delta, LCP/load time drop, defect count drop, or review turnaround) — even approximate ranges land far better than "measurable."
-* **Be ready to name one thing you *deferred*** (e.g., skipping a broader refactor to focus on the critical-path routes) to show pragmatic release judgment.
+- **Bring 1–2 concrete numbers** (e.g., bundle size delta, LCP/load time drop, defect count drop, or review turnaround) — even approximate ranges land far better than "measurable."
+- **Be ready to name one thing you _deferred_** (e.g., skipping a broader refactor to focus on the critical-path routes) to show pragmatic release judgment.
 
 Your answer has strong senior-level technical content. I would improve the flow, remove repeated phrases, and make the leadership contribution more prominent.
 
@@ -1035,11 +1033,11 @@ You are leading the React frontend team, and we are just **48 hours away from co
 
 During the latest bug bash:
 
-* QA has reported 35 defects across core React workflows.
-* Engineering capacity is limited to fixing approximately 10–12 defects.
-* The PM wants all visible UI issues resolved before release.
-* QA has identified a rare state-loss issue in a multi-step business workflow.
-* Some defects may require architectural changes and could introduce additional regressions.
+- QA has reported 35 defects across core React workflows.
+- Engineering capacity is limited to fixing approximately 10–12 defects.
+- The PM wants all visible UI issues resolved before release.
+- QA has identified a rare state-loss issue in a multi-step business workflow.
+- Some defects may require architectural changes and could introduce additional regressions.
 
 **My question as the interviewer:**
 
@@ -1071,9 +1069,9 @@ In React, performance optimization is a **budgeting and scoping problem**—not 
 
 The fastest render is code that isn't shipped on the critical path.
 
-* **Route & module boundaries**: Split secondary routes, drawers, modals, and heavy feature modules (rich editors, data grids, charts) using `React.lazy` + `Suspense`, paired with scoped Error Boundaries so a failed chunk doesn't take down the shell.
-* **Prefetch on intent**: Prefetch chunks on hover/focus or route-guard transitions so navigation still feels instant.
-* **Watch the "barrel file" trap**: Avoid importing from broad index re-exports if your bundler pulls in unused submodules; keep public entry points lean and enforce chunk-size budgets in CI.
+- **Route & module boundaries**: Split secondary routes, drawers, modals, and heavy feature modules (rich editors, data grids, charts) using `React.lazy` + `Suspense`, paired with scoped Error Boundaries so a failed chunk doesn't take down the shell.
+- **Prefetch on intent**: Prefetch chunks on hover/focus or route-guard transitions so navigation still feels instant.
+- **Watch the "barrel file" trap**: Avoid importing from broad index re-exports if your bundler pulls in unused submodules; keep public entry points lean and enforce chunk-size budgets in CI.
 
 ---
 
@@ -1081,10 +1079,10 @@ The fastest render is code that isn't shipped on the critical path.
 
 Memoization has real memory and comparison costs, so I treat it as a targeted tool rather than a baseline:
 
-* **`React.memo`**: Use around expensive subtrees or leaf components (like complex rows or chart nodes) when parent renders happen often and props stay structurally equal.
-* **`useMemo`**: Reserve for genuinely expensive derivations (filtering/sorting large sets, building lookup indexes, formatting heavy structures)—not trivial object literals.
-* **`useCallback`**: Only needed when passing a handler to a memoized child or into an effect dependency array where identity churn causes real work.
-* **Compiler-assisted memoization**: If using React's compiler/automatic memoization in a codebase, still verify output in the Profiler—compiler hints don't fix bad state placement or O(N²) renders.
+- **`React.memo`**: Use around expensive subtrees or leaf components (like complex rows or chart nodes) when parent renders happen often and props stay structurally equal.
+- **`useMemo`**: Reserve for genuinely expensive derivations (filtering/sorting large sets, building lookup indexes, formatting heavy structures)—not trivial object literals.
+- **`useCallback`**: Only needed when passing a handler to a memoized child or into an effect dependency array where identity churn causes real work.
+- **Compiler-assisted memoization**: If using React's compiler/automatic memoization in a codebase, still verify output in the Profiler—compiler hints don't fix bad state placement or O(N²) renders.
 
 ---
 
@@ -1092,10 +1090,10 @@ Memoization has real memory and comparison costs, so I treat it as a targeted to
 
 Most React slowdowns come from **where state lives** and **how much DOM is touched**:
 
-* **State colocation & composition**: Keep fast-changing state (inputs, hover, open menus) close to the leaf, and pass `children`/slots so wrappers don't force unrelated subtrees to re-render.
-* **Normalized & selector-scoped state**: For recursive trees (like a file explorer) or multi-step workflows, store flat ID maps (`Record<Id, Node>`) and subscribe components with narrow selectors so editing one node doesn't cascade across siblings.
-* **Virtualization**: For long tables, feeds, or trees, window/virtualize rows (`@tanstack/react-virtual` or equivalent) so DOM node count stays bounded.
-* **Concurrent & off-thread work**: Defer non-urgent list updates with `useDeferredValue` / `startTransition` to protect keystroke responsiveness; push heavy indexing/parsing to a Web Worker when main-thread time exceeds frame budgets.
+- **State colocation & composition**: Keep fast-changing state (inputs, hover, open menus) close to the leaf, and pass `children`/slots so wrappers don't force unrelated subtrees to re-render.
+- **Normalized & selector-scoped state**: For recursive trees (like a file explorer) or multi-step workflows, store flat ID maps (`Record<Id, Node>`) and subscribe components with narrow selectors so editing one node doesn't cascade across siblings.
+- **Virtualization**: For long tables, feeds, or trees, window/virtualize rows (`@tanstack/react-virtual` or equivalent) so DOM node count stays bounded.
+- **Concurrent & off-thread work**: Defer non-urgent list updates with `useDeferredValue` / `startTransition` to protect keystroke responsiveness; push heavy indexing/parsing to a Web Worker when main-thread time exceeds frame budgets.
 
 ---
 
@@ -1109,7 +1107,7 @@ Every optimization is gated by **React DevTools Profiler** (commit duration, was
 > Third, to **reduce render costs** at the architectural level, I colocate fast-changing state close to leaves, use composition so wrappers don't cascade updates, and normalize nested state with narrow selectors so updating one node doesn't re-render siblings. For large datasets, I virtualize lists to keep DOM weight flat and use `useDeferredValue` or Web Workers when heavy work threatens keystroke latency.
 > Finally, every change is verified in React DevTools Profiler, Chrome Performance traces, and production RUM—especially interaction metrics like INP on mid-tier devices."
 
-*(~190 words — paces cleanly at **55–65 seconds** in a natural interview cadence.)*
+_(~190 words — paces cleanly at **55–65 seconds** in a natural interview cadence.)_
 
 Here is a crisp, natural **60-second spoken answer** suitable for a Senior React Developer interview.
 
@@ -1155,11 +1153,11 @@ Efficient API fetching, caching, Web Workers when needed.
 
 React Profiler, RUM, automated testing and code reviews.
 
-**Speaking tip:** Remember the three phrases *loads, renders, blocks*. They make your answer easy to recall and give it a clear senior-engineer structure.
+**Speaking tip:** Remember the three phrases _loads, renders, blocks_. They make your answer easy to recall and give it a clear senior-engineer structure.
 
 How do you handle accessibility and responsive design together in React, especially for the complex layout?
 
-In complex React layouts, accessibility and responsiveness are not separate checklists—they are **two sides of the same structural contract**. A responsive change (collapsing a sidebar into a drawer, turning a multi-column grid into an accordion, or switching a data table to cards) changes *how* users navigate, focus, and perceive the UI. If you treat them separately, mobile/tablet layouts quietly break keyboard and screen-reader flows.
+In complex React layouts, accessibility and responsiveness are not separate checklists—they are **two sides of the same structural contract**. A responsive change (collapsing a sidebar into a drawer, turning a multi-column grid into an accordion, or switching a data table to cards) changes _how_ users navigate, focus, and perceive the UI. If you treat them separately, mobile/tablet layouts quietly break keyboard and screen-reader flows.
 
 Here is a practical, senior-level approach you can use in production (and in an interview).
 
@@ -1167,9 +1165,9 @@ Here is a practical, senior-level approach you can use in production (and in an 
 
 ## 1. Semantics & DOM Order First (One Source of Truth)
 
-* **Keep DOM order aligned with reading order:** Use CSS Grid/Flexbox for visual layout, but avoid using `order`, `flex-direction: row-reverse`, or absolute positioning to rearrange interactive elements in a way that diverges from `Tab` order.
-* **Semantic landmarks over `<div>` soup:** Structure complex shells with `<header>`, `<nav>`, `<main>`, `<aside>`, and `<footer>`, plus a **"Skip to main content"** link that becomes visible on focus.
-* **Logical heading hierarchy:** One `<h1>` per view with sequential `<h2>`–`<h4>` sections, regardless of how CSS repositions cards across breakpoints.
+- **Keep DOM order aligned with reading order:** Use CSS Grid/Flexbox for visual layout, but avoid using `order`, `flex-direction: row-reverse`, or absolute positioning to rearrange interactive elements in a way that diverges from `Tab` order.
+- **Semantic landmarks over `<div>` soup:** Structure complex shells with `<header>`, `<nav>`, `<main>`, `<aside>`, and `<footer>`, plus a **"Skip to main content"** link that becomes visible on focus.
+- **Logical heading hierarchy:** One `<h1>` per view with sequential `<h2>`–`<h4>` sections, regardless of how CSS repositions cards across breakpoints.
 
 ---
 
@@ -1184,31 +1182,31 @@ This is where most complex React apps fail: a desktop component stays mounted or
 | **Data Table**        | Multi-column `<table>` | Card list or horizontal scroll | Avoid CSS hacks that strip `<table>` roles; either wrap in a scrollable region with `tabIndex="0"` + `aria-label`, or render explicit accessible card markup (`<dl>` / labeled rows). |
 | **Split Panes**       | Resizable side-by-side | Stacked or tabbed view         | Ensure the resize handle is keyboard-operable (`role="separator"`, `aria-valuenow`, Arrow keys) when shown.                                                                           |
 
-* **Avoid `display: none` focus traps:** When a component collapses across a breakpoint, ensure background content uses the HTML `inert` attribute (or is unmounted) when a mobile overlay is open, so screen readers and `Tab` cannot wander behind the drawer.
-* **Prefer `matchMedia` for behavioral changes, CSS for visual ones:** Use CSS Grid, Flexbox, and **Container Queries (`@container`)** for visual reflow. Use a `useMediaQuery` hook only when the *interaction model or ARIA contract* genuinely changes (e.g., persistent sidebar vs. modal drawer).
+- **Avoid `display: none` focus traps:** When a component collapses across a breakpoint, ensure background content uses the HTML `inert` attribute (or is unmounted) when a mobile overlay is open, so screen readers and `Tab` cannot wander behind the drawer.
+- **Prefer `matchMedia` for behavioral changes, CSS for visual ones:** Use CSS Grid, Flexbox, and **Container Queries (`@container`)** for visual reflow. Use a `useMediaQuery` hook only when the _interaction model or ARIA contract_ genuinely changes (e.g., persistent sidebar vs. modal drawer).
 
 ---
 
 ## 3. Component Library Primitives Over Ad-Hoc ARIA
 
-* **Build on headless, accessible primitives:** In a bespoke design system (such as your `styled-components` + Storybook setup), wrap or follow patterns from accessible primitives (e.g., Radix UI, React Aria, Base UI) for dialogs, popovers, comboboxes, menus, and roving `tabIndex`—hand-rolling focus traps and screen-reader announcements in every feature is a common source of regressions.
-* **Component-level responsiveness with Container Queries:** Reusable dashboard widgets and cards should adapt to their *container width* rather than only the global viewport, keeping layout and touch targets consistent inside split panes, drawers, or sidebars.
+- **Build on headless, accessible primitives:** In a bespoke design system (such as your `styled-components` + Storybook setup), wrap or follow patterns from accessible primitives (e.g., Radix UI, React Aria, Base UI) for dialogs, popovers, comboboxes, menus, and roving `tabIndex`—hand-rolling focus traps and screen-reader announcements in every feature is a common source of regressions.
+- **Component-level responsiveness with Container Queries:** Reusable dashboard widgets and cards should adapt to their _container width_ rather than only the global viewport, keeping layout and touch targets consistent inside split panes, drawers, or sidebars.
 
 ---
 
 ## 4. Fluid Sizing, Touch Targets & User Preferences
 
-* **Use relative units (`rem`, `clamp()`, `%`):** Respect browser zoom and user font-size overrides. Ensure complex layouts survive **200%–400% zoom** (WCAG reflow) without clipping text or forcing horizontal scrolling on primary content.
-* **Touch targets & spacing:** Keep interactive targets generous on touch/coarse-pointer devices (commonly 44×44 px minimum) using `@media (pointer: coarse)` so dense desktop controls don't become unusable on mobile.
-* **Respect system preferences:** Honor `prefers-reduced-motion` for drawer/accordion transitions and `prefers-contrast` / focus-visible rings (`:focus-visible` rather than stripping `outline: none`).
-* **Announce dynamic layout updates:** When filters, sorting, or responsive switches update content, use subtle `aria-live="polite"` regions so assistive tech users know what changed.
+- **Use relative units (`rem`, `clamp()`, `%`):** Respect browser zoom and user font-size overrides. Ensure complex layouts survive **200%–400% zoom** (WCAG reflow) without clipping text or forcing horizontal scrolling on primary content.
+- **Touch targets & spacing:** Keep interactive targets generous on touch/coarse-pointer devices (commonly 44×44 px minimum) using `@media (pointer: coarse)` so dense desktop controls don't become unusable on mobile.
+- **Respect system preferences:** Honor `prefers-reduced-motion` for drawer/accordion transitions and `prefers-contrast` / focus-visible rings (`:focus-visible` rather than stripping `outline: none`).
+- **Announce dynamic layout updates:** When filters, sorting, or responsive switches update content, use subtle `aria-live="polite"` regions so assistive tech users know what changed.
 
 ---
 
 ## 5. Verification in CI (So It Doesn't Regress)
 
-* **Unit / Component tests:** Use **React Testing Library** querying by role and label (`getByRole`, `getByLabelText`) instead of CSS classes, plus `jest-axe` / `axe-core` checks on Storybook stories across breakpoints.
-* **E2E / Visual regression:** Run **Playwright** tests at key viewports (e.g., 375px, 768px, 1280px) asserting keyboard navigation (`Tab`, `Enter`, `Escape`), focus return after closing drawers, and no clipped/overlapping controls.
+- **Unit / Component tests:** Use **React Testing Library** querying by role and label (`getByRole`, `getByLabelText`) instead of CSS classes, plus `jest-axe` / `axe-core` checks on Storybook stories across breakpoints.
+- **E2E / Visual regression:** Run **Playwright** tests at key viewports (e.g., 375px, 768px, 1280px) asserting keyboard navigation (`Tab`, `Enter`, `Escape`), focus return after closing drawers, and no clipped/overlapping controls.
 
 ---
 
@@ -1236,10 +1234,10 @@ My goal is to make sure the application is not only visually responsive but also
 
 Imagine a banking dashboard with a sidebar, header, data table, filters, and charts.
 
-* **Desktop:** Sidebar and content displayed side by side.
-* **Tablet:** Sidebar collapses, filters adapt to available space.
-* **Mobile:** Navigation becomes a menu, tables become horizontally scrollable or use an alternative card layout.
-* **Accessibility:** Keyboard navigation, meaningful headings, labeled filters, visible focus indicators, and accessible chart summaries.
+- **Desktop:** Sidebar and content displayed side by side.
+- **Tablet:** Sidebar collapses, filters adapt to available space.
+- **Mobile:** Navigation becomes a menu, tables become horizontally scrollable or use an alternative card layout.
+- **Accessibility:** Keyboard navigation, meaningful headings, labeled filters, visible focus indicators, and accessible chart summaries.
 
 ### **Possible interviewer follow-up**
 
@@ -1280,7 +1278,8 @@ Three details can make your answer even stronger:
 Interview assessment
 
 **Strong senior-level answer.** Your best point is connecting responsive behavior, accessibility, and reusable component architecture rather than treating them as separate concerns.
-**************************************
+
+---
 
 Explain your Redux state design, slices, async actions, and avoiding writing a global state.
 
@@ -1292,10 +1291,10 @@ In large React applications, **Redux is a tool for coordinated client state—no
 
 Most Redux codebases get painful when teams treat the store as an app-wide scratchpad. I enforce ownership boundaries first:
 
-* **Server / async cache**: Lives in a dedicated cache layer (e.g., TanStack Query or RTK Query) with TTLs, deduplication, and invalidation—*not* copied into Redux slices.
-* **URL / navigation state**: Filters, pagination, active tabs, and wizard steps belong in route/search params so links are shareable and browser back/forward stays accurate.
-* **Ephemeral UI state**: Open dropdowns, hover states, and input focus stay in local `useState` / `useReducer` (or isolated form controllers).
-* **Low-frequency injections**: Theme or auth session can use Context or a thin provider rather than triggering store churn.
+- **Server / async cache**: Lives in a dedicated cache layer (e.g., TanStack Query or RTK Query) with TTLs, deduplication, and invalidation—_not_ copied into Redux slices.
+- **URL / navigation state**: Filters, pagination, active tabs, and wizard steps belong in route/search params so links are shareable and browser back/forward stays accurate.
+- **Ephemeral UI state**: Open dropdowns, hover states, and input focus stay in local `useState` / `useReducer` (or isolated form controllers).
+- **Low-frequency injections**: Theme or auth session can use Context or a thin provider rather than triggering store churn.
 
 What **does** earn a place in Redux: cross-component workflow drafts, normalized client entities/selections, undo-redo histories, and multi-panel coordination.
 
@@ -1305,9 +1304,9 @@ What **does** earn a place in Redux: cross-component workflow drafts, normalized
 
 For nested or relational UIs (such as a **File Explorer** tree or a multi-step workflow), avoid deeply nested object trees where updating one leaf forces awkward cloning and broad re-renders:
 
-* **Normalized entity maps**: Store flat `Record<Id, Entity>` plus ordered ID arrays (`rootIds`, `childIdsByParentId`, `selectedIds`).
-* **Co-located selectors**: Export memoized selectors (`createSelector`) alongside the slice so components subscribe to narrow slices/IDs rather than whole branches.
-* **Explicit status/error envelopes**: Track `status`, `error`, and `lastUpdated` per operation or entity ID (when client-owned) instead of one global `isLoading` boolean that blocks unrelated panels.
+- **Normalized entity maps**: Store flat `Record<Id, Entity>` plus ordered ID arrays (`rootIds`, `childIdsByParentId`, `selectedIds`).
+- **Co-located selectors**: Export memoized selectors (`createSelector`) alongside the slice so components subscribe to narrow slices/IDs rather than whole branches.
+- **Explicit status/error envelopes**: Track `status`, `error`, and `lastUpdated` per operation or entity ID (when client-owned) instead of one global `isLoading` boolean that blocks unrelated panels.
 
 ---
 
@@ -1315,24 +1314,24 @@ For nested or relational UIs (such as a **File Explorer** tree or a multi-step w
 
 Using **Redux Toolkit (`createSlice`)**, I organize slices by domain boundary rather than technical type:
 
-* **Small, cohesive slices**: e.g., `explorerNodesSlice`, `workflowDraftSlice`, `selectionSlice`—each with its own actions and selectors.
-* **Intentional action names**: Model events/commands (`nodeRenamed`, `stepDraftSaved`, `selectionCleared`) rather than generic `setState` setters.
-* **Draft ergonomics with strict boundaries**: Immer lets reducers read like direct mutations, while keeping reducers pure (no side effects, timestamps, or random IDs inside `prepare`—generate IDs in `prepare` or at the boundary).
+- **Small, cohesive slices**: e.g., `explorerNodesSlice`, `workflowDraftSlice`, `selectionSlice`—each with its own actions and selectors.
+- **Intentional action names**: Model events/commands (`nodeRenamed`, `stepDraftSaved`, `selectionCleared`) rather than generic `setState` setters.
+- **Draft ergonomics with strict boundaries**: Immer lets reducers read like direct mutations, while keeping reducers pure (no side effects, timestamps, or random IDs inside `prepare`—generate IDs in `prepare` or at the boundary).
 
 ---
 
 ## 4. Async Actions & Orchestration
 
-* **Default to `createAsyncThunk` (or RTK Query for endpoints)**: Use thunks for standard client-coordinated async flows with explicit `pending` / `fulfilled` / `rejected` lifecycle handling and `AbortController` / cancellation support where applicable.
-* **External middleware only for complex sagas**: Reach for **Redux-Saga** (or listener middleware for lighter cases) only when you genuinely need race conditions, debounced event streams, multi-step rollback, or fine-grained cancellation across actions.
-* **Idempotency & stale-response guards**: Guard against out-of-order responses using request IDs, abort signals, or optimistic rollback snapshots.
+- **Default to `createAsyncThunk` (or RTK Query for endpoints)**: Use thunks for standard client-coordinated async flows with explicit `pending` / `fulfilled` / `rejected` lifecycle handling and `AbortController` / cancellation support where applicable.
+- **External middleware only for complex sagas**: Reach for **Redux-Saga** (or listener middleware for lighter cases) only when you genuinely need race conditions, debounced event streams, multi-step rollback, or fine-grained cancellation across actions.
+- **Idempotency & stale-response guards**: Guard against out-of-order responses using request IDs, abort signals, or optimistic rollback snapshots.
 
 > "In large React apps, I treat Redux as a tool for coordinated client state—not a dumping ground for everything global.
 > First, on **state boundaries**, I keep server caching in a dedicated layer like TanStack Query or RTK Query, shareable filters or wizard steps in the URL, ephemeral UI like dropdowns in local state, and low-frequency injections like theme in Context. Redux owns only cross-flow drafts, selections, undo/redo, and multi-panel coordination.
 > Second, on **state design and slices**, I organize Redux Toolkit slices by domain boundary rather than technical type, using intentional event-style action names instead of generic setters. For nested or relational UIs, I normalize state into flat ID maps with child ID arrays and co-locate memoized selectors so components subscribe narrowly instead of triggering broad re-renders.
 > Third, on **async actions**, I default to `createAsyncThunk` with explicit `pending`/`fulfilled`/`rejected` states and abort/cancellation guards so stale responses never overwrite newer ones—and I only reach for Redux-Saga or listener middleware when I genuinely need complex race conditions, event streams, or multi-step rollbacks."
 
-*(~170 words — paces cleanly at **55–65 seconds** in a natural interview cadence.)*
+_(~170 words — paces cleanly at **55–65 seconds** in a natural interview cadence.)_
 
 Your answer is technically strong and covers the important areas expected from a Senior React Developer. I would improve the flow and make the distinction between **global state, local state, slices, async handling, and selectors** clearer.
 
@@ -1374,30 +1373,30 @@ For server-state management, tools like **TanStack Query (React Query)** can han
 
 How do you collaborate with the design and QA team to deliver the accurate React UI with the fewer defects?
 
-Delivering accurate React UI with minimal defects comes down to **shifting alignment left**—agreeing on states, tokens, contracts, and testability *before* implementation—and replacing ad-hoc handoffs with shared artifacts.
+Delivering accurate React UI with minimal defects comes down to **shifting alignment left**—agreeing on states, tokens, contracts, and testability _before_ implementation—and replacing ad-hoc handoffs with shared artifacts.
 
 ---
 
 ## 1. Shift-Left Collaboration With Design
 
-* **Design-review specs, not just happy-path frames**: During design reviews, explicitly map **empty, loading, skeleton, error, overflow/truncation, disabled, and permission-denied** states alongside responsive breakpoints (mobile drawer vs. desktop panel).
-* **Token & contract parity**: Align on semantic design tokens (spacing, typography, contrast, focus rings) and component APIs early so Figma variants map cleanly to props in `packages/ui` / Storybook rather than one-off overrides.
-* **Accessibility & copy checks upfront**: Confirm keyboard/focus expectations, `aria-describedby` error placement, and max-length copy limits before coding.
+- **Design-review specs, not just happy-path frames**: During design reviews, explicitly map **empty, loading, skeleton, error, overflow/truncation, disabled, and permission-denied** states alongside responsive breakpoints (mobile drawer vs. desktop panel).
+- **Token & contract parity**: Align on semantic design tokens (spacing, typography, contrast, focus rings) and component APIs early so Figma variants map cleanly to props in `packages/ui` / Storybook rather than one-off overrides.
+- **Accessibility & copy checks upfront**: Confirm keyboard/focus expectations, `aria-describedby` error placement, and max-length copy limits before coding.
 
 ---
 
 ## 2. Shared Testability & Defect Prevention With QA
 
-* **Co-authoring acceptance criteria & test hooks**: Agree on user journeys, edge cases (stale async responses, browser back/forward, validation recovery), and deterministic selectors (semantic roles or `data-testid`) during refinement.
-* **Reusable verification layers**: Pair component-level React Testing Library + Jest checks and Storybook visual/interaction tests with shared E2E abstractions—such as **common base page objects** and **custom automation plugins** that capture scenarios and assertions across long multi-page workflows—so QA isn't writing brittle duplicate scripts.
-* **Reproducible bug reports**: Require every UI defect ticket to include viewport/breakpoint, state snapshot or network payload, expected vs. actual behavior, and whether it's a **design-token mismatch**, **state/API bug**, or **accessibility defect**.
+- **Co-authoring acceptance criteria & test hooks**: Agree on user journeys, edge cases (stale async responses, browser back/forward, validation recovery), and deterministic selectors (semantic roles or `data-testid`) during refinement.
+- **Reusable verification layers**: Pair component-level React Testing Library + Jest checks and Storybook visual/interaction tests with shared E2E abstractions—such as **common base page objects** and **custom automation plugins** that capture scenarios and assertions across long multi-page workflows—so QA isn't writing brittle duplicate scripts.
+- **Reproducible bug reports**: Require every UI defect ticket to include viewport/breakpoint, state snapshot or network payload, expected vs. actual behavior, and whether it's a **design-token mismatch**, **state/API bug**, or **accessibility defect**.
 
 ---
 
 ## 3. Tight Feedback Loops During Build & Release
 
-* **Preview builds & Storybook links**: Share per-PR previews and Storybook states so designers and QA can verify visual fidelity and responsive reflow before merge.
-* **Structured bug bashes & root-cause fixes**: Run time-boxed test jams on high-risk flows, triage by blast radius, fix root causes (not CSS patches), and attach a regression test to every closed defect.
+- **Preview builds & Storybook links**: Share per-PR previews and Storybook states so designers and QA can verify visual fidelity and responsive reflow before merge.
+- **Structured bug bashes & root-cause fixes**: Run time-boxed test jams on high-risk flows, triage by blast radius, fix root causes (not CSS patches), and attach a regression test to every closed defect.
 
 ---
 
@@ -1490,11 +1489,11 @@ I follow a structured approach to understand the existing application, developme
 
 First, I focus on understanding the existing frontend architecture:
 
-* Understand the React component structure, routing, and state management.
-* Review how API integrations are handled and how data flows between components.
-* Understand JavaScript/ES6 concepts, HTML structure, CSS conventions, and responsive design.
-* Review reusable components, forms, tables, and common UI patterns.
-* Understand the existing testing setup, Git workflow, code review process, and CI/CD pipeline.
+- Understand the React component structure, routing, and state management.
+- Review how API integrations are handled and how data flows between components.
+- Understand JavaScript/ES6 concepts, HTML structure, CSS conventions, and responsive design.
+- Review reusable components, forms, tables, and common UI patterns.
+- Understand the existing testing setup, Git workflow, code review process, and CI/CD pipeline.
 
 Once I understand the basics, I pick up a small task, such as fixing a UI issue, developing a reusable component, or improving an existing feature. This helps me understand the team's coding standards and development workflow.
 
@@ -1502,12 +1501,12 @@ Once I understand the basics, I pick up a small task, such as fixing a UI issue,
 
 In the second week, I aim to take ownership of a slightly bigger task.
 
-* Develop a new React feature using existing component patterns.
-* Focus on reusable components, clean code, and performance optimization.
-* Handle API integration, loading states, error handling, and validations.
-* Write unit tests using Jest and React Testing Library.
-* Collaborate with QA and designers to ensure UI accuracy and functionality.
-* Participate in code reviews and incorporate feedback.
+- Develop a new React feature using existing component patterns.
+- Focus on reusable components, clean code, and performance optimization.
+- Handle API integration, loading states, error handling, and validations.
+- Write unit tests using Jest and React Testing Library.
+- Collaborate with QA and designers to ensure UI accuracy and functionality.
+- Participate in code reviews and incorporate feedback.
 
 **Closing statement:**
 
@@ -1517,8 +1516,8 @@ Since I have experience working with React, JavaScript, HTML5, CSS3, and product
 
 **Senior-level interview tip:** Remember this simple structure:
 
-* **Week 1:** Understand, explore, configure, and deliver a small task.
-* **Week 2:** Develop features, write tests, collaborate, and take ownership.
+- **Week 1:** Understand, explore, configure, and deliver a small task.
+- **Week 2:** Develop features, write tests, collaborate, and take ownership.
 
 This makes your answer practical and demonstrates that you can become productive without requiring extensive handholding.
 
@@ -1539,17 +1538,17 @@ Key Pillars to Highlight in Follow-Up Questions
 
 If the interviewer digs deeper into any of the three areas, you can expand using these concrete details:
 • Architecture & Separation of Concerns:
- • Keep raw fetch or axios calls inside dedicated service modules (e.g., services/userApi.js) rather than inside components.
- • Use AbortController to cancel stale in-flight requests when components unmount or search parameters change rapidly.
+• Keep raw fetch or axios calls inside dedicated service modules (e.g., services/userApi.js) rather than inside components.
+• Use AbortController to cancel stale in-flight requests when components unmount or search parameters change rapidly.
 • Loading States (UX & Performance):
- • Initial Load vs. Refetching: Show skeleton loaders on initial load (isLoading) to avoid Cumulative Layout Shift (CLS), and subtle indicators during background updates (isFetching).
- • Mutation States: Track isPending on form submissions to prevent duplicate POST requests.
+• Initial Load vs. Refetching: Show skeleton loaders on initial load (isLoading) to avoid Cumulative Layout Shift (CLS), and subtle indicators during background updates (isFetching).
+• Mutation States: Track isPending on form submissions to prevent duplicate POST requests.
 • Error Handling (Resilience):
- • Network vs. HTTP Errors: Remember that native fetch() does not reject on 4xx or 5xx statuses—always check response.ok and parse backend error payloads consistently.
- • Global vs. Local: Handle auth expirations (401) globally via interceptors, while displaying contextual validation errors (400/422) directly next to form fields.
+• Network vs. HTTP Errors: Remember that native fetch() does not reject on 4xx or 5xx statuses—always check response.ok and parse backend error payloads consistently.
+• Global vs. Local: Handle auth expirations (401) globally via interceptors, while displaying contextual validation errors (400/422) directly next to form fields.
 • State Synchronization (Data Consistency):
- • Single Source of Truth: Treat server responses as remote cache rather than copying them into useState or Redux, which prevents stale data drift.
- • Mutations: Use cache invalidation (refetching stale queries after a POST/PUT/DELETE) or optimistic updates (updating the UI immediately and rolling back on error).
+• Single Source of Truth: Treat server responses as remote cache rather than copying them into useState or Redux, which prevents stale data drift.
+• Mutations: Use cache invalidation (refetching stale queries after a POST/PUT/DELETE) or optimistic updates (updating the UI immediately and rolling back on error).
 Would you like to:
 Practice dictating your own version of this answer so I can polish it into your natural voice?Dive into a coding follow-up (such as writing a custom useFetch hook with AbortController or handling 401 token refresh queues)?
 
@@ -1563,10 +1562,10 @@ I generally divide the implementation into four areas:
 
 **1. API Integration**
 
-* I use Axios or Fetch API to communicate with backend REST endpoints.
-* I keep API calls in a separate service layer instead of directly writing API logic inside components.
-* I use async/await to handle asynchronous operations.
-* I pass request parameters, headers, authentication tokens, and payloads as required.
+- I use Axios or Fetch API to communicate with backend REST endpoints.
+- I keep API calls in a separate service layer instead of directly writing API logic inside components.
+- I use async/await to handle asynchronous operations.
+- I pass request parameters, headers, authentication tokens, and payloads as required.
 
 **2. Loading State Management**
 
@@ -1574,36 +1573,35 @@ I maintain a loading state to provide feedback to users while API requests are i
 
 For example:
 
-* Show a spinner or skeleton loader while fetching data.
-* Disable submit buttons during form submissions.
-* Prevent duplicate API requests where appropriate.
+- Show a spinner or skeleton loader while fetching data.
+- Disable submit buttons during form submissions.
+- Prevent duplicate API requests where appropriate.
 
 **3. Error Handling**
 
 I handle errors using try-catch-finally blocks.
 
-* Handle HTTP errors such as 400, 401, 403, 404, and 500.
-* Display meaningful error messages to users.
-* Handle network failures and unexpected API responses.
-* For 401 errors, handle authentication expiry or redirect users to login when appropriate.
-* Provide retry options for recoverable failures.
+- Handle HTTP errors such as 400, 401, 403, 404, and 500.
+- Display meaningful error messages to users.
+- Handle network failures and unexpected API responses.
+- For 401 errors, handle authentication expiry or redirect users to login when appropriate.
+- Provide retry options for recoverable failures.
 
 **4. State Synchronization**
 
 Once the API returns a successful response, I update the React state so the UI reflects the latest data.
 
-* For component-specific data, I use `useState`.
-* For shared application data, I use Redux Toolkit or Context API when appropriate.
-* I use `useEffect` for data fetching based on component lifecycle or dependency changes.
-* After create, update, or delete operations, I synchronize the UI with the latest server data.
-* I also handle race conditions and stale API responses to avoid displaying outdated data.
+- For component-specific data, I use `useState`.
+- For shared application data, I use Redux Toolkit or Context API when appropriate.
+- I use `useEffect` for data fetching based on component lifecycle or dependency changes.
+- After create, update, or delete operations, I synchronize the UI with the latest server data.
+- I also handle race conditions and stale API responses to avoid displaying outdated data.
 
 ### **Practical React Example**
 
 Here is how I typically handle an API call using `useEffect` and `useState`.
 
-```jsx
-
+```js
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -1620,18 +1618,14 @@ function UserList() {
         setLoading(true);
         setError("");
 
-        const response = await axios.get(
-          "/api/users",
-          { signal: controller.signal }
-        );
+        const response = await axios.get("/api/users", {
+          signal: controller.signal,
+        });
 
         setUsers(response.data ?? []);
       } catch (err) {
         if (err.code !== "ERR_CANCELED") {
-          setError(
-            err.response?.data?.message ||
-            "Unable to fetch users."
-          );
+          setError(err.response?.data?.message || "Unable to fetch users.");
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -1654,7 +1648,7 @@ function UserList() {
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -1662,7 +1656,6 @@ function UserList() {
 }
 
 export default UserList;
-
 ```
 
 ### **Real-world scenario**
@@ -1704,11 +1697,11 @@ I generally use Axios or Fetch API with async/await. I maintain a clear API requ
 
 I implement centralized error handling to maintain consistent error messages across the application.
 
-* Handle HTTP errors like 400, 401, 403, 404, and 500.
-* Map backend validation errors to respective form fields.
-* Display meaningful messages for network failures.
-* Provide retry options wherever appropriate.
-* Use Axios interceptors for common authentication and error-handling scenarios.
+- Handle HTTP errors like 400, 401, 403, 404, and 500.
+- Map backend validation errors to respective form fields.
+- Display meaningful messages for network failures.
+- Provide retry options wherever appropriate.
+- Use Axios interceptors for common authentication and error-handling scenarios.
 
 **3. Loading States**
 
@@ -1720,10 +1713,10 @@ For form submissions, I disable the submit button to prevent duplicate requests.
 
 My state management approach depends on the application's requirements.
 
-* For local component data, I use `useState`.
-* For shared application data, I use Redux Toolkit with separate slices.
-* For server-side data, I prefer RTK Query or similar caching approaches to avoid unnecessary API calls.
-* After create, update, or delete operations, I synchronize the UI with the latest server data.
+- For local component data, I use `useState`.
+- For shared application data, I use Redux Toolkit with separate slices.
+- For server-side data, I prefer RTK Query or similar caching approaches to avoid unnecessary API calls.
+- After create, update, or delete operations, I synchronize the UI with the latest server data.
 
 I also use `AbortController` to cancel unnecessary API requests and prevent race conditions when components unmount or request parameters change.
 
@@ -1774,17 +1767,17 @@ Key Pillars to Highlight in Follow-Up Questions
 
 If the interviewer probes deeper into your deployment architecture, you can expand with these details:
 • CI Quality Gates (Shift-Left Verification):
- • Static Analysis: ESLint, Prettier, and TypeScript (tsc --noEmit) run first for fast feedback.
- • Automated Testing: Unit and component tests (Jest / React Testing Library) run on every PR; heavier E2E suites (Playwright / Cypress) run on merge to staging.
- • Build Verification: Running npm run build in CI ensures no broken imports or bundling errors reach deployment branches.
+• Static Analysis: ESLint, Prettier, and TypeScript (tsc --noEmit) run first for fast feedback.
+• Automated Testing: Unit and component tests (Jest / React Testing Library) run on every PR; heavier E2E suites (Playwright / Cypress) run on merge to staging.
+• Build Verification: Running npm run build in CI ensures no broken imports or bundling errors reach deployment branches.
 • Environment Promotion ("Build Once, Deploy Anywhere"):
- • Avoid rebuilding separate artifacts for each environment when possible, or strictly manage VITE_/ REACT_APP_ environment variables via CI secrets rather than committing .env files.
- • Keep sensitive secrets strictly on the backend—never expose private keys in client-side React bundles.
+• Avoid rebuilding separate artifacts for each environment when possible, or strictly manage VITE*/ REACT_APP* environment variables via CI secrets rather than committing .env files.
+• Keep sensitive secrets strictly on the backend—never expose private keys in client-side React bundles.
 • Cloud Hosting & Caching Strategy:
- • Static + CDN Architecture: Upload dist/ or build/ artifacts to AWS S3 + CloudFront, Azure Static Web Apps, or GCP Cloud Storage + Cloud CDN.
- • Cache Control Headers: Set Cache-Control: public, max-age=31536000, immutable on content-hashed JS/CSS chunks (main.[hash].js), and Cache-Control: no-cache on index.html so browsers always fetch the latest manifest.
+• Static + CDN Architecture: Upload dist/ or build/ artifacts to AWS S3 + CloudFront, Azure Static Web Apps, or GCP Cloud Storage + Cloud CDN.
+• Cache Control Headers: Set Cache-Control: public, max-age=31536000, immutable on content-hashed JS/CSS chunks (main.[hash].js), and Cache-Control: no-cache on index.html so browsers always fetch the latest manifest.
 • Zero-Downtime & Rollbacks:
- • Use immutable versioned S3 prefixes or atomic platform deployments so switching traffic is instantaneous, and rolling back to a previous release takes seconds if monitoring (e.g., Sentry) flags a spike in runtime errors.
+• Use immutable versioned S3 prefixes or atomic platform deployments so switching traffic is instantaneous, and rolling back to a previous release takes seconds if monitoring (e.g., Sentry) flags a spike in runtime errors.
 Would you like to:
 • Dictate your own version of this answer so I can refine it into your natural voice?
 • Tailor the cloud stack to a specific provider you've used (such as AWS, Azure, GCP, or Vercel/Netlify)?
@@ -1799,10 +1792,10 @@ My approach involves the following steps:
 
 ### **1. Source Code Management**
 
-* We maintain source code in GitHub or Bitbucket.
-* Developers work on feature branches and raise pull requests.
-* Before merging, we perform code reviews and check coding standards.
-* Once approved, changes are merged into the respective development or release branches.
+- We maintain source code in GitHub or Bitbucket.
+- Developers work on feature branches and raise pull requests.
+- Before merging, we perform code reviews and check coding standards.
+- Once approved, changes are merged into the respective development or release branches.
 
 ### **2. Continuous Integration (CI)**
 
@@ -1810,11 +1803,11 @@ Whenever code is pushed or a pull request is created, the CI pipeline gets trigg
 
 Typical steps include:
 
-* Install dependencies using `npm install` or `npm ci`.
-* Run ESLint for code quality.
-* Execute unit tests using Jest and React Testing Library.
-* Generate the optimized React production build using `npm run build`.
-* Validate the build and ensure there are no compilation errors.
+- Install dependencies using `npm install` or `npm ci`.
+- Run ESLint for code quality.
+- Execute unit tests using Jest and React Testing Library.
+- Generate the optimized React production build using `npm run build`.
+- Validate the build and ensure there are no compilation errors.
 
 ### **3. React Production Build**
 
@@ -1828,10 +1821,10 @@ npm run build
 
 The build generates static assets such as:
 
-* `index.html`
-* JavaScript bundles
-* CSS files
-* Images and other static assets
+- `index.html`
+- JavaScript bundles
+- CSS files
+- Images and other static assets
 
 These files are optimized and ready to be deployed to a web server or cloud storage.
 
@@ -1856,9 +1849,9 @@ Once the build and testing stages are successful, the pipeline deploys the React
 
 Depending on the infrastructure, we can deploy using:
 
-* **AWS:** S3 + CloudFront.
-* **Azure:** Azure Static Web Apps or Azure Storage Static Website.
-* **GCP:** Cloud Storage + Cloud CDN.
+- **AWS:** S3 + CloudFront.
+- **Azure:** Azure Static Web Apps or Azure Storage Static Website.
+- **GCP:** Cloud Storage + Cloud CDN.
 
 After deployment, we invalidate the CDN cache if required so users receive the latest application assets.
 
@@ -1866,12 +1859,12 @@ After deployment, we invalidate the CDN cache if required so users receive the l
 
 After deployment, I ensure:
 
-* The application loads successfully.
-* API integrations are working.
-* Routing and navigation work correctly.
-* No critical browser console errors occur.
-* Smoke tests pass.
-* The deployed version matches the expected release.
+- The application loads successfully.
+- API integrations are working.
+- Routing and navigation work correctly.
+- No critical browser console errors occur.
+- Smoke tests pass.
+- The deployed version matches the expected release.
 
 If any critical issue occurs, we follow a rollback strategy to restore the previous stable version.
 
@@ -1879,10 +1872,10 @@ If any critical issue occurs, we follow a rollback strategy to restore the previ
 
 We monitor frontend errors, application performance, and user experience using tools such as:
 
-* Google Lighthouse.
-* Browser monitoring.
-* CloudWatch or Azure Monitor.
-* Sentry for frontend error tracking.
+- Google Lighthouse.
+- Browser monitoring.
+- CloudWatch or Azure Monitor.
+- Sentry for frontend error tracking.
 
 ### **Real-world example**
 
@@ -1952,11 +1945,11 @@ My approach involves five major steps:
 
 Whenever developers push code or create a pull request in GitHub or Bitbucket, the Jenkins pipeline gets triggered.
 
-* Install dependencies using `npm ci`.
-* Run ESLint for code quality.
-* Execute unit tests using Jest and React Testing Library.
-* Generate an optimized production build using `npm run build`.
-* Publish the verified build artifacts.
+- Install dependencies using `npm ci`.
+- Run ESLint for code quality.
+- Execute unit tests using Jest and React Testing Library.
+- Generate an optimized production build using `npm run build`.
+- Publish the verified build artifacts.
 
 This ensures that only tested and validated code moves forward.
 
@@ -1964,8 +1957,8 @@ This ensures that only tested and validated code moves forward.
 
 I use Docker with a multi-stage build approach.
 
-* First stage: Use a Node.js image to install dependencies and generate the React production build.
-* Second stage: Use a lightweight Nginx image to serve the static files.
+- First stage: Use a Node.js image to install dependencies and generate the React production build.
+- Second stage: Use a lightweight Nginx image to serve the static files.
 
 This reduces the final image size and ensures consistent deployment across environments.
 
@@ -1973,8 +1966,8 @@ This reduces the final image size and ensures consistent deployment across envir
 
 I have worked with AWS and Azure deployment approaches.
 
-* AWS: S3 and CloudFront for static hosting, and EC2/ECS for containerized deployments.
-* Azure: Azure App Service and Blob Storage, depending on the application architecture.
+- AWS: S3 and CloudFront for static hosting, and EC2/ECS for containerized deployments.
+- Azure: Azure App Service and Blob Storage, depending on the application architecture.
 
 I also configure caching strategies, such as long-term caching for hashed JavaScript and CSS assets and appropriate cache headers for `index.html`.
 
@@ -2056,10 +2049,10 @@ First, I understand the accessibility requirements based on WCAG 2.2 AA guidelin
 
 I focus on four key principles:
 
-* **Perceivable:** Content should be accessible through appropriate text alternatives, contrast, and captions.
-* **Operable:** Users should be able to navigate the application using a keyboard.
-* **Understandable:** Forms, labels, error messages, and navigation should be clear.
-* **Robust:** UI should work correctly with assistive technologies such as screen readers.
+- **Perceivable:** Content should be accessible through appropriate text alternatives, contrast, and captions.
+- **Operable:** Users should be able to navigate the application using a keyboard.
+- **Understandable:** Forms, labels, error messages, and navigation should be clear.
+- **Robust:** UI should work correctly with assistive technologies such as screen readers.
 
 ### **2. Build Accessible Reusable React Components**
 
@@ -2067,12 +2060,12 @@ I prefer implementing accessibility at the reusable component level so that impr
 
 For example:
 
-* Use semantic HTML elements such as `header`, `main`, `nav`, `button`, and `form`.
-* Provide meaningful `alt` text for images.
-* Associate form labels with inputs.
-* Implement keyboard navigation and visible focus indicators.
-* Use ARIA attributes only when native HTML semantics are insufficient.
-* Ensure modals, dropdowns, and menus support keyboard interaction.
+- Use semantic HTML elements such as `header`, `main`, `nav`, `button`, and `form`.
+- Provide meaningful `alt` text for images.
+- Associate form labels with inputs.
+- Implement keyboard navigation and visible focus indicators.
+- Use ARIA attributes only when native HTML semantics are insufficient.
+- Ensure modals, dropdowns, and menus support keyboard interaction.
 
 ### **3. Integrate Accessibility into Testing**
 
@@ -2080,11 +2073,11 @@ I include accessibility checks during development rather than waiting until the 
 
 Some tools I use are:
 
-* Axe DevTools for accessibility violations.
-* Lighthouse for accessibility audits.
-* React Testing Library for component behavior.
-* Keyboard-only testing for navigation.
-* Screen reader testing for important user journeys.
+- Axe DevTools for accessibility violations.
+- Lighthouse for accessibility audits.
+- React Testing Library for component behavior.
+- Keyboard-only testing for navigation.
+- Screen reader testing for important user journeys.
 
 ### **4. Balance Accessibility with Delivery Timelines**
 
@@ -2092,11 +2085,11 @@ When working with tight deadlines, I prioritize accessibility based on user impa
 
 For example:
 
-* First, address critical issues such as keyboard navigation, missing labels, and inaccessible forms.
-* Use reusable accessible components to avoid repeating the same implementation.
-* Include accessibility acceptance criteria in Jira stories.
-* Work closely with designers and QA to identify accessibility issues early.
-* Fix critical accessibility defects before release rather than postponing everything to a later sprint.
+- First, address critical issues such as keyboard navigation, missing labels, and inaccessible forms.
+- Use reusable accessible components to avoid repeating the same implementation.
+- Include accessibility acceptance criteria in Jira stories.
+- Work closely with designers and QA to identify accessibility issues early.
+- Fix critical accessibility defects before release rather than postponing everything to a later sprint.
 
 ### **5. Continuous Monitoring**
 
@@ -2162,10 +2155,10 @@ I use semantic HTML elements such as `header`, `main`, `nav`, `button`, and `for
 
 I ensure:
 
-* All interactive elements are keyboard accessible.
-* Proper tab navigation and visible focus indicators.
-* Meaningful labels for form controls.
-* Correct focus management for modals and multi-step forms.
+- All interactive elements are keyboard accessible.
+- Proper tab navigation and visible focus indicators.
+- Meaningful labels for form controls.
+- Correct focus management for modals and multi-step forms.
 
 **2. Accessible Forms and Validation**
 
@@ -2181,10 +2174,10 @@ I prefer building accessibility into reusable React components and design system
 
 For example, using styled-components, I maintain consistent styling for:
 
-* Focus and hover states.
-* Disabled buttons and form controls.
-* Error and success messages.
-* Color contrast and typography.
+- Focus and hover states.
+- Disabled buttons and form controls.
+- Error and success messages.
+- Color contrast and typography.
 
 This avoids implementing accessibility separately for every feature.
 
@@ -2194,11 +2187,11 @@ I work closely with QA to validate accessibility throughout development.
 
 I use:
 
-* Jest and React Testing Library for component testing.
-* Axe for automated accessibility checks.
-* Lighthouse for accessibility audits.
-* Keyboard navigation and screen reader testing.
-* Visual regression testing to identify layout issues.
+- Jest and React Testing Library for component testing.
+- Axe for automated accessibility checks.
+- Lighthouse for accessibility audits.
+- Keyboard navigation and screen reader testing.
+- Visual regression testing to identify layout issues.
 
 I also participate in bug-bash sessions to identify and prioritize critical UI defects before release.
 
@@ -2254,25 +2247,25 @@ Architectural Breakdown (For Follow-Up Questions or Live Coding)
 
 If the interviewer asks you to expand on specific implementation details, walk through these four layers:
 • 1. Centralized State vs. Per-Step Local State
- • Keep a single master formData object in a parent container (via FormProvider in React Hook Form, useReducer, or Redux) rather than separate unmounted component states.
- • When a user clicks Back, previous inputs remain pre-populated without extra syncing logic.
+• Keep a single master formData object in a parent container (via FormProvider in React Hook Form, useReducer, or Redux) rather than separate unmounted component states.
+• When a user clicks Back, previous inputs remain pre-populated without extra syncing logic.
 • 2. Dynamic Conditional Logic (Branching Steps)
- • Define steps as a declarative configuration array with an optional shouldRender(formData) predicate:javascript
+• Define steps as a declarative configuration array with an optional shouldRender(formData) predicate:javascript
 const ALL_STEPS = [
-  { id: 'account', component: AccountStep, schema: accountSchema },
-  { id: 'business', component: BusinessStep, schema: businessSchema, shouldRender: (data) => data.accountType === 'business' },
-  { id: 'review', component: ReviewStep, schema: reviewSchema },
+{ id: 'account', component: AccountStep, schema: accountSchema },
+{ id: 'business', component: BusinessStep, schema: businessSchema, shouldRender: (data) => data.accountType === 'business' },
+{ id: 'review', component: ReviewStep, schema: reviewSchema },
 ];
 const activeSteps = ALL_STEPS.filter((step) => !step.shouldRender || step.shouldRender(formData));
 Use code with caution.
- • Crucial edge case: If a user switches from "business" back to "personal", prune or omit skipped step fields on final submission so stale conditional data isn't sent to the API.
+• Crucial edge case: If a user switches from "business" back to "personal", prune or omit skipped step fields on final submission so stale conditional data isn't sent to the API.
 • 3. Per-Step & Cross-Step Validation
- • Run trigger() (in React Hook Form) or validate against the current step's Zod/Yup schema before incrementing currentStepIndex.
- • On the final Review & Submit step, run a full-schema validation across all active steps before firing the POST request.
+• Run trigger() (in React Hook Form) or validate against the current step's Zod/Yup schema before incrementing currentStepIndex.
+• On the final Review & Submit step, run a full-schema validation across all active steps before firing the POST request.
 • 4. Resilience, Accessibility & Edge Cases
- • Persistence: Sync draft progress to sessionStorage (or URL ?step=) so accidental refreshes don't frustrate users.
- • Double-Submit Protection: Disable the Submit/Next buttons while isSubmitting is true.
- • Accessibility: Move focus to the new step heading on step transitions and update a progress indicator (aria-current="step").
+• Persistence: Sync draft progress to sessionStorage (or URL ?step=) so accidental refreshes don't frustrate users.
+• Double-Submit Protection: Disable the Submit/Next buttons while isSubmitting is true.
+• Accessibility: Move focus to the new step heading on step transitions and update a progress indicator (aria-current="step").
 Would you like to:
 • Dictate your own version of this answer so I can polish it into your natural voice?
 • Walk through a live-coding skeleton of this wizard pattern using React Hook Form + Zod or plain React (useReducer)?
@@ -2291,11 +2284,11 @@ First, I understand the business requirements and divide the form into logical s
 
 For example, consider a customer onboarding form:
 
-* Step 1: Personal Information.
-* Step 2: Employment Details.
-* Step 3: Financial Information.
-* Step 4: Document Upload.
-* Step 5: Review and Submit.
+- Step 1: Personal Information.
+- Step 2: Employment Details.
+- Step 3: Financial Information.
+- Step 4: Document Upload.
+- Step 5: Review and Submit.
 
 I maintain the current step using React state.
 
@@ -2326,10 +2319,10 @@ I validate each step before allowing the user to proceed.
 
 For example:
 
-* Personal details: Name and email are required.
-* Employment details: Employment type is required.
-* Financial details: Income must be a valid positive number.
-* Documents: Required documents must be uploaded.
+- Personal details: Name and email are required.
+- Employment details: Employment type is required.
+- Financial details: Income must be a valid positive number.
+- Documents: Required documents must be uploaded.
 
 I generally use React Hook Form with Yup or Zod for schema-based validation.
 
@@ -2341,36 +2334,40 @@ This is an important part of real-world multi-step forms.
 
 For example, in an employment form:
 
-* If employment type is **Salaried**, display company name, designation, and salary.
-* If employment type is **Self-employed**, display business name and annual turnover.
-* If the user selects **Unemployed**, skip employment-related fields.
+- If employment type is **Salaried**, display company name, designation, and salary.
+- If employment type is **Self-employed**, display business name and annual turnover.
+- If the user selects **Unemployed**, skip employment-related fields.
 
 I implement this using conditional rendering in React.
 
-```jsx
-{formData.employmentType === "Salaried" && (
-  <>
+```js
+{
+  formData.employmentType === "Salaried" && (
+    <>
+      <input
+        placeholder="Company Name"
+        value={formData.companyName}
+        onChange={handleChange}
+      />
+
+      <input
+        placeholder="Monthly Salary"
+        value={formData.monthlyIncome}
+        onChange={handleChange}
+      />
+    </>
+  );
+}
+
+{
+  formData.employmentType === "Self-employed" && (
     <input
-      placeholder="Company Name"
-      value={formData.companyName}
+      placeholder="Business Name"
+      value={formData.businessName}
       onChange={handleChange}
     />
-
-    <input
-      placeholder="Monthly Salary"
-      value={formData.monthlyIncome}
-      onChange={handleChange}
-    />
-  </>
-)}
-
-{formData.employmentType === "Self-employed" && (
-  <input
-    placeholder="Business Name"
-    value={formData.businessName}
-    onChange={handleChange}
-  />
-)}
+  );
+}
 ```
 
 I also make sure hidden fields are not accidentally included in validation or the final API payload when they are no longer applicable.
@@ -2381,10 +2378,10 @@ I implement Next and Previous buttons.
 
 Before moving to the next step:
 
-* Validate the current step.
-* Display validation errors if any.
-* Move to the next step only when validation succeeds.
-* Preserve previously entered information when navigating backward.
+- Validate the current step.
+- Display validation errors if any.
+- Move to the next step only when validation succeeds.
+- Preserve previously entered information when navigating backward.
 
 I also implement a progress indicator so users understand how many steps are remaining.
 
@@ -2398,11 +2395,11 @@ The user can review and edit information before final submission.
 
 On submission:
 
-* Perform final validation.
-* Transform the form data into the required API payload.
-* Call the backend API using Axios or Fetch.
-* Show a loading indicator and prevent duplicate submissions.
-* Display success or error messages based on the API response.
+- Perform final validation.
+- Transform the form data into the required API payload.
+- Call the backend API using Axios or Fetch.
+- Show a loading indicator and prevent duplicate submissions.
+- Display success or error messages based on the API response.
 
 For important transactions, I also handle duplicate submission protection and server-side validation.
 
@@ -2488,9 +2485,9 @@ I implement conditional steps based on user selections or business requirements.
 
 For example, in a banking onboarding application:
 
-* If the customer selects Salaried, I display company and salary details.
-* If the customer selects Self-employed, I display business and annual turnover details.
-* Based on the selection, I dynamically determine which steps should be displayed or skipped.
+- If the customer selects Salaried, I display company and salary details.
+- If the customer selects Self-employed, I display business and annual turnover details.
+- Based on the selection, I dynamically determine which steps should be displayed or skipped.
 
 I keep these conditions in a centralized configuration or workflow logic instead of spreading multiple `if/else` conditions across components.
 
@@ -2498,9 +2495,9 @@ I keep these conditions in a centralized configuration or workflow logic instead
 
 I follow a layered validation approach:
 
-* Field-level validation on change or blur.
-* Step-level validation when clicking Next.
-* Final validation before submission.
+- Field-level validation on change or blur.
+- Step-level validation when clicking Next.
+- Final validation before submission.
 
 If validation fails, I display errors against the respective fields and automatically focus the first invalid field.
 
@@ -2512,11 +2509,11 @@ For complex wizards, I focus on avoiding unnecessary re-renders.
 
 I use:
 
-* `React.memo` for reusable step components where beneficial.
-* `useCallback` for stable event handlers when needed.
-* `useMemo` for expensive derived calculations.
-* Conditional rendering to render only the active step.
-* Virtualization for large lists where necessary.
+- `React.memo` for reusable step components where beneficial.
+- `useCallback` for stable event handlers when needed.
+- `useMemo` for expensive derived calculations.
+- Conditional rendering to render only the active step.
+- Virtualization for large lists where necessary.
 
 **5. Testing and Reliability**
 
@@ -2575,18 +2572,18 @@ Key Pillars to Highlight in Follow-Up Questions
 
 If the interviewer probes deeper into your testing trade-offs or tooling, you can expand with these details:
 • Unit Testing (Fast & Isolated):
- • Target: Utility functions, state reducers, payload serializers/deserializers, and complex conditional logic.
- • Rule of thumb: Avoid testing internal React component state or private methods—if a refactor breaks a test without changing user behavior, the test was too coupled to implementation.
+• Target: Utility functions, state reducers, payload serializers/deserializers, and complex conditional logic.
+• Rule of thumb: Avoid testing internal React component state or private methods—if a refactor breaks a test without changing user behavior, the test was too coupled to implementation.
 • Component & Integration Testing (Highest ROI):
- • Tools: React Testing Library + MSW (Mock Service Worker).
- • Why MSW stands out: Unlike mocking axios or fetch directly, MSW intercepts requests at the network level, testing your actual API client, error normalizers, and caching layer simultaneously.
- • Accessibility bonus: Querying via getByRole and getByLabelText naturally enforces semantic HTML and WCAG compliance.
+• Tools: React Testing Library + MSW (Mock Service Worker).
+• Why MSW stands out: Unlike mocking axios or fetch directly, MSW intercepts requests at the network level, testing your actual API client, error normalizers, and caching layer simultaneously.
+• Accessibility bonus: Querying via getByRole and getByLabelText naturally enforces semantic HTML and WCAG compliance.
 • End-to-End (E2E) Testing (Critical Paths Only):
- • Tools: Playwright / Cypress (plus API contract verification with tools like Karate where applicable).
- • Scope: Keep E2E suites lean and focused on high-risk revenue or compliance flows (login, onboarding wizards, payments) so CI pipelines stay fast and flake-free.
+• Tools: Playwright / Cypress (plus API contract verification with tools like Karate where applicable).
+• Scope: Keep E2E suites lean and focused on high-risk revenue or compliance flows (login, onboarding wizards, payments) so CI pipelines stay fast and flake-free.
 • Visual Regression Testing (UI Fidelity & Compliance):
- • Tools: Storybook + Chromatic, Percy, or Playwright toHaveScreenshot().
- • Use Cases: Validating responsive breakpoints, design system primitives, and strict legal or financial disclosures where minor CSS shifts could obscure required text.
+• Tools: Storybook + Chromatic, Percy, or Playwright toHaveScreenshot().
+• Use Cases: Validating responsive breakpoints, design system primitives, and strict legal or financial disclosures where minor CSS shifts could obscure required text.
 Would you like to:
 • Dictate your own version of this answer so I can polish it into your natural voice?
 • Review common React testing interview questions (such as how to avoid flaky async tests, mocking strategies, or testing custom hooks)?
@@ -2607,11 +2604,11 @@ I use Jest and React Testing Library to test individual functions, hooks, and co
 
 My focus is on:
 
-* Testing component rendering and user interactions.
-* Validating props and state changes.
-* Testing custom hooks and utility functions.
-* Handling loading, error, and empty states.
-* Testing conditional rendering and form validations.
+- Testing component rendering and user interactions.
+- Validating props and state changes.
+- Testing custom hooks and utility functions.
+- Handling loading, error, and empty states.
+- Testing conditional rendering and form validations.
 
 For example, if I have a reusable Login component, I test whether the input fields render correctly, validation messages appear, and the login callback is triggered when the user submits valid credentials.
 
@@ -2621,12 +2618,12 @@ Integration testing verifies whether multiple components and application layers 
 
 I focus on:
 
-* API integration and response handling.
-* Parent-child component communication.
-* Redux state synchronization.
-* Form submission and validation workflows.
-* Routing and navigation.
-* Authentication and authorization flows.
+- API integration and response handling.
+- Parent-child component communication.
+- Redux state synchronization.
+- Form submission and validation workflows.
+- Routing and navigation.
+- Authentication and authorization flows.
 
 I use Jest, React Testing Library, and MSW (Mock Service Worker) to mock backend API responses and test different scenarios without depending on an actual backend.
 
@@ -2657,10 +2654,10 @@ Visual regression testing helps identify unintended UI changes after code modifi
 
 I use tools such as:
 
-* Storybook for component previews.
-* Chromatic for visual comparisons.
-* Percy for screenshot-based visual testing.
-* Playwright screenshot comparisons where appropriate.
+- Storybook for component previews.
+- Chromatic for visual comparisons.
+- Percy for screenshot-based visual testing.
+- Playwright screenshot comparisons where appropriate.
 
 For example, if a developer changes a reusable button or navigation component, visual testing helps identify unexpected changes in spacing, colors, typography, or alignment.
 
@@ -2742,10 +2739,10 @@ This ensures the application works functionally and visually before production r
 
 **Senior-level tip:** Remember this distinction:
 
-* Unit testing: Does an individual component work?
-* Integration testing: Do different parts work together?
-* E2E testing: Does the complete user journey work?
-* Visual regression: Does the UI still look as expected?
+- Unit testing: Does an individual component work?
+- Integration testing: Do different parts work together?
+- E2E testing: Does the complete user journey work?
+- Visual regression: Does the UI still look as expected?
 
 One important point: I would avoid claiming 100% test coverage. Focus on meaningful coverage of critical business logic and user journeys.
 
@@ -2765,11 +2762,11 @@ I use Jest and React Testing Library to test individual React components, custom
 
 My focus includes:
 
-* Component rendering and user interactions.
-* Props and state changes.
-* Redux reducers and selectors.
-* Form validations and conditional rendering.
-* Loading, error, and empty states.
+- Component rendering and user interactions.
+- Props and state changes.
+- Redux reducers and selectors.
+- Form validations and conditional rendering.
+- Loading, error, and empty states.
 
 I focus on testing actual user behavior rather than implementation details.
 
@@ -2789,12 +2786,12 @@ For complete business workflows, I use Playwright.
 
 For example, in a banking application, I test the complete customer journey:
 
-* User login and authentication.
-* Navigation to the dashboard.
-* Viewing account information.
-* Applying transaction filters.
-* Submitting a transaction.
-* Verifying the final response.
+- User login and authentication.
+- Navigation to the dashboard.
+- Viewing account information.
+- Applying transaction filters.
+- Submitting a transaction.
+- Verifying the final response.
 
 For legacy applications requiring specific cross-browser coverage, I also work with Selenium.
 
@@ -2804,10 +2801,10 @@ Visual regression testing is important because functional tests alone cannot ide
 
 I have worked with custom visual snapshot testing approaches to compare screenshots and identify:
 
-* Spacing and alignment issues.
-* Font and typography differences.
-* Component layout changes.
-* Responsive design regressions.
+- Spacing and alignment issues.
+- Font and typography differences.
+- Component layout changes.
+- Responsive design regressions.
 
 For compliance-sensitive screens, this is particularly important because even small visual changes can affect the presentation of important information.
 
@@ -2851,7 +2848,7 @@ Consider a financial application with a customer onboarding workflow.
 
 **One important technical distinction:** Karate is primarily used for API and service-level testing, while React Testing Library with MSW is more appropriate for testing frontend integration with mocked APIs. This distinction will help you answer follow-up questions accurately.
 
-******************************
+---
 
 Describe your CI/CD approach with Docker, Jenkins, AWS, and Azure for faster, dependable deployment.
 
@@ -2861,9 +2858,9 @@ My CI/CD approach treats **Docker as the immutable build contract**, **Jenkins a
 
 ## 1. Core Principles
 
-* **Build once, promote everywhere:** Compile TypeScript/React, run tests, and package one versioned Docker image tagged with the Git SHA (and release tag); never rebuild inside target environments.
-* **Fast, gated stages:** Fail fast on lint/type/unit checks before spending time on heavier E2E, visual-regression, or container-scan steps.
-* **Safe rollouts & fast recovery:** Combine immutable artifacts, health checks, canary/progressive traffic shifts, and one-click or automated rollbacks.
+- **Build once, promote everywhere:** Compile TypeScript/React, run tests, and package one versioned Docker image tagged with the Git SHA (and release tag); never rebuild inside target environments.
+- **Fast, gated stages:** Fail fast on lint/type/unit checks before spending time on heavier E2E, visual-regression, or container-scan steps.
+- **Safe rollouts & fast recovery:** Combine immutable artifacts, health checks, canary/progressive traffic shifts, and one-click or automated rollbacks.
 
 ---
 
@@ -2885,14 +2882,14 @@ My CI/CD approach treats **Docker as the immutable build contract**, **Jenkins a
 | **Secrets & Config**        | Secrets Manager / Parameter Store                         | Key Vault                                                  | Short-lived OIDC/federated auth; zero secrets in images |
 | **Rollout & Observability** | Blue/green or weighted ALB/canary shifts + CloudWatch/RUM | Traffic splitting / slot swaps + App Insights/RUM          | Automated rollback on error-rate or latency breaches    |
 
-* **Frontend-specific note:** For React apps, keep runtime config externalized (or injected at container/edge startup) and use content-hashed asset filenames with short HTML cache TTLs so deploys don't strand users on stale chunks.
+- **Frontend-specific note:** For React apps, keep runtime config externalized (or injected at container/edge startup) and use content-hashed asset filenames with short HTML cache TTLs so deploys don't strand users on stale chunks.
 
 ---
 
 ## 4. Reliability & Speed Safeguards
 
-* **Jenkins hygiene:** Declarative `Jenkinsfile`, agent labels for containerized builds, build/dependency caches, parallelized test stages, and concurrency locks per branch/environment.
-* **Drift elimination:** Pin tool/Node versions, run deterministic lockfile installs, and keep local/CI container parity so "works on my machine" disappears.
+- **Jenkins hygiene:** Declarative `Jenkinsfile`, agent labels for containerized builds, build/dependency caches, parallelized test stages, and concurrency locks per branch/environment.
+- **Drift elimination:** Pin tool/Node versions, run deterministic lockfile installs, and keep local/CI container parity so "works on my machine" disappears.
 
 ---
 
@@ -2906,36 +2903,36 @@ I follow an automated CI/CD approach to make application deployments faster, con
 
 **1. Continuous Integration (CI) – Jenkins**
 
-* Whenever a developer pushes code to Git, Jenkins automatically triggers the pipeline.
-* It checks out the latest code, installs dependencies, and runs linting and unit tests using Jest and React Testing Library.
-* It performs code quality checks and ensures that the build is successful.
+- Whenever a developer pushes code to Git, Jenkins automatically triggers the pipeline.
+- It checks out the latest code, installs dependencies, and runs linting and unit tests using Jest and React Testing Library.
+- It performs code quality checks and ensures that the build is successful.
 
 **2. Docker – Containerization**
 
-* I use Docker to containerize React and Node.js applications.
-* I create Docker images with all required dependencies and configurations.
-* This ensures consistency across development, testing, staging, and production environments.
+- I use Docker to containerize React and Node.js applications.
+- I create Docker images with all required dependencies and configurations.
+- This ensures consistency across development, testing, staging, and production environments.
 
 **3. Continuous Deployment (CD) – AWS / Azure**
 
-* Once the build and testing stages are successful, Jenkins creates and pushes Docker images to a container registry such as AWS ECR or Azure Container Registry.
-* The pipeline deploys the application to the target environment using services such as AWS ECS, EKS, or Azure Kubernetes Service.
-* I maintain separate configurations for development, QA, staging, and production.
+- Once the build and testing stages are successful, Jenkins creates and pushes Docker images to a container registry such as AWS ECR or Azure Container Registry.
+- The pipeline deploys the application to the target environment using services such as AWS ECS, EKS, or Azure Kubernetes Service.
+- I maintain separate configurations for development, QA, staging, and production.
 
 **4. Deployment Reliability and Monitoring**
 
-* I use environment variables and secure credentials to manage configuration.
-* I implement health checks and deployment validation.
-* If a deployment fails, I follow rollback strategies to restore the previous stable version.
-* I also monitor application logs, performance, and errors.
+- I use environment variables and secure credentials to manage configuration.
+- I implement health checks and deployment validation.
+- If a deployment fails, I follow rollback strategies to restore the previous stable version.
+- I also monitor application logs, performance, and errors.
 
 **5. Overall Benefits**
 
-* Reduces manual deployment effort.
-* Faster and more frequent releases.
-* Consistent deployments across environments.
-* Early detection of bugs through automated testing.
-* Improved deployment reliability and reduced downtime.
+- Reduces manual deployment effort.
+- Faster and more frequent releases.
+- Consistent deployments across environments.
+- Early detection of bugs through automated testing.
+- Improved deployment reliability and reduced downtime.
 
 ### **Real-world example**
 
@@ -2986,7 +2983,7 @@ Finally, I focus on deployment monitoring, logging, and troubleshooting. Since c
 
 **My suggestion:** Practice this answer in 2-minute format. Focus on explaining the actual deployment flow rather than memorizing individual tool definitions.
 
-*******************************************
+---
 
 How do you troubleshoot production UI defects quickly during the bug bash and the test jam?
 
@@ -2998,9 +2995,9 @@ During a bug bash or test jam, the biggest time-waster isn't fixing code—it's 
 
 Before opening an editor, make sure the defect is actually reproducible and bounded:
 
-* **Capture the minimum repro contract:** Exact URL/route, viewport size (desktop vs. mobile drawer), build/SHA version, user role/permissions, and exact sequence of actions.
-* **Grab live runtime context:** Browser console errors, failed network requests (status code, payload, response), and whether it happens on a cold reload vs. client-side navigation.
-* **Rule out environment/cache drift:** Test once in an incognito window or with cache disabled to confirm it isn't stale `index.html`, cached assets, or a local browser extension.
+- **Capture the minimum repro contract:** Exact URL/route, viewport size (desktop vs. mobile drawer), build/SHA version, user role/permissions, and exact sequence of actions.
+- **Grab live runtime context:** Browser console errors, failed network requests (status code, payload, response), and whether it happens on a cold reload vs. client-side navigation.
+- **Rule out environment/cache drift:** Test once in an incognito window or with cache disabled to confirm it isn't stale `index.html`, cached assets, or a local browser extension.
 
 ---
 
@@ -3015,29 +3012,28 @@ Narrow the bug down to one of four layers as fast as possible:
 | **Render / Lifecycle**     | React DevTools Profiler & Error Boundary stack           | Broken memo dependency, missing `key`, `useEffect` loop, lazy-chunk failure |
 | **Layout / CSS / A11y**    | Toggle styles / resize viewport / keyboard `Tab` through | Overflow clipping, z-index stacking, broken mobile reflow, lost focus trap  |
 
-* **If you can't spot it quickly:** Bisect the suspect commit range (`git bisect`) or compare against the last known-good build/Storybook state instead of reading hundreds of lines blindly.
+- **If you can't spot it quickly:** Bisect the suspect commit range (`git bisect`) or compare against the last known-good build/Storybook state instead of reading hundreds of lines blindly.
 
 ---
 
 ## 3. Triage & Fix at the Source
 
-* **Separate P0/P1 from noise:** Fix launch-blockers (broken core flows, data loss, severe layout/a11y lockouts) first; defer low-impact polish so high-risk fixes don't get squeezed.
-* **Fix the root cause, not the CSS/UI symptom:** If a field disappears because an API response or selector returned `undefined`, fix the contract or normalization layer rather than slapping a defensive `display: none` or hacky fallback over it.
-* **Prefer minimal blast-radius changes:** During a release window, keep fixes scoped and easy to review—avoid opportunistic refactors next to a hotfix.
+- **Separate P0/P1 from noise:** Fix launch-blockers (broken core flows, data loss, severe layout/a11y lockouts) first; defer low-impact polish so high-risk fixes don't get squeezed.
+- **Fix the root cause, not the CSS/UI symptom:** If a field disappears because an API response or selector returned `undefined`, fix the contract or normalization layer rather than slapping a defensive `display: none` or hacky fallback over it.
+- **Prefer minimal blast-radius changes:** During a release window, keep fixes scoped and easy to review—avoid opportunistic refactors next to a hotfix.
 
 ---
 
 ## 4. Close the Loop Immediately
 
-* **Attach a regression test to every fix:** Unit/RTL test for logic/state, Playwright/E2E assertion for multi-step flow integrity (reusing base page objects so tests stay fast to write), or a visual check for responsive/layout bugs.
-* **Share a crisp handoff note on the ticket:** Root cause, fix scope, PR link, and *exact verification steps* so QA can confirm in under a minute and move on.
+- **Attach a regression test to every fix:** Unit/RTL test for logic/state, Playwright/E2E assertion for multi-step flow integrity (reusing base page objects so tests stay fast to write), or a visual check for responsive/layout bugs.
+- **Share a crisp handoff note on the ticket:** Root cause, fix scope, PR link, and _exact verification steps_ so QA can confirm in under a minute and move on.
 
 ---
 
 ### 60-Second Spoken Interview Version
 
 > "During a bug bash or test jam, speed comes from disciplined isolation rather than jumping straight into the code. First, I lock down a minimal repro—route, viewport, user state, console errors, network payloads, and build SHA—while ruling out stale caches or extensions. Next, I bisect the failure layer using DevTools: network contract, Redux/React state, render lifecycle, or CSS and focus behavior, falling back to `git bisect` if the regression window isn't obvious. Once isolated, I fix the root cause with the smallest safe blast radius rather than patching symptoms, and prioritize strictly by user impact so critical flows get cleared first. Every fix ships with a targeted regression test—unit, visual, or E2E—and a crisp verification note so QA can re-test and close the loop fast."
->
 
 ### **Interview Answer: How do you troubleshoot production UI defects quickly during bug bash and test jam?**
 
@@ -3053,20 +3049,20 @@ I try to reproduce the issue locally or in the QA environment.
 
 I use Chrome DevTools to investigate the issue:
 
-* **Console:** Identify JavaScript errors and React rendering issues.
-* **Network:** Check failed API requests, response payloads, status codes, and API latency.
-* **Elements:** Inspect DOM structure, CSS conflicts, and responsive layout issues.
-* **Application:** Validate cookies, local storage, and session-related issues.
+- **Console:** Identify JavaScript errors and React rendering issues.
+- **Network:** Check failed API requests, response payloads, status codes, and API latency.
+- **Elements:** Inspect DOM structure, CSS conflicts, and responsive layout issues.
+- **Application:** Validate cookies, local storage, and session-related issues.
 
 **3. Identify the Root Cause**
 
 Based on the investigation, I check whether the issue is related to:
 
-* React component rendering or state management.
-* Incorrect API response or data mapping.
-* Redux state or asynchronous API handling.
-* CSS, browser compatibility, or responsive behavior.
-* Authentication, authorization, or session expiration.
+- React component rendering or state management.
+- Incorrect API response or data mapping.
+- Redux state or asynchronous API handling.
+- CSS, browser compatibility, or responsive behavior.
+- Authentication, authorization, or session expiration.
 
 **4. Prioritize and Fix Defects**
 
@@ -3080,10 +3076,10 @@ I coordinate with backend developers and QA whenever the issue involves API cont
 
 After implementing the fix:
 
-* I perform targeted unit and component testing using Jest and React Testing Library.
-* I validate API integration.
-* I perform regression testing around the impacted functionality.
-* I ask QA to retest the defect and verify the fix across relevant browsers and environments.
+- I perform targeted unit and component testing using Jest and React Testing Library.
+- I validate API integration.
+- I perform regression testing around the impacted functionality.
+- I ask QA to retest the defect and verify the fix across relevant browsers and environments.
 
 **6. Monitor and Prevent Recurrence**
 
@@ -3136,35 +3132,35 @@ Once the issue is resolved, I add or update automated test cases using Jest and 
 
 ### **What makes this answer senior-level?**
 
-* **System-level debugging:** You investigate the complete data and rendering flow.
-* **Redux expertise:** You understand selectors, derived state, and state consistency.
-* **API integration:** You validate payloads and API contracts.
-* **Team collaboration:** You divide responsibilities during bug bashes.
-* **Regression prevention:** You convert production defects into automated test cases.
+- **System-level debugging:** You investigate the complete data and rendering flow.
+- **Redux expertise:** You understand selectors, derived state, and state consistency.
+- **API integration:** You validate payloads and API contracts.
+- **Team collaboration:** You divide responsibilities during bug bashes.
+- **Regression prevention:** You convert production defects into automated test cases.
 
 **Interview tip:** Remember this sequence:
 
 Reproduce
 
- → 
+→
 
 Investigate
 
- → 
+→
 
 Root cause
 
- → 
+→
 
 Fix
 
- → 
+→
 
 Regression test
 
 This will help you explain the answer confidently without memorizing the entire paragraph.
 
-*********************************
+---
 
 How do you design a full stack react and a node tested architecture for scalability and ownership
 
@@ -3195,8 +3191,8 @@ platform/
 
 ```
 
-* **Clear ownership (`CODEOWNERS`):** Map `apps/web/src/features/<domain>`, `apps/api/src/modules/<domain>`, and `packages/contracts/src/<domain>` to the same product team. Shared packages (`ui`, `contracts`, `observability`) get platform/architecture reviewers.
-* **Enforced boundaries:** CI blocks cross-feature deep imports on the frontend and cross-module database/internal imports on the backend—communication happens only through public module interfaces or explicit events.
+- **Clear ownership (`CODEOWNERS`):** Map `apps/web/src/features/<domain>`, `apps/api/src/modules/<domain>`, and `packages/contracts/src/<domain>` to the same product team. Shared packages (`ui`, `contracts`, `observability`) get platform/architecture reviewers.
+- **Enforced boundaries:** CI blocks cross-feature deep imports on the frontend and cross-module database/internal imports on the backend—communication happens only through public module interfaces or explicit events.
 
 ---
 
@@ -3204,9 +3200,9 @@ platform/
 
 TypeScript alone doesn't protect runtime boundaries. Pair compile-time types with **runtime schema validation** (e.g., Zod or OpenAPI) in `packages/contracts`:
 
-* **Define once, validate at the edges:** Request params, query filters, response payloads, and standardized error envelopes (including HTTP status conventions such as `400`, `401`, `403`, `404`, `409`, `429` rate-limit responses).
-* **Zero silent drift:** Both the Node route handlers and React API client import the same schemas/types, so breaking API changes fail in CI during PR review rather than in production.
-* **Backward compatibility by default:** Add optional fields before deprecating old ones so frontend and backend deployments remain decoupled.
+- **Define once, validate at the edges:** Request params, query filters, response payloads, and standardized error envelopes (including HTTP status conventions such as `400`, `401`, `403`, `404`, `409`, `429` rate-limit responses).
+- **Zero silent drift:** Both the Node route handlers and React API client import the same schemas/types, so breaking API changes fail in CI during PR review rather than in production.
+- **Backward compatibility by default:** Add optional fields before deprecating old ones so frontend and backend deployments remain decoupled.
 
 ---
 
@@ -3221,7 +3217,7 @@ Keep the backend cleanly layered inside each domain module so business logic sta
 | **Repositories / Adapters** | SQL/ORM queries, Redis/cache, queues, external APIs                                                                               | Swappable I/O boundary with strict error mapping   |
 | **Middleware**              | AuthN/AuthZ, request IDs, structured logging, rate limiting (e.g., cooldown/hourly limits & `429` handling), global error handler | Standardized JSON error shape across all endpoints |
 
-* **Scalability readiness:** Keep Node services **stateless** so horizontal scaling behind a load balancer works seamlessly; move slow/long-running work (emails, exports, indexing) to background queues/workers rather than blocking the event loop.
+- **Scalability readiness:** Keep Node services **stateless** so horizontal scaling behind a load balancer works seamlessly; move slow/long-running work (emails, exports, indexing) to background queues/workers rather than blocking the event loop.
 
 ---
 
@@ -3229,16 +3225,16 @@ Keep the backend cleanly layered inside each domain module so business logic sta
 
 Mirror the backend domain structure inside `apps/web/src/features/<domain>/`:
 
-* **State ownership by source of truth:** Server cache in TanStack Query/RTK Query, shareable filters/steps in URL params, ephemeral UI in local state, and coordinated client workflows/normalized graphs (`Record<Id, Entity>`) in Redux Toolkit.
-* **Performance by default:** Route-level code splitting, virtualization for heavy lists/tables, selective memoization after profiling, and accessible responsive primitives from `packages/ui`.
-* **Resilient API integration:** Typed client wrappers with request cancellation (`AbortController`), graceful loading/error/rate-limit states, and scoped Error Boundaries per feature.
+- **State ownership by source of truth:** Server cache in TanStack Query/RTK Query, shareable filters/steps in URL params, ephemeral UI in local state, and coordinated client workflows/normalized graphs (`Record<Id, Entity>`) in Redux Toolkit.
+- **Performance by default:** Route-level code splitting, virtualization for heavy lists/tables, selective memoization after profiling, and accessible responsive primitives from `packages/ui`.
+- **Resilient API integration:** Typed client wrappers with request cancellation (`AbortController`), graceful loading/error/rate-limit states, and scoped Error Boundaries per feature.
 
 ---
 
 ## 5. Production Readiness & Observability
 
-* **Correlated tracing:** Pass a `requestId` / trace ID from React API requests through Node middleware into structured logs and database/external calls so debugging spans the whole stack.
-* **Independent CI/CD pipelines:** Use affected-package caching so backend-only changes don't rebuild the React app (and vice versa), containerized multi-stage Docker builds, and contract/E2E gates before progressive rollout.
+- **Correlated tracing:** Pass a `requestId` / trace ID from React API requests through Node middleware into structured logs and database/external calls so debugging spans the whole stack.
+- **Independent CI/CD pipelines:** Use affected-package caching so backend-only changes don't rebuild the React app (and vice versa), containerized multi-stage Docker builds, and contract/E2E gates before progressive rollout.
 
 ---
 
@@ -3259,19 +3255,19 @@ Key Architectural Pillars (For Follow-Up Deep Dives)
 
 If the interviewer asks you to expand on specific trade-offs around scalability or team ownership, highlight these four areas:
 • 1. Vertical Domain Ownership (Monorepo & Boundaries):
- • Feature-Sliced Architecture: Group code by business domain (e.g., features/billing, features/onboarding, features/reporting) rather than giant global components/ and controllers/ folders.
- • Clear Ownership: Use CODEOWNERS files so each squad owns its React feature module, Node service routes, database migrations, and automated test suites.
+• Feature-Sliced Architecture: Group code by business domain (e.g., features/billing, features/onboarding, features/reporting) rather than giant global components/ and controllers/ folders.
+• Clear Ownership: Use CODEOWNERS files so each squad owns its React feature module, Node service routes, database migrations, and automated test suites.
 • 2. Contract-First API Layer (Preventing Integration Drift):
- • Maintain a shared packages/contracts workspace containing TypeScript interfaces, Zod validation schemas, or generated OpenAPI clients.
- • Validate incoming payloads at the Node API gateway/middleware boundary and deserialize cleanly on the React client.
+• Maintain a shared packages/contracts workspace containing TypeScript interfaces, Zod validation schemas, or generated OpenAPI clients.
+• Validate incoming payloads at the Node API gateway/middleware boundary and deserialize cleanly on the React client.
 • 3. Frontend Scalability (React):
- • Code Splitting & Lazy Loading: Split bundles at route and heavy-feature boundaries (React.lazy + Suspense) to keep initial bundle sizes small as the app grows.
- • State Separation: Keep server state in a caching layer (TanStack Query / RTK Query) and restrict global state (Redux / Zustand) strictly to cross-cutting client state.
- • Shared UI Primitives: Publish a versioned Storybook component library so feature teams build consistently without duplicating CSS or accessibility logic.
+• Code Splitting & Lazy Loading: Split bundles at route and heavy-feature boundaries (React.lazy + Suspense) to keep initial bundle sizes small as the app grows.
+• State Separation: Keep server state in a caching layer (TanStack Query / RTK Query) and restrict global state (Redux / Zustand) strictly to cross-cutting client state.
+• Shared UI Primitives: Publish a versioned Storybook component library so feature teams build consistently without duplicating CSS or accessibility logic.
 • 4. Backend Scalability & Resilience (Node.js):
- • Layered Separation: Keep Express/Fastify route handlers thin (Controller → Service business logic → Repository data access) so business logic is easily unit-tested without HTTP overhead.
- • Stateless Compute & Async Processing: Store session/cache state in Redis so Node containers scale horizontally on ECS/Kubernetes, and offload long-running tasks (emails, PDF generation, webhooks) to worker queues (BullMQ / SQS).
- • Observability: Propagate correlation/trace IDs from the React client through Node services so distributed errors are easy to trace across logs.
+• Layered Separation: Keep Express/Fastify route handlers thin (Controller → Service business logic → Repository data access) so business logic is easily unit-tested without HTTP overhead.
+• Stateless Compute & Async Processing: Store session/cache state in Redis so Node containers scale horizontally on ECS/Kubernetes, and offload long-running tasks (emails, PDF generation, webhooks) to worker queues (BullMQ / SQS).
+• Observability: Propagate correlation/trace IDs from the React client through Node services so distributed errors are easy to trace across logs.
 Would you like to:
 • Dictate your own version of this answer so I can polish it into your natural voice?
 • Dive deeper into a specific part of the stack (such as monorepo vs. polyrepo trade-offs, Node.js database/caching patterns, or micro-frontends)?
@@ -3284,22 +3280,22 @@ I design full-stack applications around three key principles: **separation of co
 
 On the frontend, I follow a feature-based architecture rather than keeping all components in a common folder.
 
-* I organize code by business features, such as authentication, user management, dashboard, and transactions.
-* I keep reusable UI components separate from feature-specific components.
-* I use TypeScript interfaces and types to maintain consistent data structures.
-* I use custom hooks to separate business logic from UI rendering.
-* I use Redux Toolkit for shared application state and local component state for UI-specific requirements.
-* I use React Router for navigation and route-level lazy loading for better performance.
+- I organize code by business features, such as authentication, user management, dashboard, and transactions.
+- I keep reusable UI components separate from feature-specific components.
+- I use TypeScript interfaces and types to maintain consistent data structures.
+- I use custom hooks to separate business logic from UI rendering.
+- I use Redux Toolkit for shared application state and local component state for UI-specific requirements.
+- I use React Router for navigation and route-level lazy loading for better performance.
 
 **2. Backend Architecture – Node.js + TypeScript**
 
 On the backend, I follow a layered architecture to separate responsibilities.
 
-* **Routes:** Define API endpoints.
-* **Controllers:** Handle HTTP requests and responses.
-* **Services:** Contain business logic.
-* **Repositories:** Handle database interactions.
-* **Middleware:** Manage authentication, authorization, validation, and error handling.
+- **Routes:** Define API endpoints.
+- **Controllers:** Handle HTTP requests and responses.
+- **Services:** Contain business logic.
+- **Repositories:** Handle database interactions.
+- **Middleware:** Manage authentication, authorization, validation, and error handling.
 
 I use TypeScript interfaces and DTOs to maintain type safety across the backend.
 
@@ -3315,13 +3311,13 @@ I also validate incoming API requests using schema validation and ensure fronten
 
 For scalability, I focus on:
 
-* Reusable and modular React components.
-* Lazy loading and code splitting.
-* Efficient state management and avoiding unnecessary re-renders.
-* Node.js asynchronous processing and non-blocking operations.
-* Database indexing and optimized queries.
-* Caching frequently accessed data where appropriate.
-* Horizontal scaling through containerization and cloud infrastructure.
+- Reusable and modular React components.
+- Lazy loading and code splitting.
+- Efficient state management and avoiding unnecessary re-renders.
+- Node.js asynchronous processing and non-blocking operations.
+- Database indexing and optimized queries.
+- Caching frequently accessed data where appropriate.
+- Horizontal scaling through containerization and cloud infrastructure.
 
 **5. Clear Ownership and Maintainability**
 
@@ -3412,7 +3408,7 @@ Finally, I containerize applications using Docker multi-stage builds and automat
 
 These three points can take your answer from a good technical explanation to a strong senior-level architecture discussion.
 
-/******************************************************/
+/************\*\*************\*\*************\*\*************/
 
 Explain how you optimize React rendering performance using the hooks in complex wizard and heavy DOM scenario.
 In complex multi-step wizards and heavy DOM screens (such as large tables, nested trees, or dense dashboards), hooks work best as **render-isolation and scheduling boundaries**—not as blanket wrappers around every component. The goal is to stop keystrokes, step transitions, or row selections from re-rendering unrelated subtrees or blocking the main thread.
@@ -3432,19 +3428,19 @@ In complex multi-step wizards and heavy DOM screens (such as large tables, neste
 
 ## 2. Complex Wizard Optimization Patterns
 
-* **Keep step-local drafting out of root wizard state:** Store active field edits inside each step component (or a scoped form controller) and commit normalized payloads to the workflow store/Redux slice on step advance or blur.
-* **Memoize cross-step derived summaries (`useMemo`):** In a review/summary step reading normalized entities (`Record<Id, Entity>`), compute totals, completeness flags, and error maps with memoized selectors/hooks rather than re-running reducers inside render.
-* **Stabilize handlers passed to memoized step cards (`useCallback`):** When a wizard renders dozens of selectable cards or line items, pair `useCallback` (reading IDs via arguments or refs rather than closing over changing arrays) with `React.memo` on the card.
-* **Use `useRef` for non-visual coordination:** Track `AbortController` instances, previous focus triggers (for accessible drawer/step transitions), debounce timers, and latest callbacks without triggering re-renders.
-* **Defer non-blocking previews (`useTransition` / `useDeferredValue`):** Mark secondary previews (live tax/fee estimates, dependent rule checks, search facets) as non-urgent so the active control stays responsive.
+- **Keep step-local drafting out of root wizard state:** Store active field edits inside each step component (or a scoped form controller) and commit normalized payloads to the workflow store/Redux slice on step advance or blur.
+- **Memoize cross-step derived summaries (`useMemo`):** In a review/summary step reading normalized entities (`Record<Id, Entity>`), compute totals, completeness flags, and error maps with memoized selectors/hooks rather than re-running reducers inside render.
+- **Stabilize handlers passed to memoized step cards (`useCallback`):** When a wizard renders dozens of selectable cards or line items, pair `useCallback` (reading IDs via arguments or refs rather than closing over changing arrays) with `React.memo` on the card.
+- **Use `useRef` for non-visual coordination:** Track `AbortController` instances, previous focus triggers (for accessible drawer/step transitions), debounce timers, and latest callbacks without triggering re-renders.
+- **Defer non-blocking previews (`useTransition` / `useDeferredValue`):** Mark secondary previews (live tax/fee estimates, dependent rule checks, search facets) as non-urgent so the active control stays responsive.
 
 ---
 
 ## 3. Heavy DOM Scenario Patterns
 
-* **Pair normalized state with narrow selector hooks:** In a **File Explorer** or **Bullet Journal / task board**, store nodes/items in flat maps keyed by ID. A hook like `useNodeRow(nodeId)` should return only that node's primitive fields and selection boolean—never the entire `nodes` map.
-* **Avoid `useEffect` for derived DOM state:** Computing filtered rows or enabled actions in `useEffect` causes an extra render pass and stale-closure bugs. Compute in `useMemo` (or selectors) and keep `useEffect` strictly for external synchronization (subscriptions, DOM focus, abortable requests).
-* **Combine hooks with virtualization:** Hooks reduce *JS work*, while virtualization (`@tanstack/react-virtual`) caps *DOM nodes*. Memoized row renderers + stable callbacks only pay off when the list isn't dumping 5,000 nodes into the document at once.
+- **Pair normalized state with narrow selector hooks:** In a **File Explorer** or **Bullet Journal / task board**, store nodes/items in flat maps keyed by ID. A hook like `useNodeRow(nodeId)` should return only that node's primitive fields and selection boolean—never the entire `nodes` map.
+- **Avoid `useEffect` for derived DOM state:** Computing filtered rows or enabled actions in `useEffect` causes an extra render pass and stale-closure bugs. Compute in `useMemo` (or selectors) and keep `useEffect` strictly for external synchronization (subscriptions, DOM focus, abortable requests).
+- **Combine hooks with virtualization:** Hooks reduce _JS work_, while virtualization (`@tanstack/react-virtual`) caps _DOM nodes_. Memoized row renderers + stable callbacks only pay off when the list isn't dumping 5,000 nodes into the document at once.
 
 ---
 
@@ -3482,11 +3478,11 @@ I use `useRef` for values that need to persist between renders but do not need t
 
 For example:
 
-* Tracking previous values.
-* Managing timers and debounce references.
-* Accessing DOM elements.
-* Managing focus between wizard steps.
-* Storing mutable values that don't affect the UI.
+- Tracking previous values.
+- Managing timers and debounce references.
+- Accessing DOM elements.
+- Managing focus between wizard steps.
+- Storing mutable values that don't affect the UI.
 
 **5. useReducer – Manage Complex Wizard State**
 
@@ -3500,21 +3496,21 @@ Using a reducer makes state transitions predictable and keeps related update log
 
 When dealing with large DOM structures, I focus on:
 
-* Virtualization using libraries such as `react-window`.
-* Lazy rendering of wizard steps.
-* Debouncing search inputs.
-* Avoiding unnecessary DOM manipulations.
-* Using pagination or infinite scrolling for large datasets.
-* Keeping component trees shallow where practical.
+- Virtualization using libraries such as `react-window`.
+- Lazy rendering of wizard steps.
+- Debouncing search inputs.
+- Avoiding unnecessary DOM manipulations.
+- Using pagination or infinite scrolling for large datasets.
+- Keeping component trees shallow where practical.
 
 **7. Performance Measurement**
 
 I don't optimize based on assumptions. I use:
 
-* React DevTools Profiler to identify unnecessary renders.
-* Chrome Performance panel to investigate scripting, layout, and painting.
-* Lighthouse to measure overall page performance.
-* Web Vitals such as LCP, INP, and CLS to evaluate user experience.
+- React DevTools Profiler to identify unnecessary renders.
+- Chrome Performance panel to investigate scripting, layout, and painting.
+- Lighthouse to measure overall page performance.
+- Web Vitals such as LCP, INP, and CLS to evaluate user experience.
 
 ### **Real-world example: Complex financial planning wizard**
 
@@ -3528,10 +3524,10 @@ Personal details → Income → Assets → Goals → Review → Submit
 
 **Assets and Investments**
 
-* Property details
-* Mutual fund investments
-* Fixed deposits
-* Insurance policies
+- Property details
+- Mutual fund investments
+- Fixed deposits
+- Insurance policies
 
   Each step maintains its own form state, validation, and data requirements.
 
@@ -3549,9 +3545,9 @@ This ensures that changing one field doesn't cause the entire wizard or all inve
 
 ### **Example React code**
 
-```jsx
+```js
 const InvestmentList = React.memo(({ investments }) => {
-  return investments.map(item => (
+  return investments.map((item) => (
     <div key={item.id}>
       {item.name} - {item.amount}
     </div>
@@ -3563,13 +3559,11 @@ function Wizard({ investments }) {
   const [amount, setAmount] = useState(0);
 
   const totalInvestment = useMemo(() => {
-    return investments.reduce(
-      (total, item) => total + item.amount, 0
-    );
+    return investments.reduce((total, item) => total + item.amount, 0);
   }, [investments]);
 
   const handleNext = useCallback(() => {
-    setStep(prev => prev + 1);
+    setStep((prev) => prev + 1);
   }, []);
 
   return (
@@ -3578,15 +3572,13 @@ function Wizard({ investments }) {
 
       <InvestmentList investments={investments} />
 
-      <button onClick={handleNext}>
-        Next
-      </button>
+      <button onClick={handleNext}>Next</button>
     </>
   );
 }
 ```
 
-*Note: For very large lists, use virtualization rather than mapping every item. Also, `useMemo` and `useCallback` should be applied where profiling shows a benefit, not everywhere.*
+_Note: For very large lists, use virtualization rather than mapping every item. Also, `useMemo` and `useCallback` should be applied where profiling shows a benefit, not everywhere._
 
 ### **Important senior-level follow-up questions**
 
@@ -3652,7 +3644,7 @@ Finally, I monitor user-impacting metrics such as initial rendering time, intera
 
 **One important interview point:** Don't say `useMemo` and `useCallback` automatically prevent re-renders. They stabilize values and references; actual render reduction depends on component boundaries, dependencies, and memoization. This distinction is important in senior React interviews.
 
-************************************************************
+---
 
 How do you create a reusable React component library and ensure consistency using the Storybook and the styled-components?
 
@@ -3671,25 +3663,25 @@ Keep visual primitives separate from domain logic so apps can upgrade or consume
 | **Styled Components**     | `Button`, `Input`, `Modal`, `Table`                 | Wrap primitives with explicit variant props; zero business logic. |
 | **Composed Patterns**     | Filter bars, shells, confirm flows                  | Live in app `shared/` or a higher tier if cross-app.              |
 
-* **Strict public APIs (`index.ts`)**: Export only intended components, prop types, and theme contracts; block deep imports into internal styles or helpers.
-* **Prop ergonomics**: Prefer explicit variants and composable subcomponents over boolean-flag explosion (`isPrimaryOutlineCompact`).
+- **Strict public APIs (`index.ts`)**: Export only intended components, prop types, and theme contracts; block deep imports into internal styles or helpers.
+- **Prop ergonomics**: Prefer explicit variants and composable subcomponents over boolean-flag explosion (`isPrimaryOutlineCompact`).
 
 ---
 
 ## 2. `styled-components` Consistency Rules
 
-* **Semantic theme contract**: Augment `DefaultTheme` in TypeScript so components read semantic tokens (`theme.colors.surface`, `theme.space[4]`, `theme.radii.md`) rather than raw hex values or magic numbers.
-* **Transient props (`$`)**: Prefix style-only props with `$` (e.g., `$variant`, `$fullWidth`) so they never leak onto DOM elements or trigger React unknown-prop warnings.
-* **Guard against dynamic class/style churn**: Keep base styles static; map variants through small lookup objects or CSS variables so theme switches stay fast and predictable.
-* **Accessibility baked into styles**: Standardize `:focus-visible` rings, `prefers-reduced-motion` fallbacks, and coarse-pointer touch targets (`@media (pointer: coarse)`).
+- **Semantic theme contract**: Augment `DefaultTheme` in TypeScript so components read semantic tokens (`theme.colors.surface`, `theme.space[4]`, `theme.radii.md`) rather than raw hex values or magic numbers.
+- **Transient props (`$`)**: Prefix style-only props with `$` (e.g., `$variant`, `$fullWidth`) so they never leak onto DOM elements or trigger React unknown-prop warnings.
+- **Guard against dynamic class/style churn**: Keep base styles static; map variants through small lookup objects or CSS variables so theme switches stay fast and predictable.
+- **Accessibility baked into styles**: Standardize `:focus-visible` rings, `prefers-reduced-motion` fallbacks, and coarse-pointer touch targets (`@media (pointer: coarse)`).
 
 ---
 
 ## 3. Storybook as Living Documentation & Verification
 
-* **State-complete stories**: Document not just the default state, but **disabled, loading, error, empty, overflow/truncation, RTL/long-copy, and dark/theme variants**—plus responsive viewport args.
-* **Interaction tests (`play` functions)**: Verify real keyboard navigation (`Tab`, `Enter`, `Escape`), form validation feedback, and focus restoration inside Storybook so docs stay accurate as code evolves.
-* **Autodocs & prop contracts**: Pair TypeScript interfaces with clear JSDoc descriptions so consumers get accurate controls and usage notes.
+- **State-complete stories**: Document not just the default state, but **disabled, loading, error, empty, overflow/truncation, RTL/long-copy, and dark/theme variants**—plus responsive viewport args.
+- **Interaction tests (`play` functions)**: Verify real keyboard navigation (`Tab`, `Enter`, `Escape`), form validation feedback, and focus restoration inside Storybook so docs stay accurate as code evolves.
+- **Autodocs & prop contracts**: Pair TypeScript interfaces with clear JSDoc descriptions so consumers get accurate controls and usage notes.
 
 ---
 
@@ -3717,9 +3709,9 @@ First, I identify common UI patterns across the application and convert them int
 
 I organize components into different levels based on their responsibilities.
 
-* Basic components: Button, Input, Checkbox, Dropdown.
-* Composite components: Searchable Dropdown, Date Picker, Modal.
-* Layout components: Header, Sidebar, Navigation, Cards.
+- Basic components: Button, Input, Checkbox, Dropdown.
+- Composite components: Searchable Dropdown, Date Picker, Modal.
+- Layout components: Header, Sidebar, Navigation, Cards.
 
 I keep components independent of business-specific logic wherever possible so they can be reused across multiple modules.
 
@@ -3727,11 +3719,11 @@ I keep components independent of business-specific logic wherever possible so th
 
 I use Styled Components to maintain component-level styling and avoid CSS conflicts.
 
-* Define reusable theme variables for colors, typography, spacing, and breakpoints.
-* Use ThemeProvider to maintain consistent styling across the application.
-* Support different variants such as primary, secondary, and disabled.
-* Use props-based styling for dynamic UI requirements.
-* Maintain responsive behavior through reusable media queries.
+- Define reusable theme variables for colors, typography, spacing, and breakpoints.
+- Use ThemeProvider to maintain consistent styling across the application.
+- Support different variants such as primary, secondary, and disabled.
+- Use props-based styling for dynamic UI requirements.
+- Maintain responsive behavior through reusable media queries.
 
 This makes it easier to update the overall application design without modifying every component individually.
 
@@ -3741,11 +3733,11 @@ I use Storybook as a centralized environment to develop, test, and document reus
 
 For example, for a Button component, I create different stories covering:
 
-* Primary and secondary buttons.
-* Disabled and loading states.
-* Different sizes.
-* Icon buttons.
-* Different interaction scenarios.
+- Primary and secondary buttons.
+- Disabled and loading states.
+- Different sizes.
+- Icon buttons.
+- Different interaction scenarios.
 
 This helps developers, designers, and QA teams understand how each component should behave.
 
@@ -3755,12 +3747,12 @@ I define clear TypeScript interfaces for component props.
 
 For example, a reusable Button component can support properties such as:
 
-* `variant`
-* `size`
-* `disabled`
-* `loading`
-* `onClick`
-* `children`
+- `variant`
+- `size`
+- `disabled`
+- `loading`
+- `onClick`
+- `children`
 
 This provides type safety and prevents inconsistent component usage.
 
@@ -3776,12 +3768,12 @@ I maintain reusable components in a centralized shared library.
 
 I follow:
 
-* Consistent naming conventions.
-* Pull request reviews.
-* Semantic versioning.
-* Component documentation.
-* Backward compatibility.
-* Controlled library releases.
+- Consistent naming conventions.
+- Pull request reviews.
+- Semantic versioning.
+- Component documentation.
+- Backward compatibility.
+- Controlled library releases.
 
 This ensures different development teams can consume shared components without introducing inconsistent UI behavior.
 
@@ -3886,7 +3878,7 @@ Finally, I follow semantic versioning and controlled library releases to support
 
 That statement demonstrates senior-level engineering ownership.
 
-*************************************************
+---
 
 Describe your approach to building WCAG compliant UIs while meeting secure onboarding and accessibility requirements.
 
@@ -3896,10 +3888,10 @@ Building WCAG-compliant UIs inside a **secure onboarding flow** requires solving
 
 ## 1. WCAG Foundations Inside Multi-Step Onboarding
 
-* **Perceivable & readable hierarchy:** Semantic landmarks (`<main>`, `<form>`, `<fieldset>`/`<legend>`), logical heading levels, high-contrast semantic tokens (4.5:1+ text, 3:1+ UI boundaries/focus indicators), and `rem`/fluid layouts that survive **200%–400% reflow** without clipping steppers or CTAs.
-* **Operable keyboard & focus contracts:** Every step advance, back-navigation, OTP resend, and modal/drawer transition preserves logical `Tab` order, shows `:focus-visible` rings, uses ≥ 44×44 px touch targets on mobile, and announces step changes (`aria-current="step"` or polite live regions).
-* **Understandable forms & error recovery:** Explicit `<label>` bindings, `autocomplete` tokens (`one-time-code`, `tel`, `email`), inline field-level errors linked via `aria-invalid` and `aria-describedby`, and clear recovery paths (e.g., edit phone/email without losing the rest of the wizard).
-* **Robust, minimal ARIA:** Native HTML controls first; reserve ARIA for custom disclosures, progress indicators, or dynamic status announcements.
+- **Perceivable & readable hierarchy:** Semantic landmarks (`<main>`, `<form>`, `<fieldset>`/`<legend>`), logical heading levels, high-contrast semantic tokens (4.5:1+ text, 3:1+ UI boundaries/focus indicators), and `rem`/fluid layouts that survive **200%–400% reflow** without clipping steppers or CTAs.
+- **Operable keyboard & focus contracts:** Every step advance, back-navigation, OTP resend, and modal/drawer transition preserves logical `Tab` order, shows `:focus-visible` rings, uses ≥ 44×44 px touch targets on mobile, and announces step changes (`aria-current="step"` or polite live regions).
+- **Understandable forms & error recovery:** Explicit `<label>` bindings, `autocomplete` tokens (`one-time-code`, `tel`, `email`), inline field-level errors linked via `aria-invalid` and `aria-describedby`, and clear recovery paths (e.g., edit phone/email without losing the rest of the wizard).
+- **Robust, minimal ARIA:** Native HTML controls first; reserve ARIA for custom disclosures, progress indicators, or dynamic status announcements.
 
 ---
 
@@ -3917,9 +3909,9 @@ Building WCAG-compliant UIs inside a **secure onboarding flow** requires solving
 
 ## 3. Architecture & Verification Gates
 
-* **Shared primitives in the design system:** Standardize `FormField`, `OtpInput`, `InlineAlert`, and `StepHeader` with WCAG contracts baked in so product teams don't reinvent insecure or inaccessible inputs.
-* **Boundary-enforced security:** Pair client-side format/UX checks with server-side validation, cooldown timers, and HTTP 429 handling on the API edge; treat client checks purely as guidance.
-* **Automated + human verification:** Run React Testing Library role/label tests + `axe-core` checks on every onboarding step, Playwright keyboard/viewport flows (including `Escape`, paste, and error recovery), and periodic manual screen-reader + zoom audits on high-stakes screens.
+- **Shared primitives in the design system:** Standardize `FormField`, `OtpInput`, `InlineAlert`, and `StepHeader` with WCAG contracts baked in so product teams don't reinvent insecure or inaccessible inputs.
+- **Boundary-enforced security:** Pair client-side format/UX checks with server-side validation, cooldown timers, and HTTP 429 handling on the API edge; treat client checks purely as guidance.
+- **Automated + human verification:** Run React Testing Library role/label tests + `axe-core` checks on every onboarding step, Playwright keyboard/viewport flows (including `Escape`, paste, and error recovery), and periodic manual screen-reader + zoom audits on high-stakes screens.
 
 ---
 
@@ -3937,10 +3929,10 @@ My focus is to ensure that the application is accessible to all users while main
 
 I follow WCAG 2.2 guidelines, focusing on the four key principles:
 
-* **Perceivable:** Provide proper labels, alternative text for images, sufficient color contrast, and clear error messages.
-* **Operable:** Ensure all interactive elements are accessible through keyboard navigation, with visible focus indicators.
-* **Understandable:** Use consistent navigation, clear instructions, and meaningful validation messages.
-* **Robust:** Use semantic HTML and appropriate ARIA attributes to support screen readers and assistive technologies.
+- **Perceivable:** Provide proper labels, alternative text for images, sufficient color contrast, and clear error messages.
+- **Operable:** Ensure all interactive elements are accessible through keyboard navigation, with visible focus indicators.
+- **Understandable:** Use consistent navigation, clear instructions, and meaningful validation messages.
+- **Robust:** Use semantic HTML and appropriate ARIA attributes to support screen readers and assistive technologies.
 
 **2. Accessible React Component Development**
 
@@ -3948,23 +3940,23 @@ While building reusable React components, I ensure accessibility is part of the 
 
 For example:
 
-* Use semantic HTML elements such as buttons, forms, labels, and headings.
-* Associate form labels with their respective inputs.
-* Implement keyboard navigation for dropdowns, modals, and menus.
-* Manage focus correctly when opening and closing dialogs.
-* Use ARIA attributes only when native HTML semantics are insufficient.
+- Use semantic HTML elements such as buttons, forms, labels, and headings.
+- Associate form labels with their respective inputs.
+- Implement keyboard navigation for dropdowns, modals, and menus.
+- Manage focus correctly when opening and closing dialogs.
+- Use ARIA attributes only when native HTML semantics are insufficient.
 
 **3. Secure User Onboarding**
 
 For onboarding workflows, such as registration, login, and profile verification, I focus on security and accessibility together.
 
-* Use HTTPS for secure communication.
-* Implement JWT-based authentication with appropriate token handling.
-* Prefer secure, HttpOnly, Secure, and SameSite cookies for session tokens where the architecture supports them.
-* Validate user inputs on both frontend and backend.
-* Implement role-based access control.
-* Avoid exposing sensitive information in error messages or browser logs.
-* Provide accessible password validation and authentication feedback.
+- Use HTTPS for secure communication.
+- Implement JWT-based authentication with appropriate token handling.
+- Prefer secure, HttpOnly, Secure, and SameSite cookies for session tokens where the architecture supports them.
+- Validate user inputs on both frontend and backend.
+- Implement role-based access control.
+- Avoid exposing sensitive information in error messages or browser logs.
+- Provide accessible password validation and authentication feedback.
 
 **4. Accessible Form Validation**
 
@@ -3972,11 +3964,11 @@ In complex onboarding forms, I ensure validation errors are clearly communicated
 
 For example:
 
-* Display errors near the relevant input.
-* Use `aria-describedby` to associate error messages with form fields.
-* Use `aria-invalid` when an input contains invalid data.
-* Provide clear instructions instead of relying only on color.
-* Ensure users can navigate between fields and errors using a keyboard.
+- Display errors near the relevant input.
+- Use `aria-describedby` to associate error messages with form fields.
+- Use `aria-invalid` when an input contains invalid data.
+- Provide clear instructions instead of relying only on color.
+- Ensure users can navigate between fields and errors using a keyboard.
 
 **5. Testing and Validation**
 
@@ -4076,7 +4068,7 @@ I collaborate closely with designers, QA engineers, and other stakeholders durin
 
 **One important interview improvement:** Your strongest point is connecting accessibility with secure onboarding and regression testing. Don't present accessibility as only ARIA attributes or visual compliance. Explain how keyboard users, screen-reader users, and users correcting form errors can complete the entire business workflow independently.
 
-********************************************************
+---
 
 Give an example of designing a RESTful API with a MongoDB schema to support the complex UI requirement.
 
@@ -4086,10 +4078,10 @@ A strong full-stack example for a complex UI requirement is a **Workspace File E
 
 ## 1. Complex UI Requirements Driving the API & Schema
 
-* **Lazy tree expansion:** Expand one folder at a time (`parentId`), not all 50,000 nodes upfront.
-* **Fast sibling/search queries:** Filter by type/query and sort deterministically with cursor pagination (`nextCursor`).
-* **Concurrent edits & safe rollbacks:** `rename` / `move` / `delete` support optimistic UI updates with `version` (`If-Match` / `409 Conflict`) and idempotency keys.
-* **Multi-step share/approval wizard:** Draft permissions and reviewer steps persist server-side across reloads before final commit.
+- **Lazy tree expansion:** Expand one folder at a time (`parentId`), not all 50,000 nodes upfront.
+- **Fast sibling/search queries:** Filter by type/query and sort deterministically with cursor pagination (`nextCursor`).
+- **Concurrent edits & safe rollbacks:** `rename` / `move` / `delete` support optimistic UI updates with `version` (`If-Match` / `409 Conflict`) and idempotency keys.
+- **Multi-step share/approval wizard:** Draft permissions and reviewer steps persist server-side across reloads before final commit.
 
 ---
 
@@ -4151,7 +4143,7 @@ const WorkspaceNodeSchema = new Schema<IWorkspaceNode>(
     isDeleted: { type: Boolean, default: false },
     createdBy: { type: Schema.Types.ObjectId, required: true },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // Direct folder expansion + cursor pagination
@@ -4167,14 +4159,16 @@ WorkspaceNodeSchema.index({
 // Prevent duplicate sibling names within the same folder
 WorkspaceNodeSchema.index(
   { workspaceId: 1, parentId: 1, nameNormalized: 1 },
-  { unique: true, partialFilterExpression: { isDeleted: false } }
+  { unique: true, partialFilterExpression: { isDeleted: false } },
 );
 
 // Breadcrumb / subtree cascade & move checks
 WorkspaceNodeSchema.index({ workspaceId: 1, ancestors: 1 });
 
-export const WorkspaceNode = model<IWorkspaceNode>("WorkspaceNode", WorkspaceNodeSchema);
-
+export const WorkspaceNode = model<IWorkspaceNode>(
+  "WorkspaceNode",
+  WorkspaceNodeSchema,
+);
 ```
 
 ---
@@ -4228,16 +4222,27 @@ export async function patchWorkspaceNode(req: Request, res: Response) {
 
   if (parentId !== undefined) {
     if (parentId === nodeId) {
-      return res.status(400).json({ code: "INVALID_MOVE", message: "Cannot move node into itself" });
+      return res.status(400).json({
+        code: "INVALID_MOVE",
+        message: "Cannot move node into itself",
+      });
     }
     const parentDoc = parentId
-      ? await WorkspaceNode.findOne({ _id: parentId, workspaceId: wsId, isDeleted: false }).lean()
+      ? await WorkspaceNode.findOne({
+          _id: parentId,
+          workspaceId: wsId,
+          isDeleted: false,
+        }).lean()
       : null;
     if (parentId && !parentDoc) {
-      return res.status(404).json({ code: "PARENT_NOT_FOUND", message: "Target folder not found" });
+      return res
+        .status(404)
+        .json({ code: "PARENT_NOT_FOUND", message: "Target folder not found" });
     }
     setFields.parentId = parentDoc ? parentDoc._id : null;
-    setFields.ancestors = parentDoc ? [...parentDoc.ancestors, parentDoc._id] : [];
+    setFields.ancestors = parentDoc
+      ? [...parentDoc.ancestors, parentDoc._id]
+      : [];
   }
 
   update.$set = setFields;
@@ -4246,11 +4251,15 @@ export async function patchWorkspaceNode(req: Request, res: Response) {
   const updated = await WorkspaceNode.findOneAndUpdate(
     { _id: nodeId, workspaceId: wsId, isDeleted: false, version },
     update,
-    { new: true }
+    { new: true },
   ).lean();
 
   if (!updated) {
-    const exists = await WorkspaceNode.exists({ _id: nodeId, workspaceId: wsId, isDeleted: false });
+    const exists = await WorkspaceNode.exists({
+      _id: nodeId,
+      workspaceId: wsId,
+      isDeleted: false,
+    });
     return res.status(exists ? 409 : 404).json({
       code: exists ? "VERSION_CONFLICT" : "NOT_FOUND",
       message: exists
@@ -4262,15 +4271,14 @@ export async function patchWorkspaceNode(req: Request, res: Response) {
   res.setHeader("ETag", `"${updated.version}"`);
   return res.status(200).json({ data: updated });
 }
-
 ```
 
 ---
 
 ## 5. How This Connects Cleanly to the React UI
 
-* **Server-cache vs. tree state:** Fetch folder pages via TanStack Query/RTK Query keyed by `[wsId, parentId, filters, cursor]`; keep only active selections, drag-and-drop targets, and multi-step wizard drafts in normalized Redux slices.
-* **Why `ancestors` + `version` pay off:** Breadcrumbs render in one read, moving a folder stays atomic at the parent-pointer level (with a background job if deep subtree `ancestors` need backfilling), and `409 VERSION_CONFLICT` gives the React client a clean signal to reconcile stale optimistic updates.
+- **Server-cache vs. tree state:** Fetch folder pages via TanStack Query/RTK Query keyed by `[wsId, parentId, filters, cursor]`; keep only active selections, drag-and-drop targets, and multi-step wizard drafts in normalized Redux slices.
+- **Why `ancestors` + `version` pay off:** Breadcrumbs render in one read, moving a folder stays atomic at the parent-pointer level (with a background job if deep subtree `ancestors` need backfilling), and `409 VERSION_CONFLICT` gives the React client a clean signal to reconcile stale optimistic updates.
 
 ### **Interview Answer: Give an example of designing a RESTful API with a MongoDB schema to support complex UI requirements.**
 
@@ -4282,11 +4290,11 @@ I start by understanding the UI requirements and identifying the data relationsh
 
 Suppose the application has the following screens:
 
-* Customer dashboard showing total assets and liabilities.
-* Investment portfolio with filtering, sorting, and pagination.
-* Financial goals with progress tracking.
-* Transaction history with date-range filtering.
-* Investment details with historical performance.
+- Customer dashboard showing total assets and liabilities.
+- Investment portfolio with filtering, sorting, and pagination.
+- Financial goals with progress tracking.
+- Transaction history with date-range filtering.
+- Investment details with historical performance.
 
 I identify which data needs to be displayed together and which data should be fetched independently.
 
@@ -4396,11 +4404,11 @@ This is where API design becomes important.
 
 For example, the investment portfolio UI needs:
 
-* Total investment value.
-* Current market value.
-* Profit and loss.
-* Investment category filters.
-* Pagination and sorting.
+- Total investment value.
+- Current market value.
+- Profit and loss.
+- Investment category filters.
+- Pagination and sorting.
 
 Instead of making multiple API calls for every small UI section, I can provide a dashboard summary endpoint that uses MongoDB aggregation pipelines to calculate summary information efficiently.
 
@@ -4412,13 +4420,13 @@ I also create appropriate indexes on frequently queried fields such as `customer
 
 I implement:
 
-* JWT-based authentication and role-based authorization.
-* Request validation using Zod or Joi.
-* Consistent API response structures.
-* Centralized exception handling.
-* Pagination limits to prevent expensive queries.
-* Database indexes and query optimization.
-* Automated API contract and integration tests.
+- JWT-based authentication and role-based authorization.
+- Request validation using Zod or Joi.
+- Consistent API response structures.
+- Centralized exception handling.
+- Pagination limits to prevent expensive queries.
+- Database indexes and query optimization.
+- Automated API contract and integration tests.
 
 Example standardized response:
 
@@ -4510,7 +4518,7 @@ To make your answer even stronger, be prepared to explain:
 
 This is an excellent statement to demonstrate senior full-stack architecture thinking.
 
-********************************************************
+---
 
 Managing code ownership in a multi-developer team works best when ownership means **stewardship and clear boundaries**, not territorial gatekeeping. The goal is to let any engineer contribute safely while ensuring standards and documentation stay alive through automation rather than willpower.
 
@@ -4518,9 +4526,9 @@ Managing code ownership in a multi-developer team works best when ownership mean
 
 ## 1. Clear Ownership Boundaries (Without Bottlenecks)
 
-* **Feature/Domain ownership via `CODEOWNERS`:** Assign primary ownership by vertical slice (e.g., `features/onboarding`, `packages/ui`, `modules/auth`) rather than scattering owners across random utility folders. Route PR approvals automatically so the right stewards see high-risk changes without slowing unrelated work.
-* **Two-tier review model:** Keep **domain logic and public contracts** gated by stewards, while allowing low-risk internal changes, tests, or docs to move quickly with any peer reviewer.
-* **Shared stewardship & rotation:** Pair engineers across slices and rotate on-call/triage or design-system steward duties so knowledge never locks up inside one person ("bus factor of 1").
+- **Feature/Domain ownership via `CODEOWNERS`:** Assign primary ownership by vertical slice (e.g., `features/onboarding`, `packages/ui`, `modules/auth`) rather than scattering owners across random utility folders. Route PR approvals automatically so the right stewards see high-risk changes without slowing unrelated work.
+- **Two-tier review model:** Keep **domain logic and public contracts** gated by stewards, while allowing low-risk internal changes, tests, or docs to move quickly with any peer reviewer.
+- **Shared stewardship & rotation:** Pair engineers across slices and rotate on-call/triage or design-system steward duties so knowledge never locks up inside one person ("bus factor of 1").
 
 ---
 
@@ -4528,9 +4536,9 @@ Managing code ownership in a multi-developer team works best when ownership mean
 
 If reviewers spend PR time policing formatting or import paths, ownership turns toxic. Push repeatable rules into CI:
 
-* **Static guardrails:** Shared ESLint/Prettier configs, strict TypeScript (`strict: true`), and import-boundary rules (blocking cross-feature deep imports or leaking internal UI helpers).
-* **Quality gates:** Unit/component tests, accessibility checks (`axe`), visual regression diffs, and bundle/performance budgets on PRs.
-* **Review focus:** Use a lightweight PR checklist so humans focus on **correctness, API/state contracts, edge cases, and maintainability** rather than style nitpicks.
+- **Static guardrails:** Shared ESLint/Prettier configs, strict TypeScript (`strict: true`), and import-boundary rules (blocking cross-feature deep imports or leaking internal UI helpers).
+- **Quality gates:** Unit/component tests, accessibility checks (`axe`), visual regression diffs, and bundle/performance budgets on PRs.
+- **Review focus:** Use a lightweight PR checklist so humans focus on **correctness, API/state contracts, edge cases, and maintainability** rather than style nitpicks.
 
 ---
 
@@ -4545,14 +4553,14 @@ Documentation dies when it lives in a disconnected wiki. Anchor it directly insi
 | **API & Data Contracts**                 | OpenAPI / Zod schemas + README                | Single source of truth consumed by both backend and frontend.                      |
 | **Runbooks & Troubleshooting**           | Co-located near service/feature               | Updated as part of post-incident or bug-bash closeout.                             |
 
-* **Definition of Done:** A feature or refactor PR isn't complete until the relevant ADR, Storybook story, or contract doc is updated in the same commit—not "later."
+- **Definition of Done:** A feature or refactor PR isn't complete until the relevant ADR, Storybook story, or contract doc is updated in the same commit—not "later."
 
 ---
 
 ## 4. Sustaining Alignment Over Time
 
-* **Blameless, crisp PR feedback:** Frame review comments around *why* (risk, contract drift, maintainability) and distinguish **blocking** issues from **nits** so velocity stays high.
-* **Periodic health checks:** Review stale `CODEOWNERS` entries, deprecations, and high-churn modules during quarterly planning so ownership stays matched to how the team actually builds.
+- **Blameless, crisp PR feedback:** Frame review comments around _why_ (risk, contract drift, maintainability) and distinguish **blocking** issues from **nits** so velocity stays high.
+- **Periodic health checks:** Review stale `CODEOWNERS` entries, deprecations, and high-churn modules during quarterly planning so ownership stays matched to how the team actually builds.
 
 ---
 
@@ -4581,9 +4589,9 @@ Overall, my approach is to maintain clear ownership without creating silos, ensu
 
 Suppose three developers are working on a React banking application:
 
-* Developer 1 owns the customer onboarding module.
-* Developer 2 owns the payment module.
-* Developer 3 owns the dashboard module.
+- Developer 1 owns the customer onboarding module.
+- Developer 2 owns the payment module.
+- Developer 3 owns the dashboard module.
 
 Each developer is responsible for implementation, unit tests, and documentation updates. Changes go through pull requests and peer reviews. If the payment module introduces a shared API or component change, the affected developers review it together.
 
@@ -4632,7 +4640,7 @@ A strong response would be:
 
 **My suggestion:** Keep your original structure, but deliver the refined version in around 2 minutes. It demonstrates senior-level ownership without sounding overly theoretical.
 
-***************************************************
+---
 
 How do I implement the authentication and authorization and secure API using the JWT across the React and Node services?
 
@@ -4642,11 +4650,11 @@ To implement JWT authentication, authorization, and API security across React an
 
 ## 1. Token Architecture & Storage (The Most Common Failure Mode)
 
-* **Access token (short-lived, ~5–15 min):** Signed JWT carrying `sub` (user ID), `roles`/`permissions`, `iss`, `aud`, `exp`, and `jti`. Used to authorize API requests.
-* **Refresh token (longer-lived, e.g., 7–14 days):** Opaque random string or rotating JWT stored server-side/in Redis with a family ID so reuse triggers instant revocation.
-* **Transport & storage:**
-* Store refresh tokens in **`HttpOnly; Secure; SameSite=Strict` (or `Lax` for cross-subdomain)** cookies—never accessible to JS.
-* For access tokens, prefer **in-memory React state** (refreshed silently via `/auth/refresh`) or an `HttpOnly` cookie if you use a same-site BFF/cookie flow. Avoid `localStorage` for bearer JWTs because any XSS bug immediately exfiltrates them.
+- **Access token (short-lived, ~5–15 min):** Signed JWT carrying `sub` (user ID), `roles`/`permissions`, `iss`, `aud`, `exp`, and `jti`. Used to authorize API requests.
+- **Refresh token (longer-lived, e.g., 7–14 days):** Opaque random string or rotating JWT stored server-side/in Redis with a family ID so reuse triggers instant revocation.
+- **Transport & storage:**
+- Store refresh tokens in **`HttpOnly; Secure; SameSite=Strict` (or `Lax` for cross-subdomain)** cookies—never accessible to JS.
+- For access tokens, prefer **in-memory React state** (refreshed silently via `/auth/refresh`) or an `HttpOnly` cookie if you use a same-site BFF/cookie flow. Avoid `localStorage` for bearer JWTs because any XSS bug immediately exfiltrates them.
 
 ---
 
@@ -4655,15 +4663,15 @@ To implement JWT authentication, authorization, and API security across React an
 1. **Strict JWT verification:** Verify signature (`RS256`/JWKS or strong rotated secret), `alg` allowlist (reject `none`/alg confusion), `iss`, `aud`, and `exp`.
 2. **Authorization middleware (RBAC + ABAC/ownership):**
 
-* `requireAuth`: attaches `req.user` after JWT verification.
-* `requireRole("admin")` / `requirePermission("workspace:write")`: checks scopes.
-* Resource ownership checks inside the service/query layer (e.g., `workspaceId` + `userId` membership) so users cannot IDOR other tenants' records.
+- `requireAuth`: attaches `req.user` after JWT verification.
+- `requireRole("admin")` / `requirePermission("workspace:write")`: checks scopes.
+- Resource ownership checks inside the service/query layer (e.g., `workspaceId` + `userId` membership) so users cannot IDOR other tenants' records.
 
 1. **Defense-in-depth at the edge:**
 
-* `helmet` for security headers, strict CORS allowlists (no wildcard `*` with credentials), and body size limits.
-* **Rate limiting & OTP/login guards:** Enforce per-IP and per-account limits, cooldowns, and `HTTP 429` with `Retry-After` on auth and OTP endpoints.
-* **Schema validation & parameterized queries:** Validate payloads with Zod/Joi before hitting controllers; never interpolate raw strings into DB queries.
+- `helmet` for security headers, strict CORS allowlists (no wildcard `*` with credentials), and body size limits.
+- **Rate limiting & OTP/login guards:** Enforce per-IP and per-account limits, cooldowns, and `HTTP 429` with `Retry-After` on auth and OTP endpoints.
+- **Schema validation & parameterized queries:** Validate payloads with Zod/Joi before hitting controllers; never interpolate raw strings into DB queries.
 
 ```ts
 // middleware/auth.ts (Node + Express + TypeScript)
@@ -4688,7 +4696,9 @@ declare global {
 export function requireAuth(req: Request, res: Response, next: NextFunction) {
   const header = req.headers.authorization;
   if (!header?.startsWith("Bearer ")) {
-    return res.status(401).json({ code: "UNAUTHENTICATED", message: "Missing bearer token" });
+    return res
+      .status(401)
+      .json({ code: "UNAUTHENTICATED", message: "Missing bearer token" });
   }
 
   try {
@@ -4702,28 +4712,31 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
     req.user = claims;
     return next();
   } catch {
-    return res.status(401).json({ code: "INVALID_TOKEN", message: "Token expired or invalid" });
+    return res
+      .status(401)
+      .json({ code: "INVALID_TOKEN", message: "Token expired or invalid" });
   }
 }
 
 export function requirePermission(permission: string) {
   return (req: Request, res: Response, next: NextFunction) => {
     if (!req.user?.permissions?.includes(permission)) {
-      return res.status(403).json({ code: "FORBIDDEN", message: "Insufficient permissions" });
+      return res
+        .status(403)
+        .json({ code: "FORBIDDEN", message: "Insufficient permissions" });
     }
     return next();
   };
 }
-
 ```
 
 ---
 
 ## 3. React Client Integration (Single-Flight Refresh & UI Guards)
 
-* **Single-flight 401 refresh queue:** If 5 parallel React Query/fetch calls hit `401`, coalesce them into **one** `/auth/refresh` request; retry queued requests on success, or clear memory auth state and redirect to login on failure.
-* **Handle `429` cleanly:** Surface `Retry-After` countdowns in login/OTP screens instead of tight retry loops.
-* **Route & component guards:** Protect routes with `<ProtectedRoute requiredPermission="...">` and hide/disable unauthorized actions—while treating UI guards strictly as UX, never as security boundaries.
+- **Single-flight 401 refresh queue:** If 5 parallel React Query/fetch calls hit `401`, coalesce them into **one** `/auth/refresh` request; retry queued requests on success, or clear memory auth state and redirect to login on failure.
+- **Handle `429` cleanly:** Surface `Retry-After` countdowns in login/OTP screens instead of tight retry loops.
+- **Route & component guards:** Protect routes with `<ProtectedRoute requiredPermission="...">` and hide/disable unauthorized actions—while treating UI guards strictly as UX, never as security boundaries.
 
 ```ts
 // api/client.ts (React memory token + single-flight refresh)
@@ -4766,16 +4779,15 @@ export async function authFetch(input: RequestInfo, init: RequestInit = {}) {
   }
   return res;
 }
-
 ```
 
 ---
 
 ## 4. Multi-Service & Operational Hardening
 
-* **Key rotation without downtime:** Sign with `RS256`/JWKS (`kid` header) so downstream Node services verify tokens locally without calling the auth service on every request.
-* **Logout & revocation:** Rotate refresh tokens on use, revoke token families on replay detection, and keep a short-TTL denylist (or short access TTL) for emergency compromises.
-* **Observability:** Log `requestId` and `sub` (never raw JWTs, passwords, or OTPs), and alert on spikes in `401`/`403`/`429` rates.
+- **Key rotation without downtime:** Sign with `RS256`/JWKS (`kid` header) so downstream Node services verify tokens locally without calling the auth service on every request.
+- **Logout & revocation:** Rotate refresh tokens on use, revoke token families on replay detection, and keep a short-TTL denylist (or short access TTL) for emergency compromises.
+- **Observability:** Log `requestId` and `sub` (never raw JWTs, passwords, or OTPs), and alert on spikes in `401`/`403`/`429` rates.
 
 For a senior Full Stack Developer interview, explain this from both sides: **React authentication flow, Node.js API security, JWT validation, and role-based authorization.**
 
@@ -4856,9 +4868,9 @@ Your answer is strong. You are explaining authentication as an end-to-end securi
 
 I would improve three areas:
 
-* Explicitly mention JWT signature and expiry verification.
-* Explain role-based and resource-level authorization.
-* Clarify how you handle expired tokens and secure token storage.
+- Explicitly mention JWT signature and expiry verification.
+- Explain role-based and resource-level authorization.
+- Clarify how you handle expired tokens and secure token storage.
 
 ### **Refined interview answer**
 
@@ -4896,7 +4908,7 @@ A strong answer:
 
 **My recommendation:** Your answer is already at a good senior-level standard. Focus on explaining the security decisions confidently rather than adding more technical terminology.
 
-*****************************************How do you manage performance and scalability tradeoff when optimizing the bundle and initial load time?
+********\*\*\*\*********\*********\*\*\*\*********How do you manage performance and scalability tradeoff when optimizing the bundle and initial load time?
 
 Optimizing bundle size and initial load time is always a **trade-off between cold-start cost and warm-navigation/runtime predictability**. Aggressive splitting can cut First Contentful Paint (FCP) and JavaScript parse time, but over-splitting creates **request waterfalls, duplicate shared chunks, and awkward loading states**. Managing this at a staff level means enforcing explicit budgets, designing clean module boundaries, and measuring real user cohorts rather than chasing a single Lighthouse score.
 
@@ -4918,9 +4930,9 @@ Optimizing bundle size and initial load time is always a **trade-off between col
 
 When multiple teams ship into a React + TypeScript monorepo, bundle bloat usually comes from **boundary erosion**, not one bad component:
 
-* **Enforce budgets in CI, not just in reviews:** Fail or warn on PRs when initial/route chunk deltas cross thresholds—especially on high-traffic journeys like onboarding, dashboards, or checkout.
-* **Keep public entry points narrow:** Separate lightweight types/hooks from heavy implementations so importing a helper from a feature slice doesn't drag in charts, modals, or Redux middleware.
-* **Separate server-cache vs. client-store weight:** Avoid pulling giant state/query/utility libraries into routes that only render static or lightweight forms.
+- **Enforce budgets in CI, not just in reviews:** Fail or warn on PRs when initial/route chunk deltas cross thresholds—especially on high-traffic journeys like onboarding, dashboards, or checkout.
+- **Keep public entry points narrow:** Separate lightweight types/hooks from heavy implementations so importing a helper from a feature slice doesn't drag in charts, modals, or Redux middleware.
+- **Separate server-cache vs. client-store weight:** Avoid pulling giant state/query/utility libraries into routes that only render static or lightweight forms.
 
 ---
 
@@ -5011,10 +5023,10 @@ Your answer is very good. It demonstrates a senior-level understanding because y
 
 I would make a few improvements:
 
-* Replace "similar data sets" with "only the required data".
-* Mention bundle analysis and performance profiling to show how you identify bottlenecks.
-* Include Core Web Vitals to demonstrate measurable performance outcomes.
-* Clarify that visual regression catches UI changes, while performance profiling measures speed.
+- Replace "similar data sets" with "only the required data".
+- Mention bundle analysis and performance profiling to show how you identify bottlenecks.
+- Include Core Web Vitals to demonstrate measurable performance outcomes.
+- Clarify that visual regression catches UI changes, while performance profiling measures speed.
 
 ### **Refined interview answer**
 
@@ -5055,7 +5067,7 @@ A good answer:
 
 **My feedback:** Your original answer is already strong. The biggest improvement is to emphasize measurement. A senior developer should explain not only which optimization they use, but also how they identify the bottleneck and prove that the optimization worked.
 
-*****************************************************************
+---
 
 Why would you confident delivering a full stack React TypeScript role at Cognizant in Mumbai location?
 
@@ -5065,10 +5077,10 @@ I'd frame this around three concrete signals: **proven end-to-end delivery acros
 
 ## 1. Key Points to Hit
 
-* **Full-stack ownership, not just UI:** Highlight your ability to own vertical feature slices end-to-end—React/TypeScript interfaces, state management (Redux Toolkit/normalized state), Node/Express API contracts, MongoDB query patterns, and secure onboarding/JWT auth flows.
-* **Enterprise quality & delivery discipline:** Emphasize what large client accounts value most—predictable Docker/Jenkins CI/CD pipelines across AWS and Azure, WCAG/security compliance, reusable Storybook/`styled-components` design systems, Karate/Playwright/unit testing, and blameless bug-bash triage.
-* **Team leadership & communication:** Mention mentoring engineers, running reviews, keeping architecture decisions documented (ADRs/Confluence), and translating complex technical trade-offs clearly for stakeholders across distributed teams.
-* **Mumbai location readiness:** Keep it crisp and practical—confirm you are comfortable with the hybrid/on-site rhythm in Mumbai (traveling/relocating from nearby Pune is a very common, realistic corridor) without over-explaining logistics unless asked.
+- **Full-stack ownership, not just UI:** Highlight your ability to own vertical feature slices end-to-end—React/TypeScript interfaces, state management (Redux Toolkit/normalized state), Node/Express API contracts, MongoDB query patterns, and secure onboarding/JWT auth flows.
+- **Enterprise quality & delivery discipline:** Emphasize what large client accounts value most—predictable Docker/Jenkins CI/CD pipelines across AWS and Azure, WCAG/security compliance, reusable Storybook/`styled-components` design systems, Karate/Playwright/unit testing, and blameless bug-bash triage.
+- **Team leadership & communication:** Mention mentoring engineers, running reviews, keeping architecture decisions documented (ADRs/Confluence), and translating complex technical trade-offs clearly for stakeholders across distributed teams.
+- **Mumbai location readiness:** Keep it crisp and practical—confirm you are comfortable with the hybrid/on-site rhythm in Mumbai (traveling/relocating from nearby Pune is a very common, realistic corridor) without over-explaining logistics unless asked.
 
 ---
 
@@ -5081,8 +5093,8 @@ I'd frame this around three concrete signals: **proven end-to-end delivery acros
 
 ## 3. Quick Tips Before You Say It
 
-* **Don't sound generic about "Cognizant":** Tie your answer to *enterprise client delivery*—reliability, maintainability, accessibility, security, and cross-team clarity.
-* **Own your lead mindset:** Frame yourself as someone who reduces production risk and lifts team velocity, not just a ticket-taker.
+- **Don't sound generic about "Cognizant":** Tie your answer to _enterprise client delivery_—reliability, maintainability, accessibility, security, and cross-team clarity.
+- **Own your lead mindset:** Frame yourself as someone who reduces production risk and lifts team velocity, not just a ticket-taker.
 
 This is a confidence and suitability question. The interviewer at Cognizant wants to understand three things: your technical experience, your ability to take end-to-end ownership, and your confidence in delivering business requirements.
 
@@ -5164,7 +5176,7 @@ That example will make your answer more credible than simply listing technologie
 
 **Delivery tip:** Speak naturally for around 90–120 seconds. Your strongest message is that you can own the complete delivery lifecycle, not just develop React screens.
 
-*************************************************************
+---
 
 Describe your approach designing auth, RBAC, and access control across the full stack feature using the JWT.
 
@@ -5176,7 +5188,7 @@ To design **authentication, RBAC, and access control** across a full-stack featu
 
 Split identity proof from session continuity so short-lived tokens limit blast radius:
 
-* **Access token (JWT, ~5–15 min):** Signed asymmetrically (`RS256` with `kid`/JWKS for multi-service verification). Keep payload minimal—avoid stuffing giant permission lists or sensitive PII:
+- **Access token (JWT, ~5–15 min):** Signed asymmetrically (`RS256` with `kid`/JWKS for multi-service verification). Keep payload minimal—avoid stuffing giant permission lists or sensitive PII:
 
 ```json
 {
@@ -5188,11 +5200,10 @@ Split identity proof from session continuity so short-lived tokens limit blast r
   "aud": "api.platform.local",
   "exp": 1766400000
 }
-
 ```
 
-* **Refresh token (7–14 days):** Opaque token or rotating JWT stored in an **`HttpOnly; Secure; SameSite=Lax/Strict`** cookie, backed by server/Redis state with **rotation and reuse detection** (replaying an old refresh token revokes the whole token family).
-* **Storage rule:** Keep access tokens in **in-memory React state** (silently refreshed via `/auth/refresh`) or same-site `HttpOnly` cookies via a BFF—avoid storing bearer JWTs in `localStorage`.
+- **Refresh token (7–14 days):** Opaque token or rotating JWT stored in an **`HttpOnly; Secure; SameSite=Lax/Strict`** cookie, backed by server/Redis state with **rotation and reuse detection** (replaying an old refresh token revokes the whole token family).
+- **Storage rule:** Keep access tokens in **in-memory React state** (silently refreshed via `/auth/refresh`) or same-site `HttpOnly` cookies via a BFF—avoid storing bearer JWTs in `localStorage`.
 
 ---
 
@@ -5202,31 +5213,31 @@ Never rely on a single role check for a full-stack feature. Enforce permissions 
 
 | Layer                          | Question Answered                    | Middleware / Pattern                                                                                             | Failure Code          |
 | ------------------------------ | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- | --------------------- |
-| **1. Authentication**          | *Who is calling?*                    | Verify signature, `alg` allowlist (`RS256`), `iss`, `aud`, `exp`; attach `req.user`.                             | `401 UNAUTHENTICATED` |
-| **2. Feature RBAC**            | *Can this role perform this action?* | Permission-based check (`requirePermission("nodes:write")`) rather than hardcoding role strings everywhere.      | `403 FORBIDDEN`       |
-| **3. Resource / Tenant Scope** | *Can they touch **this** record?*    | Query filter in service/repo layer (`{ _id, orgId: req.user.orgId }`) to prevent IDOR across tenants/workspaces. | `404` or `403`        |
+| **1. Authentication**          | _Who is calling?_                    | Verify signature, `alg` allowlist (`RS256`), `iss`, `aud`, `exp`; attach `req.user`.                             | `401 UNAUTHENTICATED` |
+| **2. Feature RBAC**            | _Can this role perform this action?_ | Permission-based check (`requirePermission("nodes:write")`) rather than hardcoding role strings everywhere.      | `403 FORBIDDEN`       |
+| **3. Resource / Tenant Scope** | _Can they touch **this** record?_    | Query filter in service/repo layer (`{ _id, orgId: req.user.orgId }`) to prevent IDOR across tenants/workspaces. | `404` or `403`        |
 
-* **Why permissions beat raw role checks:** Mapping `role -> permissions[]` centrally lets you introduce a new role (e.g., `auditor` or `billing_admin`) without hunting through dozens of `if (role === "admin")` checks across controllers and React components.
-* **Edge protection:** Add strict CORS allowlists, Zod request validation, rate limiting with `HTTP 429` + `Retry-After` on login/OTP/refresh endpoints, and structured audit logs (`requestId`, `sub`, action, target resource—never raw tokens or PII).
+- **Why permissions beat raw role checks:** Mapping `role -> permissions[]` centrally lets you introduce a new role (e.g., `auditor` or `billing_admin`) without hunting through dozens of `if (role === "admin")` checks across controllers and React components.
+- **Edge protection:** Add strict CORS allowlists, Zod request validation, rate limiting with `HTTP 429` + `Retry-After` on login/OTP/refresh endpoints, and structured audit logs (`requestId`, `sub`, action, target resource—never raw tokens or PII).
 
 ---
 
 ## 3. React Frontend Integration (Predictable UX, Zero Security Illusion)
 
-* **Single-source capability hook:** Expose a clean helper (e.g., `useCan("nodes:write")`) fed by the authenticated user context/slice so buttons, menu items, and route guards all read the same contract.
-* **Route vs. action gating:**
-* Route-level (`<ProtectedRoute requiredPermission="billing:read">`) redirects unauthenticated users to login (preserving `returnTo` path) and renders an explicit "No access" state for `403`.
-* Action-level hides or disables controls with clear accessible copy (`aria-disabled` + tooltip/helper text explaining *why* an action is restricted).
+- **Single-source capability hook:** Expose a clean helper (e.g., `useCan("nodes:write")`) fed by the authenticated user context/slice so buttons, menu items, and route guards all read the same contract.
+- **Route vs. action gating:**
+- Route-level (`<ProtectedRoute requiredPermission="billing:read">`) redirects unauthenticated users to login (preserving `returnTo` path) and renders an explicit "No access" state for `403`.
+- Action-level hides or disables controls with clear accessible copy (`aria-disabled` + tooltip/helper text explaining _why_ an action is restricted).
 
-* **Single-flight `401` refresh:** Coalesce concurrent `401` responses into **one** `/auth/refresh` call so parallel API fetches don't race and log the user out mid-workflow.
-* **Safe expiry:** On failed refresh, clear sensitive cached queries (e.g., React Query / Redux slices) so the next user on a shared browser never sees stale data, while preserving non-sensitive draft context where appropriate.
+- **Single-flight `401` refresh:** Coalesce concurrent `401` responses into **one** `/auth/refresh` call so parallel API fetches don't race and log the user out mid-workflow.
+- **Safe expiry:** On failed refresh, clear sensitive cached queries (e.g., React Query / Redux slices) so the next user on a shared browser never sees stale data, while preserving non-sensitive draft context where appropriate.
 
 ---
 
 ## 4. Verification & Contract Testing
 
-* **Matrix-based integration tests:** Test every sensitive endpoint across a small permission matrix (`unauthenticated -> 401`, `wrong role -> 403`, `valid role + wrong org/owner -> 403/404`, `authorized -> 200`).
-* **Frontend behavior tests (RTL/Playwright):** Verify hidden/disabled actions, `403` fallback screens, and `401` redirect/refresh recovery.
+- **Matrix-based integration tests:** Test every sensitive endpoint across a small permission matrix (`unauthenticated -> 401`, `wrong role -> 403`, `valid role + wrong org/owner -> 403/404`, `authorized -> 200`).
+- **Frontend behavior tests (RTL/Playwright):** Verify hidden/disabled actions, `403` fallback screens, and `401` redirect/refresh recovery.
 
 ---
 
@@ -5348,7 +5359,7 @@ Interview assessment: Strong senior-level answer
 
 **My recommendation:** Keep your original architectural approach. Your strongest point is that you connect security design with code reviews, automated testing, and controlled releases. That demonstrates end-to-end ownership rather than just implementation knowledge.
 
-*********************************************************************
+---
 
 How do you turn rough AI product roadmap into the linear ready tickets with the acceptance criteria?
 
@@ -5360,8 +5371,8 @@ Turning a rough AI product roadmap into **Linear-ready tickets with testable acc
 
 Before writing tickets, clarify what makes an AI feature "done" beyond "the prompt returns text":
 
-* **Separate deterministic vs. probabilistic work:** Auth, API contracts, UI states, streaming transport, persistence, and rate limiting are deterministic. Model quality, prompt/eval thresholds, and fallback heuristics are probabilistic.
-* **Create a short spike/eval ticket first** when feasibility or accuracy is unknown (e.g., testing 20–50 golden cases against target latency and token cost) so engineering doesn't build a polished UI around an unreliable workflow.
+- **Separate deterministic vs. probabilistic work:** Auth, API contracts, UI states, streaming transport, persistence, and rate limiting are deterministic. Model quality, prompt/eval thresholds, and fallback heuristics are probabilistic.
+- **Create a short spike/eval ticket first** when feasibility or accuracy is unknown (e.g., testing 20–50 golden cases against target latency and token cost) so engineering doesn't build a polished UI around an unreliable workflow.
 
 ---
 
@@ -5383,24 +5394,24 @@ Instead of horizontal tickets ("Build backend," "Build frontend"), break a roadm
 
 Every ticket should stand on its own so an engineer can pick it up without a synchronous handoff meeting:
 
-* **Title:** Action + user outcome (e.g., *Add streaming summary drawer with abort and fallback handling*)
-* **Context & Scope:** Why this matters, link to roadmap/ADR, and explicit **Out of Scope** items to prevent scope creep.
-* **Dependencies / Blockers:** Upstream schema, feature flag, or eval dataset tickets linked via Linear relations.
-* **Acceptance Criteria (Given / When / Then + Measurable Bounds):**
-* *Happy path:* Given an authenticated user with `summaries:write`, when they click **Generate Summary**, then content streams into the drawer within target TTFT and persists on completion.
-* *Auth & Security:* Unauthorized requests return `401`/`403`; rate-limited requests return `429` with `Retry-After` and display a clear inline cooldown banner; raw prompts/PII are excluded from client logs.
-* *Failure & Recovery:* If the stream drops, times out, or returns malformed JSON, the UI shows an actionable retry state without wiping user inputs.
-* *Accessibility:* Focus moves safely into the drawer, `Escape` closes it and restores focus, and dynamic status updates use `aria-live="polite"`.
+- **Title:** Action + user outcome (e.g., _Add streaming summary drawer with abort and fallback handling_)
+- **Context & Scope:** Why this matters, link to roadmap/ADR, and explicit **Out of Scope** items to prevent scope creep.
+- **Dependencies / Blockers:** Upstream schema, feature flag, or eval dataset tickets linked via Linear relations.
+- **Acceptance Criteria (Given / When / Then + Measurable Bounds):**
+- _Happy path:_ Given an authenticated user with `summaries:write`, when they click **Generate Summary**, then content streams into the drawer within target TTFT and persists on completion.
+- _Auth & Security:_ Unauthorized requests return `401`/`403`; rate-limited requests return `429` with `Retry-After` and display a clear inline cooldown banner; raw prompts/PII are excluded from client logs.
+- _Failure & Recovery:_ If the stream drops, times out, or returns malformed JSON, the UI shows an actionable retry state without wiping user inputs.
+- _Accessibility:_ Focus moves safely into the drawer, `Escape` closes it and restores focus, and dynamic status updates use `aria-live="polite"`.
 
-* **Verification:** Required unit/RTL tests, integration/contract tests, and manual QA note.
-* **Labels & Estimate:** `feature` / `ai` / `a11y` / `security`, priority, owner/team, and point/day estimate.
+- **Verification:** Required unit/RTL tests, integration/contract tests, and manual QA note.
+- **Labels & Estimate:** `feature` / `ai` / `a11y` / `security`, priority, owner/team, and point/day estimate.
 
 ---
 
 ## 4. Keep Roadmap Reality Synced in Linear
 
-* **Explicitly mark unknowns as `Blocked` or `Needs Discovery`** instead of guessing estimates on vague AI prompts.
-* **Gate milestones with eval criteria, not just feature completion**—a ticket can ship behind a flag while quality metrics are tuned.
+- **Explicitly mark unknowns as `Blocked` or `Needs Discovery`** instead of guessing estimates on vague AI prompts.
+- **Gate milestones with eval criteria, not just feature completion**—a ticket can ship behind a flag while quality metrics are tuned.
 
 ---
 
@@ -5423,13 +5434,13 @@ Next, I break down larger initiatives into manageable epics, user stories, and e
 
 For every Linear ticket, I define:
 
-* **Title:** Clear description of the work.
-* **User story:** Who needs the feature and why?
-* **Scope:** What is included and excluded?
-* **Acceptance criteria:** Specific, measurable conditions for completion.
-* **Technical notes:** API contracts, components, database changes, and security considerations.
-* **Dependencies:** Other teams, APIs, or infrastructure requirements.
-* **Testing:** Unit, integration, and end-to-end scenarios.
+- **Title:** Clear description of the work.
+- **User story:** Who needs the feature and why?
+- **Scope:** What is included and excluded?
+- **Acceptance criteria:** Specific, measurable conditions for completion.
+- **Technical notes:** API contracts, components, database changes, and security considerations.
+- **Dependencies:** Other teams, APIs, or infrastructure requirements.
+- **Testing:** Unit, integration, and end-to-end scenarios.
 
 I use AI to help identify missing edge cases, generate initial acceptance criteria, and suggest implementation breakdowns. However, I validate the technical accuracy and business expectations before finalizing the tickets.
 
@@ -5455,50 +5466,50 @@ Product initiative
 
 **Ticket 1: React onboarding form**
 
-* Create multi-step onboarding form.
-* Implement client-side validation.
-* Preserve progress when navigating between steps.
+- Create multi-step onboarding form.
+- Implement client-side validation.
+- Preserve progress when navigating between steps.
 
 Acceptance criteria
 
-* Required fields display validation messages.
-* Users can navigate between completed steps.
-* Form displays loading and API error states.
+- Required fields display validation messages.
+- Users can navigate between completed steps.
+- Form displays loading and API error states.
 
 **Ticket 2: Node.js onboarding API**
 
-* Create customer onboarding REST endpoint.
-* Validate request payloads.
-* Persist onboarding information in MongoDB.
+- Create customer onboarding REST endpoint.
+- Validate request payloads.
+- Persist onboarding information in MongoDB.
 
 Acceptance criteria
 
-* Valid requests create onboarding records.
-* Invalid payloads return standardized validation errors.
-* Duplicate submissions are handled safely.
+- Valid requests create onboarding records.
+- Invalid payloads return standardized validation errors.
+- Duplicate submissions are handled safely.
 
 **Ticket 3: Authentication and authorization**
 
-* Protect onboarding endpoints using JWT.
-* Enforce customer and administrator permissions.
+- Protect onboarding endpoints using JWT.
+- Enforce customer and administrator permissions.
 
 Acceptance criteria
 
-* Unauthenticated requests return 401.
-* Unauthorized operations return 403.
-* Customers cannot access another customer's onboarding records.
+- Unauthenticated requests return 401.
+- Unauthorized operations return 403.
+- Customers cannot access another customer's onboarding records.
 
 **Ticket 4: Automated testing**
 
-* Add React component tests.
-* Add API integration tests.
-* Add Playwright onboarding journey tests.
+- Add React component tests.
+- Add API integration tests.
+- Add Playwright onboarding journey tests.
 
 Acceptance criteria
 
-* Critical onboarding scenarios pass.
-* Validation and authorization failures are covered.
-* Existing workflows remain unaffected.
+- Critical onboarding scenarios pass.
+- Validation and authorization failures are covered.
+- Existing workflows remain unaffected.
 
 ### **How I use AI in this process**
 
@@ -5590,7 +5601,7 @@ Suggested answer:
 
 **My assessment:** This is a strong answer for a senior Full Stack Developer or technical lead interview at Cognizant. Your differentiator is that you understand how to connect product planning, AI-assisted engineering, and production delivery.
 
-*****************************************************************
+---
 
 Excellent, how you containerize and deploy frontend changes safely across the AWS and Azure environment?
 
@@ -5605,9 +5616,9 @@ Use a multi-stage `Dockerfile` so Node build tools, `node_modules`, and source f
 1. **Build stage (`node:20-alpine`):** Install locked dependencies (`npm ci` / `pnpm install --frozen-lockfile`), run the production build, and emit content-hashed static assets (`app.[hash].js`, `styles.[hash].css`).
 2. **Runtime stage (`nginx:alpine` or distroless Nginx):** Copy only the `dist/` output and a minimal Nginx config that:
 
-* Serves content-hashed JS/CSS/images with long cache headers (`Cache-Control: public, max-age=31536000, immutable`).
-* Serves `index.html` with `Cache-Control: no-cache, no-store, must-revalidate` so users don't get stuck on stale HTML referencing evicted chunks after a deploy.
-* Exposes a `/health` endpoint for container orchestrator readiness checks.
+- Serves content-hashed JS/CSS/images with long cache headers (`Cache-Control: public, max-age=31536000, immutable`).
+- Serves `index.html` with `Cache-Control: no-cache, no-store, must-revalidate` so users don't get stuck on stale HTML referencing evicted chunks after a deploy.
+- Exposes a `/health` endpoint for container orchestrator readiness checks.
 
 ---
 
@@ -5615,9 +5626,9 @@ Use a multi-stage `Dockerfile` so Node build tools, `node_modules`, and source f
 
 Never rebuild the frontend per environment (`dev` → `staging` → `prod`). Instead:
 
-* **Build & gate once:** Jenkins/CI runs lint, type-check, unit/RTL tests, and build, then pushes the image to a container registry (**AWS ECR** / **Azure Container Registry**) tagged by git SHA and pinned by **image digest (`@sha256:...`)**.
-* **Externalize runtime config:** Inject API base URLs, feature flags, and telemetry keys via runtime config (`/env-config.js` or server-injected env) rather than baking environment-specific URLs into the Docker image. Keep secrets in **AWS Secrets Manager** or **Azure Key Vault**.
-* **Promote by digest:** Staging and production pull the exact same verified digest, running smoke/Playwright checks before shifting traffic.
+- **Build & gate once:** Jenkins/CI runs lint, type-check, unit/RTL tests, and build, then pushes the image to a container registry (**AWS ECR** / **Azure Container Registry**) tagged by git SHA and pinned by **image digest (`@sha256:...`)**.
+- **Externalize runtime config:** Inject API base URLs, feature flags, and telemetry keys via runtime config (`/env-config.js` or server-injected env) rather than baking environment-specific URLs into the Docker image. Keep secrets in **AWS Secrets Manager** or **Azure Key Vault**.
+- **Promote by digest:** Staging and production pull the exact same verified digest, running smoke/Playwright checks before shifting traffic.
 
 ---
 
@@ -5634,12 +5645,12 @@ Never rebuild the frontend per environment (`dev` → `staging` → `prod`). Ins
 
 ## 4. Safe Rollout & Rollback Mechanics
 
-* **Upload order matters (S3 / Blob Storage):** Always upload *new* content-hashed chunks before replacing `index.html`, and retain previous hashed chunks temporarily so active users mid-session don't hit `404` chunk-load errors.
-* **Fast rollback:**
-* On **ECS / App Service**, revert to the previous pinned image digest or swap back the deployment slot within seconds.
-* On **S3 / Blob Storage**, re-promote the previous `index.html` and trigger a targeted CDN invalidation.
+- **Upload order matters (S3 / Blob Storage):** Always upload _new_ content-hashed chunks before replacing `index.html`, and retain previous hashed chunks temporarily so active users mid-session don't hit `404` chunk-load errors.
+- **Fast rollback:**
+- On **ECS / App Service**, revert to the previous pinned image digest or swap back the deployment slot within seconds.
+- On **S3 / Blob Storage**, re-promote the previous `index.html` and trigger a targeted CDN invalidation.
 
-* **Backward-compatible API contracts:** Coordinate UI/API changes with optional fields or versioning so frontend rollbacks don't break live backend calls.
+- **Backward-compatible API contracts:** Coordinate UI/API changes with optional fields or versioning so frontend rollbacks don't break live backend calls.
 
 ---
 
@@ -5740,10 +5751,10 @@ Your answer is strong and demonstrates senior-level thinking. You cover the comp
 
 A few improvements:
 
-* Say **“Docker multi-stage build”** rather than “Docker multi-stage builds.”
-* Distinguish static hosting (S3/Blob Storage) from container hosting (ECS/App Service).
-* Replace “work on my machine issue” with **“works on my machine problem.”**
-* Explain that rollback means redeploying the previous known-good artifact, provided API and database compatibility are maintained.
+- Say **“Docker multi-stage build”** rather than “Docker multi-stage builds.”
+- Distinguish static hosting (S3/Blob Storage) from container hosting (ECS/App Service).
+- Replace “work on my machine issue” with **“works on my machine problem.”**
+- Explain that rollback means redeploying the previous known-good artifact, provided API and database compatibility are maintained.
 
 ## **Refined interview answer**
 
@@ -5782,17 +5793,17 @@ Finally, after deployment, I monitor application errors, response latency, and c
 
 A strong answer should mention:
 
-* Build the Docker image once.
-* Push it to a container registry such as AWS ECR or Azure ACR.
-* Promote the same image using its immutable tag or digest.
-* Inject environment-specific configuration at runtime.
-* Never store secrets inside the Docker image or frontend bundle.
+- Build the Docker image once.
+- Push it to a container registry such as AWS ECR or Azure ACR.
+- Promote the same image using its immutable tag or digest.
+- Inject environment-specific configuration at runtime.
+- Never store secrets inside the Docker image or frontend bundle.
 
 **One important detail:** React environment variables are often embedded during the build. If you want to promote the exact same image across environments, use a runtime configuration approach rather than rebuilding the React application for each environment.
 
-*****************************************************************How do you mentor engineers and set technical or ticket quality standards for the AI assistant delivery workflow?
+**************\*\*\*\***************\***************\*\*\*\***************How do you mentor engineers and set technical or ticket quality standards for the AI assistant delivery workflow?
 
-Mentoring engineers inside an **AI-assisted delivery workflow** means shifting coaching from *"how to write syntax"* to **"how to frame context, constrain risk, and verify output critically."** The goal is to let engineers move faster with coding agents while keeping architecture, security, and ticket quality rock-solid.
+Mentoring engineers inside an **AI-assisted delivery workflow** means shifting coaching from _"how to write syntax"_ to **"how to frame context, constrain risk, and verify output critically."** The goal is to let engineers move faster with coding agents while keeping architecture, security, and ticket quality rock-solid.
 
 ---
 
@@ -5800,16 +5811,16 @@ Mentoring engineers inside an **AI-assisted delivery workflow** means shifting c
 
 AI coding tools amplify ticket quality. A vague ticket produces sprawling, speculative diffs; a tight ticket produces clean, reviewable code.
 
-* **Require a "Plan-Execute-Verify" template before prompting an agent:**
-* **Scope & Out-of-Scope:** Exact user journey, affected screens/components/endpoints, and files that should *not* be touched.
-* **Constraints & Boundaries:** Auth/RBAC rules, data-safety/PII boundaries, rate limits (`429`), backward compatibility, and non-destructive migrations.
-* **Verification Contract:** Which unit/RTL, integration, or E2E checks must pass before the PR is ready for human review.
+- **Require a "Plan-Execute-Verify" template before prompting an agent:**
+- **Scope & Out-of-Scope:** Exact user journey, affected screens/components/endpoints, and files that should _not_ be touched.
+- **Constraints & Boundaries:** Auth/RBAC rules, data-safety/PII boundaries, rate limits (`429`), backward compatibility, and non-destructive migrations.
+- **Verification Contract:** Which unit/RTL, integration, or E2E checks must pass before the PR is ready for human review.
 
-* **Right-size the slice:** Coach engineers to split large features into **small, verifiable vertical slices** (1–2 days of work). Smaller context windows lead to fewer agent regressions and faster PR reviews.
+- **Right-size the slice:** Coach engineers to split large features into **small, verifiable vertical slices** (1–2 days of work). Smaller context windows lead to fewer agent regressions and faster PR reviews.
 
 ---
 
-## 2. Teach Engineers *How* to Review AI-Generated Code
+## 2. Teach Engineers _How_ to Review AI-Generated Code
 
 In code reviews, push engineers to treat AI output like a fast junior developer's PR—useful, often idiomatic, and prone to subtle blind spots:
 
@@ -5820,16 +5831,16 @@ In code reviews, push engineers to treat AI output like a fast junior developer'
 | **Accessibility (WCAG)**     | Did it use semantic HTML over custom `<div>` click handlers, proper `<label>`/`aria-describedby` bindings, and keyboard/focus recovery? |
 | **Edge Cases & Scope Creep** | Did it silently rewrite unrelated utilities, swallow errors, or skip empty/loading/timeout states?                                      |
 
-* **Rule of thumb:** If an engineer can't explain *why* an AI-generated hook, selector, or middleware works during PR review, it isn't ready to merge.
+- **Rule of thumb:** If an engineer can't explain _why_ an AI-generated hook, selector, or middleware works during PR review, it isn't ready to merge.
 
 ---
 
 ## 3. Coaching & Rituals That Scale Quality
 
-* **Pair on "prompt + verify" sessions:** Instead of just lecturing in PR comments, pair for 20 minutes on a real ticket—showing how to write the spec first, constrain the agent to specific files, inspect the diff critically, and refine the tests.
-* **Automate the floor in CI:** Let strict TypeScript, ESLint import boundaries, Jest/RTL, axe accessibility checks, visual regression, and contract tests catch mechanical mistakes so human mentorship stays focused on **architecture, trade-offs, and domain judgment**.
-* **Run lightweight retro checks:** Track where AI-assisted PRs got bounced (e.g., missing edge cases, weak tests, auth drift) and turn recurring misses into **one new line in the ticket checklist or repo rules file** rather than repeating the same PR feedback.
-* **Keep ownership human:** Remind engineers that the AI is a drafting accelerator—the **author owns the ticket, the diff, the tests, and the post-deploy behavior**.
+- **Pair on "prompt + verify" sessions:** Instead of just lecturing in PR comments, pair for 20 minutes on a real ticket—showing how to write the spec first, constrain the agent to specific files, inspect the diff critically, and refine the tests.
+- **Automate the floor in CI:** Let strict TypeScript, ESLint import boundaries, Jest/RTL, axe accessibility checks, visual regression, and contract tests catch mechanical mistakes so human mentorship stays focused on **architecture, trade-offs, and domain judgment**.
+- **Run lightweight retro checks:** Track where AI-assisted PRs got bounced (e.g., missing edge cases, weak tests, auth drift) and turn recurring misses into **one new line in the ticket checklist or repo rules file** rather than repeating the same PR feedback.
+- **Keep ownership human:** Remind engineers that the AI is a drafting accelerator—the **author owns the ticket, the diff, the tests, and the post-deploy behavior**.
 
 ---
 
@@ -5876,7 +5887,7 @@ My goal is to build a team where engineers use AI to improve productivity, but t
 3. How do you measure whether AI assistance is actually improving team productivity?
 4. How do you ensure AI-generated tickets have complete and testable acceptance criteria?
 
-**Interview tip:** Emphasize this statement: *“AI can accelerate implementation, but engineering ownership and accountability cannot be delegated to AI.”* It is a strong leadership message for a senior full-stack role.
+**Interview tip:** Emphasize this statement: _“AI can accelerate implementation, but engineering ownership and accountability cannot be delegated to AI.”_ It is a strong leadership message for a senior full-stack role.
 
 Your answer is very strong for a senior developer or technical lead interview. You have covered mentoring, coding standards, ticket quality, AI-assisted development, CI/CD discipline, and Linear workflow.
 
@@ -5910,15 +5921,15 @@ My objective is to create an engineering culture where developers and AI assista
 
 Prepare to discuss:
 
-* Lead time from ticket creation to delivery.
-* Cycle time and PR review time.
-* Rework and defect rates.
-* Automated test coverage and CI failure rates.
-* Production incidents and rollback frequency.
+- Lead time from ticket creation to delivery.
+- Cycle time and PR review time.
+- Rework and defect rates.
+- Automated test coverage and CI failure rates.
+- Production incidents and rollback frequency.
 
 **My assessment:** Your strongest differentiator is connecting engineering mentorship with AI-agent readiness. That demonstrates a modern technical leadership approach rather than just traditional code-review responsibilities.
 
-******************************************
+---
 
 How do you use Claude AI daily for the coding, planning, and ticket drafting?
 
@@ -5930,9 +5941,9 @@ I treat Claude AI (including Claude Code in the terminal/IDE) as a **high-speed 
 
 Before touching a file, I use Claude to pressure-test options and surface blind spots:
 
-* **Trade-off & boundary mapping:** Feed it the requirement, existing folder structure, and constraints (e.g., normalized Redux state, bundle budget, backward-compatible REST APIs) and ask for 2–3 architectural approaches with explicit trade-offs.
-* **Dependency & blast-radius checks:** Ask it to trace which React components, selectors, Express middleware, or MongoDB indexes are impacted by a change—including rollback steps and migration order.
-* **Edge-case stress testing:** Explicitly prompt it for failure modes I might rush past: expired JWTs (`401`), permission mismatches (`403`), rate limits (`429` + `Retry-After`), partial UI failures, and WCAG focus traps.
+- **Trade-off & boundary mapping:** Feed it the requirement, existing folder structure, and constraints (e.g., normalized Redux state, bundle budget, backward-compatible REST APIs) and ask for 2–3 architectural approaches with explicit trade-offs.
+- **Dependency & blast-radius checks:** Ask it to trace which React components, selectors, Express middleware, or MongoDB indexes are impacted by a change—including rollback steps and migration order.
+- **Edge-case stress testing:** Explicitly prompt it for failure modes I might rush past: expired JWTs (`401`), permission mismatches (`403`), rate limits (`429` + `Retry-After`), partial UI failures, and WCAG focus traps.
 
 ---
 
@@ -5942,7 +5953,7 @@ I draft the intent and constraints first, then use Claude to structure crisp, se
 
 | Section                   | What I Provide                                   | What Claude Helps Tighten                                                |
 | ------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------ |
-| **Outcome & Scope**       | User journey + what is explicitly *out of scope* | Sharpens ambiguous roadmap language into thin, shippable vertical slices |
+| **Outcome & Scope**       | User journey + what is explicitly _out of scope_ | Sharpens ambiguous roadmap language into thin, shippable vertical slices |
 | **Technical Surface**     | Key directories, Redux slices, API endpoints     | Lists likely impacted files, prop/state contracts, and schema changes    |
 | **Security & Guardrails** | Auth/RBAC rules, non-destructive constraints     | Ensures `401`/`403`/`429`, validation, and PII boundaries are explicit   |
 | **Acceptance Criteria**   | Core happy path + known risks                    | Converts bullets into testable **Given / When / Then** criteria          |
@@ -5954,10 +5965,10 @@ I draft the intent and constraints first, then use Claude to structure crisp, se
 
 When coding, I keep the context narrow and iterate in small, verifiable diffs:
 
-* **Minimal-diff prompting:** I point Claude to the exact files and ticket spec, asking it to **plan the change first** before editing—preventing sprawling rewrites across unrelated utilities.
-* **Boilerplate & test acceleration:** Great for writing strict TypeScript types, Zod schemas, React Testing Library queries, Karate API tests, and Storybook stories—leaving me focused on architecture and tricky domain logic.
-* **Adversarial self-review:** Before opening a PR, I ask Claude to review my `git diff` as a skeptical staff engineer specifically looking for **auth/RBAC leaks, unnecessary re-renders, missing ARIA/focus handling, unhandled error states, and stale dependencies**.
-* **Verification stays non-negotiable:** Every AI-assisted diff still passes strict TypeScript, linting, unit/integration/E2E tests, and my own line-by-line review. If I can't explain *why* a generated line is there, it gets simplified or removed.
+- **Minimal-diff prompting:** I point Claude to the exact files and ticket spec, asking it to **plan the change first** before editing—preventing sprawling rewrites across unrelated utilities.
+- **Boilerplate & test acceleration:** Great for writing strict TypeScript types, Zod schemas, React Testing Library queries, Karate API tests, and Storybook stories—leaving me focused on architecture and tricky domain logic.
+- **Adversarial self-review:** Before opening a PR, I ask Claude to review my `git diff` as a skeptical staff engineer specifically looking for **auth/RBAC leaks, unnecessary re-renders, missing ARIA/focus handling, unhandled error states, and stale dependencies**.
+- **Verification stays non-negotiable:** Every AI-assisted diff still passes strict TypeScript, linting, unit/integration/E2E tests, and my own line-by-line review. If I can't explain _why_ a generated line is there, it gets simplified or removed.
 
 ---
 
@@ -5965,7 +5976,7 @@ When coding, I keep the context narrow and iterate in small, verifiable diffs:
 
 > "I use Claude AI daily as a structured collaborator across planning, ticket drafting, and coding—while keeping ownership and verification strictly human. For planning, I feed it constraints like our existing architecture, state boundaries, and API contracts to compare approaches, map blast radius, and surface edge cases around auth, rate limits, and accessibility before coding starts.
 > For ticket drafting, I define the outcome and risk boundaries first, then use Claude to turn them into self-contained Linear tickets with a plan-execute-verify structure: impacted files and endpoints, Given/When/Then acceptance criteria, and unit, integration, or E2E test expectations. During coding, I constrain context to specific files, ask for a plan before edits, and push for minimal diffs—great for TypeScript types, tests, and Storybook stories. Before raising a PR, I run an adversarial diff review specifically checking security semantics, performance, and WCAG compliance, backed by CI gates. It speeds up execution without sacrificing predictability."
-This question evaluates your practical experience with AI-assisted development. For a senior Full Stack Developer role, explain how you use Claude across the complete development lifecycle: **planning → coding → testing → review → documentation**.
+> This question evaluates your practical experience with AI-assisted development. For a senior Full Stack Developer role, explain how you use Claude across the complete development lifecycle: **planning → coding → testing → review → documentation**.
 
 ## **Refined interview answer**
 
@@ -6059,9 +6070,9 @@ A strong response:
 
 **Interview tip:** Remember this sentence:
 
-*“I let AI accelerate implementation, but I keep architecture decisions, code reviews, testing, and production accountability under engineering ownership.”*
+_“I let AI accelerate implementation, but I keep architecture decisions, code reviews, testing, and production accountability under engineering ownership.”_
 
-*********************************************
+---
 
 Give an example of judging AI-generated code and required verification for the security critical parts.
 
@@ -6071,7 +6082,7 @@ Here is a concrete, realistic example you can drop straight into a staff-level i
 
 ### 1. The AI-Generated Code (Looks Clean, Fails Security Review)
 
-Prompted with *"Add an endpoint to delete a workspace project by ID,"* an AI agent typically generates something like this:
+Prompted with _"Add an endpoint to delete a workspace project by ID,"_ an AI agent typically generates something like this:
 
 ```ts
 // AI-generated proposal (DO NOT MERGE AS-IS)
@@ -6085,7 +6096,6 @@ router.delete("/projects/:projectId", requireAuth, async (req, res) => {
 
   return res.status(200).json({ message: "Deleted", project: deleted });
 });
-
 ```
 
 ---
@@ -6094,7 +6104,7 @@ router.delete("/projects/:projectId", requireAuth, async (req, res) => {
 
 | Bug / Gap                                            | Why It's Dangerous                                                                                                                              |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **No RBAC / permission check**                       | `requireAuth` only proves *who* the caller is—any authenticated viewer can delete a project.                                                    |
+| **No RBAC / permission check**                       | `requireAuth` only proves _who_ the caller is—any authenticated viewer can delete a project.                                                    |
 | **IDOR / missing tenant scope**                      | `findByIdAndDelete(projectId)` ignores `orgId` / `workspaceId`, so a user from Org A can delete Org B's project if they guess or obtain its ID. |
 | **No input validation or soft-delete / audit trail** | Invalid ObjectIds can trigger unhandled `500`s, and hard-deleting skips audit logging and safe recovery for destructive actions.                |
 | **Data over-exposure in response**                   | Returning the full `project` document can leak internal fields that the caller shouldn't see.                                                   |
@@ -6112,7 +6122,9 @@ router.delete(
     try {
       const parsedId = objectIdSchema.safeParse(req.params.projectId);
       if (!parsedId.success) {
-        return res.status(400).json({ code: "INVALID_ID", message: "Invalid project ID" });
+        return res
+          .status(400)
+          .json({ code: "INVALID_ID", message: "Invalid project ID" });
       }
 
       const deleted = await Project.findOneAndUpdate(
@@ -6122,11 +6134,13 @@ router.delete(
           deletedAt: null,
         },
         { $set: { deletedAt: new Date(), deletedBy: req.user!.sub } },
-        { new: true }
+        { new: true },
       );
 
       if (!deleted) {
-        return res.status(404).json({ code: "NOT_FOUND", message: "Project not found" });
+        return res
+          .status(404)
+          .json({ code: "NOT_FOUND", message: "Project not found" });
       }
 
       auditLog("PROJECT_DELETED", {
@@ -6136,13 +6150,14 @@ router.delete(
         requestId: req.id,
       });
 
-      return res.status(200).json({ id: deleted._id.toString(), status: "deleted" });
+      return res
+        .status(200)
+        .json({ id: deleted._id.toString(), status: "deleted" });
     } catch (err) {
       return next(err);
     }
-  }
+  },
 );
-
 ```
 
 ---
@@ -6151,11 +6166,11 @@ router.delete(
 
 1. **Role & tenant integration test matrix (Karate / Supertest):**
 
-* Unauthenticated → `401`
-* Authenticated without `projects:delete` → `403`
-* Valid `projects:delete` role, **different `orgId`** → `404` (and verify the record is untouched in MongoDB)
-* Malformed `projectId` → `400`
-* Authorized user, same `orgId` → `200`, `deletedAt` set, audit event emitted
+- Unauthenticated → `401`
+- Authenticated without `projects:delete` → `403`
+- Valid `projects:delete` role, **different `orgId`** → `404` (and verify the record is untouched in MongoDB)
+- Malformed `projectId` → `400`
+- Authorized user, same `orgId` → `200`, `deletedAt` set, audit event emitted
 
 1. **CI gates:** Strict TypeScript, lint, unit/integration suite, and PR diff check ensuring no raw tokens or PII are logged.
 2. **Human sign-off:** Confirm the React UI handles `401` (re-auth/refresh) vs. `403` (clear no-access state) cleanly and asks for explicit confirmation on the destructive action.
@@ -6165,7 +6180,6 @@ router.delete(
 ### 30-Second Spoken Interview Version
 
 > "A classic example is when an AI agent generates a `DELETE /projects/:id` endpoint with `requireAuth` and `findByIdAndDelete(id)`. It compiles and passes the happy path, so it looks done—but it misses RBAC (`projects:delete`), tenant scoping (`orgId` check to prevent IDOR), input validation, and soft-delete auditing for a destructive action. In review, I harden the query to scope by `orgId`, validate the ID, add the permission middleware, and keep the response minimal. Before merging, I require a role-matrix integration test covering `401`, `403`, cross-tenant `404`, malformed `400`, and authorized `200`, all green in CI."
->
 
 This is an important senior-level question. The interviewer wants to know whether you can critically evaluate AI-generated code, especially when authentication, authorization, and sensitive customer data are involved.
 
@@ -6191,11 +6205,11 @@ I never rely only on React protected routes or conditional rendering for securit
 
 **Fourth, automated testing:** I create negative test scenarios, such as:
 
-* Expired or invalid JWT should return 401.
-* Authenticated user without permission should receive 403.
-* Customer attempting to access another customer's application should be rejected.
-* Missing or manipulated request fields should fail validation.
-* Unauthorized destructive operations should be blocked.
+- Expired or invalid JWT should return 401.
+- Authenticated user without permission should receive 403.
+- Customer attempting to access another customer's application should be rejected.
+- Missing or manipulated request fields should fail validation.
+- Unauthorized destructive operations should be blocked.
 
 I also review the test coverage and execute integration tests against the actual API behavior.
 
@@ -6226,7 +6240,7 @@ Answer:
 
 **Remember this key statement for your interview:**
 
-*“I don't validate AI-generated security code only by reviewing what it does in the UI; I verify what happens when someone bypasses the UI and directly attacks the backend API.”*
+_“I don't validate AI-generated security code only by reviewing what it does in the UI; I verify what happens when someone bypasses the UI and directly attacks the backend API.”_
 
 Your answer is technically strong and demonstrates good security awareness. You have gone beyond basic JWT validation and covered authorization, destructive operations, backend enforcement, testing, visual regression, and performance.
 
@@ -6266,8 +6280,8 @@ This combination of security-focused code review, negative testing, and automate
 
 ## **One technical distinction to remember**
 
-* **401 Unauthorized:** Authentication is missing or invalid.
-* **403 Forbidden:** The user is authenticated but lacks permission.
+- **401 Unauthorized:** Authentication is missing or invalid.
+- **403 Forbidden:** The user is authenticated but lacks permission.
 
 For destructive operations, confirmation dialogs alone are not security controls. The backend must independently enforce authorization and validate the requested operation.
 
@@ -6275,7 +6289,7 @@ Interview assessment: Strong senior-level answer
 
 **My recommendation:** Keep your real-world example of a customer attempting to access another customer's application by modifying the application ID. It demonstrates resource-level authorization (BOLA/IDOR) and makes your answer more convincing than simply listing security practices.
 
-**************************************************************
+---
 
 How do you estimate the timelines in ambiguous unscope work and manage the risk early with the recovery?
 
@@ -6287,9 +6301,9 @@ Estimating timelines for ambiguous, unscoped work comes down to **replacing fals
 
 When scope isn't locked, a single date is usually a guess disguised as a commitment. Instead, give stakeholders a **confidence-backed range** tied to explicit assumptions:
 
-* **Anchor on knowns vs. unknowns:** Separate the work into *deterministic delivery* (UI shell, CRUD APIs, CI/testing, deployment) and *high-variance unknowns* (legacy integration, data migration, AI eval quality, third-party auth).
-* **Use a rough 3-point range:** Quote an **optimistic / likely / worst-case** window (e.g., *~2 weeks for the core flow if the API contract holds; up to ~3.5–4 weeks if we need schema migration or custom RBAC*).
-* **Write assumptions right next to the number:** If an estimate depends on an upstream API being ready or design tokens already existing, state that explicitly so shifting assumptions visibly explain timeline changes.
+- **Anchor on knowns vs. unknowns:** Separate the work into _deterministic delivery_ (UI shell, CRUD APIs, CI/testing, deployment) and _high-variance unknowns_ (legacy integration, data migration, AI eval quality, third-party auth).
+- **Use a rough 3-point range:** Quote an **optimistic / likely / worst-case** window (e.g., _~2 weeks for the core flow if the API contract holds; up to ~3.5–4 weeks if we need schema migration or custom RBAC_).
+- **Write assumptions right next to the number:** If an estimate depends on an upstream API being ready or design tokens already existing, state that explicitly so shifting assumptions visibly explain timeline changes.
 
 ---
 
@@ -6297,7 +6311,7 @@ When scope isn't locked, a single date is usually a guess disguised as a commitm
 
 Don't let ambiguity sit inside a 3-week ticket until day 12:
 
-1. **Run a short spike (1–2 days max):** Pull the riskiest unknown forward (third-party SDK limits, MongoDB query performance, AI accuracy/latency, cross-origin auth) with a strict exit criterion: *a working proof or a clear go/no-go decision*, not a polished feature.
+1. **Run a short spike (1–2 days max):** Pull the riskiest unknown forward (third-party SDK limits, MongoDB query performance, AI accuracy/latency, cross-origin auth) with a strict exit criterion: _a working proof or a clear go/no-go decision_, not a polished feature.
 2. **Slice vertically in Linear:** Break the work into small, demoable **Plan–Execute–Verify** slices ordered by risk—shipping the thinnest end-to-end path behind a feature flag early so real integration bugs surface in week one, not week four.
 3. **Budget explicit hardening time:** Reserve room for edge cases (`401`/`403`/`429`), WCAG checks, unit/integration/E2E tests, and deployment/rollback setup—that's usually where "almost done" turns into a late slip.
 
@@ -6312,7 +6326,7 @@ Don't let ambiguity sit inside a 3-week ticket until day 12:
 | **Burn rate / scope creep threatens the date** | Propose a **scope-vs-date trade-off** (Option A: hit the date by deferring non-critical polish/secondary filters to Phase 2; Option B: keep full scope and shift the date by X days). |
 | **Mid-sprint integration failure**             | Freeze new feature work briefly, pair/swarm on the bottleneck, and update ticket status honestly in stand-up/Linear.                                                                  |
 
-* **How I communicate slips:** Never bring a bare problem. State *(1) what changed, (2) the updated impact on the timeline, (3) 2 concrete options (cut scope vs. add parallel capacity vs. shift date), and (4) your recommendation.*
+- **How I communicate slips:** Never bring a bare problem. State _(1) what changed, (2) the updated impact on the timeline, (3) 2 concrete options (cut scope vs. add parallel capacity vs. shift date), and (4) your recommendation._
 
 ---
 
@@ -6376,11 +6390,11 @@ Your recovery approach:
 
 ## **Five important terms to remember**
 
-* **Rolling-wave estimation:** Estimate near-term work in detail and future work as requirements become clearer.
-* **Technical spike:** Time-boxed investigation to reduce technical uncertainty.
-* **Critical path:** Tasks that directly affect the final delivery date.
-* **Risk register:** Track risks, owners, impact, and mitigation.
-* **Scope prioritization:** Separate must-have features from optional enhancements.
+- **Rolling-wave estimation:** Estimate near-term work in detail and future work as requirements become clearer.
+- **Technical spike:** Time-boxed investigation to reduce technical uncertainty.
+- **Critical path:** Tasks that directly affect the final delivery date.
+- **Risk register:** Track risks, owners, impact, and mitigation.
+- **Scope prioritization:** Separate must-have features from optional enhancements.
 
 ## **Likely follow-up question**
 
@@ -6392,7 +6406,7 @@ A strong closing response:
 
 **Interview tip:** One particularly strong statement is:
 
-*'I don't estimate uncertainty away; I make uncertainty visible, reduce it through discovery, and manage the remaining risk through continuous reassessment.'*
+_'I don't estimate uncertainty away; I make uncertainty visible, reduce it through discovery, and manage the remaining risk through continuous reassessment.'_
 
 Your answer is strong and reflects a senior technical lead's mindset. You are focusing on **decomposition, uncertainty reduction, realistic estimation, early risk identification, and recovery planning**.
 
@@ -6438,9 +6452,9 @@ Suggested answer:
 
 **One powerful line to remember:**
 
-*'I don't commit based on assumptions. I break down the uncertainty, validate the highest-risk areas early, and continuously adjust the delivery forecast based on evidence.'*
+_'I don't commit based on assumptions. I break down the uncertainty, validate the highest-risk areas early, and continuously adjust the delivery forecast based on evidence.'_
 
-*****************************************
+---
 
 How do you ensure accessibility WCAG while moving fast with the AI assistant UI generation?
 
@@ -6452,9 +6466,9 @@ Ensuring WCAG compliance while moving fast with AI-generated UI comes down to **
 
 The cheapest time to fix an accessibility bug is inside the prompt and design system—before the diff exists:
 
-* **Anchor on accessible primitives:** Point the AI to your existing **component library / design system** (built with Storybook and `styled-components` or Radix/Headless UI) rather than letting it generate raw `<div>` modals, dropdowns, or tabs from scratch.
-* **Include WCAG acceptance criteria in the ticket:** Specify semantic landmarks, form label bindings, keyboard behavior (`Tab`, `Enter`, `Space`, `Escape`), and error announcements inside the **Plan–Execute–Verify** ticket before prompting.
-* **Enforce a strict semantic rule:** Use native HTML elements (`<button>`, `<a>`, `<label>`, `<fieldset>`) first, and apply **ARIA attributes minimally**—only when native semantics are insufficient.
+- **Anchor on accessible primitives:** Point the AI to your existing **component library / design system** (built with Storybook and `styled-components` or Radix/Headless UI) rather than letting it generate raw `<div>` modals, dropdowns, or tabs from scratch.
+- **Include WCAG acceptance criteria in the ticket:** Specify semantic landmarks, form label bindings, keyboard behavior (`Tab`, `Enter`, `Space`, `Escape`), and error announcements inside the **Plan–Execute–Verify** ticket before prompting.
+- **Enforce a strict semantic rule:** Use native HTML elements (`<button>`, `<a>`, `<label>`, `<fieldset>`) first, and apply **ARIA attributes minimally**—only when native semantics are insufficient.
 
 ---
 
@@ -6532,12 +6546,12 @@ For modern web applications, understand **WCAG 2.2 Level AA** as a useful target
 
 ## **Tools worth mentioning**
 
-* **axe-core:** Automated accessibility rules.
-* **Lighthouse:** Accessibility auditing.
-* **React Testing Library:** Testing accessible roles and names.
-* **Playwright:** Keyboard navigation and accessibility-related E2E checks.
-* **NVDA / VoiceOver:** Manual screen-reader testing.
-* **Storybook:** Accessibility checks for reusable components.
+- **axe-core:** Automated accessibility rules.
+- **Lighthouse:** Accessibility auditing.
+- **React Testing Library:** Testing accessible roles and names.
+- **Playwright:** Keyboard navigation and accessibility-related E2E checks.
+- **NVDA / VoiceOver:** Manual screen-reader testing.
+- **Storybook:** Accessibility checks for reusable components.
 
 ## **Likely follow-up question**
 
@@ -6549,7 +6563,7 @@ Suggested answer:
 
 **One powerful statement for your interview:**
 
-*'I don't ask AI merely to generate a visually correct UI. I ask it to generate an accessible UI, and then I independently verify the accessibility behavior.'*
+_'I don't ask AI merely to generate a visually correct UI. I ask it to generate an accessible UI, and then I independently verify the accessibility behavior.'_
 
 Your answer is **strong and suitable for a Senior React Developer interview**. You have covered reusable components, AI-generated code review, WCAG checks, keyboard navigation, multi-step workflows, automated testing, and ticket-level acceptance criteria.
 
@@ -6579,7 +6593,7 @@ My goal is to use AI to accelerate UI delivery without compromising accessibilit
 
 **My recommendation:** Keep your original structure. It demonstrates senior-level thinking because you are discussing not just individual accessibility fixes, but how to establish accessibility as a repeatable team engineering standard.
 
-***********************
+---
 
 ## **Next likely interview question**
 
@@ -6591,25 +6605,25 @@ When AI generates React components, it frequently optimizes for **getting a feat
 
 ## 1. Unnecessary Re-Renders (State Placement & Reference Stability)
 
-* **Profile before editing:** Use React DevTools Profiler (and `why-did-you-render` / targeted logs during debugging) to confirm which subtree actually re-renders and why—don't wrap everything in `memo()` blindly.
-* **Push state down & normalize collections:** Move ephemeral UI state (hover, open drawer, input draft) into leaf components, and keep relational/tree structures normalized (e.g., flat `Record<string, Node>` maps with ID references instead of deep recursive trees) so updating one item doesn't cascade across sibling branches.
-* **Stabilize selectors and boundaries:** Compute derived data via memoized selectors (e.g., `createSelector`), keep callbacks/objects stable only where passed to memoized children or effect dependencies, and pass children/composition slots when a wrapper shouldn't re-render on parent updates.
+- **Profile before editing:** Use React DevTools Profiler (and `why-did-you-render` / targeted logs during debugging) to confirm which subtree actually re-renders and why—don't wrap everything in `memo()` blindly.
+- **Push state down & normalize collections:** Move ephemeral UI state (hover, open drawer, input draft) into leaf components, and keep relational/tree structures normalized (e.g., flat `Record<string, Node>` maps with ID references instead of deep recursive trees) so updating one item doesn't cascade across sibling branches.
+- **Stabilize selectors and boundaries:** Compute derived data via memoized selectors (e.g., `createSelector`), keep callbacks/objects stable only where passed to memoized children or effect dependencies, and pass children/composition slots when a wrapper shouldn't re-render on parent updates.
 
 ---
 
 ## 2. Excessive API Calls (Deduplication, Caching & Cancellation)
 
-* **Eliminate effect-driven fetches:** AI often writes `useEffect` fetchers that fire twice in Strict Mode, race on fast tab switches, or miss cleanup. Move server state to **React Query / TanStack Query** (or an equivalent cache layer) with explicit `staleTime`, structural sharing, and request deduplication.
-* **Control user-driven bursts:** Debounce typeahead/search inputs, cancel stale in-flight requests with `AbortController` on query changes or unmount, and align client polling/refetch intervals with backend `429` rate-limit budgets.
-* **Prevent waterfall requests:** Fetch independent data in parallel or lift/prefetch at route/intent boundaries rather than chaining sequential child fetches.
+- **Eliminate effect-driven fetches:** AI often writes `useEffect` fetchers that fire twice in Strict Mode, race on fast tab switches, or miss cleanup. Move server state to **React Query / TanStack Query** (or an equivalent cache layer) with explicit `staleTime`, structural sharing, and request deduplication.
+- **Control user-driven bursts:** Debounce typeahead/search inputs, cancel stale in-flight requests with `AbortController` on query changes or unmount, and align client polling/refetch intervals with backend `429` rate-limit budgets.
+- **Prevent waterfall requests:** Fetch independent data in parallel or lift/prefetch at route/intent boundaries rather than chaining sequential child fetches.
 
 ---
 
 ## 3. Large Component Trees & Bundle Weight
 
-* **Route- and feature-level splitting:** Lazy-load heavy secondary views, modals, charts, and editors with `React.lazy` + `Suspense`, and avoid barrel-file re-exports that pull unused modules into the initial chunk.
-* **Virtualize long surfaces:** For large tables, logs, or file trees, pair pagination/cursoring with windowing/virtualization so the DOM stays small and scroll frames stay smooth.
-* **Verify with CI/release budgets:** Guard against AI bloat using bundle-size checks, Playwright/Lighthouse trace checks on critical journeys, and regression tests after refactoring.
+- **Route- and feature-level splitting:** Lazy-load heavy secondary views, modals, charts, and editors with `React.lazy` + `Suspense`, and avoid barrel-file re-exports that pull unused modules into the initial chunk.
+- **Virtualize long surfaces:** For large tables, logs, or file trees, pair pagination/cursoring with windowing/virtualization so the DOM stays small and scroll frames stay smooth.
+- **Verify with CI/release budgets:** Guard against AI bloat using bundle-size checks, Playwright/Lighthouse trace checks on critical journeys, and regression tests after refactoring.
 
 ---
 
@@ -6617,8 +6631,6 @@ When AI generates React components, it frequently optimizes for **getting a feat
 
 > "When AI generates React components with performance issues, I measure first and fix the exact bottleneck across state, network, and tree structure. For re-renders, I use the React Profiler to verify culprits, push ephemeral state down to leaf components, normalize relational collections with memoized selectors so updates stay localized, and use `memo`, `useCallback`, or composition slots only where they actually stop cascades.
 > For excessive API calls, I replace ad-hoc `useEffect` fetches with React Query-style caching, `staleTime`, request deduplication, debouncing, and `AbortController` cancellation—while keeping refetch patterns aligned with backend rate limits. For large component trees, I apply route-level code splitting, lazy loading for heavy drawers or charts, clean imports, and virtualization or pagination on big lists. Finally, I lock the fix in with unit/integration tests, bundle or trace checks, and a quick note in the Linear ticket on what changed."
->
->
 
 This is a strong senior-level React interview question. The interviewer wants to understand whether you can identify performance problems in AI-generated code, optimize them systematically, and maintain performance without introducing unnecessary complexity.
 
@@ -6720,10 +6732,8 @@ Imagine a banking dashboard displaying 10,000 transactions.
 
 ```js
 const filteredTransactions = useMemo(() => {
-  return transactions.filter(transaction =>
-    transaction.customerName
-      .toLowerCase()
-      .includes(search.toLowerCase())
+  return transactions.filter((transaction) =>
+    transaction.customerName.toLowerCase().includes(search.toLowerCase()),
   );
 }, [transactions, search]);
 ```
@@ -6780,10 +6790,8 @@ Imagine a banking dashboard displaying 10,000 transactions.
 
 ```js
 const filteredTransactions = useMemo(() => {
-  return transactions.filter(transaction =>
-    transaction.customerName
-      .toLowerCase()
-      .includes(search.toLowerCase())
+  return transactions.filter((transaction) =>
+    transaction.customerName.toLowerCase().includes(search.toLowerCase()),
   );
 }, [transactions, search]);
 ```
@@ -6816,8 +6824,8 @@ I would not use `useMemo`.
 
 This is a common senior React interview question. The key difference is:
 
-* **React.memo memoizes a component.**
-* **useMemo memoizes a calculated value.**
+- **React.memo memoizes a component.**
+- **useMemo memoizes a calculated value.**
 
 ## **1. Difference between React.memo and useMemo**
 
@@ -6835,16 +6843,16 @@ Imagine a banking application displaying thousands of customer transactions.
 
 The parent component handles:
 
-* Search transactions.
-* Filter transactions.
-* Calculate transaction summaries.
-* Display transaction table.
+- Search transactions.
+- Filter transactions.
+- Calculate transaction summaries.
+- Display transaction table.
 
 We can use both optimizations together.
 
 **Parent component – useMemo**
 
-```jsx
+```js
 import React, { useMemo, useState } from "react";
 
 function TransactionDashboard({ transactions }) {
@@ -6853,10 +6861,8 @@ function TransactionDashboard({ transactions }) {
   const filteredTransactions = useMemo(() => {
     console.log("Filtering transactions");
 
-    return transactions.filter(transaction =>
-      transaction.customerName
-        .toLowerCase()
-        .includes(search.toLowerCase())
+    return transactions.filter((transaction) =>
+      transaction.customerName.toLowerCase().includes(search.toLowerCase()),
     );
   }, [transactions, search]);
 
@@ -6864,13 +6870,11 @@ function TransactionDashboard({ transactions }) {
     <>
       <input
         value={search}
-        onChange={e => setSearch(e.target.value)}
+        onChange={(e) => setSearch(e.target.value)}
         placeholder="Search customer"
       />
 
-      <TransactionList
-        transactions={filteredTransactions}
-      />
+      <TransactionList transactions={filteredTransactions} />
     </>
   );
 }
@@ -6881,21 +6885,17 @@ Here, `useMemo` avoids recalculating the filtered transaction list when its depe
 **Child component – React.memo**
 
 ```js
-const TransactionList = React.memo(
-  function TransactionList({ transactions }) {
-    console.log("TransactionList rendered");
+const TransactionList = React.memo(function TransactionList({ transactions }) {
+  console.log("TransactionList rendered");
 
-    return (
-      <ul>
-        {transactions.map(transaction => (
-          <li key={transaction.id}>
-            {transaction.customerName}
-          </li>
-        ))}
-      </ul>
-    );
-  }
-);
+  return (
+    <ul>
+      {transactions.map((transaction) => (
+        <li key={transaction.id}>{transaction.customerName}</li>
+      ))}
+    </ul>
+  );
+});
 ```
 
 Here, `React.memo` prevents the child component from re-rendering when its props remain unchanged.
@@ -6922,9 +6922,9 @@ Does React.memo prevent every re-render?
 
 **No.** A memoized component can still re-render when:
 
-* Its own state changes.
-* A context it consumes changes.
-* Its props change.
+- Its own state changes.
+- A context it consumes changes.
+- Its props change.
 
 Also, React.memo is an optimization, not a guarantee that React will never render the component.
 
@@ -6952,15 +6952,11 @@ But objects, arrays, and functions are compared by reference.
 
 Consider this example:
 
-```jsx
+```js
 const UserProfile = React.memo(({ user, onUpdate }) => {
   console.log("UserProfile rendered");
 
-  return (
-    <button onClick={onUpdate}>
-      {user.name}
-    </button>
-  );
+  return <button onClick={onUpdate}>{user.name}</button>;
 });
 
 function Parent() {
@@ -6968,9 +6964,7 @@ function Parent() {
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
 
       <UserProfile
         user={{ name: "Sudhir" }}
@@ -6994,13 +6988,16 @@ function Parent() {
 
 We use `useMemo` for stable object references and `useCallback` for stable function references.
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
-  const user = useMemo(() => ({
-    name: "Sudhir"
-  }), []);
+  const user = useMemo(
+    () => ({
+      name: "Sudhir",
+    }),
+    [],
+  );
 
   const handleUpdate = useCallback(() => {
     console.log("Updated");
@@ -7008,14 +7005,9 @@ function Parent() {
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
 
-      <UserProfile
-        user={user}
-        onUpdate={handleUpdate}
-      />
+      <UserProfile user={user} onUpdate={handleUpdate} />
     </>
   );
 }
@@ -7023,27 +7015,27 @@ function Parent() {
 
 Now, when the parent re-renders because `count` changes:
 
-* `user` maintains the same reference.
-* `handleUpdate` maintains the same function reference.
-* React.memo sees unchanged props.
-* UserProfile can skip the unnecessary re-render.
+- `user` maintains the same reference.
+- `handleUpdate` maintains the same function reference.
+- React.memo sees unchanged props.
+- UserProfile can skip the unnecessary re-render.
 
 ## **3. Real-world banking application example**
 
 Imagine a customer dashboard with:
 
-* Customer profile component.
-* Transaction history component.
-* Account summary component.
+- Customer profile component.
+- Transaction history component.
+- Account summary component.
 
 If the user changes a dashboard filter, we don't want the customer profile to re-render unnecessarily when its data hasn't changed.
 
 I would:
 
-* Use `useMemo` for stable derived customer data.
-* Use `useCallback` for event handlers passed to memoized children.
-* Use `React.memo` for expensive child components.
-* Keep state close to the component that actually needs it.
+- Use `useMemo` for stable derived customer data.
+- Use `useCallback` for event handlers passed to memoized children.
+- Use `React.memo` for expensive child components.
+- Keep state close to the component that actually needs it.
 
 ## **4. Important interview follow-up**
 
@@ -7083,7 +7075,7 @@ Imagine a banking dashboard where we display a counter for failed login attempts
 
 **Incorrect implementation:**
 
-```jsx
+```js
 function LoginAttempts() {
   const [count, setCount] = useState(0);
 
@@ -7134,7 +7126,7 @@ When the callback needs to update state based on its previous value:
 ```js
 useEffect(() => {
   const timer = setInterval(() => {
-    setCount(prevCount => prevCount + 1);
+    setCount((prevCount) => prevCount + 1);
   }, 1000);
 
   return () => clearInterval(timer);
@@ -7147,7 +7139,7 @@ The functional updater receives the latest state, so it avoids relying on a capt
 
 Consider this example:
 
-```jsx
+```js
 function SearchComponent() {
   const [search, setSearch] = useState("");
 
@@ -7155,11 +7147,7 @@ function SearchComponent() {
     console.log(search);
   }, []);
 
-  return (
-    <button onClick={handleSearch}>
-      Search
-    </button>
-  );
+  return <button onClick={handleSearch}>Search</button>;
 }
 ```
 
@@ -7216,10 +7204,10 @@ Because dependencies can cause effects to execute more frequently than intended.
 
 The correct approach is to:
 
-* Include all reactive values used by the effect.
-* Move unnecessary object/function creation inside the effect where appropriate.
-* Stabilize references only when necessary.
-* Separate unrelated effects when they have different dependencies.
+- Include all reactive values used by the effect.
+- Move unnecessary object/function creation inside the effect where appropriate.
+- Stabilize references only when necessary.
+- Separate unrelated effects when they have different dependencies.
 
 **Remember:** Never remove a dependency just to stop an effect from running. Fix the underlying dependency design.
 
@@ -7241,7 +7229,7 @@ Imagine a banking dashboard where we display a counter for failed login attempts
 
 **Incorrect implementation:**
 
-```jsx
+```js
 function LoginAttempts() {
   const [count, setCount] = useState(0);
 
@@ -7292,7 +7280,7 @@ When the callback needs to update state based on its previous value:
 ```js
 useEffect(() => {
   const timer = setInterval(() => {
-    setCount(prevCount => prevCount + 1);
+    setCount((prevCount) => prevCount + 1);
   }, 1000);
 
   return () => clearInterval(timer);
@@ -7305,7 +7293,7 @@ The functional updater receives the latest state, so it avoids relying on a capt
 
 Consider this example:
 
-```jsx
+```js
 function SearchComponent() {
   const [search, setSearch] = useState("");
 
@@ -7313,11 +7301,7 @@ function SearchComponent() {
     console.log(search);
   }, []);
 
-  return (
-    <button onClick={handleSearch}>
-      Search
-    </button>
-  );
+  return <button onClick={handleSearch}>Search</button>;
 }
 ```
 
@@ -7374,10 +7358,10 @@ Because dependencies can cause effects to execute more frequently than intended.
 
 The correct approach is to:
 
-* Include all reactive values used by the effect.
-* Move unnecessary object/function creation inside the effect where appropriate.
-* Stabilize references only when necessary.
-* Separate unrelated effects when they have different dependencies.
+- Include all reactive values used by the effect.
+- Move unnecessary object/function creation inside the effect where appropriate.
+- Stabilize references only when necessary.
+- Separate unrelated effects when they have different dependencies.
 
 **Remember:** Never remove a dependency just to stop an effect from running. Fix the underlying dependency design.
 
@@ -7410,7 +7394,7 @@ This is an API race condition.
 
 I use `AbortController` to cancel the previous API request when the search value changes or the component unmounts.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function TransactionSearch({ search }) {
@@ -7428,7 +7412,7 @@ function TransactionSearch({ search }) {
 
         const response = await fetch(
           `/api/transactions?search=${encodeURIComponent(search)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -7451,7 +7435,6 @@ function TransactionSearch({ search }) {
     fetchTransactions();
 
     return () => controller.abort();
-
   }, [search]);
 
   if (loading) return <p>Loading...</p>;
@@ -7459,7 +7442,7 @@ function TransactionSearch({ search }) {
 
   return (
     <ul>
-      {transactions.map(item => (
+      {transactions.map((item) => (
         <li key={item.id}>{item.customerName}</li>
       ))}
     </ul>
@@ -7469,10 +7452,10 @@ function TransactionSearch({ search }) {
 
 **How does this work?**
 
-* Every search change creates a new controller.
-* The previous effect cleanup aborts its request.
-* Only the latest active request can update the component state.
-* When the component unmounts, the pending request is also cancelled.
+- Every search change creates a new controller.
+- The previous effect cleanup aborts its request.
+- Only the latest active request can update the component state.
+- When the component unmounts, the pending request is also cancelled.
 
 ## **3. Solution 2: Request ID / Ignore stale responses**
 
@@ -7518,9 +7501,9 @@ For example, in a customer search screen, I might debounce input by 300 millisec
 
 There are three things I would highlight:
 
-* **Cancellation is not a substitute for backend consistency.** Aborting a browser request does not guarantee that server-side processing has stopped.
-* **Avoid stale loading states.** An older request must not turn off the loading indicator for a newer request.
-* **Handle navigation correctly.** When a user changes pages or leaves a component, clean up pending requests and prevent outdated responses from updating the screen.
+- **Cancellation is not a substitute for backend consistency.** Aborting a browser request does not guarantee that server-side processing has stopped.
+- **Avoid stale loading states.** An older request must not turn off the loading indicator for a newer request.
+- **Handle navigation correctly.** When a user changes pages or leaves a component, clean up pending requests and prevent outdated responses from updating the screen.
 
 ## **6. Refined interview answer**
 
@@ -7562,7 +7545,7 @@ This is not just a UI issue; in a banking application, displaying another custom
 
 ## **2. Solution: AbortController with useEffect**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function CustomerProfile({ customerId }) {
@@ -7579,10 +7562,9 @@ function CustomerProfile({ customerId }) {
         setError("");
         setCustomer(null);
 
-        const response = await fetch(
-          `/api/customers/${customerId}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/customers/${customerId}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Unable to fetch customer");
@@ -7609,7 +7591,6 @@ function CustomerProfile({ customerId }) {
     return () => {
       controller.abort();
     };
-
   }, [customerId]);
 
   if (loading) return <p>Loading customer...</p>;
@@ -7622,11 +7603,11 @@ function CustomerProfile({ customerId }) {
 
 ### **How does this work?**
 
-* When Customer A loads, the first API request starts.
-* When `customerId` changes to Customer B, React runs the previous effect cleanup.
-* The previous request is aborted.
-* A new request starts for Customer B.
-* Only the active request can update the component state.
+- When Customer A loads, the first API request starts.
+- When `customerId` changes to Customer B, React runs the previous effect cleanup.
+- The previous request is aborted.
+- A new request starts for Customer B.
+- Only the active request can update the component state.
 
 ## **3. Additional protection: Request ID**
 
@@ -7639,9 +7620,7 @@ useEffect(() => {
   const currentRequest = ++requestId.current;
 
   async function fetchCustomer() {
-    const response = await fetch(
-      `/api/customers/${customerId}`
-    );
+    const response = await fetch(`/api/customers/${customerId}`);
 
     const data = await response.json();
 
@@ -7660,10 +7639,10 @@ This ensures that even if an older request completes, its result cannot overwrit
 
 In a banking application, I would also:
 
-* Clear or hide Customer A's data immediately when Customer B is selected.
-* Associate the displayed data with its `customerId`.
-* Ensure backend authorization independently verifies that the logged-in user can access the requested customer.
-* Avoid showing cached data belonging to another customer.
+- Clear or hide Customer A's data immediately when Customer B is selected.
+- Associate the displayed data with its `customerId`.
+- Ensure backend authorization independently verifies that the logged-in user can access the requested customer.
+- Avoid showing cached data belonging to another customer.
 
 For example, with React Query, I would use a customer-specific query key:
 
@@ -7671,8 +7650,9 @@ For example, with React Query, I would use a customer-specific query key:
 useQuery({
   queryKey: ["customer", customerId],
   queryFn: ({ signal }) =>
-    fetch(`/api/customers/${customerId}`, { signal })
-      .then(response => response.json())
+    fetch(`/api/customers/${customerId}`, { signal }).then((response) =>
+      response.json(),
+    ),
 });
 ```
 
@@ -7700,8 +7680,8 @@ This is a common JavaScript and senior React interview question. The interviewer
 
 The main difference is:
 
-* **Debouncing:** Executes a function after the user stops triggering an event for a specified time.
-* **Throttling:** Executes a function at most once during a specified time interval, even if the event keeps triggering.
+- **Debouncing:** Executes a function after the user stops triggering an event for a specified time.
+- **Throttling:** Executes a function at most once during a specified time interval, even if the event keeps triggering.
 
 ## **1. Debouncing – Real-world search example**
 
@@ -7719,7 +7699,7 @@ With debouncing, we wait until the user stops typing for 300 milliseconds and th
 
 **React implementation:**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function CustomerSearch() {
@@ -7744,7 +7724,7 @@ function CustomerSearch() {
   return (
     <input
       value={search}
-      onChange={e => setSearch(e.target.value)}
+      onChange={(e) => setSearch(e.target.value)}
       placeholder="Search customer"
     />
   );
@@ -7776,7 +7756,7 @@ Throttling ensures that the function executes at most once within a specified in
 
 **JavaScript implementation:**
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function TransactionDashboard() {
@@ -7858,7 +7838,7 @@ This is a very likely coding-round question for a senior React developer.
 
 My recommendation: practise implementing both without using external libraries, then explain how you would handle cleanup, stale closures, and component unmounting.
 
-*************************************************************
+---
 
 Tell me about the building or using the global reusable UI component library from the scratch.
 Building or adopting a **global reusable UI component library from scratch** is really two engineering problems: **design-system contracts** (tokens, semantics, accessibility) and **package/release governance** (versioning, tree-shaking, docs, and migration safety). For a staff-level interview, the sharpest framing is **compose accessible primitives + theme tokens first**, and treat the library as an internal product with its own SLAs—not a dumping ground of one-off feature screens.
@@ -7867,37 +7847,37 @@ Building or adopting a **global reusable UI component library from scratch** is 
 
 ## 1. Architecture: From Scratch vs. Wrapping Primitives
 
-* **Token layer (single source of truth):** Define semantic design tokens (color roles, spacing scale, typography, radii, z-index layers, focus rings) before component CSS. Map them into your styling layer (such as `styled-components` theme providers or CSS custom properties) so light/dark or brand themes don't require forks.
-* **Primitive vs. composed tiers:**
-* *Tier 1 — Primitives:* Unopinionated or lightly styled building blocks (`Button`, `TextField`, `Checkbox`, `Modal`, `Drawer`, `Tooltip`, `Tabs`, `Table`) with strict TypeScript props, semantic HTML, keyboard navigation, and focus management.
-* *Tier 2 — Patterns (opt-in):* Multi-part workflows (`ConfirmDialog`, `FilterBar`, `AsyncCombobox`) built strictly out of Tier 1 primitives—never dumping business/RBAC rules inside the library.
+- **Token layer (single source of truth):** Define semantic design tokens (color roles, spacing scale, typography, radii, z-index layers, focus rings) before component CSS. Map them into your styling layer (such as `styled-components` theme providers or CSS custom properties) so light/dark or brand themes don't require forks.
+- **Primitive vs. composed tiers:**
+- _Tier 1 — Primitives:_ Unopinionated or lightly styled building blocks (`Button`, `TextField`, `Checkbox`, `Modal`, `Drawer`, `Tooltip`, `Tabs`, `Table`) with strict TypeScript props, semantic HTML, keyboard navigation, and focus management.
+- _Tier 2 — Patterns (opt-in):_ Multi-part workflows (`ConfirmDialog`, `FilterBar`, `AsyncCombobox`) built strictly out of Tier 1 primitives—never dumping business/RBAC rules inside the library.
 
-* **When *not* to build raw from scratch:** Don't hand-roll collision-aware popovers, focus traps, or roving tabindex from zero if a battle-tested headless/accessible primitive layer fits your license and bundle budget; own the **visual tokens, API contracts, and wrapper ergonomics**.
+- **When _not_ to build raw from scratch:** Don't hand-roll collision-aware popovers, focus traps, or roving tabindex from zero if a battle-tested headless/accessible primitive layer fits your license and bundle budget; own the **visual tokens, API contracts, and wrapper ergonomics**.
 
 ---
 
 ## 2. API Ergonomics, Accessibility & AI Readiness
 
-* **Predictable, narrow prop contracts:** Prefer explicit variants and composition (`children`, slots) over boolean explosion (`isPrimaryDangerOutlineDisabled`).
-* **Bake WCAG into the contract:** Native HTML first, minimal ARIA only where semantics lack, visible focus indicators, `aria-disabled` / `aria-describedby` wiring, and proper dialog focus return.
-* **AI-friendly surface area:** Co-locate TypeScript types, JSDoc usage notes, and **Storybook** stories (default, states, error, loading, disabled, RTL/dense modes). Coding agents produce far cleaner diffs when they can compose documented library exports instead of inventing `<div>` widgets.
+- **Predictable, narrow prop contracts:** Prefer explicit variants and composition (`children`, slots) over boolean explosion (`isPrimaryDangerOutlineDisabled`).
+- **Bake WCAG into the contract:** Native HTML first, minimal ARIA only where semantics lack, visible focus indicators, `aria-disabled` / `aria-describedby` wiring, and proper dialog focus return.
+- **AI-friendly surface area:** Co-locate TypeScript types, JSDoc usage notes, and **Storybook** stories (default, states, error, loading, disabled, RTL/dense modes). Coding agents produce far cleaner diffs when they can compose documented library exports instead of inventing `<div>` widgets.
 
 ---
 
 ## 3. Packaging, Versioning & Safe Rollouts
 
-* **Clean entry points & tree-shaking:** Export from explicit subpaths or clean ESM/CJS builds with `"sideEffects": false` (or accurate side-effect declarations) and avoid heavy barrel re-exports that pull unused charts/editors into route chunks.
-* **SemVer & deprecation discipline:** Use semantic versioning with clear changelogs and codemods/deprecation warnings for breaking prop changes.
-* **Canary / prerelease testing:** Publish prerelease tags or test against real consuming apps (e.g., a high-stakes onboarding or data-grid screen) before cutting a major release.
-* **CI gates on the library itself:** Type-check, unit/RTL role queries, Storybook build, `axe-core` accessibility checks, and visual regression snapshots so a library bump can't silently break contrast or layout density across teams.
+- **Clean entry points & tree-shaking:** Export from explicit subpaths or clean ESM/CJS builds with `"sideEffects": false` (or accurate side-effect declarations) and avoid heavy barrel re-exports that pull unused charts/editors into route chunks.
+- **SemVer & deprecation discipline:** Use semantic versioning with clear changelogs and codemods/deprecation warnings for breaking prop changes.
+- **Canary / prerelease testing:** Publish prerelease tags or test against real consuming apps (e.g., a high-stakes onboarding or data-grid screen) before cutting a major release.
+- **CI gates on the library itself:** Type-check, unit/RTL role queries, Storybook build, `axe-core` accessibility checks, and visual regression snapshots so a library bump can't silently break contrast or layout density across teams.
 
 ---
 
 ## 4. Adoption & Governance (Avoiding "Shelfware")
 
-* **Start with real consumer migration:** Co-design the first 6–10 components with 2–3 product squads so real edge cases (long labels, validation errors, mobile reflow) shape the API.
-* **Lightweight contribution RFCs + `CODEOWNERS`:** Let feature engineers propose additions via a short spec, while library maintainers guard API consistency, bundle impact, and accessibility.
-* **Track health, not just star counts:** Monitor adoption coverage, duplicate one-off components, breaking-change incidents, and a11y/visual regression escapes.
+- **Start with real consumer migration:** Co-design the first 6–10 components with 2–3 product squads so real edge cases (long labels, validation errors, mobile reflow) shape the API.
+- **Lightweight contribution RFCs + `CODEOWNERS`:** Let feature engineers propose additions via a short spec, while library maintainers guard API consistency, bundle impact, and accessibility.
+- **Track health, not just star counts:** Monitor adoption coverage, duplicate one-off components, breaking-change incidents, and a11y/visual regression escapes.
 
 ---
 
@@ -7974,7 +7954,7 @@ TypeScript · Storybook · Tests · Versioning
 
 This is a simple example you can discuss during the technical round.
 
-```tsx
+```js
 import React from "react";
 
 type ButtonProps = {
@@ -7988,7 +7968,7 @@ export const Button = ({
   variant = "primary",
   disabled = false,
   children,
-  onClick
+  onClick,
 }: ButtonProps) => {
   return (
     <button
@@ -8005,17 +7985,11 @@ export const Button = ({
 Usage:
 
 ```html
-<Button variant="primary">
-  Submit
-</Button>
+<button variant="primary">Submit</button>
 
-<Button variant="outlined">
-  Cancel
-</Button>
+<button variant="outlined">Cancel</button>
 
-<Button variant="secondary" disabled>
-  Continue
-</Button>
+<button variant="secondary" disabled>Continue</button>
 ```
 
 The advantage is that multiple applications can use the same component while maintaining consistent behavior and styling.
@@ -8090,7 +8064,7 @@ My overall objective is to establish a single, consistent UI foundation that imp
 
 I recommend preparing this one carefully because it is a natural follow-up to your answer and tests your practical React architecture knowledge.
 
-************************************
+---
 
 Tell me about owning end-to-end release, CI/CD gates, migration readiness, rollback strategies, and verification.
 
@@ -8109,7 +8083,7 @@ Build once, verify progressively, and promote the **same immutable artifact** by
 | **Pre-Prod / Staging** | Playwright E2E on critical journeys (auth, RBAC, forms, checkout/delete), visual regression snapshots, smoke tests | Catch cross-layer integration, layout, and role-gating issues against realistic config. |
 | **Release Gate**       | Manual approval (for high-risk/financial flows) + documented migration/rollback note linked in Linear              | Ensure clear human ownership when stakes are high.                                      |
 
-* **Non-negotiable rule:** Bypassing a failing CI gate or skipping test updates is treated as a **quality failure**, not a shortcut—especially with AI-assisted PRs that can drift subtly on edge cases.
+- **Non-negotiable rule:** Bypassing a failing CI gate or skipping test updates is treated as a **quality failure**, not a shortcut—especially with AI-assisted PRs that can drift subtly on edge cases.
 
 ---
 
@@ -8117,7 +8091,7 @@ Build once, verify progressively, and promote the **same immutable artifact** by
 
 Coupled frontend, API, and database changes are where releases break hardest. Use **expand-and-contract** sequencing so old and new code can run side-by-side safely:
 
-1. **Expand (Backward-Compatible):** Add new nullable fields, optional API properties, or dual-write/index updates *before* any client depends on them. Never rename or drop a column/field in the same release that removes its reader.
+1. **Expand (Backward-Compatible):** Add new nullable fields, optional API properties, or dual-write/index updates _before_ any client depends on them. Never rename or drop a column/field in the same release that removes its reader.
 2. **Migrate & Backfill:** Run idempotent, batched backfill scripts with monitoring and dry-run verification in staging.
 3. **Deploy App Code:** Ship API support first, then frontend behind a **feature flag** so exposure can be ramped gradually (internal → small % → full rollout).
 4. **Contract (Later Release):** Only remove legacy fields/routes after telemetry confirms old clients and cached bundles have drained.
@@ -8126,20 +8100,20 @@ Coupled frontend, API, and database changes are where releases break hardest. Us
 
 ## 3. Rollback Strategies (Fast, Low-Drama Recovery)
 
-Assume a release *can* fail and design the exit path before deploying:
+Assume a release _can_ fail and design the exit path before deploying:
 
-* **Containerized apps (ECS / Azure App Service):** Roll back by pinning back to the **previous known-good image digest** or swapping back deployment slots.
-* **Static SPAs + CDN (S3/CloudFront, Blob/Front Door):** Keep previous content-hashed JS/CSS chunks briefly so active sessions don't hit `404` chunk errors; roll back by re-promoting the prior `index.html` and triggering a targeted CDN invalidation.
-* **Feature flags (fastest blast-radius control):** Toggle off the new user journey immediately without waiting for a full redeploy.
-* **Data safety:** Keep destructive migrations out of automatic rollback paths—favor soft deletes, additive schemas, and backups/snapshots so rolling back application code never corrupts data.
+- **Containerized apps (ECS / Azure App Service):** Roll back by pinning back to the **previous known-good image digest** or swapping back deployment slots.
+- **Static SPAs + CDN (S3/CloudFront, Blob/Front Door):** Keep previous content-hashed JS/CSS chunks briefly so active sessions don't hit `404` chunk errors; roll back by re-promoting the prior `index.html` and triggering a targeted CDN invalidation.
+- **Feature flags (fastest blast-radius control):** Toggle off the new user journey immediately without waiting for a full redeploy.
+- **Data safety:** Keep destructive migrations out of automatic rollback paths—favor soft deletes, additive schemas, and backups/snapshots so rolling back application code never corrupts data.
 
 ---
 
 ## 4. Verification & Closing the Loop
 
-* **Synthetic & live signals (first 15–30 minutes post-deploy):** Watch error rates (`4xx`/`5xx`, `429` spikes), latency, Core Web Vitals/bundle load errors, and critical journey success (login, onboarding, core mutations).
-* **Log correlation:** Include `requestId`, release version/SHA, and actor scope (never raw tokens or PII) so any spike maps straight to the offending deploy.
-* **Close the Linear loop:** Record *what shipped, migration status, observed metrics, and any follow-up risks* directly on the ticket so lessons learned feed the next release cycle.
+- **Synthetic & live signals (first 15–30 minutes post-deploy):** Watch error rates (`4xx`/`5xx`, `429` spikes), latency, Core Web Vitals/bundle load errors, and critical journey success (login, onboarding, core mutations).
+- **Log correlation:** Include `requestId`, release version/SHA, and actor scope (never raw tokens or PII) so any spike maps straight to the offending deploy.
+- **Close the Linear loop:** Record _what shipped, migration status, observed metrics, and any follow-up risks_ directly on the ticket so lessons learned feed the next release cycle.
 
 ---
 
@@ -8181,11 +8155,11 @@ My responsibility doesn't end when the deployment succeeds. I consider the relea
 
 Suppose you release a new customer onboarding workflow.
 
-* Before release: validate form tests, API contracts, authentication, and authorization.
-* During release: deploy gradually using a canary strategy.
-* After release: verify customer registration, document upload, and application submission.
-* If document upload fails: disable the feature through a feature flag or roll back to the previous stable release.
-* After recovery: investigate the root cause and add regression tests.
+- Before release: validate form tests, API contracts, authentication, and authorization.
+- During release: deploy gradually using a canary strategy.
+- After release: verify customer registration, document upload, and application submission.
+- If document upload fails: disable the feature through a feature flag or roll back to the previous stable release.
+- After recovery: investigate the root cause and add regression tests.
 
 **Strong closing statement:**
 
@@ -8287,10 +8261,10 @@ Senior-level answer
 
 Your strongest points are:
 
-* You think about release sequencing, not just deployment.
-* You consider migration safety before release.
-* You distinguish reversible and non-reversible changes.
-* You include operational readiness and post-release verification.
+- You think about release sequencing, not just deployment.
+- You consider migration safety before release.
+- You distinguish reversible and non-reversible changes.
+- You include operational readiness and post-release verification.
 
 **Likely next interviewer question:**
 
@@ -8332,12 +8306,12 @@ Suppose a new React release goes live, and customers report that the transaction
 
 ### **Technical points interviewers expect**
 
-* **Monitoring:** Application Insights, CloudWatch, Azure Monitor.
-* **Error tracking:** Sentry.
-* **Feature management:** Feature flags.
-* **Rollback:** Previous stable artifact, canary rollback.
-* **Testing:** Playwright, Jest, React Testing Library.
-* **Root-cause analysis:** Logs, traces, API contracts, regression tests.
+- **Monitoring:** Application Insights, CloudWatch, Azure Monitor.
+- **Error tracking:** Sentry.
+- **Feature management:** Feature flags.
+- **Rollback:** Previous stable artifact, canary rollback.
+- **Testing:** Playwright, Jest, React Testing Library.
+- **Root-cause analysis:** Logs, traces, API contracts, regression tests.
 
 ### **Important senior-level statement**
 
@@ -8357,17 +8331,17 @@ This question tests your ability to make production decisions under pressure. As
 
 **I prefer immediate rollback when:**
 
-* Critical workflows such as login, payments, or customer onboarding are failing.
-* The issue affects a large number of users.
-* There is a security vulnerability or risk of data corruption.
-* The root cause is not immediately clear, and the previous stable version can safely be restored.
+- Critical workflows such as login, payments, or customer onboarding are failing.
+- The issue affects a large number of users.
+- There is a security vulnerability or risk of data corruption.
+- The root cause is not immediately clear, and the previous stable version can safely be restored.
 
 **I prefer a hotfix when:**
 
-* The issue is isolated and well understood.
-* The impact is limited to a specific component or functionality.
-* A small, low-risk code change can resolve it.
-* The current release is otherwise stable, and rollback would introduce greater risk.
+- The issue is isolated and well understood.
+- The impact is limited to a specific component or functionality.
+- A small, low-risk code change can resolve it.
+- The current release is otherwise stable, and rollback would introduce greater risk.
 
 For example, in a banking application, if a new release causes transaction history to fail for all customers, I would prioritize restoring the previous stable version rather than spending time debugging in production.
 
@@ -8396,10 +8370,10 @@ A rollback is not always safer than a hotfix. If the new release has already wri
 
 In that situation, consider:
 
-* Feature flag to contain the issue.
-* Forward-fix to restore compatibility.
-* Tested recovery migration if necessary.
-* Data integrity verification.
+- Feature flag to contain the issue.
+- Forward-fix to restore compatibility.
+- Tested recovery migration if necessary.
+- Data integrity verification.
 
 **Remember this interview line:**
 
@@ -8447,12 +8421,12 @@ My objective is not to blame an individual or team. It is to identify weaknesses
 
 **Incident:** After a React deployment, customers could not view their transaction history.
 
-* **Root cause:** Backend API response structure changed, but the frontend still expected the previous property name.
-* **Contributing factor:** Unit tests used mocked responses and integration tests did not validate the updated API contract.
-* **Immediate resolution:** Rolled back the frontend to the previous compatible version.
-* **Corrective action:** Fixed the response mapping.
-* **Preventive action:** Added API contract tests and Playwright coverage for transaction history.
-* **Monitoring improvement:** Added alerts for transaction-history API failures.
+- **Root cause:** Backend API response structure changed, but the frontend still expected the previous property name.
+- **Contributing factor:** Unit tests used mocked responses and integration tests did not validate the updated API contract.
+- **Immediate resolution:** Rolled back the frontend to the previous compatible version.
+- **Corrective action:** Fixed the response mapping.
+- **Preventive action:** Added API contract tests and Playwright coverage for transaction history.
+- **Monitoring improvement:** Added alerts for transaction-history API failures.
 
 ### **Strong closing statement**
 
@@ -8472,10 +8446,10 @@ First, I convert every RCA finding into a trackable action item in Linear or Jir
 
 For each action item, I define:
 
-* A clear description and expected outcome.
-* A responsible owner.
-* Priority based on business and technical risk.
-* Acceptance criteria and target completion date.
+- A clear description and expected outcome.
+- A responsible owner.
+- Priority based on business and technical risk.
+- Acceptance criteria and target completion date.
 
 For example, if a production incident happened because an API response change was not covered by integration tests, I create a separate ticket to introduce API contract testing and update the relevant E2E scenarios.
 
@@ -8580,11 +8554,11 @@ Second, I present practical alternatives.
 
 For example:
 
-* Deliver the critical business functionality first and defer lower-priority features.
-* Introduce a feature flag to control the release of risky functionality.
-* Split the delivery into smaller phases.
-* Allocate additional engineering effort to address the critical risk.
-* Move the release date if the risk cannot be safely mitigated.
+- Deliver the critical business functionality first and defer lower-priority features.
+- Introduce a feature flag to control the release of risky functionality.
+- Split the delivery into smaller phases.
+- Allocate additional engineering effort to address the critical risk.
+- Move the release date if the risk cannot be safely mitigated.
 
 Let me give you a banking application example.
 
@@ -8617,7 +8591,7 @@ My philosophy is that delivery commitments are important, but they should never 
 
 ### **Interview tip**
 
-Avoid saying, *"I will never release anything if I identify a technical risk."*
+Avoid saying, _"I will never release anything if I identify a technical risk."_
 
 Instead say:
 
@@ -8625,7 +8599,7 @@ Instead say:
 
 This demonstrates both business awareness and technical leadership.
 
-*******************************************************
+---
 
 Tell me about your AI SDLC experience using agent for planning, implementation, testing, and troubleshooting.
 
@@ -8637,25 +8611,25 @@ Here is how to frame your experience across **planning, implementation, testing,
 
 ## 1. Planning & Spec Decomposition (Before Code Exists)
 
-* **Spec-to-ticket loop:** Start by defining the outcome, scope boundaries, and non-negotiable constraints (auth/RBAC rules, data safety, backward compatibility, WCAG requirements).
-* **Agentic planning:** Use Claude AI to turn rough product intent into structured **Plan–Execute–Verify** Linear tickets—mapping exact impacted screens, components, Redux slices, API endpoints, and failure modes before writing a line of code.
-* **Risk isolation:** Call out unknowns early (schema migrations, rate limits, third-party limits) and schedule short spike/eval tickets first.
+- **Spec-to-ticket loop:** Start by defining the outcome, scope boundaries, and non-negotiable constraints (auth/RBAC rules, data safety, backward compatibility, WCAG requirements).
+- **Agentic planning:** Use Claude AI to turn rough product intent into structured **Plan–Execute–Verify** Linear tickets—mapping exact impacted screens, components, Redux slices, API endpoints, and failure modes before writing a line of code.
+- **Risk isolation:** Call out unknowns early (schema migrations, rate limits, third-party limits) and schedule short spike/eval tickets first.
 
 ## 2. Implementation (Minimal, File-Aware Diffs)
 
-* **File-aware execution:** Use Claude Code with narrow context anchored to the ticket spec and existing repo conventions (design-system primitives, normalized Redux state, strict TypeScript).
-* **Plan before edit:** Require a short implementation plan tied to exact files before edits happen—preventing sprawling rewrites across unrelated utilities.
-* **Cross-layer consistency:** When a change touches shared types, Redux slices, or API contracts, require dependent layer updates together so builds stay green.
+- **File-aware execution:** Use Claude Code with narrow context anchored to the ticket spec and existing repo conventions (design-system primitives, normalized Redux state, strict TypeScript).
+- **Plan before edit:** Require a short implementation plan tied to exact files before edits happen—preventing sprawling rewrites across unrelated utilities.
+- **Cross-layer consistency:** When a change touches shared types, Redux slices, or API contracts, require dependent layer updates together so builds stay green.
 
 ## 3. Testing & Verification (Closing the Drift Gap)
 
-* **Test acceleration, human assertions:** Use agents to draft boilerplate for unit/RTL tests, integration/API role-matrix checks (`401`/`403`/`429`), and Playwright E2E flows—then review assertions manually to confirm they test real behavior, not tautologies.
-* **Automated CI floor:** Strict TypeScript, ESLint/`jsx-a11y`, unit/integration suites, visual regression snapshots, and containerized builds act as hard gates—never accepting generated code as "done" without passing checks.
+- **Test acceleration, human assertions:** Use agents to draft boilerplate for unit/RTL tests, integration/API role-matrix checks (`401`/`403`/`429`), and Playwright E2E flows—then review assertions manually to confirm they test real behavior, not tautologies.
+- **Automated CI floor:** Strict TypeScript, ESLint/`jsx-a11y`, unit/integration suites, visual regression snapshots, and containerized builds act as hard gates—never accepting generated code as "done" without passing checks.
 
 ## 4. Troubleshooting & Root-Cause Analysis
 
-* **Hypothesis narrowing:** Feed sanitized logs, stack traces, `requestId` traces, or failing CI diffs (never raw secrets or PII) to quickly enumerate probable root causes and isolate which commit, selector, or middleware introduced a regression.
-* **Targeted fixes + post-mortem loop:** Validate every suggested fix locally with a reproducing test first, then document *what broke, what fixed it, and what guardrail updates* directly back into the Linear ticket or repo checklist so the same class of bug doesn't repeat.
+- **Hypothesis narrowing:** Feed sanitized logs, stack traces, `requestId` traces, or failing CI diffs (never raw secrets or PII) to quickly enumerate probable root causes and isolate which commit, selector, or middleware introduced a regression.
+- **Targeted fixes + post-mortem loop:** Validate every suggested fix locally with a reproducing test first, then document _what broke, what fixed it, and what guardrail updates_ directly back into the Linear ticket or repo checklist so the same class of bug doesn't repeat.
 
 ---
 
@@ -8682,11 +8656,11 @@ During implementation, I use AI coding assistants such as GitHub Copilot or simi
 
 I use them for:
 
-* Generating reusable React components.
-* Creating custom hooks and API integration logic.
-* Suggesting TypeScript interfaces and types.
-* Refactoring existing code and improving readability.
-* Generating documentation and code comments.
+- Generating reusable React components.
+- Creating custom hooks and API integration logic.
+- Suggesting TypeScript interfaces and types.
+- Refactoring existing code and improving readability.
+- Generating documentation and code comments.
 
 However, I don't blindly accept AI-generated code. I review it against our coding standards, component architecture, performance, accessibility, and security requirements.
 
@@ -8696,11 +8670,11 @@ I also leverage AI agents to improve test coverage and identify potential defect
 
 For example:
 
-* Generate Jest and React Testing Library test cases.
-* Identify missing edge cases and negative scenarios.
-* Suggest API contract test scenarios.
-* Generate Playwright end-to-end test flows.
-* Analyze test failures and recommend possible fixes.
+- Generate Jest and React Testing Library test cases.
+- Identify missing edge cases and negative scenarios.
+- Suggest API contract test scenarios.
+- Generate Playwright end-to-end test flows.
+- Analyze test failures and recommend possible fixes.
 
 I still ensure that the test cases are meaningful and validate actual business behavior rather than simply increasing code coverage.
 
@@ -8724,12 +8698,12 @@ I use AI agents to reduce repetitive work, improve development speed, increase t
 
 A strong answer should cover:
 
-* Human code reviews.
-* Static code analysis and SonarQube.
-* Security scanning and dependency checks.
-* Unit, integration, and E2E testing.
-* CI/CD quality gates.
-* Performance and accessibility validation.
+- Human code reviews.
+- Static code analysis and SonarQube.
+- Security scanning and dependency checks.
+- Unit, integration, and E2E testing.
+- CI/CD quality gates.
+- Performance and accessibility validation.
 
 Your answer is strong for a senior/lead React developer interview. You have covered the complete AI-enabled SDLC workflow. I would make the language slightly more structured, conversational, and outcome-oriented so it sounds natural when spoken in an interview.
 
@@ -8755,20 +8729,20 @@ Since this role involves an AI-enabled, contract-centered outbound system, I am 
 
 ### **What makes this answer strong**
 
-* Demonstrates practical AI tool experience.
-* Covers all four SDLC stages.
-* Shows prompt engineering knowledge.
-* Demonstrates senior-level engineering ownership.
-* Connects React experience to API contracts and microservices.
-* Emphasizes testing and production readiness.
+- Demonstrates practical AI tool experience.
+- Covers all four SDLC stages.
+- Shows prompt engineering knowledge.
+- Demonstrates senior-level engineering ownership.
+- Connects React experience to API contracts and microservices.
+- Emphasizes testing and production readiness.
 
 **Interview tip:** Be prepared for this follow-up:
 
-*"Can you explain one real-world example where you used an AI agent to analyze a requirement, modify multiple files, generate tests, and validate the implementation?"*
+_"Can you explain one real-world example where you used an AI agent to analyze a requirement, modify multiple files, generate tests, and validate the implementation?"_
 
 That is where the interviewer may test whether you have actually worked with agentic AI workflows rather than only using AI for code suggestions.
 
-******************************
+---
 
 What's your strategy for designing React component libraries that scale across many teams?
 
@@ -8780,33 +8754,33 @@ Designing a **React component library that scales across many teams** comes down
 
 Split the system into explicit tiers so ownership and blast radius stay predictable:
 
-* **Design tokens first:** Semantic tokens (surface, text, border, focus ring, spacing, z-index) drive theming and density—mapped into your styling layer (e.g., `styled-components` themes or CSS custom properties)—so brands/modes don't require component forks.
-* **Primitives (Tier 1):** Accessible, unopinionated-enough building blocks (`Button`, `Input`, `Checkbox`, `Modal`, `Drawer`, `Tabs`, `DataGrid`) using semantic HTML, keyboard navigation, and focus management.
-* **Composed patterns (Tier 2):** Multi-part UI flows (`ConfirmDialog`, `FilterBar`, `AsyncCombobox`) built strictly from Tier 1 primitives.
-* **Zero domain leakage:** Keep RBAC rules, billing logic, and backend-specific DTOs out of the package. Pass data and callbacks through narrow TypeScript contracts.
+- **Design tokens first:** Semantic tokens (surface, text, border, focus ring, spacing, z-index) drive theming and density—mapped into your styling layer (e.g., `styled-components` themes or CSS custom properties)—so brands/modes don't require component forks.
+- **Primitives (Tier 1):** Accessible, unopinionated-enough building blocks (`Button`, `Input`, `Checkbox`, `Modal`, `Drawer`, `Tabs`, `DataGrid`) using semantic HTML, keyboard navigation, and focus management.
+- **Composed patterns (Tier 2):** Multi-part UI flows (`ConfirmDialog`, `FilterBar`, `AsyncCombobox`) built strictly from Tier 1 primitives.
+- **Zero domain leakage:** Keep RBAC rules, billing logic, and backend-specific DTOs out of the package. Pass data and callbacks through narrow TypeScript contracts.
 
 ---
 
 ## 2. API Ergonomics & AI-Readiness
 
-* **Composition over prop explosion:** Favor slots/children and explicit variants over sprawling boolean flags that conflict at runtime.
-* **Discriminated unions in TypeScript:** Encode mutually exclusive states (e.g., loading vs. error vs. populated) at compile time so invalid states can't be passed silently.
-* **Living contracts (Storybook + docs):** Document every variant, edge state (empty, disabled, overflow, truncation), and interaction test in Storybook. When teams—and AI agents—can inspect documented primitives, they stop inventing ad-hoc `<div>` widgets.
+- **Composition over prop explosion:** Favor slots/children and explicit variants over sprawling boolean flags that conflict at runtime.
+- **Discriminated unions in TypeScript:** Encode mutually exclusive states (e.g., loading vs. error vs. populated) at compile time so invalid states can't be passed silently.
+- **Living contracts (Storybook + docs):** Document every variant, edge state (empty, disabled, overflow, truncation), and interaction test in Storybook. When teams—and AI agents—can inspect documented primitives, they stop inventing ad-hoc `<div>` widgets.
 
 ---
 
 ## 3. Packaging, Performance & Versioning
 
-* **Tree-shakeable entry points:** Expose explicit ESM/CJS exports with accurate `"sideEffects"` declarations and avoid heavy barrel re-exports that pull unused charts, editors, or grids into route bundles.
-* **Render & state discipline:** Keep internal state localized, avoid unnecessary context fan-out, and pair heavy grids/trees with virtualization or pagination.
-* **SemVer + safe migration paths:** Pair breaking changes with deprecation warnings, migration guides, or codemods—and canary-test prereleases against real consuming apps (such as high-density tables or multi-step flows) before cutting a major release.
+- **Tree-shakeable entry points:** Expose explicit ESM/CJS exports with accurate `"sideEffects"` declarations and avoid heavy barrel re-exports that pull unused charts, editors, or grids into route bundles.
+- **Render & state discipline:** Keep internal state localized, avoid unnecessary context fan-out, and pair heavy grids/trees with virtualization or pagination.
+- **SemVer + safe migration paths:** Pair breaking changes with deprecation warnings, migration guides, or codemods—and canary-test prereleases against real consuming apps (such as high-density tables or multi-step flows) before cutting a major release.
 
 ---
 
 ## 4. Multi-Team Governance & CI Gates
 
-* **Federated contribution model:** `CODEOWNERS` protects core primitives and tokens, while lightweight RFCs let product squads propose additions backed by real multi-team reuse.
-* **Hard CI gates on the library itself:** Strict TypeScript, `eslint-plugin-jsx-a11y`, role-based React Testing Library checks, Playwright/`axe-core` checks, and visual regression snapshots so a package bump can't silently regress contrast, keyboard flow, or layout density.
+- **Federated contribution model:** `CODEOWNERS` protects core primitives and tokens, while lightweight RFCs let product squads propose additions backed by real multi-team reuse.
+- **Hard CI gates on the library itself:** Strict TypeScript, `eslint-plugin-jsx-a11y`, role-based React Testing Library checks, Playwright/`axe-core` checks, and visual regression snapshots so a package bump can't silently regress contrast, keyboard flow, or layout density.
 
 ---
 
@@ -8831,10 +8805,10 @@ I prioritize components based on reuse, business impact, and implementation comp
 
 I establish a common design system covering:
 
-* Colors, typography, and spacing.
-* Responsive breakpoints.
-* Border radius and shadows.
-* Themes and design variants.
+- Colors, typography, and spacing.
+- Responsive breakpoints.
+- Border radius and shadows.
+- Themes and design variants.
 
 This ensures all teams follow consistent UI standards without hardcoding styles in individual applications.
 
@@ -8858,10 +8832,10 @@ I treat accessibility and quality as mandatory requirements.
 
 My testing strategy includes:
 
-* Jest and React Testing Library for component behavior.
-* Visual regression testing for UI consistency.
-* Accessibility testing for keyboard navigation, focus management, and screen-reader support.
-* Cross-browser and responsive testing.
+- Jest and React Testing Library for component behavior.
+- Visual regression testing for UI consistency.
+- Accessibility testing for keyboard navigation, focus management, and screen-reader support.
+- Cross-browser and responsive testing.
 
 **6. Versioning and Release Management**
 
@@ -8893,7 +8867,7 @@ This reduces duplicated development, improves UI consistency, and makes maintena
 
 **Interview tip:** Emphasize Storybook, design tokens, TypeScript contracts, semantic versioning, visual regression testing, and adoption metrics. These demonstrate ownership beyond simply creating reusable React components.
 
-*******************************
+---
 
 Explain how you troubleshoot production issue using telemetry logs and root cause analysis technique.
 
@@ -8905,9 +8879,9 @@ Troubleshooting a production issue at a staff level is about **staying calm, bou
 
 Before hunting for the exact line of code, determine **scope, severity, and safest mitigation**:
 
-* **Measure blast radius:** Is this affecting all users, a single tenant/role, one region, or a specific browser/route?
-* **Correlate with recent changes:** Check the latest deploy SHA, feature-flag flips, schema migrations, config changes, or upstream dependency incidents.
-* **Mitigate before deep debugging:** If user impact is high, toggle the feature flag off, roll back to the previous known-good Docker digest/slot, or pause the offending job—then investigate root cause with production safe.
+- **Measure blast radius:** Is this affecting all users, a single tenant/role, one region, or a specific browser/route?
+- **Correlate with recent changes:** Check the latest deploy SHA, feature-flag flips, schema migrations, config changes, or upstream dependency incidents.
+- **Mitigate before deep debugging:** If user impact is high, toggle the feature flag off, roll back to the previous known-good Docker digest/slot, or pause the offending job—then investigate root cause with production safe.
 
 ---
 
@@ -8918,7 +8892,7 @@ Follow a single failing request end-to-end across layers rather than skimming ra
 | Signal Type                                   | What I Check                                                                                                                 | Typical Clue                                                                                                            |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | **Metrics / Alerts**                          | Error rates (`4xx`/`5xx`, `429`), latency percentiles (p95/p99), JS runtime error spikes, Web Vitals                         | Distinguishes an auth/rate-limit spike (`401`/`403`/`429`) from a backend crash (`500`) or client render/chunk failure. |
-| **Correlation IDs (`requestId` / `traceId`)** | Trace one failing user action from browser → API gateway → Express middleware → DB/external service                          | Shows *where* latency or failure starts, without exposing raw tokens or PII.                                            |
+| **Correlation IDs (`requestId` / `traceId`)** | Trace one failing user action from browser → API gateway → Express middleware → DB/external service                          | Shows _where_ latency or failure starts, without exposing raw tokens or PII.                                            |
 | **Structured Logs**                           | Filter by `releaseSha`, `route`, `statusCode`, `errorCode`, `orgId` (never raw secrets/PII)                                  | Pinpoints whether errors cluster on one endpoint, payload shape, user role, or deploy version.                          |
 | **Frontend Telemetry**                        | Error boundaries, source-mapped stack traces, failed asset `404`s (stale `index.html` vs. evicted chunks), network waterfall | Catches post-deploy chunk mismatches, unhandled promise rejections, or excessive refetch loops.                         |
 
@@ -8926,17 +8900,17 @@ Follow a single failing request end-to-end across layers rather than skimming ra
 
 ## 3. Root-Cause Analysis (Evidence Over Assumptions)
 
-1. **Form 2–3 testable hypotheses** tied directly to the telemetry (e.g., *stale CDN `index.html` pointing to missing chunks*, *missing `orgId` index causing slow query timeouts*, or *an expired-token refresh loop tripping `429` rate limits*).
-2. **Use AI safely as a narrowing aid (optional):** Feed *sanitized* logs, stack traces, and the recent `git diff` to an agent to speed up hypothesis generation—never raw PII, tokens, or secrets.
-3. **Reproduce with a minimal case:** Confirm the root cause in staging or locally with a failing **unit, integration, or E2E test** *before* merging the fix.
+1. **Form 2–3 testable hypotheses** tied directly to the telemetry (e.g., _stale CDN `index.html` pointing to missing chunks_, _missing `orgId` index causing slow query timeouts_, or _an expired-token refresh loop tripping `429` rate limits_).
+2. **Use AI safely as a narrowing aid (optional):** Feed _sanitized_ logs, stack traces, and the recent `git diff` to an agent to speed up hypothesis generation—never raw PII, tokens, or secrets.
+3. **Reproduce with a minimal case:** Confirm the root cause in staging or locally with a failing **unit, integration, or E2E test** _before_ merging the fix.
 
 ---
 
 ## 4. Fix, Verify & Close the Loop
 
-* **Ship a minimal, safe fix** through the same CI/CD gates (no hotfix cowboys bypassing lint, types, or tests).
-* **Verify against live telemetry** for 15–30 minutes post-deploy—watching the exact metric that alerted originally.
-* **Run a blameless follow-up & update guardrails:** Link the Linear ticket with *what happened, root cause, fix, and one preventive action* (a new alert, regression test, rate-limit safeguard, or checklist rule).
+- **Ship a minimal, safe fix** through the same CI/CD gates (no hotfix cowboys bypassing lint, types, or tests).
+- **Verify against live telemetry** for 15–30 minutes post-deploy—watching the exact metric that alerted originally.
+- **Run a blameless follow-up & update guardrails:** Link the Linear ticket with _what happened, root cause, fix, and one preventive action_ (a new alert, regression test, rate-limit safeguard, or checklist rule).
 
 ---
 
@@ -8955,10 +8929,10 @@ I generally follow six steps.
 
 First, I identify the scope of the issue.
 
-* Is it affecting all users or a specific group?
-* Is it affecting a particular application module or API?
-* Did it start after a recent deployment?
-* Is it a performance issue, functional issue, or complete service failure?
+- Is it affecting all users or a specific group?
+- Is it affecting a particular application module or API?
+- Did it start after a recent deployment?
+- Is it a performance issue, functional issue, or complete service failure?
 
 I prioritize incidents based on business impact and user experience.
 
@@ -8968,11 +8942,11 @@ I use monitoring dashboards and telemetry to understand application health.
 
 For a React application, I focus on:
 
-* Core Web Vitals such as LCP, INP, and CLS.
-* JavaScript runtime errors.
-* API response times and failure rates.
-* Page-load performance.
-* Browser and device-specific failures.
+- Core Web Vitals such as LCP, INP, and CLS.
+- JavaScript runtime errors.
+- API response times and failure rates.
+- Page-load performance.
+- Browser and device-specific failures.
 
 For backend services, I examine CPU, memory, request latency, throughput, and error rates.
 
@@ -8984,12 +8958,12 @@ Once I identify the affected area, I investigate application logs and distribute
 
 I correlate:
 
-* Request and correlation IDs.
-* API request and response details.
-* HTTP status codes.
-* Exception stack traces.
-* Service-to-service communication.
-* Database response times.
+- Request and correlation IDs.
+- API request and response details.
+- HTTP status codes.
+- Exception stack traces.
+- Service-to-service communication.
+- Database response times.
 
 For example, if a portfolio dashboard is loading slowly, I trace the request from the React frontend through the API gateway and backend microservices to identify where the latency is occurring.
 
@@ -9001,10 +8975,10 @@ For example:
 
 Suppose users are experiencing intermittent dashboard failures.
 
-* Why did the dashboard fail? API requests returned errors.
-* Why did the API fail? A downstream service timed out.
-* Why did the service time out? Database queries were taking longer.
-* Why were queries slow? A recent change introduced an inefficient query pattern.
+- Why did the dashboard fail? API requests returned errors.
+- Why did the API fail? A downstream service timed out.
+- Why did the service time out? Database queries were taking longer.
+- Why were queries slow? A recent change introduced an inefficient query pattern.
 
 Now we have a potential root cause instead of simply assuming the React component is responsible.
 
@@ -9014,10 +8988,10 @@ After confirming the root cause, I work with the relevant teams to implement the
 
 Depending on the issue, this could involve:
 
-* Optimizing API calls or database queries.
-* Fixing React rendering or state-management issues.
-* Implementing appropriate caching or retry strategies.
-* Improving error handling and timeout management.
+- Optimizing API calls or database queries.
+- Fixing React rendering or state-management issues.
+- Implementing appropriate caching or retry strategies.
+- Improving error handling and timeout management.
 
 Before releasing the fix, I validate it through unit, integration, and E2E tests.
 
@@ -9029,12 +9003,12 @@ Finally, I conduct a post-incident review.
 
 I document:
 
-* Incident timeline and business impact.
-* Confirmed root cause.
-* Immediate resolution.
-* Preventive and corrective actions.
-* Monitoring improvements.
-* Owners and target completion dates.
+- Incident timeline and business impact.
+- Confirmed root cause.
+- Immediate resolution.
+- Preventive and corrective actions.
+- Monitoring improvements.
+- Owners and target completion dates.
 
 I track these actions through Jira and review their completion in subsequent engineering meetings.
 
@@ -9047,18 +9021,23 @@ My investigation would look like this:
 1. **Telemetry alert**
 
    Increased API failures and dashboard loading time.
+
 2. **Frontend investigation**
 
    Inspect browser errors, Network tab, API response times, and React error boundaries.
+
 3. **Backend investigation**
 
    Correlate request IDs across API gateway and microservices.
+
 4. **Root cause identification**
 
    Identify a slow downstream service or inefficient database query.
+
 5. **Resolution**
 
    Fix the underlying issue, validate with regression tests, and deploy safely.
+
 6. **Prevention**
 
    Add monitoring thresholds, alerts, and automated regression coverage.
@@ -9076,7 +9055,7 @@ My investigation would look like this:
 
 **Interview tip:** Focus on correlation IDs, distributed tracing, telemetry dashboards, incident severity, rollback strategy, and preventive actions. These demonstrate production ownership expected from a senior React/full-stack engineer.
 
-**********
+---
 
 How do you design admin user test and configuration UI for the operational control in a microservice platform Node.js?
 
@@ -9088,8 +9067,8 @@ Designing an **admin, user-test, and configuration UI for operational controls**
 
 Operational UIs sit right next to production blast radius, so access control is enforced at both the **API gateway / Node.js layer** and the **UI**:
 
-* **Scoped RBAC, not a single "Admin" boolean:** Split permissions cleanly (e.g., `ops:config:read`, `ops:config:write`, `ops:flags:toggle`, `ops:diagnostics:run`). The UI hides or disables restricted actions for clarity, while the Node.js backend enforces permissions on every route (`401` unauthenticated, `403` unauthorized).
-* **Tenant and environment scoping:** Clearly surface the active **environment badge** (`DEV` / `STAGING` / `PROD`) and **service/tenant context** in a persistent header so an operator never toggles a production flag thinking they are in staging.
+- **Scoped RBAC, not a single "Admin" boolean:** Split permissions cleanly (e.g., `ops:config:read`, `ops:config:write`, `ops:flags:toggle`, `ops:diagnostics:run`). The UI hides or disables restricted actions for clarity, while the Node.js backend enforces permissions on every route (`401` unauthenticated, `403` unauthorized).
+- **Tenant and environment scoping:** Clearly surface the active **environment badge** (`DEV` / `STAGING` / `PROD`) and **service/tenant context** in a persistent header so an operator never toggles a production flag thinking they are in staging.
 
 ---
 
@@ -9100,7 +9079,7 @@ Operational UIs sit right next to production blast radius, so access control is 
 | **Live Configuration**             | **Schema-driven form + raw JSON diff preview**                         | Operators see exact `before` vs. `after` values before saving—catching typos, wrong types, or missing fields early.                |
 | **Feature Flags & Limits**         | **Gradual controls** (percentage sliders, allowlists, cooldown timers) | Supports phased rollouts and instant kill switches without forcing a service redeploy.                                             |
 | **User Test / Diagnostic Sandbox** | **Dry-run mode & synthetic test runner**                               | Lets engineers test API contracts, auth claims, or webhook payloads against a microservice without mutating real customer records. |
-| **Destructive / High-Impact Ops**  | **Two-step confirmation** (type service/env name + reason field)       | Forces intent on high-risk actions (flushing queues, disabling a route, resetting rate limits) and captures the *why* for audits.  |
+| **Destructive / High-Impact Ops**  | **Two-step confirmation** (type service/env name + reason field)       | Forces intent on high-risk actions (flushing queues, disabling a route, resetting rate limits) and captures the _why_ for audits.  |
 
 ---
 
@@ -9108,18 +9087,18 @@ Operational UIs sit right next to production blast radius, so access control is 
 
 The React admin UI stays thin; safety lives in the **Node.js / Express control-plane API**:
 
-* **Strict schema validation (Zod / JSON Schema):** Validate every config payload on the server before persisting—rejecting invalid timeouts, negative limits, or unknown keys with structured `400` errors mapped back to form fields.
-* **Optimistic concurrency / versioning:** Attach a `version` or `ETag` to every config document so two operators editing the same service don't silently overwrite each other's changes (returning `409 Conflict` with a reload/diff prompt).
-* **Audit logging & instant rollback:** Persist an immutable audit record (`actorId`, `role`, `service`, `env`, `before`, `after`, `reason`, `timestamp`, `requestId`—never raw secrets/tokens). Keep previous config snapshots so **one-click rollback** simply restores the prior version.
-* **Idempotency & rate limiting:** Protect operational trigger endpoints (like re-running a test job or syncing config) with idempotency keys and `429` rate limits so double-clicks don't flood downstream microservices.
-* **Graceful degradation & observability:** Never block core microservice traffic if the admin UI goes down; microservices read cached config with safe defaults and report health/latency back via structured telemetry.
+- **Strict schema validation (Zod / JSON Schema):** Validate every config payload on the server before persisting—rejecting invalid timeouts, negative limits, or unknown keys with structured `400` errors mapped back to form fields.
+- **Optimistic concurrency / versioning:** Attach a `version` or `ETag` to every config document so two operators editing the same service don't silently overwrite each other's changes (returning `409 Conflict` with a reload/diff prompt).
+- **Audit logging & instant rollback:** Persist an immutable audit record (`actorId`, `role`, `service`, `env`, `before`, `after`, `reason`, `timestamp`, `requestId`—never raw secrets/tokens). Keep previous config snapshots so **one-click rollback** simply restores the prior version.
+- **Idempotency & rate limiting:** Protect operational trigger endpoints (like re-running a test job or syncing config) with idempotency keys and `429` rate limits so double-clicks don't flood downstream microservices.
+- **Graceful degradation & observability:** Never block core microservice traffic if the admin UI goes down; microservices read cached config with safe defaults and report health/latency back via structured telemetry.
 
 ---
 
 ## 4. Testing & Accessibility
 
-* **Role-matrix integration tests (Supertest / Karate):** Verify `401`, `403`, cross-env `404`/`403`, malformed `400`, stale-version `409`, and authorized `200` with audit-log emission.
-* **Playwright E2E & WCAG:** Confirm operators can navigate config diffs, dry-run outputs, and confirmation modals using only the keyboard (`Tab`, `Enter`, `Escape`), with clear `aria-live` status announcements for async test runs.
+- **Role-matrix integration tests (Supertest / Karate):** Verify `401`, `403`, cross-env `404`/`403`, malformed `400`, stale-version `409`, and authorized `200` with audit-log emission.
+- **Playwright E2E & WCAG:** Confirm operators can navigate config diffs, dry-run outputs, and confirmation modals using only the keyboard (`Tab`, `Enter`, `Escape`), with clear `aria-live` status announcements for async test runs.
 
 ---
 
@@ -9142,10 +9121,10 @@ First, I identify the different user roles and their responsibilities.
 
 For example:
 
-* Super Admin – manages users, roles, and system-wide configurations.
-* Operations Admin – monitors service health and manages operational workflows.
-* Support User – investigates failed transactions and user issues.
-* Auditor – has read-only access to operational history and audit logs.
+- Super Admin – manages users, roles, and system-wide configurations.
+- Operations Admin – monitors service health and manages operational workflows.
+- Support User – investigates failed transactions and user issues.
+- Auditor – has read-only access to operational history and audit logs.
 
 Based on these roles, I define the screens, permissions, and actions required.
 
@@ -9155,12 +9134,12 @@ I build reusable React components for different operational modules.
 
 Typical screens include:
 
-* User management – create, update, deactivate, and search users.
-* Role and permission management – configure RBAC.
-* Configuration management – manage service-level settings.
-* Service monitoring – view microservice health and availability.
-* Transaction monitoring – track successful, pending, and failed operations.
-* Audit history – track who changed what and when.
+- User management – create, update, deactivate, and search users.
+- Role and permission management – configure RBAC.
+- Configuration management – manage service-level settings.
+- Service monitoring – view microservice health and availability.
+- Transaction monitoring – track successful, pending, and failed operations.
+- Audit history – track who changed what and when.
 
 I use React, TypeScript, Redux Toolkit where shared state is required, and reusable component libraries to maintain consistency.
 
@@ -9186,13 +9165,13 @@ For an operational admin platform, security is critical.
 
 I implement:
 
-* Role-Based Access Control (RBAC).
-* Authentication using secure token-based mechanisms.
-* Backend permission validation for every sensitive operation.
-* MFA for privileged accounts.
-* Audit logging for configuration changes.
-* Input validation and API rate limiting.
-* Approval workflows for high-risk changes.
+- Role-Based Access Control (RBAC).
+- Authentication using secure token-based mechanisms.
+- Backend permission validation for every sensitive operation.
+- MFA for privileged accounts.
+- Audit logging for configuration changes.
+- Input validation and API rate limiting.
+- Approval workflows for high-risk changes.
 
 I follow the principle of least privilege, ensuring users only access the operations they are authorized to perform.
 
@@ -9202,12 +9181,12 @@ I design configuration screens with validation and controlled deployment.
 
 For example, if an operations administrator changes an outbound service timeout or retry configuration, the UI should provide:
 
-* Current and proposed values.
-* Validation rules and allowed ranges.
-* Impact confirmation.
-* Approval where required.
-* Configuration version history.
-* Rollback capability.
+- Current and proposed values.
+- Validation rules and allowed ranges.
+- Impact confirmation.
+- Approval where required.
+- Configuration version history.
+- Rollback capability.
 
 I also provide a testing or simulation option where administrators can validate configuration changes before applying them.
 
@@ -9314,13 +9293,13 @@ First, I create a dedicated Configuration Service responsible for managing appli
 
 For example, in an outbound integration platform, configurations might include:
 
-* API timeout values.
-* Retry attempts and retry intervals.
-* Circuit breaker thresholds.
-* Feature flags.
-* External service endpoints.
-* Rate limits.
-* Integration-specific settings.
+- API timeout values.
+- Retry attempts and retry intervals.
+- Circuit breaker thresholds.
+- Feature flags.
+- External service endpoints.
+- Rate limits.
+- Integration-specific settings.
 
 I would store these configurations in a centralized database such as PostgreSQL or MongoDB, depending on the requirements.
 
@@ -9364,7 +9343,7 @@ class ConfigProvider {
 
     this.config = {
       ...this.config,
-      ...newConfig
+      ...newConfig,
     };
 
     this.version = version;
@@ -9386,11 +9365,11 @@ I would never apply configuration changes blindly.
 
 Before publishing an update, I validate:
 
-* Data types and allowed values.
-* Mandatory configuration fields.
-* Business constraints.
-* Service compatibility.
-* Security restrictions.
+- Data types and allowed values.
+- Mandatory configuration fields.
+- Business constraints.
+- Service compatibility.
+- Security restrictions.
 
 For sensitive or high-impact configuration changes, I introduce an approval workflow.
 
@@ -9420,11 +9399,11 @@ Finally, I monitor configuration propagation and application behavior.
 
 I track:
 
-* Configuration version running on each service instance.
-* Configuration update success and failure.
-* Propagation latency.
-* Rejected configuration changes.
-* Service errors after configuration updates.
+- Configuration version running on each service instance.
+- Configuration update success and failure.
+- Propagation latency.
+- Rejected configuration changes.
+- Service errors after configuration updates.
 
 I also include correlation IDs and configuration version IDs in relevant logs to simplify troubleshooting.
 
@@ -9494,7 +9473,7 @@ This gives operations teams greater control, reduces deployment dependency, impr
 
 **My recommendation:** Be particularly prepared for questions 1 and 2. They test whether you understand distributed-system consistency and failure handling, beyond simply publishing configuration events.
 
-*****************************
+---
 
 How do you handle the state management across the complex workflow using Redux, React hooks, and other techniques?
 
@@ -9519,25 +9498,25 @@ Before choosing a tool, separate state into four distinct layers so updates stay
 
 When state genuinely belongs in Redux, structure it to prevent cascading re-renders and duplication:
 
-* **Domain-focused slices + normalized entities:** Store relational or hierarchical collections in flat `Record<string, Entity>` maps (or `createEntityAdapter`) keyed by ID with child references rather than deeply nested trees—so updating one node doesn't clone and re-render unrelated branches.
-* **Never store derived data:** Keep source-of-truth fields minimal and compute filtered lists, totals, or validation summaries via **memoized selectors** (`createSelector`).
-* **Right tool for async flows:** Use **Thunks** (or RTK Query) for straightforward request/response flows, and **Sagas** (or listener middleware) when workflows need cancellation, debouncing, sequencing, polling, or multi-step side-effect orchestration across actions.
-* **Strict immutability:** Always produce new references on updates (Redux Toolkit uses Immer under the hood; in plain React state, use spread/map/filter rather than mutating in place) so `Object.is()` reference comparisons reliably trigger updates.
+- **Domain-focused slices + normalized entities:** Store relational or hierarchical collections in flat `Record<string, Entity>` maps (or `createEntityAdapter`) keyed by ID with child references rather than deeply nested trees—so updating one node doesn't clone and re-render unrelated branches.
+- **Never store derived data:** Keep source-of-truth fields minimal and compute filtered lists, totals, or validation summaries via **memoized selectors** (`createSelector`).
+- **Right tool for async flows:** Use **Thunks** (or RTK Query) for straightforward request/response flows, and **Sagas** (or listener middleware) when workflows need cancellation, debouncing, sequencing, polling, or multi-step side-effect orchestration across actions.
+- **Strict immutability:** Always produce new references on updates (Redux Toolkit uses Immer under the hood; in plain React state, use spread/map/filter rather than mutating in place) so `Object.is()` reference comparisons reliably trigger updates.
 
 ---
 
 ## 3. React Hooks & Complex Multi-Step Flows
 
-* **`useReducer` for coupled transitions:** Inside a complex form, wizard, or interactive widget, replace tangled sets of `useState` booleans (`isLoading`, `isError`, `isSubmitted`) with a discriminated-union state machine in `useReducer` so impossible states can't happen.
-* **Context strictly for low-frequency globals:** Use React Context for theme tokens, locale, or authenticated user metadata—not high-frequency state updates that would force every consumer to re-render.
-* **Performance hygiene:** Push state down to the lowest common ancestor, stabilize callbacks with `useCallback` / `useMemo` only where passed to memoized children or effect dependencies, and keep effects strictly for external synchronization (not deriving state or chaining updates).
+- **`useReducer` for coupled transitions:** Inside a complex form, wizard, or interactive widget, replace tangled sets of `useState` booleans (`isLoading`, `isError`, `isSubmitted`) with a discriminated-union state machine in `useReducer` so impossible states can't happen.
+- **Context strictly for low-frequency globals:** Use React Context for theme tokens, locale, or authenticated user metadata—not high-frequency state updates that would force every consumer to re-render.
+- **Performance hygiene:** Push state down to the lowest common ancestor, stabilize callbacks with `useCallback` / `useMemo` only where passed to memoized children or effect dependencies, and keep effects strictly for external synchronization (not deriving state or chaining updates).
 
 ---
 
 ## 4. Verification & Resilience
 
-* **Persist & recover gracefully:** Save critical multi-step drafts carefully (e.g., `localStorage` or server drafts) with schema versioning so users don't lose progress on refresh—while never storing raw JWTs or sensitive PII in unsafe client storage.
-* **Test transitions, not internals:** Unit-test reducers, selectors, and async sagas/thunks for edge cases (`401`/`403`/`429`, partial failure, stale responses), and back high-impact workflows with Playwright E2E tests covering refresh, back/forward navigation, and error recovery.
+- **Persist & recover gracefully:** Save critical multi-step drafts carefully (e.g., `localStorage` or server drafts) with schema versioning so users don't lose progress on refresh—while never storing raw JWTs or sensitive PII in unsafe client storage.
+- **Test transitions, not internals:** Unit-test reducers, selectors, and async sagas/thunks for edge cases (`401`/`403`/`429`, partial failure, stale responses), and back high-impact workflows with Playwright E2E tests covering refresh, back/forward navigation, and error recovery.
 
 ---
 
@@ -9558,11 +9537,11 @@ I use Redux Toolkit for state that needs to be shared across multiple modules or
 
 For example:
 
-* User authentication and permissions.
-* User profile and application preferences.
-* Global filters and dashboard selections.
-* Workflow status shared across different screens.
-* Application-level notifications.
+- User authentication and permissions.
+- User profile and application preferences.
+- Global filters and dashboard selections.
+- Workflow status shared across different screens.
+- Application-level notifications.
 
 I organize the Redux store into domain-specific slices rather than maintaining one large global state.
 
@@ -9572,12 +9551,12 @@ For asynchronous operations, I use `createAsyncThunk` for straightforward API in
 
 For state that is limited to an individual component, I prefer React hooks.
 
-* `useState` for local UI state.
-* `useReducer` for complex component-level state transitions.
-* `useEffect` for synchronizing with external systems.
-* `useRef` for mutable values and DOM references.
-* `useMemo` for expensive calculations.
-* `useCallback` for stabilizing function references where needed.
+- `useState` for local UI state.
+- `useReducer` for complex component-level state transitions.
+- `useEffect` for synchronizing with external systems.
+- `useRef` for mutable values and DOM references.
+- `useMemo` for expensive calculations.
+- `useCallback` for stabilizing function references where needed.
 
 For example, in a multi-step onboarding form, I might use `useReducer` to manage form progression, validation, and intermediate states.
 
@@ -9596,12 +9575,11 @@ I manage the workflow using a combination of local state and Redux, depending on
 For example:
 
 ```js
-
 const initialState = {
   currentStep: 1,
   formData: {},
   errors: {},
-  status: "idle"
+  status: "idle",
 };
 
 function onboardingReducer(state, action) {
@@ -9611,39 +9589,38 @@ function onboardingReducer(state, action) {
         ...state,
         formData: {
           ...state.formData,
-          ...action.payload
-        }
+          ...action.payload,
+        },
       };
 
     case "NEXT_STEP":
       return {
         ...state,
-        currentStep: state.currentStep + 1
+        currentStep: state.currentStep + 1,
       };
 
     case "PREVIOUS_STEP":
       return {
         ...state,
-        currentStep: Math.max(1, state.currentStep - 1)
+        currentStep: Math.max(1, state.currentStep - 1),
       };
 
     case "SET_ERRORS":
       return {
         ...state,
-        errors: action.payload
+        errors: action.payload,
       };
 
     case "SUBMIT_SUCCESS":
       return {
         ...state,
-        status: "success"
+        status: "success",
       };
 
     default:
       return state;
   }
 }
-
 ```
 
 This makes state transitions predictable and easier to test.
@@ -9656,11 +9633,11 @@ I avoid storing every API response in Redux manually.
 
 For server-side data, I prefer RTK Query because it provides:
 
-* API response caching.
-* Automatic cache invalidation.
-* Request deduplication.
-* Loading and error states.
-* Refetching when required.
+- API response caching.
+- Automatic cache invalidation.
+- Request deduplication.
+- Loading and error states.
+- Refetching when required.
 
 For example, when an administrator updates a microservice configuration, RTK Query can invalidate the relevant configuration cache and refresh the UI.
 
@@ -9670,12 +9647,12 @@ In large React applications, unnecessary re-renders can become a performance iss
 
 I focus on:
 
-* Keeping state as close as possible to where it is used.
-* Using normalized Redux state for complex entities.
-* Using memoized selectors with Reselect.
-* Using `React.memo` for components where memoization provides measurable benefits.
-* Using `useMemo` and `useCallback` when they prevent meaningful recalculation or unnecessary rendering.
-* Splitting large components into smaller feature-based components.
+- Keeping state as close as possible to where it is used.
+- Using normalized Redux state for complex entities.
+- Using memoized selectors with Reselect.
+- Using `React.memo` for components where memoization provides measurable benefits.
+- Using `useMemo` and `useCallback` when they prevent meaningful recalculation or unnecessary rendering.
+- Splitting large components into smaller feature-based components.
 
 I also use React DevTools Profiler to identify actual rendering bottlenecks instead of applying memoization everywhere.
 
@@ -9685,10 +9662,10 @@ I keep state-management logic separate from UI components wherever practical.
 
 I use:
 
-* Jest for reducer and utility testing.
-* React Testing Library for component behavior.
-* Integration tests for Redux-connected workflows.
-* Playwright for complete end-to-end business journeys.
+- Jest for reducer and utility testing.
+- React Testing Library for component behavior.
+- Integration tests for Redux-connected workflows.
+- Playwright for complete end-to-end business journeys.
 
 This ensures that state transitions and business workflows remain predictable as the application grows.
 
@@ -9796,14 +9773,13 @@ I store the latest request ID in the Redux state and update the data only when t
 **Example:**
 
 ```js
-
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 export const fetchUsers = createAsyncThunk(
   "users/fetchUsers",
   async (searchTerm) => {
     const response = await fetch(
-      `/api/users?search=${encodeURIComponent(searchTerm)}`
+      `/api/users?search=${encodeURIComponent(searchTerm)}`,
     );
 
     if (!response.ok) {
@@ -9811,7 +9787,7 @@ export const fetchUsers = createAsyncThunk(
     }
 
     return response.json();
-  }
+  },
 );
 
 const userSlice = createSlice({
@@ -9820,7 +9796,7 @@ const userSlice = createSlice({
     data: [],
     loading: false,
     error: null,
-    currentRequestId: null
+    currentRequestId: null,
   },
   reducers: {},
   extraReducers: (builder) => {
@@ -9831,28 +9807,23 @@ const userSlice = createSlice({
         state.currentRequestId = action.meta.requestId;
       })
       .addCase(fetchUsers.fulfilled, (state, action) => {
-        if (
-          state.currentRequestId !== action.meta.requestId
-        ) return;
+        if (state.currentRequestId !== action.meta.requestId) return;
 
         state.data = action.payload;
         state.loading = false;
         state.currentRequestId = null;
       })
       .addCase(fetchUsers.rejected, (state, action) => {
-        if (
-          state.currentRequestId !== action.meta.requestId
-        ) return;
+        if (state.currentRequestId !== action.meta.requestId) return;
 
         state.loading = false;
         state.error = action.error.message;
         state.currentRequestId = null;
       });
-  }
+  },
 });
 
 export default userSlice.reducer;
-
 ```
 
 **How it works:**
@@ -9875,8 +9846,7 @@ I use `AbortController` to cancel previous requests when a new request is trigge
 
 Example using React:
 
-```jsx
-
+```js
 import { useEffect, useState } from "react";
 
 function UserSearch({ searchTerm }) {
@@ -9889,7 +9859,7 @@ function UserSearch({ searchTerm }) {
       try {
         const response = await fetch(
           `/api/users?search=${encodeURIComponent(searchTerm)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -9912,13 +9882,12 @@ function UserSearch({ searchTerm }) {
 
   return (
     <div>
-      {users.map(user => (
+      {users.map((user) => (
         <p key={user.id}>{user.name}</p>
       ))}
     </div>
   );
 }
-
 ```
 
 Whenever `searchTerm` changes, React runs the previous effect's cleanup and aborts the previous request.
@@ -9928,13 +9897,12 @@ Whenever `searchTerm` changes, React runs the previous effect's cleanup and abor
 Redux Toolkit also supports cancellation through the signal provided to the thunk.
 
 ```js
-
 export const fetchUsers = createAsyncThunk(
   "users/fetchUsers",
   async (searchTerm, { signal }) => {
     const response = await fetch(
       `/api/users?search=${encodeURIComponent(searchTerm)}`,
-      { signal }
+      { signal },
     );
 
     if (!response.ok) {
@@ -9942,9 +9910,8 @@ export const fetchUsers = createAsyncThunk(
     }
 
     return response.json();
-  }
+  },
 );
-
 ```
 
 You can cancel a dispatched thunk:
@@ -9971,10 +9938,10 @@ The rejected action will have `meta.aborted` set to true, which you can handle s
 
 For a large enterprise React application, I combine request ID validation with cancellation where appropriate.
 
-* Request ID ensures state correctness.
-* AbortController avoids unnecessary network work.
-* Debouncing improves search experience.
-* Error handling keeps the UI recoverable.
+- Request ID ensures state correctness.
+- AbortController avoids unnecessary network work.
+- Debouncing improves search experience.
+- Error handling keeps the UI recoverable.
 
 ### **Strong closing statement for the interview**
 
@@ -9996,16 +9963,15 @@ My approach is to use **RTK Query for server-state management and createAsyncThu
 
 It provides three lifecycle actions:
 
-* `pending` – request started.
-* `fulfilled` – request completed successfully.
-* `rejected` – request failed.
+- `pending` – request started.
+- `fulfilled` – request completed successfully.
+- `rejected` – request failed.
 
 However, we need to manage loading states, errors, storing responses, and updating Redux state ourselves.
 
 **Example:**
 
 ```js
-
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
 export const fetchUser = createAsyncThunk(
@@ -10022,9 +9988,8 @@ export const fetchUser = createAsyncThunk(
     } catch (error) {
       return rejectWithValue(error.message);
     }
-  }
+  },
 );
-
 ```
 
 We handle the lifecycle actions inside the Redux slice using `extraReducers`.
@@ -10035,25 +10000,24 @@ RTK Query is designed specifically for API data fetching and caching.
 
 It reduces boilerplate because it automatically manages:
 
-* API requests and responses.
-* Loading and error states.
-* Response caching.
-* Request deduplication.
-* Cache invalidation.
-* Refetching.
-* Subscription management.
+- API requests and responses.
+- Loading and error states.
+- Response caching.
+- Request deduplication.
+- Cache invalidation.
+- Refetching.
+- Subscription management.
 
 **Example:**
 
 ```js
-
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const userApi = createApi({
   reducerPath: "userApi",
 
   baseQuery: fetchBaseQuery({
-    baseUrl: "/api"
+    baseUrl: "/api",
   }),
 
   tagTypes: ["Users"],
@@ -10061,25 +10025,21 @@ export const userApi = createApi({
   endpoints: (builder) => ({
     getUsers: builder.query({
       query: () => "/users",
-      providesTags: ["Users"]
+      providesTags: ["Users"],
     }),
 
     updateUser: builder.mutation({
       query: ({ id, ...body }) => ({
         url: `/users/${id}`,
         method: "PUT",
-        body
+        body,
       }),
-      invalidatesTags: ["Users"]
-    })
-  })
+      invalidatesTags: ["Users"],
+    }),
+  }),
 });
 
-export const {
-  useGetUsersQuery,
-  useUpdateUserMutation
-} = userApi;
-
+export const { useGetUsersQuery, useUpdateUserMutation } = userApi;
 ```
 
 In a React component:
@@ -10170,7 +10130,7 @@ One important consideration is avoiding duplicate ownership of the same server d
 
 **My recommendation:** Prepare `providesTags`, `invalidatesTags`, optimistic updates, and cache lifecycle. These are particularly common in senior React interviews.
 
-**************************************
+---
 
 Describe how you build a React wizard for the complex conditional flow with the high reliability and the performance.
 
@@ -10182,32 +10142,32 @@ Building a **high-reliability, high-performance React wizard for complex conditi
 
 Conditional wizards break quickly when steps are hardcoded as integers:
 
-* **Declarative step graph:** Model each step as a node with its owned field slice, guard conditions, and `next(answers)` resolver—then compute the **reachable path** dynamically from current answers so progress indicators, `Back` navigation, and deep-link guards stay consistent.
-* **URL as navigation anchor (guarded):** Sync the active step ID with route/query state so refresh and browser Back/Forward work naturally, while enforcing a **reachability guard** that redirects unauthorized or unreachable deep links back to the furthest valid step.
-* **Single source of truth for answers:** Keep one normalized draft/form object across steps (never per-screen copies that get wiped on Back), and explicitly prune or quarantine stale branch answers when a user flips a conditional toggle (e.g., switching account/org type).
+- **Declarative step graph:** Model each step as a node with its owned field slice, guard conditions, and `next(answers)` resolver—then compute the **reachable path** dynamically from current answers so progress indicators, `Back` navigation, and deep-link guards stay consistent.
+- **URL as navigation anchor (guarded):** Sync the active step ID with route/query state so refresh and browser Back/Forward work naturally, while enforcing a **reachability guard** that redirects unauthorized or unreachable deep links back to the furthest valid step.
+- **Single source of truth for answers:** Keep one normalized draft/form object across steps (never per-screen copies that get wiped on Back), and explicitly prune or quarantine stale branch answers when a user flips a conditional toggle (e.g., switching account/org type).
 
 ---
 
 ## 2. Validation & Submission Safety
 
-* **Boundary-aware validation:** Validate the **current step's slice on forward navigation** (e.g., schema-driven checks via Zod/React Hook Form), **never block `Back`** with validation errors, and run **full-schema + server-side validation** before final commit.
-* **Versioned, safe draft persistence:** If persisting drafts across reloads (`localStorage` or server checkpoints), tag them with a **schema/flow version and expiry** so corrupted or outdated drafts fail safely instead of causing silent errors; never store raw JWTs or sensitive secrets in draft state.
-* **Race & idempotency protection:** Attach request IDs / `AbortController` to async step checks, disable duplicate submits while in flight, and require idempotency keys on final mutations plus a review step with RBAC/error recovery (`401`/`403`/`409`/`429`).
+- **Boundary-aware validation:** Validate the **current step's slice on forward navigation** (e.g., schema-driven checks via Zod/React Hook Form), **never block `Back`** with validation errors, and run **full-schema + server-side validation** before final commit.
+- **Versioned, safe draft persistence:** If persisting drafts across reloads (`localStorage` or server checkpoints), tag them with a **schema/flow version and expiry** so corrupted or outdated drafts fail safely instead of causing silent errors; never store raw JWTs or sensitive secrets in draft state.
+- **Race & idempotency protection:** Attach request IDs / `AbortController` to async step checks, disable duplicate submits while in flight, and require idempotency keys on final mutations plus a review step with RBAC/error recovery (`401`/`403`/`409`/`429`).
 
 ---
 
 ## 3. Performance Under Conditional Complexity
 
-* **Lazy-load heavy step modules:** Code-split conditional step bodies, rich editors, uploaders, and large tables with `React.lazy` + `Suspense` so users only download the branches they actually traverse.
-* **Isolate subscriptions & re-renders:** Avoid global context fan-out on every keystroke; subscribe leaf inputs to their own fields/selectors and keep derived summaries memoized.
-* **Virtualized/paginated sub-steps:** For conditional steps containing large entity lists or tables, combine pagination/cursoring with virtualization.
+- **Lazy-load heavy step modules:** Code-split conditional step bodies, rich editors, uploaders, and large tables with `React.lazy` + `Suspense` so users only download the branches they actually traverse.
+- **Isolate subscriptions & re-renders:** Avoid global context fan-out on every keystroke; subscribe leaf inputs to their own fields/selectors and keep derived summaries memoized.
+- **Virtualized/paginated sub-steps:** For conditional steps containing large entity lists or tables, combine pagination/cursoring with virtualization.
 
 ---
 
 ## 4. Accessibility & Verification Gates
 
-* **WCAG-compliant transitions:** Render steppers as ordered semantics with `aria-current="step"`, announce step changes and async statuses politely without spamming, bind inline errors + a focusable error summary on failed advance, and move focus predictably on step transitions.
-* **Test the graph, not just one happy path:** Unit-test path resolution and branch pruning; run integration/API tests for server-side step/RBAC enforcement; run Playwright E2E across conditional branches, refresh/resume, keyboard focus, and visual snapshots.
+- **WCAG-compliant transitions:** Render steppers as ordered semantics with `aria-current="step"`, announce step changes and async statuses politely without spamming, bind inline errors + a focusable error summary on failed advance, and move focus predictably on step transitions.
+- **Test the graph, not just one happy path:** Unit-test path resolution and branch pruning; run integration/API tests for server-side step/RBAC enforcement; run Playwright E2E across conditional branches, refresh/resume, keyboard focus, and visual snapshots.
 
 ---
 
@@ -10247,32 +10207,32 @@ const wizardConfig = [
     id: "personal",
     title: "Personal Information",
     component: PersonalInfo,
-    required: true
+    required: true,
   },
   {
     id: "employment",
     title: "Employment Details",
     component: EmploymentDetails,
-    required: true
+    required: true,
   },
   {
     id: "business",
     title: "Business Details",
     component: BusinessDetails,
-    condition: (data) => data.employmentType === "business"
+    condition: (data) => data.employmentType === "business",
   },
   {
     id: "risk",
     title: "Risk Assessment",
     component: RiskAssessment,
-    required: true
+    required: true,
   },
   {
     id: "review",
     title: "Review",
     component: ReviewDetails,
-    required: true
-  }
+    required: true,
+  },
 ];
 ```
 
@@ -10290,19 +10250,19 @@ const initialState = {
   formData: {},
   completedSteps: [],
   errors: {},
-  status: "idle"
+  status: "idle",
 };
 ```
 
 I define meaningful actions such as:
 
-* UPDATE_FORM
-* NEXT_STEP
-* PREVIOUS_STEP
-* VALIDATION_SUCCESS
-* VALIDATION_FAILED
-* SUBMIT_SUCCESS
-* RESET_WIZARD
+- UPDATE_FORM
+- NEXT_STEP
+- PREVIOUS_STEP
+- VALIDATION_SUCCESS
+- VALIDATION_FAILED
+- SUBMIT_SUCCESS
+- RESET_WIZARD
 
 This makes state transitions predictable and easier to test.
 
@@ -10312,10 +10272,10 @@ I don't assume that every step follows a fixed sequence.
 
 For example:
 
-* If the customer is salaried, show employment details.
-* If the customer is self-employed, show business details.
-* If the investment risk is high, show additional risk assessment questions.
-* If documents are incomplete, prevent final submission.
+- If the customer is salaried, show employment details.
+- If the customer is self-employed, show business details.
+- If the investment risk is high, show additional risk assessment questions.
+- If documents are incomplete, prevent final submission.
 
 I centralize the navigation and validation rules rather than distributing conditions across multiple components.
 
@@ -10327,13 +10287,13 @@ Reliability is particularly important in financial workflows.
 
 I consider:
 
-* Preventing duplicate submissions.
-* Handling API timeouts and failures.
-* Supporting retry mechanisms.
-* Preserving entered data during navigation.
-* Handling browser refresh and session recovery.
-* Preventing stale asynchronous responses.
-* Displaying meaningful validation and error messages.
+- Preventing duplicate submissions.
+- Handling API timeouts and failures.
+- Supporting retry mechanisms.
+- Preserving entered data during navigation.
+- Handling browser refresh and session recovery.
+- Preventing stale asynchronous responses.
+- Displaying meaningful validation and error messages.
 
 For long-running workflows, I persist draft data through a backend API rather than relying exclusively on browser storage.
 
@@ -10347,13 +10307,13 @@ For performance, I focus on avoiding unnecessary rendering and loading only what
 
 My approach includes:
 
-* Lazy loading wizard step components using `React.lazy`.
-* Using `useMemo` for expensive derived calculations where beneficial.
-* Using `useCallback` where stable function references prevent unnecessary updates.
-* Keeping state close to the components that need it.
-* Using memoized selectors when Redux is involved.
-* Avoiding unnecessary updates to large form structures.
-* Using React DevTools Profiler to identify actual bottlenecks.
+- Lazy loading wizard step components using `React.lazy`.
+- Using `useMemo` for expensive derived calculations where beneficial.
+- Using `useCallback` where stable function references prevent unnecessary updates.
+- Keeping state close to the components that need it.
+- Using memoized selectors when Redux is involved.
+- Avoiding unnecessary updates to large form structures.
+- Using React DevTools Profiler to identify actual bottlenecks.
 
 For example, if the wizard contains document upload, financial calculations, and risk assessment modules, I don't need to load every module during the initial render.
 
@@ -10404,9 +10364,9 @@ Suppose I am building a financial onboarding wizard.
 
 A customer selects an employment type.
 
-* Salaried: show employer details and salary information.
-* Self-employed: show business details and annual turnover.
-* Retired: show pension and retirement income details.
+- Salaried: show employer details and salary information.
+- Self-employed: show business details and annual turnover.
+- Retired: show pension and retirement income details.
 
 After completing these steps, the customer goes through risk assessment and document verification.
 
@@ -10433,14 +10393,14 @@ Below is a practical **React + TypeScript conditional wizard implementation** ba
 
 It demonstrates:
 
-* Configuration-driven steps.
-* Conditional navigation.
-* `useReducer` for predictable state management.
-* Step-level validation.
-* Preserving form data.
-* Handling changes to previous answers.
-* Preventing duplicate submissions.
-* API integration and error handling.
+- Configuration-driven steps.
+- Conditional navigation.
+- `useReducer` for predictable state management.
+- Step-level validation.
+- Preserving form data.
+- Handling changes to previous answers.
+- Preventing duplicate submissions.
+- API integration and error handling.
 
 ## **1. Project structure**
 
@@ -10463,11 +10423,7 @@ src/
 ## **2. Define wizard types**
 
 ```ts
-
-export type EmploymentType =
-  | "salaried"
-  | "business"
-  | "retired";
+export type EmploymentType = "salaried" | "business" | "retired";
 
 export interface WizardData {
   name: string;
@@ -10480,12 +10436,7 @@ export interface WizardData {
   riskLevel: string;
 }
 
-export type StepId =
-  | "personal"
-  | "employment"
-  | "business"
-  | "risk"
-  | "review";
+export type StepId = "personal" | "employment" | "business" | "risk" | "review";
 
 export interface WizardState {
   currentStep: StepId;
@@ -10505,13 +10456,12 @@ export const initialState: WizardState = {
     annualSalary: 0,
     businessName: "",
     annualTurnover: 0,
-    riskLevel: ""
+    riskLevel: "",
   },
   errors: {},
   status: "idle",
-  submitError: null
+  submitError: null,
 };
-
 ```
 
 ## **3. Create the reducer**
@@ -10519,14 +10469,16 @@ export const initialState: WizardState = {
 This is the central state-management layer.
 
 ```ts
-
 import { WizardState, initialState } from "./types";
 
 type Action =
-  | { type: "UPDATE_FIELD"; payload: {
-      field: string;
-      value: unknown;
-    }}
+  | {
+      type: "UPDATE_FIELD";
+      payload: {
+        field: string;
+        value: unknown;
+      };
+    }
   | { type: "GO_TO_STEP"; payload: string }
   | { type: "SET_ERRORS"; payload: Record<string, string> }
   | { type: "SUBMIT_START" }
@@ -10534,23 +10486,18 @@ type Action =
   | { type: "SUBMIT_ERROR"; payload: string }
   | { type: "RESET" };
 
-export function wizardReducer(
-  state: WizardState,
-  action: Action
-): WizardState {
-
+export function wizardReducer(state: WizardState, action: Action): WizardState {
   switch (action.type) {
-
     case "UPDATE_FIELD":
       return {
         ...state,
         formData: {
           ...state.formData,
-          [action.payload.field]: action.payload.value
+          [action.payload.field]: action.payload.value,
         },
         errors: {},
         status: "idle",
-        submitError: null
+        submitError: null,
       };
 
     case "GO_TO_STEP":
@@ -10558,33 +10505,33 @@ export function wizardReducer(
         ...state,
         currentStep: action.payload as WizardState["currentStep"],
         errors: {},
-        status: "idle"
+        status: "idle",
       };
 
     case "SET_ERRORS":
       return {
         ...state,
-        errors: action.payload
+        errors: action.payload,
       };
 
     case "SUBMIT_START":
       return {
         ...state,
         status: "submitting",
-        submitError: null
+        submitError: null,
       };
 
     case "SUBMIT_SUCCESS":
       return {
         ...state,
-        status: "success"
+        status: "success",
       };
 
     case "SUBMIT_ERROR":
       return {
         ...state,
         status: "error",
-        submitError: action.payload
+        submitError: action.payload,
       };
 
     case "RESET":
@@ -10594,7 +10541,6 @@ export function wizardReducer(
       return state;
   }
 }
-
 ```
 
 ## **4. Configure conditional steps**
@@ -10698,15 +10644,8 @@ export function validateStep(
 
 This is where we combine the reducer, conditional navigation, validation, and API submission.
 
-```tsx
-
-import React, {
-  useReducer,
-  useMemo,
-  useRef,
-  lazy,
-  Suspense
-} from "react";
+```js
+import React, { useReducer, useMemo, useRef, lazy, Suspense } from "react";
 
 import { wizardReducer } from "./wizardReducer";
 import { initialState } from "./types";
@@ -10724,46 +10663,34 @@ const stepComponents = {
   employment: EmploymentDetails,
   business: BusinessDetails,
   risk: RiskAssessment,
-  review: Review
+  review: Review,
 };
 
 export default function Wizard() {
-
-  const [state, dispatch] = useReducer(
-    wizardReducer,
-    initialState
-  );
+  const [state, dispatch] = useReducer(wizardReducer, initialState);
 
   const submittingRef = useRef(false);
 
-  const steps = useMemo(
-    () => getWizardSteps(state.formData),
-    [state.formData]
-  );
+  const steps = useMemo(() => getWizardSteps(state.formData), [state.formData]);
 
   const currentIndex = steps.indexOf(state.currentStep);
 
-  const CurrentComponent =
-    stepComponents[state.currentStep];
+  const CurrentComponent = stepComponents[state.currentStep];
 
   const updateField = (field: string, value: unknown) => {
     dispatch({
       type: "UPDATE_FIELD",
-      payload: { field, value }
+      payload: { field, value },
     });
   };
 
   const nextStep = () => {
-
-    const errors = validateStep(
-      state.currentStep,
-      state.formData
-    );
+    const errors = validateStep(state.currentStep, state.formData);
 
     if (Object.keys(errors).length > 0) {
       dispatch({
         type: "SET_ERRORS",
-        payload: errors
+        payload: errors,
       });
       return;
     }
@@ -10773,7 +10700,7 @@ export default function Wizard() {
     if (next) {
       dispatch({
         type: "GO_TO_STEP",
-        payload: next
+        payload: next,
       });
     }
   };
@@ -10784,24 +10711,20 @@ export default function Wizard() {
     if (previous) {
       dispatch({
         type: "GO_TO_STEP",
-        payload: previous
+        payload: previous,
       });
     }
   };
 
   const submitWizard = async () => {
-
     if (submittingRef.current) return;
 
-    const errors = validateStep(
-      "risk",
-      state.formData
-    );
+    const errors = validateStep("risk", state.formData);
 
     if (Object.keys(errors).length > 0) {
       dispatch({
         type: "SET_ERRORS",
-        payload: errors
+        payload: errors,
       });
       return;
     }
@@ -10811,33 +10734,26 @@ export default function Wizard() {
     dispatch({ type: "SUBMIT_START" });
 
     try {
-      const response = await fetch(
-        "/api/onboarding",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Idempotency-Key": crypto.randomUUID()
-          },
-          body: JSON.stringify(state.formData)
-        }
-      );
+      const response = await fetch("/api/onboarding", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": crypto.randomUUID(),
+        },
+        body: JSON.stringify(state.formData),
+      });
 
       if (!response.ok) {
         throw new Error("Submission failed");
       }
 
       dispatch({ type: "SUBMIT_SUCCESS" });
-
     } catch (error) {
-
       dispatch({
         type: "SUBMIT_ERROR",
-        payload: error instanceof Error
-          ? error.message
-          : "Something went wrong"
+        payload:
+          error instanceof Error ? error.message : "Something went wrong",
       });
-
     } finally {
       submittingRef.current = false;
     }
@@ -10849,77 +10765,55 @@ export default function Wizard() {
 
   return (
     <div className="wizard">
-
       <h2>Customer Onboarding</h2>
 
       <p>
         Step {currentIndex + 1} of {steps.length}
       </p>
 
-      <progress
-        value={currentIndex + 1}
-        max={steps.length}
-      />
+      <progress value={currentIndex + 1} max={steps.length} />
 
       <Suspense fallback={<p>Loading step...</p>}>
-
         <CurrentComponent
           data={state.formData}
           errors={state.errors}
           onChange={updateField}
         />
-
       </Suspense>
 
-      {state.submitError && (
-        <p role="alert">{state.submitError}</p>
-      )}
+      {state.submitError && <p role="alert">{state.submitError}</p>}
 
       <div className="wizard-actions">
-
         <button
           onClick={previousStep}
-          disabled={currentIndex === 0 ||
-            state.status === "submitting"}
+          disabled={currentIndex === 0 || state.status === "submitting"}
         >
           Previous
         </button>
 
         {state.currentStep === "review" ? (
-
           <button
             onClick={submitWizard}
             disabled={state.status === "submitting"}
           >
-            {state.status === "submitting"
-              ? "Submitting..."
-              : "Submit"}
+            {state.status === "submitting" ? "Submitting..." : "Submit"}
           </button>
-
         ) : (
-
-          <button
-            onClick={nextStep}
-            disabled={state.status === "submitting"}
-          >
+          <button onClick={nextStep} disabled={state.status === "submitting"}>
             Next
           </button>
-
         )}
-
       </div>
-
     </div>
   );
 }
-
 ```
 
 ## **7. Example conditional form component**
 
 `EmploymentDetails.tsx`
 
-```jsx
+```js
 
 import React from "react";
 
@@ -11047,7 +10941,7 @@ For quality assurance, I use Jest and React Testing Library for unit and compone
 
 **Interview tip:** Be prepared to explain how you handle a user changing an earlier answer that makes a previously completed step invalid. This is a strong practical test of your wizard architecture.
 
-******************************
+---
 
 Describe your workflow for code review, inline documentation, and maintaining coding standards.
 
@@ -11059,8 +10953,8 @@ For a staff-level interview, the strongest way to answer this is to frame **code
 
 Before a human ever opens a PR, automated gates typically handle the mechanical checks so reviewers focus on **architecture, correctness, security, and maintainability**:
 
-* **CI & formatting guardrails:** Strict TypeScript (`strict: true`), ESLint (including `eslint-plugin-jsx-a11y`), Prettier, unit/integration tests (Jest / React Testing Library / Karate), and Playwright E2E/visual snapshots on high-impact surfaces.
-* **Small, ticket-linked PRs:** Every PR links back to a **Plan–Execute–Verify** Linear ticket with a brief summary of *what changed, why, how it was verified, and any remaining risks*.
+- **CI & formatting guardrails:** Strict TypeScript (`strict: true`), ESLint (including `eslint-plugin-jsx-a11y`), Prettier, unit/integration tests (Jest / React Testing Library / Karate), and Playwright E2E/visual snapshots on high-impact surfaces.
+- **Small, ticket-linked PRs:** Every PR links back to a **Plan–Execute–Verify** Linear ticket with a brief summary of _what changed, why, how it was verified, and any remaining risks_.
 
 ---
 
@@ -11075,26 +10969,26 @@ Before a human ever opens a PR, automated gates typically handle the mechanical 
 
 ---
 
-## 3. Inline Documentation (Document the *Why*, Not the *What*)
+## 3. Inline Documentation (Document the _Why_, Not the _What_)
 
-* **Self-documenting code first:** Clear TypeScript types, discriminated unions, and descriptive function/variable names cover *what* the code does.
-* **Targeted inline comments for intent & invariants:** Add brief comments only where future engineers (or AI coding agents) would otherwise guess wrong—such as *why* a `useEffect` dependency is structured a certain way, *why* a migration must run in a specific order, or subtle rate-limit/auth trade-offs.
-* **Living contracts at the boundary:** Use **JSDoc** on shared library props/utilities, **Storybook** stories for UI variants and states, and concise **ADRs / `CLAUDE.md` repo rules** for architectural decisions that shouldn't be relitigated every PR.
+- **Self-documenting code first:** Clear TypeScript types, discriminated unions, and descriptive function/variable names cover _what_ the code does.
+- **Targeted inline comments for intent & invariants:** Add brief comments only where future engineers (or AI coding agents) would otherwise guess wrong—such as _why_ a `useEffect` dependency is structured a certain way, _why_ a migration must run in a specific order, or subtle rate-limit/auth trade-offs.
+- **Living contracts at the boundary:** Use **JSDoc** on shared library props/utilities, **Storybook** stories for UI variants and states, and concise **ADRs / `CLAUDE.md` repo rules** for architectural decisions that shouldn't be relitigated every PR.
 
 ---
 
 ## 4. Maintaining Coding Standards Across Teams
 
-* **Codify once, enforce automatically:** When the same review comment shows up twice, turn it into an ESLint rule, TypeScript constraint, PR template item, or AI repo rule instead of repeating it manually.
-* **Shared ownership via `CODEOWNERS` & lightweight RFCs:** Protect critical paths (auth middleware, design-system tokens/primitives, CI configs) while giving product squads a fast, clear path to propose updates.
-* **Mentorship through examples:** Pair concrete suggestions (*"here's the existing primitive/selector to reuse"*) with short explanations so standards stick naturally and AI-generated PRs stay aligned with repo conventions.
+- **Codify once, enforce automatically:** When the same review comment shows up twice, turn it into an ESLint rule, TypeScript constraint, PR template item, or AI repo rule instead of repeating it manually.
+- **Shared ownership via `CODEOWNERS` & lightweight RFCs:** Protect critical paths (auth middleware, design-system tokens/primitives, CI configs) while giving product squads a fast, clear path to propose updates.
+- **Mentorship through examples:** Pair concrete suggestions (_"here's the existing primitive/selector to reuse"_) with short explanations so standards stick naturally and AI-generated PRs stay aligned with repo conventions.
 
 ---
 
 ### 60-Second Spoken Interview Version
 
 > "I treat code review, documentation, and coding standards as a system that keeps quality high without slowing delivery down. First, automated CI gates handle the mechanical layer—strict TypeScript, ESLint and accessibility rules, unit and integration tests, and visual snapshots—so human reviews stay focused on architecture, correctness, and risk.
-> In code review, especially for AI-assisted PRs, I look in passes: edge cases and cross-layer contract sync, security and RBAC semantics, performance and WCAG behavior, and minimal diffs that reuse our component library. I label feedback clearly—blocking issue versus nit or question—so reviews stay constructive and fast. For inline documentation, I rely on clear types for the *what* and reserve comments for the *why*—invariants, tricky trade-offs, and migration ordering—paired with Storybook and JSDoc as living contracts. Whenever the same review feedback repeats, I codify it into a lint rule, PR checklist item, or repo guideline so standards scale across both engineers and AI agents."
+> In code review, especially for AI-assisted PRs, I look in passes: edge cases and cross-layer contract sync, security and RBAC semantics, performance and WCAG behavior, and minimal diffs that reuse our component library. I label feedback clearly—blocking issue versus nit or question—so reviews stay constructive and fast. For inline documentation, I rely on clear types for the _what_ and reserve comments for the _why_—invariants, tricky trade-offs, and migration ordering—paired with Storybook and JSDoc as living contracts. Whenever the same review feedback repeats, I codify it into a lint rule, PR checklist item, or repo guideline so standards scale across both engineers and AI agents."
 
 For a Senior React Developer interview, structure your answer around **code quality, review process, documentation, and team standards**.
 
@@ -11108,12 +11002,12 @@ Whenever a developer raises a pull request, I first review the overall implement
 
 I focus on:
 
-* Code readability, reusability, and maintainability.
-* React best practices, component design, and proper hook usage.
-* State management and unnecessary re-renders.
-* API integration, error handling, and edge cases.
-* Security, accessibility, and performance considerations.
-* Unit test coverage and potential regression risks.
+- Code readability, reusability, and maintainability.
+- React best practices, component design, and proper hook usage.
+- State management and unnecessary re-renders.
+- API integration, error handling, and edge cases.
+- Security, accessibility, and performance considerations.
+- Unit test coverage and potential regression risks.
 
 I provide constructive inline comments with clear explanations and suggestions rather than simply pointing out mistakes.
 
@@ -11125,20 +11019,20 @@ For complex business logic, custom hooks, reusable components, and API contracts
 
 I also maintain documentation for:
 
-* Component usage and props through Storybook.
-* API contracts and integration details.
-* Complex business workflows and state transitions.
-* Setup instructions and architectural decisions.
+- Component usage and props through Storybook.
+- API contracts and integration details.
+- Complex business workflows and state transitions.
+- Setup instructions and architectural decisions.
 
 **3. Maintaining coding standards**
 
 I establish common coding standards across the team using tools such as:
 
-* ESLint for code quality and React best practices.
-* Prettier for consistent formatting.
-* TypeScript for type safety.
-* Husky and lint-staged for pre-commit checks.
-* Jest and React Testing Library for unit and component testing.
+- ESLint for code quality and React best practices.
+- Prettier for consistent formatting.
+- TypeScript for type safety.
+- Husky and lint-staged for pre-commit checks.
+- Jest and React Testing Library for unit and component testing.
 
 I also encourage reusable components, consistent folder structures, naming conventions, and common error-handling patterns.
 
@@ -11164,7 +11058,7 @@ This improves consistency, reduces duplicate code, and makes future maintenance 
 4. How do you enforce coding standards across multiple developers?
 5. What checks do you automate in a CI/CD pipeline before allowing a merge?
 
-///////////////********************
+///////////////**\*\*\*\***\*\*\*\***\*\*\*\***
 
 When you're integrating with the API, how do you analyze the client payload requirement and design frontend error or empty or loading states to match the backend behavior reliability?
 
@@ -11176,10 +11070,10 @@ Integrating with APIs reliably means treating the **wire contract as a state mac
 
 Before wiring UI components to an endpoint, audit the contract across four dimensions:
 
-* **Required vs. optional vs. nullable fields:** Explicitly separate *must exist* (`id`, `status`), *optional/omitted* (feature-gated fields), and *nullable* (unset dates or pending totals). Never assume a nested object is non-null.
-* **Runtime validation at the boundary:** Pair TypeScript interfaces/DTOs with schema validation (e.g., Zod or strict parsers) at the API adapter layer—especially for outbound mutations, paginated envelopes, or AI-generated contract drafts—so malformed responses fail loudly with context instead of crashing deep inside a table cell.
-* **Write-path semantics & idempotency:** Confirm *which fields are read-only/server-computed*, *timezone/ISO formats*, *optimistic lock keys* (`version` / `ETag`), and *idempotency headers* for retries on POST/PATCH/DELETE.
-* **Scale & pagination shape:** Check cursor vs. offset pagination, total-count availability, sorting/filtering contract keys, and `AbortController` support before building data grids or typeahead inputs.
+- **Required vs. optional vs. nullable fields:** Explicitly separate _must exist_ (`id`, `status`), _optional/omitted_ (feature-gated fields), and _nullable_ (unset dates or pending totals). Never assume a nested object is non-null.
+- **Runtime validation at the boundary:** Pair TypeScript interfaces/DTOs with schema validation (e.g., Zod or strict parsers) at the API adapter layer—especially for outbound mutations, paginated envelopes, or AI-generated contract drafts—so malformed responses fail loudly with context instead of crashing deep inside a table cell.
+- **Write-path semantics & idempotency:** Confirm _which fields are read-only/server-computed_, _timezone/ISO formats_, _optimistic lock keys_ (`version` / `ETag`), and _idempotency headers_ for retries on POST/PATCH/DELETE.
+- **Scale & pagination shape:** Check cursor vs. offset pagination, total-count availability, sorting/filtering contract keys, and `AbortController` support before building data grids or typeahead inputs.
 
 ---
 
@@ -11191,7 +11085,7 @@ Don't invent generic copy that hides what the service actually did:
 | ----------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | **Initial fetch / cold cache**                                    | **Skeleton matching layout geometry** (plus subtle `aria-live` status) | Prevents CLS and matches table/card density; avoid full-screen spinners when a section can load independently.                      |
 | **Refetch / background sync / in-flight mutation**                | **Stale-while-revalidate indicator** + scoped button/row disable       | Keep existing data visible (React Query `staleTime`/background refresh); block duplicate submits with idempotency keys.             |
-| **True empty (`200` + `items: []`, no active filters)**           | **Contextual empty state** with primary next action                    | Differentiate *"no records yet"* from *"no matches for current filter/search"* (include a **Clear filters** action).                |
+| **True empty (`200` + `items: []`, no active filters)**           | **Contextual empty state** with primary next action                    | Differentiate _"no records yet"_ from _"no matches for current filter/search"_ (include a **Clear filters** action).                |
 | **Auth / permission failure (`401` / `403`)**                     | **Session/access state** (not a generic retry loop)                    | `401`: refresh or re-auth safely; `403`: explain missing permission/scope—never show a misleading "Retry" button that loops `403`s. |
 | **Validation / conflict (`400` / `409` / `422`)**                 | **Field-mapped errors or diff-conflict resolution**                    | Bind server field errors to inputs; on `409` optimistic-lock conflict, prompt reload/merge instead of silent overwrite.             |
 | **Rate limit / transient outage (`429` / `502` / `503` / `504`)** | **Backed-off retry + `requestId` support details**                     | Honor `Retry-After` / cooldown timers, stop aggressive polling, surface a safe retry CTA, and log `requestId` (never tokens/PII).   |
@@ -11200,8 +11094,8 @@ Don't invent generic copy that hides what the service actually did:
 
 ## 3. Contract Drift & Verification Habits
 
-* **Defensive adapters:** Map backend DTOs into normalized UI view models at one boundary so minor API renames don't infect Redux slices or components.
-* **Test the matrix, not just `200`:** Cover `200` (populated & empty), `400/409`, `401/403`, `429`, malformed payloads, and out-of-order responses (request IDs / `AbortController`) in integration and Playwright tests.
+- **Defensive adapters:** Map backend DTOs into normalized UI view models at one boundary so minor API renames don't infect Redux slices or components.
+- **Test the matrix, not just `200`:** Cover `200` (populated & empty), `400/409`, `401/403`, `429`, malformed payloads, and out-of-order responses (request IDs / `AbortController`) in integration and Playwright tests.
 
 ---
 
@@ -11220,11 +11114,11 @@ I approach API integration by first understanding the API contract and the actua
 
 I start by discussing the API contract with the backend team. I understand:
 
-* Required and optional request fields.
-* Data types, validation rules, and default values.
-* Query parameters, pagination, sorting, and filtering.
-* Expected success and failure response structures.
-* HTTP status codes and business-specific error codes.
+- Required and optional request fields.
+- Data types, validation rules, and default values.
+- Query parameters, pagination, sorting, and filtering.
+- Expected success and failure response structures.
+- HTTP status codes and business-specific error codes.
 
 I also validate the request and response payloads using tools like Postman or Swagger before integrating them into React.
 
@@ -11232,11 +11126,11 @@ I also validate the request and response payloads using tools like Postman or Sw
 
 I generally handle API interactions using clearly defined states:
 
-* **Loading state:** Display skeletons, loaders, or progress indicators while the API is processing.
-* **Success state:** Render the response data after validating the payload.
-* **Empty state:** Display a meaningful message when the API returns an empty array or no matching records.
-* **Error state:** Show user-friendly messages for network failures, validation errors, authorization issues, and server errors.
-* **Retry state:** Allow users to retry recoverable failures without refreshing the entire application.
+- **Loading state:** Display skeletons, loaders, or progress indicators while the API is processing.
+- **Success state:** Render the response data after validating the payload.
+- **Empty state:** Display a meaningful message when the API returns an empty array or no matching records.
+- **Error state:** Show user-friendly messages for network failures, validation errors, authorization issues, and server errors.
+- **Retry state:** Allow users to retry recoverable failures without refreshing the entire application.
 
 For complex screens, I avoid treating every API response as a simple success or failure. I model loading, success, empty, and error states explicitly.
 
@@ -11246,12 +11140,12 @@ I centralize API communication through a common service layer or Axios intercept
 
 For example:
 
-* `400` – Handle invalid payload or validation errors.
-* `401` – Handle expired or unauthenticated sessions.
-* `403` – Show an appropriate access-denied message.
-* `404` – Handle missing resources.
-* `500` – Display a generic server-side error with retry options where appropriate.
-* Network timeout – Provide a recoverable error state.
+- `400` – Handle invalid payload or validation errors.
+- `401` – Handle expired or unauthenticated sessions.
+- `403` – Show an appropriate access-denied message.
+- `404` – Handle missing resources.
+- `500` – Display a generic server-side error with retry options where appropriate.
+- Network timeout – Provide a recoverable error state.
 
 I also ensure that unexpected or null responses do not break React components by validating response structures and using appropriate fallback values.
 
@@ -11271,11 +11165,11 @@ I coordinate with backend developers to ensure that API contracts remain consist
 
 Consider a financial dashboard displaying customer investment portfolios.
 
-* While fetching portfolio data, I display skeleton loaders.
-* If the API returns portfolio records, I render the dashboard.
-* If it returns an empty array, I show a meaningful empty-state message.
-* If the API returns a validation or authorization error, I handle it appropriately.
-* If the service temporarily fails, I provide a retry option.
+- While fetching portfolio data, I display skeleton loaders.
+- If the API returns portfolio records, I render the dashboard.
+- If it returns an empty array, I show a meaningful empty-state message.
+- If the API returns a validation or authorization error, I handle it appropriately.
+- If the service temporarily fails, I provide a retry option.
 
 This ensures users always receive predictable feedback instead of seeing a blank screen or broken component.
 
@@ -11290,7 +11184,8 @@ This ensures users always receive predictable feedback instead of seeing a blank
 5. How do you distinguish between an empty state and an API failure?
 6. How do you handle inconsistent error response structures across microservices?
 
-**************************
+---
+
 How do you stay organized and manage your time between various tasks and projects?
 
 Answering **"How do you stay organized and manage your time between various tasks and projects?"** at a staff level is about showing you run a **lightweight, repeatable operating system**—not just a personal to-do list. Interviewers want to hear how you protect deep-work blocks, prioritize by blast radius and dependencies, keep work visible across teams, and avoid becoming a bottleneck.
@@ -11301,8 +11196,8 @@ Answering **"How do you stay organized and manage your time between various task
 
 Avoid scattering tasks across Slack messages, sticky notes, and mental checklists:
 
-* **Single tracker with explicit status:** Route every meaningful task—features, spikes, tech debt, PR reviews, release prep—into one place (like Linear) with clear acceptance criteria, owner, and blocker state.
-* **Prioritize by unblocking power, not loudness:** Rank daily work in three quick tiers:
+- **Single tracker with explicit status:** Route every meaningful task—features, spikes, tech debt, PR reviews, release prep—into one place (like Linear) with clear acceptance criteria, owner, and blocker state.
+- **Prioritize by unblocking power, not loudness:** Rank daily work in three quick tiers:
 
 1. **Unblockers & production risk:** Live incidents, failing CI/release gates, or PR reviews blocking teammates.
 2. **Critical-path delivery:** High-impact vertical slices or spikes that reduce schedule risk on the active milestone.
@@ -11314,16 +11209,16 @@ Avoid scattering tasks across Slack messages, sticky notes, and mental checklist
 
 Context switching is the biggest tax on frontend/full-stack engineering—especially when juggling architecture, code reviews, and stakeholder syncs:
 
-* **Protected deep-work blocks:** Reserve uninterrupted morning or peak-focus blocks (usually 90–120 minutes) for complex architecture, state modeling, or hard debugging—muting non-urgent pings.
-* **Batched reactive windows:** Handle Slack, email, PR reviews, and Linear triage in predictable windows (e.g., mid-morning and late afternoon) so teammates get fast turnarounds without shredding focus time.
-* **Use AI to compress low-leverage overhead:** Offload boilerplate scaffolding, initial test drafts, PR summary formatting, and rough log triage to AI assistants so human time stays anchored on review, edge cases, and high-stakes decisions.
+- **Protected deep-work blocks:** Reserve uninterrupted morning or peak-focus blocks (usually 90–120 minutes) for complex architecture, state modeling, or hard debugging—muting non-urgent pings.
+- **Batched reactive windows:** Handle Slack, email, PR reviews, and Linear triage in predictable windows (e.g., mid-morning and late afternoon) so teammates get fast turnarounds without shredding focus time.
+- **Use AI to compress low-leverage overhead:** Offload boilerplate scaffolding, initial test drafts, PR summary formatting, and rough log triage to AI assistants so human time stays anchored on review, edge cases, and high-stakes decisions.
 
 ---
 
 ## 3. Visible Progress & Managing Scope Creep Early
 
-* **Weekly reset (15–20 minutes):** Look across active projects, cut or defer stale tasks, check upcoming dependencies/migrations, and pick the top 2–3 outcomes that *must* land this week.
-* **Concise async updates:** Share quick status snapshots (*what shipped, what remains, what's at risk, what unblocks me*) so stakeholders don't need extra status meetings—and flag scope trade-offs the moment new work threatens a committed date.
+- **Weekly reset (15–20 minutes):** Look across active projects, cut or defer stale tasks, check upcoming dependencies/migrations, and pick the top 2–3 outcomes that _must_ land this week.
+- **Concise async updates:** Share quick status snapshots (_what shipped, what remains, what's at risk, what unblocks me_) so stakeholders don't need extra status meetings—and flag scope trade-offs the moment new work threatens a committed date.
 
 ---
 
@@ -11344,19 +11239,19 @@ I prioritize tasks based on business impact, urgency, technical dependencies, an
 
 For example:
 
-* Production issues and critical defects get immediate attention.
-* Sprint commitments are planned based on priority.
-* Technical improvements are scheduled without affecting critical deliveries.
+- Production issues and critical defects get immediate attention.
+- Sprint commitments are planned based on priority.
+- Technical improvements are scheduled without affecting critical deliveries.
 
 **2. Break down work into smaller tasks**
 
 I break larger requirements into manageable development tasks, such as:
 
-* Requirement analysis.
-* UI development and reusable components.
-* API integration.
-* Unit and integration testing.
-* Code review and deployment support.
+- Requirement analysis.
+- UI development and reusable components.
+- API integration.
+- Unit and integration testing.
+- Code review and deployment support.
 
 This helps me estimate effort and track progress effectively.
 
@@ -11394,7 +11289,8 @@ I first assess the production impact and coordinate with the team to resolve the
 4. How do you handle situations where the product owner changes priorities frequently?
 5. How do you balance hands-on coding with mentoring and code reviews?
 
-**************************************
+---
+
 A production WCag issue appear only after the theming changes. How do you debug CSS precedence, focus states, and aria-attribute with the browser audit and target tests?
 For a Senior React Developer interview, I would explain this as an accessibility regression caused by a theme change. My approach is to investigate the issue at three levels: **CSS styling, keyboard accessibility, and ARIA behavior.**
 
@@ -11406,11 +11302,11 @@ When a production WCAG issue appears after theming changes, I first try to repro
 
 I use Chrome DevTools to inspect the affected elements and identify:
 
-* CSS specificity conflicts.
-* Overridden styles and inherited properties.
-* Theme CSS variables and design tokens.
-* Global styles overriding component styles.
-* Color contrast issues between foreground and background.
+- CSS specificity conflicts.
+- Overridden styles and inherited properties.
+- Theme CSS variables and design tokens.
+- Global styles overriding component styles.
+- Color contrast issues between foreground and background.
 
 For example, a dark theme might override a button's focus outline or reduce the contrast of validation messages.
 
@@ -11422,12 +11318,12 @@ I test the application using keyboard navigation without a mouse.
 
 I verify:
 
-* Tab and Shift+Tab navigation.
-* Visible focus indicators using `:focus-visible`.
-* Logical focus order.
-* Focus trapping inside modals.
-* Focus restoration after closing dialogs.
-* No unexpected keyboard traps.
+- Tab and Shift+Tab navigation.
+- Visible focus indicators using `:focus-visible`.
+- Logical focus order.
+- Focus trapping inside modals.
+- Focus restoration after closing dialogs.
+- No unexpected keyboard traps.
 
 I also ensure focus indicators have sufficient contrast against the background in both light and dark themes.
 
@@ -11435,11 +11331,11 @@ I also ensure focus indicators have sufficient contrast against the background i
 
 Using browser inspection and accessibility tools, I verify:
 
-* Correct semantic HTML elements.
-* Appropriate `aria-label` and `aria-labelledby`.
-* Dynamic `aria-expanded` states for accordions and dropdowns.
-* `aria-invalid` and `aria-describedby` for form validation.
-* Correct roles and accessible names.
+- Correct semantic HTML elements.
+- Appropriate `aria-label` and `aria-labelledby`.
+- Dynamic `aria-expanded` states for accordions and dropdowns.
+- `aria-invalid` and `aria-describedby` for form validation.
+- Correct roles and accessible names.
 
 For example, when a user expands an accordion, the `aria-expanded` value should change from `false` to `true` along with the visual state.
 
@@ -11461,10 +11357,10 @@ I create targeted tests for the affected components across light and dark themes
 
 For example, I verify that:
 
-* Buttons have visible keyboard focus.
-* Form errors are associated with their inputs.
-* Accordion states update correctly.
-* Text and controls maintain sufficient contrast.
+- Buttons have visible keyboard focus.
+- Form errors are associated with their inputs.
+- Accordion states update correctly.
+- Text and controls maintain sufficient contrast.
 
 **5. Fix and prevent regression**
 
@@ -11484,13 +11380,14 @@ I inspect the computed CSS, identify the conflicting theme variable, correct the
 
 **Senior-level interview tip:** Remember these three WCAG concepts:
 
-* **1.4.3:** Contrast (Minimum).
-* **2.4.7:** Focus Visible (WCAG 2.1 AA).
-* **4.1.2:** Name, Role, Value.
+- **1.4.3:** Contrast (Minimum).
+- **2.4.7:** Focus Visible (WCAG 2.1 AA).
+- **4.1.2:** Name, Role, Value.
 
 These are useful standards to mention when discussing theming-related accessibility regressions.
 
-****************
+---
+
 Tell me about your performance debugging workflow for the React UI. How do you use profiling, identify render triggers, and apply targeted optimizations safely?
 
 For a Senior React Developer interview, I would explain my approach in three stages: **measure the performance problem, identify the root cause, and apply targeted optimizations without changing application behavior.**
@@ -11505,10 +11402,10 @@ First, I understand where the performance problem occurs, whether it is during i
 
 I use:
 
-* React Developer Tools Profiler to identify frequently rendering components.
-* Chrome Performance tab to analyze scripting, rendering, layout, and painting.
-* Lighthouse to evaluate page performance.
-* Core Web Vitals such as LCP, INP, and CLS to understand real user experience.
+- React Developer Tools Profiler to identify frequently rendering components.
+- Chrome Performance tab to analyze scripting, rendering, layout, and painting.
+- Lighthouse to evaluate page performance.
+- Core Web Vitals such as LCP, INP, and CLS to understand real user experience.
 
 I also compare performance before and after changes to ensure the optimization provides measurable improvement.
 
@@ -11518,12 +11415,12 @@ Once I identify the slow component, I investigate why it is rendering.
 
 Common causes include:
 
-* State updates happening too frequently.
-* Parent component re-renders triggering child re-renders.
-* Unstable object and function references passed through props.
-* Context updates causing multiple components to re-render.
-* Expensive calculations happening during every render.
-* Large lists rendering too many DOM elements.
+- State updates happening too frequently.
+- Parent component re-renders triggering child re-renders.
+- Unstable object and function references passed through props.
+- Context updates causing multiple components to re-render.
+- Expensive calculations happening during every render.
+- Large lists rendering too many DOM elements.
 
 I use React Profiler to understand which components render, how often they render, and how much time they consume.
 
@@ -11531,14 +11428,14 @@ I use React Profiler to understand which components render, how often they rende
 
 Based on profiling results, I apply appropriate optimizations.
 
-* `React.memo`: Prevent unnecessary child renders when props remain unchanged.
-* `useMemo`: Cache expensive calculations.
-* `useCallback`: Maintain stable function references when useful for memoized children or dependencies.
-* `useReducer`: Manage complex related state transitions predictably.
-* State colocation: Keep state close to the components that actually need it.
-* Virtualization: Render only visible items in large dynamic lists.
-* Lazy loading: Load heavy components only when required.
-* Debouncing: Reduce unnecessary API calls during search and filtering.
+- `React.memo`: Prevent unnecessary child renders when props remain unchanged.
+- `useMemo`: Cache expensive calculations.
+- `useCallback`: Maintain stable function references when useful for memoized children or dependencies.
+- `useReducer`: Manage complex related state transitions predictably.
+- State colocation: Keep state close to the components that actually need it.
+- Virtualization: Render only visible items in large dynamic lists.
+- Lazy loading: Load heavy components only when required.
+- Debouncing: Reduce unnecessary API calls during search and filtering.
 
 I avoid adding memoization everywhere because it can introduce unnecessary complexity and overhead.
 
@@ -11548,11 +11445,11 @@ After making changes, I compare the React Profiler results and browser performan
 
 I also verify that:
 
-* UI behavior remains unchanged.
-* State updates are correct.
-* API requests are not duplicated.
-* No stale data or race conditions are introduced.
-* Existing unit, integration, and E2E tests continue to pass.
+- UI behavior remains unchanged.
+- State updates are correct.
+- API requests are not duplicated.
+- No stale data or race conditions are introduced.
+- Existing unit, integration, and E2E tests continue to pass.
 
 ### **Real-world example**
 
@@ -11587,7 +11484,7 @@ This improves responsiveness and keeps the DOM lightweight.
 
 **Interview tip:** A strong senior-level answer is: "I don't optimize based on assumptions. I use profiling data to identify the bottleneck, make the smallest effective change, and measure the result."
 
-***************
+---
 
 Discuss a time you improved the Linux build deployment time. What profiling data you collected and what changes you made to Docker caching or CI stages?
 
@@ -11599,28 +11496,28 @@ Improving Linux build and deployment times starts with measuring where CI minute
 
 Before touching `Dockerfile`s or workflow YAML, capture a baseline across 5–10 recent runs (both cold and warm):
 
-* **Stage-level duration breakdown:** Wall-clock time per step (checkout, cache restore, `npm ci` / `pnpm fetch`, `tsc`, Vite/Webpack build, `docker build`, image push, rollout).
-* **Cache hit/miss metrics:** Registry cache hit rate, `actions/cache` or runner-volume hit/miss counts, and which `COPY` invalidated the layer.
-* **Runner resource saturation:** CPU steal/throttling, RAM/OOM kills (especially Node/TypeScript heap limits), disk I/O wait, and network transfer time to ECR/ACR/GHCR.
-* **Test & artifact bottlenecks:** Serial vs. sharded test durations, Playwright browser install time, and final image size (layers + unused dev dependencies).
+- **Stage-level duration breakdown:** Wall-clock time per step (checkout, cache restore, `npm ci` / `pnpm fetch`, `tsc`, Vite/Webpack build, `docker build`, image push, rollout).
+- **Cache hit/miss metrics:** Registry cache hit rate, `actions/cache` or runner-volume hit/miss counts, and which `COPY` invalidated the layer.
+- **Runner resource saturation:** CPU steal/throttling, RAM/OOM kills (especially Node/TypeScript heap limits), disk I/O wait, and network transfer time to ECR/ACR/GHCR.
+- **Test & artifact bottlenecks:** Serial vs. sharded test durations, Playwright browser install time, and final image size (layers + unused dev dependencies).
 
 ---
 
 ## 2. Docker Caching & Build Changes
 
-* **Multi-stage builds with slim Linux bases:** Separate dependency/build stages from runtime stages; ship only compiled artifacts and production dependencies into a minimal runtime image.
-* **Order layers by churn rate:** Copy lockfiles (`package-lock.json`, `pnpm-lock.yaml`) first, install dependencies, and copy application source *after* so UI/code edits don't bust dependency layers.
-* **BuildKit cache mounts & registry cache:** Use `# syntax=docker/dockerfile:1` with `--mount=type=cache` for package managers and build caches, paired with remote registry/GHA cache (`--cache-from` / `--cache-to`) so ephemeral Linux runners still get hits.
-* **Tight `.dockerignore` & immutable digests:** Exclude `node_modules`, `.git`, coverage/test artifacts, and local docs so context upload is tiny; push once by `@sha256` digest and promote that exact digest across environments.
+- **Multi-stage builds with slim Linux bases:** Separate dependency/build stages from runtime stages; ship only compiled artifacts and production dependencies into a minimal runtime image.
+- **Order layers by churn rate:** Copy lockfiles (`package-lock.json`, `pnpm-lock.yaml`) first, install dependencies, and copy application source _after_ so UI/code edits don't bust dependency layers.
+- **BuildKit cache mounts & registry cache:** Use `# syntax=docker/dockerfile:1` with `--mount=type=cache` for package managers and build caches, paired with remote registry/GHA cache (`--cache-from` / `--cache-to`) so ephemeral Linux runners still get hits.
+- **Tight `.dockerignore` & immutable digests:** Exclude `node_modules`, `.git`, coverage/test artifacts, and local docs so context upload is tiny; push once by `@sha256` digest and promote that exact digest across environments.
 
 ---
 
 ## 3. CI Stage & Deployment Optimizations
 
-* **DAG & fail-fast gating:** Run cheap checks (lint, typecheck, unit tests) in parallel immediately; gate expensive E2E, visual regression, and Docker pushes on those passing.
-* **Path-filtered triggers & concurrency:** Skip unrelated service/doc builds via path filters, and cancel superseded PR runs (`cancel-in-progress: true`) so branches don't queue stale builds.
-* **Sharded tests & pre-baked runners:** Split slow suites across matrix shards and bake OS/browser dependencies into custom runner images instead of reinstalling on every job.
-* **Zero-downtime promotion:** Reuse the verified image digest for staging and prod rollouts (slot swaps, rolling updates, or CDN `index.html` + targeted invalidation) instead of rebuilding per environment.
+- **DAG & fail-fast gating:** Run cheap checks (lint, typecheck, unit tests) in parallel immediately; gate expensive E2E, visual regression, and Docker pushes on those passing.
+- **Path-filtered triggers & concurrency:** Skip unrelated service/doc builds via path filters, and cancel superseded PR runs (`cancel-in-progress: true`) so branches don't queue stale builds.
+- **Sharded tests & pre-baked runners:** Split slow suites across matrix shards and bake OS/browser dependencies into custom runner images instead of reinstalling on every job.
+- **Zero-downtime promotion:** Reuse the verified image digest for staging and prod rollouts (slot swaps, rolling updates, or CDN `index.html` + targeted invalidation) instead of rebuilding per environment.
 
 ---
 
@@ -11643,13 +11540,13 @@ My objective was to reduce build time without compromising build consistency, te
 
 First, I analyzed the CI/CD execution logs and collected:
 
-* Total pipeline execution time.
-* Dependency installation duration.
-* Docker image build duration.
-* Frontend compilation and bundling time.
-* Unit test and integration test execution time.
-* Image size and layer caching efficiency.
-* Deployment and artifact publishing time.
+- Total pipeline execution time.
+- Dependency installation duration.
+- Docker image build duration.
+- Frontend compilation and bundling time.
+- Unit test and integration test execution time.
+- Image size and layer caching efficiency.
+- Deployment and artifact publishing time.
 
 I used Docker build logs, CI pipeline timestamps, and Linux commands such as `time`, `top`, and `du` to identify resource-intensive stages.
 
@@ -11689,10 +11586,10 @@ This allows Docker to reuse the dependency installation layer when only applicat
 
 I also used:
 
-* Multi-stage Docker builds to reduce final image size.
-* `.dockerignore` to exclude `node_modules`, Git history, logs, and unnecessary files.
-* BuildKit caching for dependency and build layers.
-* Consistent lockfiles to ensure reproducible dependency installation.
+- Multi-stage Docker builds to reduce final image size.
+- `.dockerignore` to exclude `node_modules`, Git history, logs, and unnecessary files.
+- BuildKit caching for dependency and build layers.
+- Consistent lockfiles to ensure reproducible dependency installation.
 
 **3. Optimize CI/CD pipeline stages**
 
@@ -11700,12 +11597,12 @@ I reviewed the pipeline and separated independent activities wherever possible.
 
 For example:
 
-* Run linting and unit tests in parallel.
-* Reuse dependency caches between builds.
-* Avoid rebuilding unchanged artifacts.
-* Build the Docker image only after required quality checks pass.
-* Publish versioned artifacts instead of rebuilding them for each environment.
-* Keep deployment and post-deployment verification as separate stages.
+- Run linting and unit tests in parallel.
+- Reuse dependency caches between builds.
+- Avoid rebuilding unchanged artifacts.
+- Build the Docker image only after required quality checks pass.
+- Publish versioned artifacts instead of rebuilding them for each environment.
+- Keep deployment and post-deployment verification as separate stages.
 
 **4. Validate deployment reliability**
 
@@ -11713,11 +11610,11 @@ After making these changes, I compared pipeline execution times against the orig
 
 I also verified:
 
-* Docker image consistency.
-* Successful deployment across environments.
-* Health checks after deployment.
-* Rollback readiness.
-* No regression in application functionality.
+- Docker image consistency.
+- Successful deployment across environments.
+- Health checks after deployment.
+- Rollback readiness.
+- No regression in application functionality.
 
 ### **Real-world technical example**
 
@@ -11725,14 +11622,14 @@ Suppose a React application takes 15 minutes to build and deploy.
 
 My investigation might identify:
 
-* Dependency installation taking 5 minutes.
-* Docker image creation taking 4 minutes.
-* Testing taking 3 minutes.
-* Deployment and verification taking 3 minutes.
+- Dependency installation taking 5 minutes.
+- Docker image creation taking 4 minutes.
+- Testing taking 3 minutes.
+- Deployment and verification taking 3 minutes.
 
 By introducing dependency caching, Docker layer optimization, parallel CI stages, and multi-stage builds, we can reduce repeated work and improve pipeline execution time.
 
-*These timings are illustrative; use your actual project measurements in an interview.*
+_These timings are illustrative; use your actual project measurements in an interview._
 
 ### **Strong closing statement**
 
@@ -11749,28 +11646,28 @@ By introducing dependency caching, Docker layer optimization, parallel CI stages
 
 **Interview tip:** Be prepared to explain your actual before-and-after build time. Interviewers often ask for measurable improvements rather than just a list of Docker optimization techniques.
 
-*****
-*********
+---
+
+---
 
 So, can you talk about the challenging situation you faced at work and how to overcome?
 
-In **active development**, the same challenging situation (a large, data-heavy React module hitting load/render bottlenecks and recurring UI regressions before a release window) plays out as **day-to-day engineering hygiene**—catching drift *inside* the loop rather than waiting for QA or release week.
+In **active development**, the same challenging situation (a large, data-heavy React module hitting load/render bottlenecks and recurring UI regressions before a release window) plays out as **day-to-day engineering hygiene**—catching drift _inside_ the loop rather than waiting for QA or release week.
 
 ---
 
 ## 1. How to Run the Loop During Development
 
-* **Profile before optimizing:** Keep React Profiler and browser network/CPU checks on the actual feature branch with realistic dataset sizes (not 5 mock rows), so memoization, virtualization, or route-level lazy loading address measured triggers.
-* **Isolate state & effects early:** Normalize shared collections in Redux/React state, keep derived values in memoized selectors, and avoid effect chains or uncancelled requests that cause race conditions during rapid typing or tab switches.
-* **Guard contracts & accessibility in-flight:** Validate DTO boundaries, handle `401`/`403`/`409`/`429` states on every new flow, and verify keyboard navigation + `aria` semantics while building—not as a bolt-on ticket later.
-* **Keep AI diffs tight:** Scope prompts to exact files, state matrices, and conventions; pair every PR with unit/RTL coverage and targeted E2E or visual regression checks on tables and multi-step flows.
+- **Profile before optimizing:** Keep React Profiler and browser network/CPU checks on the actual feature branch with realistic dataset sizes (not 5 mock rows), so memoization, virtualization, or route-level lazy loading address measured triggers.
+- **Isolate state & effects early:** Normalize shared collections in Redux/React state, keep derived values in memoized selectors, and avoid effect chains or uncancelled requests that cause race conditions during rapid typing or tab switches.
+- **Guard contracts & accessibility in-flight:** Validate DTO boundaries, handle `401`/`403`/`409`/`429` states on every new flow, and verify keyboard navigation + `aria` semantics while building—not as a bolt-on ticket later.
+- **Keep AI diffs tight:** Scope prompts to exact files, state matrices, and conventions; pair every PR with unit/RTL coverage and targeted E2E or visual regression checks on tables and multi-step flows.
 
 ---
 
 ## 2. 30-Second Spoken Addition ("During Development")
 
 > "During active development, I treat that same stabilization mindset as daily hygiene rather than a release-week rescue. I profile with realistic data sizes before touching hooks, keep Redux state normalized with memoized selectors, handle error and `429`/auth states as I wire each endpoint, and pair small AI-assisted PRs with unit, accessibility, and visual checks so regressions never pile up before launch."
->
 
 For a Senior React Developer interview, choose a challenging situation that demonstrates **technical problem-solving, ownership, collaboration, decision-making, and measurable impact**.
 

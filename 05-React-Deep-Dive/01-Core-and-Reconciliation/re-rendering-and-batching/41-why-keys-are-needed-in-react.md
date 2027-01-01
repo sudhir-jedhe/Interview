@@ -9,7 +9,6 @@ Let's break down why keys are necessary and how they work in React.
 When rendering a list of elements, React needs a way to efficiently **track each item** to know which ones are new, which ones have changed, and which ones have been removed. Keys serve this purpose.
 
 - **Without Keys**: React would have to re-render the entire list or make assumptions about which elements have changed. It would not be able to accurately track which items were added or removed, leading to inefficient DOM updates and potentially incorrect rendering.
-  
 - **With Keys**: React can efficiently update only the elements that have changed, based on the unique `key` assigned to each element.
 
 ### **2. Improving Performance in Dynamic Lists**
@@ -28,25 +27,25 @@ React uses the `key` prop to differentiate between elements in a list. When elem
 
 Here is an example of using `keys` when rendering a list in React:
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const TodoList = () => {
   const [todos, setTodos] = useState([
-    { id: 1, text: 'Buy groceries' },
-    { id: 2, text: 'Walk the dog' },
-    { id: 3, text: 'Learn React' },
+    { id: 1, text: "Buy groceries" },
+    { id: 2, text: "Walk the dog" },
+    { id: 3, text: "Learn React" },
   ]);
 
   const removeTodo = (id) => {
-    setTodos(todos.filter(todo => todo.id !== id));
+    setTodos(todos.filter((todo) => todo.id !== id));
   };
 
   return (
     <div>
       <h1>Todo List</h1>
       <ul>
-        {todos.map(todo => (
+        {todos.map((todo) => (
           <li key={todo.id}>
             {todo.text}
             <button onClick={() => removeTodo(todo.id)}>Remove</button>
@@ -77,10 +76,10 @@ In some cases, you may consider using the index of the array as a key (e.g., `ke
 
 For example:
 
-```jsx
-{todos.map((todo, index) => (
-  <li key={index}>{todo.text}</li>
-))}
+```js
+{
+  todos.map((todo, index) => <li key={index}>{todo.text}</li>);
+}
 ```
 
 - **Problem with this approach**: If you remove the first todo, React might not correctly associate the remaining todos with their components. This could result in issues where the wrong todo is removed, or other UI problems arise.
@@ -101,7 +100,6 @@ When you use keys properly, React is able to quickly track and reconcile changes
 ### **Conclusion**
 
 - **Purpose of Keys**: Keys in React are used to uniquely identify elements in a list and help React efficiently manage and update the DOM. They are essential for optimizing performance and ensuring that the correct elements are updated when the state or props change.
-  
 - **Benefits of Using Keys**:
   - **Efficient Reconciliation**: React can track changes efficiently without re-rendering the entire list.
   - **Correct Component Reuse**: React can ensure that elements are correctly reused, updated, or removed in the correct order.
@@ -122,7 +120,7 @@ The best way to generate unique keys is by using a **unique identifier** from yo
 
 #### **Example: Using Unique IDs**
 
-```jsx
+```js
 const TodoList = () => {
   const todos = [
     { id: 1, text: 'Buy groceries' },
@@ -153,7 +151,7 @@ export default TodoList;
 If your data does not already contain a unique identifier and you need to generate one on the client side, you can use a library like `uuid` to generate unique IDs.
 
 - **UUID (v4)** is widely used to generate a random unique identifier.
-  
+
 You can install the `uuid` package using npm or yarn:
 
 ```bash
@@ -168,7 +166,7 @@ yarn add uuid
 
 #### **Example: Using UUID to Generate Unique Keys**
 
-```jsx
+```js
 import { v4 as uuidv4 } from 'uuid';
 
 const TodoList = () => {
@@ -203,7 +201,7 @@ Using the **array index** as a key (`key={index}`) can work in some cases, but i
 
 #### **Example: Using Index as Key**
 
-```jsx
+```js
 const TodoList = () => {
   const todos = [
     { text: 'Buy groceries' },
@@ -226,7 +224,7 @@ export default TodoList;
 #### **Why It's Not Recommended:**
 
 - **Reordering Items**: When items in the list are added or removed, React will use the index as the key. This can cause React to reuse the wrong components, leading to bugs or incorrect UI rendering. For example, if you remove an item from the list, React will not know which items to update and may reuse old components.
-  
+
   This issue can be problematic in **dynamic lists** where items change frequently.
 
 ---
@@ -237,7 +235,7 @@ If your data does not have an `id` and you do not want to use `uuid` for unique 
 
 #### **Example: Combining Properties for a Unique Key**
 
-```jsx
+```js
 const TodoList = () => {
   const todos = [
     { text: 'Buy groceries', date: '2022-10-01' },
@@ -260,7 +258,7 @@ export default TodoList;
 #### **Explanation:**
 
 - In this case, we concatenate the `text` and `date` properties to form a unique key for each todo item. As long as the combination of `text` and `date` is guaranteed to be unique, this will work as a valid key.
-  
+
   **However, make sure the combination of properties is actually unique.** If two items have the same combination of `text` and `date`, this can still lead to issues.
 
 ---
@@ -271,7 +269,7 @@ If your data structure is more complex, you might need to come up with your own 
 
 #### **Example: Custom Key Generation**
 
-```jsx
+```js
 const TodoList = () => {
   const todos = [
     { userId: 1, text: 'Buy groceries' },
@@ -341,8 +339,8 @@ React keys should be **stable** and **unique**. The goal is to uniquely identify
 
 Consider the following dynamic list of items:
 
-```jsx
-const items = ['Apple', 'Banana', 'Cherry'];
+```js
+const items = ["Apple", "Banana", "Cherry"];
 
 function ItemList() {
   return (
@@ -361,17 +359,17 @@ If you add or remove an item from the list or reorder them, React will have trou
 
 Instead of using the **index** as the key, use a **unique identifier** for each item, such as an **ID** that is guaranteed to remain constant even when the list changes.
 
-```jsx
+```js
 const items = [
-  { id: 1, name: 'Apple' },
-  { id: 2, name: 'Banana' },
-  { id: 3, name: 'Cherry' }
+  { id: 1, name: "Apple" },
+  { id: 2, name: "Banana" },
+  { id: 3, name: "Cherry" },
 ];
 
 function ItemList() {
   return (
     <ul>
-      {items.map(item => (
+      {items.map((item) => (
         <li key={item.id}>{item.name}</li>
       ))}
     </ul>
@@ -404,26 +402,26 @@ To add an item at the start of the list, we typically use the `unshift` method (
 
 #### Example Code
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const ItemList = () => {
   const [items, setItems] = useState([
-    { id: 1, name: 'Apple' },
-    { id: 2, name: 'Banana' },
-    { id: 3, name: 'Cherry' }
+    { id: 1, name: "Apple" },
+    { id: 2, name: "Banana" },
+    { id: 3, name: "Cherry" },
   ]);
 
   const addItemAtStart = () => {
-    const newItem = { id: 4, name: 'Orange' };
-    setItems([newItem, ...items]);  // Adds item at the start
+    const newItem = { id: 4, name: "Orange" };
+    setItems([newItem, ...items]); // Adds item at the start
   };
 
   return (
     <div>
       <button onClick={addItemAtStart}>Add Item at Start</button>
       <ul>
-        {items.map(item => (
+        {items.map((item) => (
           <li key={item.id}>{item.name}</li>
         ))}
       </ul>
@@ -436,30 +434,30 @@ const ItemList = () => {
 
 - **Adding Item at Start**: We add an item at the beginning by creating a new array where we put the new item at the start using the spread operator `...items`. This way, the new item is placed before the existing items.
 - **Keys**: Each list item uses a unique `id` as the key. This is important for React to correctly identify each item when the list changes.
-  
+
 ### 2. **Adding an Item in the Middle of the List**
 
 To add an item in the middle, we can find the position where we want to insert the item and use the `slice` method to create a new array with the item inserted at that specific index.
 
 #### Example Code
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const ItemList = () => {
   const [items, setItems] = useState([
-    { id: 1, name: 'Apple' },
-    { id: 2, name: 'Banana' },
-    { id: 3, name: 'Cherry' }
+    { id: 1, name: "Apple" },
+    { id: 2, name: "Banana" },
+    { id: 3, name: "Cherry" },
   ]);
 
   const addItemAtMiddle = () => {
-    const newItem = { id: 4, name: 'Mango' };
-    const middleIndex = Math.floor(items.length / 2);  // Find middle index
+    const newItem = { id: 4, name: "Mango" };
+    const middleIndex = Math.floor(items.length / 2); // Find middle index
     const newItems = [
-      ...items.slice(0, middleIndex),  // Items before middle
-      newItem,  // New item
-      ...items.slice(middleIndex)  // Items after middle
+      ...items.slice(0, middleIndex), // Items before middle
+      newItem, // New item
+      ...items.slice(middleIndex), // Items after middle
     ];
     setItems(newItems);
   };
@@ -468,7 +466,7 @@ const ItemList = () => {
     <div>
       <button onClick={addItemAtMiddle}>Add Item at Middle</button>
       <ul>
-        {items.map(item => (
+        {items.map((item) => (
           <li key={item.id}>{item.name}</li>
         ))}
       </ul>
@@ -488,26 +486,26 @@ Adding an item at the end of the list is the simplest operation. You can use the
 
 #### Example Code
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const ItemList = () => {
   const [items, setItems] = useState([
-    { id: 1, name: 'Apple' },
-    { id: 2, name: 'Banana' },
-    { id: 3, name: 'Cherry' }
+    { id: 1, name: "Apple" },
+    { id: 2, name: "Banana" },
+    { id: 3, name: "Cherry" },
   ]);
 
   const addItemAtEnd = () => {
-    const newItem = { id: 4, name: 'Grapes' };
-    setItems([...items, newItem]);  // Adds item at the end
+    const newItem = { id: 4, name: "Grapes" };
+    setItems([...items, newItem]); // Adds item at the end
   };
 
   return (
     <div>
       <button onClick={addItemAtEnd}>Add Item at End</button>
       <ul>
-        {items.map(item => (
+        {items.map((item) => (
           <li key={item.id}>{item.name}</li>
         ))}
       </ul>

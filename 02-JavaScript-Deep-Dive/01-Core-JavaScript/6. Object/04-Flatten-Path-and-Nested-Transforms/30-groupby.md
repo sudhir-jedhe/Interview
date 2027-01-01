@@ -19,9 +19,8 @@ function groupBy(collection, iteratee) {
   }
 
   // Determine how to resolve the grouping key
-  const getKey = typeof iteratee === 'function' 
-    ? iteratee 
-    : (item) => item?.[iteratee];
+  const getKey =
+    typeof iteratee === "function" ? iteratee : (item) => item?.[iteratee];
 
   return collection.reduce((result, item) => {
     // Resolve the key for the current item
@@ -36,7 +35,6 @@ function groupBy(collection, iteratee) {
     return result;
   }, {});
 }
-
 ```
 
 ---
@@ -51,29 +49,31 @@ type KeySelector<T, K extends PropertyKey> = (item: T) => K;
  */
 function groupBy<T, K extends PropertyKey>(
   collection: T[],
-  iteratee: KeySelector<T, K> | keyof T
+  iteratee: KeySelector<T, K> | keyof T,
 ): Record<K, T[]> {
   if (!Array.isArray(collection) || collection.length === 0) {
     return {} as Record<K, T[]>;
   }
 
-  const getKey: KeySelector<T, K> = 
-    typeof iteratee === 'function'
+  const getKey: KeySelector<T, K> =
+    typeof iteratee === "function"
       ? iteratee
       : (item: T) => item[iteratee] as unknown as K;
 
-  return collection.reduce((acc, item) => {
-    const key = getKey(item);
+  return collection.reduce(
+    (acc, item) => {
+      const key = getKey(item);
 
-    if (!acc[key]) {
-      acc[key] = [];
-    }
-    acc[key].push(item);
+      if (!acc[key]) {
+        acc[key] = [];
+      }
+      acc[key].push(item);
 
-    return acc;
-  }, {} as Record<K, T[]>);
+      return acc;
+    },
+    {} as Record<K, T[]>,
+  );
 }
-
 ```
 
 ---
@@ -90,20 +90,19 @@ console.log(groupBy(numbers, Math.floor));
 //   '4': [4.2, 4.8],
 //   '6': [6.1, 6.3]
 // }
-
 ```
 
 #### 2. Grouping by Object Property String
 
 ```javascript
 const users = [
-  { name: 'Alice', role: 'admin' },
-  { name: 'Bob', role: 'user' },
-  { name: 'Charlie', role: 'admin' },
-  { name: 'David', role: 'user' }
+  { name: "Alice", role: "admin" },
+  { name: "Bob", role: "user" },
+  { name: "Charlie", role: "admin" },
+  { name: "David", role: "user" },
 ];
 
-console.log(groupBy(users, 'role'));
+console.log(groupBy(users, "role"));
 // Output:
 // {
 //   admin: [
@@ -115,22 +114,20 @@ console.log(groupBy(users, 'role'));
 //     { name: 'David', role: 'user' }
 //   ]
 // }
-
 ```
 
 #### 3. Dynamic Property Computation (e.g., length or condition)
 
 ```javascript
-const words = ['one', 'two', 'three', 'four', 'five'];
+const words = ["one", "two", "three", "four", "five"];
 
-console.log(groupBy(words, 'length'));
+console.log(groupBy(words, "length"));
 // Output:
 // {
 //   '3': ['one', 'two'],
 //   '5': ['three'],
 //   '4': ['four', 'five']
 // }
-
 ```
 
 ---
@@ -147,7 +144,6 @@ const inventory = [
 ];
 
 const result = Object.groupBy(inventory, ({ type }) => type);
-
 ```
 
 This is a clean, production-grade custom implementation of `groupBy`. Supporting both property keys and selector functions gives it the same ergonomic feel as Lodash's `_.groupBy`, and pointing out native `Object.groupBy` rounds out modern runtime options nicely.
@@ -172,7 +168,6 @@ return collection.reduce((result, item) => {
   result[key].push(item);
   return result;
 }, Object.create(null));
-
 ```
 
 ---
@@ -186,18 +181,16 @@ const objKey = { id: 1 };
 const items = [{ meta: objKey, val: "A" }];
 
 // Object.groupBy coerces objKey to "[object Object]" string:
-Object.groupBy(items, item => item.meta); 
+Object.groupBy(items, (item) => item.meta);
 // Output: { "[object Object]": [...] }
-
 ```
 
 If you need to group items using **complex object references, numbers without string coercion, or Booleans as keys**, ECMAScript also provides **`Map.groupBy()`**:
 
 ```javascript
 // Preserves exact key identities (including Objects/Maps as keys)
-const mapResult = Map.groupBy(items, item => item.meta);
+const mapResult = Map.groupBy(items, (item) => item.meta);
 console.log(mapResult.get(objKey)); // [{ meta: { id: 1 }, val: "A" }]
-
 ```
 
 ---
@@ -219,27 +212,25 @@ Using function overloading provides complete, strict type inference for both str
 // Overload 1: Property Key string
 function groupBy<T, K extends keyof T>(
   collection: T[],
-  iteratee: K
+  iteratee: K,
 ): Record<T[K] & PropertyKey, T[]>;
 
 // Overload 2: Callback function
 function groupBy<T, K extends PropertyKey>(
   collection: T[],
-  iteratee: (item: T) => K
+  iteratee: (item: T) => K,
 ): Record<K, T[]>;
 
 // Implementation
-function groupBy<T>(
-  collection: T[],
-  iteratee: any
-): Record<PropertyKey, T[]> {
+function groupBy<T>(collection: T[], iteratee: any): Record<PropertyKey, T[]> {
   if (!Array.isArray(collection) || collection.length === 0) {
     return Object.create(null);
   }
 
-  const getKey = typeof iteratee === 'function'
-    ? iteratee
-    : (item: T) => item[iteratee as keyof T];
+  const getKey =
+    typeof iteratee === "function"
+      ? iteratee
+      : (item: T) => item[iteratee as keyof T];
 
   return collection.reduce((acc, item) => {
     const key = getKey(item);
@@ -248,7 +239,6 @@ function groupBy<T>(
     return acc;
   }, Object.create(null));
 }
-
 ```
 
 ---
@@ -272,7 +262,7 @@ Here is the complete guide and solution for LeetCode #2631: **Group By** (enhanc
  * @param {Function} fn - Function that returns a string key for each array element.
  * @return {Object} An object where keys are the output of fn(item) and values are arrays of grouped items.
  */
-Array.prototype.groupBy = function(fn) {
+Array.prototype.groupBy = function (fn) {
   const result = {};
 
   for (let i = 0; i < this.length; i++) {
@@ -287,7 +277,6 @@ Array.prototype.groupBy = function(fn) {
 
   return result;
 };
-
 ```
 
 ---
@@ -299,19 +288,18 @@ Array.prototype.groupBy = function(fn) {
 Iterates directly over elements of `this`:
 
 ```javascript
-Array.prototype.groupBy = function(fn) {
+Array.prototype.groupBy = function (fn) {
   const result = {};
 
   for (const item of this) {
     const key = fn(item);
-    
+
     // Use nullish coalescing assignment if supported or standard conditional
     (result[key] ??= []).push(item);
   }
 
   return result;
 };
-
 ```
 
 #### 2. Using `Array.prototype.reduce()` (Functional Approach)
@@ -319,7 +307,7 @@ Array.prototype.groupBy = function(fn) {
 Reduces the array into an object accumulator:
 
 ```javascript
-Array.prototype.groupBy = function(fn) {
+Array.prototype.groupBy = function (fn) {
   return this.reduce((acc, item) => {
     const key = fn(item);
     if (!acc[key]) {
@@ -329,7 +317,6 @@ Array.prototype.groupBy = function(fn) {
     return acc;
   }, {});
 };
-
 ```
 
 ---
@@ -339,11 +326,7 @@ Array.prototype.groupBy = function(fn) {
 #### Example 1: Grouping Objects by Property ID
 
 ```javascript
-const array = [
-  { id: "1" },
-  { id: "1" },
-  { id: "2" }
-];
+const array = [{ id: "1" }, { id: "1" }, { id: "2" }];
 const fn = (item) => item.id;
 
 console.log(array.groupBy(fn));
@@ -352,7 +335,6 @@ console.log(array.groupBy(fn));
 //   "1": [{ id: "1" }, { id: "1" }],
 //   "2": [{ id: "2" }]
 // }
-
 ```
 
 #### Example 2: Grouping Numbers by Condition
@@ -367,7 +349,6 @@ console.log(array.groupBy(fn));
 //   "true": [6, 7, 8, 9, 10],
 //   "false": [1, 2, 3, 4, 5]
 // }
-
 ```
 
 #### Example 3: Empty Array Edge Case
@@ -376,7 +357,6 @@ console.log(array.groupBy(fn));
 const array = [];
 console.log(array.groupBy((x) => x));
 // Output: {}
-
 ```
 
 ---
@@ -410,7 +390,6 @@ Under the ECMAScript 2024 specification (`Array.prototype.groupBy` / `Object.gro
 
 ```javascript
 const obj = Object.create(null);
-
 ```
 
 #### Why did TC39 mandate a null-prototype dictionary?
@@ -421,7 +400,7 @@ If you group an array of items where a group key happens to be `"toString"`, `"c
 
 ```javascript
 // The legacy reduce approach fails on reserved names:
-const items = [{ role: 'admin' }, { role: 'toString' }];
+const items = [{ role: "admin" }, { role: "toString" }];
 
 const byRole = items.reduce((acc, item) => {
   (acc[item.role] ??= []).push(item);
@@ -431,7 +410,6 @@ const byRole = items.reduce((acc, item) => {
 // acc['toString'] is NOT undefined initially—it's Object.prototype.toString!
 // Calling (acc['toString'] ??= []).push(...) throws:
 // TypeError: acc.toString.push is not a function
-
 ```
 
 By returning a null-prototype object (`[[Prototype]]: null`), `Object.groupBy` guarantees that every single property key is purely user-defined data, with zero prototype pollution or built-in collisions.
@@ -463,20 +441,18 @@ Because TypeScript does not have an expressive primitive type for a null-prototy
 
 ```typescript
 Object.hasOwn(grouped, "paid"); // Safe, works on null-prototype objects
-
 ```
 
 1. **Use the `in` operator:**
 
 ```typescript
 "paid" in grouped; // Evaluates correctly
-
 ```
 
 1. **When keys aren't strings or symbols:** Use `Map.groupBy(items, callback)`. It returns a genuine `Map` instance:
 
-* Retains complex key references (objects, functions, dates, booleans, numbers).
-* Provides clean API methods: `.has(key)`, `.get(key)`, and iterator methods (`.keys()`, `.entries()`).
+- Retains complex key references (objects, functions, dates, booleans, numbers).
+- Provides clean API methods: `.has(key)`, `.get(key)`, and iterator methods (`.keys()`, `.entries()`).
 
 Show how to write a custom TypeScript type for null-prototype objects that strips Object.prototype methods.
 
@@ -491,7 +467,6 @@ First, capture every property and method key present on the global `Object` inte
 ```typescript
 type ObjectProtoKeys = keyof Object;
 // Resolves to: "constructor" | "toString" | "toLocaleString" | "valueOf" | "hasOwnProperty" | "isPrototypeOf" | "propertyIsEnumerable"
-
 ```
 
 ---
@@ -510,7 +485,6 @@ export type NullProtoRecord<K extends PropertyKey, V> = {
 } & {
   [P in ObjectProtoKeys]?: never;
 };
-
 ```
 
 ---
@@ -522,11 +496,10 @@ Now you can create a safe wrapper (or override the global declaration) to return
 ```typescript
 function safeGroupBy<K extends PropertyKey, T>(
   items: Iterable<T>,
-  keySelector: (item: T, index: number) => K
+  keySelector: (item: T, index: number) => K,
 ): NullProtoRecord<K, T[]> {
   return Object.groupBy(items, keySelector) as NullProtoRecord<K, T[]>;
 }
-
 ```
 
 ---
@@ -540,7 +513,7 @@ type Order = { id: number; status: "pending" | "paid" | "shipped" };
 
 const orders: Order[] = [
   { id: 1, status: "paid" },
-  { id: 2, status: "pending" }
+  { id: 2, status: "pending" },
 ];
 
 const grouped = safeGroupBy(orders, (o) => o.status);
@@ -557,8 +530,7 @@ grouped.toString();
 
 // ✅ Safe inspection methods remain clean:
 Object.hasOwn(grouped, "paid"); // OK
-"paid" in grouped;             // OK
-
+"paid" in grouped; // OK
 ```
 
 ---
@@ -573,13 +545,12 @@ declare global {
   interface ObjectConstructor {
     groupBy<K extends PropertyKey, T>(
       items: Iterable<T>,
-      keySelector: (item: T, index: number) => K
+      keySelector: (item: T, index: number) => K,
     ): { [P in K]?: T[] } & { [P in keyof Object]?: never };
   }
 }
 
 export {};
-
 ```
 
 With this in place, any invocation of `Object.groupBy()` immediately triggers a TypeScript compilation error if code attempts to call `.hasOwnProperty()`, `.toString()`, or `.valueOf()` directly on the returned object.
@@ -606,7 +577,6 @@ interface MapConstructor {
     keySelector: (item: T, index: number) => K,
   ): Map<K, T[]>;
 }
-
 ```
 
 ---
@@ -614,7 +584,7 @@ interface MapConstructor {
 ### Key Structural Differences
 
 | Feature                 | `Object.groupBy`                                | `Map.groupBy`                                                        |
-| ----------------------- | ----------------------------------------------- | -------------------------------------------------------------------- |
+| ----------------------- | ----------------------------------------------- | -------------------------------------------------------------------- | -------- | --------------------------------------------------------------------- |
 | **Key Type Constraint** | `K extends PropertyKey` (`string                | number                                                               | symbol`) | Any type `K` (objects, DOM nodes, dates, booleans, functions, tuples) |
 | **Return Type**         | `Partial<Record<K, T[]>>`                       | `Map<K, T[]>`                                                        |
 | **Key Coercion**        | Coerces every non-symbol key to a string        | Preserves value identity (`SameValueZero` equality) without coercion |
@@ -633,7 +603,6 @@ const a = { id: 1 };
 const b = { id: 2 };
 
 // In Object.groupBy, both keys become "[object Object]" and overwrite each other!
-
 ```
 
 `Map.groupBy` uses the **SameValueZero** equality algorithm (the same check used by `Set` and `Map`). It preserves direct object references as distinct keys.
@@ -657,14 +626,13 @@ const staff: Employee[] = [
 const staffByDept = Map.groupBy(staff, (emp) => emp.dept);
 
 // Retrieval by object reference:
-const engTeam = staffByDept.get(engineering); 
+const engTeam = staffByDept.get(engineering);
 // => [{ id: 1, name: "Alice", ... }, { id: 3, name: "Charlie", ... }]
 
 // Safe checking:
 if (staffByDept.has(design)) {
   console.log(`Design count: ${staffByDept.get(design)!.length}`);
 }
-
 ```
 
 #### 2. Grouping by Non-String Primitives (e.g., Booleans, Dates, Regex)
@@ -685,7 +653,6 @@ const categorized = Map.groupBy(requests, (req) => req.latencyMs > 100);
 
 const slowRequests: NetworkRequest[] = categorized.get(true) ?? [];
 const fastRequests: NetworkRequest[] = categorized.get(false) ?? [];
-
 ```
 
 ---
@@ -706,7 +673,6 @@ const grouped = Map.groupBy(metrics, (m) => ({ day: m.date }));
 
 // Every lookup returns undefined because the key reference differs!
 grouped.get({ day: "2026-11-01" }); // undefined
-
 ```
 
 To look up items by complex structures, either:
@@ -717,22 +683,19 @@ To look up items by complex structures, either:
 ```typescript
 const grouped = Map.groupBy(metrics, (m) => m.date);
 grouped.get("2026-11-01"); // Returns array correctly
-
 ```
 
 ```js
-
 const { even: evenArray = [], odd: oddArray = [] } = Object.groupBy(
   Array.from({ length: 5 }, (_, i) => i),
   (i) => {
     const type = i % 2 === 0 ? "even" : "odd";
     console.log(type, i);
     return type;
-  }
+  },
 );
 
 console.log({ evenArray, oddArray });
-
 ```
 
 # **groupBy.md – JavaScript and TypeScript Interview Guide**
@@ -755,9 +718,7 @@ The most important interview topics are prototype safety, key coercion, TypeScri
 ```javascript
 function groupBy(collection, iteratee) {
   const getKey =
-    typeof iteratee === "function"
-      ? iteratee
-      : (item) => item?.[iteratee];
+    typeof iteratee === "function" ? iteratee : (item) => item?.[iteratee];
 
   return collection.reduce((result, item, index) => {
     const key = getKey(item, index);
@@ -776,7 +737,7 @@ const users = [
   { name: "Alice", role: "admin" },
   { name: "Bob", role: "user" },
   { name: "Charlie", role: "admin" },
-  { name: "David", role: "user" }
+  { name: "David", role: "user" },
 ];
 
 console.log(groupBy(users, "role"));
@@ -819,10 +780,7 @@ Output:
 ```javascript
 const numbers = [1, 2, 3, 4, 5, 6, 7, 8];
 
-const result = groupBy(
-  numbers,
-  (num) => num % 2 === 0 ? "even" : "odd"
-);
+const result = groupBy(numbers, (num) => (num % 2 === 0 ? "even" : "odd"));
 
 console.log(result);
 ```
@@ -852,10 +810,7 @@ console.log(result.toString);
 Now consider grouping by `"toString"`:
 
 ```javascript
-const items = [
-  { role: "admin" },
-  { role: "toString" }
-];
+const items = [{ role: "admin" }, { role: "toString" }];
 
 const result = items.reduce((acc, item) => {
   (acc[item.role] ??= []).push(item);
@@ -886,7 +841,7 @@ const items = [
   { role: "admin" },
   { role: "toString" },
   { role: "constructor" },
-  { role: "__proto__" }
+  { role: "__proto__" },
 ];
 
 const grouped = groupBy(items, "role");
@@ -921,10 +876,10 @@ function groupBy(collection, fn) {
 
 Advantages:
 
-* Easy to read.
-* No repeated accumulator object creation.
-* Supports early validation or custom logic.
-* Linear traversal.
+- Easy to read.
+- No repeated accumulator object creation.
+- Supports early validation or custom logic.
+- Linear traversal.
 
 For the LeetCode problem, the expected callback-based implementation is usually sufficient.
 
@@ -937,13 +892,10 @@ const inventory = [
   { name: "Asparagus", type: "vegetable", quantity: 5 },
   { name: "Bananas", type: "fruit", quantity: 0 },
   { name: "Goat", type: "meat", quantity: 23 },
-  { name: "Carrots", type: "vegetable", quantity: 12 }
+  { name: "Carrots", type: "vegetable", quantity: 12 },
 ];
 
-const grouped = Object.groupBy(
-  inventory,
-  (item) => item.type
-);
+const grouped = Object.groupBy(inventory, (item) => item.type);
 
 console.log(grouped);
 ```
@@ -967,20 +919,17 @@ Output:
 
 ### **Important behavior**
 
-* The callback receives `(element, index)`.
-* The return value becomes the group key.
-* Non-symbol keys are converted to strings.
-* Symbol keys remain symbols.
-* The returned object has a null prototype.
-* Original elements are placed into groups; they are not cloned.
+- The callback receives `(element, index)`.
+- The return value becomes the group key.
+- Non-symbol keys are converted to strings.
+- Symbol keys remain symbols.
+- The returned object has a null prototype.
+- Original elements are placed into groups; they are not cloned.
 
 ### **The **`hasOwnProperty`** trap**
 
 ```javascript
-const grouped = Object.groupBy(
-  ["paid", "pending", "paid"],
-  (status) => status
-);
+const grouped = Object.groupBy(["paid", "pending", "paid"], (status) => status);
 
 console.log(grouped.paid);
 // ["paid", "paid"]
@@ -996,7 +945,7 @@ Use:
 
 ```javascript
 Object.hasOwn(grouped, "paid"); // true
-"paid" in grouped;              // true
+"paid" in grouped; // true
 ```
 
 `Object.hasOwn()` is generally preferable because it checks only own properties and works with null-prototype objects.
@@ -1010,9 +959,8 @@ Both methods group elements, but their key handling is different.
 Object result
 
 ```javascript
-const grouped = Object.groupBy(
-  [1, 2, 3, 4],
-  n => n % 2 === 0 ? "even" : "odd"
+const grouped = Object.groupBy([1, 2, 3, 4], (n) =>
+  n % 2 === 0 ? "even" : "odd",
 );
 
 console.log(grouped.even);
@@ -1024,10 +972,7 @@ console.log(grouped.even);
 Map result
 
 ```javascript
-const grouped = Map.groupBy(
-  [1, 2, 3, 4],
-  n => n % 2 === 0
-);
+const grouped = Map.groupBy([1, 2, 3, 4], (n) => n % 2 === 0);
 
 console.log(grouped.get(true));
 // [2, 4]
@@ -1052,13 +997,10 @@ const design = { id: 2, name: "Design" };
 const employees = [
   { name: "Alice", department: engineering },
   { name: "Bob", department: design },
-  { name: "Charlie", department: engineering }
+  { name: "Charlie", department: engineering },
 ];
 
-const grouped = Map.groupBy(
-  employees,
-  employee => employee.department
-);
+const grouped = Map.groupBy(employees, (employee) => employee.department);
 
 console.log(grouped.get(engineering));
 // Alice and Charlie
@@ -1071,13 +1013,10 @@ With `Object.groupBy()`, object keys are converted to property keys. Two ordinar
 ```javascript
 const metrics = [
   { date: "2026-11-01", value: 10 },
-  { date: "2026-11-01", value: 20 }
+  { date: "2026-11-01", value: 20 },
 ];
 
-const grouped = Map.groupBy(
-  metrics,
-  item => ({ date: item.date })
-);
+const grouped = Map.groupBy(metrics, (item) => ({ date: item.date }));
 
 console.log(grouped.size); // 2
 
@@ -1092,7 +1031,7 @@ Each callback creates a new object reference. `Map` compares object keys by iden
 If you want to group by date, return the date string:
 
 ```javascript
-const grouped = Map.groupBy(metrics, item => item.date);
+const grouped = Map.groupBy(metrics, (item) => item.date);
 
 console.log(grouped.get("2026-11-01"));
 // Both metric objects
@@ -1118,19 +1057,19 @@ type PropertyKey = string | number | symbol;
 // Grouping by a property
 function groupBy<T, K extends keyof T>(
   collection: readonly T[],
-  iteratee: K
+  iteratee: K,
 ): Partial<Record<Extract<T[K], PropertyKey>, T[]>>;
 
 // Grouping by a callback
 function groupBy<T, K extends PropertyKey>(
   collection: readonly T[],
-  iteratee: (item: T, index: number) => K
+  iteratee: (item: T, index: number) => K,
 ): Partial<Record<K, T[]>>;
 
 // Implementation
 function groupBy<T>(
   collection: readonly T[],
-  iteratee: keyof T | ((item: T, index: number) => PropertyKey)
+  iteratee: keyof T | ((item: T, index: number) => PropertyKey),
 ): Record<PropertyKey, T[]> {
   const result = Object.create(null) as Record<PropertyKey, T[]>;
 
@@ -1138,7 +1077,7 @@ function groupBy<T>(
     const key =
       typeof iteratee === "function"
         ? iteratee(item, index)
-        : item[iteratee] as PropertyKey;
+        : (item[iteratee] as PropertyKey);
 
     (result[key] ??= []).push(item);
   });
@@ -1159,7 +1098,7 @@ type User = {
 const users: User[] = [
   { id: 1, name: "Alice", role: "admin" },
   { id: 2, name: "Bob", role: "user" },
-  { id: 3, name: "Charlie", role: "admin" }
+  { id: 3, name: "Charlie", role: "admin" },
 ];
 
 const byRole = groupBy(users, "role");
@@ -1167,8 +1106,8 @@ const byRole = groupBy(users, "role");
 const admins = byRole.admin;
 // User[] | undefined
 
-const byIdParity = groupBy(users, user =>
-  user.id % 2 === 0 ? "even" : "odd"
+const byIdParity = groupBy(users, (user) =>
+  user.id % 2 === 0 ? "even" : "odd",
 );
 ```
 
@@ -1183,7 +1122,7 @@ This is a subtle TypeScript question from your notes.
 Native `Object.groupBy()` returns a null-prototype object, but TypeScript's standard return type is approximately:
 
 ```typescript
-Partial<Record<K, T[]>>
+Partial<Record<K, T[]>>;
 ```
 
 The type system does not accurately express the absence of `Object.prototype` methods.
@@ -1191,10 +1130,7 @@ The type system does not accurately express the absence of `Object.prototype` me
 For example:
 
 ```typescript
-const grouped = Object.groupBy(
-  ["paid", "pending"],
-  status => status
-);
+const grouped = Object.groupBy(["paid", "pending"], (status) => status);
 
 grouped.hasOwnProperty("paid");
 // TypeScript may allow this.
@@ -1220,10 +1156,7 @@ has a significant problem.
 Suppose `"toString"` is a legitimate grouping key:
 
 ```typescript
-const grouped = Object.groupBy(
-  ["toString", "paid"],
-  status => status
-);
+const grouped = Object.groupBy(["toString", "paid"], (status) => status);
 ```
 
 The type now conflicts with the valid `"toString"` group because it declares that property as `never`.
@@ -1235,10 +1168,7 @@ It also does not provide a universally reliable representation of JavaScript pro
 Keep the runtime implementation correct and use safe access methods:
 
 ```typescript
-const grouped = Object.groupBy(
-  orders,
-  order => order.status
-);
+const grouped = Object.groupBy(orders, (order) => order.status);
 
 if (Object.hasOwn(grouped, "paid")) {
   const paidOrders = grouped.paid;
@@ -1250,14 +1180,14 @@ If your project needs stronger API boundaries, expose helper functions instead o
 ```typescript
 function hasGroup<K extends PropertyKey, T>(
   groups: Partial<Record<K, T[]>>,
-  key: K
+  key: K,
 ): boolean {
   return Object.hasOwn(groups, key);
 }
 
 function getGroup<K extends PropertyKey, T>(
   groups: Partial<Record<K, T[]>>,
-  key: K
+  key: K,
 ): T[] {
   return groups[key] ?? [];
 }
@@ -1301,27 +1231,23 @@ type Employee = {
 
 const engineering: Department = {
   id: 1,
-  name: "Engineering"
+  name: "Engineering",
 };
 
 const design: Department = {
   id: 2,
-  name: "Design"
+  name: "Design",
 };
 
 const employees: Employee[] = [
   { id: 1, name: "Alice", department: engineering },
   { id: 2, name: "Bob", department: design },
-  { id: 3, name: "Charlie", department: engineering }
+  { id: 3, name: "Charlie", department: engineering },
 ];
 
-const grouped = Map.groupBy(
-  employees,
-  employee => employee.department
-);
+const grouped = Map.groupBy(employees, (employee) => employee.department);
 
-const engineeringTeam: Employee[] =
-  grouped.get(engineering) ?? [];
+const engineeringTeam: Employee[] = grouped.get(engineering) ?? [];
 
 console.log(engineeringTeam);
 ```
@@ -1329,7 +1255,7 @@ console.log(engineeringTeam);
 TypeScript infers:
 
 ```typescript
-Map<Department, Employee[]>
+Map<Department, Employee[]>;
 ```
 
 Notice that the lookup uses the same `engineering` object reference.
@@ -1341,7 +1267,7 @@ The challenge asks you to implement a grouping method using a callback.
 ### **Simple solution**
 
 ```javascript
-Array.prototype.groupBy = function(fn) {
+Array.prototype.groupBy = function (fn) {
   const result = Object.create(null);
 
   for (let i = 0; i < this.length; i++) {
@@ -1357,13 +1283,9 @@ Array.prototype.groupBy = function(fn) {
 ### **Example 1: Group by ID**
 
 ```javascript
-const array = [
-  { id: "1" },
-  { id: "1" },
-  { id: "2" }
-];
+const array = [{ id: "1" }, { id: "1" }, { id: "2" }];
 
-const result = array.groupBy(item => item.id);
+const result = array.groupBy((item) => item.id);
 
 console.log(result);
 ```
@@ -1387,9 +1309,7 @@ Output:
 ```javascript
 const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-const result = array.groupBy(
-  num => num % 2 === 0 ? "even" : "odd"
-);
+const result = array.groupBy((num) => (num % 2 === 0 ? "even" : "odd"));
 
 console.log(result);
 ```
@@ -1425,9 +1345,7 @@ Output:
 ```javascript
 const array = [1, , 3];
 
-console.log(
-  Object.groupBy(array, value => String(value))
-);
+console.log(Object.groupBy(array, (value) => String(value)));
 ```
 
 The array iterator visits the empty slot as `undefined`, so the result includes an `"undefined"` group.
@@ -1445,17 +1363,14 @@ const orders = [
   { id: 1, customer: "Alex", status: "paid" },
   { id: 2, customer: "John", status: "pending" },
   { id: 3, customer: "David", status: "paid" },
-  { id: 4, customer: "Sarah", status: "cancelled" }
+  { id: 4, customer: "Sarah", status: "cancelled" },
 ];
 ```
 
 You need separate sections for Paid, Pending, and Cancelled orders.
 
 ```javascript
-const groupedOrders = Object.groupBy(
-  orders,
-  order => order.status
-);
+const groupedOrders = Object.groupBy(orders, (order) => order.status);
 
 console.log(groupedOrders.paid);
 console.log(groupedOrders.pending);
@@ -1464,22 +1379,22 @@ console.log(groupedOrders.cancelled);
 
 In React:
 
-```jsx
+```js
 function OrderDashboard({ orders }) {
   const groupedOrders = React.useMemo(
-    () => Object.groupBy(orders, order => order.status),
-    [orders]
+    () => Object.groupBy(orders, (order) => order.status),
+    [orders],
   );
 
   return (
     <>
       <h2>Paid Orders</h2>
-      {(groupedOrders.paid ?? []).map(order => (
+      {(groupedOrders.paid ?? []).map((order) => (
         <p key={order.id}>{order.customer}</p>
       ))}
 
       <h2>Pending Orders</h2>
-      {(groupedOrders.pending ?? []).map(order => (
+      {(groupedOrders.pending ?? []).map((order) => (
         <p key={order.id}>{order.customer}</p>
       ))}
     </>
@@ -1509,13 +1424,13 @@ The overall grouping complexity is **O(N)**, assuming the callback and key opera
 
 ## **Final revision checklist**
 
-* `reduce()` – build groups in one traversal.
-* `Object.create(null)` – avoid inherited property collisions.
-* `Object.hasOwn()` – safely check group existence.
-* `Object.groupBy()` – modern object-based grouping.
-* `Map.groupBy()` – grouping with arbitrary keys.
-* `Partial<Record<K, T[]>>` – represent potentially missing groups in TypeScript.
-* `SameValueZero` – understand Map key equality.
-* `O(N)` – average grouping time complexity.
+- `reduce()` – build groups in one traversal.
+- `Object.create(null)` – avoid inherited property collisions.
+- `Object.hasOwn()` – safely check group existence.
+- `Object.groupBy()` – modern object-based grouping.
+- `Map.groupBy()` – grouping with arbitrary keys.
+- `Partial<Record<K, T[]>>` – represent potentially missing groups in TypeScript.
+- `SameValueZero` – understand Map key equality.
+- `O(N)` – average grouping time complexity.
 
 **My recommendation for interviews:** First write the `reduce()` implementation, then explain why a null-prototype accumulator is safer. Finally, compare `Object.groupBy()` with `Map.groupBy()`. That progression demonstrates both fundamentals and modern JavaScript knowledge.

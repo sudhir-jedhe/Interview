@@ -19,19 +19,19 @@ Use `navigator.sendBeacon` (with a `fetch` fallback with `keepalive: true`) to e
 
 ```typescript
 // reportWebVitals.ts
-import { onCLS, onINP, onLCP, onFCP, onTTFB, type Metric } from 'web-vitals';
+import { onCLS, onINP, onLCP, onFCP, onTTFB, type Metric } from "web-vitals";
 
 function sendToAnalytics(metric: Metric) {
   const body = JSON.stringify({
-    name: metric.name,        // e.g. 'LCP', 'INP', 'CLS'
-    value: metric.value,      // Numeric value (ms or score)
-    rating: metric.rating,    // 'good' | 'needs-improvement' | 'poor'
-    delta: metric.delta,      // Change since last reported value
-    id: metric.id,            // Unique ID for the metric instance
+    name: metric.name, // e.g. 'LCP', 'INP', 'CLS'
+    value: metric.value, // Numeric value (ms or score)
+    rating: metric.rating, // 'good' | 'needs-improvement' | 'poor'
+    delta: metric.delta, // Change since last reported value
+    id: metric.id, // Unique ID for the metric instance
     navigationType: metric.navigationType, // 'navigate' | 'reload' | 'back-forward'
   });
 
-  const url = '/api/vitals';
+  const url = "/api/vitals";
 
   // sendBeacon ensures payload delivery during page unload
   if (navigator.sendBeacon) {
@@ -39,8 +39,8 @@ function sendToAnalytics(metric: Metric) {
   } else {
     fetch(url, {
       body,
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       keepalive: true,
     });
   }
@@ -53,10 +53,9 @@ export function reportWebVitals(onPerfEntry = sendToAnalytics) {
   onINP(onPerfEntry); // Interaction to Next Paint
 
   // Additional Diagnostics
-  onFCP(onPerfEntry);  // First Contentful Paint
+  onFCP(onPerfEntry); // First Contentful Paint
   onTTFB(onPerfEntry); // Time to First Byte
 }
-
 ```
 
 ---
@@ -65,7 +64,7 @@ export function reportWebVitals(onPerfEntry = sendToAnalytics) {
 
 Call the reporter once at your application's entry point (`main.tsx` / `index.js`).
 
-```tsx
+```js
 // main.tsx (Vite / CRA)
 import React from 'react';
 import ReactDOM from 'react-dom/client';
@@ -92,15 +91,15 @@ reportWebVitals();
 If you use Google Analytics (`gtag`), forward the metrics directly as custom events:
 
 ```typescript
-import { onCLS, onINP, onLCP, onFCP, onTTFB, type Metric } from 'web-vitals';
+import { onCLS, onINP, onLCP, onFCP, onTTFB, type Metric } from "web-vitals";
 
 function sendToGoogleAnalytics({ name, delta, value, id, rating }: Metric) {
   // Ensure gtag is loaded on window
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', name, {
-      event_category: 'Web Vitals',
+  if (typeof window.gtag === "function") {
+    window.gtag("event", name, {
+      event_category: "Web Vitals",
       // Google Analytics metrics must be integers
-      value: Math.round(name === 'CLS' ? delta * 1000 : delta),
+      value: Math.round(name === "CLS" ? delta * 1000 : delta),
       event_label: id,
       metric_rating: rating,
       metric_value: value,
@@ -116,7 +115,6 @@ export function initGAWebVitals() {
   onFCP(sendToGoogleAnalytics);
   onTTFB(sendToGoogleAnalytics);
 }
-
 ```
 
 ---
@@ -125,12 +123,12 @@ export function initGAWebVitals() {
 
 If you are using **Next.js**, the `web-vitals` library is already integrated natively:
 
-* **App Router:**
+- **App Router:**
 
-```tsx
+```js
 // app/_components/WebVitals.tsx
-'use client';
-import { useReportWebVitals } from 'next/web-vitals';
+"use client";
+import { useReportWebVitals } from "next/web-vitals";
 
 export function WebVitals() {
   useReportWebVitals((metric) => {
@@ -139,10 +137,9 @@ export function WebVitals() {
   });
   return null;
 }
-
 ```
 
-*(Include `<WebVitals/>` inside your root `app/layout.tsx`)*
+_(Include `<WebVitals/>` inside your root `app/layout.tsx`)_
 
 ---
 

@@ -6,7 +6,7 @@ The component below renders a user profile card with four different visual state
 
 ## Starting point (the anti-pattern)
 
-```jsx
+```js
 function ProfileCard({ status, error, hasPermission, user }) {
   return (
     <div className="card">
@@ -37,7 +37,7 @@ This is hard to scan (four states nested three ternaries deep), and the trailing
 
 ## Refactored solution
 
-```jsx
+```js
 function ProfileCard({ status, error, hasPermission, user }) {
   if (status === "loading") {
     return (
@@ -75,11 +75,19 @@ function LoadingState() {
 }
 
 function ErrorState({ message }) {
-  return <div className="error">Something went wrong: {message ?? "Unknown error"}</div>;
+  return (
+    <div className="error">
+      Something went wrong: {message ?? "Unknown error"}
+    </div>
+  );
 }
 
 function LockedState() {
-  return <div className="locked">You don't have permission to view this profile.</div>;
+  return (
+    <div className="locked">
+      You don't have permission to view this profile.
+    </div>
+  );
 }
 
 function ProfileView({ user }) {
@@ -103,5 +111,5 @@ function ProfileView({ user }) {
 
 ## Things to watch out for
 
-- Early returns work well here because each state is *mutually exclusive* and each one fully replaces the UI. If states could combine (e.g., "loading" AND "has a warning banner"), early returns alone wouldn't fit — you'd need to compose independent pieces instead of branching to a single return.
+- Early returns work well here because each state is _mutually exclusive_ and each one fully replaces the UI. If states could combine (e.g., "loading" AND "has a warning banner"), early returns alone wouldn't fit — you'd need to compose independent pieces instead of branching to a single return.
 - Don't over-extract — a two-branch ternary (`isOpen ? <A /> : <B />`) is usually fine as-is; the refactor is worth it once you're nesting three or more conditions, not for every single conditional in the codebase.

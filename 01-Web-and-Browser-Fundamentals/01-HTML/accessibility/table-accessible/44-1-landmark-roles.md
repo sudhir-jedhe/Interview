@@ -2,7 +2,7 @@
 
 Used to identify major page sections.
 
-```jsx
+```js
 <header role="banner">
   Header
 </header>
@@ -31,5 +31,4 @@ Used to identify major page sections.
 | `search`        | Search region   |
 | `complementary` | Sidebar         |
 
-***
-
+---

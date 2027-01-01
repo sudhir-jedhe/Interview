@@ -260,7 +260,6 @@ In your explanation, you provided this test case:
 
 ```javascript
 const phoneNumber = parsePhoneNumber("+44 20 7946 0958");
-
 ```
 
 Your code output was listed as `+44 (20) 794-60958`.
@@ -271,7 +270,6 @@ In your code, `localNumber` is extracted using a hardcoded fixed length of 7 dig
 
 ```javascript
 localNumber = numericString.substring(numericString.length - 7);
-
 ```
 
 In `+44 20 7946 0958`:
@@ -322,20 +320,20 @@ function parseAndFormatPhone(phoneNumber) {
     {
       code: "1",
       rule: /^1(\d{3})(\d{3})(\d{4})$/,
-      format: "+1 ($1) $2-$3"
+      format: "+1 ($1) $2-$3",
     },
     // UK (+44 London/Major Cities): +44 XX XXXX XXXX
     {
       code: "44",
       rule: /^44(\d{2})(\d{4})(\d{4})$/,
-      format: "+44 $1 $2 $3"
+      format: "+44 $1 $2 $3",
     },
     // India (+91): +91 XXXXX-XXXXX
     {
       code: "91",
       rule: /^91(\d{5})(\d{5})$/,
-      format: "+91 $1-$2"
-    }
+      format: "+91 $1-$2",
+    },
   ];
 
   // 3. Match against known rules
@@ -346,16 +344,13 @@ function parseAndFormatPhone(phoneNumber) {
   }
 
   // 4. Fallback for generic international numbers: +CCC XXXX...
-  return cleaned.startsWith("+") 
-    ? `+${digitsOnly}` 
-    : digitsOnly;
+  return cleaned.startsWith("+") ? `+${digitsOnly}` : digitsOnly;
 }
 
 // --- Verification ---
-console.log(parseAndFormatPhone("+1 (555) 555-5555"));  // "+1 (555) 555-5555"
-console.log(parseAndFormatPhone("+44 20 7946 0958"));   // "+44 20 7946 0958" (Correct!)
-console.log(parseAndFormatPhone("+91 9876543210"));     // "+91 98765-43210"
-
+console.log(parseAndFormatPhone("+1 (555) 555-5555")); // "+1 (555) 555-5555"
+console.log(parseAndFormatPhone("+44 20 7946 0958")); // "+44 20 7946 0958" (Correct!)
+console.log(parseAndFormatPhone("+91 9876543210")); // "+91 98765-43210"
 ```
 
 ---
@@ -381,89 +376,102 @@ Here is a complete, reusable vanilla JavaScript solution that handles real-time 
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Real-Time Phone Number Mask</title>
-  <style>
-    body { font-family: system-ui, sans-serif; padding: 20px; }
-    .input-group { display: flex; flex-direction: column; gap: 6px; max-width: 300px; }
-    input { padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px; }
-  </style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Real-Time Phone Number Mask</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        padding: 20px;
+      }
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-width: 300px;
+      }
+      input {
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="input-group">
+      <label for="phone">Phone Number (US/Canada)</label>
+      <input
+        type="tel"
+        id="phone"
+        placeholder="(555) 555-5555"
+        autocomplete="tel"
+        maxlength="14"
+      />
+    </div>
 
-  <div class="input-group">
-    <label for="phone">Phone Number (US/Canada)</label>
-    <input 
-      type="tel" 
-      id="phone" 
-      placeholder="(555) 555-5555" 
-      autocomplete="tel"
-      maxlength="14"
-    />
-  </div>
+    <script>
+      /**
+       * Real-time phone masking helper
+       * @param {HTMLInputElement} inputEl - Target input element
+       * @param {string} template - Mask template ('X' represents a digit)
+       */
+      function createPhoneMask(inputEl, template = "(XXX) XXX-XXXX") {
+        const format = (value) => {
+          // 1. Extract raw digits only
+          const digits = value.replace(/\D/g, "");
+          let formatted = "";
+          let digitIndex = 0;
 
-  <script>
-    /**
-     * Real-time phone masking helper
-     * @param {HTMLInputElement} inputEl - Target input element
-     * @param {string} template - Mask template ('X' represents a digit)
-     */
-    function createPhoneMask(inputEl, template = "(XXX) XXX-XXXX") {
-      
-      const format = (value) => {
-        // 1. Extract raw digits only
-        const digits = value.replace(/\D/g, "");
-        let formatted = "";
-        let digitIndex = 0;
+          // 2. Map raw digits onto template slots ('X')
+          for (let i = 0; i < template.length; i++) {
+            if (digitIndex >= digits.length) break;
 
-        // 2. Map raw digits onto template slots ('X')
-        for (let i = 0; i < template.length; i++) {
-          if (digitIndex >= digits.length) break;
-
-          if (template[i] === "X") {
-            formatted += digits[digitIndex];
-            digitIndex++;
-          } else {
-            formatted += template[i];
+            if (template[i] === "X") {
+              formatted += digits[digitIndex];
+              digitIndex++;
+            } else {
+              formatted += template[i];
+            }
           }
-        }
 
-        return formatted;
-      };
+          return formatted;
+        };
 
-      // Handle typing and pasting
-      inputEl.addEventListener("input", (e) => {
-        const cursorPosition = inputEl.selectionStart;
-        const previousValue = inputEl.value;
-        const formattedValue = format(previousValue);
+        // Handle typing and pasting
+        inputEl.addEventListener("input", (e) => {
+          const cursorPosition = inputEl.selectionStart;
+          const previousValue = inputEl.value;
+          const formattedValue = format(previousValue);
 
-        inputEl.value = formattedValue;
+          inputEl.value = formattedValue;
 
-        // Adjust cursor position so it doesn't jump to the end unnecessarily
-        if (e.inputType === "deleteContentBackward") {
-          inputEl.setSelectionRange(cursorPosition, cursorPosition);
-        }
+          // Adjust cursor position so it doesn't jump to the end unnecessarily
+          if (e.inputType === "deleteContentBackward") {
+            inputEl.setSelectionRange(cursorPosition, cursorPosition);
+          }
+        });
+
+        // Expose a helper to extract raw unmasked digits for form submission/API
+        return {
+          getUnmaskedValue: () => inputEl.value.replace(/\D/g, ""),
+        };
+      }
+
+      // Attach to element
+      const phoneInput = document.getElementById("phone");
+      const mask = createPhoneMask(phoneInput);
+
+      // Demonstration of unmasked value access
+      phoneInput.addEventListener("blur", () => {
+        console.log(
+          "Unmasked E.164-compatible digits:",
+          mask.getUnmaskedValue(),
+        );
       });
-
-      // Expose a helper to extract raw unmasked digits for form submission/API
-      return {
-        getUnmaskedValue: () => inputEl.value.replace(/\D/g, "")
-      };
-    }
-
-    // Attach to element
-    const phoneInput = document.getElementById("phone");
-    const mask = createPhoneMask(phoneInput);
-
-    // Demonstration of unmasked value access
-    phoneInput.addEventListener("blur", () => {
-      console.log("Unmasked E.164-compatible digits:", mask.getUnmaskedValue());
-    });
-  </script>
-</body>
+    </script>
+  </body>
 </html>
-
 ```
 
 ---
@@ -493,19 +501,19 @@ If you need your input field to dynamically shift masks based on country selecti
 
 ```javascript
 const masks = {
-  US: "(XXX) XXX-XXXX",       // 10 digits
-  UK: "XXXX XXXXXX",         // 10 digits
-  IN: "XXXXX-XXXXX",         // 10 digits
-  INTL: "+X XXX XXX XXXX"    // Generic international
+  US: "(XXX) XXX-XXXX", // 10 digits
+  UK: "XXXX XXXXXX", // 10 digits
+  IN: "XXXXX-XXXXX", // 10 digits
+  INTL: "+X XXX XXX XXXX", // Generic international
 };
 
 function applyDynamicMask(inputEl, countryCode) {
   const template = masks[countryCode] || masks.US;
-  
+
   // Re-apply formatting with new country template
   const rawDigits = inputEl.value.replace(/\D/g, "");
   inputEl.maxLength = template.length;
-  
+
   // Format existing digits with new mask
   let formatted = "";
   let dIdx = 0;
@@ -518,12 +526,11 @@ function applyDynamicMask(inputEl, countryCode) {
   }
   inputEl.value = formatted;
 }
-
 ```
 
 Managing caret position during mid-string edits is the hardest part of building a custom input mask. When a user inserts or deletes a character in the middle of a string, inserting formatting characters (like `(`, `)`, `-`, or spaces) shifts string indices. If you don't calculate caret displacement, the browser defaults to placing the cursor at the very end of the string or jumping unpredictably.
 
-To manage the caret position precisely, you must calculate **how many raw digits existed before the caret *before* formatting** and map the caret to the **corresponding position *after* formatting**.
+To manage the caret position precisely, you must calculate **how many raw digits existed before the caret _before_ formatting** and map the caret to the **corresponding position _after_ formatting**.
 
 ---
 
@@ -547,7 +554,6 @@ Here is a vanilla JavaScript implementation featuring caret position synchroniza
  * @param {string} template - Mask template ('X' represents a raw digit slot)
  */
 function attachCaretManagedMask(input, template = "(XXX) XXX-XXXX") {
-  
   // Format raw digits based on the template
   function format(digits) {
     let formatted = "";
@@ -598,7 +604,11 @@ function attachCaretManagedMask(input, template = "(XXX) XXX-XXXX") {
     if (inputType === "deleteContentBackward") {
       const charJustDeleted = rawVal[selectionStart];
       // If we deleted a non-digit, decrease digit count to consume the digit to the left
-      if (charJustDeleted && /\D/.test(charJustDeleted) && digitsBeforeCaret > 0) {
+      if (
+        charJustDeleted &&
+        /\D/.test(charJustDeleted) &&
+        digitsBeforeCaret > 0
+      ) {
         digitsBeforeCaret--;
       }
     }
@@ -614,7 +624,10 @@ function attachCaretManagedMask(input, template = "(XXX) XXX-XXXX") {
     input.value = formattedVal;
 
     // Skip static formatting characters immediately following caret position
-    while (newCaretPos < formattedVal.length && /\D/.test(formattedVal[newCaretPos])) {
+    while (
+      newCaretPos < formattedVal.length &&
+      /\D/.test(formattedVal[newCaretPos])
+    ) {
       // Exception: Don't skip if we are backspacing
       if (inputType === "deleteContentBackward") break;
       newCaretPos++;
@@ -623,7 +636,6 @@ function attachCaretManagedMask(input, template = "(XXX) XXX-XXXX") {
     input.setSelectionRange(newCaretPos, newCaretPos);
   });
 }
-
 ```
 
 ---
@@ -656,7 +668,7 @@ function attachCaretManagedMask(input, template = "(XXX) XXX-XXXX") {
 
 Handling caret positions in controlled input masks within frameworks like React or Vue is notoriously difficult.
 
-Because React and Vue re-render asynchronously—and because updating state schedules a DOM update that runs *after* the browser’s native input event—the browser will natively reset the caret to the end of the input field during state reconciliation.
+Because React and Vue re-render asynchronously—and because updating state schedules a DOM update that runs _after_ the browser’s native input event—the browser will natively reset the caret to the end of the input field during state reconciliation.
 
 To prevent caret jumps, you must **synchronize the caret position manually immediately after DOM mutations occur** (using `useLayoutEffect` / `flushSync` in React or `nextTick` in Vue).
 
@@ -666,7 +678,7 @@ To prevent caret jumps, you must **synchronize the caret position manually immed
 
 In React, standard `useEffect` runs asynchronously after the paint, causing visual flickering or delayed jumps. `useLayoutEffect` executes synchronously **after DOM mutations but before the browser paints**, making it the ideal place to update `selectionStart` and `selectionEnd`.
 
-```tsx
+```js
 import React, { useState, useRef, useLayoutEffect } from "react";
 
 const PHONE_MASK = "(XXX) XXX-XXXX";
@@ -674,7 +686,7 @@ const PHONE_MASK = "(XXX) XXX-XXXX";
 export const MaskedPhoneInput = () => {
   const [value, setValue] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  
+
   // Track caret location target across renders
   const caretTargetRef = useRef<number | null>(null);
 
@@ -709,10 +721,10 @@ export const MaskedPhoneInput = () => {
     const input = e.target;
     const rawValue = input.value;
     const selectionStart = input.selectionStart || 0;
-    
+
     // Count how many raw digits exist to the left of cursor BEFORE formatting
     const digitsBeforeCaret = rawValue.slice(0, selectionStart).replace(/\D/g, "").length;
-    
+
     const formatted = format(rawValue.replace(/\D/g, ""));
     let newCaretPos = calculateCaretPos(formatted, digitsBeforeCaret);
 
@@ -756,7 +768,7 @@ In Vue 3, two-way data binding (`v-model`) triggers component re-renders. To upd
 
 ```vue
 <script setup>
-import { ref, nextTick } from 'vue';
+import { ref, nextTick } from "vue";
 
 const PHONE_MASK = "(XXX) XXX-XXXX";
 const value = ref("");
@@ -793,7 +805,9 @@ const handleInput = (event) => {
   const selectionStart = input.selectionStart || 0;
 
   // Count raw digits prior to cursor position
-  const digitsBeforeCaret = rawValue.slice(0, selectionStart).replace(/\D/g, "").length;
+  const digitsBeforeCaret = rawValue
+    .slice(0, selectionStart)
+    .replace(/\D/g, "").length;
 
   const formatted = format(rawValue.replace(/\D/g, ""));
   let newCaretPos = calculateCaretPos(formatted, digitsBeforeCaret);
@@ -823,7 +837,6 @@ const handleInput = (event) => {
     placeholder="(555) 555-5555"
   />
 </template>
-
 ```
 
 ---
@@ -844,7 +857,7 @@ Packaging input mask logic into reusable abstractions simplifies forms and isola
 
 A React custom hook can manage the unmasked value, formatted value, event handlers, and `useLayoutEffect` caret positioning internally, returning props you can directly spread onto any `<input />`.
 
-```tsx
+```js
 import { useState, useRef, useLayoutEffect, ChangeEvent } from "react";
 
 interface UseMaskOptions {
@@ -931,7 +944,7 @@ export function useMask({ mask, defaultValue = "" }: UseMaskOptions) {
 
 ### Usage in React
 
-```tsx
+```js
 export function PhoneForm() {
   const phoneMask = useMask({ mask: "(XXX) XXX-XXXX" });
 
@@ -973,7 +986,11 @@ function formatDigits(rawDigits: string, template: string): string {
   return formatted;
 }
 
-function calculateCaretPos(formatted: string, targetDigits: number, mask: string): number {
+function calculateCaretPos(
+  formatted: string,
+  targetDigits: number,
+  mask: string,
+): number {
   if (targetDigits === 0) return Math.max(0, mask.indexOf("X"));
   let count = 0;
   for (let i = 0; i < formatted.length; i++) {
@@ -994,11 +1011,16 @@ export const vMask: Directive<HTMLInputElement, string> = {
       const rawVal = input.value;
       const selectionStart = input.selectionStart || 0;
 
-      const digitsBeforeCaret = rawVal.slice(0, selectionStart).replace(/\D/g, "").length;
+      const digitsBeforeCaret = rawVal
+        .slice(0, selectionStart)
+        .replace(/\D/g, "").length;
       const formatted = formatDigits(rawVal.replace(/\D/g, ""), mask);
 
       let newCaretPos = calculateCaretPos(formatted, digitsBeforeCaret, mask);
-      while (newCaretPos < formatted.length && /\D/.test(formatted[newCaretPos])) {
+      while (
+        newCaretPos < formatted.length &&
+        /\D/.test(formatted[newCaretPos])
+      ) {
         newCaretPos++;
       }
 
@@ -1017,15 +1039,14 @@ export const vMask: Directive<HTMLInputElement, string> = {
     el.addEventListener("input", handleInput);
   },
 };
-
 ```
 
 ### Usage in Vue 3
 
 ```vue
 <script setup>
-import { ref } from 'vue';
-import { vMask } from './vMask';
+import { ref } from "vue";
+import { vMask } from "./vMask";
 
 const phone = ref("");
 </script>
@@ -1033,16 +1054,15 @@ const phone = ref("");
 <template>
   <div class="form-group">
     <!-- Attach directive with string mask passed as argument -->
-    <input 
-      v-model="phone" 
-      v-mask="'(XXX) XXX-XXXX'" 
-      type="tel" 
-      placeholder="(555) 555-5555" 
+    <input
+      v-model="phone"
+      v-mask="'(XXX) XXX-XXXX'"
+      type="tel"
+      placeholder="(555) 555-5555"
     />
     <p>Formatted Output: {{ phone }}</p>
   </div>
 </template>
-
 ```
 
 ---

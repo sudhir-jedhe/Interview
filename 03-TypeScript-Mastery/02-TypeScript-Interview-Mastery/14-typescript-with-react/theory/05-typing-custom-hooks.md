@@ -4,7 +4,7 @@ Custom hooks can return either a tuple (array-destructured, like `useState` itse
 
 ## Object returns: no special typing concerns
 
-```tsx
+```js
 interface UseToggleResult {
   isOn: boolean;
   toggle: () => void;
@@ -23,13 +23,13 @@ function useToggle(initial = false): UseToggleResult {
 const { isOn, toggle } = useToggle();
 ```
 
-Object returns work correctly with plain inference — TypeScript infers an object literal's shape directly from its properties, with no widening problem, because object property *order* is irrelevant to consumers (they destructure by name), and there's no positional-array semantics to lose.
+Object returns work correctly with plain inference — TypeScript infers an object literal's shape directly from its properties, with no widening problem, because object property _order_ is irrelevant to consumers (they destructure by name), and there's no positional-array semantics to lose.
 
 ## Tuple returns: the widening trap
 
 Mimicking `useState`'s `[value, setValue]` tuple style is common for hooks with exactly two closely related return values, but it has a subtle trap:
 
-```tsx
+```js
 // BROKEN: returns a plain array, not a tuple!
 function useToggleBroken(initial = false) {
   const [isOn, setIsOn] = useState(initial);
@@ -43,11 +43,11 @@ const [isOn, toggle] = useToggleBroken();
 // toggle: boolean | (() => void) -- WRONG, same union for both
 ```
 
-Without any hint, TypeScript applies best-common-type array inference (see `12-type-inference-assertions`) to the returned array literal, producing a single union type for *every* element, discarding which position held which specific type. Destructuring still works at runtime (JS doesn't care), but the static types are wrong and unhelpful — `toggle` is typed as possibly being a `boolean`, and calling `toggle()` would actually fail to compile because `boolean` isn't callable.
+Without any hint, TypeScript applies best-common-type array inference (see `12-type-inference-assertions`) to the returned array literal, producing a single union type for _every_ element, discarding which position held which specific type. Destructuring still works at runtime (JS doesn't care), but the static types are wrong and unhelpful — `toggle` is typed as possibly being a `boolean`, and calling `toggle()` would actually fail to compile because `boolean` isn't callable.
 
 **The fix: `as const`**
 
-```tsx
+```js
 function useToggle(initial = false) {
   const [isOn, setIsOn] = useState(initial);
   const toggle = () => setIsOn((prev) => !prev);
@@ -64,7 +64,7 @@ const [isOn, toggle] = useToggle();
 
 ## Explicit tuple type annotation (the alternative fix)
 
-```tsx
+```js
 function useToggle(initial = false): [boolean, () => void] {
   const [isOn, setIsOn] = useState(initial);
   const toggle = () => setIsOn((prev) => !prev);

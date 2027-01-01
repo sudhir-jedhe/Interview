@@ -36,15 +36,15 @@ Create a centralized OIDC manager configured with PKCE enabled (`response_type: 
 
 ```typescript
 // shell/src/auth/authService.ts
-import { UserManager, WebStorageStateStore, User } from 'oidc-client-ts';
+import { UserManager, WebStorageStateStore, User } from "oidc-client-ts";
 
 export const oidcConfig = {
-  authority: 'https://auth.example.com/realms/production', // Keycloak, Auth0, Okta
-  client_id: 'app-shell-spa',
+  authority: "https://auth.example.com/realms/production", // Keycloak, Auth0, Okta
+  client_id: "app-shell-spa",
   redirect_uri: `${window.location.origin}/auth/callback`,
   post_logout_redirect_uri: `${window.location.origin}/`,
-  response_type: 'code', // Mandates PKCE authorization code flow
-  scope: 'openid profile email offline_access',
+  response_type: "code", // Mandates PKCE authorization code flow
+  scope: "openid profile email offline_access",
   loadUserInfo: true,
   automaticSilentRenew: true,
   silent_redirect_uri: `${window.location.origin}/silent-renew.html`,
@@ -71,7 +71,6 @@ export async function getValidAccessToken(): Promise<string | null> {
   }
   return null;
 }
-
 ```
 
 ---
@@ -80,7 +79,7 @@ export async function getValidAccessToken(): Promise<string | null> {
 
 When the IdP redirects back to the SPA with the authorization `code` and `state`, the callback route exchanges the code using the stored PKCE code verifier and redirects the user back to their requested deep link.
 
-```tsx
+```js
 // shell/src/auth/AuthCallback.tsx
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -123,20 +122,19 @@ For background token refresh via hidden iframe without interrupting active user 
 <!-- shell/public/silent-renew.html -->
 <!DOCTYPE html>
 <html>
-<head>
-  <title>Silent Renewal</title>
-</head>
-<body>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/oidc-client-ts/3.0.1/oidc-client-ts.min.js"></script>
-  <script>
-    const userManager = new oidc.UserManager();
-    userManager.signinSilentCallback().catch(function (error) {
-      console.error('Silent renew callback error:', error);
-    });
-  </script>
-</body>
+  <head>
+    <title>Silent Renewal</title>
+  </head>
+  <body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/oidc-client-ts/3.0.1/oidc-client-ts.min.js"></script>
+    <script>
+      const userManager = new oidc.UserManager();
+      userManager.signinSilentCallback().catch(function (error) {
+        console.error("Silent renew callback error:", error);
+      });
+    </script>
+  </body>
 </html>
-
 ```
 
 ---
@@ -145,7 +143,7 @@ For background token refresh via hidden iframe without interrupting active user 
 
 The App Shell listens for OIDC lifecycle events (token expiration, user loaded, silent renew failures) and synchronizes with child MFEs using standard DOM events.
 
-```tsx
+```js
 // shell/src/auth/AuthProvider.tsx
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User } from 'oidc-client-ts';
@@ -243,14 +241,14 @@ export const useAuth = () => {
 
 Pass the session and token down from the shell to child micro-frontends through component props or a shared singleton store.
 
-```tsx
+```js
 // shell/src/App.tsx
-import React, { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { AuthProvider, useAuth } from './auth/AuthProvider';
-import { AuthCallback } from './auth/AuthCallback';
+import React, { lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider, useAuth } from "./auth/AuthProvider";
+import { AuthCallback } from "./auth/AuthCallback";
 
-const BillingRemote = lazy(() => import('billing_mfe/BillingApp'));
+const BillingRemote = lazy(() => import("billing_mfe/BillingApp"));
 
 function ShellRoutes() {
   const { user, accessToken, isLoading, login } = useAuth();
@@ -294,7 +292,6 @@ export function App() {
     </BrowserRouter>
   );
 }
-
 ```
 
 ---
@@ -305,7 +302,7 @@ Inside the child MFE, update outgoing API headers when the Shell broadcasts an `
 
 ```typescript
 // child-mfe/src/api/client.ts
-import axios from 'axios';
+import axios from "axios";
 
 let currentToken: string | null = null;
 
@@ -314,7 +311,7 @@ export const setChildAuthToken = (token: string | null) => {
 };
 
 export const apiClient = axios.create({
-  baseURL: '/api/v1',
+  baseURL: "/api/v1",
 });
 
 apiClient.interceptors.request.use((config) => {
@@ -329,24 +326,23 @@ apiClient.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       // Signal App Shell that token is invalid or revoked
-      window.dispatchEvent(new CustomEvent('auth:session-expired'));
+      window.dispatchEvent(new CustomEvent("auth:session-expired"));
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 // Listen for updated tokens from the Shell
-window.addEventListener('auth:token-refreshed', (e: Event) => {
+window.addEventListener("auth:token-refreshed", (e: Event) => {
   const { accessToken } = (e as CustomEvent).detail;
   setChildAuthToken(accessToken);
 });
-
 ```
 
 ---
 
 ### Security Checklist for PKCE in Micro-Frontends
 
-* **Strict Origin Whitelisting in IdP:** Configure the Identity Provider redirect URIs to point **exclusively** to the Shell's callback URL (e.g., `[https://app.example.com/auth/callback](https://app.example.com/auth/callback)`). Do not add child MFE asset CDNs as valid redirect URIs.
-* **Keep PKCE Verifier in `sessionStorage`:** `oidc-client-ts` stores the ephemeral PKCE `code_verifier` in `sessionStorage` by default, protecting it from cross-tab leaking while completing the redirect loop.
-* **Scope Down Child Access:** If MFEs talk to different backend services, consider having the App Shell or BFF issue bounded downstream audience tokens rather than giving all child MFEs global API access.
+- **Strict Origin Whitelisting in IdP:** Configure the Identity Provider redirect URIs to point **exclusively** to the Shell's callback URL (e.g., `[https://app.example.com/auth/callback](https://app.example.com/auth/callback)`). Do not add child MFE asset CDNs as valid redirect URIs.
+- **Keep PKCE Verifier in `sessionStorage`:** `oidc-client-ts` stores the ephemeral PKCE `code_verifier` in `sessionStorage` by default, protecting it from cross-tab leaking while completing the redirect loop.
+- **Scope Down Child Access:** If MFEs talk to different backend services, consider having the App Shell or BFF issue bounded downstream audience tokens rather than giving all child MFEs global API access.

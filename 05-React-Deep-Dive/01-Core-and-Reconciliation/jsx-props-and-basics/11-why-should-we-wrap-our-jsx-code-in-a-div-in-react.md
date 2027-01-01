@@ -10,7 +10,7 @@ React components **must** return a single root element. This means that if you w
 
 3. **JSX is Transpiled to `React.createElement` Calls**: JSX code is syntactic sugar for `React.createElement()` calls. When you write JSX like this:
 
-   ```jsx
+   ```js
    return (
      <div>
        <h1>Title</h1>
@@ -22,9 +22,11 @@ React components **must** return a single root element. This means that if you w
    It is transpiled to something like:
 
    ```js
-   return React.createElement('div', null, 
-     React.createElement('h1', null, 'Title'),
-     React.createElement('p', null, 'Some content')
+   return React.createElement(
+     "div",
+     null,
+     React.createElement("h1", null, "Title"),
+     React.createElement("p", null, "Some content"),
    );
    ```
 
@@ -32,7 +34,7 @@ React components **must** return a single root element. This means that if you w
 
    If you tried to return multiple sibling elements like this:
 
-   ```jsx
+   ```js
    return (
      <h1>Title</h1>
      <p>Some content</p>
@@ -48,7 +50,7 @@ While wrapping JSX elements in a `div` is a common practice, it can lead to extr
 1. **Fragments** (`<></>` or `React.Fragment`):
    React provides a special component called `Fragment` that lets you group multiple elements without adding an extra node to the DOM. Fragments are useful when you don't want to introduce an additional `div` or wrapper element:
 
-   ```jsx
+   ```js
    return (
      <>
        <h1>Title</h1>
@@ -62,11 +64,8 @@ While wrapping JSX elements in a `div` is a common practice, it can lead to extr
 2. **Array of Elements**:
    You can return an array of elements directly from a component, and React will automatically treat them as separate elements, but they still need a key if they are being rendered in a list:
 
-   ```jsx
-   return [
-     <h1 key="1">Title</h1>,
-     <p key="2">Some content</p>
-   ];
+   ```js
+   return [<h1 key="1">Title</h1>, <p key="2">Some content</p>];
    ```
 
    However, this approach is less commonly used than `Fragment`.
@@ -75,20 +74,15 @@ While wrapping JSX elements in a `div` is a common practice, it can lead to extr
 
 React components must return a **single element**, but this doesn't always mean you need to wrap everything in a `div`. You can use a `Fragment` to group multiple elements without adding extra nodes to the DOM. Wrapping in a `div` is a common practice for layout or styling purposes, but if it's unnecessary, using fragments or other solutions is often preferable to avoid unnecessary markup.
 
- ```jsx
-   return (
-     <h1 key="1">Title</h1>,
-     <p key="2">Some content</p>
-   );
+```js
+return ((<h1 key="1">Title</h1>), (<p key="2">Some content</p>));
+```
 
-   ```
-
-   ```js
-   import { jsx as _jsx } from "react/jsx-runtime";
-/*#__PURE__*/_jsx("h1", {
-  children: "Title"
+```js
+import { jsx as _jsx } from "react/jsx-runtime";
+/*#__PURE__*/ _jsx("h1", {
+  children: "Title",
 });
-
 ```
 
 ```js

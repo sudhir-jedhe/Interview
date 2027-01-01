@@ -50,8 +50,8 @@ export const callbackAtMostOnce = (callback) => {
 
 ```javascript
 export const callbackAtMostOnce = (callback) => {
-  if (typeof callback !== 'function') {
-    throw new Error('The provided callback must be a function');
+  if (typeof callback !== "function") {
+    throw new Error("The provided callback must be a function");
   }
 
   let called = false;
@@ -73,7 +73,7 @@ This ensures that the user is aware if they mistakenly pass something other than
 
 Your implementation works as intended: it ensures that the callback is invoked only once. You can optionally enhance it by returning the result of the callback or adding additional checks for invalid inputs. Otherwise, it's good to go!
 
-***********************
+---
 
 # `callbackLimitAtmostOnce.md`** – Execute a Callback Only Once**
 
@@ -96,7 +96,7 @@ This problem tests:
 function callbackAtMostOnce(callback) {
   let called = false;
 
-  return function(...args) {
+  return function (...args) {
     if (called) {
       return undefined;
     }
@@ -192,7 +192,7 @@ The returned function retains access to it even after `callbackAtMostOnce()` has
 function callbackAtMostOnce(callback) {
   let called = false;
 
-  return function() {
+  return function () {
     console.log("Called status:", called);
 
     if (called) return;
@@ -245,7 +245,7 @@ function callbackAtMostOnce(callback) {
 
   let called = false;
 
-  return function(...args) {
+  return function (...args) {
     if (called) {
       return undefined;
     }
@@ -263,9 +263,9 @@ Example:
 const user = {
   name: "John",
 
-  greet: callbackAtMostOnce(function(message) {
+  greet: callbackAtMostOnce(function (message) {
     return `${this.name}: ${message}`;
-  })
+  }),
 };
 
 console.log(user.greet("Hello"));
@@ -310,7 +310,7 @@ Incorrect implementation:
 function callbackAtMostOnce(callback) {
   let called = false;
 
-  return function(...args) {
+  return function (...args) {
     if (called) return;
 
     const result = callback(...args);
@@ -396,20 +396,17 @@ function callbackAtMostOnce(callback) {
 
 **Example 1: Prevent duplicate initialization**
 
-```jsx
+```js
 function App() {
   const initialize = React.useMemo(
-    () => callbackAtMostOnce(() => {
-      console.log("Application initialized");
-    }),
-    []
+    () =>
+      callbackAtMostOnce(() => {
+        console.log("Application initialized");
+      }),
+    [],
   );
 
-  return (
-    <button onClick={initialize}>
-      Initialize
-    </button>
-  );
+  return <button onClick={initialize}>Initialize</button>;
 }
 ```
 
@@ -418,13 +415,13 @@ This example retains the wrapper across renders. However, note that React Strict
 **Example 2: Prevent duplicate form submission**
 
 ```javascript
-const submitOnce = callbackAtMostOnce(async formData => {
+const submitOnce = callbackAtMostOnce(async (formData) => {
   return fetch("/api/submit", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
-    body: JSON.stringify(formData)
+    body: JSON.stringify(formData),
   });
 });
 ```
@@ -518,7 +515,7 @@ A closure allows the returned function to remember the `called` variable even af
 function callbackAtMostOnce(callback) {
   let called = false;
 
-  return function(...args) {
+  return function (...args) {
     if (called) return;
 
     called = true;
@@ -540,8 +537,8 @@ Example:
 const first = callbackAtMostOnce(() => console.log("First"));
 const second = callbackAtMostOnce(() => console.log("Second"));
 
-first();  // First
-first();  // Nothing
+first(); // First
+first(); // Nothing
 second(); // Second
 ```
 
@@ -592,7 +589,7 @@ Consider this implementation:
 function callbackAtMostOnce(callback) {
   let called = false;
 
-  return function() {
+  return function () {
     if (called) return;
 
     callback();
@@ -637,7 +634,7 @@ Correct implementation:
 function callbackAtMostOnce(callback) {
   let called = false;
 
-  return function() {
+  return function () {
     if (called) return;
 
     called = true;
@@ -695,7 +692,7 @@ A good implementation is:
 function callbackAtMostOnce(callback) {
   let called = false;
 
-  return function(...args) {
+  return function (...args) {
     if (called) return undefined;
 
     called = true;
@@ -711,9 +708,9 @@ Example:
 const user = {
   name: "John",
 
-  greet: callbackAtMostOnce(function(message) {
+  greet: callbackAtMostOnce(function (message) {
     console.log(`${this.name}: ${message}`);
-  })
+  }),
 };
 
 user.greet("Hello");
@@ -749,8 +746,8 @@ const limited = callbackAtMostOnce(async () => {
 const first = limited();
 const second = limited();
 
-console.log(first instanceof Promise);  // true
-console.log(second);                    // undefined
+console.log(first instanceof Promise); // true
+console.log(second); // undefined
 ```
 
 Output:
@@ -779,7 +776,7 @@ Use an in-flight guard:
 function preventConcurrentCalls(callback) {
   let inProgress = false;
 
-  return async function(...args) {
+  return async function (...args) {
     if (inProgress) return undefined;
 
     inProgress = true;
@@ -829,9 +826,9 @@ const response = await fetch("/api/payment", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
-    "Idempotency-Key": paymentRequestId
+    "Idempotency-Key": paymentRequestId,
   },
-  body: JSON.stringify(paymentDetails)
+  body: JSON.stringify(paymentDetails),
 });
 ```
 
@@ -855,7 +852,7 @@ function once(callback) {
     return callback.apply(this, args);
   }
 
-  wrapper.reset = function() {
+  wrapper.reset = function () {
     called = false;
   };
 
@@ -893,7 +890,7 @@ Note that this simple reset also works for asynchronous callbacks, but resetting
 
 A common approach is to use a state variable for the UI and a ref for an immediate synchronous guard.
 
-```jsx
+```js
 import { useRef, useState } from "react";
 
 function PaymentForm() {
@@ -908,7 +905,7 @@ function PaymentForm() {
 
     try {
       const response = await fetch("/api/payment", {
-        method: "POST"
+        method: "POST",
       });
 
       if (!response.ok) {
@@ -964,7 +961,7 @@ Incorrect implementation:
 function once(callback) {
   let called = false;
 
-  return function(...args) {
+  return function (...args) {
     if (called) return;
 
     const result = callback(...args);
@@ -984,7 +981,7 @@ Correct implementation:
 function once(callback) {
   let called = false;
 
-  return function(...args) {
+  return function (...args) {
     if (called) return;
 
     called = true;

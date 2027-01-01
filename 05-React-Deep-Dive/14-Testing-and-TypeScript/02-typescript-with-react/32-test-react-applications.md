@@ -135,7 +135,7 @@ You can pair RTL with either **Jest** or **Vitest** (the latter is heavily favor
 
 #### Example Component Test (`Button.test.jsx`)
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
@@ -175,7 +175,7 @@ When your React components fetch data from an API, your tests should mock those 
 - Use **`MSW (Mock Service Worker)`** to intercept network requests at the network level.
 - Or mock asynchronous states directly using `waitFor` or `findBy` queries from React Testing Library:
 
-```jsx
+```js
 import { render, screen, waitFor } from "@testing-library/react";
 import UserProfile from "./UserProfile";
 
@@ -259,7 +259,7 @@ In the modern React ecosystem, Jest is rarely used alone to test UI components. 
 
 Here is a standard example of how Jest is used alongside React Testing Library to test a simple counter component:
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Counter from "./Counter";
@@ -320,7 +320,7 @@ RTL provides the `screen` object, which acts as a global namespace to query the 
 
 Here is a typical example showing how React Testing Library is used alongside a test runner (like Jest or Vitest) and `user-event` to test an interactive login or submission form:
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import LoginForm from "./LoginForm";
@@ -380,7 +380,7 @@ Here is how to test a simple counter component that increments a number when a b
 
 #### 1. The Component (`Counter.jsx`)
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function Counter() {
@@ -397,7 +397,7 @@ export default function Counter() {
 
 #### 2. The Test File (`Counter.test.jsx`)
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect } from "vitest"; // or jest
@@ -464,7 +464,7 @@ Testing asynchronous code in React components—such as fetching data from an AP
 
 The `findBy` family of queries (like `findByRole` or `findByText`) automatically returns a promise that resolves when the element appears in the DOM. It includes a built-in timeout (defaulting to 1000ms), making it ideal for waiting on API responses.
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import UserProfile from "./UserProfile";
 
@@ -489,7 +489,7 @@ it("displays user data after loading", async () => {
 
 When you need to wait for multiple conditions or assert that something _changes_ over time (like a form submission success message), use the **`waitFor`** utility.
 
-```jsx
+```js
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import SettingsForm from "./SettingsForm";
@@ -582,7 +582,7 @@ afterAll(() => server.close());
 
 Your component code requires zero special test configurations; it simply fetches data like normal.
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import UserProfile from "./UserProfile";
 
@@ -612,7 +612,7 @@ export async function fetchUser() {
 
 #### 2. The Test File
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import { vi } from "vitest";
 import UserProfile from "./UserProfile";
@@ -638,7 +638,7 @@ it("renders user profile with mocked data", async () => {
 
 If you aren't using MSW and want a quick way to mock native browser `fetch` calls without creating external handler files, you can override `global.fetch` directly inside your test.
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import { vi } from "vitest";
 import UserProfile from "./UserProfile";
@@ -717,7 +717,7 @@ export default function useCounter(initialValue = 0) {
 
 To test this hook without building a dummy component manually, use `renderHook` and `act`:
 
-```jsx
+```js
 import { renderHook, act } from "@testing-library/react";
 import { describe, it, expect } from "vitest"; // or jest
 import useCounter from "./useCounter";
@@ -753,7 +753,7 @@ describe("useCounter Hook", () => {
 - **`act()`**: Any function call that triggers a state update or side effect inside a hook (like changing state or firing an effect) **must** be wrapped in `act(...)`. This ensures React flushes all state updates and rerenders before your assertions run.
 - **`rerender()`**: If your hook accepts arguments that change over time, `renderHook` returns a `rerender` function to test how your hook reacts to new inputs:
 
-```jsx
+```js
 const { result, rerender } = renderHook(({ step }) => useCounter(0, step), {
   initialProps: { step: 1 },
 });
@@ -764,7 +764,7 @@ rerender({ step: 5 });
 
 - **`wrapper` option**: If your custom hook relies on context providers (like Redux, Router, or a Theme Context), you can pass a wrapper component to `renderHook`:
 
-```jsx
+```js
 const { result } = renderHook(() => useAuth(), {
   wrapper: ({ children }) => <AuthProvider>{children}</AuthProvider>,
 });
@@ -802,7 +802,7 @@ Testing custom hooks in React is handled using the **`renderHook`** and **`act`*
 
 To test a custom hook, you call `renderHook`, pass a callback that invokes your hook, and inspect its return values via **`result.current`**. Any function that triggers a state update must be wrapped in **`act()`**.
 
-```jsx
+```js
 import { renderHook, act } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import useCounter from "./useCounter";
@@ -832,7 +832,7 @@ describe("useCounter Custom Hook", () => {
 
 If your custom hook accepts arguments or props that change over time, you can use the **`rerender`** function returned by `renderHook` to test how the hook responds to new inputs.
 
-```jsx
+```js
 import { renderHook, act } from "@testing-library/react";
 import useMultiplier from "./useMultiplier";
 
@@ -859,7 +859,7 @@ it("should update output when input argument changes", () => {
 
 Many custom hooks depend on React Context (e.g., `useAuth()`, `useTheme()`, or Redux hooks). You can supply a custom provider wrapper using the `wrapper` option in `renderHook`.
 
-```jsx
+```js
 import { renderHook, act } from "@testing-library/react";
 import { AuthProvider, useAuth } from "./AuthContext";
 
@@ -886,7 +886,7 @@ it("should access authentication context", async () => {
 
 If your custom hook performs asynchronous actions (like fetching data or handling timers), you can combine `act` with `waitFor` or asynchronous helper functions.
 
-```jsx
+```js
 import { renderHook, waitFor } from "@testing-library/react";
 import useUserData from "./useUserData";
 
@@ -935,7 +935,7 @@ For example, if a `<Parent>` component renders a `<Child>` component, shallow re
 
 Shallow rendering was heavily popularized by **Enzyme** (via its `shallow()` method) and the older `react-test-renderer/shallow` package.
 
-```jsx
+```js
 // Example using legacy Enzyme shallow rendering
 import { shallow } from "enzyme";
 import Parent from "./Parent";
@@ -994,7 +994,7 @@ When you run a snapshot test, Jest (or Vitest) renders your React component, ser
 
 ### Code Example (Using Jest / Vitest + React Testing Library)
 
-```jsx
+```js
 import { render } from "@testing-library/react";
 import { describe, it } from "vitest";
 import UserCard from "./UserCard";
@@ -1071,7 +1071,7 @@ The most straightforward approach is to wrap the component in your actual Contex
 
 #### 1. The Context and Component
 
-```jsx
+```js
 // ThemeContext.jsx
 import { createContext, useContext, useState } from "react";
 
@@ -1101,7 +1101,7 @@ export default function ThemedButton() {
 
 #### 2. Writing the Test (`ThemedButton.test.jsx`)
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect } from "vitest";
@@ -1143,7 +1143,7 @@ If your app relies heavily on context (such as Authentication, Themes, or Locali
 
 You can create a custom `render` wrapper function (often placed in a `test-utils.js` file) that automatically injects all global providers.
 
-```jsx
+```js
 // test-utils.jsx
 import { render } from "@testing-library/react";
 import { ThemeProvider } from "./ThemeContext";
@@ -1168,7 +1168,7 @@ export { customRender as render };
 
 Now, in your test files, you import `render` from your custom utility instead of `@testing-library/react`:
 
-```jsx
+```js
 import { render, screen } from "./test-utils";
 import ThemedButton from "./ThemedButton";
 
@@ -1184,7 +1184,7 @@ it("renders correctly with custom render utility", () => {
 
 If you want to test a component in isolation without using the real provider logic (or if you want to force a specific state like `isAuthenticated: true`), you can render the component using the raw Context Provider with a mocked value object:
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import { ThemeContext } from "./ThemeContext";
 import ThemedButton from "./ThemedButton";
@@ -1215,7 +1215,7 @@ The recommended approach—endorsed by the Redux team—is to create a **custom 
 
 Instead of repeating the `<Provider>` setup in every single test file, create a centralized utility file. This setup uses **Redux Toolkit (`configureStore`)**, but the same pattern applies to standard Redux.
 
-```jsx
+```js
 // test-utils.jsx
 import React from "react";
 import { render } from "@testing-library/react";
@@ -1255,7 +1255,7 @@ Now, use your custom `renderWithProviders` function inside your component test f
 
 #### 1. The Component (`Counter.jsx`)
 
-```jsx
+```js
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { increment, decrement } from "./counterSlice";
@@ -1276,7 +1276,7 @@ export default function Counter() {
 
 #### 2. The Test File (`Counter.test.jsx`)
 
-```jsx
+```js
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect } from "vitest";

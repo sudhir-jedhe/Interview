@@ -2,7 +2,7 @@ To implement a cricket score functionality as per your requirements, we can crea
 
 Here’s how you can implement it:
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const CricketScore = () => {
@@ -131,21 +131,15 @@ This version supports:
 - Stable keys.
 - Reset functionality.
 
-```jsx
-
+```js
 import React, { useState } from "react";
 
 const CricketScore = () => {
   const [balls, setBalls] = useState([]);
 
-  const legalBalls = balls.filter(
-    ball => ball.type === "NORMAL"
-  ).length;
+  const legalBalls = balls.filter((ball) => ball.type === "NORMAL").length;
 
-  const totalRuns = balls.reduce(
-    (total, ball) => total + ball.totalRuns,
-    0
-  );
+  const totalRuns = balls.reduce((total, ball) => total + ball.totalRuns, 0);
 
   const isOverComplete = legalBalls === 6;
 
@@ -159,13 +153,10 @@ const CricketScore = () => {
       ballNumber: legalBalls + 1,
       runs,
       type,
-      totalRuns:
-        type === "WIDE" || type === "NO_BALL"
-          ? runs + 1
-          : runs,
+      totalRuns: type === "WIDE" || type === "NO_BALL" ? runs + 1 : runs,
     };
 
-    setBalls(prev => [...prev, newBall]);
+    setBalls((prev) => [...prev, newBall]);
   };
 
   const handleReset = () => {
@@ -191,7 +182,7 @@ const CricketScore = () => {
         </thead>
 
         <tbody>
-          {balls.map(ball => (
+          {balls.map((ball) => (
             <tr key={ball.id}>
               <td>{ball.ballNumber}</td>
               <td>{ball.runs}</td>
@@ -205,7 +196,7 @@ const CricketScore = () => {
       <h3>Update Score</h3>
 
       <div>
-        {[0, 1, 2, 3, 4, 6].map(run => (
+        {[0, 1, 2, 3, 4, 6].map((run) => (
           <button
             key={run}
             disabled={isOverComplete}
@@ -232,21 +223,14 @@ const CricketScore = () => {
         </button>
       </div>
 
-      {isOverComplete && (
-        <h3>
-          Over Completed! Total Score: {totalRuns}
-        </h3>
-      )}
+      {isOverComplete && <h3>Over Completed! Total Score: {totalRuns}</h3>}
 
-      <button onClick={handleReset}>
-        Reset Over
-      </button>
+      <button onClick={handleReset}>Reset Over</button>
     </div>
   );
 };
 
 export default CricketScore;
-
 ```
 
 **Important cricket-rule simplification:** This example treats wides and no-balls as one extra run each, with no additional batter runs or penalty complexities. It also treats the entered runs as batter runs for normal deliveries. A complete scoring engine must handle byes, leg-byes, run-outs, penalty runs, and other dismissal rules.
@@ -264,7 +248,7 @@ setBalls([...balls, newBall]);
 Improved:
 
 ```javascript
-setBalls(prev => [...prev, newBall]);
+setBalls((prev) => [...prev, newBall]);
 ```
 
 The functional form calculates the new state from the latest queued state, which is safer when multiple updates are scheduled close together.
@@ -280,10 +264,7 @@ const [totalScore, setTotalScore] = useState(0);
 Instead:
 
 ```javascript
-const totalScore = balls.reduce(
-  (total, ball) => total + ball.totalRuns,
-  0
-);
+const totalScore = balls.reduce((total, ball) => total + ball.totalRuns, 0);
 ```
 
 This avoids maintaining two sources of truth.
@@ -293,13 +274,13 @@ This avoids maintaining two sources of truth.
 Avoid:
 
 ```html
-<tr key={index}>
+<tr key="{index}"></tr>
 ```
 
 Prefer:
 
 ```html
-<tr key={ball.id}>
+<tr key="{ball.id}"></tr>
 ```
 
 Stable keys help React correctly identify list items when entries are inserted, deleted, or reordered.

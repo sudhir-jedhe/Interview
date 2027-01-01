@@ -7,30 +7,22 @@
 ### CSS
 
 ```css
-.settings:has(
-  input:checked
-) {
+.settings:has(input:checked) {
   background: black;
   color: white;
 }
 ```
 
-***
+---
 
 # React Example
 
-```jsx
+```js
 <div className="settings">
-  <input
-    type="checkbox"
-    id="dark"
-  />
+  <input type="checkbox" id="dark" />
 
-  <label htmlFor="dark">
-    Dark Mode
-  </label>
+  <label htmlFor="dark">Dark Mode</label>
 </div>
 ```
 
-***
-
+---

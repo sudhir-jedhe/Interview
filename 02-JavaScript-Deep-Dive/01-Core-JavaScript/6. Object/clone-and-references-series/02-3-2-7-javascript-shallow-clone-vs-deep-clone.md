@@ -18,8 +18,8 @@ When you assign an object to another variable, JavaScript copies the reference v
 const user1 = {
   name: "Sudhir",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const user2 = user1;
@@ -27,10 +27,10 @@ const user2 = user1;
 user2.name = "Rahul";
 user2.address.city = "Mumbai";
 
-console.log(user1.name);          // Rahul
-console.log(user1.address.city);  // Mumbai
+console.log(user1.name); // Rahul
+console.log(user1.address.city); // Mumbai
 
-console.log(user1 === user2);     // true
+console.log(user1 === user2); // true
 ```
 
 **Why?**
@@ -47,7 +47,7 @@ Same object
 
 name: "Sudhir"
 
-address: 
+address:
 
 Conceptual diagram: both variables hold references to the same object.
 
@@ -65,8 +65,8 @@ const original = {
   age: 30,
   address: {
     city: "Pune",
-    country: "India"
-  }
+    country: "India",
+  },
 };
 
 const copy = { ...original };
@@ -126,8 +126,8 @@ For objects:
 const original = {
   name: "Sudhir",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const copy = { ...original };
@@ -160,8 +160,8 @@ The outer array is copied, but the nested array is shared.
 const original = {
   name: "Sudhir",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const copy = Object.assign({}, original);
@@ -221,9 +221,9 @@ const original = {
   age: 30,
   address: {
     city: "Pune",
-    country: "India"
+    country: "India",
   },
-  skills: ["React", "JavaScript"]
+  skills: ["React", "JavaScript"],
 };
 
 const copy = structuredClone(original);
@@ -283,10 +283,10 @@ There are several approaches, but they have different limitations.
 const original = {
   name: "Sudhir",
   address: {
-    city: "Pune"
+    city: "Pune",
   },
   skills: ["React", "JavaScript"],
-  createdAt: new Date()
+  createdAt: new Date(),
 };
 
 const copy = structuredClone(original);
@@ -341,9 +341,9 @@ const original = {
   name: "Sudhir",
   age: 30,
   address: {
-    city: "Pune"
+    city: "Pune",
   },
-  skills: ["React", "JavaScript"]
+  skills: ["React", "JavaScript"],
 };
 
 const copy = JSON.parse(JSON.stringify(original));
@@ -366,7 +366,7 @@ const original = {
   createdAt: new Date(),
   calculate: function () {},
   score: NaN,
-  balance: Infinity
+  balance: Infinity,
 };
 
 const copy = JSON.parse(JSON.stringify(original));
@@ -435,9 +435,9 @@ Example:
 const original = {
   name: "Sudhir",
   address: {
-    city: "Pune"
+    city: "Pune",
   },
-  skills: ["React", "JavaScript"]
+  skills: ["React", "JavaScript"],
 };
 
 const copy = deepClone(original);
@@ -470,7 +470,7 @@ Consider:
 
 ```js
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 user.self = user;
@@ -518,7 +518,7 @@ Test:
 
 ```js
 const original = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 original.self = original;
@@ -540,12 +540,12 @@ Because when the recursive function reaches `self`, it can find the already-crea
 
 ```js
 const address = {
-  city: "Pune"
+  city: "Pune",
 };
 
 const original = {
   home: address,
-  office: address
+  office: address,
 };
 
 const copy = deepClone(original);
@@ -585,12 +585,12 @@ const initialState = {
   customer: {
     name: "Sudhir",
     address: {
-      city: "Pune"
-    }
+      city: "Pune",
+    },
   },
   account: {
-    balance: 50000
-  }
+    balance: 50000,
+  },
 };
 ```
 
@@ -641,9 +641,9 @@ function updateCity() {
       ...previousState.customer,
       address: {
         ...previousState.customer.address,
-        city: "Mumbai"
-      }
-    }
+        city: "Mumbai",
+      },
+    },
   }));
 }
 ```
@@ -712,7 +712,7 @@ npm install immer
 
 Example:
 
-```jsx
+```js
 import { useState } from "react";
 import { produce } from "immer";
 
@@ -721,16 +721,16 @@ function CustomerProfile() {
     customer: {
       name: "Sudhir",
       address: {
-        city: "Pune"
-      }
-    }
+        city: "Pune",
+      },
+    },
   });
 
   const updateCity = () => {
     setState(
       produce((draft) => {
         draft.customer.address.city = "Mumbai";
-      })
+      }),
     );
   };
 
@@ -739,9 +739,7 @@ function CustomerProfile() {
       <h2>{state.customer.name}</h2>
       <p>{state.customer.address.city}</p>
 
-      <button onClick={updateCity}>
-        Update City
-      </button>
+      <button onClick={updateCity}>Update City</button>
     </div>
   );
 }
@@ -875,11 +873,11 @@ Object.assign uses a as the target, so it mutates and returns the same object.
 **Q4. What is the recommended way to update a nested React state property?**
 
 setState(prev => ({\
-  ...prev,\
-  user: {\
-    ...prev.user,\
-    city: "Mumbai"\
-  }\
+ ...prev,\
+ user: {\
+ ...prev.user,\
+ city: "Mumbai"\
+ }\
 }));
 
 Mutate prev.user.city
@@ -909,4 +907,3 @@ It always throws
 **Incorrect — value is omitted and amount becomes null**
 
 Undefined object properties are omitted; NaN serializes as null.
-

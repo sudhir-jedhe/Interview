@@ -1,6 +1,6 @@
 # What Does the "Container" Component Actually Control Here, and Is It Necessary?
 
-```jsx
+```js
 function UserListContainer() {
   const [users, setUsers] = useState([]);
   useEffect(() => {
@@ -10,7 +10,13 @@ function UserListContainer() {
 }
 
 function UserListView({ users }) {
-  return <ul>{users.map((u) => <li key={u.id}>{u.name}</li>)}</ul>;
+  return (
+    <ul>
+      {users.map((u) => (
+        <li key={u.id}>{u.name}</li>
+      ))}
+    </ul>
+  );
 }
 ```
 

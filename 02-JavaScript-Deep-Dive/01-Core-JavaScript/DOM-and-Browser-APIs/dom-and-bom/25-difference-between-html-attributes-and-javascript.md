@@ -186,7 +186,7 @@ Note that changing an attribute does not necessarily update every related proper
 
 In React, you generally work with DOM properties through controlled components.
 
-```jsx
+```js
 function Username() {
   const [name, setName] = useState("John");
 

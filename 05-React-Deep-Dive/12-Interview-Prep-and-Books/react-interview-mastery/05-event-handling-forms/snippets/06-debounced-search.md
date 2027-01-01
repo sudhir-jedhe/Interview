@@ -1,12 +1,12 @@
 # Snippet: Debouncing an input handler via useEffect cleanup
 
-```jsx
+```js
 function DebouncedSearch({ onSearch }) {
-  const [query, setQuery] = React.useState('');
+  const [query, setQuery] = React.useState("");
   React.useEffect(() => {
     const id = setTimeout(() => onSearch(query), 300);
     return () => clearTimeout(id);
   }, [query, onSearch]);
-  return <input value={query} onChange={e => setQuery(e.target.value)} />;
+  return <input value={query} onChange={(e) => setQuery(e.target.value)} />;
 }
 ```

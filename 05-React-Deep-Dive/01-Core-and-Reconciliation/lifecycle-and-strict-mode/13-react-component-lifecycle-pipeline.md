@@ -34,7 +34,7 @@ Understanding this workflow clarifies how data flows, when state updates happen,
 
 Here is how code executes inside a modern React component:
 
-```tsx
+```js
 import * as React from "react";
 
 interface UserProfileProps {
@@ -49,7 +49,7 @@ export function UserProfile({ userId }: UserProfileProps) {
   const [count, setCount] = React.useState(0);
 
   // Pure calculations derived during render:
-  const doubleCount = count * 2; 
+  const doubleCount = count * 2;
 
   // --------------------------------------------------------------------------
   // 2. EFFECTS PHASE (Executes AFTER commit & browser paint)
@@ -105,10 +105,10 @@ export function UserProfile({ userId }: UserProfileProps) {
 
 ### Data Flow Principles in React
 
-* **Unidirectional Data Flow:** Data travels strictly downward from parent to child via `props`.
-* **State Lifts Up:** If sibling components require access to shared state, the state is hoisted to their common ancestor.
-* **Events Bubble Up:** Children communicate state modifications back to parents via event callbacks (e.g., `onSelect`, `onChange`).
-* **Automatic Batching:** In React 18 and newer, multiple state updates inside event handlers, `setTimeout`, or `async/await` calls are batched into a single render pass to optimize performance.
+- **Unidirectional Data Flow:** Data travels strictly downward from parent to child via `props`.
+- **State Lifts Up:** If sibling components require access to shared state, the state is hoisted to their common ancestor.
+- **Events Bubble Up:** Children communicate state modifications back to parents via event callbacks (e.g., `onSelect`, `onChange`).
+- **Automatic Batching:** In React 18 and newer, multiple state updates inside event handlers, `setTimeout`, or `async/await` calls are batched into a single render pass to optimize performance.
 
 ---
 

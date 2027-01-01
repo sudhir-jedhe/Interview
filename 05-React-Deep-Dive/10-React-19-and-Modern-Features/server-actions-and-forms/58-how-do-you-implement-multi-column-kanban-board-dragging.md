@@ -13,16 +13,16 @@ The Server Action persists both the status change and new order indexes across a
 
 ```typescript
 // app/actions/kanban.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
+import { z } from "zod";
 
-export type ColumnStatus = 'TODO' | 'IN_PROGRESS' | 'DONE';
+export type ColumnStatus = "TODO" | "IN_PROGRESS" | "DONE";
 
 export const KanbanCardSchema = z.object({
   id: z.string(),
   title: z.string(),
-  status: z.enum(['TODO', 'IN_PROGRESS', 'DONE']),
+  status: z.enum(["TODO", "IN_PROGRESS", "DONE"]),
   order: z.number().int().nonnegative(),
 });
 
@@ -39,7 +39,7 @@ export interface MoveCardPayload {
 
 export async function moveKanbanCardAction(
   payload: MoveCardPayload,
-  nextBoardState: KanbanBoardState
+  nextBoardState: KanbanBoardState,
 ): Promise<{ success: boolean; data: KanbanBoardState; error?: string }> {
   try {
     // 1. In production: run atomic DB updates (e.g. Prisma / Drizzle transaction)
@@ -57,11 +57,10 @@ export async function moveKanbanCardAction(
     return {
       success: false,
       data: nextBoardState,
-      error: err.message || 'Failed to move card across columns',
+      error: err.message || "Failed to move card across columns",
     };
   }
 }
-
 ```
 
 ---
@@ -70,17 +69,18 @@ export async function moveKanbanCardAction(
 
 ```typescript
 // lib/kanban-utils.ts
-import type { ColumnStatus, KanbanBoardState } from '@/app/actions/kanban';
+import type { ColumnStatus, KanbanBoardState } from "@/app/actions/kanban";
 
 export function moveCardBetweenColumns(
   board: KanbanBoardState,
   sourceCol: ColumnStatus,
   destCol: ColumnStatus,
   sourceIndex: number,
-  destIndex: number
+  destIndex: number,
 ): KanbanBoardState {
   const sourceList = Array.from(board[sourceCol]);
-  const destList = sourceCol === destCol ? sourceList : Array.from(board[destCol]);
+  const destList =
+    sourceCol === destCol ? sourceList : Array.from(board[destCol]);
 
   // 1. Remove card from source column
   const [movedCard] = sourceList.splice(sourceIndex, 1);
@@ -100,7 +100,6 @@ export function moveCardBetweenColumns(
     [destCol]: rankedDest,
   };
 }
-
 ```
 
 ---
@@ -109,7 +108,7 @@ export function moveCardBetweenColumns(
 
 Using `@hello-pangea/dnd` to coordinate multi-droppable column targets:
 
-```tsx
+```js
 // app/components/OptimisticKanbanBoard.tsx
 'use client';
 
@@ -293,7 +292,7 @@ export function OptimisticKanbanBoard({ initialBoard }: Props) {
 
 Fetch grouped columns directly from your database and feed them into the client board:
 
-```tsx
+```js
 // app/board/page.tsx (Server Component)
 import { OptimisticKanbanBoard } from '@/app/components/OptimisticKanbanBoard';
 import type { KanbanBoardState } from '@/app/actions/kanban';
@@ -326,6 +325,6 @@ export default async function KanbanPage() {
 
 ### Key Production Considerations
 
-* **Atomic Column State Swapping:** Managing board state as a hashmap (`Record<ColumnStatus, KanbanCard[]>`) allows `useOptimistic` to atomically swap items between keys in $O(N)$ time without triggering nested component re-mounts.
-* **Instant Placeholder Alignment:** Passing `optimisticBoard` into both `<Droppable>` containers prevents cross-column flickering or layout collapse when moving cards across long lists.
-* **Zero-Lag Rollbacks:** If the Server Action throws a network timeout or authorization failure, `serverBoard` remains untouched, causing React to immediately restore the cards to their pre-drag columns when the transition concludes.
+- **Atomic Column State Swapping:** Managing board state as a hashmap (`Record<ColumnStatus, KanbanCard[]>`) allows `useOptimistic` to atomically swap items between keys in $O(N)$ time without triggering nested component re-mounts.
+- **Instant Placeholder Alignment:** Passing `optimisticBoard` into both `<Droppable>` containers prevents cross-column flickering or layout collapse when moving cards across long lists.
+- **Zero-Lag Rollbacks:** If the Server Action throws a network timeout or authorization failure, `serverBoard` remains untouched, causing React to immediately restore the cards to their pre-drag columns when the transition concludes.

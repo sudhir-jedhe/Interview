@@ -2,18 +2,19 @@
 
 A **React component** is an independent, reusable piece of UI that encapsulates structure (HTML/JSX), style, and logic (JavaScript). Javascript function that retun JSX Markup. In React, an entire application is built like a tree of nested components.
 React component names must always start with a capital letter, while HTML tags must be lowercase
+
 ---
 
 ## Core Types of Components
 
-* **Function Components (Modern Standard):** Plain JavaScript functions that accept `props` (inputs) and return JSX (UI markup). They use React Hooks (like `useState`, `useEffect`) to manage state and side effects.
-* **Class Components (Legacy):** ES6 classes extending `React.Component` with a `render()` method. Largely superseded by function components with hooks.
+- **Function Components (Modern Standard):** Plain JavaScript functions that accept `props` (inputs) and return JSX (UI markup). They use React Hooks (like `useState`, `useEffect`) to manage state and side effects.
+- **Class Components (Legacy):** ES6 classes extending `React.Component` with a `render()` method. Largely superseded by function components with hooks.
 
 ---
 
 ### Basic Example
 
-```jsx
+```js
 // A reusable Button component
 function ActionButton({ label, onClick }) {
   return (
@@ -34,17 +35,16 @@ function App() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Characteristics
 
-* **Reusability:** Write once and render multiple times with different data.
-* **Props (Inputs):** Read-only data passed from parent components to customize behavior and appearance.
-* **State (Internal Memory):** Private, dynamic data managed inside the component that triggers a re-render when updated.
-* **Composability:** Complex interfaces are created by assembling smaller, simpler components together.
+- **Reusability:** Write once and render multiple times with different data.
+- **Props (Inputs):** Read-only data passed from parent components to customize behavior and appearance.
+- **State (Internal Memory):** Private, dynamic data managed inside the component that triggers a re-render when updated.
+- **Composability:** Complex interfaces are created by assembling smaller, simpler components together.
 
 Your explanation is correct and provides a good foundation. For a **Senior React Developer interview**, I would make a few improvements, particularly around component types, props, state, and how React renders components.
 
@@ -98,11 +98,11 @@ function Welcome({ name }) {
 
 Functional components can use Hooks such as:
 
-* `useState` – manage component state.
-* `useEffect` – synchronize with external systems.
-* `useRef` – maintain mutable values or access DOM elements.
-* `useMemo` – cache calculated values.
-* `useCallback` – cache function definitions.
+- `useState` – manage component state.
+- `useEffect` – synchronize with external systems.
+- `useRef` – maintain mutable values or access DOM elements.
+- `useMemo` – cache calculated values.
+- `useCallback` – cache function definitions.
 
 ### **B. Class components**
 
@@ -122,9 +122,9 @@ export default Welcome;
 
 Class components use lifecycle methods such as:
 
-* `componentDidMount()`
-* `componentDidUpdate()`
-* `componentWillUnmount()`
+- `componentDidMount()`
+- `componentDidUpdate()`
+- `componentWillUnmount()`
 
 They are still supported, but functional components with Hooks are generally preferred for new development.
 
@@ -163,7 +163,7 @@ In stock
 
 Each product can be rendered using the same reusable ProductCard component.
 
-```jsx
+```js
 function ProductCard({ product }) {
   return (
     <div className="product-card">
@@ -182,11 +182,8 @@ function ProductList() {
 
   return (
     <div>
-      {products.map(product => (
-        <ProductCard
-          key={product.id}
-          product={product}
-        />
+      {products.map((product) => (
+        <ProductCard key={product.id} product={product} />
       ))}
     </div>
   );
@@ -202,8 +199,8 @@ Here, we create one component and reuse it for multiple products.
 React uses capitalization to distinguish custom components from built-in HTML elements.
 
 ```html
-<div />       // HTML element
-<Product />   // React component
+<div />
+// HTML element <Product /> // React component
 ```
 
 **Q2. Can a React component return multiple elements?**
@@ -267,6 +264,6 @@ const element = <Header />;
 
 **Remember these three concepts:**
 
-* Component = Reusable UI building block.
-* Props = Data passed into a component.
-* State = Internal component data that can trigger a re-render.
+- Component = Reusable UI building block.
+- Props = Data passed into a component.
+- State = Internal component data that can trigger a re-render.

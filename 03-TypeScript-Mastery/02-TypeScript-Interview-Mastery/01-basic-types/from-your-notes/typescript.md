@@ -9,7 +9,7 @@ Here is a complete, structured guide providing answers and code examples for **a
 - **`.ts`**: Standard TypeScript file used for vanilla TypeScript/JavaScript code, interfaces, utility functions, and backend logic.
 - **`.tsx`**: TypeScript file containing JSX syntax (commonly used in React). Generics written in `.tsx` files must avoid syntax ambiguity with JSX tags (e.g., `<T,>` instead of `<T>`).
 
-```tsx
+```js
 // .ts file: Standard generic function
 const getId = <T>(id: T): T => id;
 

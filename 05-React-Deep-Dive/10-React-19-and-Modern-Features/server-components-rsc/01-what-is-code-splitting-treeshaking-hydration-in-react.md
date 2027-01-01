@@ -10,12 +10,12 @@ When a browser downloads a single large `bundle.js` file (e.g., 5 MB), the user 
 
 Code splitting is typically implemented using **dynamic imports** (`import('./module')`) and React's built-in `React.lazy()` and `<Suspense>` components.
 
-```jsx
-import React, { lazy, Suspense } from 'react';
+```js
+import React, { lazy, Suspense } from "react";
 
 // Instead of static import: import AdminPanel from './AdminPanel';
 // Use dynamic import for code splitting:
-const AdminPanel = lazy(() => import('./AdminPanel'));
+const AdminPanel = lazy(() => import("./AdminPanel"));
 
 function App() {
   return (
@@ -24,7 +24,6 @@ function App() {
     </Suspense>
   );
 }
-
 ```
 
 ---
@@ -35,7 +34,7 @@ function App() {
 
 #### How the analogy works
 
-Imagine your application as a tree. The live leaves on the tree represent the functions/modules your app *actually uses*. The dead leaves represent imported code or libraries that are *never called*. Tree shaking "shakes" the tree so the dead leaves fall off, leaving only the essential code in the final bundle.
+Imagine your application as a tree. The live leaves on the tree represent the functions/modules your app _actually uses_. The dead leaves represent imported code or libraries that are _never called_. Tree shaking "shakes" the tree so the dead leaves fall off, leaving only the essential code in the final bundle.
 
 #### Prerequisites for Tree Shaking
 
@@ -43,17 +42,20 @@ Tree shaking relies on **ES Modules (`import` and `export`)** because their stru
 
 ```javascript
 // mathUtils.js
-export function add(a, b) { return a + b; }
-export function multiply(a, b) { return a * b; } // Never imported anywhere
+export function add(a, b) {
+  return a + b;
+}
+export function multiply(a, b) {
+  return a * b;
+} // Never imported anywhere
 
 // App.js
-import { add } from './mathUtils';
+import { add } from "./mathUtils";
 
 console.log(add(2, 3));
 
 // Final Bundled Code:
 // The 'multiply' function is "shaken out" and completely excluded from the build.
-
 ```
 
 ---
@@ -89,5 +91,5 @@ While "Code Splitting" and "Lazy Loading" are frequently used together, they ref
 
 #### How they work together
 
-* **Code Splitting** creates the separate `admin-panel.chunk.js` file at build time.
-* **Lazy Loading** ensures `admin-panel.chunk.js` is only fetched over the network when the user actually clicks the "Open Admin" tab at runtime.
+- **Code Splitting** creates the separate `admin-panel.chunk.js` file at build time.
+- **Lazy Loading** ensures `admin-panel.chunk.js` is only fetched over the network when the user actually clicks the "Open Admin" tab at runtime.

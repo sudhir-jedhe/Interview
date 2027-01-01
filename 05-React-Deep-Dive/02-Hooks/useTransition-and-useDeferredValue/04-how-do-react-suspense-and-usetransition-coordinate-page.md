@@ -9,10 +9,10 @@ Instead of immediately unmounting the current view and flashing a `<Suspense>` f
 Without `useTransition`, a standard state update (or router transition) is considered urgent:
 
 ```text
-[ User Clicks "Profile" Tab ] 
+[ User Clicks "Profile" Tab ]
          │
          ▼
-[ Current Page Immediately Unmounts ] 
+[ Current Page Immediately Unmounts ]
          │
          ▼
 [ <Suspense> Fallback (Spinner) Flashes ]  <── Disorienting layout shift
@@ -49,15 +49,15 @@ When wrapped in `startTransition`, React delays committing the transition to the
 
 #### 1. Lazy / Suspense-Enabled View
 
-```jsx
-import { Suspense, useState, useTransition } from 'react';
+```js
+import { Suspense, useState, useTransition } from "react";
 
 // Lazy-loaded routes / components
-const HomePage = React.lazy(() => import('./HomePage'));
-const ProfilePage = React.lazy(() => import('./ProfilePage'));
+const HomePage = React.lazy(() => import("./HomePage"));
+const ProfilePage = React.lazy(() => import("./ProfilePage"));
 
 export function App() {
-  const [tab, setTab] = useState('home');
+  const [tab, setTab] = useState("home");
   const [isPending, startTransition] = useTransition();
 
   const navigateTo = (nextTab) => {
@@ -70,21 +70,22 @@ export function App() {
   return (
     <div>
       <nav>
-        <button onClick={() => navigateTo('home')}>Home</button>
-        <button onClick={() => navigateTo('profile')}>Profile</button>
+        <button onClick={() => navigateTo("home")}>Home</button>
+        <button onClick={() => navigateTo("profile")}>Profile</button>
         {isPending && <span className="inline-loader"> Loading page...</span>}
       </nav>
 
       <main style={{ opacity: isPending ? 0.7 : 1 }}>
-        <Suspense fallback={<div className="skeleton">Loading Skeleton...</div>}>
-          {tab === 'home' && <HomePage />}
-          {tab === 'profile' && <ProfilePage />}
+        <Suspense
+          fallback={<div className="skeleton">Loading Skeleton...</div>}
+        >
+          {tab === "home" && <HomePage />}
+          {tab === "profile" && <ProfilePage />}
         </Suspense>
       </main>
     </div>
   );
 }
-
 ```
 
 ---
@@ -96,8 +97,8 @@ export function App() {
 3. **Suspense Boundary Detection:** The nearest `<Suspense>` boundary catches this Promise.
 4. **Transition Check:**
 
-* **If Urgent Update:** React commits the Suspense boundary's fallback immediately.
-* **If Transition Update (`startTransition`):** React defers committing the fiber tree until the thrown Promise resolves. The user continues viewing the previous tab without interruption.
+- **If Urgent Update:** React commits the Suspense boundary's fallback immediately.
+- **If Transition Update (`startTransition`):** React defers committing the fiber tree until the thrown Promise resolves. The user continues viewing the previous tab without interruption.
 
 1. **Atomic Commit:** Once all promises resolve, React swaps the entire prepared tree into the real DOM in a single browser paint.
 
@@ -107,10 +108,10 @@ export function App() {
 
 Because the existing screen remains active, the user might assume the click failed if there is no visual indicator.
 
-* **Best Practice:** Use `isPending` to show lightweight non-blocking feedback:
-* Dim the current page container (`opacity: isPending ? 0.6 : 1`).
-* Display a top-bar progress line (like YouTube/GitHub page loaders).
-* Show a small spinner icon inside the clicked button.
+- **Best Practice:** Use `isPending` to show lightweight non-blocking feedback:
+- Dim the current page container (`opacity: isPending ? 0.6 : 1`).
+- Display a top-bar progress line (like YouTube/GitHub page loaders).
+- Show a small spinner icon inside the clicked button.
 
 ---
 

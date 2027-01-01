@@ -212,23 +212,19 @@ Now let's connect backend concurrency control with the frontend cache.
 ```javascript
 // customerApi.js
 
-import {
-  createApi,
-  fetchBaseQuery,
-} from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const customerApi = createApi({
-  reducerPath: 'customerApi',
+  reducerPath: "customerApi",
 
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api',
-    credentials: 'include',
+    baseUrl: "/api",
+    credentials: "include",
   }),
 
-  tagTypes: ['Customer'],
+  tagTypes: ["Customer"],
 
   endpoints: (builder) => ({
-
     getCustomer: builder.query({
       query: (customerId) => ({
         url: `/customers/${customerId}`,
@@ -236,21 +232,21 @@ export const customerApi = createApi({
 
       transformResponse: (response, meta) => ({
         ...response,
-        etag: meta?.response?.headers.get('ETag'),
+        etag: meta?.response?.headers.get("ETag"),
       }),
 
       providesTags: (result, error, customerId) => [
-        { type: 'Customer', id: customerId },
+        { type: "Customer", id: customerId },
       ],
     }),
 
     updateNickname: builder.mutation({
       query: ({ customerId, nickname, etag }) => ({
         url: `/customers/${customerId}`,
-        method: 'PATCH',
+        method: "PATCH",
 
         headers: {
-          'If-Match': etag,
+          "If-Match": etag,
         },
 
         body: {
@@ -260,16 +256,13 @@ export const customerApi = createApi({
 
       invalidatesTags: (result, error, { customerId }) =>
         result || error?.status === 412
-          ? [{ type: 'Customer', id: customerId }]
+          ? [{ type: "Customer", id: customerId }]
           : [],
     }),
   }),
 });
 
-export const {
-  useGetCustomerQuery,
-  useUpdateNicknameMutation,
-} = customerApi;
+export const { useGetCustomerQuery, useUpdateNicknameMutation } = customerApi;
 ```
 
 The important part is:
@@ -290,11 +283,8 @@ Access-Control-Expose-Headers: ETag
 
 ### **Step 2: React component**
 
-```jsx
-import {
-  useGetCustomerQuery,
-  useUpdateNicknameMutation,
-} from './customerApi';
+```js
+import { useGetCustomerQuery, useUpdateNicknameMutation } from "./customerApi";
 
 function CustomerProfile({ customerId }) {
   const {
@@ -314,14 +304,14 @@ function CustomerProfile({ customerId }) {
         etag: customer.etag,
       }).unwrap();
 
-      console.log('Nickname updated successfully');
+      console.log("Nickname updated successfully");
     } catch (error) {
       if (error.status === 412) {
         alert(
-          'This profile was updated by another user. Latest data is being loaded.'
+          "This profile was updated by another user. Latest data is being loaded.",
         );
       } else {
-        alert('Unable to update nickname.');
+        alert("Unable to update nickname.");
       }
     }
   };
@@ -334,7 +324,7 @@ function CustomerProfile({ customerId }) {
 
       <button
         disabled={isUpdating || isFetching}
-        onClick={() => handleUpdate('Savings')}
+        onClick={() => handleUpdate("Savings")}
       >
         Update nickname
       </button>
@@ -372,4 +362,3 @@ Let's walk through the complete execution.
 | 7    | Displays Savings   | Displays Savings and conflict notification |
 
 **Final authoritative backend state**
-

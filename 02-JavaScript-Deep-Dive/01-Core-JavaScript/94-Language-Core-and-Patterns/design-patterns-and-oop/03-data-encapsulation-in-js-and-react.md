@@ -29,7 +29,7 @@ function createBankAccount(initialBalance) {
     },
     getBalance() {
       return balance; // Read-only access
-    }
+    },
   };
 }
 
@@ -37,7 +37,6 @@ const account = createBankAccount(100);
 account.deposit(50);
 console.log(account.getBalance()); // 150
 console.log(account.balance); // undefined
-
 ```
 
 #### 2. Native Private Class Fields (`#`)
@@ -68,7 +67,6 @@ const cart = new ShoppingCart();
 cart.addItem("Book", 25);
 console.log(cart.getTotal()); // 27
 // console.log(cart.#items); // SyntaxError: Private field '#items' must be declared in an enclosing class
-
 ```
 
 #### 3. WeakMap (Pre-ES2022 Private State)
@@ -88,7 +86,6 @@ class UserSession {
     return Date.now() - data.timestamp < 3600000;
   }
 }
-
 ```
 
 ---
@@ -99,13 +96,16 @@ In React, encapsulation shifts from **object-oriented private fields** to **comp
 
 #### 1. Custom Hooks (Logic & State Encapsulation)
 
-Custom hooks package private internal state, lifecycle listeners, and state setters together. The consuming component receives only the derived data and actions it needs, without knowing *how* the state is managed.
+Custom hooks package private internal state, lifecycle listeners, and state setters together. The consuming component receives only the derived data and actions it needs, without knowing _how_ the state is managed.
 
-```tsx
+```js
 // Encapsulated Hook
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
-export function useCounter(initialValue = 0, { min = -Infinity, max = Infinity } = {}) {
+export function useCounter(
+  initialValue = 0,
+  { min = -Infinity, max = Infinity } = {},
+) {
   const [count, setCount] = useState(initialValue); // Internal state
 
   const increment = useCallback(() => {
@@ -136,30 +136,29 @@ function CounterDisplay() {
     </div>
   );
 }
-
 ```
 
 #### 2. Component Boundaries (Unidirectional Data Flow)
 
 Parent components cannot directly inspect or modify a child component's internal state unless the child explicitly exposes an API via props or `useImperativeHandle`.
 
-```tsx
-import React, { useState, forwardRef, useImperativeHandle } from 'react';
+```js
+import React, { useState, forwardRef, useImperativeHandle } from "react";
 
 // Restrict exposure to parent components
 export const TextInput = forwardRef((props, ref) => {
-  const [text, setText] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [text, setText] = useState("");
+  const [error, setError] = (useState < string) | (null > null);
 
   // useImperativeHandle strictly encapsulates what the parent can call via ref
   useImperativeHandle(ref, () => ({
     clear() {
-      setText('');
+      setText("");
       setError(null);
     },
     validate() {
       const isValid = text.trim().length > 0;
-      setError(isValid ? null : 'Field cannot be empty');
+      setError(isValid ? null : "Field cannot be empty");
       return isValid;
     },
   }));
@@ -171,14 +170,13 @@ export const TextInput = forwardRef((props, ref) => {
     </div>
   );
 });
-
 ```
 
 #### 3. Context & Compound Components (Shared Localized Encapsulation)
 
 When multiple components need to coordinate state without leaking that state to global stores or prop-drilling, the **Compound Component** pattern encapsulates state inside a Context boundary:
 
-```tsx
+```js
 import React, { createContext, useContext, useState } from 'react';
 
 // Context is NOT exported -> State is private to this module

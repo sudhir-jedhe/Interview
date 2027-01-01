@@ -1,13 +1,13 @@
 # What Does the Console Show?
 
-```jsx
+```js
 function Child({ user }) {
-  user.name = 'Changed'; // eslint would flag this
+  user.name = "Changed"; // eslint would flag this
   return <p>{user.name}</p>;
 }
 
 function Parent() {
-  const user = { name: 'Original' };
+  const user = { name: "Original" };
   return (
     <div>
       <Child user={user} />

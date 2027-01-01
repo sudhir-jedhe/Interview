@@ -1,9 +1,9 @@
 # Output-Based: Missing Dependency Produces a Stale useMemo Result
 
-```jsx
+```js
 function List({ items, taxRate }) {
   const total = useMemo(() => {
-    console.log('recomputing total');
+    console.log("recomputing total");
     return items.reduce((sum, i) => sum + i.price, 0) * (1 + taxRate);
   }, [items]);
 

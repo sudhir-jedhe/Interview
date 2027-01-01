@@ -24,10 +24,10 @@ To use the custom `.toHaveNoViolations()` assertion across your entire test suit
 
 ```typescript
 // src/testing/setupTests.ts
-import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
-import { expect, afterEach } from 'vitest';
-import { toHaveNoViolations } from 'jest-axe';
+import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { expect, afterEach } from "vitest";
+import { toHaveNoViolations } from "jest-axe";
 
 // Extend Vitest's expect with jest-axe matchers
 expect.extend(toHaveNoViolations);
@@ -35,7 +35,6 @@ expect.extend(toHaveNoViolations);
 afterEach(() => {
   cleanup();
 });
-
 ```
 
 Make sure your TypeScript configuration (`tsconfig.json`) recognizes the custom matcher types:
@@ -47,7 +46,6 @@ Make sure your TypeScript configuration (`tsconfig.json`) recognizes the custom 
     "types": ["vitest/globals", "@testing-library/jest-dom", "jest-axe"]
   }
 }
-
 ```
 
 ---
@@ -56,12 +54,11 @@ Make sure your TypeScript configuration (`tsconfig.json`) recognizes the custom 
 
 ```typescript
 // setupTests.ts
-import '@testing-library/jest-dom';
-import { toHaveNoViolations } from 'jest-axe';
+import "@testing-library/jest-dom";
+import { toHaveNoViolations } from "jest-axe";
 
 // Extend Jest's expect matcher
 expect.extend(toHaveNoViolations);
-
 ```
 
 ---
@@ -72,15 +69,20 @@ expect.extend(toHaveNoViolations);
 
 Let's test an accessible component against an inaccessible one to see how `jest-axe` catches violations.
 
-```tsx
+```js
 // src/components/FormControls.tsx
-import React from 'react';
+import React from "react";
 
 // ✅ ACCESSIBLE COMPONENT
 export const AccessibleForm = () => (
   <form aria-label="User Registration">
     <label htmlFor="user-email">Email Address</label>
-    <input id="user-email" type="email" placeholder="alex@example.com" required />
+    <input
+      id="user-email"
+      type="email"
+      placeholder="alex@example.com"
+      required
+    />
     <button type="submit">Register</button>
   </form>
 );
@@ -90,15 +92,14 @@ export const InaccessibleForm = () => (
   <form>
     {/* Violation: Input missing an associated label or aria-label */}
     <input type="email" placeholder="alex@example.com" />
-    
+
     {/* Violation: Image missing alt attribute */}
     <img src="/logo.png" />
-    
+
     {/* Violation: Interactive element missing accessible name */}
     <button type="button" onClick={() => {}} />
   </form>
 );
-
 ```
 
 ---
@@ -107,15 +108,15 @@ export const InaccessibleForm = () => (
 
 Pass the rendered component container into `axe()` and assert that it has no violations:
 
-```tsx
+```js
 // src/components/__tests__/FormControls.test.tsx
-import { render } from '@testing-library/react';
-import { axe } from 'jest-axe';
-import { describe, it, expect } from 'vitest';
-import { AccessibleForm, InaccessibleForm } from '../FormControls';
+import { render } from "@testing-library/react";
+import { axe } from "jest-axe";
+import { describe, it, expect } from "vitest";
+import { AccessibleForm, InaccessibleForm } from "../FormControls";
 
-describe('Accessibility (a11y) Automated Audits', () => {
-  it('AccessibleForm should have zero WCAG accessibility violations', async () => {
+describe("Accessibility (a11y) Automated Audits", () => {
+  it("AccessibleForm should have zero WCAG accessibility violations", async () => {
     const { container } = render(<AccessibleForm />);
 
     // Run axe accessibility engine against rendered DOM tree
@@ -125,7 +126,7 @@ describe('Accessibility (a11y) Automated Audits', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it('InaccessibleForm should fail accessibility audit and report violations', async () => {
+  it("InaccessibleForm should fail accessibility audit and report violations", async () => {
     const { container } = render(<InaccessibleForm />);
 
     const results = await axe(container);
@@ -134,7 +135,6 @@ describe('Accessibility (a11y) Automated Audits', () => {
     expect(results).not.toHaveNoViolations();
   });
 });
-
 ```
 
 ---
@@ -145,35 +145,34 @@ describe('Accessibility (a11y) Automated Audits', () => {
 
 You can configure the `axe` engine to disable specific rules (e.g., if testing a partial DOM fragment that lacks a document-level `<main>` landmark) or enforce specific WCAG levels (e.g., `wcag2a`, `wcag2aa`, `wcag21aa`).
 
-```tsx
+```js
 // src/components/__tests__/Modal.test.tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { axe } from 'jest-axe';
-import { describe, it, expect } from 'vitest';
-import { Modal } from '../Modal';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { axe } from "jest-axe";
+import { describe, it, expect } from "vitest";
+import { Modal } from "../Modal";
 
-describe('Modal Accessibility Audit', () => {
-  it('should have no violations when modal dialog is open', async () => {
+describe("Modal Accessibility Audit", () => {
+  it("should have no violations when modal dialog is open", async () => {
     const { container } = render(
       <Modal isOpen={true} title="Terms of Service">
         <p>Please read and accept our terms.</p>
         <button>Accept</button>
-      </Modal>
+      </Modal>,
     );
 
     // Configure custom axe options
     const results = await axe(container, {
       rules: {
         // Enforce strict WCAG 2.1 Level AA tags
-        'region': { enabled: true },
+        region: { enabled: true },
       },
     });
 
     expect(results).toHaveNoViolations();
   });
 });
-
 ```
 
 ---
@@ -184,32 +183,30 @@ To streamline accessibility checks across hundreds of component tests, create a 
 
 ```typescript
 // src/testing/testUtils.ts
-import { render, RenderOptions } from '@testing-library/react';
-import { axe, AxeResults } from 'jest-axe';
-import { ReactElement } from 'react';
+import { render, RenderOptions } from "@testing-library/react";
+import { axe, AxeResults } from "jest-axe";
+import { ReactElement } from "react";
 
 export async function assertAccessible(
   ui: ReactElement,
-  options?: RenderOptions
+  options?: RenderOptions,
 ): Promise<AxeResults> {
   const { container } = render(ui, options);
   const results = await axe(container);
   expect(results).toHaveNoViolations();
   return results;
 }
-
 ```
 
 #### Usage in any test file
 
-```tsx
-import { assertAccessible } from '@/testing/testUtils';
-import { Button } from './Button';
+```js
+import { assertAccessible } from "@/testing/testUtils";
+import { Button } from "./Button";
 
-it('button component is fully accessible', async () => {
+it("button component is fully accessible", async () => {
   await assertAccessible(<Button label="Click Me" />);
 });
-
 ```
 
 ---

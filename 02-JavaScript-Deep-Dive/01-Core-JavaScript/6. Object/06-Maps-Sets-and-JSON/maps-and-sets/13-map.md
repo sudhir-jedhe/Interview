@@ -242,25 +242,25 @@ To turn your single-question snippet into an interactive multi-question quiz wit
 ```javascript
 const questions = [
   new Map([
-    ['question', 'In which year was ES6 released?'],
+    ["question", "In which year was ES6 released?"],
     [1, 2013],
     [2, 2015],
     [3, 2016],
     [4, 2020],
-    ['correct', 2],
-    [true, 'Correct Answer!'],
-    [false, 'Wrong Answer!']
+    ["correct", 2],
+    [true, "Correct Answer!"],
+    [false, "Wrong Answer!"],
   ]),
   new Map([
-    ['question', 'Which method adds a new element to a Map?'],
-    [1, 'add()'],
-    [2, 'push()'],
-    [3, 'set()'],
-    [4, 'insert()'],
-    ['correct', 3],
-    [true, 'Correct Answer!'],
-    [false, 'Wrong Answer!']
-  ])
+    ["question", "Which method adds a new element to a Map?"],
+    [1, "add()"],
+    [2, "push()"],
+    [3, "set()"],
+    [4, "insert()"],
+    ["correct", 3],
+    [true, "Correct Answer!"],
+    [false, "Wrong Answer!"],
+  ]),
 ];
 
 function runQuiz(quizQuestions) {
@@ -268,19 +268,21 @@ function runQuiz(quizQuestions) {
 
   quizQuestions.forEach((qMap, index) => {
     console.log(`\nMCQ Question ${index + 1}`);
-    console.log('*************************************');
-    console.log(`Q${index + 1}. ${qMap.get('question')}`);
+    console.log("*************************************");
+    console.log(`Q${index + 1}. ${qMap.get("question")}`);
 
     // Display options 1-4
     for (const [key, value] of qMap) {
-      if (typeof key === 'number') {
+      if (typeof key === "number") {
         console.log(`${key}. ${value}`);
       }
     }
 
     // Prompt user in browser and convert string input to Number
-    const userAnswer = Number(prompt(`Q${index + 1}: Enter option number (1-4):`));
-    const isCorrect = userAnswer === qMap.get('correct');
+    const userAnswer = Number(
+      prompt(`Q${index + 1}: Enter option number (1-4):`),
+    );
+    const isCorrect = userAnswer === qMap.get("correct");
 
     if (isCorrect) score++;
     console.log(qMap.get(isCorrect));
@@ -290,29 +292,28 @@ function runQuiz(quizQuestions) {
 }
 
 runQuiz(questions);
-
 ```
 
-*Note: `prompt()` returns a `string` (e.g., `'2'`). Because `Map` keys are strictly typed, `qMap.get('correct')` returns the number `2`, so `Number()` conversion is mandatory before comparing.*
+_Note: `prompt()` returns a `string` (e.g., `'2'`). Because `Map` keys are strictly typed, `qMap.get('correct')` returns the number `2`, so `Number()` conversion is mandatory before comparing._
 
 ---
 
 ### 2. Core ES6 `Map` Concepts
 
-* **`Map` vs. Plain `Object`:**
-| Feature          | `Map`                                          | Plain `Object`                                                     |
-| ---------------- | ---------------------------------------------- | ------------------------------------------------------------------ |
-| **Key Types**    | Any value (objects, functions, primitives)     | `String` or `Symbol` only (numbers coerce to strings)              |
-| **Key Order**    | Strictly preserved in insertion order          | Complex (integer keys sort ascending first, then insertion order)  |
-| **Size Lookup**  | $O(1)$ via `map.size`                          | $O(n)$ via `Object.keys(obj).length`                               |
-| **Iteration**    | Directly iterable (`for...of`, `.forEach()`)   | Requires `Object.keys()`, `Object.values()`, or `Object.entries()` |
-| **Default Keys** | None (completely clean)                        | Inherits prototype keys (`toString`, `constructor`, etc.)          |
-| **Performance**  | Optimized for frequent additions and deletions | Optimized for static structures and JSON serialization             |
+- **`Map` vs. Plain `Object`:**
+  | Feature | `Map` | Plain `Object` |
+  | ---------------- | ---------------------------------------------- | ------------------------------------------------------------------ |
+  | **Key Types** | Any value (objects, functions, primitives) | `String` or `Symbol` only (numbers coerce to strings) |
+  | **Key Order** | Strictly preserved in insertion order | Complex (integer keys sort ascending first, then insertion order) |
+  | **Size Lookup** | $O(1)$ via `map.size` | $O(n)$ via `Object.keys(obj).length` |
+  | **Iteration** | Directly iterable (`for...of`, `.forEach()`) | Requires `Object.keys()`, `Object.values()`, or `Object.entries()` |
+  | **Default Keys** | None (completely clean) | Inherits prototype keys (`toString`, `constructor`, etc.) |
+  | **Performance** | Optimized for frequent additions and deletions | Optimized for static structures and JSON serialization |
 
-* **Key Equality (`SameValueZero`):**
-`Map` compares keys using the `SameValueZero` algorithm—identical to `===` except that **`NaN` is considered equal to `NaN**` (so `myMap.set(NaN, 'val')` can be retrieved with `myMap.get(NaN)`), and `+0` equals `-0`. Objects are compared by **reference**, meaning two separate `{ id: 1 }` literals are distinct keys.
-* **`WeakMap`:**
-A variant where keys **must be objects** (or non-registered symbols) and are held *weakly*. If there are no other references to a key object in memory, JavaScript's garbage collector automatically removes the entry, preventing memory leaks. Because of this, `WeakMap` is not iterable and has no `.size` property—making it ideal for private instance data or DOM node metadata.
+- **Key Equality (`SameValueZero`):**
+  `Map` compares keys using the `SameValueZero` algorithm—identical to `===` except that **`NaN` is considered equal to `NaN**`(so`myMap.set(NaN, 'val')`can be retrieved with`myMap.get(NaN)`), and `+0`equals`-0`. Objects are compared by **reference**, meaning two separate `{ id: 1 }` literals are distinct keys.
+- **`WeakMap`:**
+  A variant where keys **must be objects** (or non-registered symbols) and are held _weakly_. If there are no other references to a key object in memory, JavaScript's garbage collector automatically removes the entry, preventing memory leaks. Because of this, `WeakMap` is not iterable and has no `.size` property—making it ideal for private instance data or DOM node metadata.
 
 ---
 
@@ -322,10 +323,9 @@ In your screenshot, the `showQuestion` function manually builds strings and retr
 
 ```javascript
 // Original[cite: 1]
-const q = myMap.get('question');
-console.log('Q1. ' + q);
-console.log('' + myMap.get(1));
-
+const q = myMap.get("question");
+console.log("Q1. " + q);
+console.log("" + myMap.get(1));
 ```
 
 You can clean this up using **template literals** (which automatically coerce numbers to strings without needing `'' +`) and **destructuring** during iteration:
@@ -333,19 +333,18 @@ You can clean this up using **template literals** (which automatically coerce nu
 ```javascript
 // Refactored
 function showQuestion(questionMap) {
-  console.log('MCQ Question');
-  console.log('*************************************');
-  console.log(`Q1. ${questionMap.get('question')}`);
+  console.log("MCQ Question");
+  console.log("*************************************");
+  console.log(`Q1. ${questionMap.get("question")}`);
 
   for (const [key, optionText] of questionMap) {
-    if (typeof key === 'number') {
+    if (typeof key === "number") {
       console.log(`${key}. ${optionText}`);
     }
   }
 }
 
 showQuestion(myMap);
-
 ```
 
 Passing `myMap` as a parameter instead of relying on an outer global variable also makes `showQuestion` pure and reusable across different question maps.
@@ -361,26 +360,39 @@ Replacing `console.log()` and `prompt()` with real DOM elements creates an inter
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>ES6 Map Quiz</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 500px; margin: 40px auto; }
-    .option-btn { display: block; width: 100%; margin: 8px 0; padding: 10px; text-align: left; cursor: pointer; }
-    .feedback { font-weight: bold; margin-top: 12px; }
-  </style>
-</head>
-<body>
-  <div id="quiz-container">
-    <h3 id="question-text"></h3>
-    <div id="options-container"></div>
-    <p id="feedback" class="feedback"></p>
-    <button id="next-btn" style="display: none;">Next Question</button>
-  </div>
-  <script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>ES6 Map Quiz</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 500px;
+        margin: 40px auto;
+      }
+      .option-btn {
+        display: block;
+        width: 100%;
+        margin: 8px 0;
+        padding: 10px;
+        text-align: left;
+        cursor: pointer;
+      }
+      .feedback {
+        font-weight: bold;
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="quiz-container">
+      <h3 id="question-text"></h3>
+      <div id="options-container"></div>
+      <p id="feedback" class="feedback"></p>
+      <button id="next-btn" style="display: none;">Next Question</button>
+    </div>
+    <script src="script.js"></script>
+  </body>
 </html>
-
 ```
 
 **`script.js`**
@@ -388,79 +400,78 @@ Replacing `console.log()` and `prompt()` with real DOM elements creates an inter
 ```javascript
 const questions = [
   new Map([
-    ['question', 'In which year was ES6 released?'],
+    ["question", "In which year was ES6 released?"],
     [1, 2013],
     [2, 2015],
     [3, 2016],
     [4, 2020],
-    ['correct', 2],
-    [true, 'Correct Answer!'],
-    [false, 'Wrong Answer!']
+    ["correct", 2],
+    [true, "Correct Answer!"],
+    [false, "Wrong Answer!"],
   ]),
   new Map([
-    ['question', 'Which method removes all entries from a Map?'],
-    [1, 'deleteAll()'],
-    [2, 'reset()'],
-    [3, 'clear()'],
-    [4, 'remove()'],
-    ['correct', 3],
-    [true, 'Correct Answer!'],
-    [false, 'Wrong Answer!']
-  ])
+    ["question", "Which method removes all entries from a Map?"],
+    [1, "deleteAll()"],
+    [2, "reset()"],
+    [3, "clear()"],
+    [4, "remove()"],
+    ["correct", 3],
+    [true, "Correct Answer!"],
+    [false, "Wrong Answer!"],
+  ]),
 ];
 
 let currentIndex = 0;
 let score = 0;
 
-const questionEl = document.getElementById('question-text');
-const optionsEl = document.getElementById('options-container');
-const feedbackEl = document.getElementById('feedback');
-const nextBtn = document.getElementById('next-btn');
+const questionEl = document.getElementById("question-text");
+const optionsEl = document.getElementById("options-container");
+const feedbackEl = document.getElementById("feedback");
+const nextBtn = document.getElementById("next-btn");
 
 function renderQuestion() {
   const qMap = questions[currentIndex];
-  questionEl.textContent = `Q${currentIndex + 1}. ${qMap.get('question')}`;
-  optionsEl.innerHTML = '';
-  feedbackEl.textContent = '';
-  nextBtn.style.display = 'none';
+  questionEl.textContent = `Q${currentIndex + 1}. ${qMap.get("question")}`;
+  optionsEl.innerHTML = "";
+  feedbackEl.textContent = "";
+  nextBtn.style.display = "none";
 
   for (const [key, value] of qMap) {
-    if (typeof key === 'number') {
-      const btn = document.createElement('button');
-      btn.className = 'option-btn';
+    if (typeof key === "number") {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
       btn.textContent = `${key}. ${value}`;
-      btn.addEventListener('click', () => handleAnswer(key, qMap));
+      btn.addEventListener("click", () => handleAnswer(key, qMap));
       optionsEl.appendChild(btn);
     }
   }
 }
 
 function handleAnswer(selectedKey, qMap) {
-  const isCorrect = selectedKey === qMap.get('correct');
+  const isCorrect = selectedKey === qMap.get("correct");
   if (isCorrect) score++;
 
   feedbackEl.textContent = qMap.get(isCorrect);
-  feedbackEl.style.color = isCorrect ? 'green' : 'crimson';
+  feedbackEl.style.color = isCorrect ? "green" : "crimson";
 
   // Disable option buttons after selection
-  Array.from(optionsEl.children).forEach(btn => (btn.disabled = true));
-  nextBtn.style.display = 'inline-block';
+  Array.from(optionsEl.children).forEach((btn) => (btn.disabled = true));
+  nextBtn.style.display = "inline-block";
 }
 
-nextBtn.addEventListener('click', () => {
+nextBtn.addEventListener("click", () => {
   currentIndex++;
   if (currentIndex < questions.length) {
     renderQuestion();
   } else {
     questionEl.textContent = `Quiz Complete! Final Score: ${score} / ${questions.length}`;
-    optionsEl.innerHTML = '';
-    feedbackEl.textContent = '';
-    nextBtn.style.display = 'none';
+    optionsEl.innerHTML = "";
+    feedbackEl.textContent = "";
+    nextBtn.style.display = "none";
   }
 });
 
 renderQuestion();
-
 ```
 
 ---
@@ -469,38 +480,35 @@ renderQuestion();
 
 While `Map` stores **key-value pairs**, `Set` stores **unique values** of any type with $O(1)$ average lookup time:
 
-* **Core `Set` Methods:**
+- **Core `Set` Methods:**
 
 ```javascript
-const tags = new Set(['js', 'es6', 'js']); // Duplicates automatically ignored -> {'js', 'es6'}
-tags.add('map');          // Adds 'map'
-tags.has('es6');          // true (O(1) lookup vs Array.includes() O(n))
-tags.delete('js');        // true
-console.log(tags.size);   // 2
-
+const tags = new Set(["js", "es6", "js"]); // Duplicates automatically ignored -> {'js', 'es6'}
+tags.add("map"); // Adds 'map'
+tags.has("es6"); // true (O(1) lookup vs Array.includes() O(n))
+tags.delete("js"); // true
+console.log(tags.size); // 2
 ```
 
-* **Common Real-World Patterns:**
-* **Array Deduplication:**
+- **Common Real-World Patterns:**
+- **Array Deduplication:**
 
 ```javascript
 const uniqueNumbers = [...new Set([1, 2, 2, 3, 4, 4])]; // [1, 2, 3, 4]
-
 ```
 
-* **Modern Set Operations (ES2025+):** Built-in methods allow mathematical set operations directly without manual loops:
+- **Modern Set Operations (ES2025+):** Built-in methods allow mathematical set operations directly without manual loops:
 
 ```javascript
 const setA = new Set([1, 2, 3]);
 const setB = new Set([3, 4, 5]);
 
 setA.intersection(setB); // Set { 3 }
-setA.union(setB);        // Set { 1, 2, 3, 4, 5 }
-setA.difference(setB);   // Set { 1, 2 }
-
+setA.union(setB); // Set { 1, 2, 3, 4, 5 }
+setA.difference(setB); // Set { 1, 2 }
 ```
 
-* **`WeakSet`:** Like `WeakMap`, it holds **object references only** and allows garbage collection when an object is no longer referenced elsewhere—commonly used to track visited DOM nodes or mark object instances as validated without mutating them.
+- **`WeakSet`:** Like `WeakMap`, it holds **object references only** and allows garbage collection when an object is no longer referenced elsewhere—commonly used to track visited DOM nodes or mark object instances as validated without mutating them.
 
 Would you like to add a countdown timer to this DOM quiz, or explore React state patterns using `Map` and `Set`?
 
@@ -509,7 +517,7 @@ Would you like to add a countdown timer to this DOM quiz, or explore React state
 To give each question a 10-second countdown that automatically locks out options when time runs out, add a timer display element (`<p id="timer"></p>`) in `index.html` and track the interval ID in `script.js`:
 
 ```javascript
-const timerEl = document.getElementById('timer');
+const timerEl = document.getElementById("timer");
 let timerId = null;
 const TIME_LIMIT = 10;
 
@@ -531,14 +539,13 @@ function startTimer(qMap) {
 
 function handleTimeout(qMap) {
   feedbackEl.textContent = `Time's up! ${qMap.get(false)}`;
-  feedbackEl.style.color = 'crimson';
-  Array.from(optionsEl.children).forEach(btn => (btn.disabled = true));
-  nextBtn.style.display = 'inline-block';
+  feedbackEl.style.color = "crimson";
+  Array.from(optionsEl.children).forEach((btn) => (btn.disabled = true));
+  nextBtn.style.display = "inline-block";
 }
-
 ```
 
-* **Wiring it up:** Call `startTimer(qMap)` at the end of `renderQuestion()`, and call `clearInterval(timerId)` as the very first line inside `handleAnswer()` (and when the quiz completes) so background intervals never leak or fire after a user clicks an option.
+- **Wiring it up:** Call `startTimer(qMap)` at the end of `renderQuestion()`, and call `clearInterval(timerId)` as the very first line inside `handleAnswer()` (and when the quiz completes) so background intervals never leak or fire after a user clicks an option.
 
 ---
 
@@ -546,7 +553,7 @@ function handleTimeout(qMap) {
 
 Because React compares state by **reference** (`Object.is`), mutating an existing `Map` or `Set` in place (`map.set(...)` or `set.add(...)`) will **not** trigger a re-render. Always clone the collection inside the state updater function:
 
-```tsx
+```js
 import { useState } from 'react';
 
 export function QuizTracker() {
@@ -585,10 +592,10 @@ export function QuizTracker() {
 
 ```
 
-* **Key React Rules for `Map` & `Set`:**
-* **Lazy Initialization:** Pass `() => new Map()` to `useState` so a new instance isn't allocated on every render.
-* **Immutable Updates:** `new Map(prev)` and `new Set(prev)` perform shallow copies in $O(n)$ time, giving React a fresh object reference to schedule a re-render cleanly.
-* **Serialization:** `JSON.stringify()` turns a `Map` or `Set` into `{}`. If persisting to `localStorage`, convert with `JSON.stringify([...myMap])` and restore via `new Map(JSON.parse(raw))`.
+- **Key React Rules for `Map` & `Set`:**
+- **Lazy Initialization:** Pass `() => new Map()` to `useState` so a new instance isn't allocated on every render.
+- **Immutable Updates:** `new Map(prev)` and `new Set(prev)` perform shallow copies in $O(n)$ time, giving React a fresh object reference to schedule a re-render cleanly.
+- **Serialization:** `JSON.stringify()` turns a `Map` or `Set` into `{}`. If persisting to `localStorage`, convert with `JSON.stringify([...myMap])` and restore via `new Map(JSON.parse(raw))`.
 
 Would you like to convert the entire quiz into a complete React + TypeScript component, or move on to another ES6+ topic like `WeakRef`, `FinalizationRegistry`, or iterators/generators?
 
@@ -596,7 +603,7 @@ Would you like to convert the entire quiz into a complete React + TypeScript com
 
 This component encapsulates the multi-type `Map` question structure, countdown timer, immutable state updates, and score summary in a single self-contained TSX file:
 
-```tsx
+```js
 import React, { useState, useEffect, useCallback } from 'react';
 
 type QuestionKey = 'question' | 'correct' | number | boolean;
@@ -751,8 +758,8 @@ export default function QuizApp() {
 
 ### 2. Custom Iterators, Generators, `WeakRef` & `FinalizationRegistry`
 
-* **The Iteration Protocol (`Symbol.iterator`):**
-Collections like `Map`, `Set`, and `Array` work in `for...of` loops and spread syntax (`[...myMap]`) because they implement a `[Symbol.iterator]()` method returning an object with a `.next()` method (`{ value, done }`). You can make any custom class iterable by defining `[Symbol.iterator]` as a **generator function (`*`)**:
+- **The Iteration Protocol (`Symbol.iterator`):**
+  Collections like `Map`, `Set`, and `Array` work in `for...of` loops and spread syntax (`[...myMap]`) because they implement a `[Symbol.iterator]()` method returning an object with a `.next()` method (`{ value, done }`). You can make any custom class iterable by defining `[Symbol.iterator]` as a **generator function (`*`)**:
 
 ```javascript
 class QuizDeck {
@@ -762,18 +769,17 @@ class QuizDeck {
 
   *[Symbol.iterator]() {
     for (const map of this.maps) {
-      yield map.get('question');
+      yield map.get("question");
     }
   }
 }
 
 const deck = new QuizDeck(INITIAL_QUESTIONS);
 console.log([...deck]); // ['In which year was ES6 released?', 'Which equality algorithm...']
-
 ```
 
-* **`WeakRef` & `FinalizationRegistry` (ES2021):**
-While `WeakMap` and `WeakSet` hold weak *keys*, **`WeakRef`** holds a weak reference directly to a target object without preventing garbage collection—useful for large in-memory caches (e.g., parsed assets or API payloads):
+- **`WeakRef` & `FinalizationRegistry` (ES2021):**
+  While `WeakMap` and `WeakSet` hold weak _keys_, **`WeakRef`** holds a weak reference directly to a target object without preventing garbage collection—useful for large in-memory caches (e.g., parsed assets or API payloads):
 
 ```javascript
 const registry = new FinalizationRegistry((heldValue) => {
@@ -783,13 +789,12 @@ const registry = new FinalizationRegistry((heldValue) => {
 function createCachedAsset(data) {
   const asset = { payload: data };
   const weakRef = new WeakRef(asset);
-  registry.register(asset, 'LargeAssetCache');
+  registry.register(asset, "LargeAssetCache");
   return weakRef; // Calling weakRef.deref() returns the object if still alive, or undefined
 }
-
 ```
 
-*Caveat:* Never rely on `FinalizationRegistry` callbacks for critical business logic or resource release (like closing file handles), as garbage collection timing is non-deterministic across JS engines.
+_Caveat:_ Never rely on `FinalizationRegistry` callbacks for critical business logic or resource release (like closing file handles), as garbage collection timing is non-deterministic across JS engines.
 
 Would you like to dive into asynchronous generators (`for await...of`) for streaming data, or explore JavaScript memory profiling and leak debugging in Chrome DevTools?
 
@@ -818,19 +823,20 @@ async function* fetchPaginatedQuestions(baseUrl) {
 
 // Consuming the stream lazily with for await...of
 async function loadQuizStream() {
-  const questionStream = fetchPaginatedQuestions('https://api.example.com/questions');
+  const questionStream = fetchPaginatedQuestions(
+    "https://api.example.com/questions",
+  );
 
   for await (const questionMap of questionStream) {
-    console.log('Loaded:', questionMap.get('question'));
+    console.log("Loaded:", questionMap.get("question"));
     // Breaking out of the loop early stops further network page requests automatically
-    if (questionMap.get('id') === 5) break;
+    if (questionMap.get("id") === 5) break;
   }
 }
-
 ```
 
-* **Backpressure Built In:** The generator pauses at every `yield` until the consumer finishes processing the current item and requests the next iteration—preventing fast producers from overwhelming slow consumers.
-* **Streams Integration:** In modern browsers and Node.js, `ReadableStream` implements `[Symbol.asyncIterator]`, meaning you can iterate directly over `response.body` from `fetch()` using `for await (const chunk of response.body)`.
+- **Backpressure Built In:** The generator pauses at every `yield` until the consumer finishes processing the current item and requests the next iteration—preventing fast producers from overwhelming slow consumers.
+- **Streams Integration:** In modern browsers and Node.js, `ReadableStream` implements `[Symbol.asyncIterator]`, meaning you can iterate directly over `response.body` from `fetch()` using `for await (const chunk of response.body)`.
 
 ---
 
@@ -840,21 +846,21 @@ When working with long-lived `Map`/`Set` caches, closures, event listeners, or `
 
 1. **Take Baseline & Comparison Heap Snapshots:**
 
-* Open DevTools (`Cmd+Opt+I` / `Ctrl+Shift+I`) → **Memory** tab → select **Heap snapshot** → click **Take snapshot** (Snapshot 1).
-* Trigger the suspected leaky workflow in your app (e.g., mount and unmount a quiz component or start/reset a timer several times), then click the **Collect garbage** (trash can) icon.
-* Take **Snapshot 2**, select it, and switch the top filter dropdown from *Summary* to **Comparison** (comparing against Snapshot 1).
-* Sort by **# Delta** or **Size Delta** to see objects allocated between snapshots that were never freed.
+- Open DevTools (`Cmd+Opt+I` / `Ctrl+Shift+I`) → **Memory** tab → select **Heap snapshot** → click **Take snapshot** (Snapshot 1).
+- Trigger the suspected leaky workflow in your app (e.g., mount and unmount a quiz component or start/reset a timer several times), then click the **Collect garbage** (trash can) icon.
+- Take **Snapshot 2**, select it, and switch the top filter dropdown from _Summary_ to **Comparison** (comparing against Snapshot 1).
+- Sort by **# Delta** or **Size Delta** to see objects allocated between snapshots that were never freed.
 
 1. **Trace the Retaining Tree:**
 
-* Click any leaked constructor (such as `(closure)`, `Map`, `HTMLButtonElement`, or `Detached HTMLElement`).
-* Inspect the **Retainers** pane at the bottom: read from top to bottom to see the exact chain of references keeping the object alive in memory (e.g., a global `Map`, an uncleaned `setInterval` callback, or an orphaned `addEventListener`).
+- Click any leaked constructor (such as `(closure)`, `Map`, `HTMLButtonElement`, or `Detached HTMLElement`).
+- Inspect the **Retainers** pane at the bottom: read from top to bottom to see the exact chain of references keeping the object alive in memory (e.g., a global `Map`, an uncleaned `setInterval` callback, or an orphaned `addEventListener`).
 
 1. **Common Leak Patterns & Fixes:**
 
-* **Unbounded `Map` / `Set` Caches:** Storing DOM nodes or request objects in a strong `Map` prevents garbage collection even after elements leave the DOM. Switch to `WeakMap` / `WeakSet` when keying by object identity, or enforce an LRU size cap.
-* **Detached DOM Trees:** Removing a node via `element.remove()` while a JavaScript variable or closure still references it keeps the entire DOM subtree in memory. Filter snapshots by typing `Detached` in the *Class filter* box to catch these immediately.
-* **Dangling Timers & Listeners:** Always pair `setInterval` with `clearInterval` and `addEventListener` with `removeEventListener` (or pass an `AbortController` signal: `el.addEventListener('click', fn, { signal })` and call `controller.abort()` on teardown).
+- **Unbounded `Map` / `Set` Caches:** Storing DOM nodes or request objects in a strong `Map` prevents garbage collection even after elements leave the DOM. Switch to `WeakMap` / `WeakSet` when keying by object identity, or enforce an LRU size cap.
+- **Detached DOM Trees:** Removing a node via `element.remove()` while a JavaScript variable or closure still references it keeps the entire DOM subtree in memory. Filter snapshots by typing `Detached` in the _Class filter_ box to catch these immediately.
+- **Dangling Timers & Listeners:** Always pair `setInterval` with `clearInterval` and `addEventListener` with `removeEventListener` (or pass an `AbortController` signal: `el.addEventListener('click', fn, { signal })` and call `controller.abort()` on teardown).
 
 Would you like to build a custom LRU (Least Recently Used) cache class leveraging `Map`'s insertion-order guarantee, or explore another JavaScript performance topic like Web Workers or `structuredClone`?
 
@@ -865,7 +871,7 @@ Because ES6 `Map` preserves insertion order and provides $O(1)$ lookup, insertio
 ```javascript
 class LRUCache {
   constructor(capacity) {
-    if (capacity <= 0) throw new Error('Capacity must be greater than 0');
+    if (capacity <= 0) throw new Error("Capacity must be greater than 0");
     this.capacity = capacity;
     this.cache = new Map();
   }
@@ -895,63 +901,60 @@ class LRUCache {
 
 // Usage
 const cache = new LRUCache(2);
-cache.put('q1', 'ES6 Release Year');
-cache.put('q2', 'Map Methods');
-cache.get('q1');               // Marks 'q1' as most recently used; 'q2' becomes oldest
-cache.put('q3', 'WeakMap GC'); // Evicts 'q2' automatically
+cache.put("q1", "ES6 Release Year");
+cache.put("q2", "Map Methods");
+cache.get("q1"); // Marks 'q1' as most recently used; 'q2' becomes oldest
+cache.put("q3", "WeakMap GC"); // Evicts 'q2' automatically
 console.log([...cache.cache.keys()]); // ['q1', 'q3']
-
 ```
 
-* **Why it works:** The front of the `Map` iterator (`this.cache.keys().next().value`) always holds the least recently touched entry, while newly inserted or recently read entries sit at the tail.
+- **Why it works:** The front of the `Map` iterator (`this.cache.keys().next().value`) always holds the least recently touched entry, while newly inserted or recently read entries sit at the tail.
 
 ---
 
 ### 2. `structuredClone` vs. Deep Cloning Pitfalls & Web Workers
 
-* **Deep Cloning with `structuredClone()`:**
-Unlike `JSON.parse(JSON.stringify(obj))`—which silently turns `Map` and `Set` into `{}` and strips `Date`, `RegExp`, `undefined`, and circular references—the native `structuredClone()` API natively preserves `Map`, `Set`, `Date`, `ArrayBuffer`, `Error`, and cyclic object graphs:
+- **Deep Cloning with `structuredClone()`:**
+  Unlike `JSON.parse(JSON.stringify(obj))`—which silently turns `Map` and `Set` into `{}` and strips `Date`, `RegExp`, `undefined`, and circular references—the native `structuredClone()` API natively preserves `Map`, `Set`, `Date`, `ArrayBuffer`, `Error`, and cyclic object graphs:
 
 ```javascript
 const original = new Map([
-  ['createdAt', new Date()],
-  ['tags', new Set(['es6', 'performance'])]
+  ["createdAt", new Date()],
+  ["tags", new Set(["es6", "performance"])],
 ]);
-original.set('self', original); // Circular reference
+original.set("self", original); // Circular reference
 
 const cloned = structuredClone(original);
-console.log(cloned instanceof Map);              // true
-console.log(cloned.get('tags') instanceof Set);  // true
-console.log(cloned.get('self') === cloned);      // true (cycle preserved)
-
+console.log(cloned instanceof Map); // true
+console.log(cloned.get("tags") instanceof Set); // true
+console.log(cloned.get("self") === cloned); // true (cycle preserved)
 ```
 
-*Limitation:* `structuredClone()` throws a `DataCloneError` if the structure contains functions, DOM nodes, or `WeakMap`/`WeakSet` instances.
+_Limitation:_ `structuredClone()` throws a `DataCloneError` if the structure contains functions, DOM nodes, or `WeakMap`/`WeakSet` instances.
 
-* **Offloading Heavy Work with Web Workers:**
-`structuredClone()` is the exact algorithm browsers use under the hood when passing messages via `worker.postMessage()`. Moving CPU-intensive tasks (such as indexing large `Map` datasets, fuzzy searching, or parsing large payloads) to a Web Worker keeps the main UI thread responsive at 60fps:
+- **Offloading Heavy Work with Web Workers:**
+  `structuredClone()` is the exact algorithm browsers use under the hood when passing messages via `worker.postMessage()`. Moving CPU-intensive tasks (such as indexing large `Map` datasets, fuzzy searching, or parsing large payloads) to a Web Worker keeps the main UI thread responsive at 60fps:
 
 ```javascript
 // main.js
-const worker = new Worker('worker.js', { type: 'module' });
-worker.postMessage({ action: 'INDEX_QUESTIONS', payload: largeQuestionMap });
+const worker = new Worker("worker.js", { type: "module" });
+worker.postMessage({ action: "INDEX_QUESTIONS", payload: largeQuestionMap });
 
 worker.onmessage = (event) => {
-  console.log('Indexed result from worker:', event.data);
+  console.log("Indexed result from worker:", event.data);
 };
 
 // worker.js
 self.onmessage = (event) => {
   const { action, payload } = event.data; // payload arrives as a true Map instance
-  if (action === 'INDEX_QUESTIONS') {
+  if (action === "INDEX_QUESTIONS") {
     const summary = `Processed ${payload.size} entries off the main thread`;
     self.postMessage(summary);
   }
 };
-
 ```
 
-*Zero-Copy Tip:* When transferring binary buffers (`ArrayBuffer`, `MessagePort`), pass a transfer list as the second argument (`worker.postMessage(buffer, [buffer])`) to transfer ownership in $O(1)$ time without cloning bytes.
+_Zero-Copy Tip:_ When transferring binary buffers (`ArrayBuffer`, `MessagePort`), pass a transfer list as the second argument (`worker.postMessage(buffer, [buffer])`) to transfer ownership in $O(1)$ time without cloning bytes.
 
 Would you like to implement a `SharedArrayBuffer` + `Atomics` example for multi-threaded shared state, or wrap up here?
 
@@ -968,8 +971,8 @@ Unlike standard `postMessage()`—which copies data using `structuredClone()`—
 const sharedBuffer = new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT * 2);
 const sharedState = new Int32Array(sharedBuffer);
 
-const workerA = new Worker('worker.js');
-const workerB = new Worker('worker.js');
+const workerA = new Worker("worker.js");
+const workerB = new Worker("worker.js");
 
 // Pass the SharedArrayBuffer reference (no copying occurs)
 workerA.postMessage({ buffer: sharedBuffer, pointsToAdd: 10 });
@@ -982,7 +985,6 @@ setTimeout(() => {
   console.log(`Final Score: ${finalScore}, Workers Finished: ${finishedCount}`);
   // Output: Final Score: 35, Workers Finished: 2
 }, 200);
-
 ```
 
 **2. `worker.js` (Mutates shared memory atomically)**
@@ -1001,14 +1003,13 @@ self.onmessage = (event) => {
     Atomics.notify(sharedState, 1, 1);
   }
 };
-
 ```
 
 #### Key Rules & Browser Requirements
 
-* **Why `Atomics` is Mandatory:** Writing `sharedState[0] += 10` is *not* thread-safe—it compiles into separate read, add, and write steps, meaning concurrent workers can overwrite each other's updates. `Atomics.add()`, `Atomics.sub()`, `Atomics.exchange()`, and `Atomics.compareExchange()` execute as single indivisible hardware operations.
-* **Blocking Synchronization (`Atomics.wait` / `Atomics.notify`):** A Web Worker can pause execution with zero CPU usage via `Atomics.wait(sharedState, index, expectedValue)` until another thread calls `Atomics.notify(sharedState, index)`. *(Note: `Atomics.wait()` is forbidden on the browser's main UI thread to prevent freezing the page; use `Atomics.waitAsync()` on the main thread instead.)*
-* **Cross-Origin Isolation Requirement:** Because of Spectre-class side-channel mitigations, browsers only expose `SharedArrayBuffer` when the document is served with both of these HTTP headers:
+- **Why `Atomics` is Mandatory:** Writing `sharedState[0] += 10` is _not_ thread-safe—it compiles into separate read, add, and write steps, meaning concurrent workers can overwrite each other's updates. `Atomics.add()`, `Atomics.sub()`, `Atomics.exchange()`, and `Atomics.compareExchange()` execute as single indivisible hardware operations.
+- **Blocking Synchronization (`Atomics.wait` / `Atomics.notify`):** A Web Worker can pause execution with zero CPU usage via `Atomics.wait(sharedState, index, expectedValue)` until another thread calls `Atomics.notify(sharedState, index)`. _(Note: `Atomics.wait()` is forbidden on the browser's main UI thread to prevent freezing the page; use `Atomics.waitAsync()` on the main thread instead.)_
+- **Cross-Origin Isolation Requirement:** Because of Spectre-class side-channel mitigations, browsers only expose `SharedArrayBuffer` when the document is served with both of these HTTP headers:
 
 ```http
 Cross-Origin-Opener-Policy: same-origin
@@ -1032,7 +1033,6 @@ function countFrequency(input) {
 
   return freqMap;
 }
-
 ```
 
 ---
@@ -1042,15 +1042,14 @@ function countFrequency(input) {
 **1. Counting Characters in a String:**
 
 ```javascript
-const charCounts = countFrequency('javascript');
+const charCounts = countFrequency("javascript");
 console.log(charCounts);
 // Map(9) { 'j' => 1, 'a' => 2, 'v' => 1, 's' => 1, 'c' => 1, 'r' => 1, 'i' => 1, 'p' => 1, 't' => 1 }
 
-console.log(charCounts.get('a')); // 2
-
+console.log(charCounts.get("a")); // 2
 ```
 
-*(Note: `for...of` iterates over Unicode code points properly, so emojis or multi-byte characters like `'🚀'` won't split into broken surrogate pairs.)*
+_(Note: `for...of` iterates over Unicode code points properly, so emojis or multi-byte characters like `'🚀'` won't split into broken surrogate pairs.)_
 
 **2. Counting Numbers in an Array:**
 
@@ -1060,17 +1059,15 @@ console.log(numCounts);
 // Map(3) { 10 => 3, 20 => 2, 30 => 1 }
 
 console.log(numCounts.get(10)); // 3
-
 ```
 
 **3. Mixed Numbers and Numeric Strings (Type-Safe):**
 Unlike a plain object `{}`—which coerces numeric keys to strings and merges `1` and `'1'`—`Map` keeps them distinct:
 
 ```javascript
-const mixedCounts = countFrequency([1, '1', 1, 2]);
+const mixedCounts = countFrequency([1, "1", 1, 2]);
 console.log(mixedCounts);
 // Map(3) { 1 => 2, '1' => 1, 2 => 1 }
-
 ```
 
 ---
@@ -1084,16 +1081,15 @@ function countCharFrequency(str) {
   const freqMap = new Map();
 
   for (const char of str.toLowerCase()) {
-    if (char === ' ') continue;
+    if (char === " ") continue;
     freqMap.set(char, (freqMap.get(char) || 0) + 1);
   }
 
   return freqMap;
 }
 
-console.log(countCharFrequency('Hello World'));
+console.log(countCharFrequency("Hello World"));
 // Map(7) { 'h' => 1, 'e' => 1, 'l' => 3, 'o' => 2, 'w' => 1, 'r' => 1, 'd' => 1 }
-
 ```
 
 In JavaScript / TypeScript, you can create a `Map` directly from an array of key-value pairs or from a plain object using `Object.entries()`.
@@ -1114,8 +1110,7 @@ const entries = [
 const userMap = new Map(entries);
 
 console.log(userMap.get("name")); // "Arvind"
-console.log(userMap.size);        // 3
-
+console.log(userMap.size); // 3
 ```
 
 #### Creating a `Map` from two separate arrays (keys & values)
@@ -1127,7 +1122,6 @@ const keys = ["a", "b", "c"];
 const values = [10, 20, 30];
 
 const pairedMap = new Map(keys.map((key, index) => [key, values[index]]));
-
 ```
 
 ---
@@ -1146,23 +1140,22 @@ const locationObj = {
 const locationMap = new Map(Object.entries(locationObj));
 
 console.log(locationMap.get("taluka")); // "Wai"
-console.log(locationMap.has("state"));  // true
-
+console.log(locationMap.has("state")); // true
 ```
 
 ---
 
 ### 3. Converting Back (When Needed)
 
-* **Map → Object:** `Object.fromEntries(myMap)` *(works best when keys are strings/symbols)*
-* **Map → Array of `[key, value]` pairs:** `Array.from(myMap)` or `[...myMap]`
+- **Map → Object:** `Object.fromEntries(myMap)` _(works best when keys are strings/symbols)_
+- **Map → Array of `[key, value]` pairs:** `Array.from(myMap)` or `[...myMap]`
 
 ---
 
 ### Quick Notes on `Map` vs. Plain Object
 
-* **`Map` preserves insertion order** and supports **any data type as a key** (objects, functions, numbers), whereas object keys are coerced to strings or symbols.
-* Use `.get()`, `.set()`, `.has()`, and `.delete()` on a `Map`—bracket notation (`map["key"]`) adds a regular property instead of a `Map` entry.
+- **`Map` preserves insertion order** and supports **any data type as a key** (objects, functions, numbers), whereas object keys are coerced to strings or symbols.
+- Use `.get()`, `.set()`, `.has()`, and `.delete()` on a `Map`—bracket notation (`map["key"]`) adds a regular property instead of a `Map` entry.
 
 Are you working in JavaScript or TypeScript, and do you have a specific data structure (like an array of objects) you want to convert into a `Map`?
 
@@ -1174,7 +1167,6 @@ const userMap = new Map([
   ["role", "Lead"],
   ["city", "Pune"],
 ]);
-
 ```
 
 ### 1. Array of `[key, value]` Pairs (Entries)
@@ -1186,7 +1178,6 @@ const entriesArray = [...userMap];
 
 // Or using Array.from()
 const entriesArray2 = Array.from(userMap);
-
 ```
 
 ### 2. Array of Keys Only
@@ -1194,7 +1185,6 @@ const entriesArray2 = Array.from(userMap);
 ```javascript
 const keysArray = [...userMap.keys()];
 // Output: ["name", "role", "city"]
-
 ```
 
 ### 3. Array of Values Only
@@ -1202,7 +1192,6 @@ const keysArray = [...userMap.keys()];
 ```javascript
 const valuesArray = [...userMap.values()];
 // Output: ["Sudhir", "Lead", "Pune"]
-
 ```
 
 ### 4. Array of Custom Objects (Transforming During Conversion)
@@ -1212,7 +1201,6 @@ Pass a mapping function as the second argument to `Array.from()`:
 ```javascript
 const objectsArray = Array.from(userMap, ([key, value]) => ({ key, value }));
 // Output: [{ key: "name", value: "Sudhir" }, { key: "role", value: "Lead" }, { key: "city", value: "Pune" }]
-
 ```
 
 Use `Object.fromEntries()` to convert a `Map` into a plain JavaScript object:
@@ -1226,17 +1214,18 @@ const userMap = new Map([
 
 const userObj = Object.fromEntries(userMap);
 // Output: { name: "Sudhir", role: "Lead", city: "Pune" }
-
 ```
 
 ### Edge Cases to Keep in Mind
 
-* **Non-string keys:** Plain object keys can only be strings or symbols. If your `Map` uses numbers or objects as keys, `Object.fromEntries()` will coerce them into strings (e.g., `1` becomes `"1"`, `{}` becomes `"[object Object]"`).
-* **Nested Maps:** `Object.fromEntries()` only performs a shallow conversion. If values inside the `Map` are also `Map` instances, convert them recursively or map over the entries first:
+- **Non-string keys:** Plain object keys can only be strings or symbols. If your `Map` uses numbers or objects as keys, `Object.fromEntries()` will coerce them into strings (e.g., `1` becomes `"1"`, `{}` becomes `"[object Object]"`).
+- **Nested Maps:** `Object.fromEntries()` only performs a shallow conversion. If values inside the `Map` are also `Map` instances, convert them recursively or map over the entries first:
 
 ```javascript
 const deepObj = Object.fromEntries(
-  Array.from(nestedMap, ([k, v]) => [k, v instanceof Map ? Object.fromEntries(v) : v])
+  Array.from(nestedMap, ([k, v]) => [
+    k,
+    v instanceof Map ? Object.fromEntries(v) : v,
+  ]),
 );
-
 ```

@@ -253,7 +253,7 @@ It provides three important methods:
 
 ### **React state example**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -263,7 +263,7 @@ function Counter() {
 
 ### **Redux state example**
 
-```jsx
+```js
 const count = useSelector((state) => state.counter.value);
 
 const dispatch = useDispatch();

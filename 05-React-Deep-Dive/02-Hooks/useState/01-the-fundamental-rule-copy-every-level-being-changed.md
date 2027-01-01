@@ -14,15 +14,14 @@ When modifying a deeply nested property, every parent container (objects and arr
 const [userProfile, setUserProfile] = useState({
   id: 101,
   personal: {
-    name: 'Alice',
+    name: "Alice",
     contacts: [
-      { type: 'email', value: 'alice@example.com' },
-      { type: 'phone', value: '555-0199' }
-    ]
+      { type: "email", value: "alice@example.com" },
+      { type: "phone", value: "555-0199" },
+    ],
   },
-  preferences: { theme: 'dark' }
+  preferences: { theme: "dark" },
 });
-
 ```
 
 ---
@@ -31,17 +30,16 @@ const [userProfile, setUserProfile] = useState({
 
 To update `personal.name` without losing `id`, `contacts`, or `preferences`:
 
-```jsx
+```js
 const updateName = (newName) => {
-  setUserProfile(prev => ({
+  setUserProfile((prev) => ({
     ...prev, // Copy top-level object
     personal: {
       ...prev.personal, // Copy nested 'personal' object
-      name: newName     // Override target property
-    }
+      name: newName, // Override target property
+    },
   }));
 };
-
 ```
 
 ---
@@ -52,43 +50,41 @@ To update the `value` of the contact at index `0`:
 
 #### Option A: Native `map()`
 
-```jsx
+```js
 const updateEmail = (newEmail) => {
-  setUserProfile(prev => ({
+  setUserProfile((prev) => ({
     ...prev,
     personal: {
       ...prev.personal,
-      contacts: prev.personal.contacts.map((contact, index) => 
-        index === 0 ? { ...contact, value: newEmail } : contact
-      )
-    }
+      contacts: prev.personal.contacts.map((contact, index) =>
+        index === 0 ? { ...contact, value: newEmail } : contact,
+      ),
+    },
   }));
 };
-
 ```
 
 #### Option B: ES2023 `with()`
 
 ES2023’s `with()` cleanly updates a specific array index immutably:
 
-```jsx
+```js
 const updateEmailWith = (newEmail) => {
-  setUserProfile(prev => {
+  setUserProfile((prev) => {
     const updatedContacts = prev.personal.contacts.with(0, {
       ...prev.personal.contacts[0],
-      value: newEmail
+      value: newEmail,
     });
 
     return {
       ...prev,
       personal: {
         ...prev.personal,
-        contacts: updatedContacts
-      }
+        contacts: updatedContacts,
+      },
     };
   });
 };
-
 ```
 
 ---
@@ -97,33 +93,31 @@ const updateEmailWith = (newEmail) => {
 
 #### Adding an item
 
-```jsx
+```js
 const addContact = (newContact) => {
-  setUserProfile(prev => ({
+  setUserProfile((prev) => ({
     ...prev,
     personal: {
       ...prev.personal,
-      contacts: [...prev.personal.contacts, newContact]
-    }
+      contacts: [...prev.personal.contacts, newContact],
+    },
   }));
 };
-
 ```
 
 #### Removing an item at index `targetIndex`
 
-```jsx
+```js
 const removeContact = (targetIndex) => {
-  setUserProfile(prev => ({
+  setUserProfile((prev) => ({
     ...prev,
     personal: {
       ...prev.personal,
       // Using ES2023 toSpliced() instead of filter()
-      contacts: prev.personal.contacts.toSpliced(targetIndex, 1)
-    }
+      contacts: prev.personal.contacts.toSpliced(targetIndex, 1),
+    },
   }));
 };
-
 ```
 
 ---
@@ -141,42 +135,43 @@ npm install use-immer
 
 #### Code Comparison: Native vs. `useImmer`
 
-```jsx
-import { useImmer } from 'use-immer';
+```js
+import { useImmer } from "use-immer";
 
 export function UserProfileEditor() {
   const [profile, updateProfile] = useImmer({
     id: 101,
     personal: {
-      name: 'Alice',
+      name: "Alice",
       contacts: [
-        { type: 'email', value: 'alice@example.com' },
-        { type: 'phone', value: '555-0199' }
-      ]
-    }
+        { type: "email", value: "alice@example.com" },
+        { type: "phone", value: "555-0199" },
+      ],
+    },
   });
 
   // Mutate draft directly! Immer creates a fresh immutable copy behind the scenes.
   const updateEmail = (newEmail) => {
-    updateProfile(draft => {
+    updateProfile((draft) => {
       draft.personal.contacts[0].value = newEmail;
     });
   };
 
   const addContact = () => {
-    updateProfile(draft => {
-      draft.personal.contacts.push({ type: 'address', value: '123 Main St' });
+    updateProfile((draft) => {
+      draft.personal.contacts.push({ type: "address", value: "123 Main St" });
     });
   };
 
   return (
     <div>
-      <button onClick={() => updateEmail('new@example.com')}>Update Email</button>
+      <button onClick={() => updateEmail("new@example.com")}>
+        Update Email
+      </button>
       <button onClick={addContact}>Add Contact</button>
     </div>
   );
 }
-
 ```
 
 ---
@@ -192,11 +187,10 @@ const state = {
   posts: [
     {
       id: 1,
-      comments: [{ id: 10, text: 'Great post!' }]
-    }
-  ]
+      comments: [{ id: 10, text: "Great post!" }],
+    },
+  ],
 };
-
 ```
 
 #### Normalized (Easy $O(1)$ updates)
@@ -204,19 +198,18 @@ const state = {
 ```javascript
 const state = {
   posts: {
-    1: { id: 1, commentIds: [10] }
+    1: { id: 1, commentIds: [10] },
   },
   comments: {
-    10: { id: 10, postId: 1, text: 'Great post!' }
-  }
+    10: { id: 10, postId: 1, text: "Great post!" },
+  },
 };
 
 // Updating comment 10 is direct and independent of the post:
-setComments(prev => ({
+setComments((prev) => ({
   ...prev,
-  10: { ...prev[10], text: 'Updated comment text!' }
+  10: { ...prev[10], text: "Updated comment text!" },
 }));
-
 ```
 
 ---
@@ -228,7 +221,7 @@ setComments(prev => ({
 3. **Use ES2023 methods (`with`, `toSpliced`):** For clean single-index array updates in native React.
 4. **Reach for `useImmer`:** If nesting exceeds 2 levels and flattening state isn't an option.
 
-*****************
+---
 
 # **Part 1 — Deeply nested state in React: Senior interview preparation**
 
@@ -270,11 +263,11 @@ const [customer, setCustomer] = useState({
         {
           transactionId: "T101",
           amount: 5000,
-          status: "Pending"
-        }
-      ]
-    }
-  ]
+          status: "Pending",
+        },
+      ],
+    },
+  ],
 });
 ```
 
@@ -284,18 +277,18 @@ A safe immutable update:
 
 ```javascript
 const updateTransactionStatus = (transactionId, status) => {
-  setCustomer(prev => ({
+  setCustomer((prev) => ({
     ...prev,
 
-    accounts: prev.accounts.map(account => ({
+    accounts: prev.accounts.map((account) => ({
       ...account,
 
-      transactions: account.transactions.map(transaction =>
+      transactions: account.transactions.map((transaction) =>
         transaction.transactionId === transactionId
           ? { ...transaction, status }
-          : transaction
-      )
-    }))
+          : transaction,
+      ),
+    })),
   }));
 };
 ```
@@ -313,9 +306,9 @@ Because React relies on state updates and reference comparisons to determine whe
 **Q2. Why do we use the functional state update?**
 
 ```javascript
-setUser(prev => ({
+setUser((prev) => ({
   ...prev,
-  name: "Updated"
+  name: "Updated",
 }));
 ```
 
@@ -370,11 +363,11 @@ const state = {
         {
           id: "T101",
           status: "Pending",
-          version: 10
-        }
-      ]
-    }
-  ]
+          version: 10,
+        },
+      ],
+    },
+  ],
 };
 ```
 
@@ -414,11 +407,9 @@ Instead of:
   accounts: [
     {
       id: "A101",
-      transactions: [
-        { id: "T101", status: "Pending", version: 10 }
-      ]
-    }
-  ]
+      transactions: [{ id: "T101", status: "Pending", version: 10 }],
+    },
+  ];
 }
 ```
 
@@ -452,8 +443,8 @@ const initialState = {
     A101: {
       id: "A101",
       balance: 50000,
-      transactionIds: ["T101"]
-    }
+      transactionIds: ["T101"],
+    },
   },
 
   transactions: {
@@ -461,9 +452,9 @@ const initialState = {
       id: "T101",
       accountId: "A101",
       status: "Pending",
-      version: 10
-    }
-  }
+      version: 10,
+    },
+  },
 };
 ```
 
@@ -481,7 +472,7 @@ Suppose these events arrive:
 The rule is:
 
 ```typescript
-incoming.version > current.version
+incoming.version > current.version;
 ```
 
 Only newer versions are accepted.
@@ -491,14 +482,11 @@ Example reducer:
 ```typescript
 function updateTransaction(
   state: BankingState,
-  incoming: Transaction
+  incoming: Transaction,
 ): BankingState {
   const current = state.transactions[incoming.id];
 
-  if (
-    current &&
-    incoming.version <= current.version
-  ) {
+  if (current && incoming.version <= current.version) {
     return state;
   }
 
@@ -507,8 +495,8 @@ function updateTransaction(
 
     transactions: {
       ...state.transactions,
-      [incoming.id]: incoming
-    }
+      [incoming.id]: incoming,
+    },
   };
 }
 ```
@@ -553,10 +541,7 @@ function getTransaction(id: string) {
   return transactions.get(id);
 }
 
-function subscribeTransaction(
-  id: string,
-  callback: () => void
-) {
+function subscribeTransaction(id: string, callback: () => void) {
   if (!listeners.has(id)) {
     listeners.set(id, new Set());
   }
@@ -584,14 +569,14 @@ function applyTransactionUpdate(incoming: Transaction) {
   transactions.set(incoming.id, incoming);
 
   // Notify only subscribers of this transaction.
-  listeners.get(incoming.id)?.forEach(callback => callback());
+  listeners.get(incoming.id)?.forEach((callback) => callback());
 }
 
 function useTransaction(id: string) {
   return useSyncExternalStore(
-    callback => subscribeTransaction(id, callback),
+    (callback) => subscribeTransaction(id, callback),
     () => getTransaction(id),
-    () => getTransaction(id)
+    () => getTransaction(id),
   );
 }
 ```
@@ -680,7 +665,7 @@ Suppose we have three transactions:
 const before = {
   T101: { id: "T101", status: "Pending", version: 10 },
   T102: { id: "T102", status: "Completed", version: 5 },
-  T103: { id: "T103", status: "Pending", version: 7 }
+  T103: { id: "T103", status: "Pending", version: 7 },
 };
 ```
 
@@ -689,7 +674,7 @@ After updating T101:
 ```javascript
 const after = {
   ...before,
-  T101: { id: "T101", status: "Completed", version: 12 }
+  T101: { id: "T101", status: "Completed", version: 12 },
 };
 ```
 
@@ -888,17 +873,17 @@ const result = await Transaction.updateOne(
   {
     _id: transactionId,
     status: "PENDING",
-    version: expectedVersion
+    version: expectedVersion,
   },
   {
     $set: {
       status: "APPROVED",
-      approvedBy: userId
+      approvedBy: userId,
     },
     $inc: {
-      version: 1
-    }
-  }
+      version: 1,
+    },
+  },
 );
 ```
 
@@ -977,11 +962,7 @@ interface BulkApprovalOperation {
   actorId: string;
   payloadHash: string;
 
-  status:
-    | "PROCESSING"
-    | "COMPLETED"
-    | "PARTIALLY_COMPLETED"
-    | "FAILED";
+  status: "PROCESSING" | "COMPLETED" | "PARTIALLY_COMPLETED" | "FAILED";
 
   results: Array<{
     transactionId: string;
@@ -1074,10 +1055,7 @@ T101 → Pending, version 10
 The frontend must reject that event.
 
 ```typescript
-function applyIncomingTransaction(
-  current: Transaction,
-  incoming: Transaction
-) {
+function applyIncomingTransaction(current: Transaction, incoming: Transaction) {
   if (incoming.version <= current.version) {
     return current;
   }
@@ -1272,7 +1250,7 @@ These changes must happen in the same database transaction.
 ```typescript
 interface Transaction {
   id: string;
-  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  status: "PENDING" | "APPROVED" | "REJECTED";
   version: number;
 }
 ```
@@ -1284,13 +1262,13 @@ interface BulkOperation {
   operationId: string;
   idempotencyKey: string;
   actorId: string;
-  status: 'COMPLETED' | 'PARTIAL' | 'FAILED';
+  status: "COMPLETED" | "PARTIAL" | "FAILED";
   total: number;
   approved: number;
   rejected: number;
   results: Array<{
     transactionId: string;
-    status: 'APPROVED' | 'REJECTED';
+    status: "APPROVED" | "REJECTED";
     reason?: string;
     resultingVersion?: number;
   }>;
@@ -1322,16 +1300,11 @@ Conceptually:
 ```typescript
 await session.withTransaction(async () => {
   // 1. Create durable operation record.
-
   // 2. Validate each transaction's current status,
   //    permission and expected version.
-
   // 3. Approve eligible transactions.
-
   // 4. Record individual success/failure results.
-
   // 5. Insert outbox events for committed approvals.
-
   // 6. Mark bulk operation as COMPLETED or PARTIAL.
 });
 ```
@@ -1353,19 +1326,23 @@ Let's follow the exact failure scenario.
 1. **Database transaction starts**
 
    50 transactions are checked.
+
 2. **Database transaction commits**
 
    45 approvals are saved, 5 failures are recorded, and 45 outbox events are inserted.
 
    Committed
+
 3. **Node.js crashes**
 
    Kafka has not received the events yet.
 
    Events pending
+
 4. **Outbox worker restarts**
 
    It discovers unpublished outbox records.
+
 5. **Events published to Kafka**
 
    The worker marks each successfully acknowledged event as published.
@@ -1387,15 +1364,16 @@ async function publishOutboxEvents() {
   for (const event of events) {
     try {
       await kafkaProducer.send({
-        topic: 'transaction-approval-events',
-        messages: [{
-          key: event.aggregateId,
-          value: JSON.stringify(event)
-        }]
+        topic: "transaction-approval-events",
+        messages: [
+          {
+            key: event.aggregateId,
+            value: JSON.stringify(event),
+          },
+        ],
       });
 
       await markOutboxEventPublished(event.eventId);
-
     } catch (error) {
       await recordPublishFailure(event.eventId, error);
     }
@@ -1459,7 +1437,7 @@ Create a unique index:
 ```javascript
 db.processedEvents.createIndex(
   { consumerName: 1, eventId: 1 },
-  { unique: true }
+  { unique: true },
 );
 ```
 
@@ -1470,7 +1448,7 @@ async function consumeApprovalEvent(event: ApprovalEvent) {
   await session.withTransaction(async () => {
     const alreadyProcessed = await ProcessedEvent.findOne({
       eventId: event.eventId,
-      consumerName: 'notification-service'
+      consumerName: "notification-service",
     }).session(session);
 
     if (alreadyProcessed) {
@@ -1479,11 +1457,16 @@ async function consumeApprovalEvent(event: ApprovalEvent) {
 
     await createNotification(event, session);
 
-    await ProcessedEvent.create([{
-      eventId: event.eventId,
-      consumerName: 'notification-service',
-      processedAt: new Date()
-    }], { session });
+    await ProcessedEvent.create(
+      [
+        {
+          eventId: event.eventId,
+          consumerName: "notification-service",
+          processedAt: new Date(),
+        },
+      ],
+      { session },
+    );
   });
 }
 ```
@@ -1673,7 +1656,7 @@ Example event:
 The frontend applies it only if:
 
 ```typescript
-incoming.version > current.version
+incoming.version > current.version;
 ```
 
 If the event is delayed or duplicated, it cannot overwrite newer state.
@@ -1689,26 +1672,33 @@ For a large transaction list, use a snapshot watermark and event replay rather t
 1. **React submits 50 approvals**
 
    Generates one idempotency key.
+
 2. **Database transaction commits**
 
    45 approved, 5 rejected, 45 outbox records created.
 
    Durable commit
+
 3. **Node.js crashes**
 
    No Kafka events have been published.
+
 4. **User refreshes browser**
 
    React retrieves the durable operation record and displays the correct 45/5 result.
+
 5. **Second administrator opens dashboard**
 
    REST reconciliation returns the latest committed transaction statuses.
+
 6. **Outbox worker recovers**
 
    Publishes pending events to Kafka.
+
 7. **Kafka consumer receives events**
 
    Inbox deduplication prevents duplicate side effects.
+
 8. **WebSocket notifications reach dashboards**
 
    Version checks prevent stale updates from replacing newer transaction data.
@@ -1826,9 +1816,9 @@ Create a unique compound index:
 db.inbox.createIndex(
   {
     consumerName: 1,
-    eventId: 1
+    eventId: 1,
   },
-  { unique: true }
+  { unique: true },
 );
 ```
 
@@ -1842,8 +1832,8 @@ Because different consumers have independent processing responsibilities. The no
 async function processEvent(event: ApprovalEvent) {
   await session.withTransaction(async () => {
     const existing = await Inbox.findOne({
-      consumerName: 'notification-service',
-      eventId: event.eventId
+      consumerName: "notification-service",
+      eventId: event.eventId,
     }).session(session);
 
     if (existing) {
@@ -1853,23 +1843,27 @@ async function processEvent(event: ApprovalEvent) {
     // Validate and update notification state.
 
     await Notification.create(
-      [{
-        eventId: event.eventId,
-        transactionId: event.transactionId,
-        status: 'APPROVED'
-      }],
-      { session }
+      [
+        {
+          eventId: event.eventId,
+          transactionId: event.transactionId,
+          status: "APPROVED",
+        },
+      ],
+      { session },
     );
 
     await Inbox.create(
-      [{
-        consumerName: 'notification-service',
-        eventId: event.eventId,
-        transactionId: event.transactionId,
-        aggregateVersion: event.aggregateVersion,
-        processedAt: new Date()
-      }],
-      { session }
+      [
+        {
+          consumerName: "notification-service",
+          eventId: event.eventId,
+          transactionId: event.transactionId,
+          aggregateVersion: event.aggregateVersion,
+          processedAt: new Date(),
+        },
+      ],
+      { session },
     );
   });
 }
@@ -1972,15 +1966,15 @@ The update must be conditional:
 const result = await NotificationState.updateOne(
   {
     transactionId: event.transactionId,
-    latestVersion: { $lt: event.aggregateVersion }
+    latestVersion: { $lt: event.aggregateVersion },
   },
   {
     $set: {
       latestVersion: event.aggregateVersion,
-      status: event.status
-    }
+      status: event.status,
+    },
   },
-  { session }
+  { session },
 );
 ```
 
@@ -2036,7 +2030,7 @@ await session.withTransaction(async () => {
   await Notification.create([notification], { session });
 
   await NotificationOutbox.create([outboxEvent], {
-    session
+    session,
   });
 });
 ```
@@ -2078,8 +2072,7 @@ function retryDelay(attempt: number) {
   const baseDelay = 1000;
   const maxDelay = 60000;
 
-  const exponential =
-    Math.min(baseDelay * 2 ** attempt, maxDelay);
+  const exponential = Math.min(baseDelay * 2 ** attempt, maxDelay);
 
   return Math.random() * exponential;
 }

@@ -24,7 +24,7 @@ Navigating from `/dashboard/settings` to `/dashboard/analytics`:
 
 This is why layouts are the correct place for persistent UI chrome: navigation, sidebars, tab bars, WebSocket connections, or anything that shouldn't reset on every click. Contrast this with navigating from `/dashboard/analytics` to `/marketing` (assuming it's a fully separate top-level route not under `dashboard/`): the dashboard layout unmounts entirely because it's no longer part of the matched route tree, and any state inside it is lost.
 
-```tsx
+```js
 // app/dashboard/layout.tsx
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   // DashboardNav mounts once and persists across /dashboard/* navigations

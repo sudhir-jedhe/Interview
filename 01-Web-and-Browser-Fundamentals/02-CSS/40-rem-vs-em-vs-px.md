@@ -145,7 +145,7 @@ This distinction is important in senior-level interviews.
 
 .child {
   font-size: 0.8em; /* 16px */
-  padding: 1em;     /* 16px */
+  padding: 1em; /* 16px */
 }
 ```
 
@@ -162,8 +162,8 @@ html {
 }
 
 .card {
-  font-size: 1rem;    /* 16px */
-  padding: 1.5rem;    /* 24px */
+  font-size: 1rem; /* 16px */
+  padding: 1.5rem; /* 24px */
   margin-bottom: 2rem; /* 32px */
 }
 ```
@@ -375,15 +375,12 @@ A reusable button using CSS Modules and SCSS:
 
 **Button.jsx**
 
-```jsx
+```js
 import styles from "./Button.module.scss";
 
 function Button({ size = "medium", children, onClick }) {
   return (
-    <button
-      className={`${styles.button} ${styles[size]}`}
-      onClick={onClick}
-    >
+    <button className={`${styles.button} ${styles[size]}`} onClick={onClick}>
       {children}
     </button>
   );

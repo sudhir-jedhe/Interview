@@ -2,7 +2,7 @@
 
 Many developers confuse these.
 
-***
+---
 
 ## Virtual DOM
 
@@ -32,15 +32,13 @@ Real DOM Update
 
 Example:
 
-```jsx
-const [count,
-       setCount] =
-  useState(0);
+```js
+const [count, setCount] = useState(0);
 ```
 
 React internally updates the Virtual DOM.
 
-***
+---
 
 ## Shallow Rendering
 
@@ -66,11 +64,11 @@ Current Component
 
 without rendering children.
 
-***
+---
 
 ### Example
 
-```jsx
+```js
 function UserCard() {
   return (
     <div>
@@ -83,18 +81,15 @@ function UserCard() {
 
 ### Shallow Render
 
-```jsx
-const renderer =
-  new ShallowRenderer();
+```js
+const renderer = new ShallowRenderer();
 
-renderer.render(
-  <UserCard />
-);
+renderer.render(<UserCard />);
 ```
 
 Only:
 
-```jsx
+```js
 <div>
   <Avatar />
   <UserInfo />
@@ -105,5 +100,4 @@ is tested.
 
 The child components are not actually rendered.
 
-***
-
+---

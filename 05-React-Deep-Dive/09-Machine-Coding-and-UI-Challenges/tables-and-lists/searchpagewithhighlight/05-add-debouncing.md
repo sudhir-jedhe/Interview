@@ -4,7 +4,7 @@ Avoid filtering on every key stroke.
 
 ## useDebounce Hook
 
-```tsx
+```js
 import {
   useEffect,
   useState,
@@ -32,10 +32,8 @@ export function useDebounce(
 
 Usage:
 
-```tsx
-const debouncedSearch =
-  useDebounce(searchTerm, 300);
+```js
+const debouncedSearch = useDebounce(searchTerm, 300);
 ```
 
-***
-
+---

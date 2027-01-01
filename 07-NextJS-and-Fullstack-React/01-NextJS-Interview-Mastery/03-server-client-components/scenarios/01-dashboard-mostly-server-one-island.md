@@ -2,9 +2,9 @@
 
 Your analytics dashboard shows a grid of metric cards (revenue, signups, churn — all fetched from your data warehouse) plus a single date-range filter dropdown that, when changed, re-fetches and re-renders the metric cards for the new range. The current implementation marks the entire `DashboardPage` as `"use client"` because of the dropdown, and does all data fetching in a `useEffect` on mount and on filter change.
 
-**Approach:** The dropdown is the only genuinely interactive piece — everything else (the metric cards themselves) can be a Server Component if you change *how* the filter change is communicated: instead of client-side `useEffect` refetching, use the URL's `searchParams` as the source of truth for the date range, and let the Server Component page re-render server-side when the URL changes.
+**Approach:** The dropdown is the only genuinely interactive piece — everything else (the metric cards themselves) can be a Server Component if you change _how_ the filter change is communicated: instead of client-side `useEffect` refetching, use the URL's `searchParams` as the source of truth for the date range, and let the Server Component page re-render server-side when the URL changes.
 
-```tsx
+```js
 // app/dashboard/page.tsx — back to a Server Component
 import { DateRangeFilter } from './DateRangeFilter'
 import { MetricCard } from './MetricCard'
@@ -30,7 +30,7 @@ export default async function DashboardPage({
 }
 ```
 
-```tsx
+```js
 // app/dashboard/DateRangeFilter.tsx — the only Client Component
 'use client'
 import { useRouter, useSearchParams } from 'next/navigation'

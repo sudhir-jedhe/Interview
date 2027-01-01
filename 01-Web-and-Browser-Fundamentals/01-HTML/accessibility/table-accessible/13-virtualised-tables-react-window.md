@@ -3,30 +3,25 @@
 If using:
 
 ```javascript
-react-window
+react - window;
 ```
 
 or
 
 ```javascript
-react-virtualized
+react - virtualized;
 ```
 
 ensure rows expose accessibility roles:
 
-```jsx
-<div role="row">
-  ...
-</div>
+```js
+<div role="row">...</div>
 ```
 
-```jsx
-<div role="cell">
-  ...
-</div>
+```js
+<div role="cell">...</div>
 ```
 
 Custom virtualisation often breaks native table semantics if not handled correctly.
 
-***
-
+---

@@ -4,7 +4,7 @@
 
 If you want to truncate based on **number of visible lines** (e.g., clamp at 3 lines) rather than character length, CSS `-webkit-line-clamp` combined with React state is the cleanest approach.
 
-```tsx
+```js
 import React, { useState } from "react";
 
 interface LineClampProps {
@@ -49,4 +49,3 @@ export const LineClampText: React.FC<LineClampProps> = ({
 ```
 
 ---
-

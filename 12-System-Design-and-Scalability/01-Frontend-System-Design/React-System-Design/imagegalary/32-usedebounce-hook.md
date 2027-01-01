@@ -1,6 +1,6 @@
 # useDebounce Hook
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 export function useDebounce(value, delay = 500) {
@@ -19,4 +19,3 @@ export function useDebounce(value, delay = 500) {
 ```
 
 ---
-

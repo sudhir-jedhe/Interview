@@ -38,7 +38,7 @@ React natively supports all custom `data-*` attributes. Unlike standard HTML att
 
 ### Basic JSX Syntax
 
-```jsx
+```js
 function UserCard({ userId, role }) {
   return (
     <div data-user-id={userId} data-role={role} className="card">
@@ -56,7 +56,7 @@ function UserCard({ userId, role }) {
 
 Testing libraries (like `@testing-library/react` and Cypress) strongly recommend using `data-testid` or custom data attributes to select DOM elements in tests rather than targeting CSS classes or element structure, which frequently change during design updates.
 
-```jsx
+```js
 // Component
 function LoginForm() {
   return (
@@ -82,7 +82,7 @@ test("finds submit button", () => {
 
 When attaching a single click handler to a parent element (Event Delegation) to handle clicks on list items, data attributes let you read individual item properties directly from the event target without creating inline closures for every item.
 
-```jsx
+```js
 function ProductList({ products, onSelect }) {
   const handleClick = (e) => {
     // Read data-id from the clicked button or container
@@ -113,7 +113,7 @@ You can target data attributes directly in CSS to trigger styles based on compon
 
 #### Standard CSS
 
-```jsx
+```js
 // JSX Component
 function Badge({ status }) {
   // status can be "active", "pending", "disabled"
@@ -142,7 +142,7 @@ function Badge({ status }) {
 
 Tailwind natively supports dataset state modifiers:
 
-```jsx
+```js
 <div
   data-state={isOpen ? "open" : "closed"}
   className="data-[state=open]:bg-blue-500 data-[state=closed]:bg-gray-200"
@@ -162,7 +162,7 @@ In traditional vanilla JavaScript, data attributes were heavily used to manage a
 
 ### React State (Correct) vs DOM Data (Incorrect)
 
-```jsx
+```js
 // ❌ Anti-pattern in React (Treating DOM as state)
 function BadCounter() {
   const handleClick = (e) => {
@@ -259,7 +259,7 @@ In React, data attributes can be used just like they are used in regular HTML. H
 
 #### **Example 1: Adding Data Attributes in JSX**
 
-```jsx
+```js
 function App() {
   return (
     <div data-user-id="123" data-role="admin">
@@ -275,7 +275,7 @@ In this example, we are setting `data-user-id` and `data-role` directly in the J
 
 In React, if you need to access or manipulate data attributes, you can use the `ref` system to get a reference to a DOM element.
 
-```jsx
+```js
 import React, { useRef, useEffect } from "react";
 
 function App() {
@@ -310,7 +310,7 @@ export default App;
 
 You can also update data attributes in React dynamically. For example, let's say you want to modify the `data-*` attribute based on some state change:
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function App() {

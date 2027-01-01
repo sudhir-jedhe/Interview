@@ -28,8 +28,8 @@ In JavaScript, while objects and arrays are mutable by default, you can create *
 
 ```javascript
 const person = {
-  name: 'John',
-  age: 30
+  name: "John",
+  age: 30,
 };
 
 // Making the object immutable
@@ -37,7 +37,7 @@ Object.freeze(person);
 
 // Attempting to change the object
 person.age = 31; // This will not change the object
-person.city = 'New York'; // This will not add a new property
+person.city = "New York"; // This will not add a new property
 
 console.log(person); // { name: 'John', age: 30 }
 ```
@@ -50,7 +50,7 @@ console.log(person); // { name: 'John', age: 30 }
 You can declare variables as `const` to prevent reassignment, which is a simple way to ensure that the variable itself is not mutated:
 
 ```javascript
-const person = { name: 'John', age: 30 };
+const person = { name: "John", age: 30 };
 
 // person = {};  // This would throw an error as `const` prevents reassignment
 ```
@@ -72,12 +72,12 @@ React’s state should be treated as immutable to avoid direct mutations. When y
 ```javascript
 // Incorrect (mutating state directly)
 this.setState({
-  todos: this.state.todos.push('New Task') // This mutates the state directly
+  todos: this.state.todos.push("New Task"), // This mutates the state directly
 });
 
 // Correct (immutable update)
-this.setState(prevState => ({
-  todos: [...prevState.todos, 'New Task'] // Creates a new array
+this.setState((prevState) => ({
+  todos: [...prevState.todos, "New Task"], // Creates a new array
 }));
 ```
 
@@ -85,11 +85,11 @@ this.setState(prevState => ({
 
 When using the `useState` hook, always update the state immutably.
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function TodoList() {
-  const [todos, setTodos] = useState(['Buy milk', 'Clean room']);
+  const [todos, setTodos] = useState(["Buy milk", "Clean room"]);
 
   // Add a new todo in an immutable way
   const addTodo = (newTodo) => {
@@ -103,7 +103,7 @@ function TodoList() {
           <li key={index}>{todo}</li>
         ))}
       </ul>
-      <button onClick={() => addTodo('Go to gym')}>Add Todo</button>
+      <button onClick={() => addTodo("Go to gym")}>Add Todo</button>
     </div>
   );
 }
@@ -125,18 +125,18 @@ While `Object.freeze()` can be useful for making objects immutable, it doesn’t
 `Immutable.js` provides persistent immutable data structures, such as `List`, `Map`, and `Record`, that allow for more advanced use cases and optimizations.
 
 ```javascript
-import { Map } from 'immutable';
+import { Map } from "immutable";
 
 const person = Map({
-  name: 'John',
-  age: 30
+  name: "John",
+  age: 30,
 });
 
 // Immutable data structure
-const updatedPerson = person.set('age', 31);
+const updatedPerson = person.set("age", 31);
 
-console.log(person.get('age')); // 30 (original data remains unchanged)
-console.log(updatedPerson.get('age')); // 31 (new data)
+console.log(person.get("age")); // 30 (original data remains unchanged)
+console.log(updatedPerson.get("age")); // 31 (new data)
 ```
 
 - The `Map` object from `Immutable.js` creates an immutable key-value store, and changes create new versions of the data.
@@ -146,15 +146,15 @@ console.log(updatedPerson.get('age')); // 31 (new data)
 [**Immer**](https://immerjs.github.io/immer/) is a library that makes working with immutable data more convenient by allowing you to work with **mutable syntax** but producing an immutable result.
 
 ```javascript
-import produce from 'immer';
+import produce from "immer";
 
 const person = {
-  name: 'John',
-  age: 30
+  name: "John",
+  age: 30,
 };
 
 // Immer produces immutable data
-const updatedPerson = produce(person, draft => {
+const updatedPerson = produce(person, (draft) => {
   draft.age = 31; // Mutate the draft (but produces a new object)
 });
 
@@ -178,14 +178,14 @@ console.log(updatedPerson.age); // 31 (new data)
    - To remove an item from an array:
 
      ```javascript
-     const newArray = oldArray.filter(item => item !== itemToRemove);
+     const newArray = oldArray.filter((item) => item !== itemToRemove);
      ```
 
    - To update an item in an array:
 
      ```javascript
-     const newArray = oldArray.map(item =>
-       item.id === updatedItem.id ? updatedItem : item
+     const newArray = oldArray.map((item) =>
+       item.id === updatedItem.id ? updatedItem : item,
      );
      ```
 

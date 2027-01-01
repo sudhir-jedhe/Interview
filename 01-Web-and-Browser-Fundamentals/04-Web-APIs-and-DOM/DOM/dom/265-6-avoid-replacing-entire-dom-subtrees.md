@@ -2,7 +2,7 @@
 
 Bad:
 
-```jsx
+```js
 container.innerHTML = hugeMarkup;
 ```
 
@@ -25,4 +25,3 @@ Incremental Updates
 React's reconciliation model naturally supports this through controlled updates rather than complete DOM replacement.
 
 ---
-

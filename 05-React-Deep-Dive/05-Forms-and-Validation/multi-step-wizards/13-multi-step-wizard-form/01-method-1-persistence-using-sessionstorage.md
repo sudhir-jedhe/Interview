@@ -5,12 +5,12 @@ This pattern synchronizes form data to `sessionStorage` in real-time as the user
 ### Step 1: Storage Helper Hook (`useFormSessionStorage.ts`)
 
 ```typescript
-import { useEffect } from 'react';
-import { UseFormReturn, FieldValues } from 'react-hook-form';
+import { useEffect } from "react";
+import { UseFormReturn, FieldValues } from "react-hook-form";
 
 export function useFormSessionStorage<T extends FieldValues>(
   storageKey: string,
-  methods: UseFormReturn<T>
+  methods: UseFormReturn<T>,
 ) {
   const { watch, reset } = methods;
 
@@ -23,7 +23,7 @@ export function useFormSessionStorage<T extends FieldValues>(
         // Reset form with stored values
         reset(parsed);
       } catch (err) {
-        console.error('Failed to parse stored form state:', err);
+        console.error("Failed to parse stored form state:", err);
       }
     }
   }, [storageKey, reset]);
@@ -37,12 +37,11 @@ export function useFormSessionStorage<T extends FieldValues>(
     return () => subscription.unsubscribe();
   }, [watch, storageKey]);
 }
-
 ```
 
 ### Step 2: Implementation in Wizard Component
 
-```tsx
+```js
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -146,4 +145,3 @@ export function SessionStorageWizard() {
 ```
 
 ---
-

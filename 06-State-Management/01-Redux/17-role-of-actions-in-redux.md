@@ -157,7 +157,7 @@ In this reducer:
 
 Once the action creators are set up, you can dispatch them from your React components to trigger state changes.
 
-```jsx
+```js
 // src/containers/TodoApp.js
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";

@@ -4,13 +4,13 @@ Imagine:
 
 ### Before
 
-```jsx
+```js
 <button>Click</button>
 ```
 
 ### After
 
-```jsx
+```js
 <button>Submit</button>
 ```
 
@@ -38,4 +38,3 @@ textContent
 This results in minimal DOM mutation. [6](https://bing.com/search?q=React+Virtual+DOM+reconciliation+React+Fiber)[7](https://dev.to/ad99526/react-reconciliation-fiber-and-virtual-dom-explained-without-the-jargon-51ng)
 
 ---
-

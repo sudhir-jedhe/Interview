@@ -12,9 +12,9 @@ An Execution Context is an abstract environment created by the engine whenever c
 
 There are three types:
 
-* **Global Execution Context (GEC):** Created by default before any code runs. There is only **one** GEC per application. It creates the global object (`window` in browsers, `global` in Node.js) and sets `this` to point to it.
-* **Function Execution Context (FEC):** Created every time a function is **invoked** (not when defined). Each function call gets its own independent FEC.
-* **Eval Execution Context:** Created when code is executed inside an `eval()` string (rarely used).
+- **Global Execution Context (GEC):** Created by default before any code runs. There is only **one** GEC per application. It creates the global object (`window` in browsers, `global` in Node.js) and sets `this` to point to it.
+- **Function Execution Context (FEC):** Created every time a function is **invoked** (not when defined). Each function call gets its own independent FEC.
+- **Eval Execution Context:** Created when code is executed inside an `eval()` string (rarely used).
 
 ---
 
@@ -46,9 +46,9 @@ Before executing code, the engine scans the code to set up memory allocation:
 
 1. **Hoisting**:
 
-* Functions declared with `function foo() {}` are stored entirely in memory.
-* Variables declared with `var` are allocated memory and initialized with `undefined`.
-* Variables declared with `let` and `const` are allocated memory but left uninitialized in the **Temporal Dead Zone (TDZ)**. Accessing them before initialization throws a `ReferenceError`.
+- Functions declared with `function foo() {}` are stored entirely in memory.
+- Variables declared with `var` are allocated memory and initialized with `undefined`.
+- Variables declared with `let` and `const` are allocated memory but left uninitialized in the **Temporal Dead Zone (TDZ)**. Accessing them before initialization throws a `ReferenceError`.
 
 1. **Setup Scope Chain & Lexical Environment**: The engine determines outer parent links.
 2. **Determine `this` Binding**: The value of `this` is dynamically evaluated based on how the function was called.
@@ -57,8 +57,8 @@ Before executing code, the engine scans the code to set up memory allocation:
 
 The engine executes the code line by line:
 
-* Assigns actual values to variables (`x = 10`).
-* Invokes functions, triggering the creation of a *new* Function Execution Context.
+- Assigns actual values to variables (`x = 10`).
+- Invokes functions, triggering the creation of a _new_ Function Execution Context.
 
 ---
 
@@ -76,7 +76,6 @@ function second() {
 }
 
 first();
-
 ```
 
 ### Call Stack Lifecycle
@@ -128,13 +127,13 @@ When JavaScript looks up a variable, it follows the **Scope Chain**:
 4. If still not found, throws a `ReferenceError`.
 
 ```javascript
-const globalVar = 'Global';
+const globalVar = "Global";
 
 function outer() {
-  const outerVar = 'Outer';
+  const outerVar = "Outer";
 
   function inner() {
-    const innerVar = 'Inner';
+    const innerVar = "Inner";
     console.log(innerVar, outerVar, globalVar);
   }
 
@@ -142,7 +141,6 @@ function outer() {
 }
 
 outer();
-
 ```
 
 ### Visualizing the Lexical Environment Chain
@@ -170,15 +168,15 @@ outer();
 
 When `console.log(globalVar)` runs inside `inner()`:
 
-* Engine checks `inner` Environment Record $\rightarrow$ Not found.
-* Follows `outerEnv` to `outer` Environment Record $\rightarrow$ Not found.
-* Follows `outerEnv` to `Global` Environment Record $\rightarrow$ Found!
+- Engine checks `inner` Environment Record $\rightarrow$ Not found.
+- Follows `outerEnv` to `outer` Environment Record $\rightarrow$ Not found.
+- Follows `outerEnv` to `Global` Environment Record $\rightarrow$ Found!
 
 ---
 
 ## How This Connects to Closures
 
-A **closure** happens because when a function is *created*, it retains an internal hidden property called `[[Environment]]` that points directly to the Lexical Environment in which it was created.
+A **closure** happens because when a function is _created_, it retains an internal hidden property called `[[Environment]]` that points directly to the Lexical Environment in which it was created.
 
 Even after `outer()` finishes and its Function Execution Context is popped off the Call Stack, the **Lexical Environment** created during `outer()`'s execution **is not garbage collected** if `inner()`'s `[[Environment]]` reference still points to it!
 
@@ -198,7 +196,6 @@ const counter = makeCounter();
 // [[Environment]] property retains a live pointer to it!
 
 console.log(counter()); // 1
-
 ```
 
 ---
@@ -278,11 +275,11 @@ An execution context is an abstract environment in which JavaScript code is eval
 
 It maintains information such as:
 
-* Lexical environment.
-* Variable environment.
-* Outer environment references.
-* `this` binding.
-* Execution state.
+- Lexical environment.
+- Variable environment.
+- Outer environment references.
+- `this` binding.
+- Execution state.
 
 ### **Types of execution contexts**
 
@@ -385,9 +382,9 @@ The call stack is a LIFO (Last In, First Out) data structure that tracks active 
 
 Think of it as a stack of tasks:
 
-* The most recently invoked function executes first.
-* When it returns, it is removed.
-* Execution resumes in the function that called it.
+- The most recently invoked function executes first.
+- When it returns, it is removed.
+- Execution resumes in the function that called it.
 
 ### **Example**
 
@@ -443,7 +440,7 @@ Bottom of stack
 
 The global execution context is active.
 
- PreviousNext 
+PreviousNext
 
 Reset visualization
 
@@ -848,11 +845,7 @@ function outer() {
   function inner() {
     const innerValue = 300;
 
-    console.log(
-      globalValue,
-      outerValue,
-      innerValue
-    );
+    console.log(globalValue, outerValue, innerValue);
   }
 
   return inner;
@@ -876,31 +869,37 @@ Let's connect all three concepts.
 1. **Global execution context created**
 
    The global environment establishes `globalValue` and `outer`.
+
 2. `outer()`** invoked**
 
    Its execution context is pushed onto the call stack. The local binding `outerValue` is initialized to `200`.
+
 3. `inner()`** function created**
 
    The function retains its lexical environment relationship to `outer()`.
+
 4. `outer()`** returns**
 
    Its execution context is popped from the active call stack. Its relevant lexical environment remains reachable through the returned function.
+
 5. `myFunction()`** invoked**
 
    A new execution context is created for `inner()`.
+
 6. **Scope chain resolution**
 
    JavaScript finds `innerValue`, then `outerValue`, then `globalValue`.
+
 7. `inner()`** returns**
 
    Its execution context is removed from the call stack.
 
 This example demonstrates:
 
-* Execution context manages the currently executing function.
-* Call stack manages the order of function invocations.
-* Lexical environments resolve variable references.
-* Closures preserve access to outer bindings.
+- Execution context manages the currently executing function.
+- Call stack manages the order of function invocations.
+- Lexical environments resolve variable references.
+- Closures preserve access to outer bindings.
 
 ## **9. What actually happens inside V8?**
 
@@ -924,10 +923,10 @@ Execution context, lexical environment, and environment records are ECMAScript s
 
 For example:
 
-* Local variables may be stored in registers or stack slots.
-* Some variables captured by closures may need longer-lived storage.
-* The engine can optimize away unnecessary allocations.
-* Function calls may sometimes be optimized or inlined.
+- Local variables may be stored in registers or stack slots.
+- Some variables captured by closures may need longer-lived storage.
+- The engine can optimize away unnecessary allocations.
+- Function calls may sometimes be optimized or inlined.
 
 Therefore, avoid saying that every variable is always stored in a separate heap object or that every execution context has an identical physical memory layout.
 
@@ -945,7 +944,7 @@ Example:
 ```js
 function createUser() {
   const user = {
-    name: "Sudhir"
+    name: "Sudhir",
   };
 
   return user;
@@ -956,9 +955,9 @@ const result = createUser();
 
 When `createUser()` returns:
 
-* Its execution context leaves the active call stack.
-* The returned object remains reachable through `result`.
-* The object cannot be garbage-collected while it remains reachable.
+- Its execution context leaves the active call stack.
+- The returned object remains reachable through `result`.
+- The object cannot be garbage-collected while it remains reachable.
 
 The same reachability principle explains closure memory retention.
 
@@ -968,7 +967,7 @@ These concepts are particularly important in React because function components e
 
 ### **Scenario 1: Why are local variables recreated on every render?**
 
-```jsx
+```js
 function Counter() {
   let count = 0;
 
@@ -977,11 +976,7 @@ function Counter() {
     console.log(count);
   }
 
-  return (
-    <button onClick={increment}>
-      Increment
-    </button>
-  );
+  return <button onClick={increment}>Increment</button>;
 }
 ```
 
@@ -995,21 +990,17 @@ This variable does not persist as React state.
 
 **Correct approach:**
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
   const [count, setCount] = useState(0);
 
   function increment() {
-    setCount(previous => previous + 1);
+    setCount((previous) => previous + 1);
   }
 
-  return (
-    <button onClick={increment}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={increment}>Count: {count}</button>;
 }
 ```
 
@@ -1019,7 +1010,7 @@ React preserves state between renders, while ordinary local variables are recrea
 
 Suppose a developer creates an interval inside `useEffect`.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -1033,11 +1024,7 @@ function Counter() {
     return () => clearInterval(timer);
   }, []);
 
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
 }
 ```
 
@@ -1054,7 +1041,7 @@ If the callback needs to update state using its previous value:
 ```js
 useEffect(() => {
   const timer = setInterval(() => {
-    setCount(previous => previous + 1);
+    setCount((previous) => previous + 1);
   }, 1000);
 
   return () => clearInterval(timer);

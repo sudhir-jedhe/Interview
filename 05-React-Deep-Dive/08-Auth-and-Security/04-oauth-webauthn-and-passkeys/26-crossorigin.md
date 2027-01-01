@@ -40,18 +40,17 @@ Subresource Integrity relies on the browser calculating a cryptographic hash (SH
 
 ```html
 <!-- ❌ WRONG: SRI will fail because the opaque response blocks byte inspection -->
-<script 
-  src="https://cdn.example.com/library.js" 
+<script
+  src="https://cdn.example.com/library.js"
   integrity="sha384-oqVuAfXR..."
 ></script>
 
 <!-- ✅ CORRECT: CORS mode allows byte inspection to verify the hash -->
-<script 
-  src="https://cdn.example.com/library.js" 
-  integrity="sha384-oqVuAfXR..." 
+<script
+  src="https://cdn.example.com/library.js"
+  integrity="sha384-oqVuAfXR..."
   crossorigin="anonymous"
 ></script>
-
 ```
 
 If `crossorigin` is omitted when using an `integrity` attribute, the browser cannot inspect the raw byte stream to calculate the checksum. **The browser rejects the script and refuses to execute it.**
@@ -88,12 +87,12 @@ Enabling `crossorigin="anonymous"` tells the browser to request CORS clearance. 
 
 <br>`Sec-Fetch-Mode: cors`<br>
 
-<br>*(No cookies/HTTP Auth)* | `Access-Control-Allow-Origin: *` *(or specific origin)* |
+<br>_(No cookies/HTTP Auth)_ | `Access-Control-Allow-Origin: *` _(or specific origin)_ |
 | **Use Credentials** | `<script src="..." crossorigin="use-credentials">` | `Origin: [https://my-app.com](https://my-app.com)`<br>
 
 <br>`Sec-Fetch-Mode: cors`<br>
 
-<br>*(Sends cookies/HTTP Auth)* | `Access-Control-Allow-Origin: [https://my-app.com](https://my-app.com)`<br>
+<br>_(Sends cookies/HTTP Auth)_ | `Access-Control-Allow-Origin: [https://my-app.com](https://my-app.com)`<br>
 
 <br>`Access-Control-Allow-Credentials: true` |
 
@@ -149,10 +148,7 @@ The browser can execute the script, but cross-origin runtime errors may be maske
 CORS mode
 
 ```html
-<script
-  src="https://cdn.example.com/app.js"
-  crossorigin="anonymous"
-></script>
+<script src="https://cdn.example.com/app.js" crossorigin="anonymous"></script>
 ```
 
 Uses CORS without cross-origin credentials. The CDN must permit the requesting origin.
@@ -183,9 +179,9 @@ Here is the corrected comparison.
 | `Access-Control-Allow-Origin`      | Not required                              | `*` or matching origin | Exact origin                       |
 | `Access-Control-Allow-Credentials` | Not required                              | Not required           | `true`                             |
 
-Sources: [MDN crossorigin reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/crossorigin?utm_source=chatgpt.com). 
+Sources: [MDN crossorigin reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/crossorigin?utm_source=chatgpt.com).
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+1
 
@@ -223,9 +219,9 @@ The browser:
 
 For cross-origin SRI, the request must use CORS and the CDN must return an appropriate `Access-Control-Allow-Origin` response header.
 
-Without CORS, the browser blocks cross-origin SRI requests. This is an intentional security restriction, not simply an inability to calculate a hash. 
+Without CORS, the browser blocks cross-origin SRI requests. This is an intentional security restriction, not simply an inability to calculate a hash.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+1
 
@@ -264,9 +260,9 @@ The CDN must respond with:
 Access-Control-Allow-Origin: *
 ```
 
-Now the browser can expose more useful error information, including the message and source location, subject to the browser's error-reporting behavior. 
+Now the browser can expose more useful error information, including the message and source location, subject to the browser's error-reporting behavior.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+1
 
@@ -276,7 +272,7 @@ Suppose your React application loads a third-party library dynamically.
 
 You can configure the attribute through JavaScript:
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function ExternalScript() {

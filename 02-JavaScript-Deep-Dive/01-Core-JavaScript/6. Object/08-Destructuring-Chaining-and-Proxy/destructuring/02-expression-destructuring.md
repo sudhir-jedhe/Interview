@@ -18,11 +18,11 @@ To fix the issue, you need to wrap the destructuring assignment in parentheses t
 
 ```javascript
 const obj = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 // Destructure and assign values
-({x: obj['name']} = {x: "Sagar"}); // Wrap the expression in parentheses
+({ x: obj["name"] } = { x: "Sagar" }); // Wrap the expression in parentheses
 
 console.log(obj); // Logs: { name: "Sagar" }
 ```
@@ -38,7 +38,9 @@ console.log(obj); // Logs: { name: "Sagar" }
 > **Final Output:**
 
 ```javascript
-{ name: "Sagar" }
+{
+  name: "Sagar";
+}
 ```
 
 By wrapping the expression in parentheses, the code works as expected and modifies the `name` property of `obj` to `"Sagar"`.
@@ -61,7 +63,7 @@ console.log(b); // 20
 console.log(c); // 30
 ```
 
-***
+---
 
 ## Skip Values
 
@@ -74,7 +76,7 @@ console.log(first); // 10
 console.log(third); // 30
 ```
 
-***
+---
 
 ## Rest Operator
 
@@ -85,12 +87,12 @@ const arr = [10, 20, 30, 40, 50];
 
 const [a, b, ...rest] = arr;
 
-console.log(a);     // 10
-console.log(b);     // 20
-console.log(rest);  // [30, 40, 50]
+console.log(a); // 10
+console.log(b); // 20
+console.log(rest); // [30, 40, 50]
 ```
 
-***
+---
 
 ## Swap Variables
 
@@ -104,7 +106,7 @@ console.log(x); // 20
 console.log(y); // 10
 ```
 
-***
+---
 
 # Object Destructuring
 
@@ -118,55 +120,46 @@ The training material demonstrates extracting object properties directly into va
 const user = {
   name: "Sudhir",
   role: "Project Lead",
-  location: "Pune"
+  location: "Pune",
 };
 
-const {
-  name,
-  role
-} = user;
+const { name, role } = user;
 
 console.log(name); // Sudhir
 console.log(role); // Project Lead
 ```
 
-***
+---
 
 ## Rename Variables
 
 ```javascript
 const user = {
   name: "Sudhir",
-  role: "Lead"
+  role: "Lead",
 };
 
-const {
-  name: userName,
-  role: userRole
-} = user;
+const { name: userName, role: userRole } = user;
 
 console.log(userName);
 console.log(userRole);
 ```
 
-***
+---
 
 ## Default Values
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
-const {
-  name,
-  city = "Pune"
-} = user;
+const { name, city = "Pune" } = user;
 
 console.log(city); // Pune
 ```
 
-***
+---
 
 # Nested Object Destructuring
 
@@ -175,22 +168,19 @@ const employee = {
   id: 1,
   profile: {
     name: "Sudhir",
-    role: "Project Lead"
-  }
+    role: "Project Lead",
+  },
 };
 
 const {
-  profile: {
-    name,
-    role
-  }
+  profile: { name, role },
 } = employee;
 
 console.log(name);
 console.log(role);
 ```
 
-***
+---
 
 # Array of Objects Destructuring
 
@@ -200,30 +190,27 @@ Very common in React.
 const users = [
   {
     id: 1,
-    name: "Sudhir"
+    name: "Sudhir",
   },
   {
     id: 2,
-    name: "John"
-  }
+    name: "John",
+  },
 ];
 
-const [
-  firstUser,
-  secondUser
-] = users;
+const [firstUser, secondUser] = users;
 
 console.log(firstUser.name);
 console.log(secondUser.name);
 ```
 
-***
+---
 
 # React Example: Props Destructuring
 
 ## Without Destructuring
 
-```jsx
+```js
 function UserCard(props) {
   return (
     <div>
@@ -234,15 +221,12 @@ function UserCard(props) {
 }
 ```
 
-***
+---
 
 ## With Destructuring
 
-```jsx
-function UserCard({
-  name,
-  email
-}) {
+```js
+function UserCard({ name, email }) {
   return (
     <div>
       {name}
@@ -258,47 +242,42 @@ function UserCard({
 
 ✅ Common interview pattern
 
-***
+---
 
 # React useState Destructuring
 
-```jsx
-const [count, setCount] =
-  useState(0);
+```js
+const [count, setCount] = useState(0);
 ```
 
 This is array destructuring:
 
 ```javascript
-const state =
-  useState(0);
+const state = useState(0);
 
 const count = state[0];
 const setCount = state[1];
 ```
 
-***
+---
 
 # API Response Destructuring
 
 ```javascript
 const response = {
   data: {
-    users: []
+    users: [],
   },
-  status: 200
+  status: 200,
 };
 
-const {
-  data,
-  status
-} = response;
+const { data, status } = response;
 
 console.log(data);
 console.log(status);
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -306,7 +285,7 @@ console.log(status);
 
 A JavaScript feature that extracts values from arrays or properties from objects into variables.
 
-***
+---
 
 ### Q2. Difference between Array and Object Destructuring?
 
@@ -326,7 +305,7 @@ const { name } = obj;
 
 Property-name-based.
 
-***
+---
 
 ### Q3. Why is destructuring useful in React?
 
@@ -337,23 +316,16 @@ Property-name-based.
 ✅ Better readability
 ```
 
-***
+---
 
 ### Senior React Interview Answer
 
 ```javascript
-const [count, setCount] =
-  useState(0);
+const [count, setCount] = useState(0);
 
-const {
-  user,
-  login
-} = useAuth();
+const { user, login } = useAuth();
 
-function UserCard({
-  name,
-  email
-}) {}
+function UserCard({ name, email }) {}
 ```
 
 These are common examples of array and object destructuring in React. Array destructuring is typically used with hooks like `useState`, while object destructuring is frequently used for props, API responses, context values, and configuration objects.
@@ -370,15 +342,15 @@ const user = {
     role: "Project Lead",
     address: {
       city: "Pune",
-      country: "India"
-    }
-  }
+      country: "India",
+    },
+  },
 };
 ```
 
 ## Without Destructuring
 
-```jsx
+```js
 function UserCard({ user }) {
   return (
     <>
@@ -390,18 +362,18 @@ function UserCard({ user }) {
 }
 ```
 
-***
+---
 
 ## With Nested Destructuring
 
-```jsx
+```js
 function UserCard({ user }) {
   const {
     profile: {
       name,
       role,
-      address: { city, country }
-    }
+      address: { city, country },
+    },
   } = user;
 
   return (
@@ -415,17 +387,17 @@ function UserCard({ user }) {
 }
 ```
 
-***
+---
 
 ## Directly in Function Parameters
 
-```jsx
+```js
 function UserCard({
   profile: {
     name,
     role,
-    address: { city }
-  }
+    address: { city },
+  },
 }) {
   return (
     <>
@@ -437,7 +409,7 @@ function UserCard({
 }
 ```
 
-***
+---
 
 # 2. Array Destructuring with Default Values
 
@@ -448,38 +420,29 @@ Default values are useful when an array element is missing.
 ```javascript
 const numbers = [10];
 
-const [
-  first,
-  second = 20,
-  third = 30
-] = numbers;
+const [first, second = 20, third = 30] = numbers;
 
-console.log(first);  // 10
+console.log(first); // 10
 console.log(second); // 20
-console.log(third);  // 30
+console.log(third); // 30
 ```
 
 Output:
 
 ```javascript
-10
-20
-30
+10;
+20;
+30;
 ```
 
-***
+---
 
 ## Example 2
 
 ```javascript
-const user = [
-  "Sudhir"
-];
+const user = ["Sudhir"];
 
-const [
-  name,
-  role = "Developer"
-] = user;
+const [name, role = "Developer"] = user;
 
 console.log(name);
 console.log(role);
@@ -488,64 +451,43 @@ console.log(role);
 Output:
 
 ```javascript
-Sudhir
-Developer
+Sudhir;
+Developer;
 ```
 
-***
+---
 
 ## React Example
 
-```jsx
+```js
 function Dashboard() {
+  const [users = [], loading = false] = useState([]);
 
-  const [
-    users = [],
-    loading = false
-  ] = useState([]);
-
-  return (
-    <div>
-      {loading
-        ? "Loading..."
-        : users.length}
-    </div>
-  );
+  return <div>{loading ? "Loading..." : users.length}</div>;
 }
 ```
 
-***
+---
 
 # 3. Destructuring in React useEffect Hook
 
 A very common interview question.
 
-***
+---
 
 ## API Response Destructuring
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
 function Users() {
-
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-
     async function fetchUsers() {
+      const response = await fetch("/users");
 
-      const response =
-        await fetch("/users");
-
-      const {
-        data,
-        status
-      } = await response.json();
+      const { data, status } = await response.json();
 
       console.log(status);
 
@@ -553,22 +495,19 @@ function Users() {
     }
 
     fetchUsers();
-
   }, []);
 
   return (
     <>
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 ## Nested Response Destructuring
 
@@ -578,81 +517,56 @@ const response = {
     users: [
       {
         id: 1,
-        name: "Sudhir"
-      }
-    ]
-  }
+        name: "Sudhir",
+      },
+    ],
+  },
 };
 
 const {
-  data: { users }
+  data: { users },
 } = response;
 
 console.log(users);
 ```
 
-***
+---
 
 ## Destructuring Props Inside useEffect
 
-```jsx
-function UserProfile({
-  user
-}) {
-
+```js
+function UserProfile({ user }) {
   useEffect(() => {
+    const { id, name, email } = user;
 
-    const {
-      id,
-      name,
-      email
-    } = user;
-
-    console.log(
-      id,
-      name,
-      email
-    );
-
+    console.log(id, name, email);
   }, [user]);
 
   return null;
 }
 ```
 
-***
+---
 
 ## Destructuring Context Values
 
-```jsx
-const {
-  currentUser,
-  logout
-} = useAuth();
+```js
+const { currentUser, logout } = useAuth();
 
 useEffect(() => {
-
-  console.log(
-    currentUser.name
-  );
-
+  console.log(currentUser.name);
 }, [currentUser]);
 ```
 
-***
+---
 
 # Real React Interview Example
 
-```jsx
+```js
 function Dashboard() {
-
-  const {
-    data,
-    isLoading,
-    error
-  } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryKey: ["users"],
-    queryFn: getUsers
+    queryFn: getUsers,
   });
 
   if (isLoading) {
@@ -661,13 +575,9 @@ function Dashboard() {
 
   return (
     <>
-      {data.map(
-        ({ id, name }) => (
-          <div key={id}>
-            {name}
-          </div>
-        )
-      )}
+      {data.map(({ id, name }) => (
+        <div key={id}>{name}</div>
+      ))}
     </>
   );
 }
@@ -676,38 +586,34 @@ function Dashboard() {
 Notice:
 
 ```javascript
-({ id, name })
+({ id, name });
 ```
 
 is object destructuring directly inside `map()`.
 
-***
+---
 
 # Senior React Interview Answer
 
 ### Array Destructuring
 
 ```javascript
-const [count, setCount] =
-  useState(0);
+const [count, setCount] = useState(0);
 ```
 
 Used heavily with React Hooks.
 
-***
+---
 
 ### Object Destructuring
 
 ```javascript
-const {
-  user,
-  login
-} = useAuth();
+const { user, login } = useAuth();
 ```
 
 Used for props, context, and API responses.
 
-***
+---
 
 ### Nested Destructuring
 
@@ -715,21 +621,21 @@ Used for props, context, and API responses.
 const {
   profile: {
     name,
-    address: { city }
-  }
+    address: { city },
+  },
 } = user;
 ```
 
 Useful for deeply nested API responses.
 
-***
+---
 
 ### In useEffect
 
 ```javascript
 useEffect(() => {
   const {
-    data: { users }
+    data: { users },
   } = response;
 }, []);
 ```

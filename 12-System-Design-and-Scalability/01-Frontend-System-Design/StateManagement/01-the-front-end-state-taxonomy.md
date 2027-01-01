@@ -27,16 +27,16 @@ To design a scalable architecture, state should be categorized by its **scope an
 
 ### Technique 1: Local & Lifted Component State (`useState`, `useReducer`)
 
-* **Scope:** Isolated to a single component or shared between an immediate parent and its direct children.
-* **When to Use:** Ephemeral UI behaviors that no other part of the application needs to know about (e.g., whether a dropdown modal is currently expanded, or the current character count in a text field).
-* **Rule of Thumb:** Keep state as close to where it is consumed as possible to minimize unnecessary component re-renders higher up the DOM tree.
+- **Scope:** Isolated to a single component or shared between an immediate parent and its direct children.
+- **When to Use:** Ephemeral UI behaviors that no other part of the application needs to know about (e.g., whether a dropdown modal is currently expanded, or the current character count in a text field).
+- **Rule of Thumb:** Keep state as close to where it is consumed as possible to minimize unnecessary component re-renders higher up the DOM tree.
 
-```tsx
+```js
 // Lifted State Example: Parent coordinates child state transitions
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 export function SearchFilterContainer() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
 
   return (
     <div>
@@ -45,15 +45,14 @@ export function SearchFilterContainer() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Technique 2: Global State & Context (`React Context`, `Zustand`, `Redux Toolkit`)
 
-* **Scope:** Accessible across deep component hierarchies without manually passing props through every intermediate layout layer ("prop drilling").
-* **When to Use:** Truly global user session state, such as authentication tokens, user profile info, shopping cart contents, or app-wide theme preferences.
+- **Scope:** Accessible across deep component hierarchies without manually passing props through every intermediate layout layer ("prop drilling").
+- **When to Use:** Truly global user session state, such as authentication tokens, user profile info, shopping cart contents, or app-wide theme preferences.
 
 #### Modern Lightweight Choice: Zustand
 
@@ -61,7 +60,7 @@ Instead of verbose Redux boilerplate, modern React systems frequently use lightw
 
 ```typescript
 // src/store/useAuthStore.ts
-import { create } from 'zustand';
+import { create } from "zustand";
 
 interface User {
   id: string;
@@ -82,12 +81,11 @@ export const useAuthStore = create<AuthState>((set) => ({
   setUser: (user) => set({ user, isAuthenticated: !!user }),
   logout: () => set({ user: null, isAuthenticated: false }),
 }));
-
 ```
 
 #### Consuming Global State in a Component
 
-```tsx
+```js
 export const HeaderUserProfile = () => {
   // Subscribes ONLY to 'user' slice — prevents re-rendering on unrelated store updates
   const user = useAuthStore((state) => state.user);
@@ -102,18 +100,17 @@ export const HeaderUserProfile = () => {
     </div>
   );
 };
-
 ```
 
 ---
 
 ### Technique 3: Server State Management (`TanStack Query` / `SWR` / `Apollo Client`)
 
-* **Scope:** Async data fetched from backend databases or APIs.
-* **The Paradigm Shift:** Historically, developers stored API payloads inside global Redux stores. In modern architecture, **Server State is treated as a separate domain** from Client State.
-* **Why Separate It?** Server data introduces unique async concerns: caching, deduplication, background revalidation, stale-time invalidation, and retry logic. Modern data-fetching libraries handle these out-of-the-box.
+- **Scope:** Async data fetched from backend databases or APIs.
+- **The Paradigm Shift:** Historically, developers stored API payloads inside global Redux stores. In modern architecture, **Server State is treated as a separate domain** from Client State.
+- **Why Separate It?** Server data introduces unique async concerns: caching, deduplication, background revalidation, stale-time invalidation, and retry logic. Modern data-fetching libraries handle these out-of-the-box.
 
-```tsx
+```js
 // Managing asynchronous server state effortlessly
 import { useQuery } from '@tanstack/react-query';
 
@@ -142,10 +139,10 @@ export function ProductCatalog({ category }: { category: string }) {
 
 ### Technique 4: URL Query Parameter State (`useSearchParams`, `nuqs`)
 
-* **Scope:** Shareable, bookmarkable application parameters reflected directly in the browser's address bar (`/products?sort=price_asc&page=2&brand=nike`).
-* **Why It Matters for UX:** If a user filters a search list and sends the link to a coworker, the coworker should see the exact same filtered view. Storing search, filter, pagination, and modal view states inside the **URL string** ensures deep-linking capability and respects browser back/forward history navigation.
+- **Scope:** Shareable, bookmarkable application parameters reflected directly in the browser's address bar (`/products?sort=price_asc&page=2&brand=nike`).
+- **Why It Matters for UX:** If a user filters a search list and sends the link to a coworker, the coworker should see the exact same filtered view. Storing search, filter, pagination, and modal view states inside the **URL string** ensures deep-linking capability and respects browser back/forward history navigation.
 
-```tsx
+```js
 import { useSearchParams } from 'react-router-dom';
 
 export function FilterableList() {

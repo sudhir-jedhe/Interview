@@ -10,7 +10,7 @@ It includes:
 
 ### `FilterableProductTable.tsx`
 
-```tsx
+```js
 import React, { useState, useEffect, useMemo } from 'react';
 
 // --- TYPE DEFINITIONS ---
@@ -345,6 +345,6 @@ export default function FilterableProductTable() {
 
 ### Highlights of Technical Improvements
 
-* **Clean Sorting Within Categories:** The sort comparator explicitly compares `a.category.localeCompare(b.category)` first, ensuring rows are sorted inside their relevant category headers without splitting the sections across the table.
-* **Safe Asynchronous Fetching:** Uses standard `AbortController` in the `useEffect` cleanup return function to cancel outgoing requests if the component unmounts before response completion.
-* **Type-Safe Numerical Storage:** The mock model stores prices as `number` (e.g., `1.5` instead of `"$1.50"`), which allows mathematical comparisons (`a.price - b.price`) without string manipulation parsing. Formatting into `$1.50` occurs strictly at the presentation layer.
+- **Clean Sorting Within Categories:** The sort comparator explicitly compares `a.category.localeCompare(b.category)` first, ensuring rows are sorted inside their relevant category headers without splitting the sections across the table.
+- **Safe Asynchronous Fetching:** Uses standard `AbortController` in the `useEffect` cleanup return function to cancel outgoing requests if the component unmounts before response completion.
+- **Type-Safe Numerical Storage:** The mock model stores prices as `number` (e.g., `1.5` instead of `"$1.50"`), which allows mathematical comparisons (`a.price - b.price`) without string manipulation parsing. Formatting into `$1.50` occurs strictly at the presentation layer.

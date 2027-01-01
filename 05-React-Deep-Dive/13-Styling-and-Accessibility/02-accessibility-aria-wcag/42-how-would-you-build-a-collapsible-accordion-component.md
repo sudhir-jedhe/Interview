@@ -58,14 +58,13 @@ export interface AccordionProps {
   defaultExpandedIds?: string[];
   onChange?: (expandedIds: string[]) => void;
 }
-
 ```
 
 ---
 
 ### Step 2: Main Accordion Component (`Accordion.tsx`)
 
-```tsx
+```js
 import React, { useState, useRef, useCallback } from 'react';
 import { AccordionProps } from './accordion.types';
 
@@ -232,14 +231,13 @@ export const Accordion: React.FC<AccordionProps> = ({
   outline: 2px solid #3b82f6;
   outline-offset: -2px;
 }
-
 ```
 
 ---
 
 # 3. Usage Example
 
-```tsx
+```js
 import React from 'react';
 import { Accordion } from './Accordion';
 import { AccordionItemData } from './accordion.types';

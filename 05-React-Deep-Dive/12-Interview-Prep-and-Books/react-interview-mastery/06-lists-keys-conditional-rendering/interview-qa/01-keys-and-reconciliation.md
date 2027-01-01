@@ -16,11 +16,13 @@ Yes, as long as they're not siblings under the exact same parent. React's key-ma
 
 Use a keyed `React.Fragment` (the shorthand `<>...</>` cannot take a `key`, so you need the full `React.Fragment` syntax when mapping):
 
-```jsx
-{entries.map((e) => (
-  <React.Fragment key={e.id}>
-    <dt>{e.term}</dt>
-    <dd>{e.definition}</dd>
-  </React.Fragment>
-))}
+```js
+{
+  entries.map((e) => (
+    <React.Fragment key={e.id}>
+      <dt>{e.term}</dt>
+      <dd>{e.definition}</dd>
+    </React.Fragment>
+  ));
+}
 ```

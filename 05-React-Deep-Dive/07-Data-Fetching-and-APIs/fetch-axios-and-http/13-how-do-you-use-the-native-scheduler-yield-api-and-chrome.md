@@ -15,7 +15,7 @@ Because `scheduler.yield()` is supported in Chromium-based browsers, provide a f
 ```typescript
 // utils/yieldToMain.ts
 export async function yieldToMain(): Promise<void> {
-  if ('scheduler' in window && 'yield' in (window as any).scheduler) {
+  if ("scheduler" in window && "yield" in (window as any).scheduler) {
     return (window as any).scheduler.yield();
   }
 
@@ -26,12 +26,11 @@ export async function yieldToMain(): Promise<void> {
     channel.port2.postMessage(null);
   });
 }
-
 ```
 
 **Usage in a React Event Handler / Custom Hook**
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { yieldToMain } from './utils/yieldToMain';
 
@@ -85,40 +84,40 @@ function performHeavyMath(item: any) {
 
 `scheduler.postTask(callback, options)` allows scheduling tasks with explicit browser priorities:
 
-* `'user-blocking'`: Highest priority. Runs ahead of normal tasks (use for immediate UI response logic).
-* `'user-visible'` (default): Normal priority (e.g., standard rendering or fetching).
-* `'background'`: Lowest priority. Runs when the main thread is idle (e.g., analytics beacons, prefetching, cache warm-ups).
+- `'user-blocking'`: Highest priority. Runs ahead of normal tasks (use for immediate UI response logic).
+- `'user-visible'` (default): Normal priority (e.g., standard rendering or fetching).
+- `'background'`: Lowest priority. Runs when the main thread is idle (e.g., analytics beacons, prefetching, cache warm-ups).
 
 **Custom React Hook for Prioritized Background Tasks**
 
 ```typescript
 // hooks/usePostTask.ts
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
-type TaskPriority = 'user-blocking' | 'user-visible' | 'background';
+type TaskPriority = "user-blocking" | "user-visible" | "background";
 
 export function usePostTask() {
   const controllerRef = useRef<TaskController | null>(null);
 
   const scheduleTask = <T>(
     task: (signal: AbortSignal) => T | Promise<T>,
-    priority: TaskPriority = 'background',
-    delay?: number
+    priority: TaskPriority = "background",
+    delay?: number,
   ): Promise<T> => {
-    if ('scheduler' in window && 'postTask' in (window as any).scheduler) {
+    if ("scheduler" in window && "postTask" in (window as any).scheduler) {
       // Create a native TaskController to allow task cancellation or dynamic priority changes
       const controller = new (window as any).TaskController({ priority });
       controllerRef.current = controller;
 
-      return (window as any).scheduler.postTask(
-        () => task(controller.signal),
-        { signal: controller.signal, delay }
-      );
+      return (window as any).scheduler.postTask(() => task(controller.signal), {
+        signal: controller.signal,
+        delay,
+      });
     }
 
     // Fallback using requestIdleCallback for background, setTimeout for others
     return new Promise((resolve, reject) => {
-      if (priority === 'background' && 'requestIdleCallback' in window) {
+      if (priority === "background" && "requestIdleCallback" in window) {
         window.requestIdleCallback(async () => {
           try {
             resolve(await task(new AbortController().signal));
@@ -151,12 +150,11 @@ export function usePostTask() {
 
   return { scheduleTask, cancelTask };
 }
-
 ```
 
 **Prefetching & Analytics Example**
 
-```tsx
+```js
 export function ProductPage({ productId }: { productId: string }) {
   const { scheduleTask } = usePostTask();
 
@@ -200,5 +198,5 @@ export function ProductPage({ productId }: { productId: string }) {
 For optimal performance and INP compliance:
 
 1. Use **React's `startTransition**` when the bottleneck is React rendering lots of components.
-2. Use **`scheduler.yield()`** inside event handlers or data transformation loops that perform heavy CPU computation *before* passing the result to React state.
+2. Use **`scheduler.yield()`** inside event handlers or data transformation loops that perform heavy CPU computation _before_ passing the result to React state.
 3. Use **`scheduler.postTask(..., 'background')`** for telemetry, logging, cache pre-warming, and low-priority network synchronization.

@@ -75,7 +75,7 @@ React provides a method called `dangerouslySetInnerHTML`, which allows you to in
 
 Instead, prefer using React’s JSX rendering, which automatically escapes potentially dangerous content:
 
-```jsx
+```js
 // Dangerous (XSS vulnerable)
 <div dangerouslySetInnerHTML={{ __html: userInput }} />
 
@@ -144,7 +144,7 @@ Securing React applications from **CSRF** and **XSS** attacks involves a combina
 - Utilizing tools like **CSP** and libraries like **DOMPurify** to strengthen security.
   By following these guidelines, you can reduce the risk of security breaches in your React applications.
 
-*********************
+---
 
 Your notes are a good starting point for a Senior React Developer interview. However, there are some important security corrections, especially around **HttpOnly cookies, CSRF tokens, SameSite cookies, and XSS**.
 
@@ -208,20 +208,17 @@ The server generates a CSRF token and provides it to the frontend.
 The frontend sends it in a custom header for protected state-changing requests.
 
 ```typescript
-const response = await fetch(
-  "https://example.com/api/transfer",
-  {
-    method: "POST",
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      "X-CSRF-Token": csrfToken,
-    },
-    body: JSON.stringify({
-      amount: 1000,
-    }),
-  }
-);
+const response = await fetch("https://example.com/api/transfer", {
+  method: "POST",
+  credentials: "include",
+  headers: {
+    "Content-Type": "application/json",
+    "X-CSRF-Token": csrfToken,
+  },
+  body: JSON.stringify({
+    amount: 1000,
+  }),
+});
 ```
 
 The backend validates the token before processing the request.
@@ -248,7 +245,9 @@ Imagine a comment application.
 A user submits:
 
 ```html
-<script>alert('XSS')</script>
+<script>
+  alert("XSS");
+</script>
 ```
 
 If the application inserts this as executable HTML without sanitization, it could execute in another user's browser.
@@ -328,8 +327,7 @@ CSP is an additional security layer, not a replacement for safe rendering.
 Your original notes contain an important mistake:
 
 ```javascript
-document.cookie =
-  "authToken=abc123; HttpOnly; Secure";
+document.cookie = "authToken=abc123; HttpOnly; Secure";
 ```
 
 JavaScript cannot set the `HttpOnly` attribute. Browsers ignore it when set through `document.cookie`.

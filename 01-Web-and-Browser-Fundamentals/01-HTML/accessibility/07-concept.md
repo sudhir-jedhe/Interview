@@ -75,14 +75,20 @@ React also allows you to create these elements declaratively in JSX. Ensure that
 
 #### Example
 
-```jsx
+```js
 const Navigation = () => {
   return (
     <nav>
       <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li>
+          <a href="#home">Home</a>
+        </li>
+        <li>
+          <a href="#about">About</a>
+        </li>
+        <li>
+          <a href="#contact">Contact</a>
+        </li>
       </ul>
     </nav>
   );
@@ -99,8 +105,10 @@ ARIA (Accessible Rich Internet Applications) attributes enhance accessibility fo
 
 #### Example
 
-```jsx
-<button aria-label="Close" onClick={handleClose}>X</button>
+```js
+<button aria-label="Close" onClick={handleClose}>
+  X
+</button>
 ```
 
 ### 3. **Focus Management**
@@ -114,13 +122,13 @@ You can use `useEffect` in React to manage focus after components mount or unmou
 
 #### Example
 
-```jsx
-import { useEffect } from 'react';
+```js
+import { useEffect } from "react";
 
 const Modal = ({ show, onClose }) => {
   useEffect(() => {
     if (show) {
-      document.getElementById('modal-content').focus();
+      document.getElementById("modal-content").focus();
     }
   }, [show]);
 
@@ -147,8 +155,14 @@ Make sure that your app can be fully navigated using the keyboard. This is impor
 
 #### Example
 
-```jsx
-<button onClick={handleClick} tabIndex="0" onKeyDown={(e) => { if (e.key === 'Enter') handleClick(); }}>
+```js
+<button
+  onClick={handleClick}
+  tabIndex="0"
+  onKeyDown={(e) => {
+    if (e.key === "Enter") handleClick();
+  }}
+>
   Click Me
 </button>
 ```
@@ -162,7 +176,7 @@ Forms are a critical part of any web application, and ensuring that forms are ac
 
 #### Example
 
-```jsx
+```js
 <label htmlFor="username">Username:</label>
 <input type="text" id="username" name="username" />
 ```
@@ -196,7 +210,7 @@ Ensure that all images have appropriate alternative text (`alt` attribute). This
 
 #### Example
 
-```jsx
+```js
 <img src="logo.png" alt="Company logo" />
 ```
 

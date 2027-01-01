@@ -12,7 +12,7 @@ Its primary purpose is to handle scenarios where **multiple asynchronous operati
 
 The most common native trigger for `AggregateError` is `Promise.any()`.
 
-Unlike `Promise.all()` (which rejects as soon as *one* promise fails), `Promise.any()` waits for the *first fulfilled promise*. If **every single promise rejects**, `Promise.any()` throws an `AggregateError` containing the errors of every failed promise.
+Unlike `Promise.all()` (which rejects as soon as _one_ promise fails), `Promise.any()` waits for the _first fulfilled promise_. If **every single promise rejects**, `Promise.any()` throws an `AggregateError` containing the errors of every failed promise.
 
 ```javascript
 async function fetchFromFallbackServers() {
@@ -158,7 +158,7 @@ In React, Error Boundaries must still be Class Components (or built using third-
 
 Here is how to create a custom Error Boundary that inspects incoming errors, checks if the error is an instance of `AggregateError`, and extracts its `.errors` list for the UI:
 
-```tsx
+```js
 import React, { Component, ErrorInfo, ReactNode } from "react";
 
 interface Props {
@@ -257,7 +257,7 @@ Because `AggregateError` usually originates from asynchronous calls like `Promis
 
 To catch async errors in functional components, use `useState` to re-throw the error:
 
-```tsx
+```js
 import { useState } from "react";
 
 export function DataFetcher() {
@@ -292,7 +292,7 @@ export function DataFetcher() {
 
 If you are using the popular `react-error-boundary` library, you can use the `useErrorBoundary` hook to trigger boundaries from async handlers and provide a custom fallback:
 
-```tsx
+```js
 import { ErrorBoundary, useErrorBoundary } from "react-error-boundary";
 
 // Custom Fallback Component

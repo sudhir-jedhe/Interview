@@ -24,55 +24,53 @@ In Front-End System Design, **DOM Rendering Patterns** dictate **where, when, an
 In CSR, the web server returns a minimal, blank HTML file along with a JavaScript bundle. The browser downloads, parses, and executes the bundle, which builds the DOM tree dynamically on the client using APIs like `document.createElement()` or React/Vue virtual DOM reconciliation.
 
 ```html
-Client Request ──► Server returns empty <div id="root"></div> + bundle.js
-               ──► Browser parses bundle.js (Main Thread Blocked)
-               ──► Browser fetches API data
-               ──► Browser builds & paints DOM
-
+Client Request ──► Server returns empty
+<div id="root"></div>
++ bundle.js ──► Browser parses bundle.js (Main Thread Blocked) ──► Browser
+fetches API data ──► Browser builds & paints DOM
 ```
 
 ### Advantages & Disadvantages
 
-* **Pros:** Smooth, rich page transitions (SPA); zero server load for HTML rendering; simple hosting on CDNs/S3.
-* **Cons:** Poor initial LCP and TTFB; high main-thread blocking; poor initial SEO without pre-renderers.
+- **Pros:** Smooth, rich page transitions (SPA); zero server load for HTML rendering; simple hosting on CDNs/S3.
+- **Cons:** Poor initial LCP and TTFB; high main-thread blocking; poor initial SEO without pre-renderers.
 
 ### Implementation Example (Pure Vanilla CSR)
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <title>CSR Application</title>
-</head>
-<body>
-  <div id="app"></div>
+  <head>
+    <title>CSR Application</title>
+  </head>
+  <body>
+    <div id="app"></div>
 
-  <script>
-    // Client JavaScript builds the entire DOM at runtime
-    async function renderApp() {
-      const appRoot = document.getElementById('app');
-      appRoot.innerHTML = '<div class="loader">Loading...</div>';
+    <script>
+      // Client JavaScript builds the entire DOM at runtime
+      async function renderApp() {
+        const appRoot = document.getElementById("app");
+        appRoot.innerHTML = '<div class="loader">Loading...</div>';
 
-      const response = await fetch('/api/v1/products');
-      const products = await response.json();
+        const response = await fetch("/api/v1/products");
+        const products = await response.json();
 
-      appRoot.innerHTML = ''; // Clear loader
-      const list = document.createElement('ul');
+        appRoot.innerHTML = ""; // Clear loader
+        const list = document.createElement("ul");
 
-      products.forEach(product => {
-        const item = document.createElement('li');
-        item.textContent = `${product.name} - $${product.price}`;
-        list.appendChild(item);
-      });
+        products.forEach((product) => {
+          const item = document.createElement("li");
+          item.textContent = `${product.name} - $${product.price}`;
+          list.appendChild(item);
+        });
 
-      appRoot.appendChild(list);
-    }
+        appRoot.appendChild(list);
+      }
 
-    renderApp();
-  </script>
-</body>
+      renderApp();
+    </script>
+  </body>
 </html>
-
 ```
 
 ---
@@ -90,8 +88,8 @@ Client Request ──► Server fetches data ──► Server renders full HTML 
 
 ### Advantages & Disadvantages
 
-* **Pros:** Excellent for SEO; fast initial LCP (content visible immediately); works well on low-powered devices.
-* **Cons:** Higher TTFB (server must wait for data before returning HTML); server CPU cost per request; **Hydration Uncanny Valley** (UI looks interactive before JavaScript finishes loading, leading to high INP latency).
+- **Pros:** Excellent for SEO; fast initial LCP (content visible immediately); works well on low-powered devices.
+- **Cons:** Higher TTFB (server must wait for data before returning HTML); server CPU cost per request; **Hydration Uncanny Valley** (UI looks interactive before JavaScript finishes loading, leading to high INP latency).
 
 ### Implementation Example (Express + React SSR)
 
@@ -133,8 +131,8 @@ app.get('/products', async (req, res) => {
 
 ## 3. Static Site Generation (SSG) & Incremental Static Regeneration (ISR)
 
-* **SSG:** HTML pages are pre-rendered **at build time**. Ideal for marketing pages, blogs, and documentation that change infrequently.
-* **ISR (Incremental Static Regeneration):** Combines SSG with background revalidation. Pages are generated statically at build time, but background server processes update specific pages **on-demand or on a timer** without rebuilding the entire website.
+- **SSG:** HTML pages are pre-rendered **at build time**. Ideal for marketing pages, blogs, and documentation that change infrequently.
+- **ISR (Incremental Static Regeneration):** Combines SSG with background revalidation. Pages are generated statically at build time, but background server processes update specific pages **on-demand or on a timer** without rebuilding the entire website.
 
 ```text
 Client Request ──► CDN Edge returns pre-built static HTML (< 20ms TTFB)
@@ -144,7 +142,7 @@ Client Request ──► CDN Edge returns pre-built static HTML (< 20ms TTFB)
 
 ### Implementation Example (Next.js ISR)
 
-```tsx
+```js
 // app/products/[id]/page.tsx (Next.js App Router ISR)
 export const revalidate = 60; // Revalidate this page in background every 60 seconds
 
@@ -176,9 +174,9 @@ To eliminate the "hydration tax" and high TTFB of traditional SSR, modern front-
 
 Instead of waiting for **all** backend APIs to respond before sending HTML, the server streams the initial HTML layout shell immediately and streams slow UI components over the open HTTP connection as micro-chunks (`React Suspense`).
 
-```tsx
+```js
 // Streaming SSR with React Suspense
-import { Suspense } from 'react';
+import { Suspense } from "react";
 
 export default function Dashboard() {
   return (
@@ -194,7 +192,6 @@ export default function Dashboard() {
     </div>
   );
 }
-
 ```
 
 ### B. React Server Components (RSC)
@@ -223,19 +220,19 @@ In an **Islands Architecture**, the vast majority of the page is pure, static HT
 
 1. **Is the content personalized per user and behind authentication?**
 
-* Yes $\rightarrow$ **CSR** (if internal app/dashboard) or **RSC / Streaming SSR** (if public-facing SEO matters).
+- Yes $\rightarrow$ **CSR** (if internal app/dashboard) or **RSC / Streaming SSR** (if public-facing SEO matters).
 
 1. **Does the page have millions of product URLs that change periodically?**
 
-* Yes $\rightarrow$ **ISR (Incremental Static Regeneration)**.
+- Yes $\rightarrow$ **ISR (Incremental Static Regeneration)**.
 
 1. **Is the content strictly static marketing or documentation?**
 
-* Yes $\rightarrow$ **SSG (Static Site Generation)** or **Islands Architecture (Astro)**.
+- Yes $\rightarrow$ **SSG (Static Site Generation)** or **Islands Architecture (Astro)**.
 
 1. **Is immediate LCP and SEO critical with real-time dynamic data?**
 
-* Yes $\rightarrow$ **Streaming SSR with Suspense**.
+- Yes $\rightarrow$ **Streaming SSR with Suspense**.
 
 Here is an in-depth breakdown of each DOM rendering pattern, covering their internal execution pipelines, performance tradeoffs, and modern architectural techniques.
 
@@ -263,21 +260,25 @@ Client Request ──► Server returns empty HTML shell + JS bundles
 
 ### Performance Profile
 
-* **Time To First Byte (TTFB):** **Excellent ($\le 50\text{ms}$)**. The server serves static files directly from a CDN edge.
-* **Largest Contentful Paint (LCP):** **Poor ($> 3.0\text{s}$)**. The user sees a blank screen or loading spinner until the JS bundle downloads, parses, and fetches data.
-* **Interaction to Next Paint (INP):** **Variable**. Initial execution blocks the main thread heavily, but subsequent page transitions are instantaneous because no full page reloads occur.
+- **Time To First Byte (TTFB):** **Excellent ($\le 50\text{ms}$)**. The server serves static files directly from a CDN edge.
+- **Largest Contentful Paint (LCP):** **Poor ($> 3.0\text{s}$)**. The user sees a blank screen or loading spinner until the JS bundle downloads, parses, and fetches data.
+- **Interaction to Next Paint (INP):** **Variable**. Initial execution blocks the main thread heavily, but subsequent page transitions are instantaneous because no full page reloads occur.
 
 ### Advanced CSR Optimization: Code-Splitting & Route-Based Bundling
 
 To prevent shipping a massive monolithic bundle, applications use dynamic imports (`import()`) to divide JavaScript into smaller chunks loaded on demand.
 
-```tsx
-import React, { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+```js
+import React, { lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 // Route-level code splitting: These bundles are fetched ONLY when navigated to
-const UserDashboard = lazy(() => import(/* webpackChunkName: "dashboard" */ './routes/Dashboard'));
-const Settings = lazy(() => import(/* webpackChunkName: "settings" */ './routes/Settings'));
+const UserDashboard = lazy(
+  () => import(/* webpackChunkName: "dashboard" */ "./routes/Dashboard"),
+);
+const Settings = lazy(
+  () => import(/* webpackChunkName: "settings" */ "./routes/Settings"),
+);
 
 export const App = () => (
   <BrowserRouter>
@@ -289,7 +290,6 @@ export const App = () => (
     </Suspense>
   </BrowserRouter>
 );
-
 ```
 
 ---
@@ -358,7 +358,7 @@ server.get('*', async (req, res) => {
 
 SSG compiles HTML pages **at build time** inside your CI/CD pipeline. Instead of rendering per request, the compiler executes data fetching scripts during `npm run build` and outputs static `.html` and `.json` files that are deployed directly to a CDN.
 
-* **Best For:** Marketing websites, documentation, blogs, and content that updates predictably via CMS deployments.
+- **Best For:** Marketing websites, documentation, blogs, and content that updates predictably via CMS deployments.
 
 ### Incremental Static Regeneration (ISR)
 
@@ -371,7 +371,7 @@ Client Request ──► CDN returns cached static HTML (TTFB < 20ms)
 
 ```
 
-```tsx
+```js
 // Next.js App Router - Incremental Static Regeneration (ISR)
 export const revalidate = 300; // Background revalidate every 300 seconds (5 mins)
 
@@ -408,9 +408,9 @@ Instead of forcing the server to wait for **all** database calls before returnin
 
 The server streams the HTML shell immediately so the browser can paint the UI frame, and streams slow UI components down the same open HTTP connection as soon as their data resolves.
 
-```tsx
+```js
 // Streaming SSR in React
-import { Suspense } from 'react';
+import { Suspense } from "react";
 
 export default function ProfilePage() {
   return (
@@ -426,7 +426,6 @@ export default function ProfilePage() {
     </main>
   );
 }
-
 ```
 
 ---
@@ -435,10 +434,10 @@ export default function ProfilePage() {
 
 React Server Components split components into two distinct execution environments:
 
-* **Server Components:** Execute **only on the server**. They can query databases, read local files, and import heavy dependencies without adding a single byte to the client JavaScript bundle. They do **not** hydrate on the client.
-* **Client Components (`'use client'`):** Hydrate on the client to provide interactive logic (`useState`, `useEffect`, event handlers).
+- **Server Components:** Execute **only on the server**. They can query databases, read local files, and import heavy dependencies without adding a single byte to the client JavaScript bundle. They do **not** hydrate on the client.
+- **Client Components (`'use client'`):** Hydrate on the client to provide interactive logic (`useState`, `useEffect`, event handlers).
 
-```tsx
+```js
 // Server Component (Default in Next.js App Router) - 0KB Client JS Bundle
 import db from '@/lib/db';
 import { ClientLikeButton } from './ClientLikeButton';
@@ -451,7 +450,7 @@ export default async function PostView({ postId }: { postId: string }) {
     <article>
       <h1>{post.title}</h1>
       <p>{post.content}</p>
-      
+
       {/* Seamlessly nest interactive client components where needed */}
       <ClientLikeButton initialLikes={post.likes} />
     </article>
@@ -468,21 +467,20 @@ Islands Architecture flips traditional client-heavy frameworks upside down. Page
 
 Interactive components ("Islands") are embedded into the static HTML page and hydrated independently using explicit component directives:
 
-* `<Header client:load/>`: Hydrates immediately upon page load.
-* `<Comments client:visible/>`: Hydrates **only when the user scrolls the element into the viewport**.
-* `<Cart client:media="(max-width: 768px)"/>`: Hydrates only on mobile devices.
+- `<Header client:load/>`: Hydrates immediately upon page load.
+- `<Comments client:visible/>`: Hydrates **only when the user scrolls the element into the viewport**.
+- `<Cart client:media="(max-width: 768px)"/>`: Hydrates only on mobile devices.
 
 ```html
 <!-- Astro Islands Architecture Example -->
 <Layout>
   <!-- Pure static HTML - Zero JS shipped -->
-  <Header />
+  <header />
   <ArticleContent />
 
   <!-- Hydrates client JavaScript ONLY when user scrolls down to view it -->
   <InteractiveComments client:visible />
 </Layout>
-
 ```
 
 ---

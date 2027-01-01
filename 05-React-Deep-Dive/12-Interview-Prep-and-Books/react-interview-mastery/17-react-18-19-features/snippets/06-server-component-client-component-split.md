@@ -1,6 +1,6 @@
 # A Minimal Server Component + Client Component Split (Framework-Dependent Syntax)
 
-```jsx
+```js
 // ProductPage.jsx — Server Component (no directive = server by default in an RSC framework)
 async function ProductPage({ id }) {
   const product = await db.products.findById(id); // direct server-side data access
@@ -13,7 +13,7 @@ async function ProductPage({ id }) {
 }
 
 // AddToCartButton.jsx — Client Component (needs interactivity)
-"use client";
+("use client");
 function AddToCartButton({ productId }) {
   const [added, setAdded] = useState(false);
   return (

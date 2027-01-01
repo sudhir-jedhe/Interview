@@ -62,7 +62,7 @@ Output:
 
 Interview rule
 
- Function declarations can generally be called before their textual declaration.
+Function declarations can generally be called before their textual declaration.
 
 ## **2. Function Expression**
 
@@ -239,7 +239,7 @@ const greet = function sayHello() {
   console.log("Hello");
 };
 
-greet();    // Hello
+greet(); // Hello
 sayHello(); // ReferenceError
 ```
 
@@ -285,7 +285,7 @@ The function calls itself using its internal name, `calculate`.
 | Can be used with `new`                     | Yes                  | Yes, if constructable      | No                     | Yes, if constructable          |
 | Internal function name                     | Declared name        | Usually inferred name      | Usually inferred name  | Explicit name                  |
 
-*Note:* A function expression stored in a `var` binding is accessible before assignment as `undefined`, but it cannot be called successfully. With `let` or `const`, accessing the binding before initialization throws `ReferenceError`.
+_Note:_ A function expression stored in a `var` binding is accessible before assignment as `undefined`, but it cannot be called successfully. With `let` or `const`, accessing the binding before initialization throws `ReferenceError`.
 
 ## **6. Tricky interview examples**
 
@@ -619,7 +619,7 @@ The choice is generally a team convention and code-organization decision, not a 
 
 Usually, either works:
 
-```jsx
+```js
 function Button() {
   function handleClick() {
     console.log("Clicked");
@@ -629,7 +629,7 @@ function Button() {
 }
 ```
 
-```jsx
+```js
 function Button() {
   const handleClick = () => {
     console.log("Clicked");
@@ -729,4 +729,3 @@ const greet = function sayHello() {};
 ```
 
 **Recommended next topic:** 2.6.4 – Function Execution Context: how JavaScript creates the local environment, initializes parameters, handles local variables, manages the call stack, and executes nested functions.
-

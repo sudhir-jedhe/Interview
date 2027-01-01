@@ -37,24 +37,24 @@ Front-end applications utilize three main tiers of storage to cache database/API
 
 ### A. In-Memory Cache (Application Runtime State)
 
-* **Storage Medium:** JavaScript Heap Memory (managed by tools like **TanStack Query / React Query**, **SWR**, or **Apollo Client**).
-* **Speed:** Instant ($<1\text{ms}$).
-* **Lifespan:** Ephemeral—cleared whenever the browser tab is refreshed or closed.
-* **Use Case:** Caching active UI view data, paginated list results, and user profile state.
+- **Storage Medium:** JavaScript Heap Memory (managed by tools like **TanStack Query / React Query**, **SWR**, or **Apollo Client**).
+- **Speed:** Instant ($<1\text{ms}$).
+- **Lifespan:** Ephemeral—cleared whenever the browser tab is refreshed or closed.
+- **Use Case:** Caching active UI view data, paginated list results, and user profile state.
 
 ### B. Persistent Web Storage (IndexedDB & LocalStorage)
 
-* **Storage Medium:** Browser IndexedDB (via **localForage** or **Dexie.js**) or `localStorage`.
-* **Speed:** Fast ($5\text{ms} - 20\text{ms}$).
-* **Lifespan:** Persistent—survives browser restarts, tab closes, and network dropouts.
-* **Use Case:** Offline-first PWA applications, persistent draft forms, and heavy static datasets (e.g., country code lists or user permissions).
+- **Storage Medium:** Browser IndexedDB (via **localForage** or **Dexie.js**) or `localStorage`.
+- **Speed:** Fast ($5\text{ms} - 20\text{ms}$).
+- **Lifespan:** Persistent—survives browser restarts, tab closes, and network dropouts.
+- **Use Case:** Offline-first PWA applications, persistent draft forms, and heavy static datasets (e.g., country code lists or user permissions).
 
 ### C. Service Worker Cache Storage API
 
-* **Storage Medium:** CacheStorage API intercepted at the browser kernel level.
-* **Speed:** Extremely fast ($<5\text{ms}$).
-* **Lifespan:** Persistent across sessions.
-* **Use Case:** Intercepting HTTP `GET` API requests and returning cached JSON payloads before requests reach the physical network.
+- **Storage Medium:** CacheStorage API intercepted at the browser kernel level.
+- **Speed:** Extremely fast ($<5\text{ms}$).
+- **Lifespan:** Persistent across sessions.
+- **Use Case:** Intercepting HTTP `GET` API requests and returning cached JSON payloads before requests reach the physical network.
 
 ---
 
@@ -66,7 +66,7 @@ Choosing the right caching pattern determines how fresh your data remains and ho
 
 The front-end **instantly returns cached (stale) data** to render the screen without waiting, while simultaneously launching an asynchronous background request to revalidate against the backend database. Once the fresh database payload arrives, the cache updates and the UI re-renders smoothly.
 
-```tsx
+```js
 // Example using TanStack Query (React Query)
 import { useQuery } from '@tanstack/react-query';
 
@@ -97,13 +97,13 @@ When a user modifies data (e.g., liking a post or adding an item to a cart), the
 
 ## 3. Key Challenges & Cache Invalidation
 
-As the famous engineering adage states: *"There are only two hard things in Computer Science: cache invalidation and naming things."*
+As the famous engineering adage states: _"There are only two hard things in Computer Science: cache invalidation and naming things."_
 
 When caching database responses on the client, you must manage:
 
 1. **Cache Invalidation:** Ensuring users don't see stale database records when state changes.
 
-* *Solution:* Explicit cache key invalidation on mutations (e.g., calling `queryClient.invalidateQueries(['user-data'])` after a profile update).
+- _Solution:_ Explicit cache key invalidation on mutations (e.g., calling `queryClient.invalidateQueries(['user-data'])` after a profile update).
 
 1. **Normalized Cache Objects (GraphQL / Apollo):** Normalizing complex nested backend entities by unique ID (`Product:123`) so that updating an item in one view automatically updates every other cached component referencing that same entity ID.
 2. **Memory Pressure:** Clearing old, unused cache entries (Garbage Collection / LRU - Least Recently Used eviction) so memory usage doesn't slow down the browser.
@@ -175,7 +175,7 @@ In a modern web application, caching operates across a **three-tier chain**: the
 
 ### Tier 1: Backend Database Caching (Redis / Memcached)
 
-Before data ever reaches the client, the backend server checks an in-memory database cache (like Redis). If 10,000 users request the same e-commerce product catalog, the backend queries the primary database *once*, writes the result to Redis, and serves the next 9,999 requests directly from RAM.
+Before data ever reaches the client, the backend server checks an in-memory database cache (like Redis). If 10,000 users request the same e-commerce product catalog, the backend queries the primary database _once_, writes the result to Redis, and serves the next 9,999 requests directly from RAM.
 
 ### Tier 2: Edge / CDN Caching
 
@@ -195,7 +195,7 @@ To make data retrieval efficient without serving stale or corrupted data, front-
 
 The front-end **immediately renders cached (stale) data** to give the user instant visual feedback, while silently dispatching a background network request to revalidate against the database. Once the fresh database response arrives, the client cache updates and the UI updates smoothly.
 
-```tsx
+```js
 // Modern client caching with TanStack Query (React Query)
 import { useQuery } from '@tanstack/react-query';
 
@@ -230,15 +230,14 @@ const mutation = useMutation({
   mutationFn: updateUserNameAPI,
   onSuccess: () => {
     // Invalidate and automatically refetch any queries matching 'user-profile'
-    queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+    queryClient.invalidateQueries({ queryKey: ["user-profile"] });
   },
 });
-
 ```
 
 ### C. Optimistic Updates
 
-The front-end **updates the client cache and UI immediately** *before* the network request completes, assuming the database write will succeed. If the database transaction fails on the server, the front-end rolls back the client cache to its previous state and shows an error alert.
+The front-end **updates the client cache and UI immediately** _before_ the network request completes, assuming the database write will succeed. If the database transaction fails on the server, the front-end rolls back the client cache to its previous state and shows an error alert.
 
 ---
 

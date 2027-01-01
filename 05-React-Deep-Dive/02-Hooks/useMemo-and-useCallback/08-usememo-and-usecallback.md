@@ -21,7 +21,7 @@ const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
 
 #### **Example:**
 
-```jsx
+```js
 import React, { useMemo, useState } from "react";
 
 function ExpensiveComponent() {
@@ -65,7 +65,7 @@ const memoizedCallback = useCallback(() => {
 
 #### **Example:**
 
-```jsx
+```js
 import React, { useCallback, useState } from "react";
 
 function ParentComponent() {
@@ -114,7 +114,7 @@ In this example, `handleClick` is memoized using `useCallback`. This ensures tha
 
 Here’s a scenario where both `useMemo` and `useCallback` can be used together:
 
-```jsx
+```js
 import React, { useState, useMemo, useCallback } from "react";
 
 function ExpensiveComponent() {
@@ -168,7 +168,7 @@ When React renders a component wrapped in `React.memo`, it performs a **shallow 
 - If all props are shallowly equal, React **skips the render** and reuses the previous rendered output.
 - If any prop reference or primitive value changed, React **re-renders** the component.
 
-```tsx
+```js
 import { memo } from "react";
 
 interface ExpensiveComponentProps {
@@ -207,7 +207,7 @@ export const ExpensiveComponent = memo(function ExpensiveComponent({
 
 The #1 reason `React.memo` fails to prevent re-renders is passing **unmemoized functions or objects** as props. In JavaScript, inline objects and functions create a **new memory reference on every render**:
 
-```tsx
+```js
 // ❌ BROKEN MEMOIZATION:
 function Parent() {
   const [text, setText] = useState("");
@@ -230,7 +230,7 @@ function Parent() {
 
 To preserve reference equality and make `React.memo` work, wrap objects in `useMemo` and functions in `useCallback`:
 
-```tsx
+```js
 import { useState, useMemo, useCallback } from "react";
 
 function Parent() {
@@ -260,7 +260,7 @@ function Parent() {
 
 If you want to override the default shallow comparison (e.g., comparing deeply nested object props), pass a custom comparison function as the second argument:
 
-```tsx
+```js
 function arePropsEqual(prevProps: MyProps, nextProps: MyProps) {
   // Return true if passing nextProps would render the SAME output as prevProps.
   // Return false if re-rendering is required.

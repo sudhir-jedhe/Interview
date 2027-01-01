@@ -4,13 +4,13 @@ You're building a dashboard where a `<RevenueChart data={revenueData} options={c
 
 **Approach:** Audit how `revenueData` and `chartOptions` are produced in the parent — if they're computed inline on every render (e.g., `data={rawData.map(...)}` or `options={{ theme: 'dark' }}` directly in JSX), they're new references every time, defeating `React.memo` regardless of the internal aggregation logic:
 
-```jsx
+```js
 function Dashboard({ rawData, isDropdownOpen }) {
   // Buggy: new array/object every render, defeats RevenueChart's React.memo
   return (
     <RevenueChart
       data={rawData.map((d) => ({ month: d.month, total: d.amount }))}
-      options={{ theme: 'dark' }}
+      options={{ theme: "dark" }}
     />
   );
 }
@@ -18,9 +18,9 @@ function Dashboard({ rawData, isDropdownOpen }) {
 function Dashboard({ rawData, isDropdownOpen }) {
   const data = useMemo(
     () => rawData.map((d) => ({ month: d.month, total: d.amount })),
-    [rawData]
+    [rawData],
   );
-  const options = useMemo(() => ({ theme: 'dark' }), []); // truly constant, memoize once
+  const options = useMemo(() => ({ theme: "dark" }), []); // truly constant, memoize once
 
   return <RevenueChart data={data} options={options} />;
 }

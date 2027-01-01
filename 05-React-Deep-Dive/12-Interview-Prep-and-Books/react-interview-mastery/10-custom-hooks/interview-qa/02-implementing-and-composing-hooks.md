@@ -2,7 +2,7 @@
 
 **Q: Write a `useToggle` hook and explain each part.**
 
-```jsx
+```js
 function useToggle(initialValue = false) {
   const [value, setValue] = useState(initialValue);
   const toggle = useCallback(() => setValue((v) => !v), []);
@@ -16,7 +16,7 @@ function useToggle(initialValue = false) {
 
 **Q: How would you implement a `useDebounce` hook, and what's the key mechanism that makes it work?**
 
-```jsx
+```js
 function useDebounce(value, delay = 300) {
   const [debounced, setDebounced] = useState(value);
   useEffect(() => {
@@ -27,15 +27,15 @@ function useDebounce(value, delay = 300) {
 }
 ```
 
-The key mechanism is the cleanup function: every time `value` changes, the effect reruns, and before it does, React calls the *previous* effect's cleanup — clearing the previously scheduled timeout. So if `value` changes again before the delay elapses, the stale, pending update is cancelled, and only a value that's remained stable for the full `delay` ever actually gets set.
+The key mechanism is the cleanup function: every time `value` changes, the effect reruns, and before it does, React calls the _previous_ effect's cleanup — clearing the previously scheduled timeout. So if `value` changes again before the delay elapses, the stale, pending update is cancelled, and only a value that's remained stable for the full `delay` ever actually gets set.
 
 ---
 
 **Q: What's the purpose of `AbortController` in a `useFetch` custom hook, and what happens without it?**
 
-It lets you cancel an in-flight `fetch` request when it's no longer needed — typically when the component unmounts or the URL/query changes before the previous request resolves. Without cancellation, a slower, earlier request can resolve *after* a later one and overwrite fresher data with stale data (a race condition), or attempt to call `setState` on an unmounted component, which is at best wasted work and at worst a symptom of a memory-management bug.
+It lets you cancel an in-flight `fetch` request when it's no longer needed — typically when the component unmounts or the URL/query changes before the previous request resolves. Without cancellation, a slower, earlier request can resolve _after_ a later one and overwrite fresher data with stale data (a race condition), or attempt to call `setState` on an unmounted component, which is at best wasted work and at worst a symptom of a memory-management bug.
 
-```jsx
+```js
 useEffect(() => {
   const controller = new AbortController();
   fetch(url, { signal: controller.signal }).then(/* ... */);
@@ -49,7 +49,7 @@ useEffect(() => {
 
 Yes — composing custom hooks is a normal and encouraged pattern. For example, a `useDebouncedFetch` hook can be built by combining `useDebounce` and `useFetch`:
 
-```jsx
+```js
 function useDebouncedFetch(url, delay = 300) {
   const debouncedUrl = useDebounce(url, delay);
   return useFetch(debouncedUrl);

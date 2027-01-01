@@ -15,10 +15,10 @@ console.log(clonedArray);
 > **Output:**
 
 ```javascript
-[1, 2, 3, 4, 5]
+[1, 2, 3, 4, 5];
 ```
 
-***
+---
 
 ## Verify It's a New Array
 
@@ -33,12 +33,12 @@ console.log(originalArray === clonedArray);
 Output:
 
 ```javascript
-false
+false;
 ```
 
 ✅ Different array references
 
-***
+---
 
 ## Spread Creates a Shallow Copy
 
@@ -58,14 +58,12 @@ console.log(clone);
 Output:
 
 ```javascript
-[1, 2, 3]
-
-[100, 2, 3]
+[1, 2, 3][(100, 2, 3)];
 ```
 
 ✅ Completely safe
 
-***
+---
 
 ## Shallow Copy Problem with Objects
 
@@ -73,8 +71,8 @@ Output:
 const users = [
   {
     id: 1,
-    name: "Sudhir"
-  }
+    name: "Sudhir",
+  },
 ];
 
 const clone = [...users];
@@ -87,16 +85,16 @@ console.log(users[0].name);
 Output:
 
 ```javascript
-John
+John;
 ```
 
 ❌ Object reference is shared
 
 ```javascript
-users[0] === clone[0] // true
+users[0] === clone[0]; // true
 ```
 
-***
+---
 
 ## Clone Array of Objects
 
@@ -104,12 +102,12 @@ users[0] === clone[0] // true
 const users = [
   {
     id: 1,
-    name: "Sudhir"
-  }
+    name: "Sudhir",
+  },
 ];
 
-const clone = users.map(user => ({
-  ...user
+const clone = users.map((user) => ({
+  ...user,
 }));
 
 clone[0].name = "John";
@@ -121,25 +119,23 @@ console.log(clone[0].name);
 Output:
 
 ```javascript
-Sudhir
-John
+Sudhir;
+John;
 ```
 
 ✅ Objects are independently cloned
 
-***
+---
 
 ## Clone Nested Arrays
 
 ```javascript
 const original = [
   [1, 2],
-  [3, 4]
+  [3, 4],
 ];
 
-const clone = original.map(
-  inner => [...inner]
-);
+const clone = original.map((inner) => [...inner]);
 
 clone[0][0] = 100;
 
@@ -150,86 +146,77 @@ console.log(clone);
 Output:
 
 ```javascript
-original:
-[
+original: [
   [1, 2],
-  [3, 4]
-]
+  [3, 4],
+];
 
-clone:
-[
+clone: [
   [100, 2],
-  [3, 4]
-]
+  [3, 4],
+];
 ```
 
 ✅ Nested arrays copied
 
-***
+---
 
 # React State Example
 
 ### Add New User
 
 ```javascript
-setUsers(prev => [
-  ...prev,
-  newUser
-]);
+setUsers((prev) => [...prev, newUser]);
 ```
 
-***
+---
 
 ### Remove User
 
 ```javascript
-setUsers(prev =>
-  prev.filter(
-    user => user.id !== id
-  )
-);
+setUsers((prev) => prev.filter((user) => user.id !== id));
 ```
 
-***
+---
 
 ### Update User
 
 ```javascript
-setUsers(prev =>
-  prev.map(user =>
+setUsers((prev) =>
+  prev.map((user) =>
     user.id === id
       ? {
           ...user,
-          active: true
+          active: true,
         }
-      : user
-  )
+      : user,
+  ),
 );
 ```
 
-***
+---
 
 ### Update Nested Object
 
 ```javascript
-setUsers(prev =>
-  prev.map(user =>
+setUsers((prev) =>
+  prev.map((user) =>
     user.id === id
       ? {
           ...user,
           profile: {
             ...user.profile,
-            city: "Mumbai"
-          }
+            city: "Mumbai",
+          },
         }
-      : user
-  )
+      : user,
+  ),
 );
 ```
 
 ✅ React-friendly immutable update
 
-***
+---
 
 ## Spread vs Other Clone Methods
 
@@ -248,7 +235,7 @@ All are:
 ❌ Not Deep Copy
 ```
 
-***
+---
 
 ## Interview Cheat Sheet
 
@@ -260,14 +247,12 @@ const clone = [...arr];
 const cloneObj = { ...obj };
 
 // Clone array of objects
-const cloneUsers =
-  users.map(user => ({
-    ...user
-  }));
+const cloneUsers = users.map((user) => ({
+  ...user,
+}));
 
 // Deep clone
-const deepClone =
-  structuredClone(data);
+const deepClone = structuredClone(data);
 ```
 
 ### Senior React Interview Answer
@@ -278,32 +263,32 @@ const deepClone =
 
 When updating nested state, you must create **new references for every level that changes**.
 
-***
+---
 
 # Example 1: Update Nested Address
 
 ### State
 
-```jsx
+```js
 const [user, setUser] = useState({
   id: 1,
   name: "Sudhir",
   address: {
     city: "Pune",
-    country: "India"
-  }
+    country: "India",
+  },
 });
 ```
 
 ### ✅ Correct Update
 
-```jsx
-setUser(prev => ({
+```js
+setUser((prev) => ({
   ...prev,
   address: {
     ...prev.address,
-    city: "Mumbai"
-  }
+    city: "Mumbai",
+  },
 }));
 ```
 
@@ -320,99 +305,99 @@ setUser(prev => ({
 }
 ```
 
-***
+---
 
 # Example 2: Update Nested Profile
 
 ### State
 
-```jsx
+```js
 const [user, setUser] = useState({
   name: "Sudhir",
   profile: {
     title: "React Developer",
-    experience: 10
-  }
+    experience: 10,
+  },
 });
 ```
 
 ### Update Experience
 
-```jsx
-setUser(prev => ({
+```js
+setUser((prev) => ({
   ...prev,
   profile: {
     ...prev.profile,
-    experience: 11
-  }
+    experience: 11,
+  },
 }));
 ```
 
-***
+---
 
 # Example 3: Update Object Inside Array
 
 ### State
 
-```jsx
+```js
 const [users, setUsers] = useState([
   {
     id: 1,
     profile: {
-      city: "Pune"
-    }
+      city: "Pune",
+    },
   },
   {
     id: 2,
     profile: {
-      city: "Delhi"
-    }
-  }
+      city: "Delhi",
+    },
+  },
 ]);
 ```
 
 ### Update City
 
-```jsx
-setUsers(prev =>
-  prev.map(user =>
+```js
+setUsers((prev) =>
+  prev.map((user) =>
     user.id === 1
       ? {
           ...user,
           profile: {
             ...user.profile,
-            city: "Mumbai"
-          }
+            city: "Mumbai",
+          },
         }
-      : user
-  )
+      : user,
+  ),
 );
 ```
 
-***
+---
 
 # Example 4: Deeply Nested Object
 
 ### State
 
-```jsx
+```js
 const [employee, setEmployee] = useState({
   id: 1,
   profile: {
     personalInfo: {
       address: {
         city: "Pune",
-        pinCode: "411057"
-      }
-    }
-  }
+        pinCode: "411057",
+      },
+    },
+  },
 });
 ```
 
 ### Update City
 
-```jsx
-setEmployee(prev => ({
+```js
+setEmployee((prev) => ({
   ...prev,
   profile: {
     ...prev.profile,
@@ -420,18 +405,18 @@ setEmployee(prev => ({
       ...prev.profile.personalInfo,
       address: {
         ...prev.profile.personalInfo.address,
-        city: "Mumbai"
-      }
-    }
-  }
+        city: "Mumbai",
+      },
+    },
+  },
 }));
 ```
 
-***
+---
 
 # ❌ Common Mistake
 
-```jsx
+```js
 const copy = { ...user };
 
 copy.address.city = "Mumbai";
@@ -442,12 +427,12 @@ setUser(copy);
 Why is this wrong?
 
 ```javascript
-copy.address === user.address // true
+copy.address === user.address; // true
 ```
 
 Both objects still share the same nested `address` reference.
 
-***
+---
 
 # ✅ Rule to Remember
 
@@ -460,8 +445,8 @@ Array  → map() or spread (...)
 
 Example:
 
-```jsx
-setState(prev => ({
+```js
+setState((prev) => ({
   ...prev,
 
   level1: {
@@ -470,13 +455,13 @@ setState(prev => ({
     level2: {
       ...prev.level1.level2,
 
-      property: newValue
-    }
-  }
+      property: newValue,
+    },
+  },
 }));
 ```
 
-***
+---
 
 # React Interview One-Liner
 

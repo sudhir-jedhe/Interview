@@ -12,7 +12,7 @@ Stylus
 
 ## State
 
-```jsx
+```js
 const [dragIndex, setDragIndex] = useState(null);
 ```
 
@@ -20,7 +20,7 @@ const [dragIndex, setDragIndex] = useState(null);
 
 ## Pointer Events
 
-```jsx
+```js
 function handlePointerDown(index) {
   setDragIndex(index);
 }
@@ -49,7 +49,7 @@ function handlePointerUp() {
 
 ## Bind Events
 
-```jsx
+```js
 <li
   onPointerDown={() => handlePointerDown(index)}
   onPointerEnter={() => handlePointerEnter(index)}
@@ -86,4 +86,3 @@ Stylus
 ```
 
 ---
-

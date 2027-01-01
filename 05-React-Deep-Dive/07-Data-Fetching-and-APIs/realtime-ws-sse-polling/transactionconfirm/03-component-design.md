@@ -1,6 +1,6 @@
 # Component Design
 
-```tsx
+```js
 <TransactionConfirmation />
 ```
 
@@ -15,5 +15,4 @@ Sub Components:
 ├── TransactionReceipt
 ```
 
-***
-
+---

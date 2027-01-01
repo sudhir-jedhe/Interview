@@ -2,7 +2,7 @@
 
 It is enabled by wrapping your root component or a section of your app:
 
-```jsx
+```js
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";

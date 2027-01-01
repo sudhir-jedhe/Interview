@@ -8,9 +8,9 @@
 
 ## Solution
 
-```jsx
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+```js
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function SignupForm() {
   const navigate = useNavigate();
@@ -25,12 +25,12 @@ function SignupForm() {
 
     try {
       await createAccount({
-        email: formData.get('email'),
-        password: formData.get('password'),
+        email: formData.get("email"),
+        password: formData.get("password"),
       });
       // replace: true — the signup form shouldn't be reachable via back
       // button once the account has actually been created
-      navigate('/welcome', { replace: true });
+      navigate("/welcome", { replace: true });
     } catch (err) {
       setError(err.message);
       setSubmitting(false);
@@ -43,7 +43,7 @@ function SignupForm() {
       <input name="password" type="password" required />
       {error && <p className="error-text">{error}</p>}
       <button type="submit" disabled={submitting}>
-        {submitting ? 'Creating account…' : 'Sign up'}
+        {submitting ? "Creating account…" : "Sign up"}
       </button>
     </form>
   );

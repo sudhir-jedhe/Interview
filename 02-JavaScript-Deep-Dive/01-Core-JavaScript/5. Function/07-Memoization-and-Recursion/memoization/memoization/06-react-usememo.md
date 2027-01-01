@@ -2,36 +2,19 @@
 
 ## Without useMemo
 
-```jsx
+```js
 function App() {
+  const [count, setCount] = useState(0);
 
-  const [count,
-         setCount] =
-    useState(0);
+  const [text, setText] = useState("");
 
-  const [text,
-         setText] =
-    useState("");
-
-  const expensiveValue =
-    expensiveFunction(
-      count
-    );
+  const expensiveValue = expensiveFunction(count);
 
   return (
     <>
-      <input
-        onChange={
-          e =>
-            setText(
-              e.target.value
-            )
-        }
-      />
+      <input onChange={(e) => setText(e.target.value)} />
 
-      <p>
-        {expensiveValue}
-      </p>
+      <p>{expensiveValue}</p>
     </>
   );
 }
@@ -45,19 +28,14 @@ Typing in input
 expensiveFunction runs again
 ```
 
-***
+---
 
 ## With useMemo
 
-```jsx
-const expensiveValue =
-  useMemo(() => {
-
-    return expensiveFunction(
-      count
-    );
-
-  }, [count]);
+```js
+const expensiveValue = useMemo(() => {
+  return expensiveFunction(count);
+}, [count]);
 ```
 
 Now:
@@ -70,5 +48,4 @@ Count changes
 ✅ Recalculate
 ```
 
-***
-
+---

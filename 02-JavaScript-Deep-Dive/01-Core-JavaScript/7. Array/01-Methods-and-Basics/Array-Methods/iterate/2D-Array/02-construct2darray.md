@@ -1,6 +1,6 @@
 This is a solution to the **LeetCode 2022: Convert 1D Array Into 2D Array** problem.
 
-***
+---
 
 # Code Explanation
 
@@ -30,7 +30,7 @@ export function construct2DArray(original, m, n) {
 }
 ```
 
-***
+---
 
 ## Step 1: Validate Input Size
 
@@ -59,7 +59,7 @@ Required elements:
 Available:
 
 ```javascript
-3
+3;
 ```
 
 Since sizes don't match:
@@ -71,10 +71,10 @@ return [];
 Output:
 
 ```javascript
-[]
+[];
 ```
 
-***
+---
 
 ## Step 2: Create Result Array
 
@@ -86,11 +86,11 @@ let index = 0;
 Example:
 
 ```javascript
-result = []
-index = 0
+result = [];
+index = 0;
 ```
 
-***
+---
 
 ## Step 3: Create Rows
 
@@ -101,7 +101,7 @@ for (let i = 0; i < m; i++) {
 If:
 
 ```javascript
-m = 2
+m = 2;
 ```
 
 Loop runs:
@@ -113,7 +113,7 @@ i = 1
 
 Creating 2 rows.
 
-***
+---
 
 ## Step 4: Fill Each Row
 
@@ -129,9 +129,9 @@ for (let j = 0; j < n; j++) {
 If:
 
 ```javascript
-original = [1,2,3,4,5,6]
-m = 2
-n = 3
+original = [1, 2, 3, 4, 5, 6];
+m = 2;
+n = 3;
 ```
 
 ### First Row
@@ -147,10 +147,10 @@ push 3
 Result:
 
 ```javascript
-[1,2,3]
+[1, 2, 3];
 ```
 
-***
+---
 
 ### Second Row
 
@@ -165,10 +165,10 @@ push 6
 Result:
 
 ```javascript
-[4,5,6]
+[4, 5, 6];
 ```
 
-***
+---
 
 ## Step 5: Add Row to Result
 
@@ -179,28 +179,26 @@ result.push(row);
 After first iteration:
 
 ```javascript
-[
-  [1,2,3]
-]
+[[1, 2, 3]];
 ```
 
 After second iteration:
 
 ```javascript
 [
-  [1,2,3],
-  [4,5,6]
-]
+  [1, 2, 3],
+  [4, 5, 6],
+];
 ```
 
-***
+---
 
 # Dry Run
 
 Input:
 
 ```javascript
-original = [1,2,3,4,5,6];
+original = [1, 2, 3, 4, 5, 6];
 m = 2;
 n = 3;
 ```
@@ -208,49 +206,49 @@ n = 3;
 ### Iteration 1
 
 ```javascript
-row = [1,2,3]
-result = [[1,2,3]]
+row = [1, 2, 3];
+result = [[1, 2, 3]];
 ```
 
 ### Iteration 2
 
 ```javascript
-row = [4,5,6]
+row = [4, 5, 6];
 result = [
-  [1,2,3],
-  [4,5,6]
-]
+  [1, 2, 3],
+  [4, 5, 6],
+];
 ```
 
 Output:
 
 ```javascript
 [
-  [1,2,3],
-  [4,5,6]
-]
+  [1, 2, 3],
+  [4, 5, 6],
+];
 ```
 
-***
+---
 
 # Time Complexity
 
 Outer loop:
 
 ```javascript
-m
+m;
 ```
 
 Inner loop:
 
 ```javascript
-n
+n;
 ```
 
 Total operations:
 
 ```javascript
-m * n
+m * n;
 ```
 
 Since:
@@ -270,10 +268,10 @@ O(N)
 where:
 
 ```javascript
-N = original.length
+N = original.length;
 ```
 
-***
+---
 
 # Space Complexity
 
@@ -289,7 +287,7 @@ which is:
 O(N)
 ```
 
-***
+---
 
 # Optimised Solution Using `slice()`
 
@@ -304,9 +302,7 @@ function construct2DArray(original, m, n) {
   const result = [];
 
   for (let i = 0; i < m; i++) {
-    result.push(
-      original.slice(i * n, (i + 1) * n)
-    );
+    result.push(original.slice(i * n, (i + 1) * n));
   }
 
   return result;
@@ -316,23 +312,19 @@ function construct2DArray(original, m, n) {
 Example:
 
 ```javascript
-construct2DArray(
-  [1,2,3,4,5,6],
-  2,
-  3
-);
+construct2DArray([1, 2, 3, 4, 5, 6], 2, 3);
 ```
 
 Output:
 
 ```javascript
 [
-  [1,2,3],
-  [4,5,6]
-]
+  [1, 2, 3],
+  [4, 5, 6],
+];
 ```
 
-***
+---
 
 # Modern JavaScript Solution (`Array.from`)
 
@@ -342,13 +334,8 @@ function construct2DArray(original, m, n) {
     return [];
   }
 
-  return Array.from(
-    { length: m },
-    (_, rowIndex) =>
-      original.slice(
-        rowIndex * n,
-        rowIndex * n + n
-      )
+  return Array.from({ length: m }, (_, rowIndex) =>
+    original.slice(rowIndex * n, rowIndex * n + n),
   );
 }
 ```
@@ -364,19 +351,19 @@ Assume your function returns:
 ```javascript
 const matrix = [
   [1, 2, 3],
-  [4, 5, 6]
+  [4, 5, 6],
 ];
 ```
 
-***
+---
 
 # Example 1: Render as Rows and Columns
 
-```jsx
+```js
 function MatrixGrid() {
   const matrix = [
     [1, 2, 3],
-    [4, 5, 6]
+    [4, 5, 6],
   ];
 
   return (
@@ -387,7 +374,7 @@ function MatrixGrid() {
           style={{
             display: "flex",
             gap: "10px",
-            marginBottom: "10px"
+            marginBottom: "10px",
           }}
         >
           {row.map((value, colIndex) => (
@@ -395,7 +382,7 @@ function MatrixGrid() {
               key={`${rowIndex}-${colIndex}`}
               style={{
                 border: "1px solid black",
-                padding: "10px"
+                padding: "10px",
               }}
             >
               {value}
@@ -422,17 +409,17 @@ export default MatrixGrid;
 +---+---+---+
 ```
 
-***
+---
 
 # Example 2: Render as HTML Table
 
 Most common interview answer.
 
-```jsx
+```js
 function MatrixTable() {
   const matrix = [
     [1, 2, 3],
-    [4, 5, 6]
+    [4, 5, 6],
   ];
 
   return (
@@ -441,9 +428,7 @@ function MatrixTable() {
         {matrix.map((row, rowIndex) => (
           <tr key={rowIndex}>
             {row.map((value, colIndex) => (
-              <td key={colIndex}>
-                {value}
-              </td>
+              <td key={colIndex}>{value}</td>
             ))}
           </tr>
         ))}
@@ -465,11 +450,11 @@ export default MatrixTable;
 +---+---+---+
 ```
 
-***
+---
 
 # Example 3: Using Your `construct2DArray` Function
 
-```jsx
+```js
 import React from "react";
 
 function construct2DArray(original, m, n) {
@@ -494,11 +479,7 @@ function construct2DArray(original, m, n) {
 }
 
 export default function App() {
-  const matrix = construct2DArray(
-    [1, 2, 3, 4, 5, 6],
-    2,
-    3
-  );
+  const matrix = construct2DArray([1, 2, 3, 4, 5, 6], 2, 3);
 
   return (
     <div>
@@ -508,7 +489,7 @@ export default function App() {
             <span
               key={colIndex}
               style={{
-                marginRight: "15px"
+                marginRight: "15px",
               }}
             >
               {value}
@@ -521,25 +502,24 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # Example 4: Sudoku/Grid Style Rendering
 
-```jsx
+```js
 function Grid() {
   const matrix = [
     [1, 2, 3],
     [4, 5, 6],
-    [7, 8, 9]
+    [7, 8, 9],
   ];
 
   return (
     <div
       style={{
         display: "grid",
-        gridTemplateColumns:
-          "repeat(3, 60px)",
-        gap: "5px"
+        gridTemplateColumns: "repeat(3, 60px)",
+        gap: "5px",
       }}
     >
       {matrix.flat().map((value, index) => (
@@ -548,7 +528,7 @@ function Grid() {
           style={{
             border: "1px solid black",
             textAlign: "center",
-            padding: "10px"
+            padding: "10px",
           }}
         >
           {value}
@@ -559,21 +539,18 @@ function Grid() {
 }
 ```
 
-***
+---
 
 # Interview Tip
 
 The standard React pattern for rendering a 2D array is:
 
-```jsx
+```js
 {
   matrix.map((row, rowIndex) =>
     row.map((value, colIndex) => (
-      <Cell
-        key={`${rowIndex}-${colIndex}`}
-        value={value}
-      />
-    ))
+      <Cell key={`${rowIndex}-${colIndex}`} value={value} />
+    )),
   );
 }
 ```
@@ -585,13 +562,13 @@ For a 2D array:
 ```javascript
 [
   [1, 2, 3],
-  [4, 5, 6]
-]
+  [4, 5, 6],
+];
 ```
 
 use:
 
-```jsx
+```js
 outerArray.map(row =>
   row.map(cell => ...)
 )

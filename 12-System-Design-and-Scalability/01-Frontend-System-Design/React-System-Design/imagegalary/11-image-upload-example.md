@@ -1,6 +1,6 @@
 # Image Upload Example
 
-```jsx
+```js
 function uploadImage(event) {
   const file = event.target.files[0];
 
@@ -17,9 +17,8 @@ function uploadImage(event) {
 }
 ```
 
-```jsx
+```js
 <input type="file" accept="image/*" onChange={uploadImage} />
 ```
 
 ---
-

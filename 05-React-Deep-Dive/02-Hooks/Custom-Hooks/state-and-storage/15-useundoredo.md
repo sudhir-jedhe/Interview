@@ -7,7 +7,7 @@ Here is the complete **Undo / Redo** pattern implementation in English using a c
 This custom hook manages the `history` array, tracks the `currentIndex`, and trims "future" states if a new edit occurs after an undo operation.
 
 ```javascript
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 export function useUndoRedo(initialState) {
   // 1. Array to hold all history states
@@ -27,7 +27,9 @@ export function useUndoRedo(initialState) {
     (newState) => {
       // Support function updates: setState(prev => prev + 1)
       const resolvedState =
-        typeof newState === 'function' ? newState(history[currentIndex]) : newState;
+        typeof newState === "function"
+          ? newState(history[currentIndex])
+          : newState;
 
       // Prevent duplicate consecutive entries
       if (resolvedState === history[currentIndex]) return;
@@ -38,7 +40,7 @@ export function useUndoRedo(initialState) {
       setHistory([...updatedHistory, resolvedState]);
       setCurrentIndex(updatedHistory.length);
     },
-    [history, currentIndex]
+    [history, currentIndex],
   );
 
   // Move back one step in history
@@ -66,7 +68,6 @@ export function useUndoRedo(initialState) {
     currentIndex,
   };
 }
-
 ```
 
 ---
@@ -75,9 +76,9 @@ export function useUndoRedo(initialState) {
 
 Here is how you can use the hook inside a React component (e.g., a text input or counter):
 
-```jsx
-import React from 'react';
-import { useUndoRedo } from './useUndoRedo';
+```js
+import React from "react";
+import { useUndoRedo } from "./useUndoRedo";
 
 export default function UndoRedoExample() {
   const {
@@ -89,10 +90,12 @@ export default function UndoRedoExample() {
     canRedo,
     history,
     currentIndex,
-  } = useUndoRedo(''); // Initial state is an empty string ''
+  } = useUndoRedo(""); // Initial state is an empty string ''
 
   return (
-    <div style={{ padding: '20px', fontFamily: 'sans-serif', maxWidth: '500px' }}>
+    <div
+      style={{ padding: "20px", fontFamily: "sans-serif", maxWidth: "500px" }}
+    >
       <h2>React Undo / Redo Pattern</h2>
 
       {/* Controlled Input */}
@@ -102,26 +105,36 @@ export default function UndoRedoExample() {
         onChange={(e) => setText(e.target.value)}
         placeholder="Type something here..."
         style={{
-          width: '100%',
-          padding: '10px',
-          fontSize: '16px',
-          marginBottom: '15px',
+          width: "100%",
+          padding: "10px",
+          fontSize: "16px",
+          marginBottom: "15px",
         }}
       />
 
       {/* Control Action Buttons */}
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
-        <button onClick={undo} disabled={!canUndo} style={{ padding: '8px 16px' }}>
+      <div style={{ display: "flex", gap: "10px", marginBottom: "20px" }}>
+        <button
+          onClick={undo}
+          disabled={!canUndo}
+          style={{ padding: "8px 16px" }}
+        >
           ↩ Undo
         </button>
-        <button onClick={redo} disabled={!canRedo} style={{ padding: '8px 16px' }}>
+        <button
+          onClick={redo}
+          disabled={!canRedo}
+          style={{ padding: "8px 16px" }}
+        >
           ↪ Redo
         </button>
       </div>
 
       {/* State Inspector / Debug Box */}
-      <div style={{ background: '#f4f4f4', padding: '12px', borderRadius: '6px' }}>
-        <p style={{ margin: '0 0 8px 0' }}>
+      <div
+        style={{ background: "#f4f4f4", padding: "12px", borderRadius: "6px" }}
+      >
+        <p style={{ margin: "0 0 8px 0" }}>
           <strong>Current Index:</strong> {currentIndex}
         </p>
         <p style={{ margin: 0 }}>
@@ -131,7 +144,6 @@ export default function UndoRedoExample() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -140,27 +152,27 @@ export default function UndoRedoExample() {
 
 1. **Initial State:**
 
-* `history = ["Hello"]`
-* `currentIndex = 0`
-* `currentState = history[0]` $\rightarrow$ `"Hello"`
+- `history = ["Hello"]`
+- `currentIndex = 0`
+- `currentState = history[0]` $\rightarrow$ `"Hello"`
 
 1. **State Change (User types "World"):**
 
-* `history = ["Hello", "Hello World"]`
-* `currentIndex = 1`
+- `history = ["Hello", "Hello World"]`
+- `currentIndex = 1`
 
 1. **User Clicks Undo:**
 
-* `currentIndex` decrements (`1 -> 0`).
-* `currentState` evaluates to `history[0]` $\rightarrow$ `"Hello"`.
+- `currentIndex` decrements (`1 -> 0`).
+- `currentState` evaluates to `history[0]` $\rightarrow$ `"Hello"`.
 
 1. **User Clicks Redo:**
 
-* `currentIndex` increments (`0 -> 1`).
-* `currentState` evaluates to `history[1]` $\rightarrow$ `"Hello World"`.
+- `currentIndex` increments (`0 -> 1`).
+- `currentState` evaluates to `history[1]` $\rightarrow$ `"Hello World"`.
 
 1. **Branching / Trimming Future History:**
 
-* If you undo back to index `0` and type something new (e.g., `"Hello React"`), `history.slice(0, 1)` strips out `"Hello World"` and appends `"Hello React"`.
-* `history = ["Hello", "Hello React"]`
-* `currentIndex = 1`
+- If you undo back to index `0` and type something new (e.g., `"Hello React"`), `history.slice(0, 1)` strips out `"Hello World"` and appends `"Hello React"`.
+- `history = ["Hello", "Hello React"]`
+- `currentIndex = 1`

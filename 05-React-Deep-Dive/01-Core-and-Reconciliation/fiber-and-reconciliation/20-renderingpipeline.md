@@ -550,7 +550,7 @@ This enables Concurrent Rendering. React's reconciler is built on the Fiber arch
 
 Example Component Tree:
 
-```jsx
+```js
 <App>
   <Header />
   <Main>
@@ -756,7 +756,7 @@ Most updates are scheduled here.
 
 Used with:
 
-```jsx
+```js
 startTransition(() => {
   setSearchResults(data);
 });
@@ -847,7 +847,7 @@ Browser Paint
 
 Example:
 
-```jsx
+```js
 useLayoutEffect(() => {
   ref.current.focus();
 }, []);
@@ -880,7 +880,7 @@ useEffect
 
 Example:
 
-```jsx
+```js
 useEffect(() => {
   fetchData();
 }, []);
@@ -913,7 +913,7 @@ Logging
 
 ## Interview Trick
 
-```jsx
+```js
 useLayoutEffect(() => {
   const rect = ref.current.getBoundingClientRect();
 });
@@ -1036,7 +1036,7 @@ Users finally see the update.
 
 React executes:
 
-```jsx
+```js
 useEffect(() => {});
 ```
 
@@ -1266,7 +1266,7 @@ This phase performs reconciliation and creates child Fibers as needed. 【1-c2be
 
 ### Same Type
 
-```jsx
+```js
 <div>Hello</div>
 
 ↓
@@ -1284,7 +1284,7 @@ Update text only
 
 ### Different Type
 
-```jsx
+```js
 <div>Hello</div>
 
 ↓
@@ -1303,7 +1303,7 @@ Create new DOM
 
 ### Key-Based Matching
 
-```jsx
+```js
 items.map((item) => <Row key={item.id} />);
 ```
 
@@ -1454,13 +1454,13 @@ Concurrent Features
 
 User types in search box:
 
-```jsx
+```js
 setInputValue(value);
 ```
 
 and:
 
-```jsx
+```js
 startTransition(() => {
   setSearchResults(results);
 });
@@ -1536,7 +1536,7 @@ After Paint
 
 Measure element dimensions.
 
-```jsx
+```js
 useLayoutEffect(() => {
   const rect = ref.current.getBoundingClientRect();
 
@@ -1557,7 +1557,7 @@ to avoid visual jumps.
 
 # Use Case 2: Focus Management
 
-```jsx
+```js
 function Modal() {
   const inputRef = useRef();
 
@@ -1583,7 +1583,7 @@ No visible flicker.
 
 Chat applications often use this.
 
-```jsx
+```js
 useLayoutEffect(() => {
   chatRef.current.scrollTop = chatRef.current.scrollHeight;
 });
@@ -1604,7 +1604,7 @@ to keep the latest message visible.
 
 # Use Case 4: Animation Preparation
 
-```jsx
+```js
 useLayoutEffect(() => {
   const node = ref.current;
 
@@ -1618,7 +1618,7 @@ Allows animation setup before the browser paints.
 
 # Use Case 5: Prevent Layout Shift
 
-```jsx
+```js
 useLayoutEffect(() => {
   const height = ref.current.offsetHeight;
 
@@ -1642,7 +1642,7 @@ when positioning dependent elements.
 
 Avoid:
 
-```jsx
+```js
 useLayoutEffect(() => {
   fetchData();
 });
@@ -1650,7 +1650,7 @@ useLayoutEffect(() => {
 
 or
 
-```jsx
+```js
 useLayoutEffect(() => {
   analytics.track();
 });
@@ -1664,7 +1664,7 @@ It blocks paint
 
 Use:
 
-```jsx
+```js
 useEffect(() => {
   fetchData();
 }, []);

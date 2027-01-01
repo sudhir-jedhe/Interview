@@ -1,16 +1,24 @@
 # Snippet: Checkbox and select handled through the same generic pattern
 
-```jsx
+```js
 function PreferencesForm() {
-  const [prefs, setPrefs] = React.useState({ newsletter: false, plan: 'free' });
+  const [prefs, setPrefs] = React.useState({ newsletter: false, plan: "free" });
   function handleChange(e) {
     const { name, type, value, checked } = e.target;
-    setPrefs(prev => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+    setPrefs((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
   }
   return (
     <>
       <label>
-        <input type="checkbox" name="newsletter" checked={prefs.newsletter} onChange={handleChange} />
+        <input
+          type="checkbox"
+          name="newsletter"
+          checked={prefs.newsletter}
+          onChange={handleChange}
+        />
         Subscribe to newsletter
       </label>
       <select name="plan" value={prefs.plan} onChange={handleChange}>

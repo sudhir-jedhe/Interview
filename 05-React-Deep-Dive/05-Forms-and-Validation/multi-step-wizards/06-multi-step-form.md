@@ -4,7 +4,7 @@ An accessible, production-ready React Multi-Step Form with step-by-step state pr
 
 ### Component Implementation
 
-```tsx
+```js
 import React, { useState, ChangeEvent, FormEvent } from 'react';
 
 interface FormData {
@@ -316,6 +316,6 @@ export const MultiStepForm: React.FC = () => {
 
 ### Key Architectural Patterns
 
-* **Single Source of Truth (`formData`)**: Holds all field inputs in a top-level state object so transitions between steps do not lose user data.
-* **Per-Step Guard Validation (`validateStep`)**: Blocks forward progress until inputs on the active step satisfy validation criteria.
-* **Declarative Conditional Rendering**: Matches UI screens to `currentStep` while keeping the global `<form>` wrapper intact for native submission.
+- **Single Source of Truth (`formData`)**: Holds all field inputs in a top-level state object so transitions between steps do not lose user data.
+- **Per-Step Guard Validation (`validateStep`)**: Blocks forward progress until inputs on the active step satisfy validation criteria.
+- **Declarative Conditional Rendering**: Matches UI screens to `currentStep` while keeping the global `<form>` wrapper intact for native submission.

@@ -19,12 +19,12 @@ Instead of storing JWTs in localStorage or sessionStorage, store them in cookies
 #### **Example Cookie**
 
 ```http
-Set-Cookie: accessToken=<JWT>; 
-Domain=abc.xyz.com; 
-Path=/api/gateway; 
-Secure; 
-HttpOnly; 
-Expires=Thu, 01 Jan 1970 00:00:00 GMT; 
+Set-Cookie: accessToken=<JWT>;
+Domain=abc.xyz.com;
+Path=/api/gateway;
+Secure;
+HttpOnly;
+Expires=Thu, 01 Jan 1970 00:00:00 GMT;
 SameSite=Strict
 ```
 
@@ -71,7 +71,7 @@ SameSite=Strict
        domain: "abc.xyz.com",
        path: "/api/gateway",
        sameSite: "Strict",
-       expires: new Date(Date.now() + 3600000) // 1-hour expiry
+       expires: new Date(Date.now() + 3600000), // 1-hour expiry
      });
      ```
 
@@ -79,7 +79,7 @@ SameSite=Strict
    - The server sends the JWT as a cookie in the response headers.
    - Example response header:
 
-     ```jsx
+     ```js
      Set-Cookie: accessToken=<JWT>; Secure; HttpOnly; SameSite=Strict
      ```
 

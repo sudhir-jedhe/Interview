@@ -3,7 +3,7 @@
 ### Implementation
 
 ```javascript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 export function useDebugInformation(componentName, props) {
   const count = useRef(0);
@@ -31,21 +31,20 @@ export function useDebugInformation(componentName, props) {
     previousProps.current = props;
     lastRenderTimestamp.current = Date.now();
     count.current += 1;
-    console.log('[debug-info]', componentName, info);
+    console.log("[debug-info]", componentName, info);
   });
 
   return info;
 }
-
 ```
 
 ### Usage Example
 
 Drop it at the top of any component where you want to inspect render behavior:
 
-```jsx
+```js
 function UserProfile({ userId, theme, onUpdate }) {
-  const info = useDebugInformation('UserProfile', { userId, theme, onUpdate });
+  const info = useDebugInformation("UserProfile", { userId, theme, onUpdate });
 
   return (
     <div className={theme}>
@@ -54,7 +53,6 @@ function UserProfile({ userId, theme, onUpdate }) {
     </div>
   );
 }
-
 ```
 
 ### What It Tracks
@@ -68,16 +66,16 @@ function UserProfile({ userId, theme, onUpdate }) {
 
 ### Key Gotchas
 
-* **Strict equality checks:** Because it compares props using `===`, passing inline objects (`style={{ color: 'red' }}`) or unmemoized functions (`onClick={() => {}}`) will flag them as "changed" on every single render.
-* **React Strict Mode:** In development with `<StrictMode>`, React double-invokes renders and effects, which will inflate `count` and log twice per actual update.
-* **Production builds:** Remove the hook or wrap the `console.log` inside `if (process.env.NODE_ENV === 'development')` before shipping to production to avoid console noise and minor overhead.
+- **Strict equality checks:** Because it compares props using `===`, passing inline objects (`style={{ color: 'red' }}`) or unmemoized functions (`onClick={() => {}}`) will flag them as "changed" on every single render.
+- **React Strict Mode:** In development with `<StrictMode>`, React double-invokes renders and effects, which will inflate `count` and log twice per actual update.
+- **Production builds:** Remove the hook or wrap the `console.log` inside `if (process.env.NODE_ENV === 'development')` before shipping to production to avoid console noise and minor overhead.
 
 Because React hooks cannot introspect a component's internal `useState` or `useContext` calls automatically without fiber hacks, the cleanest and safest way to track them is to accept `state` and `context` as explicit object arguments alongside `props` and run the same shallow diffing helper across all three buckets.
 
 ### Extended Implementation
 
 ```javascript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 function diffObjects(prev = {}, curr = {}) {
   const allKeys = Object.keys({ ...prev, ...curr });
@@ -92,7 +90,7 @@ function diffObjects(prev = {}, curr = {}) {
 
 export function useDebugInformation(
   componentName,
-  { props = {}, state = {}, context = {} } = {}
+  { props = {}, state = {}, context = {} } = {},
 ) {
   const count = useRef(0);
   const previousValues = useRef({ props, state, context });
@@ -104,11 +102,12 @@ export function useDebugInformation(
 
   // Determine the high-level trigger(s) for this render
   const reasons = [];
-  if (count.current === 0) reasons.push('Initial mount');
-  if (Object.keys(changedProps).length > 0) reasons.push('Props changed');
-  if (Object.keys(changedState).length > 0) reasons.push('State changed');
-  if (Object.keys(changedContext).length > 0) reasons.push('Context changed');
-  if (reasons.length === 0) reasons.push('Parent re-render (no tracked changes)');
+  if (count.current === 0) reasons.push("Initial mount");
+  if (Object.keys(changedProps).length > 0) reasons.push("Props changed");
+  if (Object.keys(changedState).length > 0) reasons.push("State changed");
+  if (Object.keys(changedContext).length > 0) reasons.push("Context changed");
+  if (reasons.length === 0)
+    reasons.push("Parent re-render (no tracked changes)");
 
   const now = Date.now();
   const info = {
@@ -126,41 +125,40 @@ export function useDebugInformation(
     lastRenderTimestamp.current = Date.now();
     count.current += 1;
 
-    if (process.env.NODE_ENV === 'development') {
+    if (process.env.NODE_ENV === "development") {
       console.groupCollapsed(
-        `[debug-info] ${componentName} (#${count.current}) — ${reasons.join(', ')}`
+        `[debug-info] ${componentName} (#${count.current}) — ${reasons.join(", ")}`,
       );
-      console.log('Reasons:', reasons);
+      console.log("Reasons:", reasons);
       if (Object.keys(changedProps).length) console.table(changedProps);
       if (Object.keys(changedState).length) console.table(changedState);
       if (Object.keys(changedContext).length) console.table(changedContext);
-      console.log('Full snapshot:', info);
+      console.log("Full snapshot:", info);
       console.groupEnd();
     }
   });
 
   return info;
 }
-
 ```
 
 ### Usage Example
 
 Pass the component's props, local state variables, and consumed context values as grouped objects:
 
-```jsx
-import { useState, useContext } from 'react';
-import { ThemeContext, AuthContext } from './contexts';
-import { useDebugInformation } from './useDebugInformation';
+```js
+import { useState, useContext } from "react";
+import { ThemeContext, AuthContext } from "./contexts";
+import { useDebugInformation } from "./useDebugInformation";
 
 function Dashboard({ workspaceId, isReadOnly }) {
-  const [activeTab, setActiveTab] = useState('overview');
-  const [filterText, setFilterText] = useState('');
+  const [activeTab, setActiveTab] = useState("overview");
+  const [filterText, setFilterText] = useState("");
 
   const { theme } = useContext(ThemeContext);
   const { user } = useContext(AuthContext);
 
-  const debugInfo = useDebugInformation('Dashboard', {
+  const debugInfo = useDebugInformation("Dashboard", {
     props: { workspaceId, isReadOnly },
     state: { activeTab, filterText },
     context: { theme, user },
@@ -168,16 +166,15 @@ function Dashboard({ workspaceId, isReadOnly }) {
 
   return (
     <div>
-      <small>Last render trigger: {debugInfo.reasons.join(', ')}</small>
+      <small>Last render trigger: {debugInfo.reasons.join(", ")}</small>
       {/* Dashboard UI */}
     </div>
   );
 }
-
 ```
 
 ### Key Improvements in This Version
 
-* **`Object.is` instead of `===`:** Matches React's internal comparison algorithm (`Object.is`), which accurately handles `NaN === NaN` (treating it as unchanged) and `+0` vs `-0`.
-* **Render Reason Classification:** Automatically labels whether the render was caused by **Props**, **State**, **Context**, or an **unnecessary parent re-render** where none of your tracked inputs changed.
-* **`console.groupCollapsed` & `console.table`:** Keeps the browser console clean while letting you expand any render to view a tabular before/after diff of only the categories that actually changed.
+- **`Object.is` instead of `===`:** Matches React's internal comparison algorithm (`Object.is`), which accurately handles `NaN === NaN` (treating it as unchanged) and `+0` vs `-0`.
+- **Render Reason Classification:** Automatically labels whether the render was caused by **Props**, **State**, **Context**, or an **unnecessary parent re-render** where none of your tracked inputs changed.
+- **`console.groupCollapsed` & `console.table`:** Keeps the browser console clean while letting you expand any render to view a tabular before/after diff of only the categories that actually changed.

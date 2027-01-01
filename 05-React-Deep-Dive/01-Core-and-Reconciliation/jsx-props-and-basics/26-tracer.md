@@ -15,8 +15,8 @@ This function generates a synthetic `new Error().stack`, parses the frames, and 
  */
 export function getCallerInfo(depth = 1) {
   const err = new Error();
-  const stack = err.stack || '';
-  const lines = stack.split('\n');
+  const stack = err.stack || "";
+  const lines = stack.split("\n");
 
   // Skip lines:
   // line 0 is "Error"
@@ -24,7 +24,7 @@ export function getCallerInfo(depth = 1) {
   // line 2 is the logging helper (e.g. logCall)
   // line 3+ are the actual callers
   const targetIndex = 2 + depth;
-  const rawFrame = lines[targetIndex] || lines[lines.length - 1] || '';
+  const rawFrame = lines[targetIndex] || lines[lines.length - 1] || "";
 
   // Match formats:
   // Chrome/Edge/Node: "at FunctionName (http://localhost:5173/src/pages/VehicleInfo.jsx?t=123:45:12)"
@@ -34,23 +34,32 @@ export function getCallerInfo(depth = 1) {
     rawFrame.match(/(?:(.*?)@)?(.+?):(\d+):(\d+)/);
 
   if (!match) {
-    return { functionName: '<anonymous>', file: '<unknown>', line: '?', col: '?' };
+    return {
+      functionName: "<anonymous>",
+      file: "<unknown>",
+      line: "?",
+      col: "?",
+    };
   }
 
   const [, rawFn, rawPath, line, col] = match;
 
   // Clean Vite / Webpack / URL parameters (e.g., "?t=1725950000" or "http://localhost:5173/")
-  let cleanFile = rawPath || '';
+  let cleanFile = rawPath || "";
   try {
     const url = new URL(cleanFile, window.location.origin);
     cleanFile = url.pathname; // Strips domain, port, and query params -> "/src/pages/VehicleInfo.jsx"
   } catch {
     // Fallback if not a standard URL
-    cleanFile = cleanFile.replace(/webpack-internal:\/\/\//, '').replace(/\?.*$/, '');
+    cleanFile = cleanFile
+      .replace(/webpack-internal:\/\/\//, "")
+      .replace(/\?.*$/, "");
   }
 
   // Format clean function name
-  const functionName = rawFn ? rawFn.replace(/^Object\./, '') : '<anonymous/render>';
+  const functionName = rawFn
+    ? rawFn.replace(/^Object\./, "")
+    : "<anonymous/render>";
 
   return {
     functionName,
@@ -63,31 +72,43 @@ export function getCallerInfo(depth = 1) {
 /**
  * Standardized logger displaying: [caller] -> [file:line]
  */
-export function logCall(customMessage = '', depth = 1) {
+export function logCall(customMessage = "", depth = 1) {
   const current = getCallerInfo(depth);
   const parent = getCallerInfo(depth + 1);
 
-  const styleTag = 'background: #1e60f0; color: white; border-radius: 3px; padding: 2px 5px; font-weight: bold;';
-  const stylePath = 'color: #0284c7; text-decoration: underline; font-family: monospace;';
-  const styleFn = 'color: #16a34a; font-weight: bold; font-family: monospace;';
+  const styleTag =
+    "background: #1e60f0; color: white; border-radius: 3px; padding: 2px 5px; font-weight: bold;";
+  const stylePath =
+    "color: #0284c7; text-decoration: underline; font-family: monospace;";
+  const styleFn = "color: #16a34a; font-weight: bold; font-family: monospace;";
 
   console.groupCollapsed(
-    `%cCALL%c %c${current.functionName}()%c called from %c${current.file}:${current.line}%c ${customMessage ? `— ${customMessage}` : ''}`,
+    `%cCALL%c %c${current.functionName}()%c called from %c${current.file}:${current.line}%c ${customMessage ? `— ${customMessage}` : ""}`,
     styleTag,
-    '',
+    "",
     styleFn,
-    '',
+    "",
     stylePath,
-    'color: #64748b;'
+    "color: #64748b;",
   );
 
-  console.log(`Executed function : %c${current.functionName}()`, 'color: #16a34a; font-weight: bold;');
-  console.log(`Location          : %c${current.file}:${current.line}:${current.col}`, 'color: #0284c7;');
-  console.log(`Invoked by        : %c${parent.functionName}()%c in %c${parent.file}:${parent.line}`, 'color: #eab308; font-weight: bold;', '', 'color: #64748b;');
-  console.trace('Full Call Path:');
+  console.log(
+    `Executed function : %c${current.functionName}()`,
+    "color: #16a34a; font-weight: bold;",
+  );
+  console.log(
+    `Location          : %c${current.file}:${current.line}:${current.col}`,
+    "color: #0284c7;",
+  );
+  console.log(
+    `Invoked by        : %c${parent.functionName}()%c in %c${parent.file}:${parent.line}`,
+    "color: #eab308; font-weight: bold;",
+    "",
+    "color: #64748b;",
+  );
+  console.trace("Full Call Path:");
   console.groupEnd();
 }
-
 ```
 
 ---
@@ -96,14 +117,14 @@ export function logCall(customMessage = '', depth = 1) {
 
 #### In a React Component or Handler
 
-```jsx
-import React, { useEffect } from 'react';
-import { logCall } from '../utils/tracer';
+```js
+import React, { useEffect } from "react";
+import { logCall } from "../utils/tracer";
 
 export default function VehicleTracking() {
   useEffect(() => {
     // Traces mount execution
-    logCall('Component mounted');
+    logCall("Component mounted");
   }, []);
 
   const handleApplyFilter = (region) => {
@@ -112,13 +133,8 @@ export default function VehicleTracking() {
     // ... filter logic
   };
 
-  return (
-    <button onClick={() => handleApplyFilter('Togo')}>
-      Filter Togo
-    </button>
-  );
+  return <button onClick={() => handleApplyFilter("Togo")}>Filter Togo</button>;
 }
-
 ```
 
 **Browser Console Output:**
@@ -145,20 +161,20 @@ If you have service functions, utility modules, or API handlers and you don't wa
  * Automatically logs input arguments, return value, file, and line for any wrapped function.
  */
 export function withCallTrace(fn, customName) {
-  const name = customName || fn.name || 'anonymousFunction';
+  const name = customName || fn.name || "anonymousFunction";
 
   return function (...args) {
     const caller = getCallerInfo(1);
-    
+
     console.log(
       `%c[EXEC]%c %c${name}()%c at %c${caller.file}:${caller.line}%c with args:`,
-      'background: #10b981; color: white; border-radius: 3px; padding: 1px 4px; font-weight: bold;',
-      '',
-      'color: #059669; font-weight: bold;',
-      '',
-      'color: #0284c7; text-decoration: underline;',
-      '',
-      args
+      "background: #10b981; color: white; border-radius: 3px; padding: 1px 4px; font-weight: bold;",
+      "",
+      "color: #059669; font-weight: bold;",
+      "",
+      "color: #0284c7; text-decoration: underline;",
+      "",
+      args,
     );
 
     const result = fn.apply(this, args);
@@ -167,11 +183,25 @@ export function withCallTrace(fn, customName) {
     if (result instanceof Promise) {
       return result
         .then((res) => {
-          console.log(`%c[RESOLVED]%c %c${name}()%c ->`, 'color: #10b981;', '', 'font-weight: bold;', '', res);
+          console.log(
+            `%c[RESOLVED]%c %c${name}()%c ->`,
+            "color: #10b981;",
+            "",
+            "font-weight: bold;",
+            "",
+            res,
+          );
           return res;
         })
         .catch((err) => {
-          console.error(`%c[REJECTED]%c %c${name}()%c at ${caller.file}:${caller.line}`, 'color: #ef4444;', '', 'font-weight: bold;', '', err);
+          console.error(
+            `%c[REJECTED]%c %c${name}()%c at ${caller.file}:${caller.line}`,
+            "color: #ef4444;",
+            "",
+            "font-weight: bold;",
+            "",
+            err,
+          );
           throw err;
         });
     }
@@ -179,13 +209,12 @@ export function withCallTrace(fn, customName) {
     return result;
   };
 }
-
 ```
 
 #### Usage with API Calls or Utilities
 
 ```javascript
-import { withCallTrace } from '../utils/tracer';
+import { withCallTrace } from "../utils/tracer";
 
 // Plain function
 function sendImmobilizeCommand(vin, reason) {
@@ -193,8 +222,10 @@ function sendImmobilizeCommand(vin, reason) {
 }
 
 // Export the traced version
-export const tracedImmobilize = withCallTrace(sendImmobilizeCommand, 'sendImmobilizeCommand');
-
+export const tracedImmobilize = withCallTrace(
+  sendImmobilizeCommand,
+  "sendImmobilizeCommand",
+);
 ```
 
 Whenever any component or hook executes `tracedImmobilize('EC2832', 'curfew')`, the console outputs the function name, exact file path, line number, caller origin, and payload parameters.
@@ -213,21 +244,22 @@ When an HTTP call fails or resolves asynchronously, the event loop loses the ori
  * file name, and line number where the axios call was made.
  */
 export function extractApiCallSite(syntheticError) {
-  const stack = syntheticError?.stack || '';
-  const lines = stack.split('\n');
+  const stack = syntheticError?.stack || "";
+  const lines = stack.split("\n");
 
   // Filter out internal axios, interceptor, and bundler runtime lines
   const callerFrame = lines.find((line) => {
-    const isErrorHeader = line.startsWith('Error');
-    const isAxios = line.includes('axios') || line.includes('axiosClient');
-    const isInterceptor = line.includes('apiCallSite') || line.includes('interceptors');
-    const isNodeModules = line.includes('node_modules');
+    const isErrorHeader = line.startsWith("Error");
+    const isAxios = line.includes("axios") || line.includes("axiosClient");
+    const isInterceptor =
+      line.includes("apiCallSite") || line.includes("interceptors");
+    const isNodeModules = line.includes("node_modules");
 
     return !isErrorHeader && !isAxios && !isInterceptor && !isNodeModules;
   });
 
   if (!callerFrame) {
-    return { fn: '<anonymous>', file: '<unknown>', line: '?', col: '?' };
+    return { fn: "<anonymous>", file: "<unknown>", line: "?", col: "?" };
   }
 
   // Parse Chrome/Edge ("at fn (file:line:col)") or Firefox ("fn@file:line:col")
@@ -236,27 +268,28 @@ export function extractApiCallSite(syntheticError) {
     callerFrame.match(/(?:(.*?)@)?(.+?):(\d+):(\d+)/);
 
   if (!match) {
-    return { fn: '<anonymous>', file: '<unknown>', line: '?', col: '?' };
+    return { fn: "<anonymous>", file: "<unknown>", line: "?", col: "?" };
   }
 
   const [, fn, rawPath, line, col] = match;
 
-  let cleanFile = rawPath || '';
+  let cleanFile = rawPath || "";
   try {
     const url = new URL(cleanFile, window.location.origin);
     cleanFile = url.pathname; // Strips host/port/query: "/src/pages/VehicleInfo.jsx"
   } catch {
-    cleanFile = cleanFile.replace(/webpack-internal:\/\/\//, '').replace(/\?.*$/, '');
+    cleanFile = cleanFile
+      .replace(/webpack-internal:\/\/\//, "")
+      .replace(/\?.*$/, "");
   }
 
   return {
-    fn: fn ? fn.replace(/^Object\./, '') : '<anonymous>',
+    fn: fn ? fn.replace(/^Object\./, "") : "<anonymous>",
     file: cleanFile,
     line,
     col,
   };
 }
-
 ```
 
 ---
@@ -264,11 +297,11 @@ export function extractApiCallSite(syntheticError) {
 ### 2. Plug Into Axios Interceptors (`src/api/axiosClient.js`)
 
 ```javascript
-import axios from 'axios';
-import { extractApiCallSite } from '../utils/apiCallSite';
+import axios from "axios";
+import { extractApiCallSite } from "../utils/apiCallSite";
 
 const axiosClient = axios.create({
-  baseURL: 'https://api.spiroiothub.internal/v1',
+  baseURL: "https://api.spiroiothub.internal/v1",
   timeout: 8000,
 });
 
@@ -276,7 +309,7 @@ const axiosClient = axios.create({
 axiosClient.interceptors.request.use(
   (config) => {
     // 1. Snapshot the synchronous call stack BEFORE going async
-    const callSiteError = new Error('CallSiteSnapshot');
+    const callSiteError = new Error("CallSiteSnapshot");
     const caller = extractApiCallSite(callSiteError);
 
     // Attach to config metadata so response interceptor can read it
@@ -288,70 +321,84 @@ axiosClient.interceptors.request.use(
     // Console output showing file + function making the request
     console.groupCollapsed(
       `%cAPI REQ%c %c${config.method?.toUpperCase()} ${config.url}%c from %c${caller.fn}()%c at %c${caller.file}:${caller.line}`,
-      'background: #0284c7; color: white; padding: 2px 4px; border-radius: 3px; font-weight: bold;',
-      '',
-      'color: #0284c7; font-weight: bold;',
-      '',
-      'color: #16a34a; font-weight: bold;',
-      '',
-      'color: #d97706; text-decoration: underline;'
+      "background: #0284c7; color: white; padding: 2px 4px; border-radius: 3px; font-weight: bold;",
+      "",
+      "color: #0284c7; font-weight: bold;",
+      "",
+      "color: #16a34a; font-weight: bold;",
+      "",
+      "color: #d97706; text-decoration: underline;",
     );
-    console.log(`Initiating Function : %c${caller.fn}()`, 'color: #16a34a; font-weight: bold;');
-    console.log(`File Location       : %c${caller.file}:${caller.line}:${caller.col}`, 'color: #d97706;');
-    console.log('Payload/Params      :', config.data || config.params || 'None');
+    console.log(
+      `Initiating Function : %c${caller.fn}()`,
+      "color: #16a34a; font-weight: bold;",
+    );
+    console.log(
+      `File Location       : %c${caller.file}:${caller.line}:${caller.col}`,
+      "color: #d97706;",
+    );
+    console.log(
+      "Payload/Params      :",
+      config.data || config.params || "None",
+    );
     console.groupEnd();
 
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // --- RESPONSE INTERCEPTOR: Trace Failures & Success Back to Caller ---
 axiosClient.interceptors.response.use(
   (response) => {
     const caller = response.config?.metadata?.caller;
-    const duration = Math.round(performance.now() - (response.config?.metadata?.startTime || 0));
+    const duration = Math.round(
+      performance.now() - (response.config?.metadata?.startTime || 0),
+    );
 
     if (caller) {
       console.log(
         `%cAPI OK (${duration}ms)%c %c${response.config.url}%c resolved for %c${caller.fn}()%c (${caller.file}:${caller.line})`,
-        'background: #16a34a; color: white; padding: 1px 4px; border-radius: 3px; font-size: 10px;',
-        '',
-        'color: #16a34a;',
-        '',
-        'font-weight: bold; color: #334155;',
-        '',
-        'color: #64748b;'
+        "background: #16a34a; color: white; padding: 1px 4px; border-radius: 3px; font-size: 10px;",
+        "",
+        "color: #16a34a;",
+        "",
+        "font-weight: bold; color: #334155;",
+        "",
+        "color: #64748b;",
       );
     }
     return response;
   },
   (error) => {
     const caller = error.config?.metadata?.caller;
-    const status = error.response?.status || 'NETWORK_FAIL';
+    const status = error.response?.status || "NETWORK_FAIL";
 
     console.group(
-      `%cAPI ERR ${status}%c %c${error.config?.url}%c called by %c${caller?.fn || 'unknown'}()%c in %c${caller?.file || 'unknown'}:${caller?.line || '?'}`,
-      'background: #dc2626; color: white; padding: 2px 4px; border-radius: 3px; font-weight: bold;',
-      '',
-      'color: #dc2626; font-weight: bold;',
-      '',
-      'color: #16a34a; font-weight: bold;',
-      '',
-      'color: #d97706; text-decoration: underline;'
+      `%cAPI ERR ${status}%c %c${error.config?.url}%c called by %c${caller?.fn || "unknown"}()%c in %c${caller?.file || "unknown"}:${caller?.line || "?"}`,
+      "background: #dc2626; color: white; padding: 2px 4px; border-radius: 3px; font-weight: bold;",
+      "",
+      "color: #dc2626; font-weight: bold;",
+      "",
+      "color: #16a34a; font-weight: bold;",
+      "",
+      "color: #d97706; text-decoration: underline;",
     );
 
-    console.error(`Failed Endpoint : ${error.config?.method?.toUpperCase()} ${error.config?.url}`);
-    console.error(`Triggered from  : ${caller?.fn}() at ${caller?.file}:${caller?.line}:${caller?.col}`);
-    console.error('Error Details   :', error.response?.data || error.message);
+    console.error(
+      `Failed Endpoint : ${error.config?.method?.toUpperCase()} ${error.config?.url}`,
+    );
+    console.error(
+      `Triggered from  : ${caller?.fn}() at ${caller?.file}:${caller?.line}:${caller?.col}`,
+    );
+    console.error("Error Details   :", error.response?.data || error.message);
     console.groupEnd();
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default axiosClient;
-
 ```
 
 ---
@@ -360,10 +407,10 @@ export default axiosClient;
 
 Suppose a component dispatches an API call:
 
-```jsx
+```js
 // File: src/pages/VehicleTracking.jsx (Line 42)
 
-import axiosClient from '../api/axiosClient';
+import axiosClient from "../api/axiosClient";
 
 export default function VehicleTracking() {
   function handleFetchTelemetry(vin) {
@@ -372,12 +419,11 @@ export default function VehicleTracking() {
   }
 
   return (
-    <button onClick={() => handleFetchTelemetry('EC2832')}>
+    <button onClick={() => handleFetchTelemetry("EC2832")}>
       Refresh Telemetry
     </button>
   );
 }
-
 ```
 
 #### What Appears in the Browser Console
@@ -392,7 +438,7 @@ export default function VehicleTracking() {
 
 If the backend throws a `404` or `500`:
 
-```text
+````text
 ▼ [API ERR 404] /vehicles/EC2832/telemetry called by handleFetchTelemetry() in /src/pages/VehicleTracking.jsx:42
     Failed Endpoint : GET /vehicles/EC2832/telemetry
     Triggered from  : handleFetchTelemetry() at /src/pages/VehicleTracking.jsx:42:19
@@ -481,7 +527,7 @@ export function getNestedCallChain(syntheticError = new Error('CallChainSnapshot
   };
 }
 
-```
+````
 
 ---
 
@@ -490,11 +536,11 @@ export function getNestedCallChain(syntheticError = new Error('CallChainSnapshot
 Capture the chain synchronously in the request interceptor, store it in request metadata, and print a breadcrumb tree:
 
 ```javascript
-import axios from 'axios';
-import { getNestedCallChain } from '../utils/nestedCallChain';
+import axios from "axios";
+import { getNestedCallChain } from "../utils/nestedCallChain";
 
 const axiosClient = axios.create({
-  baseURL: 'https://api.spiroiothub.internal/v1',
+  baseURL: "https://api.spiroiothub.internal/v1",
   timeout: 8000,
 });
 
@@ -508,24 +554,33 @@ axiosClient.interceptors.request.use((config) => {
   };
 
   const breadcrumbs = chainInfo.fullChain
-    .map((step) => `${step.fn}() [${step.file.split('/').pop()}:${step.line}]`)
-    .join(' ➔ ');
+    .map((step) => `${step.fn}() [${step.file.split("/").pop()}:${step.line}]`)
+    .join(" ➔ ");
 
   console.groupCollapsed(
     `%cAPI CALL%c %c${config.method?.toUpperCase()} ${config.url}%c via %c${breadcrumbs}`,
-    'background: #1e60f0; color: white; padding: 2px 5px; border-radius: 3px; font-weight: bold;',
-    '',
-    'color: #0284c7; font-weight: bold;',
-    '',
-    'color: #64748b; font-family: monospace;'
+    "background: #1e60f0; color: white; padding: 2px 5px; border-radius: 3px; font-weight: bold;",
+    "",
+    "color: #0284c7; font-weight: bold;",
+    "",
+    "color: #64748b; font-family: monospace;",
   );
 
-  console.log('%cFull Invocation Chain (Origin ➔ Transport):', 'font-weight: bold; color: #334155;');
+  console.log(
+    "%cFull Invocation Chain (Origin ➔ Transport):",
+    "font-weight: bold; color: #334155;",
+  );
   console.table(chainInfo.fullChain);
 
-  console.log(`Endpoint        : ${config.method?.toUpperCase()} ${config.url}`);
-  console.log(`Triggered By UI : ${chainInfo.originCaller.fn}() in ${chainInfo.originCaller.file}:${chainInfo.originCaller.line}`);
-  console.log(`Direct Wrapper  : ${chainInfo.immediateCaller.fn}() in ${chainInfo.immediateCaller.file}:${chainInfo.immediateCaller.line}`);
+  console.log(
+    `Endpoint        : ${config.method?.toUpperCase()} ${config.url}`,
+  );
+  console.log(
+    `Triggered By UI : ${chainInfo.originCaller.fn}() in ${chainInfo.originCaller.file}:${chainInfo.originCaller.line}`,
+  );
+  console.log(
+    `Direct Wrapper  : ${chainInfo.immediateCaller.fn}() in ${chainInfo.immediateCaller.file}:${chainInfo.immediateCaller.line}`,
+  );
   console.groupEnd();
 
   return config;
@@ -538,30 +593,29 @@ axiosClient.interceptors.response.use(
     const origin = chainInfo?.originCaller;
 
     console.group(
-      `%cAPI FAILURE (${error.response?.status || 'ERR'})%c %c${error.config?.url}%c originated at %c${origin?.file}:${origin?.line}%c in %c${origin?.fn}()`,
-      'background: #dc2626; color: white; padding: 2px 5px; border-radius: 3px; font-weight: bold;',
-      '',
-      'color: #dc2626; font-weight: bold;',
-      '',
-      'color: #d97706; text-decoration: underline;',
-      '',
-      'color: #16a34a; font-weight: bold;'
+      `%cAPI FAILURE (${error.response?.status || "ERR"})%c %c${error.config?.url}%c originated at %c${origin?.file}:${origin?.line}%c in %c${origin?.fn}()`,
+      "background: #dc2626; color: white; padding: 2px 5px; border-radius: 3px; font-weight: bold;",
+      "",
+      "color: #dc2626; font-weight: bold;",
+      "",
+      "color: #d97706; text-decoration: underline;",
+      "",
+      "color: #16a34a; font-weight: bold;",
     );
 
     if (chainInfo?.fullChain) {
-      console.log('%cTrace Path Leading to Failure:', 'font-weight: bold;');
+      console.log("%cTrace Path Leading to Failure:", "font-weight: bold;");
       console.table(chainInfo.fullChain);
     }
 
-    console.error('Error Details:', error.response?.data || error.message);
+    console.error("Error Details:", error.response?.data || error.message);
     console.groupEnd();
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default axiosClient;
-
 ```
 
 ---
@@ -574,48 +628,41 @@ Imagine your project is structured like this:
 
 ```javascript
 // src/api/telemetryClient.js
-import axiosClient from './axiosClient';
+import axiosClient from "./axiosClient";
 
 export function postImmobilize(vin, payload) {
   // Line 5: Raw network execution
   return axiosClient.post(`/vehicles/${vin}/immobilize`, payload);
 }
-
 ```
 
 **Layer 2 (Domain Service Layer):**
 
 ```javascript
 // src/services/vehicleService.js
-import { postImmobilize } from '../api/telemetryClient';
+import { postImmobilize } from "../api/telemetryClient";
 
 export function enforceCurfewLockdown(vin, riderId) {
   // Line 6: Service method adding authorization metadata
-  const payload = { riderId, reason: 'CURFEW_BREACH', timestamp: Date.now() };
+  const payload = { riderId, reason: "CURFEW_BREACH", timestamp: Date.now() };
   return postImmobilize(vin, payload);
 }
-
 ```
 
 **Layer 3 (UI Component / Event Handler):**
 
-```jsx
+```js
 // src/pages/VehicleInfo.jsx
-import { enforceCurfewLockdown } from '../services/vehicleService';
+import { enforceCurfewLockdown } from "../services/vehicleService";
 
 export default function VehicleInfo() {
   function handleEmergencyLock() {
     // Line 14: Button handler initiates action
-    enforceCurfewLockdown('EC2832', 'RDR-88392');
+    enforceCurfewLockdown("EC2832", "RDR-88392");
   }
 
-  return (
-    <button onClick={handleEmergencyLock}>
-      Emergency Immobilize
-    </button>
-  );
+  return <button onClick={handleEmergencyLock}>Emergency Immobilize</button>;
 }
-
 ```
 
 ---
@@ -666,8 +713,8 @@ Here are the primary ways to track React components depending on what you need t
 
 A custom `useWhyDidYouUpdate` hook logs exactly which prop changed and caused a re-render:
 
-```jsx
-import { useEffect, useRef } from 'react';
+```js
+import { useEffect, useRef } from "react";
 
 export function useWhyDidYouUpdate(name, props) {
   const previousProps = useRef();
@@ -696,18 +743,16 @@ export function useWhyDidYouUpdate(name, props) {
     previousProps.current = props;
   });
 }
-
 ```
 
 **Usage inside your component:**
 
-```jsx
+```js
 export default function VehicleCard(props) {
-  useWhyDidYouUpdate('VehicleCard', props);
+  useWhyDidYouUpdate("VehicleCard", props);
 
   return <div>{props.vin}</div>;
 }
-
 ```
 
 ---
@@ -716,30 +761,38 @@ export default function VehicleCard(props) {
 
 To log when a component enters the DOM, re-renders, or unmounts:
 
-```jsx
-import { useEffect, useRef } from 'react';
+```js
+import { useEffect, useRef } from "react";
 
 export function useComponentLifecycleTracker(componentName) {
   const renderCount = useRef(1);
 
   // Mount & Unmount tracker
   useEffect(() => {
-    console.log(`%c[MOUNT] ${componentName}`, 'color: #16a34a; font-weight: bold;');
+    console.log(
+      `%c[MOUNT] ${componentName}`,
+      "color: #16a34a; font-weight: bold;",
+    );
 
     return () => {
-      console.log(`%c[UNMOUNT] ${componentName}`, 'color: #dc2626; font-weight: bold;');
+      console.log(
+        `%c[UNMOUNT] ${componentName}`,
+        "color: #dc2626; font-weight: bold;",
+      );
     };
   }, [componentName]);
 
   // Re-render tracker
   useEffect(() => {
     if (renderCount.current > 1) {
-      console.log(`%c[RENDER #${renderCount.current}] ${componentName}`, 'color: #0284c7;');
+      console.log(
+        `%c[RENDER #${renderCount.current}] ${componentName}`,
+        "color: #0284c7;",
+      );
     }
     renderCount.current += 1;
   });
 }
-
 ```
 
 ---
@@ -748,8 +801,8 @@ export function useComponentLifecycleTracker(componentName) {
 
 React includes a built-in `<Profiler>` API to programmatically track render times and layout shifts without external tools:
 
-```jsx
-import React, { Profiler } from 'react';
+```js
+import React, { Profiler } from "react";
 
 function onRenderCallback(
   id, // the "id" prop of the Profiler tree
@@ -757,7 +810,7 @@ function onRenderCallback(
   actualDuration, // time spent rendering the committed update
   baseDuration, // estimated time to render the entire subtree without memoization
   startTime, // when React began rendering this update
-  commitTime // when React committed this update
+  commitTime, // when React committed this update
 ) {
   console.log(`[Profiler] ${id} (${phase}): ${actualDuration.toFixed(2)}ms`);
 }
@@ -769,7 +822,6 @@ export default function App() {
     </Profiler>
   );
 }
-
 ```
 
 ---
@@ -778,8 +830,8 @@ export default function App() {
 
 To track when a user actually views a component on screen (e.g., in a scrollable list or dashboard):
 
-```jsx
-import { useEffect, useRef } from 'react';
+```js
+import { useEffect, useRef } from "react";
 
 export function useImpressionTracker(componentId, onImpression) {
   const ref = useRef(null);
@@ -792,7 +844,7 @@ export function useImpressionTracker(componentId, onImpression) {
           observer.disconnect(); // Track only once per mount
         }
       },
-      { threshold: 0.5 } // 50% visible
+      { threshold: 0.5 }, // 50% visible
     );
 
     if (ref.current) observer.observe(ref.current);
@@ -802,26 +854,24 @@ export function useImpressionTracker(componentId, onImpression) {
 
   return ref;
 }
-
 ```
 
 **Usage:**
 
-```jsx
+```js
 export function BannerAd() {
-  const ref = useImpressionTracker('promo_banner_1', (id) => {
+  const ref = useImpressionTracker("promo_banner_1", (id) => {
     console.log(`Impression logged for: ${id}`);
   });
 
   return <div ref={ref}>Promotional Banner</div>;
 }
-
 ```
 
 ---
 
 ### 5. Browser DevTools for Component Tracking
 
-* **React Developer Tools (Browser Extension):**
-* Check **"Highlight updates when components render"** in the extension settings to visually see green/yellow borders flash when components re-render.
-* Use the **Profiler** tab to record interactions and see the flamegraph showing why a component rendered ("Parent rendered", "Hooks changed", etc.).
+- **React Developer Tools (Browser Extension):**
+- Check **"Highlight updates when components render"** in the extension settings to visually see green/yellow borders flash when components re-render.
+- Use the **Profiler** tab to record interactions and see the flamegraph showing why a component rendered ("Parent rendered", "Hooks changed", etc.).

@@ -4,8 +4,8 @@ Product wants an editable table with 5,000 rows. Currently it's `data.map(row =>
 
 **Approach:** 5,000 real DOM rows is the actual problem, not re-render logic. Reach for virtualization:
 
-```jsx
-import { FixedSizeList as List } from 'react-window';
+```js
+import { FixedSizeList as List } from "react-window";
 
 function BigTable({ rows }) {
   const Row = ({ index, style }) => (

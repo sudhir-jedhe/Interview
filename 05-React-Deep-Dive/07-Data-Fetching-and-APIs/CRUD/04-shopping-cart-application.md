@@ -2,14 +2,14 @@ Here is a complete, production-structured **Full-Stack Shopping Cart Application
 
 ### Key Features Implemented
 
-* **Product Catalog & Discovery:** Category filtering, live text search, sorting (Price Low–High, High–Low, Top Rated), and stock status tracking.
-* **Redux Toolkit Cart Engine (`cartSlice.ts`):**
-* Add to cart, increment/decrement quantity (clamped to available stock), remove item, and clear cart.
-* **Promo Code Engine:** Apply discount codes (`SAVE10` for 10% off, `WELCOME200` for ₹200 flat off).
-* **Automatic Price Breakdown:** Subtotal, promo discount, dynamic shipping (free above ₹999), 18% GST calculation, and grand total.
-* **Cart Persistence:** Automatically syncs cart state to `localStorage` so items survive page reloads.
+- **Product Catalog & Discovery:** Category filtering, live text search, sorting (Price Low–High, High–Low, Top Rated), and stock status tracking.
+- **Redux Toolkit Cart Engine (`cartSlice.ts`):**
+- Add to cart, increment/decrement quantity (clamped to available stock), remove item, and clear cart.
+- **Promo Code Engine:** Apply discount codes (`SAVE10` for 10% off, `WELCOME200` for ₹200 flat off).
+- **Automatic Price Breakdown:** Subtotal, promo discount, dynamic shipping (free above ₹999), 18% GST calculation, and grand total.
+- **Cart Persistence:** Automatically syncs cart state to `localStorage` so items survive page reloads.
 
-* **Slide-Over Cart Drawer & Checkout Flow:** Real-time badge counter in the header, slide-over drawer, shipping address checkout form, server-side stock validation & inventory deduction (`POST /api/orders`), and order confirmation receipt.
+- **Slide-Over Cart Drawer & Checkout Flow:** Real-time badge counter in the header, slide-over drawer, shipping address checkout form, server-side stock validation & inventory deduction (`POST /api/orders`), and order confirmation receipt.
 
 ---
 
@@ -58,15 +58,14 @@ shopping-cart-app/
     "express": "^4.21.2"
   }
 }
-
 ```
 
 #### 2. `backend/server.js`
 
 ```javascript
-import express from 'express';
-import cors from 'cors';
-import crypto from 'crypto';
+import express from "express";
+import cors from "cors";
+import crypto from "crypto";
 
 const app = express();
 const PORT = 5000;
@@ -77,87 +76,101 @@ app.use(express.json());
 // Seeded Product Catalog
 const products = [
   {
-    id: 'prod-1',
-    name: 'Keychron K2 Pro Wireless Mechanical Keyboard',
-    category: 'Electronics',
+    id: "prod-1",
+    name: "Keychron K2 Pro Wireless Mechanical Keyboard",
+    category: "Electronics",
     price: 8499,
     rating: 4.8,
     stock: 12,
-    image: 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=600&q=80',
-    description: 'Hot-swappable QMK/VIA wireless mechanical keyboard with tactile switches and aluminum frame.',
+    image:
+      "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=600&q=80",
+    description:
+      "Hot-swappable QMK/VIA wireless mechanical keyboard with tactile switches and aluminum frame.",
   },
   {
-    id: 'prod-2',
-    name: 'Sony WH-1000XM5 Noise Cancelling Headphones',
-    category: 'Audio',
+    id: "prod-2",
+    name: "Sony WH-1000XM5 Noise Cancelling Headphones",
+    category: "Audio",
     price: 26990,
     rating: 4.9,
     stock: 7,
-    image: 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=600&q=80',
-    description: 'Industry-leading dual-processor ANC headphones with 30-hour battery life.',
+    image:
+      "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=600&q=80",
+    description:
+      "Industry-leading dual-processor ANC headphones with 30-hour battery life.",
   },
   {
-    id: 'prod-3',
-    name: 'Ergonomic Aluminum Laptop Stand',
-    category: 'Workspace',
+    id: "prod-3",
+    name: "Ergonomic Aluminum Laptop Stand",
+    category: "Workspace",
     price: 1499,
     rating: 4.5,
     stock: 25,
-    image: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80',
-    description: 'Anodized CNC aluminum riser for 13–17 inch laptops with ventilated cooling base.',
+    image:
+      "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80",
+    description:
+      "Anodized CNC aluminum riser for 13–17 inch laptops with ventilated cooling base.",
   },
   {
-    id: 'prod-4',
-    name: 'Minimalist Matte Insulated Flask (750ml)',
-    category: 'Lifestyle',
+    id: "prod-4",
+    name: "Minimalist Matte Insulated Flask (750ml)",
+    category: "Lifestyle",
     price: 899,
     rating: 4.6,
     stock: 30,
-    image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80',
-    description: 'Double-wall vacuum stainless steel bottle keeping drinks cold for 24h or hot for 12h.',
+    image:
+      "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",
+    description:
+      "Double-wall vacuum stainless steel bottle keeping drinks cold for 24h or hot for 12h.",
   },
   {
-    id: 'prod-5',
-    name: 'USB-C 8-in-1 Multiport Hub (4K HDMI + 100W PD)',
-    category: 'Electronics',
+    id: "prod-5",
+    name: "USB-C 8-in-1 Multiport Hub (4K HDMI + 100W PD)",
+    category: "Electronics",
     price: 2799,
     rating: 4.7,
     stock: 15,
-    image: 'https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=600&q=80',
-    description: 'Compact aluminum dock featuring Gigabit Ethernet, SD/TF slots, and 4K@60Hz HDMI.',
+    image:
+      "https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=600&q=80",
+    description:
+      "Compact aluminum dock featuring Gigabit Ethernet, SD/TF slots, and 4K@60Hz HDMI.",
   },
   {
-    id: 'prod-6',
-    name: 'Desk Mat — Vegan Microfiber Leather (90x40cm)',
-    category: 'Workspace',
+    id: "prod-6",
+    name: "Desk Mat — Vegan Microfiber Leather (90x40cm)",
+    category: "Workspace",
     price: 1199,
     rating: 4.4,
     stock: 3,
-    image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80',
-    description: 'Water-resistant smooth desk pad with anti-slip suede backing.',
+    image:
+      "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80",
+    description:
+      "Water-resistant smooth desk pad with anti-slip suede backing.",
   },
 ];
 
 const PROMO_CODES = {
-  SAVE10: { type: 'percent', value: 10, minSubtotal: 1000 },
-  WELCOME200: { type: 'flat', value: 200, minSubtotal: 800 },
+  SAVE10: { type: "percent", value: 10, minSubtotal: 1000 },
+  WELCOME200: { type: "flat", value: 200, minSubtotal: 800 },
 };
 
 const orders = [];
 
 // GET all products
-app.get('/api/products', (_req, res) => {
+app.get("/api/products", (_req, res) => {
   res.json(products);
 });
 
 // POST validate promo code
-app.post('/api/promos/validate', (req, res) => {
-  const code = (req.body.code || '').toUpperCase().trim();
+app.post("/api/promos/validate", (req, res) => {
+  const code = (req.body.code || "").toUpperCase().trim();
   const subtotal = Number(req.body.subtotal || 0);
   const promo = PROMO_CODES[code];
 
   if (!promo) {
-    return res.status(404).json({ message: 'Invalid promo code. Try SAVE10 or WELCOME200.' });
+    return res
+      .status(404)
+      .json({ message: "Invalid promo code. Try SAVE10 or WELCOME200." });
   }
   if (subtotal < promo.minSubtotal) {
     return res.status(400).json({
@@ -169,14 +182,22 @@ app.post('/api/promos/validate', (req, res) => {
 });
 
 // POST create order (validates stock, recalculates totals, deducts inventory)
-app.post('/api/orders', (req, res) => {
+app.post("/api/orders", (req, res) => {
   const { items, customer, promoCode } = req.body;
 
   if (!Array.isArray(items) || items.length === 0) {
-    return res.status(400).json({ message: 'Cart cannot be empty.' });
+    return res.status(400).json({ message: "Cart cannot be empty." });
   }
-  if (!customer?.fullName?.trim() || !customer?.address?.trim() || !customer?.phone?.trim()) {
-    return res.status(400).json({ message: 'Full name, phone, and shipping address are required.' });
+  if (
+    !customer?.fullName?.trim() ||
+    !customer?.address?.trim() ||
+    !customer?.phone?.trim()
+  ) {
+    return res
+      .status(400)
+      .json({
+        message: "Full name, phone, and shipping address are required.",
+      });
   }
 
   let subtotal = 0;
@@ -185,7 +206,9 @@ app.post('/api/orders', (req, res) => {
   for (const cartItem of items) {
     const product = products.find((p) => p.id === cartItem.productId);
     if (!product) {
-      return res.status(404).json({ message: `Product ${cartItem.productId} not found.` });
+      return res
+        .status(404)
+        .json({ message: `Product ${cartItem.productId} not found.` });
     }
     if (cartItem.quantity < 1 || cartItem.quantity > product.stock) {
       return res.status(400).json({
@@ -208,13 +231,14 @@ app.post('/api/orders', (req, res) => {
   const promo = promoCode ? PROMO_CODES[promoCode.toUpperCase()] : null;
   if (promo && subtotal >= promo.minSubtotal) {
     discount =
-      promo.type === 'percent'
+      promo.type === "percent"
         ? Math.round((subtotal * promo.value) / 100)
         : promo.value;
   }
 
   const discountedSubtotal = Math.max(0, subtotal - discount);
-  const shipping = discountedSubtotal >= 999 || discountedSubtotal === 0 ? 0 : 79;
+  const shipping =
+    discountedSubtotal >= 999 || discountedSubtotal === 0 ? 0 : 79;
   const tax = Math.round(discountedSubtotal * 0.18);
   const grandTotal = discountedSubtotal + shipping + tax;
 
@@ -237,8 +261,9 @@ app.post('/api/orders', (req, res) => {
   res.status(201).json(order);
 });
 
-app.listen(PORT, () => console.log(`ShopSwift Cart API running on http://localhost:${PORT}`));
-
+app.listen(PORT, () =>
+  console.log(`ShopSwift Cart API running on http://localhost:${PORT}`),
+);
 ```
 
 ---
@@ -271,7 +296,6 @@ app.listen(PORT, () => console.log(`ShopSwift Cart API running on http://localho
     "vite": "^6.0.0"
   }
 }
-
 ```
 
 #### 2. TypeScript Types (`src/types/index.ts`)
@@ -295,7 +319,7 @@ export interface CartItem {
 
 export interface AppliedPromo {
   code: string;
-  type: 'percent' | 'flat';
+  type: "percent" | "flat";
   value: number;
   minSubtotal: number;
 }
@@ -324,17 +348,21 @@ export interface OrderReceipt {
   };
   createdAt: string;
 }
-
 ```
 
 #### 3. Redux Store & Slices (`src/store/productsSlice.ts`, `src/store/cartSlice.ts`, `src/store/store.ts`)
 
 ```typescript
 // src/store/productsSlice.ts
-import { createSlice, createAsyncThunk, createSelector, PayloadAction } from '@reduxjs/toolkit';
-import { Product } from '../types';
+import {
+  createSlice,
+  createAsyncThunk,
+  createSelector,
+  PayloadAction,
+} from "@reduxjs/toolkit";
+import { Product } from "../types";
 
-export type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'rating';
+export type SortOption = "featured" | "price-asc" | "price-desc" | "rating";
 
 interface ProductsState {
   items: Product[];
@@ -349,35 +377,44 @@ const initialState: ProductsState = {
   items: [],
   loading: false,
   error: null,
-  search: '',
-  category: 'All',
-  sortBy: 'featured',
+  search: "",
+  category: "All",
+  sortBy: "featured",
 };
 
-export const fetchProducts = createAsyncThunk('products/fetchAll', async () => {
-  const res = await fetch('http://localhost:5000/api/products');
-  if (!res.ok) throw new Error('Failed to load product catalog');
+export const fetchProducts = createAsyncThunk("products/fetchAll", async () => {
+  const res = await fetch("http://localhost:5000/api/products");
+  if (!res.ok) throw new Error("Failed to load product catalog");
   return (await res.json()) as Product[];
 });
 
 const productsSlice = createSlice({
-  name: 'products',
+  name: "products",
   initialState,
   reducers: {
-    setSearch: (state, action: PayloadAction<string>) => { state.search = action.payload; },
-    setCategory: (state, action: PayloadAction<string>) => { state.category = action.payload; },
-    setSortBy: (state, action: PayloadAction<SortOption>) => { state.sortBy = action.payload; },
+    setSearch: (state, action: PayloadAction<string>) => {
+      state.search = action.payload;
+    },
+    setCategory: (state, action: PayloadAction<string>) => {
+      state.category = action.payload;
+    },
+    setSortBy: (state, action: PayloadAction<SortOption>) => {
+      state.sortBy = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchProducts.pending, (state) => { state.loading = true; state.error = null; })
+      .addCase(fetchProducts.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
       .addCase(fetchProducts.fulfilled, (state, action) => {
         state.loading = false;
         state.items = action.payload;
       })
       .addCase(fetchProducts.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || 'Error loading products';
+        state.error = action.error.message || "Error loading products";
       });
   },
 });
@@ -394,30 +431,39 @@ export const selectFilteredProducts = createSelector(
   (items, search, category, sortBy) => {
     const q = search.toLowerCase().trim();
     const filtered = items.filter((p) => {
-      if (category !== 'All' && p.category !== category) return false;
-      if (q && !p.name.toLowerCase().includes(q) && !p.description.toLowerCase().includes(q)) return false;
+      if (category !== "All" && p.category !== category) return false;
+      if (
+        q &&
+        !p.name.toLowerCase().includes(q) &&
+        !p.description.toLowerCase().includes(q)
+      )
+        return false;
       return true;
     });
 
     return [...filtered].sort((a, b) => {
-      if (sortBy === 'price-asc') return a.price - b.price;
-      if (sortBy === 'price-desc') return b.price - a.price;
-      if (sortBy === 'rating') return b.rating - a.rating;
+      if (sortBy === "price-asc") return a.price - b.price;
+      if (sortBy === "price-desc") return b.price - a.price;
+      if (sortBy === "rating") return b.rating - a.rating;
       return 0;
     });
-  }
+  },
 );
 
 export default productsSlice.reducer;
-
 ```
 
 ```typescript
 // src/store/cartSlice.ts
-import { createSlice, createAsyncThunk, createSelector, PayloadAction } from '@reduxjs/toolkit';
-import { CartItem, Product, AppliedPromo, OrderReceipt } from '../types';
+import {
+  createSlice,
+  createAsyncThunk,
+  createSelector,
+  PayloadAction,
+} from "@reduxjs/toolkit";
+import { CartItem, Product, AppliedPromo, OrderReceipt } from "../types";
 
-const CART_STORAGE_KEY = 'shopswift_cart_v1';
+const CART_STORAGE_KEY = "shopswift_cart_v1";
 
 interface CartState {
   items: CartItem[];
@@ -431,7 +477,7 @@ interface CartState {
 
 const loadPersistedCart = (): CartItem[] => {
   try {
-    return JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+    return JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
   } catch {
     return [];
   }
@@ -452,46 +498,50 @@ const initialState: CartState = {
 };
 
 export const applyPromoCode = createAsyncThunk(
-  'cart/applyPromo',
-  async ({ code, subtotal }: { code: string; subtotal: number }, { rejectWithValue }) => {
-    const res = await fetch('http://localhost:5000/api/promos/validate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+  "cart/applyPromo",
+  async (
+    { code, subtotal }: { code: string; subtotal: number },
+    { rejectWithValue },
+  ) => {
+    const res = await fetch("http://localhost:5000/api/promos/validate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code, subtotal }),
     });
     const data = await res.json();
     if (!res.ok) return rejectWithValue(data.message);
     return data as AppliedPromo;
-  }
+  },
 );
 
 export const submitOrder = createAsyncThunk(
-  'cart/submitOrder',
+  "cart/submitOrder",
   async (
     payload: {
       items: { productId: string; quantity: number }[];
       customer: { fullName: string; phone: string; address: string };
       promoCode?: string;
     },
-    { rejectWithValue }
+    { rejectWithValue },
   ) => {
-    const res = await fetch('http://localhost:5000/api/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+    const res = await fetch("http://localhost:5000/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
     const data = await res.json();
     if (!res.ok) return rejectWithValue(data.message);
     return data as OrderReceipt;
-  }
+  },
 );
 
 const cartSlice = createSlice({
-  name: 'cart',
+  name: "cart",
   initialState,
   reducers: {
     toggleCartDrawer: (state, action: PayloadAction<boolean | undefined>) => {
-      state.isOpen = action.payload !== undefined ? action.payload : !state.isOpen;
+      state.isOpen =
+        action.payload !== undefined ? action.payload : !state.isOpen;
     },
     addToCart: (state, action: PayloadAction<Product>) => {
       const product = action.payload;
@@ -507,7 +557,10 @@ const cartSlice = createSlice({
       }
       saveCart(state.items);
     },
-    updateQuantity: (state, action: PayloadAction<{ productId: string; quantity: number }>) => {
+    updateQuantity: (
+      state,
+      action: PayloadAction<{ productId: string; quantity: number }>,
+    ) => {
       const { productId, quantity } = action.payload;
       const idx = state.items.findIndex((i) => i.product.id === productId);
       if (idx === -1) return;
@@ -579,37 +632,43 @@ export const {
 
 // Memoized Cart Totals Selector
 export const selectCartTotals = createSelector(
-  [(state: { cart: CartState }) => state.cart.items, (state: { cart: CartState }) => state.cart.promo],
+  [
+    (state: { cart: CartState }) => state.cart.items,
+    (state: { cart: CartState }) => state.cart.promo,
+  ],
   (items, promo) => {
     const totalCount = items.reduce((sum, i) => sum + i.quantity, 0);
-    const subtotal = items.reduce((sum, i) => sum + i.product.price * i.quantity, 0);
+    const subtotal = items.reduce(
+      (sum, i) => sum + i.product.price * i.quantity,
+      0,
+    );
 
     let discount = 0;
     if (promo && subtotal >= promo.minSubtotal) {
       discount =
-        promo.type === 'percent'
+        promo.type === "percent"
           ? Math.round((subtotal * promo.value) / 100)
           : promo.value;
     }
 
     const discountedSubtotal = Math.max(0, subtotal - discount);
-    const shipping = discountedSubtotal >= 999 || discountedSubtotal === 0 ? 0 : 79;
+    const shipping =
+      discountedSubtotal >= 999 || discountedSubtotal === 0 ? 0 : 79;
     const tax = Math.round(discountedSubtotal * 0.18);
     const grandTotal = discountedSubtotal + shipping + tax;
 
     return { totalCount, subtotal, discount, shipping, tax, grandTotal };
-  }
+  },
 );
 
 export default cartSlice.reducer;
-
 ```
 
 ```typescript
 // src/store/store.ts
-import { configureStore } from '@reduxjs/toolkit';
-import productsReducer from './productsSlice';
-import cartReducer from './cartSlice';
+import { configureStore } from "@reduxjs/toolkit";
+import productsReducer from "./productsSlice";
+import cartReducer from "./cartSlice";
 
 export const store = configureStore({
   reducer: {
@@ -620,14 +679,13 @@ export const store = configureStore({
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
-
 ```
 
 ---
 
 #### 4. UI Components (`src/components/`)
 
-```tsx
+```js
 // src/components/Navbar.tsx
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -715,7 +773,7 @@ export const Navbar: React.FC = () => {
 
 ```
 
-```tsx
+```js
 // src/components/ProductCard.tsx
 import React from 'react';
 import { Product } from '../types';
@@ -836,7 +894,7 @@ export const ProductCard: React.FC<Props> = React.memo(({ product, inCartQty, on
 
 ```
 
-```tsx
+```js
 // src/components/CartDrawer.tsx
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -1046,7 +1104,7 @@ export const CartDrawer: React.FC<{ onProceedCheckout: () => void }> = ({ onProc
 
 ```
 
-```tsx
+```js
 // src/components/CheckoutModal.tsx
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -1183,7 +1241,7 @@ export const CheckoutModal: React.FC<Props> = ({ isOpen, onClose }) => {
 
 #### 5. Main Storefront & Entry Point (`src/App.tsx`)
 
-```tsx
+```js
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { Provider, useDispatch, useSelector } from 'react-redux';
 import { store, RootState, AppDispatch } from './store/store';

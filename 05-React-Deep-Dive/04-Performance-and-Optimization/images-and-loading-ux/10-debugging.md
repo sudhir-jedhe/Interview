@@ -88,7 +88,7 @@ Investigates heap usage, retained objects, detached DOM nodes and memory leaks.
 
 Example of a memory leak:
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function Dashboard() {
@@ -106,7 +106,7 @@ function Dashboard() {
 
 Correct implementation:
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function Dashboard() {
@@ -230,9 +230,7 @@ This can cause repeated layout calculations.
 Better approach:
 
 ```javascript
-const heights = elements.map(
-  (element) => element.offsetHeight
-);
+const heights = elements.map((element) => element.offsetHeight);
 
 elements.forEach((element, index) => {
   element.style.height = `${heights[index] + 10}px`;
@@ -307,10 +305,7 @@ useEffect(() => {
   window.addEventListener("resize", handleResize);
 
   return () => {
-    window.removeEventListener(
-      "resize",
-      handleResize
-    );
+    window.removeEventListener("resize", handleResize);
   };
 }, []);
 ```

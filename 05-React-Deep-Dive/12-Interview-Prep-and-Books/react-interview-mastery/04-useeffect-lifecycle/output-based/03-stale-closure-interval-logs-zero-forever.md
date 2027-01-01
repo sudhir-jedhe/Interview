@@ -1,11 +1,11 @@
 # What Does This Log Every Second, and What's the Bug?
 
-```jsx
+```js
 function Clock() {
   const [count, setCount] = React.useState(0);
   React.useEffect(() => {
     const id = setInterval(() => {
-      console.log('count is', count);
+      console.log("count is", count);
       setCount(count + 1);
     }, 1000);
     return () => clearInterval(id);

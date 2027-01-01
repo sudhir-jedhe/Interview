@@ -8,12 +8,11 @@ Here is why that design decision makes writing React code much simpler:
 
 With array destructuring, you can name your state variable and setter function whatever you want in a single line:
 
-```tsx
+```js
 // ✅ Array Destructuring: Clean and flexible renaming!
 const [count, setCount] = useState(0);
-const [name, setName] = useState('Alex');
+const [name, setName] = useState("Alex");
 const [isOpen, setIsOpen] = useState(false);
-
 ```
 
 Because arrays are ordered by **index position** rather than key names, element `0` is always your value and element `1` is always your setter function.
@@ -26,12 +25,11 @@ If `useState` returned an object like `{ value, setValue }`, you would have to r
 
 This leads to messy and repetitive code:
 
-```tsx
+```js
 // ❌ Hypothetical Object Return: Extremely verbose when using multiple states!
 const { value: count, setValue: setCount } = useState(0);
-const { value: name, setValue: setName } = useState('Alex');
+const { value: name, setValue: setName } = useState("Alex");
 const { value: isOpen, setValue: setIsOpen } = useState(false);
-
 ```
 
 If you didn't rename them, `count`, `name`, and `isOpen` would all collide under the variable names `value` and `setValue`.

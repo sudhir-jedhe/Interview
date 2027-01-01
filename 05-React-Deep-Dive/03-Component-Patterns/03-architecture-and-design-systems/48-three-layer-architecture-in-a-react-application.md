@@ -1267,7 +1267,7 @@ The next useful exercise is to implement this entire feature with **React + Type
 
 - **Code (`UserProfile.jsx`):**
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -1350,7 +1350,7 @@ export default function UserProfile() {
 
 - **Code (`UserProfile.jsx`):**
 
-```jsx
+```js
 import React from "react";
 import { useUserProfile } from "@/hooks/useUserProfile";
 import {

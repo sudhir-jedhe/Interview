@@ -10,7 +10,7 @@ You have a route `app/products/[id]/page.tsx` that fetches product details from 
 
 ## Solution
 
-```tsx
+```js
 // app/products/[id]/page.tsx
 async function getProduct(id: string) {
   await new Promise((resolve) => setTimeout(resolve, 2000)) // simulate latency
@@ -34,7 +34,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
 }
 ```
 
-```tsx
+```js
 // app/products/[id]/loading.tsx
 export default function Loading() {
   return (
@@ -42,11 +42,11 @@ export default function Loading() {
       <div className="skeleton-title" />
       <div className="skeleton-price" />
     </div>
-  )
+  );
 }
 ```
 
-```tsx
+```js
 // app/products/[id]/error.tsx
 'use client'
 

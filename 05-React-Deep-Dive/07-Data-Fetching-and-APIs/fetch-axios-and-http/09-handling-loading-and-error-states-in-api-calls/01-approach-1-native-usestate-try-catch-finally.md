@@ -2,9 +2,9 @@
 
 Always use a `finally` block to guarantee that `loading` turns `false`, whether the network call succeeds or fails.
 
-```jsx
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+```js
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 
 function UserList() {
   const [users, setUsers] = useState([]);
@@ -16,12 +16,12 @@ function UserList() {
     setError(null); // Reset previous errors
 
     try {
-      const response = await axios.get('https://api.example.com/users');
+      const response = await axios.get("https://api.example.com/users");
       setUsers(response.data);
     } catch (err) {
       // Extract specific server error message or fallback to default
       const message =
-        err.response?.data?.message || err.message || 'Something went wrong!';
+        err.response?.data?.message || err.message || "Something went wrong!";
       setError(message);
     } finally {
       // Guarantees loading stops regardless of success or error
@@ -59,8 +59,6 @@ function UserList() {
 }
 
 export default UserList;
-
 ```
 
 ---
-

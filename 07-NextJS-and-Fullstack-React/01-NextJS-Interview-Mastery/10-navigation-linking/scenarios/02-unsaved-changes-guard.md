@@ -2,9 +2,9 @@
 
 **Problem:** A settings form lets users edit a profile. If they make changes and then click a sidebar link, hit the browser back button, or close the tab without saving, their edits are silently lost — a recurring source of support tickets. The fix needs to cover three distinct exit paths: in-app client-side navigation (clicking another `<Link>` or calling `router.push`), and the tab-close/hard-refresh case, which requires a completely different browser API.
 
-**Approach:** There is no single App Router API that intercepts *all* forms of navigation away from a page — client-side navigation and browser-level unload are different mechanisms and need to be guarded separately. Guard programmatic/in-app navigation by routing all "leave this page" actions through a confirm-then-navigate function instead of raw `<Link>`s, and guard tab-close/refresh with the native `beforeunload` event.
+**Approach:** There is no single App Router API that intercepts _all_ forms of navigation away from a page — client-side navigation and browser-level unload are different mechanisms and need to be guarded separately. Guard programmatic/in-app navigation by routing all "leave this page" actions through a confirm-then-navigate function instead of raw `<Link>`s, and guard tab-close/refresh with the native `beforeunload` event.
 
-```tsx
+```js
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';

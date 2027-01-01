@@ -1,11 +1,11 @@
 ## Why does this fail to build?
 
-```jsx
+```js
 // app/dashboard/page.jsx
-'use client';
+"use client";
 
 export const metadata = {
-  title: 'Dashboard',
+  title: "Dashboard",
 };
 
 export default function DashboardPage() {
@@ -27,21 +27,21 @@ guarantee server-only resolution. The fix is to split the file: keep
 `page.jsx` as a Server Component that exports `metadata` and renders a
 separate Client Component for the interactive parts:
 
-```jsx
+```js
 // app/dashboard/page.jsx (Server Component — no "use client")
-import DashboardClient from './dashboard-client';
+import DashboardClient from "./dashboard-client";
 
-export const metadata = { title: 'Dashboard' };
+export const metadata = { title: "Dashboard" };
 
 export default function DashboardPage() {
   return <DashboardClient />;
 }
 ```
 
-```jsx
+```js
 // app/dashboard/dashboard-client.jsx
-'use client';
-import { useState } from 'react';
+"use client";
+import { useState } from "react";
 
 export default function DashboardClient() {
   const [count, setCount] = useState(0);

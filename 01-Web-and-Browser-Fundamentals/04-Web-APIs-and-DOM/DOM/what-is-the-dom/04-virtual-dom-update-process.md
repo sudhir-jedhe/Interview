@@ -12,14 +12,12 @@ Find Changes
 Update Real DOM
 ```
 
-***
+---
 
 ## Example
 
-```jsx
-const [count,
-       setCount] =
-  useState(0);
+```js
+const [count, setCount] = useState(0);
 ```
 
 Before:
@@ -36,5 +34,4 @@ React updates only:
 
 instead of rebuilding everything.
 
-***
-
+---

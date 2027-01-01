@@ -2,7 +2,7 @@
 
 Native HTML:
 
-```jsx
+```js
 <table>
 ```
 
@@ -10,25 +10,19 @@ Preferred.
 
 Custom implementation:
 
-```jsx
+```js
 <div role="table">
-
   <div role="row">
-    <div role="columnheader">
-      Name
-    </div>
+    <div role="columnheader">Name</div>
   </div>
 
   <div role="row">
-    <div role="cell">
-      Sudhir
-    </div>
+    <div role="cell">Sudhir</div>
   </div>
-
 </div>
 ```
 
-***
+---
 
 ## Table Related Roles
 
@@ -40,16 +34,14 @@ Custom implementation:
 | `rowheader`    | `<th scope="row">` |
 | `cell`         | `<td>`             |
 
-***
+---
 
 # 6. Grid Role
 
 For spreadsheet-like components:
 
-```jsx
-<div role="grid">
-  ...
-</div>
+```js
+<div role="grid">...</div>
 ```
 
 Common in:
@@ -58,41 +50,28 @@ Common in:
 - TanStack Table
 - Excel-like interfaces
 
-***
+---
 
 # 7. Menu Roles
 
-```jsx
+```js
 <ul role="menu">
+  <li role="menuitem">Edit</li>
 
-  <li role="menuitem">
-    Edit
-  </li>
-
-  <li role="menuitem">
-    Delete
-  </li>
-
+  <li role="menuitem">Delete</li>
 </ul>
 ```
 
-***
+---
 
 # 8. Tab Roles
 
-```jsx
+```js
 <div role="tablist">
+  <button role="tab">Profile</button>
 
-  <button role="tab">
-    Profile
-  </button>
-
-  <button role="tab">
-    Settings
-  </button>
-
+  <button role="tab">Settings</button>
 </div>
 ```
 
-***
-
+---

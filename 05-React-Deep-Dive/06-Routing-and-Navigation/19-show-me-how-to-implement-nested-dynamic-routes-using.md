@@ -6,7 +6,7 @@ Using `createBrowserRouter` with **loaders** eliminates `useEffect` data fetchin
 
 Define the routes as an object hierarchy. Each route can specify an `element`, a `loader`, and child `children`.
 
-```jsx
+```js
 import {
   createBrowserRouter,
   RouterProvider,
@@ -19,13 +19,16 @@ import {
 // 1. Parent Loader: Fetches the list of projects
 async function projectsLoader() {
   const res = await fetch("https://api.example.com/projects");
-  if (!res.ok) throw new Response("Failed to load projects", { status: res.status });
+  if (!res.ok)
+    throw new Response("Failed to load projects", { status: res.status });
   return res.json();
 }
 
 // 2. Child Loader: Receives route `params` to fetch the specific project
 async function projectDetailsLoader({ params }) {
-  const res = await fetch(`https://api.example.com/projects/${params.projectId}`);
+  const res = await fetch(
+    `https://api.example.com/projects/${params.projectId}`,
+  );
   if (!res.ok) {
     throw new Response("Project Not Found", { status: 404 });
   }
@@ -57,7 +60,6 @@ export const router = createBrowserRouter([
 export default function App() {
   return <RouterProvider router={router} />;
 }
-
 ```
 
 ---
@@ -66,7 +68,7 @@ export default function App() {
 
 Call `useLoaderData()` to retrieve the array returned by `projectsLoader`. The `<Outlet/>` renders the nested child view.
 
-```jsx
+```js
 export function ProjectsLayout() {
   const projects = useLoaderData();
   const navigation = useNavigation();
@@ -77,7 +79,13 @@ export function ProjectsLayout() {
   return (
     <div style={{ display: "flex", minHeight: "100vh" }}>
       {/* Sidebar navigation */}
-      <aside style={{ width: "260px", borderRight: "1px solid #ddd", padding: "1rem" }}>
+      <aside
+        style={{
+          width: "260px",
+          borderRight: "1px solid #ddd",
+          padding: "1rem",
+        }}
+      >
         <h3>Projects</h3>
         <nav>
           <ul style={{ listStyle: "none", padding: 0 }}>
@@ -99,13 +107,14 @@ export function ProjectsLayout() {
       </aside>
 
       {/* Main Content Area */}
-      <main style={{ flex: 1, padding: "1.5rem", opacity: isNavigating ? 0.6 : 1 }}>
+      <main
+        style={{ flex: 1, padding: "1.5rem", opacity: isNavigating ? 0.6 : 1 }}
+      >
         <Outlet />
       </main>
     </div>
   );
 }
-
 ```
 
 ---
@@ -114,7 +123,7 @@ export function ProjectsLayout() {
 
 The child route accesses its loader data through `useLoaderData()`. No manual fetching or `useEffect` dependencies on `projectId` are required—React Router calls the child loader automatically whenever the URL parameter changes.
 
-```jsx
+```js
 import { useLoaderData, Link } from "react-router-dom";
 
 export function ProjectDetails() {
@@ -133,17 +142,16 @@ export function ProjectDetails() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Handling Errors & Accessing Parent Data
 
-* **Scoped Error Boundaries:** Setting `errorElement` at both the parent and child level ensures an error in `:projectId` only replaces the `<Outlet/>` area with `ProjectDetailError`, keeping the parent sidebar intact.
-* **Accessing Parent Data in Children:** If the child component needs the data returned by the parent loader instead of re-fetching it, assign an `id` to the parent route and use `useRouteLoaderData`:
+- **Scoped Error Boundaries:** Setting `errorElement` at both the parent and child level ensures an error in `:projectId` only replaces the `<Outlet/>` area with `ProjectDetailError`, keeping the parent sidebar intact.
+- **Accessing Parent Data in Children:** If the child component needs the data returned by the parent loader instead of re-fetching it, assign an `id` to the parent route and use `useRouteLoaderData`:
 
-```jsx
+```js
 // In route definition:
 {
   path: "/projects",

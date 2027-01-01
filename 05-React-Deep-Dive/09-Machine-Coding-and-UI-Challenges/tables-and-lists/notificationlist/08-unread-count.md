@@ -1,19 +1,13 @@
 # Unread Count
 
-```tsx
-const unreadCount =
-  notifications.filter(
-    notification =>
-      !notification.isRead
-  ).length;
+```js
+const unreadCount = notifications.filter(
+  (notification) => !notification.isRead,
+).length;
 ```
 
-```tsx
-<h2>
-  Notifications (
-  {unreadCount})
-</h2>
+```js
+<h2>Notifications ({unreadCount})</h2>
 ```
 
-***
-
+---

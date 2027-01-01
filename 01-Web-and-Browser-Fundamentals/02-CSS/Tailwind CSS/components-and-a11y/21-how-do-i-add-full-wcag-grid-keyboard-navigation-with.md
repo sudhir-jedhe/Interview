@@ -1,18 +1,18 @@
 To make a data table compliant with the **WAI-ARIA Grid Design Pattern**, you must implement:
 
-1. **Roving `tabIndex**`: Only one cell in the entire grid has `tabIndex={0}` at any time. All other cells have `tabIndex={-1}`.
+1. **Roving `tabIndex**`: Only one cell in the entire grid has `tabIndex={0}`at any time. All other cells have`tabIndex={-1}`.
 2. **2D Coordinate Navigation**:
 
-* **Arrow Left / Right**: Moves focus between adjacent cells in the same row.
-* **Arrow Up / Down**: Moves focus between adjacent cells in the same column (including column headers).
-* **Home / End**: Moves focus to the first/last cell in the current row.
-* **Ctrl + Home / Ctrl + End**: Moves focus to the top-left/bottom-right cell of the grid.
+- **Arrow Left / Right**: Moves focus between adjacent cells in the same row.
+- **Arrow Up / Down**: Moves focus between adjacent cells in the same column (including column headers).
+- **Home / End**: Moves focus to the first/last cell in the current row.
+- **Ctrl + Home / Ctrl + End**: Moves focus to the top-left/bottom-right cell of the grid.
 
 1. **Keyboard Range Selection**:
 
-* **Space**: Toggles selection for the current row.
-* **Shift + Space**: Extends selection from the anchor row to the active row.
-* **Shift + Arrow Up / Down**: Moves active focus and extends the selected range simultaneously.
+- **Space**: Toggles selection for the current row.
+- **Shift + Space**: Extends selection from the anchor row to the active row.
+- **Shift + Arrow Up / Down**: Moves active focus and extends the selected range simultaneously.
 
 1. **ARIA Grid Roles**: `role="grid"`, `role="row"`, `role="columnheader"`, `role="gridcell"`, `aria-multiselectable="true"`, and `aria-selected` on selected rows/cells.
 
@@ -20,7 +20,7 @@ To make a data table compliant with the **WAI-ARIA Grid Design Pattern**, you mu
 
 ### Step 1: Complete Accessible Grid Component
 
-```tsx
+```js
 // components/AccessibleGridTable.tsx
 "use client";
 
@@ -49,7 +49,7 @@ const COLUMNS = [
 export function AccessibleGridTable({ initialData }: { initialData: TransactionRecord[] }) {
   const [data, setData] = React.useState<TransactionRecord[]>(initialData);
   const [selectedIds, setSelectedIds] = React.useState<Set<string>>(new Set());
-  
+
   // 2D Focus Coordinates: [rowIndex, colIndex]
   // Row 0 is the header row; Rows 1..N are data rows.
   const [activeCell, setActiveCell] = React.useState<[number, number]>([1, 0]);
@@ -371,6 +371,6 @@ export function AccessibleGridTable({ initialData }: { initialData: TransactionR
 
 ### Step 3: Accessibility Architecture & Nuances
 
-* **Composite Widget Encapsulation (`tabIndex={-1}` on nested inputs):** The native checkbox inputs have `tabIndex={-1}` and `pointer-events-none` so keyboard `Tab` does not get trapped within each cell. Selection is controlled strictly via `Space` and `Shift+Space` on the grid cell itself.
-* **`ring-inset` Focus Styles:** Using `ring-2 ring-inset ring-indigo-500` ensures high-contrast focus rings render crisply inside `border-collapse` tables without shifting pixel dimensions or overflowing container bounds.
-* **Synchronized DOM Focus:** `gridRef.current.querySelector('[data-row=...][data-col=...]').focus()` synchronizes physical browser focus alongside React state changes on every arrow keystroke.
+- **Composite Widget Encapsulation (`tabIndex={-1}` on nested inputs):** The native checkbox inputs have `tabIndex={-1}` and `pointer-events-none` so keyboard `Tab` does not get trapped within each cell. Selection is controlled strictly via `Space` and `Shift+Space` on the grid cell itself.
+- **`ring-inset` Focus Styles:** Using `ring-2 ring-inset ring-indigo-500` ensures high-contrast focus rings render crisply inside `border-collapse` tables without shifting pixel dimensions or overflowing container bounds.
+- **Synchronized DOM Focus:** `gridRef.current.querySelector('[data-row=...][data-col=...]').focus()` synchronizes physical browser focus alongside React state changes on every arrow keystroke.

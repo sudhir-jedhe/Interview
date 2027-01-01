@@ -6,7 +6,7 @@ It includes **click-outside dismissal**, **keyboard navigation** (Arrow keys, En
 
 ### 1. Types & Component Implementation
 
-```tsx
+```js
 // components/CustomSelect.tsx
 import React, { useState, useRef, useEffect, useId } from 'react';
 
@@ -284,7 +284,7 @@ export function CustomSelect<T extends string | number>({
 
 ### 2. Example Usage
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { CustomSelect, SelectOption } from './components/CustomSelect';
@@ -303,7 +303,7 @@ export default function App() {
   return (
     <div style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 16 }}>
       <h3>Custom Select Example</h3>
-      
+
       <CustomSelect
         options={ROLE_OPTIONS}
         value={selectedRole}

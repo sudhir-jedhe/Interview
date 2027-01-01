@@ -18,14 +18,14 @@ In React Router 6.4, you can implement lazy loading using the `React.lazy()` fun
 
 Here's how you can implement lazy loading in React Router 6.4:
 
-```jsx
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+```js
+import React, { Suspense, lazy } from "react";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
 // Lazy load components
-const Home = lazy(() => import('./components/Home'));
-const About = lazy(() => import('./components/About'));
-const Contact = lazy(() => import('./components/Contact'));
+const Home = lazy(() => import("./components/Home"));
+const About = lazy(() => import("./components/About"));
+const Contact = lazy(() => import("./components/Contact"));
 
 function App() {
   return (
@@ -58,7 +58,6 @@ export default App;
 ### Explanation of the Example
 
 - **Lazy Loading**: Components like `Home`, `About`, and `Contact` are loaded only when the user navigates to their respective routes. This helps in reducing the initial bundle size and improving the application's loading performance.
-  
 - **Suspense**: While waiting for the lazy-loaded components to be fetched, React shows a fallback UI (a loading message or spinner in this case). Once the component is loaded, it replaces the fallback UI with the actual content.
 
 ### Handling Code Splitting
@@ -74,16 +73,16 @@ This approach can drastically improve the performance of larger applications whe
 
 ### Advanced Example with Nested Routes
 
-```jsx
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+```js
+import React, { Suspense, lazy } from "react";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
 // Lazy load components
-const Home = lazy(() => import('./components/Home'));
-const About = lazy(() => import('./components/About'));
-const Contact = lazy(() => import('./components/Contact'));
-const Dashboard = lazy(() => import('./components/Dashboard'));
-const DashboardSettings = lazy(() => import('./components/DashboardSettings'));
+const Home = lazy(() => import("./components/Home"));
+const About = lazy(() => import("./components/About"));
+const Contact = lazy(() => import("./components/Contact"));
+const Dashboard = lazy(() => import("./components/Dashboard"));
+const DashboardSettings = lazy(() => import("./components/DashboardSettings"));
 
 function App() {
   return (
@@ -93,7 +92,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          
+
           {/* Nested Routes */}
           <Route path="/dashboard" element={<Dashboard />}>
             <Route path="settings" element={<DashboardSettings />} />

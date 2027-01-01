@@ -10,11 +10,11 @@ For **WCAG 2.1 AA compliance**, users should be able to:
 
 ✅ Receive focus indicators
 
-***
+---
 
 ## Example: Accessible Employee Table
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function EmployeeTable() {
@@ -22,52 +22,38 @@ export default function EmployeeTable() {
     {
       id: 1,
       name: "Sudhir",
-      role: "Project Lead"
+      role: "Project Lead",
     },
     {
       id: 2,
       name: "John",
-      role: "Developer"
-    }
+      role: "Developer",
+    },
   ]);
 
   return (
     <table>
-      <caption>
-        Employee Directory
-      </caption>
+      <caption>Employee Directory</caption>
 
       <thead>
         <tr>
-          <th scope="col">
-            Name
-          </th>
+          <th scope="col">Name</th>
 
-          <th scope="col">
-            Role
-          </th>
+          <th scope="col">Role</th>
 
-          <th scope="col">
-            Actions
-          </th>
+          <th scope="col">Actions</th>
         </tr>
       </thead>
 
       <tbody>
-        {employees.map(employee => (
+        {employees.map((employee) => (
           <tr key={employee.id}>
             <td>{employee.name}</td>
 
             <td>{employee.role}</td>
 
             <td>
-              <button
-                onClick={() =>
-                  alert(employee.name)
-                }
-              >
-                View
-              </button>
+              <button onClick={() => alert(employee.name)}>View</button>
             </td>
           </tr>
         ))}
@@ -77,7 +63,7 @@ export default function EmployeeTable() {
 }
 ```
 
-***
+---
 
 ## Keyboard Navigation
 
@@ -95,7 +81,7 @@ View Button Row 2
 
 Avoid:
 
-```jsx
+```js
 <td onClick={handleClick}>
 ```
 
@@ -106,13 +92,10 @@ because:
 
 Instead:
 
-```jsx
+```js
 <td>
-  <button>
-    View
-  </button>
+  <button>View</button>
 </td>
 ```
 
-***
-
+---

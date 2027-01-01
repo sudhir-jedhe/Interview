@@ -23,7 +23,6 @@ In your main CSS file (`globals.css` / `index.css`), define your fluid tokens us
   --aspect-banner: 16 / 9;
   --aspect-portrait-card: 4 / 5;
 }
-
 ```
 
 ---
@@ -32,7 +31,7 @@ In your main CSS file (`globals.css` / `index.css`), define your fluid tokens us
 
 Wrap the card in `@container` so that `cqi` units and container modifiers calculate directly against the component's width:
 
-```jsx
+```js
 export function ProportionalMediaCard({
   imageSrc,
   category,
@@ -45,7 +44,6 @@ export function ProportionalMediaCard({
     <div className="@container w-full">
       {/* 2. Aspect-ratio fixed container with background image overlay */}
       <article className="relative w-full aspect-portrait-card @md:aspect-video @3xl:aspect-banner rounded-3xl overflow-hidden shadow-xl group">
-        
         {/* Background Image filling full aspect ratio */}
         <img
           src={imageSrc}
@@ -58,7 +56,6 @@ export function ProportionalMediaCard({
 
         {/* 3. Fluid Content Overlay with fluid padding and fluid gap */}
         <div className="relative h-full flex flex-col justify-end p-fluid-card gap-fluid-gap text-white">
-          
           {/* Badge */}
           <span className="self-start px-2.5 py-1 text-fluid-badge font-semibold uppercase tracking-wider bg-white/20 backdrop-blur-md rounded-full border border-white/20">
             {category}
@@ -80,13 +77,11 @@ export function ProportionalMediaCard({
               {ctaText}
             </button>
           </div>
-
         </div>
       </article>
     </div>
   );
 }
-
 ```
 
 ---
@@ -113,9 +108,9 @@ export function ProportionalMediaCard({
 
 ```
 
-* **Aspect Ratio:** Enforces proportional geometric constraints on the card frame (`4:5` on narrow slots, changing to `16:9` at `@md:`).
-* **Fluid Padding (`p-fluid-card`):** Shrinks the frame inset in smaller containers so text has room to breathe, and expands gracefully on wider displays.
-* **Fluid Text (`text-fluid-*`):** Smoothly scales typography across dimensions without causing multi-line word wrapping collisions.
+- **Aspect Ratio:** Enforces proportional geometric constraints on the card frame (`4:5` on narrow slots, changing to `16:9` at `@md:`).
+- **Fluid Padding (`p-fluid-card`):** Shrinks the frame inset in smaller containers so text has room to breathe, and expands gracefully on wider displays.
+- **Fluid Text (`text-fluid-*`):** Smoothly scales typography across dimensions without causing multi-line word wrapping collisions.
 
 ---
 
@@ -125,14 +120,17 @@ To apply this pattern directly without configuring `@theme`:
 
 ```html
 <div class="@container w-full">
-  <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden p-[clamp(1rem,4cqi,2.5rem)] flex flex-col justify-end bg-slate-900 text-white">
+  <div
+    class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden p-[clamp(1rem,4cqi,2.5rem)] flex flex-col justify-end bg-slate-900 text-white"
+  >
     <h3 class="text-[clamp(1rem,3cqi,2rem)] font-bold">
       Inline Fluid Aspect Card
     </h3>
-    <p class="text-[clamp(0.75rem,1.5cqi,1rem)] text-slate-300 mt-[clamp(0.25rem,1cqi,0.75rem)]">
+    <p
+      class="text-[clamp(0.75rem,1.5cqi,1rem)] text-slate-300 mt-[clamp(0.25rem,1cqi,0.75rem)]"
+    >
       Self-scaling proportional layout.
     </p>
   </div>
 </div>
-
 ```

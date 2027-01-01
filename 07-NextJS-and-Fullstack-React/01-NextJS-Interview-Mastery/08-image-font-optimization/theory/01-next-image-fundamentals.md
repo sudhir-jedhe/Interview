@@ -13,24 +13,19 @@ falling back to the original format otherwise), and **lazy loading by
 default** (images outside the viewport don't load until the user scrolls
 near them, unless you opt out).
 
-```jsx
-import Image from 'next/image';
+```js
+import Image from "next/image";
 
 export default function ProductCard({ product }) {
   return (
-    <Image
-      src={product.imageUrl}
-      alt={product.name}
-      width={400}
-      height={300}
-    />
+    <Image src={product.imageUrl} alt={product.name} width={400} height={300} />
   );
 }
 ```
 
 **`width` and `height` are required** (unless using `fill`, covered below) —
 and this is not an arbitrary API decision. Next.js uses these values to
-compute and reserve the image's aspect ratio in the DOM *before* the actual
+compute and reserve the image's aspect ratio in the DOM _before_ the actual
 image bytes have downloaded, which is exactly what prevents **Cumulative
 Layout Shift (CLS)**: the classic bug where text and other content jump
 around as images pop in and push everything below them downward. A raw
@@ -43,13 +38,13 @@ For images whose container size is dynamic/responsive rather than a fixed
 pixel value (a hero banner that spans the full width of an unpredictable
 parent), use `fill` instead of explicit `width`/`height`:
 
-```jsx
-<div style={{ position: 'relative', width: '100%', height: '400px' }}>
+```js
+<div style={{ position: "relative", width: "100%", height: "400px" }}>
   <Image
     src="/hero.jpg"
     alt="Product hero shot"
     fill
-    style={{ objectFit: 'cover' }}
+    style={{ objectFit: "cover" }}
   />
 </div>
 ```
@@ -57,7 +52,7 @@ parent), use `fill` instead of explicit `width`/`height`:
 `fill` makes the image absolutely positioned to cover its nearest positioned
 ancestor — which is why the parent needs `position: relative` (or another
 positioning context) and an explicit size of its own; the image still needs
-*some* reserved dimensions to prevent layout shift, they've just moved to the
+_some_ reserved dimensions to prevent layout shift, they've just moved to the
 container instead of the `<img>` itself.
 
 **Lazy loading by default** means every `<Image>` not marked `priority` waits

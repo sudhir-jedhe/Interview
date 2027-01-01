@@ -1,6 +1,6 @@
 # useClickOutside
 
-```jsx
+```js
 import React, { useEffect, useRef } from "react";
 import React, { RefObject, useEffect, useRef } from "react";
 

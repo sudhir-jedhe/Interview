@@ -14,7 +14,7 @@ Implement `Select<T>` so that:
 
 ## Reference solution
 
-```tsx
+```js
 interface SelectProps<T> {
   options: T[];
   value: T | null;
@@ -51,7 +51,7 @@ function Select<T>({ options, value, onChange, getLabel, getKey }: SelectProps<T
 
 Usage with a plain string union:
 
-```tsx
+```js
 type Currency = "USD" | "EUR" | "GBP";
 
 function CurrencyPicker() {
@@ -72,7 +72,7 @@ function CurrencyPicker() {
 
 Usage with an object type:
 
-```tsx
+```js
 interface Country {
   code: string;
   name: string;

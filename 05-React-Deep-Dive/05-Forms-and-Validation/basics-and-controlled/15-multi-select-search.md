@@ -4,7 +4,7 @@ An accessible React Multi-Select Search (combobox with tags/chips) supporting re
 
 ### Component Implementation
 
-```tsx
+```js
 import React, { useState, useRef, useEffect, useMemo, KeyboardEvent } from 'react';
 
 interface Option {
@@ -259,6 +259,6 @@ export const MultiSelectSearch: React.FC = () => {
 
 ### Core Features
 
-* **Combobox ARIA Pattern**: Uses `role="combobox"`, `role="listbox"`, and `role="option"` with `aria-expanded` and `aria-haspopup`.
-* **Backspace to Pop**: Pressing backspace in an empty search box automatically deletes the most recently selected tag.
-* **Auto-Clamping Filter**: Excludes already-selected tags from appearing inside the available options dropdown.
+- **Combobox ARIA Pattern**: Uses `role="combobox"`, `role="listbox"`, and `role="option"` with `aria-expanded` and `aria-haspopup`.
+- **Backspace to Pop**: Pressing backspace in an empty search box automatically deletes the most recently selected tag.
+- **Auto-Clamping Filter**: Excludes already-selected tags from appearing inside the available options dropdown.

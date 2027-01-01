@@ -10,7 +10,7 @@ In earlier versions of React, placing `<style>` or `<link rel="stylesheet">` ins
 
 In React 19, you can place styles directly next to the component that needs them:
 
-```tsx
+```js
 export function BannerCard() {
   return (
     <div>
@@ -26,7 +26,6 @@ export function BannerCard() {
     </div>
   );
 }
-
 ```
 
 When rendered, React removes the `<style>` and `<link>` elements from the component's markup in the body and injects them into the document's `<head>`.
@@ -37,10 +36,10 @@ When rendered, React removes the `<style>` and `<link>` elements from the compon
 
 When multiple instances of a component mount, or when different components import the same stylesheet, React uses the `href` and the `precedence` prop to deduplicate and order them in `<head>`.
 
-* **Deduplication:** If ten `<BannerCard/>` components render simultaneously, React inserts `/styles/banner.css` into `<head>` **only once**.
-* **Precedence / Cascade Ordering:** By assigning a `precedence` string (e.g., `"low"`, `"medium"`, `"high"`, `"reset"`, `"theme"`), you control where the stylesheet is inserted in `<head>` relative to other stylesheets:
+- **Deduplication:** If ten `<BannerCard/>` components render simultaneously, React inserts `/styles/banner.css` into `<head>` **only once**.
+- **Precedence / Cascade Ordering:** By assigning a `precedence` string (e.g., `"low"`, `"medium"`, `"high"`, `"reset"`, `"theme"`), you control where the stylesheet is inserted in `<head>` relative to other stylesheets:
 
-```tsx
+```js
 function Layout() {
   return (
     <>
@@ -53,7 +52,6 @@ function Layout() {
     </>
   );
 }
-
 ```
 
 React groups all stylesheets with the same `precedence` level together and guarantees they appear before higher-precedence groups in `<head>`.
@@ -64,7 +62,7 @@ React groups all stylesheets with the same `precedence` level together and guara
 
 When an external stylesheet (`<link rel="stylesheet" href="..." precedence="...">`) is rendered inside a `<Suspense>` boundary, React **suspends the boundary** until the browser has finished downloading and parsing the stylesheet.
 
-```tsx
+```js
 function App() {
   return (
     <Suspense fallback={<div>Loading styles & content...</div>}>
@@ -82,11 +80,10 @@ function HeavyDashboard() {
     </div>
   );
 }
-
 ```
 
-* **Eliminates FOUC (Flash of Unstyled Content):** The user never sees raw unstyled HTML while the external CSS is downloading.
-* **Non-Blocking to the Rest of the App:** Only the component tree inside that specific `<Suspense>` boundary is suspended; outer UI remains fully interactive.
+- **Eliminates FOUC (Flash of Unstyled Content):** The user never sees raw unstyled HTML while the external CSS is downloading.
+- **Non-Blocking to the Rest of the App:** Only the component tree inside that specific `<Suspense>` boundary is suspended; outer UI remains fully interactive.
 
 ---
 
@@ -94,7 +91,7 @@ function HeavyDashboard() {
 
 Along with `<style>` and `<link>`, React 19 provides the same native hoisting behavior for metadata tags:
 
-```tsx
+```js
 function BlogPost({ post }) {
   return (
     <article>
@@ -108,7 +105,6 @@ function BlogPost({ post }) {
     </article>
   );
 }
-
 ```
 
 This removes the need for third-party libraries like `react-helmet` or `react-helmet-async`.

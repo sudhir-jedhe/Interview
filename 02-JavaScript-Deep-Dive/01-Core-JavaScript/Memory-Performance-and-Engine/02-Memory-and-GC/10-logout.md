@@ -47,7 +47,7 @@ export const useCrossTabLogout = () => {
 
 When the user actually clicks the "Logout" button in their current tab, you need to update `localStorage` to notify the other tabs, clear the Redux state, and redirect.
 
-```jsx
+```js
 // components/Navbar.js
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -934,7 +934,7 @@ export const useTokenExpiration = () => {
 
 Mount the authentication listeners and proactive timers at the root level of your React tree.
 
-```tsx
+```js
 // src/App.tsx
 import React, { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
@@ -981,11 +981,11 @@ export const App: React.FC = () => {
 
 Create a custom hook called `useCrossTabLogout` that listens for the `storage` event. If the authentication token is removed from `localStorage` (or a specific logout flag is triggered) in another tab, it dispatches your Redux logout action and redirects the user via React Router.
 
-```jsx
-import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { logout } from './authSlice'; // Path to your Redux auth slice
+```js
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { logout } from "./authSlice"; // Path to your Redux auth slice
 
 export const useCrossTabLogout = () => {
   const dispatch = useDispatch();
@@ -994,25 +994,24 @@ export const useCrossTabLogout = () => {
   useEffect(() => {
     const handleStorageChange = (event) => {
       // Check if the logout key or auth token was cleared/changed
-      if (event.key === 'auth_token' && event.newValue === null) {
+      if (event.key === "auth_token" && event.newValue === null) {
         // 1. Clear Redux state
         dispatch(logout());
-        
+
         // 2. Redirect to login screen
-        navigate('/login', { replace: true });
+        navigate("/login", { replace: true });
       }
     };
 
     // Listen for storage changes across tabs
-    window.addEventListener('storage', handleStorageChange);
+    window.addEventListener("storage", handleStorageChange);
 
     // Cleanup listener on unmount
     return () => {
-      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener("storage", handleStorageChange);
     };
   }, [dispatch, navigate]);
 };
-
 ```
 
 ---
@@ -1021,10 +1020,10 @@ export const useCrossTabLogout = () => {
 
 To ensure the listener is active across all authenticated pages, invoke the hook inside a root layout component or router wrapper that renders after the user logs in.
 
-```jsx
-import React from 'react';
-import { Outlet } from 'react-router-dom';
-import { useCrossTabLogout } from './useCrossTabLogout';
+```js
+import React from "react";
+import { Outlet } from "react-router-dom";
+import { useCrossTabLogout } from "./useCrossTabLogout";
 
 const AuthAppLayout = () => {
   // Activates the cross-tab listener globally for all child routes
@@ -1041,7 +1040,6 @@ const AuthAppLayout = () => {
 };
 
 export default AuthAppLayout;
-
 ```
 
 ---
@@ -1050,11 +1048,11 @@ export default AuthAppLayout;
 
 When a user clicks "Logout" in **Tab A**, clear the tracked storage key. This will automatically broadcast the `storage` event to **Tab B**, **Tab C**, etc., executing the hook logic everywhere simultaneously.
 
-```jsx
-import React from 'react';
-import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { logout } from './authSlice';
+```js
+import React from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { logout } from "./authSlice";
 
 const UserProfile = () => {
   const dispatch = useDispatch();
@@ -1062,22 +1060,24 @@ const UserProfile = () => {
 
   const handleLogout = () => {
     // 1. Clear LocalStorage (This triggers the event in other tabs)
-    localStorage.removeItem('auth_token');
+    localStorage.removeItem("auth_token");
 
     // 2. Clear local Redux state for the current tab
     dispatch(logout());
 
     // 3. Redirect current tab to login
-    navigate('/login', { replace: true });
+    navigate("/login", { replace: true });
   };
 
   return (
-    <button onClick={handleLogout} className="bg-red-600 text-white px-4 py-2 rounded">
+    <button
+      onClick={handleLogout}
+      className="bg-red-600 text-white px-4 py-2 rounded"
+    >
       Log Out
     </button>
   );
 };
 
 export default UserProfile;
-
 ```

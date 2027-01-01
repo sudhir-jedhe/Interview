@@ -7,9 +7,12 @@ To persist the expanded and collapsed states across page reloads and user sessio
 A type-safe hook that syncs with `localStorage` and handles SSR/JSON serialization safely:
 
 ```typescript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
-export function useLocalStorageState<T>(key: string, initialValue: T): [T, React.Dispatch<React.SetStateAction<T>>] {
+export function useLocalStorageState<T>(
+  key: string,
+  initialValue: T,
+): [T, React.Dispatch<React.SetStateAction<T>>] {
   const [state, setState] = useState<T>(() => {
     try {
       const stored = localStorage.getItem(key);
@@ -30,7 +33,6 @@ export function useLocalStorageState<T>(key: string, initialValue: T): [T, React
 
   return [state, setState];
 }
-
 ```
 
 ---
@@ -39,7 +41,7 @@ export function useLocalStorageState<T>(key: string, initialValue: T): [T, React
 
 Instead of each submenu managing an isolated `useState(false)`, use a shared record `Record<string, boolean>` where keys are the **resolved route paths** (e.g., `"/system": true`, `"/analytics": false`).
 
-```tsx
+```js
 import React, { useMemo, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { AppRouteRecord } from '../types/routes';
@@ -251,6 +253,6 @@ const SidebarItem: React.FC<SidebarItemProps> = ({
 
 ### Key Features of this Implementation
 
-* **Path-Based Keys:** Using the resolved absolute path (`/system`, `/system/security`) as the map key avoids collisions if multiple sections have sub-routes with identical names (e.g., `settings` or `overview`).
-* **Deep-Link Auto-Expansion:** If a user lands directly on a bookmark or shared URL (e.g., `/system/security/api-keys`), the `useEffect` parses the URL segments and ensures all ancestor folders expand immediately, updating `localStorage`.
-* **State Isolation:** Submenu expand/collapse state changes do not cause route navigation; only clicking leaf links triggers React Router updates.
+- **Path-Based Keys:** Using the resolved absolute path (`/system`, `/system/security`) as the map key avoids collisions if multiple sections have sub-routes with identical names (e.g., `settings` or `overview`).
+- **Deep-Link Auto-Expansion:** If a user lands directly on a bookmark or shared URL (e.g., `/system/security/api-keys`), the `useEffect` parses the URL segments and ensures all ancestor folders expand immediately, updating `localStorage`.
+- **State Isolation:** Submenu expand/collapse state changes do not cause route navigation; only clicking leaf links triggers React Router updates.

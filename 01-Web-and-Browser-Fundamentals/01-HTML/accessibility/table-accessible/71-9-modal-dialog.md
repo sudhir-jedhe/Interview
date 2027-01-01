@@ -8,54 +8,34 @@ aria-modal
 aria-labelledby
 ```
 
-```jsx
-<div
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="title"
->
-  <h2 id="title">
-    Delete User
-  </h2>
+```js
+<div role="dialog" aria-modal="true" aria-labelledby="title">
+  <h2 id="title">Delete User</h2>
 
-  <button>
-    Confirm
-  </button>
+  <button>Confirm</button>
 
-  <button>
-    Cancel
-  </button>
+  <button>Cancel</button>
 </div>
 ```
 
-***
+---
 
 # 10. Navigation Landmark
 
-```jsx
-<nav
-  role="navigation"
-  aria-label="Main Menu"
->
-  <a href="/">
-    Home
-  </a>
+```js
+<nav role="navigation" aria-label="Main Menu">
+  <a href="/">Home</a>
 
-  <a href="/">
-    About
-  </a>
+  <a href="/">About</a>
 </nav>
 ```
 
-***
+---
 
 # 11. Table Sorting
 
-```jsx
-<th
-  scope="col"
-  aria-sort="ascending"
->
+```js
+<th scope="col" aria-sort="ascending">
   Name
 </th>
 ```
@@ -69,5 +49,4 @@ none
 other
 ```
 
-***
-
+---

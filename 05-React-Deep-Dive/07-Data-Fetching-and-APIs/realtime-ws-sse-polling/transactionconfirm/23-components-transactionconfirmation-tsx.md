@@ -1,6 +1,6 @@
 # components/TransactionConfirmation.tsx
 
-```tsx
+```js
 import {
   useRef,
   useState,
@@ -207,5 +207,4 @@ export default function TransactionConfirmation() {
 }
 ```
 
-***
-
+---

@@ -4,14 +4,16 @@ By default, function components don't accept `ref` as a regular prop — React r
 
 `forwardRef` fixes this by explicitly opting a component in to receiving a ref, which it can then attach to one of its own internal DOM nodes:
 
-```jsx
+```js
 const FancyInput = forwardRef(function FancyInput(props, ref) {
   return <input ref={ref} className="fancy" {...props} />;
 });
 
 function Form() {
   const inputRef = useRef(null);
-  useEffect(() => { inputRef.current.focus(); }, []);
+  useEffect(() => {
+    inputRef.current.focus();
+  }, []);
   return <FancyInput ref={inputRef} />;
 }
 ```

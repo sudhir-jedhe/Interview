@@ -6,17 +6,14 @@ Instead of sorting multiple times, combine all sorting criteria into one compara
 
 ```javascript
 const students = [
-    { name: "Alice", grade: 85 },
-    { name: "Bob", grade: 85 },
-    { name: "Charlie", grade: 90 },
-    { name: "David", grade: 80 }
+  { name: "Alice", grade: 85 },
+  { name: "Bob", grade: 85 },
+  { name: "Charlie", grade: 90 },
+  { name: "David", grade: 80 },
 ];
 
 const result = students.toSorted((a, b) => {
-    return (
-        a.grade - b.grade ||
-        a.name.localeCompare(b.name)
-    );
+  return a.grade - b.grade || a.name.localeCompare(b.name);
 });
 ```
 
@@ -33,14 +30,10 @@ Your original example says:
 
 ```javascript
 // First sort by grade
-const byGrade = stableSort(students, (a, b) =>
-    a.grade - b.grade
-);
+const byGrade = stableSort(students, (a, b) => a.grade - b.grade);
 
 // Then sort by name
-const byName = stableSort(byGrade, (a, b) =>
-    a.name.localeCompare(b.name)
-);
+const byName = stableSort(byGrade, (a, b) => a.name.localeCompare(b.name));
 ```
 
 The second sort makes name the primary criterion, not grade.
@@ -60,8 +53,8 @@ Stable multi-pass sorting can also achieve this if you sort by the secondary cri
 
 ```javascript
 const result = students
-    .toSorted((a, b) => a.name.localeCompare(b.name))
-    .toSorted((a, b) => a.grade - b.grade);
+  .toSorted((a, b) => a.name.localeCompare(b.name))
+  .toSorted((a, b) => a.grade - b.grade);
 ```
 
 The second sort is stable, so name ordering is preserved within equal grades.
@@ -88,7 +81,7 @@ const arr = [3, 1, 2];
 
 const result = arr.sort((a, b) => a - b);
 
-console.log(arr);    // [1, 2, 3]
+console.log(arr); // [1, 2, 3]
 console.log(result); // [1, 2, 3]
 console.log(arr === result); // true
 ```
@@ -111,28 +104,26 @@ Yes. Stability concerns the relative order of elements that compare equally, reg
 
 Imagine a product table where users can sort by price, but products with equal prices should retain their previous order.
 
-```jsx
+```js
 function ProductTable({ products, sortDirection }) {
-    const sortedProducts = React.useMemo(() => {
-        return products.toSorted((a, b) => {
-            return sortDirection === "asc"
-                ? a.price - b.price
-                : b.price - a.price;
-        });
-    }, [products, sortDirection]);
+  const sortedProducts = React.useMemo(() => {
+    return products.toSorted((a, b) => {
+      return sortDirection === "asc" ? a.price - b.price : b.price - a.price;
+    });
+  }, [products, sortDirection]);
 
-    return (
-        <table>
-            <tbody>
-                {sortedProducts.map(product => (
-                    <tr key={product.id}>
-                        <td>{product.name}</td>
-                        <td>{product.price}</td>
-                    </tr>
-                ))}
-            </tbody>
-        </table>
-    );
+  return (
+    <table>
+      <tbody>
+        {sortedProducts.map((product) => (
+          <tr key={product.id}>
+            <td>{product.name}</td>
+            <td>{product.price}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
 }
 ```
 

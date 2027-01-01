@@ -21,18 +21,17 @@ Create a dedicated file, typically `src/wdyr.ts`. It must only execute in develo
 
 ```typescript
 // src/wdyr.ts
-import React from 'react';
+import React from "react";
 
-if (process.env.NODE_ENV === 'development') {
-  const whyDidYouRender = require('@welldone-software/why-did-you-render');
+if (process.env.NODE_ENV === "development") {
+  const whyDidYouRender = require("@welldone-software/why-did-you-render");
   whyDidYouRender(React, {
     trackAllPureComponents: false, // Set to true to track all React.memo / PureComponent
-    trackHooks: true,              // Tracks hook-induced re-renders (e.g. useState/useMemo)
-    logOwnerReasons: true,         // Logs which parent caused the render
-    collapseGroups: true,          // Collapses console log groups for cleaner output
+    trackHooks: true, // Tracks hook-induced re-renders (e.g. useState/useMemo)
+    logOwnerReasons: true, // Logs which parent caused the render
+    collapseGroups: true, // Collapses console log groups for cleaner output
   });
 }
-
 ```
 
 ---
@@ -66,17 +65,16 @@ If your project uses modern JSX transforms (`react/jsx-runtime`), WDYR needs acc
 #### For Vite (`vite.config.ts`)
 
 ```typescript
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [
     react({
-      jsxImportSource: '@welldone-software/why-did-you-render',
+      jsxImportSource: "@welldone-software/why-did-you-render",
     }),
   ],
 });
-
 ```
 
 #### For Next.js / Custom Babel (`.babelrc` or `babel.config.js`)
@@ -94,7 +92,6 @@ export default defineConfig({
     ]
   ]
 }
-
 ```
 
 ---
@@ -103,7 +100,7 @@ export default defineConfig({
 
 To monitor a component, assign the static property `whyDidYouRender = true` to it.
 
-```tsx
+```js
 // src/components/UserProfile.tsx
 import React, { memo } from 'react';
 
@@ -137,7 +134,7 @@ When an unnecessary render occurs (such as passing a newly created object or inl
 [WhyDidYouRender] UserProfile re-rendered because of props changes:
   props.onUpdate: [Function] !== [Function]
   (Different references with identical source code)
-  
+
   props.user: { name: "Alice", email: "alice@example.com" } !== { name: "Alice", email: "alice@example.com" }
   (Different objects with deep equality)
 
@@ -145,11 +142,11 @@ When an unnecessary render occurs (such as passing a newly created object or inl
 
 **Common fixes signaled by WDYR output:**
 
-* **Function Reference Inequality:** Wrap the offending handler in `useCallback`.
-* **Object/Array Reference Inequality:** Wrap calculations in `useMemo` or move static objects outside the component body.
-* **Redundant State Setting:** Check if `setState` is called with identical primitive values.
+- **Function Reference Inequality:** Wrap the offending handler in `useCallback`.
+- **Object/Array Reference Inequality:** Wrap calculations in `useMemo` or move static objects outside the component body.
+- **Redundant State Setting:** Check if `setState` is called with identical primitive values.
 
-****************
+---
 
 This document explains how to configure **Why Did You Render (WDYR)** in a React + TypeScript application to identify unnecessary component re-renders.
 
@@ -194,11 +191,10 @@ For a Vite application, prefer:
 ```typescript
 // src/wdyr.ts
 
-import React from 'react';
+import React from "react";
 
 if (import.meta.env.DEV) {
-  const whyDidYouRender =
-    require('@welldone-software/why-did-you-render');
+  const whyDidYouRender = require("@welldone-software/why-did-you-render");
 
   whyDidYouRender(React, {
     trackAllPureComponents: false,
@@ -240,13 +236,10 @@ WDYR identifies reference changes, but not every reference change is a performan
 For example:
 
 ```typescript
-const user = useMemo(
-  () => ({ name: 'Alice' }),
-  []
-);
+const user = useMemo(() => ({ name: "Alice" }), []);
 
 const handleUpdate = useCallback(() => {
-  console.log('Updated');
+  console.log("Updated");
 }, []);
 ```
 
@@ -407,13 +400,13 @@ There are 10,000 transactions.
 
 Design a performance optimization strategy using:
 
-* Why Did You Render
-* React.memo
-* useMemo
-* useCallback
-* State colocation
-* List virtualization
-* React Profiler
+- Why Did You Render
+- React.memo
+- useMemo
+- useCallback
+- State colocation
+- List virtualization
+- React Profiler
 
 Explain which optimization you would apply first and why.
 
@@ -459,11 +452,11 @@ First, use React Developer Tools Profiler.
 
 Measure:
 
-* Which components render?
-* How frequently do they render?
-* How long does each commit take?
-* Which components have expensive render work?
-* Are renders caused by props, state, or context?
+- Which components render?
+- How frequently do they render?
+- How long does each commit take?
+- Which components have expensive render work?
+- Are renders caused by props, state, or context?
 
 Example observations:
 
@@ -588,10 +581,8 @@ Filtering 10,000 transactions on every unrelated render wastes computation.
 
 ```typescript
 const filteredTransactions = useMemo(() => {
-  return transactions.filter(transaction =>
-    transaction.description
-      .toLowerCase()
-      .includes(search.toLowerCase())
+  return transactions.filter((transaction) =>
+    transaction.description.toLowerCase().includes(search.toLowerCase()),
   );
 }, [transactions, search]);
 ```
@@ -601,9 +592,7 @@ Sorting can also be included:
 ```typescript
 const sortedTransactions = useMemo(() => {
   return [...filteredTransactions].sort(
-    (a, b) =>
-      new Date(b.date).getTime() -
-      new Date(a.date).getTime()
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   );
 }, [filteredTransactions]);
 ```
@@ -629,7 +618,7 @@ Instead:
 
 ```typescript
 const handleSelect = useCallback((id: string) => {
-  console.log('Selected transaction:', id);
+  console.log("Selected transaction:", id);
 }, []);
 ```
 
@@ -827,8 +816,7 @@ I would separate the architecture into five responsibilities:
 Avoid this structure:
 
 ```typescript
-const [transactions, setTransactions] =
-  useState<Transaction[]>([]);
+const [transactions, setTransactions] = useState<Transaction[]>([]);
 ```
 
 Every update creates a new array, potentially causing expensive list processing and rendering.
@@ -857,21 +845,21 @@ Example:
 const state = {
   entities: {
     T101: {
-      id: 'T101',
+      id: "T101",
       amount: 5000,
-      status: 'Pending',
-      description: 'Payment',
+      status: "Pending",
+      description: "Payment",
       version: 10,
     },
     T102: {
-      id: 'T102',
+      id: "T102",
       amount: 8000,
-      status: 'Completed',
-      description: 'Transfer',
+      status: "Completed",
+      description: "Transfer",
       version: 15,
     },
   },
-  ids: ['T101', 'T102'],
+  ids: ["T101", "T102"],
   selectedIds: new Set<string>(),
 };
 ```
@@ -885,7 +873,7 @@ For this workload, I would use Zustand or Redux Toolkit with entity-level select
 Here is an example using Zustand:
 
 ```typescript
-import { create } from 'zustand';
+import { create } from "zustand";
 
 interface Transaction {
   id: string;
@@ -947,7 +935,7 @@ const TransactionRow = React.memo(
 The important detail is the selector:
 
 ```typescript
-state => state.entities[id]
+(state) => state.entities[id];
 ```
 
 When T101 changes, T102's selected object reference remains unchanged. Its row does not need to render again.
@@ -976,8 +964,7 @@ function receiveTransaction(event: Transaction) {
   requestAnimationFrame(() => {
     const batch = eventQueue.splice(0);
 
-    useTransactionStore.getState()
-      .applyBatch(batch);
+    useTransactionStore.getState().applyBatch(batch);
 
     scheduled = false;
   });
@@ -1010,11 +997,11 @@ applyBatch: (batch) =>
 
 This example illustrates batching and version checks. In production, I would also:
 
-* Deduplicate events using event IDs.
-* Limit batch size and processing time.
-* Handle events arriving while a batch is being processed.
-* Monitor queue length and processing latency.
-* Use a worker if event parsing or transformation becomes CPU-intensive.
+- Deduplicate events using event IDs.
+- Limit batch size and processing time.
+- Handle events arriving while a batch is being processed.
+- Monitor queue length and processing latency.
+- Use a worker if event parsing or transformation becomes CPU-intensive.
 
 `requestAnimationFrame` is useful for visual updates, but it pauses or slows in background tabs. It must not be the only mechanism for durable event processing.
 
@@ -1033,7 +1020,7 @@ If version 12 is already stored, version 11 must be rejected.
 ```typescript
 function shouldAcceptUpdate(
   current: Transaction | undefined,
-  incoming: Transaction
+  incoming: Transaction,
 ): boolean {
   if (!current) return true;
 
@@ -1062,28 +1049,28 @@ These are different concerns and should not unnecessarily update transaction ent
 
 **Transaction state**
 
-* Transaction records
-* Transaction versions
-* Transaction ordering
+- Transaction records
+- Transaction versions
+- Transaction ordering
 
 **Search and sorting state**
 
-* Search query
-* Sort field
-* Sort direction
-* Selected filters
+- Search query
+- Sort field
+- Sort direction
+- Selected filters
 
 **Selection state**
 
-* Selected transaction IDs
-* Select all visible
-* Clear selection
+- Selected transaction IDs
+- Select all visible
+- Clear selection
 
 Search should be local to the transaction list:
 
 ```typescript
-const [search, setSearch] = useState('');
-const [sortBy, setSortBy] = useState('date');
+const [search, setSearch] = useState("");
+const [sortBy, setSortBy] = useState("date");
 ```
 
 Derive visible IDs:
@@ -1091,7 +1078,7 @@ Derive visible IDs:
 ```typescript
 const visibleIds = useMemo(() => {
   return transactionIds
-    .filter(id => {
+    .filter((id) => {
       const transaction = entities[id];
 
       return transaction.description
@@ -1110,18 +1097,16 @@ For high-frequency updates, I would avoid rebuilding and sorting the entire 10,0
 
 Instead:
 
-* Recalculate ordering only when a field relevant to the active sort changes.
-* Maintain indexes where appropriate.
-* Debounce search input if necessary.
-* Use server-side filtering for large datasets.
-* Keep selection in a separate store or subscribe to individual selection flags.
+- Recalculate ordering only when a field relevant to the active sort changes.
+- Maintain indexes where appropriate.
+- Debounce search input if necessary.
+- Use server-side filtering for large datasets.
+- Keep selection in a separate store or subscribe to individual selection flags.
 
 For example:
 
 ```typescript
-const isSelected = useSelectionStore(
-  state => state.selectedIds.has(id)
-);
+const isSelected = useSelectionStore((state) => state.selectedIds.has(id));
 ```
 
 This lets an individual row subscribe to its own selection state.
@@ -1247,12 +1232,12 @@ Now suppose the WebSocket connection disconnects for 30 seconds.
 
 During that period:
 
-* 15,000 transaction events are generated.
-* The client reconnects.
-* Some events are duplicated.
-* Some events arrive out of order.
-* The user has locally selected 50 transactions.
-* The backend has already processed newer transaction versions.
+- 15,000 transaction events are generated.
+- The client reconnects.
+- Some events are duplicated.
+- Some events arrive out of order.
+- The user has locally selected 50 transactions.
+- The backend has already processed newer transaction versions.
 
 **How would you recover the client without losing updates, displaying stale transactions, or clearing the user's selection?**
 
@@ -1302,7 +1287,7 @@ interface TransactionEvent {
   streamSequence: number;
   transactionId: string;
   transactionVersion: number;
-  type: 'CREATED' | 'UPDATED' | 'DELETED';
+  type: "CREATED" | "UPDATED" | "DELETED";
   payload: Transaction;
 }
 ```
@@ -1318,8 +1303,8 @@ Example event sequence:
 
 These two versions solve different problems:
 
-* `streamSequence` detects missing, duplicated, or out-of-order events in the stream.
-* `transactionVersion` prevents an older transaction state from overwriting a newer one.
+- `streamSequence` detects missing, duplicated, or out-of-order events in the stream.
+- `transactionVersion` prevents an older transaction state from overwriting a newer one.
 
 A production system must define the sequence scope clearly: for example, a customer account stream, a tenant stream, or a partition. A global sequence across independent distributed producers is not something to assume.
 
@@ -1344,17 +1329,17 @@ There are two recovery paths:
 
 Preferred
 
-* Replay events `1001` through the current recovery watermark.
-* Deliver them in sequence order.
-* Resume live delivery after replay.
+- Replay events `1001` through the current recovery watermark.
+- Deliver them in sequence order.
+- Resume live delivery after replay.
 
 **Path B: Replay is unavailable**
 
 Full reconciliation
 
-* Return a consistent transaction snapshot.
-* Include the snapshot's stream watermark.
-* Resume with events strictly after that watermark.
+- Return a consistent transaction snapshot.
+- Include the snapshot's stream watermark.
+- Resume with events strictly after that watermark.
 
 The snapshot must be consistent with its watermark. Otherwise, an update could be missing from both the snapshot and replay.
 
@@ -1389,9 +1374,9 @@ Suppose the client receives:
 
 I would maintain:
 
-* `lastAppliedSequence`
-* A bounded buffer for out-of-order events
-* A bounded set of recently processed event IDs
+- `lastAppliedSequence`
+- A bounded buffer for out-of-order events
+- A bounded set of recently processed event IDs
 
 Example:
 
@@ -1444,17 +1429,10 @@ For example, an event could arrive from a different partition or a snapshot coul
 Therefore, each transaction needs its own version check:
 
 ```typescript
-function applyTransactionEvent(
-  event: TransactionEvent
-) {
-  const current = store.getTransaction(
-    event.transactionId
-  );
+function applyTransactionEvent(event: TransactionEvent) {
+  const current = store.getTransaction(event.transactionId);
 
-  if (
-    current &&
-    event.transactionVersion <= current.version
-  ) {
+  if (current && event.transactionVersion <= current.version) {
     return;
   }
 
@@ -1493,12 +1471,10 @@ When installing a new server snapshot:
 
 ```typescript
 function installSnapshot(snapshot: Transaction[]) {
-  transactionStore.setState(state => ({
+  transactionStore.setState((state) => ({
     ...state,
-    entities: Object.fromEntries(
-      snapshot.map(tx => [tx.id, tx])
-    ),
-    transactionIds: snapshot.map(tx => tx.id),
+    entities: Object.fromEntries(snapshot.map((tx) => [tx.id, tx])),
+    transactionIds: snapshot.map((tx) => tx.id),
 
     // Keep selection independent of server data.
     selectedIds: state.selectedIds,
@@ -1510,8 +1486,8 @@ This preserves the user's selection while transaction data is refreshed.
 
 There are two important edge cases:
 
-* **Selected transaction still exists:** retain its selection and show its latest data.
-* **Selected transaction was deleted or access was revoked:** mark it unavailable or remove it from the actionable selection after authoritative reconciliation. Do not silently act on stale data.
+- **Selected transaction still exists:** retain its selection and show its latest data.
+- **Selected transaction was deleted or access was revoked:** mark it unavailable or remove it from the actionable selection after authoritative reconciliation. Do not silently act on stale data.
 
 I would also distinguish selected IDs from visible IDs. Searching or filtering should not automatically clear selections outside the current view.
 
@@ -1545,19 +1521,14 @@ I would:
 For example:
 
 ```typescript
-function applyBatch(
-  events: TransactionEvent[]
-) {
-  transactionStore.setState(state => {
+function applyBatch(events: TransactionEvent[]) {
+  transactionStore.setState((state) => {
     const entities = { ...state.entities };
 
     for (const event of events) {
       const current = entities[event.transactionId];
 
-      if (
-        current &&
-        event.transactionVersion <= current.version
-      ) {
+      if (current && event.transactionVersion <= current.version) {
         continue;
       }
 
@@ -1594,11 +1565,11 @@ Otherwise, a crash could leave the cursor ahead of the stored data, causing even
 
 The server should also support:
 
-* Event retention and replay limits.
-* Snapshot fallback when a cursor is too old.
-* Paginated replay for large event ranges.
-* Stream authorization on reconnect.
-* Metrics for replay lag, missing sequences, and recovery duration.
+- Event retention and replay limits.
+- Snapshot fallback when a cursor is too old.
+- Paginated replay for large event ranges.
+- Stream authorization on reconnect.
+- Metrics for replay lag, missing sequences, and recovery duration.
 
 ## **9. Complete recovery example**
 
@@ -1618,13 +1589,13 @@ Selected transactions
 
 **Recovery**
 
-* Reconnect from sequence 1000.
-* Server confirms replay availability.
-* Replay sequences 1001–16000.
-* Deduplicate repeated event IDs.
-* Buffer out-of-order events.
-* Reject stale transaction versions.
-* Apply events in bounded batches.
+- Reconnect from sequence 1000.
+- Server confirms replay availability.
+- Replay sequences 1001–16000.
+- Deduplicate repeated event IDs.
+- Buffer out-of-order events.
+- Reject stale transaction versions.
+- Apply events in bounded batches.
 
   **Recovered state**
 
@@ -1672,11 +1643,11 @@ Imagine the backend starts generating a snapshot at stream sequence `16000`.
 
 While the snapshot is being generated:
 
-* Transaction T101 changes from version 10 to version 11.
-* Transaction T102 is created.
-* Transaction T103 is deleted.
-* New events continue arriving.
-* The snapshot takes 8 seconds to finish.
+- Transaction T101 changes from version 10 to version 11.
+- Transaction T102 is created.
+- Transaction T103 is deleted.
+- New events continue arriving.
+- The snapshot takes 8 seconds to finish.
 
 **How would you guarantee that the snapshot and event replay together produce a correct final state, with no missing or duplicated transactions?**
 

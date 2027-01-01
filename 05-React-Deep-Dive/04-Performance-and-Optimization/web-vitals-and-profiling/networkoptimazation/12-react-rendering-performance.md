@@ -1,46 +1,38 @@
 # React Rendering Performance
 
-***
+---
 
 ## React.memo
 
-```jsx
-const Product =
- React.memo(
-   ProductCard
- );
+```js
+const Product = React.memo(ProductCard);
 ```
 
 Avoids unnecessary component renders.
 
-***
+---
 
 ## useMemo
 
-```jsx
-const filteredProducts =
- useMemo(() => {
-   return products.filter(
-     filterFn
-   );
- }, [products]);
+```js
+const filteredProducts = useMemo(() => {
+  return products.filter(filterFn);
+}, [products]);
 ```
 
 Caches expensive calculations.
 
-***
+---
 
 ## useCallback
 
-```jsx
-const onClick =
- useCallback(() => {
- }, []);
+```js
+const onClick = useCallback(() => {}, []);
 ```
 
 Prevents function recreation.
 
-***
+---
 
 ## Virtualisation
 
@@ -52,11 +44,10 @@ Bad:
 
 Good:
 
-```jsx
-react-window
+```js
+react - window;
 ```
 
 Only visible rows render.
 
-***
-
+---

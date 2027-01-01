@@ -35,33 +35,32 @@ When an async transition function is executed, React divides its lifecycle into 
 
 Before any `await` boundary is crossed in an async transition, React synchronously executes all state updates declared up to that point.
 
-* **Immediate Synchronous Schedule:** Calls to `setOptimistic` or state changes inside the initial body of `startTransition` are processed immediately within a high-priority, non-blocking render pass.
-* **DOM Commit #1:** React flushes these setup changes to the real DOM in a single commit. This ensures that optimistic updates and pending indicators (`isPending: true`) appear on the screen **before** the network request or async Promise begins waiting.
+- **Immediate Synchronous Schedule:** Calls to `setOptimistic` or state changes inside the initial body of `startTransition` are processed immediately within a high-priority, non-blocking render pass.
+- **DOM Commit #1:** React flushes these setup changes to the real DOM in a single commit. This ensures that optimistic updates and pending indicators (`isPending: true`) appear on the screen **before** the network request or async Promise begins waiting.
 
-```tsx
+```js
 const [isPending, startTransition] = useTransition();
 
 const handleSubmit = () => {
   startTransition(async () => {
     // 1. Synchronous phase: Flushed to DOM immediately in Commit #1
-    setOptimisticUI(true); 
+    setOptimisticUI(true);
 
     // 2. Microtask boundary: Execution yields to browser
-    await apiCall(); 
+    await apiCall();
 
     // 3. Deferred phase: Processed after Promise resolves, committed in Commit #2
-    setRealData(data); 
+    setRealData(data);
   });
 };
-
 ```
 
 ### B. Suspense Boundary Synchronization & DOM Holding
 
 During Phase 2, if an async transition triggers a Suspense boundary (e.g., reading a Promise via `use(promise)` or fetching a React Server Component subtree), React **holds back the DOM commit phase** for the transition's target UI.
 
-* **No Intermediate Empty States:** Instead of clearing the screen or swapping out the existing UI for fallback spinners, React keeps the **current, fully rendered DOM tree mounted and responsive** on screen.
-* **Forked Tree Rendering:** React builds the next UI tree offscreen in memory. Only when all suspended Promises inside the async transition resolve does React commit the complete new virtual DOM tree to the real DOM in one atomic operation.
+- **No Intermediate Empty States:** Instead of clearing the screen or swapping out the existing UI for fallback spinners, React keeps the **current, fully rendered DOM tree mounted and responsive** on screen.
+- **Forked Tree Rendering:** React builds the next UI tree offscreen in memory. Only when all suspended Promises inside the async transition resolve does React commit the complete new virtual DOM tree to the real DOM in one atomic operation.
 
 ### C. Batching Across Async Boundaries (Commit #2)
 

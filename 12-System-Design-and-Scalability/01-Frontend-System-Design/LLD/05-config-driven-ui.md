@@ -6,9 +6,9 @@ In this pattern, the frontend acts as a **smart rendering engine**. It receives 
 
 ## Why Use Config-Driven UI?
 
-* **Dynamic UI Updates Without Deployments:** Change page layouts, forms, or navigation instantly from the server without waiting for frontend deployments or App Store reviews.
-* **Server-Controlled Business Logic:** Dynamically show/hide fields, reorder sections, or apply validation rules per user role, region, or A/B testing experiment.
-* **Consistency & Code Reusability:** Forces developers to build highly modular, standardized design system components.
+- **Dynamic UI Updates Without Deployments:** Change page layouts, forms, or navigation instantly from the server without waiting for frontend deployments or App Store reviews.
+- **Server-Controlled Business Logic:** Dynamically show/hide fields, reorder sections, or apply validation rules per user role, region, or A/B testing experiment.
+- **Consistency & Code Reusability:** Forces developers to build highly modular, standardized design system components.
 
 ---
 
@@ -62,21 +62,22 @@ Forms are the most common application of config-driven UIs.
     }
   ]
 }
-
 ```
 
 ### 2. Component Implementation in React
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 // A. Individual Form Field Components
 const TextInput = ({ label, value, onChange, placeholder, required }) => (
   <div className="field-group">
-    <label>{label} {required && '*'}</label>
+    <label>
+      {label} {required && "*"}
+    </label>
     <input
       type="text"
-      value={value || ''}
+      value={value || ""}
       placeholder={placeholder}
       onChange={(e) => onChange(e.target.value)}
     />
@@ -86,9 +87,11 @@ const TextInput = ({ label, value, onChange, placeholder, required }) => (
 const SelectInput = ({ label, value, onChange, options }) => (
   <div className="field-group">
     <label>{label}</label>
-    <select value={value || ''} onChange={(e) => onChange(e.target.value)}>
+    <select value={value || ""} onChange={(e) => onChange(e.target.value)}>
       {options.map((opt) => (
-        <option key={opt} value={opt}>{opt}</option>
+        <option key={opt} value={opt}>
+          {opt}
+        </option>
       ))}
     </select>
   </div>
@@ -119,7 +122,7 @@ export function ConfigDrivenForm({ schema }) {
   const [formData, setFormData] = useState(() => {
     const initial = {};
     schema.fields.forEach((field) => {
-      initial[field.id] = field.defaultValue ?? '';
+      initial[field.id] = field.defaultValue ?? "";
     });
     return initial;
   });
@@ -130,7 +133,7 @@ export function ConfigDrivenForm({ schema }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Submitted Payload:', formData);
+    console.log("Submitted Payload:", formData);
   };
 
   return (
@@ -153,7 +156,6 @@ export function ConfigDrivenForm({ schema }) {
     </form>
   );
 }
-
 ```
 
 ---
@@ -193,26 +195,35 @@ E-commerce apps (like Amazon or Swiggy) use config-driven UI to dynamically swap
     }
   }
 ]
-
 ```
 
 ### 2. Component Renderer Engine
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 // Base Components
 const HeroBanner = ({ imageUrl, title }) => (
-  <div className="hero"><img src={imageUrl} alt={title} /><h1>{title}</h1></div>
+  <div className="hero">
+    <img src={imageUrl} alt={title} />
+    <h1>{title}</h1>
+  </div>
 );
 
 const ProductCarousel = ({ title, category }) => (
-  <div className="carousel"><h3>{title} ({category})</h3>{/* Carousel items */}</div>
+  <div className="carousel">
+    <h3>
+      {title} ({category})
+    </h3>
+    {/* Carousel items */}
+  </div>
 );
 
 const PromoGrid = ({ items, columns }) => (
   <div className={`grid cols-${columns}`}>
-    {items.map((item, idx) => <div key={idx}>{item.title}</div>)}
+    {items.map((item, idx) => (
+      <div key={idx}>{item.title}</div>
+    ))}
   </div>
 );
 
@@ -236,7 +247,6 @@ export function ServerDrivenHomePage({ layoutConfig }) {
     </main>
   );
 }
-
 ```
 
 ---
@@ -254,39 +264,49 @@ Config-driven UI can also render nested hierarchical structures like dashboards 
   "children": [
     {
       "type": "SIDEBAR",
-      "props": { "width": "250px", "links": ["Overview", "Analytics", "Settings"] }
+      "props": {
+        "width": "250px",
+        "links": ["Overview", "Analytics", "Settings"]
+      }
     },
     {
       "type": "CONTAINER",
       "props": { "direction": "column" },
       "children": [
         { "type": "HEADER", "props": { "title": "Analytics Dashboard" } },
-        { "type": "METRIC_CARD", "props": { "label": "Total Revenue", "value": "$45,200" } }
+        {
+          "type": "METRIC_CARD",
+          "props": { "label": "Total Revenue", "value": "$45,200" }
+        }
       ]
     }
   ]
 }
-
 ```
 
 ### 2. Recursive Renderer Implementation
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 const Sidebar = ({ width, links }) => (
   <aside style={{ width }}>
-    {links.map((l) => <div key={l}>{l}</div>)}
+    {links.map((l) => (
+      <div key={l}>{l}</div>
+    ))}
   </aside>
 );
 
 const Header = ({ title }) => <h1>{title}</h1>;
 const MetricCard = ({ label, value }) => (
-  <div className="card"><h4>{label}</h4><p>{value}</p></div>
+  <div className="card">
+    <h4>{label}</h4>
+    <p>{value}</p>
+  </div>
 );
 
 const Container = ({ direction, children }) => (
-  <div style={{ display: 'flex', flexDirection: direction }}>{children}</div>
+  <div style={{ display: "flex", flexDirection: direction }}>{children}</div>
 );
 
 const REGISTRY = {
@@ -310,7 +330,6 @@ export function RecursiveUIEngine({ node }) {
 
   return <Component {...node.props}>{renderedChildren}</Component>;
 }
-
 ```
 
 ---
@@ -331,7 +350,7 @@ Handling **conditional rendering** and **lazy loading** in a Config-Driven UI sy
 
 ## 1. Handling Conditional Rendering Logic
 
-Conditional logic in a config-driven UI allows fields or sections to dynamically show, hide, or alter properties based on user interactions (e.g., *Show "Passport Number" only if "Nationality" is NOT "Domestic"*).
+Conditional logic in a config-driven UI allows fields or sections to dynamically show, hide, or alter properties based on user interactions (e.g., _Show "Passport Number" only if "Nationality" is NOT "Domestic"_).
 
 ### Step A: Define Expression Rules in JSON
 
@@ -359,7 +378,6 @@ Store conditions as declarative JSON rules using a JSON Rule Specification (like
     }
   ]
 }
-
 ```
 
 ### Step B: Build an Evaluator Engine
@@ -368,7 +386,11 @@ Implement a deterministic condition evaluator function to check state against co
 
 ```typescript
 // evaluator.ts
-export type RuleOperator = 'EQUALS' | 'NOT_EQUALS' | 'CONTAINS' | 'GREATER_THAN';
+export type RuleOperator =
+  | "EQUALS"
+  | "NOT_EQUALS"
+  | "CONTAINS"
+  | "GREATER_THAN";
 
 export interface ConditionRule {
   field: string;
@@ -378,39 +400,43 @@ export interface ConditionRule {
 
 export function evaluateCondition(
   condition: ConditionRule | undefined,
-  formData: Record<string, any>
+  formData: Record<string, any>,
 ): boolean {
   if (!condition) return true; // Default to visible if no condition specified
 
   const targetValue = formData[condition.field];
 
   switch (condition.operator) {
-    case 'EQUALS':
+    case "EQUALS":
       return targetValue === condition.value;
-    case 'NOT_EQUALS':
+    case "NOT_EQUALS":
       return targetValue !== condition.value;
-    case 'CONTAINS':
-      return Array.isArray(targetValue) && targetValue.includes(condition.value);
-    case 'GREATER_THAN':
+    case "CONTAINS":
+      return (
+        Array.isArray(targetValue) && targetValue.includes(condition.value)
+      );
+    case "GREATER_THAN":
       return Number(targetValue) > Number(condition.value);
     default:
       return true;
   }
 }
-
 ```
 
 ### Step C: Integrate Evaluator in Component Renderer
 
 Evaluate the condition inside the render loop before rendering the component.
 
-```jsx
+```js
 export function ConfigFormRenderer({ schema, formData, onChange }) {
   return (
     <form>
       {schema.fields.map((field) => {
         // 1. Evaluate condition against current form state
-        const isVisible = evaluateCondition(field.conditions?.visible, formData);
+        const isVisible = evaluateCondition(
+          field.conditions?.visible,
+          formData,
+        );
 
         // 2. Skip rendering if condition resolves to false
         if (!isVisible) return null;
@@ -428,7 +454,6 @@ export function ConfigFormRenderer({ schema, formData, onChange }) {
     </form>
   );
 }
-
 ```
 
 ---
@@ -441,29 +466,28 @@ A common risk with Config-Driven UIs is importing **every possible component** i
 
 Use `React.lazy()` and dynamic `import()` statements to define the registry.
 
-```jsx
+```js
 // registry.js
-import React from 'react';
+import React from "react";
 
 // Maps string keys to dynamic import functions
 export const LAZY_REGISTRY = {
-  text: React.lazy(() => import('./components/TextInput')),
-  select: React.lazy(() => import('./components/SelectInput')),
-  checkbox: React.lazy(() => import('./components/CheckboxInput')),
-  richText: React.lazy(() => import('./components/RichTextEditor')), // Heavy component loaded on demand
-  chart: React.lazy(() => import('./components/AnalyticsChart')), // Heavy D3/Chart.js component
+  text: React.lazy(() => import("./components/TextInput")),
+  select: React.lazy(() => import("./components/SelectInput")),
+  checkbox: React.lazy(() => import("./components/CheckboxInput")),
+  richText: React.lazy(() => import("./components/RichTextEditor")), // Heavy component loaded on demand
+  chart: React.lazy(() => import("./components/AnalyticsChart")), // Heavy D3/Chart.js component
 };
-
 ```
 
 ### Step B: Wrap Dynamic Renders in `React.Suspense`
 
 Wrap the renderer engine with `<React.Suspense>` and provide a fallback loading UI.
 
-```jsx
+```js
 // LazyRenderer.jsx
-import React, { Suspense } from 'react';
-import { LAZY_REGISTRY } from './registry';
+import React, { Suspense } from "react";
+import { LAZY_REGISTRY } from "./registry";
 
 export function ConfigDrivenLazyRenderer({ schema }) {
   return (
@@ -472,7 +496,9 @@ export function ConfigDrivenLazyRenderer({ schema }) {
         const DynamicComponent = LAZY_REGISTRY[section.type];
 
         if (!DynamicComponent) {
-          console.warn(`Component type "${section.type}" not found in registry.`);
+          console.warn(
+            `Component type "${section.type}" not found in registry.`,
+          );
           return null;
         }
 
@@ -488,9 +514,13 @@ export function ConfigDrivenLazyRenderer({ schema }) {
 
 // Fallback loader while chunk downloads
 function ComponentSkeleton() {
-  return <div className="skeleton-loader" style={{ height: '40px', background: '#eee' }} />;
+  return (
+    <div
+      className="skeleton-loader"
+      style={{ height: "40px", background: "#eee" }}
+    />
+  );
 }
-
 ```
 
 ---
@@ -499,22 +529,23 @@ function ComponentSkeleton() {
 
 Here is a complete production pattern combining **Condition Evaluation**, **Lazy Loading**, and **Fallback Loading States**.
 
-```jsx
-import React, { useState, Suspense } from 'react';
+```js
+import React, { useState, Suspense } from "react";
 
 // 1. Lazy-loaded component registry
 const REGISTRY = {
-  text: React.lazy(() => import('./fields/TextInput')),
-  textarea: React.lazy(() => import('./fields/TextAreaInput')),
-  select: React.lazy(() => import('./fields/SelectInput')),
+  text: React.lazy(() => import("./fields/TextInput")),
+  textarea: React.lazy(() => import("./fields/TextAreaInput")),
+  select: React.lazy(() => import("./fields/SelectInput")),
 };
 
 // 2. Condition evaluator function
 function isConditionMet(condition, state) {
   if (!condition) return true;
   const fieldValue = state[condition.field];
-  if (condition.operator === 'EQUALS') return fieldValue === condition.value;
-  if (condition.operator === 'NOT_EMPTY') return !!fieldValue && fieldValue.length > 0;
+  if (condition.operator === "EQUALS") return fieldValue === condition.value;
+  if (condition.operator === "NOT_EMPTY")
+    return !!fieldValue && fieldValue.length > 0;
   return true;
 }
 
@@ -539,7 +570,10 @@ export function AdvancedConfigRenderer({ config }) {
 
         // C. Render with Suspense
         return (
-          <Suspense key={field.id} fallback={<div className="field-loader">Loading field...</div>}>
+          <Suspense
+            key={field.id}
+            fallback={<div className="field-loader">Loading field...</div>}
+          >
             <Component
               {...field}
               value={formState[field.id]}
@@ -551,7 +585,6 @@ export function AdvancedConfigRenderer({ config }) {
     </form>
   );
 }
-
 ```
 
 ---
@@ -631,7 +664,6 @@ Rather than passing raw code like `"onClick": () => alert('Hi')`, express action
     ]
   }
 }
-
 ```
 
 ---
@@ -642,9 +674,9 @@ Create an **Action Registry** containing pre-defined, safe JavaScript handlers. 
 
 ```typescript
 // actionRegistry.ts
-import { navigateTo } from './navigationService';
-import { showToast } from './toastService';
-import { apiRequest } from './apiService';
+import { navigateTo } from "./navigationService";
+import { showToast } from "./toastService";
+import { apiRequest } from "./apiService";
 
 export interface ActionDescriptor {
   action: string;
@@ -668,7 +700,9 @@ const ACTION_REGISTRY: Record<
 
   // API Call Handler
   TRIGGER_API: async (payload, context) => {
-    const dataToSend = payload.includeFormData ? context.formData : payload.data;
+    const dataToSend = payload.includeFormData
+      ? context.formData
+      : payload.data;
     await apiRequest(payload.endpoint, payload.method, dataToSend);
   },
 
@@ -686,7 +720,7 @@ const ACTION_REGISTRY: Record<
 // 2. Safe Action Executor Engine
 export async function executeActions(
   actions: ActionDescriptor[] | undefined,
-  context: Record<string, any> = {}
+  context: Record<string, any> = {},
 ) {
   if (!actions || !Array.isArray(actions)) return;
 
@@ -701,11 +735,12 @@ export async function executeActions(
         break; // Stop action pipeline on error
       }
     } else {
-      console.warn(`Unauthorized or unknown action type: "${actionItem.action}"`);
+      console.warn(
+        `Unauthorized or unknown action type: "${actionItem.action}"`,
+      );
     }
   }
 }
-
 ```
 
 ---
@@ -714,10 +749,10 @@ export async function executeActions(
 
 Pass event handlers down to your registered UI components.
 
-```jsx
+```js
 // ButtonComponent.jsx
-import React from 'react';
-import { executeActions } from './actionRegistry';
+import React from "react";
+import { executeActions } from "./actionRegistry";
 
 export function ConfigButton({ props, events, context }) {
   const handleClick = () => {
@@ -733,7 +768,6 @@ export function ConfigButton({ props, events, context }) {
     </button>
   );
 }
-
 ```
 
 ---
@@ -749,7 +783,7 @@ Implement a simple **Template Variable Resolver** to replace string placeholders
 
 export function resolvePayloadVariables(
   payload: Record<string, any>,
-  stateContext: Record<string, any>
+  stateContext: Record<string, any>,
 ): Record<string, any> {
   const resolved = { ...payload };
 
@@ -757,15 +791,14 @@ export function resolvePayloadVariables(
     const val = resolved[key];
 
     // If payload value is a string placeholder like "$state.email"
-    if (typeof val === 'string' && val.startsWith('$state.')) {
-      const stateKey = val.replace('$state.', '');
+    if (typeof val === "string" && val.startsWith("$state.")) {
+      const stateKey = val.replace("$state.", "");
       resolved[key] = stateContext[stateKey];
     }
   }
 
   return resolved;
 }
-
 ```
 
 ### Example Usage in Executor
@@ -774,9 +807,12 @@ export function resolvePayloadVariables(
 TRIGGER_API: async (payload, context) => {
   // Dynamically resolve values from form state before firing API request
   const resolvedPayload = resolvePayloadVariables(payload, context.formData);
-  await apiRequest(resolvedPayload.endpoint, resolvedPayload.method, resolvedPayload);
-}
-
+  await apiRequest(
+    resolvedPayload.endpoint,
+    resolvedPayload.method,
+    resolvedPayload,
+  );
+};
 ```
 
 ---
@@ -812,7 +848,10 @@ Extend your component JSON schema with a `validation` object containing declarat
       "validation": {
         "required": "Username is required",
         "minLength": { "value": 3, "message": "Must be at least 3 characters" },
-        "regex": { "pattern": "^[a-zA-Z0-9_]+$", "message": "Only letters, numbers, and underscores allowed" }
+        "regex": {
+          "pattern": "^[a-zA-Z0-9_]+$",
+          "message": "Only letters, numbers, and underscores allowed"
+        }
       }
     },
     {
@@ -834,7 +873,6 @@ Extend your component JSON schema with a `validation` object containing declarat
     }
   ]
 }
-
 ```
 
 ---
@@ -846,7 +884,7 @@ Zod is ideal for type-safe validation and pairs cleanly with `react-hook-form` v
 ### Step 1: Zod Schema Factory (`zodBuilder.ts`)
 
 ```typescript
-import { z, ZodSchema } from 'zod';
+import { z, ZodSchema } from "zod";
 
 export interface ValidationRule {
   required?: string | boolean;
@@ -860,7 +898,7 @@ export interface ValidationRule {
 
 export interface FieldConfig {
   id: string;
-  type: 'text' | 'number' | 'checkbox' | 'select';
+  type: "text" | "number" | "checkbox" | "select";
   validation?: ValidationRule;
 }
 
@@ -873,9 +911,9 @@ export function buildZodSchema(fields: FieldConfig[]): z.ZodObject<any> {
     // 1. Base Zod Type Selection
     let validator: any;
 
-    if (field.type === 'number') {
-      validator = z.number({ invalid_type_error: 'Must be a number' });
-    } else if (field.type === 'checkbox') {
+    if (field.type === "number") {
+      validator = z.number({ invalid_type_error: "Must be a number" });
+    } else if (field.type === "checkbox") {
       validator = z.boolean();
     } else {
       validator = z.string();
@@ -884,24 +922,34 @@ export function buildZodSchema(fields: FieldConfig[]): z.ZodObject<any> {
     // 2. Chain Rules Dynamic Parser
     if (rules) {
       // String/Text Specific Validations
-      if (typeof validator === 'object' && 'min' in validator) {
+      if (typeof validator === "object" && "min" in validator) {
         if (rules.minLength) {
-          validator = validator.min(rules.minLength.value, rules.minLength.message);
+          validator = validator.min(
+            rules.minLength.value,
+            rules.minLength.message,
+          );
         }
         if (rules.maxLength) {
-          validator = validator.max(rules.maxLength.value, rules.maxLength.message);
+          validator = validator.max(
+            rules.maxLength.value,
+            rules.maxLength.message,
+          );
         }
         if (rules.email) {
-          const message = typeof rules.email === 'string' ? rules.email : 'Invalid email';
+          const message =
+            typeof rules.email === "string" ? rules.email : "Invalid email";
           validator = validator.email(message);
         }
         if (rules.regex) {
-          validator = validator.regex(new RegExp(rules.regex.pattern), rules.regex.message);
+          validator = validator.regex(
+            new RegExp(rules.regex.pattern),
+            rules.regex.message,
+          );
         }
       }
 
       // Numeric Validations
-      if (field.type === 'number') {
+      if (field.type === "number") {
         if (rules.min) {
           validator = validator.min(rules.min.value, rules.min.message);
         }
@@ -912,8 +960,11 @@ export function buildZodSchema(fields: FieldConfig[]): z.ZodObject<any> {
 
       // Required vs Optional
       if (rules.required) {
-        const reqMessage = typeof rules.required === 'string' ? rules.required : 'Field is required';
-        if (field.type === 'string') {
+        const reqMessage =
+          typeof rules.required === "string"
+            ? rules.required
+            : "Field is required";
+        if (field.type === "string") {
           validator = validator.min(1, reqMessage);
         }
       } else {
@@ -928,7 +979,6 @@ export function buildZodSchema(fields: FieldConfig[]): z.ZodObject<any> {
 
   return z.object(shape);
 }
-
 ```
 
 ---
@@ -938,7 +988,7 @@ export function buildZodSchema(fields: FieldConfig[]): z.ZodObject<any> {
 If your team uses Yup, the factory pattern is nearly identical:
 
 ```typescript
-import * as yup from 'yup';
+import * as yup from "yup";
 
 export function buildYupSchema(fields: FieldConfig[]) {
   const shape: Record<string, yup.AnySchema> = {};
@@ -947,9 +997,9 @@ export function buildYupSchema(fields: FieldConfig[]) {
     const rules = field.validation;
     let validator: yup.AnySchema;
 
-    if (field.type === 'number') {
-      validator = yup.number().typeError('Must be a number');
-    } else if (field.type === 'checkbox') {
+    if (field.type === "number") {
+      validator = yup.number().typeError("Must be a number");
+    } else if (field.type === "checkbox") {
       validator = yup.boolean();
     } else {
       validator = yup.string();
@@ -957,20 +1007,25 @@ export function buildYupSchema(fields: FieldConfig[]) {
 
     if (rules) {
       if (rules.required) {
-        const msg = typeof rules.required === 'string' ? rules.required : 'Required';
+        const msg =
+          typeof rules.required === "string" ? rules.required : "Required";
         validator = validator.required(msg);
       }
-      if (rules.minLength && 'min' in validator) {
-        validator = (validator as yup.StringSchema).min(rules.minLength.value, rules.minLength.message);
+      if (rules.minLength && "min" in validator) {
+        validator = (validator as yup.StringSchema).min(
+          rules.minLength.value,
+          rules.minLength.message,
+        );
       }
-      if (rules.email && 'email' in validator) {
-        const msg = typeof rules.email === 'string' ? rules.email : 'Invalid email';
+      if (rules.email && "email" in validator) {
+        const msg =
+          typeof rules.email === "string" ? rules.email : "Invalid email";
         validator = (validator as yup.StringSchema).email(msg);
       }
-      if (rules.regex && 'matches' in validator) {
+      if (rules.regex && "matches" in validator) {
         validator = (validator as yup.StringSchema).matches(
           new RegExp(rules.regex.pattern),
-          rules.regex.message
+          rules.regex.message,
         );
       }
     }
@@ -980,7 +1035,6 @@ export function buildYupSchema(fields: FieldConfig[]) {
 
   return yup.object().shape(shape);
 }
-
 ```
 
 ---
@@ -989,11 +1043,11 @@ export function buildYupSchema(fields: FieldConfig[]) {
 
 Using `useMemo` prevents rebuilds of the Zod/Yup validation schema on every render. Re-evaluate the schema only when the dynamic form config structure changes.
 
-```tsx
-import React, { useMemo } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { buildZodSchema, FieldConfig } from './zodBuilder';
+```js
+import React, { useMemo } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { buildZodSchema, FieldConfig } from "./zodBuilder";
 
 interface DynamicFormProps {
   config: {
@@ -1015,31 +1069,31 @@ export function ConfigDrivenForm({ config, onSubmit }: DynamicFormProps) {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(validationSchema),
-    mode: 'onBlur', // Validate on blur
+    mode: "onBlur", // Validate on blur
   });
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       {config.fields.map((field) => (
-        <div key={field.id} style={{ marginBottom: '16px' }}>
-          <label style={{ display: 'block', marginBottom: '4px' }}>
+        <div key={field.id} style={{ marginBottom: "16px" }}>
+          <label style={{ display: "block", marginBottom: "4px" }}>
             {field.label}
           </label>
-          
+
           <input
             type={field.type}
             {...register(field.id, {
-              valueAsNumber: field.type === 'number',
+              valueAsNumber: field.type === "number",
             })}
             style={{
-              padding: '8px',
-              borderColor: errors[field.id] ? 'red' : '#ccc',
+              padding: "8px",
+              borderColor: errors[field.id] ? "red" : "#ccc",
             }}
           />
 
           {/* Render Validation Error Message */}
           {errors[field.id] && (
-            <span style={{ color: 'red', fontSize: '12px', display: 'block' }}>
+            <span style={{ color: "red", fontSize: "12px", display: "block" }}>
               {errors[field.id]?.message as string}
             </span>
           )}
@@ -1050,14 +1104,13 @@ export function ConfigDrivenForm({ config, onSubmit }: DynamicFormProps) {
     </form>
   );
 }
-
 ```
 
 ---
 
 ## 5. Handling Dependent / Cross-Field Validation
 
-For advanced scenarios like *“Confirm Password must match Password”* or *“End Date must be after Start Date”*, add custom refinement rules in JSON:
+For advanced scenarios like _“Confirm Password must match Password”_ or _“End Date must be after Start Date”_, add custom refinement rules in JSON:
 
 ### Extended JSON Config
 
@@ -1070,7 +1123,6 @@ For advanced scenarios like *“Confirm Password must match Password”* or *“
     "sameAs": { "targetField": "password", "message": "Passwords do not match" }
   }
 }
-
 ```
 
 ### Extending Zod Factory with `.refine()`
@@ -1092,7 +1144,6 @@ export function buildZodSchemaWithRefinements(fields: FieldConfig[]) {
 
   return schema;
 }
-
 ```
 
 ---

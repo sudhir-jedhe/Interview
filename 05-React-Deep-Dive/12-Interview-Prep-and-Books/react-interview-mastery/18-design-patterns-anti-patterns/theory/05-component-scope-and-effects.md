@@ -8,7 +8,7 @@ The fix is decomposition: extract data-fetching into a custom hook, break the JS
 
 ## Overusing useEffect for derivable values
 
-```jsx
+```js
 // Before — unnecessary effect + extra render
 useEffect(() => {
   setFullName(`${firstName} ${lastName}`);
@@ -18,7 +18,7 @@ useEffect(() => {
 const fullName = `${firstName} ${lastName}`;
 ```
 
-If a value can be computed directly from existing props/state during render, an effect just adds a redundant render cycle and a chance for the value to be briefly stale/wrong before the effect catches up. `useEffect` should be reserved for synchronizing with something genuinely *outside* React (the DOM, a subscription, a network request) — not for keeping two pieces of React state consistent with each other.
+If a value can be computed directly from existing props/state during render, an effect just adds a redundant render cycle and a chance for the value to be briefly stale/wrong before the effect catches up. `useEffect` should be reserved for synchronizing with something genuinely _outside_ React (the DOM, a subscription, a network request) — not for keeping two pieces of React state consistent with each other.
 
 ## Fetching in every component
 
@@ -28,4 +28,4 @@ Fix it by lifting the fetch to a shared ancestor and passing data down, or by in
 
 ## Why these three are grouped together
 
-Each is a variant of the same underlying mistake: doing work (fetching, deriving, or rendering) at the wrong scope. An oversized component does too much at the component level; an unnecessary effect does derivation at the wrong *time* (after render instead of during it); redundant fetching does data-loading at the wrong *place* (every leaf instead of a shared ancestor or cache). Recognizing "is this the right scope for this work?" is the general skill interviewers are probing for across all three.
+Each is a variant of the same underlying mistake: doing work (fetching, deriving, or rendering) at the wrong scope. An oversized component does too much at the component level; an unnecessary effect does derivation at the wrong _time_ (after render instead of during it); redundant fetching does data-loading at the wrong _place_ (every leaf instead of a shared ancestor or cache). Recognizing "is this the right scope for this work?" is the general skill interviewers are probing for across all three.

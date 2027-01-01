@@ -155,7 +155,7 @@ function foo() {
 
 Understanding the execution context is essential for mastering JavaScript, as it influences scope, closures, and the value of `this`.
 
-**************************
+---
 
 # **2.8.1 Execution Context in JavaScript – Senior JavaScript Interview Preparation**
 
@@ -575,11 +575,13 @@ First completed
 1. **Global context**
 
    `Global`
+
 2. **first() invoked**
 
    `first()`
 
    `Global`
+
 3. **second() invoked**
 
    `second()`
@@ -587,6 +589,7 @@ First completed
    `first()`
 
    `Global`
+
 4. **third() invoked**
 
    `third()`
@@ -596,12 +599,15 @@ First completed
    `first()`
 
    `Global`
+
 5. **third() returns**
 
    `third()` is popped from the stack.
+
 6. **second() returns**
 
    `second()` is popped from the stack.
+
 7. **first() returns**
 
    `first()` is popped. The global context remains.
@@ -791,7 +797,7 @@ const user = {
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet(); // Sudhir
@@ -814,7 +820,7 @@ const user = {
 
   greet: () => {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet(); // Does not refer to user.name
@@ -828,21 +834,17 @@ Understanding execution contexts helps explain how React function components exe
 
 Consider:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = React.useState(0);
 
   function increment() {
-    setCount(previous => previous + 1);
+    setCount((previous) => previous + 1);
   }
 
   console.log("Component executed");
 
-  return (
-    <button onClick={increment}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={increment}>Count: {count}</button>;
 }
 ```
 
@@ -888,7 +890,7 @@ Important interview distinction:
 
 ### **Real-world stale closure example**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = React.useState(0);
 
@@ -902,13 +904,9 @@ function Counter() {
     <div>
       <p>{count}</p>
 
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
 
-      <button onClick={incrementLater}>
-        Log after 2 seconds
-      </button>
+      <button onClick={incrementLater}>Log after 2 seconds</button>
     </div>
   );
 }
@@ -1009,8 +1007,8 @@ Try answering these before revealing the answers.
 var a = 10;\
 \
 function test() {\
-  var a = 20;\
-  console.log(a);\
+ var a = 20;\
+ console.log(a);\
 }\
 \
 test();\
@@ -1031,13 +1029,13 @@ The function has its own local a binding. The global a remains 10.
 **Question 2. What is the output?**
 
 function first() {\
-  console.log('A');\
-  second();\
-  console.log('C');\
+ console.log('A');\
+ second();\
+ console.log('C');\
 }\
 \
 function second() {\
-  console.log('B');\
+ console.log('B');\
 }\
 \
 first();
@@ -1057,10 +1055,10 @@ second() runs synchronously between the two log statements in first().
 **Question 3. What is the output?**
 
 function outer() {\
-  let value = 10;\
-  return function inner() {\
-    console.log(value);\
-  };\
+ let value = 10;\
+ return function inner() {\
+ console.log(value);\
+ };\
 }\
 \
 const fn = outer();\
@@ -1584,7 +1582,7 @@ It works in modern browsers and Node.js.
 ```js
 globalThis.appConfig = {
   environment: "development",
-  version: "1.0.0"
+  version: "1.0.0",
 };
 
 console.log(globalThis.appConfig.environment);
@@ -1664,7 +1662,7 @@ const user = {
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet();
@@ -1686,7 +1684,7 @@ const user = {
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 const greetFunction = user.greet;
@@ -1716,10 +1714,10 @@ function greet() {
 }
 
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
-greet.call(user); 
+greet.call(user);
 // Sudhir
 
 greet.apply(user);
@@ -1775,7 +1773,7 @@ const user = {
     };
 
     inner();
-  }
+  },
 };
 
 user.greet();
@@ -1806,7 +1804,7 @@ const user = {
     }
 
     inner();
-  }
+  },
 };
 
 user.greet();
@@ -1926,7 +1924,7 @@ This can create:
 
 ```js
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 export default user;
@@ -2031,7 +2029,7 @@ const user = {
 
   greet() {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet(); // Sudhir
@@ -2087,7 +2085,7 @@ When the component renders on the server, the environment is Node.js. Node.js do
 
 > **Solution:**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Dashboard() {
@@ -2115,7 +2113,7 @@ For production, also consider subscribing to resize events and cleaning up the l
 
 ```js
 window.currentUser = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 ```
 
@@ -2137,13 +2135,13 @@ Use a global object only when an actual global integration requirement exists, n
 
 Consider a legacy React class component:
 
-```jsx
+```js
 class User extends React.Component {
   constructor(props) {
     super(props);
 
     this.state = {
-      name: "Sudhir"
+      name: "Sudhir",
     };
   }
 
@@ -2152,11 +2150,7 @@ class User extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Click
-      </button>
-    );
+    return <button onClick={this.handleClick}>Click</button>;
   }
 }
 ```
@@ -2226,7 +2220,7 @@ undefined, undefined
 
 ReferenceError
 
- **Correct**
+**Correct**
 
 Top-level var generally creates a window property; let creates a global lexical binding.
 
@@ -2243,7 +2237,7 @@ undefined, false
 
 undefined, true
 
- **Answer: undefined, false**
+**Answer: undefined, false**
 
 Top-level this in an ES module is undefined.
 
@@ -2260,7 +2254,7 @@ false, true
 
 false, false
 
- **Correct**
+**Correct**
 
 CommonJS top-level this initially refers to module.exports, not the global object.
 
@@ -2269,7 +2263,7 @@ CommonJS top-level this initially refers to module.exports, not the global objec
 'use strict';\
 \
 function test() {\
-  console.log(this);\
+ console.log(this);\
 }\
 \
 test();
@@ -2282,7 +2276,7 @@ undefined
 
 null
 
- **Answer: undefined**
+**Answer: undefined**
 
 A standalone regular function call in strict mode has undefined as its this value.
 
@@ -2300,7 +2294,7 @@ null
 
 ReferenceError
 
- **Answer: undefined**
+**Answer: undefined**
 
 The top-level var is local to the CommonJS module wrapper.
 

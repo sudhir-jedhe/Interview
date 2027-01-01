@@ -1,6 +1,6 @@
 Here is a production-ready `useOnClickOutside` hook that supports multiple ref targets, touch devices, and custom event types (`mousedown`, `pointerdown`, or `touchstart`).
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 /**
@@ -45,7 +45,6 @@ export function useOnClickOutside(ref, handler, eventType = "pointerdown") {
     };
   }, [ref, eventType]);
 }
-
 ```
 
 ---
@@ -54,7 +53,7 @@ export function useOnClickOutside(ref, handler, eventType = "pointerdown") {
 
 #### 1. Standard Modal / Dropdown
 
-```jsx
+```js
 import { useState, useRef } from "react";
 
 function Popover() {
@@ -86,12 +85,11 @@ function Popover() {
     </div>
   );
 }
-
 ```
 
 #### 2. Multi-Ref Ignore (Trigger Button + Portal Dropdown)
 
-```jsx
+```js
 import { useState, useRef } from "react";
 
 function MultiRefDropdown() {
@@ -120,14 +118,13 @@ function MultiRefDropdown() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Multi-Ref Support:** Accepts either a single `ref` or an array of `refs` (`[buttonRef, menuRef]`). This avoids the common bug where clicking a trigger button toggles a menu off and immediately back on.
-* **Modern `pointerdown` Default:** Uses `pointerdown` for fast response across desktop mouse, mobile touch, and pen/stylus interactions.
-* **Ref-Stabilized Handler:** Captures the callback in `handlerRef` to eliminate unnecessary removing and re-attaching of DOM event listeners when parent components re-render.
-* **SSR Safe:** Guards against server-side rendering execution.
+- **Multi-Ref Support:** Accepts either a single `ref` or an array of `refs` (`[buttonRef, menuRef]`). This avoids the common bug where clicking a trigger button toggles a menu off and immediately back on.
+- **Modern `pointerdown` Default:** Uses `pointerdown` for fast response across desktop mouse, mobile touch, and pen/stylus interactions.
+- **Ref-Stabilized Handler:** Captures the callback in `handlerRef` to eliminate unnecessary removing and re-attaching of DOM event listeners when parent components re-render.
+- **SSR Safe:** Guards against server-side rendering execution.

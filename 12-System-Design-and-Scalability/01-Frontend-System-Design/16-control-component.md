@@ -24,13 +24,13 @@ Imagine two users editing the same banking customer profile.
 
 ### **3. React example**
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 function SharedForm({ socket }) {
   const [formData, setFormData] = useState({
     name: "",
-    email: ""
+    email: "",
   });
 
   // Receive updates from other users
@@ -52,7 +52,7 @@ function SharedForm({ socket }) {
 
     const updatedData = {
       ...formData,
-      [name]: value
+      [name]: value,
     };
 
     setFormData(updatedData);
@@ -79,7 +79,7 @@ function SharedForm({ socket }) {
 }
 ```
 
-*This is a simplified illustration. A production implementation needs field-level updates, sender identification, conflict resolution, and protection against broadcasting an update back to its sender.*
+_This is a simplified illustration. A production implementation needs field-level updates, sender identification, conflict resolution, and protection against broadcasting an update back to its sender._
 
 ### **4. Controlled vs Uncontrolled**
 

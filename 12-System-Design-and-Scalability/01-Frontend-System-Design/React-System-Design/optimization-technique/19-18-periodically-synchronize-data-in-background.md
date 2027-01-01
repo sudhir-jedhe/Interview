@@ -18,7 +18,7 @@ Techniques:
 
 ## Example — React Query Background Sync
 
-```jsx
+```js
 useQuery(["messages"], fetchMessages, {
   refetchInterval: 30000,
 });
@@ -35,4 +35,3 @@ Used in:
 - Trading dashboards
 
 ---
-

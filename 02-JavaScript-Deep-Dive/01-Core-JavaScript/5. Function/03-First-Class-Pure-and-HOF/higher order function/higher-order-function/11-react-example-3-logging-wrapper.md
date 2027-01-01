@@ -1,14 +1,9 @@
 # React Example 3: Logging Wrapper
 
-```jsx
+```js
 function withLogger(fn) {
-
   return (...args) => {
-
-    console.log(
-      "Arguments:",
-      args
-    );
+    console.log("Arguments:", args);
 
     return fn(...args);
   };
@@ -18,12 +13,9 @@ function add(a, b) {
   return a + b;
 }
 
-const loggedAdd =
-  withLogger(add);
+const loggedAdd = withLogger(add);
 
-console.log(
-  loggedAdd(10, 20)
-);
+console.log(loggedAdd(10, 20));
 ```
 
 Output:
@@ -33,5 +25,4 @@ Arguments: [10,20]
 30
 ```
 
-***
-
+---

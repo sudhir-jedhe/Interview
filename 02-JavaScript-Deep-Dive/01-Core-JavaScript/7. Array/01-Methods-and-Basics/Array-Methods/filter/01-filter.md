@@ -99,24 +99,19 @@ The `filter()` method creates a **new array** containing only the elements that 
 ## Syntax
 
 ```javascript
-array.filter(
-  (element, index, array) => {
-    return condition;
-  },
-  thisArg
-);
+array.filter((element, index, array) => {
+  return condition;
+}, thisArg);
 ```
 
-***
+---
 
 # How `filter()` Works
 
 ```javascript
 const numbers = [1, 2, 3, 4, 5];
 
-const result = numbers.filter(
-  num => num > 3
-);
+const result = numbers.filter((num) => num > 3);
 
 console.log(result);
 ```
@@ -124,7 +119,7 @@ console.log(result);
 > **Output:**
 
 ```javascript
-[4, 5]
+[4, 5];
 ```
 
 ### Internal Process
@@ -140,25 +135,23 @@ console.log(result);
 Result:
 
 ```javascript
-[4, 5]
+[4, 5];
 ```
 
-***
+---
 
 # Callback Parameters
 
 ```javascript
 const numbers = [10, 20, 30];
 
-numbers.filter(
-  (value, index, array) => {
-    console.log(value);
-    console.log(index);
-    console.log(array);
+numbers.filter((value, index, array) => {
+  console.log(value);
+  console.log(index);
+  console.log(array);
 
-    return value > 15;
-  }
-);
+  return value > 15;
+});
 ```
 
 ### Parameters
@@ -169,18 +162,14 @@ numbers.filter(
 | index     | Current index   |
 | array     | Original array  |
 
-***
+---
 
 # Filter Even Numbers
 
 ```javascript
-const numbers =
-  [1,2,3,4,5,6,7,8,9,10];
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-const evenNumbers =
-  numbers.filter(
-    num => num % 2 === 0
-  );
+const evenNumbers = numbers.filter((num) => num % 2 === 0);
 
 console.log(evenNumbers);
 ```
@@ -188,27 +177,24 @@ console.log(evenNumbers);
 Output:
 
 ```javascript
-[2,4,6,8,10]
+[2, 4, 6, 8, 10];
 ```
 
-***
+---
 
 # Filter Odd Numbers
 
 ```javascript
-const oddNumbers =
-  numbers.filter(
-    num => num % 2 !== 0
-  );
+const oddNumbers = numbers.filter((num) => num % 2 !== 0);
 ```
 
 Output:
 
 ```javascript
-[1,3,5,7,9]
+[1, 3, 5, 7, 9];
 ```
 
-***
+---
 
 # Filter Array of Objects
 
@@ -218,18 +204,15 @@ Very common React interview question.
 const users = [
   {
     id: 1,
-    active: true
+    active: true,
   },
   {
     id: 2,
-    active: false
-  }
+    active: false,
+  },
 ];
 
-const activeUsers =
-  users.filter(
-    user => user.active
-  );
+const activeUsers = users.filter((user) => user.active);
 
 console.log(activeUsers);
 ```
@@ -240,28 +223,21 @@ Output:
 [
   {
     id: 1,
-    active: true
-  }
-]
+    active: true,
+  },
+];
 ```
 
-***
+---
 
 # Remove One Item Using Filter
 
 React Example:
 
 ```javascript
-const users = [
-  { id: 1 },
-  { id: 2 },
-  { id: 3 }
-];
+const users = [{ id: 1 }, { id: 2 }, { id: 3 }];
 
-const updatedUsers =
-  users.filter(
-    user => user.id !== 2
-  );
+const updatedUsers = users.filter((user) => user.id !== 2);
 
 console.log(updatedUsers);
 ```
@@ -269,52 +245,37 @@ console.log(updatedUsers);
 Output:
 
 ```javascript
-[
-  { id: 1 },
-  { id: 3 }
-]
+[{ id: 1 }, { id: 3 }];
 ```
 
 This pattern is extremely common in React state updates.
 
-***
+---
 
 # React State Example
 
 ### Delete User
 
-```jsx
-setUsers(prev =>
-  prev.filter(
-    user => user.id !== id
-  )
-);
+```js
+setUsers((prev) => prev.filter((user) => user.id !== id));
 ```
 
-***
+---
 
 ### Remove Completed Tasks
 
-```jsx
-setTasks(prev =>
-  prev.filter(
-    task => !task.completed
-  )
-);
+```js
+setTasks((prev) => prev.filter((task) => !task.completed));
 ```
 
-***
+---
 
 # Using Index
 
 ```javascript
-const letters =
-  ['a', 'b', 'c', 'd'];
+const letters = ["a", "b", "c", "d"];
 
-const result =
-  letters.filter(
-    (_, index) => index % 2 === 0
-  );
+const result = letters.filter((_, index) => index % 2 === 0);
 
 console.log(result);
 ```
@@ -322,28 +283,23 @@ console.log(result);
 Output:
 
 ```javascript
-['a', 'c']
+["a", "c"];
 ```
 
-***
+---
 
 # Using `thisArg`
 
 ```javascript
-const numbers =
-  [1,2,3,4,5];
+const numbers = [1, 2, 3, 4, 5];
 
 const context = {
-  threshold: 3
+  threshold: 3,
 };
 
-const result =
-  numbers.filter(
-    function(num) {
-      return num > this.threshold;
-    },
-    context
-  );
+const result = numbers.filter(function (num) {
+  return num > this.threshold;
+}, context);
 
 console.log(result);
 ```
@@ -351,20 +307,17 @@ console.log(result);
 Output:
 
 ```javascript
-[4,5]
+[4, 5];
 ```
 
-***
+---
 
 # Filter Does NOT Mutate Original Array
 
 ```javascript
-const numbers = [1,2,3,4];
+const numbers = [1, 2, 3, 4];
 
-const result =
-  numbers.filter(
-    num => num > 2
-  );
+const result = numbers.filter((num) => num > 2);
 
 console.log(numbers);
 console.log(result);
@@ -373,23 +326,17 @@ console.log(result);
 Output:
 
 ```javascript
-[1,2,3,4]
-
-[3,4]
+[1, 2, 3, 4][(3, 4)];
 ```
 
 ✅ Original array unchanged
 
-***
+---
 
 # Empty Array Result
 
 ```javascript
-const result =
-  [1,2,3]
-    .filter(
-      x => x > 10
-    );
+const result = [1, 2, 3].filter((x) => x > 10);
 
 console.log(result);
 ```
@@ -397,18 +344,15 @@ console.log(result);
 Output:
 
 ```javascript
-[]
+[];
 ```
 
-***
+---
 
 # Chaining with map()
 
 ```javascript
-const result =
-  [1,2,3,4,5]
-    .filter(x => x % 2 === 0)
-    .map(x => x * 10);
+const result = [1, 2, 3, 4, 5].filter((x) => x % 2 === 0).map((x) => x * 10);
 
 console.log(result);
 ```
@@ -416,24 +360,21 @@ console.log(result);
 Output:
 
 ```javascript
-[20,40]
+[20, 40];
 ```
 
-***
+---
 
 # Custom Filter Polyfill
 
 Interview favourite.
 
 ```javascript
-function customFilter(
-  arr,
-  callback
-) {
+function customFilter(arr, callback) {
   const result = [];
 
-  for(let i = 0; i < arr.length; i++) {
-    if(callback(arr[i], i, arr)) {
+  for (let i = 0; i < arr.length; i++) {
+    if (callback(arr[i], i, arr)) {
       result.push(arr[i]);
     }
   }
@@ -441,21 +382,16 @@ function customFilter(
   return result;
 }
 
-console.log(
-  customFilter(
-    [1,2,3,4],
-    num => num > 2
-  )
-);
+console.log(customFilter([1, 2, 3, 4], (num) => num > 2));
 ```
 
 Output:
 
 ```javascript
-[3,4]
+[3, 4];
 ```
 
-***
+---
 
 # `filter()` vs `find()`
 
@@ -464,54 +400,50 @@ Output:
 Returns all matches.
 
 ```javascript
-const result =
-  [1,2,3,4]
-    .filter(x => x > 2);
+const result = [1, 2, 3, 4].filter((x) => x > 2);
 ```
 
 Output:
 
 ```javascript
-[3,4]
+[3, 4];
 ```
 
-***
+---
 
 ### find()
 
 Returns first match.
 
 ```javascript
-const result =
-  [1,2,3,4]
-    .find(x => x > 2);
+const result = [1, 2, 3, 4].find((x) => x > 2);
 ```
 
 Output:
 
 ```javascript
-3
+3;
 ```
 
-***
+---
 
 # Interview Cheat Sheet
 
 ```javascript
 // Even numbers
-arr.filter(x => x % 2 === 0);
+arr.filter((x) => x % 2 === 0);
 
 // Remove item
-arr.filter(item => item.id !== id);
+arr.filter((item) => item.id !== id);
 
 // Active users
-users.filter(user => user.active);
+users.filter((user) => user.active);
 
 // First match
-arr.find(x => x > 5);
+arr.find((x) => x > 5);
 
 // Transform
-arr.map(x => x * 2);
+arr.map((x) => x * 2);
 ```
 
 ## Senior React Interview One-Liner
@@ -527,41 +459,33 @@ arr.map(x => x * 2);
 - Show active/inactive records
 - Implement Todo delete functionality
 
-***
+---
 
 # Example 1: Remove User from State
 
 ### State
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function App() {
   const [users, setUsers] = useState([
     { id: 1, name: "Sudhir" },
     { id: 2, name: "John" },
-    { id: 3, name: "Mike" }
+    { id: 3, name: "Mike" },
   ]);
 
   const deleteUser = (id) => {
-    setUsers(prev =>
-      prev.filter(user => user.id !== id)
-    );
+    setUsers((prev) => prev.filter((user) => user.id !== id));
   };
 
   return (
     <div>
-      {users.map(user => (
+      {users.map((user) => (
         <div key={user.id}>
           {user.name}
 
-          <button
-            onClick={() =>
-              deleteUser(user.id)
-            }
-          >
-            Delete
-          </button>
+          <button onClick={() => deleteUser(user.id)}>Delete</button>
         </div>
       ))}
     </div>
@@ -575,8 +499,8 @@ export default function App() {
 [
   { id: 1, name: "Sudhir" },
   { id: 2, name: "John" },
-  { id: 3, name: "Mike" }
-]
+  { id: 3, name: "Mike" },
+];
 ```
 
 Delete:
@@ -590,49 +514,44 @@ deleteUser(2);
 ```javascript
 [
   { id: 1, name: "Sudhir" },
-  { id: 3, name: "Mike" }
-]
+  { id: 3, name: "Mike" },
+];
 ```
 
-***
+---
 
 # Example 2: Filter Active Users
 
 ### State
 
-```jsx
+```js
 const [users] = useState([
   {
     id: 1,
     name: "Sudhir",
-    active: true
+    active: true,
   },
   {
     id: 2,
     name: "John",
-    active: false
-  }
+    active: false,
+  },
 ]);
 ```
 
 ### Filter
 
-```jsx
-const activeUsers =
-  users.filter(
-    user => user.active
-  );
+```js
+const activeUsers = users.filter((user) => user.active);
 ```
 
 ### Render
 
-```jsx
+```js
 return (
   <>
-    {activeUsers.map(user => (
-      <p key={user.id}>
-        {user.name}
-      </p>
+    {activeUsers.map((user) => (
+      <p key={user.id}>{user.name}</p>
     ))}
   </>
 );
@@ -644,51 +563,38 @@ Output:
 Sudhir
 ```
 
-***
+---
 
 # Example 3: Search Functionality
 
 ### State
 
-```jsx
-const [search, setSearch] =
-  useState("");
+```js
+const [search, setSearch] = useState("");
 
 const [users] = useState([
   { id: 1, name: "Sudhir" },
   { id: 2, name: "John" },
-  { id: 3, name: "Mike" }
+  { id: 3, name: "Mike" },
 ]);
 ```
 
 ### Filter
 
-```jsx
-const filteredUsers =
-  users.filter(user =>
-    user.name
-      .toLowerCase()
-      .includes(
-        search.toLowerCase()
-      )
-  );
+```js
+const filteredUsers = users.filter((user) =>
+  user.name.toLowerCase().includes(search.toLowerCase()),
+);
 ```
 
 ### Render
 
-```jsx
+```js
 <>
-  <input
-    value={search}
-    onChange={e =>
-      setSearch(e.target.value)
-    }
-  />
+  <input value={search} onChange={(e) => setSearch(e.target.value)} />
 
-  {filteredUsers.map(user => (
-    <p key={user.id}>
-      {user.name}
-    </p>
+  {filteredUsers.map((user) => (
+    <p key={user.id}>{user.name}</p>
   ))}
 </>
 ```
@@ -705,37 +611,32 @@ Shows:
 Sudhir
 ```
 
-***
+---
 
 # Example 4: Remove Completed Tasks
 
 ### State
 
-```jsx
-const [tasks, setTasks] =
-  useState([
-    {
-      id: 1,
-      title: "Learn React",
-      completed: true
-    },
-    {
-      id: 2,
-      title: "Learn Redux",
-      completed: false
-    }
-  ]);
+```js
+const [tasks, setTasks] = useState([
+  {
+    id: 1,
+    title: "Learn React",
+    completed: true,
+  },
+  {
+    id: 2,
+    title: "Learn Redux",
+    completed: false,
+  },
+]);
 ```
 
 ### Remove Completed
 
-```jsx
+```js
 const removeCompleted = () => {
-  setTasks(prev =>
-    prev.filter(
-      task => !task.completed
-    )
-  );
+  setTasks((prev) => prev.filter((task) => !task.completed));
 };
 ```
 
@@ -746,26 +647,22 @@ const removeCompleted = () => {
   {
     id: 2,
     title: "Learn Redux",
-    completed: false
-  }
-]
+    completed: false,
+  },
+];
 ```
 
-***
+---
 
 # Example 5: Combined `filter()` + `map()`
 
 Very common interview pattern.
 
-```jsx
+```js
 {
   users
-    .filter(user => user.active)
-    .map(user => (
-      <p key={user.id}>
-        {user.name}
-      </p>
-    ));
+    .filter((user) => user.active)
+    .map((user) => <p key={user.id}>{user.name}</p>);
 }
 ```
 
@@ -777,7 +674,7 @@ users
   → map(render users)
 ```
 
-***
+---
 
 # Why `filter()` Is React-Friendly
 
@@ -791,12 +688,12 @@ users
 
 ✅ Helps React detect changes efficiently
 
-***
+---
 
 ## Interview Answer
 
 > In React, `filter()` is commonly used to remove items from state, implement search functionality, display subsets of data, and render conditionally filtered lists. Since `filter()` returns a new array without mutating the original one, it aligns perfectly with React's immutable state update principles.
->
+
 ## 1. React Example: Filtering with Multiple Conditions
 
 Imagine a user management screen where you want to show only:
@@ -805,7 +702,7 @@ Imagine a user management screen where you want to show only:
 - React developers
 - Experience > 5 years
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function App() {
@@ -815,37 +712,32 @@ export default function App() {
       name: "Sudhir",
       active: true,
       skill: "React",
-      experience: 10
+      experience: 10,
     },
     {
       id: 2,
       name: "John",
       active: false,
       skill: "React",
-      experience: 8
+      experience: 8,
     },
     {
       id: 3,
       name: "Mike",
       active: true,
       skill: "Angular",
-      experience: 7
-    }
+      experience: 7,
+    },
   ]);
 
   const filteredUsers = users.filter(
-    user =>
-      user.active &&
-      user.skill === "React" &&
-      user.experience > 5
+    (user) => user.active && user.skill === "React" && user.experience > 5,
   );
 
   return (
     <>
-      {filteredUsers.map(user => (
-        <p key={user.id}>
-          {user.name}
-        </p>
+      {filteredUsers.map((user) => (
+        <p key={user.id}>{user.name}</p>
       ))}
     </>
   );
@@ -858,31 +750,19 @@ export default function App() {
 Sudhir
 ```
 
-***
+---
 
 ## Multiple Dynamic Conditions
 
-```jsx
-const filteredUsers = users.filter(user => {
-  const matchesSearch =
-    user.name.toLowerCase()
-      .includes(search.toLowerCase());
+```js
+const filteredUsers = users.filter((user) => {
+  const matchesSearch = user.name.toLowerCase().includes(search.toLowerCase());
 
-  const matchesStatus =
-    activeOnly
-      ? user.active
-      : true;
+  const matchesStatus = activeOnly ? user.active : true;
 
-  const matchesRole =
-    role === "All"
-      ? true
-      : user.role === role;
+  const matchesRole = role === "All" ? true : user.role === role;
 
-  return (
-    matchesSearch &&
-    matchesStatus &&
-    matchesRole
-  );
+  return matchesSearch && matchesStatus && matchesRole;
 });
 ```
 
@@ -893,13 +773,13 @@ This pattern is common in:
 - CRM applications
 - TurboTax-style filtering UIs
 
-***
+---
 
 # 2. Performance Tips for `filter()` in React
 
 ## ❌ Bad: Filter on Every Render
 
-```jsx
+```js
 function UserList({ users }) {
   const filteredUsers =
     users.filter(
@@ -922,64 +802,54 @@ filter()
 
 again.
 
-***
+---
 
 ## ✅ Use `useMemo`
 
-```jsx
+```js
 import { useMemo } from "react";
 
 const filteredUsers = useMemo(
-  () =>
-    users.filter(
-      user => user.active
-    ),
-  [users]
+  () => users.filter((user) => user.active),
+  [users],
 );
 ```
 
 Now filtering only runs when:
 
 ```javascript
-users
+users;
 ```
 
 changes.
 
-***
+---
 
 ## ✅ Filter Before map()
 
 Good:
 
-```jsx
+```js
 {
   users
-    .filter(user => user.active)
-    .map(user => (
-      <UserCard
-        key={user.id}
-        user={user}
-      />
-    ));
+    .filter((user) => user.active)
+    .map((user) => <UserCard key={user.id} user={user} />);
 }
 ```
 
-***
+---
 
 ## ✅ Use React.memo
 
-```jsx
-const UserCard = React.memo(
-  ({ user }) => {
-    return <p>{user.name}</p>;
-  }
-);
+```js
+const UserCard = React.memo(({ user }) => {
+  return <p>{user.name}</p>;
+});
 ```
 
 Combined with immutable updates:
 
-```jsx
+```js
 setUsers(prev =>
   prev.map(...)
 );
@@ -987,27 +857,24 @@ setUsers(prev =>
 
 React skips unnecessary re-renders.
 
-***
+---
 
 ## ✅ For Large Lists Use Virtualisation
 
 Libraries:
 
 ```javascript
-react-window
+react - window;
 ```
 
 ```javascript
-react-virtualized
+react - virtualized;
 ```
 
 Example:
 
-```jsx
-const activeUsers =
-  users.filter(
-    user => user.active
-  );
+```js
+const activeUsers = users.filter((user) => user.active);
 ```
 
 When:
@@ -1018,7 +885,7 @@ When:
 
 render only visible rows.
 
-***
+---
 
 # 3. Filter with Async Data Fetching
 
@@ -1026,30 +893,19 @@ A very common React interview question.
 
 ## Fetch + Filter
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
 export default function Users() {
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
     async function fetchUsers() {
-      const response =
-        await fetch(
-          "/api/users"
-        );
+      const response = await fetch("/api/users");
 
-      const data =
-        await response.json();
+      const data = await response.json();
 
-      const activeUsers =
-        data.filter(
-          user => user.active
-        );
+      const activeUsers = data.filter((user) => user.active);
 
       setUsers(activeUsers);
     }
@@ -1059,60 +915,43 @@ export default function Users() {
 
   return (
     <>
-      {users.map(user => (
-        <p key={user.id}>
-          {user.name}
-        </p>
+      {users.map((user) => (
+        <p key={user.id}>{user.name}</p>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 ## Search After Fetching
 
-```jsx
-const [search, setSearch] =
-  useState("");
+```js
+const [search, setSearch] = useState("");
 
-const filteredUsers =
-  users.filter(user =>
-    user.name
-      .toLowerCase()
-      .includes(
-        search.toLowerCase()
-      )
-  );
+const filteredUsers = users.filter((user) =>
+  user.name.toLowerCase().includes(search.toLowerCase()),
+);
 ```
 
-```jsx
-<input
-  value={search}
-  onChange={e =>
-    setSearch(e.target.value)
-  }
-/>
+```js
+<input value={search} onChange={(e) => setSearch(e.target.value)} />
 ```
 
-***
+---
 
 ## Fetch + useMemo + Search
 
 Production-ready pattern:
 
-```jsx
+```js
 const filteredUsers = useMemo(
   () =>
-    users.filter(user =>
-      user.name
-        .toLowerCase()
-        .includes(
-          search.toLowerCase()
-        )
+    users.filter((user) =>
+      user.name.toLowerCase().includes(search.toLowerCase()),
     ),
-  [users, search]
+  [users, search],
 );
 ```
 
@@ -1126,49 +965,37 @@ Benefits:
 
 ✅ React.memo friendly
 
-***
+---
 
 # Senior React Interview Cheat Sheet
 
 ### Remove Item
 
-```jsx
-setUsers(prev =>
-  prev.filter(
-    user => user.id !== id
-  )
-);
+```js
+setUsers((prev) => prev.filter((user) => user.id !== id));
 ```
 
 ### Active Users
 
-```jsx
-users.filter(
-  user => user.active
-);
+```js
+users.filter((user) => user.active);
 ```
 
 ### Multiple Conditions
 
-```jsx
-users.filter(
-  user =>
-    user.active &&
-    user.role === "Admin"
-);
+```js
+users.filter((user) => user.active && user.role === "Admin");
 ```
 
 ### Search
 
-```jsx
-users.filter(user =>
-  user.name.includes(search)
-);
+```js
+users.filter((user) => user.name.includes(search));
 ```
 
 ### Optimised Filtering
 
-```jsx
+```js
 const filteredUsers =
   useMemo(
     () => users.filter(...),
@@ -1179,12 +1006,12 @@ const filteredUsers =
 ### Interview One-Liner
 
 > In React, `filter()` is commonly used for search, deletion, and conditional rendering. For large datasets, filtering should be memoised with `useMemo`, combined with immutable state updates, and paired with `React.memo` or list virtualisation to avoid unnecessary re-renders and improve performance.
->
+
 ## 1. Dynamic Search + Multiple Filters in React
 
 This is a common pattern in admin dashboards, employee portals, and enterprise applications.
 
-```jsx
+```js
 import { useState, useMemo } from "react";
 
 function UsersList() {
@@ -1196,38 +1023,31 @@ function UsersList() {
       id: 1,
       name: "Sudhir",
       role: "React Developer",
-      active: true
+      active: true,
     },
     {
       id: 2,
       name: "John",
       role: "Angular Developer",
-      active: false
+      active: false,
     },
     {
       id: 3,
       name: "Mike",
       role: "React Developer",
-      active: true
-    }
+      active: true,
+    },
   ];
 
   const filteredUsers = useMemo(() => {
-    return users.filter(user => {
-      const matchesSearch =
-        user.name
-          .toLowerCase()
-          .includes(search.toLowerCase());
+    return users.filter((user) => {
+      const matchesSearch = user.name
+        .toLowerCase()
+        .includes(search.toLowerCase());
 
-      const matchesStatus =
-        activeOnly
-          ? user.active
-          : true;
+      const matchesStatus = activeOnly ? user.active : true;
 
-      return (
-        matchesSearch &&
-        matchesStatus
-      );
+      return matchesSearch && matchesStatus;
     });
   }, [users, search, activeOnly]);
 
@@ -1236,43 +1056,34 @@ function UsersList() {
       <input
         placeholder="Search..."
         value={search}
-        onChange={e =>
-          setSearch(e.target.value)
-        }
+        onChange={(e) => setSearch(e.target.value)}
       />
 
       <label>
         <input
           type="checkbox"
           checked={activeOnly}
-          onChange={() =>
-            setActiveOnly(prev => !prev)
-          }
+          onChange={() => setActiveOnly((prev) => !prev)}
         />
         Active Only
       </label>
 
-      {filteredUsers.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {filteredUsers.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # 2. Why `useMemo` Helps Filtering Performance
 
 ## Without useMemo
 
-```jsx
-const filteredUsers =
-  users.filter(
-    user => user.active
-  );
+```js
+const filteredUsers = users.filter((user) => user.active);
 ```
 
 This runs on every render:
@@ -1286,43 +1097,35 @@ Filter executes again
 
 Even when `users` haven't changed.
 
-***
+---
 
 ## With useMemo
 
-```jsx
+```js
 const filteredUsers = useMemo(
-  () =>
-    users.filter(
-      user => user.active
-    ),
-  [users]
+  () => users.filter((user) => user.active),
+  [users],
 );
 ```
 
 Now filtering only executes when:
 
 ```javascript
-users
+users;
 ```
 
 changes.
 
-***
+---
 
 ### Real Example
 
-```jsx
-const filteredUsers = useMemo(
-  () => {
-    console.log("Filtering...");
+```js
+const filteredUsers = useMemo(() => {
+  console.log("Filtering...");
 
-    return users.filter(
-      user => user.active
-    );
-  },
-  [users]
-);
+  return users.filter((user) => user.active);
+}, [users]);
 ```
 
 Output:
@@ -1341,7 +1144,7 @@ Every keystroke
 Every parent rerender
 ```
 
-***
+---
 
 ## Benefits
 
@@ -1356,25 +1159,25 @@ on every render
 
 Filtering runs only when needed.
 
-***
+---
 
 ### ✅ Better React Performance
 
 Works well with:
 
-```jsx
-React.memo()
+```js
+React.memo();
 ```
 
-```jsx
-useCallback()
+```js
+useCallback();
 ```
 
-```jsx
-useMemo()
+```js
+useMemo();
 ```
 
-***
+---
 
 ### ✅ Large Dataset Optimisation
 
@@ -1388,172 +1191,116 @@ For tables containing:
 
 Memoisation can significantly reduce unnecessary computations.
 
-***
+---
 
 # 3. Filtering with Pagination
 
 Very common interview question.
 
-***
+---
 
 ## Step 1: State
 
-```jsx
-const [search, setSearch] =
-  useState("");
+```js
+const [search, setSearch] = useState("");
 
-const [currentPage, setCurrentPage] =
-  useState(1);
+const [currentPage, setCurrentPage] = useState(1);
 
 const pageSize = 5;
 ```
 
-***
+---
 
 ## Step 2: Filter Data
 
-```jsx
+```js
 const filteredUsers = useMemo(
   () =>
-    users.filter(user =>
-      user.name
-        .toLowerCase()
-        .includes(
-          search.toLowerCase()
-        )
+    users.filter((user) =>
+      user.name.toLowerCase().includes(search.toLowerCase()),
     ),
-  [users, search]
+  [users, search],
 );
 ```
 
-***
+---
 
 ## Step 3: Apply Pagination
 
-```jsx
+```js
 const paginatedUsers = useMemo(() => {
-  const start =
-    (currentPage - 1) * pageSize;
+  const start = (currentPage - 1) * pageSize;
 
-  const end =
-    start + pageSize;
+  const end = start + pageSize;
 
-  return filteredUsers.slice(
-    start,
-    end
-  );
-}, [
-  filteredUsers,
-  currentPage
-]);
+  return filteredUsers.slice(start, end);
+}, [filteredUsers, currentPage]);
 ```
 
-***
+---
 
 ## Step 4: Render
 
-```jsx
+```js
 <>
-  <input
-    value={search}
-    onChange={e =>
-      setSearch(e.target.value)
-    }
-  />
+  <input value={search} onChange={(e) => setSearch(e.target.value)} />
 
-  {paginatedUsers.map(user => (
-    <p key={user.id}>
-      {user.name}
-    </p>
+  {paginatedUsers.map((user) => (
+    <p key={user.id}>{user.name}</p>
   ))}
 
   <button
-    onClick={() =>
-      setCurrentPage(
-        prev => prev - 1
-      )
-    }
+    onClick={() => setCurrentPage((prev) => prev - 1)}
     disabled={currentPage === 1}
   >
     Previous
   </button>
 
-  <button
-    onClick={() =>
-      setCurrentPage(
-        prev => prev + 1
-      )
-    }
-  >
-    Next
-  </button>
+  <button onClick={() => setCurrentPage((prev) => prev + 1)}>Next</button>
 </>
 ```
 
-***
+---
 
 ## Calculate Total Pages
 
-```jsx
-const totalPages =
-  Math.ceil(
-    filteredUsers.length /
-      pageSize
-  );
+```js
+const totalPages = Math.ceil(filteredUsers.length / pageSize);
 ```
 
-***
+---
 
 ## Generate Page Numbers
 
-```jsx
-const pages = Array.from(
-  { length: totalPages },
-  (_, i) => i + 1
-);
+```js
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 ```
 
 Render:
 
-```jsx
+```js
 {
-  pages.map(page => (
-    <button
-      key={page}
-      onClick={() =>
-        setCurrentPage(page)
-      }
-    >
+  pages.map((page) => (
+    <button key={page} onClick={() => setCurrentPage(page)}>
       {page}
     </button>
   ));
 }
 ```
 
-***
+---
 
 # Production-Level Pattern
 
-```jsx
+```js
 const filteredData = useMemo(
-  () => applyFilters(
-    data,
-    filters
-  ),
-  [data, filters]
+  () => applyFilters(data, filters),
+  [data, filters],
 );
 
 const paginatedData = useMemo(
-  () => paginate(
-    filteredData,
-    currentPage,
-    pageSize
-  ),
-  [
-    filteredData,
-    currentPage,
-    pageSize
-  ]
+  () => paginate(filteredData, currentPage, pageSize),
+  [filteredData, currentPage, pageSize],
 );
 ```
 
@@ -1571,31 +1318,31 @@ Pagination
 Render
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
 > For large datasets, I first memoise filtering using `useMemo` to avoid recalculating results on every render. After filtering, I apply pagination using `slice()` to render only the current page of data. This improves performance, reduces DOM work, and scales well for enterprise dashboards, data tables, and search-driven applications.
->
+
 ## 1. Combining `filter()` with `sort()` in React
 
 A very common requirement in dashboards and data tables.
 
 ### Example: Filter Active Users and Sort by Experience
 
-```jsx
+```js
 import { useMemo } from "react";
 
 function UsersList({ users }) {
   const filteredAndSortedUsers = useMemo(() => {
     return users
-      .filter(user => user.active)
+      .filter((user) => user.active)
       .sort((a, b) => b.experience - a.experience);
   }, [users]);
 
   return (
     <>
-      {filteredAndSortedUsers.map(user => (
+      {filteredAndSortedUsers.map((user) => (
         <div key={user.id}>
           {user.name} - {user.experience} Years
         </div>
@@ -1613,15 +1360,15 @@ function UsersList({ users }) {
     id: 1,
     name: "Sudhir",
     experience: 10,
-    active: true
+    active: true,
   },
   {
     id: 2,
     name: "John",
     experience: 5,
-    active: true
-  }
-]
+    active: true,
+  },
+];
 ```
 
 > **Output:**
@@ -1631,7 +1378,7 @@ Sudhir - 10 Years
 John - 5 Years
 ```
 
-***
+---
 
 ## Important React Note
 
@@ -1656,14 +1403,12 @@ Example:
 ```javascript
 const result = useMemo(() => {
   return [...users]
-    .filter(user => user.active)
-    .sort((a, b) =>
-      a.name.localeCompare(b.name)
-    );
+    .filter((user) => user.active)
+    .sort((a, b) => a.name.localeCompare(b.name));
 }, [users]);
 ```
 
-***
+---
 
 # 2. Using `useCallback` with Filtering
 
@@ -1671,19 +1416,13 @@ const result = useMemo(() => {
 
 Consider:
 
-```jsx
+```js
 function Parent() {
   const [search, setSearch] = useState("");
 
-  const filterUsers = user =>
-    user.name.includes(search);
+  const filterUsers = (user) => user.name.includes(search);
 
-  return (
-    <UserList
-      users={users}
-      filterFn={filterUsers}
-    />
-  );
+  return <UserList users={users} filterFn={filterUsers} />;
 }
 ```
 
@@ -1695,63 +1434,49 @@ New function created
 
 This can cause unnecessary child re-renders.
 
-***
+---
 
 ## Solution: `useCallback`
 
-```jsx
+```js
 const filterUsers = useCallback(
-  user =>
-    user.name
-      .toLowerCase()
-      .includes(
-        search.toLowerCase()
-      ),
-  [search]
+  (user) => user.name.toLowerCase().includes(search.toLowerCase()),
+  [search],
 );
 ```
 
 Now React reuses the same function reference until:
 
 ```javascript
-search
+search;
 ```
 
 changes.
 
-***
+---
 
 ## React.memo + useCallback
 
 ### Child Component
 
-```jsx
-const UserList = React.memo(
-  ({ users, filterFn }) => {
-    const filteredUsers =
-      users.filter(filterFn);
+```js
+const UserList = React.memo(({ users, filterFn }) => {
+  const filteredUsers = users.filter(filterFn);
 
-    return (
-      <>
-        {filteredUsers.map(user => (
-          <p key={user.id}>
-            {user.name}
-          </p>
-        ))}
-      </>
-    );
-  }
-);
+  return (
+    <>
+      {filteredUsers.map((user) => (
+        <p key={user.id}>{user.name}</p>
+      ))}
+    </>
+  );
+});
 ```
 
 ### Parent Component
 
-```jsx
-const filterUsers = useCallback(
-  user =>
-    user.active,
-  []
-);
+```js
+const filterUsers = useCallback((user) => user.active, []);
 ```
 
 Benefits:
@@ -1762,19 +1487,16 @@ Benefits:
 
 ✅ Better React.memo performance
 
-***
+---
 
 ## When NOT to Use useCallback
 
 For simple filtering:
 
-```jsx
+```js
 const filteredUsers = useMemo(
-  () =>
-    users.filter(
-      user => user.active
-    ),
-  [users]
+  () => users.filter((user) => user.active),
+  [users],
 );
 ```
 
@@ -1792,7 +1514,7 @@ useCallback ✅
 
 because you're caching the filtered result rather than the predicate function.
 
-***
+---
 
 # 3. Server-Side Filtering in React
 
@@ -1808,47 +1530,35 @@ don't download everything and filter on the client.
 
 Instead, send filters to the API.
 
-***
+---
 
 ## Client-Side (Not Ideal)
 
-```jsx
-const filteredUsers =
-  users.filter(user =>
-    user.name.includes(search)
-  );
+```js
+const filteredUsers = users.filter((user) => user.name.includes(search));
 ```
 
 All data must already be loaded.
 
-***
+---
 
 ## Server-Side Filtering
 
 ### React
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
 function Users() {
-  const [search, setSearch] =
-    useState("");
+  const [search, setSearch] = useState("");
 
-  const [users, setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
     async function fetchUsers() {
-      const response =
-        await fetch(
-          `/api/users?search=${search}`
-        );
+      const response = await fetch(`/api/users?search=${search}`);
 
-      const data =
-        await response.json();
+      const data = await response.json();
 
       setUsers(data);
     }
@@ -1858,24 +1568,17 @@ function Users() {
 
   return (
     <>
-      <input
-        value={search}
-        onChange={e =>
-          setSearch(e.target.value)
-        }
-      />
+      <input value={search} onChange={(e) => setSearch(e.target.value)} />
 
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 ## API Example
 
@@ -1891,7 +1594,7 @@ FROM Users
 WHERE name LIKE '%sudhir%'
 ```
 
-***
+---
 
 ## Server-Side Filtering + Pagination
 
@@ -1926,13 +1629,13 @@ Benefits:
 
 ✅ Lower browser memory usage
 
-***
+---
 
 # Senior React Interview Answer
 
 ### Client-Side Filtering
 
-```jsx
+```js
 users
   .filter(...)
   .sort(...)
@@ -1943,11 +1646,11 @@ Use when:
 - Small datasets
 - Data already available in memory
 
-***
+---
 
 ### Optimised Client-Side
 
-```jsx
+```js
 const filteredUsers = useMemo(
   () => users.filter(...),
   [users]
@@ -1956,14 +1659,12 @@ const filteredUsers = useMemo(
 
 Use `useMemo` to avoid unnecessary recalculations.
 
-***
+---
 
 ### Server-Side Filtering
 
-```jsx
-fetch(
-  `/api/users?search=${search}`
-)
+```js
+fetch(`/api/users?search=${search}`);
 ```
 
 Use when:
@@ -1977,7 +1678,7 @@ Use when:
 **Interview one-liner:**
 
 > For small datasets I use `useMemo` to combine filtering and sorting efficiently on the client. For large datasets, I push filtering, sorting, and pagination to the server so only the required records are transferred and rendered.
->
+
 ## React Example: Combining `filter()`, `sort()`, and `useCallback()`
 
 This is a common pattern in enterprise applications where users can:
@@ -1987,16 +1688,12 @@ This is a common pattern in enterprise applications where users can:
 - Sort by name or experience
 - Optimise rendering performance
 
-***
+---
 
 ### Parent Component
 
-```jsx
-import {
-  useState,
-  useMemo,
-  useCallback
-} from "react";
+```js
+import { useState, useMemo, useCallback } from "react";
 
 export default function UsersPage() {
   const [search, setSearch] = useState("");
@@ -2007,54 +1704,41 @@ export default function UsersPage() {
       id: 1,
       name: "Sudhir",
       experience: 10,
-      active: true
+      active: true,
     },
     {
       id: 2,
       name: "John",
       experience: 5,
-      active: false
+      active: false,
     },
     {
       id: 3,
       name: "Mike",
       experience: 8,
-      active: true
-    }
+      active: true,
+    },
   ];
 
   // Stable filter function
   const filterUser = useCallback(
     (user) => {
-      const matchesSearch =
-        user.name
-          .toLowerCase()
-          .includes(
-            search.toLowerCase()
-          );
+      const matchesSearch = user.name
+        .toLowerCase()
+        .includes(search.toLowerCase());
 
-      const matchesStatus =
-        activeOnly
-          ? user.active
-          : true;
+      const matchesStatus = activeOnly ? user.active : true;
 
-      return (
-        matchesSearch &&
-        matchesStatus
-      );
+      return matchesSearch && matchesStatus;
     },
-    [search, activeOnly]
+    [search, activeOnly],
   );
 
   // Memoized filter + sort
   const filteredUsers = useMemo(() => {
     return [...users]
       .filter(filterUser)
-      .sort(
-        (a, b) =>
-          b.experience -
-          a.experience
-      );
+      .sort((a, b) => b.experience - a.experience);
   }, [users, filterUser]);
 
   return (
@@ -2062,20 +1746,14 @@ export default function UsersPage() {
       <input
         placeholder="Search..."
         value={search}
-        onChange={(e) =>
-          setSearch(e.target.value)
-        }
+        onChange={(e) => setSearch(e.target.value)}
       />
 
       <label>
         <input
           type="checkbox"
           checked={activeOnly}
-          onChange={() =>
-            setActiveOnly(
-              prev => !prev
-            )
-          }
+          onChange={() => setActiveOnly((prev) => !prev)}
         />
         Active Only
       </label>
@@ -2086,45 +1764,40 @@ export default function UsersPage() {
 }
 ```
 
-***
+---
 
 ### Memoised Child Component
 
-```jsx
+```js
 import React from "react";
 
-const UserList = React.memo(
-  ({ users }) => {
-    console.log(
-      "UserList Rendered"
-    );
+const UserList = React.memo(({ users }) => {
+  console.log("UserList Rendered");
 
-    return (
-      <>
-        {users.map(user => (
-          <div key={user.id}>
-            {user.name}
-            {" - "}
-            {user.experience} Years
-          </div>
-        ))}
-      </>
-    );
-  }
-);
+  return (
+    <>
+      {users.map((user) => (
+        <div key={user.id}>
+          {user.name}
+          {" - "}
+          {user.experience} Years
+        </div>
+      ))}
+    </>
+  );
+});
 
 export default UserList;
 ```
 
-***
+---
 
 # Why `useCallback()` Helps Here
 
 Without `useCallback()`:
 
-```jsx
-const filterUser = user =>
-  user.active;
+```js
+const filterUser = (user) => user.active;
 ```
 
 Every render creates:
@@ -2136,7 +1809,7 @@ new function reference
 Therefore:
 
 ```javascript
-filterUser !== previousFilterUser
+filterUser !== previousFilterUser;
 ```
 
 This causes:
@@ -2146,15 +1819,12 @@ useMemo recalculates
 React.memo children may re-render
 ```
 
-***
+---
 
 ### With `useCallback()`
 
-```jsx
-const filterUser = useCallback(
-  user => user.active,
-  []
-);
+```js
+const filterUser = useCallback((user) => user.active, []);
 ```
 
 React reuses the same function reference.
@@ -2169,22 +1839,15 @@ Benefits:
 
 ✅ Useful when passing functions to child components
 
-***
+---
 
 # Filter + Sort Interview Pattern
 
-```jsx
+```js
 const result = useMemo(() => {
   return [...users]
-    .filter(user =>
-      user.active
-    )
-    .sort(
-      (a, b) =>
-        a.name.localeCompare(
-          b.name
-        )
-    );
+    .filter((user) => user.active)
+    .sort((a, b) => a.name.localeCompare(b.name));
 }, [users]);
 ```
 
@@ -2200,13 +1863,13 @@ Sort
 Render
 ```
 
-***
+---
 
 # React Performance Best Practice
 
 ### Use `useMemo`
 
-```jsx
+```js
 const filteredUsers =
   useMemo(
     () =>
@@ -2217,21 +1880,21 @@ const filteredUsers =
 
 ### Use `useCallback`
 
-```jsx
+```js
 const filterFn =
   useCallback(...);
 ```
 
 ### Use `React.memo`
 
-```jsx
+```js
 const UserList =
   React.memo(...);
 ```
 
 Together they reduce unnecessary renders and computations.
 
-***
+---
 
 ## Senior React Interview Answer
 

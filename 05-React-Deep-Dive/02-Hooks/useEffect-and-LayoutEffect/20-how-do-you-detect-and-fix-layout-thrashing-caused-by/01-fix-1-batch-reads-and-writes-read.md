@@ -2,7 +2,7 @@
 
 Separate DOM interactions into a clean **Read Phase** followed by a **Write Phase**. The browser performs only a single layout calculation.
 
-```tsx
+```js
 // ✅ GOOD: Read all dimensions first, then apply all style mutations
 useLayoutEffect(() => {
   // Phase 1: Batch all READS
@@ -13,8 +13,6 @@ useLayoutEffect(() => {
     card.style.height = `${heights[index]}px`;
   });
 }, []);
-
 ```
 
 ---
-

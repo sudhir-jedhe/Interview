@@ -2,7 +2,7 @@
 
 The most common use: attach a ref to a JSX element, and after the browser paints, `.current` points at the real DOM node.
 
-```jsx
+```js
 function SearchBox() {
   const inputRef = useRef(null);
 

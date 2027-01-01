@@ -123,7 +123,7 @@ export function registerServiceWorker() {
 
 Now, consume the `useOnlineStatus` hook to render an **Offline Banner** and synchronize pending operations when back online.
 
-```tsx
+```js
 // src/components/OfflineNotifier.tsx
 import React, { useEffect } from "react";
 import { useOnlineStatus } from "../hooks/useOnlineStatus";
@@ -179,7 +179,7 @@ async function syncOfflineQueue() {
 
 If you use **TanStack Query**, offline mutation queuing and cache management work seamlessly out of the box:
 
-```tsx
+```js
 import { useQueryClient } from "@tanstack/react-query";
 import { useOnlineStatus } from "./useOnlineStatus";
 

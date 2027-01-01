@@ -9,8 +9,8 @@
 
 ## Solution
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 class ErrorBoundary extends React.Component {
   state = { hasError: false, error: null };
@@ -34,7 +34,7 @@ class ErrorBoundary extends React.Component {
     const { fallback, children } = this.props;
 
     if (hasError) {
-      if (typeof fallback === 'function') {
+      if (typeof fallback === "function") {
         return fallback(error, this.reset);
       }
       return fallback ?? <p>Something went wrong.</p>;
@@ -49,9 +49,9 @@ export default ErrorBoundary;
 
 ## Usage
 
-```jsx
+```js
 function logErrorToService(error, errorInfo) {
-  console.error('[ErrorBoundary]', error, errorInfo.componentStack);
+  console.error("[ErrorBoundary]", error, errorInfo.componentStack);
   // e.g. Sentry.captureException(error, { extra: errorInfo });
 }
 

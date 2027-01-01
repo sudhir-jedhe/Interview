@@ -500,7 +500,7 @@ class AsyncEngine {
 
 # React Example
 
-```jsx
+```js
 useEffect(() => {
   const engine = new AsyncEngine(3);
 
@@ -1000,7 +1000,7 @@ Upload Cancelled
 
 # React Example
 
-```jsx
+```js
 useEffect(() => {
   const engine = new AsyncEngine({
     concurrency: 3,

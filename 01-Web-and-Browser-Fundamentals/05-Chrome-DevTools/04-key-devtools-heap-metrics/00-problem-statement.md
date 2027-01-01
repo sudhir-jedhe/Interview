@@ -51,15 +51,15 @@ Detached DOM nodes occur when an HTML element is removed from the DOM tree (`ele
 2. Expand categories like `Detached HTMLDivElement` or `Detached HTMLButtonElement`.
 3. In the lower **Retainers** panel, inspect the reference chain:
 
-* **Yellow highlight:** Object is referenced directly from JavaScript.
-* **Red highlight:** Detached DOM node referenced from a yellow JS object.
-* Trace the retainer tree upward from bottom to top until you find the variable (e.g., `window.cachedNode` or an uncleaned closure variable).
+- **Yellow highlight:** Object is referenced directly from JavaScript.
+- **Red highlight:** Detached DOM node referenced from a yellow JS object.
+- Trace the retainer tree upward from bottom to top until you find the variable (e.g., `window.cachedNode` or an uncleaned closure variable).
 
 ---
 
 ### Technique 2: Debugging with Allocation Instrumentation on Timeline
 
-While Heap Snapshots show *what* is leaked, the **Allocation Timeline** shows *when* and *where* (in source code) the memory was allocated.
+While Heap Snapshots show _what_ is leaked, the **Allocation Timeline** shows _when_ and _where_ (in source code) the memory was allocated.
 
 #### Step-by-Step Timeline Workflow
 
@@ -67,8 +67,8 @@ While Heap Snapshots show *what* is leaked, the **Allocation Timeline** shows *w
 2. Perform the suspicious user actions repeatedly.
 3. Observe the vertical bar chart appearing in real time at the top:
 
-* 🟦 **Blue Bars:** Memory allocated during that time slice that is **still retained** in memory.
-* ⬜ **Grey Bars:** Memory allocated during that time slice that has since been **garbage-collected**.
+- 🟦 **Blue Bars:** Memory allocated during that time slice that is **still retained** in memory.
+- ⬜ **Grey Bars:** Memory allocated during that time slice that has since been **garbage-collected**.
 
 1. Click the garbage can icon mid-recording to force GC.
 2. Stop the recording.
@@ -84,27 +84,30 @@ While Heap Snapshots show *what* is leaked, the **Allocation Timeline** shows *w
 ```javascript
 // ❌ LEAK: Event listener retains scope and DOM reference after element removal
 function setupButton() {
-  const btn = document.getElementById('submit-btn');
-  const heavyData = new Array(1000000).fill('data');
+  const btn = document.getElementById("submit-btn");
+  const heavyData = new Array(1000000).fill("data");
 
-  btn.addEventListener('click', () => {
+  btn.addEventListener("click", () => {
     console.log(heavyData.length);
   });
 }
 
 // ✅ FIX: Clean up listener or use AbortController
 function setupButtonFixed() {
-  const btn = document.getElementById('submit-btn');
+  const btn = document.getElementById("submit-btn");
   const controller = new AbortController();
 
-  btn.addEventListener('click', () => {
-    console.log('Clicked');
-  }, { signal: controller.signal });
+  btn.addEventListener(
+    "click",
+    () => {
+      console.log("Clicked");
+    },
+    { signal: controller.signal },
+  );
 
   // Call controller.abort() when unmounting/destroying UI
   return () => controller.abort();
 }
-
 ```
 
 #### 2. Forgotten Timers / Intervals
@@ -138,7 +141,7 @@ Here is the React equivalent and a couple of subtle timer pitfalls worth noting 
 
 In React, `useEffect` cleanup replaces `destroy()`. Use a functional state updater (`prev => ...`) inside `setInterval` so you don't close over stale state:
 
-```tsx
+```js
 // ❌ LEAK: Interval keeps running and updating state after unmount
 function LiveChart() {
   const [ticks, setTicks] = useState(0);
@@ -169,7 +172,6 @@ function LiveChart() {
 
   return <div>Ticks: {ticks}</div>;
 }
-
 ```
 
 ---
@@ -181,7 +183,7 @@ function LiveChart() {
 | **Forgotten `setTimeout` on unmount**   | A delayed callback fires after the component unmounts, keeping its closure alive (e.g., toast auto-dismiss, debounce).          | Always store the ID and call `clearTimeout(id)` in cleanup.                                                                         |
 | **Double timers in Strict Mode**        | React 18/19 `<StrictMode>` runs `mount → effect → cleanup → effect` in dev. Without cleanup, two intervals tick simultaneously. | Always return `() => clearInterval(id)`.                                                                                            |
 | **Stale closures inside `setInterval`** | With `[]` deps, reading `count` or a prop directly inside the interval sees only the initial render's value.                    | Use functional updaters (`setCount(c => c + 1)`) or a `latestCallback` ref (like `react-use-kit`'s `useInterval` and `useTimeout`). |
-| **Overlapping async ticks**             | If an async task inside `setInterval` takes longer than the interval delay, multiple calls stack up in flight.                  | Use recursive `setTimeout` scheduled *after* the `await` completes (checking an `isMounted` / `cancelled` flag).                    |
+| **Overlapping async ticks**             | If an async task inside `setInterval` takes longer than the interval delay, multiple calls stack up in flight.                  | Use recursive `setTimeout` scheduled _after_ the `await` completes (checking an `isMounted` / `cancelled` flag).                    |
 
 ---
 
@@ -209,7 +211,7 @@ const elementCache = [];
 function trackElement(id) {
   const el = document.getElementById(id);
   elementCache.push(el); // Keeps 'el' alive even after DOM removal
-  el.remove(); 
+  el.remove();
 }
 
 // ✅ FIX: Use WeakSet / WeakMap so references don't block Garbage Collection
@@ -220,7 +222,6 @@ function trackElementFixed(id) {
   elementCacheFixed.add(el); // Allows GC to clean 'el' once removed from DOM
   el.remove();
 }
-
 ```
 
 Tracking JS Heap size continuously during active user sessions helps catch progressive memory leaks—where memory steadily grows over time during routine app usage rather than spiking in a single snapshot.
@@ -228,4 +229,3 @@ Tracking JS Heap size continuously during active user sessions helps catch progr
 Chrome DevTools provides two primary tools for continuous memory monitoring: the real-time **Performance Monitor** and the **Performance Panel Memory Track**.
 
 ---
-

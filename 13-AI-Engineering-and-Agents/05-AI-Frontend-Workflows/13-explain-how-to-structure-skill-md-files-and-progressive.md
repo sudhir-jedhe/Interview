@@ -36,8 +36,8 @@ In Agentic AI workflows and tools like Cursor, **Agent Skills** extend what the 
 
 **Progressive Disclosure** is a design principle where information is revealed in layers as needed, rather than all at once up front:
 
-1. **Level 1 (Metadata Index):** The agent always knows *what skills exist* via a lightweight index (Skill Name + 1-sentence Description). This costs almost zero tokens.
-2. **Level 2 (Skill Instructions):** When the user asks for a task matching a skill (e.g., *"Refactor database schema with Prisma"* or *"Run E2E Playwright tests"*), the agent reads `SKILL.md` into active memory.
+1. **Level 1 (Metadata Index):** The agent always knows _what skills exist_ via a lightweight index (Skill Name + 1-sentence Description). This costs almost zero tokens.
+2. **Level 2 (Skill Instructions):** When the user asks for a task matching a skill (e.g., _"Refactor database schema with Prisma"_ or _"Run E2E Playwright tests"_), the agent reads `SKILL.md` into active memory.
 3. **Level 3 (Execution Artifacts / References):** If the skill references complex JSON schemas, script files, or long API documentation, the agent accesses those files only when executing that specific step.
 
 ---
@@ -69,7 +69,7 @@ A well-structured `SKILL.md` file contains metadata at the top, a clear activati
 
 ### Example: `.cursor/skills/prisma-migration/SKILL.md`
 
-```markdown
+````markdown
 ---
 name: prisma-migration
 description: Safely run, generate, and verify Prisma database migrations in development and CI environments. Use whenever creating or updating database schemas.
@@ -83,7 +83,9 @@ Use this skill when modifying `prisma/schema.prisma`, running database migration
 ---
 
 ## 1. Prerequisites & Validation
+
 Before applying any migration, perform the following checks:
+
 1. Verify local database container is running (`docker ps | grep postgres`).
 2. Run `npx prisma validate` to confirm schema syntax is correct.
 
@@ -92,11 +94,13 @@ Before applying any migration, perform the following checks:
 ## 2. Standard Workflow Steps
 
 ### Step 1: Format Schema
+
 Always format the schema before generating migrations:
+
 ```bash
 npx prisma format
-
 ```
+````
 
 ### Step 2: Generate Migration Script
 
@@ -121,11 +125,11 @@ npm run typecheck
 
 ## 3. Safety Guardrails & Invariants
 
-* ❌ **NEVER** run `npx prisma db push` in production branches or features that touch live environments (use `migrate dev` or `migrate deploy`).
-* ❌ **NEVER** edit existing migration SQL files inside `prisma/migrations/` if they have already been committed.
-* ⚠️ If a migration warns of **data loss** (e.g., dropping a column), pause and ask the developer for explicit confirmation before proceeding.
+- ❌ **NEVER** run `npx prisma db push` in production branches or features that touch live environments (use `migrate dev` or `migrate deploy`).
+- ❌ **NEVER** edit existing migration SQL files inside `prisma/migrations/` if they have already been committed.
+- ⚠️ If a migration warns of **data loss** (e.g., dropping a column), pause and ask the developer for explicit confirmation before proceeding.
 
-```jsx
+```js
 
 ---
 

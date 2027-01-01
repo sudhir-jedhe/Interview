@@ -1,6 +1,6 @@
 Here is a production-ready `useScrollLock` React hook. It prevents background scrolling on `<body>` when modals, drawers, or dialogs are open, accounts for scrollbar layout shift (preventing content jump), supports nested modals with an internal lock counter, and cleans up safely on unmount.
 
-```jsx
+```js
 import { useEffect, useRef, useCallback } from "react";
 
 // Keeps track of active locks globally so nested modals don't prematurely unlock scrolling
@@ -80,7 +80,6 @@ export function useScrollLock(isLocked = true, options = {}) {
 
   return { isLocked: isLockedRef.current, lock, unlock };
 }
-
 ```
 
 ---
@@ -89,7 +88,7 @@ export function useScrollLock(isLocked = true, options = {}) {
 
 #### 1. Standard Modal Dialog
 
-```jsx
+```js
 import { useState } from "react";
 
 function Modal({ isOpen, onClose }) {
@@ -119,12 +118,11 @@ function App() {
     </div>
   );
 }
-
 ```
 
 #### 2. Imperative Control (`lock` and `unlock`)
 
-```jsx
+```js
 function Drawer() {
   const { lock, unlock } = useScrollLock(false);
 
@@ -145,14 +143,13 @@ function Drawer() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Prevents Layout Shift (`reserveScrollBarGap`):** Dynamically calculates scrollbar width (`window.innerWidth - clientWidth`) and adds right padding to `<body>`, avoiding content jump when `overflow: hidden` removes the scrollbar.
-* **Nested Overlay Safety (`lockCount`):** Uses an internal counter so that opening a second nested modal doesn't accidentally unlock body scrolling when the nested modal unmounts.
-* **Automatic Cleanup:** Safely unlocks scrolling and restores initial body styles on unmount or when `isLocked` becomes `false`.
-* **SSR Safe:** Guards against `document` and `window` being undefined during server-side rendering.
+- **Prevents Layout Shift (`reserveScrollBarGap`):** Dynamically calculates scrollbar width (`window.innerWidth - clientWidth`) and adds right padding to `<body>`, avoiding content jump when `overflow: hidden` removes the scrollbar.
+- **Nested Overlay Safety (`lockCount`):** Uses an internal counter so that opening a second nested modal doesn't accidentally unlock body scrolling when the nested modal unmounts.
+- **Automatic Cleanup:** Safely unlocks scrolling and restores initial body styles on unmount or when `isLocked` becomes `false`.
+- **SSR Safe:** Guards against `document` and `window` being undefined during server-side rendering.

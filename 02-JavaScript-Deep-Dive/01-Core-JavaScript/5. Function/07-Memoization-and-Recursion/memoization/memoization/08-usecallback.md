@@ -4,19 +4,11 @@ Memoizes functions.
 
 ### Without useCallback
 
-```jsx
+```js
 function Parent() {
+  const handleClick = () => {};
 
-  const handleClick =
-    () => {};
-
-  return (
-    <Child
-      onClick={
-        handleClick
-      }
-    />
-  );
+  return <Child onClick={handleClick} />;
 }
 ```
 
@@ -26,15 +18,12 @@ Every render:
 New Function Created
 ```
 
-***
+---
 
 ### With useCallback
 
-```jsx
-const handleClick =
-  useCallback(() => {
-
-  }, []);
+```js
+const handleClick = useCallback(() => {}, []);
 ```
 
 Same function reference:
@@ -43,5 +32,4 @@ Same function reference:
 Improves React.memo effectiveness
 ```
 
-***
-
+---

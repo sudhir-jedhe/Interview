@@ -54,7 +54,6 @@ In Tailwind v4, configure your color variables in `globals.css` and use the `.da
   --muted: oklch(0.22 0.02 240);
   --muted-foreground: oklch(0.7 0.01 240);
 }
-
 ```
 
 ---
@@ -63,7 +62,7 @@ In Tailwind v4, configure your color variables in `globals.css` and use the `.da
 
 Because `next-themes` uses React Context, wrap it in a client component:
 
-```tsx
+```js
 // components/theme-provider.tsx
 "use client";
 
@@ -87,7 +86,7 @@ In your root `app/layout.tsx`, wrap the app in `ThemeProvider` and pass **`suppr
 
 `suppressHydrationWarning` is **required** because `next-themes` updates the `<html>` attributes on the client before hydration to prevent flickering.
 
-```tsx
+```js
 // app/layout.tsx
 import "@/app/globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -126,7 +125,7 @@ export default function RootLayout({
 
 When rendering UI that depends on the current theme (e.g., icons or labels), check if the component is mounted to prevent hydration mismatches:
 
-```tsx
+```js
 // components/theme-toggle.tsx
 "use client";
 
@@ -155,7 +154,12 @@ export function ThemeToggle() {
     >
       {theme === "dark" ? (
         /* Sun Icon */
-        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg
+          className="h-4 w-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -165,7 +169,12 @@ export function ThemeToggle() {
         </svg>
       ) : (
         /* Moon Icon */
-        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg
+          className="h-4 w-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -177,7 +186,6 @@ export function ThemeToggle() {
     </button>
   );
 }
-
 ```
 
 ---
@@ -186,7 +194,7 @@ export function ThemeToggle() {
 
 Server Components can safely use the theme semantic classes because the classes resolve in pure CSS:
 
-```tsx
+```js
 // app/page.tsx
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -201,7 +209,8 @@ export default function HomePage() {
       <div className="p-6 rounded-2xl bg-card border border-card-border shadow-sm space-y-3">
         <h2 className="text-lg font-semibold">Themed Card Component</h2>
         <p className="text-sm text-muted-foreground">
-          This card reacts immediately to theme changes without flash of unstyled content or hydration warnings.
+          This card reacts immediately to theme changes without flash of
+          unstyled content or hydration warnings.
         </p>
         <button className="px-4 py-2 text-sm font-medium rounded-xl bg-primary text-primary-foreground hover:opacity-90 transition-opacity">
           Action Button
@@ -210,13 +219,12 @@ export default function HomePage() {
     </main>
   );
 }
-
 ```
 
 ---
 
 ### Key Takeaways for Next.js App Router & Tailwind v4
 
-* **`attribute="class"`**: Tells `next-themes` to inject the `dark` class on `<html>`, matching Tailwind v4's `.dark` CSS block.
-* **`suppressHydrationWarning` on `<html>**`: Prevents Next.js warnings about mismatched HTML attributes caused by the theme injection script.
-* **`disableTransitionOnChange`**: Disables CSS transitions during the initial theme swap to prevent unwanted color flashing while the page is mounting.
+- **`attribute="class"`**: Tells `next-themes` to inject the `dark` class on `<html>`, matching Tailwind v4's `.dark` CSS block.
+- **`suppressHydrationWarning` on `<html>**`: Prevents Next.js warnings about mismatched HTML attributes caused by the theme injection script.
+- **`disableTransitionOnChange`**: Disables CSS transitions during the initial theme swap to prevent unwanted color flashing while the page is mounting.

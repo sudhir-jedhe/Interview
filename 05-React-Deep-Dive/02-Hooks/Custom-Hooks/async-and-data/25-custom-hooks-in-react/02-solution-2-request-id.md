@@ -21,43 +21,31 @@ A reusable pagination Hook can manage:
 ### **Implementation**
 
 ```javascript
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from "react";
 
 function usePagination(data, itemsPerPage = 10) {
   const [currentPage, setCurrentPage] = useState(1);
 
-  const totalPages = Math.ceil(
-    data.length / itemsPerPage
-  );
+  const totalPages = Math.ceil(data.length / itemsPerPage);
 
-  const safePage = Math.min(
-    currentPage,
-    Math.max(1, totalPages)
-  );
+  const safePage = Math.min(currentPage, Math.max(1, totalPages));
 
   const currentData = useMemo(() => {
     const startIndex = (safePage - 1) * itemsPerPage;
 
-    return data.slice(
-      startIndex,
-      startIndex + itemsPerPage
-    );
+    return data.slice(startIndex, startIndex + itemsPerPage);
   }, [data, safePage, itemsPerPage]);
 
   const nextPage = () => {
-    setCurrentPage(page =>
-      Math.min(page + 1, Math.max(1, totalPages))
-    );
+    setCurrentPage((page) => Math.min(page + 1, Math.max(1, totalPages)));
   };
 
   const previousPage = () => {
-    setCurrentPage(page => Math.max(page - 1, 1));
+    setCurrentPage((page) => Math.max(page - 1, 1));
   };
 
-  const goToPage = page => {
-    setCurrentPage(
-      Math.max(1, Math.min(page, Math.max(1, totalPages)))
-    );
+  const goToPage = (page) => {
+    setCurrentPage(Math.max(1, Math.min(page, Math.max(1, totalPages))));
   };
 
   return {
@@ -66,7 +54,7 @@ function usePagination(data, itemsPerPage = 10) {
     totalPages,
     nextPage,
     previousPage,
-    goToPage
+    goToPage,
   };
 }
 
@@ -75,26 +63,18 @@ export default usePagination;
 
 ### **Usage**
 
-```jsx
+```js
 function ProductList({ products }) {
-  const {
-    currentData,
-    currentPage,
-    totalPages,
-    nextPage,
-    previousPage
-  } = usePagination(products, 10);
+  const { currentData, currentPage, totalPages, nextPage, previousPage } =
+    usePagination(products, 10);
 
   return (
     <div>
-      {currentData.map(product => (
+      {currentData.map((product) => (
         <p key={product.id}>{product.name}</p>
       ))}
 
-      <button
-        onClick={previousPage}
-        disabled={currentPage === 1}
-      >
+      <button onClick={previousPage} disabled={currentPage === 1}>
         Previous
       </button>
 
@@ -132,7 +112,7 @@ Debouncing waits until the user stops typing for a specified duration before upd
 ### **Implementation**
 
 ```javascript
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 function useDebounce(value, delay = 500) {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -153,16 +133,16 @@ export default useDebounce;
 
 ### **Usage**
 
-```jsx
+```js
 function SearchProducts() {
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
 
   const debouncedSearch = useDebounce(search, 500);
 
   useEffect(() => {
     if (!debouncedSearch.trim()) return;
 
-    console.log('Call API:', debouncedSearch);
+    console.log("Call API:", debouncedSearch);
 
     // Fetch products using debouncedSearch
   }, [debouncedSearch]);
@@ -170,7 +150,7 @@ function SearchProducts() {
   return (
     <input
       value={search}
-      onChange={e => setSearch(e.target.value)}
+      onChange={(e) => setSearch(e.target.value)}
       placeholder="Search products..."
     />
   );
@@ -214,15 +194,15 @@ All these components need access to the logged-in user.
 
 You can use Context to share the user information.
 
-```jsx
-import { createContext, useContext, useState } from 'react';
+```js
+import { createContext, useContext, useState } from "react";
 
 const UserContext = createContext(null);
 
 function UserProvider({ children }) {
   const [user, setUser] = useState({
-    name: 'John',
-    role: 'admin'
+    name: "John",
+    role: "admin",
   });
 
   return (
@@ -236,7 +216,7 @@ function useUser() {
   const context = useContext(UserContext);
 
   if (context === null) {
-    throw new Error('useUser must be used within UserProvider');
+    throw new Error("useUser must be used within UserProvider");
   }
 
   return context;
@@ -281,17 +261,17 @@ npm install -D @testing-library/react @testing-library/jest-dom
 Custom Hook:
 
 ```javascript
-import { useState } from 'react';
+import { useState } from "react";
 
 export function useCounter() {
   const [count, setCount] = useState(0);
 
   const increment = () => {
-    setCount(prev => prev + 1);
+    setCount((prev) => prev + 1);
   };
 
   const decrement = () => {
-    setCount(prev => prev - 1);
+    setCount((prev) => prev - 1);
   };
 
   return { count, increment, decrement };
@@ -301,18 +281,18 @@ export function useCounter() {
 Test:
 
 ```javascript
-import { renderHook, act } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
-import { useCounter } from './useCounter';
+import { renderHook, act } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { useCounter } from "./useCounter";
 
-describe('useCounter', () => {
-  it('should initialize counter with zero', () => {
+describe("useCounter", () => {
+  it("should initialize counter with zero", () => {
     const { result } = renderHook(() => useCounter());
 
     expect(result.current.count).toBe(0);
   });
 
-  it('should increment counter', () => {
+  it("should increment counter", () => {
     const { result } = renderHook(() => useCounter());
 
     act(() => {
@@ -322,7 +302,7 @@ describe('useCounter', () => {
     expect(result.current.count).toBe(1);
   });
 
-  it('should decrement counter', () => {
+  it("should decrement counter", () => {
     const { result } = renderHook(() => useCounter());
 
     act(() => {
@@ -362,27 +342,27 @@ Use `useReducer` when state transitions are more complex or multiple state field
 ### **Example: Custom Hook with useReducer**
 
 ```javascript
-import { useReducer } from 'react';
+import { useReducer } from "react";
 
 const initialState = {
-  count: 0
+  count: 0,
 };
 
 function counterReducer(state, action) {
   switch (action.type) {
-    case 'INCREMENT':
+    case "INCREMENT":
       return {
         ...state,
-        count: state.count + 1
+        count: state.count + 1,
       };
 
-    case 'DECREMENT':
+    case "DECREMENT":
       return {
         ...state,
-        count: state.count - 1
+        count: state.count - 1,
       };
 
-    case 'RESET':
+    case "RESET":
       return initialState;
 
     default:
@@ -391,16 +371,13 @@ function counterReducer(state, action) {
 }
 
 function useCounter() {
-  const [state, dispatch] = useReducer(
-    counterReducer,
-    initialState
-  );
+  const [state, dispatch] = useReducer(counterReducer, initialState);
 
   return {
     count: state.count,
-    increment: () => dispatch({ type: 'INCREMENT' }),
-    decrement: () => dispatch({ type: 'DECREMENT' }),
-    reset: () => dispatch({ type: 'RESET' })
+    increment: () => dispatch({ type: "INCREMENT" }),
+    decrement: () => dispatch({ type: "DECREMENT" }),
+    reset: () => dispatch({ type: "RESET" }),
   };
 }
 
@@ -409,7 +386,7 @@ export default useCounter;
 
 Usage:
 
-```jsx
+```js
 function Counter() {
   const { count, increment, decrement, reset } = useCounter();
 
@@ -454,7 +431,7 @@ function Counter() {
 ## **Bonus: Five challenging senior-level scenarios**
 
 1. **Multiple components call **`useFetch('/api/products')`**.** How would you avoid duplicate API requests and share cached results?\
-   *Think about TanStack Query or a shared external store.*
+   _Think about TanStack Query or a shared external store._
 2. **A component unmounts while a request is running.** How would you cancel the request and clean up resources?
 3. **A search Hook receives 20 rapid input changes.** How would you combine debounce, cancellation, and stale-response protection?
 4. **A Custom Hook contains 10 different state variables.** When would you refactor it using `useReducer`?

@@ -13,23 +13,20 @@ Root
 
 Accessibility Roles:
 
-```jsx
-role="tree"
+```js
+role = "tree";
 
-role="treeitem"
+role = "treeitem";
 
-aria-expanded
+aria - expanded;
 
-aria-selected
+aria - selected;
 ```
 
 Example
 
-```jsx
-<div
-  role="treeitem"
-  aria-expanded="true"
->
+```js
+<div role="treeitem" aria-expanded="true">
   Documents
 </div>
 ```
@@ -40,5 +37,4 @@ Screen Reader:
 Documents Expanded
 ```
 
-***
-
+---

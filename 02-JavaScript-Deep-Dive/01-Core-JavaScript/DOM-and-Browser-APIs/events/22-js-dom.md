@@ -93,8 +93,8 @@ Consider:
 ```javascript
 const parent = document.getElementById("parent");
 
-console.log(parent.nodeName);       // DIV
-console.log(parent.nodeType);       // 1
+console.log(parent.nodeName); // DIV
+console.log(parent.nodeType); // 1
 console.log(parent.childNodes);
 console.log(parent.firstChild);
 console.log(parent.lastChild);
@@ -243,16 +243,14 @@ status.textContent = "Active";
 
 In React, the preferred approach is to update state:
 
-```jsx
+```js
 function CustomerStatus() {
   const [status, setStatus] = React.useState("Pending");
 
   return (
     <div>
       <p>{status}</p>
-      <button onClick={() => setStatus("Active")}>
-        Activate Customer
-      </button>
+      <button onClick={() => setStatus("Active")}>Activate Customer</button>
     </div>
   );
 }

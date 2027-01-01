@@ -33,8 +33,8 @@ const memoizedValue = useMemo(() => {
 
 #### **Example**
 
-```jsx
-import React, { useMemo } from 'react';
+```js
+import React, { useMemo } from "react";
 
 const ExpensiveComponent = ({ num }) => {
   // Expensive calculation
@@ -85,8 +85,8 @@ const memoizedFunction = useCallback(() => {
 
 #### **Example**
 
-```jsx
-import React, { useState, useCallback } from 'react';
+```js
+import React, { useState, useCallback } from "react";
 
 const ChildComponent = React.memo(({ onClick }) => {
   console.log("Child rendered");
@@ -121,13 +121,13 @@ In this example:
 
 ### **Key Differences Between `useMemo` and `useCallback`**
 
-| **Aspect**            | **`useMemo`**                             | **`useCallback`**                              |
-|-----------------------|-------------------------------------------|------------------------------------------------|
-| **Purpose**           | Memoizes **values** or **results** of computations | Memoizes **functions**                         |
-| **Use Case**          | Optimizing **expensive calculations** that return a value (e.g., derived data) | Preventing re-creation of a **function** on each render |
-| **Return Value**      | A **memoized value** (e.g., an object, array, or any computed value) | A **memoized function**                        |
-| **Common Use**        | Memoizing the result of expensive operations like calculations or filtering | Memoizing callback functions to avoid unnecessary re-renders of child components |
-| **Internal Mechanism**| Stores the computed result, re-calculates only when dependencies change | Stores the function reference, re-creates the function only when dependencies change |
+| **Aspect**             | **`useMemo`**                                                                  | **`useCallback`**                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| **Purpose**            | Memoizes **values** or **results** of computations                             | Memoizes **functions**                                                               |
+| **Use Case**           | Optimizing **expensive calculations** that return a value (e.g., derived data) | Preventing re-creation of a **function** on each render                              |
+| **Return Value**       | A **memoized value** (e.g., an object, array, or any computed value)           | A **memoized function**                                                              |
+| **Common Use**         | Memoizing the result of expensive operations like calculations or filtering    | Memoizing callback functions to avoid unnecessary re-renders of child components     |
+| **Internal Mechanism** | Stores the computed result, re-calculates only when dependencies change        | Stores the function reference, re-creates the function only when dependencies change |
 
 ---
 
@@ -149,8 +149,8 @@ In this example:
 
 1. **Example of `useMemo` for Expensive Calculations**:
 
-```jsx
-import React, { useState, useMemo } from 'react';
+```js
+import React, { useState, useMemo } from "react";
 
 const ExpensiveCalculationComponent = ({ num }) => {
   const calculateSquare = (n) => {
@@ -161,14 +161,18 @@ const ExpensiveCalculationComponent = ({ num }) => {
   // Memoize the result to prevent recalculating on every render
   const square = useMemo(() => calculateSquare(num), [num]);
 
-  return <div>The square of {num} is {square}</div>;
+  return (
+    <div>
+      The square of {num} is {square}
+    </div>
+  );
 };
 ```
 
 1. **Example of `useCallback` to Prevent Re-renders**:
 
-```jsx
-import React, { useState, useCallback } from 'react';
+```js
+import React, { useState, useCallback } from "react";
 
 const Button = React.memo(({ onClick }) => {
   console.log("Button rendered");

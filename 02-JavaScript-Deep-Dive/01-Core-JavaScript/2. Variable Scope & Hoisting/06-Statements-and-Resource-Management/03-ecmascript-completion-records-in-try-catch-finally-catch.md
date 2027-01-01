@@ -20,18 +20,18 @@ Any completion with `[[Type]] !== normal` is called an **abrupt completion**. Un
 When JavaScript evaluates `try { B } catch (e) { C } finally { F }`, it follows a strict three-step algorithm:
 
 1. **Evaluate `try` block (`B`):** Produces completion record `B_comp`.
-2. **Evaluate `catch` block (`C`) *only if* `B_comp.[[Type]] === throw`:**
+2. **Evaluate `catch` block (`C`) _only if_ `B_comp.[[Type]] === throw`:**
 
-* Binds `B_comp.[[Value]]` to the catch parameter `e` in a new `LexicalEnvironment`.
-* Evaluates `C` to produce `C_comp` (which replaces `B_comp` as the current result).
-* If `B_comp.[[Type]]` was `normal`, `return`, `break`, or `continue`, `catch` is **skipped completely** and `B_comp` is preserved as `pendingComp`.
+- Binds `B_comp.[[Value]]` to the catch parameter `e` in a new `LexicalEnvironment`.
+- Evaluates `C` to produce `C_comp` (which replaces `B_comp` as the current result).
+- If `B_comp.[[Type]]` was `normal`, `return`, `break`, or `continue`, `catch` is **skipped completely** and `B_comp` is preserved as `pendingComp`.
 
 1. **Evaluate `finally` block (`F`) unconditionally:**
 
-* The engine **suspends** `pendingComp` (whether it was `normal`, `return 42`, `throw err`, `break label`, or `continue`) and runs `F` to produce `F_comp`.
-* **The Override Rule:**
-* If `F_comp.[[Type]] === normal`, the engine **discards `F_comp**` and resumes the suspended `pendingComp`!
-* If `F_comp.[[Type]] !== normal` (i.e., `finally` executes its own `return`, `throw`, `break`, or `continue`), **`F_comp` completely overwrites `pendingComp**`—silently swallowing any pending return value or uncaught exception!
+- The engine **suspends** `pendingComp` (whether it was `normal`, `return 42`, `throw err`, `break label`, or `continue`) and runs `F` to produce `F_comp`.
+- **The Override Rule:**
+- If `F_comp.[[Type]] === normal`, the engine **discards `F_comp**`and resumes the suspended`pendingComp`!
+- If `F_comp.[[Type]] !== normal` (i.e., `finally` executes its own `return`, `throw`, `break`, or `continue`), **`F_comp` completely overwrites `pendingComp**`—silently swallowing any pending return value or uncaught exception!
 
 ---
 
@@ -42,14 +42,13 @@ When JavaScript evaluates `try { B } catch (e) { C } finally { F }`, it follows 
 ```javascript
 function overrideReturn() {
   try {
-    return 'from try';   // 1. Produces Completion { [[Type]]: return, [[Value]]: 'from try' }
+    return "from try"; // 1. Produces Completion { [[Type]]: return, [[Value]]: 'from try' }
   } finally {
-    return 'from finally'; // 2. F_comp is abrupt (return) -> overwrites pendingComp!
+    return "from finally"; // 2. F_comp is abrupt (return) -> overwrites pendingComp!
   }
 }
 
 console.log(overrideReturn()); // "from finally"
-
 ```
 
 Even more dangerously, an abrupt completion in `finally` **silently swallows an uncaught exception** from `try` or `catch`:
@@ -57,19 +56,18 @@ Even more dangerously, an abrupt completion in `finally` **silently swallows an 
 ```javascript
 function swallowError() {
   try {
-    throw new Error('Critical DB failure'); // 1. pendingComp = { [[Type]]: throw, [[Value]]: Error }
+    throw new Error("Critical DB failure"); // 1. pendingComp = { [[Type]]: throw, [[Value]]: Error }
   } finally {
-    return 'recovered without catch!';      // 2. F_comp = { [[Type]]: return } -> overwrites throw!
+    return "recovered without catch!"; // 2. F_comp = { [[Type]]: return } -> overwrites throw!
   }
 }
 
 console.log(swallowError()); // "recovered without catch!" (No error is ever thrown!)
-
 ```
 
 #### Scenario B: `finally` Mutates a Local Variable After `try` Evaluates `return`
 
-Why does a `return x` in `try` return the *old* value of `x` even when `finally` increments `x`? Because `return x` evaluates `x` **before** `finally` runs, locking `[[Value]]` into the suspended Completion Record:
+Why does a `return x` in `try` return the _old_ value of `x` even when `finally` increments `x`? Because `return x` evaluates `x` **before** `finally` runs, locking `[[Value]]` into the suspended Completion Record:
 
 ```javascript
 function returnSnapshot() {
@@ -77,15 +75,14 @@ function returnSnapshot() {
   try {
     return count; // 1. Evaluates `count` NOW -> pendingComp = { [[Type]]: return, [[Value]]: 1 }
   } finally {
-    count += 99;  // 2. Mutates `count` to 100, then evaluates to { [[Type]]: normal, [[Value]]: ~empty~ }
-  }               // 3. F_comp is `normal`, so engine resumes pendingComp -> returns 1!
+    count += 99; // 2. Mutates `count` to 100, then evaluates to { [[Type]]: normal, [[Value]]: ~empty~ }
+  } // 3. F_comp is `normal`, so engine resumes pendingComp -> returns 1!
 }
 
 console.log(returnSnapshot()); // 1 (NOT 100!)
-
 ```
 
-*(Note: If `count` were an object `{ value: 1 }` and `finally` mutated `obj.value = 100`, `pendingComp.[[Value]]` holds the object reference, so the caller would see `{ value: 100 }`.)*
+_(Note: If `count` were an object `{ value: 1 }` and `finally` mutated `obj.value = 100`, `pendingComp.[[Value]]` holds the object reference, so the caller would see `{ value: 100 }`.)_
 
 #### Scenario C: `break` / `continue` Inside `try` Intercepted by `finally`
 
@@ -103,7 +100,7 @@ function loopJumpOverride() {
         continue; // 2. F_comp = { [[Type]]: continue } -> overrides `break`! Loop does NOT exit!
       }
     }
-    console.log('Processed:', i);
+    console.log("Processed:", i);
   }
 }
 
@@ -112,7 +109,6 @@ loopJumpOverride();
 // Processed: 0
 // (i === 1 skips console.log via `continue`, NOT `break`!)
 // Processed: 2
-
 ```
 
 ---
@@ -120,7 +116,7 @@ loopJumpOverride();
 ### 3. Completion Record Precedence Matrix
 
 | `try / catch` Outcome (`pendingComp`)  | `finally` Outcome (`F_comp`)          | Final Result of `try / catch / finally`            |
-| -------------------------------------- | ------------------------------------- | -------------------------------------------------- |
+| -------------------------------------- | ------------------------------------- | -------------------------------------------------- | ----------- | -------------------------------------------------- |
 | `{ [[Type]]: normal }`                 | `{ [[Type]]: normal }`                | `{ [[Type]]: normal }` (continues after `finally`) |
 | `{ [[Type]]: return, [[Value]]: A }`   | `{ [[Type]]: normal }`                | Returns `A` (`pendingComp` preserved)              |
 | `{ [[Type]]: return, [[Value]]: A }`   | `{ [[Type]]: return, [[Value]]: B }`  | Returns `B` (`F_comp` overwrites `A`)              |
@@ -157,13 +153,13 @@ This feature is standardized in modern ECMAScript (ES2025).
 
 Imagine a React application that interacts with:
 
-* File handles.
-* Database connections.
-* Network streams.
-* Locks.
-* Transactions.
-* Subscriptions.
-* Other resources that require explicit release.
+- File handles.
+- Database connections.
+- Network streams.
+- Locks.
+- Transactions.
+- Subscriptions.
+- Other resources that require explicit release.
 
 Consider this example:
 
@@ -182,10 +178,10 @@ function processFile() {
 
 This works, but there are potential problems:
 
-* Developers must remember to write cleanup logic.
-* Every resource requires its own cleanup handling.
-* Nested resources make cleanup difficult to maintain.
-* If cleanup throws an error, it can overwrite the original error.
+- Developers must remember to write cleanup logic.
+- Every resource requires its own cleanup handling.
+- Nested resources make cleanup difficult to maintain.
+- If cleanup throws an error, it can overwrite the original error.
 
 Explicit Resource Management provides a standardized protocol for these situations.
 
@@ -213,9 +209,9 @@ class DatabaseConnection {
 
 Here:
 
-* Constructor acquires the resource.
-* `query()` performs the operation.
-* `[Symbol.dispose]()` releases the resource.
+- Constructor acquires the resource.
+- `query()` performs the operation.
+- `[Symbol.dispose]()` releases the resource.
 
 The object now follows the synchronous disposal protocol.
 
@@ -279,10 +275,10 @@ Some resources require asynchronous cleanup.
 
 For example:
 
-* Closing a network connection.
-* Releasing an asynchronous lock.
-* Closing a file handle through an asynchronous API.
-* Finalizing a stream.
+- Closing a network connection.
+- Releasing an asynchronous lock.
+- Closing a file handle through an asynchronous API.
+- Finalizing a stream.
 
 For these resources, JavaScript provides `Symbol.asyncDispose` and `await using`.
 
@@ -365,7 +361,7 @@ function processResource() {
   const resource = {
     close() {
       throw new Error("Cleanup failed");
-    }
+    },
   };
 
   try {
@@ -441,10 +437,7 @@ try {
   if (error instanceof SuppressedError) {
     console.log("Cleanup error:", error.error.message);
 
-    console.log(
-      "Original error:",
-      error.suppressed.message
-    );
+    console.log("Original error:", error.suppressed.message);
   } else {
     console.error(error);
   }
@@ -641,9 +634,7 @@ class WebSocketResource {
 }
 
 function processConnection() {
-  using connection = new WebSocketResource(
-    "wss://example.com"
-  );
+  using connection = new WebSocketResource("wss://example.com");
 
   console.log("Processing connection");
 }
@@ -685,16 +676,14 @@ React's `useEffect` cleanup is designed around component lifecycle and effect re
 
 For example:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function LiveDashboard() {
   const [status, setStatus] = useState("Connecting");
 
   useEffect(() => {
-    const socket = new WebSocket(
-      "wss://example.com"
-    );
+    const socket = new WebSocket("wss://example.com");
 
     socket.onopen = () => setStatus("Connected");
     socket.onclose = () => setStatus("Disconnected");

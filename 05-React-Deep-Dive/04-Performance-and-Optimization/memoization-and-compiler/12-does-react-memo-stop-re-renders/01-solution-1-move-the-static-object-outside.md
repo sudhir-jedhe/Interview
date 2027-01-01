@@ -2,7 +2,7 @@
 
 If the object is static and does not rely on component props/state, define it outside the render function so it shares a single memory reference:
 
-```jsx
+```js
 // Object reference is initialized once and stays identical across all renders
 const USER_DATA = { name: "Priya" };
 
@@ -16,8 +16,6 @@ function Parent() {
     </>
   );
 }
-
 ```
 
 ---
-

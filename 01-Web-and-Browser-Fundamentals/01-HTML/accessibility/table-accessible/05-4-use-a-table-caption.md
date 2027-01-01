@@ -2,15 +2,11 @@
 
 A caption helps users understand what the table contains.
 
-```jsx
+```js
 <table>
-  <caption>
-    Employee Directory
-  </caption>
+  <caption>Employee Directory</caption>
 
-  <thead>
-    ...
-  </thead>
+  <thead>...</thead>
 </table>
 ```
 
@@ -20,5 +16,4 @@ Screen reader output:
 Employee Directory Table
 ```
 
-***
-
+---

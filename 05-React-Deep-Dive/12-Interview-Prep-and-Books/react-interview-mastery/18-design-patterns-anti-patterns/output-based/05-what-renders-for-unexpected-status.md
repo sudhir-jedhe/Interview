@@ -1,6 +1,6 @@
 # What Renders When `status` Is an Unexpected Value Like `"unknown"`?
 
-```jsx
+```js
 function StatusBadge({ status }) {
   return status === "active" ? (
     <span className="green">Active</span>

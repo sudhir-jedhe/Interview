@@ -5,9 +5,12 @@
 Using React's `useEffectEvent` ensures the interval callback always accesses the freshest props and state without resetting the active `setInterval` timer every time the parent component re-renders:
 
 ```javascript
-import { useEffect, useEffectEvent } from 'react';
+import { useEffect, useEffectEvent } from "react";
 
-export function useIntervalWhen(callback, { ms = 1000, when = true, startImmediately = false } = {}) {
+export function useIntervalWhen(
+  callback,
+  { ms = 1000, when = true, startImmediately = false } = {},
+) {
   const onTick = useEffectEvent(callback);
 
   useEffect(() => {
@@ -24,7 +27,6 @@ export function useIntervalWhen(callback, { ms = 1000, when = true, startImmedia
     return () => clearInterval(id);
   }, [ms, when, startImmediately]);
 }
-
 ```
 
 ### Standard React 18+ Alternative (Using `useRef`)
@@ -32,11 +34,11 @@ export function useIntervalWhen(callback, { ms = 1000, when = true, startImmedia
 For React 18 codebases (or when supporting `@uidotdev/usehooks`'s positional parameter signature `useIntervalWhen(cb, { ms, when, startImmediately })`), storing `callback` in a `useRef` achieves the exact same non-restarting timer behavior:
 
 ```javascript
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 export function useIntervalWhen(
   callback,
-  { ms = 1000, when = true, startImmediately = false } = {}
+  { ms = 1000, when = true, startImmediately = false } = {},
 ) {
   const callbackRef = useRef(callback);
   callbackRef.current = callback;
@@ -55,16 +57,15 @@ export function useIntervalWhen(
     return () => clearInterval(id);
   }, [ms, when, startImmediately]);
 }
-
 ```
 
 ### Usage Example: Start / Pause / Resume Stopwatch & Auto-Refresh
 
 Because `when` is just a boolean expression, you can tie it directly to UI toggle state, `document.visibilityState`, or network status:
 
-```jsx
-import { useState } from 'react';
-import { useIntervalWhen } from './useIntervalWhen';
+```js
+import { useState } from "react";
+import { useIntervalWhen } from "./useIntervalWhen";
 
 function StopwatchTimer() {
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
@@ -75,7 +76,7 @@ function StopwatchTimer() {
     () => {
       setElapsedSeconds((prev) => prev + 1);
     },
-    { ms: 1000, when: isRunning }
+    { ms: 1000, when: isRunning },
   );
 
   const handleReset = () => {
@@ -87,9 +88,9 @@ function StopwatchTimer() {
     <div>
       <h3>Elapsed: {elapsedSeconds}s</h3>
 
-      <div style={{ display: 'flex', gap: 8 }}>
+      <div style={{ display: "flex", gap: 8 }}>
         <button type="button" onClick={() => setIsRunning((prev) => !prev)}>
-          {isRunning ? 'Pause' : elapsedSeconds > 0 ? 'Resume' : 'Start'}
+          {isRunning ? "Pause" : elapsedSeconds > 0 ? "Resume" : "Start"}
         </button>
         <button
           type="button"
@@ -102,14 +103,13 @@ function StopwatchTimer() {
     </div>
   );
 }
-
 ```
 
 ### Key Design Details & Edge Cases
 
-* **No timer drift from parent re-renders:** Passing an inline arrow function (`() => setCount(count + 1)`) does not include `callback` in `useEffect`'s dependency array, so changing component state never resets the countdown mid-tick.
-* **Immediate leading execution (`startImmediately`):** By default, `setInterval` waits one full `ms` cycle before firing the first tick. Setting `startImmediately: true` invokes `callback()` synchronously the moment `when` transitions to `true`—useful for polling endpoints immediately when a user opens a dashboard tab.
-* **Self-pausing countdowns:** Because `when` is evaluated on every render, you can pass `when: isRunning && secondsLeft > 0` so the timer automatically stops itself the instant a countdown hits zero without manual cleanup logic.
+- **No timer drift from parent re-renders:** Passing an inline arrow function (`() => setCount(count + 1)`) does not include `callback` in `useEffect`'s dependency array, so changing component state never resets the countdown mid-tick.
+- **Immediate leading execution (`startImmediately`):** By default, `setInterval` waits one full `ms` cycle before firing the first tick. Setting `startImmediately: true` invokes `callback()` synchronously the moment `when` transitions to `true`—useful for polling endpoints immediately when a user opens a dashboard tab.
+- **Self-pausing countdowns:** Because `when` is evaluated on every render, you can pass `when: isRunning && secondsLeft > 0` so the timer automatically stops itself the instant a countdown hits zero without manual cleanup logic.
 
 | Option                 | Default | Behavior                                                                                   |
 | ---------------------- | ------- | ------------------------------------------------------------------------------------------ |

@@ -31,7 +31,7 @@ console.log(sum(10, 20)); // Output: 30
 A function expression is when you define a function and assign it to a variable. Functions can be passed around like any other data type (as an argument to another function, returned from another function, etc.).
 
 ```javascript
-const sum = function(a, b) {
+const sum = function (a, b) {
   return a + b;
 };
 
@@ -62,9 +62,9 @@ In JavaScript, a **method** is simply a function that is a property of an object
 
 ```javascript
 const obj = {
-  sum: function(a, b) {
+  sum: function (a, b) {
     return a + b;
-  }
+  },
 };
 
 console.log(obj.sum(10, 20)); // Output: 30
@@ -94,7 +94,6 @@ Here, `sum` is a method defined inside the class `MethodExample`. When you creat
 ### **Understanding the Difference Between Functions and Methods**
 
 - **Function**: A standalone block of code that can be invoked without being attached to an object or class. It can be invoked directly, like `sum(10, 20)`.
-  
 - **Method**: A function that is **attached to an object** or a **class**. It can only be invoked via an instance of that object or class, like `obj.sum(10, 20)` or `methodExample.sum(10, 20)`.
 
 ---
@@ -108,9 +107,9 @@ Here, `sum` is a method defined inside the class `MethodExample`. When you creat
 const person = {
   firstName: "John",
   lastName: "Doe",
-  fullName: function() {
+  fullName: function () {
     return this.firstName + " " + this.lastName;
-  }
+  },
 };
 
 console.log(person.fullName()); // Output: John Doe
@@ -126,8 +125,8 @@ const person = {
   firstName: "John",
   lastName: "Doe",
   fullName: () => {
-    return this.firstName + " " + this.lastName;  // 'this' refers to the outer scope, not 'person'
-  }
+    return this.firstName + " " + this.lastName; // 'this' refers to the outer scope, not 'person'
+  },
 };
 
 console.log(person.fullName()); // Output: undefined undefined
@@ -148,7 +147,7 @@ Here, `this` doesn't refer to the `person` object because arrow functions **do n
 
 Would you like to see more examples or dive deeper into specific aspects of functions and methods in JavaScript?
 
-**************************
+---
 
 # **JavaScript Function vs Method – Complete Interview Explanation**
 
@@ -189,7 +188,7 @@ function greet() {
 **Function expression**
 
 ```javascript
-const greet = function() {
+const greet = function () {
   return "Hello";
 };
 ```
@@ -210,9 +209,9 @@ A method is a function stored as a property of an object.
 const person = {
   name: "John",
 
-  greet: function() {
+  greet: function () {
     return `Hello ${this.name}`;
-  }
+  },
 };
 
 console.log(person.greet()); // Hello John
@@ -237,12 +236,12 @@ const person = {
 
   greet() {
     return `Hello ${this.name}`;
-  }
+  },
 };
 
 const greetFn = person.greet;
 
-console.log(greetFn()); 
+console.log(greetFn());
 ```
 
 In strict mode, this returns `"Hello undefined"` because the function is called without an object receiver.
@@ -271,10 +270,10 @@ function calculate(a, b) {
 const calculator = {
   calculate(a, b) {
     return a + b;
-  }
+  },
 };
 
-console.log(calculate(10, 20)); 
+console.log(calculate(10, 20));
 console.log(calculator.calculate(10, 20));
 ```
 
@@ -292,7 +291,7 @@ const user = {
 
   getName() {
     return this.name;
-  }
+  },
 };
 
 console.log(user.getName()); // Sudhir
@@ -308,9 +307,9 @@ Because the method is invoked through `user`.
 const user = {
   name: "Sudhir",
 
-  getName: function() {
+  getName: function () {
     return this.name;
-  }
+  },
 };
 
 console.log(user.getName()); // Sudhir
@@ -324,7 +323,7 @@ const user = {
 
   getName() {
     return this.name;
-  }
+  },
 };
 
 const fn = user.getName;
@@ -352,12 +351,12 @@ const user = {
 
   getName() {
     return this.name;
-  }
+  },
 };
 
 const fn = user.getName;
 
-console.log(fn.call(user));  // Sudhir
+console.log(fn.call(user)); // Sudhir
 console.log(fn.apply(user)); // Sudhir
 
 const boundFn = fn.bind(user);
@@ -386,7 +385,7 @@ const person = {
 
   fullName: () => {
     return this.firstName + " " + this.lastName;
-  }
+  },
 };
 
 console.log(person.fullName());
@@ -409,7 +408,7 @@ const person = {
 
   fullName() {
     return `${this.firstName} ${this.lastName}`;
-  }
+  },
 };
 
 console.log(person.fullName()); // John Doe
@@ -427,7 +426,7 @@ const user = {
     setTimeout(() => {
       console.log(this.name);
     }, 1000);
-  }
+  },
 };
 
 user.getName(); // John
@@ -478,13 +477,13 @@ console.log(employee.company); // undefined
 
 Consider a React class component:
 
-```jsx
+```js
 class UserProfile extends React.Component {
   constructor(props) {
     super(props);
 
     this.state = {
-      name: "John"
+      name: "John",
     };
 
     this.handleClick = this.handleClick.bind(this);
@@ -495,11 +494,7 @@ class UserProfile extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Show Name
-      </button>
-    );
+    return <button onClick={this.handleClick}>Show Name</button>;
   }
 }
 ```

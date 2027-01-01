@@ -451,7 +451,7 @@ React uses its own **Synthetic Event System**, which wraps native events and del
 
 React 19 natively supports Web Components and Custom Events! You can listen directly to custom DOM events on custom element JSX tags like standard props:
 
-```jsx
+```js
 // Works seamlessly in React 19+
 function ParentApp() {
   const handleFollow = (e) => {
@@ -466,7 +466,7 @@ function ParentApp() {
 
 In React 18 and earlier, JSX props like `onCustomEvent={...}` do **not** register native event listeners on custom elements. You must attach a native `addEventListener` manually using a React `ref` or `useEffect`:
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function LegacyReactWrapper() {

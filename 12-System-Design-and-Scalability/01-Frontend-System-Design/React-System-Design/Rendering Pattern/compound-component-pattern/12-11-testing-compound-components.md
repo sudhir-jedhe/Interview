@@ -12,7 +12,7 @@ Tests focus on:
 
 Example test:
 
-```jsx
+```js
 render(
   <Tabs defaultTab="home">
     <Tabs.List>
@@ -31,4 +31,3 @@ expect(screen.getByText("Content")).toBeInTheDocument();
 Simple and behavior-driven.
 
 ---
-

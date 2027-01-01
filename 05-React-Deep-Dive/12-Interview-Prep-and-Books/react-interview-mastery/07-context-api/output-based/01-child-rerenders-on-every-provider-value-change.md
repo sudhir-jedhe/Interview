@@ -1,11 +1,11 @@
 # Output-Based: Does `Child` re-render on every `count` increment, even though it only reads `count`?
 
-```jsx
+```js
 const CountContext = createContext();
 
 function App() {
   const [count, setCount] = useState(0);
-  console.log('App render');
+  console.log("App render");
   return (
     <CountContext.Provider value={{ count, setCount }}>
       <Child />
@@ -14,7 +14,7 @@ function App() {
 }
 
 function Child() {
-  console.log('Child render');
+  console.log("Child render");
   const { count } = useContext(CountContext);
   return <p>{count}</p>;
 }

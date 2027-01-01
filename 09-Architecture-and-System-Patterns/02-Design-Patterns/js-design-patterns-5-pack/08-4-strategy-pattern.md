@@ -54,7 +54,7 @@ const deliveryStrategies = {
 
   sameDay(amount) {
     return amount + 200;
-  }
+  },
 };
 
 function calculateDelivery(type, amount) {
@@ -94,7 +94,7 @@ export const paymentStrategies = {
 
     pay(amount) {
       return `Processing UPI payment of ₹${amount}`;
-    }
+    },
   },
 
   card: {
@@ -102,7 +102,7 @@ export const paymentStrategies = {
 
     pay(amount) {
       return `Processing card payment of ₹${amount}`;
-    }
+    },
   },
 
   netBanking: {
@@ -110,14 +110,14 @@ export const paymentStrategies = {
 
     pay(amount) {
       return `Processing net banking payment of ₹${amount}`;
-    }
-  }
+    },
+  },
 };
 ```
 
 React component:
 
-```jsx
+```js
 import { useState } from "react";
 import { paymentStrategies } from "./paymentStrategies.js";
 
@@ -138,16 +138,14 @@ function Checkout() {
 
       <select
         value={paymentMethod}
-        onChange={event => setPaymentMethod(event.target.value)}
+        onChange={(event) => setPaymentMethod(event.target.value)}
       >
         <option value="upi">UPI</option>
         <option value="card">Credit Card</option>
         <option value="netBanking">Net Banking</option>
       </select>
 
-      <button onClick={handlePayment}>
-        Pay Now
-      </button>
+      <button onClick={handlePayment}>Pay Now</button>
     </div>
   );
 }
@@ -178,4 +176,3 @@ Selected strategy
 **Senior-level interview point:** Strategy Pattern is particularly useful when multiple algorithms share the same responsibility but differ in implementation.
 
 For example, tax calculation, discount calculation, payment processing, sorting, and validation.
-

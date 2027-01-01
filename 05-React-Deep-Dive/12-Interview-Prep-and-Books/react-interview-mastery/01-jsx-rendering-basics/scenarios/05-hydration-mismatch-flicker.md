@@ -4,7 +4,7 @@
 
 **Approach:** Hydration reuses the server-rendered DOM and only attaches event listeners/reconciles against it — it doesn't blindly trust that the client's first render will produce identical output. A common cause is rendering something environment-dependent (like `new Date().toLocaleString()` or `window`-based checks) directly in JSX during the initial render, which differs between server and client:
 
-```jsx
+```js
 // Bad: differs between server and first client render
 function Timestamp() {
   return <span>{new Date().toLocaleTimeString()}</span>;
@@ -16,7 +16,7 @@ function Timestamp() {
   React.useEffect(() => {
     setTime(new Date().toLocaleTimeString());
   }, []);
-  return <span>{time ?? '--:--:--'}</span>;
+  return <span>{time ?? "--:--:--"}</span>;
 }
 ```
 

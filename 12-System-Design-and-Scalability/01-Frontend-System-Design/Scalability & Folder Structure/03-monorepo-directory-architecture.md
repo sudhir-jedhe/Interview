@@ -50,7 +50,6 @@ Define the workspaces using your package manager (pnpm recommended for monorepos
   },
   "packageManager": "pnpm@9.0.0"
 }
-
 ```
 
 ### `turbo.json`
@@ -74,7 +73,6 @@ Configure the execution graph so dependencies build in the correct topological o
     }
   }
 }
-
 ```
 
 ---
@@ -86,16 +84,16 @@ Instead of duplicating Tailwind configs across apps, centralize your design toke
 ### A. Tailwind Shared Preset (`/packages/config-tailwind/tailwind.config.ts`)
 
 ```typescript
-import type { Config } from 'tailwindcss';
+import type { Config } from "tailwindcss";
 
-const config: Omit<Config, 'content'> = {
+const config: Omit<Config, "content"> = {
   theme: {
     extend: {
       colors: {
         brand: {
-          50: '#f0fdf4',
-          500: '#22c55e',
-          900: '#14532d',
+          50: "#f0fdf4",
+          500: "#22c55e",
+          900: "#14532d",
         },
       },
     },
@@ -104,7 +102,6 @@ const config: Omit<Config, 'content'> = {
 };
 
 export default config;
-
 ```
 
 ### B. UI Package Configuration (`/packages/ui/package.json`)
@@ -134,12 +131,11 @@ export default config;
     "react": "^18.0.0"
   }
 }
-
 ```
 
 ### C. Shared Component (`/packages/ui/src/Button.tsx`)
 
-```tsx
+```js
 import React from 'react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -147,11 +143,11 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
 }
 
-export const Button: React.FC<ButtonProps> = ({ 
-  variant = 'primary', 
-  children, 
-  className = '', 
-  ...props 
+export const Button: React.FC<ButtonProps> = ({
+  variant = 'primary',
+  children,
+  className = '',
+  ...props
 }) => {
   const baseStyles = 'px-4 py-2 rounded-lg font-medium transition-colors focus:outline-none';
   const variants = {
@@ -193,7 +189,6 @@ Encapsulate HTTP logic, endpoints, and response types into a headless SDK packag
     "typescript": "^5.0.0"
   }
 }
-
 ```
 
 ### B. API Client Source (`/packages/api-client/src/index.ts`)
@@ -219,15 +214,18 @@ export class ApiClient {
     this.getToken = config.getToken;
   }
 
-  private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+  private async request<T>(
+    endpoint: string,
+    options: RequestInit = {},
+  ): Promise<T> {
     const token = this.getToken ? await this.getToken() : null;
     const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
       ...(options.headers as Record<string, string>),
     };
 
     if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
+      headers["Authorization"] = `Bearer ${token}`;
     }
 
     const response = await fetch(`${this.baseUrl}${endpoint}`, {
@@ -245,10 +243,9 @@ export class ApiClient {
   // Domain Endpoint Methods
   users = {
     getById: (id: string) => this.request<User>(`/users/${id}`),
-    list: () => this.request<User[]>('/users'),
+    list: () => this.request<User[]>("/users"),
   };
 }
-
 ```
 
 ---
@@ -273,7 +270,6 @@ Link workspace dependencies using `workspace:*`:
     "tailwindcss": "^3.4.0"
   }
 }
-
 ```
 
 ### B. App Tailwind Config (`/apps/web/tailwind.config.ts`)
@@ -281,24 +277,23 @@ Link workspace dependencies using `workspace:*`:
 Import the shared Tailwind preset and add the `@repo/ui` package directory to `content` so Tailwind scans the shared component source files for class names:
 
 ```typescript
-import type { Config } from 'tailwindcss';
-import sharedConfig from '@repo/config-tailwind/tailwind.config';
+import type { Config } from "tailwindcss";
+import sharedConfig from "@repo/config-tailwind/tailwind.config";
 
 const config: Config = {
   presets: [sharedConfig],
   content: [
-    './src/**/*.{js,ts,jsx,tsx}',
-    '../../packages/ui/src/**/*.{js,ts,jsx,tsx}', // Scan shared UI components!
+    "./src/**/*.{js,ts,jsx,tsx}",
+    "../../packages/ui/src/**/*.{js,ts,jsx,tsx}", // Scan shared UI components!
   ],
 };
 
 export default config;
-
 ```
 
 ### C. Usage in Next.js / React View (`/apps/web/src/app/page.tsx`)
 
-```tsx
+```js
 import { useEffect, useState } from 'react';
 import { Button } from '@repo/ui';
 import { ApiClient, User } from '@repo/api-client';
@@ -318,7 +313,7 @@ export default function HomePage() {
   return (
     <main className="p-8 space-y-4">
       <h1 className="text-2xl font-bold text-brand-900">Workspace Dashboard</h1>
-      
+
       {/* Consuming shared Tailwind button */}
       <Button variant="primary" onClick={() => alert('Clicked!')}>
         Action Button

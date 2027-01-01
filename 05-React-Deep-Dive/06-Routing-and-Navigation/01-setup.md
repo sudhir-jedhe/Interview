@@ -11,7 +11,7 @@ node -v
 
 ```
 
-*(If Node.js is not installed, download and install it from the official [Node.js website](https://nodejs.org/)).*
+_(If Node.js is not installed, download and install it from the official [Node.js website](https://nodejs.org/))._
 
 ---
 
@@ -24,7 +24,7 @@ npm create vite@latest my-react-app -- --template react
 
 ```
 
-*(Replace `my-react-app` with whatever you want to name your project directory).*
+_(Replace `my-react-app` with whatever you want to name your project directory)._
 
 ---
 
@@ -47,10 +47,10 @@ Your terminal will output a local URL (usually `http://localhost:5173`). Open th
 
 When you open your project in a code editor (like VS Code), you will notice a clean directory layout:
 
-* **`src/main.jsx`**: The entry point of your application that targets the root DOM node.
-* **`src/App.jsx`**: The root component where you begin building your user interface.
-* **`public/`**: Static assets like images or icons.
-* **`package.json`**: Manages dependencies and script commands.
+- **`src/main.jsx`**: The entry point of your application that targets the root DOM node.
+- **`src/App.jsx`**: The root component where you begin building your user interface.
+- **`public/`**: Static assets like images or icons.
+- **`package.json`**: Manages dependencies and script commands.
 
 Here is how to set up a modern **Next.js** application from scratch. Next.js is a powerful React framework built by Vercel that supports Server-Side Rendering (SSR), Static Site Generation (SSG), App Router, and built-in API routing out of the box.
 
@@ -67,10 +67,10 @@ npx create-next-app@latest my-next-app
 
 During the setup prompt, you will be asked a few configuration preferences. Recommended settings for a modern setup include:
 
-* **TypeScript?** `No` *(or `Yes` if you prefer static typing)*
-* **Tailwind CSS?** `Yes` *(great for clean, responsive styling)*
-* **App Router?** `Yes` *(the modern standard routing paradigm)*
-* **Import alias?** `Yes` *(defaults to `@/*`)*
+- **TypeScript?** `No` _(or `Yes` if you prefer static typing)_
+- **Tailwind CSS?** `Yes` _(great for clean, responsive styling)_
+- **App Router?** `Yes` _(the modern standard routing paradigm)_
+- **Import alias?** `Yes` _(defaults to `@/_`)\*
 
 ---
 
@@ -92,10 +92,10 @@ Your terminal will output a local URL (usually `http://localhost:3000`). Open th
 
 With the modern Next.js App Router, routing is handled entirely by your folder structure inside the `app/` directory:
 
-* **`app/layout.jsx`**: The root layout wrapper containing global HTML tags, fonts, and providers.
-* **`app/page.jsx`**: Your application's homepage (`http://localhost:3000/`).
-* **`app/about/page.jsx`**: Automatically creates a nested route at `http://localhost:3000/about`.
-* **`public/`**: Static assets like images and icons.
+- **`app/layout.jsx`**: The root layout wrapper containing global HTML tags, fonts, and providers.
+- **`app/page.jsx`**: Your application's homepage (`http://localhost:3000/`).
+- **`app/about/page.jsx`**: Automatically creates a nested route at `http://localhost:3000/about`.
+- **`public/`**: Static assets like images and icons.
 
 **TanStack Start** is a full-stack React framework powered by **TanStack Router**, providing features like file-based routing, server-side rendering (SSR), type-safe navigation, and **Server Functions**.
 
@@ -112,7 +112,7 @@ npx @tanstack/cli@latest create my-tanstack-app
 
 ```
 
-*(During the prompts, select your preferred package manager and enable options like Tailwind CSS if desired).*
+_(During the prompts, select your preferred package manager and enable options like Tailwind CSS if desired)._
 
 ---
 
@@ -135,7 +135,7 @@ In TanStack Start, routing and data fetching are handled seamlessly using file-b
 
 Here is an example of a route file (`src/routes/users.tsx`) that uses a **Server Function** (`createServerFn`) to fetch data securely on the server and a **Loader** to pass data directly into the component:
 
-```tsx
+```js
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import axios from 'axios'
@@ -162,7 +162,7 @@ function UsersPage() {
   return (
     <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg border border-gray-100 font-sans">
       <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">User Directory (TanStack Start)</h1>
-      
+
       <ul className="space-y-3 max-h-80 overflow-y-auto pr-1">
         {users.map((user: any) => (
           <li
@@ -187,9 +187,9 @@ function UsersPage() {
 
 1. **End-to-End Type Safety:** Fully typed params, search queries, and route transitions out-of-the-box via TanStack Router.
 2. **Server Functions (`createServerFn`):** Easily write backend execution logic right alongside your UI code without manually creating standalone API route files.
-3. **Loader-based Data Fetching:** Data loads *before* navigation finishes, eliminating waterfalls and layout pop-ins.
+3. **Loader-based Data Fetching:** Data loads _before_ navigation finishes, eliminating waterfalls and layout pop-ins.
 
-****************
+---
 
 Your setup notes are well structured and cover three important ways to start a React application:
 
@@ -264,7 +264,7 @@ import App from "./App.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 );
 ```
 
@@ -286,17 +286,17 @@ npm run dev
 
 Current recommended defaults generally include:
 
-* TypeScript
-* ESLint
-* Tailwind CSS
-* App Router
-* Import alias `@/*`
+- TypeScript
+- ESLint
+- Tailwind CSS
+- App Router
+- Import alias `@/*`
 
 Your note recommends JavaScript (`No`) for TypeScript. For a professional project or senior-level interview preparation, I recommend **TypeScript: Yes**.
 
-The current Next.js documentation specifies Node.js 20.9 or later. 
+The current Next.js documentation specifies Node.js 20.9 or later.
 
-[image](https://www.google.com/s2/favicons?domain=https://nextjs.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://nextjs.org&sz=32)
 
 nextjs.org+1
 
@@ -372,8 +372,8 @@ export default function Counter() {
 
 **Interview distinction:**
 
-* Vite + React provides a client-side application setup by default.
-* Next.js provides a framework with routing, server rendering, static rendering, server-side capabilities and client interactivity.
+- Vite + React provides a client-side application setup by default.
+- Next.js provides a framework with routing, server rendering, static rendering, server-side capabilities and client interactivity.
 
 Official setup: [Next.js installation guide](https://nextjs.org/docs/app/getting-started/installation?utm_source=chatgpt.com).
 
@@ -393,9 +393,9 @@ npm install
 npm run dev
 ```
 
-The current documentation also recommends TanStack Builder as a setup option. 
+The current documentation also recommends TanStack Builder as a setup option.
 
-[image](https://www.google.com/s2/favicons?domain=https://tanstack.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://tanstack.com&sz=32)
 
 TanStack Start React Docs+1
 
@@ -435,9 +435,7 @@ import { createServerFn } from "@tanstack/react-start";
 export const fetchUsers = createServerFn({
   method: "GET",
 }).handler(async () => {
-  const response = await fetch(
-    "https://jsonplaceholder.typicode.com/users"
-  );
+  const response = await fetch("https://jsonplaceholder.typicode.com/users");
 
   if (!response.ok) {
     throw new Error("Failed to fetch users");
@@ -482,9 +480,9 @@ function UsersPage() {
 
 The route loader loads data as part of route navigation, and `Route.useLoaderData()` provides the route's typed loader result.
 
-**Important security point:** Server functions execute on the server, but that does not automatically make every operation secure. Validate inputs, check authentication and authorization, and protect sensitive data. TanStack documents server functions as application-facing server operations, distinct from public server routes. 
+**Important security point:** Server functions execute on the server, but that does not automatically make every operation secure. Validate inputs, check authentication and authorization, and protect sensitive data. TanStack documents server functions as application-facing server operations, distinct from public server routes.
 
-[image](https://www.google.com/s2/favicons?domain=https://tanstack.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://tanstack.com&sz=32)
 
 TanStack Start React Docs+1
 
@@ -510,27 +508,27 @@ Consider these scenarios:
 
 Vite + React
 
-* Client-side dashboard
-* Existing backend APIs
-* No strong SSR requirement
+- Client-side dashboard
+- Existing backend APIs
+- No strong SSR requirement
 
 **Scenario B: E-commerce application**
 
 Next.js
 
-* SEO requirements
-* Server-rendered product pages
-* Server-side data fetching
-* Interactive shopping experience
+- SEO requirements
+- Server-rendered product pages
+- Server-side data fetching
+- Interactive shopping experience
 
 **Scenario C: Type-safe full-stack application**
 
 TanStack Start
 
-* Type-safe routing
-* Loader-based data fetching
-* Server functions
-* Integrated React application architecture
+- Type-safe routing
+- Loader-based data fetching
+- Server functions
+- Integrated React application architecture
 
 # **7. Senior React interview questions**
 

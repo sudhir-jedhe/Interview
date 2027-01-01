@@ -22,7 +22,6 @@ import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
-
 ```
 
 ---
@@ -31,7 +30,7 @@ export function cn(...inputs: ClassValue[]): string {
 
 Create `src/components/Button.tsx`:
 
-```tsx
+```js
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
@@ -96,7 +95,7 @@ Button.displayName = "Button";
 
 TypeScript provides full autocompletion and type-checking for `variant`, `size`, and `fullWidth`, while `cn()` ensures that any manual `className` passed down takes priority.
 
-```tsx
+```js
 import { Button } from "@/components/Button";
 
 export function App() {
@@ -125,7 +124,6 @@ export function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -139,7 +137,7 @@ npm install @radix-ui/react-slot
 
 ```
 
-```tsx
+```js
 import { Slot } from "@radix-ui/react-slot";
 
 export interface ButtonProps
@@ -165,11 +163,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
 **Usage as a Next.js / React Router link:**
 
-```tsx
+```js
 import Link from "next/link";
 
 <Button asChild variant="outline">
   <Link href="/dashboard">Go to Dashboard</Link>
-</Button>
-
+</Button>;
 ```

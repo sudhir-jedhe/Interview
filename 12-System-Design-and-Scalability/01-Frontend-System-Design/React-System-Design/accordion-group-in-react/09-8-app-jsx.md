@@ -1,6 +1,6 @@
 # 8. App.jsx
 
-```jsx
+```js
 import AccordionGroup from "./accordion/AccordionGroup";
 import "./styles.css";
 
@@ -35,4 +35,3 @@ export default function App() {
 ```
 
 ---
-

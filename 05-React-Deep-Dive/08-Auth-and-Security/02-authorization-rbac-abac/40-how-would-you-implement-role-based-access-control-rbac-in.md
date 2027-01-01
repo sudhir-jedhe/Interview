@@ -9,19 +9,19 @@ Instead of hardcoding roles (`admin`, `editor`, `viewer`) directly inside compon
 ```typescript
 // types/auth.ts
 
-export type Role = 'SUPER_ADMIN' | 'EDITOR' | 'VIEWER';
+export type Role = "SUPER_ADMIN" | "EDITOR" | "VIEWER";
 
-export type Permission = 
-  | 'posts:read'
-  | 'posts:create'
-  | 'posts:delete'
-  | 'users:manage';
+export type Permission =
+  | "posts:read"
+  | "posts:create"
+  | "posts:delete"
+  | "users:manage";
 
 // Role-to-Permissions Matrix
 export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
-  SUPER_ADMIN: ['posts:read', 'posts:create', 'posts:delete', 'users:manage'],
-  EDITOR: ['posts:read', 'posts:create'],
-  VIEWER: ['posts:read'],
+  SUPER_ADMIN: ["posts:read", "posts:create", "posts:delete", "users:manage"],
+  EDITOR: ["posts:read", "posts:create"],
+  VIEWER: ["posts:read"],
 };
 
 export interface User {
@@ -29,9 +29,8 @@ export interface User {
   name: string;
   role: Role;
   // Permissions can also come directly from the JWT/API payload
-  permissions?: Permission[]; 
+  permissions?: Permission[];
 }
-
 ```
 
 ---
@@ -40,7 +39,7 @@ export interface User {
 
 Manage the authenticated user state and expose helper functions (`hasPermission`, `hasRole`) via a custom hook.
 
-```tsx
+```js
 // context/AuthContext.tsx
 
 import React, { createContext, useContext, useState, useMemo } from 'react';
@@ -65,7 +64,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Check if user has a specific permission
   const hasPermission = (permission: Permission): boolean => {
     if (!user) return false;
-    
+
     // Check direct permissions array or derive from user role
     const userPermissions = user.permissions || ROLE_PERMISSIONS[user.role] || [];
     return userPermissions.includes(permission);
@@ -100,7 +99,7 @@ export const useAuth = () => {
 
 Create a wrapper around React Router routes to redirect unauthorized users or show a 403 Forbidden page.
 
-```tsx
+```js
 // components/ProtectedRoute.tsx
 
 import React from 'react';
@@ -145,21 +144,21 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
 #### Configuring Routes with React Router v6+
 
-```tsx
+```js
 // AppRoutes.tsx
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { ProtectedRoute } from './components/ProtectedRoute';
-import Dashboard from './pages/Dashboard';
-import UserManagement from './pages/UserManagement';
-import CreatePost from './pages/CreatePost';
-import Unauthorized from './pages/Unauthorized';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ProtectedRoute } from "./components/ProtectedRoute";
+import Dashboard from "./pages/Dashboard";
+import UserManagement from "./pages/UserManagement";
+import CreatePost from "./pages/CreatePost";
+import Unauthorized from "./pages/Unauthorized";
 
 export const AppRoutes = () => (
   <BrowserRouter>
     <Routes>
       <Route path="/unauthorized" element={<Unauthorized />} />
-      
+
       {/* Protected Section: Requires at least 'posts:read' */}
       <Route element={<ProtectedRoute requiredPermission="posts:read" />}>
         <Route path="/dashboard" element={<Dashboard />} />
@@ -171,13 +170,12 @@ export const AppRoutes = () => (
       </Route>
 
       {/* Admin Only Route */}
-      <Route element={<ProtectedRoute requiredRoles={['SUPER_ADMIN']} />}>
+      <Route element={<ProtectedRoute requiredRoles={["SUPER_ADMIN"]} />}>
         <Route path="/users" element={<UserManagement />} />
       </Route>
     </Routes>
   </BrowserRouter>
 );
-
 ```
 
 ---
@@ -186,7 +184,7 @@ export const AppRoutes = () => (
 
 To conditionally render UI elements (like a "Delete" button) based on permissions, implement a declarative `<Can>` component wrapper or hook.
 
-```tsx
+```js
 // components/Can.tsx
 
 import React from 'react';
@@ -225,10 +223,10 @@ export const Can: React.FC<CanProps> = ({
 
 #### Usage in Feature Components
 
-```tsx
+```js
 // pages/PostList.tsx
 
-import { Can } from '../components/Can';
+import { Can } from "../components/Can";
 
 export const PostList = () => {
   return (
@@ -242,16 +240,15 @@ export const PostList = () => {
 
       <div className="post-item">
         <h3>Sample Post</h3>
-        
+
         {/* Rendered only if user has 'posts:delete' permission */}
         <Can perform="posts:delete">
-          <button style={{ color: 'red' }}>Delete Post</button>
+          <button style={{ color: "red" }}>Delete Post</button>
         </Can>
       </div>
     </div>
   );
 };
-
 ```
 
 ---
@@ -260,7 +257,7 @@ export const PostList = () => {
 
 Filter navigation links dynamically in sidebars or headers so users only see menu options they have access to.
 
-```tsx
+```js
 // components/SidebarNavigation.tsx
 
 import React from 'react';

@@ -71,7 +71,7 @@ Generate:
 
 # Basic React Component
 
-```tsx
+```js
 function DynamicTable({ columns, data }) {
   return (
     <table>
@@ -103,7 +103,7 @@ Dynamic table rendering commonly uses column definitions and maps rows/columns t
 
 # Usage
 
-```tsx
+```js
 <DynamicTable columns={columns} data={data} />
 ```
 
@@ -137,7 +137,7 @@ const columns = [
 
 Table:
 
-```tsx
+```js
 <td>{column.render ? column.render(row[column.key]) : row[column.key]}</td>
 ```
 
@@ -172,13 +172,13 @@ Dynamic column generation from remote or unknown data structures is a common ent
 
 # Sorting
 
-```tsx
+```js
 const [sortKey, setSortKey] = useState("");
 
 const sortedData = [...data].sort((a, b) => (a[sortKey] > b[sortKey] ? 1 : -1));
 ```
 
-```tsx
+```js
 <th onClick={() => setSortKey(column.key)}>{column.label}</th>
 ```
 
@@ -186,7 +186,7 @@ const sortedData = [...data].sort((a, b) => (a[sortKey] > b[sortKey] ? 1 : -1));
 
 # Search
 
-```tsx
+```js
 const filteredData = data.filter((row) =>
   JSON.stringify(row).toLowerCase().includes(search.toLowerCase()),
 );
@@ -196,7 +196,7 @@ const filteredData = data.filter((row) =>
 
 # Pagination
 
-```tsx
+```js
 const pageSize = 10;
 
 const paginatedData = data.slice(page * pageSize, (page + 1) * pageSize);
@@ -206,7 +206,7 @@ const paginatedData = data.slice(page * pageSize, (page + 1) * pageSize);
 
 # Column Visibility
 
-```tsx
+```js
 {
   columns
     .filter(
@@ -223,7 +223,7 @@ const paginatedData = data.slice(page * pageSize, (page + 1) * pageSize);
 
 # Editable Table
 
-```tsx
+```js
 <td>
   <input
     value={row.name}
@@ -252,7 +252,7 @@ type User = {
 };
 ```
 
-```tsx
+```js
 <DynamicTable<User> columns={columns} data={users} />
 ```
 

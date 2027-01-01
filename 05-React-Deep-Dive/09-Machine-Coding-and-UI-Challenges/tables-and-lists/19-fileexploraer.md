@@ -45,7 +45,7 @@ This is a very common **React machine-coding interview** question that tests:
 
 ## Types
 
-```tsx
+```js
 export interface FileNode {
   name: string;
   isFolder: boolean;
@@ -57,7 +57,7 @@ export interface FileNode {
 
 ## Example Data
 
-```tsx
+```js
 export const files: FileNode[] = [
   {
     name: "src",
@@ -106,7 +106,7 @@ export const files: FileNode[] = [
 
 # TreeNode.tsx
 
-```tsx
+```js
 import { useState } from "react";
 
 import type { FileNode } from "./types";
@@ -189,7 +189,7 @@ export default function TreeNode({ node, depth = 0 }: Props) {
 
 # FileExplorer.tsx
 
-```tsx
+```js
 import TreeNode from "./TreeNode";
 import { files } from "./data";
 
@@ -210,7 +210,7 @@ export default function FileExplorer() {
 
 # App.tsx
 
-```tsx
+```js
 import FileExplorer from "./FileExplorer";
 
 export default function App() {
@@ -250,7 +250,7 @@ button {
 
 ### 1. Renders Title
 
-```tsx
+```js
 <h1>File explorer</h1>
 ```
 
@@ -260,7 +260,7 @@ button {
 
 ### 2. Root Files Visible
 
-```tsx
+```js
 src;
 public;
 package.json;
@@ -274,7 +274,7 @@ render immediately.
 
 ### 3. Contents Hidden Initially
 
-```tsx
+```js
 const [expanded] = useState(false);
 ```
 
@@ -286,7 +286,7 @@ Children are hidden initially.
 
 ### 4. Expand Folder
 
-```tsx
+```js
 setExpanded((prev) => !prev);
 ```
 
@@ -306,7 +306,7 @@ Same toggle logic.
 
 ### 6. Nested Folders
 
-```tsx
+```js
 <TreeNode node={child} depth={depth + 1} />
 ```
 
@@ -326,7 +326,7 @@ src
 
 Each folder has:
 
-```tsx
+```js
 const [expanded, setExpanded];
 ```
 
@@ -371,7 +371,7 @@ Folder
 
 Each node can render:
 
-```tsx
+```js
 TreeNode;
 ```
 

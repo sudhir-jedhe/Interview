@@ -6,9 +6,9 @@ A **custom hook** in React is a standard JavaScript function whose name starts w
 
 **Rules for Custom Hooks**
 
-* **Naming Convention:** The function name **must** start with `use` (e.g., `useWindowSize`, `useFetch`) so React's linter can enforce hook rules.
-* **Encapsulated State:** Each component calling the hook gets its own isolated state—state is not shared across components.
-* **Pure Logic:** Custom hooks return data, functions, or status flags, never JSX.
+- **Naming Convention:** The function name **must** start with `use` (e.g., `useWindowSize`, `useFetch`) so React's linter can enforce hook rules.
+- **Encapsulated State:** Each component calling the hook gets its own isolated state—state is not shared across components.
+- **Pure Logic:** Custom hooks return data, functions, or status flags, never JSX.
 
 ---
 
@@ -16,7 +16,7 @@ A **custom hook** in React is a standard JavaScript function whose name starts w
 
 This custom hook tracks the browser window dimensions by attaching an event listener on mount, updating on resize, and cleaning up on unmount.
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 // 1. Define the custom hook
@@ -58,23 +58,22 @@ function ResponsiveHeader() {
     </header>
   );
 }
-
 ```
 
 ---
 
 **Common Lifecycle Custom Hook Patterns**
 
-* **`useOnMount(fn)`:** Executes a callback once after the initial render.
-* **`useOnUnmount(fn)`:** Executes cleanup logic when the component unmounts.
-* **`usePrevious(value)`:** Tracks a prop or state value from the preceding render using `useRef`.
-* **`useFetch(url)`:** Handles loading, success, error states, and aborts pending requests on unmount.
+- **`useOnMount(fn)`:** Executes a callback once after the initial render.
+- **`useOnUnmount(fn)`:** Executes cleanup logic when the component unmounts.
+- **`usePrevious(value)`:** Tracks a prop or state value from the preceding render using `useRef`.
+- **`useFetch(url)`:** Handles loading, success, error states, and aborts pending requests on unmount.
 
 ---
 
 **Example: `useFetch` with AbortController Cleanup**
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 function useFetch(url) {
@@ -108,5 +107,4 @@ function useFetch(url) {
 
   return { data, loading, error };
 }
-
 ```

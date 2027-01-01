@@ -15,10 +15,10 @@ Rather than hardcoding index incrementation (`step + 1`), dynamic pathing dynami
 
 ```
 
-* **Step 1 (`account_type`):** User chooses `individual` vs. `business`.
-* **Step 2 (Dynamic):** If `business`, branch to `business_details`; if `individual`, branch to `personal_details`.
-* **Step 3 (`review`):** Both paths merge into a unified review and submit screen.
-* **Pruning Invariant:** If a user returns to Step 1 and changes their selection, all conflicting downstream branch fields must be pruned from state.
+- **Step 1 (`account_type`):** User chooses `individual` vs. `business`.
+- **Step 2 (Dynamic):** If `business`, branch to `business_details`; if `individual`, branch to `personal_details`.
+- **Step 3 (`review`):** Both paths merge into a unified review and submit screen.
+- **Pruning Invariant:** If a user returns to Step 1 and changes their selection, all conflicting downstream branch fields must be pruned from state.
 
 ---
 
@@ -26,28 +26,32 @@ Rather than hardcoding index incrementation (`step + 1`), dynamic pathing dynami
 
 ```typescript
 // types/branching-wizard.ts
-import { z } from 'zod';
+import { z } from "zod";
 
-export type StepId = 'account_type' | 'business_details' | 'personal_details' | 'review';
+export type StepId =
+  | "account_type"
+  | "business_details"
+  | "personal_details"
+  | "review";
 
 export const AccountTypeSchema = z.object({
-  accountType: z.enum(['individual', 'business']),
-  contactEmail: z.string().email('Valid email is required'),
+  accountType: z.enum(["individual", "business"]),
+  contactEmail: z.string().email("Valid email is required"),
 });
 
 export const BusinessDetailsSchema = z.object({
-  companyName: z.string().min(2, 'Company name is required'),
-  taxId: z.string().min(4, 'Valid Tax ID is required'),
-  numberOfEmployees: z.coerce.number().int().positive('Must be at least 1'),
+  companyName: z.string().min(2, "Company name is required"),
+  taxId: z.string().min(4, "Valid Tax ID is required"),
+  numberOfEmployees: z.coerce.number().int().positive("Must be at least 1"),
 });
 
 export const PersonalDetailsSchema = z.object({
-  legalName: z.string().min(2, 'Full name is required'),
-  nationalId: z.string().min(4, 'ID number is required'),
+  legalName: z.string().min(2, "Full name is required"),
+  nationalId: z.string().min(4, "ID number is required"),
 });
 
 export interface WizardData {
-  accountType?: 'individual' | 'business';
+  accountType?: "individual" | "business";
   contactEmail?: string;
   companyName?: string;
   taxId?: string;
@@ -67,28 +71,31 @@ export interface BranchingWizardState {
 // ── Deterministic Transition Graph Helper ──
 export function getNextStep(current: StepId, data: WizardData): StepId {
   switch (current) {
-    case 'account_type':
-      return data.accountType === 'business' ? 'business_details' : 'personal_details';
-    case 'business_details':
-    case 'personal_details':
-      return 'review';
-    case 'review':
-      return 'review';
+    case "account_type":
+      return data.accountType === "business"
+        ? "business_details"
+        : "personal_details";
+    case "business_details":
+    case "personal_details":
+      return "review";
+    case "review":
+      return "review";
   }
 }
 
 export function getPreviousStep(current: StepId, data: WizardData): StepId {
   switch (current) {
-    case 'review':
-      return data.accountType === 'business' ? 'business_details' : 'personal_details';
-    case 'business_details':
-    case 'personal_details':
-      return 'account_type';
-    case 'account_type':
-      return 'account_type';
+    case "review":
+      return data.accountType === "business"
+        ? "business_details"
+        : "personal_details";
+    case "business_details":
+    case "personal_details":
+      return "account_type";
+    case "account_type":
+      return "account_type";
   }
 }
-
 ```
 
 ---
@@ -99,7 +106,7 @@ The Server Action validates data using the active branch schema, cleans up obsol
 
 ```typescript
 // app/actions/branching-wizard.ts
-'use server';
+"use server";
 
 import {
   AccountTypeSchema,
@@ -109,17 +116,17 @@ import {
   getPreviousStep,
   type BranchingWizardState,
   type WizardData,
-} from '@/types/branching-wizard';
-import db from '@/lib/db';
+} from "@/types/branching-wizard";
+import db from "@/lib/db";
 
 export async function branchingWizardAction(
   prevState: BranchingWizardState,
-  formData: FormData
+  formData: FormData,
 ): Promise<BranchingWizardState> {
-  const intent = formData.get('intent') as 'next' | 'back' | 'submit';
+  const intent = formData.get("intent") as "next" | "back" | "submit";
 
   // 1. Handle Dynamic Back Navigation
-  if (intent === 'back') {
+  if (intent === "back") {
     const prevStep = getPreviousStep(prevState.currentStep, prevState.data);
     return {
       ...prevState,
@@ -130,10 +137,10 @@ export async function branchingWizardAction(
   }
 
   // 2. Validate Step: account_type
-  if (prevState.currentStep === 'account_type') {
+  if (prevState.currentStep === "account_type") {
     const raw = {
-      accountType: formData.get('accountType'),
-      contactEmail: formData.get('contactEmail'),
+      accountType: formData.get("accountType"),
+      contactEmail: formData.get("contactEmail"),
     };
 
     const parsed = AccountTypeSchema.safeParse(raw);
@@ -141,7 +148,7 @@ export async function branchingWizardAction(
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please fill in all account fields correctly.',
+        error: "Please fill in all account fields correctly.",
       };
     }
 
@@ -150,7 +157,7 @@ export async function branchingWizardAction(
     let updatedData: WizardData = { ...prevState.data, ...parsed.data };
 
     if (typeChanged) {
-      if (parsed.data.accountType === 'individual') {
+      if (parsed.data.accountType === "individual") {
         delete updatedData.companyName;
         delete updatedData.taxId;
         delete updatedData.numberOfEmployees;
@@ -160,7 +167,7 @@ export async function branchingWizardAction(
       }
     }
 
-    const nextStep = getNextStep('account_type', updatedData);
+    const nextStep = getNextStep("account_type", updatedData);
 
     return {
       currentStep: nextStep,
@@ -171,11 +178,11 @@ export async function branchingWizardAction(
   }
 
   // 3. Validate Step: business_details
-  if (prevState.currentStep === 'business_details') {
+  if (prevState.currentStep === "business_details") {
     const raw = {
-      companyName: formData.get('companyName'),
-      taxId: formData.get('taxId'),
-      numberOfEmployees: formData.get('numberOfEmployees'),
+      companyName: formData.get("companyName"),
+      taxId: formData.get("taxId"),
+      numberOfEmployees: formData.get("numberOfEmployees"),
     };
 
     const parsed = BusinessDetailsSchema.safeParse(raw);
@@ -183,12 +190,12 @@ export async function branchingWizardAction(
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please correct corporate details.',
+        error: "Please correct corporate details.",
       };
     }
 
     const updatedData: WizardData = { ...prevState.data, ...parsed.data };
-    const nextStep = getNextStep('business_details', updatedData);
+    const nextStep = getNextStep("business_details", updatedData);
 
     return {
       currentStep: nextStep,
@@ -199,10 +206,10 @@ export async function branchingWizardAction(
   }
 
   // 4. Validate Step: personal_details
-  if (prevState.currentStep === 'personal_details') {
+  if (prevState.currentStep === "personal_details") {
     const raw = {
-      legalName: formData.get('legalName'),
-      nationalId: formData.get('nationalId'),
+      legalName: formData.get("legalName"),
+      nationalId: formData.get("nationalId"),
     };
 
     const parsed = PersonalDetailsSchema.safeParse(raw);
@@ -210,12 +217,12 @@ export async function branchingWizardAction(
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please correct personal identity fields.',
+        error: "Please correct personal identity fields.",
       };
     }
 
     const updatedData: WizardData = { ...prevState.data, ...parsed.data };
-    const nextStep = getNextStep('personal_details', updatedData);
+    const nextStep = getNextStep("personal_details", updatedData);
 
     return {
       currentStep: nextStep,
@@ -226,28 +233,27 @@ export async function branchingWizardAction(
   }
 
   // 5. Final Step: review & submit
-  if (intent === 'submit' && prevState.currentStep === 'review') {
+  if (intent === "submit" && prevState.currentStep === "review") {
     try {
       await db.customerOnboarding.create({
         data: prevState.data,
       });
 
       return {
-        currentStep: 'account_type',
+        currentStep: "account_type",
         data: {},
         isComplete: true,
       };
     } catch (err: any) {
       return {
         ...prevState,
-        error: err.message || 'Failed to submit registration.',
+        error: err.message || "Failed to submit registration.",
       };
     }
   }
 
   return prevState;
 }
-
 ```
 
 ---
@@ -256,7 +262,7 @@ export async function branchingWizardAction(
 
 The client component displays dynamic breadcrumbs and renders the input controls matching the active graph node:
 
-```tsx
+```js
 // app/components/DynamicBranchingWizard.tsx
 'use client';
 
@@ -487,6 +493,6 @@ export function DynamicBranchingWizard() {
 
 ### Core Resilience Checklist
 
-* **State Pruning:** Always clean up child branch variables if parent discriminant fields change to keep state payloads concise and eliminate conflicting attributes in database schemas.
-* **Semantic Enums Over Numbers:** Use string enum identifiers (`account_type`, `business_details`, `personal_details`) to avoid index misalignment bugs when steps are dynamically injected or skipped.
-* **Independent Transition Functions:** Decouple `getNextStep()` and `getPreviousStep()` into pure helper functions so they can be unit-tested across all permutations of wizard data without mocking React components.
+- **State Pruning:** Always clean up child branch variables if parent discriminant fields change to keep state payloads concise and eliminate conflicting attributes in database schemas.
+- **Semantic Enums Over Numbers:** Use string enum identifiers (`account_type`, `business_details`, `personal_details`) to avoid index misalignment bugs when steps are dynamically injected or skipped.
+- **Independent Transition Functions:** Decouple `getNextStep()` and `getPreviousStep()` into pure helper functions so they can be unit-tested across all permutations of wizard data without mocking React components.

@@ -6,11 +6,19 @@ The `<Profiler>` component wraps a section of your component tree and provides p
 
 Here's an example of how you can use the `<Profiler>` component:
 
-```jsx
-import React, { Profiler } from 'react';
-import App from './App';
+```js
+import React, { Profiler } from "react";
+import App from "./App";
 
-function onRender(id, phase, actualDuration, baseDuration, startTime, commitTime, interactions) {
+function onRender(
+  id,
+  phase,
+  actualDuration,
+  baseDuration,
+  startTime,
+  commitTime,
+  interactions,
+) {
   console.log(`Render details for ${id}:`);
   console.log(`- Phase: ${phase}`);
   console.log(`- Actual Duration: ${actualDuration}ms`);
@@ -46,9 +54,7 @@ The `onRender` callback is triggered whenever the `<Profiler>` component tracks 
 ### **When to Use `<Profiler>`**
 
 - **Track render timings**: The Profiler allows you to track how long it takes to render specific parts of your React component tree. This helps to understand which components might be taking too long to render.
-  
 - **Identify performance bottlenecks**: If certain components are rendering frequently or taking too long, the Profiler will help highlight them, enabling you to optimize those areas.
-  
 - **Optimize your app’s efficiency**: Once you know which components are taking a long time to render or are being rendered unnecessarily, you can take action to improve their efficiency by memoizing components, lazy loading, or reducing re-renders.
 
 ### **Best Practices**

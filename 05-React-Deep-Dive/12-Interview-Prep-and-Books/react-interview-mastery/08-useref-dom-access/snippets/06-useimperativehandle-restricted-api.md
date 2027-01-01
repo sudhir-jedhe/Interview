@@ -1,6 +1,6 @@
 # Snippet: useImperativeHandle exposing a restricted API instead of the raw DOM node
 
-```jsx
+```js
 const VideoPlayer = forwardRef(function VideoPlayer(props, ref) {
   const videoRef = useRef(null);
   useImperativeHandle(ref, () => ({

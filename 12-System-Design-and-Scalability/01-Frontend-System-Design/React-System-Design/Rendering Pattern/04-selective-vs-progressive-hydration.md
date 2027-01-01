@@ -207,7 +207,7 @@ Similar to how Islands architecture works.
 
 ### Astro (Islands Architecture)
 
-```jsx
+```js
 <Component client:visible />
 ```
 
@@ -319,7 +319,7 @@ React interrupts lower-priority hydration to prioritize interactive ones.
 
 ## Example: React 18 Selective Hydration
 
-```jsx
+```js
 <Suspense
   fallback={<Skeleton />}
 >
@@ -455,7 +455,7 @@ Selective hydration is at the core of React 18's performance model.
 
 ## React 18 Streaming SSR Example
 
-```jsx
+```js
 import { renderToPipeableStream } from "react-dom/server";
 
 renderToPipeableStream(<App />, {
@@ -813,7 +813,7 @@ Suspense boundaries can be:
 
 For example:
 
-```jsx
+```js
 <Suspense
   fallback={<Skeleton />}
 >
@@ -932,7 +932,7 @@ Used in Next.js App Router.
 
 Example:
 
-```jsx
+```js
 <Suspense fallback={<ProductSkeleton />}>
   <ServerProductCard />
 </Suspense>

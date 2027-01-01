@@ -2,20 +2,19 @@
 
 Current Focused Item
 
-```jsx
-const active =
-  document.activeElement;
+```js
+const active = document.activeElement;
 ```
 
 Parent Navigation
 
-```jsx
+```js
 active.parentElement;
 ```
 
 Sibling Navigation
 
-```jsx
+```js
 active.nextElementSibling;
 
 active.previousElementSibling;
@@ -27,5 +26,4 @@ However in React:
 
 ❌ Avoid excessive DOM traversal
 
-***
-
+---

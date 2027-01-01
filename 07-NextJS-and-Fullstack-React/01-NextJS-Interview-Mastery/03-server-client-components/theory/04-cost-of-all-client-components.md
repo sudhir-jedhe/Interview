@@ -4,7 +4,7 @@ It's tempting, especially for teams migrating from a Pages Router or classic SPA
 
 **Bundle size.** Every Client Component's code, plus every library it imports, gets shipped to the browser and must be parsed, compiled, and executed before the page is interactive. A component tree that's entirely Client Components means the entire page's logic — including large dependencies like a markdown renderer, a charting library, or a date formatting utility — ends up in the client JS bundle even if 90% of that tree never needs to change after the initial render. Server Components render that same logic once, on the server, and send only the resulting HTML — the markdown parser, the charting library's rendering code, none of it needs to exist in the browser at all.
 
-```tsx
+```js
 // Bad: entire page is client, pulling a heavy library into the client bundle
 'use client'
 import { renderMarkdown } from 'heavy-markdown-lib' // now shipped to every browser
@@ -14,7 +14,7 @@ export default function ArticlePage({ raw }: { raw: string }) {
 }
 ```
 
-```tsx
+```js
 // Good: markdown rendering happens on the server, never reaches the client bundle
 export default async function ArticlePage({ params }: { params: { slug: string } }) {
   const raw = await getRawArticle(params.slug)

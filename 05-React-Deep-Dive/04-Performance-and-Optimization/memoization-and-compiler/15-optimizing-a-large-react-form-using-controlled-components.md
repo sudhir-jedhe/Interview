@@ -23,23 +23,19 @@ const [formData, setFormData] = useState({
   name: "",
   email: "",
   salary: "",
-  address: ""
+  address: "",
 });
 
 const handleChange = (e) => {
   setFormData({
     ...formData,
-    [e.target.name]: e.target.value
+    [e.target.name]: e.target.value,
   });
 };
 ```
 
-```jsx
-<input
-  name="name"
-  value={formData.name}
-  onChange={handleChange}
-/>
+```js
+<input name="name" value={formData.name} onChange={handleChange} />
 ```
 
 **Problem:** Every state update in the parent component can trigger its re-render, potentially causing many child components to render again.
@@ -77,21 +73,13 @@ Each section should manage or subscribe to only the data it needs.
 
 Example:
 
-```jsx
+```js
 function PersonalDetails({ formData, onChange }) {
   return (
     <>
-      <input
-        name="name"
-        value={formData.name}
-        onChange={onChange}
-      />
+      <input name="name" value={formData.name} onChange={onChange} />
 
-      <input
-        name="email"
-        value={formData.email}
-        onChange={onChange}
-      />
+      <input name="email" value={formData.email} onChange={onChange} />
     </>
   );
 }
@@ -101,29 +89,21 @@ function PersonalDetails({ formData, onChange }) {
 
 If a component receives the same props, React.memo can skip some parent-driven re-renders.
 
-```jsx
+```js
 import React from "react";
 
 const PersonalDetails = React.memo(function PersonalDetails({
   name,
   email,
-  onChange
+  onChange,
 }) {
   console.log("PersonalDetails rendered");
 
   return (
     <>
-      <input
-        name="name"
-        value={name}
-        onChange={onChange}
-      />
+      <input name="name" value={name} onChange={onChange} />
 
-      <input
-        name="email"
-        value={email}
-        onChange={onChange}
-      />
+      <input name="email" value={email} onChange={onChange} />
     </>
   );
 });
@@ -131,20 +111,20 @@ const PersonalDetails = React.memo(function PersonalDetails({
 
 Parent:
 
-```jsx
+```js
 function Form() {
   const [formData, setFormData] = React.useState({
     name: "",
     email: "",
-    salary: ""
+    salary: "",
   });
 
   const handleChange = React.useCallback((e) => {
     const { name, value } = e.target;
 
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   }, []);
 
@@ -156,11 +136,7 @@ function Form() {
         onChange={handleChange}
       />
 
-      <input
-        name="salary"
-        value={formData.salary}
-        onChange={handleChange}
-      />
+      <input name="salary" value={formData.salary} onChange={handleChange} />
     </>
   );
 }
@@ -217,22 +193,20 @@ const validateEmail = (email) => {
 };
 ```
 
-```jsx
+```js
 function EmailInput() {
   const [email, setEmail] = React.useState("");
   const [error, setError] = React.useState("");
 
   const handleBlur = () => {
-    setError(
-      validateEmail(email) ? "" : "Invalid email address"
-    );
+    setError(validateEmail(email) ? "" : "Invalid email address");
   };
 
   return (
     <>
       <input
         value={email}
-        onChange={e => setEmail(e.target.value)}
+        onChange={(e) => setEmail(e.target.value)}
         onBlur={handleBlur}
       />
 
@@ -251,7 +225,7 @@ const initialState = {
   name: "",
   email: "",
   salary: "",
-  expenses: ""
+  expenses: "",
 };
 
 function formReducer(state, action) {
@@ -259,7 +233,7 @@ function formReducer(state, action) {
     case "UPDATE_FIELD":
       return {
         ...state,
-        [action.name]: action.value
+        [action.name]: action.value,
       };
 
     case "RESET":
@@ -273,27 +247,20 @@ function formReducer(state, action) {
 
 Usage:
 
-```jsx
+```js
 function FinancialForm() {
-  const [formData, dispatch] = React.useReducer(
-    formReducer,
-    initialState
-  );
+  const [formData, dispatch] = React.useReducer(formReducer, initialState);
 
   const handleChange = (e) => {
     dispatch({
       type: "UPDATE_FIELD",
       name: e.target.name,
-      value: e.target.value
+      value: e.target.value,
     });
   };
 
   return (
-    <input
-      name="salary"
-      value={formData.salary}
-      onChange={handleChange}
-    />
+    <input name="salary" value={formData.salary} onChange={handleChange} />
   );
 }
 ```
@@ -308,18 +275,15 @@ It supports controlled components through `Controller`, while also providing an 
 
 Example:
 
-```jsx
-import {
-  useForm,
-  Controller
-} from "react-hook-form";
+```js
+import { useForm, Controller } from "react-hook-form";
 
 function FinancialForm() {
   const { control, handleSubmit } = useForm({
     defaultValues: {
       name: "",
-      salary: ""
-    }
+      salary: "",
+    },
   });
 
   const onSubmit = (data) => {
@@ -331,20 +295,14 @@ function FinancialForm() {
       <Controller
         name="name"
         control={control}
-        render={({ field }) => (
-          <input {...field} placeholder="Name" />
-        )}
+        render={({ field }) => <input {...field} placeholder="Name" />}
       />
 
       <Controller
         name="salary"
         control={control}
         render={({ field }) => (
-          <input
-            {...field}
-            type="number"
-            placeholder="Salary"
-          />
+          <input {...field} type="number" placeholder="Salary" />
         )}
       />
 
@@ -451,7 +409,7 @@ A controlled component is an input whose value is controlled by React state.
 
 Example:
 
-```jsx
+```js
 import { useState } from "react";
 
 function ControlledForm() {
@@ -459,10 +417,7 @@ function ControlledForm() {
 
   return (
     <div>
-      <input
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
+      <input value={name} onChange={(e) => setName(e.target.value)} />
 
       <p>Name: {name}</p>
     </div>
@@ -483,7 +438,7 @@ An uncontrolled component stores its current value in the DOM rather than React 
 
 We access the value using a ref.
 
-```jsx
+```js
 import { useRef } from "react";
 
 function UncontrolledForm() {
@@ -497,9 +452,7 @@ function UncontrolledForm() {
     <div>
       <input ref={nameRef} defaultValue="" />
 
-      <button onClick={handleSubmit}>
-        Submit
-      </button>
+      <button onClick={handleSubmit}>Submit</button>
     </div>
   );
 }
@@ -531,47 +484,31 @@ For a complex financial planning form with dependent fields, conditional section
 
 Consider this example:
 
-```jsx
+```js
 function FinancialForm() {
   const [formData, setFormData] = React.useState({
     name: "",
     email: "",
     salary: "",
-    address: ""
+    address: "",
   });
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
   return (
     <>
-      <input
-        name="name"
-        value={formData.name}
-        onChange={handleChange}
-      />
+      <input name="name" value={formData.name} onChange={handleChange} />
 
-      <input
-        name="email"
-        value={formData.email}
-        onChange={handleChange}
-      />
+      <input name="email" value={formData.email} onChange={handleChange} />
 
-      <input
-        name="salary"
-        value={formData.salary}
-        onChange={handleChange}
-      />
+      <input name="salary" value={formData.salary} onChange={handleChange} />
 
-      <input
-        name="address"
-        value={formData.address}
-        onChange={handleChange}
-      />
+      <input name="address" value={formData.address} onChange={handleChange} />
     </>
   );
 }
@@ -651,15 +588,13 @@ const UserDetails = React.memo(function UserDetails({ name }) {
 
 Parent:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = React.useState(0);
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
 
       <UserDetails name="Sudhir" />
     </>
@@ -681,7 +616,7 @@ A new object is created on each parent render.
 
 **2. New function references**
 
-```jsx
+```js
 <UserDetails onClick={() => console.log("Clicked")} />
 ```
 
@@ -697,19 +632,19 @@ If a context consumed by the component changes, it can re-render.
 
 ### **Solution: useCallback and useMemo**
 
-```jsx
+```js
 const handleClick = React.useCallback(() => {
   console.log("Clicked");
 }, []);
 
-const user = React.useMemo(() => ({
-  name: "John"
-}), []);
+const user = React.useMemo(
+  () => ({
+    name: "John",
+  }),
+  [],
+);
 
-<UserDetails
-  user={user}
-  onClick={handleClick}
-/>
+<UserDetails user={user} onClick={handleClick} />;
 ```
 
 **Important:** React.memo is not a guarantee that a component will never render. It also has a comparison cost, so it should be used when profiling shows that skipping renders is beneficial.
@@ -722,12 +657,12 @@ Instead of maintaining every input value in React state, RHF registers inputs an
 
 ### **Example without React Hook Form**
 
-```jsx
+```js
 function Form() {
   const [formData, setFormData] = React.useState({
     name: "",
     email: "",
-    salary: ""
+    salary: "",
   });
 
   return (
@@ -736,7 +671,7 @@ function Form() {
       onChange={(e) =>
         setFormData({
           ...formData,
-          name: e.target.value
+          name: e.target.value,
         })
       }
     />
@@ -748,14 +683,11 @@ Here, updating the form state triggers a render of the component owning that sta
 
 ### **Example with React Hook Form**
 
-```jsx
+```js
 import { useForm } from "react-hook-form";
 
 function Form() {
-  const {
-    register,
-    handleSubmit
-  } = useForm();
+  const { register, handleSubmit } = useForm();
 
   const onSubmit = (data) => {
     console.log(data);
@@ -791,12 +723,10 @@ import { useForm, useWatch } from "react-hook-form";
 function SalarySummary({ control }) {
   const salary = useWatch({
     control,
-    name: "salary"
+    name: "salary",
   });
 
-  return (
-    <p>Annual Salary: {Number(salary || 0) * 12}</p>
-  );
+  return <p>Annual Salary: {Number(salary || 0) * 12}</p>;
 }
 ```
 
@@ -847,7 +777,7 @@ can result in frequent form-level updates.
 function NamePreview({ control }) {
   const name = useWatch({
     control,
-    name: "name"
+    name: "name",
   });
 
   return <p>Name: {name}</p>;
@@ -925,47 +855,40 @@ When the state changes:
 
 ### **Implementation using React Hook Form**
 
-```jsx
-import {
-  useForm,
-  useWatch
-} from "react-hook-form";
+```js
+import { useForm, useWatch } from "react-hook-form";
 
 function LocationForm() {
-  const {
-    register,
-    control,
-    setValue
-  } = useForm({
+  const { register, control, setValue } = useForm({
     defaultValues: {
       country: "",
       state: "",
-      city: ""
-    }
+      city: "",
+    },
   });
 
   const country = useWatch({
     control,
-    name: "country"
+    name: "country",
   });
 
   const state = useWatch({
     control,
-    name: "state"
+    name: "state",
   });
 
   const countries = ["India", "USA"];
 
   const states = {
     India: ["Maharashtra", "Gujarat"],
-    USA: ["California", "Texas"]
+    USA: ["California", "Texas"],
   };
 
   const cities = {
     Maharashtra: ["Pune", "Mumbai"],
     Gujarat: ["Ahmedabad", "Surat"],
     California: ["Los Angeles", "San Francisco"],
-    Texas: ["Dallas", "Austin"]
+    Texas: ["Dallas", "Austin"],
   };
 
   const handleCountryChange = (e) => {
@@ -981,12 +904,9 @@ function LocationForm() {
 
   return (
     <>
-      <select
-        {...register("country")}
-        onChange={handleCountryChange}
-      >
+      <select {...register("country")} onChange={handleCountryChange}>
         <option value="">Select Country</option>
-        {countries.map(country => (
+        {countries.map((country) => (
           <option key={country} value={country}>
             {country}
           </option>
@@ -999,19 +919,16 @@ function LocationForm() {
         disabled={!country}
       >
         <option value="">Select State</option>
-        {(states[country] || []).map(item => (
+        {(states[country] || []).map((item) => (
           <option key={item} value={item}>
             {item}
           </option>
         ))}
       </select>
 
-      <select
-        {...register("city")}
-        disabled={!state}
-      >
+      <select {...register("city")} disabled={!state}>
         <option value="">Select City</option>
-        {(cities[state] || []).map(item => (
+        {(cities[state] || []).map((item) => (
           <option key={item} value={item}>
             {item}
           </option>
@@ -1038,7 +955,7 @@ Instead:
 
 **Important implementation detail:** In the example above, `register()` and the custom `onChange` need to be composed carefully. A safer pattern is:
 
-```jsx
+```js
 const countryField = register("country");
 
 <select
@@ -1080,7 +997,7 @@ function AutoSave({ control, saveData }) {
     const timer = setTimeout(async () => {
       try {
         await saveData(formData, {
-          signal: controller.signal
+          signal: controller.signal,
         });
       } catch (error) {
         if (error.name !== "AbortError") {
@@ -1202,32 +1119,19 @@ Use `register()` for native inputs and `useFieldArray()` for dynamically added o
 
 Example:
 
-```jsx
-import {
-  useForm,
-  useFieldArray
-} from "react-hook-form";
+```js
+import { useForm, useFieldArray } from "react-hook-form";
 
 function InvestmentForm() {
-  const {
-    control,
-    register,
-    handleSubmit
-  } = useForm({
+  const { control, register, handleSubmit } = useForm({
     defaultValues: {
-      investments: [
-        { name: "", amount: "" }
-      ]
-    }
+      investments: [{ name: "", amount: "" }],
+    },
   });
 
-  const {
-    fields,
-    append,
-    remove
-  } = useFieldArray({
+  const { fields, append, remove } = useFieldArray({
     control,
-    name: "investments"
+    name: "investments",
   });
 
   return (
@@ -1235,23 +1139,16 @@ function InvestmentForm() {
       {fields.map((field, index) => (
         <div key={field.id}>
           <input
-            {...register(
-              `investments.${index}.name`
-            )}
+            {...register(`investments.${index}.name`)}
             placeholder="Investment Name"
           />
 
           <input
-            {...register(
-              `investments.${index}.amount`
-            )}
+            {...register(`investments.${index}.amount`)}
             placeholder="Amount"
           />
 
-          <button
-            type="button"
-            onClick={() => remove(index)}
-          >
+          <button type="button" onClick={() => remove(index)}>
             Remove
           </button>
         </div>
@@ -1259,17 +1156,17 @@ function InvestmentForm() {
 
       <button
         type="button"
-        onClick={() => append({
-          name: "",
-          amount: ""
-        })}
+        onClick={() =>
+          append({
+            name: "",
+            amount: "",
+          })
+        }
       >
         Add Investment
       </button>
 
-      <button type="submit">
-        Submit
-      </button>
+      <button type="submit">Submit</button>
     </form>
   );
 }

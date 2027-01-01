@@ -14,7 +14,7 @@ Reduces:
 
 ## Example — react-window
 
-```jsx
+```js
 import { FixedSizeList } from "react-window";
 
 <FixedSizeList height={400} itemSize={40} itemCount={10000}>
@@ -33,4 +33,3 @@ import { FixedSizeList } from "react-window";
 - Excel-like apps
 
 ---
-

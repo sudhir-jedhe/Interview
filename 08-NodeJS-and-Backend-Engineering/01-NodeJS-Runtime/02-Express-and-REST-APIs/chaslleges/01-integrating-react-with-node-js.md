@@ -50,9 +50,9 @@ Navigate to the `backend` folder and create a simple Express server.
 
 ```javascript
 // backend/server.js
-const express = require('express');
-const cors = require('cors');
-const bodyParser = require('body-parser');
+const express = require("express");
+const cors = require("cors");
+const bodyParser = require("body-parser");
 
 const app = express();
 const PORT = 5000;
@@ -62,11 +62,11 @@ app.use(cors());
 app.use(bodyParser.json());
 
 // Routes
-app.get('/api/greeting', (req, res) => {
-  res.json({ message: 'Hello from the Node.js server!' });
+app.get("/api/greeting", (req, res) => {
+  res.json({ message: "Hello from the Node.js server!" });
 });
 
-app.post('/api/data', (req, res) => {
+app.post("/api/data", (req, res) => {
   const { name } = req.body;
   res.json({ message: `Hello, ${name}!` });
 });
@@ -101,18 +101,19 @@ npm install axios
 
 Modify the `App.js` file in the `frontend` project to call the Node.js API.
 
-```jsx
+```js
 // frontend/src/App.js
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 
 function App() {
-  const [greeting, setGreeting] = useState('');
-  const [response, setResponse] = useState('');
+  const [greeting, setGreeting] = useState("");
+  const [response, setResponse] = useState("");
 
   useEffect(() => {
     // Fetch data from the back-end
-    axios.get('http://localhost:5000/api/greeting')
+    axios
+      .get("http://localhost:5000/api/greeting")
       .then((res) => setGreeting(res.data.message))
       .catch((err) => console.error(err));
   }, []);
@@ -122,13 +123,14 @@ function App() {
     const name = e.target.name.value;
 
     // Post data to the back-end
-    axios.post('http://localhost:5000/api/data', { name })
+    axios
+      .post("http://localhost:5000/api/data", { name })
       .then((res) => setResponse(res.data.message))
       .catch((err) => console.error(err));
   };
 
   return (
-    <div style={{ textAlign: 'center', marginTop: '50px' }}>
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
       <h1>{greeting}</h1>
 
       <form onSubmit={handleSubmit}>
@@ -167,7 +169,7 @@ app.use(cors());
 If you want to restrict CORS, specify the origin:
 
 ```javascript
-app.use(cors({ origin: 'http://localhost:3000' }));
+app.use(cors({ origin: "http://localhost:3000" }));
 ```
 
 ---
@@ -187,14 +189,14 @@ For production, you can serve the React app directly from the Node.js server.
 2. Serve the React app in Node.js:
 
    ```javascript
-   const path = require('path');
+   const path = require("path");
 
    // Serve static files from React
-   app.use(express.static(path.join(__dirname, '../frontend/build')));
+   app.use(express.static(path.join(__dirname, "../frontend/build")));
 
    // Handle React routing
-   app.get('*', (req, res) => {
-     res.sendFile(path.join(__dirname, '../frontend/build', 'index.html'));
+   app.get("*", (req, res) => {
+     res.sendFile(path.join(__dirname, "../frontend/build", "index.html"));
    });
    ```
 

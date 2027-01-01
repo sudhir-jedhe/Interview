@@ -10,7 +10,7 @@ React uses it to manage UI updates efficiently, but an important interview point
 
 Suppose you have this React component:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = React.useState(0);
 
@@ -112,7 +112,7 @@ No.
 
 For example:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = React.useState(0);
 
@@ -171,7 +171,7 @@ React can yield between units of rendering work and prioritize more urgent updat
 
 For example:
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function Search() {
@@ -346,7 +346,7 @@ document.getElementById("status").textContent = "Updated";
 
 With React:
 
-```jsx
+```js
 function Dashboard() {
   const [count, setCount] = useState(10);
 
@@ -424,7 +424,7 @@ React creates new React element descriptions when components execute again.
 
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -452,7 +452,7 @@ Important distinction:
 
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -503,7 +503,7 @@ Browser rendering
 
 Example:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
@@ -558,7 +558,7 @@ Other rerender triggers include:
 
 No.
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -631,7 +631,7 @@ These assumptions allow React to avoid an expensive general-purpose tree compari
 
 Consider:
 
-```jsx
+```js
 function App() {
   const [isAdmin, setIsAdmin] = useState(false);
 
@@ -1094,7 +1094,7 @@ const total = useMemo(() => {
 
 `useCallback` preserves a function reference between renders when dependencies have not changed.
 
-```jsx
+```js
 const UserList = React.memo(function UserList({ onSelect }) {
   return <button onClick={() => onSelect(101)}>Select user</button>;
 });
@@ -1126,7 +1126,7 @@ Object.is({ theme: "dark" }, { theme: "dark" }); // false
 
 Solution:
 
-```jsx
+```js
 const config = useMemo(
   () => ({
     theme: "dark",
@@ -1260,7 +1260,7 @@ Avoid memoization when:
 
 Use `React.memo`.
 
-```jsx
+```js
 const Child = React.memo(({ name }) => {
   console.log("Child rendered");
 
@@ -1288,7 +1288,7 @@ Because React rendering and DOM mutation are separate.
 
 Example:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
@@ -1417,7 +1417,7 @@ This creates a side effect during rendering.
 
 Better:
 
-```jsx
+```js
 function App() {
   useEffect(() => {
     localStorage.setItem("visited", "true");

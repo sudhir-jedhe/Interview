@@ -75,16 +75,16 @@ Example user context:
 
 ```javascript
 const user = {
-    id: 'user-101',
-    roles: ['MANAGER'],
-    permissions: [
-        'DASHBOARD_VIEW',
-        'CUSTOMER_VIEW',
-        'CUSTOMER_EDIT',
-        'PAYMENT_VIEW',
-        'PAYMENT_APPROVE',
-        'REPORT_VIEW'
-    ]
+  id: "user-101",
+  roles: ["MANAGER"],
+  permissions: [
+    "DASHBOARD_VIEW",
+    "CUSTOMER_VIEW",
+    "CUSTOMER_EDIT",
+    "PAYMENT_VIEW",
+    "PAYMENT_APPROVE",
+    "REPORT_VIEW",
+  ],
 };
 ```
 
@@ -110,68 +110,59 @@ Permission constants:
 
 ```javascript
 export const PERMISSIONS = {
-    DASHBOARD_VIEW: 'DASHBOARD_VIEW',
+  DASHBOARD_VIEW: "DASHBOARD_VIEW",
 
-    CUSTOMER_VIEW: 'CUSTOMER_VIEW',
-    CUSTOMER_EDIT: 'CUSTOMER_EDIT',
+  CUSTOMER_VIEW: "CUSTOMER_VIEW",
+  CUSTOMER_EDIT: "CUSTOMER_EDIT",
 
-    PAYMENT_VIEW: 'PAYMENT_VIEW',
-    PAYMENT_APPROVE: 'PAYMENT_APPROVE',
+  PAYMENT_VIEW: "PAYMENT_VIEW",
+  PAYMENT_APPROVE: "PAYMENT_APPROVE",
 
-    REPORT_VIEW: 'REPORT_VIEW'
+  REPORT_VIEW: "REPORT_VIEW",
 };
 ```
 
 ### **Step 3: Create an authentication context**
 
-```jsx
-import React, {
-    createContext,
-    useContext
-} from 'react';
+```js
+import React, { createContext, useContext } from "react";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ user, children }) {
-    const value = {
-        user,
+  const value = {
+    user,
 
-        isAuthenticated: Boolean(user),
+    isAuthenticated: Boolean(user),
 
-        hasPermission(permission) {
-            return user?.permissions?.includes(permission) ?? false;
-        },
+    hasPermission(permission) {
+      return user?.permissions?.includes(permission) ?? false;
+    },
 
-        hasAnyPermission(permissions) {
-            return permissions.some(permission =>
-                user?.permissions?.includes(permission)
-            );
-        },
+    hasAnyPermission(permissions) {
+      return permissions.some((permission) =>
+        user?.permissions?.includes(permission),
+      );
+    },
 
-        hasAllPermissions(permissions) {
-            return permissions.every(permission =>
-                user?.permissions?.includes(permission)
-            );
-        }
-    };
+    hasAllPermissions(permissions) {
+      return permissions.every((permission) =>
+        user?.permissions?.includes(permission),
+      );
+    },
+  };
 
-    return (
-        <AuthContext.Provider value={value}>
-            {children}
-        </AuthContext.Provider>
-    );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
-    const context = useContext(AuthContext);
+  const context = useContext(AuthContext);
 
-    if (!context) {
-        throw new Error(
-            'useAuth must be used within AuthProvider'
-        );
-    }
+  if (!context) {
+    throw new Error("useAuth must be used within AuthProvider");
+  }
 
-    return context;
+  return context;
 }
 ```
 
@@ -180,21 +171,17 @@ The shell initializes this provider after obtaining the authenticated user conte
 ### **Step 4: Create a reusable permission guard**
 
 ```javascript
-import React from 'react';
-import { useAuth } from './AuthProvider';
+import React from "react";
+import { useAuth } from "./AuthProvider";
 
-function PermissionGuard({
-    permission,
-    children,
-    fallback = null
-}) {
-    const { hasPermission } = useAuth();
+function PermissionGuard({ permission, children, fallback = null }) {
+  const { hasPermission } = useAuth();
 
-    if (!hasPermission(permission)) {
-        return fallback;
-    }
+  if (!hasPermission(permission)) {
+    return fallback;
+  }
 
-    return children;
+  return children;
 }
 
 export default PermissionGuard;
@@ -204,18 +191,18 @@ Usage:
 
 ```javascript
 function PaymentDashboard() {
-    return (
-        <div>
-            <h2>Payments</h2>
+  return (
+    <div>
+      <h2>Payments</h2>
 
-            <PermissionGuard
-                permission="PAYMENT_APPROVE"
-                fallback={<p>You cannot approve payments.</p>}
-            >
-                <button>Approve Payment</button>
-            </PermissionGuard>
-        </div>
-    );
+      <PermissionGuard
+        permission="PAYMENT_APPROVE"
+        fallback={<p>You cannot approve payments.</p>}
+      >
+        <button>Approve Payment</button>
+      </PermissionGuard>
+    </div>
+  );
 }
 ```
 
@@ -224,17 +211,14 @@ function PaymentDashboard() {
 The shell can enforce top-level navigation permissions.
 
 ```javascript
-function ProtectedRoute({
-    permission,
-    children
-}) {
-    const { hasPermission } = useAuth();
+function ProtectedRoute({ permission, children }) {
+  const { hasPermission } = useAuth();
 
-    if (!hasPermission(permission)) {
-        return <div>Access denied</div>;
-    }
+  if (!hasPermission(permission)) {
+    return <div>Access denied</div>;
+  }
 
-    return children;
+  return children;
 }
 ```
 
@@ -242,23 +226,23 @@ Example:
 
 ```javascript
 <Routes>
-    <Route
-        path="/dashboard"
-        element={
-            <ProtectedRoute permission="DASHBOARD_VIEW">
-                <Dashboard />
-            </ProtectedRoute>
-        }
-    />
+  <Route
+    path="/dashboard"
+    element={
+      <ProtectedRoute permission="DASHBOARD_VIEW">
+        <Dashboard />
+      </ProtectedRoute>
+    }
+  />
 
-    <Route
-        path="/payments"
-        element={
-            <ProtectedRoute permission="PAYMENT_VIEW">
-                <Payments />
-            </ProtectedRoute>
-        }
-    />
+  <Route
+    path="/payments"
+    element={
+      <ProtectedRoute permission="PAYMENT_VIEW">
+        <Payments />
+      </ProtectedRoute>
+    }
+  />
 </Routes>
 ```
 
@@ -270,13 +254,13 @@ A good approach is to expose a small interface:
 
 ```javascript
 const authorization = {
-    user: {
-        id: 'user-101'
-    },
+  user: {
+    id: "user-101",
+  },
 
-    hasPermission(permission) {
-        return permissions.includes(permission);
-    }
+  hasPermission(permission) {
+    return permissions.includes(permission);
+  },
 };
 ```
 
@@ -301,17 +285,17 @@ Backend example:
 
 ```javascript
 function requirePermission(permission) {
-    return (req, res, next) => {
-        const permissions = req.user?.permissions ?? [];
+  return (req, res, next) => {
+    const permissions = req.user?.permissions ?? [];
 
-        if (!permissions.includes(permission)) {
-            return res.status(403).json({
-                message: 'Forbidden'
-            });
-        }
+    if (!permissions.includes(permission)) {
+      return res.status(403).json({
+        message: "Forbidden",
+      });
+    }
 
-        next();
-    };
+    next();
+  };
 }
 ```
 
@@ -319,10 +303,10 @@ Usage:
 
 ```javascript
 app.post(
-    '/api/payments/:id/approve',
-    authenticate,
-    requirePermission('PAYMENT_APPROVE'),
-    approvePayment
+  "/api/payments/:id/approve",
+  authenticate,
+  requirePermission("PAYMENT_APPROVE"),
+  approvePayment,
 );
 ```
 
@@ -355,10 +339,10 @@ Example ABAC rule:
 
 ```javascript
 function canEditCustomer(user, customer) {
-    return (
-        user.department === customer.department &&
-        user.permissions.includes('CUSTOMER_EDIT')
-    );
+  return (
+    user.department === customer.department &&
+    user.permissions.includes("CUSTOMER_EDIT")
+  );
 }
 ```
 
@@ -476,47 +460,46 @@ The important rule is that the processed-event record and the business changes m
 
 ```javascript
 async function processOrderEvent(event, db) {
-    await db.query('BEGIN');
+  await db.query("BEGIN");
 
-    try {
-        const result = await db.query(
-            `
+  try {
+    const result = await db.query(
+      `
             INSERT INTO processed_events (event_id)
             VALUES ($1)
             ON CONFLICT DO NOTHING
             RETURNING event_id
             `,
-            [event.eventId]
-        );
+      [event.eventId],
+    );
 
-        if (result.rowCount === 0) {
-            await db.query('COMMIT');
+    if (result.rowCount === 0) {
+      await db.query("COMMIT");
 
-            return {
-                status: 'duplicate',
-                eventId: event.eventId
-            };
-        }
+      return {
+        status: "duplicate",
+        eventId: event.eventId,
+      };
+    }
 
-        await db.query(
-            `
+    await db.query(
+      `
             INSERT INTO orders (order_id, amount)
             VALUES ($1, $2)
             `,
-            [event.orderId, event.amount]
-        );
+      [event.orderId, event.amount],
+    );
 
-        await db.query('COMMIT');
+    await db.query("COMMIT");
 
-        return {
-            status: 'processed',
-            eventId: event.eventId
-        };
-
-    } catch (error) {
-        await db.query('ROLLBACK');
-        throw error;
-    }
+    return {
+      status: "processed",
+      eventId: event.eventId,
+    };
+  } catch (error) {
+    await db.query("ROLLBACK");
+    throw error;
+  }
 }
 ```
 
@@ -530,15 +513,19 @@ Consider this sequence:
 2. **Consumer processes event**
 
    Database transaction commits successfully.
+
 3. **Consumer crashes**
 
    Kafka offset was not committed.
+
 4. **Consumer restarts**
 
    Kafka delivers event 1001 again.
+
 5. **Idempotency check**
 
    Database finds event 1001 already processed.
+
 6. **Skip duplicate and commit offset**
 
 This prevents duplicate database effects even when Kafka redelivers the event.
@@ -707,4 +694,3 @@ A reliable Kafka consumer generally needs:
 The most important distinction to explain in an interview is:
 
 **Exactly-once event delivery is not the same as exactly-once business effects.** Design the business operation to remain safe when an event is delivered more than once.
-

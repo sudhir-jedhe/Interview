@@ -2,7 +2,7 @@
 
 If an async action is invoked programmatically inside an event handler (e.g., `onClick`) using `useTransition`, wrap the async call in a standard `try/catch` block inside `startTransition`.
 
-```tsx
+```js
 import { useState, useTransition } from 'react';
 
 export function DeleteButton({ itemId }: { itemId: string }) {
@@ -38,4 +38,3 @@ export function DeleteButton({ itemId }: { itemId: string }) {
 ```
 
 ---
-

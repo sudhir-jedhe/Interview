@@ -4,8 +4,7 @@
 
 Instead of referencing `seconds` directly inside the closure, pass a updater function to `setSeconds`. React will provide the fresh, current state:
 
-```jsx
+```js
 // ✅ Fix: No dependence on outer 'seconds' closure
 setSeconds((prevSeconds) => prevSeconds + 1);
 ```
-

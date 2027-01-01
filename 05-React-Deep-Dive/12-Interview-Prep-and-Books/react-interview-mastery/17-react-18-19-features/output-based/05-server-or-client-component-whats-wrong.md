@@ -1,6 +1,6 @@
 # Is This a Server Component or Client Component, and What's Wrong with It?
 
-```jsx
+```js
 "use client";
 
 async function ProductDetails({ id }) {

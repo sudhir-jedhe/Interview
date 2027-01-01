@@ -2,9 +2,9 @@
 
 **Scenario:** You're building a tooltip that measures its own size to position itself above a trigger element, but users report a visible flash where it appears at position `(0, 0)` for a frame before jumping to the correct spot.
 
-**Approach:** The positioning logic is running in `useEffect`, which fires *after* the browser has already painted the initial (wrong) position — hence the visible flash. Switch to `useLayoutEffect`, which runs before paint, so the correct position is calculated and applied before the user ever sees the wrong one:
+**Approach:** The positioning logic is running in `useEffect`, which fires _after_ the browser has already painted the initial (wrong) position — hence the visible flash. Switch to `useLayoutEffect`, which runs before paint, so the correct position is calculated and applied before the user ever sees the wrong one:
 
-```jsx
+```js
 function Tooltip({ targetRef, children }) {
   const tooltipRef = React.useRef(null);
   const [style, setStyle] = React.useState({ top: 0, left: 0 });
@@ -19,7 +19,7 @@ function Tooltip({ targetRef, children }) {
   }, [targetRef]);
 
   return (
-    <div ref={tooltipRef} style={{ position: 'fixed', ...style }}>
+    <div ref={tooltipRef} style={{ position: "fixed", ...style }}>
       {children}
     </div>
   );

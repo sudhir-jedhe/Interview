@@ -15,30 +15,31 @@ There are two fundamental approaches to hiding elements in React: **removing the
 
 These unmount the component when hidden. Any child state, internal timer, or DOM focus is destroyed.
 
-* **Short-Circuit Logical AND (`&&`):**
+- **Short-Circuit Logical AND (`&&`):**
 
-```jsx
-{isVisible && <UserCard />}
-
+```js
+{
+  isVisible && <UserCard />;
+}
 ```
 
 > **Watch out:** Avoid numbers in the condition like `count && <UserCard/>` where `count = 0`, as React renders the number `0` to the screen. Use boolean casts: `Boolean(count)` or `count > 0`.
 
-* **Ternary Operator:**
+- **Ternary Operator:**
 
-```jsx
-{isVisible ? <UserCard /> : null}
-
+```js
+{
+  isVisible ? <UserCard /> : null;
+}
 ```
 
-* **Early Return in Component:**
+- **Early Return in Component:**
 
-```jsx
+```js
 function UserCard({ isVisible }) {
   if (!isVisible) return null;
   return <div>User Details</div>;
 }
-
 ```
 
 ---
@@ -47,60 +48,61 @@ function UserCard({ isVisible }) {
 
 These keep the element and its children mounted, preserving input state, scroll position, audio/video playback, and DOM focus.
 
-* **`display: none` (Removes from layout flow):**
-Hides the element and collapses the space it occupies.
+- **`display: none` (Removes from layout flow):**
+  Hides the element and collapses the space it occupies.
 
-```jsx
-<div style={{ display: isVisible ? 'block' : 'none' }}>
+```js
+<div style={{ display: isVisible ? "block" : "none" }}>
   <VideoPlayer />
 </div>
-
 ```
 
-* **`visibility: hidden` (Preserves layout space):**
-Hides the element visually and from screen readers, but leaves an invisible blank gap preserving the element's width and height.
+- **`visibility: hidden` (Preserves layout space):**
+  Hides the element visually and from screen readers, but leaves an invisible blank gap preserving the element's width and height.
 
-```jsx
-<div style={{ visibility: isVisible ? 'visible' : 'hidden' }}>
+```js
+<div style={{ visibility: isVisible ? "visible" : "hidden" }}>
   Invisible element preserving layout
 </div>
-
 ```
 
-* **Tailwind CSS Utility Classes:**
+- **Tailwind CSS Utility Classes:**
 
-```jsx
-{/* display: none */}
-<div className={isVisible ? 'block' : 'hidden'}>Content</div>
+```js
+{
+  /* display: none */
+}
+<div className={isVisible ? "block" : "hidden"}>Content</div>;
 
-{/* visibility: hidden */}
-<div className={isVisible ? 'visible' : 'invisible'}>Content</div>
-
+{
+  /* visibility: hidden */
+}
+<div className={isVisible ? "visible" : "invisible"}>Content</div>;
 ```
 
-* **Native HTML `hidden` attribute:**
-Standard browser attribute equivalent to user-agent `display: none`.
+- **Native HTML `hidden` attribute:**
+  Standard browser attribute equivalent to user-agent `display: none`.
 
-```jsx
+```js
 <div hidden={!isVisible}>Content</div>
-
 ```
 
-* **Accessible Screen-Reader Only Hiding (Visually Hidden):**
-Hides the element visually from the screen while keeping it readable by screen readers for accessibility (a11y).
+- **Accessible Screen-Reader Only Hiding (Visually Hidden):**
+  Hides the element visually from the screen while keeping it readable by screen readers for accessibility (a11y).
 
-```jsx
-{/* Tailwind sr-only */}
-<span className="sr-only">Only screen readers read this</span>
-
+```js
+{
+  /* Tailwind sr-only */
+}
+<span className="sr-only">Only screen readers read this</span>;
 ```
 
 ---
 
 ### When to Use Which?
 
-* **Use Conditional Rendering (`&&` / `null`)** for heavy components, modaled forms, tabs, or items containing network fetchers to save memory and avoid rendering unnecessary DOM nodes.
-* **Use CSS (`display: none` / classes)** when you must preserve user input (e.g., active form data in an inactive tab), avoid refetching API data, or run entry/exit CSS transitions and animations.
+- **Use Conditional Rendering (`&&` / `null`)** for heavy components, modaled forms, tabs, or items containing network fetchers to save memory and avoid rendering unnecessary DOM nodes.
+- **Use CSS (`display: none` / classes)** when you must preserve user input (e.g., active form data in an inactive tab), avoid refetching API data, or run entry/exit CSS transitions and animations.
 
 In React 19 / modern React, **`<Activity>`** is the official built-in component used for **Offscreen pre-rendering** and **preserving DOM state without destroying component instances**.
 
@@ -112,20 +114,20 @@ It acts as an evolution of the internal `<Offscreen>` API, allowing you to hide 
 
 In standard React, hiding an element conditionally removes it from the tree:
 
-```jsx
+```js
 // Destroys state, resets scroll, unmounts effects
-{isActive ? <HeavyChart /> : null}
-
+{
+  isActive ? <HeavyChart /> : null;
+}
 ```
 
 If you hide it via CSS (`display: none`), the component stays mounted, but React still re-renders it whenever parent state updates:
 
-```jsx
+```js
 // Still incurs render and reconciliation cost even though invisible
-<div style={{ display: isActive ? 'block' : 'none' }}>
+<div style={{ display: isActive ? "block" : "none" }}>
   <HeavyChart />
 </div>
-
 ```
 
 **`<Activity>` gives you the best of both worlds:**
@@ -140,38 +142,37 @@ If you hide it via CSS (`display: none`), the component stays mounted, but React
 
 `<Activity>` accepts a `mode` prop with two values: `'visible'` or `'hidden'`.
 
-```jsx
-import { Activity, useState } from 'react';
+```js
+import { Activity, useState } from "react";
 
 export default function TabContainer() {
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState("overview");
 
   return (
     <div>
       <nav className="flex gap-2 mb-4">
-        <button onClick={() => setActiveTab('overview')}>Overview</button>
-        <button onClick={() => setActiveTab('telemetry')}>Telemetry</button>
-        <button onClick={() => setActiveTab('reports')}>Reports</button>
+        <button onClick={() => setActiveTab("overview")}>Overview</button>
+        <button onClick={() => setActiveTab("telemetry")}>Telemetry</button>
+        <button onClick={() => setActiveTab("reports")}>Reports</button>
       </nav>
 
       {/* Tab 1: Kept alive and preserved in background */}
-      <Activity mode={activeTab === 'overview' ? 'visible' : 'hidden'}>
+      <Activity mode={activeTab === "overview" ? "visible" : "hidden"}>
         <OverviewDashboard />
       </Activity>
 
       {/* Tab 2: Inputs, map positions, or live feeds do not reset */}
-      <Activity mode={activeTab === 'telemetry' ? 'visible' : 'hidden'}>
+      <Activity mode={activeTab === "telemetry" ? "visible" : "hidden"}>
         <LiveTelemetryFeed />
       </Activity>
 
       {/* Tab 3 */}
-      <Activity mode={activeTab === 'reports' ? 'visible' : 'hidden'}>
+      <Activity mode={activeTab === "reports" ? "visible" : "hidden"}>
         <ReportGenerator />
       </Activity>
     </div>
   );
 }
-
 ```
 
 ---
@@ -180,10 +181,10 @@ export default function TabContainer() {
 
 When `mode="hidden"`:
 
-* **Passive Effects (`useEffect`):** Cleanup functions run when hidden, and setup effects re-run when switched back to `'visible'`. This allows background timers, subscriptions, or WebSocket listeners to pause automatically.
-* **Layout Effects (`useLayoutEffect`):** Fired when switching between modes.
-* **State Retention:** All `useState`, `useReducer`, and `useRef` values are retained untouched.
-* **DOM Presence:** The HTML elements remain in the DOM tree, hidden with CSS user-agent rules (`display: none !important;`).
+- **Passive Effects (`useEffect`):** Cleanup functions run when hidden, and setup effects re-run when switched back to `'visible'`. This allows background timers, subscriptions, or WebSocket listeners to pause automatically.
+- **Layout Effects (`useLayoutEffect`):** Fired when switching between modes.
+- **State Retention:** All `useState`, `useReducer`, and `useRef` values are retained untouched.
+- **DOM Presence:** The HTML elements remain in the DOM tree, hidden with CSS user-agent rules (`display: none !important;`).
 
 ---
 

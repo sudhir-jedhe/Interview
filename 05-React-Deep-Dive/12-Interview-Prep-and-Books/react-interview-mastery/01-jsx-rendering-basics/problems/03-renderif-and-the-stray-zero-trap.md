@@ -2,7 +2,7 @@
 
 ## Problem Statement
 
-Implement a `renderIf(condition, component)` utility that renders a component/element only when `condition` is strictly truthy as a *boolean*, and demonstrate exactly why the naive `count && <X />` pattern can render a stray `0` on screen — something `renderIf` is designed to make impossible by construction.
+Implement a `renderIf(condition, component)` utility that renders a component/element only when `condition` is strictly truthy as a _boolean_, and demonstrate exactly why the naive `count && <X />` pattern can render a stray `0` on screen — something `renderIf` is designed to make impossible by construction.
 
 ## Requirements
 
@@ -13,17 +13,17 @@ Implement a `renderIf(condition, component)` utility that renders a component/el
 
 ## Approach
 
-The core insight is that `&&` in JavaScript doesn't produce a boolean — it returns whichever operand short-circuited the evaluation. `0 && <X />` evaluates to `0` (a falsy *number*, not `false`), and React happily renders numbers as text, unlike `false`/`null`/`undefined`, which it silently skips. `renderIf` fixes this at the type level: it always coerces `condition` through `Boolean(...)` before branching, so there is no code path that can leak a non-boolean falsy value out as the return value.
+The core insight is that `&&` in JavaScript doesn't produce a boolean — it returns whichever operand short-circuited the evaluation. `0 && <X />` evaluates to `0` (a falsy _number_, not `false`), and React happily renders numbers as text, unlike `false`/`null`/`undefined`, which it silently skips. `renderIf` fixes this at the type level: it always coerces `condition` through `Boolean(...)` before branching, so there is no code path that can leak a non-boolean falsy value out as the return value.
 
 ## Solution
 
-```jsx
+```js
 // renderIf: forces the condition through Boolean(...) so a falsy non-boolean
 // (0, NaN, '') can never leak out as the "rendered" value — only the real
 // content or null ever comes back.
 function renderIf(condition, component) {
   if (!Boolean(condition)) return null;
-  return typeof component === 'function' ? component() : component;
+  return typeof component === "function" ? component() : component;
 }
 
 // --- the bug this exists to prevent ---
@@ -38,30 +38,28 @@ function BuggyCart({ items }) {
 
 // --- fixed with a manual boolean coercion (the usual manual fix) ---
 function FixedCartManual({ items }) {
-  return (
-    <div>
-      {items.length > 0 && <p>{items.length} item(s) in cart</p>}
-    </div>
-  );
+  return <div>{items.length > 0 && <p>{items.length} item(s) in cart</p>}</div>;
 }
 
 // --- fixed with renderIf (impossible to get wrong, since it always coerces) ---
 function FixedCartWithHelper({ items }) {
   return (
     <div>
-      {renderIf(items.length, () => <p>{items.length} item(s) in cart</p>)}
+      {renderIf(items.length, () => (
+        <p>{items.length} item(s) in cart</p>
+      ))}
     </div>
   );
 }
 
 // --- verification ---
-console.log(renderIf(0, 'shown'));          // null — 0 is falsy, correctly suppressed
-console.log(renderIf(false, 'shown'));      // null
-console.log(renderIf(1, 'shown'));          // 'shown' — truthy number still renders its content
-console.log(renderIf('', 'shown'));         // null — empty string falsy, suppressed
-console.log(renderIf(true, () => 'lazy'));  // 'lazy' — lazy function form only invoked when true
+console.log(renderIf(0, "shown")); // null — 0 is falsy, correctly suppressed
+console.log(renderIf(false, "shown")); // null
+console.log(renderIf(1, "shown")); // 'shown' — truthy number still renders its content
+console.log(renderIf("", "shown")); // null — empty string falsy, suppressed
+console.log(renderIf(true, () => "lazy")); // 'lazy' — lazy function form only invoked when true
 ```
 
 **Why this works:** By running `condition` through `Boolean(...)` unconditionally before deciding what to return, `renderIf` collapses every falsy input (`0`, `''`, `NaN`, `null`, `undefined`, `false`) onto the same `null` output — there's no way for a falsy-but-not-`false` value to "leak" through the way it does with raw `&&`. The lazy-function form (`component` as a function) is a small but important addition: it means `renderIf(isAdmin, () => <ExpensiveAdminPanel />)` never even constructs the expensive element's props/children when `isAdmin` is false, matching how `&&` and ternaries short-circuit naturally.
 
-**Why the naive `count && <X/>` trap keeps happening:** developers reach for `&&` because it reads naturally as "if condition, show X" and works correctly for booleans, `null`, `undefined`, and non-empty strings/objects. The trap is specifically when the left-hand side is a *number that can legitimately be `0`* (a count, a length, an index) — exactly the case `renderIf`, or the equivalent manual `condition > 0` / `Boolean(condition)` coercion, is meant to guard against.
+**Why the naive `count && <X/>` trap keeps happening:** developers reach for `&&` because it reads naturally as "if condition, show X" and works correctly for booleans, `null`, `undefined`, and non-empty strings/objects. The trap is specifically when the left-hand side is a _number that can legitimately be `0`_ (a count, a length, an index) — exactly the case `renderIf`, or the equivalent manual `condition > 0` / `Boolean(condition)` coercion, is meant to guard against.

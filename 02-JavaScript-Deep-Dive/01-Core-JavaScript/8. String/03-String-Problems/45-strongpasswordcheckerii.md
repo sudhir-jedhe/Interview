@@ -209,46 +209,45 @@ If the input contains space characters or other symbols like `'~'`, `'='`, or `'
 
 ```typescript
 function strongPasswordCheckerII(password: string): boolean {
-    if (password.length < 8) {
-        return false;
+  if (password.length < 8) {
+    return false;
+  }
+
+  const specialChars = new Set("!@#$%^&*()-+");
+  let mask = 0; // Bit 0: lowercase, Bit 1: uppercase, Bit 2: digit, Bit 3: valid special char
+
+  for (let i = 0; i < password.length; ++i) {
+    const c = password[i];
+
+    // Criterion: No 2 adjacent identical characters
+    if (i > 0 && c === password[i - 1]) {
+      return false;
     }
 
-    const specialChars = new Set("!@#$%^&*()-+");
-    let mask = 0; // Bit 0: lowercase, Bit 1: uppercase, Bit 2: digit, Bit 3: valid special char
-
-    for (let i = 0; i < password.length; ++i) {
-        const c = password[i];
-
-        // Criterion: No 2 adjacent identical characters
-        if (i > 0 && c === password[i - 1]) {
-            return false;
-        }
-
-        if (c >= 'a' && c <= 'z') {
-            mask |= 1;
-        } else if (c >= 'A' && c <= 'Z') {
-            mask |= 2;
-        } else if (c >= '0' && c <= '9') {
-            mask |= 4;
-        } else if (specialChars.has(c)) {
-            mask |= 8;
-        }
+    if (c >= "a" && c <= "z") {
+      mask |= 1;
+    } else if (c >= "A" && c <= "Z") {
+      mask |= 2;
+    } else if (c >= "0" && c <= "9") {
+      mask |= 4;
+    } else if (specialChars.has(c)) {
+      mask |= 8;
     }
+  }
 
-    // Must satisfy all 4 character type requirements (1 | 2 | 4 | 8 = 15)
-    return mask === 15;
+  // Must satisfy all 4 character type requirements (1 | 2 | 4 | 8 = 15)
+  return mask === 15;
 }
 
 // Tests
 console.log(strongPasswordCheckerII("IloveLe3tcode!")); // true
 console.log(strongPasswordCheckerII("Me+You--IsMyDream")); // false (adjacent '--' and missing digit)
-
 ```
 
 #### Complexity
 
-* **Time Complexity:** $\mathcal{O}(N)$ where $N$ is the length of `password`.
-* **Space Complexity:** $\mathcal{O}(1)$ auxiliary space.
+- **Time Complexity:** $\mathcal{O}(N)$ where $N$ is the length of `password`.
+- **Space Complexity:** $\mathcal{O}(1)$ auxiliary space.
 
 ---
 
@@ -362,11 +361,10 @@ class Solution {
 
 // --- Test Verification ---
 const solution = new Solution();
-console.log(solution.strongPasswordChecker("a"));         // 5
-console.log(solution.strongPasswordChecker("aA1"));       // 3
-console.log(solution.strongPasswordChecker("1337C0d3"));  // 0
+console.log(solution.strongPasswordChecker("a")); // 5
+console.log(solution.strongPasswordChecker("aA1")); // 3
+console.log(solution.strongPasswordChecker("1337C0d3")); // 0
 console.log(solution.strongPasswordChecker("aaaaaaaaaaaaaaaaaaaaa")); // 3
-
 ```
 
 ---
@@ -383,15 +381,15 @@ console.log(solution.strongPasswordChecker("aaaaaaaaaaaaaaaaaaaaa")); // 3
 
 A single regular expression can validate complex password requirements in a single pass using **positive lookaheads** (`(?=...)`).
 
-Positive lookaheads assert that a specific pattern exists somewhere ahead in the string *without consuming any characters* or moving the matching index. This allows you to stack multiple independent rules at the beginning of the regex.
+Positive lookaheads assert that a specific pattern exists somewhere ahead in the string _without consuming any characters_ or moving the matching index. This allows you to stack multiple independent rules at the beginning of the regex.
 
 ---
 
 ### The All-in-One Password Validation Regex
 
 ```javascript
-const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()\-_=+\[\]{}|;:',.<>?/])[A-Za-z\d!@#$%^&*()\-_=+\[\]{}|;:',.<>?/]{8,32}$/;
-
+const passwordRegex =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()\-_=+\[\]{}|;:',.<>?/])[A-Za-z\d!@#$%^&*()\-_=+\[\]{}|;:',.<>?/]{8,32}$/;
 ```
 
 ---
@@ -407,7 +405,7 @@ The expression reads left-to-right starting from the anchor `^`:
 | **`(?=.*[A-Z])`**              | At least **1 uppercase** letter  | Looks ahead to verify at least one uppercase character exists.                                              |
 | **`(?=.*\d)`**                 | At least **1 digit**             | Looks ahead to verify at least one numeric digit (`0-9`) exists.                                            |
 | **`(?=.*[!@#$%^&*...])`**      | At least **1 special character** | Looks ahead to verify at least one special symbol exists.                                                   |
-| **`[A-Za-z\d!@#$%...]{8,32}`** | Allowed characters & length      | **Consumes characters:** ensures total length is 8 to 32 characters and contains *only* allowed characters. |
+| **`[A-Za-z\d!@#$%...]{8,32}`** | Allowed characters & length      | **Consumes characters:** ensures total length is 8 to 32 characters and contains _only_ allowed characters. |
 | **`$`**                        | End anchor                       | Asserts position at the end of the string.                                                                  |
 
 > 💡 **Why `.*` inside lookaheads?**
@@ -420,7 +418,7 @@ The expression reads left-to-right starting from the anchor `^`:
 ```javascript
 function validatePassword(password) {
   // 8 to 32 chars, >=1 lower, >=1 upper, >=1 digit, >=1 special symbol
-  const strongPasswordRegex = 
+  const strongPasswordRegex =
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()\-_=+\[\]{}|;:',.<>?/])[A-Za-z\d!@#$%^&*()\-_=+\[\]{}|;:',.<>?/]{8,32}$/;
 
   return strongPasswordRegex.test(password);
@@ -429,9 +427,8 @@ function validatePassword(password) {
 // --- Test Cases ---
 console.log(validatePassword("P@ssword123")); // true
 console.log(validatePassword("password123")); // false (missing uppercase & special)
-console.log(validatePassword("P@ss1"));       // false (too short, < 8 chars)
-console.log(validatePassword("P@sswordRule"));// false (missing digit)
-
+console.log(validatePassword("P@ss1")); // false (too short, < 8 chars)
+console.log(validatePassword("P@sswordRule")); // false (missing digit)
 ```
 
 ---
@@ -442,19 +439,18 @@ If you want to enforce **no 2 or 3 adjacent identical characters** (e.g., disall
 
 ```javascript
 // Adds (?!.*(.)\1) -> Disallows any character followed immediately by itself ("aa", "11", "@@")
-const noRepeatsRegex = 
+const noRepeatsRegex =
   /^(?!.*(.)\1)(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,32}$/;
 
 console.log(noRepeatsRegex.test("P@sword123")); // true
 console.log(noRepeatsRegex.test("P@@sword123")); // false (contains '@@')
-
 ```
 
 ---
 
 ### UX Consideration: Single Regex vs. Multiple Rules
 
-While a single regex is concise, returning a generic `false` can degrade user experience because the user doesn't know *which* requirement failed.
+While a single regex is concise, returning a generic `false` can degrade user experience because the user doesn't know _which_ requirement failed.
 
 In real-world frontend applications (like sign-up forms with live checkmarks), checking each rule individually is often preferred:
 
@@ -464,8 +460,8 @@ const passwordRules = {
   hasMinLength: (s) => s.length >= 8 && s.length <= 32,
   hasLowerCase: (s) => /[a-z]/.test(s),
   hasUpperCase: (s) => /[A-Z]/.test(s),
-  hasDigit:     (s) => /\d/.test(s),
-  hasSpecial:   (s) => /[!@#$%^&*()\-_=+]/.test(s),
+  hasDigit: (s) => /\d/.test(s),
+  hasSpecial: (s) => /[!@#$%^&*()\-_=+]/.test(s),
 };
 
 function getPasswordFeedback(password) {
@@ -473,11 +469,10 @@ function getPasswordFeedback(password) {
     isMinLengthValid: passwordRules.hasMinLength(password),
     isLowerCaseValid: passwordRules.hasLowerCase(password),
     isUpperCaseValid: passwordRules.hasUpperCase(password),
-    isDigitValid:     passwordRules.hasDigit(password),
-    isSpecialValid:   passwordRules.hasSpecial(password),
+    isDigitValid: passwordRules.hasDigit(password),
+    isSpecialValid: passwordRules.hasSpecial(password),
   };
 }
-
 ```
 
 Building an interactive password strength indicator in React involves measuring password criteria in real time, calculating an overall score (or percentage), and updating an accessible visual meter.
@@ -488,30 +483,42 @@ Here is a complete, production-ready React component with real-time feedback, vi
 
 ### Interactive React Password Component
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 // 1. Rule definition configuration
 const CRITERIA = [
-  { id: 'length', label: 'At least 8 characters', test: (s) => s.length >= 8 },
-  { id: 'lowercase', label: 'One lowercase letter', test: (s) => /[a-z]/.test(s) },
-  { id: 'uppercase', label: 'One uppercase letter', test: (s) => /[A-Z]/.test(s) },
-  { id: 'digit', label: 'One number', test: (s) => /\d/.test(s) },
-  { id: 'special', label: 'One special character (!@#$%^&*)', test: (s) => /[!@#$%^&*()\-_=+]/.test(s) },
+  { id: "length", label: "At least 8 characters", test: (s) => s.length >= 8 },
+  {
+    id: "lowercase",
+    label: "One lowercase letter",
+    test: (s) => /[a-z]/.test(s),
+  },
+  {
+    id: "uppercase",
+    label: "One uppercase letter",
+    test: (s) => /[A-Z]/.test(s),
+  },
+  { id: "digit", label: "One number", test: (s) => /\d/.test(s) },
+  {
+    id: "special",
+    label: "One special character (!@#$%^&*)",
+    test: (s) => /[!@#$%^&*()\-_=+]/.test(s),
+  },
 ];
 
 // Strength levels mapped to scores (0 to 5)
 const STRENGTH_CONFIG = [
-  { label: 'Very Weak', color: 'bg-gray-300' },
-  { label: 'Weak', color: 'bg-red-500' },
-  { label: 'Fair', color: 'bg-orange-500' },
-  { label: 'Good', color: 'bg-yellow-500' },
-  { label: 'Strong', color: 'bg-emerald-500' },
-  { label: 'Very Strong', color: 'bg-green-600' },
+  { label: "Very Weak", color: "bg-gray-300" },
+  { label: "Weak", color: "bg-red-500" },
+  { label: "Fair", color: "bg-orange-500" },
+  { label: "Good", color: "bg-yellow-500" },
+  { label: "Strong", color: "bg-emerald-500" },
+  { label: "Very Strong", color: "bg-green-600" },
 ];
 
 export default function PasswordStrengthInput() {
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
   // Evaluate passed criteria
@@ -525,7 +532,10 @@ export default function PasswordStrengthInput() {
 
   return (
     <div className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md border border-gray-100">
-      <label htmlFor="password-input" className="block text-sm font-semibold text-gray-700 mb-2">
+      <label
+        htmlFor="password-input"
+        className="block text-sm font-semibold text-gray-700 mb-2"
+      >
         Password
       </label>
 
@@ -533,7 +543,7 @@ export default function PasswordStrengthInput() {
       <div className="relative mb-4">
         <input
           id="password-input"
-          type={showPassword ? 'text' : 'password'}
+          type={showPassword ? "text" : "password"}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Enter a strong password"
@@ -544,7 +554,7 @@ export default function PasswordStrengthInput() {
           onClick={() => setShowPassword(!showPassword)}
           className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-500 hover:text-indigo-600 focus:outline-none"
         >
-          {showPassword ? 'Hide' : 'Show'}
+          {showPassword ? "Hide" : "Show"}
         </button>
       </div>
 
@@ -552,8 +562,10 @@ export default function PasswordStrengthInput() {
       <div className="mb-4" aria-live="polite">
         <div className="flex justify-between items-center mb-1 text-sm font-medium">
           <span className="text-gray-600">Strength:</span>
-          <span className={`font-semibold ${score > 0 ? 'text-gray-800' : 'text-gray-400'}`}>
-            {password ? currentStrength.label : 'None'}
+          <span
+            className={`font-semibold ${score > 0 ? "text-gray-800" : "text-gray-400"}`}
+          >
+            {password ? currentStrength.label : "None"}
           </span>
         </div>
 
@@ -563,7 +575,7 @@ export default function PasswordStrengthInput() {
             <div
               key={level}
               className={`h-full rounded-full transition-colors duration-300 ${
-                level <= score ? currentStrength.color : 'bg-gray-200'
+                level <= score ? currentStrength.color : "bg-gray-200"
               }`}
             />
           ))}
@@ -576,12 +588,18 @@ export default function PasswordStrengthInput() {
           <li key={id} className="flex items-center space-x-2">
             <span
               className={`flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-bold ${
-                isPassed ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-400'
+                isPassed
+                  ? "bg-emerald-100 text-emerald-700"
+                  : "bg-gray-100 text-gray-400"
               }`}
             >
-              {isPassed ? '✓' : '✕'}
+              {isPassed ? "✓" : "✕"}
             </span>
-            <span className={isPassed ? 'line-through text-gray-400' : 'text-gray-600'}>
+            <span
+              className={
+                isPassed ? "line-through text-gray-400" : "text-gray-600"
+              }
+            >
               {label}
             </span>
           </li>
@@ -590,7 +608,6 @@ export default function PasswordStrengthInput() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -598,8 +615,8 @@ export default function PasswordStrengthInput() {
 ### Key Architectural Considerations
 
 1. **Derived State Over Redundant State:**
-Avoid storing `score` or `passedCriteria` in `useState`. Derive them synchronously during render from `password`. This prevents synchronization bugs and keeps the state clean.
+   Avoid storing `score` or `passedCriteria` in `useState`. Derive them synchronously during render from `password`. This prevents synchronization bugs and keeps the state clean.
 2. **Segmented Visual Indicator:**
-A 5-segmented bar (rather than a continuous slider) provides clearer visual feedback for distinct criteria milestones.
+   A 5-segmented bar (rather than a continuous slider) provides clearer visual feedback for distinct criteria milestones.
 3. **Accessibility (`aria-live`):**
-Wrapping the strength level text in `aria-live="polite"` ensures screen reader users receive auditory updates as they type without disrupting their focus.
+   Wrapping the strength level text in `aria-live="polite"` ensures screen reader users receive auditory updates as they type without disrupting their focus.

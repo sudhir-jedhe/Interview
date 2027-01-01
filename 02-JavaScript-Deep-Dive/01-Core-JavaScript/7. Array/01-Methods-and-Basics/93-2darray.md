@@ -5,7 +5,7 @@ Certainly! Here's the full code for each of the functions described earlier:
 ```javascript
 const initialize2DArray = (width, height, val = null) =>
   Array.from({ length: height }).map(() =>
-    Array.from({ length: width }).fill(val)
+    Array.from({ length: width }).fill(val),
   );
 
 // Example usage:
@@ -21,7 +21,7 @@ const initializeNDArray = (val, ...args) =>
   args.length === 0
     ? val
     : Array.from({ length: args[0] }).map(() =>
-        initializeNDArray(val, ...args.slice(1))
+        initializeNDArray(val, ...args.slice(1)),
       );
 
 // Example usage:
@@ -36,7 +36,7 @@ console.log(initializeNDArray(5, 2, 2, 2)); // [[[5, 5], [5, 5]], [[5, 5], [5, 5
 ```javascript
 const initializeMapped2DArray = (width, height, mapFn = () => null) =>
   Array.from({ length: height }).map((_, i) =>
-    Array.from({ length: width }).map((_, j) => mapFn(i, j))
+    Array.from({ length: width }).map((_, j) => mapFn(i, j)),
   );
 
 // Example usage:
@@ -49,13 +49,23 @@ console.log(initializeMapped2DArray(2, 2, (x, y) => `(${x}, ${y})`));
 ### 4. **`initializeSkewed2DArray(heigh, widthFn = () => h, mapFn = () => null)`**
 
 ```javascript
-const initializeSkewed2DArray = (heigh, widthFn = () => h, mapFn = () => null) =>
+const initializeSkewed2DArray = (
+  heigh,
+  widthFn = () => h,
+  mapFn = () => null,
+) =>
   Array.from({ length: heigh }, (_, i) =>
-    Array.from({ length: widthFn(i) }).map((_, j) => mapFn(i, j))
+    Array.from({ length: widthFn(i) }).map((_, j) => mapFn(i, j)),
   );
 
 // Example usage:
-console.log(initializeSkewed2DArray(5, i => i + 1, (x, y) => x * y));
+console.log(
+  initializeSkewed2DArray(
+    5,
+    (i) => i + 1,
+    (x, y) => x * y,
+  ),
+);
 // [[0], [0, 1], [0, 2, 4], [0, 3, 6, 9], [0, 4, 8, 12, 16]]
 ```
 
@@ -101,7 +111,6 @@ const grid = new Array(3).fill(new Array(3).fill(0));
 
 grid[0][0] = 99;
 console.log(grid[1][0]); // 99 (Unintended mutation!)
-
 ```
 
 ---
@@ -113,16 +122,13 @@ Use `Array.from()` to execute a fresh factory callback for every row, ensuring i
 ```javascript
 // Creates a 3x4 grid initialized with zeros
 function create2DArray(rows, cols, initialValue = 0) {
-  return Array.from({ length: rows }, () => 
-    new Array(cols).fill(initialValue)
-  );
+  return Array.from({ length: rows }, () => new Array(cols).fill(initialValue));
 }
 
 const grid2D = create2DArray(3, 4, 0);
 grid2D[0][0] = 99;
 
 console.log(grid2D[1][0]); // 0 (Rows are completely independent)
-
 ```
 
 ---
@@ -135,9 +141,7 @@ For 3D volumes (width $\times$ height $\times$ depth), nest `Array.from()` calls
 // Creates a 3x3x3 cube
 function create3DArray(dimX, dimY, dimZ, initialValue = 0) {
   return Array.from({ length: dimX }, () =>
-    Array.from({ length: dimY }, () =>
-      new Array(dimZ).fill(initialValue)
-    )
+    Array.from({ length: dimY }, () => new Array(dimZ).fill(initialValue)),
   );
 }
 
@@ -146,7 +150,6 @@ cube[0][1][2] = 42;
 
 console.log(cube[0][1][2]); // 42
 console.log(cube[1][1][2]); // 0
-
 ```
 
 ---
@@ -161,16 +164,13 @@ Avoid manual nested `for` loops when transforming data. Use `.map()` to return a
 const grid = [
   [1, 2, 3],
   [4, 5, 6],
-  [7, 8, 9]
+  [7, 8, 9],
 ];
 
 // Double every value immutably
-const doubledGrid = grid.map(row => 
-  row.map(cell => cell * 2)
-);
+const doubledGrid = grid.map((row) => row.map((cell) => cell * 2));
 
 console.log(doubledGrid[0]); // [2, 4, 6]
-
 ```
 
 ### Transposing a Matrix (Rows $\leftrightarrow$ Columns)
@@ -181,23 +181,22 @@ Flipping a matrix along its main diagonal is a common task in image processing a
 function transpose(matrix) {
   const rows = matrix.length;
   const cols = matrix[0].length;
-  
+
   return Array.from({ length: cols }, (_, colIndex) =>
-    Array.from({ length: rows }, (_, rowIndex) => matrix[rowIndex][colIndex])
+    Array.from({ length: rows }, (_, rowIndex) => matrix[rowIndex][colIndex]),
   );
 }
 
 const matrix = [
   [1, 2, 3],
-  [4, 5, 6]
+  [4, 5, 6],
 ];
 
 console.log(transpose(matrix));
 // Output:
-// [ [ 1, 4 ], 
-//   [ 2, 5 ], 
+// [ [ 1, 4 ],
+//   [ 2, 5 ],
 //   [ 3, 6 ] ]
-
 ```
 
 ---
@@ -209,24 +208,23 @@ In frameworks like React or Redux, mutating nested array cells directly disables
 ```javascript
 const originalGrid = [
   [0, 0],
-  [0, 0]
+  [0, 0],
 ];
 
 // Immutably updating cell (1, 0) to value 7
 function updateCell2D(grid, targetRow, targetCol, newValue) {
   return grid.map((row, rIdx) => {
     if (rIdx !== targetRow) return row; // Preserve untouched row references
-    
+
     return row.with(targetCol, newValue); // ES2023 non-mutating element replacement
   });
 }
 
 const updatedGrid = updateCell2D(originalGrid, 1, 0, 7);
 
-console.log(updatedGrid[1][0]);    // 7
-console.log(originalGrid[1][0]);   // 0 (Original preserved)
+console.log(updatedGrid[1][0]); // 7
+console.log(originalGrid[1][0]); // 0 (Original preserved)
 console.log(originalGrid[0] === updatedGrid[0]); // true (Reference preserved for unchanged rows)
-
 ```
 
 ---
@@ -268,7 +266,6 @@ const grid = new FlatGrid2D(100, 100);
 grid.set(45, 82, 999);
 
 console.log(grid.get(45, 82)); // 999
-
 ```
 
 ---
@@ -292,7 +289,11 @@ export class Matrix2D<T> implements Iterable<[x: number, y: number, value: T]> {
   public readonly height: number;
   private readonly data: T[][];
 
-  constructor(width: number, height: number, initialValue: T | ((x: number, y: number) => T)) {
+  constructor(
+    width: number,
+    height: number,
+    initialValue: T | ((x: number, y: number) => T),
+  ) {
     if (width <= 0 || height <= 0) {
       throw new Error("Matrix dimensions must be positive integers.");
     }
@@ -304,8 +305,8 @@ export class Matrix2D<T> implements Iterable<[x: number, y: number, value: T]> {
       Array.from({ length: width }, (_, x) =>
         typeof initialValue === "function"
           ? (initialValue as (x: number, y: number) => T)(x, y)
-          : initialValue
-      )
+          : initialValue,
+      ),
     );
   }
 
@@ -344,7 +345,9 @@ export class Matrix2D<T> implements Iterable<[x: number, y: number, value: T]> {
   /** Sets the value at coordinate (x, y) in-place. Throws error if out of bounds. */
   public set(x: number, y: number, value: T): this {
     if (!this.inBounds(x, y)) {
-      throw new RangeError(`Coordinates (${x}, ${y}) are out of bounds for matrix size ${this.width}x${this.height}.`);
+      throw new RangeError(
+        `Coordinates (${x}, ${y}) are out of bounds for matrix size ${this.width}x${this.height}.`,
+      );
     }
     this.data[y][x] = value;
     return this;
@@ -371,12 +374,14 @@ export class Matrix2D<T> implements Iterable<[x: number, y: number, value: T]> {
   /** Retrieves an entire column at index x as a new array. */
   public getColumn(x: number): T[] | undefined {
     if (x < 0 || x >= this.width) return undefined;
-    return this.data.map(row => row[x]);
+    return this.data.map((row) => row[x]);
   }
 
   /** Applies a mapping function to transform elements into a new Matrix2D<U>. */
   public map<U>(fn: (value: T, x: number, y: number) => U): Matrix2D<U> {
-    return new Matrix2D<U>(this.width, this.height, (x, y) => fn(this.data[y][x], x, y));
+    return new Matrix2D<U>(this.width, this.height, (x, y) =>
+      fn(this.data[y][x], x, y),
+    );
   }
 
   /** Transposes the matrix (swaps rows and columns). */
@@ -394,16 +399,28 @@ export class Matrix2D<T> implements Iterable<[x: number, y: number, value: T]> {
   }
 
   /** Extracts a sub-matrix from the current matrix. */
-  public subMatrix(startX: number, startY: number, width: number, height: number): Matrix2D<T> {
-    if (!this.inBounds(startX, startY) || !this.inBounds(startX + width - 1, startY + height - 1)) {
+  public subMatrix(
+    startX: number,
+    startY: number,
+    width: number,
+    height: number,
+  ): Matrix2D<T> {
+    if (
+      !this.inBounds(startX, startY) ||
+      !this.inBounds(startX + width - 1, startY + height - 1)
+    ) {
       throw new RangeError("Sub-matrix boundaries exceed matrix bounds.");
     }
-    return new Matrix2D<T>(width, height, (x, y) => this.data[startY + y][startX + x]);
+    return new Matrix2D<T>(
+      width,
+      height,
+      (x, y) => this.data[startY + y][startX + x],
+    );
   }
 
   /** Returns a 2D array representation (shallow copy). */
   public to2DArray(): T[][] {
-    return this.data.map(row => [...row]);
+    return this.data.map((row) => [...row]);
   }
 
   /** Iterates over each element in row-major order: [x, y, value]. */
@@ -415,7 +432,6 @@ export class Matrix2D<T> implements Iterable<[x: number, y: number, value: T]> {
     }
   }
 }
-
 ```
 
 ---
@@ -436,7 +452,7 @@ console.log(matrix.to2DArray());
 */
 
 // 2. Immutable transformation with .map()
-const doubled = matrix.map(val => val * 2);
+const doubled = matrix.map((val) => val * 2);
 console.log(doubled.get(0, 0)); // 2
 
 // 3. Rotate 90 degrees clockwise
@@ -456,10 +472,9 @@ for (const [x, y, value] of matrix) {
     console.log(`Found value 5 at coordinate (${x}, ${y})`);
   }
 }
-
 ```
 
-*************************
+---
 
 # **2D Arrays in JavaScript – Senior Developer Interview Notes**
 
@@ -479,13 +494,10 @@ Your function has a typo: `heigh` and an incorrect default parameter reference t
 const initializeSkewed2DArray = (
   height,
   widthFn = () => 1,
-  mapFn = () => null
+  mapFn = () => null,
 ) =>
   Array.from({ length: height }, (_, i) =>
-    Array.from(
-      { length: widthFn(i) },
-      (_, j) => mapFn(i, j)
-    )
+    Array.from({ length: widthFn(i) }, (_, j) => mapFn(i, j)),
   );
 ```
 
@@ -497,10 +509,8 @@ Your implementation is safe for primitive values but can create shared reference
 const initialize2DArray = (width, height, val = null) =>
   Array.from({ length: height }, () =>
     Array.from({ length: width }, () =>
-      typeof val === "object" && val !== null
-        ? structuredClone(val)
-        : val
-    )
+      typeof val === "object" && val !== null ? structuredClone(val) : val,
+    ),
   );
 
 const result = initialize2DArray(2, 2, { value: 0 });
@@ -537,7 +547,7 @@ Consider this matrix:
 const matrix = [
   [1, 2, 3],
   [4, 5, 6],
-  [7, 8, 9]
+  [7, 8, 9],
 ];
 ```
 
@@ -588,9 +598,8 @@ Time complexity: O(rows × columns).
 
 ```javascript
 const sum = matrix.reduce(
-  (total, row) =>
-    total + row.reduce((a, b) => a + b, 0),
-  0
+  (total, row) => total + row.reduce((a, b) => a + b, 0),
+  0,
 );
 
 console.log(sum); // 45
@@ -620,10 +629,7 @@ function rotateMatrix(matrix) {
   const cols = matrix[0].length;
 
   return Array.from({ length: cols }, (_, col) =>
-    Array.from(
-      { length: rows },
-      (_, row) => matrix[rows - 1 - row][col]
-    )
+    Array.from({ length: rows }, (_, row) => matrix[rows - 1 - row][col]),
   );
 }
 
@@ -636,8 +642,8 @@ Output:
 [
   [7, 4, 1],
   [8, 5, 2],
-  [9, 6, 3]
-]
+  [9, 6, 3],
+];
 ```
 
 ## **3. Real-world React scenario: Cinema seat booking**
@@ -649,25 +655,23 @@ Suppose a cinema has a 2D seat arrangement.
 - User selects a seat.
 - The UI should update without mutating the original matrix.
 
-```jsx
+```js
 import { useState } from "react";
 
 function CinemaSeats() {
   const [seats, setSeats] = useState([
     [0, 0, 0],
     [0, 1, 0],
-    [0, 0, 0]
+    [0, 0, 0],
   ]);
 
   const bookSeat = (rowIndex, colIndex) => {
-    setSeats(prev =>
+    setSeats((prev) =>
       prev.map((row, r) =>
         r === rowIndex
-          ? row.map((seat, c) =>
-              c === colIndex ? 1 : seat
-            )
-          : row
-      )
+          ? row.map((seat, c) => (c === colIndex ? 1 : seat))
+          : row,
+      ),
     );
   };
 
@@ -768,9 +772,9 @@ console.log(matrix[1][2]);
 **4. What is the time complexity of traversing every element in a 2D matrix?**
 
 for (let i = 0; i < rows; i++) {\
-  for (let j = 0; j < cols; j++) {\
-    console.log(matrix[i][j]);\
-  }\
+ for (let j = 0; j < cols; j++) {\
+ console.log(matrix[i][j]);\
+ }\
 }
 
 O(rows + cols)
@@ -799,9 +803,7 @@ Use `Array.from()` to create independent rows.
 const rows = 3;
 const cols = 4;
 
-const matrix = Array.from({ length: rows }, () =>
-  Array(cols).fill(0)
-);
+const matrix = Array.from({ length: rows }, () => Array(cols).fill(0));
 
 console.log(matrix);
 ```
@@ -812,15 +814,15 @@ Output:
 [
   [0, 0, 0, 0],
   [0, 0, 0, 0],
-  [0, 0, 0, 0]
-]
+  [0, 0, 0, 0],
+];
 ```
 
 For dynamically generated values:
 
 ```javascript
 const matrix = Array.from({ length: 3 }, (_, row) =>
-  Array.from({ length: 4 }, (_, col) => row + col)
+  Array.from({ length: 4 }, (_, col) => row + col),
 );
 ```
 
@@ -877,7 +879,7 @@ Use `flat()`.
 const matrix = [
   [1, 2],
   [3, 4],
-  [5, 6]
+  [5, 6],
 ];
 
 const result = matrix.flat();
@@ -889,10 +891,7 @@ console.log(result);
 Alternative using `reduce()`:
 
 ```javascript
-const result = matrix.reduce(
-  (acc, row) => acc.concat(row),
-  []
-);
+const result = matrix.reduce((acc, row) => acc.concat(row), []);
 ```
 
 For nested arrays with more than two levels:
@@ -908,12 +907,10 @@ Transpose means converting rows into columns.
 ```javascript
 const matrix = [
   [1, 2, 3],
-  [4, 5, 6]
+  [4, 5, 6],
 ];
 
-const transpose = matrix[0].map((_, col) =>
-  matrix.map(row => row[col])
-);
+const transpose = matrix[0].map((_, col) => matrix.map((row) => row[col]));
 
 console.log(transpose);
 // [
@@ -961,17 +958,15 @@ First transpose the matrix, then reverse every row.
 
 ```javascript
 function rotateClockwise(matrix) {
-  const transposed = matrix[0].map((_, col) =>
-    matrix.map(row => row[col])
-  );
+  const transposed = matrix[0].map((_, col) => matrix.map((row) => row[col]));
 
-  return transposed.map(row => row.reverse());
+  return transposed.map((row) => row.reverse());
 }
 
 const matrix = [
   [1, 2, 3],
   [4, 5, 6],
-  [7, 8, 9]
+  [7, 8, 9],
 ];
 
 console.log(rotateClockwise(matrix));
@@ -989,9 +984,7 @@ Transpose the matrix, then reverse the order of rows.
 
 ```javascript
 function rotateAnticlockwise(matrix) {
-  const transposed = matrix[0].map((_, col) =>
-    matrix.map(row => row[col])
-  );
+  const transposed = matrix[0].map((_, col) => matrix.map((row) => row[col]));
 
   return transposed.reverse();
 }
@@ -999,7 +992,7 @@ function rotateAnticlockwise(matrix) {
 const matrix = [
   [1, 2, 3],
   [4, 5, 6],
-  [7, 8, 9]
+  [7, 8, 9],
 ];
 
 console.log(rotateAnticlockwise(matrix));
@@ -1035,15 +1028,17 @@ function diagonalSum(matrix) {
   return {
     primary,
     secondary,
-    total: primary + secondary -
-      (n % 2 === 1 ? matrix[Math.floor(n / 2)][Math.floor(n / 2)] : 0)
+    total:
+      primary +
+      secondary -
+      (n % 2 === 1 ? matrix[Math.floor(n / 2)][Math.floor(n / 2)] : 0),
   };
 }
 
 const matrix = [
   [1, 2, 3],
   [4, 5, 6],
-  [7, 8, 9]
+  [7, 8, 9],
 ];
 
 console.log(diagonalSum(matrix));
@@ -1060,10 +1055,10 @@ Use `Math.max()` with the spread operator.
 const matrix = [
   [1, 5, 3],
   [9, 2, 6],
-  [4, 8, 7]
+  [4, 8, 7],
 ];
 
-const result = matrix.map(row => Math.max(...row));
+const result = matrix.map((row) => Math.max(...row));
 
 console.log(result);
 // [5, 9, 8]
@@ -1072,8 +1067,8 @@ console.log(result);
 For very large rows, use a loop to avoid argument limits:
 
 ```javascript
-const result = matrix.map(row =>
-  row.reduce((max, value) => Math.max(max, value), -Infinity)
+const result = matrix.map((row) =>
+  row.reduce((max, value) => Math.max(max, value), -Infinity),
 );
 ```
 
@@ -1106,7 +1101,7 @@ function searchMatrix(matrix, target) {
 const matrix = [
   [1, 4, 7],
   [2, 5, 8],
-  [3, 6, 9]
+  [3, 6, 9],
 ];
 
 console.log(searchMatrix(matrix, 6)); // true
@@ -1123,33 +1118,29 @@ Time: O(rows + columns)
 
 Use `map()` to create a new outer array and a new array for the updated row.
 
-```jsx
+```js
 import { useState } from "react";
 
 function Matrix() {
   const [matrix, setMatrix] = useState([
     [1, 2, 3],
     [4, 5, 6],
-    [7, 8, 9]
+    [7, 8, 9],
   ]);
 
   const updateCell = (rowIndex, colIndex, value) => {
-    setMatrix(prev =>
+    setMatrix((prev) =>
       prev.map((row, r) =>
         r === rowIndex
-          ? row.map((cell, c) =>
-              c === colIndex ? value : cell
-            )
-          : row
-      )
+          ? row.map((cell, c) => (c === colIndex ? value : cell))
+          : row,
+      ),
     );
   };
 
   return (
     <div>
-      <button onClick={() => updateCell(1, 1, 100)}>
-        Update cell
-      </button>
+      <button onClick={() => updateCell(1, 1, 100)}>Update cell</button>
 
       <pre>{JSON.stringify(matrix, null, 2)}</pre>
     </div>
@@ -1186,9 +1177,15 @@ function areMatricesEqual(a, b) {
 
 console.log(
   areMatricesEqual(
-    [[1, 2], [3, 4]],
-    [[1, 2], [3, 4]]
-  )
+    [
+      [1, 2],
+      [3, 4],
+    ],
+    [
+      [1, 2],
+      [3, 4],
+    ],
+  ),
 ); // true
 ```
 
@@ -1264,9 +1261,7 @@ function multiplyMatrices(A, B) {
   const cols = B[0].length;
   const common = B.length;
 
-  const result = Array.from({ length: rows }, () =>
-    Array(cols).fill(0)
-  );
+  const result = Array.from({ length: rows }, () => Array(cols).fill(0));
 
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < cols; j++) {
@@ -1281,12 +1276,12 @@ function multiplyMatrices(A, B) {
 
 const A = [
   [1, 2],
-  [3, 4]
+  [3, 4],
 ];
 
 const B = [
   [5, 6],
-  [7, 8]
+  [7, 8],
 ];
 
 console.log(multiplyMatrices(A, B));
@@ -1354,11 +1349,13 @@ function spiralOrder(matrix) {
   return result;
 }
 
-console.log(spiralOrder([
-  [1, 2, 3],
-  [4, 5, 6],
-  [7, 8, 9]
-]));
+console.log(
+  spiralOrder([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+  ]),
+);
 
 // [1, 2, 3, 6, 9, 8, 7, 4, 5]
 ```
@@ -1432,7 +1429,7 @@ Example:
 const matrix = [
   [1, 2, 3],
   [4, 5],
-  [6, 7, 8, 9]
+  [6, 7, 8, 9],
 ];
 ```
 
@@ -1450,9 +1447,7 @@ function isRectangularMatrix(matrix) {
 
   const cols = matrix[0].length;
 
-  return matrix.every(
-    row => Array.isArray(row) && row.length === cols
-  );
+  return matrix.every((row) => Array.isArray(row) && row.length === cols);
 }
 ```
 
@@ -1492,15 +1487,14 @@ function rotate90Clockwise(matrix) {
   const n = matrix.length;
 
   // Validate square matrix
-  if (!matrix.every(row => Array.isArray(row) && row.length === n)) {
+  if (!matrix.every((row) => Array.isArray(row) && row.length === n)) {
     throw new Error("Matrix must be square");
   }
 
   // Transpose in place
   for (let i = 0; i < n; i++) {
     for (let j = i + 1; j < n; j++) {
-      [matrix[i][j], matrix[j][i]] =
-        [matrix[j][i], matrix[i][j]];
+      [matrix[i][j], matrix[j][i]] = [matrix[j][i], matrix[i][j]];
     }
   }
 
@@ -1515,7 +1509,7 @@ function rotate90Clockwise(matrix) {
 const matrix = [
   [1, 2, 3],
   [4, 5, 6],
-  [7, 8, 9]
+  [7, 8, 9],
 ];
 
 rotate90Clockwise(matrix);
@@ -1590,21 +1584,19 @@ I would apply these optimizations:
 
 Example cell component:
 
-```jsx
+```js
 import React from "react";
 
 const MatrixCell = React.memo(function MatrixCell({
   value,
   row,
   col,
-  onUpdate
+  onUpdate,
 }) {
   return (
     <input
       value={value}
-      onChange={e =>
-        onUpdate(row, col, Number(e.target.value))
-      }
+      onChange={(e) => onUpdate(row, col, Number(e.target.value))}
     />
   );
 });
@@ -1612,25 +1604,21 @@ const MatrixCell = React.memo(function MatrixCell({
 
 Parent component:
 
-```jsx
+```js
 import React, { useCallback, useState } from "react";
 
 function MatrixGrid() {
   const [matrix, setMatrix] = useState(() =>
-    Array.from({ length: 100 }, () =>
-      Array(100).fill(0)
-    )
+    Array.from({ length: 100 }, () => Array(100).fill(0)),
   );
 
   const updateCell = useCallback((row, col, value) => {
-    setMatrix(previous =>
+    setMatrix((previous) =>
       previous.map((currentRow, r) =>
         r === row
-          ? currentRow.map((cell, c) =>
-              c === col ? value : cell
-            )
-          : currentRow
-      )
+          ? currentRow.map((cell, c) => (c === col ? value : cell))
+          : currentRow,
+      ),
     );
   }, []);
 
@@ -1693,7 +1681,7 @@ Rows below viewport — not rendered
 
 A simple fixed-row-height implementation:
 
-```jsx
+```js
 import { useState } from "react";
 
 const ROW_HEIGHT = 40;
@@ -1705,19 +1693,11 @@ function VirtualGrid({ matrix }) {
 
   const totalRows = matrix.length;
 
-  const startIndex = Math.max(
-    0,
-    Math.floor(scrollTop / ROW_HEIGHT) - OVERSCAN
-  );
+  const startIndex = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - OVERSCAN);
 
-  const visibleCount =
-    Math.ceil(VIEWPORT_HEIGHT / ROW_HEIGHT) +
-    OVERSCAN * 2;
+  const visibleCount = Math.ceil(VIEWPORT_HEIGHT / ROW_HEIGHT) + OVERSCAN * 2;
 
-  const endIndex = Math.min(
-    totalRows,
-    startIndex + visibleCount
-  );
+  const endIndex = Math.min(totalRows, startIndex + visibleCount);
 
   const visibleRows = matrix.slice(startIndex, endIndex);
 
@@ -1725,13 +1705,13 @@ function VirtualGrid({ matrix }) {
     <div
       style={{
         height: VIEWPORT_HEIGHT,
-        overflowY: "auto"
+        overflowY: "auto",
       }}
-      onScroll={e => setScrollTop(e.currentTarget.scrollTop)}
+      onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
     >
       <div
         style={{
-          height: startIndex * ROW_HEIGHT
+          height: startIndex * ROW_HEIGHT,
         }}
       />
 
@@ -1740,7 +1720,7 @@ function VirtualGrid({ matrix }) {
           key={startIndex + index}
           style={{
             height: ROW_HEIGHT,
-            display: "flex"
+            display: "flex",
           }}
         >
           {row.map((cell, colIndex) => (
@@ -1753,7 +1733,7 @@ function VirtualGrid({ matrix }) {
 
       <div
         style={{
-          height: (totalRows - endIndex) * ROW_HEIGHT
+          height: (totalRows - endIndex) * ROW_HEIGHT,
         }}
       />
     </div>
@@ -1773,14 +1753,12 @@ Use immutable updates with structural sharing and memoized cell components.
 
 ```javascript
 const updateCell = (rowIndex, colIndex, value) => {
-  setMatrix(previous =>
+  setMatrix((previous) =>
     previous.map((row, r) => {
       if (r !== rowIndex) return row;
 
-      return row.map((cell, c) =>
-        c === colIndex ? value : cell
-      );
-    })
+      return row.map((cell, c) => (c === colIndex ? value : cell));
+    }),
   );
 };
 ```
@@ -1810,11 +1788,7 @@ Only the outer matrix and the changed row receive new references.
 Combine this with `React.memo`:
 
 ```javascript
-const MatrixRow = React.memo(function MatrixRow({
-  row,
-  rowIndex,
-  onUpdate
-}) {
+const MatrixRow = React.memo(function MatrixRow({ row, rowIndex, onUpdate }) {
   return (
     <div>
       {row.map((value, colIndex) => (
@@ -1846,9 +1820,9 @@ const initialState = {
   past: [],
   present: [
     [1, 2],
-    [3, 4]
+    [3, 4],
   ],
-  future: []
+  future: [],
 };
 
 function historyReducer(state, action) {
@@ -1856,16 +1830,14 @@ function historyReducer(state, action) {
     case "UPDATE_CELL": {
       const next = state.present.map((row, r) =>
         r === action.row
-          ? row.map((cell, c) =>
-              c === action.col ? action.value : cell
-            )
-          : row
+          ? row.map((cell, c) => (c === action.col ? action.value : cell))
+          : row,
       );
 
       return {
         past: [...state.past, state.present],
         present: next,
-        future: []
+        future: [],
       };
     }
 
@@ -1877,7 +1849,7 @@ function historyReducer(state, action) {
       return {
         past: state.past.slice(0, -1),
         present: previous,
-        future: [state.present, ...state.future]
+        future: [state.present, ...state.future],
       };
     }
 
@@ -1889,7 +1861,7 @@ function historyReducer(state, action) {
       return {
         past: [...state.past, state.present],
         present: next,
-        future: state.future.slice(1)
+        future: state.future.slice(1),
       };
     }
 
@@ -1902,17 +1874,14 @@ function historyReducer(state, action) {
 Use it with `useReducer`:
 
 ```javascript
-const [state, dispatch] = useReducer(
-  historyReducer,
-  initialState
-);
+const [state, dispatch] = useReducer(historyReducer, initialState);
 
 // Update
 dispatch({
   type: "UPDATE_CELL",
   row: 0,
   col: 1,
-  value: 100
+  value: 100,
 });
 
 // Undo
@@ -1934,14 +1903,12 @@ Use functional state updates so each update works against the latest queued stat
 
 ```javascript
 function updateCell(row, col, value) {
-  setMatrix(previous =>
+  setMatrix((previous) =>
     previous.map((currentRow, r) =>
       r === row
-        ? currentRow.map((cell, c) =>
-            c === col ? value : cell
-          )
-        : currentRow
-    )
+        ? currentRow.map((cell, c) => (c === col ? value : cell))
+        : currentRow,
+    ),
   );
 }
 ```
@@ -1950,9 +1917,7 @@ Avoid this pattern:
 
 ```javascript
 // Can use a stale matrix value
-setMatrix(
-  matrix.map(/* update using captured matrix */)
-);
+setMatrix(matrix.map(/* update using captured matrix */));
 ```
 
 **Scenario B: Multiple users editing the same matrix**
@@ -2036,7 +2001,7 @@ function validateMatrix(matrix, name) {
 
   return {
     rows: matrix.length,
-    cols
+    cols,
   };
 }
 
@@ -2045,15 +2010,10 @@ function multiplyMatrices(A, B) {
   const b = validateMatrix(B, "Matrix B");
 
   if (a.cols !== b.rows) {
-    throw new Error(
-      "Columns of A must equal rows of B"
-    );
+    throw new Error("Columns of A must equal rows of B");
   }
 
-  const result = Array.from(
-    { length: a.rows },
-    () => Array(b.cols).fill(0)
-  );
+  const result = Array.from({ length: a.rows }, () => Array(b.cols).fill(0));
 
   for (let i = 0; i < a.rows; i++) {
     for (let j = 0; j < b.cols; j++) {
@@ -2072,13 +2032,13 @@ Example:
 ```javascript
 const A = [
   [1, 2, 3],
-  [4, 5, 6]
+  [4, 5, 6],
 ];
 
 const B = [
   [7, 8],
   [9, 10],
-  [11, 12]
+  [11, 12],
 ];
 
 console.log(multiplyMatrices(A, B));

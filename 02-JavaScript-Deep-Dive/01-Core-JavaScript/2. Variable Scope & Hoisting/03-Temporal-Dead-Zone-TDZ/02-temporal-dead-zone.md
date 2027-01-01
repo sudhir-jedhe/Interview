@@ -11,22 +11,21 @@ The TDZ starts the moment execution enters a block scope (like an `if` statement
 ```javascript
 {
   // 🚨 TDZ for 'age' starts right here at the opening bracket
-  
-  // console.log(age); <-- Throws ReferenceError! 
+
+  // console.log(age); <-- Throws ReferenceError!
   // age = 30;         <-- Throws ReferenceError!
 
   let age = 25; // ✅ TDZ ends right here. 'age' is now safely initialized.
-  
+
   console.log(age); // Outputs: 25
 }
-
 ```
 
 By contrast, if you used `var`, it would not have a TDZ. It would simply output `undefined` if you tried to access it early.
 
 ## 2. Why is it called "Temporal" (Time-based)?
 
-The word "temporal" means related to *time*, not physical space or position in the code. The dead zone depends on the **order of execution**, not where the code is written.
+The word "temporal" means related to _time_, not physical space or position in the code. The dead zone depends on the **order of execution**, not where the code is written.
 
 Look at this example to see why this matters:
 
@@ -37,7 +36,7 @@ Look at this example to see why this matters:
   const printName = () => {
     // Physically, this code is written BEFORE the declaration.
     // But it works as long as we don't EXECUTE it until later.
-    console.log(userName); 
+    console.log(userName);
   };
 
   // printName(); <-- If we called it here, it would throw a ReferenceError!
@@ -46,16 +45,15 @@ Look at this example to see why this matters:
 
   printName(); // ✅ Works perfectly. Outputs: "Alice"
 }
-
 ```
 
-Even though `printName` refers to `userName` physically *above* where `userName` is declared, the code doesn't crash because `printName` isn't actually executed until **after** the TDZ ends.
+Even though `printName` refers to `userName` physically _above_ where `userName` is declared, the code doesn't crash because `printName` isn't actually executed until **after** the TDZ ends.
 
 ## 3. The `typeof` Trap
 
 Normally, you can safely use the `typeof` operator on a variable that doesn't exist at all. It simply returns `"undefined"`.
 
-However, because `let` and `const` variables technically *do* exist in memory during the TDZ (they just aren't initialized yet), using `typeof` on them in the TDZ will throw an error.
+However, because `let` and `const` variables technically _do_ exist in memory during the TDZ (they just aren't initialized yet), using `typeof` on them in the TDZ will throw an error.
 
 ```javascript
 // undeclaredVar does not exist anywhere in the code
@@ -63,12 +61,11 @@ console.log(typeof undeclaredVar); // Outputs: "undefined"
 
 {
   // TDZ for 'myLet' starts
-  
-  console.log(typeof myLet); // 🚨 Throws ReferenceError!
-  
-  let myLet = 10; 
-}
 
+  console.log(typeof myLet); // 🚨 Throws ReferenceError!
+
+  let myLet = 10;
+}
 ```
 
 This is one of the sharpest edge cases in JavaScript, because `typeof` is famously known as the only operator that is otherwise "safe" to use on undeclared variables.
@@ -82,7 +79,6 @@ When an identifier has never been declared anywhere in scope, `typeof` suppresse
 ```javascript
 // undeclaredVar was never declared with var, let, or const
 console.log(typeof undeclaredVar); // "undefined" (No error)
-
 ```
 
 ---
@@ -91,20 +87,19 @@ console.log(typeof undeclaredVar); // "undefined" (No error)
 
 When a variable is declared with `let` or `const` (or `class`), the JavaScript engine **hoists the declaration** to the top of the block during the creation phase.
 
-* The engine registers the identifier in lexical environment memory.
-* It marks the identifier as **uninitialized**.
-* Accessing an uninitialized binding—even via `typeof`—triggers an immediate `ReferenceError`.
+- The engine registers the identifier in lexical environment memory.
+- It marks the identifier as **uninitialized**.
+- Accessing an uninitialized binding—even via `typeof`—triggers an immediate `ReferenceError`.
 
 ```javascript
 {
   // TDZ for `score` begins here
-  
-  console.log(typeof score); 
+
+  console.log(typeof score);
   // ❌ ReferenceError: Cannot access 'score' before initialization
 
   let score = 100; // TDZ ends here
 }
-
 ```
 
 ---
@@ -115,7 +110,7 @@ When a variable is declared with `let` or `const` (or `class`), the JavaScript e
 | --------------------------------- | ----------------------------------------- | ------------------------------------------------ |
 | **Never Declared**                | `typeof notDeclared;`                     | `"undefined"` (Safe)                             |
 | **`var` (Hoisted & Initialized)** | `typeof hoistedVar; var hoistedVar = 10;` | `"undefined"` (Safe, initialized to `undefined`) |
-| **`let` / `const` (in TDZ)**      | `typeof tdzVar; let tdzVar = 10;`         | 💥 **`ReferenceError`**                           |
+| **`let` / `const` (in TDZ)**      | `typeof tdzVar; let tdzVar = 10;`         | 💥 **`ReferenceError`**                          |
 
 ---
 
@@ -129,7 +124,7 @@ The TC39 committee intentionally broke this rule for `let`, `const`, and `class`
 
 Before 2015, `var` allowed you to access variables before they were declared, which returned `undefined`. This led to incredibly difficult-to-track bugs where a developer accidentally used a variable too early, but the code silently kept running with an `undefined` value instead of alerting them to the mistake.
 
-The TDZ was introduced as a strict safety mechanism. It forces you to write cleaner code by declaring your variables *before* you use them, explicitly crashing the program if you make a mistake.
+The TDZ was introduced as a strict safety mechanism. It forces you to write cleaner code by declaring your variables _before_ you use them, explicitly crashing the program if you make a mistake.
 
 ### **Understanding the Temporal Dead Zone (TDZ)**
 
@@ -140,15 +135,15 @@ The **Temporal Dead Zone (TDZ)** in JavaScript is a behavior where a variable is
 ### **Key Characteristics of TDZ**
 
 1. **Scope Starts Before Initialization**:
-   * The scope of a `let` or `const` variable begins when its block starts.
-   * The TDZ exists from the start of the block until the variable is initialized.
+   - The scope of a `let` or `const` variable begins when its block starts.
+   - The TDZ exists from the start of the block until the variable is initialized.
 
 2. **ReferenceError**:
-   * Accessing a `let` or `const` variable before its declaration will throw a `ReferenceError`.
+   - Accessing a `let` or `const` variable before its declaration will throw a `ReferenceError`.
 
 3. **Behavior of `var`**:
-   * Variables declared with `var` are hoisted and initialized with `undefined`.
-   * Accessing them before declaration does not cause an error but will return `undefined`.
+   - Variables declared with `var` are hoisted and initialized with `undefined`.
+   - Accessing them before declaration does not cause an error but will return `undefined`.
 
 ---
 
@@ -161,7 +156,7 @@ function example() {
   console.log(myVar); // undefined (var is hoisted and initialized)
   console.log(myLet); // ReferenceError (TDZ for let)
   console.log(myConst); // ReferenceError (TDZ for const)
-  
+
   var myVar = 1;
   let myLet = 2;
   const myConst = 3;
@@ -265,11 +260,11 @@ The TDZ was introduced in ECMAScript 2015 to:
 
 ### **Takeaways**
 
-* **Always declare variables at the top of their scope to avoid TDZ errors.**
-* **Use `let` and `const` for better scoping and predictable behavior.**
-* Understand that TDZ enforces proper initialization and improves code reliability.
+- **Always declare variables at the top of their scope to avoid TDZ errors.**
+- **Use `let` and `const` for better scoping and predictable behavior.**
+- Understand that TDZ enforces proper initialization and improves code reliability.
 
-******************************
+---
 
 # **2.4.1 Temporal Dead Zone (TDZ) – Senior React Developer Interview Preparation**
 
@@ -303,17 +298,17 @@ JavaScript conceptually performs two phases:
 
 **Phase 1: Scope creation**
 
-* Creates the lexical binding for `age`.
-* Marks it as uninitialized.
-* Accessing it throws `ReferenceError`.
+- Creates the lexical binding for `age`.
+- Marks it as uninitialized.
+- Accessing it throws `ReferenceError`.
 
 TDZ active
 
 **Phase 2: Code execution**
 
-* Execution reaches `let age = 25`.
-* Initializes the binding with `25`.
-* The TDZ ends for that binding.
+- Execution reaches `let age = 25`.
+- Initializes the binding with `25`.
+- The TDZ ends for that binding.
 
 Binding initialized
 
@@ -337,7 +332,7 @@ example();
 
 ReferenceError
 
- The second `console.log` throws, so the third log and declarations are never reached.
+The second `console.log` throws, so the third log and declarations are never reached.
 
 | Declaration | Created during scope setup? | Initial state | Access before declaration |
 | ----------- | --------------------------- | ------------- | ------------------------- |
@@ -365,9 +360,9 @@ console.log(typeof unknownVariable);
 
 Why?
 
-* `unknownVariable` has no binding, so `typeof` returns `"undefined"`.
-* `userName` has a lexical binding, but it is still uninitialized.
-* Accessing an uninitialized lexical binding throws `ReferenceError`, even through `typeof`.
+- `unknownVariable` has no binding, so `typeof` returns `"undefined"`.
+- `userName` has a lexical binding, but it is still uninitialized.
+- Accessing an uninitialized lexical binding throws `ReferenceError`, even through `typeof`.
 
 **Interview tip:** `typeof` is safe for an undeclared identifier, but not for an identifier in the TDZ.
 
@@ -488,9 +483,9 @@ ReferenceError: Cannot access 'b' before initialization
 
 Why?
 
-* Default parameters are evaluated from left to right.
-* While evaluating `a = b`, parameter `b` has not been initialized.
-* Therefore, accessing `b` causes a TDZ error.
+- Default parameters are evaluated from left to right.
+- While evaluating `a = b`, parameter `b` has not been initialized.
+- Therefore, accessing `b` causes a TDZ error.
 
 Compare:
 
@@ -642,7 +637,7 @@ function TransactionStatus({ status }) {
 
 ### **Scenario C: TDZ in hooks**
 
-```jsx
+```js
 function UserProfile() {
   useEffect(() => {
     console.log(userId);
@@ -658,7 +653,7 @@ This example does **not** throw a TDZ error because `useEffect` schedules its ca
 
 However, this would throw:
 
-```jsx
+```js
 function UserProfile() {
   console.log(userId);
 
@@ -750,8 +745,8 @@ The lexical binding exists but is uninitialized when typeof accesses it.
 
 let x = 10;\
 {\
-  console.log(x);\
-  let x = 20;\
+ console.log(x);\
+ let x = 20;\
 }
 
 10
@@ -793,7 +788,7 @@ The closure executes after value has been initialized.
 **Question 4. What happens here?**
 
 function test(a = b, b = 5) {\
-  return a + b;\
+ return a + b;\
 }\
 test();
 

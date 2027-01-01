@@ -1,6 +1,6 @@
 ## Approach 1: Read Form Values via `useForm`
 
-```jsx
+```js
 export default function DynamicFields() {
   const { values } = useForm();
 
@@ -17,4 +17,3 @@ export default function DynamicFields() {
 ```
 
 ---
-

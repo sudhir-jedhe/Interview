@@ -46,23 +46,23 @@ Standard IndexedDB APIs are verbose and event-driven. Using a lightweight wrappe
 ### IndexedDB Schema Definition (`db.ts`)
 
 ```typescript
-import Dexie, { Table } from 'dexie';
+import Dexie, { Table } from "dexie";
 
 export interface LocalMessage {
-  id: string;             // Client-generated UUID or server ID
-  tempId?: string;         // Temporary client ID used before server ACK
+  id: string; // Client-generated UUID or server ID
+  tempId?: string; // Temporary client ID used before server ACK
   channelId: string;
   senderId: string;
   content: string;
   timestamp: number;
-  syncStatus: 'synced' | 'pending_sync' | 'error';
+  syncStatus: "synced" | "pending_sync" | "error";
   errorReason?: string;
 }
 
 export interface OutboxMutation {
-  id?: number;            // Auto-incremented primary key
-  tempMessageId: string;   // Maps to local LocalMessage.id
-  type: 'SEND_MESSAGE' | 'DELETE_MESSAGE' | 'READ_RECEIPT';
+  id?: number; // Auto-incremented primary key
+  tempMessageId: string; // Maps to local LocalMessage.id
+  type: "SEND_MESSAGE" | "DELETE_MESSAGE" | "READ_RECEIPT";
   payload: any;
   createdAt: number;
   retryCount: number;
@@ -73,18 +73,17 @@ export class ChatOfflineDatabase extends Dexie {
   outbox!: Table<OutboxMutation>;
 
   constructor() {
-    super('ChatOfflineDB');
-    
+    super("ChatOfflineDB");
+
     // Define indexes for fast lookup and pagination
     this.version(1).stores({
-      messages: 'id, channelId, [channelId+timestamp], syncStatus',
-      outbox: '++id, tempMessageId, createdAt'
+      messages: "id, channelId, [channelId+timestamp], syncStatus",
+      outbox: "++id, tempMessageId, createdAt",
     });
   }
 }
 
 export const db = new ChatOfflineDatabase();
-
 ```
 
 ---
@@ -96,9 +95,13 @@ When an offline user hits "Send", the application **never** blocks waiting for `
 ### Step-by-Step Outbox Insertion Process
 
 ```typescript
-import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4 } from "uuid";
 
-export async function sendOfflineMessage(channelId: string, senderId: string, content: string) {
+export async function sendOfflineMessage(
+  channelId: string,
+  senderId: string,
+  content: string,
+) {
   const tempMessageId = `temp_${uuidv4()}`;
   const now = Date.now();
 
@@ -109,27 +112,26 @@ export async function sendOfflineMessage(channelId: string, senderId: string, co
     senderId,
     content,
     timestamp: now,
-    syncStatus: 'pending_sync'
+    syncStatus: "pending_sync",
   };
 
   const mutation: OutboxMutation = {
     tempMessageId,
-    type: 'SEND_MESSAGE',
+    type: "SEND_MESSAGE",
     payload: { channelId, content, tempMessageId },
     createdAt: now,
-    retryCount: 0
+    retryCount: 0,
   };
 
   // Perform an atomic transaction: write message & queue mutation simultaneously
-  await db.transaction('rw', [db.messages, db.outbox], async () => {
+  await db.transaction("rw", [db.messages, db.outbox], async () => {
     await db.messages.add(newMessage);
     await db.outbox.add(mutation);
   });
-  
+
   // Trigger queue flush if online
   SyncEngine.flushOutbox();
 }
-
 ```
 
 ---
@@ -150,15 +152,15 @@ export class SyncEngine {
 
     try {
       // Get all pending mutations sorted by creation time (FIFO)
-      const pendingMutations = await db.outbox.orderBy('id').toArray();
+      const pendingMutations = await db.outbox.orderBy("id").toArray();
 
       for (const mutation of pendingMutations) {
         try {
           // Send mutation over network
-          const response = await fetch('/api/v1/messages', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(mutation.payload)
+          const response = await fetch("/api/v1/messages", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(mutation.payload),
           });
 
           if (!response.ok) throw new Error(`HTTP Error ${response.status}`);
@@ -166,7 +168,7 @@ export class SyncEngine {
           const result = await response.json(); // Contains real server ID & timestamp
 
           // Atomic reconciliation: Swap temp ID with real server ID and remove mutation
-          await db.transaction('rw', [db.messages, db.outbox], async () => {
+          await db.transaction("rw", [db.messages, db.outbox], async () => {
             // Remove original temporary message
             await db.messages.delete(mutation.tempMessageId);
 
@@ -177,22 +179,25 @@ export class SyncEngine {
               senderId: result.senderId,
               content: result.content,
               timestamp: result.timestamp,
-              syncStatus: 'synced'
+              syncStatus: "synced",
             });
 
             // Delete mutation from outbox
             if (mutation.id) await db.outbox.delete(mutation.id);
           });
-
         } catch (err) {
           console.error(`Failed to sync mutation ${mutation.id}`, err);
 
           // Update retry count or mark as error if threshold exceeded
           if (mutation.retryCount >= 3) {
-            await db.messages.update(mutation.tempMessageId, { syncStatus: 'error' });
+            await db.messages.update(mutation.tempMessageId, {
+              syncStatus: "error",
+            });
             if (mutation.id) await db.outbox.delete(mutation.id);
           } else {
-            await db.outbox.update(mutation.id!, { retryCount: mutation.retryCount + 1 });
+            await db.outbox.update(mutation.id!, {
+              retryCount: mutation.retryCount + 1,
+            });
           }
           break; // Stop flushing remaining queue until network stabilizes
         }
@@ -204,8 +209,7 @@ export class SyncEngine {
 }
 
 // Global network listener
-window.addEventListener('online', () => SyncEngine.flushOutbox());
-
+window.addEventListener("online", () => SyncEngine.flushOutbox());
 ```
 
 ---
@@ -230,23 +234,27 @@ When reconnecting after being offline for hours or days, the client may have mis
 export async function catchUpDeltaSync(channelId: string) {
   // Find the latest synced message timestamp stored locally
   const latestMessage = await db.messages
-    .where('channelId')
+    .where("channelId")
     .equals(channelId)
-    .and(msg => msg.syncStatus === 'synced')
+    .and((msg) => msg.syncStatus === "synced")
     .reverse()
-    .sortBy('timestamp');
+    .sortBy("timestamp");
 
   const lastTimestamp = latestMessage[0]?.timestamp || 0;
 
   // Request missing records from server
-  const response = await fetch(`/api/v1/sync?channelId=${channelId}&since=${lastTimestamp}`);
+  const response = await fetch(
+    `/api/v1/sync?channelId=${channelId}&since=${lastTimestamp}`,
+  );
   const deltaMessages: LocalMessage[] = await response.json();
 
   // Bulk upsert into local database
-  const preparedMessages = deltaMessages.map(msg => ({ ...msg, syncStatus: 'synced' as const }));
+  const preparedMessages = deltaMessages.map((msg) => ({
+    ...msg,
+    syncStatus: "synced" as const,
+  }));
   await db.messages.bulkPut(preparedMessages);
 }
-
 ```
 
 ---
@@ -255,19 +263,16 @@ export async function catchUpDeltaSync(channelId: string) {
 
 Using Dexie's **`useLiveQuery`**, React component state automatically re-renders whenever IndexedDB updates (whether from local outbox sends or background sync updates), completely decoupling state management from network code.
 
-```jsx
-import React from 'react';
-import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from './db';
+```js
+import React from "react";
+import { useLiveQuery } from "dexie-react-hooks";
+import { db } from "./db";
 
 export function MessageList({ channelId }) {
   // Automatically updates when IndexedDB messages table changes!
   const messages = useLiveQuery(
-    () => db.messages
-      .where('channelId')
-      .equals(channelId)
-      .sortBy('timestamp'),
-    [channelId]
+    () => db.messages.where("channelId").equals(channelId).sortBy("timestamp"),
+    [channelId],
   );
 
   if (!messages) return <div>Loading cached messages...</div>;
@@ -278,16 +283,15 @@ export function MessageList({ channelId }) {
         <div key={msg.id} className={`message-bubble ${msg.syncStatus}`}>
           <p>{msg.content}</p>
           <span className="status-indicator">
-            {msg.syncStatus === 'pending_sync' && ' 🕒'}
-            {msg.syncStatus === 'synced' && ' ✓✓'}
-            {msg.syncStatus === 'error' && ' ⚠️ Failed to send'}
+            {msg.syncStatus === "pending_sync" && " 🕒"}
+            {msg.syncStatus === "synced" && " ✓✓"}
+            {msg.syncStatus === "error" && " ⚠️ Failed to send"}
           </span>
         </div>
       ))}
     </div>
   );
 }
-
 ```
 
 ---

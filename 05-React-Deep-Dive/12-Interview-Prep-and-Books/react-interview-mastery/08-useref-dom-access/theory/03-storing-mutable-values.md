@@ -4,7 +4,7 @@ The other major use has nothing to do with the DOM — `useRef` is the standard 
 
 **Previous value tracking:**
 
-```jsx
+```js
 function usePrevious(value) {
   const ref = useRef();
   useEffect(() => {
@@ -15,14 +15,15 @@ function usePrevious(value) {
 
 function PriceDisplay({ price }) {
   const prevPrice = usePrevious(price);
-  const direction = prevPrice === undefined ? null : price > prevPrice ? 'up' : 'down';
+  const direction =
+    prevPrice === undefined ? null : price > prevPrice ? "up" : "down";
   return <span className={direction}>{price}</span>;
 }
 ```
 
 **Interval/timeout IDs:**
 
-```jsx
+```js
 function useInterval(callback, delay) {
   const savedCallback = useRef(callback);
 
@@ -46,7 +47,7 @@ Storing `callback` in a ref instead of a dependency avoids tearing down and rest
 
 ## Skipping an effect on initial mount
 
-```jsx
+```js
 function useSkipFirstEffect(callback, deps) {
   const isFirst = useRef(true);
   useEffect(() => {

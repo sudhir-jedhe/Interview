@@ -6,7 +6,7 @@ This challenge uses an **8×8 grid (64 squares)** where one square has a slightl
 
 ## App.tsx
 
-```tsx
+```js
 import { useState } from "react";
 
 import { getRandomColor, getRandomNumber, getSimilarColor } from "./utils";
@@ -109,7 +109,7 @@ export default function App() {
 
 ### ✅ Renders 64 Squares
 
-```tsx
+```js
 Array.from({
   length: 64,
 });
@@ -119,19 +119,19 @@ Array.from({
 
 ### ✅ Correct Square
 
-```tsx
+```js
 correctIndex = getRandomNumber();
 ```
 
 One square gets:
 
-```tsx
+```js
 getSimilarColor(...)
 ```
 
 while the rest get:
 
-```tsx
+```js
 baseColor;
 ```
 
@@ -139,13 +139,13 @@ baseColor;
 
 ### ✅ Level Up
 
-```tsx
+```js
 setLevel((prev) => prev + 1);
 ```
 
 also creates:
 
-```tsx
+```js
 new baseColor();
 new differentColor();
 new correctIndex();
@@ -157,13 +157,13 @@ new correctIndex();
 
 Wrong click:
 
-```tsx
+```js
 setGameOver(true);
 ```
 
 Shows:
 
-```tsx
+```js
 Game Over
 ```
 
@@ -173,7 +173,7 @@ Game Over
 
 After game over:
 
-```tsx
+```js
 gameOver && isCorrect ? "border-2" : "";
 ```
 
@@ -183,7 +183,7 @@ Required by test.
 
 ### ✅ Block Further Clicks
 
-```tsx
+```js
 if (gameOver) return;
 ```
 
@@ -193,7 +193,7 @@ No state changes after losing.
 
 ### ✅ Reset Game
 
-```tsx
+```js
 setLevel(1);
 setGameOver(false);
 setGameState(createGameState());
@@ -260,10 +260,7 @@ export function getRandomColor(): string {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-export function getSimilarColor(
-  color: string,
-  difference: number
-): string {
+export function getSimilarColor(color: string, difference: number): string {
   const values = color.match(/\d+/g)?.map(Number);
 
   if (!values || values.length !== 3) {
@@ -275,10 +272,7 @@ export function getSimilarColor(
   const adjust = (value: number) => {
     const direction = Math.random() < 0.5 ? -1 : 1;
 
-    return Math.max(
-      0,
-      Math.min(255, value + direction * difference)
-    );
+    return Math.max(0, Math.min(255, value + direction * difference));
   };
 
   return `rgb(${adjust(r)}, ${adjust(g)}, ${adjust(b)})`;
@@ -332,10 +326,7 @@ function createGameState(level: number) {
   const baseColor = getRandomColor();
   const correctIndex = getRandomNumber(64);
 
-  const differentColor = getSimilarColor(
-    baseColor,
-    getDifficulty(level)
-  );
+  const differentColor = getSimilarColor(baseColor, getDifficulty(level));
 
   return {
     baseColor,
@@ -360,9 +351,7 @@ evaluates `createGameState()` on every component render, even though React only 
 Use lazy initialization:
 
 ```typescript
-const [gameState, setGameState] = useState(
-  () => createGameState(1)
-);
+const [gameState, setGameState] = useState(() => createGameState(1));
 ```
 
 This avoids unnecessary random colour generation during rendering.
@@ -550,9 +539,7 @@ Use localStorage for a simple single-browser game.
 ```typescript
 const [highScore, setHighScore] = useState(() => {
   try {
-    return Number(
-      localStorage.getItem("color-game-high-score") || 0
-    );
+    return Number(localStorage.getItem("color-game-high-score") || 0);
   } catch {
     return 0;
   }
@@ -600,10 +587,7 @@ If the game grows significantly:
 Use a difficulty calculation based on the level.
 
 ```typescript
-const difference = Math.max(
-  4,
-  20 - (level - 1) * 2
-);
+const difference = Math.max(4, 20 - (level - 1) * 2);
 ```
 
 For more sophisticated difficulty, calculate colour differences in OKLCH or CIELAB rather than using raw RGB values.
@@ -644,9 +628,7 @@ Here, JavaScript evaluates `createGameState(1)` on every render, although React 
 Lazy initialization:
 
 ```typescript
-const [game, setGame] = useState(
-  () => createGameState(1)
-);
+const [game, setGame] = useState(() => createGameState(1));
 ```
 
 React invokes the initializer to obtain the initial state rather than evaluating the game-generation function on every render.
@@ -692,10 +674,7 @@ type GameAction =
 Reducer:
 
 ```typescript
-function gameReducer(
-  state: GameState,
-  action: GameAction
-): GameState {
+function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case "CORRECT_GUESS":
       if (state.gameOver) return state;
@@ -707,7 +686,7 @@ function gameReducer(
 
       return {
         ...state,
-        gameOver: true
+        gameOver: true,
       };
 
     case "RESET":
@@ -723,7 +702,7 @@ Dispatching actions:
 
 ```typescript
 dispatch({
-  type: "WRONG_GUESS"
+  type: "WRONG_GUESS",
 });
 ```
 
@@ -774,7 +753,7 @@ function handleCorrectGuess() {
 
   dispatch({
     type: "CORRECT_GUESS",
-    nextGame
+    nextGame,
   });
 }
 ```
@@ -850,7 +829,7 @@ function handleCorrectGuess() {
 
   dispatch({
     type: "CORRECT_GUESS",
-    nextGame
+    nextGame,
   });
 }
 ```
@@ -868,9 +847,7 @@ For a simple browser game, use `localStorage`.
 ```typescript
 const [highScore, setHighScore] = useState(() => {
   try {
-    return Number(
-      localStorage.getItem("color-game-high-score") || 1
-    );
+    return Number(localStorage.getItem("color-game-high-score") || 1);
   } catch {
     return 1;
   }
@@ -892,10 +869,7 @@ Persist it:
 ```typescript
 useEffect(() => {
   try {
-    localStorage.setItem(
-      "color-game-high-score",
-      String(highScore)
-    );
+    localStorage.setItem("color-game-high-score", String(highScore));
   } catch {
     // Persistence is unavailable.
   }
@@ -936,10 +910,7 @@ A test cannot reliably assume that square 10 is always correct.
 **Solution: Inject the random generator.**
 
 ```typescript
-function createGameState(
-  level: number,
-  random = Math.random
-) {
+function createGameState(level: number, random = Math.random) {
   const baseColor = getRandomColor(random);
 
   const correctIndex = Math.floor(random() * 64);
@@ -947,7 +918,7 @@ function createGameState(
   const differentColor = getSimilarColor(
     baseColor,
     Math.max(4, 20 - (level - 1) * 2),
-    random
+    random,
   );
 
   return {
@@ -955,7 +926,7 @@ function createGameState(
     baseColor,
     differentColor,
     correctIndex,
-    gameOver: false
+    gameOver: false,
   };
 }
 ```
@@ -965,10 +936,7 @@ In tests:
 ```typescript
 const predictableRandom = () => 0.5;
 
-const game = createGameState(
-  1,
-  predictableRandom
-);
+const game = createGameState(1, predictableRandom);
 
 expect(game.correctIndex).toBe(32);
 ```
@@ -1050,10 +1018,7 @@ Example:
 ```typescript
 const [focusedIndex, setFocusedIndex] = useState(0);
 
-function handleKeyDown(
-  event: React.KeyboardEvent,
-  index: number
-) {
+function handleKeyDown(event: React.KeyboardEvent, index: number) {
   let nextIndex = index;
 
   switch (event.key) {
@@ -1127,7 +1092,7 @@ useEffect(() => {
   if (gameOver || timeLeft <= 0) return;
 
   const timer = setTimeout(() => {
-    setTimeLeft(prev => Math.max(0, prev - 1));
+    setTimeLeft((prev) => Math.max(0, prev - 1));
   }, 1000);
 
   return () => clearTimeout(timer);
@@ -1150,7 +1115,7 @@ Reset when the player advances:
 
 ```typescript
 function nextLevel() {
-  setLevel(prev => prev + 1);
+  setLevel((prev) => prev + 1);
   setTimeLeft(15);
   setGameState(createGameState(level + 1));
 }
@@ -1169,7 +1134,7 @@ Calculate remaining time from the deadline:
 ```typescript
 const remaining = Math.max(
   0,
-  Math.ceil((deadlineRef.current - Date.now()) / 1000)
+  Math.ceil((deadlineRef.current - Date.now()) / 1000),
 );
 ```
 
@@ -1196,7 +1161,7 @@ useEffect(() => {
   if (gameOver || timeLeft <= 0) return;
 
   const timer = setTimeout(() => {
-    setTimeLeft(prev => Math.max(0, prev - 1));
+    setTimeLeft((prev) => Math.max(0, prev - 1));
   }, 1000);
 
   return () => clearTimeout(timer);
@@ -1207,7 +1172,7 @@ Reset:
 
 ```typescript
 function resetGame() {
-  setGameSession(prev => prev + 1);
+  setGameSession((prev) => prev + 1);
 
   setLevel(1);
   setGameOver(false);

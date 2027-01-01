@@ -2,7 +2,7 @@
 
 I add temporary instrumentation.
 
-```jsx
+```js
 useEffect(() => {
   console.log("mounted");
 
@@ -32,4 +32,3 @@ mount
 appears without matching unmounts, I investigate component lifecycle handling.
 
 ---
-

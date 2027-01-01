@@ -306,12 +306,12 @@ Example:
 
 ```html
 <html>
-<head>
-  <script src="app.js"></script>
-</head>
-<body>
-  <h1>Hello World</h1>
-</body>
+  <head>
+    <script src="app.js"></script>
+  </head>
+  <body>
+    <h1>Hello World</h1>
+  </body>
 </html>
 ```
 
@@ -427,15 +427,13 @@ The browser responds to these changes:
 
 ### **Real-world React example**
 
-```jsx
+```js
 function Dashboard() {
   const [show, setShow] = useState(false);
 
   return (
     <>
-      <button onClick={() => setShow(!show)}>
-        Toggle
-      </button>
+      <button onClick={() => setShow(!show)}>Toggle</button>
 
       {show && <div>Account Details</div>}
     </>
@@ -519,7 +517,7 @@ These changes generally require repainting but not layout.
 Consider:
 
 ```javascript
-elements.forEach(element => {
+elements.forEach((element) => {
   element.style.width = "300px";
 
   console.log(element.offsetHeight);
@@ -534,12 +532,10 @@ A better approach is to separate reads and writes:
 
 ```javascript
 // Read phase
-const heights = elements.map(
-  element => element.offsetHeight
-);
+const heights = elements.map((element) => element.offsetHeight);
 
 // Write phase
-elements.forEach(element => {
+elements.forEach((element) => {
   element.style.width = "300px";
 });
 ```
@@ -777,7 +773,7 @@ Example:
   /* Critical above-the-fold styles */
 </style>
 
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css" />
 ```
 
 **3. Optimize JavaScript**

@@ -220,7 +220,7 @@ github.com
 
 ## React Component
 
-```tsx
+```js
 const [domain, setDomain] = useState("");
 
 const [ip, setIp] = useState("");
@@ -230,7 +230,7 @@ const [records, setRecords] = useState([]);
 
 Add:
 
-```tsx
+```js
 const addDomain = () => {
   setRecords((prev) => [
     ...prev,
@@ -244,7 +244,7 @@ const addDomain = () => {
 
 Render:
 
-```tsx
+```js
 {
   records.map((record) => (
     <div key={record.domain}>

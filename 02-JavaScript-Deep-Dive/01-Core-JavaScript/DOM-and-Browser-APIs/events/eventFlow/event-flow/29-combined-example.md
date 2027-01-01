@@ -1,6 +1,6 @@
 # Combined Example
 
-```jsx
+```js
 function Card() {
 
   return (
@@ -47,5 +47,4 @@ Effects:
 ✅ Parent click does not execute
 ```
 
-***
-
+---

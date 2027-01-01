@@ -31,23 +31,22 @@ Set up an IndexedDB store with two object stores: `items` (local cache) and `out
 
 ```javascript
 // db.js
-import { openDB } from 'idb';
+import { openDB } from "idb";
 
 export const initDB = async () => {
-  return openDB('OfflineAppDB', 1, {
+  return openDB("OfflineAppDB", 1, {
     upgrade(db) {
       // Store cached items: { id, data, version }
-      if (!db.objectStoreNames.contains('items')) {
-        db.createObjectStore('items', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains("items")) {
+        db.createObjectStore("items", { keyPath: "id" });
       }
       // Store outbox queue: { id, itemId, payload, baseVersion, timestamp }
-      if (!db.objectStoreNames.contains('outbox')) {
-        db.createObjectStore('outbox', { keyPath: 'id', autoIncrement: true });
+      if (!db.objectStoreNames.contains("outbox")) {
+        db.createObjectStore("outbox", { keyPath: "id", autoIncrement: true });
       }
     },
   });
 };
-
 ```
 
 ---
@@ -58,7 +57,7 @@ This custom React hook optimistically updates local IndexedDB storage and queues
 
 ```javascript
 // useOptimisticMutation.js
-import { initDB } from './db';
+import { initDB } from "./db";
 
 export function useOptimisticMutation() {
   const saveItem = async (itemId, newData, currentVersion) => {
@@ -68,7 +67,7 @@ export function useOptimisticMutation() {
       id: itemId,
       data: newData,
       version: currentVersion, // Preserve current base version locally
-      syncState: 'pending',
+      syncState: "pending",
     };
 
     const outboxEntry = {
@@ -79,9 +78,9 @@ export function useOptimisticMutation() {
     };
 
     // Transactionally update local view and append to queue
-    const tx = db.transaction(['items', 'outbox'], 'readwrite');
-    await tx.objectStore('items').put(updatedItem);
-    await tx.objectStore('outbox').add(outboxEntry);
+    const tx = db.transaction(["items", "outbox"], "readwrite");
+    await tx.objectStore("items").put(updatedItem);
+    await tx.objectStore("outbox").add(outboxEntry);
     await tx.done;
 
     // Trigger sync process if online
@@ -92,7 +91,6 @@ export function useOptimisticMutation() {
 
   return { saveItem };
 }
-
 ```
 
 ---
@@ -103,17 +101,17 @@ The sync processor reads from the `outbox` queue and sends payloads containing t
 
 ```javascript
 // syncService.js
-import { initDB } from './db';
+import { initDB } from "./db";
 
 export async function triggerBackgroundSync() {
   const db = await initDB();
-  const pendingItems = await db.getAll('outbox');
+  const pendingItems = await db.getAll("outbox");
 
   for (const item of pendingItems) {
     try {
       const response = await fetch(`/api/items/${item.itemId}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           data: item.payload,
           baseVersion: item.baseVersion, // Optimistic concurrency token
@@ -124,23 +122,22 @@ export async function triggerBackgroundSync() {
         const updatedRecord = await response.json();
 
         // Server update successful: Update local cache with server's new version
-        const tx = db.transaction(['items', 'outbox'], 'readwrite');
-        await tx.objectStore('items').put({
+        const tx = db.transaction(["items", "outbox"], "readwrite");
+        await tx.objectStore("items").put({
           id: updatedRecord.id,
           data: updatedRecord.data,
           version: updatedRecord.version, // Server incremented version
-          syncState: 'synced',
+          syncState: "synced",
         });
-        await tx.objectStore('outbox').delete(item.id);
+        await tx.objectStore("outbox").delete(item.id);
         await tx.done;
-
       } else if (response.status === 409) {
         // CONFLICT DETECTED: Server has newer changes
         const serverState = await response.json();
         await handleConflictResolution(item, serverState);
       }
     } catch (err) {
-      console.warn('Sync delayed. Will retry when connection stabilizes.', err);
+      console.warn("Sync delayed. Will retry when connection stabilizes.", err);
       break;
     }
   }
@@ -148,7 +145,7 @@ export async function triggerBackgroundSync() {
 
 async function handleConflictResolution(outboxItem, serverState) {
   const db = await initDB();
-  
+
   // Strategy: Store conflict state locally to prompt user in UI
   const conflictRecord = {
     id: outboxItem.itemId,
@@ -156,15 +153,14 @@ async function handleConflictResolution(outboxItem, serverState) {
     serverData: serverState.currentData,
     baseVersion: outboxItem.baseVersion,
     serverVersion: serverState.currentVersion,
-    syncState: 'conflict',
+    syncState: "conflict",
   };
 
-  const tx = db.transaction(['items', 'outbox'], 'readwrite');
-  await tx.objectStore('items').put(conflictRecord);
-  await tx.objectStore('outbox').delete(outboxItem.id); // Remove failed entry from outbox
+  const tx = db.transaction(["items", "outbox"], "readwrite");
+  await tx.objectStore("items").put(conflictRecord);
+  await tx.objectStore("outbox").delete(outboxItem.id); // Remove failed entry from outbox
   await tx.done;
 }
-
 ```
 
 ---
@@ -173,10 +169,10 @@ async function handleConflictResolution(outboxItem, serverState) {
 
 When a `409 Conflict` status updates IndexedDB state to `syncState: 'conflict'`, render a resolution UI for the user.
 
-```jsx
+```js
 // ItemEditor.jsx
-import React, { useEffect, useState } from 'react';
-import { initDB } from './db';
+import React, { useEffect, useState } from "react";
+import { initDB } from "./db";
 
 export function ItemEditor({ itemId }) {
   const [item, setItem] = useState(null);
@@ -184,7 +180,7 @@ export function ItemEditor({ itemId }) {
   useEffect(() => {
     async function loadItem() {
       const db = await initDB();
-      const record = await db.get('items', itemId);
+      const record = await db.get("items", itemId);
       setItem(record);
     }
     loadItem();
@@ -192,13 +188,13 @@ export function ItemEditor({ itemId }) {
 
   const resolveConflict = async (chosenData, targetVersion) => {
     const db = await initDB();
-    
+
     // Replace local record with resolved data and update version to latest server version
-    await db.put('items', {
+    await db.put("items", {
       id: itemId,
       data: chosenData,
       version: targetVersion,
-      syncState: 'synced',
+      syncState: "synced",
     });
 
     // Queue fresh write back to server using the updated serverVersion
@@ -208,17 +204,21 @@ export function ItemEditor({ itemId }) {
 
   if (!item) return <div>Loading...</div>;
 
-  if (item.syncState === 'conflict') {
+  if (item.syncState === "conflict") {
     return (
       <div className="conflict-modal">
         <h3>Version Conflict Detected</h3>
         <p>This item was modified on another device while you were offline.</p>
-        
+
         <div className="diff-view">
           <div>
             <h4>Your Local Changes</h4>
             <pre>{JSON.stringify(item.localData, null, 2)}</pre>
-            <button onClick={() => resolveConflict(item.localData, item.serverVersion)}>
+            <button
+              onClick={() =>
+                resolveConflict(item.localData, item.serverVersion)
+              }
+            >
               Keep My Version
             </button>
           </div>
@@ -226,7 +226,11 @@ export function ItemEditor({ itemId }) {
           <div>
             <h4>Server Version (v{item.serverVersion})</h4>
             <pre>{JSON.stringify(item.serverData, null, 2)}</pre>
-            <button onClick={() => resolveConflict(item.serverData, item.serverVersion)}>
+            <button
+              onClick={() =>
+                resolveConflict(item.serverData, item.serverVersion)
+              }
+            >
               Accept Server Version
             </button>
           </div>
@@ -237,7 +241,6 @@ export function ItemEditor({ itemId }) {
 
   return <div>Item Content: {JSON.stringify(item.data)}</div>;
 }
-
 ```
 
 ---
@@ -263,14 +266,15 @@ You can import Workbox directly inside your `sw.js` via CDN or bundle it using t
 
 ```javascript
 // sw.js
-importScripts('https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox-sw.js');
+importScripts(
+  "https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox-sw.js",
+);
 
 if (workbox) {
   console.log(`Workbox is loaded!`);
 } else {
   console.log(`Workbox failed to load.`);
 }
-
 ```
 
 ### Option B: Bundler / NPM Setup
@@ -295,11 +299,10 @@ When using build tools (e.g., `workbox-build` or `vite-plugin-pwa`), Workbox gen
 
 ```javascript
 // sw.js
-import { precacheAndRoute } from 'workbox-precaching';
+import { precacheAndRoute } from "workbox-precaching";
 
 // __WB_MANIFEST is injected by build tools (Webpack/Vite/Workbox CLI)
 precacheAndRoute(self.__WB_MANIFEST || []);
-
 ```
 
 ---
@@ -320,17 +323,16 @@ Workbox provides 5 primary strategies tailored to different data types:
 
 ```javascript
 // sw.js
-import { registerRoute } from 'workbox-routing';
+import { registerRoute } from "workbox-routing";
 import {
   CacheFirst,
   NetworkFirst,
   StaleWhileRevalidate,
   NetworkOnly,
   CacheOnly,
-} from 'workbox-strategies';
-import { ExpirationPlugin } from 'workbox-expiration';
-import { CacheableResponsePlugin } from 'workbox-cacheable-response';
-
+} from "workbox-strategies";
+import { ExpirationPlugin } from "workbox-expiration";
+import { CacheableResponsePlugin } from "workbox-cacheable-response";
 ```
 
 ---
@@ -342,12 +344,12 @@ Serves content immediately from the cache while simultaneously fetching an updat
 ```javascript
 // Cache CSS and JavaScript files
 registerRoute(
-  ({ request }) => request.destination === 'style' || request.destination === 'script',
+  ({ request }) =>
+    request.destination === "style" || request.destination === "script",
   new StaleWhileRevalidate({
-    cacheName: 'static-resources',
-  })
+    cacheName: "static-resources",
+  }),
 );
-
 ```
 
 ---
@@ -359,9 +361,9 @@ Looks for a response in the cache first. If found, it returns it immediately wit
 ```javascript
 // Cache Images with automatic expiration rules
 registerRoute(
-  ({ request }) => request.destination === 'image',
+  ({ request }) => request.destination === "image",
   new CacheFirst({
-    cacheName: 'images-cache',
+    cacheName: "images-cache",
     plugins: [
       // Ensure only HTTP 200 responses are cached
       new CacheableResponsePlugin({ statuses: [0, 200] }),
@@ -372,9 +374,8 @@ registerRoute(
         purgeOnQuotaError: true, // Automatically cleanup if storage limit is hit
       }),
     ],
-  })
+  }),
 );
-
 ```
 
 ---
@@ -386,16 +387,13 @@ Tries to retrieve the latest response from the network first. If successful, it 
 ```javascript
 // Cache API calls or dynamic HTML pages
 registerRoute(
-  ({ url }) => url.pathname.startsWith('/api/user/'),
+  ({ url }) => url.pathname.startsWith("/api/user/"),
   new NetworkFirst({
-    cacheName: 'api-cache',
+    cacheName: "api-cache",
     networkTimeoutSeconds: 3, // Fallback to cache if network doesn't respond in 3s
-    plugins: [
-      new CacheableResponsePlugin({ statuses: [200] }),
-    ],
-  })
+    plugins: [new CacheableResponsePlugin({ statuses: [200] })],
+  }),
 );
-
 ```
 
 ---
@@ -407,10 +405,9 @@ Forces the request to go directly to the network. Use this for POST requests, ch
 ```javascript
 // Disable caching for payment/checkout mutations
 registerRoute(
-  ({ url }) => url.pathname.startsWith('/api/checkout'),
-  new NetworkOnly()
+  ({ url }) => url.pathname.startsWith("/api/checkout"),
+  new NetworkOnly(),
 );
-
 ```
 
 ---
@@ -422,12 +419,11 @@ Forces responses to strictly come from pre-populated caches. It fails if the req
 ```javascript
 // Match explicit precached configuration assets
 registerRoute(
-  ({ url }) => url.pathname.endsWith('/app-config.json'),
+  ({ url }) => url.pathname.endsWith("/app-config.json"),
   new CacheOnly({
-    cacheName: 'config-cache',
-  })
+    cacheName: "config-cache",
+  }),
 );
-
 ```
 
 ---
@@ -437,19 +433,18 @@ registerRoute(
 When a user visits an uncached route while offline, you can catch the navigation error and display an offline fallback HTML page.
 
 ```javascript
-import { setCatchHandler } from 'workbox-routing';
+import { setCatchHandler } from "workbox-routing";
 
 // Global catch handler for failed network/cache fetches
 setCatchHandler(async ({ event }) => {
   switch (event.request.destination) {
-    case 'document':
+    case "document":
       // Return precached offline page for page navigation failures
-      return caches.match('/offline.html');
+      return caches.match("/offline.html");
     default:
       return Response.error();
   }
 });
-
 ```
 
 ---
@@ -488,101 +483,100 @@ yarn add -D vite-plugin-pwa
 
 Import and register `VitePWA` inside your Vite configuration. `vite-plugin-pwa` offers two primary modes:
 
-* **`generateSW` (Default):** Generates a complete Service Worker automatically based on your plugin options.
-* **`injectManifest`:** Allows you to write a custom Service Worker file (`src/sw.js`) while letting the plugin inject the Workbox precache manifest.
+- **`generateSW` (Default):** Generates a complete Service Worker automatically based on your plugin options.
+- **`injectManifest`:** Allows you to write a custom Service Worker file (`src/sw.js`) while letting the plugin inject the Workbox precache manifest.
 
 ### Complete `generateSW` Configuration Example
 
 ```typescript
 // vite.config.ts
-import { defineConfig } from 'vite';
-import react from '@vitejs.plugin-react'; // Or your framework plugin (vue, svelte, etc.)
-import { VitePWA } from 'vite-plugin-pwa';
+import { defineConfig } from "vite";
+import react from "@vitejs.plugin-react"; // Or your framework plugin (vue, svelte, etc.)
+import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate', // Automatically updates SW on app reloads
-      injectRegister: 'auto',
-      
+      registerType: "autoUpdate", // Automatically updates SW on app reloads
+      injectRegister: "auto",
+
       // Configuration for Web App Manifest
       manifest: {
-        name: 'Modern Vite PWA',
-        short_name: 'VitePWA',
-        description: 'Vite frontend application with Workbox offline support',
-        theme_color: '#4f46e5',
-        background_color: '#ffffff',
-        display: 'standalone',
+        name: "Modern Vite PWA",
+        short_name: "VitePWA",
+        description: "Vite frontend application with Workbox offline support",
+        theme_color: "#4f46e5",
+        background_color: "#ffffff",
+        display: "standalone",
         icons: [
           {
-            src: '/pwa-192x192.png',
-            sizes: '192x192',
-            type: 'image/png'
+            src: "/pwa-192x192.png",
+            sizes: "192x192",
+            type: "image/png",
           },
           {
-            src: '/pwa-512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any maskable'
-          }
-        ]
+            src: "/pwa-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any maskable",
+          },
+        ],
       },
 
       // Workbox Strategy Options
       workbox: {
         // Files to precache automatically from build output
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+
         // Custom Runtime Caching Rules
         runtimeCaching: [
           {
             // Cache API requests
             urlPattern: /^https:\/\/api\.example\.com\/v1\/.*$/,
-            handler: 'NetworkFirst',
+            handler: "NetworkFirst",
             options: {
-              cacheName: 'api-cache',
+              cacheName: "api-cache",
               expiration: {
                 maxEntries: 100,
-                maxAgeSeconds: 24 * 60 * 60 // 24 Hours
+                maxAgeSeconds: 24 * 60 * 60, // 24 Hours
               },
               cacheableResponse: {
-                statuses: [0, 200]
-              }
-            }
+                statuses: [0, 200],
+              },
+            },
           },
           {
             // Cache remote images
             urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp)$/,
-            handler: 'CacheFirst',
+            handler: "CacheFirst",
             options: {
-              cacheName: 'images-cache',
+              cacheName: "images-cache",
               expiration: {
                 maxEntries: 50,
-                maxAgeSeconds: 30 * 24 * 60 * 60 // 30 Days
-              }
-            }
+                maxAgeSeconds: 30 * 24 * 60 * 60, // 30 Days
+              },
+            },
           },
           {
             // Cache Google Fonts / External Styles
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/,
-            handler: 'StaleWhileRevalidate',
+            handler: "StaleWhileRevalidate",
             options: {
-              cacheName: 'google-fonts-stylesheets'
-            }
-          }
-        ]
+              cacheName: "google-fonts-stylesheets",
+            },
+          },
+        ],
       },
 
       // Enable local development testing
       devOptions: {
         enabled: true,
-        type: 'module'
-      }
-    })
-  ]
+        type: "module",
+      },
+    }),
+  ],
 });
-
 ```
 
 ---
@@ -602,18 +596,17 @@ If you want to notify the user before refreshing the app (e.g., to prevent loss 
 ```typescript
 // vite.config.ts
 VitePWA({
-  registerType: 'prompt',
+  registerType: "prompt",
   // ... rest of config
-})
-
+});
 ```
 
 Create a custom component to handle the SW update prompt:
 
-```jsx
+```js
 // ReloadPrompt.jsx (React Example)
-import React from 'react';
-import { useRegisterSW } from 'virtual:pwa-register/react';
+import React from "react";
+import { useRegisterSW } from "virtual:pwa-register/react";
 
 export function ReloadPrompt() {
   const {
@@ -639,15 +632,12 @@ export function ReloadPrompt() {
         )}
       </div>
       {needRefresh && (
-        <button onClick={() => updateServiceWorker(true)}>
-          Reload
-        </button>
+        <button onClick={() => updateServiceWorker(true)}>Reload</button>
       )}
       <button onClick={close}>Close</button>
     </div>
   );
 }
-
 ```
 
 ---
@@ -660,22 +650,21 @@ If your project requires advanced features like custom **Push Notification liste
 
 ```typescript
 VitePWA({
-  strategies: 'injectManifest',
-  srcDir: 'src',
-  filename: 'sw.ts', // Location of custom service worker source
+  strategies: "injectManifest",
+  srcDir: "src",
+  filename: "sw.ts", // Location of custom service worker source
   injectManifest: {
-    globPatterns: ['**/*.{js,css,html,ico,png,svg}']
-  }
-})
-
+    globPatterns: ["**/*.{js,css,html,ico,png,svg}"],
+  },
+});
 ```
 
 ### 2. Create `src/sw.ts`
 
 ```typescript
-import { precacheAndRoute } from 'workbox-precaching';
-import { registerRoute } from 'workbox-routing';
-import { NetworkFirst } from 'workbox-strategies';
+import { precacheAndRoute } from "workbox-precaching";
+import { registerRoute } from "workbox-routing";
+import { NetworkFirst } from "workbox-strategies";
 
 declare let self: ServiceWorkerGlobalScope;
 
@@ -684,19 +673,18 @@ precacheAndRoute(self.__WB_MANIFEST);
 
 // Custom Workbox route
 registerRoute(
-  ({ url }) => url.pathname.startsWith('/api/'),
-  new NetworkFirst({ cacheName: 'custom-api-cache' })
+  ({ url }) => url.pathname.startsWith("/api/"),
+  new NetworkFirst({ cacheName: "custom-api-cache" }),
 );
 
 // Custom event listeners (Push, Background Sync, etc.)
-self.addEventListener('push', (event) => {
+self.addEventListener("push", (event) => {
   const data = event.data?.json();
   self.registration.showNotification(data.title, {
     body: data.body,
-    icon: '/pwa-192x192.png'
+    icon: "/pwa-192x192.png",
   });
 });
-
 ```
 
 ---
@@ -719,11 +707,11 @@ npm run preview
 
 1. **Inspect in DevTools:**
 
-* Open Chrome DevTools -> **Application** tab.
-* Check **Service Workers** to verify registration and status.
-* Check **Manifest** to inspect parsed PWA configuration properties.
-* Check **Storage / Cache Storage** to view cached precached files and runtime assets.
-* Toggle **Offline** mode under Network tab to verify offline functionality.
+- Open Chrome DevTools -> **Application** tab.
+- Check **Service Workers** to verify registration and status.
+- Check **Manifest** to inspect parsed PWA configuration properties.
+- Check **Storage / Cache Storage** to view cached precached files and runtime assets.
+- Toggle **Offline** mode under Network tab to verify offline functionality.
 
 How do you automate PWA and Service Worker testing in CI/CD pipelines using Playwright or Lighthouse?
 
@@ -742,38 +730,39 @@ Playwright runs headlessly in CI environments and natively supports Service Work
 When testing Service Workers, ensure context options permit HTTPS or treat `localhost` as secure.
 
 ```typescript
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
-  testDir: './e2e',
+  testDir: "./e2e",
   use: {
-    baseURL: 'http://localhost:4173', // Vite preview / production build server
-    trace: 'on-first-retry',
+    baseURL: "http://localhost:4173", // Vite preview / production build server
+    trace: "on-first-retry",
   },
   webServer: {
-    command: 'npm run build && npm run preview',
+    command: "npm run build && npm run preview",
     port: 4173,
     reuseExistingServer: !process.env.CI,
   },
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
     },
   ],
 });
-
 ```
 
 ### Step 2: Testing SW Registration, Caching, and Offline Mode (`e2e/pwa.spec.ts`)
 
 ```typescript
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
 
-test.describe('PWA & Service Worker Tests', () => {
-
-  test('Service Worker registers and precaches core assets', async ({ page, context }) => {
-    await page.goto('/');
+test.describe("PWA & Service Worker Tests", () => {
+  test("Service Worker registers and precaches core assets", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/");
 
     // 1. Assert Service Worker is registered and active
     const swRegistered = await page.evaluate(async () => {
@@ -789,8 +778,11 @@ test.describe('PWA & Service Worker Tests', () => {
     expect(cacheNames.length).toBeGreaterThan(0);
   });
 
-  test('App functions seamlessly in Offline Mode', async ({ page, context }) => {
-    await page.goto('/');
+  test("App functions seamlessly in Offline Mode", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/");
 
     // Wait for SW to activate and precache
     await page.evaluate(async () => await navigator.serviceWorker.ready);
@@ -802,32 +794,35 @@ test.describe('PWA & Service Worker Tests', () => {
     await page.reload();
 
     // Verify main app shell still renders from SW cache
-    await expect(page.locator('#app-root')).toBeVisible();
-    await expect(page.locator('h1')).toHaveText('My PWA App');
+    await expect(page.locator("#app-root")).toBeVisible();
+    await expect(page.locator("h1")).toHaveText("My PWA App");
 
     // Verify offline banner/fallback logic if triggered
-    await page.goto('/api-dependent-page');
-    await expect(page.locator('.offline-warning')).toBeVisible();
+    await page.goto("/api-dependent-page");
+    await expect(page.locator(".offline-warning")).toBeVisible();
   });
 
-  test('Background Sync queues mutations in IndexedDB when offline', async ({ page, context }) => {
-    await page.goto('/');
+  test("Background Sync queues mutations in IndexedDB when offline", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/");
 
     // Go offline
     await context.setOffline(true);
 
     // Submit form offline
-    await page.fill('input[name="task"]', 'Offline Task');
+    await page.fill('input[name="task"]', "Offline Task");
     await page.click('button[type="submit"]');
 
     // Assert mutation was stored in IndexedDB outbox
     const queuedCount = await page.evaluate(async () => {
       return new Promise((resolve) => {
-        const req = indexedDB.open('OfflineAppDB');
+        const req = indexedDB.open("OfflineAppDB");
         req.onsuccess = () => {
           const db = req.result;
-          const tx = db.transaction('outbox', 'readonly');
-          const countReq = tx.objectStore('outbox').count();
+          const tx = db.transaction("outbox", "readonly");
+          const countReq = tx.objectStore("outbox").count();
           countReq.onsuccess = () => resolve(countReq.result);
         };
       });
@@ -836,7 +831,6 @@ test.describe('PWA & Service Worker Tests', () => {
     expect(queuedCount).toBe(1);
   });
 });
-
 ```
 
 ---
@@ -876,7 +870,6 @@ npm install -D @lhci/cli
     }
   }
 }
-
 ```
 
 ---
@@ -891,9 +884,9 @@ name: PWA CI/CD Pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   pwa-test-and-audit:
@@ -907,7 +900,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
+          cache: "npm"
 
       - name: Install Dependencies
         run: npm ci
@@ -936,7 +929,6 @@ jobs:
         with:
           name: playwright-traces
           path: test-results/
-
 ```
 
 ---
@@ -984,10 +976,10 @@ bubblewrap init --manifest=https://your-domain.com/manifest.json
 
 Bubblewrap will parse your manifest and prompt you for configuration details:
 
-* **Application ID / Package Name:** e.g., `com.yourdomain.app`
-* **App Name & Short Name:** Auto-populated from manifest.
-* **Display Mode:** `standalone` or `fullscreen`.
-* **Keystore Details:** If you don't have an existing Android Signing Key, Bubblewrap will guide you through creating a new `.keystore` file. **Keep this file and its passwords safe** — you need it to upload future app updates.
+- **Application ID / Package Name:** e.g., `com.yourdomain.app`
+- **App Name & Short Name:** Auto-populated from manifest.
+- **Display Mode:** `standalone` or `fullscreen`.
+- **Keystore Details:** If you don't have an existing Android Signing Key, Bubblewrap will guide you through creating a new `.keystore` file. **Keep this file and its passwords safe** — you need it to upload future app updates.
 
 ### Step 3: Build the Signed Android App Bundle (`.aab`)
 
@@ -1030,7 +1022,6 @@ Create a JSON file named `assetlinks.json` with the following structure:
     }
   }
 ]
-
 ```
 
 ### Step 3: Host `assetlinks.json`
@@ -1053,10 +1044,10 @@ Host this file on your public web server at the root `.well-known` path:
 
 Complete the mandatory store configuration steps:
 
-* App access settings and privacy policy URL.
-* Content ratings questionnaire.
-* Target audience & news app declarations.
-* Store listing details (screenshots, high-res 512x512 icon, feature graphic, and descriptions).
+- App access settings and privacy policy URL.
+- Content ratings questionnaire.
+- Target audience & news app declarations.
+- Store listing details (screenshots, high-res 512x512 icon, feature graphic, and descriptions).
 
 ### Step 3: Configure Play App Signing
 

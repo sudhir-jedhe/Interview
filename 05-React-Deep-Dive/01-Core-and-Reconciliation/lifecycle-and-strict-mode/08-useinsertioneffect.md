@@ -10,8 +10,8 @@ Here is a detailed breakdown of what `useInsertionEffect` does and why it was cr
 
 ### `useInsertionEffect(setup, dependencies?)`
 
-* **`setup`**: A function containing your logic (usually inserting a `<style>` tag into the document `<head>`). It can optionally return a cleanup function to remove the styles.
-* **`dependencies` (Optional)**: An array of reactive values referenced inside the `setup` function. The Effect will re-run if these dependencies change.
+- **`setup`**: A function containing your logic (usually inserting a `<style>` tag into the document `<head>`). It can optionally return a cleanup function to remove the styles.
+- **`dependencies` (Optional)**: An array of reactive values referenced inside the `setup` function. The Effect will re-run if these dependencies change.
 
 ### ⚠️ Pitfall: Strict Limitations
 
@@ -30,27 +30,27 @@ Libraries like Styled-Components or Emotion generate CSS classes on the fly base
 ### The old approach (`useLayoutEffect`)
 
 Historically, these libraries used `useLayoutEffect` to inject styles. However, with React 18's concurrent rendering, this caused massive performance bottlenecks.
-If a library injects a new style during `useLayoutEffect`, it forces the browser to recalculate the layout and styles for the *entire page* right in the middle of React's commit phase. If multiple components do this, it causes severe layout thrashing.
+If a library injects a new style during `useLayoutEffect`, it forces the browser to recalculate the layout and styles for the _entire page_ right in the middle of React's commit phase. If multiple components do this, it causes severe layout thrashing.
 
 ### The new approach (`useInsertionEffect`)
 
 React introduced `useInsertionEffect` specifically to solve this. It fires **before** any DOM mutations are committed to the screen, and before any `useLayoutEffect` runs.
 
-By injecting `<style>` tags here, the browser can parse the new CSS rules *once*, before it even attempts to calculate the layout. This eliminates layout thrashing and keeps rendering fast.
+By injecting `<style>` tags here, the browser can parse the new CSS rules _once_, before it even attempts to calculate the layout. This eliminates layout thrashing and keeps rendering fast.
 
-```jsx
+```js
 // Simplified example of how a CSS-in-JS library uses it
-import { useInsertionEffect } from 'react';
+import { useInsertionEffect } from "react";
 
 // A hypothetical utility that creates a <style> tag in the <head>
-import { injectStyleRule } from './css-in-js-engine';
+import { injectStyleRule } from "./css-in-js-engine";
 
 function useCustomStyle(rule) {
   useInsertionEffect(() => {
     // This runs before the DOM is painted, and before useLayoutEffect.
     // It injects the style rule into the document <head>.
     const ruleString = injectStyleRule(rule);
-    
+
     // Cleanup removes the rule when the component unmounts
     return () => {
       ruleString.remove();
@@ -66,7 +66,6 @@ export function StyledButton({ color }) {
 
   return <button className="btn">Click me</button>;
 }
-
 ```
 
 ---

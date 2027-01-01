@@ -24,11 +24,11 @@
 
 ✅ Production Ready
 
-***
+---
 
 ## data.js
 
-```jsx
+```js
 export const users = [
   {
     id: 1,
@@ -65,256 +65,131 @@ export const users = [
 ];
 ```
 
-***
+---
 
 # SortableTable.jsx
 
-```jsx
-import React, {
-  useMemo,
-  useState,
-} from "react";
+```js
+import React, { useMemo, useState } from "react";
 
-import {
-  BsSortDown,
-  BsSortDownAlt,
-} from "react-icons/bs";
+import { BsSortDown, BsSortDownAlt } from "react-icons/bs";
 
 import { users } from "./data";
 
 export default function SortableTable() {
-  const [
-    sortColumn,
-    setSortColumn,
-  ] = useState(null);
+  const [sortColumn, setSortColumn] = useState(null);
 
-  const [
-    direction,
-    setDirection,
-  ] = useState("asc");
+  const [direction, setDirection] = useState("asc");
 
-  const columns =
-    Object.keys(users[0]).filter(
-      key => key !== "id"
-    );
+  const columns = Object.keys(users[0]).filter((key) => key !== "id");
 
-  const sortedUsers =
-    useMemo(() => {
-      const copy = [
-        ...users,
-      ];
+  const sortedUsers = useMemo(() => {
+    const copy = [...users];
 
-      if (!sortColumn) {
-        return copy;
+    if (!sortColumn) {
+      return copy;
+    }
+
+    return copy.sort((a, b) => {
+      let valueA = a[sortColumn];
+
+      let valueB = b[sortColumn];
+
+      // Date Sorting
+
+      if (sortColumn === "joined") {
+        valueA = new Date(valueA).getTime();
+
+        valueB = new Date(valueB).getTime();
       }
 
-      return copy.sort(
-        (a, b) => {
-          let valueA =
-            a[
-              sortColumn
-            ];
+      // Boolean Sorting
 
-          let valueB =
-            b[
-              sortColumn
-            ];
+      if (sortColumn === "active") {
+        valueA = Number(valueA);
 
-          // Date Sorting
-
-          if (
-            sortColumn ===
-            "joined"
-          ) {
-            valueA =
-              new Date(
-                valueA
-              ).getTime();
-
-            valueB =
-              new Date(
-                valueB
-              ).getTime();
-          }
-
-          // Boolean Sorting
-
-          if (
-            sortColumn ===
-            "active"
-          ) {
-            valueA =
-              Number(
-                valueA
-              );
-
-            valueB =
-              Number(
-                valueB
-              );
-          }
-
-          // String Sorting
-
-          if (
-            typeof valueA ===
-            "string"
-          ) {
-            valueA =
-              valueA.toLowerCase();
-
-            valueB =
-              valueB.toLowerCase();
-          }
-
-          if (
-            valueA <
-            valueB
-          ) {
-            return direction ===
-              "asc"
-              ? -1
-              : 1;
-          }
-
-          if (
-            valueA >
-            valueB
-          ) {
-            return direction ===
-              "asc"
-              ? 1
-              : -1;
-          }
-
-          return 0;
-        }
-      );
-    }, [
-      sortColumn,
-      direction,
-    ]);
-
-  const handleSort =
-    column => {
-      if (
-        sortColumn ===
-        column
-      ) {
-        setDirection(
-          prev =>
-            prev ===
-            "asc"
-              ? "desc"
-              : "asc"
-        );
-      } else {
-        setSortColumn(
-          column
-        );
-        setDirection(
-          "asc"
-        );
+        valueB = Number(valueB);
       }
-    };
 
-  const getAriaLabel =
-    column => {
-      const nextDirection =
-        sortColumn ===
-          column &&
-        direction ===
-          "asc"
-          ? "descending"
-          : "ascending";
+      // String Sorting
 
-      return `Sort by ${column} in ${nextDirection} order`;
-    };
+      if (typeof valueA === "string") {
+        valueA = valueA.toLowerCase();
+
+        valueB = valueB.toLowerCase();
+      }
+
+      if (valueA < valueB) {
+        return direction === "asc" ? -1 : 1;
+      }
+
+      if (valueA > valueB) {
+        return direction === "asc" ? 1 : -1;
+      }
+
+      return 0;
+    });
+  }, [sortColumn, direction]);
+
+  const handleSort = (column) => {
+    if (sortColumn === column) {
+      setDirection((prev) => (prev === "asc" ? "desc" : "asc"));
+    } else {
+      setSortColumn(column);
+      setDirection("asc");
+    }
+  };
+
+  const getAriaLabel = (column) => {
+    const nextDirection =
+      sortColumn === column && direction === "asc" ? "descending" : "ascending";
+
+    return `Sort by ${column} in ${nextDirection} order`;
+  };
 
   return (
     <div className="p-4">
-      <h1
-        className="text-2xl font-bold mb-4"
-      >
-        Users Table
-      </h1>
+      <h1 className="text-2xl font-bold mb-4">Users Table</h1>
 
       <table className="w-full border border-neutral-300">
         <thead>
           <tr>
-            {columns.map(
-              column => (
-                <th
-                  key={
-                    column
-                  }
-                  className="border p-2"
+            {columns.map((column) => (
+              <th key={column} className="border p-2">
+                <button
+                  aria-label={getAriaLabel(column)}
+                  className="flex items-center gap-2"
+                  onClick={() => handleSort(column)}
                 >
-                  <button
-                    aria-label={getAriaLabel(
-                      column
-                    )}
-                    className="flex items-center gap-2"
-                    onClick={() =>
-                      handleSort(
-                        column
-                      )
-                    }
-                  >
-                    {column}
+                  {column}
 
-                    {sortColumn ===
-                      column &&
-                      (direction ===
-                      "asc" ? (
-                        <BsSortDown data-testid="sort-icon" />
-                      ) : (
-                        <BsSortDownAlt data-testid="sort-icon" />
-                      ))}
-                  </button>
-                </th>
-              )
-            )}
+                  {sortColumn === column &&
+                    (direction === "asc" ? (
+                      <BsSortDown data-testid="sort-icon" />
+                    ) : (
+                      <BsSortDownAlt data-testid="sort-icon" />
+                    ))}
+                </button>
+              </th>
+            ))}
           </tr>
         </thead>
 
         <tbody>
-          {sortedUsers.map(
-            (
-              user,
-              index
-            ) => (
-              <tr
-                key={
-                  user.id
-                }
-                className={
-                  index %
-                    2 ===
-                  0
-                    ? "even:bg-neutral-200 bg-neutral-200"
-                    : ""
-                }
-              >
-                {columns.map(
-                  column => (
-                    <td
-                      key={
-                        column
-                      }
-                      className="border p-2"
-                    >
-                      {String(
-                        user[
-                          column
-                        ]
-                      )}
-                    </td>
-                  )
-                )}
-              </tr>
-            )
-          )}
+          {sortedUsers.map((user, index) => (
+            <tr
+              key={user.id}
+              className={
+                index % 2 === 0 ? "even:bg-neutral-200 bg-neutral-200" : ""
+              }
+            >
+              {columns.map((column) => (
+                <td key={column} className="border p-2">
+                  {String(user[column])}
+                </td>
+              ))}
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
@@ -322,22 +197,19 @@ export default function SortableTable() {
 }
 ```
 
-***
+---
 
 # App.jsx
 
-```jsx
-import SortableTable
-  from "./SortableTable";
+```js
+import SortableTable from "./SortableTable";
 
 export default function App() {
-  return (
-    <SortableTable />
-  );
+  return <SortableTable />;
 }
 ```
 
-***
+---
 
 # CSS Version (If Not Using Tailwind)
 
@@ -364,50 +236,50 @@ button {
 }
 ```
 
-***
+---
 
 # Sorting Logic
 
 ### String
 
 ```js
-name
-email
+name;
+email;
 ```
 
-```jsx
-value.toLowerCase()
+```js
+value.toLowerCase();
 ```
 
-***
+---
 
 ### Number
 
 ```js
-age
+age;
 ```
 
-```jsx
-25
-30
-35
+```js
+25;
+30;
+35;
 ```
 
-***
+---
 
 ### Boolean
 
 ```js
-false
-true
+false;
+true;
 ```
 
 Convert:
 
-```jsx
-Number(false) // 0
+```js
+Number(false); // 0
 
-Number(true) // 1
+Number(true); // 1
 ```
 
 Ascending:
@@ -417,43 +289,43 @@ false
 true
 ```
 
-***
+---
 
 ### Date
 
 ```js
-2024-01-10
+2024 - 01 - 10;
 ```
 
 Convert:
 
-```jsx
-new Date(date).getTime()
+```js
+new Date(date).getTime();
 ```
 
-***
+---
 
 # Accessibility
 
 ### Current Sort State
 
-```jsx
+```js
 <BsSortDown />
 ```
 
 or
 
-```jsx
+```js
 <BsSortDownAlt />
 ```
 
 Only render on:
 
-```jsx
-sortColumn === column
+```js
+sortColumn === column;
 ```
 
-***
+---
 
 ### Dynamic aria-label
 
@@ -471,7 +343,7 @@ Sort by name in descending order
 
 because clicking will apply descending next.
 
-***
+---
 
 # Time Complexity
 
@@ -487,7 +359,7 @@ O(n log n)
 O(n × columns)
 ```
 
-***
+---
 
 # Senior-Level Follow-up
 

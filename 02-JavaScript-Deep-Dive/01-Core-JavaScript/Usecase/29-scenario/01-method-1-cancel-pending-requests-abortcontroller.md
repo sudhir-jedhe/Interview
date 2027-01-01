@@ -6,7 +6,7 @@ The cleanest client-side fix is to cancel the previous HTTP request as soon as a
 
 #### Using `useEffect` with `AbortController`
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 function SearchComponent() {
@@ -54,4 +54,3 @@ function SearchComponent() {
 ```
 
 ---
-

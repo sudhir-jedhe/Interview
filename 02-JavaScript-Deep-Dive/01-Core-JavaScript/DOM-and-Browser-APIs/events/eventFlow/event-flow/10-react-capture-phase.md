@@ -2,23 +2,12 @@
 
 React provides capture handlers.
 
-```jsx
+```js
 <div
-  onClickCapture={() =>
-    console.log(
-      "Capture"
-    )
-  }
-
-  onClick={() =>
-    console.log(
-      "Bubble"
-    )
-  }
+  onClickCapture={() => console.log("Capture")}
+  onClick={() => console.log("Bubble")}
 >
-  <button>
-    Click
-  </button>
+  <button>Click</button>
 </div>
 ```
 
@@ -29,5 +18,4 @@ Capture
 Bubble
 ```
 
-***
-
+---

@@ -1,6 +1,6 @@
 # Per-Section Boundaries So One Widget Failing Doesn't Take Down the Page
 
-```jsx
+```js
 function HomePage() {
   return (
     <>

@@ -2,20 +2,19 @@
 
 ### Network Errors
 
-```tsx
+```js
 try {
-   await apiCall();
-}
-catch(error){
-   showToast();
+  await apiCall();
+} catch (error) {
+  showToast();
 }
 ```
 
-***
+---
 
 ### Retry Strategy
 
-```tsx
+```js
 Retry 3 times
 
 1s
@@ -25,5 +24,4 @@ Retry 3 times
 
 Exponential backoff.
 
-***
-
+---

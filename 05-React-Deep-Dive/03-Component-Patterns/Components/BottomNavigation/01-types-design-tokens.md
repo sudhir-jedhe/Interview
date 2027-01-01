@@ -15,9 +15,14 @@ It includes:
 
 ```typescript
 // types/bottomNavigation.ts
-import React from 'react';
+import React from "react";
 
-export type BottomNavColor = 'primary' | 'secondary' | 'success' | 'error' | 'neutral';
+export type BottomNavColor =
+  | "primary"
+  | "secondary"
+  | "success"
+  | "error"
+  | "neutral";
 
 export interface BottomNavPalette {
   activeText: string;
@@ -28,44 +33,43 @@ export interface BottomNavPalette {
 
 export const BOTTOM_NAV_PALETTES: Record<BottomNavColor, BottomNavPalette> = {
   primary: {
-    activeText: '#2563eb',
-    inactiveText: '#64748b',
-    activeBg: '#eff6ff',
-    badgeBg: '#ef4444',
+    activeText: "#2563eb",
+    inactiveText: "#64748b",
+    activeBg: "#eff6ff",
+    badgeBg: "#ef4444",
   },
   secondary: {
-    activeText: '#7c3aed',
-    inactiveText: '#64748b',
-    activeBg: '#f5f3ff',
-    badgeBg: '#ec4899',
+    activeText: "#7c3aed",
+    inactiveText: "#64748b",
+    activeBg: "#f5f3ff",
+    badgeBg: "#ec4899",
   },
   success: {
-    activeText: '#16a34a',
-    inactiveText: '#64748b',
-    activeBg: '#f0fdf4',
-    badgeBg: '#dc2626',
+    activeText: "#16a34a",
+    inactiveText: "#64748b",
+    activeBg: "#f0fdf4",
+    badgeBg: "#dc2626",
   },
   error: {
-    activeText: '#dc2626',
-    inactiveText: '#64748b',
-    activeBg: '#fef2f2',
-    badgeBg: '#0f172a',
+    activeText: "#dc2626",
+    inactiveText: "#64748b",
+    activeBg: "#fef2f2",
+    badgeBg: "#0f172a",
   },
   neutral: {
-    activeText: '#0f172a',
-    inactiveText: '#94a3b8',
-    activeBg: '#f1f5f9',
-    badgeBg: '#2563eb',
+    activeText: "#0f172a",
+    inactiveText: "#94a3b8",
+    activeBg: "#f1f5f9",
+    badgeBg: "#2563eb",
   },
 };
-
 ```
 
 ---
 
 ### 2. Context & Navigation Engine
 
-```tsx
+```js
 // context/BottomNavContext.tsx
 import React, { createContext, useContext } from 'react';
 import { BottomNavColor } from '../types/bottomNavigation';
@@ -88,7 +92,7 @@ export const useBottomNavContext = () => useContext(BottomNavContext);
 
 ### 3. Core `BottomNavigationAction` (Polymorphic with Badges)
 
-```tsx
+```js
 // components/BottomNavigationAction.tsx
 import React, { forwardRef } from 'react';
 import { useBottomNavContext } from '../context/BottomNavContext';
@@ -277,7 +281,7 @@ BottomNavigationAction.displayName = 'BottomNavigationAction';
 
 ### 4. `BottomNavigation` Container (Fixed, Safe Area, Keyboard ARIA)
 
-```tsx
+```js
 // components/BottomNavigation.tsx
 import React, { useRef } from 'react';
 import { BottomNavContext } from '../context/BottomNavContext';
@@ -385,7 +389,7 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
 
 The polymorphic `as` prop allows mounting custom link anchors without losing BottomNavigation state or accessibility attributes.
 
-```tsx
+```js
 // adapters/RouterAdapters.tsx
 import React from 'react';
 import { BottomNavigationAction } from '../components/BottomNavigationAction';
@@ -416,7 +420,7 @@ MockRouterLink.displayName = 'MockRouterLink';
 
 ### 6. Interactive Demo Showcase (All Variants)
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { BottomNavigation } from './components/BottomNavigation';

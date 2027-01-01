@@ -17,7 +17,7 @@ Implement an editable form component that warns the user before they lose unsave
 
 ## Starter shape
 
-```tsx
+```js
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';

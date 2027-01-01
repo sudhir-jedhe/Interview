@@ -12,7 +12,7 @@ NEXT_PUBLIC_SENTRY_DSN=https://examplePublicKey@o0.ingest.sentry.io/0
 DATABASE_URL=postgres://user:pass@host/db
 ```
 
-```tsx
+```js
 // app/api/subscribe/route.ts
 export async function POST(request: Request) {
   const { email } = await request.json();

@@ -12,10 +12,10 @@ To allow the user to **retry** the failed operation without a full page reload, 
 
 ### Why `startTransition` Is Essential for Retries
 
-If you reset an Error Boundary and immediately read a new pending promise *without* a transition:
+If you reset an Error Boundary and immediately read a new pending promise _without_ a transition:
 
-* React resets the error, immediately suspends on the pending promise, and violently flashes the `<Suspense>` fallback (skeleton/spinner).
-* Wrapping the retry in `startTransition` tells React: *"Keep the existing Error UI interactive while the new promise begins resolving in the background, showing a pending indicator instead of abruptly blowing away the view."*
+- React resets the error, immediately suspends on the pending promise, and violently flashes the `<Suspense>` fallback (skeleton/spinner).
+- Wrapping the retry in `startTransition` tells React: _"Keep the existing Error UI interactive while the new promise begins resolving in the background, showing a pending indicator instead of abruptly blowing away the view."_
 
 ---
 
@@ -25,7 +25,7 @@ If you reset an Error Boundary and immediately read a new pending promise *witho
 
 Manage the promise reference in state, and pass a retry callback down to the Error Boundary fallback:
 
-```tsx
+```js
 'use client';
 
 import { useState, useTransition, Suspense } from 'react';
@@ -76,7 +76,7 @@ export function FeedContainer({ initialPromise }: { initialPromise: Promise<stri
 
 The component consumes the promise via `use()`. If the newly initiated promise resolves successfully, React commits the new state and renders the items:
 
-```tsx
+```js
 // LiveFeed.tsx
 'use client';
 
@@ -103,7 +103,7 @@ export function LiveFeed({ feedPromise }: { feedPromise: Promise<string[]> }) {
 
 Provide an explicit retry button that displays `isPending` state during the transition:
 
-```tsx
+```js
 // ErrorFallback.tsx
 interface ErrorFallbackProps {
   error: Error;
@@ -115,7 +115,7 @@ export function ErrorFallback({ error, isPending, onRetry }: ErrorFallbackProps)
   return (
     <div className="p-4 border border-red-200 rounded bg-red-50 text-red-800 space-y-3">
       <p className="font-medium">Failed to load live feed: {error.message}</p>
-      
+
       <button
         onClick={onRetry}
         disabled={isPending}
@@ -160,6 +160,6 @@ function FeedSkeleton() {
 
 ### Key Rules for Transition-Based Retries
 
-* **Never mutate the rejected promise:** Always construct a new Promise instance (e.g., calling `fetchLiveFeed()` again). A rejected promise in JavaScript permanently stays rejected.
-* **Sync the state update with `resetErrorBoundary`:** Both `resetBoundary()` and the state setter (`setFeedPromise`) must execute inside the **same** `startTransition` closure so React reconciles them in a single batch.
-* **Preserve UI Context with `isPending`:** Disabling the retry button while `isPending` is true prevents users from spamming the endpoint while the network request is active.
+- **Never mutate the rejected promise:** Always construct a new Promise instance (e.g., calling `fetchLiveFeed()` again). A rejected promise in JavaScript permanently stays rejected.
+- **Sync the state update with `resetErrorBoundary`:** Both `resetBoundary()` and the state setter (`setFeedPromise`) must execute inside the **same** `startTransition` closure so React reconciles them in a single batch.
+- **Preserve UI Context with `isPending`:** Disabling the retry button while `isPending` is true prevents users from spamming the endpoint while the network request is active.

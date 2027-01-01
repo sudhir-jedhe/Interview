@@ -206,7 +206,7 @@ new Boolean(val); // [Boolean: true] (Creates an Object wrapper! new Boolean(fal
 
 > **Rule of Thumb:** Use `filter(Boolean)` for array callbacks, use `!!val` for quick inline conversions, and **never** use `new Boolean()`.
 
-*****************
+---
 
 # **3.4.1. Boolean in JavaScript**
 
@@ -228,12 +228,12 @@ console.log(typeof isLoggedIn); // "boolean"
 Conversion examples:
 
 ```js
-console.log(Boolean(1));       // true
-console.log(Boolean(0));       // false
+console.log(Boolean(1)); // true
+console.log(Boolean(0)); // false
 console.log(Boolean("Hello")); // true
-console.log(Boolean(""));      // false
-console.log(Boolean([]));      // true
-console.log(Boolean({}));      // true
+console.log(Boolean("")); // false
+console.log(Boolean([])); // true
+console.log(Boolean({})); // true
 ```
 
 ## **2. Truthy vs Falsy values**
@@ -254,14 +254,14 @@ There are exactly eight falsy values in JavaScript.
 | `NaN`       | false              |
 
 ```js
-console.log(Boolean(false));     // false
-console.log(Boolean(0));         // false
-console.log(Boolean(-0));        // false
-console.log(Boolean(0n));        // false
-console.log(Boolean(""));        // false
-console.log(Boolean(null));      // false
+console.log(Boolean(false)); // false
+console.log(Boolean(0)); // false
+console.log(Boolean(-0)); // false
+console.log(Boolean(0n)); // false
+console.log(Boolean("")); // false
+console.log(Boolean(null)); // false
 console.log(Boolean(undefined)); // false
-console.log(Boolean(NaN));       // false
+console.log(Boolean(NaN)); // false
 ```
 
 ### **Truthy values**
@@ -270,21 +270,21 @@ Everything else is truthy, including empty arrays and empty objects.
 
 ```js
 console.log(Boolean("Hello")); // true
-console.log(Boolean(100));     // true
-console.log(Boolean(-1));      // true
-console.log(Boolean([]));      // true
-console.log(Boolean({}));      // true
-console.log(Boolean("0"));     // true
+console.log(Boolean(100)); // true
+console.log(Boolean(-1)); // true
+console.log(Boolean([])); // true
+console.log(Boolean({})); // true
+console.log(Boolean("0")); // true
 console.log(Boolean("false")); // true
 ```
 
 **Interview trick:**
 
 ```js
-console.log(Boolean([]));  // true
-console.log(Boolean({}));  // true
+console.log(Boolean([])); // true
+console.log(Boolean({})); // true
 console.log(Boolean(" ")); // true
-console.log(Boolean(""));  // false
+console.log(Boolean("")); // false
 ```
 
 An empty string is falsy, but a string containing a space is truthy.
@@ -357,11 +357,11 @@ console.log(values.findIndex(Boolean)); // 2
 const value = "React";
 
 console.log(Boolean(value)); // true
-console.log(!!value);        // true
+console.log(!!value); // true
 
 const result = new Boolean(false);
 
-console.log(result);        // Boolean object containing false
+console.log(result); // Boolean object containing false
 console.log(typeof result); // "object"
 console.log(Boolean(result)); // true
 ```
@@ -376,13 +376,9 @@ Because it creates an object. Objects are truthy regardless of the Boolean value
 
 Suppose you want to display an admin dashboard only when the user has admin access.
 
-```jsx
+```js
 function Dashboard({ user }) {
-  return (
-    <div>
-      {Boolean(user?.isAdmin) && <AdminPanel />}
-    </div>
-  );
+  return <div>{Boolean(user?.isAdmin) && <AdminPanel />}</div>;
 }
 ```
 
@@ -413,9 +409,7 @@ const formData = {
 };
 
 const isFormValid = Boolean(
-  formData.name &&
-  formData.email &&
-  formData.password
+  formData.name && formData.email && formData.password,
 );
 
 console.log(isFormValid); // false
@@ -440,7 +434,7 @@ Better approach:
 
 ```js
 const validInvestments = investments.filter(
-  value => value !== null && value !== undefined
+  (value) => value !== null && value !== undefined,
 );
 
 console.log(validInvestments);

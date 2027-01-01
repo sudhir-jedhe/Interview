@@ -123,7 +123,6 @@ In your main CSS file (`globals.css`), define semantic color variables across di
   --primary-foreground: oklch(0.1 0.02 15);
   --primary-hover: oklch(0.76 0.18 15);
 }
-
 ```
 
 ---
@@ -132,7 +131,7 @@ In your main CSS file (`globals.css`), define semantic color variables across di
 
 Because colors are decoupled from the components, CVA focuses strictly on structural anatomy, variant intent, and interaction states:
 
-```tsx
+```js
 // src/components/Button.tsx
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -179,7 +178,7 @@ Button.displayName = "Button";
 
 ```
 
-```tsx
+```js
 // src/components/Card.tsx
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -225,7 +224,7 @@ export function Card({ className, elevation, padding, ...props }: CardProps) {
 
 A major benefit of using CSS custom properties with CVA is **nested contextual theming**. You can re-theme an isolated section of the page simply by adding `data-theme` to a wrapper:
 
-```tsx
+```js
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 
@@ -249,7 +248,8 @@ export function ThemedSectionsDemo() {
         <Card elevation="highlighted" className="max-w-md space-y-4">
           <h3 className="text-lg font-bold">Finance Subtree (Emerald)</h3>
           <p className="text-sm text-muted-foreground">
-            The exact same Button components now automatically render in emerald.
+            The exact same Button components now automatically render in
+            emerald.
           </p>
           <div className="flex gap-2">
             <Button variant="primary">Approve Payout</Button>
@@ -271,7 +271,6 @@ export function ThemedSectionsDemo() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -282,4 +281,4 @@ export function ThemedSectionsDemo() {
 | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
 | **Hardcoded CVA Variants** (`intent: { indigo: "bg-indigo-600", rose: "bg-rose-600" }`) | Explicit in TypeScript                                                               | Bloats JS bundle; requires manual prop drilling down deeply nested components. |
 | **Direct Dark Modifiers** (`dark:bg-slate-900 dark:text-white`)                         | Simple for single dark/light toggle                                                  | Breaks when multi-brand or custom user-selected themes are needed.             |
-| **CSS Variables + CVA Semantic Tokens** *(Current)*                                     | Infinite theme variations; zero bundle bloat; supports instant sectional sub-theming | Requires upfront CSS token structuring.                                        |
+| **CSS Variables + CVA Semantic Tokens** _(Current)_                                     | Infinite theme variations; zero bundle bloat; supports instant sectional sub-theming | Requires upfront CSS token structuring.                                        |

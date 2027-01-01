@@ -247,11 +247,11 @@ console.log(isBlank(true)); // false
 
 | Input        | Original Code Result | Fixed Code Result | Why                                                                                      |
 | ------------ | -------------------- | ----------------- | ---------------------------------------------------------------------------------------- |
-| `new Date()` | `true` ❌             | `false` ✅         | Fixed: Original `isEmptyCollection` incorrectly marked valid dates as empty collections. |
-| `"   \n   "` | `true` ✅             | `true` ✅          | Handled: `String.prototype.trim()` handles all whitespace and unicode spaces.            |
-| `new Set()`  | `true` ✅             | `true` ✅          | Handled: Checks `.size === 0`.                                                           |
+| `new Date()` | `true` ❌            | `false` ✅        | Fixed: Original `isEmptyCollection` incorrectly marked valid dates as empty collections. |
+| `"   \n   "` | `true` ✅            | `true` ✅         | Handled: `String.prototype.trim()` handles all whitespace and unicode spaces.            |
+| `new Set()`  | `true` ✅            | `true` ✅         | Handled: Checks `.size === 0`.                                                           |
 
-***************
+---
 
 # **JavaScript **`isBlank()`** – Check whether a value is empty or blank**
 
@@ -274,23 +274,21 @@ Therefore, define the expected behavior before implementing `isBlank()`.
 ## **1. Understanding the original implementation**
 
 ```javascript
-const isFalsy = value => !value;
+const isFalsy = (value) => !value;
 
-const isWhitespaceString = value =>
+const isWhitespaceString = (value) =>
   typeof value === "string" && /^\s*$/.test(value);
 
-const isEmptyCollection = value =>
+const isEmptyCollection = (value) =>
   (Array.isArray(value) || value === Object(value)) &&
   !Object.keys(value).length;
 
-const isInvalidDate = value =>
+const isInvalidDate = (value) =>
   value instanceof Date && Number.isNaN(value.getTime());
 
-const isEmptySet = value =>
-  value instanceof Set && value.size === 0;
+const isEmptySet = (value) => value instanceof Set && value.size === 0;
 
-const isEmptyMap = value =>
-  value instanceof Map && value.size === 0;
+const isEmptyMap = (value) => value instanceof Map && value.size === 0;
 ```
 
 Let's understand the important JavaScript concepts behind these functions.
@@ -313,11 +311,11 @@ JavaScript has these falsy values:
 Example:
 
 ```javascript
-console.log(!null);      // true
+console.log(!null); // true
 console.log(!undefined); // true
-console.log(!0);         // true
-console.log(!false);     // true
-console.log(!NaN);       // true
+console.log(!0); // true
+console.log(!false); // true
+console.log(!NaN); // true
 ```
 
 Important: Empty arrays and empty objects are truthy.
@@ -332,7 +330,7 @@ This is why checking only `!value` is insufficient for detecting empty collectio
 ### **B. Whitespace-only strings**
 
 ```javascript
-const isWhitespaceString = value =>
+const isWhitespaceString = (value) =>
   typeof value === "string" && /^\s*$/.test(value);
 ```
 
@@ -345,16 +343,16 @@ The regular expression means:
 Examples:
 
 ```javascript
-console.log(isWhitespaceString("   "));      // true
-console.log(isWhitespaceString("\t\n"));     // true
-console.log(isWhitespaceString("Hello"));    // false
-console.log(isWhitespaceString(" Hello "));  // false
+console.log(isWhitespaceString("   ")); // true
+console.log(isWhitespaceString("\t\n")); // true
+console.log(isWhitespaceString("Hello")); // false
+console.log(isWhitespaceString(" Hello ")); // false
 ```
 
 An alternative is:
 
 ```javascript
-const isWhitespaceString = value =>
+const isWhitespaceString = (value) =>
   typeof value === "string" && value.trim().length === 0;
 ```
 
@@ -365,7 +363,7 @@ const isWhitespaceString = value =>
 Your original implementation:
 
 ```javascript
-const isEmptyCollection = value =>
+const isEmptyCollection = (value) =>
   (Array.isArray(value) || value === Object(value)) &&
   !Object.keys(value).length;
 ```
@@ -373,7 +371,7 @@ const isEmptyCollection = value =>
 The problem is this condition:
 
 ```javascript
-value === Object(value)
+value === Object(value);
 ```
 
 It does not mean that the value is a plain object.
@@ -390,8 +388,8 @@ For example:
 
 ```javascript
 console.log(new Date() === Object(new Date())); // true
-console.log(/abc/ === Object(/abc/));            // true
-console.log([] === Object([]));                  // true
+console.log(/abc/ === Object(/abc/)); // true
+console.log([] === Object([])); // true
 ```
 
 Therefore, the original implementation can incorrectly classify a valid Date as an empty collection.
@@ -399,10 +397,10 @@ Therefore, the original implementation can incorrectly classify a valid Date as 
 ### **D. Why **`Object.keys()`** is not enough**
 
 ```javascript
-console.log(Object.keys({}));           // []
-console.log(Object.keys(new Date()));   // []
-console.log(Object.keys(new Map()));    // []
-console.log(Object.keys(new Set()));    // []
+console.log(Object.keys({})); // []
+console.log(Object.keys(new Date())); // []
+console.log(Object.keys(new Map())); // []
+console.log(Object.keys(new Set())); // []
 ```
 
 All return empty arrays, but they represent different JavaScript types.
@@ -444,8 +442,7 @@ function isBlank(value) {
   if (typeof value === "object") {
     const prototype = Object.getPrototypeOf(value);
 
-    const isPlainObject =
-      prototype === Object.prototype || prototype === null;
+    const isPlainObject = prototype === Object.prototype || prototype === null;
 
     if (isPlainObject) {
       return Object.keys(value).length === 0;
@@ -463,34 +460,34 @@ Note that `instanceof` can behave differently across JavaScript realms, such as 
 ## **3. Test cases**
 
 ```javascript
-console.log(isBlank(null));                 // true
-console.log(isBlank(undefined));            // true
+console.log(isBlank(null)); // true
+console.log(isBlank(undefined)); // true
 
-console.log(isBlank(0));                    // true
-console.log(isBlank(false));                // true
-console.log(isBlank(NaN));                  // true
+console.log(isBlank(0)); // true
+console.log(isBlank(false)); // true
+console.log(isBlank(NaN)); // true
 
-console.log(isBlank(""));                   // true
-console.log(isBlank("   "));                // true
-console.log(isBlank("\t\n"));               // true
+console.log(isBlank("")); // true
+console.log(isBlank("   ")); // true
+console.log(isBlank("\t\n")); // true
 
-console.log(isBlank([]));                   // true
-console.log(isBlank({}));                   // true
-console.log(isBlank(new Set()));            // true
-console.log(isBlank(new Map()));            // true
+console.log(isBlank([])); // true
+console.log(isBlank({})); // true
+console.log(isBlank(new Set())); // true
+console.log(isBlank(new Map())); // true
 
-console.log(isBlank(new Date("invalid")));  // true
+console.log(isBlank(new Date("invalid"))); // true
 
-console.log(isBlank("Sudhir"));             // false
-console.log(isBlank(100));                  // false
-console.log(isBlank(true));                 // false
-console.log(isBlank([1, 2]));               // false
-console.log(isBlank({ name: "Sudhir" }));   // false
+console.log(isBlank("Sudhir")); // false
+console.log(isBlank(100)); // false
+console.log(isBlank(true)); // false
+console.log(isBlank([1, 2])); // false
+console.log(isBlank({ name: "Sudhir" })); // false
 
-console.log(isBlank(new Date()));           // false
-console.log(isBlank(/abc/));                // false
-console.log(isBlank(new Set([1])));         // false
-console.log(isBlank(new Map([["a", 1]])));  // false
+console.log(isBlank(new Date())); // false
+console.log(isBlank(/abc/)); // false
+console.log(isBlank(new Set([1]))); // false
+console.log(isBlank(new Map([["a", 1]]))); // false
 ```
 
 ## **4. Important interview edge cases**
@@ -517,7 +514,7 @@ These are particularly useful for senior JavaScript interviews.
 const obj1 = {};
 
 const obj2 = {
-  name: undefined
+  name: undefined,
 };
 
 console.log(Object.keys(obj1).length); // 0
@@ -531,7 +528,7 @@ Therefore, `isBlank(obj2)` returns `false`.
 ### **Important: Empty array versus array containing undefined**
 
 ```javascript
-console.log(isBlank([]));          // true
+console.log(isBlank([])); // true
 console.log(isBlank([undefined])); // false
 ```
 
@@ -541,7 +538,7 @@ An array's `length` determines whether it is empty, not whether its elements con
 
 Imagine a form submission where you want to validate user input.
 
-```jsx
+```js
 function UserForm() {
   const [name, setName] = React.useState("");
 
@@ -556,14 +553,9 @@ function UserForm() {
 
   return (
     <div>
-      <input
-        value={name}
-        onChange={event => setName(event.target.value)}
-      />
+      <input value={name} onChange={(event) => setName(event.target.value)} />
 
-      <button onClick={handleSubmit}>
-        Submit
-      </button>
+      <button onClick={handleSubmit}>Submit</button>
     </div>
   );
 }
@@ -609,7 +601,7 @@ These eight questions test your understanding of JavaScript type checking, truth
 console.log(Boolean([])); // true
 console.log(Boolean({})); // true
 console.log(Boolean([1])); // true
-console.log(Boolean(""));  // false
+console.log(Boolean("")); // false
 ```
 
 JavaScript does not check whether an array contains elements when converting it to Boolean.
@@ -660,12 +652,12 @@ if (products.length > 0) {
 ```javascript
 const user = {
   name: "Sudhir",
-  age: 30
+  age: 30,
 };
 
 Object.defineProperty(user, "salary", {
   value: 50000,
-  enumerable: false
+  enumerable: false,
 });
 
 console.log(Object.keys(user));
@@ -674,7 +666,7 @@ console.log(Object.keys(user));
 Output:
 
 ```javascript
-["name", "age"]
+["name", "age"];
 ```
 
 But:
@@ -686,7 +678,7 @@ console.log(Object.getOwnPropertyNames(user));
 Output:
 
 ```javascript
-["name", "age", "salary"]
+["name", "age", "salary"];
 ```
 
 Why?
@@ -730,7 +722,7 @@ Compare:
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 console.log(Object.keys(user));
@@ -745,11 +737,10 @@ console.log(Object.keys(date));
 To check whether a Date is valid, use:
 
 ```javascript
-const isInvalidDate = value =>
-  value instanceof Date &&
-  Number.isNaN(value.getTime());
+const isInvalidDate = (value) =>
+  value instanceof Date && Number.isNaN(value.getTime());
 
-console.log(isInvalidDate(new Date())); 
+console.log(isInvalidDate(new Date()));
 // false
 
 console.log(isInvalidDate(new Date("invalid")));
@@ -841,10 +832,10 @@ console.log(name.length); // 0
 All four are falsy:
 
 ```javascript
-console.log(Boolean(null));      // false
+console.log(Boolean(null)); // false
 console.log(Boolean(undefined)); // false
-console.log(Boolean(NaN));       // false
-console.log(Boolean(""));        // false
+console.log(Boolean(NaN)); // false
+console.log(Boolean("")); // false
 ```
 
 But their meanings and types are different.
@@ -860,7 +851,7 @@ const products = [];
 const user = {};
 
 console.log(typeof products); // "object"
-console.log(typeof user);     // "object"
+console.log(typeof user); // "object"
 ```
 
 Both return `"object"`.
@@ -869,7 +860,7 @@ However:
 
 ```javascript
 console.log(Array.isArray(products)); // true
-console.log(Array.isArray(user));     // false
+console.log(Array.isArray(user)); // false
 ```
 
 ### **Why not use **`instanceof Array`**?**
@@ -899,8 +890,8 @@ function isEmpty(value) {
   return false;
 }
 
-console.log(isEmpty([]));  // true
-console.log(isEmpty({}));  // true
+console.log(isEmpty([])); // true
+console.log(isEmpty({})); // true
 console.log(isEmpty([1])); // false
 ```
 
@@ -920,44 +911,38 @@ A plain object is generally an object created using:
 
 ```javascript
 function isPlainObject(value) {
-  if (
-    value === null ||
-    typeof value !== "object"
-  ) {
+  if (value === null || typeof value !== "object") {
     return false;
   }
 
   const prototype = Object.getPrototypeOf(value);
 
-  return (
-    prototype === Object.prototype ||
-    prototype === null
-  );
+  return prototype === Object.prototype || prototype === null;
 }
 ```
 
 ### **Testing**
 
 ```javascript
-console.log(isPlainObject({})); 
+console.log(isPlainObject({}));
 // true
 
-console.log(isPlainObject({ name: "Sudhir" })); 
+console.log(isPlainObject({ name: "Sudhir" }));
 // true
 
-console.log(isPlainObject(new Date())); 
+console.log(isPlainObject(new Date()));
 // false
 
-console.log(isPlainObject(/abc/)); 
+console.log(isPlainObject(/abc/));
 // false
 
-console.log(isPlainObject([])); 
+console.log(isPlainObject([]));
 // false
 
-console.log(isPlainObject(new Map())); 
+console.log(isPlainObject(new Map()));
 // false
 
-console.log(isPlainObject(Object.create(null))); 
+console.log(isPlainObject(Object.create(null)));
 // true
 ```
 
@@ -966,11 +951,11 @@ console.log(isPlainObject(Object.create(null)));
 Because it returns `"object"` for many different values:
 
 ```javascript
-console.log(typeof {});           // object
-console.log(typeof []);           // object
-console.log(typeof new Date());   // object
-console.log(typeof /abc/);        // object
-console.log(typeof null);         // object
+console.log(typeof {}); // object
+console.log(typeof []); // object
+console.log(typeof new Date()); // object
+console.log(typeof /abc/); // object
+console.log(typeof null); // object
 ```
 
 The prototype check helps distinguish ordinary objects from built-in object types.
@@ -986,13 +971,13 @@ The prototype check helps distinguish ordinary objects from built-in object type
 This checks whether the value is either `null` or `undefined`.
 
 ```javascript
-console.log(null == null);      // true
+console.log(null == null); // true
 console.log(undefined == null); // true
 
-console.log(0 == null);         // false
-console.log(false == null);     // false
-console.log("" == null);        // false
-console.log(NaN == null);       // false
+console.log(0 == null); // false
+console.log(false == null); // false
+console.log("" == null); // false
+console.log(NaN == null); // false
 ```
 
 ### **B. **`!value`
@@ -1000,12 +985,12 @@ console.log(NaN == null);       // false
 This checks whether the value is falsy.
 
 ```javascript
-console.log(!null);      // true
+console.log(!null); // true
 console.log(!undefined); // true
-console.log(!0);         // true
-console.log(!false);     // true
-console.log(!"");        // true
-console.log(!NaN);       // true
+console.log(!0); // true
+console.log(!false); // true
+console.log(!""); // true
+console.log(!NaN); // true
 ```
 
 ### **Comparison**
@@ -1097,10 +1082,7 @@ function isBlank(value) {
   if (typeof value === "object") {
     const prototype = Object.getPrototypeOf(value);
 
-    if (
-      prototype === Object.prototype ||
-      prototype === null
-    ) {
+    if (prototype === Object.prototype || prototype === null) {
       return Object.keys(value).length === 0;
     }
   }
@@ -1112,18 +1094,18 @@ function isBlank(value) {
 ### **Test the modified implementation**
 
 ```javascript
-console.log(isBlank(null));       // true
-console.log(isBlank(undefined));  // true
+console.log(isBlank(null)); // true
+console.log(isBlank(undefined)); // true
 
-console.log(isBlank(0));          // false
-console.log(isBlank(false));      // false
-console.log(isBlank(NaN));        // false
+console.log(isBlank(0)); // false
+console.log(isBlank(false)); // false
+console.log(isBlank(NaN)); // false
 
-console.log(isBlank(""));         // true
-console.log(isBlank("   "));      // true
+console.log(isBlank("")); // true
+console.log(isBlank("   ")); // true
 
-console.log(isBlank([]));         // true
-console.log(isBlank({}));         // true
+console.log(isBlank([])); // true
+console.log(isBlank({})); // true
 
 console.log(isBlank(new Date())); // false
 ```
@@ -1132,11 +1114,11 @@ Notice the important difference:
 
 ```javascript
 // Original behavior
-isBlank(0);     // true
+isBlank(0); // true
 isBlank(false); // true
 
 // Modified behavior
-isBlank(0);     // false
+isBlank(0); // false
 isBlank(false); // false
 ```
 
@@ -1231,4 +1213,4 @@ Number('Hello') produces NaN, and Number.isNaN() detects it.
 
 Retry quiz
 
-**Senior interview tip:** Don't just memorize JavaScript outputs. Explain *why* the language behaves that way, and distinguish technical emptiness from business-level validity. That distinction is what makes an answer stronger in a senior developer interview.
+**Senior interview tip:** Don't just memorize JavaScript outputs. Explain _why_ the language behaves that way, and distinguish technical emptiness from business-level validity. That distinction is what makes an answer stronger in a senior developer interview.

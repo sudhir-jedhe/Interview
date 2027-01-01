@@ -1,6 +1,6 @@
 # Route-Level Code Splitting
 
-```jsx
+```js
 const Home = React.lazy(() => import("./routes/Home"));
 const About = React.lazy(() => import("./routes/About"));
 

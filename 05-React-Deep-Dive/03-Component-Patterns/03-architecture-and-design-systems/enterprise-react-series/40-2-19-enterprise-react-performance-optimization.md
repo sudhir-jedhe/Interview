@@ -32,7 +32,7 @@ A render means React calls the component to calculate its next UI. It does not n
 
 ### **Example: Unnecessary child rendering**
 
-```jsx
+```js
 import { useState } from "react";
 
 function Parent() {
@@ -40,9 +40,7 @@ function Parent() {
 
   return (
     <div>
-      <button onClick={() => setCount(count + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
 
       <Child />
     </div>
@@ -62,7 +60,7 @@ If `Child` is expensive to render, this may affect performance.
 
 ### **Solution: React.memo**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function Parent() {
@@ -70,9 +68,7 @@ function Parent() {
 
   return (
     <div>
-      <button onClick={() => setCount(count + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
 
       <Child />
     </div>
@@ -107,9 +103,7 @@ It can prevent unnecessary re-renders when:
 ```js
 import React from "react";
 
-const InvestmentCard = React.memo(function InvestmentCard({
-  investment
-}) {
+const InvestmentCard = React.memo(function InvestmentCard({ investment }) {
   console.log("InvestmentCard rendered");
 
   return (
@@ -125,21 +119,19 @@ export default InvestmentCard;
 
 Parent:
 
-```jsx
+```js
 function InvestmentDashboard() {
   const [count, setCount] = useState(0);
 
   const investment = {
     id: 1,
     name: "Mutual Fund",
-    value: 50000
+    value: 50000,
   };
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Update: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Update: {count}</button>
 
       <InvestmentCard investment={investment} />
     </>
@@ -155,21 +147,22 @@ React.memo compares object references, so it sees a changed prop and renders the
 
 ### **Solution: useMemo**
 
-```jsx
+```js
 function InvestmentDashboard() {
   const [count, setCount] = useState(0);
 
-  const investment = useMemo(() => ({
-    id: 1,
-    name: "Mutual Fund",
-    value: 50000
-  }), []);
+  const investment = useMemo(
+    () => ({
+      id: 1,
+      name: "Mutual Fund",
+      value: 50000,
+    }),
+    [],
+  );
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Update: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Update: {count}</button>
 
       <InvestmentCard investment={investment} />
     </>
@@ -208,20 +201,18 @@ Suppose a dashboard contains thousands of investment records, and we need to cal
 
 **Without useMemo:**
 
-```jsx
+```js
 function InvestmentDashboard({ investments }) {
   const [count, setCount] = useState(0);
 
   const totalInvestment = investments.reduce(
     (total, investment) => total + investment.amount,
-    0
+    0,
   );
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
 
       <h2>Total: {totalInvestment}</h2>
     </>
@@ -233,7 +224,7 @@ Every time the component renders, the calculation runs again.
 
 **With useMemo:**
 
-```jsx
+```js
 import { useMemo, useState } from "react";
 
 function InvestmentDashboard({ investments }) {
@@ -244,15 +235,13 @@ function InvestmentDashboard({ investments }) {
 
     return investments.reduce(
       (total, investment) => total + investment.amount,
-      0
+      0,
     );
   }, [investments]);
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
 
       <h2>Total: {totalInvestment}</h2>
     </>
@@ -285,7 +274,7 @@ means the cached value can be reused across renders of that component instance, 
 ```js
 const fullName = useMemo(
   () => firstName + " " + lastName,
-  [firstName, lastName]
+  [firstName, lastName],
 );
 ```
 
@@ -307,7 +296,7 @@ It is especially useful when passing callbacks to memoized child components or u
 
 ### **Problem: Function reference changes**
 
-```jsx
+```js
 function InvestmentDashboard() {
   const [count, setCount] = useState(0);
 
@@ -317,9 +306,7 @@ function InvestmentDashboard() {
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
 
       <InvestmentButton onClick={handleInvestmentClick} />
     </>
@@ -333,19 +320,13 @@ If `InvestmentButton` is wrapped in `React.memo`, its props still appear changed
 
 ### **Solution: useCallback**
 
-```jsx
+```js
 import React, { useCallback, useState } from "react";
 
-const InvestmentButton = React.memo(function InvestmentButton({
-  onClick
-}) {
+const InvestmentButton = React.memo(function InvestmentButton({ onClick }) {
   console.log("InvestmentButton rendered");
 
-  return (
-    <button onClick={onClick}>
-      View Investment
-    </button>
-  );
+  return <button onClick={onClick}>View Investment</button>;
 });
 
 function InvestmentDashboard() {
@@ -357,9 +338,7 @@ function InvestmentDashboard() {
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
 
       <InvestmentButton onClick={handleInvestmentClick} />
     </>
@@ -395,7 +374,7 @@ Or use a functional state update when calculating the next state:
 
 ```js
 const increment = useCallback(() => {
-  setAmount(previous => previous + 1000);
+  setAmount((previous) => previous + 1000);
 }, []);
 ```
 
@@ -460,12 +439,10 @@ const TaxPlanningPage = import("./TaxPlanningPage");
 
 In React, combine dynamic imports with `React.lazy` and `Suspense` to load a component when it is first rendered.
 
-```jsx
+```js
 import React, { lazy, Suspense } from "react";
 
-const TaxPlanningPage = lazy(
-  () => import("./TaxPlanningPage")
-);
+const TaxPlanningPage = lazy(() => import("./TaxPlanningPage"));
 
 function App() {
   return (
@@ -497,12 +474,10 @@ In React, lazy loading is commonly used with `React.lazy()` for components.
 
 ### **Example: Lazy-load a reports page**
 
-```jsx
+```js
 import React, { lazy, Suspense } from "react";
 
-const ReportsPage = lazy(
-  () => import("./features/reports/ReportsPage")
-);
+const ReportsPage = lazy(() => import("./features/reports/ReportsPage"));
 
 function App() {
   return (
@@ -515,7 +490,7 @@ function App() {
 
 ### **Lazy loading with React Router**
 
-```jsx
+```js
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 
@@ -577,10 +552,8 @@ Without virtualization:
 function TransactionList({ transactions }) {
   return (
     <div>
-      {transactions.map(transaction => (
-        <div key={transaction.id}>
-          {transaction.description}
-        </div>
+      {transactions.map((transaction) => (
+        <div key={transaction.id}>{transaction.description}</div>
       ))}
     </div>
   );
@@ -609,7 +582,7 @@ Libraries such as `react-window` and TanStack Virtual can render only the visibl
 
 For the following example, use the `FixedSizeList` API from `react-window` v1.
 
-```jsx
+```js
 import { FixedSizeList } from "react-window";
 
 function TransactionRow({ index, style, data }) {
@@ -727,7 +700,7 @@ export function calculateInvestment(amount) {
 }
 
 export function calculateLoan(amount) {
-  return amount * 0.10;
+  return amount * 0.1;
 }
 ```
 
@@ -816,4 +789,3 @@ Good: ≤ 200 ms
 Poor: > 500 ms
 
 **CLS – Visual stability**
-

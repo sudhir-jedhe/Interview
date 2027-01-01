@@ -1,11 +1,11 @@
 # How Is This Different From Question 3, and What Does It Log?
 
-```jsx
+```js
 function Clock() {
   const [count, setCount] = React.useState(0);
   React.useEffect(() => {
     const id = setInterval(() => {
-      setCount(c => c + 1);
+      setCount((c) => c + 1);
     }, 1000);
     return () => clearInterval(id);
   }, []);

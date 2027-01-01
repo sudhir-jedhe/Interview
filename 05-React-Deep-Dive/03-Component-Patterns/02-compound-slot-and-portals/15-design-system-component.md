@@ -21,9 +21,9 @@ Every core design system component should implement five foundational patterns:
 
 To make styling variants and polymorphic slots effortless, modern design systems rely on two industry-standard micro-libraries:
 
-* **`cva` (Class Variance Authority):** Clean, type-safe management of component variants and sizes without massive `if/else` conditions.
-* **`clsx` / `tailwind-merge`:** Safe merging of default internal tailwind classes with custom user-supplied `className` props.
-* **`@radix-ui/react-slot`:** Implements the `asChild` pattern so components can swap their underlying rendered element while keeping styles intact.
+- **`cva` (Class Variance Authority):** Clean, type-safe management of component variants and sizes without massive `if/else` conditions.
+- **`clsx` / `tailwind-merge`:** Safe merging of default internal tailwind classes with custom user-supplied `className` props.
+- **`@radix-ui/react-slot`:** Implements the `asChild` pattern so components can swap their underlying rendered element while keeping styles intact.
 
 ```bash
 npm install cva clsx tailwind-merge @radix-ui/react-slot
@@ -40,13 +40,12 @@ Create a `cn` helper function to safely resolve CSS class collisions:
 
 ```typescript
 // src/utils/cn.ts
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
 ```
 
 ---
@@ -57,42 +56,46 @@ Define design tokens, variants, sizes, and default properties cleanly:
 
 ```typescript
 // src/components/Button/Button.variants.ts
-import { cva, type VariantProps } from 'cva';
+import { cva, type VariantProps } from "cva";
 
 export const buttonVariants = cva(
   // Base classes applied to every button variant
-  'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+  "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        primary: 'bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-600',
-        secondary: 'bg-gray-100 text-gray-900 hover:bg-gray-200 focus-visible:ring-gray-500',
-        outline: 'border border-gray-300 bg-transparent hover:bg-gray-50 text-gray-700 focus-visible:ring-gray-500',
-        danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600',
-        ghost: 'bg-transparent hover:bg-gray-100 text-gray-700 focus-visible:ring-gray-500',
+        primary:
+          "bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-600",
+        secondary:
+          "bg-gray-100 text-gray-900 hover:bg-gray-200 focus-visible:ring-gray-500",
+        outline:
+          "border border-gray-300 bg-transparent hover:bg-gray-50 text-gray-700 focus-visible:ring-gray-500",
+        danger:
+          "bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600",
+        ghost:
+          "bg-transparent hover:bg-gray-100 text-gray-700 focus-visible:ring-gray-500",
       },
       size: {
-        sm: 'h-8 px-3 text-xs',
-        md: 'h-10 px-4 text-sm',
-        lg: 'h-12 px-6 text-base',
-        icon: 'h-10 w-10 p-0',
+        sm: "h-8 px-3 text-xs",
+        md: "h-10 px-4 text-sm",
+        lg: "h-12 px-6 text-base",
+        icon: "h-10 w-10 p-0",
       },
       fullWidth: {
-        true: 'w-full',
-        false: '',
+        true: "w-full",
+        false: "",
       },
     },
     // Default variants if omitted by consumer
     defaultVariants: {
-      variant: 'primary',
-      size: 'md',
+      variant: "primary",
+      size: "md",
       fullWidth: false,
     },
-  }
+  },
 );
 
 export type ButtonVariantProps = VariantProps<typeof buttonVariants>;
-
 ```
 
 ---
@@ -101,7 +104,7 @@ export type ButtonVariantProps = VariantProps<typeof buttonVariants>;
 
 Build the component with `forwardRef`, polymorphic `Slot` support, and dynamic prop inheritance:
 
-```tsx
+```js
 // src/components/Button/Button.tsx
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
@@ -192,9 +195,8 @@ Export component primitives explicitly so consumers import from `@design-system/
 
 ```typescript
 // src/components/Button/index.ts
-export { Button, type ButtonProps } from './Button';
-export { buttonVariants, type ButtonVariantProps } from './Button.variants';
-
+export { Button, type ButtonProps } from "./Button";
+export { buttonVariants, type ButtonVariantProps } from "./Button.variants";
 ```
 
 ---
@@ -203,14 +205,14 @@ export { buttonVariants, type ButtonVariantProps } from './Button.variants';
 
 ### Usage A: Standard Button Usages
 
-```tsx
-import { Button } from '@design-system/ui';
+```js
+import { Button } from "@design-system/ui";
 
 export function Example() {
   return (
     <div className="flex gap-4">
       {/* Primary Small Button */}
-      <Button variant="primary" size="sm" onClick={() => alert('Clicked!')}>
+      <Button variant="primary" size="sm" onClick={() => alert("Clicked!")}>
         Save Changes
       </Button>
 
@@ -221,15 +223,14 @@ export function Example() {
     </div>
   );
 }
-
 ```
 
 ### Usage B: Polymorphic Link Usage (`asChild`)
 
 When rendered as a link, setting `asChild={true}` transfers button styles and focus rings to the child `<a href="...">` without producing invalid nesting like `<button><a>...</a></button>`:
 
-```tsx
-import { Button } from '@design-system/ui';
+```js
+import { Button } from "@design-system/ui";
 
 export function NavigationExample() {
   return (
@@ -238,7 +239,6 @@ export function NavigationExample() {
     </Button>
   );
 }
-
 ```
 
 ---

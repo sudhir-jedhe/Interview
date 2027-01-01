@@ -4,9 +4,9 @@ You're building a product search box that calls a search API on every keystroke,
 
 **Approach:** Debounce the search trigger so the API call only fires after the user pauses typing, using a `useEffect` whose cleanup cancels the pending timeout on every keystroke:
 
-```jsx
+```js
 function ProductSearch() {
-  const [query, setQuery] = React.useState('');
+  const [query, setQuery] = React.useState("");
   const [results, setResults] = React.useState([]);
 
   React.useEffect(() => {
@@ -23,8 +23,16 @@ function ProductSearch() {
 
   return (
     <>
-      <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search products…" />
-      <ul>{results.map(r => <li key={r.id}>{r.name}</li>)}</ul>
+      <input
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search products…"
+      />
+      <ul>
+        {results.map((r) => (
+          <li key={r.id}>{r.name}</li>
+        ))}
+      </ul>
     </>
   );
 }

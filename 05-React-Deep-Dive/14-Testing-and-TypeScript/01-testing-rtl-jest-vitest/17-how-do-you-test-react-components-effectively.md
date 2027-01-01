@@ -6,19 +6,19 @@ Here is the modern industry-standard approach using **React Testing Library (RTL
 
 ## 1. The Core Philosophy: Test Behavior, Not Implementation
 
-> *"The more your tests resemble the way your software is used, the more confidence they can give you."* — Kent C. Dodds
+> _"The more your tests resemble the way your software is used, the more confidence they can give you."_ — Kent C. Dodds
 
 ### What to Avoid
 
-* ❌ **Testing internal state directly:** Don't test `component.state.isOpen`.
-* ❌ **Testing component methods:** Don't call `instance.handleClick()` manually.
-* ❌ **Testing third-party implementation details:** Don't assert that CSS class names or internal wrapper `<div>`s exist unless they impact accessibility or user interaction.
+- ❌ **Testing internal state directly:** Don't test `component.state.isOpen`.
+- ❌ **Testing component methods:** Don't call `instance.handleClick()` manually.
+- ❌ **Testing third-party implementation details:** Don't assert that CSS class names or internal wrapper `<div>`s exist unless they impact accessibility or user interaction.
 
 ### What to Focus On
 
-* ✅ **User Interactions:** Can the user fill out an input, click a submit button, and see a success message?
-* ✅ **Accessibility (A11y):** Can users navigate via keyboard or screen readers?
-* ✅ **Conditional UI States:** Does the screen properly display loading indicators, error banners, or empty states?
+- ✅ **User Interactions:** Can the user fill out an input, click a submit button, and see a success message?
+- ✅ **Accessibility (A11y):** Can users navigate via keyboard or screen readers?
+- ✅ **Conditional UI States:** Does the screen properly display loading indicators, error banners, or empty states?
 
 ---
 
@@ -39,16 +39,14 @@ React Testing Library provides several ways to find elements on the page. Always
 
 1. **`getByRole` (Highest Priority):** Queries elements by their accessible ARIA role (`button`, `heading`, `textbox`, `checkbox`).
 
-```tsx
-screen.getByRole('button', { name: /submit/i });
-
+```js
+screen.getByRole("button", { name: /submit/i });
 ```
 
 1. **`getByLabelText`:** Great for form inputs.
 
-```tsx
+```js
 screen.getByLabelText(/email address/i);
-
 ```
 
 1. **`getByPlaceholderText` / `getByText`:** Useful for non-interactive elements like paragraphs or headings.
@@ -62,7 +60,7 @@ Here is a complete, real-world example testing a `LoginForm` component using Rea
 
 ### Component (`LoginForm.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 export function LoginForm({ onSubmit }: { onSubmit: (email: string) => Promise<void> }) {
@@ -106,14 +104,14 @@ export function LoginForm({ onSubmit }: { onSubmit: (email: string) => Promise<v
 
 ### Test File (`LoginForm.test.tsx`)
 
-```tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, it, expect, vi } from 'vitest';
-import { LoginForm } from './LoginForm';
+```js
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, it, expect, vi } from "vitest";
+import { LoginForm } from "./LoginForm";
 
-describe('LoginForm', () => {
-  it('submits user credentials successfully', async () => {
+describe("LoginForm", () => {
+  it("submits user credentials successfully", async () => {
     // 1. Setup userEvent instance
     const user = userEvent.setup();
     const mockOnSubmit = vi.fn().mockResolvedValue(undefined);
@@ -123,32 +121,34 @@ describe('LoginForm', () => {
 
     // 3. Select DOM elements
     const emailInput = screen.getByLabelText(/email address/i);
-    const submitButton = screen.getByRole('button', { name: /log in/i });
+    const submitButton = screen.getByRole("button", { name: /log in/i });
 
     // 4. Perform user actions
-    await user.type(emailInput, 'user@example.com');
+    await user.type(emailInput, "user@example.com");
     await user.click(submitButton);
 
     // 5. Assert expected behavior
-    expect(mockOnSubmit).toHaveBeenCalledWith('user@example.com');
+    expect(mockOnSubmit).toHaveBeenCalledWith("user@example.com");
     expect(mockOnSubmit).toHaveBeenCalledTimes(1);
   });
 
-  it('displays an error message when submission fails', async () => {
+  it("displays an error message when submission fails", async () => {
     const user = userEvent.setup();
-    const mockOnSubmit = vi.fn().mockRejectedValue(new Error('Server Error'));
+    const mockOnSubmit = vi.fn().mockRejectedValue(new Error("Server Error"));
 
     render(<LoginForm onSubmit={mockOnSubmit} />);
 
-    await user.type(screen.getByLabelText(/email address/i), 'fail@example.com');
-    await user.click(screen.getByRole('button', { name: /log in/i }));
+    await user.type(
+      screen.getByLabelText(/email address/i),
+      "fail@example.com",
+    );
+    await user.click(screen.getByRole("button", { name: /log in/i }));
 
     // Async query waiting for DOM update
-    const errorMessage = await screen.findByRole('alert');
-    expect(errorMessage).toHaveTextContent('Failed to log in.');
+    const errorMessage = await screen.findByRole("alert");
+    expect(errorMessage).toHaveTextContent("Failed to log in.");
   });
 });
-
 ```
 
 ---
@@ -178,8 +178,8 @@ A balanced testing suite follows three main layers:
 
 ## 6. Summary Checklist for Effective React Testing
 
-* **Use `userEvent` over `fireEvent`:** `userEvent` simulates focus, keypresses, and click sequences accurately.
-* **Avoid `container.querySelector`:** Stick to `screen.getByRole` or `screen.getByLabelText` to encourage accessible markup.
-* **Use `findBy*` queries for async elements:** Use `await screen.findByText(...)` when waiting for elements to appear after network requests or state transitions.
-* **Mock network calls with MSW:** Don't mock global `fetch` manually; use Mock Service Worker to intercept requests cleanly at the network boundary.
-* **Wrap with Providers in Tests:** If components depend on Contexts (e.g., Theme, Auth, React Query), create a custom `render` wrapper that automatically wraps components with necessary providers.
+- **Use `userEvent` over `fireEvent`:** `userEvent` simulates focus, keypresses, and click sequences accurately.
+- **Avoid `container.querySelector`:** Stick to `screen.getByRole` or `screen.getByLabelText` to encourage accessible markup.
+- **Use `findBy*` queries for async elements:** Use `await screen.findByText(...)` when waiting for elements to appear after network requests or state transitions.
+- **Mock network calls with MSW:** Don't mock global `fetch` manually; use Mock Service Worker to intercept requests cleanly at the network boundary.
+- **Wrap with Providers in Tests:** If components depend on Contexts (e.g., Theme, Auth, React Query), create a custom `render` wrapper that automatically wraps components with necessary providers.

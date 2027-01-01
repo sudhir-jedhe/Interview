@@ -1,6 +1,6 @@
 # What's Logged, and How Many Renders Happen?
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 

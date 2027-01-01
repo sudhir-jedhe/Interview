@@ -18,7 +18,7 @@ npm install @reduxjs/toolkit react-redux redux-persist
 You need to wrap your root reducer (or specific feature reducers) with `persistReducer` and configure RTK's middleware to ignore non-serializable actions dispatched internally by `redux-persist`.
 
 ```javascript
-import { configureStore, combineReducers } from '@reduxjs/toolkit';
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import {
   persistStore,
   persistReducer,
@@ -28,16 +28,16 @@ import {
   PERSIST,
   PURGE,
   REGISTER,
-} from 'redux-persist';
-import storage from 'redux-persist/lib/storage'; // Defaults to localStorage for web
-import authReducer from '../features/auth/authSlice';
-import cartReducer from '../features/cart/cartSlice';
+} from "redux-persist";
+import storage from "redux-persist/lib/storage"; // Defaults to localStorage for web
+import authReducer from "../features/auth/authSlice";
+import cartReducer from "../features/cart/cartSlice";
 
 // 1. Configure Persistence Settings
 const persistConfig = {
-  key: 'root', // Key in localStorage
-  storage,    // Storage engine (localStorage)
-  whitelist: ['auth', 'cart'], // Only persist these slices (optional)
+  key: "root", // Key in localStorage
+  storage, // Storage engine (localStorage)
+  whitelist: ["auth", "cart"], // Only persist these slices (optional)
   // blacklist: ['search'],    // Exclude specific slices from persisting (optional)
 };
 
@@ -64,7 +64,6 @@ export const store = configureStore({
 
 // 5. Create Persistor Engine
 export const persistor = persistStore(store);
-
 ```
 
 ---
@@ -73,25 +72,27 @@ export const persistor = persistStore(store);
 
 The `<PersistGate>` component delays rendering your app's UI until the persisted state has been retrieved and rehydrated into the Redux store.
 
-```jsx
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { Provider } from 'react-redux';
-import { PersistGate } from 'redux-persist/integration/react';
-import { store, persistor } from './app/store';
-import App from './App';
+```js
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { Provider } from "react-redux";
+import { PersistGate } from "redux-persist/integration/react";
+import { store, persistor } from "./app/store";
+import App from "./App";
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Provider store={store}>
       {/* PersistGate delays rendering until rehydration is complete */}
-      <PersistGate loading={<div>Loading saved session...</div>} persistor={persistor}>
+      <PersistGate
+        loading={<div>Loading saved session...</div>}
+        persistor={persistor}
+      >
         <App />
       </PersistGate>
     </Provider>
-  </React.StrictMode>
+  </React.StrictMode>,
 );
-
 ```
 
 ---
@@ -101,7 +102,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 Notice how your reducers **no longer need any `localStorage.setItem` or `getItem` calls**. Redux Toolkit manages normal state updates, and `redux-persist` handles synchronization in the background.
 
 ```javascript
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   user: null,
@@ -110,7 +111,7 @@ const initialState = {
 };
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     loginSuccess: (state, action) => {
@@ -128,7 +129,6 @@ const authSlice = createSlice({
 
 export const { loginSuccess, logout } = authSlice.actions;
 export default authSlice.reducer;
-
 ```
 
 ---
@@ -138,15 +138,14 @@ export default authSlice.reducer;
 When a user logs out, you may want to completely purge the persisted state from `localStorage`:
 
 ```javascript
-import { persistor } from './app/store';
-import { logout } from './features/auth/authSlice';
+import { persistor } from "./app/store";
+import { logout } from "./features/auth/authSlice";
 
 // Inside your UI Component / Logout Handler
 const handleLogout = () => {
   dispatch(logout());
   persistor.purge(); // Permanently deletes the stored state from localStorage
 };
-
 ```
 
 ---

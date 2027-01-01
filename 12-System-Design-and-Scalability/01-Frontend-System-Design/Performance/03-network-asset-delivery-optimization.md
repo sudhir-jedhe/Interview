@@ -39,8 +39,13 @@ Inform the browser about upcoming network requests before they are explicitly di
 <link rel="dns-prefetch" href="https://cdn.thirdparty.com" />
 
 <!-- Preload high-priority hero image required for Largest Contentful Paint (LCP) -->
-<link rel="preload" href="/images/hero-banner.webp" as="image" type="image/webp" fetchpriority="high" />
-
+<link
+  rel="preload"
+  href="/images/hero-banner.webp"
+  as="image"
+  type="image/webp"
+  fetchpriority="high"
+/>
 ```
 
 ---
@@ -53,18 +58,17 @@ Heavy JavaScript bundles clog the browser’s single-threaded event loop during 
 
 Never ship a monolithic bundle containing your entire application. Divide code by routes or heavy interaction boundaries using dynamic `import()` statements.
 
-```tsx
-import React, { lazy, Suspense } from 'react';
+```js
+import React, { lazy, Suspense } from "react";
 
 // Route-level code splitting
-const AnalyticsDashboard = lazy(() => import('./routes/AnalyticsDashboard'));
+const AnalyticsDashboard = lazy(() => import("./routes/AnalyticsDashboard"));
 
 export const App = () => (
   <Suspense fallback={<div className="skeleton-loader" />}>
     <AnalyticsDashboard />
   </Suspense>
 );
-
 ```
 
 ### B. Tree Shaking & Dead Code Elimination
@@ -87,15 +91,16 @@ Move CPU-intensive tasks (data parsing, image manipulation, cryptographic calcul
 
 ```typescript
 // mainThread.ts
-const worker = new Worker(new URL('./dataProcessor.worker.ts', import.meta.url));
+const worker = new Worker(
+  new URL("./dataProcessor.worker.ts", import.meta.url),
+);
 
 // Send heavy dataset to Web Worker
 worker.postMessage({ rawDataset: largeArray });
 
 worker.onmessage = (event) => {
-  console.log('Processed data returned from background thread:', event.data);
+  console.log("Processed data returned from background thread:", event.data);
 };
-
 ```
 
 ### B. Yielding to the Main Thread (`scheduler.yield()`)
@@ -109,12 +114,11 @@ async function processLargeBatch(items: Array<any>) {
     processItem(items[i]);
 
     // Yield control back to browser event loop every 100 items
-    if (i % 100 === 0 && 'scheduler' in window) {
+    if (i % 100 === 0 && "scheduler" in window) {
       await (window as any).scheduler.yield();
     }
   }
 }
-
 ```
 
 ---
@@ -125,9 +129,9 @@ Manipulating DOM nodes triggers expensive **Reflows (Layout)** and **Repaints**.
 
 ### A. DOM Virtualization for Large Datasets
 
-Rendering thousands of DOM elements degrades performance rapidly. Use list virtualization (`react-window`, `tanstack-virtual`) to render *only* the DOM nodes currently visible inside the viewport.
+Rendering thousands of DOM elements degrades performance rapidly. Use list virtualization (`react-window`, `tanstack-virtual`) to render _only_ the DOM nodes currently visible inside the viewport.
 
-```tsx
+```js
 // Renders only 10 visible items in DOM out of 100,000 total items
 import { FixedSizeList } from 'react-window';
 
@@ -146,8 +150,8 @@ export const VirtualList = ({ items }: { items: string[] }) => (
 
 ### B. CSS GPU Acceleration & Layout Thrashing Prevention
 
-* **Hardware Acceleration:** Animate using CSS properties handled directly by the GPU (`transform`, `opacity`) rather than layout-triggering properties (`top`, `left`, `width`, `height`).
-* **`content-visibility: auto`:** Tells the browser to skip layout and rendering for offscreen elements until the user scrolls near them:
+- **Hardware Acceleration:** Animate using CSS properties handled directly by the GPU (`transform`, `opacity`) rather than layout-triggering properties (`top`, `left`, `width`, `height`).
+- **`content-visibility: auto`:** Tells the browser to skip layout and rendering for offscreen elements until the user scrolls near them:
 
 ```css
 /* Skips rendering offscreen feed cards until visible */
@@ -155,7 +159,6 @@ export const VirtualList = ({ items }: { items: string[] }) => (
   content-visibility: auto;
   contain-intrinsic-size: 1px 300px; /* Placeholder dimensions */
 }
-
 ```
 
 ---

@@ -12,15 +12,15 @@ Both arrays and objects are reference types in JavaScript, but they serve differ
 
 ```javascript
 // Array
-const users = ['Alice', 'Bob', 'John'];
+const users = ["Alice", "Bob", "John"];
 
 console.log(users[0]); // Alice
 
 // Object
 const user = {
-    id: 1,
-    name: 'Alice',
-    age: 25
+  id: 1,
+  name: "Alice",
+  age: 25,
 };
 
 console.log(user.name); // Alice
@@ -53,8 +53,8 @@ The `typeof` operator returns `"object"` for arrays because JavaScript does not 
 Use `Array.isArray()` instead.
 
 ```javascript
-console.log(Array.isArray([]));    // true
-console.log(Array.isArray({}));    // false
+console.log(Array.isArray([])); // true
+console.log(Array.isArray({})); // false
 console.log(Array.isArray("abc")); // false
 ```
 
@@ -66,7 +66,7 @@ Because `instanceof Array` can fail across different JavaScript realms, such as 
 const arr = [];
 
 console.log(arr instanceof Array); // true
-console.log(Array.isArray(arr));   // true
+console.log(Array.isArray(arr)); // true
 ```
 
 `Array.isArray()` is the more reliable general-purpose check.
@@ -159,10 +159,10 @@ const sparse = [10, , 30];
 const dense = [10, undefined, 30];
 
 console.log(sparse.length); // 3
-console.log(dense.length);  // 3
+console.log(dense.length); // 3
 
 console.log(1 in sparse); // false
-console.log(1 in dense);  // true
+console.log(1 in dense); // true
 ```
 
 Both have the same length, but different structures.
@@ -174,8 +174,8 @@ Some array methods skip holes.
 ```javascript
 const arr = [10, , 30];
 
-arr.forEach(value => {
-    console.log(value);
+arr.forEach((value) => {
+  console.log(value);
 });
 ```
 
@@ -213,8 +213,8 @@ Check:
 ```javascript
 console.log(arr.length); // 6
 
-console.log(arr[3]);     // undefined
-console.log(3 in arr);   // false
+console.log(arr[3]); // undefined
+console.log(3 in arr); // false
 ```
 
 Indexes 3 and 4 become holes.
@@ -224,7 +224,7 @@ Indexes 3 and 4 become holes.
 ```javascript
 const arr = [10, 20];
 
-arr.name = 'Numbers';
+arr.name = "Numbers";
 
 console.log(arr.length); // 2
 ```
@@ -246,11 +246,7 @@ console.log(matrix);
 Output:
 
 ```javascript
-[
-    [10],
-    [10],
-    [10]
-]
+[[10], [10], [10]];
 ```
 
 Why?
@@ -265,10 +261,7 @@ console.log(matrix[0] === matrix[1]);
 ### **Correct approach – Array.from()**
 
 ```javascript
-const matrix = Array.from(
-    { length: 3 },
-    () => []
-);
+const matrix = Array.from({ length: 3 }, () => []);
 
 matrix[0].push(10);
 
@@ -289,10 +282,7 @@ console.log(matrix[0] === matrix[1]);
 const rows = 3;
 const cols = 3;
 
-const matrix = Array.from(
-    { length: rows },
-    () => Array(cols).fill(0)
-);
+const matrix = Array.from({ length: rows }, () => Array(cols).fill(0));
 
 console.log(matrix);
 ```
@@ -301,10 +291,10 @@ Output:
 
 ```javascript
 [
-    [0, 0, 0],
-    [0, 0, 0],
-    [0, 0, 0]
-]
+  [0, 0, 0],
+  [0, 0, 0],
+  [0, 0, 0],
+];
 ```
 
 **Interview takeaway:** Use a factory function when creating arrays of objects, arrays, or other mutable reference values.
@@ -317,13 +307,13 @@ A shallow copy creates a new outer array, but nested objects and arrays retain t
 
 ```javascript
 const original = [
-    { id: 1, name: 'Alice' },
-    { id: 2, name: 'Bob' }
+  { id: 1, name: "Alice" },
+  { id: 2, name: "Bob" },
 ];
 
 const copied = [...original];
 
-copied[0].name = 'John';
+copied[0].name = "John";
 
 console.log(original[0].name);
 // John
@@ -347,13 +337,13 @@ For supported structured-cloneable values:
 
 ```javascript
 const original = [
-    { id: 1, name: 'Alice' },
-    { id: 2, name: 'Bob' }
+  { id: 1, name: "Alice" },
+  { id: 2, name: "Bob" },
 ];
 
 const copied = structuredClone(original);
 
-copied[0].name = 'John';
+copied[0].name = "John";
 
 console.log(original[0].name);
 // Alice
@@ -375,12 +365,8 @@ console.log(original[0].name);
 For React state, you usually don't need a deep copy of the entire array. Copy only the levels that change.
 
 ```javascript
-setUsers(previous =>
-    previous.map(user =>
-        user.id === 2
-            ? { ...user, name: 'John' }
-            : user
-    )
+setUsers((previous) =>
+  previous.map((user) => (user.id === 2 ? { ...user, name: "John" } : user)),
 );
 ```
 
@@ -540,19 +526,17 @@ For primitive arrays:
 
 ```javascript
 function areEqual(a, b) {
-    return a.length === b.length &&
-        a.every((value, index) =>
-            Object.is(value, b[index])
-        );
+  return (
+    a.length === b.length &&
+    a.every((value, index) => Object.is(value, b[index]))
+  );
 }
 ```
 
 Example:
 
 ```javascript
-console.log(
-    areEqual([10, 20], [10, 20])
-);
+console.log(areEqual([10, 20], [10, 20]));
 // true
 ```
 
@@ -567,26 +551,21 @@ Both create arrays, but their inputs are handled differently.
 Creates an array from an iterable or array-like object.
 
 ```javascript
-console.log(Array.from('HELLO'));
+console.log(Array.from("HELLO"));
 // ['H', 'E', 'L', 'L', 'O']
 ```
 
 From an array-like object:
 
 ```javascript
-console.log(
-    Array.from({ length: 3 })
-);
+console.log(Array.from({ length: 3 }));
 // [undefined, undefined, undefined]
 ```
 
 With a mapping function:
 
 ```javascript
-const result = Array.from(
-    { length: 5 },
-    (_, index) => index + 1
-);
+const result = Array.from({ length: 5 }, (_, index) => index + 1);
 
 console.log(result);
 // [1, 2, 3, 4, 5]
@@ -616,10 +595,10 @@ console.log(Array.of(1, 2, 3));
 Example:
 
 ```javascript
-console.log(Array.from('ABC'));
+console.log(Array.from("ABC"));
 // ['A', 'B', 'C']
 
-console.log(Array.of('ABC'));
+console.log(Array.of("ABC"));
 // ['ABC']
 ```
 
@@ -630,10 +609,10 @@ console.log(Array.of('ABC'));
 Iterates over enumerable property keys.
 
 ```javascript
-const arr = ['A', 'B', 'C'];
+const arr = ["A", "B", "C"];
 
 for (const key in arr) {
-    console.log(key);
+  console.log(key);
 }
 ```
 
@@ -650,10 +629,10 @@ Output:
 Iterates over values from the array's iterator.
 
 ```javascript
-const arr = ['A', 'B', 'C'];
+const arr = ["A", "B", "C"];
 
 for (const value of arr) {
-    console.log(value);
+  console.log(value);
 }
 ```
 
@@ -679,10 +658,10 @@ C
 ```javascript
 const arr = [10, 20, 30];
 
-arr.name = 'Numbers';
+arr.name = "Numbers";
 
 for (const key in arr) {
-    console.log(key);
+  console.log(key);
 }
 ```
 
@@ -878,45 +857,32 @@ console.log(numbers);
 
 ### **React example**
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function ProductList() {
-    const [products, setProducts] = useState([
-        'Laptop',
-        'Mobile',
-        'Tablet'
-    ]);
+  const [products, setProducts] = useState(["Laptop", "Mobile", "Tablet"]);
 
-    const updateProduct = () => {
-        setProducts(previous =>
-            previous.with(1, 'Smartphone')
-        );
-    };
+  const updateProduct = () => {
+    setProducts((previous) => previous.with(1, "Smartphone"));
+  };
 
-    const sortProducts = () => {
-        setProducts(previous =>
-            previous.toSorted()
-        );
-    };
+  const sortProducts = () => {
+    setProducts((previous) => previous.toSorted());
+  };
 
-    return (
-        <div>
-            {products.map(product => (
-                <p key={product}>{product}</p>
-            ))}
+  return (
+    <div>
+      {products.map((product) => (
+        <p key={product}>{product}</p>
+      ))}
 
-            <button onClick={updateProduct}>
-                Update
-            </button>
+      <button onClick={updateProduct}>Update</button>
 
-            <button onClick={sortProducts}>
-                Sort
-            </button>
-        </div>
-    );
+      <button onClick={sortProducts}>Sort</button>
+    </div>
+  );
 }
 ```
 
 These methods are useful for immutable state updates, but check runtime support when working with older browsers or JavaScript environments.
-

@@ -6,7 +6,7 @@ The standard way to detect when scrolling stops is to trigger a timer every time
 
 ### Reusable Custom Hook: `useScrollStop`
 
-```tsx
+```js
 import { useEffect, useRef } from "react";
 
 /**
@@ -43,7 +43,7 @@ export function useScrollStop(callback: () => void, delay = 150) {
 
 ### Usage Component Example
 
-```tsx
+```js
 import React, { useState } from "react";
 import { useScrollStop } from "./useScrollStop";
 
@@ -84,4 +84,3 @@ export function ScrollContainer() {
 ```
 
 ---
-

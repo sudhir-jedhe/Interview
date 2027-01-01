@@ -1,4 +1,4 @@
-```jsx
+```js
 import "./CalendarViewer.css";
 import React, { useState } from "react";
 
@@ -179,8 +179,7 @@ Let's implement a reusable calendar with these features:
 
 ### **CalendarViewer.jsx**
 
-```jsx
-
+```js
 import React, { useMemo, useState } from "react";
 import "./CalendarViewer.css";
 
@@ -210,38 +209,27 @@ const CalendarViewer = ({
   locale = "en-US",
 }) => {
   const [currentDate, setCurrentDate] = useState(
-    () =>
-      new Date(
-        initialDate.getFullYear(),
-        initialDate.getMonth(),
-        1
-      )
+    () => new Date(initialDate.getFullYear(), initialDate.getMonth(), 1),
   );
 
-  const [selectedDate, setSelectedDate] = useState(
-    () => getDateKey(initialDate)
+  const [selectedDate, setSelectedDate] = useState(() =>
+    getDateKey(initialDate),
   );
 
   const todayKey = getDateKey(new Date());
 
   // Month navigation
   const handlePrevMonth = () => {
-    setCurrentDate((previous) =>
-      new Date(
-        previous.getFullYear(),
-        previous.getMonth() - 1,
-        1
-      )
+    setCurrentDate(
+      (previous) =>
+        new Date(previous.getFullYear(), previous.getMonth() - 1, 1),
     );
   };
 
   const handleNextMonth = () => {
-    setCurrentDate((previous) =>
-      new Date(
-        previous.getFullYear(),
-        previous.getMonth() + 1,
-        1
-      )
+    setCurrentDate(
+      (previous) =>
+        new Date(previous.getFullYear(), previous.getMonth() + 1, 1),
     );
   };
 
@@ -252,8 +240,7 @@ const CalendarViewer = ({
 
     const firstDay = new Date(year, month, 1).getDay();
 
-    const offset =
-      (firstDay - weekStartsOn + 7) % 7;
+    const offset = (firstDay - weekStartsOn + 7) % 7;
 
     const startDate = new Date(year, month, 1 - offset);
 
@@ -262,7 +249,7 @@ const CalendarViewer = ({
       const date = new Date(
         startDate.getFullYear(),
         startDate.getMonth(),
-        startDate.getDate() + index
+        startDate.getDate() + index,
       );
 
       return {
@@ -289,7 +276,7 @@ const CalendarViewer = ({
         month: "long",
         year: "numeric",
       }).format(currentDate),
-    [currentDate, locale]
+    [currentDate, locale],
   );
 
   // Localized weekday headings
@@ -310,9 +297,7 @@ const CalendarViewer = ({
 
     // If a date from an adjacent month is selected,
     // navigate to that month.
-    setCurrentDate(
-      new Date(date.getFullYear(), date.getMonth(), 1)
-    );
+    setCurrentDate(new Date(date.getFullYear(), date.getMonth(), 1));
 
     onDateSelect?.(date);
   };
@@ -330,21 +315,14 @@ const CalendarViewer = ({
 
         <h2 aria-live="polite">{monthLabel}</h2>
 
-        <button
-          type="button"
-          onClick={handleNextMonth}
-          aria-label="Next month"
-        >
+        <button type="button" onClick={handleNextMonth} aria-label="Next month">
           &#8250;
         </button>
       </div>
 
       <div className="calendar-grid">
         {weekdays.map((day, index) => (
-          <div
-            className="weekday"
-            key={`${day}-${index}`}
-          >
+          <div className="weekday" key={`${day}-${index}`}>
             {day}
           </div>
         ))}
@@ -375,10 +353,7 @@ const CalendarViewer = ({
               <span>{item.day}</span>
 
               {eventCount > 0 && (
-                <span
-                  className="event-indicator"
-                  aria-hidden="true"
-                >
+                <span className="event-indicator" aria-hidden="true">
                   {eventCount}
                 </span>
               )}
@@ -391,13 +366,11 @@ const CalendarViewer = ({
 };
 
 export default CalendarViewer;
-
 ```
 
 ### **CalendarViewer.css**
 
 ```css
-
 .calendar-viewer {
   width: 320px;
   padding: 12px;
@@ -491,7 +464,6 @@ export default CalendarViewer;
 .selected .event-indicator {
   color: white;
 }
-
 ```
 
 ## **3. Usage example**
@@ -577,12 +549,8 @@ This makes the calculation work for both Sunday-first and Monday-first calendars
 **D. Navigate between months**
 
 ```javascript
-setCurrentDate((previous) =>
-  new Date(
-    previous.getFullYear(),
-    previous.getMonth() + 1,
-    1
-  )
+setCurrentDate(
+  (previous) => new Date(previous.getFullYear(), previous.getMonth() + 1, 1),
 );
 ```
 
@@ -687,23 +655,24 @@ Your production considerations are correct. The important next step is to turn t
 
 Instead of allowing all 42 date buttons into the tab sequence, only the focused date should have `tabIndex={0}`.
 
-```jsx
-{calendarDays.map((date) => {
-  const isFocused =
-    date.toDateString() === focusedDate.toDateString();
+```js
+{
+  calendarDays.map((date) => {
+    const isFocused = date.toDateString() === focusedDate.toDateString();
 
-  return (
-    <button
-      key={date.toISOString()}
-      tabIndex={isFocused ? 0 : -1}
-      onFocus={() => setFocusedDate(date)}
-      onClick={() => handleDateSelect(date)}
-      aria-label={date.toLocaleDateString()}
-    >
-      {date.getDate()}
-    </button>
-  );
-})}
+    return (
+      <button
+        key={date.toISOString()}
+        tabIndex={isFocused ? 0 : -1}
+        onFocus={() => setFocusedDate(date)}
+        onClick={() => handleDateSelect(date)}
+        aria-label={date.toLocaleDateString()}
+      >
+        {date.getDate()}
+      </button>
+    );
+  });
+}
 ```
 
 This allows users to enter the calendar with one Tab press and navigate dates using arrow keys.
@@ -728,21 +697,15 @@ Use a helper that clamps the day:
 
 ```javascript
 function addMonths(date, amount) {
-  const target = new Date(
-    date.getFullYear(),
-    date.getMonth() + amount,
-    1
-  );
+  const target = new Date(date.getFullYear(), date.getMonth() + amount, 1);
 
   const lastDay = new Date(
     target.getFullYear(),
     target.getMonth() + 1,
-    0
+    0,
   ).getDate();
 
-  target.setDate(
-    Math.min(date.getDate(), lastDay)
-  );
+  target.setDate(Math.min(date.getDate(), lastDay));
 
   return target;
 }

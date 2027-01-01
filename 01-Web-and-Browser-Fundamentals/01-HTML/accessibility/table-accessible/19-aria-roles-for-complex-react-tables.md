@@ -6,125 +6,108 @@ Normally you should use native HTML:
 
 because browsers provide accessibility automatically.
 
-***
+---
 
 ## When Using Div-Based Tables
 
 Virtualised grids sometimes use:
 
-```jsx
+```js
 <div role="table">
 ```
 
 ### Structure
 
-```jsx
+```js
 <div role="table">
   <div role="rowgroup">
-
     <div role="row">
+      <div role="columnheader">Name</div>
 
-      <div role="columnheader">
-        Name
-      </div>
-
-      <div role="columnheader">
-        Role
-      </div>
-
+      <div role="columnheader">Role</div>
     </div>
-
   </div>
 
   <div role="rowgroup">
-
     <div role="row">
+      <div role="cell">Sudhir</div>
 
-      <div role="cell">
-        Sudhir
-      </div>
-
-      <div role="cell">
-        Project Lead
-      </div>
-
+      <div role="cell">Project Lead</div>
     </div>
-
   </div>
 </div>
 ```
 
-***
+---
 
 ## Important ARIA Roles
 
 ### Table
 
-```jsx
-role="table"
+```js
+role = "table";
 ```
 
 Represents a data table.
 
-***
+---
 
 ### Row Group
 
-```jsx
-role="rowgroup"
+```js
+role = "rowgroup";
 ```
 
 Equivalent to:
 
 &lt;thead&gt;&lt;tbody&gt;![Visualization](../../../../Assets/images/extracted/19-aria-roles-for-complex-react-tables-fcbfc44e-02.png)
 
-***
+---
 
 ### Row
 
-```jsx
-role="row"
+```js
+role = "row";
 ```
 
 Equivalent to:
 
 &lt;tr&gt;![Visualization](../../../../Assets/images/extracted/19-aria-roles-for-complex-react-tables-fcbfc44e-03.png)
 
-***
+---
 
 ### Column Header
 
-```jsx
-role="columnheader"
+```js
+role = "columnheader";
 ```
 
 Equivalent to:
 
 &lt;th scope="col"&gt;![Visualization](../../../../Assets/images/extracted/19-aria-roles-for-complex-react-tables-fcbfc44e-04.png)
 
-***
+---
 
 ### Row Header
 
-```jsx
-role="rowheader"
+```js
+role = "rowheader";
 ```
 
 Equivalent to:
 
 &lt;th scope="row"&gt;![Visualization](../../../../Assets/images/extracted/19-aria-roles-for-complex-react-tables-fcbfc44e-05.png)
 
-***
+---
 
 ### Cell
 
-```jsx
-role="cell"
+```js
+role = "cell";
 ```
 
 Equivalent to:
 
 &lt;td&gt;![Visualization](../../../../Assets/images/extracted/19-aria-roles-for-complex-react-tables-fcbfc44e-06.png)
 
-***
-
+---

@@ -16,120 +16,67 @@ Custom Hook
 
 ```js
 function useTimeValidation() {
-const [value, setValue] =
-useState("");
+  const [value, setValue] = useState("");
 
-const [error, setError] =
-useState("");
+  const [error, setError] = useState("");
 
-function validate(
-timeString
-) {
-if (!timeString) {
-return "Time required";
-}
+  function validate(timeString) {
+    if (!timeString) {
+      return "Time required";
+    }
 
-    const pattern =
-      /^([01]?[0-9]|2[0-3]):([0-5][0-9])$/;
+    const pattern = /^([01]?[0-9]|2[0-3]):([0-5][0-9])$/;
 
-    if (
-      !pattern.test(
-        timeString
-      )
-    ) {
+    if (!pattern.test(timeString)) {
       return "Invalid format";
     }
 
-    const [hour, minute] =
-      timeString
-        .split(":")
-        .map(Number);
+    const [hour, minute] = timeString.split(":").map(Number);
 
-    const totalMinutes =
-      hour * 60 + minute;
+    const totalMinutes = hour * 60 + minute;
 
-    const officeStart =
-      9 * 60;
+    const officeStart = 9 * 60;
 
-    const officeEnd =
-      18 * 60;
+    const officeEnd = 18 * 60;
 
-    if (
-      totalMinutes <
-        officeStart ||
-      totalMinutes >
-        officeEnd
-    ) {
+    if (totalMinutes < officeStart || totalMinutes > officeEnd) {
       return "Outside business hours";
     }
 
     return "";
+  }
 
-}
+  function handleChange(nextValue) {
+    setValue(nextValue);
 
-function handleChange(
-nextValue
-) {
-setValue(nextValue);
+    setError(validate(nextValue));
+  }
 
-    setError(
-      validate(nextValue)
-    );
-
-}
-
-return {
-  value,
-  error,
-  handleChange
-};
+  return {
+    value,
+    error,
+    handleChange,
+  };
 }
 ```
 
-```jsx
+```js
 // Usage
 function CustomTimeInput() {
+  const { value, error, handleChange } = useTimeValidation();
 
-const {
-value,
-error,
-handleChange
-} =
-useTimeValidation();
+  return (
+    <>
+      <input
+        value={value}
+        placeholder="HH:mm"
+        onChange={(e) => handleChange(e.target.value)}
+      />
 
-return (
-
-<>
-<input
-
-       value={value}
-
-       placeholder="HH:mm"
-
-       onChange={e =>
-         handleChange(
-           e.target.value
-         )
-       }
-
-     />
-
-     {error && (
-
-       <div
-         className="error"
-       >
-         {error}
-       </div>
-
-     )}
-
-</>
-
-);
-
+      {error && <div className="error">{error}</div>}
+    </>
+  );
 }
-
 ```
 
 This pattern provides immediate feedback as the user types, which is consistent with validation-focused picker implementations.
@@ -1223,3 +1170,4 @@ This aligns with accessibility practices that emphasise keyboard navigation, foc
 Senior React Interview Answer
 
 For holiday tooltips, I follow the ARIA Tooltip pattern by connecting the tooltip to the date cell with aria-describedby and using role="tooltip" on the popup. The tooltip opens on hover and keyboard focus, closes on blur or Escape, and remains accessible to screen readers. For a custom TimePicker, I model the input as a combobox with a listbox popup, expose validation through aria-invalid, and announce errors through role="alert". Responsive tooltip design uses viewport-aware widths, proper layering, focus indicators, and mobile-friendly positioning to avoid clipping and overflow.
+```

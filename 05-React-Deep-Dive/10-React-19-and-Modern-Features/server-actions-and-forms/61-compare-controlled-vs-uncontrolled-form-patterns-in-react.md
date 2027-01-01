@@ -8,7 +8,7 @@ While controlled components remain useful for immediate character-by-character c
 
 In a controlled form, React state is the single source of truth. Every keystroke updates React state and triggers a re-render.
 
-```tsx
+```js
 'use client';
 
 import { useState } from 'react';
@@ -42,7 +42,7 @@ export function ControlledForm() {
         onChange={handleChange}
       />
       {error && <p className="error">{error}</p>}
-      
+
       <textarea
         name="bio"
         value={formData.bio}
@@ -55,8 +55,8 @@ export function ControlledForm() {
 
 ```
 
-* **Best For:** Instant inline validation per keystroke, character counters, conditional inputs that show/hide based on real-time typing, or masked inputs (e.g., credit cards).
-* **Trade-off:** High render frequency (every keypress triggers a render pass) and boilerplate for synchronizing values.
+- **Best For:** Instant inline validation per keystroke, character counters, conditional inputs that show/hide based on real-time typing, or masked inputs (e.g., credit cards).
+- **Trade-off:** High render frequency (every keypress triggers a render pass) and boilerplate for synchronizing values.
 
 ---
 
@@ -70,7 +70,7 @@ In React 19, uncontrolled forms let the **DOM maintain input values natively**. 
 2. **The form action function** to pass directly to `<form action={...}>`.
 3. **`isPending`** status without requiring manual loading booleans.
 
-```tsx
+```js
 'use client';
 
 import { useActionState } from 'react';
@@ -124,12 +124,12 @@ export function UncontrolledForm() {
 
 ```
 
-* **Best For:** Standard CRUD forms, auth screens, settings pages, and server mutations.
-* **Key Benefits:**
-* **Zero Re-renders While Typing:** Typing never triggers a component re-render.
-* **Automatic `FormData` Extraction:** Values are read via native `FormData` on submit.
-* **Automatic Reset Support:** If paired with Server Actions, successful submissions reset uncontrolled inputs cleanly.
-* **Progressive Enhancement:** Forms function before JavaScript is fully loaded if using Server Actions.
+- **Best For:** Standard CRUD forms, auth screens, settings pages, and server mutations.
+- **Key Benefits:**
+- **Zero Re-renders While Typing:** Typing never triggers a component re-render.
+- **Automatic `FormData` Extraction:** Values are read via native `FormData` on submit.
+- **Automatic Reset Support:** If paired with Server Actions, successful submissions reset uncontrolled inputs cleanly.
+- **Progressive Enhancement:** Forms function before JavaScript is fully loaded if using Server Actions.
 
 ---
 
@@ -233,18 +233,18 @@ UI reflects the latest state
 
 **Advantages**
 
-* Immediate validation.
-* Character counters.
-* Conditional fields.
-* Dynamic calculations.
-* Custom input formatting.
-* Easy synchronization between fields.
+- Immediate validation.
+- Character counters.
+- Conditional fields.
+- Dynamic calculations.
+- Custom input formatting.
+- Easy synchronization between fields.
 
 **Disadvantages**
 
-* More state management.
-* More implementation code.
-* Potentially unnecessary renders if large component trees are poorly structured.
+- More state management.
+- More implementation code.
+- Potentially unnecessary renders if large component trees are poorly structured.
 
 ## **3. Uncontrolled forms with **`useActionState`
 
@@ -378,11 +378,11 @@ Controlled
 
 Examples:
 
-* Live search and autocomplete.
-* Dynamic pricing calculators.
-* Multi-step forms with dependent fields.
-* Character counters.
-* Real-time validation.
+- Live search and autocomplete.
+- Dynamic pricing calculators.
+- Multi-step forms with dependent fields.
+- Character counters.
+- Real-time validation.
 
 Uncontrolled
 
@@ -390,11 +390,11 @@ Uncontrolled
 
 Examples:
 
-* Contact forms.
-* Basic profile updates.
-* Feedback forms.
-* Simple CRUD forms.
-* Server-side validation workflows.
+- Contact forms.
+- Basic profile updates.
+- Feedback forms.
+- Simple CRUD forms.
+- Server-side validation workflows.
 
 ## **6. Eight senior-level interview scenarios**
 

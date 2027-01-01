@@ -1,13 +1,13 @@
 # Output: Using `useSelector` in a component not wrapped by `Provider`
 
-```jsx
+```js
 function Orphan() {
   const count = useSelector((state) => state.counter.count);
   return <span>{count}</span>;
 }
 
 // Rendered WITHOUT any <Provider> anywhere above it in the tree:
-ReactDOM.createRoot(document.getElementById('root')).render(<Orphan />);
+ReactDOM.createRoot(document.getElementById("root")).render(<Orphan />);
 ```
 
 **Answer:** Throws an error at render time, roughly: `could not find react-redux context value; please ensure the component is wrapped in a <Provider>`.

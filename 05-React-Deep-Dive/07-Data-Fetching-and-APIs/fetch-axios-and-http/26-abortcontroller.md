@@ -7,7 +7,7 @@ Managing asynchronous network requests with `AbortController` prevents **race co
 This hook cancels the in-flight request automatically whenever the `url` changes or the component unmounts.
 
 ```typescript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 interface FetchState<T> {
   data: T | null;
@@ -48,7 +48,7 @@ export function useFetch<T = unknown>(url: string | null): FetchState<T> {
       })
       .catch((err: Error) => {
         // 2. Ignore abort errors – they are expected cancellations
-        if (err.name === 'AbortError') {
+        if (err.name === "AbortError") {
           return;
         }
         setError(err);
@@ -63,7 +63,6 @@ export function useFetch<T = unknown>(url: string | null): FetchState<T> {
 
   return { data, isLoading, error };
 }
-
 ```
 
 ---
@@ -73,13 +72,16 @@ export function useFetch<T = unknown>(url: string | null): FetchState<T> {
 When requests are triggered by user actions (like a debounced search input), keep a mutable `controllerRef` to abort the previous in-flight request before dispatching a new one.
 
 ```typescript
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback } from "react";
 
-type FetcherFn<T, Args extends unknown[]> = (signal: AbortSignal, ...args: Args) => Promise<T>;
+type FetcherFn<T, Args extends unknown[]> = (
+  signal: AbortSignal,
+  ...args: Args
+) => Promise<T>;
 
 export function useDebouncedAsync<T, Args extends unknown[]>(
   fetcher: FetcherFn<T, Args>,
-  delay = 300
+  delay = 300,
 ) {
   const [data, setData] = useState<T | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -102,52 +104,55 @@ export function useDebouncedAsync<T, Args extends unknown[]>(
     };
   }, []);
 
-  const trigger = useCallback((...args: Args) => {
-    // Clear scheduled timer
-    if (timerRef.current) {
-      clearTimeout(timerRef.current);
-    }
-
-    timerRef.current = setTimeout(async () => {
-      // 1. Abort previous in-flight request before starting a new one
-      if (controllerRef.current) {
-        controllerRef.current.abort();
+  const trigger = useCallback(
+    (...args: Args) => {
+      // Clear scheduled timer
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
       }
 
-      const controller = new AbortController();
-      controllerRef.current = controller;
-
-      setIsLoading(true);
-      setError(null);
-
-      try {
-        const result = await fetcherRef.current(controller.signal, ...args);
-        setData(result);
-      } catch (err: unknown) {
-        const errorObject = err instanceof Error ? err : new Error(String(err));
-        if (errorObject.name !== 'AbortError') {
-          setError(errorObject);
+      timerRef.current = setTimeout(async () => {
+        // 1. Abort previous in-flight request before starting a new one
+        if (controllerRef.current) {
+          controllerRef.current.abort();
         }
-      } finally {
-        // Clear active controller reference if this request was the current one
-        if (controllerRef.current === controller) {
-          controllerRef.current = null;
-          setIsLoading(false);
+
+        const controller = new AbortController();
+        controllerRef.current = controller;
+
+        setIsLoading(true);
+        setError(null);
+
+        try {
+          const result = await fetcherRef.current(controller.signal, ...args);
+          setData(result);
+        } catch (err: unknown) {
+          const errorObject =
+            err instanceof Error ? err : new Error(String(err));
+          if (errorObject.name !== "AbortError") {
+            setError(errorObject);
+          }
+        } finally {
+          // Clear active controller reference if this request was the current one
+          if (controllerRef.current === controller) {
+            controllerRef.current = null;
+            setIsLoading(false);
+          }
         }
-      }
-    }, delay);
-  }, [delay]);
+      }, delay);
+    },
+    [delay],
+  );
 
   return { trigger, data, isLoading, error };
 }
-
 ```
 
 ---
 
 **Usage Example: Debounced Search Input**
 
-```tsx
+```js
 import React from 'react';
 import { useDebouncedAsync } from './useDebouncedAsync';
 
@@ -195,9 +200,9 @@ export function LiveUserSearch() {
 
 **Key Guardrails**
 
-* **Catch `AbortError`:** Aborted fetches reject with a DOMException named `'AbortError'`. Always filter out `err.name === 'AbortError'` in catch blocks to avoid treating normal cancellations as user-facing errors.
-* **Axios Support:** Axios supports standard `AbortSignal` directly via its config: `axios.get(url, { signal: controller.signal })`.
-* **Axios-specific error handling:** Check with `axios.isCancel(err)` or `err.name === 'CanceledError'`.
+- **Catch `AbortError`:** Aborted fetches reject with a DOMException named `'AbortError'`. Always filter out `err.name === 'AbortError'` in catch blocks to avoid treating normal cancellations as user-facing errors.
+- **Axios Support:** Axios supports standard `AbortSignal` directly via its config: `axios.get(url, { signal: controller.signal })`.
+- **Axios-specific error handling:** Check with `axios.isCancel(err)` or `err.name === 'CanceledError'`.
 
 Your `AbortController` notes cover two important production patterns: **cancelling obsolete requests** and **cleaning up requests when components unmount**.
 
@@ -207,11 +212,11 @@ The implementation is generally good, but there are some subtle race conditions 
 
 Your implementation correctly:
 
-* Creates a new `AbortController` for each Effect execution.
-* Passes its signal to `fetch`.
-* Aborts the previous request during cleanup.
-* Ignores expected cancellation errors.
-* Checks `response.ok`.
+- Creates a new `AbortController` for each Effect execution.
+- Passes its signal to `fetch`.
+- Aborts the previous request during cleanup.
+- Ignores expected cancellation errors.
+- Checks `response.ok`.
 
 However, there are two important improvements.
 
@@ -237,7 +242,6 @@ A defensive `signal.aborted` check before committing results is useful.
 **Improved implementation:**
 
 ```typescript
-
 import { useEffect, useState } from "react";
 
 interface FetchState<T> {
@@ -246,9 +250,7 @@ interface FetchState<T> {
   error: Error | null;
 }
 
-export function useFetch<T = unknown>(
-  url: string | null
-): FetchState<T> {
+export function useFetch<T = unknown>(url: string | null): FetchState<T> {
   const [data, setData] = useState<T | null>(null);
   const [isLoading, setIsLoading] = useState(Boolean(url));
   const [error, setError] = useState<Error | null>(null);
@@ -285,11 +287,7 @@ export function useFetch<T = unknown>(
       } catch (err: unknown) {
         if (signal.aborted) return;
 
-        setError(
-          err instanceof Error
-            ? err
-            : new Error(String(err))
-        );
+        setError(err instanceof Error ? err : new Error(String(err)));
         setIsLoading(false);
       }
     }
@@ -303,7 +301,6 @@ export function useFetch<T = unknown>(
 
   return { data, isLoading, error };
 }
-
 ```
 
 This implementation also behaves correctly with React StrictMode's development Effect setup-and-cleanup cycle.
@@ -345,25 +342,16 @@ Request A can update the UI at 450 ms, even though the user has already entered 
 ### **Improved implementation**
 
 ```typescript
-
-import {
-  useState,
-  useRef,
-  useEffect,
-  useCallback,
-} from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 
 type FetcherFn<T, Args extends unknown[]> = (
   signal: AbortSignal,
   ...args: Args
 ) => Promise<T>;
 
-export function useDebouncedAsync<
-  T,
-  Args extends unknown[]
->(
+export function useDebouncedAsync<T, Args extends unknown[]>(
   fetcher: FetcherFn<T, Args>,
-  delay = 300
+  delay = 300,
 ) {
   const [data, setData] = useState<T | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -390,63 +378,58 @@ export function useDebouncedAsync<
     };
   }, []);
 
-  const trigger = useCallback((...args: Args) => {
-    // Invalidate previous results immediately.
-    const requestId = ++requestIdRef.current;
+  const trigger = useCallback(
+    (...args: Args) => {
+      // Invalidate previous results immediately.
+      const requestId = ++requestIdRef.current;
 
-    // Cancel pending debounce.
-    if (timerRef.current !== null) {
-      clearTimeout(timerRef.current);
-    }
-
-    // Abort previous request immediately.
-    controllerRef.current?.abort();
-
-    const controller = new AbortController();
-    controllerRef.current = controller;
-
-    setError(null);
-    setIsLoading(true);
-
-    timerRef.current = setTimeout(async () => {
-      timerRef.current = null;
-
-      try {
-        const result = await fetcherRef.current(
-          controller.signal,
-          ...args
-        );
-
-        // Ignore stale results.
-        if (
-          requestId === requestIdRef.current &&
-          !controller.signal.aborted
-        ) {
-          setData(result);
-        }
-      } catch (err: unknown) {
-        if (
-          requestId === requestIdRef.current &&
-          !controller.signal.aborted
-        ) {
-          setError(
-            err instanceof Error
-              ? err
-              : new Error(String(err))
-          );
-        }
-      } finally {
-        if (requestId === requestIdRef.current) {
-          controllerRef.current = null;
-          setIsLoading(false);
-        }
+      // Cancel pending debounce.
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
       }
-    }, delay);
-  }, [delay]);
+
+      // Abort previous request immediately.
+      controllerRef.current?.abort();
+
+      const controller = new AbortController();
+      controllerRef.current = controller;
+
+      setError(null);
+      setIsLoading(true);
+
+      timerRef.current = setTimeout(async () => {
+        timerRef.current = null;
+
+        try {
+          const result = await fetcherRef.current(controller.signal, ...args);
+
+          // Ignore stale results.
+          if (
+            requestId === requestIdRef.current &&
+            !controller.signal.aborted
+          ) {
+            setData(result);
+          }
+        } catch (err: unknown) {
+          if (
+            requestId === requestIdRef.current &&
+            !controller.signal.aborted
+          ) {
+            setError(err instanceof Error ? err : new Error(String(err)));
+          }
+        } finally {
+          if (requestId === requestIdRef.current) {
+            controllerRef.current = null;
+            setIsLoading(false);
+          }
+        }
+      }, delay);
+    },
+    [delay],
+  );
 
   return { trigger, data, isLoading, error };
 }
-
 ```
 
 The request ID provides an additional safeguard: even if an asynchronous operation does not properly respect the abort signal, an outdated result cannot overwrite the latest result.
@@ -458,24 +441,27 @@ One behavioral detail: this implementation sets `isLoading` immediately when the
 Your search example should check `response.ok`.
 
 ```typescript
-const { trigger, data: users, isLoading, error } =
-  useDebouncedAsync(
-    async (signal: AbortSignal, query: string): Promise<User[]> => {
-      if (!query.trim()) return [];
+const {
+  trigger,
+  data: users,
+  isLoading,
+  error,
+} = useDebouncedAsync(
+  async (signal: AbortSignal, query: string): Promise<User[]> => {
+    if (!query.trim()) return [];
 
-      const response = await fetch(
-        `/api/users?q=${encodeURIComponent(query)}`,
-        { signal }
-      );
+    const response = await fetch(`/api/users?q=${encodeURIComponent(query)}`, {
+      signal,
+    });
 
-      if (!response.ok) {
-        throw new Error(`HTTP error: ${response.status}`);
-      }
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
 
-      return response.json();
-    },
-    350
-  );
+    return response.json();
+  },
+  350,
+);
 ```
 
 Otherwise, HTTP errors such as 404 and 500 can be treated as successful responses by `fetch`.

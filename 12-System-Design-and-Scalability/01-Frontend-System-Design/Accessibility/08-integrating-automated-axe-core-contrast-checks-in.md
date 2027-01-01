@@ -16,46 +16,45 @@ npm install -D @axe-core/playwright
 You can run `axe-core` across the entire page or filter specifically for WCAG color contrast rules (`color-contrast` and `color-contrast-enhanced`).
 
 ```typescript
-import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
-test.describe('Accessibility - Color Contrast Audit', () => {
-  test('should pass WCAG AA color contrast standards', async ({ page }) => {
+test.describe("Accessibility - Color Contrast Audit", () => {
+  test("should pass WCAG AA color contrast standards", async ({ page }) => {
     // 1. Navigate to target URL
-    await page.goto('https://your-app.com/login');
+    await page.goto("https://your-app.com/login");
 
     // 2. Ensure dynamic themes or async components are loaded
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState("networkidle");
 
     // 3. Run axe-core specifically targeting WCAG AA & contrast rules
     const contrastScanResults = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']) // WCAG AA standards
-      .include('#main-content') // Optional: scope to specific UI region
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]) // WCAG AA standards
+      .include("#main-content") // Optional: scope to specific UI region
       .analyze();
 
     // 4. Filter strictly for color contrast violations (optional)
     const contrastViolations = contrastScanResults.violations.filter(
-      (v) => v.id === 'color-contrast' || v.id === 'color-contrast-enhanced'
+      (v) => v.id === "color-contrast" || v.id === "color-contrast-enhanced",
     );
 
     // 5. Assert zero contrast failures
     expect(contrastViolations).toEqual([]);
   });
 
-  test('should pass contrast check in Dark Mode', async ({ page }) => {
-    await page.goto('https://your-app.com/login');
+  test("should pass contrast check in Dark Mode", async ({ page }) => {
+    await page.goto("https://your-app.com/login");
 
     // Toggle dark theme
-    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.emulateMedia({ colorScheme: "dark" });
 
     const darkContrastResults = await new AxeBuilder({ page })
-      .withRules(['color-contrast'])
+      .withRules(["color-contrast"])
       .analyze();
 
     expect(darkContrastResults.violations).toEqual([]);
   });
 });
-
 ```
 
 #### Step 3: Create a Reusable Playwright Fixture for CI/CD
@@ -64,8 +63,8 @@ To avoid repeating configuration across tests, export a custom fixture:
 
 ```typescript
 // fixtures/a11y-fixture.ts
-import { test as base } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { test as base } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 type A11yFixtures = {
   makeAxeBuilder: () => AxeBuilder;
@@ -75,15 +74,14 @@ export const test = base.extend<A11yFixtures>({
   makeAxeBuilder: async ({ page }, use) => {
     const makeAxeBuilder = () =>
       new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-        .exclude('.third-party-widget'); // Skip unowned widgets
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .exclude(".third-party-widget"); // Skip unowned widgets
 
     await use(makeAxeBuilder);
   },
 });
 
-export { expect } from '@playwright/test';
-
+export { expect } from "@playwright/test";
 ```
 
 ---
@@ -94,20 +92,20 @@ Automated testing catches roughly **30%–57% of WCAG violations** (e.g., missin
 
 ### Automated Testing Tools (CI/CD & Dev Time)
 
-* **`@axe-core/playwright` / `@axe-core/cypress`:** E2E automated test runner assertions.
-* **axe DevTools (Browser Extension):** Instant visual inspect audits directly inside Chrome/Firefox DevTools.
-* **Lighthouse / Pa11y:** Synthetic web audits for basic contrast, landmark, and aria checks.
-* **`eslint-plugin-jsx-a11y`:** Linter for flagging invalid ARIA, missing labels, or bad image tags during development.
+- **`@axe-core/playwright` / `@axe-core/cypress`:** E2E automated test runner assertions.
+- **axe DevTools (Browser Extension):** Instant visual inspect audits directly inside Chrome/Firefox DevTools.
+- **Lighthouse / Pa11y:** Synthetic web audits for basic contrast, landmark, and aria checks.
+- **`eslint-plugin-jsx-a11y`:** Linter for flagging invalid ARIA, missing labels, or bad image tags during development.
 
 ### Manual & Assisted Assessment Tools
 
-* **Accessibility Insights for Web:** Free tool by Microsoft that provides guided workflows (FastPass and full manual WCAG assessments).
-* **Screen Readers:**
-* **macOS / iOS:** VoiceOver (`Cmd + F5`)
-* **Windows:** NVDA (Open Source) or JAWS
-* **Android:** TalkBack
+- **Accessibility Insights for Web:** Free tool by Microsoft that provides guided workflows (FastPass and full manual WCAG assessments).
+- **Screen Readers:**
+- **macOS / iOS:** VoiceOver (`Cmd + F5`)
+- **Windows:** NVDA (Open Source) or JAWS
+- **Android:** TalkBack
 
-* **Colour Contrast Analyzer (CCA):** Desktop eyedropper tool for inspecting text rendered over complex image gradients or multi-layered canvas elements.
+- **Colour Contrast Analyzer (CCA):** Desktop eyedropper tool for inspecting text rendered over complex image gradients or multi-layered canvas elements.
 
 ---
 
@@ -139,23 +137,23 @@ Automated testing catches roughly **30%–57% of WCAG violations** (e.g., missin
 1. **Gate PRs with Linting & E2E:** Run `eslint-plugin-jsx-a11y` and `@axe-core/playwright` in CI to prevent low-hanging accessibility regressions from merging.
 2. **Fix Structural Semantics First:**
 
-* Replace non-interactive elements (`<div onClick=.../>`) with native elements (`<button>`, `<a>`).
-* Ensure explicit form inputs match `<label htmlFor="...">` attributes.
-* Replace low-contrast tokens with contrast-validated CSS variables (targeting $4.5:1$ ratio minimum).
+- Replace non-interactive elements (`<div onClick=.../>`) with native elements (`<button>`, `<a>`).
+- Ensure explicit form inputs match `<label htmlFor="...">` attributes.
+- Replace low-contrast tokens with contrast-validated CSS variables (targeting $4.5:1$ ratio minimum).
 
 ### Phase 2: Remediate Complex Flows via Manual Auditing
 
 1. **Keyboard-Only Traversal (No Mouse):**
 
-* Press `Tab` and `Shift + Tab` through user journeys (e.g., checkout, form submission).
-* **Fix:** Ensure visible focus rings (`:focus-visible`) are present on all interactive controls.
-* **Fix:** Ensure modals trap focus inside their container while active and restore focus to the trigger button upon closing.
+- Press `Tab` and `Shift + Tab` through user journeys (e.g., checkout, form submission).
+- **Fix:** Ensure visible focus rings (`:focus-visible`) are present on all interactive controls.
+- **Fix:** Ensure modals trap focus inside their container while active and restore focus to the trigger button upon closing.
 
 1. **Screen Reader Walkthrough (VoiceOver / NVDA):**
 
-* Turn off the monitor or close your eyes; complete key flows using screen reader controls.
-* **Fix:** Add `aria-live="polite"` or `role="status"` to dynamic toast notifications and inline alert containers so screen readers announce dynamic UI changes without requiring full reloads.
-* **Fix:** Verify screen reader announcements for complex widgets (accordions, comboboxes, dropdowns) accurately update `aria-expanded="true/false"` and `aria-selected` attributes.
+- Turn off the monitor or close your eyes; complete key flows using screen reader controls.
+- **Fix:** Add `aria-live="polite"` or `role="status"` to dynamic toast notifications and inline alert containers so screen readers announce dynamic UI changes without requiring full reloads.
+- **Fix:** Verify screen reader announcements for complex widgets (accordions, comboboxes, dropdowns) accurately update `aria-expanded="true/false"` and `aria-selected` attributes.
 
 Implementing accessibility (**a11y**) in a React application ensures that users with disabilities (such as screen reader users, keyboard-only users, or those with low vision) can navigate and interact with your app seamlessly.
 
@@ -172,8 +170,8 @@ Let's build an accessible **Modal Dialog** component. An accessible modal must:
 3. Listen for the `Escape` key to close.
 4. Use proper ARIA attributes (`role="dialog"`, `aria-modal="true"`, `aria-labelledby`).
 
-```jsx
-import React, { useEffect, useRef } from 'react';
+```js
+import React, { useEffect, useRef } from "react";
 
 export default function AccessibleModal({ isOpen, onClose, title, children }) {
   const modalRef = useRef(null);
@@ -190,12 +188,12 @@ export default function AccessibleModal({ isOpen, onClose, title, children }) {
 
       // Handle Escape key
       const handleKeyDown = (e) => {
-        if (e.key === 'Escape') {
+        if (e.key === "Escape") {
           onClose();
         }
       };
-      window.addEventListener('keydown', handleKeyDown);
-      return () => window.removeEventListener('keydown', handleKeyDown);
+      window.addEventListener("keydown", handleKeyDown);
+      return () => window.removeEventListener("keydown", handleKeyDown);
     } else {
       // Restore focus on close
       if (previousFocusRef.current) {
@@ -207,7 +205,7 @@ export default function AccessibleModal({ isOpen, onClose, title, children }) {
   if (!isOpen) return null;
 
   return (
-    <div 
+    <div
       className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
       role="presentation"
     >
@@ -222,7 +220,7 @@ export default function AccessibleModal({ isOpen, onClose, title, children }) {
         <h2 id="modal-title" className="text-lg font-bold text-gray-800 mb-4">
           {title}
         </h2>
-        
+
         <div className="mb-6 text-sm text-gray-600">{children}</div>
 
         <button
@@ -235,7 +233,6 @@ export default function AccessibleModal({ isOpen, onClose, title, children }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -254,11 +251,10 @@ npm install --save-dev jest-axe @axe-core/react
 Extend Jest's matchers with `jest-axe`:
 
 ```javascript
-import '@testing-library/jest-dom';
-import { toHaveNoViolations } from 'jest-axe';
+import "@testing-library/jest-dom";
+import { toHaveNoViolations } from "jest-axe";
 
 expect.extend(toHaveNoViolations);
-
 ```
 
 ---
@@ -268,17 +264,17 @@ expect.extend(toHaveNoViolations);
 Write a test that renders your modal and checks it against automated WCAG accessibility guidelines using `axe`.
 
 ```javascript
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import { axe } from 'jest-axe';
-import AccessibleModal from './AccessibleModal';
+import React from "react";
+import { render, screen } from "@testing-library/react";
+import { axe } from "jest-axe";
+import AccessibleModal from "./AccessibleModal";
 
-describe('AccessibleModal Accessibility Tests', () => {
-  test('should not have any basic accessibility violations when open', async () => {
+describe("AccessibleModal Accessibility Tests", () => {
+  test("should not have any basic accessibility violations when open", async () => {
     const { container } = render(
       <AccessibleModal isOpen={true} onClose={() => {}} title="Test Modal">
         <p>This is modal content.</p>
-      </AccessibleModal>
+      </AccessibleModal>,
     );
 
     // Run axe accessibility check on the rendered container
@@ -286,25 +282,24 @@ describe('AccessibleModal Accessibility Tests', () => {
     expect(results).toHaveNoViolations();
   });
 
-  test('should have correct ARIA attributes and focus management', () => {
+  test("should have correct ARIA attributes and focus management", () => {
     render(
       <AccessibleModal isOpen={true} onClose={() => {}} title="Test Modal">
         <p>Content</p>
-      </AccessibleModal>
+      </AccessibleModal>,
     );
 
-    const dialog = screen.getByRole('dialog');
-    
+    const dialog = screen.getByRole("dialog");
+
     // Verify ARIA structure
     expect(dialog).toBeInTheDocument();
-    expect(dialog).toHaveAttribute('aria-modal', 'true');
-    expect(dialog).toHaveAttribute('aria-labelledby', 'modal-title');
-    
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+    expect(dialog).toHaveAttribute("aria-labelledby", "modal-title");
+
     // Verify focus is trapped inside the modal container upon opening
     expect(document.activeElement).toBe(dialog);
   });
 });
-
 ```
 
 ---

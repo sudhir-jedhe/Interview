@@ -4,7 +4,7 @@ Understanding what actually ships to the browser — and why the App Router need
 
 ## Code-splitting is automatic, per route
 
-In the App Router, each route segment's JavaScript is its own chunk by default, without any manual configuration. Visiting `/dashboard` doesn't download the code for `/settings` or `/blog/[slug]` — only the code needed for the currently-rendered route tree (the active layouts and page) is fetched. This is a structural consequence of file-based routing combined with the framework's build tooling, not something a developer opts into; it's the same reason navigating between routes with `<Link>` only fetches the *new* segment's payload rather than re-downloading everything.
+In the App Router, each route segment's JavaScript is its own chunk by default, without any manual configuration. Visiting `/dashboard` doesn't download the code for `/settings` or `/blog/[slug]` — only the code needed for the currently-rendered route tree (the active layouts and page) is fetched. This is a structural consequence of file-based routing combined with the framework's build tooling, not something a developer opts into; it's the same reason navigating between routes with `<Link>` only fetches the _new_ segment's payload rather than re-downloading everything.
 
 ## Server Components ship zero JS by default
 
@@ -14,8 +14,8 @@ A bigger lever than traditional code-splitting: Server Components never send the
 
 ```js
 // next.config.js
-const withBundleAnalyzer = require('@next/bundle-analyzer')({
-  enabled: process.env.ANALYZE === 'true',
+const withBundleAnalyzer = require("@next/bundle-analyzer")({
+  enabled: process.env.ANALYZE === "true",
 });
 
 module.exports = withBundleAnalyzer({
@@ -31,11 +31,11 @@ This wraps the build with a plugin that generates an interactive treemap visuali
 
 ## `next/dynamic` for further manual splitting
 
-```tsx
-'use client';
-import dynamic from 'next/dynamic';
+```js
+"use client";
+import dynamic from "next/dynamic";
 
-const HeavyChart = dynamic(() => import('./heavy-chart'), {
+const HeavyChart = dynamic(() => import("./heavy-chart"), {
   loading: () => <ChartSkeleton />,
   ssr: false, // opt out of server rendering for client-only libraries (e.g. relying on `window`)
 });
@@ -45,4 +45,4 @@ Even with automatic per-route splitting, a single route can still contain a heav
 
 ## The practical workflow
 
-Run the bundle analyzer periodically (or wire it into CI as a size-budget check), look for unexpectedly large chunks tied to routes that shouldn't need them, and cross-reference against recent `'use client'` additions — the analyzer tells you *what* is large, but tracing *why* almost always comes back to either an unnecessarily wide client boundary or an unoptimized third-party import.
+Run the bundle analyzer periodically (or wire it into CI as a size-budget check), look for unexpectedly large chunks tied to routes that shouldn't need them, and cross-reference against recent `'use client'` additions — the analyzer tells you _what_ is large, but tracing _why_ almost always comes back to either an unnecessarily wide client boundary or an unoptimized third-party import.

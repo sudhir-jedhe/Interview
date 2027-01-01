@@ -1,6 +1,6 @@
 # What Renders?
 
-```jsx
+```js
 function Box({ children }) {
   return <div className="box">{children}</div>;
 }

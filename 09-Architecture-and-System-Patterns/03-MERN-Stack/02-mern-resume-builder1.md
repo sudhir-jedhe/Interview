@@ -1078,7 +1078,7 @@ describe("resumeSlice reducers", () => {
 
 ### `frontend/src/components/SkillsPanel/SkillsPanel.jsx`
 
-```jsx
+```js
 import { useDispatch, useSelector } from "react-redux";
 import { toggleSkill, selectCurrent } from "../../store/resumeSlice";
 
@@ -1152,7 +1152,7 @@ export default function SkillsPanel() {
 
 ### `frontend/src/components/SkillsPanel/SkillsPanel.test.jsx`
 
-```jsx
+```js
 import { render, screen, fireEvent } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
@@ -1221,7 +1221,7 @@ describe("SkillsPanel", () => {
 
 ### `frontend/src/components/ResumePreview/ResumePreview.test.jsx`
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
@@ -1268,7 +1268,7 @@ describe("ResumePreview", () => {
 
 ### `frontend/src/App.test.jsx`
 
-```jsx
+```js
 import { render, screen, fireEvent } from "@testing-library/react";
 import { Provider } from "react-redux";
 import store from "./store";

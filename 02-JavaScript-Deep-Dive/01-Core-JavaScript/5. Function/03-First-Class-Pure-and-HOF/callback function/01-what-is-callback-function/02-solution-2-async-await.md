@@ -69,12 +69,10 @@ Callbacks are important in React because they allow child components to communic
 
 Suppose a child component contains a button. When the user clicks it, the parent component should receive a message.
 
-```jsx
+```js
 function Child({ onNotify }) {
   return (
-    <button onClick={() => onNotify("Hello from Child")}>
-      Send Message
-    </button>
+    <button onClick={() => onNotify("Hello from Child")}>Send Message</button>
   );
 }
 
@@ -107,15 +105,11 @@ This is commonly called **child-to-parent communication using callback props**.
 
 ### **Senior React example: Updating parent state from child**
 
-```jsx
+```js
 import { useState } from "react";
 
 function Child({ onAdd }) {
-  return (
-    <button onClick={() => onAdd(100)}>
-      Add Amount
-    </button>
-  );
+  return <button onClick={() => onAdd(100)}>Add Amount</button>;
 }
 
 function Parent() {
@@ -146,7 +140,7 @@ In React, a function created during rendering normally has a new identity on eac
 
 If a callback is passed to a memoized child, this can cause unnecessary child renders.
 
-```jsx
+```js
 import { memo, useCallback, useState } from "react";
 
 const Child = memo(function Child({ onAdd }) {

@@ -4,7 +4,7 @@ A senior engineer asks you to add error handling around a `<button onClick={hand
 
 **Approach:** Explain that error boundaries don't catch event handler errors at all — the click handler executes outside any render/commit call stack the boundary could intercept, so wrapping the button changes nothing. Handle it with a local `try/catch` and turn the failure into UI state directly:
 
-```jsx
+```js
 function CheckoutButton() {
   const [error, setError] = useState(null);
 

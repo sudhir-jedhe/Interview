@@ -31,22 +31,22 @@ When a component re-renders (state or prop update):
 
 #### `useEffect` Cleanup
 
-* Runs after the browser has rendered the next screen to the user.
-* **Best for non-visual cleanups**: Canceling fetch requests (`AbortController`), unsubscribing from WebSockets or event emitters, clearing timer intervals (`clearInterval`).
-* Because it is non-blocking, it keeps UI transitions and animations fluid.
+- Runs after the browser has rendered the next screen to the user.
+- **Best for non-visual cleanups**: Canceling fetch requests (`AbortController`), unsubscribing from WebSockets or event emitters, clearing timer intervals (`clearInterval`).
+- Because it is non-blocking, it keeps UI transitions and animations fluid.
 
 #### `useLayoutEffect` Cleanup
 
-* Runs synchronously before the next layout effect and before the user sees the newly calculated frame.
-* **Best for DOM measurement or synchronization**: Cleaning up external canvas contexts, imperative animations, or layout-dependent event handlers (like dragging coordinates or measuring element bounding boxes).
-* If you manipulate the DOM inside `useLayoutEffect` (or tear down visual bindings in its cleanup), the user never sees an intermediate, broken state because it completes before the browser paints.
+- Runs synchronously before the next layout effect and before the user sees the newly calculated frame.
+- **Best for DOM measurement or synchronization**: Cleaning up external canvas contexts, imperative animations, or layout-dependent event handlers (like dragging coordinates or measuring element bounding boxes).
+- If you manipulate the DOM inside `useLayoutEffect` (or tear down visual bindings in its cleanup), the user never sees an intermediate, broken state because it completes before the browser paints.
 
 ---
 
 ### Code Example: Avoiding Visual Flicker
 
-```jsx
-import React, { useState, useRef, useLayoutEffect, useEffect } from 'react';
+```js
+import React, { useState, useRef, useLayoutEffect, useEffect } from "react";
 
 function Tooltip({ targetRect }) {
   const ref = useRef();
@@ -74,13 +74,12 @@ function Tooltip({ targetRect }) {
   return (
     <div
       ref={ref}
-      style={{ position: 'fixed', top: coords.top, left: coords.left }}
+      style={{ position: "fixed", top: coords.top, left: coords.left }}
     >
       Tooltip Content
     </div>
   );
 }
-
 ```
 
 Use `useEffect` by default for virtually all side effects. Reserve `useLayoutEffect` strictly for measuring layout (`getBoundingClientRect`, `scrollHeight`, scroll positions) or synchronously mutating the DOM before the browser paints.

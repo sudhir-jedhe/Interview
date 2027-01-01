@@ -6,7 +6,7 @@ A common React pattern is creating a custom hook that behaves like `setState` fr
 
 # Basic Implementation
 
-```tsx
+```js
 import { useState } from "react";
 
 function useObjectState<T extends object>(initialState: T) {
@@ -27,7 +27,7 @@ function useObjectState<T extends object>(initialState: T) {
 
 # Usage
 
-```tsx
+```js
 function Profile() {
   const [user, setUser] = useObjectState({
     name: "",
@@ -65,7 +65,7 @@ function Profile() {
 
 This is the version I recommend for interviews because it handles React state batching correctly. Similar discussions around object-state merging note the importance of supporting functional updates when state depends on previous state. [\[stackoverflow.com\]](https://stackoverflow.com/questions/55342406/updating-and-merging-state-object-using-react-usestate-hook), [\[stackoverflow.com\]](https://stackoverflow.com/questions/60921604/create-custom-hook-to-override-usestate-hook-and-merge-object-properties-reac)
 
-```tsx
+```js
 import { useState } from "react";
 
 type Update<T> = Partial<T> | ((prev: T) => Partial<T>);
@@ -92,7 +92,7 @@ export function useObjectState<T extends object>(initialState: T) {
 
 # Usage
 
-```tsx
+```js
 const [counter, setCounter] = useObjectState({
   count: 0,
   total: 100,
@@ -109,7 +109,7 @@ const increment = () => {
 
 # Form Handling Example
 
-```tsx
+```js
 const [form, setForm] = useObjectState({
   firstName: "",
   lastName: "",
@@ -123,7 +123,7 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 };
 ```
 
-```tsx
+```js
 <input
   name="firstName"
   value={form.firstName}
@@ -147,7 +147,7 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 
 # Even Better API
 
-```tsx
+```js
 function useObjectState<T extends object>(initialState: T) {
   const [state, setState] = useState(initialState);
 
@@ -172,7 +172,7 @@ function useObjectState<T extends object>(initialState: T) {
 
 Usage:
 
-```tsx
+```js
 const { state, merge, reset } = useObjectState({
   name: "",
   age: 0,
@@ -193,7 +193,7 @@ reset();
 
 React's `useState` **replaces** state:
 
-```tsx
+```js
 setUser({
   name: "John",
 });
@@ -201,7 +201,7 @@ setUser({
 
 Result:
 
-```tsx
+```js
 {
   name: "John";
 }
@@ -211,7 +211,7 @@ Other fields are lost.
 
 `useObjectState` merges:
 
-```tsx
+```js
 setUser({
   name: "John",
 });
@@ -219,7 +219,7 @@ setUser({
 
 Result:
 
-```tsx
+```js
 {
   name: "John",
   email: "john@test.com",
@@ -251,20 +251,20 @@ Result:
 ### Implementation
 
 ```javascript
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 function isPlainObject(value) {
-  return Object.prototype.toString.call(value) === '[object Object]';
+  return Object.prototype.toString.call(value) === "[object Object]";
 }
 
 export function useObjectState(initialValue = {}) {
   const [state, setState] = useState(() =>
-    isPlainObject(initialValue) ? initialValue : {}
+    isPlainObject(initialValue) ? initialValue : {},
   );
 
   const handleUpdate = useCallback((arg) => {
     setState((prevState) => {
-      const updates = typeof arg === 'function' ? arg(prevState) : arg;
+      const updates = typeof arg === "function" ? arg(prevState) : arg;
 
       // Ignore non-object updates or null to keep state shape intact
       if (!isPlainObject(updates)) return prevState;
@@ -272,7 +272,7 @@ export function useObjectState(initialValue = {}) {
       // Bail out if every incoming key already matches prevState via Object.is
       const keys = Object.keys(updates);
       const hasChanges = keys.some(
-        (key) => !Object.is(prevState[key], updates[key])
+        (key) => !Object.is(prevState[key], updates[key]),
       );
 
       if (!hasChanges) return prevState;
@@ -286,28 +286,27 @@ export function useObjectState(initialValue = {}) {
 
   return [state, handleUpdate];
 }
-
 ```
 
 ### Usage Example
 
 `useObjectState` eliminates repetitive `{ ...prev, field: value }` spreading across multi-field forms, filter panels, and UI configuration state:
 
-```jsx
-import { useObjectState } from './useObjectState';
+```js
+import { useObjectState } from "./useObjectState";
 
 function ProfileSettingsForm() {
   const [form, updateForm] = useObjectState({
-    username: 'alex_dev',
-    email: 'alex@example.com',
+    username: "alex_dev",
+    email: "alex@example.com",
     notifications: true,
     loginCount: 0,
   });
 
   const handleReset = () => {
     updateForm({
-      username: 'alex_dev',
-      email: 'alex@example.com',
+      username: "alex_dev",
+      email: "alex@example.com",
       notifications: true,
       loginCount: 0,
     });
@@ -358,14 +357,13 @@ function ProfileSettingsForm() {
     </form>
   );
 }
-
 ```
 
 ### Key Behaviors & Trade-Offs
 
-* **Shallow merge only:** Like class `this.setState`, `useObjectState` merges top-level properties (`{ ...prevState, ...updates }`). If your state contains nested objects (e.g., `user.address.city`), updating `address` requires spreading that nested level or using a deep-merge / `useImmer` helper.
-* **No-op bailout:** Checking `Object.is(prevState[key], updates[key])` before creating `{ ...prevState, ...updates }` ensures that calling `updateForm({ username: 'alex_dev' })` when `username` is already `'alex_dev'` returns `prevState` unchanged and skips a redundant re-render.
-* **Referentially stable updater:** Because `handleUpdate` relies on `setState((prevState) => ...)` with an empty dependency array `[]`, its function reference never changes across renders—making it safe to pass directly into `React.memo` child components.
+- **Shallow merge only:** Like class `this.setState`, `useObjectState` merges top-level properties (`{ ...prevState, ...updates }`). If your state contains nested objects (e.g., `user.address.city`), updating `address` requires spreading that nested level or using a deep-merge / `useImmer` helper.
+- **No-op bailout:** Checking `Object.is(prevState[key], updates[key])` before creating `{ ...prevState, ...updates }` ensures that calling `updateForm({ username: 'alex_dev' })` when `username` is already `'alex_dev'` returns `prevState` unchanged and skips a redundant re-render.
+- **Referentially stable updater:** Because `handleUpdate` relies on `setState((prevState) => ...)` with an empty dependency array `[]`, its function reference never changes across renders—making it safe to pass directly into `React.memo` child components.
 
 | Feature                        | `useState` (Built-in)                       | `useObjectState` (Custom)                 |
 | ------------------------------ | ------------------------------------------- | ----------------------------------------- |

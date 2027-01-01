@@ -35,7 +35,7 @@ The function receives a copy of the primitive value. Reassigning the parameter d
 ```js
 const employee = {
   name: "Alex",
-  salary: 50000
+  salary: 50000,
 };
 
 function updateEmployee(person) {
@@ -55,13 +55,13 @@ The function receives a copy of the object reference. Both references point to t
 ```js
 const employee = {
   name: "Alex",
-  salary: 50000
+  salary: 50000,
 };
 
 function updateEmployee(person) {
   person = {
     name: "John",
-    salary: 90000
+    salary: 90000,
   };
 }
 
@@ -85,7 +85,7 @@ JavaScript is always pass-by-value. For objects, the copied value is a reference
 
 ```js
 const user1 = {
-  name: "Alex"
+  name: "Alex",
 };
 
 const user2 = user1;
@@ -105,7 +105,7 @@ Both variables reference the same object.
 
 ```js
 const user1 = {
-  name: "Alex"
+  name: "Alex",
 };
 
 const user2 = { ...user1 };
@@ -147,8 +147,8 @@ const original = {
   name: "Alex",
   address: {
     city: "Pune",
-    country: "India"
-  }
+    country: "India",
+  },
 };
 
 const copied = { ...original };
@@ -183,8 +183,8 @@ The outer objects are different, but their `address` properties refer to the sam
 const copied = {
   ...original,
   address: {
-    ...original.address
-  }
+    ...original.address,
+  },
 };
 
 copied.address.city = "Mumbai";
@@ -210,8 +210,8 @@ For deeper structures, you need to copy each changed level or use an appropriate
 const original = {
   name: "Alex",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const copied = Object.assign({}, original);
@@ -230,8 +230,8 @@ The nested object is shared.
 const original = {
   name: "Alex",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const copied = structuredClone(original);
@@ -265,7 +265,7 @@ It copies enumerable own properties from source objects to a target object.
 
 ```js
 const source = {
-  name: "Alex"
+  name: "Alex",
 };
 
 const target = Object.assign({}, source);
@@ -300,13 +300,13 @@ If you mutate an existing object, its reference remains the same. React may not 
 
 ### **Incorrect approach**
 
-```jsx
+```js
 import { useState } from "react";
 
 function Employee() {
   const [employee, setEmployee] = useState({
     name: "Alex",
-    salary: 50000
+    salary: 50000,
   });
 
   const updateSalary = () => {
@@ -318,9 +318,7 @@ function Employee() {
   return (
     <div>
       <p>{employee.salary}</p>
-      <button onClick={updateSalary}>
-        Update Salary
-      </button>
+      <button onClick={updateSalary}>Update Salary</button>
     </div>
   );
 }
@@ -336,9 +334,9 @@ React may skip rendering because the new state is `Object.is`-equal to the previ
 
 ```js
 const updateSalary = () => {
-  setEmployee(previous => ({
+  setEmployee((previous) => ({
     ...previous,
-    salary: 80000
+    salary: 80000,
   }));
 };
 ```
@@ -365,7 +363,7 @@ Now a new object reference is created.
 
 ```js
 const [user, setUser] = useState({
-  name: "Alex"
+  name: "Alex",
 });
 
 const updateUser = () => {
@@ -388,7 +386,7 @@ React can skip rendering this update.
 const updateUser = () => {
   setUser({
     ...user,
-    name: "John"
+    name: "John",
   });
 };
 ```
@@ -419,19 +417,17 @@ const UserProfile = React.memo(function UserProfile({ user }) {
 
 Parent component:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
   const user = {
-    name: "Alex"
+    name: "Alex",
   };
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
 
       <UserProfile user={user} />
     </>
@@ -445,19 +441,20 @@ Therefore, `React.memo` sees a different prop reference and renders `UserProfile
 
 ### **Optimization using useMemo**
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
 
-  const user = useMemo(() => ({
-    name: "Alex"
-  }), []);
+  const user = useMemo(
+    () => ({
+      name: "Alex",
+    }),
+    [],
+  );
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
 
       <UserProfile user={user} />
     </>
@@ -540,7 +537,7 @@ Both operators compare object identity, not object contents.
 
 ```js
 let user = {
-  name: "Alex"
+  name: "Alex",
 };
 
 user = null;
@@ -554,7 +551,7 @@ The garbage collector can reclaim its memory later.
 
 ```js
 let user1 = {
-  name: "Alex"
+  name: "Alex",
 };
 
 let user2 = user1;
@@ -634,9 +631,7 @@ function setupDashboard() {
     console.log(largeData.length);
   }
 
-  document
-    .getElementById("dashboard")
-    .addEventListener("click", handleClick);
+  document.getElementById("dashboard").addEventListener("click", handleClick);
 }
 ```
 
@@ -745,15 +740,12 @@ const original = {
 
   createdAt: new Date("2026-01-01"),
 
-  skills: new Set([
-    "React",
-    "JavaScript"
-  ]),
+  skills: new Set(["React", "JavaScript"]),
 
   settings: new Map([
     ["theme", "dark"],
-    ["language", "English"]
-  ])
+    ["language", "English"],
+  ]),
 };
 
 // Create circular reference
@@ -856,7 +848,7 @@ It works for simple JSON-compatible objects, but has several limitations.
 ```js
 const original = {
   name: "Alex",
-  age: undefined
+  age: undefined,
 };
 
 const copied = JSON.parse(JSON.stringify(original));
@@ -871,7 +863,7 @@ The `age` property is removed.
 
 ```js
 const original = {
-  createdAt: new Date("2026-01-01")
+  createdAt: new Date("2026-01-01"),
 };
 
 const copied = JSON.parse(JSON.stringify(original));
@@ -890,7 +882,7 @@ The Date object is converted into a string.
 ```js
 const original = {
   map: new Map([["theme", "dark"]]),
-  set: new Set(["React", "JavaScript"])
+  set: new Set(["React", "JavaScript"]),
 };
 
 const copied = JSON.parse(JSON.stringify(original));
@@ -914,7 +906,7 @@ JSON.stringify(original);
 
 ```js
 const original = {
-  amount: 100n
+  amount: 100n,
 };
 
 JSON.stringify(original);
@@ -937,4 +929,3 @@ JSON.stringify(original);
 | Custom prototypes    | Not preserved                                     | Not generally preserved |
 
 **Interview takeaway:** JSON cloning is acceptable for simple JSON-compatible data, but `structuredClone()` is more appropriate when working with richer JavaScript data structures.
-

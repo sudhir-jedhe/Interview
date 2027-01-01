@@ -4,7 +4,7 @@ Here is a production-ready custom React hook, `useLazyBackground`, written in Ty
 
 ### 1. The Custom Hook Implementation
 
-```tsx
+```js
 import { useState, useEffect, useRef, CSSProperties } from 'react';
 
 export interface UseLazyBackgroundOptions {
@@ -105,7 +105,7 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
 
 ### 2. Example Usage in a Component
 
-```tsx
+```js
 import React from 'react';
 import { useLazyBackground } from './useLazyBackground';
 
@@ -150,10 +150,10 @@ export function HeroCard({ title, imageUrl }: HeroCardProps) {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  
+
   /* Fallback placeholder color */
   background-color: #e5e7eb;
-  
+
   /* Smooth fade-in once the background is populated */
   transition: opacity 0.3s ease-in-out;
 }
@@ -177,17 +177,16 @@ export function HeroCard({ title, imageUrl }: HeroCardProps) {
   border-radius: inherit;
   height: 100%;
 }
-
 ```
 
 ---
 
 ### Key Architectural Details
 
-* **Preloading via `new Image()`:** Updating the React state directly when the element intersects causes the browser to begin downloading the image, which can result in a blank/white flash while the bytes download. Preloading in an off-screen `Image()` instance ensures `backgroundImage` is set only after the resource is fully available in the browser cache.
-* **Race Condition Prevention:** The `isCancelled` flag inside `useEffect` ensures that if a component unmounts while the image is downloading, no state updates fire against an unmounted component.
-* **One-time Trigger (`observer.unobserve`):** Unobserving upon the first intersection stops ongoing thread overhead and prevents unnecessary re-renders when the user scrolls back and forth.
-* **Configurable `rootMargin`:** Setting a positive margin on the bottom (e.g., `300px`) starts the network request before the user scrolls the element into view, providing a seamless visual experience.
+- **Preloading via `new Image()`:** Updating the React state directly when the element intersects causes the browser to begin downloading the image, which can result in a blank/white flash while the bytes download. Preloading in an off-screen `Image()` instance ensures `backgroundImage` is set only after the resource is fully available in the browser cache.
+- **Race Condition Prevention:** The `isCancelled` flag inside `useEffect` ensures that if a component unmounts while the image is downloading, no state updates fire against an unmounted component.
+- **One-time Trigger (`observer.unobserve`):** Unobserving upon the first intersection stops ongoing thread overhead and prevents unnecessary re-renders when the user scrolls back and forth.
+- **Configurable `rootMargin`:** Setting a positive margin on the bottom (e.g., `300px`) starts the network request before the user scrolls the element into view, providing a seamless visual experience.
 
 This `useLazyBackground` hook is clean, well-typed, and handles the core lifecycle properly (`observer.unobserve`, off-DOM `new Image()` preloading, `isCancelled` guard, and SSR/legacy fallback).
 
@@ -197,39 +196,38 @@ Before dropping it into a production codebase or interview repo, here are a few 
 
 ### **1. Subtle Bugs & Edge Cases**
 
-* **No reset when `src` becomes `undefined` / `""`:**
+- **No reset when `src` becomes `undefined` / `""`:**
 
-```tsx
+```js
 if (!src) return;
-
 ```
 
-If a card previously displayed image A and `src` later changes to `undefined`, the early return leaves `activeSrc`, `isLoaded`, and `isError` stuck at their old values. Move the state resets *above* the `if (!src) return;` guard.
+If a card previously displayed image A and `src` later changes to `undefined`, the early return leaves `activeSrc`, `isLoaded`, and `isError` stuck at their old values. Move the state resets _above_ the `if (!src) return;` guard.
 
-* **`img.onload` / `img.onerror` not cleaned up & `src` order:**
-In the cleanup function, clearing `img.onload = null; img.onerror = null;` prevents holding references to the closure while a slow image download finishes. Also, attaching `onload` and `onerror` **before** setting `img.src = src` avoids a rare race condition in cached/synchronous scenarios.
-* **Array `threshold` causes unnecessary observer churn:**
-Because `threshold` is in the `useEffect` dependency array, passing an inline array like `threshold={[0, 0.5]}` recreates the `IntersectionObserver` on every render. Either memoize it internally or document that callers should pass a stable reference / primitive.
-* **Missing `import type` / `RefObject` import:**
-`React.RefObject<T null |>` references the global `React` namespace, which can fail under certain strict TypeScript setups (`jsx: "react-jsx"` without global React types). Importing `type RefObject` directly from `'react'` is safer.
-* **CSS `url("${activeSrc}")` quoting:**
-If `activeSrc` ever contains an unencoded `"` character, it breaks the CSS string. Escaping quotes (`activeSrc.replace(/"/g, '\\"')`) or using a sanitized URL keeps `backgroundImage` safe.
+- **`img.onload` / `img.onerror` not cleaned up & `src` order:**
+  In the cleanup function, clearing `img.onload = null; img.onerror = null;` prevents holding references to the closure while a slow image download finishes. Also, attaching `onload` and `onerror` **before** setting `img.src = src` avoids a rare race condition in cached/synchronous scenarios.
+- **Array `threshold` causes unnecessary observer churn:**
+  Because `threshold` is in the `useEffect` dependency array, passing an inline array like `threshold={[0, 0.5]}` recreates the `IntersectionObserver` on every render. Either memoize it internally or document that callers should pass a stable reference / primitive.
+- **Missing `import type` / `RefObject` import:**
+  `React.RefObject<T null |>` references the global `React` namespace, which can fail under certain strict TypeScript setups (`jsx: "react-jsx"` without global React types). Importing `type RefObject` directly from `'react'` is safer.
+- **CSS `url("${activeSrc}")` quoting:**
+  If `activeSrc` ever contains an unencoded `"` character, it breaks the CSS string. Escaping quotes (`activeSrc.replace(/"/g, '\\"')`) or using a sanitized URL keeps `backgroundImage` safe.
 
 ---
 
 ### **2. Quick Upgrades Worth Adding**
 
-* **Placeholder / low-res blur-up support (`placeholderSrc`):** Returning `{ backgroundImage: ... }` with a tiny low-res placeholder until `isLoaded` flips to `true` creates a much smoother UX than a flat grey box.
-* **Memoized `style` object:** Currently `const style: CSSProperties = activeSrc ? ... : {};` allocates a new object reference on every render. Wrapping it in `useMemo` keeps referential equality stable if passed to a `React.memo` child.
+- **Placeholder / low-res blur-up support (`placeholderSrc`):** Returning `{ backgroundImage: ... }` with a tiny low-res placeholder until `isLoaded` flips to `true` creates a much smoother UX than a flat grey box.
+- **Memoized `style` object:** Currently `const style: CSSProperties = activeSrc ? ... : {};` allocates a new object reference on every render. Wrapping it in `useMemo` keeps referential equality stable if passed to a `React.memo` child.
 
 Rewrite useLazyBackground in TypeScript fixing the empty-src reset bug, attaching onload/onerror before img.src with cleanup, importing RefObject directly, and memoizing the returned style object.
 
 Here is the production-ready rewrite of **`useLazyBackground.ts`** with all four fixes applied:
 
-* **Empty `src` reset fix:** Resets `activeSrc`, `isLoaded`, and `isError` *before* the `if (!src) return;` guard so clearing a previously loaded image never leaves stale state behind.
-* **Safe `Image()` lifecycle:** Attaches `onload` and `onerror` **before** assigning `img.src`, and clears both handlers in the effect cleanup to avoid lingering closure references.
-* **Explicit `type RefObject` import:** Imports `RefObject` and `CSSProperties` directly from `'react'` instead of relying on the global `React` namespace.
-* **Memoized `style` object & escaped quotes:** Wraps `style` in `useMemo` for referential stability and escapes double quotes inside the URL string.
+- **Empty `src` reset fix:** Resets `activeSrc`, `isLoaded`, and `isError` _before_ the `if (!src) return;` guard so clearing a previously loaded image never leaves stale state behind.
+- **Safe `Image()` lifecycle:** Attaches `onload` and `onerror` **before** assigning `img.src`, and clears both handlers in the effect cleanup to avoid lingering closure references.
+- **Explicit `type RefObject` import:** Imports `RefObject` and `CSSProperties` directly from `'react'` instead of relying on the global `React` namespace.
+- **Memoized `style` object & escaped quotes:** Wraps `style` in `useMemo` for referential stability and escapes double quotes inside the URL string.
 
 ---
 
@@ -243,7 +241,7 @@ import {
   useRef,
   type CSSProperties,
   type RefObject,
-} from 'react';
+} from "react";
 
 export interface UseLazyBackgroundOptions {
   /** The URL of the high-res image to lazy load */
@@ -270,7 +268,7 @@ export interface UseLazyBackgroundResult<T extends HTMLElement> {
 
 export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
   src,
-  rootMargin = '0px 0px 200px 0px',
+  rootMargin = "0px 0px 200px 0px",
   threshold = 0,
 }: UseLazyBackgroundOptions): UseLazyBackgroundResult<T> {
   const ref = useRef<T | null>(null);
@@ -290,7 +288,7 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
     if (!element) return;
 
     // Fallback for SSR or browsers without IntersectionObserver
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
       setActiveSrc(src);
       setIsLoaded(true);
       return;
@@ -324,7 +322,7 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
 
         img.src = src;
       },
-      { rootMargin, threshold }
+      { rootMargin, threshold },
     );
 
     observer.observe(element);
@@ -349,7 +347,6 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
 
   return { ref, style, isLoaded, isError };
 }
-
 ```
 
 Extend this TypeScript useLazyBackground hook with an optional low-res placeholderSrc blur-up background and a manual retry() function for failed image loads.
@@ -358,9 +355,9 @@ Here is the extended TypeScript **`useLazyBackground.ts`** hook with **`placehol
 
 ### What Was Added
 
-* **`placeholderSrc?: string`:** Displays a low-res placeholder immediately with a CSS `filter: blur(...)` transition until the high-res `src` finishes downloading off-DOM, then swaps cleanly to `src` with `filter: none`.
-* **`retry: () => void`:** Uses a memoized `useCallback` that increments a `retryCount` key in the effect dependency array—clearing `isError` and immediately re-triggering the image load without requiring the user to scroll away and back.
-* **Stabilized `src` / `placeholderSrc` URL escaping:** Escapes double quotes inside both URL strings before building `backgroundImage`.
+- **`placeholderSrc?: string`:** Displays a low-res placeholder immediately with a CSS `filter: blur(...)` transition until the high-res `src` finishes downloading off-DOM, then swaps cleanly to `src` with `filter: none`.
+- **`retry: () => void`:** Uses a memoized `useCallback` that increments a `retryCount` key in the effect dependency array—clearing `isError` and immediately re-triggering the image load without requiring the user to scroll away and back.
+- **Stabilized `src` / `placeholderSrc` URL escaping:** Escapes double quotes inside both URL strings before building `backgroundImage`.
 
 ---
 
@@ -375,7 +372,7 @@ import {
   useCallback,
   type CSSProperties,
   type RefObject,
-} from 'react';
+} from "react";
 
 export interface UseLazyBackgroundOptions {
   /** The URL of the high-res image to lazy load */
@@ -411,7 +408,7 @@ function formatBackgroundUrl(url: string): string {
 export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
   src,
   placeholderSrc,
-  rootMargin = '0px 0px 200px 0px',
+  rootMargin = "0px 0px 200px 0px",
   threshold = 0,
 }: UseLazyBackgroundOptions): UseLazyBackgroundResult<T> {
   const ref = useRef<T | null>(null);
@@ -447,7 +444,7 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
     if (!element) return;
 
     // Fallback for SSR or browsers without IntersectionObserver
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
       setActiveSrc(src);
       setIsLoaded(true);
       return;
@@ -496,7 +493,7 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
         observer.unobserve(element);
         loadImage();
       },
-      { rootMargin, threshold }
+      { rootMargin, threshold },
     );
 
     observer.observe(element);
@@ -517,16 +514,16 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
     if (activeSrc) {
       return {
         backgroundImage: formatBackgroundUrl(activeSrc),
-        filter: 'none',
-        transition: 'filter 0.35s ease-out',
+        filter: "none",
+        transition: "filter 0.35s ease-out",
       };
     }
 
     if (placeholderSrc) {
       return {
         backgroundImage: formatBackgroundUrl(placeholderSrc),
-        filter: 'blur(12px)',
-        transition: 'filter 0.35s ease-out',
+        filter: "blur(12px)",
+        transition: "filter 0.35s ease-out",
       };
     }
 
@@ -535,14 +532,13 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
 
   return { ref, style, isLoaded, isError, retry };
 }
-
 ```
 
 ---
 
 ### Example Usage (`HeroCard.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import { useLazyBackground } from './useLazyBackground';
 
@@ -599,9 +595,9 @@ To prevent inline `threshold` arrays like `[0, 0.5]` from recreating the `Inters
 
 ### How It Works
 
-* `thresholdKey = Array.isArray(threshold) ? threshold.join(',') : String(threshold)` turns `[0, 0.5]` into `"0,0.5"` (a primitive string compared by value, not object identity).
-* `stableThreshold` uses `useMemo` keyed only on `thresholdKey`, so passing a fresh `[0, 0.5]` array on every render produces the exact same `stableThreshold` reference unless the actual numbers change.
-* The `IntersectionObserver` `useEffect` depends on `stableThreshold` instead of the raw `threshold` prop.
+- `thresholdKey = Array.isArray(threshold) ? threshold.join(',') : String(threshold)` turns `[0, 0.5]` into `"0,0.5"` (a primitive string compared by value, not object identity).
+- `stableThreshold` uses `useMemo` keyed only on `thresholdKey`, so passing a fresh `[0, 0.5]` array on every render produces the exact same `stableThreshold` reference unless the actual numbers change.
+- The `IntersectionObserver` `useEffect` depends on `stableThreshold` instead of the raw `threshold` prop.
 
 ---
 
@@ -616,7 +612,7 @@ import {
   useCallback,
   type CSSProperties,
   type RefObject,
-} from 'react';
+} from "react";
 
 export interface UseLazyBackgroundOptions {
   /** The URL of the high-res image to lazy load */
@@ -649,7 +645,7 @@ function formatBackgroundUrl(url: string): string {
 export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
   src,
   placeholderSrc,
-  rootMargin = '0px 0px 200px 0px',
+  rootMargin = "0px 0px 200px 0px",
   threshold = 0,
 }: UseLazyBackgroundOptions): UseLazyBackgroundResult<T> {
   const ref = useRef<T | null>(null);
@@ -663,12 +659,12 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
 
   // Stabilize inline threshold arrays (e.g. [0, 0.5]) by value
   const thresholdKey = Array.isArray(threshold)
-    ? threshold.join(',')
+    ? threshold.join(",")
     : String(threshold);
 
   const stableThreshold = useMemo<number | number[]>(() => {
-    if (thresholdKey.includes(',')) {
-      return thresholdKey.split(',').map(Number);
+    if (thresholdKey.includes(",")) {
+      return thresholdKey.split(",").map(Number);
     }
     return Number(thresholdKey);
   }, [thresholdKey]);
@@ -697,7 +693,7 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
     if (!element) return;
 
     // Fallback for SSR or browsers without IntersectionObserver
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
       setActiveSrc(src);
       setIsLoaded(true);
       return;
@@ -746,7 +742,7 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
         observer.unobserve(element);
         loadImage();
       },
-      { rootMargin, threshold: stableThreshold }
+      { rootMargin, threshold: stableThreshold },
     );
 
     observer.observe(element);
@@ -767,16 +763,16 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
     if (activeSrc) {
       return {
         backgroundImage: formatBackgroundUrl(activeSrc),
-        filter: 'none',
-        transition: 'filter 0.35s ease-out',
+        filter: "none",
+        transition: "filter 0.35s ease-out",
       };
     }
 
     if (placeholderSrc) {
       return {
         backgroundImage: formatBackgroundUrl(placeholderSrc),
-        filter: 'blur(12px)',
-        transition: 'filter 0.35s ease-out',
+        filter: "blur(12px)",
+        transition: "filter 0.35s ease-out",
       };
     }
 
@@ -785,5 +781,4 @@ export function useLazyBackground<T extends HTMLElement = HTMLDivElement>({
 
   return { ref, style, isLoaded, isError, retry };
 }
-
 ```

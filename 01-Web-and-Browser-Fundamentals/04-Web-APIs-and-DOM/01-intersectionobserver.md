@@ -42,7 +42,7 @@ observer.observe(target);
 
 - **`root`**: The element used as the viewport for checking visibility. Must be an ancestor of the target. If `null` or omitted, it defaults to the browser viewport.
 - **`rootMargin`**: Offsets applied to the root element's bounding box (syntax similar to CSS `margin`: e.g., `'10px 20px 30px 40px'`).
-- *Tip:* Using `'200px'` allows you to trigger lazy loads **before** the user actually scrolls to the element.
+- _Tip:_ Using `'200px'` allows you to trigger lazy loads **before** the user actually scrolls to the element.
 
 - **`threshold`**: A single number or an array of numbers between `0.0` and `1.0`.
 - `0.0`: Triggers as soon as the first pixel enters the viewport.
@@ -65,7 +65,7 @@ Inside your callback, each `entry` provides details about the intersection state
 
 #### 1. Reusable React Custom Hook (`useIntersectionObserver`)
 
-```tsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 export function useIsVisible(options?: IntersectionObserverInit) {

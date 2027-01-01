@@ -2,7 +2,7 @@
 
 ✅ Prefer native HTML
 
-```jsx
+```js
 <button>
 <select>
 <input>

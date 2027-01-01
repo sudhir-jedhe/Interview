@@ -23,43 +23,42 @@ Here is a production-ready registration form with schema validation, custom erro
 
 ```typescript
 // schema/registrationSchema.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 export const registrationSchema = z
   .object({
     username: z
       .string()
-      .min(3, 'Username must be at least 3 characters')
-      .max(20, 'Username cannot exceed 20 characters'),
-    email: z.string().email('Please enter a valid email address'),
+      .min(3, "Username must be at least 3 characters")
+      .max(20, "Username cannot exceed 20 characters"),
+    email: z.string().email("Please enter a valid email address"),
     password: z
       .string()
-      .min(8, 'Password must be at least 8 characters')
-      .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
-      .regex(/[0-9]/, 'Password must contain at least one number'),
+      .min(8, "Password must be at least 8 characters")
+      .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+      .regex(/[0-9]/, "Password must contain at least one number"),
     confirmPassword: z.string(),
-    role: z.enum(['developer', 'designer', 'manager'], {
-      errorMap: () => ({ message: 'Please select a valid role' }),
+    role: z.enum(["developer", "designer", "manager"], {
+      errorMap: () => ({ message: "Please select a valid role" }),
     }),
     agreeToTerms: z.boolean().refine((val) => val === true, {
-      message: 'You must accept the terms and conditions',
+      message: "You must accept the terms and conditions",
     }),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword'], // Attach error specifically to confirmPassword field
+    message: "Passwords do not match",
+    path: ["confirmPassword"], // Attach error specifically to confirmPassword field
   });
 
 // Infer TypeScript type directly from the Zod schema
 export type RegistrationFormData = z.infer<typeof registrationSchema>;
-
 ```
 
 ---
 
 ### Step 2: Build the Form Component
 
-```tsx
+```js
 // components/RegistrationForm.tsx
 import React from 'react';
 import { useForm } from 'react-hook-form';
@@ -243,7 +242,7 @@ export function RegistrationForm() {
 
 For UI libraries like Material UI, Radix, or React Select that don't expose a native DOM `ref`, React Hook Form provides the **`<Controller/>`** component.
 
-```tsx
+```js
 import { useForm, Controller } from 'react-hook-form';
 import ReactSelect from 'react-select'; // Third-party controlled component
 
@@ -291,7 +290,7 @@ export function SkillsForm() {
 
 If a child component needs to read a specific form value without forcing the entire parent form to re-render, use the **`useWatch`** hook.
 
-```tsx
+```js
 import { useWatch, Control } from 'react-hook-form';
 import { RegistrationFormData } from '../schema/registrationSchema';
 
@@ -334,30 +333,29 @@ Here is a complete, type-safe example using **React Hook Form**, **TypeScript**,
 
 ```typescript
 // schema/invoiceSchema.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 export const invoiceItemSchema = z.object({
-  description: z.string().min(1, 'Description is required'),
-  quantity: z.coerce.number().min(1, 'Min 1'),
-  price: z.coerce.number().min(0.01, 'Min $0.01'),
+  description: z.string().min(1, "Description is required"),
+  quantity: z.coerce.number().min(1, "Min 1"),
+  price: z.coerce.number().min(0.01, "Min $0.01"),
 });
 
 export const invoiceSchema = z.object({
-  clientName: z.string().min(2, 'Client name is required'),
+  clientName: z.string().min(2, "Client name is required"),
   items: z
     .array(invoiceItemSchema)
-    .min(1, 'At least one invoice item is required'),
+    .min(1, "At least one invoice item is required"),
 });
 
 export type InvoiceFormData = z.infer<typeof invoiceSchema>;
-
 ```
 
 ---
 
 ### Step 2: Implement the Dynamic Form Component
 
-```tsx
+```js
 // components/InvoiceForm.tsx
 import React from 'react';
 import { useForm, useFieldArray, useWatch } from 'react-hook-form';
@@ -612,24 +610,27 @@ export function InvoiceForm() {
 ## 3. Important Rules to Avoid Bugs
 
 1. **Always use `field.id` as the React `key`:**
-Do **not** use array `index` as the `key` in `.map()`. React Hook Form generates a unique internal identifier (`field.id`) for every row. Using `field.id` ensures inputs keep their correct value and focus state when items are reordered or deleted.
+   Do **not** use array `index` as the `key` in `.map()`. React Hook Form generates a unique internal identifier (`field.id`) for every row. Using `field.id` ensures inputs keep their correct value and focus state when items are reordered or deleted.
 
-```tsx
+```js
 // ❌ BAD
-{fields.map((field, index) => <div key={index}>...</div>)}
+{
+  fields.map((field, index) => <div key={index}>...</div>);
+}
 
 // ✅ GOOD
-{fields.map((field, index) => <div key={field.id}>...</div>)}
-
+{
+  fields.map((field, index) => <div key={field.id}>...</div>);
+}
 ```
 
 1. **Cast field names explicitly with `as const` in TypeScript:**
-When registering dynamic fields (`items.${index}.fieldName`), append `as const` so TypeScript infers string literal paths properly.
+   When registering dynamic fields (`items.${index}.fieldName`), append `as const` so TypeScript infers string literal paths properly.
 
-```tsx
+```js
 {...register(`items.${index}.description` as const)}
 
 ```
 
 1. **Do not destruct `fields` and modify it directly:**
-Treat `fields` as read-only. Always use helper methods (`append`, `remove`, `move`) to update array items.
+   Treat `fields` as read-only. Always use helper methods (`append`, `remove`, `move`) to update array items.

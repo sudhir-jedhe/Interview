@@ -2,15 +2,21 @@ Here is a clean, fully functional React `CheckoutStepper` component built with s
 
 ### Complete React Component
 
-```jsx
-import React, { useState } from 'react';
-import { Check, CreditCard, ShoppingBag, Truck, ShieldCheck } from 'lucide-react';
+```js
+import React, { useState } from "react";
+import {
+  Check,
+  CreditCard,
+  ShoppingBag,
+  Truck,
+  ShieldCheck,
+} from "lucide-react";
 
 const STEPS = [
-  { id: 1, name: 'Cart Summary', icon: ShoppingBag },
-  { id: 2, name: 'Shipping Details', icon: Truck },
-  { id: 3, name: 'Payment Method', icon: CreditCard },
-  { id: 4, name: 'Review Order', icon: ShieldCheck },
+  { id: 1, name: "Cart Summary", icon: ShoppingBag },
+  { id: 2, name: "Shipping Details", icon: Truck },
+  { id: 3, name: "Payment Method", icon: CreditCard },
+  { id: 4, name: "Review Order", icon: ShieldCheck },
 ];
 
 export default function CheckoutStepper() {
@@ -53,23 +59,32 @@ export default function CheckoutStepper() {
           const isCurrent = step.id === currentStep && !isCompleted;
 
           return (
-            <div key={step.id} className="relative z-10 flex flex-col items-center">
+            <div
+              key={step.id}
+              className="relative z-10 flex flex-col items-center"
+            >
               <button
                 onClick={() => !isCompleted && setCurrentStep(step.id)}
                 disabled={isCompleted}
                 className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-all duration-200 ${
                   isDone
-                    ? 'bg-indigo-600 text-white'
+                    ? "bg-indigo-600 text-white"
                     : isCurrent
-                    ? 'bg-white border-2 border-indigo-600 text-indigo-600 ring-4 ring-indigo-100'
-                    : 'bg-gray-100 text-gray-400 border border-gray-300'
+                      ? "bg-white border-2 border-indigo-600 text-indigo-600 ring-4 ring-indigo-100"
+                      : "bg-gray-100 text-gray-400 border border-gray-300"
                 }`}
               >
-                {isDone ? <Check className="w-5 h-5" /> : <Icon className="w-5 h-5" />}
+                {isDone ? (
+                  <Check className="w-5 h-5" />
+                ) : (
+                  <Icon className="w-5 h-5" />
+                )}
               </button>
               <span
                 className={`text-xs mt-2 font-medium ${
-                  isCurrent || isDone ? 'text-gray-900 font-semibold' : 'text-gray-400'
+                  isCurrent || isDone
+                    ? "text-gray-900 font-semibold"
+                    : "text-gray-400"
                 }`}
               >
                 {step.name}
@@ -86,8 +101,12 @@ export default function CheckoutStepper() {
             <div className="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3">
               <Check className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold text-gray-800">Order Placed Successfully!</h3>
-            <p className="text-sm text-gray-500 mt-1">Thank you for your purchase.</p>
+            <h3 className="text-xl font-bold text-gray-800">
+              Order Placed Successfully!
+            </h3>
+            <p className="text-sm text-gray-500 mt-1">
+              Thank you for your purchase.
+            </p>
           </div>
         ) : (
           <div className="text-center">
@@ -109,8 +128,8 @@ export default function CheckoutStepper() {
             disabled={currentStep === 1}
             className={`px-5 py-2 text-sm font-medium rounded-lg border transition-colors ${
               currentStep === 1
-                ? 'opacity-40 cursor-not-allowed border-gray-200 text-gray-400'
-                : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+                ? "opacity-40 cursor-not-allowed border-gray-200 text-gray-400"
+                : "border-gray-300 text-gray-700 hover:bg-gray-50"
             }`}
           >
             Back
@@ -119,23 +138,22 @@ export default function CheckoutStepper() {
             onClick={handleNext}
             className="px-5 py-2 text-sm font-medium rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
           >
-            {currentStep === STEPS.length ? 'Place Order' : 'Continue'}
+            {currentStep === STEPS.length ? "Place Order" : "Continue"}
           </button>
         </div>
       )}
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Dynamic Progress Bar**: Smoothly animates width based on `currentStep`.
-* **Clickable Navigation**: Users can jump directly to prior steps by clicking step icons.
-* **Icons & States**: Differentiates completed (checkmarks), current (accent ring), and pending steps cleanly.
+- **Dynamic Progress Bar**: Smoothly animates width based on `currentStep`.
+- **Clickable Navigation**: Users can jump directly to prior steps by clicking step icons.
+- **Icons & States**: Differentiates completed (checkmarks), current (accent ring), and pending steps cleanly.
 
 We can expand this to include form validation (e.g., React Hook Form / Zod), integrate Framer Motion for step transitions, or build out individual step components. Tell me where you'd like to take it next!
 
@@ -149,8 +167,8 @@ Depending on your requirements, three primary component patterns fit this scenar
 
 This pattern exposes individual sub-components (`Stepper`, `Stepper.Step`, `Stepper.Panel`, `Stepper.Controls`) that implicitly share state via React Context. It provides **maximum flexibility** over layout and styling while keeping state management hidden.
 
-```jsx
-import React, { createContext, useContext, useState } from 'react';
+```js
+import React, { createContext, useContext, useState } from "react";
 
 const StepperContext = createContext(null);
 
@@ -162,7 +180,9 @@ export function Stepper({ children, initialStep = 1, onComplete }) {
   const goTo = (step) => setCurrentStep(step);
 
   return (
-    <StepperContext.Provider value={{ currentStep, next, back, goTo, onComplete }}>
+    <StepperContext.Provider
+      value={{ currentStep, next, back, goTo, onComplete }}
+    >
       <div className="stepper-container">{children}</div>
     </StepperContext.Provider>
   );
@@ -177,7 +197,7 @@ Stepper.Step = function Step({ step, children }) {
   return (
     <button
       onClick={() => goTo(step)}
-      className={`step-btn ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}`}
+      className={`step-btn ${isActive ? "active" : ""} ${isDone ? "done" : ""}`}
     >
       {children}
     </button>
@@ -198,20 +218,21 @@ Stepper.Controls = function Controls({ totalSteps }) {
 
   return (
     <div className="stepper-controls">
-      <button onClick={back} disabled={currentStep === 1}>Back</button>
+      <button onClick={back} disabled={currentStep === 1}>
+        Back
+      </button>
       <button onClick={isLast ? onComplete : next}>
-        {isLast ? 'Complete' : 'Next'}
+        {isLast ? "Complete" : "Next"}
       </button>
     </div>
   );
 };
-
 ```
 
 #### Declarative Usage Example
 
-```jsx
-<Stepper totalSteps={3} onComplete={() => alert('Order Placed!')}>
+```js
+<Stepper totalSteps={3} onComplete={() => alert("Order Placed!")}>
   {/* Custom Layout Header */}
   <div className="flex justify-between">
     <Stepper.Step step={1}>Cart</Stepper.Step>
@@ -220,14 +241,19 @@ Stepper.Controls = function Controls({ totalSteps }) {
   </div>
 
   {/* Panels */}
-  <Stepper.Panel step={1}><CartView /></Stepper.Panel>
-  <Stepper.Panel step={2}><ShippingForm /></Stepper.Panel>
-  <Stepper.Panel step={3}><PaymentForm /></Stepper.Panel>
+  <Stepper.Panel step={1}>
+    <CartView />
+  </Stepper.Panel>
+  <Stepper.Panel step={2}>
+    <ShippingForm />
+  </Stepper.Panel>
+  <Stepper.Panel step={3}>
+    <PaymentForm />
+  </Stepper.Panel>
 
   {/* Footer Controls */}
   <Stepper.Controls totalSteps={3} />
 </Stepper>
-
 ```
 
 ---
@@ -236,8 +262,8 @@ Stepper.Controls = function Controls({ totalSteps }) {
 
 If you need complete control over rendering or want to build completely different UI components (e.g., a modal wizard vs. a page-level wizard) using the exact same logic, extract the state machine into a **custom hook**.
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 export function useStepper({ totalSteps, initialStep = 1 }) {
   const [currentStep, setCurrentStep] = useState(initialStep);
@@ -266,31 +292,33 @@ export function useStepper({ totalSteps, initialStep = 1 }) {
     goTo,
   };
 }
-
 ```
 
 #### Usage Example
 
-```jsx
+```js
 function CheckoutWizard() {
-  const { currentStep, isFirstStep, isLastStep, next, back } = useStepper({ totalSteps: 3 });
+  const { currentStep, isFirstStep, isLastStep, next, back } = useStepper({
+    totalSteps: 3,
+  });
 
   return (
     <div>
       <h2>Step {currentStep} of 3</h2>
-      
+
       {currentStep === 1 && <CartSummary />}
       {currentStep === 2 && <ShippingForm />}
       {currentStep === 3 && <PaymentForm />}
 
       <div>
-        <button onClick={back} disabled={isFirstStep}>Previous</button>
-        <button onClick={next}>{isLastStep ? 'Finish' : 'Next'}</button>
+        <button onClick={back} disabled={isFirstStep}>
+          Previous
+        </button>
+        <button onClick={next}>{isLastStep ? "Finish" : "Next"}</button>
       </div>
     </div>
   );
 }
-
 ```
 
 ---
@@ -299,11 +327,11 @@ function CheckoutWizard() {
 
 If your steps are dynamic (e.g., generated from an API response or feature flags), pass a `steps` configuration array to a self-contained controller component.
 
-```jsx
+```js
 const checkoutConfig = [
-  { id: 'cart', title: 'Cart Summary', component: CartSummary },
-  { id: 'shipping', title: 'Shipping Details', component: ShippingForm },
-  { id: 'payment', title: 'Payment', component: PaymentForm },
+  { id: "cart", title: "Cart Summary", component: CartSummary },
+  { id: "shipping", title: "Shipping Details", component: ShippingForm },
+  { id: "payment", title: "Payment", component: PaymentForm },
 ];
 
 function ConfigurableStepper({ steps }) {
@@ -312,17 +340,20 @@ function ConfigurableStepper({ steps }) {
 
   return (
     <div>
-      <HeaderNav steps={steps} activeIndex={activeIndex} setActiveIndex={setActiveIndex} />
-      
+      <HeaderNav
+        steps={steps}
+        activeIndex={activeIndex}
+        setActiveIndex={setActiveIndex}
+      />
+
       {/* Dynamic Component Injection */}
-      <CurrentStepComponent 
+      <CurrentStepComponent
         onNext={() => setActiveIndex((prev) => prev + 1)}
         onBack={() => setActiveIndex((prev) => prev - 1)}
       />
     </div>
   );
 }
-
 ```
 
 ---

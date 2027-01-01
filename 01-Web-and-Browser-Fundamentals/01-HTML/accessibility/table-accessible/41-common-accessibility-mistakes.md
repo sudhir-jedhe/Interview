@@ -2,13 +2,13 @@
 
 ### ❌ Missing Label
 
-```jsx
+```js
 <select>
 ```
 
 ### ✅ Correct
 
-```jsx
+```js
 <label htmlFor="country">
   Country
 </label>
@@ -16,35 +16,34 @@
 <select id="country">
 ```
 
-***
+---
 
 ### ❌ Using Placeholder Only
 
-```jsx
+```js
 <select placeholder="Country">
 ```
 
 `placeholder` is not a label.
 
-***
+---
 
 ### ❌ Building Custom Dropdowns Unnecessarily
 
-```jsx
+```js
 <div onClick={openDropdown}>
 ```
 
 Custom dropdowns require significant keyboard and ARIA work.
 
-***
+---
 
 ### ✅ Prefer Native Select
 
-```jsx
+```js
 <select>
 ```
 
 whenever possible.
 
-***
-
+---

@@ -2,7 +2,7 @@
 
 This implementation integrates with React Router (v6/v7).
 
-```tsx
+```js
 // useUrlPagination.ts
 import { useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -181,4 +181,3 @@ export const useUrlPagination = ({
 ```
 
 ---
-

@@ -41,7 +41,7 @@ Clicking modal content does NOT close.
 
 Backdrop:
 
-```jsx
+```js
 <div
   className="backdrop"
   onClick={onClose}
@@ -50,7 +50,7 @@ Backdrop:
 
 Modal content:
 
-```jsx
+```js
 <div
   className="modal"
   onClick={(e) =>
@@ -81,7 +81,7 @@ Modal remains open
 
 ## Optional: Prop to Enable/Disable Backdrop Close
 
-```jsx
+```js
 {
   closeOnBackdrop && <div onClick={onClose} />;
 }
@@ -97,7 +97,7 @@ Confirm Delete
 
 Example usage:
 
-```jsx
+```js
 <Modal closeOnBackdrop={false} />
 ```
 
@@ -107,7 +107,7 @@ Example usage:
 
 For unsaved changes:
 
-```jsx
+```js
 function handleBackdropClose() {
   if (isDirty) {
     const confirmed = window.confirm("Discard changes?");
@@ -131,7 +131,7 @@ Chat Composer
 
 # Full Enhanced Modal Component
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 import { createPortal } from "react-dom";

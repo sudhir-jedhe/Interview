@@ -1,15 +1,15 @@
 # Output: Which Cache Setting Wins?
 
-```tsx
+```js
 // app/report/page.tsx
-export const revalidate = 3600
+export const revalidate = 3600;
 
 export default async function ReportPage() {
-  const data = await fetch('https://api.example.com/report', {
-    cache: 'no-store',
-  })
-  const report = await data.json()
-  return <ReportView data={report} />
+  const data = await fetch("https://api.example.com/report", {
+    cache: "no-store",
+  });
+  const report = await data.json();
+  return <ReportView data={report} />;
 }
 ```
 

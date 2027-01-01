@@ -20,17 +20,17 @@ We'll create two boxes (`box1` and `box2`). Students can be moved from `box1` to
 
 ### Complete Code Example in React
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 // Simulate the API calls using promises
 const getStudentsFromAPI1 = () => {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve([
-        { name: 'John Doe', marks: 85, registrationId: '1' },
-        { name: 'Jane Smith', marks: 90, registrationId: '2' },
-        { name: 'Alex Johnson', marks: 75, registrationId: '3' },
+        { name: "John Doe", marks: 85, registrationId: "1" },
+        { name: "Jane Smith", marks: 90, registrationId: "2" },
+        { name: "Alex Johnson", marks: 75, registrationId: "3" },
       ]);
     }, 1000);
   });
@@ -40,9 +40,9 @@ const getStudentsFromAPI2 = () => {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve([
-        { name: 'Sam Green', marks: 88, registrationId: '4' },
-        { name: 'Emily White', marks: 92, registrationId: '2' }, // Duplicate registrationId with API1
-        { name: 'Chris Brown', marks: 80, registrationId: '5' },
+        { name: "Sam Green", marks: 88, registrationId: "4" },
+        { name: "Emily White", marks: 92, registrationId: "2" }, // Duplicate registrationId with API1
+        { name: "Chris Brown", marks: 80, registrationId: "5" },
       ]);
     }, 1000);
   });
@@ -63,7 +63,9 @@ const App = () => {
       // Merge the data and remove duplicates based on registrationId
       const allStudents = [...studentsFromAPI1, ...studentsFromAPI2];
       const uniqueStudents = Array.from(
-        new Map(allStudents.map(student => [student.registrationId, student])).values()
+        new Map(
+          allStudents.map((student) => [student.registrationId, student]),
+        ).values(),
       );
 
       setBox1(uniqueStudents); // Initially, all students are in box1
@@ -75,7 +77,7 @@ const App = () => {
   const handleSelect = (studentId) => {
     setSelectedStudents((prevSelected) => {
       if (prevSelected.includes(studentId)) {
-        return prevSelected.filter(id => id !== studentId);
+        return prevSelected.filter((id) => id !== studentId);
       } else {
         return [...prevSelected, studentId];
       }
@@ -83,21 +85,33 @@ const App = () => {
   };
 
   const moveToBox2 = () => {
-    const selectedData = box1.filter(student => selectedStudents.includes(student.registrationId));
+    const selectedData = box1.filter((student) =>
+      selectedStudents.includes(student.registrationId),
+    );
     setBox2([...box2, ...selectedData]);
-    setBox1(box1.filter(student => !selectedStudents.includes(student.registrationId)));
+    setBox1(
+      box1.filter(
+        (student) => !selectedStudents.includes(student.registrationId),
+      ),
+    );
     setSelectedStudents([]); // Clear selection
   };
 
   const moveToBox1 = () => {
-    const selectedData = box2.filter(student => selectedStudents.includes(student.registrationId));
+    const selectedData = box2.filter((student) =>
+      selectedStudents.includes(student.registrationId),
+    );
     setBox1([...box1, ...selectedData]);
-    setBox2(box2.filter(student => !selectedStudents.includes(student.registrationId)));
+    setBox2(
+      box2.filter(
+        (student) => !selectedStudents.includes(student.registrationId),
+      ),
+    );
     setSelectedStudents([]); // Clear selection
   };
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+    <div style={{ display: "flex", justifyContent: "space-between" }}>
       {/* Box 1: Students List with checkboxes */}
       <div>
         <h3>Box 1</h3>

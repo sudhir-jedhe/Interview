@@ -8,9 +8,9 @@ Because any client can invoke these endpoints directly via `POST` requests, Reac
 
 When you write `'use server'` on an exported function or inside a component:
 
-* The React compiler strips the function body from the client bundle.
-* It replaces the function with an **Action Reference** containing a cryptographically derived hash ID (e.g., `7f8a9b2c3d4e5f...`).
-* The build system creates an internal server-side manifest mapping this action ID to the actual executable module code on the server.
+- The React compiler strips the function body from the client bundle.
+- It replaces the function with an **Action Reference** containing a cryptographically derived hash ID (e.g., `7f8a9b2c3d4e5f...`).
+- The build system creates an internal server-side manifest mapping this action ID to the actual executable module code on the server.
 
 ```js
 [Build Phase]
@@ -29,7 +29,7 @@ Clients cannot discover server logic or filesystem paths from the client bundle;
 
 When you bind server-side data to a Server Action inside a Server Component (for example, passing an entity ID), React **cryptographically encrypts and signs** the bound arguments before sending them to the client.
 
-```tsx
+```js
 // app/posts/[id]/page.tsx (Server Component)
 import { deletePostAction } from '@/app/actions';
 
@@ -55,8 +55,11 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
 
 ```html
 <input type="hidden" name="$ACTION_REF_0" value="..." />
-<input type="hidden" name="$ACTION_KEY_0" value="enc_a7f920c8b3...[HMAC-SHA256]" />
-
+<input
+  type="hidden"
+  name="$ACTION_KEY_0"
+  value="enc_a7f920c8b3...[HMAC-SHA256]"
+/>
 ```
 
 1. **Decryption & Signature Verification:** When the client submits the form, the server verifies the cryptographic signature before executing the function. **If a user tampers with the bound arguments in the browser DOM, decryption fails, and the action aborts with an authentication/tamper error.**
@@ -73,15 +76,15 @@ Before executing any Server Action, the runtime validates incoming HTTP headers 
 
 $$\text{Origin} \equiv \text{Host} \quad \text{or} \quad \text{X-Forwarded-Host}$$
 
-* If an attacker hosts a malicious website (`evil-site.com`) that submits a `<form action="[https://your-app.com/api/](https://your-app.com/api/)..." method="POST">`, the browser sends `Origin: [https://evil-site.com](https://evil-site.com)`.
-* The server detects the origin mismatch and **rejects the request with a `403 Forbidden**`.
+- If an attacker hosts a malicious website (`evil-site.com`) that submits a `<form action="[https://your-app.com/api/](https://your-app.com/api/)..." method="POST">`, the browser sends `Origin: [https://evil-site.com](https://evil-site.com)`.
+- The server detects the origin mismatch and **rejects the request with a `403 Forbidden**`.
 
 #### Defense 2: Custom Action Headers & CORS Restrictions
 
 When invoked via JavaScript transitions (`useActionState` or `startTransition`):
 
-* The browser sends a custom header (e.g., `Next-Action: <hash>` or `Accept: text/x-component`).
-* Browsers strictly forbid cross-origin scripts from setting custom headers without explicit CORS approval from the destination server. Cross-origin `fetch` calls will trigger a CORS preflight failure by default.
+- The browser sends a custom header (e.g., `Next-Action: <hash>` or `Accept: text/x-component`).
+- Browsers strictly forbid cross-origin scripts from setting custom headers without explicit CORS approval from the destination server. Cross-origin `fetch` calls will trigger a CORS preflight failure by default.
 
 #### Defense 3: `SameSite` Cookies
 
@@ -97,32 +100,35 @@ Because Server Action IDs are accessible to any user inspecting their network ta
 
 ```typescript
 // app/actions/account.ts
-'use server';
+"use server";
 
-import { auth } from '@/lib/auth';
-import db from '@/lib/db';
-import { z } from 'zod';
+import { auth } from "@/lib/auth";
+import db from "@/lib/db";
+import { z } from "zod";
 
 const UpdateSchema = z.object({
-  role: z.enum(['USER', 'ADMIN']),
+  role: z.enum(["USER", "ADMIN"]),
 });
 
-export async function updateUserRoleAction(targetUserId: string, formData: FormData) {
+export async function updateUserRoleAction(
+  targetUserId: string,
+  formData: FormData,
+) {
   // 1. Authenticate: Verify the session token
   const session = await auth();
   if (!session || !session.user) {
-    throw new Error('401 Unauthorized');
+    throw new Error("401 Unauthorized");
   }
 
   // 2. Authorize: Check if the current user has permission
-  if (session.user.role !== 'ADMIN') {
-    throw new Error('403 Forbidden: Insufficient permissions');
+  if (session.user.role !== "ADMIN") {
+    throw new Error("403 Forbidden: Insufficient permissions");
   }
 
   // 3. Validate Inputs
-  const parsed = UpdateSchema.safeParse({ role: formData.get('role') });
+  const parsed = UpdateSchema.safeParse({ role: formData.get("role") });
   if (!parsed.success) {
-    throw new Error('Invalid input');
+    throw new Error("Invalid input");
   }
 
   // 4. Perform Mutation
@@ -131,7 +137,6 @@ export async function updateUserRoleAction(targetUserId: string, formData: FormD
     data: { role: parsed.data.role },
   });
 }
-
 ```
 
 ---

@@ -2,35 +2,28 @@ In JavaScript, **`compose()`** is a functional programming utility that combines
 
 The functions execute **right to left**.
 
-***
+---
 
 ## Basic Compose Implementation
 
 ```javascript
 function compose(...fns) {
   return function (value) {
-    return fns.reduceRight(
-      (acc, fn) => fn(acc),
-      value
-    );
+    return fns.reduceRight((acc, fn) => fn(acc), value);
   };
 }
 ```
 
-***
+---
 
 ## Example
 
 ```javascript
-const add2 = x => x + 2;
-const multiply3 = x => x * 3;
-const square = x => x * x;
+const add2 = (x) => x + 2;
+const multiply3 = (x) => x * 3;
+const square = (x) => x * x;
 
-const composed = compose(
-  square,
-  multiply3,
-  add2
-);
+const composed = compose(square, multiply3, add2);
 
 console.log(composed(2));
 ```
@@ -46,10 +39,10 @@ square(12)   => 144
 > **Output:**
 
 ```javascript
-144
+144;
 ```
 
-***
+---
 
 # Visual Flow
 
@@ -71,36 +64,36 @@ Input: 2
 144
 ```
 
-***
+---
 
 # Compare with `pipe()`
 
 ### Compose
 
 ```javascript
-compose(f3, f2, f1)
+compose(f3, f2, f1);
 ```
 
 Executes:
 
 ```javascript
-f3(f2(f1(x)))
+f3(f2(f1(x)));
 ```
 
 Right ➜ Left
 
-***
+---
 
 ### Pipe
 
 ```javascript
-pipe(f1, f2, f3)
+pipe(f1, f2, f3);
 ```
 
 Executes:
 
 ```javascript
-f3(f2(f1(x)))
+f3(f2(f1(x)));
 ```
 
 Left ➜ Right
@@ -110,15 +103,12 @@ Implementation:
 ```javascript
 function pipe(...fns) {
   return function (value) {
-    return fns.reduce(
-      (acc, fn) => fn(acc),
-      value
-    );
+    return fns.reduce((acc, fn) => fn(acc), value);
   };
 }
 ```
 
-***
+---
 
 # Multiple Arguments Support
 
@@ -126,11 +116,8 @@ function pipe(...fns) {
 function compose(...fns) {
   return (...args) =>
     fns.reduceRight(
-      (acc, fn, index) =>
-        index === fns.length - 1
-          ? fn(...acc)
-          : fn(acc),
-      args
+      (acc, fn, index) => (index === fns.length - 1 ? fn(...acc) : fn(acc)),
+      args,
     );
 }
 ```
@@ -139,10 +126,9 @@ function compose(...fns) {
 
 ```javascript
 const sum = (a, b) => a + b;
-const double = x => x * 2;
+const double = (x) => x * 2;
 
-const result =
-  compose(double, sum);
+const result = compose(double, sum);
 
 console.log(result(5, 10));
 ```
@@ -150,65 +136,49 @@ console.log(result(5, 10));
 Output:
 
 ```javascript
-30
+30;
 ```
 
-***
+---
 
 # React Example
 
 ```javascript
-const trim = str => str.trim();
+const trim = (str) => str.trim();
 
-const toLower =
-  str => str.toLowerCase();
+const toLower = (str) => str.toLowerCase();
 
-const removeSpaces =
-  str => str.replace(/\s+/g, "-");
+const removeSpaces = (str) => str.replace(/\s+/g, "-");
 
-const formatSlug = compose(
-  removeSpaces,
-  toLower,
-  trim
-);
+const formatSlug = compose(removeSpaces, toLower, trim);
 
-console.log(
-  formatSlug("  React JS Developer  ")
-);
+console.log(formatSlug("  React JS Developer  "));
 ```
 
 Output:
 
 ```javascript
-react-js-developer
+react - js - developer;
 ```
 
-***
+---
 
 # Async Compose
 
 ```javascript
 function composeAsync(...fns) {
-  return value =>
-    fns.reduceRight(
-      (promise, fn) =>
-        promise.then(fn),
-      Promise.resolve(value)
-    );
+  return (value) =>
+    fns.reduceRight((promise, fn) => promise.then(fn), Promise.resolve(value));
 }
 ```
 
 ### Example
 
 ```javascript
-const add1 = async x => x + 1;
-const double = async x => x * 2;
+const add1 = async (x) => x + 1;
+const double = async (x) => x * 2;
 
-const fn =
-  composeAsync(
-    double,
-    add1
-  );
+const fn = composeAsync(double, add1);
 
 fn(5).then(console.log);
 ```
@@ -216,27 +186,23 @@ fn(5).then(console.log);
 Output:
 
 ```javascript
-12
+12;
 ```
 
-***
+---
 
 # Interview-Ready Polyfill
 
 ```javascript
 function compose(...fns) {
-  return x =>
-    fns.reduceRight(
-      (acc, fn) => fn(acc),
-      x
-    );
+  return (x) => fns.reduceRight((acc, fn) => fn(acc), x);
 }
 ```
 
 ### Complexity
 
-* Time Complexity: **O(n)** (`n` = number of functions)
-* Space Complexity: **O(1)**
+- Time Complexity: **O(n)** (`n` = number of functions)
+- Space Complexity: **O(1)**
 
 ### Interview One-Liner
 
@@ -247,23 +213,22 @@ function compose(...fns) {
 Normal `compose()` works synchronously:
 
 ```javascript
-const compose = (...fns) => x =>
-  fns.reduceRight(
-    (acc, fn) => fn(acc),
-    x
-  );
+const compose =
+  (...fns) =>
+  (x) =>
+    fns.reduceRight((acc, fn) => fn(acc), x);
 ```
 
 However, with async functions:
 
 ```javascript
-const add1 = async x => x + 1;
-const double = async x => x * 2;
+const add1 = async (x) => x + 1;
+const double = async (x) => x * 2;
 ```
 
 This won't work correctly because each function returns a `Promise`.
 
-***
+---
 
 ### Async Compose Implementation
 
@@ -281,31 +246,27 @@ function composeAsync(...fns) {
 }
 ```
 
-***
+---
 
 ### Example
 
 ```javascript
-const add1 = async x => {
+const add1 = async (x) => {
   console.log("add1");
   return x + 1;
 };
 
-const double = async x => {
+const double = async (x) => {
   console.log("double");
   return x * 2;
 };
 
-const square = async x => {
+const square = async (x) => {
   console.log("square");
   return x * x;
 };
 
-const calculate = composeAsync(
-  square,
-  double,
-  add1
-);
+const calculate = composeAsync(square, double, add1);
 
 calculate(5).then(console.log);
 ```
@@ -333,10 +294,10 @@ square
 > **Output:**
 
 ```javascript
-144
+144;
 ```
 
-***
+---
 
 ## Compose with Multiple Arguments
 
@@ -348,26 +309,22 @@ The last function in the chain can accept multiple arguments.
 function compose(...fns) {
   return (...args) =>
     fns.reduceRight(
-      (acc, fn, index) =>
-        index === fns.length - 1
-          ? fn(...acc)
-          : fn(acc),
-      args
+      (acc, fn, index) => (index === fns.length - 1 ? fn(...acc) : fn(acc)),
+      args,
     );
 }
 ```
 
-***
+---
 
 ### Example 1
 
 ```javascript
 const sum = (a, b) => a + b;
 
-const double = x => x * 2;
+const double = (x) => x * 2;
 
-const result =
-  compose(double, sum);
+const result = compose(double, sum);
 
 console.log(result(5, 10));
 ```
@@ -387,39 +344,27 @@ double(15)
 > **Output:**
 
 ```javascript
-30
+30;
 ```
 
-***
+---
 
 ### Example 2
 
 ```javascript
-const createUser = (
+const createUser = (first, last) => ({
   first,
-  last
-) => ({
-  first,
-  last
+  last,
 });
 
-const addFullName = user => ({
+const addFullName = (user) => ({
   ...user,
-  fullName:
-    `${user.first} ${user.last}`
+  fullName: `${user.first} ${user.last}`,
 });
 
-const formatUser = compose(
-  addFullName,
-  createUser
-);
+const formatUser = compose(addFullName, createUser);
 
-console.log(
-  formatUser(
-    "Sudhir",
-    "Jedhe"
-  )
-);
+console.log(formatUser("Sudhir", "Jedhe"));
 ```
 
 > **Output:**
@@ -432,7 +377,7 @@ console.log(
 }
 ```
 
-***
+---
 
 ## Async Compose with Multiple Arguments
 
@@ -461,19 +406,13 @@ function composeAsync(...fns) {
 ```javascript
 const sum = async (a, b) => a + b;
 
-const double = async x => x * 2;
+const double = async (x) => x * 2;
 
-const square = async x => x * x;
+const square = async (x) => x * x;
 
-const calculate =
-  composeAsync(
-    square,
-    double,
-    sum
-  );
+const calculate = composeAsync(square, double, sum);
 
-calculate(2, 3)
-  .then(console.log);
+calculate(2, 3).then(console.log);
 ```
 
 ### Execution
@@ -495,60 +434,44 @@ square(10)
 > **Output:**
 
 ```javascript
-100
+100;
 ```
 
-***
+---
 
 ## Interview Comparison
 
 ### Compose
 
 ```javascript
-compose(
-  square,
-  double,
-  add1
-)(5);
+compose(square, double, add1)(5);
 ```
 
 Equivalent to:
 
 ```javascript
-square(
-  double(
-    add1(5)
-  )
-);
+square(double(add1(5)));
 ```
 
 Right → Left execution
 
-***
+---
 
 ### Pipe
 
 ```javascript
-pipe(
-  add1,
-  double,
-  square
-)(5);
+pipe(add1, double, square)(5);
 ```
 
 Equivalent to:
 
 ```javascript
-square(
-  double(
-    add1(5)
-  )
-);
+square(double(add1(5)));
 ```
 
 Left → Right execution
 
-***
+---
 
 ### Senior Interview Answer
 
@@ -588,7 +511,7 @@ function composeAsync(...fns) {
 }
 ```
 
-***
+---
 
 ### Example
 
@@ -600,24 +523,19 @@ const fetchUser = async (id) => {
 
   return {
     id,
-    name: "Sudhir"
+    name: "Sudhir",
   };
 };
 
 const formatUser = async (user) => ({
   ...user,
-  displayName: user.name.toUpperCase()
+  displayName: user.name.toUpperCase(),
 });
 
-const processUser =
-  composeAsync(
-    formatUser,
-    fetchUser
-  );
+const processUser = composeAsync(formatUser, fetchUser);
 
 try {
-  const result =
-    await processUser(1);
+  const result = await processUser(1);
 
   console.log(result);
 } catch (error) {
@@ -635,7 +553,7 @@ try {
 }
 ```
 
-***
+---
 
 ### Failure Case
 
@@ -649,34 +567,26 @@ Output:
 Compose failed: Invalid User
 ```
 
-***
+---
 
 # 2. Compose vs Pipe
 
 Both combine functions, but execution order differs.
 
-***
+---
 
 ## Compose
 
 ### Right → Left
 
 ```javascript
-compose(
-  square,
-  double,
-  add1
-)(5);
+compose(square, double, add1)(5);
 ```
 
 Equivalent to:
 
 ```javascript
-square(
-  double(
-    add1(5)
-  )
-);
+square(double(add1(5)));
 ```
 
 ### Flow
@@ -691,28 +601,20 @@ square(
 144
 ```
 
-***
+---
 
 ## Pipe
 
 ### Left → Right
 
 ```javascript
-pipe(
-  add1,
-  double,
-  square
-)(5);
+pipe(add1, double, square)(5);
 ```
 
 Equivalent to:
 
 ```javascript
-square(
-  double(
-    add1(5)
-  )
-);
+square(double(add1(5)));
 ```
 
 ### Flow
@@ -727,7 +629,7 @@ square(
 144
 ```
 
-***
+---
 
 ## Implementations
 
@@ -736,11 +638,8 @@ square(
 ```javascript
 const compose =
   (...fns) =>
-  value =>
-    fns.reduceRight(
-      (acc, fn) => fn(acc),
-      value
-    );
+  (value) =>
+    fns.reduceRight((acc, fn) => fn(acc), value);
 ```
 
 ### Pipe
@@ -748,14 +647,11 @@ const compose =
 ```javascript
 const pipe =
   (...fns) =>
-  value =>
-    fns.reduce(
-      (acc, fn) => fn(acc),
-      value
-    );
+  (value) =>
+    fns.reduce((acc, fn) => fn(acc), value);
 ```
 
-***
+---
 
 ## Comparison
 
@@ -765,9 +661,9 @@ const pipe =
 | Readability            | Less intuitive | More intuitive |
 | Functional Programming | Common         | Common         |
 | Redux Utility Style    | Often          | Less common    |
-| Beginner Friendly      | ❌              | ✅              |
+| Beginner Friendly      | ❌             | ✅             |
 
-***
+---
 
 # 3. React Example Using Async Compose
 
@@ -777,71 +673,52 @@ Imagine a React component that:
 2. Formats data
 3. Calculates role information
 
-***
+---
 
 ### Async Functions
 
 ```javascript
 const fetchUser = async (id) => {
-  const response = await fetch(
-    `/api/users/${id}`
-  );
+  const response = await fetch(`/api/users/${id}`);
 
   return response.json();
 };
 
 const addFullName = async (user) => ({
   ...user,
-  fullName:
-    `${user.firstName} ${user.lastName}`
+  fullName: `${user.firstName} ${user.lastName}`,
 });
 
-const addAccessLevel = async (
-  user
-) => ({
+const addAccessLevel = async (user) => ({
   ...user,
-  accessLevel:
-    user.role === "Admin"
-      ? "Full"
-      : "Limited"
+  accessLevel: user.role === "Admin" ? "Full" : "Limited",
 });
 ```
 
-***
+---
 
 ### Compose Pipeline
 
 ```javascript
-const buildUser =
-  composeAsync(
-    addAccessLevel,
-    addFullName,
-    fetchUser
-  );
+const buildUser = composeAsync(addAccessLevel, addFullName, fetchUser);
 ```
 
-***
+---
 
 ### React Component
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
 function UserProfile() {
-  const [user, setUser] =
-    useState(null);
+  const [user, setUser] = useState(null);
 
-  const [error, setError] =
-    useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     async function loadUser() {
       try {
-        const result =
-          await buildUser(1);
+        const result = await buildUser(1);
 
         setUser(result);
       } catch (err) {
@@ -862,27 +739,17 @@ function UserProfile() {
 
   return (
     <div>
-      <h2>
-        {user.fullName}
-      </h2>
+      <h2>{user.fullName}</h2>
 
-      <p>
-        Role:
-        {" "}
-        {user.role}
-      </p>
+      <p>Role: {user.role}</p>
 
-      <p>
-        Access:
-        {" "}
-        {user.accessLevel}
-      </p>
+      <p>Access: {user.accessLevel}</p>
     </div>
   );
 }
 ```
 
-***
+---
 
 ## Visual Pipeline
 
@@ -904,7 +771,7 @@ final user object
 React UI
 ```
 
-***
+---
 
 ## Senior Interview Answer
 

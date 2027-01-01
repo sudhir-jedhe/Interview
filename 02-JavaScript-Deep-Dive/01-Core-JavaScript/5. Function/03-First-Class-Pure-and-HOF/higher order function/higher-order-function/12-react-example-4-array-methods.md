@@ -2,21 +2,14 @@
 
 ### map()
 
-```jsx
-const users = [
-  "Sudhir",
-  "John",
-  "Apoorva"
-];
+```js
+const users = ["Sudhir", "John", "Apoorva"];
 
 function App() {
-
   return (
     <ul>
-      {users.map(user => (
-        <li key={user}>
-          {user}
-        </li>
+      {users.map((user) => (
+        <li key={user}>{user}</li>
       ))}
     </ul>
   );
@@ -26,12 +19,11 @@ function App() {
 Because:
 
 ```javascript
-map()
+map();
 ```
 
 accepts a function.
 
 It is a Higher-Order Function.
 
-***
-
+---

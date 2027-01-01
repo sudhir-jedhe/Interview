@@ -687,13 +687,13 @@ For example, a focused native button can be activated with Enter or Space.
 
 This is why native HTML is important:
 
-```jsx
+```js
 <button onClick={saveData}>Save</button>
 ```
 
 Prefer this over:
 
-```jsx
+```js
 <div onClick={saveData}>Save</div>
 ```
 
@@ -721,7 +721,7 @@ React provides a Synthetic Event abstraction.
 
 Example:
 
-```jsx
+```js
 function SaveButton() {
   function handleClick(event) {
     console.log(event.type);
@@ -758,7 +758,7 @@ React 17+ no longer pools Synthetic Events in the old way, so `persist()` is gen
 
 ### **A common React performance mistake**
 
-```jsx
+```js
 function App() {
   const [position, setPosition] = React.useState({
     x: 0,
@@ -791,7 +791,7 @@ Potential consequences:
 
 For a simple visual drag, an alternative is to keep transient coordinates in a ref and update a DOM transform through `requestAnimationFrame`.
 
-```jsx
+```js
 function Draggable() {
   const elementRef = React.useRef(null);
   const positionRef = React.useRef({ x: 0, y: 0 });

@@ -17,7 +17,7 @@ All of them must be cleaned up during unmount.
 
 ## ❌ Incorrect Implementation
 
-```jsx
+```js
 useEffect(() => {
   window.addEventListener("resize", onResize);
 
@@ -45,7 +45,7 @@ Forgotten event listeners are one of the most common memory leak patterns.
 
 ## ✅ Proper Cleanup
 
-```jsx
+```js
 useEffect(() => {
   function onResize() {
     console.log("resize");
@@ -81,7 +81,7 @@ This pattern ensures listeners do not survive after component unmount.
 
 ## Advanced Example
 
-```jsx
+```js
 useEffect(() => {
   const controller = new AbortController();
 
@@ -114,4 +114,3 @@ API Requests
 which are all common leak sources.
 
 ---
-

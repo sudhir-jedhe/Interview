@@ -44,7 +44,7 @@ Here is the complete, integrated update to our zero-dependency table engine. We'
 
 ```typescript
 // types/menus.ts
-export type MenuTargetType = 'column' | 'row' | 'cell';
+export type MenuTargetType = "column" | "row" | "cell";
 
 export interface BaseMenuCoords {
   x: number;
@@ -52,17 +52,17 @@ export interface BaseMenuCoords {
 }
 
 export interface ColumnMenuPayload {
-  type: 'column';
+  type: "column";
   columnId: string;
 }
 
 export interface RowMenuPayload {
-  type: 'row';
+  type: "row";
   rowId: string | number;
 }
 
 export interface CellMenuPayload {
-  type: 'cell';
+  type: "cell";
   rowId: string | number;
   columnId: string;
   value: any;
@@ -72,7 +72,8 @@ export type ActiveMenuState = (
   | ColumnMenuPayload
   | RowMenuPayload
   | CellMenuPayload
-) & BaseMenuCoords;
+) &
+  BaseMenuCoords;
 
 export interface MenuItem {
   id: string;
@@ -83,7 +84,6 @@ export interface MenuItem {
   divider?: boolean;
   onClick?: () => void;
 }
-
 ```
 
 ---
@@ -92,7 +92,7 @@ export interface MenuItem {
 
 A clean, floating menu handler that closes on outside clicks or `Escape` keypresses, with support for divider lines and danger actions.
 
-```tsx
+```js
 // components/TableContextMenu.tsx
 import React, { useEffect, useRef } from 'react';
 import { MenuItem } from '../types/menus';
@@ -227,7 +227,7 @@ Here is the updated table component integrating:
 2. **Row Actions**: Quick Edit Row, Duplicate Row, Select/Deselect, Delete Row, Export Row CSV.
 3. **Cell Actions**: Copy Cell Value, Quick Filter by Value, Clear Cell, Edit Cell.
 
-```tsx
+```js
 // components/EnterpriseTableWithMenus.tsx
 import React, { useState } from 'react';
 import { useTableEngine } from '../hooks/useTableEngine';
@@ -589,7 +589,7 @@ export const EnterpriseTableWithMenus: React.FC = () => {
 
 Add this story into `src/stories/EnterpriseTable.stories.tsx`:
 
-```tsx
+```js
 // src/stories/EnterpriseTable.stories.tsx (append)
 import { EnterpriseTableWithMenus } from '../components/EnterpriseTableWithMenus';
 

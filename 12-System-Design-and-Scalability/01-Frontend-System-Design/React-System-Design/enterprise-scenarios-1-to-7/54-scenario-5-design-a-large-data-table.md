@@ -28,13 +28,12 @@ Rendering hundreds of thousands of DOM elements simultaneously can create severe
 
 For example:
 
-```jsx
-{transactions.map(transaction => (
-  <TransactionRow
-    key={transaction.id}
-    transaction={transaction}
-  />
-))}
+```js
+{
+  transactions.map((transaction) => (
+    <TransactionRow key={transaction.id} transaction={transaction} />
+  ));
+}
 ```
 
 If `transactions` contains 100,000 records, React may need to manage an enormous number of elements.
@@ -137,7 +136,7 @@ Popular libraries:
 
 Example using TanStack Virtual:
 
-```jsx
+```js
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
@@ -148,7 +147,7 @@ export default function TransactionList({ transactions }) {
     count: transactions.length,
     getScrollElement: () => parentRef.current,
     estimateSize: () => 48,
-    overscan: 5
+    overscan: 5,
   });
 
   return (
@@ -156,16 +155,16 @@ export default function TransactionList({ transactions }) {
       ref={parentRef}
       style={{
         height: 500,
-        overflow: "auto"
+        overflow: "auto",
       }}
     >
       <div
         style={{
           height: `${rowVirtualizer.getTotalSize()}px`,
-          position: "relative"
+          position: "relative",
         }}
       >
-        {rowVirtualizer.getVirtualItems().map(virtualRow => {
+        {rowVirtualizer.getVirtualItems().map((virtualRow) => {
           const transaction = transactions[virtualRow.index];
 
           return (
@@ -177,7 +176,7 @@ export default function TransactionList({ transactions }) {
                 left: 0,
                 width: "100%",
                 height: `${virtualRow.size}px`,
-                transform: `translateY(${virtualRow.start}px)`
+                transform: `translateY(${virtualRow.start}px)`,
               }}
             >
               {transaction.id} - {transaction.amount}
@@ -225,7 +224,7 @@ function useDebouncedValue(value, delay = 400) {
 
 Usage:
 
-```jsx
+```js
 function TransactionSearch() {
   const [search, setSearch] = useState("");
 
@@ -238,7 +237,7 @@ function TransactionSearch() {
   return (
     <input
       value={search}
-      onChange={event => setSearch(event.target.value)}
+      onChange={(event) => setSearch(event.target.value)}
       placeholder="Search transactions"
     />
   );
@@ -270,4 +269,3 @@ A better approach:
 - How do you prevent stale API responses?
 
 **Senior-level insight:** For large enterprise tables, combine server-side pagination/filtering with virtualization when the user experience benefits from continuous scrolling.
-

@@ -16,11 +16,11 @@ Focused purely on UI rendering.
 
 #### **Example**
 
-```jsx
+```js
 // Presentational Component (Stateless)
 const UserList = ({ users }) => (
   <ul>
-    {users.map(user => (
+    {users.map((user) => (
       <li key={user.id}>{user.name}</li>
     ))}
   </ul>
@@ -32,8 +32,8 @@ const UserListContainer = () => {
 
   React.useEffect(() => {
     fetch("/api/users")
-      .then(res => res.json())
-      .then(data => setUsers(data));
+      .then((res) => res.json())
+      .then((data) => setUsers(data));
   }, []);
 
   return <UserList users={users} />;
@@ -55,7 +55,7 @@ An HOC is a function that takes a component and returns a new component with add
 
 ```javascript
 // Higher-Order Component
-const withLoading = WrappedComponent => {
+const withLoading = (WrappedComponent) => {
   return function WithLoadingComponent({ isLoading, ...props }) {
     if (isLoading) return <p>Loading...</p>;
     return <WrappedComponent {...props} />;
@@ -65,7 +65,7 @@ const withLoading = WrappedComponent => {
 // Wrapped Component
 const UserList = ({ users }) => (
   <ul>
-    {users.map(user => (
+    {users.map((user) => (
       <li key={user.id}>{user.name}</li>
     ))}
   </ul>
@@ -88,14 +88,14 @@ Uses a **function as a prop** to share logic between components.
 
 #### **Example**
 
-```jsx
+```js
 const DataFetcher = ({ url, render }) => {
   const [data, setData] = React.useState(null);
 
   React.useEffect(() => {
     fetch(url)
-      .then(res => res.json())
-      .then(data => setData(data));
+      .then((res) => res.json())
+      .then((data) => setData(data));
   }, [url]);
 
   return render(data);
@@ -104,11 +104,11 @@ const DataFetcher = ({ url, render }) => {
 const UserList = () => (
   <DataFetcher
     url="/api/users"
-    render={data => {
+    render={(data) => {
       if (!data) return <p>Loading...</p>;
       return (
         <ul>
-          {data.map(user => (
+          {data.map((user) => (
             <li key={user.id}>{user.name}</li>
           ))}
         </ul>
@@ -131,7 +131,7 @@ Allows components to work together with implicit relationships.
 
 #### **Example**
 
-```jsx
+```js
 const Tabs = ({ children }) => {
   const [activeIndex, setActiveIndex] = React.useState(0);
 
@@ -139,7 +139,7 @@ const Tabs = ({ children }) => {
     React.cloneElement(child, {
       active: index === activeIndex,
       onSelect: () => setActiveIndex(index),
-    })
+    }),
   );
 };
 
@@ -176,7 +176,7 @@ The component manages its state internally via `ref`.
 
 #### **Example**
 
-```jsx
+```js
 // Controlled Component
 const ControlledInput = ({ value, onChange }) => (
   <input value={value} onChange={onChange} />
@@ -210,14 +210,14 @@ A custom hook abstracts reusable logic in a function.
 
 #### **Example**
 
-```jsx
-const useFetch = url => {
+```js
+const useFetch = (url) => {
   const [data, setData] = React.useState(null);
 
   React.useEffect(() => {
     fetch(url)
-      .then(res => res.json())
-      .then(data => setData(data));
+      .then((res) => res.json())
+      .then((data) => setData(data));
   }, [url]);
 
   return data;
@@ -229,7 +229,7 @@ const UserList = () => {
   if (!users) return <p>Loading...</p>;
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -250,7 +250,7 @@ Redux follows the **unidirectional data flow** architecture. It is useful for ma
 
 #### **Example**
 
-```jsx
+```js
 // Action
 const increment = () => ({ type: "INCREMENT" });
 
@@ -269,7 +269,7 @@ const store = createStore(counterReducer);
 
 // Component
 const Counter = () => {
-  const count = useSelector(state => state);
+  const count = useSelector((state) => state);
   const dispatch = useDispatch();
 
   return (
@@ -313,7 +313,7 @@ Use the Context API to manage state without prop drilling.
 
 #### **Example**
 
-```jsx
+```js
 const UserContext = React.createContext();
 
 const UserProvider = ({ children }) => {
@@ -432,7 +432,9 @@ const Button = styled.button`
 `;
 
 // Usage
-<Button bg="green" color="white" hoverBg="darkgreen">Click Me</Button>;
+<Button bg="green" color="white" hoverBg="darkgreen">
+  Click Me
+</Button>;
 ```
 
 ##### **Benefits**
@@ -471,7 +473,7 @@ Use CSS Modules to create scoped and extensible styles that can be overridden.
 
 **Button.js**:
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 const Button = ({ variant = "primary", className = "", children }) => {
@@ -483,7 +485,9 @@ const Button = ({ variant = "primary", className = "", children }) => {
 };
 
 // Usage
-<Button variant="secondary" className="custom-class">Click Me</Button>;
+<Button variant="secondary" className="custom-class">
+  Click Me
+</Button>;
 ```
 
 ##### **Benefits**
@@ -499,7 +503,7 @@ Use utility-first frameworks like **Tailwind CSS** for extensible, composable st
 
 ##### **Example**
 
-```jsx
+```js
 const Button = ({ className, children }) => {
   const baseClasses =
     "px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-700";
@@ -603,7 +607,7 @@ Use composition patterns to allow users to inject styles or child components.
 
 ##### **Example**
 
-```jsx
+```js
 const Card = ({ header, footer, children }) => {
   return (
     <div className="card">
@@ -659,7 +663,7 @@ This pattern ensures **customizability**, **flexibility**, and **reusability** w
 
 #### **Example: Button Component with Props Getter**
 
-```jsx
+```js
 const Button = ({ onClick, children, ...props }) => {
   // Internal click handler logic
   const handleClick = () => {
@@ -713,7 +717,7 @@ const App = () => {
 
 This example showcases a more complex use case with input focus management.
 
-```jsx
+```js
 const TextInput = ({ onFocus, onBlur, ...props }) => {
   const [isFocused, setIsFocused] = React.useState(false);
 
@@ -807,7 +811,7 @@ The **Render Props Pattern** is a powerful design pattern in React that enables 
 
 Here’s a simple example of a `MouseTracker` component that tracks the mouse's position and passes the data to the render prop function.
 
-```jsx
+```js
 const MouseTracker = ({ render }) => {
   const [position, setPosition] = React.useState({ x: 0, y: 0 });
 
@@ -856,7 +860,7 @@ const App = () => {
 
 Here’s an example of a form state management component using the render props pattern:
 
-```jsx
+```js
 const FormState = ({ render }) => {
   const [formData, setFormData] = React.useState({});
 
@@ -962,7 +966,7 @@ Directly initializing the state inside the `useState` hook or the constructor (f
 
 #### **Example with Functional Component**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const Counter = () => {
@@ -979,7 +983,7 @@ const Counter = () => {
 
 #### **Example with Class Component**
 
-```jsx
+```js
 import React, { Component } from "react";
 
 class Counter extends Component {
@@ -1006,7 +1010,7 @@ When initializing state with a computationally expensive function, you can use a
 
 #### **Example**
 
-```jsx
+```js
 const computeInitialValue = () => {
   console.log("Computing initial value...");
   return 42; // Example: an expensive calculation
@@ -1037,7 +1041,7 @@ Initialize the state based on `props` passed to the component.
 
 #### **Example**
 
-```jsx
+```js
 const Greeting = ({ initialName }) => {
   const [name, setName] = useState(initialName);
 
@@ -1069,10 +1073,10 @@ Compute the initial state based on other state variables or props using a helper
 
 #### **Example**
 
-```jsx
+```js
 const DerivedState = ({ items }) => {
   const [selectedItems, setSelectedItems] = useState(() =>
-    items.filter((item) => item.isSelected)
+    items.filter((item) => item.isSelected),
   );
 
   return (
@@ -1096,7 +1100,7 @@ When the state is complex or requires multiple sub-values, initializing it with 
 
 #### **Example**
 
-```jsx
+```js
 import React, { useReducer } from "react";
 
 const initialState = { count: 0, step: 1 };
@@ -1139,7 +1143,7 @@ When the initial state depends on global or shared values, you can initialize it
 
 #### **Example**
 
-```jsx
+```js
 import React, { useState, useContext, createContext } from "react";
 
 const ThemeContext = createContext("light");
@@ -1182,7 +1186,7 @@ An uncontrolled component uses a `ref` to access and manage its initial value.
 
 ##### **Example**
 
-```jsx
+```js
 // Controlled
 const ControlledInput = () => {
   const [value, setValue] = useState("");
@@ -1245,7 +1249,7 @@ A simple input field controlled by its parent component:
 
 #### **Code**
 
-```jsx
+```js
 const ControlledInput = ({ value, onChange }) => {
   return <input type="text" value={value} onChange={onChange} />;
 };
@@ -1289,7 +1293,7 @@ A modal component controlled by the parent for showing or hiding.
 
 #### **Code**
 
-```jsx
+```js
 const Modal = ({ isOpen, onClose, children }) => {
   if (!isOpen) return null;
 
@@ -1357,7 +1361,7 @@ A hybrid approach where the component manages its state internally but allows th
 
 ##### **Example**
 
-```jsx
+```js
 const Toggle = ({ isOn, onToggle }) => {
   const [internalState, setInternalState] = React.useState(false);
 
@@ -1369,20 +1373,14 @@ const Toggle = ({ isOn, onToggle }) => {
     if (onToggle) onToggle(!currentState);
   };
 
-  return (
-    <button onClick={handleToggle}>
-      {currentState ? "ON" : "OFF"}
-    </button>
-  );
+  return <button onClick={handleToggle}>{currentState ? "ON" : "OFF"}</button>;
 };
 
 // Usage
 const App = () => {
   const [isOn, setIsOn] = React.useState(true);
 
-  return (
-    <Toggle isOn={isOn} onToggle={setIsOn} />
-  );
+  return <Toggle isOn={isOn} onToggle={setIsOn} />;
 };
 ```
 
@@ -1490,7 +1488,7 @@ The **State Reducer Pattern** in React is a design pattern used to manage state 
 
 #### **Implementation**
 
-```jsx
+```js
 import React, { useReducer } from "react";
 
 // Reducer function
@@ -1547,7 +1545,7 @@ In this example, we allow external control over the state logic.
 
 #### **Implementation**
 
-```jsx
+```js
 const toggleReducer = (state, action) => {
   switch (action.type) {
     case "toggle":
@@ -1560,10 +1558,13 @@ const toggleReducer = (state, action) => {
 };
 
 const Toggle = ({ stateReducer = (state, action) => action.changes }) => {
-  const [state, dispatch] = React.useReducer((state, action) => {
-    const changes = toggleReducer(state, action);
-    return stateReducer(state, { ...action, changes });
-  }, { on: false });
+  const [state, dispatch] = React.useReducer(
+    (state, action) => {
+      const changes = toggleReducer(state, action);
+      return stateReducer(state, { ...action, changes });
+    },
+    { on: false },
+  );
 
   return (
     <div>
@@ -1603,7 +1604,7 @@ const App = () => {
 
 Combine the reducer with React Context to share state across components.
 
-```jsx
+```js
 const CounterContext = React.createContext();
 
 const CounterProvider = ({ children }) => {
@@ -1638,12 +1639,19 @@ const CounterControls = () => {
 Use multiple reducers for different parts of the state.
 
 ```javascript
-const userReducer = (state, action) => { /* ... */ };
-const themeReducer = (state, action) => { /* ... */ };
+const userReducer = (state, action) => {
+  /* ... */
+};
+const themeReducer = (state, action) => {
+  /* ... */
+};
 
 const App = () => {
   const [userState, userDispatch] = useReducer(userReducer, initialUserState);
-  const [themeState, themeDispatch] = useReducer(themeReducer, initialThemeState);
+  const [themeState, themeDispatch] = useReducer(
+    themeReducer,
+    initialThemeState,
+  );
 
   // Combine or manage multiple states and dispatchers here
 };
@@ -1694,7 +1702,7 @@ In this example, we'll create a `Tabs` component that allows for multiple tab na
 
 #### **Code**
 
-```jsx
+```js
 import React, { createContext, useContext, useState } from "react";
 
 // Context for managing the active tab
@@ -1733,7 +1741,9 @@ const Tab = ({ index, children }) => {
 const TabPanel = ({ index, children }) => {
   const { activeTab } = useContext(TabContext);
 
-  return activeTab === index ? <div className="tab-panel">{children}</div> : null;
+  return activeTab === index ? (
+    <div className="tab-panel">{children}</div>
+  ) : null;
 };
 
 // Usage
@@ -1790,7 +1800,7 @@ A modal component with a title, content, and actions can be managed using the co
 
 #### **Code**
 
-```jsx
+```js
 import React, { createContext, useContext, useState } from "react";
 
 // Context to manage modal visibility

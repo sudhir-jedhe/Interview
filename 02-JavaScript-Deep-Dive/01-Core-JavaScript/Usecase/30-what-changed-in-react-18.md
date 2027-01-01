@@ -14,7 +14,7 @@ In React 17 and earlier, React **only batched state updates inside React event h
 
 If state updates happened inside **promises**, **asynchronous calls (`setTimeout`)**, or **native DOM event listeners**, React did **not** batch them. Each state update triggered its own immediate re-render.
 
-```tsx
+```js
 // ❌ React 17 Behavior
 function handleClick() {
   fetch("/api/user").then(() => {
@@ -29,7 +29,7 @@ function handleClick() {
 
 With `createRoot()`, React 18 batches **all state updates automatically**, regardless of context or asynchronous boundaries.
 
-```tsx
+```js
 // ✅ React 18+ Behavior
 function handleClick() {
   fetch("/api/user").then(() => {
@@ -48,7 +48,7 @@ Automatic batching works everywhere out of the box when using `createRoot`:
 
 1. **Native Promises / `async-await`:**
 
-```tsx
+```js
 await fetch("/api/data");
 setCount((c) => c + 1);
 setFlag((f) => !f); // 1 Re-render
@@ -56,7 +56,7 @@ setFlag((f) => !f); // 1 Re-render
 
 1. **Timeouts & Intervals (`setTimeout`, `setInterval`):**
 
-```tsx
+```js
 setTimeout(() => {
   setCount((c) => c + 1);
   setFlag((f) => !f); // 1 Re-render
@@ -65,7 +65,7 @@ setTimeout(() => {
 
 1. **Native DOM Event Listeners:**
 
-```tsx
+```js
 element.addEventListener("click", () => {
   setCount((c) => c + 1);
   setFlag((f) => !f); // 1 Re-render
@@ -80,7 +80,7 @@ In rare edge cases, you may need React to immediately update the DOM synchronous
 
 You can opt-out of automatic batching using `flushSync` from `react-dom`:
 
-```tsx
+```js
 import { useState } from "react";
 import { flushSync } from "react-dom";
 
@@ -113,7 +113,7 @@ Two primary hooks unlock Concurrent Rendering in your components: **`useTransiti
 
 ## 1. `useTransition` — Marking State Updates as Non-Urgent
 
-Use `useTransition` when **you control the state update** and want to tell React: *"Update this state in the background, but don't block typing or UI clicks while doing it."*
+Use `useTransition` when **you control the state update** and want to tell React: _"Update this state in the background, but don't block typing or UI clicks while doing it."_
 
 ### How It Works
 
@@ -122,7 +122,7 @@ Use `useTransition` when **you control the state update** and want to tell React
 
 ### Real-World Example: Fast Search Input with Heavy List Filtering
 
-```tsx
+```js
 import { useState, useTransition, ChangeEvent } from "react";
 
 export function SearchPage() {
@@ -166,12 +166,12 @@ Use `useDeferredValue` when **you do not control the state setter directly** (e.
 
 ### How It Works
 
-- React renders the component with the *old* deferred value first (keeping the screen immediately responsive).
-- In the background, React tries to re-render with the *new* deferred value. If a new update comes in while it's trying, React cancels the background work and restarts with the latest value.
+- React renders the component with the _old_ deferred value first (keeping the screen immediately responsive).
+- In the background, React tries to re-render with the _new_ deferred value. If a new update comes in while it's trying, React cancels the background work and restarts with the latest value.
 
 ### Real-World Example: Deferring a Prop Down to a Slow Component
 
-```tsx
+```js
 import { useState, useDeferredValue } from "react";
 
 export function Dashboard({ rawSearchTerm }: { rawSearchTerm: string }) {
@@ -199,7 +199,7 @@ export function Dashboard({ rawSearchTerm }: { rawSearchTerm: string }) {
 | **When to use?**      | You have access to the `setState` function.              | You don't have access to `setState` (e.g., working with incoming `props`). |
 | **Primary Mechanism** | Wraps state updates: `startTransition(() => setVal(x))`. | Wraps values: `const deferred = useDeferredValue(val)`.                    |
 | **Pending State**     | Provides an `isPending` boolean flag out of the box.     | No built-in flag (you compare `value !== deferredValue`).                  |
-| **Analogy**           | *"Run this specific state update in the background."*    | *"Give me a lagged version of this value that updates in the background."* |
+| **Analogy**           | _"Run this specific state update in the background."_    | _"Give me a lagged version of this value that updates in the background."_ |
 
 ---
 
@@ -220,7 +220,7 @@ React state updates are not applied immediately; they are scheduled. When you pa
 
 ### ❌ The Bug: Direct Updates with Batching
 
-```tsx
+```js
 function handleMultipleClicks() {
   // Assume count is currently 0
   setCount(count + 1); // Reads count = 0 -> Schedules count = 1
@@ -243,7 +243,7 @@ Instead, React queues the updates in a **pending update queue** and passes the r
 
 ### ✅ The Fix: Functional Updates
 
-```tsx
+```js
 function handleMultipleClicks() {
   setCount((prev) => prev + 1); // Queue: [prev => prev + 1]
   setCount((prev) => prev + 1); // Queue: [prev => prev + 1, prev => prev + 1]
@@ -272,7 +272,7 @@ As shown above, when chaining multiple updates within the same handler function.
 
 Asynchronous callbacks capture stale closures if they reference state directly.
 
-```tsx
+```js
 // ❌ Stale Closure Bug:
 setTimeout(() => {
   setCount(count + 1); // Uses 'count' from 3 seconds ago!
@@ -288,7 +288,7 @@ setTimeout(() => {
 
 Using functional updates allows you to remove state variables from the dependency array of `useEffect` or `useCallback`, preventing unnecessary effect re-runs.
 
-```tsx
+```js
 // ❌ Requires 'count' in dependencies -> Effect re-runs every time count changes
 useEffect(() => {
   const interval = setInterval(() => {

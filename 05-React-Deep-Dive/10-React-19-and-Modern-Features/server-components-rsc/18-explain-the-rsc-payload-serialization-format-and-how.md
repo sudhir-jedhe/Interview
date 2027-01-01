@@ -6,9 +6,9 @@ Rather than sending compiled HTML string snippets or standard JSON, React serial
 
 ## 1. Why Not Just Send Raw HTML or Pure JSON?
 
-* **Why not plain HTML?** If React only sent raw HTML strings, client-side interactivity would break. React needs to preserve client component state (e.g., text inputs, open accordions, scroll position) when re-rendering subtrees.
-* **Why not standard JSON?** Standard JSON objects cannot represent Promises, Symbol references, Suspense fallback placeholders, or lazy-loaded module imports natively.
-* **The RSC Solution:** A streamable protocol that represents component trees as a graph of serialized nodes, allowing client components to keep their internal state while Server Components stream in around them.
+- **Why not plain HTML?** If React only sent raw HTML strings, client-side interactivity would break. React needs to preserve client component state (e.g., text inputs, open accordions, scroll position) when re-rendering subtrees.
+- **Why not standard JSON?** Standard JSON objects cannot represent Promises, Symbol references, Suspense fallback placeholders, or lazy-loaded module imports natively.
+- **The RSC Solution:** A streamable protocol that represents component trees as a graph of serialized nodes, allowing client components to keep their internal state while Server Components stream in around them.
 
 ---
 
@@ -37,9 +37,9 @@ The RSC payload is sent as a series of line-delimited rows. Each row begins with
 
 Consider this simple React Server Component tree:
 
-```tsx
+```js
 // ServerComponent.tsx
-import { UserProfile } from './UserProfile'; // Client Component ('use client')
+import { UserProfile } from "./UserProfile"; // Client Component ('use client')
 
 export default async function Feed() {
   return (
@@ -49,7 +49,6 @@ export default async function Feed() {
     </main>
   );
 }
-
 ```
 
 ### The Generated RSC Payload Stream
@@ -66,14 +65,14 @@ J0:["$","main",null,{"children":[["$","h1",null,{"children":"Activity Feed"}],["
 
 1. **`M1:...` (Module Row):**
 
-* Tells the browser: *"Client Component #1 lives in JavaScript bundle `client-userprofile.js` and exports `UserProfile`."*
+- Tells the browser: _"Client Component #1 lives in JavaScript bundle `client-userprofile.js` and exports `UserProfile`."_
 
 1. **`J0:...` (JSON Tree Row):**
 
-* Encodes the virtual DOM structure using React's internal element format:
-* `"$"` represents a React element (`React.createElement` / `jsx`).
-* `"main"` is the HTML tag.
-* `"$L1"` refers to the **Module Reference #1** (`UserProfile`), passing `{"name":"Alex"}` as props.
+- Encodes the virtual DOM structure using React's internal element format:
+- `"$"` represents a React element (`React.createElement` / `jsx`).
+- `"main"` is the HTML tag.
+- `"$L1"` refers to the **Module Reference #1** (`UserProfile`), passing `{"name":"Alex"}` as props.
 
 ---
 
@@ -89,8 +88,8 @@ J0:["$","div",null,{"children":["$","$Sreact.suspense",null,{"fallback":["$","p"
 
 ```
 
-* **`$Sreact.suspense`**: Declares a Suspense boundary.
-* **`$P2`**: Acts as a **Promise Placeholder** for asynchronous task `#2`.
+- **`$Sreact.suspense`**: Declares a Suspense boundary.
+- **`$P2`**: Acts as a **Promise Placeholder** for asynchronous task `#2`.
 
 ### Step 2: Deferred Stream (When Async Data Resolves)
 
@@ -101,7 +100,7 @@ Once the database query or API fetch finishes on the server, React pushes a new 
 
 ```
 
-* React's client runtime intercepts row `2:` and replaces the placeholder `$P2` inside Suspense slot `#0` with the rendered `<ClientComments>` component—without triggering a full page reload or breaking UI state.
+- React's client runtime intercepts row `2:` and replaces the placeholder `$P2` inside Suspense slot `#0` with the rendered `<ClientComments>` component—without triggering a full page reload or breaking UI state.
 
 ---
 

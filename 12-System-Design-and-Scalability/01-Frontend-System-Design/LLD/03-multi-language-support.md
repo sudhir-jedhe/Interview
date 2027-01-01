@@ -64,7 +64,6 @@ The industry standard for React is **`react-i18next`** (built on `i18next`). It 
     "submit": "Submit"
   }
 }
-
 ```
 
 **`src/locales/hi/translation.json`**
@@ -78,7 +77,6 @@ The industry standard for React is **`react-i18next`** (built on `i18next`). It 
     "submit": "जमा करें"
   }
 }
-
 ```
 
 ---
@@ -86,12 +84,12 @@ The industry standard for React is **`react-i18next`** (built on `i18next`). It 
 ### Step 2: Configure `i18next` (`src/i18n.js`)
 
 ```javascript
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
 
-import translationEN from './locales/en/translation.json';
-import translationHI from './locales/hi/translation.json';
+import translationEN from "./locales/en/translation.json";
+import translationHI from "./locales/hi/translation.json";
 
 i18n
   // Detects user language from URL, cookies, or browser settings
@@ -103,34 +101,33 @@ i18n
       en: { translation: translationEN },
       hi: { translation: translationHI },
     },
-    fallbackLng: 'en', // Default language if translation is missing
+    fallbackLng: "en", // Default language if translation is missing
     interpolation: {
       escapeValue: false, // React already protects against XSS
     },
     detection: {
-      order: ['path', 'cookie', 'navigator'],
-      caches: ['cookie'],
+      order: ["path", "cookie", "navigator"],
+      caches: ["cookie"],
     },
   });
 
 export default i18n;
-
 ```
 
 ---
 
 ### Step 3: Implement Translation Hooks in Components (`App.jsx`)
 
-```jsx
-import React from 'react';
-import { useTranslation } from 'react-i18next';
+```js
+import React from "react";
+import { useTranslation } from "react-i18next";
 
 export default function App() {
   const { t, i18n } = useTranslation();
 
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
-    
+
     // Automatically update the HTML root lang tag for accessibility
     document.documentElement.lang = lng;
   };
@@ -138,29 +135,29 @@ export default function App() {
   const itemCount = 3;
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
+    <div style={{ padding: "2rem", fontFamily: "sans-serif" }}>
       {/* Language Switcher Controls */}
-      <div style={{ marginBottom: '1.5rem' }}>
-        <button onClick={() => changeLanguage('en')} style={{ marginRight: '8px' }}>
+      <div style={{ marginBottom: "1.5rem" }}>
+        <button
+          onClick={() => changeLanguage("en")}
+          style={{ marginRight: "8px" }}
+        >
           English
         </button>
-        <button onClick={() => changeLanguage('hi')}>
-          हिंदी
-        </button>
+        <button onClick={() => changeLanguage("hi")}>हिंदी</button>
       </div>
 
       {/* Dynamic Key Interpolation */}
-      <h1>{t('welcome', { name: 'Amit' })}</h1>
+      <h1>{t("welcome", { name: "Amit" })}</h1>
 
       {/* Pluralization Handling */}
-      <p>{t('items_count', { count: itemCount })}</p>
+      <p>{t("items_count", { count: itemCount })}</p>
 
       {/* Nested Object Key Access */}
-      <button>{t('button.submit')}</button>
+      <button>{t("button.submit")}</button>
     </div>
   );
 }
-
 ```
 
 ---
@@ -174,7 +171,7 @@ For enterprise front-end applications, consider these crucial production optimiz
 Loading all language files in the initial JS bundle causes severe performance degradation. Use `i18next-http-backend` to dynamically fetch dictionary chunks from a CDN **only when the language is activated**.
 
 ```javascript
-import HttpApi from 'i18next-http-backend';
+import HttpApi from "i18next-http-backend";
 
 i18n
   .use(HttpApi)
@@ -182,10 +179,9 @@ i18n
   .init({
     backend: {
       // Fetches locales/en/translation.json on demand from CDN
-      loadPath: 'https://cdn.yourdomain.com/locales/{{lng}}/{{ns}}.json',
+      loadPath: "https://cdn.yourdomain.com/locales/{{lng}}/{{ns}}.json",
     },
   });
-
 ```
 
 ### B. Right-To-Left (RTL) Layout Handling
@@ -193,14 +189,13 @@ i18n
 For languages like Arabic (`ar`) or Hebrew (`he`), modern interfaces must mirror the entire visual layout:
 
 ```javascript
-i18n.on('languageChanged', (lng) => {
-  const isRtl = ['ar', 'he', 'fa', 'ur'].includes(lng);
-  document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+i18n.on("languageChanged", (lng) => {
+  const isRtl = ["ar", "he", "fa", "ur"].includes(lng);
+  document.documentElement.dir = isRtl ? "rtl" : "ltr";
 });
-
 ```
 
-*In CSS/Tailwind, use **CSS Logical Properties** (e.g., `margin-inline-start` instead of `margin-left`) so spatial layout mirrors automatically.*
+_In CSS/Tailwind, use **CSS Logical Properties** (e.g., `margin-inline-start` instead of `margin-left`) so spatial layout mirrors automatically._
 
 ### C. Formatting Dates, Numbers & Currencies (`Intl` API)
 
@@ -208,13 +203,14 @@ Avoid hardcoding formats inside JSON files. Rely on the browser's native `Intl` 
 
 ```javascript
 // Currency Formatting
-new Intl.NumberFormat('hi-IN', { style: 'currency', currency: 'INR' }).format(1500);
+new Intl.NumberFormat("hi-IN", { style: "currency", currency: "INR" }).format(
+  1500,
+);
 // Output: "₹1,500.00"
 
 // Relative Time Formatting
-new Intl.RelativeTimeFormat('hi', { numeric: 'auto' }).format(-1, 'day');
+new Intl.RelativeTimeFormat("hi", { numeric: "auto" }).format(-1, "day");
 // Output: "कल"
-
 ```
 
 How do you set up localized routing with URL prefixes like /en/about and /hi/about in React Router?
@@ -228,18 +224,13 @@ This structure improves SEO by allowing search engines to index language-specifi
 ## 1. Architecture Flow
 
 ```html
-User accesses: /hi/about
-        |
-        v
-[ LocalizedLayout Wrapper ]
-  1. Parses `:lng` param ("hi")
-  2. Validates against supported languages ['en', 'hi']
-  3. Updates i18n active locale & HTML <html lang="hi">
-  4. Renders nested route (<Outlet />)
-        |
-        v
-[ About Page Components ] -> Renders translated content for "hi"
-
+User accesses: /hi/about | v [ LocalizedLayout Wrapper ] 1. Parses `:lng` param
+("hi") 2. Validates against supported languages ['en', 'hi'] 3. Updates i18n
+active locale & HTML
+<html lang="hi">
+  4. Renders nested route (<Outlet />) | v [ About Page Components ] -> Renders
+  translated content for "hi"
+</html>
 ```
 
 ---
@@ -249,11 +240,10 @@ User accesses: /hi/about
 ### Step 1: Define Constants & Helper Utilities (`i18n-config.js`)
 
 ```javascript
-export const SUPPORTED_LANGUAGES = ['en', 'hi', 'es'];
-export const DEFAULT_LANGUAGE = 'en';
+export const SUPPORTED_LANGUAGES = ["en", "hi", "es"];
+export const DEFAULT_LANGUAGE = "en";
 
 export const isValidLanguage = (lng) => SUPPORTED_LANGUAGES.includes(lng);
-
 ```
 
 ---
@@ -262,11 +252,21 @@ export const isValidLanguage = (lng) => SUPPORTED_LANGUAGES.includes(lng);
 
 This component acts as a layout guard that intercepts URL language prefixes, synchronizes i18next, updates document metadata, and redirects invalid language codes to the default fallback locale.
 
-```jsx
-import React, { useEffect } from 'react';
-import { useParams, useNavigate, useLocation, Outlet, Navigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE, isValidLanguage } from './i18n-config';
+```js
+import React, { useEffect } from "react";
+import {
+  useParams,
+  useNavigate,
+  useLocation,
+  Outlet,
+  Navigate,
+} from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+  SUPPORTED_LANGUAGES,
+  DEFAULT_LANGUAGE,
+  isValidLanguage,
+} from "./i18n-config";
 
 export const LocalizedLayout = () => {
   const { lng } = useParams();
@@ -277,7 +277,10 @@ export const LocalizedLayout = () => {
   // 1. Validate if URL language parameter is supported
   if (!isValidLanguage(lng)) {
     // Retain path rest (e.g., /fr/about -> /en/about)
-    const newPath = location.pathname.replace(`/${lng}`, `/${DEFAULT_LANGUAGE}`);
+    const newPath = location.pathname.replace(
+      `/${lng}`,
+      `/${DEFAULT_LANGUAGE}`,
+    );
     return <Navigate to={newPath} replace />;
   }
 
@@ -289,12 +292,13 @@ export const LocalizedLayout = () => {
 
     // Update root HTML attributes for SEO & Accessibility
     document.documentElement.lang = lng;
-    document.documentElement.dir = ['ar', 'he', 'fa', 'ur'].includes(lng) ? 'rtl' : 'ltr';
+    document.documentElement.dir = ["ar", "he", "fa", "ur"].includes(lng)
+      ? "rtl"
+      : "ltr";
   }, [lng, i18n]);
 
   return <Outlet />;
 };
-
 ```
 
 ---
@@ -303,10 +307,10 @@ export const LocalizedLayout = () => {
 
 Standard React Router `<Link to="/about">` will strip the language prefix. Build a wrapped **`LocalizedLink`** and a **`LanguageSwitcher`** that preserves path structures during route transitions.
 
-```jsx
-import React from 'react';
-import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
-import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from './i18n-config';
+```js
+import React from "react";
+import { Link, useNavigate, useLocation, useParams } from "react-router-dom";
+import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from "./i18n-config";
 
 /**
  * Custom Link wrapper that automatically prepends current language prefix
@@ -316,7 +320,7 @@ export const LocalizedLink = ({ to, children, ...props }) => {
   const currentLng = lng || DEFAULT_LANGUAGE;
 
   // Ensure leading slash and prepend language prefix
-  const targetPath = to.startsWith('/') ? to : `/${to}`;
+  const targetPath = to.startsWith("/") ? to : `/${to}`;
   const localizedTo = `/${currentLng}${targetPath}`;
 
   return (
@@ -354,7 +358,6 @@ export const LanguageSwitcher = () => {
     </select>
   );
 };
-
 ```
 
 ---
@@ -363,22 +366,23 @@ export const LanguageSwitcher = () => {
 
 When a user visits the bare root path (`/`), detect their preferred language (via browser settings or cookies) and redirect them to their localized homepage (e.g., `/hi` or `/en`).
 
-```jsx
-import React from 'react';
-import { Navigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { DEFAULT_LANGUAGE, isValidLanguage } from './i18n-config';
+```js
+import React from "react";
+import { Navigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { DEFAULT_LANGUAGE, isValidLanguage } from "./i18n-config";
 
 export const RootRedirect = () => {
   const { i18n } = useTranslation();
 
   // Detect preferred language from i18next detector or fallback
-  const detectedLng = i18n.language?.split('-')[0];
-  const targetLng = isValidLanguage(detectedLng) ? detectedLng : DEFAULT_LANGUAGE;
+  const detectedLng = i18n.language?.split("-")[0];
+  const targetLng = isValidLanguage(detectedLng)
+    ? detectedLng
+    : DEFAULT_LANGUAGE;
 
   return <Navigate to={`/${targetLng}`} replace />;
 };
-
 ```
 
 ---
@@ -387,23 +391,32 @@ export const RootRedirect = () => {
 
 Assemble the routing hierarchy with React Router `Routes`. Nest all page views inside the `:lng` parameter layout node.
 
-```jsx
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { LocalizedLayout } from './LocalizedLayout';
-import { LocalizedLink, LanguageSwitcher } from './LocalizedLink';
-import { RootRedirect } from './RootRedirect';
-import './i18n'; // Initialize i18next configuration
+```js
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { LocalizedLayout } from "./LocalizedLayout";
+import { LocalizedLink, LanguageSwitcher } from "./LocalizedLink";
+import { RootRedirect } from "./RootRedirect";
+import "./i18n"; // Initialize i18next configuration
 
 const NavigationBar = () => {
   const { t } = useTranslation();
 
   return (
-    <nav style={{ display: 'flex', gap: '1rem', padding: '1rem', background: '#f1f5f9' }}>
-      <LocalizedLink to="/">{t('nav.home', 'Home')}</LocalizedLink>
-      <LocalizedLink to="/about">{t('nav.about', 'About')}</LocalizedLink>
-      <LocalizedLink to="/dashboard">{t('nav.dashboard', 'Dashboard')}</LocalizedLink>
+    <nav
+      style={{
+        display: "flex",
+        gap: "1rem",
+        padding: "1rem",
+        background: "#f1f5f9",
+      }}
+    >
+      <LocalizedLink to="/">{t("nav.home", "Home")}</LocalizedLink>
+      <LocalizedLink to="/about">{t("nav.about", "About")}</LocalizedLink>
+      <LocalizedLink to="/dashboard">
+        {t("nav.dashboard", "Dashboard")}
+      </LocalizedLink>
       <LanguageSwitcher />
     </nav>
   );
@@ -411,19 +424,19 @@ const NavigationBar = () => {
 
 const HomePage = () => {
   const { t } = useTranslation();
-  return <h1>{t('home.title', 'Welcome to the Homepage!')}</h1>;
+  return <h1>{t("home.title", "Welcome to the Homepage!")}</h1>;
 };
 
 const AboutPage = () => {
   const { t } = useTranslation();
-  return <h1>{t('about.title', 'About Us')}</h1>;
+  return <h1>{t("about.title", "About Us")}</h1>;
 };
 
 export default function App() {
   return (
     <BrowserRouter>
       <NavigationBar />
-      <main style={{ padding: '2rem' }}>
+      <main style={{ padding: "2rem" }}>
         <Routes>
           {/* Bare Root Path "/" -> Redirects to preferred language (e.g., "/en") */}
           <Route path="/" element={<RootRedirect />} />
@@ -433,7 +446,10 @@ export default function App() {
             <Route index element={<HomePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="dashboard" element={<div>Dashboard View</div>} />
-            <Route path="*" element={<div>404 - Localized Page Not Found</div>} />
+            <Route
+              path="*"
+              element={<div>404 - Localized Page Not Found</div>}
+            />
           </Route>
 
           {/* Global Catch-all for invalid top-level URLs */}
@@ -448,7 +464,6 @@ export default function App() {
 function LocalizedLocalizedWrapper() {
   return <LocalizedLayout />;
 }
-
 ```
 
 ---

@@ -18,14 +18,14 @@ fonts.
 
 **Google Fonts**, imported directly by name:
 
-```jsx
+```js
 // app/layout.jsx
-import { Inter } from 'next/font/google';
+import { Inter } from "next/font/google";
 
 const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
 });
 
 export default function RootLayout({ children }) {
@@ -48,17 +48,17 @@ other CSS without hardcoding a class everywhere.
 use `next/font/local` instead, pointing at font files you've placed in your
 project:
 
-```jsx
+```js
 // app/layout.jsx
-import localFont from 'next/font/local';
+import localFont from "next/font/local";
 
 const brandFont = localFont({
   src: [
-    { path: '../fonts/Brand-Regular.woff2', weight: '400', style: 'normal' },
-    { path: '../fonts/Brand-Bold.woff2', weight: '700', style: 'normal' },
+    { path: "../fonts/Brand-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/Brand-Bold.woff2", weight: "700", style: "normal" },
   ],
-  variable: '--font-brand',
-  display: 'swap',
+  variable: "--font-brand",
+  display: "swap",
 });
 ```
 
@@ -71,14 +71,14 @@ for a secondary font used only in part of the page).
 completely normal — a common pattern is a primary body font from Google
 Fonts plus a distinctive local display/heading font:
 
-```jsx
-import { Inter } from 'next/font/google';
-import localFont from 'next/font/local';
+```js
+import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-body' });
+const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 const brandDisplay = localFont({
-  src: '../fonts/BrandDisplay.woff2',
-  variable: '--font-display',
+  src: "../fonts/BrandDisplay.woff2",
+  variable: "--font-display",
 });
 
 export default function RootLayout({ children }) {

@@ -4,8 +4,8 @@ If you want a syntax that feels closer to Vue's `<template #slotName>`, you can 
 
 #### Component: `CardSlots.jsx`
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 // 1. Define Slot sub-components
 export function CardHeader({ children }) {
@@ -27,10 +27,10 @@ export function CardCompound({ children }) {
   // Find specific slot components by type
   const header = childrenArray.find((child) => child.type === CardHeader);
   const footer = childrenArray.find((child) => child.type === CardFooter);
-  
+
   // Anything not in Header or Footer goes into the body slot
   const body = childrenArray.filter(
-    (child) => child.type !== CardHeader && child.type !== CardFooter
+    (child) => child.type !== CardHeader && child.type !== CardFooter,
   );
 
   return (
@@ -46,12 +46,11 @@ export function CardCompound({ children }) {
 CardCompound.Header = CardHeader;
 CardCompound.Body = CardBody;
 CardCompound.Footer = CardFooter;
-
 ```
 
 #### Usage
 
-```jsx
+```js
 <CardCompound>
   <CardCompound.Header>
     <h2 className="text-xl font-bold">Compound Slot Title</h2>
@@ -63,8 +62,6 @@ CardCompound.Footer = CardFooter;
     <button className="px-3 py-1 bg-blue-600 text-white rounded">Action</button>
   </CardCompound.Footer>
 </CardCompound>
-
 ```
 
 ---
-

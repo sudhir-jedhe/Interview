@@ -2,19 +2,24 @@
 
 A common pattern: give every input a `name` matching a key in a single state object, and use one generic `onChange`:
 
-```jsx
+```js
 function SignupForm() {
-  const [form, setForm] = React.useState({ email: '', password: '' });
+  const [form, setForm] = React.useState({ email: "", password: "" });
 
   function handleChange(e) {
     const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
+    setForm((prev) => ({ ...prev, [name]: value }));
   }
 
   return (
     <>
       <input name="email" value={form.email} onChange={handleChange} />
-      <input name="password" type="password" value={form.password} onChange={handleChange} />
+      <input
+        name="password"
+        type="password"
+        value={form.password}
+        onChange={handleChange}
+      />
     </>
   );
 }

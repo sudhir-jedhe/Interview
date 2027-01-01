@@ -6,7 +6,7 @@ As your app has grown to a dozen engineers, revalidation has become unreliable �
 
 The fix is introducing a small, shared, centrally-defined set of cache tag constants that every fetch and every revalidation call imports from, rather than each engineer writing tag strings by hand:
 
-```tsx
+```js
 // lib/cache-tags.ts — single source of truth
 export const CACHE_TAGS = {
   posts: 'posts',
@@ -15,7 +15,7 @@ export const CACHE_TAGS = {
 } as const
 ```
 
-```tsx
+```js
 // app/blog/page.tsx
 import { CACHE_TAGS } from '@/lib/cache-tags'
 const res = await fetch('https://cms.example.com/posts', { next: { tags: [CACHE_TAGS.posts] } })
@@ -38,4 +38,4 @@ export async function publishPost(id: string, authorId: string) {
 }
 ```
 
-Beyond the immediate fix, this is worth writing up as a short team convention: any fetch representing data that might need coordinated invalidation should tag with a shared constant, not a hand-typed string, and a piece of data that appears in multiple contexts (a post appearing in a list, a detail page, and an author's profile) should carry *all* the relevant tags so a single mutation can invalidate every place it's cached. Also worth revisiting the defensive `cache: 'no-store'` additions engineers made out of frustration — once tagging is consistent and trustworthy, those can likely be reverted back to proper cached + tagged fetches, recovering the performance that was quietly given up.
+Beyond the immediate fix, this is worth writing up as a short team convention: any fetch representing data that might need coordinated invalidation should tag with a shared constant, not a hand-typed string, and a piece of data that appears in multiple contexts (a post appearing in a list, a detail page, and an author's profile) should carry _all_ the relevant tags so a single mutation can invalidate every place it's cached. Also worth revisiting the defensive `cache: 'no-store'` additions engineers made out of frustration — once tagging is consistent and trustworthy, those can likely be reverted back to proper cached + tagged fetches, recovering the performance that was quietly given up.

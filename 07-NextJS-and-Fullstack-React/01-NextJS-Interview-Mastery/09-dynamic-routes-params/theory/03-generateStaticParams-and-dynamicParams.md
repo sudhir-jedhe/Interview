@@ -4,7 +4,7 @@
 
 ## The basic contract
 
-```tsx
+```js
 // app/blog/[slug]/page.tsx
 export async function generateStaticParams() {
   const posts = await getRecentPosts(5); // e.g. 5 most recent
@@ -29,20 +29,20 @@ export default async function BlogPost({
 
 This is the part interviewers probe hardest, because it's a config flag with real production consequences:
 
-```tsx
+```js
 export const dynamicParams = true; // default
 ```
 
-- **`dynamicParams = true` (default):** a request for a slug *not* returned by `generateStaticParams` is rendered **on-demand** at request time (SSR-like behavior), and the result is cached for subsequent requests — this is the standard "hybrid" pattern: pre-render the hot paths, render the long tail on first visit.
+- **`dynamicParams = true` (default):** a request for a slug _not_ returned by `generateStaticParams` is rendered **on-demand** at request time (SSR-like behavior), and the result is cached for subsequent requests — this is the standard "hybrid" pattern: pre-render the hot paths, render the long tail on first visit.
 - **`dynamicParams = false`:** a request for a slug not in the pre-rendered list immediately returns a **404**, even if a post with that slug genuinely exists in your data source. This is the right choice when you want a hard guarantee that only an explicit allowlist of pages is ever servable — useful for finite, fully-known route sets (e.g., a fixed set of marketing landing pages) where an unexpected param almost certainly means a bad link or bot traffic, not a legitimate new page.
 
 ## Practical pattern: pre-render recent, render the rest on demand
 
-```tsx
+```js
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  const recentPosts = await getPosts({ limit: 5, sort: 'newest' });
+  const recentPosts = await getPosts({ limit: 5, sort: "newest" });
   return recentPosts.map((p) => ({ slug: p.slug }));
 }
 ```
@@ -51,4 +51,4 @@ The first request to an older post's slug is a cache miss — Next.js renders it
 
 ## Interaction with `revalidate`
 
-`generateStaticParams` controls *which* paths get built; `export const revalidate = 3600` (or the `fetch` cache options inside the page) controls *how often* a built path is regenerated. The two are independent knobs — you can pre-render 5 posts and revalidate them hourly while everything outside that list is generated fresh (and cached) on first hit.
+`generateStaticParams` controls _which_ paths get built; `export const revalidate = 3600` (or the `fetch` cache options inside the page) controls _how often_ a built path is regenerated. The two are independent knobs — you can pre-render 5 posts and revalidate them hourly while everything outside that list is generated fresh (and cached) on first hit.

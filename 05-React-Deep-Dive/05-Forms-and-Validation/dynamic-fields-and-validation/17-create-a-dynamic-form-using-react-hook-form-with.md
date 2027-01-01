@@ -15,7 +15,7 @@ npm install react-hook-form
 
 ### 1. The Dynamic Form Component (`DynamicForm.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import { useForm, useFieldArray, SubmitHandler } from 'react-hook-form';
 
@@ -363,12 +363,11 @@ validate: (value, formValues) => {
   const normalized = value.trim().toLowerCase();
 
   const duplicates = formValues.skills.filter(
-    (skill) =>
-      skill.name.trim().toLowerCase() === normalized
+    (skill) => skill.name.trim().toLowerCase() === normalized,
   );
 
   return duplicates.length <= 1 || "Skill already exists";
-}
+};
 ```
 
 This is a useful real-world validation scenario.

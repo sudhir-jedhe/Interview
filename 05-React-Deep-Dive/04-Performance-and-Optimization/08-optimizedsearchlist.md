@@ -7,7 +7,7 @@ An optimized search and filter architecture in React combining a custom **Deboun
 Delays updating the search query until the user stops typing for $300\text{ms}$.
 
 ```javascript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useDebounce(value, delay = 300) {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -22,7 +22,6 @@ export function useDebounce(value, delay = 300) {
 
   return debouncedValue;
 }
-
 ```
 
 ---
@@ -35,16 +34,22 @@ Simulates a remote backend endpoint supporting query filtering and cursor/page p
 // 60-item mock database
 const MOCK_DB = Array.from({ length: 60 }, (_, i) => ({
   id: i + 1,
-  title: `Item #${i + 1} - ${['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon'][i % 5]}`,
-  category: ['Electronics', 'Books', 'Clothing'][i % 3],
+  title: `Item #${i + 1} - ${["Alpha", "Beta", "Gamma", "Delta", "Epsilon"][i % 5]}`,
+  category: ["Electronics", "Books", "Clothing"][i % 3],
 }));
 
-export async function fetchItems({ query = '', category = '', page = 1, limit = 10, signal }) {
+export async function fetchItems({
+  query = "",
+  category = "",
+  page = 1,
+  limit = 10,
+  signal,
+}) {
   // Simulate 350ms network latency
   await new Promise((resolve) => setTimeout(resolve, 350));
 
   if (signal?.aborted) {
-    throw new DOMException('Aborted', 'AbortError');
+    throw new DOMException("Aborted", "AbortError");
   }
 
   const filtered = MOCK_DB.filter((item) => {
@@ -59,24 +64,23 @@ export async function fetchItems({ query = '', category = '', page = 1, limit = 
 
   return { data: paginatedData, hasMore, total: filtered.length };
 }
-
 ```
 
 ---
 
 ### 3. Main Component (`OptimizedSearchList.jsx`)
 
-```jsx
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useDebounce } from './useDebounce';
-import { fetchItems } from './api';
+```js
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { useDebounce } from "./useDebounce";
+import { fetchItems } from "./api";
 
-const CATEGORIES = ['All', 'Electronics', 'Books', 'Clothing'];
+const CATEGORIES = ["All", "Electronics", "Books", "Clothing"];
 const PAGE_SIZE = 10;
 
 export default function OptimizedSearchList() {
-  const [rawSearch, setRawSearch] = useState('');
-  const [category, setCategory] = useState('All');
+  const [rawSearch, setRawSearch] = useState("");
+  const [category, setCategory] = useState("All");
   const [items, setItems] = useState([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
@@ -101,7 +105,7 @@ export default function OptimizedSearchList() {
 
     fetchItems({
       query: debouncedSearch,
-      category: category === 'All' ? '' : category,
+      category: category === "All" ? "" : category,
       page,
       limit: PAGE_SIZE,
       signal: controller.signal,
@@ -111,8 +115,8 @@ export default function OptimizedSearchList() {
         setHasMore(res.hasMore);
       })
       .catch((err) => {
-        if (err.name !== 'AbortError') {
-          setError('Failed to load records.');
+        if (err.name !== "AbortError") {
+          setError("Failed to load records.");
         }
       })
       .finally(() => {
@@ -137,7 +141,7 @@ export default function OptimizedSearchList() {
 
       if (node) observerRef.current.observe(node);
     },
-    [loading, hasMore]
+    [loading, hasMore],
   );
 
   return (
@@ -188,9 +192,13 @@ export default function OptimizedSearchList() {
 
         {/* Status Indicators */}
         {loading && <div style={styles.status}>Loading items...</div>}
-        {error && <div style={{ ...styles.status, color: '#e53e3e' }}>{error}</div>}
+        {error && (
+          <div style={{ ...styles.status, color: "#e53e3e" }}>{error}</div>
+        )}
         {!loading && !hasMore && items.length > 0 && (
-          <div style={styles.status}>You have reached the end of the results.</div>
+          <div style={styles.status}>
+            You have reached the end of the results.
+          </div>
         )}
         {!loading && items.length === 0 && (
           <div style={styles.status}>No matching records found.</div>
@@ -202,75 +210,74 @@ export default function OptimizedSearchList() {
 
 const styles = {
   container: {
-    maxWidth: '600px',
-    margin: '30px auto',
-    fontFamily: 'system-ui, -apple-system, sans-serif',
-    padding: '0 16px',
-    color: '#1a202c',
+    maxWidth: "600px",
+    margin: "30px auto",
+    fontFamily: "system-ui, -apple-system, sans-serif",
+    padding: "0 16px",
+    color: "#1a202c",
   },
   controls: {
-    display: 'flex',
-    gap: '12px',
-    marginBottom: '20px',
+    display: "flex",
+    gap: "12px",
+    marginBottom: "20px",
   },
   input: {
     flex: 2,
-    padding: '10px 14px',
-    fontSize: '0.95rem',
-    borderRadius: '6px',
-    border: '1px solid #cbd5e0',
-    outline: 'none',
+    padding: "10px 14px",
+    fontSize: "0.95rem",
+    borderRadius: "6px",
+    border: "1px solid #cbd5e0",
+    outline: "none",
   },
   select: {
     flex: 1,
-    padding: '10px',
-    fontSize: '0.95rem',
-    borderRadius: '6px',
-    border: '1px solid #cbd5e0',
-    backgroundColor: '#fff',
+    padding: "10px",
+    fontSize: "0.95rem",
+    borderRadius: "6px",
+    border: "1px solid #cbd5e0",
+    backgroundColor: "#fff",
   },
   list: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '10px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
   },
   card: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '14px 18px',
-    borderRadius: '8px',
-    border: '1px solid #e2e8f0',
-    backgroundColor: '#fff',
-    boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "14px 18px",
+    borderRadius: "8px",
+    border: "1px solid #e2e8f0",
+    backgroundColor: "#fff",
+    boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
   },
   badge: {
-    fontSize: '0.75rem',
-    display: 'inline-block',
-    marginTop: '4px',
-    padding: '2px 8px',
-    backgroundColor: '#edf2f7',
-    borderRadius: '4px',
-    color: '#4a5568',
+    fontSize: "0.75rem",
+    display: "inline-block",
+    marginTop: "4px",
+    padding: "2px 8px",
+    backgroundColor: "#edf2f7",
+    borderRadius: "4px",
+    color: "#4a5568",
   },
   idTag: {
-    fontSize: '0.8rem',
-    color: '#a0aec0',
+    fontSize: "0.8rem",
+    color: "#a0aec0",
   },
   status: {
-    textAlign: 'center',
-    padding: '16px',
-    color: '#718096',
-    fontSize: '0.9rem',
+    textAlign: "center",
+    padding: "16px",
+    color: "#718096",
+    fontSize: "0.9rem",
   },
 };
-
 ```
 
 ---
 
 ### Architectural Highlights
 
-* **Debounced State Isolation:** Separating `rawSearch` (instant UI feedback) from `debouncedSearch` (triggers network requests) ensures keystrokes remain non-blocking.
-* **Race Condition Prevention:** The `AbortController` terminates ongoing in-flight HTTP requests whenever a user types before the previous fetch finishes.
-* **Ref-Based `IntersectionObserver`:** Attaching a callback ref directly to the last DOM node dynamically re-observes the bottom element as the array grows, eliminating window scroll listener overhead.
+- **Debounced State Isolation:** Separating `rawSearch` (instant UI feedback) from `debouncedSearch` (triggers network requests) ensures keystrokes remain non-blocking.
+- **Race Condition Prevention:** The `AbortController` terminates ongoing in-flight HTTP requests whenever a user types before the previous fetch finishes.
+- **Ref-Based `IntersectionObserver`:** Attaching a callback ref directly to the last DOM node dynamically re-observes the bottom element as the array grows, eliminating window scroll listener overhead.

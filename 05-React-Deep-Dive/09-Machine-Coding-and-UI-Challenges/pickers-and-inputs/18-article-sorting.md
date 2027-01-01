@@ -16,7 +16,7 @@ Common machine-coding question:
 
 ## Sample Data
 
-```jsx
+```js
 const articles = [
   {
     id: 1,
@@ -43,7 +43,7 @@ const articles = [
 
 ## Complete Code
 
-```jsx
+```js
 import { useMemo, useState } from "react";
 
 export default function Articles() {
@@ -149,7 +149,7 @@ Result:
 
 ## Interview Version (HackerRank Style)
 
-```jsx
+```js
 const SORT_OPTIONS = {
   UPVOTES: "upvotes",
   NEWEST: "newest",
@@ -187,7 +187,7 @@ Rendering: O(n)
 
 > Store the selected sort option in state, derive the sorted list with `useMemo`, sort by upvotes in descending order for popularity, by descending dates for most recent, and ascending dates for oldest. Avoid mutating the original array by sorting a copied array.
 
-**************
+---
 
 # **Article Sorting – Senior React Machine-Coding Review**
 
@@ -226,7 +226,6 @@ It should be:
 Keep sorting logic separate from the React component. This makes it easier to test.
 
 ```typescript
-
 type Article = {
   id: number;
   title: string;
@@ -236,33 +235,23 @@ type Article = {
 
 type SortOption = "upvotes" | "newest" | "oldest";
 
-function sortArticles(
-  articles: Article[],
-  sortBy: SortOption
-): Article[] {
+function sortArticles(articles: Article[], sortBy: SortOption): Article[] {
   return [...articles].sort((a, b) => {
     switch (sortBy) {
       case "upvotes":
         return b.upvotes - a.upvotes || a.id - b.id;
 
       case "newest":
-        return (
-          Date.parse(b.date) - Date.parse(a.date) ||
-          a.id - b.id
-        );
+        return Date.parse(b.date) - Date.parse(a.date) || a.id - b.id;
 
       case "oldest":
-        return (
-          Date.parse(a.date) - Date.parse(b.date) ||
-          a.id - b.id
-        );
+        return Date.parse(a.date) - Date.parse(b.date) || a.id - b.id;
 
       default:
         return 0;
     }
   });
 }
-
 ```
 
 The `a.id - b.id` comparison provides deterministic ordering when two articles have equal upvotes or timestamps.
@@ -358,7 +347,7 @@ With `useMemo`:
 ```javascript
 const sortedArticles = useMemo(
   () => sortArticles(articles, sortBy),
-  [articles, sortBy]
+  [articles, sortBy],
 );
 ```
 

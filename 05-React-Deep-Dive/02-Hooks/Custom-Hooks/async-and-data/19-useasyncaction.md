@@ -4,7 +4,7 @@ Here is the complete implementation of `useAsyncAction` matching your exact spec
 
 ### Implementation
 
-```tsx
+```js
 import { useState, useRef, useCallback, useEffect } from 'react';
 
 export interface UseAsyncActionReturn<TArgs extends any[], TResult> {
@@ -90,7 +90,7 @@ export function useAsyncAction<TArgs extends any[], TResult>(
 
 ### Usage Example
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useAsyncAction } from './useAsyncAction';
 
@@ -171,9 +171,9 @@ export const SaveProfileButton = () => {
 
 ### Key Architectural Behaviors
 
-* **Race-Condition Invalidation:** Uses an internal monotonic counter (`callIdRef`). If the user clicks **Run** again before a previous slow request completes, the counter increments. When the older request finally finishes, `currentCallId === callIdRef.current` evaluates to `false` and its result or error is silently dropped.
-* **Latest Closure Access:** Passing `action` to a ref (`actionRef.current`) inside an unconstrained effect ensures callers don't have to wrap their mutation function in `useCallback` to avoid resetting the hook's identity.
-* **Proper Error Re-throwing:** Per the specification, `run()` re-throws errors so calling handlers can still use `try...catch` blocks to trigger side effects (like showing a toast or updating external state) while the hook tracks the error for the UI.
+- **Race-Condition Invalidation:** Uses an internal monotonic counter (`callIdRef`). If the user clicks **Run** again before a previous slow request completes, the counter increments. When the older request finally finishes, `currentCallId === callIdRef.current` evaluates to `false` and its result or error is silently dropped.
+- **Latest Closure Access:** Passing `action` to a ref (`actionRef.current`) inside an unconstrained effect ensures callers don't have to wrap their mutation function in `useCallback` to avoid resetting the hook's identity.
+- **Proper Error Re-throwing:** Per the specification, `run()` re-throws errors so calling handlers can still use `try...catch` blocks to trigger side effects (like showing a toast or updating external state) while the hook tracks the error for the UI.
 
 How can I update useAsyncAction to pass an AbortSignal to the action and automatically abort prior in-flight requests when a new run begins?
 
@@ -188,7 +188,7 @@ To pass an `AbortSignal` and automatically cancel prior in-flight requests, mana
 
 ### 1. Updated `useAsyncAction.ts`
 
-```tsx
+```js
 import { useState, useRef, useCallback, useEffect } from 'react';
 
 export interface AsyncActionContext {
@@ -322,7 +322,7 @@ export function useAsyncAction<TArgs extends any[], TResult>(
 
 Pass `{ signal }` directly into `fetch` (or Axios via `{ signal: context.signal }`):
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useAsyncAction } from './useAsyncAction';
 import { Loader2 } from 'lucide-react';
@@ -412,9 +412,9 @@ export const ReportGeneratorButton = () => {
 
 ### Key Operational Safeguards
 
-* **Network-Level Cancellation:** Unlike counter-only checks (which wait for the request to complete before discarding the response), `controller.abort()` cancels the open HTTP socket connection, saving client bandwidth and server compute time.
-* **`AbortError` Filtering:** Normal aborts do not turn the button red or show an error banner—`isAbortError()` ensures canceled requests simply resolve quietly to `undefined` without setting `error`.
-* **Component Unmount Safety:** If a user triggers a save and immediately navigates away to another route, the `useEffect` cleanup hook fires `abort()`, terminating background uploads or long-polling requests cleanly.
+- **Network-Level Cancellation:** Unlike counter-only checks (which wait for the request to complete before discarding the response), `controller.abort()` cancels the open HTTP socket connection, saving client bandwidth and server compute time.
+- **`AbortError` Filtering:** Normal aborts do not turn the button red or show an error banner—`isAbortError()` ensures canceled requests simply resolve quietly to `undefined` without setting `error`.
+- **Component Unmount Safety:** If a user triggers a save and immediately navigates away to another route, the `useEffect` cleanup hook fires `abort()`, terminating background uploads or long-polling requests cleanly.
 
 This `useAsyncAction` design is solid—especially pairing `callIdRef` with `AbortController`, filtering `AbortError`/`CanceledError`, and keeping `actionRef.current` updated so callers don't have to memoize inline mutations.
 
@@ -426,7 +426,7 @@ Before adding it to **`react-use-kit`** (or a production codebase), there are **
 
 Currently, if the user clicks **Cancel** (`abort()`), `isPending` stays `true` until the aborted promise actually rejects and hits `catch (err)`. If an action doesn't propagate the `AbortSignal` synchronously (or swallows the error), the UI can remain stuck in a loading state.
 
-* **Fix:** Increment `callIdRef.current += 1` and call `setIsPending(false)` directly inside `abort()` (or guard it cleanly when `abort()` is triggered manually vs. from the start of a new `run()`).
+- **Fix:** Increment `callIdRef.current += 1` and call `setIsPending(false)` directly inside `abort()` (or guard it cleanly when `abort()` is triggered manually vs. from the start of a new `run()`).
 
 ### **2. `abortControllerRef.current` Cleanup on Completion**
 
@@ -438,12 +438,11 @@ if (currentCallId === callIdRef.current) {
   setData(result);
   setIsPending(false);
 }
-
 ```
 
 ### **3. Quick Note on `useEffect` Unmount + React 18/19 Strict Mode**
 
-In dev Strict Mode, React runs `mount → effect cleanup → remount`. Since `useAsyncAction` only creates an `AbortController` *inside `run()`* (not on mount), the Strict Mode cleanup runs harmlessly with `abortControllerRef.current === null`—zero spurious aborts.
+In dev Strict Mode, React runs `mount → effect cleanup → remount`. Since `useAsyncAction` only creates an `AbortController` _inside `run()`_ (not on mount), the Strict Mode cleanup runs harmlessly with `abortControllerRef.current === null`—zero spurious aborts.
 
 ---
 
@@ -451,7 +450,7 @@ Give me a drop-in patched version of useAsyncAction.ts that immediately clears i
 
 Here is the drop-in patched **`useAsyncAction.ts`**. It immediately clears `isPending` and invalidates the active run when `abort()` is called manually, and nulls out `abortControllerRef.current` as soon as the latest run completes (whether it resolves, aborts, or rejects).
 
-```tsx
+```js
 import { useState, useRef, useCallback, useEffect } from 'react';
 
 export interface AsyncActionContext {
@@ -597,6 +596,6 @@ export function useAsyncAction<TArgs extends any[], TResult>(
 
 ### What Changed
 
-* **`cancelActiveController()` helper:** Separates aborting the `AbortController` from updating React state so starting a new `run()` doesn't briefly flip `isPending` to `false`, and unmount cleanup doesn't fire state updates.
-* **Immediate `abort()` clearing:** Increments `callIdRef.current`, aborts the active request, and sets `isPending` to `false` right away—so the button stops spinning even if the underlying promise is slow to reject.
-* **Controller reference cleanup:** Clears `abortControllerRef.current = null` inside the `currentCallId === callIdRef.current` guards on success, `AbortError`, and failure.
+- **`cancelActiveController()` helper:** Separates aborting the `AbortController` from updating React state so starting a new `run()` doesn't briefly flip `isPending` to `false`, and unmount cleanup doesn't fire state updates.
+- **Immediate `abort()` clearing:** Increments `callIdRef.current`, aborts the active request, and sets `isPending` to `false` right away—so the button stops spinning even if the underlying promise is slow to reject.
+- **Controller reference cleanup:** Clears `abortControllerRef.current = null` inside the `currentCallId === callIdRef.current` guards on success, `AbortError`, and failure.

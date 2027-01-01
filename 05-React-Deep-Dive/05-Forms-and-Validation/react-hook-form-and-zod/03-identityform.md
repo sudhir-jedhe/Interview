@@ -17,7 +17,7 @@ npm install react-hook-form @hookform/resolvers yup lucide-react
 
 ### 2. Form Component (`IdentityForm.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -259,16 +259,16 @@ const styles: Record<string, React.CSSProperties> = {
 
 1. **PAN Validation (`PAN_REGEX`):**
 
-* Enforces 5 uppercase letters, 4 numeric digits, and 1 final letter (`ABCDE1234F`).
-* Automatically transforms lowercase input to uppercase while typing.
+- Enforces 5 uppercase letters, 4 numeric digits, and 1 final letter (`ABCDE1234F`).
+- Automatically transforms lowercase input to uppercase while typing.
 
 1. **Aadhaar Field Masking & Format:**
 
-* Restricts input to numeric characters and auto-formats with spaces (`XXXX XXXX XXXX`) after every 4 digits for better readability.
-* Strips spaces before running validation against the 12-digit rule.
+- Restricts input to numeric characters and auto-formats with spaces (`XXXX XXXX XXXX`) after every 4 digits for better readability.
+- Strips spaces before running validation against the 12-digit rule.
 
 1. **Error Handling & UX:**
 
-* Validates dynamically using `onTouched` mode.
-* Clear visual cues with red borders, inline error icons, and error messages.
-* Disables the submit button during submission to prevent duplicate network calls.
+- Validates dynamically using `onTouched` mode.
+- Clear visual cues with red borders, inline error icons, and error messages.
+- Disables the submit button during submission to prevent duplicate network calls.

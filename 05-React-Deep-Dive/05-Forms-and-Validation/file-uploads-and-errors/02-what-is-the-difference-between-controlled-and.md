@@ -8,23 +8,22 @@ The core distinction lies in the **single source of truth** for form data: **con
 
 Form input values are driven directly by React state via the `value` prop, and updates occur explicitly through change event handlers like `onChange`.
 
-```jsx
+```js
 function ControlledInput() {
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState("");
 
   return (
-    <input 
-      type="text" 
-      value={value} 
-      onChange={(e) => setValue(e.target.value)} 
+    <input
+      type="text"
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
     />
   );
 }
-
 ```
 
-* **Data flow:** User types $\rightarrow$ `onChange` fires $\rightarrow$ `setValue()` updates state $\rightarrow$ Component re-renders $\rightarrow$ DOM reflects new `value`.
-* **Key advantages:** Instant field validation, dynamic disabled/enabled states, conditional formatting, and synchronized form fields.
+- **Data flow:** User types $\rightarrow$ `onChange` fires $\rightarrow$ `setValue()` updates state $\rightarrow$ Component re-renders $\rightarrow$ DOM reflects new `value`.
+- **Key advantages:** Instant field validation, dynamic disabled/enabled states, conditional formatting, and synchronized form fields.
 
 ---
 
@@ -32,7 +31,7 @@ function ControlledInput() {
 
 Form elements retain their own internal state in the DOM. Values are read on demand (typically on form submission) using a React `ref` or native `FormData`.
 
-```jsx
+```js
 function UncontrolledInput() {
   const inputRef = useRef(null);
 
@@ -48,11 +47,10 @@ function UncontrolledInput() {
     </form>
   );
 }
-
 ```
 
-* **Data flow:** User types $\rightarrow$ DOM updates directly $\rightarrow$ Value is queried when explicitly requested.
-* **Key advantages:** Minimal re-renders on keystrokes, less boilerplate for simple forms, and easier integration with non-React UI libraries or native `<input type="file" />`.
+- **Data flow:** User types $\rightarrow$ DOM updates directly $\rightarrow$ Value is queried when explicitly requested.
+- **Key advantages:** Minimal re-renders on keystrokes, less boilerplate for simple forms, and easier integration with non-React UI libraries or native `<input type="file" />`.
 
 ---
 

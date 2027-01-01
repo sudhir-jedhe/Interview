@@ -312,7 +312,7 @@ mfe-demo/
 
 This is the standard React component we want to share.
 
-```jsx
+```js
 import React from "react";
 
 const Button = ({ label = "Remote Button", onClick }) => {
@@ -446,7 +446,7 @@ module.exports = {
 
 In the host app, import the remote component using `React.lazy` and wrap it in `React.Suspense` to handle the asynchronous network fetching gracefully.
 
-```jsx
+```js
 import React, { Suspense } from "react";
 
 // Dynamic import syntax: import('remoteAlias/exposedKey')

@@ -1,6 +1,5 @@
 ### Option 1: Reset Button
 
-```jsx
+```js
 <button onClick={() => onChange(0)}>Reset</button>
 ```
-

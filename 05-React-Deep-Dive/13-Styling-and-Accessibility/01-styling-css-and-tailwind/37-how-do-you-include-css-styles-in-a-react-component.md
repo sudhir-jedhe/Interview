@@ -23,15 +23,11 @@ This is the simplest and most common approach.
 
 **Button.jsx**
 
-```jsx
+```js
 import "./Button.css";
 
 function Button() {
-  return (
-    <button className="primary-button">
-      Submit
-    </button>
-  );
+  return <button className="primary-button">Submit</button>;
 }
 
 export default Button;
@@ -58,14 +54,10 @@ function Button() {
     backgroundColor: "blue",
     color: "white",
     padding: "10px 20px",
-    borderRadius: "5px"
+    borderRadius: "5px",
   };
 
-  return (
-    <button style={buttonStyle}>
-      Submit
-    </button>
-  );
+  return <button style={buttonStyle}>Submit</button>;
 }
 ```
 
@@ -96,15 +88,11 @@ CSS Modules provide locally scoped CSS class names.
 
 **Button.jsx**
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button() {
-  return (
-    <button className={styles.primaryButton}>
-      Submit
-    </button>
-  );
+  return <button className={styles.primaryButton}>Submit</button>;
 }
 ```
 
@@ -184,15 +172,11 @@ $primary-color: blue;
 
 **Button.jsx**
 
-```jsx
+```js
 import "./Button.scss";
 
 function Button() {
-  return (
-    <button className="primary-button">
-      Submit
-    </button>
-  );
+  return <button className="primary-button">Submit</button>;
 }
 ```
 
@@ -208,7 +192,7 @@ Tailwind is a utility-first CSS framework.
 
 Instead of creating separate CSS classes, we apply utility classes directly to JSX.
 
-```jsx
+```js
 function Button() {
   return (
     <button className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
@@ -281,15 +265,11 @@ CSS Modules use locally scoped CSS class names. The build tool generates unique 
 }
 ```
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button() {
-  return (
-    <button className={styles.primaryButton}>
-      Submit
-    </button>
-  );
+  return <button className={styles.primaryButton}>Submit</button>;
 }
 ```
 
@@ -301,8 +281,7 @@ Styled Components is a CSS-in-JS library. We define styles inside JavaScript and
 import styled from "styled-components";
 
 const Button = styled.button`
-  background-color: ${(props) =>
-    props.$primary ? "blue" : "gray"};
+  background-color: ${(props) => (props.$primary ? "blue" : "gray")};
 
   color: white;
   padding: 10px;
@@ -377,12 +356,8 @@ body {
 
 **ThemeContext.jsx**
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useState
-} from "react";
+```js
+import { createContext, useContext, useState } from "react";
 
 const ThemeContext = createContext(null);
 
@@ -390,16 +365,12 @@ export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState("light");
 
   const toggleTheme = () => {
-    setTheme(prev =>
-      prev === "light" ? "dark" : "light"
-    );
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      <div data-theme={theme}>
-        {children}
-      </div>
+      <div data-theme={theme}>{children}</div>
     </ThemeContext.Provider>
   );
 }
@@ -409,7 +380,7 @@ export const useTheme = () => useContext(ThemeContext);
 
 **ThemeToggle.jsx**
 
-```jsx
+```js
 import { useTheme } from "./ThemeContext";
 
 function ThemeToggle() {
@@ -427,22 +398,22 @@ export default ThemeToggle;
 
 ### **Approach 2: Styled Components ThemeProvider**
 
-```jsx
+```js
 import styled, { ThemeProvider } from "styled-components";
 
 const lightTheme = {
   background: "#ffffff",
-  color: "#222222"
+  color: "#222222",
 };
 
 const darkTheme = {
   background: "#121212",
-  color: "#ffffff"
+  color: "#ffffff",
 };
 
 const Container = styled.div`
-  background: ${props => props.theme.background};
-  color: ${props => props.theme.color};
+  background: ${(props) => props.theme.background};
+  color: ${(props) => props.theme.color};
   padding: 20px;
 `;
 
@@ -452,9 +423,7 @@ function App() {
   return (
     <ThemeProvider theme={dark ? darkTheme : lightTheme}>
       <Container>
-        <button onClick={() => setDark(!dark)}>
-          Toggle Theme
-        </button>
+        <button onClick={() => setDark(!dark)}>Toggle Theme</button>
       </Container>
     </ThemeProvider>
   );
@@ -497,12 +466,10 @@ Both components may unexpectedly receive the same styles.
 
 **1. Use CSS Modules**
 
-```jsx
+```js
 import styles from "./Login.module.css";
 
-<button className={styles.button}>
-  Login
-</button>
+<button className={styles.button}>Login</button>;
 ```
 
 **2. Follow naming conventions**
@@ -510,9 +477,12 @@ import styles from "./Login.module.css";
 Use BEM (Block Element Modifier).
 
 ```css
-.login-form {}
-.login-form__button {}
-.login-form__button--disabled {}
+.login-form {
+}
+.login-form__button {
+}
+.login-form__button--disabled {
+}
 ```
 
 **3. Use component-scoped styling**
@@ -627,15 +597,11 @@ Example:
 }
 ```
 
-```jsx
+```js
 import styles from "./Header.module.css";
 
 function Header() {
-  return (
-    <header className={styles.header}>
-      My Application
-    </header>
-  );
+  return <header className={styles.header}>My Application</header>;
 }
 ```
 
@@ -673,11 +639,7 @@ const buttonStyle = css`
 `;
 
 function Button() {
-  return (
-    <button css={buttonStyle}>
-      Submit
-    </button>
-  );
+  return <button css={buttonStyle}>Submit</button>;
 }
 ```
 
@@ -836,7 +798,7 @@ React does not provide a special responsive styling mechanism. We generally use 
 
 ### **Approach 3: Responsive design using Tailwind CSS**
 
-```jsx
+```js
 function Dashboard() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -857,7 +819,7 @@ import { useEffect, useState } from "react";
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(
-    () => window.matchMedia("(max-width: 768px)").matches
+    () => window.matchMedia("(max-width: 768px)").matches,
   );
 
   useEffect(() => {
@@ -958,7 +920,7 @@ For example: `@company/design-tokens`
 
 For example: `@company/ui-components`
 
-```jsx
+```js
 import "./button.css";
 
 export function Button({ children, variant = "primary" }) {
@@ -1236,15 +1198,11 @@ Use:
 }
 ```
 
-```jsx
+```js
 import styles from "./Payment.module.css";
 
 function Payment() {
-  return (
-    <button className={styles.submitButton}>
-      Pay Now
-    </button>
-  );
+  return <button className={styles.submitButton}>Pay Now</button>;
 }
 ```
 
@@ -1475,13 +1433,9 @@ I would implement a **centralized design-token-based theming architecture**.
 }
 ```
 
-```jsx
+```js
 function Button({ children }) {
-  return (
-    <button className="primary-button">
-      {children}
-    </button>
-  );
+  return <button className="primary-button">{children}</button>;
 }
 ```
 
@@ -1493,22 +1447,22 @@ The component does not need to know which bank's theme is active.
 const tenantConfig = {
   bankA: {
     theme: "theme-bank-a",
-    logo: "/assets/bank-a-logo.svg"
+    logo: "/assets/bank-a-logo.svg",
   },
   bankB: {
     theme: "theme-bank-b",
-    logo: "/assets/bank-b-logo.svg"
+    logo: "/assets/bank-b-logo.svg",
   },
   bankC: {
     theme: "theme-bank-c",
-    logo: "/assets/bank-c-logo.svg"
-  }
+    logo: "/assets/bank-c-logo.svg",
+  },
 };
 ```
 
 ### **Step 4: Apply the theme dynamically**
 
-```jsx
+```js
 function App({ tenantId }) {
   const config = tenantConfig[tenantId];
 
@@ -1656,7 +1610,7 @@ Before:
 }
 ```
 
-```jsx
+```js
 import "./Button.scss";
 
 function Button() {
@@ -1679,15 +1633,11 @@ Rename the file to `Button.module.scss`.
 
 Update the component:
 
-```jsx
+```js
 import styles from "./Button.module.scss";
 
 function Button() {
-  return (
-    <button className={styles.button}>
-      Submit
-    </button>
-  );
+  return <button className={styles.button}>Submit</button>;
 }
 ```
 
@@ -1695,37 +1645,31 @@ function Button() {
 
 Legacy code:
 
-```jsx
-<button className={disabled ? "button disabled" : "button"}>
-  Submit
-</button>
+```js
+<button className={disabled ? "button disabled" : "button"}>Submit</button>
 ```
 
 CSS Modules:
 
-```jsx
-<button
-  className={`${styles.button} ${
-    disabled ? styles.disabled : ""
-  }`}
->
+```js
+<button className={`${styles.button} ${disabled ? styles.disabled : ""}`}>
   Submit
 </button>
 ```
 
 For complex conditions, use a class utility such as `clsx`.
 
-```jsx
+```js
 import clsx from "clsx";
 
 <button
   className={clsx(styles.button, {
     [styles.disabled]: disabled,
-    [styles.primary]: primary
+    [styles.primary]: primary,
   })}
 >
   Submit
-</button>
+</button>;
 ```
 
 ### **Step 5: Handle global styles carefully**
@@ -1785,15 +1729,19 @@ Once all consumers of an old global class have migrated:
 1. **Phase 1 – Audit**
 
    Understand existing SCSS, dependencies and global styles.
+
 2. **Phase 2 – Setup**
 
    Configure CSS Modules and migration guidelines.
+
 3. **Phase 3 – Incremental migration**
 
    Migrate low-risk components first, then complex components.
+
 4. **Phase 4 – Regression testing**
 
    Validate UI, responsive behavior and component functionality.
+
 5. **Phase 5 – Cleanup**
 
    Remove unused legacy SCSS and duplicate styles.

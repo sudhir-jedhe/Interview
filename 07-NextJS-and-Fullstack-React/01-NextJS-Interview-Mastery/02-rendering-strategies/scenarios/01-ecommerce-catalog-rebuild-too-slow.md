@@ -4,7 +4,7 @@ Your e-commerce site uses pure SSG for `/products/[id]` — every product page i
 
 **Approach:** This is a textbook case for switching from pure SSG to ISR. The fix doesn't require rewriting the fetch logic — it's mostly a config change plus a reduction in what `generateStaticParams` pre-builds.
 
-```tsx
+```js
 // app/products/[id]/page.tsx
 export const revalidate = 300 // regenerate any given product at most every 5 minutes
 
@@ -26,4 +26,4 @@ export default async function ProductPage({ params }: { params: { id: string } }
 
 This addresses both problems at once. Build time drops dramatically — instead of pre-rendering all 50,000 pages, the build only pre-renders the 500 highest-traffic products (covering the majority of actual visits), and the long tail renders on-demand on first visit, then gets cached like any other ISR page. Price/stock changes now surface automatically within the 5-minute revalidate window without needing a redeploy at all.
 
-For cases where marketing needs a price change to appear *immediately* (a flash sale going live at a specific second), layer in on-demand revalidation: have the inventory system's webhook call a Route Handler that runs `revalidateTag('product-${id}')` (assuming the fetch was tagged accordingly) the moment a price changes, rather than waiting for the 5-minute window. That combination — a reasonable ISR baseline plus targeted on-demand invalidation for time-sensitive changes — is the standard pattern for large, frequently-updated catalogs.
+For cases where marketing needs a price change to appear _immediately_ (a flash sale going live at a specific second), layer in on-demand revalidation: have the inventory system's webhook call a Route Handler that runs `revalidateTag('product-${id}')` (assuming the fetch was tagged accordingly) the moment a price changes, rather than waiting for the 5-minute window. That combination — a reasonable ISR baseline plus targeted on-demand invalidation for time-sensitive changes — is the standard pattern for large, frequently-updated catalogs.

@@ -33,7 +33,7 @@ This pattern is ideal when datasets are interdependent and displaying partial da
 
 Do **not** `await` `Promise.all` in the Server Component. Instead, construct the tuple promise and pass it as a raw prop down to the client component wrapped in `<Suspense>`:
 
-```tsx
+```js
 // app/compare/page.tsx (Server Component)
 import { Suspense } from 'react';
 import { ProductComparisonClient } from './ProductComparisonClient';
@@ -82,7 +82,7 @@ function ComparisonSkeleton() {
 
 In the Client Component, `use()` suspends until **both** promises inside the tuple resolve, providing structured destructuring directly in the render body:
 
-```tsx
+```js
 // app/compare/ProductComparisonClient.tsx
 'use client';
 
@@ -144,31 +144,29 @@ When coordinating multiple parallel promises, you have two design options:
 
 #### Option A: `Promise.all` + Single `use()`
 
-```tsx
+```js
 // Server:
 const combined = Promise.all([fetchA(), fetchB()]);
 
 // Client:
 const [dataA, dataB] = use(combined);
-
 ```
 
-* **Render Strategy:** Atomic ("all-or-nothing").
-* **Behavior:** The component suspends once and renders both sections at the exact same moment.
-* **Best For:** Side-by-side diffs, mathematical calculations across two data points, charts plotting correlated series.
+- **Render Strategy:** Atomic ("all-or-nothing").
+- **Behavior:** The component suspends once and renders both sections at the exact same moment.
+- **Best For:** Side-by-side diffs, mathematical calculations across two data points, charts plotting correlated series.
 
 #### Option B: Multiple Independent `use()` Calls
 
-```tsx
+```js
 // Client:
 const dataA = use(promiseA);
 const dataB = use(promiseB);
-
 ```
 
-* **Render Strategy:** Suspends sequentially in the render flow until all consumed promises finish.
-* **Behavior:** If inside a single Suspense boundary, the user still waits for the slowest promise. However, if separated into **independent `<Suspense>` boundaries**, `dataA` can paint immediately without waiting for `dataB`.
-* **Best For:** Unrelated widgets on a dashboard (e.g., user avatar vs. recent transactions).
+- **Render Strategy:** Suspends sequentially in the render flow until all consumed promises finish.
+- **Behavior:** If inside a single Suspense boundary, the user still waits for the slowest promise. However, if separated into **independent `<Suspense>` boundaries**, `dataA` can paint immediately without waiting for `dataB`.
+- **Best For:** Unrelated widgets on a dashboard (e.g., user avatar vs. recent transactions).
 
 ---
 
@@ -176,16 +174,15 @@ const dataB = use(promiseB);
 
 If one of the parallel fetches is non-critical and shouldn't reject the entire batch, swap `Promise.all` for **`Promise.allSettled`**:
 
-```tsx
+```js
 // Server Component
 const resilientPromise = Promise.allSettled([
   fetchCriticalMetrics(),
   fetchOptionalMarketingFeed(),
 ]);
-
 ```
 
-```tsx
+```js
 // Client Component
 export function MetricsView({
   resilientPromise,
@@ -217,6 +214,6 @@ export function MetricsView({
 
 ### Summary Checklist
 
-* **Parallel Execution:** Always initiate all server promises concurrently before bundling them into `Promise.all`.
-* **Zero Client Waterfalls:** Because the network requests are fired in parallel during the server render, the total wait time is bounded by $\max(T_1, T_2, \dots, T_n)$, rather than $\sum T_n$.
-* **Suspense Pairing:** Always wrap the component calling `use(Promise.all(...))` in a dedicated `<Suspense>` boundary to prevent blocking the root page shell.
+- **Parallel Execution:** Always initiate all server promises concurrently before bundling them into `Promise.all`.
+- **Zero Client Waterfalls:** Because the network requests are fired in parallel during the server render, the total wait time is bounded by $\max(T_1, T_2, \dots, T_n)$, rather than $\sum T_n$.
+- **Suspense Pairing:** Always wrap the component calling `use(Promise.all(...))` in a dedicated `<Suspense>` boundary to prevent blocking the root page shell.

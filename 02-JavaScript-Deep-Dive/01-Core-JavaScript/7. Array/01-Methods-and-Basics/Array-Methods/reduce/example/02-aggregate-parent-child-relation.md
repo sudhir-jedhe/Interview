@@ -36,55 +36,55 @@ console.log(aggregate(arr));
   }
   */
 
- ```
+```
 
- ```js
+```js
 
- 
+
 // for a relationship from the aggregated value
 const convert = (obj) => {
-  return Object.keys(obj).reduce((a, b) => {
-    a.push(getKey(obj, b));
-    return a;
-  }, []);
+ return Object.keys(obj).reduce((a, b) => {
+   a.push(getKey(obj, b));
+   return a;
+ }, []);
 };
 
 // helper function to form the string
 // till the last hierarchy
 const getKey = (obj, key) => {
-  // access the
-  const val = obj[key];
+ // access the
+ const val = obj[key];
 
-  // the formation can be reversed by chaning the order of the keys
-  // child -> parent | parent -> child
-  if (val in obj) {
-    return getKey(obj, val) + " -> " + key;
-  } else {
-    return val + " -> " + key;
-  }
+ // the formation can be reversed by chaning the order of the keys
+ // child -> parent | parent -> child
+ if (val in obj) {
+   return getKey(obj, val) + " -> " + key;
+ } else {
+   return val + " -> " + key;
+ }
 };
 
 Input:
 // map after aggregation
 const map = {
-  "lion": "cat",
-  "cat": "mammal",
-  "dog": "mammal",
-  "mammal": "animal",
-  "fish": "animal",
-  "shark": "fish"
+ "lion": "cat",
+ "cat": "mammal",
+ "dog": "mammal",
+ "mammal": "animal",
+ "fish": "animal",
+ "shark": "fish"
 };
 
 console.log(convert(map));
 
 Output:
 [
-  "animal -> mammal -> cat -> lion",
-  "animal -> mammal -> cat",
-  "animal -> mammal -> dog",
-  "animal -> mammal",
-  "animal -> fish",
-  "animal -> fish -> shark"
+ "animal -> mammal -> cat -> lion",
+ "animal -> mammal -> cat",
+ "animal -> mammal -> dog",
+ "animal -> mammal",
+ "animal -> fish",
+ "animal -> fish -> shark"
 ]
 
 ```
@@ -96,18 +96,18 @@ const ancestry = (arr) => {
 
     // aggregate parent / child relation
     const aggregate = (arr) => {
-  
+
       // aggregate the values for easier processing
       return arr.reduce((a, b) => {
         const [child, parent] = b;
-  
+
         // aggregating on child
         a[child] = parent;
-  
+
         return a;
       }, {});
     };
-    
+
     // for a relationship from the aggregated value
     const convert = (obj) => {
       return Object.keys(obj).reduce((a, b) => {
@@ -115,13 +115,13 @@ const ancestry = (arr) => {
         return a;
       }, []);
     };
-  
+
     // helper function to form the string
     // till the last hierarchy
     const getKey = (obj, key) => {
       // access the
       const val = obj[key];
-  
+
       // the formation can be reversed by chaning the order of the keys
       // child -> parent | parent -> child
       if(val in obj){
@@ -130,13 +130,13 @@ const ancestry = (arr) => {
         return val + " -> " + key;
       }
     };
-    
+
     // get the aggregated map
     const aggregatedMap = aggregate(arr);
-    
-    // return the ancestory 
+
+    // return the ancestory
     return convert(aggregatedMap);
-  
+
   };
 
   Input:
@@ -166,7 +166,7 @@ Convert relation array to object tree in JavaScript
 
 When aggregating **parent-child relationships**, the goal is usually to transform a flat array into a hierarchical structure or calculate aggregated values from children to parents.
 
-***
+---
 
 # Example 1: Convert Flat Data into Parent-Child Tree
 
@@ -178,11 +178,11 @@ const data = [
   { id: 2, name: "Mobile", parentId: 1 },
   { id: 3, name: "Laptop", parentId: 1 },
   { id: 4, name: "iPhone", parentId: 2 },
-  { id: 5, name: "Samsung", parentId: 2 }
+  { id: 5, name: "Samsung", parentId: 2 },
 ];
 ```
 
-***
+---
 
 > **Output:**
 
@@ -197,20 +197,20 @@ const data = [
         name: "Mobile",
         children: [
           { id: 4, name: "iPhone", children: [] },
-          { id: 5, name: "Samsung", children: [] }
-        ]
+          { id: 5, name: "Samsung", children: [] },
+        ],
       },
       {
         id: 3,
         name: "Laptop",
-        children: []
-      }
-    ]
-  }
-]
+        children: [],
+      },
+    ],
+  },
+];
 ```
 
-***
+---
 
 > **Solution:**
 
@@ -219,20 +219,18 @@ function buildTree(data) {
   const map = {};
   const roots = [];
 
-  data.forEach(item => {
+  data.forEach((item) => {
     map[item.id] = {
       ...item,
-      children: []
+      children: [],
     };
   });
 
-  data.forEach(item => {
+  data.forEach((item) => {
     if (item.parentId === null) {
       roots.push(map[item.id]);
     } else {
-      map[item.parentId]?.children.push(
-        map[item.id]
-      );
+      map[item.parentId]?.children.push(map[item.id]);
     }
   });
 
@@ -242,7 +240,7 @@ function buildTree(data) {
 console.log(buildTree(data));
 ```
 
-***
+---
 
 # Example 2: Aggregate Child Sales into Parent
 
@@ -254,24 +252,24 @@ const categories = [
     id: 1,
     name: "Electronics",
     parentId: null,
-    sales: 0
+    sales: 0,
   },
   {
     id: 2,
     name: "Mobile",
     parentId: 1,
-    sales: 1000
+    sales: 1000,
   },
   {
     id: 3,
     name: "Laptop",
     parentId: 1,
-    sales: 2000
-  }
+    sales: 2000,
+  },
 ];
 ```
 
-***
+---
 
 > **Expected Output:**
 
@@ -279,14 +277,14 @@ const categories = [
 [
   {
     id: 1,
-    sales: 3000
-  }
-]
+    sales: 3000,
+  },
+];
 ```
 
 Parent gets total from children.
 
-***
+---
 
 > **Solution:**
 
@@ -294,26 +292,23 @@ Parent gets total from children.
 function aggregateSales(data) {
   const map = {};
 
-  data.forEach(item => {
+  data.forEach((item) => {
     map[item.id] = { ...item };
   });
 
-  data.forEach(item => {
+  data.forEach((item) => {
     if (item.parentId !== null) {
-      map[item.parentId].sales +=
-        item.sales;
+      map[item.parentId].sales += item.sales;
     }
   });
 
   return Object.values(map);
 }
 
-console.log(
-  aggregateSales(categories)
-);
+console.log(aggregateSales(categories));
 ```
 
-***
+---
 
 # Example 3: Employee → Manager Aggregation
 
@@ -325,40 +320,35 @@ const employees = [
     id: 1,
     name: "Manager A",
     managerId: null,
-    salary: 0
+    salary: 0,
   },
   {
     id: 2,
     name: "John",
     managerId: 1,
-    salary: 5000
+    salary: 5000,
   },
   {
     id: 3,
     name: "Mike",
     managerId: 1,
-    salary: 6000
-  }
+    salary: 6000,
+  },
 ];
 ```
 
-***
+---
 
 ### Aggregate Team Salary
 
 ```javascript
-const result = employees.reduce(
-  (acc, emp) => {
-    if (emp.managerId) {
-      acc[emp.managerId] =
-        (acc[emp.managerId] || 0) +
-        emp.salary;
-    }
+const result = employees.reduce((acc, emp) => {
+  if (emp.managerId) {
+    acc[emp.managerId] = (acc[emp.managerId] || 0) + emp.salary;
+  }
 
-    return acc;
-  },
-  {}
-);
+  return acc;
+}, {});
 
 console.log(result);
 ```
@@ -371,25 +361,21 @@ console.log(result);
 }
 ```
 
-***
+---
 
 # React Example
 
 ### Display Parent with Children
 
-```jsx
+```js
 function CategoryTree({ nodes }) {
   return (
     <ul>
-      {nodes.map(node => (
+      {nodes.map((node) => (
         <li key={node.id}>
           {node.name}
 
-          {node.children.length > 0 && (
-            <CategoryTree
-              nodes={node.children}
-            />
-          )}
+          {node.children.length > 0 && <CategoryTree nodes={node.children} />}
         </li>
       ))}
     </ul>
@@ -399,13 +385,13 @@ function CategoryTree({ nodes }) {
 
 ### Usage
 
-```jsx
+```js
 const tree = buildTree(data);
 
 <CategoryTree nodes={tree} />;
 ```
 
-***
+---
 
 # Interview Pattern
 
@@ -464,28 +450,28 @@ const tree = [
             id: 4,
             name: "iPhone",
             sales: 2000,
-            children: []
+            children: [],
           },
           {
             id: 5,
             name: "Samsung",
             sales: 1500,
-            children: []
-          }
-        ]
+            children: [],
+          },
+        ],
       },
       {
         id: 3,
         name: "Laptop",
         sales: 3000,
-        children: []
-      }
-    ]
-  }
+        children: [],
+      },
+    ],
+  },
 ];
 ```
 
-***
+---
 
 ### Aggregate Sales from Children Upwards
 
@@ -507,7 +493,7 @@ tree.forEach(aggregateSales);
 console.log(tree);
 ```
 
-***
+---
 
 > **Output:**
 
@@ -544,7 +530,7 @@ Electronics
 = 7500
 ```
 
-***
+---
 
 # 2. Flatten Hierarchical Parent-Child Data
 
@@ -560,15 +546,10 @@ Parent
 Into:
 
 ```javascript
-[
-  Parent,
-  Child,
-  Child,
-  Grandchild
-]
+[Parent, Child, Child, Grandchild];
 ```
 
-***
+---
 
 ### Recursive Solution
 
@@ -580,7 +561,7 @@ function flattenTree(nodes) {
     result.push({
       id: node.id,
       name: node.name,
-      sales: node.sales
+      sales: node.sales,
     });
 
     node.children.forEach(traverse);
@@ -592,13 +573,12 @@ function flattenTree(nodes) {
 }
 ```
 
-***
+---
 
 ### Example
 
 ```javascript
-const flattened =
-  flattenTree(tree);
+const flattened = flattenTree(tree);
 
 console.log(flattened);
 ```
@@ -610,32 +590,32 @@ console.log(flattened);
   {
     id: 1,
     name: "Electronics",
-    sales: 0
+    sales: 0,
   },
   {
     id: 2,
     name: "Mobile",
-    sales: 1000
+    sales: 1000,
   },
   {
     id: 4,
     name: "iPhone",
-    sales: 2000
+    sales: 2000,
   },
   {
     id: 5,
     name: "Samsung",
-    sales: 1500
+    sales: 1500,
   },
   {
     id: 3,
     name: "Laptop",
-    sales: 3000
-  }
-]
+    sales: 3000,
+  },
+];
 ```
 
-***
+---
 
 # 3. Flatten While Preserving Parent Information
 
@@ -650,17 +630,13 @@ function flattenTree(nodes) {
       id: node.id,
       name: node.name,
       parentId,
-      sales: node.sales
+      sales: node.sales,
     });
 
-    node.children.forEach(child =>
-      traverse(child, node.id)
-    );
+    node.children.forEach((child) => traverse(child, node.id));
   }
 
-  nodes.forEach(node =>
-    traverse(node)
-  );
+  nodes.forEach((node) => traverse(node));
 
   return result;
 }
@@ -673,52 +649,45 @@ function flattenTree(nodes) {
   {
     id: 1,
     name: "Electronics",
-    parentId: null
+    parentId: null,
   },
   {
     id: 2,
     name: "Mobile",
-    parentId: 1
+    parentId: 1,
   },
   {
     id: 4,
     name: "iPhone",
-    parentId: 2
+    parentId: 2,
   },
   {
     id: 5,
     name: "Samsung",
-    parentId: 2
+    parentId: 2,
   },
   {
     id: 3,
     name: "Laptop",
-    parentId: 1
-  }
-]
+    parentId: 1,
+  },
+];
 ```
 
-***
+---
 
 # React Example: Display Aggregated Tree Data
 
-```jsx
+```js
 function CategoryTree({ nodes }) {
   return (
     <ul>
-      {nodes.map(node => (
+      {nodes.map((node) => (
         <li key={node.id}>
           {node.name}
           {" - "}
-          Sales:
-          {" "}
-          {node.totalSales}
-
-          {node.children.length > 0 && (
-            <CategoryTree
-              nodes={node.children}
-            />
-          )}
+          Sales: {node.totalSales}
+          {node.children.length > 0 && <CategoryTree nodes={node.children} />}
         </li>
       ))}
     </ul>
@@ -728,7 +697,7 @@ function CategoryTree({ nodes }) {
 
 ### Usage
 
-```jsx
+```js
 tree.forEach(aggregateSales);
 
 <CategoryTree nodes={tree} />;
@@ -744,7 +713,7 @@ Electronics - Sales: 7500
  └─ Laptop - Sales: 3000
 ```
 
-***
+---
 
 # Interview Pattern
 
@@ -752,12 +721,9 @@ Electronics - Sales: 7500
 
 ```javascript
 function aggregate(node) {
-  return node.value +
-    node.children.reduce(
-      (sum, child) =>
-        sum + aggregate(child),
-      0
-    );
+  return (
+    node.value + node.children.reduce((sum, child) => sum + aggregate(child), 0)
+  );
 }
 ```
 
@@ -788,8 +754,8 @@ Space: O(n)
 
 Where:
 
-* `n` = total nodes
-* `h` = height of the tree
+- `n` = total nodes
+- `h` = height of the tree
 
 ### Senior Interview Answer
 

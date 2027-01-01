@@ -13,13 +13,13 @@ The Server Action must return the attempted input values along with the error so
 
 ```typescript
 // app/actions/comments.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
+import { z } from "zod";
 
 const CommentSchema = z.object({
-  author: z.string().min(2, 'Name is required'),
-  content: z.string().min(5, 'Comment must be at least 5 characters'),
+  author: z.string().min(2, "Name is required"),
+  content: z.string().min(5, "Comment must be at least 5 characters"),
 });
 
 export type CommentItem = {
@@ -30,7 +30,7 @@ export type CommentItem = {
 };
 
 export type CommentActionState = {
-  status: 'idle' | 'success' | 'error';
+  status: "idle" | "success" | "error";
   comments: CommentItem[];
   submittedValues?: { author: string; content: string };
   error?: string | null;
@@ -39,11 +39,11 @@ export type CommentActionState = {
 
 export async function addCommentAction(
   prevState: CommentActionState,
-  formData: FormData
+  formData: FormData,
 ): Promise<CommentActionState> {
   const rawValues = {
-    author: (formData.get('author') as string) || '',
-    content: (formData.get('content') as string) || '',
+    author: (formData.get("author") as string) || "",
+    content: (formData.get("content") as string) || "",
   };
 
   const parsed = CommentSchema.safeParse(rawValues);
@@ -51,19 +51,19 @@ export async function addCommentAction(
   if (!parsed.success) {
     return {
       ...prevState,
-      status: 'error',
-      error: 'Please fix validation errors below.',
+      status: "error",
+      error: "Please fix validation errors below.",
       fieldErrors: parsed.error.flatten().fieldErrors,
       submittedValues: rawValues, // Retain what user typed
     };
   }
 
   // Simulate network/server failure trigger
-  if (rawValues.content.toLowerCase().includes('fail')) {
+  if (rawValues.content.toLowerCase().includes("fail")) {
     return {
       ...prevState,
-      status: 'error',
-      error: 'Network timeout: Failed to save comment to database.',
+      status: "error",
+      error: "Network timeout: Failed to save comment to database.",
       submittedValues: rawValues, // Retain what user typed
     };
   }
@@ -79,14 +79,13 @@ export async function addCommentAction(
   };
 
   return {
-    status: 'success',
+    status: "success",
     comments: [newComment, ...prevState.comments],
     submittedValues: undefined, // Clear out on success
     error: null,
     fieldErrors: undefined,
   };
 }
-
 ```
 
 ---
@@ -95,7 +94,7 @@ export async function addCommentAction(
 
 Instead of immediately clearing the form with `form.reset()`, maintain local input draft state. If the Server Action fails, synchronize the input fields back to `state.submittedValues` via an effect, while allowing `useOptimistic` to discard the failed list item automatically.
 
-```tsx
+```js
 // app/components/OptimisticCommentFeed.tsx
 'use client';
 
@@ -280,13 +279,13 @@ export function OptimisticCommentFeed({ initialComments }: Props) {
 
 If you prefer native uncontrolled inputs (`defaultValue`), use an incrementing `formKey` that only increments on **successful** submissions. On failure, the inputs naturally preserve what the user typed without needing state re-binding:
 
-```tsx
+```js
 export function UncontrolledOptimisticForm() {
   const [formKey, setFormKey] = useState(0);
 
   const [state, formAction] = useActionState(async (prev, formData) => {
     const res = await addCommentAction(prev, formData);
-    if (res.status === 'success') {
+    if (res.status === "success") {
       // Only increment key on success to clear native input fields
       setFormKey((k) => k + 1);
     }
@@ -296,23 +295,24 @@ export function UncontrolledOptimisticForm() {
   return (
     // Re-mounts and clears inputs ONLY when formKey increments on success
     <form key={formKey} action={formAction}>
-      <input name="author" defaultValue={state.submittedValues?.author || ''} />
-      <textarea name="content" defaultValue={state.submittedValues?.content || ''} />
+      <input name="author" defaultValue={state.submittedValues?.author || ""} />
+      <textarea
+        name="content"
+        defaultValue={state.submittedValues?.content || ""}
+      />
       <button type="submit">Submit</button>
     </form>
   );
 }
-
 ```
 
 ---
 
 ### Summary Checklist
 
-* **Always return `submittedValues` on error:** Even if Zod parsing fails, package the unparsed raw strings in the failure return state.
-* **Controlled vs. Uncontrolled Strategy:**
-* For **controlled inputs**, re-inject `state.submittedValues` via an effect on failure.
-* For **uncontrolled inputs**, increment a `key={successCount}` on the `<form>` only when the server returns a successful status.
+- **Always return `submittedValues` on error:** Even if Zod parsing fails, package the unparsed raw strings in the failure return state.
+- **Controlled vs. Uncontrolled Strategy:**
+- For **controlled inputs**, re-inject `state.submittedValues` via an effect on failure.
+- For **uncontrolled inputs**, increment a `key={successCount}` on the `<form>` only when the server returns a successful status.
 
-
-* **Seamless Rollback:** `useOptimistic` automatically removes the pending optimistic card as soon as the transition settles, while the form inputs preserve the exact text for user review and re-submission.
+- **Seamless Rollback:** `useOptimistic` automatically removes the pending optimistic card as soon as the transition settles, while the form inputs preserve the exact text for user review and re-submission.

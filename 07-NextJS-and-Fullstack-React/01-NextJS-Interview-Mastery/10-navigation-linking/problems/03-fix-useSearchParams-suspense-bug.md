@@ -6,13 +6,13 @@ The following code is reported as failing `next build` (or, depending on surroun
 
 ## Buggy code
 
-```tsx
+```js
 // app/search/page.tsx (Server Component -- no 'use client' here)
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams } from "next/navigation";
 
 export default function SearchPage() {
   const searchParams = useSearchParams();
-  const query = searchParams.get('q');
+  const query = searchParams.get("q");
 
   return (
     <div>

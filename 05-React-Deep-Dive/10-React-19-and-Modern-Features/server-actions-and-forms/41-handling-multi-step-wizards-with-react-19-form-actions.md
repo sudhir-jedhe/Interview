@@ -10,7 +10,7 @@ The action handler inspects the current `step` from `FormData`, validates only t
 
 ```typescript
 // app/actions/wizardAction.ts
-'use server';
+"use server";
 
 export interface WizardState {
   currentStep: number;
@@ -26,13 +26,13 @@ export interface WizardState {
 
 export async function wizardAction(
   prevState: WizardState,
-  formData: FormData
+  formData: FormData,
 ): Promise<WizardState> {
-  const step = Number(formData.get('step') ?? prevState.currentStep);
-  const direction = formData.get('direction') as 'next' | 'prev' | 'submit';
+  const step = Number(formData.get("step") ?? prevState.currentStep);
+  const direction = formData.get("direction") as "next" | "prev" | "submit";
 
   // Handle "Back" navigation without validation
-  if (direction === 'prev') {
+  if (direction === "prev") {
     return {
       ...prevState,
       currentStep: Math.max(1, step - 1),
@@ -42,19 +42,19 @@ export async function wizardAction(
 
   // Step 1 Validation & Accumulation
   if (step === 1) {
-    const fullName = (formData.get('fullName') as string)?.trim();
-    const email = (formData.get('email') as string)?.trim();
+    const fullName = (formData.get("fullName") as string)?.trim();
+    const email = (formData.get("email") as string)?.trim();
 
     if (!fullName || fullName.length < 3) {
       return {
         ...prevState,
-        errors: { fullName: 'Full name must be at least 3 characters' },
+        errors: { fullName: "Full name must be at least 3 characters" },
       };
     }
-    if (!email || !email.includes('@')) {
+    if (!email || !email.includes("@")) {
       return {
         ...prevState,
-        errors: { email: 'Please enter a valid email address' },
+        errors: { email: "Please enter a valid email address" },
       };
     }
 
@@ -67,20 +67,20 @@ export async function wizardAction(
 
   // Step 2 Validation & Final Submission
   if (step === 2) {
-    const plan = formData.get('plan') as string;
-    const billingPeriod = formData.get('billingPeriod') as string;
+    const plan = formData.get("plan") as string;
+    const billingPeriod = formData.get("billingPeriod") as string;
 
     if (!plan) {
       return {
         ...prevState,
-        errors: { plan: 'Please select a plan' },
+        errors: { plan: "Please select a plan" },
       };
     }
 
     const finalPayload = {
       ...prevState.data,
       plan,
-      billingPeriod: billingPeriod || 'monthly',
+      billingPeriod: billingPeriod || "monthly",
     };
 
     // Perform database write / payment setup
@@ -100,7 +100,6 @@ export async function wizardAction(
 async function saveRegistrationToDatabase(payload: any) {
   // DB logic...
 }
-
 ```
 
 ---
@@ -109,7 +108,7 @@ async function saveRegistrationToDatabase(payload: any) {
 
 Use `useActionState` to drive the form. Render only the active step's inputs while preserving the previous step's inputs via `defaultValue` or hidden fields if needed.
 
-```tsx
+```js
 'use client';
 
 import { useActionState } from 'react';
@@ -238,10 +237,10 @@ export function RegistrationWizard() {
 
 ### Architectural Advantages in React 19
 
-* **Zero Client-Side Form Libraries:** No need for heavy form management dependencies (e.g., Formik, React Hook Form) for standard step workflows.
-* **Resilient Draft State:** Moving backward and forward restores values seamlessly using `state.data` bound to each field's `defaultValue`.
-* **Isolated Step Validation:** The server action validates only the submitted step's fields, preventing premature errors for steps the user hasn't seen yet.
-* **Built-in Async Transitions:** Loading states (`useFormStatus`), disabled buttons, and validation error updates are handled inside transition boundaries without manual `isSubmitting` booleans.
+- **Zero Client-Side Form Libraries:** No need for heavy form management dependencies (e.g., Formik, React Hook Form) for standard step workflows.
+- **Resilient Draft State:** Moving backward and forward restores values seamlessly using `state.data` bound to each field's `defaultValue`.
+- **Isolated Step Validation:** The server action validates only the submitted step's fields, preventing premature errors for steps the user hasn't seen yet.
+- **Built-in Async Transitions:** Loading states (`useFormStatus`), disabled buttons, and validation error updates are handled inside transition boundaries without manual `isSubmitting` booleans.
 
 This is a useful React 19 interview topic: **building multi-step forms using **`useActionState`**, Server Actions, **`FormData`**, and step-specific validation.**
 
@@ -268,13 +267,15 @@ Plan + Billing Period
 The key concept is:
 
 ```javascript
-const [state, formAction, isPending] =
-  useActionState(wizardAction, initialState);
+const [state, formAction, isPending] = useActionState(
+  wizardAction,
+  initialState,
+);
 ```
 
-* `state`: latest state returned by the action.
-* `formAction`: connects the form submission to the action.
-* `isPending`: indicates that the action is pending.
+- `state`: latest state returned by the action.
+- `formAction`: connects the form submission to the action.
+- `isPending`: indicates that the action is pending.
 
 The accumulated `state.data` preserves information from earlier steps even though their input elements are no longer mounted.
 
@@ -336,12 +337,12 @@ The workflow is:
 
 Now consider this production situation:
 
-* Customer completes Business KYC.
-* Customer navigates backward and changes Business to Individual.
-* Old company details still exist in the previous draft.
-* The browser submits the final form twice because of a network timeout.
-* The first request successfully creates the onboarding record, but its response never reaches React.
-* Meanwhile, an administrator changes the onboarding validation rules.
+- Customer completes Business KYC.
+- Customer navigates backward and changes Business to Individual.
+- Old company details still exist in the previous draft.
+- The browser submits the final form twice because of a network timeout.
+- The first request successfully creates the onboarding record, but its response never reaches React.
+- Meanwhile, an administrator changes the onboarding validation rules.
 
 **How would you design this wizard to prevent:**
 

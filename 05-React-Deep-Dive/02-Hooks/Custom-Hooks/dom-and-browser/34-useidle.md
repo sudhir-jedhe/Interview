@@ -16,7 +16,7 @@
 
 // Using useRef we will track a setTimeout that will change status if the user has not performed any action for the duration received as input, else clear the timer and start a fresh timeout.
 
-```jsx
+```js
 import { useState, useEffect, useRef } from "react";
 
 const useIdle = (delay) => {
@@ -221,7 +221,7 @@ Here’s how you can achieve this in React:
 
 ### **Example Implementation in React**
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 function AutoLogout() {
@@ -408,7 +408,7 @@ export default useIdleTimeout;
 
 Now, we can use this `useIdleTimeout` hook in a component to manage the idle timeout logic.
 
-```jsx
+```js
 import React, { useState } from "react";
 import useIdleTimeout from "./useIdleTimeout";
 
@@ -473,7 +473,7 @@ This is how you can create a **custom hook** in React to handle user inactivity 
 
 Here is a production-ready `useIdle` React hook that detects user inactivity across multiple user events (`mousemove`, `keydown`, `wheel`, `touchstart`, etc.), complete with custom timeout durations, immediate initialization, and safe event cleanup.
 
-```jsx
+```js
 import { useState, useEffect, useRef, useCallback } from "react";
 
 const DEFAULT_EVENTS = [
@@ -549,7 +549,6 @@ export function useIdle(timeout = 60000, options = {}) {
 
   return isIdle;
 }
-
 ```
 
 ---
@@ -558,7 +557,7 @@ export function useIdle(timeout = 60000, options = {}) {
 
 #### 1. Session Auto-Logout Modal
 
-```jsx
+```js
 function App() {
   // Triggers after 5 minutes (300,000 ms) of inactivity
   const isIdle = useIdle(300000);
@@ -569,18 +568,20 @@ function App() {
       {isIdle && (
         <div className="modal">
           <h2>Session Idle Notice</h2>
-          <p>You have been inactive for 5 minutes. Please confirm you are still here.</p>
+          <p>
+            You have been inactive for 5 minutes. Please confirm you are still
+            here.
+          </p>
         </div>
       )}
     </div>
   );
 }
-
 ```
 
 #### 2. Media Player Auto-Hide Controls
 
-```jsx
+```js
 function VideoPlayer() {
   // Hide player controls after 3 seconds of no mouse movements or keypresses
   const isIdle = useIdle(3000);
@@ -588,12 +589,12 @@ function VideoPlayer() {
   return (
     <div className="video-container">
       <video src="/video.mp4" controls={false} />
-      
-      <div 
-        className="controls" 
-        style={{ 
-          opacity: isIdle ? 0 : 1, 
-          transition: "opacity 0.3s ease" 
+
+      <div
+        className="controls"
+        style={{
+          opacity: isIdle ? 0 : 1,
+          transition: "opacity 0.3s ease",
         }}
       >
         <button>Play/Pause</button>
@@ -602,7 +603,6 @@ function VideoPlayer() {
     </div>
   );
 }
-
 ```
 
 ---

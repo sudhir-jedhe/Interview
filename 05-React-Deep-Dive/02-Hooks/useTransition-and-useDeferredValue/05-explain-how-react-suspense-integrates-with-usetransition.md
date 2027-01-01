@@ -6,22 +6,21 @@ By wrapping the navigation state change in `useTransition`, React defers swappin
 
 ### The Problem Without `useTransition` (Screen Flashes to Spinner)
 
-```tsx
+```js
 function TabContainer() {
-  const [tab, setTab] = useState('home');
+  const [tab, setTab] = useState("home");
 
   return (
     <div>
-      <TabButton onClick={() => setTab('profile')}>Profile</TabButton>
-      
+      <TabButton onClick={() => setTab("profile")}>Profile</TabButton>
+
       <Suspense fallback={<Spinner />}>
-        {tab === 'home' && <HomeTab />}
-        {tab === 'profile' && <ProfileTab />} {/* Suspends during fetch */}
+        {tab === "home" && <HomeTab />}
+        {tab === "profile" && <ProfileTab />} {/* Suspends during fetch */}
       </Suspense>
     </div>
   );
 }
-
 ```
 
 #### What happens
@@ -30,13 +29,13 @@ function TabContainer() {
 2. React switches `tab = 'profile'` immediately in a standard priority lane (`DefaultLane`).
 3. `ProfileTab` throws a Promise (suspends to fetch data).
 4. Because this is an urgent update, React cannot delay the commit: it **unmounts `<HomeTab/>` immediately** and displays `<Spinner/>`.
-5. *Result:* The screen flashes to a blank spinner, hiding already-loaded content.
+5. _Result:_ The screen flashes to a blank spinner, hiding already-loaded content.
 
 ---
 
 ### The Solution: Combining `Suspense` + `useTransition`
 
-```tsx
+```js
 function TabContainer() {
   const [tab, setTab] = useState('home');
   const [isPending, startTransition] = useTransition();
@@ -52,7 +51,7 @@ function TabContainer() {
       <TabButton onClick={() => selectTab('profile')}>
         Profile {isPending && '(Loading...)'}
       </TabButton>
-      
+
       <Suspense fallback={<Spinner />}>
         <div style={{ opacity: isPending ? 0.7 : 1 }}>
           {tab === 'home' && <HomeTab />}
@@ -70,7 +69,7 @@ function TabContainer() {
 1. `setTab('profile')` runs inside `startTransition`, assigning the update to a **`TransitionLane`**.
 2. React begins building the **`workInProgress` (WIP) tree** off-screen for the new `tab = 'profile'`.
 3. `ProfileTab` suspends on its data Promise.
-4. **The Transition Rule:** Because this render is marked as a *transition*, React detects that committing right now would hide already-visible UI with a fallback. **React deliberately pauses the commit.**
+4. **The Transition Rule:** Because this render is marked as a _transition_, React detects that committing right now would hide already-visible UI with a fallback. **React deliberately pauses the commit.**
 5. React leaves the `current` Fiber tree (showing `<HomeTab/>`) on the screen untouched, while setting `isPending = true`.
 6. Once the data Promise resolves, React finishes the off-screen `workInProgress` tree and commits `<ProfileTab/>` in a single smooth swap.
 

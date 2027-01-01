@@ -30,7 +30,7 @@ app/
 
 ## Solution
 
-```tsx
+```js
 // app/layout.tsx
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-```tsx
+```js
 // app/dashboard/layout.tsx
 'use client'
 import Link from 'next/link'
@@ -70,24 +70,24 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 }
 ```
 
-```tsx
+```js
 // app/dashboard/page.tsx
 export default function DashboardOverview() {
-  return <h1>Overview</h1>
+  return <h1>Overview</h1>;
 }
 ```
 
-```tsx
+```js
 // app/dashboard/team/page.tsx
 export default function TeamPage() {
-  return <h1>Team</h1>
+  return <h1>Team</h1>;
 }
 ```
 
-```tsx
+```js
 // app/about/page.tsx
 export default function AboutPage() {
-  return <h1>About</h1>
+  return <h1>About</h1>;
 }
 ```
 

@@ -2,7 +2,7 @@
 
 Most realistic approach.
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import UserSummary from "./UserSummary";
 import { AuthProvider } from "./AuthProvider";
@@ -31,4 +31,3 @@ Realistic.
 But requires providers to support `initialUser` and `initialTheme`.
 
 ---
-

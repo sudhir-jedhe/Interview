@@ -49,10 +49,7 @@ function checkEligibility(user) {
     return false;
   }
 
-  return (
-    user.creditScore >= 700 &&
-    user.monthlyIncome >= 50000
-  );
+  return user.creditScore >= 700 && user.monthlyIncome >= 50000;
 }
 ```
 
@@ -66,11 +63,15 @@ Without KISS:
 function UserStatus({ user }) {
   return (
     <div>
-      {user && user.isActive === true
-        ? user.isVerified === true
-          ? <p>Active verified user</p>
-          : <p>Active unverified user</p>
-        : <p>Inactive user</p>}
+      {user && user.isActive === true ? (
+        user.isVerified === true ? (
+          <p>Active verified user</p>
+        ) : (
+          <p>Active unverified user</p>
+        )
+      ) : (
+        <p>Inactive user</p>
+      )}
     </div>
   );
 }
@@ -96,7 +97,7 @@ function UserStatus({ user }) {
 
 Unnecessarily complex:
 
-```jsx
+```js
 function Product({ price, quantity }) {
   const [total, setTotal] = useState(0);
 
@@ -121,4 +122,3 @@ function Product({ price, quantity }) {
 The total is derived directly from props. It does not need separate state or an effect.
 
 **Senior-level point:** Simplicity does not mean removing necessary validation, error handling, or abstractions. It means avoiding complexity that does not provide meaningful value.
-

@@ -44,34 +44,41 @@ npm install express axios passport passport-google-oauth20 cookie-session
 Create a file named `server.js`:
 
 ```javascript
-const express = require('express');
-const passport = require('passport');
-const GoogleStrategy = require('passport-google-oauth20').Strategy;
-const cookieSession = require('cookie-session');
-const axios = require('axios');
+const express = require("express");
+const passport = require("passport");
+const GoogleStrategy = require("passport-google-oauth20").Strategy;
+const cookieSession = require("cookie-session");
+const axios = require("axios");
 
 const app = express();
 
 // Middleware for cookie session (to store the user's session)
-app.use(cookieSession({
-  name: 'session',
-  keys: ['your-session-key'], // Secret key for encrypting the session
-  maxAge: 24 * 60 * 60 * 1000 // 1 day
-}));
+app.use(
+  cookieSession({
+    name: "session",
+    keys: ["your-session-key"], // Secret key for encrypting the session
+    maxAge: 24 * 60 * 60 * 1000, // 1 day
+  }),
+);
 
 // Initialize Passport.js
 app.use(passport.initialize());
 app.use(passport.session());
 
 // Configure the Google OAuth strategy
-passport.use(new GoogleStrategy({
-  clientID: 'YOUR_GOOGLE_CLIENT_ID', // Replace with your Google client ID
-  clientSecret: 'YOUR_GOOGLE_CLIENT_SECRET', // Replace with your Google client secret
-  callbackURL: 'http://localhost:5000/auth/google/callback',
-}, (token, tokenSecret, profile, done) => {
-  // Store the user profile in the session
-  return done(null, profile);
-}));
+passport.use(
+  new GoogleStrategy(
+    {
+      clientID: "YOUR_GOOGLE_CLIENT_ID", // Replace with your Google client ID
+      clientSecret: "YOUR_GOOGLE_CLIENT_SECRET", // Replace with your Google client secret
+      callbackURL: "http://localhost:5000/auth/google/callback",
+    },
+    (token, tokenSecret, profile, done) => {
+      // Store the user profile in the session
+      return done(null, profile);
+    },
+  ),
+);
 
 // Serialize the user profile into the session
 passport.serializeUser((user, done) => {
@@ -84,30 +91,34 @@ passport.deserializeUser((user, done) => {
 });
 
 // Route to start the OAuth login process
-app.get('/auth/google', passport.authenticate('google', {
-  scope: ['profile', 'email']
-}));
+app.get(
+  "/auth/google",
+  passport.authenticate("google", {
+    scope: ["profile", "email"],
+  }),
+);
 
 // Callback route for Google OAuth
-app.get('/auth/google/callback',
-  passport.authenticate('google', { failureRedirect: '/' }),
+app.get(
+  "/auth/google/callback",
+  passport.authenticate("google", { failureRedirect: "/" }),
   (req, res) => {
     // Successful authentication
-    res.redirect('/profile');
-  }
+    res.redirect("/profile");
+  },
 );
 
 // Protect the /profile route with authentication
-app.get('/profile', (req, res) => {
+app.get("/profile", (req, res) => {
   if (!req.isAuthenticated()) {
-    return res.redirect('/');
+    return res.redirect("/");
   }
   res.json(req.user); // Return the user profile as a JSON response
 });
 
 // Start the Express server
 app.listen(5000, () => {
-  console.log('Server running on http://localhost:5000');
+  console.log("Server running on http://localhost:5000");
 });
 ```
 
@@ -135,9 +146,9 @@ npm install axios
 
 Create a simple React component to start the authentication process:
 
-```jsx
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+```js
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -145,16 +156,18 @@ function App() {
   // Function to check if the user is logged in
   const checkLoginStatus = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/profile', { withCredentials: true });
+      const response = await axios.get("http://localhost:5000/profile", {
+        withCredentials: true,
+      });
       setUser(response.data);
     } catch (error) {
-      console.log('User not authenticated', error);
+      console.log("User not authenticated", error);
     }
   };
 
   // Log out the user
   const logout = async () => {
-    await axios.get('http://localhost:5000/logout', { withCredentials: true });
+    await axios.get("http://localhost:5000/logout", { withCredentials: true });
     setUser(null);
   };
 
@@ -197,9 +210,9 @@ If you want to implement a logout feature, you can handle it like this on the ba
 
 ```javascript
 // Handle logout route
-app.get('/logout', (req, res) => {
+app.get("/logout", (req, res) => {
   req.logout((err) => {
-    res.redirect('/');
+    res.redirect("/");
   });
 });
 ```

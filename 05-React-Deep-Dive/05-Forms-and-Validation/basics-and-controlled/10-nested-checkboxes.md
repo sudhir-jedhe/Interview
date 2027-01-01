@@ -18,11 +18,11 @@ This is a **very common React machine-coding interview question**.
 
 ✅ Recursive solution
 
-***
+---
 
 # Data Structure
 
-```jsx
+```js
 const data = [
   {
     id: 1,
@@ -59,16 +59,12 @@ const data = [
 ];
 ```
 
-***
+---
 
 # Complete Solution
 
-```jsx
-import React, {
-  useState,
-  useRef,
-  useEffect,
-} from "react";
+```js
+import React, { useState, useRef, useEffect } from "react";
 
 const data = [
   {
@@ -106,44 +102,27 @@ const data = [
 ];
 
 export default function App() {
-  const [checked, setChecked] =
-    useState(new Set());
+  const [checked, setChecked] = useState(new Set());
 
-  function getAllChildren(
-    node
-  ) {
+  function getAllChildren(node) {
     let ids = [node.id];
 
     if (node.children) {
-      node.children.forEach(
-        child => {
-          ids = [
-            ...ids,
-            ...getAllChildren(
-              child
-            ),
-          ];
-        }
-      );
+      node.children.forEach((child) => {
+        ids = [...ids, ...getAllChildren(child)];
+      });
     }
 
     return ids;
   }
 
-  function handleCheck(
-    node,
-    isChecked
-  ) {
-    const allIds =
-      getAllChildren(
-        node
-      );
+  function handleCheck(node, isChecked) {
+    const allIds = getAllChildren(node);
 
-    setChecked(prev => {
-      const next =
-        new Set(prev);
+    setChecked((prev) => {
+      const next = new Set(prev);
 
-      allIds.forEach(id => {
+      allIds.forEach((id) => {
         if (isChecked) {
           next.add(id);
         } else {
@@ -157,112 +136,71 @@ export default function App() {
 
   return (
     <div>
-      <h1>
-        Nested Checkboxes
-      </h1>
+      <h1>Nested Checkboxes</h1>
 
-      {data.map(node => (
+      {data.map((node) => (
         <TreeNode
           key={node.id}
           node={node}
-          checked={
-            checked
-          }
-          onCheck={
-            handleCheck
-          }
+          checked={checked}
+          onCheck={handleCheck}
         />
       ))}
     </div>
   );
 }
 
-function TreeNode({
-  node,
-  checked,
-  onCheck,
-}) {
-  const checkboxRef =
-    useRef();
+function TreeNode({ node, checked, onCheck }) {
+  const checkboxRef = useRef();
 
-  const isChecked =
-    checked.has(node.id);
+  const isChecked = checked.has(node.id);
 
-  const children =
-    node.children || [];
+  const children = node.children || [];
 
-  const checkedChildren =
-    children.filter(
-      child =>
-        checked.has(
-          child.id
-        )
-    );
+  const checkedChildren = children.filter((child) => checked.has(child.id));
 
   const isIndeterminate =
     children.length > 0 &&
-    checkedChildren.length >
-      0 &&
-    checkedChildren.length <
-      children.length;
+    checkedChildren.length > 0 &&
+    checkedChildren.length < children.length;
 
   useEffect(() => {
-    if (
-      checkboxRef.current
-    ) {
-      checkboxRef.current.indeterminate =
-        isIndeterminate;
+    if (checkboxRef.current) {
+      checkboxRef.current.indeterminate = isIndeterminate;
     }
   }, [isIndeterminate]);
 
   return (
     <div
       style={{
-        paddingLeft:
-          "20px",
+        paddingLeft: "20px",
       }}
     >
       <label>
         <input
           ref={checkboxRef}
           type="checkbox"
-          checked={
-            isChecked
-          }
-          onChange={e =>
-            onCheck(
-              node,
-              e.target
-                .checked
-            )
-          }
+          checked={isChecked}
+          onChange={(e) => onCheck(node, e.target.checked)}
         />
 
         {node.label}
       </label>
 
-      {children.map(
-        child => (
-          <TreeNode
-            key={
-              child.id
-            }
-            node={child}
-            checked={
-              checked
-            }
-            onCheck={
-              onCheck
-            }
-          />
-        )
-      )}
+      {children.map((child) => (
+        <TreeNode
+          key={child.id}
+          node={child}
+          checked={checked}
+          onCheck={onCheck}
+        />
+      ))}
     </div>
   );
 }
 ```
 
-***
+---
 
 # Advanced Production Solution
 
@@ -290,28 +228,25 @@ For enterprise apps:
 ✅ Drag & Drop
 ```
 
-***
+---
 
 # Interview Follow-Up Questions
 
 ### Q1: How to make parent checked when all children checked?
 
 ```js
-children.every(child =>
-  checked.has(child.id)
-)
+children.every((child) => checked.has(child.id));
 ```
 
-***
+---
 
 ### Q2: How to show partial selection?
 
 ```js
-checkbox.indeterminate =
- true;
+checkbox.indeterminate = true;
 ```
 
-***
+---
 
 ### Q3: Complexity?
 
@@ -327,7 +262,7 @@ where:
 n = child nodes
 ```
 
-***
+---
 
 ### Toggle Child
 
@@ -335,13 +270,13 @@ n = child nodes
 O(tree depth)
 ```
 
-***
+---
 
 # Senior-Level Approach
 
 Store state as:
 
-```jsx
+```js
 {
   1: true,
   2: true,
@@ -352,8 +287,8 @@ Store state as:
 
 instead of:
 
-```jsx
-Set()
+```js
+Set();
 ```
 
 for faster lookups and easier serialisation.

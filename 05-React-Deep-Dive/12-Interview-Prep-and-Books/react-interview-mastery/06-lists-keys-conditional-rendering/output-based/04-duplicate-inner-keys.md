@@ -1,6 +1,6 @@
 # Output-Based: Duplicate keys in a nested `.map()`
 
-```jsx
+```js
 function Grid({ rows }) {
   return (
     <>

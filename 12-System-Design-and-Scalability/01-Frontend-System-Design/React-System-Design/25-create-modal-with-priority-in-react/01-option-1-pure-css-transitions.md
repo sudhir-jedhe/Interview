@@ -21,7 +21,7 @@ Add:
 
 Add `open` class dynamically:
 
-```jsx
+```js
 const [isOpen, setIsOpen] = useState(false);
 
 useEffect(() => {
@@ -35,7 +35,7 @@ useEffect(() => {
 
 Then:
 
-```jsx
+```js
 <div className={`modal ${isOpen ? "open" : ""}`} />
 ```
 
@@ -56,4 +56,3 @@ Then:
 ```
 
 ---
-

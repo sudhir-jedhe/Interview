@@ -45,17 +45,17 @@ React uses two key heuristics for $O(n)$ performance:
 
 Workers allow you to run JavaScript on **background threads**, separate from the main UI thread, preventing heavy computations from freezing the browser.
 
-* **Web Workers:** Run CPU-intensive tasks (image processing, parsing huge JSON, crypto) off the main thread. Communicate via `postMessage` / `onmessage` and have **no direct DOM access**.
-* **Service Workers:** Act as a programmable network proxy between the browser and the network—enabling offline caching, background sync, and push notifications (core to PWAs).
-* **Shared Workers:** Can be shared across multiple browser tabs/windows from the same origin.
+- **Web Workers:** Run CPU-intensive tasks (image processing, parsing huge JSON, crypto) off the main thread. Communicate via `postMessage` / `onmessage` and have **no direct DOM access**.
+- **Service Workers:** Act as a programmable network proxy between the browser and the network—enabling offline caching, background sync, and push notifications (core to PWAs).
+- **Shared Workers:** Can be shared across multiple browser tabs/windows from the same origin.
 
 ### Example
 
 ```js
 // main.js
-const worker = new Worker('worker.js');
+const worker = new Worker("worker.js");
 worker.postMessage({ data: [1, 2, 3] });
-worker.onmessage = (e) => console.log('Result:', e.data);
+worker.onmessage = (e) => console.log("Result:", e.data);
 ```
 
 ## 104. What is React Suspense and what does it enable?
@@ -66,13 +66,13 @@ worker.onmessage = (e) => console.log('Result:', e.data);
 
 `<Suspense fallback={...}>` lets you declaratively display a **fallback UI** (like a spinner or skeleton) while child components are waiting for something asynchronous—such as:
 
-* **Code-split components** loaded via `React.lazy()`.
-* **Async data fetching** in Suspense-enabled frameworks/libraries (Next.js Server Components, Relay, TanStack Query `useSuspenseQuery`).
-* **Streaming SSR:** The server streams the initial shell immediately and fills in suspended sections as their data resolves.
+- **Code-split components** loaded via `React.lazy()`.
+- **Async data fetching** in Suspense-enabled frameworks/libraries (Next.js Server Components, Relay, TanStack Query `useSuspenseQuery`).
+- **Streaming SSR:** The server streams the initial shell immediately and fills in suspended sections as their data resolves.
 
 ### Example
 
-```jsx
+```js
 <Suspense fallback={<Spinner />}>
   <UserProfile userId={id} />
 </Suspense>
@@ -91,7 +91,7 @@ worker.onmessage = (e) => console.log('Result:', e.data);
 
 ### Example
 
-```jsx
+```js
 const [count, setCount] = useState(0);
 
 function handleClick() {
@@ -109,7 +109,7 @@ function handleClick() {
 JavaScript engines (like V8) automatically manage memory using a **Mark-and-Sweep** algorithm:
 
 1. **Roots:** The GC starts from root references (global object, current call stack variables, active closures).
-2. **Mark:** It recursively traverses every object reachable from those roots and marks them as *alive*.
+2. **Mark:** It recursively traverses every object reachable from those roots and marks them as _alive_.
 3. **Sweep:** Any unmarked object is unreachable and its memory is freed.
 
 Modern engines optimize this with **generational GC** (short-lived objects live in the "young generation" and are collected frequently; long-lived objects move to the "old generation").
@@ -124,11 +124,11 @@ Modern engines optimize this with **generational GC** (short-lived objects live 
 
 Yes! Inline SVGs can be styled directly with CSS using SVG presentation properties:
 
-* `fill`: Interior color of a shape.
-* `stroke` & `stroke-width`: Outline color and thickness.
-* `currentColor`: Lets an SVG icon automatically inherit the parent element's CSS text `color`.
+- `fill`: Interior color of a shape.
+- `stroke` & `stroke-width`: Outline color and thickness.
+- `currentColor`: Lets an SVG icon automatically inherit the parent element's CSS text `color`.
 
-*Note:* External SVGs loaded via `<img>` cannot be styled with page CSS; use inline SVG or CSS masks for dynamic styling.
+_Note:_ External SVGs loaded via `<img>` cannot be styled with page CSS; use inline SVG or CSS masks for dynamic styling.
 
 ### Example
 
@@ -158,7 +158,7 @@ Node.js popularized the **error-first callback** convention: `(err, result) => {
 
 ```js
 setTimeout(() => {
-  console.log('Runs after 1 second');
+  console.log("Runs after 1 second");
 }, 1000);
 ```
 
@@ -170,17 +170,17 @@ setTimeout(() => {
 
 The **microtask queue** is a high-priority FIFO queue in the JavaScript event loop for callbacks scheduled by:
 
-* `Promise.then()` / `.catch()` / `.finally()`
-* `queueMicrotask()`
-* `MutationObserver`
+- `Promise.then()` / `.catch()` / `.finally()`
+- `queueMicrotask()`
+- `MutationObserver`
 
 Whenever the call stack becomes empty, the runtime **drains the entire microtask queue** before running the next macrotask (`setTimeout`, DOM event) or painting the screen.
 
 ### Example
 
 ```js
-setTimeout(() => console.log('macrotask'), 0);
-queueMicrotask(() => console.log('microtask'));
+setTimeout(() => console.log("macrotask"), 0);
+queueMicrotask(() => console.log("microtask"));
 // Output: "microtask", then "macrotask"
 ```
 
@@ -194,9 +194,9 @@ queueMicrotask(() => console.log('microtask'));
 
 **Types in frontend:**
 
-* **In-memory / Memoization:** Caching pure function outputs (`Map`) or API responses (TanStack Query, SWR).
-* **HTTP Caching:** Browser cache controlled via `Cache-Control`, `ETag`, and `Last-Modified` headers.
-* **Service Worker / Cache API:** Offline-first caching for assets and API data.
+- **In-memory / Memoization:** Caching pure function outputs (`Map`) or API responses (TanStack Query, SWR).
+- **HTTP Caching:** Browser cache controlled via `Cache-Control`, `ETag`, and `Last-Modified` headers.
+- **Service Worker / Cache API:** Offline-first caching for assets and API data.
 
 ## 111. Explain the concept of code coverage and how it can be used to assess test quality
 
@@ -206,12 +206,12 @@ queueMicrotask(() => console.log('microtask'));
 
 **Code coverage** measures what percentage of your codebase is executed during automated tests. Common metrics:
 
-* **Line coverage:** % of executable lines run.
-* **Branch coverage:** % of `if`/`else`, ternary, and switch branches tested.
-* **Function coverage:** % of functions called.
-* **Statement coverage:** % of statements executed.
+- **Line coverage:** % of executable lines run.
+- **Branch coverage:** % of `if`/`else`, ternary, and switch branches tested.
+- **Function coverage:** % of functions called.
+- **Statement coverage:** % of statements executed.
 
-*Caveat:* High coverage (e.g., 90%+) confirms code was *executed*, not necessarily that assertions are meaningful.
+_Caveat:_ High coverage (e.g., 90%+) confirms code was _executed_, not necessarily that assertions are meaningful.
 
 ## 112. Explain the concept of Content Security Policy (CSP) and how it enhances security
 
@@ -251,17 +251,17 @@ Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.examp
 
 Both limit how often an expensive function runs during rapid events (scroll, resize, typing):
 
-* **Debouncing:** Waits until the user **stops** triggering the event for `wait` ms, then invokes the function **once** (e.g., search autocomplete input).
-* **Throttling:** Guarantees the function runs **at most once every `wait` ms** while events keep firing (e.g., infinite scroll listener, button spam protection).
+- **Debouncing:** Waits until the user **stops** triggering the event for `wait` ms, then invokes the function **once** (e.g., search autocomplete input).
+- **Throttling:** Guarantees the function runs **at most once every `wait` ms** while events keep firing (e.g., infinite scroll listener, button spam protection).
 
 ### Example
 
 ```js
 // Debounce: fires 300ms after typing pauses
-input.addEventListener('input', debounce(fetchSuggestions, 300));
+input.addEventListener("input", debounce(fetchSuggestions, 300));
 
 // Throttle: fires at most once every 200ms during scrolling
-window.addEventListener('scroll', throttle(updateHeader, 200));
+window.addEventListener("scroll", throttle(updateHeader, 200));
 ```
 
 ## 115. Explain the concept of destructuring assignment for objects and arrays
@@ -277,7 +277,7 @@ window.addEventListener('scroll', throttle(updateHeader, 200));
 ```js
 const [first, second = 10] = [1]; // first = 1, second = 10
 
-const { name: userName, role = 'guest' } = { name: 'Ada' };
+const { name: userName, role = "guest" } = { name: "Ada" };
 // userName = 'Ada', role = 'guest'
 ```
 
@@ -297,8 +297,8 @@ In Promise chains, rejections propagate down `.then()` handlers until the next `
 
 ### Answer & Detail
 
-* **Function Declarations** (`function greet() {}`) are hoisted **entirely** (both name and body), so they can be called before their definition.
-* **Function Expressions** (`const greet = function() {}` or arrow functions `const greet = () => {}`) follow variable hoisting rules (`var` → `undefined`, `let`/`const` → TDZ) and **cannot** be called before the assignment line.
+- **Function Declarations** (`function greet() {}`) are hoisted **entirely** (both name and body), so they can be called before their definition.
+- **Function Expressions** (`const greet = function() {}` or arrow functions `const greet = () => {}`) follow variable hoisting rules (`var` → `undefined`, `let`/`const` → TDZ) and **cannot** be called before the assignment line.
 
 ## 118. Explain the concept of inheritance in ES2015 classes
 
@@ -312,12 +312,18 @@ ES2015 classes use `extends` to inherit properties and methods from a parent cla
 
 ```js
 class Animal {
-  constructor(name) { this.name = name; }
-  speak() { return `${this.name} makes a sound.`; }
+  constructor(name) {
+    this.name = name;
+  }
+  speak() {
+    return `${this.name} makes a sound.`;
+  }
 }
 
 class Dog extends Animal {
-  speak() { return `${this.name} barks.`; }
+  speak() {
+    return `${this.name} barks.`;
+  }
 }
 ```
 
@@ -329,8 +335,8 @@ class Dog extends Animal {
 
 **Input validation** ensures incoming data matches expected type, format, length, and range before it is processed or stored.
 
-* **Client-side validation:** Improves UX with instant feedback.
-* **Server-side validation (mandatory):** Never trust the client; validates against injection attacks (XSS, SQL injection), malformed payloads, and business-logic abuse.
+- **Client-side validation:** Improves UX with instant feedback.
+- **Server-side validation (mandatory):** Never trust the client; validates against injection attacks (XSS, SQL injection), malformed payloads, and business-logic abuse.
 
 ## 120. Explain the concept of lazy loading and how it can improve performance
 
@@ -351,8 +357,8 @@ This shrinks the initial bundle size, reduces Time to Interactive (TTI), and sav
 
 ```js
 // Dynamic JS module import
-button.addEventListener('click', async () => {
-  const { openChart } = await import('./heavyChart.js');
+button.addEventListener("click", async () => {
+  const { openChart } = await import("./heavyChart.js");
   openChart();
 });
 ```

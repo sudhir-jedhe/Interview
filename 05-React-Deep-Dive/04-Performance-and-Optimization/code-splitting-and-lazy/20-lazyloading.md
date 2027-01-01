@@ -14,7 +14,7 @@
 // classnames: This helps us to use CSS classes as javascript objects, we just have to name our CSS file as filename.module.css.
 // lodash: Set of helpful utility function.
 
-```jsx
+```js
 import React, { Component } from "react";
 import styles from "./index.module.css";
 import { debounce } from "lodash";
@@ -399,7 +399,7 @@ You can further optimize performance by **lazy loading non-essential resources**
 
 For example, you can use the `loading="lazy"` attribute for images:
 
-```jsx
+```js
 <img src="large-image.jpg" alt="Lazy loaded image" loading="lazy" />
 ```
 

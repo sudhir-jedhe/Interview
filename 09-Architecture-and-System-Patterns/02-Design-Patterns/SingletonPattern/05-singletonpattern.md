@@ -12,7 +12,7 @@ Singleton Instance
 Shared Everywhere
 ```
 
-***
+---
 
 # Why Use Singleton?
 
@@ -38,7 +38,7 @@ Creating multiple instances can cause:
 
 Singleton solves this.
 
-***
+---
 
 # Basic JavaScript Singleton
 
@@ -68,33 +68,27 @@ console.log(logger1 === logger2);
 Output:
 
 ```javascript
-true
+true;
 ```
 
 Only one instance exists.
 
-***
+---
 
 # Modern Singleton Pattern
 
 ```javascript
 class ApiClient {
-
   constructor() {
-    console.log(
-      "Api Client Created"
-    );
+    console.log("Api Client Created");
   }
 
   get(url) {
-    console.log(
-      `GET ${url}`
-    );
+    console.log(`GET ${url}`);
   }
 }
 
-const apiClient =
-  new ApiClient();
+const apiClient = new ApiClient();
 
 export default apiClient;
 ```
@@ -102,15 +96,14 @@ export default apiClient;
 Usage:
 
 ```javascript
-import apiClient
-from "./apiClient";
+import apiClient from "./apiClient";
 
 apiClient.get("/users");
 ```
 
 Only one instance is created because ES modules are cached.
 
-***
+---
 
 # React Example: API Client Singleton
 
@@ -120,14 +113,10 @@ Only one instance is created because ES modules are cached.
 import axios from "axios";
 
 class ApiClient {
-
   constructor() {
-
-    this.client =
-      axios.create({
-        baseURL:
-          "https://api.company.com"
-      });
+    this.client = axios.create({
+      baseURL: "https://api.company.com",
+    });
   }
 
   get(url) {
@@ -135,38 +124,29 @@ class ApiClient {
   }
 
   post(url, data) {
-    return this.client.post(
-      url,
-      data
-    );
+    return this.client.post(url, data);
   }
 }
 
 export default new ApiClient();
 ```
 
-***
+---
 
 ## User Service
 
 ```javascript
-import apiClient
-from "./apiClient";
+import apiClient from "./apiClient";
 
-export const getUsers =
-  () =>
-    apiClient.get(
-      "/users"
-    );
+export const getUsers = () => apiClient.get("/users");
 ```
 
-***
+---
 
 # Singleton Auth Service
 
 ```javascript
 class AuthService {
-
   constructor() {
     this.user = null;
   }
@@ -187,17 +167,15 @@ Usage:
 
 ```javascript
 AuthService.login({
-  name: "Sudhir"
+  name: "Sudhir",
 });
 
-console.log(
-  AuthService.getCurrentUser()
-);
+console.log(AuthService.getCurrentUser());
 ```
 
 Every component sees the same user.
 
-***
+---
 
 # Singleton WebSocket Connection
 
@@ -213,30 +191,22 @@ new WebSocket(...)
 
 Multiple connections.
 
-***
+---
 
 > **Solution:**
 
 ```javascript
 class SocketService {
-
   static instance;
 
   constructor() {
-
-    if (
-      SocketService.instance
-    ) {
+    if (SocketService.instance) {
       return SocketService.instance;
     }
 
-    this.socket =
-      new WebSocket(
-        "ws://localhost:8080"
-      );
+    this.socket = new WebSocket("ws://localhost:8080");
 
-    SocketService.instance =
-      this;
+    SocketService.instance = this;
   }
 }
 
@@ -245,7 +215,7 @@ export default new SocketService();
 
 Only one connection is established.
 
-***
+---
 
 # Singleton + React Context
 
@@ -255,72 +225,52 @@ A common enterprise pattern.
 // services/notificationService.js
 
 class NotificationService {
-
   listeners = [];
 
   subscribe(callback) {
-    this.listeners.push(
-      callback
-    );
+    this.listeners.push(callback);
   }
 
   notify(message) {
-
-    this.listeners.forEach(
-      callback =>
-        callback(message)
-    );
+    this.listeners.forEach((callback) => callback(message));
   }
 }
 
 export default new NotificationService();
 ```
 
-***
+---
 
 ## Context Integration
 
-```jsx
-import NotificationService
-from "./notificationService";
+```js
+import NotificationService from "./notificationService";
 
 function App() {
-
   useEffect(() => {
-
-    NotificationService.subscribe(
-      message => {
-
-        console.log(
-          message
-        );
-
-      }
-    );
-
+    NotificationService.subscribe((message) => {
+      console.log(message);
+    });
   }, []);
 
   return null;
 }
 ```
 
-***
+---
 
 # Singleton Pattern vs Module Pattern
 
 ### Module Pattern
 
 ```javascript
-const CartModule =
-  (function () {
+const CartModule = (function () {
+  let items = [];
 
-    let items = [];
-
-    return {
-      addItem() {}
-    };
-
-  })();
+  return {
+    addItem() {},
+  };
+})();
 ```
 
 Focus:
@@ -329,7 +279,7 @@ Focus:
 Encapsulation
 ```
 
-***
+---
 
 ### Singleton Pattern
 
@@ -344,24 +294,24 @@ Focus:
 Single Global Instance
 ```
 
-***
+---
 
 # Singleton Pattern vs Provider Pattern
 
 ### Provider Pattern
 
-```jsx
+```js
 <UserProvider>
 ```
 
 Creates React state-sharing scope.
 
-***
+---
 
 ### Singleton Pattern
 
 ```javascript
-AuthService
+AuthService;
 ```
 
 Creates one application-wide instance.
@@ -374,7 +324,7 @@ Provider
 Uses Singleton Service
 ```
 
-***
+---
 
 # Common React Use Cases
 
@@ -396,32 +346,23 @@ Uses Singleton Service
 
 ✅ Cache Manager
 
-***
+---
 
 # Testing Singleton
 
 ```javascript
-import apiClient
-from "./apiClient";
+import apiClient from "./apiClient";
 
-test(
-  "singleton instance",
-  () => {
+test("singleton instance", () => {
+  const first = apiClient;
 
-    const first =
-      apiClient;
+  const second = apiClient;
 
-    const second =
-      apiClient;
-
-    expect(
-      first
-    ).toBe(second);
-  }
-);
+  expect(first).toBe(second);
+});
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -429,7 +370,7 @@ test(
 
 A creational design pattern that ensures only one instance of an object exists.
 
-***
+---
 
 ### Q2. Why use Singleton?
 
@@ -440,7 +381,7 @@ Shared Cache
 Global Config
 ```
 
-***
+---
 
 ### Q3. Is ES Module a Singleton?
 
@@ -452,7 +393,7 @@ export default new ApiClient();
 
 The module is loaded once and cached.
 
-***
+---
 
 ### Q4. Real React Examples?
 
@@ -464,15 +405,14 @@ Analytics
 Logger
 ```
 
-***
+---
 
 ### Q5. Singleton vs Factory?
 
 **Singleton**
 
 ```javascript
-const client =
-  new ApiClient();
+const client = new ApiClient();
 ```
 
 One instance.
@@ -486,7 +426,7 @@ createClient();
 
 Multiple instances.
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -509,7 +449,7 @@ Examples:
 ✅ Cache Manager
 ```
 
-***
+---
 
 # 1. API Client Singleton
 
@@ -529,7 +469,7 @@ function Products() {
 
 Creates multiple instances.
 
-***
+---
 
 ✅ Singleton
 
@@ -542,26 +482,22 @@ class ApiClient {
   constructor() {
     this.client = axios.create({
       baseURL: "https://api.company.com",
-      timeout: 10000
+      timeout: 10000,
     });
 
     this.setupInterceptors();
   }
 
   setupInterceptors() {
-    this.client.interceptors.request.use(
-      config => {
-        const token =
-          localStorage.getItem("token");
+    this.client.interceptors.request.use((config) => {
+      const token = localStorage.getItem("token");
 
-        if (token) {
-          config.headers.Authorization =
-            `Bearer ${token}`;
-        }
-
-        return config;
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
       }
-    );
+
+      return config;
+    });
   }
 
   get(url) {
@@ -569,33 +505,28 @@ class ApiClient {
   }
 
   post(url, data) {
-    return this.client.post(
-      url,
-      data
-    );
+    return this.client.post(url, data);
   }
 }
 
-const apiClient =
-  new ApiClient();
+const apiClient = new ApiClient();
 
 export default apiClient;
 ```
 
-***
+---
 
 ## Use Anywhere
 
 ```javascript
-import apiClient
-from "./apiClient";
+import apiClient from "./apiClient";
 
 apiClient.get("/users");
 ```
 
 Same instance everywhere.
 
-***
+---
 
 # 2. Auth Service Singleton
 
@@ -603,7 +534,6 @@ Same instance everywhere.
 
 ```javascript
 class AuthService {
-
   user = null;
 
   login(user) {
@@ -617,28 +547,24 @@ class AuthService {
   getCurrentUser() {
     return this.user;
   }
-
 }
 
 export default new AuthService();
 ```
 
-***
+---
 
 ## Usage
 
 ```javascript
-import AuthService
-from "./AuthService";
+import AuthService from "./AuthService";
 
 AuthService.login({
   id: 1,
-  name: "Sudhir"
+  name: "Sudhir",
 });
 
-console.log(
-  AuthService.getCurrentUser()
-);
+console.log(AuthService.getCurrentUser());
 ```
 
 Output
@@ -650,42 +576,34 @@ Output
 }
 ```
 
-***
+---
 
 # 3. WebSocket Singleton
 
 Without Singleton:
 
 ```javascript
-new WebSocket()
-new WebSocket()
-new WebSocket()
+new WebSocket();
+new WebSocket();
+new WebSocket();
 ```
 
 Multiple connections.
 
-***
+---
 
 ## SocketService.js
 
 ```javascript
 class SocketService {
-
   constructor() {
-
-    if (
-      SocketService.instance
-    ) {
+    if (SocketService.instance) {
       return SocketService.instance;
     }
 
-    this.socket =
-      new WebSocket(
-        "ws://localhost:8080"
-      );
+    this.socket = new WebSocket("ws://localhost:8080");
 
-    SocketService.instance =
-      this;
+    SocketService.instance = this;
   }
 
   send(data) {
@@ -696,22 +614,19 @@ class SocketService {
 export default new SocketService();
 ```
 
-***
+---
 
 ## Usage
 
 ```javascript
-import socketService
-from "./SocketService";
+import socketService from "./SocketService";
 
-socketService.send(
-  "hello"
-);
+socketService.send("hello");
 ```
 
 Only one WebSocket connection.
 
-***
+---
 
 # 4. Singleton + React Context
 
@@ -723,112 +638,76 @@ React Context
 Uses Singleton Service
 ```
 
-***
+---
 
 ## NotificationService
 
 ```javascript
 class NotificationService {
-
   listeners = [];
 
   subscribe(callback) {
-    this.listeners.push(
-      callback
-    );
+    this.listeners.push(callback);
   }
 
   notify(message) {
-
-    this.listeners.forEach(
-      callback =>
-        callback(message)
-    );
+    this.listeners.forEach((callback) => callback(message));
   }
 }
 
 export default new NotificationService();
 ```
 
-***
+---
 
 ## Provider
 
-```jsx
-import {
-  createContext,
-  useEffect,
-  useState
-} from "react";
+```js
+import { createContext, useEffect, useState } from "react";
 
-import NotificationService
-from "./NotificationService";
+import NotificationService from "./NotificationService";
 
-export const NotificationContext =
-  createContext();
+export const NotificationContext = createContext();
 
-export function NotificationProvider({
-  children
-}) {
-
-  const [message,
-         setMessage] =
-    useState("");
+export function NotificationProvider({ children }) {
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
-
-    NotificationService.subscribe(
-      setMessage
-    );
-
+    NotificationService.subscribe(setMessage);
   }, []);
 
   return (
-    <NotificationContext.Provider
-      value={message}
-    >
+    <NotificationContext.Provider value={message}>
       {children}
     </NotificationContext.Provider>
   );
 }
 ```
 
-***
+---
 
 # 5. React Query Client Singleton
 
 Production React apps usually create one QueryClient.
 
 ```javascript
-import {
-  QueryClient
-} from
-"@tanstack/react-query";
+import { QueryClient } from "@tanstack/react-query";
 
-export const queryClient =
-  new QueryClient();
+export const queryClient = new QueryClient();
 ```
 
-***
+---
 
 ## App.jsx
 
-```jsx
-import {
-  QueryClientProvider
-} from
-"@tanstack/react-query";
+```js
+import { QueryClientProvider } from "@tanstack/react-query";
 
-import {
-  queryClient
-} from "./queryClient";
+import { queryClient } from "./queryClient";
 
 function App() {
-
   return (
-    <QueryClientProvider
-      client={queryClient}
-    >
+    <QueryClientProvider client={queryClient}>
       <Dashboard />
     </QueryClientProvider>
   );
@@ -837,14 +716,14 @@ function App() {
 
 Single cache for entire app.
 
-***
+---
 
 # Singleton vs Provider
 
 ## Singleton
 
 ```javascript
-AuthService
+AuthService;
 ```
 
 ```text
@@ -852,11 +731,11 @@ One Instance
 Application Wide
 ```
 
-***
+---
 
 ## Provider
 
-```jsx
+```js
 <AuthProvider>
 ```
 
@@ -865,7 +744,7 @@ React State Sharing
 Component Tree Scope
 ```
 
-***
+---
 
 # Singleton vs Module Pattern
 
@@ -881,13 +760,12 @@ Focus:
 Single Instance
 ```
 
-***
+---
 
 ## Module Pattern
 
 ```javascript
-const Module =
-(function(){})();
+const Module = (function () {})();
 ```
 
 Focus:
@@ -896,7 +774,7 @@ Focus:
 Encapsulation
 ```
 
-***
+---
 
 # Real Enterprise React Architecture
 
@@ -928,7 +806,7 @@ UserService (Singleton)
 ApiClient (Singleton)
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -936,7 +814,7 @@ ApiClient (Singleton)
 
 A creational design pattern that ensures only one instance of a class exists throughout the application.
 
-***
+---
 
 ### Q2. Why use Singleton in React?
 
@@ -947,7 +825,7 @@ Single Connection
 Global Configuration
 ```
 
-***
+---
 
 ### Q3. Are ES Modules Singletons?
 
@@ -959,7 +837,7 @@ export default new ApiClient();
 
 Module loads once and is cached.
 
-***
+---
 
 ### Q4. Common React Examples?
 
@@ -972,14 +850,14 @@ Analytics Service
 Logger Service
 ```
 
-***
+---
 
 ### Q5. Singleton vs Factory?
 
 **Singleton**
 
 ```javascript
-new ApiClient()
+new ApiClient();
 ```
 
 created once.
@@ -987,12 +865,12 @@ created once.
 **Factory**
 
 ```javascript
-createApiClient()
+createApiClient();
 ```
 
 creates many instances.
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1014,7 +892,7 @@ API / Storage / WebSocket
 
 The **Context** manages UI updates, while the **Singleton** manages shared application services.
 
-***
+---
 
 ## Step 1: Singleton Auth Service
 
@@ -1050,54 +928,34 @@ export default new AuthService();
 
 Only one instance exists across the application.
 
-***
+---
 
 ## Step 2: React Context
 
-```jsx
+```js
 // context/AuthContext.jsx
 
-import {
-  createContext,
-  useContext,
-  useState
-} from "react";
+import { createContext, useContext, useState } from "react";
 
-import AuthService
-  from "../services/AuthService";
+import AuthService from "../services/AuthService";
 
-const AuthContext =
-  createContext(null);
+const AuthContext = createContext(null);
 
-export function AuthProvider({
-  children
-}) {
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(AuthService.getCurrentUser());
 
-  const [user, setUser] =
-    useState(
-      AuthService.getCurrentUser()
-    );
-
-  const login = (
-    credentials
-  ) => {
-
+  const login = (credentials) => {
     const loggedInUser = {
       id: 1,
-      name: "Sudhir"
+      name: "Sudhir",
     };
 
-    AuthService.login(
-      loggedInUser
-    );
+    AuthService.login(loggedInUser);
 
-    setUser(
-      loggedInUser
-    );
+    setUser(loggedInUser);
   };
 
   const logout = () => {
-
     AuthService.logout();
 
     setUser(null);
@@ -1108,7 +966,7 @@ export function AuthProvider({
       value={{
         user,
         login,
-        logout
+        logout,
       }}
     >
       {children}
@@ -1116,52 +974,34 @@ export function AuthProvider({
   );
 }
 
-export const useAuth =
-  () =>
-    useContext(
-      AuthContext
-    );
+export const useAuth = () => useContext(AuthContext);
 ```
 
-***
+---
 
 ## Step 3: Using Context
 
-```jsx
+```js
 function LoginPage() {
-
-  const {
-    login,
-    user
-  } = useAuth();
+  const { login, user } = useAuth();
 
   return (
     <>
-      <button
-        onClick={login}
-      >
-        Login
-      </button>
+      <button onClick={login}>Login</button>
 
-      {user && (
-        <p>
-          Welcome
-          {" "}
-          {user.name}
-        </p>
-      )}
+      {user && <p>Welcome {user.name}</p>}
     </>
   );
 }
 ```
 
-***
+---
 
 # Singleton vs Factory Pattern
 
 This is one of the most frequently asked React interview questions.
 
-***
+---
 
 ## Singleton Pattern
 
@@ -1178,8 +1018,7 @@ export default new ApiClient();
 Usage:
 
 ```javascript
-import apiClient
-from "./apiClient";
+import apiClient from "./apiClient";
 
 apiClient.get("/users");
 ```
@@ -1192,7 +1031,7 @@ Same Cache
 Same Configuration
 ```
 
-***
+---
 
 ## Factory Pattern
 
@@ -1209,11 +1048,9 @@ function createApiClient() {
 Usage:
 
 ```javascript
-const client1 =
-  createApiClient();
+const client1 = createApiClient();
 
-const client2 =
-  createApiClient();
+const client2 = createApiClient();
 ```
 
 Result:
@@ -1223,22 +1060,22 @@ Different Instances
 Different Configurations
 ```
 
-***
+---
 
 # Comparison
 
 | Feature            | Singleton | Factory      |
 | ------------------ | --------- | ------------ |
 | Instances          | One       | Many         |
-| Shared State       | ✅         | ❌            |
-| Shared Cache       | ✅         | ❌            |
-| Global Config      | ✅         | ❌            |
-| Flexibility        | ❌ Lower   | ✅ Higher     |
-| Test Isolation     | ⚠️ Harder | ✅ Easier     |
-| React Query Client | ✅         | ❌            |
-| API Client         | ✅         | ⚠️ Sometimes |
+| Shared State       | ✅        | ❌           |
+| Shared Cache       | ✅        | ❌           |
+| Global Config      | ✅        | ❌           |
+| Flexibility        | ❌ Lower  | ✅ Higher    |
+| Test Isolation     | ⚠️ Harder | ✅ Easier    |
+| React Query Client | ✅        | ❌           |
+| API Client         | ✅        | ⚠️ Sometimes |
 
-***
+---
 
 ## Factory Example
 
@@ -1246,38 +1083,25 @@ Useful when each instance needs different configuration.
 
 ```javascript
 class ApiClient {
-
   constructor(baseURL) {
-    this.baseURL =
-      baseURL;
+    this.baseURL = baseURL;
   }
 }
 
-function createApiClient(
-  baseURL
-) {
-
-  return new ApiClient(
-    baseURL
-  );
+function createApiClient(baseURL) {
+  return new ApiClient(baseURL);
 }
 ```
 
 Usage:
 
 ```javascript
-const userApi =
-  createApiClient(
-    "/users"
-  );
+const userApi = createApiClient("/users");
 
-const orderApi =
-  createApiClient(
-    "/orders"
-  );
+const orderApi = createApiClient("/orders");
 ```
 
-***
+---
 
 # Common Singleton Use Cases in React
 
@@ -1289,98 +1113,97 @@ export default new ApiClient();
 
 One configuration.
 
-***
+---
 
 ## ✅ React Query Client
 
 ```javascript
-export const queryClient =
-  new QueryClient();
+export const queryClient = new QueryClient();
 ```
 
 One shared cache.
 
-***
+---
 
 ## ✅ Authentication Service
 
 ```javascript
-AuthService
+AuthService;
 ```
 
 Single logged-in user state.
 
-***
+---
 
 ## ✅ WebSocket Service
 
 ```javascript
-SocketService
+SocketService;
 ```
 
 One WebSocket connection.
 
-***
+---
 
 ## ✅ Analytics Service
 
 ```javascript
-AnalyticsService
+AnalyticsService;
 ```
 
 Single tracking provider.
 
-***
+---
 
 ## ✅ Feature Flag Service
 
 ```javascript
-FeatureFlagService
+FeatureFlagService;
 ```
 
 Shared features and experiments.
 
-***
+---
 
 ## ✅ Notification Service
 
 ```javascript
-NotificationService
+NotificationService;
 ```
 
 Global notifications.
 
-***
+---
 
 ## ✅ Logger Service
 
 ```javascript
-LoggerService
+LoggerService;
 ```
 
 Centralised logging.
 
-***
+---
 
 ## ✅ Configuration Service
 
 ```javascript
-ConfigService
+ConfigService;
 ```
 
 Environment settings.
 
-***
+---
 
 ## ✅ Cache Manager
 
 ```javascript
-CacheService
+CacheService;
 ```
 
 Shared application cache.
 
-***
+---
 
 # Enterprise React Architecture
 
@@ -1412,7 +1235,7 @@ UserService (Singleton)
 ApiClient (Singleton)
 ```
 
-***
+---
 
 # Senior React Interview Answer
 

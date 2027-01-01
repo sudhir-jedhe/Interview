@@ -13,14 +13,14 @@ To systematically optimize performance, we divide techniques into two architectu
 
 By default, bundlers (Webpack, Vite, Rollup) combine all JavaScript into a single monolithic bundle. Users download code for routes, admin panels, and modals they may never visit.
 
-* **Route-Level Splitting:** Split code at boundary routes so the user only loads assets for the active view.
-* **Component-Level Splitting:** Defer downloading heavy UI elements (e.g., rich text editors, chart visualization libraries, complex export modals) until requested.
+- **Route-Level Splitting:** Split code at boundary routes so the user only loads assets for the active view.
+- **Component-Level Splitting:** Defer downloading heavy UI elements (e.g., rich text editors, chart visualization libraries, complex export modals) until requested.
 
-```tsx
-import React, { lazy, Suspense } from 'react';
+```js
+import React, { lazy, Suspense } from "react";
 
 // Defer downloading the heavy Analytics Chart library until the user opens the tab
-const HeavyAnalyticsChart = lazy(() => import('./HeavyAnalyticsChart'));
+const HeavyAnalyticsChart = lazy(() => import("./HeavyAnalyticsChart"));
 
 export const Dashboard = () => {
   const [showChart, setShowChart] = React.useState(false);
@@ -28,29 +28,30 @@ export const Dashboard = () => {
   return (
     <div>
       <button onClick={() => setShowChart(true)}>View Analytics</button>
-      
+
       {showChart && (
-        <Suspense fallback={<div className="h-64 bg-gray-100 animate-pulse rounded" />}>
+        <Suspense
+          fallback={<div className="h-64 bg-gray-100 animate-pulse rounded" />}
+        >
           <HeavyAnalyticsChart />
         </Suspense>
       )}
     </div>
   );
 };
-
 ```
 
 ### B. Intelligent Pre-loading & Pre-fetching Strategies
 
 Lazy loading reduces initial bundle size, but can cause a delayed "loading spinner" when the user clicks a lazily loaded feature. We mitigate this with **predictive preloading**:
 
-```tsx
+```js
 // Preload the component module on mouse hover before the user even clicks!
 const importChartModule = () => import('./HeavyAnalyticsChart');
 
 export const SmartButton = () => {
   return (
-    <button 
+    <button
       onMouseEnter={importChartModule} // Prefetch on hover
       onFocus={importChartModule}      // Prefetch on keyboard focus
       onClick={...}
@@ -78,12 +79,12 @@ Throttled (Fixed intervals): -> [Exec] -> [Exec] -> [Exec] -> [Exec]
 
 ```
 
-* **Debouncing:** Delays execution until a specified delay has elapsed since the *last* time the event was fired. Best for search autocomplete, auto-saving drafts, and form validations.
-* **Throttling:** Guarantees execution at regular intervals (e.g., once every 100ms). Best for scroll position tracking, window resizing, and drag-and-drop coordinate tracking.
+- **Debouncing:** Delays execution until a specified delay has elapsed since the _last_ time the event was fired. Best for search autocomplete, auto-saving drafts, and form validations.
+- **Throttling:** Guarantees execution at regular intervals (e.g., once every 100ms). Best for scroll position tracking, window resizing, and drag-and-drop coordinate tracking.
 
 ```typescript
 // Custom Debounce Hook Pattern
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useDebounce<T>(value: T, delayMs: number = 300): T {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -99,7 +100,6 @@ export function useDebounce<T>(value: T, delayMs: number = 300): T {
 
   return debouncedValue;
 }
-
 ```
 
 ### B. Strategic Memoization (`useMemo`, `useCallback`, `React.memo`)
@@ -108,23 +108,24 @@ Memoization caches the output of expensive computations or object references to 
 
 #### 1. Preventing Computational Thrashing (`useMemo`)
 
-```tsx
+```js
 // ❌ Re-calculates 50,000 items on EVERY parent re-render
-const filteredList = hugeList.filter(item => item.category === activeCategory);
+const filteredList = hugeList.filter(
+  (item) => item.category === activeCategory,
+);
 
 // ✅ Re-calculates ONLY when hugeList or activeCategory changes
 const filteredList = useMemo(
-  () => hugeList.filter(item => item.category === activeCategory),
-  [hugeList, activeCategory]
+  () => hugeList.filter((item) => item.category === activeCategory),
+  [hugeList, activeCategory],
 );
-
 ```
 
 #### 2. Stable Reference Preservation (`useCallback` & `React.memo`)
 
 By default, React re-renders all child components when a parent re-renders because inline functions create new memory references on every tick (`() => {} !== () => {}`).
 
-```tsx
+```js
 const ParentComponent = () => {
   const [count, setCount] = useState(0);
 

@@ -2,27 +2,19 @@
 
 Instead of attaching handlers to every file.
 
-```jsx
-function handleClick(
-  event
-) {
-
-  const fileNode =
-    event.target.closest(
-      "[role='treeitem']"
-    );
+```js
+function handleClick(event) {
+  const fileNode = event.target.closest("[role='treeitem']");
 
   if (!fileNode) return;
 
-  console.log(
-    fileNode.textContent
-  );
+  console.log(fileNode.textContent);
 }
 ```
 
 Usage
 
-```jsx
+```js
 <div
   role="tree"
   onClick={handleClick}
@@ -31,5 +23,4 @@ Usage
 
 One listener handles all files.
 
-***
-
+---

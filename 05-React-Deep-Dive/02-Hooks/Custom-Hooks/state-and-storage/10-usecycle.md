@@ -6,7 +6,7 @@
 
 # Basic Implementation
 
-```jsx
+```js
 import { useState, useCallback } from "react";
 
 export function useCycle(...items) {
@@ -24,7 +24,7 @@ export function useCycle(...items) {
 
 # Usage Example
 
-```jsx
+```js
 import { useCycle } from "./useCycle";
 
 export default function App() {
@@ -74,7 +74,7 @@ Supports:
 
 ## useCycle.js
 
-```jsx
+```js
 import { useState, useCallback } from "react";
 
 export function useCycle(...items) {
@@ -107,7 +107,7 @@ export function useCycle(...items) {
 
 # Usage
 
-```jsx
+```js
 import { useCycle } from "./useCycle";
 
 export default function App() {
@@ -145,7 +145,7 @@ export default function App() {
 
 ## Theme Switcher
 
-```jsx
+```js
 const [theme, cycleTheme] = useCycle("light", "dark");
 ```
 
@@ -153,7 +153,7 @@ const [theme, cycleTheme] = useCycle("light", "dark");
 
 ## Traffic Light
 
-```jsx
+```js
 const [signal, nextSignal] = useCycle("Red", "Yellow", "Green");
 ```
 
@@ -161,7 +161,7 @@ const [signal, nextSignal] = useCycle("Red", "Yellow", "Green");
 
 ## Stepper
 
-```jsx
+```js
 const { value: step, next } = useCycle(1, 2, 3, 4);
 ```
 
@@ -169,7 +169,7 @@ const { value: step, next } = useCycle(1, 2, 3, 4);
 
 ## Carousel
 
-```jsx
+```js
 const { value: image, next, previous } = useCycle(image1, image2, image3);
 ```
 
@@ -177,7 +177,7 @@ const { value: image, next, previous } = useCycle(image1, image2, image3);
 
 # TypeScript Version
 
-```tsx
+```js
 import { useState, useCallback } from "react";
 
 export function useCycle<T>(...items: T[]) {

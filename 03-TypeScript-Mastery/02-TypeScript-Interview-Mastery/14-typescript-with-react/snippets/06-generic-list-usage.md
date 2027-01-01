@@ -1,6 +1,6 @@
 # Using a generic List component with inferred item type
 
-```tsx
+```js
 // Snippet: T is inferred from `items`, propagating into renderItem/keyExtractor
 interface ListProps<T> {
   items: T[];

@@ -38,24 +38,24 @@ Even when both hooks share the exact same dependencies and run in response to th
 
 ### Code Demonstration
 
-```tsx
-import { useState, useMemo, useEffect } from 'react';
+```js
+import { useState, useMemo, useEffect } from "react";
 
 export function ExecutionOrderExample() {
   const [count, setCount] = useState(0);
 
   // 1. Synchronous during render
   const memoizedValue = useMemo(() => {
-    console.log('1. useMemo executed (Render Phase)');
+    console.log("1. useMemo executed (Render Phase)");
     return count * 2;
   }, [count]);
 
   // 2. Asynchronous after browser paint
   useEffect(() => {
-    console.log('2. useEffect executed (Post-Paint Phase)');
+    console.log("2. useEffect executed (Post-Paint Phase)");
   }, [count]);
 
-  console.log('--- Component Function Render Body ---');
+  console.log("--- Component Function Render Body ---");
 
   return (
     <button onClick={() => setCount(count + 1)}>
@@ -63,7 +63,6 @@ export function ExecutionOrderExample() {
     </button>
   );
 }
-
 ```
 
 #### Console Output when clicking the button
@@ -86,4 +85,4 @@ export function ExecutionOrderExample() {
 | **Primary Purpose**   | Caching calculated values or reference values. | Interacting with external systems (APIs, subscriptions, DOM manipulation). |
 | **Blocking Behavior** | Blocks rendering if computation is slow.       | Non-blocking (UI paints before effect runs).                               |
 
-> ⚠️ **Rule of Thumb:** Because `useMemo` runs *during* render, you should **never perform side effects** (like API calls or state updates) inside `useMemo`. Keep side effects strictly inside `useEffect`.
+> ⚠️ **Rule of Thumb:** Because `useMemo` runs _during_ render, you should **never perform side effects** (like API calls or state updates) inside `useMemo`. Keep side effects strictly inside `useEffect`.

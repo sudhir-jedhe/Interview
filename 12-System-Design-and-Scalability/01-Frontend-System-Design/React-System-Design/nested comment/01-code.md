@@ -33,7 +33,7 @@ src/
 
 # 1. `src/data/initialComments.js`
 
-```jsx
+```js
 export const initialComments = [
   {
     id: "1",
@@ -114,7 +114,7 @@ export const initialComments = [
 
 # 2. `src/utils/normaliseComments.js`
 
-```jsx
+```js
 export function normaliseComments(comments) {
   const commentsById = {};
   const rootIds = [];
@@ -151,7 +151,7 @@ export function normaliseComments(comments) {
 
 This simulates backend reply pagination.
 
-```jsx
+```js
 export function fetchRepliesByParentId({
   parentId,
   commentsById,
@@ -196,7 +196,7 @@ export function fetchRepliesByParentId({
 
 # 4. `src/components/CommentForm.jsx`
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function CommentForm({
@@ -235,7 +235,7 @@ export default function CommentForm({
 
 # 5. `src/components/CommentList.jsx`
 
-```jsx
+```js
 import CommentNode from "./CommentNode";
 
 export default function CommentList({
@@ -271,7 +271,7 @@ export default function CommentList({
 
 # 6. `src/components/CommentNode.jsx`
 
-```jsx
+```js
 import { memo, useCallback, useState } from "react";
 import CommentForm from "./CommentForm";
 import { fetchRepliesByParentId } from "../utils/fakeApi";
@@ -438,7 +438,7 @@ export default memo(CommentNode);
 
 # 7. `src/App.jsx`
 
-```jsx
+```js
 import { useCallback, useState } from "react";
 import CommentForm from "./components/CommentForm";
 import CommentList from "./components/CommentList";
@@ -719,7 +719,7 @@ h1 {
 
 Top-level comment:
 
-```jsx
+```js
 addComment({
   text,
   parentId: null,
@@ -728,7 +728,7 @@ addComment({
 
 Reply:
 
-```jsx
+```js
 addComment({
   text,
   parentId: comment.id,
@@ -747,7 +747,7 @@ Soft delete does not remove the comment from state.
 
 It only updates:
 
-```jsx
+```js
 isDeleted: true;
 ```
 
@@ -781,7 +781,7 @@ Show Replies
 
 then this function runs:
 
-```jsx
+```js
 fetchRepliesByParentId();
 ```
 
@@ -793,13 +793,13 @@ It loads only the first page of replies.
 
 This line controls how many replies load per page:
 
-```jsx
+```js
 const REPLIES_LIMIT = 2;
 ```
 
 For production, you can use:
 
-```jsx
+```js
 const REPLIES_LIMIT = 10;
 ```
 
@@ -842,7 +842,7 @@ You can explain it like this:
 
 In the earlier version, this was a common mistake:
 
-```jsx
+```js
 const updatedCommentsById = {
   ...prevCommentsById,
   newComment,
@@ -853,7 +853,7 @@ That stores the object under the key `"newComment"`.
 
 Correct version is:
 
-```jsx
+```js
 const updatedCommentsById = {
   ...prevCommentsById,
   [newCommentId]: newComment,
@@ -1018,7 +1018,7 @@ Create:
 src/api/commentApi.js
 ```
 
-```jsx
+```js
 import axios from "axios";
 
 const api = axios.create({
@@ -1034,7 +1034,7 @@ Using a central Axios/API layer is a common React integration approach. [\[AI_In
 
 # Create API Methods
 
-```jsx
+```js
 import api from "./axios";
 
 export const getComments = (page) => api.get(`/comments?page=${page}`);
@@ -1053,13 +1053,13 @@ export const deleteComment = (id) => api.patch(`/comments/${id}/delete`);
 
 Current code:
 
-```jsx
+```js
 import { initialComments } from "./data";
 ```
 
 Replace with:
 
-```jsx
+```js
 useEffect(() => {
   fetchComments();
 }, []);
@@ -1069,7 +1069,7 @@ useEffect(() => {
 
 ## Fetch Comments
 
-```jsx
+```js
 const [loading, setLoading] = useState(true);
 
 async function fetchComments() {
@@ -1093,7 +1093,7 @@ async function fetchComments() {
 
 Current version:
 
-```jsx
+```js
 addComment({
   text,
   parentId,
@@ -1102,7 +1102,7 @@ addComment({
 
 Production version:
 
-```jsx
+```js
 async function addComment({ text, parentId }) {
   try {
     const response = await createComment({
@@ -1150,7 +1150,7 @@ Rollback if failed
 
 ### Example
 
-```jsx
+```js
 const tempId = Date.now().toString();
 
 setCommentsById((prev) => ({
@@ -1178,13 +1178,13 @@ try {
 
 Current fake API:
 
-```jsx
+```js
 fetchRepliesByParentId();
 ```
 
 Replace with:
 
-```jsx
+```js
 const response = await getReplies(comment.id, page);
 ```
 
@@ -1192,7 +1192,7 @@ const response = await getReplies(comment.id, page);
 
 ### Load More Replies
 
-```jsx
+```js
 async function loadReplies() {
   setLoading(true);
 
@@ -1224,13 +1224,13 @@ async function loadReplies() {
 
 Current:
 
-```jsx
+```js
 deleteComment(id);
 ```
 
 Production:
 
-```jsx
+```js
 async function handleDelete(id) {
   try {
     await deleteComment(id);
@@ -1295,7 +1295,7 @@ For a Project Lead/Senior React interview, mention React Query.
 npm install @tanstack/react-query
 ```
 
-```jsx
+```js
 const { data, isLoading } = useQuery({
   queryKey: ["comments"],
   queryFn: fetchComments,

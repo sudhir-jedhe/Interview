@@ -22,22 +22,21 @@ class BadStockWidget {
 
   init() {
     // 1. Uncleaned Global Listener: Keeps `this` reachable via the window object
-    window.addEventListener('resize', () => {
-      console.log('Window resized', this.data.length);
+    window.addEventListener("resize", () => {
+      console.log("Window resized", this.data.length);
     });
 
     // 2. Uncleaned Interval: Ticks forever, keeping `this` in memory
     setInterval(() => {
-      console.log('Fetching live updates...', this.data.length);
+      console.log("Fetching live updates...", this.data.length);
     }, 1000);
   }
 
   destroy() {
     // Only removes visual elements; listeners and timers stay alive
-    this.container.innerHTML = '';
+    this.container.innerHTML = "";
   }
 }
-
 ```
 
 ---
@@ -46,10 +45,10 @@ class BadStockWidget {
 
 To prevent leaks, follow these core principles:
 
-* **Tear down subscriptions and timers** explicitly during destruction or unmounting.
-* **Keep references to event handlers** so they can be removed with `removeEventListener`.
-* **Use `AbortController**` to cancel fetch requests and clean up multiple event listeners simultaneously.
-* **Use `WeakMap` or `WeakRef**` when associating metadata with DOM nodes or objects that should be garbage collected when the node itself is removed.
+- **Tear down subscriptions and timers** explicitly during destruction or unmounting.
+- **Keep references to event handlers** so they can be removed with `removeEventListener`.
+- **Use `AbortController**` to cancel fetch requests and clean up multiple event listeners simultaneously.
+- **Use `WeakMap` or `WeakRef**` when associating metadata with DOM nodes or objects that should be garbage collected when the node itself is removed.
 
 ---
 
@@ -71,16 +70,16 @@ class ControlledStockWidget {
 
     // 1. Pass AbortSignal to auto-remove event listener upon abort()
     window.addEventListener(
-      'resize',
+      "resize",
       () => {
-        console.log('Window resized', this.data.length);
+        console.log("Window resized", this.data.length);
       },
-      { signal }
+      { signal },
     );
 
     // 2. Retain the timer ID so it can be cleared
     this.intervalId = setInterval(() => {
-      console.log('Fetching live updates...', this.data.length);
+      console.log("Fetching live updates...", this.data.length);
     }, 1000);
   }
 
@@ -95,11 +94,10 @@ class ControlledStockWidget {
     this.abortController.abort();
 
     // Clear DOM and release internal references
-    this.container.innerHTML = '';
+    this.container.innerHTML = "";
     this.data = null;
   }
 }
-
 ```
 
 ---
@@ -108,8 +106,8 @@ class ControlledStockWidget {
 
 In modern frameworks like React, handle this in the `useEffect` cleanup return function:
 
-```jsx
-import React, { useEffect, useState } from 'react';
+```js
+import React, { useEffect, useState } from "react";
 
 function StockWidget() {
   const [data, setData] = useState([]);
@@ -118,13 +116,15 @@ function StockWidget() {
     const controller = new AbortController();
 
     const handleResize = () => {
-      console.log('Window resized');
+      console.log("Window resized");
     };
 
-    window.addEventListener('resize', handleResize, { signal: controller.signal });
+    window.addEventListener("resize", handleResize, {
+      signal: controller.signal,
+    });
 
     const intervalId = setInterval(() => {
-      console.log('Fetching live updates...');
+      console.log("Fetching live updates...");
     }, 1000);
 
     // Explicit cleanup callback triggered before unmount or re-run
@@ -136,14 +136,13 @@ function StockWidget() {
 
   return <div>Stock Widget Active</div>;
 }
-
 ```
 
 ---
 
 ### Key Takeaways for Controlling Leaks
 
-* **Event Listeners**: Always pair `addEventListener` with `removeEventListener`, or pass an `AbortSignal`.
-* **Timers**: Store timer references and always execute `clearInterval` or `clearTimeout`.
-* **Detached DOM Nodes**: Avoid storing references to DOM elements in global or long-lived JavaScript arrays/objects after they have been removed from the document tree.
-* **Observables & Streams**: Call `.unsubscribe()` or use operators like `takeUntilDestroyed` (Angular) / `takeUntil`.
+- **Event Listeners**: Always pair `addEventListener` with `removeEventListener`, or pass an `AbortSignal`.
+- **Timers**: Store timer references and always execute `clearInterval` or `clearTimeout`.
+- **Detached DOM Nodes**: Avoid storing references to DOM elements in global or long-lived JavaScript arrays/objects after they have been removed from the document tree.
+- **Observables & Streams**: Call `.unsubscribe()` or use operators like `takeUntilDestroyed` (Angular) / `takeUntil`.

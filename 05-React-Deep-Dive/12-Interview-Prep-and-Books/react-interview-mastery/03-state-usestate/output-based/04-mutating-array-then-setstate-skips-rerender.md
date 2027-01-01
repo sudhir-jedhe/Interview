@@ -1,6 +1,6 @@
 # What Happens to the List After Clicking "Add" Twice?
 
-```jsx
+```js
 function List() {
   const [items, setItems] = React.useState([]);
   function addItem() {
@@ -10,7 +10,11 @@ function List() {
   return (
     <>
       <button onClick={addItem}>Add</button>
-      <ul>{items.map((n, i) => <li key={i}>{n}</li>)}</ul>
+      <ul>
+        {items.map((n, i) => (
+          <li key={i}>{n}</li>
+        ))}
+      </ul>
     </>
   );
 }
@@ -18,4 +22,4 @@ function List() {
 
 **Answer:** Nothing visibly changes in the UI after either click, even though `items` does grow internally.
 
-**Why:** `.push()` mutates the array in place, so `setItems(items)` is called with the *same reference* the state already holds. React's default bailout check (`Object.is` comparison) sees no reference change and skips the re-render, even though the array's contents did change. The fix is `setItems(prev => [...prev, prev.length])` to produce a new array reference.
+**Why:** `.push()` mutates the array in place, so `setItems(items)` is called with the _same reference_ the state already holds. React's default bailout check (`Object.is` comparison) sees no reference change and skips the re-render, even though the array's contents did change. The fix is `setItems(prev => [...prev, prev.length])` to produce a new array reference.

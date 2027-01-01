@@ -1,6 +1,6 @@
 # Compound Component Sharing Implicit State via Context
 
-```jsx
+```js
 const AccordionContext = createContext();
 
 function Accordion({ children }) {
@@ -17,7 +17,9 @@ function AccordionItem({ index, title, children }) {
   const isOpen = openIndex === index;
   return (
     <div>
-      <button onClick={() => setOpenIndex(isOpen ? null : index)}>{title}</button>
+      <button onClick={() => setOpenIndex(isOpen ? null : index)}>
+        {title}
+      </button>
       {isOpen && <div>{children}</div>}
     </div>
   );

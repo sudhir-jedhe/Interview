@@ -1,10 +1,10 @@
 # What Breaks If useSyncExternalStore's Snapshot Function Returns a New Object Every Call?
 
-```jsx
+```js
 function useStore() {
   return useSyncExternalStore(
     subscribe,
-    () => ({ value: store.getValue() }) // new object every call
+    () => ({ value: store.getValue() }), // new object every call
   );
 }
 ```

@@ -2,7 +2,7 @@
 
 If you must calculate and apply styles based on dynamic sibling measurements across uncoordinated components, schedule writes for the next animation frame:
 
-```tsx
+```js
 useLayoutEffect(() => {
   if (!nodeRef.current) return;
 
@@ -16,7 +16,6 @@ useLayoutEffect(() => {
     }
   });
 }, []);
-
 ```
 
 ---

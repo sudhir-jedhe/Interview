@@ -10,7 +10,7 @@ When subtrees should render as soon as their respective data resolves (e.g., fas
 
 #### 1. Server Component (Kicks off parallel fetches without `await`)
 
-```tsx
+```js
 // app/dashboard/page.tsx (Server Component)
 import { Suspense } from 'react';
 import { AnalyticsCardClient } from './AnalyticsCardClient';
@@ -53,7 +53,7 @@ function CardSkeleton({ title }: { title: string }) {
 
 #### 2. Client Components (Unwrap individual promises with `use()`)
 
-```tsx
+```js
 // app/dashboard/AnalyticsCardClient.tsx
 'use client';
 
@@ -77,7 +77,7 @@ export function AnalyticsCardClient({
 
 ```
 
-```tsx
+```js
 // app/dashboard/RecentOrdersClient.tsx
 'use client';
 
@@ -112,18 +112,15 @@ When two datasets are tightly coupled and must render together or not at all (pr
 
 #### Server Component
 
-```tsx
+```js
 // app/comparison/page.tsx (Server Component)
-import { Suspense } from 'react';
-import { CombinedComparisonView } from './CombinedComparisonView';
-import { fetchProductA, fetchProductB } from '@/lib/api';
+import { Suspense } from "react";
+import { CombinedComparisonView } from "./CombinedComparisonView";
+import { fetchProductA, fetchProductB } from "@/lib/api";
 
 export default function ComparisonPage() {
   // Combine parallel promises on the server into a single tuple promise
-  const comparisonPromise = Promise.all([
-    fetchProductA(),
-    fetchProductB(),
-  ]);
+  const comparisonPromise = Promise.all([fetchProductA(), fetchProductB()]);
 
   return (
     <main className="p-6">
@@ -133,12 +130,11 @@ export default function ComparisonPage() {
     </main>
   );
 }
-
 ```
 
 #### Client Component
 
-```tsx
+```js
 // app/comparison/CombinedComparisonView.tsx
 'use client';
 
@@ -180,7 +176,7 @@ export function CombinedComparisonView({
 
 You can call `use()` multiple times within a single component. When doing so, the component suspends on the first pending promise and continues evaluating as subsequent promises fulfill:
 
-```tsx
+```js
 'use client';
 
 import { use } from 'react';

@@ -2,16 +2,16 @@ Here is the complete, production-ready React **Counter Application** refactored 
 
 ### `CounterAppReducer.jsx`
 
-```jsx
-import React, { useReducer, useState } from 'react';
+```js
+import React, { useReducer, useState } from "react";
 
 // 1. Define Action Types
 const ACTIONS = {
-  INCREMENT: 'increment',
-  DECREMENT: 'decrement',
-  RESET: 'reset',
-  INCREMENT_BY: 'increment_by',
-  DECREMENT_BY: 'decrement_by',
+  INCREMENT: "increment",
+  DECREMENT: "decrement",
+  RESET: "reset",
+  INCREMENT_BY: "increment_by",
+  DECREMENT_BY: "decrement_by",
 };
 
 // 2. Define the Reducer Function
@@ -43,8 +43,12 @@ export default function CounterAppReducer() {
 
   return (
     <div className="max-w-md mx-auto mt-16 p-8 bg-white rounded-2xl shadow-xl border border-gray-100 font-sans text-center">
-      <h1 className="text-2xl font-bold text-gray-800 mb-2">Counter (useReducer)</h1>
-      <p className="text-xs text-gray-400 mb-6">Centralized state management with actions and reducer logic.</p>
+      <h1 className="text-2xl font-bold text-gray-800 mb-2">
+        Counter (useReducer)
+      </h1>
+      <p className="text-xs text-gray-400 mb-6">
+        Centralized state management with actions and reducer logic.
+      </p>
 
       {/* Display Counter Value */}
       <div className="text-6xl font-extrabold text-blue-600 mb-8 tracking-tight">
@@ -82,7 +86,9 @@ export default function CounterAppReducer() {
       {/* Custom Value Controls */}
       <div className="space-y-3">
         <div className="flex items-center justify-center gap-2">
-          <span className="text-xs text-gray-500 font-medium">Custom Value:</span>
+          <span className="text-xs text-gray-500 font-medium">
+            Custom Value:
+          </span>
           <input
             type="number"
             value={customValue}
@@ -93,13 +99,17 @@ export default function CounterAppReducer() {
 
         <div className="flex gap-3">
           <button
-            onClick={() => dispatch({ type: ACTIONS.DECREMENT_BY, payload: customValue })}
+            onClick={() =>
+              dispatch({ type: ACTIONS.DECREMENT_BY, payload: customValue })
+            }
             className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-3 rounded-xl transition-colors cursor-pointer text-xs"
           >
             Subtract {customValue}
           </button>
           <button
-            onClick={() => dispatch({ type: ACTIONS.INCREMENT_BY, payload: customValue })}
+            onClick={() =>
+              dispatch({ type: ACTIONS.INCREMENT_BY, payload: customValue })
+            }
             className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 rounded-xl transition-colors cursor-pointer text-xs"
           >
             Add {customValue}
@@ -109,5 +119,4 @@ export default function CounterAppReducer() {
     </div>
   );
 }
-
 ```

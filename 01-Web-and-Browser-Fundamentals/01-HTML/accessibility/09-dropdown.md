@@ -14,8 +14,8 @@ Here’s how you can build an accessible custom dropdown component in React.
 
 #### **1. Create a Dropdown Component**
 
-```jsx
-import React, { useState, useRef, useEffect } from 'react';
+```js
+import React, { useState, useRef, useEffect } from "react";
 
 const AccessibleDropdown = ({ options, label }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,19 +31,23 @@ const AccessibleDropdown = ({ options, label }) => {
   // Close the dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target) && !buttonRef.current.contains(event.target)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target) &&
+        !buttonRef.current.contains(event.target)
+      ) {
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Handle keyboard events for accessibility
   const handleKeyDown = (event) => {
-    if (event.key === 'Enter' || event.key === 'ArrowDown') {
+    if (event.key === "Enter" || event.key === "ArrowDown") {
       setIsOpen(true);
-    } else if (event.key === 'Escape' || event.key === 'ArrowUp') {
+    } else if (event.key === "Escape" || event.key === "ArrowUp") {
       setIsOpen(false);
     }
   };
@@ -69,14 +73,18 @@ const AccessibleDropdown = ({ options, label }) => {
       </button>
 
       {isOpen && (
-        <ul role="listbox" className="dropdown-list" aria-label="Select an option">
+        <ul
+          role="listbox"
+          className="dropdown-list"
+          aria-label="Select an option"
+        >
           {options.map((option, index) => (
             <li
               key={index}
               role="option"
               tabIndex="0"
               onClick={() => handleSelect(option)}
-              onKeyDown={(e) => e.key === 'Enter' && handleSelect(option)}
+              onKeyDown={(e) => e.key === "Enter" && handleSelect(option)}
               className="dropdown-item"
             >
               {option}
@@ -175,11 +183,11 @@ You can style the dropdown with the following basic CSS for better user experien
 You can now use the `AccessibleDropdown` component in your app like this:
 
 ```js
-import React from 'react';
-import AccessibleDropdown from './AccessibleDropdown';
+import React from "react";
+import AccessibleDropdown from "./AccessibleDropdown";
 
 const App = () => {
-  const options = ['Option 1', 'Option 2', 'Option 3'];
+  const options = ["Option 1", "Option 2", "Option 3"];
 
   return (
     <div>
@@ -224,26 +232,37 @@ Here’s an example of how to create an **accessible custom dropdown** in **vani
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Accessible Dropdown</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="dropdown" id="dropdown">
-    <button id="dropdown-button" aria-haspopup="true" aria-expanded="false" aria-label="Select an option" class="dropdown-button">
-      Select an option
-    </button>
-    <ul id="dropdown-list" role="listbox" class="dropdown-list" aria-hidden="true">
-      <li role="option" class="dropdown-item">Option 1</li>
-      <li role="option" class="dropdown-item">Option 2</li>
-      <li role="option" class="dropdown-item">Option 3</li>
-    </ul>
-  </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accessible Dropdown</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="dropdown" id="dropdown">
+      <button
+        id="dropdown-button"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-label="Select an option"
+        class="dropdown-button"
+      >
+        Select an option
+      </button>
+      <ul
+        id="dropdown-list"
+        role="listbox"
+        class="dropdown-list"
+        aria-hidden="true"
+      >
+        <li role="option" class="dropdown-item">Option 1</li>
+        <li role="option" class="dropdown-item">Option 2</li>
+        <li role="option" class="dropdown-item">Option 3</li>
+      </ul>
+    </div>
 
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
 ```
 
@@ -309,28 +328,31 @@ Here’s an example of how to create an **accessible custom dropdown** in **vani
 #### **3. JavaScript (for dropdown behavior and accessibility)**
 
 ```javascript
-document.addEventListener('DOMContentLoaded', () => {
-  const dropdownButton = document.getElementById('dropdown-button');
-  const dropdownList = document.getElementById('dropdown-list');
-  const dropdownItems = dropdownList.querySelectorAll('.dropdown-item');
+document.addEventListener("DOMContentLoaded", () => {
+  const dropdownButton = document.getElementById("dropdown-button");
+  const dropdownList = document.getElementById("dropdown-list");
+  const dropdownItems = dropdownList.querySelectorAll(".dropdown-item");
   let isOpen = false;
   let focusedIndex = -1;
 
   // Toggle dropdown visibility
   function toggleDropdown() {
     isOpen = !isOpen;
-    dropdownList.style.display = isOpen ? 'block' : 'none';
-    dropdownButton.setAttribute('aria-expanded', isOpen);
-    dropdownList.setAttribute('aria-hidden', !isOpen);
+    dropdownList.style.display = isOpen ? "block" : "none";
+    dropdownButton.setAttribute("aria-expanded", isOpen);
+    dropdownList.setAttribute("aria-hidden", !isOpen);
   }
 
   // Close dropdown when clicking outside
   function closeDropdown(event) {
-    if (!dropdownButton.contains(event.target) && !dropdownList.contains(event.target)) {
+    if (
+      !dropdownButton.contains(event.target) &&
+      !dropdownList.contains(event.target)
+    ) {
       isOpen = false;
-      dropdownList.style.display = 'none';
-      dropdownButton.setAttribute('aria-expanded', false);
-      dropdownList.setAttribute('aria-hidden', true);
+      dropdownList.style.display = "none";
+      dropdownButton.setAttribute("aria-expanded", false);
+      dropdownList.setAttribute("aria-hidden", true);
     }
   }
 
@@ -339,24 +361,25 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!isOpen) return;
 
     switch (event.key) {
-      case 'ArrowDown':
+      case "ArrowDown":
         // Move focus to the next item
         focusedIndex = (focusedIndex + 1) % dropdownItems.length;
         break;
-      case 'ArrowUp':
+      case "ArrowUp":
         // Move focus to the previous item
-        focusedIndex = (focusedIndex - 1 + dropdownItems.length) % dropdownItems.length;
+        focusedIndex =
+          (focusedIndex - 1 + dropdownItems.length) % dropdownItems.length;
         break;
-      case 'Enter':
+      case "Enter":
         // Select the focused option
         dropdownItems[focusedIndex].click();
         break;
-      case 'Escape':
+      case "Escape":
         // Close the dropdown
         isOpen = false;
-        dropdownList.style.display = 'none';
-        dropdownButton.setAttribute('aria-expanded', false);
-        dropdownList.setAttribute('aria-hidden', true);
+        dropdownList.style.display = "none";
+        dropdownButton.setAttribute("aria-expanded", false);
+        dropdownList.setAttribute("aria-hidden", true);
         break;
       default:
         break;
@@ -373,25 +396,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const selectedOption = event.target.textContent;
     dropdownButton.textContent = selectedOption;
     isOpen = false;
-    dropdownList.style.display = 'none';
-    dropdownButton.setAttribute('aria-expanded', false);
-    dropdownList.setAttribute('aria-hidden', true);
+    dropdownList.style.display = "none";
+    dropdownButton.setAttribute("aria-expanded", false);
+    dropdownList.setAttribute("aria-hidden", true);
   }
 
   // Attach event listeners
-  dropdownButton.addEventListener('click', toggleDropdown);
-  dropdownButton.addEventListener('keydown', handleKeyDown);
+  dropdownButton.addEventListener("click", toggleDropdown);
+  dropdownButton.addEventListener("keydown", handleKeyDown);
   dropdownItems.forEach((item) => {
-    item.addEventListener('click', handleItemSelect);
-    item.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
+    item.addEventListener("click", handleItemSelect);
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
         handleItemSelect(e);
       }
     });
   });
-  
+
   // Close dropdown on clicking outside
-  document.addEventListener('mousedown', closeDropdown);
+  document.addEventListener("mousedown", closeDropdown);
 });
 ```
 

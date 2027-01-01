@@ -1,14 +1,14 @@
 ```js
-const outputCode = document.getElementById('css-code');
+const outputCode = document.getElementById("css-code");
 
 const sliders = document.querySelectorAll("input[type='range']");
 sliders.forEach(function (slider) {
-  slider.addEventListener('input', createBlob);
+  slider.addEventListener("input", createBlob);
 });
 
 const inputs = document.querySelectorAll("input[type='number']");
 inputs.forEach(function (inp) {
-  inp.addEventListener('change', createBlob);
+  inp.addEventListener("change", createBlob);
 });
 
 function createBlob() {
@@ -24,20 +24,17 @@ function createBlob() {
     100 - radiusThree
   }% ${radiusThree}% / ${radiusFour}% ${radiusTwo}% ${100 - radiusTwo}% ${100 - radiusFour}%`;
 
-  document.getElementById(
-    'blob'
-  ).style.cssText = `border-radius: ${borderRadius}; height: ${blobHeight}px; width: ${blobWidth}px`;
+  document.getElementById("blob").style.cssText =
+    `border-radius: ${borderRadius}; height: ${blobHeight}px; width: ${blobWidth}px`;
 
   outputCode.value = `border-radius: ${borderRadius};`;
 }
 
-document.getElementById('copy').addEventListener('click', function () {
+document.getElementById("copy").addEventListener("click", function () {
   outputCode.select();
-  document.execCommand('copy');
-  alert('Code copied!');
+  document.execCommand("copy");
+  alert("Code copied!");
 });
-
-
 ```
 
 # **React conversion: CSS Blob Generator**
@@ -68,8 +65,7 @@ The first four percentages control horizontal radii; the four after `/` control 
 
 ## **2. React implementation**
 
-```jsx
-
+```js
 import { useMemo, useState } from "react";
 
 const initialValues = {
@@ -78,7 +74,7 @@ const initialValues = {
   radiusThree: 60,
   radiusFour: 60,
   height: 250,
-  width: 250
+  width: 250,
 };
 
 export default function BlobGenerator() {
@@ -86,34 +82,27 @@ export default function BlobGenerator() {
   const [copyStatus, setCopyStatus] = useState("");
 
   const updateValue = (name, value) => {
-    setValues(prev => ({
+    setValues((prev) => ({
       ...prev,
-      [name]: Number(value)
+      [name]: Number(value),
     }));
 
     setCopyStatus("");
   };
 
   const borderRadius = useMemo(() => {
-    const {
-      radiusOne,
-      radiusTwo,
-      radiusThree,
-      radiusFour
-    } = values;
+    const { radiusOne, radiusTwo, radiusThree, radiusFour } = values;
 
     return `${radiusOne}% ${100 - radiusOne}% ${
       100 - radiusThree
-    }% ${radiusThree}% / ${
-      radiusFour
-    }% ${radiusTwo}% ${
+    }% ${radiusThree}% / ${radiusFour}% ${radiusTwo}% ${
       100 - radiusTwo
     }% ${100 - radiusFour}%`;
   }, [
     values.radiusOne,
     values.radiusTwo,
     values.radiusThree,
-    values.radiusFour
+    values.radiusFour,
   ]);
 
   const cssCode = `border-radius: ${borderRadius};`;
@@ -121,7 +110,7 @@ export default function BlobGenerator() {
   const blobStyle = {
     borderRadius,
     height: `${values.height}px`,
-    width: `${values.width}px`
+    width: `${values.width}px`,
   };
 
   const handleCopy = async () => {
@@ -140,7 +129,6 @@ export default function BlobGenerator() {
 
   return (
     <div className="blob-generator">
-
       <h2>CSS Blob Generator</h2>
 
       <div className="blob-preview">
@@ -148,26 +136,25 @@ export default function BlobGenerator() {
       </div>
 
       <div className="controls">
-
         <h3>Border Radius</h3>
 
         {[
           ["radiusOne", "Radius 1"],
           ["radiusTwo", "Radius 2"],
           ["radiusThree", "Radius 3"],
-          ["radiusFour", "Radius 4"]
+          ["radiusFour", "Radius 4"],
         ].map(([name, label]) => (
           <div className="control" key={name}>
-            <label>{label}: {values[name]}%</label>
+            <label>
+              {label}: {values[name]}%
+            </label>
 
             <input
               type="range"
               min="0"
               max="100"
               value={values[name]}
-              onChange={e =>
-                updateValue(name, e.target.value)
-              }
+              onChange={(e) => updateValue(name, e.target.value)}
             />
           </div>
         ))}
@@ -182,9 +169,7 @@ export default function BlobGenerator() {
             min="1"
             max="1000"
             value={values.height}
-            onChange={e =>
-              updateValue("height", e.target.value)
-            }
+            onChange={(e) => updateValue("height", e.target.value)}
           />
         </div>
 
@@ -196,46 +181,30 @@ export default function BlobGenerator() {
             min="1"
             max="1000"
             value={values.width}
-            onChange={e =>
-              updateValue("width", e.target.value)
-            }
+            onChange={(e) => updateValue("width", e.target.value)}
           />
         </div>
-
       </div>
 
       <div className="output">
         <h3>Generated CSS</h3>
 
-        <textarea
-          readOnly
-          value={cssCode}
-          rows={3}
-        />
+        <textarea readOnly value={cssCode} rows={3} />
 
-        <button onClick={handleCopy}>
-          Copy CSS
-        </button>
+        <button onClick={handleCopy}>Copy CSS</button>
 
-        <button onClick={handleReset}>
-          Reset
-        </button>
+        <button onClick={handleReset}>Reset</button>
 
-        {copyStatus && (
-          <p role="status">{copyStatus}</p>
-        )}
+        {copyStatus && <p role="status">{copyStatus}</p>}
       </div>
-
     </div>
   );
 }
-
 ```
 
 ## **3. CSS styling**
 
 ```css
-
 .blob-generator {
   max-width: 650px;
   margin: 30px auto;
@@ -293,7 +262,6 @@ button {
   padding: 10px 18px;
   cursor: pointer;
 }
-
 ```
 
 ## **4. How the React architecture works**
@@ -373,14 +341,14 @@ I'll answer each question with the practical implementation approach and the rea
 
 Controlled inputs keep the UI synchronized with React state.
 
-```jsx
+```js
 const [radius, setRadius] = useState(40);
 
 <input
   type="range"
   value={radius}
-  onChange={e => setRadius(Number(e.target.value))}
-/>
+  onChange={(e) => setRadius(Number(e.target.value))}
+/>;
 ```
 
 With `querySelectorAll()`, we manually read and modify DOM elements. React does not automatically know about those changes.
@@ -393,9 +361,9 @@ Because it can be calculated entirely from the four radius inputs.
 
 ```javascript
 const borderRadius = `
-  ${r1}% ${100-r1}% ${100-r3}% ${r3}%
+  ${r1}% ${100 - r1}% ${100 - r3}% ${r3}%
   /
-  ${r4}% ${r2}% ${100-r2}% ${100-r4}%
+  ${r4}% ${r2}% ${100 - r2}% ${100 - r4}%
 `;
 ```
 
@@ -433,8 +401,7 @@ For example, the slider should update immediately, but the SVG generation should
 
 ```javascript
 function useDebouncedValue(value, delay = 300) {
-  const [debouncedValue, setDebouncedValue] =
-    useState(value);
+  const [debouncedValue, setDebouncedValue] = useState(value);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -453,10 +420,7 @@ Usage:
 ```javascript
 const previewValues = useDebouncedValue(values, 300);
 
-const svg = useMemo(
-  () => generateComplexSvg(previewValues),
-  [previewValues]
-);
+const svg = useMemo(() => generateComplexSvg(previewValues), [previewValues]);
 ```
 
 This gives responsive controls while reducing expensive SVG generation.
@@ -475,7 +439,7 @@ Maintain three values:
 const initialHistory = {
   past: [],
   present: initialValues,
-  future: []
+  future: [],
 };
 
 function historyReducer(state, action) {
@@ -485,9 +449,9 @@ function historyReducer(state, action) {
         past: [...state.past, state.present],
         present: {
           ...state.present,
-          ...action.payload
+          ...action.payload,
         },
-        future: []
+        future: [],
       };
 
     case "UNDO":
@@ -496,7 +460,7 @@ function historyReducer(state, action) {
       return {
         past: state.past.slice(0, -1),
         present: state.past[state.past.length - 1],
-        future: [state.present, ...state.future]
+        future: [state.present, ...state.future],
       };
 
     case "REDO":
@@ -505,7 +469,7 @@ function historyReducer(state, action) {
       return {
         past: [...state.past, state.present],
         present: state.future[0],
-        future: state.future.slice(1)
+        future: state.future.slice(1),
       };
 
     default:
@@ -538,8 +502,8 @@ const savedBlobs = [
       radiusThree: 50,
       radiusFour: 70,
       width: 250,
-      height: 250
-    }
+      height: 250,
+    },
   },
   {
     id: "blob-2",
@@ -550,9 +514,9 @@ const savedBlobs = [
       radiusThree: 50,
       radiusFour: 50,
       width: 300,
-      height: 200
-    }
-  }
+      height: 200,
+    },
+  },
 ];
 ```
 
@@ -580,12 +544,7 @@ function BlobSvg({ values, borderRadius }) {
       height={values.height}
       viewBox={`0 0 ${values.width} ${values.height}`}
     >
-      <rect
-        width="100%"
-        height="100%"
-        rx="45%"
-        fill="#764ba2"
-      />
+      <rect width="100%" height="100%" rx="45%" fill="#764ba2" />
     </svg>
   );
 }
@@ -609,7 +568,7 @@ Example:
 useEffect(() => {
   const channel = new BroadcastChannel("blob-editor");
 
-  channel.onmessage = event => {
+  channel.onmessage = (event) => {
     const incoming = event.data;
 
     if (incoming.version > currentVersionRef.current) {
@@ -634,23 +593,19 @@ Validate at both the input and business-logic levels.
 function validateDimension(value) {
   const number = Number(value);
 
-  return (
-    Number.isInteger(number) &&
-    number >= 1 &&
-    number <= 1000
-  );
+  return Number.isInteger(number) && number >= 1 && number <= 1000;
 }
 ```
 
 Also:
 
-```jsx
+```js
 <input
   type="number"
   min="1"
   max="1000"
   value={width}
-  onChange={e => setWidth(e.target.value)}
+  onChange={(e) => setWidth(e.target.value)}
 />
 ```
 
@@ -676,13 +631,11 @@ My approach:
 For example:
 
 ```javascript
-const BlobPreview = React.memo(function BlobPreview({
-  config
-}) {
+const BlobPreview = React.memo(function BlobPreview({ config }) {
   const style = {
     width: config.width,
     height: config.height,
-    borderRadius: calculateBorderRadius(config)
+    borderRadius: calculateBorderRadius(config),
   };
 
   return <div style={style} />;
@@ -734,34 +687,34 @@ const blobDocument = {
   config: {
     radiusOne: {
       value: 40,
-      version: 5
+      version: 5,
     },
 
     radiusTwo: {
       value: 60,
-      version: 8
+      version: 8,
     },
 
     radiusThree: {
       value: 50,
-      version: 3
+      version: 3,
     },
 
     radiusFour: {
       value: 70,
-      version: 4
+      version: 4,
     },
 
     width: {
       value: 250,
-      version: 2
+      version: 2,
     },
 
     height: {
       value: 250,
-      version: 2
-    }
-  }
+      version: 2,
+    },
+  },
 };
 ```
 
@@ -785,16 +738,15 @@ Keep three separate concepts:
 ```javascript
 const [confirmedConfig, setConfirmedConfig] = useState(null);
 
-const [pendingOperations, setPendingOperations] =
-  useState([]);
+const [pendingOperations, setPendingOperations] = useState([]);
 
 const displayedConfig = useMemo(() => {
   return pendingOperations.reduce(
     (config, operation) => ({
       ...config,
-      [operation.field]: operation.value
+      [operation.field]: operation.value,
     }),
-    confirmedConfig?.config ?? {}
+    confirmedConfig?.config ?? {},
   );
 }, [confirmedConfig, pendingOperations]);
 ```
@@ -873,17 +825,17 @@ Backend conditional update:
 const result = await Blob.updateOne(
   {
     _id: documentId,
-    "config.radiusOne.version": expectedVersion
+    "config.radiusOne.version": expectedVersion,
   },
   {
     $set: {
-      "config.radiusOne.value": newValue
+      "config.radiusOne.value": newValue,
     },
     $inc: {
       "config.radiusOne.version": 1,
-      revision: 1
-    }
-  }
+      revision: 1,
+    },
+  },
 );
 ```
 
@@ -926,7 +878,7 @@ function applyRemoteEvent(state, event) {
   if (event.revision !== state.revision + 1) {
     return {
       ...state,
-      needsResync: true
+      needsResync: true,
     };
   }
 
@@ -937,9 +889,9 @@ function applyRemoteEvent(state, event) {
       ...state.config,
       [event.field]: {
         value: event.value,
-        version: event.fieldVersion
-      }
-    }
+        version: event.fieldVersion,
+      },
+    },
   };
 }
 ```
@@ -1327,7 +1279,7 @@ Each client tracks:
 
 ```javascript
 {
-  lastAppliedRevision: 102
+  lastAppliedRevision: 102;
 }
 ```
 
@@ -1467,7 +1419,7 @@ self.onmessage = (event) => {
 
   self.postMessage({
     renderId,
-    svg
+    svg,
   });
 };
 ```
@@ -1482,7 +1434,7 @@ useEffect(() => {
 
   worker.postMessage({
     renderId,
-    config
+    config,
   });
 }, [config]);
 
@@ -1549,13 +1501,9 @@ Conceptually:
 ```javascript
 await session.withTransaction(async () => {
   // 1. Check whether operationId already exists.
-
   // 2. Validate the expected field version.
-
   // 3. Update document and increment revision.
-
   // 4. Store committed operation history.
-
   // 5. Insert outbox event.
 });
 ```

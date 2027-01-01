@@ -88,23 +88,19 @@ vDocument.render();
 
 ```html
 <html>
-    <body>
-        <div>
-            Hello, I am a div!
-            <div>
-                Hello, I am a div 1!
-            </div>
-        </div>
-        <div>
-            Hello, I am a div 2!
-        </div>
-    </body>
+  <body>
+    <div>
+      Hello, I am a div!
+      <div>Hello, I am a div 1!</div>
+    </div>
+    <div>Hello, I am a div 2!</div>
+  </body>
 </html>
 ```
 
 This code represents a fully functional virtual document object model that builds and renders an HTML structure dynamically, supporting nesting and formatted output.
 
-**********************
+---
 
 # `domApi.md`** – Building a Mini Virtual DOM Using JavaScript**
 
@@ -152,8 +148,7 @@ Each node contains:
 ```javascript
 const INDENT_SIZE = 4;
 
-const getSpaces = length =>
-  new Array(length).fill(" ").join("");
+const getSpaces = (length) => new Array(length).fill(" ").join("");
 ```
 
 This creates a string containing the requested number of spaces.
@@ -320,13 +315,13 @@ Here is a more complete implementation:
 ```javascript
 // Escape special HTML characters.
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => {
+  return String(value).replace(/[&<>"']/g, (char) => {
     const entities = {
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
-      "'": "&#39;"
+      "'": "&#39;",
     };
 
     return entities[char];
@@ -442,9 +437,7 @@ class VDocument {
         : `<${node.tagName}>`;
 
       // Render children recursively.
-      const childrenHTML = node.children
-        .map(serialize)
-        .join("");
+      const childrenHTML = node.children.map(serialize).join("");
 
       return `${openingTag}${childrenHTML}</${node.tagName}>`;
     }
@@ -463,15 +456,11 @@ const div = document.createElement("div");
 div.setAttribute("id", "container");
 div.setAttribute("class", "wrapper");
 
-div.appendChild(
-  document.createTextNode("Hello World")
-);
+div.appendChild(document.createTextNode("Hello World"));
 
 const heading = document.createElement("h1");
 
-heading.appendChild(
-  document.createTextNode("Welcome")
-);
+heading.appendChild(document.createTextNode("Welcome"));
 
 div.appendChild(heading);
 body.appendChild(div);
@@ -484,7 +473,14 @@ console.log(document.render());
 Output:
 
 ```html
-<html><body><div id="container" class="wrapper">Hello World<h1>Welcome</h1></div></body></html>
+<html>
+  <body>
+    <div id="container" class="wrapper">
+      Hello World
+      <h1>Welcome</h1>
+    </div>
+  </body>
+</html>
 ```
 
 This version is still a simplified implementation. It does not implement all browser DOM APIs, HTML parsing, event handling, namespaces, or HTML void-element rules.
@@ -759,8 +755,8 @@ parent.appendChild(oldNode);
 parent.replaceChild(newNode, oldNode);
 
 console.log(parent.children[0].tagName); // h1
-console.log(oldNode.parent);             // null
-console.log(newNode.parent === parent);  // true
+console.log(oldNode.parent); // null
+console.log(newNode.parent === parent); // true
 ```
 
 **Senior interview point:** Always consider what happens when `newNode` already belongs to the same parent. Removing it can change the index of `oldNode`, which is why the index is recalculated.
@@ -824,7 +820,7 @@ const second = new VElement("h1");
 parent.appendChild(first);
 parent.insertBefore(second, first);
 
-console.log(parent.children.map(node => node.tagName));
+console.log(parent.children.map((node) => node.tagName));
 // ["h1", "p"]
 ```
 
@@ -879,9 +875,9 @@ const shallow = parent.cloneNode(false);
 const deep = parent.cloneNode(true);
 
 console.log(shallow.children.length); // 0
-console.log(deep.children.length);    // 1
+console.log(deep.children.length); // 1
 
-console.log(parent === deep);         // false
+console.log(parent === deep); // false
 console.log(parent.children[0] === deep.children[0]); // false
 ```
 
@@ -930,8 +926,8 @@ root.appendChild(child);
 child.appendChild(grandChild);
 
 console.log(root.contains(grandChild)); // true
-console.log(child.contains(root));      // false
-console.log(root.contains(root));       // true
+console.log(child.contains(root)); // false
+console.log(root.contains(root)); // true
 ```
 
 **Complexity:** O(n) in the worst case, where `n` is the number of nodes visited.
@@ -1161,13 +1157,13 @@ set innerHTML(html) {
 
 ```javascript
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => {
+  return String(value).replace(/[&<>"']/g, (char) => {
     const entities = {
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
-      "'": "&#39;"
+      "'": "&#39;",
     };
 
     return entities[char];
@@ -1184,9 +1180,19 @@ function serializeNode(node) {
     .join("");
 
   const voidTags = new Set([
-    "area", "base", "br", "col", "embed",
-    "hr", "img", "input", "link", "meta",
-    "source", "track", "wbr"
+    "area",
+    "base",
+    "br",
+    "col",
+    "embed",
+    "hr",
+    "img",
+    "input",
+    "link",
+    "meta",
+    "source",
+    "track",
+    "wbr",
   ]);
 
   const openingTag = `<${node.tagName}${attributes}>`;
@@ -1207,14 +1213,22 @@ function serializeNode(node) {
 function parseHTML(parent, html) {
   const stack = [parent];
 
-  const tokens = html.match(
-    /<!--[\s\S]*?-->|<\/?[a-zA-Z][^>]*>|[^<]+/g
-  ) || [];
+  const tokens = html.match(/<!--[\s\S]*?-->|<\/?[a-zA-Z][^>]*>|[^<]+/g) || [];
 
   const voidTags = new Set([
-    "area", "base", "br", "col", "embed",
-    "hr", "img", "input", "link", "meta",
-    "source", "track", "wbr"
+    "area",
+    "base",
+    "br",
+    "col",
+    "embed",
+    "hr",
+    "img",
+    "input",
+    "link",
+    "meta",
+    "source",
+    "track",
+    "wbr",
   ]);
 
   for (const token of tokens) {
@@ -1227,8 +1241,10 @@ function parseHTML(parent, html) {
     if (token.startsWith("</")) {
       const tagName = token.slice(2, -1).trim().toLowerCase();
 
-      if (stack.length > 1 &&
-          stack[stack.length - 1].tagName.toLowerCase() === tagName) {
+      if (
+        stack.length > 1 &&
+        stack[stack.length - 1].tagName.toLowerCase() === tagName
+      ) {
         stack.pop();
       }
 
@@ -1254,12 +1270,11 @@ function parseHTML(parent, html) {
       let attributeMatch;
 
       while ((attributeMatch = attributeRegex.exec(attributeText))) {
-        const [, name, doubleQuoted, singleQuoted, unquoted] =
-          attributeMatch;
+        const [, name, doubleQuoted, singleQuoted, unquoted] = attributeMatch;
 
         element.setAttribute(
           name,
-          doubleQuoted ?? singleQuoted ?? unquoted ?? ""
+          doubleQuoted ?? singleQuoted ?? unquoted ?? "",
         );
       }
 
@@ -1275,9 +1290,7 @@ function parseHTML(parent, html) {
     }
 
     // Text
-    stack[stack.length - 1].appendChild(
-      new VText(token)
-    );
+    stack[stack.length - 1].appendChild(new VText(token));
   }
 }
 ```
@@ -1403,11 +1416,11 @@ const child = new VElement("button");
 
 parent.appendChild(child);
 
-parent.addEventListener("click", event => {
+parent.addEventListener("click", (event) => {
   console.log("Parent clicked");
 });
 
-child.addEventListener("click", event => {
+child.addEventListener("click", (event) => {
   console.log("Child clicked");
 });
 
@@ -1424,7 +1437,7 @@ Parent clicked
 ### **Step 4: Test **`stopPropagation()`
 
 ```javascript
-child.addEventListener("click", event => {
+child.addEventListener("click", (event) => {
   console.log("Child handler");
   event.stopPropagation();
 });
@@ -1898,7 +1911,7 @@ Two relationships are created:
 
 ```javascript
 div.children.includes(h1); // true
-h1.parent === div;          // true
+h1.parent === div; // true
 ```
 
 The `children` array allows us to travel downward.
@@ -2086,10 +2099,7 @@ console.log(countNodes(div)); // 5
 
 ```javascript
 function findById(node, id) {
-  if (
-    node instanceof VElement &&
-    node.attributes.id === id
-  ) {
+  if (node instanceof VElement && node.attributes.id === id) {
     return node;
   }
 
@@ -2137,13 +2147,13 @@ Should produce:
 
 ```javascript
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => {
+  return String(value).replace(/[&<>"']/g, (char) => {
     const entities = {
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
-      "'": "&#39;"
+      "'": "&#39;",
     };
 
     return entities[char];
@@ -2167,9 +2177,19 @@ function serialize(node) {
     const openingTag = `<${node.tagName}${attributes}>`;
 
     const voidTags = new Set([
-      "area", "base", "br", "col", "embed",
-      "hr", "img", "input", "link", "meta",
-      "source", "track", "wbr"
+      "area",
+      "base",
+      "br",
+      "col",
+      "embed",
+      "hr",
+      "img",
+      "input",
+      "link",
+      "meta",
+      "source",
+      "track",
+      "wbr",
     ]);
 
     if (voidTags.has(node.tagName.toLowerCase())) {
@@ -2177,7 +2197,7 @@ function serialize(node) {
     }
 
     const childrenHTML = node.children
-      .map(child => serialize(child))
+      .map((child) => serialize(child))
       .join("");
 
     return `${openingTag}${childrenHTML}</${node.tagName}>`;
@@ -2208,7 +2228,10 @@ console.log(serialize(div));
 Output:
 
 ```html
-<div id="container"><h1>Hello World</h1><p>Welcome to JavaScript</p></div>
+<div id="container">
+  <h1>Hello World</h1>
+  <p>Welcome to JavaScript</p>
+</div>
 ```
 
 ### **How serialization works**
@@ -2314,7 +2337,7 @@ React components describe what the UI should look like. React creates an interna
 
 Example:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = React.useState(0);
 
@@ -2322,9 +2345,7 @@ function App() {
     <div>
       <h1>Counter: {count}</h1>
 
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
     </div>
   );
 }
@@ -2392,10 +2413,8 @@ Consider rendering a list:
 function UserList({ users }) {
   return (
     <ul>
-      {users.map(user => (
-        <li key={user.id}>
-          {user.name}
-        </li>
+      {users.map((user) => (
+        <li key={user.id}>{user.name}</li>
       ))}
     </ul>
   );
@@ -2466,29 +2485,25 @@ user2?.remove();
 
 We update the application data and let React handle the UI update:
 
-```jsx
+```js
 function Users() {
   const [users, setUsers] = React.useState([
     { id: 1, name: "Sudhir" },
     { id: 2, name: "John" },
-    { id: 3, name: "David" }
+    { id: 3, name: "David" },
   ]);
 
-  const removeUser = id => {
-    setUsers(previousUsers =>
-      previousUsers.filter(user => user.id !== id)
-    );
+  const removeUser = (id) => {
+    setUsers((previousUsers) => previousUsers.filter((user) => user.id !== id));
   };
 
   return (
     <div>
-      {users.map(user => (
+      {users.map((user) => (
         <div key={user.id}>
           {user.name}
 
-          <button onClick={() => removeUser(user.id)}>
-            Remove
-          </button>
+          <button onClick={() => removeUser(user.id)}>Remove</button>
         </div>
       ))}
     </div>
@@ -2646,7 +2661,7 @@ The relationships are:
 
 ```javascript
 parent.children.includes(child); // true
-child.parent === parent;         // true
+child.parent === parent; // true
 ```
 
 Now suppose we remove the child:
@@ -2716,8 +2731,8 @@ A shallow clone copies the top-level object but does not recursively copy nested
 const original = {
   name: "Sudhir",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const clone = { ...original };
@@ -2725,8 +2740,8 @@ const clone = { ...original };
 clone.name = "John";
 clone.address.city = "Mumbai";
 
-console.log(original.name);          // Sudhir
-console.log(original.address.city);  // Mumbai
+console.log(original.name); // Sudhir
+console.log(original.address.city); // Mumbai
 ```
 
 Why did the address change?
@@ -2751,8 +2766,8 @@ A deep clone recursively copies nested objects.
 const original = {
   name: "Sudhir",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const clone = structuredClone(original);
@@ -2760,7 +2775,7 @@ const clone = structuredClone(original);
 clone.address.city = "Mumbai";
 
 console.log(original.address.city); // Pune
-console.log(clone.address.city);    // Mumbai
+console.log(clone.address.city); // Mumbai
 ```
 
 ### **DOM-like tree example**
@@ -2937,7 +2952,7 @@ delete children[1];
 Produces:
 
 ```javascript
-[h1, empty, span]
+[h1, empty, span];
 ```
 
 This is generally undesirable for a DOM-like child list.
@@ -3007,7 +3022,7 @@ console.log(div.children[0].tagName);
 Avoid:
 
 ```html
-<div dangerouslySetInnerHTML={{ __html: userInput }} />
+<div dangerouslySetInnerHTML="{{" __html: userInput }} />
 ```
 
 unless the HTML has been appropriately sanitized and its use is intentional.
@@ -3031,7 +3046,7 @@ For example:
 ```html
 <div>
   <p>Hello <strong>World</strong></p>
-  <img src="photo.jpg">
+  <img src="photo.jpg" />
 </div>
 ```
 
@@ -3055,7 +3070,7 @@ A parser must understand the structure, nesting, attributes, and HTML-specific r
 ### **Example of malformed HTML**
 
 ```html
-<p>Hello
+<p>Hello</p>
 <div>World</div>
 ```
 
@@ -3124,9 +3139,13 @@ parent.addEventListener("click", () => {
   console.log("Parent bubbling");
 });
 
-parent.addEventListener("click", () => {
-  console.log("Parent capturing");
-}, true);
+parent.addEventListener(
+  "click",
+  () => {
+    console.log("Parent capturing");
+  },
+  true,
+);
 
 child.addEventListener("click", () => {
   console.log("Child clicked");
@@ -3174,7 +3193,7 @@ This is one of the most frequently asked JavaScript event questions.
 ```javascript
 const parent = document.getElementById("parent");
 
-parent.addEventListener("click", event => {
+parent.addEventListener("click", (event) => {
   console.log("Target:", event.target.tagName);
   console.log("Current Target:", event.currentTarget.tagName);
 });
@@ -3211,7 +3230,7 @@ DIV (Listener attached here)
 ```javascript
 const list = document.getElementById("list");
 
-list.addEventListener("click", event => {
+list.addEventListener("click", (event) => {
   const button = event.target.closest("button");
 
   if (!button || !list.contains(button)) {
@@ -3373,10 +3392,7 @@ function findById(root, id) {
   while (stack.length > 0) {
     const node = stack.pop();
 
-    if (
-      node instanceof VElement &&
-      node.attributes.id === id
-    ) {
+    if (node instanceof VElement && node.attributes.id === id) {
       return node;
     }
 
@@ -3545,25 +3561,17 @@ parent.appendChild(button3);
 Register only one listener on the parent:
 
 ```javascript
-parent.addEventListener("click", event => {
-  console.log(
-    "Clicked element:",
-    event.target.attributes.id
-  );
+parent.addEventListener("click", (event) => {
+  console.log("Clicked element:", event.target.attributes.id);
 
-  console.log(
-    "Listener attached to:",
-    event.currentTarget.tagName
-  );
+  console.log("Listener attached to:", event.currentTarget.tagName);
 });
 ```
 
 Dispatch an event from button 2:
 
 ```javascript
-button2.dispatchEvent(
-  new VEvent("click", { bubbles: true })
-);
+button2.dispatchEvent(new VEvent("click", { bubbles: true }));
 ```
 
 Output:

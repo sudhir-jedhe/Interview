@@ -13,9 +13,9 @@ JavaScript is a **single-threaded, non-blocking, asynchronous** programming lang
 
 The Call Stack is a standard **Last-In, First-Out (LIFO)** stack that tracks where the JavaScript engine is in execution.
 
-* Whenever a function is invoked, its **Execution Context** is pushed onto the stack.
-* Whenever a function returns or completes, its Execution Context is popped off the stack.
-* JavaScript can only execute code when it is on the top of the Call Stack.
+- Whenever a function is invoked, its **Execution Context** is pushed onto the stack.
+- Whenever a function returns or completes, its Execution Context is popped off the stack.
+- JavaScript can only execute code when it is on the top of the Call Stack.
 
 ### B. Web APIs / Environment APIs
 
@@ -27,23 +27,23 @@ Once the background thread finishes the task, it pushes the associated callback 
 
 A high-priority queue reserved for lightweight asynchronous callbacks that need to run immediately after the current execution frame finishes.
 
-* **What goes here:**
-* `Promise` callbacks (`.then()`, `.catch()`, `.finally()`)
-* `queueMicrotask()`
-* `async / await` resumptions (the code following an `await` expression)
-* `MutationObserver`
-* `process.nextTick()` *(Node.js specific — technically prioritized even ahead of standard microtasks)*
+- **What goes here:**
+- `Promise` callbacks (`.then()`, `.catch()`, `.finally()`)
+- `queueMicrotask()`
+- `async / await` resumptions (the code following an `await` expression)
+- `MutationObserver`
+- `process.nextTick()` _(Node.js specific — technically prioritized even ahead of standard microtasks)_
 
 ### D. Macrotask Queue (Task Queue)
 
 A standard queue for heavier, discrete asynchronous tasks.
 
-* **What goes here:**
-* `setTimeout()` / `setInterval()`
-* `setImmediate()` *(Node.js / IE)*
-* User interaction events (e.g., `click`, `keydown`, `scroll`)
-* Network requests / I/O callbacks
-* `requestAnimationFrame()` *(runs right before browser repaints, adjacent to macrotasks)*
+- **What goes here:**
+- `setTimeout()` / `setInterval()`
+- `setImmediate()` _(Node.js / IE)_
+- User interaction events (e.g., `click`, `keydown`, `scroll`)
+- Network requests / I/O callbacks
+- `requestAnimationFrame()` _(runs right before browser repaints, adjacent to macrotasks)_
 
 ---
 
@@ -75,7 +75,7 @@ The **Event Loop** is a continuous, single-threaded loop running inside the brow
 1. **Execute Synchronous Code:** Run synchronous code from top to bottom on the Call Stack until the stack is completely empty.
 2. **Drain Microtasks Fully:** Check the **Microtask Queue**. If there are callbacks in the Microtask Queue, pop and execute them on the Call Stack **one by one until the Microtask Queue is completely empty**.
 
-* *Critical Detail:* If a microtask schedules *another* microtask, that new microtask is added to the back of the current queue and **executed in the exact same tick**.
+- _Critical Detail:_ If a microtask schedules _another_ microtask, that new microtask is added to the back of the current queue and **executed in the exact same tick**.
 
 1. **Render Update (Browsers only):** If a browser paint is due (~60Hz / 16.6ms cycle), the browser updates the DOM layout and repaints the screen.
 2. **Execute ONE Macrotask:** Check the **Macrotask Queue**. Dequeue and execute **exactly ONE macrotask** on the Call Stack.
@@ -90,20 +90,21 @@ The **Event Loop** is a continuous, single-threaded loop running inside the brow
 Let's trace a famous interview code snippet to see how the stack and queues interact in real time.
 
 ```javascript
-console.log('1: Sync');
+console.log("1: Sync");
 
 setTimeout(() => {
-  console.log('2: Macrotask (Timeout)');
+  console.log("2: Macrotask (Timeout)");
 }, 0);
 
-Promise.resolve().then(() => {
-  console.log('3: Microtask 1');
-}).then(() => {
-  console.log('4: Microtask 2');
-});
+Promise.resolve()
+  .then(() => {
+    console.log("3: Microtask 1");
+  })
+  .then(() => {
+    console.log("4: Microtask 2");
+  });
 
-console.log('5: Sync');
-
+console.log("5: Sync");
 ```
 
 ### Execution Timeline
@@ -115,10 +116,10 @@ console.log('5: Sync');
 <br>**Macro:** `[]` | `'1: Sync'` |
 | **2** | Registers `setTimeout(..., 0)`. Browser hands off timer to Web API. Timer finishes instantly. | **Micro:** `[]`<br>
 
-<br>**Macro:** `[cb_timeout]` |  |
+<br>**Macro:** `[cb_timeout]` | |
 | **3** | Resolves `Promise.resolve()`. Registers `.then()` callback into Microtask Queue. | **Micro:** `[cb_micro1]`<br>
 
-<br>**Macro:** `[cb_timeout]` |  |
+<br>**Macro:** `[cb_timeout]` | |
 | **4** | Runs `console.log('5: Sync')` | **Micro:** `[cb_micro1]`<br>
 
 <br>**Macro:** `[cb_timeout]` | `'5: Sync'` |
@@ -127,7 +128,7 @@ console.log('5: Sync');
 <br>**Macro:** `[cb_timeout]` | `'3: Microtask 1'` |
 | **6** | `cb_micro1` returns a promise, queuing the second `.then()` callback (`cb_micro2`). | **Micro:** `[cb_micro2]`<br>
 
-<br>**Macro:** `[cb_timeout]` |  |
+<br>**Macro:** `[cb_timeout]` | |
 | **7** | Event Loop drains Microtask Queue before moving to Macrotasks. Pops `cb_micro2`. | **Micro:** `[]`<br>
 
 <br>**Macro:** `[cb_timeout]` | `'4: Microtask 2'` |
@@ -160,9 +161,8 @@ function infiniteMicrotask() {
   Promise.resolve().then(infiniteMicrotask);
 }
 infiniteMicrotask();
-// The browser can NEVER repaint or process click events because 
+// The browser can NEVER repaint or process click events because
 // the Microtask Queue never reaches 0 length!
-
 ```
 
 Contrast this with recursive `setTimeout()`:
@@ -173,9 +173,8 @@ function recursiveTimeout() {
   setTimeout(recursiveTimeout, 0);
 }
 recursiveTimeout();
-// Each call schedules ONE macrotask. The Event Loop processes 1 macrotask, 
+// Each call schedules ONE macrotask. The Event Loop processes 1 macrotask,
 // allows UI repaints and user clicks, and then picks up the next macrotask.
-
 ```
 
 ---
@@ -186,19 +185,18 @@ An `async` function executes synchronously until it hits an `await` expression:
 
 ```javascript
 async function foo() {
-  console.log('A');
+  console.log("A");
   await bar();
-  console.log('B'); // ◄ This code runs as a MICROTASK!
+  console.log("B"); // ◄ This code runs as a MICROTASK!
 }
 
 async function bar() {
-  console.log('C');
+  console.log("C");
 }
 
-console.log('Start');
+console.log("Start");
 foo();
-console.log('End');
-
+console.log("End");
 ```
 
 > **Output:**
@@ -217,7 +215,7 @@ B
 1. `'Start'` logs synchronously.
 2. `foo()` is invoked $\rightarrow$ logs `'A'`.
 3. `bar()` is invoked synchronously $\rightarrow$ logs `'C'` and returns a resolved Promise.
-4. The `await` keyword pauses execution of `foo()` and schedules everything *below* the `await` line into the **Microtask Queue**.
+4. The `await` keyword pauses execution of `foo()` and schedules everything _below_ the `await` line into the **Microtask Queue**.
 5. Control returns to the main thread $\rightarrow$ logs `'End'`.
 6. Call Stack becomes empty $\rightarrow$ Event Loop picks up microtask $\rightarrow$ logs `'B'`.
 
@@ -232,7 +230,7 @@ B
 | **Render Phase**    | **Medium**           | ~16ms frame schedule                           | DOM updates, `requestAnimationFrame`                   |
 | **Macrotask Queue** | **Lowest**           | **1 task per tick**, then re-checks microtasks | `setTimeout`, `setInterval`, DOM click events, I/O     |
 
-****************
+---
 
 # **JavaScript Event Loop, Call Stack, Microtask Queue, and Macrotask Queue**
 
@@ -260,9 +258,9 @@ The Call Stack manages the execution of JavaScript functions.
 
 It follows the **LIFO (Last In, First Out)** principle.
 
-* When a function is called, its execution context is pushed onto the stack.
-* When a function completes, its execution context is popped from the stack.
-* JavaScript executes the function at the top of the stack.
+- When a function is called, its execution context is pushed onto the stack.
+- When a function completes, its execution context is popped from the stack.
+- JavaScript executes the function at the top of the stack.
 
 Example:
 
@@ -354,12 +352,12 @@ The Microtask Queue stores callbacks that should run at a microtask checkpoint, 
 
 Common examples:
 
-* `Promise.then()`
-* `Promise.catch()`
-* `Promise.finally()`
-* `queueMicrotask()`
-* Code continuing after `await`
-* `MutationObserver` callbacks in browsers
+- `Promise.then()`
+- `Promise.catch()`
+- `Promise.finally()`
+- `queueMicrotask()`
+- Code continuing after `await`
+- `MutationObserver` callbacks in browsers
 
 Example:
 
@@ -420,14 +418,14 @@ Microtask 3
 
 ### **D. Macrotask Queue (Task Queue)**
 
-The term *macrotask* is commonly used in interviews and tutorials. The HTML specification generally refers to these as **tasks**, with multiple task sources and queues rather than one universal macrotask queue.
+The term _macrotask_ is commonly used in interviews and tutorials. The HTML specification generally refers to these as **tasks**, with multiple task sources and queues rather than one universal macrotask queue.
 
 Common task examples include:
 
-* `setTimeout()`
-* `setInterval()`
-* User interaction events such as click and keyboard events
-* Many network and other host callbacks
+- `setTimeout()`
+- `setInterval()`
+- User interaction events such as click and keyboard events
+- Many network and other host callbacks
 
 Node.js has its own event-loop phases and scheduling mechanisms, including timers, I/O callbacks, and the check phase.
 
@@ -698,7 +696,7 @@ Also, since Node.js 20, timer processing behavior changed with the libuv update.
 
 Consider a React page that fetches customer information and displays a loading state.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function CustomerProfile() {
@@ -793,12 +791,12 @@ No. It makes asynchronous code easier to write. It does not create another JavaS
 
 **Q10. How can you prevent a long-running JavaScript operation from freezing a React application?**
 
-* Break the work into smaller chunks.
-* Use Web Workers for CPU-intensive calculations.
-* Avoid unnecessary re-renders.
-* Use virtualization for large lists.
-* Use `requestAnimationFrame()` for frame-based visual updates.
-* Use React transitions for non-urgent UI updates, remembering that transitions do not move CPU work to another thread.
+- Break the work into smaller chunks.
+- Use Web Workers for CPU-intensive calculations.
+- Avoid unnecessary re-renders.
+- Use virtualization for large lists.
+- Use `requestAnimationFrame()` for frame-based visual updates.
+- Use React transitions for non-urgent UI updates, remembering that transitions do not move CPU work to another thread.
 
 ## **10. Quick revision sheet**
 

@@ -1,6 +1,6 @@
 # Lightbox Component
 
-```jsx
+```js
 import {
   useEffect
 } from "react";
@@ -112,4 +112,3 @@ export default function Lightbox({
 ```
 
 ---
-

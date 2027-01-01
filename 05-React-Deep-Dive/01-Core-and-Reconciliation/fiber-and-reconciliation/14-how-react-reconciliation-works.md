@@ -60,7 +60,7 @@ Imagine a list of items that we want to render:
 
 1. **Before Update**: A list with three items.
 
-   ```jsx
+   ```js
    <ul>
      <li key="1">Item 1</li>
      <li key="2">Item 2</li>
@@ -70,7 +70,7 @@ Imagine a list of items that we want to render:
 
 2. **After Update**: One item is removed, and a new item is added.
 
-   ```jsx
+   ```js
    <ul>
      <li key="1">Item 1</li>
      <li key="3">Item 3</li>
@@ -126,7 +126,7 @@ When there is a change in state or props, React goes through a **reconciliation 
 
    Example:
 
-   ```jsx
+   ```js
    const listItems = items.map((item) => <li key={item.id}>{item.name}</li>);
    ```
 
@@ -202,14 +202,14 @@ React’s diffing algorithm is optimized for performance and works under the ass
 2. **Avoid Inline Functions in Render**:
    - Avoid defining functions inline in the render method or JSX because it causes unnecessary re-renders as the function is re-created on each render.
 
-   ```jsx
+   ```js
    // Bad: Inline function causes re-render
    <button onClick={() => this.handleClick()}>Click me</button>
    ```
 
    Instead, define the function outside the render method to prevent unnecessary re-renders.
 
-   ```jsx
+   ```js
    // Good: Define function outside render
    <button onClick={this.handleClick}>Click me</button>
    ```
@@ -220,7 +220,7 @@ React’s diffing algorithm is optimized for performance and works under the ass
 
    Example of `React.memo`:
 
-   ```jsx
+   ```js
    const MyComponent = React.memo(({ title }) => {
      return <h1>{title}</h1>;
    });
@@ -232,7 +232,7 @@ React’s diffing algorithm is optimized for performance and works under the ass
 5. **Use Functional Updates in `setState`**:
    - When updating state based on the previous state, use the functional form of `setState` to avoid unnecessary re-renders.
 
-   ```jsx
+   ```js
    this.setState((prevState) => ({
      count: prevState.count + 1,
    }));

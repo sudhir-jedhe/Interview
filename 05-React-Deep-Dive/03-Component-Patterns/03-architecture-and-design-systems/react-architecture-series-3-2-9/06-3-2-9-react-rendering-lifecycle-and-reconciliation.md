@@ -16,7 +16,7 @@ Rendering means React calls your components to determine what the UI should look
 
 Example:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -28,9 +28,7 @@ function Counter() {
     <div>
       <h2>Count: {count}</h2>
 
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
     </div>
   );
 }
@@ -193,13 +191,13 @@ Because the root element type changes, React replaces the corresponding subtree.
 
 **Rule 2: Same element type**
 
-```jsx
+```js
 <h1 className="title">Hello</h1>
 ```
 
 Changes to:
 
-```jsx
+```js
 <h1 className="heading">Hello</h1>
 ```
 
@@ -207,13 +205,13 @@ React can preserve the DOM node and update the changed property.
 
 **Rule 3: Component type changes**
 
-```jsx
+```js
 <UserProfile />
 ```
 
 Changes to:
 
-```jsx
+```js
 <AdminProfile />
 ```
 
@@ -227,7 +225,7 @@ Consider:
 const users = [
   { id: 1, name: "Amit" },
   { id: 2, name: "Rahul" },
-  { id: 3, name: "Sudhir" }
+  { id: 3, name: "Sudhir" },
 ];
 
 function UserList() {
@@ -302,7 +300,7 @@ A Fiber node contains information such as:
 
 Consider:
 
-```jsx
+```js
 function App() {
   return (
     <div>
@@ -384,7 +382,7 @@ During the render phase, React:
 
 Example:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -406,7 +404,7 @@ When the state changes, React calls the component again to calculate its next ou
 
 For example, avoid:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -419,7 +417,7 @@ function Counter() {
 
 Instead, use an effect:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -536,7 +534,7 @@ Batching means React groups multiple state updates so that it can process them t
 
 Consider:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
   const [name, setName] = useState("Sudhir");
@@ -577,7 +575,7 @@ In React 17 and earlier, these updates generally caused separate renders unless 
 
 React 18 introduced automatic batching with the modern root API (`createRoot`).
 
-```jsx
+```js
 import { createRoot } from "react-dom/client";
 
 createRoot(document.getElementById("root")).render(<App />);
@@ -593,7 +591,7 @@ Now updates can be batched in:
 
 Example:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = useState(0);
   const [name, setName] = useState("Sudhir");
@@ -717,7 +715,7 @@ React can prioritize urgent work and yield or restart non-urgent render work whe
 
 Example:
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function TransactionSearch({ transactions }) {
@@ -738,9 +736,7 @@ function TransactionSearch({ transactions }) {
   };
 
   const filteredTransactions = transactions.filter((transaction) =>
-    transaction.description
-      .toLowerCase()
-      .includes(filter.toLowerCase())
+    transaction.description.toLowerCase().includes(filter.toLowerCase()),
   );
 
   return (
@@ -755,9 +751,7 @@ function TransactionSearch({ transactions }) {
 
       <ul>
         {filteredTransactions.map((transaction) => (
-          <li key={transaction.id}>
-            {transaction.description}
-          </li>
+          <li key={transaction.id}>{transaction.description}</li>
         ))}
       </ul>
     </div>
@@ -777,7 +771,7 @@ Note that `useTransition()` does not make the filtering computation faster or mo
 
 `useDeferredValue()` lets you defer updating a value used by an expensive part of the UI.
 
-```jsx
+```js
 import { useState, useDeferredValue } from "react";
 
 function TransactionSearch({ transactions }) {
@@ -788,7 +782,7 @@ function TransactionSearch({ transactions }) {
   const filteredTransactions = transactions.filter((transaction) =>
     transaction.description
       .toLowerCase()
-      .includes(deferredSearch.toLowerCase())
+      .includes(deferredSearch.toLowerCase()),
   );
 
   return (
@@ -798,9 +792,7 @@ function TransactionSearch({ transactions }) {
         onChange={(event) => setSearch(event.target.value)}
       />
 
-      <TransactionList
-        transactions={filteredTransactions}
-      />
+      <TransactionList transactions={filteredTransactions} />
     </>
   );
 }
@@ -826,17 +818,13 @@ There are several reasons why a component may render again.
 
 ### **Reason 1: State changes**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
   console.log("Counter rendered");
 
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      {count}
-    </button>
-  );
+  return <button onClick={() => setCount(count + 1)}>{count}</button>;
 }
 ```
 
@@ -852,15 +840,13 @@ If the current count is already zero, React can bail out.
 
 ### **Reason 2: Parent component renders**
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>{count}</button>
 
       <Child />
     </>
@@ -888,15 +874,13 @@ const Child = React.memo(function Child() {
 
 ### **Reason 3: Props change**
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>{count}</button>
 
       <Child count={count} />
     </>
@@ -908,7 +892,7 @@ When `count` changes, the child receives a different prop.
 
 ### **Reason 4: Context value changes**
 
-```jsx
+```js
 const UserContext = createContext();
 
 function App() {
@@ -935,15 +919,12 @@ Consumers can re-render when the provider value changes according to `Object.is`
 You can stabilize the value:
 
 ```js
-const contextValue = useMemo(
-  () => ({ user, setUser }),
-  [user]
-);
+const contextValue = useMemo(() => ({ user, setUser }), [user]);
 ```
 
 Then:
 
-```jsx
+```js
 <UserContext.Provider value={contextValue}>
   <UserProfile />
 </UserContext.Provider>
@@ -963,15 +944,13 @@ Changing component identity or its `key` can cause React to unmount the old comp
 
 Example:
 
-```jsx
+```js
 function App() {
   const [userId, setUserId] = useState(1);
 
   return (
     <>
-      <button onClick={() => setUserId(userId + 1)}>
-        Change user
-      </button>
+      <button onClick={() => setUserId(userId + 1)}>Change user</button>
 
       <UserProfile key={userId} userId={userId} />
     </>
@@ -1003,14 +982,14 @@ In development, React StrictMode performs additional checks to help identify bug
 
 Example:
 
-```jsx
+```js
 import React, { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 );
 ```
 
@@ -1076,7 +1055,7 @@ class UserProfile extends React.Component {
 
 Functional component:
 
-```jsx
+```js
 function UserProfile() {
   useEffect(() => {
     console.log("Component mounted or effect synchronized");
@@ -1164,7 +1143,7 @@ Use React DevTools Profiler to investigate:
 
 You can also use the Profiler component:
 
-```jsx
+```js
 import { Profiler } from "react";
 
 function onRender(
@@ -1173,7 +1152,7 @@ function onRender(
   actualDuration,
   baseDuration,
   startTime,
-  commitTime
+  commitTime,
 ) {
   console.log({
     id,
@@ -1181,7 +1160,7 @@ function onRender(
     actualDuration,
     baseDuration,
     startTime,
-    commitTime
+    commitTime,
   });
 }
 
@@ -1407,4 +1386,3 @@ Automatically caches API responses
 **Correct**
 
 Transitions let React prioritize urgent UI work over non-urgent updates.
-

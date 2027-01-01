@@ -1,10 +1,12 @@
 # Output-Based: Does a native `document.addEventListener` still fire after synthetic `stopPropagation()`?
 
-```jsx
+```js
 function App() {
   const divRef = React.useRef(null);
   React.useEffect(() => {
-    divRef.current.addEventListener('click', () => console.log('native listener fired'));
+    divRef.current.addEventListener("click", () =>
+      console.log("native listener fired"),
+    );
   }, []);
 
   function handleInnerClick(e) {

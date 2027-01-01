@@ -28,7 +28,7 @@ JavaScript is single-threaded, meaning heavy data processing, cryptography, mass
 - **How it works:** **Web Workers** run scripts in a completely separate background thread. The worker handles the heavy lifting and communicates back to your React component via asynchronous message passing (`postMessage`).
 - **Best for:** Heavy data crunching, image processing, sorting or filtering hundreds of thousands of records, or heavy client-side computation.
 
-```jsx
+```js
 // worker.js (Background thread)
 self.onmessage = function (e) {
   const result = runHeavyAlgorithm(e.data);
@@ -60,7 +60,7 @@ If the expensive computation involves rendering a large UI tree (like filtering 
 
 - **How it works:** Wrapping the state update in `useTransition` tells React that this calculation is low-priority. React will render it concurrently, allowing the browser to interrupt the render to handle urgent user inputs (like keystrokes) smoothly.
 
-```jsx
+```js
 import { useState, useTransition } from "react";
 
 function SearchComponent({ allItems }) {
@@ -100,7 +100,7 @@ If you are iterating through a massive array synchronously, you can break the wo
 
 - **How it works:** Using `setTimeout(..., 0)` or `requestIdleCallback()` lets the browser paint frames, handle clicks, and process user scrolls in between processing batches of your data.
 
-```jsx
+```js
 function processLargeArrayInChunks(data, processChunk, onComplete) {
   let index = 0;
   const chunkSize = 1000;
@@ -127,6 +127,6 @@ function processLargeArrayInChunks(data, processChunk, onComplete) {
 
 ### 4. Memoization (`useMemo`)
 
-If the expensive computation is purely mathematical or relational based on specific props/state inputs and doesn't need to run on *every single render*, cache it using `useMemo`.
+If the expensive computation is purely mathematical or relational based on specific props/state inputs and doesn't need to run on _every single render_, cache it using `useMemo`.
 
 - **Note:** This prevents redundant recalculations when unrelated state updates trigger a re-render, though it does not solve the initial blocking calculation.

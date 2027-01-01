@@ -2,7 +2,7 @@
 
 Instead of synchronously measuring the DOM in the render/commit pipeline, use `ResizeObserver`. It delivers size changes asynchronously at the start of the next frame, completely avoiding layout thrashing.
 
-```tsx
+```js
 import { useState, useRef, useEffect } from 'react';
 
 export function ResponsiveCard({ children }: { children: React.ReactNode }) {
@@ -35,4 +35,3 @@ export function ResponsiveCard({ children }: { children: React.ReactNode }) {
 ```
 
 ---
-

@@ -10,9 +10,9 @@ When designing front-end architectures for screen reader compatibility, accessib
 
 Screen readers inspect the browser's Accessibility Tree, which is derived directly from the HTML markup.
 
-* **Native HTML Over Custom Wrappers:** Prefer native `<button>`, `<select>`, `<nav>`, `<main>`, and `<header>` elements over generic `<div>` or `<span>` wrappers. Native elements come with built-in accessibility semantics, focusability, and keyboard event handlers.
-* **Heading Hierarchy (`<h1>` - `<h6>`):** Screen reader users frequently navigate pages by skipping through headings. Ensure a logical, un-nested heading outline without skipping levels (e.g., going straight from `<h1>` to `<h3>`).
-* **Landmarks:** Wrap structural page sections in landmark elements (`<main>`, `<aside>`, `<nav>`, `<header>`, `<footer>`) or explicit `role="..."` definitions so users can jump across broad layout sections.
+- **Native HTML Over Custom Wrappers:** Prefer native `<button>`, `<select>`, `<nav>`, `<main>`, and `<header>` elements over generic `<div>` or `<span>` wrappers. Native elements come with built-in accessibility semantics, focusability, and keyboard event handlers.
+- **Heading Hierarchy (`<h1>` - `<h6>`):** Screen reader users frequently navigate pages by skipping through headings. Ensure a logical, un-nested heading outline without skipping levels (e.g., going straight from `<h1>` to `<h3>`).
+- **Landmarks:** Wrap structural page sections in landmark elements (`<main>`, `<aside>`, `<nav>`, `<header>`, `<footer>`) or explicit `role="..."` definitions so users can jump across broad layout sections.
 
 ---
 
@@ -24,49 +24,42 @@ Screen readers announce three key properties for interactive elements: **Role**,
 
 Every interactive element must have a computable accessible name.
 
-* **Text Content:** Inner text of buttons or links (e.g., `<button>Save</button>`).
-* **Explicit Labeling:** For icon-only buttons or complex inputs, use `aria-label` or `aria-labelledby`:
+- **Text Content:** Inner text of buttons or links (e.g., `<button>Save</button>`).
+- **Explicit Labeling:** For icon-only buttons or complex inputs, use `aria-label` or `aria-labelledby`:
 
 ```html
 <!-- Icon-only button -->
 <button aria-label="Close dialog">
   <SvgCloseIcon aria-hidden="true" />
 </button>
-
 ```
 
-* **Decorative Elements:** Hide decorative icons, background graphics, or duplicate visuals from screen readers using `aria-hidden="true"`.
+- **Decorative Elements:** Hide decorative icons, background graphics, or duplicate visuals from screen readers using `aria-hidden="true"`.
 
 ### Dynamic State Updates
 
 When UI state changes on the client side (e.g., expanded accordions, toggled switches, loading indicators), screen readers must be informed.
 
-* **Widget States:** Use ARIA state attributes like `aria-expanded`, `aria-checked`, `aria-selected`, and `aria-disabled`:
+- **Widget States:** Use ARIA state attributes like `aria-expanded`, `aria-checked`, `aria-selected`, and `aria-disabled`:
 
-```jsx
-<button 
-  aria-expanded={isOpen} 
+```js
+<button
+  aria-expanded={isOpen}
   aria-controls="menu-dropdown"
   onClick={toggleMenu}
 >
   Settings
 </button>
-
 ```
 
-* **Dynamic Content & Live Regions (`aria-live`):** Single Page Applications (SPAs) re-render parts of the DOM without full page reloads. Use `aria-live` regions to announce dynamic updates like toast notifications, form errors, or status banners:
+- **Dynamic Content & Live Regions (`aria-live`):** Single Page Applications (SPAs) re-render parts of the DOM without full page reloads. Use `aria-live` regions to announce dynamic updates like toast notifications, form errors, or status banners:
 
 ```html
 <!-- Low priority announcements (e.g., status updates) -->
-<div aria-live="polite" aria-atomic="true">
-  {statusMessage}
-</div>
+<div aria-live="polite" aria-atomic="true">{statusMessage}</div>
 
 <!-- Immediate disruptions (e.g., session timeout alert) -->
-<div aria-live="assertive" role="alert">
-  {criticalError}
-</div>
-
+<div aria-live="assertive" role="alert">{criticalError}</div>
 ```
 
 ---
@@ -88,16 +81,15 @@ When a modal dialog or drawer opens, focus must be trapped inside the overlay so
 
 In SPAs, client-side route changes do not trigger a browser reload, meaning screen readers won't automatically announce the new page.
 
-* Shift focus to the new page's primary heading (`<h1>`) or a main landmark upon navigation.
-* Dynamically update the document title (`document.title`).
+- Shift focus to the new page's primary heading (`<h1>`) or a main landmark upon navigation.
+- Dynamically update the document title (`document.title`).
 
-```jsx
+```js
 // React Route Change Focus Handler
 useEffect(() => {
   document.title = pageTitle;
   headingRef.current?.focus();
 }, [location.pathname]);
-
 ```
 
 ---
@@ -121,6 +113,6 @@ To enforce screen reader compatibility across engineering teams, embed accessibi
 2. **Automated Audits:** Run `axe-core`, Lighthouse, or Playwright/Cypress accessibility engines in end-to-end integration tests.
 3. **Manual Screen Reader Testing:** Test critical flows using standard screen readers:
 
-* **macOS / iOS:** VoiceOver (`Cmd + F5`)
-* **Windows:** NVDA (Free, widely used) or JAWS
-* **Android:** TalkBack
+- **macOS / iOS:** VoiceOver (`Cmd + F5`)
+- **Windows:** NVDA (Free, widely used) or JAWS
+- **Android:** TalkBack

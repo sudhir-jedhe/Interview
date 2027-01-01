@@ -32,7 +32,7 @@ In your main CSS file (`globals.css`), define design tokens using modern OKLCH o
   --background: oklch(0.98 0 0);
   --foreground: oklch(0.15 0.02 240);
 
-  --primary: oklch(0.55 0.22 260);          /* Indigo */
+  --primary: oklch(0.55 0.22 260); /* Indigo */
   --primary-foreground: oklch(0.98 0 0);
   --primary-hover: oklch(0.48 0.22 260);
 
@@ -71,7 +71,6 @@ In your main CSS file (`globals.css`), define design tokens using modern OKLCH o
   --primary-foreground: oklch(0.98 0 0);
   --primary-hover: oklch(0.54 0.22 15);
 }
-
 ```
 
 ---
@@ -80,7 +79,7 @@ In your main CSS file (`globals.css`), define design tokens using modern OKLCH o
 
 Because colors are tied to semantic tokens (`bg-primary`, `bg-card`, `text-foreground`), CVA variants never need hardcoded colors like `bg-indigo-600` or `dark:bg-slate-900`.
 
-```tsx
+```js
 // src/components/Button.tsx
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -132,7 +131,7 @@ Button.displayName = "Button";
 
 Create a React theme provider to switch between themes by toggling the class or `data-theme` attribute on `document.documentElement`:
 
-```tsx
+```js
 // src/context/ThemeContext.tsx
 import * as React from "react";
 
@@ -189,7 +188,7 @@ export const useTheme = () => {
 
 ### Step 4: Themed UI in Action
 
-```tsx
+```js
 import { useTheme } from "@/context/ThemeContext";
 import { Button } from "@/components/Button";
 
@@ -202,7 +201,8 @@ export function Dashboard() {
         <div>
           <h2 className="text-xl font-bold">Dynamic Theme Engine</h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Zero re-renders on components. Styles shift instantly via CSS variables.
+            Zero re-renders on components. Styles shift instantly via CSS
+            variables.
           </p>
         </div>
 
@@ -259,13 +259,12 @@ export function Dashboard() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Architectural Advantages
 
-* **No CSS Duplication:** CVA generates utility classes once (`bg-primary`). It does not need to duplicate class combinations for every theme variation (`dark:bg-...`, `theme-emerald:bg-...`).
-* **Zero Layout Shift:** Theme transitions occur strictly on the compositor and CSS paint layers.
-* **Granular Sub-Theming:** Setting `data-theme="rose"` on a specific parent `<div>` re-themes that isolated subtree without altering the rest of the application.
+- **No CSS Duplication:** CVA generates utility classes once (`bg-primary`). It does not need to duplicate class combinations for every theme variation (`dark:bg-...`, `theme-emerald:bg-...`).
+- **Zero Layout Shift:** Theme transitions occur strictly on the compositor and CSS paint layers.
+- **Granular Sub-Theming:** Setting `data-theme="rose"` on a specific parent `<div>` re-themes that isolated subtree without altering the rest of the application.

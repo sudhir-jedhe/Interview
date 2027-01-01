@@ -2,7 +2,7 @@
 
 Supports both single and multiple modes.
 
-```jsx
+```js
 import { useState } from "react";
 import Accordion from "./Accordion";
 
@@ -35,4 +35,3 @@ export default function AccordionGroup({ items, allowMultiple = false }) {
 ```
 
 ---
-

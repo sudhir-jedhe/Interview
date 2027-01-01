@@ -45,61 +45,61 @@ src/
 
 #### **1. `assets/**`
 
-* **Role:** Houses all static resources including SVG icons, brand images, custom fonts, and global SCSS/Tailwind styling overrides.
+- **Role:** Houses all static resources including SVG icons, brand images, custom fonts, and global SCSS/Tailwind styling overrides.
 
 #### **2. `components/` (Shared UI / Design System)**
 
-* **Role:** Pure, reusable, **domain-agnostic UI components** (e.g., `Button`, `Modal`, `DataTable`, `TextField`).
-* **Principle:** These components do **not** know about business logic, API calls, or global application state. They receive data strictly via `props`.
+- **Role:** Pure, reusable, **domain-agnostic UI components** (e.g., `Button`, `Modal`, `DataTable`, `TextField`).
+- **Principle:** These components do **not** know about business logic, API calls, or global application state. They receive data strictly via `props`.
 
 #### **3. `features/` (The Core Engine)**
 
-* **Role:** The heart of the application, structured by business domain.
-* **Encapsulation:** Each sub-folder inside `features/` operates as a self-contained module containing its own UI components, hooks, API calls, and state management.
-* **Benefit:** When developers work on a specific business module, all related files live in one directory, eliminating endless navigation through global folders (**Colocation Principle**).
+- **Role:** The heart of the application, structured by business domain.
+- **Encapsulation:** Each sub-folder inside `features/` operates as a self-contained module containing its own UI components, hooks, API calls, and state management.
+- **Benefit:** When developers work on a specific business module, all related files live in one directory, eliminating endless navigation through global folders (**Colocation Principle**).
 
 #### **4. `layouts/**`
 
-* **Role:** Structural frames that wrap route components.
-* **Examples:** `AuthLayout` (centered card with brand logo), `DashboardLayout` (collapsible sidebar, header navbar, dynamic content viewport).
+- **Role:** Structural frames that wrap route components.
+- **Examples:** `AuthLayout` (centered card with brand logo), `DashboardLayout` (collapsible sidebar, header navbar, dynamic content viewport).
 
 #### **5. `pages/` (View / Route Layer)**
 
-* **Role:** Top-level route views rendered by the router.
-* **Principle:** Pages remain "thin"—their primary job is to compose components from `features/` and place them inside a `layout/`. They perform minimal business logic themselves.
+- **Role:** Top-level route views rendered by the router.
+- **Principle:** Pages remain "thin"—their primary job is to compose components from `features/` and place them inside a `layout/`. They perform minimal business logic themselves.
 
 #### **6. `hooks/` (Global Custom Hooks)**
 
-* **Role:** Reusable utility hooks used across multiple features (e.g., `useDebounce`, `useLocalStorage`, `useMediaQuery`, `useWindowSize`).
+- **Role:** Reusable utility hooks used across multiple features (e.g., `useDebounce`, `useLocalStorage`, `useMediaQuery`, `useWindowSize`).
 
 #### **7. `services/` (Data Access Layer)**
 
-* **Role:** Configures global HTTP clients (e.g., Axios instance setup).
-* **Key Responsibilities:**
-* Request Interceptors: Dynamically attaching OAuth2 Bearer tokens to headers.
-* Response Interceptors: Global handling of HTTP 401/403/500 errors and automated JWT refresh-token rotation logic.
+- **Role:** Configures global HTTP clients (e.g., Axios instance setup).
+- **Key Responsibilities:**
+- Request Interceptors: Dynamically attaching OAuth2 Bearer tokens to headers.
+- Response Interceptors: Global handling of HTTP 401/403/500 errors and automated JWT refresh-token rotation logic.
 
 #### **8. `routes/` (Navigation Layer)**
 
-* **Role:** Centralized route configurations, dynamic imports (`React.lazy` / suspense) for code-splitting, and authorization-based **Protected Routes** (e.g., role-based routing).
+- **Role:** Centralized route configurations, dynamic imports (`React.lazy` / suspense) for code-splitting, and authorization-based **Protected Routes** (e.g., role-based routing).
 
 #### **9. `store/` & `store/` within Features (State Layer)**
 
-* **Role:** Manages application state using **Redux Toolkit** or **Zustand**.
-* **Architecture:** Global state handles application-wide data (e.g., theme, current user session), while feature-specific slices live inside their respective `features/*/store` directory.
+- **Role:** Manages application state using **Redux Toolkit** or **Zustand**.
+- **Architecture:** Global state handles application-wide data (e.g., theme, current user session), while feature-specific slices live inside their respective `features/*/store` directory.
 
 #### **10. `utils/` (Pure Helper Logic)**
 
-* **Role:** Pure JavaScript/TypeScript helper functions without React dependencies (e.g., `formatCurrency()`, `formatDate()`, input validation regex schemas).
+- **Role:** Pure JavaScript/TypeScript helper functions without React dependencies (e.g., `formatCurrency()`, `formatDate()`, input validation regex schemas).
 
 ---
 
 ### **Key Architectural Principles to State in an Interview**
 
-1. **The Colocation Principle:** *"Code that changes together should live together."* Keep feature-specific logic inside the feature folder rather than forcing it into a global directory.
+1. **The Colocation Principle:** _"Code that changes together should live together."_ Keep feature-specific logic inside the feature folder rather than forcing it into a global directory.
 2. **Unidirectional Dependency Rule:** Dependencies must flow inward:
-`utils/components` $\rightarrow$ `features` $\rightarrow$ `pages` $\rightarrow$ `routes`
-*(A shared component in `components/` should never import code from a `feature/` folder).*
+   `utils/components` $\rightarrow$ `features` $\rightarrow$ `pages` $\rightarrow$ `routes`
+   _(A shared component in `components/` should never import code from a `feature/` folder)._
 3. **Barrel Exports (`index.ts`):** Each feature exposes a strict public API through an `index.ts` file, preventing outside files from deeply coupling to internal feature paths (e.g., `import { LoginForm } from 'features/auth'`).
 
 Show me a code implementation example of integrating Redux Toolkit or Zustand into a Feature-First React architecture.
@@ -141,7 +141,7 @@ export interface User {
   id: string;
   email: string;
   name: string;
-  role: 'admin' | 'user';
+  role: "admin" | "user";
 }
 
 export interface AuthState {
@@ -156,7 +156,6 @@ export interface LoginCredentials {
   email: string;
   pass: string;
 }
-
 ```
 
 ---
@@ -166,9 +165,9 @@ export interface LoginCredentials {
 ### 1. Feature Slice (`src/features/auth/store/authSlice.ts`)
 
 ```typescript
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { AuthState, User, LoginCredentials } from '../types';
-import { loginApi } from '../api/authApi';
+import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
+import { AuthState, User, LoginCredentials } from "../types";
+import { loginApi } from "../api/authApi";
 
 const initialState: AuthState = {
   user: null,
@@ -180,19 +179,21 @@ const initialState: AuthState = {
 
 // Async Thunk isolated within the feature
 export const loginUser = createAsyncThunk(
-  'auth/loginUser',
+  "auth/loginUser",
   async (credentials: LoginCredentials, { rejectWithValue }) => {
     try {
       const response = await loginApi(credentials);
       return response; // Expects { user, token }
     } catch (err: any) {
-      return rejectWithValue(err.response?.data?.message || 'Authentication failed');
+      return rejectWithValue(
+        err.response?.data?.message || "Authentication failed",
+      );
     }
-  }
+  },
 );
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     logout: (state) => {
@@ -211,12 +212,15 @@ const authSlice = createSlice({
         state.isLoading = true;
         state.error = null;
       })
-      .addCase(loginUser.fulfilled, (state, action: PayloadAction<{ user: User; token: string }>) => {
-        state.isLoading = false;
-        state.isAuthenticated = true;
-        state.user = action.payload.user;
-        state.token = action.payload.token;
-      })
+      .addCase(
+        loginUser.fulfilled,
+        (state, action: PayloadAction<{ user: User; token: string }>) => {
+          state.isLoading = false;
+          state.isAuthenticated = true;
+          state.user = action.payload.user;
+          state.token = action.payload.token;
+        },
+      )
       .addCase(loginUser.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload as string;
@@ -226,14 +230,13 @@ const authSlice = createSlice({
 
 export const { logout, clearAuthError } = authSlice.actions;
 export default authSlice.reducer;
-
 ```
 
 ### 2. Global Store Registration (`src/store/index.ts`)
 
 ```typescript
-import { configureStore } from '@reduxjs/toolkit';
-import authReducer from '@/features/auth/store/authSlice';
+import { configureStore } from "@reduxjs/toolkit";
+import authReducer from "@/features/auth/store/authSlice";
 
 export const store = configureStore({
   reducer: {
@@ -243,7 +246,6 @@ export const store = configureStore({
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
-
 ```
 
 ---
@@ -255,10 +257,10 @@ Zustand eliminates central store boilerplate by co-locating state and actions di
 ### Feature Store (`src/features/auth/store/useAuthStore.ts`)
 
 ```typescript
-import { create } from 'zustand';
-import { devtools, persist } from 'zustand/middleware';
-import { AuthState, User, LoginCredentials } from '../types';
-import { loginApi } from '../api/authApi';
+import { create } from "zustand";
+import { devtools, persist } from "zustand/middleware";
+import { AuthState, User, LoginCredentials } from "../types";
+import { loginApi } from "../api/authApi";
 
 interface AuthActions {
   login: (credentials: LoginCredentials) => Promise<void>;
@@ -281,22 +283,22 @@ export const useAuthStore = create<AuthStore>()(
 
         // Actions
         login: async (credentials) => {
-          set({ isLoading: true, error: null }, false, 'auth/loginPending');
+          set({ isLoading: true, error: null }, false, "auth/loginPending");
           try {
             const { user, token } = await loginApi(credentials);
             set(
               { user, token, isAuthenticated: true, isLoading: false },
               false,
-              'auth/loginSuccess'
+              "auth/loginSuccess",
             );
           } catch (err: any) {
             set(
               {
-                error: err.response?.data?.message || 'Authentication failed',
+                error: err.response?.data?.message || "Authentication failed",
                 isLoading: false,
               },
               false,
-              'auth/loginRejected'
+              "auth/loginRejected",
             );
           }
         },
@@ -305,19 +307,18 @@ export const useAuthStore = create<AuthStore>()(
           set(
             { user: null, token: null, isAuthenticated: false, error: null },
             false,
-            'auth/logout'
+            "auth/logout",
           ),
 
-        clearError: () => set({ error: null }, false, 'auth/clearError'),
+        clearError: () => set({ error: null }, false, "auth/clearError"),
       }),
       {
-        name: 'auth-storage', // LocalStorage persistence key
+        name: "auth-storage", // LocalStorage persistence key
         partialize: (state) => ({ token: state.token, user: state.user }), // Only persist session
-      }
-    )
-  )
+      },
+    ),
+  ),
 );
-
 ```
 
 ---
@@ -328,13 +329,12 @@ The feature exposes a clean public interface so external modules (`pages`, `rout
 
 ```typescript
 // Public UI exports
-export { LoginForm } from './components/LoginForm';
+export { LoginForm } from "./components/LoginForm";
 
 // Public Store & Types exports
-export { useAuthStore } from './store/useAuthStore'; // If using Zustand
-export { logout, loginUser } from './store/authSlice'; // If using Redux
-export type { User, AuthState } from './types';
-
+export { useAuthStore } from "./store/useAuthStore"; // If using Zustand
+export { logout, loginUser } from "./store/authSlice"; // If using Redux
+export type { User, AuthState } from "./types";
 ```
 
 ---
@@ -345,7 +345,7 @@ Here is how the UI component consumes state inside the feature:
 
 ### Using Zustand (Cleaner Selectors)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useAuthStore } from '../store/useAuthStore';
 
@@ -440,22 +440,21 @@ TanStack Query works exceptionally well with Feature-First architecture because 
 ### 1. Base API Client (`src/services/api/apiClient.ts`)
 
 ```typescript
-import axios from 'axios';
+import axios from "axios";
 
 export const apiClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'https://api.example.com',
-  headers: { 'Content-Type': 'application/json' },
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "https://api.example.com",
+  headers: { "Content-Type": "application/json" },
 });
 
 // Interceptor to inject bearer token dynamically
 apiClient.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
+  const token = localStorage.getItem("token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
 });
-
 ```
 
 ### 2. Feature Query & Mutation Hooks (`src/features/users/api/getUsers.ts`)
@@ -463,22 +462,27 @@ apiClient.interceptors.request.use((config) => {
 We use **Query Key Factories** to ensure query keys remain co-located, type-safe, and easy to invalidate.
 
 ```typescript
-import { queryOptions, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { apiClient } from '@/services/api/apiClient';
-import { User, UpdateUserData } from '../types';
+import {
+  queryOptions,
+  useQuery,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { apiClient } from "@/services/api/apiClient";
+import { User, UpdateUserData } from "../types";
 
 // 1. Feature Query Keys (Isolated to Users Domain)
 export const userKeys = {
-  all: ['users'] as const,
-  lists: () => [...userKeys.all, 'list'] as const,
+  all: ["users"] as const,
+  lists: () => [...userKeys.all, "list"] as const,
   list: (filters: string) => [...userKeys.lists(), { filters }] as const,
-  details: () => [...userKeys.all, 'detail'] as const,
+  details: () => [...userKeys.all, "detail"] as const,
   detail: (id: string) => [...userKeys.details(), id] as const,
 };
 
 // 2. Fetcher Function
 const fetchUsers = async (): Promise<User[]> => {
-  const { data } = await apiClient.get<User[]>('/users');
+  const { data } = await apiClient.get<User[]>("/users");
   return data;
 };
 
@@ -500,20 +504,25 @@ export const useUpdateUser = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ id, data }: { id: string; data: UpdateUserData }): Promise<User> => {
+    mutationFn: async ({
+      id,
+      data,
+    }: {
+      id: string;
+      data: UpdateUserData;
+    }): Promise<User> => {
       const response = await apiClient.patch<User>(`/users/${id}`, data);
       return response.data;
     },
     onSuccess: (updatedUser) => {
       // Invalidate the users list cache to trigger an automatic background refetch
       queryClient.invalidateQueries({ queryKey: userKeys.lists() });
-      
+
       // Optimistically or directly update specific detail cache
       queryClient.setQueryData(userKeys.detail(updatedUser.id), updatedUser);
     },
   });
 };
-
 ```
 
 ---
@@ -525,42 +534,42 @@ If your team uses Redux Toolkit, **RTK Query** provides automatic endpoint gener
 ### Feature API Endpoint Slice (`src/features/users/api/usersApiSlice.ts`)
 
 ```typescript
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { User, UpdateUserData } from '../types';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { User, UpdateUserData } from "../types";
 
 export const usersApiSlice = createApi({
-  reducerPath: 'usersApi',
+  reducerPath: "usersApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/v1/',
+    baseUrl: "/api/v1/",
     prepareHeaders: (headers) => {
-      const token = localStorage.getItem('token');
+      const token = localStorage.getItem("token");
       if (token) {
-        headers.set('authorization', `Bearer ${token}`);
+        headers.set("authorization", `Bearer ${token}`);
       }
       return headers;
     },
   }),
-  tagTypes: ['User'], // Used for automatic cache invalidation
+  tagTypes: ["User"], // Used for automatic cache invalidation
   endpoints: (builder) => ({
     getUsers: builder.query<User[], void>({
-      query: () => 'users',
+      query: () => "users",
       providesTags: (result) =>
         result
           ? [
-              ...result.map(({ id }) => ({ type: 'User' as const, id })),
-              { type: 'User', id: 'LIST' },
+              ...result.map(({ id }) => ({ type: "User" as const, id })),
+              { type: "User", id: "LIST" },
             ]
-          : [{ type: 'User', id: 'LIST' }],
+          : [{ type: "User", id: "LIST" }],
     }),
     updateUser: builder.mutation<User, { id: string; data: UpdateUserData }>({
       query: ({ id, data }) => ({
         url: `users/${id}`,
-        method: 'PATCH',
+        method: "PATCH",
         body: data,
       }),
       invalidatesTags: (result, error, { id }) => [
-        { type: 'User', id },
-        { type: 'User', id: 'LIST' },
+        { type: "User", id },
+        { type: "User", id: "LIST" },
       ],
     }),
   }),
@@ -568,7 +577,6 @@ export const usersApiSlice = createApi({
 
 // Auto-generated React hooks exposed by RTK Query
 export const { useGetUsersQuery, useUpdateUserMutation } = usersApiSlice;
-
 ```
 
 ---
@@ -577,7 +585,7 @@ export const { useGetUsersQuery, useUpdateUserMutation } = usersApiSlice;
 
 Here is how `src/features/users/components/UserList.tsx` consumes the server state:
 
-```tsx
+```js
 import React from 'react';
 import { useGetUsers, useUpdateUser } from '../api/getUsers'; // TanStack Query Hook
 
@@ -625,15 +633,15 @@ export const UserList: React.FC = () => {
 
 1. **Separation of Client vs. Server State:**
 
-> *"We keep client state (like active tabs or modal toggles) in Zustand/Redux, while server state (fetching, caching, and mutation lifecycle) is strictly handled by TanStack Query or RTK Query inside the feature's `api/` directory."*
+> _"We keep client state (like active tabs or modal toggles) in Zustand/Redux, while server state (fetching, caching, and mutation lifecycle) is strictly handled by TanStack Query or RTK Query inside the feature's `api/` directory."_
 
 1. **Cache Invalidation & Query Key Strategy:**
 
-> *"We structure query keys using factory patterns (`userKeys.list()`, `userKeys.detail(id)`). This guarantees type safety across the application and makes automated cache invalidation after mutations predictable and bug-free."*
+> _"We structure query keys using factory patterns (`userKeys.list()`, `userKeys.detail(id)`). This guarantees type safety across the application and makes automated cache invalidation after mutations predictable and bug-free."_
 
 1. **Performance Optimization:**
 
-> *"By using `staleTime` appropriately, TanStack Query prevents unnecessary network requests during route transitions, while `gcTime` handles background memory cleanup for unused feature data."*
+> _"By using `staleTime` appropriately, TanStack Query prevents unnecessary network requests during route transitions, while `gcTime` handles background memory cleanup for unused feature data."_
 
 Here is how **TanStack Query (React Query v5)** and **RTK Query** integrate into a **Feature-First React Architecture**.
 
@@ -671,22 +679,21 @@ TanStack Query works exceptionally well with Feature-First architecture because 
 ### 1. Base API Client (`src/services/api/apiClient.ts`)
 
 ```typescript
-import axios from 'axios';
+import axios from "axios";
 
 export const apiClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'https://api.example.com',
-  headers: { 'Content-Type': 'application/json' },
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "https://api.example.com",
+  headers: { "Content-Type": "application/json" },
 });
 
 // Interceptor to inject bearer token dynamically
 apiClient.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
+  const token = localStorage.getItem("token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
 });
-
 ```
 
 ### 2. Feature Query & Mutation Hooks (`src/features/users/api/getUsers.ts`)
@@ -694,22 +701,27 @@ apiClient.interceptors.request.use((config) => {
 We use **Query Key Factories** to ensure query keys remain co-located, type-safe, and easy to invalidate.
 
 ```typescript
-import { queryOptions, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { apiClient } from '@/services/api/apiClient';
-import { User, UpdateUserData } from '../types';
+import {
+  queryOptions,
+  useQuery,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { apiClient } from "@/services/api/apiClient";
+import { User, UpdateUserData } from "../types";
 
 // 1. Feature Query Keys (Isolated to Users Domain)
 export const userKeys = {
-  all: ['users'] as const,
-  lists: () => [...userKeys.all, 'list'] as const,
+  all: ["users"] as const,
+  lists: () => [...userKeys.all, "list"] as const,
   list: (filters: string) => [...userKeys.lists(), { filters }] as const,
-  details: () => [...userKeys.all, 'detail'] as const,
+  details: () => [...userKeys.all, "detail"] as const,
   detail: (id: string) => [...userKeys.details(), id] as const,
 };
 
 // 2. Fetcher Function
 const fetchUsers = async (): Promise<User[]> => {
-  const { data } = await apiClient.get<User[]>('/users');
+  const { data } = await apiClient.get<User[]>("/users");
   return data;
 };
 
@@ -731,20 +743,25 @@ export const useUpdateUser = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ id, data }: { id: string; data: UpdateUserData }): Promise<User> => {
+    mutationFn: async ({
+      id,
+      data,
+    }: {
+      id: string;
+      data: UpdateUserData;
+    }): Promise<User> => {
       const response = await apiClient.patch<User>(`/users/${id}`, data);
       return response.data;
     },
     onSuccess: (updatedUser) => {
       // Invalidate the users list cache to trigger an automatic background refetch
       queryClient.invalidateQueries({ queryKey: userKeys.lists() });
-      
+
       // Optimistically or directly update specific detail cache
       queryClient.setQueryData(userKeys.detail(updatedUser.id), updatedUser);
     },
   });
 };
-
 ```
 
 ---
@@ -756,42 +773,42 @@ If your team uses Redux Toolkit, **RTK Query** provides automatic endpoint gener
 ### Feature API Endpoint Slice (`src/features/users/api/usersApiSlice.ts`)
 
 ```typescript
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { User, UpdateUserData } from '../types';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { User, UpdateUserData } from "../types";
 
 export const usersApiSlice = createApi({
-  reducerPath: 'usersApi',
+  reducerPath: "usersApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api/v1/',
+    baseUrl: "/api/v1/",
     prepareHeaders: (headers) => {
-      const token = localStorage.getItem('token');
+      const token = localStorage.getItem("token");
       if (token) {
-        headers.set('authorization', `Bearer ${token}`);
+        headers.set("authorization", `Bearer ${token}`);
       }
       return headers;
     },
   }),
-  tagTypes: ['User'], // Used for automatic cache invalidation
+  tagTypes: ["User"], // Used for automatic cache invalidation
   endpoints: (builder) => ({
     getUsers: builder.query<User[], void>({
-      query: () => 'users',
+      query: () => "users",
       providesTags: (result) =>
         result
           ? [
-              ...result.map(({ id }) => ({ type: 'User' as const, id })),
-              { type: 'User', id: 'LIST' },
+              ...result.map(({ id }) => ({ type: "User" as const, id })),
+              { type: "User", id: "LIST" },
             ]
-          : [{ type: 'User', id: 'LIST' }],
+          : [{ type: "User", id: "LIST" }],
     }),
     updateUser: builder.mutation<User, { id: string; data: UpdateUserData }>({
       query: ({ id, data }) => ({
         url: `users/${id}`,
-        method: 'PATCH',
+        method: "PATCH",
         body: data,
       }),
       invalidatesTags: (result, error, { id }) => [
-        { type: 'User', id },
-        { type: 'User', id: 'LIST' },
+        { type: "User", id },
+        { type: "User", id: "LIST" },
       ],
     }),
   }),
@@ -799,7 +816,6 @@ export const usersApiSlice = createApi({
 
 // Auto-generated React hooks exposed by RTK Query
 export const { useGetUsersQuery, useUpdateUserMutation } = usersApiSlice;
-
 ```
 
 ---
@@ -808,7 +824,7 @@ export const { useGetUsersQuery, useUpdateUserMutation } = usersApiSlice;
 
 Here is how `src/features/users/components/UserList.tsx` consumes the server state:
 
-```tsx
+```js
 import React from 'react';
 import { useGetUsers, useUpdateUser } from '../api/getUsers'; // TanStack Query Hook
 
@@ -856,15 +872,15 @@ export const UserList: React.FC = () => {
 
 1. **Separation of Client vs. Server State:**
 
-> *"We keep client state (like active tabs or modal toggles) in Zustand/Redux, while server state (fetching, caching, and mutation lifecycle) is strictly handled by TanStack Query or RTK Query inside the feature's `api/` directory."*
+> _"We keep client state (like active tabs or modal toggles) in Zustand/Redux, while server state (fetching, caching, and mutation lifecycle) is strictly handled by TanStack Query or RTK Query inside the feature's `api/` directory."_
 
 1. **Cache Invalidation & Query Key Strategy:**
 
-> *"We structure query keys using factory patterns (`userKeys.list()`, `userKeys.detail(id)`). This guarantees type safety across the application and makes automated cache invalidation after mutations predictable and bug-free."*
+> _"We structure query keys using factory patterns (`userKeys.list()`, `userKeys.detail(id)`). This guarantees type safety across the application and makes automated cache invalidation after mutations predictable and bug-free."_
 
 1. **Performance Optimization:**
 
-> *"By using `staleTime` appropriately, TanStack Query prevents unnecessary network requests during route transitions, while `gcTime` handles background memory cleanup for unused feature data."*
+> _"By using `staleTime` appropriately, TanStack Query prevents unnecessary network requests during route transitions, while `gcTime` handles background memory cleanup for unused feature data."_
 
 Here is your System Design mock interview scenario for a **Lead / Senior Front-End Engineer**.
 
@@ -873,7 +889,7 @@ Here is your System Design mock interview scenario for a **Lead / Senior Front-E
 ### **Mock Interview Scenario**
 
 > **Interviewer:**
-> *"Let's design a high-scale, real-time **Enterprise Project & Resource Management Dashboard** (similar to Jira or Asana) from scratch.
+> \*"Let's design a high-scale, real-time **Enterprise Project & Resource Management Dashboard** (similar to Jira or Asana) from scratch.
 > The platform will be used by tens of thousands of enterprise employees concurrently. Key requirements include:
 >
 > 1. A complex interactive Kanban board / Gantt chart with drag-and-drop capabilities.
@@ -881,8 +897,7 @@ Here is your System Design mock interview scenario for a **Lead / Senior Front-E
 > 3. Granular Role-Based Access Control (RBAC).
 > 4. Fast initial page load (< 1.5s LCP) globally, even for users with massive project datasets.
 >
->
-> Walk me through your end-to-end front-end architecture. How would you structure the technology stack, application architecture, state management, real-time strategy, performance optimization, and security?"*
+> Walk me through your end-to-end front-end architecture. How would you structure the technology stack, application architecture, state management, real-time strategy, performance optimization, and security?"\*
 
 ---
 
@@ -926,8 +941,8 @@ my-enterprise-monorepo/
 
 ### Why pnpm + Turborepo?
 
-* **pnpm Workspaces:** Enforces strict dependency resolution. Undeclared transitive dependencies cannot be imported, preventing ghost dependencies across packages.
-* **Turborepo / Nx:** Provides remote caching and graph-aware build execution. If squad A makes a change to `apps/admin-portal`, CI skips rebuilding `packages/ui` if its inputs haven't changed.
+- **pnpm Workspaces:** Enforces strict dependency resolution. Undeclared transitive dependencies cannot be imported, preventing ghost dependencies across packages.
+- **Turborepo / Nx:** Provides remote caching and graph-aware build execution. If squad A makes a change to `apps/admin-portal`, CI skips rebuilding `packages/ui` if its inputs haven't changed.
 
 ---
 
@@ -966,12 +981,11 @@ Each feature module exposes an explicit `index.ts` barrel file. External modules
 
 ```typescript
 // src/features/kanban/index.ts (Public Interface)
-export { KanbanBoard } from './components/KanbanBoard';
-export { useKanbanStore } from './store/useKanbanStore';
-export type { KanbanCard, ColumnId } from './types';
+export { KanbanBoard } from "./components/KanbanBoard";
+export { useKanbanStore } from "./store/useKanbanStore";
+export type { KanbanCard, ColumnId } from "./types";
 
 // Internal components like CardModal or ColumnHeader are NOT exported here.
-
 ```
 
 ### B. Automated ESLint Boundary Rules (`eslint-plugin-boundaries` / `no-restricted-imports`)
@@ -981,41 +995,44 @@ We enforce path restriction rules at the linter level so pull requests fail auto
 ```javascript
 // .eslintrc.js
 module.exports = {
-  plugins: ['boundaries'],
+  plugins: ["boundaries"],
   rules: {
-    'boundaries/element-types': [
+    "boundaries/element-types": [
       2,
       {
-        default: 'disallow',
+        default: "disallow",
         rules: [
           // Features can only import from shared packages or their own folder
           {
-            from: ['feature'],
-            allow: ['shared', ['feature', { featureName: '${from.featureName}' }]],
+            from: ["feature"],
+            allow: [
+              "shared",
+              ["feature", { featureName: "${from.featureName}" }],
+            ],
           },
           // Shared components can NEVER import from features
           {
-            from: ['shared'],
-            allow: ['shared'],
+            from: ["shared"],
+            allow: ["shared"],
           },
         ],
       },
     ],
     // Block deep internal imports
-    'no-restricted-imports': [
-      'error',
+    "no-restricted-imports": [
+      "error",
       {
         patterns: [
           {
-            group: ['@/features/*/*/**'],
-            message: 'Deep imports are forbidden. Import from the feature index barrel file instead.',
+            group: ["@/features/*/*/**"],
+            message:
+              "Deep imports are forbidden. Import from the feature index barrel file instead.",
           },
         ],
       },
     ],
   },
 };
-
 ```
 
 ### C. TypeScript Path Aliases
@@ -1033,7 +1050,6 @@ We configure clean TS aliases in `tsconfig.json` to prevent relative path hell (
     }
   }
 }
-
 ```
 
 ---
@@ -1044,19 +1060,19 @@ In a large team setup, shared packages like the UI Design System or API SDK requ
 
 1. **Version Control Strategy:**
 
-* **Monorepo (Single Repository):** All internal packages use fixed versioning (`"workspace:*"` in `package.json`). Any update to `packages/ui` immediately propagates across all apps without publishing to a private npm registry.
-* **Changesets:** If shared packages are published externally for other teams, we use `@changesets/cli` to automate semantic versioning (SemVer) and changelog generation.
+- **Monorepo (Single Repository):** All internal packages use fixed versioning (`"workspace:*"` in `package.json`). Any update to `packages/ui` immediately propagates across all apps without publishing to a private npm registry.
+- **Changesets:** If shared packages are published externally for other teams, we use `@changesets/cli` to automate semantic versioning (SemVer) and changelog generation.
 
 1. **Decoupling Business Logic from Shared UI:**
 
-* `packages/ui` contains **strictly headless / unstyled / presentation components** (Button, Modal, Dropdown, Table). It has zero knowledge of API models, user session state, or business logic.
-* Business-specific UI compositions live inside `features/*`.
+- `packages/ui` contains **strictly headless / unstyled / presentation components** (Button, Modal, Dropdown, Table). It has zero knowledge of API models, user session state, or business logic.
+- Business-specific UI compositions live inside `features/*`.
 
 ---
 
 ### **How this answers the interviewer's prompt:**
 
-> *"By pairing a **Turborepo monorepo** with **Feature-First modularization**, we isolate domain logic into autonomous folders. We enforce explicit public APIs via `index.ts` files and lock down cross-feature coupling using **`eslint-plugin-boundaries`**. This guarantees that 20+ front-end developers can work concurrently without stepping on each other's toes or causing circular dependency bottlenecks."*
+> _"By pairing a **Turborepo monorepo** with **Feature-First modularization**, we isolate domain logic into autonomous folders. We enforce explicit public APIs via `index.ts` files and lock down cross-feature coupling using **`eslint-plugin-boundaries`**. This guarantees that 20+ front-end developers can work concurrently without stepping on each other's toes or causing circular dependency bottlenecks."_
 
 How you separate client state vs. server state, handle real-time sync (WebSockets / SSE), and manage dynamic cache invalidation
 
@@ -1091,17 +1107,17 @@ Mixing UI state with server data leads to stale UI, race conditions, and massive
 
 ### A. Client State Layer (Zustand / Atomic Stores)
 
-* **Tool:** **Zustand** (or **Jotai** for fine-grained atomic state).
-* **Responsibility:** Purely local UI state that does not persist on the backend (e.g., active filter panels, open modals, active view mode—List vs. Kanban vs. Gantt, or live drag coordinates during card dragging).
-* **Why not Redux for everything?** Client state requires light boilerplate and fast execution. Zustand’s atomic selectors ensure components only re-render when their specific slice changes, keeping frame rates at 60fps during UI interactions.
+- **Tool:** **Zustand** (or **Jotai** for fine-grained atomic state).
+- **Responsibility:** Purely local UI state that does not persist on the backend (e.g., active filter panels, open modals, active view mode—List vs. Kanban vs. Gantt, or live drag coordinates during card dragging).
+- **Why not Redux for everything?** Client state requires light boilerplate and fast execution. Zustand’s atomic selectors ensure components only re-render when their specific slice changes, keeping frame rates at 60fps during UI interactions.
 
 ### B. Server State Layer (TanStack Query v5)
 
-* **Tool:** **TanStack Query** (React Query).
-* **Responsibility:** Remote asynchronous state—fetching, caching, deduplicating, re-fetching, and background cache synchronization.
-* **Key Mechanisms:**
-* **Query Key Factories:** Standardized key paths like `['projects', projectId, 'kanban', { status }]`.
-* **Stale Time vs. GC Time:** Configured with a `staleTime: 30000` (30 seconds) and `gcTime: 10 * 60 * 1000` (10 minutes) to eliminate redundant network fetches while users switch back and forth between dashboard tabs.
+- **Tool:** **TanStack Query** (React Query).
+- **Responsibility:** Remote asynchronous state—fetching, caching, deduplicating, re-fetching, and background cache synchronization.
+- **Key Mechanisms:**
+- **Query Key Factories:** Standardized key paths like `['projects', projectId, 'kanban', { status }]`.
+- **Stale Time vs. GC Time:** Configured with a `staleTime: 30000` (30 seconds) and `gcTime: 10 * 60 * 1000` (10 minutes) to eliminate redundant network fetches while users switch back and forth between dashboard tabs.
 
 ---
 
@@ -1137,38 +1153,45 @@ Rather than storing WebSocket payload directly inside global React state, the We
 
 ```typescript
 // src/features/kanban/api/useKanbanSocketSync.ts
-import { useQueryClient } from '@tanstack/react-query';
-import { useEffect } from 'react';
-import { socket } from '@/services/socket';
-import { kanbanKeys } from './kanbanKeys';
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { socket } from "@/services/socket";
+import { kanbanKeys } from "./kanbanKeys";
 
 export const useKanbanSocketSync = (projectId: string) => {
   const queryClient = useQueryClient();
 
   useEffect(() => {
     socket.connect();
-    socket.emit('project:subscribe', { projectId });
+    socket.emit("project:subscribe", { projectId });
 
     // Event 1: Precise Cache Update (Patching)
-    socket.on('card:moved', (payload: { cardId: string; newColumnId: string; newIndex: number }) => {
-      queryClient.setQueryData(kanbanKeys.board(projectId), (oldData: BoardData | undefined) => {
-        if (!oldData) return oldData;
-        return updateCardPositionInCache(oldData, payload);
+    socket.on(
+      "card:moved",
+      (payload: { cardId: string; newColumnId: string; newIndex: number }) => {
+        queryClient.setQueryData(
+          kanbanKeys.board(projectId),
+          (oldData: BoardData | undefined) => {
+            if (!oldData) return oldData;
+            return updateCardPositionInCache(oldData, payload);
+          },
+        );
+      },
+    );
+
+    // Event 2: Coarse Cache Invalidation (Refetching)
+    socket.on("project:settingsUpdated", () => {
+      queryClient.invalidateQueries({
+        queryKey: kanbanKeys.project(projectId),
       });
     });
 
-    // Event 2: Coarse Cache Invalidation (Refetching)
-    socket.on('project:settingsUpdated', () => {
-      queryClient.invalidateQueries({ queryKey: kanbanKeys.project(projectId) });
-    });
-
     return () => {
-      socket.emit('project:unsubscribe', { projectId });
+      socket.emit("project:unsubscribe", { projectId });
       socket.disconnect();
     };
   }, [projectId, queryClient]);
 };
-
 ```
 
 ---
@@ -1194,9 +1217,9 @@ When a user updates an item (e.g., changes a card's priority or moves it across 
 
 ```typescript
 // src/features/kanban/api/useMoveCardMutation.ts
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { moveCardApi } from './kanbanApi';
-import { kanbanKeys } from './kanbanKeys';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { moveCardApi } from "./kanbanApi";
+import { kanbanKeys } from "./kanbanKeys";
 
 export const useMoveCardMutation = (projectId: string) => {
   const queryClient = useQueryClient();
@@ -1207,14 +1230,18 @@ export const useMoveCardMutation = (projectId: string) => {
     // 1. Triggered immediately before network call
     onMutate: async (newCardPosition) => {
       // Cancel outgoing refetches so they don't overwrite our optimistic update
-      await queryClient.cancelQueries({ queryKey: kanbanKeys.board(projectId) });
+      await queryClient.cancelQueries({
+        queryKey: kanbanKeys.board(projectId),
+      });
 
       // Snapshot the previous cache value for rollback
-      const previousBoard = queryClient.getQueryData<BoardData>(kanbanKeys.board(projectId));
+      const previousBoard = queryClient.getQueryData<BoardData>(
+        kanbanKeys.board(projectId),
+      );
 
       // Optimistically update the cache
       queryClient.setQueryData(kanbanKeys.board(projectId), (old) =>
-        applyOptimisticMove(old, newCardPosition)
+        applyOptimisticMove(old, newCardPosition),
       );
 
       // Return context containing snapshot
@@ -1224,9 +1251,12 @@ export const useMoveCardMutation = (projectId: string) => {
     // 2. If the API request fails, rollback to previous snapshot
     onError: (err, newCardPosition, context) => {
       if (context?.previousBoard) {
-        queryClient.setQueryData(kanbanKeys.board(projectId), context.previousBoard);
+        queryClient.setQueryData(
+          kanbanKeys.board(projectId),
+          context.previousBoard,
+        );
       }
-      showToast({ title: 'Move failed', type: 'error' });
+      showToast({ title: "Move failed", type: "error" });
     },
 
     // 3. Always refetch in background after error or success to ensure 100% server sync
@@ -1235,7 +1265,6 @@ export const useMoveCardMutation = (projectId: string) => {
     },
   });
 };
-
 ```
 
 ### B. Smart Cache Invalidation Strategies
@@ -1244,21 +1273,21 @@ To prevent triggering massive API refetch cascades that crush the backend:
 
 1. **Targeted Invalidation via Query Key Hierarchy:**
 
-* Invalidate strictly `['projects', id, 'kanban']` rather than globally invalidating `['projects']`.
+- Invalidate strictly `['projects', id, 'kanban']` rather than globally invalidating `['projects']`.
 
 1. **Debounced Socket Refreshing:**
 
-* If 50 users are editing a board concurrently, we wrap incoming WebSocket invalidation events in a `debounce` or `throttle` (e.g., max 1 refetch per 2 seconds per query key).
+- If 50 users are editing a board concurrently, we wrap incoming WebSocket invalidation events in a `debounce` or `throttle` (e.g., max 1 refetch per 2 seconds per query key).
 
 1. **Structured Mutation Tags (Exact match):**
 
-* Use `{ exact: true }` during invalidation calls to avoid accidentally wiping out unrelated child query caches.
+- Use `{ exact: true }` during invalidation calls to avoid accidentally wiping out unrelated child query caches.
 
 ---
 
 ### **How to deliver this in the interview:**
 
-> *"I separate client state (managed locally by **Zustand** for zero-latency UI interactions) from server state (managed by **TanStack Query** for caching and deduplication). For collaboration, I ingest real-time events via **WebSockets/SSE**, directly patching or invalidating the TanStack Query cache. To make the board feel instantaneous, all mutations execute **optimistic updates with snapshot rollbacks**, ensuring a resilient 0ms perception of speed even under unstable network conditions."*
+> _"I separate client state (managed locally by **Zustand** for zero-latency UI interactions) from server state (managed by **TanStack Query** for caching and deduplication). For collaboration, I ingest real-time events via **WebSockets/SSE**, directly patching or invalidating the TanStack Query cache. To make the board feel instantaneous, all mutations execute **optimistic updates with snapshot rollbacks**, ensuring a resilient 0ms perception of speed even under unstable network conditions."_
 
 Performance & Optimization (Virtualization for massive DOM trees, bundle management, and Core Web Vitals).
 
@@ -1291,12 +1320,12 @@ Rendering 5,000+ DOM nodes causes severe main-thread lag, high memory consumptio
 
 ### A. Dynamic Windowing Engine
 
-* **Tool:** **`@tanstack/react-virtual`** (or `react-window`).
-* **Implementation:**
-* **2D Windowing for Gantt Charts:** Virtualizing both horizontal time tracks (X-axis) and vertical task rows (Y-axis) simultaneously.
-* **Dynamic Height Measurement:** Task descriptions or card tags vary in length. `@tanstack/react-virtual` dynamically calculates heights on the fly using `measureElement` rather than forcing fixed heights.
+- **Tool:** **`@tanstack/react-virtual`** (or `react-window`).
+- **Implementation:**
+- **2D Windowing for Gantt Charts:** Virtualizing both horizontal time tracks (X-axis) and vertical task rows (Y-axis) simultaneously.
+- **Dynamic Height Measurement:** Task descriptions or card tags vary in length. `@tanstack/react-virtual` dynamically calculates heights on the fly using `measureElement` rather than forcing fixed heights.
 
-```tsx
+```js
 // src/features/kanban/components/VirtualColumn.tsx
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useRef } from 'react';
@@ -1344,8 +1373,8 @@ export const VirtualColumn = ({ tasks }: { tasks: Task[] }) => {
 
 ### B. Drag-and-Drop (DnD) Virtualization Safety
 
-* **Challenge:** Dragging an item outside the virtual window unmounts it from the DOM, breaking native drag states.
-* **Solution:** Integrate `@hello-pangea/dnd` (or `@dnd-kit`) with virtual lists by freezing virtualizer layout calculations during an active drag, maintaining DOM stability while dragging cards between columns.
+- **Challenge:** Dragging an item outside the virtual window unmounts it from the DOM, breaking native drag states.
+- **Solution:** Integrate `@hello-pangea/dnd` (or `@dnd-kit`) with virtual lists by freezing virtualizer layout calculations during an active drag, maintaining DOM stability while dragging cards between columns.
 
 ---
 
@@ -1393,9 +1422,9 @@ const RichTextEditor = dynamic(
 
 ### B. Dependency Optimization & Tree-Shaking
 
-* **Barrel File Elimination:** Instead of importing monolithic barrel packages (`import { Button } from 'lucide-react'`), configure Next.js `optimizePackageImports` in `next.config.js` to ensure the bundler tree-shakes unused icons/components.
-* **Moment.js/Lodash Audit:** Replace heavy legacy utilities with `date-fns` and native JS ES2024 methods (`Array.prototype.groupBy`, `structuredClone`).
-* **Bundle Analysis Gatekeeping:** Integrate `@next/bundle-analyzer` into the CI/CD pipeline. Build failures trigger if the main thread entry point exceeds a strict **150 KB gzipped threshold**.
+- **Barrel File Elimination:** Instead of importing monolithic barrel packages (`import { Button } from 'lucide-react'`), configure Next.js `optimizePackageImports` in `next.config.js` to ensure the bundler tree-shakes unused icons/components.
+- **Moment.js/Lodash Audit:** Replace heavy legacy utilities with `date-fns` and native JS ES2024 methods (`Array.prototype.groupBy`, `structuredClone`).
+- **Bundle Analysis Gatekeeping:** Integrate `@next/bundle-analyzer` into the CI/CD pipeline. Build failures trigger if the main thread entry point exceeds a strict **150 KB gzipped threshold**.
 
 ---
 
@@ -1403,17 +1432,17 @@ const RichTextEditor = dynamic(
 
 | CWV Metric                           | Target   | Bottleneck in Enterprise Dashboards                                 | Architectural Solution                                               |
 | ------------------------------------ | -------- | ------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| **LCP** *(Largest Contentful Paint)* | `< 1.2s` | Large initial dashboard data payload & unoptimized layout rendering | • Render static shell via Next.js React Server Components (RSC).<br> |
+| **LCP** _(Largest Contentful Paint)_ | `< 1.2s` | Large initial dashboard data payload & unoptimized layout rendering | • Render static shell via Next.js React Server Components (RSC).<br> |
 
 <br>• Stream data via `Suspense` boundaries.<br>
 
 <br>• Preconnect API origins (`<link rel="preconnect">`). |
-| **INP** *(Interaction to Next Paint)* | `< 100ms` | Main-thread blocking during complex board re-renders or sorting | • Offload data processing to **Web Workers**.<br>
+| **INP** _(Interaction to Next Paint)_ | `< 100ms` | Main-thread blocking during complex board re-renders or sorting | • Offload data processing to **Web Workers**.<br>
 
 <br>• Defer low-priority state updates with `startTransition`.<br>
 
 <br>• Atomic state selectors via Zustand. |
-| **CLS** *(Cumulative Layout Shift)* | `0.00` | Dynamic widgets, charts, and skeleton layout jumps | • Reserve explicit aspect-ratio dimensions on virtualized lists.<br>
+| **CLS** _(Cumulative Layout Shift)_ | `0.00` | Dynamic widgets, charts, and skeleton layout jumps | • Reserve explicit aspect-ratio dimensions on virtualized lists.<br>
 
 <br>• Self-host fonts via `next/font`.<br>
 
@@ -1429,7 +1458,7 @@ Sorting, filtering, or processing thousands of Gantt chart dependencies directly
 
 ```typescript
 // src/features/gantt/workers/ganttDataWorker.ts
-import * as Comlink from 'comlink';
+import * as Comlink from "comlink";
 
 export const ganttWorker = {
   calculateCriticalPath: (tasks: Task[], dependencies: Dependency[]) => {
@@ -1439,31 +1468,29 @@ export const ganttWorker = {
 };
 
 Comlink.expose(ganttWorker);
-
 ```
 
 ### B. Concurrent React (`useTransition` & `useDeferredValue`)
 
 To prevent keyboard input lag when a user types into a instant-search filter across 2,000 tasks:
 
-```tsx
+```js
 // Interruptible UI updates keep typing smooth
-const [filterText, setFilterText] = useState('');
+const [filterText, setFilterText] = useState("");
 const deferredFilterText = useDeferredValue(filterText); // Non-blocking filter pass
 
 const filteredTasks = useMemo(() => {
   return tasks.filter((t) => t.title.includes(deferredFilterText));
 }, [tasks, deferredFilterText]);
-
 ```
 
 ---
 
 ### **How to deliver this in the interview:**
 
-> *"To handle massive enterprise datasets, I apply a three-pillar performance strategy: First, **Viewport Virtualization** via `@tanstack/react-virtual` ensures we only render what's visible, keeping DOM nodes low even with 10,000+ items. Second, **Multi-Layer Code-Splitting** keeps initial bundles under 150 KB, dynamically importing heavy components like rich-text editors or charts on demand. Finally, to achieve **sub-100ms INP**, I offload intensive tasks like Gantt critical-path calculations to **Web Workers**, using React Concurrent features (`useTransition`, `useDeferredValue`) so typing and interactions never feel laggy."*
+> _"To handle massive enterprise datasets, I apply a three-pillar performance strategy: First, **Viewport Virtualization** via `@tanstack/react-virtual` ensures we only render what's visible, keeping DOM nodes low even with 10,000+ items. Second, **Multi-Layer Code-Splitting** keeps initial bundles under 150 KB, dynamically importing heavy components like rich-text editors or charts on demand. Finally, to achieve **sub-100ms INP**, I offload intensive tasks like Gantt critical-path calculations to **Web Workers**, using React Concurrent features (`useTransition`, `useDeferredValue`) so typing and interactions never feel laggy."_
 >
-Security & Resiliency (Auth, RBAC, PWA/Offline, Error Boundaries)?
+> Security & Resiliency (Auth, RBAC, PWA/Offline, Error Boundaries)?
 
 Here is the final piece of the architecture, focusing on **Security, Authorization, Resiliency, and Fault Tolerance**.
 
@@ -1501,7 +1528,7 @@ When an access token expires mid-session, concurrent API requests must be queued
 
 ```typescript
 // src/services/api/apiClient.ts
-import axios from 'axios';
+import axios from "axios";
 
 export const apiClient = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
@@ -1509,7 +1536,10 @@ export const apiClient = axios.create({
 });
 
 let isRefreshing = false;
-let failedQueue: Array<{ resolve: (token: string) => void; reject: (err: any) => void }> = [];
+let failedQueue: Array<{
+  resolve: (token: string) => void;
+  reject: (err: any) => void;
+}> = [];
 
 const processQueue = (error: any, token: string | null = null) => {
   failedQueue.forEach((prom) => {
@@ -1541,7 +1571,11 @@ apiClient.interceptors.response.use(
 
       try {
         // BFF Endpoint that reads the HttpOnly Cookie and returns a new Access Token
-        const { data } = await axios.post('/api/auth/refresh', {}, { withCredentials: true });
+        const { data } = await axios.post(
+          "/api/auth/refresh",
+          {},
+          { withCredentials: true },
+        );
         const newAccessToken = data.accessToken;
 
         // Update in-memory token state
@@ -1554,7 +1588,7 @@ apiClient.interceptors.response.use(
       } catch (refreshError) {
         processQueue(refreshError, null);
         // Force session termination and redirect to login
-        window.location.href = '/login?session_expired=true';
+        window.location.href = "/login?session_expired=true";
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
@@ -1562,16 +1596,15 @@ apiClient.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
-
 ```
 
 ---
 
 ## 2. Fine-Grained Role-Based Access Control (RBAC) & ABAC
 
-Enterprise platforms require both **Role-Based (RBAC)** (e.g., `Admin`, `ProjectManager`, `Viewer`) and **Attribute-Based (ABAC)** controls (e.g., *"Users can edit tasks ONLY if they are the assigned author or if the project status is Active"*).
+Enterprise platforms require both **Role-Based (RBAC)** (e.g., `Admin`, `ProjectManager`, `Viewer`) and **Attribute-Based (ABAC)** controls (e.g., _"Users can edit tasks ONLY if they are the assigned author or if the project status is Active"_).
 
 ### A. CASL-Based Declarative Permission Engine
 
@@ -1579,51 +1612,53 @@ We use `@casl/react` to centralize permission logic cleanly across components an
 
 ```typescript
 // src/services/auth/permissions.ts
-import { AbilityBuilder, createMongoAbility } from '@casl/ability';
-import { User } from '@/features/auth/types';
+import { AbilityBuilder, createMongoAbility } from "@casl/ability";
+import { User } from "@/features/auth/types";
 
-export type Actions = 'create' | 'read' | 'update' | 'delete' | 'manage';
-export type Subjects = 'Task' | 'Project' | 'User' | 'all';
+export type Actions = "create" | "read" | "update" | "delete" | "manage";
+export type Subjects = "Task" | "Project" | "User" | "all";
 
 export const defineAbilityFor = (user: User) => {
   const { can, cannot, build } = new AbilityBuilder(createMongoAbility);
 
-  if (user.role === 'admin') {
-    can('manage', 'all'); // Admin can do everything
-  } else if (user.role === 'project_manager') {
-    can('create', 'Task');
-    can('update', 'Task');
-    can('read', 'Project');
+  if (user.role === "admin") {
+    can("manage", "all"); // Admin can do everything
+  } else if (user.role === "project_manager") {
+    can("create", "Task");
+    can("update", "Task");
+    can("read", "Project");
   } else {
     // Standard User (ABAC Rule)
-    can('read', 'Task');
-    can('update', 'Task', { assigneeId: user.id }); // Can only update assigned tasks
-    cannot('delete', 'Task');
+    can("read", "Task");
+    can("update", "Task", { assigneeId: user.id }); // Can only update assigned tasks
+    cannot("delete", "Task");
   }
 
   return build();
 };
-
 ```
 
 ### B. Declarative Authorization Wrapper Component
 
-```tsx
+```js
 // src/shared/components/Can.tsx
-import { createContextualCan } from '@casl/react';
-import { AbilityContext } from '@/services/auth/AbilityContext';
+import { createContextualCan } from "@casl/react";
+import { AbilityContext } from "@/services/auth/AbilityContext";
 
 export const Can = createContextualCan(AbilityContext.Consumer);
 
 // Usage inside Kanban Card Component:
 <Can I="delete" a="Task" passThrough>
   {(allowed) => (
-    <button disabled={!allowed} onClick={handleDelete} className={allowed ? 'text-red-500' : 'opacity-30'}>
+    <button
+      disabled={!allowed}
+      onClick={handleDelete}
+      className={allowed ? "text-red-500" : "opacity-30"}
+    >
       Delete Task
     </button>
   )}
-</Can>
-
+</Can>;
 ```
 
 ---
@@ -1653,9 +1688,9 @@ Enterprise users in high-scale environments face intermittent network connectivi
 
 ### A. Workbox Caching Rules
 
-* **Static Assets (JS/CSS/Fonts):** `CacheFirst` strategy with long-term expiration hashes.
-* **Navigation Shell (HTML):** `StaleWhileRevalidate` strategy to load instantly while checking for updates in the background.
-* **API Data Queries:** `NetworkFirst` with a 3-second timeout falling back to cached IndexedDB response.
+- **Static Assets (JS/CSS/Fonts):** `CacheFirst` strategy with long-term expiration hashes.
+- **Navigation Shell (HTML):** `StaleWhileRevalidate` strategy to load instantly while checking for updates in the background.
+- **API Data Queries:** `NetworkFirst` with a 3-second timeout falling back to cached IndexedDB response.
 
 ### B. Offline Queue & Background Synchronization
 
@@ -1686,7 +1721,7 @@ A single JavaScript error in a widget must **never** crash the entire applicatio
 
 ### Widget-Level Granular Error Boundary
 
-```tsx
+```js
 // src/shared/components/ErrorBoundary.tsx
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { Sentry } from '@/services/monitoring/sentry';
@@ -1746,11 +1781,9 @@ export class ErrorBoundary extends Component<Props, State> {
 
 ## Complete System Architecture Summary (Closing Pitch)
 
-> *"To summarize our end-to-end Front-End System Architecture:*
+> _"To summarize our end-to-end Front-End System Architecture:_
 >
 > 1. **Modularity & Governance:** Powered by a **Turborepo monorepo** with a **Feature-First folder structure**. Boundary rules are strictly enforced using ESLint and public `index.ts` barrel files.
 > 2. **State & Real-Time Data:** Cleanly splits **Zustand (Client State)** and **TanStack Query (Server State)**, synchronized live via **WebSockets/SSE** with 0ms **optimistic updates and rollback snapshots**.
 > 3. **Performance Engine:** Uses **`@tanstack/react-virtual`** for dynamic 2D/1D list windowing, keeps initial bundles under **150 KB** via route and feature code-splitting, and offloads heavy graph calculations to **Web Workers**.
-> 4. **Security & Resiliency:** Protects session security with **short-lived in-memory access tokens** paired with **`HttpOnly` refresh cookies**, enforces fine-grained **CASL RBAC/ABAC rules**, enables **PWA offline mutation queuing**, and isolates component failures using **nested Error Boundaries**."*
->
->
+> 4. **Security & Resiliency:** Protects session security with **short-lived in-memory access tokens** paired with **`HttpOnly` refresh cookies**, enforces fine-grained **CASL RBAC/ABAC rules**, enables **PWA offline mutation queuing**, and isolates component failures using **nested Error Boundaries**."\*

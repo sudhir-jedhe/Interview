@@ -43,12 +43,12 @@ The dependency array (`[]`) passed to `useEffect` controls when the side effect 
 | -------------------------------------- | ----------------------------------------------- | ------------------------------------------------------ |
 | **Mounting** (Run once on load)        | `useEffect(() => { ... }, [])`                  | Empty array `[]`: Runs once after initial DOM render.  |
 | **Updating** (Run on specific changes) | `useEffect(() => { ... }, [val1, val2])`        | Runs after mount AND when `val1` or `val2` changes.    |
-| **Every Render** (No array)            | `useEffect(() => { ... })`                      | Runs after *every* single render (rarely recommended). |
+| **Every Render** (No array)            | `useEffect(() => { ... })`                      | Runs after _every_ single render (rarely recommended). |
 | **Unmounting** (Cleanup)               | `useEffect(() => { return () => { ... } }, [])` | Returned function executes when component unmounts.    |
 
 ### Code Example: Complete Hook Lifecycle
 
-```tsx
+```js
 import React, { useState, useEffect, useLayoutEffect } from 'react';
 
 export function UserProfile({ userId }: { userId: string }) {
@@ -109,8 +109,8 @@ Although function components are standard in modern development, understanding c
 
 ### Error Handling Phase (Error Boundaries)
 
-* **`static getDerivedStateFromError(error)`:** Updates state to render fallback UI when a child component throws an error.
-* **`componentDidCatch(error, info)`:** Logs error information to an external monitoring service (e.g., Sentry).
+- **`static getDerivedStateFromError(error)`:** Updates state to render fallback UI when a child component throws an error.
+- **`componentDidCatch(error, info)`:** Logs error information to an external monitoring service (e.g., Sentry).
 
 ---
 
@@ -123,7 +123,7 @@ Although function components are standard in modern development, understanding c
 | `componentWillUnmount`    | `useEffect(() => { return () => { ... } }, [])`          |
 | `shouldComponentUpdate`   | `React.memo(Component, arePropsEqual)`                   |
 | `getSnapshotBeforeUpdate` | Custom ref measurement inside `useLayoutEffect`          |
-| `componentDidCatch`       | *No hook equivalent yet* (Must use Class Error Boundary) |
+| `componentDidCatch`       | _No hook equivalent yet_ (Must use Class Error Boundary) |
 
 ---
 

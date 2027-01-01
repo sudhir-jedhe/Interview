@@ -11,25 +11,25 @@ In this approach, you directly check for the operations (`$push`, `$set`, `$merg
  */
 function update(data, command) {
   if ("$push" in command) {
-    const val = command['$push'];
+    const val = command["$push"];
     return [...data, ...(Array.isArray(val) ? val : [val])];
   }
 
   if ("$set" in command) {
-    return command['$set']; // Set to a new value
+    return command["$set"]; // Set to a new value
   }
 
-  if ('$apply' in command) {
-    return command['$apply'](data); // Apply a custom function
+  if ("$apply" in command) {
+    return command["$apply"](data); // Apply a custom function
   }
 
   if ("$merge" in command) {
-    if (typeof data !== 'object' || data === null) {
-      throw Error('Data is not an object');
+    if (typeof data !== "object" || data === null) {
+      throw Error("Data is not an object");
     }
     return {
       ...data,
-      ...command['$merge'], // Merge objects
+      ...command["$merge"], // Merge objects
     };
   }
 
@@ -95,7 +95,6 @@ const original = { a: [1, 2] };
 update(original, { a: { $push: [3] } });
 
 console.log(original.a); // [1, 2, 3] -> ORIGINAL WAS MUTATED!
-
 ```
 
 #### 2. Approach 3 $push Parameter Format
@@ -105,9 +104,8 @@ In the standard `immutability-helper` spec, `$push` expects an **Array of elemen
 In Approach 3's `$push` check:
 
 ```javascript
-const val = command['$push'];
+const val = command["$push"];
 return [...data, ...(Array.isArray(val) ? val : [val])];
-
 ```
 
 While wrapping non-arrays in `[val]` handles bad inputs gracefully, standard spec dictates throwing a `TypeError` if `$push` is passed a non-array or applied to a non-array `data` target.
@@ -130,36 +128,36 @@ Approach 3 (Direct Command Handling) is the cleanest, most efficient, and purely
  */
 function update(data, command) {
   // 1. $push: Appends an array of items to a target array
-  if ('$push' in command) {
+  if ("$push" in command) {
     if (!Array.isArray(data)) {
-      throw new Error('update(): $push target must be an Array');
+      throw new Error("update(): $push target must be an Array");
     }
     if (!Array.isArray(command.$push)) {
-      throw new Error('update(): $push command value must be an Array');
+      throw new Error("update(): $push command value must be an Array");
     }
     return [...data, ...command.$push];
   }
 
   // 2. $set: Replaces the target value completely
-  if ('$set' in command) {
+  if ("$set" in command) {
     return command.$set;
   }
 
   // 3. $apply: Passes current target to a transformer function
-  if ('$apply' in command) {
-    if (typeof command.$apply !== 'function') {
-      throw new Error('update(): $apply command value must be a function');
+  if ("$apply" in command) {
+    if (typeof command.$apply !== "function") {
+      throw new Error("update(): $apply command value must be a function");
     }
     return command.$apply(data);
   }
 
   // 4. $merge: Shallow merges properties into a target object
-  if ('$merge' in command) {
-    if (typeof data !== 'object' || data === null || Array.isArray(data)) {
-      throw new Error('update(): $merge target must be a plain object');
+  if ("$merge" in command) {
+    if (typeof data !== "object" || data === null || Array.isArray(data)) {
+      throw new Error("update(): $merge target must be a plain object");
     }
-    if (typeof command.$merge !== 'object' || command.$merge === null) {
-      throw new Error('update(): $merge command value must be an object');
+    if (typeof command.$merge !== "object" || command.$merge === null) {
+      throw new Error("update(): $merge command value must be an object");
     }
     return { ...data, ...command.$merge };
   }
@@ -173,7 +171,6 @@ function update(data, command) {
 
   return result;
 }
-
 ```
 
 ---
@@ -190,14 +187,13 @@ While custom `update()` helpers are great for lightweight utilities, modern Java
 
 ```javascript
 // Modern Alternative: Immer draft syntax vs Custom update command syntax
-import { produce } from 'immer';
+import { produce } from "immer";
 
 // Immer style (Readable mutative code on draft):
-const nextState = produce(baseState, draft => {
+const nextState = produce(baseState, (draft) => {
   draft.a.b.c = 3;
   draft.items.push(4);
 });
-
 ```
 
 ---
@@ -213,12 +209,11 @@ It achieves this through a pattern known as **Copy-on-Write (CoW)** powered by *
 When you execute Immer's core function:
 
 ```javascript
-import { produce } from 'immer';
+import { produce } from "immer";
 
 const nextState = produce(baseState, (draft) => {
   draft.user.age = 31;
 });
-
 ```
 
 Immer executes this process across three main phases:
@@ -243,14 +238,13 @@ Immer attaches a secret `State` record object to every proxied node. When you ac
 ```javascript
 // Conceptual simplified structure of Immer's internal State record:
 const store = {
-  base: originalObject,    // Original input state
-  copy: null,              // Shallow copy created ONLY upon first mutation
-  draft: proxyInstance,    // The ES6 Proxy given to the recipe
-  modified: false,         // Flag tracking if this node was mutated
-  assigned: {},            // Tracks specific property assignments
-  parent: parentState      // Pointer to parent node
+  base: originalObject, // Original input state
+  copy: null, // Shallow copy created ONLY upon first mutation
+  draft: proxyInstance, // The ES6 Proxy given to the recipe
+  modified: false, // Flag tracking if this node was mutated
+  assigned: {}, // Tracks specific property assignments
+  parent: parentState, // Pointer to parent node
 };
-
 ```
 
 ---
@@ -279,7 +273,6 @@ function getTrap(target, propKey) {
 
   return value;
 }
-
 ```
 
 ---
@@ -302,7 +295,9 @@ function setTrap(target, propKey, newValue) {
     // 1. Mark node and bubble to parents
     markChanged(state);
     // 2. Perform shallow copy of base
-    state.copy = Array.isArray(state.base) ? [...state.base] : { ...state.base };
+    state.copy = Array.isArray(state.base)
+      ? [...state.base]
+      : { ...state.base };
   }
 
   // 3. Perform mutation on the shallow copy
@@ -320,7 +315,6 @@ function markChanged(state) {
     }
   }
 }
-
 ```
 
 ---
@@ -349,7 +343,6 @@ function finalize(state) {
 
   return state.copy;
 }
-
 ```
 
 ---
@@ -428,32 +421,30 @@ Because structural sharing guarantees that unmodified branches keep their exact 
 ```javascript
 // Shallow check executed by React.memo, useMemo, or Redux selectors:
 if (prevProps.user === nextProps.user) {
-  // FAST BAIL OUT! 
+  // FAST BAIL OUT!
   // Same reference -> React skips rendering <UserProfile /> and all its child components!
 }
-
 ```
 
 #### B. Concrete Code Example
 
-```jsx
+```js
 // Initial State v1
 const stateV1 = {
   user: { name: "Alice", avatar: "alice.png" },
-  notifications: { email: true, sms: false }
+  notifications: { email: true, sms: false },
 };
 
 // Updating notifications using structural sharing
 const stateV2 = {
   ...stateV1,
-  notifications: { ...stateV1.notifications, sms: true }
+  notifications: { ...stateV1.notifications, sms: true },
 };
 
 // --- React Evaluation ---
-console.log(stateV1 === stateV2);                   // false (Root re-renders)
+console.log(stateV1 === stateV2); // false (Root re-renders)
 console.log(stateV1.notifications === stateV2.notifications); // false (Notifications UI re-renders)
-console.log(stateV1.user === stateV2.user);         // true! (UserProfile SKIPS re-render)
-
+console.log(stateV1.user === stateV2.user); // true! (UserProfile SKIPS re-render)
 ```
 
 Because `stateV1.user === stateV2.user` evaluates to `true`, any component subscribed strictly to `user` (e.g., `<UserProfile user="{state.user}"/>`) skips DOM diffing and execution entirely.

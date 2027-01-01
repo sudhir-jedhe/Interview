@@ -8,30 +8,29 @@ Configure the remote with an `external` function that resolves at runtime:
 
 ```typescript
 // host/vite.config.ts
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import federation from '@originjs/vite-plugin-federation';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import federation from "@originjs/vite-plugin-federation";
 
 export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: 'host_app',
+      name: "host_app",
       remotes: {
         // Define dynamic remote via function/external definition
         remoteApp: {
           external: `Promise.resolve(window.__RUNTIME_CONFIG__?.REMOTE_APP_URL || 'http://localhost:5001/assets/remoteEntry.js')`,
-          externalType: 'promise',
+          externalType: "promise",
         },
       },
-      shared: ['react', 'react-dom'],
+      shared: ["react", "react-dom"],
     }),
   ],
   build: {
-    target: 'esnext',
+    target: "esnext",
   },
 });
-
 ```
 
 #### 2. Inject Runtime Configuration Before App Boot (`host/index.html`)
@@ -46,13 +45,14 @@ Inject the configuration before the JavaScript bundle runs (e.g., via server-sid
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dynamic Host App</title>
-    
+
     <!-- Runtime Environment Injection (Can be changed per environment: dev/stage/prod) -->
     <script>
       window.__RUNTIME_CONFIG__ = {
-        REMOTE_APP_URL: window.location.hostname === 'localhost' 
-          ? 'http://localhost:5001/assets/remoteEntry.js'
-          : 'https://cdn.production.example.com/remotes/billing/remoteEntry.js'
+        REMOTE_APP_URL:
+          window.location.hostname === "localhost"
+            ? "http://localhost:5001/assets/remoteEntry.js"
+            : "https://cdn.production.example.com/remotes/billing/remoteEntry.js",
       };
     </script>
   </head>
@@ -61,19 +61,18 @@ Inject the configuration before the JavaScript bundle runs (e.g., via server-sid
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
 ```
 
 #### 3. Consume in Host Component
 
 Now import using the standard dynamic import syntax:
 
-```tsx
+```js
 // host/src/App.tsx
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy } from "react";
 
 // Resolved dynamically using window.__RUNTIME_CONFIG__.REMOTE_APP_URL
-const RemoteButton = lazy(() => import('remoteApp/Button'));
+const RemoteButton = lazy(() => import("remoteApp/Button"));
 
 export function App() {
   return (
@@ -87,8 +86,6 @@ export function App() {
 }
 
 export default App;
-
 ```
 
 ---
-

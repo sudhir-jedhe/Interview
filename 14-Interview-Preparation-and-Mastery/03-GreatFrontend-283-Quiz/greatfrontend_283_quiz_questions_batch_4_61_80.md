@@ -10,21 +10,21 @@ This file covers quiz questions **61 to 80** with detailed explanations, compari
 
 **Advantages:**
 
-* **Better User Experience:** Updates only the parts of the page that change, avoiding jarring full-page reloads and preserving scroll/form state.
+- **Better User Experience:** Updates only the parts of the page that change, avoiding jarring full-page reloads and preserving scroll/form state.
 
-* **Reduced Bandwidth & Latency:** Transfers compact data payloads (usually JSON) instead of re-fetching entire HTML documents, stylesheets, and scripts.
+- **Reduced Bandwidth & Latency:** Transfers compact data payloads (usually JSON) instead of re-fetching entire HTML documents, stylesheets, and scripts.
 
-* **Responsive UI:** Requests run asynchronously in the background so users can continue interacting with the page.
+- **Responsive UI:** Requests run asynchronously in the background so users can continue interacting with the page.
 
 **Disadvantages:**
 
-* **Complexity:** Requires managing loading states, error handling, retries, and race conditions in JavaScript.
+- **Complexity:** Requires managing loading states, error handling, retries, and race conditions in JavaScript.
 
-* **SEO & Initial Load:** Dynamically fetched content isn't always immediately visible in the initial HTML payload (mitigated today by SSR/SSG).
+- **SEO & Initial Load:** Dynamically fetched content isn't always immediately visible in the initial HTML payload (mitigated today by SSR/SSG).
 
-* **History & Bookmarking:** Does not automatically update the browser URL or history stack unless explicitly handled via the History API.
+- **History & Bookmarking:** Does not automatically update the browser URL or history stack unless explicitly handled via the History API.
 
-* **Accessibility:** Screen readers won't automatically announce dynamically injected content unless ARIA live regions (`aria-live`) are used.
+- **Accessibility:** Screen readers won't automatically announce dynamically injected content unless ARIA live regions (`aria-live`) are used.
 
 ## 62. How do you debug React applications?
 
@@ -33,11 +33,11 @@ This file covers quiz questions **61 to 80** with detailed explanations, compari
 ### Answer & Detail
 
 1. **React DevTools (Browser Extension):**
-   * *Components tab:* Inspect component hierarchy, props, state, hooks, and source files.
-   * *Profiler tab:* Record renders and view flamegraphs to identify slow components and *why* they re-rendered.
+   - _Components tab:_ Inspect component hierarchy, props, state, hooks, and source files.
+   - _Profiler tab:_ Record renders and view flamegraphs to identify slow components and _why_ they re-rendered.
 
 2. **Browser DevTools:**
-   * Set breakpoints, inspect the call stack, watch variables, and monitor network requests (`fetch`/XHR).
+   - Set breakpoints, inspect the call stack, watch variables, and monitor network requests (`fetch`/XHR).
 
 3. **React `<StrictMode>`:** Helps catch impure renders, missing effect cleanups, and deprecated APIs during development.
 
@@ -53,22 +53,22 @@ This file covers quiz questions **61 to 80** with detailed explanations, compari
 
 **Benefits (checks run in dev mode):**
 
-* **Detects impure rendering:** Intentionally double-invokes component bodies, state updaters, and `useMemo` callbacks to expose unintended side effects.
+- **Detects impure rendering:** Intentionally double-invokes component bodies, state updaters, and `useMemo` callbacks to expose unintended side effects.
 
-* **Finds missing `useEffect` cleanups:** Mounts, unmounts, and re-mounts components to ensure subscriptions, timers, and listeners are properly cleaned up.
+- **Finds missing `useEffect` cleanups:** Mounts, unmounts, and re-mounts components to ensure subscriptions, timers, and listeners are properly cleaned up.
 
-* **Warns about deprecated APIs:** Flags legacy lifecycle methods, string refs, and outdated patterns.
+- **Warns about deprecated APIs:** Flags legacy lifecycle methods, string refs, and outdated patterns.
 
 ### Example
 
-```jsx
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+```js
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 );
 ```
 
@@ -78,20 +78,20 @@ createRoot(document.getElementById('root')).render(
 
 ### Answer & Detail
 
-| Feature | `XMLHttpRequest` (XHR) | `fetch()` |
-| :--- | :--- | :--- |
-| API Style | Event/callback-based (`onload`, `onerror`) | Modern **Promise-based** (works with `async`/`await`) |
-| HTTP 4xx / 5xx handling | Treated as response; check `xhr.status` | **Does NOT reject** on HTTP error status; check `res.ok` |
-| Request Cancellation | `xhr.abort()` | `AbortController` (`signal`) |
-| Upload Progress | Built-in (`xhr.upload.onprogress`) | No built-in upload progress event (uses Streams for download) |
-| Cookies / Credentials | Sent by default (same-origin) | Sent by default (same-origin) in modern browsers |
-| Streams Support | No | Yes (`ReadableStream` via `res.body`) |
+| Feature                 | `XMLHttpRequest` (XHR)                     | `fetch()`                                                     |
+| :---------------------- | :----------------------------------------- | :------------------------------------------------------------ |
+| API Style               | Event/callback-based (`onload`, `onerror`) | Modern **Promise-based** (works with `async`/`await`)         |
+| HTTP 4xx / 5xx handling | Treated as response; check `xhr.status`    | **Does NOT reject** on HTTP error status; check `res.ok`      |
+| Request Cancellation    | `xhr.abort()`                              | `AbortController` (`signal`)                                  |
+| Upload Progress         | Built-in (`xhr.upload.onprogress`)         | No built-in upload progress event (uses Streams for download) |
+| Cookies / Credentials   | Sent by default (same-origin)              | Sent by default (same-origin) in modern browsers              |
+| Streams Support         | No                                         | Yes (`ReadableStream` via `res.body`)                         |
 
 ### Example
 
 ```javascript
 // fetch() requires explicitly checking res.ok
-const res = await fetch('/api/data');
+const res = await fetch("/api/data");
 if (!res.ok) throw new Error(`HTTP ${res.status}`);
 const data = await res.json();
 ```
@@ -112,12 +112,12 @@ Localization (l10n) adapts your app for different languages, regions, and format
 
 ### Example
 
-```jsx
-import { useTranslation } from 'react-i18next';
+```js
+import { useTranslation } from "react-i18next";
 
 function Welcome({ name }) {
   const { t } = useTranslation();
-  return <h1>{t('welcome_user', { name })}</h1>;
+  return <h1>{t("welcome_user", { name })}</h1>;
 }
 ```
 
@@ -134,14 +134,14 @@ function Welcome({ name }) {
 ```javascript
 const controller = new AbortController();
 
-fetch('/api/search?q=react', { signal: controller.signal })
+fetch("/api/search?q=react", { signal: controller.signal })
   .then((res) => res.json())
   .then((data) => console.log(data))
   .catch((err) => {
-    if (err.name === 'AbortError') {
-      console.log('Request was aborted');
+    if (err.name === "AbortError") {
+      console.log("Request was aborted");
     } else {
-      console.error('Real error:', err);
+      console.error("Real error:", err);
     }
   });
 
@@ -180,10 +180,10 @@ In React, this is done with dynamic `import()`, `React.lazy()`, and `<Suspense>`
 
 ### Example
 
-```jsx
-import { lazy, Suspense } from 'react';
+```js
+import { lazy, Suspense } from "react";
 
-const SettingsPage = lazy(() => import('./SettingsPage'));
+const SettingsPage = lazy(() => import("./SettingsPage"));
 
 function App() {
   return (
@@ -208,7 +208,7 @@ Modifying built-in prototypes (`Array.prototype`, `Object.prototype`, `String.pr
 
 3. **Enumerability bugs:** Improperly added properties can show up in `for...in` loops.
 
-*Prefer:* Standalone utility functions (`import { unique } from './utils'`) or subclassing.
+_Prefer:_ Standalone utility functions (`import { unique } from './utils'`) or subclassing.
 
 ## 70. How would you optimize the performance of React contexts to reduce rerenders?
 
@@ -228,7 +228,7 @@ Modifying built-in prototypes (`Array.prototype`, `Object.prototype`, `String.pr
 
 ### Example
 
-```jsx
+```js
 const StateContext = createContext(null);
 const DispatchContext = createContext(null);
 
@@ -250,13 +250,13 @@ function AppProvider({ children }) {
 
 ### Answer & Detail
 
-* **Prevents naming collisions:** Global variables (`window.foo`) can overwrite or be overwritten by other scripts, analytics tools, browser extensions, or third-party libraries.
+- **Prevents naming collisions:** Global variables (`window.foo`) can overwrite or be overwritten by other scripts, analytics tools, browser extensions, or third-party libraries.
 
-* **Improves maintainability & predictability:** Any function anywhere can mutate global state, making bugs hard to trace.
+- **Improves maintainability & predictability:** Any function anywhere can mutate global state, making bugs hard to trace.
 
-* **Garbage collection:** Global variables live for the entire lifetime of the page and cannot be garbage-collected automatically, risking memory leaks.
+- **Garbage collection:** Global variables live for the entire lifetime of the page and cannot be garbage-collected automatically, risking memory leaks.
 
-*Solution:* Use ES modules (`import`/`export`), block scoping (`let`/`const`), or IIFEs.
+_Solution:_ Use ES modules (`import`/`export`), block scoping (`let`/`const`), or IIFEs.
 
 ## 72. What are higher-order components in React?
 
@@ -266,11 +266,11 @@ function AppProvider({ children }) {
 
 A **Higher-Order Component (HOC)** is a function that takes a component as an argument and **returns a new enhanced component** with extra props, behavior, or wrapper UI.
 
-*Modern note:* HOCs were popular in class-based React for reusing logic (e.g., `withRouter`, `connect`). Today, **custom hooks** are generally preferred because they avoid wrapper nesting and prop-name collisions.
+_Modern note:_ HOCs were popular in class-based React for reusing logic (e.g., `withRouter`, `connect`). Today, **custom hooks** are generally preferred because they avoid wrapper nesting and prop-name collisions.
 
 ### Example
 
-```jsx
+```js
 function withAuth(WrappedComponent) {
   return function AuthenticatedComponent(props) {
     const { user } = useAuth();
@@ -292,11 +292,11 @@ Flux is an architectural pattern created by Meta for **unidirectional (one-way) 
 
 **Benefits:**
 
-* Predictable state transitions (state only changes in response to explicit actions).
+- Predictable state transitions (state only changes in response to explicit actions).
 
-* Easier debugging (every change can be traced through a single pipeline).
+- Easier debugging (every change can be traced through a single pipeline).
 
-* Inspired modern state managers like **Redux** and `useReducer`.
+- Inspired modern state managers like **Redux** and `useReducer`.
 
 ## 74. Explain the differences between CommonJS modules and ES modules in JavaScript
 
@@ -304,14 +304,14 @@ Flux is an architectural pattern created by Meta for **unidirectional (one-way) 
 
 ### Answer & Detail
 
-| Feature | CommonJS (`require` / `module.exports`) | ES Modules (`import` / `export`) |
-| :--- | :--- | :--- |
-| Loading | **Synchronous** (runtime) | **Asynchronous / Static** (parsed before execution) |
-| Tree-shaking | Difficult (dynamic exports) | Supported natively (static structure) |
-| Binding type | **Value copy** (primitives copied) | **Live read-only binding** |
-| Top-level `await` | Not supported | Supported |
-| Strict mode | Opt-in (`'use strict'`) | Always enabled |
-| Environment | Node.js default (legacy) | Browser standard & modern Node.js |
+| Feature           | CommonJS (`require` / `module.exports`) | ES Modules (`import` / `export`)                    |
+| :---------------- | :-------------------------------------- | :-------------------------------------------------- |
+| Loading           | **Synchronous** (runtime)               | **Asynchronous / Static** (parsed before execution) |
+| Tree-shaking      | Difficult (dynamic exports)             | Supported natively (static structure)               |
+| Binding type      | **Value copy** (primitives copied)      | **Live read-only binding**                          |
+| Top-level `await` | Not supported                           | Supported                                           |
+| Strict mode       | Opt-in (`'use strict'`)                 | Always enabled                                      |
+| Environment       | Node.js default (legacy)                | Browser standard & modern Node.js                   |
 
 ## 75. What are the various data types in JavaScript?
 
@@ -322,6 +322,7 @@ Flux is an architectural pattern created by Meta for **unidirectional (one-way) 
 JavaScript has **8 data types** (7 primitives + 1 non-primitive):
 
 **Primitives (immutable, stored by value):**
+
 1. `string`
 2. `number`
 3. `bigint`
@@ -330,8 +331,7 @@ JavaScript has **8 data types** (7 primitives + 1 non-primitive):
 6. `null`
 7. `symbol`
 
-**Non-primitive (mutable, stored by reference):**
-8. `object` (includes plain objects, arrays, functions, `Date`, `Map`, `Set`, `RegExp`)
+**Non-primitive (mutable, stored by reference):** 8. `object` (includes plain objects, arrays, functions, `Date`, `Map`, `Set`, `RegExp`)
 
 ## 76. Explain one-way data flow of React and its benefits
 
@@ -343,11 +343,11 @@ In React, data flows **downward** from parent components to child components via
 
 **Benefits:**
 
-* **Predictable UI:** Given the same state/props, the UI is deterministic.
+- **Predictable UI:** Given the same state/props, the UI is deterministic.
 
-* **Easier Debugging:** When data looks wrong, you trace upward to the single owner of that state.
+- **Easier Debugging:** When data looks wrong, you trace upward to the single owner of that state.
 
-* **Simpler Data Synchronization:** Fewer conflicting copies of state compared to two-way binding.
+- **Simpler Data Synchronization:** Fewer conflicting copies of state compared to two-way binding.
 
 ## 77. What language constructs do you use for iterating over object properties and array items in JavaScript?
 
@@ -356,13 +356,15 @@ In React, data flows **downward** from parent components to child components via
 ### Answer & Detail
 
 **For Arrays:**
-* `for (let i = 0; i < arr.length; i++)` — full index control, supports `break`/`continue`.
-* `for (const item of arr)` — clean iterable loop, supports `break`/`continue`.
-* `arr.forEach()`, `.map()`, `.filter()`, `.reduce()` — declarative array methods.
+
+- `for (let i = 0; i < arr.length; i++)` — full index control, supports `break`/`continue`.
+- `for (const item of arr)` — clean iterable loop, supports `break`/`continue`.
+- `arr.forEach()`, `.map()`, `.filter()`, `.reduce()` — declarative array methods.
 
 **For Plain Objects:**
-* `Object.keys(obj)` / `Object.values(obj)` / `Object.entries(obj)` — returns own enumerable properties (preferred).
-* `for (const key in obj)` — iterates enumerable keys *including inherited prototype keys* (use with `Object.hasOwn(obj, key)`).
+
+- `Object.keys(obj)` / `Object.values(obj)` / `Object.entries(obj)` — returns own enumerable properties (preferred).
+- `for (const key in obj)` — iterates enumerable keys _including inherited prototype keys_ (use with `Object.hasOwn(obj, key)`).
 
 ## 78. How do you handle asynchronous data loading in React applications?
 
@@ -386,9 +388,9 @@ Track three core UI states—**loading**, **error**, and **data (success)**—an
 
 Both use `...`, but they do **opposite** jobs depending on where they appear:
 
-* **Spread syntax** (`...` in calls, array literals, object literals): **Expands** an iterable or object into individual elements/properties. Useful for shallow cloning, merging, and immutable updates.
+- **Spread syntax** (`...` in calls, array literals, object literals): **Expands** an iterable or object into individual elements/properties. Useful for shallow cloning, merging, and immutable updates.
 
-* **Rest syntax** (`...` in function parameters or destructuring): **Collects** remaining elements/properties into a new array or object.
+- **Rest syntax** (`...` in function parameters or destructuring): **Collects** remaining elements/properties into a new array or object.
 
 ### Example
 
@@ -413,8 +415,8 @@ sum(1, 2, 3, 4); // 10
 
 **Benefits:**
 
-* **Faster First Contentful Paint (FCP):** Users see real content immediately before JS finishes downloading/executing.
+- **Faster First Contentful Paint (FCP):** Users see real content immediately before JS finishes downloading/executing.
 
-* **Better SEO:** Search engine crawlers receive complete HTML right away.
+- **Better SEO:** Search engine crawlers receive complete HTML right away.
 
-* **Dynamic Data:** Always serves fresh, request-specific data (e.g., authenticated user dashboards).
+- **Dynamic Data:** Always serves fresh, request-specific data (e.g., authenticated user dashboards).

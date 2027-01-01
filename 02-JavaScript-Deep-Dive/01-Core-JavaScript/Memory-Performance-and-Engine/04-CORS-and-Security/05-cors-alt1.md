@@ -59,7 +59,7 @@ The actual request is sent after the server allows the origin (if applicable).
      Origin: https://example.com
      ```
 
-2. **Access-Control-Request-Method** *(Preflight only)*
+2. **Access-Control-Request-Method** _(Preflight only)_
    - Specifies the HTTP method of the actual request.
    - Example:
 
@@ -67,7 +67,7 @@ The actual request is sent after the server allows the origin (if applicable).
      Access-Control-Request-Method: POST
      ```
 
-3. **Access-Control-Request-Headers** *(Preflight only)*
+3. **Access-Control-Request-Headers** _(Preflight only)_
    - Specifies the headers in the actual request.
    - Example:
 
@@ -233,14 +233,14 @@ https://api.company.com
 
 These are **different origins** because the domains differ. CORS exists because browsers enforce the **Same-Origin Policy (SOP)**, which blocks scripts from accessing resources on another origin unless explicitly allowed. [\[Cors_Intro \| Word\]](https://persistentsystems.sharepoint.com/sites/LOD_WebAPI_6Jul-18Jul/_layouts/15/Doc.aspx?sourcedoc=%7B6AD32EC4-D634-4DE1-9776-82EECDF4E5BC%7D&file=Cors_Intro.rtf&action=default&DefaultItemOpen=1)
 
-***
+---
 
 # What is Same-Origin Policy (SOP)?
 
 By default:
 
 ```javascript
-fetch("https://api.company.com/users")
+fetch("https://api.company.com/users");
 ```
 
 from:
@@ -251,16 +251,14 @@ https://app.company.com
 
 will be blocked unless the API server allows it through CORS headers. SOP helps protect users from malicious sites accessing data from other origins. [\[Cors_Intro \| Word\]](https://persistentsystems.sharepoint.com/sites/LOD_WebAPI_6Jul-18Jul/_layouts/15/Doc.aspx?sourcedoc=%7B6AD32EC4-D634-4DE1-9776-82EECDF4E5BC%7D&file=Cors_Intro.rtf&action=default&DefaultItemOpen=1)
 
-***
+---
 
 # How CORS Works
 
 Frontend:
 
 ```javascript
-fetch(
-  "https://api.company.com/users"
-);
+fetch("https://api.company.com/users");
 ```
 
 Browser sends request:
@@ -288,7 +286,7 @@ Without the header:
 ❌ CORS Error
 ```
 
-***
+---
 
 # Simple CORS Request
 
@@ -308,7 +306,7 @@ This means:
 Allow Any Origin
 ```
 
-***
+---
 
 # Preflight Request (OPTIONS)
 
@@ -318,9 +316,8 @@ For requests like:
 fetch("/users", {
   method: "PUT",
   headers: {
-    Authorization:
-      "Bearer token"
-  }
+    Authorization: "Bearer token",
+  },
 });
 ```
 
@@ -345,7 +342,7 @@ Authorization, Content-Type
 
 Then the real request is sent.
 
-***
+---
 
 # Express.js CORS Example
 
@@ -358,74 +355,51 @@ npm install cors
 Server:
 
 ```javascript
-const express =
-  require("express");
+const express = require("express");
 
-const cors =
-  require("cors");
+const cors = require("cors");
 
-const app =
-  express();
+const app = express();
 
 app.use(
   cors({
-    origin:
-      "http://localhost:3000",
+    origin: "http://localhost:3000",
 
-    credentials: true
-  })
+    credentials: true,
+  }),
 );
 
-app.get("/users",
-  (req, res) => {
-
-    res.json([
-      "Sudhir",
-      "John"
-    ]);
-  }
-);
+app.get("/users", (req, res) => {
+  res.json(["Sudhir", "John"]);
+});
 ```
 
-***
+---
 
 # Manual CORS Headers
 
 ```javascript
 app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "http://localhost:3000");
 
-  res.header(
-    "Access-Control-Allow-Origin",
-    "http://localhost:3000"
-  );
+  res.header("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE");
 
-  res.header(
-    "Access-Control-Allow-Methods",
-    "GET,POST,PUT,DELETE"
-  );
-
-  res.header(
-    "Access-Control-Allow-Headers",
-    "Content-Type,Authorization"
-  );
+  res.header("Access-Control-Allow-Headers", "Content-Type,Authorization");
 
   next();
 });
 ```
 
-***
+---
 
 # Credentials (Cookies + Sessions)
 
 Frontend:
 
 ```javascript
-axios.get(
-  "/profile",
-  {
-    withCredentials: true
-  }
-);
+axios.get("/profile", {
+  withCredentials: true,
+});
 ```
 
 Backend:
@@ -433,11 +407,10 @@ Backend:
 ```javascript
 app.use(
   cors({
-    origin:
-      "http://localhost:3000",
+    origin: "http://localhost:3000",
 
-    credentials: true
-  })
+    credentials: true,
+  }),
 );
 ```
 
@@ -455,7 +428,7 @@ Access-Control-Allow-Credentials: true
 
 Browsers ignore that combination. [\[False Positives \| SharePoint\]](https://persistentsystemsnam.sharepoint.com/sites/KnowledgeCenter/SitePages/False-Positives.aspx?web=1)
 
-***
+---
 
 # Common CORS Error
 
@@ -476,29 +449,25 @@ Server Missing
 Access-Control-Allow-Origin
 ```
 
-***
+---
 
 # React + Node Example
 
 ## React
 
 ```javascript
-const users =
-  await axios.get(
-    "http://localhost:5000/users"
-  );
+const users = await axios.get("http://localhost:5000/users");
 ```
 
-***
+---
 
 ## Node
 
 ```javascript
 app.use(
   cors({
-    origin:
-      "http://localhost:3000"
-  })
+    origin: "http://localhost:3000",
+  }),
 );
 ```
 
@@ -510,7 +479,7 @@ Node ✅
 CORS ✅
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -522,7 +491,7 @@ because the server did not send the
 required CORS headers.
 ```
 
-***
+---
 
 ### Can Postman get CORS errors?
 
@@ -537,7 +506,7 @@ CORS is enforced by browsers,
 not by Postman.
 ```
 
-***
+---
 
 ### What is a Preflight Request?
 
@@ -547,7 +516,7 @@ before certain cross-origin requests
 to verify permissions.
 ```
 
-***
+---
 
 ### Is CORS a server-side feature?
 
@@ -557,7 +526,7 @@ Partially.
 
 The browser enforces it, while the server provides the headers that tell the browser whether access is allowed. [\[Cors_Intro \| Word\]](https://persistentsystems.sharepoint.com/sites/LOD_WebAPI_6Jul-18Jul/_layouts/15/Doc.aspx?sourcedoc=%7B6AD32EC4-D634-4DE1-9776-82EECDF4E5BC%7D&file=Cors_Intro.rtf&action=default&DefaultItemOpen=1), [\[persistent...epoint.com\]](https://persistentsystems.sharepoint.com/sites/POC94/Shared%20Documents/Source/node_modules/whatwg-fetch/README.md?web=1)
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -592,27 +561,21 @@ const cors = require("cors");
 const allowedOrigins = [
   "http://localhost:3000",
   "https://app.company.com",
-  "https://admin.company.com"
+  "https://admin.company.com",
 ];
 
 app.use(
   cors({
     origin: (origin, callback) => {
-
-      if (
-        !origin ||
-        allowedOrigins.includes(origin)
-      ) {
+      if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
-      callback(
-        new Error("Origin not allowed")
-      );
+      callback(new Error("Origin not allowed"));
     },
 
-    credentials: true
-  })
+    credentials: true,
+  }),
 );
 ```
 
@@ -635,7 +598,7 @@ Allowed ✅
 Rejected ❌
 ```
 
-***
+---
 
 # 2. CORS with Credentials (Cookies / Sessions)
 
@@ -650,26 +613,21 @@ import axios from "axios";
 
 const api = axios.create({
   baseURL: "http://localhost:5000",
-  withCredentials: true
+  withCredentials: true,
 });
 
-const response =
-  await api.get("/profile");
+const response = await api.get("/profile");
 ```
 
 ### Fetch
 
 ```javascript
-const response =
-  await fetch(
-    "http://localhost:5000/profile",
-    {
-      credentials: "include"
-    }
-  );
+const response = await fetch("http://localhost:5000/profile", {
+  credentials: "include",
+});
 ```
 
-***
+---
 
 ## Express Backend
 
@@ -678,11 +636,10 @@ const cors = require("cors");
 
 app.use(
   cors({
-    origin:
-      "http://localhost:3000",
+    origin: "http://localhost:3000",
 
-    credentials: true
-  })
+    credentials: true,
+  }),
 );
 ```
 
@@ -707,7 +664,7 @@ Access-Control-Allow-Credentials: true
 
 The browser ignores this combination.
 
-***
+---
 
 # 3. Preflight Request Example
 
@@ -716,16 +673,11 @@ A preflight request typically occurs when using custom headers such as `Authoriz
 Frontend:
 
 ```javascript
-axios.put(
-  "/users/1",
-  data,
-  {
-    headers: {
-      Authorization:
-        "Bearer token"
-    }
-  }
-);
+axios.put("/users/1", data, {
+  headers: {
+    Authorization: "Bearer token",
+  },
+});
 ```
 
 Browser first sends:
@@ -739,23 +691,14 @@ Server must allow:
 ```javascript
 app.use(
   cors({
-    origin:
-      "http://localhost:3000",
-    methods: [
-      "GET",
-      "POST",
-      "PUT",
-      "DELETE"
-    ],
-    allowedHeaders: [
-      "Content-Type",
-      "Authorization"
-    ]
-  })
+    origin: "http://localhost:3000",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
 );
 ```
 
-***
+---
 
 # 4. Common CORS Debugging Techniques
 
@@ -775,7 +718,7 @@ has been blocked by CORS policy
 
 This usually indicates missing or incorrect CORS headers.
 
-***
+---
 
 ## Check Network Tab
 
@@ -797,7 +740,7 @@ Access-Control-Allow-Headers
 Access-Control-Allow-Methods
 ```
 
-***
+---
 
 ## Test Using Postman
 
@@ -810,7 +753,7 @@ Browser ❌
 
 the API is normally working and the issue is usually CORS configuration because browsers enforce CORS whereas Postman does not. The fetch documentation specifically notes that CORS is handled by browser mechanisms.
 
-***
+---
 
 ## Verify OPTIONS Response
 
@@ -830,20 +773,20 @@ Access-Control-Allow-Methods
 Access-Control-Allow-Headers
 ```
 
-***
+---
 
 ## Check Credentials Configuration
 
 Frontend:
 
 ```javascript
-withCredentials: true
+withCredentials: true;
 ```
 
 Backend:
 
 ```javascript
-credentials: true
+credentials: true;
 ```
 
 Origin:
@@ -861,7 +804,7 @@ Not:
 
 for credentialed requests.
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -897,9 +840,8 @@ Instead of hardcoding one origin:
 ```javascript
 app.use(
   cors({
-    origin:
-      "http://localhost:3000"
-  })
+    origin: "http://localhost:3000",
+  }),
 );
 ```
 
@@ -911,50 +853,34 @@ const cors = require("cors");
 const allowedOrigins = [
   "http://localhost:3000",
   "https://app.company.com",
-  "https://admin.company.com"
+  "https://admin.company.com",
 ];
 
 app.use(
   cors({
     origin: (origin, callback) => {
-
       // allow Postman/server requests with no origin
       if (!origin) {
         return callback(null, true);
       }
 
-      if (
-        allowedOrigins.includes(origin)
-      ) {
+      if (allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
-      return callback(
-        new Error(
-          "Origin not allowed by CORS"
-        )
-      );
+      return callback(new Error("Origin not allowed by CORS"));
     },
 
     credentials: true,
 
-    methods: [
-      "GET",
-      "POST",
-      "PUT",
-      "PATCH",
-      "DELETE"
-    ],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
 
-    allowedHeaders: [
-      "Content-Type",
-      "Authorization"
-    ]
-  })
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
 );
 ```
 
-***
+---
 
 # 2. React Fetch with Credentials + Error Handling
 
@@ -962,76 +888,49 @@ app.use(
 
 ```javascript
 async function login(data) {
-
   try {
+    const response = await fetch("http://localhost:5000/login", {
+      method: "POST",
 
-    const response =
-      await fetch(
-        "http://localhost:5000/login",
-        {
-          method: "POST",
+      credentials: "include",
 
-          credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
 
-          headers: {
-            "Content-Type":
-              "application/json"
-          },
-
-          body: JSON.stringify(data)
-        }
-      );
+      body: JSON.stringify(data),
+    });
 
     if (!response.ok) {
-
-      throw new Error(
-        `HTTP Error ${response.status}`
-      );
+      throw new Error(`HTTP Error ${response.status}`);
     }
 
     return await response.json();
-
   } catch (error) {
-
-    console.error(
-      "Login Failed:",
-      error.message
-    );
+    console.error("Login Failed:", error.message);
 
     throw error;
   }
 }
 ```
 
-***
+---
 
 ## Protected Endpoint
 
 ```javascript
 async function getProfile() {
-
   try {
-
-    const response =
-      await fetch(
-        "http://localhost:5000/profile",
-        {
-          credentials:
-            "include"
-        }
-      );
+    const response = await fetch("http://localhost:5000/profile", {
+      credentials: "include",
+    });
 
     if (!response.ok) {
-
-      throw new Error(
-        "Profile fetch failed"
-      );
+      throw new Error("Profile fetch failed");
     }
 
     return await response.json();
-
   } catch (error) {
-
     console.error(error);
 
     return null;
@@ -1039,43 +938,29 @@ async function getProfile() {
 }
 ```
 
-***
+---
 
 # Axios Equivalent
 
 ```javascript
 import axios from "axios";
 
-const api =
-  axios.create({
-    baseURL:
-      "http://localhost:5000",
+const api = axios.create({
+  baseURL: "http://localhost:5000",
 
-    withCredentials:
-      true
-  });
+  withCredentials: true,
+});
 
 try {
+  const response = await api.get("/profile");
 
-  const response =
-    await api.get(
-      "/profile"
-    );
-
-  console.log(
-    response.data
-  );
-
+  console.log(response.data);
 } catch (error) {
-
-  console.error(
-    error.response?.data ||
-    error.message
-  );
+  console.error(error.response?.data || error.message);
 }
 ```
 
-***
+---
 
 # 3. CORS Debugging in Browser Network Tab
 
@@ -1087,7 +972,7 @@ Blocked by CORS policy
 
 Follow this checklist.
 
-***
+---
 
 ## Step 1: Check Console
 
@@ -1114,7 +999,7 @@ Backend Origin
 
 are different.
 
-***
+---
 
 ## Step 2: Open Network Tab
 
@@ -1133,7 +1018,7 @@ Request Headers
 Response Headers
 ```
 
-***
+---
 
 ## Step 3: Verify Request Origin
 
@@ -1146,7 +1031,7 @@ http://localhost:3000
 
 Confirm it's an allowed origin.
 
-***
+---
 
 ## Step 4: Verify Response Headers
 
@@ -1166,7 +1051,7 @@ Missing?
 CORS Failure
 ```
 
-***
+---
 
 ## Step 5: Check Preflight Request
 
@@ -1187,7 +1072,7 @@ PATCH
 DELETE
 ```
 
-***
+---
 
 ### Successful Preflight
 
@@ -1207,7 +1092,7 @@ Access-Control-Allow-Methods:
 GET,POST,PUT,DELETE
 ```
 
-***
+---
 
 ### Failed Preflight
 
@@ -1231,20 +1116,20 @@ Result:
 Actual request never sent
 ```
 
-***
+---
 
 ## Step 6: Cookie Problems
 
 Frontend:
 
 ```javascript
-credentials: "include"
+credentials: "include";
 ```
 
 Backend:
 
 ```javascript
-credentials: true
+credentials: true;
 ```
 
 Response:
@@ -1256,7 +1141,7 @@ true
 
 Required together.
 
-***
+---
 
 ## Step 7: Compare Browser vs Postman
 
@@ -1274,7 +1159,7 @@ CORS Configuration
 
 because browsers enforce CORS while Postman does not.
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1282,7 +1167,7 @@ because browsers enforce CORS while Postman does not.
 
 These are excellent senior-level debugging topics for React + Node.js interviews.
 
-***
+---
 
 # 1. CORS Error Handling in React
 
@@ -1292,40 +1177,23 @@ One challenge is that browsers often hide CORS failures and surface them as gene
 
 ```javascript
 async function fetchUsers() {
-
   try {
-
-    const response =
-      await fetch(
-        "http://localhost:5000/users",
-        {
-          credentials: "include"
-        }
-      );
+    const response = await fetch("http://localhost:5000/users", {
+      credentials: "include",
+    });
 
     if (!response.ok) {
-
-      throw new Error(
-        `HTTP ${response.status}`
-      );
+      throw new Error(`HTTP ${response.status}`);
     }
 
     return await response.json();
-
   } catch (error) {
-
     // CORS errors often appear here
-    if (
-      error instanceof TypeError
-    ) {
-
-      console.error(
-        "Possible CORS or Network Error"
-      );
+    if (error instanceof TypeError) {
+      console.error("Possible CORS or Network Error");
 
       return {
-        error:
-          "Unable to connect to server."
+        error: "Unable to connect to server.",
       };
     }
 
@@ -1334,58 +1202,40 @@ async function fetchUsers() {
 }
 ```
 
-***
+---
 
 ## React UI Handling
 
-```jsx
+```js
 function Users() {
-
-  const [error, setError] =
-    useState("");
+  const [error, setError] = useState("");
 
   async function loadUsers() {
-
     try {
-
       await fetchUsers();
-
     } catch (error) {
-
-      setError(
-        error.message
-      );
+      setError(error.message);
     }
   }
 
   if (error) {
-
     return (
-
       <div className="error">
-
         Failed to load users.
-
-        <button
-          onClick={loadUsers}
-        >
-          Retry
-        </button>
-
+        <button onClick={loadUsers}>Retry</button>
       </div>
-
     );
   }
 }
 ```
 
-***
+---
 
 # 2. Testing CORS Using cURL
 
 Although browsers enforce CORS, cURL is useful for verifying server headers.
 
-***
+---
 
 ## Test Allowed Origin
 
@@ -1404,7 +1254,7 @@ Access-Control-Allow-Origin:
 http://localhost:3000
 ```
 
-***
+---
 
 ## Test Credentials Support
 
@@ -1424,7 +1274,7 @@ Access-Control-Allow-Credentials:
 true
 ```
 
-***
+---
 
 ## Test Preflight Request
 
@@ -1452,7 +1302,7 @@ Access-Control-Allow-Headers:
 Authorization
 ```
 
-***
+---
 
 # 3. Server-Side Logging for CORS Issues
 
@@ -1462,96 +1312,57 @@ Logging origin information is one of the fastest ways to identify problems.
 
 ```javascript
 app.use((req, res, next) => {
+  console.log("Origin:", req.headers.origin);
 
-  console.log("Origin:",
-    req.headers.origin
-  );
+  console.log("Method:", req.method);
 
-  console.log("Method:",
-    req.method
-  );
-
-  console.log("Path:",
-    req.path
-  );
+  console.log("Path:", req.path);
 
   next();
 });
 ```
 
-***
+---
 
 ## Dynamic Allow-List Logging
 
 ```javascript
-const allowedOrigins = [
-  "http://localhost:3000",
-  "https://app.company.com"
-];
+const allowedOrigins = ["http://localhost:3000", "https://app.company.com"];
 
 app.use(
   cors({
-    origin:
-      (origin, callback) => {
+    origin: (origin, callback) => {
+      console.log("Incoming Origin:", origin);
 
-        console.log(
-          "Incoming Origin:",
-          origin
-        );
+      if (!origin || allowedOrigins.includes(origin)) {
+        console.log("Origin Allowed");
 
-        if (
-          !origin ||
-          allowedOrigins.includes(
-            origin
-          )
-        ) {
+        return callback(null, true);
+      }
 
-          console.log(
-            "Origin Allowed"
-          );
+      console.error("Origin Blocked:", origin);
 
-          return callback(
-            null,
-            true
-          );
-        }
+      callback(new Error("CORS Rejected"));
+    },
 
-        console.error(
-          "Origin Blocked:",
-          origin
-        );
-
-        callback(
-          new Error(
-            "CORS Rejected"
-          )
-        );
-      },
-
-    credentials: true
-  })
+    credentials: true,
+  }),
 );
 ```
 
-***
+---
 
 ## Log Preflight Requests
 
 ```javascript
-app.options("*",
-  (req, res) => {
+app.options("*", (req, res) => {
+  console.log("Preflight Request:", req.path);
 
-    console.log(
-      "Preflight Request:",
-      req.path
-    );
-
-    res.sendStatus(200);
-  }
-);
+  res.sendStatus(200);
+});
 ```
 
-***
+---
 
 # Browser Network Tab Debugging Checklist
 
@@ -1566,7 +1377,7 @@ F12
  → Network
 ```
 
-***
+---
 
 ### Step 2
 
@@ -1579,7 +1390,7 @@ Request Headers
 Response Headers
 ```
 
-***
+---
 
 ### Step 3
 
@@ -1590,7 +1401,7 @@ Origin:
 http://localhost:3000
 ```
 
-***
+---
 
 ### Step 4
 
@@ -1606,7 +1417,7 @@ Access-Control-Allow-Methods
 Access-Control-Allow-Credentials
 ```
 
-***
+---
 
 ### Step 5
 
@@ -1624,7 +1435,7 @@ If OPTIONS fails:
 Actual request never executes.
 ```
 
-***
+---
 
 # Common Interview Scenarios
 
@@ -1634,23 +1445,23 @@ Actual request never executes.
 Almost always CORS.
 ```
 
-***
+---
 
 ### Cookies Not Sent
 
 Check:
 
 ```javascript
-credentials: "include"
+credentials: "include";
 ```
 
 and
 
 ```javascript
-withCredentials: true
+withCredentials: true;
 ```
 
-***
+---
 
 ### 401 on Protected Endpoint
 
@@ -1662,7 +1473,7 @@ Session Cookie
 Token Expiry
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1674,29 +1485,22 @@ One challenge with CORS is that browsers often surface a blocked cross-origin re
 
 ### API Layer
 
-```jsx
+```js
 export async function fetchUsers() {
   try {
-    const response = await fetch(
-      "http://localhost:5000/api/users",
-      {
-        credentials: "include"
-      }
-    );
+    const response = await fetch("http://localhost:5000/api/users", {
+      credentials: "include",
+    });
 
     if (!response.ok) {
-      throw new Error(
-        `Request failed: ${response.status}`
-      );
+      throw new Error(`Request failed: ${response.status}`);
     }
 
     return await response.json();
-
   } catch (error) {
-
     if (error instanceof TypeError) {
       throw new Error(
-        "Unable to connect to the server. This may be a network or CORS issue."
+        "Unable to connect to the server. This may be a network or CORS issue.",
       );
     }
 
@@ -1705,80 +1509,57 @@ export async function fetchUsers() {
 }
 ```
 
-***
+---
 
 ### React Component
 
-```jsx
+```js
 import { useState } from "react";
 import { fetchUsers } from "./api";
 
 export default function UsersPage() {
+  const [users, setUsers] = useState([]);
 
-  const [users, setUsers] =
-    useState([]);
+  const [error, setError] = useState("");
 
-  const [error, setError] =
-    useState("");
-
-  const [loading, setLoading] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
 
   const loadUsers = async () => {
-
     try {
-
       setLoading(true);
       setError("");
 
-      const data =
-        await fetchUsers();
+      const data = await fetchUsers();
 
       setUsers(data);
-
     } catch (err) {
-
       setError(err.message);
-
     } finally {
-
       setLoading(false);
     }
   };
 
   return (
     <div>
+      <button onClick={loadUsers}>Load Users</button>
 
-      <button onClick={loadUsers}>
-        Load Users
-      </button>
-
-      {loading && (
-        <p>Loading...</p>
-      )}
+      {loading && <p>Loading...</p>}
 
       {error && (
         <div
           style={{
-            color: "red"
+            color: "red",
           }}
         >
           <p>{error}</p>
 
-          <button
-            onClick={loadUsers}
-          >
-            Retry
-          </button>
+          <button onClick={loadUsers}>Retry</button>
         </div>
       )}
 
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
-
     </div>
   );
 }
@@ -1793,7 +1574,7 @@ This may be a network or CORS issue.
 [Retry]
 ```
 
-***
+---
 
 # 2. Express CORS Logging Middleware
 
@@ -1803,127 +1584,76 @@ Logging origins is one of the most effective ways to diagnose CORS problems.
 
 ```javascript
 app.use((req, res, next) => {
-
   console.log("------");
 
-  console.log(
-    "Origin:",
-    req.headers.origin
-  );
+  console.log("Origin:", req.headers.origin);
 
-  console.log(
-    "Method:",
-    req.method
-  );
+  console.log("Method:", req.method);
 
-  console.log(
-    "Path:",
-    req.originalUrl
-  );
+  console.log("Path:", req.originalUrl);
 
   next();
 });
 ```
 
-***
+---
 
 ### Dynamic CORS Middleware with Logging
 
 ```javascript
-const cors =
-  require("cors");
+const cors = require("cors");
 
-const allowedOrigins = [
-  "http://localhost:3000",
-  "https://app.company.com"
-];
+const allowedOrigins = ["http://localhost:3000", "https://app.company.com"];
 
 app.use(
   cors({
     origin: (origin, callback) => {
-
-      console.log(
-        "CORS Origin:",
-        origin
-      );
+      console.log("CORS Origin:", origin);
 
       if (!origin) {
+        console.log("No origin provided");
 
-        console.log(
-          "No origin provided"
-        );
-
-        return callback(
-          null,
-          true
-        );
+        return callback(null, true);
       }
 
-      if (
-        allowedOrigins.includes(
-          origin
-        )
-      ) {
+      if (allowedOrigins.includes(origin)) {
+        console.log("Origin allowed");
 
-        console.log(
-          "Origin allowed"
-        );
-
-        return callback(
-          null,
-          true
-        );
+        return callback(null, true);
       }
 
-      console.error(
-        "Origin blocked:",
-        origin
-      );
+      console.error("Origin blocked:", origin);
 
-      callback(
-        new Error(
-          "Not allowed by CORS"
-        )
-      );
+      callback(new Error("Not allowed by CORS"));
     },
 
-    credentials: true
-  })
+    credentials: true,
+  }),
 );
 ```
 
-***
+---
 
 ### Log Preflight Requests
 
 Browsers may send an `OPTIONS` preflight request before the actual request when using custom headers or certain HTTP methods. CORS allows servers to specify which methods and headers are permitted.
 
 ```javascript
-app.options("*",
-  (req, res) => {
+app.options("*", (req, res) => {
+  console.log("Preflight request received");
 
-    console.log(
-      "Preflight request received"
-    );
+  console.log("Origin:", req.headers.origin);
 
-    console.log(
-      "Origin:",
-      req.headers.origin
-    );
+  console.log(
+    "Requested Method:",
+    req.headers["access-control-request-method"],
+  );
 
-    console.log(
-      "Requested Method:",
-      req.headers[
-        "access-control-request-method"
-      ]
-    );
-
-    res.sendStatus(200);
-  }
-);
+  res.sendStatus(200);
+});
 ```
 
-***
+---
 
 ## Sample Logs
 
@@ -1954,7 +1684,7 @@ Origin blocked:
 http://malicious-site.com
 ```
 
-***
+---
 
 ## Quick CORS Debug Checklist
 
@@ -1976,48 +1706,28 @@ A browser typically reports a CORS failure as a network-related error because it
 
 ### API Helper with Retry Logic
 
-```jsx
-async function fetchWithRetry(
-  url,
-  options = {},
-  retries = 3
-) {
+```js
+async function fetchWithRetry(url, options = {}, retries = 3) {
   try {
     const response = await fetch(url, {
       ...options,
-      credentials: "include"
+      credentials: "include",
     });
 
     if (!response.ok) {
-      throw new Error(
-        `HTTP ${response.status}`
-      );
+      throw new Error(`HTTP ${response.status}`);
     }
 
     return await response.json();
-
   } catch (error) {
-
     // Browser often throws TypeError
     // for network/CORS failures
-    if (
-      retries > 0 &&
-      error instanceof TypeError
-    ) {
+    if (retries > 0 && error instanceof TypeError) {
+      console.log(`Retrying... ${retries}`);
 
-      console.log(
-        `Retrying... ${retries}`
-      );
+      await new Promise((resolve) => setTimeout(resolve, 1000));
 
-      await new Promise(resolve =>
-        setTimeout(resolve, 1000)
-      );
-
-      return fetchWithRetry(
-        url,
-        options,
-        retries - 1
-      );
+      return fetchWithRetry(url, options, retries - 1);
     }
 
     throw error;
@@ -2025,85 +1735,60 @@ async function fetchWithRetry(
 }
 ```
 
-***
+---
 
 ### React Component
 
-```jsx
+```js
 import { useState } from "react";
 
 function UsersPage() {
+  const [users, setUsers] = useState([]);
 
-  const [users, setUsers] =
-    useState([]);
+  const [error, setError] = useState("");
 
-  const [error, setError] =
-    useState("");
-
-  const [loading, setLoading] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
 
   async function loadUsers() {
-
     try {
-
       setLoading(true);
       setError("");
 
-      const data =
-        await fetchWithRetry(
-          "http://localhost:5000/users"
-        );
+      const data = await fetchWithRetry("http://localhost:5000/users");
 
       setUsers(data);
-
     } catch (err) {
-
       setError(
-        "Unable to connect to the server. Check CORS configuration or network connectivity."
+        "Unable to connect to the server. Check CORS configuration or network connectivity.",
       );
-
     } finally {
-
       setLoading(false);
     }
   }
 
   return (
     <div>
+      <button onClick={loadUsers}>Load Users</button>
 
-      <button
-        onClick={loadUsers}
-      >
-        Load Users
-      </button>
-
-      {loading && (
-        <p>Loading...</p>
-      )}
+      {loading && <p>Loading...</p>}
 
       {error && (
         <div
           style={{
-            color: "red"
+            color: "red",
           }}
         >
           <p>{error}</p>
 
-          <button
-            onClick={loadUsers}
-          >
-            Retry
-          </button>
+          <button onClick={loadUsers}>Retry</button>
         </div>
       )}
-
     </div>
   );
 }
 ```
 
-***
+---
 
 # 2. Express Middleware for CORS Logging
 
@@ -2113,126 +1798,72 @@ Logging origins, methods, and blocked requests is very useful when troubleshooti
 
 ```javascript
 app.use((req, res, next) => {
-
   console.log("-----");
 
-  console.log(
-    "Origin:",
-    req.headers.origin
-  );
+  console.log("Origin:", req.headers.origin);
 
-  console.log(
-    "Method:",
-    req.method
-  );
+  console.log("Method:", req.method);
 
-  console.log(
-    "Path:",
-    req.originalUrl
-  );
+  console.log("Path:", req.originalUrl);
 
   next();
 });
 ```
 
-***
+---
 
 ## Dynamic Origin Validation + Logging
 
 ```javascript
-const allowedOrigins = [
-  "http://localhost:3000",
-  "https://app.company.com"
-];
+const allowedOrigins = ["http://localhost:3000", "https://app.company.com"];
 
 app.use(
   cors({
-    origin: (
-      origin,
-      callback
-    ) => {
-
-      console.log(
-        "Incoming Origin:",
-        origin
-      );
+    origin: (origin, callback) => {
+      console.log("Incoming Origin:", origin);
 
       if (!origin) {
+        console.log("No Origin Header");
 
-        console.log(
-          "No Origin Header"
-        );
-
-        return callback(
-          null,
-          true
-        );
+        return callback(null, true);
       }
 
-      if (
-        allowedOrigins.includes(
-          origin
-        )
-      ) {
+      if (allowedOrigins.includes(origin)) {
+        console.log("✅ Origin Allowed");
 
-        console.log(
-          "✅ Origin Allowed"
-        );
-
-        return callback(
-          null,
-          true
-        );
+        return callback(null, true);
       }
 
-      console.error(
-        "❌ Origin Blocked:",
-        origin
-      );
+      console.error("❌ Origin Blocked:", origin);
 
-      callback(
-        new Error(
-          "CORS Rejected"
-        )
-      );
+      callback(new Error("CORS Rejected"));
     },
 
-    credentials: true
-  })
+    credentials: true,
+  }),
 );
 ```
 
-***
+---
 
 ## Log Preflight Requests
 
 ```javascript
-app.options(
-  "*",
-  (req, res) => {
+app.options("*", (req, res) => {
+  console.log("OPTIONS Preflight");
 
-    console.log(
-      "OPTIONS Preflight"
-    );
+  console.log("Origin:", req.headers.origin);
 
-    console.log(
-      "Origin:",
-      req.headers.origin
-    );
+  console.log(
+    "Requested Method:",
+    req.headers["access-control-request-method"],
+  );
 
-    console.log(
-      "Requested Method:",
-      req.headers[
-        "access-control-request-method"
-      ]
-    );
-
-    res.sendStatus(200);
-  }
-);
+  res.sendStatus(200);
+});
 ```
 
-***
+---
 
 # 3. Understanding CORS Errors in Browser Tools
 
@@ -2263,7 +1894,7 @@ Server did not return
 required CORS headers.
 ```
 
-***
+---
 
 ## Network Tab Analysis
 
@@ -2277,7 +1908,7 @@ Network
 
 Select the failed request.
 
-***
+---
 
 ### Check Request Headers
 
@@ -2288,7 +1919,7 @@ http://localhost:3000
 
 Verify this origin is expected.
 
-***
+---
 
 ### Check Response Headers
 
@@ -2304,7 +1935,7 @@ true
 
 Missing these headers usually indicates a CORS configuration problem. Cross-origin requests require the server to explicitly permit the requesting origin.
 
-***
+---
 
 ### Check OPTIONS Request
 
@@ -2334,7 +1965,7 @@ If the OPTIONS request is:
 
 the real request will never be sent.
 
-***
+---
 
 ## Common Debugging Scenarios
 
@@ -2353,7 +1984,7 @@ CORS configuration issue
 
 because Postman does not enforce browser CORS restrictions.
 
-***
+---
 
 ### Scenario 2
 
@@ -2366,13 +1997,13 @@ Check:
 Frontend:
 
 ```javascript
-credentials: "include"
+credentials: "include";
 ```
 
 Backend:
 
 ```javascript
-credentials: true
+credentials: true;
 ```
 
 Server response:
@@ -2382,7 +2013,7 @@ Access-Control-Allow-Credentials:
 true
 ```
 
-***
+---
 
 ### Scenario 3
 
@@ -2400,7 +2031,7 @@ Access-Control-Allow-Headers
 
 include the method and headers you're using.
 
-***
+---
 
 ## Senior React Interview Answer
 

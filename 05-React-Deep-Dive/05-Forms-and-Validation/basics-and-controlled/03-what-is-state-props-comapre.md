@@ -2,8 +2,8 @@ In React, both **`state`** and **`props`** are plain JavaScript objects used to 
 
 The simplest way to remember the difference is:
 
-* **`props`** are passed **to** a component (like function arguments from a parent).
-* **`state`** is managed **within** a component (like local variables inside a function).
+- **`props`** are passed **to** a component (like function arguments from a parent).
+- **`state`** is managed **within** a component (like local variables inside a function).
 
 ---
 
@@ -11,9 +11,9 @@ The simplest way to remember the difference is:
 
 **`props`** (short for "properties") are read-only data passed down from a parent component to a child component. They allow components to be reusable and dynamic.
 
-* **Read-Only (Immutable):** A child component must **never** modify its own props. If the props need to change, the parent component must pass new values down.
+- **Read-Only (Immutable):** A child component must **never** modify its own props. If the props need to change, the parent component must pass new values down.
 
-```tsx
+```js
 // Parent Component
 function Parent() {
   return <Greeting name="Sudhir" role="Developer" />;
@@ -32,11 +32,11 @@ function Greeting({ name, role }: { name: string; role: string }) {
 
 **`state`** is a component's private, local memory. It holds data that changes over time, usually in response to user interactions (clicks, form inputs, toggles) or network requests.
 
-* **Mutable (via Setter):** State is modified inside the component using setter functions (like `useState` or `useReducer`).
-* **Triggers Re-render:** Whenever state updates, React automatically re-renders the component to reflect the new state in the UI.
+- **Mutable (via Setter):** State is modified inside the component using setter functions (like `useState` or `useReducer`).
+- **Triggers Re-render:** Whenever state updates, React automatically re-renders the component to reflect the new state in the UI.
 
-```tsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function Counter() {
   // Local state variable 'count' and setter 'setCount'
@@ -49,7 +49,6 @@ function Counter() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -72,7 +71,7 @@ function Counter() {
 
 A parent component often holds **state** and passes it down to a child component as **props**. The parent can also pass down a function as a prop so the child can request state changes in the parent ("lifting state up").
 
-```tsx
+```js
 import { useState } from 'react';
 
 // Parent Component
@@ -102,5 +101,5 @@ function ThemeToggleButton({ isDark, onToggle }: { isDark: boolean; onToggle: ()
 
 ## Summary Rule of Thumb
 
-* Use **`props`** to configure a component or pass data/callbacks down the tree.
-* Use **`state`** for data that changes over time due to user interaction or async operations.
+- Use **`props`** to configure a component or pass data/callbacks down the tree.
+- Use **`state`** for data that changes over time due to user interaction or async operations.

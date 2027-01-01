@@ -22,18 +22,17 @@ Because `var` ignores the block scope of a loop, every iteration overwrites the 
 ```javascript
 for (var i = 0; i < 3; i++) {
   setTimeout(() => {
-    console.log('var i:', i);
+    console.log("var i:", i);
   }, 100);
 }
 // Logs: 3, 3, 3 (The single shared `i` finished at 3 before timers ran)
 
 for (let j = 0; j < 3; j++) {
   setTimeout(() => {
-    console.log('let j:', j);
+    console.log("let j:", j);
   }, 100);
 }
 // Logs: 0, 1, 2 (A new, distinct `j` binding is created for each iteration)
-
 ```
 
 ---
@@ -49,7 +48,6 @@ if (true) {
 }
 
 console.log("Outside block:", role); // "admin" (Leaked out!)
-
 ```
 
 With `let` or `const`, the inner `role` would create a **shadowed binding** confined strictly to the `if` block, leaving the outer `"guest"` untouched.
@@ -77,7 +75,6 @@ function processData() {
   }
   console.log(secret); // undefined
 }
-
 ```
 
 ---
@@ -93,7 +90,6 @@ function scopedFunction() {
 
 scopedFunction();
 // console.log(hidden); // ❌ ReferenceError: hidden is not defined
-
 ```
 
 # **JavaScript **`var`** Ignores Block Scope – Senior React Developer Interview Preparation**
@@ -455,9 +451,7 @@ A safer implementation:
 
 ```js
 function processPermissions(response) {
-  const accessLevel = response.isAdmin
-    ? "FULL_ACCESS"
-    : "LIMITED_ACCESS";
+  const accessLevel = response.isAdmin ? "FULL_ACCESS" : "LIMITED_ACCESS";
 
   console.log(accessLevel);
 }
@@ -487,17 +481,14 @@ The callbacks will log `undefined` because `i` reaches `users.length` before the
 
 A better React approach:
 
-```jsx
+```js
 function UserList() {
   const users = ["Amit", "Rahul", "Priya"];
 
   return (
     <div>
       {users.map((user) => (
-        <button
-          key={user}
-          onClick={() => console.log(user)}
-        >
+        <button key={user} onClick={() => console.log(user)}>
           {user}
         </button>
       ))}
@@ -547,10 +538,10 @@ Try these before checking the answers.
 **1. What is the output?**
 
 function test() {\
-  if (false) {\
-    var x = 10;\
-  }\
-  console.log(x);\
+ if (false) {\
+ var x = 10;\
+ }\
+ console.log(x);\
 }\
 test();
 
@@ -571,7 +562,7 @@ The var declaration is hoisted to the function scope, but its assignment is skip
 
 var x = 10;\
 {\
-  var x = 20;\
+ var x = 20;\
 }\
 console.log(x);
 
@@ -592,7 +583,7 @@ Both var declarations refer to the same function/global binding.
 
 let x = 10;\
 {\
-  var x = 20;\
+ var x = 20;\
 }\
 console.log(x);
 
@@ -632,14 +623,14 @@ The var binding is accessible outside the loop and has reached 2.
 **5. What is the output?**
 
 function parent() {\
-  if (true) {\
-    var x = 5;\
-  }\
-  function child() {\
-    var y = 10;\
-  }\
-  console.log(x);\
-  console.log(y);\
+ if (true) {\
+ var x = 5;\
+ }\
+ function child() {\
+ var y = 10;\
+ }\
+ console.log(x);\
+ console.log(y);\
 }\
 parent();
 

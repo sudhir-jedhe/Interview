@@ -27,7 +27,7 @@ app/
       page.tsx             -> "/settings"
 ```
 
-```tsx
+```js
 // app/(marketing)/layout.tsx
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -44,7 +44,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
 }
 ```
 
-```tsx
+```js
 // app/(marketing)/page.tsx
 export default function HomePage() {
   return <h1>Welcome</h1>
@@ -61,7 +61,7 @@ export default function AboutPage() {
 }
 ```
 
-```tsx
+```js
 // app/(app)/layout.tsx
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -76,7 +76,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 }
 ```
 
-```tsx
+```js
 // app/(app)/dashboard/page.tsx
 export default function DashboardPage() {
   return <h1>Dashboard</h1>

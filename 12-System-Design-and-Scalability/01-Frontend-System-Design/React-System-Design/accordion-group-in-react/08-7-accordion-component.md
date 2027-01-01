@@ -1,6 +1,6 @@
 # 7. Accordion Component
 
-```jsx
+```js
 export default function Accordion({ item, isOpen, onToggle }) {
   return (
     <div className={`accordion ${isOpen ? "open" : ""}`}>
@@ -31,4 +31,3 @@ export default function Accordion({ item, isOpen, onToggle }) {
 ```
 
 ---
-

@@ -7,10 +7,10 @@ Here are several ways to optimize the build process for a React app:
 **Code splitting** allows you to split your bundle into smaller chunks, so that the browser only loads the necessary JavaScript for the current page. This reduces the initial loading time.
 
 - **Dynamic Imports**: Use dynamic imports to split the code at the component or route level.
-  
-  ```jsx
-  import React, { Suspense } from 'react';
-  const HomePage = React.lazy(() => import('./HomePage'));
+
+  ```js
+  import React, { Suspense } from "react";
+  const HomePage = React.lazy(() => import("./HomePage"));
 
   const App = () => (
     <Suspense fallback={<div>Loading...</div>}>
@@ -21,12 +21,12 @@ Here are several ways to optimize the build process for a React app:
 
 - **React Router + Code Splitting**: Combine React Router with dynamic imports to load only the route-specific components.
 
-  ```jsx
-  import React, { Suspense } from 'react';
-  import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+  ```js
+  import React, { Suspense } from "react";
+  import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
 
-  const HomePage = React.lazy(() => import('./HomePage'));
-  const AboutPage = React.lazy(() => import('./AboutPage'));
+  const HomePage = React.lazy(() => import("./HomePage"));
+  const AboutPage = React.lazy(() => import("./AboutPage"));
 
   const App = () => (
     <Router>
@@ -46,9 +46,9 @@ Tree shaking is a technique that removes unused code from your JavaScript bundle
 
 - **Ensure you are using ES Modules**: Tree shaking works best when using ES modules (`import/export`) instead of CommonJS (`require/module.exports`).
 
-  ```jsx
+  ```js
   // ES Module syntax
-  import { Button } from 'library';
+  import { Button } from "library";
   ```
 
 - **Use Production Builds**: When running `npm run build` (for Create React App), it will automatically enable tree shaking.
@@ -71,8 +71,8 @@ Images and assets often contribute a significant portion to your application’s
 
 - **Lazy Load Images**: Load images only when they come into the viewport, reducing the initial page load.
 
-  ```jsx
-  import React, { useState, useEffect } from 'react';
+  ```js
+  import React, { useState, useEffect } from "react";
 
   const LazyImage = ({ src, alt }) => {
     const [isLoaded, setIsLoaded] = useState(false);
@@ -115,9 +115,9 @@ CSS is another area where optimization can improve load times.
 
   ```js
   // Example with PurgeCSS (Webpack config)
-  const purgecss = require('@fullhuman/postcss-purgecss')({
-    content: ['./src/**/*.html', './src/**/*.jsx'],
-    css: ['./src/**/*.css'],
+  const purgecss = require("@fullhuman/postcss-purgecss")({
+    content: ["./src/**/*.html", "./src/**/*.jsx"],
+    css: ["./src/**/*.css"],
   });
   ```
 
@@ -134,15 +134,15 @@ If you're using Webpack (either directly or via `create-react-app`), there are a
   ```
 
 - **Use `Webpack Bundle Analyzer`**: Analyze the size of your Webpack output to find which libraries or chunks are taking up the most space.
-  
+
   ```bash
   npm install --save-dev webpack-bundle-analyzer
   ```
 
   In your Webpack config:
-  
+
   ```js
-  const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
+  const { BundleAnalyzerPlugin } = require("webpack-bundle-analyzer");
   module.exports = {
     plugins: [new BundleAnalyzerPlugin()],
   };
@@ -154,8 +154,8 @@ Use environment variables to distinguish between development and production envi
 
 - **Minimize Logging in Production**: Turn off debugging, console logs, and other unnecessary operations in the production environment.
 
-  ```jsx
-  if (process.env.NODE_ENV === 'production') {
+  ```js
+  if (process.env.NODE_ENV === "production") {
     console.log = () => {}; // Disable logging in production
   }
   ```
@@ -174,13 +174,13 @@ Some libraries might not be tree-shakable (e.g., older CommonJS libraries). Cons
 For example, instead of:
 
 ```js
-import _ from 'lodash';
+import _ from "lodash";
 ```
 
 You can import only the specific methods you need:
 
 ```js
-import debounce from 'lodash/debounce';
+import debounce from "lodash/debounce";
 ```
 
 ### 10. **Use HTTP/2**
@@ -200,7 +200,13 @@ Compress your assets using compression algorithms like **Gzip** or **Brotli**. T
 Preloading resources that are crucial for the initial render can reduce the time to interactive (TTI).
 
 ```html
-<link rel="preload" href="/fonts/myfont.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link
+  rel="preload"
+  href="/fonts/myfont.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin="anonymous"
+/>
 ```
 
 ### Conclusion

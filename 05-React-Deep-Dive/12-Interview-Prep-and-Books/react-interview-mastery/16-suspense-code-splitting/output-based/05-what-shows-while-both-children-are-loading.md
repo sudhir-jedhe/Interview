@@ -1,6 +1,6 @@
 # What Shows While BOTH Children Are Loading vs. Just One?
 
-```jsx
+```js
 const A = React.lazy(() => import("./A")); // resolves in 100ms
 const B = React.lazy(() => import("./B")); // resolves in 500ms
 

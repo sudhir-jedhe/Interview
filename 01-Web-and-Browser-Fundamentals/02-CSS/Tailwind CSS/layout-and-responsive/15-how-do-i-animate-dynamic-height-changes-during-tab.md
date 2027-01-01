@@ -15,7 +15,7 @@ npm install @radix-ui/react-tabs framer-motion clsx tailwind-merge
 
 Using `useMeasure` (or a `ResizeObserver`) guarantees that height transitions adapt instantly whenever inner content expands, shrinks, or loads dynamically:
 
-```tsx
+```js
 import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { motion, AnimatePresence } from "framer-motion";
@@ -142,7 +142,7 @@ export function DynamicHeightTabs({
 
 ### Step 3: Example with Varying Content Heights
 
-```tsx
+```js
 import { DynamicHeightTabs } from "@/components/DynamicHeightTabs";
 
 const TABS = [
@@ -151,7 +151,9 @@ const TABS = [
     label: "Short Tab",
     content: (
       <div>
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">Quick Summary</h3>
+        <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+          Quick Summary
+        </h3>
         <p className="mt-2 text-sm text-slate-500">
           This panel is compact and has minimal content.
         </p>
@@ -163,9 +165,12 @@ const TABS = [
     label: "Medium Tab",
     content: (
       <div className="space-y-3">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">Security Checklist</h3>
+        <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+          Security Checklist
+        </h3>
         <p className="text-sm text-slate-500">
-          Complete the following verifications to activate multi-factor authentication:
+          Complete the following verifications to activate multi-factor
+          authentication:
         </p>
         <ul className="list-disc pl-5 text-sm text-slate-600 dark:text-slate-300 space-y-1">
           <li>Verify primary email</li>
@@ -180,13 +185,19 @@ const TABS = [
     label: "Long Tab",
     content: (
       <div className="space-y-4">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">Full Audit Log</h3>
+        <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+          Full Audit Log
+        </h3>
         <p className="text-sm text-slate-500">
-          Detailed trace logs recorded across your cluster over the last 30 days.
+          Detailed trace logs recorded across your cluster over the last 30
+          days.
         </p>
         <div className="space-y-2">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 text-xs flex justify-between">
+            <div
+              key={i}
+              className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 text-xs flex justify-between"
+            >
               <span>Event #{i} - Access token refreshed</span>
               <span className="text-slate-400">2h ago</span>
             </div>
@@ -204,13 +215,12 @@ export default function Demo() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Mechanics
 
-* **`mode="popLayout"` on `AnimatePresence`:** Removes the exiting panel from the document flow immediately so the incoming tab can measure and render into its natural height without being stacked below the exiting one.
-* **Separation of Outer Frame and Measured Inner Content:** The outer container applies `height: bounds.height` with `overflow-hidden`, while the inner container (`ref={ref}`) handles the actual content rendering and measurement.
-* **Spring Interpolation:** Smooth spring physics (`stiffness: 300`, `damping: 30`) ensure that height adjustments look natural and fluid alongside horizontal sliding.
+- **`mode="popLayout"` on `AnimatePresence`:** Removes the exiting panel from the document flow immediately so the incoming tab can measure and render into its natural height without being stacked below the exiting one.
+- **Separation of Outer Frame and Measured Inner Content:** The outer container applies `height: bounds.height` with `overflow-hidden`, while the inner container (`ref={ref}`) handles the actual content rendering and measurement.
+- **Spring Interpolation:** Smooth spring physics (`stiffness: 300`, `damping: 30`) ensure that height adjustments look natural and fluid alongside horizontal sliding.

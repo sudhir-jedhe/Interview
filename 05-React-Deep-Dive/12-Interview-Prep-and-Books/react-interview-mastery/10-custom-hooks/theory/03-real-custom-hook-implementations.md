@@ -2,7 +2,7 @@
 
 **useToggle** — boolean state with a toggle function:
 
-```jsx
+```js
 function useToggle(initialValue = false) {
   const [value, setValue] = useState(initialValue);
   const toggle = useCallback(() => setValue((v) => !v), []);
@@ -12,7 +12,7 @@ function useToggle(initialValue = false) {
 
 **useDebounce** — delays updating a value until it's stopped changing for a given delay:
 
-```jsx
+```js
 function useDebounce(value, delay = 300) {
   const [debounced, setDebounced] = useState(value);
   useEffect(() => {
@@ -24,7 +24,7 @@ function useDebounce(value, delay = 300) {
 
 // usage: only fires a search request 300ms after the user stops typing
 function SearchBox() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const debouncedQuery = useDebounce(query, 300);
   useEffect(() => {
     if (debouncedQuery) fetchResults(debouncedQuery);
@@ -35,7 +35,7 @@ function SearchBox() {
 
 **useLocalStorage** — state that's synced to `localStorage`, surviving page reloads:
 
-```jsx
+```js
 function useLocalStorage(key, initialValue) {
   const [value, setValue] = useState(() => {
     try {
@@ -56,9 +56,13 @@ function useLocalStorage(key, initialValue) {
 
 **useFetch** — a minimal data-fetching hook with loading/error state and request cancellation:
 
-```jsx
+```js
 function useFetch(url) {
-  const [state, setState] = useState({ data: null, loading: true, error: null });
+  const [state, setState] = useState({
+    data: null,
+    loading: true,
+    error: null,
+  });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -68,7 +72,7 @@ function useFetch(url) {
       .then((res) => res.json())
       .then((data) => setState({ data, loading: false, error: null }))
       .catch((error) => {
-        if (error.name !== 'AbortError') {
+        if (error.name !== "AbortError") {
           setState({ data: null, loading: false, error });
         }
       });
@@ -84,7 +88,7 @@ function useFetch(url) {
 
 Custom hooks can call other custom hooks — this is a normal and encouraged pattern for building complex reusable logic from simpler pieces, as long as every hook involved still follows the Rules of Hooks:
 
-```jsx
+```js
 function useDebouncedFetch(url, delay = 300) {
   const debouncedUrl = useDebounce(url, delay);
   return useFetch(debouncedUrl);

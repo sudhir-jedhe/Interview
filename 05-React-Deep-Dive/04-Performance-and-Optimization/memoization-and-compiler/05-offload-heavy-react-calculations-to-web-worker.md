@@ -12,18 +12,21 @@ Expose functions or classes using `Comlink.expose()`:
 
 ```javascript
 // worker.js
-import * as Comlink from 'comlink';
+import * as Comlink from "comlink";
 
 const heavyOperations = {
   // Simulating an expensive CPU-heavy task
   processLargeDataset(items, threshold) {
-    console.log('[Worker] Processing dataset on background thread...');
-    
+    console.log("[Worker] Processing dataset on background thread...");
+
     return items
       .filter((item) => item.score > threshold)
       .map((item) => ({
         ...item,
-        computedHash: Array.from({ length: 1000 }).reduce((acc, _, i) => acc + Math.sqrt(i), 0),
+        computedHash: Array.from({ length: 1000 }).reduce(
+          (acc, _, i) => acc + Math.sqrt(i),
+          0,
+        ),
         processedAt: Date.now(),
       }))
       .sort((a, b) => b.score - a.score);
@@ -31,7 +34,6 @@ const heavyOperations = {
 };
 
 Comlink.expose(heavyOperations);
-
 ```
 
 ---
@@ -42,8 +44,8 @@ Wrap the worker lifecycle in a custom hook to instantiate, execute, and clean up
 
 ```javascript
 // useWorker.js
-import { useEffect, useRef, useState, useCallback } from 'react';
-import * as Comlink from 'comlink';
+import { useEffect, useRef, useState, useCallback } from "react";
+import * as Comlink from "comlink";
 
 export function useDataProcessor() {
   const workerRef = useRef(null);
@@ -52,8 +54,8 @@ export function useDataProcessor() {
 
   useEffect(() => {
     // Instantiate worker using standard ES Module syntax
-    workerRef.current = new Worker(new URL('./worker.js', import.meta.url), {
-      type: 'module',
+    workerRef.current = new Worker(new URL("./worker.js", import.meta.url), {
+      type: "module",
     });
 
     // Wrap the worker interface with Comlink
@@ -67,14 +69,14 @@ export function useDataProcessor() {
 
   const runCalculation = useCallback(async (data, threshold) => {
     if (!apiRef.current) return null;
-    
+
     setLoading(true);
     try {
       // Calls the worker function as a standard async/await promise
       const result = await apiRef.current.processLargeDataset(data, threshold);
       return result;
     } catch (err) {
-      console.error('Worker error:', err);
+      console.error("Worker error:", err);
       throw err;
     } finally {
       setLoading(false);
@@ -83,17 +85,16 @@ export function useDataProcessor() {
 
   return { runCalculation, loading };
 }
-
 ```
 
 ---
 
 #### 3. Use Inside Your React Component
 
-```jsx
+```js
 // App.jsx
-import React, { useState } from 'react';
-import { useDataProcessor } from './useWorker';
+import React, { useState } from "react";
+import { useDataProcessor } from "./useWorker";
 
 export function DataDashboard({ rawData }) {
   const [results, setResults] = useState([]);
@@ -108,15 +109,15 @@ export function DataDashboard({ rawData }) {
   return (
     <div>
       <div className="controls">
-        <input 
-          type="range" 
-          min="0" 
-          max="100" 
-          value={threshold} 
-          onChange={(e) => setThreshold(Number(e.target.value))} 
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={threshold}
+          onChange={(e) => setThreshold(Number(e.target.value))}
         />
         <button onClick={handleCompute} disabled={loading}>
-          {loading ? 'Crunching data on background thread...' : 'Process Data'}
+          {loading ? "Crunching data on background thread..." : "Process Data"}
         </button>
       </div>
 
@@ -125,13 +126,14 @@ export function DataDashboard({ rawData }) {
 
       <ul>
         {results.slice(0, 10).map((item) => (
-          <li key={item.id}>{item.name}: {item.score}</li>
+          <li key={item.id}>
+            {item.name}: {item.score}
+          </li>
         ))}
       </ul>
     </div>
   );
 }
-
 ```
 
 ---
@@ -144,13 +146,12 @@ For large binary data (like `ArrayBuffer`, `Uint8Array`, `ImageBitmap`), use **T
 
 ```javascript
 // Passing an ArrayBuffer using Comlink transfer
-import { transfer } from 'comlink';
+import { transfer } from "comlink";
 
 const buffer = new Uint8Array(50_000_000).buffer; // 50MB buffer
 
 // Ownership of buffer is transferred directly to worker (zero memory clone)
 await workerApi.processBuffer(transfer(buffer, [buffer]));
-
 ```
 
 ---

@@ -23,7 +23,7 @@ Example:
 ```javascript
 let user = {
   name: "Sudhir",
-  age: 30
+  age: 30,
 };
 
 user = null;
@@ -181,7 +181,7 @@ useEffect(() => {
   async function fetchData() {
     try {
       const response = await fetch("/api/users", {
-        signal: controller.signal
+        signal: controller.signal,
       });
 
       const data = await response.json();
@@ -207,7 +207,7 @@ React developers should pay particular attention to `useEffect` cleanup.
 
 **Example: Incorrect implementation**
 
-```jsx
+```js
 function Dashboard() {
   useEffect(() => {
     const interval = setInterval(() => {
@@ -223,7 +223,7 @@ The interval continues running even after the component unmounts.
 
 **Correct implementation:**
 
-```jsx
+```js
 function Dashboard() {
   useEffect(() => {
     const interval = setInterval(() => {

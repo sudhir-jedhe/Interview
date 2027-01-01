@@ -31,13 +31,13 @@ Internal interview examples describe significant performance improvements when v
 
 Bad:
 
-```jsx
+```js
 <Row>20 nested components 10 hooks expensive calculations</Row>
 ```
 
 Good:
 
-```jsx
+```js
 <Row />
 ```
 
@@ -49,7 +49,7 @@ Virtualization reduces row count, but each visible row should still be efficient
 
 ## 3. Use `React.memo`
 
-```jsx
+```js
 const Row = React.memo(({ item }) => {
   return <div>{item.name}</div>;
 });
@@ -69,7 +69,7 @@ React's performance guidance highlights memoisation as an important optimisation
 
 Bad:
 
-```jsx
+```js
 <Row style={{ color: "red" }} onClick={() => handle(id)} />
 ```
 
@@ -77,7 +77,7 @@ Creates new references every render.
 
 Prefer:
 
-```jsx
+```js
 const style = useMemo(...)
 
 const handleClick =
@@ -90,13 +90,13 @@ const handleClick =
 
 Bad:
 
-```jsx
+```js
 key = { index };
 ```
 
 Good:
 
-```jsx
+```js
 key={row.id}
 ```
 
@@ -151,7 +151,7 @@ to minimise updates reaching virtualized components.
 
 Example:
 
-```jsx
+```js
 overscanCount={5}
 ```
 
@@ -193,7 +193,7 @@ Don't assume performance improvements—measure them.
 
 Modern React supports:
 
-```jsx
+```js
 useTransition();
 startTransition();
 ```
@@ -203,4 +203,3 @@ for non-urgent rendering work.
 React's Fiber architecture supports priority-based scheduling, time slicing, batching, and concurrent rendering features.
 
 ---
-

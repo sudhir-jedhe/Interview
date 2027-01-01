@@ -26,13 +26,13 @@ Streaming SSR + Selective Hydration (React 18 & 19):
 
 Streaming SSR allows the server to send the static "shell" of your application immediately and stream slow components over the same HTTP response as their promises resolve.
 
-* **Node.js Runtime:** `renderToPipeableStream` from `react-dom/server`
-* **Edge / Web Streams Runtime:** `renderToReadableStream` from `react-dom/server`
+- **Node.js Runtime:** `renderToPipeableStream` from `react-dom/server`
+- **Edge / Web Streams Runtime:** `renderToReadableStream` from `react-dom/server`
 
 #### How React Streams Chunks Under the Hood
 
-```tsx
-import { Suspense } from 'react';
+```js
+import { Suspense } from "react";
 
 export default function ProfilePage() {
   return (
@@ -44,7 +44,6 @@ export default function ProfilePage() {
     </main>
   );
 }
-
 ```
 
 1. **Initial Shell Delivery:** React flushes the HTML for `<header>` and the `<div id="skeleton">` fallback immediately, wrapped with special comment markers:
@@ -57,7 +56,6 @@ export default function ProfilePage() {
   <div id="skeleton">Loading activity...</div>
   <!--/$-->
 </main>
-
 ```
 
 1. **Out-of-Order HTML Streaming:** When `SlowActivityFeed` finishes loading on the server, React appends a hidden template block and a small inline script directly into the open HTTP stream:
@@ -69,7 +67,6 @@ export default function ProfilePage() {
 <script>
   $RC("B:0", "S:0"); // React Client Swap Helper: swaps skeleton with real markup
 </script>
-
 ```
 
 The browser executes `$RC` immediately, swapping out the placeholder for the real DOM tree without waiting for client JavaScript bundles.
@@ -84,9 +81,9 @@ Selective Hydration decouples hydration from bundle loading and render sequencin
 
 In React 17, wrapping a component with `React.lazy` prevented server-side rendering for that subtree. In React 18 and 19:
 
-* Server renders the lazy component's HTML into the stream.
-* Client-side React hydrates the rest of the page (e.g., navigation bars, static text) **before** the code-split bundle for the lazy component finishes downloading.
-* When that component's JavaScript chunk arrives, React hydrates *only that specific subtree*.
+- Server renders the lazy component's HTML into the stream.
+- Client-side React hydrates the rest of the page (e.g., navigation bars, static text) **before** the code-split bundle for the lazy component finishes downloading.
+- When that component's JavaScript chunk arrives, React hydrates _only that specific subtree_.
 
 #### B. Interaction Prioritization & Event Replay
 
@@ -112,9 +109,9 @@ Reprioritized:      [ Hydrate Comments (URGENT) ] ──▶ [ Resume Sidebar ]
 
 React 19 builds on React 18's foundation by tighter integration with Document Metadata, Resource Hoisting, and Server Actions:
 
-* **Resource Hoisting Coordination:** When `<link rel="stylesheet" precedence="...">` or `<style>` tags are inside a suspended stream, React 19 ensures stylesheets are inserted into `<head>` early in the stream, preventing Flash of Unstyled Content (FOUC) when replacement chunks arrive.
-* **Unified Error Recovery (`onUncaughtError`, `onCaughtError`):** Server streaming errors inside `<Suspense>` boundaries gracefully degrade on the client—React automatically falls back to client rendering for that specific boundary while keeping the rest of the stream intact.
-* **Flight Protocol Interleaving:** React 19 streams both the HTML markup and the React Flight payload (RSC tree, promises, and Server Action endpoints) over the same streaming pipeline.
+- **Resource Hoisting Coordination:** When `<link rel="stylesheet" precedence="...">` or `<style>` tags are inside a suspended stream, React 19 ensures stylesheets are inserted into `<head>` early in the stream, preventing Flash of Unstyled Content (FOUC) when replacement chunks arrive.
+- **Unified Error Recovery (`onUncaughtError`, `onCaughtError`):** Server streaming errors inside `<Suspense>` boundaries gracefully degrade on the client—React automatically falls back to client rendering for that specific boundary while keeping the rest of the stream intact.
+- **Flight Protocol Interleaving:** React 19 streams both the HTML markup and the React Flight payload (RSC tree, promises, and Server Action endpoints) over the same streaming pipeline.
 
 ---
 

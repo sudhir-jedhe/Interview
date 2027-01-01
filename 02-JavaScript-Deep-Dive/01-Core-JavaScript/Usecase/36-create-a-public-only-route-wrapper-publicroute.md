@@ -14,7 +14,7 @@ Just like you create a `ProtectedRoute` to block unauthenticated users from seei
 
 ### `src/routes/PublicRoute.jsx`
 
-```jsx
+```js
 import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../context/AuthContext"; // Or pull token from Redux / localStorage
@@ -48,7 +48,7 @@ Wrap your public-only pages (`/login`, `/register`, `/forgot-password`) inside t
 
 ### `src/App.jsx`
 
-```jsx
+```js
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import PublicRoute from "./routes/PublicRoute";
 import ProtectedRoute from "./routes/ProtectedRoute";
@@ -85,7 +85,7 @@ export default function App() {
 
 Inside your Login component, make sure you perform a replacement redirect right after the API returns a successful token/session.
 
-```jsx
+```js
 // src/pages/Login.jsx
 import { useNavigate } from "react-router-dom";
 
@@ -131,7 +131,7 @@ Here is a comprehensive list of real-world React routing, state, and API scenari
 - **The Problem:** A user clicks a link to view a specific item (`/orders/123`), but they aren't logged in. They get redirected to `/login`. After logging in, they are sent to the generic `/dashboard` instead of the order page they originally wanted.
 - **The Solution:** Save the attempted URL in the router's location state when redirecting to `/login`, then navigate back to it after successful authentication.
 
-```jsx
+```js
 // Inside ProtectedRoute.jsx
 import { Navigate, useLocation } from "react-router-dom";
 
@@ -164,7 +164,7 @@ const handleLoginSuccess = () => {
 - **The Problem:** A user opens your app in two browser tabs. They log out in Tab A, but Tab B still looks logged in and exposes private UI until the user clicks something that throws an error.
 - **The Solution:** Listen to the browser's `storage` event. When `localStorage` changes in another tab, update the React state across all open tabs immediately.
 
-```jsx
+```js
 // Inside AuthContext.jsx
 useEffect(() => {
   const handleStorageChange = (event) => {
@@ -187,7 +187,7 @@ useEffect(() => {
 - **The Problem:** A user spends 10 minutes typing a blog post or complex form, accidentally clicks a navigation link in the sidebar, and loses all their work.
 - **The Solution:** Use React Router's `useBlocker` hook (or `unstable_useBlocker` depending on version) to trigger a modal warning when navigation is attempted with dirty state.
 
-```jsx
+```js
 import { useBlocker } from "react-router-dom";
 
 function EditProfileForm() {
@@ -222,7 +222,7 @@ function EditProfileForm() {
 - **The Problem:** A normal user types `/admin` in the browser URL bar. They shouldn't see administrative options or render admin component trees.
 - **The Solution:** Extend your router guard to evaluate user roles or explicit permission scopes before rendering routes.
 
-```jsx
+```js
 // RoleGuard.jsx
 export default function RoleGuard({ allowedRoles, children }) {
   const { user } = useAuth(); // e.g. user.role = 'USER'
@@ -295,7 +295,7 @@ apiClient.interceptors.response.use(
 - **The Problem:** Users apply complex search filters (like category, price, sorting), but refreshing the page resets everything. Or, they want to share the filtered view link with a teammate, but the URL doesn't reflect the selected filters.
 - **The Solution:** Treat the URL's query parameters (`useSearchParams`) as the single source of truth for UI state instead of `useState`.
 
-```jsx
+```js
 import { useSearchParams } from "react-router-dom";
 
 export function ProductList() {
@@ -347,7 +347,7 @@ Here are the most common real-world use cases where Context API and Routes inter
 
 #### Implementation
 
-```jsx
+```js
 // 1. AuthContext.js
 import { createContext, useContext, useState } from "react";
 
@@ -371,7 +371,7 @@ export function AuthProvider({ children }) {
 export const useAuth = () => useContext(AuthContext);
 ```
 
-```jsx
+```js
 // 2. ProtectedRoute.js
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "./AuthContext";
@@ -389,7 +389,7 @@ export function ProtectedRoute() {
 }
 ```
 
-```jsx
+```js
 // 3. AppRoutes.js
 import { Routes, Route } from "react-router-dom";
 import { ProtectedRoute } from "./ProtectedRoute";
@@ -417,7 +417,7 @@ export function AppRoutes() {
 
 #### Implementation
 
-```jsx
+```js
 // RoleGuard.js
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "./AuthContext";
@@ -449,11 +449,11 @@ export function RoleGuard({ allowedRoles }) {
 
 ### 3. Public-Only Routes (Preventing Access to Login Page)
 
-**The Scenario:** If a user is *already* logged in and manually navigates to `/login` or `/register`, they should be redirected immediately to `/dashboard` instead of seeing the login form again.
+**The Scenario:** If a user is _already_ logged in and manually navigates to `/login` or `/register`, they should be redirected immediately to `/dashboard` instead of seeing the login form again.
 
 #### Implementation
 
-```jsx
+```js
 // PublicOnlyRoute.js
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "./AuthContext";
@@ -483,7 +483,7 @@ export function PublicOnlyRoute() {
 
 #### Implementation
 
-```jsx
+```js
 // ThemeContext.js
 import { createContext, useContext, useState } from "react";
 
@@ -502,7 +502,7 @@ export function ThemeProvider({ children }) {
 }
 ```
 
-```jsx
+```js
 // App.js — Wrapping Router with Theme Context
 export default function App() {
   return (
@@ -524,7 +524,7 @@ export default function App() {
 
 #### Implementation
 
-```jsx
+```js
 // CheckoutContext.js
 const CheckoutContext = createContext();
 
@@ -565,7 +565,7 @@ export function CheckoutLayout() {
 
 #### Implementation
 
-```jsx
+```js
 // HeaderContext.js
 const HeaderContext = createContext();
 

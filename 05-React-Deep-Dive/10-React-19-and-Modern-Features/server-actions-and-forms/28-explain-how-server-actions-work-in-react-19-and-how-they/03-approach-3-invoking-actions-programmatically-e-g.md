@@ -2,7 +2,7 @@
 
 Server Actions are standard async JavaScript functions. You can trigger them outside forms inside event handlers using `useTransition`:
 
-```tsx
+```js
 // LikeButton.tsx (Client Component)
 'use client';
 
@@ -35,22 +35,21 @@ export function LikeButton({ postId }: { postId: string }) {
 Because Server Actions expose public HTTP endpoints under the hood, security must be handled carefully:
 
 1. **Always Validate Inputs:** Never trust client-provided parameters. Validate incoming `FormData` or arguments using libraries like Zod inside the action.
-2. **Check Authentication & Authorization:** Ensure the active user session is authorized to perform the action *inside* the Server Action body:
+2. **Check Authentication & Authorization:** Ensure the active user session is authorized to perform the action _inside_ the Server Action body:
 
 ```typescript
-'use server';
+"use server";
 
 export async function deletePost(postId: string) {
   const session = await getSession();
-  if (!session) throw new Error('Unauthorized');
+  if (!session) throw new Error("Unauthorized");
 
   // Verify ownership
   const post = await db.post.findUnique({ where: { id: postId } });
-  if (post.userId !== session.user.id) throw new Error('Forbidden');
+  if (post.userId !== session.user.id) throw new Error("Forbidden");
 
   await db.post.delete({ where: { id: postId } });
 }
-
 ```
 
 1. **Arguments Must Be Serializable:** Because arguments travel over HTTP, you can pass primitives, plain objects, arrays, `FormData`, or `Date` objects—but **not** non-serializable values like JavaScript functions or complex class instances.

@@ -71,7 +71,7 @@ REST · Gateway · Authentication · Microservices
 
 Consider this implementation:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -85,9 +85,7 @@ function AccountsPage() {
       try {
         setLoading(true);
 
-        const response = await axios.get(
-          "/api/accounts"
-        );
+        const response = await axios.get("/api/accounts");
 
         setAccounts(response.data);
       } catch (error) {
@@ -184,8 +182,8 @@ const httpClient = axios.create({
   timeout: 15000,
 
   headers: {
-    "Content-Type": "application/json"
-  }
+    "Content-Type": "application/json",
+  },
 });
 
 export default httpClient;
@@ -198,15 +196,11 @@ For a Create React App project, environment variable naming differs. For example
 `features/accounts/services/accountService.js`
 
 ```js
-import httpClient from
-  "../../../infrastructure/api/httpClient";
+import httpClient from "../../../infrastructure/api/httpClient";
 
 export const accountService = {
   getAccounts: async (config = {}) => {
-    const response = await httpClient.get(
-      "/accounts",
-      config
-    );
+    const response = await httpClient.get("/accounts", config);
 
     return response.data;
   },
@@ -214,7 +208,7 @@ export const accountService = {
   getAccountById: async (accountId, config = {}) => {
     const response = await httpClient.get(
       `/accounts/${encodeURIComponent(accountId)}`,
-      config
+      config,
     );
 
     return response.data;
@@ -223,11 +217,11 @@ export const accountService = {
   updateAccount: async (accountId, payload) => {
     const response = await httpClient.patch(
       `/accounts/${encodeURIComponent(accountId)}`,
-      payload
+      payload,
     );
 
     return response.data;
-  }
+  },
 };
 ```
 
@@ -287,7 +281,7 @@ httpClient.interceptors.request.use(
 
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 ```
 
@@ -350,7 +344,7 @@ httpClient.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 ```
 
@@ -443,10 +437,7 @@ httpClient.interceptors.response.use(
           .then((response) => {
             const newToken = response.data.accessToken;
 
-            sessionStorage.setItem(
-              "accessToken",
-              newToken
-            );
+            sessionStorage.setItem("accessToken", newToken);
 
             return newToken;
           })
@@ -457,8 +448,7 @@ httpClient.interceptors.response.use(
 
       const newToken = await refreshPromise;
 
-      originalRequest.headers.Authorization =
-        `Bearer ${newToken}`;
+      originalRequest.headers.Authorization = `Bearer ${newToken}`;
 
       return httpClient(originalRequest);
     } catch (refreshError) {
@@ -468,7 +458,7 @@ httpClient.interceptors.response.use(
 
       return Promise.reject(refreshError);
     }
-  }
+  },
 );
 ```
 
@@ -521,13 +511,13 @@ export const queryClient = new QueryClient({
 
       retry: 1,
 
-      refetchOnWindowFocus: true
+      refetchOnWindowFocus: true,
     },
 
     mutations: {
-      retry: 0
-    }
-  }
+      retry: 0,
+    },
+  },
 });
 ```
 
@@ -541,24 +531,20 @@ For operations such as payments, transfers or order creation, use backend-suppor
 
 `main.jsx`
 
-```jsx
+```js
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-import {
-  QueryClientProvider
-} from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 
 import { queryClient } from "./app/queryClient";
 
 import App from "./App";
 
-ReactDOM.createRoot(
-  document.getElementById("root")
-).render(
+ReactDOM.createRoot(document.getElementById("root")).render(
   <QueryClientProvider client={queryClient}>
     <App />
-  </QueryClientProvider>
+  </QueryClientProvider>,
 );
 ```
 
@@ -570,25 +556,13 @@ ReactDOM.createRoot(
 export const accountKeys = {
   all: ["accounts"],
 
-  lists: () => [
-    ...accountKeys.all,
-    "list"
-  ],
+  lists: () => [...accountKeys.all, "list"],
 
-  list: (filters) => [
-    ...accountKeys.lists(),
-    filters
-  ],
+  list: (filters) => [...accountKeys.lists(), filters],
 
-  details: () => [
-    ...accountKeys.all,
-    "detail"
-  ],
+  details: () => [...accountKeys.all, "detail"],
 
-  detail: (accountId) => [
-    ...accountKeys.details(),
-    accountId
-  ]
+  detail: (accountId) => [...accountKeys.details(), accountId],
 };
 ```
 
@@ -611,8 +585,7 @@ For example:
 ```js
 import { useQuery } from "@tanstack/react-query";
 
-import { accountService } from
-  "../services/accountService";
+import { accountService } from "../services/accountService";
 
 import { accountKeys } from "../accountKeys";
 
@@ -623,26 +596,19 @@ export function useAccounts(filters = {}) {
     queryFn: ({ signal }) =>
       accountService.getAccounts({
         params: filters,
-        signal
-      })
+        signal,
+      }),
   });
 }
 ```
 
 ### **F. Consume the hook**
 
-```jsx
-import { useAccounts } from
-  "../hooks/useAccounts";
+```js
+import { useAccounts } from "../hooks/useAccounts";
 
 function AccountsPage() {
-  const {
-    data,
-    isLoading,
-    isError,
-    error,
-    refetch
-  } = useAccounts();
+  const { data, isLoading, isError, error, refetch } = useAccounts();
 
   if (isLoading) {
     return <p>Loading accounts...</p>;
@@ -652,9 +618,7 @@ function AccountsPage() {
     return (
       <div>
         <p>{error.message}</p>
-        <button onClick={() => refetch()}>
-          Retry
-        </button>
+        <button onClick={() => refetch()}>Retry</button>
       </div>
     );
   }
@@ -662,9 +626,7 @@ function AccountsPage() {
   return (
     <div>
       {data.map((account) => (
-        <p key={account.id}>
-          {account.accountName}
-        </p>
+        <p key={account.id}>{account.accountName}</p>
       ))}
     </div>
   );
@@ -721,12 +683,9 @@ useEffect(() => {
 
   async function fetchAccounts() {
     try {
-      const response = await fetch(
-        "/api/accounts",
-        {
-          signal: controller.signal
-        }
-      );
+      const response = await fetch("/api/accounts", {
+        signal: controller.signal,
+      });
 
       if (!response.ok) {
         throw new Error("Unable to fetch accounts");
@@ -758,12 +717,9 @@ Axios supports the standard `AbortController` signal.
 const controller = new AbortController();
 
 try {
-  const response = await httpClient.get(
-    "/accounts",
-    {
-      signal: controller.signal
-    }
-  );
+  const response = await httpClient.get("/accounts", {
+    signal: controller.signal,
+  });
 
   console.log(response.data);
 } catch (error) {
@@ -789,13 +745,10 @@ Pass that signal to Axios:
 ```js
 export const accountService = {
   getAccounts: async ({ signal }) => {
-    const response = await httpClient.get(
-      "/accounts",
-      { signal }
-    );
+    const response = await httpClient.get("/accounts", { signal });
 
     return response.data;
-  }
+  },
 };
 ```
 
@@ -806,8 +759,7 @@ export function useAccounts() {
   return useQuery({
     queryKey: ["accounts"],
 
-    queryFn: ({ signal }) =>
-      accountService.getAccounts({ signal })
+    queryFn: ({ signal }) => accountService.getAccounts({ signal }),
   });
 }
 ```
@@ -875,13 +827,9 @@ const queryClient = new QueryClient({
     queries: {
       retry: 3,
 
-      retryDelay: (attemptIndex) =>
-        Math.min(
-          1000 * 2 ** attemptIndex,
-          30000
-        )
-    }
-  }
+      retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
+    },
+  },
 });
 ```
 
@@ -923,9 +871,9 @@ const queryClient = new QueryClient({
         }
 
         return failureCount < 3;
-      }
-    }
-  }
+      },
+    },
+  },
 });
 ```
 
@@ -956,7 +904,7 @@ Example:
 ```js
 const httpClient = axios.create({
   baseURL: "/api",
-  timeout: 10000
+  timeout: 10000,
 });
 ```
 
@@ -1046,7 +994,7 @@ export class ApiError extends Error {
     code,
     details,
     requestId,
-    isNetworkError = false
+    isNetworkError = false,
   }) {
     super(message);
 
@@ -1076,9 +1024,7 @@ export function normalizeApiError(error) {
     const response = error.response;
 
     return new ApiError({
-      message:
-        response.data?.message ||
-        "Request failed",
+      message: response.data?.message || "Request failed",
 
       status: response.status,
 
@@ -1086,8 +1032,7 @@ export function normalizeApiError(error) {
 
       details: response.data?.details,
 
-      requestId:
-        response.headers["x-request-id"]
+      requestId: response.headers["x-request-id"],
     });
   }
 
@@ -1095,12 +1040,12 @@ export function normalizeApiError(error) {
     return new ApiError({
       message: "Unable to connect to the server",
 
-      isNetworkError: true
+      isNetworkError: true,
     });
   }
 
   return new ApiError({
-    message: error.message || "Unexpected error"
+    message: error.message || "Unexpected error",
   });
 }
 ```
@@ -1114,17 +1059,12 @@ httpClient.interceptors.response.use(
   (response) => response,
 
   (error) => {
-    if (
-      error.code === "ERR_CANCELED" ||
-      error.name === "CanceledError"
-    ) {
+    if (error.code === "ERR_CANCELED" || error.name === "CanceledError") {
       return Promise.reject(error);
     }
 
-    return Promise.reject(
-      normalizeApiError(error)
-    );
-  }
+    return Promise.reject(normalizeApiError(error));
+  },
 );
 ```
 
@@ -1142,8 +1082,7 @@ function AccountsPage() {
         <h3>Unable to load accounts</h3>
 
         <p>
-          {error.message ===
-          "Unable to connect to the server"
+          {error.message === "Unable to connect to the server"
             ? "Please check your internet connection."
             : "Please try again later."}
         </p>
@@ -1154,9 +1093,7 @@ function AccountsPage() {
   return (
     <div>
       {data?.map((account) => (
-        <p key={account.id}>
-          {account.accountName}
-        </p>
+        <p key={account.id}>{account.accountName}</p>
       ))}
     </div>
   );
@@ -1230,28 +1167,16 @@ export const queryKeys = {
   accounts: {
     all: ["accounts"],
 
-    list: (filters) => [
-      "accounts",
-      "list",
-      filters
-    ],
+    list: (filters) => ["accounts", "list", filters],
 
-    detail: (id) => [
-      "accounts",
-      "detail",
-      id
-    ]
+    detail: (id) => ["accounts", "detail", id],
   },
 
   transactions: {
     all: ["transactions"],
 
-    list: (filters) => [
-      "transactions",
-      "list",
-      filters
-    ]
-  }
+    list: (filters) => ["transactions", "list", filters],
+  },
 };
 ```
 
@@ -1261,10 +1186,9 @@ export const queryKeys = {
 const { data } = useQuery({
   queryKey: queryKeys.accounts.list({}),
 
-  queryFn: ({ signal }) =>
-    accountService.getAccounts({ signal }),
+  queryFn: ({ signal }) => accountService.getAccounts({ signal }),
 
-  staleTime: 60 * 1000
+  staleTime: 60 * 1000,
 });
 ```
 
@@ -1280,8 +1204,8 @@ queryClient.setQueryData(
 
   (oldData) => ({
     ...oldData,
-    nickname: "Primary Savings"
-  })
+    nickname: "Primary Savings",
+  }),
 );
 ```
 
@@ -1317,16 +1241,16 @@ A successful payment may affect multiple features.
 async function handlePaymentSuccess(queryClient) {
   await Promise.all([
     queryClient.invalidateQueries({
-      queryKey: ["accounts"]
+      queryKey: ["accounts"],
     }),
 
     queryClient.invalidateQueries({
-      queryKey: ["transactions"]
+      queryKey: ["transactions"],
     }),
 
     queryClient.invalidateQueries({
-      queryKey: ["dashboard"]
-    })
+      queryKey: ["dashboard"],
+    }),
   ]);
 }
 ```
@@ -1394,16 +1318,13 @@ Possible response:
 ```js
 export const transactionService = {
   getTransactions: async (params, signal) => {
-    const response = await httpClient.get(
-      "/transactions",
-      {
-        params,
-        signal
-      }
-    );
+    const response = await httpClient.get("/transactions", {
+      params,
+      signal,
+    });
 
     return response.data;
-  }
+  },
 };
 ```
 
@@ -1414,19 +1335,12 @@ import { useQuery } from "@tanstack/react-query";
 
 export function useTransactions(page, limit) {
   return useQuery({
-    queryKey: [
-      "transactions",
-      { page, limit }
-    ],
+    queryKey: ["transactions", { page, limit }],
 
     queryFn: ({ signal }) =>
-      transactionService.getTransactions(
-        { page, limit },
-        signal
-      ),
+      transactionService.getTransactions({ page, limit }, signal),
 
-    placeholderData: (previousData) =>
-      previousData
+    placeholderData: (previousData) => previousData,
   });
 }
 ```
@@ -1437,7 +1351,7 @@ This avoids an empty UI between page transitions.
 
 ### **D. Pagination component**
 
-```jsx
+```js
 import { useState } from "react";
 
 function TransactionsPage() {
@@ -1445,11 +1359,7 @@ function TransactionsPage() {
 
   const limit = 10;
 
-  const {
-    data,
-    isFetching,
-    isError
-  } = useTransactions(page, limit);
+  const { data, isFetching, isError } = useTransactions(page, limit);
 
   if (isError) {
     return <p>Unable to load transactions.</p>;
@@ -1460,15 +1370,10 @@ function TransactionsPage() {
       {isFetching && <p>Loading...</p>}
 
       {data?.data.map((transaction) => (
-        <div key={transaction.id}>
-          {transaction.description}
-        </div>
+        <div key={transaction.id}>{transaction.description}</div>
       ))}
 
-      <button
-        disabled={page === 1}
-        onClick={() => setPage((p) => p - 1)}
-      >
+      <button disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
         Previous
       </button>
 
@@ -1477,9 +1382,7 @@ function TransactionsPage() {
       </span>
 
       <button
-        disabled={
-          page >= data?.pagination.totalPages
-        }
+        disabled={page >= data?.pagination.totalPages}
         onClick={() => setPage((p) => p + 1)}
       >
         Next
@@ -1542,31 +1445,25 @@ export function useInfiniteTransactions() {
       return transactionService.getTransactions(
         {
           cursor: pageParam,
-          limit: 20
+          limit: 20,
         },
-        signal
+        signal,
       );
     },
 
     initialPageParam: null,
 
-    getNextPageParam: (lastPage) =>
-      lastPage.nextCursor ?? undefined
+    getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
   });
 }
 ```
 
 Consume it:
 
-```jsx
+```js
 function TransactionFeed() {
-  const {
-    data,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isLoading
-  } = useInfiniteTransactions();
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
+    useInfiniteTransactions();
 
   if (isLoading) {
     return <p>Loading transactions...</p>;
@@ -1576,19 +1473,15 @@ function TransactionFeed() {
     <div>
       {data.pages.flatMap((page) =>
         page.data.map((transaction) => (
-          <p key={transaction.id}>
-            {transaction.description}
-          </p>
-        ))
+          <p key={transaction.id}>{transaction.description}</p>
+        )),
       )}
 
       <button
         disabled={!hasNextPage || isFetchingNextPage}
         onClick={() => fetchNextPage()}
       >
-        {isFetchingNextPage
-          ? "Loading..."
-          : "Load More"}
+        {isFetchingNextPage ? "Loading..." : "Load More"}
       </button>
     </div>
   );
@@ -1656,23 +1549,17 @@ First, create the service:
 ```js
 export const beneficiaryService = {
   createBeneficiary: async (payload) => {
-    const response = await httpClient.post(
-      "/beneficiaries",
-      payload
-    );
+    const response = await httpClient.post("/beneficiaries", payload);
 
     return response.data;
-  }
+  },
 };
 ```
 
 Create the mutation hook:
 
 ```js
-import {
-  useMutation,
-  useQueryClient
-} from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export function useCreateBeneficiary() {
   const queryClient = useQueryClient();
@@ -1682,69 +1569,56 @@ export function useCreateBeneficiary() {
 
     onMutate: async (newBeneficiary) => {
       await queryClient.cancelQueries({
-        queryKey: ["beneficiaries"]
+        queryKey: ["beneficiaries"],
       });
 
-      const previousBeneficiaries =
-        queryClient.getQueryData([
-          "beneficiaries"
-        ]);
+      const previousBeneficiaries = queryClient.getQueryData(["beneficiaries"]);
 
-      queryClient.setQueryData(
-        ["beneficiaries"],
-        (old = []) => [
-          ...old,
-          {
-            ...newBeneficiary,
-            id: `temporary-${Date.now()}`,
-            optimistic: true
-          }
-        ]
-      );
+      queryClient.setQueryData(["beneficiaries"], (old = []) => [
+        ...old,
+        {
+          ...newBeneficiary,
+          id: `temporary-${Date.now()}`,
+          optimistic: true,
+        },
+      ]);
 
       return {
-        previousBeneficiaries
+        previousBeneficiaries,
       };
     },
 
-    onError: (
-      error,
-      newBeneficiary,
-      context
-    ) => {
+    onError: (error, newBeneficiary, context) => {
       queryClient.setQueryData(
         ["beneficiaries"],
-        context?.previousBeneficiaries
+        context?.previousBeneficiaries,
       );
     },
 
     onSettled: () => {
       queryClient.invalidateQueries({
-        queryKey: ["beneficiaries"]
+        queryKey: ["beneficiaries"],
       });
-    }
+    },
   });
 }
 ```
 
 Consume it:
 
-```jsx
+```js
 function AddBeneficiary() {
   const mutation = useCreateBeneficiary();
 
   const handleAdd = () => {
     mutation.mutate({
       name: "John",
-      accountNumber: "123456789"
+      accountNumber: "123456789",
     });
   };
 
   return (
-    <button
-      onClick={handleAdd}
-      disabled={mutation.isPending}
-    >
+    <button onClick={handleAdd} disabled={mutation.isPending}>
       Add Beneficiary
     </button>
   );
@@ -1812,8 +1686,7 @@ Example:
 import { useEffect, useState } from "react";
 
 export function useDebounce(value, delay = 500) {
-  const [debouncedValue, setDebouncedValue] =
-    useState(value);
+  const [debouncedValue, setDebouncedValue] = useState(value);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -1829,43 +1702,33 @@ export function useDebounce(value, delay = 500) {
 
 Use it with TanStack Query:
 
-```jsx
+```js
 function TransactionSearch() {
   const [search, setSearch] = useState("");
 
   const debouncedSearch = useDebounce(search, 500);
 
   const { data, isFetching } = useQuery({
-    queryKey: [
-      "transactions",
-      { search: debouncedSearch }
-    ],
+    queryKey: ["transactions", { search: debouncedSearch }],
 
     queryFn: ({ signal }) =>
-      transactionService.getTransactions(
-        { search: debouncedSearch },
-        signal
-      ),
+      transactionService.getTransactions({ search: debouncedSearch }, signal),
 
-    enabled: debouncedSearch.trim().length >= 2
+    enabled: debouncedSearch.trim().length >= 2,
   });
 
   return (
     <div>
       <input
         value={search}
-        onChange={(event) =>
-          setSearch(event.target.value)
-        }
+        onChange={(event) => setSearch(event.target.value)}
         placeholder="Search transactions"
       />
 
       {isFetching && <p>Searching...</p>}
 
       {data?.map((transaction) => (
-        <p key={transaction.id}>
-          {transaction.description}
-        </p>
+        <p key={transaction.id}>{transaction.description}</p>
       ))}
     </div>
   );
@@ -1920,8 +1783,7 @@ export function mapAccount(apiAccount) {
 
     accountName: apiAccount.account_name,
 
-    availableBalance:
-      apiAccount.available_balance
+    availableBalance: apiAccount.available_balance,
   };
 }
 ```
@@ -1931,13 +1793,10 @@ export function mapAccount(apiAccount) {
 ```js
 export const accountService = {
   getAccounts: async (config = {}) => {
-    const response = await httpClient.get(
-      "/accounts",
-      config
-    );
+    const response = await httpClient.get("/accounts", config);
 
     return response.data.result.map(mapAccount);
-  }
+  },
 };
 ```
 
@@ -2013,7 +1872,7 @@ import axios from "axios";
 const httpClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
 
-  timeout: 15000
+  timeout: 15000,
 });
 
 export default httpClient;
@@ -2061,10 +1920,10 @@ export const handlers = [
       {
         id: "ACC-101",
         accountName: "Savings Account",
-        balance: 125000
-      }
+        balance: 125000,
+      },
     ]);
-  })
+  }),
 ];
 ```
 
@@ -2081,14 +1940,10 @@ You can test:
 
 ### **B. Component testing example**
 
-```jsx
-import {
-  render,
-  screen
-} from "@testing-library/react";
+```js
+import { render, screen } from "@testing-library/react";
 
-import { QueryClient, QueryClientProvider } from
-  "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import AccountsPage from "./AccountsPage";
 
@@ -2096,20 +1951,18 @@ test("displays account information", async () => {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
-        retry: false
-      }
-    }
+        retry: false,
+      },
+    },
   });
 
   render(
     <QueryClientProvider client={queryClient}>
       <AccountsPage />
-    </QueryClientProvider>
+    </QueryClientProvider>,
   );
 
-  expect(
-    await screen.findByText("Savings Account")
-  ).toBeInTheDocument();
+  expect(await screen.findByText("Savings Account")).toBeInTheDocument();
 });
 ```
 
@@ -2141,8 +1994,7 @@ Useful metrics include:
 import { randomUUID } from "crypto";
 
 httpClient.interceptors.request.use((config) => {
-  config.headers["X-Correlation-ID"] =
-    randomUUID();
+  config.headers["X-Correlation-ID"] = randomUUID();
 
   return config;
 });

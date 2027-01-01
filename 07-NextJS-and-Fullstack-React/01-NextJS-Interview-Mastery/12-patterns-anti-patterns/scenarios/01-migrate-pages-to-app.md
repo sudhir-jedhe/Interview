@@ -2,13 +2,13 @@
 
 **Problem:** A team is incrementally migrating from Pages Router to App Router, route by route (using Next.js's supported side-by-side migration approach). The next target is a settings page that currently uses `getServerSideProps` to fetch the current user's profile and preferences on every request (data that's per-user and must always be fresh — no caching).
 
-```tsx
+```js
 // Pages Router: pages/settings.tsx (before)
 export async function getServerSideProps(context) {
   const sessionCookie = context.req.cookies.session;
   const user = await getUserFromSession(sessionCookie);
   if (!user) {
-    return { redirect: { destination: '/login', permanent: false } };
+    return { redirect: { destination: "/login", permanent: false } };
   }
   return { props: { user } };
 }
@@ -20,22 +20,22 @@ export default function SettingsPage({ user }) {
 
 **Approach:** Map `getServerSideProps`'s three responsibilities individually to their App Router equivalents: reading the request (cookies), an unconditional fresh fetch (no caching), and conditional redirect logic (`{ redirect: ... }`) becomes an explicit `redirect()` call.
 
-```tsx
+```js
 // App Router: app/settings/page.tsx (after)
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
-import { SettingsForm } from './settings-form';
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { SettingsForm } from "./settings-form";
 
 export default async function SettingsPage() {
   const cookieStore = await cookies();
-  const sessionCookie = cookieStore.get('session')?.value;
+  const sessionCookie = cookieStore.get("session")?.value;
 
   const user = await getUserFromSession(sessionCookie); // no cache: 'no-store' needed --
   // this isn't a `fetch` call to an external URL in this example, it's a direct
   // server-side function call, which always runs fresh on every request by nature.
 
   if (!user) {
-    redirect('/login');
+    redirect("/login");
   }
 
   return <SettingsForm user={user} />;

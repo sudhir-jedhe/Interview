@@ -24,8 +24,8 @@ Set-Cookie: session_id=xyz123; Secure; HttpOnly; SameSite=Lax; Domain=app.com; P
 <br>• **`Strict`:** Cookie is never sent on cross-site requests (e.g., clicking an external link). <br>
 
 <br>• **`Lax`:** Cookie is sent on top-level cross-site navigations (e.g., standard links), but blocked on cross-site sub-requests (e.g., `POST` forms or images). | **Cross-Site Request Forgery (CSRF):** Prevents unauthorized external sites from triggering actions using the user's active session. |
-| **`Domain` & `Path**` | Restricts which domains (e.g., `app.example.com`) and URL paths (e.g., `/api`) can receive the cookie. | Limits scope of exposure across subdomains. |
-|**`Max-Age` / `Expires**` | Defines the cookie's expiration time. If omitted, the cookie becomes a **Session Cookie** and expires when the browser closes. | Prevents stale credentials from persisting indefinitely on disk. |
+| **`Domain` & `Path**`| Restricts which domains (e.g.,`app.example.com`) and URL paths (e.g., `/api`) can receive the cookie. | Limits scope of exposure across subdomains. |
+|**`Max-Age`/`Expires**` | Defines the cookie's expiration time. If omitted, the cookie becomes a **Session Cookie\*\* and expires when the browser closes. | Prevents stale credentials from persisting indefinitely on disk. |
 
 ---
 
@@ -49,13 +49,13 @@ Set-Cookie: session_id=xyz123; Secure; HttpOnly; SameSite=Lax; Domain=app.com; P
 
 ### Scenario A: Sensitive Authentication Tokens (JWT / Session IDs)
 
-* **Goal:** Maintain authenticated state across page reloads without exposing tokens to XSS attacks.
-* **Implementation:** **Backend HTTP-Only Cookies.** The React client never handles raw token strings in JavaScript or stores them in `localStorage`. The browser attaches the `HttpOnly` cookie to API calls automatically.
+- **Goal:** Maintain authenticated state across page reloads without exposing tokens to XSS attacks.
+- **Implementation:** **Backend HTTP-Only Cookies.** The React client never handles raw token strings in JavaScript or stores them in `localStorage`. The browser attaches the `HttpOnly` cookie to API calls automatically.
 
 ### Scenario B: Client Personalization (UI Theme, Locale, Currency)
 
-* **Goal:** Store non-sensitive preferences that are needed both on the server (for Server-Side Rendering / SSR) and on the client.
-* **Implementation:** Client-readable cookies (without `HttpOnly`) accessed via a React hook or utility.
+- **Goal:** Store non-sensitive preferences that are needed both on the server (for Server-Side Rendering / SSR) and on the client.
+- **Implementation:** Client-readable cookies (without `HttpOnly`) accessed via a React hook or utility.
 
 ---
 
@@ -75,8 +75,8 @@ npm install -D @types/js-cookie
 
 ```typescript
 // src/hooks/useCookie.ts
-import { useState, useCallback } from 'react';
-import Cookies from 'js-cookie';
+import { useState, useCallback } from "react";
+import Cookies from "js-cookie";
 
 export function useCookie(key: string, initialValue: string) {
   // Read initial cookie value or fall back to default
@@ -89,13 +89,13 @@ export function useCookie(key: string, initialValue: string) {
       // Enforce default security settings for client-set cookies
       Cookies.set(key, newValue, {
         expires: 30, // 30 Days
-        sameSite: 'lax',
-        secure: window.location.protocol === 'https:',
+        sameSite: "lax",
+        secure: window.location.protocol === "https:",
         ...options,
       });
       setStoredValue(newValue);
     },
-    [key]
+    [key],
   );
 
   const deleteCookie = useCallback(() => {
@@ -105,12 +105,11 @@ export function useCookie(key: string, initialValue: string) {
 
   return [storedValue, updateCookie, deleteCookie] as const;
 }
-
 ```
 
 #### Using the Hook in a UI Component (`src/components/ThemeSelector.tsx`)
 
-```tsx
+```js
 // src/components/ThemeSelector.tsx
 import React from 'react';
 import { useCookie } from '../hooks/useCookie';
@@ -144,19 +143,18 @@ When handling sensitive authentication state, the React client does **not** writ
 #### Setting Up Axios for Cookie Credentials (`src/api/client.ts`)
 
 ```typescript
-import axios from 'axios';
+import axios from "axios";
 
 export const apiClient = axios.create({
-  baseURL: 'https://api.example.com',
+  baseURL: "https://api.example.com",
   // Crucial: Instructs browser to include HTTP-Only cookies on cross-origin requests
   withCredentials: true,
 });
-
 ```
 
 #### Authentication Flow Component (`src/components/LoginForm.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { apiClient } from '../api/client';
 
@@ -169,7 +167,7 @@ export const LoginForm: React.FC = () => {
     try {
       // 1. Submit credentials
       await apiClient.post('/api/v1/login', { email, password });
-      
+
       // The backend returns a response with the header:
       // Set-Cookie: auth_token=...; HttpOnly; Secure; SameSite=Lax
       // The browser automatically stores the cookie. JS cannot read it.
@@ -226,9 +224,9 @@ Set-Cookie: auth_session=eyJhbGciOi...; Secure; HttpOnly; SameSite=Lax; Path=/; 
 
 ### Security Considerations
 
-* **`HttpOnly` is mandatory:** Prevents client-side JavaScript (`document.cookie`) from accessing the session token. If an attacker succeeds with a Cross-Site Scripting (XSS) injection, they still cannot steal the session cookie.
-* **`Secure` flag:** Ensures the token is transmitted exclusively over encrypted HTTPS, preventing packet sniffing on public Wi-Fi.
-* **`SameSite=Lax` or `Strict`:** Mitigates Cross-Site Request Forgery (CSRF) by preventing external malicious sites from making unauthorized authenticated calls on behalf of the user.
+- **`HttpOnly` is mandatory:** Prevents client-side JavaScript (`document.cookie`) from accessing the session token. If an attacker succeeds with a Cross-Site Scripting (XSS) injection, they still cannot steal the session cookie.
+- **`Secure` flag:** Ensures the token is transmitted exclusively over encrypted HTTPS, preventing packet sniffing on public Wi-Fi.
+- **`SameSite=Lax` or `Strict`:** Mitigates Cross-Site Request Forgery (CSRF) by preventing external malicious sites from making unauthorized authenticated calls on behalf of the user.
 
 ---
 
@@ -236,28 +234,27 @@ Set-Cookie: auth_session=eyJhbGciOi...; Secure; HttpOnly; SameSite=Lax; Path=/; 
 
 ### Scenario
 
-In frameworks like **Next.js**, **Remix**, or **Nuxt**, HTML is pre-rendered on the server before being sent to the browser. To render the correct language (e.g., English vs. Spanish) or theme (Dark vs. Light) on the *very first byte* without causing visual flickering or Cumulative Layout Shift (CLS), the server needs to know user preferences during the initial HTTP request.
+In frameworks like **Next.js**, **Remix**, or **Nuxt**, HTML is pre-rendered on the server before being sent to the browser. To render the correct language (e.g., English vs. Spanish) or theme (Dark vs. Light) on the _very first byte_ without causing visual flickering or Cumulative Layout Shift (CLS), the server needs to know user preferences during the initial HTTP request.
 
 ### Implementation
 
 Unlike `localStorage` (which exists only in the browser and is invisible to the server during initial page request), cookies are sent in the request headers (`Cookie: theme=dark; locale=en-US`).
 
-```tsx
+```js
 // Example in Next.js Server Component
-import { cookies } from 'next/headers';
+import { cookies } from "next/headers";
 
 export default async function ProfilePage() {
   const cookieStore = await cookies();
-  const theme = cookieStore.get('user_theme')?.value || 'light';
-  const locale = cookieStore.get('user_locale')?.value || 'en';
+  const theme = cookieStore.get("user_theme")?.value || "light";
+  const locale = cookieStore.get("user_locale")?.value || "en";
 
   return (
     <div className={`app-theme-${theme}`}>
-      <h1>{locale === 'es' ? 'Bienvenido' : 'Welcome'}</h1>
+      <h1>{locale === "es" ? "Bienvenido" : "Welcome"}</h1>
     </div>
   );
 }
-
 ```
 
 ---
@@ -279,17 +276,19 @@ When a request hits an Edge Worker (e.g., Cloudflare Workers, Vercel Edge):
 ```typescript
 // Edge Middleware Logic
 export function handleEdgeRequest(request: Request) {
-  let variant = getCookie(request, 'exp_checkout');
+  let variant = getCookie(request, "exp_checkout");
 
   if (!variant) {
-    variant = Math.random() < 0.5 ? 'control' : 'variant_b';
+    variant = Math.random() < 0.5 ? "control" : "variant_b";
   }
 
   const response = fetchVariantHTML(variant);
-  response.headers.set('Set-Cookie', `exp_checkout=${variant}; Path=/; Max-Age=2592000; SameSite=Lax`);
+  response.headers.set(
+    "Set-Cookie",
+    `exp_checkout=${variant}; Path=/; Max-Age=2592000; SameSite=Lax`,
+  );
   return response;
 }
-
 ```
 
 ---
@@ -300,9 +299,9 @@ export function handleEdgeRequest(request: Request) {
 
 An enterprise company runs multiple applications under different subdomains:
 
-* Main App: `app.company.com`
-* Store: `store.company.com`
-* Analytics: `dashboard.company.com`
+- Main App: `app.company.com`
+- Store: `store.company.com`
+- Analytics: `dashboard.company.com`
 
 When a user logs in on `app.company.com`, they should seamlessly remain logged in when navigating to `store.company.com` without logging in again (Single Sign-On experience).
 
@@ -328,18 +327,20 @@ A news site wants to track how many articles an anonymous user reads per month t
 A non-`HttpOnly` first-party cookie stores the read count. Because it does not contain sensitive personal data, JavaScript can read and update it.
 
 ```javascript
-import Cookies from 'js-cookie';
+import Cookies from "js-cookie";
 
 export function trackArticleRead() {
-  const count = parseInt(Cookies.get('articles_read') || '0', 10);
-  
+  const count = parseInt(Cookies.get("articles_read") || "0", 10);
+
   if (count >= 3) {
     showPaywallModal();
   } else {
-    Cookies.set('articles_read', (count + 1).toString(), { expires: 30, sameSite: 'lax' });
+    Cookies.set("articles_read", (count + 1).toString(), {
+      expires: 30,
+      sameSite: "lax",
+    });
   }
 }
-
 ```
 
 ---
@@ -352,9 +353,9 @@ Ad networks traditionally placed third-party cookies across unrelated websites t
 
 ### Current Landscape & Modern Web Reality
 
-* **Browser Blocking:** Safari (ITP), Firefox (ETP), and modern privacy browsers block third-party cookies by default.
-* **Privacy Regulations:** Laws like **GDPR** (EU) and **CCPA** (California) mandate explicit user consent banners before non-essential cookies can be set.
-* **Architectural Shift:** Web development has shifted away from third-party tracking cookies toward privacy-preserving APIs (e.g., Topics API) and first-party server-to-server tracking.
+- **Browser Blocking:** Safari (ITP), Firefox (ETP), and modern privacy browsers block third-party cookies by default.
+- **Privacy Regulations:** Laws like **GDPR** (EU) and **CCPA** (California) mandate explicit user consent banners before non-essential cookies can be set.
+- **Architectural Shift:** Web development has shifted away from third-party tracking cookies toward privacy-preserving APIs (e.g., Topics API) and first-party server-to-server tracking.
 
 ---
 

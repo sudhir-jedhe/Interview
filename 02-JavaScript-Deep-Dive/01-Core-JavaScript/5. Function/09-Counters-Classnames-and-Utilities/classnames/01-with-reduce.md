@@ -1,6 +1,6 @@
 # With Reduce
 
-```jsx
+````js
 
 function classNames(...classes) {
   // write your code here
@@ -60,7 +60,7 @@ function classNames(...classes) {
   return classes.reduce((acc, claas) => {
     // Ignore falsy values
     if (!claas) return acc;
-    
+
     // Space for concatenation
     let suffix = acc ? " " : "";
 
@@ -84,7 +84,7 @@ function classNames(...classes) {
     return acc + suffix + claas;
   }, "");
 }
-```
+````
 
 ### Explanation of Changes:
 

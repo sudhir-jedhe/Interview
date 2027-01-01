@@ -9,7 +9,7 @@ Here is a masterclass batch of output-based questions focusing on the deep mecha
 **Question:**
 Assume the user clicks the "Increment" button 3 times. What will be displayed on the UI as the final count?
 
-```jsx
+```js
 import { useState, useCallback } from "react";
 
 function Counter() {
@@ -26,7 +26,6 @@ function Counter() {
     </div>
   );
 }
-
 ```
 
 > **Output:**
@@ -36,7 +35,7 @@ Count: 1
 
 ```
 
-* **Explanation:** `useCallback` memoizes the function definition. Because the dependency array is empty `[]`, React never recreates the `handleIncrement` function after the initial mount. The function permanently holds a **stale closure** where `count` is `0`. Every time you click the button, it simply executes `setCount(0 + 1)`, leaving the state permanently stuck at `1`. *(Fix: add `count` to the dependency array, or use `setCount(prev => prev + 1)`).*
+- **Explanation:** `useCallback` memoizes the function definition. Because the dependency array is empty `[]`, React never recreates the `handleIncrement` function after the initial mount. The function permanently holds a **stale closure** where `count` is `0`. Every time you click the button, it simply executes `setCount(0 + 1)`, leaving the state permanently stuck at `1`. _(Fix: add `count` to the dependency array, or use `setCount(prev => prev + 1)`)._
 
 ---
 
@@ -45,7 +44,7 @@ Count: 1
 **Question:**
 What happens to the console when this component mounts?
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 function UserProfile() {
@@ -61,7 +60,6 @@ function UserProfile() {
 
   return <div>Renders: {renders}</div>;
 }
-
 ```
 
 > **Output:**
@@ -74,14 +72,14 @@ Effect executed
 
 ```
 
-* **Explanation:** In JavaScript, objects are compared by their memory reference. Every time `UserProfile` renders, a brand new `userConfig` object is created in a new memory address.
+- **Explanation:** In JavaScript, objects are compared by their memory reference. Every time `UserProfile` renders, a brand new `userConfig` object is created in a new memory address.
 
 1. Component mounts, creates `userConfig` (Ref A).
 2. `useEffect` sees Ref A, runs, and calls `setRenders(1)`.
 3. State update triggers a re-render.
 4. Component creates a new `userConfig` (Ref B).
 5. `useEffect` compares Ref A to Ref B. They are different. Effect runs again, calling `setRenders(2)`.
-*(Fix: Wrap `userConfig` in `useMemo`, or move it completely outside the component if it doesn't depend on state/props).*
+   _(Fix: Wrap `userConfig` in `useMemo`, or move it completely outside the component if it doesn't depend on state/props)._
 
 ---
 
@@ -90,7 +88,7 @@ Effect executed
 **Question:**
 What is the exact sequence of console logs when the component mounts?
 
-```jsx
+```js
 import { useMemo, useEffect } from "react";
 
 function Calculator() {
@@ -109,7 +107,6 @@ function Calculator() {
 
   return <div>{expensiveValue}</div>;
 }
-
 ```
 
 > **Output:**
@@ -122,7 +119,7 @@ Running useEffect
 
 ```
 
-* **Explanation:** `useMemo` executes **synchronously during the render phase**. React pauses rendering the UI, calculates the value, and then continues. `useEffect`, however, executes **asynchronously after the render phase** (after the DOM has been painted). You should never put side effects (like data fetching or DOM mutations) inside `useMemo`.
+- **Explanation:** `useMemo` executes **synchronously during the render phase**. React pauses rendering the UI, calculates the value, and then continues. `useEffect`, however, executes **asynchronously after the render phase** (after the DOM has been painted). You should never put side effects (like data fetching or DOM mutations) inside `useMemo`.
 
 ---
 
@@ -131,7 +128,7 @@ Running useEffect
 **Question:**
 Assume `<Child/>` is wrapped in `React.memo`. If the user types a character into the input field, does "Child Rendered" get logged?
 
-```jsx
+```js
 import { useState, useCallback, memo } from "react";
 
 const Child = memo(({ onClick }) => {
@@ -154,14 +151,13 @@ function Parent() {
     </div>
   );
 }
-
 ```
 
 > **Output:**
 
-*No, "Child Rendered" does NOT get logged when typing.*
+_No, "Child Rendered" does NOT get logged when typing._
 
-* **Explanation:** Typing in the input updates the `text` state, which forces the `Parent` to re-render. However, because `increment` is wrapped in `useCallback` with `[count]` as its only dependency, React returns the exact same function reference from the previous render. `React.memo` on the `Child` compares the new props to the old props. Since `onClick === onClick`, `React.memo` successfully bails out of rendering the child.
+- **Explanation:** Typing in the input updates the `text` state, which forces the `Parent` to re-render. However, because `increment` is wrapped in `useCallback` with `[count]` as its only dependency, React returns the exact same function reference from the previous render. `React.memo` on the `Child` compares the new props to the old props. Since `onClick === onClick`, `React.memo` successfully bails out of rendering the child.
 
 ---
 
@@ -170,7 +166,7 @@ function Parent() {
 **Question:**
 What gets logged to the console every second? Does it get stuck like Question 1?
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 function Timer() {
@@ -178,18 +174,17 @@ function Timer() {
 
   useEffect(() => {
     const id = setInterval(() => {
-      setTicks(prevTicks => {
+      setTicks((prevTicks) => {
         console.log("Current tick:", prevTicks);
         return prevTicks + 1;
       });
     }, 1000);
-    
+
     return () => clearInterval(id);
   }, []); // Empty dependency array!
 
   return <div>Ticks: {ticks}</div>;
 }
-
 ```
 
 > **Output:**
@@ -202,7 +197,7 @@ Current tick: 2
 
 ```
 
-* **Explanation:** Even though the dependency array is empty and the closure is completely stale (it only knows `ticks` as `0`), this code works perfectly. By passing a callback function to the state setter (`prevTicks => ...`), React automatically injects the most up-to-date state value directly into the function at the exact moment the update is processed. This completely bypasses the need for the `useEffect` closure to know the current state.
+- **Explanation:** Even though the dependency array is empty and the closure is completely stale (it only knows `ticks` as `0`), this code works perfectly. By passing a callback function to the state setter (`prevTicks => ...`), React automatically injects the most up-to-date state value directly into the function at the exact moment the update is processed. This completely bypasses the need for the `useEffect` closure to know the current state.
 
 ---
 
@@ -211,7 +206,7 @@ Current tick: 2
 **Question:**
 How many times will "Calculating..." be logged if the user clicks the button 3 times?
 
-```jsx
+```js
 import { useState, useMemo } from "react";
 
 function Score() {
@@ -225,7 +220,6 @@ function Score() {
 
   return <button onClick={() => setScore(score + 1)}>Increase Score</button>;
 }
-
 ```
 
 > **Output:**
@@ -235,11 +229,10 @@ Calculating... (Once on mount)
 
 ```
 
-*(No further logs occur on click)*
+_(No further logs occur on click)_
 
-* **Explanation:** Look closely at the dependency array: `[score > 5]`.
+- **Explanation:** Look closely at the dependency array: `[score > 5]`.
 
 1. On mount, `score` is 10. `10 > 5` evaluates to `true`. The dependency array is `[true]`.
 2. First click: `score` becomes 11. `11 > 5` is `true`. The array is `[true]`. Since `true === true`, `useMemo` bails out.
 3. Subsequent clicks keep evaluating to `true`. The dependency never actually changes, so the memoized calculation never runs again.
-

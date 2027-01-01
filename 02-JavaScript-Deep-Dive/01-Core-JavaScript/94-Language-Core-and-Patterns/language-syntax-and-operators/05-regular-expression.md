@@ -115,16 +115,16 @@ console.log(text.match(/\w+/g));
 
 Brackets help define which characters are allowed or excluded.
 
-| Pattern       | Description                          | Example         |
-| ------------- | ------------------------------------ | --------------- |
-| `[abc]`       | Matches a, b, or c                   | `/[abc]/`       |
-| `[^abc]`      | Matches any character except a, b, c | `/[^abc]/`      |
-| `[a-z]`       | Lowercase letters                    | `/[a-z]/`       |
-| `[A-Z]`       | Uppercase letters                    | `/[A-Z]/`       |
-| `[0-9]`       | Digits                               | `/[0-9]/`       |
-| `[A-Za-z]`    | English letters                      | `/[A-Za-z]/`    |
-| `(abc)`       | Capturing group                      | `/(abc)/`       |
-| `(a\\|b\\|c)` | Matches a, b, or c                   | `/(a\\|b\\|c)/` |
+| Pattern    | Description                          | Example      |
+| ---------- | ------------------------------------ | ------------ | ------------------ | ------ | --- | ---- |
+| `[abc]`    | Matches a, b, or c                   | `/[abc]/`    |
+| `[^abc]`   | Matches any character except a, b, c | `/[^abc]/`   |
+| `[a-z]`    | Lowercase letters                    | `/[a-z]/`    |
+| `[A-Z]`    | Uppercase letters                    | `/[A-Z]/`    |
+| `[0-9]`    | Digits                               | `/[0-9]/`    |
+| `[A-Za-z]` | English letters                      | `/[A-Za-z]/` |
+| `(abc)`    | Capturing group                      | `/(abc)/`    |
+| `(a\\      | b\\                                  | c)`          | Matches a, b, or c | `/(a\\ | b\\ | c)/` |
 
 **Important:** Avoid `[A-z]` when you want English letters only. It also includes some punctuation characters between `Z` and `a` in the ASCII range. Use `[A-Za-z]` instead.
 
@@ -284,14 +284,11 @@ You need to validate:
 - Password strength.
 
 ```javascript
-const emailRegex =
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const mobileRegex =
-  /^[6-9]\d{9}$/;
+const mobileRegex = /^[6-9]\d{9}$/;
 
-const passwordRegex =
-  /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$!%*?&]).{8,}$/;
+const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$!%*?&]).{8,}$/;
 
 console.log(emailRegex.test("user@gmail.com"));
 // true
@@ -305,7 +302,7 @@ console.log(passwordRegex.test("Sudhir@123"));
 
 ### **React implementation**
 
-```jsx
+```js
 import { useState } from "react";
 
 function RegistrationForm() {
@@ -315,8 +312,7 @@ function RegistrationForm() {
   function handleSubmit(e) {
     e.preventDefault();
 
-    const emailRegex =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(email)) {
       setError("Please enter a valid email address");

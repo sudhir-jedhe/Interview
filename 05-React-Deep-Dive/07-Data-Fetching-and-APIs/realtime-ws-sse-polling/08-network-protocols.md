@@ -254,7 +254,7 @@ Client                         Server
 
 Example React client:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function LiveNotifications() {
@@ -338,7 +338,7 @@ app.get("/events", (req, res) => {
 
 Example React client:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Notifications() {

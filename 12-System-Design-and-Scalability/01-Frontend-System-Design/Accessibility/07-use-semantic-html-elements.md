@@ -70,7 +70,7 @@ A dropdown should:
 
 Example:
 
-```jsx
+```js
 import { useState, useRef } from "react";
 
 function DropdownMenu() {
@@ -88,7 +88,7 @@ function DropdownMenu() {
         ref={buttonRef}
         aria-expanded={open}
         aria-controls="accounts-menu"
-        onClick={() => setOpen(prev => !prev)}
+        onClick={() => setOpen((prev) => !prev)}
         onKeyDown={(e) => {
           if (e.key === "Escape" && open) {
             closeMenu();
@@ -147,12 +147,7 @@ ARIA attributes provide additional information about interactive elements.
 Example:
 
 ```html
-<a
-  href="/dashboard"
-  aria-current="page"
->
-  Dashboard
-</a>
+<a href="/dashboard" aria-current="page"> Dashboard </a>
 ```
 
 I would use ARIA only where necessary. Semantic HTML should be the starting point.
@@ -173,7 +168,7 @@ I would:
 
 Example:
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -224,7 +219,7 @@ test("opens and closes dropdown using keyboard", async () => {
   render(<DropdownMenu />);
 
   const button = screen.getByRole("button", {
-    name: "Accounts"
+    name: "Accounts",
   });
 
   await user.click(button);

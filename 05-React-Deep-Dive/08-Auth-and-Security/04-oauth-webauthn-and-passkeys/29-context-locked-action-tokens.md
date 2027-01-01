@@ -1,24 +1,24 @@
- What are Context-Locked Action Tokens?
+What are Context-Locked Action Tokens?
 Context-Locked Action Tokens are temporary security tokens that work only for one specific action and one specific request.
 
 The token is connected to:
- 👉 The action
- 👉 The user session
- 👉 The device
- 👉 The request details
+👉 The action
+👉 The user session
+👉 The device
+👉 The request details
 
 💡 Why do websites use it?
- 👉 To stop stolen tokens from being reused
- 👉 To protect important actions
- 👉 To stop request changes
- 👉 To improve application security
+👉 To stop stolen tokens from being reused
+👉 To protect important actions
+👉 To stop request changes
+👉 To improve application security
 
 💡 Where is it used?
- 👉 Bank transfers
- 👉 Payment confirmation
- 👉 Password changes
- 👉 Updating account details
- 👉 Adding a new beneficiary
+👉 Bank transfers
+👉 Payment confirmation
+👉 Password changes
+👉 Updating account details
+👉 Adding a new beneficiary
 
 Example Token context_token: "ctx_8a7b6c_secure"
 
@@ -55,18 +55,23 @@ If someone modifies the transfer amount to ₹50,000, the backend should reject 
 1. **User initiates an action**
 
    User enters transfer details in React.
+
 2. **React requests authorization**
 
    Backend receives the intended operation and validates the user's session.
+
 3. **Backend generates a temporary token**
 
    Token is associated with the intended operation and its context.
+
 4. **React submits the operation**
 
    React sends the token along with the transfer request.
+
 5. **Backend validates the token**
 
    Checks identity, session, action, request details, expiry, and whether the token was already used.
+
 6. **Operation is processed**
 
    If all checks pass, the backend processes the transfer and consumes the token.
@@ -82,10 +87,10 @@ async function generateActionToken(transferDetails) {
   const response = await fetch("/api/transfers/authorize", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(transferDetails),
-    credentials: "include"
+    credentials: "include",
   });
 
   if (!response.ok) {
@@ -104,7 +109,7 @@ const [actionToken, setActionToken] = useState(null);
 async function handleAuthorize() {
   const result = await generateActionToken({
     beneficiaryId: "BEN123",
-    amount: 10000
+    amount: 10000,
   });
 
   setActionToken(result.token);
@@ -120,12 +125,12 @@ async function handleTransfer() {
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
-      "X-Action-Token": actionToken
+      "X-Action-Token": actionToken,
     },
     body: JSON.stringify({
       beneficiaryId: "BEN123",
-      amount: 10000
-    })
+      amount: 10000,
+    }),
   });
 
   if (!response.ok) {
@@ -298,7 +303,6 @@ A typical response:
 async function handleConfirm() {
   try {
     await confirmTransaction();
-
   } catch (error) {
     if (error.code === "ACTION_TOKEN_EXPIRED") {
       setActionToken(null);
@@ -450,9 +454,9 @@ await fetch("/api/payments", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
-    "Idempotency-Key": paymentIdempotencyKey
+    "Idempotency-Key": paymentIdempotencyKey,
   },
-  body: JSON.stringify(paymentDetails)
+  body: JSON.stringify(paymentDetails),
 });
 ```
 
@@ -602,11 +606,8 @@ Use multiple layers of protection.
 
 ### **Layer 1: Disable the Confirm button**
 
-```jsx
-<button
-  disabled={loading}
-  onClick={handleConfirm}
->
+```js
+<button disabled={loading} onClick={handleConfirm}>
   {loading ? "Processing..." : "Confirm Payment"}
 </button>
 ```

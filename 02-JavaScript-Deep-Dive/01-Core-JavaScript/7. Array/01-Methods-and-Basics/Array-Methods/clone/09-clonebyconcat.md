@@ -11,10 +11,10 @@ console.log(clonedArray);
 Output:
 
 ```javascript
-[1, 2, 3, 4]
+[1, 2, 3, 4];
 ```
 
-***
+---
 
 ## How `concat()` Works
 
@@ -25,22 +25,22 @@ Output:
 Creates a new empty array:
 
 ```javascript
-[]
+[];
 ```
 
 Then concatenates `originalArray` to it:
 
 ```javascript
-[] + [1, 2, 3, 4]
+[] + [1, 2, 3, 4];
 ```
 
 Result:
 
 ```javascript
-[1, 2, 3, 4]
+[1, 2, 3, 4];
 ```
 
-***
+---
 
 ## Is it a Deep Copy?
 
@@ -49,9 +49,7 @@ Result:
 Like `spread`, `slice`, and `Array.from`, `concat()` performs a **shallow copy**.
 
 ```javascript
-const users = [
-  { name: "Sudhir" }
-];
+const users = [{ name: "Sudhir" }];
 
 const cloned = [].concat(users);
 
@@ -63,12 +61,12 @@ console.log(users[0].name);
 Output:
 
 ```javascript
-John
+John;
 ```
 
 Because both arrays reference the same object.
 
-***
+---
 
 ## Interview Comparison
 
@@ -84,7 +82,7 @@ const copy = [].concat(arr);
 
 ❌ Verbose
 
-***
+---
 
 ## 2. slice()
 
@@ -96,7 +94,7 @@ const copy = arr.slice();
 
 ✅ Common before ES6
 
-***
+---
 
 ## 3. Spread Operator
 
@@ -110,7 +108,7 @@ const copy = [...arr];
 
 ✅ Preferred in React
 
-***
+---
 
 ## 4. Array.from()
 
@@ -124,26 +122,26 @@ const copy = Array.from(arr);
 
 ✅ Supports mapping
 
-***
+---
 
 ## Comparison Table
 
-| Method              | Shallow Copy  | Deep Copy  | React Preferred     |
-| ------------------- | -----------   | ---------  | ------------------- |
-| `concat()`          | ✅            |❌          | Rare                |
-| `slice()`           | ✅            | ❌         | Rare                |
-| `spread (...)`      | ✅            | ❌         | ✅ Most Common      |
-| `Array.from()`      | ✅            | ❌         | Sometimes           |
-| `structuredClone()` | ✅            | ✅         | For deep clone only |
+| Method              | Shallow Copy | Deep Copy | React Preferred     |
+| ------------------- | ------------ | --------- | ------------------- |
+| `concat()`          | ✅           | ❌        | Rare                |
+| `slice()`           | ✅           | ❌        | Rare                |
+| `spread (...)`      | ✅           | ❌        | ✅ Most Common      |
+| `Array.from()`      | ✅           | ❌        | Sometimes           |
+| `structuredClone()` | ✅           | ✅        | For deep clone only |
 
-***
+---
 
 ## Nested Array Example
 
 ```javascript
 const original = [
   [1, 2],
-  [3, 4]
+  [3, 4],
 ];
 
 const cloned = [].concat(original);
@@ -158,8 +156,8 @@ Output:
 ```javascript
 [
   [100, 2],
-  [3, 4]
-]
+  [3, 4],
+];
 ```
 
 Because:
@@ -172,7 +170,7 @@ New Outer Array
 Same Inner Array References
 ```
 
-***
+---
 
 ## Senior React Interview Answer
 
@@ -201,7 +199,7 @@ when the data contains nested arrays, nested objects, `Map`, `Set`, or circular 
 
 This is one of the **most common React interview topics**, especially for Senior React Developer and Lead roles.
 
-***
+---
 
 ## Why Shallow Copy Bugs Happen
 
@@ -211,8 +209,8 @@ Consider this state:
 const [user, setUser] = useState({
   name: "Sudhir",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 });
 ```
 
@@ -250,25 +248,25 @@ copy.address.city = "Mumbai";
 also changes:
 
 ```javascript
-user.address.city
+user.address.city;
 ```
 
 before React receives the update.
 
-***
+---
 
 ## Pattern 1: Copy Every Level You Modify
 
 ### ✅ Correct
 
 ```javascript
-setUser(prev => ({
+setUser((prev) => ({
   ...prev,
 
   address: {
     ...prev.address,
-    city: "Mumbai"
-  }
+    city: "Mumbai",
+  },
 }));
 ```
 
@@ -281,7 +279,7 @@ New Address Object
 
 No shared references.
 
-***
+---
 
 ## Pattern 2: Updating Nested Arrays
 
@@ -292,15 +290,15 @@ const [users, setUsers] = useState([
   {
     id: 1,
     profile: {
-      city: "Pune"
-    }
+      city: "Pune",
+    },
   },
   {
     id: 2,
     profile: {
-      city: "Delhi"
-    }
-  }
+      city: "Delhi",
+    },
+  },
 ]);
 ```
 
@@ -322,27 +320,27 @@ users[0] === copy[0]
 
 Still the same object.
 
-***
+---
 
 ###### ✅ Correct
 
 ```javascript
-setUsers(prev =>
-  prev.map(user =>
+setUsers((prev) =>
+  prev.map((user) =>
     user.id === 1
       ? {
           ...user,
           profile: {
             ...user.profile,
-            city: "Mumbai"
-          }
+            city: "Mumbai",
+          },
         }
-      : user
-  )
+      : user,
+  ),
 );
 ```
 
-***
+---
 
 # Pattern 3: Never Mutate State Directly
 
@@ -357,25 +355,25 @@ setUser(user);
 Because:
 
 ```javascript
-oldReference === newReference
+oldReference === newReference;
 ```
 
 React may skip re-rendering.
 
-***
+---
 
 ### ✅ Good
 
 ```javascript
-setUser(prev => ({
+setUser((prev) => ({
   ...prev,
-  name: "John"
+  name: "John",
 }));
 ```
 
 New reference created.
 
-***
+---
 
 # Pattern 4: Use Functional Updates
 
@@ -389,33 +387,33 @@ setCount(count + 1);
 Result:
 
 ```javascript
-1
+1;
 ```
 
 not:
 
 ```javascript
-2
+2;
 ```
 
-***
+---
 
 ### ✅ Correct
 
 ```javascript
-setCount(prev => prev + 1);
-setCount(prev => prev + 1);
+setCount((prev) => prev + 1);
+setCount((prev) => prev + 1);
 ```
 
 Result:
 
 ```javascript
-2
+2;
 ```
 
 Always preferred when the next state depends on the previous state.
 
-***
+---
 
 # Pattern 5: Use Immer for Deeply Nested State
 
@@ -446,25 +444,23 @@ setState(prev => ({
 
 Becomes hard to maintain.
 
-***
+---
 
 ### ✅ Immer
 
 ```javascript
 import { produce } from "immer";
 
-setState(prev =>
-  produce(prev, draft => {
-    draft.sections[0]
-      .questions[0]
-      .answer = "Yes";
-  })
+setState((prev) =>
+  produce(prev, (draft) => {
+    draft.sections[0].questions[0].answer = "Yes";
+  }),
 );
 ```
 
 Looks mutable but remains immutable internally.
 
-***
+---
 
 # Pattern 6: Normalise Complex State
 
@@ -505,20 +501,19 @@ Prefer:
 
 Benefits:
 
-* Easier updates
-* Fewer nested copies
-* Better Redux performance
-* Better memoisation
+- Easier updates
+- Fewer nested copies
+- Better Redux performance
+- Better memoisation
 
-***
+---
 
 # Pattern 7: Avoid `structuredClone()` for Every Update
 
 ### Works
 
 ```javascript
-const copy =
-  structuredClone(state);
+const copy = structuredClone(state);
 
 copy.user.city = "Mumbai";
 
@@ -536,7 +531,7 @@ But:
 
 For React state updates, immutable updates or Immer are usually better.
 
-***
+---
 
 # Real Interview Example
 
@@ -549,9 +544,9 @@ const [users, setUsers] = useState([
   {
     id: 1,
     profile: {
-      city: "Pune"
-    }
-  }
+      city: "Pune",
+    },
+  },
 ]);
 
 const clone = [...users];
@@ -568,22 +563,22 @@ The spread operator only performs a **shallow copy** of the array. The nested `p
 Correct solution:
 
 ```javascript
-setUsers(prev =>
-  prev.map(user =>
+setUsers((prev) =>
+  prev.map((user) =>
     user.id === 1
       ? {
           ...user,
           profile: {
             ...user.profile,
-            city: "Mumbai"
-          }
+            city: "Mumbai",
+          },
         }
-      : user
-  )
+      : user,
+  ),
 );
 ```
 
-***
+---
 
 # Senior React Best Practices Cheat Sheet
 
@@ -611,7 +606,7 @@ setUsers(prev =>
 
 These are **must-know React interview concepts** for Senior React Developer roles.
 
-***
+---
 
 # 1. Nested Immutable Updates in React
 
@@ -623,13 +618,13 @@ const [state, setState] = useState({
     name: "Sudhir",
     address: {
       city: "Pune",
-      country: "India"
-    }
-  }
+      country: "India",
+    },
+  },
 });
 ```
 
-***
+---
 
 ## ❌ Wrong (Mutating State)
 
@@ -649,12 +644,12 @@ state.user.address === copy.user.address
 
 Still the same object reference.
 
-***
+---
 
 ## ✅ Correct Immutable Update
 
 ```javascript
-setState(prev => ({
+setState((prev) => ({
   ...prev,
 
   user: {
@@ -662,9 +657,9 @@ setState(prev => ({
 
     address: {
       ...prev.user.address,
-      city: "Mumbai"
-    }
-  }
+      city: "Mumbai",
+    },
+  },
 }));
 ```
 
@@ -678,7 +673,7 @@ New Address Object ✅
 
 Unchanged branches maintain references.
 
-***
+---
 
 ## Updating Nested Arrays
 
@@ -688,42 +683,40 @@ Unchanged branches maintain references.
 const [projects, setProjects] = useState([
   {
     id: 1,
-    tasks: [
-      { id: 101, completed: false }
-    ]
-  }
+    tasks: [{ id: 101, completed: false }],
+  },
 ]);
 ```
 
 ### Update Task
 
 ```javascript
-setProjects(prev =>
-  prev.map(project =>
+setProjects((prev) =>
+  prev.map((project) =>
     project.id === 1
       ? {
           ...project,
-          tasks: project.tasks.map(task =>
+          tasks: project.tasks.map((task) =>
             task.id === 101
               ? {
                   ...task,
-                  completed: true
+                  completed: true,
                 }
-              : task
-          )
+              : task,
+          ),
         }
-      : project
-  )
+      : project,
+  ),
 );
 ```
 
-***
+---
 
 # 2. Using React.memo with Immutable State
 
 `React.memo` prevents unnecessary re-renders.
 
-***
+---
 
 ## Without React.memo
 
@@ -743,24 +736,22 @@ Parent rerenders:
 
 Child rerenders too.
 
-***
+---
 
 ## With React.memo
 
 ```javascript
-const UserCard = React.memo(
-  function UserCard({ user }) {
-    console.log("Rendering");
+const UserCard = React.memo(function UserCard({ user }) {
+  console.log("Rendering");
 
-    return <h1>{user.name}</h1>;
-  }
-);
+  return <h1>{user.name}</h1>;
+});
 ```
 
 React performs:
 
 ```javascript
-prevProps.user === nextProps.user
+prevProps.user === nextProps.user;
 ```
 
 If same reference:
@@ -769,7 +760,7 @@ If same reference:
 No re-render
 ```
 
-***
+---
 
 ## Why Immutability Matters
 
@@ -784,7 +775,7 @@ setUser(user);
 Reference:
 
 ```javascript
-prevUser === nextUser
+prevUser === nextUser;
 ```
 
 Result:
@@ -793,35 +784,35 @@ Result:
 React.memo may not update correctly
 ```
 
-***
+---
 
 ### ✅ Immutable Update
 
 ```javascript
-setUser(prev => ({
+setUser((prev) => ({
   ...prev,
-  name: "John"
+  name: "John",
 }));
 ```
 
 Reference:
 
 ```javascript
-prevUser !== nextUser
+prevUser !== nextUser;
 ```
 
 React.memo detects change.
 
-***
+---
 
 ## Real Example
 
 ### Parent
 
-```jsx
+```js
 function Dashboard() {
   const [user, setUser] = useState({
-    name: "Sudhir"
+    name: "Sudhir",
   });
 
   return (
@@ -835,37 +826,32 @@ function Dashboard() {
 ### Child
 
 ```javascript
-const UserCard = React.memo(
-  ({ user }) => {
-    console.log("Rendered");
+const UserCard = React.memo(({ user }) => {
+  console.log("Rendered");
 
-    return <h1>{user.name}</h1>;
-  }
-);
+  return <h1>{user.name}</h1>;
+});
 ```
 
 Update:
 
 ```javascript
-setUser(prev => ({
+setUser((prev) => ({
   ...prev,
-  name: "John"
+  name: "John",
 }));
 ```
 
 React.memo works perfectly because a new object reference was created.
 
-***
+---
 
 # React.memo + useMemo
 
 Large applications often combine both.
 
 ```javascript
-const filteredUsers = useMemo(
-  () => users.filter(u => u.active),
-  [users]
-);
+const filteredUsers = useMemo(() => users.filter((u) => u.active), [users]);
 ```
 
 ```javascript
@@ -884,11 +870,11 @@ Benefits:
 ✅ Better performance
 ```
 
-***
+---
 
 # 3. Common Pitfalls with Shallow Copying
 
-***
+---
 
 ## Pitfall 1: Copying Only the Outer Array
 
@@ -896,9 +882,9 @@ Benefits:
 const users = [
   {
     profile: {
-      city: "Pune"
-    }
-  }
+      city: "Pune",
+    },
+  },
 ];
 
 const clone = [...users];
@@ -909,7 +895,7 @@ clone[0].profile.city = "Mumbai";
 Output:
 
 ```javascript
-users[0].profile.city
+users[0].profile.city;
 // Mumbai
 ```
 
@@ -919,22 +905,21 @@ Problem:
 profile object is shared
 ```
 
-***
+---
 
 ## Pitfall 2: Copying Only the Outer Object
 
 ```javascript
 const copy = {
-  ...state
+  ...state,
 };
 
-copy.user.address.city =
-  "Mumbai";
+copy.user.address.city = "Mumbai";
 ```
 
 Still mutates original.
 
-***
+---
 
 ## Pitfall 3: React.memo Not Working
 
@@ -945,26 +930,24 @@ user.name = "John";
 
 setState({
   ...state,
-  user
+  user,
 });
 ```
 
 Reference:
 
 ```javascript
-oldUser === newUser
+oldUser === newUser;
 ```
 
 Memoisation may break.
 
-***
+---
 
 ## Pitfall 4: Using structuredClone Everywhere
 
 ```javascript
-setState(
-  structuredClone(state)
-);
+setState(structuredClone(state));
 ```
 
 Works but:
@@ -978,7 +961,7 @@ Works but:
 
 Not ideal for frequent updates.
 
-***
+---
 
 ## Pitfall 5: Mutating Arrays
 
@@ -992,18 +975,15 @@ setUsers(users);
 
 Reference unchanged.
 
-***
+---
 
 ### Correct
 
 ```javascript
-setUsers(prev => [
-  ...prev,
-  newUser
-]);
+setUsers((prev) => [...prev, newUser]);
 ```
 
-***
+---
 
 ## Pitfall 6: Mutating Nested Arrays
 
@@ -1018,32 +998,29 @@ copy[0].tasks.push(task);
 Because:
 
 ```javascript
-copy[0] === users[0]
+copy[0] === users[0];
 ```
 
 Shared reference remains.
 
-***
+---
 
 ### Correct
 
 ```javascript
-setUsers(prev =>
-  prev.map(user =>
+setUsers((prev) =>
+  prev.map((user) =>
     user.id === id
       ? {
           ...user,
-          tasks: [
-            ...user.tasks,
-            task
-          ]
+          tasks: [...user.tasks, task],
         }
-      : user
-  )
+      : user,
+  ),
 );
 ```
 
-***
+---
 
 # Senior React Interview Summary
 
@@ -1058,7 +1035,7 @@ for simple immutable updates.
 ### Use
 
 ```javascript
-React.memo
+React.memo;
 ```
 
 to prevent child re-renders when props references haven't changed.
@@ -1066,7 +1043,7 @@ to prevent child re-renders when props references haven't changed.
 ### Use
 
 ```javascript
-useMemo
+useMemo;
 ```
 
 for expensive computations.
@@ -1074,7 +1051,7 @@ for expensive computations.
 ### Use
 
 ```javascript
-Immer
+Immer;
 ```
 
 for deeply nested state.

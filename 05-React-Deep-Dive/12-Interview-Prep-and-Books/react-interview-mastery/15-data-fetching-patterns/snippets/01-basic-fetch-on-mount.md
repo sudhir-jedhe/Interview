@@ -1,8 +1,12 @@
 # Basic Fetch-on-Mount With Loading/Error/Data State
 
-```jsx
+```js
 function Todo({ id }) {
-  const [state, setState] = useState({ status: "loading", data: null, error: null });
+  const [state, setState] = useState({
+    status: "loading",
+    data: null,
+    error: null,
+  });
 
   useEffect(() => {
     fetch(`/api/todos/${id}`)

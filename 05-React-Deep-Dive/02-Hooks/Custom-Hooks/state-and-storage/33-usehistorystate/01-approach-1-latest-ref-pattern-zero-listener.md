@@ -2,9 +2,9 @@
 
 Storing `undo`, `redo`, `canUndo`, and `canRedo` inside a single `ref` updated on render allows `useEffect` to register the `keydown` listener **once** on mount while always invoking the latest callbacks:
 
-```jsx
-import { useEffect, useRef } from 'react';
-import { useHistoryState } from '@uidotdev/usehooks'; // or './useHistoryState'
+```js
+import { useEffect, useRef } from "react";
+import { useHistoryState } from "@uidotdev/usehooks"; // or './useHistoryState'
 
 export function useHistoryShortcuts({
   undo,
@@ -19,7 +19,7 @@ export function useHistoryShortcuts({
   latestRef.current = { undo, redo, canUndo, canRedo, ignoreInputs };
 
   useEffect(() => {
-    if (!enabled || typeof window === 'undefined') return;
+    if (!enabled || typeof window === "undefined") return;
 
     const handleKeyDown = (event) => {
       const { undo, redo, canUndo, canRedo, ignoreInputs } = latestRef.current;
@@ -29,9 +29,9 @@ export function useHistoryShortcuts({
         const target = event.target;
         const isEditable =
           target instanceof HTMLElement &&
-          (target.tagName === 'INPUT' ||
-            target.tagName === 'TEXTAREA' ||
-            target.tagName === 'SELECT' ||
+          (target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.tagName === "SELECT" ||
             target.isContentEditable);
 
         if (isEditable) return;
@@ -43,7 +43,7 @@ export function useHistoryShortcuts({
       const key = event.key.toLowerCase();
 
       // Undo: Ctrl+Z or Cmd+Z (without Shift)
-      if (key === 'z' && !event.shiftKey) {
+      if (key === "z" && !event.shiftKey) {
         if (!canUndo) return;
         event.preventDefault();
         undo();
@@ -51,8 +51,8 @@ export function useHistoryShortcuts({
       }
 
       // Redo: Ctrl+Shift+Z, Cmd+Shift+Z, or Ctrl+Y (Windows/Linux convention)
-      const isShiftZ = key === 'z' && event.shiftKey;
-      const isCtrlY = key === 'y' && event.ctrlKey && !event.metaKey;
+      const isShiftZ = key === "z" && event.shiftKey;
+      const isCtrlY = key === "y" && event.ctrlKey && !event.metaKey;
 
       if (isShiftZ || isCtrlY) {
         if (!canRedo) return;
@@ -61,10 +61,8 @@ export function useHistoryShortcuts({
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [enabled]);
 }
-
 ```
-

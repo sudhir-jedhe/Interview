@@ -4,16 +4,16 @@
 
 **Approach:** Use `usePathname()` with a `startsWith` prefix check rather than exact equality, being careful about the one edge case that breaks naive prefix matching: the top-level `/dashboard` link itself would also match `startsWith('/dashboard')` for every nested route, incorrectly highlighting both "Dashboard" and "Settings" simultaneously.
 
-```tsx
-'use client';
+```js
+"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const links = [
-  { href: '/dashboard', label: 'Overview', exact: true },
-  { href: '/dashboard/reports', label: 'Reports' },
-  { href: '/dashboard/settings', label: 'Settings' },
+  { href: "/dashboard", label: "Overview", exact: true },
+  { href: "/dashboard/reports", label: "Reports" },
+  { href: "/dashboard/settings", label: "Settings" },
 ];
 
 export function Sidebar() {
@@ -30,8 +30,8 @@ export function Sidebar() {
           <Link
             key={link.href}
             href={link.href}
-            aria-current={isActive ? 'page' : undefined}
-            className={isActive ? 'active' : ''}
+            aria-current={isActive ? "page" : undefined}
+            className={isActive ? "active" : ""}
           >
             {link.label}
           </Link>

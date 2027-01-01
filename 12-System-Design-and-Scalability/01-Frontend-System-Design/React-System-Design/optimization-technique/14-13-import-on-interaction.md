@@ -4,7 +4,7 @@ Load feature when user interacts.
 
 Example — Load Emoji Picker only when user opens it:
 
-```jsx
+```js
 async function openPicker() {
   const module = await import("./EmojiPicker.js");
 
@@ -22,4 +22,3 @@ Used in:
 Great for reducing initial bundle.
 
 ---
-

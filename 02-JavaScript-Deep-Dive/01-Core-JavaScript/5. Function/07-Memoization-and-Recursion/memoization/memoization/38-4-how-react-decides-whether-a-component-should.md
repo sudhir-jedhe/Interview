@@ -8,15 +8,11 @@ A component can render again for several reasons.
 
 ## **4.1 Its own state changes**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
-  return (
-    <button onClick={() => setCount(c => c + 1)}>
-      {count}
-    </button>
-  );
+  return <button onClick={() => setCount((c) => c + 1)}>{count}</button>;
 }
 ```
 
@@ -34,15 +30,13 @@ If the current value is already `0`, React can bail out of the update.
 
 Consider:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>{count}</button>
 
       <Child />
     </>
@@ -64,7 +58,7 @@ This is why developers sometimes use `React.memo`.
 
 ## **4.3 Props change**
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -80,7 +74,7 @@ When `count` changes, the child receives new props and renders.
 
 ## **4.4 Context changes**
 
-```jsx
+```js
 const ThemeContext = createContext();
 
 function Child() {
@@ -103,4 +97,3 @@ Examples include state-management libraries and custom external stores.
 Class components have `forceUpdate()`, which bypasses the usual `shouldComponentUpdate` check.
 
 For function components, there is no equivalent recommended general-purpose force-render API. Usually, update state or the external store that drives the UI.
-

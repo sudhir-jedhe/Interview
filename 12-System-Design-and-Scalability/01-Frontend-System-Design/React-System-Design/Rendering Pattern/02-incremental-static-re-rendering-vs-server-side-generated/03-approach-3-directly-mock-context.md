@@ -2,7 +2,7 @@
 
 For very unit-level tests.
 
-```jsx
+```js
 render(
   <AuthContext.Provider
     value={{
@@ -29,4 +29,3 @@ But bypasses provider logic.
 Great for pure UI tests.
 
 ---
-

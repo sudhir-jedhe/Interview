@@ -9,7 +9,7 @@ Recipient John
 [Confirm]
 ```
 
-***
+---
 
 ## Loading
 
@@ -19,7 +19,7 @@ Processing Payment...
 ⏳
 ```
 
-***
+---
 
 ## Success
 
@@ -36,7 +36,7 @@ Date:
 02-Jul-2026
 ```
 
-***
+---
 
 ## Failed
 
@@ -49,16 +49,12 @@ Insufficient Balance
 [Retry]
 ```
 
-***
+---
 
 # Receipt Component
 
-```tsx
-<TransactionReceipt
- transactionId={id}
- amount={5000}
- recipient="John"
-/>
+```js
+<TransactionReceipt transactionId={id} amount={5000} recipient="John" />
 ```
 
 Display:
@@ -70,5 +66,4 @@ Timestamp
 Status
 ```
 
-***
-
+---

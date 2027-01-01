@@ -4,7 +4,7 @@
 
 **Approach:** A single catch-all route captures the entire remaining path as an array, regardless of depth, and the page resolves that array against the content source at request/build time.
 
-```tsx
+```js
 // app/docs/[...slug]/page.tsx
 import { notFound } from 'next/navigation';
 
@@ -36,4 +36,4 @@ export default async function DocPage({
 }
 ```
 
-Because the whole documentation set is typically fully known ahead of time (unlike a blog with an ever-growing long tail), it's usually worth pre-rendering *all* of it via `generateStaticParams` rather than relying on on-demand rendering — docs sites value zero-latency navigation between pages over build-time cost, and the full path set is usually small enough (hundreds to low thousands of pages) that a full static build is fast and cheap. If the docs set ever grows large enough that full pre-rendering becomes a build-time bottleneck, the same hybrid pattern from the blog scenario (pre-render only top-level/most-visited pages, `dynamicParams = true` for the rest) applies identically here.
+Because the whole documentation set is typically fully known ahead of time (unlike a blog with an ever-growing long tail), it's usually worth pre-rendering _all_ of it via `generateStaticParams` rather than relying on on-demand rendering — docs sites value zero-latency navigation between pages over build-time cost, and the full path set is usually small enough (hundreds to low thousands of pages) that a full static build is fast and cheap. If the docs set ever grows large enough that full pre-rendering becomes a build-time bottleneck, the same hybrid pattern from the blog scenario (pre-render only top-level/most-visited pages, `dynamicParams = true` for the rest) applies identically here.

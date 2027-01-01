@@ -71,7 +71,7 @@ Note: These timing values are illustrative. Browser timing phases can overlap or
 
 You can measure how long a fetch request takes using `performance.now()`.
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function Users() {

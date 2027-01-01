@@ -1,6 +1,6 @@
 # App Component
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function App() {
@@ -17,4 +17,3 @@ export default function App() {
 ```
 
 ---
-

@@ -252,7 +252,7 @@ Problems:
 
 Suppose you have multiple timers in a component.
 
-```jsx
+```js
 import { useEffect } from "react";
 
 const timeouts = new Set();
@@ -382,7 +382,7 @@ function clearAllTimeout() {
 
 Imagine you're building a React dashboard that starts multiple timers:
 
-```jsx
+```js
 import { useEffect } from "react";
 
 const activeTimeouts = new Set();
@@ -477,7 +477,7 @@ A more React-friendly approach:
 
 ## useTimeoutManager.js
 
-```jsx
+```js
 import { useRef } from "react";
 
 export function useTimeoutManager() {
@@ -513,7 +513,7 @@ export function useTimeoutManager() {
 
 ## Usage
 
-```jsx
+```js
 function App() {
   const { createTimeout, clearAllTimeout } = useTimeoutManager();
 
@@ -953,7 +953,7 @@ stops them immediately.
 
 ## Dashboard Polling
 
-```jsx
+```js
 useEffect(() => {
   createInterval(() => {
     fetchNotifications();
@@ -981,7 +981,7 @@ All polling stops
 
 Suppose:
 
-```jsx
+```js
 useEffect(() => {
   createTimeout(() => {
     showSuccessToast();

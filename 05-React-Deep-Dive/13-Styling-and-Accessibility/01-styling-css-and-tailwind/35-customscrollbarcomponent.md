@@ -6,7 +6,7 @@ Here's a step-by-step guide on how to customize the scrollbar in a React compone
 
 You can apply custom styles to your scrollbar by adding the relevant CSS styles to a component. Here's a simple React component structure:
 
-```jsx
+```js
 import React from "react";
 import "./CustomScrollbar.css"; // External CSS file to style the scrollbar
 
@@ -123,7 +123,7 @@ There are a few corrections worth making for a senior React interview:
 
 **CustomScrollbarComponent.jsx**
 
-```jsx
+```js
 import React from "react";
 import "./CustomScrollbar.css";
 
@@ -136,9 +136,7 @@ function CustomScrollbarComponent() {
       tabIndex={0}
     >
       {Array.from({ length: 30 }, (_, index) => (
-        <p key={index}>
-          Scrollable content item {index + 1}
-        </p>
+        <p key={index}>Scrollable content item {index + 1}</p>
       ))}
     </div>
   );
@@ -341,7 +339,7 @@ For a large table, I would prefer the browser's native scrollbar with custom CSS
 
 **Example:**
 
-```jsx
+```js
 function DataTable({ records }) {
   return (
     <div className="table-scroll">
@@ -423,7 +421,7 @@ The observer detects when a sentinel element near the bottom of the list becomes
 
 **React example:**
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function InfiniteList() {
@@ -443,10 +441,9 @@ function InfiniteList() {
       setLoading(true);
 
       try {
-        const response = await fetch(
-          `/api/items?page=${page}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/items?page=${page}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Failed to fetch items");
@@ -479,7 +476,7 @@ function InfiniteList() {
           setPage((prev) => prev + 1);
         }
       },
-      { rootMargin: "200px" }
+      { rootMargin: "200px" },
     );
 
     const target = observerRef.current;
@@ -612,7 +609,7 @@ When the user scrolls one panel, the other should scroll to the corresponding po
 
 **React implementation:**
 
-```jsx
+```js
 import { useRef } from "react";
 
 function SynchronizedScroll() {
@@ -637,16 +634,11 @@ function SynchronizedScroll() {
 
       if (!sourceElement || !targetElement) return;
 
-      const sourceMax =
-        sourceElement.scrollHeight - sourceElement.clientHeight;
+      const sourceMax = sourceElement.scrollHeight - sourceElement.clientHeight;
 
-      const targetMax =
-        targetElement.scrollHeight - targetElement.clientHeight;
+      const targetMax = targetElement.scrollHeight - targetElement.clientHeight;
 
-      const progress =
-        sourceMax > 0
-          ? sourceElement.scrollTop / sourceMax
-          : 0;
+      const progress = sourceMax > 0 ? sourceElement.scrollTop / sourceMax : 0;
 
       targetElement.scrollTop = progress * targetMax;
 
@@ -718,7 +710,7 @@ The idea is to keep the actual content container scrollable but hide its native 
 
 **React implementation:**
 
-```jsx
+```js
 import { useRef, useState } from "react";
 
 function CustomScrollbar() {
@@ -742,11 +734,7 @@ function CustomScrollbar() {
     });
   };
 
-  const {
-    scrollTop,
-    scrollHeight,
-    clientHeight,
-  } = scrollInfo;
+  const { scrollTop, scrollHeight, clientHeight } = scrollInfo;
 
   const maxScroll = Math.max(0, scrollHeight - clientHeight);
 
@@ -756,17 +744,11 @@ function CustomScrollbar() {
       : clientHeight;
 
   const thumbPosition =
-    maxScroll > 0
-      ? (scrollTop / maxScroll) * (clientHeight - thumbHeight)
-      : 0;
+    maxScroll > 0 ? (scrollTop / maxScroll) * (clientHeight - thumbHeight) : 0;
 
   return (
     <div className="scroll-wrapper">
-      <div
-        ref={containerRef}
-        className="content"
-        onScroll={handleScroll}
-      >
+      <div ref={containerRef} className="content" onScroll={handleScroll}>
         {Array.from({ length: 100 }, (_, index) => (
           <div className="item" key={index}>
             Record {index + 1}
@@ -920,12 +902,7 @@ function AccessibleScrollbar({ containerRef, scrollTop, maxScroll }) {
 The content container should also have a meaningful accessible structure:
 
 ```html
-<div
-  id="scroll-content"
-  tabIndex={0}
-  role="region"
-  aria-label="Records"
->
+<div id="scroll-content" tabindex="{0}" role="region" aria-label="Records">
   {/* Scrollable content */}
 </div>
 ```
@@ -953,7 +930,7 @@ I would use the following techniques.
 
 Schedule scroll-related UI updates at most once per animation frame.
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function ScrollComponent() {

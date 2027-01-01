@@ -6,8 +6,8 @@ React 19 establishes **Actions** (`useActionState`, `useOptimistic`, `useFormSta
 
 ### The Fundamental Architectural Shift
 
-* **`useEffect`** is for **synchronization with external systems** (subscribing to a WebSocket, setting up canvas renderers, synchronizing a non-React third-party library to current state).
-* **Actions** are for **user-initiated events that transition state asynchronously** (submitting a form, mutating records on a database, updating remote state).
+- **`useEffect`** is for **synchronization with external systems** (subscribing to a WebSocket, setting up canvas renderers, synchronizing a non-React third-party library to current state).
+- **Actions** are for **user-initiated events that transition state asynchronously** (submitting a form, mutating records on a database, updating remote state).
 
 ---
 
@@ -17,7 +17,7 @@ React 19 establishes **Actions** (`useActionState`, `useOptimistic`, `useFormSta
 
 Using effects and manual state tracking introduces multiple points of failure: race conditions, stale closures, missing rollback logic, and lack of concurrent scheduling.
 
-```tsx
+```js
 // ❌ Legacy Approach: 5 state variables, manual loading/error flags, prone to race conditions
 function UpdateUsernameLegacy({ userId, initialName }) {
   const [name, setName] = useState(initialName);
@@ -71,7 +71,7 @@ function UpdateUsernameLegacy({ userId, initialName }) {
 
 Actions manage pending transitions, optimistic branches, server communication, and rollback logic declaratively.
 
-```tsx
+```js
 // ✅ React 19 Approach: Declarative action handling, automatic transitions & rollbacks
 'use client';
 

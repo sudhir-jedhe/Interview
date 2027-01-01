@@ -130,7 +130,7 @@ Render:
 
 Render:
 
-```tsx
+```js
 <SpecOutput content={spec.generated_content} />
 ```
 

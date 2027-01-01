@@ -1,6 +1,6 @@
 # Does This Cause an Infinite Render Loop?
 
-```jsx
+```js
 function Profile({ firstName, lastName }) {
   const [fullName, setFullName] = useState("");
 

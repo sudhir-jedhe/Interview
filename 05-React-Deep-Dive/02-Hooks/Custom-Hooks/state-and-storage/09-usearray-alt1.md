@@ -16,11 +16,11 @@ Provides reusable array operations:
 ✅ Replace Entire Array
 ```
 
-***
+---
 
 ## useArray.js
 
-```jsx
+```js
 import { useState, useCallback } from "react";
 
 export function useArray(initialValue = []) {
@@ -31,26 +31,15 @@ export function useArray(initialValue = []) {
   }, []);
 
   const remove = useCallback((index) => {
-    setArray((prev) =>
-      prev.filter((_, i) => i !== index)
-    );
+    setArray((prev) => prev.filter((_, i) => i !== index));
   }, []);
 
-  const update = useCallback(
-    (index, newValue) => {
-      setArray((prev) =>
-        prev.map((item, i) =>
-          i === index ? newValue : item
-        )
-      );
-    },
-    []
-  );
+  const update = useCallback((index, newValue) => {
+    setArray((prev) => prev.map((item, i) => (i === index ? newValue : item)));
+  }, []);
 
   const filter = useCallback((callback) => {
-    setArray((prev) =>
-      prev.filter(callback)
-    );
+    setArray((prev) => prev.filter(callback));
   }, []);
 
   const clear = useCallback(() => {
@@ -58,9 +47,7 @@ export function useArray(initialValue = []) {
   }, []);
 
   const pop = useCallback(() => {
-    setArray((prev) =>
-      prev.slice(0, -1)
-    );
+    setArray((prev) => prev.slice(0, -1));
   }, []);
 
   const reset = useCallback(() => {
@@ -81,59 +68,33 @@ export function useArray(initialValue = []) {
 }
 ```
 
-***
+---
 
 ## Usage
 
-```jsx
+```js
 import { useArray } from "./useArray";
 
 export default function App() {
-  const {
-    array,
-    push,
-    remove,
-    clear,
-  } = useArray([
-    "React",
-    "Vue",
-  ]);
+  const { array, push, remove, clear } = useArray(["React", "Vue"]);
 
   return (
     <>
-      <button
-        onClick={() =>
-          push("Angular")
-        }
-      >
-        Add
-      </button>
+      <button onClick={() => push("Angular")}>Add</button>
 
-      <button
-        onClick={() =>
-          remove(0)
-        }
-      >
-        Remove First
-      </button>
+      <button onClick={() => remove(0)}>Remove First</button>
 
-      <button
-        onClick={clear}
-      >
-        Clear
-      </button>
+      <button onClick={clear}>Clear</button>
 
       {array.map((item) => (
-        <div key={item}>
-          {item}
-        </div>
+        <div key={item}>{item}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # `useDefault` Custom Hook
 
@@ -147,22 +108,16 @@ empty
 
 and you want a default fallback.
 
-***
+---
 
 ## useDefault.js
 
-```jsx
+```js
 import { useMemo } from "react";
 
-export function useDefault(
-  value,
-  defaultValue
-) {
+export function useDefault(value, defaultValue) {
   return useMemo(() => {
-    if (
-      value === undefined ||
-      value === null
-    ) {
+    if (value === undefined || value === null) {
       return defaultValue;
     }
 
@@ -171,71 +126,41 @@ export function useDefault(
 }
 ```
 
-***
+---
 
 ## Usage
 
-```jsx
-import { useDefault }
-  from "./useDefault";
+```js
+import { useDefault } from "./useDefault";
 
-export default function UserProfile({
-  name,
-}) {
+export default function UserProfile({ name }) {
+  const displayName = useDefault(name, "Guest User");
 
-  const displayName =
-    useDefault(
-      name,
-      "Guest User"
-    );
-
-  return (
-    <h1>
-      {displayName}
-    </h1>
-  );
+  return <h1>{displayName}</h1>;
 }
 ```
 
-***
+---
 
 ## Advanced Version
 
-```jsx
-import {
-  useState,
-} from "react";
+```js
+import { useState } from "react";
 
-export function useDefault(
-  initialValue,
-  defaultValue
-) {
-  const [value, setValue] =
-    useState(
-      initialValue ??
-        defaultValue
-    );
+export function useDefault(initialValue, defaultValue) {
+  const [value, setValue] = useState(initialValue ?? defaultValue);
 
-  return [
-    value,
-    setValue,
-  ];
+  return [value, setValue];
 }
 ```
 
 Usage:
 
-```jsx
-const [
-  username,
-  setUsername,
-] = useDefault(
-  undefined,
-  "Guest"
-);
+```js
+const [username, setUsername] = useDefault(undefined, "Guest");
 ```
 
-***
+---
 
 # Interview Answer
 
@@ -249,8 +174,8 @@ const [
 
 These are popular custom-hook interview questions because they test:
 
-* Custom hook design
-* State abstraction
-* Reusability
-* API ergonomics
-* React Hook best practices
+- Custom hook design
+- State abstraction
+- Reusability
+- API ergonomics
+- React Hook best practices

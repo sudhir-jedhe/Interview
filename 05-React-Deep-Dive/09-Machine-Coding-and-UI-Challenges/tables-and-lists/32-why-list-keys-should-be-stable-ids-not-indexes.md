@@ -12,26 +12,22 @@ React preserves component state based on identity (key) and position in the tree
 
 Imagine a list of users with local draft inputs:
 
-```tsx
+```js
 // Initial Render
 [
-  <TodoItem key={0} initialText="Buy milk" />,  // State: "Milk brand X"
-  <TodoItem key={1} initialText="Call doctor" /> // State: "Dr. Smith"
-]
-
+  <TodoItem key={0} initialText="Buy milk" />, // State: "Milk brand X"
+  <TodoItem key={1} initialText="Call doctor" />, // State: "Dr. Smith"
+];
 ```
 
 If you delete `"Buy milk"`:
 
-* `"Call doctor"` moves from index `1` to index `0`.
-* The array length changes from 2 to 1.
+- `"Call doctor"` moves from index `1` to index `0`.
+- The array length changes from 2 to 1.
 
-```tsx
+```js
 // Next Render with index keys
-[
-  <TodoItem key={0} initialText="Call doctor" />
-]
-
+[<TodoItem key={0} initialText="Call doctor" />];
 ```
 
 **What React sees during reconciliation:**
@@ -48,22 +44,22 @@ If you delete `"Buy milk"`:
 
 Browser DOM nodes carry implicit native state that lives outside React's virtual tree:
 
-* Text selection and active cursor focus (`document.activeElement`)
-* CSS transition/animation states
-* Media playback positions (`<video>`, `<audio>`)
-* Uncontrolled `<input type="file">` selections
+- Text selection and active cursor focus (`document.activeElement`)
+- CSS transition/animation states
+- Media playback positions (`<video>`, `<audio>`)
+- Uncontrolled `<input type="file">` selections
 
 When you prepend an item using array index keys:
 
-* Every existing element's key increments by 1 (`0 -> 1`, `1 -> 2`).
-* React's reconciliation algorithm (`placeChild`) cannot match the old Fiber instances to their respective DOM nodes because every single key changed.
-* Active focus drops, CSS entrance animations replay on every item, and active transitions are abruptly canceled.
+- Every existing element's key increments by 1 (`0 -> 1`, `1 -> 2`).
+- React's reconciliation algorithm (`placeChild`) cannot match the old Fiber instances to their respective DOM nodes because every single key changed.
+- Active focus drops, CSS entrance animations replay on every item, and active transitions are abruptly canceled.
 
 With stable IDs (`key={item.id}`):
 
-* React recognizes that `item.id` simply shifted its slot in the array.
-* The DOM node moves via `parent.insertBefore()`.
-* Focus, cursor position, and in-flight animations are preserved.
+- React recognizes that `item.id` simply shifted its slot in the array.
+- The DOM node moves via `parent.insertBefore()`.
+- Focus, cursor position, and in-flight animations are preserved.
 
 ---
 
@@ -71,13 +67,13 @@ With stable IDs (`key={item.id}`):
 
 As seen in React’s array reconciliation algorithm (`reconcileChildrenArray`):
 
-* **With Stable IDs:**
-When prepending an item, React matches existing items by their IDs in $O(1)$ time using the internal child map. Existing Fiber instances are reused without running full render pipelines or thrashing attributes.
-* **With Indices:**
-Prepending an item mutates the props of **every single element** in the array:
-* Index `0` receives Item 1's props.
-* Index `1` receives Item 2's props.
-* Index `N` receives Item N+1's props.
+- **With Stable IDs:**
+  When prepending an item, React matches existing items by their IDs in $O(1)$ time using the internal child map. Existing Fiber instances are reused without running full render pipelines or thrashing attributes.
+- **With Indices:**
+  Prepending an item mutates the props of **every single element** in the array:
+- Index `0` receives Item 1's props.
+- Index `1` receives Item 2's props.
+- Index `N` receives Item N+1's props.
 
 Even if wrapped in `React.memo`, every child component fails the shallow props comparison (`prevProps.item !== nextProps.item`) and is forced to re-render. A simple 1-item insertion turns into an $O(N)$ re-render cascade.
 
@@ -117,7 +113,7 @@ Generating IDs inside JSX (`key={crypto.randomUUID()}`) causes every render to g
 
 When a user adds an item via an action or button click, generate the ID inside the event handler before pushing the item into state.
 
-```tsx
+```js
 interface Todo {
   id: string;
   text: string;
@@ -163,7 +159,7 @@ export function TodoList() {
 
 When props or API responses lack unique identifiers, **do not** generate IDs in the `.map()` loop during render. Instead, normalize the collection at the state boundary when the data enters the component.
 
-```tsx
+```js
 interface RawItem {
   name: string;
   score: number;
@@ -204,7 +200,7 @@ export function Scoreboard({ rawItems }: { rawItems: RawItem[] }) {
 
 For purely local, ephemeral list items (such as animation particles, toast notifications, or draft form rows) where `crypto.randomUUID()` overhead is undesirable, a `useRef` counter provides zero-collision, lightweight sequence IDs:
 
-```tsx
+```js
 export function DynamicFieldList() {
   const nextId = useRef(0);
   const [fields, setFields] = useState<{ id: number; value: string }[]>([]);
@@ -233,7 +229,7 @@ export function DynamicFieldList() {
 
 When creating items that eventually get assigned a database ID from the server, keep a dedicated `clientId` on the record to prevent React from unmounting inputs when the server response arrives:
 
-```tsx
+```js
 interface Post {
   clientId: string; // Stays stable across renders
   serverId?: string; // Assigned when server responds
@@ -298,7 +294,7 @@ The solution is **Identity Separation**:
 
 ### Complete Implementation
 
-```tsx
+```js
 import React, { useState } from "react";
 
 // 1. Data Contract

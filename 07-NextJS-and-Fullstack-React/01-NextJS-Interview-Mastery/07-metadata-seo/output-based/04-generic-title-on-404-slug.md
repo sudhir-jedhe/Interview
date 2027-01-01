@@ -1,11 +1,11 @@
 ## Why does a nonexistent blog post still show "Loading Post..." as the tab title?
 
-```jsx
+```js
 // app/blog/[slug]/page.jsx
 export async function generateMetadata({ params }) {
   const post = await getPost(params.slug);
   return {
-    title: post ? post.title : 'Loading Post...',
+    title: post ? post.title : "Loading Post...",
   };
 }
 
@@ -14,7 +14,11 @@ export default async function BlogPostPage({ params }) {
   if (!post) {
     return <div>Post not found.</div>;
   }
-  return <article><h1>{post.title}</h1></article>;
+  return (
+    <article>
+      <h1>{post.title}</h1>
+    </article>
+  );
 }
 ```
 
@@ -37,13 +41,13 @@ message is exactly the "soft 404" anti-pattern search engines specifically
 try to detect and penalize. The fix uses Next's `notFound()` function, which
 sets a real 404 status and renders the nearest `not-found.jsx`:
 
-```jsx
-import { notFound } from 'next/navigation';
+```js
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }) {
   const post = await getPost(params.slug);
   if (!post) {
-    return { title: 'Post Not Found', robots: { index: false } };
+    return { title: "Post Not Found", robots: { index: false } };
   }
   return { title: post.title };
 }
@@ -53,7 +57,11 @@ export default async function BlogPostPage({ params }) {
   if (!post) {
     notFound();
   }
-  return <article><h1>{post.title}</h1></article>;
+  return (
+    <article>
+      <h1>{post.title}</h1>
+    </article>
+  );
 }
 ```
 

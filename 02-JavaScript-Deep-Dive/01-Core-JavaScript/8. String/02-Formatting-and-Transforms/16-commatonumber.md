@@ -15,7 +15,7 @@ To implement the `addComma()` function that adds commas as thousand separators f
    ```javascript
    function addComma(num) {
      const sign = num < 0 ? -1 : 1;
-     if (sign < 0) num *= -1;  // Remove the sign for now
+     if (sign < 0) num *= -1; // Remove the sign for now
 
      const str = num.toString();
      const [integer, fraction] = str.split(".");
@@ -135,9 +135,9 @@ function addComma(num) {
 ### Example Test Cases
 
 ```javascript
-console.log(addComma(1));              // '1'
-console.log(addComma(1000));           // '1,000'
-console.log(addComma(-12345678));      // '-12,345,678'
+console.log(addComma(1)); // '1'
+console.log(addComma(1000)); // '1,000'
+console.log(addComma(-12345678)); // '-12,345,678'
 console.log(addComma(12345678.12345)); // '12,345,678.12345'
 ```
 
@@ -147,7 +147,7 @@ console.log(addComma(12345678.12345)); // '12,345,678.12345'
 - The regular expression approaches work well for cases where you want to manipulate the number manually or when performance is a concern.
 - If you need more control over formatting (e.g., for different locales), using `toLocaleString()` is the best option.
 
-*******************
+---
 
 # `commaToNumber.md`** – Adding Thousand Separators in JavaScript**
 
@@ -199,8 +199,9 @@ function addComma(num) {
     }
   }
 
-  return sign + result.join("") +
-    (fraction !== undefined ? "." + fraction : "");
+  return (
+    sign + result.join("") + (fraction !== undefined ? "." + fraction : "")
+  );
 }
 
 console.log(addComma(12345678));
@@ -252,8 +253,7 @@ function addComma(num) {
     integer = next;
   }
 
-  return integer +
-    (fraction !== undefined ? "." + fraction : "");
+  return integer + (fraction !== undefined ? "." + fraction : "");
 }
 
 console.log(addComma(12345678));
@@ -263,7 +263,7 @@ console.log(addComma(12345678));
 **Understand the regex:**
 
 ```javascript
-/(\d+)(\d{3})/
+/(\d+)(\d{3})/;
 ```
 
 - `\d+` matches one or more digits.
@@ -301,13 +301,9 @@ This is a cleaner regex-based implementation.
 function addComma(num) {
   let [integer, fraction] = String(num).split(".");
 
-  integer = integer.replace(
-    /(\d)(?=(\d{3})+$)/g,
-    "$1,"
-  );
+  integer = integer.replace(/(\d)(?=(\d{3})+$)/g, "$1,");
 
-  return integer +
-    (fraction !== undefined ? "." + fraction : "");
+  return integer + (fraction !== undefined ? "." + fraction : "");
 }
 
 console.log(addComma(12345678));
@@ -317,7 +313,7 @@ console.log(addComma(12345678));
 **Understand the regex:**
 
 ```javascript
-/(\d)(?=(\d{3})+$)/g
+/(\d)(?=(\d{3})+$)/g;
 ```
 
 Breakdown:
@@ -374,7 +370,7 @@ For decimal precision:
 function addComma(num) {
   return num.toLocaleString("en-US", {
     useGrouping: true,
-    maximumFractionDigits: 20
+    maximumFractionDigits: 20,
   });
 }
 ```
@@ -399,14 +395,10 @@ function addComma(num) {
   let [integer, fraction] = String(num).split(".");
 
   for (let i = integer.length - 3; i > 0; i -= 3) {
-    integer =
-      integer.slice(0, i) +
-      "," +
-      integer.slice(i);
+    integer = integer.slice(0, i) + "," + integer.slice(i);
   }
 
-  return integer +
-    (fraction !== undefined ? "." + fraction : "");
+  return integer + (fraction !== undefined ? "." + fraction : "");
 }
 
 console.log(addComma(12345678));
@@ -460,7 +452,7 @@ This implementation has a problem with negative numbers because the minus sign i
 Another important issue: JavaScript numbers can use scientific notation.
 
 ```javascript
-console.log(String(1e+21));
+console.log(String(1e21));
 // "1e+21"
 ```
 
@@ -510,13 +502,11 @@ function addComma(value) {
 
   const [integer, fraction] = unsigned.split(".");
 
-  const formattedInteger = integer.replace(
-    /\B(?=(\d{3})+(?!\d))/g,
-    ","
-  );
+  const formattedInteger = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-  return sign + formattedInteger +
-    (fraction !== undefined ? "." + fraction : "");
+  return (
+    sign + formattedInteger + (fraction !== undefined ? "." + fraction : "")
+  );
 }
 
 console.log(addComma("12345678.123456789"));
@@ -645,7 +635,7 @@ const amount = 1234567.89;
 
 const formatted = amount.toLocaleString("en-IN", {
   style: "currency",
-  currency: "INR"
+  currency: "INR",
 });
 
 console.log(formatted);
@@ -695,10 +685,7 @@ The digit `3` is matched because exactly three digits follow it before the end o
 ```javascript
 const number = "12345678";
 
-const result = number.replace(
-  /(\d)(?=(\d{3})+$)/g,
-  "$1,"
-);
+const result = number.replace(/(\d)(?=(\d{3})+$)/g, "$1,");
 
 console.log(result);
 // "12,345,678"
@@ -750,8 +737,8 @@ Suppose you want to validate a three-digit PIN:
 ```javascript
 const pinRegex = /^\d{3}$/;
 
-console.log(pinRegex.test("123"));  // true
-console.log(pinRegex.test("12"));   // false
+console.log(pinRegex.test("123")); // true
+console.log(pinRegex.test("12")); // false
 console.log(pinRegex.test("1234")); // false
 ```
 
@@ -774,10 +761,7 @@ Example:
 ```javascript
 const value = "123456";
 
-const result = value.replace(
-  /(\d{3})(\d{3})/,
-  "$1-$2"
-);
+const result = value.replace(/(\d{3})(\d{3})/, "$1-$2");
 
 console.log(result);
 // "123-456"
@@ -793,10 +777,7 @@ Example using `$&`:
 ```javascript
 const value = "123456";
 
-const result = value.replace(
-  /\d{3}/,
-  "[$&]"
-);
+const result = value.replace(/\d{3}/, "[$&]");
 
 console.log(result);
 // "[123]456"
@@ -818,9 +799,7 @@ The entire matched substring is wrapped in square brackets.
 **Interview example:**
 
 ```javascript
-console.log(
-  "John Smith".replace(/(\w+) (\w+)/, "$2, $1")
-);
+console.log("John Smith".replace(/(\w+) (\w+)/, "$2, $1"));
 
 // Smith, John
 ```
@@ -924,10 +903,7 @@ This is the easiest approach for numeric values.
 function indianFormat(value) {
   const str = String(value);
 
-  return str.replace(
-    /\B(?=(\d{2})+(\d{3})$)/g,
-    ","
-  );
+  return str.replace(/\B(?=(\d{2})+(\d{3})$)/g, ",");
 }
 
 console.log(indianFormat("12345678"));
@@ -937,7 +913,7 @@ console.log(indianFormat("12345678"));
 Let's understand the pattern:
 
 ```javascript
-/\B(?=(\d{2})+(\d{3})$)/g
+/\B(?=(\d{2})+(\d{3})$)/g;
 ```
 
 - `\B`: Matches a position that is not a word boundary.
@@ -960,11 +936,8 @@ function addComma(value) {
   return String(value).replace(
     /^(-?\d+)(\.\d+)?$/,
     (_, integer, fraction = "") => {
-      return integer.replace(
-        /\B(?=(\d{3})+$)/g,
-        ","
-      ) + fraction;
-    }
+      return integer.replace(/\B(?=(\d{3})+$)/g, ",") + fraction;
+    },
   );
 }
 
@@ -978,7 +951,7 @@ console.log(addComma("12345678.50"));
 Explanation:
 
 ```javascript
-/^(-?\d+)(\.\d+)?$/
+/^(-?\d+)(\.\d+)?$/;
 ```
 
 | Expression | Meaning                     |
@@ -1025,8 +998,7 @@ function addComma(value) {
     }
   }
 
-  return sign + result +
-    (fraction !== undefined ? "." + fraction : "");
+  return sign + result + (fraction !== undefined ? "." + fraction : "");
 }
 
 console.log(addComma("12345678.50"));
@@ -1123,17 +1095,17 @@ const amount = 1234567.89;
 
 const inr = new Intl.NumberFormat("en-IN", {
   style: "currency",
-  currency: "INR"
+  currency: "INR",
 });
 
 const usd = new Intl.NumberFormat("en-US", {
   style: "currency",
-  currency: "USD"
+  currency: "USD",
 });
 
 const eur = new Intl.NumberFormat("de-DE", {
   style: "currency",
-  currency: "EUR"
+  currency: "EUR",
 });
 
 console.log(inr.format(amount));
@@ -1156,7 +1128,7 @@ function formatCurrency(amount, locale, currency) {
 
   return new Intl.NumberFormat(locale, {
     style: "currency",
-    currency
+    currency,
   }).format(amount);
 }
 
@@ -1195,17 +1167,15 @@ function indianFormat(value) {
   const lastThree = integer.slice(-3);
   const remaining = integer.slice(0, -3);
 
-  const formattedRemaining = remaining.replace(
-    /\B(?=(\d{2})+(?!\d))/g,
-    ","
-  );
+  const formattedRemaining = remaining.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
 
   const formattedInteger = remaining
     ? formattedRemaining + "," + lastThree
     : lastThree;
 
-  return sign + formattedInteger +
-    (fraction !== undefined ? "." + fraction : "");
+  return (
+    sign + formattedInteger + (fraction !== undefined ? "." + fraction : "")
+  );
 }
 
 console.log(indianFormat("12345678.5000"));
@@ -1270,21 +1240,15 @@ function preserveDecimal(value) {
     throw new TypeError("Invalid numeric string");
   }
 
-  const sign = value.startsWith("-") || value.startsWith("+")
-    ? value[0]
-    : "";
+  const sign = value.startsWith("-") || value.startsWith("+") ? value[0] : "";
 
   const unsigned = sign ? value.slice(1) : value;
 
   const [integer, fraction] = unsigned.split(".");
 
-  const formatted = integer.replace(
-    /\B(?=(\d{3})+(?!\d))/g,
-    ","
-  );
+  const formatted = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-  return sign + formatted +
-    (fraction !== undefined ? "." + fraction : "");
+  return sign + formatted + (fraction !== undefined ? "." + fraction : "");
 }
 
 console.log(preserveDecimal("123456.5000"));
@@ -1317,13 +1281,11 @@ function formatSignedNumber(value) {
 
   const [integer, fraction] = unsigned.split(".");
 
-  const formattedInteger = integer.replace(
-    /\B(?=(\d{3})+(?!\d))/g,
-    ","
-  );
+  const formattedInteger = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-  return sign + formattedInteger +
-    (fraction !== undefined ? "." + fraction : "");
+  return (
+    sign + formattedInteger + (fraction !== undefined ? "." + fraction : "")
+  );
 }
 
 console.log(formatSignedNumber("-12345678"));
@@ -1346,10 +1308,7 @@ function formatLargeNumber(value) {
   const sign = str[0] === "-" || str[0] === "+" ? str[0] : "";
   const integer = sign ? str.slice(1) : str;
 
-  return sign + integer.replace(
-    /\B(?=(\d{3})+(?!\d))/g,
-    ","
-  );
+  return sign + integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
 const largeNumber = "123456789012345678901234567890";
@@ -1388,7 +1347,7 @@ function addComma(value, locale = "en-US") {
 
   return new Intl.NumberFormat(locale, {
     useGrouping: true,
-    maximumFractionDigits: 20
+    maximumFractionDigits: 20,
   }).format(value);
 }
 
@@ -1461,9 +1420,7 @@ function formatAmount(amount, locale = "en-US") {
     throw new TypeError("Invalid amount");
   }
 
-  const sign = value.startsWith("-") || value.startsWith("+")
-    ? value[0]
-    : "";
+  const sign = value.startsWith("-") || value.startsWith("+") ? value[0] : "";
 
   const unsigned = sign ? value.slice(1) : value;
 
@@ -1476,18 +1433,15 @@ function formatAmount(amount, locale = "en-US") {
     const remaining = integer.slice(0, -3);
 
     formattedInteger = remaining
-      ? remaining.replace(/\B(?=(\d{2})+(?!\d))/g, ",") +
-        "," + lastThree
+      ? remaining.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + lastThree
       : lastThree;
   } else {
-    formattedInteger = integer.replace(
-      /\B(?=(\d{3})+(?!\d))/g,
-      ","
-    );
+    formattedInteger = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
 
-  return sign + formattedInteger +
-    (fraction !== undefined ? "." + fraction : "");
+  return (
+    sign + formattedInteger + (fraction !== undefined ? "." + fraction : "")
+  );
 }
 
 const amount = "12345678901234567890.5000";
@@ -1532,7 +1486,7 @@ The underlying amount must remain unchanged.
 function formatCurrency(amount, locale, currency) {
   return new Intl.NumberFormat(locale, {
     style: "currency",
-    currency
+    currency,
   }).format(amount);
 }
 
@@ -1552,7 +1506,7 @@ console.log(formatCurrency(amount, "en-IN", "INR"));
 
 Keep locale in React state or application-level settings.
 
-```jsx
+```js
 import { useState } from "react";
 
 function CurrencyDisplay({ amount, currency }) {
@@ -1560,7 +1514,7 @@ function CurrencyDisplay({ amount, currency }) {
 
   const formattedAmount = new Intl.NumberFormat(locale, {
     style: "currency",
-    currency
+    currency,
   }).format(amount);
 
   return (
@@ -1601,7 +1555,7 @@ Consider:
 function AccountBalance({ amount, currency, locale }) {
   const formattedAmount = new Intl.NumberFormat(locale, {
     style: "currency",
-    currency
+    currency,
   }).format(amount);
 
   return <h2>{formattedAmount}</h2>;
@@ -1614,14 +1568,14 @@ For frequently rendered components, we can optimize this.
 
 ### **Solution 1: **`useMemo()`
 
-```jsx
+```js
 import { useMemo } from "react";
 
 function AccountBalance({ amount, currency, locale }) {
   const formatter = useMemo(() => {
     return new Intl.NumberFormat(locale, {
       style: "currency",
-      currency
+      currency,
     });
   }, [locale, currency]);
 
@@ -1640,14 +1594,14 @@ Now:
 
 ### **Solution 2: Extract a reusable formatter hook**
 
-```jsx
+```js
 import { useMemo } from "react";
 
 function useCurrencyFormatter(locale, currency) {
   return useMemo(() => {
     return new Intl.NumberFormat(locale, {
       style: "currency",
-      currency
+      currency,
     });
   }, [locale, currency]);
 }
@@ -1674,8 +1628,8 @@ function getCurrencyFormatter(locale, currency) {
       key,
       new Intl.NumberFormat(locale, {
         style: "currency",
-        currency
-      })
+        currency,
+      }),
     );
   }
 
@@ -1732,26 +1686,28 @@ function createCurrencyFormatter(locale, currency) {
     style: "currency",
     currency,
     minimumFractionDigits: 0,
-    maximumFractionDigits: 20
+    maximumFractionDigits: 20,
   });
 
   const parts = formatter.formatToParts(0);
 
-  const group = parts.find(part => part.type === "group")?.value ?? ",";
-  const decimal = parts.find(part => part.type === "decimal")?.value ?? ".";
-  const currencyPart = parts.find(part => part.type === "currency")?.value ?? currency;
+  const group = parts.find((part) => part.type === "group")?.value ?? ",";
+  const decimal = parts.find((part) => part.type === "decimal")?.value ?? ".";
+  const currencyPart =
+    parts.find((part) => part.type === "currency")?.value ?? currency;
 
-  const integerPart = parts.find(part => part.type === "integer")?.value ?? "0";
+  const integerPart =
+    parts.find((part) => part.type === "integer")?.value ?? "0";
 
   const groupSizes = (() => {
     const sample = new Intl.NumberFormat(locale, {
       useGrouping: true,
-      maximumFractionDigits: 0
+      maximumFractionDigits: 0,
     }).formatToParts(1234567890123);
 
     return sample
-      .filter(part => part.type === "integer")
-      .map(part => part.value.length);
+      .filter((part) => part.type === "integer")
+      .map((part) => part.value.length);
   })();
 
   function groupInteger(integer) {
@@ -1761,12 +1717,13 @@ function createCurrencyFormatter(locale, currency) {
     let groupIndex = 0;
 
     while (position < reversed.length) {
-      const size = groupSizes[
-        Math.min(groupIndex, groupSizes.length - 1)
-      ] || 3;
+      const size = groupSizes[Math.min(groupIndex, groupSizes.length - 1)] || 3;
 
       groups.push(
-        reversed.slice(position, position + size).reverse().join("")
+        reversed
+          .slice(position, position + size)
+          .reverse()
+          .join(""),
       );
 
       position += size;
@@ -1789,26 +1746,28 @@ function createCurrencyFormatter(locale, currency) {
 
     const formattedInteger = groupInteger(integer);
 
-    const formattedNumber = sign + formattedInteger +
+    const formattedNumber =
+      sign +
+      formattedInteger +
       (fraction !== undefined ? decimal + fraction : "");
 
     // Position currency and sign according to locale.
     // Use the locale's formatted zero as a placement template.
     const zeroParts = formatter.formatToParts(0);
     const numberPartIndex = zeroParts.findIndex(
-      part => part.type === "integer"
+      (part) => part.type === "integer",
     );
 
     const before = zeroParts
       .slice(0, numberPartIndex)
-      .filter(part => part.type !== "integer")
-      .map(part => part.value)
+      .filter((part) => part.type !== "integer")
+      .map((part) => part.value)
       .join("");
 
     const after = zeroParts
       .slice(numberPartIndex + 1)
-      .filter(part => part.type !== "group" && part.type !== "decimal")
-      .map(part => part.value)
+      .filter((part) => part.type !== "group" && part.type !== "decimal")
+      .map((part) => part.value)
       .join("");
 
     return before + formattedNumber + after;
@@ -1824,18 +1783,14 @@ This illustrates the reusable formatter design, but production-grade internation
 
 ### **React component**
 
-```jsx
+```js
 function TransactionAmount({ transaction, locale }) {
   const formatter = useMemo(
     () => createCurrencyFormatter(locale, transaction.currency),
-    [locale, transaction.currency]
+    [locale, transaction.currency],
   );
 
-  return (
-    <span>
-      {formatter(transaction.amount)}
-    </span>
-  );
+  return <span>{formatter(transaction.amount)}</span>;
 }
 ```
 
@@ -1903,7 +1858,7 @@ Keep the raw amount separate from its display representation.
 ```javascript
 const transaction = {
   amount: "123456.00",
-  currency: "INR"
+  currency: "INR",
 };
 ```
 
@@ -1914,7 +1869,7 @@ For display:
 ```javascript
 const formatted = new Intl.NumberFormat("en-IN", {
   style: "currency",
-  currency: "INR"
+  currency: "INR",
 }).format(123456);
 
 console.log(formatted);
@@ -2048,4 +2003,4 @@ Integer minor units or decimal libraries provide better control over financial p
 
 Try again
 
-**Final interview tip:** In a senior banking application interview, explain the distinction between *storage, calculation, and presentation*. That separation is more important than simply knowing how to insert commas.
+**Final interview tip:** In a senior banking application interview, explain the distinction between _storage, calculation, and presentation_. That separation is more important than simply knowing how to insert commas.

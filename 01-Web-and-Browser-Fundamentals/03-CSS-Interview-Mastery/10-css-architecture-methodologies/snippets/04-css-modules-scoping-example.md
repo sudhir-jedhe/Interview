@@ -13,9 +13,9 @@
 }
 ```
 
-```jsx
+```js
 // Card.jsx
-import styles from './Card.module.css';
+import styles from "./Card.module.css";
 
 function Card({ children }) {
   return (

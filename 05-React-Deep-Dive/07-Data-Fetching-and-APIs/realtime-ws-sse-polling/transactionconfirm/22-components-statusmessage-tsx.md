@@ -1,6 +1,6 @@
 # components/StatusMessage.tsx
 
-```tsx
+```js
 interface Props {
   type:
     | "SUCCESS"
@@ -35,5 +35,4 @@ export default function StatusMessage({
 }
 ```
 
-***
-
+---

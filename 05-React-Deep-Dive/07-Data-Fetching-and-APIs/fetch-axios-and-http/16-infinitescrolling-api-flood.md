@@ -29,8 +29,8 @@ Instead of listening to scroll position manually, place a tiny `<div>` sentinel 
 
 #### ✅ React Implementation
 
-```jsx
-import React, { useEffect, useRef } from 'react';
+```js
+import React, { useEffect, useRef } from "react";
 
 export function InfiniteScrollList({ fetchNextPage, hasMore, isLoading }) {
   const sentinelRef = useRef(null);
@@ -46,10 +46,10 @@ export function InfiniteScrollList({ fetchNextPage, hasMore, isLoading }) {
         }
       },
       {
-        root: null,       // Browser viewport
-        rootMargin: '200px', // Pre-fetch 200px before user reaches the exact bottom
+        root: null, // Browser viewport
+        rootMargin: "200px", // Pre-fetch 200px before user reaches the exact bottom
         threshold: 0.1,
-      }
+      },
     );
 
     const currentSentinel = sentinelRef.current;
@@ -66,15 +66,14 @@ export function InfiniteScrollList({ fetchNextPage, hasMore, isLoading }) {
   return (
     <div>
       {/* List items rendering */}
-      
+
       {/* 2. Sentinel Target Element */}
-      <div ref={sentinelRef} style={{ height: '20px' }}>
+      <div ref={sentinelRef} style={{ height: "20px" }}>
         {isLoading && <p>Loading more items...</p>}
       </div>
     </div>
   );
 }
-
 ```
 
 ---
@@ -101,15 +100,17 @@ function throttle(func, limit = 200) {
 // Usage in Component
 useEffect(() => {
   const handleScroll = throttle(() => {
-    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
+    if (
+      window.innerHeight + window.scrollY >=
+      document.body.offsetHeight - 500
+    ) {
       fetchData();
     }
   }, 300); // Executed at most once every 300ms
 
-  window.addEventListener('scroll', handleScroll);
-  return () => window.removeEventListener('scroll', handleScroll);
+  window.addEventListener("scroll", handleScroll);
+  return () => window.removeEventListener("scroll", handleScroll);
 }, []);
-
 ```
 
 ---
@@ -119,8 +120,8 @@ useEffect(() => {
 If the user scrolls rapidly and triggers page 2, page 3, and page 4 in quick succession, older pending network requests must be cancelled so they don't consume bandwidth or overwrite newer state out of order.
 
 ```javascript
-import { useEffect, useRef } from 'react';
-import axios from 'axios';
+import { useEffect, useRef } from "react";
+import axios from "axios";
 
 export function useAbortableFetch() {
   const abortControllerRef = useRef(null);
@@ -141,16 +142,15 @@ export function useAbortableFetch() {
       return response.data;
     } catch (error) {
       if (axios.isCancel(error)) {
-        console.log('Previous scroll fetch aborted');
+        console.log("Previous scroll fetch aborted");
       } else {
-        console.error('API Error:', error);
+        console.error("API Error:", error);
       }
     }
   };
 
   return { fetchPage };
 }
-
 ```
 
 ---
@@ -159,29 +159,24 @@ export function useAbortableFetch() {
 
 Using dedicated data-fetching tools like **TanStack Query** (`useInfiniteQuery`) or **RTK Query** provides built-in protections out of the box:
 
-* **Automatic Deduplication:** Prevents making duplicate requests for the same page/cursor.
-* **`isFetchingNextPage` Lock:** Prevents user actions from firing parallel requests while a page is loading.
-* **Caching:** Keeps previously fetched pages cached in memory.
+- **Automatic Deduplication:** Prevents making duplicate requests for the same page/cursor.
+- **`isFetchingNextPage` Lock:** Prevents user actions from firing parallel requests while a page is loading.
+- **Caching:** Keeps previously fetched pages cached in memory.
 
-```jsx
-import { useInfiniteQuery } from '@tanstack/react-query';
+```js
+import { useInfiniteQuery } from "@tanstack/react-query";
 
 function ProductFeed() {
-  const {
-    data,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-  } = useInfiniteQuery({
-    queryKey: ['products'],
-    queryFn: ({ pageParam = 1 }) => fetchProductsApi(pageParam),
-    getNextPageParam: (lastPage) => lastPage.nextPage ?? undefined,
-  });
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    useInfiniteQuery({
+      queryKey: ["products"],
+      queryFn: ({ pageParam = 1 }) => fetchProductsApi(pageParam),
+      getNextPageParam: (lastPage) => lastPage.nextPage ?? undefined,
+    });
 
   // Combine with IntersectionObserver safely
   // isFetchingNextPage ensures ONLY ONE request runs at a time
 }
-
 ```
 
 ---
@@ -192,8 +187,8 @@ If the user scrolls endlessly and fetches hundreds of pages, rendering 10,000+ e
 
 Use **DOM Virtualization** to render only the items currently visible in the viewport ($\sim 10\text{--}20$ items), recycling DOM nodes as the user scrolls.
 
-```jsx
-import { FixedSizeList as List } from 'react-window';
+```js
+import { FixedSizeList as List } from "react-window";
 
 const Row = ({ index, style, data }) => (
   <div style={style}>Item {data[index].name}</div>
@@ -212,7 +207,6 @@ function VirtualizedFeed({ items }) {
     </List>
   );
 }
-
 ```
 
 ---

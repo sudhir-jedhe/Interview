@@ -1,6 +1,6 @@
 # Resettable Boundary With a "Try Again" Button
 
-```jsx
+```js
 class ErrorBoundary extends React.Component {
   state = { hasError: false };
   static getDerivedStateFromError() {

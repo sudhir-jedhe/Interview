@@ -4,7 +4,7 @@
 
 Functions retain access to variables from the render in which they were created.
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -29,4 +29,3 @@ setCount((previous) => previous + 1);
 ```
 
 Alternatively, synchronize the effect with the necessary dependencies or use a ref when the callback needs access to the latest value without resubscribing.
-

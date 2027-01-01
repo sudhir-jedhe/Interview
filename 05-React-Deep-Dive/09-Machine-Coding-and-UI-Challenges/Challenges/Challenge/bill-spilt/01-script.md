@@ -1,13 +1,13 @@
 ```js
-const amount = document.getElementById('amount');
-const tipButton = document.querySelectorAll('.btn');
-const customTip = document.getElementById('customTip');
-const noOfPeople = document.getElementById('person');
-const generateBill = document.getElementById('generate-bill');
-const tipValue = document.querySelector('.tipValue');
-const totalValue = document.querySelector('.totalValue');
-const eachPersonBill = document.querySelector('.bill');
-const resetBtn = document.getElementById('reset');
+const amount = document.getElementById("amount");
+const tipButton = document.querySelectorAll(".btn");
+const customTip = document.getElementById("customTip");
+const noOfPeople = document.getElementById("person");
+const generateBill = document.getElementById("generate-bill");
+const tipValue = document.querySelector(".tipValue");
+const totalValue = document.querySelector(".totalValue");
+const eachPersonBill = document.querySelector(".bill");
+const resetBtn = document.getElementById("reset");
 
 let billValue = 0;
 let tip = 0;
@@ -15,11 +15,11 @@ let people = 0;
 
 function validateInput() {
   if (billValue > 0 && tip > 0 && people > 0) {
-    generateBill.classList.add('active');
+    generateBill.classList.add("active");
     generateBill.disabled = false;
     return true;
   } else {
-    generateBill.classList.remove('active');
+    generateBill.classList.remove("active");
     generateBill.disabled = true;
     return false;
   }
@@ -29,12 +29,12 @@ function validateBill() {
   billValue = parseFloat(amount.value);
   tipButton.forEach((btn) => {
     if (billValue > 0) {
-      btn.classList.add('true');
+      btn.classList.add("true");
       btn.disabled = false;
       customTip.disabled = false;
       noOfPeople.disabled = false;
     } else {
-      btn.classList.remove('true');
+      btn.classList.remove("true");
       btn.disabled = true;
       customTip.disabled = true;
       noOfPeople.disabled = true;
@@ -46,13 +46,13 @@ function validateBill() {
 
 function selectTip(e) {
   tipButton.forEach((btn) => {
-    btn.classList.remove('active');
+    btn.classList.remove("active");
     if (e && e.target.innerHTML == btn.innerHTML) {
-      btn.classList.add('active');
+      btn.classList.add("active");
       tip = parseFloat(btn.innerHTML) / 100;
     }
   });
-  customTip.value = '';
+  customTip.value = "";
   validateInput();
 }
 
@@ -60,7 +60,7 @@ function tipCustomValue() {
   if (customTip.value !== 0) {
     tip = parseFloat(customTip.value / 100);
     tipButton.forEach((btn) => {
-      btn.classList.remove('active');
+      btn.classList.remove("active");
     });
   }
   validateInput();
@@ -77,45 +77,43 @@ function calculate() {
     let totalAmount = billValue + tipAmount;
     let divideBill = totalAmount / people;
 
-    tipValue.innerHTML = '&#8377;' + tipAmount.toFixed(2);
-    totalValue.innerHTML = '&#8377;' + totalAmount.toFixed(2);
-    eachPersonBill.innerHTML = '&#8377;' + divideBill.toFixed(2);
-    resetBtn.classList.add('active');
+    tipValue.innerHTML = "&#8377;" + tipAmount.toFixed(2);
+    totalValue.innerHTML = "&#8377;" + totalAmount.toFixed(2);
+    eachPersonBill.innerHTML = "&#8377;" + divideBill.toFixed(2);
+    resetBtn.classList.add("active");
     resetBtn.disabled = false;
   }
 }
 
 function handleReset() {
-  amount.value = '';
+  amount.value = "";
   validateBill();
   tipButton.forEach((btn) => {
-    btn.classList.remove('true');
+    btn.classList.remove("true");
     btn.disabled = true;
   });
-  tip = '';
-  customTip.value = '';
+  tip = "";
+  customTip.value = "";
   selectTip();
-  noOfPeople.value = '';
+  noOfPeople.value = "";
   setPeopleValue();
   validateInput();
-  generateBill.disabled = true
-  tipValue.innerHTML = '';
-  totalValue.innerHTML = '';
-  eachPersonBill.innerHTML = '';
-  resetBtn.classList.remove('active');
+  generateBill.disabled = true;
+  tipValue.innerHTML = "";
+  totalValue.innerHTML = "";
+  eachPersonBill.innerHTML = "";
+  resetBtn.classList.remove("active");
   resetBtn.disabled = true;
 }
 
-amount.addEventListener('input', validateBill);
-generateBill.addEventListener('click', calculate);
-customTip.addEventListener('input', tipCustomValue);
-noOfPeople.addEventListener('input', setPeopleValue);
-resetBtn.addEventListener('click', handleReset);
+amount.addEventListener("input", validateBill);
+generateBill.addEventListener("click", calculate);
+customTip.addEventListener("input", tipCustomValue);
+noOfPeople.addEventListener("input", setPeopleValue);
+resetBtn.addEventListener("click", handleReset);
 tipButton.forEach((btn) => {
-  btn.addEventListener('click', selectTip);
+  btn.addEventListener("click", selectTip);
 });
-
-
 ```
 
 This JavaScript implements a **Tip Calculator / Bill Splitter** using DOM manipulation and event listeners.
@@ -221,8 +219,7 @@ TipCalculator
 
 This example uses integer paise for the monetary calculation, avoiding ordinary floating-point money arithmetic.
 
-```jsx
-
+```js
 import React, { useMemo, useState } from "react";
 
 const TIP_OPTIONS = [5, 10, 15, 20];
@@ -232,7 +229,7 @@ const initialState = {
   selectedTip: 10,
   customTip: "",
   people: "1",
-  result: null
+  result: null,
 };
 
 function TipCalculator() {
@@ -262,42 +259,40 @@ function TipCalculator() {
     // Convert rupees to paise.
     const billPaise = Math.round(billValue * 100);
 
-    const tipPaise = Math.round(
-      billPaise * tipValue / 100
-    );
+    const tipPaise = Math.round((billPaise * tipValue) / 100);
 
     const totalPaise = billPaise + tipPaise;
 
     return {
       tipAmount: tipPaise / 100,
       totalAmount: totalPaise / 100,
-      perPerson: totalPaise / 100 / people
+      perPerson: totalPaise / 100 / people,
     };
   }, [billValue, tipValue, people, isValid]);
 
   const updateField = (field, value) => {
-    setState(previous => ({
+    setState((previous) => ({
       ...previous,
       [field]: value,
-      result: null
+      result: null,
     }));
   };
 
-  const selectTip = percentage => {
-    setState(previous => ({
+  const selectTip = (percentage) => {
+    setState((previous) => ({
       ...previous,
       selectedTip: percentage,
       customTip: "",
-      result: null
+      result: null,
     }));
   };
 
   const calculate = () => {
     if (!isValid) return;
 
-    setState(previous => ({
+    setState((previous) => ({
       ...previous,
-      result: result
+      result: result,
     }));
   };
 
@@ -305,10 +300,10 @@ function TipCalculator() {
     setState(initialState);
   };
 
-  const formatCurrency = value =>
+  const formatCurrency = (value) =>
     new Intl.NumberFormat("en-IN", {
       style: "currency",
-      currency: "INR"
+      currency: "INR",
     }).format(value);
 
   return (
@@ -322,21 +317,20 @@ function TipCalculator() {
         min="0"
         step="0.01"
         value={state.bill}
-        onChange={e => updateField("bill", e.target.value)}
+        onChange={(e) => updateField("bill", e.target.value)}
         placeholder="Enter bill amount"
       />
 
       <label>Select Tip (%)</label>
 
       <div className="tip-options">
-        {TIP_OPTIONS.map(option => (
+        {TIP_OPTIONS.map((option) => (
           <button
             key={option}
             type="button"
             disabled={!state.bill || billValue <= 0}
             className={
-              state.customTip === "" &&
-              state.selectedTip === option
+              state.customTip === "" && state.selectedTip === option
                 ? "active"
                 : ""
             }
@@ -356,7 +350,7 @@ function TipCalculator() {
         step="0.1"
         value={state.customTip}
         disabled={!state.bill || billValue <= 0}
-        onChange={e => updateField("customTip", e.target.value)}
+        onChange={(e) => updateField("customTip", e.target.value)}
         placeholder="Enter custom tip"
       />
 
@@ -367,30 +361,20 @@ function TipCalculator() {
         min="1"
         step="1"
         value={state.people}
-        onChange={e => updateField("people", e.target.value)}
+        onChange={(e) => updateField("people", e.target.value)}
       />
 
-      <button
-        type="button"
-        disabled={!isValid}
-        onClick={calculate}
-      >
+      <button type="button" disabled={!isValid} onClick={calculate}>
         Generate Bill
       </button>
 
       {state.result && (
         <div className="bill-summary">
-          <p>
-            Tip: {formatCurrency(state.result.tipAmount)}
-          </p>
+          <p>Tip: {formatCurrency(state.result.tipAmount)}</p>
 
-          <p>
-            Total: {formatCurrency(state.result.totalAmount)}
-          </p>
+          <p>Total: {formatCurrency(state.result.totalAmount)}</p>
 
-          <h3>
-            Per Person: {formatCurrency(state.result.perPerson)}
-          </h3>
+          <h3>Per Person: {formatCurrency(state.result.perPerson)}</h3>
         </div>
       )}
 
@@ -402,7 +386,6 @@ function TipCalculator() {
 }
 
 export default TipCalculator;
-
 ```
 
 Note: This is a frontend learning example. The per-person amount can contain fractional paise when the total is not evenly divisible. A production bill-splitting system should define how to allocate the rounding remainder so that all shares add up exactly to the total.
@@ -483,13 +466,10 @@ Let's solve the 10 React questions first, followed by the distributed architectu
 
 A controlled input has its value managed by React state.
 
-```jsx
+```js
 const [bill, setBill] = useState("");
 
-<input
-  value={bill}
-  onChange={e => setBill(e.target.value)}
-/>
+<input value={bill} onChange={(e) => setBill(e.target.value)} />;
 ```
 
 Advantages:
@@ -528,21 +508,20 @@ const { data: tipOptions = [] } = useQuery({
   queryFn: async () => {
     const response = await api.get("/tip-options");
     return response.data;
-  }
+  },
 });
 ```
 
 Render dynamically:
 
-```jsx
-{tipOptions.map(option => (
-  <button
-    key={option.id}
-    onClick={() => setTip(option.percentage)}
-  >
-    {option.percentage}%
-  </button>
-))}
+```js
+{
+  tipOptions.map((option) => (
+    <button key={option.id} onClick={() => setTip(option.percentage)}>
+      {option.percentage}%
+    </button>
+  ));
+}
 ```
 
 Validate the selected percentage against the authoritative server-provided rules when submitting the bill.
@@ -572,15 +551,17 @@ const error =
 const showError = touched && Boolean(error);
 ```
 
-```jsx
+```js
 <input
   value={tip}
-  onChange={e => setTip(e.target.value)}
+  onChange={(e) => setTip(e.target.value)}
   onBlur={() => setTouched(true)}
   aria-invalid={showError}
-/>
+/>;
 
-{showError && <p>{error}</p>}
+{
+  showError && <p>{error}</p>;
+}
 ```
 
 ### **5. How would you handle the bill changing while calculation is generated asynchronously?**
@@ -621,7 +602,7 @@ function useTipCalculator() {
     return calculateBill({
       bill,
       tip,
-      people
+      people,
     });
   }, [bill, tip, people]);
 
@@ -639,7 +620,7 @@ function useTipCalculator() {
     people,
     setPeople,
     result,
-    reset
+    reset,
   };
 }
 ```
@@ -666,7 +647,7 @@ const currencyDigits = {
   INR: 2,
   USD: 2,
   JPY: 0,
-  KWD: 3
+  KWD: 3,
 };
 ```
 
@@ -683,7 +664,7 @@ const participants = [
   { id: "A", percentage: 40 },
   { id: "B", percentage: 30 },
   { id: "C", percentage: 20 },
-  { id: "D", percentage: 10 }
+  { id: "D", percentage: 10 },
 ];
 ```
 
@@ -729,13 +710,13 @@ function calculateBill({ bill, tip, people }) {
     throw new Error("Invalid input");
   }
 
-  const tipAmount = bill * tip / 100;
+  const tipAmount = (bill * tip) / 100;
   const total = bill + tipAmount;
 
   return {
     tipAmount,
     total,
-    perPerson: total / people
+    perPerson: total / people,
   };
 }
 ```
@@ -748,7 +729,7 @@ describe("calculateBill", () => {
     const result = calculateBill({
       bill: 2000,
       tip: 10,
-      people: 4
+      people: 4,
     });
 
     expect(result.total).toBe(2200);
@@ -760,8 +741,8 @@ describe("calculateBill", () => {
       calculateBill({
         bill: 2000,
         tip: 10,
-        people: 0
-      })
+        people: 0,
+      }),
     ).toThrow("Invalid input");
   });
 });
@@ -832,43 +813,43 @@ const bill = {
   inputs: {
     subtotal: {
       valueMinor: 1000000,
-      version: 5
+      version: 5,
     },
 
     tipPercentage: {
       value: 10,
-      version: 3
+      version: 3,
     },
 
     participantCount: {
       value: 4,
-      version: 8
-    }
+      version: 8,
+    },
   },
 
   participants: [
     {
       id: "A",
-      allocationWeight: 25
+      allocationWeight: 25,
     },
     {
       id: "B",
-      allocationWeight: 25
+      allocationWeight: 25,
     },
     {
       id: "C",
-      allocationWeight: 25
+      allocationWeight: 25,
     },
     {
       id: "D",
-      allocationWeight: 25
-    }
+      allocationWeight: 25,
+    },
   ],
 
   calculation: {
     inputRevision: 20,
-    status: "COMPLETED"
-  }
+    status: "COMPLETED",
+  },
 };
 ```
 
@@ -917,11 +898,7 @@ Calculation:
 The calculation engine should be a pure, independently testable module.
 
 ```javascript
-function calculateBill({
-  subtotalMinor,
-  tipPercentage,
-  participantCount
-}) {
+function calculateBill({ subtotalMinor, tipPercentage, participantCount }) {
   if (
     !Number.isSafeInteger(subtotalMinor) ||
     subtotalMinor < 0 ||
@@ -933,9 +910,7 @@ function calculateBill({
     throw new Error("Invalid bill inputs");
   }
 
-  const tipMinor = Math.round(
-    subtotalMinor * tipPercentage / 100
-  );
+  const tipMinor = Math.round((subtotalMinor * tipPercentage) / 100);
 
   const totalMinor = subtotalMinor + tipMinor;
 
@@ -943,7 +918,7 @@ function calculateBill({
     subtotalMinor,
     tipMinor,
     totalMinor,
-    participantCount
+    participantCount,
   };
 }
 ```
@@ -1055,17 +1030,17 @@ For MongoDB, a conditional update can implement field-level optimistic concurren
 const result = await Bill.updateOne(
   {
     _id: billId,
-    "inputs.subtotal.version": expectedVersion
+    "inputs.subtotal.version": expectedVersion,
   },
   {
     $set: {
-      "inputs.subtotal.valueMinor": newValue
+      "inputs.subtotal.valueMinor": newValue,
     },
     $inc: {
       "inputs.subtotal.version": 1,
-      revision: 1
-    }
-  }
+      revision: 1,
+    },
+  },
 );
 ```
 
@@ -1137,13 +1112,13 @@ function applyEvent(state, event) {
   if (event.revision !== state.revision + 1) {
     return {
       ...state,
-      needsResync: true
+      needsResync: true,
     };
   }
 
   return {
     ...state,
-    revision: event.revision
+    revision: event.revision,
   };
 }
 ```
@@ -1190,12 +1165,9 @@ Include the input revision in every calculation request:
 When the calculation completes, the backend checks:
 
 ```javascript
-if (
-  result.inputRevision !==
-  currentBill.revision
-) {
+if (result.inputRevision !== currentBill.revision) {
   return {
-    status: "STALE_RESULT"
+    status: "STALE_RESULT",
   };
 }
 ```

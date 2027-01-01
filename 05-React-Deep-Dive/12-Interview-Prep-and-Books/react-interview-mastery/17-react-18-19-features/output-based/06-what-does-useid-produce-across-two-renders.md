@@ -1,6 +1,6 @@
 # What Does useId Produce Across Two Renders of the Same Component Instance?
 
-```jsx
+```js
 function Field() {
   const id = useId();
   console.log(id);

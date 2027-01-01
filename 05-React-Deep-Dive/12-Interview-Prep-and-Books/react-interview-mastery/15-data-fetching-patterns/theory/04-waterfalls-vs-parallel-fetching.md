@@ -1,8 +1,8 @@
 # Waterfalls vs Parallel Fetching
 
-A waterfall happens when a child component's fetch depends on a parent's fetch finishing first, even when the data isn't actually dependent — e.g., fetching a user, then only *after* that fetching their posts, when both could be fetched with the user ID you already had. Fix by hoisting the fetches and firing them together:
+A waterfall happens when a child component's fetch depends on a parent's fetch finishing first, even when the data isn't actually dependent — e.g., fetching a user, then only _after_ that fetching their posts, when both could be fetched with the user ID you already had. Fix by hoisting the fetches and firing them together:
 
-```jsx
+```js
 // Waterfall — posts fetch waits on user fetch to even start
 useEffect(() => {
   fetchUser(id).then((u) => {
@@ -22,12 +22,12 @@ useEffect(() => {
 
 ## Waterfall vs parallel fetching
 
-| Aspect | Waterfall | Parallel (`Promise.all`) |
-| --- | --- | --- |
-| Total time | Sum of each request's latency | Max of the request latencies |
-| When appropriate | Second request genuinely needs data from the first (e.g., needs an ID returned by request 1) | Requests are independent, even if they're "related" conceptually |
-| Code shape | Nested `.then` / sequential `await` | `Promise.all([...])` or parallel hooks |
-| Common mistake | Sequencing fetches out of habit ("fetch user, then fetch their posts") when the post fetch only needs `userId`, which was already known | Firing parallel requests when the second genuinely depends on data only the first response provides, causing a failed/undefined request |
+| Aspect           | Waterfall                                                                                                                               | Parallel (`Promise.all`)                                                                                                                |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Total time       | Sum of each request's latency                                                                                                           | Max of the request latencies                                                                                                            |
+| When appropriate | Second request genuinely needs data from the first (e.g., needs an ID returned by request 1)                                            | Requests are independent, even if they're "related" conceptually                                                                        |
+| Code shape       | Nested `.then` / sequential `await`                                                                                                     | `Promise.all([...])` or parallel hooks                                                                                                  |
+| Common mistake   | Sequencing fetches out of habit ("fetch user, then fetch their posts") when the post fetch only needs `userId`, which was already known | Firing parallel requests when the second genuinely depends on data only the first response provides, causing a failed/undefined request |
 
 Default to parallel; only fall back to a waterfall when there's a real data dependency — e.g., you need a `teamId` returned by `/api/me` before you can call `/api/teams/:teamId`. Forcing that into `Promise.all` doesn't work because the second call has no valid input yet; the dependency is real, not incidental.
 
@@ -35,7 +35,7 @@ Default to parallel; only fall back to a waterfall when there's a real data depe
 
 Track each fetch's status independently or combine them into a single derived status: loading if any are still pending, error if any failed, success only once all have resolved. Using `Promise.all` for the "fetch all three in parallel" case and one shared `status` state (`'idle' | 'loading' | 'success' | 'error'`) usually keeps this cleaner than three separate booleans that can get out of sync.
 
-```jsx
+```js
 function Dashboard({ userId }) {
   const [state, setState] = useState(null);
 
@@ -53,7 +53,9 @@ function Dashboard({ userId }) {
       if (!cancelled) setState({ user, settings, team, projects });
     }
     load();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [userId]);
 
   if (!state) return <Spinner />;

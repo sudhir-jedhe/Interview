@@ -7,10 +7,10 @@ Below is a step-by-step upgrade guide, followed by key changes required for majo
 ## 1. Step-by-Step Upgrade Workflow
 
 1. **1. Review Dependencies & Release Notes:** Identify current dependencies and potential breaking changes.
-Check your current version of `react` and `react-dom` in `package.json`. Read the official React release changelog for breaking changes related to your target version.
+   Check your current version of `react` and `react-dom` in `package.json`. Read the official React release changelog for breaking changes related to your target version.
 
 2. **2. Install Target Version:** Update react, react-dom, and type definitions.
-Run the install command for your preferred package manager:
+   Run the install command for your preferred package manager:
 
 ```bash
 # Upgrade to latest stable version
@@ -22,10 +22,10 @@ npm install -D @types/react@latest @types/react-dom@latest
 ```
 
 1. **3. Update Entry Point Code:** Address root API changes and deprecated methods.
-Update your application root entry point (`src/index.js` or `src/main.tsx`) if migrating to modern rendering APIs (e.g., `createRoot`).
+   Update your application root entry point (`src/index.js` or `src/main.tsx`) if migrating to modern rendering APIs (e.g., `createRoot`).
 
 2. **4. Verify & Test:** Run linters, type checks, and automated test suites.
-Run your project's validation tools:
+   Run your project's validation tools:
 
 ```bash
 npm run type-check # or tsc --noEmit
@@ -44,21 +44,20 @@ npm test
 
 React 18 replaced `ReactDOM.render` with `createRoot` to enable concurrent rendering features.
 
-```jsx
+```js
 // ❌ Legacy React 17 API (Deprecated in 18)
-import ReactDOM from 'react-dom';
-import App from './App';
+import ReactDOM from "react-dom";
+import App from "./App";
 
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.render(<App />, document.getElementById("root"));
 
 // ✅ Modern React 18 API
-import { createRoot } from 'react-dom/client';
-import App from './App';
+import { createRoot } from "react-dom/client";
+import App from "./App";
 
-const container = document.getElementById('root');
+const container = document.getElementById("root");
 const root = createRoot(container);
 root.render(<App />);
-
 ```
 
 #### Automatic Batching
@@ -68,10 +67,9 @@ React 18 automatically batches state updates across timeouts, promises, and nati
 ```javascript
 // In React 18, both state updates trigger only ONE re-render (even inside async callbacks)
 setTimeout(() => {
-  setCount(c => c + 1);
-  setFlag(f => !f);
+  setCount((c) => c + 1);
+  setFlag((f) => !f);
 }, 1000);
-
 ```
 
 ---
@@ -82,15 +80,15 @@ setTimeout(() => {
 
 React 19 introduced built-in state management for async form transitions and optimistic UI updates:
 
-* `useActionState`: For handling async form actions and loading/error states.
-* `useFormStatus`: Provides pending status for parent form components.
-* `useOptimistic`: Handles immediate visual updates while async actions execute.
+- `useActionState`: For handling async form actions and loading/error states.
+- `useFormStatus`: Provides pending status for parent form components.
+- `useOptimistic`: Handles immediate visual updates while async actions execute.
 
 #### Cleanup in `ref` Callbacks
 
 Ref callbacks can now return a cleanup function (similar to `useEffect`). Returning anything other than a cleanup function (such as returning an implicit value) throws an error:
 
-```jsx
+```js
 // ❌ Don't return implicit values from ref callbacks in React 19
 <div ref={(node) => (myRef.current = node)} />
 
@@ -103,21 +101,20 @@ Ref callbacks can now return a cleanup function (similar to `useEffect`). Return
 
 In React 19, `forwardRef` is no longer required for function components. You can pass `ref` directly as a regular prop:
 
-```jsx
+```js
 // React 19 native prop ref:
 function MyInput({ ref, label }) {
   return <input ref={ref} placeholder={label} />;
 }
-
 ```
 
 ---
 
 ## 3. Post-Upgrade Verification Checklist
 
-* [ ] **Check browser console:** Verify there are no legacy deprecation warnings.
-* [ ] **Audit Third-Party Packages:** Check if packages like `react-router-dom`, `redux`, or UI libraries require version updates to support your new React version.
-* [ ] **Strict Mode Audit:** In development mode, `React.StrictMode` intentionally double-mounts components to catch side-effect bugs in concurrent rendering. Ensure your `useEffect` cleanups run properly.
+- [ ] **Check browser console:** Verify there are no legacy deprecation warnings.
+- [ ] **Audit Third-Party Packages:** Check if packages like `react-router-dom`, `redux`, or UI libraries require version updates to support your new React version.
+- [ ] **Strict Mode Audit:** In development mode, `React.StrictMode` intentionally double-mounts components to catch side-effect bugs in concurrent rendering. Ensure your `useEffect` cleanups run properly.
 
 Show me how to handle React Router and Redux updates during a React upgrade.
 
@@ -152,9 +149,9 @@ If your app still uses legacy JSX routing (`<BrowserRouter><Routes>...</Routes><
 
 #### Before (Legacy React Router v5/v6)
 
-```tsx
+```js
 // ❌ Legacy approach using standalone BrowserRouter
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 export default function App() {
   return (
@@ -166,22 +163,21 @@ export default function App() {
     </BrowserRouter>
   );
 }
-
 ```
 
 #### After (React Router v7 / Modern Router)
 
-```tsx
+```js
 // ✅ Modern Data Router API
-import { createBrowserRouter, RouterProvider } from 'react-router';
+import { createBrowserRouter, RouterProvider } from "react-router";
 
 const router = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: <Home />,
   },
   {
-    path: '/dashboard',
+    path: "/dashboard",
     element: <Dashboard />,
   },
 ]);
@@ -189,24 +185,22 @@ const router = createBrowserRouter([
 export default function App() {
   return <RouterProvider router={router} />;
 }
-
 ```
 
 ### Migration 2: Replacing `useHistory` and `connect()` with Hooks
 
 Replace deprecated routing helpers (`useHistory`, `withRouter`) with modern hooks (`useNavigate`, `useParams`).
 
-```tsx
+```js
 // ❌ Old
-import { useHistory } from 'react-router-dom';
+import { useHistory } from "react-router-dom";
 const history = useHistory();
-history.push('/dashboard');
+history.push("/dashboard");
 
 // ✅ Modern
-import { useNavigate } from 'react-router';
+import { useNavigate } from "react-router";
 const navigate = useNavigate();
-navigate('/dashboard');
-
+navigate("/dashboard");
 ```
 
 ---
@@ -221,30 +215,29 @@ Legacy `createStore` is deprecated. Replace manual store creation with Redux Too
 
 ```typescript
 // ❌ Legacy store setup
-import { createStore, combineReducers, applyMiddleware } from 'redux';
-import thunk from 'redux-thunk';
-import { userReducer } from './userReducer';
+import { createStore, combineReducers, applyMiddleware } from "redux";
+import thunk from "redux-thunk";
+import { userReducer } from "./userReducer";
 
 const rootReducer = combineReducers({ user: userReducer });
 export const store = createStore(rootReducer, applyMiddleware(thunk));
-
 ```
 
 #### After (Redux Toolkit + React 18/19 Ready)
 
 ```typescript
 // ✅ Modern Redux Toolkit store setup
-import { configureStore, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { configureStore, createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 interface UserState {
   name: string;
   isLoggedIn: boolean;
 }
 
-const initialState: UserState = { name: '', isLoggedIn: false };
+const initialState: UserState = { name: "", isLoggedIn: false };
 
 const userSlice = createSlice({
-  name: 'user',
+  name: "user",
   initialState,
   reducers: {
     setUser: (state, action: PayloadAction<string>) => {
@@ -252,7 +245,7 @@ const userSlice = createSlice({
       state.isLoggedIn = true;
     },
     logout: (state) => {
-      state.name = '';
+      state.name = "";
       state.isLoggedIn = false;
     },
   },
@@ -268,7 +261,6 @@ export const store = configureStore({
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
-
 ```
 
 ---
@@ -280,20 +272,19 @@ Replace legacy higher-order components (`connect(mapStateToProps)`) with strongl
 #### Create Typed Hooks (`src/app/hooks.ts`)
 
 ```typescript
-import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
-import type { RootState, AppDispatch } from './store';
+import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
+import type { RootState, AppDispatch } from "./store";
 
 // Use throughout your app instead of plain `useDispatch` and `useSelector`
 export const useAppDispatch = () => useDispatch<AppDispatch>();
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
-
 ```
 
 #### Consume in Component
 
-```tsx
-import { useAppSelector, useAppDispatch } from './hooks';
-import { logout } from './store';
+```js
+import { useAppSelector, useAppDispatch } from "./hooks";
+import { logout } from "./store";
 
 export function UserProfile() {
   const user = useAppSelector((state) => state.user);
@@ -306,7 +297,6 @@ export function UserProfile() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -315,22 +305,22 @@ export function UserProfile() {
 
 Here is how React 19, React Router, and Redux Toolkit integrate together cleanly at the root level:
 
-```tsx
+```js
 // src/main.tsx
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import { Provider } from 'react-redux';
-import { createBrowserRouter, RouterProvider } from 'react-router';
-import { store } from './store';
-import Home from './pages/Home';
-import Dashboard from './pages/Dashboard';
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { Provider } from "react-redux";
+import { createBrowserRouter, RouterProvider } from "react-router";
+import { store } from "./store";
+import Home from "./pages/Home";
+import Dashboard from "./pages/Dashboard";
 
 const router = createBrowserRouter([
-  { path: '/', element: <Home /> },
-  { path: '/dashboard', element: <Dashboard /> },
+  { path: "/", element: <Home /> },
+  { path: "/dashboard", element: <Dashboard /> },
 ]);
 
-const container = document.getElementById('root');
+const container = document.getElementById("root");
 
 if (container) {
   const root = createRoot(container);
@@ -339,10 +329,9 @@ if (container) {
       <Provider store={store}>
         <RouterProvider router={router} />
       </Provider>
-    </React.StrictMode>
+    </React.StrictMode>,
   );
 }
-
 ```
 
 Show me how to convert traditional Redux Thunks to RTK Query for API calls.
@@ -357,7 +346,7 @@ With traditional thunks, you must manually track status states (`idle`, `pending
 
 ```typescript
 // features/posts/postsSlice.ts
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 export interface Post {
   id: number;
@@ -366,49 +355,52 @@ export interface Post {
 
 interface PostsState {
   items: Post[];
-  loading: 'idle' | 'pending' | 'succeeded' | 'failed';
+  loading: "idle" | "pending" | "succeeded" | "failed";
   error: string | null;
 }
 
 const initialState: PostsState = {
   items: [],
-  loading: 'idle',
+  loading: "idle",
   error: null,
 };
 
 // 1. Define async thunks
-export const fetchPosts = createAsyncThunk('posts/fetchPosts', async () => {
-  const res = await fetch('https://api.example.com/posts');
+export const fetchPosts = createAsyncThunk("posts/fetchPosts", async () => {
+  const res = await fetch("https://api.example.com/posts");
   return (await res.json()) as Post[];
 });
 
-export const createPost = createAsyncThunk('posts/createPost', async (newPost: Omit<Post, 'id'>) => {
-  const res = await fetch('https://api.example.com/posts', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(newPost),
-  });
-  return (await res.json()) as Post;
-});
+export const createPost = createAsyncThunk(
+  "posts/createPost",
+  async (newPost: Omit<Post, "id">) => {
+    const res = await fetch("https://api.example.com/posts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newPost),
+    });
+    return (await res.json()) as Post;
+  },
+);
 
 // 2. Define slice and handle extraReducers
 const postsSlice = createSlice({
-  name: 'posts',
+  name: "posts",
   initialState,
   reducers: {},
   extraReducers: (builder) => {
     builder
       // fetchPosts
       .addCase(fetchPosts.pending, (state) => {
-        state.loading = 'pending';
+        state.loading = "pending";
       })
       .addCase(fetchPosts.fulfilled, (state, action) => {
-        state.loading = 'succeeded';
+        state.loading = "succeeded";
         state.items = action.payload;
       })
       .addCase(fetchPosts.rejected, (state, action) => {
-        state.loading = 'failed';
-        state.error = action.error.message || 'Failed to fetch';
+        state.loading = "failed";
+        state.error = action.error.message || "Failed to fetch";
       })
       // createPost
       .addCase(createPost.fulfilled, (state, action) => {
@@ -418,7 +410,6 @@ const postsSlice = createSlice({
 });
 
 export default postsSlice.reducer;
-
 ```
 
 ---
@@ -429,7 +420,7 @@ RTK Query eliminates the need for `createSlice` and `extraReducers` for API data
 
 ```typescript
 // services/api.ts
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export interface Post {
   id: number;
@@ -437,31 +428,30 @@ export interface Post {
 }
 
 export const apiSlice = createApi({
-  reducerPath: 'api', // Top-level state key
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://api.example.com/' }),
-  tagTypes: ['Post'], // Enables automated cache re-fetching
+  reducerPath: "api", // Top-level state key
+  baseQuery: fetchBaseQuery({ baseUrl: "https://api.example.com/" }),
+  tagTypes: ["Post"], // Enables automated cache re-fetching
   endpoints: (builder) => ({
     // 1. Query Endpoint (GET)
     getPosts: builder.query<Post[], void>({
-      query: () => 'posts',
-      providesTags: ['Post'], // Registers this cache under 'Post' tag
+      query: () => "posts",
+      providesTags: ["Post"], // Registers this cache under 'Post' tag
     }),
 
     // 2. Mutation Endpoint (POST)
-    createPost: builder.mutation<Post, Omit<Post, 'id'>>({
+    createPost: builder.mutation<Post, Omit<Post, "id">>({
       query: (newPost) => ({
-        url: 'posts',
-        method: 'POST',
+        url: "posts",
+        method: "POST",
         body: newPost,
       }),
-      invalidatesTags: ['Post'], // Automatically refetches getPosts query upon success!
+      invalidatesTags: ["Post"], // Automatically refetches getPosts query upon success!
     }),
   }),
 });
 
 // Export auto-generated React hooks
 export const { useGetPostsQuery, useCreatePostMutation } = apiSlice;
-
 ```
 
 ---
@@ -472,8 +462,8 @@ Connect the generated `apiSlice.reducer` and `apiSlice.middleware` to your Redux
 
 ```typescript
 // store.ts
-import { configureStore } from '@reduxjs/toolkit';
-import { apiSlice } from './services/api';
+import { configureStore } from "@reduxjs/toolkit";
+import { apiSlice } from "./services/api";
 
 export const store = configureStore({
   reducer: {
@@ -487,7 +477,6 @@ export const store = configureStore({
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
-
 ```
 
 ---
@@ -498,10 +487,10 @@ export type AppDispatch = typeof store.dispatch;
 
 Requires `useDispatch`, `useSelector`, and `useEffect` hooks to fetch data on mount and handle pending/error flags.
 
-```tsx
-import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from './hooks';
-import { fetchPosts, createPost } from './features/posts/postsSlice';
+```js
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "./hooks";
+import { fetchPosts, createPost } from "./features/posts/postsSlice";
 
 export function PostsList() {
   const dispatch = useAppDispatch();
@@ -512,10 +501,10 @@ export function PostsList() {
   }, [dispatch]);
 
   const handleAdd = () => {
-    dispatch(createPost({ title: 'New Post' }));
+    dispatch(createPost({ title: "New Post" }));
   };
 
-  if (loading === 'pending') return <p>Loading...</p>;
+  if (loading === "pending") return <p>Loading...</p>;
   if (error) return <p>Error: {error}</p>;
 
   return (
@@ -529,20 +518,19 @@ export function PostsList() {
     </div>
   );
 }
-
 ```
 
 ### New Way (RTK Query)
 
 The auto-generated hook handles fetching on component mount, provides loading/error flags out of the box, and automatically re-fetches when mutations invalidate the cache.
 
-```tsx
+```js
 import { useGetPostsQuery, useCreatePostMutation } = from './services/api';
 
 export function PostsList() {
   // Query hook automatically fetches data and manages cache lifecycle
   const { data: posts = [], isLoading, isError, error } = useGetPostsQuery();
-  
+
   // Mutation hook returns trigger function and status flags
   const [createPost, { isLoading: isCreating }] = useCreatePostMutation();
 
@@ -590,14 +578,14 @@ In your API slice configuration, use `prepareHeaders` to check if a JWT token ex
 
 ```typescript
 // services/api.ts
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import type { RootState } from '../store';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import type { RootState } from "../store";
 
 export const apiSlice = createApi({
-  reducerPath: 'api',
+  reducerPath: "api",
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://api.example.com/',
-    
+    baseUrl: "https://api.example.com/",
+
     // prepareHeaders is invoked before every network request
     prepareHeaders: (headers, { getState }) => {
       // 1. Get the auth token from your Redux state
@@ -605,7 +593,7 @@ export const apiSlice = createApi({
 
       // 2. If token exists, inject Authorization header
       if (token) {
-        headers.set('authorization', `Bearer ${token}`);
+        headers.set("authorization", `Bearer ${token}`);
       }
 
       return headers;
@@ -615,7 +603,6 @@ export const apiSlice = createApi({
     // Your API endpoints go here
   }),
 });
-
 ```
 
 ---
@@ -626,18 +613,17 @@ If you store your JWT in `localStorage` or session storage instead of Redux stat
 
 ```typescript
 baseQuery: fetchBaseQuery({
-  baseUrl: 'https://api.example.com/',
+  baseUrl: "https://api.example.com/",
   prepareHeaders: (headers) => {
-    const token = localStorage.getItem('accessToken');
-    
+    const token = localStorage.getItem("accessToken");
+
     if (token) {
-      headers.set('authorization', `Bearer ${token}`);
+      headers.set("authorization", `Bearer ${token}`);
     }
 
     return headers;
   },
-})
-
+});
 ```
 
 ---
@@ -653,17 +639,17 @@ import {
   type BaseQueryFn,
   type FetchArgs,
   type FetchBaseQueryError,
-} from '@reduxjs/toolkit/query/react';
-import type { RootState } from '../store';
-import { setCredentials, logout } from '../features/auth/authSlice';
+} from "@reduxjs/toolkit/query/react";
+import type { RootState } from "../store";
+import { setCredentials, logout } from "../features/auth/authSlice";
 
 // 1. Define standard base query with prepareHeaders
 const baseQuery = fetchBaseQuery({
-  baseUrl: 'https://api.example.com/',
+  baseUrl: "https://api.example.com/",
   prepareHeaders: (headers, { getState }) => {
     const token = (getState() as RootState).auth.token;
     if (token) {
-      headers.set('authorization', `Bearer ${token}`);
+      headers.set("authorization", `Bearer ${token}`);
     }
     return headers;
   },
@@ -682,14 +668,15 @@ export const baseQueryWithReauth: BaseQueryFn<
   if (result.error && result.error.status === 401) {
     // Try to obtain a new token using refresh token logic
     const refreshResult = await baseQuery(
-      { url: '/auth/refresh', method: 'POST' },
+      { url: "/auth/refresh", method: "POST" },
       api,
-      extraOptions
+      extraOptions,
     );
 
     if (refreshResult.data) {
       // Store the new token in Redux state
-      const newToken = (refreshResult.data as { accessToken: string }).accessToken;
+      const newToken = (refreshResult.data as { accessToken: string })
+        .accessToken;
       api.dispatch(setCredentials({ token: newToken }));
 
       // Retry the original failed query with the new token
@@ -702,26 +689,24 @@ export const baseQueryWithReauth: BaseQueryFn<
 
   return result;
 };
-
 ```
 
 ### Applying the Custom Base Query to `createApi`
 
 ```typescript
 // services/api.ts
-import { createApi } from '@reduxjs/toolkit/query/react';
-import { baseQueryWithReauth } from './baseQueryWithReauth';
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQueryWithReauth } from "./baseQueryWithReauth";
 
 export const apiSlice = createApi({
-  reducerPath: 'api',
+  reducerPath: "api",
   baseQuery: baseQueryWithReauth, // Use the re-authenticating base query
   endpoints: (builder) => ({
     getUserProfile: builder.query({
-      query: () => 'user/profile',
+      query: () => "user/profile",
     }),
   }),
 });
-
 ```
 
 ---
@@ -742,10 +727,10 @@ Building a `ProtectedRoute` component in **React Router v7** using **Redux Toolk
 Define your authentication state, user roles, and selectors.
 
 ```typescript
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import type { RootState } from '../../store';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import type { RootState } from "../../store";
 
-export type UserRole = 'admin' | 'user' | 'editor';
+export type UserRole = "admin" | "user" | "editor";
 
 export interface User {
   id: string;
@@ -767,12 +752,12 @@ const initialState: AuthState = {
 };
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     setCredentials: (
       state,
-      action: PayloadAction<{ user: User; token: string }>
+      action: PayloadAction<{ user: User; token: string }>,
     ) => {
       state.user = action.payload.user;
       state.token = action.payload.token;
@@ -792,8 +777,8 @@ export default authSlice.reducer;
 // Selectors
 export const selectAuth = (state: RootState) => state.auth;
 export const selectCurrentUser = (state: RootState) => state.auth.user;
-export const selectIsAuthenticated = (state: RootState) => state.auth.isAuthenticated;
-
+export const selectIsAuthenticated = (state: RootState) =>
+  state.auth.isAuthenticated;
 ```
 
 ---
@@ -802,11 +787,11 @@ export const selectIsAuthenticated = (state: RootState) => state.auth.isAuthenti
 
 This component reads the auth state using custom typed Redux hooks, checks authentication and role permissions, and uses React Router v7's `<Navigate>` and `useLocation` hooks for navigation.
 
-```tsx
-import React from 'react';
-import { Navigate, Outlet, useLocation } from 'react-router';
-import { useAppSelector } from '../hooks';
-import { selectAuth, UserRole } from '../features/auth/authSlice';
+```js
+import React from "react";
+import { Navigate, Outlet, useLocation } from "react-router";
+import { useAppSelector } from "../hooks";
+import { selectAuth, UserRole } from "../features/auth/authSlice";
 
 interface ProtectedRouteProps {
   /** Optional array of roles permitted to access this route */
@@ -819,8 +804,8 @@ interface ProtectedRouteProps {
 
 export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   allowedRoles,
-  redirectTo = '/login',
-  unauthorizedPath = '/unauthorized',
+  redirectTo = "/login",
+  unauthorizedPath = "/unauthorized",
 }) => {
   const { isAuthenticated, user } = useAppSelector(selectAuth);
   const location = useLocation();
@@ -838,7 +823,6 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   // 3. Authorized -> Render child routes via <Outlet />
   return <Outlet />;
 };
-
 ```
 
 ---
@@ -847,43 +831,40 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
 In React Router v7 (`createBrowserRouter`), layout components like `ProtectedRoute` wrap target child routes.
 
-```tsx
+```js
 // src/router.tsx
-import { createBrowserRouter } from 'react-router';
-import { ProtectedRoute } from './components/ProtectedRoute';
+import { createBrowserRouter } from "react-router";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
 // Pages
-import Home from './pages/Home';
-import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import AdminPanel from './pages/AdminPanel';
-import Settings from './pages/Settings';
-import Unauthorized from './pages/Unauthorized';
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import AdminPanel from "./pages/AdminPanel";
+import Settings from "./pages/Settings";
+import Unauthorized from "./pages/Unauthorized";
 
 export const router = createBrowserRouter([
   // Public Routes
-  { path: '/', element: <Home /> },
-  { path: '/login', element: <Login /> },
-  { path: '/unauthorized', element: <Unauthorized /> },
+  { path: "/", element: <Home /> },
+  { path: "/login", element: <Login /> },
+  { path: "/unauthorized", element: <Unauthorized /> },
 
   // Protected Routes (Requires Any Authenticated User)
   {
     element: <ProtectedRoute />,
     children: [
-      { path: '/dashboard', element: <Dashboard /> },
-      { path: '/settings', element: <Settings /> },
+      { path: "/dashboard", element: <Dashboard /> },
+      { path: "/settings", element: <Settings /> },
     ],
   },
 
   // Role-Restricted Routes (Requires 'admin' Role Only)
   {
-    element: <ProtectedRoute allowedRoles={['admin']} />,
-    children: [
-      { path: '/admin', element: <AdminPanel /> },
-    ],
+    element: <ProtectedRoute allowedRoles={["admin"]} />,
+    children: [{ path: "/admin", element: <AdminPanel /> }],
   },
 ]);
-
 ```
 
 ---
@@ -892,11 +873,11 @@ export const router = createBrowserRouter([
 
 When the user logs in, retrieve the saved `from` location out of `location.state` to send them back to the exact page they were trying to access.
 
-```tsx
-import React from 'react';
-import { useLocation, useNavigate } from 'react-router';
-import { useAppDispatch } from '../hooks';
-import { setCredentials } from '../features/auth/authSlice';
+```js
+import React from "react";
+import { useLocation, useNavigate } from "react-router";
+import { useAppDispatch } from "../hooks";
+import { setCredentials } from "../features/auth/authSlice";
 
 export default function Login() {
   const dispatch = useAppDispatch();
@@ -904,15 +885,20 @@ export default function Login() {
   const location = useLocation();
 
   // Extract attempted URL or default to '/dashboard'
-  const from = location.state?.from?.pathname || '/dashboard';
+  const from = location.state?.from?.pathname || "/dashboard";
 
   const handleLogin = () => {
     // Simulated auth API response
     dispatch(
       setCredentials({
-        user: { id: '1', name: 'Sudhir', email: 'sudhir@example.com', role: 'admin' },
-        token: 'mock-jwt-token-xyz',
-      })
+        user: {
+          id: "1",
+          name: "Sudhir",
+          email: "sudhir@example.com",
+          role: "admin",
+        },
+        token: "mock-jwt-token-xyz",
+      }),
     );
 
     // Redirect user back to the page they originally requested
@@ -920,13 +906,12 @@ export default function Login() {
   };
 
   return (
-    <div style={{ textAlign: 'center', marginTop: '50px' }}>
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
       <h1>Login Page</h1>
       <button onClick={handleLogin}>Log In as Admin</button>
     </div>
   );
 }
-
 ```
 
 ---
@@ -963,7 +948,7 @@ Combine your reducers, create a persistence configuration for your `auth` slice 
 > **Important:** To prevent non-serializable value warnings from Redux Toolkit's serializability middleware, you must ignore `redux-persist` internal action types.
 
 ```typescript
-import { configureStore, combineReducers } from '@reduxjs/toolkit';
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import {
   persistStore,
   persistReducer,
@@ -973,17 +958,17 @@ import {
   PERSIST,
   PURGE,
   REGISTER,
-} from 'redux-persist';
-import storage from 'redux-persist/lib/storage'; // Defaults to localStorage for web
+} from "redux-persist";
+import storage from "redux-persist/lib/storage"; // Defaults to localStorage for web
 
-import authReducer from '../features/auth/authSlice';
-import { apiSlice } from '../services/api';
+import authReducer from "../features/auth/authSlice";
+import { apiSlice } from "../services/api";
 
 // 1. Configure persistence rules
 const authPersistConfig = {
-  key: 'auth',
+  key: "auth",
   storage, // Uses localStorage
-  whitelist: ['user', 'token', 'isAuthenticated'], // Only persist these fields
+  whitelist: ["user", "token", "isAuthenticated"], // Only persist these fields
 };
 
 // 2. Wrap auth reducer with persistReducer
@@ -1012,7 +997,6 @@ export const persistor = persistStore(store);
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
-
 ```
 
 ---
@@ -1023,15 +1007,15 @@ Wrap your application root with `<PersistGate loading="{null}" persistor="{persi
 
 `PersistGate` delays rendering your UI until Redux has retrieved and rehydrated the saved state from `localStorage`, preventing auth flicker or flash of unauthenticated content.
 
-```tsx
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import { Provider } from 'react-redux';
-import { PersistGate } from 'redux-persist/integration/react';
-import { store, persistor } from './app/store';
-import App from './App';
+```js
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { Provider } from "react-redux";
+import { PersistGate } from "redux-persist/integration/react";
+import { store, persistor } from "./app/store";
+import App from "./App";
 
-const container = document.getElementById('root');
+const container = document.getElementById("root");
 
 if (container) {
   const root = createRoot(container);
@@ -1039,14 +1023,16 @@ if (container) {
     <React.StrictMode>
       <Provider store={store}>
         {/* PersistGate delays app rendering until state rehydration completes */}
-        <PersistGate loading={<div>Loading saved session...</div>} persistor={persistor}>
+        <PersistGate
+          loading={<div>Loading saved session...</div>}
+          persistor={persistor}
+        >
           <App />
         </PersistGate>
       </Provider>
-    </React.StrictMode>
+    </React.StrictMode>,
   );
 }
-
 ```
 
 ---
@@ -1058,7 +1044,7 @@ When a user logs out, clearing state in your `authSlice` resets the Redux memory
 ### Auth Slice (`src/features/auth/authSlice.ts`)
 
 ```typescript
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface AuthState {
   user: { id: string; name: string; email: string } | null;
@@ -1073,12 +1059,12 @@ const initialState: AuthState = {
 };
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     setCredentials: (
       state,
-      action: PayloadAction<{ user: AuthState['user']; token: string }>
+      action: PayloadAction<{ user: AuthState["user"]; token: string }>,
     ) => {
       state.user = action.payload.user;
       state.token = action.payload.token;
@@ -1094,16 +1080,15 @@ const authSlice = createSlice({
 
 export const { setCredentials, logout } = authSlice.actions;
 export default authSlice.reducer;
-
 ```
 
 ### Logout Handler in Component
 
-```tsx
-import React from 'react';
-import { useAppDispatch } from '../app/hooks';
-import { logout } from '../features/auth/authSlice';
-import { apiSlice } from '../services/api';
+```js
+import React from "react";
+import { useAppDispatch } from "../app/hooks";
+import { logout } from "../features/auth/authSlice";
+import { apiSlice } from "../services/api";
 
 export function LogoutButton() {
   const dispatch = useAppDispatch();
@@ -1118,7 +1103,6 @@ export function LogoutButton() {
 
   return <button onClick={handleLogout}>Log Out</button>;
 }
-
 ```
 
 ---
@@ -1131,13 +1115,12 @@ If you want user sessions to clear automatically as soon as the browser tab clos
 
 ```typescript
 // Uses sessionStorage instead of localStorage
-import storageSession from 'redux-persist/lib/storage/session';
+import storageSession from "redux-persist/lib/storage/session";
 
 const authPersistConfig = {
-  key: 'auth',
+  key: "auth",
   storage: storageSession,
 };
-
 ```
 
 ---
@@ -1187,10 +1170,10 @@ Set-Cookie: token=eyJhbGciOi...; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age
 
 ```
 
-* **`HttpOnly`:** Blocks JavaScript access (`document.cookie`).
-* **`Secure`:** Forces transmission over HTTPS only (required in production).
-* **`SameSite=Lax` (or `Strict`):** Protects against Cross-Site Request Forgery (CSRF).
-* **`Path=/`:** Ensures the cookie is sent on all API routes.
+- **`HttpOnly`:** Blocks JavaScript access (`document.cookie`).
+- **`Secure`:** Forces transmission over HTTPS only (required in production).
+- **`SameSite=Lax` (or `Strict`):** Protects against Cross-Site Request Forgery (CSRF).
+- **`Path=/`:** Ensures the cookie is sent on all API routes.
 
 ### Backend CORS Configuration
 
@@ -1198,11 +1181,12 @@ Your API server **must explicitly allow credentials** from your React app's orig
 
 ```javascript
 // Example in Express.js
-app.use(cors({
-  origin: 'https://your-react-app.com', // Must specify exact domain (NOT '*')
-  credentials: true,                    // Allows cookies to be sent across origins
-}));
-
+app.use(
+  cors({
+    origin: "https://your-react-app.com", // Must specify exact domain (NOT '*')
+    credentials: true, // Allows cookies to be sent across origins
+  }),
+);
 ```
 
 ---
@@ -1216,27 +1200,30 @@ To make RTK Query send `httpOnly` cookies automatically with every request, set 
 ### `src/services/api.ts`
 
 ```typescript
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const apiSlice = createApi({
-  reducerPath: 'api',
+  reducerPath: "api",
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://api.example.com/api/v1/',
-    
+    baseUrl: "https://api.example.com/api/v1/",
+
     // CRITICAL: Tells the browser to attach httpOnly cookies with every request
-    credentials: 'include',
+    credentials: "include",
   }),
   endpoints: (builder) => ({
     // Endpoint to verify session on page refresh
-    checkAuth: builder.query<{ user: { id: string; name: string; role: string } }, void>({
-      query: () => 'auth/me',
+    checkAuth: builder.query<
+      { user: { id: string; name: string; role: string } },
+      void
+    >({
+      query: () => "auth/me",
     }),
-    
+
     // Login mutation
     login: builder.mutation({
       query: (credentials) => ({
-        url: 'auth/login',
-        method: 'POST',
+        url: "auth/login",
+        method: "POST",
         body: credentials,
       }),
     }),
@@ -1244,15 +1231,15 @@ export const apiSlice = createApi({
     // Logout mutation
     logout: builder.mutation<void, void>({
       query: () => ({
-        url: 'auth/logout',
-        method: 'POST',
+        url: "auth/logout",
+        method: "POST",
       }),
     }),
   }),
 });
 
-export const { useCheckAuthQuery, useLoginMutation, useLogoutMutation } = apiSlice;
-
+export const { useCheckAuthQuery, useLoginMutation, useLogoutMutation } =
+  apiSlice;
 ```
 
 ---
@@ -1264,8 +1251,8 @@ In cookie-based auth, Redux tracks `user` and `isAuthenticated`, but **never** s
 ### `src/features/auth/authSlice.ts`
 
 ```typescript
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import type { RootState } from '../../store';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import type { RootState } from "../../store";
 
 export interface User {
   id: string;
@@ -1287,7 +1274,7 @@ const initialState: AuthState = {
 };
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     setCredentials: (state, action: PayloadAction<{ user: User }>) => {
@@ -1306,11 +1293,11 @@ const authSlice = createSlice({
   },
 });
 
-export const { setCredentials, clearAuth, finishInitializing } = authSlice.actions;
+export const { setCredentials, clearAuth, finishInitializing } =
+  authSlice.actions;
 export default authSlice.reducer;
 
 export const selectAuth = (state: RootState) => state.auth;
-
 ```
 
 ---
@@ -1321,12 +1308,16 @@ When a user refreshes the browser, Redux memory is wiped. Because JavaScript can
 
 If the browser's `httpOnly` cookie is valid, the server returns the user profile, rehydrating Redux state automatically.
 
-```tsx
-import React, { useEffect } from 'react';
-import { useCheckAuthQuery } from './services/api';
-import { useAppDispatch, useAppSelector } from './hooks';
-import { setCredentials, clearAuth, selectAuth } from './features/auth/authSlice';
-import { AppRoutes } from './routes';
+```js
+import React, { useEffect } from "react";
+import { useCheckAuthQuery } from "./services/api";
+import { useAppDispatch, useAppSelector } from "./hooks";
+import {
+  setCredentials,
+  clearAuth,
+  selectAuth,
+} from "./features/auth/authSlice";
+import { AppRoutes } from "./routes";
 
 export default function App() {
   const dispatch = useAppDispatch();
@@ -1347,12 +1338,15 @@ export default function App() {
 
   // Show a blank screen or spinner while checking initial cookie session
   if (isLoading || isInitializing) {
-    return <div style={{ textAlign: 'center', marginTop: '20%' }}>Checking session...</div>;
+    return (
+      <div style={{ textAlign: "center", marginTop: "20%" }}>
+        Checking session...
+      </div>
+    );
   }
 
   return <AppRoutes />;
 }
-
 ```
 
 ---
@@ -1363,17 +1357,17 @@ export default function App() {
 
 Upon successful login, the server sends the `Set-Cookie` header. The frontend extracts the user metadata from the response body and updates Redux:
 
-```tsx
+```js
 // src/pages/Login.tsx
-import React, { useState } from 'react';
-import { useLoginMutation } from '../services/api';
-import { useAppDispatch } from '../hooks';
-import { setCredentials } from '../features/auth/authSlice';
-import { useNavigate } from 'react-router';
+import React, { useState } from "react";
+import { useLoginMutation } from "../services/api";
+import { useAppDispatch } from "../hooks";
+import { setCredentials } from "../features/auth/authSlice";
+import { useNavigate } from "react-router";
 
 export default function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [login, { isLoading }] = useLoginMutation();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -1383,35 +1377,44 @@ export default function Login() {
     try {
       // Server responds with user data AND sends Set-Cookie header
       const result = await login({ email, password }).unwrap();
-      
+
       dispatch(setCredentials({ user: result.user }));
-      navigate('/dashboard', { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (err) {
-      console.error('Login failed', err);
+      console.error("Login failed", err);
     }
   };
 
   return (
     <form onSubmit={handleSubmit}>
-      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
-      <button type="submit" disabled={isLoading}>Log In</button>
+      <input
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <input
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
+      <button type="submit" disabled={isLoading}>
+        Log In
+      </button>
     </form>
   );
 }
-
 ```
 
 ### Logout Flow
 
 To log out, the frontend must call the backend `POST /auth/logout` endpoint so the server can send an expired `Set-Cookie` header (`Max-Age=0`), clearing the cookie from the browser.
 
-```tsx
+```js
 // src/components/LogoutButton.tsx
-import React from 'react';
-import { useLogoutMutation, apiSlice } from '../services/api';
-import { useAppDispatch } from '../hooks';
-import { clearAuth } from '../features/auth/authSlice';
+import React from "react";
+import { useLogoutMutation, apiSlice } from "../services/api";
+import { useAppDispatch } from "../hooks";
+import { clearAuth } from "../features/auth/authSlice";
 
 export function LogoutButton() {
   const [logout] = useLogoutMutation();
@@ -1422,7 +1425,7 @@ export function LogoutButton() {
       // 1. Tell backend to clear Set-Cookie (Max-Age=0)
       await logout().unwrap();
     } catch (err) {
-      console.error('Logout failed on server', err);
+      console.error("Logout failed on server", err);
     } finally {
       // 2. Clear Redux memory state
       dispatch(clearAuth());
@@ -1434,18 +1437,17 @@ export function LogoutButton() {
 
   return <button onClick={handleLogout}>Log Out</button>;
 }
-
 ```
 
 ---
 
 ## Security Comparison Summary
 
-| Vulnerability                 | `localStorage` + Bearer Token                                                      | `httpOnly` Cookie Auth                                                                          |
-| ----------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Vulnerability                 | `localStorage` + Bearer Token                                                       | `httpOnly` Cookie Auth                                                                           |
+| ----------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | **XSS Attack (Token Theft)**  | ❌ **Vulnerable:** Malicious scripts can read `localStorage` and exfiltrate tokens. | ✅ **Protected:** JavaScript cannot read `httpOnly` cookies.                                     |
 | **CSRF Attack**               | ✅ **Protected:** Attackers cannot force custom `Authorization` headers.            | ⚠️ **Requires Mitigation:** Mitigated via `SameSite=Lax/Strict` cookie flag or anti-CSRF tokens. |
-| **Token Lifetime Management** | Managed manually in client code.                                                   | Managed automatically by browser using `Max-Age` / `Expires`.                                   |
+| **Token Lifetime Management** | Managed manually in client code.                                                    | Managed automatically by browser using `Max-Age` / `Expires`.                                    |
 
 Show me how to implement CSRF token protection alongside httpOnly cookie authentication in React.
 
@@ -1459,8 +1461,8 @@ The standard pattern to secure `httpOnly` cookie authentication against CSRF is 
 
 1. **Authentication:** When the user logs in, the backend sends **two items**:
 
-* The secret session/JWT in an **`httpOnly`, `Secure` cookie** (inaccessible to JS).
-* A unique, unguessable **CSRF token** in a **readable header/cookie or JSON payload** (accessible to JS).
+- The secret session/JWT in an **`httpOnly`, `Secure` cookie** (inaccessible to JS).
+- A unique, unguessable **CSRF token** in a **readable header/cookie or JSON payload** (accessible to JS).
 
 1. **State Storage:** The React app stores the CSRF token in memory (or reads a non-httpOnly readable cookie).
 2. **Request Attaching:** For all state-changing HTTP requests (`POST`, `PUT`, `DELETE`, `PATCH`), the React app reads the CSRF token and sends it in a custom header (e.g., `X-CSRF-Token`).
@@ -1505,13 +1507,12 @@ If your server sets a readable `XSRF-TOKEN` cookie, create a small utility funct
 // src/utils/getCsrfToken.ts
 
 export function getCsrfToken(): string | null {
-  const match = document.cookie.match(new RegExp('(^| )XSRF-TOKEN=([^;]+)'));
+  const match = document.cookie.match(new RegExp("(^| )XSRF-TOKEN=([^;]+)"));
   if (match) {
     return decodeURIComponent(match[2]);
   }
   return null;
 }
-
 ```
 
 ---
@@ -1522,16 +1523,16 @@ Update your RTK Query `fetchBaseQuery` configuration to inject the `X-CSRF-Token
 
 ```typescript
 // src/services/api.ts
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { getCsrfToken } from '../utils/getCsrfToken';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { getCsrfToken } from "../utils/getCsrfToken";
 
 export const apiSlice = createApi({
-  reducerPath: 'api',
+  reducerPath: "api",
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://api.example.com/api/v1/',
-    
+    baseUrl: "https://api.example.com/api/v1/",
+
     // 1. Send httpOnly session cookies automatically
-    credentials: 'include',
+    credentials: "include",
 
     // 2. Attach CSRF token header dynamically before every request
     prepareHeaders: (headers, { extra }) => {
@@ -1539,7 +1540,7 @@ export const apiSlice = createApi({
 
       if (csrfToken) {
         // Standard header name recognized by backends like Spring, Express, Laravel, Django
-        headers.set('X-CSRF-Token', csrfToken);
+        headers.set("X-CSRF-Token", csrfToken);
       }
 
       return headers;
@@ -1548,22 +1549,22 @@ export const apiSlice = createApi({
   endpoints: (builder) => ({
     // Queries (GET requests don't modify state, so CSRF check is skipped by server)
     getUserProfile: builder.query({
-      query: () => 'user/profile',
+      query: () => "user/profile",
     }),
 
     // Mutations (POST/PUT/DELETE trigger prepareHeaders with X-CSRF-Token)
     updateProfile: builder.mutation({
       query: (profileData) => ({
-        url: 'user/profile',
-        method: 'PUT',
+        url: "user/profile",
+        method: "PUT",
         body: profileData,
       }),
     }),
 
     transferFunds: builder.mutation({
       query: (amount) => ({
-        url: 'account/transfer',
-        method: 'POST',
+        url: "account/transfer",
+        method: "POST",
         body: { amount },
       }),
     }),
@@ -1575,7 +1576,6 @@ export const {
   useUpdateProfileMutation,
   useTransferFundsMutation,
 } = apiSlice;
-
 ```
 
 ---
@@ -1587,8 +1587,8 @@ If you do not want to use a readable `XSRF-TOKEN` cookie, the server can return 
 ### Auth Slice (`src/features/auth/authSlice.ts`)
 
 ```typescript
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import type { RootState } from '../../store';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import type { RootState } from "../../store";
 
 interface AuthState {
   user: { id: string; name: string } | null;
@@ -1603,12 +1603,15 @@ const initialState: AuthState = {
 };
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     setCredentials: (
       state,
-      action: PayloadAction<{ user: { id: string; name: string }; csrfToken: string }>
+      action: PayloadAction<{
+        user: { id: string; name: string };
+        csrfToken: string;
+      }>,
     ) => {
       state.user = action.payload.user;
       state.csrfToken = action.payload.csrfToken;
@@ -1626,28 +1629,27 @@ export const { setCredentials, clearAuth } = authSlice.actions;
 export default authSlice.reducer;
 
 export const selectCsrfToken = (state: RootState) => state.auth.csrfToken;
-
 ```
 
 ### Reading In-Memory CSRF Token in RTK Query `prepareHeaders`
 
 ```typescript
 // src/services/api.ts
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import type { RootState } from '../store';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import type { RootState } from "../store";
 
 export const apiSlice = createApi({
-  reducerPath: 'api',
+  reducerPath: "api",
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://api.example.com/api/v1/',
-    credentials: 'include',
-    
+    baseUrl: "https://api.example.com/api/v1/",
+    credentials: "include",
+
     prepareHeaders: (headers, { getState, endpoint }) => {
       // Retrieve CSRF token from Redux memory state
       const csrfToken = (getState() as RootState).auth.csrfToken;
 
       if (csrfToken) {
-        headers.set('X-CSRF-Token', csrfToken);
+        headers.set("X-CSRF-Token", csrfToken);
       }
 
       return headers;
@@ -1657,7 +1659,6 @@ export const apiSlice = createApi({
     // ... API endpoints
   }),
 });
-
 ```
 
 ---
@@ -1710,8 +1711,8 @@ Redux stores the short-lived `accessToken` in memory. `redux-persist` is **not u
 
 ```typescript
 // src/features/auth/authSlice.ts
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import type { RootState } from '../../store';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import type { RootState } from "../../store";
 
 export interface User {
   id: string;
@@ -1733,12 +1734,12 @@ const initialState: AuthState = {
 };
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     setCredentials: (
       state,
-      action: PayloadAction<{ user: User; accessToken: string }>
+      action: PayloadAction<{ user: User; accessToken: string }>,
     ) => {
       state.user = action.payload.user;
       state.accessToken = action.payload.accessToken;
@@ -1746,7 +1747,7 @@ const authSlice = createSlice({
     },
     updateAccessToken: (
       state,
-      action: PayloadAction<{ accessToken: string }>
+      action: PayloadAction<{ accessToken: string }>,
     ) => {
       state.accessToken = action.payload.accessToken;
     },
@@ -1758,12 +1759,12 @@ const authSlice = createSlice({
   },
 });
 
-export const { setCredentials, updateAccessToken, clearAuth } = authSlice.actions;
+export const { setCredentials, updateAccessToken, clearAuth } =
+  authSlice.actions;
 export default authSlice.reducer;
 
 export const selectAuth = (state: RootState) => state.auth;
 export const selectAccessToken = (state: RootState) => state.auth.accessToken;
-
 ```
 
 ---
@@ -1789,22 +1790,22 @@ import {
   type BaseQueryFn,
   type FetchArgs,
   type FetchBaseQueryError,
-} from '@reduxjs/toolkit/query/react';
-import { Mutex } from 'async-mutex';
-import type { RootState } from '../store';
-import { updateAccessToken, clearAuth } from '../features/auth/authSlice';
+} from "@reduxjs/toolkit/query/react";
+import { Mutex } from "async-mutex";
+import type { RootState } from "../store";
+import { updateAccessToken, clearAuth } from "../features/auth/authSlice";
 
 // Create a mutex instance to lock concurrent refresh calls
 const mutex = new Mutex();
 
 // Standard base query attaching in-memory access token
 const baseQuery = fetchBaseQuery({
-  baseUrl: 'https://api.example.com/api/v1/',
-  credentials: 'include', // Ensures httpOnly refresh cookie is sent to /auth/refresh
+  baseUrl: "https://api.example.com/api/v1/",
+  credentials: "include", // Ensures httpOnly refresh cookie is sent to /auth/refresh
   prepareHeaders: (headers, { getState }) => {
     const token = (getState() as RootState).auth.accessToken;
     if (token) {
-      headers.set('authorization', `Bearer ${token}`);
+      headers.set("authorization", `Bearer ${token}`);
     }
     return headers;
   },
@@ -1830,9 +1831,9 @@ export const baseQueryWithReauth: BaseQueryFn<
       try {
         // Send request to refresh endpoint (httpOnly cookie automatically attached by browser)
         const refreshResult = await baseQuery(
-          { url: 'auth/refresh', method: 'POST' },
+          { url: "auth/refresh", method: "POST" },
           api,
-          extraOptions
+          extraOptions,
         );
 
         if (refreshResult.data) {
@@ -1860,7 +1861,6 @@ export const baseQueryWithReauth: BaseQueryFn<
 
   return result;
 };
-
 ```
 
 ---
@@ -1871,46 +1871,42 @@ Plug the re-authenticating base query into your primary RTK Query API slice.
 
 ```typescript
 // src/services/api.ts
-import { createApi } from '@reduxjs/toolkit/query/react';
-import { baseQueryWithReauth } from './baseQueryWithReauth';
-import type { User } from '../features/auth/authSlice';
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQueryWithReauth } from "./baseQueryWithReauth";
+import type { User } from "../features/auth/authSlice";
 
 export const apiSlice = createApi({
-  reducerPath: 'api',
+  reducerPath: "api",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ['User', 'Posts'],
+  tagTypes: ["User", "Posts"],
   endpoints: (builder) => ({
     login: builder.mutation<
       { user: User; accessToken: string },
       { email: string; password: string }
     >({
       query: (credentials) => ({
-        url: 'auth/login',
-        method: 'POST',
+        url: "auth/login",
+        method: "POST",
         body: credentials,
       }),
     }),
 
     logout: builder.mutation<void, void>({
       query: () => ({
-        url: 'auth/logout',
-        method: 'POST',
+        url: "auth/logout",
+        method: "POST",
       }),
     }),
 
     getUserProfile: builder.query<User, void>({
-      query: () => 'user/profile',
-      providesTags: ['User'],
+      query: () => "user/profile",
+      providesTags: ["User"],
     }),
   }),
 });
 
-export const {
-  useLoginMutation,
-  useLogoutMutation,
-  useGetUserProfileQuery,
-} = apiSlice;
-
+export const { useLoginMutation, useLogoutMutation, useGetUserProfileQuery } =
+  apiSlice;
 ```
 
 ---
@@ -1921,12 +1917,12 @@ When the user refreshes the browser, the in-memory Redux state (and short-lived 
 
 On app mount, dispatch a silent `/auth/refresh` request. Because the `httpOnly` refresh cookie persists in the browser, the server issues a fresh access token without requiring the user to type their password again.
 
-```tsx
+```js
 // src/App.tsx
-import React, { useEffect, useState } from 'react';
-import { useAppDispatch } from './hooks';
-import { setCredentials, clearAuth } from './features/auth/authSlice';
-import { AppRoutes } from './routes';
+import React, { useEffect, useState } from "react";
+import { useAppDispatch } from "./hooks";
+import { setCredentials, clearAuth } from "./features/auth/authSlice";
+import { AppRoutes } from "./routes";
 
 export default function App() {
   const [isInitializing, setIsInitializing] = useState(true);
@@ -1936,14 +1932,16 @@ export default function App() {
     const initializeAuth = async () => {
       try {
         // Send silent refresh request on app boot
-        const res = await fetch('https://api.example.com/api/v1/auth/refresh', {
-          method: 'POST',
-          credentials: 'include', // Sends httpOnly refresh cookie
+        const res = await fetch("https://api.example.com/api/v1/auth/refresh", {
+          method: "POST",
+          credentials: "include", // Sends httpOnly refresh cookie
         });
 
         if (res.ok) {
           const data = await res.json(); // Returns { user, accessToken }
-          dispatch(setCredentials({ user: data.user, accessToken: data.accessToken }));
+          dispatch(
+            setCredentials({ user: data.user, accessToken: data.accessToken }),
+          );
         } else {
           dispatch(clearAuth());
         }
@@ -1959,7 +1957,9 @@ export default function App() {
 
   if (isInitializing) {
     return (
-      <div style={{ display: 'grid', placeItems: 'center', minHeight: '100vh' }}>
+      <div
+        style={{ display: "grid", placeItems: "center", minHeight: "100vh" }}
+      >
         <p>Restoring session...</p>
       </div>
     );
@@ -1967,7 +1967,6 @@ export default function App() {
 
   return <AppRoutes />;
 }
-
 ```
 
 ---
@@ -1976,7 +1975,7 @@ export default function App() {
 
 ### Login Flow
 
-```tsx
+```js
 const [login] = useLoginMutation();
 
 const handleLogin = async (e: React.FormEvent) => {
@@ -1986,17 +1985,16 @@ const handleLogin = async (e: React.FormEvent) => {
     // Server also sets httpOnly refresh token cookie.
     const data = await login({ email, password }).unwrap();
     dispatch(setCredentials(data));
-    navigate('/dashboard');
+    navigate("/dashboard");
   } catch (err) {
-    console.error('Login failed:', err);
+    console.error("Login failed:", err);
   }
 };
-
 ```
 
 ### Logout Flow
 
-```tsx
+```js
 const [logout] = useLogoutMutation();
 
 const handleLogout = async () => {
@@ -2004,14 +2002,13 @@ const handleLogout = async () => {
     // Tells server to revoke session and return an expired Set-Cookie header
     await logout().unwrap();
   } catch (err) {
-    console.error('Logout error:', err);
+    console.error("Logout error:", err);
   } finally {
     // Clear in-memory token and RTK Query cache
     dispatch(clearAuth());
     dispatch(apiSlice.util.resetApiState());
   }
 };
-
 ```
 
 ---
@@ -2041,7 +2038,7 @@ Below is a detailed breakdown of essential security headers—specifically **CSP
 
 ### Primary Threat Protected Against
 
-* **Cross-Site Scripting (XSS):** Even if an attacker manages to inject a `<script>` tag into your React app, CSP prevents the browser from executing untrusted scripts or sending stolen data to an external server.
+- **Cross-Site Scripting (XSS):** Even if an attacker manages to inject a `<script>` tag into your React app, CSP prevents the browser from executing untrusted scripts or sending stolen data to an external server.
 
 ### Recommended Production CSP Header
 
@@ -2073,7 +2070,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ### Primary Threat Protected Against
 
-* **SSL Stripping & Man-in-the-Middle (MitM) Attacks:** Prevents attackers on public Wi-Fi from downgrading connections from HTTPS to HTTP.
+- **SSL Stripping & Man-in-the-Middle (MitM) Attacks:** Prevents attackers on public Wi-Fi from downgrading connections from HTTPS to HTTP.
 
 ### Recommended Production HSTS Header
 
@@ -2082,9 +2079,9 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
 ```
 
-* **`max-age=31536000`:** Enforces HTTPS for 1 year (in seconds).
-* **`includeSubDomains`:** Applies the HTTPS rule to all subdomains (e.g., `api.yourdomain.com`, `admin.yourdomain.com`).
-* **`preload`:** Allows your domain to be submitted to Chrome's official HSTS Preload list so browsers enforce HTTPS even on the user's *very first visit*.
+- **`max-age=31536000`:** Enforces HTTPS for 1 year (in seconds).
+- **`includeSubDomains`:** Applies the HTTPS rule to all subdomains (e.g., `api.yourdomain.com`, `admin.yourdomain.com`).
+- **`preload`:** Allows your domain to be submitted to Chrome's official HSTS Preload list so browsers enforce HTTPS even on the user's _very first visit_.
 
 ---
 
@@ -2096,7 +2093,7 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
 ### Primary Threat Protected Against
 
-* **Unauthorized Cross-Origin Data Access:** Prevents malicious 3rd-party websites from making unauthorized API calls to your Node backend on behalf of a user.
+- **Unauthorized Cross-Origin Data Access:** Prevents malicious 3rd-party websites from making unauthorized API calls to your Node backend on behalf of a user.
 
 ### Key CORS Headers
 
@@ -2129,28 +2126,30 @@ npm install helmet cors
 ### Complete Express Server Setup (`server.js`)
 
 ```javascript
-const express = require('express');
-const helmet = require('helmet');
-const cors = require('cors');
+const express = require("express");
+const helmet = require("helmet");
+const cors = require("cors");
 
 const app = express();
 
 // 1. Configure CORS
-const allowedOrigins = ['https://your-react-app.com', 'http://localhost:5173'];
+const allowedOrigins = ["https://your-react-app.com", "http://localhost:5173"];
 
-app.use(cors({
-  origin: (origin, callback) => {
-    // Allow requests with no origin (like mobile apps or server-to-server curl)
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Blocked by CORS policy'));
-    }
-  },
-  credentials: true, // Allows httpOnly cookies across origins
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token'],
-}));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (like mobile apps or server-to-server curl)
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Blocked by CORS policy"));
+      }
+    },
+    credentials: true, // Allows httpOnly cookies across origins
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-CSRF-Token"],
+  }),
+);
 
 // 2. Configure Helmet Security Headers
 app.use(
@@ -2161,8 +2160,8 @@ app.use(
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'"],
         styleSrc: ["'self'", "'unsafe-inline'"],
-        imgSrc: ["'self'", 'data:', 'https:'],
-        connectSrc: ["'self'", 'https://api.yourdomain.com'],
+        imgSrc: ["'self'", "data:", "https:"],
+        connectSrc: ["'self'", "https://api.yourdomain.com"],
         objectSrc: ["'none'"],
         frameAncestors: ["'none'"],
         upgradeInsecureRequests: [], // Forces HTTP -> HTTPS for internal assets
@@ -2177,20 +2176,19 @@ app.use(
     },
 
     // Additional essential security headers managed by Helmet out of the box:
-    frameguard: { action: 'deny' }, // X-Frame-Options: DENY (Clickjacking protection)
-    noSniff: true,                 // X-Content-Type-Options: nosniff (MIME sniffing prevention)
-    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
-  })
+    frameguard: { action: "deny" }, // X-Frame-Options: DENY (Clickjacking protection)
+    noSniff: true, // X-Content-Type-Options: nosniff (MIME sniffing prevention)
+    referrerPolicy: { policy: "strict-origin-when-cross-origin" },
+  }),
 );
 
-app.get('/api/v1/health', (req, res) => {
-  res.json({ status: 'ok', secure: true });
+app.get("/api/v1/health", (req, res) => {
+  res.json({ status: "ok", secure: true });
 });
 
 app.listen(4000, () => {
-  console.log('Secure server listening on port 4000');
+  console.log("Secure server listening on port 4000");
 });
-
 ```
 
 ---
@@ -2210,8 +2208,8 @@ app.listen(4000, () => {
 
 After deploying your Node/React app, test your live headers using these tools:
 
-* **[SecurityHeaders.com](https://securityheaders.com/):** Scans and grades all response headers from A+ to F.
-* **[CSP Evaluator](https://csp-evaluator.withgoogle.com/):** Google's tool to analyze CSP policies for bypass vulnerabilities.
+- **[SecurityHeaders.com](https://securityheaders.com/):** Scans and grades all response headers from A+ to F.
+- **[CSP Evaluator](https://csp-evaluator.withgoogle.com/):** Google's tool to analyze CSP policies for bypass vulnerabilities.
 
 Explain how to prevent XSS attacks in React applications with code examples.
 
@@ -2227,12 +2225,11 @@ React's `dangerouslySetInnerHTML` bypasses JSX auto-escaping to inject raw HTML 
 
 ### ❌ Vulnerable Code
 
-```tsx
+```js
 // Vulnerable to stored or reflected XSS
 function UserComment({ commentHtml }: { commentHtml: string }) {
   return <div dangerouslySetInnerHTML={{ __html: commentHtml }} />;
 }
-
 ```
 
 ### ✅ Solution: Sanitize HTML with `DOMPurify`
@@ -2245,8 +2242,8 @@ npm install -D @types/dompurify
 
 ```
 
-```tsx
-import DOMPurify from 'dompurify';
+```js
+import DOMPurify from "dompurify";
 
 function UserComment({ commentHtml }: { commentHtml: string }) {
   // DOMPurify strips scripts, unknown tags, and inline event listeners
@@ -2256,7 +2253,6 @@ function UserComment({ commentHtml }: { commentHtml: string }) {
 
   return <div dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />;
 }
-
 ```
 
 ---
@@ -2267,45 +2263,55 @@ React automatically escapes text rendered as JSX children, but **it does not aut
 
 ### ❌ Vulnerable Code
 
-```tsx
-function UserLink({ profileUrl, linkText }: { profileUrl: string; linkText: string }) {
+```js
+function UserLink({
+  profileUrl,
+  linkText,
+}: {
+  profileUrl: string;
+  linkText: string;
+}) {
   // If profileUrl = "javascript:alert(document.cookie)", clicking executes JS!
   return <a href={profileUrl}>{linkText}</a>;
 }
-
 ```
 
 ### ✅ Solution: Validate and Restrict URL Protocols
 
 Sanitize URLs by enforcing explicit allowed protocols (e.g., `http:` and `https:`) before rendering them in `href` or `src` attributes.
 
-```tsx
+```js
 function sanitizeUrl(url: string): string {
   try {
     const parsed = new URL(url, window.location.origin);
-    
+
     // Only allow explicit safe protocols
-    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
       return parsed.href;
     }
   } catch (e) {
     // Malformed URL
   }
-  
+
   // Safe fallback for invalid/malicious protocols
-  return '#';
+  return "#";
 }
 
-function UserLink({ profileUrl, linkText }: { profileUrl: string; linkText: string }) {
+function UserLink({
+  profileUrl,
+  linkText,
+}: {
+  profileUrl: string;
+  linkText: string;
+}) {
   const safeUrl = sanitizeUrl(profileUrl);
-  
+
   return (
     <a href={safeUrl} target="_blank" rel="noopener noreferrer">
       {linkText}
     </a>
   );
 }
-
 ```
 
 ---
@@ -2316,8 +2322,8 @@ Using React `refs` to interact directly with the native DOM (`element.innerHTML`
 
 ### ❌ Vulnerable Code
 
-```tsx
-import { useEffect, useRef } from 'react';
+```js
+import { useEffect, useRef } from "react";
 
 function UserGreeting({ username }: { username: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -2331,14 +2337,13 @@ function UserGreeting({ username }: { username: string }) {
 
   return <div ref={containerRef} />;
 }
-
 ```
 
 ### ✅ Solution: Use React JSX Rendering or `textContent`
 
 Let React handle DOM nodes directly, or use `textContent` / `innerText` if direct DOM mutation is necessary:
 
-```tsx
+```js
 // Option A: Standard Declarative React JSX (Recommended)
 function UserGreeting({ username }: { username: string }) {
   return <h1>Welcome back, {username}!</h1>;
@@ -2356,7 +2361,6 @@ function LegacyGreeting({ username }: { username: string }) {
 
   return <h1 ref={containerRef} />;
 }
-
 ```
 
 ---
@@ -2376,7 +2380,6 @@ const html = `
     window.__INITIAL_STATE__ = ${JSON.stringify(initialState)};
   </script>
 `;
-
 ```
 
 ### ✅ Solution: Serialize State using `serialize-javascript`
@@ -2389,7 +2392,7 @@ npm install serialize-javascript
 ```
 
 ```javascript
-import serialize from 'serialize-javascript';
+import serialize from "serialize-javascript";
 
 const initialState = { user: '</script><script>alert("XSS")</script>' };
 
@@ -2398,7 +2401,6 @@ const html = `
     window.__INITIAL_STATE__ = ${serialize(initialState, { isJSON: true })};
   </script>
 `;
-
 ```
 
 ---
@@ -2430,7 +2432,7 @@ Below is a detailed breakdown of essential security headers—specifically **CSP
 
 ### Primary Threat Protected Against
 
-* **Cross-Site Scripting (XSS):** Even if an attacker manages to inject a `<script>` tag into your React app, CSP prevents the browser from executing untrusted scripts or sending stolen data to an external server.
+- **Cross-Site Scripting (XSS):** Even if an attacker manages to inject a `<script>` tag into your React app, CSP prevents the browser from executing untrusted scripts or sending stolen data to an external server.
 
 ### Recommended Production CSP Header
 
@@ -2462,7 +2464,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ### Primary Threat Protected Against
 
-* **SSL Stripping & Man-in-the-Middle (MitM) Attacks:** Prevents attackers on public Wi-Fi from downgrading connections from HTTPS to HTTP.
+- **SSL Stripping & Man-in-the-Middle (MitM) Attacks:** Prevents attackers on public Wi-Fi from downgrading connections from HTTPS to HTTP.
 
 ### Recommended Production HSTS Header
 
@@ -2471,9 +2473,9 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
 ```
 
-* **`max-age=31536000`:** Enforces HTTPS for 1 year (in seconds).
-* **`includeSubDomains`:** Applies the HTTPS rule to all subdomains (e.g., `api.yourdomain.com`, `admin.yourdomain.com`).
-* **`preload`:** Allows your domain to be submitted to Chrome's official HSTS Preload list so browsers enforce HTTPS even on the user's *very first visit*.
+- **`max-age=31536000`:** Enforces HTTPS for 1 year (in seconds).
+- **`includeSubDomains`:** Applies the HTTPS rule to all subdomains (e.g., `api.yourdomain.com`, `admin.yourdomain.com`).
+- **`preload`:** Allows your domain to be submitted to Chrome's official HSTS Preload list so browsers enforce HTTPS even on the user's _very first visit_.
 
 ---
 
@@ -2485,7 +2487,7 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
 ### Primary Threat Protected Against
 
-* **Unauthorized Cross-Origin Data Access:** Prevents malicious 3rd-party websites from making unauthorized API calls to your Node backend on behalf of a user.
+- **Unauthorized Cross-Origin Data Access:** Prevents malicious 3rd-party websites from making unauthorized API calls to your Node backend on behalf of a user.
 
 ### Key CORS Headers
 
@@ -2518,28 +2520,30 @@ npm install helmet cors
 ### Complete Express Server Setup (`server.js`)
 
 ```javascript
-const express = require('express');
-const helmet = require('helmet');
-const cors = require('cors');
+const express = require("express");
+const helmet = require("helmet");
+const cors = require("cors");
 
 const app = express();
 
 // 1. Configure CORS
-const allowedOrigins = ['https://your-react-app.com', 'http://localhost:5173'];
+const allowedOrigins = ["https://your-react-app.com", "http://localhost:5173"];
 
-app.use(cors({
-  origin: (origin, callback) => {
-    // Allow requests with no origin (like mobile apps or server-to-server curl)
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Blocked by CORS policy'));
-    }
-  },
-  credentials: true, // Allows httpOnly cookies across origins
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token'],
-}));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (like mobile apps or server-to-server curl)
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Blocked by CORS policy"));
+      }
+    },
+    credentials: true, // Allows httpOnly cookies across origins
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-CSRF-Token"],
+  }),
+);
 
 // 2. Configure Helmet Security Headers
 app.use(
@@ -2550,8 +2554,8 @@ app.use(
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'"],
         styleSrc: ["'self'", "'unsafe-inline'"],
-        imgSrc: ["'self'", 'data:', 'https:'],
-        connectSrc: ["'self'", 'https://api.yourdomain.com'],
+        imgSrc: ["'self'", "data:", "https:"],
+        connectSrc: ["'self'", "https://api.yourdomain.com"],
         objectSrc: ["'none'"],
         frameAncestors: ["'none'"],
         upgradeInsecureRequests: [], // Forces HTTP -> HTTPS for internal assets
@@ -2566,20 +2570,19 @@ app.use(
     },
 
     // Additional essential security headers managed by Helmet out of the box:
-    frameguard: { action: 'deny' }, // X-Frame-Options: DENY (Clickjacking protection)
-    noSniff: true,                 // X-Content-Type-Options: nosniff (MIME sniffing prevention)
-    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
-  })
+    frameguard: { action: "deny" }, // X-Frame-Options: DENY (Clickjacking protection)
+    noSniff: true, // X-Content-Type-Options: nosniff (MIME sniffing prevention)
+    referrerPolicy: { policy: "strict-origin-when-cross-origin" },
+  }),
 );
 
-app.get('/api/v1/health', (req, res) => {
-  res.json({ status: 'ok', secure: true });
+app.get("/api/v1/health", (req, res) => {
+  res.json({ status: "ok", secure: true });
 });
 
 app.listen(4000, () => {
-  console.log('Secure server listening on port 4000');
+  console.log("Secure server listening on port 4000");
 });
-
 ```
 
 ---
@@ -2599,5 +2602,5 @@ app.listen(4000, () => {
 
 After deploying your Node/React app, test your live headers using these tools:
 
-* **[SecurityHeaders.com](https://securityheaders.com/):** Scans and grades all response headers from A+ to F.
-* **[CSP Evaluator](https://csp-evaluator.withgoogle.com/):** Google's tool to analyze CSP policies for bypass vulnerabilities.
+- **[SecurityHeaders.com](https://securityheaders.com/):** Scans and grades all response headers from A+ to F.
+- **[CSP Evaluator](https://csp-evaluator.withgoogle.com/):** Google's tool to analyze CSP policies for bypass vulnerabilities.

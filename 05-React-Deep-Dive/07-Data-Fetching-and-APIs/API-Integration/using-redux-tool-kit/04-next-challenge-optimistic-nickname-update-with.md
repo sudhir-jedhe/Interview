@@ -21,47 +21,43 @@ We want the UI to show the new nickname immediately.
 ```javascript
 // customerApi.js
 
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const customerApi = createApi({
-  reducerPath: 'customerApi',
+  reducerPath: "customerApi",
 
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api',
-    credentials: 'include',
+    baseUrl: "/api",
+    credentials: "include",
   }),
 
-  tagTypes: ['Account'],
+  tagTypes: ["Account"],
 
   endpoints: (builder) => ({
     getAccount: builder.query({
       query: (accountId) => `/accounts/${accountId}`,
 
       providesTags: (result, error, accountId) => [
-        { type: 'Account', id: accountId },
+        { type: "Account", id: accountId },
       ],
     }),
 
     updateNickname: builder.mutation({
       query: ({ accountId, nickname }) => ({
         url: `/accounts/${accountId}/nickname`,
-        method: 'PATCH',
+        method: "PATCH",
         body: { nickname },
       }),
 
       async onQueryStarted(
         { accountId, nickname },
-        { dispatch, queryFulfilled }
+        { dispatch, queryFulfilled },
       ) {
         // 1. Optimistically update the existing cache
         const patchResult = dispatch(
-          customerApi.util.updateQueryData(
-            'getAccount',
-            accountId,
-            (draft) => {
-              draft.nickname = nickname;
-            }
-          )
+          customerApi.util.updateQueryData("getAccount", accountId, (draft) => {
+            draft.nickname = nickname;
+          }),
         );
 
         try {
@@ -72,49 +68,44 @@ export const customerApi = createApi({
           if (data?.nickname !== undefined) {
             dispatch(
               customerApi.util.updateQueryData(
-                'getAccount',
+                "getAccount",
                 accountId,
                 (draft) => {
                   draft.nickname = data.nickname;
-                }
-              )
+                },
+              ),
             );
           }
         } catch (error) {
           // 4. Restore the previous value
           patchResult.undo();
 
-          console.error('Nickname update failed', error);
+          console.error("Nickname update failed", error);
         }
       },
     }),
   }),
 });
 
-export const {
-  useGetAccountQuery,
-  useUpdateNicknameMutation,
-} = customerApi;
+export const { useGetAccountQuery, useUpdateNicknameMutation } = customerApi;
 ```
 
 ### **Step 2: React component**
 
-```jsx
+```js
 function AccountNickname({ accountId }) {
   const { data: account } = useGetAccountQuery(accountId);
 
-  const [updateNickname, { isLoading }] =
-    useUpdateNicknameMutation();
+  const [updateNickname, { isLoading }] = useUpdateNicknameMutation();
 
   const handleUpdate = async () => {
     try {
       await updateNickname({
         accountId,
-        nickname: 'Emergency Savings',
+        nickname: "Emergency Savings",
       }).unwrap();
-
     } catch (error) {
-      alert('Unable to update nickname. Previous value restored.');
+      alert("Unable to update nickname. Previous value restored.");
     }
   };
 
@@ -122,10 +113,7 @@ function AccountNickname({ accountId }) {
     <div>
       <h3>Account: {account?.nickname}</h3>
 
-      <button
-        onClick={handleUpdate}
-        disabled={isLoading}
-      >
+      <button onClick={handleUpdate} disabled={isLoading}>
         Update Nickname
       </button>
     </div>
@@ -138,17 +126,21 @@ function AccountNickname({ accountId }) {
 1. **User clicks Update**
 
    Customer enters Emergency Savings.
+
 2. **Optimistic cache update**
 
    UI immediately displays Emergency Savings.
+
 3. **API request**
 
    PATCH request goes to the backend.
+
 4. **API succeeds**
 
    Keep the new nickname and accept the server-confirmed value.
 
    Success
+
 5. **API fails**
 
    Execute `patchResult.undo()` and restore Savings Account.
@@ -208,4 +200,3 @@ Now:
 - Customer refreshes the page and sees the new nickname.
 
 **How would you handle this ambiguous API outcome without incorrectly assuming that every timeout means the backend operation failed?**
-

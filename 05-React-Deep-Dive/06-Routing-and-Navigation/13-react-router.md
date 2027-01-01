@@ -17,7 +17,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
   - **Wildcard**: Use `*` to match all undefined routes.
 - **Use Case:** Use the wildcard route to catch all non-existent URLs and render a 404 page.
 
-  ```jsx
+  ```js
   <Route path="*" element={<NotFound />} />
   ```
 
@@ -30,7 +30,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
   - The exact prop is no longer needed in v6 as routes are exact by default.
 - **Use Case:** A simple route setup in v6:
 
-  ```jsx
+  ```js
   <Routes>
     <Route path="/" element={<Home />} />
   </Routes>
@@ -43,7 +43,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** `<Route>` defines a mapping between a URL path and a component. When the URL matches the route path, the component is rendered.
 - **Use Case:** Navigating to a `/about` page.
 
-  ```jsx
+  ```js
   <Route path="/about" element={<About />} />
   ```
 
@@ -54,7 +54,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** `useNavigate` is a hook used for programmatic navigation. It replaces `useHistory` from previous versions.
 - **Use Case:** Navigating after form submission:
 
-  ```jsx
+  ```js
   const navigate = useNavigate();
   const handleSubmit = () => {
     navigate("/dashboard");
@@ -68,7 +68,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** Conditional routing is handled by checking certain conditions before rendering a component.
 - **Use Case:** Redirecting users to the login page if they are not authenticated:
 
-  ```jsx
+  ```js
   if (!isAuthenticated) {
     return <Navigate to="/login" />;
   }
@@ -82,7 +82,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** Dynamic routes are routes with parameters that change based on the URL, like user IDs or post slugs.
 - **Use Case:** Dynamic route for blog posts based on their `id`:
 
-  ```jsx
+  ```js
   <Route path="/post/:id" element={<Post />} />
   ```
 
@@ -93,7 +93,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** `useParams` is a hook used to retrieve the parameters of a dynamic route.
 - **Use Case:** Accessing the `id` parameter from the URL:
 
-  ```jsx
+  ```js
   const { id } = useParams();
   ```
 
@@ -104,7 +104,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** Nested routes are defined by placing child `<Route>` components inside a parent route.
 - **Use Case:** A dashboard with sub-routes like profile and settings:
 
-  ```jsx
+  ```js
   <Route path="/dashboard" element={<Dashboard />}>
     <Route path="profile" element={<Profile />} />
     <Route path="settings" element={<Settings />} />
@@ -118,7 +118,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** The `exact` prop ensures that a route only matches when the URL is exactly the same as the route path. This is removed in React Router v6.
 - **Use Case:** In v5, you would need the `exact` prop for matching exactly `/about`:
 
-  ```jsx
+  ```js
   <Route exact path="/about" component={About} />
   ```
 
@@ -129,7 +129,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** `Navigate` is used to programmatically navigate between routes. It’s the v6 replacement for `Redirect`.
 - **Use Case:** Redirecting to the dashboard after a successful login:
 
-  ```jsx
+  ```js
   <Navigate to="/dashboard" />
   ```
 
@@ -140,7 +140,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** `useLocation` provides the current location object, including the pathname, search, and state.
 - **Use Case:** Accessing query parameters:
 
-  ```jsx
+  ```js
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
   ```
@@ -152,7 +152,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** In React Router v5, `useHistory` was used to manipulate the browser’s history stack and programmatically navigate to a different route. It’s replaced by `useNavigate` in v6.
 - **Use Case:** Using `useHistory` to navigate after a form submission:
 
-  ```jsx
+  ```js
   const history = useHistory();
   history.push("/profile");
   ```
@@ -164,7 +164,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** You can pass props using the `element` prop in v6 or `render`/`component` props in v5.
 - **Use Case:** Passing a `name` prop to a `Profile` component:
 
-  ```jsx
+  ```js
   <Route path="/profile" element={<Profile name="John Doe" />} />
   ```
 
@@ -175,7 +175,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** A 404 page is created by using a wildcard route that matches any undefined URL.
 - **Use Case:** Redirecting all unknown paths to a `NotFound` component:
 
-  ```jsx
+  ```js
   <Route path="*" element={<NotFound />} />
   ```
 
@@ -186,8 +186,10 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** `Link` is used to navigate between different routes without refreshing the page, while `NavLink` provides additional styling for the active route.
 - **Use Case:** Using `NavLink` for navigation:
 
-  ```jsx
-  <NavLink to="/home" activeClassName="active">Home</NavLink>
+  ```js
+  <NavLink to="/home" activeClassName="active">
+    Home
+  </NavLink>
   ```
 
 ---
@@ -197,8 +199,10 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** State can be passed via the `state` prop in the `Navigate` or `Link` components.
 - **Use Case:** Passing a `from` state to a `Profile` page:
 
-  ```jsx
-  <Link to="/profile" state={{ from: 'home' }}>Go to Profile</Link>
+  ```js
+  <Link to="/profile" state={{ from: "home" }}>
+    Go to Profile
+  </Link>
   ```
 
 ---
@@ -208,8 +212,8 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** Lazy loading is used to load components dynamically, reducing the initial bundle size of the application.
 - **Use Case:** Lazy loading a component with `React.lazy`:
 
-  ```jsx
-  const Profile = React.lazy(() => import('./Profile'));
+  ```js
+  const Profile = React.lazy(() => import("./Profile"));
   ```
 
 ---
@@ -219,10 +223,10 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** Query parameters can be accessed via `useLocation` and parsed using `URLSearchParams`.
 - **Use Case:** Accessing `sort` query parameter:
 
-  ```jsx
+  ```js
   const location = useLocation();
   const params = new URLSearchParams(location.search);
-  const sort = params.get('sort');
+  const sort = params.get("sort");
   ```
 
 ---
@@ -232,7 +236,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** `Switch` (in v5) renders the first matching route, while `Routes` (in v6) is used to render routes based on the current location.
 - **Use Case:** Using `Routes` for route matching in React Router v6:
 
-  ```jsx
+  ```js
   <Routes>
     <Route path="/" element={<Home />} />
   </Routes>
@@ -245,8 +249,8 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** `useMatch` is used to check if the current location matches a specific route, while `useParams` is used to access the dynamic parameters of the current route.
 - **Use Case:** Using `useMatch` for matching a path and `useParams` for accessing parameters:
 
-  ```jsx
-  const match = useMatch('/profile');
+  ```js
+  const match = useMatch("/profile");
   const { id } = useParams();
   ```
 
@@ -257,7 +261,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** You can protect routes by checking user authentication before rendering the protected component. If not authenticated, redirect to the login page.
 - **Use Case:** Creating a protected route for the dashboard:
 
-  ```jsx
+  ```js
   const ProtectedRoute = ({ element }) => {
     return isAuthenticated ? element : <Navigate to="/login" />;
   };
@@ -270,7 +274,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** `Redirect` (v5) and `Navigate` (v6) are used to navigate to a different route programmatically. `Navigate` is the new way in v6.
 - **Use Case:** Redirecting a user after form submission:
 
-  ```jsx
+  ```js
   <Navigate to="/dashboard" />
   ```
 
@@ -281,7 +285,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** Nested routes allow you to define sub-routes inside a parent route, which helps to build hierarchical routes.
 - **Use Case:** A dashboard with multiple sub-pages like `Profile` and `Settings`:
 
-  ```jsx
+  ```js
   <Route path="/dashboard" element={<Dashboard />}>
     <Route path="profile" element={<Profile />} />
     <Route path="settings" element={<Settings />} />
@@ -295,8 +299,8 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** `useMatch` allows you to check if a path matches a route, whereas `useParams` extracts the dynamic parameters from the matched route.
 - **Use Case:** `useMatch` for checking if a route matches and `useParams` for accessing parameters:
 
-  ```jsx
-  const match = useMatch('/profile');
+  ```js
+  const match = useMatch("/profile");
   const { id } = useParams();
   ```
 
@@ -307,7 +311,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** Pagination can be implemented by using dynamic URL parameters for the page number.
 - **Use Case:** Creating a route for paginated blog posts:
 
-  ```jsx
+  ```js
   <Route path="/posts/:page" element={<Posts />} />
   ```
 
@@ -318,7 +322,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** You can manage scroll position by using the `useEffect` hook to scroll to the top when the route changes.
 - **Use Case:** Scrolling to the top of the page on route change:
 
-  ```jsx
+  ```js
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location]);
@@ -331,7 +335,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** `matchPath` is a function that can be used to check if a given path matches the route, and `useRouteMatch` is a hook for the same purpose.
 - **Use Case:** Checking if the current URL matches a specific route:
 
-  ```jsx
+  ```js
   const match = matchPath("/profile", location.pathname);
   ```
 
@@ -342,7 +346,7 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** You can customize scroll behavior during route changes using the `useEffect` hook and `window.scrollTo()`.
 - **Use Case:** Automatically scroll to the top of the page when the route changes:
 
-  ```jsx
+  ```js
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location]);
@@ -355,11 +359,11 @@ Certainly! Here is an **in-depth guide** with **100 React Router interview quest
 - **Explanation:** `Suspense` is used to wrap lazy-loaded components and display a loading state while the component is being fetched.
 - **Use Case:** Lazy loading a component:
 
-  ```jsx
-  const Profile = React.lazy(() => import('./Profile'));
+  ```js
+  const Profile = React.lazy(() => import("./Profile"));
   <Suspense fallback={<div>Loading...</div>}>
     <Route path="/profile" element={<Profile />} />
-  </Suspense>
+  </Suspense>;
   ```
 
 ---

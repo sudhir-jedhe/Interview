@@ -13,7 +13,7 @@ First, I identify whether the re-render is actually causing a performance proble
 
 ### **Example: Unnecessary child re-render**
 
-```jsx
+```js
 import React, { useState, memo } from "react";
 
 const UserProfile = memo(function UserProfile({ user }) {
@@ -43,7 +43,7 @@ Even though `UserProfile` is wrapped in `React.memo`, it renders again because `
 
 ### **Solution**
 
-```jsx
+```js
 function Dashboard() {
   const [count, setCount] = useState(0);
 
@@ -261,4 +261,3 @@ This example uses React Router's data router with lazy React components. For rou
 - Less JavaScript to parse and execute initially.
 
 **Trade-off:** Too many small chunks can increase network overhead. Group related features and measure real-world loading performance.
-

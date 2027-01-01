@@ -12,12 +12,12 @@ This file covers quiz questions **81 to 100** with detailed explanations, compar
 
 **Benefits:**
 
-* **Blazing-Fast Performance:** Pre-built HTML can be served directly from a CDN edge node with zero server compute time (lowest TTFB).
-* **Excellent SEO:** Search engines receive complete, ready-to-index HTML immediately.
-* **High Scalability & Reliability:** No database or Node.js server needed per request, so traffic spikes are handled effortlessly.
-* **Lower Hosting Cost:** Static files are cheap or free to host on CDNs.
+- **Blazing-Fast Performance:** Pre-built HTML can be served directly from a CDN edge node with zero server compute time (lowest TTFB).
+- **Excellent SEO:** Search engines receive complete, ready-to-index HTML immediately.
+- **High Scalability & Reliability:** No database or Node.js server needed per request, so traffic spikes are handled effortlessly.
+- **Lower Hosting Cost:** Static files are cheap or free to host on CDNs.
 
-*Best for:* Marketing pages, blogs, documentation, and product catalogs that don't change per user request.
+_Best for:_ Marketing pages, blogs, documentation, and product catalogs that don't change per user request.
 
 ## 82. What are iterators and generators in JavaScript and what are they used for?
 
@@ -25,8 +25,8 @@ This file covers quiz questions **81 to 100** with detailed explanations, compar
 
 ### Answer & Detail
 
-* **Iterator:** An object implementing a `.next()` method that returns `{ value, done }`. Any object with a `[Symbol.iterator]()` method returning an iterator is **iterable** (works with `for...of`, spread `...`, destructuring).
-* **Generator (`function*`):** A special function that can **pause and resume execution** using `yield`. Calling a generator returns a Generator object (which is both an iterator and an iterable).
+- **Iterator:** An object implementing a `.next()` method that returns `{ value, done }`. Any object with a `[Symbol.iterator]()` method returning an iterator is **iterable** (works with `for...of`, spread `...`, destructuring).
+- **Generator (`function*`):** A special function that can **pause and resume execution** using `yield`. Calling a generator returns a Generator object (which is both an iterator and an iterable).
 
 **Use cases:** Lazy/infinite sequences, custom data structure traversal, memory-efficient streaming, and managing step-by-step control flow.
 
@@ -51,8 +51,8 @@ gen.next(); // { value: 2, done: false }
 
 ### Answer & Detail
 
-* **Mutable objects:** Their internal state/properties can be modified **in place** after creation. In JavaScript, plain objects, arrays, `Map`, and `Set` are mutable by default.
-* **Immutable values/objects:** Cannot be altered after creation; any "change" produces a **new copy**. All JS primitives (`string`, `number`, `boolean`, etc.) are immutable. Objects can be made shallowly immutable with `Object.freeze()`.
+- **Mutable objects:** Their internal state/properties can be modified **in place** after creation. In JavaScript, plain objects, arrays, `Map`, and `Set` are mutable by default.
+- **Immutable values/objects:** Cannot be altered after creation; any "change" produces a **new copy**. All JS primitives (`string`, `number`, `boolean`, etc.) are immutable. Objects can be made shallowly immutable with `Object.freeze()`.
 
 **Why immutability matters in React:** Reference checks (`Object.is`) can detect changes in $O(1)$ time, preventing subtle mutation bugs and enabling reliable memoization.
 
@@ -62,10 +62,10 @@ gen.next(); // { value: 2, done: false }
 
 ### Answer & Detail
 
-* **Presentational ("dumb") components:** Focus purely on **how things look**. They receive data and callbacks via `props` and rarely hold business logic or data-fetching code.
-* **Container ("smart") components:** Focus on **how things work**. They fetch data, manage state/subscriptions, and pass processed props down to presentational components.
+- **Presentational ("dumb") components:** Focus purely on **how things look**. They receive data and callbacks via `props` and rarely hold business logic or data-fetching code.
+- **Container ("smart") components:** Focus on **how things work**. They fetch data, manage state/subscriptions, and pass processed props down to presentational components.
 
-*Modern note:* Custom hooks largely replaced the need for separate container wrapper components, allowing logic and UI to be cleanly separated without extra component nesting.
+_Modern note:_ Custom hooks largely replaced the need for separate container wrapper components, allowing logic and UI to be cleanly separated without extra component nesting.
 
 ## 85. What is the difference between a `Map` object and a plain object in JavaScript?
 
@@ -73,14 +73,14 @@ gen.next(); // { value: 2, done: false }
 
 ### Answer & Detail
 
-| Feature | `Map` | Plain Object (`{}`) |
-| --- | --- | --- |
-| Key types | **Any type** (objects, functions, primitives) | Strings and Symbols only |
-| Insertion order | Guaranteed | Mostly preserved (integer keys sorted first) |
-| Size | Built-in `map.size` ($O(1)$) | `Object.keys(obj).length` ($O(n)$) |
-| Iteration | Directly iterable (`for...of`) | Requires `Object.keys/entries()` |
-| Prototype collisions | None (no inherited keys) | Inherits from `Object.prototype` |
-| Performance (frequent add/delete) | Optimized | Slower |
+| Feature                           | `Map`                                         | Plain Object (`{}`)                          |
+| --------------------------------- | --------------------------------------------- | -------------------------------------------- |
+| Key types                         | **Any type** (objects, functions, primitives) | Strings and Symbols only                     |
+| Insertion order                   | Guaranteed                                    | Mostly preserved (integer keys sorted first) |
+| Size                              | Built-in `map.size` ($O(1)$)                  | `Object.keys(obj).length` ($O(n)$)           |
+| Iteration                         | Directly iterable (`for...of`)                | Requires `Object.keys/entries()`             |
+| Prototype collisions              | None (no inherited keys)                      | Inherits from `Object.prototype`             |
+| Performance (frequent add/delete) | Optimized                                     | Slower                                       |
 
 ## 86. What are some common pitfalls when doing data fetching in React?
 
@@ -88,7 +88,7 @@ gen.next(); // { value: 2, done: false }
 
 ### Answer & Detail
 
-1. **Race conditions:** Earlier slow requests resolving *after* newer fast requests and overwriting fresh state (fix with `AbortController` or an `ignore` boolean flag in `useEffect` cleanup).
+1. **Race conditions:** Earlier slow requests resolving _after_ newer fast requests and overwriting fresh state (fix with `AbortController` or an `ignore` boolean flag in `useEffect` cleanup).
 2. **Waterfalls:** Sequential `await` / nested component fetches instead of fetching in parallel (`Promise.all`).
 3. **Missing error/loading/empty states:** Leaving users with a blank screen or silent failure.
 4. **Setting state on unmounted components / double fetches in StrictMode:** Always clean up side effects properly.
@@ -100,12 +100,12 @@ gen.next(); // { value: 2, done: false }
 
 ### Answer & Detail
 
-| Feature | `Map` / `Set` | `WeakMap` / `WeakSet` |
-| --- | --- | --- |
-| Allowed keys/values | Any value | **Objects** (and non-registered symbols) only |
-| Garbage collection | Strong references (prevent GC) | **Weak references** (if no other ref exists, GC collects them automatically) |
-| Iterable / `.size`? | Yes | **No** (since keys can disappear anytime) |
-| Use case | General lookups, unique collections | Private metadata tied to DOM nodes/objects without memory leaks |
+| Feature             | `Map` / `Set`                       | `WeakMap` / `WeakSet`                                                        |
+| ------------------- | ----------------------------------- | ---------------------------------------------------------------------------- |
+| Allowed keys/values | Any value                           | **Objects** (and non-registered symbols) only                                |
+| Garbage collection  | Strong references (prevent GC)      | **Weak references** (if no other ref exists, GC collects them automatically) |
+| Iterable / `.size`? | Yes                                 | **No** (since keys can disappear anytime)                                    |
+| Use case            | General lookups, unique collections | Private metadata tied to DOM nodes/objects without memory leaks              |
 
 ## 88. What are render props in React and what are they for?
 
@@ -113,11 +113,11 @@ gen.next(); // { value: 2, done: false }
 
 ### Answer & Detail
 
-A **render prop** is a prop whose value is a **function that returns a React Element**. A component calls that function to delegate *what* to render while keeping control over the *shared logic/state*.
+A **render prop** is a prop whose value is a **function that returns a React Element**. A component calls that function to delegate _what_ to render while keeping control over the _shared logic/state_.
 
 ### Example
 
-```jsx
+```js
 function MouseTracker({ render }) {
   const [pos, setPos] = useState({ x: 0, y: 0 });
   return (
@@ -127,7 +127,13 @@ function MouseTracker({ render }) {
   );
 }
 
-<MouseTracker render={({ x, y }) => <p>Mouse: {x}, {y}</p>} />
+<MouseTracker
+  render={({ x, y }) => (
+    <p>
+      Mouse: {x}, {y}
+    </p>
+  )}
+/>;
 ```
 
 ## 89. Why might you want to create static class members in JavaScript?
@@ -140,9 +146,9 @@ function MouseTracker({ render }) {
 
 **Common use cases:**
 
-* **Utility/helper methods** related to the class (e.g., `Math.max()`, `Array.isArray()`, `Object.keys()`).
-* **Alternative factory constructors** (e.g., `Date.now()`, `User.fromJSON(data)`).
-* **Shared constants or counters** across all instances.
+- **Utility/helper methods** related to the class (e.g., `Math.max()`, `Array.isArray()`, `Object.keys()`).
+- **Alternative factory constructors** (e.g., `Date.now()`, `User.fromJSON(data)`).
+- **Shared constants or counters** across all instances.
 
 ### Example
 
@@ -182,9 +188,9 @@ A `Symbol` is a **unique and immutable primitive** introduced in ES6. Even two s
 
 **Use cases:**
 
-* **Collision-free object property keys** (e.g., attaching metadata to objects without risking name clashes).
-* **Well-known symbols** that customize language behavior (`Symbol.iterator`, `Symbol.toPrimitive`, `Symbol.hasInstance`).
-* Hidden properties (ignored by `for...in`, `Object.keys()`, and `JSON.stringify()`).
+- **Collision-free object property keys** (e.g., attaching metadata to objects without risking name clashes).
+- **Well-known symbols** that customize language behavior (`Symbol.iterator`, `Symbol.toPrimitive`, `Symbol.hasInstance`).
+- Hidden properties (ignored by `for...in`, `Object.keys()`, and `JSON.stringify()`).
 
 ## 92. How do you decide between using React state, context, and external state managers?
 
@@ -207,7 +213,7 @@ Composition builds complex UIs by **combining smaller, specialized components** 
 
 ### Example
 
-```jsx
+```js
 function Card({ header, children }) {
   return (
     <section className="card">
@@ -226,15 +232,15 @@ function Card({ header, children }) {
 
 **Server-Sent Events (SSE)** is a web standard (`EventSource` API) that enables a **unidirectional, real-time stream** from the server to the browser over a single persistent HTTP connection (`Content-Type: text/event-stream`).
 
-* **Built-in automatic reconnection** and event IDs.
-* **Lightweight** compared to WebSockets when you only need server → client updates (live feeds, notifications, LLM token streaming).
+- **Built-in automatic reconnection** and event IDs.
+- **Lightweight** compared to WebSockets when you only need server → client updates (live feeds, notifications, LLM token streaming).
 
 ### Example
 
 ```js
-const source = new EventSource('/api/events');
+const source = new EventSource("/api/events");
 source.onmessage = (event) => {
-  console.log('Update:', JSON.parse(event.data));
+  console.log("Update:", JSON.parse(event.data));
 };
 ```
 
@@ -246,12 +252,12 @@ source.onmessage = (event) => {
 
 Every property on a JS object has hidden **descriptor flags** (configurable via `Object.defineProperty` / inspected via `Object.getOwnPropertyDescriptor`):
 
-* **`value`:** The property's value.
-* **`writable`:** If `false`, the value cannot be reassigned.
-* **`enumerable`:** If `false`, omitted from `for...in` and `Object.keys()`.
-* **`configurable`:** If `false`, the property cannot be deleted or have its flags changed.
+- **`value`:** The property's value.
+- **`writable`:** If `false`, the value cannot be reassigned.
+- **`enumerable`:** If `false`, omitted from `for...in` and `Object.keys()`.
+- **`configurable`:** If `false`, the property cannot be deleted or have its flags changed.
 
-*(Accessor properties replace `value`/`writable` with `get`/`set` functions.)*
+_(Accessor properties replace `value`/`writable` with `get`/`set` functions.)_
 
 ## 96. What is virtual DOM in React?
 
@@ -275,8 +281,8 @@ Getters (`get`) and setters (`set`) are **accessor properties** that look like n
 
 ```js
 const user = {
-  first: 'Ada',
-  last: 'Lovelace',
+  first: "Ada",
+  last: "Lovelace",
   get fullName() {
     return `${this.first} ${this.last}`;
   },
@@ -291,6 +297,7 @@ console.log(user.fullName); // "Ada Lovelace"
 ### Answer & Detail
 
 **How it works:**
+
 1. On state/prop change, React builds a **new Virtual DOM tree**.
 2. React **diffs** the new tree against the previous tree (reconciliation).
 3. React **batches and commits** only the minimal real DOM updates needed.
@@ -311,13 +318,16 @@ A `Proxy` wraps an object and **intercepts fundamental operations** (property re
 ### Example
 
 ```js
-const user = new Proxy({}, {
-  set(target, prop, value) {
-    if (prop === 'age' && value < 0) throw new RangeError('Age must be >= 0');
-    target[prop] = value;
-    return true;
+const user = new Proxy(
+  {},
+  {
+    set(target, prop, value) {
+      if (prop === "age" && value < 0) throw new RangeError("Age must be >= 0");
+      target[prop] = value;
+      return true;
+    },
   },
-});
+);
 ```
 
 ## 100. What is React Fiber and how is it an improvement over the previous approach?
@@ -328,7 +338,7 @@ const user = new Proxy({}, {
 
 **React Fiber** is React's reimplementation of its core reconciliation algorithm (introduced in React 16).
 
-* **Previous (Stack) reconciler:** Rendered trees **synchronously and recursively**—once started, it could not pause, blocking the main thread and dropping animation frames on large updates.
-* **Fiber reconciler:** Represents each unit of work as a linked-list **Fiber node**. This enables:
-  * **Interruptible / incremental rendering:** React can pause low-priority work to handle urgent user input (typing, clicks) and resume later.
-  * **Priority scheduling** and **Concurrent Features** (`useTransition`, `Suspense`).
+- **Previous (Stack) reconciler:** Rendered trees **synchronously and recursively**—once started, it could not pause, blocking the main thread and dropping animation frames on large updates.
+- **Fiber reconciler:** Represents each unit of work as a linked-list **Fiber node**. This enables:
+  - **Interruptible / incremental rendering:** React can pause low-priority work to handle urgent user input (typing, clicks) and resume later.
+  - **Priority scheduling** and **Concurrent Features** (`useTransition`, `Suspense`).

@@ -19,7 +19,7 @@ React provides the `ReactDOM.createPortal()` function to create a portal. This f
 2. The **DOM node** where the children should be rendered.
 
 ```javascript
-ReactDOM.createPortal(children, container)
+ReactDOM.createPortal(children, container);
 ```
 
 - `children`: The content you want to render into the portal.
@@ -38,8 +38,10 @@ Ensure you have a div element that will serve as the container for the portal. T
 ```html
 <!-- public/index.html -->
 <body>
-  <div id="root"></div> <!-- Main React root -->
-  <div id="modal-root"></div> <!-- Portal container for the modal -->
+  <div id="root"></div>
+  <!-- Main React root -->
+  <div id="modal-root"></div>
+  <!-- Portal container for the modal -->
 </body>
 ```
 
@@ -47,10 +49,10 @@ Ensure you have a div element that will serve as the container for the portal. T
 
 In your `Modal.js` file, you will use `ReactDOM.createPortal()` to render the modal outside of its parent component but still inside the `modal-root`.
 
-```jsx
+```js
 // Modal.js
-import React from 'react';
-import ReactDOM from 'react-dom';
+import React from "react";
+import ReactDOM from "react-dom";
 
 function Modal({ isOpen, onClose, children }) {
   if (!isOpen) return null;
@@ -60,39 +62,39 @@ function Modal({ isOpen, onClose, children }) {
       <div style={overlayStyles} onClick={onClose}></div>
       <div style={contentStyles}>{children}</div>
     </div>,
-    document.getElementById('modal-root') // The container where we want the modal to appear
+    document.getElementById("modal-root"), // The container where we want the modal to appear
   );
 }
 
 // Simple modal styles
 const modalStyles = {
-  position: 'fixed',
-  top: '0',
-  left: '0',
-  right: '0',
-  bottom: '0',
-  backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  zIndex: 1000
+  position: "fixed",
+  top: "0",
+  left: "0",
+  right: "0",
+  bottom: "0",
+  backgroundColor: "rgba(0, 0, 0, 0.5)",
+  zIndex: 1000,
 };
 
 const overlayStyles = {
-  position: 'absolute',
-  top: '0',
-  left: '0',
-  right: '0',
-  bottom: '0',
-  backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  position: "absolute",
+  top: "0",
+  left: "0",
+  right: "0",
+  bottom: "0",
+  backgroundColor: "rgba(0, 0, 0, 0.5)",
 };
 
 const contentStyles = {
-  position: 'absolute',
-  top: '50%',
-  left: '50%',
-  transform: 'translate(-50%, -50%)',
-  background: 'white',
-  padding: '20px',
-  borderRadius: '8px',
-  zIndex: 1001
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  background: "white",
+  padding: "20px",
+  borderRadius: "8px",
+  zIndex: 1001,
 };
 
 export default Modal;
@@ -102,10 +104,10 @@ export default Modal;
 
 In the parent component, you can conditionally render the modal based on a state value.
 
-```jsx
+```js
 // App.js
-import React, { useState } from 'react';
-import Modal from './Modal';
+import React, { useState } from "react";
+import Modal from "./Modal";
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -158,23 +160,23 @@ Let's create a simple tooltip that uses `React Portal` to render its content out
 
 ```javascript
 // Tooltip.js
-import React from 'react';
-import ReactDOM from 'react-dom';
+import React from "react";
+import ReactDOM from "react-dom";
 
 function Tooltip({ message, children }) {
   return ReactDOM.createPortal(
     <div style={tooltipStyles}>{message}</div>,
-    document.getElementById('tooltip-root') // Rendering tooltip outside parent
+    document.getElementById("tooltip-root"), // Rendering tooltip outside parent
   );
 }
 
 const tooltipStyles = {
-  position: 'absolute',
-  backgroundColor: 'black',
-  color: 'white',
-  padding: '5px',
-  borderRadius: '4px',
-  fontSize: '12px',
+  position: "absolute",
+  backgroundColor: "black",
+  color: "white",
+  padding: "5px",
+  borderRadius: "4px",
+  fontSize: "12px",
   zIndex: 1000,
 };
 
@@ -183,10 +185,10 @@ export default Tooltip;
 
 #### Step 2: Use Tooltip in a Parent Component
 
-```jsx
+```js
 // App.js
-import React, { useState } from 'react';
-import Tooltip from './Tooltip';
+import React, { useState } from "react";
+import Tooltip from "./Tooltip";
 
 function App() {
   const [isTooltipVisible, setIsTooltipVisible] = useState(false);
@@ -196,10 +198,7 @@ function App() {
   return (
     <div>
       <h1>React Portal Tooltip</h1>
-      <button
-        onMouseEnter={toggleTooltip}
-        onMouseLeave={toggleTooltip}
-      >
+      <button onMouseEnter={toggleTooltip} onMouseLeave={toggleTooltip}>
         Hover me!
       </button>
 
@@ -220,8 +219,10 @@ export default App;
 ```html
 <!-- public/index.html -->
 <body>
-  <div id="root"></div> <!-- Main React root -->
-  <div id="tooltip-root"></div> <!-- Tooltip container -->
+  <div id="root"></div>
+  <!-- Main React root -->
+  <div id="tooltip-root"></div>
+  <!-- Tooltip container -->
 </body>
 ```
 

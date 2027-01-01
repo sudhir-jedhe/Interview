@@ -38,7 +38,7 @@ Never rely on placeholder as label.
 
 Wrong:
 
-```jsx
+```js
 <input placeholder="Email" />
 ```
 
@@ -46,7 +46,7 @@ Screen readers may not announce placeholders.
 
 Correct:
 
-```jsx
+```js
 <label htmlFor="email">
   Email
 </label>
@@ -59,7 +59,7 @@ Correct:
 
 Or wrap inside label:
 
-```jsx
+```js
 <label>
   Email
   <input type="email" />
@@ -72,7 +72,7 @@ Or wrap inside label:
 
 Use `aria-describedby` for helper text:
 
-```jsx
+```js
 <label htmlFor="password">
   Password
 </label>
@@ -110,7 +110,7 @@ Errors must be:
 
 Example — Accessible Error Field:
 
-```jsx
+```js
 function EmailField() {
   const [value, setValue] = useState("");
 
@@ -165,7 +165,7 @@ Used in enterprise design systems like Polaris, Salesforce Lightning, and Fluent
 
 Correct:
 
-```jsx
+```js
 <input required aria-required="true" />
 ```
 
@@ -173,7 +173,7 @@ Do not rely only on asterisks.
 
 Announce visually:
 
-```jsx
+```js
 <label htmlFor="name">
   Name <span aria-hidden>*</span>
 </label>
@@ -200,7 +200,7 @@ If the form has errors:
 
 Example — Focus first invalid input:
 
-```jsx
+```js
 useEffect(() => {
   if (errors.email) {
     document.getElementById("email").focus();
@@ -220,7 +220,7 @@ Used in enterprise forms like:
 
 Wrong:
 
-```jsx
+```js
 <div>
   <input type="radio" name="plan" value="free" />
   <input type="radio" name="plan" value="pro" />
@@ -231,7 +231,7 @@ Screen readers cannot identify the group.
 
 Correct:
 
-```jsx
+```js
 <fieldset>
   <legend>Select a plan</legend>
 
@@ -253,7 +253,7 @@ Used in Salesforce Lightning + Ant Design forms.
 
 Loading state:
 
-```jsx
+```js
 <button type="submit" disabled={submitting} aria-busy={submitting}>
   {submitting ? "Saving..." : "Save"}
 </button>
@@ -272,7 +272,7 @@ React ecosystem includes accessible form libraries:
 
 ### React Hook Form + accessible label pattern
 
-```jsx
+```js
 import { useForm } from "react-hook-form";
 
 function ContactForm() {
@@ -315,7 +315,7 @@ Fully accessible and used in most modern enterprise React apps.
 
 Skip link:
 
-```jsx
+```js
 #form
 ```
 
@@ -339,7 +339,7 @@ Modern React libraries provide accessible primitives.
 
 Example — Radix Compound Form:
 
-```jsx
+```js
 <Form.Root>
   <Form.Field name="email">
     <Form.Label>Email</Form.Label>
@@ -364,4 +364,3 @@ Handles:
 Used in Vercel, Linear, Cal.com.
 
 ---
-

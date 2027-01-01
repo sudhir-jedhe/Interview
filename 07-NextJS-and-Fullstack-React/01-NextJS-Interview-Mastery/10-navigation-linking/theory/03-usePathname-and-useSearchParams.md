@@ -4,7 +4,7 @@ These two hooks read the current URL client-side — one for the path, one for t
 
 ## `usePathname()`
 
-```tsx
+```js
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -25,24 +25,24 @@ Returns the current URL's path as a plain string (e.g., `/dashboard/settings`), 
 
 ## `useSearchParams()`
 
-```tsx
-'use client';
+```js
+"use client";
 
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams } from "next/navigation";
 
 export function SortIndicator() {
   const searchParams = useSearchParams();
-  const sort = searchParams.get('sort') ?? 'default';
+  const sort = searchParams.get("sort") ?? "default";
   return <span>Sorted by: {sort}</span>;
 }
 ```
 
 Returns a read-only `URLSearchParams`-like object for the current query string. Like `usePathname`, it's Client-Component only. Unlike `usePathname`, using `useSearchParams` in a component **de-opts that part of the tree into client-side rendering that requires a Suspense boundary** during static rendering — if a statically-rendered page includes a Client Component calling `useSearchParams` without being wrapped in `<Suspense>`, Next.js will either fail the build or (in some configurations) fall back to fully client-side rendering the entire page, defeating server rendering benefits. The framework requires the Suspense boundary so it can stream a fallback for the parts of the UI that genuinely depend on query-string-at-request-time, while everything outside the boundary can still be served from the static shell.
 
-```tsx
+```js
 // app/products/page.tsx (Server Component)
-import { Suspense } from 'react';
-import { SortIndicator } from './sort-indicator'; // Client Component
+import { Suspense } from "react";
+import { SortIndicator } from "./sort-indicator"; // Client Component
 
 export default function ProductsPage() {
   return (
@@ -61,6 +61,6 @@ export default function ProductsPage() {
 Two separate mistakes produce the same symptom (a build error or a console warning about "missing Suspense boundary"):
 
 1. Forgetting `'use client'` entirely — `useSearchParams`/`usePathname` are undefined or throw outside a Client Component.
-2. Having `'use client'` correctly, but not wrapping the component (or an ancestor) in `<Suspense>` when the page is otherwise statically rendered — this is subtler because the component *works* in isolation during local dev but fails or behaves unexpectedly once you build for production, since dev mode is more forgiving about when things get evaluated.
+2. Having `'use client'` correctly, but not wrapping the component (or an ancestor) in `<Suspense>` when the page is otherwise statically rendered — this is subtler because the component _works_ in isolation during local dev but fails or behaves unexpectedly once you build for production, since dev mode is more forgiving about when things get evaluated.
 
 The fix for #2 is always to push the `useSearchParams()` call into the smallest possible leaf Client Component and wrap just that component in `<Suspense>`, rather than making an entire large page a Client Component to sidestep the boundary requirement — that would needlessly forfeit server rendering for content that has nothing to do with the query string.

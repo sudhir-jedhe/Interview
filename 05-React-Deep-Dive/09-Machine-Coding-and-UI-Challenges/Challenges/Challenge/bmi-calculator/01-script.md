@@ -1,14 +1,14 @@
 ```js
-const form = document.getElementById('bmiForm');
+const form = document.getElementById("bmiForm");
 
 // Adds event listener to the form for the submit event
-form.addEventListener('submit', function (event) {
+form.addEventListener("submit", function (event) {
   // Prevents the default form submission behavior
   event.preventDefault();
 
   // Get the input values
-  const height = parseFloat(document.getElementById('height').value);
-  const weight = parseFloat(document.getElementById('weight').value);
+  const height = parseFloat(document.getElementById("height").value);
+  const weight = parseFloat(document.getElementById("weight").value);
 
   // Checks if height and weight are valid numbers
   if (!isNaN(height) && !isNaN(weight)) {
@@ -18,7 +18,7 @@ form.addEventListener('submit', function (event) {
     // Display BMI result
     displayBMI(bmi);
   } else {
-    alert('Please enter valid height and weight values.');
+    alert("Please enter valid height and weight values.");
   }
 });
 
@@ -26,22 +26,20 @@ form.addEventListener('submit', function (event) {
 function calculateBMI(height, weight) {
   // BMI Formula: weight (kg) / (height (m) *height (m))
   const heightInMeters = height / 100; // Convert height to meters
-  return (weight / (heightInMeters* heightInMeters)).toFixed(2);
+  return (weight / (heightInMeters * heightInMeters)).toFixed(2);
 }
 
 // Function to display BMI
 function displayBMI(bmi) {
-  const resultContainer = document.getElementById('result');
-  const bmiValueElement = document.getElementById('bmiValue');
+  const resultContainer = document.getElementById("result");
+  const bmiValueElement = document.getElementById("bmiValue");
 
   // Display BMI value
   bmiValueElement.textContent = bmi;
 
   // Show the result container
-  resultContainer.style.display = 'block';
+  resultContainer.style.display = "block";
 }
-
-
 ```
 
 # **React conversion: BMI Calculator**
@@ -67,8 +65,7 @@ Formula:
 
 ## **2. React implementation**
 
-```jsx
-
+```js
 import { useState } from "react";
 
 export default function BMICalculator() {
@@ -121,9 +118,7 @@ export default function BMICalculator() {
 
       <form onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="height">
-            Height (cm)
-          </label>
+          <label htmlFor="height">Height (cm)</label>
 
           <input
             id="height"
@@ -131,14 +126,12 @@ export default function BMICalculator() {
             min="0"
             step="any"
             value={height}
-            onChange={e => setHeight(e.target.value)}
+            onChange={(e) => setHeight(e.target.value)}
           />
         </div>
 
         <div>
-          <label htmlFor="weight">
-            Weight (kg)
-          </label>
+          <label htmlFor="weight">Weight (kg)</label>
 
           <input
             id="weight"
@@ -146,22 +139,18 @@ export default function BMICalculator() {
             min="0"
             step="any"
             value={weight}
-            onChange={e => setWeight(e.target.value)}
+            onChange={(e) => setWeight(e.target.value)}
           />
         </div>
 
-        <button type="submit">
-          Calculate
-        </button>
+        <button type="submit">Calculate</button>
 
         <button type="button" onClick={handleReset}>
           Reset
         </button>
       </form>
 
-      {error && (
-        <p role="alert">{error}</p>
-      )}
+      {error && <p role="alert">{error}</p>}
 
       {result !== null && (
         <div role="status">
@@ -172,7 +161,6 @@ export default function BMICalculator() {
     </div>
   );
 }
-
 ```
 
 ## **3. What changed from vanilla JavaScript?**
@@ -197,7 +185,9 @@ Number inputs can temporarily contain an empty value while the user is editing. 
 **2. Why use conditional rendering?**
 
 ```javascript
-{result !== null && <p>{result}</p>}
+{
+  result !== null && <p>{result}</p>;
+}
 ```
 
 React automatically displays the result when state changes. No manual DOM visibility management is required.
@@ -244,7 +234,7 @@ Imagine a health assessment application with these requirements:
 
 **Interview question:** How would you design the React component architecture, API integration, validation, data persistence, concurrency control, and audit history?
 
-*Note: BMI is a screening measurement, not a complete assessment of an individual's health, and it should not be used alone to judge health or body composition.*
+_Note: BMI is a screening measurement, not a complete assessment of an individual's health, and it should not be used alone to judge health or body composition._
 
 # **Senior React interview – BMI Calculator**
 
@@ -256,13 +246,10 @@ Let's cover the 10 interview questions first, then design the enterprise applica
 
 Controlled inputs keep the input value synchronized with React state.
 
-```jsx
+```js
 const [height, setHeight] = useState("");
 
-<input
-  value={height}
-  onChange={e => setHeight(e.target.value)}
-/>
+<input value={height} onChange={(e) => setHeight(e.target.value)} />;
 ```
 
 Advantages:
@@ -298,14 +285,10 @@ It is easy to test independently.
 
 React renders UI based on state.
 
-```jsx
+```js
 const [result, setResult] = useState(null);
 
-return (
-  <div>
-    {result !== null && <p>{result}</p>}
-  </div>
-);
+return <div>{result !== null && <p>{result}</p>}</div>;
 ```
 
 Calling `setResult()` schedules a React render.
@@ -321,22 +304,22 @@ const [height, setHeight] = useState("");
 const [touched, setTouched] = useState(false);
 
 const heightError =
-  height.trim() === "" || Number(height) <= 0
-    ? "Enter a valid height."
-    : "";
+  height.trim() === "" || Number(height) <= 0 ? "Enter a valid height." : "";
 
 const showError = touched && Boolean(heightError);
 ```
 
-```jsx
+```js
 <input
   value={height}
-  onChange={e => setHeight(e.target.value)}
+  onChange={(e) => setHeight(e.target.value)}
   onBlur={() => setTouched(true)}
   aria-invalid={showError}
-/>
+/>;
 
-{showError && <p>{heightError}</p>}
+{
+  showError && <p>{heightError}</p>;
+}
 ```
 
 For a form with multiple fields, a validation schema using Zod can centralize the rules.
@@ -367,7 +350,7 @@ function useBMICalculator() {
       return false;
     }
 
-    setResult(w / ((h / 100) ** 2));
+    setResult(w / (h / 100) ** 2);
     return true;
   }
 
@@ -384,7 +367,7 @@ function useBMICalculator() {
     setWeight,
     result,
     calculate,
-    reset
+    reset,
   };
 }
 ```
@@ -415,8 +398,7 @@ describe("calculateBMI", () => {
   });
 
   it("rejects invalid height", () => {
-    expect(() => calculateBMI(0, 80))
-      .toThrow();
+    expect(() => calculateBMI(0, 80)).toThrow();
   });
 });
 ```
@@ -465,7 +447,7 @@ Keep input values as strings during editing, and validate before calculation or 
 
 Use semantic HTML and meaningful labels.
 
-```jsx
+```js
 <label htmlFor="height">Height in centimeters</label>
 
 <input
@@ -779,10 +761,7 @@ The frontend must not replace revision 6 with revision 5.
 
 ```javascript
 function applyAssessment(current, incoming) {
-  if (
-    current &&
-    incoming.revision <= current.revision
-  ) {
+  if (current && incoming.revision <= current.revision) {
     return current;
   }
 
@@ -798,12 +777,12 @@ Use optimistic concurrency control for writes too.
 const result = await Assessment.updateOne(
   {
     _id: assessmentId,
-    revision: expectedRevision
+    revision: expectedRevision,
   },
   {
     $set: validatedChanges,
-    $inc: { revision: 1 }
-  }
+    $inc: { revision: 1 },
+  },
 );
 
 if (result.modifiedCount === 0) {
@@ -846,14 +825,12 @@ function useAssessment(assessmentId) {
     queryKey: ["assessment", assessmentId],
 
     queryFn: async () => {
-      const response = await api.get(
-        `/assessments/${assessmentId}`
-      );
+      const response = await api.get(`/assessments/${assessmentId}`);
 
       return response.data;
     },
 
-    enabled: Boolean(assessmentId)
+    enabled: Boolean(assessmentId),
   });
 }
 ```
@@ -866,36 +843,29 @@ function useUpdateAssessment(assessmentId) {
 
   return useMutation({
     mutationFn: async ({ changes, revision }) => {
-      const response = await api.patch(
-        `/assessments/${assessmentId}`,
-        {
-          ...changes,
-          expectedRevision: revision
-        }
-      );
+      const response = await api.patch(`/assessments/${assessmentId}`, {
+        ...changes,
+        expectedRevision: revision,
+      });
 
       return response.data;
     },
 
-    onSuccess: updatedAssessment => {
-      queryClient.setQueryData(
-        ["assessment", assessmentId],
-        updatedAssessment
-      );
+    onSuccess: (updatedAssessment) => {
+      queryClient.setQueryData(["assessment", assessmentId], updatedAssessment);
 
       queryClient.invalidateQueries({
-        queryKey: ["assessment-history"]
+        queryKey: ["assessment-history"],
       });
     },
 
-    onError: error => {
-      if (error.response?.status === 409 ||
-          error.response?.status === 412) {
+    onError: (error) => {
+      if (error.response?.status === 409 || error.response?.status === 412) {
         queryClient.invalidateQueries({
-          queryKey: ["assessment", assessmentId]
+          queryKey: ["assessment", assessmentId],
         });
       }
-    }
+    },
   });
 }
 ```

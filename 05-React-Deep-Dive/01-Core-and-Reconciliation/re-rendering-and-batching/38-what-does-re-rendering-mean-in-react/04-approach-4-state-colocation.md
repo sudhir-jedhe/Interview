@@ -38,15 +38,15 @@ Before React Compiler, developers often used:
 - `useMemo`
 - `useCallback`
 
-With React Compiler, many of these manual optimizations are no longer necessary. You can write normal React code and let the compiler optimize it. 
+With React Compiler, many of these manual optimizations are no longer necessary. You can write normal React code and let the compiler optimize it.
 
-[image](https://www.google.com/s2/favicons?domain=https://react.dev\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://react.dev&sz=32)
 
 React+1
 
 For example:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -56,9 +56,7 @@ function Parent() {
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>{count}</button>
 
       <Child onClick={handleClick} />
     </>

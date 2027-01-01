@@ -30,7 +30,7 @@ The **Shadow DOM** is a web standard that allows developers to encapsulate a por
   class MyComponent extends HTMLElement {
     constructor() {
       super();
-      const shadow = this.attachShadow({mode: 'open'});  // Attach shadow root
+      const shadow = this.attachShadow({ mode: "open" }); // Attach shadow root
       shadow.innerHTML = `
         <style>
           p {
@@ -42,7 +42,7 @@ The **Shadow DOM** is a web standard that allows developers to encapsulate a por
     }
   }
 
-  customElements.define('my-component', MyComponent);
+  customElements.define("my-component", MyComponent);
 </script>
 ```
 
@@ -66,8 +66,8 @@ The **Virtual DOM** is an in-memory representation of the actual DOM used to imp
 
 #### Example (React)
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -93,16 +93,16 @@ When the button is clicked:
 
 ### Comparison Between Shadow DOM and Virtual DOM
 
-| **Aspect**               | **Shadow DOM**                                       | **Virtual DOM**                                      |
-|--------------------------|------------------------------------------------------|------------------------------------------------------|
-| **Purpose**              | Encapsulation of DOM and styles in web components.   | Efficient rendering and updates of the actual DOM.    |
-| **Isolation**            | Encapsulates styles and structure, preventing external interference. | Virtual representation of the DOM to optimize updates. |
-| **Scope**                | Used to isolate individual web components (self-contained). | Used to optimize overall UI updates for better performance. |
-| **Manipulation**         | Direct manipulation of the DOM inside the shadow tree (via the shadow root). | In-memory operations to determine and apply minimal DOM changes. |
-| **Technology**           | Part of the Web Components standard (browser feature). | Often implemented by libraries like React or Vue. |
-| **Performance**          | Does not directly impact performance, but offers modularity and style isolation. | Improves performance by minimizing direct DOM updates and using efficient diffing algorithms. |
-| **Example Use Case**     | Custom elements, reusable components, encapsulated components. | Efficient UI updates, reducing unnecessary re-renders, e.g., in React. |
-| **Rendering Mechanism**  | Shadow DOM is not concerned with performance optimizations for rendering. | Virtual DOM uses a diffing algorithm to minimize DOM updates for performance. |
+| **Aspect**              | **Shadow DOM**                                                                   | **Virtual DOM**                                                                               |
+| ----------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **Purpose**             | Encapsulation of DOM and styles in web components.                               | Efficient rendering and updates of the actual DOM.                                            |
+| **Isolation**           | Encapsulates styles and structure, preventing external interference.             | Virtual representation of the DOM to optimize updates.                                        |
+| **Scope**               | Used to isolate individual web components (self-contained).                      | Used to optimize overall UI updates for better performance.                                   |
+| **Manipulation**        | Direct manipulation of the DOM inside the shadow tree (via the shadow root).     | In-memory operations to determine and apply minimal DOM changes.                              |
+| **Technology**          | Part of the Web Components standard (browser feature).                           | Often implemented by libraries like React or Vue.                                             |
+| **Performance**         | Does not directly impact performance, but offers modularity and style isolation. | Improves performance by minimizing direct DOM updates and using efficient diffing algorithms. |
+| **Example Use Case**    | Custom elements, reusable components, encapsulated components.                   | Efficient UI updates, reducing unnecessary re-renders, e.g., in React.                        |
+| **Rendering Mechanism** | Shadow DOM is not concerned with performance optimizations for rendering.        | Virtual DOM uses a diffing algorithm to minimize DOM updates for performance.                 |
 
 ---
 

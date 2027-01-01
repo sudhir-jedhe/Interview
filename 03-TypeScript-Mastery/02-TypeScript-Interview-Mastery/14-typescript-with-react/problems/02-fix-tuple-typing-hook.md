@@ -4,7 +4,7 @@
 
 A teammate wrote a `usePagination` hook meant to be used like `useState`, returning `[page, nextPage, prevPage]`. It compiles, but consumers are getting confusing type errors trying to call `nextPage()`.
 
-```tsx
+```js
 function usePagination(initialPage = 1) {
   const [page, setPage] = useState(initialPage);
 
@@ -34,11 +34,11 @@ function ResultsList() {
 
 ## Reference solution
 
-**Diagnosis:** `return [page, nextPage, prevPage];` is a plain array literal with no positional type information — TypeScript applies best-common-type inference across all three elements and produces a single union type shared by every position: `(number | (() => void))[]`. After destructuring in `ResultsList`, `page`, `nextPage`, and `prevPage` are *all* individually typed as `number | (() => void)`, regardless of which one is actually the number and which are actually functions. `onClick={prevPage}` fails because `prevPage`'s type includes `number`, which isn't a valid `onClick` handler — TypeScript can't be sure at that point whether `prevPage` holds the number or a function, since the array's element type erased that distinction entirely.
+**Diagnosis:** `return [page, nextPage, prevPage];` is a plain array literal with no positional type information — TypeScript applies best-common-type inference across all three elements and produces a single union type shared by every position: `(number | (() => void))[]`. After destructuring in `ResultsList`, `page`, `nextPage`, and `prevPage` are _all_ individually typed as `number | (() => void)`, regardless of which one is actually the number and which are actually functions. `onClick={prevPage}` fails because `prevPage`'s type includes `number`, which isn't a valid `onClick` handler — TypeScript can't be sure at that point whether `prevPage` holds the number or a function, since the array's element type erased that distinction entirely.
 
 **Fix — `as const`:**
 
-```tsx
+```js
 function usePagination(initialPage = 1) {
   const [page, setPage] = useState(initialPage);
 
@@ -53,7 +53,7 @@ function usePagination(initialPage = 1) {
 
 **Alternative fix — explicit return type annotation:**
 
-```tsx
+```js
 function usePagination(initialPage = 1): [number, () => void, () => void] {
   const [page, setPage] = useState(initialPage);
   const nextPage = () => setPage((p) => p + 1);
@@ -66,4 +66,4 @@ This also works, because the explicit tuple return type contextually types the r
 
 ## Takeaway
 
-Any custom hook that returns a positional array (mimicking `useState`'s `[value, setValue]` convention) needs either `as const` on the returned array literal or an explicit tuple return-type annotation — without one of these, the hook silently degrades from a typed tuple into an untyped, order-agnostic union array, and the type error only surfaces later, at the *consuming* component, often looking unrelated to the actual root cause in the hook itself.
+Any custom hook that returns a positional array (mimicking `useState`'s `[value, setValue]` convention) needs either `as const` on the returned array literal or an explicit tuple return-type annotation — without one of these, the hook silently degrades from a typed tuple into an untyped, order-agnostic union array, and the type error only surfaces later, at the _consuming_ component, often looking unrelated to the actual root cause in the hook itself.

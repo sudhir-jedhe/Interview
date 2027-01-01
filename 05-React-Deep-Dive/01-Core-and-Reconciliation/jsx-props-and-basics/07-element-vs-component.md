@@ -6,7 +6,7 @@ A React element is a plain object that represents a DOM node (or a virtual DOM n
 
 - **Example of a React Element**:
 
-  ```jsx
+  ```js
   const element = <h1>Hello, world!</h1>;
   ```
 
@@ -23,7 +23,7 @@ A React component is a function or class that can accept input (props) and retur
 
 - **Example of a React Functional Component**:
 
-  ```jsx
+  ```js
   function Greeting(props) {
     return <h1>Hello, {props.name}!</h1>;
   }
@@ -33,7 +33,7 @@ A React component is a function or class that can accept input (props) and retur
 
 - **Example of a React Class Component**:
 
-  ```jsx
+  ```js
   class Greeting extends React.Component {
     render() {
       return <h1>Hello, {this.props.name}!</h1>;

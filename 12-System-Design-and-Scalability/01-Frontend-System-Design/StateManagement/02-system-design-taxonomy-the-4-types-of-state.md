@@ -31,7 +31,7 @@ Before choosing a library, classify the data. Storing all four types in a single
 | Criteria                       | React Context API                                       | Zustand                                          | Redux Toolkit (RTK)                                           |
 | ------------------------------ | ------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------- |
 | **Primary Use Case**           | Low-velocity dependency injection                       | Medium-to-high velocity global state             | Enterprise application state with complex updates             |
-| **Performance (Re-renders)**   | **Poor:** Updates trigger re-renders in *all* consumers | **Optimal:** Atomic selector-based subscriptions | **Optimal:** Selector-based (`useSelector`) subscriptions     |
+| **Performance (Re-renders)**   | **Poor:** Updates trigger re-renders in _all_ consumers | **Optimal:** Atomic selector-based subscriptions | **Optimal:** Selector-based (`useSelector`) subscriptions     |
 | **Boilerplate & Mental Model** | Minimal (Built-in to React)                             | Tiny setup (Hooks & simple store objects)        | High (Actions, reducers, slices, middleware)                  |
 | **DevTools & Debugging**       | Basic React DevTools                                    | Redux DevTools integration supported             | **Best-in-class:** Time-travel debugging, full action history |
 | **Bundle Size Impact**         | 0 KB                                                    | ~1 KB                                            | ~10-15 KB                                                     |
@@ -42,15 +42,15 @@ Before choosing a library, classify the data. Storing all four types in a single
 
 ### A. React Context API
 
-* **How it works:** Context provides a way to pass data down the component tree without passing props manually at every level.
-* **The Catch:** Context is **not** a state engine—it is a dependency injection tool. When `value` in `<Context.Provider value="{value}">` changes, **every component that calls `useContext(MyContext)` re-renders**, regardless of whether it uses the changed property.
+- **How it works:** Context provides a way to pass data down the component tree without passing props manually at every level.
+- **The Catch:** Context is **not** a state engine—it is a dependency injection tool. When `value` in `<Context.Provider value="{value}">` changes, **every component that calls `useContext(MyContext)` re-renders**, regardless of whether it uses the changed property.
 
-```tsx
+```js
 // ❌ Architectural Flaw: High-velocity data in Context
 const AppContext = createContext();
 
 export function Provider({ children }) {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState("dark");
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 }); // High-velocity!
 
   return (
@@ -60,15 +60,14 @@ export function Provider({ children }) {
   );
 }
 // Consequence: Moving the mouse re-renders every single theme-consuming button across the entire app!
-
 ```
 
 ### B. Zustand (Unidirectional Atomic Store)
 
-* **How it works:** Uses an external store outside the React fiber tree and subscribes components using selector functions.
-* **Why it wins for modern FE design:** Highly performant, negligible bundle footprint, and doesn't require wrapping the app in context providers.
+- **How it works:** Uses an external store outside the React fiber tree and subscribes components using selector functions.
+- **Why it wins for modern FE design:** Highly performant, negligible bundle footprint, and doesn't require wrapping the app in context providers.
 
-```tsx
+```js
 // ✅ Selective Subscription Pattern
 const useStore = create((set) => ({
   bears: 0,
@@ -81,43 +80,42 @@ function BearCounter() {
   const bears = useStore((state) => state.bears);
   return <h1>{bears}</h1>;
 }
-
 ```
 
 ### C. Redux Toolkit (RTK)
 
-* **How it works:** Explicit event-driven architecture using single store, immutable state updates via Immer, and explicit action dispatches.
-* **When it shines:** Multi-team micro-frontends, highly strict governance standards, complex side-effect workflows (Sagas/Epics), and requirement for strict audit logging.
+- **How it works:** Explicit event-driven architecture using single store, immutable state updates via Immer, and explicit action dispatches.
+- **When it shines:** Multi-team micro-frontends, highly strict governance standards, complex side-effect workflows (Sagas/Epics), and requirement for strict audit logging.
 
 ---
 
 ## 4. When NOT to Use Them (Anti-Patterns)
 
-Interviewers love asking negative constraints. Here is when *not* to use each tool:
+Interviewers love asking negative constraints. Here is when _not_ to use each tool:
 
 ### 🚫 When NOT to use Context API
 
-* **High-velocity state:** Mouse coordinates, real-time scroll positions, streaming WebSocket ticks, interactive form inputs.
-* **Large composite objects:** If an object has 20 properties, updating 1 property forces re-renders on components that only care about the other 19.
+- **High-velocity state:** Mouse coordinates, real-time scroll positions, streaming WebSocket ticks, interactive form inputs.
+- **Large composite objects:** If an object has 20 properties, updating 1 property forces re-renders on components that only care about the other 19.
 
 ### 🚫 When NOT to use Redux or Zustand
 
-* **For Server / API Data:** Using global client stores for fetching, caching, and invalidating API data requires writing hundreds of lines of tedious loading/error/cache management code. Use **TanStack Query** or **RTK Query** instead.
-* **Form State:** Storing individual keystrokes in Redux/Zustand causes excessive global updates and performance degradation on low-end devices. Use local state or dedicated form engines like React Hook Form.
-* **Component-local UI logic:** Modals, accordions, and dropdown state should stay in local component state. Storing them globally destroys component reusability.
+- **For Server / API Data:** Using global client stores for fetching, caching, and invalidating API data requires writing hundreds of lines of tedious loading/error/cache management code. Use **TanStack Query** or **RTK Query** instead.
+- **Form State:** Storing individual keystrokes in Redux/Zustand causes excessive global updates and performance degradation on low-end devices. Use local state or dedicated form engines like React Hook Form.
+- **Component-local UI logic:** Modals, accordions, and dropdown state should stay in local component state. Storing them globally destroys component reusability.
 
 ---
 
 ## 5. System Design Interview Golden Strategy
 
-If asked: *"How would you architect state management for a complex app like Figma or Trello?"*
+If asked: _"How would you architect state management for a complex app like Figma or Trello?"_
 
 1. **Establish the Data Layer Boundaries:**
 
-* **Server State:** Handled by TanStack Query (caching, optimistic updates, automatic refetching).
-* **URL State:** Handled by React Router / SearchParams (deep linking, active tab, paginated page/filter).
-* **Global Client State:** Handled by Zustand (active user session, canvas tools, sidebar expanded state).
-* **Local State:** Handled by `useState` / `useReducer` (modal toggles, unsubmitted local inputs).
+- **Server State:** Handled by TanStack Query (caching, optimistic updates, automatic refetching).
+- **URL State:** Handled by React Router / SearchParams (deep linking, active tab, paginated page/filter).
+- **Global Client State:** Handled by Zustand (active user session, canvas tools, sidebar expanded state).
+- **Local State:** Handled by `useState` / `useReducer` (modal toggles, unsubmitted local inputs).
 
 1. **Address Performance:** Mention selector subscriptions (Zustand/Redux) to avoid whole-tree re-renders, and explicit decoupling of server caching from client state.
 2. **Address Developer Experience (DX) & Maintainability:** Propose centralized custom hooks to hide state implementation details from presentational components.
@@ -136,24 +134,24 @@ You are the Lead Front-End Engineer designing the architecture for **ProjectFlow
 
 1. **Interactive Kanban Board:**
 
-* A board contains multiple **Columns** (e.g., "To Do", "In Progress", "Done").
-* Columns contain multiple **Cards** (Task details, assignees, tags, due dates).
-* Users can **drag-and-drop** cards across columns or reorder them within a column.
+- A board contains multiple **Columns** (e.g., "To Do", "In Progress", "Done").
+- Columns contain multiple **Cards** (Task details, assignees, tags, due dates).
+- Users can **drag-and-drop** cards across columns or reorder them within a column.
 
 1. **Real-Time Collaboration:**
 
-* Multiple team members view and edit the same board simultaneously.
-* When User A moves a card or updates a card title, User B sees the board update in real-time via WebSocket/Server-Sent Events (SSE).
+- Multiple team members view and edit the same board simultaneously.
+- When User A moves a card or updates a card title, User B sees the board update in real-time via WebSocket/Server-Sent Events (SSE).
 
 1. **Card Detail Modal & In-Line Form Editing:**
 
-* Clicking a card opens a detailed view modal with rich text descriptions, comment threads, and activity logs.
-* While editing a card description locally, unsubmitted changes should *not* overwrite or be overwritten by incoming real-time updates from other users until the user clicks "Save".
+- Clicking a card opens a detailed view modal with rich text descriptions, comment threads, and activity logs.
+- While editing a card description locally, unsubmitted changes should _not_ overwrite or be overwritten by incoming real-time updates from other users until the user clicks "Save".
 
 1. **Filtering, Searching, & Deep-Linking:**
 
-* Users can filter cards by assignee (`?assignee=alex`) or search text (`?q=auth`).
-* Clicking a card opens its modal, updating the URL (`/board/123?cardId=card-456`) so team members can share direct links to specific cards.
+- Users can filter cards by assignee (`?assignee=alex`) or search text (`?q=auth`).
+- Clicking a card opens its modal, updating the URL (`/board/123?cardId=card-456`) so team members can share direct links to specific cards.
 
 ---
 
@@ -168,7 +166,7 @@ Break down the **State Management Architecture** for ProjectFlow. Structure your
 
 ---
 
-*Take your time to structure your response as if you were speaking directly to a senior staff interviewer.*
+_Take your time to structure your response as if you were speaking directly to a senior staff interviewer._
 
 Here is a complete, staff-level system design response for **ProjectFlow’s State Management Architecture**.
 
@@ -204,16 +202,16 @@ To keep components isolated and re-renders optimal, state is split into four dis
 
 ## 2. Tooling Selection & Architectural Rationale
 
-* **Server State → TanStack Query (`@tanstack/react-query`):** Handles automatic query deduplication, background revalidation, stale-time management, and built-in mutation rollbacks for optimistic updates.
-* **Global Client State → Zustand:** Lightweight (~1KB), atomic selector-driven store. Used strictly for sync, high-velocity client state (e.g., DnD coordinates, active modal IDs, WebSocket presence) to avoid whole-tree re-renders associated with React Context.
-* **URL State → Router SearchParams (`useSearchParams` / TanStack Router):** Keeps filters and modal states linkable without touching global store boilerplates.
-* **Local State → React Primitives (`useState`, `useReducer`):** Prevents form typing and local interaction lag from causing global store updates or re-renders.
+- **Server State → TanStack Query (`@tanstack/react-query`):** Handles automatic query deduplication, background revalidation, stale-time management, and built-in mutation rollbacks for optimistic updates.
+- **Global Client State → Zustand:** Lightweight (~1KB), atomic selector-driven store. Used strictly for sync, high-velocity client state (e.g., DnD coordinates, active modal IDs, WebSocket presence) to avoid whole-tree re-renders associated with React Context.
+- **URL State → Router SearchParams (`useSearchParams` / TanStack Router):** Keeps filters and modal states linkable without touching global store boilerplates.
+- **Local State → React Primitives (`useState`, `useReducer`):** Prevents form typing and local interaction lag from causing global store updates or re-renders.
 
 ---
 
 ## 3. Real-Time Sync & Drag-and-Drop (DnD) Cache Strategy
 
-When dragging a card from *Column A* to *Column B*, the user expects **0ms visual latency**. Concurrently, external users on WebSockets need real-time updates without destroying local drag states.
+When dragging a card from _Column A_ to _Column B_, the user expects **0ms visual latency**. Concurrently, external users on WebSockets need real-time updates without destroying local drag states.
 
 ```text
 [User Drags Card] ────► 1. Optimistic Update (Mutate Local Cache)
@@ -232,25 +230,25 @@ When dragging a card from *Column A* to *Column B*, the user expects **0ms visua
 
 1. **Immediate Cache Mutation (`onMutate`):**
 
-* Cancel outgoing re-fetches for query key `['board', boardId]`.
-* Snapshot current cache state for rollback.
-* Direct cache update: Remove card from `Column A` list and push to target position in `Column B` list.
+- Cancel outgoing re-fetches for query key `['board', boardId]`.
+- Snapshot current cache state for rollback.
+- Direct cache update: Remove card from `Column A` list and push to target position in `Column B` list.
 
 1. **Asynchronous Dispatch:**
 
-* Fire backend API request: `PATCH /api/cards/123/move` with new column ID and index position.
+- Fire backend API request: `PATCH /api/cards/123/move` with new column ID and index position.
 
 1. **Rollback & Revalidation Mechanics:**
 
-* **If API Fails (`onError`):** Automatically revert cache to pre-drag snapshot and show a notification toast.
-* **If API Succeeds (`onSettled`):** Invalidate query key `['board', boardId]` to reconcile client ordering with true backend database sorting.
+- **If API Fails (`onError`):** Automatically revert cache to pre-drag snapshot and show a notification toast.
+- **If API Succeeds (`onSettled`):** Invalidate query key `['board', boardId]` to reconcile client ordering with true backend database sorting.
 
 ### Inbound Real-Time (WebSocket) Reconciler Strategy
 
 WebSockets send granular delta events (e.g., `CARD_MOVED`, `CARD_UPDATED`):
 
-* **Active Drag Protection:** If an incoming WebSocket event modifies a card *currently held in an active DnD interaction* (checked via `useZustandStore(state => state.activeDragCardId)`), defer applying the WebSocket payload to the cache until `onDragEnd` fires.
-* **Direct Cache Patching:** When a `CARD_MOVED` event arrives from User B, directly patch TanStack Query’s cache via `queryClient.setQueryData(['board', boardId], updater)` rather than triggering a full board re-fetch. This eliminates UI flickering.
+- **Active Drag Protection:** If an incoming WebSocket event modifies a card _currently held in an active DnD interaction_ (checked via `useZustandStore(state => state.activeDragCardId)`), defer applying the WebSocket payload to the cache until `onDragEnd` fires.
+- **Direct Cache Patching:** When a `CARD_MOVED` event arrives from User B, directly patch TanStack Query’s cache via `queryClient.setQueryData(['board', boardId], updater)` rather than triggering a full board re-fetch. This eliminates UI flickering.
 
 ---
 
@@ -275,18 +273,18 @@ A critical issue in collaborative apps is **incoming real-time updates clobberin
 
 1. **Separation of Real-Time Props from Local Drafts:**
 
-* The card modal component receives server values (`card.description`) via TanStack Query.
-* Local draft state (`draftDescription`) is initialized in a local `useState` hook when the editor opens.
+- The card modal component receives server values (`card.description`) via TanStack Query.
+- Local draft state (`draftDescription`) is initialized in a local `useState` hook when the editor opens.
 
 1. **Selective Auto-Merge & Indication:**
 
-* If User B updates the description while User A is editing, the remote cache (`card.description`) updates in the background without affecting User A’s active `draftDescription`.
-* Display a subtle UI banner: *"User B updated this description 10s ago. [View Incoming Changes] [Merge]"*.
+- If User B updates the description while User A is editing, the remote cache (`card.description`) updates in the background without affecting User A’s active `draftDescription`.
+- Display a subtle UI banner: _"User B updated this description 10s ago. [View Incoming Changes] [Merge]"_.
 
 1. **Explicit Submission Handshake:**
 
-* When User A clicks "Save", fire the mutation with optimistic concurrency control using an `updatedAt` timestamp or version vector (`version: 4`).
-* If the backend returns a `409 Conflict` (indicating another edit landed first), present a side-by-side diff modal allowing User A to manually resolve conflicts before committing.
+- When User A clicks "Save", fire the mutation with optimistic concurrency control using an `updatedAt` timestamp or version vector (`version: 4`).
+- If the backend returns a `409 Conflict` (indicating another edit landed first), present a side-by-side diff modal allowing User A to manually resolve conflicts before committing.
 
 When building collaborative applications (like Figma, Trello, or Google Docs), conflict resolution determines how the system handles simultaneous edits from multiple clients to the same resource.
 
@@ -341,17 +339,22 @@ interface LWWRegister<T> {
 }
 
 // Function to resolve field-level LWW
-export function resolveLWW<T>(current: LWWRegister<T>, incoming: LWWRegister<T>): LWWRegister<T> {
+export function resolveLWW<T>(
+  current: LWWRegister<T>,
+  incoming: LWWRegister<T>,
+): LWWRegister<T> {
   if (incoming.timestamp > current.timestamp) {
     return incoming;
   }
   // Tie-breaker: Deterministic string comparison on value if timestamps match exactly
-  if (incoming.timestamp === current.timestamp && JSON.stringify(incoming.value) > JSON.stringify(current.value)) {
+  if (
+    incoming.timestamp === current.timestamp &&
+    JSON.stringify(incoming.value) > JSON.stringify(current.value)
+  ) {
     return incoming;
   }
   return current;
 }
-
 ```
 
 ### Critical Gotchas with LWW
@@ -386,12 +389,11 @@ When fetching a resource, the server provides an explicit `version` tag (or `upd
   "title": "Fix Auth Bug",
   "version": 4
 }
-
 ```
 
 ### Step 2: Front-End Mutation with OCC (TanStack Query Example)
 
-```tsx
+```js
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface CardUpdatePayload {
@@ -453,7 +455,7 @@ When a 409 `VERSION_CONFLICT` occurs, the front end must handle the resolution g
 
 ### Front-End Conflict Resolution Component Pattern
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 interface ConflictModalProps {
@@ -496,7 +498,7 @@ export const ConflictResolutionModal: React.FC<ConflictModalProps> = ({
           >
             Cancel
           </button>
-          
+
           {/* Overwrite Server: Send local draft paired with the latest SERVER version number */}
           <button
             onClick={() => onResolve({ title: localDraft.title, version: serverVersion.version })}
@@ -526,9 +528,9 @@ export const ConflictResolutionModal: React.FC<ConflictModalProps> = ({
 
 1. **Hybrid Approach:**
 
-* Use **LWW** for granular, independent properties where order doesn't cause data corruption (e.g., drag-and-drop column positioning, checkbox toggles, user avatars).
-* Use **Version Vectors / OCC** for human-written text fields, descriptions, and structural entity deletions where overwriting causes data loss.
+- Use **LWW** for granular, independent properties where order doesn't cause data corruption (e.g., drag-and-drop column positioning, checkbox toggles, user avatars).
+- Use **Version Vectors / OCC** for human-written text fields, descriptions, and structural entity deletions where overwriting causes data loss.
 
 1. **Multi-User Real-time (CRDTs):**
 
-* If requirement expands to *true collaborative rich-text typing* (like Google Docs or Figma canvas), transition from version vectors to **CRDTs** (Conflict-free Replicated Data Types) like **Yjs** or **Automerge**.
+- If requirement expands to _true collaborative rich-text typing_ (like Google Docs or Figma canvas), transition from version vectors to **CRDTs** (Conflict-free Replicated Data Types) like **Yjs** or **Automerge**.

@@ -1,26 +1,24 @@
 # `useDispatch`
 
-`useDispatch` is the hook counterpart to `useSelector` for the *write* side — it returns the store's `dispatch` function, letting a component trigger action dispatches.
+`useDispatch` is the hook counterpart to `useSelector` for the _write_ side — it returns the store's `dispatch` function, letting a component trigger action dispatches.
 
 ## Basic usage
 
-```jsx
-import { useDispatch } from 'react-redux';
-import { itemAdded } from './cartSlice';
+```js
+import { useDispatch } from "react-redux";
+import { itemAdded } from "./cartSlice";
 
 function AddToCartButton({ product }) {
   const dispatch = useDispatch();
   return (
-    <button onClick={() => dispatch(itemAdded(product))}>
-      Add to cart
-    </button>
+    <button onClick={() => dispatch(itemAdded(product))}>Add to cart</button>
   );
 }
 ```
 
-`useDispatch()` returns the *exact same* `dispatch` function reference on every render of a given `<Provider>` tree — it's read once from the store instance via Context and doesn't change, so it's safe to include in a `useCallback`/`useEffect` dependency array without causing extra re-runs.
+`useDispatch()` returns the _exact same_ `dispatch` function reference on every render of a given `<Provider>` tree — it's read once from the store instance via Context and doesn't change, so it's safe to include in a `useCallback`/`useEffect` dependency array without causing extra re-runs.
 
-```jsx
+```js
 useEffect(() => {
   dispatch(fetchInitialData());
 }, [dispatch]); // dispatch is stable — this effect only runs once on mount
@@ -34,7 +32,7 @@ Unlike `useSelector`, `useDispatch` doesn't set up any store subscription and do
 
 If thunk middleware is installed (the default with `configureStore`), `dispatch` accepts functions too — `useDispatch` doesn't need to know or care; it's just handing you the store's real `dispatch`, whatever middleware is or isn't wired up underneath it.
 
-```jsx
+```js
 function SaveButton({ formData }) {
   const dispatch = useDispatch();
   const handleClick = () => {
@@ -50,8 +48,8 @@ In TypeScript codebases, it's standard to wrap `useDispatch` in a project-specif
 
 ```typescript
 // app/hooks.ts
-import { useDispatch } from 'react-redux';
-import type { AppDispatch } from './store';
+import { useDispatch } from "react-redux";
+import type { AppDispatch } from "./store";
 
 export const useAppDispatch = useDispatch.withTypes<AppDispatch>();
 // (or, pre-RTK 2.0: export const useAppDispatch = () => useDispatch<AppDispatch>();)

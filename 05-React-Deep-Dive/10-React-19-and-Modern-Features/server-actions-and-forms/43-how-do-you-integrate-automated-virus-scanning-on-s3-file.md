@@ -37,13 +37,19 @@ Deploy a Lambda function built on a container image containing the ClamAV binary
 
 ```typescript
 // lambda/scanner.ts (Node.js running inside ClamAV Docker Container)
-import { S3Client, GetObjectCommand, CopyObjectCommand, DeleteObjectCommand, PutObjectTaggingCommand } from '@aws-sdk/client-s3';
-import { S3Event } from 'aws-lambda';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-import { Readable } from 'node:stream';
-import { createWriteStream } from 'node:fs';
-import { pipeline } from 'node:stream/promises';
+import {
+  S3Client,
+  GetObjectCommand,
+  CopyObjectCommand,
+  DeleteObjectCommand,
+  PutObjectTaggingCommand,
+} from "@aws-sdk/client-s3";
+import { S3Event } from "aws-lambda";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { Readable } from "node:stream";
+import { createWriteStream } from "node:fs";
+import { pipeline } from "node:stream/promises";
 
 const execFileAsync = promisify(execFile);
 const s3 = new S3Client({});
@@ -53,20 +59,27 @@ const CLEAN_BUCKET = process.env.CLEAN_BUCKET_NAME!;
 export const handler = async (event: S3Event) => {
   for (const record of event.Records) {
     const sourceBucket = record.s3.bucket.name;
-    const sourceKey = decodeURIComponent(record.s3.object.key.replace(/\+/g, ' '));
-    const tempFilePath = `/tmp/${Date.now()}-${sourceKey.split('/').pop()}`;
+    const sourceKey = decodeURIComponent(
+      record.s3.object.key.replace(/\+/g, " "),
+    );
+    const tempFilePath = `/tmp/${Date.now()}-${sourceKey.split("/").pop()}`;
 
     try {
       // 1. Stream S3 object to ephemeral Lambda storage (/tmp)
-      const getRes = await s3.send(new GetObjectCommand({ Bucket: sourceBucket, Key: sourceKey }));
+      const getRes = await s3.send(
+        new GetObjectCommand({ Bucket: sourceBucket, Key: sourceKey }),
+      );
       await pipeline(getRes.Body as Readable, createWriteStream(tempFilePath));
 
       // 2. Execute ClamAV scan (clamscan CLI or clamd socket)
       let isInfected = false;
-      let scanOutput = '';
+      let scanOutput = "";
 
       try {
-        const { stdout } = await execFileAsync('clamscan', ['--stdout', tempFilePath]);
+        const { stdout } = await execFileAsync("clamscan", [
+          "--stdout",
+          tempFilePath,
+        ]);
         scanOutput = stdout;
       } catch (scanError: any) {
         // Exit code 1 means virus detected; code 2 means scan error
@@ -79,59 +92,70 @@ export const handler = async (event: S3Event) => {
       }
 
       if (isInfected) {
-        console.warn(`[MALWARE DETECTED] Key: ${sourceKey}. Output: ${scanOutput}`);
+        console.warn(
+          `[MALWARE DETECTED] Key: ${sourceKey}. Output: ${scanOutput}`,
+        );
 
         // Tag as infected and optionally notify security team
-        await s3.send(new PutObjectTaggingCommand({
-          Bucket: sourceBucket,
-          Key: sourceKey,
-          Tagging: { TagSet: [{ Key: 'scan-status', Value: 'INFECTED' }] },
-        }));
+        await s3.send(
+          new PutObjectTaggingCommand({
+            Bucket: sourceBucket,
+            Key: sourceKey,
+            Tagging: { TagSet: [{ Key: "scan-status", Value: "INFECTED" }] },
+          }),
+        );
 
         // Call your internal Webhook/API or write to DB
-        await updateScanStatusInDb(sourceKey, 'INFECTED');
+        await updateScanStatusInDb(sourceKey, "INFECTED");
       } else {
         console.info(`[CLEAN] File: ${sourceKey}`);
 
-        const cleanKey = sourceKey.replace('uploads/', 'verified/');
+        const cleanKey = sourceKey.replace("uploads/", "verified/");
 
         // Move to permanent Clean Bucket
-        await s3.send(new CopyObjectCommand({
-          Bucket: CLEAN_BUCKET,
-          CopySource: `${sourceBucket}/${encodeURIComponent(sourceKey)}`,
-          Key: cleanKey,
-          TaggingDirective: 'REPLACE',
-          Tagging: 'scan-status=CLEAN',
-        }));
+        await s3.send(
+          new CopyObjectCommand({
+            Bucket: CLEAN_BUCKET,
+            CopySource: `${sourceBucket}/${encodeURIComponent(sourceKey)}`,
+            Key: cleanKey,
+            TaggingDirective: "REPLACE",
+            Tagging: "scan-status=CLEAN",
+          }),
+        );
 
         // Delete from Quarantine Bucket
-        await s3.send(new DeleteObjectCommand({
-          Bucket: sourceBucket,
-          Key: sourceKey,
-        }));
+        await s3.send(
+          new DeleteObjectCommand({
+            Bucket: sourceBucket,
+            Key: sourceKey,
+          }),
+        );
 
         // Update database record to 'CLEAN'
-        await updateScanStatusInDb(sourceKey, 'CLEAN', cleanKey);
+        await updateScanStatusInDb(sourceKey, "CLEAN", cleanKey);
       }
     } catch (err) {
       console.error(`Error scanning object ${sourceKey}:`, err);
-      await updateScanStatusInDb(sourceKey, 'ERROR');
+      await updateScanStatusInDb(sourceKey, "ERROR");
     }
   }
 };
 
-async function updateScanStatusInDb(originalKey: string, status: 'CLEAN' | 'INFECTED' | 'ERROR', cleanKey?: string) {
+async function updateScanStatusInDb(
+  originalKey: string,
+  status: "CLEAN" | "INFECTED" | "ERROR",
+  cleanKey?: string,
+) {
   // Call internal DB directly or trigger backend API
   await fetch(`${process.env.APP_INTERNAL_URL}/api/internal/scan-status`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
-      'x-internal-secret': process.env.INTERNAL_WEBHOOK_SECRET!,
+      "Content-Type": "application/json",
+      "x-internal-secret": process.env.INTERNAL_WEBHOOK_SECRET!,
     },
     body: JSON.stringify({ originalKey, status, cleanKey }),
   });
 }
-
 ```
 
 ---
@@ -142,12 +166,12 @@ Define Server Actions in Next.js to provide upload presigned URLs pointing stric
 
 ```typescript
 // app/actions/scan-upload.ts
-'use server';
+"use server";
 
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { auth } from '@/lib/auth';
-import db from '@/lib/db';
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { auth } from "@/lib/auth";
+import db from "@/lib/db";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -160,12 +184,15 @@ const s3 = new S3Client({
 const QUARANTINE_BUCKET = process.env.AWS_QUARANTINE_BUCKET_NAME!;
 
 // 1. Get Presigned URL targeting Quarantine Bucket
-export async function getQuarantineUploadUrlAction(fileName: string, fileType: string) {
+export async function getQuarantineUploadUrlAction(
+  fileName: string,
+  fileType: string,
+) {
   const session = await auth();
-  if (!session?.user?.id) throw new Error('Unauthorized');
+  if (!session?.user?.id) throw new Error("Unauthorized");
 
   const fileId = crypto.randomUUID();
-  const cleanName = fileName.replace(/[^a-zA-Z0-9.-]/g, '_');
+  const cleanName = fileName.replace(/[^a-zA-Z0-9.-]/g, "_");
   const fileKey = `uploads/${fileId}-${cleanName}`;
 
   const command = new PutObjectCommand({
@@ -183,7 +210,7 @@ export async function getQuarantineUploadUrlAction(fileName: string, fileType: s
       userId: session.user.id,
       fileName,
       quarantineKey: fileKey,
-      status: 'PENDING_SCAN',
+      status: "PENDING_SCAN",
     },
   });
 
@@ -193,17 +220,16 @@ export async function getQuarantineUploadUrlAction(fileName: string, fileType: s
 // 2. Poll Scan Status
 export async function checkFileScanStatusAction(fileId: string) {
   const session = await auth();
-  if (!session?.user?.id) throw new Error('Unauthorized');
+  if (!session?.user?.id) throw new Error("Unauthorized");
 
   const document = await db.scannedDocument.findUnique({
     where: { id: fileId },
     select: { id: true, status: true, fileName: true, cleanKey: true },
   });
 
-  if (!document) return { status: 'NOT_FOUND' };
+  if (!document) return { status: "NOT_FOUND" };
   return document;
 }
-
 ```
 
 ---
@@ -212,13 +238,13 @@ export async function checkFileScanStatusAction(fileId: string) {
 
 ```typescript
 // app/api/internal/scan-status/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import db from '@/lib/db';
+import { NextRequest, NextResponse } from "next/server";
+import db from "@/lib/db";
 
 export async function POST(req: NextRequest) {
-  const secret = req.headers.get('x-internal-secret');
+  const secret = req.headers.get("x-internal-secret");
   if (secret !== process.env.INTERNAL_WEBHOOK_SECRET) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   const { originalKey, status, cleanKey } = await req.json();
@@ -234,7 +260,6 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({ success: true });
 }
-
 ```
 
 ---
@@ -243,7 +268,7 @@ export async function POST(req: NextRequest) {
 
 The client handles the direct upload, then polls `checkFileScanStatusAction` inside a `useTransition` loop until the Lambda confirms the file is clean:
 
-```tsx
+```js
 // app/components/ScanUploaderClient.tsx
 'use client';
 
@@ -377,6 +402,6 @@ Instead of maintaining a custom ClamAV container and virus definitions database,
 
 ### Key Security Safeguards
 
-* **Quarantine Bucket Isolation:** Ensure the quarantine bucket has no public access, no CloudFront distributions attached, and IAM permissions that forbid direct user download access.
-* **Auto-Delete Quarantine Files:** Add an S3 Lifecycle policy to automatically expire/delete objects in the quarantine bucket after 24–48 hours to prevent un-scanned or failed files from accumulating.
-* **Stream-Based Scanning for Memory Efficiency:** For large files, use Node.js streams or mount an Amazon EFS volume to Lambda if file sizes exceed the `/tmp` storage allocation (configurable up to 10GB in AWS Lambda).
+- **Quarantine Bucket Isolation:** Ensure the quarantine bucket has no public access, no CloudFront distributions attached, and IAM permissions that forbid direct user download access.
+- **Auto-Delete Quarantine Files:** Add an S3 Lifecycle policy to automatically expire/delete objects in the quarantine bucket after 24–48 hours to prevent un-scanned or failed files from accumulating.
+- **Stream-Based Scanning for Memory Efficiency:** For large files, use Node.js streams or mount an Amazon EFS volume to Lambda if file sizes exceed the `/tmp` storage allocation (configurable up to 10GB in AWS Lambda).

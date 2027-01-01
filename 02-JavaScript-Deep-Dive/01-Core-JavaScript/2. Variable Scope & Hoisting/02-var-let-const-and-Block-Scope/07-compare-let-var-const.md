@@ -2,7 +2,7 @@
 
 Technically, the code isn't physically moved anywhere. Instead, during the "compile phase" (right before execution), the JavaScript engine scans the code, finds all the declarations, and reserves memory space for them.
 
-However, *how* that memory is handled differs drastically depending on whether you are using a function, `var`, `let`, or `const`.
+However, _how_ that memory is handled differs drastically depending on whether you are using a function, `var`, `let`, or `const`.
 
 Here is a breakdown of how hoisting applies to each.
 
@@ -11,14 +11,13 @@ Here is a breakdown of how hoisting applies to each.
 Standard function declarations are **fully hoisted**. The engine hoists both the function's name and its entire body. This means you can invoke a function in your code lines before you actually write the function out.
 
 ```javascript
-// ✅ Works perfectly! 
-greet("Alice"); 
+// ✅ Works perfectly!
+greet("Alice");
 
 // The declaration is fully hoisted to the top
 function greet(name) {
   console.log(`Hello, ${name}!`);
 }
-
 ```
 
 ## 2. `var` Variables (Hoisted and Initialized to `undefined`)
@@ -29,22 +28,20 @@ If you try to use a `var` before it is declared, the code won't crash, but it wo
 
 ```javascript
 // ⚠️ Does not throw an error, but outputs 'undefined'
-console.log(score); 
+console.log(score);
 
 var score = 100;
 
 // Now it has the value
 console.log(score); // Outputs: 100
-
 ```
 
-*Behind the scenes, JavaScript reads it like this:*
+_Behind the scenes, JavaScript reads it like this:_
 
 ```javascript
 var score = undefined; // Hoisted to the top
 console.log(score);
-score = 100;           // Assignment stays where you wrote it
-
+score = 100; // Assignment stays where you wrote it
 ```
 
 ## 3. `let` and `const` (Hoisted, but in the Temporal Dead Zone)
@@ -55,10 +52,9 @@ However, unlike `var`, the engine does **not** initialize them with `undefined`.
 
 ```javascript
 // 🚨 Throws ReferenceError: Cannot access 'playerName' before initialization
-console.log(playerName); 
+console.log(playerName);
 
 let playerName = "Mario";
-
 ```
 
 ## 4. Function Expressions and Arrow Functions
@@ -70,20 +66,19 @@ This means you **cannot** call an arrow function before you define it, unlike a 
 ```javascript
 // 🚨 Throws TypeError: jump is not a function
 // (Because 'jump' is hoisted as a var, so it equals 'undefined' right now)
-jump(); 
+jump();
 
-var jump = function() {
+var jump = function () {
   console.log("Jumping!");
 };
 
 // 🚨 Throws ReferenceError: Cannot access 'run' before initialization
 // (Because 'run' is hoisted as a const, placing it in the TDZ)
-run(); 
+run();
 
 const run = () => {
   console.log("Running!");
 };
-
 ```
 
 ---
@@ -94,7 +89,7 @@ const run = () => {
 | -------------------- | -------------- | ------------------------------ | -------------------------------- |
 | **`function () {}`** | Yes            | The function body              | **Yes**                          |
 | **`var`**            | Yes            | `undefined`                    | Yes (but returns `undefined`)    |
-| **`let` / `const**`  | Yes            | *Nothing* (Enters TDZ)         | **No** (Throws `ReferenceError`) |
+| **`let` / `const**`  | Yes            | _Nothing_ (Enters TDZ)         | **No** (Throws `ReferenceError`) |
 | **Arrow Functions**  | Yes            | Depends on `var`/`let`/`const` | **No**                           |
 
 ---
@@ -112,7 +107,7 @@ const run = () => {
 
 ---
 
-*********************
+---
 
 # **2.5. Compare **`var`**, **`let`**, and **`const`** – Senior JavaScript Interview Preparation**
 
@@ -239,7 +234,7 @@ However, `const` does not make objects immutable.
 ```js
 const user = {
   name: "Alex",
-  age: 30
+  age: 30,
 };
 
 user.age = 31; // Allowed
@@ -613,7 +608,7 @@ In modern React development, the practical convention is:
 
 ### **Example: React component**
 
-```jsx
+```js
 import { useState } from "react";
 
 function UserProfile() {
@@ -630,9 +625,7 @@ function UserProfile() {
 
   return (
     <div>
-      <button onClick={fetchUsers}>
-        Load Users
-      </button>
+      <button onClick={fetchUsers}>Load Users</button>
 
       <p>Total Users: {userCount}</p>
     </div>
@@ -726,7 +719,7 @@ ReferenceError
 
 10
 
- **Correct**
+**Correct**
 
 var is initialized to undefined during environment setup.
 
@@ -741,7 +734,7 @@ ReferenceError
 
 10
 
- **Correct**
+**Correct**
 
 The let binding is still in TDZ.
 
@@ -749,7 +742,7 @@ The let binding is still in TDZ.
 
 var x = 10;\
 {\
-  let x = 20;\
+ let x = 20;\
 }\
 console.log(x);
 
@@ -759,7 +752,7 @@ ReferenceError
 
 10
 
- **Correct**
+**Correct**
 
 The inner block has a separate lexical binding. The outer x remains 10.
 
@@ -774,7 +767,7 @@ console.log(i);
 
 ReferenceError
 
- **Incorrect**
+**Incorrect**
 
 The var binding is function-scoped or global, not loop-block-scoped.
 
@@ -790,7 +783,7 @@ John
 
 Alex
 
- **Correct**
+**Correct**
 
 Object properties can be modified even when the binding is const.
 

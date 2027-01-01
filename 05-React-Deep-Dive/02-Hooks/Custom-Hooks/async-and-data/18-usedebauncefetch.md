@@ -4,12 +4,12 @@ Here is a custom React hook `useDebouncedFetch` that packages debouncing, `Abort
 
 ## Complete Custom Hook Implementation
 
-```jsx
-import { useState, useRef, useCallback, useEffect } from 'react';
+```js
+import { useState, useRef, useCallback, useEffect } from "react";
 
 /**
  * Custom React hook to execute debounced async fetches with AbortController cancellation.
- * 
+ *
  * @param {Function} fetcherFn - Function returning a promise: (query, { signal }) => Promise
  * @param {number} delay - Debounce delay in milliseconds
  */
@@ -29,7 +29,7 @@ export function useDebouncedFetch(fetcherFn, delay = 300) {
   }, [fetcherFn]);
 
   // Cancel both pending timers and active in-flight network requests
-  const cancel = useCallback((reason = 'Operation cancelled') => {
+  const cancel = useCallback((reason = "Operation cancelled") => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
@@ -45,7 +45,7 @@ export function useDebouncedFetch(fetcherFn, delay = 300) {
   const trigger = useCallback(
     (...args) => {
       // 1. Abort any previous timer and active network request
-      cancel('Cancelled by new debounced invocation');
+      cancel("Cancelled by new debounced invocation");
 
       setLoading(true);
       setError(null);
@@ -69,7 +69,7 @@ export function useDebouncedFetch(fetcherFn, delay = 300) {
             resolve(result);
           } catch (err) {
             // Ignore intentional aborts in component error state
-            if (err.name === 'AbortError') {
+            if (err.name === "AbortError") {
               reject(err);
               return;
             }
@@ -85,46 +85,51 @@ export function useDebouncedFetch(fetcherFn, delay = 300) {
         }, delay);
       });
     },
-    [delay, cancel]
+    [delay, cancel],
   );
 
   // Automatically cancel pending timer/requests when the component unmounts
   useEffect(() => {
     return () => {
-      cancel('Component unmounted');
+      cancel("Component unmounted");
     };
   }, [cancel]);
 
   return { trigger, data, loading, error, cancel };
 }
-
 ```
 
 ---
 
 ## Component Usage Example
 
-```jsx
-import React, { useState } from 'react';
-import { useDebouncedFetch } from './useDebouncedFetch';
+```js
+import React, { useState } from "react";
+import { useDebouncedFetch } from "./useDebouncedFetch";
 
 // API call wrapper accepting { signal }
 const searchUsersApi = async (query, { signal }) => {
   if (!query.trim()) return [];
-  const res = await fetch(`https://jsonplaceholder.typicode.com/users?q=${encodeURIComponent(query)}`, {
-    signal,
-  });
-  if (!res.ok) throw new Error('Failed to fetch users');
+  const res = await fetch(
+    `https://jsonplaceholder.typicode.com/users?q=${encodeURIComponent(query)}`,
+    {
+      signal,
+    },
+  );
+  if (!res.ok) throw new Error("Failed to fetch users");
   return res.json();
 };
 
 export function UserSearchComponent() {
-  const [searchTerm, setSearchTerm] = useState('');
-  
-  const { trigger: searchUsers, data: users, loading, error, cancel } = useDebouncedFetch(
-    searchUsersApi,
-    400
-  );
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const {
+    trigger: searchUsers,
+    data: users,
+    loading,
+    error,
+    cancel,
+  } = useDebouncedFetch(searchUsersApi, 400);
 
   const handleInputChange = (e) => {
     const value = e.target.value;
@@ -134,37 +139,38 @@ export function UserSearchComponent() {
       // Call debounced trigger
       searchUsers(value).catch((err) => {
         // Ignore AbortError in call site if needed
-        if (err.name !== 'AbortError') console.error(err);
+        if (err.name !== "AbortError") console.error(err);
       });
     } else {
-      cancel('Input cleared');
+      cancel("Input cleared");
     }
   };
 
   return (
-    <div style={{ padding: '20px', maxWidth: '400px' }}>
+    <div style={{ padding: "20px", maxWidth: "400px" }}>
       <input
         type="text"
         placeholder="Search users..."
         value={searchTerm}
         onChange={handleInputChange}
-        style={{ width: '100%', padding: '8px', marginBottom: '12px' }}
+        style={{ width: "100%", padding: "8px", marginBottom: "12px" }}
       />
 
       {loading && <p>Loading results...</p>}
-      {error && <p style={{ color: 'red' }}>Error: {error.message}</p>}
+      {error && <p style={{ color: "red" }}>Error: {error.message}</p>}
 
       {users && !loading && (
         <ul>
           {users.map((user) => (
-            <li key={user.id}>{user.name} ({user.email})</li>
+            <li key={user.id}>
+              {user.name} ({user.email})
+            </li>
           ))}
         </ul>
       )}
     </div>
   );
 }
-
 ```
 
 ---
@@ -182,7 +188,7 @@ Here is the fully typed TypeScript version of the `useDebouncedFetch` hook. It u
 ## TypeScript Implementation
 
 ```typescript
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect } from "react";
 
 // Options passed to the fetcher function by the hook
 export interface FetcherOptions {
@@ -211,7 +217,7 @@ export interface UseDebouncedFetchReturn<TData, TArgs extends unknown[]> {
  */
 export function useDebouncedFetch<TData, TArgs extends unknown[]>(
   fetcherFn: FetcherFn<TData, TArgs>,
-  delay: number = 300
+  delay: number = 300,
 ): UseDebouncedFetchReturn<TData, TArgs> {
   const [data, setData] = useState<TData | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -227,7 +233,7 @@ export function useDebouncedFetch<TData, TArgs extends unknown[]>(
   }, [fetcherFn]);
 
   // Cancel active timers and in-flight HTTP requests
-  const cancel = useCallback((reason: string = 'Operation cancelled'): void => {
+  const cancel = useCallback((reason: string = "Operation cancelled"): void => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
@@ -242,7 +248,7 @@ export function useDebouncedFetch<TData, TArgs extends unknown[]>(
   // Main trigger function with fully inferred parameter arguments
   const trigger = useCallback(
     (...args: TArgs): Promise<TData> => {
-      cancel('Cancelled by new debounced invocation');
+      cancel("Cancelled by new debounced invocation");
 
       setLoading(true);
       setError(null);
@@ -266,7 +272,7 @@ export function useDebouncedFetch<TData, TArgs extends unknown[]>(
             const errorInstance =
               err instanceof Error ? err : new Error(String(err));
 
-            if (errorInstance.name === 'AbortError') {
+            if (errorInstance.name === "AbortError") {
               reject(errorInstance);
               return;
             }
@@ -282,19 +288,18 @@ export function useDebouncedFetch<TData, TArgs extends unknown[]>(
         }, delay);
       });
     },
-    [delay, cancel]
+    [delay, cancel],
   );
 
   // Auto-cleanup on component unmount
   useEffect(() => {
     return () => {
-      cancel('Component unmounted');
+      cancel("Component unmounted");
     };
   }, [cancel]);
 
   return { trigger, data, loading, error, cancel };
 }
-
 ```
 
 ---
@@ -303,9 +308,9 @@ export function useDebouncedFetch<TData, TArgs extends unknown[]>(
 
 The hook automatically infers argument types and return data types directly from the API function signature:
 
-```tsx
-import React, { useState, ChangeEvent } from 'react';
-import { useDebouncedFetch, FetcherOptions } from './useDebouncedFetch';
+```js
+import React, { useState, ChangeEvent } from "react";
+import { useDebouncedFetch, FetcherOptions } from "./useDebouncedFetch";
 
 interface User {
   id: number;
@@ -316,21 +321,21 @@ interface User {
 // Fetcher function signature explicitly defines TData (User[]) and TArgs ([string])
 const searchUsersApi = async (
   query: string,
-  options: FetcherOptions
+  options: FetcherOptions,
 ): Promise<User[]> => {
   if (!query.trim()) return [];
 
   const res = await fetch(
     `https://jsonplaceholder.typicode.com/users?q=${encodeURIComponent(query)}`,
-    { signal: options.signal }
+    { signal: options.signal },
   );
 
-  if (!res.ok) throw new Error('Failed to fetch users');
+  if (!res.ok) throw new Error("Failed to fetch users");
   return res.json() as Promise<User[]>;
 };
 
 export function UserSearchTS(): React.JSX.Element {
-  const [searchTerm, setSearchTerm] = useState<string>('');
+  const [searchTerm, setSearchTerm] = useState<string>("");
 
   // TData is automatically inferred as User[], TArgs as [string]
   const {
@@ -348,27 +353,27 @@ export function UserSearchTS(): React.JSX.Element {
     if (value.trim()) {
       // Type safe: TypeScript enforces passing a string here
       searchUsers(value).catch((err: Error) => {
-        if (err.name !== 'AbortError') {
-          console.error('Fetch error:', err.message);
+        if (err.name !== "AbortError") {
+          console.error("Fetch error:", err.message);
         }
       });
     } else {
-      cancel('Input cleared');
+      cancel("Input cleared");
     }
   };
 
   return (
-    <div style={{ padding: '20px', maxWidth: '400px' }}>
+    <div style={{ padding: "20px", maxWidth: "400px" }}>
       <input
         type="text"
         placeholder="Search users..."
         value={searchTerm}
         onChange={handleInputChange}
-        style={{ width: '100%', padding: '8px', marginBottom: '12px' }}
+        style={{ width: "100%", padding: "8px", marginBottom: "12px" }}
       />
 
       {loading && <p>Loading results...</p>}
-      {error && <p style={{ color: 'red' }}>Error: {error.message}</p>}
+      {error && <p style={{ color: "red" }}>Error: {error.message}</p>}
 
       {users && !loading && (
         <ul>
@@ -382,7 +387,6 @@ export function UserSearchTS(): React.JSX.Element {
     </div>
   );
 }
-
 ```
 
 ---
@@ -403,7 +407,7 @@ First, create a lightweight helper hook to delay updating a value until the user
 
 ```typescript
 // useDebounce.ts
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useDebounce<T>(value: T, delay: number = 400): T {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -420,7 +424,6 @@ export function useDebounce<T>(value: T, delay: number = 400): T {
 
   return debouncedValue;
 }
-
 ```
 
 ---
@@ -433,11 +436,11 @@ In your component, pass the **debounced value** directly into `queryKey`. TanSta
 2. Provide a signal via `{ signal }` to automatically abort in-flight requests when a new search starts.
 3. Serve instant cached results if the user types a previously searched phrase.
 
-```tsx
+```js
 // UserSearchQuery.tsx
-import React, { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useDebounce } from './useDebounce';
+import React, { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useDebounce } from "./useDebounce";
 
 interface User {
   id: number;
@@ -446,23 +449,26 @@ interface User {
 }
 
 // Fetcher function receiving the auto-generated AbortSignal
-const fetchUsers = async (searchTerm: string, signal?: AbortSignal): Promise<User[]> => {
+const fetchUsers = async (
+  searchTerm: string,
+  signal?: AbortSignal,
+): Promise<User[]> => {
   if (!searchTerm.trim()) return [];
 
   const response = await fetch(
     `https://jsonplaceholder.typicode.com/users?q=${encodeURIComponent(searchTerm)}`,
-    { signal }
+    { signal },
   );
 
   if (!response.ok) {
-    throw new Error('Failed to fetch search results');
+    throw new Error("Failed to fetch search results");
   }
 
   return response.json();
 };
 
 export function UserSearchQuery() {
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
 
   // 1. Debounce the raw input state (400ms delay)
   const debouncedSearchTerm = useDebounce(searchTerm, 400);
@@ -475,8 +481,8 @@ export function UserSearchQuery() {
     error,
   } = useQuery({
     // Adding debouncedSearchTerm to the queryKey causes the query to execute when it changes
-    queryKey: ['users', debouncedSearchTerm],
-    
+    queryKey: ["users", debouncedSearchTerm],
+
     // TanStack Query automatically passes { signal } into queryFn for request cancellation
     queryFn: ({ signal }) => fetchUsers(debouncedSearchTerm, signal),
 
@@ -489,32 +495,36 @@ export function UserSearchQuery() {
   });
 
   return (
-    <div style={{ padding: '20px', maxWidth: '400px', fontFamily: 'sans-serif' }}>
+    <div
+      style={{ padding: "20px", maxWidth: "400px", fontFamily: "sans-serif" }}
+    >
       <h2>User Search (TanStack Query)</h2>
-      
+
       <input
         type="text"
         placeholder="Search users..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
-        style={{ width: '100%', padding: '10px', boxSizing: 'border-box' }}
+        style={{ width: "100%", padding: "10px", boxSizing: "border-box" }}
       />
 
-      <div style={{ marginTop: '10px', minHeight: '24px' }}>
+      <div style={{ marginTop: "10px", minHeight: "24px" }}>
         {/* Show a subtle background indicator if re-fetching existing query */}
-        {isFetching && <small style={{ color: '#666' }}>Updating results...</small>}
+        {isFetching && (
+          <small style={{ color: "#666" }}>Updating results...</small>
+        )}
       </div>
 
       {isLoading && <p>Loading initial results...</p>}
 
       {error && (
-        <p style={{ color: 'red' }}>
-          Error: {error instanceof Error ? error.message : 'Unknown error'}
+        <p style={{ color: "red" }}>
+          Error: {error instanceof Error ? error.message : "Unknown error"}
         </p>
       )}
 
       {users.length > 0 && (
-        <ul style={{ paddingLeft: '20px' }}>
+        <ul style={{ paddingLeft: "20px" }}>
           {users.map((user) => (
             <li key={user.id}>
               <strong>{user.name}</strong> ({user.email})
@@ -529,7 +539,6 @@ export function UserSearchQuery() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -538,11 +547,11 @@ export function UserSearchQuery() {
 
 Ensure your app root wraps components with `QueryClientProvider`:
 
-```tsx
+```js
 // App.tsx
-import React from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { UserSearchQuery } from './UserSearchQuery';
+import React from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { UserSearchQuery } from "./UserSearchQuery";
 
 const queryClient = new QueryClient();
 
@@ -553,13 +562,12 @@ export default function App() {
     </QueryClientProvider>
   );
 }
-
 ```
 
 ---
 
 ## Why This Pattern Is Efficient
 
-* **Auto Request Cancellation:** If `debouncedSearchTerm` changes while a previous HTTP fetch is in progress, TanStack Query calls `signal.abort()` on the prior fetch automatically.
-* **UI Stability (`placeholderData`):** Using `placeholderData: (previousData) => previousData` keeps the old search results rendered on screen until the new results land, preventing disruptive layout flashes while typing.
-* **Zero Custom Abort Logic:** No manual `useRef` or state updates are needed to handle unmounting or racing promises.
+- **Auto Request Cancellation:** If `debouncedSearchTerm` changes while a previous HTTP fetch is in progress, TanStack Query calls `signal.abort()` on the prior fetch automatically.
+- **UI Stability (`placeholderData`):** Using `placeholderData: (previousData) => previousData` keeps the old search results rendered on screen until the new results land, preventing disruptive layout flashes while typing.
+- **Zero Custom Abort Logic:** No manual `useRef` or state updates are needed to handle unmounting or racing promises.

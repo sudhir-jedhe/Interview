@@ -526,7 +526,7 @@ This is particularly important for frontend interviews.
 
 Problem:
 
-```jsx
+```js
 function Dashboard() {
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -542,7 +542,7 @@ The interval continues after the component unmounts.
 
 Solution:
 
-```jsx
+```js
 function Dashboard() {
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -562,7 +562,7 @@ function Dashboard() {
 
 Problem:
 
-```jsx
+```js
 function WindowTracker() {
   React.useEffect(() => {
     window.addEventListener("resize", handleResize);
@@ -578,7 +578,7 @@ function WindowTracker() {
 
 Solution:
 
-```jsx
+```js
 function WindowTracker() {
   React.useEffect(() => {
     function handleResize() {

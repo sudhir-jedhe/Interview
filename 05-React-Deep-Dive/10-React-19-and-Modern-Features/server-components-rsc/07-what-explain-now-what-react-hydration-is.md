@@ -32,8 +32,8 @@ Think of it like **watering a freeze-dried plant**: the server sends the structu
 
 ### Why Not Just Use Standard `createRoot().render()`?
 
-* **`createRoot(domNode).render(<App/>)`** (Client-Side Rendering): Destroys whatever is inside `domNode` and generates brand-new DOM elements from scratch.
-* **`hydrateRoot(domNode, <App/>)`** (Hydration): Assumes the HTML inside `domNode` is already correct. It preserves the existing DOM nodes and only attaches listeners and internal Fiber state.
+- **`createRoot(domNode).render(<App/>)`** (Client-Side Rendering): Destroys whatever is inside `domNode` and generates brand-new DOM elements from scratch.
+- **`hydrateRoot(domNode, <App/>)`** (Hydration): Assumes the HTML inside `domNode` is already correct. It preserves the existing DOM nodes and only attaches listeners and internal Fiber state.
 
 ---
 
@@ -50,10 +50,10 @@ Client VDOM:  <div>Hello Sudhir</div>
 
 **Common Causes:**
 
-* **Browser-only APIs during render:** Referencing `window`, `localStorage`, or `navigator` during the initial render pass (since these don't exist on the server).
-* **Dates and Timestamps:** Rendering `new Date().toLocaleTimeString()` (the server time/timezone differs from the user's browser).
-* **Invalid HTML Nesting:** Browser HTML parsers auto-correct invalid markup (e.g., `<p><p>nested</p></p>` or `<table><tr>no tbody</tr></table>`), causing the DOM to differ from React's Virtual DOM.
-* **Random IDs:** Calling `Math.random()` during render instead of React's deterministic `useId()`.
+- **Browser-only APIs during render:** Referencing `window`, `localStorage`, or `navigator` during the initial render pass (since these don't exist on the server).
+- **Dates and Timestamps:** Rendering `new Date().toLocaleTimeString()` (the server time/timezone differs from the user's browser).
+- **Invalid HTML Nesting:** Browser HTML parsers auto-correct invalid markup (e.g., `<p><p>nested</p></p>` or `<table><tr>no tbody</tr></table>`), causing the DOM to differ from React's Virtual DOM.
+- **Random IDs:** Calling `Math.random()` during render instead of React's deterministic `useId()`.
 
 ---
 
@@ -62,7 +62,7 @@ Client VDOM:  <div>Hello Sudhir</div>
 **1. Defer Client-Only State to `useEffect**`
 `useEffect` only executes on the client after hydration is complete:
 
-```tsx
+```js
 function ClientGreeting() {
   const [mounted, setMounted] = useState(false);
 
@@ -74,18 +74,16 @@ function ClientGreeting() {
     return <span>Welcome!</span>; // Matches server HTML
   }
 
-  return <span>Welcome, {localStorage.getItem('user_name')}!</span>;
+  return <span>Welcome, {localStorage.getItem("user_name")}!</span>;
 }
-
 ```
 
 **2. Use `suppressHydrationWarning` (For unavoidable mismatches like timestamps)**
 
-```tsx
+```js
 <time dateTime={date.toISOString()} suppressHydrationWarning>
   {date.toLocaleTimeString()}
 </time>
-
 ```
 
 **3. Use `useId()` for Accessible Elements**

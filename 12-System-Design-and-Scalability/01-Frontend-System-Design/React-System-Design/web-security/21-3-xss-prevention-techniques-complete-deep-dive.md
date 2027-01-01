@@ -63,7 +63,7 @@ Never insert user data raw.
 
 React automatically escapes:
 
-```jsx
+```js
 <div>{userInput}</div>
 ```
 
@@ -75,7 +75,7 @@ Safe.
 
 Bad:
 
-```jsx
+```js
 <div
   dangerouslySetInnerHTML={{
     __html: userInput,
@@ -223,7 +223,7 @@ Never bypass:
 
 Bad:
 
-```jsx
+```js
 <a href={userLink}>Click</a>
 ```
 
@@ -323,4 +323,3 @@ Used by:
 - LinkedIn
 
 ---
-

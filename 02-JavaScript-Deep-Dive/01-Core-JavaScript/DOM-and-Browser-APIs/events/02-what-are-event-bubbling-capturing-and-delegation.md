@@ -24,15 +24,13 @@ Event bubbling means when an event occurs on a child element, the event propagat
 ```
 
 ```javascript
-document.getElementById("parent")
-  .addEventListener("click", () => {
-    console.log("Parent clicked");
-  });
+document.getElementById("parent").addEventListener("click", () => {
+  console.log("Parent clicked");
+});
 
-document.getElementById("child")
-  .addEventListener("click", () => {
-    console.log("Child clicked");
-  });
+document.getElementById("child").addEventListener("click", () => {
+  console.log("Child clicked");
+});
 ```
 
 **Output when clicking the button:**
@@ -64,11 +62,10 @@ Event target
 Use `event.stopPropagation()`.
 
 ```javascript
-document.getElementById("child")
-  .addEventListener("click", (event) => {
-    event.stopPropagation();
-    console.log("Child clicked");
-  });
+document.getElementById("child").addEventListener("click", (event) => {
+  event.stopPropagation();
+  console.log("Child clicked");
+});
 ```
 
 Output:
@@ -81,16 +78,18 @@ The event will not continue bubbling to the parent.
 
 **Real-world scenario:** You have a clickable product card containing an Add to Cart button. Clicking Add to Cart should not also trigger navigation to the product details page.
 
-```jsx
+```js
 function ProductCard() {
   return (
     <div onClick={() => console.log("Navigate to product")}>
       <h3>Mobile Phone</h3>
 
-      <button onClick={(event) => {
-        event.stopPropagation();
-        console.log("Added to cart");
-      }}>
+      <button
+        onClick={(event) => {
+          event.stopPropagation();
+          console.log("Added to cart");
+        }}
+      >
         Add to Cart
       </button>
     </div>
@@ -114,15 +113,21 @@ The event travels from the outermost ancestor towards the target element.
 ```
 
 ```javascript
-document.getElementById("parent")
-  .addEventListener("click", () => {
+document.getElementById("parent").addEventListener(
+  "click",
+  () => {
     console.log("Parent clicked");
-  }, true);
+  },
+  true,
+);
 
-document.getElementById("child")
-  .addEventListener("click", () => {
+document.getElementById("child").addEventListener(
+  "click",
+  () => {
     console.log("Child clicked");
-  }, true);
+  },
+  true,
+);
 ```
 
 > **Output:**
@@ -146,7 +151,7 @@ You can also write:
 
 ```javascript
 element.addEventListener("click", handler, {
-  capture: true
+  capture: true,
 });
 ```
 
@@ -185,9 +190,13 @@ const parent = document.getElementById("parent");
 const child = document.getElementById("child");
 
 // Capturing phase
-parent.addEventListener("click", () => {
-  console.log("Parent Capturing");
-}, true);
+parent.addEventListener(
+  "click",
+  () => {
+    console.log("Parent Capturing");
+  },
+  true,
+);
 
 // Target phase
 child.addEventListener("click", () => {
@@ -221,7 +230,7 @@ It works because most DOM events bubble.
 Suppose you have 100 buttons.
 
 ```javascript
-document.querySelectorAll(".item").forEach(button => {
+document.querySelectorAll(".item").forEach((button) => {
   button.addEventListener("click", () => {
     console.log("Button clicked");
   });
@@ -241,14 +250,11 @@ Here, we attach 100 event listeners.
 ```
 
 ```javascript
-document.getElementById("container")
-  .addEventListener("click", (event) => {
-
-    if (event.target.matches(".item")) {
-      console.log(event.target.textContent);
-    }
-
-  });
+document.getElementById("container").addEventListener("click", (event) => {
+  if (event.target.matches(".item")) {
+    console.log(event.target.textContent);
+  }
+});
 ```
 
 Now we have only one event listener on the parent.
@@ -291,13 +297,11 @@ React also supports event propagation through its event system.
 
 ### **React event bubbling**
 
-```jsx
+```js
 function App() {
   return (
     <div onClick={() => console.log("Parent clicked")}>
-      <button onClick={() => console.log("Child clicked")}>
-        Click Me
-      </button>
+      <button onClick={() => console.log("Child clicked")}>Click Me</button>
     </div>
   );
 }
@@ -314,16 +318,14 @@ Parent clicked
 
 React provides `onClickCapture`.
 
-```jsx
+```js
 function App() {
   return (
-    <div onClickCapture={() => console.log("Parent Capture")}
-         onClick={() => console.log("Parent Bubble")}>
-
-      <button onClick={() => console.log("Child Click")}>
-        Click Me
-      </button>
-
+    <div
+      onClickCapture={() => console.log("Parent Capture")}
+      onClick={() => console.log("Parent Bubble")}
+    >
+      <button onClick={() => console.log("Child Click")}>Click Me</button>
     </div>
   );
 }
@@ -339,7 +341,7 @@ Parent Bubble
 
 ### **Stop propagation in React**
 
-```jsx
+```js
 function App() {
   return (
     <div onClick={() => console.log("Parent clicked")}>
@@ -453,7 +455,7 @@ One approach is to attach an event listener to every button.
 ```javascript
 const buttons = document.querySelectorAll(".add-to-cart");
 
-buttons.forEach(button => {
+buttons.forEach((button) => {
   button.addEventListener("click", function () {
     console.log("Product added to cart");
   });
@@ -545,7 +547,8 @@ These two properties are frequently asked in interviews.
 Example:
 
 ```javascript
-document.getElementById("product-list")
+document
+  .getElementById("product-list")
   .addEventListener("click", function (event) {
     console.log(event.target);
     console.log(event.currentTarget);
@@ -563,12 +566,12 @@ If the user clicks a button:
 
 React supports event bubbling, so you can use event delegation at the component level.
 
-```jsx
+```js
 function ProductList() {
   const products = [
     { id: 1, name: "Laptop" },
     { id: 2, name: "Mobile" },
-    { id: 3, name: "Tablet" }
+    { id: 3, name: "Tablet" },
   ];
 
   function handleClick(event) {
@@ -583,7 +586,7 @@ function ProductList() {
 
   return (
     <div onClick={handleClick}>
-      {products.map(product => (
+      {products.map((product) => (
         <button key={product.id} data-id={product.id}>
           {product.name}
         </button>

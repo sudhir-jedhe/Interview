@@ -30,7 +30,7 @@
 
 ✅ Production-ready architecture
 
-***
+---
 
 # Folder Structure
 
@@ -46,11 +46,11 @@ src/
 └── styles.css
 ```
 
-***
+---
 
 # users.js
 
-```jsx
+```js
 export const users = [
   {
     id: 1,
@@ -111,11 +111,11 @@ export const users = [
 ];
 ```
 
-***
+---
 
 # UserCard.jsx
 
-```jsx
+```js
 import React from "react";
 
 const roleColors = {
@@ -134,8 +134,7 @@ function UserCard({ user }) {
       <span
         className="role-badge"
         style={{
-          background:
-            roleColors[user.role],
+          background: roleColors[user.role],
         }}
       >
         {user.role}
@@ -143,24 +142,20 @@ function UserCard({ user }) {
 
       <p>
         Status:
-        {user.active
-          ? " Active"
-          : " Inactive"}
+        {user.active ? " Active" : " Inactive"}
       </p>
     </div>
   );
 }
 
-export default React.memo(
-  UserCard
-);
+export default React.memo(UserCard);
 ```
 
-***
+---
 
 # Filters.jsx
 
-```jsx
+```js
 function Filters({
   search,
   setSearch,
@@ -174,46 +169,21 @@ function Filters({
       <input
         placeholder="Search Name or Email"
         value={search}
-        onChange={(e) =>
-          setSearch(
-            e.target.value
-          )
-        }
+        onChange={(e) => setSearch(e.target.value)}
       />
 
-      <select
-        value={role}
-        onChange={(e) =>
-          setRole(
-            e.target.value
-          )
-        }
-      >
-        <option value="">
-          All Roles
-        </option>
-        <option value="Admin">
-          Admin
-        </option>
-        <option value="Manager">
-          Manager
-        </option>
-        <option value="User">
-          User
-        </option>
+      <select value={role} onChange={(e) => setRole(e.target.value)}>
+        <option value="">All Roles</option>
+        <option value="Admin">Admin</option>
+        <option value="Manager">Manager</option>
+        <option value="User">User</option>
       </select>
 
       <label>
         <input
           type="checkbox"
-          checked={
-            activeOnly
-          }
-          onChange={(e) =>
-            setActiveOnly(
-              e.target.checked
-            )
-          }
+          checked={activeOnly}
+          onChange={(e) => setActiveOnly(e.target.checked)}
         />
         Active Only
       </label>
@@ -224,43 +194,25 @@ function Filters({
 export default Filters;
 ```
 
-***
+---
 
 # Pagination.jsx
 
-```jsx
-function Pagination({
-  page,
-  totalPages,
-  setPage,
-}) {
+```js
+function Pagination({ page, totalPages, setPage }) {
   return (
     <div className="pagination">
-      <button
-        disabled={page === 1}
-        onClick={() =>
-          setPage(
-            (p) => p - 1
-          )
-        }
-      >
+      <button disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
         Previous
       </button>
 
       <span>
-        Page {page} of{" "}
-        {totalPages}
+        Page {page} of {totalPages}
       </span>
 
       <button
-        disabled={
-          page === totalPages
-        }
-        onClick={() =>
-          setPage(
-            (p) => p + 1
-          )
-        }
+        disabled={page === totalPages}
+        onClick={() => setPage((p) => p + 1)}
       >
         Next
       </button>
@@ -271,16 +223,12 @@ function Pagination({
 export default Pagination;
 ```
 
-***
+---
 
 # UsersPage.jsx
 
-```jsx
-import {
-  useMemo,
-  useState,
-  useEffect,
-} from "react";
+```js
+import { useMemo, useState, useEffect } from "react";
 
 import UserCard from "./UserCard";
 import Filters from "./Filters";
@@ -291,19 +239,13 @@ import { users } from "./users";
 const PAGE_SIZE = 3;
 
 export default function UsersPage() {
-  const [search, setSearch] =
-    useState("");
+  const [search, setSearch] = useState("");
 
-  const [role, setRole] =
-    useState("");
+  const [role, setRole] = useState("");
 
-  const [
-    activeOnly,
-    setActiveOnly,
-  ] = useState(false);
+  const [activeOnly, setActiveOnly] = useState(false);
 
-  const [page, setPage] =
-    useState(1);
+  const [page, setPage] = useState(1);
 
   /*
    Reset Page
@@ -311,127 +253,66 @@ export default function UsersPage() {
   */
   useEffect(() => {
     setPage(1);
-  }, [
-    search,
-    role,
-    activeOnly,
-  ]);
+  }, [search, role, activeOnly]);
 
-  const filteredUsers =
-    useMemo(() => {
-      return users.filter(
-        (user) => {
-          const matchesSearch =
-            user.name
-              .toLowerCase()
-              .includes(
-                search.toLowerCase()
-              ) ||
-            user.email
-              .toLowerCase()
-              .includes(
-                search.toLowerCase()
-              );
+  const filteredUsers = useMemo(() => {
+    return users.filter((user) => {
+      const matchesSearch =
+        user.name.toLowerCase().includes(search.toLowerCase()) ||
+        user.email.toLowerCase().includes(search.toLowerCase());
 
-          const matchesRole =
-            !role ||
-            user.role === role;
+      const matchesRole = !role || user.role === role;
 
-          const matchesActive =
-            !activeOnly ||
-            user.active;
+      const matchesActive = !activeOnly || user.active;
 
-          return (
-            matchesSearch &&
-            matchesRole &&
-            matchesActive
-          );
-        }
-      );
-    }, [
-      search,
-      role,
-      activeOnly,
-    ]);
+      return matchesSearch && matchesRole && matchesActive;
+    });
+  }, [search, role, activeOnly]);
 
-  const totalPages =
-    Math.ceil(
-      filteredUsers.length /
-        PAGE_SIZE
-    );
+  const totalPages = Math.ceil(filteredUsers.length / PAGE_SIZE);
 
-  const paginatedUsers =
-    useMemo(() => {
-      const start =
-        (page - 1) *
-        PAGE_SIZE;
+  const paginatedUsers = useMemo(() => {
+    const start = (page - 1) * PAGE_SIZE;
 
-      return filteredUsers.slice(
-        start,
-        start + PAGE_SIZE
-      );
-    }, [
-      filteredUsers,
-      page,
-    ]);
+    return filteredUsers.slice(start, start + PAGE_SIZE);
+  }, [filteredUsers, page]);
 
   return (
     <div>
-      <h1>
-        Users Directory
-      </h1>
+      <h1>Users Directory</h1>
 
       <Filters
         search={search}
         setSearch={setSearch}
         role={role}
         setRole={setRole}
-        activeOnly={
-          activeOnly
-        }
-        setActiveOnly={
-          setActiveOnly
-        }
+        activeOnly={activeOnly}
+        setActiveOnly={setActiveOnly}
       />
 
-      {paginatedUsers.length ===
-      0 ? (
-        <h2>
-          No users found
-        </h2>
+      {paginatedUsers.length === 0 ? (
+        <h2>No users found</h2>
       ) : (
         <div className="users-grid">
-          {paginatedUsers.map(
-            (user) => (
-              <UserCard
-                key={user.id}
-                user={user}
-              />
-            )
-          )}
+          {paginatedUsers.map((user) => (
+            <UserCard key={user.id} user={user} />
+          ))}
         </div>
       )}
 
-      {filteredUsers.length >
-        PAGE_SIZE && (
-        <Pagination
-          page={page}
-          totalPages={
-            totalPages
-          }
-          setPage={setPage}
-        />
+      {filteredUsers.length > PAGE_SIZE && (
+        <Pagination page={page} totalPages={totalPages} setPage={setPage} />
       )}
     </div>
   );
 }
 ```
 
-***
+---
 
 # App.jsx
 
-```jsx
+```js
 import UsersPage from "./UsersPage";
 import "./styles.css";
 
@@ -440,7 +321,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # styles.css
 
@@ -459,14 +340,7 @@ body {
 .users-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      auto-fill,
-      minmax(
-        250px,
-        1fr
-      )
-    );
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 
   gap: 16px;
 }
@@ -497,7 +371,7 @@ button:disabled {
 }
 ```
 
-***
+---
 
 # Time Complexity
 
@@ -519,7 +393,7 @@ O(n)
 O(pageSize)
 ```
 
-***
+---
 
 # Senior-Level Enhancements
 

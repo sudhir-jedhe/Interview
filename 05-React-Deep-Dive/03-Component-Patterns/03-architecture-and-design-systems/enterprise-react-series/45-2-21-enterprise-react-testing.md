@@ -58,13 +58,8 @@ Unit testing verifies a small, isolated piece of application logic.
 Example: calculating annual investment returns.
 
 ```js
-export function calculateReturns(
-  principal,
-  annualRate,
-  years
-) {
-  return principal *
-    Math.pow(1 + annualRate / 100, years);
+export function calculateReturns(principal, annualRate, years) {
+  return principal * Math.pow(1 + annualRate / 100, years);
 }
 ```
 
@@ -157,7 +152,7 @@ Both Jest and Vitest are JavaScript testing frameworks.
 
 Widely used JavaScript testing framework.
 
-[Vitest Logo PNG,  Vector (AI, EPS, CDR, PDF, SVG) - iconLogoVector](https://images.openai.com/static-rsc-4/9fODUnjZ7RBCzbxQyCCIM2GAKXQk3N2VIhfTFla03tODCHG6YASi_5_Rg9Sez4eb6w8boyBEItnwvC641Fwnlf7se_JajREveNF3aYnktq-cj385K4_7kGj4VDen8CNvPvDNm3iUbSWu85vRZgrIJWx-FXtqLrz1enU_8nKOhI4?purpose=inline)
+[Vitest Logo PNG, Vector (AI, EPS, CDR, PDF, SVG) - iconLogoVector](https://images.openai.com/static-rsc-4/9fODUnjZ7RBCzbxQyCCIM2GAKXQk3N2VIhfTFla03tODCHG6YASi_5_Rg9Sez4eb6w8boyBEItnwvC641Fwnlf7se_JajREveNF3aYnktq-cj385K4_7kGj4VDen8CNvPvDNm3iUbSWu85vRZgrIJWx-FXtqLrz1enU_8nKOhI4?purpose=inline)
 
 **Vitest**
 
@@ -227,7 +222,7 @@ Its core philosophy:
 
 Suppose we have an investment form.
 
-```jsx
+```js
 import { useState } from "react";
 
 export function InvestmentForm({ onSubmit }) {
@@ -245,22 +240,16 @@ export function InvestmentForm({ onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <label htmlFor="amount">
-        Investment Amount
-      </label>
+      <label htmlFor="amount">Investment Amount</label>
 
       <input
         id="amount"
         type="number"
         value={amount}
-        onChange={(event) =>
-          setAmount(event.target.value)
-        }
+        onChange={(event) => setAmount(event.target.value)}
       />
 
-      <button type="submit">
-        Invest
-      </button>
+      <button type="submit">Invest</button>
     </form>
   );
 }
@@ -268,7 +257,7 @@ export function InvestmentForm({ onSubmit }) {
 
 ### **B. Testing the component**
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
@@ -279,20 +268,18 @@ describe("InvestmentForm", () => {
     const user = userEvent.setup();
     const handleSubmit = vi.fn();
 
-    render(
-      <InvestmentForm onSubmit={handleSubmit} />
-    );
+    render(<InvestmentForm onSubmit={handleSubmit} />);
 
     const input = screen.getByRole("spinbutton", {
-      name: /investment amount/i
+      name: /investment amount/i,
     });
 
     await user.type(input, "5000");
 
     await user.click(
       screen.getByRole("button", {
-        name: /invest/i
-      })
+        name: /invest/i,
+      }),
     );
 
     expect(handleSubmit).toHaveBeenCalledWith(5000);
@@ -383,7 +370,7 @@ We can mock API responses and verify how the application behaves.
 
 Consider this component:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 import { getInvestments } from "./investmentService";
 
@@ -431,9 +418,7 @@ export function InvestmentList() {
   return (
     <ul>
       {investments.map((investment) => (
-        <li key={investment.id}>
-          {investment.name}
-        </li>
+        <li key={investment.id}>{investment.name}</li>
       ))}
     </ul>
   );
@@ -442,62 +427,52 @@ export function InvestmentList() {
 
 Test the successful API response:
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { getInvestments } from "./investmentService";
 import { InvestmentList } from "./InvestmentList";
 
 vi.mock("./investmentService", () => ({
-  getInvestments: vi.fn()
+  getInvestments: vi.fn(),
 }));
 
 describe("InvestmentList", () => {
   it("displays investments returned by API", async () => {
     getInvestments.mockResolvedValue([
       { id: 1, name: "PPF" },
-      { id: 2, name: "Mutual Fund" }
+      { id: 2, name: "Mutual Fund" },
     ]);
 
     render(<InvestmentList />);
 
-    expect(
-      screen.getByText("Loading investments...")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Loading investments...")).toBeInTheDocument();
 
-    expect(
-      await screen.findByText("PPF")
-    ).toBeInTheDocument();
+    expect(await screen.findByText("PPF")).toBeInTheDocument();
 
-    expect(
-      screen.getByText("Mutual Fund")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Mutual Fund")).toBeInTheDocument();
   });
 });
 ```
 
 We can also test empty and error responses:
 
-```jsx
+```js
 it("displays an empty state", async () => {
   getInvestments.mockResolvedValue([]);
 
   render(<InvestmentList />);
 
-  expect(
-    await screen.findByText("No investments found")
-  ).toBeInTheDocument();
+  expect(await screen.findByText("No investments found")).toBeInTheDocument();
 });
 
 it("displays an error message", async () => {
-  getInvestments.mockRejectedValue(
-    new Error("Network error")
-  );
+  getInvestments.mockRejectedValue(new Error("Network error"));
 
   render(<InvestmentList />);
 
   expect(
-    await screen.findByText("Unable to load investments")
+    await screen.findByText("Unable to load investments"),
   ).toBeInTheDocument();
 });
 ```
@@ -556,15 +531,15 @@ export const handlers = [
       {
         id: 1,
         name: "PPF",
-        amount: 10000
+        amount: 10000,
       },
       {
         id: 2,
         name: "Mutual Fund",
-        amount: 5000
-      }
+        amount: 5000,
+      },
     ]);
-  })
+  }),
 ];
 ```
 
@@ -590,7 +565,7 @@ import { server } from "../mocks/server";
 
 beforeAll(() => {
   server.listen({
-    onUnhandledRequest: "error"
+    onUnhandledRequest: "error",
   });
 });
 
@@ -615,14 +590,14 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: "./src/test/setup.js",
-    globals: true
-  }
+    globals: true,
+  },
 });
 ```
 
 Now write an integration test:
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import { it, expect } from "vitest";
 import { InvestmentList } from "./InvestmentList";
@@ -630,13 +605,9 @@ import { InvestmentList } from "./InvestmentList";
 it("loads investment data from the mocked API", async () => {
   render(<InvestmentList />);
 
-  expect(
-    await screen.findByText("PPF")
-  ).toBeInTheDocument();
+  expect(await screen.findByText("PPF")).toBeInTheDocument();
 
-  expect(
-    screen.getByText("Mutual Fund")
-  ).toBeInTheDocument();
+  expect(screen.getByText("Mutual Fund")).toBeInTheDocument();
 });
 ```
 
@@ -644,7 +615,7 @@ it("loads investment data from the mocked API", async () => {
 
 We can override a handler for an individual test:
 
-```jsx
+```js
 import { http, HttpResponse } from "msw";
 import { server } from "../mocks/server";
 
@@ -653,15 +624,15 @@ it("handles a server error", async () => {
     http.get("/api/investments", () => {
       return HttpResponse.json(
         { message: "Internal server error" },
-        { status: 500 }
+        { status: 500 },
       );
-    })
+    }),
   );
 
   render(<InvestmentList />);
 
   expect(
-    await screen.findByText("Unable to load investments")
+    await screen.findByText("Unable to load investments"),
   ).toBeInTheDocument();
 });
 ```
@@ -693,21 +664,15 @@ Testing asynchronous behavior requires waiting for the expected UI state.
 
 ### **Example: API loading state**
 
-```jsx
+```js
 it("shows loading and then displays data", async () => {
   render(<InvestmentList />);
 
-  expect(
-    screen.getByText("Loading investments...")
-  ).toBeInTheDocument();
+  expect(screen.getByText("Loading investments...")).toBeInTheDocument();
 
-  expect(
-    await screen.findByText("PPF")
-  ).toBeInTheDocument();
+  expect(await screen.findByText("PPF")).toBeInTheDocument();
 
-  expect(
-    screen.queryByText("Loading investments...")
-  ).not.toBeInTheDocument();
+  expect(screen.queryByText("Loading investments...")).not.toBeInTheDocument();
 });
 ```
 
@@ -796,38 +761,31 @@ A common solution is to create a reusable custom render function.
 
 ### **Example: custom render with providers**
 
-```jsx
+```js
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 function AllProviders({ children }) {
   return (
-    <MemoryRouter initialEntries={["/dashboard"]}>
-      {children}
-    </MemoryRouter>
+    <MemoryRouter initialEntries={["/dashboard"]}>{children}</MemoryRouter>
   );
 }
 
-export function renderWithProviders(
-  ui,
-  options = {}
-) {
+export function renderWithProviders(ui, options = {}) {
   return render(ui, {
     wrapper: AllProviders,
-    ...options
+    ...options,
   });
 }
 ```
 
 Now use:
 
-```jsx
+```js
 it("renders the dashboard", () => {
   renderWithProviders(<Dashboard />);
 
-  expect(
-    screen.getByText("Dashboard")
-  ).toBeInTheDocument();
+  expect(screen.getByText("Dashboard")).toBeInTheDocument();
 });
 ```
 
@@ -875,19 +833,19 @@ test("user can view investment dashboard", async ({ page }) => {
 
   await page.getByLabel("Password").fill("test-password");
 
-  await page.getByRole("button", {
-    name: "Login"
-  }).click();
+  await page
+    .getByRole("button", {
+      name: "Login",
+    })
+    .click();
 
   await expect(
     page.getByRole("heading", {
-      name: "Investment Dashboard"
-    })
+      name: "Investment Dashboard",
+    }),
   ).toBeVisible();
 
-  await expect(
-    page.getByText("Total Investment")
-  ).toBeVisible();
+  await expect(page.getByText("Total Investment")).toBeVisible();
 });
 ```
 
@@ -900,20 +858,15 @@ describe("Investment Dashboard", () => {
   it("allows a user to log in", () => {
     cy.visit("/login");
 
-    cy.get('[name="email"]')
-      .type("test@example.com");
+    cy.get('[name="email"]').type("test@example.com");
 
-    cy.get('[name="password"]')
-      .type("test-password");
+    cy.get('[name="password"]').type("test-password");
 
-    cy.contains("button", "Login")
-      .click();
+    cy.contains("button", "Login").click();
 
-    cy.contains("Investment Dashboard")
-      .should("be.visible");
+    cy.contains("Investment Dashboard").should("be.visible");
 
-    cy.contains("Total Investment")
-      .should("be.visible");
+    cy.contains("Total Investment").should("be.visible");
   });
 });
 ```
@@ -928,17 +881,13 @@ test("displays mocked investment data", async ({ page }) => {
     await route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify([
-        { id: 1, name: "PPF", amount: 10000 }
-      ])
+      body: JSON.stringify([{ id: 1, name: "PPF", amount: 10000 }]),
     });
   });
 
   await page.goto("/investments");
 
-  await expect(
-    page.getByText("PPF")
-  ).toBeVisible();
+  await expect(page.getByText("PPF")).toBeVisible();
 });
 ```
 
@@ -1009,11 +958,7 @@ Initially, the test fails because `validateInvestment` does not exist.
 
 ```js
 export function validateInvestment(amount) {
-  return (
-    typeof amount === "number" &&
-    Number.isFinite(amount) &&
-    amount > 0
-  );
+  return typeof amount === "number" && Number.isFinite(amount) && amount > 0;
 }
 ```
 
@@ -1061,10 +1006,10 @@ Example:
 ```js
 export function calculateDiscount(amount, isPremium) {
   if (isPremium) {
-    return amount * 0.20;
+    return amount * 0.2;
   }
 
-  return amount * 0.10;
+  return amount * 0.1;
 }
 ```
 
@@ -1319,7 +1264,7 @@ function useCounter() {
 
   return {
     count,
-    increment: () => setCount((value) => value + 1)
+    increment: () => setCount((value) => value + 1),
   };
 }
 
@@ -1481,4 +1426,3 @@ Only testing the login button callback
 **Incorrect – E2E testing with Playwright or Cypress**
 
 An E2E test verifies the complete browser workflow, including navigation and visible outcomes.
-

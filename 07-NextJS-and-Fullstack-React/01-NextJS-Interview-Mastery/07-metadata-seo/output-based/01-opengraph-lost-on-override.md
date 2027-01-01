@@ -1,14 +1,14 @@
 ## Why is the site name missing from this blog post's share preview?
 
-```jsx
+```js
 // app/layout.jsx
 export const metadata = {
-  title: { default: 'Acme Blog', template: '%s | Acme Blog' },
+  title: { default: "Acme Blog", template: "%s | Acme Blog" },
   openGraph: {
-    siteName: 'Acme Blog',
-    images: ['/default-og.png'],
-    locale: 'en_US',
-    type: 'website',
+    siteName: "Acme Blog",
+    images: ["/default-og.png"],
+    locale: "en_US",
+    type: "website",
   },
 };
 
@@ -36,7 +36,7 @@ layout's `openGraph` object rather than merging with it field by field —
 `openGraph`.
 
 **Why:** Top-level metadata keys (`title`, `description`, `openGraph` itself
-as a key) shallow-merge with the parent's values, but *within* `openGraph`,
+as a key) shallow-merge with the parent's values, but _within_ `openGraph`,
 redefining the object at a deeper segment replaces it wholesale — it isn't
 deep-merged. This is one of the most common real-world broken-share-preview
 bugs. The fix is to explicitly re-specify every OG field the page still

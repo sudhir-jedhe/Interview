@@ -46,12 +46,12 @@ class Observable {
       },
       unsubscribe() {
         this.unsubscribed = true;
-      }
+      },
     };
-    
+
     // Execute the setup function (producer logic)
     this._setup(subscriberWrapper);
-    
+
     return subscriberWrapper; // Return a wrapper that allows unsubscription
   }
 }
@@ -61,7 +61,7 @@ class Observable {
 const observer = {
   next: (value) => console.log("Received value:", value),
   error: (err) => console.log("Received error:", err),
-  complete: () => console.log("No more values.")
+  complete: () => console.log("No more values."),
 };
 
 const observable = new Observable((subscriber) => {
@@ -76,7 +76,7 @@ const observable = new Observable((subscriber) => {
 
 // Subscribing to the observable
 const subscription = observable.subscribe(observer);
-// Expected output: 
+// Expected output:
 // Received value: 1
 // Received value: 2
 // (after 100ms)
@@ -112,11 +112,11 @@ const observable = new Observable((subscriber) => {
 const values = [];
 const observer = {
   next: (value) => values.push(value),
-  complete: () => console.log("Stream completed.")
+  complete: () => console.log("Stream completed."),
 };
 
 observable.subscribe(observer);
-console.log(values);  // Expected output: [1, 2, 3] (after 100ms)
+console.log(values); // Expected output: [1, 2, 3] (after 100ms)
 ```
 
 #### 2. **Error Notification**
@@ -135,8 +135,8 @@ const observer = {
 };
 
 observable.subscribe(observer);
-console.log(values);  // Expected output: [1]
-console.log(errors);  // Expected output: ["An error occurred"]
+console.log(values); // Expected output: [1]
+console.log(errors); // Expected output: ["An error occurred"]
 ```
 
 #### 3. **Unsubscribing**
@@ -154,17 +154,17 @@ const observable = new Observable((subscriber) => {
 const values = [];
 const observer = {
   next: (value) => values.push(value),
-  complete: () => console.log("Stream completed.")
+  complete: () => console.log("Stream completed."),
 };
 
 const subscription = observable.subscribe(observer);
 
 setTimeout(() => {
-  subscription.unsubscribe();  // Unsubscribe after 50ms
+  subscription.unsubscribe(); // Unsubscribe after 50ms
 }, 50);
 
 setTimeout(() => {
-  console.log(values);  // Expected output: [1, 2]
+  console.log(values); // Expected output: [1, 2]
 }, 200);
 ```
 
@@ -185,20 +185,20 @@ const values2 = [];
 
 const observer1 = {
   next: (value) => values1.push(value),
-  complete: () => console.log("Subscriber 1 completed.")
+  complete: () => console.log("Subscriber 1 completed."),
 };
 
 const observer2 = {
   next: (value) => values2.push(value),
-  complete: () => console.log("Subscriber 2 completed.")
+  complete: () => console.log("Subscriber 2 completed."),
 };
 
 observable.subscribe(observer1);
 observable.subscribe(observer2);
 
 setTimeout(() => {
-  console.log(values1);  // Expected output: [1, 2, 3]
-  console.log(values2);  // Expected output: [1, 2, 3]
+  console.log(values1); // Expected output: [1, 2, 3]
+  console.log(values2); // Expected output: [1, 2, 3]
 }, 200);
 ```
 
@@ -211,7 +211,7 @@ setTimeout(() => {
 
 This implementation should cover most basic observable functionality.
 
-**********************
+---
 
 # **Observable in JavaScript – Complete Explanation and Improved Implementation**
 
@@ -301,7 +301,7 @@ class Observable {
         ? {
             next: observerOrNext,
             error,
-            complete
+            complete,
           }
         : observerOrNext || {};
 
@@ -320,13 +320,10 @@ class Observable {
 
         if (typeof teardown === "function") {
           teardown();
-        } else if (
-          teardown &&
-          typeof teardown.unsubscribe === "function"
-        ) {
+        } else if (teardown && typeof teardown.unsubscribe === "function") {
           teardown.unsubscribe();
         }
-      }
+      },
     };
 
     const subscriber = {
@@ -375,7 +372,7 @@ class Observable {
         } finally {
           runTeardown();
         }
-      }
+      },
     };
 
     function runTeardown() {
@@ -428,16 +425,16 @@ const observer =
 Supports both subscription styles:
 
 ```javascript
-observable.subscribe(value => console.log(value));
+observable.subscribe((value) => console.log(value));
 ```
 
 And:
 
 ```javascript
 observable.subscribe({
-  next: value => console.log(value),
-  error: err => console.error(err),
-  complete: () => console.log("Completed")
+  next: (value) => console.log(value),
+  error: (err) => console.error(err),
+  complete: () => console.log("Completed"),
 });
 ```
 
@@ -479,8 +476,8 @@ const observable = new Observable((subscriber) => {
 });
 
 observable.subscribe({
-  next: value => console.log("Value:", value),
-  complete: () => console.log("Stream completed")
+  next: (value) => console.log("Value:", value),
+  complete: () => console.log("Stream completed"),
 });
 ```
 
@@ -506,9 +503,9 @@ const observable = new Observable((subscriber) => {
 });
 
 observable.subscribe({
-  next: value => console.log(value),
-  error: err => console.log("Error:", err),
-  complete: () => console.log("Completed")
+  next: (value) => console.log(value),
+  error: (err) => console.log("Error:", err),
+  complete: () => console.log("Completed"),
 });
 ```
 
@@ -539,7 +536,7 @@ const observable = new Observable((subscriber) => {
 });
 
 const subscription = observable.subscribe({
-  next: value => console.log("Value:", value)
+  next: (value) => console.log("Value:", value),
 });
 
 setTimeout(() => {
@@ -576,13 +573,13 @@ const observable = new Observable((subscriber) => {
 });
 
 observable.subscribe({
-  next: value => console.log("Subscriber 1:", value),
-  complete: () => console.log("Subscriber 1 completed")
+  next: (value) => console.log("Subscriber 1:", value),
+  complete: () => console.log("Subscriber 1 completed"),
 });
 
 observable.subscribe({
-  next: value => console.log("Subscriber 2:", value),
-  complete: () => console.log("Subscriber 2 completed")
+  next: (value) => console.log("Subscriber 2:", value),
+  complete: () => console.log("Subscriber 2 completed"),
 });
 ```
 
@@ -622,6 +619,7 @@ This is an important senior-level interview topic.
   [The temperature of an observable: hot and cold Observable | by Engineermakarimi | Medium](https://images.openai.com/static-rsc-4/wsCNPDpyDPSlEb93TM9P4R-XAqDfx8aEUcpSRIK8keaZYZ2wNgnBWN_bsRbYMC6MUmAvkRJA7qR6fCW32bITfhB2QOYsKkHzSigQnamUhx-4BHzqGXEW0k7Kk_24F6gpOt4tf2ehHn_q3yG5yIdT1zaU9et-q44AFCMwd0qi_fo?purpose=inline)
 
   [medium.com](https://medium.com/%40engineermakarimi/the-temperature-of-an-observable-hot-and-cold-observable-142df2572cbc?utm_source=chatgpt.com)
+
 - Multiple subscribers share one producer.
 - Subscribers may receive only values emitted after they subscribe.
 - Example: shared WebSocket connection or mouse events.
@@ -645,10 +643,10 @@ Example:
 // Promise
 const promise = fetch("/api/users");
 
-promise.then(response => console.log(response));
+promise.then((response) => console.log(response));
 
 // Observable (RxJS)
-const subscription = interval(1000).subscribe(value => {
+const subscription = interval(1000).subscribe((value) => {
   console.log(value);
 });
 
@@ -793,7 +791,7 @@ const promise = new Promise((resolve) => {
   resolve(100);
 });
 
-promise.then(value => console.log(value));
+promise.then((value) => console.log(value));
 ```
 
 **Observable example (using our custom Observable):**
@@ -810,7 +808,7 @@ const observable = new Observable((subscriber) => {
 console.log("Before subscription");
 
 observable.subscribe({
-  next: value => console.log(value)
+  next: (value) => console.log(value),
 });
 ```
 
@@ -846,8 +844,8 @@ const observable = new Observable((subscriber) => {
   subscriber.complete();
 });
 
-observable.subscribe(value => console.log("Subscriber 1:", value));
-observable.subscribe(value => console.log("Subscriber 2:", value));
+observable.subscribe((value) => console.log("Subscriber 1:", value));
+observable.subscribe((value) => console.log("Subscriber 2:", value));
 ```
 
 Possible output:
@@ -878,24 +876,24 @@ function createHotObservable() {
       return {
         unsubscribe() {
           observers.delete(observer);
-        }
+        },
       };
     },
 
     emit(value) {
-      observers.forEach(observer => observer.next(value));
-    }
+      observers.forEach((observer) => observer.next(value));
+    },
   };
 }
 
 const hot = createHotObservable();
 
 hot.subscribe({
-  next: value => console.log("Subscriber 1:", value)
+  next: (value) => console.log("Subscriber 1:", value),
 });
 
 hot.subscribe({
-  next: value => console.log("Subscriber 2:", value)
+  next: (value) => console.log("Subscriber 2:", value),
 });
 
 hot.emit(100);
@@ -949,7 +947,7 @@ const observable = new Observable((subscriber) => {
 });
 
 const subscription = observable.subscribe({
-  next: value => console.log(value)
+  next: (value) => console.log(value),
 });
 
 setTimeout(() => {
@@ -996,8 +994,8 @@ const observable = new Observable((subscriber) => {
 });
 
 observable.subscribe({
-  next: value => console.log("Value:", value),
-  complete: () => console.log("Completed")
+  next: (value) => console.log("Value:", value),
+  complete: () => console.log("Completed"),
 });
 ```
 
@@ -1037,9 +1035,9 @@ const observable = new Observable((subscriber) => {
 });
 
 observable.subscribe({
-  next: value => console.log("Value:", value),
-  error: err => console.log("Error:", err),
-  complete: () => console.log("Completed")
+  next: (value) => console.log("Value:", value),
+  error: (err) => console.log("Error:", err),
+  complete: () => console.log("Completed"),
 });
 ```
 
@@ -1069,11 +1067,11 @@ const observable = new Observable((subscriber) => {
   subscriber.complete();
 });
 
-observable.subscribe(value => {
+observable.subscribe((value) => {
   console.log("Subscriber 1:", value);
 });
 
-observable.subscribe(value => {
+observable.subscribe((value) => {
   console.log("Subscriber 2:", value);
 });
 ```
@@ -1129,14 +1127,14 @@ class Subject {
     return {
       unsubscribe: () => {
         this.observers.delete(observer);
-      }
+      },
     };
   }
 
   next(value) {
     if (this.closed) return;
 
-    this.observers.forEach(observer => {
+    this.observers.forEach((observer) => {
       observer.next?.(value);
     });
   }
@@ -1146,7 +1144,7 @@ class Subject {
 
     this.closed = true;
 
-    this.observers.forEach(observer => {
+    this.observers.forEach((observer) => {
       observer.complete?.();
     });
 
@@ -1156,8 +1154,8 @@ class Subject {
 
 const shared = new Subject();
 
-shared.subscribe(value => console.log("Component A:", value));
-shared.subscribe(value => console.log("Component B:", value));
+shared.subscribe((value) => console.log("Component A:", value));
+shared.subscribe((value) => console.log("Component B:", value));
 
 shared.next(100);
 shared.next(200);
@@ -1180,9 +1178,7 @@ In RxJS, you can share a cold Observable using:
 ```javascript
 import { interval, share } from "rxjs";
 
-const sharedObservable = interval(1000).pipe(
-  share()
-);
+const sharedObservable = interval(1000).pipe(share());
 
 const sub1 = sharedObservable.subscribe(console.log);
 const sub2 = sharedObservable.subscribe(console.log);
@@ -1215,8 +1211,8 @@ const observable = new Observable((subscriber) => {
 });
 
 const subscription = observable.subscribe({
-  next: value => console.log(value),
-  complete: () => console.log("Completed")
+  next: (value) => console.log(value),
+  complete: () => console.log("Completed"),
 });
 
 subscription.unsubscribe();
@@ -1245,8 +1241,8 @@ These operators transform and select values emitted by an Observable.
 
 ```javascript
 function map(transform) {
-  return source =>
-    new Observable(subscriber => {
+  return (source) =>
+    new Observable((subscriber) => {
       const subscription = source.subscribe({
         next(value) {
           try {
@@ -1262,7 +1258,7 @@ function map(transform) {
 
         complete() {
           subscriber.complete();
-        }
+        },
       });
 
       return () => subscription.unsubscribe();
@@ -1274,8 +1270,8 @@ function map(transform) {
 
 ```javascript
 function filter(predicate) {
-  return source =>
-    new Observable(subscriber => {
+  return (source) =>
+    new Observable((subscriber) => {
       const subscription = source.subscribe({
         next(value) {
           try {
@@ -1293,7 +1289,7 @@ function filter(predicate) {
 
         complete() {
           subscriber.complete();
-        }
+        },
       });
 
       return () => subscription.unsubscribe();
@@ -1304,8 +1300,8 @@ function filter(predicate) {
 ### **Usage**
 
 ```javascript
-const numbers = new Observable(subscriber => {
-  [1, 2, 3, 4, 5].forEach(value => {
+const numbers = new Observable((subscriber) => {
+  [1, 2, 3, 4, 5].forEach((value) => {
     subscriber.next(value);
   });
 
@@ -1314,12 +1310,12 @@ const numbers = new Observable(subscriber => {
 
 numbers
   .pipe(
-    filter(value => value % 2 === 0),
-    map(value => value * 10)
+    filter((value) => value % 2 === 0),
+    map((value) => value * 10),
   )
   .subscribe({
-    next: value => console.log(value),
-    complete: () => console.log("Completed")
+    next: (value) => console.log(value),
+    complete: () => console.log("Completed"),
   });
 ```
 
@@ -1356,10 +1352,7 @@ class Observable {
   // Keep the constructor and subscribe implementation.
 
   pipe(...operators) {
-    return operators.reduce(
-      (source, operator) => operator(source),
-      this
-    );
+    return operators.reduce((source, operator) => operator(source), this);
   }
 }
 ```
@@ -1393,8 +1386,8 @@ Only the latest request should produce results.
 
 ```javascript
 function switchMap(project) {
-  return source =>
-    new Observable(subscriber => {
+  return (source) =>
+    new Observable((subscriber) => {
       let innerSubscription = null;
       let sourceCompleted = false;
 
@@ -1412,9 +1405,9 @@ function switchMap(project) {
           }
 
           innerSubscription = innerObservable.subscribe({
-            next: result => subscriber.next(result),
+            next: (result) => subscriber.next(result),
 
-            error: error => subscriber.error(error),
+            error: (error) => subscriber.error(error),
 
             complete() {
               innerSubscription = null;
@@ -1422,7 +1415,7 @@ function switchMap(project) {
               if (sourceCompleted) {
                 subscriber.complete();
               }
-            }
+            },
           });
         },
 
@@ -1436,7 +1429,7 @@ function switchMap(project) {
           if (!innerSubscription) {
             subscriber.complete();
           }
-        }
+        },
       });
 
       return () => {
@@ -1455,24 +1448,24 @@ For a fetch-based Observable:
 
 ```javascript
 function fetchObservable(url) {
-  return new Observable(subscriber => {
+  return new Observable((subscriber) => {
     const controller = new AbortController();
 
     fetch(url, {
-      signal: controller.signal
+      signal: controller.signal,
     })
-      .then(response => {
+      .then((response) => {
         if (!response.ok) {
           throw new Error(`HTTP error: ${response.status}`);
         }
 
         return response.json();
       })
-      .then(data => {
+      .then((data) => {
         subscriber.next(data);
         subscriber.complete();
       })
-      .catch(error => {
+      .catch((error) => {
         if (error.name !== "AbortError") {
           subscriber.error(error);
         }
@@ -1509,7 +1502,7 @@ Now when `switchMap()` unsubscribes the previous inner Observable, its teardown 
 Example:
 
 ```javascript
-const observable = new Observable(subscriber => {
+const observable = new Observable((subscriber) => {
   subscriber.next(10);
   subscriber.next(20);
   subscriber.complete();
@@ -1526,7 +1519,7 @@ observable.subscribe({
 
   error(error) {
     console.log("Error:", error.message);
-  }
+  },
 });
 ```
 
@@ -1603,14 +1596,14 @@ class Subject {
     return {
       unsubscribe: () => {
         this.observers.delete(observer);
-      }
+      },
     };
   }
 
   next(value) {
     if (this.closed) return;
 
-    [...this.observers].forEach(observer => {
+    [...this.observers].forEach((observer) => {
       observer.next?.(value);
     });
   }
@@ -1622,7 +1615,7 @@ class Subject {
     this.hasError = true;
     this.thrownError = error;
 
-    [...this.observers].forEach(observer => {
+    [...this.observers].forEach((observer) => {
       observer.error?.(error);
     });
 
@@ -1634,7 +1627,7 @@ class Subject {
 
     this.closed = true;
 
-    [...this.observers].forEach(observer => {
+    [...this.observers].forEach((observer) => {
       observer.complete?.();
     });
 
@@ -1650,12 +1643,12 @@ const subject = new Subject();
 
 // Subscriber 1
 subject.subscribe({
-  next: value => console.log("Component A:", value)
+  next: (value) => console.log("Component A:", value),
 });
 
 // Subscriber 2
 subject.subscribe({
-  next: value => console.log("Component B:", value)
+  next: (value) => console.log("Component B:", value),
 });
 
 // Subject emits values
@@ -1773,7 +1766,7 @@ import {
   switchMap,
   catchError,
   of,
-  from
+  from,
 } from "rxjs";
 
 const searchSubject = new Subject();
@@ -1783,25 +1776,26 @@ const searchSubscription = searchSubject
     debounceTime(300),
     distinctUntilChanged(),
 
-    switchMap(searchText =>
+    switchMap((searchText) =>
       from(
-        fetch(`/api/products?search=${encodeURIComponent(searchText)}`)
-          .then(response => {
+        fetch(`/api/products?search=${encodeURIComponent(searchText)}`).then(
+          (response) => {
             if (!response.ok) {
               throw new Error("Search request failed");
             }
 
             return response.json();
-          })
+          },
+        ),
       ).pipe(
-        catchError(error => {
+        catchError((error) => {
           console.error(error);
           return of([]);
-        })
-      )
-    )
+        }),
+      ),
+    ),
   )
-  .subscribe(results => {
+  .subscribe((results) => {
     console.log("Latest results:", results);
   });
 
@@ -1828,31 +1822,27 @@ For actual HTTP cancellation, use `AbortController`:
 
 ```javascript
 import { Observable, Subject } from "rxjs";
-import {
-  debounceTime,
-  distinctUntilChanged,
-  switchMap
-} from "rxjs";
+import { debounceTime, distinctUntilChanged, switchMap } from "rxjs";
 
 function searchProducts(searchText) {
-  return new Observable(subscriber => {
+  return new Observable((subscriber) => {
     const controller = new AbortController();
 
     fetch(`/api/products?search=${encodeURIComponent(searchText)}`, {
-      signal: controller.signal
+      signal: controller.signal,
     })
-      .then(response => {
+      .then((response) => {
         if (!response.ok) {
           throw new Error("Request failed");
         }
 
         return response.json();
       })
-      .then(data => {
+      .then((data) => {
         subscriber.next(data);
         subscriber.complete();
       })
-      .catch(error => {
+      .catch((error) => {
         if (error.name !== "AbortError") {
           subscriber.error(error);
         }
@@ -1865,14 +1855,10 @@ function searchProducts(searchText) {
 const search$ = new Subject();
 
 const subscription = search$
-  .pipe(
-    debounceTime(300),
-    distinctUntilChanged(),
-    switchMap(searchProducts)
-  )
+  .pipe(debounceTime(300), distinctUntilChanged(), switchMap(searchProducts))
   .subscribe({
-    next: results => console.log(results),
-    error: error => console.error(error)
+    next: (results) => console.log(results),
+    error: (error) => console.error(error),
   });
 ```
 
@@ -1910,16 +1896,14 @@ import { share } from "rxjs";
 
 const socket$ = webSocket("wss://example.com/updates");
 
-const sharedSocket$ = socket$.pipe(
-  share()
-);
+const sharedSocket$ = socket$.pipe(share());
 ```
 
 Now multiple components subscribe to the same shared stream.
 
 ### **React component example**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function useWebSocketData() {
@@ -1927,8 +1911,8 @@ function useWebSocketData() {
 
   useEffect(() => {
     const subscription = sharedSocket$.subscribe({
-      next: value => setData(value),
-      error: error => console.error(error)
+      next: (value) => setData(value),
+      error: (error) => console.error(error),
     });
 
     return () => {
@@ -2000,13 +1984,9 @@ Updating React state for every event can cause excessive rendering.
 ```javascript
 import { auditTime } from "rxjs";
 
-const subscription = stockPrice$
-  .pipe(
-    auditTime(100)
-  )
-  .subscribe(price => {
-    setStockPrice(price);
-  });
+const subscription = stockPrice$.pipe(auditTime(100)).subscribe((price) => {
+  setStockPrice(price);
+});
 ```
 
 This emits the latest value from each 100 ms window.
@@ -2018,13 +1998,9 @@ Instead of updating React approximately 10,000 times per second, the UI updates 
 ```javascript
 import { sampleTime } from "rxjs";
 
-const subscription = stockPrice$
-  .pipe(
-    sampleTime(100)
-  )
-  .subscribe(price => {
-    setStockPrice(price);
-  });
+const subscription = stockPrice$.pipe(sampleTime(100)).subscribe((price) => {
+  setStockPrice(price);
+});
 ```
 
 This samples the latest available value at regular intervals.
@@ -2039,13 +2015,10 @@ import { bufferTime, filter } from "rxjs";
 const subscription = stockPrice$
   .pipe(
     bufferTime(100),
-    filter(batch => batch.length > 0)
+    filter((batch) => batch.length > 0),
   )
-  .subscribe(batch => {
-    setStockPrices(previous => [
-      ...previous,
-      ...batch
-    ]);
+  .subscribe((batch) => {
+    setStockPrices((previous) => [...previous, ...batch]);
   });
 ```
 
@@ -2085,7 +2058,7 @@ We must prevent the old component from processing the result.
 
 ### **Solution using useEffect cleanup**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function UserProfile({ userId }) {
@@ -2093,13 +2066,13 @@ function UserProfile({ userId }) {
 
   useEffect(() => {
     const subscription = fetchUser(userId).subscribe({
-      next: data => {
+      next: (data) => {
         setUser(data);
       },
 
-      error: error => {
+      error: (error) => {
         console.error(error);
-      }
+      },
     });
 
     return () => {
@@ -2107,11 +2080,7 @@ function UserProfile({ userId }) {
     };
   }, [userId]);
 
-  return (
-    <div>
-      {user ? user.name : "Loading..."}
-    </div>
-  );
+  return <div>{user ? user.name : "Loading..."}</div>;
 }
 ```
 
@@ -2121,24 +2090,24 @@ Here, `fetchUser()` returns an Observable with an `AbortController` teardown:
 import { Observable } from "rxjs";
 
 function fetchUser(userId) {
-  return new Observable(subscriber => {
+  return new Observable((subscriber) => {
     const controller = new AbortController();
 
     fetch(`/api/users/${userId}`, {
-      signal: controller.signal
+      signal: controller.signal,
     })
-      .then(response => {
+      .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch user");
         }
 
         return response.json();
       })
-      .then(user => {
+      .then((user) => {
         subscriber.next(user);
         subscriber.complete();
       })
-      .catch(error => {
+      .catch((error) => {
         if (error.name !== "AbortError") {
           subscriber.error(error);
         }
@@ -2180,30 +2149,27 @@ We want to retry the request three times before showing an error.
 
 ```javascript
 import { Observable, timer } from "rxjs";
-import {
-  retry,
-  catchError
-} from "rxjs";
+import { retry, catchError } from "rxjs";
 
 function fetchTransactions() {
-  return new Observable(subscriber => {
+  return new Observable((subscriber) => {
     const controller = new AbortController();
 
     fetch("/api/transactions", {
-      signal: controller.signal
+      signal: controller.signal,
     })
-      .then(response => {
+      .then((response) => {
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
         }
 
         return response.json();
       })
-      .then(data => {
+      .then((data) => {
         subscriber.next(data);
         subscriber.complete();
       })
-      .catch(error => {
+      .catch((error) => {
         if (error.name !== "AbortError") {
           subscriber.error(error);
         }
@@ -2221,23 +2187,23 @@ const subscription = fetchTransactions()
         console.log(`Retry attempt: ${retryCount}`);
 
         return timer(1000);
-      }
+      },
     }),
 
-    catchError(error => {
+    catchError((error) => {
       console.error("All retry attempts failed:", error);
 
       throw error;
-    })
+    }),
   )
   .subscribe({
-    next: transactions => {
+    next: (transactions) => {
       console.log("Transactions:", transactions);
     },
 
-    error: error => {
+    error: (error) => {
       console.error("Final API error:", error);
-    }
+    },
   });
 ```
 
@@ -2274,13 +2240,10 @@ const retryConfig = {
   count: 3,
 
   delay: (error, retryCount) => {
-    const delayMs = Math.min(
-      1000 * 2 ** (retryCount - 1),
-      10000
-    );
+    const delayMs = Math.min(1000 * 2 ** (retryCount - 1), 10000);
 
     return timer(delayMs);
-  }
+  },
 };
 ```
 
@@ -2348,17 +2311,14 @@ Both operators allow multiple subscribers to share one source Observable, but th
 import { interval } from "rxjs";
 import { share, take } from "rxjs";
 
-const shared$ = interval(1000).pipe(
-  take(5),
-  share()
-);
+const shared$ = interval(1000).pipe(take(5), share());
 
-const sub1 = shared$.subscribe(value => {
+const sub1 = shared$.subscribe((value) => {
   console.log("A:", value);
 });
 
 setTimeout(() => {
-  const sub2 = shared$.subscribe(value => {
+  const sub2 = shared$.subscribe((value) => {
     console.log("B:", value);
   });
 }, 2500);
@@ -2381,16 +2341,16 @@ const shared$ = interval(1000).pipe(
   take(5),
   shareReplay({
     bufferSize: 1,
-    refCount: true
-  })
+    refCount: true,
+  }),
 );
 
-shared$.subscribe(value => {
+shared$.subscribe((value) => {
   console.log("A:", value);
 });
 
 setTimeout(() => {
-  shared$.subscribe(value => {
+  shared$.subscribe((value) => {
     console.log("B:", value);
   });
 }, 2500);
@@ -2436,24 +2396,24 @@ import { Observable } from "rxjs";
 import { shareReplay } from "rxjs";
 
 function getAccountDetails(accountId) {
-  return new Observable(subscriber => {
+  return new Observable((subscriber) => {
     const controller = new AbortController();
 
     fetch(`/api/accounts/${accountId}`, {
-      signal: controller.signal
+      signal: controller.signal,
     })
-      .then(response => {
+      .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch account");
         }
 
         return response.json();
       })
-      .then(data => {
+      .then((data) => {
         subscriber.next(data);
         subscriber.complete();
       })
-      .catch(error => {
+      .catch((error) => {
         if (error.name !== "AbortError") {
           subscriber.error(error);
         }
@@ -2463,8 +2423,8 @@ function getAccountDetails(accountId) {
   }).pipe(
     shareReplay({
       bufferSize: 1,
-      refCount: true
-    })
+      refCount: true,
+    }),
   );
 }
 ```
@@ -2483,8 +2443,8 @@ function getAccountDetails(accountId) {
     const request$ = createAccountRequest(accountId).pipe(
       shareReplay({
         bufferSize: 1,
-        refCount: false
-      })
+        refCount: false,
+      }),
     );
 
     accountCache.set(accountId, request$);
@@ -2508,8 +2468,8 @@ function useAccountDetails(accountId) {
 
   useEffect(() => {
     const subscription = getAccountDetails(accountId).subscribe({
-      next: data => setAccount(data),
-      error: error => console.error(error)
+      next: (data) => setAccount(data),
+      error: (error) => console.error(error),
     });
 
     return () => subscription.unsubscribe();
@@ -2548,18 +2508,18 @@ import { timeout, catchError, throwError } from "rxjs";
 const subscription = getAccountDetails("123")
   .pipe(
     timeout({
-      first: 5000
+      first: 5000,
     }),
 
-    catchError(error => {
+    catchError((error) => {
       console.error("Request timed out or failed:", error);
 
       return throwError(() => error);
-    })
+    }),
   )
   .subscribe({
-    next: data => console.log(data),
-    error: error => console.log("API error:", error)
+    next: (data) => console.log(data),
+    error: (error) => console.log("API error:", error),
   });
 ```
 
@@ -2571,12 +2531,10 @@ Let's understand how to implement a simplified timeout operator.
 import { Observable } from "rxjs";
 
 function myTimeout(delayMs) {
-  return source =>
-    new Observable(subscriber => {
+  return (source) =>
+    new Observable((subscriber) => {
       const timerId = setTimeout(() => {
-        subscriber.error(
-          new Error("Observable timed out")
-        );
+        subscriber.error(new Error("Observable timed out"));
       }, delayMs);
 
       const subscription = source.subscribe({
@@ -2590,7 +2548,7 @@ function myTimeout(delayMs) {
 
         complete() {
           subscriber.complete();
-        }
+        },
       });
 
       return () => {
@@ -2635,18 +2593,15 @@ const sharedSocket$ = socket$.pipe(
     count: Infinity,
 
     delay: (error, retryCount) => {
-      const delayMs = Math.min(
-        1000 * 2 ** (retryCount - 1),
-        30000
-      );
+      const delayMs = Math.min(1000 * 2 ** (retryCount - 1), 30000);
 
       console.log(`Reconnecting in ${delayMs} ms`);
 
       return timer(delayMs);
-    }
+    },
   }),
 
-  share()
+  share(),
 );
 ```
 
@@ -2694,10 +2649,7 @@ For example, a backoff with jitter:
 
 ```javascript
 function getReconnectDelay(retryCount) {
-  const exponentialDelay = Math.min(
-    1000 * 2 ** (retryCount - 1),
-    30000
-  );
+  const exponentialDelay = Math.min(1000 * 2 ** (retryCount - 1), 30000);
 
   const jitter = Math.random() * 500;
 
@@ -2734,19 +2686,15 @@ import { Subject, switchMap } from "rxjs";
 const accountSelection$ = new Subject();
 
 const subscription = accountSelection$
-  .pipe(
-    switchMap(accountId =>
-      fetchAccount(accountId)
-    )
-  )
+  .pipe(switchMap((accountId) => fetchAccount(accountId)))
   .subscribe({
-    next: account => {
+    next: (account) => {
       setAccount(account);
     },
 
-    error: error => {
+    error: (error) => {
       console.error(error);
-    }
+    },
   });
 
 // User selections
@@ -2760,7 +2708,7 @@ For actual network cancellation, `fetchAccount()` must return an Observable whos
 
 ### **Solution 2: Use AbortController in React**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function AccountDetails({ accountId }) {
@@ -2771,10 +2719,9 @@ function AccountDetails({ accountId }) {
 
     async function loadAccount() {
       try {
-        const response = await fetch(
-          `/api/accounts/${accountId}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/accounts/${accountId}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Failed to load account");
@@ -2867,15 +2814,9 @@ For example:
 ### **RxJS implementation**
 
 ```javascript
-import {
-  retryWhen,
-  scan,
-  mergeMap,
-  timer,
-  throwError
-} from "rxjs";
+import { retryWhen, scan, mergeMap, timer, throwError } from "rxjs";
 
-const retryStrategy = retryWhen(errors =>
+const retryStrategy = retryWhen((errors) =>
   errors.pipe(
     scan((retryCount, error) => {
       if (retryCount >= 3) {
@@ -2885,10 +2826,8 @@ const retryStrategy = retryWhen(errors =>
       return retryCount + 1;
     }, 0),
 
-    mergeMap(retryCount =>
-      timer(1000 * 2 ** (retryCount - 1))
-    )
-  )
+    mergeMap((retryCount) => timer(1000 * 2 ** (retryCount - 1))),
+  ),
 );
 ```
 
@@ -2898,8 +2837,8 @@ Usage:
 fetchTransactions()
   .pipe(retryStrategy)
   .subscribe({
-    next: data => console.log(data),
-    error: error => console.error("Final error:", error)
+    next: (data) => console.log(data),
+    error: (error) => console.error("Final error:", error),
   });
 ```
 
@@ -2911,8 +2850,8 @@ The following implementation retries after a fixed delay and supports cancellati
 import { Observable } from "rxjs";
 
 function myRetry(maxRetries, delayMs) {
-  return source =>
-    new Observable(subscriber => {
+  return (source) =>
+    new Observable((subscriber) => {
       let attempts = 0;
       let innerSubscription = null;
       let retryTimer = null;
@@ -2942,7 +2881,7 @@ function myRetry(maxRetries, delayMs) {
 
           complete() {
             subscriber.complete();
-          }
+          },
         });
       }
 
@@ -2965,12 +2904,10 @@ Usage:
 
 ```javascript
 fetchTransactions()
-  .pipe(
-    myRetry(3, 1000)
-  )
+  .pipe(myRetry(3, 1000))
   .subscribe({
-    next: data => console.log(data),
-    error: error => console.error(error)
+    next: (data) => console.log(data),
+    error: (error) => console.error(error),
   });
 ```
 
@@ -2998,9 +2935,7 @@ This question tests your understanding of asynchronous execution and subscriptio
 ### **Scenario A: Previous Observable is still running**
 
 ```javascript
-source$.pipe(
-  switchMap(value => fetchData(value))
-);
+source$.pipe(switchMap((value) => fetchData(value)));
 ```
 
 If a new value arrives while the previous inner Observable is still active:
@@ -3050,12 +2985,12 @@ For example:
 import { of, interval } from "rxjs";
 import { switchMap, take } from "rxjs";
 
-of("A").pipe(
-  switchMap(() => interval(1000).pipe(take(3)))
-).subscribe({
-  next: value => console.log(value),
-  complete: () => console.log("Completed")
-});
+of("A")
+  .pipe(switchMap(() => interval(1000).pipe(take(3))))
+  .subscribe({
+    next: (value) => console.log(value),
+    complete: () => console.log("Completed"),
+  });
 ```
 
 Output:
@@ -3085,8 +3020,8 @@ We'll use RxJS's `Observable` and `Subject` as building blocks, while implementi
 import { Observable } from "rxjs";
 
 function mySwitchMap(project) {
-  return source =>
-    new Observable(subscriber => {
+  return (source) =>
+    new Observable((subscriber) => {
       let innerSubscription = null;
       let sourceCompleted = false;
       let innerId = 0;
@@ -3130,7 +3065,7 @@ function mySwitchMap(project) {
               if (sourceCompleted) {
                 subscriber.complete();
               }
-            }
+            },
           });
 
           if (!completedSynchronously) {
@@ -3148,7 +3083,7 @@ function mySwitchMap(project) {
           if (!innerSubscription) {
             subscriber.complete();
           }
-        }
+        },
       });
 
       return () => {
@@ -3166,9 +3101,7 @@ Usage:
 import { of } from "rxjs";
 
 of(1, 2, 3)
-  .pipe(
-    mySwitchMap(value => of(value * 10))
-  )
+  .pipe(mySwitchMap((value) => of(value * 10)))
   .subscribe(console.log);
 ```
 
@@ -3199,12 +3132,12 @@ We can use a Subject to multicast values.
 import { Observable, Subject } from "rxjs";
 
 function myShare() {
-  return source => {
+  return (source) => {
     let subject = null;
     let sourceSubscription = null;
     let refCount = 0;
 
-    return new Observable(subscriber => {
+    return new Observable((subscriber) => {
       if (!subject) {
         subject = new Subject();
       }
@@ -3213,14 +3146,13 @@ function myShare() {
 
       refCount++;
 
-      const innerSubscription =
-        currentSubject.subscribe(subscriber);
+      const innerSubscription = currentSubject.subscribe(subscriber);
 
       if (!sourceSubscription) {
         sourceSubscription = source.subscribe({
-          next: value => currentSubject.next(value),
+          next: (value) => currentSubject.next(value),
 
-          error: error => {
+          error: (error) => {
             currentSubject.error(error);
             sourceSubscription = null;
             subject = null;
@@ -3230,7 +3162,7 @@ function myShare() {
             currentSubject.complete();
             sourceSubscription = null;
             subject = null;
-          }
+          },
         });
       }
 
@@ -3255,16 +3187,13 @@ Usage:
 import { interval } from "rxjs";
 import { take } from "rxjs";
 
-const shared$ = interval(1000).pipe(
-  take(5),
-  myShare()
-);
+const shared$ = interval(1000).pipe(take(5), myShare());
 
-const sub1 = shared$.subscribe(value => {
+const sub1 = shared$.subscribe((value) => {
   console.log("A:", value);
 });
 
-const sub2 = shared$.subscribe(value => {
+const sub2 = shared$.subscribe((value) => {
   console.log("B:", value);
 });
 ```
@@ -3281,8 +3210,8 @@ Both subscribers share one timer execution.
 import { Observable } from "rxjs";
 
 function myRetry(maxRetries, delayMs = 1000) {
-  return source =>
-    new Observable(subscriber => {
+  return (source) =>
+    new Observable((subscriber) => {
       let attempts = 0;
       let innerSubscription = null;
       let retryTimer = null;
@@ -3312,7 +3241,7 @@ function myRetry(maxRetries, delayMs = 1000) {
 
           complete() {
             subscriber.complete();
-          }
+          },
         });
       }
 
@@ -3335,12 +3264,10 @@ Usage:
 
 ```javascript
 fetchTransactions()
-  .pipe(
-    myRetry(3, 2000)
-  )
+  .pipe(myRetry(3, 2000))
   .subscribe({
-    next: data => console.log(data),
-    error: error => console.error(error)
+    next: (data) => console.log(data),
+    error: (error) => console.error(error),
   });
 ```
 
@@ -3362,8 +3289,8 @@ This is particularly useful for React component cleanup and event subscriptions.
 import { Observable } from "rxjs";
 
 function myTakeUntil(notifier) {
-  return source =>
-    new Observable(subscriber => {
+  return (source) =>
+    new Observable((subscriber) => {
       let sourceSubscription = null;
 
       // Subscribe to notifier first.
@@ -3374,7 +3301,7 @@ function myTakeUntil(notifier) {
 
         error(error) {
           subscriber.error(error);
-        }
+        },
       });
 
       if (!subscriber.closed) {
@@ -3389,7 +3316,7 @@ function myTakeUntil(notifier) {
 
           complete() {
             subscriber.complete();
-          }
+          },
         });
       }
 
@@ -3409,10 +3336,8 @@ import { interval, Subject } from "rxjs";
 const destroy$ = new Subject();
 
 const subscription = interval(1000)
-  .pipe(
-    myTakeUntil(destroy$)
-  )
-  .subscribe(value => {
+  .pipe(myTakeUntil(destroy$))
+  .subscribe((value) => {
     console.log(value);
   });
 
@@ -3426,7 +3351,7 @@ The interval stops when `destroy$` emits.
 
 ### **Using **`takeUntil()`** in React**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 import { Subject } from "rxjs";
 import { takeUntil } from "rxjs";
@@ -3437,14 +3362,9 @@ function Notifications() {
   useEffect(() => {
     const destroy$ = new Subject();
 
-    notification$
-      .pipe(takeUntil(destroy$))
-      .subscribe(notification => {
-        setNotifications(previous => [
-          ...previous,
-          notification
-        ]);
-      });
+    notification$.pipe(takeUntil(destroy$)).subscribe((notification) => {
+      setNotifications((previous) => [...previous, notification]);
+    });
 
     return () => {
       destroy$.next();

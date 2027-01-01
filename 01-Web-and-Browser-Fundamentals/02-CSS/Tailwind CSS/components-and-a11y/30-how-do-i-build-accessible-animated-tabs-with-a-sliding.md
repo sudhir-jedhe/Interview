@@ -18,7 +18,7 @@ npm install @radix-ui/react-tabs framer-motion clsx tailwind-merge
 
 Create `src/components/AnimatedTabs.tsx`. This component wraps Radix's state with Framer Motion's shared `layoutId` pill.
 
-```tsx
+```js
 import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { motion } from "framer-motion";
@@ -113,7 +113,7 @@ AnimatedTabsList.displayName = "AnimatedTabsList";
 
 ### Step 3: Example Usage with Panel Content
 
-```tsx
+```js
 import * as React from "react";
 import { Tabs, AnimatedTabsList, TabsContent } from "@/components/AnimatedTabs";
 
@@ -144,28 +144,37 @@ export function DashboardTabs() {
         {/* Tab Panels with gentle fade transition */}
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900 shadow-sm min-h-[180px]">
           <TabsContent value="overview" className="outline-none">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Project Overview</h3>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              Project Overview
+            </h3>
             <p className="mt-2 text-sm text-slate-500">
-              Welcome back. All system modules are currently operational with zero open incidents.
+              Welcome back. All system modules are currently operational with
+              zero open incidents.
             </p>
           </TabsContent>
 
           <TabsContent value="analytics" className="outline-none">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Realtime Analytics</h3>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              Realtime Analytics
+            </h3>
             <p className="mt-2 text-sm text-slate-500">
               Traffic increased by +24.8% over the last 24 hours.
             </p>
           </TabsContent>
 
           <TabsContent value="notifications" className="outline-none">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Unread Notifications</h3>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              Unread Notifications
+            </h3>
             <p className="mt-2 text-sm text-slate-500">
               You have 3 unread team mentions in channel #general.
             </p>
           </TabsContent>
 
           <TabsContent value="settings" className="outline-none">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Account Settings</h3>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              Account Settings
+            </h3>
             <p className="mt-2 text-sm text-slate-500">
               Manage API keys, billing subscriptions, and webhooks.
             </p>
@@ -175,7 +184,6 @@ export function DashboardTabs() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -184,7 +192,7 @@ export function DashboardTabs() {
 
 If you prefer zero runtime animation libraries, you can measure the active trigger with a React `ref` and translate a CSS indicator via inline CSS custom properties:
 
-```tsx
+```js
 import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 
@@ -244,6 +252,6 @@ export function CSSOnlySlidingTabs() {
 
 ### Why this Setup Works Best
 
-* **Accessibility First:** Full WAI-ARIA `role="tablist"`, `role="tab"`, `role="tabpanel"`, and automatic arrow-key keyboard navigation handled by Radix.
-* **No Layout Thrashing:** The sliding indicator uses `transform` (via hardware-accelerated spring animations), avoiding expensive repaint cycles.
-* **Stacking Context Safety:** `z-[-1]` on the pill and `relative z-10` on the trigger keep text, badges, and focus rings clearly legible above the sliding pill.
+- **Accessibility First:** Full WAI-ARIA `role="tablist"`, `role="tab"`, `role="tabpanel"`, and automatic arrow-key keyboard navigation handled by Radix.
+- **No Layout Thrashing:** The sliding indicator uses `transform` (via hardware-accelerated spring animations), avoiding expensive repaint cycles.
+- **Stacking Context Safety:** `z-[-1]` on the pill and `relative z-10` on the trigger keep text, badges, and focus rings clearly legible above the sliding pill.

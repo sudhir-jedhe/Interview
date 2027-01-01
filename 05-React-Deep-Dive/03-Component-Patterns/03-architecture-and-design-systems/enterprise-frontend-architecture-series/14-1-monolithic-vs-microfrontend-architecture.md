@@ -126,12 +126,10 @@ banking-platform/
 
 Host application:
 
-```jsx
+```js
 import { lazy, Suspense } from "react";
 
-const Payments = lazy(
-  () => import("paymentApp/Payments")
-);
+const Payments = lazy(() => import("paymentApp/Payments"));
 
 function App() {
   return (
@@ -175,4 +173,3 @@ However, if you have a small team developing a moderately sized application, a m
 **Senior interview answer:**
 
 "I would not introduce microfrontends simply because the application is large. I would first establish strong domain boundaries inside a modular monolith. If independent team ownership, deployment, and release cycles become important, I would evaluate microfrontends. I would also consider runtime integration, shared dependencies, routing, authentication, design-system consistency, and observability."
-

@@ -8,10 +8,10 @@ To maximize flexibility, the component is structured using a **Compound Componen
 
 ### Declarative API (JSX Consumption)
 
-```tsx
-<Select 
-  value={selectedUser} 
-  onChange={setSelectedUser} 
+```js
+<Select
+  value={selectedUser}
+  onChange={setSelectedUser}
   placeholder="Select an engineer..."
   isMulti={false}
   isSearchable
@@ -27,7 +27,9 @@ To maximize flexibility, the component is structured using a **Compound Componen
       <Select.SearchInput placeholder="Filter engineers..." />
       <Select.List>
         <Select.Group label="Frontend">
-          <Select.Item value="dan" disabled>Dan Abramov</Select.Item>
+          <Select.Item value="dan" disabled>
+            Dan Abramov
+          </Select.Item>
           <Select.Item value="sophie">Sophie Alpert</Select.Item>
         </Select.Group>
         <Select.Empty>No engineers found.</Select.Empty>
@@ -35,7 +37,6 @@ To maximize flexibility, the component is structured using a **Compound Componen
     </Select.Content>
   </Select.Portal>
 </Select>
-
 ```
 
 ---
@@ -62,20 +63,23 @@ interface SelectState {
 }
 
 type SelectAction =
-  | { type: 'OPEN' }
-  | { type: 'CLOSE' }
-  | { type: 'TOGGLE' }
-  | { type: 'SET_HIGHLIGHT'; index: number }
-  | { type: 'NAVIGATE'; direction: 'NEXT' | 'PREV' | 'FIRST' | 'LAST'; options: OptionItem[] }
-  | { type: 'SELECT_ITEM'; value: SelectValue; isMulti?: boolean }
-  | { type: 'CLEAR_SELECTION' }
-  | { type: 'SET_SEARCH'; query: string };
-
+  | { type: "OPEN" }
+  | { type: "CLOSE" }
+  | { type: "TOGGLE" }
+  | { type: "SET_HIGHLIGHT"; index: number }
+  | {
+      type: "NAVIGATE";
+      direction: "NEXT" | "PREV" | "FIRST" | "LAST";
+      options: OptionItem[];
+    }
+  | { type: "SELECT_ITEM"; value: SelectValue; isMulti?: boolean }
+  | { type: "CLEAR_SELECTION" }
+  | { type: "SET_SEARCH"; query: string };
 ```
 
 ### Context & Custom Hook Pipeline
 
-```jsx
+```js
            +---------------------------------------+
            |           <SelectProvider>            |
            |   (State, Reducer, Context Dispatch)  |
@@ -131,12 +135,12 @@ The implementation strictly adheres to the **W3C WAI-ARIA 1.2 Combobox / Listbox
 
 ### Keyboard Interaction Contract
 
-* **`Space` / `Enter**` (on trigger): Opens the menu.
-* **`ArrowDown` / `ArrowUp**`: Moves `highlightedIndex` to the next/previous non-disabled item. Wraps around (first $\leftrightarrow$ last) based on config.
-* **`Home` / `End**`: Moves focus to first/last non-disabled option.
-* **`Enter` / `Space**` (when open): Selects currently highlighted item. Closes dropdown if single-select.
-* **`Escape`**: Closes dropdown and returns focus to `Select.Trigger`.
-* **Type-ahead (Character keys)**: In non-searchable variants, typing buffers characters with a ~500ms debounce to cycle to the matching item label.
+- **`Space` / `Enter**` (on trigger): Opens the menu.
+- **`ArrowDown` / `ArrowUp**`: Moves `highlightedIndex` to the next/previous non-disabled item. Wraps around (first $\leftrightarrow$ last) based on config.
+- **`Home` / `End**`: Moves focus to first/last non-disabled option.
+- **`Enter` / `Space**` (when open): Selects currently highlighted item. Closes dropdown if single-select.
+- **`Escape`**: Closes dropdown and returns focus to `Select.Trigger`.
+- **Type-ahead (Character keys)**: In non-searchable variants, typing buffers characters with a ~500ms debounce to cycle to the matching item label.
 
 ---
 
@@ -146,14 +150,14 @@ The implementation strictly adheres to the **W3C WAI-ARIA 1.2 Combobox / Listbox
 
 Rendering the dropdown inside the local DOM hierarchy often causes clipping bugs due to parent `overflow: hidden` or stacking context issues (`z-index`).
 
-* **React Portal:** Render `<Select.Content>` via `ReactDOM.createPortal(..., document.body)`.
-* **Floating Anchor Engine (e.g., Floating UI):**
-* **Middleware:**
-* `flip()`: Reverses placement (e.g., `bottom-start` to `top-start`) when viewport boundary is reached.
-* `shift()`: Shifts along cross-axis to prevent clipping.
-* `size()`: Enforces dropdown max-height to match available viewport space.
+- **React Portal:** Render `<Select.Content>` via `ReactDOM.createPortal(..., document.body)`.
+- **Floating Anchor Engine (e.g., Floating UI):**
+- **Middleware:**
+- `flip()`: Reverses placement (e.g., `bottom-start` to `top-start`) when viewport boundary is reached.
+- `shift()`: Shifts along cross-axis to prevent clipping.
+- `size()`: Enforces dropdown max-height to match available viewport space.
 
-* **Listener:** Attaches passive scroll/resize listeners while `isOpen === true`.
+- **Listener:** Attaches passive scroll/resize listeners while `isOpen === true`.
 
 ---
 
@@ -163,11 +167,11 @@ Rendering the dropdown inside the local DOM hierarchy often causes clipping bugs
 
 Rendering thousands of option DOM nodes causes severe layout thrashing and high initial render latency.
 
-* **Windowing Integration:** Integrate `react-window` or `@tanstack/react-virtual`.
-* **Height Calculation:** Dynamic or fixed row heights with overscan padding (e.g., 5 items above/below the viewport).
-* **DOM-Synchronized ARIA:** Keep `aria-setsize` and `aria-posinset` attributes on virtualized options so screen readers announce accurate positions (e.g., *"Option 42 of 10,000"*):
+- **Windowing Integration:** Integrate `react-window` or `@tanstack/react-virtual`.
+- **Height Calculation:** Dynamic or fixed row heights with overscan padding (e.g., 5 items above/below the viewport).
+- **DOM-Synchronized ARIA:** Keep `aria-setsize` and `aria-posinset` attributes on virtualized options so screen readers announce accurate positions (e.g., _"Option 42 of 10,000"_):
 
-```tsx
+```js
 <div
   role="option"
   id={`select-item-${index}`}
@@ -177,7 +181,6 @@ Rendering thousands of option DOM nodes causes severe layout thrashing and high 
 >
   {item.label}
 </div>
-
 ```
 
 ### Async Search & Debounce Pipeline
@@ -193,25 +196,27 @@ Rendering thousands of option DOM nodes causes severe layout thrashing and high 
 
 For integration with standard HTML forms and validation libraries (`React Hook Form`, `Formik`), render a hidden native `<select>` element:
 
-```tsx
+```js
 <select
   name={name}
-  value={isMulti ? Array.from(selectedValues) : Array.from(selectedValues)[0] ?? ''}
+  value={
+    isMulti ? Array.from(selectedValues) : (Array.from(selectedValues)[0] ?? "")
+  }
   multiple={isMulti}
   tabIndex={-1}
   aria-hidden="true"
   required={isRequired}
   style={{
-    position: 'absolute',
+    position: "absolute",
     border: 0,
     width: 1,
     height: 1,
     padding: 0,
     margin: -1,
-    overflow: 'hidden',
-    clip: 'rect(0, 0, 0, 0)',
-    whiteSpace: 'nowrap',
-    wordWrap: 'normal',
+    overflow: "hidden",
+    clip: "rect(0, 0, 0, 0)",
+    whiteSpace: "nowrap",
+    wordWrap: "normal",
   }}
   onChange={() => {}}
 >
@@ -221,7 +226,6 @@ For integration with standard HTML forms and validation libraries (`React Hook F
     </option>
   ))}
 </select>
-
 ```
 
 This guarantees:

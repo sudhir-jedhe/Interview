@@ -138,7 +138,7 @@ const deleteProduct = async () => {
 
 - **Purpose:** Automatically sent by browsers prior to mutating requests (or requests with custom headers/credentials) to ask the server what methods and origins are permitted.
 - **Node.js Backend:**
-- *Usually handled automatically using the `cors` package:*
+- _Usually handled automatically using the `cors` package:_
 
 ```javascript
 const cors = require("cors");
@@ -249,7 +249,7 @@ const createNewOrder = async () => {
 While both HTTP methods are used to update existing resources on a server, they differ fundamentally in **how the payload is applied**:
 
 - **`PUT` (Complete Replacement):** Replaces the entire resource with the data provided in the request body. If you omit a field in a `PUT` request, the server typically overwrites it, clearing or resetting that field to a default value. `PUT` is **idempotent** (sending the exact same request multiple times has the exact same net effect).
-- **`PATCH` (Partial Update):** Applies partial modifications to a resource. It updates *only* the specific fields included in the request body, leaving all unmentioned properties completely untouched.
+- **`PATCH` (Partial Update):** Applies partial modifications to a resource. It updates _only_ the specific fields included in the request body, leaving all unmentioned properties completely untouched.
 
 ---
 
@@ -270,7 +270,7 @@ Imagine a user resource with three fields: `id`, `name`, and `email`.
 
 #### 1. `PUT` Example (Replacing the Resource)
 
-If you send a `PUT` request with *only* a new name and omit the email, the server will replace the entire record, potentially wiping out the email address.
+If you send a `PUT` request with _only_ a new name and omit the email, the server will replace the entire record, potentially wiping out the email address.
 
 - **Node.js Backend (`PUT`):**
 
@@ -296,7 +296,7 @@ const replaceUser = async () => {
 
 #### 2. `PATCH` Example (Partial Update)
 
-If you send a `PATCH` request with *only* the name, the server updates the name and preserves the existing email address.
+If you send a `PATCH` request with _only_ the name, the server updates the name and preserves the existing email address.
 
 - **Node.js Backend (`PATCH`):**
 
@@ -340,7 +340,7 @@ In REST APIs and HTTP, an operation is **idempotent** if making multiple identic
 | **`GET`**    | **Yes**     | Reading data never changes server state.                                                                                             |
 | **`PUT`**    | **Yes**     | Replacing a resource with the exact same data multiple times leaves it in the same state.                                            |
 | **`DELETE`** | **Yes**     | Deleting a resource once removes it; deleting it a second time leaves it gone (though it may return `404`).                          |
-| **`PATCH`**  | **Depends** | Standard field updates are usually idempotent, but operations like *appending* an item to an array on every call are not.            |
+| **`PATCH`**  | **Depends** | Standard field updates are usually idempotent, but operations like _appending_ an item to an array on every call are not.            |
 | **`POST`**   | **No**      | Every identical `POST` request creates a brand-new resource or triggers a new transaction (e.g., placing multiple identical orders). |
 
 ---
@@ -348,12 +348,12 @@ In REST APIs and HTTP, an operation is **idempotent** if making multiple identic
 ### Practical Example
 
 - **Idempotent (`DELETE`):** You send a request to `DELETE /api/orders/5`.
-- *Call 1:* Deletes the order and returns `200 OK` or `204 No Content`.
-- *Call 2 (Retry due to bad network):* The order is already gone, so it returns `404 Not Found`. The server state remains safe (the order isn't deleted twice or causing a crash).
+- _Call 1:_ Deletes the order and returns `200 OK` or `204 No Content`.
+- _Call 2 (Retry due to bad network):_ The order is already gone, so it returns `404 Not Found`. The server state remains safe (the order isn't deleted twice or causing a crash).
 
 - **Not Idempotent (`POST`):** You send a request to `POST /api/pay` to charge $50.
-- *Call 1:* Charges your card $50.
-- *Call 2 (Accidental double-click):* Charges your card a **second** $50.
+- _Call 1:_ Charges your card $50.
+- _Call 2 (Accidental double-click):_ Charges your card a **second** $50.
 
 **What does safe mean in HTTP?**
 A safe method is intended only to retrieve information and not change server state. GET and HEAD are safe.
@@ -514,8 +514,8 @@ const deleteProduct = async () => {
 All three belong to the **4xx Client Error** class, meaning the fault lies with the request sent by the client. However, they diagnose entirely different problems:
 
 - **`400 Bad Request`:** The request is malformed, invalid, or missing required parameters (e.g., a missing email field or invalid JSON syntax). The server doesn't understand what you are asking it to do.
-- **`401 Unauthorized`:** (Semantically **Unauthenticated**): The client is not logged in or has provided invalid credentials (e.g., a missing or expired JWT token). The server doesn't know *who* you are.
-- **`403 Forbidden`:** The server knows *who* you are, but you do not have the necessary permissions to access that resource (e.g., a regular user trying to access an admin dashboard route). Re-authenticating won't help.
+- **`401 Unauthorized`:** (Semantically **Unauthenticated**): The client is not logged in or has provided invalid credentials (e.g., a missing or expired JWT token). The server doesn't know _who_ you are.
+- **`403 Forbidden`:** The server knows _who_ you are, but you do not have the necessary permissions to access that resource (e.g., a regular user trying to access an admin dashboard route). Re-authenticating won't help.
 
 ---
 
@@ -812,7 +812,7 @@ app.post("/api/login", (req, res) => {
 
 #### 2. React Frontend (`429` Cooldown Handling)
 
-```jsx
+```js
 import React, { useState } from "react";
 
 export default function LoginForm() {
@@ -1062,7 +1062,7 @@ While the `Content-Type` header describes the data you are **sending** to the se
 
 1. **Content Negotiation:** It enables content negotiation, allowing a single API endpoint to return different formats (e.g., `application/json`, `application/xml`, or `text/csv`) depending on what the client requests.
 2. **Quality Values (`q`):** Clients can send multiple formats weighted by preference using quality parameters. For example:
-   `Accept: application/json, text/html;q=0.9` tells the server, *"I prefer JSON, but HTML is acceptable if JSON isn't available."*
+   `Accept: application/json, text/html;q=0.9` tells the server, _"I prefer JSON, but HTML is acceptable if JSON isn't available."_
 3. **Modern Defaults:** In modern REST API development, most clients simply send `Accept: application/json` to make the contract explicit, though many servers will default to JSON anyway if the header is omitted.
 
 ---
@@ -1167,7 +1167,7 @@ app.listen(5000);
 
 When configured correctly on the backend, the browser allows React to successfully parse the response:
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 export default function App() {
@@ -1188,7 +1188,7 @@ export default function App() {
 
 ### What is a CORS Preflight Request?
 
-A **CORS preflight request** is an automatic security check performed by the browser behind the scenes. Before sending a cross-origin request that could potentially modify data or use advanced features, the browser sends an **`OPTIONS`** request to the server to ask: *"Are you willing to accept this request?"*
+A **CORS preflight request** is an automatic security check performed by the browser behind the scenes. Before sending a cross-origin request that could potentially modify data or use advanced features, the browser sends an **`OPTIONS`** request to the server to ask: _"Are you willing to accept this request?"_
 
 ---
 
@@ -1219,7 +1219,7 @@ The browser will skip the preflight for "simple requests" (like a standard `GET`
 - `Access-Control-Allow-Headers: Content-Type, Authorization`
 
 1. **The Actual Request:**
-   Only if the server's response matches the client's intent does the browser proceed to send the *actual* `PUT` or `DELETE` request. If the server fails to respond correctly or blocks it, the actual request is cancelled, and a CORS error appears in your console.
+   Only if the server's response matches the client's intent does the browser proceed to send the _actual_ `PUT` or `DELETE` request. If the server fails to respond correctly or blocks it, the actual request is cancelled, and a CORS error appears in your console.
 
 ### Authentication in REST APIs: Sessions vs. Tokens
 
@@ -1415,7 +1415,7 @@ app.get("/api/posts", (req, res) => {
 
 #### 2. React Frontend (`Load More` Pattern)
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 export default function Feed() {
@@ -1478,7 +1478,7 @@ export default function Feed() {
 
 1. **State Preservation:** Always append or merge new items with existing state (`[...prevItems, ...newItems]`) rather than overwriting the array, ensuring users don't lose previously scrolled content.
 2. **Duplicate Click Protection (`isLoading` guards):** Disable "Load More" buttons or throttle infinite-scroll intersection observers while a request is in flight to prevent accidental double-fetches and race conditions.
-3. **End-of-List States:** Gracefully clear loading spinners and display a friendly message (e.g., *"You're all caught up!"*) once the API signals `hasMore: false`.
+3. **End-of-List States:** Gracefully clear loading spinners and display a friendly message (e.g., _"You're all caught up!"_) once the API signals `hasMore: false`.
 4. **Explicit Refresh Handling:** Pull-to-refresh or explicit refresh actions should reset the cursor back to `null` and clear the current array to fetch the absolute latest top-of-feed data.
 
 ---
@@ -1560,7 +1560,7 @@ app.get("/api/products", (req, res) => {
 
 #### 2. React Frontend (Syncing Filters with URL Search Params)
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 
@@ -1653,21 +1653,21 @@ Because different clients upgrade at different rates, versioning allows multiple
 1. **URI Path Versioning (Most Common & Visible):**
 
 - The version number is embedded directly into the URL path.
-- *Example:* `GET /api/v1/products` vs `GET /api/v2/products`
-- *Pros:* Extremely explicit, easy to test in a browser or tool like Postman, and simple to route on the server.
+- _Example:_ `GET /api/v1/products` vs `GET /api/v2/products`
+- _Pros:_ Extremely explicit, easy to test in a browser or tool like Postman, and simple to route on the server.
 
 1. **Header Versioning (Custom Request Headers):**
 
 - The client passes a custom header specifying the desired version.
-- *Example:* `Accept: application/vnd.mycompany.v2+json`
-- *Pros:* Keeps URLs clean and adheres strictly to RESTful resource identification principles.
-- *Cons:* Harder to test quickly in a standard browser tab.
+- _Example:_ `Accept: application/vnd.mycompany.v2+json`
+- _Pros:_ Keeps URLs clean and adheres strictly to RESTful resource identification principles.
+- _Cons:_ Harder to test quickly in a standard browser tab.
 
 1. **Query Parameter Versioning:**
 
 - Passed as a query flag.
-- *Example:* `GET /api/products?version=2`
-- *Cons:* Rarely used for major breaking changes; more commonly used for minor feature toggles.
+- _Example:_ `GET /api/products?version=2`
+- _Cons:_ Rarely used for major breaking changes; more commonly used for minor feature toggles.
 
 ---
 
@@ -1732,14 +1732,14 @@ HTTP caching is a mechanism where web browsers, intermediate proxy servers, or C
 
 - `max-age=seconds`: Specifies how long (in seconds) the response is considered fresh.
 - `no-store`: Tells all caches (browser and CDN) **never** to store a copy of the response (vital for sensitive user data).
-- `no-cache`: Forces the cache to revalidate with the server using a conditional request *every single time* before using the cached copy.
+- `no-cache`: Forces the cache to revalidate with the server using a conditional request _every single time_ before using the cached copy.
 
 1. **`ETag` and Validation (The Fingerprints):**
    Instead of downloading a massive payload again, the server can attach an `ETag` (Entity Tag)—a unique hash or string representing the current version of the data (e.g., `ETag: "33a64df5"`).
 2. **Conditional Requests (`If-None-Match`):**
    When the cached response expires, the browser sends a new request containing the stored ETag in an `If-None-Match` header.
 
-- If the data hasn't changed, the server responds with a **`304 Not Modified`** status code with **no body**, telling the browser, *"Keep using your cached copy."* This saves massive amounts of bandwidth.
+- If the data hasn't changed, the server responds with a **`304 Not Modified`** status code with **no body**, telling the browser, _"Keep using your cached copy."_ This saves massive amounts of bandwidth.
 
 ---
 
@@ -1803,7 +1803,7 @@ If-None-Match: "v1.0.0-abc123"
 
 1. **The Validation & `304` Response:**
 
-- The server checks the incoming `If-None-Match` value against the resource's *current* state.
+- The server checks the incoming `If-None-Match` value against the resource's _current_ state.
 - **If nothing has changed:** The server skips generating the heavy response body and replies with a **`304 Not Modified`** status code and **zero body content**.
 - **If it has changed:** The server responds normally with a `200 OK` and the fresh data alongside a new ETag.
 
@@ -1851,7 +1851,7 @@ Here is a complete React component implementing a centralized error-handling str
 
 ### React Component Implementation
 
-```jsx
+```js
 import React, { useState } from "react";
 
 export default function UserProfileForm() {
@@ -2076,7 +2076,7 @@ const handleDelete = () => {
 
 ### 4. Showing One Generic Error for Every Status
 
-- **The Mistake:** Displaying a single generic popup box like *"Something went wrong"* for every single error, whether it's a validation error, an expired session, or a rate limit.
+- **The Mistake:** Displaying a single generic popup box like _"Something went wrong"_ for every single error, whether it's a validation error, an expired session, or a rate limit.
 - **The Fix:** Map your UI feedback to the specific context of the error (e.g., highlighting form fields for `400`, redirecting to login for `401`, or showing a cooldown timer for `429`).
 
 **Bad Example:**
@@ -2197,7 +2197,7 @@ router.patch("/me", (req, res) => {
 
 ### 3. React Frontend Implementation
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 export default function ProfileSettings() {

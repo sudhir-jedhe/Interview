@@ -6,7 +6,7 @@ React wraps native DOM events in its own `SyntheticEvent` system, and `@types/re
 
 Every React event type is generic over the element it's attached to, so you always specify both the event kind and the target element type:
 
-```tsx
+```js
 function SearchInput() {
   const [value, setValue] = useState("");
 
@@ -22,7 +22,7 @@ Without the `<HTMLInputElement>` generic, `e.target` would be typed too loosely 
 
 ## Common event types people forget
 
-```tsx
+```js
 // Change events — inputs, selects, textareas
 const onInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {};
 const onSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {};
@@ -53,9 +53,9 @@ The element type parameter (`HTMLInputElement`, `HTMLButtonElement`, etc.) shoul
 
 ## `target` vs. `currentTarget`
 
-A frequent point of confusion, made worse without proper typing: `e.target` is the actual element that triggered the event (could be a child element in event bubbling), while `e.currentTarget` is the element the handler is *attached to* — always the one whose type matches the generic parameter you specified.
+A frequent point of confusion, made worse without proper typing: `e.target` is the actual element that triggered the event (could be a child element in event bubbling), while `e.currentTarget` is the element the handler is _attached to_ — always the one whose type matches the generic parameter you specified.
 
-```tsx
+```js
 function FormWrapper() {
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -76,7 +76,7 @@ Prefer `e.currentTarget` when you specifically want the element the handler was 
 
 When a handler is written inline as a JSX prop, TypeScript infers its parameter type contextually from the element's prop signature, so no explicit annotation is required:
 
-```tsx
+```js
 <input onChange={(e) => setValue(e.target.value)} />
 // `e` is inferred as React.ChangeEvent<HTMLInputElement> automatically,
 // because that's what the `input` element's `onChange` prop expects.

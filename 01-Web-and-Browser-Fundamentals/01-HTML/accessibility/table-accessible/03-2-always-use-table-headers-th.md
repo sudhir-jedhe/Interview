@@ -1,6 +1,6 @@
 # 2. Always Use Table Headers (`th`)
 
-```jsx
+```js
 <thead>
   <tr>
     <th>Name</th>
@@ -26,5 +26,4 @@ Project Lead
 Pune
 ```
 
-***
-
+---

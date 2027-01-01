@@ -8,9 +8,9 @@ Here is how to systematically solve this issue, structured into **Immediate Miti
 
 If this is happening in production right now:
 
-* **Shed Heavy Traffic / Rate Limit:** Apply edge rate limits (via Cloudflare, AWS WAF, or NGINX) specifically to the endpoint triggering the CPU-intensive operation to prevent complete service collapse.
-* **Isolate Instances / Circuit Break:** Route requests to the CPU-bound endpoint away from general API pods, or return `HTTP 503 Service Unavailable` on that specific route temporarily to restore health for the rest of the application.
-* **Horizontal Scaling:** Temporarily scale up your container pod count. While it won't fix Event Loop blocking on a per-pod basis, it increases the total pool of available Event Loops across nodes.
+- **Shed Heavy Traffic / Rate Limit:** Apply edge rate limits (via Cloudflare, AWS WAF, or NGINX) specifically to the endpoint triggering the CPU-intensive operation to prevent complete service collapse.
+- **Isolate Instances / Circuit Break:** Route requests to the CPU-bound endpoint away from general API pods, or return `HTTP 503 Service Unavailable` on that specific route temporarily to restore health for the rest of the application.
+- **Horizontal Scaling:** Temporarily scale up your container pod count. While it won't fix Event Loop blocking on a per-pod basis, it increases the total pool of available Event Loops across nodes.
 
 ---
 
@@ -33,20 +33,20 @@ Incoming HTTP Request ──► [ Main Event Loop ] ──(Delegate Task)──�
 **Implementation Example using Piscina:**
 
 ```typescript
-import express from 'express';
-import Piscina from 'piscina';
-import path from 'path';
+import express from "express";
+import Piscina from "piscina";
+import path from "path";
 
 const app = express();
 
 // Initialize worker pool (auto-sized to CPU core count)
 const workerPool = new Piscina({
-  filename: path.resolve(__dirname, 'workers/heavyTaskWorker.js'),
-  maxThreads: Math.max(1, require('os').cpus().length - 1),
+  filename: path.resolve(__dirname, "workers/heavyTaskWorker.js"),
+  maxThreads: Math.max(1, require("os").cpus().length - 1),
 });
 
 // CPU-Intensive Route
-app.post('/api/v1/process-image', async (req, res, next) => {
+app.post("/api/v1/process-image", async (req, res, next) => {
   try {
     // Main thread stays non-blocking; work runs on background thread
     const result = await workerPool.run(req.body);
@@ -57,8 +57,7 @@ app.post('/api/v1/process-image', async (req, res, next) => {
 });
 
 // Other routes remain fast and responsive!
-app.get('/api/v1/health', (req, res) => res.send('OK'));
-
+app.get("/api/v1/health", (req, res) => res.send("OK"));
 ```
 
 ---
@@ -110,7 +109,6 @@ function processLargeArrayInChunks(array, processChunk, callback) {
 
   doChunk();
 }
-
 ```
 
 ---
@@ -119,8 +117,8 @@ function processLargeArrayInChunks(array, processChunk, callback) {
 
 If the CPU task is inherently resource-heavy and language-bound (e.g., Machine Learning inference, heavy data processing):
 
-* **Language Choice for Heavy Compute:** Move the heavy computation out of Node.js entirely into a service built with a language optimized for multi-threaded CPU concurrency (e.g., **Go**, **Rust**, or **Python** with multiprocessing).
-* **Dedicated Compute Cluster:** Deploy the specialized service on dedicated high-CPU cloud instances (e.g., AWS `c6i` instances) separated completely from your API web servers.
+- **Language Choice for Heavy Compute:** Move the heavy computation out of Node.js entirely into a service built with a language optimized for multi-threaded CPU concurrency (e.g., **Go**, **Rust**, or **Python** with multiprocessing).
+- **Dedicated Compute Cluster:** Deploy the specialized service on dedicated high-CPU cloud instances (e.g., AWS `c6i` instances) separated completely from your API web servers.
 
 ---
 
@@ -175,15 +173,14 @@ npm install -D typescript @types/node @types/express ts-node
 BullMQ uses `ioredis` under the hood. Create a shared Redis connection configuration object.
 
 ```typescript
-import { ConnectionOptions } from 'bullmq';
+import { ConnectionOptions } from "bullmq";
 
 export const redisConnection: ConnectionOptions = {
-  host: process.env.REDIS_HOST || 'localhost',
+  host: process.env.REDIS_HOST || "localhost",
   port: Number(process.env.REDIS_PORT) || 6379,
   // maxRetriesPerRequest MUST be null for BullMQ workers
   maxRetriesPerRequest: null,
 };
-
 ```
 
 ---
@@ -193,16 +190,16 @@ export const redisConnection: ConnectionOptions = {
 Define the payload structure and export a dedicated `Queue` instance to add jobs from Express controllers.
 
 ```typescript
-import { Queue } from 'bullmq';
-import { redisConnection } from '../config/redis';
+import { Queue } from "bullmq";
+import { redisConnection } from "../config/redis";
 
 export interface ReportJobData {
   userId: string;
-  reportType: 'PDF' | 'CSV';
+  reportType: "PDF" | "CSV";
   filters: Record<string, any>;
 }
 
-export const REPORT_QUEUE_NAME = 'report-generation-queue';
+export const REPORT_QUEUE_NAME = "report-generation-queue";
 
 // Create and export the Queue instance
 export const reportQueue = new Queue<ReportJobData>(REPORT_QUEUE_NAME, {
@@ -210,14 +207,13 @@ export const reportQueue = new Queue<ReportJobData>(REPORT_QUEUE_NAME, {
   defaultJobOptions: {
     attempts: 3, // Retry failed jobs up to 3 times
     backoff: {
-      type: 'exponential', // Exponential backoff strategy
-      delay: 5000,         // Initial delay 5 seconds
+      type: "exponential", // Exponential backoff strategy
+      delay: 5000, // Initial delay 5 seconds
     },
     removeOnComplete: { count: 100 }, // Keep last 100 completed jobs in Redis
-    removeOnFail: { count: 500 },     // Keep last 500 failed jobs for debugging
+    removeOnFail: { count: 500 }, // Keep last 500 failed jobs for debugging
   },
 });
-
 ```
 
 ---
@@ -227,17 +223,21 @@ export const reportQueue = new Queue<ReportJobData>(REPORT_QUEUE_NAME, {
 The worker process pulls jobs from Redis and executes the heavy processing. In production, this can run in a separate process or container to keep the Express server lightweight.
 
 ```typescript
-import { Worker, Job } from 'bullmq';
-import { redisConnection } from '../config/redis';
-import { REPORT_QUEUE_NAME, ReportJobData } from '../queues/report.queue';
+import { Worker, Job } from "bullmq";
+import { redisConnection } from "../config/redis";
+import { REPORT_QUEUE_NAME, ReportJobData } from "../queues/report.queue";
 
 /**
  * Simulated Heavy CPU/IO Operation
  */
-async function processReport(job: Job<ReportJobData>): Promise<{ downloadUrl: string }> {
+async function processReport(
+  job: Job<ReportJobData>,
+): Promise<{ downloadUrl: string }> {
   const { userId, reportType } = job.data;
-  
-  console.log(`[Worker] Starting job ${job.id} for user ${userId} (${reportType})...`);
+
+  console.log(
+    `[Worker] Starting job ${job.id} for user ${userId} (${reportType})...`,
+  );
 
   // Update progress periodically (0% -> 100%)
   await job.updateProgress(10);
@@ -265,22 +265,21 @@ export const reportWorker = new Worker<ReportJobData>(
   {
     connection: redisConnection,
     concurrency: 5, // Process up to 5 jobs concurrently on this worker
-  }
+  },
 );
 
 // --- Event Listeners for Observability ---
-reportWorker.on('completed', (job, result) => {
+reportWorker.on("completed", (job, result) => {
   console.log(` Job ${job.id} has completed! Result:`, result);
 });
 
-reportWorker.on('failed', (job, err) => {
+reportWorker.on("failed", (job, err) => {
   console.error(`❌ Job ${job?.id} failed with error: ${err.message}`);
 });
 
-reportWorker.on('progress', (job, progress) => {
+reportWorker.on("progress", (job, progress) => {
   console.log(` Job ${job.id} progress: ${progress}%`);
 });
-
 ```
 
 ---
@@ -290,33 +289,35 @@ reportWorker.on('progress', (job, progress) => {
 The Express controller accepts the request, pushes a job into the queue, and immediately responds with `HTTP 202 Accepted` along with a `jobId` for status polling.
 
 ```typescript
-import express, { Request, Response } from 'express';
-import { reportQueue, ReportJobData } from './queues/report.queue';
+import express, { Request, Response } from "express";
+import { reportQueue, ReportJobData } from "./queues/report.queue";
 
 // Import worker so it starts listening in the same app (or launch in separate process)
-import './workers/report.worker';
+import "./workers/report.worker";
 
 const app = express();
 app.use(express.json());
 
 // --- ROUTE 1: Enqueue Asynchronous Job (Non-blocking: < 10ms response time) ---
-app.post('/api/v1/reports/generate', async (req: Request, res: Response) => {
+app.post("/api/v1/reports/generate", async (req: Request, res: Response) => {
   const { userId, reportType, filters } = req.body;
 
   if (!userId || !reportType) {
-    return res.status(400).json({ error: 'userId and reportType are required.' });
+    return res
+      .status(400)
+      .json({ error: "userId and reportType are required." });
   }
 
   try {
     // Add job to BullMQ queue
     const job = await reportQueue.add(
-      'generate-user-report', // Job name
-      { userId, reportType, filters } as ReportJobData
+      "generate-user-report", // Job name
+      { userId, reportType, filters } as ReportJobData,
     );
 
     // Immediately return HTTP 202 Accepted
     return res.status(202).json({
-      message: 'Report generation queued successfully.',
+      message: "Report generation queued successfully.",
       jobId: job.id,
       statusUrl: `/api/v1/reports/status/${job.id}`,
     });
@@ -326,38 +327,40 @@ app.post('/api/v1/reports/generate', async (req: Request, res: Response) => {
 });
 
 // --- ROUTE 2: Poll Job Status & Progress ---
-app.get('/api/v1/reports/status/:jobId', async (req: Request, res: Response) => {
-  const { jobId } = req.params;
+app.get(
+  "/api/v1/reports/status/:jobId",
+  async (req: Request, res: Response) => {
+    const { jobId } = req.params;
 
-  try {
-    const job = await reportQueue.getJob(jobId);
+    try {
+      const job = await reportQueue.getJob(jobId);
 
-    if (!job) {
-      return res.status(404).json({ error: 'Job not found or expired.' });
+      if (!job) {
+        return res.status(404).json({ error: "Job not found or expired." });
+      }
+
+      const state = await job.getState(); // 'active' | 'completed' | 'failed' | 'delayed' | 'waiting'
+      const progress = job.progress;
+      const result = job.returnvalue;
+      const failedReason = job.failedReason;
+
+      return res.json({
+        jobId: job.id,
+        state,
+        progress,
+        result: state === "completed" ? result : null,
+        error: state === "failed" ? failedReason : null,
+      });
+    } catch (error: any) {
+      return res.status(500).json({ error: error.message });
     }
-
-    const state = await job.getState(); // 'active' | 'completed' | 'failed' | 'delayed' | 'waiting'
-    const progress = job.progress;
-    const result = job.returnvalue;
-    const failedReason = job.failedReason;
-
-    return res.json({
-      jobId: job.id,
-      state,
-      progress,
-      result: state === 'completed' ? result : null,
-      error: state === 'failed' ? failedReason : null,
-    });
-  } catch (error: any) {
-    return res.status(500).json({ error: error.message });
-  }
-});
+  },
+);
 
 const PORT = 3000;
 app.listen(PORT, () => {
   console.log(`🚀 Express server listening on http://localhost:${PORT}`);
 });
-
 ```
 
 ---
@@ -381,7 +384,6 @@ curl -X POST http://localhost:3000/api/v1/reports/generate \
   "jobId": "1",
   "statusUrl": "/api/v1/reports/status/1"
 }
-
 ```
 
 #### 2. Poll Status During Execution
@@ -401,7 +403,6 @@ curl http://localhost:3000/api/v1/reports/status/1
   "result": null,
   "error": null
 }
-
 ```
 
 **Response (After Completion):**
@@ -416,7 +417,6 @@ curl http://localhost:3000/api/v1/reports/status/1
   },
   "error": null
 }
-
 ```
 
 ---
@@ -451,13 +451,13 @@ npm install @bull-board/express @bull-board/api
 You create an `ExpressAdapter`, register your queues using `BullMQAdapter`, and mount the router onto a protected route path (such as `/admin/queues`).
 
 ```typescript
-import express from 'express';
-import { createBullBoard } from '@bull-board/api';
-import { BullMQAdapter } from '@bull-board/api/bullMQAdapter';
-import { ExpressAdapter } from '@bull-board/express';
+import express from "express";
+import { createBullBoard } from "@bull-board/api";
+import { BullMQAdapter } from "@bull-board/api/bullMQAdapter";
+import { ExpressAdapter } from "@bull-board/express";
 
 // Import your existing queues
-import { reportQueue } from './queues/report.queue';
+import { reportQueue } from "./queues/report.queue";
 // import { emailQueue } from './queues/email.queue'; // Add any other queues you have
 
 const app = express();
@@ -467,7 +467,7 @@ app.use(express.json());
 const serverAdapter = new ExpressAdapter();
 
 // Set the base path where the UI will be mounted
-serverAdapter.setBasePath('/admin/queues');
+serverAdapter.setBasePath("/admin/queues");
 
 // 2. Initialize Bull-Board with your registered queues
 createBullBoard({
@@ -479,37 +479,44 @@ createBullBoard({
 });
 
 // 3. (Production Best Practice) Protect the admin UI route
-const basicAuthMiddleware = (req: express.Request, res: express.Response, next: express.NextFunction) => {
+const basicAuthMiddleware = (
+  req: express.Request,
+  res: express.Response,
+  next: express.NextFunction,
+) => {
   const authHeader = req.headers.authorization;
   if (!authHeader) {
-    res.setHeader('WWW-Authenticate', 'Basic realm="Admin Area"');
-    return res.status(401).send('Authentication required');
+    res.setHeader("WWW-Authenticate", 'Basic realm="Admin Area"');
+    return res.status(401).send("Authentication required");
   }
 
-  const credentials = Buffer.from(authHeader.split(' ')[1], 'base64').toString('ascii');
-  const [username, password] = credentials.split(':');
+  const credentials = Buffer.from(authHeader.split(" ")[1], "base64").toString(
+    "ascii",
+  );
+  const [username, password] = credentials.split(":");
 
   // Replace with environment variables in production
-  if (username === 'admin' && password === 'supersecret') {
+  if (username === "admin" && password === "supersecret") {
     return next();
   }
 
-  res.setHeader('WWW-Authenticate', 'Basic realm="Admin Area"');
-  return res.status(401).send('Invalid credentials');
+  res.setHeader("WWW-Authenticate", 'Basic realm="Admin Area"');
+  return res.status(401).send("Invalid credentials");
 };
 
 // 4. Mount Bull-Board router onto Express
-app.use('/admin/queues', basicAuthMiddleware, serverAdapter.getRouter());
+app.use("/admin/queues", basicAuthMiddleware, serverAdapter.getRouter());
 
 // --- YOUR EXISTING EXPRESS ROUTES BELOW ---
-app.get('/api/v1/health', (req, res) => res.json({ status: 'OK' }));
+app.get("/api/v1/health", (req, res) => res.json({ status: "OK" }));
 
 const PORT = 3000;
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
-  console.log(`📊 Bull-Board Dashboard available at http://localhost:${PORT}/admin/queues`);
+  console.log(
+    `📊 Bull-Board Dashboard available at http://localhost:${PORT}/admin/queues`,
+  );
 });
-
 ```
 
 ---
@@ -549,8 +556,8 @@ Navigating to **`http://localhost:3000/admin/queues`** opens a dashboard that gi
 
 ### Production Best Practices
 
-* **Always Protect the Dashboard Path:** Never expose the dashboard to the public internet without authentication (Basic Auth, OAuth, or an admin session check middleware) as it allows modifying or deleting database-backed queue data.
-* **Read-Only Mode Option:** If you want non-admin engineers to view job status without the ability to trigger retries or deletions, you can configure Bull-Board with read-only settings:
+- **Always Protect the Dashboard Path:** Never expose the dashboard to the public internet without authentication (Basic Auth, OAuth, or an admin session check middleware) as it allows modifying or deleting database-backed queue data.
+- **Read-Only Mode Option:** If you want non-admin engineers to view job status without the ability to trigger retries or deletions, you can configure Bull-Board with read-only settings:
 
 ```typescript
 createBullBoard({
@@ -558,11 +565,10 @@ createBullBoard({
   serverAdapter,
   options: {
     uiConfig: {
-      boardTitle: 'Production Queue Monitor',
+      boardTitle: "Production Queue Monitor",
     },
   },
 });
-
 ```
 
 Show me how to stream BullMQ job progress updates to a React client in real time using Socket.io instead of polling.
@@ -616,14 +622,13 @@ backend/
 ### Step 1: Redis Configuration (`src/config/redis.ts`)
 
 ```typescript
-import { ConnectionOptions } from 'bullmq';
+import { ConnectionOptions } from "bullmq";
 
 export const redisConnection: ConnectionOptions = {
-  host: process.env.REDIS_HOST || 'localhost',
+  host: process.env.REDIS_HOST || "localhost",
   port: Number(process.env.REDIS_PORT) || 6379,
   maxRetriesPerRequest: null,
 };
-
 ```
 
 ### Step 2: Queue & Worker Setup (`src/queues/report.queue.ts` & `src/workers/report.worker.ts`)
@@ -632,27 +637,26 @@ Define the queue and worker. The worker updates job progress using `job.updatePr
 
 ```typescript
 // src/queues/report.queue.ts
-import { Queue } from 'bullmq';
-import { redisConnection } from '../config/redis';
+import { Queue } from "bullmq";
+import { redisConnection } from "../config/redis";
 
 export interface ReportJobData {
   userId: string;
   reportType: string;
 }
 
-export const REPORT_QUEUE_NAME = 'report-stream-queue';
+export const REPORT_QUEUE_NAME = "report-stream-queue";
 
 export const reportQueue = new Queue<ReportJobData>(REPORT_QUEUE_NAME, {
   connection: redisConnection,
 });
-
 ```
 
 ```typescript
 // src/workers/report.worker.ts
-import { Worker, Job } from 'bullmq';
-import { redisConnection } from '../config/redis';
-import { REPORT_QUEUE_NAME, ReportJobData } from '../queues/report.queue';
+import { Worker, Job } from "bullmq";
+import { redisConnection } from "../config/redis";
+import { REPORT_QUEUE_NAME, ReportJobData } from "../queues/report.queue";
 
 export const reportWorker = new Worker<ReportJobData>(
   REPORT_QUEUE_NAME,
@@ -676,9 +680,8 @@ export const reportWorker = new Worker<ReportJobData>(
       downloadUrl: `https://storage.example.com/reports/${job.data.userId}_${job.id}.pdf`,
     };
   },
-  { connection: redisConnection }
+  { connection: redisConnection },
 );
-
 ```
 
 ### Step 3: Socket.io Integration & BullMQ Event Forwarding (`src/sockets/jobSocket.ts`)
@@ -686,54 +689,53 @@ export const reportWorker = new Worker<ReportJobData>(
 Bind BullMQ worker events (`progress`, `completed`, `failed`) directly to Socket.io room broadcasts using `job.id` as the room topic.
 
 ```typescript
-import { Server, Socket } from 'socket.io';
-import { reportWorker } from '../workers/report.worker';
+import { Server, Socket } from "socket.io";
+import { reportWorker } from "../workers/report.worker";
 
 export function setupJobSocket(io: Server) {
   // 1. Client connects and joins a specific job room
-  io.on('connection', (socket: Socket) => {
+  io.on("connection", (socket: Socket) => {
     console.log(`🔌 Client connected to WebSocket: ${socket.id}`);
 
-    socket.on('joinJob', (jobId: string) => {
+    socket.on("joinJob", (jobId: string) => {
       socket.join(`job:${jobId}`);
       console.log(`👤 Client ${socket.id} joined room for job:${jobId}`);
     });
 
-    socket.on('leaveJob', (jobId: string) => {
+    socket.on("leaveJob", (jobId: string) => {
       socket.leave(`job:${jobId}`);
       console.log(`👤 Client ${socket.id} left room for job:${jobId}`);
     });
 
-    socket.on('disconnect', () => {
+    socket.on("disconnect", () => {
       console.log(`❌ Client disconnected: ${socket.id}`);
     });
   });
 
   // 2. Forward BullMQ Worker Events to Socket.io Rooms
-  reportWorker.on('progress', (job, progress) => {
-    io.to(`job:${job.id}`).emit('jobProgress', {
+  reportWorker.on("progress", (job, progress) => {
+    io.to(`job:${job.id}`).emit("jobProgress", {
       jobId: job.id,
       progress,
     });
   });
 
-  reportWorker.on('completed', (job, result) => {
-    io.to(`job:${job.id}`).emit('jobCompleted', {
+  reportWorker.on("completed", (job, result) => {
+    io.to(`job:${job.id}`).emit("jobCompleted", {
       jobId: job.id,
       result,
     });
   });
 
-  reportWorker.on('failed', (job, err) => {
+  reportWorker.on("failed", (job, err) => {
     if (job) {
-      io.to(`job:${job.id}`).emit('jobFailed', {
+      io.to(`job:${job.id}`).emit("jobFailed", {
         jobId: job.id,
         error: err.message,
       });
     }
   });
 }
-
 ```
 
 ### Step 4: Express Server Entrypoint (`src/app.ts`)
@@ -741,12 +743,12 @@ export function setupJobSocket(io: Server) {
 Attach Express and Socket.io to a shared HTTP server.
 
 ```typescript
-import express, { Request, Response } from 'express';
-import { createServer } from 'http';
-import { Server } from 'socket.io';
-import cors from 'cors';
-import { reportQueue } from './queues/report.queue';
-import { setupJobSocket } from './sockets/jobSocket';
+import express, { Request, Response } from "express";
+import { createServer } from "http";
+import { Server } from "socket.io";
+import cors from "cors";
+import { reportQueue } from "./queues/report.queue";
+import { setupJobSocket } from "./sockets/jobSocket";
 
 const app = express();
 app.use(cors());
@@ -757,8 +759,8 @@ const httpServer = createServer(app);
 // Initialize Socket.io Server
 const io = new Server(httpServer, {
   cors: {
-    origin: 'http://localhost:5173', // React Client Origin
-    methods: ['GET', 'POST'],
+    origin: "http://localhost:5173", // React Client Origin
+    methods: ["GET", "POST"],
   },
 });
 
@@ -766,13 +768,13 @@ const io = new Server(httpServer, {
 setupJobSocket(io);
 
 // Enqueue Route
-app.post('/api/v1/reports', async (req: Request, res: Response) => {
+app.post("/api/v1/reports", async (req: Request, res: Response) => {
   const { userId, reportType } = req.body;
 
-  const job = await reportQueue.add('generate-report', { userId, reportType });
+  const job = await reportQueue.add("generate-report", { userId, reportType });
 
   return res.status(202).json({
-    message: 'Report job enqueued',
+    message: "Report job enqueued",
     jobId: job.id,
   });
 });
@@ -781,7 +783,6 @@ const PORT = 4000;
 httpServer.listen(PORT, () => {
   console.log(`🚀 Backend server listening on http://localhost:${PORT}`);
 });
-
 ```
 
 ---
@@ -799,7 +800,7 @@ npm install socket.io-client
 
 This component enqueues a report via HTTP, joins the Socket.io room using the returned `jobId`, listens for progress and completion events, and automatically leaves the room when finished.
 
-```tsx
+```js
 import React, { useState, useEffect } from 'react';
 import { io, Socket } from 'socket.io-client';
 
@@ -937,17 +938,18 @@ export const JobProgressTracker: React.FC = () => {
 2. **Distributed Workers (Redis Pub/Sub):** If your Express WebSocket server and BullMQ workers run on separate container pods, use **`QueueEvents`** from BullMQ. `QueueEvents` listens to Redis Pub/Sub directly, enabling the API/Socket server to receive progress events from remote worker pods:
 
 ```typescript
-import { QueueEvents } from 'bullmq';
-import { redisConnection } from './config/redis';
+import { QueueEvents } from "bullmq";
+import { redisConnection } from "./config/redis";
 
-const queueEvents = new QueueEvents(REPORT_QUEUE_NAME, { connection: redisConnection });
-
-queueEvents.on('progress', ({ jobId, data }) => {
-  io.to(`job:${jobId}`).emit('jobProgress', { jobId, progress: data });
+const queueEvents = new QueueEvents(REPORT_QUEUE_NAME, {
+  connection: redisConnection,
 });
 
-queueEvents.on('completed', ({ jobId, returnvalue }) => {
-  io.to(`job:${jobId}`).emit('jobCompleted', { jobId, result: returnvalue });
+queueEvents.on("progress", ({ jobId, data }) => {
+  io.to(`job:${jobId}`).emit("jobProgress", { jobId, progress: data });
 });
 
+queueEvents.on("completed", ({ jobId, returnvalue }) => {
+  io.to(`job:${jobId}`).emit("jobCompleted", { jobId, result: returnvalue });
+});
 ```

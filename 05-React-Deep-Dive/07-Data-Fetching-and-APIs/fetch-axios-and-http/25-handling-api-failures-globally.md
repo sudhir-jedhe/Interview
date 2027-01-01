@@ -31,11 +31,11 @@ Whether you use `axios` or standard `fetch`, create an API client that intercept
 
 ```typescript
 // api/client.ts
-import axios from 'axios';
-import { toast } from 'your-toast-library'; // e.g., react-hot-toast, sonner
+import axios from "axios";
+import { toast } from "your-toast-library"; // e.g., react-hot-toast, sonner
 
 export const apiClient = axios.create({
-  baseURL: 'https://api.example.com',
+  baseURL: "https://api.example.com",
   timeout: 10000,
 });
 
@@ -45,7 +45,7 @@ apiClient.interceptors.response.use(
   (error) => {
     // 1. Network / Connection Errors
     if (!error.response) {
-      toast.error('Network error. Please check your internet connection.');
+      toast.error("Network error. Please check your internet connection.");
       return Promise.reject(error);
     }
 
@@ -54,35 +54,34 @@ apiClient.interceptors.response.use(
     // 2. Status-Specific Global Logic
     switch (status) {
       case 401: // Unauthorized: Session expired or invalid token
-        toast.error('Session expired. Please log in again.');
-        localStorage.removeItem('authToken');
-        window.location.href = '/login';
+        toast.error("Session expired. Please log in again.");
+        localStorage.removeItem("authToken");
+        window.location.href = "/login";
         break;
 
       case 403: // Forbidden
-        toast.error('You do not have permission to perform this action.');
+        toast.error("You do not have permission to perform this action.");
         break;
 
       case 404: // Not Found (optional: handle globally or let page handle it)
-        toast.error(data?.message || 'Requested resource not found.');
+        toast.error(data?.message || "Requested resource not found.");
         break;
 
       case 500: // Server Crash
       case 502:
       case 503:
-        toast.error('Server error. Our engineers have been notified.');
+        toast.error("Server error. Our engineers have been notified.");
         // Log error to monitoring service (e.g., Sentry, LogRocket)
         logToSentry(error);
         break;
 
       default:
-        toast.error(data?.message || 'An unexpected error occurred.');
+        toast.error(data?.message || "An unexpected error occurred.");
     }
 
     return Promise.reject(error);
-  }
+  },
 );
-
 ```
 
 ---
@@ -93,39 +92,38 @@ If you don't use Axios, wrap native `fetch` in a custom function:
 
 ```typescript
 // api/fetchClient.ts
-import { toast } from 'your-toast-library';
+import { toast } from "your-toast-library";
 
 export async function customFetch(url: string, options: RequestInit = {}) {
   try {
     const response = await fetch(url, {
       ...options,
       headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${localStorage.getItem('token')}`,
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
         ...options.headers,
       },
     });
 
     if (!response.ok) {
       if (response.status === 401) {
-        window.location.href = '/login';
+        window.location.href = "/login";
       } else if (response.status >= 500) {
-        toast.error('A server error occurred. Please try again later.');
+        toast.error("A server error occurred. Please try again later.");
       }
-      
+
       const errorData = await response.json().catch(() => ({}));
       throw new Error(errorData.message || `HTTP Error ${response.status}`);
     }
 
     return await response.json();
   } catch (error: any) {
-    if (error.name === 'TypeError') {
-      toast.error('Network issue detected. Please check your connection.');
+    if (error.name === "TypeError") {
+      toast.error("Network issue detected. Please check your connection.");
     }
     throw error;
   }
 }
-
 ```
 
 ---
@@ -134,7 +132,7 @@ export async function customFetch(url: string, options: RequestInit = {}) {
 
 If you use **TanStack Query (React Query)**, you can configure a global default query/mutation cache handler so you don't have to write `onError` logic in every single component.
 
-```tsx
+```js
 // app/providers.tsx
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from '@tanstack/react-query';
 import { toast } from 'your-toast-library';
@@ -145,7 +143,7 @@ const queryClient = new QueryClient({
     onError: (error, query) => {
       // Skip showing global toast if the specific query opted out
       if (query.meta?.suppressGlobalError) return;
-      
+
       toast.error(`Error loading data: ${error.message}`);
     },
   }),
@@ -184,14 +182,13 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
 If a specific component wants to handle its own error (e.g., showing a inline form error instead of a global toast), set `meta.suppressGlobalError`:
 
-```tsx
+```js
 // Component-specific call suppressing global toast
 const { data } = useQuery({
-  queryKey: ['customData'],
+  queryKey: ["customData"],
   queryFn: fetchCustomData,
   meta: { suppressGlobalError: true }, // Global handler will ignore this error
 });
-
 ```
 
 ---
@@ -200,7 +197,7 @@ const { data } = useQuery({
 
 When an API failure causes a component to throw an exception during rendering, wrap your app (or sub-sections) in a **React Error Boundary** to prevent the entire screen from going blank.
 
-```tsx
+```js
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 
 interface Props {
@@ -296,7 +293,7 @@ Sentry.init({
   ],
   // Performance Monitoring
   tracesSampleRate: 1.0,      // Capture 100% of transactions in dev (lower to 0.1-0.2 in high-traffic production)
-  
+
   // Session Replays
   replaysSessionSampleRate: 0.1, // Record 10% of standard user sessions
   replaysOnErrorSampleRate: 1.0, // Record 100% of sessions when an error occurs
@@ -320,7 +317,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 
 Sentry provides a built-in `<Sentry.ErrorBoundary>` component that catches React component rendering errors, sends the stack trace directly to Sentry, and renders a fallback UI.
 
-```tsx
+```js
 // App.tsx
 import * as Sentry from '@sentry/react';
 
@@ -359,11 +356,11 @@ Network failures (like `500 Internal Server Error`) don't automatically trigger 
 
 ```typescript
 // api/client.ts
-import axios from 'axios';
-import * as Sentry from '@sentry/react';
+import axios from "axios";
+import * as Sentry from "@sentry/react";
 
 export const apiClient = axios.create({
-  baseURL: 'https://api.example.com',
+  baseURL: "https://api.example.com",
 });
 
 apiClient.interceptors.response.use(
@@ -375,18 +372,17 @@ apiClient.interceptors.response.use(
     if (!status || status >= 500) {
       Sentry.withScope((scope) => {
         // Attach extra context for debugging
-        scope.setTag('api_url', error.config?.url);
-        scope.setExtra('response_body', error.response?.data);
-        scope.setExtra('status_code', status);
-        
+        scope.setTag("api_url", error.config?.url);
+        scope.setExtra("response_body", error.response?.data);
+        scope.setExtra("status_code", status);
+
         Sentry.captureException(error);
       });
     }
 
     return Promise.reject(error);
-  }
+  },
 );
-
 ```
 
 ---
@@ -395,7 +391,7 @@ apiClient.interceptors.response.use(
 
 If you use React Query, attach Sentry monitoring to the global `QueryCache` and `MutationCache` so failed background fetches are logged automatically:
 
-```tsx
+```js
 // app/providers.tsx
 import { QueryClient, QueryClientProvider, QueryCache } from '@tanstack/react-query';
 import * as Sentry from '@sentry/react';
@@ -429,10 +425,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
 To make debugging actionable, attach authenticated user details and custom tags when users log into your app:
 
 ```typescript
-import * as Sentry from '@sentry/react';
+import * as Sentry from "@sentry/react";
 
 // Call this upon successful authentication
-export function identifyUserInSentry(user: { id: string; email: string; role: string }) {
+export function identifyUserInSentry(user: {
+  id: string;
+  email: string;
+  role: string;
+}) {
   Sentry.setUser({
     id: user.id,
     email: user.email,
@@ -444,7 +444,6 @@ export function identifyUserInSentry(user: { id: string; email: string; role: st
 export function clearSentryUser() {
   Sentry.setUser(null);
 }
-
 ```
 
 ---

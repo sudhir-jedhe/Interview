@@ -4,7 +4,7 @@ Here is the complete implementation of `useSelection` matching your specificatio
 
 ### Implementation
 
-```tsx
+```js
 import { useState, useCallback, useMemo, Dispatch, SetStateAction } from 'react';
 
 export type SelectionMode = 'single' | 'multiple';
@@ -120,7 +120,7 @@ export function useSelection(options: UseSelectionOptions = {}): UseSelectionRet
 
 ### Usage Example: Batch Invoice Actions & Table Rows
 
-```tsx
+```js
 import React from 'react';
 import { useSelection } from './useSelection';
 import { CheckSquare, Square, MinusSquare } from 'lucide-react';
@@ -263,9 +263,9 @@ export const InvoiceTable = () => {
 
 ### Key Operational Guarantees
 
-* **Preserved Click Order:** `selected` is kept as an `Array` so operations that depend on order (such as primary target, last active record, or ordered batching) preserve chronological user clicks.
-* **$O(1)$ Memoized Lookups:** `isSelected(id)` checks an internal `Set` rather than running `selected.includes(id)` on each call, ensuring smooth 60fps renders on large tables.
-* **Non-destructive Page Additions:** In `multiple` mode, `selectAll(pageIds)` merges target IDs with existing selections rather than blowing away items selected on prior pages.
+- **Preserved Click Order:** `selected` is kept as an `Array` so operations that depend on order (such as primary target, last active record, or ordered batching) preserve chronological user clicks.
+- **$O(1)$ Memoized Lookups:** `isSelected(id)` checks an internal `Set` rather than running `selected.includes(id)` on each call, ensuring smooth 60fps renders on large tables.
+- **Non-destructive Page Additions:** In `multiple` mode, `selectAll(pageIds)` merges target IDs with existing selections rather than blowing away items selected on prior pages.
 
 Show me how to replace the internal selection logic in PaginatedTable with this useSelection hook.
 
@@ -273,7 +273,7 @@ Integrating `useSelection` into `PaginatedTable` replaces manual `Set` manipulat
 
 ### 1. Updated `PaginatedTable`
 
-```tsx
+```js
 import React, { useState, useMemo, useRef, useCallback } from 'react';
 import {
   ChevronUp,
@@ -701,7 +701,7 @@ export function PaginatedTable<T extends Record<string, any>>({
 
 The table now supports switching between multi-select and single-select (`radio`) without internal state divergence:
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { PaginatedTable } from './PaginatedTable';
 import { ColumnDef } from './tableTypes';
@@ -761,9 +761,9 @@ export const DeviceMonitor = () => {
 
 ### Architectural Improvements
 
-* **Decoupled Selection Engine:** Moving selection out of `PaginatedTable` isolates table concerns (paging, slicing, sorting) from set tracking.
-* **Support for Single-Select Radios:** Setting `selectionMode="single"` switches the header checkbox off and renders radio inputs, ensuring at most one row can be selected at a time.
-* **Preserved Shift-Click Range Logic:** Range selections batch-resolve over `selection.setSelected` using the current page slice boundaries.
+- **Decoupled Selection Engine:** Moving selection out of `PaginatedTable` isolates table concerns (paging, slicing, sorting) from set tracking.
+- **Support for Single-Select Radios:** Setting `selectionMode="single"` switches the header checkbox off and renders radio inputs, ensuring at most one row can be selected at a time.
+- **Preserved Shift-Click Range Logic:** Range selections batch-resolve over `selection.setSelected` using the current page slice boundaries.
 
 Wiring batch mutations on selected table rows into `useAsyncAction` requires handling four key operational patterns:
 
@@ -778,7 +778,7 @@ Wiring batch mutations on selected table rows into `useAsyncAction` requires han
 
 This helper wraps individual item requests, reports progress via a callback, and respects the `AbortSignal`:
 
-```tsx
+```js
 // bulkActions.ts
 export interface BulkProgress {
   completed: number;
@@ -860,7 +860,7 @@ export async function executeBulkAction<T extends string | { id: string }>({
 
 This component binds `useAsyncAction` to `useSelection`, displaying a progress bar, cancel trigger, and diagnostic toast:
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useAsyncAction } from './useAsyncAction';
 import { useSelection } from './useSelection';
@@ -1030,7 +1030,7 @@ export const BatchActionToolbar = ({
 
 ### 3. Integrated Example with `PaginatedTable`
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { PaginatedTable } from './PaginatedTable';
 import { ColumnDef } from './tableTypes';
@@ -1101,6 +1101,6 @@ export const CustomerBatchManager = () => {
 
 ### Key Operational Guarantees
 
-* **Controlled Network Concurrency:** Splitting the array into chunks via `batchSize: 2` or `3` avoids running into browser maximum active connection limits (usually 6 per host) or rate-limiting thresholds (HTTP 429).
-* **Instant Cancellation:** Clicking **Cancel** executes `abort()`. Inside `executeBulkAction`, every chunk iteration tests `signal.aborted` immediately, halting further dispatch and cleanly returning partial results.
-* **Partial Error Handling:** Failed IDs remain checked in `useSelection` while successfully processed IDs are cleared. The user can see exactly which rows encountered issues and retry them without re-selecting everything.
+- **Controlled Network Concurrency:** Splitting the array into chunks via `batchSize: 2` or `3` avoids running into browser maximum active connection limits (usually 6 per host) or rate-limiting thresholds (HTTP 429).
+- **Instant Cancellation:** Clicking **Cancel** executes `abort()`. Inside `executeBulkAction`, every chunk iteration tests `signal.aborted` immediately, halting further dispatch and cleanly returning partial results.
+- **Partial Error Handling:** Failed IDs remain checked in `useSelection` while successfully processed IDs are cleared. The user can see exactly which rows encountered issues and retry them without re-selecting everything.

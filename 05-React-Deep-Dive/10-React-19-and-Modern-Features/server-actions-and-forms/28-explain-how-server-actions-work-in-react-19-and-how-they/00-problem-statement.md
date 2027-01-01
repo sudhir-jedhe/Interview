@@ -34,14 +34,14 @@ By placing `'use server'` at the top of a file, **every function exported from t
 
 ```typescript
 // app/actions.ts
-'use server';
+"use server";
 
-import { db } from '@/lib/db';
-import { revalidatePath } from 'next/cache';
+import { db } from "@/lib/db";
+import { revalidatePath } from "next/cache";
 
 export async function addBookmark(formData: FormData) {
-  const url = formData.get('url') as string;
-  const title = formData.get('title') as string;
+  const url = formData.get("url") as string;
+  const title = formData.get("title") as string;
 
   // 1. Direct database mutation on the server
   await db.bookmark.create({
@@ -49,16 +49,15 @@ export async function addBookmark(formData: FormData) {
   });
 
   // 2. Revalidate cached UI data (if using a framework cache)
-  revalidatePath('/bookmarks');
+  revalidatePath("/bookmarks");
 }
-
 ```
 
 ### Option B: Inline inside a Server Component
 
 You can also define Server Actions directly inside a Server Component body:
 
-```tsx
+```js
 // BookmarkPage.tsx (Server Component)
 import { db } from '@/lib/db';
 
@@ -82,4 +81,3 @@ export default async function BookmarkPage() {
 Client Components (`'use client'`) cannot execute server code directly, but they can **import and call Server Actions** seamlessly.
 
 React 19 provides multiple ways to invoke Server Actions from Client Components depending on the required level of interactivity:
-

@@ -2,7 +2,7 @@
 
 This is a favourite senior-level JavaScript interview question.
 
-***
+---
 
 ## stopPropagation()
 
@@ -10,15 +10,10 @@ Stops movement to parent elements.
 
 ### Example
 
-```jsx
-<div
-  onClick={() =>
-    console.log("Parent")
-  }
->
+```js
+<div onClick={() => console.log("Parent")}>
   <button
     onClick={(e) => {
-
       e.stopPropagation();
 
       console.log("Child");
@@ -42,7 +37,7 @@ Child ✅
 Parent ❌
 ```
 
-***
+---
 
 ## stopImmediatePropagation()
 
@@ -57,29 +52,19 @@ Remaining Handlers
 ### Example
 
 ```javascript
-button.addEventListener(
-  "click",
-  () => {
-    console.log("A");
-  }
-);
+button.addEventListener("click", () => {
+  console.log("A");
+});
 
-button.addEventListener(
-  "click",
-  (e) => {
+button.addEventListener("click", (e) => {
+  console.log("B");
 
-    console.log("B");
+  e.stopImmediatePropagation();
+});
 
-    e.stopImmediatePropagation();
-  }
-);
-
-button.addEventListener(
-  "click",
-  () => {
-    console.log("C");
-  }
-);
+button.addEventListener("click", () => {
+  console.log("C");
+});
 ```
 
 > **Output:**
@@ -93,5 +78,4 @@ B
 C ❌
 ```
 
-***
-
+---

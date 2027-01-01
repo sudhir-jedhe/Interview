@@ -4,13 +4,13 @@ JavaScript operators are symbols or keywords that perform operations on values a
 
 For senior JavaScript and React interviews, you should understand not only operator syntax but also:
 
-* How JavaScript evaluates expressions.
-* How type coercion affects operator results.
-* How short-circuit evaluation works.
-* How `&&`, `||`, and `??` differ.
-* How optional chaining prevents errors.
-* How operator precedence determines evaluation order.
-* How bitwise operators work internally.
+- How JavaScript evaluates expressions.
+- How type coercion affects operator results.
+- How short-circuit evaluation works.
+- How `&&`, `||`, and `??` differ.
+- How optional chaining prevents errors.
+- How operator precedence determines evaluation order.
+- How bitwise operators work internally.
 
 Let's cover each category with practical examples.
 
@@ -33,11 +33,11 @@ Arithmetic operators perform mathematical calculations.
 const a = 10;
 const b = 3;
 
-console.log(a + b);  // 13
-console.log(a - b);  // 7
-console.log(a * b);  // 30
-console.log(a / b);  // 3.3333333333333335
-console.log(a % b);  // 1
+console.log(a + b); // 13
+console.log(a - b); // 7
+console.log(a * b); // 30
+console.log(a / b); // 3.3333333333333335
+console.log(a % b); // 1
 console.log(a ** b); // 1000
 ```
 
@@ -48,7 +48,7 @@ Returns the remainder after division.
 ```js
 console.log(10 % 3); // 1
 console.log(20 % 4); // 0
-console.log(7 % 2);  // 1
+console.log(7 % 2); // 1
 ```
 
 **Real-world example: Check whether a number is even or odd.**
@@ -59,7 +59,7 @@ function checkNumber(number) {
 }
 
 console.log(checkNumber(10)); // Even
-console.log(checkNumber(7));  // Odd
+console.log(checkNumber(7)); // Odd
 ```
 
 ### **B. Exponentiation (**`**`**)**
@@ -67,8 +67,8 @@ console.log(checkNumber(7));  // Odd
 Raises the first operand to the power of the second.
 
 ```js
-console.log(2 ** 3);  // 8
-console.log(5 ** 2);  // 25
+console.log(2 ** 3); // 8
+console.log(5 ** 2); // 25
 console.log(10 ** 3); // 1000
 ```
 
@@ -82,7 +82,7 @@ Increment increases a variable by one. Decrement decreases it by one.
 let count = 5;
 
 console.log(count++); // 5
-console.log(count);   // 6
+console.log(count); // 6
 ```
 
 The current value is returned first, then the variable is incremented.
@@ -93,7 +93,7 @@ The current value is returned first, then the variable is incremented.
 let count = 5;
 
 console.log(++count); // 6
-console.log(count);   // 6
+console.log(count); // 6
 ```
 
 The variable is incremented first, then the new value is returned.
@@ -183,8 +183,8 @@ console.log(10 === "10");
 // false
 ```
 
-* `==` allows type coercion.
-* `===` does not perform type coercion.
+- `==` allows type coercion.
+- `===` does not perform type coercion.
 
 Prefer strict equality in production code unless loose equality is deliberately required.
 
@@ -501,7 +501,7 @@ It was introduced in ECMAScript 2020.
 
 ```js
 const employee = {
-  name: "John"
+  name: "John",
 };
 
 console.log(employee.address.city);
@@ -514,7 +514,7 @@ The `address` property is undefined, so accessing `.city` throws an error.
 
 ```js
 const employee = {
-  name: "John"
+  name: "John",
 };
 
 console.log(employee.address?.city);
@@ -527,8 +527,8 @@ console.log(employee.address?.city);
 const employee = {
   name: "John",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 console.log(employee.address?.city);
@@ -542,7 +542,7 @@ console.log(employee.company?.name);
 
 ```js
 const employee = {
-  name: "John"
+  name: "John",
 };
 
 employee.getDetails?.();
@@ -554,10 +554,7 @@ If the property exists but is not callable, optional chaining does not suppress 
 ### **C. Optional array access**
 
 ```js
-const employees = [
-  { name: "John" },
-  { name: "Mike" }
-];
+const employees = [{ name: "John" }, { name: "Mike" }];
 
 console.log(employees?.[0]?.name);
 // John
@@ -568,17 +565,13 @@ console.log(employees?.[5]?.name);
 
 ### **D. Optional chaining with function callbacks**
 
-```jsx
+```js
 function Employee({ onSave }) {
   const handleSave = () => {
     onSave?.();
   };
 
-  return (
-    <button onClick={handleSave}>
-      Save
-    </button>
-  );
+  return <button onClick={handleSave}>Save</button>;
 }
 ```
 
@@ -609,9 +602,9 @@ Bitwise operators perform operations on the binary representation of numbers.
 For ordinary `Number` operands, JavaScript converts them to 32-bit integers for bitwise operations.
 
 | Operator | Name                         | Example   |
-| -------- | ---------------------------- | --------- |
+| -------- | ---------------------------- | --------- | ----- | --- |
 | `&`      | AND                          | `5 & 1`   |
-| `\\|`    | OR                           | `5 \\| 1` |
+| `\\      | `                            | OR        | `5 \\ | 1`  |
 | `^`      | XOR                          | `5 ^ 1`   |
 | `~`      | NOT                          | `~5`      |
 | `<<`     | Left shift                   | `5 << 1`  |
@@ -722,9 +715,9 @@ Unlike `>>`, it always produces an unsigned 32-bit result represented as a Numbe
 Bitwise operators can represent multiple permissions using flags.
 
 ```js
-const READ = 1;    // 001
-const WRITE = 2;   // 010
-const DELETE = 4;  // 100
+const READ = 1; // 001
+const WRITE = 2; // 010
+const DELETE = 4; // 100
 
 const userPermissions = READ | WRITE;
 
@@ -739,8 +732,8 @@ const canRead = (userPermissions & READ) !== 0;
 const canWrite = (userPermissions & WRITE) !== 0;
 const canDelete = (userPermissions & DELETE) !== 0;
 
-console.log(canRead);   // true
-console.log(canWrite);  // true
+console.log(canRead); // true
+console.log(canWrite); // true
 console.log(canDelete); // false
 ```
 
@@ -761,9 +754,7 @@ condition ? expressionIfTrue : expressionIfFalse;
 ```js
 const age = 25;
 
-const result = age >= 18
-  ? "Adult"
-  : "Minor";
+const result = age >= 18 ? "Adult" : "Minor";
 
 console.log(result);
 // Adult
@@ -774,12 +765,7 @@ console.log(result);
 ```js
 function LoginStatus({ isLoggedIn }) {
   return (
-    <div>
-      {isLoggedIn
-        ? <h2>Welcome Back</h2>
-        : <h2>Please Login</h2>
-      }
-    </div>
+    <div>{isLoggedIn ? <h2>Welcome Back</h2> : <h2>Please Login</h2>}</div>
   );
 }
 ```
@@ -789,11 +775,7 @@ function LoginStatus({ isLoggedIn }) {
 ```js
 const marks = 85;
 
-const result = marks >= 90
-  ? "Excellent"
-  : marks >= 60
-    ? "Pass"
-    : "Fail";
+const result = marks >= 90 ? "Excellent" : marks >= 60 ? "Pass" : "Fail";
 
 console.log(result);
 // Pass
@@ -812,7 +794,7 @@ Checks whether a property exists in an object or its prototype chain.
 ```js
 const employee = {
   name: "John",
-  age: 30
+  age: 30,
 };
 
 console.log("name" in employee);
@@ -826,7 +808,7 @@ It checks property existence, not whether the value is defined.
 
 ```js
 const user = {
-  name: undefined
+  name: undefined,
 };
 
 console.log("name" in user);
@@ -852,13 +834,13 @@ console.log(numbers instanceof Object);
 Returns a string identifying the type of a value.
 
 ```js
-console.log(typeof "hello");     // "string"
-console.log(typeof 100);         // "number"
-console.log(typeof true);        // "boolean"
-console.log(typeof undefined);  // "undefined"
-console.log(typeof {});          // "object"
-console.log(typeof null);        // "object"
-console.log(typeof (() => {}));  // "function"
+console.log(typeof "hello"); // "string"
+console.log(typeof 100); // "number"
+console.log(typeof true); // "boolean"
+console.log(typeof undefined); // "undefined"
+console.log(typeof {}); // "object"
+console.log(typeof null); // "object"
+console.log(typeof (() => {})); // "function"
 ```
 
 ### **D. **`delete`
@@ -868,7 +850,7 @@ Deletes an object's own configurable property.
 ```js
 const employee = {
   name: "John",
-  age: 30
+  age: 30,
 };
 
 delete employee.age;
@@ -883,7 +865,7 @@ It does not directly delete a variable binding.
 
 ```js
 const employee = {
-  name: "John"
+  name: "John",
 };
 
 const city = employee.address?.city ?? "Unknown";
@@ -893,4 +875,3 @@ console.log(city);
 ```
 
 This is a common production pattern for safely accessing optional API data and providing fallback values.
-

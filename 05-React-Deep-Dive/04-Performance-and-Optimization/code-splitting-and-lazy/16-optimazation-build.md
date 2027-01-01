@@ -37,7 +37,7 @@ Bundling is the process of taking hundreds of individual JavaScript modules, CSS
 
 ### Why We Need It
 
-Browsers *can* import ES modules directly using standard `<script type="module">`, but fetching hundreds of tiny HTTP requests sequentially causes severe network latency and waterfall delays. Bundling reduces HTTP request overhead and makes compression (gzip/brotli) far more effective.
+Browsers _can_ import ES modules directly using standard `<script type="module">`, but fetching hundreds of tiny HTTP requests sequentially causes severe network latency and waterfall delays. Bundling reduces HTTP request overhead and makes compression (gzip/brotli) far more effective.
 
 ### Popular Bundlers
 
@@ -100,7 +100,7 @@ In frameworks like React, Vue, or Angular, you split code at the route level so 
 
 **In React (using `React.lazy` and Dynamic `import()`):**
 
-```jsx
+```js
 import React, { Suspense, lazy } from "react";
 
 // Dynamic import creates a separate bundle chunk (e.g., AdminPanel.chunk.js)
@@ -177,7 +177,7 @@ Frameworks have evolved away from run-time tree diffing by shifting the heavy li
 
 ### A. Compile-Time Frameworks (Svelte)
 
-As Rich Harris famously pointed out in his essay *"Virtual DOM is pure overhead"*, Svelte proved that a compiler can analyze your template at build time. It knows *exactly* which variable is bound to which DOM node. When `count` changes, Svelte doesn't diff a tree; it executes a surgical DOM update:
+As Rich Harris famously pointed out in his essay _"Virtual DOM is pure overhead"_, Svelte proved that a compiler can analyze your template at build time. It knows _exactly_ which variable is bound to which DOM node. When `count` changes, Svelte doesn't diff a tree; it executes a surgical DOM update:
 
 ```javascript
 // Compiled Svelte output (no VDOM, no diffing)

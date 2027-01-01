@@ -1,14 +1,16 @@
 # Is there a functional difference between these two?
 
-```tsx
+```js
 // Version A
-<Link href="/dashboard">Go to dashboard</Link>
+<Link href="/dashboard">Go to dashboard</Link>;
 
 // Version B
-'use client';
+("use client");
 function GoButton() {
   const router = useRouter();
-  return <button onClick={() => router.push('/dashboard')}>Go to dashboard</button>;
+  return (
+    <button onClick={() => router.push("/dashboard")}>Go to dashboard</button>
+  );
 }
 ```
 

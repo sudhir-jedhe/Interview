@@ -1,8 +1,8 @@
 # Output-Based: What does typing "hi" into the input show?
 
-```jsx
+```js
 function Input() {
-  const [value, setValue] = React.useState('');
+  const [value, setValue] = React.useState("");
   return <input value={value} />;
 }
 ```

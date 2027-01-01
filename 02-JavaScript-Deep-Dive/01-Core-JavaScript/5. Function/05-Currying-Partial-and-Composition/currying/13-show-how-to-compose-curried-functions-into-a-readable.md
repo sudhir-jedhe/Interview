@@ -4,8 +4,8 @@ Combining curried utility functions with `pipe()` allows you to build declarativ
 
 ### 1. The Core Primitives (`curry` and `pipe`)
 
-* **`pipe(...fns)`**: Takes functions and chains them left-to-right (`x => f(g(x))`).
-* **`curry(fn)`**: Allows configuring operations ahead of time so the data target can be supplied last ("data-last" style).
+- **`pipe(...fns)`**: Takes functions and chains them left-to-right (`x => f(g(x))`).
+- **`curry(fn)`**: Allows configuring operations ahead of time so the data target can be supplied last ("data-last" style).
 
 ```javascript
 // Universal curry
@@ -19,9 +19,10 @@ const curry = (fn) => {
 };
 
 // Left-to-right function composition
-const pipe = (...fns) => (initialValue) =>
-  fns.reduce((acc, fn) => fn(acc), initialValue);
-
+const pipe =
+  (...fns) =>
+  (initialValue) =>
+    fns.reduce((acc, fn) => fn(acc), initialValue);
 ```
 
 ---
@@ -49,12 +50,13 @@ const sortBy = curry((getter, array) =>
     const valA = getter(a);
     const valB = getter(b);
     return valA > valB ? 1 : valA < valB ? -1 : 0;
-  })
+  }),
 );
 
 // reduce :: ((b, a) -> b) -> b -> [a] -> b
-const reduce = curry((reducer, initial, array) => array.reduce(reducer, initial));
-
+const reduce = curry((reducer, initial, array) =>
+  array.reduce(reducer, initial),
+);
 ```
 
 ---
@@ -71,29 +73,59 @@ Suppose we have an e-commerce order dataset. We want to:
 ```javascript
 // Raw input dataset
 const rawOrders = [
-  { id: 'A1', customer: 'Alice', status: 'delivered', date: '2026-03-15', total: 120 },
-  { id: 'A2', customer: 'Bob',   status: 'pending',   date: '2026-04-10', total: 450 },
-  { id: 'A3', customer: 'Carol', status: 'delivered', date: '2025-11-20', total: 85 },
-  { id: 'A4', customer: 'Dave',  status: 'delivered', date: '2026-01-08', total: 310 },
-  { id: 'A5', customer: 'Eve',   status: 'delivered', date: '2026-06-22', total: 195 },
+  {
+    id: "A1",
+    customer: "Alice",
+    status: "delivered",
+    date: "2026-03-15",
+    total: 120,
+  },
+  {
+    id: "A2",
+    customer: "Bob",
+    status: "pending",
+    date: "2026-04-10",
+    total: 450,
+  },
+  {
+    id: "A3",
+    customer: "Carol",
+    status: "delivered",
+    date: "2025-11-20",
+    total: 85,
+  },
+  {
+    id: "A4",
+    customer: "Dave",
+    status: "delivered",
+    date: "2026-01-08",
+    total: 310,
+  },
+  {
+    id: "A5",
+    customer: "Eve",
+    status: "delivered",
+    date: "2026-06-22",
+    total: 195,
+  },
 ];
 
 // Composed pipeline: each function is pre-configured and waiting for the array
 const processDeliveredOrders2026 = pipe(
   // 1. Keep only delivered orders
-  filter((order) => order.status === 'delivered'),
+  filter((order) => order.status === "delivered"),
 
   // 2. Keep only 2026 orders
-  filter((order) => order.date.startsWith('2026')),
+  filter((order) => order.date.startsWith("2026")),
 
   // 3. Sort by total ascending
-  sortBy(prop('total')),
+  sortBy(prop("total")),
 
   // 4. Transform into clean customer report summaries
   map((order) => ({
     client: order.customer,
     amount: `$${order.total.toFixed(2)}`,
-  }))
+  })),
 );
 
 // Run the pipeline
@@ -108,7 +140,6 @@ Output:
   { client: 'Dave',  amount: '$310.00' }
 ]
 */
-
 ```
 
 ---
@@ -119,22 +150,21 @@ Because `pipe()` simply threads the output of each function into the next, your 
 
 ```javascript
 const calculate2026DeliveredRevenue = pipe(
-  filter((order) => order.status === 'delivered'),
-  filter((order) => order.date.startsWith('2026')),
-  map(prop('total')),
-  reduce((sum, amount) => sum + amount, 0)
+  filter((order) => order.status === "delivered"),
+  filter((order) => order.date.startsWith("2026")),
+  map(prop("total")),
+  reduce((sum, amount) => sum + amount, 0),
 );
 
-console.log(calculate2026DeliveredRevenue(rawOrders)); 
+console.log(calculate2026DeliveredRevenue(rawOrders));
 // Output: 625 (120 + 195 + 310)
-
 ```
 
 ---
 
 ### 5. Debugging Intermediate Steps (`trace`)
 
-A common question with point-free pipelines is: *"How do I inspect intermediate values without breaking the chain?"*
+A common question with point-free pipelines is: _"How do I inspect intermediate values without breaking the chain?"_
 
 Use a curried `trace` tap:
 
@@ -145,25 +175,24 @@ const trace = curry((label, data) => {
 });
 
 const debuggedPipeline = pipe(
-  filter((order) => order.status === 'delivered'),
-  trace('After Delivered Filter'),
-  map(prop('total')),
-  trace('Extracted Totals')
+  filter((order) => order.status === "delivered"),
+  trace("After Delivered Filter"),
+  map(prop("total")),
+  trace("Extracted Totals"),
 );
 
 debuggedPipeline(rawOrders);
-
 ```
 
 ---
 
 ### Why This Pattern Works Well
 
-* **Point-Free Readability:** Logic is stated in terms of actions (`filter`, `sortBy`, `map`) rather than loop bookkeeping (`for`, `i++`, temporary variables).
-* **Reusability:** Curried predicates like `filter(order => order.status === 'delivered')` or `sortBy(prop('total'))` can be exported and reused across multiple routes, services, or UI components.
-* **Testability:** Each stage is an isolated, pure function that can be unit-tested independently without mocking the rest of the flow.
+- **Point-Free Readability:** Logic is stated in terms of actions (`filter`, `sortBy`, `map`) rather than loop bookkeeping (`for`, `i++`, temporary variables).
+- **Reusability:** Curried predicates like `filter(order => order.status === 'delivered')` or `sortBy(prop('total'))` can be exported and reused across multiple routes, services, or UI components.
+- **Testability:** Each stage is an isolated, pure function that can be unit-tested independently without mocking the rest of the flow.
 
-*****************
+---
 
 # **Combining Currying, Pipe, and Functional Programming in JavaScript**
 
@@ -185,11 +214,7 @@ The main idea is to create reusable utility functions, configure them with argum
 Consider this pipeline:
 
 ```javascript
-const result = pipe(
-  filter(isDelivered),
-  sortBy(getTotal),
-  map(formatOrder)
-);
+const result = pipe(filter(isDelivered), sortBy(getTotal), map(formatOrder));
 
 result(orders);
 ```
@@ -229,8 +254,7 @@ const curry = (fn) => {
       return fn.apply(this, args);
     }
 
-    return (...nextArgs) =>
-      curried.apply(this, [...args, ...nextArgs]);
+    return (...nextArgs) => curried.apply(this, [...args, ...nextArgs]);
   };
 };
 ```
@@ -240,23 +264,19 @@ const curry = (fn) => {
 Suppose we have:
 
 ```javascript
-const filter = curry((predicate, array) =>
-  array.filter(predicate)
-);
+const filter = curry((predicate, array) => array.filter(predicate));
 ```
 
 The original function expects two arguments:
 
 ```javascript
-(predicate, array)
+(predicate, array);
 ```
 
 But currying lets us supply them separately:
 
 ```javascript
-const filterDelivered = filter(
-  order => order.status === "delivered"
-);
+const filterDelivered = filter((order) => order.status === "delivered");
 ```
 
 At this point, the function has received only one argument, so it returns another function.
@@ -283,8 +303,10 @@ We can configure an operation once and reuse it with different datasets.
 Your implementation:
 
 ```javascript
-const pipe = (...fns) => (initialValue) =>
-  fns.reduce((acc, fn) => fn(acc), initialValue);
+const pipe =
+  (...fns) =>
+  (initialValue) =>
+    fns.reduce((acc, fn) => fn(acc), initialValue);
 ```
 
 This is function composition from left to right.
@@ -292,15 +314,11 @@ This is function composition from left to right.
 Consider:
 
 ```javascript
-const double = x => x * 2;
-const addTen = x => x + 10;
-const square = x => x * x;
+const double = (x) => x * 2;
+const addTen = (x) => x + 10;
+const square = (x) => x * x;
 
-const calculate = pipe(
-  double,
-  addTen,
-  square
-);
+const calculate = pipe(double, addTen, square);
 
 console.log(calculate(5)); // 400
 ```
@@ -331,11 +349,15 @@ Notice that execution order is left to right, even though the nested mathematica
 For example:
 
 ```javascript
-const pipe = (...fns) =>
-  value => fns.reduce((acc, fn) => fn(acc), value);
+const pipe =
+  (...fns) =>
+  (value) =>
+    fns.reduce((acc, fn) => fn(acc), value);
 
-const compose = (...fns) =>
-  value => fns.reduceRight((acc, fn) => fn(acc), value);
+const compose =
+  (...fns) =>
+  (value) =>
+    fns.reduceRight((acc, fn) => fn(acc), value);
 ```
 
 ## **4. Building curried, data-last utility functions**
@@ -363,16 +385,13 @@ Let's understand each utility.
 ### **A. **`filter()`
 
 ```javascript
-const filter = curry((predicate, array) =>
-  array.filter(predicate)
-);
+const filter = curry((predicate, array) => array.filter(predicate));
 ```
 
 Example:
 
 ```javascript
-const isDelivered = order =>
-  order.status === "delivered";
+const isDelivered = (order) => order.status === "delivered";
 
 const filterDelivered = filter(isDelivered);
 
@@ -384,15 +403,13 @@ const result = filterDelivered(orders);
 ### **B. **`map()`
 
 ```javascript
-const map = curry((transform, array) =>
-  array.map(transform)
-);
+const map = curry((transform, array) => array.map(transform));
 ```
 
 Example:
 
 ```javascript
-const getCustomerNames = map(order => order.customer);
+const getCustomerNames = map((order) => order.customer);
 
 console.log(getCustomerNames(orders));
 ```
@@ -400,9 +417,7 @@ console.log(getCustomerNames(orders));
 ### **C. **`prop()`
 
 ```javascript
-const prop = curry((key, obj) =>
-  obj == null ? undefined : obj[key]
-);
+const prop = curry((key, obj) => (obj == null ? undefined : obj[key]));
 ```
 
 Example:
@@ -427,9 +442,7 @@ Here:
 ### **D. **`eq()`
 
 ```javascript
-const eq = curry((expected, actual) =>
-  actual === expected
-);
+const eq = curry((expected, actual) => actual === expected);
 ```
 
 Example:
@@ -438,7 +451,7 @@ Example:
 const isDelivered = eq("delivered");
 
 console.log(isDelivered("delivered")); // true
-console.log(isDelivered("pending"));   // false
+console.log(isDelivered("pending")); // false
 ```
 
 This is useful for creating reusable predicates.
@@ -452,7 +465,7 @@ const sortBy = curry((getter, array) =>
     const valB = getter(b);
 
     return valA > valB ? 1 : valA < valB ? -1 : 0;
-  })
+  }),
 );
 ```
 
@@ -475,19 +488,15 @@ The spread operator creates a shallow copy before sorting. This prevents mutatio
 ### **F. **`reduce()`
 
 ```javascript
-const reduce = curry(
-  (reducer, initial, array) =>
-    array.reduce(reducer, initial)
+const reduce = curry((reducer, initial, array) =>
+  array.reduce(reducer, initial),
 );
 ```
 
 Example:
 
 ```javascript
-const calculateTotal = reduce(
-  (total, amount) => total + amount,
-  0
-);
+const calculateTotal = reduce((total, amount) => total + amount, 0);
 
 console.log(calculateTotal([100, 200, 300])); // 600
 ```
@@ -500,13 +509,13 @@ Let's examine your original example.
 
 ```javascript
 const processDeliveredOrders2026 = pipe(
-  filter(order => order.status === "delivered"),
-  filter(order => order.date.startsWith("2026")),
+  filter((order) => order.status === "delivered"),
+  filter((order) => order.date.startsWith("2026")),
   sortBy(prop("total")),
-  map(order => ({
+  map((order) => ({
     client: order.customer,
-    amount: `$${order.total.toFixed(2)}`
-  }))
+    amount: `$${order.total.toFixed(2)}`,
+  })),
 );
 ```
 
@@ -525,11 +534,41 @@ Input:
 
 ```javascript
 const rawOrders = [
-  { id: "A1", customer: "Alice", status: "delivered", date: "2026-03-15", total: 120 },
-  { id: "A2", customer: "Bob", status: "pending", date: "2026-04-10", total: 450 },
-  { id: "A3", customer: "Carol", status: "delivered", date: "2025-11-20", total: 85 },
-  { id: "A4", customer: "Dave", status: "delivered", date: "2026-01-08", total: 310 },
-  { id: "A5", customer: "Eve", status: "delivered", date: "2026-06-22", total: 195 }
+  {
+    id: "A1",
+    customer: "Alice",
+    status: "delivered",
+    date: "2026-03-15",
+    total: 120,
+  },
+  {
+    id: "A2",
+    customer: "Bob",
+    status: "pending",
+    date: "2026-04-10",
+    total: 450,
+  },
+  {
+    id: "A3",
+    customer: "Carol",
+    status: "delivered",
+    date: "2025-11-20",
+    total: 85,
+  },
+  {
+    id: "A4",
+    customer: "Dave",
+    status: "delivered",
+    date: "2026-01-08",
+    total: 310,
+  },
+  {
+    id: "A5",
+    customer: "Eve",
+    status: "delivered",
+    date: "2026-06-22",
+    total: 195,
+  },
 ];
 ```
 
@@ -549,8 +588,8 @@ The remaining orders are sorted:
 [
   { customer: "Alice", total: 120 },
   { customer: "Eve", total: 195 },
-  { customer: "Dave", total: 310 }
-]
+  { customer: "Dave", total: 310 },
+];
 ```
 
 **Stage 4 — Transform the data**
@@ -561,8 +600,8 @@ The final output becomes:
 [
   { client: "Alice", amount: "$120.00" },
   { client: "Eve", amount: "$195.00" },
-  { client: "Dave", amount: "$310.00" }
-]
+  { client: "Dave", amount: "$310.00" },
+];
 ```
 
 The original `rawOrders` array remains unchanged.
@@ -575,10 +614,10 @@ Your revenue calculation:
 
 ```javascript
 const calculate2026DeliveredRevenue = pipe(
-  filter(order => order.status === "delivered"),
-  filter(order => order.date.startsWith("2026")),
+  filter((order) => order.status === "delivered"),
+  filter((order) => order.date.startsWith("2026")),
   map(prop("total")),
-  reduce((sum, amount) => sum + amount, 0)
+  reduce((sum, amount) => sum + amount, 0),
 );
 
 console.log(calculate2026DeliveredRevenue(rawOrders));
@@ -619,13 +658,13 @@ Example:
 
 ```javascript
 const debuggedPipeline = pipe(
-  filter(order => order.status === "delivered"),
+  filter((order) => order.status === "delivered"),
 
   trace("After delivered filter"),
 
   map(prop("total")),
 
-  trace("Extracted totals")
+  trace("Extracted totals"),
 );
 
 debuggedPipeline(rawOrders);
@@ -663,8 +702,7 @@ Your example describes point-free programming, but there is a small distinction 
 For example, this is not strictly point-free:
 
 ```javascript
-const getTotals = orders =>
-  orders.map(order => order.total);
+const getTotals = (orders) => orders.map((order) => order.total);
 ```
 
 Here, we explicitly mention `orders` and `order`.
@@ -686,8 +724,7 @@ The data is supplied only when the composed function is executed.
 Another example:
 
 ```javascript
-const isDelivered = order =>
-  order.status === "delivered";
+const isDelivered = (order) => order.status === "delivered";
 ```
 
 This is a predicate, but it is not point-free because it explicitly names its argument.
@@ -695,10 +732,7 @@ This is a predicate, but it is not point-free because it explicitly names its ar
 We can create it using `prop()` and `eq()`:
 
 ```javascript
-const isDelivered = pipe(
-  prop("status"),
-  eq("delivered")
-);
+const isDelivered = pipe(prop("status"), eq("delivered"));
 ```
 
 Now the function describes what to do without explicitly naming the order parameter.
@@ -712,7 +746,7 @@ Your original code is good for demonstrating functional composition, but a senio
 Your curry implementation relies on:
 
 ```javascript
-args.length >= fn.length
+args.length >= fn.length;
 ```
 
 However, JavaScript's `Function.length` has limitations.
@@ -742,11 +776,7 @@ Your comparator works well for numbers and strings, but missing values, mixed ty
 For example:
 
 ```javascript
-const orders = [
-  { total: 100 },
-  { total: undefined },
-  { total: 50 }
-];
+const orders = [{ total: 100 }, { total: undefined }, { total: 50 }];
 ```
 
 You should decide where missing values belong rather than relying on implicit comparisons.
@@ -756,11 +786,7 @@ You should decide where missing values belong rather than relying on implicit co
 This pipeline:
 
 ```javascript
-pipe(
-  filter(isDelivered),
-  filter(is2026),
-  map(prop("total"))
-);
+pipe(filter(isDelivered), filter(is2026), map(prop("total")));
 ```
 
 Traverses the data separately for each operation.
@@ -769,19 +795,14 @@ You can combine predicates:
 
 ```javascript
 const filterDelivered2026 = filter(
-  order =>
-    order.status === "delivered" &&
-    order.date.startsWith("2026")
+  (order) => order.status === "delivered" && order.date.startsWith("2026"),
 );
 ```
 
 Then:
 
 ```javascript
-pipe(
-  filterDelivered2026,
-  map(prop("total"))
-);
+pipe(filterDelivered2026, map(prop("total")));
 ```
 
 This reduces the number of filtering passes.
@@ -793,8 +814,10 @@ However, separate stages can be easier to read, test, and maintain. Performance 
 Your implementation:
 
 ```javascript
-const pipe = (...fns) => value =>
-  fns.reduce((acc, fn) => fn(acc), value);
+const pipe =
+  (...fns) =>
+  (value) =>
+    fns.reduce((acc, fn) => fn(acc), value);
 ```
 
 Works for synchronous functions.
@@ -804,25 +827,24 @@ If a stage returns a Promise, the next function receives that Promise rather tha
 For asynchronous pipelines, use:
 
 ```javascript
-const pipeAsync = (...fns) => initialValue =>
-  fns.reduce(
-    (promise, fn) => promise.then(fn),
-    Promise.resolve(initialValue)
-  );
+const pipeAsync =
+  (...fns) =>
+  (initialValue) =>
+    fns.reduce(
+      (promise, fn) => promise.then(fn),
+      Promise.resolve(initialValue),
+    );
 ```
 
 Example:
 
 ```javascript
-const fetchUser = id =>
-  fetch(`/api/users/${id}`).then(response => response.json());
+const fetchUser = (id) =>
+  fetch(`/api/users/${id}`).then((response) => response.json());
 
-const getUserName = user => user.name;
+const getUserName = (user) => user.name;
 
-const processUser = pipeAsync(
-  fetchUser,
-  getUserName
-);
+const processUser = pipeAsync(fetchUser, getUserName);
 
 processUser(101).then(console.log);
 ```
@@ -835,38 +857,33 @@ Here is a consolidated version of your utilities with clearer null handling and 
 
 ```javascript
 // 1. Generic curry
-const curry = fn => {
+const curry = (fn) => {
   function curried(...args) {
     if (args.length >= fn.length) {
       return fn.apply(this, args);
     }
 
-    return (...nextArgs) =>
-      curried.apply(this, [...args, ...nextArgs]);
+    return (...nextArgs) => curried.apply(this, [...args, ...nextArgs]);
   }
 
   return curried;
 };
 
 // 2. Left-to-right composition
-const pipe = (...fns) => initialValue =>
-  fns.reduce((value, fn) => fn(value), initialValue);
+const pipe =
+  (...fns) =>
+  (initialValue) =>
+    fns.reduce((value, fn) => fn(value), initialValue);
 
 // 3. Data-last utilities
-const filter = curry((predicate, array) =>
-  array.filter(predicate)
-);
+const filter = curry((predicate, array) => array.filter(predicate));
 
-const map = curry((transform, array) =>
-  array.map(transform)
-);
+const map = curry((transform, array) => array.map(transform));
 
-const prop = curry((key, obj) =>
-  obj == null ? undefined : obj[key]
-);
+const prop = curry((key, obj) => (obj == null ? undefined : obj[key]));
 
 const reduce = curry((reducer, initialValue, array) =>
-  array.reduce(reducer, initialValue)
+  array.reduce(reducer, initialValue),
 );
 
 // 4. Sorting utility
@@ -880,7 +897,7 @@ const sortBy = curry((getter, array) =>
     if (second == null) return -1;
 
     return first > second ? 1 : -1;
-  })
+  }),
 );
 
 // 5. Debugging utility
@@ -890,18 +907,17 @@ const trace = curry((label, value) => {
 });
 
 // 6. Business predicates
-const isDelivered2026 = order =>
-  order.status === "delivered" &&
-  order.date.startsWith("2026");
+const isDelivered2026 = (order) =>
+  order.status === "delivered" && order.date.startsWith("2026");
 
 // 7. Complete pipeline
 const processOrders = pipe(
   filter(isDelivered2026),
   sortBy(prop("total")),
-  map(order => ({
+  map((order) => ({
     client: order.customer,
-    amount: `$${order.total.toFixed(2)}`
-  }))
+    amount: `$${order.total.toFixed(2)}`,
+  })),
 );
 
 // 8. Execute
@@ -920,28 +936,25 @@ Imagine an enterprise order-management dashboard.
 
 The application receives thousands of orders from an API. Different components need different views:
 
-* Delivered orders
-* Pending orders
-* High-value orders
-* Revenue reports
-* Customer summaries
+- Delivered orders
+- Pending orders
+- High-value orders
+- Revenue reports
+- Customer summaries
 
 Instead of duplicating business logic in multiple React components, create reusable pipelines.
 
-```jsx
+```js
 import { useMemo } from "react";
 
 function OrderDashboard({ orders }) {
-  const deliveredOrders = useMemo(
-    () => processOrders(orders),
-    [orders]
-  );
+  const deliveredOrders = useMemo(() => processOrders(orders), [orders]);
 
   return (
     <div>
       <h2>Delivered Orders</h2>
 
-      {deliveredOrders.map(order => (
+      {deliveredOrders.map((order) => (
         <div key={order.client}>
           {order.client}: {order.amount}
         </div>

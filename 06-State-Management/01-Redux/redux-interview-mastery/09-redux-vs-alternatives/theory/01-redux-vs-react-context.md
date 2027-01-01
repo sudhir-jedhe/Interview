@@ -4,10 +4,10 @@ This is the single most common "why not just use X" question in Redux interviews
 
 ## Context is dependency injection, not state management
 
-`React.createContext` solves exactly one problem: avoiding prop drilling by letting a value be read from anywhere below a `Provider` without threading it through every intermediate component. It is a *transport mechanism*. It has no opinion about how the value it carries changes over time, no built-in update logic, and no concept of "action" or "reducer" unless you add one yourself.
+`React.createContext` solves exactly one problem: avoiding prop drilling by letting a value be read from anywhere below a `Provider` without threading it through every intermediate component. It is a _transport mechanism_. It has no opinion about how the value it carries changes over time, no built-in update logic, and no concept of "action" or "reducer" unless you add one yourself.
 
 ```javascript
-const ThemeContext = React.createContext('light');
+const ThemeContext = React.createContext("light");
 
 function App() {
   return (
@@ -18,16 +18,16 @@ function App() {
 }
 ```
 
-Nothing here manages *state* — `value="dark"` is just a static prop. Context becomes something resembling state management only once you pair it with `useState` or `useReducer` to hold the value that gets passed down.
+Nothing here manages _state_ — `value="dark"` is just a static prop. Context becomes something resembling state management only once you pair it with `useState` or `useReducer` to hold the value that gets passed down.
 
 ## Context + useReducer becomes "Redux-lite"
 
-```jsx
+```js
 const CartContext = React.createContext(null);
 
 function cartReducer(state, action) {
   switch (action.type) {
-    case 'itemAdded':
+    case "itemAdded":
       return { ...state, items: [...state.items, action.payload] };
     default:
       return state;
@@ -36,7 +36,11 @@ function cartReducer(state, action) {
 
 function CartProvider({ children }) {
   const [state, dispatch] = useReducer(cartReducer, { items: [] });
-  return <CartContext.Provider value={{ state, dispatch }}>{children}</CartContext.Provider>;
+  return (
+    <CartContext.Provider value={{ state, dispatch }}>
+      {children}
+    </CartContext.Provider>
+  );
 }
 ```
 
@@ -48,7 +52,7 @@ Three things Redux (or Zustand, or any dedicated store) gives you essentially fo
 
 1. **No middleware pipeline.** There's no equivalent of `applyMiddleware` — if you want logging, async side effects via thunks, or analytics-on-every-action, you write that by hand inside (or wrapping) your `dispatch`, every time, per context.
 2. **No DevTools/time-travel debugging.** Redux DevTools can inspect and replay the full action history because the store exposes a subscription API DevTools plugs into. A `useReducer` inside a component has no equivalent external hook.
-3. **No built-in selector-based render optimization.** Every consumer of a context re-renders whenever *any* value passed to the `Provider` changes — Context has no concept of "subscribe to just this slice," unlike `useSelector`, which only re-renders a component when its specific selected value changes. Combining several pieces of frequently-changing state in one context provider is a well-known perf trap for exactly this reason.
+3. **No built-in selector-based render optimization.** Every consumer of a context re-renders whenever _any_ value passed to the `Provider` changes — Context has no concept of "subscribe to just this slice," unlike `useSelector`, which only re-renders a component when its specific selected value changes. Combining several pieces of frequently-changing state in one context provider is a well-known perf trap for exactly this reason.
 
 ## The honest interview answer
 

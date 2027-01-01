@@ -1,6 +1,6 @@
 Here is a production-ready, highly flexible `useEventListener` React hook that works with DOM elements, the `window`, `document`, or media query lists—complete with TypeScript/JSDoc signatures for strict typing.
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 /**
@@ -21,10 +21,12 @@ export function useEventListener(eventName, handler, target, options) {
 
   useEffect(() => {
     // Determine the actual event target (supports RefObject or raw EventTarget)
-    const targetElement = target && "current" in target ? target.current : target;
+    const targetElement =
+      target && "current" in target ? target.current : target;
 
     // Default to window if no target is provided (and window exists for SSR safety)
-    const element = targetElement ?? (typeof window !== "undefined" ? window : null);
+    const element =
+      targetElement ?? (typeof window !== "undefined" ? window : null);
 
     if (!element?.addEventListener) return;
 
@@ -41,7 +43,6 @@ export function useEventListener(eventName, handler, target, options) {
     };
   }, [eventName, target, options]);
 }
-
 ```
 
 ---
@@ -50,7 +51,7 @@ export function useEventListener(eventName, handler, target, options) {
 
 #### 1. Listening to Global Key Presses (`window`)
 
-```jsx
+```js
 function KeyboardShortcut() {
   useEventListener("keydown", (event) => {
     if (event.key === "Escape") {
@@ -60,12 +61,11 @@ function KeyboardShortcut() {
 
   return <div>Press ESC to trigger action</div>;
 }
-
 ```
 
 #### 2. Listening to Specific Ref Element
 
-```jsx
+```js
 import { useRef } from "react";
 
 function HoverCard() {
@@ -76,12 +76,11 @@ function HoverCard() {
 
   return <button ref={buttonRef}>Hover me</button>;
 }
-
 ```
 
 #### 3. Listening with Event Options (`passive`, `capture`)
 
-```jsx
+```js
 function ScrollTracker() {
   useEventListener(
     "scroll",
@@ -89,19 +88,18 @@ function ScrollTracker() {
       console.log("Scroll position:", window.scrollY);
     },
     typeof window !== "undefined" ? window : null,
-    { passive: true } // Optimizes scroll performance
+    { passive: true }, // Optimizes scroll performance
   );
 
   return <div style={{ height: "200vh" }}>Scroll down</div>;
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Ref-Based Handler Mirroring:** Stores the callback in `handlerRef` so the underlying event listener is never needlessly torn down and re-attached when state changes inside the handler.
-* **Flexible Target Resolution:** Accepts `React.RefObject` (e.g., `buttonRef`), raw `EventTarget` (e.g., `document`, `window`), or defaults safely to `window`.
-* **SSR Safe:** Guards against missing `window` objects during server-side rendering in Next.js or Remix.
-* **Full Options Support:** Transparently passes standard `AddEventListenerOptions` (such as `{ passive: true }` or `{ capture: true }`).
+- **Ref-Based Handler Mirroring:** Stores the callback in `handlerRef` so the underlying event listener is never needlessly torn down and re-attached when state changes inside the handler.
+- **Flexible Target Resolution:** Accepts `React.RefObject` (e.g., `buttonRef`), raw `EventTarget` (e.g., `document`, `window`), or defaults safely to `window`.
+- **SSR Safe:** Guards against missing `window` objects during server-side rendering in Next.js or Remix.
+- **Full Options Support:** Transparently passes standard `AddEventListenerOptions` (such as `{ passive: true }` or `{ capture: true }`).

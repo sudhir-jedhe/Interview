@@ -61,21 +61,21 @@ let anotherAge = age;
 
 anotherAge = 30;
 
-console.log(age);        // 25
+console.log(age); // 25
 console.log(anotherAge); // 30
 ```
 
 ```js
 // Object example
 const user = {
-  name: "Alex"
+  name: "Alex",
 };
 
 const anotherUser = user;
 
 anotherUser.name = "John";
 
-console.log(user.name);        // John
+console.log(user.name); // John
 console.log(anotherUser.name); // John
 ```
 
@@ -199,10 +199,10 @@ Example:
 console.log((100).toString());
 // "100"
 
-console.log((true).toString());
+console.log(true.toString());
 // "true"
 
-console.log((100n).toString());
+console.log(100n.toString());
 // "100"
 
 console.log(Symbol("id").toString());
@@ -243,9 +243,9 @@ function isObject(value) {
   return typeof value === "object" && value !== null;
 }
 
-console.log(isObject({}));     // true
-console.log(isObject([]));     // true
-console.log(isObject(null));   // false
+console.log(isObject({})); // true
+console.log(isObject([])); // true
+console.log(isObject(null)); // false
 console.log(isObject("John")); // false
 ```
 
@@ -276,7 +276,7 @@ Compare with an object:
 
 ```js
 const employee = {
-  salary: 50000
+  salary: 50000,
 };
 
 function updateSalary(person) {
@@ -295,12 +295,12 @@ However, reassigning the parameter itself does not replace the caller's variable
 
 ```js
 const employee = {
-  salary: 50000
+  salary: 50000,
 };
 
 function replaceEmployee(person) {
   person = {
-    salary: 90000
+    salary: 90000,
   };
 }
 
@@ -356,7 +356,7 @@ Primitive immutability is especially important when working with React state.
 
 ### **Example 1: Updating string state**
 
-```jsx
+```js
 import { useState } from "react";
 
 function UserProfile() {
@@ -379,19 +379,19 @@ Here, a new string value is assigned through the state setter.
 
 ### **Example 2: Updating object state immutably**
 
-```jsx
+```js
 import { useState } from "react";
 
 function EmployeeProfile() {
   const [employee, setEmployee] = useState({
     name: "Alex",
-    salary: 50000
+    salary: 50000,
   });
 
   const updateSalary = () => {
-    setEmployee(previous => ({
+    setEmployee((previous) => ({
       ...previous,
-      salary: 70000
+      salary: 70000,
     }));
   };
 
@@ -486,4 +486,3 @@ Only with Symbol.for
 String(symbol) works, although implicit string concatenation with a Symbol throws.
 
 Check answers
-

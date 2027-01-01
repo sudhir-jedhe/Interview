@@ -32,14 +32,14 @@ Instead of putting everything inside one component, separate these concerns.
 
 ### **Example 1: Without Separation of Concerns**
 
-```jsx
+```js
 function PolicyDashboard() {
   const [policy, setPolicy] = React.useState(null);
 
   React.useEffect(() => {
     fetch("/api/policy")
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (data.age < 18) {
           console.log("Invalid policy holder");
         }
@@ -133,7 +133,7 @@ export function usePolicy() {
     async function loadPolicy() {
       try {
         const response = await fetch("/api/policy", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -166,10 +166,7 @@ export function usePolicy() {
 
 ```js
 import { usePolicy } from "../hooks/usePolicy";
-import {
-  calculatePremium,
-  validatePolicy
-} from "../utils/policyUtils";
+import { calculatePremium, validatePolicy } from "../utils/policyUtils";
 
 function PolicyDashboard() {
   const { policy, loading, error } = usePolicy();
@@ -186,9 +183,7 @@ function PolicyDashboard() {
     <div>
       <h2>{policy.holderName}</h2>
 
-      <p>
-        Premium: ₹{calculatePremium(policy.coverage)}
-      </p>
+      <p>Premium: ₹{calculatePremium(policy.coverage)}</p>
     </div>
   );
 }
@@ -210,4 +205,3 @@ These concepts are related but not identical.
 | Example: UI vs API layer                   | Example: A currency formatter handles formatting |
 
 **Senior-level point:** A clean architecture separates concerns without creating excessive layers or unnecessary files.
-

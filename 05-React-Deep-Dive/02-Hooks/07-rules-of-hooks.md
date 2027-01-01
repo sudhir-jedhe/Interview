@@ -12,7 +12,7 @@ React does **not** identify Hook state by name or key. Instead, internally, Reac
 
 ### What Happens If You Put a Hook Inside a Condition?
 
-```tsx
+```js
 // ❌ BROKEN: Conditional Hook call alters the sequence!
 function UserProfile({ isLoggedIn }: { isLoggedIn: boolean }) {
   // Hook 0: Always called first
@@ -33,14 +33,14 @@ function UserProfile({ isLoggedIn }: { isLoggedIn: boolean }) {
 
 ```
 
-* **Render 1 (`isLoggedIn = true`):**
-* Hook 0 ➔ `useState('dark')` (Index 0)
-* Hook 1 ➔ `useEffect(...)` (Index 1)
-* Hook 2 ➔ `useState(0)` (Index 2)
+- **Render 1 (`isLoggedIn = true`):**
+- Hook 0 ➔ `useState('dark')` (Index 0)
+- Hook 1 ➔ `useEffect(...)` (Index 1)
+- Hook 2 ➔ `useState(0)` (Index 2)
 
-* **Render 2 (`isLoggedIn = false`):**
-* Hook 0 ➔ `useState('dark')` (Index 0)
-* Hook 1 ➔ `useState(0)` (React matches this against Index 1, which was previously `useEffect`!) 💥 **React state breaks or crashes!**
+- **Render 2 (`isLoggedIn = false`):**
+- Hook 0 ➔ `useState('dark')` (Index 0)
+- Hook 1 ➔ `useState(0)` (React matches this against Index 1, which was previously `useEffect`!) 💥 **React state breaks or crashes!**
 
 ---
 
@@ -51,7 +51,7 @@ function UserProfile({ isLoggedIn }: { isLoggedIn: boolean }) {
 1. **At the top level of React Function Components.**
 2. **At the top level of Custom Hooks** (functions named `useSomething`).
 
-```tsx
+```js
 // ✅ CORRECT: Top-level declaration
 function UserProfile({ isLoggedIn }: { isLoggedIn: boolean }) {
   // 1. All hooks declared at the very top
@@ -77,11 +77,11 @@ function UserProfile({ isLoggedIn }: { isLoggedIn: boolean }) {
 
 ### ❌ DO NOT Call Hooks
 
-* Inside `if` / `else` conditions.
-* Inside `for`, `while`, or `.map()` loops.
-* Inside event handlers (`onClick`, `onSubmit`).
-* Inside class components.
-* Inside standard JavaScript utility functions.
+- Inside `if` / `else` conditions.
+- Inside `for`, `while`, or `.map()` loops.
+- Inside event handlers (`onClick`, `onSubmit`).
+- Inside class components.
+- Inside standard JavaScript utility functions.
 
 ---
 
@@ -91,10 +91,12 @@ function UserProfile({ isLoggedIn }: { isLoggedIn: boolean }) {
 
 Instead of placing `useEffect` inside a condition, **place the condition inside the `useEffect` body**:
 
-```tsx
+```js
 // ❌ WRONG
 if (shouldFetch) {
-  useEffect(() => { fetchApi(); }, []);
+  useEffect(() => {
+    fetchApi();
+  }, []);
 }
 
 // ✅ CORRECT
@@ -103,28 +105,26 @@ useEffect(() => {
     fetchApi();
   }
 }, [shouldFetch]);
-
 ```
 
 ### 2. Conditional Hooks with React Query / Custom Fetching
 
 If you use data-fetching hooks like `@tanstack/react-query`, use the `enabled` option instead of conditionally rendering the hook:
 
-```tsx
+```js
 // ✅ CORRECT: Controlled via hook options
 const { data } = useQuery({
-  queryKey: ['user', userId],
+  queryKey: ["user", userId],
   queryFn: () => fetchUser(userId),
   enabled: Boolean(userId), // Skips execution if userId is undefined
 });
-
 ```
 
 ### 3. Dynamic Lists / Loops
 
 If you need state or effects for multiple items in a list, **extract each item into its own child component**:
 
-```tsx
+```js
 // ❌ WRONG: Calling useState inside a loop
 function TodoList({ items }: { items: string[] }) {
   return items.map((item) => {

@@ -12,7 +12,6 @@ When you call a function using backticks:
 
 ```javascript
 tagFunction`Hello ${name}, you have ${count} alerts!`;
-
 ```
 
 The JavaScript engine translates it into:
@@ -20,25 +19,23 @@ The JavaScript engine translates it into:
 ```javascript
 tagFunction(
   ["Hello ", ", you have ", " alerts!"], // 1. Array of static string chunks
-  name,                                  // 2. First interpolated value
-  count                                  // 3. Second interpolated value
+  name, // 2. First interpolated value
+  count, // 3. Second interpolated value
 );
-
 ```
 
 ```javascript
 function highlight(strings, ...values) {
   return strings.reduce((acc, str, i) => {
-    const val = values[i] !== undefined ? `<strong>${values[i]}</strong>` : '';
+    const val = values[i] !== undefined ? `<strong>${values[i]}</strong>` : "";
     return acc + str + val;
-  }, '');
+  }, "");
 }
 
-const user = 'Alex';
+const user = "Alex";
 const unread = 5;
 console.log(highlight`User ${user} has ${unread} messages.`);
 // Output: "User <strong>Alex</strong> has <strong>5</strong> messages."
-
 ```
 
 ---
@@ -47,8 +44,8 @@ console.log(highlight`User ${user} has ${unread} messages.`);
 
 Libraries like `styled-components` or Emotion use tagged template literals to accept raw CSS strings mixed with dynamic prop-interpolating functions: `styled.button` is a factory returning a React component.
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 // Simplified mini-styled-components implementation
 const styled = {
@@ -57,9 +54,9 @@ const styled = {
       // 1. Evaluate interpolated values/functions against incoming React props
       const generatedCSS = strings.reduce((acc, str, i) => {
         const interpolation = interpolations[i];
-        let val = '';
+        let val = "";
 
-        if (typeof interpolation === 'function') {
+        if (typeof interpolation === "function") {
           // Pass component props to the dynamic function: (props) => props.primary ? ...
           val = interpolation(props);
         } else if (interpolation !== undefined) {
@@ -67,7 +64,7 @@ const styled = {
         }
 
         return acc + str + val;
-      }, '');
+      }, "");
 
       // 2. Generate a unique hash / class name from the CSS string
       const className = `custom-${btoa(generatedCSS).slice(0, 8)}`;
@@ -86,8 +83,8 @@ const styled = {
 
 // Usage (Identical to styled-components API):
 const Button = styled.button`
-  background-color: ${(props) => (props.primary ? '#2563eb' : '#e5e7eb')};
-  color: ${(props) => (props.primary ? '#ffffff' : '#111827')};
+  background-color: ${(props) => (props.primary ? "#2563eb" : "#e5e7eb")};
+  color: ${(props) => (props.primary ? "#ffffff" : "#111827")};
   padding: 8px 16px;
   border-radius: 4px;
   border: none;
@@ -101,7 +98,6 @@ export function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -115,22 +111,24 @@ The `gql` tag parses GraphQL document strings into an **Abstract Syntax Tree (AS
 function gql(strings, ...values) {
   // 1. Recombine strings and interpolated fragments into a single document string
   const rawDocument = strings.reduce((acc, str, i) => {
-    const val = values[i] !== undefined ? values[i] : '';
+    const val = values[i] !== undefined ? values[i] : "";
     return acc + str + (val.loc?.source?.body || val);
-  }, '');
+  }, "");
 
   // 2. Parse into AST / metadata object (similar to graphql/language/parser)
-  const operationMatch = rawDocument.match(/(query|mutation|subscription)\s+(\w+)/);
-  const operationType = operationMatch ? operationMatch[1] : 'query';
-  const operationName = operationMatch ? operationMatch[2] : 'Anonymous';
+  const operationMatch = rawDocument.match(
+    /(query|mutation|subscription)\s+(\w+)/,
+  );
+  const operationType = operationMatch ? operationMatch[1] : "query";
+  const operationName = operationMatch ? operationMatch[2] : "Anonymous";
 
   return {
-    kind: 'Document',
+    kind: "Document",
     definitions: [
       {
-        kind: 'OperationDefinition',
+        kind: "OperationDefinition",
         operation: operationType,
-        name: { kind: 'Name', value: operationName },
+        name: { kind: "Name", value: operationName },
       },
     ],
     loc: {
@@ -152,7 +150,6 @@ const GET_USER_PROFILE = gql`
 
 console.log(GET_USER_PROFILE.definitions[0].name.value); // "GetUserProfile"
 console.log(GET_USER_PROFILE.loc.source.body);
-
 ```
 
 ---

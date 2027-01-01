@@ -46,14 +46,14 @@ Let's understand each principle with practical React examples.
 
 One component handles API calls, data processing, form validation and UI rendering.
 
-```jsx
+```js
 function UserProfile() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
     fetch("/api/users/1")
-      .then(res => res.json())
-      .then(data => setUser(data));
+      .then((res) => res.json())
+      .then((data) => setUser(data));
   }, []);
 
   if (!user) return <p>Loading...</p>;
@@ -118,7 +118,7 @@ function UserProfile({ userId }) {
 }
 ```
 
-*Production note:* The simplified hook above should also handle loading, errors, request cancellation and stale responses.
+_Production note:_ The simplified hook above should also handle loading, errors, request cancellation and stale responses.
 
 **Real-world scenario:** In a banking application, keep account fetching, balance calculations and account presentation in separate modules rather than putting everything into one large component.
 
@@ -154,29 +154,21 @@ Whenever a new payment type is introduced, we modify the existing component.
 
 ### **Better approach – Composition**
 
-```jsx
+```js
 function PaymentButton({ children, onClick }) {
-  return (
-    <button onClick={onClick}>
-      {children}
-    </button>
-  );
+  return <button onClick={onClick}>{children}</button>;
 }
 ```
 
 Usage:
 
-```jsx
+```js
 function PaymentOptions() {
   return (
     <>
-      <PaymentButton onClick={() => pay("upi")}>
-        Pay using UPI
-      </PaymentButton>
+      <PaymentButton onClick={() => pay("upi")}>Pay using UPI</PaymentButton>
 
-      <PaymentButton onClick={() => pay("card")}>
-        Pay using Card
-      </PaymentButton>
+      <PaymentButton onClick={() => pay("card")}>Pay using Card</PaymentButton>
 
       <PaymentButton onClick={() => pay("netbanking")}>
         Pay using Net Banking
@@ -202,13 +194,10 @@ In React, this principle is useful when designing interchangeable components tha
 
 Suppose we have a reusable payment button.
 
-```jsx
+```js
 function PaymentButton({ onPay, disabled }) {
   return (
-    <button
-      disabled={disabled}
-      onClick={onPay}
-    >
+    <button disabled={disabled} onClick={onPay}>
       Pay Now
     </button>
   );
@@ -219,15 +208,11 @@ We can create different visual implementations:
 
 ```javascript
 function PrimaryPaymentButton(props) {
-  return (
-    <PaymentButton {...props} />
-  );
+  return <PaymentButton {...props} />;
 }
 
 function SecondaryPaymentButton(props) {
-  return (
-    <PaymentButton {...props} />
-  );
+  return <PaymentButton {...props} />;
 }
 ```
 
@@ -260,7 +245,7 @@ function UserProfile({
   salary,
   accountBalance,
   paymentHistory,
-  investmentDetails
+  investmentDetails,
 }) {
   return <h2>{name}</h2>;
 }
@@ -314,11 +299,11 @@ In React, this can be implemented through dependency injection, Context provider
 
 The component directly depends on a specific API implementation.
 
-```jsx
+```js
 function UserProfile() {
   useEffect(() => {
     fetch("/api/users")
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(console.log);
   }, []);
 
@@ -330,7 +315,7 @@ Changing the API implementation or mocking it for testing becomes harder.
 
 ### **Better approach – Dependency injection**
 
-```jsx
+```js
 function UserProfile({ userService }) {
   const [users, setUsers] = useState([]);
 
@@ -340,7 +325,7 @@ function UserProfile({ userService }) {
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -360,7 +345,7 @@ const userService = {
     }
 
     return response.json();
-  }
+  },
 };
 ```
 
@@ -374,12 +359,10 @@ For unit testing, we can inject a mock service:
 
 ```javascript
 const mockUserService = {
-  getUsers: async () => [
-    { id: 1, name: "John" }
-  ]
+  getUsers: async () => [{ id: 1, name: "John" }],
 };
 
-<UserProfile userService={mockUserService} />
+<UserProfile userService={mockUserService} />;
 ```
 
 **Real-world scenario:** A banking application may use different API implementations for development, testing and production. Dependency injection makes it easier to replace implementations without changing UI components.
@@ -482,30 +465,25 @@ I implement them using:
 
 **Bad approach – Everything in one component**
 
-```jsx
+```js
 function PaymentDashboard() {
   const [payments, setPayments] = useState([]);
 
   useEffect(() => {
     fetch("/api/payments")
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(setPayments);
   }, []);
 
-  const total = payments.reduce(
-    (sum, payment) => sum + payment.amount,
-    0
-  );
+  const total = payments.reduce((sum, payment) => sum + payment.amount, 0);
 
   return (
     <div>
       <h2>Payments</h2>
       <h3>Total: {total}</h3>
 
-      {payments.map(payment => (
-        <p key={payment.id}>
-          {payment.amount}
-        </p>
+      {payments.map((payment) => (
+        <p key={payment.id}>{payment.amount}</p>
       ))}
     </div>
   );
@@ -528,7 +506,7 @@ export const paymentService = {
     }
 
     return response.json();
-  }
+  },
 };
 ```
 
@@ -552,10 +530,8 @@ function usePayments(paymentService) {
 function PaymentList({ payments }) {
   return (
     <ul>
-      {payments.map(payment => (
-        <li key={payment.id}>
-          {payment.amount}
-        </li>
+      {payments.map((payment) => (
+        <li key={payment.id}>{payment.amount}</li>
       ))}
     </ul>
   );
@@ -574,7 +550,7 @@ function PaymentDashboard({ paymentService }) {
 
 This example demonstrates SRP, OCP, ISP and DIP concepts.
 
-*Production consideration:* I would also handle loading, error states, cancellation and stale requests. For server-state management, TanStack Query or RTK Query may be preferable to implementing fetching manually.
+_Production consideration:_ I would also handle loading, error states, cancellation and stale requests. For server-state management, TanStack Query or RTK Query may be preferable to implementing fetching manually.
 
 **Senior interview answer:**
 
@@ -696,15 +672,13 @@ Bad approach:
 
 ```javascript
 function AccountPage() {
-  const formatAmount = amount =>
-    `₹${amount.toFixed(2)}`;
+  const formatAmount = (amount) => `₹${amount.toFixed(2)}`;
 
   return <p>{formatAmount(5000)}</p>;
 }
 
 function PaymentPage() {
-  const formatAmount = amount =>
-    `₹${amount.toFixed(2)}`;
+  const formatAmount = (amount) => `₹${amount.toFixed(2)}`;
 
   return <p>{formatAmount(1000)}</p>;
 }
@@ -720,7 +694,7 @@ Better approach:
 export function formatCurrency(amount) {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "INR"
+    currency: "INR",
   }).format(amount);
 }
 ```
@@ -761,7 +735,7 @@ React composition helps implement this principle by allowing functionality to be
 
 Instead of continuously modifying one component for every payment type, we can create a reusable container.
 
-```jsx
+```js
 function PaymentCard({ title, children }) {
   return (
     <div className="payment-card">
@@ -865,7 +839,7 @@ const accountService = {
     }
 
     return response.json();
-  }
+  },
 };
 
 export default accountService;
@@ -873,15 +847,12 @@ export default accountService;
 
 ### **Step 2: Create a Context**
 
-```jsx
+```js
 import { createContext, useContext } from "react";
 
 const AccountServiceContext = createContext(null);
 
-export function AccountServiceProvider({
-  service,
-  children
-}) {
+export function AccountServiceProvider({ service, children }) {
   return (
     <AccountServiceContext.Provider value={service}>
       {children}
@@ -902,7 +873,7 @@ export function useAccountService() {
 
 ### **Step 3: Inject the dependency**
 
-```jsx
+```js
 function AccountDashboard() {
   const accountService = useAccountService();
 
@@ -914,10 +885,8 @@ function AccountDashboard() {
 
   return (
     <ul>
-      {accounts.map(account => (
-        <li key={account.id}>
-          {account.name}
-        </li>
+      {accounts.map((account) => (
+        <li key={account.id}>{account.name}</li>
       ))}
     </ul>
   );
@@ -944,8 +913,8 @@ function App() {
 const mockAccountService = {
   getAccounts: async () => [
     { id: 1, name: "Savings Account" },
-    { id: 2, name: "Current Account" }
-  ]
+    { id: 2, name: "Current Account" },
+  ],
 };
 ```
 
@@ -973,20 +942,17 @@ Yes. A single React component can violate multiple SOLID principles simultaneous
 
 ### **Example: Bad component**
 
-```jsx
+```js
 function PaymentDashboard({ type }) {
   const [payments, setPayments] = useState([]);
 
   useEffect(() => {
     fetch("/api/payments")
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(setPayments);
   }, []);
 
-  const total = payments.reduce(
-    (sum, payment) => sum + payment.amount,
-    0
-  );
+  const total = payments.reduce((sum, payment) => sum + payment.amount, 0);
 
   if (type === "upi") {
     return <div>UPI Payments: {total}</div>;

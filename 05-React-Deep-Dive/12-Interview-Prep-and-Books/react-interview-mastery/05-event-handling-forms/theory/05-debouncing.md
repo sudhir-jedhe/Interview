@@ -2,16 +2,16 @@
 
 For expensive operations tied to typing (API calls, heavy filtering), debounce so the operation only fires after the user pauses:
 
-```jsx
+```js
 function SearchBox({ onSearch }) {
-  const [query, setQuery] = React.useState('');
+  const [query, setQuery] = React.useState("");
 
   React.useEffect(() => {
     const id = setTimeout(() => onSearch(query), 300);
     return () => clearTimeout(id); // cancels the pending call if query changes again quickly
   }, [query, onSearch]);
 
-  return <input value={query} onChange={e => setQuery(e.target.value)} />;
+  return <input value={query} onChange={(e) => setQuery(e.target.value)} />;
 }
 ```
 

@@ -6,7 +6,7 @@ React Router data routers handle mutations using **`action` functions** paired w
 
 An `action` receives an object containing `request` and `params`. You extract form fields via `request.formData()`:
 
-```jsx
+```js
 import {
   createBrowserRouter,
   RouterProvider,
@@ -18,7 +18,7 @@ import EditProject from "./EditProject";
 // Action function for handling updates to /projects/:projectId/edit
 async function editProjectAction({ request, params }) {
   const formData = await request.formData();
-  
+
   // Extract input values using their input "name" attributes
   const updates = {
     name: formData.get("name"),
@@ -32,11 +32,14 @@ async function editProjectAction({ request, params }) {
   }
 
   // Send the mutation to the backend
-  const res = await fetch(`https://api.example.com/projects/${params.projectId}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(updates),
-  });
+  const res = await fetch(
+    `https://api.example.com/projects/${params.projectId}`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(updates),
+    },
+  );
 
   if (!res.ok) {
     throw new Response("Failed to update project", { status: res.status });
@@ -63,7 +66,6 @@ export const router = createBrowserRouter([
 export default function App() {
   return <RouterProvider router={router} />;
 }
-
 ```
 
 ---
@@ -72,7 +74,7 @@ export default function App() {
 
 Use `<Form method="post">` instead of a regular HTML form. Use `useActionData()` to read validation errors returned from the action, and `useNavigation()` to manage submission states.
 
-```jsx
+```js
 import {
   Form,
   useLoaderData,
@@ -147,7 +149,6 @@ export default function EditProject() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -156,7 +157,7 @@ export default function EditProject() {
 
 When performing mutations that **do not need a URL change or page transition** (e.g., toggling a star, changing a status badge, or deleting an item from a list), use the `useFetcher` hook instead of `<Form>`:
 
-```jsx
+```js
 import { useFetcher } from "react-router-dom";
 
 export function QuickStatusToggle({ projectId, currentStatus }) {
@@ -181,10 +182,9 @@ export function QuickStatusToggle({ projectId, currentStatus }) {
     </fetcher.Form>
   );
 }
-
 ```
 
 ### Key Lifecycle Guarantees
 
-* **Automatic Revalidation:** Whenever any `action` finishes executing successfully, React Router automatically invokes all active route `loaders` in parallel. You do not need `queryClient.invalidateQueries()` or manual refetch hooks.
-* **No `e.preventDefault()`:** `<Form>` handles event cancellation, FormData extraction, serialization, and abort-controller cleanup automatically.
+- **Automatic Revalidation:** Whenever any `action` finishes executing successfully, React Router automatically invokes all active route `loaders` in parallel. You do not need `queryClient.invalidateQueries()` or manual refetch hooks.
+- **No `e.preventDefault()`:** `<Form>` handles event cancellation, FormData extraction, serialization, and abort-controller cleanup automatically.

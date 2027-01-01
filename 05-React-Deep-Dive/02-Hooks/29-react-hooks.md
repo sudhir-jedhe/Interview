@@ -13,16 +13,16 @@ Here is a breakdown of **`useState`**, **`useEffect`**, and **`useReducer`** wit
 
 ### Key Rules
 
-* Always use functional updates (`setCount(prev => prev + 1)`) when the new state depends on the previous state to avoid race conditions and stale closures.
-* Object and array state updates must be **immutable** (create a new copy using the spread operator `...`).
+- Always use functional updates (`setCount(prev => prev + 1)`) when the new state depends on the previous state to avoid race conditions and stale closures.
+- Object and array state updates must be **immutable** (create a new copy using the spread operator `...`).
 
 ### Practical Example: Toggleable Password Input
 
-```tsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 export function PasswordInput() {
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
   const toggleVisibility = () => {
@@ -31,21 +31,24 @@ export function PasswordInput() {
   };
 
   return (
-    <div style={{ padding: '16px' }}>
+    <div style={{ padding: "16px" }}>
       <label htmlFor="pwd">Password: </label>
       <input
         id="pwd"
-        type={showPassword ? 'text' : 'password'}
+        type={showPassword ? "text" : "password"}
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
-      <button type="button" onClick={toggleVisibility} style={{ marginLeft: '8px' }}>
-        {showPassword ? 'Hide' : 'Show'}
+      <button
+        type="button"
+        onClick={toggleVisibility}
+        style={{ marginLeft: "8px" }}
+      >
+        {showPassword ? "Hide" : "Show"}
       </button>
     </div>
   );
 }
-
 ```
 
 ---
@@ -61,15 +64,15 @@ useEffect(effectFunction, [dependencies])
 
 ```
 
-* **No array (`undefined`):** Runs after *every* render.
-* **Empty array (`[]`):** Runs **once** after initial mount (equivalent to `componentDidMount`).
-* **With values (`[a, b]`):** Runs after mount AND whenever `a` or `b` changes.
-* **Cleanup Function:** If `useEffect` returns a function, React executes it before unmounting or re-running the effect.
+- **No array (`undefined`):** Runs after _every_ render.
+- **Empty array (`[]`):** Runs **once** after initial mount (equivalent to `componentDidMount`).
+- **With values (`[a, b]`):** Runs after mount AND whenever `a` or `b` changes.
+- **Cleanup Function:** If `useEffect` returns a function, React executes it before unmounting or re-running the effect.
 
 ### Practical Example: Window Resizer & Data Fetcher with AbortController
 
-```tsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 interface User {
   id: number;
@@ -87,14 +90,17 @@ export function UserFetcher({ userId }: { userId: number }) {
 
     async function fetchUser() {
       try {
-        const response = await fetch(`https://jsonplaceholder.typicode.com/users/${userId}`, {
-          signal: controller.signal,
-        });
+        const response = await fetch(
+          `https://jsonplaceholder.typicode.com/users/${userId}`,
+          {
+            signal: controller.signal,
+          },
+        );
         const data = await response.json();
         setUser(data);
       } catch (error: any) {
-        if (error.name !== 'AbortError') {
-          console.error('Fetch error:', error);
+        if (error.name !== "AbortError") {
+          console.error("Fetch error:", error);
         }
       } finally {
         setLoading(false);
@@ -118,7 +124,6 @@ export function UserFetcher({ userId }: { userId: number }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -131,13 +136,13 @@ It follows Redux-like mechanics: `(state, action) => newState`.
 
 ### When to Prefer `useReducer` over `useState`
 
-* Multiple state values change together in response to a single event.
-* State logic is complex and needs to be tested in isolation outside components.
+- Multiple state values change together in response to a single event.
+- State logic is complex and needs to be tested in isolation outside components.
 
 ### Practical Example: Complex Form State with Validation
 
-```tsx
-import React, { useReducer } from 'react';
+```js
+import React, { useReducer } from "react";
 
 // 1. Define State & Action Types
 interface FormState {
@@ -148,14 +153,14 @@ interface FormState {
 }
 
 type FormAction =
-  | { type: 'SET_FIELD'; field: 'username' | 'email'; value: string }
-  | { type: 'SUBMIT_START' }
-  | { type: 'SUBMIT_SUCCESS' }
-  | { type: 'SUBMIT_ERROR'; error: string };
+  | { type: "SET_FIELD"; field: "username" | "email"; value: string }
+  | { type: "SUBMIT_START" }
+  | { type: "SUBMIT_SUCCESS" }
+  | { type: "SUBMIT_ERROR"; error: string };
 
 const initialState: FormState = {
-  username: '',
-  email: '',
+  username: "",
+  email: "",
   isSubmitting: false,
   error: null,
 };
@@ -163,17 +168,17 @@ const initialState: FormState = {
 // 2. Pure Reducer Function
 function formReducer(state: FormState, action: FormAction): FormState {
   switch (action.type) {
-    case 'SET_FIELD':
+    case "SET_FIELD":
       return {
         ...state,
         [action.field]: action.value,
         error: null, // Clear error on typing
       };
-    case 'SUBMIT_START':
+    case "SUBMIT_START":
       return { ...state, isSubmitting: true, error: null };
-    case 'SUBMIT_SUCCESS':
+    case "SUBMIT_SUCCESS":
       return { ...initialState }; // Reset form
-    case 'SUBMIT_ERROR':
+    case "SUBMIT_ERROR":
       return { ...state, isSubmitting: false, error: action.error };
     default:
       return state;
@@ -187,24 +192,27 @@ export function RegistrationForm() {
     e.preventDefault();
 
     if (!state.username || !state.email) {
-      dispatch({ type: 'SUBMIT_ERROR', error: 'All fields are required.' });
+      dispatch({ type: "SUBMIT_ERROR", error: "All fields are required." });
       return;
     }
 
-    dispatch({ type: 'SUBMIT_START' });
+    dispatch({ type: "SUBMIT_START" });
 
     // Simulate async submission
     setTimeout(() => {
-      dispatch({ type: 'SUBMIT_SUCCESS' });
-      alert('Registration Successful!');
+      dispatch({ type: "SUBMIT_SUCCESS" });
+      alert("Registration Successful!");
     }, 1000);
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ maxWidth: '300px', padding: '16px' }}>
+    <form
+      onSubmit={handleSubmit}
+      style={{ maxWidth: "300px", padding: "16px" }}
+    >
       <h3>Register</h3>
 
-      {state.error && <p style={{ color: 'red' }}>{state.error}</p>}
+      {state.error && <p style={{ color: "red" }}>{state.error}</p>}
 
       <div>
         <label>Username: </label>
@@ -212,18 +220,26 @@ export function RegistrationForm() {
           type="text"
           value={state.username}
           onChange={(e) =>
-            dispatch({ type: 'SET_FIELD', field: 'username', value: e.target.value })
+            dispatch({
+              type: "SET_FIELD",
+              field: "username",
+              value: e.target.value,
+            })
           }
         />
       </div>
 
-      <div style={{ marginTop: '8px' }}>
+      <div style={{ marginTop: "8px" }}>
         <label>Email: </label>
         <input
           type="email"
           value={state.email}
           onChange={(e) =>
-            dispatch({ type: 'SET_FIELD', field: 'email', value: e.target.value })
+            dispatch({
+              type: "SET_FIELD",
+              field: "email",
+              value: e.target.value,
+            })
           }
         />
       </div>
@@ -231,14 +247,13 @@ export function RegistrationForm() {
       <button
         type="submit"
         disabled={state.isSubmitting}
-        style={{ marginTop: '12px' }}
+        style={{ marginTop: "12px" }}
       >
-        {state.isSubmitting ? 'Registering...' : 'Submit'}
+        {state.isSubmitting ? "Registering..." : "Submit"}
       </button>
     </form>
   );
 }
-
 ```
 
 ---
@@ -273,9 +288,12 @@ This custom hook mirrors `useState`, but automatically syncs state changes to `w
 
 ```typescript
 // hooks/useLocalStorage.ts
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
-export function useLocalStorage<T>(key: string, initialValue: T): [T, (value: T | ((val: T) => T)) => void] {
+export function useLocalStorage<T>(
+  key: string,
+  initialValue: T,
+): [T, (value: T | ((val: T) => T)) => void] {
   // 1. Initialize state from localStorage or fall back to initialValue
   const [storedValue, setStoredValue] = useState<T>(() => {
     try {
@@ -298,20 +316,22 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, (value: T 
 
   return [storedValue, setStoredValue];
 }
-
 ```
 
 ### Component Usage
 
-```tsx
-import { useLocalStorage } from './hooks/useLocalStorage';
+```js
+import { useLocalStorage } from "./hooks/useLocalStorage";
 
 export function ThemeToggle() {
   // Works exactly like useState, but persists to localStorage key "app_theme"
-  const [theme, setTheme] = useLocalStorage<'light' | 'dark'>('app_theme', 'light');
+  const [theme, setTheme] = useLocalStorage<"light" | "dark">(
+    "app_theme",
+    "light",
+  );
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
   return (
@@ -320,7 +340,6 @@ export function ThemeToggle() {
     </button>
   );
 }
-
 ```
 
 ---
@@ -331,7 +350,7 @@ When a user types into a search input, firing an API request on every single key
 
 ```typescript
 // hooks/useDebounce.ts
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useDebounce<T>(value: T, delayMs: number = 500): T {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -350,18 +369,17 @@ export function useDebounce<T>(value: T, delayMs: number = 500): T {
 
   return debouncedValue;
 }
-
 ```
 
 ### Component Usage
 
-```tsx
-import React, { useState, useEffect } from 'react';
-import { useDebounce } from './hooks/useDebounce';
+```js
+import React, { useState, useEffect } from "react";
+import { useDebounce } from "./hooks/useDebounce";
 
 export function SearchUsers() {
-  const [searchTerm, setSearchTerm] = useState('');
-  
+  const [searchTerm, setSearchTerm] = useState("");
+
   // Debounce the input by 500ms
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
 
@@ -385,7 +403,6 @@ export function SearchUsers() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -396,7 +413,7 @@ This custom hook encapsulates asynchronous data fetching, automatic `AbortContro
 
 ```typescript
 // hooks/useFetch.ts
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 interface FetchState<T> {
   data: T | null;
@@ -419,12 +436,14 @@ export function useFetch<T>(url: string): FetchState<T> {
       try {
         const response = await fetch(url, { signal: controller.signal });
         if (!response.ok) {
-          throw new Error(`HTTP Error: ${response.status} ${response.statusText}`);
+          throw new Error(
+            `HTTP Error: ${response.status} ${response.statusText}`,
+          );
         }
         const data = await response.json();
         setState({ data, loading: false, error: null });
       } catch (err: any) {
-        if (err.name !== 'AbortError') {
+        if (err.name !== "AbortError") {
           setState({ data: null, loading: false, error: err as Error });
         }
       }
@@ -440,13 +459,12 @@ export function useFetch<T>(url: string): FetchState<T> {
 
   return state;
 }
-
 ```
 
 ### Component Usage
 
-```tsx
-import { useFetch } from './hooks/useFetch';
+```js
+import { useFetch } from "./hooks/useFetch";
 
 interface Post {
   id: number;
@@ -454,7 +472,11 @@ interface Post {
 }
 
 export function PostsList() {
-  const { data: posts, loading, error } = useFetch<Post[]>('https://jsonplaceholder.typicode.com/posts');
+  const {
+    data: posts,
+    loading,
+    error,
+  } = useFetch<Post[]>("https://jsonplaceholder.typicode.com/posts");
 
   if (loading) return <p>Loading posts...</p>;
   if (error) return <p>Error loading posts: {error.message}</p>;
@@ -467,7 +489,6 @@ export function PostsList() {
     </ul>
   );
 }
-
 ```
 
 ---
@@ -478,11 +499,11 @@ This custom hook listens to CSS media queries dynamically in JavaScript using `w
 
 ```typescript
 // hooks/useMediaQuery.ts
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       return window.matchMedia(query).matches;
     }
     return false;
@@ -493,25 +514,24 @@ export function useMediaQuery(query: string): boolean {
     const listener = (event: MediaQueryListEvent) => setMatches(event.matches);
 
     // Modern matchMedia listener API
-    mediaQueryList.addEventListener('change', listener);
+    mediaQueryList.addEventListener("change", listener);
 
     return () => {
-      mediaQueryList.removeEventListener('change', listener);
+      mediaQueryList.removeEventListener("change", listener);
     };
   }, [query]);
 
   return matches;
 }
-
 ```
 
 ### Component Usage
 
-```tsx
-import { useMediaQuery } from './hooks/useMediaQuery';
+```js
+import { useMediaQuery } from "./hooks/useMediaQuery";
 
 export function ResponsiveNavigation() {
-  const isMobile = useMediaQuery('(max-width: 768px)');
+  const isMobile = useMediaQuery("(max-width: 768px)");
 
   return (
     <nav>
@@ -527,7 +547,6 @@ export function ResponsiveNavigation() {
     </nav>
   );
 }
-
 ```
 
 ---
@@ -538,8 +557,8 @@ export function ResponsiveNavigation() {
 2. **Keep hooks focused:** A custom hook should do **one thing well** (e.g., fetch data, manage debouncing, or sync storage).
 3. **Return tuple or object:**
 
-* Return a **tuple array** (`[value, setter]`) if the user can name the returned values freely (like `useState`).
-* Return an **object** (`{ data, loading, error }`) if returning 3 or more named properties (like `useFetch`).
+- Return a **tuple array** (`[value, setter]`) if the user can name the returned values freely (like `useState`).
+- Return an **object** (`{ data, loading, error }`) if returning 3 or more named properties (like `useFetch`).
 
 # **React Hooks – Complete Interview Guide**
 
@@ -553,19 +572,19 @@ React provides several built-in Hooks.
 
 **State management**
 
-* `useState`
-* `useReducer`
+- `useState`
+- `useReducer`
 
 **Lifecycle and side effects**
 
-* `useEffect`
-* `useLayoutEffect`
-* `useInsertionEffect`
+- `useEffect`
+- `useLayoutEffect`
+- `useInsertionEffect`
 
 **References**
 
-* `useRef`
-* `useImperativeHandle`
+- `useRef`
+- `useImperativeHandle`
 
 **Context**
 
@@ -573,20 +592,20 @@ React provides several built-in Hooks.
 
 **Performance optimization**
 
-* `useMemo`
-* `useCallback`
-* `memo` (related API, not a Hook)
+- `useMemo`
+- `useCallback`
+- `memo` (related API, not a Hook)
 
 **Custom and advanced Hooks**
 
-* Custom Hooks
-* `useId`
-* `useTransition`
-* `useDeferredValue`
-* `useSyncExternalStore`
-* `useDebugValue`
-* `useActionState`
-* `useOptimistic`
+- Custom Hooks
+- `useId`
+- `useTransition`
+- `useDeferredValue`
+- `useSyncExternalStore`
+- `useDebugValue`
+- `useActionState`
+- `useOptimistic`
 
 ## **2. Important React Hooks with examples**
 
@@ -594,7 +613,7 @@ React provides several built-in Hooks.
 
 Used to store and update data inside functional components.
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -604,9 +623,7 @@ function Counter() {
     <>
       <h2>Count: {count}</h2>
 
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
     </>
   );
 }
@@ -616,20 +633,20 @@ function Counter() {
 
 Important interview points:
 
-* State updates trigger a re-render.
-* State updates are scheduled, not immediately reflected in the current render.
-* React may batch multiple state updates.
-* Use functional updates when the next value depends on the previous value.
+- State updates trigger a re-render.
+- State updates are scheduled, not immediately reflected in the current render.
+- React may batch multiple state updates.
+- Use functional updates when the next value depends on the previous value.
 
 ```javascript
-setCount(prev => prev + 1);
+setCount((prev) => prev + 1);
 ```
 
 ### **2. useEffect – Handle side effects**
 
 Used for synchronizing a component with external systems, such as APIs, subscriptions, timers and event listeners.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Users() {
@@ -637,13 +654,13 @@ function Users() {
 
   useEffect(() => {
     fetch("https://jsonplaceholder.typicode.com/users")
-      .then(res => res.json())
-      .then(data => setUsers(data));
+      .then((res) => res.json())
+      .then((data) => setUsers(data));
   }, []);
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -677,7 +694,7 @@ useEffect(() => {
 
 Allows components to access values from a context provider without passing props through every intermediate component.
 
-```jsx
+```js
 import { createContext, useContext } from "react";
 
 const UserContext = createContext(null);
@@ -705,7 +722,7 @@ function Profile() {
 
 `useRef` stores a mutable value that survives re-renders without triggering a re-render when changed.
 
-```jsx
+```js
 import { useRef } from "react";
 
 function Search() {
@@ -726,16 +743,16 @@ function Search() {
 
 **Real-world scenario:**
 
-* Focus input fields.
-* Store timer IDs.
-* Track previous values.
-* Access DOM elements.
+- Focus input fields.
+- Store timer IDs.
+- Track previous values.
+- Access DOM elements.
 
 ### **5. useMemo – Memoize expensive calculations**
 
 Caches a calculation result between renders until dependencies change.
 
-```jsx
+```js
 import { useMemo, useState } from "react";
 
 function Products({ products }) {
@@ -744,19 +761,16 @@ function Products({ products }) {
   const filteredProducts = useMemo(() => {
     console.log("Filtering products");
 
-    return products.filter(product =>
-      product.name.toLowerCase().includes(search.toLowerCase())
+    return products.filter((product) =>
+      product.name.toLowerCase().includes(search.toLowerCase()),
     );
   }, [products, search]);
 
   return (
     <>
-      <input
-        value={search}
-        onChange={e => setSearch(e.target.value)}
-      />
+      <input value={search} onChange={(e) => setSearch(e.target.value)} />
 
-      {filteredProducts.map(product => (
+      {filteredProducts.map((product) => (
         <p key={product.id}>{product.name}</p>
       ))}
     </>
@@ -770,7 +784,7 @@ function Products({ products }) {
 
 Returns the same function reference between renders unless dependencies change.
 
-```jsx
+```js
 import { useCallback, useState, memo } from "react";
 
 const Child = memo(function Child({ onClick }) {
@@ -789,9 +803,7 @@ function Parent() {
   return (
     <>
       <p>{count}</p>
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
 
       <Child onClick={handleClick} />
     </>
@@ -805,7 +817,7 @@ function Parent() {
 
 Useful when state transitions involve multiple actions or related state values.
 
-```jsx
+```js
 import { useReducer } from "react";
 
 function reducer(state, action) {
@@ -826,24 +838,18 @@ function reducer(state, action) {
 
 function Counter() {
   const [state, dispatch] = useReducer(reducer, {
-    count: 0
+    count: 0,
   });
 
   return (
     <>
       <h2>{state.count}</h2>
 
-      <button onClick={() => dispatch({ type: "INCREMENT" })}>
-        +
-      </button>
+      <button onClick={() => dispatch({ type: "INCREMENT" })}>+</button>
 
-      <button onClick={() => dispatch({ type: "DECREMENT" })}>
-        -
-      </button>
+      <button onClick={() => dispatch({ type: "DECREMENT" })}>-</button>
 
-      <button onClick={() => dispatch({ type: "RESET" })}>
-        Reset
-      </button>
+      <button onClick={() => dispatch({ type: "RESET" })}>Reset</button>
     </>
   );
 }
@@ -873,10 +879,10 @@ There are two important rules:
 
 Don't call Hooks inside:
 
-* Conditions
-* Loops
-* Nested functions
-* Event handlers
+- Conditions
+- Loops
+- Nested functions
+- Event handlers
 
 Incorrect:
 
@@ -900,8 +906,8 @@ if (isLoggedIn) {
 
 You can call Hooks inside:
 
-* Functional components.
-* Custom Hooks.
+- Functional components.
+- Custom Hooks.
 
 Don't call Hooks directly from ordinary JavaScript functions.
 
@@ -911,7 +917,7 @@ A custom Hook is a reusable JavaScript function whose name starts with `use` and
 
 Example: Custom API fetching Hook.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function useUsers() {
@@ -926,7 +932,7 @@ function useUsers() {
       try {
         const response = await fetch(
           "https://jsonplaceholder.typicode.com/users",
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -960,9 +966,7 @@ function UserList() {
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
 
-  return users.map(user => (
-    <p key={user.id}>{user.name}</p>
-  ));
+  return users.map((user) => <p key={user.id}>{user.name}</p>);
 }
 ```
 
@@ -1056,7 +1060,7 @@ It depends on how you update the state.
 
 **Scenario A: Using the current state value**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -1091,9 +1095,9 @@ Therefore, all three calls request the same update: `1`.
 
 ```javascript
 const increment = () => {
-  setCount(prev => prev + 1);
-  setCount(prev => prev + 1);
-  setCount(prev => prev + 1);
+  setCount((prev) => prev + 1);
+  setCount((prev) => prev + 1);
+  setCount((prev) => prev + 1);
 };
 ```
 
@@ -1107,9 +1111,9 @@ Output:
 
 React processes the updater functions in sequence:
 
-* First update: 0 → 1
-* Second update: 1 → 2
-* Third update: 2 → 3
+- First update: 0 → 1
+- Second update: 1 → 2
+- Third update: 2 → 3
 
 **Senior interview point:** React batches state updates to reduce unnecessary rendering. Use functional updates whenever the next state depends on the previous state.
 
@@ -1134,15 +1138,14 @@ useEffect(() => {
 
 **Example: useLayoutEffect**
 
-```jsx
+```js
 import { useLayoutEffect, useRef } from "react";
 
 function Tooltip() {
   const tooltipRef = useRef(null);
 
   useLayoutEffect(() => {
-    const height =
-      tooltipRef.current.getBoundingClientRect().height;
+    const height = tooltipRef.current.getBoundingClientRect().height;
 
     console.log("Tooltip height:", height);
   }, []);
@@ -1161,7 +1164,7 @@ An infinite loop can happen when an Effect updates state, causing another render
 
 **Incorrect example:**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -1194,7 +1197,7 @@ useEffect(() => {
 
 ```javascript
 useEffect(() => {
-  setCount(prev => prev + 1);
+  setCount((prev) => prev + 1);
 }, []);
 ```
 
@@ -1255,10 +1258,10 @@ In production, this extra Strict Mode cycle does not happen.
 
 To help identify:
 
-* Missing cleanup functions.
-* Duplicate subscriptions.
-* Memory leaks.
-* Effects that are not safe to restart.
+- Missing cleanup functions.
+- Duplicate subscriptions.
+- Memory leaks.
+- Effects that are not safe to restart.
 
 **Real-world example:**
 
@@ -1290,9 +1293,7 @@ Both are used for memoization, but they cache different things.
 
 ```javascript
 const filteredProducts = useMemo(() => {
-  return products.filter(product =>
-    product.price > 1000
-  );
+  return products.filter((product) => product.price > 1000);
 }, [products]);
 ```
 
@@ -1326,7 +1327,7 @@ You can use `React.memo`, `useCallback`, and `useMemo` where they provide a meas
 
 **Example: Without optimization**
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -1336,9 +1337,7 @@ function Parent() {
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>
 
       <Child onClick={handleClick} />
     </>
@@ -1356,7 +1355,7 @@ Every time the parent renders, `handleClick` gets a new function reference. The 
 
 **Optimized example:**
 
-```jsx
+```js
 const Child = React.memo(function Child({ onClick }) {
   console.log("Child rendered");
 
@@ -1372,9 +1371,7 @@ function Parent() {
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>
 
       <Child onClick={handleClick} />
     </>
@@ -1386,11 +1383,11 @@ Now the child can skip rendering when its props remain unchanged.
 
 **Other optimization techniques:**
 
-* Keep state close to the components that need it.
-* Avoid unnecessary context updates.
-* Use stable object and array references when needed.
-* Split large components into smaller components.
-* Use React DevTools Profiler to identify expensive renders.
+- Keep state close to the components that need it.
+- Avoid unnecessary context updates.
+- Use stable object and array references when needed.
+- Split large components into smaller components.
+- Use React DevTools Profiler to identify expensive renders.
 
 **Interview point:** Don't memoize every component. Memoization has its own cost, so optimize when profiling or component behavior justifies it.
 
@@ -1402,7 +1399,7 @@ Use the browser's `AbortController` API.
 
 We should cancel the unnecessary request.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function ProductDetails({ productId }) {
@@ -1418,10 +1415,9 @@ function ProductDetails({ productId }) {
         setLoading(true);
         setError(null);
 
-        const response = await fetch(
-          `/api/products/${productId}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/products/${productId}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Failed to fetch product");
@@ -1470,7 +1466,7 @@ function ProductDetails({ productId }) {
 
 Incorrect:
 
-```jsx
+```js
 function Profile({ isLoggedIn }) {
   if (isLoggedIn) {
     const [user, setUser] = useState(null);
@@ -1488,7 +1484,7 @@ If the condition changes, the number or order of Hook calls can change between r
 
 Correct:
 
-```jsx
+```js
 function Profile({ isLoggedIn }) {
   const [user, setUser] = useState(null);
 
@@ -1517,15 +1513,11 @@ Both can store values between renders, but their behavior is different.
 
 **useState example:**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
 }
 ```
 
@@ -1533,7 +1525,7 @@ Updating `count` triggers a render.
 
 **useRef example:**
 
-```jsx
+```js
 function Timer() {
   const timerRef = useRef(null);
 
@@ -1560,8 +1552,8 @@ Changing `timerRef.current` does not trigger a render.
 
 **Real-world scenario:**
 
-* `useState`: Displaying loading, error, user details and product quantity.
-* `useRef`: Storing timer IDs, accessing input fields, tracking previous values.
+- `useState`: Displaying loading, error, user details and product quantity.
+- `useRef`: Storing timer IDs, accessing input fields, tracking previous values.
 
 ## **10. When would you choose **`useReducer`** instead of **`useState`**?**
 
@@ -1571,22 +1563,22 @@ Use `useReducer` when state management becomes complex, especially when multiple
 
 A cart needs to support:
 
-* Adding products.
-* Removing products.
-* Increasing quantity.
-* Decreasing quantity.
-* Clearing the cart.
+- Adding products.
+- Removing products.
+- Increasing quantity.
+- Decreasing quantity.
+- Clearing the cart.
 
 Using multiple `useState` calls can make the update logic difficult to maintain.
 
 **useReducer example:**
 
-```jsx
+```js
 import { useReducer } from "react";
 
 const initialState = {
   cart: [],
-  totalItems: 0
+  totalItems: 0,
 };
 
 function cartReducer(state, action) {
@@ -1596,18 +1588,16 @@ function cartReducer(state, action) {
 
       return {
         cart,
-        totalItems: cart.length
+        totalItems: cart.length,
       };
     }
 
     case "REMOVE_PRODUCT": {
-      const cart = state.cart.filter(
-        item => item.id !== action.id
-      );
+      const cart = state.cart.filter((item) => item.id !== action.id);
 
       return {
         cart,
-        totalItems: cart.length
+        totalItems: cart.length,
       };
     }
 
@@ -1620,10 +1610,7 @@ function cartReducer(state, action) {
 }
 
 function ShoppingCart() {
-  const [state, dispatch] = useReducer(
-    cartReducer,
-    initialState
-  );
+  const [state, dispatch] = useReducer(cartReducer, initialState);
 
   return (
     <>
@@ -1633,18 +1620,14 @@ function ShoppingCart() {
         onClick={() =>
           dispatch({
             type: "ADD_PRODUCT",
-            product: { id: 1, name: "Laptop" }
+            product: { id: 1, name: "Laptop" },
           })
         }
       >
         Add Laptop
       </button>
 
-      <button
-        onClick={() =>
-          dispatch({ type: "REMOVE_PRODUCT", id: 1 })
-        }
-      >
+      <button onClick={() => dispatch({ type: "REMOVE_PRODUCT", id: 1 })}>
         Remove Laptop
       </button>
 
@@ -1682,7 +1665,7 @@ function useCounter() {
   const [count, setCount] = useState(0);
 
   const increment = () => {
-    setCount(prev => prev + 1);
+    setCount((prev) => prev + 1);
   };
 
   return { count, increment };
@@ -1691,7 +1674,7 @@ function useCounter() {
 
 Component:
 
-```jsx
+```js
 function Counter() {
   const { count, increment } = useCounter();
 
@@ -1706,10 +1689,10 @@ function Counter() {
 
 **Why is this better?**
 
-* Logic is reusable.
-* UI remains independent.
-* Easier to test.
-* Easier to maintain.
+- Logic is reusable.
+- UI remains independent.
+- Easier to test.
+- Easier to maintain.
 
 **Interview point:** A custom Hook can technically return JSX because JSX is a JavaScript expression. However, returning state, functions and data is the conventional design.
 
@@ -1721,7 +1704,7 @@ There are several approaches depending on the component relationship and applica
 
 If components share a common parent, maintain the state in that parent and pass it through props.
 
-```jsx
+```js
 function App() {
   const [user, setUser] = useState("Sudhir");
 
@@ -1746,7 +1729,7 @@ function Profile({ user }) {
 
 Useful when many components need the same data.
 
-```jsx
+```js
 const UserContext = createContext(null);
 
 function App() {
@@ -1771,9 +1754,7 @@ function Profile() {
   return (
     <>
       <p>{user}</p>
-      <button onClick={() => setUser("Rahul")}>
-        Change User
-      </button>
+      <button onClick={() => setUser("Rahul")}>Change User</button>
     </>
   );
 }
@@ -1783,9 +1764,9 @@ function Profile() {
 
 For larger applications, you can use:
 
-* Redux Toolkit
-* Zustand
-* MobX
+- Redux Toolkit
+- Zustand
+- MobX
 
 **Real-world scenario:** An e-commerce application has a cart icon in the header and a cart details page in a different part of the component tree. Both need access to the same cart state.
 
@@ -1797,7 +1778,7 @@ A stale closure happens when a function captures values from an older render and
 
 **Example:**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -1809,11 +1790,7 @@ function Counter() {
     return () => clearInterval(timer);
   }, []);
 
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
 }
 ```
 
@@ -1854,7 +1831,7 @@ The interval is recreated whenever `count` changes.
 
 ### **Solution 2: Use useRef**
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
   const countRef = useRef(count);
@@ -1871,11 +1848,7 @@ function Counter() {
     return () => clearInterval(timer);
   }, []);
 
-  return (
-    <button onClick={() => setCount(c => c + 1)}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>;
 }
 ```
 
@@ -1910,7 +1883,7 @@ If you update state whenever a response arrives, the oldest request might overwr
 
 ### **Solution: AbortController**
 
-```jsx
+```js
 function Search({ query }) {
   const [results, setResults] = useState([]);
 
@@ -1926,7 +1899,7 @@ function Search({ query }) {
       try {
         const response = await fetch(
           `/api/products?search=${encodeURIComponent(query)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -1949,7 +1922,7 @@ function Search({ query }) {
 
   return (
     <ul>
-      {results.map(item => (
+      {results.map((item) => (
         <li key={item.id}>{item.name}</li>
       ))}
     </ul>
@@ -1961,9 +1934,9 @@ When `query` changes, React cleans up the previous Effect and aborts its request
 
 Other approaches:
 
-* Request IDs to identify the latest request.
-* Ignore outdated responses using a cleanup flag.
-* Use libraries such as TanStack Query or SWR for server-state caching and request management.
+- Request IDs to identify the latest request.
+- Ignore outdated responses using a cleanup flag.
+- Use libraries such as TanStack Query or SWR for server-state caching and request management.
 
 **Interview point:** I ensure that only the latest relevant request can update the UI. Cancellation is useful, but if cancellation isn't supported, I use a request ID or an ignore flag to prevent outdated responses from being applied.
 
@@ -2001,7 +1974,7 @@ Total API calls: 1
 
 ### **Implementation using useEffect and setTimeout**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function ProductSearch() {
@@ -2029,7 +2002,7 @@ function ProductSearch() {
       try {
         const response = await fetch(
           `/api/products?search=${encodeURIComponent(debouncedSearch)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -2056,7 +2029,7 @@ function ProductSearch() {
       type="text"
       placeholder="Search products..."
       value={search}
-      onChange={e => setSearch(e.target.value)}
+      onChange={(e) => setSearch(e.target.value)}
     />
   );
 }
@@ -2128,11 +2101,11 @@ Senior-level practical scenario
 
 Build a product search field that:
 
-* Shows suggestions while typing.
-* Waits 500 ms before calling the API.
-* Cancels the previous API request when the search changes.
-* Displays loading, error and empty states.
-* Prevents outdated API responses from updating the UI.
+- Shows suggestions while typing.
+- Waits 500 ms before calling the API.
+- Cancels the previous API request when the search changes.
+- Displays loading, error and empty states.
+- Prevents outdated API responses from updating the UI.
 
 [AIO Search & Advanced Filter - Powerful search with autocomplete for product discoverability. | Shopify App Store](https://images.openai.com/static-rsc-4/kZBCNZOvCc4GRcaohEj3KNeewjIFXPT5luG6KIp6s-5niofJf-GGiHhXHgyAiqXj4gnQ1LZ6nRQMXArsrii7siU8c9wkGg3iBnlIeLFq72Mwg0VkomQyyU1vUeL6-ArEA05Y0z8EbDK0VFcLjaZDOlIbjG9aI-qhqQX1TwvUvI0?purpose=inline)
 
@@ -2140,7 +2113,7 @@ Build a product search field that:
 
 ### **Complete implementation**
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 export default function ProductAutocomplete() {
@@ -2177,7 +2150,7 @@ export default function ProductAutocomplete() {
       try {
         const response = await fetch(
           `/api/products?search=${encodeURIComponent(debouncedSearch)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -2210,7 +2183,7 @@ export default function ProductAutocomplete() {
       <input
         value={search}
         placeholder="Search products..."
-        onChange={e => setSearch(e.target.value)}
+        onChange={(e) => setSearch(e.target.value)}
       />
 
       {loading && <p>Loading...</p>}
@@ -2222,7 +2195,7 @@ export default function ProductAutocomplete() {
       )}
 
       <ul>
-        {products.map(product => (
+        {products.map((product) => (
           <li key={product.id}>{product.name}</li>
         ))}
       </ul>
@@ -2252,12 +2225,12 @@ State management scenario
 
 Build a shopping cart with:
 
-* Add product.
-* Remove product.
-* Increase quantity.
-* Decrease quantity.
-* Calculate total price.
-* Clear cart.
+- Add product.
+- Remove product.
+- Increase quantity.
+- Decrease quantity.
+- Calculate total price.
+- Clear cart.
 
 [Shopping Cart UI Design - Day 58 of DailyUI by Pratham Singh on Dribbble](https://images.openai.com/static-rsc-4/xg94fg5_isNTu0fb-1j7i8eDCkndGBMB1XdO4joIVD0kM-jjbIUDlMDY9ghLO5QAla5--KIUWgz4OtEixMA8sR87qYGUn3UHQ4cuqaHvv1y6LYYORyxxvsCBSMrI_1B8MO4Re0DVKnShEAs8rDYnDfy8rJXA5vO1v38R_HPrjPY?purpose=inline)
 
@@ -2265,68 +2238,61 @@ Build a shopping cart with:
 
 ### **Complete implementation**
 
-```jsx
+```js
 import React, { useReducer } from "react";
 
 const initialState = {
-  cart: []
+  cart: [],
 };
 
 function cartReducer(state, action) {
   switch (action.type) {
     case "ADD_PRODUCT": {
-      const existing = state.cart.find(
-        item => item.id === action.product.id
-      );
+      const existing = state.cart.find((item) => item.id === action.product.id);
 
       if (existing) {
         return {
           ...state,
-          cart: state.cart.map(item =>
+          cart: state.cart.map((item) =>
             item.id === action.product.id
               ? { ...item, quantity: item.quantity + 1 }
-              : item
-          )
+              : item,
+          ),
         };
       }
 
       return {
         ...state,
-        cart: [
-          ...state.cart,
-          { ...action.product, quantity: 1 }
-        ]
+        cart: [...state.cart, { ...action.product, quantity: 1 }],
       };
     }
 
     case "INCREMENT":
       return {
         ...state,
-        cart: state.cart.map(item =>
+        cart: state.cart.map((item) =>
           item.id === action.id
             ? { ...item, quantity: item.quantity + 1 }
-            : item
-        )
+            : item,
+        ),
       };
 
     case "DECREMENT":
       return {
         ...state,
         cart: state.cart
-          .map(item =>
+          .map((item) =>
             item.id === action.id
               ? { ...item, quantity: item.quantity - 1 }
-              : item
+              : item,
           )
-          .filter(item => item.quantity > 0)
+          .filter((item) => item.quantity > 0),
       };
 
     case "REMOVE":
       return {
         ...state,
-        cart: state.cart.filter(
-          item => item.id !== action.id
-        )
+        cart: state.cart.filter((item) => item.id !== action.id),
       };
 
     case "CLEAR":
@@ -2340,38 +2306,34 @@ function cartReducer(state, action) {
 const products = [
   { id: 1, name: "Laptop", price: 50000 },
   { id: 2, name: "Mobile", price: 20000 },
-  { id: 3, name: "Headphones", price: 2000 }
+  { id: 3, name: "Headphones", price: 2000 },
 ];
 
 function ShoppingCart() {
-  const [state, dispatch] = useReducer(
-    cartReducer,
-    initialState
-  );
+  const [state, dispatch] = useReducer(cartReducer, initialState);
 
   const totalItems = state.cart.reduce(
     (total, item) => total + item.quantity,
-    0
+    0,
   );
 
   const totalPrice = state.cart.reduce(
     (total, item) => total + item.price * item.quantity,
-    0
+    0,
   );
 
   return (
     <div>
       <h2>Products</h2>
 
-      {products.map(product => (
+      {products.map((product) => (
         <div key={product.id}>
           {product.name} - ₹{product.price}
-
           <button
             onClick={() =>
               dispatch({
                 type: "ADD_PRODUCT",
-                product
+                product,
               })
             }
           >
@@ -2384,35 +2346,23 @@ function ShoppingCart() {
 
       <h2>Shopping Cart</h2>
 
-      {state.cart.map(item => (
+      {state.cart.map((item) => (
         <div key={item.id}>
           <h3>{item.name}</h3>
 
           <p>Price: ₹{item.price}</p>
 
-          <button
-            onClick={() =>
-              dispatch({ type: "DECREMENT", id: item.id })
-            }
-          >
+          <button onClick={() => dispatch({ type: "DECREMENT", id: item.id })}>
             -
           </button>
 
           {item.quantity}
 
-          <button
-            onClick={() =>
-              dispatch({ type: "INCREMENT", id: item.id })
-            }
-          >
+          <button onClick={() => dispatch({ type: "INCREMENT", id: item.id })}>
             +
           </button>
 
-          <button
-            onClick={() =>
-              dispatch({ type: "REMOVE", id: item.id })
-            }
-          >
+          <button onClick={() => dispatch({ type: "REMOVE", id: item.id })}>
             Remove
           </button>
         </div>
@@ -2421,9 +2371,7 @@ function ShoppingCart() {
       <h3>Total Items: {totalItems}</h3>
       <h3>Total Price: ₹{totalPrice}</h3>
 
-      <button onClick={() => dispatch({ type: "CLEAR" })}>
-        Clear Cart
-      </button>
+      <button onClick={() => dispatch({ type: "CLEAR" })}>Clear Cart</button>
     </div>
   );
 }
@@ -2433,11 +2381,11 @@ export default ShoppingCart;
 
 ### **Important concepts**
 
-* `useReducer` manages related state transitions.
-* `dispatch()` sends actions to the reducer.
-* Reducer functions must be pure.
-* Never mutate existing state directly.
-* Total price is derived from cart state, so it doesn't need another `useState`.
+- `useReducer` manages related state transitions.
+- `dispatch()` sends actions to the reducer.
+- Reducer functions must be pure.
+- Never mutate existing state directly.
+- Total price is derived from cart state, so it doesn't need another `useState`.
 
 **Senior interview follow-up:** How would you persist cart data after refreshing the page?
 
@@ -2477,7 +2425,7 @@ function useFetch(url) {
 
       try {
         const response = await fetch(url, {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -2501,7 +2449,6 @@ function useFetch(url) {
     fetchData();
 
     return () => controller.abort();
-
   }, [url]);
 
   return { data, loading, error };
@@ -2516,18 +2463,14 @@ export default useFetch;
 
 ```javascript
 function Users() {
-  const {
-    data,
-    loading,
-    error
-  } = useFetch("/api/users");
+  const { data, loading, error } = useFetch("/api/users");
 
   if (loading) return <p>Loading users...</p>;
   if (error) return <p>{error}</p>;
 
   return (
     <>
-      {data?.map(user => (
+      {data?.map((user) => (
         <p key={user.id}>{user.name}</p>
       ))}
     </>
@@ -2539,18 +2482,14 @@ function Users() {
 
 ```javascript
 function Products() {
-  const {
-    data,
-    loading,
-    error
-  } = useFetch("/api/products");
+  const { data, loading, error } = useFetch("/api/products");
 
   if (loading) return <p>Loading products...</p>;
   if (error) return <p>{error}</p>;
 
   return (
     <>
-      {data?.map(product => (
+      {data?.map((product) => (
         <p key={product.id}>{product.name}</p>
       ))}
     </>
@@ -2586,7 +2525,7 @@ A dashboard has a counter and a timer. The timer always shows the initial count,
 
 ### **Problematic implementation**
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 function Child({ onClick }) {
@@ -2615,13 +2554,9 @@ function Dashboard() {
     <>
       <h2>{count}</h2>
 
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
 
-      <button onClick={() => setName("Rahul")}>
-        Change Name
-      </button>
+      <button onClick={() => setName("Rahul")}>Change Name</button>
 
       <Child onClick={handleClick} />
     </>
@@ -2638,13 +2573,8 @@ function Dashboard() {
 
 ### **Optimized implementation**
 
-```jsx
-import React, {
-  memo,
-  useCallback,
-  useEffect,
-  useState
-} from "react";
+```js
+import React, { memo, useCallback, useEffect, useState } from "react";
 
 const Child = memo(function Child({ onClick }) {
   console.log("Child rendered");
@@ -2659,7 +2589,7 @@ function Dashboard() {
   // Fix stale closure using functional update
   useEffect(() => {
     const timer = setInterval(() => {
-      setCount(prev => prev + 1);
+      setCount((prev) => prev + 1);
     }, 2000);
 
     return () => clearInterval(timer);
@@ -2675,13 +2605,9 @@ function Dashboard() {
       <h2>Count: {count}</h2>
       <h2>Name: {name}</h2>
 
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
 
-      <button onClick={() => setName("Rahul")}>
-        Change Name
-      </button>
+      <button onClick={() => setName("Rahul")}>Change Name</button>
 
       <Child onClick={handleClick} />
     </>
@@ -2714,12 +2640,12 @@ DOM and event handling scenario
 
 Create a reusable modal with:
 
-* Open and close functionality.
-* Close on Escape key.
-* Close when clicking outside the modal.
-* Prevent background scrolling.
-* Focus the modal when opened.
-* Remove event listeners and restore scrolling on cleanup.
+- Open and close functionality.
+- Close on Escape key.
+- Close when clicking outside the modal.
+- Prevent background scrolling.
+- Focus the modal when opened.
+- Remove event listeners and restore scrolling on cleanup.
 
 [Minimal Modal Popup HTML & CSS (Code Snippet) - CodeShack](https://images.openai.com/static-rsc-4/V0RgC6wsERVsnOXOGIQvjgANtH5HYwL-1yPnEBZ54D9XXrPPYngqFHC9V6ICIFtk0BZyPoYwE4RHRsmv0twbfIFCaNes8Fzofc2dVIoD5LuCCHDWwZk8LE3PTL7exYJM4Qdxq3pMGiqfaZ9BecAY-2XC5fhpT0cv_mpH6wTJdlE?purpose=inline)
 
@@ -2727,7 +2653,7 @@ Create a reusable modal with:
 
 ### **Complete implementation**
 
-```jsx
+```js
 import React, { useEffect, useRef, useState } from "react";
 
 function Modal({ isOpen, onClose, children }) {
@@ -2748,7 +2674,7 @@ function Modal({ isOpen, onClose, children }) {
     document.body.style.overflow = "hidden";
 
     // Close modal on Escape
-    const handleKeyDown = event => {
+    const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         onClose();
       }
@@ -2768,17 +2694,14 @@ function Modal({ isOpen, onClose, children }) {
 
   if (!isOpen) return null;
 
-  const handleOverlayClick = event => {
+  const handleOverlayClick = (event) => {
     if (event.target === event.currentTarget) {
       onClose();
     }
   };
 
   return (
-    <div
-      className="modal-overlay"
-      onMouseDown={handleOverlayClick}
-    >
+    <div className="modal-overlay" onMouseDown={handleOverlayClick}>
       <div
         ref={modalRef}
         className="modal-content"
@@ -2802,17 +2725,13 @@ function App() {
 
   return (
     <>
-      <button onClick={() => setIsOpen(true)}>
-        Open Modal
-      </button>
+      <button onClick={() => setIsOpen(true)}>Open Modal</button>
 
       <Modal isOpen={isOpen} onClose={closeModal}>
         <h2>Confirm Action</h2>
         <p>Are you sure you want to continue?</p>
 
-        <button onClick={closeModal}>
-          Confirm
-        </button>
+        <button onClick={closeModal}>Confirm</button>
       </Modal>
     </>
   );
@@ -2845,11 +2764,11 @@ export default App;
 
 ### **Important interview concepts**
 
-* `useRef` stores a reference to the modal DOM element.
-* `useEffect` registers the keyboard event listener.
-* Cleanup removes the event listener.
-* `document.activeElement` remembers which element had focus.
-* `document.body.style.overflow` prevents background scrolling.
+- `useRef` stores a reference to the modal DOM element.
+- `useEffect` registers the keyboard event listener.
+- Cleanup removes the event listener.
+- `document.activeElement` remembers which element had focus.
+- `document.body.style.overflow` prevents background scrolling.
 
 **Senior-level improvement:** A production modal should also implement focus trapping, accessible title and description relationships, correct focus restoration, nested modal handling, and robust scroll locking. For a complete accessible dialog, consider using a mature dialog component or library.
 

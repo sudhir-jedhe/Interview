@@ -4,18 +4,12 @@ Stops the event from moving to parent elements.
 
 ## Example
 
-```jsx
+```js
 function App() {
-
   return (
-    <div
-      onClick={() =>
-        console.log("Parent")
-      }
-    >
+    <div onClick={() => console.log("Parent")}>
       <button
         onClick={(e) => {
-
           e.stopPropagation();
 
           console.log("Button");
@@ -59,5 +53,4 @@ GrandParent
 ❌ Stops bubbling further
 ```
 
-***
-
+---

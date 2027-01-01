@@ -2,7 +2,7 @@
 
 When zero external dependencies are required, rely directly on HTML5 `dragstart`, `dragover`, and `drop` events with an indicator line showing the target insertion boundary.
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { GripVertical, Trash2 } from 'lucide-react';
 import { useList, ListItem } from './useList';

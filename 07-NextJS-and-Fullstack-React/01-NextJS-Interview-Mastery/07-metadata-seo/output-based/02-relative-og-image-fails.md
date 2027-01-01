@@ -1,16 +1,16 @@
 ## Why does the OG image not show up in link previews?
 
-```jsx
+```js
 // app/layout.jsx — no metadataBase set
 export const metadata = {
-  title: 'Acme Inc',
+  title: "Acme Inc",
 };
 
 // app/pricing/page.jsx
 export const metadata = {
-  title: 'Pricing',
+  title: "Pricing",
   openGraph: {
-    images: ['/og-pricing.png'], // relative path
+    images: ["/og-pricing.png"], // relative path
   },
 };
 ```
@@ -31,11 +31,11 @@ final HTML, which works fine for same-origin browser navigation but breaks
 for any external consumer that can't resolve a relative URL against your
 site's origin (or that resolves it incorrectly). The fix:
 
-```jsx
+```js
 // app/layout.jsx
 export const metadata = {
-  metadataBase: new URL('https://acme.example.com'),
-  title: 'Acme Inc',
+  metadataBase: new URL("https://acme.example.com"),
+  title: "Acme Inc",
 };
 ```
 

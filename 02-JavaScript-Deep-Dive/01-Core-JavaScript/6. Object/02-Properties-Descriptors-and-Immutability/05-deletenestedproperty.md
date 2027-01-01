@@ -1,6 +1,6 @@
 Deleting a nested property in JavaScript/React can be done in several ways depending on whether you want to **mutate** the original object or **keep immutability** (recommended in React).
 
-***
+---
 
 # 1. Delete Nested Property (Mutates Original Object)
 
@@ -12,9 +12,9 @@ const user = {
     age: 30,
     address: {
       city: "Pune",
-      state: "MH"
-    }
-  }
+      state: "MH",
+    },
+  },
 };
 
 delete user.profile.address.city;
@@ -37,7 +37,7 @@ Output:
 }
 ```
 
-***
+---
 
 # 2. Immutable Approach (React Recommended)
 
@@ -50,35 +50,32 @@ const user = {
     age: 30,
     address: {
       city: "Pune",
-      state: "MH"
-    }
-  }
+      state: "MH",
+    },
+  },
 };
 
-const {
-  city,
-  ...addressWithoutCity
-} = user.profile.address;
+const { city, ...addressWithoutCity } = user.profile.address;
 
 const updatedUser = {
   ...user,
   profile: {
     ...user.profile,
-    address: addressWithoutCity
-  }
+    address: addressWithoutCity,
+  },
 };
 
 console.log(updatedUser);
 ```
 
-***
+---
 
 # 3. Delete Property Using Dynamic Path
 
 Example:
 
 ```js
-"path = profile.address.city"
+"path = profile.address.city";
 ```
 
 Utility function:
@@ -108,15 +105,12 @@ const user = {
   profile: {
     address: {
       city: "Pune",
-      state: "MH"
-    }
-  }
+      state: "MH",
+    },
+  },
 };
 
-const result = removeNestedProperty(
-  user,
-  "profile.address.city"
-);
+const result = removeNestedProperty(user, "profile.address.city");
 
 console.log(result);
 ```
@@ -127,38 +121,37 @@ Output:
 {
   profile: {
     address: {
-      state: "MH"
+      state: "MH";
     }
   }
 }
 ```
 
-***
+---
 
 # 4. React State Update Example
 
-```tsx
+```js
 const [user, setUser] = useState({
   profile: {
     name: "Sudhir",
     address: {
       city: "Pune",
-      state: "MH"
-    }
-  }
+      state: "MH",
+    },
+  },
 });
 
 const removeCity = () => {
-  setUser(prev => {
-    const { city, ...restAddress } =
-      prev.profile.address;
+  setUser((prev) => {
+    const { city, ...restAddress } = prev.profile.address;
 
     return {
       ...prev,
       profile: {
         ...prev.profile,
-        address: restAddress
-      }
+        address: restAddress,
+      },
     };
   });
 };
@@ -167,7 +160,7 @@ const removeCity = () => {
 ✅ React re-renders correctly  
 ✅ Original state remains immutable
 
-***
+---
 
 # 5. Generic Recursive Utility (Interview Favourite)
 
@@ -197,7 +190,7 @@ unset(user, "profile.name");
 unset(user, "settings.theme.color");
 ```
 
-***
+---
 
 # Lodash Solution
 
@@ -215,10 +208,10 @@ This is often the cleanest solution for deeply nested objects.
 
 For a **Senior React interview**, mention:
 
-* `delete` mutates the object ❌
-* Use spread operators/destructuring for React state ✅
-* For dynamic paths, create a reusable `unset()` utility or use `lodash.unset`
-* Time Complexity: **O(depth of path)**, not O(n) over the whole object
+- `delete` mutates the object ❌
+- Use spread operators/destructuring for React state ✅
+- For dynamic paths, create a reusable `unset()` utility or use `lodash.unset`
+- Time Complexity: **O(depth of path)**, not O(n) over the whole object
 
 This demonstrates knowledge of both JavaScript object manipulation and React immutability principles.
 
@@ -230,9 +223,9 @@ A few quick observations and optional refinements you can add to elevate this fu
 
 In section 5, the implementation uses a `while` loop rather than recursion:
 
-* **Iteration vs. Recursion:** Labeling it an *iterative* utility keeps the jargon precise for interviewers.
-* **Safety Guard:** If any intermediate key doesn't exist (e.g., `unset(user, "profile.nonexistent.city")`), `current[keys.shift()]` will eventually evaluate to `undefined`, throwing a `TypeError: Cannot read properties of undefined`.
-* **Guard fix:**
+- **Iteration vs. Recursion:** Labeling it an _iterative_ utility keeps the jargon precise for interviewers.
+- **Safety Guard:** If any intermediate key doesn't exist (e.g., `unset(user, "profile.nonexistent.city")`), `current[keys.shift()]` will eventually evaluate to `undefined`, throwing a `TypeError: Cannot read properties of undefined`.
+- **Guard fix:**
 
 ```js
 function safeUnset(obj, path) {
@@ -251,7 +244,6 @@ function safeUnset(obj, path) {
 
   return clone;
 }
-
 ```
 
 ---
@@ -260,24 +252,23 @@ function safeUnset(obj, path) {
 
 In large React applications with deeply nested state, manual spread operators (`...`) become verbose and error-prone (the "spread drill"). Mentioning **Immer** is a huge plus in senior React interviews:
 
-```tsx
+```js
 import { produce } from "immer";
 
 // Mutate a draft copy safely — Immer handles immutability under the hood
 setUser(
   produce((draft) => {
     delete draft.profile.address.city;
-  })
+  }),
 );
-
 ```
 
 ---
 
 ### Key Interview Takeaways to Accentuate
 
-* **`structuredClone` Availability:** Note that `structuredClone` is supported in all modern browsers and Node.js v17+, but it fails on functions, DOM nodes, or symbols.
-* **React Re-render Trigger:** React uses shallow equality (`Object.is`) on state. Mutating `user.profile.address.city` keeps the `user` reference identical, so React ignores the state update. Re-creating object references at every level of the target path forces React to detect the change.
+- **`structuredClone` Availability:** Note that `structuredClone` is supported in all modern browsers and Node.js v17+, but it fails on functions, DOM nodes, or symbols.
+- **React Re-render Trigger:** React uses shallow equality (`Object.is`) on state. Mutating `user.profile.address.city` keeps the `user` reference identical, so React ignores the state update. Re-creating object references at every level of the target path forces React to detect the change.
 
 # **Delete Nested Property in JavaScript and React — Senior Interview Guide**
 
@@ -293,9 +284,9 @@ const user = {
     age: 30,
     address: {
       city: "Pune",
-      state: "MH"
-    }
-  }
+      state: "MH",
+    },
+  },
 };
 
 delete user.profile.address.city;
@@ -304,9 +295,9 @@ console.log(user.profile.address);
 // { state: "MH" }
 ```
 
-* Directly modifies the original object.
-* Deletes only the specified property.
-* Does not modify other nested properties.
+- Directly modifies the original object.
+- Deletes only the specified property.
+- Does not modify other nested properties.
 
 Use this approach when mutation is acceptable, not directly on React state.
 
@@ -319,9 +310,9 @@ const user = {
     age: 30,
     address: {
       city: "Pune",
-      state: "MH"
-    }
-  }
+      state: "MH",
+    },
+  },
 };
 
 const { city, ...restAddress } = user.profile.address;
@@ -330,8 +321,8 @@ const updatedUser = {
   ...user,
   profile: {
     ...user.profile,
-    address: restAddress
-  }
+    address: restAddress,
+  },
 };
 
 console.log(updatedUser);
@@ -361,17 +352,12 @@ For a more efficient immutable update, copy only the objects along the path.
 
 ```javascript
 function unset(obj, path) {
-  const keys = Array.isArray(path)
-    ? path
-    : path.split(".");
+  const keys = Array.isArray(path) ? path : path.split(".");
 
   if (keys.length === 0) return obj;
 
   function remove(current, index) {
-    if (
-      current === null ||
-      typeof current !== "object"
-    ) {
+    if (current === null || typeof current !== "object") {
       return current;
     }
 
@@ -381,9 +367,7 @@ function unset(obj, path) {
       return current;
     }
 
-    const result = Array.isArray(current)
-      ? [...current]
-      : { ...current };
+    const result = Array.isArray(current) ? [...current] : { ...current };
 
     if (index === keys.length - 1) {
       if (Array.isArray(result)) {
@@ -395,10 +379,7 @@ function unset(obj, path) {
       return result;
     }
 
-    const updatedChild = remove(
-      current[key],
-      index + 1
-    );
+    const updatedChild = remove(current[key], index + 1);
 
     if (updatedChild === current[key]) {
       return current;
@@ -421,15 +402,12 @@ const user = {
     name: "Sudhir",
     address: {
       city: "Pune",
-      state: "MH"
-    }
-  }
+      state: "MH",
+    },
+  },
 };
 
-const result = unset(
-  user,
-  "profile.address.city"
-);
+const result = unset(user, "profile.address.city");
 
 console.log(result);
 ```
@@ -453,7 +431,7 @@ This version also supports array indexes, such as `"users.1.name"`.
 
 ## **4. React state update**
 
-```jsx
+```js
 import { useState } from "react";
 
 function Profile() {
@@ -462,23 +440,19 @@ function Profile() {
       name: "Sudhir",
       address: {
         city: "Pune",
-        state: "MH"
-      }
-    }
+        state: "MH",
+      },
+    },
   });
 
   const removeCity = () => {
-    setUser(prev =>
-      unset(prev, "profile.address.city")
-    );
+    setUser((prev) => unset(prev, "profile.address.city"));
   };
 
   return (
     <div>
       <p>{user.profile.address.city ?? "City removed"}</p>
-      <button onClick={removeCity}>
-        Remove City
-      </button>
+      <button onClick={removeCity}>Remove City</button>
     </div>
   );
 }
@@ -498,18 +472,18 @@ For complex nested state, Immer can simplify immutable updates.
 import { produce } from "immer";
 
 setUser(
-  produce(draft => {
+  produce((draft) => {
     delete draft.profile.address.city;
-  })
+  }),
 );
 ```
 
 Immer:
 
-* Creates an immutable next state.
-* Allows mutation-style operations on a draft.
-* Preserves unchanged object references where possible.
-* Reduces repetitive spread syntax.
+- Creates an immutable next state.
+- Allows mutation-style operations on a draft.
+- Preserves unchanged object references where possible.
+- Reduces repetitive spread syntax.
 
 The mutation is applied to Immer's draft, not directly to the original state.
 

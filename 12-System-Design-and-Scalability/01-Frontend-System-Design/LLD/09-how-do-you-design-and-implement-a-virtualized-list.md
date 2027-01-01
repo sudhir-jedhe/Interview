@@ -11,10 +11,10 @@ Standard rendering of large datasets (e.g., 10,000+ items) creates thousands of 
 |         Top Padding Spacer      |
 |     (scrollTop - bufferHeight)  |
 +---------------------------------+  <-- startIndex (e.g., item 100)
-| [Item 100]                      |  
-| [Item 101]                      |  <-- VISIBLE VIEWPORT 
+| [Item 100]                      |
+| [Item 101]                      |  <-- VISIBLE VIEWPORT
 | [Item 102]                      |      (Container Height = 400px)
-| [Item 103]                      |  
+| [Item 103]                      |
 +---------------------------------+  <-- endIndex (e.g., item 110)
 |       Bottom Padding Spacer     |
 | (totalHeight - bottomPosition)  |
@@ -26,11 +26,11 @@ Standard rendering of large datasets (e.g., 10,000+ items) creates thousands of 
 
 Given:
 
-* $N$: Total item count
-* $H_{item}$: Height of each item (in fixed-height mode)
-* $H_{container}$: Height of the visible scroll container
-* $S$: Current scroll position (`scrollTop`)
-* $B$: Buffer count (extra items rendered above and below to prevent flashing during fast scrolling)
+- $N$: Total item count
+- $H_{item}$: Height of each item (in fixed-height mode)
+- $H_{container}$: Height of the visible scroll container
+- $S$: Current scroll position (`scrollTop`)
+- $B$: Buffer count (extra items rendered above and below to prevent flashing during fast scrolling)
 
 1. **Total Scroll Height:** $\text{TotalHeight} = N \times H_{item}$
 2. **Start Index:** $\text{startIndex} = \max\left(0, \lfloor \frac{S}{H_{item}} \rfloor - B\right)$
@@ -46,7 +46,7 @@ A clean, production-ready virtual list should use a **Render Prop pattern** or *
 
 ```typescript
 // VirtualList.types.ts
-import { ReactNode } from 'react';
+import { ReactNode } from "react";
 
 export interface VirtualListProps<T> {
   items: T[];
@@ -55,14 +55,13 @@ export interface VirtualListProps<T> {
   buffer?: number; // Number of off-screen items to pre-render (default: 3)
   renderItem: (item: T, index: number) => ReactNode;
 }
-
 ```
 
 ---
 
 ## 3. Production-Ready Implementation
 
-```tsx
+```js
 // VirtualList.tsx
 import React, { useState, useRef, useCallback, UIEvent } from 'react';
 import { VirtualListProps } from './VirtualList.types';
@@ -153,7 +152,7 @@ export function VirtualList<T>({
 
 ## 4. Usage Example
 
-```tsx
+```js
 // App.tsx
 import React from 'react';
 import { VirtualList } from './VirtualList';
@@ -175,7 +174,7 @@ export default function App() {
   return (
     <div style={{ padding: '20px' }}>
       <h2>Virtualized User List (20,000 Records)</h2>
-      
+
       <VirtualList<User>
         items={mockUsers}
         itemHeight={50}
@@ -229,7 +228,6 @@ Virtually rendered lists purge off-screen DOM nodes, which breaks traditional `T
     <!-- Item content -->
   </div>
 </div>
-
 ```
 
 ---

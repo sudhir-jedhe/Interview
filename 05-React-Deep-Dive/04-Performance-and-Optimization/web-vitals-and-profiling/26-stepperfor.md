@@ -8,22 +8,22 @@ Here is a complete, production-ready implementation with validation, back/forwar
 
 ### Implementation
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 // --- STEP 1: Personal Info ---
 function StepOne({ formData, updateFormData }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
       <h3>Step 1: Personal Details</h3>
       <label>
         Full Name:
         <input
           type="text"
           value={formData.fullName}
-          onChange={(e) => updateFormData('fullName', e.target.value)}
+          onChange={(e) => updateFormData("fullName", e.target.value)}
           placeholder="John Doe"
-          style={{ width: '100%', padding: '8px', marginTop: '4px' }}
+          style={{ width: "100%", padding: "8px", marginTop: "4px" }}
         />
       </label>
       <label>
@@ -31,9 +31,9 @@ function StepOne({ formData, updateFormData }) {
         <input
           type="email"
           value={formData.email}
-          onChange={(e) => updateFormData('email', e.target.value)}
+          onChange={(e) => updateFormData("email", e.target.value)}
           placeholder="john@example.com"
-          style={{ width: '100%', padding: '8px', marginTop: '4px' }}
+          style={{ width: "100%", padding: "8px", marginTop: "4px" }}
         />
       </label>
     </div>
@@ -43,16 +43,16 @@ function StepOne({ formData, updateFormData }) {
 // --- STEP 2: Address Details ---
 function StepTwo({ formData, updateFormData }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
       <h3>Step 2: Location</h3>
       <label>
         Street Address:
         <input
           type="text"
           value={formData.street}
-          onChange={(e) => updateFormData('street', e.target.value)}
+          onChange={(e) => updateFormData("street", e.target.value)}
           placeholder="123 Main St"
-          style={{ width: '100%', padding: '8px', marginTop: '4px' }}
+          style={{ width: "100%", padding: "8px", marginTop: "4px" }}
         />
       </label>
       <label>
@@ -60,9 +60,9 @@ function StepTwo({ formData, updateFormData }) {
         <input
           type="text"
           value={formData.city}
-          onChange={(e) => updateFormData('city', e.target.value)}
+          onChange={(e) => updateFormData("city", e.target.value)}
           placeholder="New York"
-          style={{ width: '100%', padding: '8px', marginTop: '4px' }}
+          style={{ width: "100%", padding: "8px", marginTop: "4px" }}
         />
       </label>
       <label>
@@ -70,9 +70,9 @@ function StepTwo({ formData, updateFormData }) {
         <input
           type="text"
           value={formData.zipCode}
-          onChange={(e) => updateFormData('zipCode', e.target.value)}
+          onChange={(e) => updateFormData("zipCode", e.target.value)}
           placeholder="10001"
-          style={{ width: '100%', padding: '8px', marginTop: '4px' }}
+          style={{ width: "100%", padding: "8px", marginTop: "4px" }}
         />
       </label>
     </div>
@@ -82,19 +82,39 @@ function StepTwo({ formData, updateFormData }) {
 // --- STEP 3: Review and Finalize ---
 function StepThree({ formData, updateFormData }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
       <h3>Step 3: Review & Preferences</h3>
-      <div style={{ background: '#f4f4f5', padding: '12px', borderRadius: '6px' }}>
-        <p><strong>Name:</strong> {formData.fullName || 'Not provided'}</p>
-        <p><strong>Email:</strong> {formData.email || 'Not provided'}</p>
-        <p><strong>Address:</strong> {formData.street ? `${formData.street}, ${formData.city} (${formData.zipCode})` : 'Not provided'}</p>
+      <div
+        style={{ background: "#f4f4f5", padding: "12px", borderRadius: "6px" }}
+      >
+        <p>
+          <strong>Name:</strong> {formData.fullName || "Not provided"}
+        </p>
+        <p>
+          <strong>Email:</strong> {formData.email || "Not provided"}
+        </p>
+        <p>
+          <strong>Address:</strong>{" "}
+          {formData.street
+            ? `${formData.street}, ${formData.city} (${formData.zipCode})`
+            : "Not provided"}
+        </p>
       </div>
 
-      <label style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px' }}>
+      <label
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
+          marginTop: "8px",
+        }}
+      >
         <input
           type="checkbox"
           checked={formData.subscribeNewsletter}
-          onChange={(e) => updateFormData('subscribeNewsletter', e.target.checked)}
+          onChange={(e) =>
+            updateFormData("subscribeNewsletter", e.target.checked)
+          }
         />
         Subscribe to product announcements
       </label>
@@ -108,11 +128,11 @@ export default function MultiStepForm() {
 
   // 1. Centralized Form State
   const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    street: '',
-    city: '',
-    zipCode: '',
+    fullName: "",
+    email: "",
+    street: "",
+    city: "",
+    zipCode: "",
     subscribeNewsletter: false,
   });
 
@@ -137,20 +157,35 @@ export default function MultiStepForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Submitted Payload:', formData);
-    alert('Form submitted successfully! Check the console.');
+    console.log("Submitted Payload:", formData);
+    alert("Form submitted successfully! Check the console.");
   };
 
   return (
-    <div style={{ maxWidth: '520px', margin: '2rem auto', fontFamily: 'sans-serif', border: '1px solid #e4e4e7', padding: '24px', borderRadius: '8px' }}>
+    <div
+      style={{
+        maxWidth: "520px",
+        margin: "2rem auto",
+        fontFamily: "sans-serif",
+        border: "1px solid #e4e4e7",
+        padding: "24px",
+        borderRadius: "8px",
+      }}
+    >
       {/* Progress Indicators */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '24px' }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          marginBottom: "24px",
+        }}
+      >
         {[1, 2, 3].map((step) => (
           <div
             key={step}
             style={{
-              fontWeight: currentStep === step ? 'bold' : 'normal',
-              color: currentStep >= step ? '#2563eb' : '#a1a1aa',
+              fontWeight: currentStep === step ? "bold" : "normal",
+              color: currentStep >= step ? "#2563eb" : "#a1a1aa",
             }}
           >
             Step {step}
@@ -159,19 +194,31 @@ export default function MultiStepForm() {
       </div>
 
       {/* Step Render: Data remains intact via lifted formData */}
-      {currentStep === 1 && <StepOne formData={formData} updateFormData={updateFormData} />}
-      {currentStep === 2 && <StepTwo formData={formData} updateFormData={updateFormData} />}
-      {currentStep === 3 && <StepThree formData={formData} updateFormData={updateFormData} />}
+      {currentStep === 1 && (
+        <StepOne formData={formData} updateFormData={updateFormData} />
+      )}
+      {currentStep === 2 && (
+        <StepTwo formData={formData} updateFormData={updateFormData} />
+      )}
+      {currentStep === 3 && (
+        <StepThree formData={formData} updateFormData={updateFormData} />
+      )}
 
       {/* Button Controls */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '24px' }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          marginTop: "24px",
+        }}
+      >
         <button
           type="button"
           onClick={prevStep}
           disabled={currentStep === 1}
           style={{
-            padding: '8px 16px',
-            cursor: currentStep === 1 ? 'not-allowed' : 'pointer',
+            padding: "8px 16px",
+            cursor: currentStep === 1 ? "not-allowed" : "pointer",
             opacity: currentStep === 1 ? 0.5 : 1,
           }}
         >
@@ -182,7 +229,14 @@ export default function MultiStepForm() {
           <button
             type="button"
             onClick={nextStep}
-            style={{ padding: '8px 16px', background: '#2563eb', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+            style={{
+              padding: "8px 16px",
+              background: "#2563eb",
+              color: "#fff",
+              border: "none",
+              borderRadius: "4px",
+              cursor: "pointer",
+            }}
           >
             Next
           </button>
@@ -190,7 +244,14 @@ export default function MultiStepForm() {
           <button
             type="button"
             onClick={handleSubmit}
-            style={{ padding: '8px 16px', background: '#16a34a', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+            style={{
+              padding: "8px 16px",
+              background: "#16a34a",
+              color: "#fff",
+              border: "none",
+              borderRadius: "4px",
+              cursor: "pointer",
+            }}
           >
             Submit
           </button>
@@ -199,7 +260,6 @@ export default function MultiStepForm() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -210,7 +270,7 @@ If your form steps contain heavy components (like maps, file uploaders, or rich 
 
 Instead of conditional unmounting (`{currentStep === 1 && <StepOne/>}`), keep all components mounted in the DOM and toggle visibility via CSS:
 
-```jsx
+```js
 <div style={{ display: currentStep === 1 ? 'block' : 'none' }}>
   <StepOne formData={formData} updateFormData={updateFormData} />
 </div>
@@ -227,9 +287,9 @@ Instead of conditional unmounting (`{currentStep === 1 && <StepOne/>}`), keep al
 
 ### Key Rules for Preserving Multi-Step Data
 
-* **Never store step inputs in local `useState` inside the child component** if you are conditionally unmounting it. Store it in the parent or a React Context.
-* **Pass down controlled values**: Ensure each input has `value={formData[key] || ''}` so it always reflects the lifted state.
-* **For browser refresh persistence**, wrap the parent state initializer with `localStorage.getItem('step_data')` and write to `localStorage` on each `updateFormData` call.
+- **Never store step inputs in local `useState` inside the child component** if you are conditionally unmounting it. Store it in the parent or a React Context.
+- **Pass down controlled values**: Ensure each input has `value={formData[key] || ''}` so it always reflects the lifted state.
+- **For browser refresh persistence**, wrap the parent state initializer with `localStorage.getItem('step_data')` and write to `localStorage` on each `updateFormData` call.
 
 Here is how to enhance the generic stepper with a **fully dynamic, accessible, and customizable Breadcrumb component**.
 
@@ -241,27 +301,27 @@ The breadcrumbs dynamically react to step updates, show visual progress states (
 
 This component can render either a classic chevron/slash style or a connected timeline badge style.
 
-```jsx
+```js
 // StepperBreadcrumb.jsx
-import React from 'react';
+import React from "react";
 
 export default function StepperBreadcrumb({
   steps,
   currentStepIndex,
   onStepClick,
-  variant = 'dots' // 'dots' | 'chevrons' | 'pills'
+  variant = "dots", // 'dots' | 'chevrons' | 'pills'
 }) {
   return (
-    <nav aria-label="Progress Breadcrumb" style={{ marginBottom: '2rem' }}>
+    <nav aria-label="Progress Breadcrumb" style={{ marginBottom: "2rem" }}>
       <ol
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          listStyle: 'none',
+          display: "flex",
+          alignItems: "center",
+          listStyle: "none",
           padding: 0,
           margin: 0,
-          flexWrap: 'wrap',
-          gap: '8px'
+          flexWrap: "wrap",
+          gap: "8px",
         }}
       >
         {steps.map((step, index) => {
@@ -274,49 +334,57 @@ export default function StepperBreadcrumb({
             <React.Fragment key={step.id || index}>
               {/* Breadcrumb Item */}
               <li
-                aria-current={isActive ? 'step' : undefined}
-                style={{ display: 'flex', alignItems: 'center' }}
+                aria-current={isActive ? "step" : undefined}
+                style={{ display: "flex", alignItems: "center" }}
               >
                 <button
                   type="button"
                   disabled={!isClickable}
                   onClick={() => isClickable && onStepClick(index)}
                   style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    border: 'none',
-                    background: 'transparent',
-                    padding: '6px 10px',
-                    borderRadius: '6px',
-                    cursor: isClickable ? 'pointer' : 'default',
-                    color: isActive ? '#1d4ed8' : isCompleted ? '#0f766e' : '#94a3b8',
-                    backgroundColor: isActive ? '#eff6ff' : isCompleted ? '#f0fdf4' : 'transparent',
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    border: "none",
+                    background: "transparent",
+                    padding: "6px 10px",
+                    borderRadius: "6px",
+                    cursor: isClickable ? "pointer" : "default",
+                    color: isActive
+                      ? "#1d4ed8"
+                      : isCompleted
+                        ? "#0f766e"
+                        : "#94a3b8",
+                    backgroundColor: isActive
+                      ? "#eff6ff"
+                      : isCompleted
+                        ? "#f0fdf4"
+                        : "transparent",
                     fontWeight: isActive ? 600 : 500,
-                    fontSize: '14px',
-                    transition: 'all 0.2s ease'
+                    fontSize: "14px",
+                    transition: "all 0.2s ease",
                   }}
                 >
                   {/* Status Indicator Badge */}
                   <span
                     style={{
-                      width: '22px',
-                      height: '22px',
-                      borderRadius: '50%',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontSize: '11px',
+                      width: "22px",
+                      height: "22px",
+                      borderRadius: "50%",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: "11px",
                       fontWeight: 700,
                       backgroundColor: isActive
-                        ? '#2563eb'
+                        ? "#2563eb"
                         : isCompleted
-                        ? '#16a34a'
-                        : '#cbd5e1',
-                      color: '#ffffff'
+                          ? "#16a34a"
+                          : "#cbd5e1",
+                      color: "#ffffff",
                     }}
                   >
-                    {isCompleted ? '✓' : index + 1}
+                    {isCompleted ? "✓" : index + 1}
                   </span>
 
                   {/* Title & Optional Description */}
@@ -329,10 +397,10 @@ export default function StepperBreadcrumb({
                 <li
                   aria-hidden="true"
                   style={{
-                    color: '#cbd5e1',
-                    userSelect: 'none',
-                    fontSize: '16px',
-                    margin: '0 2px'
+                    color: "#cbd5e1",
+                    userSelect: "none",
+                    fontSize: "16px",
+                    margin: "0 2px",
                   }}
                 >
                   /
@@ -345,7 +413,6 @@ export default function StepperBreadcrumb({
     </nav>
   );
 }
-
 ```
 
 ---
@@ -354,15 +421,15 @@ export default function StepperBreadcrumb({
 
 Replace the hardcoded navigation in the generic stepper with the dynamic breadcrumb component:
 
-```jsx
+```js
 // GenericStepper.jsx
-import React, { useState } from 'react';
-import StepperBreadcrumb from './StepperBreadcrumb';
+import React, { useState } from "react";
+import StepperBreadcrumb from "./StepperBreadcrumb";
 
 export default function GenericStepper({
   steps = [],
   initialData = {},
-  onComplete
+  onComplete,
 }) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [formData, setFormData] = useState(initialData);
@@ -387,12 +454,12 @@ export default function GenericStepper({
         setIsValidating(false);
 
         if (!isValid) {
-          setValidationError('Please resolve the errors on this step.');
+          setValidationError("Please resolve the errors on this step.");
           return;
         }
       } catch (err) {
         setIsValidating(false);
-        setValidationError(err.message || 'Validation failed.');
+        setValidationError(err.message || "Validation failed.");
         return;
       }
     }
@@ -420,8 +487,13 @@ export default function GenericStepper({
   const ActiveComponent = activeStep?.component;
 
   return (
-    <div style={{ maxWidth: '680px', margin: '2rem auto', fontFamily: 'system-ui, sans-serif' }}>
-      
+    <div
+      style={{
+        maxWidth: "680px",
+        margin: "2rem auto",
+        fontFamily: "system-ui, sans-serif",
+      }}
+    >
       {/* --- DYNAMIC BREADCRUMB INTEGRATION --- */}
       <StepperBreadcrumb
         steps={steps}
@@ -431,13 +503,22 @@ export default function GenericStepper({
 
       {/* Validation Alert */}
       {validationError && (
-        <div style={{ color: '#b91c1c', background: '#fef2f2', border: '1px solid #fecaca', padding: '10px 14px', borderRadius: '6px', marginBottom: '1.25rem' }}>
+        <div
+          style={{
+            color: "#b91c1c",
+            background: "#fef2f2",
+            border: "1px solid #fecaca",
+            padding: "10px 14px",
+            borderRadius: "6px",
+            marginBottom: "1.25rem",
+          }}
+        >
           {validationError}
         </div>
       )}
 
       {/* Step View */}
-      <section style={{ minHeight: '220px', padding: '1rem 0' }}>
+      <section style={{ minHeight: "220px", padding: "1rem 0" }}>
         {ActiveComponent && (
           <ActiveComponent
             data={formData}
@@ -451,12 +532,23 @@ export default function GenericStepper({
       </section>
 
       {/* Controls */}
-      <footer style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid #f1f5f9', paddingTop: '1.5rem' }}>
+      <footer
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          borderTop: "1px solid #f1f5f9",
+          paddingTop: "1.5rem",
+        }}
+      >
         <button
           type="button"
           onClick={prev}
           disabled={isFirst || isValidating}
-          style={{ padding: '8px 18px', opacity: isFirst ? 0.4 : 1, cursor: isFirst ? 'not-allowed' : 'pointer' }}
+          style={{
+            padding: "8px 18px",
+            opacity: isFirst ? 0.4 : 1,
+            cursor: isFirst ? "not-allowed" : "pointer",
+          }}
         >
           Previous
         </button>
@@ -466,21 +558,24 @@ export default function GenericStepper({
           onClick={next}
           disabled={isValidating}
           style={{
-            padding: '8px 22px',
-            backgroundColor: isLast ? '#16a34a' : '#2563eb',
-            color: '#fff',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: 'pointer'
+            padding: "8px 22px",
+            backgroundColor: isLast ? "#16a34a" : "#2563eb",
+            color: "#fff",
+            border: "none",
+            borderRadius: "4px",
+            cursor: "pointer",
           }}
         >
-          {isValidating ? 'Checking...' : isLast ? 'Finish & Submit' : 'Continue'}
+          {isValidating
+            ? "Checking..."
+            : isLast
+              ? "Finish & Submit"
+              : "Continue"}
         </button>
       </footer>
     </div>
   );
 }
-
 ```
 
 ---
@@ -489,9 +584,9 @@ export default function GenericStepper({
 
 Because the breadcrumb is fully dynamic, the steps can be generated or filtered based on the current state.
 
-```jsx
-import React, { useState } from 'react';
-import GenericStepper from './GenericStepper';
+```js
+import React, { useState } from "react";
+import GenericStepper from "./GenericStepper";
 
 // Example step views
 const General = ({ data, updateData }) => (
@@ -499,11 +594,11 @@ const General = ({ data, updateData }) => (
     <h3>General Information</h3>
     <input
       placeholder="Project Title"
-      value={data.title || ''}
+      value={data.title || ""}
       onChange={(e) => updateData({ title: e.target.value })}
-      style={{ padding: '8px', width: '100%' }}
+      style={{ padding: "8px", width: "100%" }}
     />
-    <label style={{ display: 'block', marginTop: '12px' }}>
+    <label style={{ display: "block", marginTop: "12px" }}>
       <input
         type="checkbox"
         checked={data.requiresShipping || false}
@@ -519,9 +614,9 @@ const Shipping = ({ data, updateData }) => (
     <h3>Shipping Address</h3>
     <input
       placeholder="Street & House #"
-      value={data.shippingAddress || ''}
+      value={data.shippingAddress || ""}
       onChange={(e) => updateData({ shippingAddress: e.target.value })}
-      style={{ padding: '8px', width: '100%' }}
+      style={{ padding: "8px", width: "100%" }}
     />
   </div>
 );
@@ -530,9 +625,9 @@ const Payment = ({ data, updateData }) => (
   <div>
     <h3>Payment Options</h3>
     <select
-      value={data.paymentMethod || 'Credit Card'}
+      value={data.paymentMethod || "Credit Card"}
       onChange={(e) => updateData({ paymentMethod: e.target.value })}
-      style={{ padding: '8px', width: '100%' }}
+      style={{ padding: "8px", width: "100%" }}
     >
       <option value="Credit Card">Credit Card</option>
       <option value="Wire Transfer">Wire Transfer</option>
@@ -543,7 +638,9 @@ const Payment = ({ data, updateData }) => (
 const Summary = ({ data }) => (
   <div>
     <h3>Review & Finish</h3>
-    <pre style={{ background: '#f8fafc', padding: '12px' }}>{JSON.stringify(data, null, 2)}</pre>
+    <pre style={{ background: "#f8fafc", padding: "12px" }}>
+      {JSON.stringify(data, null, 2)}
+    </pre>
   </div>
 );
 
@@ -554,31 +651,31 @@ export default function App() {
   // If `requiresShipping` is false, the Shipping step is removed from the breadcrumbs and stepper flow!
   const steps = [
     {
-      id: 'general',
-      title: 'General',
+      id: "general",
+      title: "General",
       component: General,
-      validate: (d) => Boolean(d.title?.trim())
+      validate: (d) => Boolean(d.title?.trim()),
     },
     ...(formData.requiresShipping
       ? [
           {
-            id: 'shipping',
-            title: 'Shipping',
+            id: "shipping",
+            title: "Shipping",
             component: Shipping,
-            validate: (d) => Boolean(d.shippingAddress?.trim())
-          }
+            validate: (d) => Boolean(d.shippingAddress?.trim()),
+          },
         ]
       : []),
     {
-      id: 'payment',
-      title: 'Payment',
-      component: Payment
+      id: "payment",
+      title: "Payment",
+      component: Payment,
     },
     {
-      id: 'summary',
-      title: 'Confirmation',
-      component: Summary
-    }
+      id: "summary",
+      title: "Confirmation",
+      component: Summary,
+    },
   ];
 
   return (
@@ -589,7 +686,6 @@ export default function App() {
     />
   );
 }
-
 ```
 
 ### What this achieves

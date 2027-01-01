@@ -30,7 +30,7 @@ The user should see the account balance immediately rather than wait for all 20 
 
 **Solution: Separate critical and non-critical APIs.**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Dashboard() {
@@ -46,59 +46,50 @@ function Dashboard() {
         // Critical APIs
         const [profile, balance] = await Promise.all([
           fetch("/api/profile", {
-            signal: controller.signal
+            signal: controller.signal,
           }),
           fetch("/api/balance", {
-            signal: controller.signal
-          })
+            signal: controller.signal,
+          }),
         ]);
 
         if (!profile.ok || !balance.ok) {
           throw new Error("Critical API failed");
         }
 
-        const critical = await Promise.all([
-          profile.json(),
-          balance.json()
-        ]);
+        const critical = await Promise.all([profile.json(), balance.json()]);
 
         setCriticalData({
           profile: critical[0],
-          balance: critical[1]
+          balance: critical[1],
         });
 
         setLoading(false);
 
         // Non-critical APIs
-        const [transactions, notifications] =
-          await Promise.allSettled([
-            fetch("/api/transactions", {
-              signal: controller.signal
-            }).then(r => {
-              if (!r.ok) throw new Error("Transactions failed");
-              return r.json();
-            }),
+        const [transactions, notifications] = await Promise.allSettled([
+          fetch("/api/transactions", {
+            signal: controller.signal,
+          }).then((r) => {
+            if (!r.ok) throw new Error("Transactions failed");
+            return r.json();
+          }),
 
-            fetch("/api/notifications", {
-              signal: controller.signal
-            }).then(r => {
-              if (!r.ok) throw new Error("Notifications failed");
-              return r.json();
-            })
-          ]);
+          fetch("/api/notifications", {
+            signal: controller.signal,
+          }).then((r) => {
+            if (!r.ok) throw new Error("Notifications failed");
+            return r.json();
+          }),
+        ]);
 
         setSecondaryData({
           transactions:
-            transactions.status === "fulfilled"
-              ? transactions.value
-              : [],
+            transactions.status === "fulfilled" ? transactions.value : [],
 
           notifications:
-            notifications.status === "fulfilled"
-              ? notifications.value
-              : []
+            notifications.status === "fulfilled" ? notifications.value : [],
         });
-
       } catch (error) {
         if (error.name !== "AbortError") {
           console.error(error);
@@ -120,7 +111,7 @@ function Dashboard() {
       <h3>Balance: {criticalData?.balance?.amount}</h3>
 
       <h3>Transactions</h3>
-      {secondaryData?.transactions?.map(item => (
+      {secondaryData?.transactions?.map((item) => (
         <p key={item.id}>{item.description}</p>
       ))}
     </>
@@ -185,9 +176,7 @@ async function fetchWithRateLimit(url, retries = 3) {
 
     const delay = getRetryDelay(response, attempt);
 
-    await new Promise(resolve =>
-      setTimeout(resolve, delay)
-    );
+    await new Promise((resolve) => setTimeout(resolve, delay));
   }
 }
 ```
@@ -237,22 +226,17 @@ The client sends the version when updating.
 
 ```javascript
 async function updateCustomer(customer, changes) {
-  const response = await fetch(
-    `/api/customers/${customer.id}`,
-    {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        "If-Match": customer.etag
-      },
-      body: JSON.stringify(changes)
-    }
-  );
+  const response = await fetch(`/api/customers/${customer.id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      "If-Match": customer.etag,
+    },
+    body: JSON.stringify(changes),
+  });
 
   if (response.status === 412) {
-    throw new Error(
-      "Customer data changed. Refresh before updating."
-    );
+    throw new Error("Customer data changed. Refresh before updating.");
   }
 
   if (!response.ok) {
@@ -278,7 +262,7 @@ async function updateCustomer(customer, changes) {
 
 **Solution: AbortController with effect cleanup.**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function CustomerDetails({ customerId }) {
@@ -289,12 +273,9 @@ function CustomerDetails({ customerId }) {
 
     async function loadCustomer() {
       try {
-        const response = await fetch(
-          `/api/customers/${customerId}`,
-          {
-            signal: controller.signal
-          }
-        );
+        const response = await fetch(`/api/customers/${customerId}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("API failed");
@@ -303,7 +284,6 @@ function CustomerDetails({ customerId }) {
         const data = await response.json();
 
         setCustomer(data);
-
       } catch (error) {
         if (error.name !== "AbortError") {
           console.error(error);
@@ -357,22 +337,20 @@ async function uploadDocument(file, onProgress) {
   formData.append("file", file);
 
   return axios.post("/api/documents/upload", formData, {
-    onUploadProgress: event => {
+    onUploadProgress: (event) => {
       if (!event.total) return;
 
-      const percentage = Math.round(
-        (event.loaded * 100) / event.total
-      );
+      const percentage = Math.round((event.loaded * 100) / event.total);
 
       onProgress(percentage);
-    }
+    },
   });
 }
 ```
 
 **React implementation:**
 
-```jsx
+```js
 import { useState } from "react";
 
 function DocumentUpload() {
@@ -568,9 +546,9 @@ async function submitPayment(payload, idempotencyKey) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Idempotency-Key": idempotencyKey
+        "Idempotency-Key": idempotencyKey,
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
     });
 
     if (!response.ok) {
@@ -578,12 +556,11 @@ async function submitPayment(payload, idempotencyKey) {
     }
 
     return await response.json();
-
   } catch (error) {
     // Do not assume the payment failed.
     return {
       status: "UNKNOWN",
-      idempotencyKey
+      idempotencyKey,
     };
   }
 }
@@ -593,9 +570,7 @@ The client then queries the backend using the payment attempt identifier or idem
 
 ```javascript
 async function checkPaymentStatus(paymentId) {
-  const response = await fetch(
-    `/api/payments/${paymentId}`
-  );
+  const response = await fetch(`/api/payments/${paymentId}`);
 
   if (!response.ok) {
     throw new Error("Unable to check payment status");
@@ -636,11 +611,11 @@ Record 103 appears twice.
 function mergeUniqueRecords(previous, incoming) {
   const records = new Map();
 
-  previous.forEach(item => {
+  previous.forEach((item) => {
     records.set(item.id, item);
   });
 
-  incoming.forEach(item => {
+  incoming.forEach((item) => {
     records.set(item.id, item);
   });
 
@@ -651,9 +626,7 @@ function mergeUniqueRecords(previous, incoming) {
 React implementation:
 
 ```javascript
-setCustomers(previous =>
-  mergeUniqueRecords(previous, response.data)
-);
+setCustomers((previous) => mergeUniqueRecords(previous, response.data));
 ```
 
 **Why Map?**
@@ -691,11 +664,10 @@ async function loadCustomerDashboard() {
   const customer = await customerResponse.json();
 
   // Independent requests after obtaining customer ID
-  const [accountResponse, profileResponse] =
-    await Promise.all([
-      fetch(`/api/accounts/${customer.accountId}`),
-      fetch(`/api/customer/${customer.id}/profile`)
-    ]);
+  const [accountResponse, profileResponse] = await Promise.all([
+    fetch(`/api/accounts/${customer.accountId}`),
+    fetch(`/api/customer/${customer.id}/profile`),
+  ]);
 
   if (!accountResponse.ok || !profileResponse.ok) {
     throw new Error("Dashboard API failed");
@@ -703,13 +675,13 @@ async function loadCustomerDashboard() {
 
   const [account, profile] = await Promise.all([
     accountResponse.json(),
-    profileResponse.json()
+    profileResponse.json(),
   ]);
 
   return {
     customer,
     account,
-    profile
+    profile,
   };
 }
 ```
@@ -742,9 +714,9 @@ async function refreshToken() {
   if (!refreshPromise) {
     refreshPromise = fetch("/api/auth/refresh", {
       method: "POST",
-      credentials: "include"
+      credentials: "include",
     })
-      .then(async response => {
+      .then(async (response) => {
         if (!response.ok) {
           throw new Error("Refresh failed");
         }
@@ -766,7 +738,7 @@ async function refreshToken() {
 async function apiFetch(url, options = {}) {
   let response = await fetch(url, {
     ...options,
-    credentials: "include"
+    credentials: "include",
   });
 
   if (response.status === 401) {
@@ -774,7 +746,7 @@ async function apiFetch(url, options = {}) {
 
     response = await fetch(url, {
       ...options,
-      credentials: "include"
+      credentials: "include",
     });
   }
 
@@ -814,7 +786,7 @@ Frontend:
 ```javascript
 async function getProfile() {
   const response = await fetch("/api/profile", {
-    credentials: "include"
+    credentials: "include",
   });
 
   if (!response.ok) {
@@ -887,7 +859,7 @@ async function logout() {
 
   await fetch("/api/logout", {
     method: "POST",
-    credentials: "include"
+    credentials: "include",
   });
 }
 ```
@@ -931,7 +903,7 @@ Frontend:
 ```javascript
 const response = await fetch("/api/account/balance", {
   cache: "no-store",
-  credentials: "include"
+  credentials: "include",
 });
 ```
 
@@ -964,7 +936,7 @@ const authChannel = new BroadcastChannel("auth");
 
 function logout() {
   authChannel.postMessage({
-    type: "LOGOUT"
+    type: "LOGOUT",
   });
 }
 ```
@@ -974,7 +946,7 @@ All tabs:
 ```javascript
 const authChannel = new BroadcastChannel("auth");
 
-authChannel.onmessage = event => {
+authChannel.onmessage = (event) => {
   if (event.data.type === "LOGOUT") {
     clearUserData();
     window.location.href = "/login";
@@ -1015,18 +987,17 @@ For immediate UI updates, use:
 Example event:
 
 ```javascript
-const eventSource = new EventSource(
-  "/api/authorization/events",
-  { withCredentials: true }
-);
+const eventSource = new EventSource("/api/authorization/events", {
+  withCredentials: true,
+});
 
-eventSource.onmessage = event => {
+eventSource.onmessage = (event) => {
   const notification = JSON.parse(event.data);
 
   if (notification.type === "PERMISSION_REVOKED") {
     clearSensitiveData();
     queryClient.removeQueries({
-      queryKey: ["account"]
+      queryKey: ["account"],
     });
   }
 };
@@ -1070,9 +1041,7 @@ async function handleResponse(response) {
     throw new Error("Something went wrong");
   }
 
-  return response.status === 204
-    ? null
-    : response.json();
+  return response.status === 204 ? null : response.json();
 }
 ```
 
@@ -1095,7 +1064,7 @@ Implement multiple layers of XSS protection.
 Avoid:
 
 ```html
-<div dangerouslySetInnerHTML={{ __html: userInput }} />
+<div dangerouslySetInnerHTML="{{" __html: userInput }} />
 ```
 
 Prefer:
@@ -1147,24 +1116,13 @@ Each role has different permissions.
 
 ```javascript
 const rolePermissions = {
-  ADMIN: [
-    "VIEW_ACCOUNT",
-    "EDIT_ACCOUNT",
-    "DELETE_ACCOUNT"
-  ],
+  ADMIN: ["VIEW_ACCOUNT", "EDIT_ACCOUNT", "DELETE_ACCOUNT"],
 
-  MANAGER: [
-    "VIEW_ACCOUNT",
-    "EDIT_ACCOUNT"
-  ],
+  MANAGER: ["VIEW_ACCOUNT", "EDIT_ACCOUNT"],
 
-  CUSTOMER: [
-    "VIEW_ACCOUNT"
-  ],
+  CUSTOMER: ["VIEW_ACCOUNT"],
 
-  READ_ONLY: [
-    "VIEW_ACCOUNT"
-  ]
+  READ_ONLY: ["VIEW_ACCOUNT"],
 };
 ```
 
@@ -1182,17 +1140,11 @@ React component:
 function AccountActions({ role }) {
   return (
     <>
-      {hasPermission(role, "VIEW_ACCOUNT") && (
-        <button>View Account</button>
-      )}
+      {hasPermission(role, "VIEW_ACCOUNT") && <button>View Account</button>}
 
-      {hasPermission(role, "EDIT_ACCOUNT") && (
-        <button>Edit Account</button>
-      )}
+      {hasPermission(role, "EDIT_ACCOUNT") && <button>Edit Account</button>}
 
-      {hasPermission(role, "DELETE_ACCOUNT") && (
-        <button>Delete Account</button>
-      )}
+      {hasPermission(role, "DELETE_ACCOUNT") && <button>Delete Account</button>}
     </>
   );
 }
@@ -1218,12 +1170,9 @@ You need to ensure that only an authorized user can access the document.
 
 ```javascript
 async function downloadStatement(statementId) {
-  const response = await fetch(
-    `/api/statements/${statementId}/download`,
-    {
-      credentials: "include"
-    }
-  );
+  const response = await fetch(`/api/statements/${statementId}/download`, {
+    credentials: "include",
+  });
 
   if (!response.ok) {
     throw new Error("Download failed");
@@ -1301,16 +1250,14 @@ function useCustomer(customerId) {
     queryKey: ["customer", customerId],
 
     queryFn: async () => {
-      const response = await fetch(
-        `/api/customers/${customerId}`
-      );
+      const response = await fetch(`/api/customers/${customerId}`);
 
       if (!response.ok) {
         throw new Error("Customer API failed");
       }
 
       return response.json();
-    }
+    },
   });
 }
 ```
@@ -1349,7 +1296,7 @@ With TanStack Query:
 const query = useQuery({
   queryKey: ["customer", 101],
   queryFn: fetchCustomer,
-  staleTime: 5 * 60 * 1000
+  staleTime: 5 * 60 * 1000,
 });
 ```
 
@@ -1386,9 +1333,7 @@ But older modules still use:
 
 ```javascript
 async function getCustomer(id, version = "v2") {
-  const response = await fetch(
-    `/api/${version}/customers/${id}`
-  );
+  const response = await fetch(`/api/${version}/customers/${id}`);
 
   if (!response.ok) {
     throw new Error("Customer API failed");
@@ -1399,13 +1344,13 @@ async function getCustomer(id, version = "v2") {
   if (version === "v1") {
     return {
       id: data.customerId,
-      name: data.fullName
+      name: data.fullName,
     };
   }
 
   return {
     id: data.id,
-    name: data.name
+    name: data.name,
   };
 }
 ```
@@ -1459,18 +1404,17 @@ Best for interactive real-time applications.
 
 ```javascript
 useEffect(() => {
-  const source = new EventSource(
-    "/api/account/events",
-    { withCredentials: true }
-  );
+  const source = new EventSource("/api/account/events", {
+    withCredentials: true,
+  });
 
-  source.onmessage = event => {
+  source.onmessage = (event) => {
     const update = JSON.parse(event.data);
 
     setBalance(update.balance);
   };
 
-  source.onerror = error => {
+  source.onerror = (error) => {
     console.error("SSE connection error", error);
   };
 
@@ -1518,9 +1462,7 @@ function TransactionList({ transactions }) {
       itemSize={50}
     >
       {({ index, style }) => (
-        <div style={style}>
-          {transactions[index].description}
-        </div>
+        <div style={style}>{transactions[index].description}</div>
       )}
     </FixedSizeList>
   );
@@ -1591,7 +1533,7 @@ Shared query hook:
 export function useCustomer(id) {
   return useQuery({
     queryKey: ["customer", id],
-    queryFn: () => getCustomer(id)
+    queryFn: () => getCustomer(id),
   });
 }
 ```
@@ -1636,13 +1578,13 @@ React:
 ```javascript
 const amount = new Intl.NumberFormat("en-IN", {
   style: "currency",
-  currency: "INR"
+  currency: "INR",
 }).format(5000);
 
 const date = new Intl.DateTimeFormat("en-IN", {
   dateStyle: "medium",
   timeStyle: "short",
-  timeZone: "Asia/Kolkata"
+  timeZone: "Asia/Kolkata",
 }).format(new Date("2026-12-27T10:00:00Z"));
 ```
 
@@ -1677,9 +1619,9 @@ const mutation = useMutation({
 
   onSuccess: (_, variables) => {
     queryClient.invalidateQueries({
-      queryKey: ["customer", variables.id]
+      queryKey: ["customer", variables.id],
     });
-  }
+  },
 });
 ```
 
@@ -1722,8 +1664,8 @@ async function apiClient(url, options = {}) {
       ...options,
       headers: {
         ...options.headers,
-        "X-Correlation-ID": requestId
-      }
+        "X-Correlation-ID": requestId,
+      },
     });
 
     const duration = performance.now() - startTime;
@@ -1732,16 +1674,15 @@ async function apiClient(url, options = {}) {
       requestId,
       url,
       status: response.status,
-      duration
+      duration,
     });
 
     return response;
-
   } catch (error) {
     console.error({
       requestId,
       url,
-      message: error.message
+      message: error.message,
     });
 
     throw error;
@@ -2438,22 +2379,12 @@ type ApiOptions = RequestInit & {
   retry?: boolean;
 };
 
-async function request<T>(
-  url: string,
-  options: ApiOptions = {}
-): Promise<T> {
-  const {
-    timeoutMs = 10000,
-    retry = false,
-    ...requestOptions
-  } = options;
+async function request<T>(url: string, options: ApiOptions = {}): Promise<T> {
+  const { timeoutMs = 10000, retry = false, ...requestOptions } = options;
 
   const controller = new AbortController();
 
-  const timeoutId = setTimeout(
-    () => controller.abort(),
-    timeoutMs
-  );
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const response = await fetch(url, {
@@ -2488,10 +2419,7 @@ For example, service-specific clients:
 ```typescript
 export const accountApi = {
   getBalance(accountId: string, signal?: AbortSignal) {
-    return request(
-      `/api/accounts/${accountId}/balance`,
-      { signal }
-    );
+    return request(`/api/accounts/${accountId}/balance`, { signal });
   },
 };
 
@@ -2554,7 +2482,7 @@ async function refreshSession(): Promise<void> {
       method: "POST",
       credentials: "include",
     })
-      .then(async response => {
+      .then(async (response) => {
         if (!response.ok) {
           throw new Error("Session refresh failed");
         }
@@ -2573,7 +2501,7 @@ A protected request can then follow this pattern:
 ```typescript
 async function authenticatedRequest<T>(
   url: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
 ): Promise<T> {
   let response = await fetch(url, {
     ...options,
@@ -2672,8 +2600,7 @@ export function useAccountBalance(accountId: string) {
   return useQuery({
     queryKey: ["account", accountId, "balance"],
 
-    queryFn: ({ signal }) =>
-      accountApi.getBalance(accountId, signal),
+    queryFn: ({ signal }) => accountApi.getBalance(accountId, signal),
 
     enabled: Boolean(accountId),
 
@@ -2733,7 +2660,7 @@ useQuery({
     fetch(`/api/accounts/${accountId}/transactions`, {
       credentials: "include",
       signal,
-    }).then(response => {
+    }).then((response) => {
       if (!response.ok) {
         throw new Error("Unable to load transactions");
       }
@@ -2754,9 +2681,9 @@ For GET requests, I would use query-key-based deduplication through TanStack Que
 For example:
 
 ```typescript
-["customer", "profile"]
-["account", "123", "balance"]
-["account", "123", "transactions"]
+["customer", "profile"][("account", "123", "balance")][
+  ("account", "123", "transactions")
+];
 ```
 
 For mutations, I would not assume that identical payloads mean duplicate requests. Mutation deduplication needs explicit operation IDs and backend idempotency guarantees.
@@ -2808,27 +2735,23 @@ Optimistic updates are useful for low-risk UI changes, such as editing a benefic
 const mutation = useMutation({
   mutationFn: customerApi.updateProfile,
 
-  onMutate: async updatedProfile => {
+  onMutate: async (updatedProfile) => {
     await queryClient.cancelQueries({
       queryKey: ["customer", "profile"],
     });
 
-    const previousProfile =
-      queryClient.getQueryData(["customer", "profile"]);
+    const previousProfile = queryClient.getQueryData(["customer", "profile"]);
 
-    queryClient.setQueryData(
-      ["customer", "profile"],
-      old => ({ ...old, ...updatedProfile })
-    );
+    queryClient.setQueryData(["customer", "profile"], (old) => ({
+      ...old,
+      ...updatedProfile,
+    }));
 
     return { previousProfile };
   },
 
   onError: (_error, _variables, context) => {
-    queryClient.setQueryData(
-      ["customer", "profile"],
-      context?.previousProfile
-    );
+    queryClient.setQueryData(["customer", "profile"], context?.previousProfile);
   },
 
   onSettled: () => {
@@ -2869,17 +2792,14 @@ The backend sends:
 The frontend updates the corresponding query cache:
 
 ```typescript
-socket.onmessage = event => {
+socket.onmessage = (event) => {
   const message = JSON.parse(event.data);
 
   if (message.type === "BALANCE_UPDATED") {
     queryClient.setQueryData(
       ["account", message.accountId, "balance"],
-      current => {
-        if (
-          current &&
-          current.version >= message.version
-        ) {
+      (current) => {
+        if (current && current.version >= message.version) {
           return current;
         }
 
@@ -2888,7 +2808,7 @@ socket.onmessage = event => {
           balance: message.balance,
           version: message.version,
         };
-      }
+      },
     );
   }
 };
@@ -2935,10 +2855,7 @@ function retryDelay(attempt: number) {
   const baseDelay = 1000;
   const maximumDelay = 15000;
 
-  const exponential = Math.min(
-    baseDelay * 2 ** attempt,
-    maximumDelay
-  );
+  const exponential = Math.min(baseDelay * 2 ** attempt, maximumDelay);
 
   return Math.random() * exponential;
 }
@@ -3039,7 +2956,7 @@ await paymentApi.createTransfer(
     destinationAccountId: "ACC200",
     amount: 10000,
   },
-  idempotencyKey
+  idempotencyKey,
 );
 ```
 
@@ -3065,7 +2982,7 @@ I would use `BroadcastChannel` to notify the other tabs:
 ```typescript
 const authChannel = new BroadcastChannel("auth-events");
 
-authChannel.onmessage = event => {
+authChannel.onmessage = (event) => {
   if (event.data.type === "LOGOUT") {
     queryClient.clear();
     clearSensitiveLocalState();

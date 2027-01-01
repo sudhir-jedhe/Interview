@@ -8,18 +8,18 @@ This is a same-app form mutation with no external consumer, so a Server Action i
 
 ```js
 // app/actions/signup.js
-'use server';
+"use server";
 
 export async function signup(prevState, formData) {
-  const email = formData.get('email');
-  const password = formData.get('password');
+  const email = formData.get("email");
+  const password = formData.get("password");
 
   const errors = {};
-  if (!email || !email.includes('@')) {
-    errors.email = 'Enter a valid email address';
+  if (!email || !email.includes("@")) {
+    errors.email = "Enter a valid email address";
   }
   if (!password || password.length < 8) {
-    errors.password = 'Password must be at least 8 characters';
+    errors.password = "Password must be at least 8 characters";
   }
 
   if (Object.keys(errors).length > 0) {
@@ -28,7 +28,7 @@ export async function signup(prevState, formData) {
 
   const existing = await db.user.findUnique({ where: { email } });
   if (existing) {
-    return { errors: { email: 'That email is already registered' } };
+    return { errors: { email: "That email is already registered" } };
   }
 
   await db.user.create({ data: { email, password: await hash(password) } });
@@ -36,11 +36,11 @@ export async function signup(prevState, formData) {
 }
 ```
 
-```jsx
+```js
 // app/signup-form.jsx
-'use client';
-import { useFormState } from 'react-dom';
-import { signup } from './actions/signup';
+"use client";
+import { useFormState } from "react-dom";
+import { signup } from "./actions/signup";
 
 export default function SignupForm() {
   const [state, formAction] = useFormState(signup, { errors: {} });
@@ -50,12 +50,16 @@ export default function SignupForm() {
       <label>
         Email
         <input name="email" type="email" />
-        {state.errors?.email && <span className="field-error">{state.errors.email}</span>}
+        {state.errors?.email && (
+          <span className="field-error">{state.errors.email}</span>
+        )}
       </label>
       <label>
         Password
         <input name="password" type="password" />
-        {state.errors?.password && <span className="field-error">{state.errors.password}</span>}
+        {state.errors?.password && (
+          <span className="field-error">{state.errors.password}</span>
+        )}
       </label>
       <button type="submit">Create account</button>
       {state.success && <p>Account created — check your email.</p>}

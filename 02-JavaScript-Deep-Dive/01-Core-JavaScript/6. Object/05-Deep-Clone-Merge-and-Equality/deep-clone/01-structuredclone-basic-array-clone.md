@@ -2,7 +2,7 @@ You mean **`structuredClone()`** ✅ (not "strulerdeclone").
 
 `structuredClone()` is the modern JavaScript API for creating a **true deep copy** of objects and arrays.
 
-***
+---
 
 # Basic Array Clone
 
@@ -17,10 +17,10 @@ console.log(cloned);
 Output:
 
 ```javascript
-[1, 2, 3, 4]
+[1, 2, 3, 4];
 ```
 
-***
+---
 
 # Deep Clone Nested Objects
 
@@ -28,8 +28,8 @@ Output:
 const user = {
   name: "Sudhir",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const clonedUser = structuredClone(user);
@@ -43,20 +43,20 @@ console.log(clonedUser.address.city);
 Output:
 
 ```javascript
-Pune
-Mumbai
+Pune;
+Mumbai;
 ```
 
 ✅ Original is unaffected.
 
-***
+---
 
 # Deep Clone Nested Arrays
 
 ```javascript
 const original = [
   [1, 2],
-  [3, 4]
+  [3, 4],
 ];
 
 const cloned = structuredClone(original);
@@ -70,22 +70,20 @@ console.log(cloned);
 Output:
 
 ```javascript
-original:
-[
+original: [
   [1, 2],
-  [3, 4]
-]
+  [3, 4],
+];
 
-cloned:
-[
+cloned: [
   [100, 2],
-  [3, 4]
-]
+  [3, 4],
+];
 ```
 
 ✅ Inner arrays are cloned too.
 
-***
+---
 
 # Clone Map
 
@@ -93,45 +91,35 @@ cloned:
 const users = new Map();
 
 users.set(1, {
-  name: "Sudhir"
+  name: "Sudhir",
 });
 
-const clonedUsers =
-  structuredClone(users);
+const clonedUsers = structuredClone(users);
 
-clonedUsers.get(1).name =
-  "John";
+clonedUsers.get(1).name = "John";
 
-console.log(
-  users.get(1).name
-);
+console.log(users.get(1).name);
 
-console.log(
-  clonedUsers.get(1).name
-);
+console.log(clonedUsers.get(1).name);
 ```
 
 Output:
 
 ```javascript
-Sudhir
-John
+Sudhir;
+John;
 ```
 
 ✅ Map contents preserved.
 
-***
+---
 
 # Clone Set
 
 ```javascript
-const skills = new Set([
-  "React",
-  "TypeScript"
-]);
+const skills = new Set(["React", "TypeScript"]);
 
-const clonedSkills =
-  structuredClone(skills);
+const clonedSkills = structuredClone(skills);
 
 clonedSkills.add("Node");
 
@@ -153,42 +141,38 @@ Set {
 
 ✅ Set preserved.
 
-***
+---
 
 # Clone Circular References
 
 ```javascript
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
 user.self = user;
 
-const cloned =
-  structuredClone(user);
+const cloned = structuredClone(user);
 
-console.log(
-  cloned.self === cloned
-);
+console.log(cloned.self === cloned);
 ```
 
 Output:
 
 ```javascript
-true
+true;
 ```
 
 ✅ Works perfectly.
 
-***
+---
 
 # React Example
 
 ### Clone State Snapshot
 
 ```javascript
-const snapshot =
-  structuredClone(state);
+const snapshot = structuredClone(state);
 ```
 
 ### Example
@@ -198,33 +182,28 @@ const state = {
   users: [
     {
       profile: {
-        city: "Pune"
-      }
-    }
-  ]
+        city: "Pune",
+      },
+    },
+  ],
 };
 
-const copy =
-  structuredClone(state);
+const copy = structuredClone(state);
 
-copy.users[0]
-  .profile.city = "Mumbai";
+copy.users[0].profile.city = "Mumbai";
 
-console.log(
-  state.users[0]
-    .profile.city
-);
+console.log(state.users[0].profile.city);
 ```
 
 Output:
 
 ```javascript
-Pune
+Pune;
 ```
 
 ✅ Deep copy created.
 
-***
+---
 
 # Limitations
 
@@ -234,7 +213,7 @@ Pune
 const user = {
   greet() {
     return "Hello";
-  }
+  },
 };
 
 structuredClone(user);
@@ -246,7 +225,7 @@ Throws:
 DataCloneError
 ```
 
-***
+---
 
 ### Class Instances Lose Prototype ❌
 
@@ -263,23 +242,20 @@ class User {
 
 const user = new User("Sudhir");
 
-const clone =
-  structuredClone(user);
+const clone = structuredClone(user);
 
-console.log(
-  clone instanceof User
-);
+console.log(clone instanceof User);
 ```
 
 Output:
 
 ```javascript
-false
+false;
 ```
 
 Methods are not preserved.
 
-***
+---
 
 # Interview Cheat Sheet
 
@@ -295,9 +271,7 @@ const e = Object.assign({}, obj);
 const f = structuredClone(data);
 
 // Deep clone (legacy)
-const g = JSON.parse(
-  JSON.stringify(data)
-);
+const g = JSON.parse(JSON.stringify(data));
 ```
 
 ### When to Use `structuredClone()`
@@ -315,9 +289,9 @@ const g = JSON.parse(
 Instead use:
 
 ```javascript
-setState(prev => ({
+setState((prev) => ({
   ...prev,
-  name: "Updated"
+  name: "Updated",
 }));
 ```
 
@@ -329,7 +303,7 @@ Consider a project management application.
 
 ### State
 
-```jsx
+```js
 const [projects, setProjects] = useState([
   {
     id: 1,
@@ -338,27 +312,23 @@ const [projects, setProjects] = useState([
       {
         id: 101,
         title: "Build Login",
-        completed: false
-      }
-    ]
-  }
+        completed: false,
+      },
+    ],
+  },
 ]);
 ```
 
 ### Update Task Using `structuredClone`
 
-```jsx
+```js
 const markTaskCompleted = (projectId, taskId) => {
-  setProjects(prev => {
+  setProjects((prev) => {
     const copy = structuredClone(prev);
 
-    const project = copy.find(
-      p => p.id === projectId
-    );
+    const project = copy.find((p) => p.id === projectId);
 
-    const task = project.tasks.find(
-      t => t.id === taskId
-    );
+    const task = project.tasks.find((t) => t.id === taskId);
 
     task.completed = true;
 
@@ -376,11 +346,11 @@ const markTaskCompleted = (projectId, taskId) => {
     tasks: [
       {
         id: 101,
-        completed: true
-      }
-    ]
-  }
-]
+        completed: true,
+      },
+    ],
+  },
+];
 ```
 
 ✅ Works correctly
@@ -389,31 +359,31 @@ const markTaskCompleted = (projectId, taskId) => {
 
 ✅ Easy to understand
 
-***
+---
 
 ## Another Example: Add Item to Nested Array
 
-```jsx
-setProjects(prev => {
+```js
+setProjects((prev) => {
   const copy = structuredClone(prev);
 
   copy[0].tasks.push({
     id: 102,
     title: "API Integration",
-    completed: false
+    completed: false,
   });
 
   return copy;
 });
 ```
 
-***
+---
 
 # 2. Limitations of `structuredClone()` in React State
 
 Although it works, it's usually **not the best choice for routine React updates**.
 
-***
+---
 
 ## Limitation 1: Clones Entire State Tree
 
@@ -430,13 +400,13 @@ Imagine:
 Updating only:
 
 ```javascript
-settings.theme
+settings.theme;
 ```
 
 using:
 
 ```javascript
-structuredClone(state)
+structuredClone(state);
 ```
 
 copies:
@@ -458,7 +428,7 @@ More CPU work
 More garbage collection
 ```
 
-***
+---
 
 ## Limitation 2: Breaks Structural Sharing
 
@@ -467,8 +437,7 @@ React performance relies on keeping unchanged references unchanged.
 ### With structuredClone
 
 ```javascript
-const copy =
-  structuredClone(state);
+const copy = structuredClone(state);
 ```
 
 Everything gets new references.
@@ -481,32 +450,32 @@ dashboard  -> new
 
 Even unchanged parts.
 
-***
+---
 
 ## Limitation 3: React.memo Becomes Less Effective
 
 Suppose:
 
-```jsx
+```js
 <UserList users={users} />
 ```
 
 wrapped with:
 
-```jsx
-React.memo(UserList)
+```js
+React.memo(UserList);
 ```
 
 Using:
 
 ```javascript
-structuredClone(state)
+structuredClone(state);
 ```
 
 creates:
 
 ```javascript
-oldUsers !== newUsers
+oldUsers !== newUsers;
 ```
 
 even when users didn't change.
@@ -517,13 +486,13 @@ Therefore:
 Child components re-render unnecessarily
 ```
 
-***
+---
 
 ## Limitation 4: Cannot Clone Functions
 
 ```javascript
 const state = {
-  handler() {}
+  handler() {},
 };
 
 structuredClone(state);
@@ -535,7 +504,7 @@ Throws:
 DataCloneError
 ```
 
-***
+---
 
 ## Limitation 5: Class Instances Lose Methods
 
@@ -548,35 +517,32 @@ class User {
 
 const user = new User();
 
-const clone =
-  structuredClone(user);
+const clone = structuredClone(user);
 ```
 
 Result:
 
 ```javascript
-clone.greet // undefined
+clone.greet; // undefined
 ```
 
 Prototype information is lost.
 
-***
+---
 
 # 3. `structuredClone()` vs Immer
 
 This is a very common senior React interview question.
 
-***
+---
 
 ## Using structuredClone
 
-```jsx
-setState(prev => {
-  const copy =
-    structuredClone(prev);
+```js
+setState((prev) => {
+  const copy = structuredClone(prev);
 
-  copy.user.address.city =
-    "Mumbai";
+  copy.user.address.city = "Mumbai";
 
   return copy;
 });
@@ -592,7 +558,7 @@ setState(prev => {
 
 ✅ Supports Map/Set/Date
 
-***
+---
 
 ### Cons
 
@@ -604,18 +570,17 @@ setState(prev => {
 
 ❌ More re-renders
 
-***
+---
 
 ## Using Immer
 
-```jsx
+```js
 import { produce } from "immer";
 
-setState(prev =>
-  produce(prev, draft => {
-    draft.user.address.city =
-      "Mumbai";
-  })
+setState((prev) =>
+  produce(prev, (draft) => {
+    draft.user.address.city = "Mumbai";
+  }),
 );
 ```
 
@@ -631,7 +596,7 @@ setState(prev =>
 
 ✅ Used by Redux Toolkit
 
-***
+---
 
 ### What Immer Does Internally
 
@@ -649,8 +614,7 @@ Original:
 Change:
 
 ```javascript
-draft.settings.theme =
-  "dark";
+draft.settings.theme = "dark";
 ```
 
 Immer creates:
@@ -663,7 +627,7 @@ theme       -> updated
 
 Only modified branches change.
 
-***
+---
 
 # Visual Comparison
 
@@ -678,7 +642,7 @@ state
 
 Everything recreated.
 
-***
+---
 
 ### Immer
 
@@ -691,41 +655,40 @@ state
 
 Only affected paths recreated.
 
-***
+---
 
 # Performance Comparison
 
 | Feature                | structuredClone | Immer            |
 | ---------------------- | --------------- | ---------------- |
-| Deep Clone Entire Tree | ✅               | ❌                |
-| Structural Sharing     | ❌               | ✅                |
-| React.memo Friendly    | ⚠️ Lower        | ✅ Excellent      |
-| Nested Updates         | ✅               | ✅                |
-| Memory Efficient       | ❌               | ✅                |
-| Large State Trees      | ❌               | ✅                |
-| Redux Toolkit          | ❌               | ✅ Built-in       |
-| Map/Set Support        | ✅               | Limited use case |
+| Deep Clone Entire Tree | ✅              | ❌               |
+| Structural Sharing     | ❌              | ✅               |
+| React.memo Friendly    | ⚠️ Lower        | ✅ Excellent     |
+| Nested Updates         | ✅              | ✅               |
+| Memory Efficient       | ❌              | ✅               |
+| Large State Trees      | ❌              | ✅               |
+| Redux Toolkit          | ❌              | ✅ Built-in      |
+| Map/Set Support        | ✅              | Limited use case |
 
-***
+---
 
 # When Should You Use Each?
 
 ### Use `structuredClone()` ✅
 
 ```javascript
-const snapshot =
-  structuredClone(data);
+const snapshot = structuredClone(data);
 ```
 
 Good for:
 
-* Undo/redo history
-* Cloning API responses
-* Copying configuration data
-* Temporary editing buffers
-* Data export/import workflows
+- Undo/redo history
+- Cloning API responses
+- Copying configuration data
+- Temporary editing buffers
+- Data export/import workflows
 
-***
+---
 
 ### Use Immer ✅
 
@@ -735,13 +698,13 @@ produce(...)
 
 Good for:
 
-* React state updates
-* Redux Toolkit reducers
-* Complex forms
-* Dashboard applications
-* Large nested state trees
+- React state updates
+- Redux Toolkit reducers
+- Complex forms
+- Dashboard applications
+- Large nested state trees
 
-***
+---
 
 ## Senior React Interview Answer
 

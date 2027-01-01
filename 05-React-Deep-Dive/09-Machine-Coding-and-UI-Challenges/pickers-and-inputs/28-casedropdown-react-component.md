@@ -6,7 +6,7 @@ In this example, we’ll create a dropdown that displays a list of options and a
 
 ### 1. **CaseDropdown Component**
 
-```jsx
+```js
 import React, { useState, useEffect, useRef } from "react";
 
 // Custom CaseDropdown component
@@ -205,7 +205,7 @@ label {
 
 This `CaseDropdown` is a flexible and accessible dropdown component for React that supports both mouse and keyboard interactions. You can enhance this component by adding more features such as multi-selection, search/filter functionality, and customizable styles.
 
-****************************
+---
 
 # **CaseDropdown React Component – Senior-Level Code Review**
 
@@ -260,14 +260,8 @@ This implementation supports:
 - Empty options.
 - Stable option IDs.
 
-```jsx
-
-import React, {
-  useState,
-  useEffect,
-  useRef,
-  useId
-} from "react";
+```js
+import React, { useState, useEffect, useRef, useId } from "react";
 
 const CaseDropdown = ({
   options = [],
@@ -275,15 +269,13 @@ const CaseDropdown = ({
   value,
   defaultValue = null,
   onSelect,
-  disabled = false
+  disabled = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const [internalValue, setInternalValue] =
-    useState(defaultValue);
+  const [internalValue, setInternalValue] = useState(defaultValue);
 
-  const [highlightedIndex, setHighlightedIndex] =
-    useState(-1);
+  const [highlightedIndex, setHighlightedIndex] = useState(-1);
 
   const dropdownRef = useRef(null);
   const triggerRef = useRef(null);
@@ -292,19 +284,15 @@ const CaseDropdown = ({
   const listboxId = useId();
   const isControlled = value !== undefined;
 
-  const selectedValue = isControlled
-    ? value
-    : internalValue;
+  const selectedValue = isControlled ? value : internalValue;
 
   const selectedOption = options.find(
-    option => option.value === selectedValue
+    (option) => option.value === selectedValue,
   );
 
   const enabledIndexes = options
-    .map((option, index) =>
-      !option.disabled ? index : -1
-    )
-    .filter(index => index !== -1);
+    .map((option, index) => (!option.disabled ? index : -1))
+    .filter((index) => index !== -1);
 
   const closeDropdown = (restoreFocus = false) => {
     setIsOpen(false);
@@ -321,15 +309,11 @@ const CaseDropdown = ({
     }
 
     const selectedIndex = options.findIndex(
-      option =>
-        option.value === selectedValue &&
-        !option.disabled
+      (option) => option.value === selectedValue && !option.disabled,
     );
 
     setHighlightedIndex(
-      selectedIndex !== -1
-        ? selectedIndex
-        : enabledIndexes[0]
+      selectedIndex !== -1 ? selectedIndex : enabledIndexes[0],
     );
 
     setIsOpen(true);
@@ -350,21 +334,15 @@ const CaseDropdown = ({
   const moveHighlight = (direction) => {
     if (enabledIndexes.length === 0) return;
 
-    const currentPosition =
-      enabledIndexes.indexOf(highlightedIndex);
+    const currentPosition = enabledIndexes.indexOf(highlightedIndex);
 
     const nextPosition =
       currentPosition === -1
         ? 0
-        : (
-            currentPosition +
-            direction +
-            enabledIndexes.length
-          ) % enabledIndexes.length;
+        : (currentPosition + direction + enabledIndexes.length) %
+          enabledIndexes.length;
 
-    setHighlightedIndex(
-      enabledIndexes[nextPosition]
-    );
+    setHighlightedIndex(enabledIndexes[nextPosition]);
   };
 
   const handleKeyDown = (event) => {
@@ -402,9 +380,7 @@ const CaseDropdown = ({
 
       case "End":
         event.preventDefault();
-        setHighlightedIndex(
-          enabledIndexes[enabledIndexes.length - 1]
-        );
+        setHighlightedIndex(enabledIndexes[enabledIndexes.length - 1]);
         break;
 
       case "Enter":
@@ -433,24 +409,15 @@ const CaseDropdown = ({
   // Close when clicking outside.
   useEffect(() => {
     const handlePointerDown = (event) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target)
-      ) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         closeDropdown(false);
       }
     };
 
-    document.addEventListener(
-      "pointerdown",
-      handlePointerDown
-    );
+    document.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
-      document.removeEventListener(
-        "pointerdown",
-        handlePointerDown
-      );
+      document.removeEventListener("pointerdown", handlePointerDown);
     };
   }, []);
 
@@ -459,19 +426,13 @@ const CaseDropdown = ({
     if (!isOpen || highlightedIndex < 0) return;
 
     optionRefs.current[highlightedIndex]?.scrollIntoView({
-      block: "nearest"
+      block: "nearest",
     });
   }, [highlightedIndex, isOpen]);
 
   return (
-    <div
-      className="dropdown"
-      ref={dropdownRef}
-      onKeyDown={handleKeyDown}
-    >
-      <label className="dropdown-label">
-        {label}
-      </label>
+    <div className="dropdown" ref={dropdownRef} onKeyDown={handleKeyDown}>
+      <label className="dropdown-label">{label}</label>
 
       <button
         ref={triggerRef}
@@ -502,24 +463,20 @@ const CaseDropdown = ({
           {options.map((option, index) => (
             <li
               key={option.value}
-              ref={element => {
+              ref={(element) => {
                 optionRefs.current[index] = element;
               }}
               id={`${listboxId}-option-${index}`}
               role="option"
-              aria-selected={
-                option.value === selectedValue
-              }
+              aria-selected={option.value === selectedValue}
               aria-disabled={option.disabled || undefined}
               className={[
                 "dropdown-item",
-                highlightedIndex === index
-                  ? "highlighted"
-                  : "",
-                option.disabled
-                  ? "disabled"
-                  : ""
-              ].filter(Boolean).join(" ")}
+                highlightedIndex === index ? "highlighted" : "",
+                option.disabled ? "disabled" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
               onClick={() => handleSelect(option)}
               onMouseEnter={() => {
                 if (!option.disabled) {
@@ -537,12 +494,11 @@ const CaseDropdown = ({
 };
 
 export default CaseDropdown;
-
 ```
 
 ### **Example usage**
 
-```jsx
+```js
 const options = [
   { value: "react", label: "React" },
   { value: "angular", label: "Angular" },
@@ -550,8 +506,8 @@ const options = [
   {
     value: "jquery",
     label: "jQuery",
-    disabled: true
-  }
+    disabled: true,
+  },
 ];
 
 function App() {
@@ -666,10 +622,7 @@ The parent manages selection.
 **Uncontrolled:**
 
 ```javascript
-<CaseDropdown
-  options={options}
-  defaultValue="react"
-/>
+<CaseDropdown options={options} defaultValue="react" />
 ```
 
 The dropdown manages its own selection.

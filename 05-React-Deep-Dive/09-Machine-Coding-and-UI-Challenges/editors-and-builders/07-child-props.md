@@ -10,7 +10,7 @@ When a parent component passes props to a child component, the child can access 
 
 #### Parent Component
 
-```jsx
+```js
 import React from "react";
 import Child from "./Child";
 
@@ -30,7 +30,7 @@ export default Parent;
 
 #### Child Component
 
-```jsx
+```js
 import React from "react";
 
 function Child({ message }) {
@@ -62,7 +62,7 @@ export default Child;
 
 #### Parent Component
 
-```jsx
+```js
 import React from "react";
 import Child from "./Child";
 
@@ -84,7 +84,7 @@ export default Parent;
 
 #### Child Component
 
-```jsx
+```js
 import React from "react";
 
 function Child({ onButtonClick }) {
@@ -111,7 +111,7 @@ In **class components**, child props are passed similarly as in functional compo
 
 #### Parent Component (Class)
 
-```jsx
+```js
 import React, { Component } from "react";
 import Child from "./Child";
 
@@ -133,7 +133,7 @@ export default Parent;
 
 #### Child Component (Class)
 
-```jsx
+```js
 import React, { Component } from "react";
 
 class Child extends Component {
@@ -173,13 +173,7 @@ The parent explicitly passes named properties to the child.
 
 ```javascript
 function Parent() {
-  return (
-    <Child
-      name="Sudhir"
-      age={30}
-      role="Developer"
-    />
-  );
+  return <Child name="Sudhir" age={30} role="Developer" />;
 }
 
 function Child({ name, age, role }) {
@@ -203,7 +197,7 @@ Here:
 
 React automatically provides the content placed between a component's opening and closing tags through the `children` prop.
 
-```jsx
+```js
 function Parent() {
   return (
     <Card>
@@ -214,11 +208,7 @@ function Parent() {
 }
 
 function Card({ children }) {
-  return (
-    <div className="card">
-      {children}
-    </div>
-  );
+  return <div className="card">{children}</div>;
 }
 ```
 
@@ -246,7 +236,7 @@ React follows one-way data flow: parent to child.
 
 However, a child can communicate an event or result to its parent by calling a callback function passed through props.
 
-```jsx
+```js
 import { useState } from "react";
 
 function Parent() {
@@ -269,11 +259,7 @@ function Parent() {
 
 function Child({ onSendMessage }) {
   return (
-    <button
-      onClick={() => onSendMessage("Hello Parent!")}
-    >
-      Send Message
-    </button>
+    <button onClick={() => onSendMessage("Hello Parent!")}>Send Message</button>
   );
 }
 ```
@@ -305,10 +291,7 @@ You can also pass React elements as props. This is useful for reusable layouts.
 ```javascript
 function Parent() {
   return (
-    <Layout
-      header={<h2>Dashboard</h2>}
-      footer={<p>Copyright 2026</p>}
-    >
+    <Layout header={<h2>Dashboard</h2>} footer={<p>Copyright 2026</p>}>
       <p>Dashboard content</p>
     </Layout>
   );
@@ -344,16 +327,14 @@ Although JavaScript might allow reassignment of this local parameter, changing i
 
 Instead, use local state if the child needs independent state:
 
-```jsx
+```js
 function Child({ initialName }) {
   const [name, setName] = useState(initialName);
 
   return (
     <>
       <h2>{name}</h2>
-      <button onClick={() => setName("Updated Name")}>
-        Update
-      </button>
+      <button onClick={() => setName("Updated Name")}>Update</button>
     </>
   );
 }

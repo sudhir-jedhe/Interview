@@ -41,11 +41,14 @@ npm install react-error-boundary @tanstack/react-query
 
 #### 2. Create the Fallback Components
 
-```jsx
+```js
 // LoadingFallback.jsx
 export function LoadingFallback() {
   return (
-    <div className="skeleton-loader" style={{ padding: '20px', background: '#f0f0f0' }}>
+    <div
+      className="skeleton-loader"
+      style={{ padding: "20px", background: "#f0f0f0" }}
+    >
       <p>🌀 Loading user profile...</p>
     </div>
   );
@@ -54,24 +57,26 @@ export function LoadingFallback() {
 // ErrorFallback.jsx
 export function ErrorFallback({ error, resetErrorBoundary }) {
   return (
-    <div className="error-card" style={{ padding: '20px', border: '1px solid red', color: 'red' }}>
+    <div
+      className="error-card"
+      style={{ padding: "20px", border: "1px solid red", color: "red" }}
+    >
       <h3>⚠️ Failed to load profile!</h3>
       <p>{error.message}</p>
       <button onClick={resetErrorBoundary}>Try Again</button>
     </div>
   );
 }
-
 ```
 
 #### 3. Create the Data-Fetching Component (Clean & Synchronous-Looking)
 
 Notice how `<UserProfile/>` contains **zero `if (isLoading)` or `if (isError)` checks**. It assumes the data is available synchronously:
 
-```jsx
+```js
 // UserProfile.jsx
-import { useSuspenseQuery } from '@tanstack/react-query';
-import axios from 'axios';
+import { useSuspenseQuery } from "@tanstack/react-query";
+import axios from "axios";
 
 const fetchUser = async (userId) => {
   const res = await axios.get(`https://api.example.com/users/${userId}`);
@@ -81,7 +86,7 @@ const fetchUser = async (userId) => {
 export function UserProfile({ userId }) {
   // useSuspenseQuery guarantees 'data' is defined and resolved on render
   const { data: user } = useSuspenseQuery({
-    queryKey: ['user', userId],
+    queryKey: ["user", userId],
     queryFn: () => fetchUser(userId),
   });
 
@@ -93,29 +98,28 @@ export function UserProfile({ userId }) {
     </div>
   );
 }
-
 ```
 
 #### 4. Combine Suspense and ErrorBoundary at the Container Level
 
 Wrap your suspended component with `<ErrorBoundary>` on the outside and `<Suspense>` on the inside:
 
-```jsx
+```js
 // App.jsx
-import React from 'react';
-import { Suspense } from 'react';
-import { ErrorBoundary } from 'react-error-boundary';
-import { useQueryErrorResetBoundary } from '@tanstack/react-query';
-import { UserProfile } from './UserProfile';
-import { LoadingFallback } from './LoadingFallback';
-import { ErrorFallback } from './ErrorFallback';
+import React from "react";
+import { Suspense } from "react";
+import { ErrorBoundary } from "react-error-boundary";
+import { useQueryErrorResetBoundary } from "@tanstack/react-query";
+import { UserProfile } from "./UserProfile";
+import { LoadingFallback } from "./LoadingFallback";
+import { ErrorFallback } from "./ErrorFallback";
 
 export default function App() {
   // Helper from React Query to clear query errors on boundary reset
   const { reset } = useQueryErrorResetBoundary();
 
   return (
-    <div style={{ maxWidth: '400px', margin: '40px auto' }}>
+    <div style={{ maxWidth: "400px", margin: "40px auto" }}>
       <h1>Dashboard</h1>
 
       <ErrorBoundary FallbackComponent={ErrorFallback} onReset={reset}>
@@ -126,7 +130,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -138,33 +141,32 @@ If you are not using TanStack Query or SWR, you can create a custom Suspense res
 ```javascript
 // wrapPromise.js
 export function wrapPromise(promise) {
-  let status = 'pending';
+  let status = "pending";
   let result;
 
   let suspender = promise.then(
     (res) => {
-      status = 'success';
+      status = "success";
       result = res;
     },
     (err) => {
-      status = 'error';
+      status = "error";
       result = err;
-    }
+    },
   );
 
   return {
     read() {
-      if (status === 'pending') {
+      if (status === "pending") {
         throw suspender; // Triggers <Suspense> fallback
-      } else if (status === 'error') {
-        throw result;    // Triggers <ErrorBoundary> fallback
-      } else if (status === 'success') {
-        return result;   // Renders normal UI
+      } else if (status === "error") {
+        throw result; // Triggers <ErrorBoundary> fallback
+      } else if (status === "success") {
+        return result; // Renders normal UI
       }
     },
   };
 }
-
 ```
 
 ---

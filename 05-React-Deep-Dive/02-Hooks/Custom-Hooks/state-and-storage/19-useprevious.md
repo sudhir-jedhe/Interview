@@ -1,4 +1,4 @@
-```jsx
+```js
 import { useEffect, useRef } from "react";
 import { useEffect, useRef, useState } from "react";
 
@@ -99,7 +99,7 @@ export default Example;
 
 Here is a production-ready `usePrevious` React hook that tracks prior values using `useRef` and `useEffect`.
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 /**
@@ -119,7 +119,6 @@ export function usePrevious(value) {
 
   return previousRef.current;
 }
-
 ```
 
 ---
@@ -128,7 +127,7 @@ export function usePrevious(value) {
 
 #### 1. Tracking Counter or Value Changes
 
-```jsx
+```js
 import { useState } from "react";
 
 function Counter() {
@@ -144,12 +143,11 @@ function Counter() {
     </div>
   );
 }
-
 ```
 
 #### 2. Triggering Effects on Specific Prop/State Transitions
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function StatusNotification({ status }) {
@@ -163,13 +161,12 @@ function StatusNotification({ status }) {
 
   return <div>Status: {status}</div>;
 }
-
 ```
 
 ---
 
 ### Key Features & Design Details
 
-* **Render-Phase Tracking:** Storing values during rendering (rather than inside `useEffect`) ensures `usePrevious` returns the accurate prior value immediately on the current render, avoiding frame-delay or stale synchronization issues in React 18+ concurrent rendering.
-* **Initial Render Safety:** Returns `undefined` on the initial mount when no prior value exists.
-* **Primitive & Object Support:** Works with any data type (primitives, arrays, and objects).
+- **Render-Phase Tracking:** Storing values during rendering (rather than inside `useEffect`) ensures `usePrevious` returns the accurate prior value immediately on the current render, avoiding frame-delay or stale synchronization issues in React 18+ concurrent rendering.
+- **Initial Render Safety:** Returns `undefined` on the initial mount when no prior value exists.
+- **Primitive & Object Support:** Works with any data type (primitives, arrays, and objects).

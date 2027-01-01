@@ -8,7 +8,7 @@ In ES6 (ECMAScript 2015) and above, JavaScript introduced a new syntax for creat
 
 Example of a basic class component:
 
-```jsx
+```js
 import React from "react";
 
 class MyComponent extends React.Component {
@@ -27,7 +27,7 @@ export default MyComponent;
 
 Example:
 
-```jsx
+```js
 import React from "react";
 
 class MyComponent extends React.Component {
@@ -53,7 +53,7 @@ export default MyComponent;
 
 Example:
 
-```jsx
+```js
 import React from "react";
 
 class MyComponent extends React.Component {
@@ -91,7 +91,7 @@ ES6 and beyond introduced several features that work well with React class compo
 
 Example:
 
-```jsx
+```js
 class MyComponent extends React.Component {
   constructor(props) {
     super(props);
@@ -115,7 +115,7 @@ class MyComponent extends React.Component {
 
 Example:
 
-```jsx
+```js
 class MyComponent extends React.Component {
   constructor(props) {
     super(props);
@@ -139,7 +139,7 @@ class MyComponent extends React.Component {
 
 Example:
 
-```jsx
+```js
 class MyComponent extends React.Component {
   state = { count: 0 }; // Class field
 
@@ -209,7 +209,7 @@ console.log(employee.getCity()); // Can access protected property
 
 - **Template Literals**: Allows embedding expressions inside string literals.
 
-  ```jsx
+  ```js
   class MyComponent extends React.Component {
     render() {
       const name = "John";
@@ -220,7 +220,7 @@ console.log(employee.getCity()); // Can access protected property
 
 - **Spread Operator (`...`)**: Useful for shallow cloning objects or merging arrays.
 
-  ```jsx
+  ```js
   class MyComponent extends React.Component {
     render() {
       const user = { name: "John", age: 30 };
@@ -236,7 +236,7 @@ console.log(employee.getCity()); // Can access protected property
 
 - **Promises and Async/Await**: Modern JavaScript uses async/await for handling asynchronous code more cleanly.
 
-  ```jsx
+  ```js
   class MyComponent extends React.Component {
     async componentDidMount() {
       const data = await fetchData();
@@ -344,7 +344,7 @@ class MyComponent extends React.Component {
     super(props);
 
     this.state = {
-      count: 0
+      count: 0,
     };
   }
 
@@ -407,21 +407,21 @@ In React class components, it is traditionally used for:
 
 Example:
 
-```jsx
+```js
 class Counter extends React.Component {
   constructor(props) {
     super(props);
 
     this.state = {
-      count: 0
+      count: 0,
     };
 
     this.increment = this.increment.bind(this);
   }
 
   increment() {
-    this.setState(prevState => ({
-      count: prevState.count + 1
+    this.setState((prevState) => ({
+      count: prevState.count + 1,
     }));
   }
 
@@ -429,9 +429,7 @@ class Counter extends React.Component {
     return (
       <>
         <h2>{this.state.count}</h2>
-        <button onClick={this.increment}>
-          Increment
-        </button>
+        <button onClick={this.increment}>Increment</button>
       </>
     );
   }
@@ -482,22 +480,18 @@ In React class components, `this` refers to the component instance when methods 
 
 Consider:
 
-```jsx
+```js
 class Counter extends React.Component {
   state = { count: 0 };
 
   increment() {
     this.setState({
-      count: this.state.count + 1
+      count: this.state.count + 1,
     });
   }
 
   render() {
-    return (
-      <button onClick={this.increment}>
-        Increment
-      </button>
-    );
+    return <button onClick={this.increment}>Increment</button>;
   }
 }
 ```
@@ -524,8 +518,8 @@ constructor(props) {
 
 ```javascript
 increment = () => {
-  this.setState(prevState => ({
-    count: prevState.count + 1
+  this.setState((prevState) => ({
+    count: prevState.count + 1,
   }));
 };
 ```
@@ -546,7 +540,7 @@ const user = {
 
   arrowFunction: () => {
     return this.name;
-  }
+  },
 };
 ```
 
@@ -566,24 +560,20 @@ Class fields allow properties to be initialized directly inside a class without 
 
 Example:
 
-```jsx
+```js
 class Counter extends React.Component {
   state = {
-    count: 0
+    count: 0,
   };
 
   increment = () => {
-    this.setState(prevState => ({
-      count: prevState.count + 1
+    this.setState((prevState) => ({
+      count: prevState.count + 1,
     }));
   };
 
   render() {
-    return (
-      <button onClick={this.increment}>
-        {this.state.count}
-      </button>
-    );
+    return <button onClick={this.increment}>{this.state.count}</button>;
   }
 }
 ```
@@ -614,7 +604,7 @@ class Employee {
 
 const employee = new Employee();
 
-console.log(employee.name); 
+console.log(employee.name);
 // John
 
 console.log(employee.getSalary());
@@ -709,12 +699,12 @@ render() {
 ```javascript
 const user = {
   name: "John",
-  age: 30
+  age: 30,
 };
 
 const updatedUser = {
   ...user,
-  city: "Pune"
+  city: "Pune",
 };
 ```
 
@@ -730,7 +720,7 @@ const message = `Hello ${this.props.name}`;
 class UserList extends React.Component {
   state = {
     users: [],
-    loading: true
+    loading: true,
   };
 
   async componentDidMount() {
@@ -756,9 +746,7 @@ class UserList extends React.Component {
       return <p>Loading...</p>;
     }
 
-    return this.state.users.map(user => (
-      <p key={user.id}>{user.name}</p>
-    ));
+    return this.state.users.map((user) => <p key={user.id}>{user.name}</p>);
   }
 }
 ```
@@ -782,24 +770,20 @@ class UserList extends React.Component {
 
 Consider this code:
 
-```jsx
+```js
 class Counter extends React.Component {
   state = {
-    count: 0
+    count: 0,
   };
 
   increment() {
     this.setState({
-      count: this.state.count + 1
+      count: this.state.count + 1,
     });
   }
 
   render() {
-    return (
-      <button onClick={this.increment}>
-        {this.state.count}
-      </button>
-    );
+    return <button onClick={this.increment}>{this.state.count}</button>;
   }
 }
 ```

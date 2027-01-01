@@ -13,12 +13,12 @@ Everything unusual about it follows from that one difference. An async
 reducer takes time, so calls **queue** — and a queue can be skipped,
 cancelled, or reset.
 
-| | |
-| --- | --- |
-| `reducerAction` | `(previousState, payload) => newState \| Promise<newState>` |
-| `dispatchAction` | queues an action; returns a promise |
-| `isPending` | true while an action is in flight |
-| `permalink` | URL for progressive enhancement before hydration |
+|                  |                                                             |
+| ---------------- | ----------------------------------------------------------- |
+| `reducerAction`  | `(previousState, payload) => newState \| Promise<newState>` |
+| `dispatchAction` | queues an action; returns a promise                         |
+| `isPending`      | true while an action is in flight                           |
+| `permalink`      | URL for progressive enhancement before hydration            |
 
 ---
 
@@ -28,19 +28,19 @@ cancelled, or reset.
 
 Passing it to an Action prop does this for you:
 
-```jsx
+```js
 <form action={dispatchAction}>        {/* ✅ wrapped automatically */}
 ```
 
 Calling it yourself does not:
 
-```jsx
+```js
 onClick={() => dispatchAction()}                          // ❌ isPending never flips
 onClick={() => startTransition(() => dispatchAction())}   // ✅
 ```
 
 Outside a Transition with an async reducer you get:
-*"An async function with useActionState was called outside of a transition."*
+_"An async function with useActionState was called outside of a transition."_
 
 **2. Throwing cancels the queue.**
 
@@ -64,8 +64,8 @@ catch (error) { throw error; }
 ## Argument order — the #1 mistake
 
 ```js
-function action(formData) { }             // plain <form action>
-function action(prevState, formData) { }  // useActionState
+function action(formData) {} // plain <form action>
+function action(prevState, formData) {} // useActionState
 ```
 
 `useActionState` inserts previous state as the **first** argument. Reading
@@ -82,15 +82,18 @@ It is a reducer, so switch on a `type`:
 const [count, dispatchCart, isPending] = useActionState(
   async (previousCount, payload) => {
     switch (payload.type) {
-      case 'ADD':    return await addToCart(previousCount);
-      case 'REMOVE': return await removeFromCart(previousCount);
-      default:       return previousCount;
+      case "ADD":
+        return await addToCart(previousCount);
+      case "REMOVE":
+        return await removeFromCart(previousCount);
+      default:
+        return previousCount;
     }
   },
-  0
+  0,
 );
 
-startTransition(() => dispatchCart({ type: 'ADD' }));
+startTransition(() => dispatchCart({ type: "ADD" }));
 ```
 
 One state, one pending flag, many operations — instead of three separate
@@ -111,7 +114,10 @@ function onChange(event) {
   abortRef.current = new AbortController();
 
   startTransition(() => {
-    dispatchSearch({ term: event.target.value, signal: abortRef.current.signal });
+    dispatchSearch({
+      term: event.target.value,
+      signal: abortRef.current.signal,
+    });
   });
 }
 
@@ -120,14 +126,14 @@ async function reducerAction(previousState, payload) {
   try {
     return await search(payload.term, { signal: payload.signal });
   } catch (error) {
-    if (error.name === 'AbortError') return previousState;  // not a failure
+    if (error.name === "AbortError") return previousState; // not a failure
     return { ...previousState, error: error.message };
   }
 }
 ```
 
-> **Caveat, straight from the docs:** aborting is *"only safe when you know
-> the side effect can be safely ignored or retried."*
+> **Caveat, straight from the docs:** aborting is _"only safe when you know
+> the side effect can be safely ignored or retried."_
 
 Abort reads and idempotent writes. **Do not abort a payment** — you end up
 not knowing whether it went through. That is the same reasoning as
@@ -156,25 +162,25 @@ startTransition(() => dispatchAction(null));
 
 ## Troubleshooting
 
-| Symptom | Cause | Fix |
-| --- | --- | --- |
-| `isPending` never true | manual dispatch outside a Transition | wrap in `startTransition` |
-| Form data is `undefined` | read off argument 1 | it's `(prevState, formData)` |
-| Later actions never run | an earlier reducer threw | catch and return error state |
-| State won't reset | no reset path | sentinel payload, or `key` |
-| *"called outside of a transition"* | async reducer, manual dispatch | `startTransition` or an Action prop |
-| *"Cannot update action state while rendering"* | dispatch during render | dispatch from an event handler only |
+| Symptom                                        | Cause                                | Fix                                 |
+| ---------------------------------------------- | ------------------------------------ | ----------------------------------- |
+| `isPending` never true                         | manual dispatch outside a Transition | wrap in `startTransition`           |
+| Form data is `undefined`                       | read off argument 1                  | it's `(prevState, formData)`        |
+| Later actions never run                        | an earlier reducer threw             | catch and return error state        |
+| State won't reset                              | no reset path                        | sentinel payload, or `key`          |
+| _"called outside of a transition"_             | async reducer, manual dispatch       | `startTransition` or an Action prop |
+| _"Cannot update action state while rendering"_ | dispatch during render               | dispatch from an event handler only |
 
 ---
 
 ## vs. the alternatives
 
-| | Use |
-| --- | --- |
-| A form, colocated pending + errors | **`useActionState`** |
-| Server data with caching, retries, invalidation | **TanStack Query `useMutation`** |
-| Instant feedback before the server replies | **`useOptimistic`** (pairs with either) |
-| Sync state | `useState` / `useReducer` |
+|                                                 | Use                                     |
+| ----------------------------------------------- | --------------------------------------- |
+| A form, colocated pending + errors              | **`useActionState`**                    |
+| Server data with caching, retries, invalidation | **TanStack Query `useMutation`**        |
+| Instant feedback before the server replies      | **`useOptimistic`** (pairs with either) |
+| Sync state                                      | `useState` / `useReducer`               |
 
 `useActionState` is **not** a data layer — no cache, no dedup, no
 revalidation, no retry. For a form that posts once, it is perfect. For

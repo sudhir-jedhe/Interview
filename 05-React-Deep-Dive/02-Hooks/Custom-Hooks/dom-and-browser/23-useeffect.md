@@ -11,7 +11,7 @@ In class components, similar effects are handled using lifecycle methods like `c
 
 ### Basic Syntax of `useEffect`
 
-```jsx
+```js
 useEffect(() => {
   // Side effect logic goes here
 
@@ -32,7 +32,7 @@ useEffect(() => {
 
    Example:
 
-   ```jsx
+   ```js
    useEffect(() => {
      const fetchData = async () => {
        const response = await fetch("https://api.example.com/data");
@@ -48,7 +48,7 @@ useEffect(() => {
 
    Example:
 
-   ```jsx
+   ```js
    useEffect(() => {
      document.title = `You clicked ${count} times`;
    }, [count]); // Runs after every render when 'count' changes
@@ -59,7 +59,7 @@ useEffect(() => {
 
    Example:
 
-   ```jsx
+   ```js
    useEffect(() => {
      const handleResize = () => {
        console.log("Window resized");
@@ -77,7 +77,7 @@ useEffect(() => {
 
    Example:
 
-   ```jsx
+   ```js
    useEffect(() => {
      const timer = setTimeout(() => {
        console.log("This will run after 3 seconds");
@@ -92,7 +92,7 @@ useEffect(() => {
 
    Example:
 
-   ```jsx
+   ```js
    useEffect(() => {
      if (email) {
        // Perform email validation or API call
@@ -111,7 +111,7 @@ The second argument to `useEffect` (the **dependency array**) controls when the 
 
 ### Example with Dependency Array
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 function Counter() {
@@ -142,7 +142,7 @@ If your effect involves side effects like event listeners, subscriptions, or tim
 
 Example:
 
-```jsx
+```js
 useEffect(() => {
   const intervalId = setInterval(() => {
     console.log("Interval running...");

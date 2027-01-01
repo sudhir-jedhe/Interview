@@ -8,8 +8,8 @@ The **`<Profiler>`** component is React’s programmatic API for measuring how o
 
 Wrap any part of your component tree with `<Profiler>` and pass an `id` and an `onRender` callback:
 
-```jsx
-import { Profiler } from 'react';
+```js
+import { Profiler } from "react";
 
 function onRenderCallback(
   id, // the "id" prop of the Profiler tree that just committed
@@ -17,11 +17,14 @@ function onRenderCallback(
   actualDuration, // time spent rendering the committed subtree (in ms)
   baseDuration, // estimated time to render the entire subtree without memoization
   startTime, // timestamp when React began rendering this update
-  commitTime // timestamp when React committed this update
+  commitTime, // timestamp when React committed this update
 ) {
   // Aggregate or send metrics to an analytics endpoint
-  if (actualDuration > 16) { // Flag renders taking longer than 1 frame (~16ms)
-    console.warn(`[Slow Render] ${id} (${phase}): took ${actualDuration.toFixed(2)}ms`);
+  if (actualDuration > 16) {
+    // Flag renders taking longer than 1 frame (~16ms)
+    console.warn(
+      `[Slow Render] ${id} (${phase}): took ${actualDuration.toFixed(2)}ms`,
+    );
   }
 }
 
@@ -32,7 +35,6 @@ export function App() {
     </Profiler>
   );
 }
-
 ```
 
 ---
@@ -40,7 +42,7 @@ export function App() {
 **Understanding the `onRender` Callback Arguments**
 
 | Parameter            | Type      | Description                                                                                                                                                     |
-| -------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| -------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------- |
 | **`id`**             | `string`  | The string `id` passed to the `<Profiler>` component to distinguish different areas of the application.                                                         |
 | **`phase`**          | `"mount"` | `"update"`                                                                                                                                                      | `"nested-update"` | Identifies whether the component tree mounted for the first time or re-rendered due to a state/prop change. |
 | **`actualDuration`** | `number`  | The time (in milliseconds) React spent rendering the `<Profiler>` subtree for this specific commit. Shows how well memoization (e.g., `React.memo`) is working. |
@@ -54,22 +56,21 @@ export function App() {
 
 You can nest `<Profiler>` components to measure both overall page performance and isolated child features independently:
 
-```jsx
+```js
 <Profiler id="Dashboard" onRender={onRenderCallback}>
   <Sidebar />
   <Profiler id="FeedList" onRender={onRenderCallback}>
     <FeedList />
   </Profiler>
 </Profiler>
-
 ```
 
-* React will trigger `onRenderCallback` for `FeedList` first, then bubble up and trigger `onRenderCallback` for `Dashboard`.
+- React will trigger `onRenderCallback` for `FeedList` first, then bubble up and trigger `onRenderCallback` for `Dashboard`.
 
 ---
 
 **Important Production Considerations**
 
-* **Disabled in Standard Production Builds:** By default, React disables `<Profiler>` in production bundles to avoid runtime overhead.
-* **Enabling in Production:** If you want to collect real-user monitoring (RUM) metrics in production, you must use the special profiling build of React (e.g., via `react-dom/profiling` or setting the `profile: true` flag in Next.js / Vite build configs).
-* **Do Not Over-Profile:** Adding dozens of individual `<Profiler>` tags to tiny components adds CPU overhead. Place them strategically around heavy features, data tables, or root page layouts.
+- **Disabled in Standard Production Builds:** By default, React disables `<Profiler>` in production bundles to avoid runtime overhead.
+- **Enabling in Production:** If you want to collect real-user monitoring (RUM) metrics in production, you must use the special profiling build of React (e.g., via `react-dom/profiling` or setting the `profile: true` flag in Next.js / Vite build configs).
+- **Do Not Over-Profile:** Adding dozens of individual `<Profiler>` tags to tiny components adds CPU overhead. Place them strategically around heavy features, data tables, or root page layouts.

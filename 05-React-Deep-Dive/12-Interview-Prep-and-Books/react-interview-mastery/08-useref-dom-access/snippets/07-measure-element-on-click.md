@@ -1,6 +1,6 @@
 # Snippet: Reading an element's size after layout, without storing it in re-render-triggering state
 
-```jsx
+```js
 function MeasureOnClick() {
   const boxRef = useRef(null);
 
@@ -11,7 +11,10 @@ function MeasureOnClick() {
 
   return (
     <div>
-      <div ref={boxRef} style={{ width: '50%', height: 100, background: '#eee' }} />
+      <div
+        ref={boxRef}
+        style={{ width: "50%", height: 100, background: "#eee" }}
+      />
       <button onClick={logSize}>Log size</button>
     </div>
   );

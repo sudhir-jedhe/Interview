@@ -25,7 +25,7 @@ A user is completing a multi-step onboarding or checkout process (e.g., Step 1: 
 
 Use `sessionStorage` so data survives page refreshes within the same tab, but is automatically wiped when the tab is closed.
 
-```tsx
+```js
 // src/hooks/useSessionStorage.ts
 import { useState, useEffect } from 'react';
 
@@ -53,12 +53,12 @@ export function useSessionStorage<T>(key: string, initialValue: T) {
 
 ```
 
-```tsx
+```js
 // Usage in a Multi-Step Form
 export const OnboardingStepOne = () => {
-  const [formData, setFormData] = useSessionStorage('onboarding_draft', {
-    fullName: '',
-    email: '',
+  const [formData, setFormData] = useSessionStorage("onboarding_draft", {
+    fullName: "",
+    email: "",
   });
 
   return (
@@ -70,7 +70,6 @@ export const OnboardingStepOne = () => {
     />
   );
 };
-
 ```
 
 ---
@@ -85,7 +84,7 @@ A user is filtering a product catalog by category, price range, and page number 
 
 Instead of storing temporary filter selections in hidden React component state, store them directly in the **URL query string**. This makes session state navigation-friendly, shareable, and browser-history compliant.
 
-```tsx
+```js
 // src/components/ProductCatalog.tsx
 import { useSearchParams } from 'react-router-dom';
 
@@ -122,8 +121,8 @@ export const ProductCatalog = () => {
 
 You want to test or support a workflow where a user opens **two separate tabs** to compare two different user accounts or checkout orders simultaneously.
 
-* **Using `localStorage`:** Changing data in Tab A updates or overwrites Tab B because `localStorage` is shared across all tabs of the same origin.
-* **Using `sessionStorage`:** Tab A and Tab B maintain **completely isolated session spaces**. Changes in Tab A will *not* leak into or overwrite Tab B.
+- **Using `localStorage`:** Changing data in Tab A updates or overwrites Tab B because `localStorage` is shared across all tabs of the same origin.
+- **Using `sessionStorage`:** Tab A and Tab B maintain **completely isolated session spaces**. Changes in Tab A will _not_ leak into or overwrite Tab B.
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -150,18 +149,17 @@ You are fetching temporary user permissions, feature flags, or reference data (e
 
 Use an in-memory client data engine to cache response payloads in JavaScript RAM.
 
-```tsx
-import { useQuery } from '@tanstack/react-query';
+```js
+import { useQuery } from "@tanstack/react-query";
 
 export function useReferenceData() {
   return useQuery({
-    queryKey: ['country-codes'],
-    queryFn: () => fetch('/api/v1/countries').then((res) => res.json()),
+    queryKey: ["country-codes"],
+    queryFn: () => fetch("/api/v1/countries").then((res) => res.json()),
     staleTime: 1000 * 60 * 15, // Keep fresh in RAM for 15 minutes
-    gcTime: 1000 * 60 * 60,    // Garbage collect from RAM after 1 hour of inactivity
+    gcTime: 1000 * 60 * 60, // Garbage collect from RAM after 1 hour of inactivity
   });
 }
-
 ```
 
 ---
@@ -174,14 +172,14 @@ You receive a short-lived access token upon user login. You need to attach this 
 
 ### The Security Rule
 
-**Never store sensitive authentication tokens in `sessionStorage` or `localStorage**` if your app is vulnerable to Cross-Site Scripting (XSS). Any third-party npm package or malicious injected script can read `sessionStorage.getItem('auth_token')`.
+**Never store sensitive authentication tokens in `sessionStorage` or `localStorage**`if your app is vulnerable to Cross-Site Scripting (XSS). Any third-party npm package or malicious injected script can read`sessionStorage.getItem('auth_token')`.
 
 ### The React Solution: Memory State + `HttpOnly` Cookies
 
 1. **Primary Security Choice:** Store the session token in an **`HttpOnly` Cookie** issued by the server. JavaScript running in the browser cannot read `HttpOnly` cookies, completely mitigating token theft via XSS.
 2. **Secondary Choice (In-Memory React State):** Keep the access token in a React Context or closure variable in memory. The token automatically wipes when the tab is closed or refreshed.
 
-```tsx
+```js
 // src/context/AuthContext.tsx
 import React, { createContext, useContext, useState } from 'react';
 
@@ -238,11 +236,11 @@ A user is completing a multi-step workflow—such as a flight booking, a loan ap
 
 ### Why `sessionStorage` is Ideal
 
-* **Survives Refresh & Navigation:** If the user accidentally refreshes the browser page or navigates to an external link (e.g., checking a Privacy Policy) and returns, their form inputs are preserved in the current tab.
-* **Auto-Cleans on Abandonment:** If the user gets frustrated and closes the tab, all partially filled, sensitive data (like income or phone numbers) is instantly wiped without lingering on the device's hard drive.
-* **Avoids Interference Across Tabs:** If the user opens a second tab to fill out a *different* application simultaneously, the two forms will not overwrite each other.
+- **Survives Refresh & Navigation:** If the user accidentally refreshes the browser page or navigates to an external link (e.g., checking a Privacy Policy) and returns, their form inputs are preserved in the current tab.
+- **Auto-Cleans on Abandonment:** If the user gets frustrated and closes the tab, all partially filled, sensitive data (like income or phone numbers) is instantly wiped without lingering on the device's hard drive.
+- **Avoids Interference Across Tabs:** If the user opens a second tab to fill out a _different_ application simultaneously, the two forms will not overwrite each other.
 
-```tsx
+```js
 // Example React Hook for Multi-Step Form Drafts
 import { useState, useEffect } from 'react';
 
@@ -303,19 +301,18 @@ You want to restore their exact scroll position, active accordion tabs, or modal
 ```typescript
 // Storing scroll position before navigating away
 export function preserveScrollPosition() {
-  sessionStorage.setItem('catalog_scroll_pos', window.scrollY.toString());
+  sessionStorage.setItem("catalog_scroll_pos", window.scrollY.toString());
 }
 
 // Restoring scroll position on return
 export function restoreScrollPosition() {
-  const savedPos = sessionStorage.getItem('catalog_scroll_pos');
+  const savedPos = sessionStorage.getItem("catalog_scroll_pos");
   if (savedPos) {
     window.scrollTo(0, parseInt(savedPos, 10));
     // Clear after restoring to keep state clean
-    sessionStorage.removeItem('catalog_scroll_pos');
+    sessionStorage.removeItem("catalog_scroll_pos");
   }
 }
-
 ```
 
 ---
@@ -330,14 +327,14 @@ An e-commerce site displays a promotional banner ("Sign up today for 10% off!") 
 
 Using `localStorage` would hide the banner forever (or until explicitly cleared), missing future visits. Using standard component state (`useState`) would cause the banner to reappear every time they navigate to a new page. `sessionStorage` strikes the perfect balance: it keeps the banner dismissed for the current session, but shows it again on their next visit in a new tab.
 
-```tsx
+```js
 export function PromoBanner() {
   const [isDismissed, setIsDismissed] = useState(() => {
-    return sessionStorage.getItem('promo_dismissed') === 'true';
+    return sessionStorage.getItem("promo_dismissed") === "true";
   });
 
   const handleDismiss = () => {
-    sessionStorage.setItem('promo_dismissed', 'true');
+    sessionStorage.setItem("promo_dismissed", "true");
     setIsDismissed(true);
   };
 
@@ -350,7 +347,6 @@ export function PromoBanner() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -372,11 +368,11 @@ The authorization server redirects the user back to your app (`/auth/callback?co
 While `sessionStorage` is versatile, avoid these critical front-end architecture mistakes:
 
 1. **❌ Storing Sensitive JWTs / Authentication Secrets:**
-Like `localStorage`, `sessionStorage` is fully accessible to any JavaScript running on the domain via `window.sessionStorage`. If your application has a Cross-Site Scripting (XSS) vulnerability, an attacker can execute `sessionStorage.getItem('access_token')` to steal user tokens. Use **`HttpOnly` cookies** or in-memory React state for authentication tokens.
+   Like `localStorage`, `sessionStorage` is fully accessible to any JavaScript running on the domain via `window.sessionStorage`. If your application has a Cross-Site Scripting (XSS) vulnerability, an attacker can execute `sessionStorage.getItem('access_token')` to steal user tokens. Use **`HttpOnly` cookies** or in-memory React state for authentication tokens.
 2. **❌ Assuming Data Persists Across Duplicate Tabs:**
-When a user right-clicks a link and selects *"Open in New Tab"*, modern browsers duplicate the origin's `sessionStorage` into the new tab. However, **the two tabs immediately diverge**—subsequent updates in Tab 1 will *not* sync to Tab 2.
+   When a user right-clicks a link and selects _"Open in New Tab"_, modern browsers duplicate the origin's `sessionStorage` into the new tab. However, **the two tabs immediately diverge**—subsequent updates in Tab 1 will _not_ sync to Tab 2.
 3. **❌ Exceeding the $\approx 5\text{MB}$ Storage Quota:**
-`sessionStorage` is synchronous and operates in memory/disk buffers. Storing large JSON arrays or Base64 images causes performance degradation and throws a `QuotaExceededError`. For heavy temporary data, use **IndexedDB**.
+   `sessionStorage` is synchronous and operates in memory/disk buffers. Storing large JSON arrays or Base64 images causes performance degradation and throws a `QuotaExceededError`. For heavy temporary data, use **IndexedDB**.
 
 ---
 

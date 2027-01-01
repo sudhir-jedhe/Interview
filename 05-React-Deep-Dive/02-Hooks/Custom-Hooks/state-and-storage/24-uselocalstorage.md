@@ -1,6 +1,6 @@
 Here is a production-ready `useLocalStorage` React hook. It handles initial SSR hydration safety, error handling for restricted storage/quota errors, function updaters (like standard `useState`), and multi-tab synchronization via the native `storage` event.
 
-```jsx
+```js
 import { useState, useEffect, useCallback, useRef } from "react";
 
 /**
@@ -47,7 +47,7 @@ export function useLocalStorage(key, initialValue) {
     (value) => {
       if (typeof window === "undefined") {
         console.warn(
-          `Tried setting localStorage key "${key}" even though window is not defined`
+          `Tried setting localStorage key "${key}" even though window is not defined`,
         );
         return;
       }
@@ -63,7 +63,7 @@ export function useLocalStorage(key, initialValue) {
           window.dispatchEvent(
             new CustomEvent("local-storage", {
               detail: { key, newValue },
-            })
+            }),
           );
 
           return newValue;
@@ -72,7 +72,7 @@ export function useLocalStorage(key, initialValue) {
         console.warn(`Error setting localStorage key "${key}":`, error);
       }
     },
-    [key]
+    [key],
   );
 
   // Synchronize state across browser tabs & same-tab instances
@@ -83,13 +83,16 @@ export function useLocalStorage(key, initialValue) {
     const handleStorageChange = (event) => {
       // Native window 'storage' event (fires across different tabs/windows)
       if (event instanceof StorageEvent) {
-        if (event.key !== key || event.storageArea !== window.localStorage) return;
+        if (event.key !== key || event.storageArea !== window.localStorage)
+          return;
         try {
-          setStoredValue(event.newValue ? JSON.parse(event.newValue) : readValue());
+          setStoredValue(
+            event.newValue ? JSON.parse(event.newValue) : readValue(),
+          );
         } catch {
           setStoredValue(readValue());
         }
-      } 
+      }
       // Custom event (fires within the same tab across multiple hook usages)
       else if (event.detail && event.detail.key === key) {
         setStoredValue(event.detail.newValue);
@@ -107,7 +110,6 @@ export function useLocalStorage(key, initialValue) {
 
   return [storedValue, setValue];
 }
-
 ```
 
 ---
@@ -116,7 +118,7 @@ export function useLocalStorage(key, initialValue) {
 
 #### 1. Storing User Settings / Theme
 
-```jsx
+```js
 function ThemeToggle() {
   const [theme, setTheme] = useLocalStorage("app-theme", "light");
 
@@ -130,12 +132,11 @@ function ThemeToggle() {
     </button>
   );
 }
-
 ```
 
 #### 2. Synchronized Shopping Cart / Multi-Tab Sync
 
-```jsx
+```js
 function CartBadge() {
   // If another tab updates the cart, this component updates immediately
   const [cartItems, setCartItems] = useLocalStorage("cart", []);
@@ -151,15 +152,14 @@ function CartBadge() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Multi-Tab Sync:** Listens to native browser `storage` events to update components automatically when `localStorage` changes in another tab.
-* **Same-Tab Component Sync:** Dispatches a custom `local-storage` event so multiple components in the *same* tab using the same key update simultaneously.
-* **Functional Updaters Supported:** Works seamlessly with function state updates like `setValue(prev => prev + 1)`.
-* **SSR & Hydration Safe:** Avoids hydration mismatch errors during SSR (Next.js/Remix) by deferring storage reading safely.
-* **Error Resilience:** Handles private browsing restrictions, disabled cookies, and storage quota exceptions gracefully with try-catch guards.
+- **Multi-Tab Sync:** Listens to native browser `storage` events to update components automatically when `localStorage` changes in another tab.
+- **Same-Tab Component Sync:** Dispatches a custom `local-storage` event so multiple components in the _same_ tab using the same key update simultaneously.
+- **Functional Updaters Supported:** Works seamlessly with function state updates like `setValue(prev => prev + 1)`.
+- **SSR & Hydration Safe:** Avoids hydration mismatch errors during SSR (Next.js/Remix) by deferring storage reading safely.
+- **Error Resilience:** Handles private browsing restrictions, disabled cookies, and storage quota exceptions gracefully with try-catch guards.

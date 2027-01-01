@@ -1,6 +1,6 @@
 # React Example: Live Region Announcer
 
-```jsx
+```js
 function LiveAnnouncer() {
   return (
     <div
@@ -36,4 +36,3 @@ announce("Profile saved successfully");
 Live regions are specifically designed to announce dynamic content updates that occur without a page refresh.
 
 ---
-

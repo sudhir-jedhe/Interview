@@ -1,13 +1,10 @@
 # React Example
 
-```jsx
+```js
 function Form() {
   return (
     <div className="form-group">
-      <input
-        type="email"
-        required
-      />
+      <input type="email" required />
     </div>
   );
 }
@@ -23,5 +20,4 @@ function Form() {
 }
 ```
 
-***
-
+---

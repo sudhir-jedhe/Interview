@@ -70,7 +70,7 @@ Examples:
 
 Example:
 
-```jsx
+```js
 import { useState } from "react";
 
 function PaymentModal() {
@@ -78,17 +78,13 @@ function PaymentModal() {
 
   return (
     <>
-      <button onClick={() => setIsOpen(true)}>
-        Make Payment
-      </button>
+      <button onClick={() => setIsOpen(true)}>Make Payment</button>
 
       {isOpen && (
         <div>
           <h2>Payment Details</h2>
 
-          <button onClick={() => setIsOpen(false)}>
-            Close
-          </button>
+          <button onClick={() => setIsOpen(false)}>Close</button>
         </div>
       )}
     </>
@@ -126,7 +122,7 @@ Server state has additional complexities:
 
 Example:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Accounts() {
@@ -213,7 +209,7 @@ Use it when state is:
 
 ### **Example: Search input**
 
-```jsx
+```js
 import { useState } from "react";
 
 function TransactionSearch() {
@@ -271,7 +267,7 @@ Consider a payment form with:
 
 Instead of maintaining many independent state setters, we can use a reducer.
 
-```jsx
+```js
 import { useReducer } from "react";
 
 const initialState = {
@@ -279,7 +275,7 @@ const initialState = {
   beneficiary: "",
   loading: false,
   error: null,
-  success: false
+  success: false,
 };
 
 function paymentReducer(state, action) {
@@ -287,13 +283,13 @@ function paymentReducer(state, action) {
     case "SET_AMOUNT":
       return {
         ...state,
-        amount: action.payload
+        amount: action.payload,
       };
 
     case "SET_BENEFICIARY":
       return {
         ...state,
-        beneficiary: action.payload
+        beneficiary: action.payload,
       };
 
     case "PAYMENT_START":
@@ -301,21 +297,21 @@ function paymentReducer(state, action) {
         ...state,
         loading: true,
         error: null,
-        success: false
+        success: false,
       };
 
     case "PAYMENT_SUCCESS":
       return {
         ...state,
         loading: false,
-        success: true
+        success: true,
       };
 
     case "PAYMENT_FAILURE":
       return {
         ...state,
         loading: false,
-        error: action.payload
+        error: action.payload,
       };
 
     default:
@@ -324,10 +320,7 @@ function paymentReducer(state, action) {
 }
 
 function PaymentForm() {
-  const [state, dispatch] = useReducer(
-    paymentReducer,
-    initialState
-  );
+  const [state, dispatch] = useReducer(paymentReducer, initialState);
 
   const submitPayment = async () => {
     dispatch({ type: "PAYMENT_START" });
@@ -336,12 +329,12 @@ function PaymentForm() {
       const response = await fetch("/api/payments", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           amount: state.amount,
-          beneficiary: state.beneficiary
-        })
+          beneficiary: state.beneficiary,
+        }),
       });
 
       if (!response.ok) {
@@ -352,7 +345,7 @@ function PaymentForm() {
     } catch (error) {
       dispatch({
         type: "PAYMENT_FAILURE",
-        payload: error.message
+        payload: error.message,
       });
     }
   };
@@ -364,7 +357,7 @@ function PaymentForm() {
         onChange={(event) =>
           dispatch({
             type: "SET_AMOUNT",
-            payload: event.target.value
+            payload: event.target.value,
           })
         }
         placeholder="Amount"
@@ -375,7 +368,7 @@ function PaymentForm() {
         onChange={(event) =>
           dispatch({
             type: "SET_BENEFICIARY",
-            payload: event.target.value
+            payload: event.target.value,
           })
         }
         placeholder="Beneficiary"
@@ -432,19 +425,15 @@ This is called prop drilling.
 
 ### **Solution: Context API**
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useState
-} from "react";
+```js
+import { createContext, useContext, useState } from "react";
 
 const UserContext = createContext(null);
 
 function App() {
   const [user, setUser] = useState({
     name: "Sudhir",
-    role: "Customer"
+    role: "Customer",
   });
 
   return (
@@ -505,17 +494,13 @@ A new object is created whenever the provider renders.
 
 A better approach can be:
 
-```jsx
+```js
 const value = useMemo(
   () => ({ user, theme, permissions }),
-  [user, theme, permissions]
+  [user, theme, permissions],
 );
 
-return (
-  <UserContext.Provider value={value}>
-    {children}
-  </UserContext.Provider>
-);
+return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 ```
 
 This prevents unnecessary context value identity changes when the dependencies are unchanged.
@@ -575,7 +560,7 @@ const accountSlice = createSlice({
   name: "account",
 
   initialState: {
-    balance: 10000
+    balance: 10000,
   },
 
   reducers: {
@@ -585,8 +570,8 @@ const accountSlice = createSlice({
 
     withdraw: (state, action) => {
       state.balance -= action.payload;
-    }
-  }
+    },
+  },
 });
 
 export const { deposit, withdraw } = accountSlice.actions;
@@ -610,14 +595,14 @@ import accountReducer from "./accountSlice";
 
 export const store = configureStore({
   reducer: {
-    account: accountReducer
-  }
+    account: accountReducer,
+  },
 });
 ```
 
 ### **Step 4: Provide the store**
 
-```jsx
+```js
 import { Provider } from "react-redux";
 import { store } from "./store";
 
@@ -632,14 +617,12 @@ function App() {
 
 ### **Step 5: Use Redux state in components**
 
-```jsx
+```js
 import { useSelector, useDispatch } from "react-redux";
 import { deposit, withdraw } from "./accountSlice";
 
 function AccountBalance() {
-  const balance = useSelector(
-    (state) => state.account.balance
-  );
+  const balance = useSelector((state) => state.account.balance);
 
   const dispatch = useDispatch();
 
@@ -647,13 +630,9 @@ function AccountBalance() {
     <div>
       <h2>Balance: {balance}</h2>
 
-      <button onClick={() => dispatch(deposit(1000))}>
-        Deposit
-      </button>
+      <button onClick={() => dispatch(deposit(1000))}>Deposit</button>
 
-      <button onClick={() => dispatch(withdraw(500))}>
-        Withdraw
-      </button>
+      <button onClick={() => dispatch(withdraw(500))}>Withdraw</button>
     </div>
   );
 }
@@ -678,10 +657,7 @@ Redux Toolkit includes thunk middleware by default.
 It simplifies asynchronous Redux workflows.
 
 ```js
-import {
-  createAsyncThunk,
-  createSlice
-} from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 export const fetchAccounts = createAsyncThunk(
   "accounts/fetchAccounts",
@@ -693,7 +669,7 @@ export const fetchAccounts = createAsyncThunk(
     }
 
     return response.json();
-  }
+  },
 );
 
 const accountsSlice = createSlice({
@@ -702,7 +678,7 @@ const accountsSlice = createSlice({
   initialState: {
     data: [],
     loading: false,
-    error: null
+    error: null,
   },
 
   reducers: {},
@@ -721,7 +697,7 @@ const accountsSlice = createSlice({
         state.loading = false;
         state.error = action.error.message;
       });
-  }
+  },
 });
 
 export default accountsSlice.reducer;
@@ -765,37 +741,31 @@ export const useAccountStore = create((set) => ({
 
   deposit: (amount) =>
     set((state) => ({
-      balance: state.balance + amount
+      balance: state.balance + amount,
     })),
 
   withdraw: (amount) =>
     set((state) => ({
-      balance: state.balance - amount
-    }))
+      balance: state.balance - amount,
+    })),
 }));
 ```
 
 ### **Step 3: Use it in a component**
 
-```jsx
+```js
 import { useAccountStore } from "./accountStore";
 
 function AccountBalance() {
-  const balance = useAccountStore(
-    (state) => state.balance
-  );
+  const balance = useAccountStore((state) => state.balance);
 
-  const deposit = useAccountStore(
-    (state) => state.deposit
-  );
+  const deposit = useAccountStore((state) => state.deposit);
 
   return (
     <div>
       <h2>Balance: {balance}</h2>
 
-      <button onClick={() => deposit(1000)}>
-        Deposit
-      </button>
+      <button onClick={() => deposit(1000)}>Deposit</button>
     </div>
   );
 }
@@ -863,11 +833,8 @@ npm install @tanstack/react-query
 
 ### **Step 2: Configure QueryClient**
 
-```jsx
-import {
-  QueryClient,
-  QueryClientProvider
-} from "@tanstack/react-query";
+```js
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const queryClient = new QueryClient();
 
@@ -896,14 +863,9 @@ async function fetchAccounts() {
 }
 
 function Accounts() {
-  const {
-    data,
-    isLoading,
-    isError,
-    error
-  } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["accounts"],
-    queryFn: fetchAccounts
+    queryFn: fetchAccounts,
   });
 
   if (isLoading) return <p>Loading accounts...</p>;
@@ -913,9 +875,7 @@ function Accounts() {
   return (
     <ul>
       {data.map((account) => (
-        <li key={account.id}>
-          {account.accountNumber}
-        </li>
+        <li key={account.id}>{account.accountNumber}</li>
       ))}
     </ul>
   );
@@ -990,11 +950,8 @@ Use `useMutation` for operations that modify server data.
 
 Example: Transfer or payment submission.
 
-```jsx
-import {
-  useMutation,
-  useQueryClient
-} from "@tanstack/react-query";
+```js
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 function TransferMoney() {
   const queryClient = useQueryClient();
@@ -1004,9 +961,9 @@ function TransferMoney() {
       const response = await fetch("/api/transfers", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) {
@@ -1018,13 +975,13 @@ function TransferMoney() {
 
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["accounts"]
+        queryKey: ["accounts"],
       });
 
       queryClient.invalidateQueries({
-        queryKey: ["transactions"]
+        queryKey: ["transactions"],
       });
-    }
+    },
   });
 
   return (
@@ -1033,13 +990,11 @@ function TransferMoney() {
       onClick={() =>
         transferMutation.mutate({
           amount: 1000,
-          beneficiaryId: "BEN123"
+          beneficiaryId: "BEN123",
         })
       }
     >
-      {transferMutation.isPending
-        ? "Processing..."
-        : "Transfer"}
+      {transferMutation.isPending ? "Processing..." : "Transfer"}
     </button>
   );
 }
@@ -1092,16 +1047,13 @@ It offers capabilities similar to TanStack Query:
 Example:
 
 ```js
-import {
-  createApi,
-  fetchBaseQuery
-} from "@reduxjs/toolkit/query/react";
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const accountsApi = createApi({
   reducerPath: "accountsApi",
 
   baseQuery: fetchBaseQuery({
-    baseUrl: "/api/"
+    baseUrl: "/api/",
   }),
 
   tagTypes: ["Accounts"],
@@ -1109,36 +1061,29 @@ export const accountsApi = createApi({
   endpoints: (builder) => ({
     getAccounts: builder.query({
       query: () => "accounts",
-      providesTags: ["Accounts"]
+      providesTags: ["Accounts"],
     }),
 
     createTransfer: builder.mutation({
       query: (payload) => ({
         url: "transfers",
         method: "POST",
-        body: payload
+        body: payload,
       }),
 
-      invalidatesTags: ["Accounts"]
-    })
-  })
+      invalidatesTags: ["Accounts"],
+    }),
+  }),
 });
 
-export const {
-  useGetAccountsQuery,
-  useCreateTransferMutation
-} = accountsApi;
+export const { useGetAccountsQuery, useCreateTransferMutation } = accountsApi;
 ```
 
 Use it in a component:
 
 ```js
 function Accounts() {
-  const {
-    data,
-    isLoading,
-    isError
-  } = useGetAccountsQuery();
+  const { data, isLoading, isError } = useGetAccountsQuery();
 
   if (isLoading) return <p>Loading...</p>;
 
@@ -1147,9 +1092,7 @@ function Accounts() {
   return (
     <ul>
       {data.map((account) => (
-        <li key={account.id}>
-          {account.accountNumber}
-        </li>
+        <li key={account.id}>{account.accountNumber}</li>
       ))}
     </ul>
   );
@@ -1207,4 +1150,3 @@ App
 ```
 
 Suppose multiple components need account-related client state.
-

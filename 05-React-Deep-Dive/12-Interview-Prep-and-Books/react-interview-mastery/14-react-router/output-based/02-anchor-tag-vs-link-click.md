@@ -1,6 +1,6 @@
 # What Happens When This `<a>` Tag Is Clicked Inside a React Router App?
 
-```jsx
+```js
 function Nav() {
   return (
     <nav>

@@ -31,13 +31,13 @@ src/
 
 #### Key Architecture Principles
 
-* **Public API Barrels (`index.ts`):** Features only expose what other features need. Internal implementation details remain private to prevent circular dependencies.
-* **Monorepo Strategy (Turborepo / Nx):** When cross-team boundaries require distinct CI/CD pipelines, split the monorepo into packages:
-* `apps/web`: Shell app / Next.js
-* `packages/ui`: Shared design system
-* `packages/config`: ESLint, TypeScript, and Tailwind presets
+- **Public API Barrels (`index.ts`):** Features only expose what other features need. Internal implementation details remain private to prevent circular dependencies.
+- **Monorepo Strategy (Turborepo / Nx):** When cross-team boundaries require distinct CI/CD pipelines, split the monorepo into packages:
+- `apps/web`: Shell app / Next.js
+- `packages/ui`: Shared design system
+- `packages/config`: ESLint, TypeScript, and Tailwind presets
 
-* **Vite vs Next.js:** Prefer **Next.js (App Router)** when SSR, SEO, or server-centric streaming (RSC) is required. Prefer **Vite** for SPA dashboards behind authentication walls where client-side rendering speed and SPA ergonomics dominate.
+- **Vite vs Next.js:** Prefer **Next.js (App Router)** when SSR, SEO, or server-centric streaming (RSC) is required. Prefer **Vite** for SPA dashboards behind authentication walls where client-side rendering speed and SPA ergonomics dominate.
 
 ---
 
@@ -71,7 +71,7 @@ State should be classified into **four distinct tiers** rather than dumped into 
 | Criteria             | React Context                                              | Zustand                                                         | Redux Toolkit (RTK)                                               |
 | -------------------- | ---------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------- |
 | **Primary Use Case** | Low-frequency updates (Theme, Locale, Current User)        | High-frequency client UI state (Modals, Step Wizards, Filters)  | Complex enterprise apps with strict transactional state logs      |
-| **Performance**      | Causes re-render on *all* consumers when any value changes | Atomic selectors isolate renders to specific changed properties | Boilerplate selectors optimize renders; uses Immer under the hood |
+| **Performance**      | Causes re-render on _all_ consumers when any value changes | Atomic selectors isolate renders to specific changed properties | Boilerplate selectors optimize renders; uses Immer under the hood |
 | **DevEx / Overhead** | Zero dependencies, built-in                                | Extremely low boilerplate, hook-first, supports middleware      | Action/Reducer pattern, heavy DevTools ecosystem                  |
 
 #### Selection Rule
@@ -81,7 +81,6 @@ State should be classified into **four distinct tiers** rather than dumped into 
 
 ```typescript
 const isSidebarOpen = useUIStore((state) => state.isSidebarOpen);
-
 ```
 
 ---
@@ -92,18 +91,18 @@ const isSidebarOpen = useUIStore((state) => state.isSidebarOpen);
 
 Rendering 10,000 table rows or chart data points freezes the main thread due to DOM node creation.
 
-* Use **`@tanstack/react-virtual`** or **`react-window`** to mount only the visible nodes within the viewport buffer.
-* Use **AG-Grid Enterprise** or **TanStack Table** for feature-rich data tables requiring column virtualization, pin-supported columns, and custom cell renders.
+- Use **`@tanstack/react-virtual`** or **`react-window`** to mount only the visible nodes within the viewport buffer.
+- Use **AG-Grid Enterprise** or **TanStack Table** for feature-rich data tables requiring column virtualization, pin-supported columns, and custom cell renders.
 
 #### B. Strategic Memoization
 
-* **`useMemo`:** Wrap expensive array operations (filtering, sorting, aggregations) or large objects passed down props.
-* **`useCallback`:** Stabilize function references passed to memoized child components (`React.memo`).
+- **`useMemo`:** Wrap expensive array operations (filtering, sorting, aggregations) or large objects passed down props.
+- **`useCallback`:** Stabilize function references passed to memoized child components (`React.memo`).
 
 #### C. Concurrent React & Debouncing
 
-* **`useDeferredValue` / `useTransition`:** Keep input fields responsive while deferring low-priority rendering tasks (e.g., updating complex data visualizations during real-time typing).
-* **Debouncing/Throttling:** Throttle high-frequency events (WebSocket ticks, scroll events, resize observables) before committing them to React state.
+- **`useDeferredValue` / `useTransition`:** Keep input fields responsive while deferring low-priority rendering tasks (e.g., updating complex data visualizations during real-time typing).
+- **Debouncing/Throttling:** Throttle high-frequency events (WebSocket ticks, scroll events, resize observables) before committing them to React state.
 
 #### D. Profiling
 
@@ -117,11 +116,11 @@ Identify re-render causes using **React DevTools Profiler** ("Highlight updates 
 
 Break app bundles into page chunks using `React.lazy` and `Suspense`:
 
-```tsx
-import React, { Suspense, lazy } from 'react';
-import { PageSkeleton } from '@/shared/ui';
+```js
+import React, { Suspense, lazy } from "react";
+import { PageSkeleton } from "@/shared/ui";
 
-const AnalyticsPage = lazy(() => import('@/pages/analytics'));
+const AnalyticsPage = lazy(() => import("@/pages/analytics"));
 
 export function Router() {
   return (
@@ -130,32 +129,29 @@ export function Router() {
     </Suspense>
   );
 }
-
 ```
 
 #### B. Component & Library Dynamic Imports
 
 Defer heavy libraries (e.g., `Chart.js`, `Monaco Editor`, `PDF Generator`) until requested by user action:
 
-```tsx
+```js
 const handleOpenEditor = async () => {
-  const { monaco } = await import('monaco-editor');
+  const { monaco } = await import("monaco-editor");
   // Initialize editor on demand
 };
-
 ```
 
 #### C. Preloading Strategies
 
 Intelligently fetch chunks on hover or intent to eliminate loading spinners:
 
-```tsx
-const preloadAnalytics = () => import('@/pages/analytics');
+```js
+const preloadAnalytics = () => import("@/pages/analytics");
 
 <Link to="/analytics" onMouseEnter={preloadAnalytics}>
   Analytics
-</Link>
-
+</Link>;
 ```
 
 ---
@@ -164,8 +160,8 @@ const preloadAnalytics = () => import('@/pages/analytics');
 
 #### A. Architecture & Methodology
 
-* **Atomic Design:** Foundations (Tokens/Vars) $\rightarrow$ Atomics (Button, Input) $\rightarrow$ Molecules (FormField) $\rightarrow$ Organisms (DataGrid, Navbar).
-* **Headless UI Primitives:** Use unstyled, accessible primitives (**Radix UI** or **React Aria**) for state/accessibility, and style them using **Tailwind CSS** or CSS Modules.
+- **Atomic Design:** Foundations (Tokens/Vars) $\rightarrow$ Atomics (Button, Input) $\rightarrow$ Molecules (FormField) $\rightarrow$ Organisms (DataGrid, Navbar).
+- **Headless UI Primitives:** Use unstyled, accessible primitives (**Radix UI** or **React Aria**) for state/accessibility, and style them using **Tailwind CSS** or CSS Modules.
 
 #### B. Design Tokens & Multi-Theme System
 
@@ -177,16 +173,15 @@ Define design tokens using CSS Variables managed via a theme provider to allow l
   --surface-bg: #ffffff;
 }
 
-[data-theme='dark'] {
+[data-theme="dark"] {
   --surface-bg: #0f172a;
 }
-
 ```
 
 #### C. Documentation & Tooling
 
-* **Storybook:** For component isolation, visual testing, and documentation.
-* **Accessibility (a11y):** Enforce ARIA patterns, manage keyboard focus traps (e.g., in modals using Radix), and integrate `axe-core` in CI pipelines to catch automated accessibility errors.
+- **Storybook:** For component isolation, visual testing, and documentation.
+- **Accessibility (a11y):** Enforce ARIA patterns, manage keyboard focus traps (e.g., in modals using Radix), and integrate `axe-core` in CI pipelines to catch automated accessibility errors.
 
 ---
 
@@ -196,7 +191,7 @@ Define design tokens using CSS Variables managed via a theme provider to allow l
 
 Abandon imperative `useEffect` fetching patterns. `useEffect` fetches lead to race conditions, manual cancellation bugs, and waterfall loads.
 
-```tsx
+```js
 // Query Hook Layer
 export function useUserData(userId: string) {
   return useQuery({
@@ -211,9 +206,9 @@ export function useUserData(userId: string) {
 
 #### Enterprise Best Practices
 
-* **Optimistic Updates:** Update the local UI immediately on user action and rollback automatically if the server mutation fails.
-* **Auto-Deduplication & Polling:** Query keys deduplicate parallel requests for the same payload across multiple components.
-* **Error Retries & Circuit Breakers:** Configure exponential backoff retry algorithms for transient network failures.
+- **Optimistic Updates:** Update the local UI immediately on user action and rollback automatically if the server mutation fails.
+- **Auto-Deduplication & Polling:** Query keys deduplicate parallel requests for the same payload across multiple components.
+- **Error Retries & Circuit Breakers:** Configure exponential backoff retry algorithms for transient network failures.
 
 ---
 
@@ -223,7 +218,7 @@ export function useUserData(userId: string) {
 
 React components cannot catch errors inside async handlers, event listeners, or SSR. Use component-level boundaries for render errors combined with global event listeners.
 
-```tsx
+```js
 import { ErrorBoundary } from 'react-error-boundary';
 
 function FallbackUI({ error, resetErrorBoundary }: any) {
@@ -244,8 +239,8 @@ function FallbackUI({ error, resetErrorBoundary }: any) {
 
 #### B. Production Monitoring Integration (e.g., Sentry / Datadog)
 
-* **Global Error Capture:** Attach `window.onerror` and `window.onunhandledrejection` handlers.
-* **User Context & Breadcrumbs:** Pass logged-in user IDs, active route metadata, and recent user actions (clicks, network calls) to Sentry error reports.
+- **Global Error Capture:** Attach `window.onerror` and `window.onunhandledrejection` handlers.
+- **User Context & Breadcrumbs:** Pass logged-in user IDs, active route metadata, and recent user actions (clicks, network calls) to Sentry error reports.
 
 ---
 
@@ -270,8 +265,8 @@ Module Federation enables independent teams to compile and deploy separate build
 
 #### Core Mechanics
 
-* **Host vs. Remote:** The Host mounts remote modules dynamically at runtime via `remoteEntry.js`.
-* **Shared Dependencies:** Configure React and runtime dependencies as shared singletons in Webpack/Vite plugins to prevent duplicating heavy frameworks in memory:
+- **Host vs. Remote:** The Host mounts remote modules dynamically at runtime via `remoteEntry.js`.
+- **Shared Dependencies:** Configure React and runtime dependencies as shared singletons in Webpack/Vite plugins to prevent duplicating heavy frameworks in memory:
 
 ```javascript
 shared: {
@@ -281,7 +276,7 @@ shared: {
 
 ```
 
-* **Cross-App Communication:** Keep MFEs isolated. Communicate across boundaries using **Custom Browser Events**, query parameters, or light event-bus libraries rather than shared global stores.
+- **Cross-App Communication:** Keep MFEs isolated. Communicate across boundaries using **Custom Browser Events**, query parameters, or light event-bus libraries rather than shared global stores.
 
 ---
 
@@ -289,8 +284,8 @@ shared: {
 
 #### A. Preventing XSS (Cross-Site Scripting)
 
-* **Sanitization:** Never use `dangerouslySetInnerHTML` without parsing data through **DOMPurify**.
-* **Content Security Policy (CSP):** Enforce strict server HTTP response headers:
+- **Sanitization:** Never use `dangerouslySetInnerHTML` without parsing data through **DOMPurify**.
+- **Content Security Policy (CSP):** Enforce strict server HTTP response headers:
 
 ```http
 Content-Security-Policy: default-src 'self'; script-src 'self' https://trustedscripts.com;
@@ -299,8 +294,8 @@ Content-Security-Policy: default-src 'self'; script-src 'self' https://trustedsc
 
 #### B. Auth & Token Storage (CSRF vs. XSS Trade-off)
 
-* **Avoid `localStorage`:** Storing JWTs in `localStorage` makes them accessible to malicious XSS scripts.
-* **`httpOnly`, `SameSite=Strict`, `Secure` Cookies:** Prefer storing authentication session tokens in `httpOnly` cookies so JavaScript cannot read them, protecting them against XSS token theft. Use CSRF tokens or `SameSite` policies to mitigate Cross-Site Request Forgery.
+- **Avoid `localStorage`:** Storing JWTs in `localStorage` makes them accessible to malicious XSS scripts.
+- **`httpOnly`, `SameSite=Strict`, `Secure` Cookies:** Prefer storing authentication session tokens in `httpOnly` cookies so JavaScript cannot read them, protecting them against XSS token theft. Use CSRF tokens or `SameSite` policies to mitigate Cross-Site Request Forgery.
 
 #### C. API Security
 
@@ -312,7 +307,7 @@ Sanitize user inputs on both client and server sides. Use TypeScript interfaces 
 
 #### Architecture Pattern: Headless Feature Flag Context
 
-```tsx
+```js
 // 1. Feature Flag Context
 const FeatureFlagContext = createContext<Record<string, boolean>>({});
 
@@ -341,5 +336,5 @@ export function FeatureVariant({ flag, fallback = null, children }: Props) {
 
 #### Analytical Tracking & Clean-Up
 
-* **Exposure Tracking:** When a variant component mounts, fire an analytics exposure event (`analytics.track('Experiment Exposed', { flag: 'new_checkout_v2', variant: 'B' })`).
-* **Technical Debt Management:** Enforce strict cleanup cycles to remove flag conditionals and old code branches once experiments reach statistical significance.
+- **Exposure Tracking:** When a variant component mounts, fire an analytics exposure event (`analytics.track('Experiment Exposed', { flag: 'new_checkout_v2', variant: 'B' })`).
+- **Technical Debt Management:** Enforce strict cleanup cycles to remove flag conditionals and old code branches once experiments reach statistical significance.

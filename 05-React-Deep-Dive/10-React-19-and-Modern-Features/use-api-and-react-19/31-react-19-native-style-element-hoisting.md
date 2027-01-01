@@ -10,8 +10,14 @@ Prior to React 19, placing `<style>` or `<link rel="stylesheet">` tags inside a 
 
 In React 19, you colocate styling tags directly inside the component:
 
-```tsx
-export function CalloutBanner({ title, text }: { title: string; text: string }) {
+```js
+export function CalloutBanner({
+  title,
+  text,
+}: {
+  title: string;
+  text: string;
+}) {
   return (
     <aside className="callout-card">
       {/* React 19 hoists both the inline style and the stylesheet to <head> */}
@@ -29,7 +35,6 @@ export function CalloutBanner({ title, text }: { title: string; text: string }) 
     </aside>
   );
 }
-
 ```
 
 When rendered, React removes the `<style>` and `<link>` elements from the component's markup in the body and injects them into the document's `<head>`.
@@ -40,7 +45,7 @@ When rendered, React removes the `<style>` and `<link>` elements from the compon
 
 External stylesheets require a `precedence` attribute so React knows how to order them in `<head>` relative to other styles:
 
-```tsx
+```js
 function Layout() {
   return (
     <>
@@ -55,11 +60,10 @@ function Layout() {
     </>
   );
 }
-
 ```
 
-* React groups all stylesheets sharing the same `precedence` string together.
-* Stylesheets with higher precedence appear lower in `<head>`, giving them natural CSS cascade priority.
+- React groups all stylesheets sharing the same `precedence` string together.
+- Stylesheets with higher precedence appear lower in `<head>`, giving them natural CSS cascade priority.
 
 ---
 
@@ -67,9 +71,9 @@ function Layout() {
 
 If multiple instances of a component mount simultaneously (e.g., rendering ten `<CalloutBanner/>` items in a list), React inspects the `href` and inline definitions:
 
-* The stylesheet `/styles/callout.css` is inserted into `<head>` **exactly once**.
-* Unmounting one instance leaves the stylesheet active if other instances remain mounted.
-* When the last component instance using a stylesheet unmounts, React handles cleanup without manual effect tracking.
+- The stylesheet `/styles/callout.css` is inserted into `<head>` **exactly once**.
+- Unmounting one instance leaves the stylesheet active if other instances remain mounted.
+- When the last component instance using a stylesheet unmounts, React handles cleanup without manual effect tracking.
 
 ---
 
@@ -77,8 +81,8 @@ If multiple instances of a component mount simultaneously (e.g., rendering ten `
 
 When an external stylesheet (`<link rel="stylesheet" precedence="...">`) is rendered inside a `<Suspense>` boundary, React **suspends that boundary** until the browser has finished fetching and evaluating the stylesheet:
 
-```tsx
-import { Suspense } from 'react';
+```js
+import { Suspense } from "react";
 
 export function Dashboard() {
   return (
@@ -97,11 +101,10 @@ function AnalyticsWidget() {
     </div>
   );
 }
-
 ```
 
-* **No Flash of Unstyled Content (FOUC):** The browser will not paint raw, unstyled HTML while the external CSS is downloading.
-* **Isolated Impact:** Only the content inside that specific `<Suspense>` boundary is paused; the rest of the application remains interactive.
+- **No Flash of Unstyled Content (FOUC):** The browser will not paint raw, unstyled HTML while the external CSS is downloading.
+- **Isolated Impact:** Only the content inside that specific `<Suspense>` boundary is paused; the rest of the application remains interactive.
 
 ---
 
@@ -160,10 +163,10 @@ React recognizes the stylesheet link and hoists it into the document's `<head>`.
 
 **Benefits:**
 
-* Styles can be colocated with components.
-* React manages stylesheet insertion.
-* Duplicate stylesheet references can be deduplicated.
-* React can coordinate stylesheet loading with Suspense.
+- Styles can be colocated with components.
+- React manages stylesheet insertion.
+- Duplicate stylesheet references can be deduplicated.
+- React can coordinate stylesheet loading with Suspense.
 
 ## **2. What is the difference between style and link hoisting?**
 
@@ -175,7 +178,7 @@ React recognizes the stylesheet link and hoists it into the document's `<head>`.
 
 Example:
 
-```jsx
+```js
 function Notification() {
   return (
     <>
@@ -186,9 +189,7 @@ function Notification() {
         }
       `}</style>
 
-      <div className="notification">
-        New notification
-      </div>
+      <div className="notification">New notification</div>
     </>
   );
 }
@@ -206,23 +207,11 @@ Example:
 function App() {
   return (
     <>
-      <link
-        rel="stylesheet"
-        href="/reset.css"
-        precedence="reset"
-      />
+      <link rel="stylesheet" href="/reset.css" precedence="reset" />
 
-      <link
-        rel="stylesheet"
-        href="/theme.css"
-        precedence="default"
-      />
+      <link rel="stylesheet" href="/theme.css" precedence="default" />
 
-      <link
-        rel="stylesheet"
-        href="/overrides.css"
-        precedence="high"
-      />
+      <link rel="stylesheet" href="/overrides.css" precedence="high" />
 
       <Dashboard />
     </>
@@ -232,14 +221,14 @@ function App() {
 
 Important points:
 
-* Precedence values are arbitrary strings chosen by the developer.
-* React infers their ordering based on the order in which it discovers precedence values.
-* Stylesheets with the same precedence are grouped together.
-* Later stylesheets in the document generally have greater CSS cascade priority when selector specificity and other cascade rules are equal.
+- Precedence values are arbitrary strings chosen by the developer.
+- React infers their ordering based on the order in which it discovers precedence values.
+- Stylesheets with the same precedence are grouped together.
+- Later stylesheets in the document generally have greater CSS cascade priority when selector specificity and other cascade rules are equal.
 
-**Correction to your notes:** React does not interpret the literal word `high` as a built-in priority level. It is just a name. The order in which precedence groups are discovered matters. 
+**Correction to your notes:** React does not interpret the literal word `high` as a built-in priority level. It is just a name. The order in which precedence groups are discovered matters.
 
-[image](https://www.google.com/s2/favicons?domain=https://react.dev\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://react.dev&sz=32)
 
 React+1
 
@@ -247,7 +236,7 @@ React+1
 
 Suppose ten components use the same CSS file.
 
-```jsx
+```js
 function ProductCard({ product }) {
   return (
     <>
@@ -257,9 +246,7 @@ function ProductCard({ product }) {
         precedence="default"
       />
 
-      <div className="product-card">
-        {product.name}
-      </div>
+      <div className="product-card">{product.name}</div>
     </>
   );
 }
@@ -287,9 +274,9 @@ ProductCard 3 → product-card.css
 
 React identifies duplicate stylesheet links using their `href`.
 
-One correction: don't assume React always removes the stylesheet immediately when the last component unmounts. React may leave stylesheet links in the DOM. 
+One correction: don't assume React always removes the stylesheet immediately when the last component unmounts. React may leave stylesheet links in the DOM.
 
-[image](https://www.google.com/s2/favicons?domain=https://react.dev\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://react.dev&sz=32)
 
 React+1
 
@@ -303,9 +290,7 @@ Consider a dashboard that loads an analytics component and its stylesheet dynami
 import { Suspense } from "react";
 import { lazy } from "react";
 
-const AnalyticsWidget = lazy(
-  () => import("./AnalyticsWidget")
-);
+const AnalyticsWidget = lazy(() => import("./AnalyticsWidget"));
 
 function Dashboard() {
   return (
@@ -318,7 +303,7 @@ function Dashboard() {
 
 Inside `AnalyticsWidget`:
 
-```jsx
+```js
 export default function AnalyticsWidget() {
   return (
     <>
@@ -348,9 +333,9 @@ Analytics UI is revealed with its stylesheet loaded
 
 React waits for the stylesheet before revealing the dependent content, up to a timeout. This helps prevent Flash of Unstyled Content (FOUC).
 
-**Important:** Suspense does not necessarily wait forever for the stylesheet. Also, this does not mean the entire application is blocked. Other content outside the Suspense boundary can continue rendering. 
+**Important:** Suspense does not necessarily wait forever for the stylesheet. Also, this does not mean the entire application is blocked. Other content outside the Suspense boundary can continue rendering.
 
-[image](https://www.google.com/s2/favicons?domain=https://react.dev\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://react.dev&sz=32)
 
 React+1
 
@@ -361,23 +346,16 @@ This is an important correction to your original example.
 For an external stylesheet, use:
 
 ```html
-<link
-  rel="stylesheet"
-  href="/styles/callout.css"
-  precedence="default"
-/>
+<link rel="stylesheet" href="/styles/callout.css" precedence="default" />
 ```
 
 For an inline stylesheet, React requires both `href` and `precedence` to opt into its special hoisting and deduplication behavior.
 
-```jsx
+```js
 function CalloutBanner() {
   return (
     <>
-      <style
-        href="callout-banner-styles"
-        precedence="default"
-      >
+      <style href="callout-banner-styles" precedence="default">
         {`
           .callout {
             background: #eff6ff;
@@ -387,9 +365,7 @@ function CalloutBanner() {
         `}
       </style>
 
-      <aside className="callout">
-        Important notification
-      </aside>
+      <aside className="callout">Important notification</aside>
     </>
   );
 }
@@ -397,13 +373,13 @@ function CalloutBanner() {
 
 Here:
 
-* `href` uniquely identifies the inline stylesheet.
-* `precedence` controls its ordering.
-* React can hoist and deduplicate the stylesheet.
+- `href` uniquely identifies the inline stylesheet.
+- `precedence` controls its ordering.
+- React can hoist and deduplicate the stylesheet.
 
-**Another important distinction:** Inline `<style>` elements do not trigger Suspense while loading, unlike external stylesheets with `precedence`. 
+**Another important distinction:** Inline `<style>` elements do not trigger Suspense while loading, unlike external stylesheets with `precedence`.
 
-[image](https://www.google.com/s2/favicons?domain=https://react.dev\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://react.dev&sz=32)
 
 React+1
 
@@ -421,9 +397,9 @@ React 19 improves this process:
 4. The browser starts downloading the CSS.
 5. React coordinates the reveal of dependent content with stylesheet loading.
 
-This is particularly useful with streaming SSR, where HTML arrives progressively rather than all at once. 
+This is particularly useful with streaming SSR, where HTML arrives progressively rather than all at once.
 
-[image](https://www.google.com/s2/favicons?domain=https://react.dev\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://react.dev&sz=32)
 
 React+1
 
@@ -431,11 +407,11 @@ React+1
 
 Imagine a banking application with different modules:
 
-* Dashboard
-* Customer Management
-* Transactions
-* Reports
-* Loan Management
+- Dashboard
+- Customer Management
+- Transactions
+- Reports
+- Loan Management
 
 Each feature has its own stylesheet.
 
@@ -519,6 +495,6 @@ Reset answers
 
 **Official documentation for further study:**
 
-* [React 19 – link component](https://react.dev/reference/react-dom/components/link?trk=article-ssr-frontend-pulse_little-text-block\&utm_source=chatgpt.com)
-* [React 19 – style component](https://react.dev/reference/react-dom/components/style?utm_source=chatgpt.com)
-* [React Suspense and stylesheet loading](https://react.dev/reference/react/Suspense?utm_source=chatgpt.com)
+- [React 19 – link component](https://react.dev/reference/react-dom/components/link?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com)
+- [React 19 – style component](https://react.dev/reference/react-dom/components/style?utm_source=chatgpt.com)
+- [React Suspense and stylesheet loading](https://react.dev/reference/react/Suspense?utm_source=chatgpt.com)

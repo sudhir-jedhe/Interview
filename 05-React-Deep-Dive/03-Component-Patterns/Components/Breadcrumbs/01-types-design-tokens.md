@@ -15,7 +15,7 @@ It includes:
 
 ```typescript
 // types/breadcrumbs.ts
-import React from 'react';
+import React from "react";
 
 export interface BreadcrumbItemData {
   label: React.ReactNode;
@@ -33,14 +33,13 @@ export interface BreadcrumbsProps extends React.HTMLAttributes<HTMLElement> {
   ariaLabel?: string;
   condensedMenu?: boolean;
 }
-
 ```
 
 ---
 
 ### 2. Collapsed Dropdown Menu & Core Breadcrumb Link
 
-```tsx
+```js
 // components/BreadcrumbLink.tsx
 import React, { forwardRef } from 'react';
 
@@ -133,7 +132,7 @@ BreadcrumbLink.displayName = 'BreadcrumbLink';
 
 An interactive dropdown rendered inside the ellipsis button to jump to truncated paths.
 
-```tsx
+```js
 // components/CondensedBreadcrumbMenu.tsx
 import React, { useState, useRef, useEffect } from 'react';
 
@@ -239,7 +238,7 @@ export const CondensedBreadcrumbMenu: React.FC<CondensedBreadcrumbMenuProps> = (
 
 ### 4. Master `Breadcrumbs` Component
 
-```tsx
+```js
 // components/Breadcrumbs.tsx
 import React, { useState, Children, isValidElement, cloneElement } from 'react';
 import { BreadcrumbsProps } from '../types/breadcrumbs';
@@ -369,7 +368,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 
 This helper takes current URL pathnames (e.g. `/projects/cloud-native/settings`) and constructs an accessible Breadcrumbs stack using router links.
 
-```tsx
+```js
 // adapters/ReactRouterBreadcrumbs.tsx
 import React, { forwardRef } from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -433,7 +432,7 @@ export const DynamicRouteBreadcrumbs: React.FC<{ pathname: string }> = ({ pathna
 
 ### 6. Interactive Demo Showcase (All Features)
 
-```tsx
+```js
 // App.tsx
 import React from 'react';
 import { Breadcrumbs } from './components/Breadcrumbs';

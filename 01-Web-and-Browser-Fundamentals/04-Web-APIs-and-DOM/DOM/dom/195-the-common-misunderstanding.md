@@ -12,7 +12,7 @@ Only Render What Is Visible
 
 React still renders:
 
-```jsx
+```js
 users.map((user) => <Row key={user.id} />);
 ```
 
@@ -35,4 +35,3 @@ React still creates:
 before diffing can even happen.
 
 ---
-

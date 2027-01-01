@@ -2,7 +2,7 @@ If you're referring to the common JavaScript interview problem **"Exclude Items"
 
 > Remove items from one array based on another array or a set of exclusion rules.
 
-***
+---
 
 # Problem 1: Exclude Items from Array
 
@@ -16,7 +16,7 @@ const exclude = [2, 4];
 > **Output:**
 
 ```js
-[1, 3, 5]
+[1, 3, 5];
 ```
 
 > **Solution:**
@@ -25,14 +25,10 @@ const exclude = [2, 4];
 function excludeItems(items, exclude) {
   const excludeSet = new Set(exclude);
 
-  return items.filter(
-    item => !excludeSet.has(item)
-  );
+  return items.filter((item) => !excludeSet.has(item));
 }
 
-console.log(
-  excludeItems([1, 2, 3, 4, 5], [2, 4])
-);
+console.log(excludeItems([1, 2, 3, 4, 5], [2, 4]));
 ```
 
 ### Complexity
@@ -44,10 +40,10 @@ Space: O(m)
 
 where:
 
-* n = items length
-* m = excluded items length
+- n = items length
+- m = excluded items length
 
-***
+---
 
 # Problem 2: Exclude Objects by ID
 
@@ -57,7 +53,7 @@ where:
 const users = [
   { id: 1, name: "John" },
   { id: 2, name: "Jane" },
-  { id: 3, name: "Bob" }
+  { id: 3, name: "Bob" },
 ];
 
 const excludedIds = [2];
@@ -68,8 +64,8 @@ const excludedIds = [2];
 ```js
 [
   { id: 1, name: "John" },
-  { id: 3, name: "Bob" }
-]
+  { id: 3, name: "Bob" },
+];
 ```
 
 > **Solution:**
@@ -78,13 +74,11 @@ const excludedIds = [2];
 function excludeUsers(users, ids) {
   const excludedSet = new Set(ids);
 
-  return users.filter(
-    user => !excludedSet.has(user.id)
-  );
+  return users.filter((user) => !excludedSet.has(user.id));
 }
 ```
 
-***
+---
 
 # Problem 3: Exclude Multiple Properties
 
@@ -101,20 +95,15 @@ const users = [
 Exclude:
 
 ```js
-[
-  { key: "role", value: "guest" }
-]
+[{ key: "role", value: "guest" }];
 ```
 
 > **Solution:**
 
 ```js
 function excludeItems(items, excludes) {
-  return items.filter(item =>
-    !excludes.some(
-      rule =>
-        item[rule.key] === rule.value
-    )
+  return items.filter(
+    (item) => !excludes.some((rule) => item[rule.key] === rule.value),
   );
 }
 ```
@@ -122,20 +111,17 @@ function excludeItems(items, excludes) {
 ### Usage
 
 ```js
-const result = excludeItems(
-  users,
-  [
-    {
-      key: "role",
-      value: "guest",
-    },
-  ]
-);
+const result = excludeItems(users, [
+  {
+    key: "role",
+    value: "guest",
+  },
+]);
 
 console.log(result);
 ```
 
-***
+---
 
 # Frontend Interview Version (Google Style)
 
@@ -146,57 +132,52 @@ const items = [
   {
     color: "red",
     type: "tv",
-    age: 18
+    age: 18,
   },
   {
     color: "silver",
     type: "phone",
-    age: 20
-  }
+    age: 20,
+  },
 ];
 
 const excludes = [
   {
     k: "color",
-    v: "silver"
+    v: "silver",
   },
   {
     k: "type",
-    v: "tv"
-  }
+    v: "tv",
+  },
 ];
 ```
 
 > **Output:**
 
 ```js
-[]
+[];
 ```
 
-***
+---
 
 > **Solution:**
 
 ```js
 function excludeItems(items, excludes) {
-  const excludeMap = excludes.reduce(
-    (acc, { k, v }) => {
-      if (!acc[k]) {
-        acc[k] = new Set();
-      }
+  const excludeMap = excludes.reduce((acc, { k, v }) => {
+    if (!acc[k]) {
+      acc[k] = new Set();
+    }
 
-      acc[k].add(v);
+    acc[k].add(v);
 
-      return acc;
-    },
-    {}
-  );
+    return acc;
+  }, {});
 
-  return items.filter(item => {
+  return items.filter((item) => {
     for (const key in excludeMap) {
-      if (
-        excludeMap[key].has(item[key])
-      ) {
+      if (excludeMap[key].has(item[key])) {
         return false;
       }
     }
@@ -206,7 +187,7 @@ function excludeItems(items, excludes) {
 }
 ```
 
-***
+---
 
 # Optimized Solution
 
@@ -230,7 +211,7 @@ build a lookup:
 Then each check becomes:
 
 ```js
-O(1)
+O(1);
 ```
 
 Resulting complexity:
@@ -242,29 +223,27 @@ Filter      : O(n)
 Total       : O(n + m)
 ```
 
-***
+---
 
 # React Example
 
-```tsx
+```js
 const filteredUsers = useMemo(() => {
   const excludedIds = new Set([2, 4]);
 
-  return users.filter(
-    user => !excludedIds.has(user.id)
-  );
+  return users.filter((user) => !excludedIds.has(user.id));
 }, [users]);
 ```
 
-***
+---
 
 ### Interview Follow-up
 
 For a Senior Frontend interview, explain:
 
-* Use `Set` for O(1) lookups instead of `Array.includes()`
-* Preprocess exclusion rules into a hash map
-* Complexity improves from roughly **O(n × m)** to **O(n + m)**
-* Suitable for search results, filters, permissions, and large datasets
+- Use `Set` for O(1) lookups instead of `Array.includes()`
+- Preprocess exclusion rules into a hash map
+- Complexity improves from roughly **O(n × m)** to **O(n + m)**
+- Suitable for search results, filters, permissions, and large datasets
 
 This "Exclude Items" question frequently appears in JavaScript machine coding and frontend interview rounds at companies like Google, Amazon, Walmart, and Microsoft.

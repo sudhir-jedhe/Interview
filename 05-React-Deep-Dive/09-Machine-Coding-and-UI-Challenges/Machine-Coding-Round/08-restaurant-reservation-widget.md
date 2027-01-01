@@ -37,7 +37,7 @@ npm install --save react-phone-number-input
 
 #### 3. Implement the Component
 
-```jsx
+```js
 import React, { useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -260,8 +260,8 @@ It includes state management for the multi-step dialog/modal, form validation, s
 
 ### React Component Implementation
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 // Main Reservation Widget Component
 export default function ReservationWidget() {
@@ -273,10 +273,10 @@ export default function ReservationWidget() {
   // Form State
   const [formData, setFormData] = useState({
     guests: 2,
-    date: new Date().toISOString().split('T')[0], // Default to today
-    time: '18:00',
-    name: '',
-    phone: '',
+    date: new Date().toISOString().split("T")[0], // Default to today
+    time: "18:00",
+    name: "",
+    phone: "",
   });
 
   // Errors State
@@ -288,16 +288,16 @@ export default function ReservationWidget() {
     setFormData((prev) => ({ ...prev, [name]: value }));
     // Clear field error on edit
     if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: '' }));
+      setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
 
   // Step 1 Validation
   const validateStep1 = () => {
     const newErrors = {};
-    if (!formData.date) newErrors.date = 'Please select a date.';
-    if (!formData.time) newErrors.time = 'Please select a time.';
-    if (formData.guests < 1) newErrors.guests = 'At least 1 guest required.';
+    if (!formData.date) newErrors.date = "Please select a date.";
+    if (!formData.time) newErrors.time = "Please select a time.";
+    if (formData.guests < 1) newErrors.guests = "At least 1 guest required.";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -305,11 +305,11 @@ export default function ReservationWidget() {
   // Step 2 Validation
   const validateStep2 = () => {
     const newErrors = {};
-    if (!formData.name.trim()) newErrors.name = 'Full name is required.';
+    if (!formData.name.trim()) newErrors.name = "Full name is required.";
     if (!formData.phone.trim()) {
-      newErrors.phone = 'Phone number is required.';
+      newErrors.phone = "Phone number is required.";
     } else if (!/^\+?[0-9\s-]{8,15}$/.test(formData.phone)) {
-      newErrors.phone = 'Please enter a valid phone number.';
+      newErrors.phone = "Please enter a valid phone number.";
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -341,15 +341,15 @@ export default function ReservationWidget() {
       */
 
       // Logging reservation details to console
-      console.log('Reservation Submitted Successfully:', formData);
+      console.log("Reservation Submitted Successfully:", formData);
 
       // Simulate API latency
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
       setIsConfirmed(true);
     } catch (error) {
-      console.error('Reservation Error:', error);
-      alert('Failed to book table. Please try again.');
+      console.error("Reservation Error:", error);
+      alert("Failed to book table. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -362,10 +362,10 @@ export default function ReservationWidget() {
     setIsConfirmed(false);
     setFormData({
       guests: 2,
-      date: new Date().toISOString().split('T')[0],
-      time: '18:00',
-      name: '',
-      phone: '',
+      date: new Date().toISOString().split("T")[0],
+      time: "18:00",
+      name: "",
+      phone: "",
     });
     setErrors({});
   };
@@ -388,7 +388,9 @@ export default function ReservationWidget() {
             {!isConfirmed ? (
               <>
                 <h2 style={styles.title}>
-                  {step === 1 ? 'Select Booking Details' : 'Contact Information'}
+                  {step === 1
+                    ? "Select Booking Details"
+                    : "Contact Information"}
                 </h2>
 
                 {/* Progress Bar */}
@@ -396,7 +398,7 @@ export default function ReservationWidget() {
                   <div
                     style={{
                       ...styles.progressBar,
-                      width: step === 1 ? '50%' : '100%',
+                      width: step === 1 ? "50%" : "100%",
                     }}
                   />
                 </div>
@@ -415,7 +417,9 @@ export default function ReservationWidget() {
                         onChange={handleChange}
                         style={styles.input}
                       />
-                      {errors.guests && <span style={styles.error}>{errors.guests}</span>}
+                      {errors.guests && (
+                        <span style={styles.error}>{errors.guests}</span>
+                      )}
                     </div>
 
                     <div style={styles.field}>
@@ -423,12 +427,14 @@ export default function ReservationWidget() {
                       <input
                         type="date"
                         name="date"
-                        min={new Date().toISOString().split('T')[0]}
+                        min={new Date().toISOString().split("T")[0]}
                         value={formData.date}
                         onChange={handleChange}
                         style={styles.input}
                       />
-                      {errors.date && <span style={styles.error}>{errors.date}</span>}
+                      {errors.date && (
+                        <span style={styles.error}>{errors.date}</span>
+                      )}
                     </div>
 
                     <div style={styles.field}>
@@ -440,7 +446,9 @@ export default function ReservationWidget() {
                         onChange={handleChange}
                         style={styles.input}
                       />
-                      {errors.time && <span style={styles.error}>{errors.time}</span>}
+                      {errors.time && (
+                        <span style={styles.error}>{errors.time}</span>
+                      )}
                     </div>
 
                     <button type="submit" style={styles.submitBtn}>
@@ -454,7 +462,7 @@ export default function ReservationWidget() {
                   <form onSubmit={handleSubmit} style={styles.form}>
                     <div style={styles.summaryBox}>
                       <p style={{ margin: 0 }}>
-                        <strong>Summary:</strong> {formData.guests} Guest(s) on{' '}
+                        <strong>Summary:</strong> {formData.guests} Guest(s) on{" "}
                         {formData.date} at {formData.time}
                       </p>
                     </div>
@@ -469,7 +477,9 @@ export default function ReservationWidget() {
                         onChange={handleChange}
                         style={styles.input}
                       />
-                      {errors.name && <span style={styles.error}>{errors.name}</span>}
+                      {errors.name && (
+                        <span style={styles.error}>{errors.name}</span>
+                      )}
                     </div>
 
                     <div style={styles.field}>
@@ -482,7 +492,9 @@ export default function ReservationWidget() {
                         onChange={handleChange}
                         style={styles.input}
                       />
-                      {errors.phone && <span style={styles.error}>{errors.phone}</span>}
+                      {errors.phone && (
+                        <span style={styles.error}>{errors.phone}</span>
+                      )}
                     </div>
 
                     <div style={styles.btnGroup}>
@@ -499,7 +511,7 @@ export default function ReservationWidget() {
                         style={styles.submitBtn}
                         disabled={isSubmitting}
                       >
-                        {isSubmitting ? 'Confirming...' : 'Confirm Reservation'}
+                        {isSubmitting ? "Confirming..." : "Confirm Reservation"}
                       </button>
                     </div>
                   </form>
@@ -511,9 +523,10 @@ export default function ReservationWidget() {
                 <div style={styles.successIcon}>✓</div>
                 <h2>Reservation Confirmed!</h2>
                 <p>
-                  Thank you, <strong>{formData.name}</strong>. We look forward to
-                  welcoming you on <strong>{formData.date}</strong> at{' '}
-                  <strong>{formData.time}</strong> for <strong>{formData.guests}</strong> guest(s).
+                  Thank you, <strong>{formData.name}</strong>. We look forward
+                  to welcoming you on <strong>{formData.date}</strong> at{" "}
+                  <strong>{formData.time}</strong> for{" "}
+                  <strong>{formData.guests}</strong> guest(s).
                 </p>
                 <button style={styles.submitBtn} onClick={handleClose}>
                   Done
@@ -530,134 +543,133 @@ export default function ReservationWidget() {
 // Inline CSS Styles
 const styles = {
   container: {
-    fontFamily: 'Arial, sans-serif',
-    padding: '20px',
+    fontFamily: "Arial, sans-serif",
+    padding: "20px",
   },
   openBtn: {
-    backgroundColor: '#e63946',
-    color: '#fff',
-    border: 'none',
-    padding: '12px 24px',
-    fontSize: '16px',
-    fontWeight: 'bold',
-    borderRadius: '6px',
-    cursor: 'pointer',
-    boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
+    backgroundColor: "#e63946",
+    color: "#fff",
+    border: "none",
+    padding: "12px 24px",
+    fontSize: "16px",
+    fontWeight: "bold",
+    borderRadius: "6px",
+    cursor: "pointer",
+    boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
   },
   overlay: {
-    position: 'fixed',
+    position: "fixed",
     top: 0,
     left: 0,
-    width: '100vw',
-    height: '100vh',
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    width: "100vw",
+    height: "100vh",
+    backgroundColor: "rgba(0,0,0,0.5)",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
     zIndex: 1000,
   },
   dialog: {
-    backgroundColor: '#fff',
-    padding: '30px',
-    borderRadius: '12px',
-    width: '100%',
-    maxWidth: '400px',
-    position: 'relative',
-    boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
+    backgroundColor: "#fff",
+    padding: "30px",
+    borderRadius: "12px",
+    width: "100%",
+    maxWidth: "400px",
+    position: "relative",
+    boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
   },
   closeBtn: {
-    position: 'absolute',
-    top: '12px',
-    right: '16px',
-    background: 'none',
-    border: 'none',
-    fontSize: '24px',
-    cursor: 'pointer',
-    color: '#888',
+    position: "absolute",
+    top: "12px",
+    right: "16px",
+    background: "none",
+    border: "none",
+    fontSize: "24px",
+    cursor: "pointer",
+    color: "#888",
   },
   title: {
     marginTop: 0,
-    marginBottom: '10px',
-    fontSize: '20px',
-    color: '#1d3557',
+    marginBottom: "10px",
+    fontSize: "20px",
+    color: "#1d3557",
   },
   progressContainer: {
-    width: '100%',
-    height: '4px',
-    backgroundColor: '#f1faee',
-    borderRadius: '2px',
-    marginBottom: '20px',
-    overflow: 'hidden',
+    width: "100%",
+    height: "4px",
+    backgroundColor: "#f1faee",
+    borderRadius: "2px",
+    marginBottom: "20px",
+    overflow: "hidden",
   },
   progressBar: {
-    height: '100%',
-    backgroundColor: '#457b9d',
-    transition: 'width 0.3s ease',
+    height: "100%",
+    backgroundColor: "#457b9d",
+    transition: "width 0.3s ease",
   },
   form: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '16px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "16px",
   },
   field: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '6px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
   },
   label: {
-    fontSize: '14px',
-    fontWeight: 'bold',
-    color: '#457b9d',
+    fontSize: "14px",
+    fontWeight: "bold",
+    color: "#457b9d",
   },
   input: {
-    padding: '10px',
-    border: '1px solid #ccc',
-    borderRadius: '6px',
-    fontSize: '14px',
+    padding: "10px",
+    border: "1px solid #ccc",
+    borderRadius: "6px",
+    fontSize: "14px",
   },
   error: {
-    color: '#e63946',
-    fontSize: '12px',
+    color: "#e63946",
+    fontSize: "12px",
   },
   summaryBox: {
-    backgroundColor: '#f1faee',
-    padding: '12px',
-    borderRadius: '6px',
-    borderLeft: '4px solid #457b9d',
-    fontSize: '14px',
+    backgroundColor: "#f1faee",
+    padding: "12px",
+    borderRadius: "6px",
+    borderLeft: "4px solid #457b9d",
+    fontSize: "14px",
   },
   btnGroup: {
-    display: 'flex',
-    gap: '10px',
+    display: "flex",
+    gap: "10px",
   },
   backBtn: {
-    padding: '10px 16px',
-    border: '1px solid #ccc',
-    backgroundColor: '#f8f9fa',
-    borderRadius: '6px',
-    cursor: 'pointer',
+    padding: "10px 16px",
+    border: "1px solid #ccc",
+    backgroundColor: "#f8f9fa",
+    borderRadius: "6px",
+    cursor: "pointer",
   },
   submitBtn: {
     flex: 1,
-    padding: '10px 16px',
-    backgroundColor: '#1d3557',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '6px',
-    cursor: 'pointer',
-    fontWeight: 'bold',
+    padding: "10px 16px",
+    backgroundColor: "#1d3557",
+    color: "#fff",
+    border: "none",
+    borderRadius: "6px",
+    cursor: "pointer",
+    fontWeight: "bold",
   },
   successView: {
-    textAlign: 'center',
-    padding: '10px 0',
+    textAlign: "center",
+    padding: "10px 0",
   },
   successIcon: {
-    fontSize: '48px',
-    color: '#2a9d8f',
-    marginBottom: '10px',
+    fontSize: "48px",
+    color: "#2a9d8f",
+    marginBottom: "10px",
   },
 };
-
 ```
 
 ---

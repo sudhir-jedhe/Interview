@@ -1,23 +1,23 @@
 # Which Console Logs Appear, and in What Order, When `Buggy` Throws During Render?
 
-```jsx
+```js
 class ErrorBoundary extends React.Component {
   state = { hasError: false };
   static getDerivedStateFromError(error) {
-    console.log('getDerivedStateFromError');
+    console.log("getDerivedStateFromError");
     return { hasError: true };
   }
   componentDidCatch(error, info) {
-    console.log('componentDidCatch');
+    console.log("componentDidCatch");
   }
   render() {
-    console.log('ErrorBoundary render, hasError =', this.state.hasError);
+    console.log("ErrorBoundary render, hasError =", this.state.hasError);
     return this.state.hasError ? <p>Fallback</p> : this.props.children;
   }
 }
 function Buggy() {
-  console.log('Buggy render');
-  throw new Error('boom');
+  console.log("Buggy render");
+  throw new Error("boom");
 }
 ```
 

@@ -1,14 +1,14 @@
 **1. Synchronous vs Asynchronous Functions**
 
-* **Synchronous:** Code executes line-by-line in sequential order. The next line is blocked until the current operation finishes (Blocking execution).
-* **Asynchronous:** Time-consuming operations (such as API calls, File I/O) run in the background. This keeps the main thread unblocked and allows subsequent code to execute immediately (Non-blocking execution).
+- **Synchronous:** Code executes line-by-line in sequential order. The next line is blocked until the current operation finishes (Blocking execution).
+- **Asynchronous:** Time-consuming operations (such as API calls, File I/O) run in the background. This keeps the main thread unblocked and allows subsequent code to execute immediately (Non-blocking execution).
 
 ---
 
 **2. Callback Functions in Asynchronous Operations**
 
-* **What is a Callback:** A function passed into another function as an argument, intended to be executed after a specific operation is completed.
-* **Usage:** Used in asynchronous operations like `setTimeout` or event listeners to process the result once the background task finishes.
+- **What is a Callback:** A function passed into another function as an argument, intended to be executed after a specific operation is completed.
+- **Usage:** Used in asynchronous operations like `setTimeout` or event listeners to process the result once the background task finishes.
 
 ---
 
@@ -33,85 +33,83 @@
 
 **4. Promise States**
 
-* **Pending:** Initial state (operation is ongoing).
-* **Fulfilled (Resolved):** Operation completed successfully with a resolved value.
-* **Rejected:** Operation failed with an error or reason.
+- **Pending:** Initial state (operation is ongoing).
+- **Fulfilled (Resolved):** Operation completed successfully with a resolved value.
+- **Rejected:** Operation failed with an error or reason.
 
 ---
 
 **5. Async/Await & Code Simplification**
 
-* **Async/Await:** Syntactic sugar built directly on top of Promises.
-* **Simplification:** Allows asynchronous code to be read and written like synchronous code. Replaces nested `.then()` chaining with direct `await` expressions and standardizes error handling using `try...catch` blocks.
+- **Async/Await:** Syntactic sugar built directly on top of Promises.
+- **Simplification:** Allows asynchronous code to be read and written like synchronous code. Replaces nested `.then()` chaining with direct `await` expressions and standardizes error handling using `try...catch` blocks.
 
 ---
 
 **6. Promise.all vs Promise.allSettled**
 
-* **`Promise.all`:** Waits for all input promises to fulfill. If **any single promise rejects**, the entire collection immediately rejects (Fail-fast behavior). Best used when all concurrent operations are mandatory for success.
-* **`Promise.allSettled`:** Waits for all promises to settle (whether fulfilled or rejected) and returns an array of objects reflecting the outcome (`{status: 'fulfilled'/'rejected', value/reason}`) for each promise.
+- **`Promise.all`:** Waits for all input promises to fulfill. If **any single promise rejects**, the entire collection immediately rejects (Fail-fast behavior). Best used when all concurrent operations are mandatory for success.
+- **`Promise.allSettled`:** Waits for all promises to settle (whether fulfilled or rejected) and returns an array of objects reflecting the outcome (`{status: 'fulfilled'/'rejected', value/reason}`) for each promise.
 
 ---
 
 **7. Microtask Queue**
 
-* The JavaScript Event Loop schedules tasks across two primary queues: the **Macrotask Queue** (e.g., `setTimeout`, `setInterval`) and the **Microtask Queue** (e.g., `Promise.then/catch`, `queueMicrotask`, `MutationObserver`).
-* **Priority:** As soon as the call stack empties, the Event Loop drains all pending **Microtasks** before processing any Macrotask.
+- The JavaScript Event Loop schedules tasks across two primary queues: the **Macrotask Queue** (e.g., `setTimeout`, `setInterval`) and the **Microtask Queue** (e.g., `Promise.then/catch`, `queueMicrotask`, `MutationObserver`).
+- **Priority:** As soon as the call stack empties, the Event Loop drains all pending **Microtasks** before processing any Macrotask.
 
 ---
 
 **8. Debouncing vs Throttling**
 
-* **Debouncing:** Delays function execution until a specified period of inactivity has elapsed. If triggered again before the timer expires, the timer resets (e.g., search autocomplete inputs).
-* **Throttling:** Limits the execution of a function to at most once per specified time interval, regardless of trigger frequency (e.g., window resizing, infinite scroll listeners).
+- **Debouncing:** Delays function execution until a specified period of inactivity has elapsed. If triggered again before the timer expires, the timer resets (e.g., search autocomplete inputs).
+- **Throttling:** Limits the execution of a function to at most once per specified time interval, regardless of trigger frequency (e.g., window resizing, infinite scroll listeners).
 
 ---
 
 **9. Error Handling in Asynchronous Operations**
 
-* **With Promises:** Appending a `.catch(error => ...)` block at the end of the chain.
-* **With Async/Await:** Wrapping asynchronous statements inside a standard `try { ... } catch (error) { ... }` block.
+- **With Promises:** Appending a `.catch(error => ...)` block at the end of the chain.
+- **With Async/Await:** Wrapping asynchronous statements inside a standard `try { ... } catch (error) { ... }` block.
 
 ---
 
 **10. Handling Async Data Loading in React**
 
-* **Native Hooks (`useEffect`):** Managing loading, error, and data states with `useState` inside a `useEffect` hook:
+- **Native Hooks (`useEffect`):** Managing loading, error, and data states with `useState` inside a `useEffect` hook:
 
-```jsx
+```js
 const [data, setData] = useState(null);
 const [loading, setLoading] = useState(true);
 const [error, setError] = useState(null);
 
 useEffect(() => {
   fetchData()
-    .then(res => setData(res))
-    .catch(err => setError(err))
+    .then((res) => setData(res))
+    .catch((err) => setError(err))
     .finally(() => setLoading(false));
 }, []);
-
 ```
 
-* **Modern Data-Fetching Libraries:** Production applications typically rely on dedicated server-state libraries like **TanStack Query (React Query)** or **SWR** for automated caching, background updates, and request deduplication.
+- **Modern Data-Fetching Libraries:** Production applications typically rely on dedicated server-state libraries like **TanStack Query (React Query)** or **SWR** for automated caching, background updates, and request deduplication.
 
 ---
 
 **11. Testing Asynchronous Code**
 
-* **Testing Libraries (Jest / Vitest):**
-* Using `async/await` directly in test suites:
+- **Testing Libraries (Jest / Vitest):**
+- Using `async/await` directly in test suites:
 
 ```javascript
-test('fetches data correctly', async () => {
+test("fetches data correctly", async () => {
   const data = await fetchData();
   expect(data).toBeDefined();
 });
-
 ```
 
-* Mocking asynchronous calls via `jest.mock()`, `jest.spyOn()`, or API mocking tools like MSW (Mock Service Worker).
+- Mocking asynchronous calls via `jest.mock()`, `jest.spyOn()`, or API mocking tools like MSW (Mock Service Worker).
 
-*********************
+---
 
 # **JavaScript Asynchronous Programming – Senior React Interview Review**
 
@@ -220,10 +218,10 @@ getUser((user) => {
 
 Problems:
 
-* Deep nesting.
-* Difficult error handling.
-* Difficult code maintenance.
-* Difficult testing.
+- Deep nesting.
+- Difficult error handling.
+- Difficult code maintenance.
+- Difficult testing.
 
 Promises and `async/await` provide cleaner ways to compose asynchronous operations.
 
@@ -289,11 +287,11 @@ async function getUser() {
 
 Important points:
 
-* An `async` function always returns a Promise.
-* `await` pauses the execution of the surrounding async function until the Promise settles.
-* It does not block the entire JavaScript thread.
-* Errors from awaited rejected Promises can be handled with `try/catch`.
-* An unhandled rejection can still occur if the caller does not handle the returned Promise.
+- An `async` function always returns a Promise.
+- `await` pauses the execution of the surrounding async function until the Promise settles.
+- It does not block the entire JavaScript thread.
+- Errors from awaited rejected Promises can be handled with `try/catch`.
+- An unhandled rejection can still occur if the caller does not handle the returned Promise.
 
 ## **5. Promise.all vs Promise.allSettled vs Promise.race vs Promise.any**
 
@@ -416,9 +414,9 @@ function debounce(callback, delay) {
 
 Use cases:
 
-* Search autocomplete.
-* Form validation.
-* Saving draft changes after typing.
+- Search autocomplete.
+- Form validation.
+- Saving draft changes after typing.
 
 ### **Throttle implementation**
 
@@ -439,9 +437,9 @@ function throttle(callback, delay) {
 
 Use cases:
 
-* Scroll handlers.
-* Resize handlers.
-* Frequent pointer movement.
+- Scroll handlers.
+- Resize handlers.
+- Frequent pointer movement.
 
 These are basic implementations. Production versions may also need trailing execution, leading execution and cancellation support.
 
@@ -479,11 +477,11 @@ async function loadUsers() {
 
 A senior developer should also understand that:
 
-* `finally()` runs after fulfillment or rejection.
-* Catching an error and not rethrowing it means the function may resolve instead of reject.
-* `fetch()` does not reject for HTTP 404 or 500 by itself.
-* `Promise.all()` rejection does not cancel other requests.
-* Cancellation needs explicit support, such as `AbortController`.
+- `finally()` runs after fulfillment or rejection.
+- Catching an error and not rethrowing it means the function may resolve instead of reject.
+- `fetch()` does not reject for HTTP 404 or 500 by itself.
+- `Promise.all()` rejection does not cancel other requests.
+- Cancellation needs explicit support, such as `AbortController`.
 
 ## **9. Asynchronous data loading in React**
 
@@ -491,10 +489,10 @@ Your original example is missing a few important protections.
 
 Potential issues:
 
-* No request cancellation.
-* No empty-state handling.
-* No protection from stale requests.
-* No Strict Mode development behavior explanation.
+- No request cancellation.
+- No empty-state handling.
+- No protection from stale requests.
+- No Strict Mode development behavior explanation.
 
 A stronger example:
 
@@ -585,12 +583,12 @@ For real API integration tests, MSW is useful because it intercepts network requ
 
 For React components, test:
 
-* Loading state.
-* Successful response.
-* Empty response.
-* API failure.
-* Request cancellation.
-* Component behavior when responses arrive out of order.
+- Loading state.
+- Successful response.
+- Empty response.
+- API failure.
+- Request cancellation.
+- Component behavior when responses arrive out of order.
 
 # **11. Senior-level interview scenarios**
 

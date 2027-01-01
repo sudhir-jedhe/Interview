@@ -18,8 +18,12 @@ To clarify where React Router v8 sits in the ecosystem:
 
 Modern React Router separates UI rendering from data fetching and mutations, preventing waterfall loading states.
 
-```tsx
-import { createBrowserRouter, RouterProvider, useLoaderData } from 'react-router';
+```js
+import {
+  createBrowserRouter,
+  RouterProvider,
+  useLoaderData,
+} from "react-router";
 
 // 1. Loader runs BEFORE rendering the component
 export async function loader({ params }) {
@@ -37,7 +41,7 @@ export default function UserProfile() {
 // 3. Router configuration
 const router = createBrowserRouter([
   {
-    path: 'users/:userId',
+    path: "users/:userId",
     element: <UserProfile />,
     loader: loader,
   },
@@ -46,7 +50,6 @@ const router = createBrowserRouter([
 export function App() {
   return <RouterProvider router={router} />;
 }
-
 ```
 
 ---
@@ -78,16 +81,15 @@ You can run React Router as a light SPA or as a full-stack framework with SSR su
 
 ```typescript
 // react-router.config.ts
-import type { Config } from '@react-router/dev/config';
+import type { Config } from "@react-router/dev/config";
 
 export default {
   // Configures SSR or static pre-rendering
   ssr: true,
   async prerender() {
-    return ['/', '/about', '/contact'];
+    return ["/", "/about", "/contact"];
   },
 } satisfies Config;
-
 ```
 
 ---
@@ -100,7 +102,7 @@ If you are upgrading an existing codebase from React Router v5 or v6:
 
 Before upgrading major versions, enable the future flags in your existing setup to catch deprecations incrementally:
 
-```tsx
+```js
 // In React Router v6/v7
 const router = createBrowserRouter(routes, {
   future: {
@@ -111,7 +113,6 @@ const router = createBrowserRouter(routes, {
     v7_skipActionErrorRevalidation: true,
   },
 });
-
 ```
 
 ### 2. Update Package Names
@@ -124,16 +125,16 @@ npm install react-router
 
 ```
 
-```tsx
+```js
 // ❌ Old
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 // ✅ Modern
-import { BrowserRouter, Routes, Route } from 'react-router';
-
+import { BrowserRouter, Routes, Route } from "react-router";
 ```
 
 ---
+
 Show how to build a complete CRUD form using React Router loader, action, and Form components.
 Here is a complete, working example demonstrating how to build a CRUD flow (Create, Read, Update, Delete) using React Router's `loader`, `action`, and `<Form>` components.
 
@@ -154,8 +155,16 @@ export interface Post {
 }
 
 let posts: Post[] = [
-  { id: '1', title: 'Getting Started with React Router', content: 'Loaders and actions simplify state management.' },
-  { id: '2', title: 'Why Progressive Enhancement Matters', content: 'Forms work natively even before JS hydrates.' },
+  {
+    id: "1",
+    title: "Getting Started with React Router",
+    content: "Loaders and actions simplify state management.",
+  },
+  {
+    id: "2",
+    title: "Why Progressive Enhancement Matters",
+    content: "Forms work natively even before JS hydrates.",
+  },
 ];
 
 export async function getPosts(): Promise<Post[]> {
@@ -168,17 +177,24 @@ export async function getPost(id: string): Promise<Post | null> {
   return posts.find((p) => p.id === id) || null;
 }
 
-export async function createPost(title: string, content: string): Promise<Post> {
+export async function createPost(
+  title: string,
+  content: string,
+): Promise<Post> {
   await new Promise((res) => setTimeout(res, 300));
   const newPost = { id: Date.now().toString(), title, content };
   posts.push(newPost);
   return newPost;
 }
 
-export async function updatePost(id: string, title: string, content: string): Promise<Post> {
+export async function updatePost(
+  id: string,
+  title: string,
+  content: string,
+): Promise<Post> {
   await new Promise((res) => setTimeout(res, 300));
   const post = posts.find((p) => p.id === id);
-  if (!post) throw new Error('Post not found');
+  if (!post) throw new Error("Post not found");
   post.title = title;
   post.content = content;
   return post;
@@ -188,7 +204,6 @@ export async function deletePost(id: string): Promise<void> {
   await new Promise((res) => setTimeout(res, 300));
   posts = posts.filter((p) => p.id !== id);
 }
-
 ```
 
 ---
@@ -197,7 +212,7 @@ export async function deletePost(id: string): Promise<void> {
 
 This route uses a `loader` to fetch posts and an `action` to handle deleting posts via an imperative `<Form>` submission:
 
-```tsx
+```js
 // src/routes/PostList.tsx
 import React from 'react';
 import { useLoaderData, Form, Link, redirect, useNavigation } from 'react-router';
@@ -275,7 +290,7 @@ export function PostList() {
 
 A unified form route component handles both **creation** (`/posts/new`) and **editing** (`/posts/:id/edit`):
 
-```tsx
+```js
 // src/routes/PostForm.tsx
 import React from 'react';
 import { useLoaderData, Form, redirect, useNavigation, useActionData, ActionFunctionArgs, LoaderFunctionArgs } from 'react-router';
@@ -387,32 +402,40 @@ export function PostForm() {
 
 Wire up the routes inside your application router config:
 
-```tsx
+```js
 // src/router.tsx
-import React from 'react';
-import { createBrowserRouter, RouterProvider, Navigate } from 'react-router';
-import { PostList, loader as postListLoader, action as postListAction } from './routes/PostList';
-import { PostForm, loader as postFormLoader, action as postFormAction } from './routes/PostForm';
+import React from "react";
+import { createBrowserRouter, RouterProvider, Navigate } from "react-router";
+import {
+  PostList,
+  loader as postListLoader,
+  action as postListAction,
+} from "./routes/PostList";
+import {
+  PostForm,
+  loader as postFormLoader,
+  action as postFormAction,
+} from "./routes/PostForm";
 
 const router = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: <Navigate to="/posts" replace />,
   },
   {
-    path: '/posts',
+    path: "/posts",
     element: <PostList />,
     loader: postListLoader,
     action: postListAction,
   },
   {
-    path: '/posts/new',
+    path: "/posts/new",
     element: <PostForm />,
     loader: postFormLoader,
     action: postFormAction,
   },
   {
-    path: '/posts/:id/edit',
+    path: "/posts/:id/edit",
     element: <PostForm />,
     loader: postFormLoader,
     action: postFormAction,
@@ -422,7 +445,6 @@ const router = createBrowserRouter([
 export function App() {
   return <RouterProvider router={router} />;
 }
-
 ```
 
 ---
@@ -469,15 +491,12 @@ Add the `reactRouter` plugin to your `vite.config.ts`. Place it **before** any o
 
 ```typescript
 // vite.config.ts
-import { defineConfig } from 'vite';
-import { reactRouter } from '@react-router/dev/vite';
+import { defineConfig } from "vite";
+import { reactRouter } from "@react-router/dev/vite";
 
 export default defineConfig({
-  plugins: [
-    reactRouter(),
-  ],
+  plugins: [reactRouter()],
 });
-
 ```
 
 ---
@@ -488,13 +507,12 @@ Create a `react-router.config.ts` file in your root directory to configure SSR m
 
 ```typescript
 // react-router.config.ts
-import type { Config } from '@react-router/dev/config';
+import type { Config } from "@react-router/dev/config";
 
 export default {
   // Enables Server-Side Rendering (SSR)
   ssr: true,
 } satisfies Config;
-
 ```
 
 ---
@@ -514,7 +532,6 @@ To enable automatic type generation for route loaders, actions, and params, upda
   },
   "include": ["app/**/*", ".react-router/types/**/*"]
 }
-
 ```
 
 ---
@@ -527,7 +544,7 @@ Create the core layout and entry files inside the `app/` directory.
 
 This acts as the main HTML shell:
 
-```tsx
+```js
 // app/root.tsx
 import {
   Links,
@@ -569,13 +586,12 @@ Create a `routes.ts` file inside `app/` to configure route definitions:
 
 ```typescript
 // app/routes.ts
-import { type RouteConfig, index, route } from '@react-router/dev/routes';
+import { type RouteConfig, index, route } from "@react-router/dev/routes";
 
 export default [
-  index('routes/home.tsx'),
-  route('users/:userId', 'routes/user.tsx'),
+  index("routes/home.tsx"),
+  route("users/:userId", "routes/user.tsx"),
 ] satisfies RouteConfig;
-
 ```
 
 ---
@@ -586,7 +602,7 @@ Now create the individual route files. Notice how `Route.LoaderArgs` and `Route.
 
 ### Home Route (`app/routes/home.tsx`)
 
-```tsx
+```js
 // app/routes/home.tsx
 import { Link } from 'react-router';
 import type { Route } from './+types/home';
@@ -608,14 +624,14 @@ export default function Home() {
 
 ### Typed User Route (`app/routes/user.tsx`)
 
-```tsx
+```js
 // app/routes/user.tsx
 import type { Route } from './+types/user';
 
 // Fully typed loader: params.userId is strongly typed as string
 export async function loader({ params }: Route.LoaderArgs) {
   const { userId } = params;
-  
+
   // Simulate server-side database call
   const user = { id: userId, name: `User #${userId}`, role: 'Admin' };
   return { user };
@@ -652,7 +668,6 @@ Update your build and dev scripts to run type generation and the SSR server:
     "typecheck": "react-router typegen && tsc"
   }
 }
-
 ```
 
 ---
@@ -698,7 +713,7 @@ In this example, user profile details are critical (awaited), while activity log
 
 ### The Route File (`app/routes/user.tsx`)
 
-```tsx
+```js
 import { Suspense } from 'react';
 import { Await } from 'react-router';
 import type { Route } from './+types/user';
@@ -739,7 +754,7 @@ export default function UserDashboard({ loaderData }: Route.ComponentProps) {
   return (
     <div style={{ padding: '24px', fontFamily: 'sans-serif', maxWidth: '600px' }}>
       <h1>User Profile</h1>
-      
+
       {/* 1. Critical UI renders immediately during initial SSR HTML flush */}
       <div style={{ background: '#f1f5f9', padding: '16px', borderRadius: '8px' }}>
         <p><strong>Name:</strong> {user.name}</p>
@@ -818,9 +833,9 @@ In React Router, route-level errors (such as `404 Not Found`, throws inside load
 
 When an error occurs during a route lifecycle:
 
-* **Route Responses (e.g. `throw new Response(...)` or `throw redirect(...)`):** Caught as structured route error responses.
-* **JavaScript Errors (`throw new Error(...)` or syntax/runtime bugs):** Caught as standard thrown errors.
-* **Bubble Up Behavior:** If a route does not define its own `ErrorBoundary`, the error bubbles up the route tree until it hits a parent or root `ErrorBoundary`.
+- **Route Responses (e.g. `throw new Response(...)` or `throw redirect(...)`):** Caught as structured route error responses.
+- **JavaScript Errors (`throw new Error(...)` or syntax/runtime bugs):** Caught as standard thrown errors.
+- **Bubble Up Behavior:** If a route does not define its own `ErrorBoundary`, the error bubbles up the route tree until it hits a parent or root `ErrorBoundary`.
 
 ---
 
@@ -830,7 +845,7 @@ Here is a complete setup showing a route loader throwing a `404 Response`, an ac
 
 ### Route Module (`app/routes/user.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import {
   useLoaderData,
@@ -926,7 +941,7 @@ export function ErrorBoundary() {
 
 Adding an `ErrorBoundary` at the root layout guarantees a graceful fallback if a route without its own boundary throws an error or if an invalid URL is entered:
 
-```tsx
+```js
 // app/root.tsx
 import {
   isRouteErrorResponse,
@@ -1005,9 +1020,9 @@ When navigating between routes or submitting forms, React Router marks transitio
 
 The `useNavigation()` hook provides real-time access to the application's global navigation state (`'idle'`, `'loading'`, or `'submitting'`). This is ideal for top-level progress bars or layout-level loaders.
 
-```tsx
+```js
 // app/root.tsx
-import React from 'react';
+import React from "react";
 import {
   Outlet,
   NavLink,
@@ -1016,13 +1031,13 @@ import {
   Meta,
   Scripts,
   ScrollRestoration,
-} from 'react-router';
+} from "react-router";
 
 export default function Root() {
   const navigation = useNavigation();
-  
+
   // navigation.state will be 'loading' when a loader is running for the next route
-  const isNavigating = navigation.state === 'loading';
+  const isNavigating = navigation.state === "loading";
 
   return (
     <html lang="en">
@@ -1030,14 +1045,14 @@ export default function Root() {
         <Meta />
         <Links />
       </head>
-      <body style={{ fontFamily: 'system-ui, sans-serif', margin: 0 }}>
+      <body style={{ fontFamily: "system-ui, sans-serif", margin: 0 }}>
         {/* Top Progress Bar */}
         <div
           style={{
-            height: '4px',
-            width: '100%',
-            backgroundColor: 'transparent',
-            position: 'fixed',
+            height: "4px",
+            width: "100%",
+            backgroundColor: "transparent",
+            position: "fixed",
             top: 0,
             left: 0,
             zIndex: 9999,
@@ -1045,27 +1060,51 @@ export default function Root() {
         >
           <div
             style={{
-              height: '100%',
-              backgroundColor: '#4f46e5',
-              width: isNavigating ? '70%' : '0%',
-              transition: isNavigating ? 'width 1s ease-in-out' : 'width 0.2s ease',
+              height: "100%",
+              backgroundColor: "#4f46e5",
+              width: isNavigating ? "70%" : "0%",
+              transition: isNavigating
+                ? "width 1s ease-in-out"
+                : "width 0.2s ease",
             }}
           />
         </div>
 
-        <nav style={{ padding: '16px', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', display: 'flex', gap: '16px' }}>
-          <NavLink to="/" style={({ isActive }) => ({ color: isActive ? '#4f46e5' : '#0f172a', fontWeight: 'bold' })}>
+        <nav
+          style={{
+            padding: "16px",
+            background: "#f8fafc",
+            borderBottom: "1px solid #e2e8f0",
+            display: "flex",
+            gap: "16px",
+          }}
+        >
+          <NavLink
+            to="/"
+            style={({ isActive }) => ({
+              color: isActive ? "#4f46e5" : "#0f172a",
+              fontWeight: "bold",
+            })}
+          >
             Home
           </NavLink>
-          <NavLink to="/dashboard" style={({ isActive }) => ({ color: isActive ? '#4f46e5' : '#0f172a', fontWeight: 'bold' })}>
+          <NavLink
+            to="/dashboard"
+            style={({ isActive }) => ({
+              color: isActive ? "#4f46e5" : "#0f172a",
+              fontWeight: "bold",
+            })}
+          >
             Dashboard (Slow Loader)
           </NavLink>
         </nav>
 
-        <main style={{ padding: '24px' }}>
+        <main style={{ padding: "24px" }}>
           {/* Optional inline spinner when loading */}
           {isNavigating && (
-            <p style={{ color: '#64748b', fontSize: '14px' }}>Loading content...</p>
+            <p style={{ color: "#64748b", fontSize: "14px" }}>
+              Loading content...
+            </p>
           )}
           <Outlet />
         </main>
@@ -1076,7 +1115,6 @@ export default function Root() {
     </html>
   );
 }
-
 ```
 
 ---
@@ -1087,7 +1125,7 @@ If you want to scope a pending state to a specific button, inline component, or 
 
 Here is an example using `useFetcher` to handle an inline form update (like toggling a status or upvoting) with instant pending indicators:
 
-```tsx
+```js
 // app/routes/todos.tsx
 import React from 'react';
 import { useLoaderData, useFetcher } from 'react-router';
@@ -1112,7 +1150,7 @@ export async function loader() {
 export async function action({ request }: { request: Request }) {
   const formData = await request.formData();
   const id = formData.get('id');
-  
+
   // Simulate network latency
   await new Promise((res) => setTimeout(res, 1000));
   return { success: true, id };
@@ -1183,7 +1221,7 @@ function TodoItem({ todo }: { todo: Todo }) {
 ## Key Concepts of React 19 & React Router Transitions
 
 1. **Non-Blocking UI:** React 19 transitions mark state updates and route navigations as non-urgent when necessary, allowing current user interactions (like typing in an unrelated input) to remain responsive while heavy loaders process in the background.
-2. **`navigation.location` vs `navigation.state`:** When `navigation.state === 'loading'`, you can inspect `navigation.location.pathname` to know *where* the user is navigating, enabling targeted loading indicators (e.g., highlighting the specific sidebar link being clicked).
+2. **`navigation.location` vs `navigation.state`:** When `navigation.state === 'loading'`, you can inspect `navigation.location.pathname` to know _where_ the user is navigating, enabling targeted loading indicators (e.g., highlighting the specific sidebar link being clicked).
 3. **`useFetcher` Isolation:** Unlike global navigation, `useFetcher()` allows multiple background mutations or data loads to occur concurrently across different components without conflicting or triggering full-page router transitions.
 
 Show how to implement protected routes and authentication guards using React Router loaders.
@@ -1202,7 +1240,7 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  role: 'admin' | 'user';
+  role: "admin" | "user";
 }
 
 // Simulated session token storage
@@ -1215,10 +1253,10 @@ export const authService = {
   login: async (email: string): Promise<User> => {
     await new Promise((res) => setTimeout(res, 300));
     currentUser = {
-      id: '101',
-      name: 'Alex Johnson',
+      id: "101",
+      name: "Alex Johnson",
       email,
-      role: 'admin',
+      role: "admin",
     };
     return currentUser;
   },
@@ -1232,14 +1270,17 @@ export const authService = {
 /**
  * Reusable Auth Guard Helper for Route Loaders
  */
-export function requireAuth(request: Request, allowedRoles?: ('admin' | 'user')[]) {
+export function requireAuth(
+  request: Request,
+  allowedRoles?: ("admin" | "user")[],
+) {
   const url = new URL(request.url);
 
   // 1. Check if user is authenticated
   if (!authService.isAuthenticated()) {
     // Preserve requested URL so user can be sent back after login
-    const searchParams = new URLSearchParams([['redirectTo', url.pathname]]);
-    
+    const searchParams = new URLSearchParams([["redirectTo", url.pathname]]);
+
     // Throwing redirect() halts loader execution immediately
     throw new Response(null, {
       status: 302,
@@ -1251,12 +1292,11 @@ export function requireAuth(request: Request, allowedRoles?: ('admin' | 'user')[
 
   // 2. Optional Role-Based Authorization Guard
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    throw new Response('Forbidden: Insufficient privileges', { status: 403 });
+    throw new Response("Forbidden: Insufficient privileges", { status: 403 });
   }
 
   return user;
 }
-
 ```
 
 ---
@@ -1267,7 +1307,7 @@ export function requireAuth(request: Request, allowedRoles?: ('admin' | 'user')[
 
 Handles authentication and redirects users back to the page they originally tried to visit:
 
-```tsx
+```js
 // src/routes/Login.tsx
 import React from 'react';
 import { Form, redirect, useSearchParams, useNavigation, ActionFunctionArgs } from 'react-router';
@@ -1311,7 +1351,7 @@ export function LoginRoute() {
             style={{ width: '100%', padding: '8px', marginTop: '4px' }}
           />
         </label>
-        
+
         <button
           type="submit"
           disabled={navigation.state === 'submitting'}
@@ -1330,7 +1370,7 @@ export function LoginRoute() {
 
 Guarded by `requireAuth()`. Unauthenticated visitors are intercepted before rendering:
 
-```tsx
+```js
 // src/routes/Dashboard.tsx
 import React from 'react';
 import { useLoaderData, Form, redirect, LoaderFunctionArgs } from 'react-router';
@@ -1372,7 +1412,7 @@ export function DashboardRoute() {
 
 Demonstrates role authorization guards:
 
-```tsx
+```js
 // src/routes/Admin.tsx
 import React from 'react';
 import { useLoaderData, LoaderFunctionArgs } from 'react-router';
@@ -1403,7 +1443,7 @@ export function AdminRoute() {
 
 You can protect individual routes or apply a global guard to an entire group of routes using a **Layout Route**:
 
-```tsx
+```js
 // src/router.tsx
 import React from 'react';
 import { createBrowserRouter, RouterProvider, Outlet, redirect } from 'react-router';
@@ -1429,7 +1469,7 @@ const router = createBrowserRouter([
     element: <LoginRoute />,
     action: loginAction,
   },
-  
+
   // Option A: Parent Layout Guard (Protects all child routes)
   {
     element: <ProtectedLayout />,
@@ -1462,6 +1502,6 @@ export function App() {
 
 | Aspect                   | Traditional Wrapper Component (`<RequireAuth>`)                    | React Router Loader Guard (`requireAuth()`)                               |
 | ------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| **Execution Timing**     | Runs *after* JavaScript loads and React renders layout components. | Runs *before* route rendering begins or HTML is flushed in SSR.           |
+| **Execution Timing**     | Runs _after_ JavaScript loads and React renders layout components. | Runs _before_ route rendering begins or HTML is flushed in SSR.           |
 | **Data Fetching Safety** | Sensitive API loaders run before auth check occurs on client.      | Unauthenticated requests are aborted before loaders fetch sensitive data. |
 | **Waterfall Prevention** | Causes visual layout flashes (redirects after component mount).    | Zero UI flashing; clean, instant 302 HTTP redirects.                      |

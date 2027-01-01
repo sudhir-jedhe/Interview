@@ -1,6 +1,6 @@
 For a **Frontend System Design interview**, **Autocomplete Search + LRU Cache** is one of the most common React design questions.
 
-***
+---
 
 # Problem Statement
 
@@ -27,7 +27,7 @@ Requirements:
 
 This is where **LRU (Least Recently Used) Cache** comes in.
 
-***
+---
 
 # Architecture
 
@@ -58,7 +58,7 @@ Results      │
         Store in Cache
 ```
 
-***
+---
 
 # Step 1: LRU Cache Implementation
 
@@ -123,30 +123,25 @@ export class LRUCache<K, V> {
 }
 ```
 
-***
+---
 
 # Step 2: Create Singleton Cache
 
 ```ts
 import { LRUCache } from "./LRUCache";
 
-export const searchCache =
-  new LRUCache<string, any[]>(20);
+export const searchCache = new LRUCache<string, any[]>(20);
 ```
 
-***
+---
 
 # Step 3: Debounce Hook
 
 ```ts
 import { useEffect, useState } from "react";
 
-export function useDebounce<T>(
-  value: T,
-  delay = 500
-) {
-  const [debounced, setDebounced] =
-    useState(value);
+export function useDebounce<T>(value: T, delay = 500) {
+  const [debounced, setDebounced] = useState(value);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -160,44 +155,36 @@ export function useDebounce<T>(
 }
 ```
 
-***
+---
 
 # Step 4: API Layer
 
 ```ts
-export async function searchUsers(
-  query: string
-) {
-  const response = await fetch(
-    `/api/users?search=${query}`
-  );
+export async function searchUsers(query: string) {
+  const response = await fetch(`/api/users?search=${query}`);
 
   return response.json();
 }
 ```
 
-***
+---
 
 # Step 5: Autocomplete Component
 
-```tsx
+```js
 import { useEffect, useState } from "react";
 import { searchCache } from "./cache";
 import { useDebounce } from "./useDebounce";
 import { searchUsers } from "./api";
 
 function AutoComplete() {
-  const [query, setQuery] =
-    useState("");
+  const [query, setQuery] = useState("");
 
-  const [results, setResults] =
-    useState([]);
+  const [results, setResults] = useState([]);
 
-  const [loading, setLoading] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const debouncedQuery =
-    useDebounce(query, 500);
+  const debouncedQuery = useDebounce(query, 500);
 
   useEffect(() => {
     if (!debouncedQuery.trim()) {
@@ -209,16 +196,10 @@ function AutoComplete() {
       /*
        * CACHE HIT
        */
-      const cached =
-        searchCache.get(
-          debouncedQuery
-        );
+      const cached = searchCache.get(debouncedQuery);
 
       if (cached) {
-        console.log(
-          "CACHE HIT:",
-          debouncedQuery
-        );
+        console.log("CACHE HIT:", debouncedQuery);
 
         setResults(cached);
         return;
@@ -227,23 +208,14 @@ function AutoComplete() {
       /*
        * API CALL
        */
-      console.log(
-        "CACHE MISS:",
-        debouncedQuery
-      );
+      console.log("CACHE MISS:", debouncedQuery);
 
       setLoading(true);
 
       try {
-        const data =
-          await searchUsers(
-            debouncedQuery
-          );
+        const data = await searchUsers(debouncedQuery);
 
-        searchCache.set(
-          debouncedQuery,
-          data
-        );
+        searchCache.set(debouncedQuery, data);
 
         setResults(data);
       } finally {
@@ -259,20 +231,14 @@ function AutoComplete() {
       <input
         placeholder="Search..."
         value={query}
-        onChange={(e) =>
-          setQuery(e.target.value)
-        }
+        onChange={(e) => setQuery(e.target.value)}
       />
 
-      {loading && (
-        <p>Loading...</p>
-      )}
+      {loading && <p>Loading...</p>}
 
       <ul>
         {results.map((item) => (
-          <li key={item.id}>
-            {item.name}
-          </li>
+          <li key={item.id}>{item.name}</li>
         ))}
       </ul>
     </div>
@@ -282,7 +248,7 @@ function AutoComplete() {
 export default AutoComplete;
 ```
 
-***
+---
 
 # Production Improvements
 
@@ -300,11 +266,10 @@ Invalidate entries after 5 minutes.
 Check:
 
 ```ts
-Date.now() - timestamp >
-5 * 60 * 1000
+Date.now() - timestamp > 5 * 60 * 1000;
 ```
 
-***
+---
 
 ## 2. Request Deduplication
 
@@ -320,23 +285,21 @@ react
 making 4 calls.
 
 ```ts
-const pendingRequests =
- new Map();
+const pendingRequests = new Map();
 ```
 
 ```ts
 if (pendingRequests.has(query)) {
-   return pendingRequests.get(query);
+  return pendingRequests.get(query);
 }
 ```
 
-***
+---
 
 ## 3. Abort Previous Request
 
 ```ts
-const controller =
- new AbortController();
+const controller = new AbortController();
 ```
 
 ```ts
@@ -347,7 +310,7 @@ return () => {
 
 Prevents race conditions.
 
-***
+---
 
 ## 4. Prefetch Next Queries
 
@@ -367,7 +330,7 @@ react hooks
 
 and store them.
 
-***
+---
 
 # Interview Discussion Points
 
@@ -375,23 +338,23 @@ When asked **"How would you design Google-style autocomplete?"**, mention:
 
 ### Performance
 
-* Debouncing
-* LRU Cache
-* Virtualised list (`react-window`)
-* Memoization
+- Debouncing
+- LRU Cache
+- Virtualised list (`react-window`)
+- Memoization
 
 ### Network
 
-* Request deduplication
-* Cancellation (`AbortController`)
-* Retry mechanism
+- Request deduplication
+- Cancellation (`AbortController`)
+- Retry mechanism
 
 ### UX
 
-* Keyboard navigation
-* Highlight matched text
-* Loading state
-* Empty state
+- Keyboard navigation
+- Highlight matched text
+- Loading state
+- Empty state
 
 ### Accessibility
 

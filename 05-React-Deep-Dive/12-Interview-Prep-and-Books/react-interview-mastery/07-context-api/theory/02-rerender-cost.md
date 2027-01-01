@@ -2,7 +2,7 @@
 
 This is the detail interviewers probe hardest. **Every component that calls `useContext(SomeContext)` re-renders whenever the `value` prop passed to `SomeContext.Provider` changes** — React compares the new value to the old one with `Object.is`, and if they differ, all consumers re-render, full stop. It does not matter if the consumer only destructures one field out of a larger object.
 
-```jsx
+```js
 const AppContext = createContext();
 
 function AppProvider({ children }) {
@@ -19,10 +19,10 @@ function AppProvider({ children }) {
 
 Two compounding problems here: first, `value` is a brand-new object literal on every render of `AppProvider`, so it fails the `Object.is` check even when nothing meaningful changed (fix with `useMemo`). Second, even with memoization, if `notifications` updates, every consumer re-renders — including ones that only care about `user` — because Context doesn't do selective/fine-grained subscriptions like some external libraries do.
 
-```jsx
+```js
 const value = useMemo(
   () => ({ user, setUser, notifications, setNotifications }),
-  [user, notifications]
+  [user, notifications],
 );
 ```
 

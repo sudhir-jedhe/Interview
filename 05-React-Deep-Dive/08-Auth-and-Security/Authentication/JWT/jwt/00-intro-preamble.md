@@ -13,7 +13,7 @@ Here are the most frequently asked JWT interview questions, categorized by diffi
 - **Answer:** A JWT is a compact, URL-safe means of representing claims to be transferred between two parties. It consists of three parts separated by dots (`.`):
 
 1. **Header:** Contains the token type (JWT) and the signing algorithm being used (e.g., `HS256` or `RS256`).
-2. **Payload:** Contains the *claims* (statements about an entity, such as user ID, role, and expiration timestamp like `exp`).
+2. **Payload:** Contains the _claims_ (statements about an entity, such as user ID, role, and expiration timestamp like `exp`).
 3. **Signature:** Created by combining the encoded header, encoded payload, and a secret/private key using the algorithm specified in the header. It guarantees that the token has not been tampered with.
 
 #### Q: How does stateless authentication with JWT work?
@@ -38,10 +38,10 @@ Here are the most frequently asked JWT interview questions, categorized by diffi
 #### Q: What is the difference between Symmetric (HS256) and Asymmetric (RS256) signing algorithms?
 
 - **HS256 (HMAC with SHA-256):** Uses a **single shared secret key** to both sign and verify the token.
-- *Risk:* If you have microservices that need to verify tokens, every service must possess the secret key, increasing the surface area for exposure.
+- _Risk:_ If you have microservices that need to verify tokens, every service must possess the secret key, increasing the surface area for exposure.
 
-- **RS256 (RSA with SHA-256):** Uses an **asymmetric key pair**. A private key is used by the auth server to *sign* the token, and a public key is distributed to other services or clients to *verify* the token.
-- *Benefit:* Even if a resource server is compromised, attackers cannot forge new tokens because they don't have the private key.
+- **RS256 (RSA with SHA-256):** Uses an **asymmetric key pair**. A private key is used by the auth server to _sign_ the token, and a public key is distributed to other services or clients to _verify_ the token.
+- _Benefit:_ Even if a resource server is compromised, attackers cannot forge new tokens because they don't have the private key.
 
 ---
 
@@ -451,7 +451,7 @@ const validateTokenVersion = async (req, res, next) => {
 > **The Problem:** The React app needs to extract user metadata (roles, IDs) immediately on page load without making an extra `/me` network request.
 > **Solution:** Decode the token safely on the frontend using a lightweight library like `jwt-decode`.
 
-```jsx
+```js
 import { jwtDecode } from "jwt-decode";
 import { createContext, useContext, useState, useEffect } from "react";
 
@@ -781,7 +781,7 @@ export default api;
 
 #### 2. Protected Route Component (`components/ProtectedRoute.jsx`)
 
-```jsx
+```js
 import { Navigate, Outlet } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 import { setAccessToken } from "../api/axios";
@@ -817,7 +817,7 @@ export default ProtectedRoute;
 
 #### 3. Application Router (`App.jsx`)
 
-```jsx
+```js
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
@@ -944,7 +944,7 @@ app.listen(5000, () => console.log("Session backend running on port 5000"));
 
 #### 2. React Frontend (Session-Based Client)
 
-```jsx
+```js
 import axios from "axios";
 
 // Configure axios to always send and receive cookies automatically
@@ -1027,7 +1027,7 @@ app.listen(4000, () => console.log("Token backend running on port 4000"));
 
 #### 2. React Frontend (Token-Based Client with Header Injection)
 
-```jsx
+```js
 import axios from "axios";
 
 const api = axios.create({
@@ -1219,17 +1219,17 @@ Here is a crisp, interview-ready code review of your **`jwt.md`** guide. The arc
 ### **1. Subtle Bugs & Security Issues to Fix in `jwt.md`**
 
 - **Refresh endpoint returns `403` vs `401` inconsistency:**
-In Part 2 (`api/axios.js`), your interceptor catches `401` in the first example and `403` in the RBAC example (`if (error.response?.status === 403 && !originalRequest._retry)`).
+  In Part 2 (`api/axios.js`), your interceptor catches `401` in the first example and `403` in the RBAC example (`if (error.response?.status === 403 && !originalRequest._retry)`).
 - **Why it matters:** If a regular user hits an admin route and gets `403 Forbidden` (insufficient role), retrying `/auth/refresh` will waste a network call and loop into an unwanted failure. Use **`401 Unauthorized`** strictly for missing/expired tokens and **`403 Forbidden`** strictly for insufficient permissions (`checkRole`).
 
 - **Concurrent refresh queue omits `withCredentials: true` and uses `api.get`:**
-In Scenario 4, the refresh call uses `api.get("/auth/refresh")` on the *same* Axios instance that has the interceptor attached—so if `/auth/refresh` returns `401`, it can re-enter the interceptor and deadlock the queue. Always call a **separate** plain `axios.get(...)` instance (with `withCredentials: true`) or explicitly exclude `/auth/refresh` inside the interceptor.
+  In Scenario 4, the refresh call uses `api.get("/auth/refresh")` on the _same_ Axios instance that has the interceptor attached—so if `/auth/refresh` returns `401`, it can re-enter the interceptor and deadlock the queue. Always call a **separate** plain `axios.get(...)` instance (with `withCredentials: true`) or explicitly exclude `/auth/refresh` inside the interceptor.
 - **`ProtectedRoute` reads `localStorage` even though the dual-token flow moved to memory:**
-In `ProtectedRoute.jsx` and Scenario 9 (`AuthContext`), reading `localStorage.getItem("accessToken")` re-introduces **XSS token theft**. Either keep the access token strictly in memory (and call `/auth/refresh` once on app boot to restore the session) or store it in an `HttpOnly` cookie.
+  In `ProtectedRoute.jsx` and Scenario 9 (`AuthContext`), reading `localStorage.getItem("accessToken")` re-introduces **XSS token theft**. Either keep the access token strictly in memory (and call `/auth/refresh` once on app boot to restore the session) or store it in an `HttpOnly` cookie.
 - **Client-side `jwtDecode` is for UI convenience only—not security:**
-Anyone can tamper with a token in DevTools to pass `ProtectedRoute` on the frontend. Real authorization must remain enforced on every backend route via `verifyJWT` and `checkRole`.
+  Anyone can tamper with a token in DevTools to pass `ProtectedRoute` on the frontend. Real authorization must remain enforced on every backend route via `verifyJWT` and `checkRole`.
 - **Redis `KEYS sess:*` blocks Redis in production (Session Scenario 1):**
-In the admin revocation example, `redisClient.keys('sess:*')` is $O(N)$ and blocks the single-threaded Redis server under load. Use **`SCAN`** or maintain a per-user Redis Set (`user_sessions:<userId>`) of active session IDs for $O(1)$ lookup and deletion.
+  In the admin revocation example, `redisClient.keys('sess:*')` is $O(N)$ and blocks the single-threaded Redis server under load. Use **`SCAN`** or maintain a per-user Redis Set (`user_sessions:<userId>`) of active session IDs for $O(1)$ lookup and deletion.
 - **Unrotated refresh token & missing `token` expiry check on Scenario 10 (`jti`):**
 - In `exports.refresh`, you issue a new `accessToken` but reuse the same `refreshToken`. For true **refresh token rotation**, issue a new `refreshToken`, save it (or hash it) in the DB, and overwrite the cookie—plus detect reuse if an old token is presented again.
 - In Scenario 10, if `ttl <= 0`, `client.setEx` throws an error; guard with `if (ttl > 0)`.
@@ -1238,17 +1238,17 @@ In the admin revocation example, `redisClient.keys('sess:*')` is $O(N)$ and bloc
 
 ### **2. High-Signal Interview Questions Drawn from `jwt.md`**
 
-- **Q1: In your `refreshToken` controller, why should you store a *hash* of the refresh token (or a token family ID) in the DB instead of the raw JWT?**
-- *Answer:* If your database is leaked or read via an injection flaw, raw refresh tokens let an attacker immediately impersonate every active user. Hashing them (e.g., SHA-256) mitigates database-dump replay.
+- **Q1: In your `refreshToken` controller, why should you store a _hash_ of the refresh token (or a token family ID) in the DB instead of the raw JWT?**
+- _Answer:_ If your database is leaked or read via an injection flaw, raw refresh tokens let an attacker immediately impersonate every active user. Hashing them (e.g., SHA-256) mitigates database-dump replay.
 
 - **Q2: If you switch from `localStorage` to `HttpOnly; SameSite=Strict` cookies for the refresh token, do you still need CSRF protection?**
-- *Answer:* `SameSite=Strict` blocks most cross-site POST/GET cookie attachment in modern browsers, though older clients and same-site subdomain attacks remain edge cases. Adding a CSRF token header (double-submit cookie) or checking the `Origin` header provides defense-in-depth for state-changing requests.
+- _Answer:_ `SameSite=Strict` blocks most cross-site POST/GET cookie attachment in modern browsers, though older clients and same-site subdomain attacks remain edge cases. Adding a CSRF token header (double-submit cookie) or checking the `Origin` header provides defense-in-depth for state-changing requests.
 
 - **Q3: In Scenario 5 (`verifyWithSecretRotation`), what happens if you forget to specify `algorithms: ["HS256"]`?**
-- *Answer:* Explicitly pinning `algorithms` ensures algorithm confusion attacks (like sending an `RS256` token signed with a public key as an `HS256` secret, or `"alg": "none"`) are rejected even during key rotation.
+- _Answer:_ Explicitly pinning `algorithms` ensures algorithm confusion attacks (like sending an `RS256` token signed with a public key as an `HS256` secret, or `"alg": "none"`) are rejected even during key rotation.
 
 - **Q4: In your `api.js` vs `server.js` flow, what happens when the user opens two browser tabs and both tabs trigger `/auth/refresh` after a refresh token rotates?**
-- *Answer:* Tab A rotates the refresh token in the DB; Tab B sends the now-old refresh token and gets `403` (false-positive reuse detection). Teams solve this with a short **grace window** (e.g., 5–10 seconds) where the previous refresh token is still accepted during rotation, or by coordinating refreshes across tabs via the `BroadcastChannel` API.
+- _Answer:_ Tab A rotates the refresh token in the DB; Tab B sends the now-old refresh token and gets `403` (false-positive reuse detection). Teams solve this with a short **grace window** (e.g., 5–10 seconds) where the previous refresh token is still accepted during rotation, or by coordinating refreshes across tabs via the `BroadcastChannel` API.
 
 ---
 
@@ -1263,7 +1263,6 @@ Here are **5 rapid-fire interview questions and answers** based directly on your
 
 ```javascript
 jwt.verify(token, publicKey, { algorithms: ["RS256"] });
-
 ```
 
 ---
@@ -1296,5 +1295,4 @@ jwt.verify(token, publicKey, { algorithms: ["RS256"] });
 
 ---
 
-************************************
-
+---

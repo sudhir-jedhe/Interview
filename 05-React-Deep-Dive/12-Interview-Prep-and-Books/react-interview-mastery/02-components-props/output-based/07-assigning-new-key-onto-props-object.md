@@ -1,8 +1,8 @@
 # What's Wrong With This Component (and What Does It Do at Runtime)?
 
-```jsx
+```js
 function UserCard(props) {
-  props.formatted = props.firstName + ' ' + props.lastName;
+  props.formatted = props.firstName + " " + props.lastName;
   return <p>{props.formatted}</p>;
 }
 ```

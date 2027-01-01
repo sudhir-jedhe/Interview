@@ -4,7 +4,7 @@ In React class components, `this.setState()` accepts an optional **second argume
 
 ### 1. The Purpose of the `setState` Callback
 
-Because `this.setState()` is asynchronous (React batches state updates and DOM re-renders for performance), any code written *immediately after* a `this.setState()` call cannot reliably read the newly updated state value.
+Because `this.setState()` is asynchronous (React batches state updates and DOM re-renders for performance), any code written _immediately after_ a `this.setState()` call cannot reliably read the newly updated state value.
 
 The purpose of the callback function is to guarantee that your code **only executes after the state has been successfully updated and the component has finished re-rendering**.
 
@@ -19,7 +19,7 @@ this.setState({ count: this.state.count + 1 }, () => {
 
 ### 2. When Should It Be Used?
 
-You should use the `setState` callback when you need to trigger a dependent side-effect *immediately* following a state change, and that side-effect requires reading the absolute latest state value. Common scenarios include:
+You should use the `setState` callback when you need to trigger a dependent side-effect _immediately_ following a state change, and that side-effect requires reading the absolute latest state value. Common scenarios include:
 
 - **Triggering Network/API Requests:** When a user action changes a state variable (e.g., changing a filter or search query) and you immediately need to fetch fresh data using that updated value.
 - **Post-State Analytics or Logging:** When you need to log telemetry data or record an event immediately upon state commitment.
@@ -67,7 +67,7 @@ That means by the time the queued update actually runs, the variable you capture
 The motivating bug — reading state directly between successive calls
 The classic mistake is calling the setter more than once based on the current state value:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -89,7 +89,7 @@ The same bug exists in classes — reading this.state.counter between setState c
 
 The fix — pass an updater function
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -117,7 +117,7 @@ If the new value does not depend on the previous state — setName('Alice'), set
 **Class component equivalent**
 The same idea applies in class components, where the updater also receives props:
 
-```jsx
+```js
 class Counter extends React.Component {
   state = { counter: 0 };
 
@@ -146,7 +146,7 @@ The **`useCallback`** hook is a built-in React hook that caches (memoizes) a **f
 
 In JavaScript, functions are reference types. Every time a component re-renders, any function declared inside it is recreated from scratch in memory, meaning its reference changes (`function A !== function A` in terms of memory address).
 
-`useCallback` tells React: *"Remember this function definition. Do not recreate a new instance of it on every re-render unless one of its dependencies changes."*
+`useCallback` tells React: _"Remember this function definition. Do not recreate a new instance of it on every re-render unless one of its dependencies changes."_
 
 ```javascript
 const memoizedCallback = useCallback(() => {
@@ -166,7 +166,7 @@ You should use `useCallback` in two primary scenarios:
 
 If you pass a callback function down as a prop to a child component that is wrapped in `React.memo`, a fresh function reference on every parent re-render will trick the child into thinking its props changed, forcing an unnecessary re-render. `useCallback` keeps the function reference stable, allowing `React.memo` to successfully skip re-renders.
 
-```jsx
+```js
 const ChildComponent = React.memo(({ onClick }) => {
   console.log("Child rendered!");
   return <button onClick={onClick}>Click Me</button>;
@@ -193,9 +193,9 @@ function Parent() {
 
 #### B. When the Function is a Dependency in Another Hook
 
-If your function needs to be included in the dependency array of a `useEffect` or `useMemo` hook, wrapping it in `useCallback` prevents the effect from running on *every single render* due to a constantly changing function reference.
+If your function needs to be included in the dependency array of a `useEffect` or `useMemo` hook, wrapping it in `useCallback` prevents the effect from running on _every single render_ due to a constantly changing function reference.
 
-```jsx
+```js
 const fetchUserData = useCallback(() => {
   api.getUser(userId);
 }, [userId]); // Only recreated if userId changes
@@ -213,7 +213,7 @@ The **`useMemo`** hook is a built-in React hook that caches (memoizes) the **res
 
 Normally, whenever a component re-renders, any JavaScript code inside the component body runs again from top to bottom. If your component performs a heavy mathematical operation, data filtering, or array transformation, running it on every single render can cause performance lag.
 
-`useMemo` tells React: *"Calculate this value once, cache the result, and return the cached value on subsequent re-renders **unless** one of the dependencies in your array has changed."*
+`useMemo` tells React: _"Calculate this value once, cache the result, and return the cached value on subsequent re-renders **unless** one of the dependencies in your array has changed."_
 
 ```javascript
 const memoizedValue = useMemo(() => {
@@ -233,7 +233,7 @@ You should use `useMemo` in two main scenarios:
 
 If you have a massive data set (e.g., sorting thousands of rows in a table or running complex mathematical algorithms) that only needs to re-run when specific inputs change, `useMemo` keeps the UI responsive.
 
-```jsx
+```js
 import { useState, useMemo } from "react";
 
 function ProductList({ products, filter }) {
@@ -257,7 +257,7 @@ function ProductList({ products, filter }) {
 
 If you pass an object or an array down as a prop to a child component wrapped in `React.memo`, creating that object inline on every render (`style={{ color: 'red' }}` or `options={[...]}``) will break memoization because a new object reference is generated every time.`useMemo` keeps the object reference stable.
 
-```jsx
+```js
 // Caching an object reference so it doesn't trigger child re-renders
 const themeStyles = useMemo(() => {
   return {
@@ -283,7 +283,7 @@ The second argument is an array of dependencies. The memoized value will only be
 Expensive calculations
 If you have a function that performs a computationally expensive calculation, you can use useMemo to ensure that this calculation is only performed when necessary. Genuinely expensive work means things like filtering or sorting a large list, parsing a big payload, or running a heavy synchronous algorithm — not trivial arithmetic.
 
-```jsx
+```js
 const filterAndSortLargeList = (items, query) => {
   // Genuinely expensive: scans every item and sorts the result.
   return items
@@ -304,7 +304,7 @@ const MyComponent = ({ items, query }) => {
 Preserving referential equality for memoized children
 This is the most common practical reason to reach for useMemo. Every render produces a new object/array literal, which breaks React.memo (or useEffect dependency) bailouts on a child. Memoizing the value keeps its reference stable across renders.
 
-```jsx
+```js
 const Parent = ({ items }) => {
   // Without useMemo, `sortedItems` would be a new array on every render,
   // and `MemoChild` would re-render even when `items` is unchanged.

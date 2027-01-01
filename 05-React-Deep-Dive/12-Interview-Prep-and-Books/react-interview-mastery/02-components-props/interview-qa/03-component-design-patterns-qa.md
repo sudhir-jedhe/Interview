@@ -6,8 +6,12 @@ It's not an official React API distinction, just a naming convention/heuristic. 
 **Q: How do you forward arbitrary HTML attributes (like `onClick`, `disabled`, `aria-*`) through a wrapper component without listing each one explicitly?**
 Use the rest/spread pattern: destructure the props your component cares about, and spread the rest onto the underlying element.
 
-```jsx
+```js
 function PrimaryButton({ children, ...rest }) {
-  return <button className="btn-primary" {...rest}>{children}</button>;
+  return (
+    <button className="btn-primary" {...rest}>
+      {children}
+    </button>
+  );
 }
 ```

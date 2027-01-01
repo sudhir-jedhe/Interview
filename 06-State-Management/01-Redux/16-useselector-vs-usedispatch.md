@@ -64,7 +64,7 @@ const dispatch = useDispatch();
 
 Suppose you have an action to log a user out, and you want to dispatch that action when a button is clicked.
 
-```jsx
+```js
 import { useDispatch } from "react-redux";
 import { logout } from "./actions"; // Import your action
 
@@ -124,7 +124,7 @@ const LogoutButton = () => {
 
 Here's an example of how you might use both `useSelector` and `useDispatch` in a single component.
 
-```jsx
+```js
 import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { increment, decrement } from "./actions";

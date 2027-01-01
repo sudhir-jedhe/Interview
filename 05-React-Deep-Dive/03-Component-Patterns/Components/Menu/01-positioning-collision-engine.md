@@ -9,9 +9,14 @@ Handles anchor alignment, collision detection near viewport boundaries, context 
 ```typescript
 // utils/menuPositioning.ts
 export type MenuPlacement =
-  | 'bottom-start' | 'bottom-end' | 'bottom-center'
-  | 'top-start' | 'top-end' | 'top-center'
-  | 'right-start' | 'left-start';
+  | "bottom-start"
+  | "bottom-end"
+  | "bottom-center"
+  | "top-start"
+  | "top-end"
+  | "top-center"
+  | "right-start"
+  | "left-start";
 
 export interface VirtualAnchor {
   getBoundingClientRect: () => DOMRect;
@@ -20,44 +25,53 @@ export interface VirtualAnchor {
 export function computeMenuPosition(
   anchor: HTMLElement | VirtualAnchor,
   menu: HTMLElement,
-  placement: MenuPlacement = 'bottom-start',
-  offset = 4
+  placement: MenuPlacement = "bottom-start",
+  offset = 4,
 ): { top: number; left: number; transformOrigin: string } {
   const anchorRect = anchor.getBoundingClientRect();
   const menuRect = menu.getBoundingClientRect();
   const viewportW = window.innerWidth;
   const viewportH = window.innerHeight;
 
-  let [vertical, horizontal] = placement.split('-') as ['bottom' | 'top' | 'right' | 'left', string];
+  let [vertical, horizontal] = placement.split("-") as [
+    "bottom" | "top" | "right" | "left",
+    string,
+  ];
 
   // 1. Collision Check
-  if (vertical === 'bottom' && anchorRect.bottom + menuRect.height + offset > viewportH) {
-    vertical = 'top';
-  } else if (vertical === 'top' && anchorRect.top - menuRect.height - offset < 0) {
-    vertical = 'bottom';
+  if (
+    vertical === "bottom" &&
+    anchorRect.bottom + menuRect.height + offset > viewportH
+  ) {
+    vertical = "top";
+  } else if (
+    vertical === "top" &&
+    anchorRect.top - menuRect.height - offset < 0
+  ) {
+    vertical = "bottom";
   }
 
   let top = 0;
   let left = 0;
 
   // 2. Compute Vertical Anchor Coordinates
-  if (vertical === 'bottom') {
+  if (vertical === "bottom") {
     top = anchorRect.bottom + offset;
-  } else if (vertical === 'top') {
+  } else if (vertical === "top") {
     top = anchorRect.top - menuRect.height - offset;
-  } else if (vertical === 'right') {
+  } else if (vertical === "right") {
     left = anchorRect.right + offset;
     top = anchorRect.top;
-  } else if (vertical === 'left') {
+  } else if (vertical === "left") {
     left = anchorRect.left - menuRect.width - offset;
     top = anchorRect.top;
   }
 
   // 3. Compute Horizontal Alignment
-  if (vertical === 'bottom' || vertical === 'top') {
-    if (horizontal === 'end') {
+  if (vertical === "bottom" || vertical === "top") {
+    if (horizontal === "end") {
       left = anchorRect.right - menuRect.width;
-    } else if (horizontal === 'center') {
+    } else if (horizontal === "center") {
       left = anchorRect.left + (anchorRect.width - menuRect.width) / 2;
     } else {
       left = anchorRect.left;
@@ -68,8 +82,13 @@ export function computeMenuPosition(
   left = Math.max(8, Math.min(left, viewportW - menuRect.width - 8));
   top = Math.max(8, Math.min(top, viewportH - menuRect.height - 8));
 
-  const originY = vertical === 'bottom' ? 'top' : 'bottom';
-  const originX = horizontal === 'end' ? 'right' : horizontal === 'center' ? 'center' : 'left';
+  const originY = vertical === "bottom" ? "top" : "bottom";
+  const originX =
+    horizontal === "end"
+      ? "right"
+      : horizontal === "center"
+        ? "center"
+        : "left";
 
   return {
     top: top + window.scrollY,
@@ -77,14 +96,13 @@ export function computeMenuPosition(
     transformOrigin: `${originY} ${originX}`,
   };
 }
-
 ```
 
 ---
 
 ### 2. Core Menu Components
 
-```tsx
+```js
 // components/Menu.tsx
 import React, { createContext, useContext, useEffect, useRef, useState, useId } from 'react';
 import { createPortal } from 'react-dom';
@@ -433,7 +451,7 @@ export const MenuDivider: React.FC = () => (
 
 ### 3. Account Menu & Context Menu Extensions
 
-```tsx
+```js
 // components/SpecializedMenus.tsx
 import React from 'react';
 import { Menu, MenuItem, MenuDivider, MenuHeader } from './Menu';
@@ -485,7 +503,7 @@ export const AccountMenu: React.FC<{
 
 ### 4. Interactive Demo Showcase (All 16+ Patterns)
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuDivider, MenuHeader } from './components/Menu';
@@ -712,7 +730,7 @@ const btnStyle: React.CSSProperties = {
 
 ### Architectural & Accessibility Details
 
-* **WAI-ARIA 1.2 Hierarchy**: Root container renders `role="menu"`, items render `role="menuitem"`, checkboxes declare `role="menuitemcheckbox"` with `aria-checked`, and radio buttons use `role="menuitemradio"`.
-* **Keyboard Loop & Focus Management**: Arrow keys (`ArrowUp`/`ArrowDown`) traverse items, skipping disabled rows. `Escape` dismisses the menu and restores focus to the trigger anchor.
-* **Collision-Aware Flipping**: Automatically flips axes from `bottom` to `top` if menu height collides with viewport bounds.
-* **Virtual Positioning**: Supports mouse coordinate anchoring (`clientX`/`clientY`) for custom desktop-grade context menus.
+- **WAI-ARIA 1.2 Hierarchy**: Root container renders `role="menu"`, items render `role="menuitem"`, checkboxes declare `role="menuitemcheckbox"` with `aria-checked`, and radio buttons use `role="menuitemradio"`.
+- **Keyboard Loop & Focus Management**: Arrow keys (`ArrowUp`/`ArrowDown`) traverse items, skipping disabled rows. `Escape` dismisses the menu and restores focus to the trigger anchor.
+- **Collision-Aware Flipping**: Automatically flips axes from `bottom` to `top` if menu height collides with viewport bounds.
+- **Virtual Positioning**: Supports mouse coordinate anchoring (`clientX`/`clientY`) for custom desktop-grade context menus.

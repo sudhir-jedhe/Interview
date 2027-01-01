@@ -52,7 +52,7 @@ Consider these two implementations.
 
 **Bad:**
 
-```jsx
+```js
 <div className="button" onClick={submit}>
   Submit
 </div>
@@ -60,7 +60,7 @@ Consider these two implementations.
 
 **Good:**
 
-```jsx
+```js
 <button type="button" onClick={submit}>
   Submit
 </button>
@@ -191,7 +191,7 @@ Avoid using positive `tabIndex` values:
 
 Consider a login form.
 
-```jsx
+```js
 function LoginForm() {
   const [email, setEmail] = React.useState("");
   const [error, setError] = React.useState("");
@@ -266,7 +266,7 @@ It does not automatically implement keyboard behavior.
 
 ### **Example: Accessible expandable menu**
 
-```jsx
+```js
 function Menu() {
   const [open, setOpen] = React.useState(false);
 
@@ -326,7 +326,7 @@ Requirements:
 
 A native HTML `<dialog>` can provide useful behavior.
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function AccessibleDialog({ open, onClose }) {

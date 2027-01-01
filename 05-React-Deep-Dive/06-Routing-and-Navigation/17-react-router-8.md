@@ -19,9 +19,9 @@ The key concepts to understand are:
 
 Latest stable
 
-As of December 26, 2026, the latest stable release listed on npm is **React Router 8.5.5**, released December 16, 2026. 
+As of December 26, 2026, the latest stable release listed on npm is **React Router 8.5.5**, released December 16, 2026.
 
-[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com&sz=32)
 
 React Router+1
 
@@ -34,9 +34,9 @@ Important version differences:
 | v7      | Stable, major modernization      |
 | v8      | Latest major version             |
 
-**Important v8 change:** `react-router-dom` has been removed. Use `react-router` for most APIs and `react-router/dom` for DOM-specific APIs. 
+**Important v8 change:** `react-router-dom` has been removed. Use `react-router` for most APIs and `react-router/dom` for DOM-specific APIs.
 
-[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com&sz=32)
 
 React Router+1
 
@@ -63,17 +63,13 @@ import App from "./App";
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <App />
-  </BrowserRouter>
+  </BrowserRouter>,
 );
 ```
 
 ```javascript
 // App.jsx
-import {
-  Routes,
-  Route,
-  Link
-} from "react-router";
+import { Routes, Route, Link } from "react-router";
 
 function Home() {
   return <h2>Home Page</h2>;
@@ -122,7 +118,7 @@ function UserProfile() {
 }
 
 // Route
-<Route path="/users/:userId" element={<UserProfile />} />
+<Route path="/users/:userId" element={<UserProfile />} />;
 ```
 
 Example URL:
@@ -173,7 +169,7 @@ Route configuration:
 
 Navigate after completing an operation, such as login or booking.
 
-```jsx
+```js
 import { useNavigate } from "react-router";
 
 function Login() {
@@ -188,11 +184,7 @@ function Login() {
     }
   };
 
-  return (
-    <button onClick={handleLogin}>
-      Login
-    </button>
-  );
+  return <button onClick={handleLogin}>Login</button>;
 }
 ```
 
@@ -200,7 +192,7 @@ Pass data through navigation state:
 
 ```javascript
 navigate("/confirmation", {
-  state: { bookingId: 101 }
+  state: { bookingId: 101 },
 });
 ```
 
@@ -217,13 +209,9 @@ Example: Only authenticated users can access the dashboard.
 
 ```javascript
 function ProtectedRoute({ children }) {
-  const isAuthenticated = Boolean(
-    localStorage.getItem("token")
-  );
+  const isAuthenticated = Boolean(localStorage.getItem("token"));
 
-  return isAuthenticated
-    ? children
-    : <Navigate to="/login" replace />;
+  return isAuthenticated ? children : <Navigate to="/login" replace />;
 }
 ```
 
@@ -247,19 +235,14 @@ Usage:
 React Router Data Mode supports loading data before rendering a route.
 
 ```javascript
-import {
-  createBrowserRouter,
-  useLoaderData
-} from "react-router";
+import { createBrowserRouter, useLoaderData } from "react-router";
 
 async function userLoader({ params }) {
-  const response = await fetch(
-    `/api/users/${params.userId}`
-  );
+  const response = await fetch(`/api/users/${params.userId}`);
 
   if (!response.ok) {
     throw new Response("User not found", {
-      status: response.status
+      status: response.status,
     });
   }
 
@@ -276,8 +259,8 @@ const router = createBrowserRouter([
   {
     path: "/users/:userId",
     loader: userLoader,
-    Component: UserDetails
-  }
+    Component: UserDetails,
+  },
 ]);
 ```
 
@@ -309,9 +292,9 @@ See the official [React Router API reference](https://reactrouter.com/guides/hom
 
 ## **9. React Router modes – important for senior interviews**
 
-The latest React Router supports three primary modes. 
+The latest React Router supports three primary modes.
 
-[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com&sz=32)
 
 React Router+1
 
@@ -341,9 +324,9 @@ React Router+1
 14. How do you implement a 404 page?
 15. How would you design routing for a large banking application?
 
-**Important interview takeaway:** React Router v8 is the latest stable major version. For new projects, learn its `react-router` imports and understand Declarative, Data and Framework modes. Don't confuse older v6 examples using `react-router-dom` with the current v8 package structure. 
+**Important interview takeaway:** React Router v8 is the latest stable major version. For new projects, learn its `react-router` imports and understand Declarative, Data and Framework modes. Don't confuse older v6 examples using `react-router-dom` with the current v8 package structure.
 
-[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://reactrouter.com&sz=32)
 
 React Router+2
 
@@ -371,7 +354,7 @@ import { BrowserRouter } from "react-router/dom";
 
 <BrowserRouter>
   <App />
-</BrowserRouter>
+</BrowserRouter>;
 ```
 
 **HashRouter**
@@ -390,7 +373,7 @@ import { HashRouter } from "react-router/dom";
 
 <HashRouter>
   <App />
-</HashRouter>
+</HashRouter>;
 ```
 
 | BrowserRouter                                   | HashRouter                                                  |
@@ -427,7 +410,7 @@ function Navbar() {
 
 Used for programmatic navigation based on application logic.
 
-```jsx
+```js
 import { useNavigate } from "react-router";
 
 function Login() {
@@ -657,7 +640,7 @@ For example:
 const permissions = {
   ADMIN: ["VIEW_USERS", "EDIT_USERS", "VIEW_REPORTS"],
   MANAGER: ["VIEW_USERS", "VIEW_REPORTS"],
-  CUSTOMER: ["VIEW_PROFILE"]
+  CUSTOMER: ["VIEW_PROFILE"],
 };
 ```
 
@@ -705,7 +688,7 @@ URL:
 
 Component:
 
-```jsx
+```js
 import { useSearchParams } from "react-router";
 
 function Users() {
@@ -715,12 +698,14 @@ function Users() {
   const page = searchParams.get("page");
 
   return (
-    <button onClick={() => {
-      setSearchParams({
-        status: "inactive",
-        page: "1"
-      });
-    }}>
+    <button
+      onClick={() => {
+        setSearchParams({
+          status: "inactive",
+          page: "1",
+        });
+      }}
+    >
       Update Filter
     </button>
   );
@@ -747,20 +732,17 @@ Loaders and actions belong to React Router's Data Mode and Framework Mode.
 ### **Loader example**
 
 ```javascript
-import {
-  createBrowserRouter,
-  useLoaderData
-} from "react-router";
+import { createBrowserRouter, useLoaderData } from "react-router";
 
 async function transactionLoader({ params, request }) {
   const response = await fetch(
     `/api/accounts/${params.accountId}/transactions`,
-    { signal: request.signal }
+    { signal: request.signal },
   );
 
   if (!response.ok) {
     throw new Response("Failed to load transactions", {
-      status: response.status
+      status: response.status,
     });
   }
 
@@ -770,10 +752,8 @@ async function transactionLoader({ params, request }) {
 function Transactions() {
   const transactions = useLoaderData();
 
-  return transactions.map(transaction => (
-    <p key={transaction.id}>
-      {transaction.description}
-    </p>
+  return transactions.map((transaction) => (
+    <p key={transaction.id}>{transaction.description}</p>
   ));
 }
 ```
@@ -786,12 +766,12 @@ async function updateProfileAction({ request }) {
 
   const response = await fetch("/api/profile", {
     method: "POST",
-    body: formData
+    body: formData,
   });
 
   if (!response.ok) {
     throw new Response("Profile update failed", {
-      status: response.status
+      status: response.status,
     });
   }
 
@@ -806,13 +786,13 @@ const router = createBrowserRouter([
   {
     path: "/transactions/:accountId",
     loader: transactionLoader,
-    Component: Transactions
+    Component: Transactions,
   },
   {
     path: "/profile",
     action: updateProfileAction,
-    Component: Profile
-  }
+    Component: Profile,
+  },
 ]);
 ```
 
@@ -833,10 +813,7 @@ Loaders and actions are not a replacement for backend APIs; they coordinate data
 Use `errorElement` or the route's `ErrorBoundary` to handle errors for a particular route branch.
 
 ```javascript
-import {
-  useRouteError,
-  isRouteErrorResponse
-} from "react-router";
+import { useRouteError, isRouteErrorResponse } from "react-router";
 
 function RouteError() {
   const error = useRouteError();
@@ -860,8 +837,8 @@ const router = createBrowserRouter([
   {
     path: "/dashboard",
     Component: Dashboard,
-    ErrorBoundary: RouteError
-  }
+    ErrorBoundary: RouteError,
+  },
 ]);
 ```
 
@@ -878,9 +855,7 @@ Use `React.lazy()` and `Suspense`.
 ```javascript
 import React, { Suspense } from "react";
 
-const Reports = React.lazy(
-  () => import("./pages/Reports")
-);
+const Reports = React.lazy(() => import("./pages/Reports"));
 
 function App() {
   return (
@@ -901,10 +876,10 @@ const router = createBrowserRouter([
       const module = await import("./pages/Reports");
 
       return {
-        Component: module.default
+        Component: module.default,
       };
-    }
-  }
+    },
+  },
 ]);
 ```
 
@@ -938,10 +913,9 @@ function useTransactions(accountId) {
   return useQuery({
     queryKey: ["transactions", accountId],
     queryFn: async ({ signal }) => {
-      const response = await fetch(
-        `/api/accounts/${accountId}/transactions`,
-        { signal }
-      );
+      const response = await fetch(`/api/accounts/${accountId}/transactions`, {
+        signal,
+      });
 
       if (!response.ok) {
         throw new Error("Failed to fetch transactions");
@@ -949,7 +923,7 @@ function useTransactions(accountId) {
 
       return response.json();
     },
-    staleTime: 60_000
+    staleTime: 60_000,
   });
 }
 ```
@@ -969,7 +943,7 @@ Suppose a user is editing a banking application form and accidentally navigates 
 
 You can use `useBlocker()` in Data or Framework Mode.
 
-```jsx
+```js
 import { useBlocker } from "react-router";
 
 function EditProfile() {
@@ -979,22 +953,15 @@ function EditProfile() {
 
   return (
     <>
-      <input
-        onChange={() => setIsDirty(true)}
-        placeholder="Enter name"
-      />
+      <input onChange={() => setIsDirty(true)} placeholder="Enter name" />
 
       {blocker.state === "blocked" && (
         <div>
           <p>You have unsaved changes.</p>
 
-          <button onClick={() => blocker.proceed()}>
-            Leave page
-          </button>
+          <button onClick={() => blocker.proceed()}>Leave page</button>
 
-          <button onClick={() => blocker.reset()}>
-            Stay here
-          </button>
+          <button onClick={() => blocker.reset()}>Stay here</button>
         </div>
       )}
     </>
@@ -1044,8 +1011,8 @@ const status = params.get("status");
 ```javascript
 navigate("/confirmation", {
   state: {
-    bookingId: 101
-  }
+    bookingId: 101,
+  },
 });
 ```
 
@@ -1103,12 +1070,12 @@ For Data Mode:
 const router = createBrowserRouter([
   {
     path: "/",
-    Component: Home
+    Component: Home,
   },
   {
     path: "*",
-    Component: NotFound
-  }
+    Component: NotFound,
+  },
 ]);
 ```
 
@@ -1165,15 +1132,12 @@ src/
 ### **Route configuration example**
 
 ```javascript
-import {
-  createBrowserRouter,
-  Navigate
-} from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 
 const router = createBrowserRouter([
   {
     path: "/login",
-    lazy: () => import("../features/auth/Login")
+    lazy: () => import("../features/auth/Login"),
   },
   {
     path: "/",
@@ -1184,25 +1148,25 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
-            lazy: () => import("../features/dashboard/Home")
+            lazy: () => import("../features/dashboard/Home"),
           },
           {
             path: "accounts",
-            lazy: () => import("../features/accounts/AccountList")
+            lazy: () => import("../features/accounts/AccountList"),
           },
           {
             path: "accounts/:accountId",
-            lazy: () => import("../features/accounts/AccountDetails")
+            lazy: () => import("../features/accounts/AccountDetails"),
           },
           {
             path: "transactions",
-            lazy: () => import("../features/transactions/TransactionList")
+            lazy: () => import("../features/transactions/TransactionList"),
           },
           {
             path: "investments",
-            lazy: () => import("../features/investments/Portfolio")
-          }
-        ]
+            lazy: () => import("../features/investments/Portfolio"),
+          },
+        ],
       },
       {
         path: "admin",
@@ -1210,16 +1174,16 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
-            lazy: () => import("../features/admin/AdminDashboard")
-          }
-        ]
-      }
-    ]
+            lazy: () => import("../features/admin/AdminDashboard"),
+          },
+        ],
+      },
+    ],
   },
   {
     path: "*",
-    lazy: () => import("../shared/NotFound")
-  }
+    lazy: () => import("../shared/NotFound"),
+  },
 ]);
 ```
 
@@ -1313,31 +1277,31 @@ These are designed for **senior React developer interviews (8+ years experience)
 
 A user opens `/dashboard/transactions` without logging in. Your application redirects them to `/login`. After successful login, how do you redirect them to their originally requested page instead of the dashboard?
 
-*Expected concepts:* `Navigate`, `useLocation`, `useNavigate`, navigation state, redirect validation.
+_Expected concepts:_ `Navigate`, `useLocation`, `useNavigate`, navigation state, redirect validation.
 
 **2. Session expiration**
 
 A user is working on a banking dashboard. Their session expires while they are viewing transactions. How do you automatically redirect them to login and preserve the intended destination?
 
-*Expected concepts:* API interceptors, authentication context, session management, route protection.
+_Expected concepts:_ API interceptors, authentication context, session management, route protection.
 
 **3. Role-based access**
 
 Your application has ADMIN, MANAGER and CUSTOMER roles. All three use `/dashboard`, but each should see different pages and features. How would you design the routing?
 
-*Expected concepts:* Nested routes, permission-based routing, reusable guards.
+_Expected concepts:_ Nested routes, permission-based routing, reusable guards.
 
 **4. Permission changes**
 
 An administrator removes a user's permission while the user is already logged in. How do you prevent access to previously available routes?
 
-*Expected concepts:* Permission refresh, authorization checks, backend enforcement.
+_Expected concepts:_ Permission refresh, authorization checks, backend enforcement.
 
 **5. Multiple authentication layouts**
 
 Your application has public pages, customer pages and admin pages. Each has a different header and sidebar. How would you organize routes without duplicating layouts?
 
-*Expected concepts:* Nested routes, layout components, `Outlet`.
+_Expected concepts:_ Nested routes, layout components, `Outlet`.
 
 ## **2. Navigation and URL scenarios**
 
@@ -1345,31 +1309,31 @@ Your application has public pages, customer pages and admin pages. Each has a di
 
 You have URLs such as `/accounts/101`, `/accounts/102` and `/accounts/103`. How do you reuse one component to display different account details?
 
-*Expected concepts:* `useParams`, loaders, reusable components.
+_Expected concepts:_ `useParams`, loaders, reusable components.
 
 **7. Search filters in URL**
 
 A transaction page has filters for date, transaction type, amount and status. How do you keep filters in the URL so users can share or bookmark the filtered page?
 
-*Expected concepts:* `useSearchParams`, URL serialization, state synchronization.
+_Expected concepts:_ `useSearchParams`, URL serialization, state synchronization.
 
 **8. Browser back navigation**
 
 A user applies multiple filters and navigates through pages. When they press the browser Back button, the previous filter and pagination state should be restored. How would you implement this?
 
-*Expected concepts:* History API, query parameters, navigation history.
+_Expected concepts:_ History API, query parameters, navigation history.
 
 **9. Prevent duplicate navigation**
 
 A user clicks the payment confirmation button multiple times. How would you prevent duplicate submissions and accidental repeated navigation?
 
-*Expected concepts:* Pending state, disabled buttons, idempotency keys, navigation control.
+_Expected concepts:_ Pending state, disabled buttons, idempotency keys, navigation control.
 
 **10. Open external and internal routes**
 
 Your application has internal routes and external payment gateway URLs. How would you handle both correctly?
 
-*Expected concepts:* `Link`, `useNavigate`, regular external anchors, security validation.
+_Expected concepts:_ `Link`, `useNavigate`, regular external anchors, security validation.
 
 ## **3. Nested routes and layout scenarios**
 
@@ -1377,7 +1341,7 @@ Your application has internal routes and external payment gateway URLs. How woul
 
 Your banking dashboard contains Accounts, Transactions, Investments and Reports. The sidebar should remain visible while users switch between these pages. How would you implement it?
 
-*Expected concepts:* Nested routes, `Outlet`, shared layout.
+_Expected concepts:_ Nested routes, `Outlet`, shared layout.
 
 **12. Multi-step onboarding**
 
@@ -1391,13 +1355,13 @@ A customer onboarding process has these steps:
 
 How would you design routing so users can navigate between steps while preserving their form data?
 
-*Expected concepts:* Nested routes, shared state, Context or form state, validation, navigation guards.
+_Expected concepts:_ Nested routes, shared state, Context or form state, validation, navigation guards.
 
 **13. Conditional nested routes**
 
 An insurance application displays additional routes based on the selected insurance product. How would you dynamically configure the available route structure?
 
-*Expected concepts:* Route configuration, feature flags, permission checks.
+_Expected concepts:_ Route configuration, feature flags, permission checks.
 
 **14. Breadcrumb navigation**
 
@@ -1412,13 +1376,13 @@ Your application has nested routes:
 
 How would you generate breadcrumbs dynamically?
 
-*Expected concepts:* `useMatches`, route handles, nested route metadata.
+_Expected concepts:_ `useMatches`, route handles, nested route metadata.
 
 **15. Layout-specific error handling**
 
 If the Reports section crashes, you want to display an error message inside the Reports layout without crashing the entire application. How would you implement this?
 
-*Expected concepts:* Route error boundaries, nested error handling, fallback UI.
+_Expected concepts:_ Route error boundaries, nested error handling, fallback UI.
 
 ## **4. Loaders, actions and API scenarios**
 
@@ -1426,31 +1390,31 @@ If the Reports section crashes, you want to display an error message inside the 
 
 The dashboard and account summary components both need account information. How would you prevent unnecessary repeated API calls?
 
-*Expected concepts:* TanStack Query, caching, shared data fetching, route loaders.
+_Expected concepts:_ TanStack Query, caching, shared data fetching, route loaders.
 
 **17. Cancel API requests**
 
 A user navigates from `/accounts/101` to `/accounts/102` before the first API request completes. How would you prevent the old response from updating the wrong page?
 
-*Expected concepts:* `request.signal`, AbortController, request cancellation.
+_Expected concepts:_ `request.signal`, AbortController, request cancellation.
 
 **18. Parallel API calls**
 
 A dashboard needs customer details, account balances, recent transactions and investment information. How would you fetch all these efficiently?
 
-*Expected concepts:* `Promise.all`, parallel loaders, query caching, partial error handling.
+_Expected concepts:_ `Promise.all`, parallel loaders, query caching, partial error handling.
 
 **19. Dependent API requests**
 
 You need to fetch account details first and then transaction history based on the returned account ID. How would you structure this flow?
 
-*Expected concepts:* Loader orchestration, dependent queries, error handling.
+_Expected concepts:_ Loader orchestration, dependent queries, error handling.
 
 **20. Data revalidation**
 
 A user updates their profile. The profile page and dashboard header should display the latest information. How would you update the data without refreshing the entire application?
 
-*Expected concepts:* Actions, loader revalidation, `useRevalidator`, query cache invalidation.
+_Expected concepts:_ Actions, loader revalidation, `useRevalidator`, query cache invalidation.
 
 ## **5. Advanced routing and performance scenarios**
 
@@ -1458,31 +1422,31 @@ A user updates their profile. The profile page and dashboard header should displ
 
 Your application has 50 modules. The initial JavaScript bundle is too large. How would you implement route-based code splitting?
 
-*Expected concepts:* Dynamic imports, route lazy loading, React.lazy, Suspense.
+_Expected concepts:_ Dynamic imports, route lazy loading, React.lazy, Suspense.
 
 **22. Unsaved form changes**
 
 A user modifies an insurance application and clicks another menu item without saving. How do you show a confirmation dialog before navigation?
 
-*Expected concepts:* `useBlocker`, dirty state, proceed/reset.
+_Expected concepts:_ `useBlocker`, dirty state, proceed/reset.
 
 **23. 404 versus unauthorized**
 
 A user opens `/admin/reports`, but they do not have admin permission. Another user opens `/unknown-page`. How would you distinguish these cases?
 
-*Expected concepts:* 401/403 handling, 404 routes, authorization guards.
+_Expected concepts:_ 401/403 handling, 404 routes, authorization guards.
 
 **24. Multiple browser tabs**
 
 A user logs out in one browser tab. How would you synchronize the logout across other tabs?
 
-*Expected concepts:* `BroadcastChannel`, storage events, shared authentication state, backend session invalidation.
+_Expected concepts:_ `BroadcastChannel`, storage events, shared authentication state, backend session invalidation.
 
 **25. Slow navigation**
 
 Your transaction page takes several seconds to load. How would you provide a better user experience during navigation?
 
-*Expected concepts:* `useNavigation`, pending UI, skeleton loading, deferred or streaming data where supported.
+_Expected concepts:_ `useNavigation`, pending UI, skeleton loading, deferred or streaming data where supported.
 
 ## **6. Enterprise-level architecture scenarios**
 
@@ -1490,31 +1454,31 @@ Your transaction page takes several seconds to load. How would you provide a bet
 
 Your banking application has separate teams managing Accounts, Investments and Payments. Each module is independently deployed. How would you manage routing across these modules?
 
-*Expected concepts:* Micro-frontends, route ownership, Module Federation, shared authentication.
+_Expected concepts:_ Micro-frontends, route ownership, Module Federation, shared authentication.
 
 **27. Feature flags**
 
 You want to release a new investment module only to selected customers. How would you control route availability?
 
-*Expected concepts:* Feature flags, route guards, configuration-driven routing, backend permissions.
+_Expected concepts:_ Feature flags, route guards, configuration-driven routing, backend permissions.
 
 **28. Deep linking**
 
 A customer receives an email containing a link to a particular transaction. How do you ensure the application opens that exact transaction after login?
 
-*Expected concepts:* Dynamic routes, authentication redirect, URL preservation.
+_Expected concepts:_ Dynamic routes, authentication redirect, URL preservation.
 
 **29. Payment workflow**
 
 A user initiates a payment, moves to an external payment gateway and returns to your application. How would you handle success, failure, cancellation and refresh scenarios?
 
-*Expected concepts:* Route state, backend payment verification, transaction IDs, idempotency, secure callback handling.
+_Expected concepts:_ Route state, backend payment verification, transaction IDs, idempotency, secure callback handling.
 
 **30. Large-scale route management**
 
 Your application has 100+ routes across 10 business modules. How would you organize route configuration to avoid one huge router file?
 
-*Expected concepts:* Feature-based route modules, lazy loading, route metadata, shared layouts, centralized permission utilities.
+_Expected concepts:_ Feature-based route modules, lazy loading, route metadata, shared layouts, centralized permission utilities.
 
 ## **Practical coding challenges**
 

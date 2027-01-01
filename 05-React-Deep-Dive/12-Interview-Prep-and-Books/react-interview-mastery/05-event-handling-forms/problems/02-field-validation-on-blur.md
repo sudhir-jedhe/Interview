@@ -6,26 +6,27 @@ Build a form (`email`, `password`) that only shows a field's validation error af
 
 ## Solution
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 const validators = {
   email: (value) => {
-    if (!value) return 'Email is required';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Enter a valid email address';
-    return '';
+    if (!value) return "Email is required";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
+      return "Enter a valid email address";
+    return "";
   },
   password: (value) => {
-    if (!value) return 'Password is required';
-    if (value.length < 8) return 'Password must be at least 8 characters';
-    return '';
+    if (!value) return "Password is required";
+    if (value.length < 8) return "Password must be at least 8 characters";
+    return "";
   },
 };
 
 function ValidatedForm() {
-  const [form, setForm] = useState({ email: '', password: '' });
+  const [form, setForm] = useState({ email: "", password: "" });
   const [touched, setTouched] = useState({ email: false, password: false });
-  const [errors, setErrors] = useState({ email: '', password: '' });
+  const [errors, setErrors] = useState({ email: "", password: "" });
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -47,14 +48,14 @@ function ValidatedForm() {
   function handleSubmit(e) {
     e.preventDefault();
     const nextErrors = Object.fromEntries(
-      Object.keys(form).map((field) => [field, validators[field](form[field])])
+      Object.keys(form).map((field) => [field, validators[field](form[field])]),
     );
     setErrors(nextErrors);
     setTouched({ email: true, password: true });
 
     const hasErrors = Object.values(nextErrors).some(Boolean);
     if (!hasErrors) {
-      console.log('submitting', form);
+      console.log("submitting", form);
     }
   }
 
@@ -70,7 +71,9 @@ function ValidatedForm() {
           aria-invalid={Boolean(touched.email && errors.email)}
         />
         {touched.email && errors.email && (
-          <p role="alert" className="field-error">{errors.email}</p>
+          <p role="alert" className="field-error">
+            {errors.email}
+          </p>
         )}
       </label>
 
@@ -85,7 +88,9 @@ function ValidatedForm() {
           aria-invalid={Boolean(touched.password && errors.password)}
         />
         {touched.password && errors.password && (
-          <p role="alert" className="field-error">{errors.password}</p>
+          <p role="alert" className="field-error">
+            {errors.password}
+          </p>
         )}
       </label>
 

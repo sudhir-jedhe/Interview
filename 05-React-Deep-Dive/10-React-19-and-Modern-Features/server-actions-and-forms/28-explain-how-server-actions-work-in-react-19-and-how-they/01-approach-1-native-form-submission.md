@@ -2,11 +2,11 @@
 
 Pass the Server Action directly to the `<form action={...}>` prop.
 
-```tsx
+```js
 // AddBookmarkForm.tsx (Client Component)
-'use client';
+"use client";
 
-import { addBookmark } from '@/app/actions';
+import { addBookmark } from "@/app/actions";
 
 export function AddBookmarkForm() {
   return (
@@ -17,8 +17,6 @@ export function AddBookmarkForm() {
     </form>
   );
 }
-
 ```
 
 ---
-

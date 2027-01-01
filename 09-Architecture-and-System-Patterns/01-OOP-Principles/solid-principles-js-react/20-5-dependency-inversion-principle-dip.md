@@ -30,8 +30,7 @@ If the portfolio calculation logic directly depends on one API implementation, c
 ```js
 class RestApiService {
   getPortfolio() {
-    return fetch("/api/portfolio")
-      .then(response => response.json());
+    return fetch("/api/portfolio").then((response) => response.json());
   }
 }
 
@@ -43,10 +42,7 @@ class PortfolioService {
   async calculatePortfolioValue() {
     const portfolio = await this.api.getPortfolio();
 
-    return portfolio.reduce(
-      (total, investment) => total + investment.value,
-      0
-    );
+    return portfolio.reduce((total, investment) => total + investment.value, 0);
   }
 }
 ```
@@ -64,9 +60,11 @@ Define the expected contract and inject its implementation.
 
 ```ts
 interface PortfolioRepository {
-  getPortfolio(): Promise<{
-    value: number;
-  }[]>;
+  getPortfolio(): Promise<
+    {
+      value: number;
+    }[]
+  >;
 }
 ```
 
@@ -173,11 +171,10 @@ const mockRepository: PortfolioRepository = {
 };
 ```
 
-```jsx
+```js
 <PortfolioDashboard repository={mockRepository} />
 ```
 
 This makes the component easier to test without making an actual API request.
 
 **Senior-level point:** Dependency Injection is a technique for supplying dependencies. Dependency Inversion is the architectural principle that determines the direction of dependency. They are related, but they are not the same thing.
-

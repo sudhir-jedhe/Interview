@@ -1,6 +1,6 @@
 # Output-Based: `.map()` with a block-body arrow and no `return`
 
-```jsx
+```js
 function Items({ list }) {
   return (
     <ul>

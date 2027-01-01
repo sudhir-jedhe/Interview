@@ -2,7 +2,7 @@
 
 The **Event Loop** is the mechanism that allows JavaScript to perform asynchronous operations even though JavaScript is **single-threaded**.
 
-***
+---
 
 # Why Do We Need Event Loop?
 
@@ -36,7 +36,7 @@ C
 
 Everything executes synchronously.
 
-***
+---
 
 # JavaScript Runtime Architecture
 
@@ -64,7 +64,7 @@ Everything executes synchronously.
 └───────────────┘
 ```
 
-***
+---
 
 # Basic Example
 
@@ -78,7 +78,7 @@ setTimeout(() => {
 console.log("End");
 ```
 
-***
+---
 
 ## Execution
 
@@ -94,7 +94,7 @@ Output:
 Start
 ```
 
-***
+---
 
 ### Step 2
 
@@ -108,7 +108,7 @@ moves to:
 Web API
 ```
 
-***
+---
 
 ### Step 3
 
@@ -122,7 +122,7 @@ Output:
 End
 ```
 
-***
+---
 
 ### Step 4
 
@@ -146,7 +146,7 @@ Output:
 Timeout
 ```
 
-***
+---
 
 > **Final Output:**
 
@@ -156,7 +156,7 @@ End
 Timeout
 ```
 
-***
+---
 
 # Microtask Queue vs Callback Queue
 
@@ -169,20 +169,20 @@ There are two queues:
 2. Callback Queue
 ```
 
-***
+---
 
 ## Microtasks
 
 Created by:
 
 ```javascript
-Promise.then()
-Promise.catch()
-queueMicrotask()
-MutationObserver()
+Promise.then();
+Promise.catch();
+queueMicrotask();
+MutationObserver();
 ```
 
-***
+---
 
 ## Macrotasks (Callback Queue)
 
@@ -195,7 +195,7 @@ DOM Events
 setImmediate()
 ```
 
-***
+---
 
 # Example
 
@@ -206,15 +206,14 @@ setTimeout(() => {
   console.log("Timeout");
 }, 0);
 
-Promise.resolve()
-  .then(() => {
-    console.log("Promise");
-  });
+Promise.resolve().then(() => {
+  console.log("Promise");
+});
 
 console.log("End");
 ```
 
-***
+---
 
 > **Output:**
 
@@ -225,7 +224,7 @@ Promise
 Timeout
 ```
 
-***
+---
 
 # Why?
 
@@ -247,7 +246,7 @@ Before
 Any Macrotask
 ```
 
-***
+---
 
 # Advanced Example
 
@@ -258,10 +257,9 @@ setTimeout(() => {
   console.log(2);
 }, 0);
 
-Promise.resolve()
-  .then(() => {
-    console.log(3);
-  });
+Promise.resolve().then(() => {
+  console.log(3);
+});
 
 console.log(4);
 ```
@@ -275,13 +273,12 @@ Output:
 2
 ```
 
-***
+---
 
 # Async Await and Event Loop
 
 ```javascript
 async function test() {
-
   console.log("A");
 
   await Promise.resolve();
@@ -302,7 +299,7 @@ C
 B
 ```
 
-***
+---
 
 ## Why?
 
@@ -321,35 +318,23 @@ C
 B
 ```
 
-***
+---
 
 # React Example
 
-```jsx
+```js
 function App() {
-
   const handleClick = () => {
-
     console.log("1");
 
-    Promise.resolve()
-      .then(() =>
-        console.log("2")
-      );
+    Promise.resolve().then(() => console.log("2"));
 
-    setTimeout(() =>
-      console.log("3"), 0);
+    setTimeout(() => console.log("3"), 0);
 
     console.log("4");
   };
 
-  return (
-    <button
-      onClick={handleClick}
-    >
-      Click
-    </button>
-  );
+  return <button onClick={handleClick}>Click</button>;
 }
 ```
 
@@ -362,7 +347,7 @@ Output:
 3
 ```
 
-***
+---
 
 # Event Loop Interview Diagram
 
@@ -395,7 +380,7 @@ Executes:
 3. Macrotasks
 ```
 
-***
+---
 
 # Tricky Interview Question
 
@@ -445,7 +430,7 @@ D
 B
 ```
 
-***
+---
 
 # Browser vs Node.js
 
@@ -459,7 +444,7 @@ Microtask Queue
 Callback Queue
 ```
 
-***
+---
 
 ### Node.js
 
@@ -475,7 +460,7 @@ Close
 
 Interviewers may ask this for senior roles.
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -494,10 +479,9 @@ setTimeout(() => {
   console.log("Timer Done");
 }, 2000);
 
-fetch("/users")
-  .then(() => {
-    console.log("API Done");
-  });
+fetch("/users").then(() => {
+  console.log("API Done");
+});
 
 console.log("End");
 ```
@@ -527,13 +511,13 @@ API Done
 Timer Done
 ```
 
-***
+---
 
 # 2. Microtask vs Macrotask
 
 One of the most common React interviews questions.
 
-***
+---
 
 ## Macrotasks
 
@@ -552,7 +536,7 @@ Placed in:
 Macrotask Queue
 ```
 
-***
+---
 
 ## Microtasks
 
@@ -572,7 +556,7 @@ Placed in:
 Microtask Queue
 ```
 
-***
+---
 
 # Example
 
@@ -583,10 +567,9 @@ setTimeout(() => {
   console.log("2");
 }, 0);
 
-Promise.resolve()
-  .then(() => {
-    console.log("3");
-  });
+Promise.resolve().then(() => {
+  console.log("3");
+});
 
 console.log("4");
 ```
@@ -600,38 +583,38 @@ Output:
 2
 ```
 
-***
+---
 
 ## Why?
 
 ### Synchronous Code
 
 ```javascript
-1
-4
+1;
+4;
 ```
 
-***
+---
 
 ### Microtasks
 
 ```javascript
-3
+3;
 ```
 
 Promise callback executes first.
 
-***
+---
 
 ### Macrotasks
 
 ```javascript
-2
+2;
 ```
 
 setTimeout executes later.
 
-***
+---
 
 # More Advanced Example
 
@@ -663,7 +646,7 @@ D
 B
 ```
 
-***
+---
 
 # Async/Await Uses Microtasks
 
@@ -699,7 +682,7 @@ Promise
 Microtask Queue
 ```
 
-***
+---
 
 # Event Loop Diagram
 
@@ -742,7 +725,7 @@ Priority:
 4. Repeat
 ```
 
-***
+---
 
 # 3. How Event Loop Affects React Rendering
 
@@ -757,31 +740,21 @@ Browser Event Loop
 
 React's runtime and scheduler are built around scheduling and prioritising work. Files related to React DOM and the React scheduler are present in your enterprise codebase, showing React's scheduling infrastructure. [\[persistent...epoint.com\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/Propeller%20Program/Batch%2024/Propeller%20Group%201/codebase/corporate-learning-system-main/frontend/node_modules/react-dom/cjs/react-dom.development.js?web=1), [\[persistent...epoint.com\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/Propeller%20Program/Batch%2024/Group4_Submission/code/packages/web-ui/node_modules/.vite/deps/chunk-5KRG5KYA.js?web=1)
 
-***
+---
 
 ## Example 1: State Update
 
-```jsx
+```js
 function App() {
-  const [count,
-         setCount] =
-    useState(0);
+  const [count, setCount] = useState(0);
 
-  const handleClick =
-    () => {
+  const handleClick = () => {
+    setCount((c) => c + 1);
 
-      setCount(c => c + 1);
+    console.log(count);
+  };
 
-      console.log(count);
-    };
-
-  return (
-    <button
-      onClick={handleClick}
-    >
-      {count}
-    </button>
-  );
+  return <button onClick={handleClick}>{count}</button>;
 }
 ```
 
@@ -803,31 +776,20 @@ React Re-renders
 
 State updates are not applied immediately.
 
-***
+---
 
 ## Example 2: Promise + React
 
-```jsx
+```js
 function App() {
-
-  const [
-    users,
-    setUsers
-  ] = useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-
-    Promise.resolve([
-      "Sudhir"
-    ]).then(data => {
-
+    Promise.resolve(["Sudhir"]).then((data) => {
       setUsers(data);
 
-      console.log(
-        "Promise Finished"
-      );
+      console.log("Promise Finished");
     });
-
   }, []);
 
   return null;
@@ -848,21 +810,15 @@ setState
 React Re-render
 ```
 
-***
+---
 
 ## Example 3: Blocking the Event Loop
 
 ```javascript
 function expensiveTask() {
+  const start = Date.now();
 
-  const start =
-    Date.now();
-
-  while (
-    Date.now() -
-    start <
-    5000
-  ) {}
+  while (Date.now() - start < 5000) {}
 }
 
 expensiveTask();
@@ -878,7 +834,7 @@ Browser Can't Paint
 
 The Event Loop is blocked.
 
-***
+---
 
 ## Better Approach
 
@@ -891,7 +847,7 @@ setTimeout(() => {
 or
 
 ```javascript
-requestIdleCallback()
+requestIdleCallback();
 ```
 
 or
@@ -900,7 +856,7 @@ or
 Web Worker
 ```
 
-***
+---
 
 # React Rendering Timeline
 
@@ -924,7 +880,7 @@ DOM Update
 Browser Paint
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -941,10 +897,9 @@ setTimeout(() => {
   console.log("2 - setTimeout");
 }, 0);
 
-Promise.resolve()
-  .then(() => {
-    console.log("3 - Promise");
-  });
+Promise.resolve().then(() => {
+  console.log("3 - Promise");
+});
 
 console.log("4");
 ```
@@ -974,12 +929,12 @@ Output:
 4
 ```
 
-***
+---
 
 ### Step 2: Promise
 
 ```javascript
-Promise.then()
+Promise.then();
 ```
 
 goes to:
@@ -988,12 +943,12 @@ goes to:
 Microtask Queue
 ```
 
-***
+---
 
 ### Step 3: setTimeout
 
 ```javascript
-setTimeout()
+setTimeout();
 ```
 
 goes to:
@@ -1002,7 +957,7 @@ goes to:
 Macrotask Queue
 ```
 
-***
+---
 
 ### Step 4: Event Loop
 
@@ -1023,7 +978,7 @@ Therefore:
 2
 ```
 
-***
+---
 
 # More Complex Example
 
@@ -1076,55 +1031,44 @@ Macrotasks
 B
 ```
 
-***
+---
 
 # How React Schedules State Updates
 
 React doesn't immediately update the DOM when you call:
 
-```jsx
+```js
 setCount(count + 1);
 ```
 
 Instead it schedules work.
 
-***
+---
 
 ## Example
 
-```jsx
+```js
 function App() {
-
-  const [
-    count,
-    setCount
-  ] = useState(0);
+  const [count, setCount] = useState(0);
 
   const handleClick = () => {
-
     setCount(count + 1);
 
     console.log(count);
   };
 
-  return (
-    <button
-      onClick={handleClick}
-    >
-      {count}
-    </button>
-  );
+  return <button onClick={handleClick}>{count}</button>;
 }
 ```
 
-***
+---
 
 ## First Click
 
 Current:
 
 ```javascript
-count = 0
+count = 0;
 ```
 
 You click:
@@ -1146,7 +1090,7 @@ Not:
 1
 ```
 
-***
+---
 
 ## Why?
 
@@ -1174,20 +1118,19 @@ DOM Commit
 Paint
 ```
 
-***
+---
 
 # React Batching
 
 React batches multiple updates.
 
-```jsx
+```js
 const handleClick = () => {
+  setCount((c) => c + 1);
 
-  setCount(c => c + 1);
+  setCount((c) => c + 1);
 
-  setCount(c => c + 1);
-
-  setCount(c => c + 1);
+  setCount((c) => c + 1);
 };
 ```
 
@@ -1205,7 +1148,7 @@ Not:
 
 Because React groups updates before rendering.
 
-***
+---
 
 # React Event Priority
 
@@ -1234,35 +1177,19 @@ Prefetching
 
 Example:
 
-```jsx
-import {
-  startTransition
-} from "react";
+```js
+import { startTransition } from "react";
 
 function Search() {
+  const [query, setQuery] = useState("");
 
-  const [
-    query,
-    setQuery
-  ] = useState("");
-
-  const [
-    results,
-    setResults
-  ] = useState([]);
+  const [results, setResults] = useState([]);
 
   function handleChange(e) {
-
-    setQuery(
-      e.target.value
-    );
+    setQuery(e.target.value);
 
     startTransition(() => {
-
-      setResults(
-        expensiveFilter()
-      );
-
+      setResults(expensiveFilter());
     });
   }
 }
@@ -1280,7 +1207,7 @@ Filter Results
 
 so the UI stays responsive.
 
-***
+---
 
 # Impact of Blocking the Event Loop
 
@@ -1288,20 +1215,15 @@ so the UI stays responsive.
 
 ```javascript
 function blockThread() {
+  const start = Date.now();
 
-  const start =
-    Date.now();
-
-  while (
-    Date.now() - start <
-    5000
-  ) {}
+  while (Date.now() - start < 5000) {}
 }
 
 blockThread();
 ```
 
-***
+---
 
 ## What Happens?
 
@@ -1321,32 +1243,20 @@ React cannot:
 
 Browser freezes.
 
-***
+---
 
 ## Example in React
 
-```jsx
+```js
 function App() {
-
   const handleClick = () => {
-
-    setCount(c => c + 1);
+    setCount((c) => c + 1);
 
     // Blocking work
-    for (
-      let i = 0;
-      i < 10000000000;
-      i++
-    ) {}
+    for (let i = 0; i < 10000000000; i++) {}
   };
 
-  return (
-    <button
-      onClick={handleClick}
-    >
-      Click
-    </button>
-  );
+  return <button onClick={handleClick}>Click</button>;
 }
 ```
 
@@ -1366,7 +1276,7 @@ UI freezes first
 
 The render cannot happen until the loop completes.
 
-***
+---
 
 # Better Solutions
 
@@ -1378,7 +1288,7 @@ setTimeout(() => {
 }, 0);
 ```
 
-***
+---
 
 ### 2. Use Web Workers
 
@@ -1390,11 +1300,11 @@ Web Worker Thread
 
 UI remains responsive.
 
-***
+---
 
 ### 3. React Transition API
 
-```jsx
+```js
 startTransition(() => {
   updateLargeList();
 });
@@ -1402,7 +1312,7 @@ startTransition(() => {
 
 Lower priority update.
 
-***
+---
 
 # Interview Answer
 
@@ -1463,17 +1373,15 @@ High Priority → User Input
 Low Priority  → Expensive UI Updates
 ```
 
-***
+---
 
 ## Without startTransition
 
-```jsx
+```js
 function Search() {
-  const [query, setQuery] =
-    useState("");
+  const [query, setQuery] = useState("");
 
-  const [results, setResults] =
-    useState([]);
+  const [results, setResults] = useState([]);
 
   const handleChange = (e) => {
     const value = e.target.value;
@@ -1481,20 +1389,12 @@ function Search() {
     setQuery(value);
 
     // Expensive operation
-    const filtered =
-      hugeList.filter(item =>
-        item.includes(value)
-      );
+    const filtered = hugeList.filter((item) => item.includes(value));
 
     setResults(filtered);
   };
 
-  return (
-    <input
-      value={query}
-      onChange={handleChange}
-    />
-  );
+  return <input value={query} onChange={handleChange} />;
 }
 ```
 
@@ -1510,55 +1410,37 @@ UI Freezes
 
 Typing becomes laggy.
 
-***
+---
 
 ## With startTransition
 
-```jsx
-import {
-  startTransition
-} from "react";
+```js
+import { startTransition } from "react";
 
 function Search() {
+  const [query, setQuery] = useState("");
 
-  const [query, setQuery] =
-    useState("");
+  const [results, setResults] = useState([]);
 
-  const [results, setResults] =
-    useState([]);
+  const handleChange = (e) => {
+    const value = e.target.value;
 
-  const handleChange =
-    (e) => {
+    // Urgent Update
+    setQuery(value);
 
-      const value =
-        e.target.value;
+    // Non-Urgent Update
+    startTransition(() => {
+      const filtered = hugeList.filter((item) => item.includes(value));
 
-      // Urgent Update
-      setQuery(value);
+      setResults(filtered);
+    });
+  };
 
-      // Non-Urgent Update
-      startTransition(() => {
-
-        const filtered =
-          hugeList.filter(item =>
-            item.includes(value)
-          );
-
-        setResults(filtered);
-
-      });
-    };
-
-  return (
-    <input
-      value={query}
-      onChange={handleChange}
-    />
-  );
+  return <input value={query} onChange={handleChange} />;
 }
 ```
 
-***
+---
 
 ## What Happens Internally?
 
@@ -1582,7 +1464,7 @@ React Can Yield
 Render Later
 ```
 
-***
+---
 
 ### Event Loop Impact
 
@@ -1608,47 +1490,30 @@ Browser Remains Responsive
 Low Priority Work Later
 ```
 
-***
+---
 
 # 2. Event Loop Blocking UI in React
 
 ## Example
 
-```jsx
+```js
 function App() {
+  const [count, setCount] = useState(0);
 
-  const [
-    count,
-    setCount
-  ] = useState(0);
+  const handleClick = () => {
+    setCount((c) => c + 1);
 
-  const handleClick =
-    () => {
+    // Heavy Task
+    const start = Date.now();
 
-      setCount(c => c + 1);
+    while (Date.now() - start < 5000) {}
+  };
 
-      // Heavy Task
-      const start =
-        Date.now();
-
-      while (
-        Date.now() -
-        start <
-        5000
-      ) {}
-    };
-
-  return (
-    <button
-      onClick={handleClick}
-    >
-      {count}
-    </button>
-  );
+  return <button onClick={handleClick}>{count}</button>;
 }
 ```
 
-***
+---
 
 ## Expected
 
@@ -1658,7 +1523,7 @@ Click
 Count Updates
 ```
 
-***
+---
 
 ## Actual
 
@@ -1670,7 +1535,7 @@ Browser Frozen 5 Seconds
 Count Updates
 ```
 
-***
+---
 
 ## Why?
 
@@ -1688,13 +1553,13 @@ User Can't Interact
 
 Even though:
 
-```jsx
-setCount()
+```js
+setCount();
 ```
 
 was called first, React cannot commit the update until the blocking task finishes.
 
-***
+---
 
 ## Timeline
 
@@ -1714,7 +1579,7 @@ DOM Update
 Browser Paint
 ```
 
-***
+---
 
 ## Better Solution
 
@@ -1726,7 +1591,7 @@ setTimeout(() => {
 }, 0);
 ```
 
-***
+---
 
 ### Web Worker
 
@@ -1738,55 +1603,43 @@ Worker Thread
 Main UI Free
 ```
 
-***
+---
 
 ### React Transition
 
-```jsx
+```js
 startTransition(() => {
   updateHugeList();
 });
 ```
 
-***
+---
 
 # 3. How React Batches State Updates Internally
 
 React does **not render immediately** after each `setState`.
 
-***
+---
 
 ## Example
 
-```jsx
+```js
 function Counter() {
+  const [count, setCount] = useState(0);
 
-  const [
-    count,
-    setCount
-  ] = useState(0);
+  const handleClick = () => {
+    setCount((c) => c + 1);
 
-  const handleClick =
-    () => {
+    setCount((c) => c + 1);
 
-      setCount(c => c + 1);
+    setCount((c) => c + 1);
+  };
 
-      setCount(c => c + 1);
-
-      setCount(c => c + 1);
-    };
-
-  return (
-    <button
-      onClick={handleClick}
-    >
-      {count}
-    </button>
-  );
+  return <button onClick={handleClick}>{count}</button>;
 }
 ```
 
-***
+---
 
 ## Result
 
@@ -1802,7 +1655,7 @@ Not:
 2 → 3
 ```
 
-***
+---
 
 ## Why?
 
@@ -1825,13 +1678,12 @@ Single Render
 Final State = 3
 ```
 
-***
+---
 
 # React Batching Example
 
-```jsx
+```js
 const handleClick = () => {
-
   setName("Sudhir");
 
   setAge(10);
@@ -1852,19 +1704,17 @@ Instead of:
 3 Renders
 ```
 
-***
+---
 
 # React 18 Automatic Batching
 
 ### Before React 18
 
-```jsx
+```js
 setTimeout(() => {
-
-  setCount(c => c + 1);
+  setCount((c) => c + 1);
 
   setName("Sudhir");
-
 });
 ```
 
@@ -1874,19 +1724,17 @@ Produced:
 2 Renders
 ```
 
-***
+---
 
 ### React 18+
 
 Now React automatically batches:
 
-```jsx
+```js
 setTimeout(() => {
-
-  setCount(c => c + 1);
+  setCount((c) => c + 1);
 
   setName("Sudhir");
-
 });
 ```
 
@@ -1896,7 +1744,7 @@ Result:
 1 Render
 ```
 
-***
+---
 
 # Interview Priority Order
 
@@ -1922,8 +1770,8 @@ Background Rendering
 
 Example:
 
-```jsx
-setInputValue()
+```js
+setInputValue();
 ```
 
 Priority:
@@ -1934,7 +1782,7 @@ Urgent
 
 Example:
 
-```jsx
+```js
 startTransition(() => {
   setFilteredUsers();
 });
@@ -1946,7 +1794,7 @@ Priority:
 Non-Urgent
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1972,7 +1820,7 @@ If you're preparing for **Senior React interviews**, you don't need 100 examples
 4. Repeat
 ```
 
-***
+---
 
 # Example 1
 
@@ -1999,7 +1847,7 @@ C
 B
 ```
 
-***
+---
 
 # Example 2
 
@@ -2026,7 +1874,7 @@ console.log(4);
 3
 ```
 
-***
+---
 
 # Example 3
 
@@ -2058,17 +1906,16 @@ Promise2
 Timer
 ```
 
-***
+---
 
 # Example 4 (Promise Reject)
 
 ```javascript
 console.log("A");
 
-Promise.reject()
-  .catch(() => {
-    console.log("B");
-  });
+Promise.reject().catch(() => {
+  console.log("B");
+});
 
 console.log("C");
 ```
@@ -2081,7 +1928,7 @@ C
 B
 ```
 
-***
+---
 
 # Example 5
 
@@ -2107,7 +1954,7 @@ Timeout 1
 Timeout 2
 ```
 
-***
+---
 
 # Example 6 (async await)
 
@@ -2133,7 +1980,7 @@ C
 B
 ```
 
-***
+---
 
 # Example 7
 
@@ -2164,7 +2011,7 @@ console.log("4");
 3
 ```
 
-***
+---
 
 # Example 8
 
@@ -2198,7 +2045,7 @@ D
 B
 ```
 
-***
+---
 
 # Example 9
 
@@ -2211,7 +2058,6 @@ setTimeout(() => {
   Promise.resolve().then(() => {
     console.log("3");
   });
-
 }, 0);
 
 Promise.resolve().then(() => {
@@ -2231,7 +2077,7 @@ console.log("5");
 3
 ```
 
-***
+---
 
 # Example 10 (Most Asked)
 
@@ -2242,10 +2088,9 @@ setTimeout(() => {
   console.log("B");
 }, 0);
 
-Promise.resolve()
-  .then(() => {
-    console.log("C");
-  });
+Promise.resolve().then(() => {
+  console.log("C");
+});
 
 queueMicrotask(() => {
   console.log("D");
@@ -2264,7 +2109,7 @@ D
 B
 ```
 
-***
+---
 
 # Example 11 (Nested Promise)
 
@@ -2290,19 +2135,17 @@ Promise.resolve()
 3
 ```
 
-***
+---
 
 # Example 12 (Nested Timeout)
 
 ```javascript
 setTimeout(() => {
-
   console.log("1");
 
   setTimeout(() => {
     console.log("2");
   }, 0);
-
 }, 0);
 ```
 
@@ -2313,26 +2156,24 @@ setTimeout(() => {
 2
 ```
 
-***
+---
 
 # Example 13
 
 ```javascript
 console.log("Start");
 
-Promise.resolve()
-  .then(() => {
-    console.log("P1");
-  });
+Promise.resolve().then(() => {
+  console.log("P1");
+});
 
 setTimeout(() => {
   console.log("T1");
 }, 0);
 
-Promise.resolve()
-  .then(() => {
-    console.log("P2");
-  });
+Promise.resolve().then(() => {
+  console.log("P2");
+});
 
 console.log("End");
 ```
@@ -2347,13 +2188,12 @@ P2
 T1
 ```
 
-***
+---
 
 # Example 14 (Async + Timeout)
 
 ```javascript
 async function test() {
-
   console.log("A");
 
   setTimeout(() => {
@@ -2379,15 +2219,13 @@ C
 B
 ```
 
-***
+---
 
 # Example 15 (React Interview Favourite)
 
-```jsx
+```js
 function App() {
-
   const handleClick = () => {
-
     console.log("1");
 
     Promise.resolve().then(() => {
@@ -2401,11 +2239,7 @@ function App() {
     console.log("4");
   };
 
-  return (
-    <button onClick={handleClick}>
-      Click
-    </button>
-  );
+  return <button onClick={handleClick}>Click</button>;
 }
 ```
 
@@ -2418,7 +2252,7 @@ function App() {
 3
 ```
 
-***
+---
 
 # Super Tricky Example
 
@@ -2439,10 +2273,9 @@ Promise.resolve()
     console.log("D");
   });
 
-Promise.resolve()
-  .then(() => {
-    console.log("E");
-  });
+Promise.resolve().then(() => {
+  console.log("E");
+});
 
 console.log("F");
 ```
@@ -2458,7 +2291,7 @@ D
 B
 ```
 
-***
+---
 
 # Interview Shortcut
 
@@ -2473,7 +2306,7 @@ console.log
 function calls
 ```
 
-***
+---
 
 ### Step 2
 
@@ -2487,7 +2320,7 @@ await
 queueMicrotask
 ```
 
-***
+---
 
 ### Step 3
 
@@ -2498,7 +2331,7 @@ setTimeout
 setInterval
 ```
 
-***
+---
 
 ### Step 4
 
@@ -2528,9 +2361,9 @@ Macrotask Queue
 Event Loop
 ```
 
-**Always remember: *Promises and async/await execute before setTimeout, even if setTimeout has 0ms delay.***
+**Always remember: _Promises and async/await execute before setTimeout, even if setTimeout has 0ms delay._**
 
-********************
+---
 
 # **JavaScript Event Loop — Reviewed & Senior React Interview Notes**
 
@@ -2732,7 +2565,7 @@ Additional Node.js concepts:
 
 Your counter example is correct:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -2741,11 +2574,7 @@ function Counter() {
     console.log(count);
   };
 
-  return (
-    <button onClick={handleClick}>
-      {count}
-    </button>
-  );
+  return <button onClick={handleClick}>{count}</button>;
 }
 ```
 
@@ -2761,9 +2590,9 @@ For multiple updates, use functional updates:
 
 ```javascript
 const handleClick = () => {
-  setCount(count => count + 1);
-  setCount(count => count + 1);
-  setCount(count => count + 1);
+  setCount((count) => count + 1);
+  setCount((count) => count + 1);
+  setCount((count) => count + 1);
 };
 ```
 
@@ -2783,7 +2612,7 @@ With React 18's modern root, updates in event handlers, Promises, timers, and na
 
 ```javascript
 setTimeout(() => {
-  setCount(count => count + 1);
+  setCount((count) => count + 1);
   setName("Sudhir");
 }, 1000);
 ```
@@ -2798,9 +2627,7 @@ Your example:
 
 ```javascript
 startTransition(() => {
-  const filtered = hugeList.filter(item =>
-    item.includes(value)
-  );
+  const filtered = hugeList.filter((item) => item.includes(value));
 
   setResults(filtered);
 });
@@ -2810,7 +2637,7 @@ The `filter()` operation still runs synchronously on the JavaScript thread. `sta
 
 A more accurate example:
 
-```jsx
+```js
 import { useState, startTransition } from "react";
 
 function Search() {
@@ -2948,10 +2775,9 @@ setTimeout(() => {
   console.log("Timer Done");
 }, 2000);
 
-fetch("/users")
-  .then(() => {
-    console.log("API Done");
-  });
+fetch("/users").then(() => {
+  console.log("API Done");
+});
 
 console.log("End");
 ```
@@ -3033,10 +2859,9 @@ Promise.resolve()
     console.log("D");
   });
 
-Promise.resolve()
-  .then(() => {
-    console.log("E");
-  });
+Promise.resolve().then(() => {
+  console.log("E");
+});
 
 console.log("F");
 ```

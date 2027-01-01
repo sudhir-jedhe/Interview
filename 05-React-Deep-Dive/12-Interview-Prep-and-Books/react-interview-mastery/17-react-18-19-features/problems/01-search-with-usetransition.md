@@ -6,12 +6,14 @@ Build a search box that filters a large list (thousands of items) as the user ty
 
 ## Solution
 
-```jsx
+```js
 import { useState, useTransition, useMemo } from "react";
 
 function expensiveFilter(items, query) {
   // Simulate a heavy synchronous computation over a big list.
-  return items.filter((item) => item.toLowerCase().includes(query.toLowerCase()));
+  return items.filter((item) =>
+    item.toLowerCase().includes(query.toLowerCase()),
+  );
 }
 
 export default function SearchWithTransition({ items }) {
@@ -36,12 +38,10 @@ export default function SearchWithTransition({ items }) {
 
   return (
     <div>
-      <input
-        value={inputValue}
-        onChange={handleChange}
-        placeholder="Search…"
-      />
-      {isPending && <span style={{ marginLeft: 8, color: "#888" }}>updating…</span>}
+      <input value={inputValue} onChange={handleChange} placeholder="Search…" />
+      {isPending && (
+        <span style={{ marginLeft: 8, color: "#888" }}>updating…</span>
+      )}
       <ul style={{ opacity: isPending ? 0.6 : 1 }}>
         {filteredItems.map((item) => (
           <li key={item}>{item}</li>

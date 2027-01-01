@@ -13,7 +13,7 @@ Complete React implementation
 
 ### **Timer component**
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function Timer() {
@@ -91,4 +91,3 @@ export default Timer;
 | How would you persist timer state?    | Storage or backend, depending on requirements            |
 
 **Important senior-level improvement:** For a stopwatch that must remain accurate even when browser tabs are inactive or timers are delayed, calculate elapsed time using `Date.now()` rather than assuming every interval callback runs exactly once per second.
-

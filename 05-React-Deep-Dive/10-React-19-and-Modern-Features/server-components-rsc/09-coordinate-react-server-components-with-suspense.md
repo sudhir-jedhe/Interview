@@ -32,14 +32,14 @@ In RSC, Server Components can be native `async` functions. When an `async` Serve
 
 #### 1. Async Server Component (`RecentPosts.server.jsx`)
 
-```jsx
+```js
 // Async Server Component: Executes strictly on the server / Node.js runtime
-import { db } from '@/lib/db';
+import { db } from "@/lib/db";
 
 export async function RecentPosts() {
   // Awaits database directly without useEffect or API routes
   const posts = await db.posts.findMany({
-    orderBy: { createdAt: 'desc' },
+    orderBy: { createdAt: "desc" },
     take: 5,
   });
 
@@ -54,18 +54,17 @@ export async function RecentPosts() {
     </ul>
   );
 }
-
 ```
 
 ---
 
 #### 2. Layout / Page with Suspense Boundaries (`Page.jsx`)
 
-```jsx
-import { Suspense } from 'react';
-import { RecentPosts } from './RecentPosts';
-import { UserProfileHeader } from './UserProfileHeader';
-import { PostsSkeleton, ProfileSkeleton } from './Skeletons';
+```js
+import { Suspense } from "react";
+import { RecentPosts } from "./RecentPosts";
+import { UserProfileHeader } from "./UserProfileHeader";
+import { PostsSkeleton, ProfileSkeleton } from "./Skeletons";
 
 export default function FeedPage() {
   return (
@@ -85,7 +84,6 @@ export default function FeedPage() {
     </main>
   );
 }
-
 ```
 
 ---
@@ -99,17 +97,16 @@ When React streams a suspended Server Component, it sends two streams interleave
 
 #### What React Injects into the HTML
 
-* **Initial Shell:**
+- **Initial Shell:**
 
 ```html
 <!-- Fallback rendered in-place with a generated placeholder ID -->
 <div id="S:0">
   <div class="skeleton-shimmer">Loading posts...</div>
 </div>
-
 ```
 
-* **Streamed Chunk (appended at bottom of HTML once DB resolves):**
+- **Streamed Chunk (appended at bottom of HTML once DB resolves):**
 
 ```html
 <!-- Hidden container carrying the resolved markup -->
@@ -122,7 +119,6 @@ When React streams a suspended Server Component, it sends two streams interleave
 <script>
   $RC("S:0", "S:0-content");
 </script>
-
 ```
 
 ---
@@ -131,17 +127,17 @@ When React streams a suspended Server Component, it sends two streams interleave
 
 When Client Components (interactive buttons, forms) are nested inside streamed Server Components, `<Suspense>` coordinates **Selective Hydration**:
 
-* **Unblocking Hydration:** React doesn't wait for all server chunks to stream in before making earlier parts of the page interactive. The static navigation and headers hydrate immediately while lower `<Suspense>` boundaries are still streaming.
-* **User-Prioritized Hydration:** If a user clicks an unhydrated button inside a partially loaded section, React pauses background hydration of other nodes and **prioritizes hydrating the clicked component** on the next microtask.
+- **Unblocking Hydration:** React doesn't wait for all server chunks to stream in before making earlier parts of the page interactive. The static navigation and headers hydrate immediately while lower `<Suspense>` boundaries are still streaming.
+- **User-Prioritized Hydration:** If a user clicks an unhydrated button inside a partially loaded section, React pauses background hydration of other nodes and **prioritizes hydrating the clicked component** on the next microtask.
 
 ---
 
 ### Key Architectural Guidelines
 
-* **Colocate Data Fetching in Leaf Components:** Avoid fetching all page data at the top-level `Page` component. Push `await fetch()` or `await db` down into the specific component wrapped in its own `<Suspense>` boundary to prevent blocking the entire route.
-* **Avoid Cascading Waterfalls:** When multiple async server components are siblings, wrap them in parallel `<Suspense>` boundaries so their promises execute concurrently on the server rather than sequentially:
+- **Colocate Data Fetching in Leaf Components:** Avoid fetching all page data at the top-level `Page` component. Push `await fetch()` or `await db` down into the specific component wrapped in its own `<Suspense>` boundary to prevent blocking the entire route.
+- **Avoid Cascading Waterfalls:** When multiple async server components are siblings, wrap them in parallel `<Suspense>` boundaries so their promises execute concurrently on the server rather than sequentially:
 
-```jsx
+```js
 // Parallel streaming: Both queries execute simultaneously
 <div className="dashboard-grid">
   <Suspense fallback={<AnalyticsSkeleton />}>
@@ -151,5 +147,4 @@ When Client Components (interactive buttons, forms) are nested inside streamed S
     <RecentActivityWidget />
   </Suspense>
 </div>
-
 ```

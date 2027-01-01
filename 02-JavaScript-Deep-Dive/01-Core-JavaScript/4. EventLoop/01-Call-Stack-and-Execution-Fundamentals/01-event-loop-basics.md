@@ -31,11 +31,11 @@ A simple rule:
 console.log("A");
 
 setTimeout(() => {
-    console.log("B");
+  console.log("B");
 }, 0);
 
 Promise.resolve().then(() => {
-    console.log("C");
+  console.log("C");
 });
 
 console.log("D");
@@ -86,15 +86,15 @@ B
 console.log(1);
 
 setTimeout(() => {
-    console.log(2);
+  console.log(2);
 }, 0);
 
 Promise.resolve().then(() => {
-    console.log(3);
+  console.log(3);
 });
 
 Promise.resolve().then(() => {
-    console.log(4);
+  console.log(4);
 });
 
 console.log(5);
@@ -118,16 +118,16 @@ console.log(5);
 console.log("Start");
 
 setTimeout(() => {
-    console.log("Timeout");
+  console.log("Timeout");
 }, 0);
 
 Promise.resolve()
-.then(() => {
+  .then(() => {
     console.log("Promise1");
-})
-.then(() => {
+  })
+  .then(() => {
     console.log("Promise2");
-});
+  });
 
 console.log("End");
 ```
@@ -150,15 +150,15 @@ Notice that the second `.then()` is also a microtask.
 
 ```javascript
 setTimeout(() => {
-    console.log("A");
+  console.log("A");
 }, 0);
 
 Promise.resolve().then(() => {
-    console.log("B");
+  console.log("B");
 
-    setTimeout(() => {
-        console.log("C");
-    }, 0);
+  setTimeout(() => {
+    console.log("C");
+  }, 0);
 });
 
 console.log("D");
@@ -200,16 +200,15 @@ C
 console.log("1");
 
 setTimeout(() => {
-    console.log("2");
+  console.log("2");
 
-    Promise.resolve().then(() => {
-        console.log("3");
-    });
-
+  Promise.resolve().then(() => {
+    console.log("3");
+  });
 }, 0);
 
 Promise.resolve().then(() => {
-    console.log("4");
+  console.log("4");
 });
 
 console.log("5");
@@ -235,12 +234,11 @@ The microtask created inside the timeout runs **before** the event loop moves to
 console.log("A");
 
 Promise.resolve().then(() => {
-    console.log("B");
+  console.log("B");
 
-    Promise.resolve().then(() => {
-        console.log("C");
-    });
-
+  Promise.resolve().then(() => {
+    console.log("C");
+  });
 });
 
 console.log("D");
@@ -265,21 +263,19 @@ Microtasks can enqueue more microtasks, and they are processed before any macrot
 console.log("A");
 
 setTimeout(() => {
-    console.log("B");
+  console.log("B");
 
-    Promise.resolve().then(() => {
-        console.log("C");
-    });
-
+  Promise.resolve().then(() => {
+    console.log("C");
+  });
 }, 0);
 
 Promise.resolve().then(() => {
-    console.log("D");
+  console.log("D");
 
-    setTimeout(() => {
-        console.log("E");
-    }, 0);
-
+  setTimeout(() => {
+    console.log("E");
+  }, 0);
 });
 
 console.log("F");
@@ -302,17 +298,17 @@ E
 
 ```javascript
 Promise.resolve()
-.then(() => {
+  .then(() => {
     console.log(1);
 
     return Promise.resolve();
-})
-.then(() => {
+  })
+  .then(() => {
     console.log(2);
-});
+  });
 
 Promise.resolve().then(() => {
-    console.log(3);
+  console.log(3);
 });
 ```
 
@@ -336,11 +332,11 @@ After `1`, the next `.then()` for `2` is scheduled as a new microtask, allowing 
 console.log("A");
 
 async function test() {
-    console.log("B");
+  console.log("B");
 
-    await Promise.resolve();
+  await Promise.resolve();
 
-    console.log("C");
+  console.log("C");
 }
 
 test();
@@ -369,21 +365,20 @@ C
 console.log("Start");
 
 setTimeout(() => {
-    console.log("Timeout 1");
+  console.log("Timeout 1");
 }, 0);
 
 Promise.resolve()
-.then(() => {
+  .then(() => {
     console.log("Promise 1");
 
     setTimeout(() => {
-        console.log("Timeout 2");
+      console.log("Timeout 2");
     }, 0);
-
-})
-.then(() => {
+  })
+  .then(() => {
     console.log("Promise 2");
-});
+  });
 
 console.log("End");
 ```
@@ -407,15 +402,15 @@ Timeout 2
 console.log(1);
 
 queueMicrotask(() => {
-    console.log(2);
+  console.log(2);
 });
 
 Promise.resolve().then(() => {
-    console.log(3);
+  console.log(3);
 });
 
 setTimeout(() => {
-    console.log(4);
+  console.log(4);
 }, 0);
 
 console.log(5);
@@ -439,21 +434,19 @@ console.log(5);
 
 ```javascript
 setTimeout(() => {
-    console.log("A");
+  console.log("A");
 }, 0);
 
 Promise.resolve().then(() => {
+  console.log("B");
 
-    console.log("B");
+  setTimeout(() => {
+    console.log("C");
+  }, 0);
 
-    setTimeout(() => {
-        console.log("C");
-    }, 0);
-
-    Promise.resolve().then(() => {
-        console.log("D");
-    });
-
+  Promise.resolve().then(() => {
+    console.log("D");
+  });
 });
 
 console.log("E");
@@ -493,11 +486,11 @@ C
 
 ```javascript
 async function foo() {
-    console.log(1);
+  console.log(1);
 
-    await Promise.resolve();
+  await Promise.resolve();
 
-    console.log(2);
+  console.log(2);
 }
 
 console.log(3);
@@ -505,7 +498,7 @@ console.log(3);
 foo();
 
 Promise.resolve().then(() => {
-    console.log(4);
+  console.log(4);
 });
 
 console.log(5);
@@ -546,13 +539,13 @@ The continuation after `await` is queued as a microtask before the later `Promis
 ### 1. Which runs first?
 
 ```javascript
-Promise.then()
+Promise.then();
 ```
 
 or
 
 ```javascript
-setTimeout(fn, 0)
+setTimeout(fn, 0);
 ```
 
 **Answer:** `Promise.then()` (microtask).
@@ -571,11 +564,11 @@ setTimeout(fn, 0)
 
 ```javascript
 Promise.resolve().then(() => {
-    console.log(1);
+  console.log(1);
 
-    Promise.resolve().then(() => {
-        console.log(2);
-    });
+  Promise.resolve().then(() => {
+    console.log(2);
+  });
 });
 ```
 
@@ -596,11 +589,11 @@ Let's understand the **Event Loop** step by step using one of the most common in
 console.log("A");
 
 setTimeout(() => {
-    console.log("B");
+  console.log("B");
 }, 0);
 
 Promise.resolve().then(() => {
-    console.log("C");
+  console.log("C");
 });
 
 console.log("D");
@@ -650,16 +643,16 @@ Call Stack: Empty
 
 ```javascript
 setTimeout(() => {
-    console.log("B");
+  console.log("B");
 }, 0);
 ```
 
 What happens?
 
-* `setTimeout` itself executes immediately.
-* The callback (`console.log("B")`) **does not** go directly into the macrotask queue.
-* It is handed to the browser (or Node.js timer system).
-* After at least 0 ms have elapsed and the call stack is empty, the callback becomes eligible to enter the macrotask queue.
+- `setTimeout` itself executes immediately.
+- The callback (`console.log("B")`) **does not** go directly into the macrotask queue.
+- It is handed to the browser (or Node.js timer system).
+- After at least 0 ms have elapsed and the call stack is empty, the callback becomes eligible to enter the macrotask queue.
 
 Current state:
 
@@ -679,7 +672,7 @@ B
 
 ```javascript
 Promise.resolve().then(() => {
-    console.log("C");
+  console.log("C");
 });
 ```
 
@@ -854,13 +847,12 @@ B
 ```javascript
 console.log("Start");
 
-Promise.resolve()
-.then(() => {
-    console.log("P1");
+Promise.resolve().then(() => {
+  console.log("P1");
 
-    Promise.resolve().then(() => {
-        console.log("P2");
-    });
+  Promise.resolve().then(() => {
+    console.log("P2");
+  });
 });
 
 console.log("End");
@@ -966,15 +958,15 @@ P2
 console.log(1);
 
 setTimeout(() => {
-    console.log(2);
+  console.log(2);
 }, 0);
 
 Promise.resolve().then(() => {
-    console.log(3);
+  console.log(3);
 });
 
 Promise.resolve().then(() => {
-    console.log(4);
+  console.log(4);
 });
 
 console.log(5);
@@ -1181,11 +1173,10 @@ Whenever you see an output question:
 2. **Identify microtasks** (`Promise.then`, `await` continuation, `queueMicrotask`).
 3. **Identify macrotasks** (`setTimeout`, `setInterval`, DOM events).
 4. Execute:
-
-   * All synchronous code first.
-   * Then **all** microtasks.
-   * Then **one** macrotask.
-   * Repeat until both queues are empty.
+   - All synchronous code first.
+   - Then **all** microtasks.
+   - Then **one** macrotask.
+   - Repeat until both queues are empty.
 
 This systematic approach will help you solve even complex event loop questions during interviews.
 
@@ -1207,10 +1198,10 @@ One Call Stack → One task at a time
 
 So how does it handle:
 
-* API calls?
-* timers?
-* user clicks?
-* promises?
+- API calls?
+- timers?
+- user clicks?
+- promises?
 
 👉 It uses the **Event Loop system**
 
@@ -1245,10 +1236,10 @@ These are not part of JavaScript itself.
 
 They handle async tasks like:
 
-* `setTimeout`
-* DOM events
-* `fetch`
-* timers
+- `setTimeout`
+- DOM events
+- `fetch`
+- timers
 
 Example:
 
@@ -1264,10 +1255,10 @@ setTimeout(() => {}, 1000);
 
 Stores callbacks from:
 
-* `setTimeout`
-* `setInterval`
-* UI events
-* `setImmediate` (Node)
+- `setTimeout`
+- `setInterval`
+- UI events
+- `setImmediate` (Node)
 
 Example:
 
@@ -1290,11 +1281,11 @@ Macrotask Queue:
 
 Stores:
 
-* `Promise.then`
-* `catch`
-* `finally`
-* `queueMicrotask`
-* `MutationObserver`
+- `Promise.then`
+- `catch`
+- `finally`
+- `queueMicrotask`
+- `MutationObserver`
 
 Example:
 
@@ -1444,8 +1435,8 @@ Chef can cook only ONE dish at a time.
 
 They take orders like:
 
-* timer requests
-* API calls
+- timer requests
+- API calls
 
 ---
 
@@ -1561,10 +1552,10 @@ REPEAT
 
 Because JavaScript is single-threaded, but web apps need:
 
-* timers
-* APIs
-* user interactions
-* background tasks
+- timers
+- APIs
+- user interactions
+- background tasks
 
 So Event Loop enables:
 
@@ -1586,10 +1577,10 @@ Say:
 
 If you want, I can next give you:
 
-* 🔥 20 FAANG-level event loop questions
-* 🔥 React + event loop combined tricky questions
-* 🔥 Visual diagram-based explanation
-* 🔥 Real interview coding rounds
+- 🔥 20 FAANG-level event loop questions
+- 🔥 React + event loop combined tricky questions
+- 🔥 Visual diagram-based explanation
+- 🔥 Real interview coding rounds
 
 Just tell 👍
 Here are **FAANG-level Event Loop + React + JavaScript tricky interview questions** with clear reasoning. These are the exact patterns interviewers use to test deep understanding.
@@ -1623,9 +1614,9 @@ D
 
 ### Key idea
 
-* Sync first → A, E
-* Microtask → C
-* Macrotasks → B, D
+- Sync first → A, E
+- Microtask → C
+- Macrotasks → B, D
 
 ---
 
@@ -1662,8 +1653,8 @@ console.log("5");
 
 ### Why?
 
-* Microtasks execute FIFO
-* Second `.then()` waits for chain resolution
+- Microtasks execute FIFO
+- Second `.then()` waits for chain resolution
 
 ---
 
@@ -1697,13 +1688,13 @@ D
 
 ### Key idea
 
-* `await` = microtask split point
+- `await` = microtask split point
 
 ---
 
 # 🔥 4. React State + Event Loop Trap
 
-```jsx id="q4"
+```js id="q4"
 function App() {
   const [count, setCount] = React.useState(0);
 
@@ -1735,15 +1726,15 @@ Both updates use **stale closure (`count = 0`)**
 
 So:
 
-* first update → 1
-* timeout update → overwrites with 1 again
+- first update → 1
+- timeout update → overwrites with 1 again
 
 ---
 
 # 🔥 5. Fix Version (Interview favorite)
 
 ```javascript id="q5"
-setCount(prev => prev + 1);
+setCount((prev) => prev + 1);
 ```
 
 Now:
@@ -1765,7 +1756,6 @@ setTimeout(() => {
   Promise.resolve().then(() => {
     console.log("promise inside timeout");
   });
-
 }, 0);
 
 Promise.resolve().then(() => {
@@ -1792,7 +1782,7 @@ timeout2
 
 ### Key idea
 
-* Microtasks inside macrotask run immediately after that macrotask
+- Microtasks inside macrotask run immediately after that macrotask
 
 ---
 
@@ -1847,7 +1837,7 @@ Sync → Microtask → Macrotask
 
 # 🔥 9. React + async state confusion
 
-```jsx id="q9"
+```js id="q9"
 function App() {
   const [count, setCount] = React.useState(0);
 
@@ -1892,7 +1882,6 @@ setTimeout(() => {
   setTimeout(() => {
     console.log(4);
   }, 0);
-
 }, 0);
 
 Promise.resolve().then(() => {
@@ -1943,10 +1932,10 @@ Say:
 
 I can give you:
 
-* 🔥 30 trickiest output questions (FAANG level)
-* 🔥 React concurrency + event loop (very advanced)
-* 🔥 Coding round problems based on event loop
-* 🔥 Real interview simulation (I ask, you answer)
+- 🔥 30 trickiest output questions (FAANG level)
+- 🔥 React concurrency + event loop (very advanced)
+- 🔥 Coding round problems based on event loop
+- 🔥 Real interview simulation (I ask, you answer)
 
 Just tell 👍
 Great — here’s a **FAANG-level combined pack** covering:
@@ -1998,10 +1987,12 @@ C A B
 
 ```javascript
 console.log("X");
-Promise.resolve().then(() => {
-  console.log("Y");
-  return Promise.resolve();
-}).then(() => console.log("Z"));
+Promise.resolve()
+  .then(() => {
+    console.log("Y");
+    return Promise.resolve();
+  })
+  .then(() => console.log("Z"));
 ```
 
 > **Output:**
@@ -2145,28 +2136,28 @@ Instead of repeating 20 similar ones, here are **FAANG patterns they test**:
 
 ### Pattern A: Microtask chaining
 
-* Promise inside Promise
-* `.then().then()`
+- Promise inside Promise
+- `.then().then()`
 
 ### Pattern B: Macrotask ordering
 
-* multiple setTimeouts
-* nested setTimeout
+- multiple setTimeouts
+- nested setTimeout
 
 ### Pattern C: Mixed nesting
 
-* Promise inside setTimeout
-* setTimeout inside Promise
+- Promise inside setTimeout
+- setTimeout inside Promise
 
 ### Pattern D: async/await traps
 
-* await = microtask split
-* execution resumes later
+- await = microtask split
+- execution resumes later
 
 ### Pattern E: race conditions
 
-* state + async updates
-* closure capture issues
+- state + async updates
+- closure capture issues
 
 ---
 
@@ -2174,10 +2165,10 @@ Instead of repeating 20 similar ones, here are **FAANG patterns they test**:
 
 ## 🔥 1. React 18 Batching + Event Loop
 
-```jsx
+```js
 setTimeout(() => {
-  setCount(c => c + 1);
-  setCount(c => c + 1);
+  setCount((c) => c + 1);
+  setCount((c) => c + 1);
 }, 0);
 ```
 
@@ -2195,9 +2186,9 @@ setTimeout(() => {
 
 React may:
 
-* pause rendering
-* restart rendering
-* discard renders
+- pause rendering
+- restart rendering
+- discard renders
 
 👉 Event loop doesn’t guarantee render order anymore
 
@@ -2205,7 +2196,7 @@ React may:
 
 ## 🔥 3. Transition vs urgent updates
 
-```jsx
+```js
 startTransition(() => {
   setState(...);
 });
@@ -2213,14 +2204,14 @@ startTransition(() => {
 
 ### Behavior
 
-* low priority update
-* can be interrupted by microtasks/events
+- low priority update
+- can be interrupted by microtasks/events
 
 ---
 
 ## 🔥 4. Stale closure in React concurrency
 
-```jsx
+```js
 useEffect(() => {
   setTimeout(() => {
     console.log(count);
@@ -2234,15 +2225,15 @@ Always logs initial value
 
 ### Fix
 
-```jsx
-useRef
+```js
+useRef;
 ```
 
 ---
 
 ## 🔥 5. React + microtask confusion
 
-```jsx
+```js
 useEffect(() => {
   Promise.resolve().then(() => {
     setState(1);
@@ -2268,8 +2259,8 @@ function delayLog(msg, delay) {
 
 ### Requirement
 
-* must use event loop (no blocking)
-* logs after delay
+- must use event loop (no blocking)
+- logs after delay
 
 > **Solution:**
 
@@ -2430,19 +2421,19 @@ I can give you:
 
 ### 🔥 Level 2 (Senior FAANG)
 
-* React Fiber deep dive
-* Concurrent rendering internals
-* Microtask starvation bugs in production
+- React Fiber deep dive
+- Concurrent rendering internals
+- Microtask starvation bugs in production
 
 ### 🔥 Live interview simulation
 
-* I ask questions
-* You answer
-* I evaluate like Google/Microsoft interviewer
+- I ask questions
+- You answer
+- I evaluate like Google/Microsoft interviewer
 
 Just say 👍
 
-************************
+---
 
 # **JavaScript Event Loop — Review and Corrections**
 
@@ -2488,7 +2479,7 @@ Conceptual browser event-loop sequence. Rendering is not guaranteed after every 
 
 Your example:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = React.useState(0);
 
@@ -2512,10 +2503,10 @@ Correct approach:
 
 ```javascript
 function handleClick() {
-  setCount(prev => prev + 1);
+  setCount((prev) => prev + 1);
 
   setTimeout(() => {
-    setCount(prev => prev + 1);
+    setCount((prev) => prev + 1);
   }, 0);
 }
 ```
@@ -2569,8 +2560,8 @@ Your example:
 
 ```javascript
 setTimeout(() => {
-  setCount(c => c + 1);
-  setCount(c => c + 1);
+  setCount((c) => c + 1);
+  setCount((c) => c + 1);
 }, 0);
 ```
 

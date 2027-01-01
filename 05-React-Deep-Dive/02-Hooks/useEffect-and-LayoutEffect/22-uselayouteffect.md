@@ -51,7 +51,7 @@ Here is a detailed breakdown of its API, usage scenarios, and troubleshooting.
 
 ### ⚠️ Pitfall: Performance Impact
 
-Unlike `useEffect` (which runs *after* the browser paints, ensuring the UI feels fast and responsive), `useLayoutEffect` runs *before* the paint. If your setup code performs heavy calculations or slow logic, it will freeze the user's screen and cause noticeable UI stuttering. **Always prefer standard `useEffect` unless you are actively preventing a visual flicker.**
+Unlike `useEffect` (which runs _after_ the browser paints, ensuring the UI feels fast and responsive), `useLayoutEffect` runs _before_ the paint. If your setup code performs heavy calculations or slow logic, it will freeze the user's screen and cause noticeable UI stuttering. **Always prefer standard `useEffect` unless you are actively preventing a visual flicker.**
 
 ---
 
@@ -65,14 +65,14 @@ If you want to position a tooltip or a dropdown menu dynamically based on the wi
 2. The browser paints the screen (user sees the tooltip in the wrong spot).
 3. `useEffect` fires, measures the element, and updates the state.
 4. React re-renders, and the browser paints again (user sees the tooltip jump to the correct spot).
-*This results in an annoying visual flicker.*
+   _This results in an annoying visual flicker._
 
 ### The solution with `useLayoutEffect`
 
 By using `useLayoutEffect`, React suppresses the browser's paint until the measurement and state update have completed in a single synchronous cycle. The user never sees the intermediate wrong state.
 
-```jsx
-import { useState, useRef, useLayoutEffect } from 'react';
+```js
+import { useState, useRef, useLayoutEffect } from "react";
 
 function Tooltip() {
   const [tooltipHeight, setTooltipHeight] = useState(0);
@@ -87,12 +87,11 @@ function Tooltip() {
   }, []);
 
   return (
-    <div ref={ref} style={{ position: 'absolute', top: -tooltipHeight }}>
+    <div ref={ref} style={{ position: "absolute", top: -tooltipHeight }}>
       This is a perfectly positioned tooltip!
     </div>
   );
 }
-
 ```
 
 ---

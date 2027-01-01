@@ -6,7 +6,7 @@ Let's build a **Tabs Compound Component** from scratch.
 
 Consumer should write:
 
-```jsx
+```js
 <Tabs defaultTab="home">
   <Tabs.List>
     <Tabs.Tab tabKey="home">Home</Tabs.Tab>
@@ -24,4 +24,3 @@ Consumer should write:
 Very declarative.
 
 ---
-

@@ -47,7 +47,7 @@ const obj = {
   value: 5,
   arrowFunc: () => {
     console.log(this.value); // `this` refers to the outer scope, not `obj`
-  }
+  },
 };
 obj.arrowFunc(); // `this` refers to the global context, not `obj`
 ```
@@ -60,9 +60,9 @@ Example:
 ```javascript
 const obj = {
   value: 5,
-  normalFunc: function() {
+  normalFunc: function () {
     console.log(this.value); // `this` refers to `obj`
-  }
+  },
 };
 obj.normalFunc(); // `this` refers to `obj`
 ```
@@ -77,7 +77,7 @@ Example:
 const Person = (name) => {
   this.name = name;
 };
-const john = new Person('John'); // Error: Person is not a constructor
+const john = new Person("John"); // Error: Person is not a constructor
 ```
 
 `Normal Functions:`
@@ -171,7 +171,7 @@ const obj = {
   value: 10,
   method: () => {
     console.log(this.value); // `this` refers to the global object, not `obj`
-  }
+  },
 };
 obj.method(); // `this` is not bound to `obj`
 ```
@@ -184,9 +184,9 @@ Example:
 ```javascript
 const obj = {
   value: 10,
-  method: function() {
+  method: function () {
     console.log(this.value); // `this` refers to `obj`
-  }
+  },
 };
 obj.method(); // 10
 ```
@@ -241,7 +241,7 @@ JavaScript performs:
 5. Returns object
 ```
 
-***
+---
 
 # 2. `super`
 
@@ -254,33 +254,26 @@ Parent Class Constructor
 Parent Class Methods
 ```
 
-***
+---
 
 ## Calling Parent Constructor
 
 ```javascript
 class Person {
-
   constructor(name) {
     this.name = name;
   }
 }
 
 class Employee extends Person {
-
   constructor(name, role) {
-
     super(name);
 
     this.role = role;
   }
 }
 
-const emp =
-  new Employee(
-    "Sudhir",
-    "Project Lead"
-  );
+const emp = new Employee("Sudhir", "Project Lead");
 
 console.log(emp);
 ```
@@ -294,7 +287,7 @@ Output:
 }
 ```
 
-***
+---
 
 ## Why `super()`?
 
@@ -302,9 +295,7 @@ Without it:
 
 ```javascript
 class Employee extends Person {
-
   constructor(name) {
-
     this.name = name;
   }
 }
@@ -317,35 +308,26 @@ Must call super constructor
 before accessing 'this'
 ```
 
-***
+---
 
 ## Calling Parent Method
 
 ```javascript
 class Person {
-
   greet() {
     return "Hello";
   }
 }
 
 class Employee extends Person {
-
   greet() {
-
-    return (
-      super.greet() +
-      " Sudhir"
-    );
+    return super.greet() + " Sudhir";
   }
 }
 
-const emp =
-  new Employee();
+const emp = new Employee();
 
-console.log(
-  emp.greet()
-);
+console.log(emp.greet());
 ```
 
 Output:
@@ -354,7 +336,7 @@ Output:
 Hello Sudhir
 ```
 
-***
+---
 
 # 3. `new.target`
 
@@ -367,16 +349,13 @@ Which constructor
 was called with new
 ```
 
-***
+---
 
 ## Example
 
 ```javascript
 function Person() {
-
-  console.log(
-    new.target
-  );
+  console.log(new.target);
 }
 
 new Person();
@@ -388,16 +367,13 @@ Output:
 [Function: Person]
 ```
 
-***
+---
 
 ## Called Without `new`
 
 ```javascript
 function Person() {
-
-  console.log(
-    new.target
-  );
+  console.log(new.target);
 }
 
 Person();
@@ -409,25 +385,21 @@ Output:
 undefined
 ```
 
-***
+---
 
 # Enforce Object Creation
 
 ```javascript
 function User(name) {
-
   if (!new.target) {
-
-    throw new Error(
-      "Use new keyword"
-    );
+    throw new Error("Use new keyword");
   }
 
   this.name = name;
 }
 ```
 
-***
+---
 
 ### Correct
 
@@ -441,7 +413,7 @@ Output:
 Success
 ```
 
-***
+---
 
 ### Incorrect
 
@@ -455,23 +427,18 @@ Output:
 Error: Use new keyword
 ```
 
-***
+---
 
 # `new.target` with Inheritance
 
 ```javascript
 class Person {
-
   constructor() {
-
-    console.log(
-      new.target.name
-    );
+    console.log(new.target.name);
   }
 }
 
-class Employee
-  extends Person {}
+class Employee extends Person {}
 
 new Employee();
 ```
@@ -492,7 +459,7 @@ to the actual class
 being instantiated
 ```
 
-***
+---
 
 # Real Interview Example
 
@@ -504,35 +471,27 @@ Use:
 
 ```javascript
 class Shape {
-
   constructor() {
-
-    if (
-      new.target === Shape
-    ) {
-
-      throw new Error(
-        "Cannot instantiate Shape"
-      );
+    if (new.target === Shape) {
+      throw new Error("Cannot instantiate Shape");
     }
   }
 }
 
-class Circle
-  extends Shape {}
+class Circle extends Shape {}
 
 new Circle(); // ✅
 
-new Shape();  // ❌
+new Shape(); // ❌
 ```
 
-***
+---
 
 # React Connection
 
 In modern React:
 
-```jsx
+```js
 function App() {}
 ```
 
@@ -560,7 +519,7 @@ Inheritance
 OOP Design
 ```
 
-***
+---
 
 # Interview Comparison
 
@@ -571,24 +530,22 @@ OOP Design
 | `super.method()` | Call parent method                             |
 | `new.target`     | Detect constructor actually invoked with `new` |
 
-***
+---
 
 # Senior Interview Answer
 
 ```javascript
 class Employee extends Person {
-
   constructor(name) {
-
     super(name);
   }
 }
 ```
 
-* `new` creates an object instance and binds `this`.
-* `super()` invokes the parent constructor and must be called before using `this` in derived classes.
-* `super.method()` allows access to parent methods.
-* `new.target` returns the constructor that was directly instantiated and is commonly used to enforce constructor invocation rules or simulate abstract classes.
+- `new` creates an object instance and binds `this`.
+- `super()` invokes the parent constructor and must be called before using `this` in derived classes.
+- `super.method()` allows access to parent methods.
+- `new.target` returns the constructor that was directly instantiated and is commonly used to enforce constructor invocation rules or simulate abstract classes.
 
 Arrow functions are a very common React interview topic, especially when discussing `this`, event handlers, and array methods. They are also explicitly referenced in the JavaScript and React interview preparation material found in your environment.
 
@@ -618,7 +575,7 @@ const add = (a, b) => {
 const add = (a, b) => a + b;
 ```
 
-***
+---
 
 # 2. `this` Binding (Most Important Difference)
 
@@ -632,7 +589,7 @@ const user = {
 
   greet: function () {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet();
@@ -644,7 +601,7 @@ Output:
 Sudhir
 ```
 
-***
+---
 
 ## Arrow Function
 
@@ -658,7 +615,7 @@ const user = {
 
   greet: () => {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet();
@@ -670,7 +627,7 @@ Output:
 undefined
 ```
 
-***
+---
 
 # 3. React Class Components
 
@@ -678,14 +635,12 @@ Before arrow functions, React developers often used `bind(this)`. React training
 
 ### Normal Function
 
-```jsx
+```js
 class App extends React.Component {
-
   constructor(props) {
     super(props);
 
-    this.handleClick =
-      this.handleClick.bind(this);
+    this.handleClick = this.handleClick.bind(this);
   }
 
   handleClick() {
@@ -693,36 +648,23 @@ class App extends React.Component {
   }
 
   render() {
-    return (
-      <button
-        onClick={this.handleClick}
-      >
-        Click
-      </button>
-    );
+    return <button onClick={this.handleClick}>Click</button>;
   }
 }
 ```
 
-***
+---
 
 ### Arrow Function
 
-```jsx
+```js
 class App extends React.Component {
-
   handleClick = () => {
     console.log(this);
   };
 
   render() {
-    return (
-      <button
-        onClick={this.handleClick}
-      >
-        Click
-      </button>
-    );
+    return <button onClick={this.handleClick}>Click</button>;
   }
 }
 ```
@@ -735,7 +677,7 @@ Benefit:
 ✅ Lexical this
 ```
 
-***
+---
 
 # 4. Constructor Support
 
@@ -746,13 +688,12 @@ function Person(name) {
   this.name = name;
 }
 
-const p =
-  new Person("Sudhir");
+const p = new Person("Sudhir");
 ```
 
 Works ✅
 
-***
+---
 
 ### Arrow Function
 
@@ -770,7 +711,7 @@ Error ❌
 TypeError: Person is not a constructor
 ```
 
-***
+---
 
 # 5. Arguments Object
 
@@ -790,7 +731,7 @@ Output:
 [1,2,3]
 ```
 
-***
+---
 
 ### Arrow Function
 
@@ -810,7 +751,7 @@ const test = (...args) => {
 };
 ```
 
-***
+---
 
 # 6. Arrow Functions in Array Methods
 
@@ -819,13 +760,9 @@ React applications heavily use array methods such as `map()` and `filter()` for 
 ## `map()`
 
 ```javascript
-const nums =
-  [1, 2, 3];
+const nums = [1, 2, 3];
 
-const doubled =
-  nums.map(
-    num => num * 2
-  );
+const doubled = nums.map((num) => num * 2);
 
 console.log(doubled);
 ```
@@ -833,46 +770,35 @@ console.log(doubled);
 Output:
 
 ```javascript
-[2,4,6]
+[2, 4, 6];
 ```
 
-***
+---
 
 ## React List Rendering
 
-```jsx
-const users = [
-  "Sudhir",
-  "John",
-  "Apoorva"
-];
+```js
+const users = ["Sudhir", "John", "Apoorva"];
 
 function Users() {
-
   return (
     <ul>
-      {users.map(user => (
-        <li key={user}>
-          {user}
-        </li>
+      {users.map((user) => (
+        <li key={user}>{user}</li>
       ))}
     </ul>
   );
 }
 ```
 
-***
+---
 
 ## `filter()`
 
 ```javascript
-const numbers =
-  [1,2,3,4,5];
+const numbers = [1, 2, 3, 4, 5];
 
-const even =
-  numbers.filter(
-    num => num % 2 === 0
-  );
+const even = numbers.filter((num) => num % 2 === 0);
 
 console.log(even);
 ```
@@ -880,23 +806,17 @@ console.log(even);
 Output:
 
 ```javascript
-[2,4]
+[2, 4];
 ```
 
-***
+---
 
 ## `reduce()`
 
 ```javascript
-const nums =
-  [1,2,3,4];
+const nums = [1, 2, 3, 4];
 
-const sum =
-  nums.reduce(
-    (acc, curr) =>
-      acc + curr,
-    0
-  );
+const sum = nums.reduce((acc, curr) => acc + curr, 0);
 
 console.log(sum);
 ```
@@ -907,25 +827,25 @@ Output:
 10
 ```
 
-***
+---
 
 # Interview Comparison Table
 
 | Feature                       | Arrow Function | Normal Function |
 | ----------------------------- | -------------- | --------------- |
-| Short Syntax                  | ✅              | ❌               |
-| Own `this`                    | ❌              | ✅               |
-| Needs `bind(this)`            | ❌              | ✅               |
-| Constructor (`new`)           | ❌              | ✅               |
-| `arguments` Object            | ❌              | ✅               |
-| Great for `map/filter/reduce` | ✅              | ✅               |
-| Most Common in Modern React   | ✅              | ❌               |
+| Short Syntax                  | ✅             | ❌              |
+| Own `this`                    | ❌             | ✅              |
+| Needs `bind(this)`            | ❌             | ✅              |
+| Constructor (`new`)           | ❌             | ✅              |
+| `arguments` Object            | ❌             | ✅              |
+| Great for `map/filter/reduce` | ✅             | ✅              |
+| Most Common in Modern React   | ✅             | ❌              |
 
 # Senior React Interview Answer
 
 > Arrow functions use **lexical `this`**, meaning they inherit `this` from the surrounding scope instead of creating their own. This makes them ideal for React event handlers because they eliminate the need for manual `bind(this)` calls in class components. They are also widely used with array methods such as `map()`, `filter()`, and `reduce()` to render lists, transform data, and perform immutable state updates in React applications.
 
-*****************
+---
 
 # **Arrow Functions vs Normal Functions in JavaScript**
 
@@ -990,7 +910,7 @@ Arrow function syntax variations:
 const greet = () => "Hello";
 
 // One parameter
-const square = number => number * number;
+const square = (number) => number * number;
 
 // Multiple parameters
 const add = (a, b) => a + b;
@@ -1004,7 +924,7 @@ const calculate = (a, b) => {
 // Returning an object
 const getUser = () => ({
   name: "John",
-  age: 30
+  age: 30,
 });
 ```
 
@@ -1028,7 +948,7 @@ const user = {
 
   greet: function () {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet();
@@ -1052,7 +972,7 @@ const user = {
 
   greet: () => {
     console.log(this.name);
-  }
+  },
 };
 
 user.greet();
@@ -1072,11 +992,10 @@ const user = {
     setTimeout(function () {
       console.log(this.name);
     }, 1000);
-  }
+  },
 };
 
 user.greet();
 ```
 
 The callback's `this` is not `user`.
-

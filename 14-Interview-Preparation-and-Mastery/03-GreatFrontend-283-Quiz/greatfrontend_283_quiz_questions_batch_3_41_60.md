@@ -8,13 +8,14 @@ This file covers quiz questions **41 to 60** with detailed explanations, compari
 
 ### Answer & Detail
 
-A **closure** is the combination of a function bundled together with references to its surrounding **lexical environment**. In other words, an inner function retains access to the outer function's variables *even after the outer function has finished executing*.
+A **closure** is the combination of a function bundled together with references to its surrounding **lexical environment**. In other words, an inner function retains access to the outer function's variables _even after the outer function has finished executing_.
 
 **Common use cases:**
-* **Data privacy / encapsulation:** Creating private state that can only be modified through returned methods.
-* **Function factories / currying:** Generating specialized functions pre-configured with specific parameters.
-* **Callbacks & event handlers:** Remembering context inside `setTimeout`, promises, or DOM listeners.
-* **Memoization:** Caching results in a private `Map` across invocations.
+
+- **Data privacy / encapsulation:** Creating private state that can only be modified through returned methods.
+- **Function factories / currying:** Generating specialized functions pre-configured with specific parameters.
+- **Callbacks & event handlers:** Remembering context inside `setTimeout`, promises, or DOM listeners.
+- **Memoization:** Caching results in a private `Map` across invocations.
 
 ### Example
 
@@ -29,7 +30,7 @@ function makeCounter(initial = 0) {
 
 const counter = makeCounter(10);
 counter.increment(); // 11
-counter.get();       // 11
+counter.get(); // 11
 ```
 
 ## 42. What is the `useId` hook in React and when should it be used?
@@ -42,11 +43,11 @@ counter.get();       // 11
 
 **When to use it:** Linking form `<label htmlFor>` with `<input id>`, or accessibility attributes like `aria-describedby` / `aria-labelledby`.
 
-*Important:* Do **not** use `useId()` to generate `key` props in lists.
+_Important:_ Do **not** use `useId()` to generate `key` props in lists.
 
 ### Example
 
-```jsx
+```js
 function EmailField() {
   const id = useId();
   return (
@@ -65,6 +66,7 @@ function EmailField() {
 ### Answer & Detail
 
 A **higher-order function (HOF)** is a function that does at least one of the following:
+
 1. Takes one or more **functions as arguments** (e.g., `Array.prototype.map`, `filter`, `reduce`, `setTimeout`).
 2. **Returns a function** as its result (e.g., `debounce`, `memoize`, `curry`).
 
@@ -73,7 +75,7 @@ A **higher-order function (HOF)** is a function that does at least one of the fo
 ```javascript
 function withLogging(fn) {
   return function (...args) {
-    console.log('Calling with:', args);
+    console.log("Calling with:", args);
     return fn(...args);
   };
 }
@@ -89,15 +91,16 @@ add(2, 3); // Logs: Calling with: [2, 3] -> returns 5
 ### Answer & Detail
 
 Re-rendering is the process where React **calls your component function again** to compute a new Virtual DOM tree when:
-* The component's **state** changes (`useState` / `useReducer` setter called with a different value per `Object.is`).
-* Its **parent component** re-renders (by default, all children re-render unless wrapped in `React.memo`).
-* A consumed **Context** value changes.
 
-**Crucial distinction:** A React *re-render* does **not** necessarily mean the browser DOM is mutated. React diffs the new Virtual DOM against the previous one (reconciliation) and only commits actual changes to the real DOM.
+- The component's **state** changes (`useState` / `useReducer` setter called with a different value per `Object.is`).
+- Its **parent component** re-renders (by default, all children re-render unless wrapped in `React.memo`).
+- A consumed **Context** value changes.
+
+**Crucial distinction:** A React _re-render_ does **not** necessarily mean the browser DOM is mutated. React diffs the new Virtual DOM against the previous one (reconciliation) and only commits actual changes to the real DOM.
 
 ### Example
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
   // Clicking button re-renders Parent AND Child (even though Child takes no props)
@@ -122,7 +125,7 @@ This keeps the DOM cleaner, avoids breaking CSS layouts (like Flexbox/Grid or `<
 
 ### Example
 
-```jsx
+```js
 function TableCells() {
   return (
     <>
@@ -139,13 +142,13 @@ function TableCells() {
 
 ### Answer & Detail
 
-| Feature | ES2015 `class` | ES5 Function Constructor |
-| --- | --- | --- |
-| Hoisting | **Not hoisted** (TDZ, like `let`/`const`) | Hoisted (if function declaration) |
-| Calling without `new` | Throws `TypeError` | Allowed (runs as regular function) |
-| Strict mode | Body is **always** in strict mode | Opt-in (`'use strict';`) |
-| Method enumerability | Prototype methods are **non-enumerable** | Enumerable by default |
-| Inheritance | Clean `extends` & `super` syntax | Manual `Object.create()` + `.call()` |
+| Feature               | ES2015 `class`                            | ES5 Function Constructor             |
+| --------------------- | ----------------------------------------- | ------------------------------------ |
+| Hoisting              | **Not hoisted** (TDZ, like `let`/`const`) | Hoisted (if function declaration)    |
+| Calling without `new` | Throws `TypeError`                        | Allowed (runs as regular function)   |
+| Strict mode           | Body is **always** in strict mode         | Opt-in (`'use strict';`)             |
+| Method enumerability  | Prototype methods are **non-enumerable**  | Enumerable by default                |
+| Inheritance           | Clean `extends` & `super` syntax          | Manual `Object.create()` + `.call()` |
 
 ### Example
 
@@ -171,8 +174,8 @@ Most DOM events bubble by default (exceptions include `focus`, `blur`, `mouseent
 ### Example
 
 ```javascript
-parent.addEventListener('click', () => console.log('Parent clicked'));
-child.addEventListener('click', () => console.log('Child clicked'));
+parent.addEventListener("click", () => console.log("Parent clicked"));
+child.addEventListener("click", () => console.log("Child clicked"));
 // Clicking child logs: "Child clicked", then "Parent clicked"
 ```
 
@@ -182,11 +185,11 @@ child.addEventListener('click', () => console.log('Child clicked'));
 
 ### Answer & Detail
 
-`forwardRef` lets a component **expose a DOM node or child ref** to its parent component. *(Note: In React 19+, `ref` can be passed as a regular prop without `forwardRef`, though `forwardRef` remains widely used in React 18 and earlier.)*
+`forwardRef` lets a component **expose a DOM node or child ref** to its parent component. _(Note: In React 19+, `ref` can be passed as a regular prop without `forwardRef`, though `forwardRef` remains widely used in React 18 and earlier.)_
 
 ### Example
 
-```jsx
+```js
 const TextInput = forwardRef(function TextInput(props, ref) {
   return <input ref={ref} {...props} />;
 });
@@ -203,15 +206,17 @@ function Form() {
 
 ### Answer & Detail
 
-Event capturing (also called the *trickling phase*) is the opposite of bubbling: the event travels **downward** from the root (`window` → `document` → `html` → `body` → parent) **to the target element** *before* the bubbling phase begins.
+Event capturing (also called the _trickling phase_) is the opposite of bubbling: the event travels **downward** from the root (`window` → `document` → `html` → `body` → parent) **to the target element** _before_ the bubbling phase begins.
 
 To listen during the capturing phase, pass `{ capture: true }` (or `true`) as the third argument to `addEventListener`.
 
 ### Example
 
 ```javascript
-parent.addEventListener('click', () => console.log('Parent (capture)'), { capture: true });
-child.addEventListener('click', () => console.log('Child (target)'));
+parent.addEventListener("click", () => console.log("Parent (capture)"), {
+  capture: true,
+});
+child.addEventListener("click", () => console.log("Child (target)"));
 // Clicking child logs: "Parent (capture)", then "Child (target)"
 ```
 
@@ -226,7 +231,7 @@ child.addEventListener('click', () => console.log('Child (target)'));
 
 ### Example
 
-```jsx
+```js
 function ProfilePage({ userId }) {
   // Whenever userId changes, ProfileEditor resets all its internal state
   return <ProfileEditor key={userId} userId={userId} />;
@@ -239,16 +244,16 @@ function ProfilePage({ userId }) {
 
 ### Answer & Detail
 
-* **`mouseenter`:** Does **not** bubble. Fires **only** when the pointer enters the element itself—moving over its child elements does *not* re-fire it.
-* **`mouseover`:** **Bubbles**. Fires when the pointer enters the element **or any of its descendants**.
+- **`mouseenter`:** Does **not** bubble. Fires **only** when the pointer enters the element itself—moving over its child elements does _not_ re-fire it.
+- **`mouseover`:** **Bubbles**. Fires when the pointer enters the element **or any of its descendants**.
 
 The same distinction applies to `mouseleave` vs `mouseout`.
 
 ### Example
 
 ```javascript
-box.addEventListener('mouseenter', () => console.log('Entered box once'));
-box.addEventListener('mouseover', () => console.log('Entered box or a child'));
+box.addEventListener("mouseenter", () => console.log("Entered box once"));
+box.addEventListener("mouseover", () => console.log("Entered box or a child"));
 ```
 
 ## 52. Why does React recommend against mutating state?
@@ -258,13 +263,14 @@ box.addEventListener('mouseover', () => console.log('Entered box or a child'));
 ### Answer & Detail
 
 React checks if state changed using a **shallow reference comparison (`Object.is`)**. If you mutate an object or array in place and pass the same reference back to the setter:
-* React assumes **nothing changed** and **skips the re-render**.
-* Features like `React.memo`, `useEffect` dependencies, and `useMemo` break.
-* Time-travel debugging, undo/redo, and React Concurrent Mode become unreliable because previous state snapshots are overwritten.
+
+- React assumes **nothing changed** and **skips the re-render**.
+- Features like `React.memo`, `useEffect` dependencies, and `useMemo` break.
+- Time-travel debugging, undo/redo, and React Concurrent Mode become unreliable because previous state snapshots are overwritten.
 
 ### Example
 
-```jsx
+```js
 // Bad: mutates in place (same array reference -> no re-render)
 items.push(newItem);
 setItems(items);
@@ -281,11 +287,11 @@ setItems((prev) => [...prev, newItem]);
 
 Error boundaries are **React class components** that catch JavaScript errors anywhere in their **child component tree** during rendering, lifecycle methods, and constructors, preventing the entire app from crashing with a blank screen. Instead, they log the error and render a fallback UI.
 
-*They do NOT catch:* Event handler errors, async code (`setTimeout`/`fetch`), SSR errors, or errors thrown inside the error boundary itself.
+_They do NOT catch:_ Event handler errors, async code (`setTimeout`/`fetch`), SSR errors, or errors thrown inside the error boundary itself.
 
 ### Example
 
-```jsx
+```js
 class ErrorBoundary extends React.Component {
   state = { hasError: false };
   static getDerivedStateFromError() {
@@ -295,7 +301,11 @@ class ErrorBoundary extends React.Component {
     console.error(error, info);
   }
   render() {
-    return this.state.hasError ? <h2>Something went wrong.</h2> : this.props.children;
+    return this.state.hasError ? (
+      <h2>Something went wrong.</h2>
+    ) : (
+      this.props.children
+    );
   }
 }
 ```
@@ -307,17 +317,18 @@ class ErrorBoundary extends React.Component {
 ### Answer & Detail
 
 Strict mode (`'use strict';`) opts a script or function into a **stricter variant of JavaScript** that catches common silent errors early and prevents unsafe features:
-* Prevents accidental global variables (`x = 5;` throws `ReferenceError`).
-* Sets `this` to `undefined` in standalone function calls instead of `window`.
-* Disallows duplicate parameter names and deleting undeletable properties.
-* Makes assigning to read-only properties (`NaN`, non-writable descriptors) throw a `TypeError`.
 
-*Note:* ES modules and `class` bodies are automatically in strict mode.
+- Prevents accidental global variables (`x = 5;` throws `ReferenceError`).
+- Sets `this` to `undefined` in standalone function calls instead of `window`.
+- Disallows duplicate parameter names and deleting undeletable properties.
+- Makes assigning to read-only properties (`NaN`, non-writable descriptors) throw a `TypeError`.
+
+_Note:_ ES modules and `class` bodies are automatically in strict mode.
 
 ### Example
 
 ```javascript
-'use strict';
+"use strict";
 undeclaredVar = 10; // ReferenceError: undeclaredVar is not defined
 ```
 
@@ -327,8 +338,8 @@ undeclaredVar = 10; // ReferenceError: undeclaredVar is not defined
 
 ### Answer & Detail
 
-* **Synchronous functions:** Execute sequentially, line by line, **blocking** further execution on the call stack until they finish and return a value.
-* **Asynchronous functions:** Start an operation (e.g., network request, timer, file I/O) and **yield control** back to the event loop immediately, allowing other code to run while waiting. The result is delivered later via a callback, `Promise`, or `async`/`await`.
+- **Synchronous functions:** Execute sequentially, line by line, **blocking** further execution on the call stack until they finish and return a value.
+- **Asynchronous functions:** Start an operation (e.g., network request, timer, file I/O) and **yield control** back to the event loop immediately, allowing other code to run while waiting. The result is delivered later via a callback, `Promise`, or `async`/`await`.
 
 ### Example
 
@@ -338,7 +349,7 @@ const result = 2 + 2;
 
 // Async
 async function loadUser() {
-  const res = await fetch('/api/user');
+  const res = await fetch("/api/user");
   return res.json();
 }
 ```
@@ -350,6 +361,7 @@ async function loadUser() {
 ### Answer & Detail
 
 A balanced testing strategy follows the Testing Trophy / Pyramid:
+
 1. **Static Analysis:** TypeScript and ESLint catch type and logic errors early.
 2. **Unit Tests:** Test pure helpers, reducers, and custom hooks (e.g., Vitest / Jest).
 3. **Component / Integration Tests:** Render components and interact with them **the way a user would** using **React Testing Library** (querying by role/label, firing clicks/typing with `userEvent`, asserting visible output rather than internal state).
@@ -357,11 +369,11 @@ A balanced testing strategy follows the Testing Trophy / Pyramid:
 
 ### Example
 
-```jsx
-test('increments counter on click', async () => {
+```js
+test("increments counter on click", async () => {
   render(<Counter />);
-  await userEvent.click(screen.getByRole('button', { name: /increment/i }));
-  expect(screen.getByText('Count: 1')).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: /increment/i }));
+  expect(screen.getByText("Count: 1")).toBeInTheDocument();
 });
 ```
 
@@ -372,14 +384,16 @@ test('increments counter on click', async () => {
 ### Answer & Detail
 
 **Pros:**
-* Avoids deeply nested "callback hell" via flat `.then()` chaining or `async`/`await`.
-* Centralized error handling with a single `.catch()` or `try`/`catch`.
-* Built-in concurrency combinators (`Promise.all`, `allSettled`, `race`, `any`).
-* Guarantees a Promise settles **at most once** (prevents accidental double-callback bugs).
+
+- Avoids deeply nested "callback hell" via flat `.then()` chaining or `async`/`await`.
+- Centralized error handling with a single `.catch()` or `try`/`catch`.
+- Built-in concurrency combinators (`Promise.all`, `allSettled`, `race`, `any`).
+- Guarantees a Promise settles **at most once** (prevents accidental double-callback bugs).
 
 **Cons:**
-* Slightly more syntax/memory overhead for trivial one-off async calls.
-* Not natively cancellable without an external `AbortController`.
+
+- Slightly more syntax/memory overhead for trivial one-off async calls.
+- Not natively cancellable without an external `AbortController`.
 
 ## 58. Explain what React hydration is
 
@@ -393,9 +407,9 @@ When using Server-Side Rendering (SSR), the server sends **static HTML** to the 
 
 ### Example
 
-```jsx
-import { hydrateRoot } from 'react-dom/client';
-hydrateRoot(document.getElementById('root'), <App />);
+```js
+import { hydrateRoot } from "react-dom/client";
+hydrateRoot(document.getElementById("root"), <App />);
 ```
 
 ## 59. Explain AJAX in as much detail as possible
@@ -404,11 +418,12 @@ hydrateRoot(document.getElementById('root'), <App />);
 
 ### Answer & Detail
 
-**AJAX** (*Asynchronous JavaScript and XML*) is the technique of exchanging data with a server asynchronously in the background and updating parts of a web page **without a full page reload**.
+**AJAX** (_Asynchronous JavaScript and XML_) is the technique of exchanging data with a server asynchronously in the background and updating parts of a web page **without a full page reload**.
 
 Despite the name containing "XML," modern AJAX almost always uses **JSON** and the **`fetch()` API** (replacing the older `XMLHttpRequest`).
 
 **Typical lifecycle:**
+
 1. User event triggers a JS request (`fetch('/api/items')`).
 2. Browser sends an HTTP request asynchronously; UI stays responsive.
 3. Server responds with JSON.
@@ -426,13 +441,13 @@ Despite the name containing "XML," modern AJAX almost always uses **JSON** and t
 
 ### Example
 
-```jsx
-import { createPortal } from 'react-dom';
+```js
+import { createPortal } from "react-dom";
 
 function Modal({ children }) {
   return createPortal(
     <div className="modal-overlay">{children}</div>,
-    document.body
+    document.body,
   );
 }
 ```

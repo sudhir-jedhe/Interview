@@ -7,7 +7,7 @@ For this challenge, only **two things matter**:
 
 ## `getDigits()` Implementation
 
-```tsx
+```js
 export function getDigits(date: Date) {
   const hours = String(date.getHours()).padStart(2, "0");
 
@@ -45,7 +45,7 @@ getDigits(new Date("2025-01-01T23:59:58"));
 
 ## Clock Component
 
-```tsx
+```js
 import { useEffect, useState } from "react";
 
 import { SevenSegmentDigit, Colon } from "./Components";
@@ -92,7 +92,7 @@ export default function DigitalClock() {
 
 ## Why This Passes Test 13
 
-```tsx
+```js
 useEffect(() => {
   const interval = setInterval(() => {
     setNow(new Date());
@@ -120,7 +120,7 @@ clock changes
 
 ## Why This Passes Test 14
 
-```tsx
+```js
 return `${hours}${minutes}${seconds}`.split("").map(Number);
 ```
 
@@ -176,7 +176,7 @@ Here is a clean, modern, and zero-dependency **7-Segment Display** React compone
 
 This component draws a single character using SVG path segments.
 
-```tsx
+```js
 import React from 'react';
 
 // Maps characters to standard 7-segment LED states [a, b, c, d, e, f, g]
@@ -263,7 +263,7 @@ export const SevenSegmentDigit: React.FC<SevenSegmentDigitProps> = ({
 
 This wrapper takes any string or number (e.g. `"12.34"`, `"-99"`, `"8888"`) and pads it with inactive lead digits to mimic a real digital clock, odometer, or multimeter display.
 
-```tsx
+```js
 interface SevenSegmentDisplayProps {
   value: string | number;
   digits?: number; // Total number of digit positions
@@ -332,51 +332,88 @@ export const SevenSegmentDisplay: React.FC<SevenSegmentDisplayProps> = ({
 
 Here is how you can use it in a real-world React dashboard or application:
 
-```tsx
-import React, { useState, useEffect } from 'react';
-import { SevenSegmentDisplay } from './SevenSegmentDisplay';
+```js
+import React, { useState, useEffect } from "react";
+import { SevenSegmentDisplay } from "./SevenSegmentDisplay";
 
 export default function App() {
   const [count, setCount] = useState(0);
-  const [timeStr, setTimeStr] = useState('');
+  const [timeStr, setTimeStr] = useState("");
 
   // Live Digital Clock
   useEffect(() => {
     const timer = setInterval(() => {
       const now = new Date();
-      const hrs = String(now.getHours()).padStart(2, '0');
-      const mins = String(now.getMinutes()).padStart(2, '0');
-      const secs = String(now.getSeconds()).padStart(2, '0');
+      const hrs = String(now.getHours()).padStart(2, "0");
+      const mins = String(now.getMinutes()).padStart(2, "0");
+      const secs = String(now.getSeconds()).padStart(2, "0");
       setTimeStr(`${hrs}.${mins}.${secs}`);
     }, 1000);
     return () => clearInterval(timer);
   }, []);
 
   return (
-    <div style={{ padding: '40px', fontFamily: 'sans-serif', backgroundColor: '#121212', color: '#fff', minHeight: '100vh' }}>
+    <div
+      style={{
+        padding: "40px",
+        fontFamily: "sans-serif",
+        backgroundColor: "#121212",
+        color: "#fff",
+        minHeight: "100vh",
+      }}
+    >
       <h2>7-Segment Display Components</h2>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '30px', marginTop: '20px' }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "30px",
+          marginTop: "20px",
+        }}
+      >
         {/* 1. Counter Display */}
         <div>
           <h3>Red LED Counter</h3>
-          <SevenSegmentDisplay value={count} digits={4} color="#ef4444" offColor="#261010" height={70} />
-          <div style={{ marginTop: '10px' }}>
-            <button onClick={() => setCount(c => c - 1)} style={btnStyle}>- Increment</button>
-            <button onClick={() => setCount(c => c + 1)} style={btnStyle}>+ Increment</button>
+          <SevenSegmentDisplay
+            value={count}
+            digits={4}
+            color="#ef4444"
+            offColor="#261010"
+            height={70}
+          />
+          <div style={{ marginTop: "10px" }}>
+            <button onClick={() => setCount((c) => c - 1)} style={btnStyle}>
+              - Increment
+            </button>
+            <button onClick={() => setCount((c) => c + 1)} style={btnStyle}>
+              + Increment
+            </button>
           </div>
         </div>
 
         {/* 2. Digital Clock with Decimals */}
         <div>
           <h3>Blue LED Digital Clock</h3>
-          <SevenSegmentDisplay value={timeStr} digits={6} color="#3b82f6" offColor="#0f172a" height={80} />
+          <SevenSegmentDisplay
+            value={timeStr}
+            digits={6}
+            color="#3b82f6"
+            offColor="#0f172a"
+            height={80}
+          />
         </div>
 
         {/* 3. Decimal / Sensor Value */}
         <div>
           <h3>Amber LED Multimeter Reading</h3>
-          <SevenSegmentDisplay value={37.4} digits={4} color="#f59e0b" offColor="#261a0c" height={60} />
+          <SevenSegmentDisplay
+            value={37.4}
+            digits={4}
+            color="#f59e0b"
+            offColor="#261a0c"
+            height={60}
+          />
         </div>
       </div>
     </div>
@@ -384,38 +421,37 @@ export default function App() {
 }
 
 const btnStyle = {
-  padding: '8px 16px',
-  marginRight: '8px',
-  fontSize: '14px',
-  cursor: 'pointer',
+  padding: "8px 16px",
+  marginRight: "8px",
+  fontSize: "14px",
+  cursor: "pointer",
 };
-
 ```
 
 ---
 
 ### Features & Customization
 
-* **Scalable SVG Rendering:** Adjust the `height` prop to scale the display without pixelation.
-* **Custom LED Colors:** Pass any CSS hex/RGB color string for `color` and `offColor` (e.g. Red, Green, Blue, Amber, Cyan).
-* **Supports Decimals:** Automatically detects `.` in string values and lights up the decimal dot on the preceding digit.
-* **Supported Characters:** Supports numbers `0-9`, letters `A-F`, hyphens `-`, and spaces `' '`.
+- **Scalable SVG Rendering:** Adjust the `height` prop to scale the display without pixelation.
+- **Custom LED Colors:** Pass any CSS hex/RGB color string for `color` and `offColor` (e.g. Red, Green, Blue, Amber, Cyan).
+- **Supports Decimals:** Automatically detects `.` in string values and lights up the decimal dot on the preceding digit.
+- **Supported Characters:** Supports numbers `0-9`, letters `A-F`, hyphens `-`, and spaces `' '`.
 
 Review: 7-Segment Display React Challenge
 Your solution covers two useful levels of the problem:
 
 1. Interview challenge: Generate six digits in HHMMSS format and update the clock every second.
 2. Reusable component design: Build a configurable SVG display supporting numbers, letters, decimal points, and custom colors.
-The overall approach is good. However, there are a few important issues that could cause hidden test failures or production bugs.
+   The overall approach is good. However, there are a few important issues that could cause hidden test failures or production bugs.
 3. getDigits() implementation
-Correct
-Your implementation satisfies the main requirement:
-export function getDigits(date: Date): number[] {
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
-  const seconds = String(date.getSeconds()).padStart(2, "0");
+   Correct
+   Your implementation satisfies the main requirement:
+   export function getDigits(date: Date): number[] {
+   const hours = String(date.getHours()).padStart(2, "0");
+   const minutes = String(date.getMinutes()).padStart(2, "0");
+   const seconds = String(date.getSeconds()).padStart(2, "0");
 
-  return `${hours}${minutes}${seconds}`.split("").map(Number);
+return `${hours}${minutes}${seconds}`.split("").map(Number);
 }
 
 Expected output:
@@ -425,42 +461,42 @@ getDigits(new Date(2025, 0, 1, 9, 5, 7));
 
 Why this works:
 
-* getHours() returns 0–23.
-* getMinutes() returns 0–59.
-* getSeconds() returns 0–59.
-* padStart(2, "0") ensures two characters per unit.
-* split("") creates six individual characters.
-* map(Number) converts them into numbers.
-Important interview detail: getHours() uses local time. If the requirement is UTC, use getUTCHours(), getUTCMinutes(), and getUTCSeconds().
+- getHours() returns 0–23.
+- getMinutes() returns 0–59.
+- getSeconds() returns 0–59.
+- padStart(2, "0") ensures two characters per unit.
+- split("") creates six individual characters.
+- map(Number) converts them into numbers.
+  Important interview detail: getHours() uses local time. If the requirement is UTC, use getUTCHours(), getUTCMinutes(), and getUTCSeconds().
 
 1. Clock component
-Correct approach
-Your interval and cleanup logic are correct.
-useEffect(() => {
-  const interval = setInterval(() => {
-    setNow(new Date());
-  }, 1000);
+   Correct approach
+   Your interval and cleanup logic are correct.
+   useEffect(() => {
+   const interval = setInterval(() => {
+   setNow(new Date());
+   }, 1000);
 
-  return () => clearInterval(interval);
+return () => clearInterval(interval);
 }, []);
 
 The lifecycle is:
 Component mounts
-      ↓
+↓
 useEffect executes
-      ↓
+↓
 setInterval starts
-      ↓
+↓
 Every second: setNow(new Date())
-      ↓
+↓
 React re-renders
-      ↓
+↓
 getDigits(now) recalculates
-      ↓
+↓
 Display updates
-      ↓
+↓
 Component unmounts
-      ↓
+↓
 clearInterval()
 
 One production consideration: setInterval is not guaranteed to execute at precisely one-second intervals. Browser scheduling, background tabs, and event-loop delays can affect timing.
@@ -469,49 +505,49 @@ For a clock, calculate the current time from Date rather than incrementing a cou
 
 A slightly improved version:
 useEffect(() => {
-  const updateClock = () => setNow(new Date());
+const updateClock = () => setNow(new Date());
 
-  updateClock();
+updateClock();
 
-  const interval = setInterval(updateClock, 1000);
+const interval = setInterval(updateClock, 1000);
 
-  return () => clearInterval(interval);
+return () => clearInterval(interval);
 }, []);
 
 1. Single-digit SVG component
-Good reusable design
-Your component has several good design decisions:
+   Good reusable design
+   Your component has several good design decisions:
 
-* SVG makes the display scalable.
+- SVG makes the display scalable.
 
-* SEGMENT_MAP separates character configuration from rendering.
-* Props allow customization without duplicating components.
-* Inactive segments create the hardware-display effect.
-* The decimal point is independent of the seven main segments.
-One improvement: Avoid magic array indexes
-Currently:
-activeSegments[idx] ? color : offColor
+- SEGMENT_MAP separates character configuration from rendering.
+- Props allow customization without duplicating components.
+- Inactive segments create the hardware-display effect.
+- The decimal point is independent of the seven main segments.
+  One improvement: Avoid magic array indexes
+  Currently:
+  activeSegments[idx] ? color : offColor
 
 This works, but named segment definitions make the code easier to maintain.
 
 For example:
 const SEGMENTS = [
-  { id: "a", path: "..." },
-  { id: "b", path: "..." },
-  { id: "c", path: "..." },
-  { id: "d", path: "..." },
-  { id: "e", path: "..." },
-  { id: "f", path: "..." },
-  { id: "g", path: "..." },
+{ id: "a", path: "..." },
+{ id: "b", path: "..." },
+{ id: "c", path: "..." },
+{ id: "d", path: "..." },
+{ id: "e", path: "..." },
+{ id: "f", path: "..." },
+{ id: "g", path: "..." },
 ];
 
 You can then render:
 {SEGMENTS.map((segment, index) => (
-  <path
-    key={segment.id}
-    d={segment.path}
-    fill={activeSegments[index] ? color : offColor}
-  />
+<path
+key={segment.id}
+d={segment.path}
+fill={activeSegments[index] ? color : offColor}
+/>
 ))}
 
 This makes the mapping easier to understand and maintain.
@@ -520,17 +556,17 @@ Your B and D mappings are approximations. A seven-segment display cannot represe
 
 For example:
 
-* B generally resembles lowercase b.
-* D generally resembles lowercase d.
-* Some characters, such as K, M, and W, cannot be represented well.
-This is a hardware limitation rather than a React limitation.
+- B generally resembles lowercase b.
+- D generally resembles lowercase d.
+- Some characters, such as K, M, and W, cannot be represented well.
+  This is a hardware limitation rather than a React limitation.
 
 1. Multi-digit display wrapper
-Several edge cases to fix
-This is where I would focus most of the code review.
-Issue 1: Overflow handling
-Your current implementation:
-parsedDigits.slice(0, digits)
+   Several edge cases to fix
+   This is where I would focus most of the code review.
+   Issue 1: Overflow handling
+   Your current implementation:
+   parsedDigits.slice(0, digits)
 
 Suppose:
 value = "12345";
@@ -553,59 +589,59 @@ Or:
 Your component should explicitly define its behavior for invalid digit counts.
 Improved implementation
 interface SevenSegmentDisplayProps {
-  value: string | number;
-  digits?: number;
-  color?: string;
-  offColor?: string;
-  height?: number;
+value: string | number;
+digits?: number;
+color?: string;
+offColor?: string;
+height?: number;
 }
 
 export const SevenSegmentDisplay = ({
-  value,
-  digits = 4,
-  color = "#22c55e",
-  offColor = "#142918",
-  height = 80,
+value,
+digits = 4,
+color = "#22c55e",
+offColor = "#142918",
+height = 80,
 }: SevenSegmentDisplayProps) => {
-  if (!Number.isInteger(digits) || digits < 1) {
-    throw new Error("digits must be a positive integer");
-  }
+if (!Number.isInteger(digits) || digits < 1) {
+throw new Error("digits must be a positive integer");
+}
 
-  const strVal = String(value);
+const strVal = String(value);
 
-  const parsedDigits: {
-    char: string;
-    hasDecimal: boolean;
-  }[] = [];
+const parsedDigits: {
+char: string;
+hasDecimal: boolean;
+}[] = [];
 
-  for (const char of strVal) {
-    if (char === ".") {
-      if (parsedDigits.length > 0) {
-        parsedDigits[parsedDigits.length - 1].hasDecimal = true;
-      }
-    } else {
-      parsedDigits.push({
-        char,
-        hasDecimal: false,
-      });
-    }
-  }
+for (const char of strVal) {
+if (char === ".") {
+if (parsedDigits.length > 0) {
+parsedDigits[parsedDigits.length - 1].hasDecimal = true;
+}
+} else {
+parsedDigits.push({
+char,
+hasDecimal: false,
+});
+}
+}
 
-  // Keep the rightmost positions if the value overflows.
-  const visibleDigits = parsedDigits.slice(-digits);
+// Keep the rightmost positions if the value overflows.
+const visibleDigits = parsedDigits.slice(-digits);
 
-  // Pad remaining positions on the left.
-  while (visibleDigits.length < digits) {
-    visibleDigits.unshift({
-      char: " ",
-      hasDecimal: false,
-    });
-  }
+// Pad remaining positions on the left.
+while (visibleDigits.length < digits) {
+visibleDigits.unshift({
+char: " ",
+hasDecimal: false,
+});
+}
 
-  return (
-    <div className="seven-segment-display">
-      {visibleDigits.map((item, index) => (
-        <SevenSegmentDigit
+return (
+<div className="seven-segment-display">
+{visibleDigits.map((item, index) => (
+<SevenSegmentDigit
           key={index}
           char={item.char}
           hasDecimal={item.hasDecimal}
@@ -613,15 +649,14 @@ export const SevenSegmentDisplay = ({
           offColor={offColor}
           height={height}
         />
-      ))}
-    </div>
-  );
+))}
+</div>
+);
 };
 
 This fixes the overflow behavior and validates the number of positions.
 
-One design decision remains: if a decimal point is attached to a digit that gets truncated, should it disappear too? In this implementation, yes, because the decimal belongs to that digit.
-5. Clock demo: Important issues
+One design decision remains: if a decimal point is attached to a digit that gets truncated, should it disappear too? In this implementation, yes, because the decimal belongs to that digit. 5. Clock demo: Important issues
 There are two small bugs in your example.
 Issue A: Clock initially displays nothing
 You have:
@@ -631,15 +666,15 @@ The clock remains blank until the first interval callback.
 
 Better:
 const formatTime = (date: Date) => {
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
-  const seconds = String(date.getSeconds()).padStart(2, "0");
+const hours = String(date.getHours()).padStart(2, "0");
+const minutes = String(date.getMinutes()).padStart(2, "0");
+const seconds = String(date.getSeconds()).padStart(2, "0");
 
-  return `${hours}${minutes}${seconds}`;
+return `${hours}${minutes}${seconds}`;
 };
 
 const [timeStr, setTimeStr] = useState(
-  () => formatTime(new Date())
+() => formatTime(new Date())
 );
 
 Issue B: You're using decimal points as clock separators
@@ -656,8 +691,7 @@ If you want a conventional clock, use a separate colon component:
 
 If you want a hardware display with decimal indicators, your existing implementation is fine.
 
-Also, your decrement button currently says - Increment. A clearer label would be - Decrement.
-6. Important test cases for a senior interview
+Also, your decrement button currently says - Increment. A clearer label would be - Decrement. 6. Important test cases for a senior interview
 I would test the utility and display independently.
 getDigits() unit tests
 Input time Expected output
@@ -667,19 +701,21 @@ Input time Expected output
 12:30:45 [1,2,3,0,4,5]
 Example:
 describe("getDigits", () => {
-  it("returns six digits in HHMMSS format", () => {
-    const date = new Date(2025, 0, 1, 9, 5, 7);
+it("returns six digits in HHMMSS format", () => {
+const date = new Date(2025, 0, 1, 9, 5, 7);
 
     expect(getDigits(date)).toEqual([
       0, 9, 0, 5, 0, 7,
     ]);
-  });
 
-  it("always returns six digits", () => {
-    const date = new Date(2025, 0, 1, 0, 0, 0);
+});
+
+it("always returns six digits", () => {
+const date = new Date(2025, 0, 1, 0, 0, 0);
 
     expect(getDigits(date)).toHaveLength(6);
-  });
+
+});
 });
 
 Display component test cases
@@ -699,15 +735,14 @@ render(<DigitalClock />);
 
 // Advance clock by one second.
 act(() => {
-  vi.advanceTimersByTime(1000);
+vi.advanceTimersByTime(1000);
 });
 
 // Verify the displayed time has updated.
 
 vi.useRealTimers();
 
-In an actual test, control the system time with vi.setSystemTime() as well, so the expected clock output is deterministic.
-7. Senior React interview questions
+In an actual test, control the system time with vi.setSystemTime() as well, so the expected clock output is deterministic. 7. Senior React interview questions
 These are the questions I would expect after presenting this implementation.
 Click each question to reveal the answer.
 Q1. Why do we return clearInterval() from useEffect?To clean up the interval when the component unmounts or when the effect is replaced. This prevents an obsolete timer from continuing to update state.
@@ -826,7 +861,6 @@ export default function DigitalClock() {
 ## **2. DigitalClock.css**
 
 ```css
-
 .clock-container {
   min-height: 100vh;
   display: flex;
@@ -903,7 +937,6 @@ export default function DigitalClock() {
     height: 5px;
   }
 }
-
 ```
 
 ## **3. SevenSegmentDigit.tsx**
@@ -958,13 +991,13 @@ Clock updates
 
 **Interview points demonstrated:**
 
-* `useState` for current time.
-* `useEffect` for timer setup.
-* `setInterval` for periodic updates.
-* `clearInterval` for cleanup.
-* `map()` for rendering six digits.
-* Reusable SVG components.
-* Accessible clock with `role="timer"`.
+- `useState` for current time.
+- `useEffect` for timer setup.
+- `setInterval` for periodic updates.
+- `clearInterval` for cleanup.
+- `map()` for rendering six digits.
+- Reusable SVG components.
+- Accessible clock with `role="timer"`.
 
 **Note:** This implementation uses local 24-hour time and assumes your existing `SevenSegmentDigit.tsx` component is available.
 
@@ -972,11 +1005,11 @@ Here is a React + TypeScript implementation with **both a Countdown Timer and a 
 
 Features:
 
-* Countdown: Start, Pause, Resume, Reset.
-* Stopwatch: Start, Pause, Resume, Reset.
-* Seven-segment LED display.
-* Accurate elapsed-time calculation.
-* Timer cleanup with `clearInterval`.
+- Countdown: Start, Pause, Resume, Reset.
+- Stopwatch: Start, Pause, Resume, Reset.
+- Seven-segment LED display.
+- Accurate elapsed-time calculation.
+- Timer cleanup with `clearInterval`.
 
 ## **1. TimerApp.tsx**
 
@@ -1170,7 +1203,6 @@ export default function TimerApp() {
 ## **2. TimerApp.css**
 
 ```css
-
 .timer-app {
   min-height: 100vh;
   background: #080d0a;
@@ -1258,7 +1290,6 @@ export default function TimerApp() {
   font-size: 20px;
   font-weight: bold;
 }
-
 ```
 
 ## **3. Component behavior**

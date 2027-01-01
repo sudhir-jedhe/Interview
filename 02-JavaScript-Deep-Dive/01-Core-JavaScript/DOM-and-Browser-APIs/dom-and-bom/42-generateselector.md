@@ -17,7 +17,9 @@ Here's the complete implementation for the `generateSelector` function with the 
 ```javascript
 function generateSelector(root, target) {
   if (!(target instanceof HTMLElement) || !(root instanceof HTMLElement)) {
-    throw new Error("Invalid input: Both root and target must be HTMLElements.");
+    throw new Error(
+      "Invalid input: Both root and target must be HTMLElements.",
+    );
   }
 
   let element = target;
@@ -41,7 +43,7 @@ function generateSelector(root, target) {
 
     // Add nth-child for siblings of the same type
     const siblings = Array.from(element.parentElement.children).filter(
-      (sibling) => sibling.tagName === element.tagName
+      (sibling) => sibling.tagName === element.tagName,
     );
     if (siblings.length > 1) {
       const index = siblings.indexOf(element) + 1; // nth-child is 1-based
@@ -114,7 +116,7 @@ Selector: `section > ul > li:nth-of-type(3)`
 
 This implementation ensures accurate and unique CSS selectors for the target element based on its position and attributes in the DOM.
 
-*********************
+---
 
 # `generateSelector.md`** – Detailed Explanation, Code Review and Senior Interview Notes**
 
@@ -190,13 +192,8 @@ Since the selector must read from root to target, we use `unshift()` to insert e
 Your implementation:
 
 ```javascript
-if (
-  !(target instanceof HTMLElement) ||
-  !(root instanceof HTMLElement)
-) {
-  throw new Error(
-    "Invalid input: Both root and target must be HTMLElements."
-  );
+if (!(target instanceof HTMLElement) || !(root instanceof HTMLElement)) {
+  throw new Error("Invalid input: Both root and target must be HTMLElements.");
 }
 ```
 
@@ -247,12 +244,7 @@ div#root
 The selector parts will eventually become:
 
 ```javascript
-[
-  "div#root",
-  "section",
-  "ul",
-  "li:nth-of-type(3)"
-]
+["div#root", "section", "ul", "li:nth-of-type(3)"];
 ```
 
 ## **4. Understanding the while loop**
@@ -332,10 +324,7 @@ We'll correct these issues in the improved implementation.
 
 ```javascript
 if (element.className.trim()) {
-  const classNames = element.className
-    .trim()
-    .split(/\s+/)
-    .join(".");
+  const classNames = element.className.trim().split(/\s+/).join(".");
 
   selector += `.${classNames}`;
 }
@@ -371,7 +360,7 @@ Your implementation:
 
 ```javascript
 const siblings = Array.from(element.parentElement.children).filter(
-  sibling => sibling.tagName === element.tagName
+  (sibling) => sibling.tagName === element.tagName,
 );
 
 if (siblings.length > 1) {
@@ -395,7 +384,7 @@ Consider:
 For the third `li`:
 
 ```css
-li:nth-of-type(3)
+li: nth-of-type(3);
 ```
 
 ### **Why do we use **`nth-of-type()`**?**
@@ -425,13 +414,13 @@ The third child is actually the fourth element? Let's count the element children
 For the third paragraph:
 
 ```css
-p:nth-child(4)
+p: nth-child(4);
 ```
 
 or:
 
 ```css
-p:nth-of-type(3)
+p: nth-of-type(3);
 ```
 
 Both identify the same element in this example.
@@ -553,13 +542,8 @@ Here is a more robust version that:
 
 ```javascript
 function generateSelector(root, target) {
-  if (
-    !(root instanceof Element) ||
-    !(target instanceof Element)
-  ) {
-    throw new TypeError(
-      "Root and target must be DOM elements"
-    );
+  if (!(root instanceof Element) || !(target instanceof Element)) {
+    throw new TypeError("Root and target must be DOM elements");
   }
 
   if (root === target) {
@@ -586,7 +570,7 @@ function generateSelector(root, target) {
     // Add classes
     if (element.classList.length > 0) {
       const classes = Array.from(element.classList)
-        .map(className => `.${CSS.escape(className)}`)
+        .map((className) => `.${CSS.escape(className)}`)
         .join("");
 
       selector += classes;
@@ -600,7 +584,7 @@ function generateSelector(root, target) {
 
     // Find siblings with the same tag
     const siblings = Array.from(parent.children).filter(
-      sibling => sibling.tagName === element.tagName
+      (sibling) => sibling.tagName === element.tagName,
     );
 
     // Add nth-of-type when necessary
@@ -702,7 +686,7 @@ console.log(selector);
 
 Key improvement
 
- The improved function produces a selector relative to the supplied root, which makes it directly usable with `root.querySelector()`.
+The improved function produces a selector relative to the supplied root, which makes it directly usable with `root.querySelector()`.
 
 ## **11. Time and space complexity**
 
@@ -780,9 +764,7 @@ Then handle this case separately:
 ```javascript
 const selector = generateSelector(root, target);
 
-const matchedElement = selector
-  ? root.querySelector(selector)
-  : root;
+const matchedElement = selector ? root.querySelector(selector) : root;
 
 console.log(matchedElement === target);
 ```
@@ -872,9 +854,7 @@ Example:
 ```javascript
 const siblings = Array.from(parent.children);
 
-const sameTagElements = siblings.filter(
-  element => element.tagName === "LI"
-);
+const sameTagElements = siblings.filter((element) => element.tagName === "LI");
 
 const index = sameTagElements.indexOf(target);
 
@@ -891,7 +871,7 @@ const className = "card active highlighted";
 const selector = className
   .trim()
   .split(/\s+/)
-  .map(name => `.${CSS.escape(name)}`)
+  .map((name) => `.${CSS.escape(name)}`)
   .join("");
 
 console.log(selector);
@@ -1232,7 +1212,7 @@ function customFilter(array, callback) {
   return result;
 }
 
-console.log(customFilter([1, 2, 3, 4], num => num > 2));
+console.log(customFilter([1, 2, 3, 4], (num) => num > 2));
 // [3, 4]
 ```
 
@@ -1259,7 +1239,7 @@ function customMap(array, callback) {
   return result;
 }
 
-console.log(customMap([1, 2, 3], num => num * 2));
+console.log(customMap([1, 2, 3], (num) => num * 2));
 // [2, 4, 6]
 ```
 
@@ -1307,9 +1287,7 @@ function customReduce(array, callback, initialValue) {
   return accumulator;
 }
 
-console.log(
-  customReduce([1, 2, 3, 4], (total, num) => total + num, 0)
-);
+console.log(customReduce([1, 2, 3, 4], (total, num) => total + num, 0));
 // 10
 ```
 
@@ -1369,7 +1347,7 @@ console.log(camelToKebab("myURLValue"));
 First regex:
 
 ```javascript
-/([a-z0-9])([A-Z])/g
+/([a-z0-9])([A-Z])/g;
 ```
 
 Finds a lowercase letter or digit followed by an uppercase letter.
@@ -1377,7 +1355,7 @@ Finds a lowercase letter or digit followed by an uppercase letter.
 Second regex:
 
 ```javascript
-/([A-Z])([A-Z][a-z])/g
+/([A-Z])([A-Z][a-z])/g;
 ```
 
 Handles acronym-to-word boundaries.
@@ -1399,15 +1377,15 @@ Finally, `toLowerCase()` converts the string to lowercase.
 const obj1 = {
   name: "John",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const obj2 = {
   name: "John",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 ```
 
@@ -1447,7 +1425,7 @@ function deepEqual(a, b) {
     }
 
     for (let i = 0; i < a.length; i++) {
-      if ((i in a) !== (i in b)) {
+      if (i in a !== i in b) {
         return false;
       }
 
@@ -1486,22 +1464,16 @@ console.log(deepEqual(obj1, obj2));
 **Test cases:**
 
 ```javascript
-console.log(deepEqual(10, 10)); 
+console.log(deepEqual(10, 10));
 // true
 
 console.log(deepEqual([1, 2], [1, 2]));
 // true
 
-console.log(deepEqual(
-  { a: { b: 10 } },
-  { a: { b: 10 } }
-));
+console.log(deepEqual({ a: { b: 10 } }, { a: { b: 10 } }));
 // true
 
-console.log(deepEqual(
-  { a: 10 },
-  { a: 20 }
-));
+console.log(deepEqual({ a: 10 }, { a: 20 }));
 // false
 
 console.log(deepEqual(new Date("2026-01-01"), new Date("2026-01-01")));
@@ -1574,20 +1546,18 @@ function getElementPath(root, target) {
 
     if (current.classList.length) {
       selector += Array.from(current.classList)
-        .map(className => `.${CSS.escape(className)}`)
+        .map((className) => `.${CSS.escape(className)}`)
         .join("");
     }
 
     const parent = current.parentElement;
 
     const sameTagSiblings = Array.from(parent.children).filter(
-      child => child.tagName === current.tagName
+      (child) => child.tagName === current.tagName,
     );
 
     if (sameTagSiblings.length > 1) {
-      selector += `:nth-of-type(${
-        sameTagSiblings.indexOf(current) + 1
-      })`;
+      selector += `:nth-of-type(${sameTagSiblings.indexOf(current) + 1})`;
     }
 
     path.unshift(selector);
@@ -1699,13 +1669,13 @@ const root = {
       tagName: "p",
       id: "",
       classList: ["text"],
-      children: []
+      children: [],
     },
     {
       tagName: "span",
       id: "",
       classList: ["active"],
-      children: []
+      children: [],
     },
     {
       tagName: "div",
@@ -1716,11 +1686,11 @@ const root = {
           tagName: "p",
           id: "",
           classList: ["text"],
-          children: []
-        }
-      ]
-    }
-  ]
+          children: [],
+        },
+      ],
+    },
+  ],
 };
 
 console.log(querySelectorAll(root, "p").length);
@@ -1983,7 +1953,7 @@ function customFilter(array, callback) {
   return result;
 }
 
-console.log(customFilter([1, 2, 3, 4, 5], num => num > 2));
+console.log(customFilter([1, 2, 3, 4, 5], (num) => num > 2));
 // [3, 4, 5]
 ```
 
@@ -2012,7 +1982,7 @@ function customMap(array, callback) {
   return result;
 }
 
-console.log(customMap([1, 2, 3], num => num * 2));
+console.log(customMap([1, 2, 3], (num) => num * 2));
 // [2, 4, 6]
 ```
 
@@ -2043,9 +2013,7 @@ function customReduce(array, callback, initialValue) {
     }
 
     if (startIndex === array.length) {
-      throw new TypeError(
-        "Reduce of empty array with no initial value"
-      );
+      throw new TypeError("Reduce of empty array with no initial value");
     }
 
     accumulator = array[startIndex];
@@ -2054,21 +2022,14 @@ function customReduce(array, callback, initialValue) {
 
   for (let i = startIndex; i < array.length; i++) {
     if (i in array) {
-      accumulator = callback(
-        accumulator,
-        array[i],
-        i,
-        array
-      );
+      accumulator = callback(accumulator, array[i], i, array);
     }
   }
 
   return accumulator;
 }
 
-console.log(
-  customReduce([1, 2, 3, 4], (total, value) => total + value, 0)
-);
+console.log(customReduce([1, 2, 3, 4], (total, value) => total + value, 0));
 // 10
 ```
 
@@ -2076,19 +2037,16 @@ console.log(
 
 ```javascript
 // Filter even numbers
-customFilter([1, 2, 3, 4], num => num % 2 === 0);
+customFilter([1, 2, 3, 4], (num) => num % 2 === 0);
 
 // Map employee names
-customMap(
-  [{ name: "A" }, { name: "B" }],
-  employee => employee.name
-);
+customMap([{ name: "A" }, { name: "B" }], (employee) => employee.name);
 
 // Calculate total salary
 customReduce(
   [{ salary: 1000 }, { salary: 2000 }],
   (total, employee) => total + employee.salary,
-  0
+  0,
 );
 ```
 
@@ -2196,9 +2154,7 @@ function matchesSimple(element, selector) {
   }
 
   // Tag + class selector
-  const match = selector.match(
-    /^([a-zA-Z][a-zA-Z0-9-]*)\.([a-zA-Z0-9_-]+)$/
-  );
+  const match = selector.match(/^([a-zA-Z][a-zA-Z0-9-]*)\.([a-zA-Z0-9_-]+)$/);
 
   if (match) {
     const [, tagName, className] = match;
@@ -2294,20 +2250,18 @@ function getElementPath(root, target) {
 
     if (current.classList.length) {
       selector += Array.from(current.classList)
-        .map(className => `.${CSS.escape(className)}`)
+        .map((className) => `.${CSS.escape(className)}`)
         .join("");
     }
 
     const parent = current.parentElement;
 
     const siblings = Array.from(parent.children).filter(
-      child => child.tagName === current.tagName
+      (child) => child.tagName === current.tagName,
     );
 
     if (siblings.length > 1) {
-      selector += `:nth-of-type(${
-        siblings.indexOf(current) + 1
-      })`;
+      selector += `:nth-of-type(${siblings.indexOf(current) + 1})`;
     }
 
     path.unshift(selector);
@@ -2405,13 +2359,13 @@ const root = {
       tagName: "p",
       id: "",
       classList: ["text"],
-      children: []
+      children: [],
     },
     {
       tagName: "span",
       id: "",
       classList: ["active"],
-      children: []
+      children: [],
     },
     {
       tagName: "div",
@@ -2422,11 +2376,11 @@ const root = {
           tagName: "p",
           id: "",
           classList: ["text"],
-          children: []
-        }
-      ]
-    }
-  ]
+          children: [],
+        },
+      ],
+    },
+  ],
 };
 
 console.log(querySelectorAll(root, "p").length);
@@ -2462,15 +2416,15 @@ Example:
 const obj1 = {
   name: "John",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const obj2 = {
   name: "John",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 console.log(deepEqual(obj1, obj2));
@@ -2507,7 +2461,7 @@ function deepEqual(a, b) {
     }
 
     for (let i = 0; i < a.length; i++) {
-      if ((i in a) !== (i in b)) {
+      if (i in a !== i in b) {
         return false;
       }
 
@@ -2549,22 +2503,13 @@ console.log(deepEqual(10, 10));
 console.log(deepEqual([1, 2], [1, 2]));
 // true
 
-console.log(deepEqual(
-  { a: { b: 10 } },
-  { a: { b: 10 } }
-));
+console.log(deepEqual({ a: { b: 10 } }, { a: { b: 10 } }));
 // true
 
-console.log(deepEqual(
-  { a: 10 },
-  { a: 20 }
-));
+console.log(deepEqual({ a: 10 }, { a: 20 }));
 // false
 
-console.log(deepEqual(
-  new Date("2026-01-01"),
-  new Date("2026-01-01")
-));
+console.log(deepEqual(new Date("2026-01-01"), new Date("2026-01-01")));
 // true
 ```
 
@@ -2672,10 +2617,7 @@ function isPlainObject(value) {
 
   const prototype = Object.getPrototypeOf(value);
 
-  return (
-    prototype === Object.prototype ||
-    prototype === null
-  );
+  return prototype === Object.prototype || prototype === null;
 }
 ```
 
@@ -2690,7 +2632,7 @@ Example of mutation:
 ```javascript
 const user = {
   name: "John",
-  age: 30
+  age: 30,
 };
 
 function removeAge(user) {
@@ -2711,7 +2653,7 @@ Non-mutating approach:
 ```javascript
 const user = {
   name: "John",
-  age: 30
+  age: 30,
 };
 
 function removeAge(user) {
@@ -2739,9 +2681,9 @@ const user = {
   name: "John",
   address: {
     city: "Pune",
-    country: "India"
+    country: "India",
   },
-  skills: ["React", "JavaScript"]
+  skills: ["React", "JavaScript"],
 };
 ```
 
@@ -2807,18 +2749,16 @@ console.log(unique);
 const users = [
   { id: 1, name: "John" },
   { id: 1, name: "David" },
-  { id: 2, name: "Smith" }
+  { id: 2, name: "Smith" },
 ];
 ```
 
 Duplicate IDs can cause problems in React lists.
 
 ```javascript
-{users.map(user => (
-  <div key={user.id}>
-    {user.name}
-  </div>
-))}
+{
+  users.map((user) => <div key={user.id}>{user.name}</div>);
+}
 ```
 
 Here, two elements have the same key.
@@ -2897,19 +2837,12 @@ console.assert(deepEqual(10, 20) === false);
 console.assert(deepEqual({}, {}) === true);
 
 console.assert(
-  deepEqual(
-    { user: { name: "John" } },
-    { user: { name: "John" } }
-  ) === true
+  deepEqual({ user: { name: "John" } }, { user: { name: "John" } }) === true,
 );
 
-console.assert(
-  deepEqual([1, 2], [1, 2]) === true
-);
+console.assert(deepEqual([1, 2], [1, 2]) === true);
 
-console.assert(
-  deepEqual([1, 2], [1, 3]) === false
-);
+console.assert(deepEqual([1, 2], [1, 3]) === false);
 ```
 
 **Interview answer:** I test happy paths, invalid inputs, boundary conditions, nested values, and performance-related cases. I also test that the function doesn't mutate its inputs.
@@ -2955,15 +2888,15 @@ Example:
 const obj1 = {
   name: "John",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const obj2 = {
   name: "John",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 ```
 
@@ -3106,7 +3039,7 @@ function deepEqual(a, b, seen = new WeakMap()) {
     }
 
     for (let i = 0; i < a.length; i++) {
-      if ((i in a) !== (i in b)) {
+      if (i in a !== i in b) {
         return false;
       }
 
@@ -3164,11 +3097,11 @@ Example:
 const weakMap = new WeakMap();
 
 const user = {
-  name: "John"
+  name: "John",
 };
 
 weakMap.set(user, {
-  visited: true
+  visited: true,
 });
 
 console.log(weakMap.get(user));
@@ -3222,7 +3155,7 @@ const UserProfile = React.memo(function UserProfile({ user }) {
 
 export default function App() {
   const user = {
-    name: "John"
+    name: "John",
   };
 
   return <UserProfile user={user} />;
@@ -3239,14 +3172,11 @@ The new object has a different reference, so the default prop comparison conside
 
 ### **Solution using useMemo**
 
-```jsx
+```js
 import React, { useMemo } from "react";
 
 function App() {
-  const user = useMemo(
-    () => ({ name: "John" }),
-    []
-  );
+  const user = useMemo(() => ({ name: "John" }), []);
 
   return <UserProfile user={user} />;
 }
@@ -3263,7 +3193,7 @@ const UserProfile = React.memo(
   },
   (previousProps, nextProps) => {
     return previousProps.user.name === nextProps.user.name;
-  }
+  },
 );
 ```
 
@@ -3284,10 +3214,10 @@ const obj1 = {
     profile: {
       name: "John",
       address: {
-        city: "Pune"
-      }
-    }
-  }
+        city: "Pune",
+      },
+    },
+  },
 };
 ```
 
@@ -3301,9 +3231,9 @@ const data = {
     id: index,
     profile: {
       name: `User ${index}`,
-      active: true
-    }
-  }))
+      active: true,
+    },
+  })),
 };
 ```
 
@@ -3322,9 +3252,8 @@ Potential problems:
 Avoid automatically doing this:
 
 ```javascript
-const MyComponent = React.memo(
-  Component,
-  (prev, next) => deepEqual(prev, next)
+const MyComponent = React.memo(Component, (prev, next) =>
+  deepEqual(prev, next),
 );
 ```
 

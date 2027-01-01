@@ -4,7 +4,7 @@ You're building an admin dashboard with several pages (`/admin/users`, `/admin/r
 
 **Approach:** Use a single layout-style guard wrapping all admin routes, and capture the attempted location in the redirect's `state` so the login page can send the user back afterward.
 
-```jsx
+```js
 function RequireAdmin() {
   const { user } = useAuth();
   const location = useLocation();
@@ -17,7 +17,7 @@ function RequireAdmin() {
 function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname ?? '/admin';
+  const from = location.state?.from?.pathname ?? "/admin";
 
   async function handleLogin(credentials) {
     await login(credentials);
@@ -33,7 +33,7 @@ function LoginPage() {
     <Route path="/admin/reports" element={<AdminReports />} />
     <Route path="/admin/settings" element={<AdminSettings />} />
   </Route>
-</Routes>
+</Routes>;
 ```
 
 One guard covers every current and future `/admin/*` route without repeating the auth check per page, and `replace` on both redirects keeps the back button from looping through `/login`.

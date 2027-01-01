@@ -8,7 +8,7 @@ This hook captures row bounding rectangles before state updates (`First`), track
 
 ```typescript
 // utils/flipAndGeometry.ts
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from "react";
 
 export interface BoxRect {
   startX: number;
@@ -22,10 +22,20 @@ export function getNormalizedRect(box: BoxRect) {
   const top = Math.min(box.startY, box.currentY);
   const width = Math.abs(box.currentX - box.startX);
   const height = Math.abs(box.currentY - box.startY);
-  return { left, top, right: left + width, bottom: top + height, width, height };
+  return {
+    left,
+    top,
+    right: left + width,
+    bottom: top + height,
+    width,
+    height,
+  };
 }
 
-export function isIntersecting(r1: { left: number; top: number; right: number; bottom: number }, r2: DOMRect) {
+export function isIntersecting(
+  r1: { left: number; top: number; right: number; bottom: number },
+  r2: DOMRect,
+) {
   return !(
     r2.left > r1.right ||
     r2.right < r1.left ||
@@ -34,7 +44,10 @@ export function isIntersecting(r1: { left: number; top: number; right: number; b
   );
 }
 
-export function useFlipAnimation<T extends { id: string | number }>(items: T[], duration = 300) {
+export function useFlipAnimation<T extends { id: string | number }>(
+  items: T[],
+  duration = 300,
+) {
   const positions = useRef<Map<string | number, DOMRect>>(new Map());
   const elements = useRef<Map<string | number, HTMLElement>>(new Map());
 
@@ -49,14 +62,14 @@ export function useFlipAnimation<T extends { id: string | number }>(items: T[], 
         if (deltaY !== 0) {
           // Invert: Snap to old position with zero transition
           el.style.transform = `translate3d(0, ${deltaY}px, 0)`;
-          el.style.transition = 'transform 0s';
+          el.style.transition = "transform 0s";
 
           // Force reflow
           el.getBoundingClientRect();
 
           // Play: Animate cleanly to final position
           requestAnimationFrame(() => {
-            el.style.transform = 'translate3d(0, 0, 0)';
+            el.style.transform = "translate3d(0, 0, 0)";
             el.style.transition = `transform ${duration}ms cubic-bezier(0.2, 0, 0, 1)`;
           });
         }
@@ -79,7 +92,6 @@ export function useFlipAnimation<T extends { id: string | number }>(items: T[], 
 
   return { registerElement };
 }
-
 ```
 
 ---
@@ -92,7 +104,7 @@ This single component integrates:
 2. **Column Resizing with Ghost Guidelines:** Grab the column separator handle. A vertical dashed line tracks your mouse cursor across the full grid height and commits width on mouse release.
 3. **Smooth FLIP Row Reordering:** Automatic hardware-accelerated animations when rows are reordered via drag-and-drop or sorted.
 
-```tsx
+```js
 // components/AdvancedEnterpriseTable.tsx
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useFlipAnimation, getNormalizedRect, isIntersecting, BoxRect } from '../utils/flipAndGeometry';
@@ -512,7 +524,7 @@ export const AdvancedEnterpriseTable: React.FC = () => {
 
 Add this story into `src/stories/EnterpriseTable.stories.tsx`:
 
-```tsx
+```js
 // src/stories/EnterpriseTable.stories.tsx (append)
 import { AdvancedEnterpriseTable } from '../components/AdvancedEnterpriseTable';
 
@@ -535,10 +547,10 @@ Here is the complete implementation for **Excel-like multi-cell range selection*
 
 This utility file handles:
 
-* Normalizing 2D coordinate selections `(startRow, startCol) -> (endRow, endCol)`.
-* Determining which cells lie inside the selection and detecting outer border edges (`top`, `bottom`, `left`, `right`).
-* Serialization to Tab-Separated Values (`\t` columns, `\r\n` lines) for OS clipboard compatibility (Excel, Google Sheets, Apple Numbers).
-* 2D matrix clipboard deserialization and in-place grid mutation.
+- Normalizing 2D coordinate selections `(startRow, startCol) -> (endRow, endCol)`.
+- Determining which cells lie inside the selection and detecting outer border edges (`top`, `bottom`, `left`, `right`).
+- Serialization to Tab-Separated Values (`\t` columns, `\r\n` lines) for OS clipboard compatibility (Excel, Google Sheets, Apple Numbers).
+- 2D matrix clipboard deserialization and in-place grid mutation.
 
 ```typescript
 // utils/spreadsheetEngine.ts
@@ -568,9 +580,18 @@ export function normalizeRange(range: CellRange): NormalizedRange {
   };
 }
 
-export function isCellInRange(r: number, c: number, range: NormalizedRange | null): boolean {
+export function isCellInRange(
+  r: number,
+  c: number,
+  range: NormalizedRange | null,
+): boolean {
   if (!range) return false;
-  return r >= range.minRow && r <= range.maxRow && c >= range.minCol && c <= range.maxCol;
+  return (
+    r >= range.minRow &&
+    r <= range.maxRow &&
+    c >= range.minCol &&
+    c <= range.maxCol
+  );
 }
 
 export interface CellBorderStyles {
@@ -580,7 +601,11 @@ export interface CellBorderStyles {
   isRight: boolean;
 }
 
-export function getCellBorderStyles(r: number, c: number, range: NormalizedRange | null): CellBorderStyles {
+export function getCellBorderStyles(
+  r: number,
+  c: number,
+  range: NormalizedRange | null,
+): CellBorderStyles {
   if (!range || !isCellInRange(r, c, range)) {
     return { isTop: false, isBottom: false, isLeft: false, isRight: false };
   }
@@ -597,34 +622,33 @@ export function getCellBorderStyles(r: number, c: number, range: NormalizedRange
  */
 export function serializeRangeToTSV<T>(
   data: T[][],
-  range: NormalizedRange
+  range: NormalizedRange,
 ): string {
   const rows: string[] = [];
   for (let r = range.minRow; r <= range.maxRow; r++) {
     const rowCells: string[] = [];
     for (let c = range.minCol; c <= range.maxCol; c++) {
-      const val = data[r]?.[c] ?? '';
+      const val = data[r]?.[c] ?? "";
       // Escape inner tabs or line breaks if necessary
-      rowCells.push(String(val).replace(/\t/g, ' '));
+      rowCells.push(String(val).replace(/\t/g, " "));
     }
-    rows.push(rowCells.join('\t'));
+    rows.push(rowCells.join("\t"));
   }
-  return rows.join('\r\n');
+  return rows.join("\r\n");
 }
 
 /**
  * Parses tab-delimited clipboard text into a 2D matrix
  */
 export function parseTSV(clipboardText: string): string[][] {
-  const cleanText = clipboardText.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-  const lines = cleanText.split('\n');
+  const cleanText = clipboardText.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  const lines = cleanText.split("\n");
   // Strip trailing empty lines generated by clipboard buffers
-  if (lines.length > 0 && lines[lines.length - 1] === '') {
+  if (lines.length > 0 && lines[lines.length - 1] === "") {
     lines.pop();
   }
-  return lines.map((line) => line.split('\t'));
+  return lines.map((line) => line.split("\t"));
 }
-
 ```
 
 ---
@@ -637,7 +661,7 @@ This component includes:
 2. **Dynamic Rectangular Border Rendering:** Calculates outer boundaries so intermediate cells have transparent borders while edge cells render a solid primary accent border.
 3. **OS Clipboard Integration:** Intercepts native `keydown` (`Cmd+C` / `Ctrl+C` and `Cmd+V` / `Ctrl+V`) to write/read OS clipboard text directly. Pasting expands multi-row/multi-column matrices starting from the top-left of the selection.
 
-```tsx
+```js
 // components/SpreadsheetTable.tsx
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
@@ -928,7 +952,7 @@ export const SpreadsheetTable: React.FC = () => {
 
 Add this story into `src/stories/EnterpriseTable.stories.tsx`:
 
-```tsx
+```js
 // src/stories/EnterpriseTable.stories.tsx (append)
 import { SpreadsheetTable } from '../components/SpreadsheetTable';
 
@@ -988,11 +1012,11 @@ export class CalculationGraph {
   }
 
   public getRawValue(key: CellKey): string {
-    return this.rawFormulas.get(key) ?? '';
+    return this.rawFormulas.get(key) ?? "";
   }
 
   public getComputedValue(key: CellKey): any {
-    return this.computedValues.get(key) ?? '';
+    return this.computedValues.get(key) ?? "";
   }
 
   private extractReferences(formula: string): CellKey[] {
@@ -1018,7 +1042,7 @@ export class CalculationGraph {
     }
 
     // Parse single keys like A1
-    const stripped = formula.replace(rangeRegex, '');
+    const stripped = formula.replace(rangeRegex, "");
     while ((match = singleCellRegex.exec(stripped)) !== null) {
       refs.add(match[0]);
     }
@@ -1027,13 +1051,13 @@ export class CalculationGraph {
   }
 
   private updateGraph(key: CellKey) {
-    const raw = this.rawFormulas.get(key) ?? '';
+    const raw = this.rawFormulas.get(key) ?? "";
 
     // Clear old dependencies
     const oldDeps = this.dependencies.get(key) || new Set();
     oldDeps.forEach((dep) => this.dependents.get(dep)?.delete(key));
 
-    if (raw.startsWith('=')) {
+    if (raw.startsWith("=")) {
       const refs = this.extractReferences(raw.toUpperCase());
       this.dependencies.set(key, new Set(refs));
       refs.forEach((ref) => {
@@ -1047,13 +1071,18 @@ export class CalculationGraph {
     this.recalculate(key);
   }
 
-  private hasCycle(node: CellKey, visited = new Set<CellKey>(), stack = new Set<CellKey>()): boolean {
+  private hasCycle(
+    node: CellKey,
+    visited = new Set<CellKey>(),
+    stack = new Set<CellKey>(),
+  ): boolean {
     visited.add(node);
     stack.add(node);
 
     const neighbors = this.dependencies.get(node) || new Set();
     for (const neighbor of neighbors) {
-      if (!visited.has(neighbor) && this.hasCycle(neighbor, visited, stack)) return true;
+      if (!visited.has(neighbor) && this.hasCycle(neighbor, visited, stack))
+        return true;
       if (stack.has(neighbor)) return true;
     }
 
@@ -1063,7 +1092,7 @@ export class CalculationGraph {
 
   public recalculate(changedKey: CellKey) {
     if (this.hasCycle(changedKey)) {
-      this.computedValues.set(changedKey, '#CIRCULAR!');
+      this.computedValues.set(changedKey, "#CIRCULAR!");
       return;
     }
 
@@ -1085,8 +1114,8 @@ export class CalculationGraph {
   }
 
   private evaluateCell(key: CellKey) {
-    const raw = this.rawFormulas.get(key) ?? '';
-    if (!raw.startsWith('=')) {
+    const raw = this.rawFormulas.get(key) ?? "";
+    if (!raw.startsWith("=")) {
       this.computedValues.set(key, raw);
       return;
     }
@@ -1095,25 +1124,39 @@ export class CalculationGraph {
       let expression = raw.slice(1).toUpperCase();
 
       // Built-in Aggregate Functions
-      expression = expression.replace(/SUM\(([A-Z]+\d+):([A-Z]+\d+)\)/g, (_, start, end) => {
-        const values = this.getRangeNumericValues(start, end);
-        return String(values.reduce((acc, v) => acc + v, 0));
-      });
+      expression = expression.replace(
+        /SUM\(([A-Z]+\d+):([A-Z]+\d+)\)/g,
+        (_, start, end) => {
+          const values = this.getRangeNumericValues(start, end);
+          return String(values.reduce((acc, v) => acc + v, 0));
+        },
+      );
 
-      expression = expression.replace(/AVG\(([A-Z]+\d+):([A-Z]+\d+)\)/g, (_, start, end) => {
-        const values = this.getRangeNumericValues(start, end);
-        return values.length ? String(values.reduce((acc, v) => acc + v, 0) / values.length) : '0';
-      });
+      expression = expression.replace(
+        /AVG\(([A-Z]+\d+):([A-Z]+\d+)\)/g,
+        (_, start, end) => {
+          const values = this.getRangeNumericValues(start, end);
+          return values.length
+            ? String(values.reduce((acc, v) => acc + v, 0) / values.length)
+            : "0";
+        },
+      );
 
-      expression = expression.replace(/MIN\(([A-Z]+\d+):([A-Z]+\d+)\)/g, (_, start, end) => {
-        const values = this.getRangeNumericValues(start, end);
-        return values.length ? String(Math.min(...values)) : '0';
-      });
+      expression = expression.replace(
+        /MIN\(([A-Z]+\d+):([A-Z]+\d+)\)/g,
+        (_, start, end) => {
+          const values = this.getRangeNumericValues(start, end);
+          return values.length ? String(Math.min(...values)) : "0";
+        },
+      );
 
-      expression = expression.replace(/MAX\(([A-Z]+\d+):([A-Z]+\d+)\)/g, (_, start, end) => {
-        const values = this.getRangeNumericValues(start, end);
-        return values.length ? String(Math.max(...values)) : '0';
-      });
+      expression = expression.replace(
+        /MAX\(([A-Z]+\d+):([A-Z]+\d+)\)/g,
+        (_, start, end) => {
+          const values = this.getRangeNumericValues(start, end);
+          return values.length ? String(Math.max(...values)) : "0";
+        },
+      );
 
       // Replace single cell tokens with numeric or literal value
       expression = expression.replace(/[A-Z]+\d+/g, (cellRef) => {
@@ -1124,9 +1167,12 @@ export class CalculationGraph {
 
       // Safe arithmetic evaluator
       const result = Function(`"use strict"; return (${expression})`)();
-      this.computedValues.set(key, typeof result === 'number' ? Math.round(result * 100) / 100 : result);
+      this.computedValues.set(
+        key,
+        typeof result === "number" ? Math.round(result * 100) / 100 : result,
+      );
     } catch {
-      this.computedValues.set(key, '#ERROR!');
+      this.computedValues.set(key, "#ERROR!");
     }
   }
 
@@ -1149,7 +1195,6 @@ export class CalculationGraph {
     return values;
   }
 }
-
 ```
 
 ---
@@ -1160,8 +1205,11 @@ This engine calculates continuous series intervals (numbers, step series, dates,
 
 ```typescript
 // utils/autoFill.ts
-export function predictNextSeriesValue(sequence: string[], targetOffset: number): string {
-  if (sequence.length === 0) return '';
+export function predictNextSeriesValue(
+  sequence: string[],
+  targetOffset: number,
+): string {
+  if (sequence.length === 0) return "";
   if (sequence.length === 1) {
     const val = sequence[0];
     const numMatch = val.match(/^(.*?)(\d+)$/);
@@ -1179,7 +1227,8 @@ export function predictNextSeriesValue(sequence: string[], targetOffset: number)
   const isPureNumbers = numbers.every((n) => !isNaN(n));
 
   if (isPureNumbers) {
-    const step = (numbers[numbers.length - 1] - numbers[0]) / (numbers.length - 1);
+    const step =
+      (numbers[numbers.length - 1] - numbers[0]) / (numbers.length - 1);
     return String(numbers[numbers.length - 1] + step * targetOffset);
   }
 
@@ -1187,7 +1236,6 @@ export function predictNextSeriesValue(sequence: string[], targetOffset: number)
   const patternIndex = (targetOffset - 1) % sequence.length;
   return sequence[patternIndex];
 }
-
 ```
 
 ---
@@ -1200,7 +1248,7 @@ This component includes:
 2. **Auto-Fill Drag Handle:** Blue corner notch on selected cell with live dotted ghost drag preview and automatic value extrapolation.
 3. **Find & Replace Dialog:** Interactive search modal with live highlight counter, match stepping, and global batch replacement.
 
-```tsx
+```js
 // components/SmartSpreadsheetTable.tsx
 import React, { useState, useRef, useEffect } from 'react';
 import { CalculationGraph, toCellKey } from '../utils/formulaGraph';
@@ -1569,7 +1617,7 @@ export const SmartSpreadsheetTable: React.FC = () => {
 
 Add this story into `src/stories/EnterpriseTable.stories.tsx`:
 
-```tsx
+```js
 // src/stories/EnterpriseTable.stories.tsx (append)
 import { SmartSpreadsheetTable } from '../components/SmartSpreadsheetTable';
 
@@ -1616,15 +1664,19 @@ export class BatchCellEditCommand implements Command {
   constructor(
     private diffs: CellDiff[],
     private applyDiffs: (diffs: { key: string; value: string }[]) => void,
-    public description = 'Batch Cell Edit'
+    public description = "Batch Cell Edit",
   ) {}
 
   execute(): void {
-    this.applyDiffs(this.diffs.map((d) => ({ key: d.key, value: d.nextValue })));
+    this.applyDiffs(
+      this.diffs.map((d) => ({ key: d.key, value: d.nextValue })),
+    );
   }
 
   undo(): void {
-    this.applyDiffs(this.diffs.map((d) => ({ key: d.key, value: d.previousValue })));
+    this.applyDiffs(
+      this.diffs.map((d) => ({ key: d.key, value: d.previousValue })),
+    );
   }
 }
 
@@ -1670,7 +1722,6 @@ export class UndoRedoHistory {
     return this.redoStack.length > 0;
   }
 }
-
 ```
 
 ---
@@ -1681,25 +1732,25 @@ This engine handles value-based highlights, continuous 3-color gradients (min/mi
 
 ```typescript
 // utils/conditionalFormatting.ts
-export type RuleType = 'threshold' | 'colorScale' | 'dataBar';
+export type RuleType = "threshold" | "colorScale" | "dataBar";
 
 export interface ThresholdRule {
-  type: 'threshold';
-  operator: 'gt' | 'lt' | 'eq' | 'between';
+  type: "threshold";
+  operator: "gt" | "lt" | "eq" | "between";
   value: number;
   endValue?: number;
   style: React.CSSProperties;
 }
 
 export interface ColorScaleRule {
-  type: 'colorScale';
+  type: "colorScale";
   minColor: [number, number, number]; // RGB
   midColor?: [number, number, number];
   maxColor: [number, number, number];
 }
 
 export interface DataBarRule {
-  type: 'dataBar';
+  type: "dataBar";
   barColor: string;
 }
 
@@ -1711,7 +1762,7 @@ export type FormattingRule = (ThresholdRule | ColorScaleRule | DataBarRule) & {
 function interpolateRGB(
   c1: [number, number, number],
   c2: [number, number, number],
-  factor: number
+  factor: number,
 ): string {
   const r = Math.round(c1[0] + factor * (c2[0] - c1[0]));
   const g = Math.round(c1[1] + factor * (c2[1] - c1[1]));
@@ -1723,28 +1774,31 @@ export function evaluateConditionalStyle(
   val: any,
   rule: FormattingRule,
   columnMin: number,
-  columnMax: number
+  columnMax: number,
 ): { style: React.CSSProperties; dataBarWidth?: number } {
   const num = Number(val);
   const isNum = !isNaN(num);
 
-  if (rule.type === 'threshold') {
+  if (rule.type === "threshold") {
     if (!isNum) return { style: {} };
     let match = false;
-    if (rule.operator === 'gt') match = num > rule.value;
-    if (rule.operator === 'lt') match = num < rule.value;
-    if (rule.operator === 'eq') match = num === rule.value;
-    if (rule.operator === 'between' && rule.endValue !== undefined) {
+    if (rule.operator === "gt") match = num > rule.value;
+    if (rule.operator === "lt") match = num < rule.value;
+    if (rule.operator === "eq") match = num === rule.value;
+    if (rule.operator === "between" && rule.endValue !== undefined) {
       match = num >= rule.value && num <= rule.endValue;
     }
     return { style: match ? rule.style : {} };
   }
 
-  if (rule.type === 'colorScale') {
+  if (rule.type === "colorScale") {
     if (!isNum || columnMax === columnMin) return { style: {} };
-    const ratio = Math.max(0, Math.min(1, (num - columnMin) / (columnMax - columnMin)));
+    const ratio = Math.max(
+      0,
+      Math.min(1, (num - columnMin) / (columnMax - columnMin)),
+    );
 
-    let bg = '';
+    let bg = "";
     if (!rule.midColor) {
       bg = interpolateRGB(rule.minColor, rule.maxColor, ratio);
     } else {
@@ -1757,18 +1811,20 @@ export function evaluateConditionalStyle(
     return { style: { backgroundColor: bg } };
   }
 
-  if (rule.type === 'dataBar') {
+  if (rule.type === "dataBar") {
     if (!isNum || columnMax === columnMin) return { style: {} };
-    const percent = Math.max(0, Math.min(100, ((num - columnMin) / (columnMax - columnMin)) * 100));
+    const percent = Math.max(
+      0,
+      Math.min(100, ((num - columnMin) / (columnMax - columnMin)) * 100),
+    );
     return {
-      style: { position: 'relative' },
+      style: { position: "relative" },
       dataBarWidth: percent,
     };
   }
 
   return { style: {} };
 }
-
 ```
 
 ---
@@ -1779,7 +1835,7 @@ This custom hook tracks both horizontal (`scrollLeft`) and vertical (`scrollTop`
 
 ```typescript
 // hooks/useBidirectionalVirtualizer.ts
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 
 interface Virtualizer2DOptions {
   rowCount: number;
@@ -1817,11 +1873,11 @@ export function useBidirectionalVirtualizer({
       }
     });
 
-    el.addEventListener('scroll', onScroll, { passive: true });
+    el.addEventListener("scroll", onScroll, { passive: true });
     resizeObserver.observe(el);
 
     return () => {
-      el.removeEventListener('scroll', onScroll);
+      el.removeEventListener("scroll", onScroll);
       resizeObserver.disconnect();
     };
   }, []);
@@ -1830,10 +1886,16 @@ export function useBidirectionalVirtualizer({
   const totalWidth = colCount * colWidth;
 
   const startRow = Math.max(0, Math.floor(scroll.top / rowHeight) - overscan);
-  const endRow = Math.min(rowCount - 1, Math.floor((scroll.top + viewport.height) / rowHeight) + overscan);
+  const endRow = Math.min(
+    rowCount - 1,
+    Math.floor((scroll.top + viewport.height) / rowHeight) + overscan,
+  );
 
   const startCol = Math.max(0, Math.floor(scroll.left / colWidth) - overscan);
-  const endCol = Math.min(colCount - 1, Math.floor((scroll.left + viewport.width) / colWidth) + overscan);
+  const endCol = Math.min(
+    colCount - 1,
+    Math.floor((scroll.left + viewport.width) / colWidth) + overscan,
+  );
 
   const visibleRows = [];
   for (let r = startRow; r <= endRow; r++) {
@@ -1857,7 +1919,6 @@ export function useBidirectionalVirtualizer({
     endCol,
   };
 }
-
 ```
 
 ---
@@ -1866,11 +1927,11 @@ export function useBidirectionalVirtualizer({
 
 This component consolidates all three systems:
 
-* **Undo / Redo hotkeys** (`Ctrl+Z`, `Ctrl+Y`, `Ctrl+Shift+Z`) and action buttons.
-* **Dynamic Conditional Rules** (Heatmaps, Threshold Highlights, Data Bars).
-* **2D Bidirectional Virtualization** with sticky frozen row and column indices.
+- **Undo / Redo hotkeys** (`Ctrl+Z`, `Ctrl+Y`, `Ctrl+Shift+Z`) and action buttons.
+- **Dynamic Conditional Rules** (Heatmaps, Threshold Highlights, Data Bars).
+- **2D Bidirectional Virtualization** with sticky frozen row and column indices.
 
-```tsx
+```js
 // components/VirtualSpreadsheetGrid.tsx
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useBidirectionalVirtualizer } from '../hooks/useBidirectionalVirtualizer';
@@ -2244,7 +2305,7 @@ export const VirtualSpreadsheetGrid: React.FC = () => {
 
 Add this story into `src/stories/EnterpriseTable.stories.tsx`:
 
-```tsx
+```js
 // src/stories/EnterpriseTable.stories.tsx (append)
 import { VirtualSpreadsheetGrid } from '../components/VirtualSpreadsheetGrid';
 

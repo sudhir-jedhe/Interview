@@ -6,7 +6,7 @@ Similar to Notion, VS Code, or Google Drive.
 
 ## Load State on Mount
 
-```jsx
+```js
 const [openItems, setOpenItems] = useState(() => {
   const saved = localStorage.getItem("accordion-state");
 
@@ -18,7 +18,7 @@ const [openItems, setOpenItems] = useState(() => {
 
 ## Save State on Change
 
-```jsx
+```js
 useEffect(() => {
   localStorage.setItem("accordion-state", JSON.stringify(openItems));
 }, [openItems]);
@@ -64,7 +64,7 @@ localStorage.setItem(`accordion-${groupId}`, JSON.stringify(openItems));
 
 Best practice:
 
-```jsx
+```js
 try {
   localStorage.setItem("accordion-state", JSON.stringify(openItems));
 } catch (error) {
@@ -73,4 +73,3 @@ try {
 ```
 
 ---
-

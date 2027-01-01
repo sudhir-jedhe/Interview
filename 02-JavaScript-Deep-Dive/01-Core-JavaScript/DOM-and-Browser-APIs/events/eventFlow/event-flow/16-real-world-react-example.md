@@ -2,41 +2,23 @@
 
 ### Card with Inner Actions
 
-```jsx
+```js
 function UserCard() {
+  const openProfile = () => {
+    console.log("Open Profile");
+  };
 
-  const openProfile =
-    () => {
-      console.log(
-        "Open Profile"
-      );
-    };
+  const deleteUser = (e) => {
+    e.stopPropagation();
 
-  const deleteUser =
-    (e) => {
-
-      e.stopPropagation();
-
-      console.log(
-        "Delete User"
-      );
-    };
+    console.log("Delete User");
+  };
 
   return (
-
-    <div
-      className="card"
-      onClick={openProfile}
-    >
-
+    <div className="card" onClick={openProfile}>
       <h3>Sudhir</h3>
 
-      <button
-        onClick={deleteUser}
-      >
-        Delete
-      </button>
-
+      <button onClick={deleteUser}>Delete</button>
     </div>
   );
 }
@@ -57,5 +39,4 @@ Delete User
 
 Only the button action executes.
 
-***
-
+---

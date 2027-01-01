@@ -12,7 +12,7 @@ Common uses:
 
 # Basic Implementation
 
-```tsx
+```js
 import { useEffect, useState } from "react";
 
 export function useMediaQuery(query: string): boolean {
@@ -46,7 +46,7 @@ export function useMediaQuery(query: string): boolean {
 
 # Usage
 
-```tsx
+```js
 const isMobile = useMediaQuery("(max-width: 768px)");
 
 return <div>{isMobile ? "Mobile View" : "Desktop View"}</div>;
@@ -56,7 +56,7 @@ return <div>{isMobile ? "Mobile View" : "Desktop View"}</div>;
 
 # Example: Responsive Navigation
 
-```tsx
+```js
 function Navigation() {
   const isMobile = useMediaQuery("(max-width: 768px)");
 
@@ -74,7 +74,7 @@ Avoids:
 ReferenceError: window is not defined
 ```
 
-```tsx
+```js
 import { useEffect, useState } from "react";
 
 export function useMediaQuery(query: string) {
@@ -116,7 +116,7 @@ export function useMediaQuery(query: string) {
 
 A pattern commonly used in enterprise React applications.
 
-```tsx
+```js
 export function useBreakpoint() {
   const isMobile = useMediaQuery("(max-width: 768px)");
 
@@ -134,7 +134,7 @@ export function useBreakpoint() {
 
 Usage:
 
-```tsx
+```js
 const { isMobile, isTablet, isDesktop } = useBreakpoint();
 ```
 
@@ -142,13 +142,13 @@ const { isMobile, isTablet, isDesktop } = useBreakpoint();
 
 # Dark Mode Detection
 
-```tsx
+```js
 const prefersDarkMode = useMediaQuery("(prefers-color-scheme: dark)");
 ```
 
 Usage:
 
-```tsx
+```js
 return (
   <div>
     Theme:
@@ -165,7 +165,7 @@ Supports multiple breakpoints.
 
 ## `useResponsive.ts`
 
-```tsx
+```js
 import { useMediaQuery } from "./useMediaQuery";
 
 export function useResponsive() {
@@ -189,7 +189,7 @@ export function useResponsive() {
 
 Avoid creating multiple `matchMedia` listeners.
 
-```tsx
+```js
 import { useEffect, useState } from "react";
 
 export function useMediaQuery(query: string) {
@@ -215,7 +215,7 @@ export function useMediaQuery(query: string) {
 
 # Example in a Design System
 
-```tsx
+```js
 const isMobile = useMediaQuery("(max-width: 768px)");
 
 const dropdownPlacement = isMobile ? "bottom" : "right";
@@ -229,7 +229,7 @@ const modalSize = isMobile ? "full-screen" : "medium";
 
 ### Why not use `window.innerWidth`?
 
-```tsx
+```js
 window.innerWidth;
 ```
 
@@ -246,7 +246,7 @@ Problems:
 
 ### Benefits of `matchMedia`
 
-```tsx
+```js
 window.matchMedia();
 ```
 
@@ -262,7 +262,7 @@ window.matchMedia();
 
 ### Common Queries
 
-```tsx
+```js
 "(max-width: 768px)"
 
 "(min-width: 1024px)"
@@ -281,7 +281,7 @@ educe)"
 
 # Production-Ready API
 
-```tsx
+```js
 const isMobile = useMediaQuery("(max-width: 768px)");
 
 const isDark = useMediaQuery("(prefers-color-scheme: dark)");
@@ -293,7 +293,7 @@ This is the level of implementation and explanation typically expected in a **Se
 
 Here is a production-ready `useMediaQuery` hook built using `useSyncExternalStore` (React 18+). It provides real-time media query evaluation, zero layout tearing in concurrent mode, and full SSR hydration safety.
 
-```jsx
+```js
 import { useSyncExternalStore, useCallback } from "react";
 
 /**
@@ -319,7 +319,7 @@ export function useMediaQuery(query, serverFallback = false) {
         matchMedia.removeEventListener("change", callback);
       };
     },
-    [query]
+    [query],
   );
 
   // Get current snapshot on client side
@@ -335,7 +335,6 @@ export function useMediaQuery(query, serverFallback = false) {
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
-
 ```
 
 ---
@@ -344,7 +343,7 @@ export function useMediaQuery(query, serverFallback = false) {
 
 #### 1. Responsive Screen Breakpoints
 
-```jsx
+```js
 function ResponsiveHeader() {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const isTablet = useMediaQuery("(min-width: 768px) and (max-width: 1023px)");
@@ -357,15 +356,16 @@ function ResponsiveHeader() {
     </header>
   );
 }
-
 ```
 
 #### 2. System Preference Detection (Dark Mode / Reduced Motion)
 
-```jsx
+```js
 function AccessibilityAwareComponent() {
   const prefersDarkMode = useMediaQuery("(prefers-color-scheme: dark)");
-  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const prefersReducedMotion = useMediaQuery(
+    "(prefers-reduced-motion: reduce)",
+  );
 
   return (
     <div
@@ -378,7 +378,6 @@ function AccessibilityAwareComponent() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -388,4 +387,4 @@ function AccessibilityAwareComponent() {
 - **React 18 Concurrent-Safe:** Uses `useSyncExternalStore` to avoid layout tearing and ensure synchronization across concurrent state updates.
 - **SSR Hydration Safe:** Accepts a `serverFallback` parameter (defaulting to `false`) to prevent client-server HTML hydration mismatches in Next.js, Remix, or Gatsby.
 - **Event Listener Cleanup:** Uses `addEventListener("change")` with proper cleanup to eliminate listener leaks when components unmount or queries update.
-- **Zero Event Thrashing:** Fires updates *only* when the specified media query state flips between `true` and `false` (unlike `window.resize` listeners).
+- **Zero Event Thrashing:** Fires updates _only_ when the specified media query state flips between `true` and `false` (unlike `window.resize` listeners).

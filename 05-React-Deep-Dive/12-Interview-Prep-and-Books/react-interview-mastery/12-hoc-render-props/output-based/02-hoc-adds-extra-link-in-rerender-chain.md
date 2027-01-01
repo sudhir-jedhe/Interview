@@ -1,14 +1,14 @@
 # Output-Based: What Happens When `App` Re-Renders?
 
-```jsx
+```js
 function withLoading(Wrapped) {
   return function WithLoading(props) {
-    console.log('WithLoading render');
+    console.log("WithLoading render");
     return props.isLoading ? <p>Loading</p> : <Wrapped {...props} />;
   };
 }
 const Inner = (props) => {
-  console.log('Inner render');
+  console.log("Inner render");
   return <p>data</p>;
 };
 const Enhanced = withLoading(Inner);
@@ -16,7 +16,7 @@ function App() {
   const [count, setCount] = useState(0);
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>{count}</button>
+      <button onClick={() => setCount((c) => c + 1)}>{count}</button>
       <Enhanced isLoading={false} />
     </>
   );

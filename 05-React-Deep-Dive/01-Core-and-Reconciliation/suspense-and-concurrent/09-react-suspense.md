@@ -32,24 +32,23 @@ Renders <AsyncComponent /> with resolved data
 
 Delay loading JS bundles until a component is actually rendered:
 
-```tsx
-import React, { Suspense, lazy } from 'react';
+```js
+import React, { Suspense, lazy } from "react";
 
 // Bundle for AdminPanel is loaded on demand
-const AdminPanel = lazy(() => import('./AdminPanel'));
+const AdminPanel = lazy(() => import("./AdminPanel"));
 
 export function App() {
   return (
     <div>
       <h1>Dashboard</h1>
-      
+
       <Suspense fallback={<p>Loading Admin Panel...</p>}>
         <AdminPanel />
       </Suspense>
     </div>
   );
 }
-
 ```
 
 ---
@@ -58,7 +57,7 @@ export function App() {
 
 In React 19, the `use()` API allows components to read a Promise directly inside render. If the Promise is pending, `use()` suspends the component automatically:
 
-```tsx
+```js
 import React, { Suspense, use } from 'react';
 
 interface User {
@@ -105,11 +104,11 @@ export function App() {
 
 You can nest `<Suspense>` boundaries to reveal UI in stages as different async tasks complete:
 
-```tsx
+```js
 <Suspense fallback={<PageSkeleton />}>
   {/* Nav renders immediately if sync */}
   <Navbar />
-  
+
   {/* Main content loads first */}
   <MainArticle />
 
@@ -118,7 +117,6 @@ You can nest `<Suspense>` boundaries to reveal UI in stages as different async t
     <CommentsSection />
   </Suspense>
 </Suspense>
-
 ```
 
 ---
@@ -127,7 +125,7 @@ You can nest `<Suspense>` boundaries to reveal UI in stages as different async t
 
 When navigating between pages or updating a tab that suspends, React normally drops the current UI and shows the Suspense fallback. Wrapping the update in `startTransition` keeps the old page visible while the new page suspends in the background:
 
-```tsx
+```js
 import { useState, useTransition, Suspense } from 'react';
 
 export function TabContainer() {
@@ -199,14 +197,14 @@ Instead of generating the whole page synchronously, React uses HTTP response chu
 ### How It Works Step-by-Step
 
 1. **Send the HTML Shell Immediately:**
-When a user requests a page, the server renders all synchronous components outside of `<Suspense>` boundaries (e.g., header, navigation, layout frames). Inside the `<Suspense>` boundaries, React renders the `fallback` UI (skeletons or spinners). This initial HTML shell is immediately flushed to the client.
+   When a user requests a page, the server renders all synchronous components outside of `<Suspense>` boundaries (e.g., header, navigation, layout frames). Inside the `<Suspense>` boundaries, React renders the `fallback` UI (skeletons or spinners). This initial HTML shell is immediately flushed to the client.
 
 > **Result:** The user sees a styled layout frame and loading skeletons almost instantly (greatly improving FCP - First Contentful Paint).
 
 1. **Fetch and Render Async Components in Parallel on the Server:**
-While the browser renders the shell, the server continues executing the pending promises (e.g., slow database queries inside `<Comments/>`).
+   While the browser renders the shell, the server continues executing the pending promises (e.g., slow database queries inside `<Comments/>`).
 2. **Stream Inline HTML Chunks & Script Tags:**
-When an async component finishes loading on the server, React streams an inline HTML chunk for that component, followed by a tiny inline `<script>` tag. This script automatically replaces the fallback skeleton with the newly rendered HTML directly in the browser DOM.
+   When an async component finishes loading on the server, React streams an inline HTML chunk for that component, followed by a tiny inline `<script>` tag. This script automatically replaces the fallback skeleton with the newly rendered HTML directly in the browser DOM.
 
 ```html
 <!-- 1. First response chunk sent immediately -->
@@ -219,11 +217,10 @@ When an async component finishes loading on the server, React streams an inline 
 </template>
 <script>
   // Replaces fallback node with template node dynamically
-  document.getElementById('comments-fallback').replaceWith(
-    document.getElementById('comments-content').content
-  );
+  document
+    .getElementById("comments-fallback")
+    .replaceWith(document.getElementById("comments-content").content);
 </script>
-
 ```
 
 ---
@@ -237,11 +234,11 @@ Selective Hydration breaks the JavaScript bundle into smaller chunks correspondi
 ### How Selective Hydration Works
 
 1. **Code-Splitting via Suspense:**
-Components wrapped in `<Suspense>` are automatically code-split into separate JS chunks using `React.lazy()` or framework compilers (like Next.js or React Router v7+).
+   Components wrapped in `<Suspense>` are automatically code-split into separate JS chunks using `React.lazy()` or framework compilers (like Next.js or React Router v7+).
 2. **Hydrating Parts of the Page as They Arrive:**
-React does not wait for all JavaScript bundles to load. As soon as a specific component's JS bundle arrives, React hydrates **just that section** of the page—making it interactive immediately, even if other parts are still downloading or rendering.
+   React does not wait for all JavaScript bundles to load. As soon as a specific component's JS bundle arrives, React hydrates **just that section** of the page—making it interactive immediately, even if other parts are still downloading or rendering.
 3. **User-Driven Hydration Prioritization:**
-If a user interacts with an element that has not been hydrated yet (e.g., clicking a button inside a `<Comments/>` component that is currently in a fallback state), React **prioritizes hydrating that specific component first**. It pauses background hydration of less urgent sections to respond to the user's click with zero visible delay.
+   If a user interacts with an element that has not been hydrated yet (e.g., clicking a button inside a `<Comments/>` component that is currently in a fallback state), React **prioritizes hydrating that specific component first**. It pauses background hydration of less urgent sections to respond to the user's click with zero visible delay.
 
 ---
 

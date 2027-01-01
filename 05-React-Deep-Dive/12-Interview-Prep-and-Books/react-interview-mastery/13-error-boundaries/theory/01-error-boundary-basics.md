@@ -8,7 +8,7 @@ An error boundary is a component that catches JavaScript errors thrown anywhere 
 
 Error boundaries require two APIs that only exist as class lifecycle methods — **there is no hook equivalent**, making this one of the few remaining cases where you must write a class in modern React.
 
-```jsx
+```js
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -34,14 +34,14 @@ class ErrorBoundary extends React.Component {
 }
 ```
 
-`getDerivedStateFromError` is used to compute the fallback state (pure, no side effects allowed); `componentDidCatch` is used to *react* to the error — logging to Sentry/Datadog, sending analytics, etc. You typically implement both: the first for the fallback render, the second for reporting.
+`getDerivedStateFromError` is used to compute the fallback state (pure, no side effects allowed); `componentDidCatch` is used to _react_ to the error — logging to Sentry/Datadog, sending analytics, etc. You typically implement both: the first for the fallback render, the second for reporting.
 
 ## `getDerivedStateFromError` vs `componentDidCatch`
 
-| Aspect | `getDerivedStateFromError` | `componentDidCatch` |
-| --- | --- | --- |
-| Phase | Render phase (static method, must be pure) | Commit phase (instance method, side effects allowed) |
-| Purpose | Compute new state to trigger the fallback UI | React to the error — logging, analytics, reporting to an error-tracking service |
+| Aspect         | `getDerivedStateFromError`                                                                                                                            | `componentDidCatch`                                                                                                                                                         |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase          | Render phase (static method, must be pure)                                                                                                            | Commit phase (instance method, side effects allowed)                                                                                                                        |
+| Purpose        | Compute new state to trigger the fallback UI                                                                                                          | React to the error — logging, analytics, reporting to an error-tracking service                                                                                             |
 | Common mistake | Doing side effects (network calls, logging) inside it, which can run multiple times or in concurrent-rendering edge cases since it's meant to be pure | Relying on it alone to set fallback state — it doesn't return state, so you still need `getDerivedStateFromError` (or `setState` inside it) to actually change what renders |
 
 Use both together: `getDerivedStateFromError` to flip a `hasError` flag for rendering, `componentDidCatch` to send the error details somewhere.

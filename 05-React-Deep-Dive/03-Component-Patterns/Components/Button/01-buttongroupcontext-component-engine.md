@@ -13,7 +13,7 @@ It includes:
 
 ### 1. `ButtonGroupContext` & Component Engine
 
-```tsx
+```js
 // components/ButtonGroup.tsx
 import React, { createContext, useContext } from 'react';
 import { ButtonVariant, ButtonColor, ButtonSize, COLOR_PALETTES } from '../utils/buttonUtils';
@@ -165,7 +165,7 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = ({
 
 Update our `Button` component to automatically inherit settings from `ButtonGroup` when nested inside one.
 
-```tsx
+```js
 // components/Button.tsx (Context Adapter Extension)
 import React, { useContext } from 'react';
 import { ButtonGroupContext } from './ButtonGroup';
@@ -194,7 +194,7 @@ export const ButtonGroupAwareProps = (props: any) => {
 
 A split button composed of a primary action and an adjacent dropdown toggle within a unified `ButtonGroup`.
 
-```tsx
+```js
 // components/SplitButtonGroup.tsx
 import React, { useState, useRef, useEffect } from 'react';
 import { ButtonGroup } from './ButtonGroup';
@@ -335,7 +335,7 @@ export const SplitButtonGroup: React.FC<SplitButtonGroupProps> = ({
 
 ### 4. Interactive Showcase
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { ButtonGroup } from './components/ButtonGroup';

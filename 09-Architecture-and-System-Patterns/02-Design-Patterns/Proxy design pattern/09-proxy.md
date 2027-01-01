@@ -26,7 +26,7 @@ The proxy can add:
 
 ✅ API Request Management
 
-***
+---
 
 # Real World Example
 
@@ -41,13 +41,13 @@ Backend API
 Instead of calling APIs directly:
 
 ```javascript
-api.getUsers()
+api.getUsers();
 ```
 
 you call:
 
 ```javascript
-proxy.getUsers()
+proxy.getUsers();
 ```
 
 and the proxy can:
@@ -59,7 +59,7 @@ Log Request
 Retry
 ```
 
-***
+---
 
 # Basic JavaScript Example
 
@@ -68,45 +68,33 @@ Retry
 ```javascript
 class UserService {
   getUsers() {
-    console.log(
-      "API Call"
-    );
+    console.log("API Call");
 
-    return [
-      "Sudhir",
-      "John"
-    ];
+    return ["Sudhir", "John"];
   }
 }
 ```
 
-***
+---
 
 ## Proxy
 
 ```javascript
 class UserServiceProxy {
-
   constructor() {
-    this.service =
-      new UserService();
+    this.service = new UserService();
 
     this.cache = null;
   }
 
   getUsers() {
-
     if (this.cache) {
-
-      console.log(
-        "Returning Cache"
-      );
+      console.log("Returning Cache");
 
       return this.cache;
     }
 
-    const users =
-      this.service.getUsers();
+    const users = this.service.getUsers();
 
     this.cache = users;
 
@@ -115,13 +103,12 @@ class UserServiceProxy {
 }
 ```
 
-***
+---
 
 ## Usage
 
 ```javascript
-const proxy =
-  new UserServiceProxy();
+const proxy = new UserServiceProxy();
 
 proxy.getUsers();
 proxy.getUsers();
@@ -135,43 +122,35 @@ API Call
 Returning Cache
 ```
 
-***
+---
 
 # ES6 Proxy Object
 
 JavaScript has a built-in:
 
 ```javascript
-Proxy
+Proxy;
 ```
 
-***
+---
 
 ## Logging Proxy
 
 ```javascript
 const user = {
   name: "Sudhir",
-  role: "Lead"
+  role: "Lead",
 };
 
-const proxy =
-  new Proxy(user, {
+const proxy = new Proxy(user, {
+  get(target, prop) {
+    console.log(`Accessing ${prop}`);
 
-    get(target, prop) {
+    return target[prop];
+  },
+});
 
-      console.log(
-        `Accessing ${prop}`
-      );
-
-      return target[prop];
-    }
-
-  });
-
-console.log(
-  proxy.name
-);
+console.log(proxy.name);
 ```
 
 Output
@@ -182,7 +161,7 @@ Accessing name
 Sudhir
 ```
 
-***
+---
 
 # React Example 1: API Proxy
 
@@ -190,92 +169,67 @@ Sudhir
 
 ```javascript
 class ApiService {
-
   async getUsers() {
-
-    const response =
-      await fetch("/users");
+    const response = await fetch("/users");
 
     return response.json();
   }
 }
 ```
 
-***
+---
 
 ## Proxy Service
 
 ```javascript
 class ApiProxy {
-
   constructor() {
-    this.api =
-      new ApiService();
+    this.api = new ApiService();
 
     this.cache = {};
   }
 
   async getUsers() {
-
-    if (
-      this.cache.users
-    ) {
-
+    if (this.cache.users) {
       return this.cache.users;
     }
 
-    const data =
-      await this.api.getUsers();
+    const data = await this.api.getUsers();
 
-    this.cache.users =
-      data;
+    this.cache.users = data;
 
     return data;
   }
 }
 ```
 
-***
+---
 
 ## Hook
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
-const api =
-  new ApiProxy();
+const api = new ApiProxy();
 
 function Users() {
-
-  const [users,
-         setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-
-    api.getUsers()
-       .then(setUsers);
-
+    api.getUsers().then(setUsers);
   }, []);
 
   return (
     <>
-      {users.map(user => (
-        <div
-          key={user.id}
-        >
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # React Example 2: Authentication Proxy
 
@@ -283,40 +237,27 @@ function Users() {
 
 ```javascript
 class ReportsService {
-
   getReports() {
-    return [
-      "Q1 Report",
-      "Q2 Report"
-    ];
+    return ["Q1 Report", "Q2 Report"];
   }
 }
 ```
 
-***
+---
 
 ## Auth Proxy
 
 ```javascript
 class ReportsProxy {
-
   constructor(user) {
-
     this.user = user;
 
-    this.service =
-      new ReportsService();
+    this.service = new ReportsService();
   }
 
   getReports() {
-
-    if (
-      !this.user?.isAdmin
-    ) {
-
-      throw new Error(
-        "Access Denied"
-      );
+    if (!this.user?.isAdmin) {
+      throw new Error("Access Denied");
     }
 
     return this.service.getReports();
@@ -324,26 +265,23 @@ class ReportsProxy {
 }
 ```
 
-***
+---
 
 Usage
 
 ```javascript
-const reports =
-  new ReportsProxy({
-    isAdmin: true
-  });
+const reports = new ReportsProxy({
+  isAdmin: true,
+});
 
-console.log(
-  reports.getReports()
-);
+console.log(reports.getReports());
 ```
 
-***
+---
 
 # React Example 3: Image Lazy Loading Proxy
 
-```jsx
+```js
 function LazyImage({
   src,
   alt
@@ -384,7 +322,7 @@ Image Loads
 Show Image
 ```
 
-***
+---
 
 # Proxy Pattern for API Client
 
@@ -402,16 +340,10 @@ Example:
 
 ```javascript
 class UserApiProxy {
-
   async getUsers() {
+    console.log("GET /users");
 
-    console.log(
-      "GET /users"
-    );
-
-    return apiClient.get(
-      "/users"
-    );
+    return apiClient.get("/users");
   }
 }
 ```
@@ -426,7 +358,7 @@ Circuit Breaker
 Monitoring
 ```
 
-***
+---
 
 # Proxy vs Decorator
 
@@ -435,24 +367,22 @@ Monitoring
 Controls access.
 
 ```javascript
-AuthProxy
+AuthProxy;
 
-CacheProxy
+CacheProxy;
 ```
 
-***
+---
 
 ### Decorator
 
 Adds behaviour.
 
 ```javascript
-withLogging(
- userService
-)
+withLogging(userService);
 ```
 
-***
+---
 
 # Proxy vs Adapter
 
@@ -461,10 +391,10 @@ withLogging(
 Same interface.
 
 ```javascript
-proxy.getUsers()
+proxy.getUsers();
 ```
 
-***
+---
 
 ### Adapter
 
@@ -476,7 +406,7 @@ oldApi()
 newApi()
 ```
 
-***
+---
 
 # React Enterprise Use Cases
 
@@ -500,7 +430,7 @@ newApi()
 
 ✅ Analytics Tracking
 
-***
+---
 
 # Interview Questions
 
@@ -508,7 +438,7 @@ newApi()
 
 A structural pattern that provides a placeholder object to control access to another object.
 
-***
+---
 
 ### Q2. Why Use Proxy?
 
@@ -519,7 +449,7 @@ Logging
 Lazy Loading
 ```
 
-***
+---
 
 ### Q3. Difference Between Proxy and Decorator?
 
@@ -535,7 +465,7 @@ Control Access
 Enhance Behaviour
 ```
 
-***
+---
 
 ### Q4. Real React Examples?
 
@@ -547,7 +477,7 @@ Feature Flags
 Lazy Images
 ```
 
-***
+---
 
 ### Q5. How is Proxy useful with APIs?
 
@@ -564,7 +494,7 @@ Logging
 
 before reaching the backend.
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -598,7 +528,7 @@ API
 
 Avoids repeated network calls.
 
-***
+---
 
 ### ✅ Authentication & Authorisation
 
@@ -614,7 +544,7 @@ API
 
 Only authorised users access resources.
 
-***
+---
 
 ### ✅ Retry & Circuit Breaker
 
@@ -630,7 +560,7 @@ Backend
 
 Prevents service failures from impacting the UI.
 
-***
+---
 
 ### ✅ Logging & Analytics
 
@@ -646,7 +576,7 @@ Execute Action
 
 Useful for audit trails and analytics.
 
-***
+---
 
 ### ✅ Lazy Loading
 
@@ -660,11 +590,11 @@ Load Heavy Component
 
 Common with images and large modules.
 
-***
+---
 
 # Example: Proxy with Authentication + Caching
 
-***
+---
 
 ## Real Service
 
@@ -675,10 +605,7 @@ class UserService {
   async getUsers() {
     console.log("API Request");
 
-    const response =
-      await fetch(
-        "https://jsonplaceholder.typicode.com/users"
-      );
+    const response = await fetch("https://jsonplaceholder.typicode.com/users");
 
     return response.json();
   }
@@ -687,57 +614,41 @@ class UserService {
 export default UserService;
 ```
 
-***
+---
 
 ## Auth + Cache Proxy
 
 ```javascript
 // UserServiceProxy.js
 
-import UserService
-from "./UserService";
+import UserService from "./UserService";
 
 class UserServiceProxy {
-
   constructor() {
-    this.service =
-      new UserService();
+    this.service = new UserService();
 
     this.cache = null;
   }
 
   isAuthenticated() {
-    return Boolean(
-      localStorage.getItem(
-        "token"
-      )
-    );
+    return Boolean(localStorage.getItem("token"));
   }
 
   async getUsers() {
-
     // Authentication Check
-    if (
-      !this.isAuthenticated()
-    ) {
-      throw new Error(
-        "Unauthorized"
-      );
+    if (!this.isAuthenticated()) {
+      throw new Error("Unauthorized");
     }
 
     // Cache Check
     if (this.cache) {
-
-      console.log(
-        "Returning Cached Data"
-      );
+      console.log("Returning Cached Data");
 
       return this.cache;
     }
 
     // Call Real Service
-    const users =
-      await this.service.getUsers();
+    const users = await this.service.getUsers();
 
     this.cache = users;
 
@@ -748,63 +659,42 @@ class UserServiceProxy {
 export default new UserServiceProxy();
 ```
 
-***
+---
 
 ## React Component
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
-import userProxy
-from "./UserServiceProxy";
+import userProxy from "./UserServiceProxy";
 
 function Users() {
+  const [users, setUsers] = useState([]);
 
-  const [users,
-         setUsers] =
-    useState([]);
-
-  const [error,
-         setError] =
-    useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
-
     userProxy
       .getUsers()
       .then(setUsers)
-      .catch(error =>
-        setError(
-          error.message
-        )
-      );
-
+      .catch((error) => setError(error.message));
   }, []);
 
   if (error) {
-    return (
-      <h2>{error}</h2>
-    );
+    return <h2>{error}</h2>;
   }
 
   return (
     <>
-      {users.map(user => (
-        <div
-          key={user.id}
-        >
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # Another Enterprise Example
 
@@ -812,38 +702,27 @@ function Users() {
 
 ```javascript
 class ReportsProxy {
-
   constructor(user) {
     this.user = user;
   }
 
   async getReports() {
-
-    if (
-      this.user.role !==
-      "ADMIN"
-    ) {
-
-      throw new Error(
-        "Access Denied"
-      );
+    if (this.user.role !== "ADMIN") {
+      throw new Error("Access Denied");
     }
 
-    return fetch("/reports")
-      .then(res =>
-        res.json()
-      );
+    return fetch("/reports").then((res) => res.json());
   }
 }
 ```
 
-***
+---
 
 # Proxy Pattern vs Decorator Pattern
 
 Many interviews ask this.
 
-***
+---
 
 ## Proxy Pattern
 
@@ -874,7 +753,7 @@ Cache Check
 API Call
 ```
 
-***
+---
 
 ## Decorator Pattern
 
@@ -885,40 +764,38 @@ Add new behaviour.
 ### Example
 
 ```javascript
-withLogging(
-  userService
-);
+withLogging(userService);
 ```
 
 Original service:
 
 ```javascript
-getUsers()
+getUsers();
 ```
 
 Decorated service:
 
 ```javascript
-log()
-getUsers()
+log();
+getUsers();
 ```
 
-***
+---
 
 # Comparison
 
 | Feature              | Proxy          | Decorator     |
 | -------------------- | -------------- | ------------- |
 | Purpose              | Control Access | Add Behaviour |
-| Authentication       | ✅              | ❌             |
-| Caching              | ✅              | ❌             |
-| Lazy Loading         | ✅              | ❌             |
-| Logging              | ✅ Possible     | ✅ Common      |
-| Retry Logic          | ✅              | ❌             |
-| Extend Functionality | ⚠️ Limited     | ✅             |
-| Same Interface       | ✅              | ✅             |
+| Authentication       | ✅             | ❌            |
+| Caching              | ✅             | ❌            |
+| Lazy Loading         | ✅             | ❌            |
+| Logging              | ✅ Possible    | ✅ Common     |
+| Retry Logic          | ✅             | ❌            |
+| Extend Functionality | ⚠️ Limited     | ✅            |
+| Same Interface       | ✅             | ✅            |
 
-***
+---
 
 # Decorator Example
 
@@ -930,32 +807,22 @@ class UserService {
 }
 
 class LoggingDecorator {
-
   constructor(service) {
     this.service = service;
   }
 
   getUsers() {
+    console.log("Before Call");
 
-    console.log(
-      "Before Call"
-    );
+    const result = this.service.getUsers();
 
-    const result =
-      this.service.getUsers();
-
-    console.log(
-      "After Call"
-    );
+    console.log("After Call");
 
     return result;
   }
 }
 
-const service =
-  new LoggingDecorator(
-    new UserService()
-  );
+const service = new LoggingDecorator(new UserService());
 
 service.getUsers();
 ```
@@ -967,7 +834,7 @@ Before Call
 After Call
 ```
 
-***
+---
 
 # When to Use What?
 
@@ -992,7 +859,7 @@ After Call
 ✅ Add Formatting
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1010,18 +877,15 @@ Proxy Component
 Load Actual Component
 ```
 
-***
+---
 
 ## Without Proxy
 
-```jsx
-import ReportsDashboard
-  from "./ReportsDashboard";
+```js
+import ReportsDashboard from "./ReportsDashboard";
 
 function App() {
-  return (
-    <ReportsDashboard />
-  );
+  return <ReportsDashboard />;
 }
 ```
 
@@ -1033,58 +897,39 @@ Large bundle size
 Slow initial page load
 ```
 
-***
+---
 
 ## With Proxy (React.lazy)
 
 ### Real Component
 
-```jsx
+```js
 // ReportsDashboard.jsx
 
 export default function ReportsDashboard() {
-  return (
-    <div>
-      Reports Loaded
-    </div>
-  );
+  return <div>Reports Loaded</div>;
 }
 ```
 
-***
+---
 
 ### Proxy Component
 
-```jsx
-import React, {
-  Suspense,
-  lazy
-} from "react";
+```js
+import React, { Suspense, lazy } from "react";
 
-const ReportsDashboard =
-  lazy(() =>
-    import(
-      "./ReportsDashboard"
-    )
-  );
+const ReportsDashboard = lazy(() => import("./ReportsDashboard"));
 
 export default function Dashboard() {
-
   return (
-    <Suspense
-      fallback={
-        <div>
-          Loading Reports...
-        </div>
-      }
-    >
+    <Suspense fallback={<div>Loading Reports...</div>}>
       <ReportsDashboard />
     </Suspense>
   );
 }
 ```
 
-***
+---
 
 ### Flow
 
@@ -1100,7 +945,7 @@ Render Component
 
 This is called a **Virtual Proxy**.
 
-***
+---
 
 # Proxy Pattern for API Rate Limiting
 
@@ -1114,34 +959,28 @@ Rate Limit Proxy
 API Service
 ```
 
-***
+---
 
 ## Real Service
 
 ```javascript
 class UserService {
-
   async getUsers() {
-
-    const response =
-      await fetch("/users");
+    const response = await fetch("/users");
 
     return response.json();
   }
 }
 ```
 
-***
+---
 
 ## Rate Limiting Proxy
 
 ```javascript
 class RateLimitProxy {
-
   constructor() {
-
-    this.service =
-      new UserService();
+    this.service = new UserService();
 
     this.lastRequest = 0;
 
@@ -1149,56 +988,38 @@ class RateLimitProxy {
   }
 
   async getUsers() {
+    const now = Date.now();
 
-    const now =
-      Date.now();
-
-    if (
-      now -
-      this.lastRequest <
-      this.delay
-    ) {
-
-      throw new Error(
-        "Too Many Requests"
-      );
+    if (now - this.lastRequest < this.delay) {
+      throw new Error("Too Many Requests");
     }
 
-    this.lastRequest =
-      now;
+    this.lastRequest = now;
 
     return this.service.getUsers();
   }
 }
 ```
 
-***
+---
 
 ## React Usage
 
-```jsx
-const api =
-  new RateLimitProxy();
+```js
+const api = new RateLimitProxy();
 
 async function loadUsers() {
-
   try {
-
-    const users =
-      await api.getUsers();
+    const users = await api.getUsers();
 
     console.log(users);
-
   } catch (error) {
-
-    console.error(
-      error.message
-    );
+    console.error(error.message);
   }
 }
 ```
 
-***
+---
 
 ### Enterprise Version
 
@@ -1214,13 +1035,13 @@ API Call
 
 Often combined into one API proxy layer.
 
-***
+---
 
 # Proxy Pattern vs Adapter Pattern
 
 Interview favourite.
 
-***
+---
 
 # Proxy Pattern
 
@@ -1237,7 +1058,7 @@ Retry Logic
 Circuit Breaker
 ```
 
-***
+---
 
 ### Structure
 
@@ -1249,7 +1070,7 @@ Proxy
 Real Service
 ```
 
-***
+---
 
 ### Example
 
@@ -1266,7 +1087,7 @@ Rate Limit
 Call API
 ```
 
-***
+---
 
 # Adapter Pattern
 
@@ -1276,7 +1097,7 @@ Call API
 
 Useful when integrating external systems.
 
-***
+---
 
 ### Example
 
@@ -1284,7 +1105,6 @@ Old API
 
 ```javascript
 class LegacyApi {
-
   fetchEmployees() {
     return [];
   }
@@ -1294,26 +1114,21 @@ class LegacyApi {
 New Application expects:
 
 ```javascript
-getUsers()
+getUsers();
 ```
 
-***
+---
 
 ## Adapter
 
 ```javascript
 class UserAdapter {
-
   constructor() {
-
-    this.api =
-      new LegacyApi();
+    this.api = new LegacyApi();
   }
 
   getUsers() {
-
-    return this.api
-      .fetchEmployees();
+    return this.api.fetchEmployees();
   }
 }
 ```
@@ -1321,12 +1136,10 @@ class UserAdapter {
 Usage:
 
 ```javascript
-const users =
-  new UserAdapter()
-    .getUsers();
+const users = new UserAdapter().getUsers();
 ```
 
-***
+---
 
 ### Structure
 
@@ -1338,23 +1151,23 @@ Adapter
 Legacy API
 ```
 
-***
+---
 
 # Comparison Table
 
 | Feature                   | Proxy Pattern  | Adapter Pattern   |
 | ------------------------- | -------------- | ----------------- |
 | Main Goal                 | Control Access | Convert Interface |
-| Authentication            | ✅              | ❌                 |
-| Caching                   | ✅              | ❌                 |
-| Rate Limiting             | ✅              | ❌                 |
-| Lazy Loading              | ✅              | ❌                 |
-| Retry Logic               | ✅              | ❌                 |
-| API Compatibility         | ❌              | ✅                 |
-| Legacy System Integration | ❌              | ✅                 |
-| Same Interface Preserved  | ✅              | ❌                 |
+| Authentication            | ✅             | ❌                |
+| Caching                   | ✅             | ❌                |
+| Rate Limiting             | ✅             | ❌                |
+| Lazy Loading              | ✅             | ❌                |
+| Retry Logic               | ✅             | ❌                |
+| API Compatibility         | ❌             | ✅                |
+| Legacy System Integration | ❌             | ✅                |
+| Same Interface Preserved  | ✅             | ❌                |
 
-***
+---
 
 # Real React Use Cases
 
@@ -1371,7 +1184,7 @@ Legacy API
 ✅ Feature Flags
 ```
 
-***
+---
 
 ## Adapter Pattern
 
@@ -1406,12 +1219,12 @@ Adapter
 }
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
 > The Proxy Pattern provides an intermediary that controls access to another object. In React, common uses include API caching, authentication, rate limiting, retry logic, circuit breakers, and lazy-loaded components. The Adapter Pattern, by contrast, is used to make incompatible interfaces work together by converting one API contract into another. A simple way to remember the difference is: **Proxy controls access; Adapter changes the interface**. In enterprise React applications, proxy layers often sit in front of API clients, while adapters are used when integrating legacy APIs, third-party services, or inconsistent backend response formats.
->
+
 # Proxy Pattern with Retry Logic
 
 A common enterprise React architecture:
@@ -1428,20 +1241,17 @@ API Service
 
 The proxy automatically retries transient failures.
 
-***
+---
 
 ## Real Service
 
 ```javascript
 class UserService {
   async getUsers() {
-    const response =
-      await fetch("/api/users");
+    const response = await fetch("/api/users");
 
     if (!response.ok) {
-      throw new Error(
-        "API Failed"
-      );
+      throw new Error("API Failed");
     }
 
     return response.json();
@@ -1449,62 +1259,31 @@ class UserService {
 }
 ```
 
-***
+---
 
 ## Retry Proxy
 
 ```javascript
 class RetryProxy {
-
   constructor() {
-    this.service =
-      new UserService();
+    this.service = new UserService();
   }
 
-  async getUsers(
-    retries = 3
-  ) {
-
+  async getUsers(retries = 3) {
     let lastError;
 
-    for (
-      let attempt = 1;
-      attempt <= retries;
-      attempt++
-    ) {
-
+    for (let attempt = 1; attempt <= retries; attempt++) {
       try {
+        console.log(`Attempt ${attempt}`);
 
-        console.log(
-          `Attempt ${attempt}`
-        );
-
-        return await this
-          .service
-          .getUsers();
-
+        return await this.service.getUsers();
       } catch (error) {
-
         lastError = error;
 
-        if (
-          attempt < retries
-        ) {
+        if (attempt < retries) {
+          const delay = 1000 * Math.pow(2, attempt);
 
-          const delay =
-            1000 *
-            Math.pow(
-              2,
-              attempt
-            );
-
-          await new Promise(
-            resolve =>
-              setTimeout(
-                resolve,
-                delay
-              )
-          );
+          await new Promise((resolve) => setTimeout(resolve, delay));
         }
       }
     }
@@ -1514,25 +1293,19 @@ class RetryProxy {
 }
 ```
 
-***
+---
 
 ## React Usage
 
-```jsx
-const api =
-  new RetryProxy();
+```js
+const api = new RetryProxy();
 
 useEffect(() => {
-
-  api
-    .getUsers()
-    .then(setUsers)
-    .catch(setError);
-
+  api.getUsers().then(setUsers).catch(setError);
 }, []);
 ```
 
-***
+---
 
 # Retry Flow
 
@@ -1554,30 +1327,23 @@ Retry 3 (8 sec)
 Error
 ```
 
-***
+---
 
 # Proxy Pattern with Circuit Breaker
 
 Circuit Breaker protects the backend from repeated failures.
 
-***
+---
 
 ## Real API
 
 ```javascript
 class ReportService {
-
   async getReports() {
-
-    const response =
-      await fetch(
-        "/api/reports"
-      );
+    const response = await fetch("/api/reports");
 
     if (!response.ok) {
-      throw new Error(
-        "Service Down"
-      );
+      throw new Error("Service Down");
     }
 
     return response.json();
@@ -1585,80 +1351,50 @@ class ReportService {
 }
 ```
 
-***
+---
 
 ## Circuit Breaker Proxy
 
 ```javascript
 class CircuitBreakerProxy {
-
   constructor() {
-
-    this.service =
-      new ReportService();
+    this.service = new ReportService();
 
     this.failures = 0;
 
-    this.state =
-      "CLOSED";
+    this.state = "CLOSED";
 
     this.threshold = 3;
 
-    this.timeout =
-      10000;
+    this.timeout = 10000;
 
     this.nextTry = 0;
   }
 
   async getReports() {
-
-    if (
-      this.state ===
-      "OPEN"
-    ) {
-
-      if (
-        Date.now() <
-        this.nextTry
-      ) {
-
-        throw new Error(
-          "Circuit Open"
-        );
+    if (this.state === "OPEN") {
+      if (Date.now() < this.nextTry) {
+        throw new Error("Circuit Open");
       }
 
-      this.state =
-        "HALF_OPEN";
+      this.state = "HALF_OPEN";
     }
 
     try {
-
-      const result =
-        await this.service
-          .getReports();
+      const result = await this.service.getReports();
 
       this.failures = 0;
 
-      this.state =
-        "CLOSED";
+      this.state = "CLOSED";
 
       return result;
-
     } catch (error) {
-
       this.failures++;
 
-      if (
-        this.failures >=
-        this.threshold
-      ) {
+      if (this.failures >= this.threshold) {
+        this.state = "OPEN";
 
-        this.state =
-          "OPEN";
-
-        this.nextTry =
-          Date.now() +
-          this.timeout;
+        this.nextTry = Date.now() + this.timeout;
       }
 
       throw error;
@@ -1667,62 +1403,39 @@ class CircuitBreakerProxy {
 }
 ```
 
-***
+---
 
 ## React Component
 
-```jsx
-const reportApi =
-  new CircuitBreakerProxy();
+```js
+const reportApi = new CircuitBreakerProxy();
 
 function Reports() {
+  const [data, setData] = useState([]);
 
-  const [data,
-         setData] =
-    useState([]);
+  const [error, setError] = useState("");
 
-  const [error,
-         setError] =
-    useState("");
+  const loadReports = async () => {
+    try {
+      const reports = await reportApi.getReports();
 
-  const loadReports =
-    async () => {
-
-      try {
-
-        const reports =
-          await reportApi
-            .getReports();
-
-        setData(reports);
-
-      } catch (error) {
-
-        setError(
-          error.message
-        );
-      }
-    };
+      setData(reports);
+    } catch (error) {
+      setError(error.message);
+    }
+  };
 
   return (
     <>
-      <button
-        onClick={
-          loadReports
-        }
-      >
-        Load Reports
-      </button>
+      <button onClick={loadReports}>Load Reports</button>
 
-      {error && (
-        <p>{error}</p>
-      )}
+      {error && <p>{error}</p>}
     </>
   );
 }
 ```
 
-***
+---
 
 # Enterprise Version: Retry + Circuit Breaker Proxy
 
@@ -1744,17 +1457,14 @@ Circuit Breaker
 Backend API
 ```
 
-***
+---
 
 ## Combined Proxy
 
 ```javascript
 class EnterpriseApiProxy {
-
   constructor() {
-
-    this.api =
-      new UserService();
+    this.api = new UserService();
 
     this.failures = 0;
 
@@ -1762,46 +1472,24 @@ class EnterpriseApiProxy {
   }
 
   async execute() {
-
-    for (
-      let retry = 1;
-      retry <= 3;
-      retry++
-    ) {
-
+    for (let retry = 1; retry <= 3; retry++) {
       try {
-
-        return await this.api
-          .getUsers();
-
+        return await this.api.getUsers();
       } catch (error) {
-
         this.failures++;
 
-        if (
-          this.failures >=
-          this.threshold
-        ) {
-
-          throw new Error(
-            "Circuit Open"
-          );
+        if (this.failures >= this.threshold) {
+          throw new Error("Circuit Open");
         }
 
-        await new Promise(
-          resolve =>
-            setTimeout(
-              resolve,
-              retry * 1000
-            )
-        );
+        await new Promise((resolve) => setTimeout(resolve, retry * 1000));
       }
     }
   }
 }
 ```
 
-***
+---
 
 # Interview Comparison
 
@@ -1812,7 +1500,7 @@ class EnterpriseApiProxy {
 | Adapter   | Convert Interface       |
 | Facade    | Simplify Complex System |
 
-***
+---
 
 # Proxy + Retry Use Cases
 
@@ -1830,7 +1518,7 @@ class EnterpriseApiProxy {
 
 ✅ Exponential Backoff
 
-***
+---
 
 # Proxy + Circuit Breaker Use Cases
 
@@ -1846,7 +1534,7 @@ class EnterpriseApiProxy {
 
 ✅ External Vendor APIs
 
-***
+---
 
 # Senior React Interview Answer
 

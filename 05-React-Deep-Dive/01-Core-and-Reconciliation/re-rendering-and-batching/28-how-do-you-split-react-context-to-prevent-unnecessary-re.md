@@ -10,10 +10,9 @@ Here are the primary strategies to split Context and prevent app-wide re-renders
 
 The most common cause of context-driven re-renders is bundling state values together with setter functions in the same provider object:
 
-```tsx
+```js
 // ❌ ANTI-PATTERN: Changing `user` forces components that ONLY use `setUser` to re-render!
 const UserContext = createContext({ user, setUser });
-
 ```
 
 Because `user` updates on change, a new object `{ user, setUser }` is created, triggering re-renders for **all** consumers—even those that only called `setUser` and never read `user`.
@@ -25,7 +24,7 @@ Split into two distinct contexts:
 1. **`UserStateContext`** for reading data.
 2. **`UserDispatchContext`** for trigger actions (which remains referentially stable across renders).
 
-```tsx
+```js
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 
 interface User {
@@ -121,7 +120,7 @@ If you cannot split a context, you can isolate the re-renders by wrapping interm
 
 When a provider component holds state, updating that state re-renders the provider function itself. If child components are passed via the `children` prop, React reuses their virtual DOM references without re-rendering them.
 
-```tsx
+```js
 // ✅ Good: `children` are not re-rendered when `count` updates!
 export function CounterProvider({ children }: { children: ReactNode }) {
   const [count, setCount] = useState(0);
@@ -139,9 +138,9 @@ export function CounterProvider({ children }: { children: ReactNode }) {
 
 If a component consumes context, it will re-render when context changes. However, its child components don't have to if they are wrapped in `React.memo`:
 
-```tsx
+```js
 const HeavyComponent = React.memo(() => {
-  console.log('Heavy Component rendered');
+  console.log("Heavy Component rendered");
   return <div>Expensive UI subtree...</div>;
 });
 
@@ -151,11 +150,10 @@ function ContextConsumerContainer() {
   return (
     <div className={theme}>
       {/* HeavyComponent skips re-renders because its props haven't changed */}
-      <HeavyComponent /> 
+      <HeavyComponent />
     </div>
   );
 }
-
 ```
 
 ---

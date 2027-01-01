@@ -1,6 +1,6 @@
 A strict, nonce-based **Content Security Policy (CSP)** blocks Cross-Site Scripting (XSS) by preventing arbitrary inline scripts, eval execution, and unauthorized third-party origins from running.
 
-Because a cryptographic **nonce** (*number used once*) must be unique per HTTP request, a strict nonce-based CSP cannot be purely static; it requires your **serving layer** (Node.js/Express, Nginx, or Edge Worker) to generate a unique random string on every document request and inject it into both the **HTTP Response Header** and the **HTML `<script>` tags**.
+Because a cryptographic **nonce** (_number used once_) must be unique per HTTP request, a strict nonce-based CSP cannot be purely static; it requires your **serving layer** (Node.js/Express, Nginx, or Edge Worker) to generate a unique random string on every document request and inject it into both the **HTTP Response Header** and the **HTML `<script>` tags**.
 
 ---
 
@@ -23,10 +23,10 @@ Content-Security-Policy:
 
 #### Why these directives?
 
-* `'nonce-{RANDOM_BASE64_NONCE}'`: Authorizes only scripts carrying the matching `nonce="..."` attribute.
-* `'strict-dynamic'`: Allows trusted, nonced scripts to dynamically load secondary JS chunks (critical for Vite/Webpack code-splitting and `React.lazy()`) without having to allowlist every domain or hash.
-* `https: 'unsafe-inline'`: Ignored by modern browsers when nonces and `'strict-dynamic'` are present; serves as a backward-compatibility fallback for legacy browsers.
-* `object-src 'none'`, `base-uri 'none'`, `frame-ancestors 'none'`: Mitigates Flash exploits, DOM base-tag hijacking, and clickjacking.
+- `'nonce-{RANDOM_BASE64_NONCE}'`: Authorizes only scripts carrying the matching `nonce="..."` attribute.
+- `'strict-dynamic'`: Allows trusted, nonced scripts to dynamically load secondary JS chunks (critical for Vite/Webpack code-splitting and `React.lazy()`) without having to allowlist every domain or hash.
+- `https: 'unsafe-inline'`: Ignored by modern browsers when nonces and `'strict-dynamic'` are present; serves as a backward-compatibility fallback for legacy browsers.
+- `object-src 'none'`, `base-uri 'none'`, `frame-ancestors 'none'`: Mitigates Flash exploits, DOM base-tag hijacking, and clickjacking.
 
 ---
 
@@ -35,23 +35,26 @@ Content-Security-Policy:
 When serving your production SPA build:
 
 ```javascript
-import express from 'express';
-import crypto from 'crypto';
-import fs from 'fs';
-import path from 'path';
+import express from "express";
+import crypto from "crypto";
+import fs from "fs";
+import path from "path";
 
 const app = express();
-const distPath = path.resolve('./dist');
-const indexHtmlTemplate = fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8');
+const distPath = path.resolve("./dist");
+const indexHtmlTemplate = fs.readFileSync(
+  path.join(distPath, "index.html"),
+  "utf-8",
+);
 
 app.use((req, res, next) => {
   // 1. Generate a cryptographically secure 128-bit random base64 nonce
-  const nonce = crypto.randomBytes(16).toString('base64');
+  const nonce = crypto.randomBytes(16).toString("base64");
   res.locals.nonce = nonce;
 
   // 2. Set the Strict Content Security Policy header
   res.setHeader(
-    'Content-Security-Policy',
+    "Content-Security-Policy",
     [
       "default-src 'self'",
       `script-src 'nonce-${nonce}' 'strict-dynamic' https: 'unsafe-inline'`,
@@ -63,7 +66,7 @@ app.use((req, res, next) => {
       "base-uri 'none'",
       "frame-ancestors 'none'",
       "form-action 'self'",
-    ].join('; ')
+    ].join("; "),
   );
 
   next();
@@ -73,7 +76,7 @@ app.use((req, res, next) => {
 app.use(express.static(distPath, { index: false }));
 
 // 4. Inject nonce into index.html on every root/SPA document request
-app.get('*', (req, res) => {
+app.get("*", (req, res) => {
   const nonce = res.locals.nonce;
 
   // Replace placeholder or inject nonce into all <script> and <style> tags
@@ -81,12 +84,11 @@ app.get('*', (req, res) => {
     .replace(/<script\b(?![^>]*\bnonce=)/gi, `<script nonce="${nonce}"`)
     .replace(/<style\b(?![^>]*\bnonce=)/gi, `<style nonce="${nonce}"`);
 
-  res.setHeader('Content-Type', 'text/html');
+  res.setHeader("Content-Type", "text/html");
   res.send(htmlWithNonce);
 });
 
-app.listen(3000, () => console.log('SPA running on http://localhost:3000'));
-
+app.listen(3000, () => console.log("SPA running on http://localhost:3000"));
 ```
 
 ---
@@ -107,21 +109,21 @@ export default {
     const response = await fetch(request);
 
     // Only inject on HTML document responses
-    const contentType = response.headers.get('content-type') || '';
-    if (!contentType.includes('text/html')) {
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.includes("text/html")) {
       return response;
     }
 
     // 3. Rewrite HTML using HTMLRewriter to append the nonce attribute
     const rewriter = new HTMLRewriter()
-      .on('script', {
+      .on("script", {
         element(el) {
-          el.setAttribute('nonce', nonce);
+          el.setAttribute("nonce", nonce);
         },
       })
-      .on('style', {
+      .on("style", {
         element(el) {
-          el.setAttribute('nonce', nonce);
+          el.setAttribute("nonce", nonce);
         },
       });
 
@@ -130,8 +132,8 @@ export default {
     // 4. Attach CSP Header
     const newHeaders = new Headers(transformedResponse.headers);
     newHeaders.set(
-      'Content-Security-Policy',
-      `default-src 'self'; script-src 'nonce-${nonce}' 'strict-dynamic' https: 'unsafe-inline'; style-src 'self' 'nonce-${nonce}'; object-src 'none'; base-uri 'none'; frame-ancestors 'none';`
+      "Content-Security-Policy",
+      `default-src 'self'; script-src 'nonce-${nonce}' 'strict-dynamic' https: 'unsafe-inline'; style-src 'self' 'nonce-${nonce}'; object-src 'none'; base-uri 'none'; frame-ancestors 'none';`,
     );
 
     return new Response(transformedResponse.body, {
@@ -141,7 +143,6 @@ export default {
     });
   },
 };
-
 ```
 
 ---
@@ -163,11 +164,12 @@ If using Webpack dynamic chunk loading or CSS-in-JS:
 declare let __webpack_nonce__: string;
 
 // Read nonce injected into a meta tag or window global by the server
-const serverNonce = document.querySelector('meta[name="csp-nonce"]')?.getAttribute('content');
+const serverNonce = document
+  .querySelector('meta[name="csp-nonce"]')
+  ?.getAttribute("content");
 if (serverNonce) {
   __webpack_nonce__ = serverNonce;
 }
-
 ```
 
 ---
@@ -178,15 +180,17 @@ If you use libraries that inject dynamic `<style>` tags at runtime (e.g., Emotio
 
 #### Emotion (`@emotion/react` / Mantine / MUI)
 
-```tsx
-import createCache from '@emotion/cache';
-import { CacheProvider } from '@emotion/react';
+```js
+import createCache from "@emotion/cache";
+import { CacheProvider } from "@emotion/react";
 
 // Read the nonce injected into DOM or server window object
-const nonce = document.querySelector('meta[name="csp-nonce"]')?.getAttribute('content');
+const nonce = document
+  .querySelector('meta[name="csp-nonce"]')
+  ?.getAttribute("content");
 
 const myCache = createCache({
-  key: 'my-app',
+  key: "my-app",
   nonce: nonce || undefined,
 });
 
@@ -197,7 +201,6 @@ export function App() {
     </CacheProvider>
   );
 }
-
 ```
 
 ---

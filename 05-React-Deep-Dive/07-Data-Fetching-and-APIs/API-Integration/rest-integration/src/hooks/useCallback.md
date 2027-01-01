@@ -1,19 +1,19 @@
 # `useCallback`
 
 ```js
-const cachedFn = useCallback(fn, dependencies)
+const cachedFn = useCallback(fn, dependencies);
 ```
 
 Caches a **function definition** between re-renders. (`useMemo` caches a
-*value*; `useCallback(fn, deps)` is just `useMemo(() => fn, deps)`.)
+_value_; `useCallback(fn, deps)` is just `useMemo(() => fn, deps)`.)
 
 > **React Compiler note (now at the top of the docs):**
-> *"React Compiler automatically memoizes values and functions, reducing the
-> need for manual `useCallback` calls."*
+> _"React Compiler automatically memoizes values and functions, reducing the
+> need for manual `useCallback` calls."_
 
-The docs stop short of "don't use it" — the compiler *reduces* the need
+The docs stop short of "don't use it" — the compiler _reduces_ the need
 rather than removing it. But the direction of travel is clear: if you adopt
-the compiler, most of what follows becomes something you read to *debug*,
+the compiler, most of what follows becomes something you read to _debug_,
 not to write.
 
 ---
@@ -26,13 +26,13 @@ Straight from the docs:
 2. **The function is used as a dependency of some Hook** — another
    `useCallback`, a `useMemo`, or a `useEffect`.
 
-> *"There is no benefit to wrapping a function in `useCallback` in other cases."*
+> _"There is no benefit to wrapping a function in `useCallback` in other cases."_
 
 And the rule that matters most:
 
-> *"You should only rely on `useCallback` as a performance optimization. If
+> _"You should only rely on `useCallback` as a performance optimization. If
 > your code doesn't work without it, find the underlying problem and fix it
-> first."*
+> first."_
 
 If removing a `useCallback` **breaks** your code rather than slowing it, you
 have a different bug — usually an effect that shouldn't depend on a
@@ -49,11 +49,11 @@ function useList(fetchPage) {
 }
 
 // caller
-useList(() => api.get('/items'));   // new function EVERY render
+useList(() => api.get("/items")); // new function EVERY render
 ```
 
 `fetchPage` is new each render → `load` is new each render → you pay the
-memoisation cost and get none of the benefit, while the code *looks*
+memoisation cost and get none of the benefit, while the code _looks_
 optimised. This is the most common way `useCallback` is wrong: not a missing
 dependency array, but a dependency that never stops changing.
 
@@ -61,12 +61,14 @@ dependency array, but a dependency that never stops changing.
 
 ```js
 const fetchPageRef = useRef(fetchPage);
-useEffect(() => { fetchPageRef.current = fetchPage; });
+useEffect(() => {
+  fetchPageRef.current = fetchPage;
+});
 
-const load = useCallback(() => fetchPageRef.current(), []);   // ✅ actually stable
+const load = useCallback(() => fetchPageRef.current(), []); // ✅ actually stable
 ```
 
-*(This exact bug was in `usePagination.js` in this repo — see the audit below.)*
+_(This exact bug was in `usePagination.js` in this repo — see the audit below.)_
 
 ---
 
@@ -76,13 +78,16 @@ const load = useCallback(() => fetchPageRef.current(), []);   // ✅ actually st
 
 ```js
 // 🔴 todos is new every render, so the callback is too
-const addTodo = useCallback((text) => {
-  setTodos([...todos, { text }]);
-}, [todos]);
+const addTodo = useCallback(
+  (text) => {
+    setTodos([...todos, { text }]);
+  },
+  [todos],
+);
 
 // ✅ the updater form doesn't need the current value
 const addTodo = useCallback((text) => {
-  setTodos(todos => [...todos, { text }]);
+  setTodos((todos) => [...todos, { text }]);
 }, []);
 ```
 
@@ -94,16 +99,20 @@ If a function exists only to be used by one Effect, it doesn't need
 ```js
 // 🔴
 const createOptions = useCallback(() => ({ roomId }), [roomId]);
-useEffect(() => { connect(createOptions()); }, [createOptions]);
+useEffect(() => {
+  connect(createOptions());
+}, [createOptions]);
 
 // ✅ simpler, and no useCallback
 useEffect(() => {
-  function createOptions() { return { roomId }; }
+  function createOptions() {
+    return { roomId };
+  }
   connect(createOptions());
 }, [roomId]);
 ```
 
-> *"Now your code is simpler and doesn't need `useCallback`."*
+> _"Now your code is simpler and doesn't need `useCallback`."_
 
 ---
 
@@ -113,16 +122,19 @@ useEffect(() => {
 function useRouter() {
   const { dispatch } = useContext(RouterStateContext);
 
-  const navigate = useCallback((url) => {
-    dispatch({ type: 'navigate', url });
-  }, [dispatch]);
+  const navigate = useCallback(
+    (url) => {
+      dispatch({ type: "navigate", url });
+    },
+    [dispatch],
+  );
 
   return { navigate };
 }
 ```
 
-> *"This ensures that the consumers of your Hook can optimize their own code
-> when needed."*
+> _"This ensures that the consumers of your Hook can optimize their own code
+> when needed."_
 
 This is the one place to be liberal: you don't know whether your caller will
 put the returned function in a dependency array, so hand back something
@@ -137,8 +149,8 @@ reason.
 Usually a missing dependency array:
 
 ```js
-useCallback(fn);          // 🔴 no array — new function every time
-useCallback(fn, [a, b]);  // ✅
+useCallback(fn); // 🔴 no array — new function every time
+useCallback(fn, [a, b]); // ✅
 ```
 
 …or an unstable dependency (see the trap above).
@@ -146,9 +158,9 @@ useCallback(fn, [a, b]);  // ✅
 **"I need `useCallback` per list item, but Hooks can't go in loops."**
 Extract a component:
 
-```jsx
+```js
 function Report({ item }) {
-  const handleClick = useCallback(() => sendReport(item), [item]);  // ✅ top level
+  const handleClick = useCallback(() => sendReport(item), [item]); // ✅ top level
   return <Chart onClick={handleClick} />;
 }
 ```
@@ -174,14 +186,14 @@ The docs' own list, and it's better advice than any amount of `useCallback`:
 10 `useCallback` calls. **No `memo()` anywhere**, so justification #1 never
 applies here — every legitimate use is #2 or the custom-Hook rule.
 
-| Where | Why | Verdict |
-| --- | --- | --- |
-| `useQueryCache.js` `subscribe` | fed to `useSyncExternalStore` | ✅ **correctness, not perf** |
-| `useQueryCache.js` `getSnapshot` | fed to `useSyncExternalStore` | ✅ **correctness, not perf** |
-| `useApi.js` `refetch`, `execute`, `reset` | returned from a custom Hook | ✅ |
-| `useQueryCache.js` `refetch` | returned from a custom Hook | ✅ |
-| `usePagination.js` `next`, `previous`, `goTo` | returned; empty deps via updater fns | ✅ |
-| `usePagination.js` `loadMore` | dep on `fetchPage` — a hook **argument** | 🔴 **was defeated — fixed** |
+| Where                                         | Why                                      | Verdict                      |
+| --------------------------------------------- | ---------------------------------------- | ---------------------------- |
+| `useQueryCache.js` `subscribe`                | fed to `useSyncExternalStore`            | ✅ **correctness, not perf** |
+| `useQueryCache.js` `getSnapshot`              | fed to `useSyncExternalStore`            | ✅ **correctness, not perf** |
+| `useApi.js` `refetch`, `execute`, `reset`     | returned from a custom Hook              | ✅                           |
+| `useQueryCache.js` `refetch`                  | returned from a custom Hook              | ✅                           |
+| `usePagination.js` `next`, `previous`, `goTo` | returned; empty deps via updater fns     | ✅                           |
+| `usePagination.js` `loadMore`                 | dep on `fetchPage` — a hook **argument** | 🔴 **was defeated — fixed**  |
 
 The two `useSyncExternalStore` cases are worth calling out: that Hook
 **re-subscribes whenever `subscribe`'s identity changes**. An unstable

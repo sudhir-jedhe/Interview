@@ -54,14 +54,14 @@ class Robot {
   }
 
   fire() {
-    return 'phew phew';
+    return "phew phew";
   }
 }
 
-const robo1 = new Robot('RoboCop');
-const robo2 = new Robot('AutoBot');
+const robo1 = new Robot("RoboCop");
+const robo2 = new Robot("AutoBot");
 
-Robot.prototype.report = function() {
+Robot.prototype.report = function () {
   console.log(`${this.name} reporting sir!`);
 };
 
@@ -87,14 +87,14 @@ class Robot {
   }
 
   fire() {
-    return 'phew phew';
+    return "phew phew";
   }
 }
 
-const robo1 = new Robot('RoboCop');
-const robo2 = new Robot('AutoBot');
+const robo1 = new Robot("RoboCop");
+const robo2 = new Robot("AutoBot");
 
-Robot.prototype.report = function() {
+Robot.prototype.report = function () {
   console.log(`${this.name} reporting sir!`);
 };
 
@@ -123,7 +123,7 @@ class Robot {
   }
 
   fire() {
-    return 'phew phew';
+    return "phew phew";
   }
 }
 
@@ -138,10 +138,10 @@ class Transform extends Robot {
   }
 }
 
-const robo1 = new Transform('RoboCop', 'good');
-const robo2 = new Transform('AutoBot', 'evil');
+const robo1 = new Transform("RoboCop", "good");
+const robo2 = new Transform("AutoBot", "evil");
 
-Robot.prototype.report = function() {
+Robot.prototype.report = function () {
   console.log(`${this.name} reporting sir!`);
 };
 
@@ -185,7 +185,7 @@ Understanding the prototype chain and how inheritance works in JavaScript is cru
 
 The **Prototype Pattern** is a creational design pattern used to create new objects by **cloning existing objects (prototypes)** instead of creating them from scratch.
 
-***
+---
 
 # Why Use Prototype Pattern?
 
@@ -195,13 +195,13 @@ Imagine creating many similar objects:
 const employee1 = {
   name: "Sudhir",
   role: "Project Lead",
-  department: "Frontend"
+  department: "Frontend",
 };
 
 const employee2 = {
   name: "John",
   role: "Project Lead",
-  department: "Frontend"
+  department: "Frontend",
 };
 ```
 
@@ -209,7 +209,7 @@ Lots of duplication.
 
 Instead, create one prototype and clone it.
 
-***
+---
 
 # Basic JavaScript Prototype Example
 
@@ -219,28 +219,23 @@ const employeePrototype = {
 
   getRole() {
     return this.role;
-  }
+  },
 };
 
-const employee1 =
-  Object.create(
-    employeePrototype
-  );
+const employee1 = Object.create(employeePrototype);
 
 employee1.name = "Sudhir";
 
-console.log(
-  employee1.getRole()
-);
+console.log(employee1.getRole());
 ```
 
 Output:
 
 ```javascript
-Developer
+Developer;
 ```
 
-***
+---
 
 # Clone Using Object.create()
 
@@ -249,23 +244,15 @@ const carPrototype = {
   wheels: 4,
 
   start() {
-    console.log(
-      "Car Started"
-    );
-  }
+    console.log("Car Started");
+  },
 };
 
-const car1 =
-  Object.create(
-    carPrototype
-  );
+const car1 = Object.create(carPrototype);
 
 car1.brand = "BMW";
 
-const car2 =
-  Object.create(
-    carPrototype
-  );
+const car2 = Object.create(carPrototype);
 
 car2.brand = "Audi";
 ```
@@ -277,39 +264,28 @@ car1.start();
 car2.start();
 ```
 
-***
+---
 
 # Prototype Pattern with Factory
 
 ```javascript
 const userPrototype = {
-
   greet() {
     return `Hello ${this.name}`;
-  }
-
+  },
 };
 
 function createUser(name) {
-
-  const user =
-    Object.create(
-      userPrototype
-    );
+  const user = Object.create(userPrototype);
 
   user.name = name;
 
   return user;
 }
 
-const user =
-  createUser(
-    "Sudhir"
-  );
+const user = createUser("Sudhir");
 
-console.log(
-  user.greet()
-);
+console.log(user.greet());
 ```
 
 Output:
@@ -318,7 +294,7 @@ Output:
 Hello Sudhir
 ```
 
-***
+---
 
 # Clone Existing Object
 
@@ -329,18 +305,14 @@ const employee = {
 
   work() {
     return "Working...";
-  }
+  },
 };
 
-const clonedEmployee =
-  Object.create(employee);
+const clonedEmployee = Object.create(employee);
 
-clonedEmployee.name =
-  "John";
+clonedEmployee.name = "John";
 
-console.log(
-  clonedEmployee.work()
-);
+console.log(clonedEmployee.work());
 ```
 
 Output:
@@ -349,35 +321,29 @@ Output:
 Working...
 ```
 
-***
+---
 
 # Prototype vs Deep Clone
 
 ### Prototype Clone
 
 ```javascript
-const clone =
-  Object.create(
-    original
-  );
+const clone = Object.create(original);
 ```
 
 Shares prototype chain.
 
-***
+---
 
 ### Deep Clone
 
 ```javascript
-const clone =
-  structuredClone(
-    original
-  );
+const clone = structuredClone(original);
 ```
 
 Creates completely separate copy.
 
-***
+---
 
 # React Example: Component Configuration Prototype
 
@@ -385,38 +351,28 @@ Imagine reusable card configurations.
 
 ```javascript
 const cardPrototype = {
-
   variant: "primary",
 
   showFooter: true,
 
   render() {
     return `${this.title}`;
-  }
-
+  },
 };
 ```
 
-***
+---
 
 ## Clone Card Configs
 
 ```javascript
-const dashboardCard =
-  Object.create(
-    cardPrototype
-  );
+const dashboardCard = Object.create(cardPrototype);
 
-dashboardCard.title =
-  "Dashboard";
+dashboardCard.title = "Dashboard";
 
-const usersCard =
-  Object.create(
-    cardPrototype
-  );
+const usersCard = Object.create(cardPrototype);
 
-usersCard.title =
-  "Users";
+usersCard.title = "Users";
 ```
 
 Result:
@@ -428,50 +384,40 @@ Result:
 }
 ```
 
-***
+---
 
 # React Example: Form Prototype
 
 ```javascript
 const inputPrototype = {
-
   type: "text",
 
   required: true,
 
-  placeholder: ""
+  placeholder: "",
 };
 ```
 
 Clone:
 
 ```javascript
-const usernameField =
-  Object.create(
-    inputPrototype
-  );
+const usernameField = Object.create(inputPrototype);
 
-usernameField.placeholder =
-  "Username";
+usernameField.placeholder = "Username";
 
-const emailField =
-  Object.create(
-    inputPrototype
-  );
+const emailField = Object.create(inputPrototype);
 
-emailField.type =
-  "email";
+emailField.type = "email";
 ```
 
 Used in dynamic forms.
 
-***
+---
 
 # Class-Based Prototype Example
 
 ```javascript
 class Employee {
-
   constructor(name) {
     this.name = name;
   }
@@ -485,22 +431,17 @@ class Employee {
 JavaScript internally stores methods on:
 
 ```javascript
-Employee.prototype
+Employee.prototype;
 ```
 
-***
+---
 
 Usage:
 
 ```javascript
-const emp =
-  new Employee(
-    "Sudhir"
-  );
+const emp = new Employee("Sudhir");
 
-console.log(
-  emp.work()
-);
+console.log(emp.work());
 ```
 
 Prototype chain:
@@ -513,7 +454,7 @@ Employee.prototype
 Object.prototype
 ```
 
-***
+---
 
 # React Use Cases
 
@@ -529,7 +470,7 @@ Email Field
 Password Field
 ```
 
-***
+---
 
 ### Dashboard Widgets
 
@@ -542,7 +483,7 @@ Chart Widget
 Table Widget
 ```
 
-***
+---
 
 ### Table Columns
 
@@ -555,7 +496,7 @@ Name Column
 Salary Column
 ```
 
-***
+---
 
 ### Theme Configuration
 
@@ -568,57 +509,51 @@ Dark Theme
 Light Theme
 ```
 
-***
+---
 
 # Prototype Pattern vs Factory Pattern
 
 ### Factory
 
 ```javascript
-UserFactory.create()
+UserFactory.create();
 ```
 
 Creates a new object from scratch.
 
-***
+---
 
 ### Prototype
 
 ```javascript
-Object.create()
+Object.create();
 ```
 
 Creates by cloning an existing object.
 
-***
+---
 
 # Prototype Pattern vs Builder Pattern
 
 ### Builder
 
 ```javascript
-new UserBuilder()
-  .setName()
-  .setRole()
-  .build();
+new UserBuilder().setName().setRole().build();
 ```
 
 Constructs step-by-step.
 
-***
+---
 
 ### Prototype
 
 ```javascript
-const clone =
-  Object.create(
-    existingObject
-  );
+const clone = Object.create(existingObject);
 ```
 
 Clones an existing object.
 
-***
+---
 
 # Interview Questions
 
@@ -628,22 +563,22 @@ Clones an existing object.
 
 A creational pattern that creates new objects by cloning existing prototype objects.
 
-***
+---
 
 ### Q2. Which JavaScript method is commonly used?
 
 ```javascript
-Object.create()
+Object.create();
 ```
 
-***
+---
 
 ### Q3. Difference Between Prototype Pattern and Deep Cloning?
 
 Prototype:
 
 ```javascript
-Object.create()
+Object.create();
 ```
 
 Uses prototype inheritance.
@@ -651,12 +586,12 @@ Uses prototype inheritance.
 Deep Clone:
 
 ```javascript
-structuredClone()
+structuredClone();
 ```
 
 Copies all data independently.
 
-***
+---
 
 ### Q4. How Does JavaScript Use Prototypes?
 
@@ -670,7 +605,7 @@ Prototype
 Instance
 ```
 
-***
+---
 
 ### Q5. Real React Use Cases?
 
@@ -684,7 +619,7 @@ Instance
 
 ✅ Configuration Templates
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -704,7 +639,7 @@ Customise Properties
 Use in UI
 ```
 
-***
+---
 
 # 1. Dynamic Form Using Prototype Pattern
 
@@ -718,11 +653,11 @@ export const fieldPrototype = {
   label: "",
   placeholder: "",
   required: false,
-  disabled: false
+  disabled: false,
 };
 ```
 
-***
+---
 
 ## Clone Form Fields
 
@@ -735,39 +670,35 @@ export const usernameField = {
   ...fieldPrototype,
   label: "Username",
   placeholder: "Enter username",
-  required: true
+  required: true,
 };
 
 export const emailField = {
   ...fieldPrototype,
   label: "Email",
   type: "email",
-  placeholder: "Enter email"
+  placeholder: "Enter email",
 };
 
 export const passwordField = {
   ...fieldPrototype,
   label: "Password",
   type: "password",
-  placeholder: "Enter password"
+  placeholder: "Enter password",
 };
 ```
 
-***
+---
 
 ## Dynamic Form Component
 
-```jsx
-const fields = [
-  usernameField,
-  emailField,
-  passwordField
-];
+```js
+const fields = [usernameField, emailField, passwordField];
 
 export default function DynamicForm() {
   return (
     <form>
-      {fields.map(field => (
+      {fields.map((field) => (
         <div key={field.label}>
           <label>{field.label}</label>
 
@@ -783,7 +714,7 @@ export default function DynamicForm() {
 }
 ```
 
-***
+---
 
 # 2. Table Configuration Using Prototype Pattern
 
@@ -794,11 +725,11 @@ export const columnPrototype = {
   sortable: true,
   width: 150,
   align: "left",
-  hidden: false
+  hidden: false,
 };
 ```
 
-***
+---
 
 ## Clone Columns
 
@@ -807,51 +738,45 @@ export const columns = [
   {
     ...columnPrototype,
     key: "name",
-    title: "Employee Name"
+    title: "Employee Name",
   },
 
   {
     ...columnPrototype,
     key: "email",
-    title: "Email"
+    title: "Email",
   },
 
   {
     ...columnPrototype,
     key: "salary",
     title: "Salary",
-    align: "right"
-  }
+    align: "right",
+  },
 ];
 ```
 
-***
+---
 
 ## React Table
 
-```jsx
-export default function Table({
-  data
-}) {
+```js
+export default function Table({ data }) {
   return (
     <table>
       <thead>
         <tr>
-          {columns.map(col => (
-            <th key={col.key}>
-              {col.title}
-            </th>
+          {columns.map((col) => (
+            <th key={col.key}>{col.title}</th>
           ))}
         </tr>
       </thead>
 
       <tbody>
-        {data.map(row => (
+        {data.map((row) => (
           <tr key={row.id}>
-            {columns.map(col => (
-              <td key={col.key}>
-                {row[col.key]}
-              </td>
+            {columns.map((col) => (
+              <td key={col.key}>{row[col.key]}</td>
             ))}
           </tr>
         ))}
@@ -861,7 +786,7 @@ export default function Table({
 }
 ```
 
-***
+---
 
 # 3. Dashboard Widgets Using Prototype Pattern
 
@@ -872,56 +797,50 @@ export const widgetPrototype = {
   width: "300px",
   height: "200px",
   refreshInterval: 30000,
-  showHeader: true
+  showHeader: true,
 };
 ```
 
-***
+---
 
 ## Clone Widgets
 
 ```javascript
 const salesWidget = {
   ...widgetPrototype,
-  title: "Sales"
+  title: "Sales",
 };
 
 const revenueWidget = {
   ...widgetPrototype,
-  title: "Revenue"
+  title: "Revenue",
 };
 
 const usersWidget = {
   ...widgetPrototype,
-  title: "Users"
+  title: "Users",
 };
 ```
 
-***
+---
 
 ## Dashboard
 
-```jsx
-const widgets = [
-  salesWidget,
-  revenueWidget,
-  usersWidget
-];
+```js
+const widgets = [salesWidget, revenueWidget, usersWidget];
 
 export default function Dashboard() {
   return (
     <div>
-      {widgets.map(widget => (
+      {widgets.map((widget) => (
         <div
           key={widget.title}
           style={{
             width: widget.width,
-            height: widget.height
+            height: widget.height,
           }}
         >
-          <h3>
-            {widget.title}
-          </h3>
+          <h3>{widget.title}</h3>
         </div>
       ))}
     </div>
@@ -929,7 +848,7 @@ export default function Dashboard() {
 }
 ```
 
-***
+---
 
 # 4. Theme Objects Using Prototype Pattern
 
@@ -939,11 +858,11 @@ export default function Dashboard() {
 const themePrototype = {
   fontSize: "16px",
   borderRadius: "8px",
-  spacing: "12px"
+  spacing: "12px",
 };
 ```
 
-***
+---
 
 ## Dark Theme
 
@@ -951,11 +870,11 @@ const themePrototype = {
 export const darkTheme = {
   ...themePrototype,
   background: "#121212",
-  color: "#ffffff"
+  color: "#ffffff",
 };
 ```
 
-***
+---
 
 ## Light Theme
 
@@ -963,47 +882,36 @@ export const darkTheme = {
 export const lightTheme = {
   ...themePrototype,
   background: "#ffffff",
-  color: "#000000"
+  color: "#000000",
 };
 ```
 
-***
+---
 
 ## Theme Context
 
-```jsx
-import {
-  createContext,
-  useContext
-} from "react";
+```js
+import { createContext, useContext } from "react";
 
-const ThemeContext =
-  createContext(lightTheme);
+const ThemeContext = createContext(lightTheme);
 
-export const useTheme =
-  () =>
-    useContext(
-      ThemeContext
-    );
+export const useTheme = () => useContext(ThemeContext);
 ```
 
-***
+---
 
 ## Usage
 
-```jsx
+```js
 function Card() {
-  const theme =
-    useTheme();
+  const theme = useTheme();
 
   return (
     <div
       style={{
-        background:
-          theme.background,
+        background: theme.background,
 
-        color:
-          theme.color
+        color: theme.color,
       }}
     >
       Prototype Theme
@@ -1012,7 +920,7 @@ function Card() {
 }
 ```
 
-***
+---
 
 # 5. Configuration Templates Using Prototype Pattern
 
@@ -1022,57 +930,53 @@ function Card() {
 const apiConfigPrototype = {
   timeout: 5000,
   retry: 3,
-  cache: true
+  cache: true,
 };
 ```
 
-***
+---
 
 ## User API
 
 ```javascript
 const userApi = {
   ...apiConfigPrototype,
-  endpoint: "/users"
+  endpoint: "/users",
 };
 ```
 
-***
+---
 
 ## Product API
 
 ```javascript
 const productApi = {
   ...apiConfigPrototype,
-  endpoint: "/products"
+  endpoint: "/products",
 };
 ```
 
-***
+---
 
 ## Service
 
 ```javascript
 function callApi(config) {
-  console.log(
-    config.endpoint
-  );
+  console.log(config.endpoint);
 }
 
 callApi(userApi);
 ```
 
-***
+---
 
 # Advanced Prototype Factory
 
 ```javascript
-function createField(
-  overrides = {}
-) {
+function createField(overrides = {}) {
   return {
     ...fieldPrototype,
-    ...overrides
+    ...overrides,
   };
 }
 ```
@@ -1080,16 +984,14 @@ function createField(
 Usage:
 
 ```javascript
-const phoneField =
-  createField({
-    label: "Phone",
-    placeholder:
-      "Enter phone",
-    required: true
-  });
+const phoneField = createField({
+  label: "Phone",
+  placeholder: "Enter phone",
+  required: true,
+});
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -1097,12 +999,12 @@ const phoneField =
 
 Creates new objects by cloning an existing object rather than creating everything from scratch.
 
-***
+---
 
 ### Q2: What JavaScript feature supports Prototype Pattern?
 
 ```javascript
-Object.create()
+Object.create();
 ```
 
 and
@@ -1111,14 +1013,14 @@ and
 prototype chain
 ```
 
-***
+---
 
 ### Q3: Difference Between Prototype and Factory?
 
 **Factory**
 
 ```javascript
-createUser()
+createUser();
 ```
 
 Creates new object logic every time.
@@ -1126,12 +1028,12 @@ Creates new object logic every time.
 **Prototype**
 
 ```javascript
-Object.create()
+Object.create();
 ```
 
 Clones reusable object.
 
-***
+---
 
 ### Q4: Real React Use Cases?
 
@@ -1146,7 +1048,7 @@ Clones reusable object.
 ✅ Column Definitions
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1165,12 +1067,12 @@ export const fieldPrototype = {
   type: "text",
   required: false,
   placeholder: "",
-  validation: value => true,
-  errorMessage: ""
+  validation: (value) => true,
+  errorMessage: "",
 };
 ```
 
-***
+---
 
 ## Extend Prototype
 
@@ -1184,11 +1086,9 @@ const usernameField = {
 
   required: true,
 
-  validation: value =>
-    value.length >= 3,
+  validation: (value) => value.length >= 3,
 
-  errorMessage:
-    "Minimum 3 characters required"
+  errorMessage: "Minimum 3 characters required",
 };
 
 const emailField = {
@@ -1200,126 +1100,88 @@ const emailField = {
 
   label: "Email",
 
-  validation: value =>
-    /\S+@\S+\.\S+/.test(value),
+  validation: (value) => /\S+@\S+\.\S+/.test(value),
 
-  errorMessage:
-    "Invalid email"
+  errorMessage: "Invalid email",
 };
 ```
 
-***
+---
 
 ## Dynamic Form Component
 
-```jsx
+```js
 import { useState } from "react";
 
-const fields = [
-  usernameField,
-  emailField
-];
+const fields = [usernameField, emailField];
 
 export default function DynamicForm() {
+  const [values, setValues] = useState({});
 
-  const [values, setValues] =
-    useState({});
+  const [errors, setErrors] = useState({});
 
-  const [errors, setErrors] =
-    useState({});
-
-  const handleChange =
-    (name, value) => {
-
-      setValues(prev => ({
-        ...prev,
-        [name]: value
-      }));
-    };
+  const handleChange = (name, value) => {
+    setValues((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
   const validate = () => {
-
     const newErrors = {};
 
-    fields.forEach(field => {
+    fields.forEach((field) => {
+      const value = values[field.name] || "";
 
-      const value =
-        values[field.name] || "";
-
-      if (
-        !field.validation(value)
-      ) {
-        newErrors[field.name] =
-          field.errorMessage;
+      if (!field.validation(value)) {
+        newErrors[field.name] = field.errorMessage;
       }
     });
 
     setErrors(newErrors);
 
-    return (
-      Object.keys(newErrors)
-        .length === 0
-    );
+    return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit =
-    e => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-      e.preventDefault();
-
-      if (validate()) {
-        console.log(values);
-      }
-    };
+    if (validate()) {
+      console.log(values);
+    }
+  };
 
   return (
-    <form
-      onSubmit={
-        handleSubmit
-      }
-    >
-      {fields.map(field => (
+    <form onSubmit={handleSubmit}>
+      {fields.map((field) => (
         <div key={field.name}>
-          <label>
-            {field.label}
-          </label>
+          <label>{field.label}</label>
 
           <input
             type={field.type}
-            placeholder={
-              field.placeholder
-            }
-            onChange={e =>
-              handleChange(
-                field.name,
-                e.target.value
-              )
-            }
+            placeholder={field.placeholder}
+            onChange={(e) => handleChange(field.name, e.target.value)}
           />
 
           {errors[field.name] && (
-            <p style={{
-              color:"red"
-            }}>
-              {
-                errors[field.name]
-              }
+            <p
+              style={{
+                color: "red",
+              }}
+            >
+              {errors[field.name]}
             </p>
           )}
         </div>
       ))}
 
-      <button
-        type="submit"
-      >
-        Submit
-      </button>
+      <button type="submit">Submit</button>
     </form>
   );
 }
 ```
 
-***
+---
 
 # 2. Themed Dashboard Widget Component
 
@@ -1330,27 +1192,27 @@ export const widgetPrototype = {
   width: "300px",
   height: "200px",
   showHeader: true,
-  borderRadius: "12px"
+  borderRadius: "12px",
 };
 ```
 
-***
+---
 
 ## Themes
 
 ```javascript
 export const lightTheme = {
   background: "#fff",
-  color: "#000"
+  color: "#000",
 };
 
 export const darkTheme = {
   background: "#1f1f1f",
-  color: "#fff"
+  color: "#fff",
 };
 ```
 
-***
+---
 
 ## Widget Configuration
 
@@ -1360,7 +1222,7 @@ const salesWidget = {
 
   title: "Sales",
 
-  value: "$100,000"
+  value: "$100,000",
 };
 
 const usersWidget = {
@@ -1368,92 +1230,68 @@ const usersWidget = {
 
   title: "Users",
 
-  value: "1,250"
+  value: "1,250",
 };
 ```
 
-***
+---
 
 ## Widget Component
 
-```jsx
-function Widget({
-  config,
-  theme
-}) {
-
+```js
+function Widget({ config, theme }) {
   return (
     <div
       style={{
-        width:
-          config.width,
+        width: config.width,
 
-        height:
-          config.height,
+        height: config.height,
 
-        background:
-          theme.background,
+        background: theme.background,
 
-        color:
-          theme.color,
+        color: theme.color,
 
-        borderRadius:
-          config.borderRadius,
+        borderRadius: config.borderRadius,
 
-        padding: "16px"
+        padding: "16px",
       }}
     >
+      {config.showHeader && <h3>{config.title}</h3>}
 
-      {config.showHeader && (
-        <h3>
-          {config.title}
-        </h3>
-      )}
-
-      <h1>
-        {config.value}
-      </h1>
-
+      <h1>{config.value}</h1>
     </div>
   );
 }
 ```
 
-***
+---
 
 ## Dashboard
 
-```jsx
+```js
 function Dashboard() {
-
   return (
     <div
       style={{
         display: "flex",
-        gap: "20px"
+        gap: "20px",
       }}
     >
-      <Widget
-        config={salesWidget}
-        theme={darkTheme}
-      />
+      <Widget config={salesWidget} theme={darkTheme} />
 
-      <Widget
-        config={usersWidget}
-        theme={lightTheme}
-      />
+      <Widget config={usersWidget} theme={lightTheme} />
     </div>
   );
 }
 ```
 
-***
+---
 
 # 3. Extending Prototypes for New Configurations
 
 One of the biggest advantages of Prototype Pattern is creating new configurations by extending existing ones.
 
-***
+---
 
 ## Base Table Column Prototype
 
@@ -1461,11 +1299,11 @@ One of the biggest advantages of Prototype Pattern is creating new configuration
 const columnPrototype = {
   sortable: true,
   filterable: true,
-  align: "left"
+  align: "left",
 };
 ```
 
-***
+---
 
 ## Extend for Employee Table
 
@@ -1475,7 +1313,7 @@ const nameColumn = {
 
   key: "name",
 
-  title: "Employee Name"
+  title: "Employee Name",
 };
 
 const salaryColumn = {
@@ -1485,11 +1323,11 @@ const salaryColumn = {
 
   title: "Salary",
 
-  align: "right"
+  align: "right",
 };
 ```
 
-***
+---
 
 ## Extend Again for Admin Table
 
@@ -1497,24 +1335,21 @@ const salaryColumn = {
 const adminColumn = {
   ...nameColumn,
 
-  permission:
-    "ADMIN_ONLY"
+  permission: "ADMIN_ONLY",
 };
 ```
 
-***
+---
 
 # Prototype Factory (Recommended)
 
 Instead of manually spreading every time:
 
 ```javascript
-function createField(
-  overrides = {}
-) {
+function createField(overrides = {}) {
   return {
     ...fieldPrototype,
-    ...overrides
+    ...overrides,
   };
 }
 ```
@@ -1522,18 +1357,15 @@ function createField(
 Usage:
 
 ```javascript
-const phoneField =
-  createField({
-    label: "Phone",
-    required: true,
-    validation: value =>
-      value.length === 10,
-    errorMessage:
-      "Invalid phone number"
-  });
+const phoneField = createField({
+  label: "Phone",
+  required: true,
+  validation: (value) => value.length === 10,
+  errorMessage: "Invalid phone number",
+});
 ```
 
-***
+---
 
 # Real Enterprise Examples
 
@@ -1588,7 +1420,7 @@ Product API
 Order API
 ```
 
-***
+---
 
 # Senior React Interview Answer
 

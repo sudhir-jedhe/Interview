@@ -26,30 +26,34 @@ Configure the root layout of an app to use:
 
 ```js
 // lib/fonts.js
-import { Roboto } from 'next/font/google';
-import localFont from 'next/font/local';
+import { Roboto } from "next/font/google";
+import localFont from "next/font/local";
 
 export const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-body',
-  display: 'swap',
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-body",
+  display: "swap",
 });
 
 export const editorial = localFont({
   src: [
-    { path: '../fonts/Editorial-Regular.woff2', weight: '400', style: 'normal' },
-    { path: '../fonts/Editorial-Bold.woff2', weight: '700', style: 'normal' },
+    {
+      path: "../fonts/Editorial-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    { path: "../fonts/Editorial-Bold.woff2", weight: "700", style: "normal" },
   ],
-  variable: '--font-heading',
-  display: 'swap',
+  variable: "--font-heading",
+  display: "swap",
 });
 ```
 
-```jsx
+```js
 // app/layout.jsx
-import { roboto, editorial } from '@/lib/fonts';
-import './globals.css';
+import { roboto, editorial } from "@/lib/fonts";
+import "./globals.css";
 
 export default function RootLayout({ children }) {
   return (
@@ -62,7 +66,10 @@ export default function RootLayout({ children }) {
 
 ```css
 /* globals.css */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-heading);
 }
 ```

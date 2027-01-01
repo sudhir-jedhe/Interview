@@ -71,7 +71,10 @@ class BrowserHistory {
   }
 
   forward() {
-    this.currentIndex = Math.min(this.entries.length - 1, this.currentIndex + 1);
+    this.currentIndex = Math.min(
+      this.entries.length - 1,
+      this.currentIndex + 1,
+    );
   }
 }
 ```
@@ -142,7 +145,7 @@ class CustomHistory {
       this.historyStack[this.currentIndex] = { state, title, url };
       console.log(`Replaced: ${url}`);
     } else {
-      console.error('No history to replace');
+      console.error("No history to replace");
     }
   }
 
@@ -154,7 +157,7 @@ class CustomHistory {
       console.log(`Back to: ${url}`);
       return { state, title, url };
     } else {
-      console.error('No more history to go back');
+      console.error("No more history to go back");
       return null;
     }
   }
@@ -167,7 +170,7 @@ class CustomHistory {
       console.log(`Forward to: ${url}`);
       return { state, title, url };
     } else {
-      console.error('No more history to go forward');
+      console.error("No more history to go forward");
       return null;
     }
   }
@@ -185,9 +188,9 @@ class CustomHistory {
 const customHistory = new CustomHistory();
 
 // Simulating user navigation
-customHistory.pushState({ page: 1 }, 'Page 1', '/page1');
-customHistory.pushState({ page: 2 }, 'Page 2', '/page2');
-customHistory.pushState({ page: 3 }, 'Page 3', '/page3');
+customHistory.pushState({ page: 1 }, "Page 1", "/page1");
+customHistory.pushState({ page: 2 }, "Page 2", "/page2");
+customHistory.pushState({ page: 3 }, "Page 3", "/page3");
 
 // Current state
 console.log(customHistory.getCurrentState()); // { page: 3, title: 'Page 3', url: '/page3' }
@@ -197,7 +200,11 @@ customHistory.back(); // Back to: /page2
 console.log(customHistory.getCurrentState()); // { page: 2, title: 'Page 2', url: '/page2' }
 
 // Replace current state
-customHistory.replaceState({ page: 2, modified: true }, 'Modified Page 2', '/modified-page2');
+customHistory.replaceState(
+  { page: 2, modified: true },
+  "Modified Page 2",
+  "/modified-page2",
+);
 console.log(customHistory.getCurrentState()); // { page: 2, modified: true, title: 'Modified Page 2', url: '/modified-page2' }
 
 // Go forward
@@ -221,7 +228,7 @@ console.log(customHistory.getCurrentState()); // { page: 3, title: 'Page 3', url
 - The **`BrowserHistory`** class is great for simulating simple navigation with a list of visited URLs, while the **`CustomHistory`** class mimics a more sophisticated browser history with state management, useful for more advanced scenarios.
 - The implementations showcase how we can manage history stacks, handle edge cases like unvisited URLs, and simulate real browser-like behavior.
 
-*******************
+---
 
 # **Browser History – Complete JavaScript Interview Explanation**
 
@@ -297,7 +304,7 @@ constructor(url) {
 If `url` is omitted, the history becomes:
 
 ```javascript
-[undefined]
+[undefined];
 ```
 
 Better to initialize an empty array and use index `-1` to represent no current page.
@@ -466,11 +473,7 @@ This is particularly important for React Router and browser navigation interview
 ### `pushState()`
 
 ```javascript
-history.pushState(
-  { page: "products" },
-  "",
-  "/products"
-);
+history.pushState({ page: "products" }, "", "/products");
 ```
 
 Creates a new browser history entry.
@@ -478,11 +481,7 @@ Creates a new browser history entry.
 ### `replaceState()`
 
 ```javascript
-history.replaceState(
-  { page: "products-updated" },
-  "",
-  "/products"
-);
+history.replaceState({ page: "products-updated" }, "", "/products");
 ```
 
 Replaces the current entry without adding another history entry.
@@ -515,26 +514,17 @@ The array and pointer approach is ideal for this interview problem because navig
 
 Use React Router rather than maintaining your own browser history.
 
-```jsx
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  useNavigate
-} from "react-router-dom";
+```js
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 
 function ProductPage() {
   const navigate = useNavigate();
 
   return (
     <div>
-      <button onClick={() => navigate("/checkout")}>
-        Go to Checkout
-      </button>
+      <button onClick={() => navigate("/checkout")}>Go to Checkout</button>
 
-      <button onClick={() => navigate(-1)}>
-        Go Back
-      </button>
+      <button onClick={() => navigate(-1)}>Go Back</button>
     </div>
   );
 }
@@ -563,7 +553,7 @@ You can replace the login history entry:
 
 ```javascript
 navigate("/dashboard", {
-  replace: true
+  replace: true,
 });
 ```
 

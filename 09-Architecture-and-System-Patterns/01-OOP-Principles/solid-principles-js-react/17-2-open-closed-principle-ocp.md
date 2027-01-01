@@ -34,7 +34,7 @@ function calculateDiscount(customerType, amount) {
   }
 
   if (customerType === "premium") {
-    return amount * 0.10;
+    return amount * 0.1;
   }
 
   if (customerType === "gold") {
@@ -56,12 +56,12 @@ const discountStrategies = {
   },
 
   premium(amount) {
-    return amount * 0.10;
+    return amount * 0.1;
   },
 
   gold(amount) {
     return amount * 0.15;
-  }
+  },
 };
 
 function calculateDiscount(customerType, amount) {
@@ -78,7 +78,7 @@ function calculateDiscount(customerType, amount) {
 To add a new discount type, we extend the strategy registry.
 
 ```js
-discountStrategies.employee = amount => amount * 0.20;
+discountStrategies.employee = (amount) => amount * 0.2;
 ```
 
 The original calculation function does not need to change.
@@ -94,7 +94,7 @@ Suppose a React application supports different notification types:
 
 Instead of continuously adding conditional rendering logic, create a component registry.
 
-```jsx
+```js
 function SuccessNotification({ message }) {
   return <div className="success">{message}</div>;
 }
@@ -110,7 +110,7 @@ function WarningNotification({ message }) {
 const notificationRegistry = {
   success: SuccessNotification,
   error: ErrorNotification,
-  warning: WarningNotification
+  warning: WarningNotification,
 };
 
 function Notification({ type, message }) {
@@ -126,7 +126,7 @@ function Notification({ type, message }) {
 
 To extend it:
 
-```jsx
+```js
 function InfoNotification({ message }) {
   return <div className="info">{message}</div>;
 }
@@ -161,4 +161,3 @@ Info, Custom notifications
 - Improves maintainability.
 
 **Senior-level point:** OCP does not mean never modifying existing code. It means designing stable areas so anticipated changes can be introduced through extension points. Avoid creating unnecessary abstractions for every possible future requirement.
-

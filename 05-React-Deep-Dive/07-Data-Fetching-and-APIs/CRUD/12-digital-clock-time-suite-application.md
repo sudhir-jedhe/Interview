@@ -2,15 +2,15 @@ Here is a complete, production-structured **Full-Stack Advanced Digital Clock & 
 
 ### Key Architectural & SRS Highlights
 
-* **Drift-Free Timing Accuracy (FR-1.1, FR-1.2, NFR-1.1, NFR-1.2):**
-* **Clock Engine:** Synchronizes to exact 1000ms system clock boundaries (`1000 - (Date.now() % 1000)`) with 12h/24h toggle.
-* **Countdown Engine:** Tracks target `endTime = Date.now() + remainingMs` rather than decrementing integers in `setInterval`, preventing cumulative timer drift across tab throttling.
-* **Stopwatch Engine:** Uses `requestAnimationFrame` + `performance.now()` delta accumulation for smooth 60 FPS `MM:SS.hh` rendering and exact lap split computation.
+- **Drift-Free Timing Accuracy (FR-1.1, FR-1.2, NFR-1.1, NFR-1.2):**
+- **Clock Engine:** Synchronizes to exact 1000ms system clock boundaries (`1000 - (Date.now() % 1000)`) with 12h/24h toggle.
+- **Countdown Engine:** Tracks target `endTime = Date.now() + remainingMs` rather than decrementing integers in `setInterval`, preventing cumulative timer drift across tab throttling.
+- **Stopwatch Engine:** Uses `requestAnimationFrame` + `performance.now()` delta accumulation for smooth 60 FPS `MM:SS.hh` rendering and exact lap split computation.
 
-* **Web Audio API Synthesizer (FR-2.5, FR-4.3):** Generates zero-dependency timer completion chimes and repeating alarm tones without external MP3 assets, plus Web Notification API alerts.
-* **Alarms, Repeat Rules & Snooze (FR-4.1 – FR-4.4):** Multiple alarms with `Daily`, `Weekdays`, `Weekends`, or custom day-of-week pills, active alarm overlay modal, and configurable Snooze (default 9 minutes).
-* **Sleep & Wind-Down Automation (FR-5.1, FR-5.2):** Automatically shifts the entire application into a low-glare Night Mode theme and suppresses non-essential alerts during the user's scheduled Sleep Starts → Wake window.
-* **Fault-Tolerant Dual Persistence (NFR-2.1) & 48px Touch Targets (NFR-3.2):** Syncs presets, alarms, and sleep settings to both the Node/Express REST API and `localStorage` fallback cache, with `min-height: 48px; min-width: 48px` interactive controls.
+- **Web Audio API Synthesizer (FR-2.5, FR-4.3):** Generates zero-dependency timer completion chimes and repeating alarm tones without external MP3 assets, plus Web Notification API alerts.
+- **Alarms, Repeat Rules & Snooze (FR-4.1 – FR-4.4):** Multiple alarms with `Daily`, `Weekdays`, `Weekends`, or custom day-of-week pills, active alarm overlay modal, and configurable Snooze (default 9 minutes).
+- **Sleep & Wind-Down Automation (FR-5.1, FR-5.2):** Automatically shifts the entire application into a low-glare Night Mode theme and suppresses non-essential alerts during the user's scheduled Sleep Starts → Wake window.
+- **Fault-Tolerant Dual Persistence (NFR-2.1) & 48px Touch Targets (NFR-3.2):** Syncs presets, alarms, and sleep settings to both the Node/Express REST API and `localStorage` fallback cache, with `min-height: 48px; min-width: 48px` interactive controls.
 
 ---
 
@@ -62,15 +62,14 @@ digital-clock-suite/
     "express": "^4.21.2"
   }
 }
-
 ```
 
 #### 2. `backend/server.js`
 
 ```javascript
-import express from 'express';
-import cors from 'cors';
-import crypto from 'crypto';
+import express from "express";
+import cors from "cors";
+import crypto from "crypto";
 
 const app = express();
 const PORT = 5000;
@@ -80,28 +79,28 @@ app.use(express.json());
 
 // Seeded Persistent Store (Swap with PostgreSQL/SQLite in production)
 let presets = [
-  { id: 'pre-1', label: '5 Minute Tea Brew', durationSeconds: 300 },
-  { id: 'pre-2', label: '25 Minute Pomodoro', durationSeconds: 1500 },
-  { id: 'pre-3', label: '45 Minute Deep Work', durationSeconds: 2700 },
+  { id: "pre-1", label: "5 Minute Tea Brew", durationSeconds: 300 },
+  { id: "pre-2", label: "25 Minute Pomodoro", durationSeconds: 1500 },
+  { id: "pre-3", label: "45 Minute Deep Work", durationSeconds: 2700 },
 ];
 
 let alarms = [
   {
-    id: 'alm-1',
-    label: 'Morning Workout',
+    id: "alm-1",
+    label: "Morning Workout",
     hour24: 6,
     minute: 30,
-    repeatMode: 'Weekdays', // 'Once' | 'Daily' | 'Weekdays' | 'Weekends' | 'Custom'
+    repeatMode: "Weekdays", // 'Once' | 'Daily' | 'Weekdays' | 'Weekends' | 'Custom'
     customDays: [1, 2, 3, 4, 5], // 0=Sun ... 6=Sat
     snoozeMinutes: 9,
     enabled: true,
   },
   {
-    id: 'alm-2',
-    label: 'Weekend Long Run',
+    id: "alm-2",
+    label: "Weekend Long Run",
     hour24: 7,
     minute: 15,
-    repeatMode: 'Weekends',
+    repeatMode: "Weekends",
     customDays: [0, 6],
     snoozeMinutes: 9,
     enabled: false,
@@ -110,13 +109,13 @@ let alarms = [
 
 let sleepConfig = {
   enabled: true,
-  sleepStart: '22:30', // HH:mm 24h
-  wakeTime: '06:30',
+  sleepStart: "22:30", // HH:mm 24h
+  wakeTime: "06:30",
   muteNotifications: true,
 };
 
 // Bootstrap initial state
-app.get('/api/clock/state', (_req, res) => {
+app.get("/api/clock/state", (_req, res) => {
   res.json({
     serverTimestamp: Date.now(),
     presets,
@@ -126,10 +125,12 @@ app.get('/api/clock/state', (_req, res) => {
 });
 
 // --- PRESET TIMERS (FR-2.2) ---
-app.post('/api/presets', (req, res) => {
+app.post("/api/presets", (req, res) => {
   const { label, durationSeconds } = req.body;
   if (!label?.trim() || Number(durationSeconds) <= 0) {
-    return res.status(400).json({ message: 'Valid label and positive duration required.' });
+    return res
+      .status(400)
+      .json({ message: "Valid label and positive duration required." });
   }
   const created = {
     id: crypto.randomUUID(),
@@ -140,20 +141,21 @@ app.post('/api/presets', (req, res) => {
   res.status(201).json(created);
 });
 
-app.delete('/api/presets/:id', (req, res) => {
+app.delete("/api/presets/:id", (req, res) => {
   presets = presets.filter((p) => p.id !== req.params.id);
   res.json({ id: req.params.id });
 });
 
 // --- ALARMS (FR-4.1 - FR-4.4) ---
-app.post('/api/alarms', (req, res) => {
-  const { label, hour24, minute, repeatMode, customDays, snoozeMinutes } = req.body;
+app.post("/api/alarms", (req, res) => {
+  const { label, hour24, minute, repeatMode, customDays, snoozeMinutes } =
+    req.body;
   const alarm = {
     id: crypto.randomUUID(),
-    label: (label || 'Alarm').trim(),
+    label: (label || "Alarm").trim(),
     hour24: Number(hour24),
     minute: Number(minute),
-    repeatMode: repeatMode || 'Daily',
+    repeatMode: repeatMode || "Daily",
     customDays: Array.isArray(customDays) ? customDays : [0, 1, 2, 3, 4, 5, 6],
     snoozeMinutes: Number(snoozeMinutes) || 9,
     enabled: true,
@@ -162,26 +164,27 @@ app.post('/api/alarms', (req, res) => {
   res.status(201).json(alarm);
 });
 
-app.put('/api/alarms/:id', (req, res) => {
+app.put("/api/alarms/:id", (req, res) => {
   const idx = alarms.findIndex((a) => a.id === req.params.id);
-  if (idx === -1) return res.status(404).json({ message: 'Alarm not found' });
+  if (idx === -1) return res.status(404).json({ message: "Alarm not found" });
   alarms[idx] = { ...alarms[idx], ...req.body, id: req.params.id };
   res.json(alarms[idx]);
 });
 
-app.delete('/api/alarms/:id', (req, res) => {
+app.delete("/api/alarms/:id", (req, res) => {
   alarms = alarms.filter((a) => a.id !== req.params.id);
   res.json({ id: req.params.id });
 });
 
 // --- SLEEP & WIND-DOWN SCHEDULE (FR-5.1) ---
-app.put('/api/sleep', (req, res) => {
+app.put("/api/sleep", (req, res) => {
   sleepConfig = { ...sleepConfig, ...req.body };
   res.json(sleepConfig);
 });
 
-app.listen(PORT, () => console.log(`Chronos Clock API running on http://localhost:${PORT}`));
-
+app.listen(PORT, () =>
+  console.log(`Chronos Clock API running on http://localhost:${PORT}`),
+);
 ```
 
 ---
@@ -214,13 +217,12 @@ app.listen(PORT, () => console.log(`Chronos Clock API running on http://localhos
     "vite": "^6.0.0"
   }
 }
-
 ```
 
 #### 2. TypeScript Interfaces (`src/types/index.ts`)
 
 ```typescript
-export type RepeatMode = 'Once' | 'Daily' | 'Weekdays' | 'Weekends' | 'Custom';
+export type RepeatMode = "Once" | "Daily" | "Weekdays" | "Weekends" | "Custom";
 
 export interface TimerPreset {
   id: string;
@@ -242,7 +244,7 @@ export interface AlarmItem {
 export interface SleepConfig {
   enabled: boolean;
   sleepStart: string; // "HH:mm"
-  wakeTime: string;   // "HH:mm"
+  wakeTime: string; // "HH:mm"
   muteNotifications: boolean;
 }
 
@@ -251,7 +253,6 @@ export interface LapRecord {
   splitMs: number;
   totalMs: number;
 }
-
 ```
 
 #### 3. Web Audio Synthesizer (`src/utils/soundEngine.ts` — FR-2.5 & FR-4.3)
@@ -263,10 +264,13 @@ class SoundEngine {
 
   private ensureContext(): AudioContext {
     if (!this.ctx) {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
       this.ctx = new AudioCtx();
     }
-    if (this.ctx.state === 'suspended') {
+    if (this.ctx.state === "suspended") {
       this.ctx.resume();
     }
     return this.ctx;
@@ -279,7 +283,7 @@ class SoundEngine {
     notes.forEach((freq, idx) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'sine';
+      osc.type = "sine";
       osc.frequency.value = freq;
 
       const start = ctx.currentTime + idx * 0.16;
@@ -302,7 +306,7 @@ class SoundEngine {
       [880, 1046.5].forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = 'triangle';
+        osc.type = "triangle";
         osc.frequency.value = freq;
 
         const start = ctx.currentTime + idx * 0.15;
@@ -330,18 +334,17 @@ class SoundEngine {
 }
 
 export const soundEngine = new SoundEngine();
-
 ```
 
 #### 4. Redux Slice & Store (`src/store/clockSlice.ts` & `src/store/store.ts`)
 
 ```typescript
 // src/store/clockSlice.ts
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { TimerPreset, AlarmItem, SleepConfig } from '../types';
+import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
+import { TimerPreset, AlarmItem, SleepConfig } from "../types";
 
-const API = 'http://localhost:5000/api';
-const STORAGE_KEY = 'chronos_persisted_state_v1';
+const API = "http://localhost:5000/api";
+const STORAGE_KEY = "chronos_persisted_state_v1";
 
 interface ClockState {
   is24Hour: boolean;
@@ -355,7 +358,7 @@ interface ClockState {
 
 const loadFallback = () => {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
   } catch {
     return null;
   }
@@ -366,14 +369,14 @@ const saved = loadFallback();
 const initialState: ClockState = {
   is24Hour: saved?.is24Hour ?? false,
   presets: saved?.presets ?? [
-    { id: 'pre-1', label: '5 Minute Tea Brew', durationSeconds: 300 },
-    { id: 'pre-2', label: '25 Minute Pomodoro', durationSeconds: 1500 },
+    { id: "pre-1", label: "5 Minute Tea Brew", durationSeconds: 300 },
+    { id: "pre-2", label: "25 Minute Pomodoro", durationSeconds: 1500 },
   ],
   alarms: saved?.alarms ?? [],
   sleepConfig: saved?.sleepConfig ?? {
     enabled: true,
-    sleepStart: '22:30',
-    wakeTime: '06:30',
+    sleepStart: "22:30",
+    wakeTime: "06:30",
     muteNotifications: true,
   },
   ringingAlarm: null,
@@ -389,80 +392,95 @@ const persist = (state: ClockState) => {
       presets: state.presets,
       alarms: state.alarms,
       sleepConfig: state.sleepConfig,
-    })
+    }),
   );
 };
 
-export const fetchClockState = createAsyncThunk('clock/fetchState', async () => {
-  const res = await fetch(`${API}/clock/state`);
-  if (!res.ok) throw new Error();
-  return res.json();
-});
+export const fetchClockState = createAsyncThunk(
+  "clock/fetchState",
+  async () => {
+    const res = await fetch(`${API}/clock/state`);
+    if (!res.ok) throw new Error();
+    return res.json();
+  },
+);
 
 export const createPreset = createAsyncThunk(
-  'clock/createPreset',
+  "clock/createPreset",
   async (payload: { label: string; durationSeconds: number }) => {
     const res = await fetch(`${API}/presets`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
     return (await res.json()) as TimerPreset;
-  }
+  },
 );
 
-export const deletePreset = createAsyncThunk('clock/deletePreset', async (id: string) => {
-  await fetch(`${API}/presets/${id}`, { method: 'DELETE' });
-  return id;
-});
+export const deletePreset = createAsyncThunk(
+  "clock/deletePreset",
+  async (id: string) => {
+    await fetch(`${API}/presets/${id}`, { method: "DELETE" });
+    return id;
+  },
+);
 
-export const createAlarm = createAsyncThunk('clock/createAlarm', async (payload: Omit<AlarmItem, 'id' | 'enabled'>) => {
-  const res = await fetch(`${API}/alarms`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  return (await res.json()) as AlarmItem;
-});
+export const createAlarm = createAsyncThunk(
+  "clock/createAlarm",
+  async (payload: Omit<AlarmItem, "id" | "enabled">) => {
+    const res = await fetch(`${API}/alarms`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    return (await res.json()) as AlarmItem;
+  },
+);
 
 export const updateAlarm = createAsyncThunk(
-  'clock/updateAlarm',
+  "clock/updateAlarm",
   async ({ id, updates }: { id: string; updates: Partial<AlarmItem> }) => {
     const res = await fetch(`${API}/alarms/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(updates),
     });
     return (await res.json()) as AlarmItem;
-  }
+  },
 );
 
-export const deleteAlarm = createAsyncThunk('clock/deleteAlarm', async (id: string) => {
-  await fetch(`${API}/alarms/${id}`, { method: 'DELETE' });
-  return id;
-});
+export const deleteAlarm = createAsyncThunk(
+  "clock/deleteAlarm",
+  async (id: string) => {
+    await fetch(`${API}/alarms/${id}`, { method: "DELETE" });
+    return id;
+  },
+);
 
 export const updateSleepConfig = createAsyncThunk(
-  'clock/updateSleep',
+  "clock/updateSleep",
   async (updates: Partial<SleepConfig>) => {
     const res = await fetch(`${API}/sleep`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(updates),
     });
     return (await res.json()) as SleepConfig;
-  }
+  },
 );
 
 const clockSlice = createSlice({
-  name: 'clock',
+  name: "clock",
   initialState,
   reducers: {
     toggle24Hour: (state) => {
       state.is24Hour = !state.is24Hour;
       persist(state);
     },
-    triggerAlarmRing: (state, action: PayloadAction<{ alarm: AlarmItem; triggeredKey: string }>) => {
+    triggerAlarmRing: (
+      state,
+      action: PayloadAction<{ alarm: AlarmItem; triggeredKey: string }>,
+    ) => {
       state.ringingAlarm = action.payload;
       state.lastTriggeredMinuteKey = action.payload.triggeredKey;
       state.snoozedTarget = null;
@@ -525,13 +543,12 @@ export const {
 } = clockSlice.actions;
 
 export default clockSlice.reducer;
-
 ```
 
 ```typescript
 // src/store/store.ts
-import { configureStore } from '@reduxjs/toolkit';
-import clockReducer from './clockSlice';
+import { configureStore } from "@reduxjs/toolkit";
+import clockReducer from "./clockSlice";
 
 export const store = configureStore({
   reducer: { clock: clockReducer },
@@ -539,7 +556,6 @@ export const store = configureStore({
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
-
 ```
 
 ---
@@ -548,7 +564,7 @@ export type AppDispatch = typeof store.dispatch;
 
 ##### A. Drift-Synchronized Digital Clock (`src/components/DigitalClockView.tsx` — FR-1.1 & FR-1.2)
 
-```tsx
+```js
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '../store/store';
@@ -648,7 +664,7 @@ export const DigitalClockView: React.FC<{ isNightMode: boolean }> = ({ isNightMo
 
 ##### B. Countdown & Custom Presets (`src/components/TimerView.tsx` — FR-2.1 to FR-2.5)
 
-```tsx
+```js
 import React, { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '../store/store';
@@ -885,7 +901,7 @@ export const TimerView: React.FC<{ suppressAlerts: boolean }> = ({ suppressAlert
 
 ##### C. 60 FPS Stopwatch & Laps (`src/components/StopwatchView.tsx` — FR-3.1 to FR-3.3 & NFR-1.2)
 
-```tsx
+```js
 import React, { useState, useEffect, useRef } from 'react';
 import { LapRecord } from '../types';
 
@@ -1025,7 +1041,7 @@ export const StopwatchView: React.FC = () => {
 
 ##### D. Alarms & Repeat Rules (`src/components/AlarmsView.tsx` — FR-4.1 to FR-4.4)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '../store/store';
@@ -1257,7 +1273,7 @@ export const AlarmsView: React.FC = () => {
 
 ##### E. Sleep Wind-Down & Ringing Modal (`src/components/SleepView.tsx` & `src/components/AlarmRingModal.tsx`)
 
-```tsx
+```js
 // src/components/SleepView.tsx (FR-5.1 & FR-5.2)
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -1341,7 +1357,7 @@ export const SleepView: React.FC<{ isNightModeActive: boolean }> = ({ isNightMod
 
 ```
 
-```tsx
+```js
 // src/components/AlarmRingModal.tsx (FR-4.3 & FR-4.4)
 import React from 'react';
 import { AlarmItem } from '../types';
@@ -1430,7 +1446,7 @@ export const AlarmRingModal: React.FC<Props> = ({ alarm, onSnooze, onDismiss }) 
 
 #### 6. Main Scheduler & App Shell (`src/App.tsx`)
 
-```tsx
+```js
 import React, { useEffect, useState, useMemo } from 'react';
 import { Provider, useDispatch, useSelector } from 'react-redux';
 import { store, RootState, AppDispatch } from './store/store';
@@ -1673,38 +1689,42 @@ Add the generated keys to `backend/.env` (`VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_
 
 ```javascript
 // Add to backend/server.js
-import webpush from 'web-push';
+import webpush from "web-push";
 
-const VAPID_PUBLIC_KEY = process.env.VAPID_PUBLIC_KEY || 'YOUR_PUBLIC_VAPID_KEY';
-const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY || 'YOUR_PRIVATE_VAPID_KEY';
+const VAPID_PUBLIC_KEY =
+  process.env.VAPID_PUBLIC_KEY || "YOUR_PUBLIC_VAPID_KEY";
+const VAPID_PRIVATE_KEY =
+  process.env.VAPID_PRIVATE_KEY || "YOUR_PRIVATE_VAPID_KEY";
 
 webpush.setVapidDetails(
-  'mailto:alerts@chronos-clock.local',
+  "mailto:alerts@chronos-clock.local",
   VAPID_PUBLIC_KEY,
-  VAPID_PRIVATE_KEY
+  VAPID_PRIVATE_KEY,
 );
 
 const pushSubscriptions = new Map(); // endpoint -> PushSubscription JSON
 
 // Expose public VAPID key to frontend
-app.get('/api/push/vapid-public-key', (_req, res) => {
+app.get("/api/push/vapid-public-key", (_req, res) => {
   res.json({ publicKey: VAPID_PUBLIC_KEY });
 });
 
 // Save client PushSubscription
-app.post('/api/push/subscribe', (req, res) => {
+app.post("/api/push/subscribe", (req, res) => {
   const subscription = req.body;
   if (!subscription?.endpoint) {
-    return res.status(400).json({ message: 'Invalid PushSubscription payload' });
+    return res
+      .status(400)
+      .json({ message: "Invalid PushSubscription payload" });
   }
   pushSubscriptions.set(subscription.endpoint, subscription);
   res.status(201).json({ subscribed: true });
 });
 
 // Handle Snooze action triggered directly from a background Service Worker notification
-app.post('/api/alarms/:id/snooze', (req, res) => {
+app.post("/api/alarms/:id/snooze", (req, res) => {
   const alarm = alarms.find((a) => a.id === req.params.id);
-  if (!alarm) return res.status(404).json({ message: 'Alarm not found' });
+  if (!alarm) return res.status(404).json({ message: "Alarm not found" });
 
   const delayMs = (alarm.snoozeMinutes || 9) * 60 * 1000;
   setTimeout(() => {
@@ -1726,7 +1746,7 @@ async function broadcastPushNotification(payloadObj) {
     try {
       await webpush.sendNotification(sub, payload, {
         TTL: 300,
-        urgency: 'high',
+        urgency: "high",
       });
     } catch (err) {
       // Prune expired or revoked browser subscriptions (404 / 410)
@@ -1738,7 +1758,7 @@ async function broadcastPushNotification(payloadObj) {
 }
 
 // Server-side 1-second background alarm evaluator (executes even if browser tab is closed)
-let lastServerMinuteKey = '';
+let lastServerMinuteKey = "";
 setInterval(() => {
   const now = new Date();
   if (now.getSeconds() !== 0) return;
@@ -1751,11 +1771,15 @@ setInterval(() => {
   lastServerMinuteKey = minuteKey;
 
   const dueAlarms = alarms.filter(
-    (a) => a.enabled && a.hour24 === h && a.minute === m && a.customDays.includes(day)
+    (a) =>
+      a.enabled &&
+      a.hour24 === h &&
+      a.minute === m &&
+      a.customDays.includes(day),
   );
 
   for (const alarm of dueAlarms) {
-    const timeLabel = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    const timeLabel = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
     broadcastPushNotification({
       title: `⏰ ${alarm.label}`,
       body: `Scheduled alarm for ${timeLabel}`,
@@ -1763,12 +1787,11 @@ setInterval(() => {
       tag: `alarm-${alarm.id}`,
     });
 
-    if (alarm.repeatMode === 'Once') {
+    if (alarm.repeatMode === "Once") {
       alarm.enabled = false;
     }
   }
 }, 1000);
-
 ```
 
 ---
@@ -1778,31 +1801,31 @@ setInterval(() => {
 Place at `frontend/public/sw.js` so Vite serves it at the root `/sw.js` scope. It displays persistent high-priority notifications with **Snooze** and **Dismiss** action buttons and focuses or opens the app when clicked.
 
 ```javascript
-self.addEventListener('install', (event) => {
+self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener("activate", (event) => {
   event.waitUntil(self.clients.claim());
 });
 
 // Receive encrypted push payload from Node.js web-push server
-self.addEventListener('push', (event) => {
+self.addEventListener("push", (event) => {
   const data = event.data ? event.data.json() : {};
-  const title = data.title || '⏰ Chronos Alarm';
+  const title = data.title || "⏰ Chronos Alarm";
   const options = {
-    body: data.body || 'Your scheduled alarm is ringing.',
-    tag: data.tag || 'chronos-alarm',
+    body: data.body || "Your scheduled alarm is ringing.",
+    tag: data.tag || "chronos-alarm",
     renotify: true,
     requireInteraction: true, // Keeps notification visible until user interacts
     vibrate: [300, 150, 300, 150, 400],
     data: {
       alarmId: data.alarmId,
-      url: '/',
+      url: "/",
     },
     actions: [
-      { action: 'snooze', title: '💤 Snooze' },
-      { action: 'dismiss', title: '✕ Dismiss' },
+      { action: "snooze", title: "💤 Snooze" },
+      { action: "dismiss", title: "✕ Dismiss" },
     ],
   };
 
@@ -1810,31 +1833,36 @@ self.addEventListener('push', (event) => {
 });
 
 // Handle Snooze, Dismiss, or notification body click
-self.addEventListener('notificationclick', (event) => {
+self.addEventListener("notificationclick", (event) => {
   const { alarmId, url } = event.notification.data || {};
   event.notification.close();
 
-  if (event.action === 'snooze' && alarmId) {
+  if (event.action === "snooze" && alarmId) {
     event.waitUntil(
-      fetch(`/api/alarms/${alarmId}/snooze`, { method: 'POST' }).catch(() => {})
+      fetch(`/api/alarms/${alarmId}/snooze`, { method: "POST" }).catch(
+        () => {},
+      ),
     );
     return;
   }
 
-  if (event.action === 'dismiss') {
+  if (event.action === "dismiss") {
     return;
   }
 
   // Focus existing app window if open, otherwise open a new window
   event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
-      const existing = clients.find((c) => c.url.includes(self.location.origin));
-      if (existing) return existing.focus();
-      return self.clients.openWindow(url || '/');
-    })
+    self.clients
+      .matchAll({ type: "window", includeUncontrolled: true })
+      .then((clients) => {
+        const existing = clients.find((c) =>
+          c.url.includes(self.location.origin),
+        );
+        if (existing) return existing.focus();
+        return self.clients.openWindow(url || "/");
+      }),
   );
 });
-
 ```
 
 ---
@@ -1844,11 +1872,11 @@ self.addEventListener('notificationclick', (event) => {
 Handles service worker registration, explicit user-gesture permission opt-in, and VAPID key conversion.
 
 ```typescript
-const API = 'http://localhost:5000/api';
+const API = "http://localhost:5000/api";
 
 function urlBase64ToUint8Array(base64String: string): Uint8Array {
-  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
-  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
   const rawData = window.atob(base64);
   const output = new Uint8Array(rawData.length);
   for (let i = 0; i < rawData.length; ++i) {
@@ -1857,18 +1885,21 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array {
   return output;
 }
 
-export async function registerBackgroundPush(): Promise<{ ok: boolean; message: string }> {
-  if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
-    return { ok: false, message: 'Web Push is not supported in this browser.' };
+export async function registerBackgroundPush(): Promise<{
+  ok: boolean;
+  message: string;
+}> {
+  if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+    return { ok: false, message: "Web Push is not supported in this browser." };
   }
 
   // Explicit opt-in on user button click
   const permission = await Notification.requestPermission();
-  if (permission !== 'granted') {
-    return { ok: false, message: 'Notification permission was denied.' };
+  if (permission !== "granted") {
+    return { ok: false, message: "Notification permission was denied." };
   }
 
-  const registration = await navigator.serviceWorker.register('/sw.js');
+  const registration = await navigator.serviceWorker.register("/sw.js");
   await navigator.serviceWorker.ready;
 
   const keyRes = await fetch(`${API}/push/vapid-public-key`);
@@ -1880,14 +1911,16 @@ export async function registerBackgroundPush(): Promise<{ ok: boolean; message: 
   });
 
   await fetch(`${API}/push/subscribe`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(subscription.toJSON()),
   });
 
-  return { ok: true, message: 'Background Service Worker alarm alerts enabled.' };
+  return {
+    ok: true,
+    message: "Background Service Worker alarm alerts enabled.",
+  };
 }
-
 ```
 
 ---
@@ -1896,7 +1929,7 @@ export async function registerBackgroundPush(): Promise<{ ok: boolean; message: 
 
 This component uses native `Intl.DateTimeFormat` and `Intl.supportedValuesOf('timeZone')` (with a safe fallback list), persists pinned cities to `localStorage`, calculates exact relative hour/minute offsets against your local clock, and includes a **Compare Hour Slider** (`-12h` to `+12h`) to preview meeting times across timezones.
 
-```tsx
+```js
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { RootState } from '../store/store';
@@ -2202,11 +2235,11 @@ export const WorldClockView: React.FC = () => {
 1. Import `WorldClockView` and add `{ id: 'world', label: 'World Clock' }` to `tabs` in `App.tsx`, rendering `{activeTab === 'world' && <WorldClockView/>}`.
 2. In `AlarmsView.tsx`, add a button to opt into background Service Worker push notifications on user interaction:
 
-```tsx
+```js
 // Inside AlarmsView.tsx header
-import { registerBackgroundPush } from '../utils/pushManager';
+import { registerBackgroundPush } from "../utils/pushManager";
 
-const [pushStatus, setPushStatus] = useState<string | null>(null);
+const [pushStatus, setPushStatus] = (useState < string) | (null > null);
 
 const handleEnablePush = async () => {
   const result = await registerBackgroundPush();
@@ -2218,20 +2251,23 @@ const handleEnablePush = async () => {
   type="button"
   onClick={handleEnablePush}
   style={{
-    minHeight: '48px',
-    padding: '0.55rem 1rem',
-    borderRadius: '10px',
-    border: '1px solid #2563eb',
-    backgroundColor: 'transparent',
-    color: '#2563eb',
+    minHeight: "48px",
+    padding: "0.55rem 1rem",
+    borderRadius: "10px",
+    border: "1px solid #2563eb",
+    backgroundColor: "transparent",
+    color: "#2563eb",
     fontWeight: 600,
-    cursor: 'pointer',
+    cursor: "pointer",
   }}
 >
   🔔 Enable Background Push Alarms
-</button>
-{pushStatus && <span style={{ fontSize: '0.82rem', opacity: 0.85 }}>{pushStatus}</span>}
-
+</button>;
+{
+  pushStatus && (
+    <span style={{ fontSize: "0.82rem", opacity: 0.85 }}>{pushStatus}</span>
+  );
+}
 ```
 
 Here are both production upgrades for the **Chronos Digital Clock & Time-Suite**:
@@ -2328,19 +2364,19 @@ model FocusSession {
 #### 2. `backend/prisma/seed.js`
 
 ```javascript
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
 async function main() {
   await prisma.sleepConfig.upsert({
-    where: { id: 'default' },
+    where: { id: "default" },
     update: {},
     create: {
-      id: 'default',
+      id: "default",
       enabled: true,
-      sleepStart: '22:30',
-      wakeTime: '06:30',
+      sleepStart: "22:30",
+      wakeTime: "06:30",
       muteNotifications: true,
     },
   });
@@ -2349,9 +2385,9 @@ async function main() {
   if (existingPresets === 0) {
     await prisma.timerPreset.createMany({
       data: [
-        { label: '25 Minute Pomodoro', durationSeconds: 1500 },
-        { label: '45 Minute Deep Work', durationSeconds: 2700 },
-        { label: '5 Minute Short Break', durationSeconds: 300 },
+        { label: "25 Minute Pomodoro", durationSeconds: 1500 },
+        { label: "45 Minute Deep Work", durationSeconds: 2700 },
+        { label: "5 Minute Short Break", durationSeconds: 300 },
       ],
     });
   }
@@ -2361,19 +2397,19 @@ async function main() {
     await prisma.alarmItem.createMany({
       data: [
         {
-          label: 'Morning Workout',
+          label: "Morning Workout",
           hour24: 6,
           minute: 30,
-          repeatMode: 'Weekdays',
+          repeatMode: "Weekdays",
           customDays: [1, 2, 3, 4, 5],
           snoozeMinutes: 9,
           enabled: true,
         },
         {
-          label: 'Weekend Long Run',
+          label: "Weekend Long Run",
           hour24: 7,
           minute: 15,
-          repeatMode: 'Weekends',
+          repeatMode: "Weekends",
           customDays: [0, 6],
           snoozeMinutes: 9,
           enabled: false,
@@ -2389,16 +2425,41 @@ async function main() {
     const dayMs = 86400 * 1000;
     await prisma.focusSession.createMany({
       data: [
-        { taskTag: 'React Architecture', presetLabel: '25 Minute Pomodoro', durationSeconds: 1500, completedAt: new Date(now - 4 * dayMs) },
-        { taskTag: 'System Design', presetLabel: '45 Minute Deep Work', durationSeconds: 2700, completedAt: new Date(now - 3 * dayMs) },
-        { taskTag: 'React Architecture', presetLabel: '25 Minute Pomodoro', durationSeconds: 1500, completedAt: new Date(now - 2 * dayMs) },
-        { taskTag: 'API & Database', presetLabel: '45 Minute Deep Work', durationSeconds: 2700, completedAt: new Date(now - 1 * dayMs) },
-        { taskTag: 'React Architecture', presetLabel: '25 Minute Pomodoro', durationSeconds: 1500, completedAt: new Date(now) },
+        {
+          taskTag: "React Architecture",
+          presetLabel: "25 Minute Pomodoro",
+          durationSeconds: 1500,
+          completedAt: new Date(now - 4 * dayMs),
+        },
+        {
+          taskTag: "System Design",
+          presetLabel: "45 Minute Deep Work",
+          durationSeconds: 2700,
+          completedAt: new Date(now - 3 * dayMs),
+        },
+        {
+          taskTag: "React Architecture",
+          presetLabel: "25 Minute Pomodoro",
+          durationSeconds: 1500,
+          completedAt: new Date(now - 2 * dayMs),
+        },
+        {
+          taskTag: "API & Database",
+          presetLabel: "45 Minute Deep Work",
+          durationSeconds: 2700,
+          completedAt: new Date(now - 1 * dayMs),
+        },
+        {
+          taskTag: "React Architecture",
+          presetLabel: "25 Minute Pomodoro",
+          durationSeconds: 1500,
+          completedAt: new Date(now),
+        },
       ],
     });
   }
 
-  console.log('Chronos PostgreSQL database seeded.');
+  console.log("Chronos PostgreSQL database seeded.");
 }
 
 main()
@@ -2407,7 +2468,6 @@ main()
     process.exit(1);
   })
   .finally(() => prisma.$disconnect());
-
 ```
 
 ---
@@ -2417,36 +2477,40 @@ main()
 Replaces all in-memory arrays and maps with Prisma queries, persisting alarms, presets, sleep schedules, Web Push subscriptions, and completed Pomodoro focus sessions.
 
 ```javascript
-import express from 'express';
-import cors from 'cors';
-import webpush from 'web-push';
-import { PrismaClient } from '@prisma/client';
+import express from "express";
+import cors from "cors";
+import webpush from "web-push";
+import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-const VAPID_PUBLIC_KEY = process.env.VAPID_PUBLIC_KEY || 'YOUR_PUBLIC_VAPID_KEY';
-const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY || 'YOUR_PRIVATE_VAPID_KEY';
+const VAPID_PUBLIC_KEY =
+  process.env.VAPID_PUBLIC_KEY || "YOUR_PUBLIC_VAPID_KEY";
+const VAPID_PRIVATE_KEY =
+  process.env.VAPID_PRIVATE_KEY || "YOUR_PRIVATE_VAPID_KEY";
 
 webpush.setVapidDetails(
-  'mailto:alerts@chronos-clock.local',
+  "mailto:alerts@chronos-clock.local",
   VAPID_PUBLIC_KEY,
-  VAPID_PRIVATE_KEY
+  VAPID_PRIVATE_KEY,
 );
 
 app.use(cors());
 app.use(express.json());
 
 // Bootstrap complete persisted state
-app.get('/api/clock/state', async (_req, res) => {
+app.get("/api/clock/state", async (_req, res) => {
   const [presets, alarms, sleepConfig, focusSessions] = await Promise.all([
-    prisma.timerPreset.findMany({ orderBy: { createdAt: 'asc' } }),
-    prisma.alarmItem.findMany({ orderBy: [{ hour24: 'asc' }, { minute: 'asc' }] }),
+    prisma.timerPreset.findMany({ orderBy: { createdAt: "asc" } }),
+    prisma.alarmItem.findMany({
+      orderBy: [{ hour24: "asc" }, { minute: "asc" }],
+    }),
     prisma.sleepConfig.upsert({
-      where: { id: 'default' },
+      where: { id: "default" },
       update: {},
-      create: { id: 'default' },
+      create: { id: "default" },
     }),
     prisma.focusSession.findMany({
       where: {
@@ -2454,7 +2518,7 @@ app.get('/api/clock/state', async (_req, res) => {
           gte: new Date(Date.now() - 14 * 86400 * 1000),
         },
       },
-      orderBy: { completedAt: 'desc' },
+      orderBy: { completedAt: "desc" },
     }),
   ]);
 
@@ -2468,10 +2532,12 @@ app.get('/api/clock/state', async (_req, res) => {
 });
 
 // --- PRESET TIMERS ---
-app.post('/api/presets', async (req, res) => {
+app.post("/api/presets", async (req, res) => {
   const { label, durationSeconds } = req.body;
   if (!label?.trim() || Number(durationSeconds) <= 0) {
-    return res.status(400).json({ message: 'Valid label and positive duration required.' });
+    return res
+      .status(400)
+      .json({ message: "Valid label and positive duration required." });
   }
   const created = await prisma.timerPreset.create({
     data: { label: label.trim(), durationSeconds: Number(durationSeconds) },
@@ -2479,21 +2545,21 @@ app.post('/api/presets', async (req, res) => {
   res.status(201).json(created);
 });
 
-app.delete('/api/presets/:id', async (req, res) => {
+app.delete("/api/presets/:id", async (req, res) => {
   await prisma.timerPreset.delete({ where: { id: req.params.id } });
   res.json({ id: req.params.id });
 });
 
 // --- POMODORO FOCUS SESSIONS & ANALYTICS ---
-app.post('/api/focus-sessions', async (req, res) => {
+app.post("/api/focus-sessions", async (req, res) => {
   const { taskTag, presetLabel, durationSeconds } = req.body;
   if (Number(durationSeconds) <= 0) {
-    return res.status(400).json({ message: 'Duration must be positive.' });
+    return res.status(400).json({ message: "Duration must be positive." });
   }
   const session = await prisma.focusSession.create({
     data: {
-      taskTag: (taskTag || 'General Focus').trim(),
-      presetLabel: (presetLabel || 'Custom Timer').trim(),
+      taskTag: (taskTag || "General Focus").trim(),
+      presetLabel: (presetLabel || "Custom Timer").trim(),
       durationSeconds: Number(durationSeconds),
     },
   });
@@ -2501,15 +2567,18 @@ app.post('/api/focus-sessions', async (req, res) => {
 });
 
 // --- ALARMS ---
-app.post('/api/alarms', async (req, res) => {
-  const { label, hour24, minute, repeatMode, customDays, snoozeMinutes } = req.body;
+app.post("/api/alarms", async (req, res) => {
+  const { label, hour24, minute, repeatMode, customDays, snoozeMinutes } =
+    req.body;
   const created = await prisma.alarmItem.create({
     data: {
-      label: (label || 'Alarm').trim(),
+      label: (label || "Alarm").trim(),
       hour24: Number(hour24),
       minute: Number(minute),
-      repeatMode: repeatMode || 'Daily',
-      customDays: Array.isArray(customDays) ? customDays : [0, 1, 2, 3, 4, 5, 6],
+      repeatMode: repeatMode || "Daily",
+      customDays: Array.isArray(customDays)
+        ? customDays
+        : [0, 1, 2, 3, 4, 5, 6],
       snoozeMinutes: Number(snoozeMinutes) || 9,
       enabled: true,
     },
@@ -2517,7 +2586,7 @@ app.post('/api/alarms', async (req, res) => {
   res.status(201).json(created);
 });
 
-app.put('/api/alarms/:id', async (req, res) => {
+app.put("/api/alarms/:id", async (req, res) => {
   const { id: _ignore, createdAt: _c, updatedAt: _u, ...updates } = req.body;
   const updated = await prisma.alarmItem.update({
     where: { id: req.params.id },
@@ -2526,31 +2595,33 @@ app.put('/api/alarms/:id', async (req, res) => {
   res.json(updated);
 });
 
-app.delete('/api/alarms/:id', async (req, res) => {
+app.delete("/api/alarms/:id", async (req, res) => {
   await prisma.alarmItem.delete({ where: { id: req.params.id } });
   res.json({ id: req.params.id });
 });
 
 // --- SLEEP CONFIG ---
-app.put('/api/sleep', async (req, res) => {
+app.put("/api/sleep", async (req, res) => {
   const { id: _ignore, updatedAt: _u, ...updates } = req.body;
   const updated = await prisma.sleepConfig.upsert({
-    where: { id: 'default' },
+    where: { id: "default" },
     update: updates,
-    create: { id: 'default', ...updates },
+    create: { id: "default", ...updates },
   });
   res.json(updated);
 });
 
 // --- WEB PUSH SUBSCRIPTIONS & BACKGROUND ALARM DISPATCH ---
-app.get('/api/push/vapid-public-key', (_req, res) => {
+app.get("/api/push/vapid-public-key", (_req, res) => {
   res.json({ publicKey: VAPID_PUBLIC_KEY });
 });
 
-app.post('/api/push/subscribe', async (req, res) => {
+app.post("/api/push/subscribe", async (req, res) => {
   const { endpoint, keys } = req.body || {};
   if (!endpoint || !keys?.p256dh || !keys?.auth) {
-    return res.status(400).json({ message: 'Invalid PushSubscription payload' });
+    return res
+      .status(400)
+      .json({ message: "Invalid PushSubscription payload" });
   }
 
   await prisma.pushSubscription.upsert({
@@ -2562,9 +2633,11 @@ app.post('/api/push/subscribe', async (req, res) => {
   res.status(201).json({ subscribed: true });
 });
 
-app.post('/api/alarms/:id/snooze', async (req, res) => {
-  const alarm = await prisma.alarmItem.findUnique({ where: { id: req.params.id } });
-  if (!alarm) return res.status(404).json({ message: 'Alarm not found' });
+app.post("/api/alarms/:id/snooze", async (req, res) => {
+  const alarm = await prisma.alarmItem.findUnique({
+    where: { id: req.params.id },
+  });
+  if (!alarm) return res.status(404).json({ message: "Alarm not found" });
 
   const delayMs = (alarm.snoozeMinutes || 9) * 60 * 1000;
   setTimeout(() => {
@@ -2592,18 +2665,20 @@ async function broadcastPushNotification(payloadObj) {
           keys: { p256dh: sub.p256dh, auth: sub.auth },
         },
         payload,
-        { TTL: 300, urgency: 'high' }
+        { TTL: 300, urgency: "high" },
       );
     } catch (err) {
       if (err.statusCode === 404 || err.statusCode === 410) {
-        await prisma.pushSubscription.delete({ where: { id: sub.id } }).catch(() => {});
+        await prisma.pushSubscription
+          .delete({ where: { id: sub.id } })
+          .catch(() => {});
       }
     }
   }
 }
 
 // Background PostgreSQL Alarm Evaluator (runs every 1s even when all browser tabs are closed)
-let lastServerMinuteKey = '';
+let lastServerMinuteKey = "";
 setInterval(async () => {
   const now = new Date();
   if (now.getSeconds() !== 0) return;
@@ -2622,7 +2697,7 @@ setInterval(async () => {
 
     const dueAlarms = candidates.filter((a) => a.customDays.includes(day));
     for (const alarm of dueAlarms) {
-      const timeLabel = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      const timeLabel = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
       await broadcastPushNotification({
         title: `⏰ ${alarm.label}`,
         body: `Scheduled wake-up alarm (${timeLabel})`,
@@ -2630,7 +2705,7 @@ setInterval(async () => {
         tag: `alarm-${alarm.id}`,
       });
 
-      if (alarm.repeatMode === 'Once') {
+      if (alarm.repeatMode === "Once") {
         await prisma.alarmItem.update({
           where: { id: alarm.id },
           data: { enabled: false },
@@ -2638,12 +2713,13 @@ setInterval(async () => {
       }
     }
   } catch (err) {
-    console.error('Alarm scheduler tick error:', err.message);
+    console.error("Alarm scheduler tick error:", err.message);
   }
 }, 1000);
 
-app.listen(PORT, () => console.log(`Chronos PostgreSQL API listening on http://localhost:${PORT}`));
-
+app.listen(PORT, () =>
+  console.log(`Chronos PostgreSQL API listening on http://localhost:${PORT}`),
+);
 ```
 
 ---
@@ -2660,7 +2736,6 @@ export interface FocusSession {
   durationSeconds: number;
   completedAt: string;
 }
-
 ```
 
 Add `focusSessions: FocusSession[]` and the `logFocusSession` async thunk to `frontend/src/store/clockSlice.ts`:
@@ -2668,16 +2743,20 @@ Add `focusSessions: FocusSession[]` and the `logFocusSession` async thunk to `fr
 ```typescript
 // Inside frontend/src/store/clockSlice.ts
 export const logFocusSession = createAsyncThunk(
-  'clock/logFocusSession',
-  async (payload: { taskTag: string; presetLabel: string; durationSeconds: number }) => {
-    const res = await fetch('http://localhost:5000/api/focus-sessions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+  "clock/logFocusSession",
+  async (payload: {
+    taskTag: string;
+    presetLabel: string;
+    durationSeconds: number;
+  }) => {
+    const res = await fetch("http://localhost:5000/api/focus-sessions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    if (!res.ok) throw new Error('Offline fallback');
+    if (!res.ok) throw new Error("Offline fallback");
     return (await res.json()) as FocusSession;
-  }
+  },
 );
 
 // In extraReducers:
@@ -2697,7 +2776,6 @@ builder
       completedAt: new Date().toISOString(),
     });
   });
-
 ```
 
 ---
@@ -2706,7 +2784,7 @@ builder
 
 Replaces `frontend/src/components/TimerView.tsx`. Users can select or type a **Task Tag** before starting any Pomodoro or countdown timer; when the countdown reaches `00:00:00`, it automatically logs the completed session to PostgreSQL and updates the **Daily & Weekly Focus Bar Chart** and **Tag Breakdown**.
 
-```tsx
+```js
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '../store/store';
@@ -3197,7 +3275,7 @@ Add this route to `backend/server.js` to export focus logs as a properly escaped
 ```javascript
 // Helper to safely escape CSV fields per RFC 4180
 const escapeCsvField = (value) => {
-  const str = String(value ?? '');
+  const str = String(value ?? "");
   if (/[",\r\n]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
   }
@@ -3205,28 +3283,28 @@ const escapeCsvField = (value) => {
 };
 
 // GET /api/focus-sessions/export.csv?days=30
-app.get('/api/focus-sessions/export.csv', async (req, res) => {
+app.get("/api/focus-sessions/export.csv", async (req, res) => {
   const days = Math.min(365, Math.max(1, Number(req.query.days) || 30));
   const since = new Date(Date.now() - days * 86400 * 1000);
 
   const sessions = await prisma.focusSession.findMany({
     where: { completedAt: { gte: since } },
-    orderBy: { completedAt: 'desc' },
+    orderBy: { completedAt: "desc" },
   });
 
   const headers = [
-    'Session ID',
-    'Date (UTC)',
-    'Time (UTC)',
-    'Task Tag',
-    'Preset Label',
-    'Duration (Minutes)',
-    'Duration (Seconds)',
+    "Session ID",
+    "Date (UTC)",
+    "Time (UTC)",
+    "Task Tag",
+    "Preset Label",
+    "Duration (Minutes)",
+    "Duration (Seconds)",
   ];
 
   const rows = sessions.map((s) => {
     const iso = s.completedAt.toISOString();
-    const [datePart, timePartWithMs] = iso.split('T');
+    const [datePart, timePartWithMs] = iso.split("T");
     const timePart = timePartWithMs.slice(0, 8);
     const durationMins = (s.durationSeconds / 60).toFixed(1);
 
@@ -3240,21 +3318,20 @@ app.get('/api/focus-sessions/export.csv', async (req, res) => {
       s.durationSeconds,
     ]
       .map(escapeCsvField)
-      .join(',');
+      .join(",");
   });
 
   // Prepend UTF-8 BOM (\uFEFF) so spreadsheet apps preserve Unicode characters
-  const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
+  const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\r\n");
   const fileStamp = new Date().toISOString().slice(0, 10);
 
-  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader("Content-Type", "text/csv; charset=utf-8");
   res.setHeader(
-    'Content-Disposition',
-    `attachment; filename="chronos_focus_analytics_${fileStamp}.csv"`
+    "Content-Disposition",
+    `attachment; filename="chronos_focus_analytics_${fileStamp}.csv"`,
   );
   res.send(csvContent);
 });
-
 ```
 
 #### 2. Updated Alarm Creation & Snooze-Limit Enforcement (`backend/server.js`)
@@ -3266,7 +3343,7 @@ Update `POST /api/alarms` to save `maxSnoozes`, and update `POST /api/alarms/:id
 const activeSnoozeCounts = new Map(); // alarmId -> count
 
 // Updated POST /api/alarms
-app.post('/api/alarms', async (req, res) => {
+app.post("/api/alarms", async (req, res) => {
   const {
     label,
     hour24,
@@ -3278,15 +3355,19 @@ app.post('/api/alarms', async (req, res) => {
   } = req.body;
 
   const parsedMaxSnoozes =
-    maxSnoozes !== undefined ? Math.min(10, Math.max(0, Number(maxSnoozes))) : 3;
+    maxSnoozes !== undefined
+      ? Math.min(10, Math.max(0, Number(maxSnoozes)))
+      : 3;
 
   const created = await prisma.alarmItem.create({
     data: {
-      label: (label || 'Alarm').trim(),
+      label: (label || "Alarm").trim(),
       hour24: Number(hour24),
       minute: Number(minute),
-      repeatMode: repeatMode || 'Daily',
-      customDays: Array.isArray(customDays) ? customDays : [0, 1, 2, 3, 4, 5, 6],
+      repeatMode: repeatMode || "Daily",
+      customDays: Array.isArray(customDays)
+        ? customDays
+        : [0, 1, 2, 3, 4, 5, 6],
       snoozeMinutes: Math.min(30, Math.max(1, Number(snoozeMinutes) || 9)),
       maxSnoozes: parsedMaxSnoozes,
       enabled: true,
@@ -3296,9 +3377,11 @@ app.post('/api/alarms', async (req, res) => {
 });
 
 // Updated POST /api/alarms/:id/snooze (Enforces maxSnoozes cap)
-app.post('/api/alarms/:id/snooze', async (req, res) => {
-  const alarm = await prisma.alarmItem.findUnique({ where: { id: req.params.id } });
-  if (!alarm) return res.status(404).json({ message: 'Alarm not found' });
+app.post("/api/alarms/:id/snooze", async (req, res) => {
+  const alarm = await prisma.alarmItem.findUnique({
+    where: { id: req.params.id },
+  });
+  if (!alarm) return res.status(404).json({ message: "Alarm not found" });
 
   const currentCount = activeSnoozeCounts.get(alarm.id) || 0;
   if (currentCount >= alarm.maxSnoozes) {
@@ -3320,7 +3403,7 @@ app.post('/api/alarms/:id/snooze', async (req, res) => {
       body:
         remainingSnoozes > 0
           ? `Snooze finished. ${remainingSnoozes} snooze(s) remaining.`
-          : 'Final snooze finished — no snoozes remaining!',
+          : "Final snooze finished — no snoozes remaining!",
       alarmId: alarm.id,
       tag: `alarm-${alarm.id}`,
       canSnooze: remainingSnoozes > 0,
@@ -3335,11 +3418,10 @@ app.post('/api/alarms/:id/snooze', async (req, res) => {
 });
 
 // Reset server-side snooze counter when user explicitly dismisses an alarm
-app.post('/api/alarms/:id/dismiss', (req, res) => {
+app.post("/api/alarms/:id/dismiss", (req, res) => {
   activeSnoozeCounts.delete(req.params.id);
   res.json({ dismissed: true });
 });
-
 ```
 
 ---
@@ -3349,30 +3431,29 @@ app.post('/api/alarms/:id/dismiss', (req, res) => {
 Update the `push` listener in `frontend/public/sw.js` so that when `data.canSnooze === false` (final snooze used), the notification omits the Snooze button and forces dismissal:
 
 ```javascript
-self.addEventListener('push', (event) => {
+self.addEventListener("push", (event) => {
   const data = event.data ? event.data.json() : {};
   const canSnooze = data.canSnooze !== false;
 
   const actions = canSnooze
     ? [
-        { action: 'snooze', title: '💤 Snooze' },
-        { action: 'dismiss', title: '✕ Dismiss' },
+        { action: "snooze", title: "💤 Snooze" },
+        { action: "dismiss", title: "✕ Dismiss" },
       ]
-    : [{ action: 'dismiss', title: '✕ Dismiss (Max Snoozes Reached)' }];
+    : [{ action: "dismiss", title: "✕ Dismiss (Max Snoozes Reached)" }];
 
   event.waitUntil(
-    self.registration.showNotification(data.title || '⏰ Chronos Alarm', {
-      body: data.body || 'Your scheduled alarm is ringing.',
-      tag: data.tag || 'chronos-alarm',
+    self.registration.showNotification(data.title || "⏰ Chronos Alarm", {
+      body: data.body || "Your scheduled alarm is ringing.",
+      tag: data.tag || "chronos-alarm",
       renotify: true,
       requireInteraction: true,
       vibrate: [300, 150, 300, 150, 400],
-      data: { alarmId: data.alarmId, url: '/' },
+      data: { alarmId: data.alarmId, url: "/" },
       actions,
-    })
+    }),
   );
 });
-
 ```
 
 ---
@@ -3393,7 +3474,6 @@ export interface AlarmItem {
   maxSnoozes: number;
   enabled: boolean;
 }
-
 ```
 
 #### 2. Update Snooze Tracking in `frontend/src/store/clockSlice.ts`
@@ -3452,7 +3532,7 @@ And in `App.tsx`, when `snoozedTarget` fires, forward `snoozeCount: snoozedTarge
 
 Add the export range selector (`7`, `30`, `90` days) and download button inside the **Focus Time Analytics** header:
 
-```tsx
+```js
 // Add state inside TimerView.tsx
 const [exportDays, setExportDays] = useState(30);
 const [exportingCsv, setExportingCsv] = useState(false);
@@ -3460,12 +3540,14 @@ const [exportingCsv, setExportingCsv] = useState(false);
 const handleExportCsv = async () => {
   setExportingCsv(true);
   try {
-    const res = await fetch(`http://localhost:5000/api/focus-sessions/export.csv?days=${exportDays}`);
-    if (!res.ok) throw new Error('CSV export failed');
+    const res = await fetch(
+      `http://localhost:5000/api/focus-sessions/export.csv?days=${exportDays}`,
+    );
+    if (!res.ok) throw new Error("CSV export failed");
 
     const blob = await res.blob();
     const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
+    const link = document.createElement("a");
     link.href = url;
     link.download = `chronos_focus_analytics_${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(link);
@@ -3478,16 +3560,23 @@ const handleExportCsv = async () => {
 };
 
 // Render inside the Focus Time Analytics header:
-<div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+<div
+  style={{
+    display: "flex",
+    gap: "0.5rem",
+    alignItems: "center",
+    flexWrap: "wrap",
+  }}
+>
   <select
     aria-label="CSV export date range"
     value={exportDays}
     onChange={(e) => setExportDays(Number(e.target.value))}
     style={{
-      minHeight: '48px',
-      padding: '0.45rem 0.7rem',
-      borderRadius: '8px',
-      border: '1px solid rgba(148,163,184,0.4)',
+      minHeight: "48px",
+      padding: "0.45rem 0.7rem",
+      borderRadius: "8px",
+      border: "1px solid rgba(148,163,184,0.4)",
     }}
   >
     <option value={7}>Last 7 Days</option>
@@ -3500,34 +3589,45 @@ const handleExportCsv = async () => {
     disabled={exportingCsv}
     onClick={handleExportCsv}
     style={{
-      minHeight: '48px',
-      padding: '0.5rem 1rem',
-      borderRadius: '10px',
-      border: '1px solid #2563eb',
-      backgroundColor: 'transparent',
-      color: '#2563eb',
+      minHeight: "48px",
+      padding: "0.5rem 1rem",
+      borderRadius: "10px",
+      border: "1px solid #2563eb",
+      backgroundColor: "transparent",
+      color: "#2563eb",
       fontWeight: 600,
-      cursor: exportingCsv ? 'wait' : 'pointer',
+      cursor: exportingCsv ? "wait" : "pointer",
     }}
   >
-    {exportingCsv ? 'Exporting...' : '⬇ Export CSV'}
+    {exportingCsv ? "Exporting..." : "⬇ Export CSV"}
   </button>
-</div>
-
+</div>;
 ```
 
 #### 2. Max Snooze Limit Input in `frontend/src/components/AlarmsView.tsx`
 
 Add `maxSnoozes` state (`const [maxSnoozes, setMaxSnoozes] = useState(3);`), pass it to `createAlarm(...)`, and include the control next to `Snooze (min)`:
 
-```tsx
-<label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem' }}>
+```js
+<label
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "0.4rem",
+    fontSize: "0.85rem",
+  }}
+>
   Max Snoozes:
   <select
     aria-label="Maximum snooze count"
     value={maxSnoozes}
     onChange={(e) => setMaxSnoozes(Number(e.target.value))}
-    style={{ minHeight: '48px', padding: '0.4rem 0.6rem', borderRadius: '8px', border: '1px solid #94a3b8' }}
+    style={{
+      minHeight: "48px",
+      padding: "0.4rem 0.6rem",
+      borderRadius: "8px",
+      border: "1px solid #94a3b8",
+    }}
   >
     <option value={0}>0 (No Snooze)</option>
     <option value={1}>1 Snooze</option>
@@ -3536,7 +3636,6 @@ Add `maxSnoozes` state (`const [maxSnoozes, setMaxSnoozes] = useState(3);`), pas
     <option value={5}>5 Snoozes</option>
   </select>
 </label>
-
 ```
 
 In the saved alarms list item subtitle, display:
@@ -3546,7 +3645,7 @@ In the saved alarms list item subtitle, display:
 
 Displays remaining snooze budget (`Snooze (9 min) • 2 left`) and disables snoozing once the limit is reached:
 
-```tsx
+```js
 import React from 'react';
 import { AlarmItem } from '../types';
 

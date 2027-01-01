@@ -43,7 +43,7 @@ settings.js
 
 ## React.lazy()
 
-```jsx
+```js
 import React, { Suspense, lazy } from "react";
 
 const Dashboard = lazy(() => import("./Dashboard"));
@@ -63,7 +63,7 @@ Bundle loads only when required.
 
 ## Route Based Splitting
 
-```jsx
+```js
 const Home = lazy(() => import("./pages/Home"));
 
 const Products = lazy(() => import("./pages/Products"));
@@ -92,4 +92,3 @@ const module = await import("./utils");
 ```
 
 ---
-

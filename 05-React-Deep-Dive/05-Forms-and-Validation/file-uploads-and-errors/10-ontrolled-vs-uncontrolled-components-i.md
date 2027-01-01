@@ -1,7 +1,7 @@
 In React forms, the primary difference between **controlled** and **uncontrolled** components comes down to **who owns and manages the source of truth for the input's value**:
 
-* **Controlled Components:** The **React component state** is the single source of truth.
-* **Uncontrolled Components:** The **DOM itself** is the single source of truth.
+- **Controlled Components:** The **React component state** is the single source of truth.
+- **Uncontrolled Components:** The **DOM itself** is the single source of truth.
 
 ---
 
@@ -11,13 +11,13 @@ In a controlled component, the input’s value is bound directly to a React stat
 
 ### Key Characteristics
 
-* **Predictable & Reactive:** React knows the exact value of the input at all times.
-* **Instant Validation:** Easy to validate input on every keystroke, disable submit buttons conditionally, or format input strings dynamically.
-* **More Code:** Requires state declarations and change handlers for each field.
+- **Predictable & Reactive:** React knows the exact value of the input at all times.
+- **Instant Validation:** Easy to validate input on every keystroke, disable submit buttons conditionally, or format input strings dynamically.
+- **More Code:** Requires state declarations and change handlers for each field.
 
 ### Code Example (Controlled Form)
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 export function ControlledForm() {
@@ -73,13 +73,13 @@ In an uncontrolled component, the DOM maintains the input value internally. Inst
 
 ### Key Characteristics
 
-* **Zero Re-renders on Typing:** Typing into the field does **not** trigger React component re-renders.
-* **Less Code:** Cleaner setup for simple forms that only need values at submission time.
-* **Integration Friendly:** Easy to integrate with non-React legacy DOM libraries or file inputs (`<input type="file" />`).
+- **Zero Re-renders on Typing:** Typing into the field does **not** trigger React component re-renders.
+- **Less Code:** Cleaner setup for simple forms that only need values at submission time.
+- **Integration Friendly:** Easy to integrate with non-React legacy DOM libraries or file inputs (`<input type="file" />`).
 
 ### Code Example (Uncontrolled Form)
 
-```tsx
+```js
 import React, { useRef } from 'react';
 
 export function UncontrolledForm() {
@@ -134,13 +134,13 @@ export function UncontrolledForm() {
 
 1. **Use Controlled Components when:**
 
-* You need instant field validation as the user types.
-* You need custom input masking or formatting (e.g., phone numbers or dates).
-* Form fields dynamically change based on inputs in other fields.
-* You are building a complex interactive form with library integrations like **React Hook Form** or **Formik**.
+- You need instant field validation as the user types.
+- You need custom input masking or formatting (e.g., phone numbers or dates).
+- Form fields dynamically change based on inputs in other fields.
+- You are building a complex interactive form with library integrations like **React Hook Form** or **Formik**.
 
 1. **Use Uncontrolled Components when:**
 
-* You have a basic form that only needs data upon submission (e.g., a simple login or feedback modal).
-* You are working with file upload inputs (`<input type="file" />`).
-* You want to maximize performance in giant forms by avoiding re-renders on keystrokes.
+- You have a basic form that only needs data upon submission (e.g., a simple login or feedback modal).
+- You are working with file upload inputs (`<input type="file" />`).
+- You want to maximize performance in giant forms by avoiding re-renders on keystrokes.

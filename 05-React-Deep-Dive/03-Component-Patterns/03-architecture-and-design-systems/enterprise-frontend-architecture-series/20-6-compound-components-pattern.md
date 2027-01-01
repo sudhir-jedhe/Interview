@@ -17,25 +17,17 @@ Common examples:
 
 Desired API:
 
-```jsx
+```js
 <Tabs defaultValue="profile">
   <Tabs.List>
-    <Tabs.Trigger value="profile">
-      Profile
-    </Tabs.Trigger>
+    <Tabs.Trigger value="profile">Profile</Tabs.Trigger>
 
-    <Tabs.Trigger value="settings">
-      Settings
-    </Tabs.Trigger>
+    <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
   </Tabs.List>
 
-  <Tabs.Content value="profile">
-    Profile Information
-  </Tabs.Content>
+  <Tabs.Content value="profile">Profile Information</Tabs.Content>
 
-  <Tabs.Content value="settings">
-    Account Settings
-  </Tabs.Content>
+  <Tabs.Content value="settings">Account Settings</Tabs.Content>
 </Tabs>
 ```
 
@@ -43,12 +35,8 @@ The parent manages the selected tab. Child components consume that state.
 
 ### **Implementation**
 
-```jsx
-import {
-  createContext,
-  useContext,
-  useState
-} from "react";
+```js
+import { createContext, useContext, useState } from "react";
 
 const TabsContext = createContext(null);
 
@@ -56,9 +44,7 @@ function useTabsContext() {
   const context = useContext(TabsContext);
 
   if (!context) {
-    throw new Error(
-      "Tabs components must be used inside Tabs"
-    );
+    throw new Error("Tabs components must be used inside Tabs");
   }
 
   return context;
@@ -71,7 +57,7 @@ function Tabs({ defaultValue, children }) {
     <TabsContext.Provider
       value={{
         activeTab,
-        setActiveTab
+        setActiveTab,
       }}
     >
       <div>{children}</div>
@@ -104,11 +90,7 @@ function Content({ value, children }) {
     return null;
   }
 
-  return (
-    <div role="tabpanel">
-      {children}
-    </div>
-  );
+  return <div role="tabpanel">{children}</div>;
 }
 
 Tabs.List = List;
@@ -120,18 +102,14 @@ export default Tabs;
 
 ### **Usage**
 
-```jsx
+```js
 function AccountSettings() {
   return (
     <Tabs defaultValue="profile">
       <Tabs.List>
-        <Tabs.Trigger value="profile">
-          Profile
-        </Tabs.Trigger>
+        <Tabs.Trigger value="profile">Profile</Tabs.Trigger>
 
-        <Tabs.Trigger value="security">
-          Security
-        </Tabs.Trigger>
+        <Tabs.Trigger value="security">Security</Tabs.Trigger>
       </Tabs.List>
 
       <Tabs.Content value="profile">
@@ -163,4 +141,3 @@ function AccountSettings() {
 - Child components must be used in the expected parent context.
 
 **Production note:** The example demonstrates the pattern, not a complete accessible tabs implementation. A production tabs component should support keyboard navigation, focus management, correct ARIA relationships, and controlled/uncontrolled modes.
-

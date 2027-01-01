@@ -10,7 +10,7 @@ Form errors must be:
 
 Example:
 
-```jsx
+```js
 <input id="email" aria-invalid={hasError} aria-describedby={"email-error"} />;
 
 {
@@ -25,4 +25,3 @@ Example:
 Now screen readers announce the error automatically.
 
 ---
-

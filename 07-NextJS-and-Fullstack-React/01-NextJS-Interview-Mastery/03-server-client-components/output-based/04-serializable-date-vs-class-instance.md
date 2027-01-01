@@ -1,6 +1,6 @@
 # Output: Which Prop Breaks?
 
-```tsx
+```js
 // app/page.tsx — Server Component
 import { OrderSummary } from './OrderSummary'
 
@@ -22,7 +22,7 @@ export default async function Page() {
 }
 ```
 
-```tsx
+```js
 // app/OrderSummary.tsx
 'use client'
 

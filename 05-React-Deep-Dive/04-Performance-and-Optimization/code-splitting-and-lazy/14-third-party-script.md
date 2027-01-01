@@ -32,7 +32,7 @@ In React, this can be done using dynamic imports (`React.lazy` or `import()`).
 **Example with React.lazy**:
 For a third-party component or script that should only be loaded when a specific part of the page is rendered:
 
-```jsx
+```js
 import React, { Suspense } from "react";
 
 // Lazy load a third-party component
@@ -52,7 +52,7 @@ function App() {
 
 **Example with `useEffect` to lazy-load a script**:
 
-```jsx
+```js
 import React, { useEffect } from "react";
 
 const ThirdPartyScript = () => {
@@ -115,7 +115,7 @@ You can wait for user interaction (such as clicking a button or scrolling to a c
 
 **Example of on-demand loading**:
 
-```jsx
+```js
 import React, { useState } from "react";
 
 const ThirdPartyScriptOnClick = () => {

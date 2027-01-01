@@ -6,7 +6,7 @@ The naive approach — making the whole modal, including the data-fetching conte
 
 **Approach:** Use the "pass Server Components as children" composition pattern. The modal shell (open/close state, keyboard handling, backdrop click) is a Client Component, but the actual product detail content inside it is rendered by a Server Component and passed in as `children` — no API route needed, and no client-side fetch/loading state for the content itself.
 
-```tsx
+```js
 // app/products/[id]/@modal/QuickViewModal.tsx — Client Component: shell only
 'use client'
 import { useEffect } from 'react'
@@ -33,7 +33,7 @@ export function QuickViewModal({ children }: { children: React.ReactNode }) {
 }
 ```
 
-```tsx
+```js
 // app/products/[id]/@modal/(.)quick-view/page.tsx — Server Component: content
 import { QuickViewModal } from '../QuickViewModal'
 import { getProduct, getReviews, getRelated } from '@/lib/products'

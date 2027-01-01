@@ -71,7 +71,7 @@ Important: `enabled` is the master switch. A feature is not available if it is f
 
 Create `App.jsx`.
 
-```jsx
+```js
 import React, {
   createContext,
   useCallback,
@@ -588,7 +588,7 @@ function CheckoutPage() {
 
 Provider:
 
-```jsx
+```js
 function FeatureProvider({ config, userId, children }) {
   const isEnabled = (flagName) => {
     const flag = config.flags[flagName];
@@ -1452,7 +1452,7 @@ Dashboard requirements:
 
 Create `FeatureFlagDashboard.jsx`.
 
-```jsx
+```js
 import React, { useState } from "react";
 import featureFlagClient from "../sdk/FeatureFlagClient";
 

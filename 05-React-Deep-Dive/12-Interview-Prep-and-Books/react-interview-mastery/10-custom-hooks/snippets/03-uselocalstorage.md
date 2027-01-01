@@ -1,6 +1,6 @@
 # Snippet: useLocalStorage — State Persisted Across Page Reloads
 
-```jsx
+```js
 function useLocalStorage(key, initialValue) {
   const [value, setValue] = useState(() => {
     const stored = window.localStorage.getItem(key);
@@ -13,9 +13,9 @@ function useLocalStorage(key, initialValue) {
 }
 
 function ThemeToggle() {
-  const [theme, setTheme] = useLocalStorage('theme', 'light');
+  const [theme, setTheme] = useLocalStorage("theme", "light");
   return (
-    <button onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}>
+    <button onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}>
       {theme}
     </button>
   );

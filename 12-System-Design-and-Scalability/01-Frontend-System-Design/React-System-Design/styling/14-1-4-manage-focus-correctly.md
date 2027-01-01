@@ -10,7 +10,7 @@ When a modal opens:
 - Lock focus inside modal
 - Return focus when closed
 
-```jsx
+```js
 useEffect(() => {
   triggerRef.current?.focus();
 
@@ -27,4 +27,3 @@ Focus trap libraries:
 Used in modals, drawers, popovers.
 
 ---
-

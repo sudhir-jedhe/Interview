@@ -44,7 +44,7 @@ const schema = [
 
 ### Renderer
 
-```jsx
+```js
 function GenericForm({ schema }) {
   const { values } = useForm();
 
@@ -176,7 +176,7 @@ const schema = Yup.object({
 
 Show global backend errors.
 
-```jsx
+```js
 setFieldError("email", serverError);
 ```
 

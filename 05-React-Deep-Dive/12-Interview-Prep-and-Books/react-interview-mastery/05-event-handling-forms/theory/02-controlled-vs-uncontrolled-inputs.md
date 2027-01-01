@@ -2,16 +2,16 @@
 
 A **controlled** input's value is driven entirely by React state — the DOM element's `value` always mirrors state, and every keystroke goes through `onChange` to update that state:
 
-```jsx
+```js
 function ControlledInput() {
-  const [value, setValue] = React.useState('');
-  return <input value={value} onChange={e => setValue(e.target.value)} />;
+  const [value, setValue] = React.useState("");
+  return <input value={value} onChange={(e) => setValue(e.target.value)} />;
 }
 ```
 
 An **uncontrolled** input manages its own value internally in the DOM; React only reads it on demand, typically via a `ref`:
 
-```jsx
+```js
 function UncontrolledInput() {
   const inputRef = React.useRef(null);
   function handleSubmit(e) {

@@ -252,7 +252,7 @@ Final result:
 
 # React / Next.js Best Practice
 
-```jsx
+```js
 import Image from "next/image";
 
 /hero.webp
@@ -288,7 +288,7 @@ Traditional formats like JPEG and PNG are bloated compared to modern codecs.
 | **AVIF** | Photos, heroes, complex graphics          | **50%–70% smaller**                           |
 | **WebP** | General site imagery (universal fallback) | **25%–35% smaller**                           |
 | **SVG**  | Logos, icons, UI elements                 | Vector (resolution independent)               |
-| **PNG**  | Sharp text screenshots, line art          | *Use only when AVIF/WebP lossy distorts text* |
+| **PNG**  | Sharp text screenshots, line art          | _Use only when AVIF/WebP lossy distorts text_ |
 
 To serve next-gen formats while supporting legacy browsers, use the `<picture>` tag:
 
@@ -361,7 +361,7 @@ Not all images should be loaded the same way.
 <img src="hero.webp" loading="eager" fetchpriority="high" alt="Hero" />
 ```
 
-*Never* lazy-load your main hero image. It delays initial page rendering and degrades Core Web Vitals. 2. **Below the Fold:**
+_Never_ lazy-load your main hero image. It delays initial page rendering and degrades Core Web Vitals. 2. **Below the Fold:**
 
 ```html
 <img src="article-1.webp" loading="lazy" alt="Article graphic" />
@@ -557,7 +557,7 @@ https://yourdomain.com/cdn-cgi/image/OPTIONS/path/to/original-image.jpg
 
 To set up dynamic image transformation on AWS, you use **Amazon CloudFront** as the CDN, an **S3 bucket** as the source, and a serverless worker to handle on-demand processing.
 
-AWS provides an officially supported architecture called **Dynamic Image Transformation for Amazon CloudFront** (formerly known as *Serverless Image Handler*).
+AWS provides an officially supported architecture called **Dynamic Image Transformation for Amazon CloudFront** (formerly known as _Serverless Image Handler_).
 
 ```text
 [ Client Request ]
@@ -636,7 +636,7 @@ const imageUrl = `https://d1234.cloudfront.net/${encodedRequest}`;
 
 You've put together a super clean, concise summary of image performance fundamentals! Covering everything from resizing and codec selection down to GIF-to-video conversion and metadata stripping gives a complete picture of the optimization landscape.
 
-Looking at your notes, **Section 5** seems to have slipped out during editing (jumping straight from *4. Responsive Images* to *6. Remove Metadata*). It looks like Section 5 was meant to cover **Lazy Loading vs. Eager Loading**.
+Looking at your notes, **Section 5** seems to have slipped out during editing (jumping straight from _4. Responsive Images_ to _6. Remove Metadata_). It looks like Section 5 was meant to cover **Lazy Loading vs. Eager Loading**.
 
 Here is how you can seamlessly plug that missing piece back into your guide:
 
@@ -698,7 +698,7 @@ Benefits:
 
 Notice how `next/image` handles this under the hood—it automatically sets `loading="lazy"` by default for all images unless you explicitly add the `priority` prop:
 
-```jsx
+```js
 // Above the fold (Hero image):
 <Image src="/hero.webp" alt="Hero" width={1200} height={600} priority />
 
@@ -706,4 +706,3 @@ Notice how `next/image` handles this under the hood—it automatically sets `loa
 <Image src="/thumbnail.webp" alt="Thumbnail" width={300} height={200} />
 
 ```
-

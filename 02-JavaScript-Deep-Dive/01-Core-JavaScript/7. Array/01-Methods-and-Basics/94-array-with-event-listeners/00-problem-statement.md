@@ -5,7 +5,7 @@ Here is your code and explanation in Markdown format:
 Array.prototype.listeners = {};
 
 // To add/assign a new event with listener
-Array.prototype.addListener = function(name, callback) {
+Array.prototype.addListener = function (name, callback) {
   // If no listeners are present for this event, create a new array for listeners
   if (!this.listeners[name]) {
     this.listeners[name] = [];
@@ -15,39 +15,41 @@ Array.prototype.addListener = function(name, callback) {
 };
 
 // Method to push new items into the array and trigger the event
-Array.prototype.pushWithEvent = function(event, args) {
+Array.prototype.pushWithEvent = function (event, args) {
   // Add the new values to the array
   this.push(...args);
-  
+
   // Trigger the specified event
   this.triggerEvent(event, args);
 };
 
 // Method to pop the last item from the array and trigger the event
-Array.prototype.popWithEvent = function(event) {
+Array.prototype.popWithEvent = function (event) {
   // Remove the last element
   const element = this.pop();
-  
+
   // Trigger the specified event for the removed element
   this.triggerEvent(event, element);
 };
 
 // Helper function to trigger all the callbacks for a specified event
-Array.prototype.triggerEvent = function(eventName, elements) {
+Array.prototype.triggerEvent = function (eventName, elements) {
   // If listeners exist for the event, invoke all callbacks
   if (this.listeners[eventName]) {
-    this.listeners[eventName].forEach(callback =>
-      callback(eventName, elements, this)
+    this.listeners[eventName].forEach((callback) =>
+      callback(eventName, elements, this),
     );
   }
 };
 
 // Method to remove a specific listener from an event
-Array.prototype.removeListener = function(eventName, callback) {
+Array.prototype.removeListener = function (eventName, callback) {
   // If event listeners exist
   if (this.listeners[eventName]) {
     // Filter out the specific callback
-    this.listeners[eventName] = this.listeners[eventName].filter((e) => e !== callback);
+    this.listeners[eventName] = this.listeners[eventName].filter(
+      (e) => e !== callback,
+    );
   }
 };
 
@@ -58,31 +60,31 @@ const arr = [];
 
 // Define listener callbacks
 const onAdd = (eventName, items, Array) => {
-  console.log('items were added', items);
+  console.log("items were added", items);
 };
 
 const onAddAgain = (eventName, items, Array) => {
-  console.log('items were added again', items);
+  console.log("items were added again", items);
 };
 
 // Add event listeners
-arr.addListener('add', onAdd);
-arr.addListener('add', onAddAgain);
-arr.addListener('remove', (eventName, item, Array) => {
-  console.log(item, ' was removed');
+arr.addListener("add", onAdd);
+arr.addListener("add", onAddAgain);
+arr.addListener("remove", (eventName, item, Array) => {
+  console.log(item, " was removed");
 });
 
 // Push new items to the array and trigger the 'add' event
-arr.pushWithEvent('add', [1, 2, 3, 'a', 'b']);
+arr.pushWithEvent("add", [1, 2, 3, "a", "b"]);
 
 // Remove the second 'add' listener
-arr.removeListener('add', onAddAgain);
+arr.removeListener("add", onAddAgain);
 
 // Push more items to the array and trigger the 'add' event
-arr.pushWithEvent('add', [4, 5]);
+arr.pushWithEvent("add", [4, 5]);
 
 // Pop an item from the array and trigger the 'remove' event
-arr.popWithEvent('remove');
+arr.popWithEvent("remove");
 
 // Output the final array
 console.log(arr);
@@ -91,23 +93,23 @@ console.log(arr);
 ### Explanation
 
 1. **Custom Array Methods**:
-    - **`addListener(name, callback)`**: Adds a callback to the event listeners for the specified event name.
-    - **`pushWithEvent(event, args)`**: Pushes elements into the array and triggers an event (e.g., `add`).
-    - **`popWithEvent(event)`**: Pops the last element from the array and triggers the event (e.g., `remove`).
-    - **`triggerEvent(eventName, elements)`**: Triggers all the registered callbacks for the given event name, passing the relevant data.
-    - **`removeListener(eventName, callback)`**: Removes the specific listener (callback) for a given event.
+   - **`addListener(name, callback)`**: Adds a callback to the event listeners for the specified event name.
+   - **`pushWithEvent(event, args)`**: Pushes elements into the array and triggers an event (e.g., `add`).
+   - **`popWithEvent(event)`**: Pops the last element from the array and triggers the event (e.g., `remove`).
+   - **`triggerEvent(eventName, elements)`**: Triggers all the registered callbacks for the given event name, passing the relevant data.
+   - **`removeListener(eventName, callback)`**: Removes the specific listener (callback) for a given event.
 
 2. **Listener Management**:
-    - The `listeners` object is used to track which callbacks are associated with each event name.
-    - You can add multiple listeners for the same event (e.g., `add`), and they will be triggered in the order they were added.
-    - You can also remove specific listeners using `removeListener`.
+   - The `listeners` object is used to track which callbacks are associated with each event name.
+   - You can add multiple listeners for the same event (e.g., `add`), and they will be triggered in the order they were added.
+   - You can also remove specific listeners using `removeListener`.
 
 3. **Event Handling**:
-    - When items are added (`pushWithEvent`), the `add` event is triggered.
-    - When items are removed (`popWithEvent`), the `remove` event is triggered.
+   - When items are added (`pushWithEvent`), the `add` event is triggered.
+   - When items are removed (`popWithEvent`), the `remove` event is triggered.
 
 4. **Removing Listeners**:
-    - You can remove specific listeners by calling `removeListener`. In the example, the second listener `onAddAgain` is removed before the second `pushWithEvent` call.
+   - You can remove specific listeners by calling `removeListener`. In the example, the second listener `onAddAgain` is removed before the second `pushWithEvent` call.
 
 ### Example Input
 
@@ -115,23 +117,23 @@ console.log(arr);
 const arr = [];
 
 const onAdd = (eventName, items, Array) => {
-  console.log('items were added', items);
-}
+  console.log("items were added", items);
+};
 
 const onAddAgain = (eventName, items, Array) => {
-  console.log('items were added again', items);
-}
+  console.log("items were added again", items);
+};
 
-arr.addListener('add', onAdd);
-arr.addListener('add', onAddAgain);
-arr.addListener('remove', (eventName, item, Array) => {
-  console.log(item, ' was removed');
+arr.addListener("add", onAdd);
+arr.addListener("add", onAddAgain);
+arr.addListener("remove", (eventName, item, Array) => {
+  console.log(item, " was removed");
 });
 
-arr.pushWithEvent('add', [1, 2, 3, 'a', 'b']);
-arr.removeListener('add', onAddAgain); // removes the second listener
-arr.pushWithEvent('add', [4, 5]);
-arr.popWithEvent('remove');
+arr.pushWithEvent("add", [1, 2, 3, "a", "b"]);
+arr.removeListener("add", onAddAgain); // removes the second listener
+arr.pushWithEvent("add", [4, 5]);
+arr.popWithEvent("remove");
 
 console.log(arr);
 ```
@@ -149,23 +151,23 @@ items were added [4, 5]
 ### Breakdown of Output
 
 1. **First `pushWithEvent('add', [1, 2, 3, 'a', 'b'])`**:
-    - Both listeners for the `add` event are triggered:
-      - `onAdd` prints: `items were added [1, 2, 3, "a", "b"]`.
-      - `onAddAgain` prints: `items were added again [1, 2, 3, "a", "b"]`.
+   - Both listeners for the `add` event are triggered:
+     - `onAdd` prints: `items were added [1, 2, 3, "a", "b"]`.
+     - `onAddAgain` prints: `items were added again [1, 2, 3, "a", "b"]`.
 
 2. **Removing the second listener** (`removeListener('add', onAddAgain)`):
-    - The second listener (`onAddAgain`) is removed, so it won't be triggered in future events.
+   - The second listener (`onAddAgain`) is removed, so it won't be triggered in future events.
 
 3. **Second `pushWithEvent('add', [4, 5])`**:
-    - Only the first listener (`onAdd`) is triggered:
-      - `items were added [4, 5]`.
+   - Only the first listener (`onAdd`) is triggered:
+     - `items were added [4, 5]`.
 
 4. **`popWithEvent('remove')`**:
-    - The last item (`5`) is removed, and the `remove` event is triggered:
-      - `5 was removed`.
+   - The last item (`5`) is removed, and the `remove` event is triggered:
+     - `5 was removed`.
 
 5. **Final `console.log(arr)`**:
-    - The final array after all operations is: `[1, 2, 3, "a", "b", 4]`.
+   - The final array after all operations is: `[1, 2, 3, "a", "b", 4]`.
 
 This solution allows you to add, remove, and manage listeners for custom events on arrays and also triggers those events when certain actions like `push` or `pop` occur.
 
@@ -223,7 +225,7 @@ const arr1 = [];
 const arr2 = [];
 
 arr1.addListener("add", () => {
-    console.log("Array 1 listener");
+  console.log("Array 1 listener");
 });
 
 arr2.pushWithEvent("add", [10]);
@@ -242,8 +244,8 @@ This violates the expected behavior: each array should manage its own listeners.
 Your code adds custom methods directly to the global array prototype:
 
 ```javascript
-Array.prototype.addListener = function() {};
-Array.prototype.pushWithEvent = function() {};
+Array.prototype.addListener = function () {};
+Array.prototype.pushWithEvent = function () {};
 ```
 
 Potential problems:
@@ -295,111 +297,110 @@ This provides:
 ### **Improved implementation**
 
 ```javascript
-
 class EventedArray {
-    #items = [];
-    #listeners = new Map();
+  #items = [];
+  #listeners = new Map();
 
-    constructor(initialItems = []) {
-        this.#items = [...initialItems];
+  constructor(initialItems = []) {
+    this.#items = [...initialItems];
+  }
+
+  get length() {
+    return this.#items.length;
+  }
+
+  toArray() {
+    return [...this.#items];
+  }
+
+  // Register an event listener
+  on(eventName, callback) {
+    if (typeof callback !== "function") {
+      throw new TypeError("Callback must be a function");
     }
 
-    get length() {
-        return this.#items.length;
+    if (!this.#listeners.has(eventName)) {
+      this.#listeners.set(eventName, new Set());
     }
 
-    toArray() {
-        return [...this.#items];
+    const listeners = this.#listeners.get(eventName);
+    listeners.add(callback);
+
+    // Return an unsubscribe function
+    return () => this.off(eventName, callback);
+  }
+
+  // Remove a specific listener
+  off(eventName, callback) {
+    const listeners = this.#listeners.get(eventName);
+
+    if (!listeners) return;
+
+    listeners.delete(callback);
+
+    if (listeners.size === 0) {
+      this.#listeners.delete(eventName);
+    }
+  }
+
+  // Trigger registered listeners
+  emit(eventName, payload) {
+    const listeners = this.#listeners.get(eventName);
+
+    if (!listeners) return;
+
+    // Snapshot avoids changes to the Set affecting
+    // the current dispatch
+    for (const callback of [...listeners]) {
+      callback(payload, this.toArray());
+    }
+  }
+
+  // Add elements
+  push(...items) {
+    this.#items.push(...items);
+
+    if (items.length > 0) {
+      this.emit("add", items);
     }
 
-    // Register an event listener
-    on(eventName, callback) {
-        if (typeof callback !== "function") {
-            throw new TypeError("Callback must be a function");
-        }
+    return this.#items.length;
+  }
 
-        if (!this.#listeners.has(eventName)) {
-            this.#listeners.set(eventName, new Set());
-        }
-
-        const listeners = this.#listeners.get(eventName);
-        listeners.add(callback);
-
-        // Return an unsubscribe function
-        return () => this.off(eventName, callback);
+  // Remove the last element
+  pop() {
+    if (this.#items.length === 0) {
+      return undefined;
     }
 
-    // Remove a specific listener
-    off(eventName, callback) {
-        const listeners = this.#listeners.get(eventName);
+    const removedItem = this.#items.pop();
 
-        if (!listeners) return;
+    this.emit("remove", removedItem);
 
-        listeners.delete(callback);
+    return removedItem;
+  }
 
-        if (listeners.size === 0) {
-            this.#listeners.delete(eventName);
-        }
-    }
+  // Clear all items
+  clear() {
+    if (this.#items.length === 0) return;
 
-    // Trigger registered listeners
-    emit(eventName, payload) {
-        const listeners = this.#listeners.get(eventName);
+    const removedItems = this.#items.splice(0);
 
-        if (!listeners) return;
-
-        // Snapshot avoids changes to the Set affecting
-        // the current dispatch
-        for (const callback of [...listeners]) {
-            callback(payload, this.toArray());
-        }
-    }
-
-    // Add elements
-    push(...items) {
-        this.#items.push(...items);
-
-        if (items.length > 0) {
-            this.emit("add", items);
-        }
-
-        return this.#items.length;
-    }
-
-    // Remove the last element
-    pop() {
-        if (this.#items.length === 0) {
-            return undefined;
-        }
-
-        const removedItem = this.#items.pop();
-
-        this.emit("remove", removedItem);
-
-        return removedItem;
-    }
-
-    // Clear all items
-    clear() {
-        if (this.#items.length === 0) return;
-
-        const removedItems = this.#items.splice(0);
-
-        this.emit("clear", removedItems);
-    }
+    this.emit("clear", removedItems);
+  }
 }
 
 // Usage
 const arr = new EventedArray();
 
 const onAdd = (items, currentArray) => {
-    console.log("Items added:", items);
-    console.log("Current array:", currentArray);
+  console.log("Items added:", items);
+  console.log("Current array:", currentArray);
 };
 
 const onRemove = (item, currentArray) => {
-    console.log("Item removed:", item);
-    console.log("Current array:", currentArray);
+  console.log("Item removed:", item);
+  console.log("Current array:", currentArray);
 };
 
 const unsubscribe = arr.on("add", onAdd);
@@ -416,7 +417,6 @@ arr.push(4, 5);
 arr.pop();
 
 console.log(arr.toArray());
-
 ```
 
 ### **Expected output**
@@ -483,64 +483,64 @@ Separate responsibilities:
 
 ```javascript
 class EventEmitter {
-    constructor() {
-        this.listeners = new Map();
+  constructor() {
+    this.listeners = new Map();
+  }
+
+  on(event, callback) {
+    if (!this.listeners.has(event)) {
+      this.listeners.set(event, new Set());
     }
 
-    on(event, callback) {
-        if (!this.listeners.has(event)) {
-            this.listeners.set(event, new Set());
-        }
+    this.listeners.get(event).add(callback);
 
-        this.listeners.get(event).add(callback);
+    return () => this.off(event, callback);
+  }
 
-        return () => this.off(event, callback);
+  off(event, callback) {
+    const listeners = this.listeners.get(event);
+
+    if (!listeners) return;
+
+    listeners.delete(callback);
+
+    if (listeners.size === 0) {
+      this.listeners.delete(event);
     }
+  }
 
-    off(event, callback) {
-        const listeners = this.listeners.get(event);
+  emit(event, data) {
+    const listeners = this.listeners.get(event);
 
-        if (!listeners) return;
+    if (!listeners) return;
 
-        listeners.delete(callback);
-
-        if (listeners.size === 0) {
-            this.listeners.delete(event);
-        }
-    }
-
-    emit(event, data) {
-        const listeners = this.listeners.get(event);
-
-        if (!listeners) return;
-
-        [...listeners].forEach(callback => callback(data));
-    }
+    [...listeners].forEach((callback) => callback(data));
+  }
 }
 
 class ObservableArray {
-    constructor(items = []) {
-        this.items = [...items];
-        this.events = new EventEmitter();
-    }
+  constructor(items = []) {
+    this.items = [...items];
+    this.events = new EventEmitter();
+  }
 
-    on(event, callback) {
-        return this.events.on(event, callback);
-    }
+  on(event, callback) {
+    return this.events.on(event, callback);
+  }
 
-    push(...items) {
-        this.items.push(...items);
-        this.events.emit("add", items);
-    }
+  push(...items) {
+    this.items.push(...items);
+    this.events.emit("add", items);
+  }
 
-    pop() {
-        if (!this.items.length) return undefined;
+  pop() {
+    if (!this.items.length) return undefined;
 
-        const item = this.items.pop();
-        this.events.emit("remove", item);
+    const item = this.items.pop();
+    this.events.emit("remove", item);
 
-        return item;
-    }
+    return item;
+  }
 }
 ```
 
@@ -558,14 +558,14 @@ JavaScript also provides a built-in event system.
 ```javascript
 const target = new EventTarget();
 
-target.addEventListener("add", event => {
-    console.log("Added:", event.detail);
+target.addEventListener("add", (event) => {
+  console.log("Added:", event.detail);
 });
 
 target.dispatchEvent(
-    new CustomEvent("add", {
-        detail: [1, 2, 3]
-    })
+  new CustomEvent("add", {
+    detail: [1, 2, 3],
+  }),
 );
 ```
 
@@ -622,8 +622,8 @@ The original event system does not await asynchronous callbacks.
 For example:
 
 ```javascript
-arr.on("add", async items => {
-    await saveToServer(items);
+arr.on("add", async (items) => {
+  await saveToServer(items);
 });
 ```
 
@@ -658,25 +658,22 @@ Whenever a product is added or removed, other parts of the application may need 
 
 A subscription can be connected to a React component using `useEffect`.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function CartCount({ cartEvents }) {
-    const [count, setCount] = useState(0);
+  const [count, setCount] = useState(0);
 
-    useEffect(() => {
-        const unsubscribe = cartEvents.on(
-            "change",
-            items => {
-                setCount(items.length);
-            }
-        );
+  useEffect(() => {
+    const unsubscribe = cartEvents.on("change", (items) => {
+      setCount(items.length);
+    });
 
-        // Cleanup subscription
-        return unsubscribe;
-    }, [cartEvents]);
+    // Cleanup subscription
+    return unsubscribe;
+  }, [cartEvents]);
 
-    return <h2>Cart Items: {count}</h2>;
+  return <h2>Cart Items: {count}</h2>;
 }
 ```
 
@@ -689,30 +686,39 @@ When the component unmounts, React runs the cleanup function and removes the sub
 1. **Why should we avoid modifying **`Array.prototype`**?**
 
    Because it changes a global built-in object and can cause naming conflicts, unexpected inherited properties, and interoperability issues.
+
 2. **Why use **`Map`** instead of a plain object?**
 
    `Map` supports arbitrary keys, provides convenient iteration, and avoids ordinary object prototype-key concerns.
+
 3. **Why use **`Set`** for listeners?**
 
    It prevents duplicate registrations of the same callback reference and provides efficient deletion.
+
 4. **What is the Observer pattern?**
 
    It is a behavioral design pattern where one object notifies multiple subscribers when its state or events change.
+
 5. **What is the difference between Observer and Pub/Sub?**
 
    In a simple Observer implementation, the subject typically maintains its observers directly. Pub/Sub generally uses a separate event channel or broker to decouple publishers and subscribers.
+
 6. **What happens if a listener throws an error?**
 
    In the basic implementation, dispatch stops and the error propagates. Error isolation can allow other listeners to execute.
+
 7. **How do you prevent memory leaks?**
 
    Unsubscribe when listeners are no longer needed, especially when components unmount or resources are disposed.
+
 8. **How would you support one-time listeners?**
 
    Add a `once()` method that automatically unregisters the callback after its first invocation.
+
 9. **How would you support asynchronous event listeners?**
 
    Provide an `emitAsync()` method that awaits listener promises, with an explicitly defined rejection policy.
+
 10. **How would you test this implementation?**
 
     Test registration, multiple listeners, removal, duplicate registration, independent instances, callback exceptions, and empty-array operations.
@@ -762,203 +768,191 @@ One design improvement: to support listener ordering and `prependListener()` whi
 ## **1. Complete implementation**
 
 ```javascript
-
 class EventEmitter {
-    #listeners = new Map();
-    #history = [];
-    #maxHistory = 5;
+  #listeners = new Map();
+  #history = [];
+  #maxHistory = 5;
 
-    // Register a listener
-    on(eventName, callback) {
-        this.#validateCallback(callback);
+  // Register a listener
+  on(eventName, callback) {
+    this.#validateCallback(callback);
 
-        const listeners = this.#getListeners(eventName);
+    const listeners = this.#getListeners(eventName);
 
-        // Avoid duplicate callback registration
-        if (!listeners.some(item => item.callback === callback)) {
-            listeners.push({
-                callback,
-                once: false
-            });
-        }
-
-        return () => this.off(eventName, callback);
+    // Avoid duplicate callback registration
+    if (!listeners.some((item) => item.callback === callback)) {
+      listeners.push({
+        callback,
+        once: false,
+      });
     }
 
-    // Register a one-time listener
-    once(eventName, callback) {
-        this.#validateCallback(callback);
+    return () => this.off(eventName, callback);
+  }
 
-        const listeners = this.#getListeners(eventName);
+  // Register a one-time listener
+  once(eventName, callback) {
+    this.#validateCallback(callback);
 
-        if (!listeners.some(item => item.callback === callback)) {
-            listeners.push({
-                callback,
-                once: true
-            });
-        }
+    const listeners = this.#getListeners(eventName);
 
-        return () => this.off(eventName, callback);
+    if (!listeners.some((item) => item.callback === callback)) {
+      listeners.push({
+        callback,
+        once: true,
+      });
     }
 
-    // Register listener at the beginning
-    prependListener(eventName, callback) {
-        this.#validateCallback(callback);
+    return () => this.off(eventName, callback);
+  }
 
-        const listeners = this.#getListeners(eventName);
+  // Register listener at the beginning
+  prependListener(eventName, callback) {
+    this.#validateCallback(callback);
 
-        if (!listeners.some(item => item.callback === callback)) {
-            listeners.unshift({
-                callback,
-                once: false
-            });
-        }
+    const listeners = this.#getListeners(eventName);
 
-        return () => this.off(eventName, callback);
+    if (!listeners.some((item) => item.callback === callback)) {
+      listeners.unshift({
+        callback,
+        once: false,
+      });
     }
 
-    // Remove a specific listener
-    off(eventName, callback) {
-        const listeners = this.#listeners.get(eventName);
+    return () => this.off(eventName, callback);
+  }
 
-        if (!listeners) return;
+  // Remove a specific listener
+  off(eventName, callback) {
+    const listeners = this.#listeners.get(eventName);
 
-        const updated = listeners.filter(
-            item => item.callback !== callback
-        );
+    if (!listeners) return;
 
-        if (updated.length === 0) {
-            this.#listeners.delete(eventName);
-        } else {
-            this.#listeners.set(eventName, updated);
-        }
+    const updated = listeners.filter((item) => item.callback !== callback);
+
+    if (updated.length === 0) {
+      this.#listeners.delete(eventName);
+    } else {
+      this.#listeners.set(eventName, updated);
+    }
+  }
+
+  // Remove all listeners for an event
+  removeAllListeners(eventName) {
+    if (eventName === undefined) {
+      this.#listeners.clear();
+      return;
     }
 
-    // Remove all listeners for an event
-    removeAllListeners(eventName) {
-        if (eventName === undefined) {
-            this.#listeners.clear();
-            return;
-        }
+    this.#listeners.delete(eventName);
+  }
 
-        this.#listeners.delete(eventName);
+  // Get listener count
+  listenerCount(eventName) {
+    return this.#listeners.get(eventName)?.length ?? 0;
+  }
+
+  // Get or create listener list
+  #getListeners(eventName) {
+    if (!this.#listeners.has(eventName)) {
+      this.#listeners.set(eventName, []);
     }
 
-    // Get listener count
-    listenerCount(eventName) {
-        return this.#listeners.get(eventName)?.length ?? 0;
+    return this.#listeners.get(eventName);
+  }
+
+  // Validate callback
+  #validateCallback(callback) {
+    if (typeof callback !== "function") {
+      throw new TypeError("Listener must be a function");
     }
+  }
 
-    // Get or create listener list
-    #getListeners(eventName) {
-        if (!this.#listeners.has(eventName)) {
-            this.#listeners.set(eventName, []);
-        }
+  // Store last five events
+  #recordEvent(eventName, payload) {
+    this.#history.push({
+      eventName,
+      payload,
+      timestamp: Date.now(),
+    });
 
-        return this.#listeners.get(eventName);
+    if (this.#history.length > this.#maxHistory) {
+      this.#history.shift();
     }
+  }
 
-    // Validate callback
-    #validateCallback(callback) {
-        if (typeof callback !== "function") {
-            throw new TypeError("Listener must be a function");
-        }
+  // Return a copy of event history
+  getEventHistory() {
+    return this.#history.map((event) => ({ ...event }));
+  }
+
+  // Get listeners for event and wildcard
+  #getDispatchListeners(eventName) {
+    const specific = [...(this.#listeners.get(eventName) || [])];
+
+    const wildcard =
+      eventName === "*" ? [] : [...(this.#listeners.get("*") || [])];
+
+    return [
+      ...specific.map((item) => ({
+        ...item,
+        sourceEvent: eventName,
+      })),
+      ...wildcard.map((item) => ({
+        ...item,
+        sourceEvent: "*",
+      })),
+    ];
+  }
+
+  // Remove one-time listener before invoking it
+  #removeOnceListeners(entries) {
+    for (const entry of entries) {
+      if (entry.once) {
+        this.off(entry.sourceEvent, entry.callback);
+      }
     }
+  }
 
-    // Store last five events
-    #recordEvent(eventName, payload) {
-        this.#history.push({
-            eventName,
-            payload,
-            timestamp: Date.now()
-        });
+  // Synchronous event dispatch
+  emit(eventName, payload) {
+    this.#recordEvent(eventName, payload);
 
-        if (this.#history.length > this.#maxHistory) {
-            this.#history.shift();
-        }
+    const entries = this.#getDispatchListeners(eventName);
+
+    // Remove once listeners before callback execution
+    this.#removeOnceListeners(entries);
+
+    for (const entry of entries) {
+      entry.callback(payload, eventName);
     }
+  }
 
-    // Return a copy of event history
-    getEventHistory() {
-        return this.#history.map(event => ({ ...event }));
-    }
+  // Asynchronous event dispatch
+  async emitAsync(eventName, payload) {
+    this.#recordEvent(eventName, payload);
 
-    // Get listeners for event and wildcard
-    #getDispatchListeners(eventName) {
-        const specific = [
-            ...(this.#listeners.get(eventName) || [])
-        ];
+    const entries = this.#getDispatchListeners(eventName);
 
-        const wildcard = eventName === "*"
-            ? []
-            : [...(this.#listeners.get("*") || [])];
+    this.#removeOnceListeners(entries);
 
-        return [
-            ...specific.map(item => ({
-                ...item,
-                sourceEvent: eventName
-            })),
-            ...wildcard.map(item => ({
-                ...item,
-                sourceEvent: "*"
-            }))
-        ];
-    }
+    const results = await Promise.allSettled(
+      entries.map((entry) =>
+        Promise.resolve().then(() => entry.callback(payload, eventName)),
+      ),
+    );
 
-    // Remove one-time listener before invoking it
-    #removeOnceListeners(entries) {
-        for (const entry of entries) {
-            if (entry.once) {
-                this.off(
-                    entry.sourceEvent,
-                    entry.callback
-                );
-            }
-        }
-    }
+    const errors = results
+      .filter((result) => result.status === "rejected")
+      .map((result) => result.reason);
 
-    // Synchronous event dispatch
-    emit(eventName, payload) {
-        this.#recordEvent(eventName, payload);
-
-        const entries = this.#getDispatchListeners(eventName);
-
-        // Remove once listeners before callback execution
-        this.#removeOnceListeners(entries);
-
-        for (const entry of entries) {
-            entry.callback(payload, eventName);
-        }
-    }
-
-    // Asynchronous event dispatch
-    async emitAsync(eventName, payload) {
-        this.#recordEvent(eventName, payload);
-
-        const entries = this.#getDispatchListeners(eventName);
-
-        this.#removeOnceListeners(entries);
-
-        const results = await Promise.allSettled(
-            entries.map(entry =>
-                Promise.resolve().then(() =>
-                    entry.callback(payload, eventName)
-                )
-            )
-        );
-
-        const errors = results
-            .filter(result => result.status === "rejected")
-            .map(result => result.reason);
-
-        return {
-            eventName,
-            results,
-            errors
-        };
-    }
+    return {
+      eventName,
+      results,
+      errors,
+    };
+  }
 }
-
 ```
 
 ## **2. Test all seven features**
@@ -970,8 +964,8 @@ Executes a listener only once, even if the same event is emitted multiple times.
 ```javascript
 const emitter = new EventEmitter();
 
-emitter.once("login", user => {
-    console.log("User logged in:", user);
+emitter.once("login", (user) => {
+  console.log("User logged in:", user);
 });
 
 emitter.emit("login", "John");
@@ -1022,7 +1016,7 @@ emitter.on("add", () => {});
 emitter.on("add", () => {});
 emitter.on("remove", () => {});
 
-console.log(emitter.listenerCount("add"));    // 2
+console.log(emitter.listenerCount("add")); // 2
 console.log(emitter.listenerCount("remove")); // 1
 console.log(emitter.listenerCount("update")); // 0
 ```
@@ -1037,7 +1031,7 @@ A wildcard listener receives notifications for all event names.
 const emitter = new EventEmitter();
 
 emitter.on("*", (payload, eventName) => {
-    console.log("Wildcard:", eventName, payload);
+  console.log("Wildcard:", eventName, payload);
 });
 
 emitter.emit("add", [10, 20]);
@@ -1067,21 +1061,21 @@ Consider three listeners:
 ```javascript
 const emitter = new EventEmitter();
 
-emitter.on("save", async data => {
-    console.log("Saving:", data);
-    return "Database saved";
+emitter.on("save", async (data) => {
+  console.log("Saving:", data);
+  return "Database saved";
 });
 
-emitter.on("save", async data => {
-    throw new Error("API failed");
+emitter.on("save", async (data) => {
+  throw new Error("API failed");
 });
 
-emitter.on("save", async data => {
-    return "Cache updated";
+emitter.on("save", async (data) => {
+  return "Cache updated";
 });
 
 const response = await emitter.emitAsync("save", {
-    id: 101
+  id: 101,
 });
 
 console.log(response.errors.length); // 1
@@ -1121,7 +1115,7 @@ The implementation records each emitted event:
 const emitter = new EventEmitter();
 
 for (let i = 1; i <= 7; i++) {
-    emitter.emit("update", { id: i });
+  emitter.emit("update", { id: i });
 }
 
 console.log(emitter.getEventHistory());
@@ -1131,12 +1125,12 @@ The history contains only the latest five events:
 
 ```javascript
 [
-    { eventName: "update", payload: { id: 3 }, timestamp: 123 },
-    { eventName: "update", payload: { id: 4 }, timestamp: 124 },
-    { eventName: "update", payload: { id: 5 }, timestamp: 125 },
-    { eventName: "update", payload: { id: 6 }, timestamp: 126 },
-    { eventName: "update", payload: { id: 7 }, timestamp: 127 }
-]
+  { eventName: "update", payload: { id: 3 }, timestamp: 123 },
+  { eventName: "update", payload: { id: 4 }, timestamp: 124 },
+  { eventName: "update", payload: { id: 5 }, timestamp: 125 },
+  { eventName: "update", payload: { id: 6 }, timestamp: 126 },
+  { eventName: "update", payload: { id: 7 }, timestamp: 127 },
+];
 ```
 
 The timestamps above are illustrative.
@@ -1147,7 +1141,7 @@ The implementation uses:
 this.#history.push(event);
 
 if (this.#history.length > 5) {
-    this.#history.shift();
+  this.#history.shift();
 }
 ```
 
@@ -1161,15 +1155,15 @@ This registers a listener at the beginning of the listener list.
 const emitter = new EventEmitter();
 
 emitter.on("process", () => {
-    console.log("Normal listener");
+  console.log("Normal listener");
 });
 
 emitter.prependListener("process", () => {
-    console.log("First listener");
+  console.log("First listener");
 });
 
 emitter.on("process", () => {
-    console.log("Last listener");
+  console.log("Last listener");
 });
 
 emitter.emit("process");
@@ -1260,60 +1254,68 @@ We can assign each listener a priority:
 
 ```javascript
 const PRIORITY = {
-    HIGH: 3,
-    MEDIUM: 2,
-    LOW: 1
+  HIGH: 3,
+  MEDIUM: 2,
+  LOW: 1,
 };
 
 class PriorityEmitter {
-    #listeners = new Map();
+  #listeners = new Map();
 
-    on(eventName, callback, priority = PRIORITY.MEDIUM) {
-        if (typeof callback !== "function") {
-            throw new TypeError("Callback must be a function");
-        }
-
-        const listeners = this.#listeners.get(eventName) || [];
-
-        listeners.push({
-            callback,
-            priority,
-            order: listeners.length
-        });
-
-        // Higher priority executes first.
-        // Equal priorities retain registration order.
-        listeners.sort((a, b) =>
-            b.priority - a.priority || a.order - b.order
-        );
-
-        this.#listeners.set(eventName, listeners);
+  on(eventName, callback, priority = PRIORITY.MEDIUM) {
+    if (typeof callback !== "function") {
+      throw new TypeError("Callback must be a function");
     }
 
-    emit(eventName, payload) {
-        const listeners = [
-            ...(this.#listeners.get(eventName) || [])
-        ];
+    const listeners = this.#listeners.get(eventName) || [];
 
-        for (const listener of listeners) {
-            listener.callback(payload);
-        }
+    listeners.push({
+      callback,
+      priority,
+      order: listeners.length,
+    });
+
+    // Higher priority executes first.
+    // Equal priorities retain registration order.
+    listeners.sort((a, b) => b.priority - a.priority || a.order - b.order);
+
+    this.#listeners.set(eventName, listeners);
+  }
+
+  emit(eventName, payload) {
+    const listeners = [...(this.#listeners.get(eventName) || [])];
+
+    for (const listener of listeners) {
+      listener.callback(payload);
     }
+  }
 }
 
 const emitter = new PriorityEmitter();
 
-emitter.on("payment", () => {
+emitter.on(
+  "payment",
+  () => {
     console.log("Analytics");
-}, PRIORITY.LOW);
+  },
+  PRIORITY.LOW,
+);
 
-emitter.on("payment", () => {
+emitter.on(
+  "payment",
+  () => {
     console.log("Security validation");
-}, PRIORITY.HIGH);
+  },
+  PRIORITY.HIGH,
+);
 
-emitter.on("payment", () => {
+emitter.on(
+  "payment",
+  () => {
     console.log("Notification");
-}, PRIORITY.MEDIUM);
+  },
+  PRIORITY.MEDIUM,
+);
 
 emitter.emit("payment");
 ```
@@ -1358,49 +1360,45 @@ Namespaces help organize events and support subscriptions to entire categories.
 
 ```javascript
 class NamespaceEmitter {
-    #listeners = new Map();
+  #listeners = new Map();
 
-    on(eventName, callback) {
-        if (!this.#listeners.has(eventName)) {
-            this.#listeners.set(eventName, new Set());
-        }
-
-        this.#listeners.get(eventName).add(callback);
+  on(eventName, callback) {
+    if (!this.#listeners.has(eventName)) {
+      this.#listeners.set(eventName, new Set());
     }
 
-    emit(eventName, payload) {
-        const parts = eventName.split(".");
+    this.#listeners.get(eventName).add(callback);
+  }
 
-        const matchingEvents = [
-            eventName,
-            `${parts[0]}.*`,
-            "*"
-        ];
+  emit(eventName, payload) {
+    const parts = eventName.split(".");
 
-        for (const name of matchingEvents) {
-            const listeners = this.#listeners.get(name);
+    const matchingEvents = [eventName, `${parts[0]}.*`, "*"];
 
-            if (!listeners) continue;
+    for (const name of matchingEvents) {
+      const listeners = this.#listeners.get(name);
 
-            for (const callback of [...listeners]) {
-                callback(payload, eventName);
-            }
-        }
+      if (!listeners) continue;
+
+      for (const callback of [...listeners]) {
+        callback(payload, eventName);
+      }
     }
+  }
 }
 
 const emitter = new NamespaceEmitter();
 
-emitter.on("user.login", data => {
-    console.log("Login:", data);
+emitter.on("user.login", (data) => {
+  console.log("Login:", data);
 });
 
-emitter.on("user.*", data => {
-    console.log("User event:", data);
+emitter.on("user.*", (data) => {
+  console.log("User event:", data);
 });
 
 emitter.on("*", (data, eventName) => {
-    console.log("All events:", eventName);
+  console.log("All events:", eventName);
 });
 
 emitter.emit("user.login", { id: 101 });
@@ -1466,8 +1464,8 @@ Example:
 ```javascript
 const emitter = new EventEmitter();
 
-const handleUser = data => {
-    console.log("User event:", data);
+const handleUser = (data) => {
+  console.log("User event:", data);
 };
 
 emitter.on("user.login", handleUser);
@@ -1478,8 +1476,8 @@ console.log(emitter.listenerCount("user.login")); // 1
 
 emitter.offAll(handleUser);
 
-console.log(emitter.listenerCount("user.login"));     // 0
-console.log(emitter.listenerCount("user.logout"));    // 0
+console.log(emitter.listenerCount("user.login")); // 0
+console.log(emitter.listenerCount("user.logout")); // 0
 console.log(emitter.listenerCount("payment.success")); // 0
 ```
 
@@ -1497,4 +1495,3 @@ This can cause:
 - Duplicate callback execution.
 - Retention of objects that are no longer needed.
 - Unexpected application behavior.
-

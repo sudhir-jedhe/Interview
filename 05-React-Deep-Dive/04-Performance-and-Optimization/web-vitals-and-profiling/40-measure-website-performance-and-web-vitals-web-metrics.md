@@ -77,20 +77,14 @@ npm install web-vitals
 Example:
 
 ```javascript
-import {
-  onLCP,
-  onINP,
-  onCLS,
-  onFCP,
-  onTTFB
-} from "web-vitals";
+import { onLCP, onINP, onCLS, onFCP, onTTFB } from "web-vitals";
 
 function sendToAnalytics(metric) {
   console.log({
     name: metric.name,
     value: metric.value,
     rating: metric.rating,
-    id: metric.id
+    id: metric.id,
   });
 
   // Send metrics to an analytics endpoint
@@ -149,7 +143,7 @@ As a senior React architect, measuring website performance requires combining **
 - **First-party RUM (`web-vitals` library):** Instrument your React app directly using `onCLS`, `onINP`, and `onLCP` from Google's `web-vitals` package and flush metrics via `navigator.sendBeacon()` to your telemetry pipeline (e.g., Datadog, Sentry, PostHog, or custom endpoint).
 
 ```ts
-import { onCLS, onINP, onLCP } from 'web-vitals';
+import { onCLS, onINP, onLCP } from "web-vitals";
 
 function reportVital(metric: { name: string; value: number; id: string }) {
   const body = JSON.stringify({
@@ -160,16 +154,15 @@ function reportVital(metric: { name: string; value: number; id: string }) {
   });
 
   if (navigator.sendBeacon) {
-    navigator.sendBeacon('/api/rum/vitals', body);
+    navigator.sendBeacon("/api/rum/vitals", body);
   } else {
-    fetch('/api/rum/vitals', { method: 'POST', body, keepalive: true });
+    fetch("/api/rum/vitals", { method: "POST", body, keepalive: true });
   }
 }
 
 onLCP(reportVital);
 onINP(reportVital);
 onCLS(reportVital);
-
 ```
 
 ### B. Lab Data (Synthetic Testing)
@@ -189,20 +182,20 @@ To pass Core Web Vitals, Google recommends hitting the **Good** threshold at the
 | **INP** (Interaction to Next Paint) | Overall responsiveness across clicks, taps, and key presses | **≤ 200 ms**      | Long main-thread JS tasks, heavy synchronous React re-renders, unvirtualized lists      |
 | **CLS** (Cumulative Layout Shift)   | Visual stability (unexpected content movement)              | **≤ 0.1**         | Images/ads/embeds without reserved dimensions, web-font swaps, late-injected banners    |
 
-*(Note: **FID** — First Input Delay — was retired and replaced by **INP** as the stable interactivity Core Web Vital in 2024.)*
+_(Note: **FID** — First Input Delay — was retired and replaced by **INP** as the stable interactivity Core Web Vital in 2024.)_
 
 ---
 
 ## 3. Other Essential Web Vitals & Diagnostic Metrics
 
-Beyond the three Core Web Vitals, these metrics help isolate *where* time is spent:
+Beyond the three Core Web Vitals, these metrics help isolate _where_ time is spent:
 
 - **TTFB (Time to First Byte):** How quickly the server/CDN begins responding after a navigation request (critical upstream driver of LCP and FCP).
 - **FCP (First Contentful Paint):** Time until the browser renders the first text, image, SVG, or non-white canvas.
 - **FP (First Paint):** Time until the browser renders the first non-default pixel/background paint after navigation.
 - **TBT (Total Blocking Time):** **Lab-only proxy for INP**. Measures total time the main thread was blocked by long tasks (> 50 ms) between FCP and Time to Interactive. Because Lighthouse has no real user clicks, it uses TBT to catch responsiveness problems before release.
 - **DOMContentLoaded (DCL):** Time when the initial HTML document is parsed, without waiting for stylesheets, images, or subframes.
-- **LCP Subparts:** Diagnostic breakdown of LCP into *TTFB*, *Resource Load Delay*, *Resource Load Duration*, and *Element Render Delay*—essential for pinpointing whether a slow hero image is a backend problem, network problem, or React hydration/render problem.
+- **LCP Subparts:** Diagnostic breakdown of LCP into _TTFB_, _Resource Load Delay_, _Resource Load Duration_, and _Element Render Delay_—essential for pinpointing whether a slow hero image is a backend problem, network problem, or React hydration/render problem.
 
 This is an important Senior React Developer interview question because **Lighthouse measures performance in a controlled environment, whereas Field Data measures the actual experience of real users.**
 
@@ -316,15 +309,15 @@ function reportMetric(metric) {
   fetch("/api/performance", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       name: metric.name,
       value: metric.value,
       rating: metric.rating,
-      id: metric.id
+      id: metric.id,
     }),
-    keepalive: true
+    keepalive: true,
   });
 }
 
@@ -431,27 +424,20 @@ A user searches transactions in a large table.
 
 **Problematic implementation:**
 
-```jsx
+```js
 function TransactionList({ transactions }) {
   const [search, setSearch] = useState("");
 
-  const filteredTransactions = transactions.filter(tx =>
-    tx.description
-      .toLowerCase()
-      .includes(search.toLowerCase())
+  const filteredTransactions = transactions.filter((tx) =>
+    tx.description.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
     <>
-      <input
-        value={search}
-        onChange={e => setSearch(e.target.value)}
-      />
+      <input value={search} onChange={(e) => setSearch(e.target.value)} />
 
-      {filteredTransactions.map(tx => (
-        <div key={tx.id}>
-          {tx.description}
-        </div>
+      {filteredTransactions.map((tx) => (
+        <div key={tx.id}>{tx.description}</div>
       ))}
     </>
   );
@@ -470,10 +456,8 @@ Potential problems:
 
 ```javascript
 const filteredTransactions = useMemo(() => {
-  return transactions.filter(tx =>
-    tx.description
-      .toLowerCase()
-      .includes(search.toLowerCase())
+  return transactions.filter((tx) =>
+    tx.description.toLowerCase().includes(search.toLowerCase()),
   );
 }, [transactions, search]);
 ```
@@ -494,10 +478,8 @@ const [search, setSearch] = useState("");
 const deferredSearch = useDeferredValue(search);
 
 const filteredTransactions = useMemo(() => {
-  return transactions.filter(tx =>
-    tx.description
-      .toLowerCase()
-      .includes(deferredSearch.toLowerCase())
+  return transactions.filter((tx) =>
+    tx.description.toLowerCase().includes(deferredSearch.toLowerCase()),
   );
 }, [transactions, deferredSearch]);
 ```
@@ -580,7 +562,7 @@ My approach is to optimize based on actual user interactions, not just the Light
 
 **Senior-level tip:** A high Lighthouse score tells you that the tested page performed well under that lab configuration. It does not prove that every real-user interaction is fast.
 
-  These are five important Senior React performance interview questions. I'll explain each with a practical banking dashboard example, implementation and an interview-ready answer.
+These are five important Senior React performance interview questions. I'll explain each with a practical banking dashboard example, implementation and an interview-ready answer.
 
 # **1. What is a Long Task in JavaScript, and how does it affect INP?**
 
@@ -610,8 +592,8 @@ This increases INP.
 
 ```javascript
 function handleSearch() {
-  const result = transactions.filter(transaction =>
-    transaction.amount > 10000
+  const result = transactions.filter(
+    (transaction) => transaction.amount > 10000,
   );
 
   setFilteredTransactions(result);
@@ -658,12 +640,8 @@ Scenario: User searches transactions.
 
 The input should respond immediately, but the large transaction list can update later.
 
-```jsx
-import {
-  useState,
-  useDeferredValue,
-  useMemo
-} from "react";
+```js
+import { useState, useDeferredValue, useMemo } from "react";
 
 function TransactionSearch({ transactions }) {
   const [search, setSearch] = useState("");
@@ -671,10 +649,8 @@ function TransactionSearch({ transactions }) {
   const deferredSearch = useDeferredValue(search);
 
   const filteredTransactions = useMemo(() => {
-    return transactions.filter(tx =>
-      tx.description
-        .toLowerCase()
-        .includes(deferredSearch.toLowerCase())
+    return transactions.filter((tx) =>
+      tx.description.toLowerCase().includes(deferredSearch.toLowerCase()),
     );
   }, [transactions, deferredSearch]);
 
@@ -682,13 +658,11 @@ function TransactionSearch({ transactions }) {
     <>
       <input
         value={search}
-        onChange={e => setSearch(e.target.value)}
+        onChange={(e) => setSearch(e.target.value)}
         placeholder="Search transactions"
       />
 
-      <TransactionList
-        transactions={filteredTransactions}
-      />
+      <TransactionList transactions={filteredTransactions} />
     </>
   );
 }
@@ -705,11 +679,8 @@ function TransactionSearch({ transactions }) {
 
 Scenario: User clicks a button to display a large transaction report.
 
-```jsx
-import {
-  useState,
-  useTransition
-} from "react";
+```js
+import { useState, useTransition } from "react";
 
 function TransactionReport() {
   const [reportType, setReportType] = useState("monthly");
@@ -724,17 +695,9 @@ function TransactionReport() {
 
   return (
     <>
-      <button
-        onClick={() => handleReportChange("monthly")}
-      >
-        Monthly
-      </button>
+      <button onClick={() => handleReportChange("monthly")}>Monthly</button>
 
-      <button
-        onClick={() => handleReportChange("yearly")}
-      >
-        Yearly
-      </button>
+      <button onClick={() => handleReportChange("yearly")}>Yearly</button>
 
       {isPending && <p>Updating report...</p>}
 
@@ -793,9 +756,7 @@ Render only visible rows plus a small buffer
 Instead of downloading all 100,000 records, request only 50 or 100 records at a time.
 
 ```javascript
-const response = await fetch(
-  `/api/transactions?page=1&limit=100`
-);
+const response = await fetch(`/api/transactions?page=1&limit=100`);
 
 const data = await response.json();
 
@@ -813,7 +774,7 @@ Benefits:
 
 ```javascript
 const response = await fetch(
-  `/api/transactions?search=salary&sortBy=date&order=desc&page=1&limit=100`
+  `/api/transactions?search=salary&sortBy=date&order=desc&page=1&limit=100`,
 );
 ```
 
@@ -830,7 +791,7 @@ Libraries:
 
 Example using TanStack Virtual:
 
-```jsx
+```js
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
@@ -841,7 +802,7 @@ function TransactionTable({ transactions }) {
     count: transactions.length,
     getScrollElement: () => parentRef.current,
     estimateSize: () => 45,
-    overscan: 5
+    overscan: 5,
   });
 
   return (
@@ -849,16 +810,16 @@ function TransactionTable({ transactions }) {
       ref={parentRef}
       style={{
         height: "500px",
-        overflow: "auto"
+        overflow: "auto",
       }}
     >
       <div
         style={{
           height: virtualizer.getTotalSize(),
-          position: "relative"
+          position: "relative",
         }}
       >
-        {virtualizer.getVirtualItems().map(item => {
+        {virtualizer.getVirtualItems().map((item) => {
           const transaction = transactions[item.index];
 
           return (
@@ -870,7 +831,7 @@ function TransactionTable({ transactions }) {
                 left: 0,
                 width: "100%",
                 height: item.size,
-                transform: `translateY(${item.start}px)`
+                transform: `translateY(${item.start}px)`,
               }}
             >
               {transaction.description}
@@ -902,9 +863,7 @@ If the browser must perform heavy calculations on all 100,000 records, use a Web
 self.onmessage = (event) => {
   const { transactions, minimumAmount } = event.data;
 
-  const result = transactions.filter(
-    tx => tx.amount >= minimumAmount
-  );
+  const result = transactions.filter((tx) => tx.amount >= minimumAmount);
 
   self.postMessage(result);
 };
@@ -945,12 +904,12 @@ A re-render is not necessarily a performance problem. I investigate whether it c
 
 ### **Example of unnecessary re-render**
 
-```jsx
+```js
 function Dashboard() {
   const [count, setCount] = useState(0);
 
   const account = {
-    name: "Savings Account"
+    name: "Savings Account",
   };
 
   const handleClick = () => {
@@ -959,14 +918,9 @@ function Dashboard() {
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Update Counter
-      </button>
+      <button onClick={() => setCount(count + 1)}>Update Counter</button>
 
-      <AccountCard
-        account={account}
-        onClick={handleClick}
-      />
+      <AccountCard account={account} onClick={handleClick} />
     </>
   );
 }
@@ -978,33 +932,24 @@ Even if the account details have not changed, a memoized `AccountCard` would see
 
 ### **Optimized example**
 
-```jsx
-import {
-  useState,
-  useMemo,
-  useCallback,
-  memo
-} from "react";
+```js
+import { useState, useMemo, useCallback, memo } from "react";
 
-const AccountCard = memo(function AccountCard({
-  account,
-  onClick
-}) {
+const AccountCard = memo(function AccountCard({ account, onClick }) {
   console.log("AccountCard rendered");
 
-  return (
-    <button onClick={onClick}>
-      {account.name}
-    </button>
-  );
+  return <button onClick={onClick}>{account.name}</button>;
 });
 
 function Dashboard() {
   const [count, setCount] = useState(0);
 
-  const account = useMemo(() => ({
-    name: "Savings Account"
-  }), []);
+  const account = useMemo(
+    () => ({
+      name: "Savings Account",
+    }),
+    [],
+  );
 
   const handleClick = useCallback(() => {
     console.log("Account clicked");
@@ -1012,14 +957,9 @@ function Dashboard() {
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        Update Counter
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Update Counter</button>
 
-      <AccountCard
-        account={account}
-        onClick={handleClick}
-      />
+      <AccountCard account={account} onClick={handleClick} />
     </>
   );
 }
@@ -1064,15 +1004,19 @@ User clicks the Apply Filter button.
 1. **User clicks Apply Filter**
 
    Browser receives the interaction.
+
 2. **React event handler executes**
 
    Starts an API request.
+
 3. **API takes 4 seconds**
 
    Browser can remain responsive if the request is asynchronous and the main thread is free.
+
 4. **Response arrives**
 
    React updates the transaction table.
+
 5. **Browser renders updated results**
 
    Expensive rendering may contribute to INP.
@@ -1103,9 +1047,7 @@ The user experiences slow data loading, but the API waiting time itself is not n
 Suppose the API returns 50,000 records and React performs expensive synchronous processing and rendering.
 
 ```javascript
-const result = data.filter(tx =>
-  tx.amount > 10000
-);
+const result = data.filter((tx) => tx.amount > 10000);
 
 setTransactions(result);
 ```

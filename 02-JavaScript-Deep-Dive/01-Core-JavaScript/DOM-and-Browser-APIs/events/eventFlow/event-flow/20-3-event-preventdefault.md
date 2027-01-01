@@ -2,16 +2,14 @@
 
 Prevents the browser's default behaviour.
 
-***
+---
 
 ## Link Example
 
 ### Without preventDefault
 
-```jsx
-<a href="https://google.com">
-  Open Google
-</a>
+```js
+<a href="https://google.com">Open Google</a>
 ```
 
 Browser:
@@ -20,20 +18,17 @@ Browser:
 Navigates to Google
 ```
 
-***
+---
 
 ### With preventDefault
 
-```jsx
+```js
 <a
   href="https://google.com"
   onClick={(e) => {
-
     e.preventDefault();
 
-    console.log(
-      "Custom Logic"
-    );
+    console.log("Custom Logic");
   }}
 >
   Open Google
@@ -48,5 +43,4 @@ Custom Logic
 
 Browser does NOT navigate.
 
-***
-
+---

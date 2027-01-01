@@ -201,7 +201,7 @@ Even if `setTimeout` is given a delay of `0ms`, it still has to wait for the cur
 
 To summarize, **Promises** get higher priority than **`setTimeout`** in JavaScript because Promises are handled in the **microtask queue**, which is processed before the **macrotask queue** (which handles tasks like `setTimeout`). This ensures that Promises are resolved as soon as possible after the synchronous code execution, without being delayed by macrotasks.
 
-*******************
+---
 
 # **eventLoop11.md — Review and Senior-Level Corrections**
 
@@ -629,7 +629,7 @@ The browser may skip or delay rendering updates, so do not assume an exact wall-
 
 ### **Example: Animate an element**
 
-```jsx
+```js
 import { useEffect, useRef } from "react";
 
 function Animation() {
@@ -643,8 +643,7 @@ function Animation() {
       position += 2;
 
       if (boxRef.current) {
-        boxRef.current.style.transform =
-          `translateX(${position}px)`;
+        boxRef.current.style.transform = `translateX(${position}px)`;
       }
 
       if (position < 300) {
@@ -665,7 +664,7 @@ function Animation() {
       style={{
         width: 50,
         height: 50,
-        background: "royalblue"
+        background: "royalblue",
       }}
     />
   );

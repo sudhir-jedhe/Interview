@@ -5,7 +5,7 @@
 Because React state must be updated immutably to trigger re-renders, `add` appends items to the end of the array (`[...q, item]`) while `remove` slices off the front item (`q.slice(1)`) and returns the dequeued element:
 
 ```javascript
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 export function useQueue(initialValue = []) {
   const [queue, setQueue] = useState(() => [...initialValue]);
@@ -49,20 +49,19 @@ export function useQueue(initialValue = []) {
     queue,
   };
 }
-
 ```
 
 ### Usage Example
 
 `useQueue` is well-suited for toast notification stacks, sequential job/upload processors, and customer support or print queues where items must be processed in strict arrival order:
 
-```jsx
-import { useQueue } from './useQueue';
+```js
+import { useQueue } from "./useQueue";
 
 function NotificationQueue() {
   const { add, remove, clear, first, last, size, queue } = useQueue([
-    'Welcome back!',
-    'Sync completed',
+    "Welcome back!",
+    "Sync completed",
   ]);
 
   const enqueueTask = () => {
@@ -72,7 +71,7 @@ function NotificationQueue() {
 
   return (
     <div>
-      <div style={{ display: 'flex', gap: 8 }}>
+      <div style={{ display: "flex", gap: 8 }}>
         <button type="button" onClick={enqueueTask}>
           Enqueue Item
         </button>
@@ -85,9 +84,9 @@ function NotificationQueue() {
       </div>
 
       <p>
-        <strong>Queue Size:</strong> {size} |{' '}
-        <strong>Up Next (First):</strong> {first ?? 'None'} |{' '}
-        <strong>Most Recent (Last):</strong> {last ?? 'None'}
+        <strong>Queue Size:</strong> {size} | <strong>Up Next (First):</strong>{" "}
+        {first ?? "None"} | <strong>Most Recent (Last):</strong>{" "}
+        {last ?? "None"}
       </p>
 
       <ol>
@@ -98,13 +97,12 @@ function NotificationQueue() {
     </div>
   );
 }
-
 ```
 
 ### API Reference
 
 | Property / Method  | Type                | Description                                                    |
-| ------------------ | ------------------- | -------------------------------------------------------------- |
+| ------------------ | ------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | **`add(element)`** | `(item: T) => void` | Appends `element` to the tail (end) of the queue.              |
 | **`remove()`**     | `() => T            | undefined`                                                     | Removes the head (front) element from the queue and returns it (`undefined` if empty). |
 | **`clear()`**      | `() => void`        | Removes all elements from the queue (no-op if already empty).  |

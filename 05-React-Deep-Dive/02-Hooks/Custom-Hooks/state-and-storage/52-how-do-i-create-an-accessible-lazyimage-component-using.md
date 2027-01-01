@@ -12,7 +12,7 @@ To create an accessible, production-ready `<LazyImage/>` component backed by the
 
 This component uses the shared `observeElement` manager defined previously.
 
-```tsx
+```js
 import React, { useState, useEffect, useRef } from 'react';
 import { observeElement } from './observerManager';
 import './LazyImage.css';
@@ -199,16 +199,15 @@ export function LazyImage({
     transition: none;
   }
 }
-
 ```
 
 ---
 
 ### 3. Usage Example
 
-```tsx
-import React from 'react';
-import { LazyImage } from './LazyImage';
+```js
+import React from "react";
+import { LazyImage } from "./LazyImage";
 
 export function ProductGallery() {
   return (
@@ -224,18 +223,17 @@ export function ProductGallery() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Accessibility & Performance Rules Followed
 
-* **Explicit Dimensions (`aspect-ratio`):** Declaring `width` and `height` alongside CSS `aspect-ratio` guarantees the browser allocates the exact box dimensions in the layout tree before bytes are fetched, avoiding layout shifts (**CLS score = 0**).
-* **Decorative Placeholders Marked `aria-hidden="true"`:** Placeholders use `alt=""` and `aria-hidden="true"` so screen reader users do not hear low-res descriptions or duplicate image announcements.
-* **`decoding="async"`:** Ensures that offscreen or newly intersecting images decode in a background thread rather than stalling main-thread UI interactivity during scrolling.
-* **`role="alert"` for Errors:** If an image fails to load, assistive technologies are notified with context (`role="alert"`), displaying the original `alt` text as a visible fallback.
-* **`<noscript>` Fallback:** If JavaScript fails to load or the user has scripts disabled, the core `<img>` tag is immediately readable and renderable by both browsers and search indexers.
+- **Explicit Dimensions (`aspect-ratio`):** Declaring `width` and `height` alongside CSS `aspect-ratio` guarantees the browser allocates the exact box dimensions in the layout tree before bytes are fetched, avoiding layout shifts (**CLS score = 0**).
+- **Decorative Placeholders Marked `aria-hidden="true"`:** Placeholders use `alt=""` and `aria-hidden="true"` so screen reader users do not hear low-res descriptions or duplicate image announcements.
+- **`decoding="async"`:** Ensures that offscreen or newly intersecting images decode in a background thread rather than stalling main-thread UI interactivity during scrolling.
+- **`role="alert"` for Errors:** If an image fails to load, assistive technologies are notified with context (`role="alert"`), displaying the original `alt` text as a visible fallback.
+- **`<noscript>` Fallback:** If JavaScript fails to load or the user has scripts disabled, the core `<img>` tag is immediately readable and renderable by both browsers and search indexers.
 
 How do I modify this accessible LazyImage component to support responsive picture and srcset sources?
 
@@ -245,7 +243,7 @@ To support responsive images using `<picture>` and `srcset`, you wrap the inner 
 
 ### 1. Updated Component (`LazyImage.tsx`)
 
-```tsx
+```js
 import React, { useState, useEffect, useRef } from 'react';
 import { observeElement } from './observerManager';
 import './LazyImage.css';
@@ -399,7 +397,7 @@ export function LazyResponsiveImage({
 
 Serve compressed formats based on browser capabilities:
 
-```tsx
+```js
 <LazyResponsiveImage
   src="/images/hero-fallback.jpg"
   alt="Modern architectural house exterior with warm lighting"
@@ -408,23 +406,22 @@ Serve compressed formats based on browser capabilities:
   placeholderSrc="/images/hero-lqip.jpg"
   sources={[
     {
-      srcSet: '/images/hero.avif',
-      type: 'image/avif',
+      srcSet: "/images/hero.avif",
+      type: "image/avif",
     },
     {
-      srcSet: '/images/hero.webp',
-      type: 'image/webp',
+      srcSet: "/images/hero.webp",
+      type: "image/webp",
     },
   ]}
 />
-
 ```
 
 #### Scenario B: Art Direction and Density Switching
 
 Serve different crops or aspect ratios across mobile and desktop, plus retina (`2x`) densities:
 
-```tsx
+```js
 <LazyResponsiveImage
   src="/images/product-desktop-1x.jpg"
   alt="Noise-cancelling wireless headphones in matte black"
@@ -434,25 +431,26 @@ Serve different crops or aspect ratios across mobile and desktop, plus retina (`
   sources={[
     // Mobile Viewport (Portrait crop)
     {
-      media: '(max-width: 768px)',
-      srcSet: '/images/product-mobile-1x.jpg 1x, /images/product-mobile-2x.jpg 2x',
+      media: "(max-width: 768px)",
+      srcSet:
+        "/images/product-mobile-1x.jpg 1x, /images/product-mobile-2x.jpg 2x",
     },
     // Desktop Viewport (Landscape composition)
     {
-      media: '(min-width: 769px)',
-      srcSet: '/images/product-desktop-1x.jpg 1x, /images/product-desktop-2x.jpg 2x',
+      media: "(min-width: 769px)",
+      srcSet:
+        "/images/product-desktop-1x.jpg 1x, /images/product-desktop-2x.jpg 2x",
     },
   ]}
 />
-
 ```
 
 ---
 
 ### Critical Responsive & Accessibility Notes
 
-* **Single `alt` on the `<img>` tag:** The HTML standard assigns accessibility properties (like `alt`, `role`, and ARIA attributes) to the child `<img>` element, never to the parent `<picture>` or `<source>` tags. Screen readers parse only the inner `<img>`.
-* **Dimension Allocation with `aspect-ratio`:** When art-direction changes the aspect ratio across breakpoints (e.g., square `1 / 1` on mobile vs `16 / 9` on desktop), override `aspectRatio` in CSS media queries targeting `.lazy-img-wrapper`:
+- **Single `alt` on the `<img>` tag:** The HTML standard assigns accessibility properties (like `alt`, `role`, and ARIA attributes) to the child `<img>` element, never to the parent `<picture>` or `<source>` tags. Screen readers parse only the inner `<img>`.
+- **Dimension Allocation with `aspect-ratio`:** When art-direction changes the aspect ratio across breakpoints (e.g., square `1 / 1` on mobile vs `16 / 9` on desktop), override `aspectRatio` in CSS media queries targeting `.lazy-img-wrapper`:
 
 ```css
 .hero-responsive-wrapper {
@@ -463,7 +461,6 @@ Serve different crops or aspect ratios across mobile and desktop, plus retina (`
     aspect-ratio: 16 / 9;
   }
 }
-
 ```
 
-* **Correct Order in `sources`:** Browsers evaluate `<source>` tags top-to-bottom and pick the **first matching candidate**. Always order formats from most optimized to least (`image/avif` before `image/webp`), and media queries from most specific to least.
+- **Correct Order in `sources`:** Browsers evaluate `<source>` tags top-to-bottom and pick the **first matching candidate**. Always order formats from most optimized to least (`image/avif` before `image/webp`), and media queries from most specific to least.

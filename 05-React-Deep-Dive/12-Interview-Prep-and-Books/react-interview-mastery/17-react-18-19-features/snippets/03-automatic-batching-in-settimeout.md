@@ -1,6 +1,6 @@
 # Automatic Batching Inside a setTimeout (React 18+)
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
   const [clicks, setClicks] = useState(0);
@@ -13,6 +13,10 @@ function Counter() {
     }, 0);
   }
 
-  return <button onClick={handleClick}>{count} / {clicks}</button>;
+  return (
+    <button onClick={handleClick}>
+      {count} / {clicks}
+    </button>
+  );
 }
 ```

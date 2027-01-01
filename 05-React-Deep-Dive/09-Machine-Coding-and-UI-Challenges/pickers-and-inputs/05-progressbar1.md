@@ -4,7 +4,7 @@ An accessible, customizable React Progress Bar component built with ARIA attribu
 
 ### Component Implementation
 
-```tsx
+```js
 import React from 'react';
 
 interface ProgressBarProps {
@@ -90,9 +90,9 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
 
 ### Interactive Demo Example
 
-```tsx
-import React, { useState, useEffect } from 'react';
-import { ProgressBar } from './ProgressBar';
+```js
+import React, { useState, useEffect } from "react";
+import { ProgressBar } from "./ProgressBar";
 
 export const ProgressDemo = () => {
   const [progress, setProgress] = useState(0);
@@ -107,37 +107,57 @@ export const ProgressDemo = () => {
   return (
     <div
       style={{
-        maxWidth: '480px',
-        margin: '40px auto',
-        padding: '24px',
-        borderRadius: '12px',
-        boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
-        backgroundColor: '#fff',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '24px',
+        maxWidth: "480px",
+        margin: "40px auto",
+        padding: "24px",
+        borderRadius: "12px",
+        boxShadow: "0 4px 16px rgba(0,0,0,0.06)",
+        backgroundColor: "#fff",
+        display: "flex",
+        flexDirection: "column",
+        gap: "24px",
       }}
     >
       <ProgressBar value={progress} label="File Upload" color="#10b981" />
-      <ProgressBar value={progress} label="Processing" color="#8b5cf6" height={12} />
+      <ProgressBar
+        value={progress}
+        label="Processing"
+        color="#8b5cf6"
+        height={12}
+      />
 
       {/* Manual Controls */}
-      <div style={{ display: 'flex', gap: '8px', justifyContent: 'center' }}>
+      <div style={{ display: "flex", gap: "8px", justifyContent: "center" }}>
         <button
           onClick={() => setProgress((p) => Math.max(p - 10, 0))}
-          style={{ padding: '6px 14px', borderRadius: '6px', border: '1px solid #cbd5e1', cursor: 'pointer' }}
+          style={{
+            padding: "6px 14px",
+            borderRadius: "6px",
+            border: "1px solid #cbd5e1",
+            cursor: "pointer",
+          }}
         >
           -10%
         </button>
         <button
           onClick={() => setProgress((p) => Math.min(p + 10, 100))}
-          style={{ padding: '6px 14px', borderRadius: '6px', border: '1px solid #cbd5e1', cursor: 'pointer' }}
+          style={{
+            padding: "6px 14px",
+            borderRadius: "6px",
+            border: "1px solid #cbd5e1",
+            cursor: "pointer",
+          }}
         >
           +10%
         </button>
         <button
           onClick={() => setProgress(0)}
-          style={{ padding: '6px 14px', borderRadius: '6px', border: '1px solid #cbd5e1', cursor: 'pointer' }}
+          style={{
+            padding: "6px 14px",
+            borderRadius: "6px",
+            border: "1px solid #cbd5e1",
+            cursor: "pointer",
+          }}
         >
           Reset
         </button>
@@ -145,14 +165,13 @@ export const ProgressDemo = () => {
     </div>
   );
 };
-
 ```
 
 ---
 
 ### Accessibility Checklist
 
-* **`role="progressbar"`**: Identifies the element as a progress bar to assistive technologies.
-* **`aria-valuenow`**: Exposes the current numeric progress.
-* **`aria-valuemin` & `aria-valuemax**`: Defines the bounds (0 and 100 by default).
-* **`aria-label`**: Assigns a readable description for screen readers.
+- **`role="progressbar"`**: Identifies the element as a progress bar to assistive technologies.
+- **`aria-valuenow`**: Exposes the current numeric progress.
+- **`aria-valuemin` & `aria-valuemax**`: Defines the bounds (0 and 100 by default).
+- **`aria-label`**: Assigns a readable description for screen readers.

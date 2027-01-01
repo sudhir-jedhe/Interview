@@ -8,7 +8,7 @@ The `fetch` API is a native JavaScript API to make HTTP requests.
 
 #### Example in **Functional Component** with `useEffect` and `fetch`
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 function App() {
@@ -114,7 +114,7 @@ npm install axios
 
 #### Example in **Functional Component** with `useEffect` and `axios`
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -211,7 +211,7 @@ You can use both `fetch` and `axios` to make POST requests by passing the requir
 
 #### Example with **`axios`** (POST Request)
 
-```jsx
+```js
 import React, { useState } from "react";
 import axios from "axios";
 
@@ -256,7 +256,7 @@ You can also use `async/await` for cleaner code when dealing with promises.
 
 #### Example with **`fetch` and async/await`**
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 function App() {
@@ -340,7 +340,7 @@ export default axiosInstance;
 
 Now, in your React components, you can import the `axiosInstance` and use it to make API calls.
 
-```jsx
+```js
 // src/components/MyComponent.js
 
 import React, { useState, useEffect } from "react";
@@ -533,7 +533,7 @@ You can create a separate file for `axios` instances or custom hooks for API cal
 
 Both approaches allow you to manage API requests in a centralized and reusable way.
 
-************************
+---
 
 Your notes cover the basic API integration approaches in React. For a **Senior React Developer interview**, I would improve them in a few areas.
 
@@ -627,13 +627,8 @@ export interface User {
   email: string;
 }
 
-export async function getUsers(
-  signal?: AbortSignal
-): Promise<User[]> {
-  const response = await axiosInstance.get<User[]>(
-    "/users",
-    { signal }
-  );
+export async function getUsers(signal?: AbortSignal): Promise<User[]> {
+  const response = await axiosInstance.get<User[]>("/users", { signal });
 
   return response.data;
 }
@@ -672,11 +667,7 @@ export function useUsers() {
       } catch (err) {
         if (controller.signal.aborted) return;
 
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Something went wrong"
-        );
+        setError(err instanceof Error ? err.message : "Something went wrong");
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);
@@ -758,9 +749,7 @@ async function searchUsers(query: string) {
   const currentRequest = ++requestId.current;
 
   try {
-    const response = await fetch(
-      `/api/users?q=${encodeURIComponent(query)}`
-    );
+    const response = await fetch(`/api/users?q=${encodeURIComponent(query)}`);
 
     if (!response.ok) {
       throw new Error("Request failed");
@@ -795,14 +784,8 @@ An important interview distinction:
 Example:
 
 ```typescript
-async function createUser(user: {
-  name: string;
-  email: string;
-}) {
-  const response = await axiosInstance.post(
-    "/users",
-    user
-  );
+async function createUser(user: { name: string; email: string }) {
+  const response = await axiosInstance.post("/users", user);
 
   return response.data;
 }

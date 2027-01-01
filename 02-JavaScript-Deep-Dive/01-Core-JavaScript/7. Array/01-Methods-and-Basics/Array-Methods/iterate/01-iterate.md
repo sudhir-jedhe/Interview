@@ -2,7 +2,7 @@
 
 Array iteration means processing each element of an array one by one.
 
-***
+---
 
 # 1. Traditional `for` Loop
 
@@ -28,7 +28,7 @@ Output:
 
 ✅ Can use `break` and `continue`
 
-***
+---
 
 # 2. `for...of`
 
@@ -52,7 +52,7 @@ Output:
 
 ✅ Most commonly used for iteration
 
-***
+---
 
 # 3. `forEach()`
 
@@ -78,7 +78,7 @@ Output:
 
 ❌ Returns `undefined`
 
-***
+---
 
 # 4. `map()`
 
@@ -87,9 +87,7 @@ Used when transforming data.
 ```javascript
 const arr = [1, 2, 3];
 
-const doubled = arr.map(
-  num => num * 2
-);
+const doubled = arr.map((num) => num * 2);
 
 console.log(doubled);
 ```
@@ -97,14 +95,14 @@ console.log(doubled);
 Output:
 
 ```javascript
-[2, 4, 6]
+[2, 4, 6];
 ```
 
 ✅ Returns a new array
 
 ✅ Commonly used in React rendering
 
-***
+---
 
 # 5. `filter()`
 
@@ -113,9 +111,7 @@ Used for selecting elements.
 ```javascript
 const arr = [1, 2, 3, 4, 5];
 
-const evenNumbers = arr.filter(
-  num => num % 2 === 0
-);
+const evenNumbers = arr.filter((num) => num % 2 === 0);
 
 console.log(evenNumbers);
 ```
@@ -123,10 +119,10 @@ console.log(evenNumbers);
 Output:
 
 ```javascript
-[2, 4]
+[2, 4];
 ```
 
-***
+---
 
 # 6. `reduce()`
 
@@ -135,11 +131,7 @@ Used to accumulate values.
 ```javascript
 const arr = [1, 2, 3, 4];
 
-const sum = arr.reduce(
-  (total, current) =>
-    total + current,
-  0
-);
+const sum = arr.reduce((total, current) => total + current, 0);
 
 console.log(sum);
 ```
@@ -147,25 +139,19 @@ console.log(sum);
 Output:
 
 ```javascript
-10
+10;
 ```
 
-***
+---
 
 # 7. `find()`
 
 Returns the first matching element.
 
 ```javascript
-const users = [
-  { id: 1 },
-  { id: 2 },
-  { id: 3 }
-];
+const users = [{ id: 1 }, { id: 2 }, { id: 3 }];
 
-const user = users.find(
-  user => user.id === 2
-);
+const user = users.find((user) => user.id === 2);
 
 console.log(user);
 ```
@@ -173,10 +159,12 @@ console.log(user);
 Output:
 
 ```javascript
-{ id: 2 }
+{
+  id: 2;
+}
 ```
 
-***
+---
 
 # 8. `findIndex()`
 
@@ -185,9 +173,7 @@ Returns the index of the first matching element.
 ```javascript
 const arr = [10, 20, 30];
 
-const index = arr.findIndex(
-  value => value === 20
-);
+const index = arr.findIndex((value) => value === 20);
 
 console.log(index);
 ```
@@ -195,41 +181,35 @@ console.log(index);
 Output:
 
 ```javascript
-1
+1;
 ```
 
-***
+---
 
 # React Example
 
 ### Rendering List Using `map()`
 
-```jsx
+```js
 function UsersList() {
-  const users = [
-    "Sudhir",
-    "John",
-    "Mike"
-  ];
+  const users = ["Sudhir", "John", "Mike"];
 
   return (
     <>
-      {users.map(user => (
-        <p key={user}>
-          {user}
-        </p>
+      {users.map((user) => (
+        <p key={user}>{user}</p>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # Interview Comparison
 
-| Method        | Purpose           | Returns New Array        |
-| ------------- | ----------------- | ------------------------ |
+| Method        | Purpose           | Returns New Array         |
+| ------------- | ----------------- | ------------------------- |
 | `for`         | General iteration | ❌                        |
 | `for...of`    | General iteration | ❌                        |
 | `forEach()`   | Side effects      | ❌                        |
@@ -239,7 +219,7 @@ function UsersList() {
 | `find()`      | First match       | ❌                        |
 | `findIndex()` | Index lookup      | ❌                        |
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -253,15 +233,10 @@ Use find() when you need only the first matching element.
 
 ### Most Common React Pattern
 
-```jsx
+```js
 users
-  .filter(user => user.active)
-  .map(user => (
-    <UserCard
-      key={user.id}
-      user={user}
-    />
-  ));
+  .filter((user) => user.active)
+  .map((user) => <UserCard key={user.id} user={user} />);
 ```
 
 This combines **filtering** and **rendering** efficiently and is frequently asked in React interviews.

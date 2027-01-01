@@ -6,9 +6,9 @@ In CSS, **opacity** is a property that defines the transparency level of an elem
 
 ```css
 element {
-  opacity: 0;    /* Fully transparent (invisible) */
-  opacity: 0.5;  /* 50% transparent */
-  opacity: 1;    /* Fully opaque (visible) */
+  opacity: 0; /* Fully transparent (invisible) */
+  opacity: 0.5; /* 50% transparent */
+  opacity: 1; /* Fully opaque (visible) */
 }
 ```
 
@@ -78,7 +78,7 @@ Opacity is often used to create overlay effects where one element is placed over
 
 ```html
 <div class="image-container">
-  <img src="image.jpg" alt="A scenic view">
+  <img src="image.jpg" alt="A scenic view" />
   <div class="overlay">This is some overlay text.</div>
 </div>
 ```
@@ -127,12 +127,12 @@ Opacity can be used to "fade" out elements or to create a soft effect, such as m
   transform: translate(-50%, -50%);
   background-color: white;
   padding: 20px;
-  opacity: 0;  /* Initially hidden */
+  opacity: 0; /* Initially hidden */
   transition: opacity 0.5s ease;
 }
 
 .modal.show {
-  opacity: 1;  /* Fully visible when class 'show' is added */
+  opacity: 1; /* Fully visible when class 'show' is added */
 }
 ```
 
@@ -180,7 +180,7 @@ When using color transparency, `rgba()` (Red, Green, Blue, Alpha) or `hsla()` (H
 
 ```css
 .element {
-  background-color: rgba(0, 255, 0, 0.5);  /* Green with 50% transparency */
+  background-color: rgba(0, 255, 0, 0.5); /* Green with 50% transparency */
 }
 ```
 
@@ -233,7 +233,6 @@ This is one of the most common interview questions.
 **Example:**
 
 ```css
-
 /* Entire element becomes transparent */
 .card {
   opacity: 0.5;
@@ -253,7 +252,6 @@ This is one of the most common interview questions.
 .card {
   display: none;
 }
-
 ```
 
 **Interview answer:**
@@ -279,12 +277,10 @@ Yes. Applying opacity to a parent affects the entire rendered group, including i
 Use an alpha color instead of applying opacity to the entire element.
 
 ```css
-
 .card {
   background-color: rgb(0 0 0 / 50%);
   color: white;
 }
-
 ```
 
 ### **Q5. Does opacity create a stacking context?**
@@ -300,12 +296,10 @@ Yes. An element with `opacity: 0` remains in the DOM and can still receive point
 If interaction must be disabled:
 
 ```css
-
 .hidden-element {
   opacity: 0;
   pointer-events: none;
 }
-
 ```
 
 However, `pointer-events: none` does not remove an element from keyboard navigation. For a genuinely hidden interactive element, use an appropriate visibility or DOM-rendering strategy.
@@ -325,7 +319,6 @@ An opacity-zero element can remain interactive, while a visibility-hidden elemen
 Use the CSS transition property.
 
 ```css
-
 .fade-element {
   opacity: 0;
   transition: opacity 300ms ease;
@@ -334,7 +327,6 @@ Use the CSS transition property.
 .fade-element.visible {
   opacity: 1;
 }
-
 ```
 
 ### **Q10. Can opacity be animated?**
@@ -362,12 +354,10 @@ Opacity below `1` creates a new stacking context. Therefore, child elements cann
 ### **Q15. How would you disable a button visually?**
 
 ```css
-
 .button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-
 ```
 
 I would also use the actual HTML `disabled` attribute so that the button is not interactive, rather than relying on opacity alone.
@@ -377,7 +367,6 @@ I would also use the actual HTML `disabled` attribute so that the button is not 
 Use a positioned overlay with a semi-transparent background.
 
 ```css
-
 .image-container {
   position: relative;
 }
@@ -387,7 +376,6 @@ Use a positioned overlay with a semi-transparent background.
   inset: 0;
   background: rgb(0 0 0 / 50%);
 }
-
 ```
 
 ### **Q17. Does opacity improve performance?**
@@ -403,7 +391,6 @@ Opacity can transition smoothly between values. Visibility is discrete, so it do
 Use the `prefers-reduced-motion` media query to remove or minimize transitions for users who request reduced motion.
 
 ```css
-
 .fade-element {
   transition: opacity 300ms ease;
 }
@@ -413,7 +400,6 @@ Use the `prefers-reduced-motion` media query to remove or minimize transitions f
     transition: none;
   }
 }
-
 ```
 
 ### **Q20. How would you manage opacity in a shared React component library?**
@@ -425,7 +411,6 @@ I would define reusable design tokens and component states such as disabled, loa
 ### **Challenge 1: Create a hover fade effect**
 
 ```css
-
 .card {
   opacity: 1;
   transition: opacity 0.3s ease;
@@ -434,13 +419,11 @@ I would define reusable design tokens and component states such as disabled, loa
 .card:hover {
   opacity: 0.6;
 }
-
 ```
 
 ### **Challenge 2: Create a fade-in animation**
 
 ```css
-
 .fade-in {
   opacity: 0;
   animation: fadeIn 0.5s ease forwards;
@@ -455,70 +438,58 @@ I would define reusable design tokens and component states such as disabled, loa
     opacity: 1;
   }
 }
-
 ```
 
 ### **Challenge 3: Create a semi-transparent modal overlay**
 
 ```css
-
 .modal-overlay {
   position: fixed;
   inset: 0;
   background: rgb(0 0 0 / 50%);
 }
-
 ```
 
 ### **Challenge 4: Keep text fully visible over a transparent background**
 
 ```css
-
 .card {
   background: rgb(0 0 0 / 40%);
   color: white;
   padding: 20px;
 }
-
 ```
 
 ### **Challenge 5: Create a disabled button**
 
 ```css
-
 .button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-
 ```
 
 ### **Challenge 6: Hide an element without removing layout space**
 
 ```css
-
 .hidden {
   visibility: hidden;
 }
-
 ```
 
 ### **Challenge 7: Create a fade-out transition**
 
 ```css
-
 .fade-out {
   opacity: 0;
   pointer-events: none;
   transition: opacity 300ms ease;
 }
-
 ```
 
 ### **Challenge 8: Animate a loading overlay**
 
 ```css
-
 .loading-overlay {
   opacity: 0;
   pointer-events: none;
@@ -529,7 +500,6 @@ I would define reusable design tokens and component states such as disabled, loa
   opacity: 1;
   pointer-events: auto;
 }
-
 ```
 
 ## **5. Seven real-world React scenario-based questions**
@@ -594,8 +564,7 @@ I would manage loading state in React, disable the relevant form controls and us
 
 **Scenario:** A financial dashboard displays a loading overlay while fetching account information.
 
-```jsx
-
+```js
 import { useState } from "react";
 
 function LoadingOverlay() {
@@ -603,29 +572,23 @@ function LoadingOverlay() {
 
   return (
     <>
-      <button onClick={() => setLoading(!loading)}>
-        Toggle Loading
-      </button>
+      <button onClick={() => setLoading(!loading)}>Toggle Loading</button>
 
       <div
         className={`loading-overlay ${loading ? "active" : ""}`}
         aria-hidden={!loading}
         inert={!loading}
       >
-        <div className="loader">
-          Loading account information...
-        </div>
+        <div className="loader">Loading account information...</div>
       </div>
     </>
   );
 }
 
 export default LoadingOverlay;
-
 ```
 
 ```css
-
 .loading-overlay {
   position: fixed;
   inset: 0;
@@ -651,7 +614,6 @@ export default LoadingOverlay;
   background: white;
   border-radius: 8px;
 }
-
 ```
 
 **Production consideration:** If this overlay represents a blocking loading state, I would also manage `aria-busy` on the relevant content region, provide an accessible status announcement and prevent inappropriate form submissions.

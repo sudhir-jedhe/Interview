@@ -422,15 +422,13 @@ I would use CSS variables to control the sidebar width and calculate the remaini
 
 In React, I would manage the collapsed state and apply the appropriate class.
 
-```jsx
+```js
 function Dashboard() {
   const [collapsed, setCollapsed] = React.useState(false);
 
   return (
     <div className={`dashboard ${collapsed ? "collapsed" : ""}`}>
-      <button onClick={() => setCollapsed(!collapsed)}>
-        Toggle Sidebar
-      </button>
+      <button onClick={() => setCollapsed(!collapsed)}>Toggle Sidebar</button>
 
       <aside className="sidebar">Navigation</aside>
       <main className="main-content">Dashboard Content</main>
@@ -507,10 +505,7 @@ I would use each function based on its responsibility:
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 280px), 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: clamp(12px, 2vw, 24px);
 }
 
@@ -731,10 +726,7 @@ The browser automatically adjusts the font size within these limits.
 ```css
 .grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 250px), 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 16px;
 }
 ```
@@ -817,7 +809,7 @@ React + CSS solution
 
 **Dashboard.jsx**
 
-```jsx
+```js
 import React, { useState } from "react";
 import "./Dashboard.css";
 
@@ -1054,7 +1046,7 @@ I would use CSS custom properties to manage sidebar width dynamically.
 
 React implementation:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Dashboard() {
@@ -1065,7 +1057,7 @@ function Dashboard() {
       <aside>
         <button
           aria-expanded={!collapsed}
-          onClick={() => setCollapsed(prev => !prev)}
+          onClick={() => setCollapsed((prev) => !prev)}
         >
           Toggle Sidebar
         </button>
@@ -1224,18 +1216,13 @@ My approach would be:
 
 **Example:**
 
-```jsx
+```js
 import React, { useState, useCallback } from "react";
 
-const Sidebar = React.memo(function Sidebar({
-  collapsed,
-  onToggle
-}) {
+const Sidebar = React.memo(function Sidebar({ collapsed, onToggle }) {
   return (
     <aside>
-      <button onClick={onToggle}>
-        {collapsed ? "Expand" : "Collapse"}
-      </button>
+      <button onClick={onToggle}>{collapsed ? "Expand" : "Collapse"}</button>
 
       {!collapsed && <nav>Dashboard Navigation</nav>}
     </aside>
@@ -1250,15 +1237,12 @@ function Dashboard() {
   const [collapsed, setCollapsed] = useState(false);
 
   const handleToggle = useCallback(() => {
-    setCollapsed(prev => !prev);
+    setCollapsed((prev) => !prev);
   }, []);
 
   return (
     <div className={`dashboard ${collapsed ? "collapsed" : ""}`}>
-      <Sidebar
-        collapsed={collapsed}
-        onToggle={handleToggle}
-      />
+      <Sidebar collapsed={collapsed} onToggle={handleToggle} />
 
       <DashboardContent />
     </div>
@@ -1328,7 +1312,7 @@ const viewports = [
   { width: 375, height: 812 },
   { width: 768, height: 1024 },
   { width: 1366, height: 768 },
-  { width: 1920, height: 1080 }
+  { width: 1920, height: 1080 },
 ];
 
 for (const viewport of viewports) {
@@ -1337,13 +1321,13 @@ for (const viewport of viewports) {
 
     await page.goto("/dashboard");
 
-    await expect(
-      page.locator(".dashboard")
-    ).toBeVisible();
+    await expect(page.locator(".dashboard")).toBeVisible();
 
     const hasHorizontalOverflow = await page.evaluate(() => {
-      return document.documentElement.scrollWidth >
-        document.documentElement.clientWidth;
+      return (
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth
+      );
     });
 
     expect(hasHorizontalOverflow).toBe(false);

@@ -40,21 +40,21 @@ Here is an architectural breakdown and code implementation for building a resili
 
 #### WebSockets vs. Polling Matrix
 
-* **Polling (Short/Long):** Best for low-frequency updates ($>10\text{s}$) or static catalog data. At scale, HTTP overhead ($1\text{KB}+$ headers per request) strains backend infrastructure.
-* **WebSockets:** Ideal for bidirectional, high-frequency ($100\text{ms}\text{--}1\text{s}$) data feeds (e.g., stock tickers, system metrics). Established over a single TCP connection, eliminating HTTP handshake overhead.
-* **SSE (Server-Sent Events):** Best for unidirectional text/event streams (e.g., AI token generation, live news feeds) with native auto-reconnection built into the browser `EventSource` API.
+- **Polling (Short/Long):** Best for low-frequency updates ($>10\text{s}$) or static catalog data. At scale, HTTP overhead ($1\text{KB}+$ headers per request) strains backend infrastructure.
+- **WebSockets:** Ideal for bidirectional, high-frequency ($100\text{ms}\text{--}1\text{s}$) data feeds (e.g., stock tickers, system metrics). Established over a single TCP connection, eliminating HTTP handshake overhead.
+- **SSE (Server-Sent Events):** Best for unidirectional text/event streams (e.g., AI token generation, live news feeds) with native auto-reconnection built into the browser `EventSource` API.
 
 #### State Management & Caching
 
-* **Decoupled Ingestion Buffer:** incoming socket messages are collected in a mutable buffer (`useRef` or in-memory array) outside the React render lifecycle.
-* **Batch Flushing:** A timer or `requestAnimationFrame` flushes the accumulated updates into state at fixed intervals (e.g., every $100\text{ms}$ or $10\text{ FPS}$).
-* **Atomic Subscriptions:** State is stored in a normalized structure (`Record<string, Metric>`). Widgets subscribe only to their relevant key to prevent cross-widget re-renders.
+- **Decoupled Ingestion Buffer:** incoming socket messages are collected in a mutable buffer (`useRef` or in-memory array) outside the React render lifecycle.
+- **Batch Flushing:** A timer or `requestAnimationFrame` flushes the accumulated updates into state at fixed intervals (e.g., every $100\text{ms}$ or $10\text{ FPS}$).
+- **Atomic Subscriptions:** State is stored in a normalized structure (`Record<string, Metric>`). Widgets subscribe only to their relevant key to prevent cross-widget re-renders.
 
 #### Error Handling & Reconnection
 
-* **Exponential Backoff with Jitter:** Prevents connection "thundering herd" issues on the backend when recovering from micro-outages.
-* **Heartbeat Ping/Pong:** Detects silently dropped TCP connections ("zombie sockets").
-* **Sequence Numbers / Gap Detection:** Detects missed messages during brief disconnections and triggers a delta catch-up fetch via REST.
+- **Exponential Backoff with Jitter:** Prevents connection "thundering herd" issues on the backend when recovering from micro-outages.
+- **Heartbeat Ping/Pong:** Detects silently dropped TCP connections ("zombie sockets").
+- **Sequence Numbers / Gap Detection:** Detects missed messages during brief disconnections and triggers a delta catch-up fetch via REST.
 
 ---
 
@@ -64,7 +64,7 @@ Create an atomic store that holds normalized metric entries.
 
 ```typescript
 // stores/useDashboardStore.ts
-import { create } from 'zustand';
+import { create } from "zustand";
 
 export interface MetricData {
   id: string;
@@ -76,14 +76,18 @@ export interface MetricData {
 
 interface DashboardState {
   metrics: Record<string, MetricData>;
-  connectionStatus: 'CONNECTING' | 'CONNECTED' | 'DISCONNECTED' | 'RECONNECTING';
-  setConnectionStatus: (status: DashboardState['connectionStatus']) => void;
+  connectionStatus:
+    | "CONNECTING"
+    | "CONNECTED"
+    | "DISCONNECTED"
+    | "RECONNECTING";
+  setConnectionStatus: (status: DashboardState["connectionStatus"]) => void;
   updateBatchMetrics: (updates: MetricData[]) => void;
 }
 
 export const useDashboardStore = create<DashboardState>((set) => ({
   metrics: {},
-  connectionStatus: 'DISCONNECTED',
+  connectionStatus: "DISCONNECTED",
 
   setConnectionStatus: (status) => set({ connectionStatus: status }),
 
@@ -98,7 +102,6 @@ export const useDashboardStore = create<DashboardState>((set) => ({
       return { metrics: nextMetrics };
     }),
 }));
-
 ```
 
 ---
@@ -109,8 +112,8 @@ This hook manages heartbeats, exponential backoff reconnects, message buffering,
 
 ```typescript
 // hooks/useRealtimeStream.ts
-import { useEffect, useRef } from 'react';
-import { useDashboardStore, MetricData } from '../stores/useDashboardStore';
+import { useEffect, useRef } from "react";
+import { useDashboardStore, MetricData } from "../stores/useDashboardStore";
 
 interface UseRealtimeOptions {
   url: string;
@@ -148,7 +151,7 @@ export function useRealtimeStream({
       if (!isComponentMounted) return;
 
       setConnectionStatus(
-        reconnectAttemptsRef.current === 0 ? 'CONNECTING' : 'RECONNECTING'
+        reconnectAttemptsRef.current === 0 ? "CONNECTING" : "RECONNECTING",
       );
 
       const ws = new WebSocket(url);
@@ -156,7 +159,7 @@ export function useRealtimeStream({
 
       ws.onopen = () => {
         if (!isComponentMounted) return;
-        setConnectionStatus('CONNECTED');
+        setConnectionStatus("CONNECTED");
         reconnectAttemptsRef.current = 0; // Reset backoff count
         startHeartbeat();
       };
@@ -166,25 +169,25 @@ export function useRealtimeStream({
           const message = JSON.parse(event.data);
 
           // Handle server ping response
-          if (message.type === 'PONG') return;
+          if (message.type === "PONG") return;
 
-          if (message.type === 'METRIC_UPDATE') {
+          if (message.type === "METRIC_UPDATE") {
             // Push directly to buffer (NO React state update triggered here!)
             bufferRef.current.push(message.payload);
           }
         } catch (err) {
-          console.error('Failed to parse socket payload:', err);
+          console.error("Failed to parse socket payload:", err);
         }
       };
 
       ws.onerror = (err) => {
-        console.error('WebSocket Error:', err);
+        console.error("WebSocket Error:", err);
       };
 
       ws.onclose = (event) => {
         if (!isComponentMounted) return;
         stopHeartbeat();
-        setConnectionStatus('DISCONNECTED');
+        setConnectionStatus("DISCONNECTED");
 
         // Execute Exponential Backoff Reconnection with Random Jitter
         const maxAttempts = 5;
@@ -194,10 +197,14 @@ export function useRealtimeStream({
           const jitter = Math.random() * 1000;
           const delay = baseDelay + jitter;
 
-          console.warn(`Socket closed. Reconnecting in ${Math.round(delay)}ms...`);
+          console.warn(
+            `Socket closed. Reconnecting in ${Math.round(delay)}ms...`,
+          );
           setTimeout(connect, delay);
         } else {
-          console.error('Max connection attempts reached. Manual refresh required.');
+          console.error(
+            "Max connection attempts reached. Manual refresh required.",
+          );
         }
       };
     }
@@ -207,7 +214,7 @@ export function useRealtimeStream({
       stopHeartbeat();
       heartbeatTimerRef.current = setInterval(() => {
         if (wsRef.current?.readyState === WebSocket.OPEN) {
-          wsRef.current.send(JSON.stringify({ type: 'PING' }));
+          wsRef.current.send(JSON.stringify({ type: "PING" }));
         }
       }, heartbeatIntervalMs);
     }
@@ -227,9 +234,14 @@ export function useRealtimeStream({
         wsRef.current.close();
       }
     };
-  }, [url, flushIntervalMs, heartbeatIntervalMs, updateBatchMetrics, setConnectionStatus]);
+  }, [
+    url,
+    flushIntervalMs,
+    heartbeatIntervalMs,
+    updateBatchMetrics,
+    setConnectionStatus,
+  ]);
 }
-
 ```
 
 ---
@@ -238,7 +250,7 @@ export function useRealtimeStream({
 
 Wrap child widgets in `React.memo` and subscribe **atomically** to single keys inside the Zustand store.
 
-```tsx
+```js
 // components/MetricWidget.tsx
 import React from 'react';
 import { useDashboardStore, MetricData } from '../stores/useDashboardStore';
@@ -290,7 +302,7 @@ MetricWidget.displayName = 'MetricWidget';
 
 ### 5. Main Dashboard Container Page
 
-```tsx
+```js
 // pages/LiveDashboard.tsx
 import React from 'react';
 import { useRealtimeStream } from '../hooks/useRealtimeStream';

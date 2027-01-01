@@ -28,7 +28,7 @@ Install `@aws-sdk/client-s3` and `@aws-sdk/s3-request-presigner`. These actions 
 
 ```typescript
 // app/actions/s3MultipartActions.ts
-'use server';
+"use server";
 
 import {
   S3Client,
@@ -37,9 +37,9 @@ import {
   CompleteMultipartUploadCommand,
   AbortMultipartUploadCommand,
   CompletedPart,
-} from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import crypto from 'crypto';
+} from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import crypto from "crypto";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -59,7 +59,7 @@ export async function startMultipartUpload({
   fileName: string;
   fileType: string;
 }) {
-  const key = `multipart/${crypto.randomUUID()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+  const key = `multipart/${crypto.randomUUID()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
 
   const command = new CreateMultipartUploadCommand({
     Bucket: BUCKET,
@@ -104,7 +104,9 @@ export async function finalizeMultipartUpload({
   parts: CompletedPart[];
 }) {
   // S3 requires parts to be strictly sorted by PartNumber ascending
-  const sortedParts = [...parts].sort((a, b) => (a.PartNumber ?? 0) - (b.PartNumber ?? 0));
+  const sortedParts = [...parts].sort(
+    (a, b) => (a.PartNumber ?? 0) - (b.PartNumber ?? 0),
+  );
 
   const command = new CompleteMultipartUploadCommand({
     Bucket: BUCKET,
@@ -136,7 +138,6 @@ export async function cancelMultipartUpload({
   });
   await s3.send(command);
 }
-
 ```
 
 ---
@@ -154,7 +155,6 @@ S3 requires the `ETag` header exposed so client JavaScript can read the cryptogr
     "ExposeHeaders": ["ETag"]
   }
 ]
-
 ```
 
 ---
@@ -163,7 +163,7 @@ S3 requires the `ETag` header exposed so client JavaScript can read the cryptogr
 
 AWS S3 imposes a **minimum part size of 5 MB** (except for the last part). We slice the `File` using `File.prototype.slice()` and control parallel uploads using a worker pool (e.g., 4 concurrent chunk uploads).
 
-```tsx
+```js
 'use client';
 
 import React, { useState, useRef } from 'react';
@@ -373,6 +373,6 @@ function uploadChunkWithRetry({
 
 ### Critical Production Optimizations
 
-* **S3 Lifecycle Rules (AbortIncompleteMultipartUpload):** If a user closes the browser tab mid-upload, S3 retains uploaded chunks indefinitely, racking up storage costs. Set an S3 Lifecycle Rule on the bucket to automatically delete incomplete multipart uploads after **1 to 3 days**.
-* **ETag Format Stripping:** S3's `ETag` response header includes surrounding quotes (e.g., `"\"2b34a...\""`). Pass the clean alphanumeric hash string to `finalizeMultipartUpload`.
-* **Chunk Retry Mechanism:** For unstable mobile connections, wrap individual chunk uploads in an exponential backoff loop (up to 3 retries) before failing the entire upload.
+- **S3 Lifecycle Rules (AbortIncompleteMultipartUpload):** If a user closes the browser tab mid-upload, S3 retains uploaded chunks indefinitely, racking up storage costs. Set an S3 Lifecycle Rule on the bucket to automatically delete incomplete multipart uploads after **1 to 3 days**.
+- **ETag Format Stripping:** S3's `ETag` response header includes surrounding quotes (e.g., `"\"2b34a...\""`). Pass the clean alphanumeric hash string to `finalizeMultipartUpload`.
+- **Chunk Retry Mechanism:** For unstable mobile connections, wrap individual chunk uploads in an exponential backoff loop (up to 3 retries) before failing the entire upload.

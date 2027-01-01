@@ -11,47 +11,27 @@ A reusable hook for:
 ✅ Interview Machine Coding
 ```
 
-***
+---
 
 # Basic `useStep`
 
-```jsx
+```js
 import { useState } from "react";
 
-export function useStep(
-  totalSteps = 1,
-  initialStep = 1
-) {
-  const [step, setStep] =
-    useState(initialStep);
+export function useStep(totalSteps = 1, initialStep = 1) {
+  const [step, setStep] = useState(initialStep);
 
-  const next = () =>
-    setStep(current =>
-      Math.min(
-        totalSteps,
-        current + 1
-      )
-    );
+  const next = () => setStep((current) => Math.min(totalSteps, current + 1));
 
-  const prev = () =>
-    setStep(current =>
-      Math.max(
-        1,
-        current - 1
-      )
-    );
+  const prev = () => setStep((current) => Math.max(1, current - 1));
 
-  const goTo = value => {
-    if (
-      value >= 1 &&
-      value <= totalSteps
-    ) {
+  const goTo = (value) => {
+    if (value >= 1 && value <= totalSteps) {
       setStep(value);
     }
   };
 
-  const reset = () =>
-    setStep(initialStep);
+  const reset = () => setStep(initialStep);
 
   return {
     step,
@@ -59,185 +39,101 @@ export function useStep(
     prev,
     goTo,
     reset,
-    isFirstStep:
-      step === 1,
-    isLastStep:
-      step === totalSteps,
+    isFirstStep: step === 1,
+    isLastStep: step === totalSteps,
     totalSteps,
   };
 }
 ```
 
-***
+---
 
 # Usage
 
-```jsx
+```js
 function App() {
-  const {
-    step,
-    next,
-    prev,
-    isFirstStep,
-    isLastStep,
-  } = useStep(3);
+  const { step, next, prev, isFirstStep, isLastStep } = useStep(3);
 
   return (
     <div>
-      <h1>
-        Step {step}
-      </h1>
+      <h1>Step {step}</h1>
 
-      {!isFirstStep && (
-        <button
-          onClick={prev}
-        >
-          Previous
-        </button>
-      )}
+      {!isFirstStep && <button onClick={prev}>Previous</button>}
 
-      {!isLastStep && (
-        <button
-          onClick={next}
-        >
-          Next
-        </button>
-      )}
+      {!isLastStep && <button onClick={next}>Next</button>}
     </div>
   );
 }
 ```
 
-***
+---
 
 # Advanced Version (Steps Array)
 
-```jsx
+```js
 import { useState } from "react";
 
-export function useStep(
-  steps = []
-) {
-  const [index, setIndex] =
-    useState(0);
+export function useStep(steps = []) {
+  const [index, setIndex] = useState(0);
 
-  const next = () =>
-    setIndex(i =>
-      Math.min(
-        i + 1,
-        steps.length - 1
-      )
-    );
+  const next = () => setIndex((i) => Math.min(i + 1, steps.length - 1));
 
-  const prev = () =>
-    setIndex(i =>
-      Math.max(0, i - 1)
-    );
+  const prev = () => setIndex((i) => Math.max(0, i - 1));
 
-  const goTo = step =>
-    setIndex(step);
+  const goTo = (step) => setIndex(step);
 
   return {
-    currentStep:
-      steps[index],
-    currentIndex:
-      index,
-    totalSteps:
-      steps.length,
+    currentStep: steps[index],
+    currentIndex: index,
+    totalSteps: steps.length,
     next,
     prev,
     goTo,
-    isFirst:
-      index === 0,
-    isLast:
-      index ===
-      steps.length - 1,
+    isFirst: index === 0,
+    isLast: index === steps.length - 1,
   };
 }
 ```
 
-***
+---
 
 # Event Wizard Example
 
-```jsx
-const {
-  currentStep,
-  next,
-  prev,
-} = useStep([
-  "Event",
-  "Location",
-  "Date",
-]);
+```js
+const { currentStep, next, prev } = useStep(["Event", "Location", "Date"]);
 
 return (
   <>
-    {currentStep ===
-      "Event" && (
-      <EventForm />
-    )}
+    {currentStep === "Event" && <EventForm />}
 
-    {currentStep ===
-      "Location" && (
-      <LocationForm />
-    )}
+    {currentStep === "Location" && <LocationForm />}
 
-    {currentStep ===
-      "Date" && (
-      <DateForm />
-    )}
+    {currentStep === "Date" && <DateForm />}
 
-    <button
-      onClick={prev}
-    >
-      Back
-    </button>
+    <button onClick={prev}>Back</button>
 
-    <button
-      onClick={next}
-    >
-      Next
-    </button>
+    <button onClick={next}>Next</button>
   </>
 );
 ```
 
-***
+---
 
 # Production Version (With Validation)
 
-```jsx
-export function useStep(
-  totalSteps,
-  validateStep
-) {
-  const [step, setStep] =
-    useState(1);
+```js
+export function useStep(totalSteps, validateStep) {
+  const [step, setStep] = useState(1);
 
   const next = async () => {
-    const valid =
-      await validateStep(
-        step
-      );
+    const valid = await validateStep(step);
 
     if (!valid) return;
 
-    setStep(s =>
-      Math.min(
-        totalSteps,
-        s + 1
-      )
-    );
+    setStep((s) => Math.min(totalSteps, s + 1));
   };
 
-  const prev = () =>
-    setStep(s =>
-      Math.max(
-        1,
-        s - 1
-      )
-    );
+  const prev = () => setStep((s) => Math.max(1, s - 1));
 
   return {
     step,
@@ -247,46 +143,29 @@ export function useStep(
 }
 ```
 
-***
+---
 
 # Enterprise Version (Store Step Data)
 
-```jsx
-export function useStepWizard(
-  totalSteps
-) {
-  const [step, setStep] =
-    useState(1);
+```js
+export function useStepWizard(totalSteps) {
+  const [step, setStep] = useState(1);
 
-  const [values, setValues] =
-    useState({});
+  const [values, setValues] = useState({});
 
-  const saveStepData =
-    data => {
-      setValues(prev => ({
-        ...prev,
-        ...data,
-      }));
-    };
+  const saveStepData = (data) => {
+    setValues((prev) => ({
+      ...prev,
+      ...data,
+    }));
+  };
 
   return {
     step,
     values,
     saveStepData,
-    next: () =>
-      setStep(s =>
-        Math.min(
-          totalSteps,
-          s + 1
-        )
-      ),
-    prev: () =>
-      setStep(s =>
-        Math.max(
-          1,
-          s - 1
-        )
-      ),
+    next: () => setStep((s) => Math.min(totalSteps, s + 1)),
+    prev: () => setStep((s) => Math.max(1, s - 1)),
   };
 }
 ```
@@ -304,7 +183,7 @@ export function useStepWizard(
 
 Values persist between steps.
 
-***
+---
 
 # Senior Interview Follow-Up
 
@@ -364,7 +243,7 @@ This is the `useStep` hook implementation typically expected in Senior React int
 
 Below are **real-world `useStep` wizard examples** frequently asked in Senior React interviews.
 
-***
+---
 
 # 1. Amazon Checkout Flow
 
@@ -386,7 +265,7 @@ Place Order
 
 ### useStep
 
-```jsx
+```js
 const checkoutSteps = [
   "cart",
   "shipping",
@@ -396,16 +275,12 @@ const checkoutSteps = [
   "success",
 ];
 
-const {
-  currentStep,
-  next,
-  prev,
-} = useStep(checkoutSteps);
+const { currentStep, next, prev } = useStep(checkoutSteps);
 ```
 
 ### Conditional Navigation
 
-```jsx
+```js
 if (cartItems.length === 0) {
   return <EmptyCart />;
 }
@@ -413,7 +288,7 @@ if (cartItems.length === 0) {
 
 ### Persist Data
 
-```jsx
+```js
 {
   shippingAddress,
   paymentMethod,
@@ -421,7 +296,7 @@ if (cartItems.length === 0) {
 }
 ```
 
-***
+---
 
 # 2. Event Creation Wizard
 
@@ -447,7 +322,7 @@ Skip Location
 Date & Settings
 ```
 
-```jsx
+```js
 if (isOnline) {
   goTo(3);
 }
@@ -455,18 +330,13 @@ if (isOnline) {
 
 ### State
 
-```jsx
+```js
 {
-  name,
-  description,
-  isOnline,
-  location,
-  date,
-  capacity
+  (name, description, isOnline, location, date, capacity);
 }
 ```
 
-***
+---
 
 # 3. Employee Onboarding
 
@@ -488,7 +358,7 @@ Review & Submit
 
 ### Step Validation
 
-```jsx
+```js
 next() only after
 
 firstName ✅
@@ -499,10 +369,10 @@ phone ✅
 
 ### Persist Documents
 
-```jsx
-resume.pdf
-aadhaar.pdf
-photo.jpg
+```js
+resume.pdf;
+aadhaar.pdf;
+photo.jpg;
 ```
 
 ### Progress
@@ -512,7 +382,7 @@ Step 4/6
 66% Complete
 ```
 
-***
+---
 
 # 4. Insurance Application
 
@@ -542,13 +412,13 @@ Age > 60
 Extra Medical Questions
 ```
 
-```jsx
+```js
 if (age > 60) {
   goTo("medical");
 }
 ```
 
-***
+---
 
 # 5. Loan Application
 
@@ -580,25 +450,22 @@ Self Employed
 Business Information
 ```
 
-```jsx
-if (
-  employmentType ===
-  "SELF_EMPLOYED"
-) {
+```js
+if (employmentType === "SELF_EMPLOYED") {
   goTo("business");
 }
 ```
 
 ### Persisted Data
 
-```jsx
+```js
 PAN
 Income
 Bank Details
 IT Returns
 ```
 
-***
+---
 
 # 6. TurboTax Filing Wizard
 
@@ -640,67 +507,41 @@ Insert:
 Business Expenses Step
 ```
 
-```jsx
-steps.push(
-  "businessExpenses"
-);
+```js
+steps.push("businessExpenses");
 ```
 
-***
+---
 
 # Generic Enterprise `useStepWizard`
 
-```jsx
-function useStepWizard(
-  initialSteps
-) {
-  const [steps, setSteps] =
-    useState(initialSteps);
+```js
+function useStepWizard(initialSteps) {
+  const [steps, setSteps] = useState(initialSteps);
 
-  const [index, setIndex] =
-    useState(0);
+  const [index, setIndex] = useState(0);
 
-  const [data, setData] =
-    useState({});
+  const [data, setData] = useState({});
 
-  const saveData =
-    values => {
-      setData(prev => ({
-        ...prev,
-        ...values,
-      }));
-    };
+  const saveData = (values) => {
+    setData((prev) => ({
+      ...prev,
+      ...values,
+    }));
+  };
 
-  const next = () =>
-    setIndex(i =>
-      Math.min(
-        i + 1,
-        steps.length - 1
-      )
-    );
+  const next = () => setIndex((i) => Math.min(i + 1, steps.length - 1));
 
-  const prev = () =>
-    setIndex(i =>
-      Math.max(0, i - 1)
-    );
+  const prev = () => setIndex((i) => Math.max(0, i - 1));
 
-  const appendStep =
-    stepName => {
-      if (
-        !steps.includes(
-          stepName
-        )
-      ) {
-        setSteps(prev => [
-          ...prev,
-          stepName,
-        ]);
-      }
-    };
+  const appendStep = (stepName) => {
+    if (!steps.includes(stepName)) {
+      setSteps((prev) => [...prev, stepName]);
+    }
+  };
 
   return {
-    currentStep:
-      steps[index],
+    currentStep: steps[index],
     index,
     data,
     saveData,
@@ -711,7 +552,7 @@ function useStepWizard(
 }
 ```
 
-***
+---
 
 # Architecture Used in Large Products
 
@@ -733,13 +574,13 @@ Progress Tracker
 Review Page
 ```
 
-***
+---
 
 # Senior Interview Follow-up Questions
 
 ### Q. How do you persist step data?
 
-```jsx
+```js
 Context
 Redux Toolkit
 URL State
@@ -747,15 +588,12 @@ LocalStorage
 Backend Draft API
 ```
 
-***
+---
 
 ### Q. How do you support Resume Later?
 
-```jsx
-localStorage.setItem(
-  "wizardDraft",
-  JSON.stringify(data)
-);
+```js
+localStorage.setItem("wizardDraft", JSON.stringify(data));
 ```
 
 or
@@ -764,11 +602,11 @@ or
 Save Draft API
 ```
 
-***
+---
 
 ### Q. How do you support dynamic steps?
 
-```jsx
+```js
 steps.splice(...)
 steps.push(...)
 steps.filter(...)
@@ -776,7 +614,7 @@ steps.filter(...)
 
 based on user answers.
 
-***
+---
 
 ### Q. How do you handle validation?
 
@@ -788,11 +626,11 @@ Zod
 
 Validate before:
 
-```jsx
+```js
 next();
 ```
 
-***
+---
 
 # Staff Engineer Answer
 

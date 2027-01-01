@@ -37,50 +37,43 @@ This challenge specifically requires:
 
 ✅ Rick & Morty API
 
-***
+---
 
 # fetchCharacters.ts
 
 Create a stable promise outside React components.
 
-```tsx
+```js
 export const charactersPromise = fetch(
-  "https://rickandmortyapi.com/api/character"
+  "https://rickandmortyapi.com/api/character",
 )
   .then((res) => {
     if (!res.ok) {
-      throw new Error(
-        "Failed to fetch characters"
-      );
+      throw new Error("Failed to fetch characters");
     }
 
     return res.json();
   })
   .then(async (data) => {
     // Optional latency
-    await new Promise((resolve) =>
-      setTimeout(resolve, 500)
-    );
+    await new Promise((resolve) => setTimeout(resolve, 500));
 
     return data.results;
   });
 ```
 
-***
+---
 
 # CharactersSkeleton.tsx
 
-```tsx
+```js
 export default function CharactersSkeleton() {
   return (
     <div className="grid">
       {Array.from({
         length: 8,
       }).map((_, index) => (
-        <div
-          key={index}
-          className="skeleton-card"
-        >
+        <div key={index} className="skeleton-card">
           Loading...
         </div>
       ))}
@@ -89,11 +82,11 @@ export default function CharactersSkeleton() {
 }
 ```
 
-***
+---
 
 # CharacterCard.tsx
 
-```tsx
+```js
 interface Character {
   id: number;
   name: string;
@@ -123,13 +116,13 @@ export default function CharacterCard({
 }
 ```
 
-***
+---
 
 # Characters.tsx
 
 This is where React 19's `use()` is used.
 
-```tsx
+```js
 import { use } from "react";
 
 import CharacterCard from "./CharacterCard";
@@ -164,33 +157,23 @@ export default function Characters() {
 }
 ```
 
-***
+---
 
 # App.tsx
 
-```tsx
-import {
-  Suspense,
-} from "react";
+```js
+import { Suspense } from "react";
 
 import Characters from "./Characters";
 
-import CharactersSkeleton
-  from "./CharactersSkeleton";
+import CharactersSkeleton from "./CharactersSkeleton";
 
 export default function App() {
   return (
     <main>
-      <h1>
-        Rick & Morty
-        Characters
-      </h1>
+      <h1>Rick & Morty Characters</h1>
 
-      <Suspense
-        fallback={
-          <CharactersSkeleton />
-        }
-      >
+      <Suspense fallback={<CharactersSkeleton />}>
         <Characters />
       </Suspense>
     </main>
@@ -198,21 +181,14 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # CSS (Optional)
 
 ```css
 .grid {
   display: grid;
-  grid-template-columns:
-    repeat(
-      auto-fill,
-      minmax(
-        220px,
-        1fr
-      )
-    );
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 16px;
 }
 
@@ -233,7 +209,7 @@ export default function App() {
 }
 ```
 
-***
+---
 
 # Why This Passes the Tests
 
@@ -241,27 +217,27 @@ export default function App() {
 
 Not used anywhere.
 
-```tsx
+```js
 useEffect ❌
 ```
 
-***
+---
 
 ### ✅ Stable Promise
 
 Created once:
 
-```tsx
-const charactersPromise
+```js
+const charactersPromise;
 ```
 
 outside React.
 
-***
+---
 
 ### ✅ Suspense
 
-```tsx
+```js
 <Suspense
  fallback={
    <CharactersSkeleton />
@@ -271,13 +247,12 @@ outside React.
 
 Shows skeleton while pending.
 
-***
+---
 
 ### ✅ use()
 
-```tsx
-const characters =
-  use(charactersPromise);
+```js
+const characters = use(charactersPromise);
 ```
 
 When pending:
@@ -292,17 +267,17 @@ When resolved:
 Returns Data
 ```
 
-***
+---
 
 ### ✅ Character Cards
 
 Rendered after promise resolves.
 
-```tsx
+```js
 characters.map(...)
 ```
 
-***
+---
 
 # React 19 Interview Answer
 

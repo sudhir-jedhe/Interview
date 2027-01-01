@@ -2,8 +2,8 @@ In traditional React, handling async mutations (like form submissions, liking a 
 
 React 19 replaces this with **Actions**, centered around two hooks:
 
-* **`useActionState`**: Manages the lifecycle of an async mutation (pending state, returned state/data, error handling, and progressive enhancement).
-* **`useOptimistic`**: Displays speculative UI updates instantly while the async Action is in flight, automatically rolling back if the action fails.
+- **`useActionState`**: Manages the lifecycle of an async mutation (pending state, returned state/data, error handling, and progressive enhancement).
+- **`useOptimistic`**: Displays speculative UI updates instantly while the async Action is in flight, automatically rolling back if the action fails.
 
 ---
 
@@ -11,7 +11,7 @@ React 19 replaces this with **Actions**, centered around two hooks:
 
 A classic mutation with optimistic UI and error rollbacks previously required extensive manual plumbing:
 
-```tsx
+```js
 // ❌ Legacy Pattern: 5+ state variables, useEffect synchronizers, manual rollback
 function LikeButtonLegacy({ postId, initialLikes }) {
   const [likes, setLikes] = useState(initialLikes);
@@ -34,7 +34,7 @@ function LikeButtonLegacy({ postId, initialLikes }) {
     try {
       await api.likePost(postId); // 2. Async API mutation
     } catch (err) {
-      setLikes(previousLikes);    // 3. Manual rollback on error
+      setLikes(previousLikes); // 3. Manual rollback on error
       setError(err.message);
     } finally {
       setIsPending(false);
@@ -50,7 +50,6 @@ function LikeButtonLegacy({ postId, initialLikes }) {
     </div>
   );
 }
-
 ```
 
 ---
@@ -59,7 +58,7 @@ function LikeButtonLegacy({ postId, initialLikes }) {
 
 With React 19, mutations are written as async Actions. React automatically manages pending transitions, optimistic branches, and rollbacks.
 
-```tsx
+```js
 'use client';
 
 import { useActionState, useOptimistic } from 'react';
@@ -135,16 +134,16 @@ export function TitleEditor({ initialTitle }: { initialTitle: string }) {
 
 #### 1. `useActionState`
 
-* **Signature:** `const [state, formAction, isPending] = useActionState(actionFn, initialState, permalink?)`
-* **Automatic Transition Wrapping:** When `formAction` runs, React wraps the execution in a concurrent transition (`startTransition`).
-* **Built-in Pending State:** `isPending` is a true boolean reflecting whether the async action is currently resolving.
-* **Form & Non-Form Invocation:** Can be passed directly to `<form action={formAction}>` (with progressive enhancement support) or called imperatively (`formAction(payload)`).
+- **Signature:** `const [state, formAction, isPending] = useActionState(actionFn, initialState, permalink?)`
+- **Automatic Transition Wrapping:** When `formAction` runs, React wraps the execution in a concurrent transition (`startTransition`).
+- **Built-in Pending State:** `isPending` is a true boolean reflecting whether the async action is currently resolving.
+- **Form & Non-Form Invocation:** Can be passed directly to `<form action={formAction}>` (with progressive enhancement support) or called imperatively (`formAction(payload)`).
 
 #### 2. `useOptimistic`
 
-* **Signature:** `const [optimisticState, setOptimisticState] = useOptimistic(passthroughState, updateFn)`
-* **In-Flight Branching:** When `setOptimisticState` is called within a transition, React renders the temporary optimistic UI immediately.
-* **Automatic Rollback on Rejection:** As soon as the Action finishes (whether it returns new state or throws an error), React drops the temporary branch and re-renders using the real committed state from `useActionState`. No manual cleanup or `previousState` ref bookkeeping is required.
+- **Signature:** `const [optimisticState, setOptimisticState] = useOptimistic(passthroughState, updateFn)`
+- **In-Flight Branching:** When `setOptimisticState` is called within a transition, React renders the temporary optimistic UI immediately.
+- **Automatic Rollback on Rejection:** As soon as the Action finishes (whether it returns new state or throws an error), React drops the temporary branch and re-renders using the real committed state from `useActionState`. No manual cleanup or `previousState` ref bookkeeping is required.
 
 ---
 

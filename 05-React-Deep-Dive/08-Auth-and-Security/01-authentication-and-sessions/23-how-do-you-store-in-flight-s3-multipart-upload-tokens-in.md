@@ -20,7 +20,7 @@ export interface CompletedPart {
 }
 
 export interface InFlightUpload {
-  fileId: string;       // Fingerprint: `${name}-${size}-${lastModified}`
+  fileId: string; // Fingerprint: `${name}-${size}-${lastModified}`
   fileName: string;
   fileSize: number;
   uploadId: string;
@@ -29,8 +29,8 @@ export interface InFlightUpload {
   updatedAt: number;
 }
 
-const DB_NAME = 'S3UploadResumeDB';
-const STORE_NAME = 'active_uploads';
+const DB_NAME = "S3UploadResumeDB";
+const STORE_NAME = "active_uploads";
 
 function openDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -39,7 +39,7 @@ function openDB(): Promise<IDBDatabase> {
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, { keyPath: 'fileId' });
+        db.createObjectStore(STORE_NAME, { keyPath: "fileId" });
       }
     };
 
@@ -48,27 +48,34 @@ function openDB(): Promise<IDBDatabase> {
   });
 }
 
-export async function saveUploadSession(session: InFlightUpload): Promise<void> {
+export async function saveUploadSession(
+  session: InFlightUpload,
+): Promise<void> {
   const db = await openDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const tx = db.transaction(STORE_NAME, "readwrite");
     tx.objectStore(STORE_NAME).put(session);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
 }
 
-export async function getUploadSession(fileId: string): Promise<InFlightUpload | null> {
+export async function getUploadSession(
+  fileId: string,
+): Promise<InFlightUpload | null> {
   const db = await openDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readonly');
+    const tx = db.transaction(STORE_NAME, "readonly");
     const req = tx.objectStore(STORE_NAME).get(fileId);
     req.onsuccess = () => resolve(req.result || null);
     req.onerror = () => reject(req.error);
   });
 }
 
-export async function updateUploadedPart(fileId: string, part: CompletedPart): Promise<void> {
+export async function updateUploadedPart(
+  fileId: string,
+  part: CompletedPart,
+): Promise<void> {
   const session = await getUploadSession(fileId);
   if (!session) return;
 
@@ -80,13 +87,12 @@ export async function updateUploadedPart(fileId: string, part: CompletedPart): P
 export async function clearUploadSession(fileId: string): Promise<void> {
   const db = await openDB();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const tx = db.transaction(STORE_NAME, "readwrite");
     tx.objectStore(STORE_NAME).delete(fileId);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
 }
-
 ```
 
 ---
@@ -97,7 +103,7 @@ You reuse the standard S3 multipart Server Actions (`startMultipartUpload`, `get
 
 ```typescript
 // app/actions/s3MultipartActions.ts
-'use server';
+"use server";
 
 import {
   S3Client,
@@ -106,9 +112,9 @@ import {
   CompleteMultipartUploadCommand,
   AbortMultipartUploadCommand,
   CompletedPart,
-} from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import crypto from 'crypto';
+} from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import crypto from "crypto";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -120,35 +126,84 @@ const s3 = new S3Client({
 
 const BUCKET = process.env.AWS_S3_BUCKET_NAME!;
 
-export async function startMultipartUpload({ fileName, fileType }: { fileName: string; fileType: string }) {
-  const key = `multipart/${crypto.randomUUID()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
-  const res = await s3.send(new CreateMultipartUploadCommand({ Bucket: BUCKET, Key: key, ContentType: fileType }));
+export async function startMultipartUpload({
+  fileName,
+  fileType,
+}: {
+  fileName: string;
+  fileType: string;
+}) {
+  const key = `multipart/${crypto.randomUUID()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
+  const res = await s3.send(
+    new CreateMultipartUploadCommand({
+      Bucket: BUCKET,
+      Key: key,
+      ContentType: fileType,
+    }),
+  );
   return { uploadId: res.UploadId!, key };
 }
 
-export async function getPresignedPartUrl({ key, uploadId, partNumber }: { key: string; uploadId: string; partNumber: number }) {
-  const command = new UploadPartCommand({ Bucket: BUCKET, Key: key, UploadId: uploadId, PartNumber: partNumber });
+export async function getPresignedPartUrl({
+  key,
+  uploadId,
+  partNumber,
+}: {
+  key: string;
+  uploadId: string;
+  partNumber: number;
+}) {
+  const command = new UploadPartCommand({
+    Bucket: BUCKET,
+    Key: key,
+    UploadId: uploadId,
+    PartNumber: partNumber,
+  });
   const presignedUrl = await getSignedUrl(s3, command, { expiresIn: 900 });
   return { presignedUrl };
 }
 
-export async function finalizeMultipartUpload({ key, uploadId, parts }: { key: string; uploadId: string; parts: CompletedPart[] }) {
-  const sortedParts = [...parts].sort((a, b) => (a.PartNumber ?? 0) - (b.PartNumber ?? 0));
+export async function finalizeMultipartUpload({
+  key,
+  uploadId,
+  parts,
+}: {
+  key: string;
+  uploadId: string;
+  parts: CompletedPart[];
+}) {
+  const sortedParts = [...parts].sort(
+    (a, b) => (a.PartNumber ?? 0) - (b.PartNumber ?? 0),
+  );
   await s3.send(
     new CompleteMultipartUploadCommand({
       Bucket: BUCKET,
       Key: key,
       UploadId: uploadId,
       MultipartUpload: { Parts: sortedParts },
-    })
+    }),
   );
-  return { key, publicUrl: `https://${BUCKET}.s3.${process.env.AWS_REGION}.amazonaws.com/${key}` };
+  return {
+    key,
+    publicUrl: `https://${BUCKET}.s3.${process.env.AWS_REGION}.amazonaws.com/${key}`,
+  };
 }
 
-export async function cancelMultipartUpload({ key, uploadId }: { key: string; uploadId: string }) {
-  await s3.send(new AbortMultipartUploadCommand({ Bucket: BUCKET, Key: key, UploadId: uploadId }));
+export async function cancelMultipartUpload({
+  key,
+  uploadId,
+}: {
+  key: string;
+  uploadId: string;
+}) {
+  await s3.send(
+    new AbortMultipartUploadCommand({
+      Bucket: BUCKET,
+      Key: key,
+      UploadId: uploadId,
+    }),
+  );
 }
-
 ```
 
 ---
@@ -157,7 +212,7 @@ export async function cancelMultipartUpload({ key, uploadId }: { key: string; up
 
 When a file is selected, the component checks IndexedDB for an existing session matching the file's fingerprint:
 
-```tsx
+```js
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -457,6 +512,6 @@ function uploadChunk({
 
 ### Core Edge Cases Handled
 
-* **Session Cleanup on Completion:** When `finalizeMultipartUpload` succeeds, `clearUploadSession(fileId)` cleans up IndexedDB so subsequent uploads of a file with identical metadata start fresh.
-* **Transient Network Drops:** If a mobile or Wi-Fi drop interrupts an individual chunk, the browser can re-attempt the upload without losing earlier completed chunks.
-* **Bucket S3 CORS Requirement:** The S3 bucket CORS policy must expose the `ETag` response header (`"ExposeHeaders": ["ETag"]`) for the client JavaScript to read and store the part hashes.
+- **Session Cleanup on Completion:** When `finalizeMultipartUpload` succeeds, `clearUploadSession(fileId)` cleans up IndexedDB so subsequent uploads of a file with identical metadata start fresh.
+- **Transient Network Drops:** If a mobile or Wi-Fi drop interrupts an individual chunk, the browser can re-attempt the upload without losing earlier completed chunks.
+- **Bucket S3 CORS Requirement:** The S3 bucket CORS policy must expose the `ETag` response header (`"ExposeHeaders": ["ETag"]`) for the client JavaScript to read and store the part hashes.

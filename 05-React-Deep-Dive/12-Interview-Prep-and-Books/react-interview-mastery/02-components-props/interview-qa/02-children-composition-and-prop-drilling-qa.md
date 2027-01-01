@@ -3,7 +3,7 @@
 **Q: What is `props.children`, and where does it come from?**
 It's a special prop automatically populated with whatever is nested between a component's opening and closing JSX tags. It lets a component act as a generic container/wrapper without knowing what will be rendered inside it — the basis for components like `Modal`, `Card`, or `Layout`.
 
-```jsx
+```js
 function Card({ children }) {
   return <div className="card">{children}</div>;
 }

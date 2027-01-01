@@ -11,7 +11,7 @@ This pattern keeps your JSX clean. `React.lazy` receives a resolved module conta
 
 #### 1. Define the Local Backup Component (`host/src/fallbacks/LocalBillingFallback.tsx`)
 
-```tsx
+```js
 // src/fallbacks/LocalBillingFallback.tsx
 import React from 'react';
 
@@ -47,7 +47,7 @@ export default LocalBillingFallback;
 
 ```typescript
 // src/utils/federationFallback.ts
-import { ComponentType, lazy } from 'react';
+import { ComponentType, lazy } from "react";
 
 interface LoadWithFallbackOptions<T> {
   remoteLoader: () => Promise<{ default: ComponentType<T> }>;
@@ -78,10 +78,15 @@ export function lazyWithLocalFallback<T = any>({
       } catch (err) {
         attemptsLeft--;
         if (attemptsLeft >= 0) {
-          console.warn(`[MFE Fallback] Remote load failed. Retrying in ${retryDelay}ms... (${attemptsLeft} retries left)`);
+          console.warn(
+            `[MFE Fallback] Remote load failed. Retrying in ${retryDelay}ms... (${attemptsLeft} retries left)`,
+          );
           await new Promise((resolve) => setTimeout(resolve, retryDelay));
         } else {
-          console.error('[MFE Fallback] Remote completely unreachable. Loading local fallback component.', err);
+          console.error(
+            "[MFE Fallback] Remote completely unreachable. Loading local fallback component.",
+            err,
+          );
           if (onFallbackTriggered) {
             onFallbackTriggered(err);
           }
@@ -95,36 +100,42 @@ export function lazyWithLocalFallback<T = any>({
     return fallbackLoader();
   });
 }
-
 ```
 
 ---
 
 #### 3. Consume in Host Component
 
-```tsx
+```js
 // src/App.tsx
-import React, { Suspense } from 'react';
-import { lazyWithLocalFallback } from './utils/federationFallback';
+import React, { Suspense } from "react";
+import { lazyWithLocalFallback } from "./utils/federationFallback";
 
 // Dynamically attempts remoteApp/BillingDashboard, drops back to local copy on failure
 const BillingComponent = lazyWithLocalFallback({
-  remoteLoader: () => import('remoteBillingApp/BillingDashboard'),
-  fallbackLoader: () => import('./fallbacks/LocalBillingFallback'),
+  remoteLoader: () => import("remoteBillingApp/BillingDashboard"),
+  fallbackLoader: () => import("./fallbacks/LocalBillingFallback"),
   retries: 2,
   retryDelay: 1000,
   onFallbackTriggered: (err) => {
     // Optional telemetry alert (e.g. Sentry / Datadog)
-    console.warn('Telemetry Event: Remote Billing MFE down, running on local fallback.', err);
+    console.warn(
+      "Telemetry Event: Remote Billing MFE down, running on local fallback.",
+      err,
+    );
   },
 });
 
 export function App() {
   return (
-    <div style={{ padding: '24px', maxWidth: '800px', margin: '0 auto' }}>
+    <div style={{ padding: "24px", maxWidth: "800px", margin: "0 auto" }}>
       <h1>Enterprise Dashboard</h1>
 
-      <Suspense fallback={<div className="p-4 text-slate-400">Loading Billing Section...</div>}>
+      <Suspense
+        fallback={
+          <div className="p-4 text-slate-400">Loading Billing Section...</div>
+        }
+      >
         <BillingComponent userId="usr_98431" />
       </Suspense>
     </div>
@@ -132,7 +143,6 @@ export function App() {
 }
 
 export default App;
-
 ```
 
 ---
@@ -143,7 +153,7 @@ If you maintain immutable versioned deployments on your CDN (e.g., `v2.4.0`, `v2
 
 ```typescript
 // src/utils/multiVersionFallback.ts
-import { ComponentType, lazy } from 'react';
+import { ComponentType, lazy } from "react";
 
 interface VersionFailoverOptions {
   versions: string[]; // e.g. ['https://cdn.example.com/v2.4.0/remoteEntry.js', 'https://cdn.example.com/v2.3.9/remoteEntry.js']
@@ -161,7 +171,7 @@ export function lazyWithVersionFailover({
       try {
         console.log(`[Failover] Trying remote version at: ${url}`);
         const container = await import(/* @vite-ignore */ url);
-        if (typeof container.get === 'function') {
+        if (typeof container.get === "function") {
           const factory = await container.get(moduleName);
           return factory();
         }
@@ -169,15 +179,18 @@ export function lazyWithVersionFailover({
           return { default: container[moduleName] };
         }
       } catch (err) {
-        console.warn(`[Failover] Failed loading version from ${url}. Trying next fallback...`);
+        console.warn(
+          `[Failover] Failed loading version from ${url}. Trying next fallback...`,
+        );
       }
     }
 
-    console.error('[Failover] All remote CDN versions failed. Loading bundled local fallback.');
+    console.error(
+      "[Failover] All remote CDN versions failed. Loading bundled local fallback.",
+    );
     return localFallback();
   });
 }
-
 ```
 
 ---
@@ -186,7 +199,7 @@ export function lazyWithVersionFailover({
 
 If you prefer managing fallbacks via JSX layout hierarchy:
 
-```tsx
+```js
 // src/components/RemoteBoundaryWithFallback.tsx
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 
@@ -222,13 +235,14 @@ export class RemoteBoundaryWithFallback extends Component<Props, State> {
 
 #### Usage in JSX
 
-```tsx
-<RemoteBoundaryWithFallback fallback={<LocalBillingFallback userId="usr_98431" />}>
+```js
+<RemoteBoundaryWithFallback
+  fallback={<LocalBillingFallback userId="usr_98431" />}
+>
   <Suspense fallback={<div>Loading remote...</div>}>
     <RemoteBillingDashboard userId="usr_98431" />
   </Suspense>
 </RemoteBoundaryWithFallback>
-
 ```
 
 ---

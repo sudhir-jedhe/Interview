@@ -2,10 +2,8 @@
 
 Provides an accessible label when visible text is missing.
 
-```jsx
-<button aria-label="Close dialog">
-  ✕
-</button>
+```js
+<button aria-label="Close dialog">✕</button>
 ```
 
 Screen Reader:
@@ -14,5 +12,4 @@ Screen Reader:
 Close dialog button
 ```
 
-***
-
+---

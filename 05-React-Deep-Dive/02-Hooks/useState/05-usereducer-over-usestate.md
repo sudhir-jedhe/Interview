@@ -30,8 +30,8 @@ Let’s compare `useState` and `useReducer` for managing a counter:
 
 #### **Using `useState`**
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const CounterWithUseState = () => {
   const [count, setCount] = useState(0);
@@ -55,15 +55,15 @@ Here, `useState` is used to manage the `count` state. The `increment` and `decre
 
 #### **Using `useReducer`**
 
-```jsx
-import React, { useReducer } from 'react';
+```js
+import React, { useReducer } from "react";
 
 // Reducer function
 const counterReducer = (state, action) => {
   switch (action.type) {
-    case 'increment':
+    case "increment":
       return { count: state.count + 1 };
-    case 'decrement':
+    case "decrement":
       return { count: state.count - 1 };
     default:
       return state;
@@ -73,12 +73,12 @@ const counterReducer = (state, action) => {
 const CounterWithUseReducer = () => {
   // Initial state
   const initialState = { count: 0 };
-  
+
   // useReducer with the reducer function and initial state
   const [state, dispatch] = useReducer(counterReducer, initialState);
 
-  const increment = () => dispatch({ type: 'increment' });
-  const decrement = () => dispatch({ type: 'decrement' });
+  const increment = () => dispatch({ type: "increment" });
+  const decrement = () => dispatch({ type: "decrement" });
 
   return (
     <div>
@@ -125,37 +125,37 @@ For example, in large forms, managing state through a `useReducer` with actions 
 
 Here’s an example of using `useReducer` to manage a form with multiple fields and actions.
 
-```jsx
-import React, { useReducer } from 'react';
+```js
+import React, { useReducer } from "react";
 
 // Reducer function for form state
 const formReducer = (state, action) => {
   switch (action.type) {
-    case 'SET_NAME':
+    case "SET_NAME":
       return { ...state, name: action.payload };
-    case 'SET_EMAIL':
+    case "SET_EMAIL":
       return { ...state, email: action.payload };
-    case 'RESET':
-      return { name: '', email: '' };
+    case "RESET":
+      return { name: "", email: "" };
     default:
       return state;
   }
 };
 
 const FormWithUseReducer = () => {
-  const initialState = { name: '', email: '' };
+  const initialState = { name: "", email: "" };
   const [state, dispatch] = useReducer(formReducer, initialState);
 
   const handleNameChange = (event) => {
-    dispatch({ type: 'SET_NAME', payload: event.target.value });
+    dispatch({ type: "SET_NAME", payload: event.target.value });
   };
 
   const handleEmailChange = (event) => {
-    dispatch({ type: 'SET_EMAIL', payload: event.target.value });
+    dispatch({ type: "SET_EMAIL", payload: event.target.value });
   };
 
   const handleReset = () => {
-    dispatch({ type: 'RESET' });
+    dispatch({ type: "RESET" });
   };
 
   return (
@@ -163,11 +163,7 @@ const FormWithUseReducer = () => {
       <form>
         <div>
           <label>Name:</label>
-          <input
-            type="text"
-            value={state.name}
-            onChange={handleNameChange}
-          />
+          <input type="text" value={state.name} onChange={handleNameChange} />
         </div>
         <div>
           <label>Email:</label>
@@ -177,7 +173,9 @@ const FormWithUseReducer = () => {
             onChange={handleEmailChange}
           />
         </div>
-        <button type="button" onClick={handleReset}>Reset</button>
+        <button type="button" onClick={handleReset}>
+          Reset
+        </button>
       </form>
       <div>
         <h3>Form Data:</h3>

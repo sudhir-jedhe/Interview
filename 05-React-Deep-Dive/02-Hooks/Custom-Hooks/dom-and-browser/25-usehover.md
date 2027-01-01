@@ -1,4 +1,4 @@
-```jsx
+```js
 import { Ref, useCallback, useRef, useState } from "react";
 import { Ref, useCallback, useRef, useState } from "react";
 import { useCallback, useLayoutEffect, useState } from "react";
@@ -111,7 +111,7 @@ export function useHover<T extends HTMLElement | null>(): [
 
 Here is a production-ready `useHover` React hook. It uses a callback ref pattern so it works reliably even with dynamically rendered elements, conditional components, or refs passed down to children.
 
-```jsx
+```js
 import { useState, useCallback, useRef } from "react";
 
 /**
@@ -150,7 +150,6 @@ export function useHover() {
 
   return [ref, isHovered];
 }
-
 ```
 
 ---
@@ -159,7 +158,7 @@ export function useHover() {
 
 #### 1. Standard Button Hover
 
-```jsx
+```js
 function HoverButton() {
   const [hoverRef, isHovered] = useHover();
 
@@ -180,12 +179,11 @@ function HoverButton() {
     </button>
   );
 }
-
 ```
 
 #### 2. Conditional / Dynamically Rendered Element
 
-```jsx
+```js
 function DynamicCard() {
   const [hoverRef, isHovered] = useHover();
   const [showCard, setShowCard] = useState(true);
@@ -209,13 +207,12 @@ function DynamicCard() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Callback Ref Pattern:** Uses a callback ref instead of a static `useRef` object. This ensures event listeners attach reliably even if the element is conditionally rendered (`{show && <div ref={hoverRef} />}`) or swapped dynamically.
-* **Modern Pointer/Mouse Handling:** Uses `mouseenter` and `mouseleave` rather than `mouseover`/`mouseout` to avoid event bubbling artifacts when moving between nested child elements inside the target container.
-* **Leak-Free Teardown:** Guarantees listeners are detached when elements unmount or nodes swap out.
+- **Callback Ref Pattern:** Uses a callback ref instead of a static `useRef` object. This ensures event listeners attach reliably even if the element is conditionally rendered (`{show && <div ref={hoverRef} />}`) or swapped dynamically.
+- **Modern Pointer/Mouse Handling:** Uses `mouseenter` and `mouseleave` rather than `mouseover`/`mouseout` to avoid event bubbling artifacts when moving between nested child elements inside the target container.
+- **Leak-Free Teardown:** Guarantees listeners are detached when elements unmount or nodes swap out.

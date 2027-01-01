@@ -9,7 +9,7 @@ Instead of loading all 5000 records at once, you can load a small subset initial
   - Append new records as the user scrolls down the dropdown.
   - Use **Intersection Observer API** to detect when the user has reached the bottom of the dropdown and trigger a new fetch.
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 const DropdownWithInfiniteScroll = ({ fetchData }) => {
@@ -68,7 +68,7 @@ Example using **`react-window`**:
 npm install react-window
 ```
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 import { FixedSizeList as List } from "react-window";
 
@@ -111,7 +111,7 @@ For dropdowns with large datasets, allow the user to filter the items by typing.
   - Use a controlled input field and debounce the input to send a request only after the user has stopped typing for a brief period.
   - Only fetch data when needed (i.e., when the user types in the search box).
 
-```jsx
+```js
 import React, { useState } from "react";
 import { debounce } from "lodash";
 
@@ -157,7 +157,7 @@ Instead of showing all the records, divide the records into pages. Users can sel
   - Fetch records in pages and display the first page initially.
   - Provide pagination controls to allow users to navigate through pages.
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 const PaginatedDropdown = ({ fetchData }) => {

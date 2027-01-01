@@ -5,11 +5,11 @@ It features:
 1. **Desktop App Navigation Flow**: Hovering adjacent top-level menus automatically opens them once any menu is active.
 2. **Keyboard Traversal (WAI-ARIA 1.2 Menubar Spec)**:
 
-* `ArrowLeft` / `ArrowRight`: Traverses top-level menubar triggers (and closes/switches submenus).
-* `ArrowDown` / `ArrowUp`: Navigates up and down inside the active menu list.
-* `Home` / `End`: Jumps to the first/last items.
-* `Escape`: Closes the open menu and refocuses its top-level trigger.
-* `Enter` / `Space`: Activates buttons, toggles checkboxes, or selects radio items.
+- `ArrowLeft` / `ArrowRight`: Traverses top-level menubar triggers (and closes/switches submenus).
+- `ArrowDown` / `ArrowUp`: Navigates up and down inside the active menu list.
+- `Home` / `End`: Jumps to the first/last items.
+- `Escape`: Closes the open menu and refocuses its top-level trigger.
+- `Enter` / `Space`: Activates buttons, toggles checkboxes, or selects radio items.
 
 1. **Compound API Primitives**: `Menubar`, `MenubarMenu`, `MenubarTrigger`, `MenubarPortal`, `MenubarContent`, `MenubarItem`, `MenubarCheckboxItem`, `MenubarRadioGroup`, `MenubarRadioItem`, `MenubarShortcut`, `MenubarSeparator`, `MenubarGroup`, `MenubarLabel`.
 2. **Collision Handling & Portals**: Clamps to viewport boundaries and renders menus into `document.body` via React Portals.
@@ -18,7 +18,7 @@ It features:
 
 ### 1. Menubar Root & Item Context Engine
 
-```tsx
+```js
 // components/MenubarContext.tsx
 import React, { createContext, useContext, useState, useRef, useId } from 'react';
 
@@ -61,7 +61,7 @@ export const useMenuScope = () => {
 
 ### 2. Compound Component Implementation
 
-```tsx
+```js
 // components/Menubar.tsx
 import React, { useState, useRef, useEffect, useCallback, useId, forwardRef } from 'react';
 import { createPortal } from 'react-dom';
@@ -593,9 +593,9 @@ export const MenubarGroup: React.FC<{ children: React.ReactNode }> = ({ children
 
 ### 3. Complete Desktop Application Menubar Showcase
 
-```tsx
+```js
 // App.tsx
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Menubar,
   MenubarMenu,
@@ -608,7 +608,7 @@ import {
   MenubarShortcut,
   MenubarSeparator,
   MenubarLabel,
-} from './components/Menubar';
+} from "./components/Menubar";
 
 export default function App() {
   // Checkbox states
@@ -617,24 +617,26 @@ export default function App() {
   const [alwaysShowToolbar, setAlwaysShowToolbar] = useState(true);
 
   // Radio states
-  const [activeProfile, setActiveProfile] = useState('work');
-  const [themeMode, setThemeMode] = useState('system');
+  const [activeProfile, setActiveProfile] = useState("work");
+  const [themeMode, setThemeMode] = useState("system");
 
   return (
     <div
       style={{
         padding: 32,
         maxWidth: 960,
-        margin: '0 auto',
-        fontFamily: 'Inter, system-ui, sans-serif',
-        color: '#0f172a',
+        margin: "0 auto",
+        fontFamily: "Inter, system-ui, sans-serif",
+        color: "#0f172a",
       }}
     >
       <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 8 }}>
         Desktop App Menubar (From Scratch)
       </h1>
-      <p style={{ color: '#64748b', fontSize: 14, marginBottom: 24 }}>
-        Accessible Base UI / Radix style compound menubar. Use <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to traverse, or click and hover across items.
+      <p style={{ color: "#64748b", fontSize: 14, marginBottom: 24 }}>
+        Accessible Base UI / Radix style compound menubar. Use <kbd>←</kbd>{" "}
+        <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to traverse, or click and hover
+        across items.
       </p>
 
       {/* Main Desktop Menubar */}
@@ -660,7 +662,7 @@ export default function App() {
               Print... <MenubarShortcut>⌘P</MenubarShortcut>
             </MenubarItem>
             <MenubarSeparator />
-            <MenubarItem style={{ color: '#dc2626' }}>
+            <MenubarItem style={{ color: "#dc2626" }}>
               Quit Application <MenubarShortcut>⌘Q</MenubarShortcut>
             </MenubarItem>
           </MenubarContent>
@@ -698,13 +700,22 @@ export default function App() {
           <MenubarTrigger>View</MenubarTrigger>
           <MenubarContent>
             <MenubarLabel>Display Options</MenubarLabel>
-            <MenubarCheckboxItem checked={alwaysShowToolbar} onCheckedChange={setAlwaysShowToolbar}>
+            <MenubarCheckboxItem
+              checked={alwaysShowToolbar}
+              onCheckedChange={setAlwaysShowToolbar}
+            >
               Always Show Toolbar
             </MenubarCheckboxItem>
-            <MenubarCheckboxItem checked={showBookmarks} onCheckedChange={setShowBookmarks}>
+            <MenubarCheckboxItem
+              checked={showBookmarks}
+              onCheckedChange={setShowBookmarks}
+            >
               Show Bookmarks Bar <MenubarShortcut>⇧⌘B</MenubarShortcut>
             </MenubarCheckboxItem>
-            <MenubarCheckboxItem checked={showDevTools} onCheckedChange={setShowDevTools}>
+            <MenubarCheckboxItem
+              checked={showDevTools}
+              onCheckedChange={setShowDevTools}
+            >
               Developer Tools <MenubarShortcut>⌥⌘I</MenubarShortcut>
             </MenubarCheckboxItem>
             <MenubarSeparator />
@@ -725,9 +736,16 @@ export default function App() {
           <MenubarTrigger>Profiles</MenubarTrigger>
           <MenubarContent>
             <MenubarLabel>Switch User Profile</MenubarLabel>
-            <MenubarRadioGroup value={activeProfile} onValueChange={setActiveProfile}>
-              <MenubarRadioItem value="personal">Personal (Default)</MenubarRadioItem>
-              <MenubarRadioItem value="work">Work Space (Admin)</MenubarRadioItem>
+            <MenubarRadioGroup
+              value={activeProfile}
+              onValueChange={setActiveProfile}
+            >
+              <MenubarRadioItem value="personal">
+                Personal (Default)
+              </MenubarRadioItem>
+              <MenubarRadioItem value="work">
+                Work Space (Admin)
+              </MenubarRadioItem>
               <MenubarRadioItem value="guest">Guest Session</MenubarRadioItem>
             </MenubarRadioGroup>
 
@@ -745,10 +763,14 @@ export default function App() {
         <MenubarMenu>
           <MenubarTrigger>Help</MenubarTrigger>
           <MenubarContent>
-            <MenubarItem icon={<span>📖</span>}>Documentation & Guide</MenubarItem>
+            <MenubarItem icon={<span>📖</span>}>
+              Documentation & Guide
+            </MenubarItem>
             <MenubarItem icon={<span>💬</span>}>Community Forums</MenubarItem>
             <MenubarSeparator />
-            <MenubarItem icon={<span>ℹ️</span>}>About Workspace App</MenubarItem>
+            <MenubarItem icon={<span>ℹ️</span>}>
+              About Workspace App
+            </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
       </Menubar>
@@ -758,23 +780,32 @@ export default function App() {
         style={{
           marginTop: 40,
           padding: 20,
-          backgroundColor: '#f8fafc',
-          border: '1px solid #e2e8f0',
+          backgroundColor: "#f8fafc",
+          border: "1px solid #e2e8f0",
           borderRadius: 8,
           fontSize: 13,
           lineHeight: 1.6,
         }}
       >
-        <div style={{ fontWeight: 700, marginBottom: 8 }}>Active Settings Feed:</div>
-        <div>Bookmarks Bar: <strong>{showBookmarks ? 'Visible' : 'Hidden'}</strong></div>
-        <div>Developer Tools: <strong>{showDevTools ? 'Open' : 'Closed'}</strong></div>
-        <div>Active Profile: <strong>{activeProfile.toUpperCase()}</strong></div>
-        <div>Theme Preference: <strong>{themeMode}</strong></div>
+        <div style={{ fontWeight: 700, marginBottom: 8 }}>
+          Active Settings Feed:
+        </div>
+        <div>
+          Bookmarks Bar: <strong>{showBookmarks ? "Visible" : "Hidden"}</strong>
+        </div>
+        <div>
+          Developer Tools: <strong>{showDevTools ? "Open" : "Closed"}</strong>
+        </div>
+        <div>
+          Active Profile: <strong>{activeProfile.toUpperCase()}</strong>
+        </div>
+        <div>
+          Theme Preference: <strong>{themeMode}</strong>
+        </div>
       </div>
     </div>
   );
 }
-
 ```
 
 ---

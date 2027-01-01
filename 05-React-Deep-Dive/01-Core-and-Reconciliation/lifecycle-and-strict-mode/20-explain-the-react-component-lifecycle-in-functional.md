@@ -8,16 +8,15 @@ Every React component progresses through three core phases:
 
 The component appears on the screen for the first time.
 
-* **Trigger:** Component is first instantiated and rendered into the DOM.
-* **Mechanism:** Code inside `useEffect` with an **empty dependency array (`[]`)** executes once after the initial render.
-* **Common Use Cases:** Initial API requests, setting up event listeners, WebSocket connections.
+- **Trigger:** Component is first instantiated and rendered into the DOM.
+- **Mechanism:** Code inside `useEffect` with an **empty dependency array (`[]`)** executes once after the initial render.
+- **Common Use Cases:** Initial API requests, setting up event listeners, WebSocket connections.
 
-```jsx
+```js
 useEffect(() => {
   console.log("Mounted: Runs once on initial load");
   fetchUserData();
 }, []); // Empty dependency array -> runs only on mount
-
 ```
 
 ---
@@ -26,19 +25,18 @@ useEffect(() => {
 
 The component re-renders in response to data changes.
 
-* **Trigger:** New `props` are received, local `state` changes via a setter function, or parent component re-renders.
-* **Mechanism:**
-* `useEffect` with **specific dependencies (`[prop, state]`)** runs after renders where any listed value changes.
-* `useEffect` with **no dependency array** runs after *every* render.
+- **Trigger:** New `props` are received, local `state` changes via a setter function, or parent component re-renders.
+- **Mechanism:**
+- `useEffect` with **specific dependencies (`[prop, state]`)** runs after renders where any listed value changes.
+- `useEffect` with **no dependency array** runs after _every_ render.
 
-* **Common Use Cases:** Syncing local state with props, fetching data based on a changed ID parameter, updating document titles.
+- **Common Use Cases:** Syncing local state with props, fetching data based on a changed ID parameter, updating document titles.
 
-```jsx
+```js
 useEffect(() => {
   console.log(`Updated: userId changed to ${userId}`);
   fetchProfile(userId);
 }, [userId]); // Runs on mount AND whenever `userId` changes
-
 ```
 
 ---
@@ -47,11 +45,11 @@ useEffect(() => {
 
 The component is removed from the DOM.
 
-* **Trigger:** Component is conditionally hidden (e.g., `showModal && <Modal/>`) or user navigates to a different route.
-* **Mechanism:** Return a **cleanup function** from inside `useEffect`.
-* **Common Use Cases:** Canceling pending network requests, clearing timers/intervals (`clearInterval`), unsubscribing from event listeners.
+- **Trigger:** Component is conditionally hidden (e.g., `showModal && <Modal/>`) or user navigates to a different route.
+- **Mechanism:** Return a **cleanup function** from inside `useEffect`.
+- **Common Use Cases:** Canceling pending network requests, clearing timers/intervals (`clearInterval`), unsubscribing from event listeners.
 
-```jsx
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     console.log("Tick...");
@@ -63,7 +61,6 @@ useEffect(() => {
     clearInterval(timer);
   };
 }, []);
-
 ```
 
 ---
@@ -82,7 +79,7 @@ useEffect(() => {
 
 **Complete Lifecycle Example**
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 function ChatRoom({ roomId }) {
@@ -101,7 +98,6 @@ function ChatRoom({ roomId }) {
 
   return <div>Connected to room: {roomId}</div>;
 }
-
 ```
 
 Your explanation is a good foundation for understanding React functional component lifecycle. However, for a **Senior React Developer interview**, there are a few important corrections and deeper concepts worth adding.
@@ -138,8 +134,8 @@ Your note says it runs once after the initial render.
 
 More precisely:
 
-* In production, it normally runs once per mount.
-* In development with React Strict Mode, React performs an additional setup → cleanup → setup cycle to help identify missing cleanup logic.
+- In production, it normally runs once per mount.
+- In development with React Strict Mode, React performs an additional setup → cleanup → setup cycle to help identify missing cleanup logic.
 
 ```javascript
 useEffect(() => {
@@ -169,10 +165,10 @@ A component can re-render even when its props have not changed.
 
 Common reasons:
 
-* Its own state changes.
-* Its parent re-renders.
-* A consumed Context value changes.
-* An external store subscription notifies it.
+- Its own state changes.
+- Its parent re-renders.
+- A consumed Context value changes.
+- An external store subscription notifies it.
 
 `React.memo` can skip some parent-driven renders when props are unchanged, but it does not prevent updates from the component's own state or consumed Context.
 
@@ -227,7 +223,7 @@ For example, `useEffect` combines setup and cleanup around a synchronization pro
 
 Imagine a user profile page. Whenever the route parameter `userId` changes, you need to fetch the corresponding profile.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function UserProfile({ userId }) {
@@ -243,10 +239,9 @@ function UserProfile({ userId }) {
         setLoading(true);
         setError(null);
 
-        const response = await fetch(
-          `/api/users/${userId}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/users/${userId}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Failed to fetch user");
@@ -284,10 +279,10 @@ function UserProfile({ userId }) {
 
 Suppose the user quickly navigates from profile 101 to profile 102.
 
-* Request 101 starts.
-* Request 102 starts.
-* The previous effect cleanup aborts request 101.
-* Request 102 continues.
+- Request 101 starts.
+- Request 102 starts.
+- The previous effect cleanup aborts request 101.
+- Request 102 continues.
 
 This helps prevent unnecessary work and stale responses from overwriting newer data.
 

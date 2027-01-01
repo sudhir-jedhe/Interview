@@ -38,7 +38,7 @@ Changing `b` does not affect `a`.
 
 ```js
 const user1 = {
-  name: "Alex"
+  name: "Alex",
 };
 
 const user2 = user1;
@@ -95,7 +95,7 @@ function createUser() {
 
   const user = {
     name: "Alex",
-    age: age
+    age: age,
   };
 
   return user;
@@ -169,7 +169,7 @@ let copied = original;
 copied = 200;
 
 console.log(original); // 100
-console.log(copied);   // 200
+console.log(copied); // 200
 ```
 
 The variables hold independent primitive values.
@@ -178,7 +178,7 @@ The variables hold independent primitive values.
 
 ```js
 const original = {
-  name: "Alex"
+  name: "Alex",
 };
 
 const copied = original;
@@ -186,7 +186,7 @@ const copied = original;
 copied.name = "John";
 
 console.log(original.name); // John
-console.log(copied.name);   // John
+console.log(copied.name); // John
 
 console.log(original === copied); // true
 ```
@@ -197,17 +197,17 @@ Both variables refer to the same object.
 
 ```js
 let original = {
-  name: "Alex"
+  name: "Alex",
 };
 
 let copied = original;
 
 copied = {
-  name: "John"
+  name: "John",
 };
 
 console.log(original.name); // Alex
-console.log(copied.name);   // John
+console.log(copied.name); // John
 ```
 
 Notice the difference:
@@ -239,8 +239,8 @@ const original = {
   name: "Alex",
   address: {
     city: "Pune",
-    country: "India"
-  }
+    country: "India",
+  },
 };
 
 const copied = { ...original };
@@ -286,7 +286,7 @@ Two outer objects, one shared nested address object.
 ```js
 const original = {
   name: "Alex",
-  skills: ["React", "JavaScript"]
+  skills: ["React", "JavaScript"],
 };
 
 const copied = Object.assign({}, original);
@@ -310,8 +310,8 @@ const original = [
   10,
   20,
   {
-    score: 30
-  }
+    score: 30,
+  },
 ];
 
 const copied = [...original];
@@ -341,9 +341,9 @@ const original = {
   name: "Alex",
   address: {
     city: "Pune",
-    country: "India"
+    country: "India",
   },
-  skills: ["React", "JavaScript"]
+  skills: ["React", "JavaScript"],
 };
 
 const copied = structuredClone(original);
@@ -376,8 +376,8 @@ However, it does not clone every JavaScript value. For example, functions and DO
 const original = {
   name: "Alex",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const copied = JSON.parse(JSON.stringify(original));
@@ -414,7 +414,7 @@ function deepClone(value) {
   }
 
   if (Array.isArray(value)) {
-    return value.map(item => deepClone(item));
+    return value.map((item) => deepClone(item));
   }
 
   const result = {};
@@ -429,8 +429,8 @@ function deepClone(value) {
 const original = {
   name: "Alex",
   address: {
-    city: "Pune"
-  }
+    city: "Pune",
+  },
 };
 
 const copied = deepClone(original);
@@ -484,7 +484,7 @@ The copied value is an object reference.
 ```js
 const employee = {
   name: "Alex",
-  salary: 50000
+  salary: 50000,
 };
 
 function updateEmployee(person) {
@@ -506,13 +506,13 @@ Reassigning the local parameter does not change the caller's variable.
 ```js
 const employee = {
   name: "Alex",
-  salary: 50000
+  salary: 50000,
 };
 
 function replaceEmployee(person) {
   person = {
     name: "John",
-    salary: 90000
+    salary: 90000,
   };
 }
 
@@ -533,13 +533,13 @@ If you want to replace the original variable, return the new object and assign i
 ```js
 let employee = {
   name: "Alex",
-  salary: 50000
+  salary: 50000,
 };
 
 function updateEmployee(person) {
   return {
     ...person,
-    salary: 90000
+    salary: 90000,
   };
 }
 
@@ -567,13 +567,13 @@ This topic is particularly important in React because React relies heavily on ob
 
 ### **Scenario 1: Incorrectly mutating React state**
 
-```jsx
+```js
 import { useState } from "react";
 
 function EmployeeProfile() {
   const [employee, setEmployee] = useState({
     name: "Alex",
-    salary: 50000
+    salary: 50000,
   });
 
   const updateSalary = () => {
@@ -587,9 +587,7 @@ function EmployeeProfile() {
       <p>{employee.name}</p>
       <p>{employee.salary}</p>
 
-      <button onClick={updateSalary}>
-        Update Salary
-      </button>
+      <button onClick={updateSalary}>Update Salary</button>
     </div>
   );
 }
@@ -605,9 +603,9 @@ function EmployeeProfile() {
 
 ```js
 const updateSalary = () => {
-  setEmployee(previous => ({
+  setEmployee((previous) => ({
     ...previous,
-    salary: 80000
+    salary: 80000,
   }));
 };
 ```
@@ -623,7 +621,7 @@ const updateCity = () => {
   employee.address.city = "Mumbai";
 
   setEmployee({
-    ...employee
+    ...employee,
   });
 };
 ```
@@ -634,12 +632,12 @@ Correct:
 
 ```js
 const updateCity = () => {
-  setEmployee(previous => ({
+  setEmployee((previous) => ({
     ...previous,
     address: {
       ...previous.address,
-      city: "Mumbai"
-    }
+      city: "Mumbai",
+    },
   }));
 };
 ```
@@ -653,7 +651,7 @@ Incorrect:
 ```js
 const [users, setUsers] = useState([
   { id: 1, name: "Alex" },
-  { id: 2, name: "John" }
+  { id: 2, name: "John" },
 ]);
 
 const updateUser = () => {
@@ -667,12 +665,8 @@ Correct:
 
 ```js
 const updateUser = () => {
-  setUsers(previous =>
-    previous.map(user =>
-      user.id === 1
-        ? { ...user, name: "David" }
-        : user
-    )
+  setUsers((previous) =>
+    previous.map((user) => (user.id === 1 ? { ...user, name: "David" } : user)),
   );
 };
 ```
@@ -697,7 +691,7 @@ Modern engines such as V8 primarily use reachability-based garbage collection, i
 
 ```js
 let user = {
-  name: "Alex"
+  name: "Alex",
 };
 
 user = null;
@@ -711,7 +705,7 @@ Important: It does not mean the memory is released immediately.
 
 ```js
 let user1 = {
-  name: "Alex"
+  name: "Alex",
 };
 
 let user2 = user1;
@@ -757,7 +751,7 @@ The variable remains available because the closure is reachable.
 
 React example:
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function Dashboard() {
@@ -806,7 +800,7 @@ The primitive values are independent.
 
 ```js
 const a = {
-  value: 10
+  value: 10,
 };
 
 const b = a;
@@ -830,8 +824,8 @@ Both variables reference the same object.
 const a = {
   value: 10,
   nested: {
-    count: 1
-  }
+    count: 1,
+  },
 };
 
 const b = { ...a };
@@ -856,12 +850,12 @@ The outer object is copied, but the nested object is shared.
 
 ```js
 let user = {
-  name: "Alex"
+  name: "Alex",
 };
 
 function update(person) {
   person = {
-    name: "John"
+    name: "John",
   };
 }
 
@@ -882,7 +876,7 @@ The local parameter is reassigned. The original variable still references its or
 
 ```js
 let user = {
-  name: "Alex"
+  name: "Alex",
 };
 
 function update(person) {
@@ -972,4 +966,3 @@ For React applications, understand the difference between:
 - Deep cloning when genuinely required.
 
 These concepts are essential for debugging unexpected state changes, rendering problems, and performance issues in enterprise React applications.
-

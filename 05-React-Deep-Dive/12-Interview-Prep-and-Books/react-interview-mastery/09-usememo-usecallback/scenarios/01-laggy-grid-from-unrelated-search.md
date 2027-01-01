@@ -4,7 +4,7 @@ You're building a dashboard with a large sortable/filterable data grid and, sepa
 
 **Approach:** The header search state likely lives in a common ancestor of both the search box and the grid, so every keystroke re-renders that ancestor and, by default, every descendant — including the grid, which re-sorts/re-filters its 10,000 rows from scratch on every render even though its own inputs haven't changed. Fix with `useMemo` around the grid's actual expensive computation, keyed only on the grid's own relevant inputs:
 
-```jsx
+```js
 function DataGrid({ rows, sortKey, filterText }) {
   const processedRows = useMemo(() => {
     const filtered = rows.filter((r) => r.name.includes(filterText));

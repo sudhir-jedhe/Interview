@@ -22,14 +22,14 @@ Before executing a single statement in a Global or Function Execution Context, t
 
 1. **Creates Environment Records:**
 
-* **`VariableEnvironment`:** Holds function-scoped (`var`) and top-level `function` declarations.
-* **`LexicalEnvironment`:** Holds block-scoped (`let`, `const`, `class`) bindings and maintains a reference (`[[OuterEnv]]`) to the parent lexical scope for closure resolution.
+- **`VariableEnvironment`:** Holds function-scoped (`var`) and top-level `function` declarations.
+- **`LexicalEnvironment`:** Holds block-scoped (`let`, `const`, `class`) bindings and maintains a reference (`[[OuterEnv]]`) to the parent lexical scope for closure resolution.
 
 1. **Determines `this` Binding:** Binds `this` based on how the function was called (or inherits lexical `this` for arrow functions).
 2. **Scans & Registers Declarations (Hoisting):**
 
-* **Function Declarations win precedence over `var`:** If both `function foo() {}` and `var foo = 10` exist in the same scope, the Creation Phase registers `foo` as the function object first, and `var foo` is ignored during creation because `foo` already exists in the `VariableEnvironment`.
-* **Duplicate `let`/`const` throws immediately:** If the same identifier is declared twice with `let`/`const` (or collides with a `var` in the same scope), the engine throws a `SyntaxError` during creation before any code runs.
+- **Function Declarations win precedence over `var`:** If both `function foo() {}` and `var foo = 10` exist in the same scope, the Creation Phase registers `foo` as the function object first, and `var foo` is ignored during creation because `foo` already exists in the `VariableEnvironment`.
+- **Duplicate `let`/`const` throws immediately:** If the same identifier is declared twice with `let`/`const` (or collides with a `var` in the same scope), the engine throws a `SyntaxError` during creation before any code runs.
 
 ---
 
@@ -43,19 +43,19 @@ Once the Environment Records are populated, the engine steps through the code li
 // LexicalEnvironment:  { b: <uninitialized>, c: <uninitialized>, sayHi: <uninitialized> }
 
 console.log(greet()); // "Hello"  -> Already initialized in Creation Phase
-console.log(a);       // undefined -> Initialized to `undefined` in Creation Phase
+console.log(a); // undefined -> Initialized to `undefined` in Creation Phase
 // console.log(b);    // ReferenceError -> Still <uninitialized> (in TDZ)
 
-var a = 10;           // Execution: updates `a` from `undefined` -> `10`
-let b = 20;           // Execution: transitions `b` from `<uninitialized>` -> `20` (TDZ ends)
-const c = 30;         // Execution: transitions `c` from `<uninitialized>` -> `30` (TDZ ends)
+var a = 10; // Execution: updates `a` from `undefined` -> `10`
+let b = 20; // Execution: transitions `b` from `<uninitialized>` -> `20` (TDZ ends)
+const c = 30; // Execution: transitions `c` from `<uninitialized>` -> `30` (TDZ ends)
 
-function greet() {    // Execution: skipped (already created)
-  return 'Hello';
+function greet() {
+  // Execution: skipped (already created)
+  return "Hello";
 }
 
-const sayHi = () => 'Hi'; // Execution: evaluates arrow fn and binds to `sayHi`
-
+const sayHi = () => "Hi"; // Execution: evaluates arrow fn and binds to `sayHi`
 ```
 
 ---
@@ -64,24 +64,23 @@ const sayHi = () => 'Hi'; // Execution: evaluates arrow fn and binds to `sayHi`
 
 #### A. Why `let x;` (Without Initializer) Still Exits the TDZ
 
-When the Execution Phase reaches `let x;` with no `= value`, the engine transitions `x` from **`<uninitialized>`** to **`undefined`**. Reading `x` *before* `let x;` throws a `ReferenceError`, whereas reading `x` *after* `let x;` returns `undefined`.
+When the Execution Phase reaches `let x;` with no `= value`, the engine transitions `x` from **`<uninitialized>`** to **`undefined`**. Reading `x` _before_ `let x;` throws a `ReferenceError`, whereas reading `x` _after_ `let x;` returns `undefined`.
 
 #### B. `typeof` Is Not Safe Inside the Temporal Dead Zone
 
-Historically, `typeof undeclaredVar` safely returned `'undefined'`. However, because `let`/`const` *are* hoisted into the `LexicalEnvironment` in an `<uninitialized>` state, `typeof` checks the binding, hits the TDZ, and throws a `ReferenceError`:
+Historically, `typeof undeclaredVar` safely returned `'undefined'`. However, because `let`/`const` _are_ hoisted into the `LexicalEnvironment` in an `<uninitialized>` state, `typeof` checks the binding, hits the TDZ, and throws a `ReferenceError`:
 
 ```javascript
 console.log(typeof totallyUndeclared); // "undefined" (not in any Environment Record)
-console.log(typeof tdzVar);            // ReferenceError: Cannot access 'tdzVar' before initialization
+console.log(typeof tdzVar); // ReferenceError: Cannot access 'tdzVar' before initialization
 let tdzVar = 42;
-
 ```
 
 #### C. Per-Iteration Lexical Environments in `for` Loops
 
-During the Execution Phase of `for (let i = 0; i < 3; i++)`, JavaScript creates a **brand-new `LexicalEnvironment**` for every loop iteration, copying the previous iteration's `i` binding into the new scope—which is why closures inside `let` loops capture each iteration's distinct value rather than sharing a single `var` binding.
+During the Execution Phase of `for (let i = 0; i < 3; i++)`, JavaScript creates a **brand-new `LexicalEnvironment**`for every loop iteration, copying the previous iteration's`i`binding into the new scope—which is why closures inside`let`loops capture each iteration's distinct value rather than sharing a single`var` binding.
 
-*******************
+---
 
 # **JavaScript Execution Context: Creation Phase vs. Execution Phase**
 
@@ -117,33 +116,33 @@ The engine establishes the execution environment for the script, module, or func
 
 **2. Environment records are prepared**
 
-* Variable bindings
-* Lexical bindings
-* Outer lexical environment references
-* Relevant `this` binding
+- Variable bindings
+- Lexical bindings
+- Outer lexical environment references
+- Relevant `this` binding
 
 **3. Declaration instantiation**
 
-* Function declarations are initialized.
-* `var` bindings are initialized to `undefined`.
-* `let` and `const` bindings remain uninitialized.
+- Function declarations are initialized.
+- `var` bindings are initialized to `undefined`.
+- `let` and `const` bindings remain uninitialized.
 
 **4. Statement evaluation**
 
-* Initializers execute.
-* Assignments happen.
-* Function expressions are created.
-* Lexical bindings are initialized.
-* TDZ ends for each binding when it is initialized.
+- Initializers execute.
+- Assignments happen.
+- Function expressions are created.
+- Lexical bindings are initialized.
+- TDZ ends for each binding when it is initialized.
 
 ### **Environment Records: an important distinction**
 
 ECMAScript defines several kinds of Environment Records, including:
 
-* **Declarative Environment Record:** Stores bindings for `let`, `const`, and many other declarations.
-* **Function Environment Record:** Adds function-specific behavior, including `this`, `super`, and function parameters.
-* **Global Environment Record:** Combines declarative and object-backed global bindings.
-* **Module Environment Record:** Stores module-level bindings.
+- **Declarative Environment Record:** Stores bindings for `let`, `const`, and many other declarations.
+- **Function Environment Record:** Adds function-specific behavior, including `this`, `super`, and function parameters.
+- **Global Environment Record:** Combines declarative and object-backed global bindings.
+- **Module Environment Record:** Stores module-level bindings.
 
 `VariableEnvironment` and `LexicalEnvironment` are specification concepts associated with an execution context. They are not necessarily two independent JavaScript objects in a physical memory layout.
 
@@ -416,16 +415,16 @@ const user = {
 
   arrowFunction: () => {
     console.log(this.name);
-  }
+  },
 };
 
 user.regularFunction(); // "Sudhir"
-user.arrowFunction();   // Depends on the surrounding lexical this
+user.arrowFunction(); // Depends on the surrounding lexical this
 ```
 
-* Regular functions receive `this` according to their call site (subject to strict-mode and other rules).
-* Arrow functions do not create their own `this`; they capture it lexically.
-* Top-level `this` differs between classic browser scripts, ES modules, and Node.js environments.
+- Regular functions receive `this` according to their call site (subject to strict-mode and other rules).
+- Arrow functions do not create their own `this`; they capture it lexically.
+- Top-level `this` differs between classic browser scripts, ES modules, and Node.js environments.
 
 ### **C. Function expressions are initialized during execution**
 
@@ -481,7 +480,7 @@ These concepts matter when debugging closures, callbacks, and stale values in Re
 
 Consider this example:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -495,11 +494,7 @@ function Counter() {
     return () => clearInterval(timer);
   }, []);
 
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
 }
 ```
 
@@ -507,7 +502,7 @@ The interval callback closes over the `count` value from the render in which the
 
 One solution for an interval that needs the latest state is a functional state update:
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -515,7 +510,7 @@ function Counter() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCount(previousCount => previousCount + 1);
+      setCount((previousCount) => previousCount + 1);
     }, 1000);
 
     return () => clearInterval(timer);
@@ -531,7 +526,7 @@ The functional updater receives the latest queued state, avoiding reliance on th
 
 ## **10. Interview-ready explanation**
 
-If an interviewer asks, *"Explain JavaScript execution context and how hoisting works internally,"* you can answer:
+If an interviewer asks, _"Explain JavaScript execution context and how hoisting works internally,"_ you can answer:
 
 > Whenever JavaScript executes a script or invokes a function, it establishes an execution context. During environment setup, JavaScript creates the necessary bindings before evaluating the statements.
 >

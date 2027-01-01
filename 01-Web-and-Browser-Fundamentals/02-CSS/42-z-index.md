@@ -14,7 +14,7 @@ The `z-index` property in CSS controls the stacking order of elements on the pag
 
 ```css
 .element {
-  position: relative;  /* or absolute, fixed, sticky */
+  position: relative; /* or absolute, fixed, sticky */
   z-index: <integer>;
 }
 ```
@@ -28,62 +28,60 @@ Each **stacking context** is an independent layer in the stacking order. A new s
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>z-index Example</title>
-  <style>
-    /* Outer container */
-    .container {
-      position: relative;
-      width: 500px;
-      height: 300px;
-      background-color: lightgray;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>z-index Example</title>
+    <style>
+      /* Outer container */
+      .container {
+        position: relative;
+        width: 500px;
+        height: 300px;
+        background-color: lightgray;
+      }
 
-    /* First box */
-    .box1 {
-      position: absolute;
-      top: 50px;
-      left: 50px;
-      width: 100px;
-      height: 100px;
-      background-color: red;
-      z-index: 2;  /* This box will be on top */
-    }
+      /* First box */
+      .box1 {
+        position: absolute;
+        top: 50px;
+        left: 50px;
+        width: 100px;
+        height: 100px;
+        background-color: red;
+        z-index: 2; /* This box will be on top */
+      }
 
-    /* Second box */
-    .box2 {
-      position: absolute;
-      top: 100px;
-      left: 100px;
-      width: 100px;
-      height: 100px;
-      background-color: blue;
-      z-index: 1;  /* This box will be below box1 */
-    }
+      /* Second box */
+      .box2 {
+        position: absolute;
+        top: 100px;
+        left: 100px;
+        width: 100px;
+        height: 100px;
+        background-color: blue;
+        z-index: 1; /* This box will be below box1 */
+      }
 
-    /* Third box */
-    .box3 {
-      position: absolute;
-      top: 150px;
-      left: 150px;
-      width: 100px;
-      height: 100px;
-      background-color: green;
-      z-index: 3;  /* This box will be on top of box1 */
-    }
-  </style>
-</head>
-<body>
-
-<div class="container">
-  <div class="box1"></div>
-  <div class="box2"></div>
-  <div class="box3"></div>
-</div>
-
-</body>
+      /* Third box */
+      .box3 {
+        position: absolute;
+        top: 150px;
+        left: 150px;
+        width: 100px;
+        height: 100px;
+        background-color: green;
+        z-index: 3; /* This box will be on top of box1 */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="box1"></div>
+      <div class="box2"></div>
+      <div class="box3"></div>
+    </div>
+  </body>
 </html>
 ```
 
@@ -121,7 +119,7 @@ However, `z-index` **does not** work on elements that are not positioned (`posit
      width: 100%;
      height: 100%;
      background-color: rgba(0, 0, 0, 0.5);
-     z-index: 1000;  /* Make sure modal is on top */
+     z-index: 1000; /* Make sure modal is on top */
    }
    ```
 
@@ -142,7 +140,7 @@ However, `z-index` **does not** work on elements that are not positioned (`posit
      top: 0;
      left: 0;
      width: 100%;
-     z-index: 10;  /* Keep navbar above page content */
+     z-index: 10; /* Keep navbar above page content */
    }
    ```
 
@@ -187,7 +185,6 @@ For senior developer interviews, the most important concept is **stacking contex
 Consider this example:
 
 ```css
-
 .parent-one {
   position: relative;
   z-index: 1;
@@ -207,7 +204,6 @@ Consider this example:
   position: absolute;
   z-index: 1;
 }
-
 ```
 
 Even though `.child-one` has `z-index: 9999`, it cannot appear above `.child-two` if the two parent stacking contexts overlap and `.parent-two` is above `.parent-one`.
@@ -251,7 +247,6 @@ Yes. It works on positioned elements and also on flex and grid items.
 For example:
 
 ```css
-
 .flex-container {
   display: flex;
 }
@@ -259,7 +254,6 @@ For example:
 .flex-item {
   z-index: 5;
 }
-
 ```
 
 The flex item can use `z-index` without `position: relative`.
@@ -301,7 +295,6 @@ Yes. Negative values place elements behind other stacking levels within the rele
 Yes. Any non-none `transform` creates a stacking context.
 
 ```css
-
 .parent {
   transform: translateX(10px);
 }
@@ -310,7 +303,6 @@ Yes. Any non-none `transform` creates a stacking context.
   position: absolute;
   z-index: 9999;
 }
-
 ```
 
 The child remains constrained by the parent's stacking context.
@@ -403,7 +395,6 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
 ### **Challenge 1: Make a modal appear above the page**
 
 ```css
-
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -419,26 +410,22 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
   padding: 24px;
   background: white;
 }
-
 ```
 
 ### **Challenge 2: Keep the header above page content**
 
 ```css
-
 .header {
   position: sticky;
   top: 0;
   z-index: 200;
   background: white;
 }
-
 ```
 
 ### **Challenge 3: Display a dropdown above the card**
 
 ```css
-
 .dropdown-wrapper {
   position: relative;
 }
@@ -449,13 +436,11 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
   left: 0;
   z-index: 100;
 }
-
 ```
 
 ### **Challenge 4: Create a tooltip above a button**
 
 ```css
-
 .tooltip-wrapper {
   position: relative;
 }
@@ -467,13 +452,11 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
   transform: translateX(-50%);
   z-index: 300;
 }
-
 ```
 
 ### **Challenge 5: Prevent child stacking issues**
 
 ```css
-
 .card {
   position: relative;
   z-index: 1;
@@ -484,7 +467,6 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
   position: absolute;
   z-index: 10;
 }
-
 ```
 
 ### **Challenge 6: Create a layering system**
@@ -504,7 +486,6 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
 ### **Challenge 7: Place an image overlay over a card**
 
 ```css
-
 .card {
   position: relative;
   isolation: isolate;
@@ -528,7 +509,6 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
   z-index: 2;
   color: white;
 }
-
 ```
 
 ### **Challenge 8: Fix a dropdown clipped by overflow**
@@ -599,8 +579,7 @@ I would compare computed styles across environments, inspect stacking contexts, 
 
 For a senior React interview, this is one of the most valuable practical examples.
 
-```jsx
-
+```js
 import { createPortal } from "react-dom";
 
 function Modal({ open, onClose, children }) {
@@ -618,16 +597,14 @@ function Modal({ open, onClose, children }) {
         <button onClick={onClose}>Close</button>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }
 
 export default Modal;
-
 ```
 
 ```css
-
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -646,7 +623,6 @@ export default Modal;
   border-radius: 12px;
   background: white;
 }
-
 ```
 
 **Why use a portal?**

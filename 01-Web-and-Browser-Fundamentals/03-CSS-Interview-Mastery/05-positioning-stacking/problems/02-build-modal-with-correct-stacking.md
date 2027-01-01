@@ -2,7 +2,7 @@
 
 ## Problem Statement
 
-Build a modal dialog component (overlay backdrop + centered content box) that is guaranteed to render above *any* other content on the page — including content wrapped in components that might apply `transform`, `filter`, `opacity`, or their own `z-index`/stacking context — without needing to coordinate `z-index` values with the rest of the application.
+Build a modal dialog component (overlay backdrop + centered content box) that is guaranteed to render above _any_ other content on the page — including content wrapped in components that might apply `transform`, `filter`, `opacity`, or their own `z-index`/stacking context — without needing to coordinate `z-index` values with the rest of the application.
 
 ## Requirements
 
@@ -21,11 +21,12 @@ The only fix that's structurally guaranteed to work regardless of what any other
 ```html
 <body>
   <div id="app"><!-- rest of the application --></div>
-  <div id="modal-root"></div> <!-- portal target, sibling of #app, not nested inside it -->
+  <div id="modal-root"></div>
+  <!-- portal target, sibling of #app, not nested inside it -->
 </body>
 ```
 
-```jsx
+```js
 // React example — same principle applies with vanilla JS + appendChild
 function Modal({ onClose, children }) {
   return ReactDOM.createPortal(
@@ -34,7 +35,7 @@ function Modal({ onClose, children }) {
         {children}
       </div>
     </div>,
-    document.getElementById('modal-root')
+    document.getElementById("modal-root"),
   );
 }
 ```
@@ -68,4 +69,4 @@ body.modal-open {
 }
 ```
 
-**Why this is robust and a purely-`z-index`-based fix isn't:** if the modal were instead rendered inline inside whatever component happened to open it, its correctness would depend on *every* ancestor, forever, never introducing `transform`/`filter`/`opacity`/`overflow` — a guarantee no single component author can make about the rest of a large, evolving codebase. Moving it outside the tree removes the dependency entirely: `#modal-root`'s `z-index` only ever has to out-rank `#app`, a single, stable, one-time comparison.
+**Why this is robust and a purely-`z-index`-based fix isn't:** if the modal were instead rendered inline inside whatever component happened to open it, its correctness would depend on _every_ ancestor, forever, never introducing `transform`/`filter`/`opacity`/`overflow` — a guarantee no single component author can make about the rest of a large, evolving codebase. Moving it outside the tree removes the dependency entirely: `#modal-root`'s `z-index` only ever has to out-rank `#app`, a single, stable, one-time comparison.

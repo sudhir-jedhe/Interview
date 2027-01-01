@@ -571,7 +571,7 @@ function AccountDropdown() {
 
 **Incorrect approach:**
 
-```jsx
+```js
 <div role="button" onClick={handleSubmit}>
   Submit
 </div>
@@ -579,7 +579,7 @@ function AccountDropdown() {
 
 **Better approach:**
 
-```jsx
+```js
 <button type="button" onClick={handleSubmit}>
   Submit
 </button>
@@ -845,15 +845,11 @@ test("Login form supports keyboard navigation", async ({ page }) => {
 
   await page.keyboard.press("Tab");
 
-  await expect(
-    page.getByLabel("Username")
-  ).toBeFocused();
+  await expect(page.getByLabel("Username")).toBeFocused();
 
   await page.keyboard.press("Tab");
 
-  await expect(
-    page.getByLabel("Password")
-  ).toBeFocused();
+  await expect(page.getByLabel("Password")).toBeFocused();
 });
 ```
 
@@ -1103,7 +1099,7 @@ function AccessibleModal({ onClose }) {
 
 Production consideration
 
- This is an interview-level demonstration, not a complete production focus trap. A production implementation must also handle dynamically disabled/hidden controls, focus outside the modal, background inertness, nested dialogs, scroll locking and cleanup during closing. Use a tested dialog primitive such as React Aria or Radix Dialog where possible.
+This is an interview-level demonstration, not a complete production focus trap. A production implementation must also handle dynamically disabled/hidden controls, focus outside the modal, background inertness, nested dialogs, scroll locking and cleanup during closing. Use a tested dialog primitive such as React Aria or Radix Dialog where possible.
 
 ## **4. Accessible custom combobox implementation**
 
@@ -1352,7 +1348,9 @@ test("Banking dashboard accessibility", async ({ page }) => {
 ### **Step 3: Test a login page**
 
 ```typescript
-test("Login page should have no detected accessibility violations", async ({ page }) => {
+test("Login page should have no detected accessibility violations", async ({
+  page,
+}) => {
   await page.goto("/login");
 
   const results = await new AxeBuilder({ page })
@@ -1379,9 +1377,11 @@ For example:
 test("Transfer error state accessibility", async ({ page }) => {
   await page.goto("/transfer");
 
-  await page.getByRole("button", {
-    name: "Transfer Money",
-  }).click();
+  await page
+    .getByRole("button", {
+      name: "Transfer Money",
+    })
+    .click();
 
   const results = await new AxeBuilder({ page }).analyze();
 

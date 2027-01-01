@@ -10,9 +10,9 @@ In unit testing, any external dependency (network calls, browser APIs, context p
 
 ### Key Characteristics
 
-* **Execution Speed:** Blazing fast (executes in milliseconds on Node.js/V8 without rendering a DOM).
-* **Scope:** Single function, reducer, or isolated helper module.
-* **Goal:** Verify that a specific piece of business logic returns the expected output for a given input, handling edge cases, boundary conditions, and error states gracefully.
+- **Execution Speed:** Blazing fast (executes in milliseconds on Node.js/V8 without rendering a DOM).
+- **Scope:** Single function, reducer, or isolated helper module.
+- **Goal:** Verify that a specific piece of business logic returns the expected output for a given input, handling edge cases, boundary conditions, and error states gracefully.
 
 ### Code Example: Unit Testing a State Reducer & Currency Formatter
 
@@ -30,73 +30,85 @@ export interface CartState {
   totalAmount: number;
 }
 
-export type CartAction = 
-  | { type: 'ADD_ITEM'; payload: CartItem }
-  | { type: 'REMOVE_ITEM'; payload: { id: string } };
+export type CartAction =
+  | { type: "ADD_ITEM"; payload: CartItem }
+  | { type: "REMOVE_ITEM"; payload: { id: string } };
 
 export function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
-    case 'ADD_ITEM': {
-      const existingIndex = state.items.findIndex(i => i.id === action.payload.id);
+    case "ADD_ITEM": {
+      const existingIndex = state.items.findIndex(
+        (i) => i.id === action.payload.id,
+      );
       let updatedItems = [...state.items];
 
       if (existingIndex > -1) {
         updatedItems[existingIndex] = {
           ...updatedItems[existingIndex],
-          quantity: updatedItems[existingIndex].quantity + action.payload.quantity,
+          quantity:
+            updatedItems[existingIndex].quantity + action.payload.quantity,
         };
       } else {
         updatedItems.push(action.payload);
       }
 
-      const totalAmount = updatedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const totalAmount = updatedItems.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0,
+      );
       return { items: updatedItems, totalAmount };
     }
-    case 'REMOVE_ITEM': {
-      const updatedItems = state.items.filter(i => i.id !== action.payload.id);
-      const totalAmount = updatedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    case "REMOVE_ITEM": {
+      const updatedItems = state.items.filter(
+        (i) => i.id !== action.payload.id,
+      );
+      const totalAmount = updatedItems.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0,
+      );
       return { items: updatedItems, totalAmount };
     }
     default:
       return state;
   }
 }
-
 ```
 
 #### The Unit Test Suite (`src/utils/__tests__/cartReducer.test.ts`)
 
 ```typescript
-import { describe, it, expect } from 'vitest';
-import { cartReducer, CartState } from '../cartReducer';
+import { describe, it, expect } from "vitest";
+import { cartReducer, CartState } from "../cartReducer";
 
-describe('cartReducer Unit Tests', () => {
+describe("cartReducer Unit Tests", () => {
   const initialState: CartState = { items: [], totalAmount: 0 };
 
-  it('should add a new item and calculate total amount correctly', () => {
-    const newItem = { id: 'prod_1', price: 50, quantity: 2 };
-    const nextState = cartReducer(initialState, { type: 'ADD_ITEM', payload: newItem });
+  it("should add a new item and calculate total amount correctly", () => {
+    const newItem = { id: "prod_1", price: 50, quantity: 2 };
+    const nextState = cartReducer(initialState, {
+      type: "ADD_ITEM",
+      payload: newItem,
+    });
 
     expect(nextState.items).toHaveLength(1);
     expect(nextState.totalAmount).toBe(100);
   });
 
-  it('should increment quantity when adding an existing item', () => {
+  it("should increment quantity when adding an existing item", () => {
     const stateWithItem: CartState = {
-      items: [{ id: 'prod_1', price: 50, quantity: 2 }],
+      items: [{ id: "prod_1", price: 50, quantity: 2 }],
       totalAmount: 100,
     };
 
     const nextState = cartReducer(stateWithItem, {
-      type: 'ADD_ITEM',
-      payload: { id: 'prod_1', price: 50, quantity: 1 },
+      type: "ADD_ITEM",
+      payload: { id: "prod_1", price: 50, quantity: 1 },
     });
 
     expect(nextState.items[0].quantity).toBe(3);
     expect(nextState.totalAmount).toBe(150);
   });
 });
-
 ```
 
 ---
@@ -109,15 +121,15 @@ In modern front-end design (using tools like **React Testing Library** and **Moc
 
 ### Key Characteristics
 
-* **Execution Speed:** Moderate (uses a simulated DOM like `jsdom` or `happy-dom`).
-* **Scope:** Component trees, forms, pages, and interactive UI widgets.
-* **Goal:** Verify that when a user clicks, types, or submits a form, the component updates the DOM correctly, fires API network calls, and displays success/error states.
+- **Execution Speed:** Moderate (uses a simulated DOM like `jsdom` or `happy-dom`).
+- **Scope:** Component trees, forms, pages, and interactive UI widgets.
+- **Goal:** Verify that when a user clicks, types, or submits a form, the component updates the DOM correctly, fires API network calls, and displays success/error states.
 
 ### Code Example: Integration Testing an Interactive Checkout Form
 
 #### Component to Test (`src/components/AddProductWidget.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 export const AddProductWidget: React.FC<{ onSuccess: (data: any) => void }> = ({ onSuccess }) => {
@@ -170,27 +182,35 @@ export const AddProductWidget: React.FC<{ onSuccess: (data: any) => void }> = ({
 
 #### The Integration Test Suite with MSW Network Mocking (`AddProductWidget.test.tsx`)
 
-```tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { http, HttpResponse } from 'msw';
-import { setupServer } from 'msw/node';
-import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from 'vitest';
-import { AddProductWidget } from './AddProductWidget';
+```js
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+import {
+  describe,
+  it,
+  expect,
+  beforeAll,
+  afterAll,
+  afterEach,
+  vi,
+} from "vitest";
+import { AddProductWidget } from "./AddProductWidget";
 
 // 1. Setup Mock Service Worker (MSW) to intercept HTTP network calls
 const server = setupServer(
-  http.post('/api/v1/cart', async () => {
+  http.post("/api/v1/cart", async () => {
     return HttpResponse.json({ success: true, itemQuantity: 3 });
-  })
+  }),
 );
 
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-describe('AddProductWidget Integration Tests', () => {
-  it('allows user to change quantity and submit form successfully', async () => {
+describe("AddProductWidget Integration Tests", () => {
+  it("allows user to change quantity and submit form successfully", async () => {
     const handleSuccess = vi.fn();
     const user = userEvent.setup();
 
@@ -200,40 +220,44 @@ describe('AddProductWidget Integration Tests', () => {
     // 3. User Interaction: Change quantity input
     const input = screen.getByLabelText(/quantity/i);
     await user.clear(input);
-    await user.type(input, '3');
+    await user.type(input, "3");
 
     // 4. User Interaction: Click submit button
-    const submitBtn = screen.getByRole('button', { name: /add to cart/i });
+    const submitBtn = screen.getByRole("button", { name: /add to cart/i });
     await user.click(submitBtn);
 
     // 5. Assertions: Check loading state and success callback execution
     expect(submitBtn).toBeDisabled();
-    
+
     // Wait for async MSW response and callback invocation
-    expect(await screen.findByRole('button', { name: /add to cart/i })).not.toBeDisabled();
-    expect(handleSuccess).toHaveBeenCalledWith({ success: true, itemQuantity: 3 });
+    expect(
+      await screen.findByRole("button", { name: /add to cart/i }),
+    ).not.toBeDisabled();
+    expect(handleSuccess).toHaveBeenCalledWith({
+      success: true,
+      itemQuantity: 3,
+    });
   });
 
-  it('displays error alert when network request fails', async () => {
+  it("displays error alert when network request fails", async () => {
     // Override MSW handler for this test to simulate 500 error
     server.use(
-      http.post('/api/v1/cart', () => {
+      http.post("/api/v1/cart", () => {
         return new HttpResponse(null, { status: 500 });
-      })
+      }),
     );
 
     const user = userEvent.setup();
     render(<AddProductWidget onSuccess={vi.fn()} />);
 
-    const submitBtn = screen.getByRole('button', { name: /add to cart/i });
+    const submitBtn = screen.getByRole("button", { name: /add to cart/i });
     await user.click(submitBtn);
 
     // Verify error DOM alert node is populated
-    const alertMsg = await screen.findByRole('alert');
-    expect(alertMsg).toHaveTextContent('Failed to update cart');
+    const alertMsg = await screen.findByRole("alert");
+    expect(alertMsg).toHaveTextContent("Failed to update cart");
   });
 });
-
 ```
 
 ---
@@ -280,30 +304,29 @@ Update your `vite.config.ts` to include the `test` configuration block:
 
 ```typescript
 /// <reference types="vitest" />
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react-swc';
-import path from 'path';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react-swc";
+import path from "path";
 
 export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      "@": path.resolve(__dirname, "./src"),
     },
   },
   test: {
     globals: true, // Enables global `describe`, `it`, `expect` without explicit imports
-    environment: 'jsdom', // Simulates DOM environment
-    setupFiles: ['./src/testing/setupTests.ts'], // Test setup script executed before each test file
-    include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    environment: "jsdom", // Simulates DOM environment
+    setupFiles: ["./src/testing/setupTests.ts"], // Test setup script executed before each test file
+    include: ["src/**/*.{test,spec}.{ts,tsx}"],
     coverage: {
-      provider: 'v8',
-      reporter: ['text', 'json', 'html'],
-      exclude: ['node_modules/', 'src/testing/'],
+      provider: "v8",
+      reporter: ["text", "json", "html"],
+      exclude: ["node_modules/", "src/testing/"],
     },
   },
 });
-
 ```
 
 ---
@@ -316,41 +339,42 @@ Set up Mock Service Worker (MSW) to intercept network requests at the Node.js pr
 
 ```typescript
 // src/testing/mocks/handlers.ts
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from "msw";
 
 export const handlers = [
   // Intercept GET /api/v1/user/profile
-  http.get('/api/v1/user/profile', () => {
+  http.get("/api/v1/user/profile", () => {
     return HttpResponse.json({
-      id: 'usr_789',
-      name: 'Alex Developer',
-      email: 'alex@example.com',
+      id: "usr_789",
+      name: "Alex Developer",
+      email: "alex@example.com",
     });
   }),
 
   // Intercept POST /api/v1/cart
-  http.post('/api/v1/cart', async ({ request }) => {
-    const body = (await request.json()) as { productId: string; quantity: number };
-    
+  http.post("/api/v1/cart", async ({ request }) => {
+    const body = (await request.json()) as {
+      productId: string;
+      quantity: number;
+    };
+
     return HttpResponse.json(
       { success: true, addedQuantity: body.quantity },
-      { status: 201 }
+      { status: 201 },
     );
   }),
 ];
-
 ```
 
 ### Create MSW Server (`src/testing/mocks/server.ts`)
 
 ```typescript
 // src/testing/mocks/server.ts
-import { setupServer } from 'msw/node';
-import { handlers } from './handlers';
+import { setupServer } from "msw/node";
+import { handlers } from "./handlers";
 
 // Setup MSW Node server instance using the handlers
 export const server = setupServer(...handlers);
-
 ```
 
 ---
@@ -361,13 +385,13 @@ Create the setup script referenced in `vite.config.ts` to attach `@testing-libra
 
 ```typescript
 // src/testing/setupTests.ts
-import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
-import { beforeAll, afterEach, afterAll } from 'vitest';
-import { server } from './mocks/server';
+import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { beforeAll, afterEach, afterAll } from "vitest";
+import { server } from "./mocks/server";
 
 // 1. Establish MSW API mocking before all tests
-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 
 // 2. Reset MSW runtime request handlers & DOM state after each test
 afterEach(() => {
@@ -377,7 +401,6 @@ afterEach(() => {
 
 // 3. Clean up MSW server after all tests finish
 afterAll(() => server.close());
-
 ```
 
 ---
@@ -400,7 +423,6 @@ Ensure TypeScript recognizes global Vitest types and `@testing-library/jest-dom`
     }
   }
 }
-
 ```
 
 Add NPM test scripts to your `package.json`:
@@ -414,7 +436,6 @@ Add NPM test scripts to your `package.json`:
     "test:coverage": "vitest run --coverage"
   }
 }
-
 ```
 
 ---
@@ -423,7 +444,7 @@ Add NPM test scripts to your `package.json`:
 
 ### Component to Test (`src/components/UserProfile.tsx`)
 
-```tsx
+```js
 // src/components/UserProfile.tsx
 import React, { useEffect, useState } from 'react';
 
@@ -462,43 +483,42 @@ export const UserProfile: React.FC = () => {
 
 ### Integration Test (`src/components/__tests__/UserProfile.test.tsx`)
 
-```tsx
+```js
 // src/components/__tests__/UserProfile.test.tsx
-import { render, screen } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
-import { http, HttpResponse } from 'msw';
-import { server } from '@/testing/mocks/server';
-import { UserProfile } from '../UserProfile';
+import { render, screen } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { http, HttpResponse } from "msw";
+import { server } from "@/testing/mocks/server";
+import { UserProfile } from "../UserProfile";
 
-describe('UserProfile Integration Suite', () => {
-  it('fetches and displays user profile data from MSW endpoint', async () => {
+describe("UserProfile Integration Suite", () => {
+  it("fetches and displays user profile data from MSW endpoint", async () => {
     render(<UserProfile />);
 
     // 1. Verify initial loading state
     expect(screen.getByText(/loading profile/i)).toBeInTheDocument();
 
     // 2. Wait for MSW intercepted data to render
-    const heading = await screen.findByRole('heading', { level: 1 });
-    
-    expect(heading).toHaveTextContent('Alex Developer');
-    expect(screen.getByText('alex@example.com')).toBeInTheDocument();
+    const heading = await screen.findByRole("heading", { level: 1 });
+
+    expect(heading).toHaveTextContent("Alex Developer");
+    expect(screen.getByText("alex@example.com")).toBeInTheDocument();
   });
 
-  it('renders error alert when API returns 500 status', async () => {
+  it("renders error alert when API returns 500 status", async () => {
     // Override MSW handler for this specific failure scenario
     server.use(
-      http.get('/api/v1/user/profile', () => {
+      http.get("/api/v1/user/profile", () => {
         return new HttpResponse(null, { status: 500 });
-      })
+      }),
     );
 
     render(<UserProfile />);
 
-    const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('Failed to fetch user profile');
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Failed to fetch user profile");
   });
 });
-
 ```
 
 Explain how to write isolated unit tests for complex React custom hooks using renderHook.
@@ -515,7 +535,7 @@ Consider a production-grade custom hook that handles paginated API requests, man
 
 ```typescript
 // src/hooks/usePaginatedFetch.ts
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 
 interface FetchState<T> {
   data: T | null;
@@ -524,24 +544,30 @@ interface FetchState<T> {
   page: number;
 }
 
-export function usePaginatedFetch<T>(fetchFn: (page: number) => Promise<T>, initialPage = 1) {
+export function usePaginatedFetch<T>(
+  fetchFn: (page: number) => Promise<T>,
+  initialPage = 1,
+) {
   const [page, setPage] = useState(initialPage);
   const [data, setData] = useState<T | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const executeFetch = useCallback(async (targetPage: number) => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const result = await fetchFn(targetPage);
-      setData(result);
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error('Unknown fetch error'));
-    } finally {
-      setIsLoading(false);
-    }
-  }, [fetchFn]);
+  const executeFetch = useCallback(
+    async (targetPage: number) => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        const result = await fetchFn(targetPage);
+        setData(result);
+      } catch (err) {
+        setError(err instanceof Error ? err : new Error("Unknown fetch error"));
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [fetchFn],
+  );
 
   useEffect(() => {
     executeFetch(page);
@@ -553,7 +579,6 @@ export function usePaginatedFetch<T>(fetchFn: (page: number) => Promise<T>, init
 
   return { data, isLoading, error, page, nextPage, prevPage, refetch };
 }
-
 ```
 
 ---
@@ -571,7 +596,6 @@ const { result } = renderHook(() => usePaginatedFetch(mockApi, 1));
 // 2. Access state values via result.current
 expect(result.current.page).toBe(1);
 expect(result.current.isLoading).toBe(true);
-
 ```
 
 ---
@@ -589,7 +613,6 @@ act(() => {
 });
 
 expect(result.current.page).toBe(2);
-
 ```
 
 ---
@@ -607,7 +630,6 @@ await waitFor(() => {
 });
 
 expect(result.current.data).toEqual(expectedMockData);
-
 ```
 
 ---
@@ -616,7 +638,7 @@ expect(result.current.data).toEqual(expectedMockData);
 
 If your custom hook depends on a React Context Provider (e.g., `useAuth` or `useTheme`), pass the provider component using the **`wrapper`** option in `renderHook`.
 
-```tsx
+```js
 const wrapper = ({ children }: { children: React.ReactNode }) => (
   <AuthProvider initialUser={{ id: '123', name: 'Alex' }}>
     {children}
@@ -635,19 +657,19 @@ Here is the complete unit test suite validating initial state, pagination update
 
 ```typescript
 // src/hooks/__tests__/usePaginatedFetch.test.ts
-import { renderHook, act, waitFor } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { usePaginatedFetch } from '../usePaginatedFetch';
+import { renderHook, act, waitFor } from "@testing-library/react";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { usePaginatedFetch } from "../usePaginatedFetch";
 
-describe('usePaginatedFetch Custom Hook Unit Tests', () => {
-  const mockItems = ['Item A', 'Item B'];
+describe("usePaginatedFetch Custom Hook Unit Tests", () => {
+  const mockItems = ["Item A", "Item B"];
   let mockFetchFn: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     mockFetchFn = vi.fn().mockResolvedValue(mockItems);
   });
 
-  it('should initialize with default state and fetch page 1', async () => {
+  it("should initialize with default state and fetch page 1", async () => {
     const { result } = renderHook(() => usePaginatedFetch(mockFetchFn, 1));
 
     // Initial sync state assertions
@@ -664,7 +686,7 @@ describe('usePaginatedFetch Custom Hook Unit Tests', () => {
     expect(mockFetchFn).toHaveBeenCalledWith(1);
   });
 
-  it('should update page state and refetch when nextPage is invoked', async () => {
+  it("should update page state and refetch when nextPage is invoked", async () => {
     const { result } = renderHook(() => usePaginatedFetch(mockFetchFn, 1));
 
     await waitFor(() => expect(result.current.isLoading).toBe(false));
@@ -682,8 +704,8 @@ describe('usePaginatedFetch Custom Hook Unit Tests', () => {
     expect(mockFetchFn).toHaveBeenCalledWith(2);
   });
 
-  it('should handle API errors gracefully', async () => {
-    const apiError = new Error('Network failure');
+  it("should handle API errors gracefully", async () => {
+    const apiError = new Error("Network failure");
     const failingFetchFn = vi.fn().mockRejectedValue(apiError);
 
     const { result } = renderHook(() => usePaginatedFetch(failingFetchFn));
@@ -696,7 +718,7 @@ describe('usePaginatedFetch Custom Hook Unit Tests', () => {
     expect(result.current.data).toBeNull();
   });
 
-  it('should refetch the current page when refetch() is called', async () => {
+  it("should refetch the current page when refetch() is called", async () => {
     const { result } = renderHook(() => usePaginatedFetch(mockFetchFn, 2));
 
     await waitFor(() => expect(result.current.isLoading).toBe(false));
@@ -712,7 +734,6 @@ describe('usePaginatedFetch Custom Hook Unit Tests', () => {
     expect(mockFetchFn).toHaveBeenLastCalledWith(2);
   });
 });
-
 ```
 
 ---
@@ -738,14 +759,13 @@ Ensure `@testing-library/react`, `@testing-library/user-event`, and `@testing-li
 
 ```typescript
 // setupTests.ts
-import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach } from "vitest";
 
 afterEach(() => {
   cleanup();
 });
-
 ```
 
 ---
@@ -754,7 +774,7 @@ afterEach(() => {
 
 ### Component Implementation (`src/components/Button.tsx`)
 
-```tsx
+```js
 import React from 'react';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -786,69 +806,76 @@ export const Button: React.FC<ButtonProps> = ({
 
 ### Unit Test Suite (`src/components/__tests__/Button.test.tsx`)
 
-```tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, it, expect, vi } from 'vitest';
-import { Button } from '../Button';
+```js
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, it, expect, vi } from "vitest";
+import { Button } from "../Button";
 
-describe('Button Component Unit Tests', () => {
-  it('renders children correctly', () => {
+describe("Button Component Unit Tests", () => {
+  it("renders children correctly", () => {
     render(<Button>Click Me</Button>);
-    
+
     // Query by accessible role
-    const button = screen.getByRole('button', { name: /click me/i });
+    const button = screen.getByRole("button", { name: /click me/i });
     expect(button).toBeInTheDocument();
   });
 
-  it('applies correct CSS class for variant props', () => {
+  it("applies correct CSS class for variant props", () => {
     render(<Button variant="danger">Delete Item</Button>);
-    
-    const button = screen.getByRole('button', { name: /delete item/i });
-    expect(button).toHaveClass('btn-danger');
+
+    const button = screen.getByRole("button", { name: /delete item/i });
+    expect(button).toHaveClass("btn-danger");
   });
 
-  it('triggers onClick handler when clicked by user', async () => {
+  it("triggers onClick handler when clicked by user", async () => {
     const handleClick = vi.fn();
     const user = userEvent.setup();
-    
+
     render(<Button onClick={handleClick}>Submit</Button>);
-    
-    const button = screen.getByRole('button', { name: /submit/i });
+
+    const button = screen.getByRole("button", { name: /submit/i });
     await user.click(button);
 
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 
-  it('is disabled and prevents click execution when disabled prop is true', async () => {
+  it("is disabled and prevents click execution when disabled prop is true", async () => {
     const handleClick = vi.fn();
     const user = userEvent.setup();
 
-    render(<Button disabled onClick={handleClick}>Disabled</Button>);
+    render(
+      <Button disabled onClick={handleClick}>
+        Disabled
+      </Button>,
+    );
 
-    const button = screen.getByRole('button', { name: /disabled/i });
+    const button = screen.getByRole("button", { name: /disabled/i });
     expect(button).toBeDisabled();
 
     await user.click(button);
     expect(handleClick).not.toHaveBeenCalled();
   });
 
-  it('shows loading spinner and disables button when isLoading is true', async () => {
+  it("shows loading spinner and disables button when isLoading is true", async () => {
     const handleClick = vi.fn();
     const user = userEvent.setup();
 
-    render(<Button isLoading onClick={handleClick}>Save</Button>);
+    render(
+      <Button isLoading onClick={handleClick}>
+        Save
+      </Button>,
+    );
 
-    const button = screen.getByRole('button');
+    const button = screen.getByRole("button");
     expect(button).toBeDisabled();
-    expect(screen.getByTestId('spinner')).toBeInTheDocument();
-    expect(screen.queryByText('Save')).not.toBeInTheDocument();
+    expect(screen.getByTestId("spinner")).toBeInTheDocument();
+    expect(screen.queryByText("Save")).not.toBeInTheDocument();
 
     await user.click(button);
     expect(handleClick).not.toHaveBeenCalled();
   });
 });
-
 ```
 
 ---
@@ -857,7 +884,7 @@ describe('Button Component Unit Tests', () => {
 
 ### Component Implementation (`src/components/InputField.tsx`)
 
-```tsx
+```js
 import React, { useId } from 'react';
 
 export interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -904,54 +931,56 @@ export const InputField: React.FC<InputFieldProps> = ({
 
 ### Unit Test Suite (`src/components/__tests__/InputField.test.tsx`)
 
-```tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, it, expect, vi } from 'vitest';
-import { InputField } from '../InputField';
+```js
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, it, expect, vi } from "vitest";
+import { InputField } from "../InputField";
 
-describe('InputField Component Unit Tests', () => {
-  it('associates input with label correctly', () => {
+describe("InputField Component Unit Tests", () => {
+  it("associates input with label correctly", () => {
     render(<InputField label="Email Address" placeholder="enter email" />);
 
     // Accessing via getByLabelText verifies accessibility label association
     const input = screen.getByLabelText(/email address/i);
     expect(input).toBeInTheDocument();
-    expect(input).toHaveAttribute('placeholder', 'enter email');
+    expect(input).toHaveAttribute("placeholder", "enter email");
   });
 
-  it('invokes onChange callback when user types', async () => {
+  it("invokes onChange callback when user types", async () => {
     const handleChange = vi.fn();
     const user = userEvent.setup();
 
     render(<InputField label="Username" value="" onChange={handleChange} />);
 
     const input = screen.getByLabelText(/username/i);
-    await user.type(input, 'alex');
+    await user.type(input, "alex");
 
     // userEvent.type triggers onChange for each typed character
     expect(handleChange).toHaveBeenCalledTimes(4);
   });
 
-  it('renders error message and sets ARIA accessibility attributes when error prop is set', () => {
+  it("renders error message and sets ARIA accessibility attributes when error prop is set", () => {
     render(<InputField label="Password" error="Password is required" />);
 
     const input = screen.getByLabelText(/password/i);
-    const errorMessage = screen.getByRole('alert');
+    const errorMessage = screen.getByRole("alert");
 
-    expect(errorMessage).toHaveTextContent('Password is required');
-    expect(input).toHaveAttribute('aria-invalid', 'true');
-    expect(input).toHaveAttribute('aria-describedby', expect.stringContaining('-error'));
+    expect(errorMessage).toHaveTextContent("Password is required");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAttribute(
+      "aria-describedby",
+      expect.stringContaining("-error"),
+    );
   });
 
-  it('renders helper text when no error is present', () => {
+  it("renders helper text when no error is present", () => {
     render(<InputField label="Zip Code" helperText="Enter 5-digit zip code" />);
 
-    expect(screen.getByText('Enter 5-digit zip code')).toBeInTheDocument();
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.getByText("Enter 5-digit zip code")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });
-
 ```
 
 ---
@@ -960,7 +989,7 @@ describe('InputField Component Unit Tests', () => {
 
 ### Component Implementation (`src/components/LoginForm.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { InputField } from './InputField';
 import { Button } from './Button';
@@ -1030,54 +1059,60 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
 
 ### Unit Test Suite (`src/components/__tests__/LoginForm.test.tsx`)
 
-```tsx
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, it, expect, vi } from 'vitest';
-import { LoginForm } from '../LoginForm';
+```js
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, it, expect, vi } from "vitest";
+import { LoginForm } from "../LoginForm";
 
-describe('LoginForm Component Unit Tests', () => {
-  it('renders all form fields and submit button', () => {
+describe("LoginForm Component Unit Tests", () => {
+  it("renders all form fields and submit button", () => {
     render(<LoginForm onSubmit={vi.fn()} />);
 
-    expect(screen.getByRole('form', { name: /login form/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("form", { name: /login form/i }),
+    ).toBeInTheDocument();
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/select role/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /submit login/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /submit login/i }),
+    ).toBeInTheDocument();
   });
 
-  it('validates required fields and shows inline validation error on empty submit', async () => {
+  it("validates required fields and shows inline validation error on empty submit", async () => {
     const handleSubmit = vi.fn();
     const user = userEvent.setup();
 
     render(<LoginForm onSubmit={handleSubmit} />);
 
-    const submitBtn = screen.getByRole('button', { name: /submit login/i });
+    const submitBtn = screen.getByRole("button", { name: /submit login/i });
     await user.click(submitBtn);
 
     // Assert validation error appears
-    const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('Email is required');
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Email is required");
     expect(handleSubmit).not.toHaveBeenCalled();
   });
 
-  it('validates email format correctly', async () => {
+  it("validates email format correctly", async () => {
     const handleSubmit = vi.fn();
     const user = userEvent.setup();
 
     render(<LoginForm onSubmit={handleSubmit} />);
 
     const emailInput = screen.getByLabelText(/email/i);
-    await user.type(emailInput, 'invalid-email');
+    await user.type(emailInput, "invalid-email");
 
-    const submitBtn = screen.getByRole('button', { name: /submit login/i });
+    const submitBtn = screen.getByRole("button", { name: /submit login/i });
     await user.click(submitBtn);
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Invalid email format');
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Invalid email format",
+    );
     expect(handleSubmit).not.toHaveBeenCalled();
   });
 
-  it('submits form with user inputs when fields are valid', async () => {
+  it("submits form with user inputs when fields are valid", async () => {
     const handleSubmit = vi.fn().mockResolvedValue(undefined);
     const user = userEvent.setup();
 
@@ -1085,28 +1120,27 @@ describe('LoginForm Component Unit Tests', () => {
 
     // 1. Fill out inputs
     const emailInput = screen.getByLabelText(/email/i);
-    await user.type(emailInput, 'john@example.com');
+    await user.type(emailInput, "john@example.com");
 
     // 2. Select option dropdown
     const roleSelect = screen.getByLabelText(/select role/i);
-    await user.selectOptions(roleSelect, 'admin');
+    await user.selectOptions(roleSelect, "admin");
 
     // 3. Submit form
-    const submitBtn = screen.getByRole('button', { name: /submit login/i });
+    const submitBtn = screen.getByRole("button", { name: /submit login/i });
     await user.click(submitBtn);
 
     // 4. Verify callback payload
     await waitFor(() => {
       expect(handleSubmit).toHaveBeenCalledWith({
-        email: 'john@example.com',
-        role: 'admin',
+        email: "john@example.com",
+        role: "admin",
       });
     });
 
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });
-
 ```
 
 ---
@@ -1140,7 +1174,7 @@ npm install react-hook-form zod @hookform/resolvers
 
 Here is the Registration Form component using Zod validation:
 
-```tsx
+```js
 // src/components/RegistrationForm.tsx
 import React from 'react';
 import { useForm } from 'react-hook-form';
@@ -1232,33 +1266,33 @@ Testing the Zod schema independently from React Hook Form ensures complex valida
 
 ```typescript
 // src/components/__tests__/registrationSchema.test.ts
-import { describe, it, expect } from 'vitest';
-import { registrationSchema } from '../RegistrationForm';
+import { describe, it, expect } from "vitest";
+import { registrationSchema } from "../RegistrationForm";
 
-describe('registrationSchema Zod Unit Tests', () => {
-  it('passes validation when provided valid input data', () => {
+describe("registrationSchema Zod Unit Tests", () => {
+  it("passes validation when provided valid input data", () => {
     const validData = {
-      username: 'john_doe',
-      email: 'john@example.com',
-      age: '25', // Coerced string to number
+      username: "john_doe",
+      email: "john@example.com",
+      age: "25", // Coerced string to number
     };
 
     const result = registrationSchema.safeParse(validData);
     expect(result.success).toBe(true);
-    
+
     if (result.success) {
       expect(result.data).toEqual({
-        username: 'john_doe',
-        email: 'john@example.com',
+        username: "john_doe",
+        email: "john@example.com",
         age: 25,
       });
     }
   });
 
-  it('fails validation when username is under 3 characters', () => {
+  it("fails validation when username is under 3 characters", () => {
     const invalidData = {
-      username: 'jo',
-      email: 'john@example.com',
+      username: "jo",
+      email: "john@example.com",
       age: 20,
     };
 
@@ -1267,15 +1301,15 @@ describe('registrationSchema Zod Unit Tests', () => {
 
     if (!result.success) {
       const issue = result.error.issues[0];
-      expect(issue.path).toContain('username');
-      expect(issue.message).toBe('Username must be at least 3 characters');
+      expect(issue.path).toContain("username");
+      expect(issue.message).toBe("Username must be at least 3 characters");
     }
   });
 
-  it('fails validation when age is under 18', () => {
+  it("fails validation when age is under 18", () => {
     const invalidData = {
-      username: 'john_doe',
-      email: 'john@example.com',
+      username: "john_doe",
+      email: "john@example.com",
       age: 16,
     };
 
@@ -1283,11 +1317,12 @@ describe('registrationSchema Zod Unit Tests', () => {
     expect(result.success).toBe(false);
 
     if (!result.success) {
-      expect(result.error.issues[0].message).toBe('Must be at least 18 years old');
+      expect(result.error.issues[0].message).toBe(
+        "Must be at least 18 years old",
+      );
     }
   });
 });
-
 ```
 
 ---
@@ -1296,100 +1331,111 @@ describe('registrationSchema Zod Unit Tests', () => {
 
 React Hook Form processes Zod validations **asynchronously**. Therefore, assertions expecting Zod error messages or successful submissions **must use async queries (`findByRole`, `waitFor`)**.
 
-```tsx
+```js
 // src/components/__tests__/RegistrationForm.test.tsx
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, it, expect, vi } from 'vitest';
-import { RegistrationForm } from '../RegistrationForm';
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, it, expect, vi } from "vitest";
+import { RegistrationForm } from "../RegistrationForm";
 
-describe('RegistrationForm Integration Tests', () => {
-  it('renders form controls correctly', () => {
+describe("RegistrationForm Integration Tests", () => {
+  it("renders form controls correctly", () => {
     render(<RegistrationForm onSubmit={vi.fn()} />);
 
-    expect(screen.getByRole('form', { name: /registration form/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("form", { name: /registration form/i }),
+    ).toBeInTheDocument();
     expect(screen.getByLabelText(/username/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/age/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /register/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /register/i }),
+    ).toBeInTheDocument();
   });
 
-  it('triggers Zod validation errors on empty submission and displays error alerts', async () => {
+  it("triggers Zod validation errors on empty submission and displays error alerts", async () => {
     const handleSubmit = vi.fn();
     const user = userEvent.setup();
 
     render(<RegistrationForm onSubmit={handleSubmit} />);
 
     // 1. Submit empty form
-    const submitBtn = screen.getByRole('button', { name: /register/i });
+    const submitBtn = screen.getByRole("button", { name: /register/i });
     await user.click(submitBtn);
 
     // 2. Assert Zod validation errors asynchronously
-    const alerts = await screen.findAllByRole('alert');
+    const alerts = await screen.findAllByRole("alert");
     expect(alerts).toHaveLength(3);
 
-    expect(screen.getByText('Username must be at least 3 characters')).toBeInTheDocument();
-    expect(screen.getByText('Invalid email address')).toBeInTheDocument();
-    expect(screen.getByText('Must be at least 18 years old')).toBeInTheDocument();
+    expect(
+      screen.getByText("Username must be at least 3 characters"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Invalid email address")).toBeInTheDocument();
+    expect(
+      screen.getByText("Must be at least 18 years old"),
+    ).toBeInTheDocument();
 
     expect(handleSubmit).not.toHaveBeenCalled();
   });
 
-  it('clears error messages dynamically as user corrects invalid fields', async () => {
+  it("clears error messages dynamically as user corrects invalid fields", async () => {
     const user = userEvent.setup();
     render(<RegistrationForm onSubmit={vi.fn()} />);
 
     const emailInput = screen.getByLabelText(/email/i);
 
     // Type invalid email and submit
-    await user.type(emailInput, 'invalid-email');
-    await user.click(screen.getByRole('button', { name: /register/i }));
+    await user.type(emailInput, "invalid-email");
+    await user.click(screen.getByRole("button", { name: /register/i }));
 
-    expect(await screen.findByText('Invalid email address')).toBeInTheDocument();
+    expect(
+      await screen.findByText("Invalid email address"),
+    ).toBeInTheDocument();
 
     // Correct the email input
     await user.clear(emailInput);
-    await user.type(emailInput, 'valid@example.com');
-    await user.click(screen.getByRole('button', { name: /register/i }));
+    await user.type(emailInput, "valid@example.com");
+    await user.click(screen.getByRole("button", { name: /register/i }));
 
     // Assert invalid email error is removed
     await waitFor(() => {
-      expect(screen.queryByText('Invalid email address')).not.toBeInTheDocument();
+      expect(
+        screen.queryByText("Invalid email address"),
+      ).not.toBeInTheDocument();
     });
   });
 
-  it('submits form successfully when all inputs satisfy Zod schema constraints', async () => {
+  it("submits form successfully when all inputs satisfy Zod schema constraints", async () => {
     const handleSubmit = vi.fn().mockResolvedValue(undefined);
     const user = userEvent.setup();
 
     render(<RegistrationForm onSubmit={handleSubmit} />);
 
     // Fill valid form inputs
-    await user.type(screen.getByLabelText(/username/i), 'alex_dev');
-    await user.type(screen.getByLabelText(/email/i), 'alex@example.com');
-    await user.type(screen.getByLabelText(/age/i), '24');
+    await user.type(screen.getByLabelText(/username/i), "alex_dev");
+    await user.type(screen.getByLabelText(/email/i), "alex@example.com");
+    await user.type(screen.getByLabelText(/age/i), "24");
 
     // Submit form
-    await user.click(screen.getByRole('button', { name: /register/i }));
+    await user.click(screen.getByRole("button", { name: /register/i }));
 
     // Assert submission callback payload matches coerced Zod output
     await waitFor(() => {
       expect(handleSubmit).toHaveBeenCalledTimes(1);
       expect(handleSubmit).toHaveBeenCalledWith(
         {
-          username: 'alex_dev',
-          email: 'alex@example.com',
+          username: "alex_dev",
+          email: "alex@example.com",
           age: 24, // Notice Zod coerced string '24' to number 24
         },
-        expect.anything() // Ignores SyntheticEvent parameter passed by React
+        expect.anything(), // Ignores SyntheticEvent parameter passed by React
       );
     });
 
     // Ensure zero validation alerts remain
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });
-
 ```
 
 ---
@@ -1413,7 +1459,7 @@ While a **unit test** might check whether a `<Button>` component renders a label
 
 The modern React testing philosophy (popularized by **React Testing Library**) revolves around a core principle:
 
-> *"The more your tests resemble the way your software is used, the more confidence they can give you."*
+> _"The more your tests resemble the way your software is used, the more confidence they can give you."_
 
 Rather than inspecting internal component state, props, or class instances (implementation details), an integration test interacts with the rendered DOM exactly like a real user would:
 
@@ -1427,10 +1473,10 @@ Rather than inspecting internal component state, props, or class instances (impl
 
 A typical React integration test exercises a full slice of your application:
 
-* **Parent-Child Component Trees:** Verifying that state passed from parent to children renders and updates correctly.
-* **Forms & User Inputs:** Typing into input fields, selecting dropdowns, and triggering validation errors or form submissions.
-* **Network Side Effects:** Intercepting API calls at the network layer (using **Mock Service Worker / MSW**) to test loading spinners, successful data rendering, and error alerts.
-* **State Management:** Verifying state transitions handled by React `useState`/`useReducer`, Context API, or external state stores (Zustand, Redux).
+- **Parent-Child Component Trees:** Verifying that state passed from parent to children renders and updates correctly.
+- **Forms & User Inputs:** Typing into input fields, selecting dropdowns, and triggering validation errors or form submissions.
+- **Network Side Effects:** Intercepting API calls at the network layer (using **Mock Service Worker / MSW**) to test loading spinners, successful data rendering, and error alerts.
+- **State Management:** Verifying state transitions handled by React `useState`/`useReducer`, Context API, or external state stores (Zustand, Redux).
 
 ---
 
@@ -1440,7 +1486,7 @@ Here is a practical example using **Vitest / Jest**, **React Testing Library (RT
 
 ### The Feature: User Profile Fetcher (`UserProfile.tsx`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 export const UserProfile = () => {
@@ -1489,65 +1535,66 @@ export const UserProfile = () => {
 
 This integration test verifies the full cycle: **User Interaction $\rightarrow$ Network Call $\rightarrow$ State Update $\rightarrow$ DOM Re-render**.
 
-```tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { http, HttpResponse } from 'msw';
-import { setupServer } from 'msw/node';
-import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
-import { UserProfile } from './UserProfile';
+```js
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+import { describe, it, expect, beforeAll, afterAll, afterEach } from "vitest";
+import { UserProfile } from "./UserProfile";
 
 // 1. Setup Mock Service Worker (MSW) to intercept network calls at the network boundary
 const server = setupServer(
-  http.get('/api/v1/user', () => {
-    return HttpResponse.json({ name: 'Jane Doe', email: 'jane@example.com' });
-  })
+  http.get("/api/v1/user", () => {
+    return HttpResponse.json({ name: "Jane Doe", email: "jane@example.com" });
+  }),
 );
 
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-describe('UserProfile Integration Suite', () => {
-  it('fetches and displays user details when the load button is clicked', async () => {
+describe("UserProfile Integration Suite", () => {
+  it("fetches and displays user details when the load button is clicked", async () => {
     const user = userEvent.setup();
 
     // 2. Render the component into the virtual DOM
     render(<UserProfile />);
 
     // 3. User Action: Click the "Load Profile" button
-    const loadBtn = screen.getByRole('button', { name: /load profile/i });
+    const loadBtn = screen.getByRole("button", { name: /load profile/i });
     await user.click(loadBtn);
 
     // 4. Assert intermediate loading state
-    expect(screen.getByRole('button')).toHaveTextContent(/fetching/i);
+    expect(screen.getByRole("button")).toHaveTextContent(/fetching/i);
 
     // 5. Assert final asynchronous DOM updates after API resolution
-    const userNameHeading = await screen.findByRole('heading', { name: /jane doe/i });
+    const userNameHeading = await screen.findByRole("heading", {
+      name: /jane doe/i,
+    });
     expect(userNameHeading).toBeInTheDocument();
-    expect(screen.getByText('jane@example.com')).toBeInTheDocument();
+    expect(screen.getByText("jane@example.com")).toBeInTheDocument();
   });
 
-  it('renders error alert when the network request fails', async () => {
+  it("renders error alert when the network request fails", async () => {
     // Override default MSW handler to simulate a 500 server error
     server.use(
-      http.get('/api/v1/user', () => {
+      http.get("/api/v1/user", () => {
         return new HttpResponse(null, { status: 500 });
-      })
+      }),
     );
 
     const user = userEvent.setup();
     render(<UserProfile />);
 
     // Trigger action
-    await user.click(screen.getByRole('button', { name: /load profile/i }));
+    await user.click(screen.getByRole("button", { name: /load profile/i }));
 
     // Assert error state rendered in DOM
-    const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('User not found');
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("User not found");
   });
 });
-
 ```
 
 ---

@@ -12,7 +12,7 @@ In earlier versions of React, using `<Suspense>` for data fetching required comp
 
 React 19 introduces the **`use()`** API, allowing components to read Promises directly inside render. When a Promise passed to `use(promise)` is pending, **React automatically suspends the component tree and displays the nearest `<Suspense>` fallback**.
 
-```tsx
+```js
 import { use, Suspense } from 'react';
 
 // Async function returning a Promise
@@ -46,7 +46,7 @@ When rendering React Server Components on the server:
 2. The server continues executing slow, asynchronous Server Components in the background.
 3. As each suspended component finishes fetching its data on the server, React **streams the rendered HTML chunk and inline script down the same connection** to automatically replace the fallback in the browser.
 
-```tsx
+```js
 // Server Component Page
 export default async function DashboardPage() {
   return (
@@ -65,7 +65,6 @@ export default async function DashboardPage() {
     </main>
   );
 }
-
 ```
 
 ---
@@ -76,8 +75,8 @@ React 19 integrates resource loading directly into the `<Suspense>` lifecycle.
 
 When a component suspends (or during initial render), React 19 can automatically hoist document metadata (`<title>`, `<meta>`) and manage external stylesheet/script dependencies:
 
-* **No FOUT (Flash of Unstyled Text):** If a component inside a Suspense boundary requires an external stylesheet, React delays revealing the suspended content until the associated stylesheet has finished loading in the browser.
-* **Preloading APIs:** New React 19 resource preloading functions (`preload`, `preinit`, `preconnect`) coordinate with Suspense boundaries to fetch assets early in parallel with data fetches.
+- **No FOUT (Flash of Unstyled Text):** If a component inside a Suspense boundary requires an external stylesheet, React delays revealing the suspended content until the associated stylesheet has finished loading in the browser.
+- **Preloading APIs:** New React 19 resource preloading functions (`preload`, `preinit`, `preconnect`) coordinate with Suspense boundaries to fetch assets early in parallel with data fetches.
 
 ---
 
@@ -85,8 +84,8 @@ When a component suspends (or during initial render), React 19 can automatically
 
 When using Server-Side Rendering (SSR) in React 19, Suspense boundaries enable **Selective Hydration**:
 
-* **Unblocked Page Interactivity:** If a slow component wrapped in `<Suspense>` is still streaming or hydrating, it does **not** block the rest of the page from hydrating and becoming fully interactive immediately.
-* **User-Driven Hydration Priority:** If a user clicks on a suspended, unhydrated section of the page, React automatically prioritizes hydrating that specific Suspense boundary first.
+- **Unblocked Page Interactivity:** If a slow component wrapped in `<Suspense>` is still streaming or hydrating, it does **not** block the rest of the page from hydrating and becoming fully interactive immediately.
+- **User-Driven Hydration Priority:** If a user clicks on a suspended, unhydrated section of the page, React automatically prioritizes hydrating that specific Suspense boundary first.
 
 ---
 

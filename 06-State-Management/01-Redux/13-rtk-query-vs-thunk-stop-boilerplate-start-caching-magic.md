@@ -23,17 +23,17 @@ While `createAsyncThunk` requires manual state management for loading, errors, a
 
 You have to write the thunk, manage the slice state, track status flags, and manually call it inside a component's lifecycle:
 
-```jsx
+```js
 // userSlice.js
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
-export const fetchUser = createAsyncThunk('user/fetchById', async (userId) => {
+export const fetchUser = createAsyncThunk("user/fetchById", async (userId) => {
   const res = await fetch(`/api/users/${userId}`);
   return res.json();
 });
 
 const userSlice = createSlice({
-  name: 'user',
+  name: "user",
   initialState: { data: null, isLoading: false, error: null },
   reducers: {},
   extraReducers: (builder) => {
@@ -65,7 +65,6 @@ function UserProfile({ userId }) {
   if (isLoading) return <Spinner />;
   return <div>{data?.name}</div>;
 }
-
 ```
 
 ---
@@ -76,11 +75,11 @@ You declare the endpoint once. RTK Query generates the slice, action creators, r
 
 ```javascript
 // userApi.js
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const userApi = createApi({
-  reducerPath: 'userApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '/api/' }),
+  reducerPath: "userApi",
+  baseQuery: fetchBaseQuery({ baseUrl: "/api/" }),
   endpoints: (builder) => ({
     getUserById: builder.query({
       query: (userId) => `users/${userId}`,
@@ -98,16 +97,15 @@ function UserProfile({ userId }) {
   if (isLoading) return <Spinner />;
   return <div>{data?.name}</div>;
 }
-
 ```
 
 ---
 
 ### The "Caching Magic" Capabilities in RTK Query
 
-* **Automatic De-duplication:** If three different dashboard cards request `useGetUserByIdQuery(5)` at the exact same millisecond, RTK Query fires only **one** network request and distributes the resolved data to all three components.
-* **Declarative Cache Invalidation via Tags:**
-Instead of manually dispatching actions to update a list after a mutation:
+- **Automatic De-duplication:** If three different dashboard cards request `useGetUserByIdQuery(5)` at the exact same millisecond, RTK Query fires only **one** network request and distributes the resolved data to all three components.
+- **Declarative Cache Invalidation via Tags:**
+  Instead of manually dispatching actions to update a list after a mutation:
 
 ```javascript
 getPosts: builder.query({
@@ -121,8 +119,8 @@ addPost: builder.mutation({
 
 ```
 
-* **Optimistic Updates:** Update the cache immediately on mutation dispatch and automatically roll back if the network fails.
-* **Polling & Refetching on Focus:** Includes built-in configuration flags like `pollingInterval: 3000` or `refetchOnFocus: true` without requiring custom interval or focus listeners.
+- **Optimistic Updates:** Update the cache immediately on mutation dispatch and automatically roll back if the network fails.
+- **Polling & Refetching on Focus:** Includes built-in configuration flags like `pollingInterval: 3000` or `refetchOnFocus: true` without requiring custom interval or focus listeners.
 
 ---
 
@@ -132,6 +130,6 @@ Use **`RTK Query`** for standard server CRUD operations, dashboard caches, and R
 
 Reserve **`createAsyncThunk`** for:
 
-* Complex client-side asynchronous orchestration (e.g., image resizing/compression before upload).
-* Workflows that span multiple decoupled slices and APIs with non-cache business logic.
-* Interfacing with non-request asynchronous browser APIs (e.g., IndexedDB, Bluetooth, Web Workers).
+- Complex client-side asynchronous orchestration (e.g., image resizing/compression before upload).
+- Workflows that span multiple decoupled slices and APIs with non-cache business logic.
+- Interfacing with non-request asynchronous browser APIs (e.g., IndexedDB, Bluetooth, Web Workers).

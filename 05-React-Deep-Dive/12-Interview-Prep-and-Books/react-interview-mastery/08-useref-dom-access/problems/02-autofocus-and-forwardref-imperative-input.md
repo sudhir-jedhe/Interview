@@ -6,8 +6,8 @@ Build two pieces: (1) a plain input that auto-focuses when it mounts, and (2) a 
 
 ## Solution
 
-```jsx
-import { useRef, useEffect, forwardRef, useImperativeHandle } from 'react';
+```js
+import { useRef, useEffect, forwardRef, useImperativeHandle } from "react";
 
 // Part 1 — simple auto-focus on mount
 function AutoFocusInput(props) {
@@ -22,13 +22,16 @@ function AutoFocusInput(props) {
 
 // Part 2 — a reusable component exposing a curated imperative API,
 // not the raw <input> element itself.
-const CustomInput = forwardRef(function CustomInput({ label, ...inputProps }, ref) {
+const CustomInput = forwardRef(function CustomInput(
+  { label, ...inputProps },
+  ref,
+) {
   const innerRef = useRef(null);
 
   useImperativeHandle(ref, () => ({
     focus: () => innerRef.current.focus(),
     clear: () => {
-      innerRef.current.value = '';
+      innerRef.current.value = "";
     },
   }));
 

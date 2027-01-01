@@ -6,7 +6,7 @@ Show a minimal, realistic example of a page split into a Server Component and a 
 
 ## Solution
 
-```jsx
+```js
 // ============================================================
 // app/products/[id]/page.jsx
 // SERVER COMPONENT — this is the default for any file in an

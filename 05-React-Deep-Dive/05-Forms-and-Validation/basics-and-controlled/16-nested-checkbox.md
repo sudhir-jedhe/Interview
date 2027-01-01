@@ -4,35 +4,35 @@ A complete, recursive **Nested Checkbox Tree** component in React supporting inf
 
 ### 1. Nested Checkbox Component (`CheckboxTree.jsx`)
 
-```jsx
-import React, { useState, useRef, useEffect } from 'react';
+```js
+import React, { useState, useRef, useEffect } from "react";
 
 // Sample Recursive Data Structure
 const INITIAL_DATA = {
-  id: 'root',
-  label: 'All Permissions',
+  id: "root",
+  label: "All Permissions",
   children: [
     {
-      id: 'dashboard',
-      label: 'Dashboard Access',
+      id: "dashboard",
+      label: "Dashboard Access",
       children: [
-        { id: 'analytics', label: 'View Analytics' },
-        { id: 'reports', label: 'Export Reports' },
+        { id: "analytics", label: "View Analytics" },
+        { id: "reports", label: "Export Reports" },
       ],
     },
     {
-      id: 'settings',
-      label: 'System Settings',
+      id: "settings",
+      label: "System Settings",
       children: [
         {
-          id: 'users',
-          label: 'User Management',
+          id: "users",
+          label: "User Management",
           children: [
-            { id: 'create_user', label: 'Create Users' },
-            { id: 'delete_user', label: 'Delete Users' },
+            { id: "create_user", label: "Create Users" },
+            { id: "delete_user", label: "Delete Users" },
           ],
         },
-        { id: 'billing', label: 'Manage Billing' },
+        { id: "billing", label: "Manage Billing" },
       ],
     },
   ],
@@ -59,14 +59,18 @@ function TreeNode({ node, checkedState, onToggle }) {
   // Compute selection stats for descendants
   const descendantIds = getAllDescendantIds(node);
   const totalDescendants = descendantIds.length;
-  const checkedDescendants = descendantIds.filter((id) => checkedState[id]).length;
+  const checkedDescendants = descendantIds.filter(
+    (id) => checkedState[id],
+  ).length;
 
   const isChecked = hasChildren
     ? checkedDescendants === totalDescendants && totalDescendants > 0
     : Boolean(checkedState[node.id]);
 
   const isIndeterminate =
-    hasChildren && checkedDescendants > 0 && checkedDescendants < totalDescendants;
+    hasChildren &&
+    checkedDescendants > 0 &&
+    checkedDescendants < totalDescendants;
 
   // Sync the DOM checkbox element's indeterminate property
   useEffect(() => {
@@ -90,7 +94,7 @@ function TreeNode({ node, checkedState, onToggle }) {
             onClick={() => setIsExpanded((prev) => !prev)}
             style={styles.expandBtn}
           >
-            {isExpanded ? '▾' : '▸'}
+            {isExpanded ? "▾" : "▸"}
           </button>
         ) : (
           <span style={styles.expandSpacer} />
@@ -131,7 +135,7 @@ export default function CheckboxTree() {
 
   const handleToggle = (node, nextCheckedState) => {
     const idsToUpdate = [node.id, ...getAllDescendantIds(node)];
-    
+
     setCheckedState((prev) => {
       const updated = { ...prev };
       idsToUpdate.forEach((id) => {
@@ -163,10 +167,16 @@ export default function CheckboxTree() {
       <div style={styles.header}>
         <h3 style={{ margin: 0 }}>Role Permissions</h3>
         <div style={styles.btnGroup}>
-          <button onClick={() => handleSelectAll(true)} style={styles.actionBtn}>
+          <button
+            onClick={() => handleSelectAll(true)}
+            style={styles.actionBtn}
+          >
             Select All
           </button>
-          <button onClick={() => handleSelectAll(false)} style={styles.actionBtn}>
+          <button
+            onClick={() => handleSelectAll(false)}
+            style={styles.actionBtn}
+          >
             Clear
           </button>
         </div>
@@ -181,7 +191,8 @@ export default function CheckboxTree() {
       </div>
 
       <div style={styles.footer}>
-        <strong>Selected IDs:</strong> {Object.keys(checkedState).join(', ') || 'None'}
+        <strong>Selected IDs:</strong>{" "}
+        {Object.keys(checkedState).join(", ") || "None"}
       </div>
     </div>
   );
@@ -189,110 +200,109 @@ export default function CheckboxTree() {
 
 const styles = {
   card: {
-    maxWidth: '460px',
-    margin: '30px auto',
-    padding: '24px',
-    borderRadius: '12px',
-    backgroundColor: '#ffffff',
-    border: '1px solid #e2e8f0',
-    boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
-    fontFamily: 'system-ui, -apple-system, sans-serif',
-    color: '#0f172a',
+    maxWidth: "460px",
+    margin: "30px auto",
+    padding: "24px",
+    borderRadius: "12px",
+    backgroundColor: "#ffffff",
+    border: "1px solid #e2e8f0",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
+    fontFamily: "system-ui, -apple-system, sans-serif",
+    color: "#0f172a",
   },
   header: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: '16px',
-    borderBottom: '1px solid #f1f5f9',
-    paddingBottom: '12px',
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: "16px",
+    borderBottom: "1px solid #f1f5f9",
+    paddingBottom: "12px",
   },
   btnGroup: {
-    display: 'flex',
-    gap: '8px',
+    display: "flex",
+    gap: "8px",
   },
   actionBtn: {
-    padding: '4px 10px',
-    fontSize: '0.8rem',
-    border: '1px solid #cbd5e1',
-    backgroundColor: '#f8fafc',
-    borderRadius: '6px',
-    cursor: 'pointer',
+    padding: "4px 10px",
+    fontSize: "0.8rem",
+    border: "1px solid #cbd5e1",
+    backgroundColor: "#f8fafc",
+    borderRadius: "6px",
+    cursor: "pointer",
   },
   treeContainer: {
-    display: 'flex',
-    flexDirection: 'column',
+    display: "flex",
+    flexDirection: "column",
   },
   nodeWrapper: {
-    display: 'flex',
-    flexDirection: 'column',
+    display: "flex",
+    flexDirection: "column",
   },
   row: {
-    display: 'flex',
-    alignItems: 'center',
-    padding: '4px 0',
+    display: "flex",
+    alignItems: "center",
+    padding: "4px 0",
   },
   expandBtn: {
-    background: 'none',
-    border: 'none',
-    width: '24px',
-    height: '24px',
-    cursor: 'pointer',
-    color: '#64748b',
-    fontSize: '0.9rem',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    background: "none",
+    border: "none",
+    width: "24px",
+    height: "24px",
+    cursor: "pointer",
+    color: "#64748b",
+    fontSize: "0.9rem",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
   },
   expandSpacer: {
-    width: '24px',
+    width: "24px",
   },
   label: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    cursor: 'pointer',
-    userSelect: 'none',
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    cursor: "pointer",
+    userSelect: "none",
   },
   checkbox: {
-    width: '16px',
-    height: '16px',
-    cursor: 'pointer',
-    accentColor: '#2563eb',
+    width: "16px",
+    height: "16px",
+    cursor: "pointer",
+    accentColor: "#2563eb",
   },
   labelText: {
-    fontSize: '0.92rem',
-    color: '#334155',
+    fontSize: "0.92rem",
+    color: "#334155",
   },
   labelTextChecked: {
-    fontSize: '0.92rem',
-    color: '#0f172a',
-    fontWeight: '500',
+    fontSize: "0.92rem",
+    color: "#0f172a",
+    fontWeight: "500",
   },
   childrenContainer: {
-    marginLeft: '24px',
-    borderLeft: '1px dashed #cbd5e1',
-    paddingLeft: '6px',
+    marginLeft: "24px",
+    borderLeft: "1px dashed #cbd5e1",
+    paddingLeft: "6px",
   },
   footer: {
-    marginTop: '20px',
-    paddingTop: '12px',
-    borderTop: '1px solid #f1f5f9',
-    fontSize: '0.8rem',
-    color: '#64748b',
-    wordBreak: 'break-word',
+    marginTop: "20px",
+    paddingTop: "12px",
+    borderTop: "1px solid #f1f5f9",
+    fontSize: "0.8rem",
+    color: "#64748b",
+    wordBreak: "break-word",
   },
 };
-
 ```
 
 ---
 
 ### Core Mechanics
 
-* **DOM Indeterminate Property:** HTML inputs cannot set `indeterminate` via HTML attributes. It must be applied imperatively on the underlying DOM node using `checkboxRef.current.indeterminate = true`.
-* **Cascading Parent Updates:** Checking a parent gathers all descendant IDs via `getAllDescendantIds()` and applies the boolean value to every child in the subtree in a single state update.
-* **Derived Parent State:** A parent does not store its own isolated checked status. Instead, it inspects how many of its descendants are present in `checkedState`:
-* All checked $\rightarrow$ `checked = true`, `indeterminate = false`
-* Some checked $\rightarrow$ `checked = false`, `indeterminate = true`
-* None checked $\rightarrow$ `checked = false`, `indeterminate = false`
+- **DOM Indeterminate Property:** HTML inputs cannot set `indeterminate` via HTML attributes. It must be applied imperatively on the underlying DOM node using `checkboxRef.current.indeterminate = true`.
+- **Cascading Parent Updates:** Checking a parent gathers all descendant IDs via `getAllDescendantIds()` and applies the boolean value to every child in the subtree in a single state update.
+- **Derived Parent State:** A parent does not store its own isolated checked status. Instead, it inspects how many of its descendants are present in `checkedState`:
+- All checked $\rightarrow$ `checked = true`, `indeterminate = false`
+- Some checked $\rightarrow$ `checked = false`, `indeterminate = true`
+- None checked $\rightarrow$ `checked = false`, `indeterminate = false`

@@ -1,6 +1,6 @@
 # Does Wrapping `Buggy` in `React.memo` Change Whether the Error Boundary Catches Its Render Error?
 
-```jsx
+```js
 const Buggy = React.memo(function Buggy({ data }) {
   return <p>{data.value}</p>; // throws if data is undefined
 });

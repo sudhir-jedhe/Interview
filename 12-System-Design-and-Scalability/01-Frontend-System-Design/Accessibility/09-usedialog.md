@@ -6,7 +6,7 @@ Here is how to design and build a clean `useDialog` hook.
 
 ## 1. The `useDialog` Custom Hook
 
-```tsx
+```js
 import { useEffect, useRef, useCallback } from 'react';
 
 export interface UseDialogOptions {
@@ -134,7 +134,7 @@ export function useDialog<T extends HTMLElement = HTMLDivElement>({
 
 By spreading `getDialogProps()`, the modal component becomes declarative and free of imperative DOM or keyboard-handling logic:
 
-```tsx
+```js
 import React, { useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useDialog } from './useDialog';
@@ -257,7 +257,6 @@ class DialogStack {
 }
 
 export const dialogStack = new DialogStack();
-
 ```
 
 ---
@@ -266,7 +265,7 @@ export const dialogStack = new DialogStack();
 
 We update `useDialog` to register itself with `dialogStack` on mount and verify `dialogStack.isTop(id)` before reacting to `Escape` or `Tab` keys.
 
-```tsx
+```js
 // useDialog.ts
 import { useEffect, useRef, useCallback, useId } from 'react';
 import { dialogStack } from './dialogStack';
@@ -413,10 +412,10 @@ export function useDialog<T extends HTMLElement = HTMLDivElement>({
 ## How Stack Management Solves Nested Dialog Problems
 
 1. **Isolation of Key Events (`dialogStack.isTop`):**
-When Modal B is open on top of Modal A, pressing `Escape` only triggers Modal B's `onClose()`. Modal A stays intact underneath.
+   When Modal B is open on top of Modal A, pressing `Escape` only triggers Modal B's `onClose()`. Modal A stays intact underneath.
 2. **Strict Focus Restoration Hierarchy:**
-When Modal B closes, focus moves cleanly back to the button inside Modal A that opened Modal B. When Modal A closes later, focus returns back to the original page trigger.
+   When Modal B closes, focus moves cleanly back to the button inside Modal A that opened Modal B. When Modal A closes later, focus returns back to the original page trigger.
 3. **Reference-Counted Body Scroll Lock:**
-`document.body.style.overflow` is set to `'hidden'` when `dialogStack.count === 1` and cleared only when `dialogStack.count === 0`, preventing background page jitter as sub-dialogs open and close.
+   `document.body.style.overflow` is set to `'hidden'` when `dialogStack.count === 1` and cleared only when `dialogStack.count === 0`, preventing background page jitter as sub-dialogs open and close.
 4. **ARIA tree separation (`aria-hidden`):**
-*(Optional Extension)* You can extend `dialogStack` to automatically apply `aria-hidden="true"` to lower dialogs in the stack so screen readers only announce the top active layer.
+   _(Optional Extension)_ You can extend `dialogStack` to automatically apply `aria-hidden="true"` to lower dialogs in the stack so screen readers only announce the top active layer.

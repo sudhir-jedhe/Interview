@@ -1,6 +1,6 @@
 # A developer migrating from Pages Router writes this. What's wrong?
 
-```tsx
+```js
 // app/products/[id]/page.tsx
 export async function getServerSideProps({ params }: { params: { id: string } }) {
   const product = await fetch(`https://api.example.com/products/${params.id}`).then((r) =>
@@ -20,7 +20,7 @@ This developer is porting a Pages Router habit directly into an `app/` directory
 
 **Why:** The App Router doesn't have a special-function-export data-fetching contract at all — that entire model (`getServerSideProps`, `getStaticProps`, `getStaticPaths` as named exports the framework specifically looks for) is a Pages Router-only convention. In the App Router, a page component is simply an `async` function that fetches its own data directly, inline, using `params`/`searchParams` props and `fetch` (or any async data-access call):
 
-```tsx
+```js
 // app/products/[id]/page.tsx -- corrected
 export default async function ProductPage({
   params,
@@ -36,4 +36,4 @@ export default async function ProductPage({
 }
 ```
 
-This is a genuinely different mental model, not just renamed syntax: instead of a separate function returning a `props` object that the framework injects into a component, the component itself *is* the async function that fetches and directly uses the data — there's no intermediate "props" handoff step at all. This is one of the most common early mistakes for engineers moving from Pages Router to App Router, precisely because the old pattern doesn't throw an obvious "you used the wrong API" error — it just silently does nothing.
+This is a genuinely different mental model, not just renamed syntax: instead of a separate function returning a `props` object that the framework injects into a component, the component itself _is_ the async function that fetches and directly uses the data — there's no intermediate "props" handoff step at all. This is one of the most common early mistakes for engineers moving from Pages Router to App Router, precisely because the old pattern doesn't throw an obvious "you used the wrong API" error — it just silently does nothing.

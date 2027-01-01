@@ -156,13 +156,13 @@ In the `<head>` of your HTML, add `<link>` elements for prefetching:
 #### **Prefetching a Script:**
 
 ```html
-<link rel="prefetch" href="/scripts/next-page.js">
+<link rel="prefetch" href="/scripts/next-page.js" />
 ```
 
 #### **Prefetching an Image:**
 
 ```html
-<link rel="prefetch" href="/images/banner.jpg">
+<link rel="prefetch" href="/images/banner.jpg" />
 ```
 
 ### **How It Works:**
@@ -176,23 +176,23 @@ In the `<head>` of your HTML, add `<link>` elements for prefetching:
 
 #### **React Example with Prefetch:**
 
-```jsx
-import React, { useEffect } from 'react';
+```js
+import React, { useEffect } from "react";
 
 function App() {
-    useEffect(() => {
-        // Dynamically add a prefetch link for a resource
-        const link = document.createElement('link');
-        link.rel = 'prefetch';
-        link.href = '/scripts/next-page.js';
-        document.head.appendChild(link);
-    }, []);
+  useEffect(() => {
+    // Dynamically add a prefetch link for a resource
+    const link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = "/scripts/next-page.js";
+    document.head.appendChild(link);
+  }, []);
 
-    return (
-        <div>
-            <h1>Current Page</h1>
-        </div>
-    );
+  return (
+    <div>
+      <h1>Current Page</h1>
+    </div>
+  );
 }
 ```
 
@@ -211,19 +211,30 @@ Use `<link rel="preload">` in your HTML to preload resources.
 #### **Preloading a CSS File:**
 
 ```html
-<link rel="preload" href="/styles/main.css" as="style" onload="this.rel='stylesheet'">
+<link
+  rel="preload"
+  href="/styles/main.css"
+  as="style"
+  onload="this.rel='stylesheet'"
+/>
 ```
 
 #### **Preloading a Font:**
 
 ```html
-<link rel="preload" href="/fonts/custom-font.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link
+  rel="preload"
+  href="/fonts/custom-font.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin="anonymous"
+/>
 ```
 
 #### **Preloading a JavaScript File:**
 
 ```html
-<link rel="preload" href="/scripts/main.js" as="script">
+<link rel="preload" href="/scripts/main.js" as="script" />
 ```
 
 ### **Example Use Case:**
@@ -233,25 +244,25 @@ Use `<link rel="preload">` in your HTML to preload resources.
 
 #### **React Example with Preload:**
 
-```jsx
-import React, { useEffect } from 'react';
+```js
+import React, { useEffect } from "react";
 
 function App() {
-    useEffect(() => {
-        const link = document.createElement('link');
-        link.rel = 'preload';
-        link.href = '/fonts/custom-font.woff2';
-        link.as = 'font';
-        link.type = 'font/woff2';
-        link.crossOrigin = 'anonymous';
-        document.head.appendChild(link);
-    }, []);
+  useEffect(() => {
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.href = "/fonts/custom-font.woff2";
+    link.as = "font";
+    link.type = "font/woff2";
+    link.crossOrigin = "anonymous";
+    document.head.appendChild(link);
+  }, []);
 
-    return (
-        <div>
-            <h1 style={{ fontFamily: 'CustomFont' }}>Hello, World!</h1>
-        </div>
-    );
+  return (
+    <div>
+      <h1 style={{ fontFamily: "CustomFont" }}>Hello, World!</h1>
+    </div>
+  );
 }
 ```
 
@@ -296,24 +307,26 @@ Access-Control-Allow-Headers: Authorization
 Use the `cors` middleware to handle CORS in a Node.js/Express application:
 
 ```javascript
-const express = require('express');
-const cors = require('cors');
+const express = require("express");
+const cors = require("cors");
 
 const app = express();
 
 // Enable CORS for all routes
-app.use(cors({
-    origin: 'https://yourwebsite.com', // Allow this origin
-    methods: ['GET', 'POST'],          // Allow these methods
-    allowedHeaders: ['Authorization']  // Allow these headers
-}));
+app.use(
+  cors({
+    origin: "https://yourwebsite.com", // Allow this origin
+    methods: ["GET", "POST"], // Allow these methods
+    allowedHeaders: ["Authorization"], // Allow these headers
+  }),
+);
 
-app.get('/api/data', (req, res) => {
-    res.json({ message: 'Data retrieved successfully!' });
+app.get("/api/data", (req, res) => {
+  res.json({ message: "Data retrieved successfully!" });
 });
 
 app.listen(3000, () => {
-    console.log('Server running on port 3000');
+  console.log("Server running on port 3000");
 });
 ```
 
@@ -340,11 +353,11 @@ if __name__ == '__main__':
 
 ### **Prefetch vs Preload vs Preflight: Summary Table**
 
-| Feature         | Use Case                                   | Implementation Example                                         |
-|------------------|-------------------------------------------|----------------------------------------------------------------|
-| **Prefetch**     | Load resources for future navigation      | `<link rel="prefetch" href="/next-page.js">`                  |
-| **Preload**      | Prioritize critical resources for current | `<link rel="preload" href="/main.css" as="style">`            |
-| **Preflight**    | Validate cross-origin resource sharing    | Server-side CORS headers (`Access-Control-Allow-Origin`)       |
+| Feature       | Use Case                                  | Implementation Example                                   |
+| ------------- | ----------------------------------------- | -------------------------------------------------------- |
+| **Prefetch**  | Load resources for future navigation      | `<link rel="prefetch" href="/next-page.js">`             |
+| **Preload**   | Prioritize critical resources for current | `<link rel="preload" href="/main.css" as="style">`       |
+| **Preflight** | Validate cross-origin resource sharing    | Server-side CORS headers (`Access-Control-Allow-Origin`) |
 
 ---
 

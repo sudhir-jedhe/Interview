@@ -17,7 +17,7 @@ Because React does not yet have a hook equivalent for catching rendering errors 
 
 ### Example: Custom Error Boundary Class Component
 
-```jsx
+```js
 import React from "react";
 
 // 1. Must be a class component because hooks cannot catch render errors yet
@@ -57,7 +57,7 @@ export default ErrorBoundary;
 
 You wrap your normal function components inside this class-based boundary just like any other wrapper component:
 
-```jsx
+```js
 export default function App() {
   return (
     <div>
@@ -77,68 +77,68 @@ Your explanation is mostly correct and suitable for a senior React interview. Th
 However, I would refine a few statements to make your answer technically precise.
 
 1. When should you use a class component?
-There are three practical situations worth discussing.
-Scenario Why a class component may be used
-Legacy applications Existing class components may be stable and expensive to migrate.
-Custom Error Boundaries React's built-in Error Boundary lifecycle APIs are class-based.
-Existing class-based libraries You may need to maintain or extend older code that uses class components.
-Important: You don't need to convert every class component into a function component. If existing code works reliably, migration should be driven by maintainability or a concrete technical benefit.
+   There are three practical situations worth discussing.
+   Scenario Why a class component may be used
+   Legacy applications Existing class components may be stable and expensive to migrate.
+   Custom Error Boundaries React's built-in Error Boundary lifecycle APIs are class-based.
+   Existing class-based libraries You may need to maintain or extend older code that uses class components.
+   Important: You don't need to convert every class component into a function component. If existing code works reliably, migration should be driven by maintainability or a concrete technical benefit.
 2. Why are Error Boundaries class-based?
-React provides two lifecycle methods for Error Boundaries:
+   React provides two lifecycle methods for Error Boundaries:
 
 - static getDerivedStateFromError(error) – updates state to display fallback UI.
 - componentDidCatch(error, errorInfo) – handles error reporting and logging.
-There is currently no direct built-in Hook equivalent that allows a function component to catch errors thrown by its descendants during rendering.
+  There is currently no direct built-in Hook equivalent that allows a function component to catch errors thrown by its descendants during rendering.
 
-This is why a custom Error Boundary is still implemented using a class component.
-3. Practical Error Boundary example
+This is why a custom Error Boundary is still implemented using a class component. 3. Practical Error Boundary example
 Your implementation is correct. Here is a slightly improved version:
 import React from "react";
 
 class ErrorBoundary extends React.Component {
-  constructor(props) {
-    super(props);
+constructor(props) {
+super(props);
 
     this.state = {
       hasError: false
     };
-  }
 
-  static getDerivedStateFromError(error) {
-    return {
-      hasError: true
-    };
-  }
+}
 
-  componentDidCatch(error, errorInfo) {
-    // Send error information to monitoring service
-    console.error("Component error:", error);
+static getDerivedStateFromError(error) {
+return {
+hasError: true
+};
+}
+
+componentDidCatch(error, errorInfo) {
+// Send error information to monitoring service
+console.error("Component error:", error);
 
     console.error("Component stack:", errorInfo.componentStack);
-  }
 
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div>
-          <h2>Something went wrong.</h2>
-          <button
-            onClick={() => this.setState({ hasError: false })}
-          >
-            Try Again
-          </button>
-        </div>
-      );
-    }
+}
+
+render() {
+if (this.state.hasError) {
+return (
+<div>
+<h2>Something went wrong.</h2>
+<button
+onClick={() => this.setState({ hasError: false })} >
+Try Again
+</button>
+</div>
+);
+}
 
     return this.props.children;
-  }
+
+}
 }
 
 export default ErrorBoundary;
 
-The retry button resets the boundary's error state. In a real application, you may also need to reset the failed component's state or remount it, depending on the cause of the error.
-4. Important: What Error Boundaries can and cannot catch
+The retry button resets the boundary's error state. In a real application, you may also need to reset the failed component's state or remount it, depending on the cause of the error. 4. Important: What Error Boundaries can and cannot catch
 This is a frequently asked senior-level interview question.
 Error scenario Caught by Error Boundary?
 Error during component rendering Yes
@@ -156,20 +156,20 @@ One additional nuance: React can route errors thrown inside certain transition f
 React+2
 
 1. Real-world senior React scenario
-Imagine an insurance application with three independent dashboard sections:
+   Imagine an insurance application with three independent dashboard sections:
 
 - Customer profile
 - Policy information
 - Claims history
-Suppose the Claims History component crashes because of unexpected API data.
+  Suppose the Claims History component crashes because of unexpected API data.
 
 Without appropriately placed Error Boundaries, the error could affect a much larger part of the UI.
 
 With separate boundaries:
 function Dashboard() {
-  return (
-    <div>
-      <h1>Customer Dashboard</h1>
+return (
+<div>
+<h1>Customer Dashboard</h1>
 
       <ErrorBoundary>
         <CustomerProfile />
@@ -183,13 +183,13 @@ function Dashboard() {
         <ClaimsHistory />
       </ErrorBoundary>
     </div>
-  );
+
+);
 }
 
 Each section can display its own fallback UI while the other sections remain available.
 
-This is called error isolation.
-6. Function components vs class components
+This is called error isolation. 6. Function components vs class components
 Feature Class component Function component
 State this.state, this.setState useState, useReducer
 Lifecycle Lifecycle methods Hooks such as useEffect
@@ -202,8 +202,7 @@ React officially recommends function components for new development, while conti
 
 React+1
 
-See the official React Component documentation.
-7. Senior React interview questions
+See the official React Component documentation. 7. Senior React interview questions
 Interview practice
 8/8 revealed
 
@@ -240,8 +239,8 @@ It prevents a failure in one independent UI section from unnecessarily taking do
 Hide answer
 
 1. Interview-ready answer
-If the interviewer asks, "When should you use a class component over a function component?", you can answer:
-In modern React, I prefer function components because Hooks provide state management, lifecycle synchronization, context and reusable logic through custom Hooks.
+   If the interviewer asks, "When should you use a class component over a function component?", you can answer:
+   In modern React, I prefer function components because Hooks provide state management, lifecycle synchronization, context and reusable logic through custom Hooks.
 
 However, class components are still useful when maintaining legacy applications and when implementing custom Error Boundaries.
 

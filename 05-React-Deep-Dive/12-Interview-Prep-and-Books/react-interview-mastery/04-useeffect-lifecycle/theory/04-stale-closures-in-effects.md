@@ -1,8 +1,8 @@
 # Stale Closures Inside Effects
 
-An effect closes over the props/state values from the render in which it was created. If the dependency array doesn't include something the effect uses, the effect keeps referencing the *old* value indefinitely — even after that value has changed in later renders — because React doesn't re-run the effect to "refresh" the closure.
+An effect closes over the props/state values from the render in which it was created. If the dependency array doesn't include something the effect uses, the effect keeps referencing the _old_ value indefinitely — even after that value has changed in later renders — because React doesn't re-run the effect to "refresh" the closure.
 
-```jsx
+```js
 // Bug: interval always logs the count from the FIRST render (0), forever
 function BuggyCounter() {
   const [count, setCount] = React.useState(0);
@@ -12,7 +12,7 @@ function BuggyCounter() {
     }, 1000);
     return () => clearInterval(id);
   }, []); // missing `count` dependency
-  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;
+  return <button onClick={() => setCount((c) => c + 1)}>{count}</button>;
 }
 
 // Fixed: use functional update so the interval doesn't need `count` as a dependency
@@ -20,7 +20,7 @@ function FixedCounter() {
   const [count, setCount] = React.useState(0);
   React.useEffect(() => {
     const id = setInterval(() => {
-      setCount(c => c + 1); // reads latest state via the updater, no stale value needed
+      setCount((c) => c + 1); // reads latest state via the updater, no stale value needed
     }, 1000);
     return () => clearInterval(id);
   }, []);

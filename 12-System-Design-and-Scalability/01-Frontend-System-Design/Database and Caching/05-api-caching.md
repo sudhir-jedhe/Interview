@@ -41,19 +41,19 @@ TanStack Query manages an in-memory key-value cache indexed by a unique `queryKe
 
 #### Setting up the Provider (`src/App.tsx`)
 
-```tsx
+```js
 // src/App.tsx
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import React from 'react';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import React from "react";
 
 // Create a central QueryClient instance
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 1000 * 60 * 5, // Data remains "fresh" for 5 minutes (no background re-fetching)
-      gcTime: 1000 * 60 * 30,    // Unused cache data remains in memory for 30 minutes
+      gcTime: 1000 * 60 * 30, // Unused cache data remains in memory for 30 minutes
       refetchOnWindowFocus: true, // Revalidates cache when user refocuses browser tab
-      retry: 2,                  // Auto-retry failed network calls twice
+      retry: 2, // Auto-retry failed network calls twice
     },
   },
 });
@@ -63,12 +63,11 @@ export const App = () => (
     <UserProfile userId="usr_101" />
   </QueryClientProvider>
 );
-
 ```
 
 #### Consuming the Cached Query (`src/components/UserProfile.tsx`)
 
-```tsx
+```js
 // src/components/UserProfile.tsx
 import { useQuery } from '@tanstack/react-query';
 import React from 'react';
@@ -106,7 +105,7 @@ export const UserProfile = ({ userId }: { userId: string }) => {
 
 When a user performs an action that modifies server state (e.g., updating their profile name or posting a comment), the front-end must **invalidate the affected cache key** so that dependent UI views automatically re-fetch fresh data.
 
-```tsx
+```js
 // src/components/EditProfileForm.tsx
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import React, { useState } from 'react';
@@ -156,7 +155,7 @@ export const EditProfileForm = ({ userId }: { userId: string }) => {
 
 For instant responsiveness, update the client-side cache **immediately** when the user performs an action (e.g., liking a post), assuming the API call will succeed. If the API request fails, roll back the cache to its previous snapshot.
 
-```tsx
+```js
 // Optimistic Cache Mutation Pattern
 const mutation = useMutation({
   mutationFn: updateBookmarkAPI,
@@ -194,9 +193,9 @@ To preserve API caches across full browser restarts or tab closes, wrap your Rea
 
 ```typescript
 // src/testing/persister.ts
-import { createSyncStoragePersister } from '@tanstack/query-sync-storage-persister';
-import { persistQueryClient } from '@tanstack/react-query-persist-client';
-import { QueryClient } from '@tanstack/react-query';
+import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
+import { persistQueryClient } from "@tanstack/react-query-persist-client";
+import { QueryClient } from "@tanstack/react-query";
 
 const queryClient = new QueryClient();
 
@@ -210,20 +209,19 @@ persistQueryClient({
   persister: localStoragePersister,
   maxAge: 1000 * 60 * 60 * 24, // Keep offline cache valid for 24 hours
 });
-
 ```
 
 ---
 
 ## 3. Comparing React API Caching Solutions
 
-| Feature                    | Custom `useEffect` + State                | TanStack Query / SWR                        | Service Worker (`CacheStorage`) |
-| -------------------------- | ----------------------------------------- | ------------------------------------------- | ------------------------------- |
-| **Primary Scope**          | Single Component Instance                 | Application Memory Cache                    | Browser Network Level Proxy     |
+| Feature                    | Custom `useEffect` + State                 | TanStack Query / SWR                         | Service Worker (`CacheStorage`)  |
+| -------------------------- | ------------------------------------------ | -------------------------------------------- | -------------------------------- |
+| **Primary Scope**          | Single Component Instance                  | Application Memory Cache                     | Browser Network Level Proxy      |
 | **Request Deduplication**  | ❌ No (Triggers duplicate fetch per mount) | **✅ Yes** (Consolidates concurrent fetches) | ❌ No                            |
-| **Stale-While-Revalidate** | Manual implementation required            | **✅ Built-in**                              | Requires custom SW script       |
+| **Stale-While-Revalidate** | Manual implementation required             | **✅ Built-in**                              | Requires custom SW script        |
 | **Offline Persistence**    | ❌ None                                    | **✅ Supported** (via Storage adapters)      | **✅ Native** (Full PWA support) |
-| **Ease of Setup**          | Low (Verbose & error-prone)               | **Very Easy** (Declarative hooks)           | Moderate to High                |
+| **Ease of Setup**          | Low (Verbose & error-prone)                | **Very Easy** (Declarative hooks)            | Moderate to High                 |
 
 ---
 

@@ -46,24 +46,24 @@ const move = new Move();
 
 // Subscribe 1st observer
 move.subscribe(moveHandler);
-move.fire('event #1');
+move.fire("event #1");
 
 // Unsubscribe 1st observer
 move.unsubscribe(moveHandler);
-move.fire('event #2');
+move.fire("event #2");
 
 // Subscribe 1st & 2nd observer
 move.subscribe(moveHandler);
 move.subscribe(moveHandler2);
-move.fire('event #3');
+move.fire("event #3");
 ```
 
 #### **Output**
 
 ```javascript
-"fired: event #1"
-"fired: event #3"
-"Moved: event #3"
+"fired: event #1";
+"fired: event #3";
+"Moved: event #3";
 ```
 
 #### **Explanation**
@@ -85,35 +85,38 @@ In the second example, we use the **IntersectionObserver API** to create a custo
 
 ```javascript
 class MyIntersectionObserver {
-    constructor(callbackFn, options = {}) {
-        this.callbackFn = callbackFn;
-        this.options = options;
-        this.intersectionObserver = new IntersectionObserver(this.handleIntersect.bind(this), options);
-        this.observedElements = new Set();
-    }
+  constructor(callbackFn, options = {}) {
+    this.callbackFn = callbackFn;
+    this.options = options;
+    this.intersectionObserver = new IntersectionObserver(
+      this.handleIntersect.bind(this),
+      options,
+    );
+    this.observedElements = new Set();
+  }
 
-    handleIntersect(entries) {
-        this.callbackFn(entries);
-    }
+  handleIntersect(entries) {
+    this.callbackFn(entries);
+  }
 
-    observe(element) {
-        if (!this.observedElements.has(element)) {
-            this.observedElements.add(element);
-            this.intersectionObserver.observe(element);
-        }
+  observe(element) {
+    if (!this.observedElements.has(element)) {
+      this.observedElements.add(element);
+      this.intersectionObserver.observe(element);
     }
+  }
 
-    unobserve(element) {
-        if (this.observedElements.has(element)) {
-            this.observedElements.delete(element);
-            this.intersectionObserver.unobserve(element);
-        }
+  unobserve(element) {
+    if (this.observedElements.has(element)) {
+      this.observedElements.delete(element);
+      this.intersectionObserver.unobserve(element);
     }
+  }
 
-    disconnect() {
-        this.intersectionObserver.disconnect();
-        this.observedElements.clear();
-    }
+  disconnect() {
+    this.intersectionObserver.disconnect();
+    this.observedElements.clear();
+  }
 }
 ```
 
@@ -134,24 +137,24 @@ The third example demonstrates how we can combine the **EventTarget interface** 
 
 ```javascript
 class Observable extends EventTarget {
-    constructor() {
-      super();
-      return new Proxy(this, {
-        set: (target, property, value) => {
-          target[property] = value;
-          this.dispatchEvent(new CustomEvent(property, { detail: value }));
-          return true;
-        },
-      });
-    }
+  constructor() {
+    super();
+    return new Proxy(this, {
+      set: (target, property, value) => {
+        target[property] = value;
+        this.dispatchEvent(new CustomEvent(property, { detail: value }));
+        return true;
+      },
+    });
+  }
 }
 
 const subject = new Observable();
-subject.addEventListener('name', event => {
-    console.log(`Name changed to ${event.detail}`);
+subject.addEventListener("name", (event) => {
+  console.log(`Name changed to ${event.detail}`);
 });
 
-subject.name = 'Alice'; // Name changed to Alice
+subject.name = "Alice"; // Name changed to Alice
 ```
 
 #### **Explanation**
@@ -172,61 +175,61 @@ Another example implements a more advanced version of the Observer pattern with 
 
 ```javascript
 class Observable {
-    constructor(setup) {
-        this.setup = setup;
-    }
+  constructor(setup) {
+    this.setup = setup;
+  }
 
-    subscribe(subscriber) {
-        const sub = new Subscriber(subscriber);
-        this.setup(sub);
-        return {
-            unsubscribe() {
-                sub.unsubscribe();
-            }
-        }
-    }
+  subscribe(subscriber) {
+    const sub = new Subscriber(subscriber);
+    this.setup(sub);
+    return {
+      unsubscribe() {
+        sub.unsubscribe();
+      },
+    };
+  }
 }
 
 class Subscriber {
-    constructor(subscriber) {
-        if (typeof subscriber === 'function') {
-            this.subscriber = { next: subscriber };
-        } else {
-            this.subscriber = subscriber;
-        }
-        this.isUnsubscribed = false;
+  constructor(subscriber) {
+    if (typeof subscriber === "function") {
+      this.subscriber = { next: subscriber };
+    } else {
+      this.subscriber = subscriber;
     }
+    this.isUnsubscribed = false;
+  }
 
-    next(value) {
-        if (this.isUnsubscribed) return;
-        if (this.subscriber.next) {
-            try {
-                this.subscriber.next(value);
-            } catch (err) {
-                this.error(err);
-            }
-        }
+  next(value) {
+    if (this.isUnsubscribed) return;
+    if (this.subscriber.next) {
+      try {
+        this.subscriber.next(value);
+      } catch (err) {
+        this.error(err);
+      }
     }
+  }
 
-    error(err) {
-        if (this.isUnsubscribed) return;
-        if (this.subscriber.error) {
-            this.subscriber.error(err);
-        }
-        this.unsubscribe();
+  error(err) {
+    if (this.isUnsubscribed) return;
+    if (this.subscriber.error) {
+      this.subscriber.error(err);
     }
+    this.unsubscribe();
+  }
 
-    complete() {
-        if (this.isUnsubscribed) return;
-        if (this.subscriber.complete) {
-            this.subscriber.complete();
-        }
-        this.unsubscribe();
+  complete() {
+    if (this.isUnsubscribed) return;
+    if (this.subscriber.complete) {
+      this.subscriber.complete();
     }
+    this.unsubscribe();
+  }
 
-    unsubscribe() {
-        this.isUnsubscribed = true;
-    }
+  unsubscribe() {
+    this.isUnsubscribed = true;
+  }
 }
 ```
 
@@ -248,12 +251,12 @@ You can use observables to handle periodic events like **setInterval** and DOM e
 
 ```javascript
 function interval(period) {
-    return new Observable((sub) => {
-        let i = 0;
-        setInterval(() => {
-            sub.next(i++);
-        }, period);
-    });
+  return new Observable((sub) => {
+    let i = 0;
+    setInterval(() => {
+      sub.next(i++);
+    }, period);
+  });
 }
 ```
 
@@ -263,13 +266,13 @@ function interval(period) {
 
 ```javascript
 function fromEvent(element, eventName, capture = false) {
-    return new Observable((subscriber) => {
-        const handler = (e) => subscriber.next(e);
-        element.addEventListener(eventName, handler, capture);
-        return () => {
-            element.removeEventListener(eventName, handler, capture);
-        };
-    });
+  return new Observable((subscriber) => {
+    const handler = (e) => subscriber.next(e);
+    element.addEventListener(eventName, handler, capture);
+    return () => {
+      element.removeEventListener(eventName, handler, capture);
+    };
+  });
 }
 ```
 
@@ -299,7 +302,7 @@ Observers (Subscribers)
 
 When the subject changes, all subscribed observers are automatically notified.
 
-***
+---
 
 # Real World Examples
 
@@ -327,7 +330,7 @@ New Message
 UI Updates
 ```
 
-***
+---
 
 # Basic Observer Pattern
 
@@ -344,53 +347,31 @@ class Subject {
   }
 
   unsubscribe(observer) {
-    this.observers =
-      this.observers.filter(
-        obs => obs !== observer
-      );
+    this.observers = this.observers.filter((obs) => obs !== observer);
   }
 
   notify(data) {
-    this.observers.forEach(
-      observer => observer(data)
-    );
+    this.observers.forEach((observer) => observer(data));
   }
 }
 ```
 
-***
+---
 
 ## Usage
 
 ```javascript
-const newsChannel =
-  new Subject();
+const newsChannel = new Subject();
 
-const subscriber1 =
-  data =>
-    console.log(
-      "User 1:",
-      data
-    );
+const subscriber1 = (data) => console.log("User 1:", data);
 
-const subscriber2 =
-  data =>
-    console.log(
-      "User 2:",
-      data
-    );
+const subscriber2 = (data) => console.log("User 2:", data);
 
-newsChannel.subscribe(
-  subscriber1
-);
+newsChannel.subscribe(subscriber1);
 
-newsChannel.subscribe(
-  subscriber2
-);
+newsChannel.subscribe(subscriber2);
 
-newsChannel.notify(
-  "Breaking News"
-);
+newsChannel.notify("Breaking News");
 ```
 
 Output:
@@ -400,7 +381,7 @@ User 1: Breaking News
 User 2: Breaking News
 ```
 
-***
+---
 
 # React Example
 
@@ -410,140 +391,87 @@ User 2: Breaking News
 // eventBus.js
 
 class EventBus {
-
   constructor() {
     this.listeners = {};
   }
 
-  subscribe(
-    event,
-    callback
-  ) {
-
-    if (
-      !this.listeners[event]
-    ) {
+  subscribe(event, callback) {
+    if (!this.listeners[event]) {
       this.listeners[event] = [];
     }
 
-    this.listeners[event]
-      .push(callback);
+    this.listeners[event].push(callback);
 
     return () => {
-      this.listeners[event] =
-        this.listeners[event]
-          .filter(
-            cb =>
-              cb !== callback
-          );
+      this.listeners[event] = this.listeners[event].filter(
+        (cb) => cb !== callback,
+      );
     };
   }
 
-  publish(
-    event,
-    data
-  ) {
-
-    this.listeners[event]
-      ?.forEach(
-        callback =>
-          callback(data)
-      );
+  publish(event, data) {
+    this.listeners[event]?.forEach((callback) => callback(data));
   }
 }
 
 export default new EventBus();
 ```
 
-***
+---
 
 # Publisher Component
 
-```jsx
-import EventBus
-from "./eventBus";
+```js
+import EventBus from "./eventBus";
 
 function UserForm() {
-
   const saveUser = () => {
-
-    EventBus.publish(
-      "USER_CREATED",
-      {
-        id: 1,
-        name: "Sudhir"
-      }
-    );
+    EventBus.publish("USER_CREATED", {
+      id: 1,
+      name: "Sudhir",
+    });
   };
 
-  return (
-    <button
-      onClick={saveUser}
-    >
-      Save User
-    </button>
-  );
+  return <button onClick={saveUser}>Save User</button>;
 }
 ```
 
-***
+---
 
 # Subscriber Component
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
-import EventBus
-from "./eventBus";
+import EventBus from "./eventBus";
 
 function UserList() {
-
-  const [users,
-         setUsers] =
-    useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
-
-    const unsubscribe =
-      EventBus.subscribe(
-        "USER_CREATED",
-        user => {
-
-          setUsers(
-            prev => [
-              ...prev,
-              user
-            ]
-          );
-        }
-      );
+    const unsubscribe = EventBus.subscribe("USER_CREATED", (user) => {
+      setUsers((prev) => [...prev, user]);
+    });
 
     return unsubscribe;
-
   }, []);
 
   return (
     <>
-      {users.map(user => (
-        <div key={user.id}>
-          {user.name}
-        </div>
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
       ))}
     </>
   );
 }
 ```
 
-***
+---
 
 # Observer Pattern with WebSocket
 
 ```javascript
 class ChatService {
-
   constructor() {
     this.observers = [];
   }
@@ -552,13 +480,8 @@ class ChatService {
     this.observers.push(callback);
   }
 
-  receiveMessage(
-    message
-  ) {
-
-    this.observers.forEach(
-      cb => cb(message)
-    );
+  receiveMessage(message) {
+    this.observers.forEach((cb) => cb(message));
   }
 }
 ```
@@ -566,13 +489,10 @@ class ChatService {
 Usage:
 
 ```javascript
-chatService.subscribe(
-  msg =>
-    console.log(msg)
-);
+chatService.subscribe((msg) => console.log(msg));
 ```
 
-***
+---
 
 # How Redux Uses Observer Pattern
 
@@ -590,42 +510,26 @@ Example:
 
 ```javascript
 store.subscribe(() => {
-  console.log(
-    store.getState()
-  );
+  console.log(store.getState());
 });
 ```
 
 Observer Pattern internally.
 
-***
+---
 
 # Custom Hook Example
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
-function useObserver(
-  eventName
-) {
-
-  const [data,
-         setData] =
-    useState(null);
+function useObserver(eventName) {
+  const [data, setData] = useState(null);
 
   useEffect(() => {
-
-    const unsubscribe =
-      EventBus.subscribe(
-        eventName,
-        setData
-      );
+    const unsubscribe = EventBus.subscribe(eventName, setData);
 
     return unsubscribe;
-
   }, [eventName]);
 
   return data;
@@ -634,14 +538,11 @@ function useObserver(
 
 Usage:
 
-```jsx
-const user =
-  useObserver(
-    "USER_CREATED"
-  );
+```js
+const user = useObserver("USER_CREATED");
 ```
 
-***
+---
 
 # Advantages
 
@@ -654,7 +555,7 @@ Who subscribes
 How many subscribers exist
 ```
 
-***
+---
 
 ### Scalability
 
@@ -665,19 +566,19 @@ How many subscribers exist
 
 Works easily.
 
-***
+---
 
 ### Reusability
 
 ```javascript
-publish()
-subscribe()
-unsubscribe()
+publish();
+subscribe();
+unsubscribe();
 ```
 
 Reusable everywhere.
 
-***
+---
 
 # Disadvantages
 
@@ -686,12 +587,12 @@ Reusable everywhere.
 If you forget:
 
 ```javascript
-unsubscribe()
+unsubscribe();
 ```
 
 subscriptions remain.
 
-***
+---
 
 ### Debugging Complexity
 
@@ -703,7 +604,7 @@ Who triggered the event?
 
 in large systems.
 
-***
+---
 
 # Interview Questions
 
@@ -713,7 +614,7 @@ in large systems.
 
 A behavioural pattern where objects subscribe to changes and are notified automatically when the subject's state changes.
 
-***
+---
 
 ## Q2. What are the main parts?
 
@@ -722,7 +623,7 @@ Subject (Publisher)
 Observer (Subscriber)
 ```
 
-***
+---
 
 ## Q3. Difference Between Observer and Pub/Sub?
 
@@ -733,7 +634,7 @@ Direct relationship
 ```
 
 ```javascript
-subject.subscribe()
+subject.subscribe();
 ```
 
 ### Pub/Sub
@@ -744,7 +645,7 @@ Uses event bus/message broker
 
 Publisher and subscriber don't know each other.
 
-***
+---
 
 ## Q4. Real React Examples?
 
@@ -762,7 +663,7 @@ Publisher and subscriber don't know each other.
 
 ✅ Notifications
 
-***
+---
 
 ## Q5. How to avoid memory leaks?
 
@@ -770,30 +671,27 @@ Always unsubscribe.
 
 ```javascript
 useEffect(() => {
-
-  const unsubscribe =
-    subscribe();
+  const unsubscribe = subscribe();
 
   return unsubscribe;
-
 }, []);
 ```
 
-***
+---
 
 ## Q6. Observer vs Event Emitter?
 
 Very similar.
 
 ```javascript
-on()
-emit()
-off()
+on();
+emit();
+off();
 ```
 
 is essentially Observer Pattern.
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -813,7 +711,7 @@ Listener Still Exists
 Memory Leak
 ```
 
-***
+---
 
 ## Event Bus
 
@@ -831,45 +729,37 @@ class EventBus {
     this.listeners[event].push(callback);
 
     return () => {
-      this.listeners[event] =
-        this.listeners[event].filter(
-          cb => cb !== callback
-        );
+      this.listeners[event] = this.listeners[event].filter(
+        (cb) => cb !== callback,
+      );
     };
   }
 
   publish(event, data) {
-    this.listeners[event]
-      ?.forEach(cb => cb(data));
+    this.listeners[event]?.forEach((cb) => cb(data));
   }
 }
 
 export default new EventBus();
 ```
 
-***
+---
 
 ## React Component
 
-```jsx
+```js
 import { useEffect } from "react";
 import EventBus from "./eventBus";
 
 function UserList() {
   useEffect(() => {
-
-    const unsubscribe =
-      EventBus.subscribe(
-        "USER_CREATED",
-        data => {
-          console.log(data);
-        }
-      );
+    const unsubscribe = EventBus.subscribe("USER_CREATED", (data) => {
+      console.log(data);
+    });
 
     return () => {
       unsubscribe();
     };
-
   }, []);
 
   return <h1>Users</h1>;
@@ -883,39 +773,34 @@ When component unmounts:
 ```javascript
 return () => {
   unsubscribe();
-}
+};
 ```
 
 runs automatically.
 
-***
+---
 
 # 2. Observer Pattern with Redux
 
 Redux internally implements the Observer Pattern.
 
-***
+---
 
 ## Redux Store
 
 ```javascript
-import {
-  createStore
-} from "redux";
+import { createStore } from "redux";
 
 const reducer = (
   state = {
-    count: 0
+    count: 0,
   },
-  action
+  action,
 ) => {
-
   switch (action.type) {
-
     case "INCREMENT":
       return {
-        count:
-          state.count + 1
+        count: state.count + 1,
       };
 
     default:
@@ -923,32 +808,26 @@ const reducer = (
   }
 };
 
-const store =
-  createStore(reducer);
+const store = createStore(reducer);
 ```
 
-***
+---
 
 ## Subscribe
 
 ```javascript
-const unsubscribe =
-  store.subscribe(() => {
-
-    console.log(
-      store.getState()
-    );
-
-  });
+const unsubscribe = store.subscribe(() => {
+  console.log(store.getState());
+});
 ```
 
-***
+---
 
 ## Dispatch
 
 ```javascript
 store.dispatch({
-  type: "INCREMENT"
+  type: "INCREMENT",
 });
 ```
 
@@ -956,7 +835,7 @@ Output:
 
 ```javascript
 {
-  count: 1
+  count: 1;
 }
 ```
 
@@ -972,7 +851,7 @@ Subscribers Notified
 React Re-renders
 ```
 
-***
+---
 
 ## Unsubscribe
 
@@ -982,145 +861,94 @@ unsubscribe();
 
 No more notifications.
 
-***
+---
 
 # 3. Custom Hook Using Observer Pattern
 
 This is a common Senior React interview example.
 
-***
+---
 
 ## Event Bus
 
 ```javascript
 class EventBus {
-
   constructor() {
     this.listeners = {};
   }
 
-  subscribe(
-    event,
-    callback
-  ) {
-
-    if (
-      !this.listeners[event]
-    ) {
+  subscribe(event, callback) {
+    if (!this.listeners[event]) {
       this.listeners[event] = [];
     }
 
-    this.listeners[event]
-      .push(callback);
+    this.listeners[event].push(callback);
 
     return () => {
-
-      this.listeners[event] =
-        this.listeners[event]
-          .filter(
-            cb =>
-              cb !== callback
-          );
+      this.listeners[event] = this.listeners[event].filter(
+        (cb) => cb !== callback,
+      );
     };
   }
 
-  publish(
-    event,
-    payload
-  ) {
-
-    this.listeners[event]
-      ?.forEach(cb =>
-        cb(payload)
-      );
+  publish(event, payload) {
+    this.listeners[event]?.forEach((cb) => cb(payload));
   }
 }
 
 export default new EventBus();
 ```
 
-***
+---
 
 ## Custom Hook
 
-```jsx
-import {
-  useEffect,
-  useState
-} from "react";
+```js
+import { useEffect, useState } from "react";
 
 import EventBus from "./eventBus";
 
-export function useObserver(
-  eventName
-) {
-
-  const [data,
-         setData] =
-    useState(null);
+export function useObserver(eventName) {
+  const [data, setData] = useState(null);
 
   useEffect(() => {
-
-    const unsubscribe =
-      EventBus.subscribe(
-        eventName,
-        setData
-      );
+    const unsubscribe = EventBus.subscribe(eventName, setData);
 
     return unsubscribe;
-
   }, [eventName]);
 
   return data;
 }
 ```
 
-***
+---
 
 ## Publisher Component
 
-```jsx
-import EventBus
-from "./eventBus";
+```js
+import EventBus from "./eventBus";
 
 function UserForm() {
-
   const saveUser = () => {
-
-    EventBus.publish(
-      "USER_CREATED",
-      {
-        id: 1,
-        name: "Sudhir"
-      }
-    );
+    EventBus.publish("USER_CREATED", {
+      id: 1,
+      name: "Sudhir",
+    });
   };
 
-  return (
-    <button
-      onClick={saveUser}
-    >
-      Create User
-    </button>
-  );
+  return <button onClick={saveUser}>Create User</button>;
 }
 ```
 
-***
+---
 
 ## Subscriber Component
 
-```jsx
-import {
-  useObserver
-} from "./useObserver";
+```js
+import { useObserver } from "./useObserver";
 
 function UserNotification() {
-
-  const user =
-    useObserver(
-      "USER_CREATED"
-    );
+  const user = useObserver("USER_CREATED");
 
   if (!user) {
     return null;
@@ -1135,30 +963,20 @@ function UserNotification() {
 }
 ```
 
-***
+---
 
 # Advanced Hook (Multiple Events)
 
-```jsx
-export function useEventBus(
-  eventName,
-  initialValue = null
-) {
-
-  const [state, setState] =
-    useState(initialValue);
+```js
+export function useEventBus(eventName, initialValue = null) {
+  const [state, setState] = useState(initialValue);
 
   useEffect(() => {
-
-    const unsubscribe =
-      EventBus.subscribe(
-        eventName,
-        payload =>
-          setState(payload)
-      );
+    const unsubscribe = EventBus.subscribe(eventName, (payload) =>
+      setState(payload),
+    );
 
     return unsubscribe;
-
   }, [eventName]);
 
   return state;
@@ -1167,19 +985,13 @@ export function useEventBus(
 
 Usage:
 
-```jsx
-const newUser =
-  useEventBus(
-    "USER_CREATED"
-  );
+```js
+const newUser = useEventBus("USER_CREATED");
 
-const newProject =
-  useEventBus(
-    "PROJECT_CREATED"
-  );
+const newProject = useEventBus("PROJECT_CREATED");
 ```
 
-***
+---
 
 # Real-World React Use Cases
 
@@ -1191,7 +1003,7 @@ Notification Service
 Subscribers Updated
 ```
 
-***
+---
 
 ### WebSocket Messages
 
@@ -1201,7 +1013,7 @@ New Message
 Observers Notified
 ```
 
-***
+---
 
 ### Redux Store Updates
 
@@ -1211,7 +1023,7 @@ dispatch()
 subscribe()
 ```
 
-***
+---
 
 ### Feature Flags
 
@@ -1221,7 +1033,7 @@ Flag Changed
 Components Updated
 ```
 
-***
+---
 
 ### Global Event Bus
 
@@ -1232,7 +1044,7 @@ Language Changed
 User Logged In
 ```
 
-***
+---
 
 # Interview Questions
 
@@ -1242,7 +1054,7 @@ User Logged In
 
 To prevent memory leaks and unnecessary re-renders when a component is unmounted.
 
-***
+---
 
 ### Q2. How does Redux use Observer Pattern?
 
@@ -1253,7 +1065,7 @@ Components = Observers
 
 The store notifies subscribers whenever state changes.
 
-***
+---
 
 ### Q3. Why use a custom observer hook?
 
@@ -1266,7 +1078,7 @@ Automatic Cleanup
 Less Boilerplate
 ```
 
-***
+---
 
 ### Q4. Observer vs Pub/Sub?
 
@@ -1282,7 +1094,7 @@ Subject knows observers.
 Publisher and subscribers communicate through an event bus.
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1302,7 +1114,7 @@ NOTIFICATION_RECEIVED
 
 Instead of writing multiple `useEffect` subscriptions, create a reusable hook.
 
-***
+---
 
 # Step 1: Event Bus
 
@@ -1322,24 +1134,21 @@ class EventBus {
     this.listeners[eventName].push(callback);
 
     return () => {
-      this.listeners[eventName] =
-        this.listeners[eventName].filter(
-          cb => cb !== callback
-        );
+      this.listeners[eventName] = this.listeners[eventName].filter(
+        (cb) => cb !== callback,
+      );
     };
   }
 
   publish(eventName, payload) {
-    this.listeners[eventName]?.forEach(
-      callback => callback(payload)
-    );
+    this.listeners[eventName]?.forEach((callback) => callback(payload));
   }
 }
 
 export default new EventBus();
 ```
 
-***
+---
 
 # Step 2: Custom Hook for Multiple Events
 
@@ -1350,27 +1159,20 @@ import { useEffect, useState } from "react";
 import EventBus from "./eventBus";
 
 export function useMultiObserver(events = []) {
-  const [eventData, setEventData] =
-    useState({});
+  const [eventData, setEventData] = useState({});
 
   useEffect(() => {
-    const unsubscribers = events.map(
-      eventName =>
-        EventBus.subscribe(
-          eventName,
-          payload => {
-            setEventData(prev => ({
-              ...prev,
-              [eventName]: payload
-            }));
-          }
-        )
+    const unsubscribers = events.map((eventName) =>
+      EventBus.subscribe(eventName, (payload) => {
+        setEventData((prev) => ({
+          ...prev,
+          [eventName]: payload,
+        }));
+      }),
     );
 
     return () => {
-      unsubscribers.forEach(
-        unsubscribe => unsubscribe()
-      );
+      unsubscribers.forEach((unsubscribe) => unsubscribe());
     };
   }, [events]);
 
@@ -1378,43 +1180,33 @@ export function useMultiObserver(events = []) {
 }
 ```
 
-***
+---
 
 # Step 3: Publisher Component
 
-```jsx
+```js
 import EventBus from "./eventBus";
 
 function DashboardActions() {
   const createUser = () => {
-    EventBus.publish(
-      "USER_CREATED",
-      {
-        id: 1,
-        name: "Sudhir"
-      }
-    );
+    EventBus.publish("USER_CREATED", {
+      id: 1,
+      name: "Sudhir",
+    });
   };
 
   const createProject = () => {
-    EventBus.publish(
-      "PROJECT_CREATED",
-      {
-        id: 101,
-        name: "React Migration"
-      }
-    );
+    EventBus.publish("PROJECT_CREATED", {
+      id: 101,
+      name: "React Migration",
+    });
   };
 
   return (
     <>
-      <button onClick={createUser}>
-        Create User
-      </button>
+      <button onClick={createUser}>Create User</button>
 
-      <button onClick={createProject}>
-        Create Project
-      </button>
+      <button onClick={createProject}>Create Project</button>
     </>
   );
 }
@@ -1422,41 +1214,25 @@ function DashboardActions() {
 export default DashboardActions;
 ```
 
-***
+---
 
 # Step 4: Subscriber Component
 
-```jsx
-import { useMultiObserver }
-from "./useMultiObserver";
+```js
+import { useMultiObserver } from "./useMultiObserver";
 
 function DashboardNotifications() {
-
-  const events =
-    useMultiObserver([
-      "USER_CREATED",
-      "PROJECT_CREATED"
-    ]);
+  const events = useMultiObserver(["USER_CREATED", "PROJECT_CREATED"]);
 
   return (
     <div>
-
       {events.USER_CREATED && (
-        <div>
-          User Created:
-          {" "}
-          {events.USER_CREATED.name}
-        </div>
+        <div>User Created: {events.USER_CREATED.name}</div>
       )}
 
       {events.PROJECT_CREATED && (
-        <div>
-          Project Created:
-          {" "}
-          {events.PROJECT_CREATED.name}
-        </div>
+        <div>Project Created: {events.PROJECT_CREATED.name}</div>
       )}
-
     </div>
   );
 }
@@ -1464,7 +1240,7 @@ function DashboardNotifications() {
 export default DashboardNotifications;
 ```
 
-***
+---
 
 # Advanced Version – Keep Event History
 
@@ -1472,54 +1248,37 @@ Instead of storing only the latest event:
 
 ```javascript
 export function useMultiObserver(events = []) {
-
-  const [history,
-         setHistory] =
-    useState([]);
+  const [history, setHistory] = useState([]);
 
   useEffect(() => {
-
-    const unsubscribers =
-      events.map(eventName =>
-        EventBus.subscribe(
-          eventName,
-          payload => {
-
-            setHistory(prev => [
-              ...prev,
-              {
-                eventName,
-                payload,
-                timestamp:
-                  Date.now()
-              }
-            ]);
-          }
-        )
-      );
+    const unsubscribers = events.map((eventName) =>
+      EventBus.subscribe(eventName, (payload) => {
+        setHistory((prev) => [
+          ...prev,
+          {
+            eventName,
+            payload,
+            timestamp: Date.now(),
+          },
+        ]);
+      }),
+    );
 
     return () => {
-      unsubscribers.forEach(
-        unsub => unsub()
-      );
+      unsubscribers.forEach((unsub) => unsub());
     };
-
   }, [events]);
 
   return history;
 }
 ```
 
-***
+---
 
 # Usage
 
-```jsx
-const history =
-  useMultiObserver([
-    "USER_CREATED",
-    "USER_DELETED"
-  ]);
+```js
+const history = useMultiObserver(["USER_CREATED", "USER_DELETED"]);
 ```
 
 Output:
@@ -1527,23 +1286,21 @@ Output:
 ```javascript
 [
   {
-    eventName:
-      "USER_CREATED",
+    eventName: "USER_CREATED",
     payload: {
-      id: 1
-    }
+      id: 1,
+    },
   },
   {
-    eventName:
-      "USER_DELETED",
+    eventName: "USER_DELETED",
     payload: {
-      id: 1
-    }
-  }
-]
+      id: 1,
+    },
+  },
+];
 ```
 
-***
+---
 
 # Enterprise Use Cases
 
@@ -1555,7 +1312,7 @@ PROJECT_UPDATED
 TASK_ASSIGNED
 ```
 
-***
+---
 
 ### WebSocket Events
 
@@ -1565,7 +1322,7 @@ USER_ONLINE
 USER_OFFLINE
 ```
 
-***
+---
 
 ### Dashboard Events
 
@@ -1574,7 +1331,7 @@ REPORT_GENERATED
 EXPORT_COMPLETED
 ```
 
-***
+---
 
 ### Feature Flags
 
@@ -1583,7 +1340,7 @@ FEATURE_ENABLED
 FEATURE_DISABLED
 ```
 
-***
+---
 
 # Interview Question
 
@@ -1591,9 +1348,7 @@ FEATURE_DISABLED
 
 ```javascript
 return () => {
-  unsubscribers.forEach(
-    unsub => unsub()
-  );
+  unsubscribers.forEach((unsub) => unsub());
 };
 ```
 
@@ -1605,7 +1360,7 @@ Remove Subscribers
 Avoid Duplicate Listeners
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -1615,7 +1370,7 @@ Avoid Duplicate Listeners
 
 In React projects, especially large enterprise apps, it's common to define **event payload types** for better IntelliSense and type safety.
 
-***
+---
 
 ## Define Event Types
 
@@ -1645,231 +1400,145 @@ export type AppEvents = {
 };
 ```
 
-***
+---
 
 ## Typed EventBus
 
 ```typescript
 class EventBus<T extends Record<string, any>> {
   private listeners: {
-    [K in keyof T]?: Array<
-      (payload: T[K]) => void
-    >;
+    [K in keyof T]?: Array<(payload: T[K]) => void>;
   } = {};
 
-  subscribe<K extends keyof T>(
-    event: K,
-    callback: (payload: T[K]) => void
-  ) {
+  subscribe<K extends keyof T>(event: K, callback: (payload: T[K]) => void) {
     this.listeners[event] ??= [];
 
-    this.listeners[event]!.push(
-      callback
-    );
+    this.listeners[event]!.push(callback);
 
     return () => {
-      this.listeners[event] =
-        this.listeners[event]?.filter(
-          cb => cb !== callback
-        );
+      this.listeners[event] = this.listeners[event]?.filter(
+        (cb) => cb !== callback,
+      );
     };
   }
 
-  publish<K extends keyof T>(
-    event: K,
-    payload: T[K]
-  ) {
-    this.listeners[event]?.forEach(
-      callback => callback(payload)
-    );
+  publish<K extends keyof T>(event: K, payload: T[K]) {
+    this.listeners[event]?.forEach((callback) => callback(payload));
   }
 }
 ```
 
-***
+---
 
 ## Create Bus
 
 ```typescript
-import { AppEvents }
-from "./eventTypes";
+import { AppEvents } from "./eventTypes";
 
-export const eventBus =
-  new EventBus<AppEvents>();
+export const eventBus = new EventBus<AppEvents>();
 ```
 
-***
+---
 
 # Testing `useMultiObserver` Hook
 
 Assume:
 
 ```typescript
-const events =
-  useMultiObserver([
-    "USER_CREATED",
-    "PROJECT_CREATED"
-  ]);
+const events = useMultiObserver(["USER_CREATED", "PROJECT_CREATED"]);
 ```
 
-***
+---
 
 ## Hook
 
 ```typescript
-export function useMultiObserver(
-  eventNames: string[]
-) {
-  const [data, setData] =
-    useState({});
+export function useMultiObserver(eventNames: string[]) {
+  const [data, setData] = useState({});
 
   useEffect(() => {
-
-    const unsubscribers =
-      eventNames.map(event =>
-        eventBus.subscribe(
-          event,
-          payload => {
-
-            setData(prev => ({
-              ...prev,
-              [event]: payload
-            }));
-
-          }
-        )
-      );
+    const unsubscribers = eventNames.map((event) =>
+      eventBus.subscribe(event, (payload) => {
+        setData((prev) => ({
+          ...prev,
+          [event]: payload,
+        }));
+      }),
+    );
 
     return () => {
-      unsubscribers.forEach(
-        unsubscribe =>
-          unsubscribe()
-      );
+      unsubscribers.forEach((unsubscribe) => unsubscribe());
     };
-
   }, [eventNames]);
 
   return data;
 }
 ```
 
-***
+---
 
 ## Hook Test
 
 ```typescript
-import {
-  renderHook,
-  act
-} from "@testing-library/react";
+import { renderHook, act } from "@testing-library/react";
 
-import { eventBus }
-from "./eventBus";
+import { eventBus } from "./eventBus";
 
-test(
-  "receives USER_CREATED event",
-  () => {
+test("receives USER_CREATED event", () => {
+  const { result } = renderHook(() => useMultiObserver(["USER_CREATED"]));
 
-    const { result } =
-      renderHook(() =>
-        useMultiObserver([
-          "USER_CREATED"
-        ])
-      );
-
-    act(() => {
-
-      eventBus.publish(
-        "USER_CREATED",
-        {
-          id: 1,
-          name: "Sudhir",
-          email:
-            "sudhir@test.com"
-        }
-      );
-
-    });
-
-    expect(
-      result.current
-        .USER_CREATED
-    ).toEqual({
+  act(() => {
+    eventBus.publish("USER_CREATED", {
       id: 1,
       name: "Sudhir",
-      email:
-        "sudhir@test.com"
+      email: "sudhir@test.com",
     });
+  });
 
-  }
-);
+  expect(result.current.USER_CREATED).toEqual({
+    id: 1,
+    name: "Sudhir",
+    email: "sudhir@test.com",
+  });
+});
 ```
 
-***
+---
 
 # Test Multiple Events
 
 ```typescript
-test(
-  "handles multiple events",
-  () => {
+test("handles multiple events", () => {
+  const { result } = renderHook(() =>
+    useMultiObserver(["USER_CREATED", "PROJECT_CREATED"]),
+  );
 
-    const { result } =
-      renderHook(() =>
-        useMultiObserver([
-          "USER_CREATED",
-          "PROJECT_CREATED"
-        ])
-      );
-
-    act(() => {
-
-      eventBus.publish(
-        "USER_CREATED",
-        {
-          id: 1,
-          name: "Sudhir",
-          email:
-            "test@test.com"
-        }
-      );
-
-      eventBus.publish(
-        "PROJECT_CREATED",
-        {
-          id: 101,
-          projectName:
-            "React Migration"
-        }
-      );
-
+  act(() => {
+    eventBus.publish("USER_CREATED", {
+      id: 1,
+      name: "Sudhir",
+      email: "test@test.com",
     });
 
-    expect(
-      result.current
-        .USER_CREATED
-        .name
-    ).toBe("Sudhir");
+    eventBus.publish("PROJECT_CREATED", {
+      id: 101,
+      projectName: "React Migration",
+    });
+  });
 
-    expect(
-      result.current
-        .PROJECT_CREATED
-        .projectName
-    ).toBe(
-      "React Migration"
-    );
+  expect(result.current.USER_CREATED.name).toBe("Sudhir");
 
-  }
-);
+  expect(result.current.PROJECT_CREATED.projectName).toBe("React Migration");
+});
 ```
 
-***
+---
 
 # Unsubscribe from Specific Events
 
 Sometimes you don't want to unsubscribe from everything.
 
-***
+---
 
 ## EventBus Enhancement
 
@@ -1898,29 +1567,21 @@ subscribe(
 }
 ```
 
-***
+---
 
 ## Usage
 
 ```typescript
-const userSubscription =
-  eventBus.subscribe(
-    "USER_CREATED",
-    payload => {
-      console.log(payload);
-    }
-  );
+const userSubscription = eventBus.subscribe("USER_CREATED", (payload) => {
+  console.log(payload);
+});
 
-const projectSubscription =
-  eventBus.subscribe(
-    "PROJECT_CREATED",
-    payload => {
-      console.log(payload);
-    }
-  );
+const projectSubscription = eventBus.subscribe("PROJECT_CREATED", (payload) => {
+  console.log(payload);
+});
 ```
 
-***
+---
 
 ## Unsubscribe Specific Event
 
@@ -1931,32 +1592,24 @@ userSubscription.unsubscribe();
 Now:
 
 ```typescript
-eventBus.publish(
-  "USER_CREATED",
-  {
-    id: 1,
-    name: "Sudhir",
-    email:
-      "test@test.com"
-  }
-);
+eventBus.publish("USER_CREATED", {
+  id: 1,
+  name: "Sudhir",
+  email: "test@test.com",
+});
 ```
 
 Nothing happens.
 
-***
+---
 
-## PROJECT\_CREATED Still Works
+## PROJECT_CREATED Still Works
 
 ```typescript
-eventBus.publish(
-  "PROJECT_CREATED",
-  {
-    id: 101,
-    projectName:
-      "React Migration"
-  }
-);
+eventBus.publish("PROJECT_CREATED", {
+  id: 101,
+  projectName: "React Migration",
+});
 ```
 
 Output:
@@ -1965,29 +1618,23 @@ Output:
 React Migration
 ```
 
-***
+---
 
 # React Example of Selective Unsubscribe
 
 ```typescript
 useEffect(() => {
-
-  const userSub =
-    eventBus.subscribe(
-      "USER_CREATED",
-      user => {
-        console.log(user);
-      }
-    );
+  const userSub = eventBus.subscribe("USER_CREATED", (user) => {
+    console.log(user);
+  });
 
   return () => {
     userSub.unsubscribe();
   };
-
 }, []);
 ```
 
-***
+---
 
 # Senior React Interview Answer
 

@@ -90,9 +90,9 @@ body {
 
 For a guest login, create a `Login.js` component to allow users to explore the app without an account.
 
-```jsx
+```js
 // src/components/Login.js
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 const Login = ({ onLogin }) => {
   const [isGuest, setIsGuest] = useState(false);
@@ -109,7 +109,9 @@ const Login = ({ onLogin }) => {
     <div>
       <button onClick={() => setIsGuest(true)}>Guest Login</button>
       <button onClick={() => setIsGuest(false)}>Login</button>
-      <button onClick={handleLogin}>Proceed as {isGuest ? 'Guest' : 'User'}</button>
+      <button onClick={handleLogin}>
+        Proceed as {isGuest ? "Guest" : "User"}
+      </button>
     </div>
   );
 };
@@ -123,18 +125,24 @@ export default Login;
 
 Use **React Router** for navigation and implement breadcrumbs for easy navigation tracking.
 
-```jsx
+```js
 // src/components/Header.js
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React from "react";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   return (
     <nav>
       <ul>
-        <li><Link to="/">Home</Link></li>
-        <li><Link to="/products">Products</Link></li>
-        <li><Link to="/login">Login</Link></li>
+        <li>
+          <Link to="/">Home</Link>
+        </li>
+        <li>
+          <Link to="/products">Products</Link>
+        </li>
+        <li>
+          <Link to="/login">Login</Link>
+        </li>
       </ul>
     </nav>
   );
@@ -149,23 +157,23 @@ export default Header;
 
 Use **React Infinite Scroll Component** to load content dynamically.
 
-```jsx
+```js
 // src/components/ProductList.js
-import React, { useState, useEffect } from 'react';
-import InfiniteScroll from 'react-infinite-scroll-component';
-import axios from 'axios';
+import React, { useState, useEffect } from "react";
+import InfiniteScroll from "react-infinite-scroll-component";
+import axios from "axios";
 
 const ProductList = () => {
   const [products, setProducts] = useState([]);
   const [hasMore, setHasMore] = useState(true);
-  
+
   const fetchProducts = async () => {
     try {
-      const res = await axios.get('https://api.example.com/products');
+      const res = await axios.get("https://api.example.com/products");
       setProducts((prev) => [...prev, ...res.data]);
       if (res.data.length === 0) setHasMore(false);
     } catch (error) {
-      console.error('Error fetching products', error);
+      console.error("Error fetching products", error);
     }
   };
 
@@ -201,27 +209,27 @@ export default ProductList;
 
 Use **React-Select** for filtering and search functionality.
 
-```jsx
+```js
 // src/components/SearchBar.js
-import React, { useState } from 'react';
-import Select from 'react-select';
+import React, { useState } from "react";
+import Select from "react-select";
 
 const SearchBar = ({ onSearch }) => {
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
 
   const handleChange = (selectedOption) => {
-    setSearchTerm(selectedOption ? selectedOption.value : '');
-    onSearch(selectedOption ? selectedOption.value : '');
+    setSearchTerm(selectedOption ? selectedOption.value : "");
+    onSearch(selectedOption ? selectedOption.value : "");
   };
 
   const options = [
-    { value: 'laptop', label: 'Laptop' },
-    { value: 'mobile', label: 'Mobile' },
-    { value: 'tablet', label: 'Tablet' }
+    { value: "laptop", label: "Laptop" },
+    { value: "mobile", label: "Mobile" },
+    { value: "tablet", label: "Tablet" },
   ];
 
   return (
-    <Select 
+    <Select
       options={options}
       onChange={handleChange}
       placeholder="Search Products"
@@ -238,12 +246,12 @@ export default SearchBar;
 
 Create a **FeedbackForm** to allow users to leave reviews.
 
-```jsx
+```js
 // src/components/FeedbackForm.js
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 const FeedbackForm = ({ onSubmit }) => {
-  const [feedback, setFeedback] = useState('');
+  const [feedback, setFeedback] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -252,10 +260,10 @@ const FeedbackForm = ({ onSubmit }) => {
 
   return (
     <form onSubmit={handleSubmit}>
-      <textarea 
-        value={feedback} 
-        onChange={(e) => setFeedback(e.target.value)} 
-        placeholder="Leave feedback" 
+      <textarea
+        value={feedback}
+        onChange={(e) => setFeedback(e.target.value)}
+        placeholder="Leave feedback"
       />
       <button type="submit">Submit</button>
     </form>
@@ -277,11 +285,11 @@ Implement **secure login** using a service like Firebase or JWT-based authentica
 
 Use **code splitting** and **image optimization** for faster loading times.
 
-```jsx
+```js
 // src/App.js (for lazy loading)
-import React, { Suspense } from 'react';
+import React, { Suspense } from "react";
 
-const ProductList = React.lazy(() => import('./components/ProductList'));
+const ProductList = React.lazy(() => import("./components/ProductList"));
 
 const App = () => {
   return (
@@ -302,9 +310,11 @@ export default App;
 
 Ensure that all elements are accessible via the keyboard and ARIA attributes are used.
 
-```jsx
+```js
 // Example: Adding ARIA attributes
-<button aria-label="Close" onClick={handleClose}>Close</button>
+<button aria-label="Close" onClick={handleClose}>
+  Close
+</button>
 ```
 
 ---

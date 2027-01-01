@@ -87,7 +87,7 @@ A **Hydration Mismatch Error** happens when the HTML rendered on the server does
 
 `useEffect` runs **only on the client side** after the initial render and hydration step complete:
 
-```tsx
+```js
 function ClientOnlyComponent() {
   const [isClient, setIsClient] = useState(false);
 
@@ -101,9 +101,9 @@ function ClientOnlyComponent() {
 
 #### 2. Use `suppressHydrationWarning` (For Intentionally Dynamic Data)
 
-If a value (like a timestamp) *must* differ between server and client and cannot be deferred:
+If a value (like a timestamp) _must_ differ between server and client and cannot be deferred:
 
-```tsx
+```js
 <time suppressHydrationWarning>{new Date().toLocaleTimeString()}</time>
 ```
 
@@ -117,7 +117,7 @@ It replaced the legacy `ReactDOM.render()` API and enables React 18's **Concurre
 
 Import `createRoot` from the `react-dom/client` entry point:
 
-```tsx
+```js
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
@@ -160,7 +160,7 @@ root.render(
 
 Under `createRoot`, React automatically batches multiple state updates into a **single re-render**, even when triggered inside async calls or native event listeners:
 
-```tsx
+```js
 function handleClick() {
   // In React 17 (ReactDOM.render): Caused 2 separate re-renders
   // In React 18 (createRoot): Automatically batched into 1 re-render!
@@ -175,7 +175,7 @@ function handleClick() {
 
 `createRoot` unlocks non-blocking rendering. If a heavy component tree is rendering, React can yield control back to the browser main thread to handle urgent user inputs (typing, clicking) using the `useTransition` hook:
 
-```tsx
+```js
 import { useState, useTransition } from "react";
 
 function SearchPage() {
@@ -222,7 +222,7 @@ Instead, depending on which version of React you are using, you "mount" a React 
 
 In modern React, mounting is a two-step process using `createRoot` and `.render()` from `react-dom/client`:
 
-```tsx
+```js
 import { createRoot } from "react-dom/client";
 import App from "./App";
 
@@ -242,7 +242,7 @@ root.render(<App />);
 
 In older versions of React, mounting was done in a single call using `ReactDOM.render` (now deprecated):
 
-```tsx
+```js
 import ReactDOM from "react-dom";
 import App from "./App";
 

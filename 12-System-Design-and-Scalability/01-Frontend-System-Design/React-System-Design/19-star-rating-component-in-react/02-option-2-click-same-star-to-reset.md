@@ -15,7 +15,7 @@ Click Star 3 → Reset to 0
 
 ## Reset Logic Inside Component
 
-```jsx
+```js
 function handleClick(newValue) {
   if (readOnly) return;
 
@@ -31,7 +31,7 @@ function handleClick(newValue) {
 
 ## Reset Button UI
 
-```jsx
+```js
 {
   value > 0 && !readOnly && (
     <button className="reset-btn" onClick={() => onChange(0)}>
@@ -90,7 +90,7 @@ Value = 0
 
 Extend keyboard handler:
 
-```jsx
+```js
 case "Delete":
 case "Backspace":
 
@@ -106,7 +106,7 @@ Very useful for accessibility.
 
 For destructive actions:
 
-```jsx
+```js
 function handleReset() {
   const confirmed = window.confirm("Reset rating?");
 
@@ -163,7 +163,7 @@ When true:
 
 Already partially built in previous code:
 
-```jsx
+```js
 if (readOnly) return;
 ```
 
@@ -171,7 +171,7 @@ if (readOnly) return;
 
 ## Usage Example
 
-```jsx
+```js
 <StarRating value={4.2} readOnly />
 ```
 
@@ -198,7 +198,7 @@ Focus → optional
 
 ## Cursor Update
 
-```jsx
+```js
 style={{
   cursor: readOnly
     ? "default"
@@ -210,7 +210,7 @@ style={{
 
 ## Prevent Focus Ring
 
-```jsx
+```js
 tabIndex={readOnly ? -1 : 0}
 ```
 
@@ -220,7 +220,7 @@ Removes tab focus.
 
 ## Hide Reset Button
 
-```jsx
+```js
 {
   value > 0 && !readOnly && <button>Reset</button>;
 }
@@ -230,7 +230,7 @@ Removes tab focus.
 
 ## Prevent Keyboard Handling
 
-```jsx
+```js
 onKeyDown={
   readOnly
     ? undefined
@@ -244,7 +244,7 @@ onKeyDown={
 
 Common product-card usage:
 
-```jsx
+```js
 <StarRating
   value={3.5}
   allowHalf
@@ -262,7 +262,7 @@ Common product-card usage:
 
 Show info on hover in read-only mode:
 
-```jsx
+```js
 <div title={`Average rating: ${value}`}>
   <StarRating value={value} readOnly />
 </div>
@@ -272,7 +272,7 @@ Show info on hover in read-only mode:
 
 # Full Enhanced Component
 
-```jsx
+```js
 import { useState } from "react";
 
 export default function StarRating({
@@ -386,7 +386,7 @@ export default function StarRating({
 
 ## Editable
 
-```jsx
+```js
 <StarRating value={rating} onChange={setRating} allowHalf />
 ```
 
@@ -394,7 +394,7 @@ export default function StarRating({
 
 ## Read-Only
 
-```jsx
+```js
 <StarRating value={4.2} readOnly allowHalf />
 ```
 
@@ -402,7 +402,7 @@ export default function StarRating({
 
 ## Reset Only
 
-```jsx
+```js
 <StarRating value={rating} onChange={setRating} showReset />
 ```
 

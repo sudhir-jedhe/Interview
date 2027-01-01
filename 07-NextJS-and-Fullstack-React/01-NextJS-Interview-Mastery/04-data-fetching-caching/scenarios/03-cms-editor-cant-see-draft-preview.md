@@ -4,7 +4,7 @@ Your marketing site's pages are ISR-cached with a 1-hour revalidate window, driv
 
 **Approach:** This calls for a **separate, uncached preview path**, not a change to the main caching strategy (which is working as intended for real visitors). The standard pattern is a dedicated preview route (or a preview mode toggle) that bypasses the Data Cache entirely for that specific request, scoped to the editor's session rather than affecting the publicly cached version.
 
-```tsx
+```js
 // app/preview/[slug]/page.tsx — a separate route, always dynamic, never cached
 import { cookies } from 'next/headers'
 import { notFound } from 'next/navigation'

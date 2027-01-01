@@ -2,17 +2,17 @@ A self-contained Typewriter component in React that handles multi-word cycling, 
 
 ### 1. Typewriter Component (`Typewriter.jsx`)
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 export default function Typewriter({
-  words = ['Developer', 'Designer', 'Problem Solver'],
+  words = ["Developer", "Designer", "Problem Solver"],
   typingSpeed = 120,
   deletingSpeed = 60,
   pauseTime = 1500,
 }) {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
-  const [displayText, setDisplayText] = useState('');
+  const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export default function Typewriter({
         setDisplayText(fullText.substring(0, displayText.length - 1));
 
         // When word is completely deleted, switch to next word
-        if (displayText === '') {
+        if (displayText === "") {
           setIsDeleting(false);
           setCurrentWordIndex((prev) => (prev + 1) % words.length);
           return;
@@ -46,36 +46,45 @@ export default function Typewriter({
     const timer = setTimeout(updateText, currentSpeed);
 
     return () => clearTimeout(timer);
-  }, [displayText, isDeleting, currentWordIndex, words, typingSpeed, deletingSpeed, pauseTime]);
+  }, [
+    displayText,
+    isDeleting,
+    currentWordIndex,
+    words,
+    typingSpeed,
+    deletingSpeed,
+    pauseTime,
+  ]);
 
   return (
     <span style={styles.container}>
       <span style={styles.text}>{displayText}</span>
-      <span style={styles.cursor} aria-hidden="true">|</span>
+      <span style={styles.cursor} aria-hidden="true">
+        |
+      </span>
     </span>
   );
 }
 
 const styles = {
   container: {
-    fontFamily: 'monospace',
-    fontSize: '2rem',
-    fontWeight: 'bold',
-    color: '#0070f3',
-    display: 'inline-flex',
-    alignItems: 'center',
+    fontFamily: "monospace",
+    fontSize: "2rem",
+    fontWeight: "bold",
+    color: "#0070f3",
+    display: "inline-flex",
+    alignItems: "center",
   },
   text: {
-    whiteSpace: 'pre',
+    whiteSpace: "pre",
   },
   cursor: {
-    display: 'inline-block',
-    marginLeft: '2px',
-    animation: 'blink 1s step-end infinite',
-    color: '#0070f3',
+    display: "inline-block",
+    marginLeft: "2px",
+    animation: "blink 1s step-end infinite",
+    color: "#0070f3",
   },
 };
-
 ```
 
 ---
@@ -86,31 +95,35 @@ Add the keyframe animation to your global stylesheet to make the cursor blink:
 
 ```css
 @keyframes blink {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
     opacity: 0;
   }
 }
-
 ```
 
 ---
 
 ### 3. Usage Example (`App.jsx`)
 
-```jsx
-import React from 'react';
-import Typewriter from './Typewriter';
+```js
+import React from "react";
+import Typewriter from "./Typewriter";
 
 export default function App() {
   return (
-    <div style={{ padding: '40px', fontFamily: 'sans-serif' }}>
+    <div style={{ padding: "40px", fontFamily: "sans-serif" }}>
       <h1>
-        I am a{' '}
+        I am a{" "}
         <Typewriter
-          words={['Full-Stack Engineer.', 'React Specialist.', 'UI/UX Enthusiast.']}
+          words={[
+            "Full-Stack Engineer.",
+            "React Specialist.",
+            "UI/UX Enthusiast.",
+          ]}
           typingSpeed={100}
           deletingSpeed={50}
           pauseTime={1200}
@@ -119,18 +132,17 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Core Mechanics
 
-* **`substring()` Slicing:** Avoids string concatenation errors by indexing characters directly from `fullText` between `0` and `length ± 1`.
-* **State Triad:** Tracks active word position (`currentWordIndex`), rendered string (`displayText`), and direction (`isDeleting`).
-* **Clean Timer Lifecycle:** `clearTimeout(timer)` runs on every re-render to prevent race conditions or rapid speed glitches during component unmounts.
+- **`substring()` Slicing:** Avoids string concatenation errors by indexing characters directly from `fullText` between `0` and `length ± 1`.
+- **State Triad:** Tracks active word position (`currentWordIndex`), rendered string (`displayText`), and direction (`isDeleting`).
+- **Clean Timer Lifecycle:** `clearTimeout(timer)` runs on every re-render to prevent race conditions or rapid speed glitches during component unmounts.
 
-******************
+---
 
 Your Typewriter component is a good starting point. It demonstrates `useState`, `useEffect`, `setTimeout`, cleanup, and dynamic string manipulation.
 
@@ -160,7 +172,7 @@ Also, the outer effect schedules another timer while waiting for the pause. This
 Your code:
 
 ```javascript
-if (displayText === '') {
+if (displayText === "") {
   setIsDeleting(false);
   setCurrentWordIndex((prev) => (prev + 1) % words.length);
   return;
@@ -184,7 +196,7 @@ If someone passes:
 Then:
 
 ```javascript
-words[currentWordIndex]
+words[currentWordIndex];
 ```
 
 returns `undefined`.
@@ -207,8 +219,7 @@ This implementation fixes the timer lifecycle, handles empty inputs, supports re
 
 **Typewriter.jsx**
 
-```jsx
-
+```js
 import React, { useEffect, useState } from "react";
 import "./Typewriter.css";
 
@@ -218,9 +229,7 @@ export default function Typewriter({
   deletingSpeed = 60,
   pauseTime = 1500,
 }) {
-  const validWords = words.filter(
-    (word) => typeof word === "string"
-  );
+  const validWords = words.filter((word) => typeof word === "string");
 
   const [wordIndex, setWordIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
@@ -242,18 +251,14 @@ export default function Typewriter({
         if (displayText === currentWord) {
           setIsDeleting(true);
         } else {
-          setDisplayText(
-            currentWord.slice(0, displayText.length + 1)
-          );
+          setDisplayText(currentWord.slice(0, displayText.length + 1));
         }
       } else {
         if (displayText === "") {
           setIsDeleting(false);
           setWordIndex((prev) => (prev + 1) % validWords.length);
         } else {
-          setDisplayText(
-            currentWord.slice(0, displayText.length - 1)
-          );
+          setDisplayText(currentWord.slice(0, displayText.length - 1));
         }
       }
     }, delay);
@@ -280,7 +285,6 @@ export default function Typewriter({
     </span>
   );
 }
-
 ```
 
 **Important implementation detail:** `validWords` is reconstructed on every render. For this example it works, but the effect will be recreated on every render. For a production implementation, stabilize the filtered words with `useMemo`, or validate the `words` prop outside the component.
@@ -290,7 +294,6 @@ export default function Typewriter({
 **Typewriter.css**
 
 ```css
-
 .typewriter-container {
   display: inline-flex;
   align-items: center;
@@ -307,7 +310,8 @@ export default function Typewriter({
 }
 
 @keyframes blink {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
 
@@ -321,7 +325,6 @@ export default function Typewriter({
     animation: none;
   }
 }
-
 ```
 
 # **4. Senior-level improvements**
@@ -382,13 +385,13 @@ We can implement all eight requirements using a reusable `useTypewriter` custom 
 
 The key design decisions are:
 
-* Use `Array.from()` for Unicode-safe character handling.
-* Use one `setTimeout` per typing step, with cleanup.
-* Use refs to preserve timer-related values without unnecessary renders.
-* Keep the current word and character position when `words` changes.
-* Pause the animation without losing progress.
-* Use punctuation-aware delays.
-* Respect the browser's reduced-motion preference.
+- Use `Array.from()` for Unicode-safe character handling.
+- Use one `setTimeout` per typing step, with cleanup.
+- Use refs to preserve timer-related values without unnecessary renders.
+- Keep the current word and character position when `words` changes.
+- Pause the animation without losing progress.
+- Use punctuation-aware delays.
+- Respect the browser's reduced-motion preference.
 
 ## **1. Custom **`useTypewriter`** hook**
 
@@ -406,7 +409,6 @@ This implementation supports:
 | Reduced motion     | `skipAnimation` and `prefers-reduced-motion`                 |
 
 ```javascript
-
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const DEFAULT_WORDS = [
@@ -461,13 +463,9 @@ export function useTypewriter({
       const newCharacters = Array.from(newWord ?? "");
 
       // Preserve the typed prefix only when it still matches.
-      const currentPrefix = oldCharacters
-        .slice(0, charIndex)
-        .join("");
+      const currentPrefix = oldCharacters.slice(0, charIndex).join("");
 
-      const newPrefix = newCharacters
-        .slice(0, charIndex)
-        .join("");
+      const newPrefix = newCharacters.slice(0, charIndex).join("");
 
       if (currentPrefix !== newPrefix) {
         setCharIndex(0);
@@ -475,9 +473,7 @@ export function useTypewriter({
         wordStartTime.current = Date.now();
         pausedDuration.current = 0;
       } else {
-        setCharIndex(
-          Math.min(charIndex, newCharacters.length)
-        );
+        setCharIndex(Math.min(charIndex, newCharacters.length));
       }
     }
 
@@ -498,8 +494,7 @@ export function useTypewriter({
 
   const resume = useCallback(() => {
     if (pauseStartedAt.current !== null) {
-      pausedDuration.current +=
-        Date.now() - pauseStartedAt.current;
+      pausedDuration.current += Date.now() - pauseStartedAt.current;
 
       pauseStartedAt.current = null;
     }
@@ -509,7 +504,7 @@ export function useTypewriter({
 
   const skipToNextWord = useCallback(() => {
     setWordIndex((index) =>
-      safeWords.length ? (index + 1) % safeWords.length : 0
+      safeWords.length ? (index + 1) % safeWords.length : 0,
     );
 
     setCharIndex(0);
@@ -530,10 +525,7 @@ export function useTypewriter({
     }
 
     // Maximum active typing duration for the current sentence.
-    const elapsed =
-      Date.now() -
-      wordStartTime.current -
-      pausedDuration.current;
+    const elapsed = Date.now() - wordStartTime.current - pausedDuration.current;
 
     if (!isDeleting && elapsed >= maxTypingDuration) {
       setCharIndex(fullWord.length);
@@ -549,9 +541,7 @@ export function useTypewriter({
       delay = pauseTime;
     } else {
       const nextCharacter = fullWord[charIndex];
-      delay =
-        typingSpeed +
-        (punctuationPauses[nextCharacter] ?? 0);
+      delay = typingSpeed + (punctuationPauses[nextCharacter] ?? 0);
     }
 
     const timer = setTimeout(() => {
@@ -567,9 +557,7 @@ export function useTypewriter({
         } else {
           setIsDeleting(false);
 
-          setWordIndex((index) =>
-            (index + 1) % safeWords.length
-          );
+          setWordIndex((index) => (index + 1) % safeWords.length);
 
           wordStartTime.current = Date.now();
           pausedDuration.current = 0;
@@ -593,9 +581,7 @@ export function useTypewriter({
   ]);
 
   // Reduced-motion mode displays the current sentence immediately.
-  const finalText = skipAnimation
-    ? safeWords[0] ?? ""
-    : displayText;
+  const finalText = skipAnimation ? (safeWords[0] ?? "") : displayText;
 
   return {
     displayText: finalText,
@@ -606,7 +592,6 @@ export function useTypewriter({
     skipToNextWord,
   };
 }
-
 ```
 
 ## **2. Important improvements to the hook**
@@ -619,14 +604,7 @@ There are two details worth correcting before using this in a production project
 Here is the corrected hook. It replaces the implementation above.
 
 ```javascript
-
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const DEFAULT_WORDS = [
   "Welcome to React.",
@@ -657,7 +635,7 @@ export function useTypewriter({
       Array.isArray(words)
         ? words.filter((word) => typeof word === "string")
         : [],
-    [words]
+    [words],
   );
 
   const pauses = useMemo(
@@ -665,7 +643,7 @@ export function useTypewriter({
       ...DEFAULT_PUNCTUATION_PAUSES,
       ...punctuationPauses,
     }),
-    [punctuationPauses]
+    [punctuationPauses],
   );
 
   const [wordIndex, setWordIndex] = useState(0);
@@ -685,18 +663,14 @@ export function useTypewriter({
 
   // Detect the operating system/browser motion preference.
   useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const updatePreference = () =>
-      setReducedMotion(mediaQuery.matches);
+    const updatePreference = () => setReducedMotion(mediaQuery.matches);
 
     updatePreference();
     mediaQuery.addEventListener("change", updatePreference);
 
-    return () =>
-      mediaQuery.removeEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
   }, []);
 
   // Reconcile state when the words prop changes.
@@ -710,9 +684,7 @@ export function useTypewriter({
         .join("");
 
       const newCharacters = Array.from(newWord ?? "");
-      const newPrefix = newCharacters
-        .slice(0, charIndex)
-        .join("");
+      const newPrefix = newCharacters.slice(0, charIndex).join("");
 
       if (oldPrefix !== newPrefix) {
         setCharIndex(0);
@@ -720,9 +692,7 @@ export function useTypewriter({
         wordStartTime.current = Date.now();
         pausedDuration.current = 0;
       } else {
-        setCharIndex(
-          Math.min(charIndex, newCharacters.length)
-        );
+        setCharIndex(Math.min(charIndex, newCharacters.length));
       }
     }
 
@@ -744,8 +714,7 @@ export function useTypewriter({
 
   const resume = useCallback(() => {
     if (pauseStartedAt.current !== null) {
-      pausedDuration.current +=
-        Date.now() - pauseStartedAt.current;
+      pausedDuration.current += Date.now() - pauseStartedAt.current;
 
       pauseStartedAt.current = null;
     }
@@ -775,10 +744,7 @@ export function useTypewriter({
 
     if (!fullWord.length) return;
 
-    const elapsed =
-      Date.now() -
-      wordStartTime.current -
-      pausedDuration.current;
+    const elapsed = Date.now() - wordStartTime.current - pausedDuration.current;
 
     // Finish the current sentence if its active typing time expires.
     if (!isDeleting && elapsed >= maxTypingDuration) {
@@ -795,12 +761,9 @@ export function useTypewriter({
       delay = pauseTime;
     } else {
       // Pause after punctuation before typing the next character.
-      const previousCharacter =
-        charIndex > 0 ? fullWord[charIndex - 1] : "";
+      const previousCharacter = charIndex > 0 ? fullWord[charIndex - 1] : "";
 
-      delay =
-        typingSpeed +
-        (pauses[previousCharacter] ?? 0);
+      delay = typingSpeed + (pauses[previousCharacter] ?? 0);
     }
 
     const timer = setTimeout(() => {
@@ -815,9 +778,7 @@ export function useTypewriter({
           setCharIndex((index) => index - 1);
         } else {
           setIsDeleting(false);
-          setWordIndex(
-            (index) => (index + 1) % safeWords.length
-          );
+          setWordIndex((index) => (index + 1) % safeWords.length);
 
           wordStartTime.current = Date.now();
           pausedDuration.current = 0;
@@ -841,9 +802,7 @@ export function useTypewriter({
   ]);
 
   return {
-    displayText: shouldSkip
-      ? safeWords[0] ?? ""
-      : displayText,
+    displayText: shouldSkip ? (safeWords[0] ?? "") : displayText,
     isDeleting,
     isPaused,
     pause,
@@ -851,15 +810,13 @@ export function useTypewriter({
     skipToNextWord,
   };
 }
-
 ```
 
 **Dynamic props note:** Keep the `words` array stable in the parent when possible, for example with `useMemo`. When the current sentence changes, the hook preserves the typed prefix if it still matches. Otherwise, it starts that sentence again.
 
 ## **3. Component using the custom hook**
 
-```jsx
-
+```js
 import React from "react";
 import { useTypewriter } from "./useTypewriter";
 import "./Typewriter.css";
@@ -872,21 +829,15 @@ export default function Typewriter({
   skipAnimation = false,
   maxTypingDuration = 10000,
 }) {
-  const {
-    displayText,
-    isDeleting,
-    isPaused,
-    pause,
-    resume,
-    skipToNextWord,
-  } = useTypewriter({
-    words,
-    typingSpeed,
-    deletingSpeed,
-    pauseTime,
-    skipAnimation,
-    maxTypingDuration,
-  });
+  const { displayText, isDeleting, isPaused, pause, resume, skipToNextWord } =
+    useTypewriter({
+      words,
+      typingSpeed,
+      deletingSpeed,
+      pauseTime,
+      skipAnimation,
+      maxTypingDuration,
+    });
 
   return (
     <div className="typewriter">
@@ -895,10 +846,7 @@ export default function Typewriter({
       </span>
 
       {!isDeleting && (
-        <span
-          className="typewriter-cursor"
-          aria-hidden="true"
-        >
+        <span className="typewriter-cursor" aria-hidden="true">
           |
         </span>
       )}
@@ -908,20 +856,16 @@ export default function Typewriter({
           {isPaused ? "Resume" : "Pause"}
         </button>
 
-        <button onClick={skipToNextWord}>
-          Skip
-        </button>
+        <button onClick={skipToNextWord}>Skip</button>
       </div>
     </div>
   );
 }
-
 ```
 
 ## **4. CSS**
 
 ```css
-
 .typewriter {
   display: flex;
   flex-direction: column;
@@ -960,13 +904,11 @@ export default function Typewriter({
     animation: none;
   }
 }
-
 ```
 
 ## **5. Usage example**
 
-```jsx
-
+```js
 import React, { useMemo } from "react";
 import Typewriter from "./Typewriter";
 
@@ -978,7 +920,7 @@ export default function App() {
       "Let's explore JavaScript 🚀",
       "Performance matters, doesn't it?",
     ],
-    []
+    [],
   );
 
   return (
@@ -991,7 +933,6 @@ export default function App() {
     />
   );
 }
-
 ```
 
 ## **6. Senior-level interview explanations**
@@ -1003,7 +944,7 @@ JavaScript strings use UTF-16 encoding. Some Unicode characters, such as many em
 ```javascript
 const text = "🚀";
 
-console.log(text.length);          // 2
+console.log(text.length); // 2
 console.log(text.split("").length); // 2
 console.log(Array.from(text).length); // 1
 ```
@@ -1012,10 +953,10 @@ console.log(Array.from(text).length); // 1
 
 **Q2. Why use **`setTimeout`** instead of **`setInterval`**?**
 
-* Each character can have a different delay.
-* Punctuation can introduce additional pauses.
-* Each step can schedule the next step based on the current state.
-* Cleanup is straightforward when the component unmounts or pauses.
+- Each character can have a different delay.
+- Punctuation can introduce additional pauses.
+- Each step can schedule the next step based on the current state.
+- Cleanup is straightforward when the component unmounts or pauses.
 
 **Q3. Why use refs for timing information?**
 

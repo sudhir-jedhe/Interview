@@ -4,7 +4,7 @@ A React Password Generator with customizable character sets (uppercase, lowercas
 
 ### Implementation
 
-```tsx
+```js
 import React, { useState, useCallback, useEffect } from 'react';
 
 const UPPERCASE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';

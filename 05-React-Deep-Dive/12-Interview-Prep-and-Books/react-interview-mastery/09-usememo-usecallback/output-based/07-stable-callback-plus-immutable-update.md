@@ -1,9 +1,14 @@
 # Output-Based: Stable Callback + Immutable Update Skips Unrelated Rows
 
-```jsx
+```js
 const Item = React.memo(function Item({ item, onDelete }) {
-  console.log('Item render:', item.id);
-  return <li>{item.name}<button onClick={() => onDelete(item.id)}>x</button></li>;
+  console.log("Item render:", item.id);
+  return (
+    <li>
+      {item.name}
+      <button onClick={() => onDelete(item.id)}>x</button>
+    </li>
+  );
 });
 
 function List({ items, onDelete }) {
@@ -17,10 +22,13 @@ function List({ items, onDelete }) {
 }
 
 function App() {
-  const [items, setItems] = useState([{ id: 1, name: 'A' }, { id: 2, name: 'B' }]);
+  const [items, setItems] = useState([
+    { id: 1, name: "A" },
+    { id: 2, name: "B" },
+  ]);
   const handleDelete = useCallback(
     (id) => setItems((prev) => prev.filter((i) => i.id !== id)),
-    []
+    [],
   );
   return <List items={items} onDelete={handleDelete} />;
 }

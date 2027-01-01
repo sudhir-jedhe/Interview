@@ -5,10 +5,10 @@ Here is the complete, production-ready React **Counter Application** built using
 This file defines the Redux slice, actions, and reducers using Redux Toolkit.
 
 ```javascript
-import { configureStore, createSlice } from '@reduxjs/toolkit';
+import { configureStore, createSlice } from "@reduxjs/toolkit";
 
 const counterSlice = createSlice({
-  name: 'counter',
+  name: "counter",
   initialState: { count: 0 },
   reducers: {
     increment: (state) => {
@@ -42,16 +42,15 @@ export const store = configureStore({
     counter: counterSlice.reducer,
   },
 });
-
 ```
 
 ---
 
 ### 2. Counter Component (`CounterAppReduxToolkit.jsx`)
 
-```jsx
-import React, { useState } from 'react';
-import { Provider, useSelector, useDispatch } from 'react-redux';
+```js
+import React, { useState } from "react";
+import { Provider, useSelector, useDispatch } from "react-redux";
 import {
   store,
   increment,
@@ -59,7 +58,7 @@ import {
   reset,
   incrementByAmount,
   decrementByAmount,
-} from './counterSlice';
+} from "./counterSlice";
 
 function Counter() {
   const count = useSelector((state) => state.counter.count);
@@ -73,8 +72,12 @@ function Counter() {
 
   return (
     <div className="max-w-md mx-auto mt-16 p-8 bg-white rounded-2xl shadow-xl border border-gray-100 font-sans text-center">
-      <h1 className="text-2xl font-bold text-gray-800 mb-2">Counter (Redux Toolkit)</h1>
-      <p className="text-xs text-gray-400 mb-6">State managed seamlessly with RTK slices.</p>
+      <h1 className="text-2xl font-bold text-gray-800 mb-2">
+        Counter (Redux Toolkit)
+      </h1>
+      <p className="text-xs text-gray-400 mb-6">
+        State managed seamlessly with RTK slices.
+      </p>
 
       {/* Display Counter Value */}
       <div className="text-6xl font-extrabold text-blue-600 mb-8 tracking-tight">
@@ -112,7 +115,9 @@ function Counter() {
       {/* Custom Value Controls */}
       <div className="space-y-3">
         <div className="flex items-center justify-center gap-2">
-          <span className="text-xs text-gray-500 font-medium">Custom Value:</span>
+          <span className="text-xs text-gray-500 font-medium">
+            Custom Value:
+          </span>
           <input
             type="number"
             value={customValue}
@@ -148,5 +153,4 @@ export default function CounterAppReduxToolkit() {
     </Provider>
   );
 }
-
 ```

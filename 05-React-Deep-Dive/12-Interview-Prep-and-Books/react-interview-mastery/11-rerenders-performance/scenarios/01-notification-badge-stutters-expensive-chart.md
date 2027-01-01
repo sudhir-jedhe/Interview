@@ -4,7 +4,7 @@ You're building a dashboard with a live-updating "notifications" counter in the 
 
 **Approach:** The root cause is almost certainly that the notification state lives in a top-level provider/component that also renders `ReportChart` as a child, so every state update cascades down. Two complementary fixes:
 
-```jsx
+```js
 // 1. Isolate the fast-changing state into its own component so only it re-renders.
 function NotificationBadge() {
   const [count, setCount] = useState(0);

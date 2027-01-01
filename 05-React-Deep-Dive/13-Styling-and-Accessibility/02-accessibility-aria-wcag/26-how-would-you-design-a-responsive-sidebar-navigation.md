@@ -34,7 +34,7 @@ Below is a complete System Design and Low-Level Design (LLD) breakdown, followed
 - **Best Practice:** Keep the same DOM structure and toggle layout states using **CSS Media Queries** and **CSS Variables** or utility classes (e.g., Tailwind `md:block hidden`).
 
 1. **Mobile Overlay via React Portals:**
-When open on mobile screens, render the sidebar backdrop and off-canvas drawer via `createPortal(..., document.body)` so `z-index` stacking contexts or `overflow: hidden` rules on parent layout containers never clip the mobile navigation drawer.
+   When open on mobile screens, render the sidebar backdrop and off-canvas drawer via `createPortal(..., document.body)` so `z-index` stacking contexts or `overflow: hidden` rules on parent layout containers never clip the mobile navigation drawer.
 2. **Accessibility (a11y) & Keyboard Navigation:**
 
 - Use `<nav>` semantic markup.
@@ -62,7 +62,6 @@ export interface SidebarProps {
   activePath: string;
   onNavigate: (path: string) => void;
 }
-
 ```
 
 ---
@@ -71,7 +70,7 @@ export interface SidebarProps {
 
 Handles recursive rendering of multi-level submenus, collapse animations, and active state route matching.
 
-```tsx
+```js
 import React, { useState, useEffect } from 'react';
 import { NavItem } from './sidebar.types';
 
@@ -91,7 +90,7 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
   depth = 0,
 }) => {
   const hasChildren = Boolean(item.children && item.children.length > 0);
-  
+
   // Check if current path or any nested child path matches active route
   const isChildActive = (nodes?: NavItem[]): boolean => {
     if (!nodes) return false;
@@ -130,7 +129,7 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
         aria-expanded={hasChildren ? isOpen : undefined}
       >
         <span className="sidebar-icon">{item.icon || '•'}</span>
-        
+
         {/* Hide label text when sidebar is in collapsed icon-only mode */}
         {!isSidebarCollapsed && (
           <span className="sidebar-label">{item.label}</span>
@@ -172,7 +171,7 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
 
 Combines Desktop Collapsible Sidebar and Mobile Off-Canvas Drawer with Backdrop Portal.
 
-```tsx
+```js
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { SidebarProps } from './sidebar.types';
@@ -349,7 +348,9 @@ Handles CSS variables, layout transitions, CSS grid auto-height animations for s
   font-size: 14px;
   cursor: pointer;
   text-align: left;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .sidebar-link:hover {
@@ -429,14 +430,13 @@ Handles CSS variables, layout transitions, CSS grid auto-height animations for s
     z-index: 99;
   }
 }
-
 ```
 
 ---
 
 # 3. Usage Example Configuration
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { ResponsiveSidebar } from './Sidebar';
 import { NavItem } from './sidebar.types';

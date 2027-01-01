@@ -79,7 +79,7 @@ While web developers rarely deal with `ArrayBuffer` for basic UI forms or CRUD a
 
 When fetching binary files (like images, PDFs, or audio) via `axios` or `fetch`, you read the response as an `ArrayBuffer` and convert it to a Blob URL for display in JSX:
 
-```tsx
+```js
 import { useState, useEffect } from "react";
 
 export function ImageFetcher({ imageId }: { imageId: string }) {
@@ -116,7 +116,7 @@ export function ImageFetcher({ imageId }: { imageId: string }) {
 
 When receiving audio chunks or video frames from a real-time server, WebSockets emit data as an `ArrayBuffer`.
 
-```tsx
+```js
 import { useEffect, useState } from "react";
 
 export function AudioStreamer() {
@@ -146,7 +146,7 @@ export function AudioStreamer() {
 
 Passing large objects across `window.postMessage` involves expensive serialization cloning. Passing an `ArrayBuffer` allows **zero-copy memory transfer** (transferring ownership instantly to a Web Worker thread):
 
-```tsx
+```js
 // Inside a React component
 const handleProcessLargeDataset = () => {
   const worker = new Worker(new URL("./worker.ts", import.meta.url));
@@ -283,7 +283,7 @@ In React applications, `Blob` acts as a high-level **file wrapper**, while `Arra
 
 #### Example: File Upload and Image Preview in React
 
-```tsx
+```js
 import { useState, ChangeEvent } from "react";
 
 export function ImageUploader() {
@@ -335,7 +335,7 @@ export function ImageUploader() {
 
 #### Example: Client-Side Image Resizing / Processing in React
 
-```tsx
+```js
 export function ImageProcessor() {
   const handleFileSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

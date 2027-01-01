@@ -19,7 +19,7 @@ React handles events using a system called **SyntheticEvents**, which wraps the 
 
 ### A. Click Events (`onClick`)
 
-```tsx
+```js
 import React from 'react';
 
 export function ClickExample() {
@@ -34,7 +34,7 @@ export function ClickExample() {
 
 ### B. Form & Input Events (`onChange`, `onSubmit`)
 
-```tsx
+```js
 import React, { useState } from 'react';
 
 export function FormExample() {
@@ -62,7 +62,7 @@ export function FormExample() {
 
 ### C. Keyboard Events (`onKeyDown`, `onKeyUp`)
 
-```tsx
+```js
 import React from 'react';
 
 export function KeyboardExample() {
@@ -83,7 +83,7 @@ export function KeyboardExample() {
 
 If you need to pass extra arguments (like an item `id`) to an event handler, wrap the handler in an **inline arrow function**.
 
-```tsx
+```js
 export function ItemList() {
   const items = [
     { id: '1', title: 'Task 1' },
@@ -117,11 +117,11 @@ When an event fires, React passes an instance of **`SyntheticEvent`** to your ha
 
 ### Key Characteristics
 
-* **Cross-Browser Consistency:** Normalizes event properties across browsers (Firefox, Chrome, Safari, Edge).
-* **Same Interface as Native Events:** You still use methods like `e.preventDefault()` and `e.stopPropagation()`.
-* **Accessing Native Events:** If you need the underlying browser event object for any reason, access it via `e.nativeEvent`.
+- **Cross-Browser Consistency:** Normalizes event properties across browsers (Firefox, Chrome, Safari, Edge).
+- **Same Interface as Native Events:** You still use methods like `e.preventDefault()` and `e.stopPropagation()`.
+- **Accessing Native Events:** If you need the underlying browser event object for any reason, access it via `e.nativeEvent`.
 
-```tsx
+```js
 const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
   console.log('Synthetic Event:', e);
   console.log('Native Browser Event:', e.nativeEvent);

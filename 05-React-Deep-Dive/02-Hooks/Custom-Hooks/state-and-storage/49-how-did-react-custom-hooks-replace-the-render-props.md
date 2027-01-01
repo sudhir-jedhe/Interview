@@ -10,27 +10,34 @@ The Render Props pattern forced logic abstraction to happen inside the **JSX / C
 
 ### The Render Props Approach (Pre-Hooks)
 
-```jsx
+```js
 function Dashboard() {
   return (
-    <ThemeTracker render={(theme) => (
-      <UserSession render={(user) => (
-        <MouseTracker render={({ x, y }) => (
-          <div className={theme}>
-            <h1>Hello, {user.name}</h1>
-            <p>Pointer: {x}, {y}</p>
-          </div>
-        )} />
-      )} />
-    )} />
+    <ThemeTracker
+      render={(theme) => (
+        <UserSession
+          render={(user) => (
+            <MouseTracker
+              render={({ x, y }) => (
+                <div className={theme}>
+                  <h1>Hello, {user.name}</h1>
+                  <p>
+                    Pointer: {x}, {y}
+                  </p>
+                </div>
+              )}
+            />
+          )}
+        />
+      )}
+    />
   );
 }
-
 ```
 
-* **False DOM / Fiber Hierarchy:** Three extra Fiber nodes were created solely to share logic, muddying DevTools and introducing unnecessary tree depth.
-* **Callback Pyramid:** Nesting functions inside JSX created scoping issues, verbosity, and variable shadowing.
-* **Component-Only Lifecycles:** Logic had to be shoehorned into `componentDidMount`, `componentDidUpdate`, and `componentWillUnmount` inside class-based wrappers.
+- **False DOM / Fiber Hierarchy:** Three extra Fiber nodes were created solely to share logic, muddying DevTools and introducing unnecessary tree depth.
+- **Callback Pyramid:** Nesting functions inside JSX created scoping issues, verbosity, and variable shadowing.
+- **Component-Only Lifecycles:** Logic had to be shoehorned into `componentDidMount`, `componentDidUpdate`, and `componentWillUnmount` inside class-based wrappers.
 
 ---
 
@@ -40,7 +47,7 @@ Hooks allow stateful logic to execute **inline** during a component's render pas
 
 ### The Custom Hook Approach
 
-```jsx
+```js
 function Dashboard() {
   const theme = useTheme();
   const user = useUserSession();
@@ -49,16 +56,17 @@ function Dashboard() {
   return (
     <div className={theme}>
       <h1>Hello, {user.name}</h1>
-      <p>Pointer: {x}, {y}</p>
+      <p>
+        Pointer: {x}, {y}
+      </p>
     </div>
   );
 }
-
 ```
 
-* **Flat Call Flow:** Logic is composed line-by-line in plain JavaScript variables.
-* **Zero Extra Fiber Nodes:** The state and effects live directly on `Dashboard`'s Fiber linked list (`fiber.memoizedState`).
-* **Direct Return Values:** Logic outputs standard data types (strings, booleans, objects) rather than requiring a JSX return callback.
+- **Flat Call Flow:** Logic is composed line-by-line in plain JavaScript variables.
+- **Zero Extra Fiber Nodes:** The state and effects live directly on `Dashboard`'s Fiber linked list (`fiber.memoizedState`).
+- **Direct Return Values:** Logic outputs standard data types (strings, booleans, objects) rather than requiring a JSX return callback.
 
 ---
 
@@ -78,11 +86,13 @@ function Dashboard() {
 
 While Hooks completely replaced Render Props for **pure state and logic sharing**, Render Props remain relevant for **inversion of control over UI rendering**:
 
-* **Virtualization & Heavy Lists (e.g., TanStack Virtual):** When a list engine needs to calculate which items are visible, it asks the consumer to render each row via a function:
+- **Virtualization & Heavy Lists (e.g., TanStack Virtual):** When a list engine needs to calculate which items are visible, it asks the consumer to render each row via a function:
 
-```jsx
-<VirtualList items={items} renderItem={(item, index) => <Row key={item.id} data={item} />} />
-
+```js
+<VirtualList
+  items={items}
+  renderItem={(item, index) => <Row key={item.id} data={item} />}
+/>
 ```
 
-* **Compound Component Slots with Internal State:** When a component library needs to expose layout state directly to dynamic children (e.g., `<TabList>` passing `isSelected` to custom tab items).
+- **Compound Component Slots with Internal State:** When a component library needs to expose layout state directly to dynamic children (e.g., `<TabList>` passing `isSelected` to custom tab items).

@@ -22,18 +22,17 @@ Create a type for transcript cues containing timestamps, speaker names, and capt
 export interface TranscriptCue {
   id: string;
   start: number; // in seconds
-  end: number;   // in seconds
+  end: number; // in seconds
   speaker: string;
   text: string;
 }
-
 ```
 
 ---
 
 ### Step 3: Build the Accessible Transcript Drawer Component
 
-```tsx
+```js
 // components/AccessibleVideoWithTranscript.tsx
 "use client";
 
@@ -110,7 +109,7 @@ export function AccessibleVideoWithTranscript({
 
   return (
     <div className="w-full max-w-4xl mx-auto rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xl">
-      
+
       {/* ------------------------------------------------------------------ */}
       {/* 1. MEDIA PLAYER                                                    */}
       {/* ------------------------------------------------------------------ */}
@@ -141,7 +140,7 @@ export function AccessibleVideoWithTranscript({
       {/* 2. RADIX COLLAPSIBLE TRANSCRIPT DRAWER                             */}
       {/* ------------------------------------------------------------------ */}
       <Collapsible.Root open={isOpen} onOpenChange={setIsOpen} className="w-full">
-        
+
         {/* Drawer Header & Trigger */}
         <div className="flex items-center justify-between p-4 sm:p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50">
           <div className="flex items-center gap-2.5">
@@ -169,7 +168,7 @@ export function AccessibleVideoWithTranscript({
         {/* Collapsible Content Area */}
         <Collapsible.Content className="overflow-hidden border-t border-slate-200 dark:border-slate-800 transition-all data-[state=closed]:animate-collapse-up data-[state=open]:animate-collapse-down">
           <div className="p-4 sm:p-5 space-y-4">
-            
+
             {/* Toolbar: Search & Auto-scroll Toggle */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <div className="relative flex-1 max-w-sm">
@@ -263,7 +262,7 @@ export function AccessibleVideoWithTranscript({
 
 ### Step 4: Sample Implementation Page
 
-```tsx
+```js
 // app/video-demo/page.tsx
 import { AccessibleVideoWithTranscript } from "@/components/AccessibleVideoWithTranscript";
 import { TranscriptCue } from "@/types/transcript";
@@ -347,14 +346,13 @@ Add keyframes for Radix Collapsible smooth expand/collapse transitions:
 .animate-collapse-up {
   animation: collapse-up 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 ```
 
 ---
 
 ### Key Accessibility Features Built-In
 
-* **WCAG 1.2.2 / 1.2.3 Alignment:** Synchronizes both an embedded HTML5 `<track kind="captions">` and an external searchable text alternative.
-* **Keyboard-Navigable Jump Points:** Every transcript cue is an accessible `<button>` equipped with `aria-label` describing the timestamp and speaker.
-* **Active Cue Live Region:** Screen reader users receive live subtitle updates via `<div role="status" aria-live="polite">` without moving virtual cursor focus.
-* **Scroll Boundary Containment (`role="region"`):** The scrollable transcript list has `tabIndex={0}` so keyboard-only users can scroll through long transcripts using `ArrowUp`/`ArrowDown`/`PageDown`.
+- **WCAG 1.2.2 / 1.2.3 Alignment:** Synchronizes both an embedded HTML5 `<track kind="captions">` and an external searchable text alternative.
+- **Keyboard-Navigable Jump Points:** Every transcript cue is an accessible `<button>` equipped with `aria-label` describing the timestamp and speaker.
+- **Active Cue Live Region:** Screen reader users receive live subtitle updates via `<div role="status" aria-live="polite">` without moving virtual cursor focus.
+- **Scroll Boundary Containment (`role="region"`):** The scrollable transcript list has `tabIndex={0}` so keyboard-only users can scroll through long transcripts using `ArrowUp`/`ArrowDown`/`PageDown`.

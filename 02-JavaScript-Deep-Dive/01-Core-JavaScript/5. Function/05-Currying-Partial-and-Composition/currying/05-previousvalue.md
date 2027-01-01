@@ -35,7 +35,7 @@ console.log(sum(5)); // 5
 console.log(sum(3)); // 8
 console.log(sum(4)); // 12
 console.log(sum(0)); // 12
-console.log(sum());  // 12
+console.log(sum()); // 12
 ```
 
 ### **Output:**
@@ -50,7 +50,7 @@ console.log(sum());  // 12
 
 This solution effectively demonstrates how a JavaScript function can "remember" its previous state using closures and maintain a running total. Each call to the `sum` function updates and returns the current total, maintaining an internal state across function calls.
 
-***********
+---
 
 # **Previous Value Using Closures in JavaScript**
 
@@ -87,7 +87,7 @@ console.log(sum(5)); // 5
 console.log(sum(3)); // 8
 console.log(sum(4)); // 12
 console.log(sum(0)); // 12
-console.log(sum());  // 12
+console.log(sum()); // 12
 ```
 
 **Important terminology correction:** This is not technically currying. It is a closure-based stateful function that maintains a running total.
@@ -165,7 +165,7 @@ function (num = 0)
 Both calls behave identically:
 
 ```javascript
-sum();          // Adds 0
+sum(); // Adds 0
 sum(undefined); // Adds 0
 ```
 
@@ -202,7 +202,7 @@ console.log(sum1(5)); // 5
 console.log(sum1(3)); // 8
 
 console.log(sum2(10)); // 10
-console.log(sum2(5));  // 15
+console.log(sum2(5)); // 15
 
 console.log(sum1(2)); // 10
 ```
@@ -246,14 +246,14 @@ console.log(counter()); // 13
 
 In React, however, if the accumulated value must appear in the UI, use `useState` rather than a closure variable:
 
-```jsx
+```js
 import { useState } from "react";
 
 function RunningTotal() {
   const [total, setTotal] = useState(0);
 
   const add = (num = 0) => {
-    setTotal(previousTotal => previousTotal + num);
+    setTotal((previousTotal) => previousTotal + num);
   };
 
   return (

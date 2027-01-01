@@ -8,22 +8,21 @@ Here is how to decouple network dispatch from React render cycles.
 
 #### ❌ The Coupled Anti-Pattern (Blocks Network Dispatch)
 
-```tsx
+```js
 const handleClick = async () => {
-  setIsLoading(true);          // 1. Queues synchronous React re-render
-  validateComplexForm(data);   // 2. Heavy CPU calculation blocks JS thread
-  trackAnalyticsSync(event);   // 3. Blocks event loop
-  await api.post('/order');    // 4. Network request delayed by 50–200ms!
+  setIsLoading(true); // 1. Queues synchronous React re-render
+  validateComplexForm(data); // 2. Heavy CPU calculation blocks JS thread
+  trackAnalyticsSync(event); // 3. Blocks event loop
+  await api.post("/order"); // 4. Network request delayed by 50–200ms!
 };
-
 ```
 
 #### ✅ The Decoupled Pattern (Network Fires in Microtask/Tick 0)
 
-```tsx
+```js
 const handleClick = () => {
   // 1. Kick off network call IMMEDIATELY (browser network stack gets it in Tick 0)
-  const networkPromise = api.post('/order', payload);
+  const networkPromise = api.post("/order", payload);
 
   // 2. Update UI asynchronously / defer heavy rendering to subsequent ticks
   setIsLoading(true);
@@ -34,7 +33,6 @@ const handleClick = () => {
     .catch(handleError)
     .finally(() => setIsLoading(false));
 };
-
 ```
 
 ---
@@ -45,7 +43,7 @@ const handleClick = () => {
 
 Start the network request when the user presses down (`onPointerDown`) or hovers over the button. By the time the full `click` / `pointerup` event registers (~50–120ms later), the network handshake is already in flight.
 
-```tsx
+```js
 import React, { useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -92,8 +90,8 @@ export function QuickActionButton({ itemId }: { itemId: string }) {
 
 If a click initiates both a fetch and a massive UI state update (e.g., rendering a large list or chart), use `startTransition` to mark the state update as non-blocking so the main thread yields instantly to network dispatch.
 
-```tsx
-import React, { useState, useTransition } from 'react';
+```js
+import React, { useState, useTransition } from "react";
 
 export function DashboardTrigger() {
   const [isPending, startTransition] = useTransition();
@@ -101,7 +99,7 @@ export function DashboardTrigger() {
 
   const handleClick = () => {
     // 1. Network starts instantly
-    const fetchPromise = fetch('/api/heavy-analytics').then((r) => r.json());
+    const fetchPromise = fetch("/api/heavy-analytics").then((r) => r.json());
 
     // 2. Wrap the resulting massive state update in a non-blocking transition
     fetchPromise.then((result) => {
@@ -113,11 +111,10 @@ export function DashboardTrigger() {
 
   return (
     <button onClick={handleClick} disabled={isPending}>
-      {isPending ? 'Processing...' : 'Load Analytics'}
+      {isPending ? "Processing..." : "Load Analytics"}
     </button>
   );
 }
-
 ```
 
 ---
@@ -135,27 +132,26 @@ If you must validate or serialize large payloads (e.g., 5MB JSON or CSV) prior t
 export async function dispatchWithYield<T>(
   endpoint: string,
   payload: unknown,
-  onPreProcess?: () => void
+  onPreProcess?: () => void,
 ): Promise<T> {
   // Yield to the browser to ensure no pending click handlers are starved
   await new Promise((resolve) => setTimeout(resolve, 0));
 
   // Dispatch immediately
   const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
 
   return response.json();
 }
-
 ```
 
 ---
 
 ### 3. Verification Checklist
 
-* **Avoid Synchronous Storage:** Never do `localStorage.getItem()` or synchronous cookies parsing inside the critical path of an event handler before `fetch()`. Keep tokens in memory.
-* **Keep Interceptors Light:** Verify your Axios request interceptors do not `await` asynchronous storage or cryptographic operations unless strictly required.
-* **Check CSS `touch-action`:** Ensure buttons have `touch-action: manipulation` or a proper viewport meta tag to bypass mobile double-tap delays.
+- **Avoid Synchronous Storage:** Never do `localStorage.getItem()` or synchronous cookies parsing inside the critical path of an event handler before `fetch()`. Keep tokens in memory.
+- **Keep Interceptors Light:** Verify your Axios request interceptors do not `await` asynchronous storage or cryptographic operations unless strictly required.
+- **Check CSS `touch-action`:** Ensure buttons have `touch-action: manipulation` or a proper viewport meta tag to bypass mobile double-tap delays.

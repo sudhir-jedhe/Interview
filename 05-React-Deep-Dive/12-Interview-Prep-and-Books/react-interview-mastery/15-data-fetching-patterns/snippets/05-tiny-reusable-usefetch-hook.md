@@ -1,8 +1,12 @@
 # A Tiny Reusable useFetch Hook
 
-```jsx
+```js
 function useFetch(url) {
-  const [state, setState] = useState({ loading: true, data: null, error: null });
+  const [state, setState] = useState({
+    loading: true,
+    data: null,
+    error: null,
+  });
 
   useEffect(() => {
     const controller = new AbortController();

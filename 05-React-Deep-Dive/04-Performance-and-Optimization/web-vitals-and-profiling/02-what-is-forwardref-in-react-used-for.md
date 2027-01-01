@@ -1,6 +1,6 @@
 ### What is `forwardRef()` and What Was It Used For?
 
-Historically in React (React 18 and earlier), **`forwardRef()`** was a higher-order function used to pass a `ref` from a parent component *through* a child function component down to a native DOM element (like an `<input>` or `<div>`).
+Historically in React (React 18 and earlier), **`forwardRef()`** was a higher-order function used to pass a `ref` from a parent component _through_ a child function component down to a native DOM element (like an `<input>` or `<div>`).
 
 #### The Problem It Solved
 
@@ -10,7 +10,7 @@ If a parent wanted to call `.focus()` on an `<input>` hidden inside a child comp
 
 **Legacy Syntax (React 18 and older):**
 
-```jsx
+```js
 import { forwardRef } from "react";
 
 // Must wrap component in forwardRef
@@ -29,7 +29,7 @@ React 19 treats `ref` as a **regular, standard prop**. Function components can n
 
 #### The Modern Approach (React 19+)
 
-```jsx
+```js
 import { useRef } from "react";
 
 // 1. Child component receives 'ref' just like any other normal prop
@@ -61,7 +61,7 @@ function Parent() {
 - **Cleaner TypeScript types:** Defining props becomes much simpler since `ref` is just typed alongside regular props (e.g., `{ ref, label }`).
 - **Backward Compatibility:** `forwardRef()` still works for now to prevent breaking older code, but it triggers deprecation warnings and will eventually be removed.
 
-*******************
+---
 
 # **What is **`forwardRef()`** in React used for?**
 
@@ -85,12 +85,7 @@ Child component:
 import { forwardRef } from "react";
 
 const CustomInput = forwardRef((props, ref) => {
-  return (
-    <input
-      ref={ref}
-      {...props}
-    />
-  );
+  return <input ref={ref} {...props} />;
 });
 
 export default CustomInput;
@@ -98,7 +93,7 @@ export default CustomInput;
 
 Parent component:
 
-```jsx
+```js
 import { useRef } from "react";
 import CustomInput from "./CustomInput";
 
@@ -111,14 +106,9 @@ function Parent() {
 
   return (
     <>
-      <CustomInput
-        ref={inputRef}
-        placeholder="Enter your name"
-      />
+      <CustomInput ref={inputRef} placeholder="Enter your name" />
 
-      <button onClick={handleFocus}>
-        Focus Input
-      </button>
+      <button onClick={handleFocus}>Focus Input</button>
     </>
   );
 }
@@ -156,20 +146,15 @@ function CustomInput({ ref, ...props }) {
 
 Parent:
 
-```jsx
+```js
 function Parent() {
   const inputRef = useRef(null);
 
   return (
     <>
-      <CustomInput
-        ref={inputRef}
-        placeholder="Enter name"
-      />
+      <CustomInput ref={inputRef} placeholder="Enter name" />
 
-      <button onClick={() => inputRef.current.focus()}>
-        Focus Input
-      </button>
+      <button onClick={() => inputRef.current.focus()}>Focus Input</button>
     </>
   );
 }
@@ -177,9 +162,9 @@ function Parent() {
 
 React 19 no longer requires `forwardRef` for this use case.
 
-**Version clarification:** React 19 marks `forwardRef` as deprecated for future use, but it remains supported for backward compatibility. Existing React 18 applications still need the traditional approach. 
+**Version clarification:** React 19 marks `forwardRef` as deprecated for future use, but it remains supported for backward compatibility. Existing React 18 applications still need the traditional approach.
 
-[image](https://www.google.com/s2/favicons?domain=https://react.dev\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://react.dev&sz=32)
 
 React+1
 
@@ -199,12 +184,8 @@ Use `useImperativeHandle()`.
 
 ### **React 18 approach**
 
-```jsx
-import {
-  forwardRef,
-  useImperativeHandle,
-  useRef
-} from "react";
+```js
+import { forwardRef, useImperativeHandle, useRef } from "react";
 
 const CustomInput = forwardRef((props, ref) => {
   const inputRef = useRef(null);
@@ -216,7 +197,7 @@ const CustomInput = forwardRef((props, ref) => {
 
     clear() {
       inputRef.current.value = "";
-    }
+    },
   }));
 
   return <input ref={inputRef} />;
@@ -225,7 +206,7 @@ const CustomInput = forwardRef((props, ref) => {
 
 Parent:
 
-```jsx
+```js
 function Parent() {
   const customRef = useRef(null);
 
@@ -233,13 +214,9 @@ function Parent() {
     <>
       <CustomInput ref={customRef} />
 
-      <button onClick={() => customRef.current.focus()}>
-        Focus
-      </button>
+      <button onClick={() => customRef.current.focus()}>Focus</button>
 
-      <button onClick={() => customRef.current.clear()}>
-        Clear
-      </button>
+      <button onClick={() => customRef.current.clear()}>Clear</button>
     </>
   );
 }

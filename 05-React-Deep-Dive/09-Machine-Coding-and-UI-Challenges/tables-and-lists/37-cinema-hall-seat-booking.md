@@ -4,7 +4,7 @@ A fully accessible Cinema Hall Seat Booking UI in React supporting tier-based pr
 
 ### Component Implementation
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 
 type SeatStatus = 'available' | 'booked' | 'selected';
@@ -250,10 +250,10 @@ export const CinemaSeatBooking: React.FC = () => {
 
 ### Key Features & Accessibility Details
 
-* **`role="checkbox"` + `aria-checked**`: Informs assistive technologies whether each individual seat toggle is currently selected.
-* **`aria-disabled` & `disabled**`: Disables booked seats from mouse clicks and prevents keyboard focus traversal onto unavailable elements.
-* **Dynamic `aria-label**`: Screen readers announce full descriptive context per seat (e.g., *"Seat A2, Platinum Tier, ₹350, Already Booked"*).
-* **Walkway Layout**: Uses index-based spacer elements to separate left and right seating aisles cleanly.
+- **`role="checkbox"` + `aria-checked**`: Informs assistive technologies whether each individual seat toggle is currently selected.
+- **`aria-disabled` & `disabled**`: Disables booked seats from mouse clicks and prevents keyboard focus traversal onto unavailable elements.
+- **Dynamic `aria-label**`: Screen readers announce full descriptive context per seat (e.g., _"Seat A2, Platinum Tier, ₹350, Already Booked"_).
+- **Walkway Layout**: Uses index-based spacer elements to separate left and right seating aisles cleanly.
 
 Cinema Hall Seat Booking UI – Senior React Code Review
 Your implementation is a good starting point for a cinema seat-selection machine-coding interview. It covers tier-based pricing, multiple seat selection, booked-seat disabling, dynamic totals, and a visual seating layout.
@@ -261,34 +261,34 @@ Your implementation is a good starting point for a cinema seat-selection machine
 However, I would not yet call it fully accessible or production-ready. There are several important improvements around accessibility semantics, keyboard navigation, booking correctness, and state management.
 
 1. What is already good?
-Feature Review
-Tier-based pricing Good
-Multiple seat selection Good
-Booked seats disabled Good
-Dynamic total calculation Good
-Functional state updates Good
-Stable seat IDs Good
-Walkway spacing Good
+   Feature Review
+   Tier-based pricing Good
+   Multiple seat selection Good
+   Booked seats disabled Good
+   Dynamic total calculation Good
+   Functional state updates Good
+   Stable seat IDs Good
+   Walkway spacing Good
 2. Important issues to fix
-Issue 1: Incorrect accessibility semantics
-You currently use:
-<button
-  role="checkbox"
-  aria-checked={isSelected}
->
+   Issue 1: Incorrect accessibility semantics
+   You currently use:
+   <button
+   role="checkbox"
+   aria-checked={isSelected}
+   >
 
 A native button already has button semantics. Changing its role to checkbox overrides those semantics.
 
 A better approach is to use a native checkbox:
 <label className="seat">
-  <input
-    type="checkbox"
-    checked={isSelected}
-    disabled={seat.isBooked}
-    onChange={() => toggleSeatSelection(seat)}
-    aria-label={`Seat ${seat.id}, ${seat.tier}, ₹${seat.price}`}
-  />
-  <span aria-hidden="true">{seat.number}</span>
+<input
+type="checkbox"
+checked={isSelected}
+disabled={seat.isBooked}
+onChange={() => toggleSeatSelection(seat)}
+aria-label={`Seat ${seat.id}, ${seat.tier}, ₹${seat.price}`}
+/>
+<span aria-hidden="true">{seat.number}</span>
 </label>
 
 This gives assistive technologies native checkbox behavior, including checked and disabled states.
@@ -316,14 +316,15 @@ inside every row render.
 
 Instead, group the seats once:
 const seatsByRow = useMemo(() => {
-  return ROWS.map(row => ({
-    row,
-    seats: INITIAL_SEATS.filter(seat => seat.row === row)
-  }));
+return ROWS.map(row => ({
+row,
+seats: INITIAL_SEATS.filter(seat => seat.row === row)
+}));
 }, []);
 
 Then render:
 {seatsByRow.map(({ row, seats }) => (
+
   <div key={row}>
     {seats.map(seat => (
       // Render seat
@@ -345,56 +346,58 @@ In a real booking system:
 3. Backend reserves the seats atomically.
 4. Backend returns booking confirmation.
 5. React displays the confirmed booking.
-Two customers may select the same seat simultaneously. Disabling a seat in React does not prevent this race condition.
-Issue 5: No maximum seat selection or booking expiry
-Consider adding:
+   Two customers may select the same seat simultaneously. Disabling a seat in React does not prevent this race condition.
+   Issue 5: No maximum seat selection or booking expiry
+   Consider adding:
 
 - Maximum seats per booking.
+
 * Reservation timeout.
 * Price validation from the server.
 * Handling when a selected seat becomes unavailable.
 * Clear selection after a successful booking.
 
 3. Recommended keyboard-accessible seat grid
-For your requirement of spatial keyboard navigation, I recommend using the ARIA grid pattern.
+   For your requirement of spatial keyboard navigation, I recommend using the ARIA grid pattern.
 
 Use:
-* role="grid" for the seating layout.
-* role="row" for each cinema row.
-* role="gridcell" for each seat cell.
-* A native button with aria-pressed for each selectable seat.
-* Roving tabIndex so only one available seat is in the normal Tab order.
-Here is the key implementation:
-import React, {
+
+- role="grid" for the seating layout.
+- role="row" for each cinema row.
+- role="gridcell" for each seat cell.
+- A native button with aria-pressed for each selectable seat.
+- Roving tabIndex so only one available seat is in the normal Tab order.
+  Here is the key implementation:
+  import React, {
   useMemo,
   useRef,
   useState,
   useCallback,
-} from "react";
+  } from "react";
 
 type SeatTier = "Silver" | "Platinum";
 
 interface Seat {
-  id: string;
-  row: string;
-  number: number;
-  tier: SeatTier;
-  price: number;
-  isBooked: boolean;
+id: string;
+row: string;
+number: number;
+tier: SeatTier;
+price: number;
+isBooked: boolean;
 }
 
 const ROWS = ["A", "B", "C", "D", "E"];
 const COLS = 8;
 
 const PRE_BOOKED = new Set([
-  "A3", "A4", "C5", "C6", "D2",
+"A3", "A4", "C5", "C6", "D2",
 ]);
 
 const SEATS: Seat[] = ROWS.flatMap(row =>
-  Array.from({ length: COLS }, (_, index) => {
-    const number = index + 1;
-    const tier: SeatTier =
-      row === "A" || row === "B" ? "Platinum" : "Silver";
+Array.from({ length: COLS }, (\_, index) => {
+const number = index + 1;
+const tier: SeatTier =
+row === "A" || row === "B" ? "Platinum" : "Silver";
 
     return {
       id: `${row}${number}`,
@@ -404,68 +407,70 @@ const SEATS: Seat[] = ROWS.flatMap(row =>
       price: tier === "Platinum" ? 350 : 200,
       isBooked: PRE_BOOKED.has(`${row}${number}`),
     };
-  })
+
+})
 );
 
 export function CinemaSeatBooking() {
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [focusedId, setFocusedId] = useState("A1");
-  const [bookingStatus, setBookingStatus] = useState("");
+const [selectedIds, setSelectedIds] = useState<string[]>([]);
+const [focusedId, setFocusedId] = useState("A1");
+const [bookingStatus, setBookingStatus] = useState("");
 
-  const seatRefs = useRef<Map<string, HTMLButtonElement>>(
-    new Map()
-  );
+const seatRefs = useRef<Map<string, HTMLButtonElement>>(
+new Map()
+);
 
-  const seatsByRow = useMemo(
-    () =>
-      ROWS.map(row => ({
-        row,
-        seats: SEATS.filter(seat => seat.row === row),
-      })),
-    []
-  );
+const seatsByRow = useMemo(
+() =>
+ROWS.map(row => ({
+row,
+seats: SEATS.filter(seat => seat.row === row),
+})),
+[]
+);
 
-  const selectedSet = useMemo(
-    () => new Set(selectedIds),
-    [selectedIds]
-  );
+const selectedSet = useMemo(
+() => new Set(selectedIds),
+[selectedIds]
+);
 
-  const selectedSeats = useMemo(
-    () => SEATS.filter(seat => selectedSet.has(seat.id)),
-    [selectedSet]
-  );
+const selectedSeats = useMemo(
+() => SEATS.filter(seat => selectedSet.has(seat.id)),
+[selectedSet]
+);
 
-  const totalPrice = useMemo(
-    () => selectedSeats.reduce((sum, seat) => sum + seat.price, 0),
-    [selectedSeats]
-  );
+const totalPrice = useMemo(
+() => selectedSeats.reduce((sum, seat) => sum + seat.price, 0),
+[selectedSeats]
+);
 
-  const availableSeats = useMemo(
-    () => SEATS.filter(seat => !seat.isBooked),
-    []
-  );
+const availableSeats = useMemo(
+() => SEATS.filter(seat => !seat.isBooked),
+[]
+);
 
-  const focusSeat = useCallback((seat: Seat) => {
-    setFocusedId(seat.id);
-    seatRefs.current.get(seat.id)?.focus();
-  }, []);
+const focusSeat = useCallback((seat: Seat) => {
+setFocusedId(seat.id);
+seatRefs.current.get(seat.id)?.focus();
+}, []);
 
-  const toggleSeat = (seat: Seat) => {
-    if (seat.isBooked) return;
+const toggleSeat = (seat: Seat) => {
+if (seat.isBooked) return;
 
     setSelectedIds(previous =>
       previous.includes(seat.id)
         ? previous.filter(id => id !== seat.id)
         : [...previous, seat.id]
     );
-  };
 
-  const handleKeyDown = (
-    event: React.KeyboardEvent<HTMLButtonElement>,
-    seat: Seat
-  ) => {
-    const rowIndex = ROWS.indexOf(seat.row);
-    let target: Seat | undefined;
+};
+
+const handleKeyDown = (
+event: React.KeyboardEvent<HTMLButtonElement>,
+seat: Seat
+) => {
+const rowIndex = ROWS.indexOf(seat.row);
+let target: Seat | undefined;
 
     switch (event.key) {
       case "ArrowRight":
@@ -521,21 +526,23 @@ export function CinemaSeatBooking() {
     if (target) {
       focusSeat(target);
     }
-  };
 
-  const handleBooking = async () => {
-    if (!selectedIds.length) return;
+};
+
+const handleBooking = async () => {
+if (!selectedIds.length) return;
 
     setBookingStatus("Booking is being processed...");
 
     // Replace this with an actual backend booking request.
     // The server must validate and reserve seats atomically.
     setBookingStatus("Demo only: connect the booking API.");
-  };
 
-  return (
-    <section aria-labelledby="booking-title">
-      <h2 id="booking-title">Select Your Cinema Seats</h2>
+};
+
+return (
+<section aria-labelledby="booking-title">
+<h2 id="booking-title">Select Your Cinema Seats</h2>
 
       <div className="screen" aria-hidden="true">
         CINEMA SCREEN
@@ -616,46 +623,47 @@ export function CinemaSeatBooking() {
 
       <p role="status">{bookingStatus}</p>
     </section>
-  );
+
+);
 }
 
 Important limitations of this example:
-* It is a keyboard-navigation demonstration, not a complete production booking component.
-* Arrow navigation skips booked seats horizontally, but vertical navigation currently looks for the same column in the adjacent row. A more advanced implementation can find the nearest available seat when that position is booked.
-* availableSeats is unused and can be removed.
-* The booking handler is deliberately a placeholder, not a real reservation.
-* A production ARIA grid needs testing with keyboard and screen-reader combinations. If you prefer simpler native semantics, use a group of native checkboxes with ordinary Tab navigation instead.
+
+- It is a keyboard-navigation demonstration, not a complete production booking component.
+- Arrow navigation skips booked seats horizontally, but vertical navigation currently looks for the same column in the adjacent row. A more advanced implementation can find the nearest available seat when that position is booked.
+- availableSeats is unused and can be removed.
+- The booking handler is deliberately a placeholder, not a real reservation.
+- A production ARIA grid needs testing with keyboard and screen-reader combinations. If you prefer simpler native semantics, use a group of native checkboxes with ordinary Tab navigation instead.
 
 4. CSS accessibility improvements
-Your original inline styles should eventually move into CSS modules.
+   Your original inline styles should eventually move into CSS modules.
 
 Some important rules:
 .seatButton {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  cursor: pointer;
-  border: 2px solid transparent;
+width: 36px;
+height: 36px;
+border-radius: 8px;
+cursor: pointer;
+border: 2px solid transparent;
 }
 
 .seatButton:focus-visible {
-  outline: 3px solid #facc15;
-  outline-offset: 3px;
+outline: 3px solid #facc15;
+outline-offset: 3px;
 }
 
 .seatButton:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
+cursor: not-allowed;
+opacity: 0.6;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .seatButton {
-    transition: none;
-  }
+.seatButton {
+transition: none;
+}
 }
 
-Also, don't rely only on colors to communicate seat status. Use the seat label, selected state, booked state, and a visible legend.
-5. Senior-level real-world edge cases
+Also, don't rely only on colors to communicate seat status. Use the seat label, selected state, booked state, and a visible legend. 5. Senior-level real-world edge cases
 These are the scenarios I would expect in a senior React interview.
 Scenario Expected solution
 Two users select the same seat Backend atomic reservation
@@ -667,24 +675,24 @@ User clicks Pay repeatedly Request lock + backend idempotency
 Ticket price changes Recalculate using server-authoritative pricing
 Reservation expires Release temporary hold
 User selects seats in different tiers Calculate each seat's individual price
-Screen reader user selects seats Accessible names, states and announcements
-6. Important system-design distinction: seat selection vs seat reservation
+Screen reader user selects seats Accessible names, states and announcements 6. Important system-design distinction: seat selection vs seat reservation
 A senior developer should understand these are different operations.
 Seat selection – frontend
 Temporary UI state
-* User selects A1, A2 and B3.
-* React calculates the estimated price.
-* Selected seats are highlighted.
-Seat reservation – backend
-Authoritative operation
-* Backend checks seat availability.
-* Backend locks or reserves seats atomically.
-* Backend creates a reservation with an expiry.
-* Backend returns a reservation ID.
-Payment and confirmation
-* Payment provider processes payment.
-* Backend confirms the booking.
-* React displays the confirmation and ticket details.
+
+- User selects A1, A2 and B3.
+- React calculates the estimated price.
+- Selected seats are highlighted.
+  Seat reservation – backend
+  Authoritative operation
+- Backend checks seat availability.
+- Backend locks or reserves seats atomically.
+- Backend creates a reservation with an expiry.
+- Backend returns a reservation ID.
+  Payment and confirmation
+- Payment provider processes payment.
+- Backend confirms the booking.
+- React displays the confirmation and ticket details.
 
 1. Senior React interview questions
 1. How would you prevent two users from booking the same seat?
@@ -697,7 +705,7 @@ Payment and confirmation
 1. How would you handle API timeout after the backend successfully reserves seats?
 1. Would you use Context, Redux, or local state for seat selection?
 1. How would you test the seat grid for keyboard and screen-reader accessibility?
-Interview takeaway: The React component manages seat selection and estimated pricing. The backend owns seat availability, reservation locking, payment, and final booking confirmation. A production-quality implementation must handle both accessibility and concurrent booking correctly.
+   Interview takeaway: The React component manages seat selection and estimated pricing. The backend owns seat availability, reservation locking, payment, and final booking confirmation. A production-quality implementation must handle both accessibility and concurrent booking correctly.
 
 # **Cinema Seat Booking – 10 Senior React Interview Answers**
 
@@ -762,12 +770,12 @@ First, identify the available seats and update the selection in one state operat
 
 ```typescript
 const availableSeatIds = seats
-  .filter(seat => !seat.isBooked)
-  .map(seat => seat.id);
+  .filter((seat) => !seat.isBooked)
+  .map((seat) => seat.id);
 
 const allSelected =
   availableSeatIds.length > 0 &&
-  availableSeatIds.every(id => selectedSeatIds.includes(id));
+  availableSeatIds.every((id) => selectedSeatIds.includes(id));
 
 const selectAllSeats = () => {
   setSelectedSeatIds(availableSeatIds);
@@ -781,19 +789,14 @@ const clearAllSeats = () => {
 A better approach uses a `Set` for membership checks:
 
 ```typescript
-const selectedSet = useMemo(
-  () => new Set(selectedSeatIds),
-  [selectedSeatIds]
-);
+const selectedSet = useMemo(() => new Set(selectedSeatIds), [selectedSeatIds]);
 
 const allSelected =
   availableSeatIds.length > 0 &&
-  availableSeatIds.every(id => selectedSet.has(id));
+  availableSeatIds.every((id) => selectedSet.has(id));
 
 const handleSelectAll = () => {
-  setSelectedSeatIds(
-    allSelected ? [] : availableSeatIds
-  );
+  setSelectedSeatIds(allSelected ? [] : availableSeatIds);
 };
 ```
 
@@ -810,11 +813,11 @@ Accessible button:
 
 **Important edge cases:**
 
-* Exclude booked seats.
-* Respect the maximum seat selection limit.
-* Decide whether Select All should select across every tier.
-* If a seat becomes unavailable, remove it from the selection.
-* For very large layouts, consider whether selecting thousands of seats is allowed at all.
+- Exclude booked seats.
+- Respect the maximum seat selection limit.
+- Decide whether Select All should select across every tier.
+- If a seat becomes unavailable, remove it from the selection.
+- For very large layouts, consider whether selecting thousands of seats is allowed at all.
 
 ## **3. How would you optimize rendering if a cinema has 2,000 seats?**
 
@@ -859,10 +862,10 @@ Parent:
 
 ```typescript
 const handleToggle = useCallback((seatId: string) => {
-  setSelectedSeatIds(previous =>
+  setSelectedSeatIds((previous) =>
     previous.includes(seatId)
-      ? previous.filter(id => id !== seatId)
-      : [...previous, seatId]
+      ? previous.filter((id) => id !== seatId)
+      : [...previous, seatId],
   );
 }, []);
 ```
@@ -877,9 +880,9 @@ This is a real-time consistency problem.
 
 Imagine:
 
-* User A selects A1.
-* User B successfully reserves A1.
-* User A still sees A1 as selected.
+- User A selects A1.
+- User B successfully reserves A1.
+- User A still sees A1 as selected.
 
 The frontend must reconcile its state with the server.
 
@@ -898,9 +901,7 @@ React handler:
 
 ```typescript
 const handleSeatUnavailable = (seatId: string) => {
-  setSelectedSeatIds(previous =>
-    previous.filter(id => id !== seatId)
-  );
+  setSelectedSeatIds((previous) => previous.filter((id) => id !== seatId));
 };
 ```
 
@@ -908,13 +909,13 @@ Also update the authoritative seat availability data.
 
 For production:
 
-* Validate the event belongs to the current show.
-* Deduplicate events.
-* Ignore stale versions.
-* Remove the seat from the selected set.
-* Recalculate the total.
-* Announce the change accessibly.
-* Notify the user that the seat is no longer available.
+- Validate the event belongs to the current show.
+- Deduplicate events.
+- Ignore stale versions.
+- Remove the seat from the selected set.
+- Recalculate the total.
+- Announce the change accessibly.
+- Notify the user that the seat is no longer available.
 
 Example:
 
@@ -937,7 +938,7 @@ Example:
 ```typescript
 const totalPrice = useMemo(() => {
   return seats
-    .filter(seat => selectedSet.has(seat.id))
+    .filter((seat) => selectedSet.has(seat.id))
     .reduce((total, seat) => total + seat.price, 0);
 }, [seats, selectedSet]);
 ```
@@ -987,9 +988,9 @@ For a native checkbox, prefer its built-in `checked` and `disabled` properties r
 
 For the cinema grid, either use:
 
-* Native checkboxes with normal keyboard navigation.
-* Toggle buttons with `aria-pressed`.
-* A fully implemented ARIA grid pattern.
+- Native checkboxes with normal keyboard navigation.
+- Toggle buttons with `aria-pressed`.
+- A fully implemented ARIA grid pattern.
 
 Do not combine incompatible roles just to add more ARIA attributes.
 
@@ -1053,9 +1054,7 @@ Implementation strategy:
 Example:
 
 ```typescript
-const seatRefs = useRef(
-  new Map<string, HTMLButtonElement>()
-);
+const seatRefs = useRef(new Map<string, HTMLButtonElement>());
 
 const focusSeat = (seatId: string) => {
   setFocusedSeatId(seatId);
@@ -1095,10 +1094,10 @@ Idempotency-Key: 8f5a-example-key
 
 Backend responsibilities:
 
-* Store the key with the operation.
-* Associate it with the authenticated user and request.
-* Return the existing result when the same operation is retried.
-* Prevent duplicate reservation creation.
+- Store the key with the operation.
+- Associate it with the authenticated user and request.
+- Return the existing result when the same operation is retried.
+- Prevent duplicate reservation creation.
 
 Frontend handling:
 
@@ -1161,19 +1160,19 @@ function useSeatSelection(seats: Seat[]) {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   const toggleSeat = (seatId: string) => {
-    const seat = seats.find(item => item.id === seatId);
+    const seat = seats.find((item) => item.id === seatId);
 
     if (!seat || seat.isBooked) return;
 
-    setSelectedIds(previous =>
+    setSelectedIds((previous) =>
       previous.includes(seatId)
-        ? previous.filter(id => id !== seatId)
-        : [...previous, seatId]
+        ? previous.filter((id) => id !== seatId)
+        : [...previous, seatId],
     );
   };
 
   const totalPrice = seats
-    .filter(seat => selectedIds.includes(seat.id))
+    .filter((seat) => selectedIds.includes(seat.id))
     .reduce((sum, seat) => sum + seat.price, 0);
 
   return {
@@ -1279,13 +1278,13 @@ test("moves focus using arrow keys", async () => {
 
 I would include:
 
-* `jest-axe` or `axe-core` for automated accessibility checks.
-* Keyboard-only testing.
-* Screen-reader testing with NVDA or VoiceOver.
-* Visible focus indicator testing.
-* Contrast testing.
-* Testing booked, selected, unavailable, and dynamically updated seats.
-* Testing announcements when a selected seat becomes unavailable.
+- `jest-axe` or `axe-core` for automated accessibility checks.
+- Keyboard-only testing.
+- Screen-reader testing with NVDA or VoiceOver.
+- Visible focus indicator testing.
+- Contrast testing.
+- Testing booked, selected, unavailable, and dynamically updated seats.
+- Testing announcements when a selected seat becomes unavailable.
 
 Automated accessibility tests are helpful, but they cannot guarantee a good screen-reader experience.
 

@@ -1,12 +1,10 @@
 # 9. Empty Table State
 
-```jsx
+```js
 <tbody>
   {employees.length === 0 ? (
     <tr>
-      <td colSpan="3">
-        No employees found
-      </td>
+      <td colSpan="3">No employees found</td>
     </tr>
   ) : (
     rows
@@ -16,5 +14,4 @@
 
 Avoid empty tables.
 
-***
-
+---

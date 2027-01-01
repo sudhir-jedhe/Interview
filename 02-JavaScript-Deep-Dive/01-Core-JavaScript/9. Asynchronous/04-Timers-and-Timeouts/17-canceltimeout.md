@@ -8,7 +8,6 @@ function mySetTimeout(callback, delay) {
 
   return cancel;
 }
-
 ```
 
 // This function takes two arguments: the callback function to be executed after
@@ -55,7 +54,7 @@ const cancel = mySetTimeout(() => {
 
 // Cancel the callback before it executes, at 500ms
 setTimeout(() => {
-  cancel();  // Canceling the timeout
+  cancel(); // Canceling the timeout
   console.log("The callback was canceled.");
 }, 500);
 ```
@@ -100,7 +99,7 @@ If you run this code, you will see:
 
 Your `mySetTimeout` function works well for the purpose of scheduling a callback with a timeout that can be canceled before execution. This feature is useful for situations where you want to ensure that certain operations (like UI updates, network requests, etc.) don't occur if they are no longer needed.
 
-***********************
+---
 
 # `cancelTimeout.md`** – Implement a Custom **`setTimeout()`** with Cancellation**
 
@@ -289,7 +288,7 @@ Imagine a search input where the user types something, but you only want to exec
 
 This is called **debouncing**.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function SearchBox() {
@@ -310,7 +309,7 @@ function SearchBox() {
   return (
     <input
       value={search}
-      onChange={event => setSearch(event.target.value)}
+      onChange={(event) => setSearch(event.target.value)}
       placeholder="Search products..."
     />
   );
@@ -588,11 +587,11 @@ Use `AbortController` with `fetch()`.
 const controller = new AbortController();
 
 fetch("/api/products", {
-  signal: controller.signal
+  signal: controller.signal,
 })
-  .then(response => response.json())
-  .then(data => console.log(data))
-  .catch(error => {
+  .then((response) => response.json())
+  .then((data) => console.log(data))
+  .catch((error) => {
     if (error.name === "AbortError") {
       console.log("Request cancelled");
     } else {
@@ -606,7 +605,7 @@ controller.abort();
 
 **React real-world example:**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Products() {
@@ -618,7 +617,7 @@ function Products() {
     async function fetchProducts() {
       try {
         const response = await fetch("/api/products", {
-          signal: controller.signal
+          signal: controller.signal,
         });
 
         if (!response.ok) {
@@ -673,7 +672,7 @@ function createResettableTimeout(callback, delay) {
 
   return {
     start,
-    cancel
+    cancel,
   };
 }
 
@@ -707,7 +706,7 @@ timeout.cancel();
 Example of a Promise with a timeout:
 
 ```javascript
-const promise = new Promise(resolve => {
+const promise = new Promise((resolve) => {
   setTimeout(() => {
     resolve("Completed");
   }, 3000);
@@ -730,7 +729,7 @@ const promise = fetchProducts(controller.signal);
 
 controller.abort();
 
-promise.catch(error => {
+promise.catch((error) => {
   console.log(error.name); // AbortError
 });
 ```
@@ -959,7 +958,7 @@ function createResettableTimeout(callback, delay) {
   return {
     start,
     reset,
-    cancel
+    cancel,
   };
 }
 
@@ -1016,7 +1015,7 @@ We need to:
 
 ### **Complete implementation**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function ProductSearch() {
@@ -1047,8 +1046,8 @@ function ProductSearch() {
         const response = await fetch(
           `/api/products?search=${encodeURIComponent(query)}`,
           {
-            signal: controller.signal
-          }
+            signal: controller.signal,
+          },
         );
 
         if (!response.ok) {
@@ -1092,9 +1091,7 @@ function ProductSearch() {
       {error && <p>{error}</p>}
 
       {products.map((product) => (
-        <div key={product.id}>
-          {product.name}
-        </div>
+        <div key={product.id}>{product.name}</div>
       ))}
     </div>
   );
@@ -1265,11 +1262,7 @@ search.cancel();
 **Implementation:**
 
 ```javascript
-function throttle(
-  callback,
-  delay,
-  { leading = true, trailing = true } = {}
-) {
+function throttle(callback, delay, { leading = true, trailing = true } = {}) {
   let timerId = null;
   let lastArgs;
   let lastThis;
@@ -1342,8 +1335,8 @@ const handleScroll = throttle(
   1000,
   {
     leading: true,
-    trailing: true
-  }
+    trailing: true,
+  },
 );
 
 window.addEventListener("scroll", () => {
@@ -1482,7 +1475,7 @@ There are two common solutions.
 
 ### **Approach A: AbortController**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function SearchProducts({ search }) {
@@ -1495,7 +1488,7 @@ function SearchProducts({ search }) {
       try {
         const response = await fetch(
           `/api/products?search=${encodeURIComponent(search)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -1521,7 +1514,7 @@ function SearchProducts({ search }) {
 
   return (
     <ul>
-      {products.map(product => (
+      {products.map((product) => (
         <li key={product.id}>{product.name}</li>
       ))}
     </ul>
@@ -1541,7 +1534,7 @@ function SearchProducts({ search }) {
 
 Useful when cancellation isn't supported by the API client or operation.
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function SearchProducts({ search }) {
@@ -1554,7 +1547,7 @@ function SearchProducts({ search }) {
     async function fetchProducts() {
       try {
         const response = await fetch(
-          `/api/products?search=${encodeURIComponent(search)}`
+          `/api/products?search=${encodeURIComponent(search)}`,
         );
 
         if (!response.ok) {
@@ -1578,7 +1571,7 @@ function SearchProducts({ search }) {
 
   return (
     <ul>
-      {products.map(product => (
+      {products.map((product) => (
         <li key={product.id}>{product.name}</li>
       ))}
     </ul>
@@ -1602,7 +1595,7 @@ In development, React performs an extra effect setup and cleanup cycle when moun
 
 Consider:
 
-```jsx
+```js
 import { useEffect } from "react";
 
 function Products() {
@@ -1616,8 +1609,8 @@ function Products() {
     const controller = new AbortController();
 
     fetch("/api/products", {
-      signal: controller.signal
-    }).catch(error => {
+      signal: controller.signal,
+    }).catch((error) => {
       if (error.name === "AbortError") {
         console.log("Request aborted");
       }
@@ -1640,15 +1633,19 @@ function Products() {
 1. **First effect setup**
 
    Timer 1 starts. API request 1 starts.
+
 2. **Cleanup executes**
 
    Timer 1 is cleared. API request 1 is aborted.
+
 3. **Second effect setup**
 
    Timer 2 starts. API request 2 starts.
+
 4. **Normal execution**
 
    Timer 2 and API request 2 can complete normally.
+
 5. **Component unmounts**
 
    Final cleanup clears Timer 2 and aborts any pending request 2.

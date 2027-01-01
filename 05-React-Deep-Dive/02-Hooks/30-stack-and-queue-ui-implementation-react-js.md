@@ -2,33 +2,33 @@ An interactive visualizer comparing **Stack (LIFO — Last In, First Out)** and 
 
 ### 1. Data Structures Visualizer (`DataStructures.jsx`)
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 const MAX_CAPACITY = 6;
 
 export default function StackAndQueue() {
-  const [stack, setStack] = useState(['Item 1', 'Item 2', 'Item 3']);
-  const [queue, setQueue] = useState(['Item A', 'Item B', 'Item C']);
-  const [stackInput, setStackInput] = useState('');
-  const [queueInput, setQueueInput] = useState('');
-  const [log, setLog] = useState('Initialized data structures.');
+  const [stack, setStack] = useState(["Item 1", "Item 2", "Item 3"]);
+  const [queue, setQueue] = useState(["Item A", "Item B", "Item C"]);
+  const [stackInput, setStackInput] = useState("");
+  const [queueInput, setQueueInput] = useState("");
+  const [log, setLog] = useState("Initialized data structures.");
 
   // --- Stack Operations (LIFO) ---
   const handlePush = () => {
     if (!stackInput.trim()) return;
     if (stack.length >= MAX_CAPACITY) {
-      setLog('Stack Overflow! Maximum capacity reached.');
+      setLog("Stack Overflow! Maximum capacity reached.");
       return;
     }
     setStack((prev) => [...prev, stackInput.trim()]);
     setLog(`Stack: Pushed "${stackInput.trim()}" to top.`);
-    setStackInput('');
+    setStackInput("");
   };
 
   const handlePop = () => {
     if (stack.length === 0) {
-      setLog('Stack Underflow! Stack is empty.');
+      setLog("Stack Underflow! Stack is empty.");
       return;
     }
     const popped = stack[stack.length - 1];
@@ -37,7 +37,7 @@ export default function StackAndQueue() {
   };
 
   const handleStackPeek = () => {
-    if (stack.length === 0) return setLog('Stack is empty.');
+    if (stack.length === 0) return setLog("Stack is empty.");
     setLog(`Stack Peek (Top): "${stack[stack.length - 1]}"`);
   };
 
@@ -45,17 +45,17 @@ export default function StackAndQueue() {
   const handleEnqueue = () => {
     if (!queueInput.trim()) return;
     if (queue.length >= MAX_CAPACITY) {
-      setLog('Queue Overflow! Maximum capacity reached.');
+      setLog("Queue Overflow! Maximum capacity reached.");
       return;
     }
     setQueue((prev) => [...prev, queueInput.trim()]);
     setLog(`Queue: Enqueued "${queueInput.trim()}" at rear.`);
-    setQueueInput('');
+    setQueueInput("");
   };
 
   const handleDequeue = () => {
     if (queue.length === 0) {
-      setLog('Queue Underflow! Queue is empty.');
+      setLog("Queue Underflow! Queue is empty.");
       return;
     }
     const dequeued = queue[0];
@@ -64,7 +64,7 @@ export default function StackAndQueue() {
   };
 
   const handleQueuePeek = () => {
-    if (queue.length === 0) return setLog('Queue is empty.');
+    if (queue.length === 0) return setLog("Queue is empty.");
     setLog(`Queue Peek (Front): "${queue[0]}"`);
   };
 
@@ -91,13 +91,19 @@ export default function StackAndQueue() {
               placeholder="Value..."
               value={stackInput}
               onChange={(e) => setStackInput(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handlePush()}
+              onKeyDown={(e) => e.key === "Enter" && handlePush()}
               style={styles.input}
             />
             <div style={styles.btnGroup}>
-              <button onClick={handlePush} style={styles.btnPrimary}>Push</button>
-              <button onClick={handlePop} style={styles.btnDanger}>Pop</button>
-              <button onClick={handleStackPeek} style={styles.btnSecondary}>Peek</button>
+              <button onClick={handlePush} style={styles.btnPrimary}>
+                Push
+              </button>
+              <button onClick={handlePop} style={styles.btnDanger}>
+                Pop
+              </button>
+              <button onClick={handleStackPeek} style={styles.btnSecondary}>
+                Peek
+              </button>
             </div>
           </div>
 
@@ -117,8 +123,8 @@ export default function StackAndQueue() {
                       style={{
                         ...styles.element,
                         ...styles.stackElement,
-                        backgroundColor: isTop ? '#2563eb' : '#3b82f6',
-                        border: isTop ? '2px solid #60a5fa' : 'none',
+                        backgroundColor: isTop ? "#2563eb" : "#3b82f6",
+                        border: isTop ? "2px solid #60a5fa" : "none",
                       }}
                     >
                       <span>{item}</span>
@@ -145,13 +151,19 @@ export default function StackAndQueue() {
               placeholder="Value..."
               value={queueInput}
               onChange={(e) => setQueueInput(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleEnqueue()}
+              onKeyDown={(e) => e.key === "Enter" && handleEnqueue()}
               style={styles.input}
             />
             <div style={styles.btnGroup}>
-              <button onClick={handleEnqueue} style={styles.btnPrimary}>Enqueue</button>
-              <button onClick={handleDequeue} style={styles.btnDanger}>Dequeue</button>
-              <button onClick={handleQueuePeek} style={styles.btnSecondary}>Peek</button>
+              <button onClick={handleEnqueue} style={styles.btnPrimary}>
+                Enqueue
+              </button>
+              <button onClick={handleDequeue} style={styles.btnDanger}>
+                Dequeue
+              </button>
+              <button onClick={handleQueuePeek} style={styles.btnSecondary}>
+                Peek
+              </button>
             </div>
           </div>
 
@@ -173,8 +185,8 @@ export default function StackAndQueue() {
                       style={{
                         ...styles.element,
                         ...styles.queueElement,
-                        backgroundColor: isFront ? '#059669' : '#10b981',
-                        border: isFront ? '2px solid #34d399' : 'none',
+                        backgroundColor: isFront ? "#059669" : "#10b981",
+                        border: isFront ? "2px solid #34d399" : "none",
                       }}
                     >
                       <span>{item}</span>
@@ -193,195 +205,194 @@ export default function StackAndQueue() {
 
 const styles = {
   container: {
-    maxWidth: '960px',
-    margin: '30px auto',
-    padding: '0 16px',
-    fontFamily: 'system-ui, -apple-system, sans-serif',
-    color: '#0f172a',
+    maxWidth: "960px",
+    margin: "30px auto",
+    padding: "0 16px",
+    fontFamily: "system-ui, -apple-system, sans-serif",
+    color: "#0f172a",
   },
   header: {
-    textAlign: 'center',
-    marginBottom: '28px',
+    textAlign: "center",
+    marginBottom: "28px",
   },
   logBox: {
-    marginTop: '12px',
-    padding: '10px 16px',
-    backgroundColor: '#f1f5f9',
-    borderRadius: '8px',
-    fontSize: '0.9rem',
-    border: '1px solid #cbd5e1',
-    color: '#334155',
+    marginTop: "12px",
+    padding: "10px 16px",
+    backgroundColor: "#f1f5f9",
+    borderRadius: "8px",
+    fontSize: "0.9rem",
+    border: "1px solid #cbd5e1",
+    color: "#334155",
   },
   grid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-    gap: '24px',
-    alignItems: 'start',
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+    gap: "24px",
+    alignItems: "start",
   },
   card: {
-    backgroundColor: '#ffffff',
-    border: '1px solid #e2e8f0',
-    borderRadius: '12px',
-    padding: '20px',
-    boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
+    backgroundColor: "#ffffff",
+    border: "1px solid #e2e8f0",
+    borderRadius: "12px",
+    padding: "20px",
+    boxShadow: "0 4px 6px -1px rgba(0,0,0,0.05)",
   },
   structureHeader: {
-    borderBottom: '1px solid #f1f5f9',
-    paddingBottom: '12px',
-    marginBottom: '16px',
+    borderBottom: "1px solid #f1f5f9",
+    paddingBottom: "12px",
+    marginBottom: "16px",
   },
   subtext: {
-    fontSize: '0.8rem',
-    color: '#64748b',
-    fontWeight: '500',
+    fontSize: "0.8rem",
+    color: "#64748b",
+    fontWeight: "500",
   },
   controls: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '10px',
-    marginBottom: '20px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
+    marginBottom: "20px",
   },
   input: {
-    padding: '8px 12px',
-    fontSize: '0.9rem',
-    borderRadius: '6px',
-    border: '1px solid #cbd5e1',
-    outline: 'none',
+    padding: "8px 12px",
+    fontSize: "0.9rem",
+    borderRadius: "6px",
+    border: "1px solid #cbd5e1",
+    outline: "none",
   },
   btnGroup: {
-    display: 'flex',
-    gap: '8px',
+    display: "flex",
+    gap: "8px",
   },
   btnPrimary: {
     flex: 1,
-    padding: '8px',
-    borderRadius: '6px',
-    border: 'none',
-    backgroundColor: '#2563eb',
-    color: '#fff',
-    fontWeight: '600',
-    cursor: 'pointer',
+    padding: "8px",
+    borderRadius: "6px",
+    border: "none",
+    backgroundColor: "#2563eb",
+    color: "#fff",
+    fontWeight: "600",
+    cursor: "pointer",
   },
   btnDanger: {
     flex: 1,
-    padding: '8px',
-    borderRadius: '6px',
-    border: 'none',
-    backgroundColor: '#ef4444',
-    color: '#fff',
-    fontWeight: '600',
-    cursor: 'pointer',
+    padding: "8px",
+    borderRadius: "6px",
+    border: "none",
+    backgroundColor: "#ef4444",
+    color: "#fff",
+    fontWeight: "600",
+    cursor: "pointer",
   },
   btnSecondary: {
     flex: 1,
-    padding: '8px',
-    borderRadius: '6px',
-    border: '1px solid #cbd5e1',
-    backgroundColor: '#f8fafc',
-    color: '#334155',
-    fontWeight: '600',
-    cursor: 'pointer',
+    padding: "8px",
+    borderRadius: "6px",
+    border: "1px solid #cbd5e1",
+    backgroundColor: "#f8fafc",
+    color: "#334155",
+    fontWeight: "600",
+    cursor: "pointer",
   },
   stackVisual: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '6px',
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "6px",
   },
   stackTopMarker: {
-    fontSize: '0.75rem',
-    fontWeight: '700',
-    color: '#2563eb',
+    fontSize: "0.75rem",
+    fontWeight: "700",
+    color: "#2563eb",
   },
   stackContainer: {
-    width: '100%',
-    minHeight: '260px',
-    borderLeft: '4px solid #475569',
-    borderRight: '4px solid #475569',
-    borderBottom: '4px solid #475569',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'flex-end',
-    padding: '8px',
-    gap: '6px',
-    borderRadius: '0 0 6px 6px',
-    backgroundColor: '#f8fafc',
+    width: "100%",
+    minHeight: "260px",
+    borderLeft: "4px solid #475569",
+    borderRight: "4px solid #475569",
+    borderBottom: "4px solid #475569",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "flex-end",
+    padding: "8px",
+    gap: "6px",
+    borderRadius: "0 0 6px 6px",
+    backgroundColor: "#f8fafc",
   },
   stackBaseMarker: {
-    fontSize: '0.7rem',
-    color: '#94a3b8',
-    fontWeight: '600',
+    fontSize: "0.7rem",
+    color: "#94a3b8",
+    fontWeight: "600",
   },
   queueVisualWrapper: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
-    marginTop: '16px',
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    marginTop: "16px",
   },
   queueMarkers: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    fontSize: '0.75rem',
-    fontWeight: '700',
-    color: '#059669',
+    display: "flex",
+    justifyContent: "space-between",
+    fontSize: "0.75rem",
+    fontWeight: "700",
+    color: "#059669",
   },
   queueContainer: {
-    minHeight: '90px',
-    borderTop: '4px dashed #475569',
-    borderBottom: '4px dashed #475569',
-    display: 'flex',
-    alignItems: 'center',
-    padding: '12px 8px',
-    gap: '8px',
-    backgroundColor: '#f8fafc',
-    overflowX: 'auto',
+    minHeight: "90px",
+    borderTop: "4px dashed #475569",
+    borderBottom: "4px dashed #475569",
+    display: "flex",
+    alignItems: "center",
+    padding: "12px 8px",
+    gap: "8px",
+    backgroundColor: "#f8fafc",
+    overflowX: "auto",
   },
   element: {
-    color: '#ffffff',
-    padding: '10px',
-    borderRadius: '6px',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    fontWeight: '500',
-    fontSize: '0.85rem',
-    boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+    color: "#ffffff",
+    padding: "10px",
+    borderRadius: "6px",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    fontWeight: "500",
+    fontSize: "0.85rem",
+    boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
   },
   stackElement: {
-    width: '100%',
-    boxSizing: 'border-box',
+    width: "100%",
+    boxSizing: "border-box",
   },
   queueElement: {
-    minWidth: '90px',
-    height: '45px',
-    flexDirection: 'column',
-    justifyContent: 'center',
-    gap: '2px',
+    minWidth: "90px",
+    height: "45px",
+    flexDirection: "column",
+    justifyContent: "center",
+    gap: "2px",
     flexShrink: 0,
   },
   indexTag: {
-    fontSize: '0.7rem',
+    fontSize: "0.7rem",
     opacity: 0.8,
   },
   emptyNotice: {
-    margin: 'auto',
-    color: '#94a3b8',
-    fontSize: '0.85rem',
-    fontStyle: 'italic',
+    margin: "auto",
+    color: "#94a3b8",
+    fontSize: "0.85rem",
+    fontStyle: "italic",
   },
 };
-
 ```
 
 ---
 
 ### Key Structural Concepts
 
-* **Stack Orientation (LIFO):** Displayed vertically with open-top borders. Pushing appends to the array end, and `.reverse()` is rendered top-to-bottom so the most recent item is always visually at the **TOP**.
-* **Queue Orientation (FIFO):** Displayed horizontally with dashed pipeline borders. Items enter from the **REAR** (array `.push`) and exit from the **FRONT** (array `[0]` via `.slice(1)`).
-* **Bound Protection:** Built-in safeguards check against both **Overflow** (`MAX_CAPACITY = 6`) and **Underflow** (`length === 0`).
+- **Stack Orientation (LIFO):** Displayed vertically with open-top borders. Pushing appends to the array end, and `.reverse()` is rendered top-to-bottom so the most recent item is always visually at the **TOP**.
+- **Queue Orientation (FIFO):** Displayed horizontally with dashed pipeline borders. Items enter from the **REAR** (array `.push`) and exit from the **FRONT** (array `[0]` via `.slice(1)`).
+- **Bound Protection:** Built-in safeguards check against both **Overflow** (`MAX_CAPACITY = 6`) and **Underflow** (`length === 0`).
 
-****************************
+---
 
 Your implementation is a good practical example of using **Stack (LIFO) and Queue (FIFO) with React state management**.
 
@@ -501,7 +512,7 @@ const handlePush = () => {
     return;
   }
 
-  setStack(prev => [...prev, stackInput.trim()]);
+  setStack((prev) => [...prev, stackInput.trim()]);
 };
 ```
 
@@ -518,7 +529,7 @@ const handlePop = () => {
     return;
   }
 
-  setStack(prev => prev.slice(0, -1));
+  setStack((prev) => prev.slice(0, -1));
 };
 ```
 
@@ -549,7 +560,7 @@ const handleEnqueue = () => {
     return;
   }
 
-  setQueue(prev => [...prev, queueInput.trim()]);
+  setQueue((prev) => [...prev, queueInput.trim()]);
 };
 ```
 
@@ -562,7 +573,7 @@ const handleDequeue = () => {
     return;
   }
 
-  setQueue(prev => prev.slice(1));
+  setQueue((prev) => prev.slice(1));
 };
 ```
 
@@ -657,8 +668,8 @@ This allows the queue to wrap around to the beginning of the array.
 
 **Banking application examples:**
 
-* Stack: Undoing changes in a multi-step transaction form.
-* Queue: Processing payment requests in the order they are accepted, subject to the system's business rules.
+- Stack: Undoing changes in a multi-step transaction form.
+- Queue: Processing payment requests in the order they are accepted, subject to the system's business rules.
 
 # **7. Improvements I would make to your code**
 
@@ -688,10 +699,10 @@ The functional updater receives the latest pending state.
 
 ```javascript
 // Safer approach
-setStack(prevStack => [...prevStack, newItem]);
+setStack((prevStack) => [...prevStack, newItem]);
 
 // Pop
-setStack(prevStack => prevStack.slice(0, -1));
+setStack((prevStack) => prevStack.slice(0, -1));
 ```
 
 Consider two push operations triggered before React renders:
@@ -706,8 +717,8 @@ Both may use the same old `stack` value, so one update can overwrite the other.
 Using functional updates:
 
 ```javascript
-setStack(prev => [...prev, "A"]);
-setStack(prev => [...prev, "B"]);
+setStack((prev) => [...prev, "A"]);
+setStack((prev) => [...prev, "B"]);
 ```
 
 React applies each update to the result of the previous one.
@@ -727,21 +738,21 @@ setStack(stack);
 
 Problems:
 
-* The original state array is modified.
-* The same array reference is passed back.
-* React may skip rendering because the reference has not changed.
-* Previous state snapshots are no longer reliable.
+- The original state array is modified.
+- The same array reference is passed back.
+- React may skip rendering because the reference has not changed.
+- Previous state snapshots are no longer reliable.
 
 Correct:
 
 ```javascript
-setStack(prev => [...prev, newItem]);
+setStack((prev) => [...prev, newItem]);
 ```
 
 For removing the top item:
 
 ```javascript
-setStack(prev => prev.slice(0, -1));
+setStack((prev) => prev.slice(0, -1));
 ```
 
 **Interview point:** Create a new array or object instead of mutating existing state.
@@ -751,16 +762,16 @@ setStack(prev => prev.slice(0, -1));
 In the implementation, dequeue uses:
 
 ```javascript
-setQueue(prev => prev.slice(1));
+setQueue((prev) => prev.slice(1));
 ```
 
 `slice(1)` creates a new array containing all remaining elements. If the queue contains `n` elements, approximately `n - 1` elements must be copied.
 
 Therefore:
 
-* Enqueue with `[...queue, item]`: O(n) because it copies the existing elements.
-* Dequeue with `slice(1)`: O(n).
-* Peek with `queue[0]`: O(1).
+- Enqueue with `[...queue, item]`: O(n) because it copies the existing elements.
+- Dequeue with `slice(1)`: O(n).
+- Peek with `queue[0]`: O(1).
 
 O(1)
 
@@ -798,8 +809,8 @@ For a small visualizer, this is perfectly acceptable. For a high-volume queue, u
 
 Use two stacks:
 
-* **Undo stack:** stores previous states.
-* **Redo stack:** stores states that were undone.
+- **Undo stack:** stores previous states.
+- **Redo stack:** stores states that were undone.
 
 Example:
 
@@ -807,19 +818,19 @@ Example:
 const [state, setState] = useState({
   past: [],
   present: "",
-  future: []
+  future: [],
 });
 
 function updateValue(newValue) {
-  setState(prev => ({
+  setState((prev) => ({
     past: [...prev.past, prev.present],
     present: newValue,
-    future: []
+    future: [],
   }));
 }
 
 function undo() {
-  setState(prev => {
+  setState((prev) => {
     if (prev.past.length === 0) return prev;
 
     const previous = prev.past[prev.past.length - 1];
@@ -827,13 +838,13 @@ function undo() {
     return {
       past: prev.past.slice(0, -1),
       present: previous,
-      future: [prev.present, ...prev.future]
+      future: [prev.present, ...prev.future],
     };
   });
 }
 
 function redo() {
-  setState(prev => {
+  setState((prev) => {
     if (prev.future.length === 0) return prev;
 
     const next = prev.future[0];
@@ -841,7 +852,7 @@ function redo() {
     return {
       past: [...prev.past, prev.present],
       present: next,
-      future: prev.future.slice(1)
+      future: prev.future.slice(1),
     };
   });
 }
@@ -877,8 +888,8 @@ This pattern is useful for text editors, form builders, drawing tools, and confi
 
 Yes. Use two stacks:
 
-* `inputStack`: handles enqueue operations.
-* `outputStack`: handles dequeue operations.
+- `inputStack`: handles enqueue operations.
+- `outputStack`: handles dequeue operations.
 
 When removing an item, transfer elements from the input stack to the output stack only when the output stack is empty.
 
@@ -914,10 +925,7 @@ class QueueUsingStacks {
   }
 
   isEmpty() {
-    return (
-      this.inputStack.length === 0 &&
-      this.outputStack.length === 0
-    );
+    return this.inputStack.length === 0 && this.outputStack.length === 0;
   }
 }
 ```
@@ -960,21 +968,21 @@ In React, keep these stacks in state or a reducer rather than using this class i
 
 A stack and queue visualizer has related state:
 
-* Stack items
-* Queue items
-* Operation history
-* Input values
-* Capacity and validation
+- Stack items
+- Queue items
+- Operation history
+- Input values
+- Capacity and validation
 
 With multiple `useState` calls, related updates can become spread across several handlers.
 
 `useReducer` centralizes state transitions in one reducer function.
 
-```jsx
+```js
 const initialState = {
   stack: [],
   queue: [],
-  logs: []
+  logs: [],
 };
 
 function reducer(state, action) {
@@ -983,7 +991,7 @@ function reducer(state, action) {
       return {
         ...state,
         stack: [...state.stack, action.payload],
-        logs: [...state.logs, `Pushed ${action.payload}`]
+        logs: [...state.logs, `Pushed ${action.payload}`],
       };
 
     case "STACK_POP":
@@ -992,14 +1000,14 @@ function reducer(state, action) {
       return {
         ...state,
         stack: state.stack.slice(0, -1),
-        logs: [...state.logs, "Popped item"]
+        logs: [...state.logs, "Popped item"],
       };
 
     case "QUEUE_ENQUEUE":
       return {
         ...state,
         queue: [...state.queue, action.payload],
-        logs: [...state.logs, `Enqueued ${action.payload}`]
+        logs: [...state.logs, `Enqueued ${action.payload}`],
       };
 
     case "QUEUE_DEQUEUE":
@@ -1008,7 +1016,7 @@ function reducer(state, action) {
       return {
         ...state,
         queue: state.queue.slice(1),
-        logs: [...state.logs, "Dequeued item"]
+        logs: [...state.logs, "Dequeued item"],
       };
 
     default:
@@ -1024,7 +1032,7 @@ function Visualizer() {
       onClick={() =>
         dispatch({
           type: "STACK_PUSH",
-          payload: "New Item"
+          payload: "New Item",
         })
       }
     >
@@ -1052,24 +1060,24 @@ React state should remain the source of truth. CSS handles the animation.
 
 Example:
 
-```jsx
+```js
 function StackView() {
   const [stack, setStack] = useState([
     { id: "1", value: "A" },
-    { id: "2", value: "B" }
+    { id: "2", value: "B" },
   ]);
 
   function pushItem() {
     const item = {
       id: crypto.randomUUID(),
-      value: "New Item"
+      value: "New Item",
     };
 
-    setStack(prev => [...prev, item]);
+    setStack((prev) => [...prev, item]);
   }
 
   function popItem() {
-    setStack(prev => prev.slice(0, -1));
+    setStack((prev) => prev.slice(0, -1));
   }
 
   return (
@@ -1077,7 +1085,7 @@ function StackView() {
       <button onClick={pushItem}>Push</button>
       <button onClick={popItem}>Pop</button>
 
-      {stack.map(item => (
+      {stack.map((item) => (
         <div className="stack-item" key={item.id}>
           {item.value}
         </div>
@@ -1109,11 +1117,11 @@ CSS:
 
 For a production implementation:
 
-* Use CSS transitions or animations for visual effects.
-* Use stable item IDs to track elements.
-* Use `onTransitionEnd` only for visual cleanup, not to decide whether the data operation succeeds.
-* Consider `prefers-reduced-motion` for accessibility.
-* For exit animations, use an animation-presence approach that temporarily retains the removed element visually while keeping the actual stack state correct.
+- Use CSS transitions or animations for visual effects.
+- Use stable item IDs to track elements.
+- Use `onTransitionEnd` only for visual cleanup, not to decide whether the data operation succeeds.
+- Consider `prefers-reduced-motion` for accessibility.
+- For exit animations, use an animation-presence approach that temporarily retains the removed element visually while keeping the actual stack state correct.
 
 **Interview point:** Animation must never be responsible for updating or validating the underlying data structure.
 
@@ -1124,9 +1132,9 @@ Use a **unique, stable ID** for every item.
 Incorrect:
 
 ```javascript
-{stack.map((item, index) => (
-  <div key={index}>{item}</div>
-))}
+{
+  stack.map((item, index) => <div key={index}>{item}</div>);
+}
 ```
 
 Index keys can cause incorrect component reuse when items are inserted, deleted, or reordered.
@@ -1134,9 +1142,9 @@ Index keys can cause incorrect component reuse when items are inserted, deleted,
 Also incorrect:
 
 ```javascript
-{stack.map(item => (
-  <div key={Math.random()}>{item}</div>
-))}
+{
+  stack.map((item) => <div key={Math.random()}>{item}</div>);
+}
 ```
 
 A random key generated during rendering changes on every render, forcing React to recreate elements.
@@ -1146,20 +1154,18 @@ Correct:
 ```javascript
 const newItem = {
   id: crypto.randomUUID(),
-  value: "New Item"
+  value: "New Item",
 };
 
-setStack(prev => [...prev, newItem]);
+setStack((prev) => [...prev, newItem]);
 ```
 
 Render:
 
 ```javascript
-{stack.map(item => (
-  <div key={item.id}>
-    {item.value}
-  </div>
-))}
+{
+  stack.map((item) => <div key={item.id}>{item.value}</div>);
+}
 ```
 
 For API data, use the backend's unique identifier where available.

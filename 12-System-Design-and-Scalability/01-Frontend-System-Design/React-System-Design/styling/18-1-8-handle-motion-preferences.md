@@ -27,7 +27,7 @@ Required for WCAG 2.2 compliance.
 
 For screen reader users:
 
-```jsx
+```js
 #main
 ```
 
@@ -40,4 +40,3 @@ Used by:
 - LinkedIn
 
 ---
-

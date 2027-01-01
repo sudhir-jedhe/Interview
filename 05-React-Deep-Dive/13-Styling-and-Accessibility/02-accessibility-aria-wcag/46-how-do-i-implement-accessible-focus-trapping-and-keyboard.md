@@ -3,10 +3,10 @@ To make hover flyouts fully accessible, they must operate like standard menus fo
 1. **Trigger Semantics:** Use `aria-haspopup="true"` and `aria-expanded`.
 2. **Keyboard Traversal:**
 
-* `ArrowRight`, `Enter`, or `Space` opens the flyout and focuses the first item.
-* `ArrowDown` / `ArrowUp` navigates through submenu items in a loop.
-* `ArrowLeft` or `Escape` closes the flyout and returns focus to the parent trigger icon.
-* `Tab` closes the flyout and advances to the next top-level item.
+- `ArrowRight`, `Enter`, or `Space` opens the flyout and focuses the first item.
+- `ArrowDown` / `ArrowUp` navigates through submenu items in a loop.
+- `ArrowLeft` or `Escape` closes the flyout and returns focus to the parent trigger icon.
+- `Tab` closes the flyout and advances to the next top-level item.
 
 1. **Focus Trapping / Bounds:** Use `focusin`/`focusout` boundary handlers or keyboard intercepts so keyboard users don't get trapped or miss flyouts.
 
@@ -14,7 +14,7 @@ To make hover flyouts fully accessible, they must operate like standard menus fo
 
 ### Accessible Flyout Component (`components/AccessibleFlyoutItem.tsx`)
 
-```tsx
+```js
 import React, { useState, useRef, useEffect, useId } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { AppRouteRecord } from '../types/routes';
@@ -281,6 +281,6 @@ export const AccessibleFlyoutItem: React.FC<AccessibleFlyoutItemProps> = ({ rout
 
 ### Key Accessibility Attributes Used
 
-* **`role="menu"` & `role="menuitem"`:** Explicitly declares the popup as an interactive application menu rather than a standard unordered list.
-* **`tabIndex={isFocused ? 0 : -1}` (Roving Tabindex):** Keeps only the currently selected flyout item focusable via keyboard, preventing tab clutter.
-* **`aria-expanded` & `aria-haspopup="menu"`:** Informs screen reader users whether an interactive menu is attached and if it is currently expanded.
+- **`role="menu"` & `role="menuitem"`:** Explicitly declares the popup as an interactive application menu rather than a standard unordered list.
+- **`tabIndex={isFocused ? 0 : -1}` (Roving Tabindex):** Keeps only the currently selected flyout item focusable via keyboard, preventing tab clutter.
+- **`aria-expanded` & `aria-haspopup="menu"`:** Informs screen reader users whether an interactive menu is attached and if it is currently expanded.

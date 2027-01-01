@@ -2,12 +2,8 @@
 
 If users can sort a column:
 
-```jsx
-<th
-  aria-sort="ascending"
->
-  Name
-</th>
+```js
+<th aria-sort="ascending">Name</th>
 ```
 
 Possible values:
@@ -16,14 +12,10 @@ aria-sort="ascending"aria-sort="descending"aria-sort="none"![Visualization](../.
 
 Example:
 
-```jsx
-<th
-  scope="col"
-  aria-sort="ascending"
->
+```js
+<th scope="col" aria-sort="ascending">
   Employee Name
 </th>
 ```
 
-***
-
+---

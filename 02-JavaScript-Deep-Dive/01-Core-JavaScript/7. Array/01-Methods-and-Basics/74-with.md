@@ -5,14 +5,13 @@ JavaScript’s `Array.prototype.with(index, value)` (introduced in ES2023) provi
 `array.with(index, value)` returns a shallow copy of the array with the element at `index` replaced by `value`. The original array remains completely unchanged.
 
 ```javascript
-const statuses = ['draft', 'review', 'published'];
+const statuses = ["draft", "review", "published"];
 
 // Replace element at index 1 immutably
-const updated = statuses.with(1, 'approved');
+const updated = statuses.with(1, "approved");
 
-console.log(updated);  // ['draft', 'approved', 'published']
+console.log(updated); // ['draft', 'approved', 'published']
 console.log(statuses); // ['draft', 'review', 'published'] (untouched)
-
 ```
 
 ---
@@ -22,13 +21,12 @@ console.log(statuses); // ['draft', 'review', 'published'] (untouched)
 Like `Array.prototype.at()`, `with()` supports negative indices to count backward from the end of the array (`-1` is the last element):
 
 ```javascript
-const steps = ['Cart', 'Shipping', 'Payment', 'Pending'];
+const steps = ["Cart", "Shipping", "Payment", "Pending"];
 
 // Update the last element without calculating steps.length - 1
-const completed = steps.with(-1, 'Confirmed');
+const completed = steps.with(-1, "Confirmed");
 
 console.log(completed); // ['Cart', 'Shipping', 'Payment', 'Confirmed']
-
 ```
 
 ---
@@ -38,9 +36,9 @@ console.log(completed); // ['Cart', 'Shipping', 'Payment', 'Confirmed']
 Previously, updating a single item by index without mutation required verbose cloning, slicing, or mapping over every element:
 
 ```javascript
-const items = ['A', 'B', 'C', 'D'];
+const items = ["A", "B", "C", "D"];
 const targetIndex = 2;
-const newValue = 'X';
+const newValue = "X";
 
 // ❌ Old Approach 1: Shallow copy + mutation
 const copy = [...items];
@@ -58,7 +56,6 @@ const mapped = items.map((item, i) => (i === targetIndex ? newValue : item));
 
 // ✅ Modern Approach: Direct, readable, single-step
 const clean = items.with(targetIndex, newValue);
-
 ```
 
 ---
@@ -69,8 +66,8 @@ Because `with()` performs a **shallow copy**, you can combine it with object spr
 
 ```javascript
 const todos = [
-  { id: 1, text: 'Write tests', done: false },
-  { id: 2, text: 'Ship release', done: false },
+  { id: 1, text: "Write tests", done: false },
+  { id: 2, text: "Ship release", done: false },
 ];
 
 function toggleTodo(list, index) {
@@ -82,7 +79,6 @@ function toggleTodo(list, index) {
 
 const nextTodos = toggleTodo(todos, 0);
 // [{ id: 1, text: 'Write tests', done: true }, { id: 2, text: 'Ship release', done: false }]
-
 ```
 
 **Chaining with other ES2023 non-mutating methods:**
@@ -92,19 +88,16 @@ const nextTodos = toggleTodo(todos, 0);
 const leaderboard = [120, 450, 310];
 
 // Update score at index 0, then sort descending without mutating original
-const updatedRankings = leaderboard
-  .with(0, 500)
-  .toSorted((a, b) => b - a); // [500, 450, 310]
-
+const updatedRankings = leaderboard.with(0, 500).toSorted((a, b) => b - a); // [500, 450, 310]
 ```
 
 ---
 
 ### 5. Key Edge Cases & Rules
 
-* **Out-of-bounds indices throw a `RangeError`:** Unlike bracket assignment (`arr[99] = 'x'`, which creates sparse arrays), `arr.with(99, 'x')` throws a `RangeError: Invalid index` if `index >= array.length` or `index < -array.length`.
-* **Sparse arrays become dense:** If the source array has empty slots (`[1, , 3]`), `.with()` fills unvisited empty slots with `undefined` in the returned array (`[1, undefined, 'x']`).
-* **TypeScript support:** Built into TypeScript 5.2+ when `"lib": ["ES2023"]` or `"ESNext"` is enabled in `tsconfig.json`.
+- **Out-of-bounds indices throw a `RangeError`:** Unlike bracket assignment (`arr[99] = 'x'`, which creates sparse arrays), `arr.with(99, 'x')` throws a `RangeError: Invalid index` if `index >= array.length` or `index < -array.length`.
+- **Sparse arrays become dense:** If the source array has empty slots (`[1, , 3]`), `.with()` fills unvisited empty slots with `undefined` in the returned array (`[1, undefined, 'x']`).
+- **TypeScript support:** Built into TypeScript 5.2+ when `"lib": ["ES2023"]` or `"ESNext"` is enabled in `tsconfig.json`.
 
 # **JavaScript **`Array.prototype.with()`** – Senior Interview Explanation**
 
@@ -128,11 +121,11 @@ console.log(numbers);
 
 **Key points:**
 
-* Returns a new array.
-* Does not modify the original array.
-* Replaces exactly one element.
-* Performs a shallow copy.
-* Supports negative indexing.
+- Returns a new array.
+- Does not modify the original array.
+- Replaces exactly one element.
+- Performs a shallow copy.
+- Supports negative indexing.
 
 ## **2. How does negative indexing work?**
 
@@ -154,9 +147,7 @@ console.log(arr.with(-4, 100));
 Equivalent index calculation:
 
 ```javascript
-const actualIndex = index < 0
-    ? arr.length + index
-    : index;
+const actualIndex = index < 0 ? arr.length + index : index;
 ```
 
 ## **3. Alternative approaches before **`with()`
@@ -167,11 +158,11 @@ There are several ways to replace an element immutably.
 
 ```javascript
 function updateArray(arr, index, value) {
-    const result = [...arr];
+  const result = [...arr];
 
-    result[index] = value;
+  result[index] = value;
 
-    return result;
+  return result;
 }
 ```
 
@@ -179,11 +170,7 @@ function updateArray(arr, index, value) {
 
 ```javascript
 function updateArray(arr, index, value) {
-    return [
-        ...arr.slice(0, index),
-        value,
-        ...arr.slice(index + 1)
-    ];
+  return [...arr.slice(0, index), value, ...arr.slice(index + 1)];
 }
 ```
 
@@ -191,9 +178,7 @@ function updateArray(arr, index, value) {
 
 ```javascript
 function updateArray(arr, index, value) {
-    return arr.map((item, i) =>
-        i === index ? value : item
-    );
+  return arr.map((item, i) => (i === index ? value : item));
 }
 ```
 
@@ -201,7 +186,7 @@ function updateArray(arr, index, value) {
 
 ```javascript
 function updateArray(arr, index, value) {
-    return arr.with(index, value);
+  return arr.with(index, value);
 }
 ```
 
@@ -220,9 +205,9 @@ Suppose we have a list of tasks:
 
 ```javascript
 const todos = [
-    { id: 1, text: 'Learn React', completed: false },
-    { id: 2, text: 'Learn JavaScript', completed: false },
-    { id: 3, text: 'Practice interviews', completed: false }
+  { id: 1, text: "Learn React", completed: false },
+  { id: 2, text: "Learn JavaScript", completed: false },
+  { id: 3, text: "Practice interviews", completed: false },
 ];
 ```
 
@@ -230,49 +215,47 @@ We want to update the second task.
 
 ```javascript
 function updateTodo(todos, index) {
-    return todos.with(index, {
-        ...todos[index],
-        completed: true
-    });
+  return todos.with(index, {
+    ...todos[index],
+    completed: true,
+  });
 }
 ```
 
 React implementation:
 
-```jsx
-import { useState } from 'react';
+```js
+import { useState } from "react";
 
 function TodoList() {
-    const [todos, setTodos] = useState([
-        { id: 1, text: 'Learn React', completed: false },
-        { id: 2, text: 'Learn JavaScript', completed: false },
-        { id: 3, text: 'Practice interviews', completed: false }
-    ]);
+  const [todos, setTodos] = useState([
+    { id: 1, text: "Learn React", completed: false },
+    { id: 2, text: "Learn JavaScript", completed: false },
+    { id: 3, text: "Practice interviews", completed: false },
+  ]);
 
-    const toggleTodo = (index) => {
-        setTodos(previous =>
-            previous.with(index, {
-                ...previous[index],
-                completed: !previous[index].completed
-            })
-        );
-    };
-
-    return (
-        <div>
-            {todos.map((todo, index) => (
-                <div key={todo.id}>
-                    <span>
-                        {todo.text} - {todo.completed ? 'Done' : 'Pending'}
-                    </span>
-
-                    <button onClick={() => toggleTodo(index)}>
-                        Toggle
-                    </button>
-                </div>
-            ))}
-        </div>
+  const toggleTodo = (index) => {
+    setTodos((previous) =>
+      previous.with(index, {
+        ...previous[index],
+        completed: !previous[index].completed,
+      }),
     );
+  };
+
+  return (
+    <div>
+      {todos.map((todo, index) => (
+        <div key={todo.id}>
+          <span>
+            {todo.text} - {todo.completed ? "Done" : "Pending"}
+          </span>
+
+          <button onClick={() => toggleTodo(index)}>Toggle</button>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export default TodoList;
@@ -324,13 +307,13 @@ The returned array is dense: existing holes become explicit `undefined` values.
 
 ```javascript
 const users = [
-    { id: 1, name: 'Alice' },
-    { id: 2, name: 'Bob' }
+  { id: 1, name: "Alice" },
+  { id: 2, name: "Bob" },
 ];
 
 const updated = users.with(0, {
-    ...users[0],
-    name: 'John'
+  ...users[0],
+  name: "John",
 });
 
 console.log(users[0].name);
@@ -374,12 +357,12 @@ const reversed = numbers.toReversed();
 const replaced = numbers.with(0, 100);
 const removed = numbers.toSpliced(1, 1);
 
-console.log(sorted);   // [10, 20, 30]
+console.log(sorted); // [10, 20, 30]
 console.log(reversed); // [20, 10, 30]
 console.log(replaced); // [100, 10, 20]
-console.log(removed);  // [30, 20]
+console.log(removed); // [30, 20]
 
-console.log(numbers);  // [30, 10, 20]
+console.log(numbers); // [30, 10, 20]
 ```
 
 ## **7. Implement your own **`with()`** method**
@@ -388,29 +371,29 @@ A useful interview exercise is implementing the same behavior without using the 
 
 ```javascript
 function customWith(arr, index, value) {
-    const length = arr.length;
+  const length = arr.length;
 
-    let actualIndex = Number(index);
+  let actualIndex = Number(index);
 
-    if (Number.isNaN(actualIndex)) {
-        actualIndex = 0;
-    } else {
-        actualIndex = Math.trunc(actualIndex);
-    }
+  if (Number.isNaN(actualIndex)) {
+    actualIndex = 0;
+  } else {
+    actualIndex = Math.trunc(actualIndex);
+  }
 
-    if (actualIndex < 0) {
-        actualIndex += length;
-    }
+  if (actualIndex < 0) {
+    actualIndex += length;
+  }
 
-    if (actualIndex < 0 || actualIndex >= length) {
-        throw new RangeError('Invalid index');
-    }
+  if (actualIndex < 0 || actualIndex >= length) {
+    throw new RangeError("Invalid index");
+  }
 
-    const result = Array.from(arr);
+  const result = Array.from(arr);
 
-    result[actualIndex] = value;
+  result[actualIndex] = value;
 
-    return result;
+  return result;
 }
 ```
 
@@ -454,9 +437,7 @@ The array is copied, but unchanged objects retain their original references.
 No. It replaces one element. For multiple replacements, chain calls or create a new array using `map()`.
 
 ```javascript
-const result = [10, 20, 30, 40]
-    .with(0, 100)
-    .with(2, 300);
+const result = [10, 20, 30, 40].with(0, 100).with(2, 300);
 
 console.log(result);
 // [100, 20, 300, 40]

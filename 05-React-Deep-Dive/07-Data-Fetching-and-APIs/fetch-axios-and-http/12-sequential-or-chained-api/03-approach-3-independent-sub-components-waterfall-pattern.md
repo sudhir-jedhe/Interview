@@ -2,7 +2,7 @@
 
 If each step in the chain renders its own sub-view, you can split the queries across individual child components. Each child component only mounts (or fetches) when its parent passes down the required ID.
 
-```tsx
+```js
 function ParentUser({ userId }: { userId: string }) {
   const { data: user } = useFetchUser(userId);
 

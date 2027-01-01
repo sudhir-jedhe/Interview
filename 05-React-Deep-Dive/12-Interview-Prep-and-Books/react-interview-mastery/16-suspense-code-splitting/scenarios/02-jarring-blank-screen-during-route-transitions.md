@@ -4,7 +4,7 @@ Your app is a single-page app with lazily-loaded routes. Users report that click
 
 **Approach:** The blank screen is the Suspense fallback rendering `null` or an under-designed fallback, and possibly a boundary placed too high (wrapping the whole app, wiping out the still-valid old page instead of transitioning gracefully). Two fixes: give the fallback real skeleton UI instead of a blank/spinner-only state, and consider `useTransition` (React 18) to keep the old route visible while the new one loads instead of unmounting immediately.
 
-```jsx
+```js
 const Settings = React.lazy(() => import("./routes/Settings"));
 
 function AppRoutes() {

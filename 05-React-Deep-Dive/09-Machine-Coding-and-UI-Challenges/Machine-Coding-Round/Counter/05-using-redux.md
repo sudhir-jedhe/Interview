@@ -5,23 +5,29 @@ Here is the complete, production-ready React **Counter Application** built using
 This file defines the action types, action creators, reducer with a `switch` statement, and configures the Redux store using `legacy_createStore`.
 
 ```javascript
-import { legacy_createStore as createStore } from 'redux';
+import { legacy_createStore as createStore } from "redux";
 
 // 1. Action Types
 const TYPES = {
-  INCREMENT: 'INCREMENT',
-  DECREMENT: 'DECREMENT',
-  RESET: 'RESET',
-  INCREMENT_BY: 'INCREMENT_BY',
-  DECREMENT_BY: 'DECREMENT_BY',
+  INCREMENT: "INCREMENT",
+  DECREMENT: "DECREMENT",
+  RESET: "RESET",
+  INCREMENT_BY: "INCREMENT_BY",
+  DECREMENT_BY: "DECREMENT_BY",
 };
 
 // 2. Action Creators
 export const increment = () => ({ type: TYPES.INCREMENT });
 export const decrement = () => ({ type: TYPES.DECREMENT });
 export const reset = () => ({ type: TYPES.RESET });
-export const incrementByAmount = (amount) => ({ type: TYPES.INCREMENT_BY, payload: amount });
-export const decrementByAmount = (amount) => ({ type: TYPES.DECREMENT_BY, payload: amount });
+export const incrementByAmount = (amount) => ({
+  type: TYPES.INCREMENT_BY,
+  payload: amount,
+});
+export const decrementByAmount = (amount) => ({
+  type: TYPES.DECREMENT_BY,
+  payload: amount,
+});
 
 // 3. Initial State
 const initialState = { count: 0 };
@@ -46,16 +52,15 @@ function counterReducer(state = initialState, action) {
 
 // 5. Create Store
 export const store = createStore(counterReducer);
-
 ```
 
 ---
 
 ### 2. Counter Component (`CounterAppOldRedux.jsx`)
 
-```jsx
-import React, { useState } from 'react';
-import { Provider, useSelector, useDispatch } from 'react-redux';
+```js
+import React, { useState } from "react";
+import { Provider, useSelector, useDispatch } from "react-redux";
 import {
   store,
   increment,
@@ -63,7 +68,7 @@ import {
   reset,
   incrementByAmount,
   decrementByAmount,
-} from './counterStore';
+} from "./counterStore";
 
 function Counter() {
   const count = useSelector((state) => state.count);
@@ -77,8 +82,12 @@ function Counter() {
 
   return (
     <div className="max-w-md mx-auto mt-16 p-8 bg-white rounded-2xl shadow-xl border border-gray-100 font-sans text-center">
-      <h1 className="text-2xl font-bold text-gray-800 mb-2">Counter (Old Redux)</h1>
-      <p className="text-xs text-gray-400 mb-6">Built using classic createStore and switch reducers.</p>
+      <h1 className="text-2xl font-bold text-gray-800 mb-2">
+        Counter (Old Redux)
+      </h1>
+      <p className="text-xs text-gray-400 mb-6">
+        Built using classic createStore and switch reducers.
+      </p>
 
       {/* Display Counter Value */}
       <div className="text-6xl font-extrabold text-blue-600 mb-8 tracking-tight">
@@ -116,7 +125,9 @@ function Counter() {
       {/* Custom Value Controls */}
       <div className="space-y-3">
         <div className="flex items-center justify-center gap-2">
-          <span className="text-xs text-gray-500 font-medium">Custom Value:</span>
+          <span className="text-xs text-gray-500 font-medium">
+            Custom Value:
+          </span>
           <input
             type="number"
             value={customValue}
@@ -152,5 +163,4 @@ export default function CounterAppOldRedux() {
     </Provider>
   );
 }
-
 ```

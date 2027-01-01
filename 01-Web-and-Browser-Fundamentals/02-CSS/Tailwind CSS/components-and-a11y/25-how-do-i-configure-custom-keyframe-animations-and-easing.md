@@ -15,11 +15,15 @@ In your main CSS file (`globals.css` / `index.css`), configure smooth cubic-bezi
   --ease-in-smooth: cubic-bezier(0.7, 0, 0.84, 0);
 
   /* 2. Registered Animation Tokens */
-  --animate-dialog-overlay-in: dialog-overlay-in 200ms var(--ease-out-smooth) forwards;
-  --animate-dialog-overlay-out: dialog-overlay-out 150ms var(--ease-in-smooth) forwards;
+  --animate-dialog-overlay-in: dialog-overlay-in 200ms var(--ease-out-smooth)
+    forwards;
+  --animate-dialog-overlay-out: dialog-overlay-out 150ms var(--ease-in-smooth)
+    forwards;
 
-  --animate-dialog-content-in: dialog-content-in 250ms var(--ease-out-smooth) forwards;
-  --animate-dialog-content-out: dialog-content-out 150ms var(--ease-in-smooth) forwards;
+  --animate-dialog-content-in: dialog-content-in 250ms var(--ease-out-smooth)
+    forwards;
+  --animate-dialog-content-out: dialog-content-out 150ms var(--ease-in-smooth)
+    forwards;
 
   --animate-dropdown-in: dropdown-in 180ms var(--ease-out-smooth) forwards;
   --animate-dropdown-out: dropdown-out 120ms var(--ease-in-smooth) forwards;
@@ -27,13 +31,21 @@ In your main CSS file (`globals.css` / `index.css`), configure smooth cubic-bezi
 
 /* 3. Define Standard CSS Keyframes */
 @keyframes dialog-overlay-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes dialog-overlay-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes dialog-content-in {
@@ -79,7 +91,6 @@ In your main CSS file (`globals.css` / `index.css`), configure smooth cubic-bezi
     transform: scale(0.95) translateY(-4px);
   }
 }
-
 ```
 
 ---
@@ -90,7 +101,7 @@ Tailwind automatically turns `--animate-*` tokens into `animate-*` utilities. Ma
 
 #### Animated Dialog Component
 
-```tsx
+```js
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cn } from "@/lib/utils";
@@ -143,7 +154,7 @@ DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 ### Step 3: Animated Dropdown Menu
 
-```tsx
+```js
 import * as React from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { cn } from "@/lib/utils";
@@ -174,6 +185,6 @@ DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
 
 ### Key Advantages of this Approach
 
-* **CSS-First Architecture:** No plugins (like `tailwindcss-animate`) or JavaScript configurations needed.
-* **GPU-Accelerated:** Using `transform` and `opacity` inside keyframes avoids layout thrashing and repaints.
-* **Precise Exit Transitions:** Radix delays unmounting child elements until `data-[state=closed]` keyframe animations finish playing.
+- **CSS-First Architecture:** No plugins (like `tailwindcss-animate`) or JavaScript configurations needed.
+- **GPU-Accelerated:** Using `transform` and `opacity` inside keyframes avoids layout thrashing and repaints.
+- **Precise Exit Transitions:** Radix delays unmounting child elements until `data-[state=closed]` keyframe animations finish playing.

@@ -1,6 +1,6 @@
 # How Many Times Does This Log "render"?
 
-```jsx
+```js
 function App() {
   const [a, setA] = useState(0);
   const [b, setB] = useState(0);
@@ -13,7 +13,11 @@ function App() {
     }, 0);
   }
 
-  return <button onClick={handleClick}>{a}-{b}</button>;
+  return (
+    <button onClick={handleClick}>
+      {a}-{b}
+    </button>
+  );
 }
 // React 18, createRoot. Click once.
 ```

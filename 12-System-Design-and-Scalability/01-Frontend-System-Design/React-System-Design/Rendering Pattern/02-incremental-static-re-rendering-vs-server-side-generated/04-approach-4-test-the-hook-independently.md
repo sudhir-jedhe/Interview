@@ -1,6 +1,6 @@
 ## Approach 4: Test the Hook Independently
 
-```jsx
+```js
 import { renderHook } from "@testing-library/react";
 
 const { result } = renderHook(() => useAuth(), {
@@ -46,7 +46,7 @@ When context value changes, all consumers re-render — even if they don’t use
 
 Example:
 
-```jsx
+```js
 value = { user, theme, cart };
 ```
 
@@ -60,13 +60,13 @@ Bad for performance.
 
 Instead of one big context:
 
-```jsx
+```js
 <AppContext>
 ```
 
 Split by concern:
 
-```jsx
+```js
 <AuthContext>
 <ThemeContext>
 <CartContext>
@@ -87,7 +87,7 @@ Instead of one context with `{ state, setState }`:
 
 Split it:
 
-```jsx
+```js
 <AuthStateContext>
 <AuthDispatchContext>
 ```
@@ -105,7 +105,7 @@ Facebook Recoil and Zustand use similar principles.
 
 ## Optimization 3: Memoize Provider Value
 
-```jsx
+```js
 const value = useMemo(
   () => ({
     user,
@@ -126,7 +126,7 @@ Critical optimization.
 
 ## Optimization 4: Wrap Consumers With React.memo
 
-```jsx
+```js
 const UserBadge = React.memo(function UserBadge({ user }) {
   return <span>{user.name}</span>;
 });
@@ -142,7 +142,7 @@ Works well with split contexts.
 
 Use libraries with selector-based subscriptions:
 
-```jsx
+```js
 const user = useAuthStore((state) => state.user);
 ```
 
@@ -178,7 +178,7 @@ They provide selective subscriptions.
 
 Don't mount providers unnecessarily:
 
-```jsx
+```js
 {
   needsPayment && (
     <PaymentProvider>
@@ -196,7 +196,7 @@ Reduces global state cost.
 
 Instead of:
 
-```jsx
+```js
 <A>
   <B>
     <C>
@@ -212,7 +212,7 @@ Combine using `Providers` component to reduce cognitive cost.
 
 Modern React proposes:
 
-```jsx
+```js
 const user = useContextSelector(AuthContext, (ctx) => ctx.user);
 ```
 
@@ -230,7 +230,7 @@ Third-party libraries:
 
 Reduces perceived loading time.
 
-```jsx
+```js
 async function login() {
   await ...;
   fetchDashboard();
@@ -385,7 +385,7 @@ Best all-round modern global state library.
 
 ### Context Provider
 
-```jsx
+```js
 const AuthContext = createContext();
 
 function AuthProvider({ children }) {
@@ -401,7 +401,7 @@ function AuthProvider({ children }) {
 
 ### Redux Toolkit
 
-```jsx
+```js
 const authSlice = createSlice({
   name: "auth",
   initialState: { user: null },
@@ -415,7 +415,7 @@ const authSlice = createSlice({
 
 ### Zustand
 
-```jsx
+```js
 const useAuthStore = create((set) => ({
   user: null,
   setUser: (u) => set({ user: u }),

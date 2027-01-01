@@ -8,7 +8,7 @@ An **Async Fetcher with Error Handling** is a common JavaScript/React interview 
 ✅ Request Cancellation  
 ✅ Generic Reusability
 
-***
+---
 
 # Basic Async Fetcher
 
@@ -18,9 +18,7 @@ async function fetchData(url) {
     const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error(
-        `HTTP Error: ${response.status}`
-      );
+      throw new Error(`HTTP Error: ${response.status}`);
     }
 
     const data = await response.json();
@@ -39,9 +37,7 @@ async function fetchData(url) {
 ```javascript
 async function getUsers() {
   try {
-    const users = await fetchData(
-      "https://jsonplaceholder.typicode.com/users"
-    );
+    const users = await fetchData("https://jsonplaceholder.typicode.com/users");
 
     console.log(users);
   } catch (error) {
@@ -50,7 +46,7 @@ async function getUsers() {
 }
 ```
 
-***
+---
 
 # Generic Fetch Wrapper
 
@@ -64,24 +60,16 @@ class ApiError extends Error {
   }
 }
 
-async function fetcher(
-  url,
-  options = {}
-) {
+async function fetcher(url, options = {}) {
   try {
-    const response = await fetch(
-      url,
-      options
-    );
+    const response = await fetch(url, options);
 
-    const data =
-      await response.json();
+    const data = await response.json();
 
     if (!response.ok) {
       throw new ApiError(
         response.status,
-        data.message ||
-          "Something went wrong"
+        data.message || "Something went wrong",
       );
     }
 
@@ -94,15 +82,13 @@ async function fetcher(
 }
 ```
 
-***
+---
 
 # Usage
 
 ```javascript
 try {
-  const users = await fetcher(
-    "/api/users"
-  );
+  const users = await fetcher("/api/users");
 
   console.log(users);
 } catch (error) {
@@ -110,26 +96,19 @@ try {
 }
 ```
 
-***
+---
 
 # Retry Logic
 
 Very common interview follow-up.
 
 ```javascript
-async function fetchWithRetry(
-  url,
-  retries = 3
-) {
+async function fetchWithRetry(url, retries = 3) {
   try {
-    const response = await fetch(
-      url
-    );
+    const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error(
-        "Network Error"
-      );
+      throw new Error("Network Error");
     }
 
     return response.json();
@@ -138,14 +117,9 @@ async function fetchWithRetry(
       throw error;
     }
 
-    console.log(
-      `Retrying... Remaining:${retries}`
-    );
+    console.log(`Retrying... Remaining:${retries}`);
 
-    return fetchWithRetry(
-      url,
-      retries - 1
-    );
+    return fetchWithRetry(url, retries - 1);
   }
 }
 ```
@@ -153,14 +127,10 @@ async function fetchWithRetry(
 ### Usage
 
 ```javascript
-const data =
-  await fetchWithRetry(
-    "/api/users",
-    3
-  );
+const data = await fetchWithRetry("/api/users", 3);
 ```
 
-***
+---
 
 # Exponential Backoff Retry
 
@@ -168,25 +138,15 @@ Production systems commonly use this.
 
 ```javascript
 function sleep(ms) {
-  return new Promise((resolve) =>
-    setTimeout(resolve, ms)
-  );
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchWithBackoff(
-  url,
-  retries = 3,
-  delay = 1000
-) {
+async function fetchWithBackoff(url, retries = 3, delay = 1000) {
   try {
-    const response = await fetch(
-      url
-    );
+    const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error(
-        "Request Failed"
-      );
+      throw new Error("Request Failed");
     }
 
     return response.json();
@@ -197,51 +157,36 @@ async function fetchWithBackoff(
 
     await sleep(delay);
 
-    return fetchWithBackoff(
-      url,
-      retries - 1,
-      delay * 2
-    );
+    return fetchWithBackoff(url, retries - 1, delay * 2);
   }
 }
 ```
 
-***
+---
 
 # Request Timeout
 
 Many APIs should fail after a configurable timeout.
 
 ```javascript
-async function fetchWithTimeout(
-  url,
-  timeout = 5000
-) {
-  const controller =
-    new AbortController();
+async function fetchWithTimeout(url, timeout = 5000) {
+  const controller = new AbortController();
 
   const timer = setTimeout(() => {
     controller.abort();
   }, timeout);
 
   try {
-    const response = await fetch(
-      url,
-      {
-        signal: controller.signal,
-      }
-    );
+    const response = await fetch(url, {
+      signal: controller.signal,
+    });
 
     clearTimeout(timer);
 
     return response.json();
   } catch (error) {
-    if (
-      error.name === "AbortError"
-    ) {
-      throw new Error(
-        "Request Timeout"
-      );
+    if (error.name === "AbortError") {
+      throw new Error("Request Timeout");
     }
 
     throw error;
@@ -249,15 +194,14 @@ async function fetchWithTimeout(
 }
 ```
 
-***
+---
 
 # Request Cancellation
 
 Important in React search/autocomplete scenarios.
 
 ```javascript
-const controller =
-  new AbortController();
+const controller = new AbortController();
 
 fetch("/api/users", {
   signal: controller.signal,
@@ -267,66 +211,48 @@ fetch("/api/users", {
 controller.abort();
 ```
 
-***
+---
 
 # Production-Ready Fetch Utility
 
 Combines:
 
-* Retry
-* Timeout
-* Error Handling
-* AbortController
+- Retry
+- Timeout
+- Error Handling
+- AbortController
 
 ```javascript
 async function apiFetch(
   url,
-  {
-    method = "GET",
-    headers = {},
-    body,
-    timeout = 5000,
-    retries = 2,
-  } = {}
+  { method = "GET", headers = {}, body, timeout = 5000, retries = 2 } = {},
 ) {
-  const controller =
-    new AbortController();
+  const controller = new AbortController();
 
   const timer = setTimeout(() => {
     controller.abort();
   }, timeout);
 
   try {
-    const response = await fetch(
-      url,
-      {
-        method,
-        headers: {
-          "Content-Type":
-            "application/json",
-          ...headers,
-        },
-        body: body
-          ? JSON.stringify(body)
-          : undefined,
-        signal: controller.signal,
-      }
-    );
+    const response = await fetch(url, {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        ...headers,
+      },
+      body: body ? JSON.stringify(body) : undefined,
+      signal: controller.signal,
+    });
 
     clearTimeout(timer);
 
     if (!response.ok) {
-      throw new Error(
-        `HTTP ${response.status}`
-      );
+      throw new Error(`HTTP ${response.status}`);
     }
 
     return await response.json();
   } catch (error) {
-    if (
-      retries > 0 &&
-      error.name !== "AbortError"
-    ) {
+    if (retries > 0 && error.name !== "AbortError") {
       return apiFetch(url, {
         method,
         headers,
@@ -341,16 +267,12 @@ async function apiFetch(
 }
 ```
 
-***
+---
 
 # React Hook Integration
 
-```tsx
-const {
-  data,
-  loading,
-  error,
-} = useFetch("/api/users");
+```js
+const { data, loading, error } = useFetch("/api/users");
 ```
 
 Internally:
@@ -367,7 +289,7 @@ Retry / Timeout
 Response
 ```
 
-***
+---
 
 # Senior Frontend Interview Discussion Points
 
@@ -375,36 +297,36 @@ When designing an async fetcher, mention:
 
 ### Reliability
 
-* Retry mechanism
-* Exponential backoff
-* Timeout handling
-* Request cancellation
+- Retry mechanism
+- Exponential backoff
+- Timeout handling
+- Request cancellation
 
 ### Performance
 
-* Response caching
-* LRU cache
-* Request deduplication
+- Response caching
+- LRU cache
+- Request deduplication
 
 ### UX
 
-* Loading state
-* Skeleton loaders
-* Empty state
-* Error fallback UI
+- Loading state
+- Skeleton loaders
+- Empty state
+- Error fallback UI
 
 ### Security
 
-* Auth token injection
-* CSRF protection
-* Refresh token handling
+- Auth token injection
+- CSRF protection
+- Refresh token handling
 
 ### Scalability
 
-* Centralised API client
-* Axios interceptors / Fetch wrapper
-* React Query / TanStack Query
-* SWR (Stale-While-Revalidate)
+- Centralised API client
+- Axios interceptors / Fetch wrapper
+- React Query / TanStack Query
+- SWR (Stale-While-Revalidate)
 
 ### Architecture
 

@@ -151,7 +151,7 @@ console.log(generateBreadcrumbs("/products/electronics/mobile/iphone-15"));
 
 # React Component
 
-```jsx
+```js
 function Breadcrumbs({ path }) {
   const items =
     generateBreadcrumbs(path);
@@ -293,7 +293,7 @@ Space: O(n)
 
 This parent-chain variant is very common in React/Frontend Lead interviews because it tests HashMap usage, tree traversal, and hierarchy reconstruction.
 
-/********\*\*\*\*********/
+/**\*\*\*\***\*\*\*\***\*\*\*\***/
 
 Yes. In a React application, a better approach is to generate breadcrumbs directly from the **route configuration** instead of parsing the URL string manually.
 
@@ -311,7 +311,7 @@ This is the approach used in large applications because it supports:
 
 ## Route Config
 
-```tsx
+```js
 export const routes = [
   {
     path: "/",
@@ -340,7 +340,7 @@ export const routes = [
 
 ## Generate Breadcrumbs
 
-```tsx
+```js
 import { matchPath } from "react-router-dom";
 
 function getBreadcrumbs(pathname) {
@@ -378,7 +378,7 @@ This is what I would use in a production React application.
 
 ## Route Definition
 
-```tsx
+```js
 const routes = [
   {
     path: "/",
@@ -426,7 +426,7 @@ const routes = [
 
 ## Breadcrumb Component
 
-```tsx
+```js
 import { useMatches } from "react-router-dom";
 
 function Breadcrumbs() {
@@ -481,7 +481,7 @@ Home > Products > iPhone 15
 
 ---
 
-```tsx
+```js
 {
   path: "products/:id",
 
@@ -602,20 +602,16 @@ function formatLabel(segment) {
   try {
     return decodeURIComponent(segment)
       .replace(/[-_]+/g, " ")
-      .replace(/\b\w/g, char => char.toUpperCase());
+      .replace(/\b\w/g, (char) => char.toUpperCase());
   } catch {
     return segment;
   }
 }
 
 function generateBreadcrumbs(pathname) {
-  const segments = pathname
-    .split("/")
-    .filter(Boolean);
+  const segments = pathname.split("/").filter(Boolean);
 
-  const breadcrumbs = [
-    { label: "Home", url: "/" }
-  ];
+  const breadcrumbs = [{ label: "Home", url: "/" }];
 
   let currentPath = "";
 
@@ -624,10 +620,7 @@ function generateBreadcrumbs(pathname) {
 
     breadcrumbs.push({
       label: formatLabel(segment),
-      url:
-        index === segments.length - 1
-          ? null
-          : currentPath
+      url: index === segments.length - 1 ? null : currentPath,
     });
   });
 
@@ -647,8 +640,8 @@ matchPath(
     path: route.path,
     end: false,
   },
-  pathname
-)
+  pathname,
+);
 ```
 
 There are two problems:
@@ -669,38 +662,35 @@ React Router's `useMatches()` is particularly useful when using a data router su
 ## **Step 1: Define nested routes**
 
 ```javascript
-import {
-  createBrowserRouter,
-  Outlet
-} from "react-router-dom";
+import { createBrowserRouter, Outlet } from "react-router-dom";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <RootLayout />,
     handle: {
-      crumb: () => "Home"
+      crumb: () => "Home",
     },
     children: [
       {
         path: "products",
         element: <ProductsLayout />,
         handle: {
-          crumb: () => "Products"
+          crumb: () => "Products",
         },
         children: [
           {
             path: "electronics",
             element: <ElectronicsLayout />,
             handle: {
-              crumb: () => "Electronics"
+              crumb: () => "Electronics",
             },
             children: [
               {
                 path: "mobile",
                 element: <MobileLayout />,
                 handle: {
-                  crumb: () => "Mobile"
+                  crumb: () => "Mobile",
                 },
                 children: [
                   {
@@ -708,30 +698,29 @@ const router = createBrowserRouter([
                     element: <ProductDetails />,
                     loader: async ({ params }) => {
                       const response = await fetch(
-                        `/api/products/${params.id}`
+                        `/api/products/${params.id}`,
                       );
 
                       if (!response.ok) {
-                        throw new Response(
-                          "Product not found",
-                          { status: 404 }
-                        );
+                        throw new Response("Product not found", {
+                          status: 404,
+                        });
                       }
 
                       return response.json();
                     },
                     handle: {
-                      crumb: data => data.name
-                    }
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  }
+                      crumb: (data) => data.name,
+                    },
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ]);
 ```
 
@@ -740,38 +729,30 @@ Each layout must render an `<Outlet />` for its child route.
 ## **Step 2: Create the Breadcrumb component**
 
 ```javascript
-import {
-  Link,
-  useMatches
-} from "react-router-dom";
+import { Link, useMatches } from "react-router-dom";
 
 function Breadcrumbs() {
   const matches = useMatches();
 
   const breadcrumbs = matches
-    .filter(match => match.handle?.crumb)
-    .map(match => ({
+    .filter((match) => match.handle?.crumb)
+    .map((match) => ({
       label: match.handle.crumb(match.data),
-      pathname: match.pathname
+      pathname: match.pathname,
     }));
 
   return (
     <nav aria-label="Breadcrumb">
       <ol>
         {breadcrumbs.map((item, index) => {
-          const isLast =
-            index === breadcrumbs.length - 1;
+          const isLast = index === breadcrumbs.length - 1;
 
           return (
             <li key={item.pathname}>
               {isLast ? (
-                <span aria-current="page">
-                  {item.label}
-                </span>
+                <span aria-current="page">{item.label}</span>
               ) : (
-                <Link to={item.pathname}>
-                  {item.label}
-                </Link>
+                <Link to={item.pathname}>{item.label}</Link>
               )}
             </li>
           );
@@ -847,10 +828,7 @@ function findBreadcrumbPath(tree, targetId) {
       }
 
       if (node.children?.length) {
-        const result = dfs(
-          node.children,
-          currentPath
-        );
+        const result = dfs(node.children, currentPath);
 
         if (result) return result;
       }
@@ -868,9 +846,7 @@ Usage:
 ```javascript
 const result = findBreadcrumbPath(menu, 3);
 
-console.log(
-  result?.map(item => item.title).join(" > ")
-);
+console.log(result?.map((item) => item.title).join(" > "));
 ```
 
 Output:
@@ -930,9 +906,9 @@ function collapseBreadcrumbs(items, maxVisible = 4) {
     {
       label: "...",
       url: null,
-      collapsed: true
+      collapsed: true,
     },
-    ...items.slice(-(maxVisible - 2))
+    ...items.slice(-(maxVisible - 2)),
   ];
 }
 ```

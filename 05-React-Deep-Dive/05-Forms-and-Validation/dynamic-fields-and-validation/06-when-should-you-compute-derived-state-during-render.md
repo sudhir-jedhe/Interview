@@ -10,7 +10,7 @@ Can the value be 100% computed from existing props & state?
    ├── YES ──▶ Compute Directly During Render (Derived Value)
    │           └── (No extra state, no sync bugs, automatically up-to-date)
    │
-   └── NO (User must be able to mutate/override the value) 
+   └── NO (User must be able to mutate/override the value)
           │
           ├── Does the whole component reset on prop change?
           │      └── Use `key={prop}` at the call site
@@ -26,10 +26,10 @@ Can the value be 100% computed from existing props & state?
 
 If a value is entirely a deterministic function of incoming props or other state, **never duplicate it into state**. Calculate it on the fly during the render pass.
 
-```tsx
+```js
 function FilterableList({ items, filterQuery }: { items: Item[]; filterQuery: string }) {
   // ✅ Derived on every render with zero state synchronization
-  const visibleItems = items.filter(item => 
+  const visibleItems = items.filter(item =>
     item.name.toLowerCase().includes(filterQuery.toLowerCase())
   );
   const totalCount = visibleItems.length;
@@ -44,8 +44,8 @@ function FilterableList({ items, filterQuery }: { items: Item[]; filterQuery: st
 
 ```
 
-* **Why it's preferred:** Eliminates state desynchronization bugs, avoids re-render loops, and requires zero boilerplate.
-* **When to memoize (`useMemo`):** Only if the transformation involves thousands of elements or expensive calculations that measurably degrade frame rates.
+- **Why it's preferred:** Eliminates state desynchronization bugs, avoids re-render loops, and requires zero boilerplate.
+- **When to memoize (`useMemo`):** Only if the transformation involves thousands of elements or expensive calculations that measurably degrade frame rates.
 
 ---
 
@@ -53,7 +53,7 @@ function FilterableList({ items, filterQuery }: { items: Item[]; filterQuery: st
 
 This pattern is necessary when a component has **local state that the user can actively modify**, but that local state must conditionally reset or transform when a specific prop changes, **without unmounting the entire component**.
 
-```tsx
+```js
 function SelectionList({ items }: { items: Item[] }) {
   // 1. User can independently click and change selection
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -71,7 +71,7 @@ function SelectionList({ items }: { items: Item[] }) {
   return (
     <ul>
       {items.map(item => (
-        <li 
+        <li
           key={item.id}
           className={selectedId === item.id ? 'active' : ''}
           onClick={() => setSelectedId(item.id)}
@@ -85,8 +85,8 @@ function SelectionList({ items }: { items: Item[] }) {
 
 ```
 
-* **Why not `key={items}`?** If `SelectionList` also contained an open dropdown, expanded accordion state, or an active input focus, resetting via `key` would destroy and remount the DOM, losing all unrelated user state and focus.
-* **Why not `useEffect`?** `useEffect` runs *after* the browser paints the stale selection to the screen, causing a visible visual flash and a wasteful secondary commit pass.
+- **Why not `key={items}`?** If `SelectionList` also contained an open dropdown, expanded accordion state, or an active input focus, resetting via `key` would destroy and remount the DOM, losing all unrelated user state and focus.
+- **Why not `useEffect`?** `useEffect` runs _after_ the browser paints the stale selection to the screen, causing a visible visual flash and a wasteful secondary commit pass.
 
 ---
 
@@ -105,5 +105,5 @@ function SelectionList({ items }: { items: Item[] }) {
 ### Summary Checklist
 
 1. **Calculate directly** if the UI state cannot be edited independently by the user (e.g., filtered arrays, formatted strings, counts, validation errors).
-2. **Use `key={prop}**` if the entire component's state (all inputs, scroll, focus) should reset when a parent entity changes (e.g., switching from `userId="1"` to `userId="2"`).
-3. **Store previous props in state** only when you must selectively reset or adapt *one* piece of mutable local state while keeping the rest of the component tree mounted and intact.
+2. **Use `key={prop}**`if the entire component's state (all inputs, scroll, focus) should reset when a parent entity changes (e.g., switching from`userId="1"`to`userId="2"`).
+3. **Store previous props in state** only when you must selectively reset or adapt _one_ piece of mutable local state while keeping the rest of the component tree mounted and intact.

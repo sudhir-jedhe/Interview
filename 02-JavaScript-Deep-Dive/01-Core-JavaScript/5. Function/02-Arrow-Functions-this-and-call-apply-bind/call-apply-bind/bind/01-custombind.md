@@ -35,7 +35,7 @@ function myBind(func, thisArg, ...boundArgs) {
   }
 
   // Step 2: Return a new function that binds the context and arguments
-  return function(...args) {
+  return function (...args) {
     // Combine the pre-set arguments (boundArgs) with any arguments passed when the function is called
     return func.apply(thisArg, [...boundArgs, ...args]);
   };
@@ -57,9 +57,9 @@ function myBind(func, thisArg, ...boundArgs) {
 const person = {
   firstName: "John",
   lastName: "Doe",
-  fullName: function() {
+  fullName: function () {
     return `${this.firstName} ${this.lastName}`;
-  }
+  },
 };
 
 const boundFullName = myBind(person.fullName, person);
@@ -79,7 +79,7 @@ function greet(greeting, punctuation) {
 
 const person = {
   firstName: "Alice",
-  lastName: "Johnson"
+  lastName: "Johnson",
 };
 
 // Bind with a pre-set greeting
@@ -98,7 +98,7 @@ function add(a, b, c) {
   return a + b + c;
 }
 
-const add10 = myBind(add, null, 10);  // Bind `add` with first argument set to 10
+const add10 = myBind(add, null, 10); // Bind `add` with first argument set to 10
 
 console.log(add10(5, 2)); // Output: 17 (10 + 5 + 2)
 ```
@@ -134,7 +134,7 @@ console.log(sayHelloGuest()); // Output: Hello, Guest
 
 This approach provides a clear understanding of how `bind()` works and how you can replicate it in your own code!
 
-********************
+---
 
 # **Custom **`bind()`** Function in JavaScript — Senior Developer Notes**
 
@@ -157,11 +157,7 @@ The JavaScript `bind()` method creates a new function with:
 **Syntax:**
 
 ```js
-const boundFunction = originalFunction.bind(
-  thisArg,
-  arg1,
-  arg2
-);
+const boundFunction = originalFunction.bind(thisArg, arg1, arg2);
 ```
 
 Example:
@@ -175,10 +171,7 @@ function introduce(role, experience) {
   return `${this.name} is a ${role} with ${experience} years of experience.`;
 }
 
-const boundIntroduce = introduce.bind(
-  employee,
-  "Developer"
-);
+const boundIntroduce = introduce.bind(employee, "Developer");
 
 console.log(boundIntroduce(9));
 
@@ -231,9 +224,7 @@ Function.prototype.myBind = function (thisArg, ...boundArgs) {
     const isConstructorCall = new.target !== undefined;
 
     // Step 5: Determine the correct this value
-    const context = isConstructorCall
-      ? this
-      : thisArg;
+    const context = isConstructorCall ? this : thisArg;
 
     // Step 6: Invoke original function
     return Reflect.apply(originalFunction, context, finalArgs);
@@ -241,9 +232,7 @@ Function.prototype.myBind = function (thisArg, ...boundArgs) {
 
   // Step 7: Preserve constructor prototype relationship
   if (originalFunction.prototype) {
-    boundFunction.prototype = Object.create(
-      originalFunction.prototype
-    );
+    boundFunction.prototype = Object.create(originalFunction.prototype);
 
     Object.defineProperty(boundFunction.prototype, "constructor", {
       value: boundFunction,
@@ -492,7 +481,7 @@ console.log(boundArrow() === employee);
 
 Consider a legacy JavaScript class used in a React application.
 
-```jsx
+```js
 import React from "react";
 
 class EmployeeProfile extends React.Component {
@@ -511,11 +500,7 @@ class EmployeeProfile extends React.Component {
   }
 
   render() {
-    return (
-      <button onClick={this.handleClick}>
-        Show Employee
-      </button>
-    );
+    return <button onClick={this.handleClick}>Show Employee</button>;
   }
 }
 

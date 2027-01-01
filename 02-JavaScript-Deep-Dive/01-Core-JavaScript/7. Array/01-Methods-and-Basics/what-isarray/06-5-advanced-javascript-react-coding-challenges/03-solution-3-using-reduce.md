@@ -4,10 +4,10 @@
 
 ```javascript
 function removeHoles(array) {
-    return array.reduce((result, value) => {
-        result.push(value);
-        return result;
-    }, []);
+  return array.reduce((result, value) => {
+    result.push(value);
+    return result;
+  }, []);
 }
 ```
 
@@ -39,28 +39,26 @@ Implement a shuffle function that:
 
 ```javascript
 function shuffle(array, random = Math.random) {
-    const result = [...array];
+  const result = [...array];
 
-    for (let i = result.length - 1; i > 0; i--) {
-        const randomValue = random();
+  for (let i = result.length - 1; i > 0; i--) {
+    const randomValue = random();
 
-        if (
-            typeof randomValue !== 'number' ||
-            randomValue < 0 ||
-            randomValue >= 1 ||
-            !Number.isFinite(randomValue)
-        ) {
-            throw new RangeError(
-                'Random function must return a number in [0, 1)'
-            );
-        }
-
-        const j = Math.floor(randomValue * (i + 1));
-
-        [result[i], result[j]] = [result[j], result[i]];
+    if (
+      typeof randomValue !== "number" ||
+      randomValue < 0 ||
+      randomValue >= 1 ||
+      !Number.isFinite(randomValue)
+    ) {
+      throw new RangeError("Random function must return a number in [0, 1)");
     }
 
-    return result;
+    const j = Math.floor(randomValue * (i + 1));
+
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
 }
 ```
 
@@ -91,10 +89,7 @@ let index = 0;
 
 const predictableRandom = () => values[index++];
 
-const result = shuffle(
-    [10, 20, 30, 40],
-    predictableRandom
-);
+const result = shuffle([10, 20, 30, 40], predictableRandom);
 
 console.log(result);
 // [20, 30, 40, 10]
@@ -105,13 +100,13 @@ console.log(result);
 Input:
 
 ```javascript
-[10, 20, 30, 40]
+[10, 20, 30, 40];
 ```
 
 Injected random values:
 
 ```javascript
-[0, 0, 0]
+[0, 0, 0];
 ```
 
 | Iteration | i   | Random value | j   | Result             |
@@ -148,23 +143,19 @@ provided the random-number generator selects each index uniformly.
 
 ```javascript
 function shuffleInPlace(array, random = Math.random) {
-    for (let i = array.length - 1; i > 0; i--) {
-        const value = random();
+  for (let i = array.length - 1; i > 0; i--) {
+    const value = random();
 
-        if (
-            !Number.isFinite(value) ||
-            value < 0 ||
-            value >= 1
-        ) {
-            throw new RangeError('Invalid random value');
-        }
-
-        const j = Math.floor(value * (i + 1));
-
-        [array[i], array[j]] = [array[j], array[i]];
+    if (!Number.isFinite(value) || value < 0 || value >= 1) {
+      throw new RangeError("Invalid random value");
     }
 
-    return array;
+    const j = Math.floor(value * (i + 1));
+
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+
+  return array;
 }
 ```
 
@@ -217,52 +208,46 @@ npm install react-window@1
 
 ```javascript
 function createUsers(count) {
-    return Array.from({ length: count }, (_, index) => ({
-        id: index + 1,
-        name: `Customer ${index + 1}`,
-        email: `customer${index + 1}@example.com`,
-        active: index % 2 === 0
-    }));
+  return Array.from({ length: count }, (_, index) => ({
+    id: index + 1,
+    name: `Customer ${index + 1}`,
+    email: `customer${index + 1}@example.com`,
+    active: index % 2 === 0,
+  }));
 }
 ```
 
 ### **Step 3: Create a memoized virtual row component**
 
-```jsx
-import React, { memo } from 'react';
+```js
+import React, { memo } from "react";
 
-const UserRow = memo(function UserRow({
-    index,
-    style,
-    data
-}) {
-    const user = data.users[index];
+const UserRow = memo(function UserRow({ index, style, data }) {
+  const user = data.users[index];
 
-    return (
-        <div
-            style={{
-                ...style,
-                display: 'grid',
-                gridTemplateColumns: '100px 1fr 2fr 120px',
-                alignItems: 'center',
-                borderBottom: '1px solid #ddd',
-                padding: '0 12px',
-                boxSizing: 'border-box'
-            }}
-        >
-            <span>{user.id}</span>
+  return (
+    <div
+      style={{
+        ...style,
+        display: "grid",
+        gridTemplateColumns: "100px 1fr 2fr 120px",
+        alignItems: "center",
+        borderBottom: "1px solid #ddd",
+        padding: "0 12px",
+        boxSizing: "border-box",
+      }}
+    >
+      <span>{user.id}</span>
 
-            <span>{user.name}</span>
+      <span>{user.name}</span>
 
-            <span>{user.email}</span>
+      <span>{user.email}</span>
 
-            <button
-                onClick={() => data.onToggle(user.id)}
-            >
-                {user.active ? 'Active' : 'Inactive'}
-            </button>
-        </div>
-    );
+      <button onClick={() => data.onToggle(user.id)}>
+        {user.active ? "Active" : "Inactive"}
+      </button>
+    </div>
+  );
 });
 
 export default UserRow;
@@ -272,106 +257,97 @@ export default UserRow;
 
 ### **Step 4: Build the main component**
 
-```jsx
-import React, {
-    useState,
-    useMemo,
-    useCallback,
-    useDeferredValue
-} from 'react';
+```js
+import React, { useState, useMemo, useCallback, useDeferredValue } from "react";
 
-import { FixedSizeList } from 'react-window';
-import UserRow from './UserRow';
+import { FixedSizeList } from "react-window";
+import UserRow from "./UserRow";
 
 function CustomerTable() {
-    const [users, setUsers] = useState(
-        () => createUsers(100_000)
+  const [users, setUsers] = useState(() => createUsers(100_000));
+
+  const [search, setSearch] = useState("");
+
+  // Keep typing responsive while filtering is deprioritized.
+  const deferredSearch = useDeferredValue(search);
+
+  // Filter only when the data or search value changes.
+  const filteredUsers = useMemo(() => {
+    const query = deferredSearch.trim().toLowerCase();
+
+    if (!query) {
+      return users;
+    }
+
+    return users.filter(
+      (user) =>
+        user.name.toLowerCase().includes(query) ||
+        String(user.id).includes(query),
     );
+  }, [users, deferredSearch]);
 
-    const [search, setSearch] = useState('');
-
-    // Keep typing responsive while filtering is deprioritized.
-    const deferredSearch = useDeferredValue(search);
-
-    // Filter only when the data or search value changes.
-    const filteredUsers = useMemo(() => {
-        const query = deferredSearch.trim().toLowerCase();
-
-        if (!query) {
-            return users;
-        }
-
-        return users.filter(user =>
-            user.name.toLowerCase().includes(query) ||
-            String(user.id).includes(query)
-        );
-    }, [users, deferredSearch]);
-
-    // Update a customer by ID.
-    const toggleUser = useCallback((id) => {
-        setUsers(previous =>
-            previous.map(user =>
-                user.id === id
-                    ? {
-                        ...user,
-                        active: !user.active
-                    }
-                    : user
-            )
-        );
-    }, []);
-
-    // Stable data object for the virtualized list.
-    const itemData = useMemo(() => ({
-        users: filteredUsers,
-        onToggle: toggleUser
-    }), [filteredUsers, toggleUser]);
-
-    return (
-        <div>
-            <h2>Customer Management</h2>
-
-            <input
-                type="text"
-                value={search}
-                placeholder="Search by customer name or ID"
-                onChange={event =>
-                    setSearch(event.target.value)
-                }
-            />
-
-            <p>
-                Showing {filteredUsers.length} customers
-            </p>
-
-            <div
-                style={{
-                    display: 'grid',
-                    gridTemplateColumns: '100px 1fr 2fr 120px',
-                    padding: '12px',
-                    fontWeight: 'bold'
-                }}
-            >
-                <span>ID</span>
-                <span>Name</span>
-                <span>Email</span>
-                <span>Status</span>
-            </div>
-
-            <FixedSizeList
-                height={500}
-                width="100%"
-                itemCount={filteredUsers.length}
-                itemSize={50}
-                itemData={itemData}
-                itemKey={(index, data) =>
-                    data.users[index].id
-                }
-            >
-                {UserRow}
-            </FixedSizeList>
-        </div>
+  // Update a customer by ID.
+  const toggleUser = useCallback((id) => {
+    setUsers((previous) =>
+      previous.map((user) =>
+        user.id === id
+          ? {
+              ...user,
+              active: !user.active,
+            }
+          : user,
+      ),
     );
+  }, []);
+
+  // Stable data object for the virtualized list.
+  const itemData = useMemo(
+    () => ({
+      users: filteredUsers,
+      onToggle: toggleUser,
+    }),
+    [filteredUsers, toggleUser],
+  );
+
+  return (
+    <div>
+      <h2>Customer Management</h2>
+
+      <input
+        type="text"
+        value={search}
+        placeholder="Search by customer name or ID"
+        onChange={(event) => setSearch(event.target.value)}
+      />
+
+      <p>Showing {filteredUsers.length} customers</p>
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "100px 1fr 2fr 120px",
+          padding: "12px",
+          fontWeight: "bold",
+        }}
+      >
+        <span>ID</span>
+        <span>Name</span>
+        <span>Email</span>
+        <span>Status</span>
+      </div>
+
+      <FixedSizeList
+        height={500}
+        width="100%"
+        itemCount={filteredUsers.length}
+        itemSize={50}
+        itemData={itemData}
+        itemKey={(index, data) => data.users[index].id}
+      >
+        {UserRow}
+      </FixedSizeList>
+    </div>
+  );
 }
 
 export default CustomerTable;
@@ -463,4 +439,3 @@ There are three different performance problems:
 | Rendering 100,000 customers | Virtualization                        |
 
 Solving one does not automatically solve the others.
-

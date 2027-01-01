@@ -27,15 +27,15 @@ The core distinction lies in **when they fire relative to the browser painting p
 
 `useLayoutEffect` fires synchronously during the **Layout Phase** of the Commit Phase, immediately after React updates the live DOM nodes in memory, but **before the browser paints the frame to the physical display**.
 
-* **Why it blocks paint:** Because it runs synchronously on the main thread, the browser cannot execute its Layout or Paint passes until `useLayoutEffect` (and any state updates triggered inside it) completely finishes.
-* **Why this is useful:** If you need to read an element's size/position and mutate the DOM based on that measurement, doing it inside `useLayoutEffect` ensures the user **never sees the intermediate visual jump** (no screen flickering).
+- **Why it blocks paint:** Because it runs synchronously on the main thread, the browser cannot execute its Layout or Paint passes until `useLayoutEffect` (and any state updates triggered inside it) completely finishes.
+- **Why this is useful:** If you need to read an element's size/position and mutate the DOM based on that measurement, doing it inside `useLayoutEffect` ensures the user **never sees the intermediate visual jump** (no screen flickering).
 
 #### Code Example: Tooltip Auto-Positioning (Preventing Flickering)
 
 In this example, a tooltip needs to be positioned above an anchor button. To do this, React must first render the tooltip in the DOM to measure its height, then adjust its CSS `top` property.
 
-```jsx
-import React, { useState, useRef, useLayoutEffect, useEffect } from 'react';
+```js
+import React, { useState, useRef, useLayoutEffect, useEffect } from "react";
 
 export function Tooltip({ targetRef, text }) {
   const tooltipRef = useRef(null);
@@ -58,20 +58,19 @@ export function Tooltip({ targetRef, text }) {
     <div
       ref={tooltipRef}
       style={{
-        position: 'fixed',
+        position: "fixed",
         top: `${top}px`,
-        left: '20px',
-        backgroundColor: '#333',
-        color: '#fff',
-        padding: '6px 12px',
-        borderRadius: '4px',
+        left: "20px",
+        backgroundColor: "#333",
+        color: "#fff",
+        padding: "6px 12px",
+        borderRadius: "4px",
       }}
     >
       {text}
     </div>
   );
 }
-
 ```
 
 > **What happens if you use `useEffect` here instead?**
@@ -83,13 +82,13 @@ export function Tooltip({ targetRef, text }) {
 
 `useEffect` fires during the **Passive Effects Phase** of the Commit Phase. React queues its execution using its internal `Scheduler` package to run asynchronously **after the browser has finished painting pixels to the screen**.
 
-* **Why it does not block paint:** Deferring `useEffect` allows the browser to deliver frame updates instantly, keeping the app responsive to user input.
-* **Why this is useful:** Most side effects—such as data fetching, analytics tracking, or setting up web socket subscriptions—do not require reading live DOM dimensions before paint.
+- **Why it does not block paint:** Deferring `useEffect` allows the browser to deliver frame updates instantly, keeping the app responsive to user input.
+- **Why this is useful:** Most side effects—such as data fetching, analytics tracking, or setting up web socket subscriptions—do not require reading live DOM dimensions before paint.
 
 #### Code Example: Data Fetching & Subscriptions (Non-blocking)
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 export function UserProfile({ userId }) {
   const [user, setUser] = useState(null);
@@ -121,7 +120,6 @@ export function UserProfile({ userId }) {
 
   return <div>Welcome, {user.name}</div>;
 }
-
 ```
 
 ---

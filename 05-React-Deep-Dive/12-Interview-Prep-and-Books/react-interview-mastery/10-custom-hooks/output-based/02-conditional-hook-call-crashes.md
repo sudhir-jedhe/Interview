@@ -1,6 +1,6 @@
 # Output-Based: Conditional Hook Call Crashes
 
-```jsx
+```js
 function useFeatureFlag(name, enabled) {
   if (enabled) {
     const [isOn] = useState(true);
@@ -10,8 +10,8 @@ function useFeatureFlag(name, enabled) {
 }
 
 function Feature({ enabled }) {
-  const isOn = useFeatureFlag('newUI', enabled);
-  return <p>{isOn ? 'on' : 'off'}</p>;
+  const isOn = useFeatureFlag("newUI", enabled);
+  return <p>{isOn ? "on" : "off"}</p>;
 }
 ```
 

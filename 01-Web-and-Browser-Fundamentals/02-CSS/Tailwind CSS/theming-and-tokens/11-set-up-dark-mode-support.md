@@ -54,7 +54,6 @@ Set up your semantic color tokens using CSS variables inside `@theme`, and defin
   --primary: oklch(0.68 0.21 277);
   --primary-fg: oklch(0.985 0 0);
 }
-
 ```
 
 ---
@@ -63,7 +62,7 @@ Set up your semantic color tokens using CSS variables inside `@theme`, and defin
 
 Wrap your app with `ThemeProvider` from `next-themes` using `attribute="class"`:
 
-```tsx
+```js
 // components/theme-provider.tsx
 "use client";
 
@@ -81,7 +80,7 @@ export function ThemeProvider({
 
 Add the provider to `app/layout.tsx` and enable `suppressHydrationWarning` on `<html>` to avoid hydration mismatches:
 
-```tsx
+```js
 // app/layout.tsx
 import "@/app/globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -113,7 +112,7 @@ export default function RootLayout({
 
 ### Step 4: Create the Accessible Theme Toggle Component
 
-```tsx
+```js
 // components/ThemeToggle.tsx
 "use client";
 
@@ -131,7 +130,9 @@ export function ThemeToggle() {
   }, []);
 
   if (!mounted) {
-    return <div className="h-9 w-28 rounded-xl bg-surface border border-surface-border animate-pulse" />;
+    return (
+      <div className="h-9 w-28 rounded-xl bg-surface border border-surface-border animate-pulse" />
+    );
   }
 
   return (
@@ -187,14 +188,13 @@ export function ThemeToggle() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Step 5: Implementation Example
 
-```tsx
+```js
 // app/page.tsx
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -210,7 +210,13 @@ export default function HomePage() {
       <section className="p-6 rounded-2xl bg-surface border border-surface-border shadow-sm space-y-3">
         <h2 className="text-lg font-bold">Semantic Tokens in Action</h2>
         <p className="text-sm text-muted">
-          By referencing semantic tokens like <code className="font-mono text-xs">bg-surface</code>, <code className="font-mono text-xs">text-foreground</code>, and <code className="font-mono text-xs">border-surface-border</code>, components adapt automatically without verbose <code className="font-mono text-xs">dark:...</code> utility chains on every element.
+          By referencing semantic tokens like{" "}
+          <code className="font-mono text-xs">bg-surface</code>,{" "}
+          <code className="font-mono text-xs">text-foreground</code>, and{" "}
+          <code className="font-mono text-xs">border-surface-border</code>,
+          components adapt automatically without verbose{" "}
+          <code className="font-mono text-xs">dark:...</code> utility chains on
+          every element.
         </p>
 
         {/* Explicit dark: modifier example */}
@@ -223,13 +229,12 @@ export default function HomePage() {
     </main>
   );
 }
-
 ```
 
 ---
 
 ### Key Highlights
 
-* **Automatic Variable Swapping:** Using `:root` and `.dark` with CSS variables allows components to inherit colors via `bg-background` and `bg-surface` without needing `dark:bg-...` on every container.
-* **FOUC (Flash of Unstyled Content) Prevention:** `next-themes` injects an inline script in the `<head>` to read `localStorage` / system preference and apply the `.dark` class before the first DOM paint.
-* **Accessible Radio Group:** The toggle uses `role="radiogroup"` and `aria-checked` attributes so screen readers announce the selected theme state accurately.
+- **Automatic Variable Swapping:** Using `:root` and `.dark` with CSS variables allows components to inherit colors via `bg-background` and `bg-surface` without needing `dark:bg-...` on every container.
+- **FOUC (Flash of Unstyled Content) Prevention:** `next-themes` injects an inline script in the `<head>` to read `localStorage` / system preference and apply the `.dark` class before the first DOM paint.
+- **Accessible Radio Group:** The toggle uses `role="radiogroup"` and `aria-checked` attributes so screen readers announce the selected theme state accurately.

@@ -1,12 +1,14 @@
 # Output-Based: Given a Context Provider Wrapping the App, Which Components Re-Render When It Toggles?
 
-```jsx
+```js
 const ThemeContext = createContext();
 function App() {
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState("light");
   return (
     <ThemeContext.Provider value={theme}>
-      <Toolbar onToggle={() => setTheme(t => (t === 'light' ? 'dark' : 'light'))} />
+      <Toolbar
+        onToggle={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
+      />
       <Sidebar />
     </ThemeContext.Provider>
   );

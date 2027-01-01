@@ -10,19 +10,19 @@ It solves all three problems out-of-the-box:
 
 #### Code Example
 
-```jsx
-import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
+```js
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 
 const fetchUsers = async () => {
-  const { data } = await axios.get('/api/users');
+  const { data } = await axios.get("/api/users");
   return data;
 };
 
 // Component A
 function ComponentA() {
   const { data } = useQuery({
-    queryKey: ['users'], // Shared cache key
+    queryKey: ["users"], // Shared cache key
     queryFn: fetchUsers,
     staleTime: 5 * 60 * 1000, // Data stays fresh for 5 minutes (no extra network calls)
   });
@@ -34,7 +34,7 @@ function ComponentA() {
 function ComponentB() {
   // Shares the EXACT SAME queryKey! Zero extra API calls fired.
   const { data } = useQuery({
-    queryKey: ['users'],
+    queryKey: ["users"],
     queryFn: fetchUsers,
   });
 
@@ -46,8 +46,6 @@ function ComponentB() {
     </ul>
   );
 }
-
 ```
 
 ---
-

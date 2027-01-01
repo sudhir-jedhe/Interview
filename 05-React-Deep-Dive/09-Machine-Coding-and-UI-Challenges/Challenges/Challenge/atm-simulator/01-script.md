@@ -1,36 +1,36 @@
 ```js
 // Get references to the buttons
-const authenticateButton = document.querySelector('button');
-const checkBalanceButton = document.querySelectorAll['.options button'](0);
-const depositButton = document.querySelectorAll['.options button'](1);
-const withdrawButton = document.querySelectorAll['.options button'](2);
-const logoutButton = document.querySelectorAll['.options button'](3);
+const authenticateButton = document.querySelector("button");
+const checkBalanceButton = document.querySelectorAll[".options button"](0);
+const depositButton = document.querySelectorAll[".options button"](1);
+const withdrawButton = document.querySelectorAll[".options button"](2);
+const logoutButton = document.querySelectorAll[".options button"](3);
 
 // Attach event listeners to the buttons
-authenticateButton.addEventListener('click', authenticate);
-checkBalanceButton.addEventListener('click', checkBalance);
-depositButton.addEventListener('click', deposit);
-withdrawButton.addEventListener('click', withdraw);
-logoutButton.addEventListener('click', logout);
+authenticateButton.addEventListener("click", authenticate);
+checkBalanceButton.addEventListener("click", checkBalance);
+depositButton.addEventListener("click", deposit);
+withdrawButton.addEventListener("click", withdraw);
+logoutButton.addEventListener("click", logout);
 
-const correctPin = '1234';
+const correctPin = "1234";
 let isAuthenticated = false;
 let balance = 1000;
 
 function authenticate() {
-  const pin = document.getElementById('pin').value;
+  const pin = document.getElementById("pin").value;
   if (pin === correctPin) {
     isAuthenticated = true;
-    displayMessage('Login successful.');
+    displayMessage("Login successful.");
   } else {
     isAuthenticated = false;
-    displayMessage('Invalid PIN. Please try again.');
+    displayMessage("Invalid PIN. Please try again.");
   }
 }
 
 function checkBalance() {
   if (!isAuthenticated) {
-    displayMessage('Please login first.');
+    displayMessage("Please login first.");
     return;
   }
   displayMessage(`Your balance is $${balance}`);
@@ -38,44 +38,41 @@ function checkBalance() {
 
 function deposit() {
   if (!isAuthenticated) {
-    displayMessage('Please login first.');
+    displayMessage("Please login first.");
     return;
   }
-  const amount = parseFloat(prompt('Enter the amount to deposit:'));
+  const amount = parseFloat(prompt("Enter the amount to deposit:"));
   if (!isNaN(amount) && amount > 0) {
     balance += amount;
     displayMessage(`Deposited $${amount}. Your new balance is $${balance}`);
   } else {
-    displayMessage('Invalid amount. Please try again.');
+    displayMessage("Invalid amount. Please try again.");
   }
 }
 
 function withdraw() {
   if (!isAuthenticated) {
-    displayMessage('Please login first.');
+    displayMessage("Please login first.");
     return;
   }
-  const amount = parseFloat(prompt('Enter the amount to withdraw:'));
+  const amount = parseFloat(prompt("Enter the amount to withdraw:"));
   if (!isNaN(amount) && amount > 0 && amount <= balance) {
     balance -= amount;
     displayMessage(`Withdrawn $${amount}. Your new balance is $${balance}`);
   } else {
-    displayMessage('Invalid amount or insufficient balance. Please try again.');
+    displayMessage("Invalid amount or insufficient balance. Please try again.");
   }
 }
 
 function logout() {
   isAuthenticated = false;
-  displayMessage('Logged out successfully.');
+  displayMessage("Logged out successfully.");
 }
 
 function displayMessage(message) {
-  const outputDiv = document.getElementById('output');
+  const outputDiv = document.getElementById("output");
   outputDiv.textContent = message;
 }
-
-
-
 ```
 
 This JavaScript implements a basic **ATM / Banking Application** with PIN authentication, balance enquiry, deposit, withdrawal, and logout.
@@ -130,15 +127,13 @@ ATMApplication
 
 This is a frontend learning simulation using local state, not a real banking transaction system.
 
-```jsx
-
+```js
 import React, { useState } from "react";
 
 function ATMApplication() {
   const [pin, setPin] = useState("");
 
-  const [isAuthenticated, setIsAuthenticated] =
-    useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const [balance, setBalance] = useState(1000);
 
@@ -177,15 +172,15 @@ function ATMApplication() {
       return;
     }
 
-    setBalance(previous => previous + value);
+    setBalance((previous) => previous + value);
 
-    setTransactions(previous => [
+    setTransactions((previous) => [
       {
         id: crypto.randomUUID(),
         type: "DEPOSIT",
-        amount: value
+        amount: value,
       },
-      ...previous
+      ...previous,
     ]);
 
     setAmount("");
@@ -205,15 +200,15 @@ function ATMApplication() {
       return;
     }
 
-    setBalance(previous => previous - value);
+    setBalance((previous) => previous - value);
 
-    setTransactions(previous => [
+    setTransactions((previous) => [
       {
         id: crypto.randomUUID(),
         type: "WITHDRAWAL",
-        amount: value
+        amount: value,
       },
-      ...previous
+      ...previous,
     ]);
 
     setAmount("");
@@ -236,13 +231,11 @@ function ATMApplication() {
           <input
             type="password"
             value={pin}
-            onChange={event => setPin(event.target.value)}
+            onChange={(event) => setPin(event.target.value)}
             placeholder="Enter PIN"
           />
 
-          <button onClick={authenticate}>
-            Login
-          </button>
+          <button onClick={authenticate}>Login</button>
         </div>
       ) : (
         <div>
@@ -253,34 +246,25 @@ function ATMApplication() {
             min="0"
             step="0.01"
             value={amount}
-            onChange={event => setAmount(event.target.value)}
+            onChange={(event) => setAmount(event.target.value)}
             placeholder="Enter amount"
           />
 
           <div className="options">
-            <button onClick={checkBalance}>
-              Check Balance
-            </button>
+            <button onClick={checkBalance}>Check Balance</button>
 
-            <button onClick={deposit}>
-              Deposit
-            </button>
+            <button onClick={deposit}>Deposit</button>
 
-            <button onClick={withdraw}>
-              Withdraw
-            </button>
+            <button onClick={withdraw}>Withdraw</button>
 
-            <button onClick={logout}>
-              Logout
-            </button>
+            <button onClick={logout}>Logout</button>
           </div>
 
           <h3>Transactions</h3>
 
-          {transactions.map(transaction => (
+          {transactions.map((transaction) => (
             <div key={transaction.id}>
-              {transaction.type}: $
-              {transaction.amount.toFixed(2)}
+              {transaction.type}: ${transaction.amount.toFixed(2)}
             </div>
           ))}
         </div>
@@ -292,7 +276,6 @@ function ATMApplication() {
 }
 
 export default ATMApplication;
-
 ```
 
 # **4. Important React concepts demonstrated**
@@ -323,7 +306,7 @@ The backend should authenticate the user and issue a secure session.
 Instead of:
 
 ```javascript
-setBalance(previous => previous - amount);
+setBalance((previous) => previous - amount);
 ```
 
 Call the banking API:
@@ -331,7 +314,7 @@ Call the banking API:
 ```javascript
 await api.post("/transfers/withdraw", {
   amount,
-  idempotencyKey
+  idempotencyKey,
 });
 ```
 
@@ -435,7 +418,7 @@ If multiple updates are queued, that captured value might be stale.
 Instead:
 
 ```javascript
-setBalance(previousBalance => previousBalance - 100);
+setBalance((previousBalance) => previousBalance - 100);
 ```
 
 React applies the update using the latest queued state.
@@ -443,8 +426,8 @@ React applies the update using the latest queued state.
 Example:
 
 ```javascript
-setBalance(prev => prev - 100);
-setBalance(prev => prev - 200);
+setBalance((prev) => prev - 100);
+setBalance((prev) => prev - 200);
 ```
 
 Both updates are applied sequentially.
@@ -474,16 +457,16 @@ A backend can use an atomic conditional update:
 const account = await Account.findOneAndUpdate(
   {
     _id: accountId,
-    balanceInCents: { $gte: amountInCents }
+    balanceInCents: { $gte: amountInCents },
   },
   {
     $inc: {
-      balanceInCents: -amountInCents
-    }
+      balanceInCents: -amountInCents,
+    },
   },
   {
-    new: true
-  }
+    new: true,
+  },
 );
 ```
 
@@ -515,11 +498,8 @@ async function handleDeposit() {
 }
 ```
 
-```jsx
-<button
-  disabled={isSubmitting}
-  onClick={handleDeposit}
->
+```js
+<button disabled={isSubmitting} onClick={handleDeposit}>
   {isSubmitting ? "Processing..." : "Deposit"}
 </button>
 ```
@@ -585,17 +565,17 @@ Example:
 const channel = new BroadcastChannel("account-updates");
 
 channel.postMessage({
-  type: "BALANCE_INVALIDATED"
+  type: "BALANCE_INVALIDATED",
 });
 ```
 
 Other tabs receive the notification:
 
 ```javascript
-channel.onmessage = event => {
+channel.onmessage = (event) => {
   if (event.data.type === "BALANCE_INVALIDATED") {
     queryClient.invalidateQueries({
-      queryKey: ["account-balance"]
+      queryKey: ["account-balance"],
     });
   }
 };
@@ -634,14 +614,9 @@ function useInactivityLogout(onLogout, timeoutMs) {
       }, timeoutMs);
     };
 
-    const events = [
-      "mousemove",
-      "keydown",
-      "click",
-      "scroll"
-    ];
+    const events = ["mousemove", "keydown", "click", "scroll"];
 
-    events.forEach(event => {
+    events.forEach((event) => {
       window.addEventListener(event, resetTimer);
     });
 
@@ -650,7 +625,7 @@ function useInactivityLogout(onLogout, timeoutMs) {
     return () => {
       clearTimeout(timeoutId);
 
-      events.forEach(event => {
+      events.forEach((event) => {
         window.removeEventListener(event, resetTimer);
       });
     };
@@ -673,22 +648,14 @@ Use an authentication guard.
 import { Navigate, Outlet } from "react-router-dom";
 
 function ProtectedRoute({ isAuthenticated }) {
-  return isAuthenticated
-    ? <Outlet />
-    : <Navigate to="/login" replace />;
+  return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
 }
 ```
 
 Configure routes:
 
 ```javascript
-<Route
-  element={
-    <ProtectedRoute
-      isAuthenticated={isAuthenticated}
-    />
-  }
->
+<Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
   <Route path="/dashboard" element={<Dashboard />} />
   <Route path="/transactions" element={<Transactions />} />
 </Route>
@@ -826,11 +793,11 @@ Create a unique index:
 transactionSchema.index(
   {
     accountId: 1,
-    idempotencyKey: 1
+    idempotencyKey: 1,
   },
   {
-    unique: true
-  }
+    unique: true,
+  },
 );
 ```
 
@@ -847,14 +814,13 @@ async function withdraw({
   accountId,
   amountInCents,
   idempotencyKey,
-  payloadHash
+  payloadHash,
 }) {
-  return mongoose.connection.transaction(async session => {
-
+  return mongoose.connection.transaction(async (session) => {
     // 1. Check whether this request was already processed.
     const existing = await Transaction.findOne({
       accountId,
-      idempotencyKey
+      idempotencyKey,
     }).session(session);
 
     if (existing) {
@@ -870,18 +836,18 @@ async function withdraw({
       {
         _id: accountId,
         balanceInCents: {
-          $gte: amountInCents
-        }
+          $gte: amountInCents,
+        },
       },
       {
         $inc: {
-          balanceInCents: -amountInCents
-        }
+          balanceInCents: -amountInCents,
+        },
       },
       {
         new: true,
-        session
-      }
+        session,
+      },
     );
 
     if (!account) {
@@ -890,26 +856,30 @@ async function withdraw({
 
     // 3. Create transaction record.
     const [transaction] = await Transaction.create(
-      [{
-        accountId,
-        amountInCents,
-        idempotencyKey,
-        payloadHash,
-        type: "WITHDRAWAL",
-        status: "COMPLETED"
-      }],
-      { session }
+      [
+        {
+          accountId,
+          amountInCents,
+          idempotencyKey,
+          payloadHash,
+          type: "WITHDRAWAL",
+          status: "COMPLETED",
+        },
+      ],
+      { session },
     );
 
     // 4. Create immutable ledger entry.
     await Ledger.create(
-      [{
-        accountId,
-        transactionId: transaction._id,
-        type: "DEBIT",
-        amountInCents
-      }],
-      { session }
+      [
+        {
+          accountId,
+          transactionId: transaction._id,
+          type: "DEBIT",
+          amountInCents,
+        },
+      ],
+      { session },
     );
 
     return transaction;
@@ -930,15 +900,19 @@ Let's trace it.
    Idempotency key: `request-a-key`.
 
    Backend atomically debits $700 and commits the transaction.
+
 2. **API response is lost**
 
    React receives a timeout. It cannot know whether the transaction committed.
+
 3. **Request A retries**
 
    React reuses `request-a-key` and the identical payload.
+
 4. **Backend checks idempotency**
 
    It finds the existing transaction and returns its recorded result. No second debit occurs.
+
 5. **Request B processes**
 
    The database checks the current balance atomically.
@@ -971,20 +945,20 @@ Generate an idempotency key once for each logical withdrawal and retain it for r
 async function submitWithdrawal(amountInCents) {
   const request = {
     idempotencyKey: crypto.randomUUID(),
-    amountInCents
+    amountInCents,
   };
 
   // Retain this request while its outcome is unknown.
   return api.post(
     "/api/withdrawals",
     {
-      amountInCents: request.amountInCents
+      amountInCents: request.amountInCents,
     },
     {
       headers: {
-        "Idempotency-Key": request.idempotencyKey
-      }
-    }
+        "Idempotency-Key": request.idempotencyKey,
+      },
+    },
   );
 }
 ```
@@ -995,34 +969,34 @@ A TanStack Query mutation could look like this:
 
 ```javascript
 const withdrawalMutation = useMutation({
-  mutationFn: async request => {
+  mutationFn: async (request) => {
     return api.post(
       "/api/withdrawals",
       { amountInCents: request.amountInCents },
       {
         headers: {
-          "Idempotency-Key": request.idempotencyKey
-        }
-      }
+          "Idempotency-Key": request.idempotencyKey,
+        },
+      },
     );
   },
 
   onSuccess: () => {
     queryClient.invalidateQueries({
-      queryKey: ["account-balance"]
+      queryKey: ["account-balance"],
     });
 
     queryClient.invalidateQueries({
-      queryKey: ["transactions"]
+      queryKey: ["transactions"],
     });
   },
 
-  onError: error => {
+  onError: (error) => {
     if (isNetworkTimeout(error)) {
       // Reconcile using the original idempotency key.
       // Do not create a new withdrawal request.
     }
-  }
+  },
 });
 ```
 

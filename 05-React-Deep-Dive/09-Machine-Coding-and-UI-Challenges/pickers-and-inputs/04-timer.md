@@ -2,8 +2,8 @@ To implement a simple timer functionality with `start` and `stop` buttons in Rea
 
 Here’s the complete implementation:
 
-```jsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 const Timer = () => {
   const [seconds, setSeconds] = useState(0); // Timer state to track elapsed seconds
@@ -15,7 +15,7 @@ const Timer = () => {
     // If the timer is running, start updating the seconds every second
     if (isRunning) {
       interval = setInterval(() => {
-        setSeconds(prevSeconds => prevSeconds + 1);
+        setSeconds((prevSeconds) => prevSeconds + 1);
       }, 1000); // Update every second
     } else {
       // If the timer is stopped, clear the interval

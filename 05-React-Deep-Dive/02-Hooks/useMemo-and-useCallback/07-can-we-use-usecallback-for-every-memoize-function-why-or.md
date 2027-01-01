@@ -6,11 +6,11 @@ Using `useCallback` is not free—it adds runtime overhead, increases memory usa
 
 **Why Blindly Using `useCallback` Everywhere Is Harmful**
 
-* **Function Creation Still Happens:** `useCallback` does not prevent the function from being created. The inline arrow function is still instantiated on every single render and passed as an argument to `useCallback`, which then decides whether to return the cached reference or the new one.
-* **Additional Runtime Overhead:** Every render must allocate a dependency array and execute shallow comparison checks on every dependency in that array.
-* **Higher Memory Footprint:** React must keep previous function references and dependency arrays cached in memory across the component lifecycle.
-* **Stale Closure Bugs:** Omitting dependencies or improperly structuring dependency arrays leads to hard-to-track bugs where functions hold onto outdated state or props.
-* **Code Clutter:** Adds unnecessary boilerplate for trivial event handlers.
+- **Function Creation Still Happens:** `useCallback` does not prevent the function from being created. The inline arrow function is still instantiated on every single render and passed as an argument to `useCallback`, which then decides whether to return the cached reference or the new one.
+- **Additional Runtime Overhead:** Every render must allocate a dependency array and execute shallow comparison checks on every dependency in that array.
+- **Higher Memory Footprint:** React must keep previous function references and dependency arrays cached in memory across the component lifecycle.
+- **Stale Closure Bugs:** Omitting dependencies or improperly structuring dependency arrays leads to hard-to-track bugs where functions hold onto outdated state or props.
+- **Code Clutter:** Adds unnecessary boilerplate for trivial event handlers.
 
 ---
 
@@ -28,10 +28,10 @@ Only use `useCallback` when **referential identity** matters:
 
 **Rule of Thumb**
 
-* **Don't use it** for standard DOM handlers passed directly to native JSX elements (e.g., `<button onClick={handleClick}>`). A normal button does not care if its click handler has a new reference.
-* **Do use it** when a function identity is part of a cache key, dependency chain, or memoized child tree.
+- **Don't use it** for standard DOM handlers passed directly to native JSX elements (e.g., `<button onClick={handleClick}>`). A normal button does not care if its click handler has a new reference.
+- **Do use it** when a function identity is part of a cache key, dependency chain, or memoized child tree.
 
-************************
+---
 
 # **Can we use **`useCallback`** for every function? Why or why not?**
 
@@ -53,7 +53,7 @@ const memoizedFunction = useCallback(() => {
 
 Example without `useCallback`:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -63,9 +63,7 @@ function Parent() {
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>{count}</button>
 
       <Child onClick={handleClick} />
     </>
@@ -81,7 +79,7 @@ Even though the function performs the same operation, its reference is different
 
 Consider:
 
-```jsx
+```js
 const Child = React.memo(({ onClick }) => {
   console.log("Child rendered");
 
@@ -97,7 +95,7 @@ Since the function reference changed, the child renders again.
 
 **Solution: useCallback**
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -107,9 +105,7 @@ function Parent() {
 
   return (
     <>
-      <button onClick={() => setCount(prev => prev + 1)}>
-        {count}
-      </button>
+      <button onClick={() => setCount((prev) => prev + 1)}>{count}</button>
 
       <Child onClick={handleClick} />
     </>
@@ -169,7 +165,7 @@ For a simple function, this bookkeeping may provide no meaningful benefit.
 
 Consider:
 
-```jsx
+```js
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -177,11 +173,7 @@ function Counter() {
     console.log(count);
   }, []);
 
-  return (
-    <button onClick={handleClick}>
-      Click
-    </button>
-  );
+  return <button onClick={handleClick}>Click</button>;
 }
 ```
 
@@ -201,7 +193,7 @@ Alternatively, when you only need to update state based on its previous value:
 
 ```javascript
 const increment = useCallback(() => {
-  setCount(prev => prev + 1);
+  setCount((prev) => prev + 1);
 }, []);
 ```
 
@@ -252,17 +244,17 @@ function useCounter() {
   const [count, setCount] = useState(0);
 
   const increment = useCallback(() => {
-    setCount(prev => prev + 1);
+    setCount((prev) => prev + 1);
   }, []);
 
   const decrement = useCallback(() => {
-    setCount(prev => prev - 1);
+    setCount((prev) => prev - 1);
   }, []);
 
   return {
     count,
     increment,
-    decrement
+    decrement,
   };
 }
 ```

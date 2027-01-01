@@ -10,11 +10,11 @@ This file covers quiz questions **21 to 40** with detailed explanations, compari
 
 These attributes control how the browser **downloads** and **executes** external JavaScript files relative to HTML parsing:
 
-| Attribute | HTML Parsing | Download | Execution Order | When It Executes |
-| --- | --- | --- | --- | --- |
-| `<script>` | Paused during download & execution | Synchronous | Document order | Immediately once downloaded |
-| `<script async>` | Continues during download; **paused** during execution | Parallel (async) | **Unordered** (whichever downloads first) | Immediately when finished downloading |
-| `<script defer>` | Continues during download & execution | Parallel (async) | **Document order** | After HTML parsing completes, before `DOMContentLoaded` |
+| Attribute        | HTML Parsing                                           | Download         | Execution Order                           | When It Executes                                        |
+| ---------------- | ------------------------------------------------------ | ---------------- | ----------------------------------------- | ------------------------------------------------------- |
+| `<script>`       | Paused during download & execution                     | Synchronous      | Document order                            | Immediately once downloaded                             |
+| `<script async>` | Continues during download; **paused** during execution | Parallel (async) | **Unordered** (whichever downloads first) | Immediately when finished downloading                   |
+| `<script defer>` | Continues during download & execution                  | Parallel (async) | **Document order**                        | After HTML parsing completes, before `DOMContentLoaded` |
 
 ### Example
 
@@ -40,7 +40,7 @@ These attributes control how the browser **downloads** and **executes** external
 
 ### Example
 
-```jsx
+```js
 // Pitfall: New object created every render
 <ThemeContext.Provider value={{ theme, toggleTheme }}>
 
@@ -55,23 +55,23 @@ const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
 
 ### Answer & Detail
 
-* **Undeclared:** A variable that has never been declared with `var`, `let`, or `const` in the current or enclosing scope. Accessing it throws a `ReferenceError` (except with `typeof`, which returns `'undefined'`).
-* **`undefined`:** A variable that has been declared, but **not yet assigned a value** (or explicitly assigned `undefined`). It is JavaScript's default "missing value."
-* **`null`:** An explicit, intentional assignment representing **"no value" / empty object**.
+- **Undeclared:** A variable that has never been declared with `var`, `let`, or `const` in the current or enclosing scope. Accessing it throws a `ReferenceError` (except with `typeof`, which returns `'undefined'`).
+- **`undefined`:** A variable that has been declared, but **not yet assigned a value** (or explicitly assigned `undefined`). It is JavaScript's default "missing value."
+- **`null`:** An explicit, intentional assignment representing **"no value" / empty object**.
 
 ### Example
 
 ```js
 let a;
-console.log(a);          // undefined
-console.log(typeof a);   // 'undefined'
+console.log(a); // undefined
+console.log(typeof a); // 'undefined'
 
 let b = null;
-console.log(b);          // null
-console.log(typeof b);   // 'object' (historical JS quirk)
+console.log(b); // null
+console.log(typeof b); // 'object' (historical JS quirk)
 
-console.log(typeof c);   // 'undefined' (safe)
-console.log(c);          // ReferenceError: c is not defined
+console.log(typeof c); // 'undefined' (safe)
+console.log(c); // ReferenceError: c is not defined
 ```
 
 ## 24. What are the benefits of using hooks in React?
@@ -80,20 +80,20 @@ console.log(c);          // ReferenceError: c is not defined
 
 ### Answer & Detail
 
-* **Stateful Logic Reuse:** Custom hooks let you extract and share stateful logic (data fetching, subscriptions, timers) without wrapper hell from HOCs or Render Props.
-* **Co-located Concerns:** Related logic (setup + cleanup in `useEffect`) lives together instead of being split across `componentDidMount`, `componentDidUpdate`, and `componentWillUnmount`.
-* **Simpler Mental Model:** No need to deal with `this` binding, constructor boilerplate, or class syntax.
-* **Better Minification & Tree-Shaking:** Plain functions minify and optimize better than classes.
+- **Stateful Logic Reuse:** Custom hooks let you extract and share stateful logic (data fetching, subscriptions, timers) without wrapper hell from HOCs or Render Props.
+- **Co-located Concerns:** Related logic (setup + cleanup in `useEffect`) lives together instead of being split across `componentDidMount`, `componentDidUpdate`, and `componentWillUnmount`.
+- **Simpler Mental Model:** No need to deal with `this` binding, constructor boilerplate, or class syntax.
+- **Better Minification & Tree-Shaking:** Plain functions minify and optimize better than classes.
 
 ### Example
 
-```jsx
+```js
 function useWindowWidth() {
   const [width, setWidth] = useState(window.innerWidth);
   useEffect(() => {
     const onResize = () => setWidth(window.innerWidth);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
   return width;
 }
@@ -107,8 +107,8 @@ function useWindowWidth() {
 
 Both invoke a function immediately with an explicit `this` value. The **only difference** is how arguments are passed:
 
-* **`.call(thisArg, arg1, arg2, ...)`:** Accepts arguments **individually** (comma-separated).
-* **`.apply(thisArg, [arg1, arg2, ...])`:** Accepts arguments as a **single array** (or array-like object).
+- **`.call(thisArg, arg1, arg2, ...)`:** Accepts arguments **individually** (comma-separated).
+- **`.apply(thisArg, [arg1, arg2, ...])`:** Accepts arguments as a **single array** (or array-like object).
 
 ### Example
 
@@ -116,10 +116,10 @@ Both invoke a function immediately with an explicit `this` value. The **only dif
 function greet(greeting, punctuation) {
   return `${greeting}, ${this.name}${punctuation}`;
 }
-const user = { name: 'Ada' };
+const user = { name: "Ada" };
 
-greet.call(user, 'Hello', '!');    // "Hello, Ada!"
-greet.apply(user, ['Hi', '.']);    // "Hi, Ada."
+greet.call(user, "Hello", "!"); // "Hello, Ada!"
+greet.apply(user, ["Hi", "."]); // "Hi, Ada."
 ```
 
 ## 26. What are the rules of React hooks?
@@ -133,14 +133,14 @@ greet.apply(user, ['Hi', '.']);    // "Hi, Ada."
 
 ### Example
 
-```jsx
+```js
 // Bad: conditional hook breaks call order
 if (isLoggedIn) {
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
 }
 
 // Good: call unconditionally, branch inside the hook or render
-const [name, setName] = useState('');
+const [name, setName] = useState("");
 useEffect(() => {
   if (isLoggedIn) fetchProfile();
 }, [isLoggedIn]);
@@ -159,14 +159,16 @@ useEffect(() => {
 ```js
 const moduleObj = {
   x: 42,
-  getX() { return this.x; },
+  getX() {
+    return this.x;
+  },
 };
 
 const unbound = moduleObj.getX;
 unbound(); // undefined (lost `this`)
 
 const bound = moduleObj.getX.bind(moduleObj);
-bound();   // 42
+bound(); // 42
 ```
 
 ## 28. What is the difference between `useEffect` and `useLayoutEffect` in React?
@@ -175,15 +177,15 @@ bound();   // 42
 
 ### Answer & Detail
 
-| Feature | `useEffect` | `useLayoutEffect` |
-| --- | --- | --- |
-| Timing | Runs **asynchronously after** the browser paints the screen | Runs **synchronously after** DOM mutations, **before** the browser paints |
-| Blocks painting? | No | Yes |
-| Use case | Data fetching, subscriptions, logging, timers | Measuring DOM layout (`getBoundingClientRect`), preventing visual flicker |
+| Feature          | `useEffect`                                                 | `useLayoutEffect`                                                         |
+| ---------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Timing           | Runs **asynchronously after** the browser paints the screen | Runs **synchronously after** DOM mutations, **before** the browser paints |
+| Blocks painting? | No                                                          | Yes                                                                       |
+| Use case         | Data fetching, subscriptions, logging, timers               | Measuring DOM layout (`getBoundingClientRect`), preventing visual flicker |
 
 ### Example
 
-```jsx
+```js
 useLayoutEffect(() => {
   // Measure element height before paint so tooltip positions without flickering
   const { height } = ref.current.getBoundingClientRect();
@@ -199,7 +201,7 @@ useLayoutEffect(() => {
 
 Arrow functions **lexically bind `this`** to the class/constructor instance at creation time. Passing the method around as a callback (e.g., to `setTimeout` or a DOM event listener) won't lose its `this` context.
 
-*Trade-off:* Each instance gets its own copy of the arrow function in memory, rather than sharing a single method on the prototype.
+_Trade-off:_ Each instance gets its own copy of the arrow function in memory, rather than sharing a single method on the prototype.
 
 ### Example
 
@@ -226,7 +228,7 @@ Passing an updater function `setCount(prev => prev + 1)` gives you access to the
 
 ### Example
 
-```jsx
+```js
 // Bad: both read the same stale `count` (increments by 1, not 2)
 setCount(count + 1);
 setCount(count + 1);
@@ -251,10 +253,12 @@ Every JavaScript object has an internal `[[Prototype]]` link referencing another
 
 ```js
 const animal = {
-  speak() { return `${this.name} makes a noise.`; },
+  speak() {
+    return `${this.name} makes a noise.`;
+  },
 };
 const dog = Object.create(animal);
-dog.name = 'Rex';
+dog.name = "Rex";
 dog.speak(); // "Rex makes a noise." (found on `animal`)
 ```
 
@@ -266,13 +270,13 @@ dog.speak(); // "Rex makes a noise." (found on `animal`)
 
 The dependency array tells React **when to re-run** the effect (and its previous cleanup function):
 
-* **Omitted:** Runs after **every** render.
-* **Empty array `[]`:** Runs **once** after the initial mount (cleanup runs on unmount).
-* **Populated `[a, b]`:** Runs on mount, and again whenever any dependency fails an `Object.is(prev, next)` comparison.
+- **Omitted:** Runs after **every** render.
+- **Empty array `[]`:** Runs **once** after the initial mount (cleanup runs on unmount).
+- **Populated `[a, b]`:** Runs on mount, and again whenever any dependency fails an `Object.is(prev, next)` comparison.
 
 ### Example
 
-```jsx
+```js
 useEffect(() => {
   document.title = `Count: ${count}`;
 }, [count]); // Re-runs only when `count` changes
@@ -284,9 +288,9 @@ useEffect(() => {
 
 ### Answer & Detail
 
-* **`function Person() {}`:** A **function declaration** defining `Person`.
-* **`const person = Person()`:** Invokes `Person` as a **regular function**. `this` is `undefined` (strict) or `window` (sloppy), and `person` holds the explicit return value (`undefined` if none).
-* **`const person = new Person()`:** Invokes `Person` as a **constructor**. It creates a new empty object linked to `Person.prototype`, binds `this` to it, executes the body, and returns the new object (unless the constructor explicitly returns another object).
+- **`function Person() {}`:** A **function declaration** defining `Person`.
+- **`const person = Person()`:** Invokes `Person` as a **regular function**. `this` is `undefined` (strict) or `window` (sloppy), and `person` holds the explicit return value (`undefined` if none).
+- **`const person = new Person()`:** Invokes `Person` as a **constructor**. It creates a new empty object linked to `Person.prototype`, binds `this` to it, executes the body, and returns the new object (unless the constructor explicitly returns another object).
 
 ### Example
 
@@ -294,8 +298,8 @@ useEffect(() => {
 function Person(name) {
   this.name = name;
 }
-const p1 = new Person('Ada'); // Person { name: 'Ada' }
-const p2 = Person('Grace');   // undefined (throws in strict mode)
+const p1 = new Person("Ada"); // Person { name: 'Ada' }
+const p2 = Person("Grace"); // undefined (throws in strict mode)
 ```
 
 ## 34. What is the `useRef` hook in React and when should it be used?
@@ -307,12 +311,13 @@ const p2 = Person('Grace');   // undefined (throws in strict mode)
 `useRef(initialValue)` returns a mutable ref object `{ current: initialValue }` that **persists across renders** without triggering a re-render when mutated.
 
 **Common use cases:**
+
 1. Accessing DOM elements directly (focusing an input, scrolling, measuring dimensions).
 2. Storing mutable values that don't affect rendered UI (timer IDs, previous values, WebSocket instances).
 
 ### Example
 
-```jsx
+```js
 function TextInput() {
   const inputRef = useRef(null);
   return (
@@ -330,17 +335,21 @@ function TextInput() {
 
 ### Answer & Detail
 
-* **`function foo() {}` (Function Declaration):** Hoisted **with its full body**, so `foo()` can be called *before* it appears in the code.
-* **`var foo = function() {}` (Function Expression):** Only the variable `var foo` is hoisted (initialized to `undefined`). Calling `foo()` before the assignment line throws `TypeError: foo is not a function`.
+- **`function foo() {}` (Function Declaration):** Hoisted **with its full body**, so `foo()` can be called _before_ it appears in the code.
+- **`var foo = function() {}` (Function Expression):** Only the variable `var foo` is hoisted (initialized to `undefined`). Calling `foo()` before the assignment line throws `TypeError: foo is not a function`.
 
 ### Example
 
 ```js
 foo(); // Works! "declared"
-function foo() { return 'declared'; }
+function foo() {
+  return "declared";
+}
 
 bar(); // TypeError: bar is not a function
-var bar = function () { return 'expressed'; };
+var bar = function () {
+  return "expressed";
+};
 ```
 
 ## 36. What is the `useCallback` hook in React and when should it be used?
@@ -352,17 +361,21 @@ var bar = function () { return 'expressed'; };
 `useCallback(fn, deps)` memoizes a **function reference** between renders until one of its dependencies changes.
 
 **When to use it:**
-* Passing callbacks to child components wrapped in `React.memo`.
-* Using a function inside another hook's dependency array (`useEffect`).
 
-*Note:* Avoid overusing it for simple event handlers on native DOM elements where the memoization cost outweighs the benefit.
+- Passing callbacks to child components wrapped in `React.memo`.
+- Using a function inside another hook's dependency array (`useEffect`).
+
+_Note:_ Avoid overusing it for simple event handlers on native DOM elements where the memoization cost outweighs the benefit.
 
 ### Example
 
-```jsx
-const handleSave = useCallback((id) => {
-  saveItem(id, userId);
-}, [userId]);
+```js
+const handleSave = useCallback(
+  (id) => {
+    saveItem(id, userId);
+  },
+  [userId],
+);
 ```
 
 ## 37. What's a typical use case for anonymous functions in JavaScript?
@@ -373,9 +386,9 @@ const handleSave = useCallback((id) => {
 
 Anonymous functions are functions without a name, typically used for short, one-off logic passed directly where needed:
 
-* Callbacks to array methods (`.map`, `.filter`, `.reduce`).
-* Event listeners and timers (`setTimeout`).
-* Immediately Invoked Function Expressions (IIFEs) to create a private scope.
+- Callbacks to array methods (`.map`, `.filter`, `.reduce`).
+- Event listeners and timers (`setTimeout`).
+- Immediately Invoked Function Expressions (IIFEs) to create a private scope.
 
 ### Example
 
@@ -392,12 +405,13 @@ const doubled = [1, 2, 3].map((n) => n * 2);
 `useMemo(() => compute(), deps)` caches the **return value** of a calculation between renders until its dependencies change.
 
 **When to use it:**
-* Expensive computations (filtering/sorting large arrays).
-* Stabilizing object/array references passed to `React.memo` children or `useEffect` dependencies.
+
+- Expensive computations (filtering/sorting large arrays).
+- Stabilizing object/array references passed to `React.memo` children or `useEffect` dependencies.
 
 ### Example
 
-```jsx
+```js
 const filtered = useMemo(() => {
   return items.filter((item) => item.name.includes(query));
 }, [items, query]);
@@ -425,18 +439,22 @@ const filtered = useMemo(() => {
 `useReducer(reducer, initialState)` is an alternative to `useState` for managing **complex state logic** through dispatched action objects and a pure reducer function `(state, action) => nextState`.
 
 **When to use it:**
-* Multiple related sub-values change together.
-* The next state depends on the previous state in non-trivial ways.
-* You want to centralize state transitions for easier testing and predictability.
+
+- Multiple related sub-values change together.
+- The next state depends on the previous state in non-trivial ways.
+- You want to centralize state transitions for easier testing and predictability.
 
 ### Example
 
-```jsx
+```js
 function reducer(state, action) {
   switch (action.type) {
-    case 'inc': return { count: state.count + 1 };
-    case 'dec': return { count: state.count - 1 };
-    default: return state;
+    case "inc":
+      return { count: state.count + 1 };
+    case "dec":
+      return { count: state.count - 1 };
+    default:
+      return state;
   }
 }
 

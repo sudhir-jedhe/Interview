@@ -8,25 +8,25 @@ The graphic highlights the fundamental shift from manually polyfilling modal beh
 
 | Feature | Custom JS Modal (`createPortal` + `div`)
 
- | Native `<dialog>` via `d.showModal()`
+| Native `<dialog>` via `d.showModal()`
 
- |     |
- | --- |  ||
- | **Layering & Stacking** | Relies on manual `z-index` hierarchies and portal positioning to avoid ancestor stacking contexts. |
+| |
+| --- | ||
+| **Layering & Stacking** | Relies on manual `z-index` hierarchies and portal positioning to avoid ancestor stacking contexts. |
 
- | Promoted directly to the browser's internal **Top Layer**. Bypasses all `z-index`, `overflow: hidden`, and ancestor transform/opacity containment. |
+| Promoted directly to the browser's internal **Top Layer**. Bypasses all `z-index`, `overflow: hidden`, and ancestor transform/opacity containment. |
 | **Backdrop Element** | Requires rendering a separate overlay `div` with styling and click listeners.
 
- | Provides native `::backdrop` pseudo-element managed directly by the engine compositor. |
+| Provides native `::backdrop` pseudo-element managed directly by the engine compositor. |
 | **Focus Trapping** | Requires a manual focus-trap script to intercept Tab / Shift+Tab and loop focusable DOM elements. | Browser engine enforces focus trapping out of the box; tabbing cannot escape the dialog boundaries. |
 | **Background Inactivity** | Background elements remain accessible to screen readers unless manually marked with `aria-hidden="true"` or `inert`. | Automatically treats all sibling and ancestor DOM trees outside the dialog as **inert** (pointer events blocked and removed from the accessibility tree).
 
- |
+|
 | **Keyboard Dismissal** | Requires manual `keydown` event listeners bound to `document` checking for `e.key === "Escape"`.
 
- | Browser natively intercepts Escape, triggers the `cancel` event (which can be `preventDefault`ed if needed), and executes the native `close` event.
+| Browser natively intercepts Escape, triggers the `cancel` event (which can be `preventDefault`ed if needed), and executes the native `close` event.
 
- |
+|
 | **Focus Restoration** | Requires storing `document.activeElement` prior to mount and restoring focus manually on unmount. | Browser engine automatically restores keyboard focus to the triggering element once the dialog closes. |
 
 ---
@@ -39,7 +39,7 @@ While `<dialog>` eliminates significant boilerplate, a production React implemen
 
 Unlike popovers (`popover="auto"`), `<dialog>` does not natively close when clicking outside on the `::backdrop`. Because clicks on `::backdrop` register on the `<dialog>` element itself, you detect bounds:
 
-```tsx
+```js
 const handleDialogClick = (e: React.MouseEvent<HTMLDialogElement>) => {
   const dialog = e.currentTarget;
   const rect = dialog.getBoundingClientRect();
@@ -60,15 +60,10 @@ const handleDialogClick = (e: React.MouseEvent<HTMLDialogElement>) => {
 
 When a user presses Escape, the browser calls `.close()` natively and fires the `close` event without notifying React state first. Passing `onClose={onClose}` (as shown in the snippet) ensures the parent component's `open` state stays synchronized:
 
-```tsx
-<dialog
-  ref={ref}
-  onClick={handleDialogClick}
-  onClose={onClose}
->
+```js
+<dialog ref={ref} onClick={handleDialogClick} onClose={onClose}>
   {children}
 </dialog>
-
 ```
 
 #### 3. Enter/Exit Animations
@@ -79,7 +74,11 @@ Because elements transitioning into or out of the Top Layer change their `displa
 dialog {
   opacity: 0;
   transform: scale(0.95);
-  transition: opacity 0.2s ease-out, transform 0.2s ease-out, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
 }
 
 dialog[open] {
@@ -96,7 +95,10 @@ dialog[open] {
 
 dialog::backdrop {
   background-color: rgb(0 0 0 / 0%);
-  transition: background-color 0.2s ease-out, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+  transition:
+    background-color 0.2s ease-out,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
 }
 
 dialog[open]::backdrop {
@@ -108,7 +110,6 @@ dialog[open]::backdrop {
     background-color: rgb(0 0 0 / 0%);
   }
 }
-
 ```
 
 Native <dialog> in React — technical review
@@ -117,41 +118,42 @@ Your explanation captures the main architectural shift correctly: a modal opened
 For a senior React interview, however, a few details need refinement—especially focus handling, backdrop clicks, React state synchronization, and animations.
 Important corrections
 Topic More precise explanation
-Top Layer showModal() places the dialog in the browser's top layer. It is not affected by ordinary ancestor stacking contexts, clipping, or z-index competition.  MDN+1
-Focus management The browser moves focus into the modal, keeps keyboard navigation within it, and generally restores focus to the opener when it closes.  web.dev+1
-Background inactivity The rest of the same document becomes inert while the modal is open. This is browser-managed; you do not need to manually add aria-hidden to every background element.  MDN+1
-Escape Escape triggers the cancel event. If it isn't prevented, the browser closes the dialog and fires close. These are two distinct events.  MDN
-Backdrop dismissal "Your manual click handling is a useful fallback, but newer browsers also support declarative light-dismiss through closedby=""any"". Check browser support before relying on it.  html.spec.whatwg.org+1"
-Animations '@starting-style, discrete display transitions, and overlay transitions can animate entry and exit. However, overlay and transition-behavior support should be checked for your browser targets.  MDN+2
+Top Layer showModal() places the dialog in the browser's top layer. It is not affected by ordinary ancestor stacking contexts, clipping, or z-index competition. MDN+1
+Focus management The browser moves focus into the modal, keeps keyboard navigation within it, and generally restores focus to the opener when it closes. web.dev+1
+Background inactivity The rest of the same document becomes inert while the modal is open. This is browser-managed; you do not need to manually add aria-hidden to every background element. MDN+1
+Escape Escape triggers the cancel event. If it isn't prevented, the browser closes the dialog and fires close. These are two distinct events. MDN
+Backdrop dismissal "Your manual click handling is a useful fallback, but newer browsers also support declarative light-dismiss through closedby=""any"". Check browser support before relying on it. html.spec.whatwg.org+1"
+Animations '@starting-style, discrete display transitions, and overlay transitions can animate entry and exit. However, overlay and transition-behavior support should be checked for your browser targets. MDN+2
 One important distinction: show() opens a non-modal dialog. Use showModal() when you need the modal behavior described above.
 Recommended React implementation
 A good React wrapper should synchronize the browser's dialog state with the parent's open state, rather than treating the DOM and React state as independent sources of truth.
 import { useEffect, useRef } from "react";
 
 type ModalProps = {
-  open: boolean;
-  onClose: () => void;
-  children: React.ReactNode;
+open: boolean;
+onClose: () => void;
+children: React.ReactNode;
 };
 
 export function Modal({ open, onClose, children }: ModalProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+const dialogRef = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
+useEffect(() => {
+const dialog = dialogRef.current;
+if (!dialog) return;
 
     if (open && !dialog.open) {
       dialog.showModal();
     } else if (!open && dialog.open) {
       dialog.close();
     }
-  }, [open]);
 
-  const handleBackdropClick = (
-    event: React.MouseEvent<HTMLDialogElement>
-  ) => {
-    const dialog = event.currentTarget;
+}, [open]);
+
+const handleBackdropClick = (
+event: React.MouseEvent<HTMLDialogElement>
+) => {
+const dialog = event.currentTarget;
 
     // Only consider clicks targeted directly at the dialog.
     if (event.target !== dialog) return;
@@ -167,17 +169,18 @@ export function Modal({ open, onClose, children }: ModalProps) {
     if (clickedOutside) {
       dialog.close();
     }
-  };
 
-  return (
-    <dialog
+};
+
+return (
+<dialog
       ref={dialogRef}
       onClick={handleBackdropClick}
       onClose={onClose}
       aria-labelledby="modal-title"
     >
-      <div className="modal-content">
-        <h2 id="modal-title">Modal title</h2>
+<div className="modal-content">
+<h2 id="modal-title">Modal title</h2>
 
         {children}
 
@@ -186,18 +189,19 @@ export function Modal({ open, onClose, children }: ModalProps) {
         </button>
       </div>
     </dialog>
-  );
+
+);
 }
 
 Parent usage:
 function App() {
-  const [open, setOpen] = useState(false);
+const [open, setOpen] = useState(false);
 
-  return (
-    <>
-      <button onClick={() => setOpen(true)}>
-        Open modal
-      </button>
+return (
+<>
+<button onClick={() => setOpen(true)}>
+Open modal
+</button>
 
       <Modal
         open={open}
@@ -206,7 +210,8 @@ function App() {
         <p>Modal content goes here.</p>
       </Modal>
     </>
-  );
+
+);
 }
 
 Why this works:
@@ -216,9 +221,9 @@ Why this works:
 3. Escape and programmatic closing trigger the native close event.
 4. onClose synchronizes the parent's React state.
 5. The close button uses the native close() method.
-For production, give each dialog a unique accessible title ID rather than hardcoding modal-title. Also, keep the dialog's own padding at zero and put visual padding on .modal-content; this makes the backdrop-click bounds check less likely to mistake dialog padding for a backdrop click.
-Modern light-dismiss alternative
-Where supported, you can avoid the manual backdrop-click handler:
+   For production, give each dialog a unique accessible title ID rather than hardcoding modal-title. Also, keep the dialog's own padding at zero and put visual padding on .modal-content; this makes the backdrop-click bounds check less likely to mistake dialog padding for a backdrop click.
+   Modern light-dismiss alternative
+   Where supported, you can avoid the manual backdrop-click handler:
 
 <dialog closedby="any">
   <div className="modal-content">
@@ -232,51 +237,51 @@ closedby values:
 - any: allows backdrop clicks, Escape, and developer-initiated closing.
 - closerequest: allows close requests such as Escape, but not backdrop dismissal.
 - none: only developer-initiated closing.
-Check support in your target browsers and React TypeScript definitions.
+  Check support in your target browsers and React TypeScript definitions.
 
 html.spec.whatwg.org+1
 
 Animation CSS
 Your animation approach is valid. Here is a slightly cleaner version:
 dialog {
-  opacity: 0;
-  transform: scale(0.95);
+opacity: 0;
+transform: scale(0.95);
 
-  transition:
-    opacity 200ms ease,
-    transform 200ms ease,
-    display 200ms allow-discrete,
-    overlay 200ms allow-discrete;
+transition:
+opacity 200ms ease,
+transform 200ms ease,
+display 200ms allow-discrete,
+overlay 200ms allow-discrete;
 }
 
 dialog[open] {
-  opacity: 1;
-  transform: scale(1);
+opacity: 1;
+transform: scale(1);
 }
 
 @starting-style {
-  dialog[open] {
-    opacity: 0;
-    transform: scale(0.95);
-  }
+dialog[open] {
+opacity: 0;
+transform: scale(0.95);
+}
 }
 
 dialog::backdrop {
-  background: rgb(0 0 0 / 0%);
-  transition:
-    background-color 200ms ease,
-    display 200ms allow-discrete,
-    overlay 200ms allow-discrete;
+background: rgb(0 0 0 / 0%);
+transition:
+background-color 200ms ease,
+display 200ms allow-discrete,
+overlay 200ms allow-discrete;
 }
 
 dialog[open]::backdrop {
-  background: rgb(0 0 0 / 50%);
+background: rgb(0 0 0 / 50%);
 }
 
 @starting-style {
-  dialog[open]::backdrop {
-    background: rgb(0 0 0 / 0%);
-  }
+dialog[open]::backdrop {
+background: rgb(0 0 0 / 0%);
+}
 }
 
 Consider a prefers-reduced-motion rule for users who prefer reduced animation.
@@ -290,7 +295,7 @@ Senior React interview questions
 6. How would you prevent Escape from closing a dialog when a form has unsaved changes?
 7. How would you support multiple dialogs without ID collisions?
 8. How would you implement an exit animation without immediately removing the dialog from the Top Layer?
-Interview takeaway: Native <dialog> is not just a semantic replacement for a div. It delegates important modal behavior to the browser, while React remains responsible for application state, rendering, and business logic.
+   Interview takeaway: Native <dialog> is not just a semantic replacement for a div. It delegates important modal behavior to the browser, while React remains responsible for application state, rendering, and business logic.
 
 Useful reference: MDN — HTML dialog element.
 
@@ -325,9 +330,9 @@ dialog?.close();
 
 **Real-world scenario:** Use `showModal()` for a payment confirmation or delete confirmation. Use `show()` for a non-blocking inspector or informational panel.
 
-**Interview answer:** `showModal()` activates the browser's native modal behavior, whereas setting `open` only makes the dialog visible and non-modal. 
+**Interview answer:** `showModal()` activates the browser's native modal behavior, whereas setting `open` only makes the dialog visible and non-modal.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+1
 
@@ -359,9 +364,9 @@ These events represent two different stages of dismissal.
 
 If the `cancel` event is not prevented, the browser closes the dialog and then fires `close`.
 
-**Interview answer:** `cancel` is a cancellable request to close; `close` is notification that the dialog has already closed. 
+**Interview answer:** `cancel` is a cancellable request to close; `close` is notification that the dialog has already closed.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+1
 
@@ -439,9 +444,9 @@ Examples of features that use the Top Layer include:
 - Popovers
 - Fullscreen elements
 
-**Interview answer:** `z-index` operates within CSS stacking contexts, while the Top Layer is a browser-managed layer above normal document stacking. 
+**Interview answer:** `z-index` operates within CSS stacking contexts, while the Top Layer is a browser-managed layer above normal document stacking.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+1
 
@@ -545,9 +550,9 @@ function EditDialog() {
 
 **Important:** The same `cancel` event can be triggered by `requestClose()`, not just Escape. A direct call to `close()` bypasses the cancellation request, so use it only after the user has confirmed the action.
 
-**Interview answer:** Intercept the cancellable `cancel` event, prevent the default close when the form is dirty, and show a confirmation UI. Close only after the user confirms discarding changes. 
+**Interview answer:** Intercept the cancellable `cancel` event, prevent the default close when the form is dirty, and show a confirmation UI. Close only after the user confirms discarding changes.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+1
 
@@ -600,9 +605,9 @@ Every instance receives its own title ID.
 - Escape closes the topmost modal dialog first.
 - Avoid opening the same dialog twice with `showModal()`; check `dialog.open`.
 
-**Interview answer:** Use `useId()` for unique accessibility IDs and refs for direct DOM operations. Let the browser manage the order of native modal dialogs. 
+**Interview answer:** Use `useId()` for unique accessibility IDs and refs for direct DOM operations. Let the browser manage the order of native modal dialogs.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+1
 
@@ -674,9 +679,9 @@ dialog[open]::backdrop {
 
 **Important React consideration:** Keep the dialog component mounted while the native close transition runs. Do not write `{open && <dialog />}` if that causes React to remove it immediately when `open` becomes false.
 
-With the CSS `overlay` transition, the browser can keep the closing dialog in the Top Layer until the transition completes. 
+With the CSS `overlay` transition, the browser can keep the closing dialog in the Top Layer until the transition completes.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+1
 

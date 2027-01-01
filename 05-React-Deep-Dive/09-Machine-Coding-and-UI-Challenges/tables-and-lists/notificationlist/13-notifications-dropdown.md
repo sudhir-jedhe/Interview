@@ -12,11 +12,10 @@ Order Delivered
 View All
 ```
 
-```tsx
+```js
 <Badge count={unreadCount}>
   <BellIcon />
 </Badge>
 ```
 
-***
-
+---

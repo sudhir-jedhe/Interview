@@ -6,8 +6,8 @@
 
 ## Adding `useMemo` here — a net negative
 
-```jsx
-import { useState, useMemo } from 'react';
+```js
+import { useState, useMemo } from "react";
 
 function FullNameOverMemoized({ firstName, lastName }) {
   // Unnecessary: useMemo has to (1) allocate storage for the cached value
@@ -16,7 +16,7 @@ function FullNameOverMemoized({ firstName, lastName }) {
   // rerun a computation that is itself cheaper than steps 1-2 combined.
   const fullName = useMemo(
     () => `${firstName} ${lastName}`.trim(),
-    [firstName, lastName]
+    [firstName, lastName],
   );
   return <p>{fullName}</p>;
 }
@@ -31,7 +31,7 @@ function FullNameOverMemoized({ firstName, lastName }) {
 
 ## The correct version
 
-```jsx
+```js
 function FullName({ firstName, lastName }) {
   const fullName = `${firstName} ${lastName}`.trim();
   return <p>{fullName}</p>;

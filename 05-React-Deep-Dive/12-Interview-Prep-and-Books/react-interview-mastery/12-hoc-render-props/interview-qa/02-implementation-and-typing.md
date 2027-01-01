@@ -2,10 +2,11 @@
 
 **Q: Rewrite a simple `withLoading` HOC as a custom hook usage instead.**
 
-```jsx
+```js
 // HOC version
 function withLoading(Wrapped) {
-  return ({ isLoading, ...rest }) => isLoading ? <Spinner /> : <Wrapped {...rest} />;
+  return ({ isLoading, ...rest }) =>
+    isLoading ? <Spinner /> : <Wrapped {...rest} />;
 }
 
 // Hook version — no extra wrapper component needed

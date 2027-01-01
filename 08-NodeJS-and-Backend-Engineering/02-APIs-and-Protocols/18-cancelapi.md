@@ -8,7 +8,7 @@ One common way to cancel an API request in React is by using the `AbortControlle
 
 #### Example
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 
 function MyComponent() {
@@ -75,7 +75,7 @@ If you're using **Axios** for HTTP requests, it has built-in support for canceli
 
 #### Example
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -141,7 +141,7 @@ For more complex use cases, you can use `useRef` to persist the `AbortController
 
 #### Example
 
-```jsx
+```js
 import React, { useEffect, useState, useRef } from "react";
 
 function MyComponent() {
@@ -259,7 +259,7 @@ Your breakdown covers the core techniques well. However, there are two crucial m
 
 Axios formally deprecated `axios.CancelToken` (starting in v0.22.0). Modern Axios uses the standard native `AbortController` API instead:
 
-```jsx
+```js
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -302,7 +302,7 @@ const abortControllerRef = useRef(new AbortController());
 
 - **Why it breaks:** An `AbortController` instance **cannot be reused once `.abort()` has been called**.
 - In React 18+ (Development Mode with `<React.StrictMode>`), React intentionally **mounts $\rightarrow$ unmounts $\rightarrow$ remounts** your component immediately.
-- On the double-mount, your `useRef` will hold an `AbortController` whose signal has *already been aborted*, causing subsequent fetch requests to fail immediately!
+- On the double-mount, your `useRef` will hold an `AbortController` whose signal has _already been aborted_, causing subsequent fetch requests to fail immediately!
 - **Rule:** Always instantiate a fresh `AbortController` **inside** the `useEffect` body rather than in a ref or global variable.
 
 ---

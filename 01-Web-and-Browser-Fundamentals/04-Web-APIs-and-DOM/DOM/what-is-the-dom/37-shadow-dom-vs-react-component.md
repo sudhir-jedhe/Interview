@@ -2,7 +2,7 @@
 
 ## React Component
 
-```jsx
+```js
 function VideoPlayer() {
   return <video />;
 }
@@ -13,7 +13,7 @@ Styles can leak in/out
 Lives in React Tree
 ```
 
-***
+---
 
 ## Shadow DOM Component
 
@@ -25,5 +25,4 @@ DOM encapsulated
 Framework agnostic
 ```
 
-***
-
+---

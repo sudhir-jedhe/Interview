@@ -1,11 +1,11 @@
 # What Does `useSearchParams` Return, and What Happens After Calling `setSearchParams`?
 
-```jsx
+```js
 function Filters() {
   const [params, setParams] = useSearchParams();
-  console.log('render, category =', params.get('category'));
+  console.log("render, category =", params.get("category"));
   return (
-    <button onClick={() => setParams({ category: 'shoes' })}>
+    <button onClick={() => setParams({ category: "shoes" })}>
       Filter shoes
     </button>
   );

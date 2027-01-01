@@ -14,22 +14,22 @@ The differences between **Children Props**, **JSX Slot Props**, and **Render Pro
 
 JSX slot props are mechanically identical to `props.children`—they just use named keys instead of the reserved `children` key.
 
-```jsx
+```js
 // Grandparent renders:
 function App() {
   return (
-    <Card 
-      topSlot={<Header />}      // Element instantiated in App
-      bottomSlot={<Footer />}   // Element instantiated in App
+    <Card
+      topSlot={<Header />} // Element instantiated in App
+      bottomSlot={<Footer />} // Element instantiated in App
     >
-      <BodyContent />           // Element instantiated in App
+      <BodyContent /> // Element instantiated in App
     </Card>
   );
 }
 
 // Card wrapper:
 function Card({ topSlot, bottomSlot, children }) {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState("dark");
   return (
     <div className={theme}>
       {topSlot}
@@ -38,11 +38,10 @@ function Card({ topSlot, bottomSlot, children }) {
     </div>
   );
 }
-
 ```
 
-* **Execution Flow:** `App` creates the React Element objects (`Header`, `Footer`, `BodyContent`) once during its own render pass.
-* **Fiber Traversal:** When `Card` re-renders (e.g., `theme` changes), it simply returns the pre-existing element references passed into its props. In `beginWork()`, React compares `oldProps.topSlot === newProps.topSlot` ($===$ check passes) and bails out of rendering `Header`, `Footer`, and `BodyContent`.
+- **Execution Flow:** `App` creates the React Element objects (`Header`, `Footer`, `BodyContent`) once during its own render pass.
+- **Fiber Traversal:** When `Card` re-renders (e.g., `theme` changes), it simply returns the pre-existing element references passed into its props. In `beginWork()`, React compares `oldProps.topSlot === newProps.topSlot` ($===$ check passes) and bails out of rendering `Header`, `Footer`, and `BodyContent`.
 
 ---
 
@@ -50,41 +49,36 @@ function Card({ topSlot, bottomSlot, children }) {
 
 Render props pass a **function** rather than an evaluated React Element object, allowing the parent wrapper to inject internal state.
 
-```jsx
+```js
 function DataFetcher({ render }) {
   const [data, setData] = useState(null);
   // Invokes function during DataFetcher's render pass:
-  return <div>{render(data)}</div>; 
+  return <div>{render(data)}</div>;
 }
 
 function App() {
-  return (
-    <DataFetcher 
-      render={(data) => <ExpensiveView data={data} />} 
-    />
-  );
+  return <DataFetcher render={(data) => <ExpensiveView data={data} />} />;
 }
-
 ```
 
-* **Execution Flow:** `DataFetcher` executes the `render()` function **inside its own render lifecycle**.
-* **Fiber Traversal:** Every time `DataFetcher` re-renders, the function runs again, calling `jsx(ExpensiveView, { data })`. This allocates a brand-new object in memory with a new identity. React Fiber's `oldProps === newProps` reference check fails, forcing `ExpensiveView` to re-execute unless `ExpensiveView` is explicitly wrapped in `React.memo`.
+- **Execution Flow:** `DataFetcher` executes the `render()` function **inside its own render lifecycle**.
+- **Fiber Traversal:** Every time `DataFetcher` re-renders, the function runs again, calling `jsx(ExpensiveView, { data })`. This allocates a brand-new object in memory with a new identity. React Fiber's `oldProps === newProps` reference check fails, forcing `ExpensiveView` to re-execute unless `ExpensiveView` is explicitly wrapped in `React.memo`.
 
 ---
 
 **2. Performance Breakdown**
 
-* **Memory Allocation:**
-* **Children & Slots:** Lowest allocation cost. Elements are created only when the outer scope re-renders.
-* **Render Props:** Creates a new closure on every outer render (unless wrapped in `useCallback`) AND instantiates a new React Element object on every inner execution.
+- **Memory Allocation:**
+- **Children & Slots:** Lowest allocation cost. Elements are created only when the outer scope re-renders.
+- **Render Props:** Creates a new closure on every outer render (unless wrapped in `useCallback`) AND instantiates a new React Element object on every inner execution.
 
-* **Reconciliation Cost:**
-* **Children & Slots:** React skips `beginWork()` for child subtrees entirely when the wrapper updates.
-* **Render Props:** React must enter `beginWork()` for the rendered child on every wrapper state change. If the inner component is heavy, it needs `React.memo` + stable prop primitives.
+- **Reconciliation Cost:**
+- **Children & Slots:** React skips `beginWork()` for child subtrees entirely when the wrapper updates.
+- **Render Props:** React must enter `beginWork()` for the rendered child on every wrapper state change. If the inner component is heavy, it needs `React.memo` + stable prop primitives.
 
-* **Use Case Suitability:**
-* **Children / Slots:** Best for structural wrappers (dialogs, sidebars, grids, layout frames) where layout changes independently of content.
-* **Render Props:** Best when child UI *directly depends on state owned by the parent* (e.g., virtualized list item index/scroll metrics, mouse coordinate trackers).
+- **Use Case Suitability:**
+- **Children / Slots:** Best for structural wrappers (dialogs, sidebars, grids, layout frames) where layout changes independently of content.
+- **Render Props:** Best when child UI _directly depends on state owned by the parent_ (e.g., virtualized list item index/scroll metrics, mouse coordinate trackers).
 
 # **Children Props vs Render Props vs JSX Slot Props – Senior-Level React Review**
 
@@ -118,11 +112,7 @@ The caller supplies content through the special `children` prop.
 Named element composition
 
 ```javascript
-<Card
-  header={<Header />}
-  body={<Body />}
-  footer={<Footer />}
-/>
+<Card header={<Header />} body={<Body />} footer={<Footer />} />
 ```
 
 The caller supplies content through explicitly named props.
@@ -132,9 +122,7 @@ The caller supplies content through explicitly named props.
 Function composition
 
 ```javascript
-<DataProvider
-  render={(data) => <DataView data={data} />}
-/>
+<DataProvider render={(data) => <DataView data={data} />} />
 ```
 
 The caller supplies a function that returns React content.
@@ -145,7 +133,7 @@ The main difference is not simply when an element is created. It is also **who c
 
 Consider:
 
-```jsx
+```js
 function App() {
   return (
     <Card>
@@ -159,11 +147,7 @@ function Card({ children }) {
 
   return (
     <div className={theme}>
-      <button
-        onClick={() =>
-          setTheme(theme === "light" ? "dark" : "light")
-        }
-      >
+      <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
         Change theme
       </button>
 
@@ -218,7 +202,7 @@ function App() {
 
 Inside `Card`:
 
-```jsx
+```js
 function Card({ header, sidebar, content }) {
   const [theme, setTheme] = useState("light");
 
@@ -240,15 +224,13 @@ The difference is API organization, not a special React performance mechanism.
 
 Consider:
 
-```jsx
+```js
 function DataProvider({ render }) {
   const [count, setCount] = useState(0);
 
   return (
     <div>
-      <button onClick={() => setCount(c => c + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
 
       {render(count)}
     </div>
@@ -260,13 +242,7 @@ Usage:
 
 ```javascript
 function App() {
-  return (
-    <DataProvider
-      render={(count) => (
-        <ExpensiveView count={count} />
-      )}
-    />
-  );
+  return <DataProvider render={(count) => <ExpensiveView count={count} />} />;
 }
 ```
 
@@ -290,11 +266,11 @@ ExpensiveView renders if required
 
 When `count` changes:
 
-* `DataProvider` renders again.
-* Its render function executes again.
-* A new React element is created.
-* React reconciles that element against the previous one.
-* The child component may render again because its props changed.
+- `DataProvider` renders again.
+- Its render function executes again.
+- A new React element is created.
+- React reconciles that element against the previous one.
+- The child component may render again because its props changed.
 
 However, a new React element object does not mean React must recreate the DOM.
 
@@ -308,23 +284,19 @@ This distinction is essential:
 
 Suppose the render function returns a component with unchanged props:
 
-```jsx
-const ExpensiveView = React.memo(
-  function ExpensiveView({ title }) {
-    console.log("ExpensiveView rendered");
+```js
+const ExpensiveView = React.memo(function ExpensiveView({ title }) {
+  console.log("ExpensiveView rendered");
 
-    return <h2>{title}</h2>;
-  }
-);
+  return <h2>{title}</h2>;
+});
 
 function DataProvider({ render }) {
   const [count, setCount] = useState(0);
 
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>
 
       {render()}
     </>
@@ -332,31 +304,23 @@ function DataProvider({ render }) {
 }
 
 function App() {
-  return (
-    <DataProvider
-      render={() => (
-        <ExpensiveView title="Dashboard" />
-      )}
-    />
-  );
+  return <DataProvider render={() => <ExpensiveView title="Dashboard" />} />;
 }
 ```
 
 Here:
 
-* The render function executes again.
-* A new React element is created.
-* `ExpensiveView` receives the same primitive prop.
-* `React.memo` can skip executing `ExpensiveView`.
+- The render function executes again.
+- A new React element is created.
+- `ExpensiveView` receives the same primitive prop.
+- `React.memo` can skip executing `ExpensiveView`.
 
 The parent still performs rendering and reconciliation work, but the expensive child component can avoid rendering.
 
 If you pass a new object or function as a prop, shallow comparison may fail:
 
 ```javascript
-<ExpensiveView
-  config={{ theme: "dark" }}
-/>
+<ExpensiveView config={{ theme: "dark" }} />
 ```
 
 A new `config` object is created on each execution.
@@ -378,9 +342,9 @@ A new `config` object is created on each execution.
 
 There is a small but meaningful distinction:
 
-* Children and slot elements are created when their caller renders.
-* Render functions may be created when their caller renders.
-* Calling a render function may create new React elements on each execution.
+- Children and slot elements are created when their caller renders.
+- Render functions may be created when their caller renders.
+- Calling a render function may create new React elements on each execution.
 
 But do not overstate the performance difference.
 
@@ -394,24 +358,21 @@ This is where render props provide a real advantage.
 function MouseTracker({ children }) {
   const [position, setPosition] = useState({
     x: 0,
-    y: 0
+    y: 0,
   });
 
   useEffect(() => {
     function handleMouseMove(event) {
       setPosition({
         x: event.clientX,
-        y: event.clientY
+        y: event.clientY,
       });
     }
 
     window.addEventListener("mousemove", handleMouseMove);
 
     return () => {
-      window.removeEventListener(
-        "mousemove",
-        handleMouseMove
-      );
+      window.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
 
@@ -447,24 +408,21 @@ For a modern React application, a custom hook may be simpler:
 function useMousePosition() {
   const [position, setPosition] = useState({
     x: 0,
-    y: 0
+    y: 0,
   });
 
   useEffect(() => {
     function handleMouseMove(event) {
       setPosition({
         x: event.clientX,
-        y: event.clientY
+        y: event.clientY,
       });
     }
 
     window.addEventListener("mousemove", handleMouseMove);
 
     return () => {
-      window.removeEventListener(
-        "mousemove",
-        handleMouseMove
-      );
+      window.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
 
@@ -478,7 +436,11 @@ Usage:
 function App() {
   const { x, y } = useMousePosition();
 
-  return <p>Mouse: {x}, {y}</p>;
+  return (
+    <p>
+      Mouse: {x}, {y}
+    </p>
+  );
 }
 ```
 
@@ -494,7 +456,7 @@ Use for generic wrappers, cards, dialogs, panels and reusable containers.
 
 Example: `<Modal><LoginForm /></Modal>`
 
-[Releasing a Major UI Rewrite  – Bonsai](https://images.openai.com/static-rsc-4/tlwXf0sMqWWoCe8pD3NUvI0W00HrL4bE4MefyTGs9lywd0xbumfq6-oX_AuPcAJ5H0o3leqOje8iTJytwh8NrdrCuMkprq0m022lWYGaKCprizpZcGRRjUv6PSbf0K4MaEBVS4O6MODeslidC511dj50Bt5ctVN5x6qY3xkyH8A?purpose=inline)
+[Releasing a Major UI Rewrite – Bonsai](https://images.openai.com/static-rsc-4/tlwXf0sMqWWoCe8pD3NUvI0W00HrL4bE4MefyTGs9lywd0xbumfq6-oX_AuPcAJ5H0o3leqOje8iTJytwh8NrdrCuMkprq0m022lWYGaKCprizpZcGRRjUv6PSbf0K4MaEBVS4O6MODeslidC511dj50Bt5ctVN5x6qY3xkyH8A?purpose=inline)
 
 **JSX slot props**
 
@@ -527,7 +489,7 @@ Example: `<VirtualList renderItem={(item, index) => ...}/>`
 
 Consider:
 
-```jsx
+```js
 const renderContent = useCallback(() => {
   return <ExpensiveView title="Dashboard" />;
 }, []);
@@ -545,10 +507,10 @@ it creates a new React element.
 
 Therefore:
 
-* `useCallback` memoizes the function reference.
-* It does not memoize the function's return value.
-* `useMemo` can memoize a returned React element when its dependencies are unchanged.
-* `React.memo` can prevent a component from executing when its props compare equal.
+- `useCallback` memoizes the function reference.
+- It does not memoize the function's return value.
+- `useMemo` can memoize a returned React element when its dependencies are unchanged.
+- `React.memo` can prevent a component from executing when its props compare equal.
 
 These are three different optimization mechanisms.
 

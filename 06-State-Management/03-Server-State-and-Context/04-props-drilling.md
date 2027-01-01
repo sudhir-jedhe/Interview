@@ -6,8 +6,8 @@ While this is a natural and common way to pass data in React (since React uses a
 
 ### Example of Props Drilling
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 // Component 1: Top-level parent
 function App() {
@@ -50,8 +50,8 @@ The **Context API** allows you to share values across the component tree without
 
 #### Example using React Context
 
-```jsx
-import React, { createContext, useContext } from 'react';
+```js
+import React, { createContext, useContext } from "react";
 
 // Step 1: Create a Context
 const MessageContext = createContext();
@@ -59,7 +59,7 @@ const MessageContext = createContext();
 // Step 2: Parent component that provides the context value
 function App() {
   const message = "Hello from App!";
-  
+
   return (
     <MessageContext.Provider value={message}>
       <Parent />
@@ -105,10 +105,10 @@ If your application grows and you need a more robust solution to manage state ac
 
 ```js
 // store.js
-import { createStore } from 'redux';
+import { createStore } from "redux";
 
 const initialState = {
-  message: "Hello from Redux!"
+  message: "Hello from Redux!",
 };
 
 function reducer(state = initialState, action) {
@@ -125,11 +125,11 @@ export default store;
 
 1. **Provider Component**:
 
-```jsx
-import React from 'react';
-import { Provider } from 'react-redux';
-import store from './store';
-import App from './App';
+```js
+import React from "react";
+import { Provider } from "react-redux";
+import store from "./store";
+import App from "./App";
 
 function Root() {
   return (
@@ -144,9 +144,9 @@ export default Root;
 
 1. **Accessing the State in Components**:
 
-```jsx
-import React from 'react';
-import { useSelector } from 'react-redux';
+```js
+import React from "react";
+import { useSelector } from "react-redux";
 
 function Child() {
   const message = useSelector((state) => state.message);
@@ -170,8 +170,8 @@ Another way to avoid props drilling is through **render props** or **function-as
 
 #### Example using Render Props
 
-```jsx
-import React from 'react';
+```js
+import React from "react";
 
 // Render prop component
 function MessageProvider({ render }) {
@@ -184,9 +184,7 @@ function Child({ message }) {
 }
 
 function App() {
-  return (
-    <MessageProvider render={(message) => <Child message={message} />} />
-  );
+  return <MessageProvider render={(message) => <Child message={message} />} />;
 }
 
 export default App;
@@ -207,8 +205,8 @@ For scenarios where state is only needed in a few components, **React hooks** su
 
 #### Example with `useState`
 
-```jsx
-import React, { useState } from 'react';
+```js
+import React, { useState } from "react";
 
 function App() {
   const [message, setMessage] = useState("Hello from App!");

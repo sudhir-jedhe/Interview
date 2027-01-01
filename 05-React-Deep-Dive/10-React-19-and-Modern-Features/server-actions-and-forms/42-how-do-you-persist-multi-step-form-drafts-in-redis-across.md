@@ -36,16 +36,16 @@ Encapsulate session resolution, reading, writing, and cleanup into a dedicated h
 
 ```typescript
 // lib/draft-storage.ts
-import { cookies } from 'next/headers';
-import { Redis } from '@upstash/redis';
-import type { WizardFormData } from '@/types/wizard';
+import { cookies } from "next/headers";
+import { Redis } from "@upstash/redis";
+import type { WizardFormData } from "@/types/wizard";
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL!,
   token: process.env.UPSTASH_REDIS_REST_TOKEN!,
 });
 
-const DRAFT_COOKIE_NAME = 'wizard_draft_sid';
+const DRAFT_COOKIE_NAME = "wizard_draft_sid";
 const DRAFT_TTL_SECONDS = 60 * 60 * 24; // 24 hours
 
 export interface DraftPayload {
@@ -64,9 +64,9 @@ export async function getOrCreateDraftSessionId(): Promise<string> {
   const newSid = crypto.randomUUID();
   cookieStore.set(DRAFT_COOKIE_NAME, newSid, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/',
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
     maxAge: DRAFT_TTL_SECONDS,
   });
 
@@ -85,7 +85,7 @@ export async function getDraft(): Promise<DraftPayload | null> {
 // 3. Save draft to Redis with TTL
 export async function saveDraft(
   currentStep: number,
-  data: Partial<WizardFormData>
+  data: Partial<WizardFormData>,
 ): Promise<void> {
   const sid = await getOrCreateDraftSessionId();
   const payload: DraftPayload = {
@@ -107,7 +107,6 @@ export async function clearDraft(): Promise<void> {
     cookieStore.delete(DRAFT_COOKIE_NAME);
   }
 }
-
 ```
 
 ---
@@ -118,20 +117,25 @@ Update the wizard action to synchronize state changes to Redis on every forward 
 
 ```typescript
 // app/actions/wizard.ts
-'use server';
+"use server";
 
-import { Step1Schema, Step2Schema, MasterWizardSchema, type WizardState } from '@/types/wizard';
-import { saveDraft, clearDraft } from '@/lib/draft-storage';
-import db from '@/lib/db';
+import {
+  Step1Schema,
+  Step2Schema,
+  MasterWizardSchema,
+  type WizardState,
+} from "@/types/wizard";
+import { saveDraft, clearDraft } from "@/lib/draft-storage";
+import db from "@/lib/db";
 
 export async function wizardAction(
   prevState: WizardState,
-  formData: FormData
+  formData: FormData,
 ): Promise<WizardState> {
-  const intent = formData.get('intent') as 'next' | 'back' | 'submit';
+  const intent = formData.get("intent") as "next" | "back" | "submit";
 
   // 1. Backwards Navigation
-  if (intent === 'back') {
+  if (intent === "back") {
     const newStep = Math.max(1, prevState.currentStep - 1);
     await saveDraft(newStep, prevState.data);
 
@@ -146,8 +150,8 @@ export async function wizardAction(
   // 2. Step 1 Validation & Redis Sync
   if (prevState.currentStep === 1) {
     const rawStep1 = {
-      email: formData.get('email'),
-      password: formData.get('password'),
+      email: formData.get("email"),
+      password: formData.get("password"),
     };
 
     const parsed = Step1Schema.safeParse(rawStep1);
@@ -155,7 +159,7 @@ export async function wizardAction(
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please fix the errors in Step 1.',
+        error: "Please fix the errors in Step 1.",
       };
     }
 
@@ -173,8 +177,8 @@ export async function wizardAction(
   // 3. Step 2 Validation & Redis Sync
   if (prevState.currentStep === 2) {
     const rawStep2 = {
-      fullName: formData.get('fullName'),
-      role: formData.get('role'),
+      fullName: formData.get("fullName"),
+      role: formData.get("role"),
     };
 
     const parsed = Step2Schema.safeParse(rawStep2);
@@ -182,7 +186,7 @@ export async function wizardAction(
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please fix the errors in Step 2.',
+        error: "Please fix the errors in Step 2.",
       };
     }
 
@@ -198,14 +202,14 @@ export async function wizardAction(
   }
 
   // 4. Final Submission
-  if (intent === 'submit' && prevState.currentStep === 3) {
+  if (intent === "submit" && prevState.currentStep === 3) {
     const fullValidation = MasterWizardSchema.safeParse(prevState.data);
 
     if (!fullValidation.success) {
       return {
         ...prevState,
         currentStep: 1,
-        error: 'Incomplete or invalid draft. Please start over.',
+        error: "Incomplete or invalid draft. Please start over.",
       };
     }
 
@@ -224,14 +228,13 @@ export async function wizardAction(
     } catch (err: any) {
       return {
         ...prevState,
-        error: err.message || 'Failed to complete registration.',
+        error: err.message || "Failed to complete registration.",
       };
     }
   }
 
   return prevState;
 }
-
 ```
 
 ---
@@ -240,7 +243,7 @@ export async function wizardAction(
 
 The Server Component reads the existing draft during the initial SSR render pass so page reloads immediately mount the user at their last saved step:
 
-```tsx
+```js
 // app/register/page.tsx (Server Component)
 import { getDraft } from '@/lib/draft-storage';
 import { RegistrationWizardClient } from '@/app/components/RegistrationWizardClient';
@@ -280,7 +283,7 @@ export default async function RegisterPage() {
 
 Pass the server-rehydrated state directly into `useActionState`:
 
-```tsx
+```js
 // app/components/RegistrationWizardClient.tsx
 'use client';
 
@@ -426,6 +429,6 @@ export function RegistrationWizardClient({
 
 ### Key Production Considerations
 
-* **Encrypt Sensitive Draft Data:** If drafts contain sensitive personally identifiable information (PII) or plaintext credentials prior to final hashing, use AES-256-GCM encryption on the JSON string before saving it to Redis.
-* **Sliding TTL:** Using `set(..., { ex: 86400 })` on every write refreshes the expiration window, ensuring active users don't have drafts expire mid-session while automatically pruning abandoned drafts.
-* **Progressive Enhancement Compatibility:** Because session cookies and standard form POST submissions work without JavaScript, page reloads and step navigation function seamlessly across full SSR roundtrips.
+- **Encrypt Sensitive Draft Data:** If drafts contain sensitive personally identifiable information (PII) or plaintext credentials prior to final hashing, use AES-256-GCM encryption on the JSON string before saving it to Redis.
+- **Sliding TTL:** Using `set(..., { ex: 86400 })` on every write refreshes the expiration window, ensuring active users don't have drafts expire mid-session while automatically pruning abandoned drafts.
+- **Progressive Enhancement Compatibility:** Because session cookies and standard form POST submissions work without JavaScript, page reloads and step navigation function seamlessly across full SSR roundtrips.

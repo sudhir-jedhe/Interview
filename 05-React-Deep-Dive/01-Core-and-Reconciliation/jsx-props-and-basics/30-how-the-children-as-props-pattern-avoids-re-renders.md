@@ -8,26 +8,25 @@ The **"children-as-props"** pattern avoids unnecessary re-renders through **refe
 
 When `Parent` owns rapidly changing state (`count`), every render invokes `ExpensiveChild`'s JSX factory again, creating a brand-new object reference every tick:
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = useState(0);
 
   return (
-    <div onClick={() => setCount(c => c + 1)}>
+    <div onClick={() => setCount((c) => c + 1)}>
       <p>Count: {count}</p>
       {/* ⚠️ Re-evaluates React.createElement(ExpensiveChild) on every click */}
       <ExpensiveChild />
     </div>
   );
 }
-
 ```
 
 ### The Pattern: Lifting Content to Grandparent and Passing `children`
 
 Move state into a wrapper component (`ScrollTracker` or `StatefulWrapper`) and pass `ExpensiveChild` in from above:
 
-```jsx
+```js
 // 1. Grandparent (App) creates the element once
 function App() {
   return (
@@ -42,13 +41,12 @@ function StatefulWrapper({ children }) {
   const [count, setCount] = useState(0);
 
   return (
-    <div onClick={() => setCount(c => c + 1)}>
+    <div onClick={() => setCount((c) => c + 1)}>
       <p>Count: {count}</p>
       {children} {/* Passed through unchanged */}
     </div>
   );
 }
-
 ```
 
 ---
@@ -57,7 +55,7 @@ function StatefulWrapper({ children }) {
 
 The performance difference comes down to **who calls `jsx()` / `React.createElement()**`.
 
-* In JSX, `<Component/>` is just syntactic sugar for an object creation function call:
+- In JSX, `<Component/>` is just syntactic sugar for an object creation function call:
 
 ```javascript
 // When App renders:
@@ -65,16 +63,15 @@ const childElement = jsx(ExpensiveChild, {}); // Object Reference: 0xAAAA
 
 // App passes 0xAAAA into StatefulWrapper props:
 const wrapperElement = jsx(StatefulWrapper, {
-  children: childElement // Reference 0xAAAA
+  children: childElement, // Reference 0xAAAA
 });
-
 ```
 
-* When `StatefulWrapper` updates its own state via `setCount`:
-* `App` does **not** re-render.
-* Because `App` did not re-run, no new `jsx(ExpensiveChild)` call occurs.
-* `StatefulWrapper` re-renders and evaluates `{children}`.
-* The reference to `children` passed in props remains the exact same in-memory object reference (`0xAAAA`).
+- When `StatefulWrapper` updates its own state via `setCount`:
+- `App` does **not** re-render.
+- Because `App` did not re-run, no new `jsx(ExpensiveChild)` call occurs.
+- `StatefulWrapper` re-renders and evaluates `{children}`.
+- The reference to `children` passed in props remains the exact same in-memory object reference (`0xAAAA`).
 
 ---
 
@@ -114,7 +111,6 @@ if (oldProps === newProps && workInProgress.type === current.type) {
   // No need to execute ExpensiveChild() function at all.
   return bailoutOnAlreadyFinishedWork(current, workInProgress, renderLanes);
 }
-
 ```
 
 Because `oldProps === newProps` is `true` via simple JavaScript reference comparison, React skips executing `ExpensiveChild`, avoiding Virtual DOM creation and reconciliation for that entire subtree.

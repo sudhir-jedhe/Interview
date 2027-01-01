@@ -1,6 +1,6 @@
 # Does the List Re-render with the New Item?
 
-```jsx
+```js
 function List() {
   const [items, setItems] = useState(["a", "b"]);
 
@@ -12,7 +12,11 @@ function List() {
   return (
     <div>
       <button onClick={addItem}>add</button>
-      <ul>{items.map((i, idx) => <li key={idx}>{i}</li>)}</ul>
+      <ul>
+        {items.map((i, idx) => (
+          <li key={idx}>{i}</li>
+        ))}
+      </ul>
     </div>
   );
 }

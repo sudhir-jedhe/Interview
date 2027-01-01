@@ -22,10 +22,10 @@ StrictMode intentionally double-renders components to surface:
 
 In development, StrictMode double-invokes:
 
-* Functional Component **bodies** (all code evaluated during render).
-* `useState`, `useMemo`, and `useReducer` **initializers**.
-* `useEffect` and `useLayoutEffect` **callbacks** (React runs `setup → cleanup → setup`).
-* Class component `constructor`, `render`, `shouldComponentUpdate`, and `getDerivedStateFromProps` methods.
+- Functional Component **bodies** (all code evaluated during render).
+- `useState`, `useMemo`, and `useReducer` **initializers**.
+- `useEffect` and `useLayoutEffect` **callbacks** (React runs `setup → cleanup → setup`).
+- Class component `constructor`, `render`, `shouldComponentUpdate`, and `getDerivedStateFromProps` methods.
 
 ---
 
@@ -37,7 +37,7 @@ In development, StrictMode double-invokes:
 
 Developers often get confused when seeing duplicate network requests in the browser Network tab during development and try to "hack" it using a `useRef` flag:
 
-```jsx
+```js
 // DON'T DO THIS: Hacky workaround to prevent double-fetch
 function UserList() {
   const isMounted = useRef(false);
@@ -49,15 +49,14 @@ function UserList() {
     fetchUsers();
   }, []);
 }
-
 ```
 
 ##### ✅ Correct Solution (Use AbortController or Dedicated Fetching Libraries)
 
 In standard `useEffect`, provide a proper **cleanup function** using native `AbortController`:
 
-```jsx
-import { useState, useEffect } from 'react';
+```js
+import { useState, useEffect } from "react";
 
 function UserList() {
   const [users, setUsers] = useState([]);
@@ -67,11 +66,11 @@ function UserList() {
 
     async function loadData() {
       try {
-        const res = await fetch('/api/users', { signal: controller.signal });
+        const res = await fetch("/api/users", { signal: controller.signal });
         const data = await res.json();
         setUsers(data);
       } catch (err) {
-        if (err.name !== 'AbortError') {
+        if (err.name !== "AbortError") {
           console.error(err);
         }
       }
@@ -85,7 +84,6 @@ function UserList() {
 
   return <div>{/* Render users */}</div>;
 }
-
 ```
 
 > **Note:** If you use modern data-fetching libraries like **TanStack Query (React Query)**, **SWR**, or **RTK Query**, automatic deduplication and cleanup are handled for you out-of-the-box.
@@ -96,26 +94,24 @@ function UserList() {
 
 ##### ❌ Impure Effect (Creates memory leaks in production)
 
-```jsx
+```js
 useEffect(() => {
-  window.addEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
   // Missing cleanup! StrictMode will attach 2 listeners in dev.
 }, []);
-
 ```
 
 ##### ✅ Correct Solution (Always Return Cleanup)
 
-```jsx
+```js
 useEffect(() => {
-  window.addEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
 
   // Proper Cleanup: Removes listener when component unmounts
   return () => {
-    window.removeEventListener('resize', handleResize);
+    window.removeEventListener("resize", handleResize);
   };
 }, []);
-
 ```
 
 ---
@@ -124,27 +120,25 @@ useEffect(() => {
 
 ##### ❌ Impure Render Logic
 
-```jsx
+```js
 let guestCount = 0; // Global/outer variable
 
 function Cup() {
   // Bad: Mutating an external variable during render!
-  guestCount = guestCount + 1; 
+  guestCount = guestCount + 1;
   return <h2>Tea cup for guest #{guestCount}</h2>;
 }
-
 ```
 
-*In StrictMode, `guestCount` will jump by +2 instead of +1 on mount, exposing the impurity.*
+_In StrictMode, `guestCount` will jump by +2 instead of +1 on mount, exposing the impurity._
 
 ##### ✅ Pure Render Logic
 
-```jsx
+```js
 function Cup({ guestNumber }) {
   // Pure: Calculation relies entirely on props/local variables
   return <h2>Tea cup for guest #{guestNumber}</h2>;
 }
-
 ```
 
 ---

@@ -6,7 +6,7 @@ Your code looks great! You're implementing a simple function to truncate a sente
 
 This file contains the function `truncateSentence` that performs the truncation logic.
 
-````jsx
+````js
 // truncateSentence.js
 export function
 
@@ -17,7 +17,7 @@ Here is a complete React implementation that truncates text after a set number o
 
 ## 1. The Truncate & Lock Component (`PaywallContent.jsx`)
 
-```jsx
+```js
 import React, { useState } from 'react';
 import './PaywallContent.css';
 
@@ -228,7 +228,7 @@ export default function PaywallContent({
 
 ## 3. Example Usage (`App.jsx`)
 
-```jsx
+```js
 import React from "react";
 import PaywallContent from "./PaywallContent";
 
@@ -345,13 +345,12 @@ Using the regular expression `/\s+/` ensures that multiple spaces are treated as
 
 ```javascript
 // ❌ Standard split creates empty elements if extra spaces exist
-"Hello   world".split(" "); 
+"Hello   world".split(" ");
 // Output: ["Hello", "", "", "world"]
 
 // ✅ Regex split handles multiple spaces cleanly
-"Hello   world".split(/\s+/); 
+"Hello   world".split(/\s+/);
 // Output: ["Hello", "world"]
-
 ```
 
 ---
@@ -393,7 +392,6 @@ export function truncateSentence(s, k) {
   // Slice first k words and join with a single space
   return words.slice(0, k).join(" ");
 }
-
 ```
 
 ---
@@ -418,7 +416,6 @@ console.log(truncateSentence("Hello", 10));
 
 console.log(truncateSentence("Hello world", 0));
 // Output: "" (k = 0)
-
 ```
 
 The time and space complexity of `String.prototype.split()` and `String.prototype.slice()` depend on string length, delimiter complexity, and underlying JavaScript engine mechanics (like V8).
@@ -433,7 +430,7 @@ The time and space complexity of `String.prototype.split()` and `String.prototyp
 | **`String.prototype.split(separator)` (Literal String)** | $\mathcal{O}(N)$                               | $\mathcal{O}(N)$ auxiliary space                                                         |
 | **`String.prototype.split(regex)` (Regex Separator)**    | $\mathcal{O}(N \cdot K)$ to $\mathcal{O}(2^N)$ | $\mathcal{O}(N)$ auxiliary space                                                         |
 
-*Where $N$ is the length of the source string, $M$ is the length of the sliced substring, and $K$ is the complexity of the regular expression match.*
+_Where $N$ is the length of the source string, $M$ is the length of the sliced substring, and $K$ is the complexity of the regular expression match._
 
 ---
 
@@ -505,7 +502,6 @@ function truncatePointer(str, k) {
   }
   return str;
 }
-
 ```
 
 To solve **LeetCode 1816: Truncate Sentence** without allocating a temporary array (which `str.split()` normally does in $\mathcal{O}(N)$ space), you can iterate through the string using a single pointer to count space characters.
@@ -522,11 +518,11 @@ Once you encounter the $k$-th space, you return a slice of the string from index
  * @param {number} k
  * @return {string}
  */
-var truncateSentence = function(s, k) {
+var truncateSentence = function (s, k) {
   let spacesSeen = 0;
-  
+
   for (let i = 0; i < s.length; i++) {
-    if (s[i] === ' ') {
+    if (s[i] === " ") {
       spacesSeen++;
       // As soon as we hit the k-th space, slice the prefix
       if (spacesSeen === k) {
@@ -534,21 +530,20 @@ var truncateSentence = function(s, k) {
       }
     }
   }
-  
+
   // If we didn't encounter k spaces, return the entire string as-is
   return s;
 };
 
 // --- Tests ---
-console.log(truncateSentence("Hello how are you doing today", 4)); 
+console.log(truncateSentence("Hello how are you doing today", 4));
 // Output: "Hello how are you"
 
-console.log(truncateSentence("What is the solution to this problem", 2)); 
+console.log(truncateSentence("What is the solution to this problem", 2));
 // Output: "What is"
 
-console.log(truncateSentence("Chopper", 1)); 
+console.log(truncateSentence("Chopper", 1));
 // Output: "Chopper"
-
 ```
 
 ---

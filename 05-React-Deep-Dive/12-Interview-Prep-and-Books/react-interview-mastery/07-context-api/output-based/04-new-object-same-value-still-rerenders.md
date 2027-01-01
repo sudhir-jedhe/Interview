@@ -1,6 +1,6 @@
 # Output-Based: Does setting state with an equivalent-but-new object re-render an unrelated sibling?
 
-```jsx
+```js
 function Provider({ children }) {
   const [state, setState] = useState({ count: 0 });
   return (
@@ -12,12 +12,12 @@ function Provider({ children }) {
 
 function A() {
   const { state } = useContext(MyContext);
-  console.log('A', state.count);
+  console.log("A", state.count);
   return null;
 }
 
 function B() {
-  console.log('B');
+  console.log("B");
   return null;
 }
 

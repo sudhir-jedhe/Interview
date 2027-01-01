@@ -2,13 +2,13 @@ In a nested tree, renaming or adding a deeply nested file forces you to clone ev
 
 Normalizing the tree into a flat `Record<string, FileNode>` (the same pattern Redux Toolkit and VS Code use) solves this:
 
-* **O(1) updates:** Renaming `Button.jsx` only creates a new object reference for `id: "3"`. Every other node reference stays identical.
-* **Persistent expand/collapse:** `isExpanded` lives directly on each folder node in the map—collapsing a parent never wipes a child's `isExpanded` flag.
-* **Targeted re-renders:** Each `FileNode` receives its own `node` by `id`, so `React.memo` skips every untouched branch in the tree.
+- **O(1) updates:** Renaming `Button.jsx` only creates a new object reference for `id: "3"`. Every other node reference stays identical.
+- **Persistent expand/collapse:** `isExpanded` lives directly on each folder node in the map—collapsing a parent never wipes a child's `isExpanded` flag.
+- **Targeted re-renders:** Each `FileNode` receives its own `node` by `id`, so `React.memo` skips every untouched branch in the tree.
 
 ### `NormalizedFileExplorer.tsx`
 
-```tsx
+```js
 import React, { useState, useCallback, memo, FormEvent } from "react";
 
 // --- Normalized Types ---
@@ -338,9 +338,8 @@ export default function NormalizedFileExplorer() {
 
 In the snippet above, `FileNode` receives the whole `nodes` map as a prop so `React.memo` still sees a new `nodes` reference on updates. In a 10,000-node tree, swap `useState` for **Zustand** (or `useSyncExternalStore`) so each `FileNode` subscribes strictly to its own slice:
 
-```tsx
+```js
 const node = useFileStore((state) => state.nodes[nodeId]);
-
 ```
 
 With that one-line change, toggling `components` or renaming `Button.jsx` re-renders **only that single row**—not the rest of the tree.
@@ -349,14 +348,14 @@ Here is the upgraded **TypeScript** version of the Recursive File Explorer with 
 
 ### Key Architectural Upgrades
 
-* **Pure Recursive Tree Helpers:** `insertNode`, `renameNode`, and `deleteNode` return new immutable arrays so React detects changes cleanly without mutating nested objects in place.
-* **Discriminated Union Types:** `FileNodeData` cleanly separates `file` and `folder` nodes in TypeScript.
-* **Auto-expand on Create:** Creating a file or folder inside a collapsed folder automatically adds that folder's `id` to `expandedIds` so the user immediately sees the new item.
-* **Inline Rename & Create:** Pressing `Enter` confirms and `Escape` cancels—no jarring browser `prompt()` dialogs.
+- **Pure Recursive Tree Helpers:** `insertNode`, `renameNode`, and `deleteNode` return new immutable arrays so React detects changes cleanly without mutating nested objects in place.
+- **Discriminated Union Types:** `FileNodeData` cleanly separates `file` and `folder` nodes in TypeScript.
+- **Auto-expand on Create:** Creating a file or folder inside a collapsed folder automatically adds that folder's `id` to `expandedIds` so the user immediately sees the new item.
+- **Inline Rename & Create:** Pressing `Enter` confirms and `Escape` cancels—no jarring browser `prompt()` dialogs.
 
 ### `FileExplorer.tsx`
 
-```tsx
+```js
 import React, { useState, useCallback, memo, FormEvent } from "react";
 
 // --- Types ---

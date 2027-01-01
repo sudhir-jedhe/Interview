@@ -10,16 +10,15 @@ Managing multiple concurrent undo toasts in React 19 requires coordinating three
 
 ```typescript
 // app/actions/items.ts
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import db from '@/lib/db';
+import { revalidatePath } from "next/cache";
+import db from "@/lib/db";
 
 export async function deleteItemPermanentlyAction(itemId: string) {
   await db.item.delete({ where: { id: itemId } });
-  revalidatePath('/items');
+  revalidatePath("/items");
 }
-
 ```
 
 ---
@@ -28,7 +27,7 @@ export async function deleteItemPermanentlyAction(itemId: string) {
 
 Use a `useRef` map for timers so timeout IDs survive re-renders without re-triggering component re-evaluations.
 
-```tsx
+```js
 // app/items/MultiUndoItemList.tsx
 'use client';
 
@@ -205,6 +204,6 @@ export function MultiUndoItemList({ initialItems }: { initialItems: Item[] }) {
 
 ### Key Production Considerations
 
-* **Map vs. Array for Timers:** Using `Map<string, Timeout>` gives $O(1)$ lookups and cancellations when clearing specific timers out of order.
-* **Ref-Based Timer Isolation:** Storing timer handles in `useRef` ensures setting or clearing timeouts does not cause redundant component re-renders.
-* **Batch Commit on Mass Actions:** If you add an "Undo All" button, iterate over `timersRef`, clear all timeout IDs, and reset `deletedIds` to `[]` in a single state update.
+- **Map vs. Array for Timers:** Using `Map<string, Timeout>` gives $O(1)$ lookups and cancellations when clearing specific timers out of order.
+- **Ref-Based Timer Isolation:** Storing timer handles in `useRef` ensures setting or clearing timeouts does not cause redundant component re-renders.
+- **Batch Commit on Mass Actions:** If you add an "Undo All" button, iterate over `timersRef`, clear all timeout IDs, and reset `deletedIds` to `[]` in a single state update.

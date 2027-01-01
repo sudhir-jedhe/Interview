@@ -104,7 +104,7 @@ DOM
 
 Example with TanStack Virtual:
 
-```jsx
+```js
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
@@ -653,4 +653,3 @@ Use:
 - Session-level correlation IDs.
 
 Avoid capturing passwords, tokens, payment data or unnecessary personal information.
-

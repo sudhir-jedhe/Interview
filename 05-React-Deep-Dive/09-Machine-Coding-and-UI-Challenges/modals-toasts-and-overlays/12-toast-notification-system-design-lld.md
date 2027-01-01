@@ -5,7 +5,7 @@ Building a production-ready Toast Notification System is a classic React Low-Lev
 - Describe how to handle global notification state and display logic.
 - How would you queue multiple notifications, set timeouts, and avoid overlapping?
 - Would you use Context, Redux, or a custom event system?
-Below is a complete, step-by-step design breakdown, architectural comparison, and production code implementation using TypeScript.
+  Below is a complete, step-by-step design breakdown, architectural comparison, and production code implementation using TypeScript.
 
 ---
 
@@ -68,8 +68,12 @@ This Singleton Event Bus allows triggering toasts from anywhere in your applicat
 
 ```typescript
 // toastStore.ts
-export type ToastType = 'success' | 'error' | 'info' | 'warning';
-export type ToastPosition = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
+export type ToastType = "success" | "error" | "info" | "warning";
+export type ToastPosition =
+  | "top-right"
+  | "top-left"
+  | "bottom-right"
+  | "bottom-left";
 
 export interface ToastOptions {
   id?: string;
@@ -107,9 +111,9 @@ class ToastStore {
     const newToast: ToastItem = {
       id,
       message: options.message,
-      type: options.type || 'info',
+      type: options.type || "info",
       duration: options.duration ?? 4000,
-      position: options.position || 'top-right',
+      position: options.position || "top-right",
       createdAt: Date.now(),
     };
 
@@ -139,16 +143,15 @@ export const toastStore = new ToastStore();
 // Imperative Helper Methods (Usable ANYWHERE in code)
 export const toast = {
   success: (message: string, options?: Partial<ToastOptions>) =>
-    toastStore.addToast({ ...options, message, type: 'success' }),
+    toastStore.addToast({ ...options, message, type: "success" }),
   error: (message: string, options?: Partial<ToastOptions>) =>
-    toastStore.addToast({ ...options, message, type: 'error' }),
+    toastStore.addToast({ ...options, message, type: "error" }),
   info: (message: string, options?: Partial<ToastOptions>) =>
-    toastStore.addToast({ ...options, message, type: 'info' }),
+    toastStore.addToast({ ...options, message, type: "info" }),
   warning: (message: string, options?: Partial<ToastOptions>) =>
-    toastStore.addToast({ ...options, message, type: 'warning' }),
+    toastStore.addToast({ ...options, message, type: "warning" }),
   dismiss: (id: string) => toastStore.removeToast(id),
 };
-
 ```
 
 ---
@@ -157,7 +160,7 @@ export const toast = {
 
 Manages the auto-dismiss timer and hover-pause behavior.
 
-```tsx
+```js
 // ToastItem.tsx
 import React, { useEffect, useRef, useState } from 'react';
 import { ToastItem as ToastItemType, toastStore } from './toastStore';
@@ -225,7 +228,7 @@ export const ToastItemComponent: React.FC<ToastItemProps> = ({ toast }) => {
 
 Subscribes to the `toastStore`, groups toasts by position (`top-right`, `bottom-left`), and renders them via React Portal.
 
-```tsx
+```js
 // ToastContainer.tsx
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -295,10 +298,22 @@ export const ToastContainer: React.FC = () => {
   pointer-events: auto;
 }
 
-.toast-position-top-right { top: 0; right: 0; }
-.toast-position-top-left { top: 0; left: 0; }
-.toast-position-bottom-right { bottom: 0; right: 0; }
-.toast-position-bottom-left { bottom: 0; left: 0; }
+.toast-position-top-right {
+  top: 0;
+  right: 0;
+}
+.toast-position-top-left {
+  top: 0;
+  left: 0;
+}
+.toast-position-bottom-right {
+  bottom: 0;
+  right: 0;
+}
+.toast-position-bottom-left {
+  bottom: 0;
+  left: 0;
+}
 
 .toast-card {
   display: flex;
@@ -312,10 +327,18 @@ export const ToastContainer: React.FC = () => {
   animation: slideIn 0.3s ease-in-out;
 }
 
-.toast-success { background-color: #10b981; }
-.toast-error   { background-color: #ef4444; }
-.toast-info    { background-color: #3b82f6; }
-.toast-warning { background-color: #f59e0b; }
+.toast-success {
+  background-color: #10b981;
+}
+.toast-error {
+  background-color: #ef4444;
+}
+.toast-info {
+  background-color: #3b82f6;
+}
+.toast-warning {
+  background-color: #f59e0b;
+}
 
 .toast-close-btn {
   background: transparent;
@@ -327,10 +350,15 @@ export const ToastContainer: React.FC = () => {
 }
 
 @keyframes slideIn {
-  from { transform: translateY(-100%); opacity: 0; }
-  to   { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
-
 ```
 
 ---
@@ -339,44 +367,46 @@ export const ToastContainer: React.FC = () => {
 
 ### A. Inside React Components
 
-```tsx
-import React from 'react';
-import { toast, ToastContainer } from './toast';
+```js
+import React from "react";
+import { toast, ToastContainer } from "./toast";
 
 export const App = () => {
   return (
     <div>
       <ToastContainer />
-      <button onClick={() => toast.success('Profile updated!')}>
+      <button onClick={() => toast.success("Profile updated!")}>
         Update Profile
       </button>
-      <button onClick={() => toast.error('Payment failed', { position: 'bottom-right' })}>
+      <button
+        onClick={() =>
+          toast.error("Payment failed", { position: "bottom-right" })
+        }
+      >
         Trigger Error
       </button>
     </div>
   );
 };
-
 ```
 
 ### B. Outside React (e.g., Axios Interceptor)
 
 ```typescript
 // api/client.ts
-import axios from 'axios';
-import { toast } from './toast';
+import axios from "axios";
+import { toast } from "./toast";
 
-export const apiClient = axios.create({ baseURL: 'https://api.example.com' });
+export const apiClient = axios.create({ baseURL: "https://api.example.com" });
 
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     // Triggers UI toast seamlessly from pure JavaScript!
-    toast.error(error.response?.data?.message || 'Network error occurred');
+    toast.error(error.response?.data?.message || "Network error occurred");
     return Promise.reject(error);
-  }
+  },
 );
-
 ```
 
 ---

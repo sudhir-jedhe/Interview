@@ -18,7 +18,10 @@ Extend your component JSON schema with a `validation` object containing declarat
       "validation": {
         "required": "Username is required",
         "minLength": { "value": 3, "message": "Must be at least 3 characters" },
-        "regex": { "pattern": "^[a-zA-Z0-9_]+$", "message": "Only letters, numbers, and underscores allowed" }
+        "regex": {
+          "pattern": "^[a-zA-Z0-9_]+$",
+          "message": "Only letters, numbers, and underscores allowed"
+        }
       }
     },
     {
@@ -40,7 +43,6 @@ Extend your component JSON schema with a `validation` object containing declarat
     }
   ]
 }
-
 ```
 
 ---
@@ -52,7 +54,7 @@ Zod is ideal for type-safe validation and pairs cleanly with `react-hook-form` v
 ### Step 1: Zod Schema Factory (`zodBuilder.ts`)
 
 ```typescript
-import { z, ZodSchema } from 'zod';
+import { z, ZodSchema } from "zod";
 
 export interface ValidationRule {
   required?: string | boolean;
@@ -66,7 +68,7 @@ export interface ValidationRule {
 
 export interface FieldConfig {
   id: string;
-  type: 'text' | 'number' | 'checkbox' | 'select';
+  type: "text" | "number" | "checkbox" | "select";
   validation?: ValidationRule;
 }
 
@@ -79,9 +81,9 @@ export function buildZodSchema(fields: FieldConfig[]): z.ZodObject<any> {
     // 1. Base Zod Type Selection
     let validator: any;
 
-    if (field.type === 'number') {
-      validator = z.number({ invalid_type_error: 'Must be a number' });
-    } else if (field.type === 'checkbox') {
+    if (field.type === "number") {
+      validator = z.number({ invalid_type_error: "Must be a number" });
+    } else if (field.type === "checkbox") {
       validator = z.boolean();
     } else {
       validator = z.string();
@@ -90,24 +92,34 @@ export function buildZodSchema(fields: FieldConfig[]): z.ZodObject<any> {
     // 2. Chain Rules Dynamic Parser
     if (rules) {
       // String/Text Specific Validations
-      if (typeof validator === 'object' && 'min' in validator) {
+      if (typeof validator === "object" && "min" in validator) {
         if (rules.minLength) {
-          validator = validator.min(rules.minLength.value, rules.minLength.message);
+          validator = validator.min(
+            rules.minLength.value,
+            rules.minLength.message,
+          );
         }
         if (rules.maxLength) {
-          validator = validator.max(rules.maxLength.value, rules.maxLength.message);
+          validator = validator.max(
+            rules.maxLength.value,
+            rules.maxLength.message,
+          );
         }
         if (rules.email) {
-          const message = typeof rules.email === 'string' ? rules.email : 'Invalid email';
+          const message =
+            typeof rules.email === "string" ? rules.email : "Invalid email";
           validator = validator.email(message);
         }
         if (rules.regex) {
-          validator = validator.regex(new RegExp(rules.regex.pattern), rules.regex.message);
+          validator = validator.regex(
+            new RegExp(rules.regex.pattern),
+            rules.regex.message,
+          );
         }
       }
 
       // Numeric Validations
-      if (field.type === 'number') {
+      if (field.type === "number") {
         if (rules.min) {
           validator = validator.min(rules.min.value, rules.min.message);
         }
@@ -118,8 +130,11 @@ export function buildZodSchema(fields: FieldConfig[]): z.ZodObject<any> {
 
       // Required vs Optional
       if (rules.required) {
-        const reqMessage = typeof rules.required === 'string' ? rules.required : 'Field is required';
-        if (field.type === 'string') {
+        const reqMessage =
+          typeof rules.required === "string"
+            ? rules.required
+            : "Field is required";
+        if (field.type === "string") {
           validator = validator.min(1, reqMessage);
         }
       } else {
@@ -134,7 +149,6 @@ export function buildZodSchema(fields: FieldConfig[]): z.ZodObject<any> {
 
   return z.object(shape);
 }
-
 ```
 
 ---
@@ -144,7 +158,7 @@ export function buildZodSchema(fields: FieldConfig[]): z.ZodObject<any> {
 If your team uses Yup, the factory pattern is nearly identical:
 
 ```typescript
-import * as yup from 'yup';
+import * as yup from "yup";
 
 export function buildYupSchema(fields: FieldConfig[]) {
   const shape: Record<string, yup.AnySchema> = {};
@@ -153,9 +167,9 @@ export function buildYupSchema(fields: FieldConfig[]) {
     const rules = field.validation;
     let validator: yup.AnySchema;
 
-    if (field.type === 'number') {
-      validator = yup.number().typeError('Must be a number');
-    } else if (field.type === 'checkbox') {
+    if (field.type === "number") {
+      validator = yup.number().typeError("Must be a number");
+    } else if (field.type === "checkbox") {
       validator = yup.boolean();
     } else {
       validator = yup.string();
@@ -163,20 +177,25 @@ export function buildYupSchema(fields: FieldConfig[]) {
 
     if (rules) {
       if (rules.required) {
-        const msg = typeof rules.required === 'string' ? rules.required : 'Required';
+        const msg =
+          typeof rules.required === "string" ? rules.required : "Required";
         validator = validator.required(msg);
       }
-      if (rules.minLength && 'min' in validator) {
-        validator = (validator as yup.StringSchema).min(rules.minLength.value, rules.minLength.message);
+      if (rules.minLength && "min" in validator) {
+        validator = (validator as yup.StringSchema).min(
+          rules.minLength.value,
+          rules.minLength.message,
+        );
       }
-      if (rules.email && 'email' in validator) {
-        const msg = typeof rules.email === 'string' ? rules.email : 'Invalid email';
+      if (rules.email && "email" in validator) {
+        const msg =
+          typeof rules.email === "string" ? rules.email : "Invalid email";
         validator = (validator as yup.StringSchema).email(msg);
       }
-      if (rules.regex && 'matches' in validator) {
+      if (rules.regex && "matches" in validator) {
         validator = (validator as yup.StringSchema).matches(
           new RegExp(rules.regex.pattern),
-          rules.regex.message
+          rules.regex.message,
         );
       }
     }
@@ -186,7 +205,6 @@ export function buildYupSchema(fields: FieldConfig[]) {
 
   return yup.object().shape(shape);
 }
-
 ```
 
 ---
@@ -195,7 +213,7 @@ export function buildYupSchema(fields: FieldConfig[]) {
 
 Using `useMemo` prevents rebuilds of the Zod/Yup validation schema on every render. Re-evaluate the schema only when the dynamic form config structure changes.
 
-```tsx
+```js
 import React, { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -231,7 +249,7 @@ export function ConfigDrivenForm({ config, onSubmit }: DynamicFormProps) {
           <label style={{ display: 'block', marginBottom: '4px' }}>
             {field.label}
           </label>
-          
+
           <input
             type={field.type}
             {...register(field.id, {
@@ -263,7 +281,7 @@ export function ConfigDrivenForm({ config, onSubmit }: DynamicFormProps) {
 
 ## 5. Handling Dependent / Cross-Field Validation
 
-For advanced scenarios like *“Confirm Password must match Password”* or *“End Date must be after Start Date”*, add custom refinement rules in JSON:
+For advanced scenarios like _“Confirm Password must match Password”_ or _“End Date must be after Start Date”_, add custom refinement rules in JSON:
 
 ### Extended JSON Config
 
@@ -276,7 +294,6 @@ For advanced scenarios like *“Confirm Password must match Password”* or *“
     "sameAs": { "targetField": "password", "message": "Passwords do not match" }
   }
 }
-
 ```
 
 ### Extending Zod Factory with `.refine()`
@@ -298,7 +315,6 @@ export function buildZodSchemaWithRefinements(fields: FieldConfig[]) {
 
   return schema;
 }
-
 ```
 
 ---
@@ -376,7 +392,6 @@ The primary deliverable of the builder is a standardized JSON schema.
     }
   ]
 }
-
 ```
 
 ---
@@ -387,7 +402,7 @@ We use a central store to handle structural reordering, property updates, and se
 
 ```typescript
 // formBuilderStore.ts
-import { create } from 'zustand';
+import { create } from "zustand";
 
 export interface FieldSchema {
   id: string;
@@ -403,7 +418,7 @@ interface FormBuilderState {
   title: string;
   fields: FieldSchema[];
   selectedFieldId: string | null;
-  
+
   // Actions
   addField: (type: string, index?: number) => void;
   removeField: (id: string) => void;
@@ -414,7 +429,7 @@ interface FormBuilderState {
 }
 
 export const useFormBuilderStore = create<FormBuilderState>((set, get) => ({
-  title: 'Untitled Form',
+  title: "Untitled Form",
   fields: [],
   selectedFieldId: null,
 
@@ -423,7 +438,7 @@ export const useFormBuilderStore = create<FormBuilderState>((set, get) => ({
       id: `field_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`,
       type,
       label: `New ${type.charAt(0).toUpperCase() + type.slice(1)} Field`,
-      placeholder: '',
+      placeholder: "",
       validation: {},
     };
 
@@ -438,7 +453,8 @@ export const useFormBuilderStore = create<FormBuilderState>((set, get) => ({
   removeField: (id) => {
     set((state) => ({
       fields: state.fields.filter((f) => f.id !== id),
-      selectedFieldId: state.selectedFieldId === id ? null : state.selectedFieldId,
+      selectedFieldId:
+        state.selectedFieldId === id ? null : state.selectedFieldId,
     }));
   },
 
@@ -454,7 +470,7 @@ export const useFormBuilderStore = create<FormBuilderState>((set, get) => ({
   updateFieldProps: (id, updatedProps) => {
     set((state) => ({
       fields: state.fields.map((f) =>
-        f.id === id ? { ...f, ...updatedProps } : f
+        f.id === id ? { ...f, ...updatedProps } : f,
       ),
     }));
   },
@@ -463,10 +479,9 @@ export const useFormBuilderStore = create<FormBuilderState>((set, get) => ({
 
   exportJSON: () => {
     const { title, fields } = get();
-    return JSON.stringify({ version: '1.0', title, fields }, null, 2);
+    return JSON.stringify({ version: "1.0", title, fields }, null, 2);
   },
 }));
-
 ```
 
 ---
@@ -477,7 +492,7 @@ To keep dependencies lightweight and fully customizable, we implement HTML5 Drag
 
 ### Component A: Palette Sidebar (Draggable Types)
 
-```tsx
+```js
 // Palette.tsx
 import React from 'react';
 import { useFormBuilderStore } from './formBuilderStore';
@@ -527,7 +542,7 @@ export function Palette() {
 
 ### Component B: Canvas Drop Zone & Reorder Listener
 
-```tsx
+```js
 // Canvas.tsx
 import React, { useState } from 'react';
 import { useFormBuilderStore, FieldSchema } from './formBuilderStore';
@@ -647,10 +662,10 @@ export function Canvas() {
 
 When a field is selected on the canvas, the **Properties Panel** maps its properties to form controls, enabling live schema mutations.
 
-```tsx
+```js
 // PropertiesPanel.tsx
-import React from 'react';
-import { useFormBuilderStore } from './formBuilderStore';
+import React from "react";
+import { useFormBuilderStore } from "./formBuilderStore";
 
 export function PropertiesPanel() {
   const { fields, selectedFieldId, updateFieldProps } = useFormBuilderStore();
@@ -658,42 +673,56 @@ export function PropertiesPanel() {
 
   if (!selectedField) {
     return (
-      <aside style={{ width: '280px', padding: '16px', borderLeft: '1px solid #ddd' }}>
-        <p style={{ color: '#666' }}>Select a field on the canvas to edit properties.</p>
+      <aside
+        style={{
+          width: "280px",
+          padding: "16px",
+          borderLeft: "1px solid #ddd",
+        }}
+      >
+        <p style={{ color: "#666" }}>
+          Select a field on the canvas to edit properties.
+        </p>
       </aside>
     );
   }
 
   return (
-    <aside style={{ width: '280px', padding: '16px', borderLeft: '1px solid #ddd' }}>
+    <aside
+      style={{ width: "280px", padding: "16px", borderLeft: "1px solid #ddd" }}
+    >
       <h3>Field Properties</h3>
 
       {/* Label Edit */}
-      <div style={{ marginBottom: '12px' }}>
-        <label style={{ display: 'block', fontSize: '12px' }}>Label</label>
+      <div style={{ marginBottom: "12px" }}>
+        <label style={{ display: "block", fontSize: "12px" }}>Label</label>
         <input
           type="text"
           value={selectedField.label}
-          onChange={(e) => updateFieldProps(selectedField.id, { label: e.target.value })}
-          style={{ width: '100%', padding: '6px' }}
+          onChange={(e) =>
+            updateFieldProps(selectedField.id, { label: e.target.value })
+          }
+          style={{ width: "100%", padding: "6px" }}
         />
       </div>
 
       {/* Placeholder Edit */}
-      <div style={{ marginBottom: '12px' }}>
-        <label style={{ display: 'block', fontSize: '12px' }}>Placeholder</label>
+      <div style={{ marginBottom: "12px" }}>
+        <label style={{ display: "block", fontSize: "12px" }}>
+          Placeholder
+        </label>
         <input
           type="text"
-          value={selectedField.placeholder || ''}
+          value={selectedField.placeholder || ""}
           onChange={(e) =>
             updateFieldProps(selectedField.id, { placeholder: e.target.value })
           }
-          style={{ width: '100%', padding: '6px' }}
+          style={{ width: "100%", padding: "6px" }}
         />
       </div>
 
       {/* Validation Toggle */}
-      <div style={{ marginBottom: '12px' }}>
+      <div style={{ marginBottom: "12px" }}>
         <label>
           <input
             type="checkbox"
@@ -702,7 +731,7 @@ export function PropertiesPanel() {
               updateFieldProps(selectedField.id, {
                 validation: {
                   ...selectedField.validation,
-                  required: e.target.checked ? 'This field is required' : false,
+                  required: e.target.checked ? "This field is required" : false,
                 },
               })
             }
@@ -713,20 +742,19 @@ export function PropertiesPanel() {
     </aside>
   );
 }
-
 ```
 
 ---
 
 ## 6. Putting It Together: Form Builder Layout & JSON Exporter
 
-```tsx
+```js
 // FormBuilderApp.tsx
-import React, { useState } from 'react';
-import { Palette } from './Palette';
-import { Canvas } from './Canvas';
-import { PropertiesPanel } from './PropertiesPanel';
-import { useFormBuilderStore } from './formBuilderStore';
+import React, { useState } from "react";
+import { Palette } from "./Palette";
+import { Canvas } from "./Canvas";
+import { PropertiesPanel } from "./PropertiesPanel";
+import { useFormBuilderStore } from "./formBuilderStore";
 
 export default function FormBuilderApp() {
   const exportJSON = useFormBuilderStore((s) => s.exportJSON);
@@ -736,30 +764,30 @@ export default function FormBuilderApp() {
     <div>
       <header
         style={{
-          padding: '12px 24px',
-          borderBottom: '1px solid #ddd',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
+          padding: "12px 24px",
+          borderBottom: "1px solid #ddd",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
         }}
       >
         <h2>Low-Level Design: Form Builder</h2>
         <button
           onClick={() => setShowJsonModal(true)}
           style={{
-            backgroundColor: '#10B981',
-            color: '#fff',
-            border: 'none',
-            padding: '8px 16px',
-            borderRadius: '4px',
-            cursor: 'pointer',
+            backgroundColor: "#10B981",
+            color: "#fff",
+            border: "none",
+            padding: "8px 16px",
+            borderRadius: "4px",
+            cursor: "pointer",
           }}
         >
           Export JSON Schema
         </button>
       </header>
 
-      <div style={{ display: 'flex' }}>
+      <div style={{ display: "flex" }}>
         <Palette />
         <Canvas />
         <PropertiesPanel />
@@ -769,17 +797,31 @@ export default function FormBuilderApp() {
       {showJsonModal && (
         <div
           style={{
-            position: 'fixed',
+            position: "fixed",
             inset: 0,
-            backgroundColor: 'rgba(0,0,0,0.5)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            backgroundColor: "rgba(0,0,0,0.5)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
         >
-          <div style={{ backgroundColor: '#fff', padding: '24px', borderRadius: '8px', width: '500px' }}>
+          <div
+            style={{
+              backgroundColor: "#fff",
+              padding: "24px",
+              borderRadius: "8px",
+              width: "500px",
+            }}
+          >
             <h3>Generated Config-Driven JSON Schema</h3>
-            <pre style={{ backgroundColor: '#eee', padding: '12px', maxHeight: '300px', overflowY: 'auto' }}>
+            <pre
+              style={{
+                backgroundColor: "#eee",
+                padding: "12px",
+                maxHeight: "300px",
+                overflowY: "auto",
+              }}
+            >
               {exportJSON()}
             </pre>
             <button onClick={() => setShowJsonModal(false)}>Close</button>
@@ -789,7 +831,6 @@ export default function FormBuilderApp() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -855,7 +896,6 @@ A multi-column container is defined by dividing layout width into fractional uni
     }
   ]
 }
-
 ```
 
 ---
@@ -868,7 +908,12 @@ Operations like **adding**, **moving**, or **deleting** a node require traversin
 
 ```typescript
 // types.ts
-export type NodeType = 'GRID' | 'COLUMN' | 'TEXT_INPUT' | 'NUMBER_INPUT' | 'SELECT';
+export type NodeType =
+  | "GRID"
+  | "COLUMN"
+  | "TEXT_INPUT"
+  | "NUMBER_INPUT"
+  | "SELECT";
 
 export interface FormNode {
   id: string;
@@ -876,7 +921,6 @@ export interface FormNode {
   props: Record<string, any>;
   children?: FormNode[]; // Optional recursive children
 }
-
 ```
 
 ### Recursive State Operations (`treeOperations.ts`)
@@ -887,7 +931,7 @@ export function insertNodeAtPath(
   tree: FormNode[],
   targetParentId: string | null, // null means root level
   newNode: FormNode,
-  targetIndex: number
+  targetIndex: number,
 ): FormNode[] {
   // 1. Root-level insertion
   if (targetParentId === null) {
@@ -907,7 +951,12 @@ export function insertNodeAtPath(
     if (node.children) {
       return {
         ...node,
-        children: insertNodeAtPath(node.children, targetParentId, newNode, targetIndex),
+        children: insertNodeAtPath(
+          node.children,
+          targetParentId,
+          newNode,
+          targetIndex,
+        ),
       };
     }
 
@@ -926,7 +975,6 @@ export function removeNodeById(tree: FormNode[], targetId: string): FormNode[] {
       return node;
     });
 }
-
 ```
 
 ---
@@ -935,7 +983,7 @@ export function removeNodeById(tree: FormNode[], targetId: string): FormNode[] {
 
 To support nesting on the canvas, components must render themselves recursively. A `Grid` component renders multiple `Column` components, and each `Column` acts as a drop zone for other fields or nested grids.
 
-```tsx
+```js
 // RecursiveCanvasNode.tsx
 import React, { useState } from 'react';
 import { FormNode } from './types';
@@ -1122,16 +1170,26 @@ When a user drags a `Grid` container onto the canvas, the builder should **autom
 addNodeToParent: (type, targetParentId, index) => {
   let newNode: FormNode;
 
-  if (type === 'GRID') {
+  if (type === "GRID") {
     const gridId = `grid_${Date.now()}`;
     // Auto-create 2 default Column children inside the Grid
     newNode = {
       id: gridId,
-      type: 'GRID',
-      props: { columns: 2, gap: '16px' },
+      type: "GRID",
+      props: { columns: 2, gap: "16px" },
       children: [
-        { id: `col_${Date.now()}_1`, type: 'COLUMN', props: { span: 1 }, children: [] },
-        { id: `col_${Date.now()}_2`, type: 'COLUMN', props: { span: 1 }, children: [] },
+        {
+          id: `col_${Date.now()}_1`,
+          type: "COLUMN",
+          props: { span: 1 },
+          children: [],
+        },
+        {
+          id: `col_${Date.now()}_2`,
+          type: "COLUMN",
+          props: { span: 1 },
+          children: [],
+        },
       ],
     };
   } else {
@@ -1147,7 +1205,6 @@ addNodeToParent: (type, targetParentId, index) => {
     selectedNodeId: newNode.id,
   }));
 };
-
 ```
 
 ---
@@ -1173,9 +1230,9 @@ Instead of manually writing undo/redo logic for every UI action (add, delete, re
 
 The state consists of three main parts:
 
-* **`past`**: An array of historical state snapshots ($\text{State}_0, \text{State}_1, \dots$).
-* **`present`**: The current active schema state rendered on the canvas.
-* **`future`**: An array of undone state snapshots ready to be redone.
+- **`past`**: An array of historical state snapshots ($\text{State}_0, \text{State}_1, \dots$).
+- **`present`**: The current active schema state rendered on the canvas.
+- **`future`**: An array of undone state snapshots ready to be redone.
 
 ```text
                   UNDO
@@ -1208,7 +1265,7 @@ Below is a production-ready, custom history implementation built with **Zustand*
 ### A. History Store Types & State (`useFormBuilderStore.ts`)
 
 ```typescript
-import { create } from 'zustand';
+import { create } from "zustand";
 
 // 1. Core Schema State Data
 export interface FormSchemaState {
@@ -1227,7 +1284,7 @@ interface FormBuilderHistoryState {
   past: FormSchemaState[];
   present: FormSchemaState;
   future: FormSchemaState[];
-  
+
   // Selection State (Not tracked in history, so undoing doesn't break focus unnecessarily)
   selectedFieldId: string | null;
 
@@ -1236,85 +1293,89 @@ interface FormBuilderHistoryState {
   canRedo: boolean;
   undo: () => void;
   redo: () => void;
-  
+
   // Core Actions (Mutators)
-  setPresent: (newPresent: FormSchemaState | ((prev: FormSchemaState) => FormSchemaState)) => void;
+  setPresent: (
+    newPresent: FormSchemaState | ((prev: FormSchemaState) => FormSchemaState),
+  ) => void;
   setSelectedFieldId: (id: string | null) => void;
 }
 
 const MAX_HISTORY_LIMIT = 30; // Prevents unbounded memory growth
 
 const INITIAL_SCHEMA: FormSchemaState = {
-  title: 'Untitled Form',
+  title: "Untitled Form",
   fields: [],
 };
 
-export const useFormBuilderStore = create<FormBuilderHistoryState>((set, get) => ({
-  past: [],
-  present: INITIAL_SCHEMA,
-  future: [],
-  selectedFieldId: null,
+export const useFormBuilderStore = create<FormBuilderHistoryState>(
+  (set, get) => ({
+    past: [],
+    present: INITIAL_SCHEMA,
+    future: [],
+    selectedFieldId: null,
 
-  canUndo: false,
-  canRedo: false,
+    canUndo: false,
+    canRedo: false,
 
-  // --- MUTATION ACTION WITH HISTORY RECORDING ---
-  setPresent: (updater) => {
-    const { past, present } = get();
-    const newPresent = typeof updater === 'function' ? updater(present) : updater;
+    // --- MUTATION ACTION WITH HISTORY RECORDING ---
+    setPresent: (updater) => {
+      const { past, present } = get();
+      const newPresent =
+        typeof updater === "function" ? updater(present) : updater;
 
-    // Prevent duplicate snapshots if state hasn't actually changed
-    if (JSON.stringify(present) === JSON.stringify(newPresent)) return;
+      // Prevent duplicate snapshots if state hasn't actually changed
+      if (JSON.stringify(present) === JSON.stringify(newPresent)) return;
 
-    // Maintain max history stack capacity
-    const updatedPast = [...past, present].slice(-MAX_HISTORY_LIMIT);
+      // Maintain max history stack capacity
+      const updatedPast = [...past, present].slice(-MAX_HISTORY_LIMIT);
 
-    set({
-      past: updatedPast,
-      present: newPresent,
-      future: [], // Clear future whenever a new action occurs
-      canUndo: true,
-      canRedo: false,
-    });
-  },
+      set({
+        past: updatedPast,
+        present: newPresent,
+        future: [], // Clear future whenever a new action occurs
+        canUndo: true,
+        canRedo: false,
+      });
+    },
 
-  // --- UNDO ACTION ---
-  undo: () => {
-    const { past, present, future } = get();
-    if (past.length === 0) return;
+    // --- UNDO ACTION ---
+    undo: () => {
+      const { past, present, future } = get();
+      if (past.length === 0) return;
 
-    const previous = past[past.length - 1];
-    const newPast = past.slice(0, past.length - 1);
+      const previous = past[past.length - 1];
+      const newPast = past.slice(0, past.length - 1);
 
-    set({
-      past: newPast,
-      present: previous,
-      future: [present, ...future],
-      canUndo: newPast.length > 0,
-      canRedo: true,
-    });
-  },
+      set({
+        past: newPast,
+        present: previous,
+        future: [present, ...future],
+        canUndo: newPast.length > 0,
+        canRedo: true,
+      });
+    },
 
-  // --- REDO ACTION ---
-  redo: () => {
-    const { past, present, future } = get();
-    if (future.length === 0) return;
+    // --- REDO ACTION ---
+    redo: () => {
+      const { past, present, future } = get();
+      if (future.length === 0) return;
 
-    const next = future[0];
-    const newFuture = future.slice(1);
+      const next = future[0];
+      const newFuture = future.slice(1);
 
-    set({
-      past: [...past, present],
-      present: next,
-      future: newFuture,
-      canUndo: true,
-      canRedo: newFuture.length > 0,
-    });
-  },
+      set({
+        past: [...past, present],
+        present: next,
+        future: newFuture,
+        canUndo: true,
+        canRedo: newFuture.length > 0,
+      });
+    },
 
-  setSelectedFieldId: (id) => set({ selectedFieldId: id }),
-}));
-
+    setSelectedFieldId: (id) => set({ selectedFieldId: id }),
+  }),
+);
 ```
 
 ---
@@ -1325,7 +1386,7 @@ Abstract common form actions (add, delete, move, edit props) so they automatical
 
 ```typescript
 // formActions.ts
-import { useFormBuilderStore, FormSchemaState } from './useFormBuilderStore';
+import { useFormBuilderStore, FormSchemaState } from "./useFormBuilderStore";
 
 export const useFormActions = () => {
   const setPresent = useFormBuilderStore((s) => s.setPresent);
@@ -1353,13 +1414,14 @@ export const useFormActions = () => {
   const updateFieldLabel = (id: string, newLabel: string) => {
     setPresent((prev) => ({
       ...prev,
-      fields: prev.fields.map((f) => (f.id === id ? { ...f, label: newLabel } : f)),
+      fields: prev.fields.map((f) =>
+        f.id === id ? { ...f, label: newLabel } : f,
+      ),
     }));
   };
 
   return { addField, removeField, updateFieldLabel };
 };
-
 ```
 
 ---
@@ -1370,8 +1432,8 @@ Integrate global hotkeys (`Cmd/Ctrl + Z` for Undo, `Cmd/Ctrl + Y` or `Cmd/Ctrl +
 
 ```typescript
 // useUndoRedoShortcuts.ts
-import { useEffect } from 'react';
-import { useFormBuilderStore } from './useFormBuilderStore';
+import { useEffect } from "react";
+import { useFormBuilderStore } from "./useFormBuilderStore";
 
 export function useUndoRedoShortcuts() {
   const { undo, redo, canUndo, canRedo } = useFormBuilderStore();
@@ -1381,8 +1443,8 @@ export function useUndoRedoShortcuts() {
       // Ignore keybindings if the user is currently typing inside an input element
       const target = e.target as HTMLElement;
       if (
-        target.tagName === 'INPUT' ||
-        target.tagName === 'TEXTAREA' ||
+        target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
         target.isContentEditable
       ) {
         return;
@@ -1390,7 +1452,7 @@ export function useUndoRedoShortcuts() {
 
       const isCmdOrCtrl = e.metaKey || e.ctrlKey;
 
-      if (isCmdOrCtrl && e.key.toLowerCase() === 'z') {
+      if (isCmdOrCtrl && e.key.toLowerCase() === "z") {
         if (e.shiftKey) {
           // Cmd + Shift + Z -> Redo
           if (canRedo) {
@@ -1404,7 +1466,7 @@ export function useUndoRedoShortcuts() {
             undo();
           }
         }
-      } else if (isCmdOrCtrl && e.key.toLowerCase() === 'y') {
+      } else if (isCmdOrCtrl && e.key.toLowerCase() === "y") {
         // Cmd + Y -> Redo
         if (canRedo) {
           e.preventDefault();
@@ -1413,18 +1475,17 @@ export function useUndoRedoShortcuts() {
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [undo, redo, canUndo, canRedo]);
 }
-
 ```
 
 ---
 
 ## 5. Toolbar Controls Component
 
-```tsx
+```js
 // Toolbar.tsx
 import React from 'react';
 import { useFormBuilderStore } from './useFormBuilderStore';
@@ -1475,8 +1536,8 @@ If you want to reduce boilerplate further, Zustand has an official middleware wr
 
 ```typescript
 // Alternative Store using Zundo Middleware
-import { create } from 'zustand';
-import { temporal } from 'zundo';
+import { create } from "zustand";
+import { temporal } from "zundo";
 
 interface SchemaStore {
   schema: { title: string; fields: any[] };
@@ -1486,19 +1547,18 @@ interface SchemaStore {
 export const useSchemaStore = create<SchemaStore>()(
   temporal(
     (set) => ({
-      schema: { title: 'Untitled', fields: [] },
+      schema: { title: "Untitled", fields: [] },
       addField: (field) =>
         set((state) => ({
           schema: { ...state.schema, fields: [...state.schema.fields, field] },
         })),
     }),
-    { limit: 30 } // Set max history depth
-  )
+    { limit: 30 }, // Set max history depth
+  ),
 );
 
 // Usage in components:
 // const { undo, redo, pastStates } = useSchemaStore.temporal.getState();
-
 ```
 
 ---
@@ -1550,20 +1610,25 @@ Raw `JSON.parse()` can be exploited via **Prototype Pollution** if an attacker e
 // safeJsonParse.ts
 
 // List of dangerous object prototype properties
-const SUSPICIOUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const SUSPICIOUS_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
 /**
  * Custom reviver function for JSON.parse to strip out prototype pollution vectors
  */
 function safeReviver(key: string, value: any): any {
   if (SUSPICIOUS_KEYS.has(key)) {
-    console.warn(`[Security Alert] Stripped suspicious key "${key}" during JSON import.`);
+    console.warn(
+      `[Security Alert] Stripped suspicious key "${key}" during JSON import.`,
+    );
     return undefined; // Strips key from object
   }
   return value;
 }
 
-export function parseAndSanitizeJSON(jsonString: string): { data: any | null; error: string | null } {
+export function parseAndSanitizeJSON(jsonString: string): {
+  data: any | null;
+  error: string | null;
+} {
   try {
     const parsed = JSON.parse(jsonString, safeReviver);
     return { data: parsed, error: null };
@@ -1571,7 +1636,6 @@ export function parseAndSanitizeJSON(jsonString: string): { data: any | null; er
     return { data: null, error: `Invalid JSON syntax: ${err.message}` };
   }
 }
-
 ```
 
 ---
@@ -1582,38 +1646,53 @@ After parsing, validate that the object structure matches your builder's specifi
 
 ```typescript
 // schemaValidator.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 // 1. Validation Rule Schema
-const ValidationRulesSchema = z.object({
-  required: z.union([z.boolean(), z.string()]).optional(),
-  minLength: z.object({ value: z.number().min(0), message: z.string() }).optional(),
-  maxLength: z.object({ value: z.number().min(1), message: z.string() }).optional(),
-  min: z.object({ value: z.number(), message: z.string() }).optional(),
-  max: z.object({ value: z.number(), message: z.string() }).optional(),
-  email: z.union([z.boolean(), z.string()]).optional(),
-  regex: z.object({ pattern: z.string(), message: z.string() }).optional(),
-}).passthrough(); // Allow unknown validation flags gracefully
+const ValidationRulesSchema = z
+  .object({
+    required: z.union([z.boolean(), z.string()]).optional(),
+    minLength: z
+      .object({ value: z.number().min(0), message: z.string() })
+      .optional(),
+    maxLength: z
+      .object({ value: z.number().min(1), message: z.string() })
+      .optional(),
+    min: z.object({ value: z.number(), message: z.string() }).optional(),
+    max: z.object({ value: z.number(), message: z.string() }).optional(),
+    email: z.union([z.boolean(), z.string()]).optional(),
+    regex: z.object({ pattern: z.string(), message: z.string() }).optional(),
+  })
+  .passthrough(); // Allow unknown validation flags gracefully
 
 // 2. Base Form Field Schema (Recursive for nested structures like Grids)
 export const FormNodeSchema: z.ZodType<any> = z.lazy(() =>
   z.object({
     id: z.string().min(1),
-    type: z.enum(['TEXT_INPUT', 'NUMBER_INPUT', 'SELECT', 'CHECKBOX', 'GRID', 'COLUMN']),
-    label: z.string().default('Untitled Field'),
+    type: z.enum([
+      "TEXT_INPUT",
+      "NUMBER_INPUT",
+      "SELECT",
+      "CHECKBOX",
+      "GRID",
+      "COLUMN",
+    ]),
+    label: z.string().default("Untitled Field"),
     placeholder: z.string().optional(),
     defaultValue: z.any().optional(),
-    options: z.array(z.object({ label: z.string(), value: z.string() })).optional(),
+    options: z
+      .array(z.object({ label: z.string(), value: z.string() }))
+      .optional(),
     validation: ValidationRulesSchema.optional(),
     props: z.record(z.any()).optional(),
     children: z.array(FormNodeSchema).optional(), // Recursive for Container Nodes
-  })
+  }),
 );
 
 // 3. Root Schema
 export const ConfigDrivenFormSchema = z.object({
-  version: z.string().default('1.0'),
-  title: z.string().default('Untitled Form'),
+  version: z.string().default("1.0"),
+  title: z.string().default("Untitled Form"),
   fields: z.array(FormNodeSchema),
 });
 
@@ -1624,13 +1703,12 @@ export function validateSchemaStructure(data: unknown) {
   if (!result.success) {
     // Format Zod error messages clearly for the user UI
     const formattedErrors = result.error.issues.map(
-      (issue) => `Path "${issue.path.join('.')}": ${issue.message}`
+      (issue) => `Path "${issue.path.join(".")}": ${issue.message}`,
     );
     return { isValid: false, errors: formattedErrors, data: null };
   }
   return { isValid: true, errors: [], data: result.data };
 }
-
 ```
 
 ---
@@ -1643,18 +1721,18 @@ Sanitize all human-readable string values using **DOMPurify** before passing the
 
 ```typescript
 // xssSanitizer.ts
-import DOMPurify from 'dompurify';
-import { ValidatedFormSchema, FormNodeSchema } from './schemaValidator';
+import DOMPurify from "dompurify";
+import { ValidatedFormSchema, FormNodeSchema } from "./schemaValidator";
 
 /**
  * Recursively sanitizes string values across the entire schema tree
  */
 export function sanitizeSchemaStrings(node: any): any {
-  if (typeof node === 'string') {
+  if (typeof node === "string") {
     // Sanitize string to prevent XSS injection
     return DOMPurify.sanitize(node, {
-      ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'a', 'p'], // Allow basic safe text formatting
-      ALLOWED_ATTR: ['href', 'target'],
+      ALLOWED_TAGS: ["b", "i", "em", "strong", "a", "p"], // Allow basic safe text formatting
+      ALLOWED_ATTR: ["href", "target"],
     });
   }
 
@@ -1662,7 +1740,7 @@ export function sanitizeSchemaStrings(node: any): any {
     return node.map(sanitizeSchemaStrings);
   }
 
-  if (node !== null && typeof node === 'object') {
+  if (node !== null && typeof node === "object") {
     const sanitizedObj: Record<string, any> = {};
     for (const [key, value] of Object.entries(node)) {
       sanitizedObj[key] = sanitizeSchemaStrings(value);
@@ -1672,7 +1750,6 @@ export function sanitizeSchemaStrings(node: any): any {
 
   return node;
 }
-
 ```
 
 ---
@@ -1685,9 +1762,11 @@ Hydrate the schema by regenerating duplicate IDs and ensuring all defaults exist
 
 ```typescript
 // hydrator.ts
-import { ValidatedFormSchema } from './schemaValidator';
+import { ValidatedFormSchema } from "./schemaValidator";
 
-export function hydrateAndNormalizeIds(schema: ValidatedFormSchema): ValidatedFormSchema {
+export function hydrateAndNormalizeIds(
+  schema: ValidatedFormSchema,
+): ValidatedFormSchema {
   const seenIds = new Set<string>();
 
   function processNodes(nodes: any[]): any[] {
@@ -1705,7 +1784,9 @@ export function hydrateAndNormalizeIds(schema: ValidatedFormSchema): ValidatedFo
         try {
           new RegExp(nodeCopy.validation.regex.pattern); // Test if valid regex
         } catch (e) {
-          console.warn(`Invalid Regex pattern "${nodeCopy.validation.regex.pattern}" removed.`);
+          console.warn(
+            `Invalid Regex pattern "${nodeCopy.validation.regex.pattern}" removed.`,
+          );
           delete nodeCopy.validation.regex;
         }
       }
@@ -1724,7 +1805,6 @@ export function hydrateAndNormalizeIds(schema: ValidatedFormSchema): ValidatedFo
     fields: processNodes(schema.fields),
   };
 }
-
 ```
 
 ---
@@ -1735,10 +1815,10 @@ Combine all steps into a single importer function.
 
 ```typescript
 // schemaImporterService.ts
-import { parseAndSanitizeJSON } from './safeJsonParse';
-import { validateSchemaStructure } from './schemaValidator';
-import { sanitizeSchemaStrings } from './xssSanitizer';
-import { hydrateAndNormalizeIds } from './hydrator';
+import { parseAndSanitizeJSON } from "./safeJsonParse";
+import { validateSchemaStructure } from "./schemaValidator";
+import { sanitizeSchemaStrings } from "./xssSanitizer";
+import { hydrateAndNormalizeIds } from "./hydrator";
 
 export interface ImportResult {
   success: boolean;
@@ -1748,15 +1828,19 @@ export interface ImportResult {
 
 export function importAndSanitizeSchema(rawJsonString: string): ImportResult {
   // 1. Safe Parse & Prototype Pollution Check
-  const { data: parsedData, error: parseError } = parseAndSanitizeJSON(rawJsonString);
+  const { data: parsedData, error: parseError } =
+    parseAndSanitizeJSON(rawJsonString);
   if (parseError || !parsedData) {
-    return { success: false, errors: [parseError || 'Empty JSON content'] };
+    return { success: false, errors: [parseError || "Empty JSON content"] };
   }
 
   // 2. Zod Structural Validation
-  const { isValid, errors: validationErrors, data: validatedSchema } =
-    validateSchemaStructure(parsedData);
-    
+  const {
+    isValid,
+    errors: validationErrors,
+    data: validatedSchema,
+  } = validateSchemaStructure(parsedData);
+
   if (!isValid || !validatedSchema) {
     return { success: false, errors: validationErrors };
   }
@@ -1772,14 +1856,13 @@ export function importAndSanitizeSchema(rawJsonString: string): ImportResult {
     schema: finalHydratedSchema,
   };
 }
-
 ```
 
 ---
 
 ## 6. React File Upload & Importer UI Component
 
-```tsx
+```js
 // SchemaImporterModal.tsx
 import React, { useState } from 'react';
 import { importAndSanitizeSchema } from './schemaImporterService';
@@ -1819,7 +1902,7 @@ export const SchemaImporterModal: React.FC<{ onClose: () => void }> = ({ onClose
     <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
       <div style={{ backgroundColor: '#fff', padding: '24px', borderRadius: '8px', width: '550px', maxWidth: '90%' }}>
         <h3>Import Config-Driven Schema JSON</h3>
-        
+
         <input type="file" accept=".json" onChange={handleFileUpload} style={{ marginBottom: '12px' }} />
 
         <textarea
@@ -1913,9 +1996,9 @@ Each version step is a pure function that takes the previous version's schema an
 
 ### Example Scenario
 
-* **`v1` Schema:** Uses flat arrays and separate `required` boolean flags.
-* **`v2` Schema:** Renames `label` to `title` and groups all validation properties under a unified `validation` object.
-* **`v3` Schema:** Introduces container support (`GRID` and `COLUMN`) and converts flat fields to recursive tree nodes.
+- **`v1` Schema:** Uses flat arrays and separate `required` boolean flags.
+- **`v2` Schema:** Renames `label` to `title` and groups all validation properties under a unified `validation` object.
+- **`v3` Schema:** Introduces container support (`GRID` and `COLUMN`) and converts flat fields to recursive tree nodes.
 
 ```typescript
 // migrations/types.ts
@@ -1926,14 +2009,13 @@ export interface BaseSchema {
 }
 
 export type MigrationFunction = (oldSchema: BaseSchema) => BaseSchema;
-
 ```
 
 ### Transformer 1: `v1` $\rightarrow$ `v2`
 
 ```typescript
 // migrations/v1ToV2.ts
-import { BaseSchema } from './types';
+import { BaseSchema } from "./types";
 
 export const migrateV1ToV2: MigrationFunction = (v1Schema) => {
   const v2Fields = (v1Schema.fields || []).map((field: any) => {
@@ -1942,31 +2024,37 @@ export const migrateV1ToV2: MigrationFunction = (v1Schema) => {
     return {
       ...rest,
       // Change 1: Rename 'label' to 'title'
-      title: label || 'Untitled Field',
+      title: label || "Untitled Field",
 
       // Change 2: Consolidate scattered validation properties into a single object
       validation: {
         ...(field.validation || {}),
-        ...(isRequired ? { required: 'This field is required' } : {}),
-        ...(minLen ? { minLength: { value: minLen, message: `Minimum ${minLen} characters` } } : {}),
+        ...(isRequired ? { required: "This field is required" } : {}),
+        ...(minLen
+          ? {
+              minLength: {
+                value: minLen,
+                message: `Minimum ${minLen} characters`,
+              },
+            }
+          : {}),
       },
     };
   });
 
   return {
     ...v1Schema,
-    version: '2.0', // Upgrade version tag
+    version: "2.0", // Upgrade version tag
     fields: v2Fields,
   };
 };
-
 ```
 
 ### Transformer 2: `v2` $\rightarrow$ `v3`
 
 ```typescript
 // migrations/v2ToV3.ts
-import { BaseSchema } from './types';
+import { BaseSchema } from "./types";
 
 export const migrateV2ToV3: MigrationFunction = (v2Schema) => {
   // Change 3: Restructure schema root from `fields` to `children` to support tree layout
@@ -1985,11 +2073,10 @@ export const migrateV2ToV3: MigrationFunction = (v2Schema) => {
 
   return {
     ...rest,
-    version: '3.0', // Upgrade version tag
+    version: "3.0", // Upgrade version tag
     children: v3Children,
   };
 };
-
 ```
 
 ---
@@ -2000,17 +2087,17 @@ Build a central registry mapping source versions to their corresponding migratio
 
 ```typescript
 // migrations/migrationRunner.ts
-import { BaseSchema, MigrationFunction } from './types';
-import { migrateV1ToV2 } from './v1ToV2';
-import { migrateV2ToV3 } from './v2ToV3';
+import { BaseSchema, MigrationFunction } from "./types";
+import { migrateV1ToV2 } from "./v1ToV2";
+import { migrateV2ToV3 } from "./v2ToV3";
 
 // Current active system schema version
-export const CURRENT_SCHEMA_VERSION = '3.0';
+export const CURRENT_SCHEMA_VERSION = "3.0";
 
 // Ordered map of version transitions
 const MIGRATION_REGISTRY: Record<string, MigrationFunction> = {
-  '1.0': migrateV1ToV2, // Upgrades 1.0 -> 2.0
-  '2.0': migrateV2ToV3, // Upgrades 2.0 -> 3.0
+  "1.0": migrateV1ToV2, // Upgrades 1.0 -> 2.0
+  "2.0": migrateV2ToV3, // Upgrades 2.0 -> 3.0
 };
 
 export interface MigrationResult {
@@ -2025,7 +2112,7 @@ export function migrateSchema(inputSchema: BaseSchema): MigrationResult {
 
   // Assume '1.0' if version string is missing
   if (!currentSchema.version) {
-    currentSchema.version = '1.0';
+    currentSchema.version = "1.0";
   }
 
   const initialVersion = currentSchema.version;
@@ -2039,7 +2126,9 @@ export function migrateSchema(inputSchema: BaseSchema): MigrationResult {
         return {
           success: false,
           schema: inputSchema,
-          errors: [`Unsupported schema version "${currentSchema.version}". Cannot migrate to "${CURRENT_SCHEMA_VERSION}".`],
+          errors: [
+            `Unsupported schema version "${currentSchema.version}". Cannot migrate to "${CURRENT_SCHEMA_VERSION}".`,
+          ],
         };
       }
 
@@ -2050,17 +2139,19 @@ export function migrateSchema(inputSchema: BaseSchema): MigrationResult {
     return {
       success: true,
       schema: currentSchema,
-      migratedFromVersion: initialVersion !== CURRENT_SCHEMA_VERSION ? initialVersion : undefined,
+      migratedFromVersion:
+        initialVersion !== CURRENT_SCHEMA_VERSION ? initialVersion : undefined,
     };
   } catch (err: any) {
     return {
       success: false,
       schema: inputSchema,
-      errors: [`Migration failed during upgrade from v${currentSchema.version}: ${err.message}`],
+      errors: [
+        `Migration failed during upgrade from v${currentSchema.version}: ${err.message}`,
+      ],
     };
   }
 }
-
 ```
 
 ---
@@ -2071,8 +2162,11 @@ Run the migration engine **before** structural Zod/Yup validation and state hydr
 
 ```typescript
 // schemaLoader.ts
-import { migrateSchema, CURRENT_SCHEMA_VERSION } from './migrations/migrationRunner';
-import { validateV3Schema } from './v3SchemaValidator'; // Target V3 Zod Schema
+import {
+  migrateSchema,
+  CURRENT_SCHEMA_VERSION,
+} from "./migrations/migrationRunner";
+import { validateV3Schema } from "./v3SchemaValidator"; // Target V3 Zod Schema
 
 export function loadAndMigrateSchema(rawJson: string) {
   // 1. Safe JSON Parse
@@ -2080,7 +2174,7 @@ export function loadAndMigrateSchema(rawJson: string) {
   try {
     parsed = JSON.parse(rawJson);
   } catch (e) {
-    return { success: false, errors: ['Invalid JSON string format'] };
+    return { success: false, errors: ["Invalid JSON string format"] };
   }
 
   // 2. Run Migration Chain
@@ -2094,12 +2188,17 @@ export function loadAndMigrateSchema(rawJson: string) {
   if (!validationResult.success) {
     return {
       success: false,
-      errors: ['Migrated schema failed final v3 structural validation:', ...validationResult.errors],
+      errors: [
+        "Migrated schema failed final v3 structural validation:",
+        ...validationResult.errors,
+      ],
     };
   }
 
   if (migrationResult.migratedFromVersion) {
-    console.warn(`Schema was successfully migrated from v${migrationResult.migratedFromVersion} to v${CURRENT_SCHEMA_VERSION}`);
+    console.warn(
+      `Schema was successfully migrated from v${migrationResult.migratedFromVersion} to v${CURRENT_SCHEMA_VERSION}`,
+    );
   }
 
   return {
@@ -2107,7 +2206,6 @@ export function loadAndMigrateSchema(rawJson: string) {
     schema: validationResult.data,
   };
 }
-
 ```
 
 ---
@@ -2178,9 +2276,9 @@ To prevent runtime crashes, white-screens, or broken UI layouts across micro-fro
 
 Instead of forcing every micro-frontend to update simultaneously, establish a **Shared Schema Contract** versioned via Semantic Versioning (SemVer):
 
-* **Major (`v1.0.0` $\rightarrow$ `v2.0.0`):** Breaking structural changes (e.g., changing flat arrays to recursive trees).
-* **Minor (`v1.1.0` $\rightarrow$ `v1.2.0`):** Backward-compatible new features (e.g., adding a new component type like `DATE_PICKER`).
-* **Patch (`v1.1.1` $\rightarrow$ `v1.1.2`):** Non-breaking bug fixes or visual prop updates.
+- **Major (`v1.0.0` $\rightarrow$ `v2.0.0`):** Breaking structural changes (e.g., changing flat arrays to recursive trees).
+- **Minor (`v1.1.0` $\rightarrow$ `v1.2.0`):** Backward-compatible new features (e.g., adding a new component type like `DATE_PICKER`).
+- **Patch (`v1.1.1` $\rightarrow$ `v1.1.2`):** Non-breaking bug fixes or visual prop updates.
 
 #### Feature Capability Checking
 
@@ -2189,16 +2287,15 @@ Micro-frontends export a **Capability Manifest** declaring which component types
 ```typescript
 // mfeCheckoutRegistry.ts
 export const MFE_CHECKOUT_CAPABILITIES = {
-  mfeName: 'MFE_CHECKOUT',
-  supportedSchemaVersion: '^2.0.0', // Compatible with any 2.x version
+  mfeName: "MFE_CHECKOUT",
+  supportedSchemaVersion: "^2.0.0", // Compatible with any 2.x version
   supportedComponents: new Set([
-    'TEXT_INPUT',
-    'SELECT',
-    'CREDIT_CARD_INPUT',
-    'PAYMENT_ACCORDION', // Component unique to this MFE
+    "TEXT_INPUT",
+    "SELECT",
+    "CREDIT_CARD_INPUT",
+    "PAYMENT_ACCORDION", // Component unique to this MFE
   ]),
 };
-
 ```
 
 ---
@@ -2209,7 +2306,7 @@ If an MFE receives a JSON schema containing a component type it hasn't implement
 
 Implement a **Fallback Component Wrapper**:
 
-```tsx
+```js
 // ComponentRegistry.tsx inside an MFE
 import React, { ComponentType } from 'react';
 
@@ -2263,8 +2360,8 @@ export function adaptSchemaForV1Mfe(v2SchemaNode: any): any {
   }
 
   // Convert unsupported complex types to basic supported types
-  if (v2SchemaNode.type === 'SEARCHABLE_SELECT') {
-    v2SchemaNode.type = 'SELECT'; // Fallback to standard dropdown
+  if (v2SchemaNode.type === "SEARCHABLE_SELECT") {
+    v2SchemaNode.type = "SELECT"; // Fallback to standard dropdown
   }
 
   // Process children recursively
@@ -2274,7 +2371,6 @@ export function adaptSchemaForV1Mfe(v2SchemaNode: any): any {
 
   return v2SchemaNode;
 }
-
 ```
 
 ---
@@ -2285,27 +2381,26 @@ When using **Webpack Module Federation** or **Vite Module Federation**, share th
 
 ```javascript
 // webpack.config.js (Host Shell & Micro-frontends)
-const { ModuleFederationPlugin } = require('webpack').container;
+const { ModuleFederationPlugin } = require("webpack").container;
 
 module.exports = {
   plugins: [
     new ModuleFederationPlugin({
-      name: 'mfe_checkout',
-      filename: 'remoteEntry.js',
+      name: "mfe_checkout",
+      filename: "remoteEntry.js",
       exposes: {
-        './CheckoutFormRenderer': './src/CheckoutFormRenderer',
+        "./CheckoutFormRenderer": "./src/CheckoutFormRenderer",
       },
       // Share common schema contract & design system primitives
       shared: {
-        react: { singleton: true, requiredVersion: '^18.0.0' },
-        'react-dom': { singleton: true, requiredVersion: '^18.0.0' },
-        '@company/schema-contract': { singleton: true, strictVersion: false },
-        '@company/design-system': { singleton: true, strictVersion: false },
+        react: { singleton: true, requiredVersion: "^18.0.0" },
+        "react-dom": { singleton: true, requiredVersion: "^18.0.0" },
+        "@company/schema-contract": { singleton: true, strictVersion: false },
+        "@company/design-system": { singleton: true, strictVersion: false },
       },
     }),
   ],
 };
-
 ```
 
 ---
@@ -2314,7 +2409,7 @@ module.exports = {
 
 If a major schema breaking change occurs (`v1.x` $\rightarrow$ `v2.x`) and certain MFEs cannot support `v2.x` adapters, the **Host Shell** uses the schema's version header to dynamically route rendering to the appropriate remote entry build.
 
-```tsx
+```js
 // HostShellRenderer.tsx
 import React, { Suspense } from 'react';
 
@@ -2393,9 +2488,9 @@ To prevent runtime crashes, white-screens, or broken UI layouts across micro-fro
 
 Instead of forcing every micro-frontend to update simultaneously, establish a **Shared Schema Contract** versioned via Semantic Versioning (SemVer):
 
-* **Major (`v1.0.0` $\rightarrow$ `v2.0.0`):** Breaking structural changes (e.g., changing flat arrays to recursive trees).
-* **Minor (`v1.1.0` $\rightarrow$ `v1.2.0`):** Backward-compatible new features (e.g., adding a new component type like `DATE_PICKER`).
-* **Patch (`v1.1.1` $\rightarrow$ `v1.1.2`):** Non-breaking bug fixes or visual prop updates.
+- **Major (`v1.0.0` $\rightarrow$ `v2.0.0`):** Breaking structural changes (e.g., changing flat arrays to recursive trees).
+- **Minor (`v1.1.0` $\rightarrow$ `v1.2.0`):** Backward-compatible new features (e.g., adding a new component type like `DATE_PICKER`).
+- **Patch (`v1.1.1` $\rightarrow$ `v1.1.2`):** Non-breaking bug fixes or visual prop updates.
 
 #### Feature Capability Checking
 
@@ -2404,16 +2499,15 @@ Micro-frontends export a **Capability Manifest** declaring which component types
 ```typescript
 // mfeCheckoutRegistry.ts
 export const MFE_CHECKOUT_CAPABILITIES = {
-  mfeName: 'MFE_CHECKOUT',
-  supportedSchemaVersion: '^2.0.0', // Compatible with any 2.x version
+  mfeName: "MFE_CHECKOUT",
+  supportedSchemaVersion: "^2.0.0", // Compatible with any 2.x version
   supportedComponents: new Set([
-    'TEXT_INPUT',
-    'SELECT',
-    'CREDIT_CARD_INPUT',
-    'PAYMENT_ACCORDION', // Component unique to this MFE
+    "TEXT_INPUT",
+    "SELECT",
+    "CREDIT_CARD_INPUT",
+    "PAYMENT_ACCORDION", // Component unique to this MFE
   ]),
 };
-
 ```
 
 ---
@@ -2424,7 +2518,7 @@ If an MFE receives a JSON schema containing a component type it hasn't implement
 
 Implement a **Fallback Component Wrapper**:
 
-```tsx
+```js
 // ComponentRegistry.tsx inside an MFE
 import React, { ComponentType } from 'react';
 
@@ -2478,8 +2572,8 @@ export function adaptSchemaForV1Mfe(v2SchemaNode: any): any {
   }
 
   // Convert unsupported complex types to basic supported types
-  if (v2SchemaNode.type === 'SEARCHABLE_SELECT') {
-    v2SchemaNode.type = 'SELECT'; // Fallback to standard dropdown
+  if (v2SchemaNode.type === "SEARCHABLE_SELECT") {
+    v2SchemaNode.type = "SELECT"; // Fallback to standard dropdown
   }
 
   // Process children recursively
@@ -2489,7 +2583,6 @@ export function adaptSchemaForV1Mfe(v2SchemaNode: any): any {
 
   return v2SchemaNode;
 }
-
 ```
 
 ---
@@ -2500,27 +2593,26 @@ When using **Webpack Module Federation** or **Vite Module Federation**, share th
 
 ```javascript
 // webpack.config.js (Host Shell & Micro-frontends)
-const { ModuleFederationPlugin } = require('webpack').container;
+const { ModuleFederationPlugin } = require("webpack").container;
 
 module.exports = {
   plugins: [
     new ModuleFederationPlugin({
-      name: 'mfe_checkout',
-      filename: 'remoteEntry.js',
+      name: "mfe_checkout",
+      filename: "remoteEntry.js",
       exposes: {
-        './CheckoutFormRenderer': './src/CheckoutFormRenderer',
+        "./CheckoutFormRenderer": "./src/CheckoutFormRenderer",
       },
       // Share common schema contract & design system primitives
       shared: {
-        react: { singleton: true, requiredVersion: '^18.0.0' },
-        'react-dom': { singleton: true, requiredVersion: '^18.0.0' },
-        '@company/schema-contract': { singleton: true, strictVersion: false },
-        '@company/design-system': { singleton: true, strictVersion: false },
+        react: { singleton: true, requiredVersion: "^18.0.0" },
+        "react-dom": { singleton: true, requiredVersion: "^18.0.0" },
+        "@company/schema-contract": { singleton: true, strictVersion: false },
+        "@company/design-system": { singleton: true, strictVersion: false },
       },
     }),
   ],
 };
-
 ```
 
 ---
@@ -2529,7 +2621,7 @@ module.exports = {
 
 If a major schema breaking change occurs (`v1.x` $\rightarrow$ `v2.x`) and certain MFEs cannot support `v2.x` adapters, the **Host Shell** uses the schema's version header to dynamically route rendering to the appropriate remote entry build.
 
-```tsx
+```js
 // HostShellRenderer.tsx
 import React, { Suspense } from 'react';
 
@@ -2621,8 +2713,8 @@ export interface FormFieldChangedPayload {
 }
 
 export enum MfeEventType {
-  FORM_FIELD_CHANGED = 'mfe:form:field_changed',
-  GLOBAL_STATE_UPDATED = 'mfe:global:state_updated',
+  FORM_FIELD_CHANGED = "mfe:form:field_changed",
+  GLOBAL_STATE_UPDATED = "mfe:global:state_updated",
 }
 
 // Helper to safely dispatch events
@@ -2634,12 +2726,11 @@ export function dispatchMfeEvent<T>(eventType: MfeEventType, payload: T) {
   });
   window.dispatchEvent(event);
 }
-
 ```
 
 ### Step B: Emitting Events from a Config-Driven Component (MFE-A)
 
-```tsx
+```js
 // ConfigInputField.tsx inside Form MFE
 import React from 'react';
 import { dispatchMfeEvent, MfeEventType } from './sharedEvents';
@@ -2668,7 +2759,7 @@ export function ConfigInputField({ node, formId }: { node: any; formId: string }
 
 ### Step C: Subscribing to Events in Another Micro-Frontend (MFE-B)
 
-```tsx
+```js
 // SummaryWidget.tsx inside Summary MFE
 import React, { useEffect, useState } from 'react';
 import { MfeEventType, FormFieldChangedPayload } from './sharedEvents';
@@ -2717,19 +2808,19 @@ Use an RxJS `BehaviorSubject` or Zustand store exposed as a **Module Federation 
 
 ```typescript
 // globalStateStore.ts
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from "rxjs";
 
 export interface GlobalUserContext {
   userId: string | null;
   authToken: string | null;
-  theme: 'light' | 'dark';
+  theme: "light" | "dark";
   featureFlags: Record<string, boolean>;
 }
 
 const initialContext: GlobalUserContext = {
   userId: null,
   authToken: null,
-  theme: 'light',
+  theme: "light",
   featureFlags: {},
 };
 
@@ -2757,7 +2848,6 @@ class GlobalStateStore {
 
 // Export single instance across all MFEs
 export const globalStore = new GlobalStateStore();
-
 ```
 
 ### Webpack Module Federation Shared Configuration
@@ -2769,18 +2859,17 @@ Ensure the store is loaded as a **singleton** so all MFEs share the exact same m
 module.exports = {
   plugins: [
     new ModuleFederationPlugin({
-      name: 'mfe_form',
+      name: "mfe_form",
       shared: {
-        '@company/global-store': {
+        "@company/global-store": {
           singleton: true,
           eager: true,
-          requiredVersion: '^1.0.0',
+          requiredVersion: "^1.0.0",
         },
       },
     }),
   ],
 };
-
 ```
 
 ---
@@ -2807,36 +2896,31 @@ In a Config-Driven UI system, the JSON schema itself defines what event should f
     ]
   }
 }
-
 ```
 
 ### Config Action Executor
 
 ```typescript
 // actionExecutor.ts
-import { dispatchMfeEvent } from './sharedEvents';
+import { dispatchMfeEvent } from "./sharedEvents";
 
 export function executeConfigAction(actionDescriptor: any, contextData: any) {
   switch (actionDescriptor.action) {
-    case 'EMIT_CROSS_MFE_EVENT':
-      dispatchMfeEvent(
-        actionDescriptor.payload.eventName,
-        {
-          ...actionDescriptor.payload.data,
-          formData: contextData,
-        }
-      );
+    case "EMIT_CROSS_MFE_EVENT":
+      dispatchMfeEvent(actionDescriptor.payload.eventName, {
+        ...actionDescriptor.payload.data,
+        formData: contextData,
+      });
       break;
 
-    case 'NAVIGATE_MFE_ROUTE':
-      window.history.pushState({}, '', actionDescriptor.payload.url);
+    case "NAVIGATE_MFE_ROUTE":
+      window.history.pushState({}, "", actionDescriptor.payload.url);
       break;
 
     default:
       console.warn(`Unknown action type: ${actionDescriptor.action}`);
   }
 }
-
 ```
 
 ---

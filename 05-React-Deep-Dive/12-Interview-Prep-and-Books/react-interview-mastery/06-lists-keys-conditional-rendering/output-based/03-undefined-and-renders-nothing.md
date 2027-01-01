@@ -1,6 +1,6 @@
 # Output-Based: `isAdmin && <AdminPanel/>` when `isAdmin` is `undefined`
 
-```jsx
+```js
 function Page({ isAdmin }) {
   return <div>{isAdmin && <AdminPanel />}</div>;
 }

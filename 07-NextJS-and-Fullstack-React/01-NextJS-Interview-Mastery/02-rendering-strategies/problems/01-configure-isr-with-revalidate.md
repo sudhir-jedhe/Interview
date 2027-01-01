@@ -10,7 +10,7 @@ Build `app/articles/[id]/page.tsx` for a news site article page that:
 
 ## Solution
 
-```tsx
+```js
 // app/articles/[id]/page.tsx
 export const revalidate = 30
 
@@ -45,4 +45,4 @@ Assume the page was first generated at `t=0s` (first-ever visitor, or build time
 4. **Once regeneration completes** (typically well under a second later, depending on API latency), the cache is updated with the newly rendered HTML.
 5. **The next visitor** after regeneration completes gets the fresh content; the visitor at `t=45s` themselves already received the stale version and won't see the update unless they reload after regeneration finishes.
 
-The practical takeaway: `revalidate = 30` guarantees content is *at most* stale by roughly "30 seconds plus time until the next request after expiry" — not that it refreshes exactly every 30 seconds on a wall-clock timer.
+The practical takeaway: `revalidate = 30` guarantees content is _at most_ stale by roughly "30 seconds plus time until the next request after expiry" — not that it refreshes exactly every 30 seconds on a wall-clock timer.

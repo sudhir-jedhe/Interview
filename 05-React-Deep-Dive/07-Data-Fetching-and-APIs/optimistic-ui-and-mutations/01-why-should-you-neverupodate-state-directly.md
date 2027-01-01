@@ -8,17 +8,16 @@ Here are the key reasons why direct state mutation breaks your application:
 
 React determines whether a component needs to re-render by comparing the **memory reference** of the new state to the old state (a strict equality check: `oldState === newState`).
 
-* **Direct Mutation:** If you modify an object or array directly (`user.age = 30`), the object's reference in memory remains identical. React checks the reference, sees no change, and **does not update the DOM/UI**.
-* **Setter Function:** When you use `setState` or `setCount`, you provide a **new reference** or explicitly notify React's internal scheduler to queue a re-render.
+- **Direct Mutation:** If you modify an object or array directly (`user.age = 30`), the object's reference in memory remains identical. React checks the reference, sees no change, and **does not update the DOM/UI**.
+- **Setter Function:** When you use `setState` or `setCount`, you provide a **new reference** or explicitly notify React's internal scheduler to queue a re-render.
 
-```tsx
+```js
 // ❌ WRONG: Modifies memory directly. UI will NOT update!
-const [user, setUser] = useState({ name: 'Alex', age: 25 });
-user.age = 26; 
+const [user, setUser] = useState({ name: "Alex", age: 25 });
+user.age = 26;
 
 // ✅ CORRECT: Creates a new object reference. React re-renders cleanly!
 setUser({ ...user, age: 26 });
-
 ```
 
 ---
@@ -35,8 +34,8 @@ React features like transitions (`startTransition`), `useOptimistic`, and Concur
 
 If you mutate state in place:
 
-* **No Rollbacks:** React cannot automatically roll back an optimistic update if a network request fails.
-* **Time-Travel Debugging Breaks:** Tools like React DevTools won't be able to track history or rewind state changes because past state references were overwritten in place.
+- **No Rollbacks:** React cannot automatically roll back an optimistic update if a network request fails.
+- **Time-Travel Debugging Breaks:** Tools like React DevTools won't be able to track history or rewind state changes because past state references were overwritten in place.
 
 ---
 
@@ -44,22 +43,21 @@ If you mutate state in place:
 
 React expects your component functions to be **pure** during the render phase. Mutating shared objects or state arrays outside of setter functions introduces unexpected side effects across component renders.
 
-```tsx
+```js
 // ❌ WRONG: Mutating an array in place
-const [items, setItems] = useState(['A', 'B']);
-items.push('C'); // Modifies the existing array in memory!
+const [items, setItems] = useState(["A", "B"]);
+items.push("C"); // Modifies the existing array in memory!
 setItems(items); // React sees the same array reference and ignores the update.
 
 // ✅ CORRECT: Creating a new array with the spread operator
-setItems([...items, 'C']);
-
+setItems([...items, "C"]);
 ```
 
 ---
 
 ### Summary Checklist for Updating State
 
-| Data Type                      | ❌ Direct Mutation (Avoid)          | ✅ Immutable Update (Recommended)                                               |
+| Data Type                      | ❌ Direct Mutation (Avoid)         | ✅ Immutable Update (Recommended)                                              |
 | ------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------ |
 | **Primitives (Number/String)** | Cannot be mutated directly anyway. | `setCount(count + 1)`                                                          |
 | **Objects**                    | `user.name = 'Sam'`                | `setUser({ ...user, name: 'Sam' })`                                            |

@@ -12,10 +12,10 @@
 
 Prefer early returns over nested ternaries for readability:
 
-```jsx
+```js
 function Status({ state }) {
-  if (state === 'loading') return <Spinner />;
-  if (state === 'error') return <ErrorMessage />;
+  if (state === "loading") return <Spinner />;
+  if (state === "error") return <ErrorMessage />;
   return <DataView />;
 }
 ```
@@ -24,10 +24,12 @@ Nested ternaries (`a ? x : b ? y : z`) work but become hard to read past two bra
 
 **Q: What's wrong with this code, and what does it render?**
 
-```jsx
-{items.map((item) => {
-  <li key={item.id}>{item.name}</li>;
-})}
+```js
+{
+  items.map((item) => {
+    <li key={item.id}>{item.name}</li>;
+  });
+}
 ```
 
 Nothing renders — an empty list. The arrow function uses a block body (`{ ... }`) without a `return` statement, so it implicitly returns `undefined` for every item. `.map()` produces an array of `undefined`s, and React renders each `undefined` as nothing. The fix is either an explicit `return` or converting to an implicit-return arrow: `items.map(item => <li key={item.id}>{item.name}</li>)`.

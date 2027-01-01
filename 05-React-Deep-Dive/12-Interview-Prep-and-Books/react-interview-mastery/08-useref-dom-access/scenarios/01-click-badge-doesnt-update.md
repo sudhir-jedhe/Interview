@@ -4,12 +4,16 @@ You're building a button that shows how many times it's been clicked. You wired 
 
 **Approach:** This is a direct consequence of `useRef` mutations not scheduling re-renders. If the counter needs to be displayed, it needs to live in `useState`, full stop — there's no such thing as "avoiding re-renders" for a value that's supposed to visibly update; a re-render is exactly what needs to happen.
 
-```jsx
+```js
 // Broken: ref mutation never triggers a re-render, UI stays stale
 function ClickCounter() {
   const clicks = useRef(0);
   return (
-    <button onClick={() => { clicks.current += 1; }}>
+    <button
+      onClick={() => {
+        clicks.current += 1;
+      }}
+    >
       Clicked {clicks.current} times
     </button>
   );

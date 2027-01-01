@@ -1,6 +1,6 @@
 # What does this render (or crash with)?
 
-```tsx
+```js
 // app/products/[id]/page.tsx
 export default async function ProductPage({
   params,

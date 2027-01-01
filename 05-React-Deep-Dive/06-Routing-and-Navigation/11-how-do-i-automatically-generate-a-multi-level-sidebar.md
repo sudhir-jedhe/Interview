@@ -9,7 +9,7 @@ To generate a multi-level sidebar automatically from your route configuration, y
 
 ### 1. The Dynamic Sidebar Engine (`components/DynamicSidebar.tsx`)
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { AppRouteRecord, RouteMeta } from '../types/routes';
@@ -183,69 +183,68 @@ const SidebarItem: React.FC<NavItemProps> = ({ route, basePath, depth = 0 }) => 
 ### 2. Multi-Level Route Config Example (`config/routes.config.ts`)
 
 ```typescript
-import { lazy } from 'react';
-import { AppRouteRecord } from '../types/routes';
+import { lazy } from "react";
+import { AppRouteRecord } from "../types/routes";
 
 export const APP_ROUTES: AppRouteRecord[] = [
   {
-    path: '/dashboard',
-    component: lazy(() => import('../pages/Dashboard')),
-    meta: { title: 'Dashboard', icon: 'LayoutDashboard' },
+    path: "/dashboard",
+    component: lazy(() => import("../pages/Dashboard")),
+    meta: { title: "Dashboard", icon: "LayoutDashboard" },
   },
   {
-    path: '/system',
-    component: lazy(() => import('../pages/SystemLayout')),
+    path: "/system",
+    component: lazy(() => import("../pages/SystemLayout")),
     meta: {
-      title: 'System Settings',
-      requiredRoles: ['admin'], // Entire branch hidden for non-admins
+      title: "System Settings",
+      requiredRoles: ["admin"], // Entire branch hidden for non-admins
     },
     children: [
       {
-        path: 'general',
-        component: lazy(() => import('../pages/GeneralSettings')),
-        meta: { title: 'General' },
+        path: "general",
+        component: lazy(() => import("../pages/GeneralSettings")),
+        meta: { title: "General" },
       },
       {
-        path: 'security',
-        component: lazy(() => import('../pages/SecuritySettings')),
+        path: "security",
+        component: lazy(() => import("../pages/SecuritySettings")),
         meta: {
-          title: 'Security & Keys',
-          requiredPermissions: ['users:write'],
+          title: "Security & Keys",
+          requiredPermissions: ["users:write"],
         },
       },
       {
-        path: 'audit-logs/:logId', // Ignored by sidebar because of :logId
-        component: lazy(() => import('../pages/AuditLogDetail')),
-        meta: { title: 'Log Detail', hideInNav: true },
+        path: "audit-logs/:logId", // Ignored by sidebar because of :logId
+        component: lazy(() => import("../pages/AuditLogDetail")),
+        meta: { title: "Log Detail", hideInNav: true },
       },
     ],
   },
   {
-    path: '/analytics',
-    component: lazy(() => import('../pages/AnalyticsLayout')),
-    meta: { title: 'Analytics', requiredPermissions: ['analytics:read'] },
+    path: "/analytics",
+    component: lazy(() => import("../pages/AnalyticsLayout")),
+    meta: { title: "Analytics", requiredPermissions: ["analytics:read"] },
     children: [
       {
-        path: 'realtime',
-        component: lazy(() => import('../pages/Realtime')),
-        meta: { title: 'Realtime Traffic' },
+        path: "realtime",
+        component: lazy(() => import("../pages/Realtime")),
+        meta: { title: "Realtime Traffic" },
       },
       {
-        path: 'reports',
-        component: lazy(() => import('../pages/Reports')),
-        meta: { title: 'Saved Reports' },
+        path: "reports",
+        component: lazy(() => import("../pages/Reports")),
+        meta: { title: "Saved Reports" },
       },
     ],
   },
 ];
-
 ```
 
 ---
 
 ### 3. Integrating Sidebar with Dashboard Layout (`layouts/DashboardLayout.tsx`)
 
-```tsx
+```js
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { DynamicSidebar } from '../components/DynamicSidebar';
@@ -277,6 +276,6 @@ export const DashboardLayout: React.FC = () => {
 
 ### Key Architectural Behaviors
 
-* **Deep Tree Permission Pruning:** If a user role has access to `/system` but lacks permissions for every child inside it, the filtering engine strips `/system` completely so no empty folders clutter the UI.
-* **Smart Auto-Expansion:** Opening a deep link like `/system/security` directly in the browser causes the parent `/system` accordion menu to initialize in an expanded state.
-* **Automatic Path Resolution:** Child paths (`general`) are concatenated with parent base paths (`/system` $\rightarrow$ `/system/general`) without hardcoded URLs.
+- **Deep Tree Permission Pruning:** If a user role has access to `/system` but lacks permissions for every child inside it, the filtering engine strips `/system` completely so no empty folders clutter the UI.
+- **Smart Auto-Expansion:** Opening a deep link like `/system/security` directly in the browser causes the parent `/system` accordion menu to initialize in an expanded state.
+- **Automatic Path Resolution:** Child paths (`general`) are concatenated with parent base paths (`/system` $\rightarrow$ `/system/general`) without hardcoded URLs.

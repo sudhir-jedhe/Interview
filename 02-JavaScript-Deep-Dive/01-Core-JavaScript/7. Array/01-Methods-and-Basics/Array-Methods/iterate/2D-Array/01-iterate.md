@@ -6,11 +6,11 @@ These examples show **different ways to iterate over a 2D array (matrix)**.
 const arr = [
   [1, 2, 3],
   [4, 5, 6],
-  [7, 8, 9]
+  [7, 8, 9],
 ];
 ```
 
-***
+---
 
 # 1. Nested `for` Loops (Most Flexible)
 
@@ -47,18 +47,16 @@ for (let i = 0; i < arr.length; i++) {
 ### Interview Use Case
 
 ```javascript
-console.log(
-  `Row: ${i}, Column: ${j}`
-);
+console.log(`Row: ${i}, Column: ${j}`);
 ```
 
 Useful for:
 
-* Matrix problems
-* Grid traversal
-* DSA interviews
+- Matrix problems
+- Grid traversal
+- DSA interviews
 
-***
+---
 
 # 2. `for...of` Loop (Cleaner)
 
@@ -104,16 +102,12 @@ for (const [rowIndex, rowArr] of arr.entries()) {
 }
 ```
 
-***
+---
 
 # 3. Nested `forEach()`
 
 ```javascript
-arr.forEach(rowArr =>
-  rowArr.forEach(value =>
-    console.log(value)
-  )
-);
+arr.forEach((rowArr) => rowArr.forEach((value) => console.log(value)));
 ```
 
 > **Output:**
@@ -148,18 +142,14 @@ return;
 
 to stop iteration.
 
-***
+---
 
 # 4. Using `flat()`
 
 Convert 2D array to 1D array first.
 
 ```javascript
-arr
-  .flat()
-  .forEach(value =>
-    console.log(value)
-  );
+arr.flat().forEach((value) => console.log(value));
 ```
 
 > **Output:**
@@ -176,14 +166,12 @@ arr
 9
 ```
 
-***
+---
 
 # 5. Using `flatMap()`
 
 ```javascript
-const result = arr.flatMap(
-  row => row
-);
+const result = arr.flatMap((row) => row);
 
 console.log(result);
 ```
@@ -191,55 +179,47 @@ console.log(result);
 Output:
 
 ```javascript
-[
-  1,2,3,
-  4,5,6,
-  7,8,9
-]
+[1, 2, 3, 4, 5, 6, 7, 8, 9];
 ```
 
-***
+---
 
 # React Example
 
 Rendering a matrix:
 
-```jsx
+```js
 function Matrix() {
   const arr = [
     [1, 2, 3],
-    [4, 5, 6]
+    [4, 5, 6],
   ];
 
   return (
     <>
       {arr.map((row, rowIndex) =>
         row.map((value, colIndex) => (
-          <div
-            key={`${rowIndex}-${colIndex}`}
-          >
-            {value}
-          </div>
-        ))
+          <div key={`${rowIndex}-${colIndex}`}>{value}</div>
+        )),
       )}
     </>
   );
 }
 ```
 
-***
+---
 
 # Interview Comparison
 
 | Method             | Readability     | Performance  | Access Index |
 | ------------------ | --------------- | ------------ | ------------ |
-| Nested `for`       | Medium          | ⭐ Fastest    | ✅            |
-| `for...of`         | ⭐ Best          | Fast         | Limited      |
-| `forEach`          | Good            | Fast         | ✅            |
-| `flat().forEach()` | Simple          | Extra Memory | ❌            |
-| `map()`            | React Rendering | Fast         | ✅            |
+| Nested `for`       | Medium          | ⭐ Fastest   | ✅           |
+| `for...of`         | ⭐ Best         | Fast         | Limited      |
+| `forEach`          | Good            | Fast         | ✅           |
+| `flat().forEach()` | Simple          | Extra Memory | ❌           |
+| `map()`            | React Rendering | Fast         | ✅           |
 
-***
+---
 
 # Senior JavaScript Interview Answer
 

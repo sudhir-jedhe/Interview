@@ -46,9 +46,8 @@ my-mfe-monorepo/
 
 ```yaml
 packages:
-  - 'packages/*'
-  - 'apps/*'
-
+  - "packages/*"
+  - "apps/*"
 ```
 
 ### B. Root `package.json`
@@ -68,7 +67,6 @@ packages:
     "typescript": "^5.0.0"
   }
 }
-
 ```
 
 ---
@@ -109,12 +107,11 @@ This is a local workspace package consumed by both apps.
     "vite": "^5.0.0"
   }
 }
-
 ```
 
 ### B. Component & Export (`packages/shared-ui/src/Button.tsx`)
 
-```tsx
+```js
 import React from 'react';
 
 export interface ButtonProps {
@@ -142,32 +139,30 @@ export const Button: React.FC<ButtonProps> = ({ label, onClick }) => (
 
 ```typescript
 // packages/shared-ui/src/index.ts
-export * from './Button';
-
+export * from "./Button";
 ```
 
 ### C. `packages/shared-ui/vite.config.ts`
 
 ```typescript
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import path from 'path';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import path from "path";
 
 export default defineConfig({
   plugins: [react()],
   build: {
     lib: {
-      entry: path.resolve(__dirname, 'src/index.ts'),
-      name: 'SharedUI',
-      fileName: (format) => `index.${format === 'es' ? 'js' : 'cjs'}`,
-      formats: ['es'],
+      entry: path.resolve(__dirname, "src/index.ts"),
+      name: "SharedUI",
+      fileName: (format) => `index.${format === "es" ? "js" : "cjs"}`,
+      formats: ["es"],
     },
     rollupOptions: {
-      external: ['react', 'react-dom'],
+      external: ["react", "react-dom"],
     },
   },
 });
-
 ```
 
 ---
@@ -200,60 +195,66 @@ Link `@monorepo/shared-ui` using pnpm workspace protocol (`workspace:*`):
     "vite": "^5.0.0"
   }
 }
-
 ```
 
 ### B. `apps/checkout-mfe/vite.config.ts`
 
 ```typescript
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import { federation } from '@module-federation/vite';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { federation } from "@module-federation/vite";
 
 export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: 'checkout_mfe',
-      filename: 'remoteEntry.js',
+      name: "checkout_mfe",
+      filename: "remoteEntry.js",
       exposes: {
-        './CheckoutFlow': './src/CheckoutFlow.tsx',
+        "./CheckoutFlow": "./src/CheckoutFlow.tsx",
       },
       shared: {
         react: { singleton: true },
-        'react-dom': { singleton: true },
+        "react-dom": { singleton: true },
       },
     }),
   ],
   server: {
     port: 3001,
-    origin: 'http://localhost:3001',
+    origin: "http://localhost:3001",
   },
   build: {
-    target: 'chrome89',
+    target: "chrome89",
   },
 });
-
 ```
 
 ### C. `apps/checkout-mfe/src/CheckoutFlow.tsx`
 
 Uses the shared button from `@monorepo/shared-ui`:
 
-```tsx
-import React from 'react';
-import { Button } from '@monorepo/shared-ui';
+```js
+import React from "react";
+import { Button } from "@monorepo/shared-ui";
 
 export default function CheckoutFlow() {
   return (
-    <div style={{ padding: '1.5rem', border: '2px dashed #10b981', borderRadius: '8px' }}>
+    <div
+      style={{
+        padding: "1.5rem",
+        border: "2px dashed #10b981",
+        borderRadius: "8px",
+      }}
+    >
       <h3>Checkout MFE (Remote Module)</h3>
       <p>Items in cart: 3</p>
-      <Button label="Complete Purchase" onClick={() => alert('Order Placed!')} />
+      <Button
+        label="Complete Purchase"
+        onClick={() => alert("Order Placed!")}
+      />
     </div>
   );
 }
-
 ```
 
 ---
@@ -284,35 +285,35 @@ export default function CheckoutFlow() {
     "vite": "^5.0.0"
   }
 }
-
 ```
 
 ### B. `apps/host-shell/vite.config.ts`
 
 ```typescript
-import { defineConfig, loadEnv } from 'vite';
-import react from '@vitejs/plugin-react';
-import { federation } from '@module-federation/vite';
+import { defineConfig, loadEnv } from "vite";
+import react from "@vitejs/plugin-react";
+import { federation } from "@module-federation/vite";
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '');
-  const checkoutUrl = env.VITE_CHECKOUT_URL || 'http://localhost:3001/remoteEntry.js';
+  const env = loadEnv(mode, process.cwd(), "");
+  const checkoutUrl =
+    env.VITE_CHECKOUT_URL || "http://localhost:3001/remoteEntry.js";
 
   return {
     plugins: [
       react(),
       federation({
-        name: 'host_shell',
+        name: "host_shell",
         remotes: {
           checkout_mfe: {
-            type: 'module',
-            name: 'checkout_mfe',
+            type: "module",
+            name: "checkout_mfe",
             entry: checkoutUrl,
           },
         },
         shared: {
           react: { singleton: true },
-          'react-dom': { singleton: true },
+          "react-dom": { singleton: true },
         },
       }),
     ],
@@ -320,41 +321,42 @@ export default defineConfig(({ mode }) => {
       port: 3000,
     },
     build: {
-      target: 'chrome89',
+      target: "chrome89",
     },
   };
 });
-
 ```
 
 ### C. TypeScript Remote Declaration (`apps/host-shell/src/remotes.d.ts`)
 
 ```typescript
-declare module 'checkout_mfe/CheckoutFlow' {
+declare module "checkout_mfe/CheckoutFlow" {
   const CheckoutFlow: React.ComponentType;
   export default CheckoutFlow;
 }
-
 ```
 
 ### D. `apps/host-shell/src/App.tsx`
 
 Consumes both local `@monorepo/shared-ui` and federated `checkout_mfe/CheckoutFlow`:
 
-```tsx
-import React, { lazy, Suspense } from 'react';
-import { Button } from '@monorepo/shared-ui';
+```js
+import React, { lazy, Suspense } from "react";
+import { Button } from "@monorepo/shared-ui";
 
 // Lazy load federated remote
-const CheckoutFlow = lazy(() => import('checkout_mfe/CheckoutFlow'));
+const CheckoutFlow = lazy(() => import("checkout_mfe/CheckoutFlow"));
 
 export default function App() {
   return (
-    <div style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
+    <div style={{ padding: "2rem", fontFamily: "sans-serif" }}>
       <h1>Host Application Shell</h1>
-      <Button label="Host Local Button" onClick={() => console.log('Host clicked')} />
+      <Button
+        label="Host Local Button"
+        onClick={() => console.log("Host clicked")}
+      />
 
-      <hr style={{ margin: '2rem 0' }} />
+      <hr style={{ margin: "2rem 0" }} />
 
       <Suspense fallback={<div>Loading Remote Checkout MFE...</div>}>
         <CheckoutFlow />
@@ -362,7 +364,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -390,8 +391,8 @@ pnpm dev
 
 ```
 
-* Remote MFE launches on `http://localhost:3001`
-* Host Shell launches on `http://localhost:3000`
+- Remote MFE launches on `http://localhost:3001`
+- Host Shell launches on `http://localhost:3000`
 
 ---
 

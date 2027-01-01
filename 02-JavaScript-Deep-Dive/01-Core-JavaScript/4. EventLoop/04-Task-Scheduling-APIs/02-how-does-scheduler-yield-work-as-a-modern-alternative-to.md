@@ -6,10 +6,10 @@
 
 Historically, developers used `setTimeout(fn, 0)` to break up long tasks. However, it introduces significant issues:
 
-* **Task Queue Loss (Goes to Back of the Line):** `setTimeout` enqueues a new macrotask at the very end of the task queue. If other third-party scripts or analytics tasks are queued, your remaining work is delayed indefinitely.
-* **Timer Clamping Delay ($4\text{ ms}$ minimum):** After 5 consecutive nested `setTimeout` calls, browsers enforce a mandatory $4\text{ ms}$ clamping delay, degrading total throughput.
-* **Loss of Task Priority & Context:** It resets any priority scheduling context that modern task runners use.
-* **Awkward Async Syntax:** Wrapping iterative loops in callbacks requires clumsy recursive functions or custom promise wrappers.
+- **Task Queue Loss (Goes to Back of the Line):** `setTimeout` enqueues a new macrotask at the very end of the task queue. If other third-party scripts or analytics tasks are queued, your remaining work is delayed indefinitely.
+- **Timer Clamping Delay ($4\text{ ms}$ minimum):** After 5 consecutive nested `setTimeout` calls, browsers enforce a mandatory $4\text{ ms}$ clamping delay, degrading total throughput.
+- **Loss of Task Priority & Context:** It resets any priority scheduling context that modern task runners use.
+- **Awkward Async Syntax:** Wrapping iterative loops in callbacks requires clumsy recursive functions or custom promise wrappers.
 
 ---
 
@@ -52,7 +52,6 @@ function processItemsLegacy(items) {
 
   runChunk();
 }
-
 ```
 
 #### Modern Approach: `await scheduler.yield()`
@@ -69,7 +68,6 @@ async function processItemsModern(items) {
     }
   }
 }
-
 ```
 
 ---
@@ -92,10 +90,10 @@ For environments that don't yet support `scheduler.yield()`, use progressive enh
 
 ```javascript
 async function yieldToMain() {
-  if ('scheduler' in window && 'yield' in window.scheduler) {
+  if ("scheduler" in window && "yield" in window.scheduler) {
     return await scheduler.yield();
   }
-  
+
   // Fallback: MessageChannel / setTimeout
   return new Promise((resolve) => {
     const channel = new MessageChannel();
@@ -103,7 +101,6 @@ async function yieldToMain() {
     channel.port2.postMessage(null);
   });
 }
-
 ```
 
 ---
@@ -112,7 +109,7 @@ async function yieldToMain() {
 
 By placing `await scheduler.yield()` inside user-triggered event handlers or large data rendering pipelines, the main thread yields in discrete chunks. The browser can handle taps, keystrokes, and hover states with under $50\text{ ms}$ input delay, directly preventing poor **Interaction to Next Paint (INP)** scores.
 
-*************************
+---
 
 # **JavaScript **`scheduler.yield()`** — Modern Main-Thread Yielding**
 
@@ -205,9 +202,9 @@ async function processData() {
 processData();
 ```
 
-The continuation is scheduled as a prioritized task. By default, it has `user-visible` priority, with a boosted position relative to ordinary tasks of the same priority. This helps the function resume without unnecessarily waiting behind equivalent queued work. 
+The continuation is scheduled as a prioritized task. By default, it has `user-visible` priority, with a boosted position relative to ordinary tasks of the same priority. This helps the function resume without unnecessarily waiting behind equivalent queued work.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.chrome.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.chrome.com&sz=32)
 
 Chrome for Developers+2
 
@@ -223,9 +220,9 @@ Chrome for Developers+2
 | Guaranteed zero delay | No               | No                       |
 | Browser support       | Broad            | Limited availability     |
 
-One correction: `setTimeout()` does not necessarily put work at the end of one universal macrotask queue. Browsers schedule tasks from different sources. Also, the 4 ms timer-clamping rule applies in specified nested-timer circumstances, not to every `setTimeout(0)` call. 
+One correction: `setTimeout()` does not necessarily put work at the end of one universal macrotask queue. Browsers schedule tasks from different sources. Also, the 4 ms timer-clamping rule applies in specified nested-timer circumstances, not to every `setTimeout(0)` call.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+1
 
@@ -248,7 +245,7 @@ scheduler.postTask(
   },
   {
     priority: "background",
-  }
+  },
 );
 
 scheduler.postTask(
@@ -257,7 +254,7 @@ scheduler.postTask(
   },
   {
     priority: "user-blocking",
-  }
+  },
 );
 
 scheduler.postTask(
@@ -266,7 +263,7 @@ scheduler.postTask(
   },
   {
     priority: "user-visible",
-  }
+  },
 );
 ```
 
@@ -290,9 +287,9 @@ scheduler.postTask(backgroundProcessing, {
 
 The continuation inherits the surrounding task's priority. It receives a boosted continuation position relative to other tasks at that priority, but it does not become `user-blocking`.
 
-This is useful when a background operation needs to yield without losing its scheduling context. 
+This is useful when a background operation needs to yield without losing its scheduling context.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+2
 
@@ -317,10 +314,7 @@ async function processItems(items) {
   while (index < items.length) {
     const chunkStart = performance.now();
 
-    while (
-      index < items.length &&
-      performance.now() - chunkStart < 8
-    ) {
+    while (index < items.length && performance.now() - chunkStart < 8) {
       heavyComputation(items[index]);
       index++;
     }
@@ -391,9 +385,9 @@ async function processLargeData(data) {
 
 The fallback provides cooperative yielding, but it does not reproduce `scheduler.yield()`'s priority behavior.
 
-**Browser compatibility:** Do not assume that `scheduler.yield()` exists in every browser. Check the current compatibility information on [MDN scheduler.yield()](https://developer.mozilla.org/en-US/docs/Web/API/Scheduler/yield?trk=public_post_comment-text\&utm_source=chatgpt.com). 
+**Browser compatibility:** Do not assume that `scheduler.yield()` exists in every browser. Check the current compatibility information on [MDN scheduler.yield()](https://developer.mozilla.org/en-US/docs/Web/API/Scheduler/yield?trk=public_post_comment-text&utm_source=chatgpt.com).
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org&sz=32)
 
 MDN+2
 
@@ -405,7 +399,7 @@ If you synchronously process all records inside an event handler, the browser ma
 
 You can divide the processing into chunks:
 
-```jsx
+```js
 import { useState } from "react";
 
 function CustomerProcessor({ customers }) {
@@ -424,10 +418,7 @@ function CustomerProcessor({ customers }) {
 
         let completed = 0;
 
-        while (
-          index < customers.length &&
-          performance.now() - start < 8
-        ) {
+        while (index < customers.length && performance.now() - start < 8) {
           processCustomer(customers[index]);
 
           index++;
@@ -465,18 +456,18 @@ The `yieldToMain()` function is the reusable implementation from the previous se
 
 ### **What is the benefit?**
 
-* The browser gets opportunities to respond to user interactions.
-* The application can update progress.
-* Long synchronous work is split into smaller tasks.
-* React gets opportunities to process scheduled updates.
+- The browser gets opportunities to respond to user interactions.
+- The application can update progress.
+- Long synchronous work is split into smaller tasks.
+- React gets opportunities to process scheduled updates.
 
 **Important React considerations:**
 
-* Do not update React state for every individual record; that can create unnecessary rendering work.
-* Update progress after each chunk.
-* Use cancellation when users can navigate away or cancel processing.
-* For extremely CPU-intensive calculations, consider a Web Worker instead of keeping the work on the main thread.
-* React's `startTransition()` can mark non-urgent rendering updates, but it does not replace yielding during CPU-intensive JavaScript loops.
+- Do not update React state for every individual record; that can create unnecessary rendering work.
+- Update progress after each chunk.
+- Use cancellation when users can navigate away or cancel processing.
+- For extremely CPU-intensive calculations, consider a Web Worker instead of keeping the work on the main thread.
+- React's `startTransition()` can mark non-urgent rendering updates, but it does not replace yielding during CPU-intensive JavaScript loops.
 
 ## **7. Impact on Core Web Vitals — INP**
 
@@ -532,9 +523,9 @@ This gives the browser opportunities to process pending interactions and renderi
 
 These thresholds are assessed at the 75th percentile of page visits.
 
-**Important distinction:** A long task is generally a main-thread task lasting more than 50 ms. That is not the same as the INP threshold. `scheduler.yield()` can help reduce blocking, but it does not guarantee an INP below 200 ms. 
+**Important distinction:** A long task is generally a main-thread task lasting more than 50 ms. That is not the same as the INP threshold. `scheduler.yield()` can help reduce blocking, but it does not guarantee an INP below 200 ms.
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.chrome.com\&sz=32)
+[image](https://www.google.com/s2/favicons?domain=https://developer.chrome.com&sz=32)
 
 Chrome for Developers+1
 
@@ -551,9 +542,9 @@ Chrome for Developers+1
 
 Useful documentation:
 
-* [MDN — scheduler.yield()](https://developer.mozilla.org/en-US/docs/Web/API/Scheduler/yield?trk=public_post_comment-text\&utm_source=chatgpt.com)
-* [MDN — Prioritized Task Scheduling API](https://developer.mozilla.org/en-US/docs/Web/API/Prioritized_Task_Scheduling_API?utm_source=chatgpt.com)
-* [Chrome Developers — Use scheduler.yield() to break up long tasks](https://developer.chrome.com/blog/use-scheduler-yield?utm_source=chatgpt.com)
+- [MDN — scheduler.yield()](https://developer.mozilla.org/en-US/docs/Web/API/Scheduler/yield?trk=public_post_comment-text&utm_source=chatgpt.com)
+- [MDN — Prioritized Task Scheduling API](https://developer.mozilla.org/en-US/docs/Web/API/Prioritized_Task_Scheduling_API?utm_source=chatgpt.com)
+- [Chrome Developers — Use scheduler.yield() to break up long tasks](https://developer.chrome.com/blog/use-scheduler-yield?utm_source=chatgpt.com)
 
 ## **9. Senior React / JavaScript interview questions**
 
@@ -591,8 +582,8 @@ Use feature detection and a fallback such as `setTimeout()` or `MessageChannel`.
 
 **Q9. What is the difference between **`scheduler.yield()`** and **`scheduler.postTask()`**?**
 
-* `scheduler.yield()` suspends the current async function and schedules its continuation.
-* `scheduler.postTask()` schedules a separate callback with configurable priority and optional cancellation.
+- `scheduler.yield()` suspends the current async function and schedules its continuation.
+- `scheduler.postTask()` schedules a separate callback with configurable priority and optional cancellation.
 
 **Q10. When would you choose a Web Worker instead?**
 

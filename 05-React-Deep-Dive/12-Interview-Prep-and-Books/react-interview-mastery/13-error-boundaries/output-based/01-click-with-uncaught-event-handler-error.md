@@ -1,16 +1,18 @@
 # What Renders When the Button Is Clicked?
 
-```jsx
+```js
 class ErrorBoundary extends React.Component {
   state = { hasError: false };
-  static getDerivedStateFromError() { return { hasError: true }; }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
   render() {
     return this.state.hasError ? <p>Fallback</p> : this.props.children;
   }
 }
 function Buggy() {
   function handleClick() {
-    throw new Error('boom');
+    throw new Error("boom");
   }
   return <button onClick={handleClick}>Click</button>;
 }

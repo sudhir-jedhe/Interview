@@ -4,18 +4,18 @@ When a Server Component renders a Client Component and passes it props, those pr
 
 Serializable means: primitives (strings, numbers, booleans, `null`, `undefined`), plain objects and arrays composed of serializable values, `Date` objects, and a few other specific types React's RSC serialization format supports. **Not** serializable: functions, class instances (other than a few special-cased ones), `Map`/`Set` in some configurations, Symbols, and anything holding a reference to something that only makes sense on the server (like an open database connection or a React `ref`).
 
-```tsx
+```js
 // app/page.tsx — Server Component
-import { InteractiveList } from './InteractiveList'
+import { InteractiveList } from "./InteractiveList";
 
 export default async function Page() {
-  const items = await getItems() // plain array of plain objects — serializable, fine
+  const items = await getItems(); // plain array of plain objects — serializable, fine
 
-  return <InteractiveList items={items} />
+  return <InteractiveList items={items} />;
 }
 ```
 
-```tsx
+```js
 // app/InteractiveList.tsx
 'use client'
 
@@ -26,7 +26,7 @@ export function InteractiveList({ items }: { items: { id: string; name: string }
 
 The classic failure mode is trying to pass a **function** from a Server Component to a Client Component as a prop:
 
-```tsx
+```js
 // app/page.tsx — Server Component
 import { DeleteButton } from './DeleteButton'
 

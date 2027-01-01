@@ -1,6 +1,6 @@
 # Stable Keys Derived from Data, Not Index
 
-```jsx
+```js
 function TodoList({ todos, onRemove }) {
   return (
     <ul>

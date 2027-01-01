@@ -13,7 +13,7 @@ All interactive components must be usable via keyboard.
 
 Example — Custom Dropdown:
 
-```jsx
+```js
 function onKeyDown(e) {
   if (e.key === "Escape") {
     close();
@@ -32,4 +32,3 @@ function onKeyDown(e) {
 Enterprise UI libraries like Radix UI and Chakra UI handle this natively.
 
 ---
-

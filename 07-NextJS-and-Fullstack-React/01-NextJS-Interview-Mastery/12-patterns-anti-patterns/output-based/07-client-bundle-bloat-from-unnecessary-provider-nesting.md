@@ -1,6 +1,6 @@
 # Why does a "just for one page" context provider bloat every route's bundle?
 
-```tsx
+```js
 // app/layout.tsx
 import { AnalyticsProvider } from './analytics-provider'; // 'use client', wraps a heavy SDK
 import { FeatureFlagsProvider } from './feature-flags-provider'; // 'use client'
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 **Why:** Context providers placed in a root layout are a common, easy-to-miss version of the "unnecessarily wide `use client` boundary" anti-pattern — it's not that the provider itself shouldn't be a Client Component (context inherently requires client-side React), but that its **mounting location** determines its blast radius on bundle size, independent of whether its logic is used on a given page. The fix is scoping the provider to only the layout that actually needs it:
 
-```tsx
+```js
 // app/checkout/layout.tsx -- scoped to /checkout/* only
 import { CheckoutProvider } from './checkout-provider';
 
@@ -52,4 +52,4 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-Because the App Router's code-splitting is per-route-segment, moving `CheckoutProvider` into a nested layout under `app/checkout/` means its bundle (SDK included) is only fetched when a user actually navigates into `/checkout/*` — every other route stops paying for it entirely. The general lesson: when auditing bundle size, check not just *which* providers/components are Client Components, but *where in the layout tree* they're mounted, since that placement directly determines which routes inherit their cost.
+Because the App Router's code-splitting is per-route-segment, moving `CheckoutProvider` into a nested layout under `app/checkout/` means its bundle (SDK included) is only fetched when a user actually navigates into `/checkout/*` — every other route stops paying for it entirely. The general lesson: when auditing bundle size, check not just _which_ providers/components are Client Components, but _where in the layout tree_ they're mounted, since that placement directly determines which routes inherit their cost.

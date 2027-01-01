@@ -1,4 +1,4 @@
-The **React Compiler** (formerly known as *Auto-Memo* or *Forget*) shifts performance optimization from a **manual runtime burden** on developers to an **automated build-time transformation**.
+The **React Compiler** (formerly known as _Auto-Memo_ or _Forget_) shifts performance optimization from a **manual runtime burden** on developers to an **automated build-time transformation**.
 
 By analyzing JavaScript code at compile time using static analysis, the React Compiler automatically memoizes components, props, hooks, and intermediate calculations.
 
@@ -8,24 +8,23 @@ By analyzing JavaScript code at compile time using static analysis, the React Co
 
 Before the React Compiler, preserving referential equality and preventing unnecessary sub-tree re-renders required manual, explicit memoization:
 
-* **Developer Overhead:** Developers had to manually track dependency arrays for `useMemo` and `useCallback`.
-* **Stale Closures & Bugs:** Forgetting a dependency caused bugs, while over-specifying or using unstable inline objects invalidated optimizations.
-* **Prop Drift:** Wrapping a child component in `React.memo` was rendered useless if the parent component passed an un-memoized inline object or callback function as a prop:
+- **Developer Overhead:** Developers had to manually track dependency arrays for `useMemo` and `useCallback`.
+- **Stale Closures & Bugs:** Forgetting a dependency caused bugs, while over-specifying or using unstable inline objects invalidated optimizations.
+- **Prop Drift:** Wrapping a child component in `React.memo` was rendered useless if the parent component passed an un-memoized inline object or callback function as a prop:
 
-```jsx
+```js
 // ❌ Manual Approach (Fragile and verbose)
 function Parent() {
   const [count, setCount] = useState(0);
 
   // Must wrap functions in useCallback
-  const handleClick = useCallback(() => console.log('Clicked'), []);
+  const handleClick = useCallback(() => console.log("Clicked"), []);
 
   // Must wrap objects in useMemo
-  const settings = useMemo(() => ({ theme: 'dark' }), []);
+  const settings = useMemo(() => ({ theme: "dark" }), []);
 
   return <Child onClick={handleClick} settings={settings} />;
 }
-
 ```
 
 ---
@@ -53,17 +52,16 @@ Instead of inserting hundreds of `useMemo` or `useCallback` hook calls into your
 
 #### Plain Source Code (What you write)
 
-```jsx
+```js
 function ProductList({ products, category }) {
   const filtered = products.filter((p) => p.category === category);
 
   const handleSelect = (id) => {
-    console.log('Selected item:', id);
+    console.log("Selected item:", id);
   };
 
   return <ItemGrid items={filtered} onSelect={handleSelect} />;
 }
-
 ```
 
 #### Compiled Output (What runs in the browser - conceptual)
@@ -71,7 +69,7 @@ function ProductList({ products, category }) {
 ```javascript
 function ProductList(props) {
   const { products, category } = props;
-  
+
   // Allocate 4 cache slots for this component
   const $ = useMemoCache(4);
 
@@ -89,7 +87,7 @@ function ProductList(props) {
   // 2. Memoize handleSelect callback
   let handleSelect;
   if ($[3] === Symbol.for("react.memo_cache_sentinel")) {
-    handleSelect = (id) => console.log('Selected item:', id);
+    handleSelect = (id) => console.log("Selected item:", id);
     $[3] = handleSelect;
   } else {
     handleSelect = $[3];
@@ -108,7 +106,6 @@ function ProductList(props) {
 
   return t0;
 }
-
 ```
 
 Notice that the compiler **memoizes the JSX element tree directly**. This means even if `ProductList` re-renders, if `filtered` and `handleSelect` haven't changed, the `<ItemGrid/>` element reference remains identical, **completely skipping child re-renders without needing `React.memo` on `ItemGrid**`.
@@ -139,6 +136,6 @@ Because the compiler relies on static analysis, your code must adhere strictly t
 
 ### Summary Checklist
 
-* **Fine-Grained Memoization:** Caches calculations, function references, and JSX nodes at the expression level rather than the component level.
-* **Zero Boilerplate:** Removes the need to write `useCallback`, `useMemo`, and dependency arrays manually.
-* **Automatic Subtree Bailout:** Replaces `React.memo` by preserving JSX element references directly in parent components.
+- **Fine-Grained Memoization:** Caches calculations, function references, and JSX nodes at the expression level rather than the component level.
+- **Zero Boilerplate:** Removes the need to write `useCallback`, `useMemo`, and dependency arrays manually.
+- **Automatic Subtree Bailout:** Replaces `React.memo` by preserving JSX element references directly in parent components.

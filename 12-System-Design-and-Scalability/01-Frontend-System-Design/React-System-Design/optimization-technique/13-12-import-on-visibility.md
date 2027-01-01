@@ -4,7 +4,7 @@ Load code when a component is visible.
 
 Using IntersectionObserver:
 
-```jsx
+```js
 const observer = new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting) {
     import("./VideoPlayer.js");
@@ -25,4 +25,3 @@ Used for:
 ✅ Rare widgets
 
 ---
-

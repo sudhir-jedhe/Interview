@@ -1,14 +1,19 @@
 # Given This Route Config, What Renders at `/dashboard`?
 
-```jsx
+```js
 <Routes>
   <Route path="/dashboard" element={<DashboardLayout />}>
     <Route index element={<DashboardHome />} />
     <Route path="settings" element={<Settings />} />
   </Route>
-</Routes>
+</Routes>;
 function DashboardLayout() {
-  return <div><h1>Dashboard</h1><Outlet /></div>;
+  return (
+    <div>
+      <h1>Dashboard</h1>
+      <Outlet />
+    </div>
+  );
 }
 ```
 

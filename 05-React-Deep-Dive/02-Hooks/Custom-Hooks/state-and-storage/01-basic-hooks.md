@@ -10,7 +10,7 @@ The `useState` hook lets you add state to your function components. It's used wh
 
 #### **Example**
 
-```jsx
+```js
 import React, { useState } from "react";
 
 function Counter() {
@@ -38,7 +38,7 @@ The `useEffect` hook lets you perform side effects in function components. It ru
 
 #### **Example**
 
-```jsx
+```js
 import React, { useState, useEffect } from "react";
 
 function FetchData() {
@@ -67,7 +67,7 @@ The `useContext` hook allows you to access values from the nearest `Context` wit
 
 #### **Example**
 
-```jsx
+```js
 import React, { useContext } from "react";
 
 // Create a context
@@ -100,7 +100,7 @@ The `useReducer` hook is usually preferable to `useState` when dealing with comp
 
 #### **Example**
 
-```jsx
+```js
 import React, { useReducer } from "react";
 
 const initialState = { count: 0 };
@@ -141,7 +141,7 @@ The `useRef` hook is used to create a mutable object that persists across render
 
 #### **Example**
 
-```jsx
+```js
 import React, { useState, useRef } from "react";
 
 function FocusInput() {
@@ -172,7 +172,7 @@ The `useMemo` hook returns a memoized value. It only recomputes the memoized val
 
 #### **Example**
 
-```jsx
+```js
 import React, { useMemo } from "react";
 
 function ExpensiveComputation({ a, b }) {
@@ -197,7 +197,7 @@ The `useCallback` hook returns a memoized version of a callback function that on
 
 #### **Example**
 
-```jsx
+```js
 import React, { useState, useCallback } from "react";
 
 function ChildComponent({ onClick }) {
@@ -233,7 +233,7 @@ The `useLayoutEffect` hook works similarly to `useEffect`, but it is fired synch
 
 #### **Example**
 
-```jsx
+```js
 import React, { useLayoutEffect, useRef } from "react";
 
 function MeasureWidth() {
@@ -259,7 +259,7 @@ The `useImperativeHandle` hook customizes the instance value that is exposed whe
 
 #### **Example**
 
-```jsx
+```js
 import React, { useState, useImperativeHandle, forwardRef } from "react";
 
 const Child = forwardRef((props, ref) => {
@@ -316,7 +316,7 @@ The `useDeferredValue` hook is used to defer the re-rendering of a component whe
 
 #### **Example**
 
-```jsx
+```js
 import React, { useState, useDeferredValue } from "react";
 
 function Search() {
@@ -351,7 +351,7 @@ The `useId` hook generates a unique ID that can be used for accessibility or to 
 
 #### **Example**
 
-```jsx
+```js
 import React, { useId } from "react";
 
 function Form() {
@@ -380,7 +380,7 @@ The `useInsertionEffect` hook is used to perform DOM mutations before the DOM is
 
 #### **Example**
 
-```jsx
+```js
 import React, { useInsertionEffect } from "react";
 
 function DynamicStyleComponent() {
@@ -408,7 +408,7 @@ The `useSyncExternalStore` hook is used for subscribing to an external store, su
 
 #### **Example**
 
-```jsx
+```js
 import React, { useSyncExternalStore } from "react";
 
 // Mock external store
@@ -458,7 +458,7 @@ The `useTransition` hook is used to mark certain updates as non-urgent, allowing
 
 #### **Example**
 
-```jsx
+```js
 import React, { useState, useTransition } from "react";
 
 function List() {
@@ -512,9 +512,8 @@ This is a clean, well-structured reference covering both the classic React hooks
 
 - **`useSyncExternalStore` loses `this` binding:**
 
-```jsx
+```js
 const state = useSyncExternalStore(store.subscribe, store.getState);
-
 ```
 
 Passing `store.subscribe` and `store.getState` detached from `store` makes `this` `undefined` inside strict mode ES modules, throwing a `TypeError` when accessing `this.listeners` or `this.state`.
@@ -523,30 +522,29 @@ Passing `store.subscribe` and `store.getState` detached from `store` makes `this
 
 - **`useImperativeHandle` closes over stale `count`:**
 
-```jsx
+```js
 useImperativeHandle(ref, () => ({
   increment: () => setCount(count + 1), // Stale if parent calls increment() twice!
 }));
-
 ```
 
 - **Fix:** Use the functional updater `setCount((c) => c + 1)`.
 
 - **`useCallback` example doesn't actually prevent `<ChildComponent>` from re-rendering:**
-Without wrapping `ChildComponent` in `React.memo(ChildComponent)`, React still re-renders the child whenever `ParentComponent` re-renders—even when `onClick` has a stable reference. Worth adding a quick `React.memo` note so the example demonstrates the full optimization.
+  Without wrapping `ChildComponent` in `React.memo(ChildComponent)`, React still re-renders the child whenever `ParentComponent` re-renders—even when `onClick` has a stable reference. Worth adding a quick `React.memo` note so the example demonstrates the full optimization.
 - **`useFetch` / `useEffect` example has no cleanup or error handling:**
-For a basic intro example it's fine, though adding a one-line comment noting `AbortController` / `response.ok` for production shows senior awareness.
+  For a basic intro example it's fine, though adding a one-line comment noting `AbortController` / `response.ok` for production shows senior awareness.
 
 ---
 
 ### **2. Small Nuances & Modern React (18/19) Updates**
 
 - **`useId`:** Great for accessibility (`htmlFor`/`id`, `aria-describedby`), but **do not** use it for React list `key` props—keys should come from your data (like `crypto.randomUUID()` or backend IDs).
-- **`useInsertionEffect`:** Runs *before* layout effects (so CSS-in-JS libraries can inject `<style>` tags before `useLayoutEffect` measures the DOM). Its cleanup should also remove the injected `<style>` node if the component unmounts.
+- **`useInsertionEffect`:** Runs _before_ layout effects (so CSS-in-JS libraries can inject `<style>` tags before `useLayoutEffect` measures the DOM). Its cleanup should also remove the injected `<style>` node if the component unmounts.
 - **Effect Execution Order (great interview bonus):**
-`useInsertionEffect` → DOM mutations → `useLayoutEffect` (sync, before paint) → browser paint → `useEffect` (async, after paint).
+  `useInsertionEffect` → DOM mutations → `useLayoutEffect` (sync, before paint) → browser paint → `useEffect` (async, after paint).
 - **React 19 Hooks (optional section to append):**
-Consider adding a brief note on `useActionState`, `useOptimistic`, `useFormStatus`, and `use()` if you want the reference fully up to date for React 19 interviews.
+  Consider adding a brief note on `useActionState`, `useOptimistic`, `useFormStatus`, and `use()` if you want the reference fully up to date for React 19 interviews.
 
 Here are the three corrected, drop-in code snippets for **`basic Hooks.md`**, fixing the `this` binding loss in `useSyncExternalStore`, the stale closure in `useImperativeHandle`, and the missing `React.memo` wrapper in the `useCallback` example.
 
@@ -556,7 +554,7 @@ Here are the three corrected, drop-in code snippets for **`basic Hooks.md`**, fi
 
 Referencing `store` directly (or using a closure) prevents `this` from becoming `undefined` when `store.subscribe` and `store.getState` are passed as detached callbacks, and passing the optional 3rd `getServerSnapshot` argument keeps it SSR-safe.
 
-```jsx
+```js
 import React, { useSyncExternalStore } from "react";
 
 // External store using closures / direct reference (no fragile `this` binding)
@@ -592,7 +590,7 @@ function Counter() {
   const state = useSyncExternalStore(
     store.subscribe,
     store.getSnapshot,
-    store.getServerSnapshot
+    store.getServerSnapshot,
   );
 
   return (
@@ -609,7 +607,6 @@ function Counter() {
 }
 
 export default Counter;
-
 ```
 
 ---
@@ -618,8 +615,13 @@ export default Counter;
 
 Using a functional updater (`setCount((prev) => prev + 1)`) ensures that even if the parent calls `childRef.current.increment()` twice in the same tick, both increments apply cleanly instead of reading a stale `count`.
 
-```jsx
-import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
+```js
+import React, {
+  forwardRef,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 
 const Child = forwardRef(function Child(_props, ref) {
   const [count, setCount] = useState(0);
@@ -630,7 +632,7 @@ const Child = forwardRef(function Child(_props, ref) {
       increment: () => setCount((prev) => prev + 1),
       reset: () => setCount(0),
     }),
-    [] // Safe empty deps because both handlers use functional/static updates
+    [], // Safe empty deps because both handlers use functional/static updates
   );
 
   return <p>Count: {count}</p>;
@@ -642,16 +644,10 @@ function Parent() {
   return (
     <div>
       <Child ref={childRef} />
-      <button
-        type="button"
-        onClick={() => childRef.current?.increment()}
-      >
+      <button type="button" onClick={() => childRef.current?.increment()}>
         Increment from Parent
       </button>
-      <button
-        type="button"
-        onClick={() => childRef.current?.reset()}
-      >
+      <button type="button" onClick={() => childRef.current?.reset()}>
         Reset from Parent
       </button>
     </div>
@@ -659,7 +655,6 @@ function Parent() {
 }
 
 export default Parent;
-
 ```
 
 ---
@@ -668,7 +663,7 @@ export default Parent;
 
 `useCallback` alone only keeps the function reference stable—wrapping `ChildComponent` in `React.memo` is what allows React to skip re-rendering the child when `ParentComponent`'s `count` updates.
 
-```jsx
+```js
 import React, { memo, useCallback, useState } from "react";
 
 const ChildComponent = memo(function ChildComponent({ onClick }) {
@@ -696,14 +691,13 @@ function ParentComponent() {
 }
 
 export default ParentComponent;
-
 ```
 
 Here is a concise, drop-in **React 19 Hooks** section formatted to match **`basic Hooks.md`**. It covers `useActionState`, `useOptimistic`, `useFormStatus`, and the `use()` API with practical examples and a quick-reference summary table.
 
 ---
 
-```markdown
+````markdown
 ## **React 19 Hooks & APIs**
 
 React 19 introduces hooks tailored for **async form actions**, **optimistic UI updates**, and **reading promises/context conditionally**.
@@ -718,7 +712,7 @@ Manages state, error/result values, and pending status for an async form or acti
 
 #### **Example**
 
-```jsx
+```js
 import React, { useActionState } from "react";
 
 async function updateName(prevState, formData) {
@@ -748,8 +742,8 @@ function ProfileForm() {
 }
 
 export default ProfileForm;
-
 ```
+````
 
 ### **2. `useOptimistic`**
 
@@ -761,7 +755,7 @@ Shows a temporary, optimistic UI value while an async action is in flight, then 
 
 #### **Example**
 
-```jsx
+```js
 import React, { useOptimistic, useState } from "react";
 
 function LikeButton({ initialLiked, saveLike }) {
@@ -782,15 +776,12 @@ function LikeButton({ initialLiked, saveLike }) {
 
   return (
     <form action={handleToggle}>
-      <button type="submit">
-        {optimisticLiked ? "Liked ❤️" : "Like 🤍"}
-      </button>
+      <button type="submit">{optimisticLiked ? "Liked ❤️" : "Like 🤍"}</button>
     </form>
   );
 }
 
 export default LikeButton;
-
 ```
 
 ### **3. `useFormStatus` (from `react-dom`)**
@@ -799,13 +790,13 @@ Reads the pending status and submitted data of the **parent** `<form>` without p
 
 #### **When to use**
 
-- Use `useFormStatus` inside reusable submit button or form-field components rendered *inside* a `<form>`.
+- Use `useFormStatus` inside reusable submit button or form-field components rendered _inside_ a `<form>`.
 
 > **Gotcha:** `useFormStatus` only reports status for a **parent** `<form>`—it will always return `{ pending: false }` if called in the same component that renders the `<form>`.
 
 #### **Example**
 
-```jsx
+```js
 import React from "react";
 import { useFormStatus } from "react-dom";
 
@@ -823,13 +814,12 @@ function ContactForm({ submitAction }) {
   return (
     <form action={submitAction}>
       <input name="email" type="email" required />
-      <SubmitButton/>
+      <SubmitButton />
     </form>
   );
 }
 
 export default ContactForm;
-
 ```
 
 ### **4. `use()` (React 19 API)**
@@ -843,7 +833,7 @@ Reads the value of a **Promise** (integrating with `<Suspense>`) or a **Context*
 
 #### **Example**
 
-```jsx
+```js
 import React, { Suspense, use } from "react";
 
 function UserGreeting({ userPromise }) {
@@ -857,7 +847,7 @@ function Dashboard({ userPromise, showGreeting }) {
     <div>
       {showGreeting && (
         <Suspense fallback={<p>Loading user...</p>}>
-          <UserGreeting userPromise="{userPromise}"/>
+          <UserGreeting userPromise="{userPromise}" />
         </Suspense>
       )}
     </div>
@@ -865,7 +855,6 @@ function Dashboard({ userPromise, showGreeting }) {
 }
 
 export default Dashboard;
-
 ```
 
 ### **Summary of React 19 Hooks & APIs**
@@ -874,10 +863,10 @@ export default Dashboard;
 | ---------------- | ----------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | `useActionState` | `react`     | Managing form/action state, validation errors, and `isPending`                | Pass the returned `formAction` to `<form action={...}>`       |
 | `useOptimistic`  | `react`     | Instant optimistic UI updates during an async action                          | Automatically reconciles/reverts when the transition finishes |
-| `useFormStatus`  | `react-dom` | Reading parent `<form>` submission status in reusable child components        | Must be called in a child *inside* the `<form>`               |
+| `useFormStatus`  | `react-dom` | Reading parent `<form>` submission status in reusable child components        | Must be called in a child _inside_ the `<form>`               |
 | `use()`          | `react`     | Reading a Promise (with `<Suspense>`) or Context, including inside `if`/loops | Technically an API, not a Hook—exempt from top-level rule     |
 
-```jsx
+```js
 
 <ElicitationsGroup message="To keep sharpening basic Hooks.md:">
   <Elicitation label="Add the effect execution order diagram" query="Write a concise markdown section explaining the exact execution order of useInsertionEffect, useLayoutEffect, browser paint, and useEffect with a clear timeline."/>

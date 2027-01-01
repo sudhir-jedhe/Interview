@@ -31,9 +31,9 @@ While both `useTransition` and `useDeferredValue` lower rendering priority using
 
 ### 1. `useTransition` (Eager Transition Scheduling)
 
-`useTransition` wraps a **state setter call**. It tells React: *"Execute this state update directly inside a lower-priority `TransitionLane`."*
+`useTransition` wraps a **state setter call**. It tells React: _"Execute this state update directly inside a lower-priority `TransitionLane`."_
 
-```tsx
+```js
 const [isPending, startTransition] = useTransition();
 
 function handleChange(e) {
@@ -45,7 +45,6 @@ function handleChange(e) {
     setSearchQuery(e.target.value);
   });
 }
-
 ```
 
 #### Under the Hood
@@ -61,7 +60,7 @@ function handleChange(e) {
 
 `useDeferredValue` accepts an **already changing value** (a prop or state variable) and defers re-rendering the downstream subtree that depends on it.
 
-```tsx
+```js
 function SearchResults({ query }: { query: string }) {
   // query is already updated by the parent
   const deferredQuery = useDeferredValue(query);
@@ -100,5 +99,5 @@ function SearchResults({ query }: { query: string }) {
 
 ### When to Choose Which
 
-* **Use `useTransition**` when you control the state modification directly (e.g., tab switching, filtering buttons, pagination) and want a built-in `isPending` spinner flag.
-* **Use `useDeferredValue**` when you receive incoming props from an external source or parent (e.g., URL search params, props from an ancestor, router transitions) and need to keep the host input responsive while deferring heavy child computation.
+- **Use `useTransition**`when you control the state modification directly (e.g., tab switching, filtering buttons, pagination) and want a built-in`isPending` spinner flag.
+- **Use `useDeferredValue**` when you receive incoming props from an external source or parent (e.g., URL search params, props from an ancestor, router transitions) and need to keep the host input responsive while deferring heavy child computation.

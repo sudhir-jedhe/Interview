@@ -19,8 +19,8 @@ Avoid coupling opinionated CSS styles directly to primitive logic. Decouple into
 
 ```
 
-* **Design Tokens as the Ground Truth:** Define colors, typography, spacing, elevations, and animation curves in platform-agnostic JSON (using the W3C Design Tokens Community Group format). Use tools like **Style Dictionary** to transform tokens into CSS Variables, Tailwind themes, and TypeScript constants.
-* **Headless Accessibility Foundation:** Build primitives on top of battle-tested headless libraries (e.g., **Radix UI**, **React Aria**, or **Floating UI**). This ensures complex WAI-ARIA compliance, focus trapping, keyboard navigation, and portal management work out of the box without writing error-prone custom listeners.
+- **Design Tokens as the Ground Truth:** Define colors, typography, spacing, elevations, and animation curves in platform-agnostic JSON (using the W3C Design Tokens Community Group format). Use tools like **Style Dictionary** to transform tokens into CSS Variables, Tailwind themes, and TypeScript constants.
+- **Headless Accessibility Foundation:** Build primitives on top of battle-tested headless libraries (e.g., **Radix UI**, **React Aria**, or **Floating UI**). This ensures complex WAI-ARIA compliance, focus trapping, keyboard navigation, and portal management work out of the box without writing error-prone custom listeners.
 
 ---
 
@@ -28,11 +28,11 @@ Avoid coupling opinionated CSS styles directly to primitive logic. Decouple into
 
 To serve dozens of teams with divergent product requirements, APIs must be **composable** rather than monolithic.
 
-* **Inversion of Control over Mega-Props:**
-* ❌ *Anti-pattern:* `<Modal hasSecondaryAction="{false}" showCloseButton="{true}" title="..."/>`
-* ✅ *Composable pattern:*
+- **Inversion of Control over Mega-Props:**
+- ❌ _Anti-pattern:_ `<Modal hasSecondaryAction="{false}" showCloseButton="{true}" title="..."/>`
+- ✅ _Composable pattern:_
 
-```tsx
+```js
 <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
   <Dialog.Trigger asChild>
     <Button>Open</Button>
@@ -46,11 +46,10 @@ To serve dozens of teams with divergent product requirements, APIs must be **com
     </Dialog.Content>
   </Dialog.Portal>
 </Dialog.Root>
-
 ```
 
-* **Polymorphic Rendering (`asChild` / `as`):** Allow consumers to render custom elements (e.g., Next.js `<Link>`, React Router `<NavLink>`) while preserving the component library’s styles and accessibility attributes.
-* **Strict Semantic Variants (CVA / Vanilla Extract):** Use `class-variance-authority` (CVA) or CSS-in-JS build tools for type-safe variants (`intent`, `size`, `variant`).
+- **Polymorphic Rendering (`asChild` / `as`):** Allow consumers to render custom elements (e.g., Next.js `<Link>`, React Router `<NavLink>`) while preserving the component library’s styles and accessibility attributes.
+- **Strict Semantic Variants (CVA / Vanilla Extract):** Use `class-variance-authority` (CVA) or CSS-in-JS build tools for type-safe variants (`intent`, `size`, `variant`).
 
 ---
 
@@ -72,8 +71,8 @@ my-design-system/
 
 ```
 
-* **Dual ESM / CJS Output:** Bundle with **tsup** or **Vite/Rollup** with explicit export maps in `package.json` and strict `"sideEffects": false` declarations to enable optimal tree-shaking in consumer apps.
-* **Style Delivery:** Ship pure CSS files or precompiled utility classes. Avoid runtime CSS-in-JS (like styled-components/Emotion) to eliminate runtime parsing overhead and ensure compatibility with React Server Components (RSC).
+- **Dual ESM / CJS Output:** Bundle with **tsup** or **Vite/Rollup** with explicit export maps in `package.json` and strict `"sideEffects": false` declarations to enable optimal tree-shaking in consumer apps.
+- **Style Delivery:** Ship pure CSS files or precompiled utility classes. Avoid runtime CSS-in-JS (like styled-components/Emotion) to eliminate runtime parsing overhead and ensure compatibility with React Server Components (RSC).
 
 ---
 
@@ -81,10 +80,10 @@ my-design-system/
 
 Multi-team dependencies mean broken releases impact multiple product roadmaps. Automate verification:
 
-* **Automated Visual Regression:** Run tools like **Chromatic** (Storybook) or **Playwright Visual Comparison** on every pull request to catch accidental CSS/layout regressions across browsers and themes.
-* **Automated Accessibility Testing:** Integrate `axe-core` and `@storybook/addon-a11y` into CI to enforce zero WCAG 2.1 AA violations.
-* **Static Typing & API Surface Testing:** Use `api-extractor` to generate API reports. If an export changes or a prop is removed, CI fails unless an intentional breaking change is declared.
-* **Automated Versioning (Changesets):** Require developers to add a changeset file (`npx changeset`) to any PR modifying a package. CI automatically calculates Semantic Versioning (SemVer), writes changelogs, and publishes releases to private registries (npm/Artifactory).
+- **Automated Visual Regression:** Run tools like **Chromatic** (Storybook) or **Playwright Visual Comparison** on every pull request to catch accidental CSS/layout regressions across browsers and themes.
+- **Automated Accessibility Testing:** Integrate `axe-core` and `@storybook/addon-a11y` into CI to enforce zero WCAG 2.1 AA violations.
+- **Static Typing & API Surface Testing:** Use `api-extractor` to generate API reports. If an export changes or a prop is removed, CI fails unless an intentional breaking change is declared.
+- **Automated Versioning (Changesets):** Require developers to add a changeset file (`npx changeset`) to any PR modifying a package. CI automatically calculates Semantic Versioning (SemVer), writes changelogs, and publishes releases to private registries (npm/Artifactory).
 
 ---
 
@@ -92,7 +91,7 @@ Multi-team dependencies mean broken releases impact multiple product roadmaps. A
 
 To support distinct brands or sub-teams:
 
-* **CSS Custom Properties (Variables):** Map all component colors and dimensions to semantic CSS variables rather than hardcoded hex values:
+- **CSS Custom Properties (Variables):** Map all component colors and dimensions to semantic CSS variables rather than hardcoded hex values:
 
 ```css
 /* Brand A Theme */
@@ -106,10 +105,9 @@ To support distinct brands or sub-teams:
   --color-primary: #7c3aed;
   --radius-interactive: 12px;
 }
-
 ```
 
-* **Semantic Abstraction:** Components reference `--color-action-primary-default` rather than `--color-blue-500`.
+- **Semantic Abstraction:** Components reference `--color-action-primary-default` rather than `--color-blue-500`.
 
 ---
 
@@ -117,18 +115,18 @@ To support distinct brands or sub-teams:
 
 A library succeeds based on team adoption, not just code quality.
 
-* **Deprecation Strategy & Codemods:** When releasing breaking changes, ship automated codemods using **jscodeshift** so consumer teams can upgrade their codebases with a single CLI command:
+- **Deprecation Strategy & Codemods:** When releasing breaking changes, ship automated codemods using **jscodeshift** so consumer teams can upgrade their codebases with a single CLI command:
 
 ```bash
 npx @my-org/codemods v2-to-v3 --path src/
 
 ```
 
-* **RFC (Request for Comments) Process:** For major new components (like a complex Data Grid), require an RFC proposing the component API before implementation begins, allowing consuming teams to provide feedback early.
-* **Component Maturity Model:** Tag components in Storybook with clear stability tiers:
-* `Alpha / Experimental`: API may change; opt-in only.
-* `Stable / Production`: Full SemVer protection, WCAG tested, design approved.
-* `Deprecated`: Scheduled for removal in the next major version with links to replacements.
+- **RFC (Request for Comments) Process:** For major new components (like a complex Data Grid), require an RFC proposing the component API before implementation begins, allowing consuming teams to provide feedback early.
+- **Component Maturity Model:** Tag components in Storybook with clear stability tiers:
+- `Alpha / Experimental`: API may change; opt-in only.
+- `Stable / Production`: Full SemVer protection, WCAG tested, design approved.
+- `Deprecated`: Scheduled for removal in the next major version with links to replacements.
 
 How do I configure Style Dictionary to transform JSON tokens into CSS variables and TypeScript constants?
 
@@ -153,7 +151,6 @@ Add a build script to your `package.json`:
     "build:tokens": "style-dictionary build --config style-dictionary.config.js"
   }
 }
-
 ```
 
 ---
@@ -178,7 +175,6 @@ Adopt the [W3C Design Tokens Community Group](https://www.google.com/search?q=ht
     }
   }
 }
-
 ```
 
 **Semantic Tokens (`tokens/color/semantic.json`):**
@@ -206,7 +202,6 @@ Adopt the [W3C Design Tokens Community Group](https://www.google.com/search?q=ht
     "md": { "$value": "8px", "$type": "dimension" }
   }
 }
-
 ```
 
 ---
@@ -216,22 +211,22 @@ Adopt the [W3C Design Tokens Community Group](https://www.google.com/search?q=ht
 Configure the build outputs for **CSS custom properties**, **flat/nested TypeScript constants**, and **TypeScript type definitions**:
 
 ```javascript
-import StyleDictionary from 'style-dictionary';
+import StyleDictionary from "style-dictionary";
 
 export default {
-  source: ['tokens/**/*.json'],
+  source: ["tokens/**/*.json"],
   platforms: {
     // 1. CSS Custom Properties Output
     css: {
-      transformGroup: 'css',
-      buildPath: 'dist/css/',
+      transformGroup: "css",
+      buildPath: "dist/css/",
       files: [
         {
-          destination: 'variables.css',
-          format: 'css/variables',
+          destination: "variables.css",
+          format: "css/variables",
           options: {
             outputReferences: true, // Preserves var(--color-blue-600) aliases
-            selector: ':root',
+            selector: ":root",
           },
         },
       ],
@@ -239,29 +234,28 @@ export default {
 
     // 2. TypeScript Constants & Types Output
     ts: {
-      transformGroup: 'js',
-      buildPath: 'dist/ts/',
+      transformGroup: "js",
+      buildPath: "dist/ts/",
       files: [
         // Type-safe flat object mapping
         {
-          destination: 'tokens.ts',
-          format: 'javascript/esm',
+          destination: "tokens.ts",
+          format: "javascript/esm",
         },
         // Complete type definitions for autocompletion
         {
-          destination: 'tokens.d.ts',
-          format: 'typescript/es6-declarations',
+          destination: "tokens.d.ts",
+          format: "typescript/es6-declarations",
         },
         // Flat token keys for CSS variable helper utilities
         {
-          destination: 'token-names.ts',
-          format: 'typescript/object',
+          destination: "token-names.ts",
+          format: "typescript/object",
         },
       ],
     },
   },
 };
-
 ```
 
 ---
@@ -299,7 +293,6 @@ npm run build:tokens
   --radius-sm: 4px;
   --radius-md: 8px;
 }
-
 ```
 
 #### Generated TypeScript Definitions (`dist/ts/tokens.d.ts`)
@@ -309,16 +302,15 @@ npm run build:tokens
  * Do not edit directly, this file was auto-generated.
  */
 
-export const ColorBlue50 : string;
-export const ColorBlue500 : string;
-export const ColorBlue600 : string;
-export const ColorBrandPrimary : string;
-export const ColorSurfaceBackground : string;
-export const SpacingXs : string;
-export const SpacingMd : string;
-export const RadiusSm : string;
+export const ColorBlue50: string;
+export const ColorBlue500: string;
+export const ColorBlue600: string;
+export const ColorBrandPrimary: string;
+export const ColorSurfaceBackground: string;
+export const SpacingXs: string;
+export const SpacingMd: string;
+export const RadiusSm: string;
 // ...
-
 ```
 
 ---
@@ -329,18 +321,18 @@ If you want a nested TypeScript object typed with `as const` so consumers get fu
 
 ```javascript
 // style-dictionary.config.js
-import StyleDictionary from 'style-dictionary';
+import StyleDictionary from "style-dictionary";
 
 // Custom format for nested immutable TypeScript tokens
 StyleDictionary.registerFormat({
-  name: 'typescript/nested-const',
+  name: "typescript/nested-const",
   format: async ({ dictionary }) => {
     const formatObj = (obj) => {
       const result = {};
       for (const [key, value] of Object.entries(obj)) {
-        if (value && typeof value === 'object' && 'value' in value) {
+        if (value && typeof value === "object" && "value" in value) {
           result[key] = value.value;
-        } else if (typeof value === 'object') {
+        } else if (typeof value === "object") {
           result[key] = formatObj(value);
         }
       }
@@ -351,11 +343,10 @@ StyleDictionary.registerFormat({
     return `/** Auto-generated by Style Dictionary */\nexport const tokens = ${JSON.stringify(
       tokens,
       null,
-      2
+      2,
     )} as const;\n\nexport type DesignTokens = typeof tokens;\n`;
   },
 });
-
 ```
 
 Add this format to the `ts` platform configuration:
@@ -375,23 +366,22 @@ export const tokens = {
   color: {
     brand: {
       primary: "#2563eb",
-      hover: "#3b82f6"
+      hover: "#3b82f6",
     },
     surface: {
       background: "#f1f5f9",
-      foreground: "#0f172a"
-    }
+      foreground: "#0f172a",
+    },
   },
   spacing: {
     xs: "4px",
     sm: "8px",
     md: "16px",
-    lg: "24px"
-  }
+    lg: "24px",
+  },
 } as const;
 
 export type DesignTokens = typeof tokens;
-
 ```
 
 ---
@@ -400,29 +390,28 @@ export type DesignTokens = typeof tokens;
 
 In your library's entrypoint or CSS root:
 
-```tsx
+```js
 // packages/core/src/index.ts
-import './dist/css/variables.css';
-export { tokens } from './dist/ts/tokens-nested';
+import "./dist/css/variables.css";
+export { tokens } from "./dist/ts/tokens-nested";
 
 // Usage in components
-import React from 'react';
-import { tokens } from '@my-org/tokens';
+import React from "react";
+import { tokens } from "@my-org/tokens";
 
 export const Button = () => {
   return (
     <button
       style={{
-        backgroundColor: 'var(--color-brand-primary)', // Uses runtime CSS variable
+        backgroundColor: "var(--color-brand-primary)", // Uses runtime CSS variable
         padding: `${tokens.spacing.sm} ${tokens.spacing.md}`, // Uses typed compile-time token
-        borderRadius: 'var(--radius-md)',
+        borderRadius: "var(--radius-md)",
       }}
     >
       Click me
     </button>
   );
 };
-
 ```
 
 How do I configure Style Dictionary to compile separate light and dark mode theme CSS files?
@@ -470,7 +459,6 @@ tokens/
     }
   }
 }
-
 ```
 
 **Light Theme Semantics (`tokens/themes/light/semantic.json`):**
@@ -491,7 +479,6 @@ tokens/
     }
   }
 }
-
 ```
 
 **Dark Theme Semantics (`tokens/themes/dark/semantic.json`):**
@@ -512,7 +499,6 @@ tokens/
     }
   }
 }
-
 ```
 
 ---
@@ -523,22 +509,22 @@ Instead of a single static config file, instantiate Style Dictionary for each th
 
 ```javascript
 // build-tokens.js
-import StyleDictionary from 'style-dictionary';
+import StyleDictionary from "style-dictionary";
 
 // 1. Build Shared Global Base Tokens (Variables & Dimensions)
 const globalSD = new StyleDictionary({
-  source: ['tokens/global/**/*.json'],
+  source: ["tokens/global/**/*.json"],
   platforms: {
     css: {
-      transformGroup: 'css',
-      buildPath: 'dist/css/',
+      transformGroup: "css",
+      buildPath: "dist/css/",
       files: [
         {
-          destination: 'global.css',
-          format: 'css/variables',
+          destination: "global.css",
+          format: "css/variables",
           options: {
             outputReferences: true,
-            selector: ':root',
+            selector: ":root",
           },
         },
       ],
@@ -548,16 +534,16 @@ const globalSD = new StyleDictionary({
 
 // 2. Build Light Theme
 const lightSD = new StyleDictionary({
-  source: ['tokens/global/**/*.json', 'tokens/themes/light/**/*.json'],
+  source: ["tokens/global/**/*.json", "tokens/themes/light/**/*.json"],
   platforms: {
     css: {
-      transformGroup: 'css',
-      buildPath: 'dist/css/',
+      transformGroup: "css",
+      buildPath: "dist/css/",
       files: [
         {
-          destination: 'theme-light.css',
-          format: 'css/variables',
-          filter: (token) => token.filePath.includes('themes/light'), // Only output semantic overrides
+          destination: "theme-light.css",
+          format: "css/variables",
+          filter: (token) => token.filePath.includes("themes/light"), // Only output semantic overrides
           options: {
             outputReferences: true,
             selector: ':root, [data-theme="light"]',
@@ -570,16 +556,16 @@ const lightSD = new StyleDictionary({
 
 // 3. Build Dark Theme
 const darkSD = new StyleDictionary({
-  source: ['tokens/global/**/*.json', 'tokens/themes/dark/**/*.json'],
+  source: ["tokens/global/**/*.json", "tokens/themes/dark/**/*.json"],
   platforms: {
     css: {
-      transformGroup: 'css',
-      buildPath: 'dist/css/',
+      transformGroup: "css",
+      buildPath: "dist/css/",
       files: [
         {
-          destination: 'theme-dark.css',
-          format: 'css/variables',
-          filter: (token) => token.filePath.includes('themes/dark'), // Only output semantic overrides
+          destination: "theme-dark.css",
+          format: "css/variables",
+          filter: (token) => token.filePath.includes("themes/dark"), // Only output semantic overrides
           options: {
             outputReferences: true,
             selector: '[data-theme="dark"]',
@@ -592,20 +578,19 @@ const darkSD = new StyleDictionary({
 
 // Run all builds
 async function runBuild() {
-  console.log('Building Global Tokens...');
+  console.log("Building Global Tokens...");
   await globalSD.buildAllPlatforms();
 
-  console.log('Building Light Theme...');
+  console.log("Building Light Theme...");
   await lightSD.buildAllPlatforms();
 
-  console.log('Building Dark Theme...');
+  console.log("Building Dark Theme...");
   await darkSD.buildAllPlatforms();
 
-  console.log('Tokens compiled successfully!');
+  console.log("Tokens compiled successfully!");
 }
 
 runBuild();
-
 ```
 
 ---
@@ -618,14 +603,14 @@ runBuild();
 /**
  * Auto-generated by Style Dictionary
  */
-:root, [data-theme="light"] {
+:root,
+[data-theme="light"] {
   --color-surface-base: var(--color-slate-50);
   --color-surface-card: #ffffff;
   --color-text-primary: var(--color-slate-900);
   --color-text-muted: var(--color-slate-800);
   --color-interactive-primary: var(--color-blue-600);
 }
-
 ```
 
 #### `dist/css/theme-dark.css`
@@ -641,7 +626,6 @@ runBuild();
   --color-text-muted: var(--color-slate-100);
   --color-interactive-primary: var(--color-blue-500);
 }
-
 ```
 
 ---
@@ -652,8 +636,8 @@ To bundle both themes into a single self-contained file with automatic OS `prefe
 
 ```css
 /* dist/css/theme.css */
-@import './global.css';
-@import './theme-light.css';
+@import "./global.css";
+@import "./theme-light.css";
 
 /* Automatic OS preference switch if no manual [data-theme] attribute is set */
 @media (prefers-color-scheme: dark) {
@@ -665,14 +649,13 @@ To bundle both themes into a single self-contained file with automatic OS `prefe
     --color-interactive-primary: var(--color-blue-500);
   }
 }
-
 ```
 
 ---
 
 ### 6. React Theme Switcher Hook
 
-```tsx
+```js
 import React, { useEffect, useState } from 'react';
 
 type Theme = 'light' | 'dark' | 'system';

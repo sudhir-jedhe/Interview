@@ -6,7 +6,7 @@ In Tailwind CSS v4, custom fonts, theme colors, and design tokens are declared d
 
 Define custom font variables in Next.js using `next/font/google` (or `next/font/local`) and inject their CSS variable names into the `<html>` element:
 
-```tsx
+```js
 // app/layout.tsx
 import { Plus_Jakarta_Sans, JetBrains_Mono, Calistoga } from "next/font/google";
 import "@/app/globals.css";
@@ -111,11 +111,11 @@ Register your fonts, semantic colors, border radii, and elevation scales in `glo
   --surface-muted: oklch(0.96 0.01 240);
   --surface-border: oklch(0.91 0.01 240);
 
-  --primary: oklch(0.55 0.22 260);        /* Deep Indigo */
+  --primary: oklch(0.55 0.22 260); /* Deep Indigo */
   --primary-foreground: oklch(0.99 0 0);
   --primary-hover: oklch(0.48 0.22 260);
 
-  --accent: oklch(0.65 0.19 155);         /* Emerald Accent */
+  --accent: oklch(0.65 0.19 155); /* Emerald Accent */
   --accent-foreground: oklch(0.99 0 0);
 
   --ring: oklch(0.55 0.22 260 / 0.35);
@@ -132,7 +132,7 @@ Register your fonts, semantic colors, border radii, and elevation scales in `glo
   --surface-muted: oklch(0.24 0.02 240);
   --surface-border: oklch(0.28 0.02 240);
 
-  --primary: oklch(0.68 0.18 260);        /* Elevated Lightness for Dark UI */
+  --primary: oklch(0.68 0.18 260); /* Elevated Lightness for Dark UI */
   --primary-foreground: oklch(0.12 0.03 260);
   --primary-hover: oklch(0.74 0.16 260);
 
@@ -141,7 +141,6 @@ Register your fonts, semantic colors, border radii, and elevation scales in `glo
 
   --ring: oklch(0.68 0.18 260 / 0.45);
 }
-
 ```
 
 ---
@@ -150,7 +149,7 @@ Register your fonts, semantic colors, border radii, and elevation scales in `glo
 
 Because your tokens map directly to Tailwind utility classes (`font-display`, `font-mono`, `rounded-xl`, `bg-primary`, `border-surface-border`), your CVA components remain clean, strongly typed, and completely dynamic across themes:
 
-```tsx
+```js
 // components/Card.tsx
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -232,7 +231,7 @@ export function Card({
 
 ### Step 4: Token Usage Showcase Page
 
-```tsx
+```js
 // app/page.tsx
 import { Card } from "@/components/Card";
 
@@ -247,7 +246,8 @@ export function DesignSystemShowcase() {
           Editorial Typography & Theme Engine
         </h1>
         <p className="text-foreground/70 text-base max-w-xl">
-          Demonstrating custom serif display headers, standard sans body text, and monospace code blocks bound to semantic OKLCH tokens.
+          Demonstrating custom serif display headers, standard sans body text,
+          and monospace code blocks bound to semantic OKLCH tokens.
         </p>
       </header>
 
@@ -259,7 +259,9 @@ export function DesignSystemShowcase() {
           radius="xl"
           codeSnippet={`font-family: var(--font-display);`}
         >
-          This card renders a serif title via <code className="font-mono text-xs font-bold">font-display</code>, sans body copy, and OKLCH elevation backgrounds.
+          This card renders a serif title via{" "}
+          <code className="font-mono text-xs font-bold">font-display</code>,
+          sans body copy, and OKLCH elevation backgrounds.
         </Card>
 
         <Card
@@ -269,13 +271,15 @@ export function DesignSystemShowcase() {
           radius="xl"
           codeSnippet={`const tokens = { primary: "oklch(0.55 0.22 260)" };`}
         >
-          All utility classes (<code className="font-mono text-xs font-bold">bg-primary</code>, <code className="font-mono text-xs font-bold">text-foreground</code>) adapt automatically across light and dark themes.
+          All utility classes (
+          <code className="font-mono text-xs font-bold">bg-primary</code>,{" "}
+          <code className="font-mono text-xs font-bold">text-foreground</code>)
+          adapt automatically across light and dark themes.
         </Card>
       </div>
     </main>
   );
 }
-
 ```
 
 ---

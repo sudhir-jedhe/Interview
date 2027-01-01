@@ -2,7 +2,7 @@
 
 Many developers prefer this pattern:
 
-```jsx id="3b5ohx"
+```js id="3b5ohx"
 import { useReducer } from "react";
 
 function MyComponent() {
@@ -18,7 +18,7 @@ function MyComponent() {
 
 Suppose you're integrating a third-party library that mutates data outside React:
 
-```jsx id="7r1wut"
+```js id="7r1wut"
 const [, forceUpdate] = useReducer((x) => x + 1, 0);
 
 const refreshData = () => {
@@ -37,14 +37,14 @@ In most cases, if you feel the need to force a re-render, it indicates that some
 
 Instead of:
 
-```jsx id="9l4m6k"
+```js id="9l4m6k"
 user.name = "John";
 forceUpdate();
 ```
 
 Prefer:
 
-```jsx id="fufv4m"
+```js id="fufv4m"
 setUser({
   ...user,
   name: "John",

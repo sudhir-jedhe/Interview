@@ -2,7 +2,7 @@
 
 ## ❌ Using Divs Instead of Tables
 
-```jsx
+```js
 <div className="table">
 ```
 
@@ -13,51 +13,47 @@ Screen readers cannot infer
 row/column relationships.
 ```
 
-***
+---
 
 ## ❌ Missing Caption
 
 Bad:
 
-```jsx
+```js
 <table>
 ```
 
 Good:
 
-```jsx
+```js
 <table>
-  <caption>
-    Employee Directory
-  </caption>
+  <caption>Employee Directory</caption>
 </table>
 ```
 
-***
+---
 
 ## ❌ Missing Header Scope
 
 Bad:
 
-```jsx
+```js
 <th>Name</th>
 ```
 
 Good:
 
-```jsx
-<th scope="col">
-  Name
-</th>
+```js
+<th scope="col">Name</th>
 ```
 
-***
+---
 
 ## ❌ Clickable Table Cells
 
 Bad:
 
-```jsx
+```js
 <td onClick={editUser}>
 ```
 
@@ -65,97 +61,82 @@ Not keyboard accessible.
 
 Good:
 
-```jsx
+```js
 <td>
-  <button
-    onClick={editUser}
-  >
-    Edit
-  </button>
+  <button onClick={editUser}>Edit</button>
 </td>
 ```
 
-***
+---
 
 ## ❌ Missing Sort Information
 
 Bad:
 
-```jsx
-<th>
-  Name
-</th>
+```js
+<th>Name</th>
 ```
 
 Good:
 
-```jsx
-<th
-  aria-sort="ascending"
->
-  Name
-</th>
+```js
+<th aria-sort="ascending">Name</th>
 ```
 
-***
+---
 
 ## ❌ No Loading Announcement
 
 Bad:
 
-```jsx
+```js
 Loading...
 ```
 
 Good:
 
-```jsx
-<div aria-live="polite">
-  Loading employees...
-</div>
+```js
+<div aria-live="polite">Loading employees...</div>
 ```
 
 Screen readers announce updates.
 
-***
+---
 
 ## ❌ No Empty State
 
 Bad:
 
-```jsx
+```js
 <tbody></tbody>
 ```
 
 Good:
 
-```jsx
+```js
 <tbody>
   <tr>
-    <td colSpan="3">
-      No records found
-    </td>
+    <td colSpan="3">No records found</td>
   </tr>
 </tbody>
 ```
 
-***
+---
 
 ## ❌ Focus Gets Lost After Pagination
 
 After page change:
 
-```jsx
+```js
 Next Page
 ```
 
 focus should move predictably:
 
-```jsx
+```js
 tableRef.current.focus();
 ```
 
 or to the first row/button.
 
-***
-
+---

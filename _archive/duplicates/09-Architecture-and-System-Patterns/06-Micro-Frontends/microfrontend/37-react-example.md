@@ -1,6 +1,6 @@
 # React Example
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function CartBadge() {
@@ -23,4 +23,3 @@ function CartBadge() {
 ```
 
 ---
-

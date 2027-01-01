@@ -10,24 +10,24 @@ Building a custom Accessible Dropdown (Select) component from scratch in React r
 
 Here is a fully accessible, styled custom dropdown built with pure React hooks and Tailwind CSS:
 
-```jsx
-import React, { useState, useRef, useEffect, useId } from 'react';
-import { ChevronDown, Check } from 'lucide-react';
+```js
+import React, { useState, useRef, useEffect, useId } from "react";
+import { ChevronDown, Check } from "lucide-react";
 
 const DEFAULT_OPTIONS = [
-  { value: 'react', label: 'React.js' },
-  { value: 'vue', label: 'Vue.js' },
-  { value: 'angular', label: 'Angular' },
-  { value: 'svelte', label: 'Svelte' },
-  { value: 'next', label: 'Next.js' },
+  { value: "react", label: "React.js" },
+  { value: "vue", label: "Vue.js" },
+  { value: "angular", label: "Angular" },
+  { value: "svelte", label: "Svelte" },
+  { value: "next", label: "Next.js" },
 ];
 
 export default function CustomDropdown({
   options = DEFAULT_OPTIONS,
   value,
   onChange,
-  placeholder = 'Select a framework...',
-  className = '',
+  placeholder = "Select a framework...",
+  className = "",
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState(-1);
@@ -35,7 +35,7 @@ export default function CustomDropdown({
   const containerRef = useRef(null);
   const triggerRef = useRef(null);
   const listboxRef = useRef(null);
-  
+
   const id = useId();
   const listboxId = `dropdown-listbox-${id}`;
 
@@ -48,8 +48,8 @@ export default function CustomDropdown({
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Reset keyboard highlight index when opening/closing
@@ -67,7 +67,7 @@ export default function CustomDropdown({
     if (isOpen && focusedIndex >= 0 && listboxRef.current) {
       const activeItem = listboxRef.current.children[focusedIndex];
       if (activeItem) {
-        activeItem.scrollIntoView({ block: 'nearest' });
+        activeItem.scrollIntoView({ block: "nearest" });
       }
     }
   }, [focusedIndex, isOpen]);
@@ -81,7 +81,7 @@ export default function CustomDropdown({
   // --- KEYBOARD NAVIGATION MACHINE ---
   const handleKeyDown = (e) => {
     if (!isOpen) {
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
         e.preventDefault();
         setIsOpen(true);
       }
@@ -89,36 +89,36 @@ export default function CustomDropdown({
     }
 
     switch (e.key) {
-      case 'ArrowDown':
+      case "ArrowDown":
         e.preventDefault();
         setFocusedIndex((prev) => (prev < options.length - 1 ? prev + 1 : 0));
         break;
 
-      case 'ArrowUp':
+      case "ArrowUp":
         e.preventDefault();
         setFocusedIndex((prev) => (prev > 0 ? prev - 1 : options.length - 1));
         break;
 
-      case 'Home':
+      case "Home":
         e.preventDefault();
         setFocusedIndex(0);
         break;
 
-      case 'End':
+      case "End":
         e.preventDefault();
         setFocusedIndex(options.length - 1);
         break;
 
-      case 'Enter':
-      case ' ':
+      case "Enter":
+      case " ":
         e.preventDefault();
         if (focusedIndex >= 0 && focusedIndex < options.length) {
           handleSelect(options[focusedIndex]);
         }
         break;
 
-      case 'Escape':
-      case 'Tab':
+      case "Escape":
+      case "Tab":
         setIsOpen(false);
         break;
 
@@ -141,17 +141,19 @@ export default function CustomDropdown({
         aria-expanded={isOpen}
         aria-controls={listboxId}
         aria-activedescendant={
-          isOpen && focusedIndex >= 0 ? `option-${id}-${focusedIndex}` : undefined
+          isOpen && focusedIndex >= 0
+            ? `option-${id}-${focusedIndex}`
+            : undefined
         }
         onClick={() => setIsOpen((prev) => !prev)}
         className="w-full flex items-center justify-between px-3.5 py-2.5 bg-white border border-gray-300 rounded-lg shadow-sm text-sm text-gray-800 font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
       >
-        <span className={selectedOption ? 'text-gray-900' : 'text-gray-400'}>
+        <span className={selectedOption ? "text-gray-900" : "text-gray-400"}>
           {selectedOption ? selectedOption.label : placeholder}
         </span>
         <ChevronDown
           className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-indigo-600' : ''
+            isOpen ? "rotate-180 text-indigo-600" : ""
           }`}
         />
       </button>
@@ -181,7 +183,9 @@ export default function CustomDropdown({
                 onClick={() => handleSelect(option)}
                 onMouseEnter={() => setFocusedIndex(index)}
                 className={`flex items-center justify-between px-3.5 py-2 cursor-pointer select-none transition-colors ${
-                  isFocused ? 'bg-indigo-50 text-indigo-900 font-medium' : 'text-gray-700'
+                  isFocused
+                    ? "bg-indigo-50 text-indigo-900 font-medium"
+                    : "text-gray-700"
                 }`}
               >
                 <span>{option.label}</span>
@@ -194,26 +198,25 @@ export default function CustomDropdown({
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Usage Example
 
-```jsx
-import React, { useState } from 'react';
-import CustomDropdown from './CustomDropdown';
+```js
+import React, { useState } from "react";
+import CustomDropdown from "./CustomDropdown";
 
 export default function App() {
-  const [selectedVal, setSelectedVal] = useState('react');
+  const [selectedVal, setSelectedVal] = useState("react");
 
   return (
     <div className="p-8 max-w-sm mx-auto space-y-4">
       <label className="block text-sm font-medium text-gray-700">
         Favorite Tech Stack
       </label>
-      
+
       <CustomDropdown
         value={selectedVal}
         onChange={setSelectedVal}
@@ -226,7 +229,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -249,24 +251,24 @@ To convert the custom dropdown into a **Multi-Select Dropdown with Checkboxes**,
 
 ### Complete Multi-Select Component
 
-```jsx
-import React, { useState, useRef, useEffect, useId } from 'react';
-import { ChevronDown, Check, X } from 'lucide-react';
+```js
+import React, { useState, useRef, useEffect, useId } from "react";
+import { ChevronDown, Check, X } from "lucide-react";
 
 const DEFAULT_OPTIONS = [
-  { value: 'react', label: 'React.js' },
-  { value: 'vue', label: 'Vue.js' },
-  { value: 'angular', label: 'Angular' },
-  { value: 'svelte', label: 'Svelte' },
-  { value: 'next', label: 'Next.js' },
+  { value: "react", label: "React.js" },
+  { value: "vue", label: "Vue.js" },
+  { value: "angular", label: "Angular" },
+  { value: "svelte", label: "Svelte" },
+  { value: "next", label: "Next.js" },
 ];
 
 export default function MultiSelectDropdown({
   options = DEFAULT_OPTIONS,
   value = [], // Array of selected values, e.g. ['react', 'vue']
   onChange,
-  placeholder = 'Select frameworks...',
-  className = '',
+  placeholder = "Select frameworks...",
+  className = "",
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState(-1);
@@ -285,8 +287,8 @@ export default function MultiSelectDropdown({
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Keyboard scroll into view
@@ -294,7 +296,7 @@ export default function MultiSelectDropdown({
     if (isOpen && focusedIndex >= 0 && listboxRef.current) {
       const activeItem = listboxRef.current.children[focusedIndex];
       if (activeItem) {
-        activeItem.scrollIntoView({ block: 'nearest' });
+        activeItem.scrollIntoView({ block: "nearest" });
       }
     }
   }, [focusedIndex, isOpen]);
@@ -321,7 +323,7 @@ export default function MultiSelectDropdown({
   // Keyboard navigation
   const handleKeyDown = (e) => {
     if (!isOpen) {
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
         e.preventDefault();
         setIsOpen(true);
         setFocusedIndex(0);
@@ -330,26 +332,26 @@ export default function MultiSelectDropdown({
     }
 
     switch (e.key) {
-      case 'ArrowDown':
+      case "ArrowDown":
         e.preventDefault();
         setFocusedIndex((prev) => (prev < options.length - 1 ? prev + 1 : 0));
         break;
 
-      case 'ArrowUp':
+      case "ArrowUp":
         e.preventDefault();
         setFocusedIndex((prev) => (prev > 0 ? prev - 1 : options.length - 1));
         break;
 
-      case 'Enter':
-      case ' ':
+      case "Enter":
+      case " ":
         e.preventDefault();
         if (focusedIndex >= 0 && focusedIndex < options.length) {
           handleToggleOption(options[focusedIndex].value);
         }
         break;
 
-      case 'Escape':
-      case 'Tab':
+      case "Escape":
+      case "Tab":
         setIsOpen(false);
         triggerRef.current?.focus();
         break;
@@ -369,14 +371,16 @@ export default function MultiSelectDropdown({
       const selectedLabels = options
         .filter((opt) => value.includes(opt.value))
         .map((opt) => opt.label)
-        .join(', ');
-      return <span className="text-gray-900 font-medium truncate">{selectedLabels}</span>;
+        .join(", ");
+      return (
+        <span className="text-gray-900 font-medium truncate">
+          {selectedLabels}
+        </span>
+      );
     }
 
     return (
-      <span className="text-gray-900 font-medium">
-        {value.length} selected
-      </span>
+      <span className="text-gray-900 font-medium">{value.length} selected</span>
     );
   };
 
@@ -415,7 +419,7 @@ export default function MultiSelectDropdown({
           )}
           <ChevronDown
             className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-indigo-600' : ''
+              isOpen ? "rotate-180 text-indigo-600" : ""
             }`}
           />
         </div>
@@ -426,13 +430,15 @@ export default function MultiSelectDropdown({
         <div className="absolute z-50 mt-1.5 w-full bg-white border border-gray-200 rounded-lg shadow-lg py-1 text-sm animate-in fade-in zoom-in-95 duration-100">
           {/* Header Action: Select All / Clear All */}
           <div className="flex justify-between items-center px-3.5 py-1.5 border-b border-gray-100 text-xs font-semibold text-gray-500">
-            <span>{value.length} of {options.length} Selected</span>
+            <span>
+              {value.length} of {options.length} Selected
+            </span>
             <button
               type="button"
               onClick={handleSelectAll}
               className="text-indigo-600 hover:text-indigo-800 transition"
             >
-              {value.length === options.length ? 'Clear All' : 'Select All'}
+              {value.length === options.length ? "Clear All" : "Select All"}
             </button>
           </div>
 
@@ -458,21 +464,23 @@ export default function MultiSelectDropdown({
                   onClick={() => handleToggleOption(option.value)}
                   onMouseEnter={() => setFocusedIndex(index)}
                   className={`flex items-center gap-3 px-3.5 py-2 cursor-pointer select-none transition-colors ${
-                    isFocused ? 'bg-indigo-50/70' : ''
+                    isFocused ? "bg-indigo-50/70" : ""
                   }`}
                 >
                   {/* Custom Styled Checkbox */}
                   <div
                     className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${
                       isSelected
-                        ? 'bg-indigo-600 border-indigo-600 text-white'
-                        : 'border-gray-300 bg-white'
+                        ? "bg-indigo-600 border-indigo-600 text-white"
+                        : "border-gray-300 bg-white"
                     }`}
                   >
                     {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                   </div>
 
-                  <span className={`text-sm ${isSelected ? 'font-medium text-gray-900' : 'text-gray-700'}`}>
+                  <span
+                    className={`text-sm ${isSelected ? "font-medium text-gray-900" : "text-gray-700"}`}
+                  >
                     {option.label}
                   </span>
                 </li>
@@ -484,19 +492,18 @@ export default function MultiSelectDropdown({
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Usage Example
 
-```jsx
-import React, { useState } from 'react';
-import MultiSelectDropdown from './MultiSelectDropdown';
+```js
+import React, { useState } from "react";
+import MultiSelectDropdown from "./MultiSelectDropdown";
 
 export default function App() {
-  const [selectedTech, setSelectedTech] = useState(['react', 'next']);
+  const [selectedTech, setSelectedTech] = useState(["react", "next"]);
 
   return (
     <div className="p-8 max-w-sm mx-auto space-y-4">
@@ -516,7 +523,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 How do I add a real-time search filtering input inside the popover menu of this multi-select dropdown?
@@ -532,30 +538,30 @@ To add real-time search filtering inside the popover menu of your multi-select d
 
 ### Complete Multi-Select Dropdown with Integrated Search
 
-```jsx
-import React, { useState, useRef, useEffect, useId, useMemo } from 'react';
-import { ChevronDown, Check, X, Search } from 'lucide-react';
+```js
+import React, { useState, useRef, useEffect, useId, useMemo } from "react";
+import { ChevronDown, Check, X, Search } from "lucide-react";
 
 const DEFAULT_OPTIONS = [
-  { value: 'react', label: 'React.js' },
-  { value: 'vue', label: 'Vue.js' },
-  { value: 'angular', label: 'Angular' },
-  { value: 'svelte', label: 'Svelte' },
-  { value: 'next', label: 'Next.js' },
-  { value: 'nuxt', label: 'Nuxt.js' },
-  { value: 'remix', label: 'Remix' },
-  { value: 'astro', label: 'Astro' },
+  { value: "react", label: "React.js" },
+  { value: "vue", label: "Vue.js" },
+  { value: "angular", label: "Angular" },
+  { value: "svelte", label: "Svelte" },
+  { value: "next", label: "Next.js" },
+  { value: "nuxt", label: "Nuxt.js" },
+  { value: "remix", label: "Remix" },
+  { value: "astro", label: "Astro" },
 ];
 
 export default function SearchableMultiSelectDropdown({
   options = DEFAULT_OPTIONS,
   value = [],
   onChange,
-  placeholder = 'Select frameworks...',
-  className = '',
+  placeholder = "Select frameworks...",
+  className = "",
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const [focusedIndex, setFocusedIndex] = useState(-1);
 
   const containerRef = useRef(null);
@@ -570,7 +576,7 @@ export default function SearchableMultiSelectDropdown({
   const filteredOptions = useMemo(() => {
     if (!searchTerm.trim()) return options;
     return options.filter((opt) =>
-      opt.label.toLowerCase().includes(searchTerm.toLowerCase().trim())
+      opt.label.toLowerCase().includes(searchTerm.toLowerCase().trim()),
     );
   }, [options, searchTerm]);
 
@@ -581,8 +587,8 @@ export default function SearchableMultiSelectDropdown({
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // 2. AUTO-FOCUS SEARCH INPUT WHEN OPENED
@@ -594,7 +600,7 @@ export default function SearchableMultiSelectDropdown({
       });
       setFocusedIndex(0);
     } else {
-      setSearchTerm(''); // Clear search when closed
+      setSearchTerm(""); // Clear search when closed
       setFocusedIndex(-1);
     }
   }, [isOpen]);
@@ -604,7 +610,7 @@ export default function SearchableMultiSelectDropdown({
     if (isOpen && focusedIndex >= 0 && listboxRef.current) {
       const activeItem = listboxRef.current.children[focusedIndex];
       if (activeItem) {
-        activeItem.scrollIntoView({ block: 'nearest' });
+        activeItem.scrollIntoView({ block: "nearest" });
       }
     }
   }, [focusedIndex, isOpen]);
@@ -622,11 +628,14 @@ export default function SearchableMultiSelectDropdown({
   // Select All / Clear All (Operates on currently filtered items)
   const handleSelectAllFiltered = () => {
     const filteredValues = filteredOptions.map((opt) => opt.value);
-    const allFilteredSelected = filteredValues.every((val) => value.includes(val));
+    const allFilteredSelected = filteredValues.every((val) =>
+      value.includes(val),
+    );
 
     if (allFilteredSelected) {
       // Remove all currently filtered values
-      if (onChange) onChange(value.filter((val) => !filteredValues.includes(val)));
+      if (onChange)
+        onChange(value.filter((val) => !filteredValues.includes(val)));
     } else {
       // Merge all currently filtered values with existing state
       const combined = Array.from(new Set([...value, ...filteredValues]));
@@ -637,7 +646,7 @@ export default function SearchableMultiSelectDropdown({
   // 3. KEYBOARD NAVIGATION
   const handleKeyDown = (e) => {
     if (!isOpen) {
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
         e.preventDefault();
         setIsOpen(true);
       }
@@ -645,24 +654,28 @@ export default function SearchableMultiSelectDropdown({
     }
 
     switch (e.key) {
-      case 'ArrowDown':
+      case "ArrowDown":
         e.preventDefault();
-        setFocusedIndex((prev) => (prev < filteredOptions.length - 1 ? prev + 1 : 0));
+        setFocusedIndex((prev) =>
+          prev < filteredOptions.length - 1 ? prev + 1 : 0,
+        );
         break;
 
-      case 'ArrowUp':
+      case "ArrowUp":
         e.preventDefault();
-        setFocusedIndex((prev) => (prev > 0 ? prev - 1 : filteredOptions.length - 1));
+        setFocusedIndex((prev) =>
+          prev > 0 ? prev - 1 : filteredOptions.length - 1,
+        );
         break;
 
-      case 'Enter':
+      case "Enter":
         e.preventDefault();
         if (focusedIndex >= 0 && focusedIndex < filteredOptions.length) {
           handleToggleOption(filteredOptions[focusedIndex].value);
         }
         break;
 
-      case 'Escape':
+      case "Escape":
         e.preventDefault();
         setIsOpen(false);
         triggerRef.current?.focus();
@@ -682,14 +695,16 @@ export default function SearchableMultiSelectDropdown({
       const selectedLabels = options
         .filter((opt) => value.includes(opt.value))
         .map((opt) => opt.label)
-        .join(', ');
-      return <span className="text-gray-900 font-medium truncate">{selectedLabels}</span>;
+        .join(", ");
+      return (
+        <span className="text-gray-900 font-medium truncate">
+          {selectedLabels}
+        </span>
+      );
     }
 
     return (
-      <span className="text-gray-900 font-medium">
-        {value.length} selected
-      </span>
+      <span className="text-gray-900 font-medium">{value.length} selected</span>
     );
   };
 
@@ -728,7 +743,7 @@ export default function SearchableMultiSelectDropdown({
           )}
           <ChevronDown
             className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-indigo-600' : ''
+              isOpen ? "rotate-180 text-indigo-600" : ""
             }`}
           />
         </div>
@@ -737,7 +752,6 @@ export default function SearchableMultiSelectDropdown({
       {/* Popover Listbox */}
       {isOpen && (
         <div className="absolute z-50 mt-1.5 w-full bg-white border border-gray-200 rounded-lg shadow-lg py-1 text-sm animate-in fade-in zoom-in-95 duration-100">
-          
           {/* SEARCH INPUT HEADER */}
           <div className="p-2 border-b border-gray-100">
             <div className="relative">
@@ -756,7 +770,7 @@ export default function SearchableMultiSelectDropdown({
               {searchTerm && (
                 <button
                   type="button"
-                  onClick={() => setSearchTerm('')}
+                  onClick={() => setSearchTerm("")}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -775,8 +789,8 @@ export default function SearchableMultiSelectDropdown({
                 className="text-indigo-600 hover:text-indigo-800 transition"
               >
                 {filteredOptions.every((opt) => value.includes(opt.value))
-                  ? 'Deselect Match'
-                  : 'Select Matches'}
+                  ? "Deselect Match"
+                  : "Select Matches"}
               </button>
             )}
           </div>
@@ -808,14 +822,14 @@ export default function SearchableMultiSelectDropdown({
                     onClick={() => handleToggleOption(option.value)}
                     onMouseEnter={() => setFocusedIndex(index)}
                     className={`flex items-center gap-3 px-3.5 py-2 cursor-pointer select-none transition-colors ${
-                      isFocused ? 'bg-indigo-50/70' : ''
+                      isFocused ? "bg-indigo-50/70" : ""
                     }`}
                   >
                     <div
                       className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${
                         isSelected
-                          ? 'bg-indigo-600 border-indigo-600 text-white'
-                          : 'border-gray-300 bg-white'
+                          ? "bg-indigo-600 border-indigo-600 text-white"
+                          : "border-gray-300 bg-white"
                       }`}
                     >
                       {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
@@ -823,7 +837,9 @@ export default function SearchableMultiSelectDropdown({
 
                     <span
                       className={`text-sm ${
-                        isSelected ? 'font-medium text-gray-900' : 'text-gray-700'
+                        isSelected
+                          ? "font-medium text-gray-900"
+                          : "text-gray-700"
                       }`}
                     >
                       {option.label}
@@ -838,7 +854,6 @@ export default function SearchableMultiSelectDropdown({
     </div>
   );
 }
-
 ```
 
 ---
@@ -863,31 +878,31 @@ To render the selected items as interactive, dismissible pill badges directly in
 
 Here is the updated `SearchableMultiSelectDropdown` component:
 
-```jsx
-import React, { useState, useRef, useEffect, useId, useMemo } from 'react';
-import { ChevronDown, Check, X, Search } from 'lucide-react';
+```js
+import React, { useState, useRef, useEffect, useId, useMemo } from "react";
+import { ChevronDown, Check, X, Search } from "lucide-react";
 
 const DEFAULT_OPTIONS = [
-  { value: 'react', label: 'React.js' },
-  { value: 'vue', label: 'Vue.js' },
-  { value: 'angular', label: 'Angular' },
-  { value: 'svelte', label: 'Svelte' },
-  { value: 'next', label: 'Next.js' },
-  { value: 'nuxt', label: 'Nuxt.js' },
-  { value: 'remix', label: 'Remix' },
-  { value: 'astro', label: 'Astro' },
+  { value: "react", label: "React.js" },
+  { value: "vue", label: "Vue.js" },
+  { value: "angular", label: "Angular" },
+  { value: "svelte", label: "Svelte" },
+  { value: "next", label: "Next.js" },
+  { value: "nuxt", label: "Nuxt.js" },
+  { value: "remix", label: "Remix" },
+  { value: "astro", label: "Astro" },
 ];
 
 export default function PillMultiSelectDropdown({
   options = DEFAULT_OPTIONS,
   value = [],
   onChange,
-  placeholder = 'Select frameworks...',
+  placeholder = "Select frameworks...",
   maxDisplayedPills = 3, // Shows "+N more" badge if exceeded
-  className = '',
+  className = "",
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const [focusedIndex, setFocusedIndex] = useState(-1);
 
   const containerRef = useRef(null);
@@ -902,7 +917,7 @@ export default function PillMultiSelectDropdown({
   const filteredOptions = useMemo(() => {
     if (!searchTerm.trim()) return options;
     return options.filter((opt) =>
-      opt.label.toLowerCase().includes(searchTerm.toLowerCase().trim())
+      opt.label.toLowerCase().includes(searchTerm.toLowerCase().trim()),
     );
   }, [options, searchTerm]);
 
@@ -918,8 +933,8 @@ export default function PillMultiSelectDropdown({
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Auto-focus search input when opening
@@ -930,7 +945,7 @@ export default function PillMultiSelectDropdown({
       });
       setFocusedIndex(0);
     } else {
-      setSearchTerm('');
+      setSearchTerm("");
       setFocusedIndex(-1);
     }
   }, [isOpen]);
@@ -940,7 +955,7 @@ export default function PillMultiSelectDropdown({
     if (isOpen && focusedIndex >= 0 && listboxRef.current) {
       const activeItem = listboxRef.current.children[focusedIndex];
       if (activeItem) {
-        activeItem.scrollIntoView({ block: 'nearest' });
+        activeItem.scrollIntoView({ block: "nearest" });
       }
     }
   }, [focusedIndex, isOpen]);
@@ -969,10 +984,13 @@ export default function PillMultiSelectDropdown({
 
   const handleSelectAllFiltered = () => {
     const filteredValues = filteredOptions.map((opt) => opt.value);
-    const allFilteredSelected = filteredValues.every((val) => value.includes(val));
+    const allFilteredSelected = filteredValues.every((val) =>
+      value.includes(val),
+    );
 
     if (allFilteredSelected) {
-      if (onChange) onChange(value.filter((val) => !filteredValues.includes(val)));
+      if (onChange)
+        onChange(value.filter((val) => !filteredValues.includes(val)));
     } else {
       const combined = Array.from(new Set([...value, ...filteredValues]));
       if (onChange) onChange(combined);
@@ -982,7 +1000,7 @@ export default function PillMultiSelectDropdown({
   // Keyboard navigation
   const handleKeyDown = (e) => {
     if (!isOpen) {
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
         e.preventDefault();
         setIsOpen(true);
       }
@@ -990,24 +1008,28 @@ export default function PillMultiSelectDropdown({
     }
 
     switch (e.key) {
-      case 'ArrowDown':
+      case "ArrowDown":
         e.preventDefault();
-        setFocusedIndex((prev) => (prev < filteredOptions.length - 1 ? prev + 1 : 0));
+        setFocusedIndex((prev) =>
+          prev < filteredOptions.length - 1 ? prev + 1 : 0,
+        );
         break;
 
-      case 'ArrowUp':
+      case "ArrowUp":
         e.preventDefault();
-        setFocusedIndex((prev) => (prev > 0 ? prev - 1 : filteredOptions.length - 1));
+        setFocusedIndex((prev) =>
+          prev > 0 ? prev - 1 : filteredOptions.length - 1,
+        );
         break;
 
-      case 'Enter':
+      case "Enter":
         e.preventDefault();
         if (focusedIndex >= 0 && focusedIndex < filteredOptions.length) {
           handleToggleOption(filteredOptions[focusedIndex].value);
         }
         break;
 
-      case 'Escape':
+      case "Escape":
         e.preventDefault();
         setIsOpen(false);
         triggerRef.current?.focus();
@@ -1071,9 +1093,7 @@ export default function PillMultiSelectDropdown({
         onClick={() => setIsOpen((prev) => !prev)}
         className="w-full flex items-center justify-between min-h-[42px] px-3 py-1.5 bg-white border border-gray-300 rounded-lg shadow-sm text-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
       >
-        <div className="flex-1 overflow-hidden pr-1">
-          {renderPills()}
-        </div>
+        <div className="flex-1 overflow-hidden pr-1">{renderPills()}</div>
 
         <div className="flex items-center gap-1.5 shrink-0 ml-1">
           {value.length > 0 && (
@@ -1087,7 +1107,7 @@ export default function PillMultiSelectDropdown({
           )}
           <ChevronDown
             className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-indigo-600' : ''
+              isOpen ? "rotate-180 text-indigo-600" : ""
             }`}
           />
         </div>
@@ -1096,7 +1116,6 @@ export default function PillMultiSelectDropdown({
       {/* Popover Menu */}
       {isOpen && (
         <div className="absolute z-50 mt-1.5 w-full bg-white border border-gray-200 rounded-lg shadow-lg py-1 text-sm animate-in fade-in zoom-in-95 duration-100">
-          
           {/* Search Header */}
           <div className="p-2 border-b border-gray-100">
             <div className="relative">
@@ -1115,7 +1134,7 @@ export default function PillMultiSelectDropdown({
               {searchTerm && (
                 <button
                   type="button"
-                  onClick={() => setSearchTerm('')}
+                  onClick={() => setSearchTerm("")}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -1134,8 +1153,8 @@ export default function PillMultiSelectDropdown({
                 className="text-indigo-600 hover:text-indigo-800 transition"
               >
                 {filteredOptions.every((opt) => value.includes(opt.value))
-                  ? 'Deselect Match'
-                  : 'Select Matches'}
+                  ? "Deselect Match"
+                  : "Select Matches"}
               </button>
             )}
           </div>
@@ -1167,14 +1186,14 @@ export default function PillMultiSelectDropdown({
                     onClick={() => handleToggleOption(option.value)}
                     onMouseEnter={() => setFocusedIndex(index)}
                     className={`flex items-center gap-3 px-3.5 py-2 cursor-pointer select-none transition-colors ${
-                      isFocused ? 'bg-indigo-50/70' : ''
+                      isFocused ? "bg-indigo-50/70" : ""
                     }`}
                   >
                     <div
                       className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${
                         isSelected
-                          ? 'bg-indigo-600 border-indigo-600 text-white'
-                          : 'border-gray-300 bg-white'
+                          ? "bg-indigo-600 border-indigo-600 text-white"
+                          : "border-gray-300 bg-white"
                       }`}
                     >
                       {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
@@ -1182,7 +1201,9 @@ export default function PillMultiSelectDropdown({
 
                     <span
                       className={`text-sm ${
-                        isSelected ? 'font-medium text-gray-900' : 'text-gray-700'
+                        isSelected
+                          ? "font-medium text-gray-900"
+                          : "text-gray-700"
                       }`}
                     >
                       {option.label}
@@ -1197,7 +1218,6 @@ export default function PillMultiSelectDropdown({
     </div>
   );
 }
-
 ```
 
 ---
@@ -1223,7 +1243,7 @@ Connecting your searchable multi-select dropdown to an API requires replacing lo
 First, create a lightweight debounce hook to delay execution until the user stops typing:
 
 ```javascript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useDebounce(value, delay = 300) {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -1238,7 +1258,6 @@ export function useDebounce(value, delay = 300) {
 
   return debouncedValue;
 }
-
 ```
 
 ---
@@ -1247,28 +1266,35 @@ export function useDebounce(value, delay = 300) {
 
 Here is the updated component. It accepts an `fetchOptions` function (which returns a promise resolving to `{ value, label }[]`) and automatically fetches and debounces search queries.
 
-```jsx
-import React, { useState, useRef, useEffect, useId, useMemo, useCallback } from 'react';
-import { ChevronDown, Check, X, Search, Loader2 } from 'lucide-react';
-import { useDebounce } from './useDebounce'; // Or define inline
+```js
+import React, {
+  useState,
+  useRef,
+  useEffect,
+  useId,
+  useMemo,
+  useCallback,
+} from "react";
+import { ChevronDown, Check, X, Search, Loader2 } from "lucide-react";
+import { useDebounce } from "./useDebounce"; // Or define inline
 
 export default function AsyncMultiSelectDropdown({
   value = [], // Selected item values (e.g. ['id1', 'id2'])
   onChange,
   fetchOptions, // Async function: (searchQuery, signal) => Promise<Option[]>
   initialSelectedOptions = [], // [{ value: 'id1', label: 'Item 1' }] to render pills before initial search
-  placeholder = 'Search & select...',
+  placeholder = "Search & select...",
   debounceMs = 300,
-  className = '',
+  className = "",
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
-  
+  const [searchTerm, setSearchTerm] = useState("");
+
   // Async states
   const [options, setOptions] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
-  
+
   // Selection Label Cache: Maps values to labels so selected pills remain visible across searches
   const [selectedMap, setSelectedMap] = useState(() => {
     const map = new Map();
@@ -1306,15 +1332,15 @@ export default function AsyncMultiSelectDropdown({
           return updated;
         });
       } catch (err) {
-        if (err.name !== 'AbortError') {
-          console.error('Failed to fetch options:', err);
-          setError('Failed to load options');
+        if (err.name !== "AbortError") {
+          console.error("Failed to fetch options:", err);
+          setError("Failed to load options");
         }
       } finally {
         setIsLoading(false);
       }
     },
-    [fetchOptions]
+    [fetchOptions],
   );
 
   // Trigger search fetch when popover opens or debounced term changes
@@ -1336,8 +1362,8 @@ export default function AsyncMultiSelectDropdown({
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Auto-focus search input on open
@@ -1346,7 +1372,7 @@ export default function AsyncMultiSelectDropdown({
       requestAnimationFrame(() => searchInputRef.current?.focus());
       setFocusedIndex(0);
     } else {
-      setSearchTerm('');
+      setSearchTerm("");
       setFocusedIndex(-1);
     }
   }, [isOpen]);
@@ -1372,7 +1398,7 @@ export default function AsyncMultiSelectDropdown({
   // Keyboard Navigation
   const handleKeyDown = (e) => {
     if (!isOpen) {
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
         e.preventDefault();
         setIsOpen(true);
       }
@@ -1380,24 +1406,24 @@ export default function AsyncMultiSelectDropdown({
     }
 
     switch (e.key) {
-      case 'ArrowDown':
+      case "ArrowDown":
         e.preventDefault();
         setFocusedIndex((prev) => (prev < options.length - 1 ? prev + 1 : 0));
         break;
 
-      case 'ArrowUp':
+      case "ArrowUp":
         e.preventDefault();
         setFocusedIndex((prev) => (prev > 0 ? prev - 1 : options.length - 1));
         break;
 
-      case 'Enter':
+      case "Enter":
         e.preventDefault();
         if (focusedIndex >= 0 && focusedIndex < options.length) {
           handleToggleOption(options[focusedIndex]);
         }
         break;
 
-      case 'Escape':
+      case "Escape":
         e.preventDefault();
         setIsOpen(false);
         triggerRef.current?.focus();
@@ -1460,7 +1486,7 @@ export default function AsyncMultiSelectDropdown({
           )}
           <ChevronDown
             className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-indigo-600' : ''
+              isOpen ? "rotate-180 text-indigo-600" : ""
             }`}
           />
         </div>
@@ -1469,7 +1495,6 @@ export default function AsyncMultiSelectDropdown({
       {/* Popover Menu */}
       {isOpen && (
         <div className="absolute z-50 mt-1.5 w-full bg-white border border-gray-200 rounded-lg shadow-lg py-1 text-sm animate-in fade-in zoom-in-95 duration-100">
-          
           {/* Search Header */}
           <div className="p-2 border-b border-gray-100">
             <div className="relative">
@@ -1498,9 +1523,13 @@ export default function AsyncMultiSelectDropdown({
             className="max-h-52 overflow-y-auto py-1 focus:outline-none"
           >
             {error ? (
-              <li className="px-3.5 py-3 text-center text-red-500 text-xs">{error}</li>
+              <li className="px-3.5 py-3 text-center text-red-500 text-xs">
+                {error}
+              </li>
             ) : isLoading && options.length === 0 ? (
-              <li className="px-3.5 py-3 text-center text-gray-400 text-xs">Loading options...</li>
+              <li className="px-3.5 py-3 text-center text-gray-400 text-xs">
+                Loading options...
+              </li>
             ) : options.length === 0 ? (
               <li className="px-3.5 py-3 text-center text-gray-400 text-xs">
                 No results found for "{debouncedSearchTerm}"
@@ -1519,14 +1548,14 @@ export default function AsyncMultiSelectDropdown({
                     onClick={() => handleToggleOption(option)}
                     onMouseEnter={() => setFocusedIndex(index)}
                     className={`flex items-center gap-3 px-3.5 py-2 cursor-pointer select-none transition-colors ${
-                      isFocused ? 'bg-indigo-50/70' : ''
+                      isFocused ? "bg-indigo-50/70" : ""
                     }`}
                   >
                     <div
                       className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${
                         isSelected
-                          ? 'bg-indigo-600 border-indigo-600 text-white'
-                          : 'border-gray-300 bg-white'
+                          ? "bg-indigo-600 border-indigo-600 text-white"
+                          : "border-gray-300 bg-white"
                       }`}
                     >
                       {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
@@ -1534,7 +1563,9 @@ export default function AsyncMultiSelectDropdown({
 
                     <span
                       className={`text-sm ${
-                        isSelected ? 'font-medium text-gray-900' : 'text-gray-700'
+                        isSelected
+                          ? "font-medium text-gray-900"
+                          : "text-gray-700"
                       }`}
                     >
                       {option.label}
@@ -1549,7 +1580,6 @@ export default function AsyncMultiSelectDropdown({
     </div>
   );
 }
-
 ```
 
 ---
@@ -1558,9 +1588,9 @@ export default function AsyncMultiSelectDropdown({
 
 Pass an asynchronous function that handles fetching and mapping remote objects to `{ value, label }`:
 
-```jsx
-import React, { useState } from 'react';
-import AsyncMultiSelectDropdown from './AsyncMultiSelectDropdown';
+```js
+import React, { useState } from "react";
+import AsyncMultiSelectDropdown from "./AsyncMultiSelectDropdown";
 
 export default function App() {
   const [selectedUserIds, setSelectedUserIds] = useState([]);
@@ -1569,14 +1599,17 @@ export default function App() {
   const fetchUsersFromApi = async (query, signal) => {
     if (!query) return [];
 
-    const response = await fetch(`https://api.github.com/search/users?q=${query}&per_page=10`, {
-      signal,
-    });
-    
-    if (!response.ok) throw new Error('Network error');
-    
+    const response = await fetch(
+      `https://api.github.com/search/users?q=${query}&per_page=10`,
+      {
+        signal,
+      },
+    );
+
+    if (!response.ok) throw new Error("Network error");
+
     const data = await response.json();
-    
+
     // Map API data to standard dropdown schema
     return data.items.map((user) => ({
       value: String(user.id),
@@ -1603,7 +1636,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -1636,23 +1668,23 @@ Scrolls to bottom ──> Sentinel intersecting ──> Trigger loadMore() ─�
 
 Here is the updated component. It expects `fetchOptions` to accept `(query, page, signal)` and return `{ options: Option[], hasMore: boolean }` (or an array, which we can handle cleanly).
 
-```jsx
-import React, { useState, useRef, useEffect, useId, useCallback } from 'react';
-import { ChevronDown, Check, X, Search, Loader2 } from 'lucide-react';
-import { useDebounce } from './useDebounce';
+```js
+import React, { useState, useRef, useEffect, useId, useCallback } from "react";
+import { ChevronDown, Check, X, Search, Loader2 } from "lucide-react";
+import { useDebounce } from "./useDebounce";
 
 export default function InfiniteAsyncMultiSelectDropdown({
   value = [],
   onChange,
   fetchOptions, // Signature: async (query, page, signal) => { options, hasMore }
   initialSelectedOptions = [],
-  placeholder = 'Search & select...',
+  placeholder = "Search & select...",
   debounceMs = 300,
-  className = '',
+  className = "",
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
-  
+  const [searchTerm, setSearchTerm] = useState("");
+
   // Async & Pagination States
   const [options, setOptions] = useState([]);
   const [page, setPage] = useState(1);
@@ -1660,7 +1692,7 @@ export default function InfiniteAsyncMultiSelectDropdown({
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [error, setError] = useState(null);
-  
+
   // Selection Label Cache
   const [selectedMap, setSelectedMap] = useState(() => {
     const map = new Map();
@@ -1695,12 +1727,16 @@ export default function InfiniteAsyncMultiSelectDropdown({
       try {
         // Fetch paginated data
         const res = await fetchOptions(query, pageNum, signal);
-        
+
         // Normalize response shape: supports both { options: [], hasMore: bool } and raw arrays
         const newOptions = Array.isArray(res) ? res : res.options || [];
-        const MoreAvailable = Array.isArray(res) ? newOptions.length > 0 : Boolean(res.hasMore);
+        const MoreAvailable = Array.isArray(res)
+          ? newOptions.length > 0
+          : Boolean(res.hasMore);
 
-        setOptions((prev) => (pageNum === 1 ? newOptions : [...prev, ...newOptions]));
+        setOptions((prev) =>
+          pageNum === 1 ? newOptions : [...prev, ...newOptions],
+        );
         setHasMore(MoreAvailable);
 
         // Update selectedMap cache for badges
@@ -1710,16 +1746,16 @@ export default function InfiniteAsyncMultiSelectDropdown({
           return updated;
         });
       } catch (err) {
-        if (err.name !== 'AbortError') {
-          console.error('Error fetching paginated options:', err);
-          setError('Failed to load options');
+        if (err.name !== "AbortError") {
+          console.error("Error fetching paginated options:", err);
+          setError("Failed to load options");
         }
       } finally {
         setIsLoading(false);
         setIsLoadingMore(false);
       }
     },
-    [fetchOptions]
+    [fetchOptions],
   );
 
   // 2. TRIGGER INITIAL SEARCH (Resets to Page 1 on Query Change)
@@ -1752,7 +1788,7 @@ export default function InfiniteAsyncMultiSelectDropdown({
       {
         root: listboxRef.current, // Observe scroll container
         threshold: 0.5,
-      }
+      },
     );
 
     const sentinel = sentinelRef.current;
@@ -1761,7 +1797,14 @@ export default function InfiniteAsyncMultiSelectDropdown({
     return () => {
       if (sentinel) observer.unobserve(sentinel);
     };
-  }, [isOpen, isLoading, isLoadingMore, hasMore, debouncedSearchTerm, loadOptions]);
+  }, [
+    isOpen,
+    isLoading,
+    isLoadingMore,
+    hasMore,
+    debouncedSearchTerm,
+    loadOptions,
+  ]);
 
   // Click Outside
   useEffect(() => {
@@ -1770,8 +1813,8 @@ export default function InfiniteAsyncMultiSelectDropdown({
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Auto Focus on Open
@@ -1780,7 +1823,7 @@ export default function InfiniteAsyncMultiSelectDropdown({
       requestAnimationFrame(() => searchInputRef.current?.focus());
       setFocusedIndex(0);
     } else {
-      setSearchTerm('');
+      setSearchTerm("");
       setFocusedIndex(-1);
     }
   }, [isOpen]);
@@ -1804,7 +1847,7 @@ export default function InfiniteAsyncMultiSelectDropdown({
   // Keyboard Nav
   const handleKeyDown = (e) => {
     if (!isOpen) {
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
         e.preventDefault();
         setIsOpen(true);
       }
@@ -1812,24 +1855,24 @@ export default function InfiniteAsyncMultiSelectDropdown({
     }
 
     switch (e.key) {
-      case 'ArrowDown':
+      case "ArrowDown":
         e.preventDefault();
         setFocusedIndex((prev) => (prev < options.length - 1 ? prev + 1 : 0));
         break;
 
-      case 'ArrowUp':
+      case "ArrowUp":
         e.preventDefault();
         setFocusedIndex((prev) => (prev > 0 ? prev - 1 : options.length - 1));
         break;
 
-      case 'Enter':
+      case "Enter":
         e.preventDefault();
         if (focusedIndex >= 0 && focusedIndex < options.length) {
           handleToggleOption(options[focusedIndex]);
         }
         break;
 
-      case 'Escape':
+      case "Escape":
         e.preventDefault();
         setIsOpen(false);
         triggerRef.current?.focus();
@@ -1892,7 +1935,7 @@ export default function InfiniteAsyncMultiSelectDropdown({
           )}
           <ChevronDown
             className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-indigo-600' : ''
+              isOpen ? "rotate-180 text-indigo-600" : ""
             }`}
           />
         </div>
@@ -1901,7 +1944,6 @@ export default function InfiniteAsyncMultiSelectDropdown({
       {/* Popover Menu */}
       {isOpen && (
         <div className="absolute z-50 mt-1.5 w-full bg-white border border-gray-200 rounded-lg shadow-lg py-1 text-sm animate-in fade-in zoom-in-95 duration-100">
-          
           {/* Search Header */}
           <div className="p-2 border-b border-gray-100">
             <div className="relative">
@@ -1930,9 +1972,13 @@ export default function InfiniteAsyncMultiSelectDropdown({
             className="max-h-52 overflow-y-auto py-1 focus:outline-none"
           >
             {error ? (
-              <li className="px-3.5 py-3 text-center text-red-500 text-xs">{error}</li>
+              <li className="px-3.5 py-3 text-center text-red-500 text-xs">
+                {error}
+              </li>
             ) : isLoading && page === 1 ? (
-              <li className="px-3.5 py-3 text-center text-gray-400 text-xs">Loading options...</li>
+              <li className="px-3.5 py-3 text-center text-gray-400 text-xs">
+                Loading options...
+              </li>
             ) : options.length === 0 ? (
               <li className="px-3.5 py-3 text-center text-gray-400 text-xs">
                 No results found
@@ -1952,14 +1998,14 @@ export default function InfiniteAsyncMultiSelectDropdown({
                       onClick={() => handleToggleOption(option)}
                       onMouseEnter={() => setFocusedIndex(index)}
                       className={`flex items-center gap-3 px-3.5 py-2 cursor-pointer select-none transition-colors ${
-                        isFocused ? 'bg-indigo-50/70' : ''
+                        isFocused ? "bg-indigo-50/70" : ""
                       }`}
                     >
                       <div
                         className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${
                           isSelected
-                            ? 'bg-indigo-600 border-indigo-600 text-white'
-                            : 'border-gray-300 bg-white'
+                            ? "bg-indigo-600 border-indigo-600 text-white"
+                            : "border-gray-300 bg-white"
                         }`}
                       >
                         {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
@@ -1967,7 +2013,9 @@ export default function InfiniteAsyncMultiSelectDropdown({
 
                       <span
                         className={`text-sm ${
-                          isSelected ? 'font-medium text-gray-900' : 'text-gray-700'
+                          isSelected
+                            ? "font-medium text-gray-900"
+                            : "text-gray-700"
                         }`}
                       >
                         {option.label}
@@ -1995,7 +2043,6 @@ export default function InfiniteAsyncMultiSelectDropdown({
     </div>
   );
 }
-
 ```
 
 ---
@@ -2004,9 +2051,9 @@ export default function InfiniteAsyncMultiSelectDropdown({
 
 When passing `fetchOptions`, supply an `async (query, page, signal)` callback:
 
-```jsx
-import React, { useState } from 'react';
-import InfiniteAsyncMultiSelectDropdown from './InfiniteAsyncMultiSelectDropdown';
+```js
+import React, { useState } from "react";
+import InfiniteAsyncMultiSelectDropdown from "./InfiniteAsyncMultiSelectDropdown";
 
 export default function App() {
   const [selectedUserIds, setSelectedUserIds] = useState([]);
@@ -2019,7 +2066,7 @@ export default function App() {
       : `https://api.github.com/users?since=${(page - 1) * limit}&per_page=${limit}`;
 
     const res = await fetch(searchUrl, { signal });
-    if (!res.ok) throw new Error('API request failed');
+    if (!res.ok) throw new Error("API request failed");
 
     const data = await res.json();
     const items = data.items || data;
@@ -2045,7 +2092,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 How do I connect this searchable multi-select dropdown to an API endpoint with debounced remote search?
@@ -2063,7 +2109,7 @@ Connecting a searchable multi-select dropdown to a remote API requires three cor
 First, define a reusable debounce hook:
 
 ```javascript
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useDebounce(value, delay = 300) {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -2078,7 +2124,6 @@ export function useDebounce(value, delay = 300) {
 
   return debouncedValue;
 }
-
 ```
 
 ---
@@ -2087,23 +2132,23 @@ export function useDebounce(value, delay = 300) {
 
 Here is the complete component. It accepts a `fetchOptions` prop — an async function returning a list of `{ value, label }` objects.
 
-```jsx
-import React, { useState, useRef, useEffect, useId, useCallback } from 'react';
-import { ChevronDown, Check, X, Search, Loader2 } from 'lucide-react';
-import { useDebounce } from './useDebounce';
+```js
+import React, { useState, useRef, useEffect, useId, useCallback } from "react";
+import { ChevronDown, Check, X, Search, Loader2 } from "lucide-react";
+import { useDebounce } from "./useDebounce";
 
 export default function AsyncMultiSelectDropdown({
   value = [], // Array of selected values, e.g., ['id1', 'id2']
   onChange,
   fetchOptions, // Signature: async (query, signal) => Promise<Option[]>
   initialSelectedOptions = [], // [{ value: 'id1', label: 'Item 1' }]
-  placeholder = 'Search & select...',
+  placeholder = "Search & select...",
   debounceMs = 300,
-  className = '',
+  className = "",
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
-  
+  const [searchTerm, setSearchTerm] = useState("");
+
   // Async states
   const [options, setOptions] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -2145,15 +2190,15 @@ export default function AsyncMultiSelectDropdown({
           return updated;
         });
       } catch (err) {
-        if (err.name !== 'AbortError') {
-          console.error('Failed to fetch options:', err);
-          setError('Failed to load options');
+        if (err.name !== "AbortError") {
+          console.error("Failed to fetch options:", err);
+          setError("Failed to load options");
         }
       } finally {
         setIsLoading(false);
       }
     },
-    [fetchOptions]
+    [fetchOptions],
   );
 
   // Trigger search when popover opens or debounced search changes
@@ -2175,8 +2220,8 @@ export default function AsyncMultiSelectDropdown({
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Auto-focus search input on open
@@ -2185,7 +2230,7 @@ export default function AsyncMultiSelectDropdown({
       requestAnimationFrame(() => searchInputRef.current?.focus());
       setFocusedIndex(0);
     } else {
-      setSearchTerm('');
+      setSearchTerm("");
       setFocusedIndex(-1);
     }
   }, [isOpen]);
@@ -2209,7 +2254,7 @@ export default function AsyncMultiSelectDropdown({
   // Keyboard Navigation
   const handleKeyDown = (e) => {
     if (!isOpen) {
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
         e.preventDefault();
         setIsOpen(true);
       }
@@ -2217,24 +2262,24 @@ export default function AsyncMultiSelectDropdown({
     }
 
     switch (e.key) {
-      case 'ArrowDown':
+      case "ArrowDown":
         e.preventDefault();
         setFocusedIndex((prev) => (prev < options.length - 1 ? prev + 1 : 0));
         break;
 
-      case 'ArrowUp':
+      case "ArrowUp":
         e.preventDefault();
         setFocusedIndex((prev) => (prev > 0 ? prev - 1 : options.length - 1));
         break;
 
-      case 'Enter':
+      case "Enter":
         e.preventDefault();
         if (focusedIndex >= 0 && focusedIndex < options.length) {
           handleToggleOption(options[focusedIndex]);
         }
         break;
 
-      case 'Escape':
+      case "Escape":
         e.preventDefault();
         setIsOpen(false);
         triggerRef.current?.focus();
@@ -2297,7 +2342,7 @@ export default function AsyncMultiSelectDropdown({
           )}
           <ChevronDown
             className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-indigo-600' : ''
+              isOpen ? "rotate-180 text-indigo-600" : ""
             }`}
           />
         </div>
@@ -2306,7 +2351,6 @@ export default function AsyncMultiSelectDropdown({
       {/* Popover Menu */}
       {isOpen && (
         <div className="absolute z-50 mt-1.5 w-full bg-white border border-gray-200 rounded-lg shadow-lg py-1 text-sm animate-in fade-in zoom-in-95 duration-100">
-          
           {/* Search Input Header */}
           <div className="p-2 border-b border-gray-100">
             <div className="relative">
@@ -2335,9 +2379,13 @@ export default function AsyncMultiSelectDropdown({
             className="max-h-52 overflow-y-auto py-1 focus:outline-none"
           >
             {error ? (
-              <li className="px-3.5 py-3 text-center text-red-500 text-xs">{error}</li>
+              <li className="px-3.5 py-3 text-center text-red-500 text-xs">
+                {error}
+              </li>
             ) : isLoading && options.length === 0 ? (
-              <li className="px-3.5 py-3 text-center text-gray-400 text-xs">Loading options...</li>
+              <li className="px-3.5 py-3 text-center text-gray-400 text-xs">
+                Loading options...
+              </li>
             ) : options.length === 0 ? (
               <li className="px-3.5 py-3 text-center text-gray-400 text-xs">
                 No results found for "{debouncedSearchTerm}"
@@ -2356,14 +2404,14 @@ export default function AsyncMultiSelectDropdown({
                     onClick={() => handleToggleOption(option)}
                     onMouseEnter={() => setFocusedIndex(index)}
                     className={`flex items-center gap-3 px-3.5 py-2 cursor-pointer select-none transition-colors ${
-                      isFocused ? 'bg-indigo-50/70' : ''
+                      isFocused ? "bg-indigo-50/70" : ""
                     }`}
                   >
                     <div
                       className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${
                         isSelected
-                          ? 'bg-indigo-600 border-indigo-600 text-white'
-                          : 'border-gray-300 bg-white'
+                          ? "bg-indigo-600 border-indigo-600 text-white"
+                          : "border-gray-300 bg-white"
                       }`}
                     >
                       {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
@@ -2371,7 +2419,9 @@ export default function AsyncMultiSelectDropdown({
 
                     <span
                       className={`text-sm ${
-                        isSelected ? 'font-medium text-gray-900' : 'text-gray-700'
+                        isSelected
+                          ? "font-medium text-gray-900"
+                          : "text-gray-700"
                       }`}
                     >
                       {option.label}
@@ -2386,16 +2436,15 @@ export default function AsyncMultiSelectDropdown({
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Usage Example with Fetch/Axios API
 
-```jsx
-import React, { useState } from 'react';
-import AsyncMultiSelectDropdown from './AsyncMultiSelectDropdown';
+```js
+import React, { useState } from "react";
+import AsyncMultiSelectDropdown from "./AsyncMultiSelectDropdown";
 
 export default function App() {
   const [selectedUserIds, setSelectedUserIds] = useState([]);
@@ -2404,12 +2453,15 @@ export default function App() {
   const fetchUsersFromApi = async (query, signal) => {
     if (!query) return [];
 
-    const response = await fetch(`https://api.github.com/search/users?q=${query}&per_page=10`, {
-      signal,
-    });
-    
-    if (!response.ok) throw new Error('Network error');
-    
+    const response = await fetch(
+      `https://api.github.com/search/users?q=${query}&per_page=10`,
+      {
+        signal,
+      },
+    );
+
+    if (!response.ok) throw new Error("Network error");
+
     const data = await response.json();
     return data.items.map((user) => ({
       value: String(user.id),
@@ -2432,7 +2484,6 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 How do I add infinite scroll pagination to remote search results inside this async dropdown component?
@@ -2449,9 +2500,9 @@ To add infinite scroll pagination to the `AsyncMultiSelectDropdown`, you need to
 
 Here is the complete updated component incorporating page tracking and auto-scrolling fetch triggers:
 
-```jsx
-import React, { useState, useRef, useEffect, useId, useCallback } from 'react';
-import { ChevronDown, Check, X, Search, Loader2 } from 'lucide-react';
+```js
+import React, { useState, useRef, useEffect, useId, useCallback } from "react";
+import { ChevronDown, Check, X, Search, Loader2 } from "lucide-react";
 
 // Lightweight inline debounce helper
 function useDebounce(value, delay = 300) {
@@ -2468,13 +2519,13 @@ export default function InfiniteAsyncMultiSelectDropdown({
   onChange,
   fetchOptions, // Signature: async (query, page, signal) => { options: [], hasMore: boolean }
   initialSelectedOptions = [],
-  placeholder = 'Search & select...',
+  placeholder = "Search & select...",
   debounceMs = 300,
-  className = '',
+  className = "",
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
-  
+  const [searchTerm, setSearchTerm] = useState("");
+
   // Async & Pagination States
   const [options, setOptions] = useState([]);
   const [page, setPage] = useState(1);
@@ -2482,7 +2533,7 @@ export default function InfiniteAsyncMultiSelectDropdown({
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [error, setError] = useState(null);
-  
+
   // Cache labels so selected pills remain visible across query changes
   const [selectedMap, setSelectedMap] = useState(() => {
     const map = new Map();
@@ -2516,12 +2567,16 @@ export default function InfiniteAsyncMultiSelectDropdown({
 
       try {
         const res = await fetchOptions(query, pageNum, signal);
-        
+
         // Normalize response shape: supports both { options: [], hasMore: bool } and raw arrays
         const newOptions = Array.isArray(res) ? res : res.options || [];
-        const isMoreAvailable = Array.isArray(res) ? newOptions.length > 0 : Boolean(res.hasMore);
+        const isMoreAvailable = Array.isArray(res)
+          ? newOptions.length > 0
+          : Boolean(res.hasMore);
 
-        setOptions((prev) => (pageNum === 1 ? newOptions : [...prev, ...newOptions]));
+        setOptions((prev) =>
+          pageNum === 1 ? newOptions : [...prev, ...newOptions],
+        );
         setHasMore(isMoreAvailable);
 
         // Update selected map cache
@@ -2531,16 +2586,16 @@ export default function InfiniteAsyncMultiSelectDropdown({
           return updated;
         });
       } catch (err) {
-        if (err.name !== 'AbortError') {
-          console.error('Error fetching paginated options:', err);
-          setError('Failed to load options');
+        if (err.name !== "AbortError") {
+          console.error("Error fetching paginated options:", err);
+          setError("Failed to load options");
         }
       } finally {
         setIsLoading(false);
         setIsLoadingMore(false);
       }
     },
-    [fetchOptions]
+    [fetchOptions],
   );
 
   // 2. Query/Open Reset: Trigger page 1 fetch when query changes or popover opens
@@ -2573,7 +2628,7 @@ export default function InfiniteAsyncMultiSelectDropdown({
       {
         root: listboxRef.current, // Target internal scroll container
         threshold: 0.5,
-      }
+      },
     );
 
     const sentinel = sentinelRef.current;
@@ -2582,7 +2637,14 @@ export default function InfiniteAsyncMultiSelectDropdown({
     return () => {
       if (sentinel) observer.unobserve(sentinel);
     };
-  }, [isOpen, isLoading, isLoadingMore, hasMore, debouncedSearchTerm, loadOptions]);
+  }, [
+    isOpen,
+    isLoading,
+    isLoadingMore,
+    hasMore,
+    debouncedSearchTerm,
+    loadOptions,
+  ]);
 
   // Click Outside
   useEffect(() => {
@@ -2591,8 +2653,8 @@ export default function InfiniteAsyncMultiSelectDropdown({
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Auto Focus on Open
@@ -2601,7 +2663,7 @@ export default function InfiniteAsyncMultiSelectDropdown({
       requestAnimationFrame(() => searchInputRef.current?.focus());
       setFocusedIndex(0);
     } else {
-      setSearchTerm('');
+      setSearchTerm("");
       setFocusedIndex(-1);
     }
   }, [isOpen]);
@@ -2625,7 +2687,7 @@ export default function InfiniteAsyncMultiSelectDropdown({
   // Keyboard Navigation
   const handleKeyDown = (e) => {
     if (!isOpen) {
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
         e.preventDefault();
         setIsOpen(true);
       }
@@ -2633,24 +2695,24 @@ export default function InfiniteAsyncMultiSelectDropdown({
     }
 
     switch (e.key) {
-      case 'ArrowDown':
+      case "ArrowDown":
         e.preventDefault();
         setFocusedIndex((prev) => (prev < options.length - 1 ? prev + 1 : 0));
         break;
 
-      case 'ArrowUp':
+      case "ArrowUp":
         e.preventDefault();
         setFocusedIndex((prev) => (prev > 0 ? prev - 1 : options.length - 1));
         break;
 
-      case 'Enter':
+      case "Enter":
         e.preventDefault();
         if (focusedIndex >= 0 && focusedIndex < options.length) {
           handleToggleOption(options[focusedIndex]);
         }
         break;
 
-      case 'Escape':
+      case "Escape":
         e.preventDefault();
         setIsOpen(false);
         triggerRef.current?.focus();
@@ -2713,7 +2775,7 @@ export default function InfiniteAsyncMultiSelectDropdown({
           )}
           <ChevronDown
             className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-indigo-600' : ''
+              isOpen ? "rotate-180 text-indigo-600" : ""
             }`}
           />
         </div>
@@ -2722,7 +2784,6 @@ export default function InfiniteAsyncMultiSelectDropdown({
       {/* Popover Menu */}
       {isOpen && (
         <div className="absolute z-50 mt-1.5 w-full bg-white border border-gray-200 rounded-lg shadow-lg py-1 text-sm animate-in fade-in zoom-in-95 duration-100">
-          
           {/* Search Header */}
           <div className="p-2 border-b border-gray-100">
             <div className="relative">
@@ -2751,9 +2812,13 @@ export default function InfiniteAsyncMultiSelectDropdown({
             className="max-h-52 overflow-y-auto py-1 focus:outline-none"
           >
             {error ? (
-              <li className="px-3.5 py-3 text-center text-red-500 text-xs">{error}</li>
+              <li className="px-3.5 py-3 text-center text-red-500 text-xs">
+                {error}
+              </li>
             ) : isLoading && page === 1 ? (
-              <li className="px-3.5 py-3 text-center text-gray-400 text-xs">Loading options...</li>
+              <li className="px-3.5 py-3 text-center text-gray-400 text-xs">
+                Loading options...
+              </li>
             ) : options.length === 0 ? (
               <li className="px-3.5 py-3 text-center text-gray-400 text-xs">
                 No results found
@@ -2773,14 +2838,14 @@ export default function InfiniteAsyncMultiSelectDropdown({
                       onClick={() => handleToggleOption(option)}
                       onMouseEnter={() => setFocusedIndex(index)}
                       className={`flex items-center gap-3 px-3.5 py-2 cursor-pointer select-none transition-colors ${
-                        isFocused ? 'bg-indigo-50/70' : ''
+                        isFocused ? "bg-indigo-50/70" : ""
                       }`}
                     >
                       <div
                         className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${
                           isSelected
-                            ? 'bg-indigo-600 border-indigo-600 text-white'
-                            : 'border-gray-300 bg-white'
+                            ? "bg-indigo-600 border-indigo-600 text-white"
+                            : "border-gray-300 bg-white"
                         }`}
                       >
                         {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
@@ -2788,7 +2853,9 @@ export default function InfiniteAsyncMultiSelectDropdown({
 
                       <span
                         className={`text-sm ${
-                          isSelected ? 'font-medium text-gray-900' : 'text-gray-700'
+                          isSelected
+                            ? "font-medium text-gray-900"
+                            : "text-gray-700"
                         }`}
                       >
                         {option.label}
@@ -2816,7 +2883,6 @@ export default function InfiniteAsyncMultiSelectDropdown({
     </div>
   );
 }
-
 ```
 
 ---
@@ -2825,9 +2891,9 @@ export default function InfiniteAsyncMultiSelectDropdown({
 
 Pass a callback function that handles receiving `(query, page, signal)` from the component:
 
-```jsx
-import React, { useState } from 'react';
-import InfiniteAsyncMultiSelectDropdown from './InfiniteAsyncMultiSelectDropdown';
+```js
+import React, { useState } from "react";
+import InfiniteAsyncMultiSelectDropdown from "./InfiniteAsyncMultiSelectDropdown";
 
 export default function App() {
   const [selectedUserIds, setSelectedUserIds] = useState([]);
@@ -2840,7 +2906,7 @@ export default function App() {
       : `https://api.github.com/users?since=${(page - 1) * limit}&per_page=${limit}`;
 
     const res = await fetch(searchUrl, { signal });
-    if (!res.ok) throw new Error('API request failed');
+    if (!res.ok) throw new Error("API request failed");
 
     const data = await res.json();
     const items = data.items || data;
@@ -2866,15 +2932,14 @@ export default function App() {
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Mechanics To Keep In Mind
 
-* **`root: listboxRef.current`**: Crucial for `IntersectionObserver`. Setting `root` to the scrollable `<ul>` container ensures the observer detects when the bottom sentinel enters the visible view frame of the dropdown rather than the viewport.
-* **Dual Loading States**: `isLoading` triggers a full skeleton view on initial queries/searches, while `isLoadingMore` renders a subtle spinner at the bottom of the list without wiping out existing options.
+- **`root: listboxRef.current`**: Crucial for `IntersectionObserver`. Setting `root` to the scrollable `<ul>` container ensures the observer detects when the bottom sentinel enters the visible view frame of the dropdown rather than the viewport.
+- **Dual Loading States**: `isLoading` triggers a full skeleton view on initial queries/searches, while `isLoadingMore` renders a subtle spinner at the bottom of the list without wiping out existing options.
 
 How do I integrate this Pill Multi-Select Dropdown component with React Hook Form and Zod validation?
 
@@ -2891,18 +2956,17 @@ Integrating a custom React component with **React Hook Form (RHF)** and **Zod** 
 Define your form validation schema using Zod's `array` method to validate selected multi-select items:
 
 ```typescript
-import { z } from 'zod';
+import { z } from "zod";
 
 export const formSchema = z.object({
   // Requires at least 1 selection, and caps at 3 selections
   frameworks: z
     .array(z.string())
-    .min(1, { message: 'Please select at least one framework.' })
-    .max(3, { message: 'You can select a maximum of 3 frameworks.' }),
+    .min(1, { message: "Please select at least one framework." })
+    .max(3, { message: "You can select a maximum of 3 frameworks." }),
 });
 
 export type FormValues = z.infer<typeof formSchema>;
-
 ```
 
 ---
@@ -2911,20 +2975,20 @@ export type FormValues = z.infer<typeof formSchema>;
 
 Below is the complete form wrapper component demonstrating how to connect `PillMultiSelectDropdown` to React Hook Form:
 
-```jsx
-import React from 'react';
-import { useForm, Controller } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { formSchema } from './schema';
-import PillMultiSelectDropdown from './PillMultiSelectDropdown'; // Your custom dropdown
+```js
+import React from "react";
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { formSchema } from "./schema";
+import PillMultiSelectDropdown from "./PillMultiSelectDropdown"; // Your custom dropdown
 
 const FRAMEWORK_OPTIONS = [
-  { value: 'react', label: 'React.js' },
-  { value: 'vue', label: 'Vue.js' },
-  { value: 'angular', label: 'Angular' },
-  { value: 'svelte', label: 'Svelte' },
-  { value: 'next', label: 'Next.js' },
-  { value: 'nuxt', label: 'Nuxt.js' },
+  { value: "react", label: "React.js" },
+  { value: "vue", label: "Vue.js" },
+  { value: "angular", label: "Angular" },
+  { value: "svelte", label: "Svelte" },
+  { value: "next", label: "Next.js" },
+  { value: "nuxt", label: "Nuxt.js" },
 ];
 
 export default function FrameworkForm() {
@@ -2936,17 +3000,20 @@ export default function FrameworkForm() {
   } = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      frameworks: ['react'], // Initial selected items
+      frameworks: ["react"], // Initial selected items
     },
   });
 
   const onSubmit = (data) => {
-    console.log('Submitted Data:', data);
+    console.log("Submitted Data:", data);
     alert(`Submitted successfully: ${JSON.stringify(data)}`);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md space-y-4">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md space-y-4"
+    >
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1.5">
           Select Frameworks <span className="text-red-500">*</span>
@@ -2962,7 +3029,9 @@ export default function FrameworkForm() {
               value={field.value}
               onChange={field.onChange}
               placeholder="Select frameworks..."
-              className={errors.frameworks ? 'border-red-500 ring-1 ring-red-500' : ''}
+              className={
+                errors.frameworks ? "border-red-500 ring-1 ring-red-500" : ""
+              }
             />
           )}
         />
@@ -2994,7 +3063,6 @@ export default function FrameworkForm() {
     </form>
   );
 }
-
 ```
 
 ---
@@ -3003,15 +3071,15 @@ export default function FrameworkForm() {
 
 To reflect invalid form states directly on the dropdown border, ensure your custom `PillMultiSelectDropdown` component passes down or accepts custom border styles via `className` or an `hasError` prop:
 
-```jsx
+```js
 // Inside PillMultiSelectDropdown.jsx
 export default function PillMultiSelectDropdown({
   options = [],
   value = [],
   onChange,
-  placeholder = 'Select options...',
+  placeholder = "Select options...",
   hasError = false, // Add optional error prop
-  className = '',
+  className = "",
 }) {
   return (
     <div className={`relative inline-block w-full text-left ${className}`}>
@@ -3019,8 +3087,8 @@ export default function PillMultiSelectDropdown({
         type="button"
         className={`w-full flex items-center justify-between min-h-[42px] px-3 py-1.5 bg-white border rounded-lg shadow-sm text-sm transition-all ${
           hasError
-            ? 'border-red-500 ring-2 ring-red-100' // Render red error ring
-            : 'border-gray-300 hover:bg-gray-50 focus:ring-2 focus:ring-indigo-500'
+            ? "border-red-500 ring-2 ring-red-100" // Render red error ring
+            : "border-gray-300 hover:bg-gray-50 focus:ring-2 focus:ring-indigo-500"
         }`}
       >
         {/* Pills & Chevron Icon */}
@@ -3029,7 +3097,6 @@ export default function PillMultiSelectDropdown({
     </div>
   );
 }
-
 ```
 
 ---
@@ -3052,24 +3119,26 @@ Use `z.string().refine(async (val) => { ... }, { message: '...' })`. Zod automat
 
 ```typescript
 // schema.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 // Simulated API endpoint check
-const checkUsernameAvailability = async (username: string): Promise<boolean> => {
+const checkUsernameAvailability = async (
+  username: string,
+): Promise<boolean> => {
   // Replace with your actual fetch call:
   // const res = await fetch(`/api/check-username?username=${username}`);
   // return res.ok;
-  
+
   await new Promise((resolve) => setTimeout(resolve, 500)); // Simulate API latency
-  const takenUsernames = ['admin', 'root', 'john_doe'];
+  const takenUsernames = ["admin", "root", "john_doe"];
   return !takenUsernames.includes(username.toLowerCase());
 };
 
 export const formSchema = z.object({
   username: z
     .string()
-    .min(3, 'Username must be at least 3 characters')
-    .max(20, 'Username cannot exceed 20 characters')
+    .min(3, "Username must be at least 3 characters")
+    .max(20, "Username cannot exceed 20 characters")
     // Async validation step
     .refine(
       async (username) => {
@@ -3077,13 +3146,12 @@ export const formSchema = z.object({
         return await checkUsernameAvailability(username);
       },
       {
-        message: 'This username is already taken.',
-      }
+        message: "This username is already taken.",
+      },
     ),
 });
 
 export type FormValues = z.infer<typeof formSchema>;
-
 ```
 
 ---
@@ -3099,10 +3167,13 @@ To prevent this, combine `mode: 'onBlur'` or `mode: 'onChange'` with a **debounc
 You can wrap the async API call inside a debounced helper function:
 
 ```typescript
-import { z } from 'zod';
+import { z } from "zod";
 
 // Utility to debounce promise execution
-function debouncePromise<T extends (...args: any[]) => Promise<any>>(fn: T, delay: number) {
+function debouncePromise<T extends (...args: any[]) => Promise<any>>(
+  fn: T,
+  delay: number,
+) {
   let timer: ReturnType<typeof setTimeout> | null = null;
   let activeReject: ((reason?: any) => void) | null = null;
 
@@ -3129,7 +3200,7 @@ const debouncedCheck = debouncePromise(checkUsernameAvailability, 400);
 export const debouncedFormSchema = z.object({
   username: z
     .string()
-    .min(3, 'Minimum 3 characters required')
+    .min(3, "Minimum 3 characters required")
     .refine(
       async (username) => {
         try {
@@ -3139,10 +3210,9 @@ export const debouncedFormSchema = z.object({
           return false;
         }
       },
-      { message: 'Username is already taken' }
+      { message: "Username is already taken" },
     ),
 });
-
 ```
 
 ---
@@ -3151,12 +3221,12 @@ export const debouncedFormSchema = z.object({
 
 When validating asynchronously, React Hook Form tracks the validating state via `formState.isValidating`. You can use this to show a loading spinner next to the input while the server check is in progress.
 
-```jsx
-import React from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader2, Check, AlertCircle } from 'lucide-react';
-import { debouncedFormSchema } from './schema';
+```js
+import React from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2, Check, AlertCircle } from "lucide-react";
+import { debouncedFormSchema } from "./schema";
 
 export default function AsyncValidationForm() {
   const {
@@ -3165,15 +3235,18 @@ export default function AsyncValidationForm() {
     formState: { errors, isValidating, isSubmitting, touchedFields },
   } = useForm({
     resolver: zodResolver(debouncedFormSchema),
-    mode: 'onChange', // Runs validation as user types (debounced by Zod schema)
+    mode: "onChange", // Runs validation as user types (debounced by Zod schema)
   });
 
   const onSubmit = (data) => {
-    console.log('Form Submitted Successfully:', data);
+    console.log("Form Submitted Successfully:", data);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md space-y-4">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md space-y-4"
+    >
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">
           Choose Username
@@ -3181,13 +3254,13 @@ export default function AsyncValidationForm() {
 
         <div className="relative">
           <input
-            {...register('username')}
+            {...register("username")}
             type="text"
             placeholder="e.g. john_doe"
             className={`w-full px-3 py-2 pr-10 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
               errors.username
-                ? 'border-red-500 ring-1 ring-red-500'
-                : 'border-gray-300 focus:ring-indigo-500'
+                ? "border-red-500 ring-1 ring-red-500"
+                : "border-gray-300 focus:ring-indigo-500"
             }`}
           />
 
@@ -3218,12 +3291,11 @@ export default function AsyncValidationForm() {
         disabled={isValidating || isSubmitting}
         className="w-full py-2 px-4 bg-indigo-600 text-white font-medium text-sm rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition"
       >
-        {isSubmitting ? 'Registering...' : 'Register Account'}
+        {isSubmitting ? "Registering..." : "Register Account"}
       </button>
     </form>
   );
 }
-
 ```
 
 ---
@@ -3239,21 +3311,20 @@ const onSubmit = async (data) => {
   } catch (error) {
     if (error.status === 409) {
       // Manually set field error returned from server
-      setError('username', {
-        type: 'server',
-        message: 'This username has been claimed on another device.',
+      setError("username", {
+        type: "server",
+        message: "This username has been claimed on another device.",
       });
     }
   }
 };
-
 ```
 
 ---
 
 ### Key Takeaways
 
-1. **Async `refine()**`: Return a Promise resolving to `boolean` inside Zod's `.refine()`.
+1. **Async `refine()**`: Return a Promise resolving to `boolean`inside Zod's`.refine()`.
 2. **Debouncing is Crucial**: Never run un-debounced async API queries directly inside `mode: "onChange"` without a debounce wrapper or `mode: "onBlur"`.
 3. **`formState.isValidating`**: Use this built-in React Hook Form flag to render spinners while background requests complete.
 
@@ -3267,24 +3338,26 @@ Use `z.string().refine(async (val) => { ... }, { message: '...' })`. Zod automat
 
 ```typescript
 // schema.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 // Simulated API endpoint check
-const checkUsernameAvailability = async (username: string): Promise<boolean> => {
+const checkUsernameAvailability = async (
+  username: string,
+): Promise<boolean> => {
   // Replace with your actual fetch call:
   // const res = await fetch(`/api/check-username?username=${username}`);
   // return res.ok;
-  
+
   await new Promise((resolve) => setTimeout(resolve, 500)); // Simulate API latency
-  const takenUsernames = ['admin', 'root', 'john_doe'];
+  const takenUsernames = ["admin", "root", "john_doe"];
   return !takenUsernames.includes(username.toLowerCase());
 };
 
 export const formSchema = z.object({
   username: z
     .string()
-    .min(3, 'Username must be at least 3 characters')
-    .max(20, 'Username cannot exceed 20 characters')
+    .min(3, "Username must be at least 3 characters")
+    .max(20, "Username cannot exceed 20 characters")
     // Async validation step
     .refine(
       async (username) => {
@@ -3292,13 +3365,12 @@ export const formSchema = z.object({
         return await checkUsernameAvailability(username);
       },
       {
-        message: 'This username is already taken.',
-      }
+        message: "This username is already taken.",
+      },
     ),
 });
 
 export type FormValues = z.infer<typeof formSchema>;
-
 ```
 
 ---
@@ -3314,10 +3386,13 @@ To prevent this, combine `mode: 'onBlur'` or `mode: 'onChange'` with a **debounc
 You can wrap the async API call inside a debounced helper function:
 
 ```typescript
-import { z } from 'zod';
+import { z } from "zod";
 
 // Utility to debounce promise execution
-function debouncePromise<T extends (...args: any[]) => Promise<any>>(fn: T, delay: number) {
+function debouncePromise<T extends (...args: any[]) => Promise<any>>(
+  fn: T,
+  delay: number,
+) {
   let timer: ReturnType<typeof setTimeout> | null = null;
   let activeReject: ((reason?: any) => void) | null = null;
 
@@ -3344,7 +3419,7 @@ const debouncedCheck = debouncePromise(checkUsernameAvailability, 400);
 export const debouncedFormSchema = z.object({
   username: z
     .string()
-    .min(3, 'Minimum 3 characters required')
+    .min(3, "Minimum 3 characters required")
     .refine(
       async (username) => {
         try {
@@ -3354,10 +3429,9 @@ export const debouncedFormSchema = z.object({
           return false;
         }
       },
-      { message: 'Username is already taken' }
+      { message: "Username is already taken" },
     ),
 });
-
 ```
 
 ---
@@ -3366,12 +3440,12 @@ export const debouncedFormSchema = z.object({
 
 When validating asynchronously, React Hook Form tracks the validating state via `formState.isValidating`. You can use this to show a loading spinner next to the input while the server check is in progress.
 
-```jsx
-import React from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader2, Check, AlertCircle } from 'lucide-react';
-import { debouncedFormSchema } from './schema';
+```js
+import React from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2, Check, AlertCircle } from "lucide-react";
+import { debouncedFormSchema } from "./schema";
 
 export default function AsyncValidationForm() {
   const {
@@ -3380,15 +3454,18 @@ export default function AsyncValidationForm() {
     formState: { errors, isValidating, isSubmitting, touchedFields },
   } = useForm({
     resolver: zodResolver(debouncedFormSchema),
-    mode: 'onChange', // Runs validation as user types (debounced by Zod schema)
+    mode: "onChange", // Runs validation as user types (debounced by Zod schema)
   });
 
   const onSubmit = (data) => {
-    console.log('Form Submitted Successfully:', data);
+    console.log("Form Submitted Successfully:", data);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md space-y-4">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md space-y-4"
+    >
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">
           Choose Username
@@ -3396,13 +3473,13 @@ export default function AsyncValidationForm() {
 
         <div className="relative">
           <input
-            {...register('username')}
+            {...register("username")}
             type="text"
             placeholder="e.g. john_doe"
             className={`w-full px-3 py-2 pr-10 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
               errors.username
-                ? 'border-red-500 ring-1 ring-red-500'
-                : 'border-gray-300 focus:ring-indigo-500'
+                ? "border-red-500 ring-1 ring-red-500"
+                : "border-gray-300 focus:ring-indigo-500"
             }`}
           />
 
@@ -3433,12 +3510,11 @@ export default function AsyncValidationForm() {
         disabled={isValidating || isSubmitting}
         className="w-full py-2 px-4 bg-indigo-600 text-white font-medium text-sm rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition"
       >
-        {isSubmitting ? 'Registering...' : 'Register Account'}
+        {isSubmitting ? "Registering..." : "Register Account"}
       </button>
     </form>
   );
 }
-
 ```
 
 ---
@@ -3454,25 +3530,24 @@ const onSubmit = async (data) => {
   } catch (error) {
     if (error.status === 409) {
       // Manually set field error returned from server
-      setError('username', {
-        type: 'server',
-        message: 'This username has been claimed on another device.',
+      setError("username", {
+        type: "server",
+        message: "This username has been claimed on another device.",
       });
     }
   }
 };
-
 ```
 
 ---
 
 ### Key Takeaways
 
-1. **Async `refine()**`: Return a Promise resolving to `boolean` inside Zod's `.refine()`.
+1. **Async `refine()**`: Return a Promise resolving to `boolean`inside Zod's`.refine()`.
 2. **Debouncing is Crucial**: Never run un-debounced async API queries directly inside `mode: "onChange"` without a debounce wrapper or `mode: "onBlur"`.
 3. **`formState.isValidating`**: Use this built-in React Hook Form flag to render spinners while background requests complete.
-  
-  Creating a reusable `FormField` wrapper in React Hook Form (RHF) works best by leveraging **React Context** (via `useFormContext` or RHF's `<Controller/>`) combined with `React.cloneElement` or render props.
+
+Creating a reusable `FormField` wrapper in React Hook Form (RHF) works best by leveraging **React Context** (via `useFormContext` or RHF's `<Controller/>`) combined with `React.cloneElement` or render props.
 
 This pattern decouples your form layout (labels, helper text, loading spinners, error messages) from your custom input controls (text inputs, multi-select dropdowns, time pickers, checkboxes).
 
@@ -3482,10 +3557,10 @@ This pattern decouples your form layout (labels, helper text, loading spinners, 
 
 This component automatically reads validation errors, touched state, and `isValidating` status from the parent form context and injects layout elements around any child input.
 
-```jsx
-import React from 'react';
-import { useFormContext, Controller } from 'react-hook-form';
-import { Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
+```js
+import React from "react";
+import { useFormContext, Controller } from "react-hook-form";
+import { Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 
 export function FormField({
   name,
@@ -3493,7 +3568,7 @@ export function FormField({
   description,
   required = false,
   children,
-  className = '',
+  className = "",
 }) {
   const {
     control,
@@ -3509,7 +3584,10 @@ export function FormField({
       {/* --- LABEL --- */}
       {label && (
         <div className="flex justify-between items-center">
-          <label htmlFor={name} className="block text-sm font-medium text-gray-700">
+          <label
+            htmlFor={name}
+            className="block text-sm font-medium text-gray-700"
+          >
             {label}
             {required && <span className="text-red-500 ml-1">*</span>}
           </label>
@@ -3517,9 +3595,7 @@ export function FormField({
       )}
 
       {/* --- DESCRIPTION / HELP TEXT --- */}
-      {description && (
-        <p className="text-xs text-gray-500">{description}</p>
-      )}
+      {description && <p className="text-xs text-gray-500">{description}</p>}
 
       {/* --- FIELD INPUT CONTAINER WITH STATUS ICON OVERLAY --- */}
       <div className="relative">
@@ -3533,8 +3609,8 @@ export function FormField({
                 ...field,
                 id: name,
                 hasError,
-                className: `${children.props.className || ''} ${
-                  hasError ? 'border-red-500 ring-1 ring-red-500' : ''
+                className: `${children.props.className || ""} ${
+                  hasError ? "border-red-500 ring-1 ring-red-500" : ""
                 }`,
               });
             }
@@ -3565,7 +3641,6 @@ export function FormField({
     </div>
   );
 }
-
 ```
 
 ---
@@ -3574,47 +3649,52 @@ export function FormField({
 
 To use `FormField` anywhere in your application tree without manually drilling the `control` object, wrap your form with RHF's `<FormProvider/>`.
 
-```jsx
-import React from 'react';
-import { useForm, FormProvider } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+```js
+import React from "react";
+import { useForm, FormProvider } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 
-import { FormField } from './FormField';
-import CustomTimeInput from './CustomTimeInput';
-import PillMultiSelectDropdown from './PillMultiSelectDropdown';
+import { FormField } from "./FormField";
+import CustomTimeInput from "./CustomTimeInput";
+import PillMultiSelectDropdown from "./PillMultiSelectDropdown";
 
 // 1. Zod Validation Schema
 const schema = z.object({
-  username: z.string().min(3, 'Username must be at least 3 characters'),
-  meetingTime: z.string().min(1, 'Meeting time is required'),
-  frameworks: z.array(z.string()).min(1, 'Select at least 1 framework'),
+  username: z.string().min(3, "Username must be at least 3 characters"),
+  meetingTime: z.string().min(1, "Meeting time is required"),
+  frameworks: z.array(z.string()).min(1, "Select at least 1 framework"),
 });
 
 const FRAMEWORKS = [
-  { value: 'react', label: 'React.js' },
-  { value: 'vue', label: 'Vue.js' },
-  { value: 'next', label: 'Next.js' },
+  { value: "react", label: "React.js" },
+  { value: "vue", label: "Vue.js" },
+  { value: "next", label: "Next.js" },
 ];
 
 export default function MyForm() {
   const methods = useForm({
     resolver: zodResolver(schema),
     defaultValues: {
-      username: '',
-      meetingTime: '09:00 AM',
+      username: "",
+      meetingTime: "09:00 AM",
       frameworks: [],
     },
-    mode: 'onBlur',
+    mode: "onBlur",
   });
 
-  const onSubmit = (data) => console.log('Submitted Form Data:', data);
+  const onSubmit = (data) => console.log("Submitted Form Data:", data);
 
   return (
     // 2. Wrap form with FormProvider
     <FormProvider {...methods}>
-      <form onSubmit={methods.handleSubmit(onSubmit)} className="max-w-md mx-auto p-6 bg-white shadow-md rounded-xl space-y-5">
-        <h2 className="text-xl font-bold text-gray-800 border-b pb-3">Project Setup</h2>
+      <form
+        onSubmit={methods.handleSubmit(onSubmit)}
+        className="max-w-md mx-auto p-6 bg-white shadow-md rounded-xl space-y-5"
+      >
+        <h2 className="text-xl font-bold text-gray-800 border-b pb-3">
+          Project Setup
+        </h2>
 
         {/* Standard Text Input */}
         <FormField
@@ -3631,11 +3711,7 @@ export default function MyForm() {
         </FormField>
 
         {/* Custom Time Picker Component */}
-        <FormField
-          name="meetingTime"
-          label="Standup Time"
-          required
-        >
+        <FormField name="meetingTime" label="Standup Time" required>
           <CustomTimeInput />
         </FormField>
 
@@ -3660,7 +3736,6 @@ export default function MyForm() {
     </FormProvider>
   );
 }
-
 ```
 
 ---
@@ -3684,24 +3759,19 @@ By attaching validation at the object level, Zod gets access to all sibling fiel
 Define your individual field rules inside `z.object()`, then append `.refine()` to evaluate both fields together.
 
 ```typescript
-import { z } from 'zod';
+import { z } from "zod";
 
 export const passwordSchema = z
   .object({
-    password: z
-      .string()
-      .min(8, 'Password must be at least 8 characters long'),
-    confirmPassword: z
-      .string()
-      .min(1, 'Please confirm your password'),
+    password: z.string().min(8, "Password must be at least 8 characters long"),
+    confirmPassword: z.string().min(1, "Please confirm your password"),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword'], // Targets the error message directly to the confirmPassword field
+    message: "Passwords do not match",
+    path: ["confirmPassword"], // Targets the error message directly to the confirmPassword field
   });
 
 export type PasswordFormValues = z.infer<typeof passwordSchema>;
-
 ```
 
 #### Why `path: ['confirmPassword']` is Critical
@@ -3715,13 +3785,13 @@ Without specifying `path`, Zod assigns the validation error to the root object (
 If you need to validate multiple interdependent conditions (e.g., matching passwords **and** checking that an `endDate` is after a `startDate`), use **`.superRefine()`** to add multiple custom errors in a single pass:
 
 ```typescript
-import { z } from 'zod';
+import { z } from "zod";
 
 export const bookingSchema = z
   .object({
-    startDate: z.string().min(1, 'Start date is required'),
-    endDate: z.string().min(1, 'End date is required'),
-    password: z.string().min(8, 'Password must be at least 8 characters'),
+    startDate: z.string().min(1, "Start date is required"),
+    endDate: z.string().min(1, "End date is required"),
+    password: z.string().min(8, "Password must be at least 8 characters"),
     confirmPassword: z.string(),
   })
   .superRefine((data, ctx) => {
@@ -3729,8 +3799,8 @@ export const bookingSchema = z
     if (data.password !== data.confirmPassword) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Passwords do not match',
-        path: ['confirmPassword'],
+        message: "Passwords do not match",
+        path: ["confirmPassword"],
       });
     }
 
@@ -3742,13 +3812,12 @@ export const bookingSchema = z
       if (end <= start) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: 'End date must be after start date',
-          path: ['endDate'],
+          message: "End date must be after start date",
+          path: ["endDate"],
         });
       }
     }
   });
-
 ```
 
 ---
@@ -3757,11 +3826,11 @@ export const bookingSchema = z
 
 Connect the schema to React Hook Form using `zodResolver`. Setting `mode: "onChange"` or `mode: "onBlur"` automatically re-evaluates cross-field rules as users type or tab out.
 
-```jsx
-import React from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { passwordSchema } from './schema';
+```js
+import React from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { passwordSchema } from "./schema";
 
 export default function PasswordResetForm() {
   const {
@@ -3770,11 +3839,11 @@ export default function PasswordResetForm() {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(passwordSchema),
-    mode: 'onChange', // Live validation on keystrokes
+    mode: "onChange", // Live validation on keystrokes
   });
 
   const onSubmit = (data) => {
-    console.log('Valid Form Data:', data);
+    console.log("Valid Form Data:", data);
   };
 
   return (
@@ -3782,7 +3851,9 @@ export default function PasswordResetForm() {
       onSubmit={handleSubmit(onSubmit)}
       className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md space-y-4"
     >
-      <h2 className="text-xl font-bold text-gray-800 border-b pb-3">Reset Password</h2>
+      <h2 className="text-xl font-bold text-gray-800 border-b pb-3">
+        Reset Password
+      </h2>
 
       {/* Password Field */}
       <div>
@@ -3790,12 +3861,12 @@ export default function PasswordResetForm() {
           New Password
         </label>
         <input
-          {...register('password')}
+          {...register("password")}
           type="password"
           className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
             errors.password
-              ? 'border-red-500 ring-1 ring-red-500'
-              : 'border-gray-300 focus:ring-indigo-500'
+              ? "border-red-500 ring-1 ring-red-500"
+              : "border-gray-300 focus:ring-indigo-500"
           }`}
         />
         {errors.password && (
@@ -3811,12 +3882,12 @@ export default function PasswordResetForm() {
           Confirm New Password
         </label>
         <input
-          {...register('confirmPassword')}
+          {...register("confirmPassword")}
           type="password"
           className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
             errors.confirmPassword
-              ? 'border-red-500 ring-1 ring-red-500'
-              : 'border-gray-300 focus:ring-indigo-500'
+              ? "border-red-500 ring-1 ring-red-500"
+              : "border-gray-300 focus:ring-indigo-500"
           }`}
         />
         {errors.confirmPassword && (
@@ -3836,7 +3907,6 @@ export default function PasswordResetForm() {
     </form>
   );
 }
-
 ```
 
 ---
@@ -3847,19 +3917,18 @@ If a user types matching passwords, but then goes back to change the **first pas
 
 To ensure `confirmPassword` re-evaluates immediately when `password` changes, use RHF's `trigger` helper in an `onChange` handler:
 
-```jsx
+```js
 const { register, trigger } = useForm({
   resolver: zodResolver(passwordSchema),
 });
 
 <input
-  {...register('password')}
+  {...register("password")}
   onChange={(e) => {
-    register('password').onChange(e);
-    trigger('confirmPassword'); // Re-runs confirmPassword check instantly
+    register("password").onChange(e);
+    trigger("confirmPassword"); // Re-runs confirmPassword check instantly
   }}
-/>
-
+/>;
 ```
 
 How do I build dynamic forms with add/remove row capability using React Hook Form's useFieldArray?
@@ -3876,23 +3945,22 @@ Define an array of objects inside your Zod schema using `z.array()`:
 
 ```typescript
 // schema.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 export const teamSchema = z.object({
-  teamName: z.string().min(2, 'Team name is required'),
+  teamName: z.string().min(2, "Team name is required"),
   members: z
     .array(
       z.object({
-        name: z.string().min(1, 'Name is required'),
-        email: z.string().email('Invalid email address'),
-        role: z.string().min(1, 'Role is required'),
-      })
+        name: z.string().min(1, "Name is required"),
+        email: z.string().email("Invalid email address"),
+        role: z.string().min(1, "Role is required"),
+      }),
     )
-    .min(1, 'At least one team member is required'),
+    .min(1, "At least one team member is required"),
 });
 
 export type TeamFormValues = z.infer<typeof teamSchema>;
-
 ```
 
 ---
@@ -3901,12 +3969,12 @@ export type TeamFormValues = z.infer<typeof teamSchema>;
 
 Here is the complete component demonstrating `append`, `remove`, and dynamic row rendering:
 
-```jsx
-import React from 'react';
-import { useForm, useFieldArray, Controller } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Plus, Trash2, UserPlus } from 'lucide-react';
-import { teamSchema } from './schema';
+```js
+import React from "react";
+import { useForm, useFieldArray, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Plus, Trash2, UserPlus } from "lucide-react";
+import { teamSchema } from "./schema";
 
 export default function DynamicTeamForm() {
   const {
@@ -3917,9 +3985,13 @@ export default function DynamicTeamForm() {
   } = useForm({
     resolver: zodResolver(teamSchema),
     defaultValues: {
-      teamName: 'Frontend Core',
+      teamName: "Frontend Core",
       members: [
-        { name: 'Alex Johnson', email: 'alex@company.com', role: 'Lead Developer' },
+        {
+          name: "Alex Johnson",
+          email: "alex@company.com",
+          role: "Lead Developer",
+        },
       ],
     },
   });
@@ -3927,11 +3999,11 @@ export default function DynamicTeamForm() {
   // --- USE FIELD ARRAY HOOK ---
   const { fields, append, remove } = useFieldArray({
     control,
-    name: 'members', // Must match the key in your schema & defaultValues
+    name: "members", // Must match the key in your schema & defaultValues
   });
 
   const onSubmit = (data) => {
-    console.log('Submitted Team Data:', data);
+    console.log("Submitted Team Data:", data);
     alert(`Successfully saved team with ${data.members.length} members!`);
   };
 
@@ -3942,7 +4014,9 @@ export default function DynamicTeamForm() {
     >
       <div className="border-b pb-4">
         <h2 className="text-xl font-bold text-gray-800">Team Roster Setup</h2>
-        <p className="text-sm text-gray-500">Add or remove team members dynamically.</p>
+        <p className="text-sm text-gray-500">
+          Add or remove team members dynamically.
+        </p>
       </div>
 
       {/* Team Name Input */}
@@ -3951,13 +4025,13 @@ export default function DynamicTeamForm() {
           Team Name <span className="text-red-500">*</span>
         </label>
         <input
-          {...register('teamName')}
+          {...register("teamName")}
           type="text"
           placeholder="e.g. Design Systems"
           className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
             errors.teamName
-              ? 'border-red-500 ring-1 ring-red-500'
-              : 'border-gray-300 focus:ring-indigo-500'
+              ? "border-red-500 ring-1 ring-red-500"
+              : "border-gray-300 focus:ring-indigo-500"
           }`}
         />
         {errors.teamName && (
@@ -3975,7 +4049,7 @@ export default function DynamicTeamForm() {
           {/* ADD ROW BUTTON */}
           <button
             type="button"
-            onClick={() => append({ name: '', email: '', role: 'Developer' })}
+            onClick={() => append({ name: "", email: "", role: "Developer" })}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition"
           >
             <UserPlus className="w-3.5 h-3.5" />
@@ -4008,12 +4082,14 @@ export default function DynamicTeamForm() {
                     placeholder="Full Name"
                     className={`w-full px-3 py-2 bg-white border rounded-lg text-sm focus:outline-none focus:ring-2 ${
                       memberErrors?.name
-                        ? 'border-red-500 ring-1 ring-red-500'
-                        : 'border-gray-300 focus:ring-indigo-500'
+                        ? "border-red-500 ring-1 ring-red-500"
+                        : "border-gray-300 focus:ring-indigo-500"
                     }`}
                   />
                   {memberErrors?.name && (
-                    <p className="mt-1 text-xs text-red-600">{memberErrors.name.message}</p>
+                    <p className="mt-1 text-xs text-red-600">
+                      {memberErrors.name.message}
+                    </p>
                   )}
                 </div>
 
@@ -4025,12 +4101,14 @@ export default function DynamicTeamForm() {
                     placeholder="email@company.com"
                     className={`w-full px-3 py-2 bg-white border rounded-lg text-sm focus:outline-none focus:ring-2 ${
                       memberErrors?.email
-                        ? 'border-red-500 ring-1 ring-red-500'
-                        : 'border-gray-300 focus:ring-indigo-500'
+                        ? "border-red-500 ring-1 ring-red-500"
+                        : "border-gray-300 focus:ring-indigo-500"
                     }`}
                   />
                   {memberErrors?.email && (
-                    <p className="mt-1 text-xs text-red-600">{memberErrors.email.message}</p>
+                    <p className="mt-1 text-xs text-red-600">
+                      {memberErrors.email.message}
+                    </p>
                   )}
                 </div>
 
@@ -4070,13 +4148,12 @@ export default function DynamicTeamForm() {
           disabled={isSubmitting}
           className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-lg transition"
         >
-          {isSubmitting ? 'Saving...' : 'Save Roster'}
+          {isSubmitting ? "Saving..." : "Save Roster"}
         </button>
       </div>
     </form>
   );
 }
-
 ```
 
 ---
@@ -4087,12 +4164,12 @@ export default function DynamicTeamForm() {
 2. **Template Literals for Field Registration**: Register dynamic inputs using the `members.${index}.fieldName` path syntax.
 3. **Available Array Methods**:
 
-* `append(obj)`: Adds item(s) to the end of the array.
-* `prepend(obj)`: Adds item(s) to the beginning of the array.
-* `insert(index, obj)`: Inserts an item at a specific position.
-* `remove(index)`: Removes an item at a specific index (or pass an array of indices `remove([0, 2])`).
-* `swap(indexA, indexB)`: Swaps positions of two rows (great for reordering).
-* `move(from, to)`: Moves a row to a new index.
+- `append(obj)`: Adds item(s) to the end of the array.
+- `prepend(obj)`: Adds item(s) to the beginning of the array.
+- `insert(index, obj)`: Inserts an item at a specific position.
+- `remove(index)`: Removes an item at a specific index (or pass an array of indices `remove([0, 2])`).
+- `swap(indexA, indexB)`: Swaps positions of two rows (great for reordering).
+- `move(from, to)`: Moves a row to a new index.
 
 How do I structure a multi-step form wizard where each step validates against a distinct Zod sub-schema?
 
@@ -4120,18 +4197,18 @@ Navigation: Step N ──( trigger(['fieldA', 'fieldB']) )──> Pass? ──> 
 
 ```typescript
 // schemas.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 // Step 1: Personal Info
 export const stepOneSchema = z.object({
-  fullName: z.string().min(2, 'Full name is required'),
-  email: z.string().email('Invalid email address'),
+  fullName: z.string().min(2, "Full name is required"),
+  email: z.string().email("Invalid email address"),
 });
 
 // Step 2: Account Preferences
 export const stepTwoSchema = z.object({
-  plan: z.enum(['free', 'pro', 'enterprise'], {
-    errorMap: () => ({ message: 'Please select a plan' }),
+  plan: z.enum(["free", "pro", "enterprise"], {
+    errorMap: () => ({ message: "Please select a plan" }),
   }),
   notifications: z.boolean().default(true),
 });
@@ -4140,8 +4217,8 @@ export const stepTwoSchema = z.object({
 export const stepThreeSchema = z.object({
   cardNumber: z
     .string()
-    .regex(/^\d{16}$/, 'Card number must be exactly 16 digits'),
-  billingZip: z.string().min(5, 'ZIP code must be at least 5 digits'),
+    .regex(/^\d{16}$/, "Card number must be exactly 16 digits"),
+  billingZip: z.string().min(5, "ZIP code must be at least 5 digits"),
 });
 
 // Combine all steps into a single master schema
@@ -4153,11 +4230,10 @@ export type MasterFormValues = z.infer<typeof masterFormSchema>;
 
 // Helper to get fields to validate per step
 export const STEP_FIELDS: Record<number, Array<keyof MasterFormValues>> = {
-  1: ['fullName', 'email'],
-  2: ['plan', 'notifications'],
-  3: ['cardNumber', 'billingZip'],
+  1: ["fullName", "email"],
+  2: ["plan", "notifications"],
+  3: ["cardNumber", "billingZip"],
 };
-
 ```
 
 ---
@@ -4166,15 +4242,12 @@ export const STEP_FIELDS: Record<number, Array<keyof MasterFormValues>> = {
 
 By mounting a single `useForm` instance with the `masterFormSchema`, you retain all form values in memory as the user moves back and forth through steps.
 
-```jsx
-import React, { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Check, ChevronRight, ChevronLeft } from 'lucide-react';
-import {
-  masterFormSchema,
-  STEP_FIELDS,
-} from './schemas';
+```js
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Check, ChevronRight, ChevronLeft } from "lucide-react";
+import { masterFormSchema, STEP_FIELDS } from "./schemas";
 
 const TOTAL_STEPS = 3;
 
@@ -4190,14 +4263,14 @@ export default function MultiStepWizard() {
   } = useForm({
     resolver: zodResolver(masterFormSchema),
     defaultValues: {
-      fullName: '',
-      email: '',
-      plan: 'pro',
+      fullName: "",
+      email: "",
+      plan: "pro",
       notifications: true,
-      cardNumber: '',
-      billingZip: '',
+      cardNumber: "",
+      billingZip: "",
     },
-    mode: 'onBlur',
+    mode: "onBlur",
   });
 
   // STEP VALIDATION: Only validate current step's fields before advancing
@@ -4218,13 +4291,12 @@ export default function MultiStepWizard() {
 
   // Final submission handler
   const onSubmit = (data) => {
-    console.log('Complete Valid Form Submission:', data);
-    alert('Form submitted successfully!');
+    console.log("Complete Valid Form Submission:", data);
+    alert("Form submitted successfully!");
   };
 
   return (
     <div className="max-w-xl mx-auto p-6 bg-white rounded-xl shadow-md space-y-6">
-      
       {/* STEPPER HEADER */}
       <div className="flex justify-between items-center relative">
         <div className="absolute top-1/2 left-0 w-full h-0.5 bg-gray-200 -z-0 -translate-y-1/2" />
@@ -4238,14 +4310,17 @@ export default function MultiStepWizard() {
           const isCurrent = step === currentStep;
 
           return (
-            <div key={step} className="relative z-10 flex flex-col items-center">
+            <div
+              key={step}
+              className="relative z-10 flex flex-col items-center"
+            >
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold text-xs transition-colors ${
                   isDone
-                    ? 'bg-indigo-600 text-white'
+                    ? "bg-indigo-600 text-white"
                     : isCurrent
-                    ? 'bg-white border-2 border-indigo-600 text-indigo-600 ring-4 ring-indigo-50'
-                    : 'bg-gray-100 border border-gray-300 text-gray-400'
+                      ? "bg-white border-2 border-indigo-600 text-indigo-600 ring-4 ring-indigo-50"
+                      : "bg-gray-100 border border-gray-300 text-gray-400"
                 }`}
               >
                 {isDone ? <Check className="w-4 h-4" /> : step}
@@ -4256,26 +4331,31 @@ export default function MultiStepWizard() {
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 pt-2">
-        
         {/* STEP 1: PERSONAL INFO */}
         {currentStep === 1 && (
           <div className="space-y-4 animate-in fade-in duration-150">
-            <h3 className="text-lg font-bold text-gray-800">1. Personal Information</h3>
+            <h3 className="text-lg font-bold text-gray-800">
+              1. Personal Information
+            </h3>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Full Name <span className="text-red-500">*</span>
               </label>
               <input
-                {...register('fullName')}
+                {...register("fullName")}
                 type="text"
                 placeholder="Jane Doe"
                 className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
-                  errors.fullName ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-300 focus:ring-indigo-500'
+                  errors.fullName
+                    ? "border-red-500 ring-1 ring-red-500"
+                    : "border-gray-300 focus:ring-indigo-500"
                 }`}
               />
               {errors.fullName && (
-                <p className="mt-1 text-xs text-red-600 font-medium">{errors.fullName.message}</p>
+                <p className="mt-1 text-xs text-red-600 font-medium">
+                  {errors.fullName.message}
+                </p>
               )}
             </div>
 
@@ -4284,15 +4364,19 @@ export default function MultiStepWizard() {
                 Email Address <span className="text-red-500">*</span>
               </label>
               <input
-                {...register('email')}
+                {...register("email")}
                 type="email"
                 placeholder="jane@company.com"
                 className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
-                  errors.email ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-300 focus:ring-indigo-500'
+                  errors.email
+                    ? "border-red-500 ring-1 ring-red-500"
+                    : "border-gray-300 focus:ring-indigo-500"
                 }`}
               />
               {errors.email && (
-                <p className="mt-1 text-xs text-red-600 font-medium">{errors.email.message}</p>
+                <p className="mt-1 text-xs text-red-600 font-medium">
+                  {errors.email.message}
+                </p>
               )}
             </div>
           </div>
@@ -4308,7 +4392,7 @@ export default function MultiStepWizard() {
                 Subscription Plan
               </label>
               <select
-                {...register('plan')}
+                {...register("plan")}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               >
                 <option value="free">Free Tier</option>
@@ -4319,7 +4403,7 @@ export default function MultiStepWizard() {
 
             <div className="flex items-center gap-2 pt-2">
               <input
-                {...register('notifications')}
+                {...register("notifications")}
                 type="checkbox"
                 id="notifications"
                 className="w-4 h-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500"
@@ -4334,23 +4418,29 @@ export default function MultiStepWizard() {
         {/* STEP 3: PAYMENT */}
         {currentStep === 3 && (
           <div className="space-y-4 animate-in fade-in duration-150">
-            <h3 className="text-lg font-bold text-gray-800">3. Payment Details</h3>
+            <h3 className="text-lg font-bold text-gray-800">
+              3. Payment Details
+            </h3>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Card Number (16 digits) <span className="text-red-500">*</span>
               </label>
               <input
-                {...register('cardNumber')}
+                {...register("cardNumber")}
                 type="text"
                 maxLength={16}
                 placeholder="4000123456789010"
                 className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
-                  errors.cardNumber ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-300 focus:ring-indigo-500'
+                  errors.cardNumber
+                    ? "border-red-500 ring-1 ring-red-500"
+                    : "border-gray-300 focus:ring-indigo-500"
                 }`}
               />
               {errors.cardNumber && (
-                <p className="mt-1 text-xs text-red-600 font-medium">{errors.cardNumber.message}</p>
+                <p className="mt-1 text-xs text-red-600 font-medium">
+                  {errors.cardNumber.message}
+                </p>
               )}
             </div>
 
@@ -4359,15 +4449,19 @@ export default function MultiStepWizard() {
                 Billing ZIP Code <span className="text-red-500">*</span>
               </label>
               <input
-                {...register('billingZip')}
+                {...register("billingZip")}
                 type="text"
                 placeholder="90210"
                 className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
-                  errors.billingZip ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-300 focus:ring-indigo-500'
+                  errors.billingZip
+                    ? "border-red-500 ring-1 ring-red-500"
+                    : "border-gray-300 focus:ring-indigo-500"
                 }`}
               />
               {errors.billingZip && (
-                <p className="mt-1 text-xs text-red-600 font-medium">{errors.billingZip.message}</p>
+                <p className="mt-1 text-xs text-red-600 font-medium">
+                  {errors.billingZip.message}
+                </p>
               )}
             </div>
           </div>
@@ -4400,7 +4494,7 @@ export default function MultiStepWizard() {
               disabled={isSubmitting}
               className="px-5 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 transition"
             >
-              {isSubmitting ? 'Submitting...' : 'Complete Order'}
+              {isSubmitting ? "Submitting..." : "Complete Order"}
             </button>
           )}
         </div>
@@ -4408,7 +4502,6 @@ export default function MultiStepWizard() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -4423,10 +4516,9 @@ const schemas = [stepOneSchema, stepTwoSchema, stepThreeSchema];
 const { register, handleSubmit } = useForm({
   resolver: zodResolver(schemas[currentStep - 1]),
 });
-
 ```
 
-*(Note: The `trigger()` method approach shown in the full code above is generally preferred because it keeps all values in a single form state without needing to merge state across step unmounts.)*
+_(Note: The `trigger()` method approach shown in the full code above is generally preferred because it keeps all values in a single form state without needing to merge state across step unmounts.)_
 
 How do I make this multi-step form wizard persist its draft progress in browser LocalStorage so users don't lose data on page refresh?
 
@@ -4442,8 +4534,8 @@ Persisting draft progress in a React Hook Form multi-step wizard requires two ma
 Here is a lightweight custom hook that wraps React Hook Form's `watch()` and `reset()` to synchronize both your form inputs and active step with `localStorage`:
 
 ```typescript
-import { useEffect } from 'react';
-import { UseFormReturn, FieldValues } from 'react-hook-form';
+import { useEffect } from "react";
+import { UseFormReturn, FieldValues } from "react-hook-form";
 
 interface PersistOptions<T extends FieldValues> {
   storageKey: string;
@@ -4474,7 +4566,10 @@ export function usePersistedMultiStepForm<T extends FieldValues>({
         if (step) setCurrentStep(step); // Restore active step
       }
     } catch (error) {
-      console.error(`Error loading draft from localStorage key "${storageKey}":`, error);
+      console.error(
+        `Error loading draft from localStorage key "${storageKey}":`,
+        error,
+      );
     }
   }, [storageKey, reset, setCurrentStep]);
 
@@ -4488,7 +4583,10 @@ export function usePersistedMultiStepForm<T extends FieldValues>({
         };
         localStorage.setItem(storageKey, JSON.stringify(draft));
       } catch (error) {
-        console.error(`Error saving draft to localStorage key "${storageKey}":`, error);
+        console.error(
+          `Error saving draft to localStorage key "${storageKey}":`,
+          error,
+        );
       }
     });
 
@@ -4502,13 +4600,15 @@ export function usePersistedMultiStepForm<T extends FieldValues>({
       reset(defaultValues);
       setCurrentStep(defaultStep);
     } catch (error) {
-      console.error(`Error clearing draft from localStorage key "${storageKey}":`, error);
+      console.error(
+        `Error clearing draft from localStorage key "${storageKey}":`,
+        error,
+      );
     }
   };
 
   return { clearDraft };
 }
-
 ```
 
 ---
@@ -4517,21 +4617,21 @@ export function usePersistedMultiStepForm<T extends FieldValues>({
 
 Pass your `useForm` methods, current step state, and storage key into the custom hook:
 
-```jsx
-import React, { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { masterFormSchema, STEP_FIELDS } from './schemas';
-import { usePersistedMultiStepForm } from './usePersistedMultiStepForm';
+```js
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { masterFormSchema, STEP_FIELDS } from "./schemas";
+import { usePersistedMultiStepForm } from "./usePersistedMultiStepForm";
 
-const STORAGE_KEY = 'wizard_draft_progress_v1';
+const STORAGE_KEY = "wizard_draft_progress_v1";
 const DEFAULT_VALUES = {
-  fullName: '',
-  email: '',
-  plan: 'pro',
+  fullName: "",
+  email: "",
+  plan: "pro",
   notifications: true,
-  cardNumber: '',
-  billingZip: '',
+  cardNumber: "",
+  billingZip: "",
 };
 
 export default function PersistedMultiStepWizard() {
@@ -4540,10 +4640,15 @@ export default function PersistedMultiStepWizard() {
   const form = useForm({
     resolver: zodResolver(masterFormSchema),
     defaultValues: DEFAULT_VALUES,
-    mode: 'onBlur',
+    mode: "onBlur",
   });
 
-  const { register, handleSubmit, trigger, formState: { errors, isSubmitting } } = form;
+  const {
+    register,
+    handleSubmit,
+    trigger,
+    formState: { errors, isSubmitting },
+  } = form;
 
   // --- ACTIVATE DRAFT PERSISTENCE ---
   const { clearDraft } = usePersistedMultiStepForm({
@@ -4571,14 +4676,14 @@ export default function PersistedMultiStepWizard() {
 
   // On successful final submission, clear draft from browser
   const onSubmit = async (data) => {
-    console.log('Final Submission:', data);
-    
+    console.log("Final Submission:", data);
+
     // Simulate API submission call
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    
+
     // Clear storage and reset wizard state
     clearDraft();
-    alert('Order submitted successfully! Draft cleared.');
+    alert("Order submitted successfully! Draft cleared.");
   };
 
   return (
@@ -4601,18 +4706,22 @@ export default function PersistedMultiStepWizard() {
           <div className="space-y-4">
             <h3 className="font-bold text-gray-800">1. Personal Info</h3>
             <input
-              {...register('fullName')}
+              {...register("fullName")}
               placeholder="Full Name"
               className="w-full px-3 py-2 border rounded-lg text-sm"
             />
-            {errors.fullName && <p className="text-xs text-red-600">{errors.fullName.message}</p>}
-            
+            {errors.fullName && (
+              <p className="text-xs text-red-600">{errors.fullName.message}</p>
+            )}
+
             <input
-              {...register('email')}
+              {...register("email")}
               placeholder="Email Address"
               className="w-full px-3 py-2 border rounded-lg text-sm"
             />
-            {errors.email && <p className="text-xs text-red-600">{errors.email.message}</p>}
+            {errors.email && (
+              <p className="text-xs text-red-600">{errors.email.message}</p>
+            )}
           </div>
         )}
 
@@ -4643,7 +4752,7 @@ export default function PersistedMultiStepWizard() {
               disabled={isSubmitting}
               className="px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700"
             >
-              {isSubmitting ? 'Submitting...' : 'Complete Order'}
+              {isSubmitting ? "Submitting..." : "Complete Order"}
             </button>
           )}
         </div>
@@ -4651,7 +4760,6 @@ export default function PersistedMultiStepWizard() {
     </div>
   );
 }
-
 ```
 
 ---
@@ -4675,8 +4783,8 @@ When Tab A makes a change to `localStorage`, Tab B receives a `storage` event co
 This updated hook handles both **saving/clearing draft data** and **real-time cross-tab synchronization**.
 
 ```typescript
-import { useEffect, useRef } from 'react';
-import { UseFormReturn, FieldValues } from 'react-hook-form';
+import { useEffect, useRef } from "react";
+import { UseFormReturn, FieldValues } from "react-hook-form";
 
 interface SyncedWizardOptions<T extends FieldValues> {
   storageKey: string;
@@ -4696,7 +4804,7 @@ export function useSyncedMultiStepForm<T extends FieldValues>({
   defaultStep = 1,
 }: SyncedWizardOptions<T>) {
   const { watch, reset } = form;
-  
+
   // Ref flag to prevent local changes from creating recursive loop updates
   const isUpdatingFromExternalTab = useRef(false);
 
@@ -4710,7 +4818,10 @@ export function useSyncedMultiStepForm<T extends FieldValues>({
         if (step) setCurrentStep(step);
       }
     } catch (error) {
-      console.error(`[useSyncedMultiStepForm] Error parsing initial draft:`, error);
+      console.error(
+        `[useSyncedMultiStepForm] Error parsing initial draft:`,
+        error,
+      );
     }
   }, [storageKey, reset, setCurrentStep]);
 
@@ -4741,7 +4852,10 @@ export function useSyncedMultiStepForm<T extends FieldValues>({
   useEffect(() => {
     const handleStorageEvent = (event: StorageEvent) => {
       // Only process events targeting our specific storage key from localStorage
-      if (event.key !== storageKey || event.storageArea !== window.localStorage) {
+      if (
+        event.key !== storageKey ||
+        event.storageArea !== window.localStorage
+      ) {
         return;
       }
 
@@ -4760,16 +4874,26 @@ export function useSyncedMultiStepForm<T extends FieldValues>({
           if (step && step !== currentStep) setCurrentStep(step);
         }
       } catch (error) {
-        console.error(`[useSyncedMultiStepForm] Error parsing cross-tab update:`, error);
+        console.error(
+          `[useSyncedMultiStepForm] Error parsing cross-tab update:`,
+          error,
+        );
       }
     };
 
-    window.addEventListener('storage', handleStorageEvent);
+    window.addEventListener("storage", handleStorageEvent);
 
     return () => {
-      window.removeEventListener('storage', handleStorageEvent);
+      window.removeEventListener("storage", handleStorageEvent);
     };
-  }, [storageKey, reset, setCurrentStep, currentStep, defaultValues, defaultStep]);
+  }, [
+    storageKey,
+    reset,
+    setCurrentStep,
+    currentStep,
+    defaultValues,
+    defaultStep,
+  ]);
 
   // 4. CLEAR DRAFT UTILITY (For final form submission)
   const clearDraft = () => {
@@ -4784,7 +4908,6 @@ export function useSyncedMultiStepForm<T extends FieldValues>({
 
   return { clearDraft };
 }
-
 ```
 
 ---
@@ -4793,21 +4916,21 @@ export function useSyncedMultiStepForm<T extends FieldValues>({
 
 Simply wire the hook inside your multi-step wizard component:
 
-```jsx
-import React, { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { masterFormSchema, STEP_FIELDS } from './schemas';
-import { useSyncedMultiStepForm } from './useSyncedMultiStepForm';
+```js
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { masterFormSchema, STEP_FIELDS } from "./schemas";
+import { useSyncedMultiStepForm } from "./useSyncedMultiStepForm";
 
-const STORAGE_KEY = 'synced_wizard_draft_v1';
+const STORAGE_KEY = "synced_wizard_draft_v1";
 const DEFAULT_VALUES = {
-  fullName: '',
-  email: '',
-  plan: 'pro',
+  fullName: "",
+  email: "",
+  plan: "pro",
   notifications: true,
-  cardNumber: '',
-  billingZip: '',
+  cardNumber: "",
+  billingZip: "",
 };
 
 export default function MultiTabSyncedWizard() {
@@ -4816,10 +4939,15 @@ export default function MultiTabSyncedWizard() {
   const form = useForm({
     resolver: zodResolver(masterFormSchema),
     defaultValues: DEFAULT_VALUES,
-    mode: 'onChange',
+    mode: "onChange",
   });
 
-  const { register, handleSubmit, trigger, formState: { errors, isSubmitting } } = form;
+  const {
+    register,
+    handleSubmit,
+    trigger,
+    formState: { errors, isSubmitting },
+  } = form;
 
   // Activate cross-tab multi-step synchronization
   const { clearDraft } = useSyncedMultiStepForm({
@@ -4846,12 +4974,12 @@ export default function MultiTabSyncedWizard() {
   };
 
   const onSubmit = async (data) => {
-    console.log('Submitted Order:', data);
+    console.log("Submitted Order:", data);
     await new Promise((resolve) => setTimeout(resolve, 800));
-    
+
     // Clears local storage and notifies all open tabs automatically
     clearDraft();
-    alert('Submitted successfully! All open tabs have been reset.');
+    alert("Submitted successfully! All open tabs have been reset.");
   };
 
   return (
@@ -4873,19 +5001,27 @@ export default function MultiTabSyncedWizard() {
             <h3 className="font-bold text-gray-800">1. Personal Details</h3>
             <div>
               <input
-                {...register('fullName')}
+                {...register("fullName")}
                 placeholder="Full Name"
                 className="w-full px-3 py-2 border rounded-lg text-sm"
               />
-              {errors.fullName && <p className="text-xs text-red-600 mt-1">{errors.fullName.message}</p>}
+              {errors.fullName && (
+                <p className="text-xs text-red-600 mt-1">
+                  {errors.fullName.message}
+                </p>
+              )}
             </div>
             <div>
               <input
-                {...register('email')}
+                {...register("email")}
                 placeholder="Email Address"
                 className="w-full px-3 py-2 border rounded-lg text-sm"
               />
-              {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email.message}</p>}
+              {errors.email && (
+                <p className="text-xs text-red-600 mt-1">
+                  {errors.email.message}
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -4916,7 +5052,7 @@ export default function MultiTabSyncedWizard() {
               disabled={isSubmitting}
               className="px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700"
             >
-              {isSubmitting ? 'Submitting...' : 'Complete Order'}
+              {isSubmitting ? "Submitting..." : "Complete Order"}
             </button>
           )}
         </div>
@@ -4924,7 +5060,6 @@ export default function MultiTabSyncedWizard() {
     </div>
   );
 }
-
 ```
 
 ---

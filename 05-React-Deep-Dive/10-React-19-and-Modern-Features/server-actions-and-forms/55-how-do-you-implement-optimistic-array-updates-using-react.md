@@ -1,4 +1,4 @@
-Combining **React 19’s `useOptimistic**` with**React Hook Form’s `useFieldArray**` allows dynamic array modifications (adding, deleting, or updating line items) to render instantly on screen while a Server Action persists the changes asynchronously.
+Combining **React 19’s `useOptimistic**`with**React Hook Form’s`useFieldArray\*\*` allows dynamic array modifications (adding, deleting, or updating line items) to render instantly on screen while a Server Action persists the changes asynchronously.
 
 Because `useFieldArray` maintains internal form state (for uncontrolled inputs and validation) and `useOptimistic` manages visual presentation during pending transitions, the optimal architecture uses:
 
@@ -14,21 +14,21 @@ The Server Action persists the updated array to the database and returns the fin
 
 ```typescript
 // app/actions/line-items.ts
-'use server';
+"use server";
 
-import { z } from 'zod';
+import { z } from "zod";
 
 export const ItemSchema = z.object({
   id: z.string(),
-  name: z.string().min(1, 'Name is required'),
-  amount: z.coerce.number().positive('Amount must be positive'),
+  name: z.string().min(1, "Name is required"),
+  amount: z.coerce.number().positive("Amount must be positive"),
   isOptimistic: z.boolean().optional(),
 });
 
 export type LineItem = z.infer<typeof ItemSchema>;
 
 export async function saveLineItemsAction(
-  items: LineItem[]
+  items: LineItem[],
 ): Promise<{ success: boolean; data: LineItem[]; error?: string }> {
   try {
     // Simulate server latency
@@ -37,7 +37,7 @@ export async function saveLineItemsAction(
     // Strip temporary optimistic flags before DB save
     const sanitizedItems = items.map(({ isOptimistic, ...rest }) => ({
       ...rest,
-      id: rest.id.startsWith('temp-') ? crypto.randomUUID() : rest.id,
+      id: rest.id.startsWith("temp-") ? crypto.randomUUID() : rest.id,
     }));
 
     // Example DB persist: await db.invoiceItems.set(sanitizedItems);
@@ -50,11 +50,10 @@ export async function saveLineItemsAction(
     return {
       success: false,
       data: items,
-      error: err.message || 'Failed to save items',
+      error: err.message || "Failed to save items",
     };
   }
 }
-
 ```
 
 ---
@@ -63,7 +62,7 @@ export async function saveLineItemsAction(
 
 Manage the instant visual feedback with `useOptimistic` and wire row modifications through `startTransition`:
 
-```tsx
+```js
 // app/components/OptimisticItemManager.tsx
 'use client';
 
@@ -254,7 +253,7 @@ export function OptimisticItemManager({ initialItems }: Props) {
 
 ### Core Integration Principles
 
-* **Dual-State Separation:** Render the UI from `optimisticItems` to reflect immediate user interactions, while keeping `serverItems` as the source of truth that only updates when the Server Action succeeds.
-* **Synchronize RHF with `reset()`:** When the Server Action returns the confirmed list from the database, call `reset({ items: res.data })` to re-align React Hook Form's internal registration records without causing field desync.
-* **Temporary Identifier Handling:** Use temporary IDs (`temp-${uuid}`) during optimistic addition. Strip or replace them with genuine database UUIDs on the server before completing the transaction.
-* **Automatic Rollback:** If the Server Action throws an error or fails, `startTransition` finishes and `useOptimistic` automatically rolls back the UI to match `serverItems` without manual rollback logic.
+- **Dual-State Separation:** Render the UI from `optimisticItems` to reflect immediate user interactions, while keeping `serverItems` as the source of truth that only updates when the Server Action succeeds.
+- **Synchronize RHF with `reset()`:** When the Server Action returns the confirmed list from the database, call `reset({ items: res.data })` to re-align React Hook Form's internal registration records without causing field desync.
+- **Temporary Identifier Handling:** Use temporary IDs (`temp-${uuid}`) during optimistic addition. Strip or replace them with genuine database UUIDs on the server before completing the transaction.
+- **Automatic Rollback:** If the Server Action throws an error or fails, `startTransition` finishes and `useOptimistic` automatically rolls back the UI to match `serverItems` without manual rollback logic.

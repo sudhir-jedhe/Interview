@@ -12,12 +12,12 @@ By default, when a parent component re-renders, **all of its child components re
 
 ### When to Use
 
-* The component renders frequently with the exact same props.
-* The component contains a complex visual tree (heavy DOM elements or sub-trees).
+- The component renders frequently with the exact same props.
+- The component contains a complex visual tree (heavy DOM elements or sub-trees).
 
 ### Code Example
 
-```tsx
+```js
 import React, { memo } from 'react';
 
 interface ExpensiveListProps {
@@ -27,7 +27,7 @@ interface ExpensiveListProps {
 // Wrapped in React.memo
 export const ExpensiveList = memo(function ExpensiveList({ items }: ExpensiveListProps) {
   console.log('ExpensiveList rendered');
-  
+
   return (
     <ul>
       {items.map((item, index) => (
@@ -55,7 +55,7 @@ export const ExpensiveList = memo(function ExpensiveList({ items }: ExpensiveLis
 
 ### Code Example
 
-```tsx
+```js
 import React, { useState, useCallback, memo } from 'react';
 
 // Child component wrapped in React.memo
@@ -77,7 +77,7 @@ export function CounterApp() {
     <div>
       <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type here..." />
       <p>Count: {count}</p>
-      
+
       {/* Button will NOT re-render when typing in the input field */}
       <Button onClick={handleIncrement}>Increment</Button>
     </div>
@@ -101,7 +101,7 @@ export function CounterApp() {
 
 ### Code Example
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 
 interface Item {
@@ -148,13 +148,13 @@ export function FilteredList({ items }: { items: Item[] }) {
 
 Memoization is **not free**. Every `useMemo`, `useCallback`, and `React.memo` adds overhead:
 
-* Allocating memory for dependency arrays and cached values.
-* Executing equality comparisons on every render.
+- Allocating memory for dependency arrays and cached values.
+- Executing equality comparisons on every render.
 
 ### Guidelines for Smart Usage
 
 1. **Don't prematurely optimize:** Do not wrap simple functions or lightweight components in `useCallback` or `React.memo`. React's standard virtual DOM diffing is extremely fast for simple trees.
 2. **First, optimize state structure & component composition:**
 
-* **Lift content up:** Pass children as props (`children` pattern).
-* **Move state down:** Push state as close to where it's used as possible so parent re-renders don't trigger large sub-tree renders.
+- **Lift content up:** Pass children as props (`children` pattern).
+- **Move state down:** Push state as close to where it's used as possible so parent re-renders don't trigger large sub-tree renders.

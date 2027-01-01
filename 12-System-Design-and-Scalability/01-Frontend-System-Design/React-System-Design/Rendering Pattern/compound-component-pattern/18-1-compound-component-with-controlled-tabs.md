@@ -31,7 +31,7 @@ Real UI libraries always support both.
 
 ## Consumer API — Uncontrolled
 
-```jsx
+```js
 <Tabs defaultTab="home">
   <Tabs.List>
     <Tabs.Tab tabKey="home">Home</Tabs.Tab>
@@ -55,13 +55,13 @@ Tabs component controls itself.
 
 Parent controls the active tab:
 
-```jsx
+```js
 const [activeTab, setActiveTab] = useState("home");
 ```
 
 Then pass to Tabs:
 
-```jsx
+```js
 <Tabs activeTab={activeTab} onChange={setActiveTab}>
   <Tabs.List>
     <Tabs.Tab tabKey="home">Home</Tabs.Tab>
@@ -87,7 +87,7 @@ Great for:
 
 ## Implementation Update — Support Both
 
-```jsx
+```js
 function Tabs({ children, defaultTab, activeTab: controlledTab, onChange }) {
   const isControlled = controlledTab !== undefined;
 
@@ -125,7 +125,7 @@ Same pattern used by React `<input>`.
 
 Persist tab in URL:
 
-```jsx
+```js
 const [searchParams, setSearchParams] = useSearchParams();
 
 const activeTab = searchParams.get("tab") || "home";
@@ -151,4 +151,3 @@ Now:
 Used in Notion, LinkedIn, Amazon dashboards.
 
 ---
-

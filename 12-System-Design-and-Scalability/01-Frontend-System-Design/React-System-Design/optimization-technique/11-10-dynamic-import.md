@@ -10,7 +10,7 @@ const module = await import("./chart.js");
 
 Or with React:
 
-```jsx
+```js
 const Chart = React.lazy(() => import("./Chart"));
 ```
 
@@ -23,4 +23,3 @@ Enables:
 ✅ Route-based splitting
 
 ---
-

@@ -20,11 +20,10 @@ You can further add:
 
 ### Keyboard Shortcuts
 
-```jsx
+```js
 useEffect(() => {
-  const handleKeyDown = e => {
-    const video =
-      videoRef.current;
+  const handleKeyDown = (e) => {
+    const video = videoRef.current;
 
     switch (e.code) {
       case "Space":
@@ -44,20 +43,12 @@ useEffect(() => {
     }
   };
 
-  window.addEventListener(
-    "keydown",
-    handleKeyDown
-  );
+  window.addEventListener("keydown", handleKeyDown);
 
-  return () =>
-    window.removeEventListener(
-      "keydown",
-      handleKeyDown
-    );
+  return () => window.removeEventListener("keydown", handleKeyDown);
 }, []);
 ```
 
 This is very similar to how YouTube implements playlist selection + player controls in React applications.
 
 Since you've worked on **WCAG-compliant React applications** and accessibility-focused projects, custom video controls are a great interview topic because they combine React, keyboard navigation, ARIA, focus management, and media APIs. [\[sudhira.jedheresume | PDF\]](https://persistentsystems-my.sharepoint.com/personal/sudhir_jedhe_persistent_com/Documents/Microsoft%20Copilot%20Chat%20Files/sudhira.jedheresume.pdf?web=1), [\[Sudhir A....e – Resume | PDF\]](https://persistentsystems-my.sharepoint.com/personal/sudhir_jedhe_persistent_com/Documents/Microsoft%20Teams%20Chat%20Files/Sudhir%20A.%20Jedhe%20%e2%80%93%20Resume.pdf?web=1)
-

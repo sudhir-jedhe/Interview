@@ -29,11 +29,11 @@ Use `@aws-sdk/client-s3` and `@aws-sdk/s3-request-presigner` on the server:
 
 ```typescript
 // app/actions/s3Actions.ts
-'use server';
+"use server";
 
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import crypto from 'crypto';
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import crypto from "crypto";
 
 const s3Client = new S3Client({
   region: process.env.AWS_REGION!,
@@ -43,7 +43,12 @@ const s3Client = new S3Client({
   },
 });
 
-const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'application/pdf', 'video/mp4'];
+const ALLOWED_MIME_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "application/pdf",
+  "video/mp4",
+];
 const MAX_FILE_SIZE_BYTES = 100 * 1024 * 1024; // 100 MB
 
 export async function getPresignedUploadUrl({
@@ -57,15 +62,15 @@ export async function getPresignedUploadUrl({
 }) {
   // 1. Server-side validation
   if (!ALLOWED_MIME_TYPES.includes(fileType)) {
-    throw new Error('Unsupported file type');
+    throw new Error("Unsupported file type");
   }
 
   if (fileSize > MAX_FILE_SIZE_BYTES) {
-    throw new Error('File exceeds the 100MB limit');
+    throw new Error("File exceeds the 100MB limit");
   }
 
   // 2. Generate a secure, unique object key
-  const uniqueKey = `uploads/${crypto.randomUUID()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+  const uniqueKey = `uploads/${crypto.randomUUID()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
 
   // 3. Create the S3 PutObject command
   const command = new PutObjectCommand({
@@ -76,7 +81,9 @@ export async function getPresignedUploadUrl({
   });
 
   // 4. Generate URL expiring in 5 minutes (300 seconds)
-  const presignedUrl = await getSignedUrl(s3Client, command, { expiresIn: 300 });
+  const presignedUrl = await getSignedUrl(s3Client, command, {
+    expiresIn: 300,
+  });
 
   return {
     presignedUrl,
@@ -84,7 +91,6 @@ export async function getPresignedUploadUrl({
     publicUrl: `https://${process.env.AWS_S3_BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com/${uniqueKey}`,
   };
 }
-
 ```
 
 ---
@@ -102,7 +108,6 @@ Your S3 bucket must accept direct `PUT` requests originating from your web domai
     "ExposeHeaders": ["ETag"]
   }
 ]
-
 ```
 
 ---
@@ -111,7 +116,7 @@ Your S3 bucket must accept direct `PUT` requests originating from your web domai
 
 The component handles selecting the file, requesting the presigned URL, uploading directly to S3 with `XMLHttpRequest` or `fetch`, and submitting the final payload.
 
-```tsx
+```js
 'use client';
 
 import { useState, useTransition } from 'react';
@@ -255,6 +260,6 @@ function uploadToS3WithProgress(
 
 ### Core Advantages & Security Considerations
 
-* **Bypasses Server Ingress:** Large 100MB+ video or document uploads stream straight into AWS S3 storage; your Node.js or Edge application servers consume zero memory buffering binaries.
-* **Strict MIME Validation:** Always assert `ContentType` in both the server-side `PutObjectCommand` and the client `PUT` headers. S3 will reject the upload with a signature mismatch if the client tries to upload a different file type than authorized.
-* **Orphan Cleanup:** If a user requests a presigned URL but closes their tab midway through uploading, configure an **S3 Lifecycle Rule** on the bucket to automatically expire and delete incomplete multipart uploads or objects in the `uploads/temp/` folder after 24–48 hours.
+- **Bypasses Server Ingress:** Large 100MB+ video or document uploads stream straight into AWS S3 storage; your Node.js or Edge application servers consume zero memory buffering binaries.
+- **Strict MIME Validation:** Always assert `ContentType` in both the server-side `PutObjectCommand` and the client `PUT` headers. S3 will reject the upload with a signature mismatch if the client tries to upload a different file type than authorized.
+- **Orphan Cleanup:** If a user requests a presigned URL but closes their tab midway through uploading, configure an **S3 Lifecycle Rule** on the bucket to automatically expire and delete incomplete multipart uploads or objects in the `uploads/temp/` folder after 24–48 hours.

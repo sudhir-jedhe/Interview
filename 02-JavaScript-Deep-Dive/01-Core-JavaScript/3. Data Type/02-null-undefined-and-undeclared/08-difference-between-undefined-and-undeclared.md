@@ -1,18 +1,17 @@
 The difference between `undefined` and `undeclared` comes down to whether the JavaScript engine knows the variable exists.
 
-* **`undefined`** means a variable **has been declared** in the current scope, but it has not yet been assigned a value.
-* **`undeclared`** means a variable **does not exist** in the current scope because it was never declared using `let`, `const`, or `var`.
+- **`undefined`** means a variable **has been declared** in the current scope, but it has not yet been assigned a value.
+- **`undeclared`** means a variable **does not exist** in the current scope because it was never declared using `let`, `const`, or `var`.
 
 ### 1. `undefined` (Declared, but empty)
 
 When you declare a variable without initializing it, JavaScript automatically assigns it the primitive value `undefined`.
 
 ```javascript
-let userName; 
+let userName;
 
 console.log(userName); // Output: undefined
 console.log(typeof userName); // Output: "undefined"
-
 ```
 
 ### 2. `undeclared` (Does not exist)
@@ -21,9 +20,8 @@ When you try to access a variable that has never been declared, the engine canno
 
 ```javascript
 // 'age' was never declared anywhere
-console.log(age); 
+console.log(age);
 // ❌ Throws: ReferenceError: age is not defined
-
 ```
 
 ### The `typeof` Quirk
@@ -32,12 +30,11 @@ There is one special case where JavaScript handles an `undeclared` variable with
 
 ```javascript
 // 'paymentMethod' is undeclared
-console.log(typeof paymentMethod); 
+console.log(typeof paymentMethod);
 // Output: "undefined" (Does not throw a ReferenceError)
-
 ```
 
-**************
+---
 
 # **3.2.2 Difference Between **`undefined`** and **`undeclared`** in JavaScript**
 
@@ -45,8 +42,8 @@ Your explanation is correct at a beginner level. However, there are a few import
 
 The main difference is:
 
-* `undefined`**:** A variable binding exists, but its current value is `undefined`.
-* **Undeclared:** No accessible binding with that name exists in the relevant environment.
+- `undefined`**:** A variable binding exists, but its current value is `undefined`.
+- **Undeclared:** No accessible binding with that name exists in the relevant environment.
 
 Technically, `undeclared` is not a JavaScript data type or keyword. It describes a variable that has not been declared in an accessible scope.
 
@@ -208,8 +205,8 @@ console.log(globalThis.employee);
 
 In a browser classic script:
 
-* Top-level `var` generally creates a global object property.
-* Top-level `let` does not create a global object property.
+- Top-level `var` generally creates a global object property.
+- Top-level `let` does not create a global object property.
 
 This is another reason not to treat global object properties and lexical variable bindings as identical.
 
@@ -219,19 +216,13 @@ Consider a React component that receives optional props.
 
 ```js
 function Employee({ name }) {
-  return (
-    <div>
-      {name === undefined
-        ? "Name not provided"
-        : name}
-    </div>
-  );
+  return <div>{name === undefined ? "Name not provided" : name}</div>;
 }
 ```
 
 If the parent does not pass `name`, the destructured variable exists and its value is `undefined`.
 
-```jsx
+```js
 <Employee />
 ```
 
@@ -277,17 +268,17 @@ In non-strict mode, assignment can create a global object property in applicable
 
 ```js
 let a;
-console.log(a);                 // undefined
+console.log(a); // undefined
 
-console.log(typeof b);          // "undefined"
-console.log(b);                 // ReferenceError
+console.log(typeof b); // "undefined"
+console.log(b); // ReferenceError
 
-console.log(typeof c);          // ReferenceError
-let c = 10;                     // TDZ
+console.log(typeof c); // ReferenceError
+let c = 10; // TDZ
 
 let d = null;
-console.log(d);                 // null
-console.log(typeof d);          // "object"
+console.log(d); // null
+console.log(typeof d); // "object"
 ```
 
 **Most important interview takeaway:**

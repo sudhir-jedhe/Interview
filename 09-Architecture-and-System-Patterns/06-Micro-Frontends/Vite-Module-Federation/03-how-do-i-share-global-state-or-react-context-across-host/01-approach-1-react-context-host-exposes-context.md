@@ -8,70 +8,68 @@ Both `host/vite.config.ts` and `remote/vite.config.ts` must configure `react` an
 
 ```typescript
 // host/vite.config.ts
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import federation from '@originjs/vite-plugin-federation';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import federation from "@originjs/vite-plugin-federation";
 
 export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: 'host_app',
-      filename: 'remoteEntry.js',
+      name: "host_app",
+      filename: "remoteEntry.js",
       // Host exposes the AuthContext and Provider
       exposes: {
-        './AuthContext': './src/context/AuthContext.tsx',
+        "./AuthContext": "./src/context/AuthContext.tsx",
       },
       remotes: {
-        remoteApp: 'http://localhost:5001/assets/remoteEntry.js',
+        remoteApp: "http://localhost:5001/assets/remoteEntry.js",
       },
-      shared: ['react', 'react-dom'],
+      shared: ["react", "react-dom"],
     }),
   ],
   build: {
-    target: 'esnext',
+    target: "esnext",
   },
   server: { port: 5000 },
 });
-
 ```
 
 ```typescript
 // remote/vite.config.ts
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import federation from '@originjs/vite-plugin-federation';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import federation from "@originjs/vite-plugin-federation";
 
 export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: 'remote_app',
-      filename: 'remoteEntry.js',
+      name: "remote_app",
+      filename: "remoteEntry.js",
       exposes: {
-        './UserProfile': './src/components/UserProfile.tsx',
+        "./UserProfile": "./src/components/UserProfile.tsx",
       },
       remotes: {
         // Remote references the host to consume the context
-        hostApp: 'http://localhost:5000/assets/remoteEntry.js',
+        hostApp: "http://localhost:5000/assets/remoteEntry.js",
       },
-      shared: ['react', 'react-dom'],
+      shared: ["react", "react-dom"],
     }),
   ],
   build: {
-    target: 'esnext',
+    target: "esnext",
   },
   server: { port: 5001, cors: true },
   preview: { port: 5001, cors: true },
 });
-
 ```
 
 ---
 
 #### 2. Define Context & Provider in Host (`host/src/context/AuthContext.tsx`)
 
-```tsx
+```js
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
 export interface User {
@@ -119,29 +117,33 @@ export const useAuth = () => {
 
 #### 3. Wrap Host Root with Provider (`host/src/App.tsx`)
 
-```tsx
-import React, { Suspense, lazy } from 'react';
-import { AuthProvider, useAuth } from './context/AuthContext';
+```js
+import React, { Suspense, lazy } from "react";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 
-const RemoteUserProfile = lazy(() => import('remoteApp/UserProfile'));
+const RemoteUserProfile = lazy(() => import("remoteApp/UserProfile"));
 
 function HostContent() {
   const { user, logout, login } = useAuth();
 
   return (
-    <div style={{ padding: '24px', fontFamily: 'sans-serif' }}>
+    <div style={{ padding: "24px", fontFamily: "sans-serif" }}>
       <h2>Host Shell</h2>
-      <p>Current User in Host: <strong>{user ? user.name : 'Logged out'}</strong></p>
-      
+      <p>
+        Current User in Host: <strong>{user ? user.name : "Logged out"}</strong>
+      </p>
+
       {user ? (
         <button onClick={logout}>Log Out (from Host)</button>
       ) : (
-        <button onClick={() => login({ id: '1', name: 'John Doe', role: 'User' })}>
+        <button
+          onClick={() => login({ id: "1", name: "John Doe", role: "User" })}
+        >
           Log In
         </button>
       )}
 
-      <hr style={{ margin: '20px 0' }} />
+      <hr style={{ margin: "20px 0" }} />
 
       <Suspense fallback={<div>Loading Remote Component...</div>}>
         <RemoteUserProfile />
@@ -159,29 +161,50 @@ export function App() {
 }
 
 export default App;
-
 ```
 
 ---
 
 #### 4. Consume the Context inside Remote Component (`remote/src/components/UserProfile.tsx`)
 
-```tsx
-import React from 'react';
+```js
+import React from "react";
 // Import context hook exposed from Host
-import { useAuth } from 'hostApp/AuthContext';
+import { useAuth } from "hostApp/AuthContext";
 
 export const UserProfile = () => {
   const { user, logout } = useAuth();
 
   return (
-    <div style={{ padding: '16px', border: '1px solid #7c3aed', borderRadius: '8px' }}>
-      <h3 style={{ color: '#7c3aed', margin: '0 0 10px 0' }}>Remote User Profile</h3>
+    <div
+      style={{
+        padding: "16px",
+        border: "1px solid #7c3aed",
+        borderRadius: "8px",
+      }}
+    >
+      <h3 style={{ color: "#7c3aed", margin: "0 0 10px 0" }}>
+        Remote User Profile
+      </h3>
       {user ? (
         <div>
-          <p>Name: <strong>{user.name}</strong></p>
-          <p>Role: <code>{user.role}</code></p>
-          <button onClick={logout} style={{ background: '#ef4444', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '4px', cursor: 'pointer' }}>
+          <p>
+            Name: <strong>{user.name}</strong>
+          </p>
+          <p>
+            Role: <code>{user.role}</code>
+          </p>
+          <button
+            onClick={logout}
+            style={{
+              background: "#ef4444",
+              color: "#fff",
+              border: "none",
+              padding: "6px 12px",
+              borderRadius: "4px",
+              cursor: "pointer",
+            }}
+          >
             Logout from inside Remote
           </button>
         </div>
@@ -193,8 +216,6 @@ export const UserProfile = () => {
 };
 
 export default UserProfile;
-
 ```
 
 ---
-

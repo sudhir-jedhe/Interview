@@ -21,29 +21,37 @@ fonts/
 
 ```js
 // lib/fonts.js
-import { Inter } from 'next/font/google';
-import localFont from 'next/font/local';
+import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 
 export const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-body',
-  display: 'swap',
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
 });
 
 export const brandDisplay = localFont({
   src: [
-    { path: '../fonts/BrandDisplay-Regular.woff2', weight: '400', style: 'normal' },
-    { path: '../fonts/BrandDisplay-Bold.woff2', weight: '700', style: 'normal' },
+    {
+      path: "../fonts/BrandDisplay-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/BrandDisplay-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
   ],
-  variable: '--font-display',
-  display: 'swap',
+  variable: "--font-display",
+  display: "swap",
 });
 ```
 
-```jsx
+```js
 // app/layout.jsx
-import { inter, brandDisplay } from '@/lib/fonts';
-import './globals.css';
+import { inter, brandDisplay } from "@/lib/fonts";
+import "./globals.css";
 
 export default function RootLayout({ children }) {
   return (
@@ -56,7 +64,10 @@ export default function RootLayout({ children }) {
 
 ```css
 /* globals.css */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-display);
 }
 ```

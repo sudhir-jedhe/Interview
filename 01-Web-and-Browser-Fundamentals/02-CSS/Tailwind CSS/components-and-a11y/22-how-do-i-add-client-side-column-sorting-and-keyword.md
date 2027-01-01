@@ -13,7 +13,7 @@ npm install lucide-react
 
 ### Step 2: Build the Searchable, Sortable Adaptive Table
 
-```tsx
+```js
 // components/SortableAdaptiveTable.tsx
 "use client";
 
@@ -114,7 +114,7 @@ export function SortableAdaptiveTable({ items }: { items: Transaction[] }) {
 
   return (
     <div className="@container w-full space-y-4">
-      
+
       {/* ------------------------------------------------------------------ */}
       {/* 1. CONTROL TOOLBAR (Search, Filter, Mobile Sort Trigger)           */}
       {/* ------------------------------------------------------------------ */}
@@ -185,7 +185,7 @@ export function SortableAdaptiveTable({ items }: { items: Transaction[] }) {
       {/* ------------------------------------------------------------------ */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
         <table className="block @[40rem]:table w-full text-left border-collapse">
-          
+
           {/* Desktop Table Headers with Interactive Sorting */}
           <thead className="hidden @[40rem]:table-header-group bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <tr>
@@ -199,7 +199,7 @@ export function SortableAdaptiveTable({ items }: { items: Transaction[] }) {
                   {renderSortIcon("invoice")}
                 </button>
               </th>
-              
+
               <th scope="col" aria-sort={getAriaSort("customer")} className="px-5 py-3.5">
                 <button
                   type="button"
@@ -339,7 +339,7 @@ export function SortableAdaptiveTable({ items }: { items: Transaction[] }) {
 
 ### Step 3: Example Demo Page
 
-```tsx
+```js
 // app/dashboard/transactions/page.tsx
 import { SortableAdaptiveTable, Transaction } from "@/components/SortableAdaptiveTable";
 
@@ -400,6 +400,6 @@ export default function TransactionsPage() {
 
 ### Accessibility & UX Details
 
-* **`aria-sort` Attribute:** Dynamically assigns `"ascending"`, `"descending"`, or `"none"` to `<th>` elements to meet WCAG table navigation requirements.
-* **Dual Sorting UX:** Provides clickable header triggers on wide screens (`@[40rem]`) and swaps to a compact `<select>` sort control on mobile card mode where table headers are hidden.
-* **Live Announcements:** An `aria-live="polite"` live region informs screen reader users of the updated row count and active sort order whenever filters change.
+- **`aria-sort` Attribute:** Dynamically assigns `"ascending"`, `"descending"`, or `"none"` to `<th>` elements to meet WCAG table navigation requirements.
+- **Dual Sorting UX:** Provides clickable header triggers on wide screens (`@[40rem]`) and swaps to a compact `<select>` sort control on mobile card mode where table headers are hidden.
+- **Live Announcements:** An `aria-live="polite"` live region informs screen reader users of the updated row count and active sort order whenever filters change.

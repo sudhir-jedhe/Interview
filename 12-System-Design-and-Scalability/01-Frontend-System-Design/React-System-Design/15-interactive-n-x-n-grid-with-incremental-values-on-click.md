@@ -126,7 +126,7 @@ App
 
 # 4. State Design
 
-```jsx
+```js
 const [size, setSize] = useState(4);
 
 const [grid, setGrid] = useState(generateGrid(4));
@@ -146,7 +146,7 @@ Incremental values:
 
 Utility:
 
-```jsx
+```js
 function generateGrid(n) {
   const grid = [];
 
@@ -172,7 +172,7 @@ function generateGrid(n) {
 
 Never mutate directly.
 
-```jsx
+```js
 function updateCell(grid, rowIndex, colIndex, updater) {
   return grid.map((row, r) =>
     r === rowIndex
@@ -188,7 +188,7 @@ Two-level immutability.
 
 # 7. Click Rules
 
-```jsx
+```js
 function handleClick(event, rowIndex, colIndex) {
   // Different behaviour per click
   if (event.shiftKey) {
@@ -217,7 +217,7 @@ function handleDoubleClick(rowIndex, colIndex) {
 
 # 8. Reset Grid
 
-```jsx
+```js
 function resetGrid() {
   setGrid(generateGrid(size));
 }
@@ -227,7 +227,7 @@ function resetGrid() {
 
 # 9. Full App.jsx
 
-```jsx
+```js
 import { useState } from "react";
 import "./styles.css";
 
@@ -526,7 +526,7 @@ Direct mutation:
 
 LocalStorage:
 
-```jsx
+```js
 useEffect(() => {
   localStorage.setItem("grid", JSON.stringify(grid));
 }, [grid]);
@@ -538,7 +538,7 @@ useEffect(() => {
 
 Store history:
 
-```jsx
+```js
 const [history, setHistory] = useState([grid]);
 
 const [current, setCurrent] = useState(0);
@@ -682,7 +682,7 @@ Google Docs
 
 ## State Design
 
-```jsx
+```js
 const [history, setHistory] = useState([generateGrid(size)]);
 
 const [current, setCurrent] = useState(0);
@@ -692,7 +692,7 @@ const [current, setCurrent] = useState(0);
 
 ## Get Current Grid
 
-```jsx
+```js
 const grid = history[current];
 ```
 
@@ -700,7 +700,7 @@ const grid = history[current];
 
 ## Immutable Grid Update
 
-```jsx
+```js
 function applyUpdate(updater, r, c) {
   const nextGrid = updateCell(grid, r, c, updater);
 
@@ -720,7 +720,7 @@ Whenever a new state is added:
 
 ## Undo
 
-```jsx
+```js
 function handleUndo() {
   if (current > 0) {
     setCurrent(current - 1);
@@ -732,7 +732,7 @@ function handleUndo() {
 
 ## Redo
 
-```jsx
+```js
 function handleRedo() {
   if (current < history.length - 1) {
     setCurrent(current + 1);
@@ -744,7 +744,7 @@ function handleRedo() {
 
 ## Reset
 
-```jsx
+```js
 function handleReset() {
   const fresh = generateGrid(size);
 
@@ -758,7 +758,7 @@ function handleReset() {
 
 ## Toolbar
 
-```jsx
+```js
 <button
   disabled={
     current === 0
@@ -789,7 +789,7 @@ function handleReset() {
 
 ## Update Click Handlers to Use `applyUpdate`
 
-```jsx
+```js
 function handleClick(event, r, c) {
   if (event.shiftKey) {
     applyUpdate((val) => val * 2, r, c);
@@ -811,7 +811,7 @@ function handleClick(event, r, c) {
 
 ## Keyboard Shortcuts (Interview Bonus)
 
-```jsx
+```js
 useEffect(() => {
   function handleKey(event) {
     if (event.ctrlKey && event.key === "z") {
@@ -850,7 +850,7 @@ Optimizations required:
 
 Prevent unnecessary re-renders.
 
-```jsx
+```js
 const Cell = React.memo(function Cell({
   value,
   onClick,
@@ -878,7 +878,7 @@ Only re-renders when props change.
 
 Otherwise, `React.memo` won't help.
 
-```jsx
+```js
 const handleCellClick = useCallback(
   (r, c) => (event) => handleClick(event, r, c),
   [],
@@ -891,7 +891,7 @@ const handleCellClick = useCallback(
 
 Convert grid to a 1D array:
 
-```jsx
+```js
 const flat = useMemo(() => grid.flat(), [grid]);
 ```
 
@@ -929,7 +929,7 @@ npm install react-window
 
 Example:
 
-```jsx
+```js
 import { FixedSizeGrid } from "react-window";
 
 <FixedSizeGrid
@@ -967,7 +967,7 @@ React 18 automatically batches state updates.
 
 For heavy operations:
 
-```jsx
+```js
 import { startTransition } from "react";
 
 startTransition(() => {
@@ -997,7 +997,7 @@ Move to Web Workers.
 
 This is expensive:
 
-```jsx
+```js
 onClick={(e) =>
   handleClick(e, r, c)
 }
@@ -1005,7 +1005,7 @@ onClick={(e) =>
 
 Create optimized handler factory:
 
-```jsx
+```js
 const clickHandlerFactory = useMemo(() => {
   return (r, c) => (event) => handleClick(event, r, c);
 }, []);
@@ -1034,7 +1034,7 @@ Real applications like Notion, Excel, Google Sheets rely on it.
 
 ## Load on Mount
 
-```jsx
+```js
 const [size, setSize] = useState(() => {
   const saved = localStorage.getItem("grid-size");
 
@@ -1060,7 +1060,7 @@ const [current, setCurrent] = useState(() => {
 
 Persist grid + history:
 
-```jsx
+```js
 useEffect(() => {
   try {
     localStorage.setItem("grid-history", JSON.stringify(history));
@@ -1078,7 +1078,7 @@ useEffect(() => {
 
 ## Handle Storage Failure
 
-```jsx
+```js
 try {
   localStorage.setItem(...);
 } catch (error) {
@@ -1106,7 +1106,7 @@ For large grids, use IndexedDB.
 
 Example limits:
 
-```jsx
+```js
 const MAX_HISTORY = 50;
 
 setHistory((prev) => prev.slice(-MAX_HISTORY));
@@ -1120,7 +1120,7 @@ Prevents localStorage bloat.
 
 Add:
 
-```jsx
+```js
 function handleReset() {
   const fresh = generateGrid(size);
 

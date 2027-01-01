@@ -59,12 +59,15 @@ Hello JavaScript
 1. **Create outer function**
 
    `message = "Hello JavaScript"`
+
 2. **Create inner function**
 
    `inner` has access to the outer lexical environment.
+
 3. **Return inner**
 
    `outer()` completes and leaves the Call Stack.
+
 4. **Invoke returned function**
 
    `inner()` can still access `message`.
@@ -151,7 +154,7 @@ function createBankAccount(initialBalance) {
 
     getBalance() {
       return balance;
-    }
+    },
   };
 }
 
@@ -196,7 +199,7 @@ function createPermissionChecker(role) {
   const permissions = {
     admin: ["read", "write", "delete"],
     manager: ["read", "write"],
-    employee: ["read"]
+    employee: ["read"],
   };
 
   return function hasPermission(action) {
@@ -208,9 +211,9 @@ const isAdmin = createPermissionChecker("admin");
 const isManager = createPermissionChecker("manager");
 const isEmployee = createPermissionChecker("employee");
 
-console.log(isAdmin("delete"));      // true
-console.log(isManager("delete"));    // false
-console.log(isEmployee("read"));     // true
+console.log(isAdmin("delete")); // true
+console.log(isManager("delete")); // false
+console.log(isEmployee("read")); // true
 ```
 
 Here, each returned function remembers its own `role` parameter.
@@ -554,7 +557,7 @@ const ShoppingCart = (function () {
   function calculateTotal() {
     return products.reduce(
       (total, product) => total + product.price * product.quantity,
-      0
+      0,
     );
   }
 
@@ -573,7 +576,7 @@ const ShoppingCart = (function () {
 
     clearCart() {
       products.length = 0;
-    }
+    },
   };
 })();
 ```
@@ -584,13 +587,13 @@ Usage:
 ShoppingCart.addProduct({
   name: "Laptop",
   price: 50000,
-  quantity: 1
+  quantity: 1,
 });
 
 ShoppingCart.addProduct({
   name: "Mouse",
   price: 1000,
-  quantity: 2
+  quantity: 2,
 });
 
 console.log(ShoppingCart.getProducts());
@@ -628,6 +631,7 @@ undefined
 - `calculateTotal()`
 
   **Public API**
+
 - `addProduct()`
 - `getProducts()`
 - `getTotal()`
@@ -655,7 +659,7 @@ export function getProducts() {
 export function getTotal() {
   return products.reduce(
     (total, product) => total + product.price * product.quantity,
-    0
+    0,
   );
 }
 ```
@@ -670,7 +674,7 @@ import { addProduct, getProducts, getTotal } from "./cart.js";
 addProduct({
   name: "Laptop",
   price: 50000,
-  quantity: 1
+  quantity: 1,
 });
 
 console.log(getProducts());
@@ -820,7 +824,7 @@ This happens because React function components execute again during rendering, c
 
 ### **Example 1: Stale closure in **`useEffect`
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -834,11 +838,7 @@ function Counter() {
     return () => clearInterval(timer);
   }, []);
 
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
 }
 ```
 
@@ -905,7 +905,7 @@ The callback does not need to capture `count`.
 
 Sometimes a long-lived callback needs to read the latest value without recreating the timer or subscription.
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function Counter() {
@@ -924,11 +924,7 @@ function Counter() {
     return () => clearInterval(timer);
   }, []);
 
-  return (
-    <button onClick={() => setCount((c) => c + 1)}>
-      Count: {count}
-    </button>
-  );
+  return <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>;
 }
 ```
 
@@ -942,7 +938,7 @@ The interval callback closes over the stable ref object, while `countRef.current
 
 Suppose you want to log the current selected theme whenever the browser window is resized.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Dashboard() {
@@ -963,9 +959,7 @@ function Dashboard() {
   return (
     <button
       onClick={() =>
-        setTheme((previous) =>
-          previous === "light" ? "dark" : "light"
-        )
+        setTheme((previous) => (previous === "light" ? "dark" : "light"))
       }
     >
       Change Theme: {theme}
@@ -1026,7 +1020,7 @@ It does not.
 
 ### **Incorrect example**
 
-```jsx
+```js
 function ProductList() {
   const [category, setCategory] = useState("Electronics");
 
@@ -1034,11 +1028,7 @@ function ProductList() {
     console.log(category);
   }, []);
 
-  return (
-    <button onClick={handleFilter}>
-      Filter
-    </button>
-  );
+  return <button onClick={handleFilter}>Filter</button>;
 }
 ```
 
@@ -1088,7 +1078,7 @@ Requirements:
 
 ### **Implementation**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function ProductSearch() {
@@ -1104,7 +1094,7 @@ function ProductSearch() {
     const timer = setTimeout(async () => {
       try {
         const response = await fetch(
-          `/api/products?search=${encodeURIComponent(searchTerm)}`
+          `/api/products?search=${encodeURIComponent(searchTerm)}`,
         );
 
         if (!response.ok) {
@@ -1165,7 +1155,7 @@ useEffect(() => {
     try {
       const response = await fetch(
         `/api/products?search=${encodeURIComponent(searchTerm)}`,
-        { signal: controller.signal }
+        { signal: controller.signal },
       );
 
       if (!response.ok) {
@@ -1367,12 +1357,12 @@ Try predicting the output before revealing the answers.
 **Question 1. What is the output?**
 
 function outer() {\
-  let count = 10;\
+ let count = 10;\
 \
-  return function inner() {\
-    count += 5;\
-    return count;\
-  };\
+ return function inner() {\
+ count += 5;\
+ return count;\
+ };\
 }\
 \
 const fn = outer();\
@@ -1388,11 +1378,11 @@ Both calls access the same retained count binding.
 let value = "Global";\
 \
 function outer() {\
-  let value = "Local";\
+ let value = "Local";\
 \
-  return function () {\
-    console.log(value);\
-  };\
+ return function () {\
+ console.log(value);\
+ };\
 }\
 \
 const fn = outer();\
@@ -1406,8 +1396,8 @@ The closure resolves the binding from outer's lexical environment, not the globa
 **Question 3. What is the output?**
 
 function create() {\
-  let x = 1;\
-  return () => x++;\
+ let x = 1;\
+ return () => x++;\
 }\
 \
 const first = create();\
@@ -1424,7 +1414,7 @@ Each create() call creates a separate x binding.
 **Question 4. What is the issue?**
 
 const handleClick = useCallback(() => {\
-  console.log(count);\
+ console.log(count);\
 }, []);
 
 **Expected answer:** Potential stale closure

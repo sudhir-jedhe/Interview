@@ -10,7 +10,7 @@ The first API request takes longer than the second. The older response arrives l
 
 **Solution: AbortController + useEffect cleanup**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function SearchUsers({ search }) {
@@ -28,7 +28,7 @@ function SearchUsers({ search }) {
       try {
         const response = await fetch(
           `/api/users?search=${encodeURIComponent(search)}`,
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
 
         if (!response.ok) {
@@ -52,7 +52,7 @@ function SearchUsers({ search }) {
 
   return (
     <ul>
-      {users.map(user => (
+      {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
     </ul>
@@ -78,9 +78,9 @@ function SearchUsers({ search }) {
 
 Three components need customer ID 101.
 
-* Header
-* Customer Profile
-* Account Summary
+- Header
+- Customer Profile
+- Account Summary
 
 Without request sharing, three API requests might execute simultaneously.
 
@@ -95,14 +95,14 @@ function fetchCustomer(customerId) {
   }
 
   const promise = fetch(`/api/customers/${customerId}`)
-    .then(response => {
+    .then((response) => {
       if (!response.ok) {
         throw new Error("Customer API failed");
       }
 
       return response.json();
     })
-    .catch(error => {
+    .catch((error) => {
       requestCache.delete(customerId);
       throw error;
     });
@@ -137,9 +137,9 @@ No. Cancellation depends on whether another consumer still needs the request.
 
 Three components share customer information.
 
-* Header needs customer data.
-* Profile needs customer data.
-* Account Summary needs customer data.
+- Header needs customer data.
+- Profile needs customer data.
+- Account Summary needs customer data.
 
 The Profile component unmounts.
 
@@ -199,7 +199,7 @@ The dashboard API takes 30 seconds to respond. The user sees a loading indicator
 async function fetchUsers() {
   try {
     const response = await fetch("/api/users", {
-      signal: AbortSignal.timeout(10000)
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!response.ok) {
@@ -207,7 +207,6 @@ async function fetchUsers() {
     }
 
     return await response.json();
-
   } catch (error) {
     if (error.name === "TimeoutError") {
       console.error("Request timed out");
@@ -227,10 +226,7 @@ Here the request timeout is 10 seconds.
 ```javascript
 const controller = new AbortController();
 
-const signal = AbortSignal.any([
-  controller.signal,
-  AbortSignal.timeout(10000)
-]);
+const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]);
 
 fetch("/api/users", { signal });
 ```
@@ -253,13 +249,12 @@ Exponential backoff increases the delay after every failed attempt.
 
 Example:
 
-* First retry: 1 second.
-* Second retry: 2 seconds.
-* Third retry: 4 seconds.
+- First retry: 1 second.
+- Second retry: 2 seconds.
+- Third retry: 4 seconds.
 
 ```javascript
-const sleep = ms =>
-  new Promise(resolve => setTimeout(resolve, ms));
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function fetchWithRetry(url, retries = 3) {
   for (let attempt = 0; attempt <= retries; attempt++) {
@@ -282,13 +277,9 @@ async function fetchWithRetry(url, retries = 3) {
         throw new Error(`HTTP ${response.status}`);
       }
 
-      const delay = Math.min(
-        1000 * 2 ** attempt,
-        10000
-      );
+      const delay = Math.min(1000 * 2 ** attempt, 10000);
 
       await sleep(delay);
-
     } catch (error) {
       if (attempt === retries) {
         throw error;
@@ -302,11 +293,11 @@ async function fetchWithRetry(url, retries = 3) {
 
 **Production considerations:**
 
-* Add random jitter to avoid synchronized retries.
-* Respect the `Retry-After` response header.
-* Retry only appropriate failures.
-* Avoid blindly retrying POST requests.
-* Limit the total retry duration.
+- Add random jitter to avoid synchronized retries.
+- Respect the `Retry-After` response header.
+- Retry only appropriate failures.
+- Avoid blindly retrying POST requests.
+- Limit the total retry duration.
 
 **Senior-level point:** Use exponential backoff with jitter to prevent retry storms when multiple clients experience the same backend outage.
 
@@ -316,9 +307,9 @@ async function fetchWithRetry(url, retries = 3) {
 
 Your dashboard needs:
 
-* Customer profile.
-* Account balance.
-* Transaction history.
+- Customer profile.
+- Account balance.
+- Transaction history.
 
 The profile and balance APIs succeed, but transaction history fails.
 
@@ -331,37 +322,28 @@ No.
 ```javascript
 async function fetchDashboard() {
   const results = await Promise.allSettled([
-    fetch("/api/profile").then(r => {
+    fetch("/api/profile").then((r) => {
       if (!r.ok) throw new Error("Profile failed");
       return r.json();
     }),
 
-    fetch("/api/balance").then(r => {
+    fetch("/api/balance").then((r) => {
       if (!r.ok) throw new Error("Balance failed");
       return r.json();
     }),
 
-    fetch("/api/transactions").then(r => {
+    fetch("/api/transactions").then((r) => {
       if (!r.ok) throw new Error("Transactions failed");
       return r.json();
-    })
+    }),
   ]);
 
   return {
-    profile:
-      results[0].status === "fulfilled"
-        ? results[0].value
-        : null,
+    profile: results[0].status === "fulfilled" ? results[0].value : null,
 
-    balance:
-      results[1].status === "fulfilled"
-        ? results[1].value
-        : null,
+    balance: results[1].status === "fulfilled" ? results[1].value : null,
 
-    transactions:
-      results[2].status === "fulfilled"
-        ? results[2].value
-        : null
+    transactions: results[2].status === "fulfilled" ? results[2].value : null,
   };
 }
 ```
@@ -372,17 +354,23 @@ async function fetchDashboard() {
 function Dashboard({ data }) {
   return (
     <>
-      {data.profile
-        ? <Profile data={data.profile} />
-        : <p>Profile unavailable</p>}
+      {data.profile ? (
+        <Profile data={data.profile} />
+      ) : (
+        <p>Profile unavailable</p>
+      )}
 
-      {data.balance
-        ? <Balance data={data.balance} />
-        : <p>Balance unavailable</p>}
+      {data.balance ? (
+        <Balance data={data.balance} />
+      ) : (
+        <p>Balance unavailable</p>
+      )}
 
-      {data.transactions
-        ? <Transactions data={data.transactions} />
-        : <p>Transactions unavailable</p>}
+      {data.transactions ? (
+        <Transactions data={data.transactions} />
+      ) : (
+        <p>Transactions unavailable</p>
+      )}
     </>
   );
 }
@@ -400,7 +388,7 @@ You want only one active request.
 
 **Solution: Loading state + request guard**
 
-```jsx
+```js
 import { useRef, useState } from "react";
 
 function CustomerDashboard() {
@@ -463,7 +451,7 @@ Instead, load 10 records per API request.
 
 **Solution: Append records to existing state.**
 
-```jsx
+```js
 import { useState } from "react";
 
 function TransactionList() {
@@ -477,9 +465,7 @@ function TransactionList() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `/api/transactions?page=${page}&limit=10`
-      );
+      const response = await fetch(`/api/transactions?page=${page}&limit=10`);
 
       if (!response.ok) {
         throw new Error("Failed to load transactions");
@@ -487,13 +473,9 @@ function TransactionList() {
 
       const result = await response.json();
 
-      setTransactions(previous => [
-        ...previous,
-        ...result.data
-      ]);
+      setTransactions((previous) => [...previous, ...result.data]);
 
-      setPage(previous => previous + 1);
-
+      setPage((previous) => previous + 1);
     } catch (error) {
       console.error(error);
     } finally {
@@ -503,10 +485,8 @@ function TransactionList() {
 
   return (
     <>
-      {transactions.map(transaction => (
-        <div key={transaction.id}>
-          {transaction.description}
-        </div>
+      {transactions.map((transaction) => (
+        <div key={transaction.id}>{transaction.description}</div>
       ))}
 
       <button onClick={loadMore} disabled={loading}>
@@ -519,11 +499,11 @@ function TransactionList() {
 
 **Important considerations:**
 
-* Use functional state updates.
-* Prevent duplicate page requests.
-* Handle the last page.
-* Consider cursor-based pagination.
-* Avoid appending duplicate records.
+- Use functional state updates.
+- Prevent duplicate page requests.
+- Handle the last page.
+- Consider cursor-based pagination.
+- Avoid appending duplicate records.
 
 **Senior-level point:** Cursor-based pagination is often preferable for frequently changing transaction datasets because offset pagination can skip or duplicate records when new data arrives.
 
@@ -541,7 +521,7 @@ You must ensure that customer 101's response does not overwrite customer 102's d
 
 **Solution: Request ID tracking**
 
-```jsx
+```js
 import { useEffect, useRef, useState } from "react";
 
 function Customer({ customerId }) {
@@ -553,9 +533,7 @@ function Customer({ customerId }) {
 
     async function fetchCustomer() {
       try {
-        const response = await fetch(
-          `/api/customers/${customerId}`
-        );
+        const response = await fetch(`/api/customers/${customerId}`);
 
         if (!response.ok) {
           throw new Error("API failed");
@@ -610,9 +588,7 @@ async function getCustomer(customerId) {
     return cached.data;
   }
 
-  const response = await fetch(
-    `/api/customers/${customerId}`
-  );
+  const response = await fetch(`/api/customers/${customerId}`);
 
   if (!response.ok) {
     throw new Error("Customer API failed");
@@ -622,7 +598,7 @@ async function getCustomer(customerId) {
 
   cache.set(key, {
     data,
-    expiry: Date.now() + 60000
+    expiry: Date.now() + 60000,
   });
 
   return data;
@@ -644,4 +620,3 @@ Here, the cache expiration is 60 seconds.
 **Senior-level point:** Caching needs invalidation rules. When a customer updates their profile, invalidate or update the corresponding cached customer data.
 
 For production, consider TanStack Query or Redux Toolkit Query.
-

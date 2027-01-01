@@ -134,7 +134,7 @@ export default useForm;
 
 #### **Using the Custom Hook in a Component**
 
-```jsx
+```js
 import React from "react";
 import useForm from "./useForm";
 
@@ -248,8 +248,7 @@ Your original implementation works for a basic API request, but it has some prod
 This version handles cancellation, HTTP errors, and loading state.
 
 ```javascript
-
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 function useFetch(url) {
   const [data, setData] = useState(null);
@@ -276,15 +275,13 @@ function useFetch(url) {
         });
 
         if (!response.ok) {
-          throw new Error(
-            `HTTP error: ${response.status}`
-          );
+          throw new Error(`HTTP error: ${response.status}`);
         }
 
         const result = await response.json();
         setData(result);
       } catch (err) {
-        if (err.name !== 'AbortError') {
+        if (err.name !== "AbortError") {
           setError(err);
         }
       } finally {
@@ -305,7 +302,6 @@ function useFetch(url) {
 }
 
 export default useFetch;
-
 ```
 
 ### **Why is this better?**
@@ -332,7 +328,7 @@ setValues({
 Use a functional state update instead:
 
 ```javascript
-setValues(prev => ({
+setValues((prev) => ({
   ...prev,
   [name]: value,
 }));
@@ -343,8 +339,7 @@ This ensures the update is based on the latest state.
 ### **Improved **`useForm`** Hook**
 
 ```javascript
-
-import { useState } from 'react';
+import { useState } from "react";
 
 function useForm(initialValues) {
   const [values, setValues] = useState(initialValues);
@@ -353,14 +348,14 @@ function useForm(initialValues) {
   const handleChange = (event) => {
     const { name, value } = event.target;
 
-    setValues(prev => ({
+    setValues((prev) => ({
       ...prev,
       [name]: value,
     }));
 
-    setErrors(prev => ({
+    setErrors((prev) => ({
       ...prev,
-      [name]: '',
+      [name]: "",
     }));
   };
 
@@ -387,25 +382,19 @@ function useForm(initialValues) {
 }
 
 export default useForm;
-
 ```
 
 ### **Using the improved Hook**
 
-```jsx
+```js
 function MyForm() {
-  const {
-    values,
-    handleChange,
-    handleSubmit,
-    resetForm,
-  } = useForm({
-    name: '',
-    email: '',
+  const { values, handleChange, handleSubmit, resetForm } = useForm({
+    name: "",
+    email: "",
   });
 
   const submitForm = (formData) => {
-    console.log('Submitted:', formData);
+    console.log("Submitted:", formData);
   };
 
   return (
@@ -548,13 +537,12 @@ These questions focus on real-world application architecture, API performance, s
 
 ```javascript
 function ProductList() {
-  const { data } = useFetch('/api/products');
+  const { data } = useFetch("/api/products");
 }
 
 function FeaturedProducts() {
-  const { data } = useFetch('/api/products');
+  const { data } = useFetch("/api/products");
 }
 ```
 
 If `useFetch` contains its own `useEffect` and `fetch`, both components can trigger separate API requests.
-

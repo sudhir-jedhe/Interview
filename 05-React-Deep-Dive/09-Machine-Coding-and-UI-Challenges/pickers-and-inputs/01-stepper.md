@@ -1,6 +1,6 @@
 # Stepper
 
-```jsx
+```js
 // IT will accept a list of components
 // based on the size of the list
 // it will generate steps
@@ -20,7 +20,7 @@ const Stepper = ({ list }) => {
         key={i}
       >
         {i + 1}
-      </div>
+      </div>,
     );
   }
 

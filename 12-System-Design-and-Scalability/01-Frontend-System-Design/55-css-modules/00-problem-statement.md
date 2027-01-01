@@ -18,15 +18,11 @@ CSS Modules provide local scope for CSS class names instead of making every clas
 
 `Button.jsx`
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button() {
-  return (
-    <button className={styles.button}>
-      Submit
-    </button>
-  );
+  return <button className={styles.button}>Submit</button>;
 }
 
 export default Button;
@@ -104,15 +100,11 @@ CSS Modules automatically generate unique class names to prevent naming conflict
 
 `Button.jsx`
 
-```jsx
+```js
 import styles from "./Button.module.css";
 
 function Button() {
-  return (
-    <button className={styles.button}>
-      Submit
-    </button>
-  );
+  return <button className={styles.button}>Submit</button>;
 }
 
 export default Button;
@@ -144,8 +136,7 @@ Styled Components allow developers to write CSS directly inside JavaScript and d
 import styled from "styled-components";
 
 const Button = styled.button`
-  background-color: ${props =>
-    props.$primary ? "blue" : "gray"};
+  background-color: ${(props) => (props.$primary ? "blue" : "gray")};
 
   color: white;
   padding: 10px 20px;
@@ -183,7 +174,7 @@ function App() {
 - Requires care when defining styled components to avoid recreating them during rendering.
 - Server-side rendering requires appropriate style collection and integration.
 
-*Note: Runtime characteristics depend on the Styled Components version and rendering setup.*
+_Note: Runtime characteristics depend on the Styled Components version and rendering setup._
 
 ## **4. Comparison: CSS Modules vs Styled Components**
 
@@ -330,4 +321,3 @@ Before finalizing, I would build a proof of concept, compare bundle size and run
 **Answer: Yes.** CSS Modules support dynamic styling through conditional class names, JavaScript expressions and CSS variables.
 
 Unlike Styled Components, CSS Modules do not directly evaluate React props inside CSS files. We pass the required values through class names or CSS custom properties.
-

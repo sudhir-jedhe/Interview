@@ -23,8 +23,8 @@ Here is how both types of components implement a simple counter with an automate
 
 ### 1. Function Component (Modern React with Hooks)
 
-```tsx
-import React, { useState, useEffect } from 'react';
+```js
+import React, { useState, useEffect } from "react";
 
 export function Counter() {
   const [count, setCount] = useState(0);
@@ -37,18 +37,15 @@ export function Counter() {
   return (
     <div>
       <p>Count: {count}</p>
-      <button onClick={() => setCount((prev) => prev + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount((prev) => prev + 1)}>Increment</button>
     </div>
   );
 }
-
 ```
 
 ### 2. Class Component (Legacy ES6 Class)
 
-```tsx
+```js
 import React, { Component } from 'react';
 
 interface State {
@@ -97,18 +94,18 @@ export class Counter extends Component<{}, State> {
 
 ### 1. Syntax & Readability
 
-* **Function Components:** Pure JavaScript functions that take `props` as arguments and return JSX directly. They don't require `this` references or class instantiations.
-* **Class Components:** Require extending `React.Component`, defining a `render()` method, and managing the `this` execution context (which often leads to bugs if event handlers are not properly bound).
+- **Function Components:** Pure JavaScript functions that take `props` as arguments and return JSX directly. They don't require `this` references or class instantiations.
+- **Class Components:** Require extending `React.Component`, defining a `render()` method, and managing the `this` execution context (which often leads to bugs if event handlers are not properly bound).
 
 ### 2. State Management
 
-* **Function Components:** Use the `useState` or `useReducer` hooks. State values are independent and updated individually.
-* **Class Components:** State is always a single combined object (`this.state`). Updating state requires `this.setState()`, which performs a shallow merge of the new state into the old state object.
+- **Function Components:** Use the `useState` or `useReducer` hooks. State values are independent and updated individually.
+- **Class Components:** State is always a single combined object (`this.state`). Updating state requires `this.setState()`, which performs a shallow merge of the new state into the old state object.
 
 ### 3. Lifecycle vs. Side Effects
 
-* **Function Components:** `useEffect` unifies mounting, updating, and unmounting into a single declarative API. You group side-effect code by what it *does* rather than when it *fires*.
-* **Class Components:** Code is split across imperative lifecycle methods (`componentDidMount`, `componentDidUpdate`, `componentWillUnmount`). Related logic (e.g., setting up and removing a event listener) must be split into two separate methods.
+- **Function Components:** `useEffect` unifies mounting, updating, and unmounting into a single declarative API. You group side-effect code by what it _does_ rather than when it _fires_.
+- **Class Components:** Code is split across imperative lifecycle methods (`componentDidMount`, `componentDidUpdate`, `componentWillUnmount`). Related logic (e.g., setting up and removing a event listener) must be split into two separate methods.
 
 ---
 

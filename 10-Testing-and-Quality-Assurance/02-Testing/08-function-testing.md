@@ -45,12 +45,12 @@ First, create a reusable button component.
 
 `Button.jsx`
 
-```jsx
+```js
 export default function Button({
   children,
   disabled = false,
   loading = false,
-  onClick
+  onClick,
 }) {
   return (
     <button
@@ -97,7 +97,7 @@ export default function Button({
 
 `Button.test.jsx`
 
-```jsx
+```js
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
@@ -109,8 +109,8 @@ describe("Button component", () => {
 
     expect(
       screen.getByRole("button", {
-        name: "Transfer Now"
-      })
+        name: "Transfer Now",
+      }),
     ).toBeInTheDocument();
   });
 
@@ -118,44 +118,30 @@ describe("Button component", () => {
     const user = userEvent.setup();
     const handleClick = vi.fn();
 
-    render(
-      <Button onClick={handleClick}>
-        Transfer Now
-      </Button>
-    );
+    render(<Button onClick={handleClick}>Transfer Now</Button>);
 
     await user.click(
       screen.getByRole("button", {
-        name: "Transfer Now"
-      })
+        name: "Transfer Now",
+      }),
     );
 
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 
   it("should be disabled when disabled prop is true", () => {
-    render(
-      <Button disabled>
-        Transfer Now
-      </Button>
-    );
+    render(<Button disabled>Transfer Now</Button>);
 
-    expect(
-      screen.getByRole("button")
-    ).toBeDisabled();
+    expect(screen.getByRole("button")).toBeDisabled();
   });
 
   it("should show processing state", () => {
-    render(
-      <Button loading>
-        Transfer Now
-      </Button>
-    );
+    render(<Button loading>Transfer Now</Button>);
 
     expect(
       screen.getByRole("button", {
-        name: "Processing..."
-      })
+        name: "Processing...",
+      }),
     ).toBeDisabled();
   });
 });
@@ -200,27 +186,27 @@ import Button from "./Button";
 
 export default {
   title: "Components/Button",
-  component: Button
+  component: Button,
 };
 
 export const Default = {
   args: {
-    children: "Transfer Now"
-  }
+    children: "Transfer Now",
+  },
 };
 
 export const Disabled = {
   args: {
     children: "Transfer Now",
-    disabled: true
-  }
+    disabled: true,
+  },
 };
 
 export const Loading = {
   args: {
     children: "Transfer Now",
-    loading: true
-  }
+    loading: true,
+  },
 };
 ```
 
@@ -280,7 +266,7 @@ test("Transfer button UI testing", async ({ page }) => {
   await page.goto("http://localhost:5173");
 
   const button = page.getByRole("button", {
-    name: "Transfer Now"
+    name: "Transfer Now",
   });
 
   // Verify visibility
@@ -296,27 +282,20 @@ test("Transfer button UI testing", async ({ page }) => {
   expect(dimensions.height).toBeGreaterThan(40);
 
   // Verify CSS styles
-  await expect(button).toHaveCSS(
-    "background-color",
-    "rgb(37, 99, 235)"
-  );
+  await expect(button).toHaveCSS("background-color", "rgb(37, 99, 235)");
 
   // Verify click
   await button.click();
 
   // Verify resulting UI
-  await expect(
-    page.getByText("Transfer initiated")
-  ).toBeVisible();
+  await expect(page.getByText("Transfer initiated")).toBeVisible();
 });
 ```
 
 You can also capture a screenshot:
 
 ```javascript
-await expect(button).toHaveScreenshot(
-  "transfer-button.png"
-);
+await expect(button).toHaveScreenshot("transfer-button.png");
 ```
 
 The first approved screenshot becomes the baseline. Subsequent test runs compare against it.
@@ -340,25 +319,13 @@ Suppose your designer provides a Figma specification:
 You can verify the rendered CSS in Playwright:
 
 ```javascript
-await expect(button).toHaveCSS(
-  "background-color",
-  "rgb(37, 99, 235)"
-);
+await expect(button).toHaveCSS("background-color", "rgb(37, 99, 235)");
 
-await expect(button).toHaveCSS(
-  "border-radius",
-  "6px"
-);
+await expect(button).toHaveCSS("border-radius", "6px");
 
-await expect(button).toHaveCSS(
-  "font-size",
-  "16px"
-);
+await expect(button).toHaveCSS("font-size", "16px");
 
-await expect(button).toHaveCSS(
-  "font-weight",
-  "600"
-);
+await expect(button).toHaveCSS("font-weight", "600");
 ```
 
 You can also inspect these properties manually using Chrome DevTools:
@@ -388,18 +355,23 @@ Imagine your team has a reusable component library for a banking application.
 1. **Designer creates Figma design**
 
    Defines button size, color, typography, spacing and states.
+
 2. **React developer creates component**
 
    Builds reusable Button component with CSS and props.
+
 3. **Developer tests individual component**
 
    Vitest + RTL for rendering, click, disabled and loading.
+
 4. **Storybook review**
 
    Displays all button variants independently in the browser.
+
 5. **Visual regression testing**
 
    Chromatic or Percy identifies unintended design changes.
+
 6. **QA browser testing**
 
    Playwright verifies browser behavior, responsiveness and accessibility.

@@ -2,7 +2,7 @@
 
 When performing optimistic UI updates via `useOptimistic`, if the underlying async action throws an error, **React automatically rolls back the optimistic UI state** to match the server state.
 
-```tsx
+```js
 const [optimisticItems, addOptimisticItem] = useOptimistic(
   items,
   (current, newItem) => [...current, newItem]

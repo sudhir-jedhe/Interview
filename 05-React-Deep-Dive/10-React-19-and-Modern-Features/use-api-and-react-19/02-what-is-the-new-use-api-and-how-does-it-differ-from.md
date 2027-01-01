@@ -8,12 +8,12 @@ While it looks like a hook, `use()` breaks the fundamental rules that govern tra
 
 The key technical difference lies in **where and how** `use()` can be called inside a component:
 
-| Feature                       | Traditional Hooks (`useState`, `useEffect`, `useContext`)                                                           | The `use()` API                                                                                     |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| **Conditional Calling**       | ❌ **FORBIDDEN.** Must be called at the top level. Cannot be placed inside `if` statements, loops, or early returns. | ✅ **ALLOWED.** Can be called conditionally inside `if` blocks, `try/catch`, or loops.               |
-| **Resource Types**            | Manages component state, lifecycles, or context values.                                                             | Accepts a **Promise** or a **React Context**.                                                       |
-| **Integration with Suspense** | Needs custom wrapper libraries (or manual `useEffect` + `useState`) to trigger Suspense boundaries.                 | **Native Suspense support.** Passing a Promise automatically suspends the component until resolved. |
-| **Call Location**             | Only inside the body of a React Function Component or Custom Hook.                                                  | Can be called conditionally inside components and render functions.                                 |
+| Feature                       | Traditional Hooks (`useState`, `useEffect`, `useContext`)                                                            | The `use()` API                                                                                     |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **Conditional Calling**       | ❌ **FORBIDDEN.** Must be called at the top level. Cannot be placed inside `if` statements, loops, or early returns. | ✅ **ALLOWED.** Can be called conditionally inside `if` blocks, `try/catch`, or loops.              |
+| **Resource Types**            | Manages component state, lifecycles, or context values.                                                              | Accepts a **Promise** or a **React Context**.                                                       |
+| **Integration with Suspense** | Needs custom wrapper libraries (or manual `useEffect` + `useState`) to trigger Suspense boundaries.                  | **Native Suspense support.** Passing a Promise automatically suspends the component until resolved. |
+| **Call Location**             | Only inside the body of a React Function Component or Custom Hook.                                                   | Can be called conditionally inside components and render functions.                                 |
 
 ---
 
@@ -23,7 +23,7 @@ When you pass a Promise to `use(promise)`, React suspends rendering until the Pr
 
 ### Code Example: Conditional Promise Resolution
 
-```tsx
+```js
 import { use, Suspense } from 'react';
 
 // Fetching function returning a Promise
@@ -76,7 +76,7 @@ export function App() {
 
 ### Code Example: Conditional Context Consumption
 
-```tsx
+```js
 import { createContext, use } from 'react';
 
 const ThemeContext = createContext<'light' | 'dark'>('light');

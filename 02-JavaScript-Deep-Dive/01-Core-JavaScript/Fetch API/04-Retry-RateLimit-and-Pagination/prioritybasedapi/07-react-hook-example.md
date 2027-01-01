@@ -1,36 +1,33 @@
 # React Hook Example
 
-```tsx
+```js
 function usePriorityFetch() {
   const [data, setData] = useState({});
 
   const fetchData = async () => {
-    const [user, permissions] =
-      await Promise.all([
-        fetchUser(),
-        fetchPermissions(),
-      ]);
+    const [user, permissions] = await Promise.all([
+      fetchUser(),
+      fetchPermissions(),
+    ]);
 
-    setData(prev => ({
+    setData((prev) => ({
       ...prev,
       user,
-      permissions
+      permissions,
     }));
 
-    const notifications =
-      await fetchNotifications();
+    const notifications = await fetchNotifications();
 
-    setData(prev => ({
+    setData((prev) => ({
       ...prev,
-      notifications
+      notifications,
     }));
 
-    fetchAnalytics().then(
-      analytics =>
-        setData(prev => ({
-          ...prev,
-          analytics
-        }))
+    fetchAnalytics().then((analytics) =>
+      setData((prev) => ({
+        ...prev,
+        analytics,
+      })),
     );
   };
 
@@ -38,5 +35,4 @@ function usePriorityFetch() {
 }
 ```
 
-***
-
+---

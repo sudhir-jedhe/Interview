@@ -13,12 +13,11 @@ const user = {};
 
 Object.defineProperty(user, "role", {
   value: "admin",
-  configurable: true // Allows deletion
+  configurable: true, // Allows deletion
 });
 
 delete user.role; // Returns true
 console.log(user.role); // undefined
-
 ```
 
 **2. Changing descriptor settings later:**
@@ -30,17 +29,16 @@ const config = {};
 Object.defineProperty(config, "apiKey", {
   value: "SECRET_123",
   writable: false,
-  configurable: true // Allows future descriptor changes
+  configurable: true, // Allows future descriptor changes
 });
 
 // Since configurable is true, we can toggle writable back to true
 Object.defineProperty(config, "apiKey", {
-  writable: true
+  writable: true,
 });
 
 config.apiKey = "NEW_KEY"; // Works!
 console.log(config.apiKey); // "NEW_KEY"
-
 ```
 
 **3. Switching between data and accessor descriptors:**
@@ -50,27 +48,28 @@ const item = {};
 
 Object.defineProperty(item, "price", {
   value: 100,
-  configurable: true
+  configurable: true,
 });
 
 // Convert standard value into getter/setter
 Object.defineProperty(item, "price", {
-  get() { return "$100"; }
+  get() {
+    return "$100";
+  },
 });
 
 console.log(item.price); // "$100"
-
 ```
 
 ---
 
 **What Happens If `configurable: false`?**
 
-* `delete obj.prop` fails (returns `false` or throws a `TypeError` in strict mode).
-* Calling `Object.defineProperty()` to change `enumerable`, `configurable`, or to switch between getters/values throws a `TypeError`.
-* **One Exception:** If `configurable: false` but `writable: true`, you can still flip `writable` from `true` to `false` (a one-way lock), but not back to `true`.
+- `delete obj.prop` fails (returns `false` or throws a `TypeError` in strict mode).
+- Calling `Object.defineProperty()` to change `enumerable`, `configurable`, or to switch between getters/values throws a `TypeError`.
+- **One Exception:** If `configurable: false` but `writable: true`, you can still flip `writable` from `true` to `false` (a one-way lock), but not back to `true`.
 
-/**************************/
+/************\*\*************/
 
 # **2.3.3 **`configurable`** – Senior JavaScript / React Developer Interview Preparation**
 
@@ -98,7 +97,7 @@ Object.defineProperty(user, "role", {
   value: "admin",
   writable: true,
   enumerable: true,
-  configurable: true
+  configurable: true,
 });
 
 delete user.role;
@@ -114,12 +113,10 @@ This is an important interview distinction.
 
 ```js
 const user = {
-  name: "Sudhir"
+  name: "Sudhir",
 };
 
-console.log(
-  Object.getOwnPropertyDescriptor(user, "name")
-);
+console.log(Object.getOwnPropertyDescriptor(user, "name"));
 ```
 
 Output:
@@ -139,12 +136,10 @@ Output:
 const user = {};
 
 Object.defineProperty(user, "name", {
-  value: "Sudhir"
+  value: "Sudhir",
 });
 
-console.log(
-  Object.getOwnPropertyDescriptor(user, "name")
-);
+console.log(Object.getOwnPropertyDescriptor(user, "name"));
 ```
 
 Output:
@@ -169,7 +164,7 @@ const account = {};
 
 Object.defineProperty(account, "accountId", {
   value: "ACC-101",
-  configurable: true
+  configurable: true,
 });
 
 console.log(delete account.accountId); // true
@@ -187,12 +182,12 @@ Object.defineProperty(account, "accountId", {
   value: "ACC-101",
   writable: false,
   enumerable: false,
-  configurable: true
+  configurable: true,
 });
 
 Object.defineProperty(account, "accountId", {
   writable: true,
-  enumerable: true
+  enumerable: true,
 });
 
 account.accountId = "ACC-999";
@@ -207,8 +202,8 @@ Because the property is configurable, its descriptor can be changed.
 
 JavaScript supports two main property types:
 
-* **Data property:** Stores a value and has `writable`.
-* **Accessor property:** Uses `get` and/or `set` functions.
+- **Data property:** Stores a value and has `writable`.
+- **Accessor property:** Uses `get` and/or `set` functions.
 
 With `configurable: true`, you can convert one type into the other.
 
@@ -218,13 +213,13 @@ const product = {};
 Object.defineProperty(product, "price", {
   value: 100,
   writable: true,
-  configurable: true
+  configurable: true,
 });
 
 Object.defineProperty(product, "price", {
   get() {
     return "$100";
-  }
+  },
 });
 
 console.log(product.price); // $100
@@ -247,7 +242,7 @@ Object.defineProperty(user, "role", {
   value: "admin",
   writable: true,
   enumerable: true,
-  configurable: false
+  configurable: false,
 });
 ```
 
@@ -299,12 +294,12 @@ const account = {};
 Object.defineProperty(account, "balance", {
   value: 5000,
   writable: true,
-  configurable: false
+  configurable: false,
 });
 
 // Allowed: one-way transition
 Object.defineProperty(account, "balance", {
-  writable: false
+  writable: false,
 });
 
 console.log(account.balance); // 5000
@@ -339,7 +334,7 @@ Object.defineProperty(user, "id", {
   value: 101,
   writable: false,
   enumerable: false,
-  configurable: false
+  configurable: false,
 });
 
 console.log(user.id); // 101
@@ -348,9 +343,7 @@ console.log(Object.keys(user)); // []
 
 console.log("id" in user); // true
 
-console.log(
-  Object.getOwnPropertyNames(user)
-); // ["id"]
+console.log(Object.getOwnPropertyNames(user)); // ["id"]
 ```
 
 Important: `enumerable: false` does not make a property private or inaccessible.
@@ -366,14 +359,14 @@ const obj = {};
 
 Object.defineProperty(obj, "name", {
   value: "Sudhir",
-  configurable: true
+  configurable: true,
 });
 
 Object.defineProperty(obj, "name", {
   value: "Developer",
   get() {
     return "Developer";
-  }
+  },
 }); // TypeError
 ```
 
@@ -394,11 +387,11 @@ Example:
 
 ```js
 const account = {
-  balance: 5000
+  balance: 5000,
 };
 
 Object.defineProperty(account, "balance", {
-  configurable: false
+  configurable: false,
 });
 
 account.balance = 6000; // Allowed
@@ -417,14 +410,14 @@ Imagine a financial application where the API version should not accidentally be
 
 ```js
 const applicationConfig = {
-  environment: "production"
+  environment: "production",
 };
 
 Object.defineProperty(applicationConfig, "apiVersion", {
   value: "v1",
   writable: false,
   configurable: false,
-  enumerable: true
+  enumerable: true,
 });
 
 applicationConfig.environment = "staging"; // Allowed
@@ -440,12 +433,12 @@ This is useful for preventing accidental changes to application metadata. It is 
 
 Consider:
 
-```jsx
+```js
 import { useState } from "react";
 
 function Account() {
   const [account, setAccount] = useState({
-    balance: 5000
+    balance: 5000,
   });
 
   function updateBalance() {
@@ -453,11 +446,7 @@ function Account() {
     setAccount(account);
   }
 
-  return (
-    <button onClick={updateBalance}>
-      Update Balance
-    </button>
-  );
+  return <button onClick={updateBalance}>Update Balance</button>;
 }
 ```
 
@@ -467,9 +456,9 @@ A better implementation:
 
 ```js
 function updateBalance() {
-  setAccount(previous => ({
+  setAccount((previous) => ({
     ...previous,
-    balance: 6000
+    balance: 6000,
   }));
 }
 ```
@@ -532,8 +521,8 @@ It freezes the object's own properties, not recursively nested objects. Nested o
 
 const obj = {};\
 Object.defineProperty(obj, 'x', {\
-  value: 10,\
-  configurable: true\
+ value: 10,\
+ configurable: true\
 });\
 console.log(delete obj.x);
 
@@ -549,9 +538,9 @@ TypeError
 
 const obj = {};\
 Object.defineProperty(obj, 'x', {\
-  value: 10,\
-  writable: true,\
-  configurable: false\
+ value: 10,\
+ writable: true,\
+ configurable: false\
 });\
 obj.x = 20;\
 console.log(obj.x);
@@ -568,12 +557,12 @@ TypeError
 
 const obj = {};\
 Object.defineProperty(obj, 'x', {\
-  value: 10,\
-  writable: false,\
-  configurable: false\
+ value: 10,\
+ writable: false,\
+ configurable: false\
 });\
 Object.defineProperty(obj, 'x', {\
-  writable: true\
+ writable: true\
 });
 
 Works
@@ -588,11 +577,11 @@ Sets x to undefined
 
 const obj = {};\
 Object.defineProperty(obj, 'x', {\
-  value: 10,\
-  configurable: true\
+ value: 10,\
+ configurable: true\
 });\
 Object.defineProperty(obj, 'x', {\
-  get() { return 50; }\
+ get() { return 50; }\
 });\
 console.log(obj.x);
 
@@ -655,7 +644,7 @@ Object.defineProperty(user, "id", {
   value: 101,
   writable: false,
   enumerable: true,
-  configurable: false
+  configurable: false,
 });
 
 console.log(user.id); // 101
@@ -678,19 +667,19 @@ console.log(user.id); // 101 (non-strict mode)
 
 Remember:
 
-* Data properties use `value` and `writable`.
-* Accessor properties use `get` and `set`.
-* A descriptor cannot combine `value`/`writable` with `get`/`set`.
+- Data properties use `value` and `writable`.
+- Accessor properties use `get` and `set`.
+- A descriptor cannot combine `value`/`writable` with `get`/`set`.
 
 ### **Example: Updating an existing property**
 
 ```js
 const account = {
-  balance: 5000
+  balance: 5000,
 };
 
 Object.defineProperty(account, "balance", {
-  writable: false
+  writable: false,
 });
 
 console.log(account.balance); // 5000
@@ -704,12 +693,10 @@ This distinction is important:
 const account = {};
 
 Object.defineProperty(account, "balance", {
-  value: 5000
+  value: 5000,
 });
 
-console.log(
-  Object.getOwnPropertyDescriptor(account, "balance")
-);
+console.log(Object.getOwnPropertyDescriptor(account, "balance"));
 ```
 
 Output:
@@ -746,22 +733,22 @@ Object.defineProperties(account, {
     value: "ACC-101",
     writable: false,
     enumerable: true,
-    configurable: false
+    configurable: false,
   },
 
   balance: {
     value: 5000,
     writable: true,
     enumerable: true,
-    configurable: true
+    configurable: true,
   },
 
   accountType: {
     value: "Savings",
     writable: true,
     enumerable: true,
-    configurable: true
-  }
+    configurable: true,
+  },
 });
 
 console.log(account.accountNumber); // ACC-101
@@ -775,10 +762,10 @@ All three properties have independent descriptor configurations.
 
 Suppose you are creating an account object with:
 
-* Account ID: Read-only.
-* Balance: Read-write.
-* Account type: Read-only.
-* Internal metadata: Non-enumerable.
+- Account ID: Read-only.
+- Balance: Read-write.
+- Account type: Read-only.
+- Internal metadata: Non-enumerable.
 
 ```js
 const account = {};
@@ -788,29 +775,29 @@ Object.defineProperties(account, {
     value: "ACC-1001",
     writable: false,
     enumerable: true,
-    configurable: false
+    configurable: false,
   },
 
   balance: {
     value: 25000,
     writable: true,
     enumerable: true,
-    configurable: true
+    configurable: true,
   },
 
   accountType: {
     value: "Savings",
     writable: false,
     enumerable: true,
-    configurable: false
+    configurable: false,
   },
 
   internalCode: {
     value: "BANK-IND-01",
     writable: false,
     enumerable: false,
-    configurable: false
-  }
+    configurable: false,
+  },
 });
 
 account.balance = 30000;
@@ -845,11 +832,10 @@ Object.defineProperty(user, "name", {
   value: "Sudhir",
   writable: false,
   enumerable: true,
-  configurable: true
+  configurable: true,
 });
 
-const descriptor =
-  Object.getOwnPropertyDescriptor(user, "name");
+const descriptor = Object.getOwnPropertyDescriptor(user, "name");
 
 console.log(descriptor);
 ```
@@ -871,11 +857,10 @@ It returns a new descriptor object containing the property's descriptor informat
 
 ```js
 const account = {
-  balance: 5000
+  balance: 5000,
 };
 
-const descriptor =
-  Object.getOwnPropertyDescriptor(account, "balance");
+const descriptor = Object.getOwnPropertyDescriptor(account, "balance");
 
 if (descriptor.writable) {
   console.log("Balance can be modified");
@@ -896,14 +881,12 @@ Balance can be modified
 
 ```js
 const parent = {
-  role: "admin"
+  role: "admin",
 };
 
 const child = Object.create(parent);
 
-console.log(
-  Object.getOwnPropertyDescriptor(child, "role")
-); // undefined
+console.log(Object.getOwnPropertyDescriptor(child, "role")); // undefined
 
 console.log(child.role); // admin
 ```
@@ -911,9 +894,7 @@ console.log(child.role); // admin
 To inspect the inherited descriptor:
 
 ```js
-console.log(
-  Object.getOwnPropertyDescriptor(parent, "role")
-);
+console.log(Object.getOwnPropertyDescriptor(parent, "role"));
 ```
 
 ## **4. Comparison of all three methods**
@@ -930,9 +911,9 @@ console.log(
 
 **Easy way to remember:**
 
-* `defineProperty` = Create or modify one.
-* `defineProperties` = Create or modify many.
-* `getOwnPropertyDescriptor` = Inspect one.
+- `defineProperty` = Create or modify one.
+- `defineProperties` = Create or modify many.
+- `getOwnPropertyDescriptor` = Inspect one.
 
 ## **5. Practical descriptor manipulation**
 
@@ -948,26 +929,24 @@ Object.defineProperties(account, {
     value: "ACC-1001",
     writable: false,
     enumerable: true,
-    configurable: false
+    configurable: false,
   },
 
   balance: {
     value: 10000,
     writable: true,
     enumerable: true,
-    configurable: true
-  }
+    configurable: true,
+  },
 });
 
 // Step 1: Read account ID descriptor
-const idDescriptor =
-  Object.getOwnPropertyDescriptor(account, "accountId");
+const idDescriptor = Object.getOwnPropertyDescriptor(account, "accountId");
 
 console.log(idDescriptor.writable); // false
 
 // Step 2: Read balance descriptor
-const balanceDescriptor =
-  Object.getOwnPropertyDescriptor(account, "balance");
+const balanceDescriptor = Object.getOwnPropertyDescriptor(account, "balance");
 
 console.log(balanceDescriptor.writable); // true
 
@@ -978,12 +957,10 @@ console.log(account.balance); // 15000
 
 // Step 4: Make balance read-only
 Object.defineProperty(account, "balance", {
-  writable: false
+  writable: false,
 });
 
-console.log(
-  Object.getOwnPropertyDescriptor(account, "balance")
-);
+console.log(Object.getOwnPropertyDescriptor(account, "balance"));
 ```
 
 This demonstrates defining, inspecting, and modifying property descriptors.
@@ -996,7 +973,7 @@ For example, instead of allowing direct balance modification, expose a getter an
 
 ```js
 const account = {
-  _balance: 5000
+  _balance: 5000,
 };
 
 Object.defineProperty(account, "balance", {
@@ -1013,7 +990,7 @@ Object.defineProperty(account, "balance", {
     }
 
     this._balance = value;
-  }
+  },
 });
 
 account.balance = 7000;
@@ -1047,17 +1024,15 @@ These methods often appear in senior JavaScript interviews.
 ```js
 const user = {
   name: "Sudhir",
-  age: 30
+  age: 30,
 };
 
 Object.defineProperty(user, "id", {
   value: 101,
-  enumerable: false
+  enumerable: false,
 });
 
-console.log(
-  Object.getOwnPropertyDescriptors(user)
-);
+console.log(Object.getOwnPropertyDescriptors(user));
 ```
 
 This retrieves descriptors for `name`, `age`, and `id`, including the non-enumerable property.
@@ -1069,7 +1044,7 @@ const user = {};
 
 const result = Reflect.defineProperty(user, "id", {
   value: 101,
-  writable: false
+  writable: false,
 });
 
 console.log(result); // true
@@ -1077,8 +1052,8 @@ console.log(result); // true
 
 The difference:
 
-* `Object.defineProperty()` returns the target object or throws an exception if the definition fails.
-* `Reflect.defineProperty()` returns `true` or `false` when the definition succeeds or fails.
+- `Object.defineProperty()` returns the target object or throws an exception if the definition fails.
+- `Reflect.defineProperty()` returns `true` or `false` when the definition succeeds or fails.
 
 ## **8. Senior-level interview questions and answers**
 
@@ -1134,11 +1109,11 @@ Try predicting the output before checking the answers.
 
 const obj = {};\
 Object.defineProperty(obj, 'x', {\
-  value: 10,\
-  configurable: true\
+ value: 10,\
+ configurable: true\
 });\
 Object.defineProperty(obj, 'x', {\
-  writable: true\
+ writable: true\
 });\
 obj.x = 20;\
 console.log(obj.x);
@@ -1177,8 +1152,8 @@ The method only inspects own properties. role is inherited from parent.
 
 const obj = {};\
 Object.defineProperties(obj, {\
-  a: { value: 10, enumerable: true },\
-  b: { value: 20, enumerable: true }\
+ a: { value: 10, enumerable: true },\
+ b: { value: 20, enumerable: true }\
 });\
 console.log(Object.keys(obj));
 
@@ -1198,12 +1173,12 @@ Both properties explicitly have enumerable: true.
 
 const obj = {};\
 Object.defineProperty(obj, 'x', {\
-  value: 10,\
-  writable: true,\
-  configurable: false\
+ value: 10,\
+ writable: true,\
+ configurable: false\
 });\
 Object.defineProperty(obj, 'x', {\
-  writable: false\
+ writable: false\
 });\
 console.log(obj.x);
 
@@ -1223,7 +1198,7 @@ A non-configurable writable property can be changed to non-writable. Its value r
 
 const obj = { x: 10 };\
 console.log(\
-  Object.getOwnPropertyDescriptor(obj, 'missing')\
+ Object.getOwnPropertyDescriptor(obj, 'missing')\
 );
 
 null

@@ -1,18 +1,18 @@
 # Previous / Next Navigation
 
-```jsx
+```js
 const [current, setCurrent] = useState(0);
 ```
 
 Next:
 
-```jsx
+```js
 setCurrent((prev) => (prev + 1) % images.length);
 ```
 
 Previous:
 
-```jsx
+```js
 setCurrent((prev) => (prev === 0 ? images.length - 1 : prev - 1));
 ```
 
@@ -22,11 +22,10 @@ setCurrent((prev) => (prev === 0 ? images.length - 1 : prev - 1));
 
 Improves performance.
 
-```jsx
+```js
 {
   image.url;
 }
 ```
 
 ---
-

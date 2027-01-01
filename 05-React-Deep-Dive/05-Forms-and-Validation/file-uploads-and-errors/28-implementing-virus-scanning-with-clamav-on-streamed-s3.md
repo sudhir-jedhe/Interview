@@ -41,8 +41,8 @@ ClamAV's daemon (`clamd`) accepts raw TCP chunk streams using its `INSTREAM` com
 
 ```typescript
 // lib/clamav-stream.ts
-import net from 'node:net';
-import { Readable } from 'node:stream';
+import net from "node:net";
+import { Readable } from "node:stream";
 
 export interface ScanResult {
   isInfected: boolean;
@@ -50,24 +50,26 @@ export interface ScanResult {
   rawResponse: string;
 }
 
-const CLAMAV_HOST = process.env.CLAMAV_HOST || '127.0.0.1';
+const CLAMAV_HOST = process.env.CLAMAV_HOST || "127.0.0.1";
 const CLAMAV_PORT = Number(process.env.CLAMAV_PORT) || 3310;
 
 /**
  * Streams a Readable stream directly to ClamAV clamd over TCP without disk buffering.
  */
-export async function scanStreamWithClamAV(fileStream: Readable): Promise<ScanResult> {
+export async function scanStreamWithClamAV(
+  fileStream: Readable,
+): Promise<ScanResult> {
   return new Promise((resolve, reject) => {
     const socket = net.createConnection(CLAMAV_PORT, CLAMAV_HOST);
 
-    let responseBuffer = '';
+    let responseBuffer = "";
 
-    socket.on('connect', () => {
+    socket.on("connect", () => {
       // 1. Send the INSTREAM command (zINSTREAM ends with \0)
-      socket.write('zINSTREAM\0');
+      socket.write("zINSTREAM\0");
 
       // 2. Stream chunks formatted with 4-byte big-endian length prefix
-      fileStream.on('data', (chunk: Buffer) => {
+      fileStream.on("data", (chunk: Buffer) => {
         const lengthBuffer = Buffer.alloc(4);
         lengthBuffer.writeUInt32BE(chunk.length, 0);
 
@@ -75,33 +77,33 @@ export async function scanStreamWithClamAV(fileStream: Readable): Promise<ScanRe
         socket.write(chunk);
       });
 
-      fileStream.on('end', () => {
+      fileStream.on("end", () => {
         // 3. Send zero-length chunk to signal EOF
         const zeroChunk = Buffer.alloc(4);
         zeroChunk.writeUInt32BE(0, 0);
         socket.write(zeroChunk);
       });
 
-      fileStream.on('error', (err) => {
+      fileStream.on("error", (err) => {
         socket.destroy();
         reject(new Error(`File stream error: ${err.message}`));
       });
     });
 
-    socket.on('data', (data) => {
-      responseBuffer += data.toString('utf-8');
+    socket.on("data", (data) => {
+      responseBuffer += data.toString("utf-8");
     });
 
-    socket.on('end', () => {
+    socket.on("end", () => {
       const trimmed = responseBuffer.trim();
 
-      if (trimmed.endsWith('OK')) {
+      if (trimmed.endsWith("OK")) {
         resolve({ isInfected: false, rawResponse: trimmed });
-      } else if (trimmed.includes('FOUND')) {
+      } else if (trimmed.includes("FOUND")) {
         const match = trimmed.match(/stream:\s+(.+)\s+FOUND/);
         resolve({
           isInfected: true,
-          virusName: match ? match[1] : 'Unknown Malware',
+          virusName: match ? match[1] : "Unknown Malware",
           rawResponse: trimmed,
         });
       } else {
@@ -109,12 +111,11 @@ export async function scanStreamWithClamAV(fileStream: Readable): Promise<ScanRe
       }
     });
 
-    socket.on('error', (err) => {
+    socket.on("error", (err) => {
       reject(new Error(`ClamAV connection error: ${err.message}`));
     });
   });
 }
-
 ```
 
 ---
@@ -125,15 +126,15 @@ Use `@aws-sdk/lib-storage`'s `Upload` utility to handle streaming uploads to S3 
 
 ```typescript
 // app/api/upload-stream/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import { S3Client } from '@aws-sdk/client-s3';
-import { Upload } from '@aws-sdk/lib-storage';
-import { PassThrough, Readable } from 'node:stream';
-import { scanStreamWithClamAV } from '@/lib/clamav-stream';
-import { auth } from '@/lib/auth';
+import { NextRequest, NextResponse } from "next/server";
+import { S3Client } from "@aws-sdk/client-s3";
+import { Upload } from "@aws-sdk/lib-storage";
+import { PassThrough, Readable } from "node:stream";
+import { scanStreamWithClamAV } from "@/lib/clamav-stream";
+import { auth } from "@/lib/auth";
 
-export const runtime = 'nodejs'; // Node.js required for TCP sockets & PassThrough streams
-export const dynamic = 'force-dynamic';
+export const runtime = "nodejs"; // Node.js required for TCP sockets & PassThrough streams
+export const dynamic = "force-dynamic";
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION!,
@@ -147,16 +148,17 @@ export async function POST(req: NextRequest) {
   // 1. Authenticate user
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const contentType = req.headers.get('content-type') || 'application/octet-stream';
-  const fileName = req.headers.get('x-file-name') || 'unnamed-file';
-  const safeFileName = fileName.replace(/[^a-zA-Z0-9.-]/g, '_');
+  const contentType =
+    req.headers.get("content-type") || "application/octet-stream";
+  const fileName = req.headers.get("x-file-name") || "unnamed-file";
+  const safeFileName = fileName.replace(/[^a-zA-Z0-9.-]/g, "_");
   const fileKey = `uploads/verified/${crypto.randomUUID()}-${safeFileName}`;
 
   if (!req.body) {
-    return NextResponse.json({ error: 'Empty file payload' }, { status: 400 });
+    return NextResponse.json({ error: "Empty file payload" }, { status: 400 });
   }
 
   // Convert Web ReadableStream to Node.js Readable
@@ -197,15 +199,15 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json(
         {
-          status: 'rejected',
+          status: "rejected",
           error: `Upload rejected: Malware detected (${scanResult.virusName}).`,
         },
-        { status: 422 }
+        { status: 422 },
       );
     }
 
     return NextResponse.json({
-      status: 'success',
+      status: "success",
       fileKey,
       location: s3Result.Location,
     });
@@ -213,14 +215,13 @@ export async function POST(req: NextRequest) {
     // Abort S3 upload on socket or transmission failure
     await s3Upload.abort().catch(() => null);
 
-    console.error('Scan or upload failure:', error);
+    console.error("Scan or upload failure:", error);
     return NextResponse.json(
-      { error: error.message || 'Stream processing failed' },
-      { status: 500 }
+      { error: error.message || "Stream processing failed" },
+      { status: 500 },
     );
   }
 }
-
 ```
 
 ---
@@ -248,7 +249,7 @@ EXPOSE 3310
 
 ### Step 4: Client Upload Component with Streaming Status
 
-```tsx
+```js
 // app/components/StreamingScanUpload.tsx
 'use client';
 
@@ -344,7 +345,7 @@ export function StreamingScanUpload() {
 
 ### Core Operational Principles
 
-* **Zero Disk I/O:** Neither the Next.js server nor the ClamAV container writes temporary files to disk; the byte stream flows directly through network sockets.
-* **Stream Synchronization:** Using `PassThrough` splits the Node.js stream so both ClamAV and `@aws-sdk/lib-storage` consume identical chunks concurrently.
-* **Memory Bounds via `StreamMaxLength`:** Configure `StreamMaxLength` in `clamd.conf` to match your maximum allowed upload size. If a file exceeds this limit, ClamAV rejects the stream with `INSTREAM size limit exceeded`.
-* **Automatic Rollback:** If ClamAV detects malware, calling `s3Upload.abort()` immediately signals S3 to discard all uploaded multi-part chunks.
+- **Zero Disk I/O:** Neither the Next.js server nor the ClamAV container writes temporary files to disk; the byte stream flows directly through network sockets.
+- **Stream Synchronization:** Using `PassThrough` splits the Node.js stream so both ClamAV and `@aws-sdk/lib-storage` consume identical chunks concurrently.
+- **Memory Bounds via `StreamMaxLength`:** Configure `StreamMaxLength` in `clamd.conf` to match your maximum allowed upload size. If a file exceeds this limit, ClamAV rejects the stream with `INSTREAM size limit exceeded`.
+- **Automatic Rollback:** If ClamAV detects malware, calling `s3Upload.abort()` immediately signals S3 to discard all uploaded multi-part chunks.

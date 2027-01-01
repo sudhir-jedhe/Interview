@@ -2,7 +2,7 @@
 
 Use `AbortController` to cancel the previous API request when the component unmounts.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function CustomerForm({ customerId }) {
@@ -16,10 +16,9 @@ function CustomerForm({ customerId }) {
       try {
         setLoading(true);
 
-        const response = await fetch(
-          `/api/customers/${customerId}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`/api/customers/${customerId}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Failed to fetch customer");
@@ -54,8 +53,7 @@ function CustomerForm({ customerId }) {
 
 **How does it work?**
 
-* `AbortController` creates a cancellation controller.
-* `signal` connects the API request to that controller.
-* When the component unmounts, `controller.abort()` cancels the request.
-* The old API response cannot update the component through that aborted fetch.
-
+- `AbortController` creates a cancellation controller.
+- `signal` connects the API request to that controller.
+- When the component unmounts, `controller.abort()` cancels the request.
+- The old API response cannot update the component through that aborted fetch.

@@ -2,7 +2,7 @@
 
 A custom hook is just a regular JavaScript function that (1) calls one or more built-in hooks (`useState`, `useEffect`, `useRef`, etc.) or other custom hooks internally, and (2) is named starting with `use` by convention. That's it — there's no special React API for "declaring" a hook; it's purely a naming and usage convention that both React's linter and other developers rely on to know a function has hook-like behavior (stateful, order-sensitive, only callable from certain places).
 
-```jsx
+```js
 function useToggle(initialValue = false) {
   const [value, setValue] = useState(initialValue);
   const toggle = useCallback(() => setValue((v) => !v), []);
@@ -13,7 +13,7 @@ function Modal() {
   const [isOpen, toggleOpen] = useToggle(false);
   return (
     <>
-      <button onClick={toggleOpen}>{isOpen ? 'Close' : 'Open'}</button>
+      <button onClick={toggleOpen}>{isOpen ? "Close" : "Open"}</button>
       {isOpen && <div className="modal">Content</div>}
     </>
   );

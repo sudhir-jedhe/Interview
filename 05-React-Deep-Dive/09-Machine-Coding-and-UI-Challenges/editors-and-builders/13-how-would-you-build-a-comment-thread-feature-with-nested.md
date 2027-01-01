@@ -27,7 +27,6 @@ export interface CommentNode {
   replies: CommentNode[];
   isCollapsed?: boolean;
 }
-
 ```
 
 ---
@@ -50,7 +49,7 @@ Instead of writing complex loops, React handles hierarchical rendering naturally
 
 ### Complete Implementation (TypeScript & React)
 
-```tsx
+```js
 import React, { useState, memo, useCallback } from 'react';
 
 export interface CommentNode {
@@ -111,7 +110,7 @@ export const CommentItem: React.FC<CommentItemProps> = memo(({
       <div className="comment-header" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <strong>{comment.author.name}</strong>
         <span style={{ fontSize: '12px', color: '#6b7280' }}>{comment.createdAt}</span>
-        
+
         {hasReplies && (
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
@@ -189,7 +188,7 @@ Adding, deleting, or updating a reply deep inside a nested tree requires updatin
 export const addReplyToTree = (
   comments: CommentNode[],
   parentId: string,
-  newComment: CommentNode
+  newComment: CommentNode,
 ): CommentNode[] => {
   return comments.map((comment) => {
     if (comment.id === parentId) {
@@ -213,7 +212,7 @@ export const addReplyToTree = (
 // Helper to immutably remove a comment node from a nested tree
 export const deleteCommentFromTree = (
   comments: CommentNode[],
-  commentId: string
+  commentId: string,
 ): CommentNode[] => {
   return comments
     .filter((comment) => comment.id !== commentId)
@@ -227,12 +226,11 @@ export const deleteCommentFromTree = (
       return comment;
     });
 };
-
 ```
 
 ### Main Comment Thread Container (`CommentThread.tsx`)
 
-```tsx
+```js
 export const CommentThread: React.FC<{ initialComments: CommentNode[] }> = ({ initialComments }) => {
   const [comments, setComments] = useState<CommentNode[]>(initialComments);
 
@@ -312,7 +310,6 @@ interface NormalizedCommentsState {
   };
   rootIds: string[]; // Pointer IDs to top-level comments
 }
-
 ```
 
 In a normalized store, updating or deleting a reply only requires modifying two items in a hash map without traversing nested arrays.
@@ -369,13 +366,12 @@ export interface CommentNode {
 export interface NormalizedCommentsState {
   byId: Record<string, CommentNode>;
   rootIds: string[]; // Pointer IDs to top-level comments
-  
+
   // Actions
   addComment: (content: string, parentId?: string | null) => void;
   deleteComment: (commentId: string) => void;
   toggleCollapse: (commentId: string) => void;
 }
-
 ```
 
 ---
@@ -383,42 +379,42 @@ export interface NormalizedCommentsState {
 ### B. Zustand Store (`useCommentStore.ts`)
 
 ```typescript
-import { create } from 'zustand';
-import { immer } from 'zustand/middleware/immer';
-import { NormalizedCommentsState } from './types';
+import { create } from "zustand";
+import { immer } from "zustand/middleware/immer";
+import { NormalizedCommentsState } from "./types";
 
 export const useCommentStore = create<NormalizedCommentsState>()(
   immer((set) => ({
     byId: {
-      'comment-1': {
-        id: 'comment-1',
-        author: 'Sudhir',
-        content: 'This is a top-level comment!',
-        createdAt: '10m ago',
+      "comment-1": {
+        id: "comment-1",
+        author: "Sudhir",
+        content: "This is a top-level comment!",
+        createdAt: "10m ago",
         parentId: null,
-        childIds: ['comment-2'],
+        childIds: ["comment-2"],
       },
-      'comment-2': {
-        id: 'comment-2',
-        author: 'Kishori',
-        content: 'Replying to Sudhir!',
-        createdAt: '5m ago',
-        parentId: 'comment-1',
+      "comment-2": {
+        id: "comment-2",
+        author: "Kishori",
+        content: "Replying to Sudhir!",
+        createdAt: "5m ago",
+        parentId: "comment-1",
         childIds: [],
       },
     },
-    rootIds: ['comment-1'],
+    rootIds: ["comment-1"],
 
     // 1. ADD COMMENT OR REPLY
     addComment: (content, parentId = null) =>
       set((state) => {
         const newId = `comment-${Date.now()}`;
-        
+
         const newComment = {
           id: newId,
-          author: 'You',
+          author: "You",
           content,
-          createdAt: 'Just now',
+          createdAt: "Just now",
           parentId,
           childIds: [],
         };
@@ -469,12 +465,12 @@ export const useCommentStore = create<NormalizedCommentsState>()(
     toggleCollapse: (commentId) =>
       set((state) => {
         if (state.byId[commentId]) {
-          state.byId[commentId].isCollapsed = !state.byId[commentId].isCollapsed;
+          state.byId[commentId].isCollapsed =
+            !state.byId[commentId].isCollapsed;
         }
       }),
-  }))
+  })),
 );
-
 ```
 
 ---
@@ -483,7 +479,7 @@ export const useCommentStore = create<NormalizedCommentsState>()(
 
 Because components only select their specific `commentId` from the store, **adding a reply to Comment A will NOT re-render sibling Comment B**.
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useCommentStore } from './useCommentStore';
 
@@ -525,7 +521,7 @@ export const CommentItem: React.FC<CommentItemProps> = ({ commentId, depth = 0 }
       <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
         <strong>{comment.author}</strong>
         <span style={{ fontSize: '12px', color: '#718096' }}>{comment.createdAt}</span>
-        
+
         {comment.childIds.length > 0 && (
           <button onClick={() => toggleCollapse(comment.id)}>
             [{comment.isCollapsed ? `+ Show ${comment.childIds.length}` : '- Collapse'}]
@@ -613,8 +609,12 @@ If you are using Redux, Redux Toolkit provides a built-in utility called **`crea
 ### Redux Slice (`commentsSlice.ts`)
 
 ```typescript
-import { createSlice, createEntityAdapter, PayloadAction } from '@reduxjs/toolkit';
-import { CommentNode } from './types';
+import {
+  createSlice,
+  createEntityAdapter,
+  PayloadAction,
+} from "@reduxjs/toolkit";
+import { CommentNode } from "./types";
 
 // createEntityAdapter creates normalized { ids: [], entities: {} } structure
 const commentsAdapter = createEntityAdapter<CommentNode>({
@@ -626,21 +626,21 @@ const initialState = commentsAdapter.getInitialState({
 });
 
 export const commentsSlice = createSlice({
-  name: 'comments',
+  name: "comments",
   initialState,
   reducers: {
     addComment: (
       state,
-      action: PayloadAction<{ content: string; parentId: string | null }>
+      action: PayloadAction<{ content: string; parentId: string | null }>,
     ) => {
       const { content, parentId } = action.payload;
       const newId = `comment-${Date.now()}`;
 
       const newComment: CommentNode = {
         id: newId,
-        author: 'You',
+        author: "You",
         content,
-        createdAt: 'Just now',
+        createdAt: "Just now",
         parentId,
         childIds: [],
       };
@@ -679,11 +679,8 @@ export const commentsSlice = createSlice({
 export const { addComment, deleteComment } = commentsSlice.actions;
 
 // Export Redux Entity Selectors
-export const {
-  selectById: selectCommentById,
-  selectIds: selectAllCommentIds,
-} = commentsAdapter.getSelectors((state: any) => state.comments);
-
+export const { selectById: selectCommentById, selectIds: selectAllCommentIds } =
+  commentsAdapter.getSelectors((state: any) => state.comments);
 ```
 
 ---
@@ -702,7 +699,7 @@ Show me how to flatten a nested comment tree and render it efficiently using rea
 Rendering thousands of nested comments without performance degradation requires a two-step strategy:
 
 1. **Tree Flattening:** Convert the nested hierarchy into a flat 1D array while preserving `depth` metadata (indentation levels) and skipping children of collapsed nodes.
-2. **List Virtualization (`react-window`):** Render *only* the visible comments in the viewport DOM rather than thousands of elements simultaneously.
+2. **List Virtualization (`react-window`):** Render _only_ the visible comments in the viewport DOM rather than thousands of elements simultaneously.
 
 ---
 
@@ -746,7 +743,7 @@ export interface FlattenedCommentItem {
  */
 export function flattenCommentTree(
   nodes: CommentNode[],
-  depth = 0
+  depth = 0,
 ): FlattenedCommentItem[] {
   const result: FlattenedCommentItem[] = [];
 
@@ -773,7 +770,6 @@ export function flattenCommentTree(
 
   return result;
 }
-
 ```
 
 ---
@@ -782,7 +778,7 @@ export function flattenCommentTree(
 
 Using `FixedSizeList` from `react-window`, React will only mount the 10–15 comment elements currently visible inside the viewport window.
 
-```tsx
+```js
 import React, { useState, useMemo, useCallback } from 'react';
 import { FixedSizeList as List, ListChildComponentProps } from 'react-window';
 import { CommentNode, FlattenedCommentItem, flattenCommentTree } from './commentUtils';
@@ -909,7 +905,7 @@ export const VirtualizedCommentThread: React.FC<VirtualizedCommentThreadProps> =
 
 You can test this setup with thousands of nested nodes without UI slowdown:
 
-```tsx
+```js
 // Dummy data generator for testing 10,000+ comments
 const sampleComments: CommentNode[] = Array.from({ length: 1000 }).map((_, i) => ({
   id: `root_${i}`,
@@ -955,7 +951,7 @@ Show me how to support variable-height comments in react-window using VariableSi
 
 Supporting variable-height comments (where comments vary in length, have optional images, or expand when opened) in `react-window` requires using **`VariableSizeList`** instead of `FixedSizeList`.
 
-Because `VariableSizeList` needs to know the exact height of an item *before* rendering it, we dynamically measure each comment row DOM element after it renders and cache its height using a `ref`.
+Because `VariableSizeList` needs to know the exact height of an item _before_ rendering it, we dynamically measure each comment row DOM element after it renders and cache its height using a `ref`.
 
 ---
 
@@ -975,7 +971,7 @@ npm install -D @types/react-window
 
 Here is the complete solution using `VariableSizeList`, `useCallback`, and a custom measurement `ref`.
 
-```tsx
+```js
 import React, { useRef, useCallback, useEffect, useState, useMemo } from 'react';
 import { VariableSizeList as List, ListChildComponentProps } from 'react-window';
 import { CommentNode, FlattenedCommentItem, flattenCommentTree } from './commentUtils';
@@ -1009,7 +1005,7 @@ export const VariableHeightCommentThread: React.FC<Props> = ({ initialComments }
     // Only update and re-measure if the height actually changed
     if (rowHeightsRef.current[index] !== size) {
       rowHeightsRef.current[index] = size;
-      
+
       // CRITICAL: Notify react-window that item heights from this index onward have changed
       if (listRef.current) {
         listRef.current.resetAfterIndex(index, true);
@@ -1165,7 +1161,7 @@ export const VariableHeightCommentThread: React.FC<Props> = ({ initialComments }
 
 You can verify that variable-length comments render smoothly without text clipping or overlapping:
 
-```tsx
+```js
 export const sampleVariableComments: CommentNode[] = [
   {
     id: '1',
@@ -1254,7 +1250,7 @@ export interface FlattenedCommentItem {
 
 export function flattenCommentTree(
   nodes: CommentNode[],
-  depth = 0
+  depth = 0,
 ): FlattenedCommentItem[] {
   const result: FlattenedCommentItem[] = [];
 
@@ -1279,7 +1275,6 @@ export function flattenCommentTree(
 
   return result;
 }
-
 ```
 
 ---
@@ -1288,7 +1283,7 @@ export function flattenCommentTree(
 
 Here is the complete implementation integrating `InfiniteLoader` with `FixedSizeList`.
 
-```tsx
+```js
 import React, { useState, useMemo, useCallback } from 'react';
 import { FixedSizeList as List, ListChildComponentProps } from 'react-window';
 import InfiniteLoader from 'react-window-infinite-loader';

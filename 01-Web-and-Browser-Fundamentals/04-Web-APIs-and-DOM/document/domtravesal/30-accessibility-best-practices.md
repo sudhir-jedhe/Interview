@@ -4,7 +4,7 @@
 
 Only one item should be tabbable.
 
-```jsx
+```js
 tabIndex={
   selectedIndex === index
     ? 0
@@ -12,7 +12,7 @@ tabIndex={
 }
 ```
 
-***
+---
 
 ### Keyboard Navigation
 
@@ -29,11 +29,11 @@ Enter
 Space
 ```
 
-***
+---
 
 ### Announce Selection
 
-```jsx
+```js
 aria-selected="true"
 ```
 
@@ -43,11 +43,11 @@ Screen reader says:
 Documents Selected
 ```
 
-***
+---
 
 ### Expanded State
 
-```jsx
+```js
 aria-expanded="true"
 ```
 
@@ -57,7 +57,7 @@ Screen reader says:
 Documents Expanded
 ```
 
-***
+---
 
 ### Focus Visible
 
@@ -69,5 +69,4 @@ Documents Expanded
 
 Keyboard users can see focus.
 
-***
-
+---

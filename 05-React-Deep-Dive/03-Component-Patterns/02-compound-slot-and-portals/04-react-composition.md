@@ -1,6 +1,6 @@
 **React Composition** is a fundamental design pattern in React where components are built by **combining simpler, smaller components together** rather than relying on class inheritance or deep prop drilling.
 
-Instead of asking *"What properties does this component inherit?"*, React asks *"What components can I combine inside this component?"*
+Instead of asking _"What properties does this component inherit?"_, React asks _"What components can I combine inside this component?"_
 
 ---
 
@@ -10,7 +10,7 @@ The simplest form of composition uses the built-in `children` prop. This allows 
 
 ### Bad Approach (Rigid Props)
 
-```tsx
+```js
 // ❌ Rigid: Hardcodes layout and requires lots of specific props
 function Dialog({ title, message, showCancelButton, onConfirm, onCancel }) {
   return (
@@ -22,12 +22,11 @@ function Dialog({ title, message, showCancelButton, onConfirm, onCancel }) {
     </div>
   );
 }
-
 ```
 
 ### Good Approach (Composition with `children`)
 
-```tsx
+```js
 // ✅ Flexible: Acts as a generic container that accepts any JSX
 function Modal({ children }: { children: React.ReactNode }) {
   return <div className="modal-overlay"><div className="modal-content">{children}</div></div>;
@@ -55,7 +54,7 @@ function App() {
 
 If a container component needs multiple distinct "slots" (e.g., a header, sidebar, and body), you can pass JSX elements directly as custom props instead of just relying on `children`.
 
-```tsx
+```js
 interface SplitLayoutProps {
   sidebar: React.ReactNode;
   main: React.ReactNode;
@@ -92,7 +91,7 @@ Think of native HTML elements like `<select>` and `<option>`: they work together
 
 ### Example: Accordion Component
 
-```tsx
+```js
 import React, { useState, createContext, useContext } from 'react';
 
 // 1. Create Context for shared state
@@ -143,24 +142,32 @@ Accordion.Panel = function AccordionPanel({ index, children }: { index: number; 
 
 ### Usage of Compound Component
 
-```tsx
+```js
 // Clean, expressive UI composed at the consumption site
 export function FAQ() {
   return (
     <Accordion>
       <Accordion.Item index={0}>
-        <Accordion.Header index={0}>What is React Composition?</Accordion.Header>
-        <Accordion.Panel index={0}>It is a pattern for building flexible UIs by combining components.</Accordion.Panel>
+        <Accordion.Header index={0}>
+          What is React Composition?
+        </Accordion.Header>
+        <Accordion.Panel index={0}>
+          It is a pattern for building flexible UIs by combining components.
+        </Accordion.Panel>
       </Accordion.Item>
 
       <Accordion.Item index={1}>
-        <Accordion.Header index={1}>Why use it over Inheritance?</Accordion.Header>
-        <Accordion.Panel index={1}>React does not use class inheritance; composition is cleaner and more modular.</Accordion.Panel>
+        <Accordion.Header index={1}>
+          Why use it over Inheritance?
+        </Accordion.Header>
+        <Accordion.Panel index={1}>
+          React does not use class inheritance; composition is cleaner and more
+          modular.
+        </Accordion.Panel>
       </Accordion.Item>
     </Accordion>
   );
 }
-
 ```
 
 ---
@@ -171,10 +178,10 @@ Prop drilling happens when a parent component passes props down through multiple
 
 ### Before Composition (Prop Drilling)
 
-```tsx
+```js
 // ❌ App has to pass 'user' through Nav and Header even though only UserAvatar needs it
 function App() {
-  const [user] = useState({ name: 'Alex' });
+  const [user] = useState({ name: "Alex" });
   return <Page user={user} />;
 }
 
@@ -189,15 +196,14 @@ function Header({ user }) {
 function Nav({ user }) {
   return <UserAvatar user={user} />;
 }
-
 ```
 
 ### After Composition (No Prop Drilling)
 
-```tsx
+```js
 // ✅ Pass the pre-configured component directly as children
 function App() {
-  const [user] = useState({ name: 'Alex' });
+  const [user] = useState({ name: "Alex" });
 
   return (
     <Page>
@@ -217,7 +223,6 @@ function Header({ children }) {
 function Nav({ children }) {
   return <nav className="nav">{children}</nav>;
 }
-
 ```
 
 ---
@@ -243,7 +248,7 @@ Monolithic components start simple, but as new feature requests come in, they ac
 
 ### ❌ Before (Monolithic & Rigid)
 
-```tsx
+```js
 interface MonolithicCardProps {
   title: string;
   subtitle?: string;
@@ -313,7 +318,7 @@ We will break the `Card` down into composable sub-components (`Card.Header`, `Ca
 
 Create a React Context to manage shared state (like an expandable or hover state) between parent and child components without prop drilling:
 
-```tsx
+```js
 // CardContext.tsx
 import { createContext, useContext } from 'react';
 
@@ -342,7 +347,7 @@ export const CardContextProvider = CardContext.Provider;
 
 The parent `Card` component acts as the container and context provider:
 
-```tsx
+```js
 // Card.tsx
 import React, { useState } from 'react';
 import { CardContextProvider } from './CardContext';
@@ -381,7 +386,7 @@ export function Card({
 
 Build small, single-purpose components for each section of the card:
 
-```tsx
+```js
 // CardSubComponents.tsx
 import React from 'react';
 import { useCardContext } from './CardContext';
@@ -443,9 +448,9 @@ export function CardBadge({
 
 Namespace the sub-components onto `Card` so they can be imported cleanly together:
 
-```tsx
+```js
 // index.ts
-import { Card as CardRoot } from './Card';
+import { Card as CardRoot } from "./Card";
 import {
   CardImage,
   CardHeader,
@@ -453,7 +458,7 @@ import {
   CardBody,
   CardFooter,
   CardBadge,
-} from './CardSubComponents';
+} from "./CardSubComponents";
 
 export const Card = Object.assign(CardRoot, {
   Image: CardImage,
@@ -463,7 +468,6 @@ export const Card = Object.assign(CardRoot, {
   Footer: CardFooter,
   Badge: CardBadge,
 });
-
 ```
 
 ---
@@ -474,7 +478,7 @@ Now, developers can compose cards in any order, with any combination of elements
 
 ### Example A: Basic Product Card
 
-```tsx
+```js
 <Card>
   <Card.Image src="/laptop.jpg" alt="Pro Laptop" />
   <Card.Header>
@@ -488,14 +492,13 @@ Now, developers can compose cards in any order, with any combination of elements
     <button className="primary">Buy Now</button>
   </Card.Footer>
 </Card>
-
 ```
 
 ### Example B: Collapsible Article Card (New Layout Order)
 
 Notice how we easily moved the badge to the footer and added a custom icon without changing the `Card` component's source code:
 
-```tsx
+```js
 <Card collapsible defaultExpanded={false}>
   <Card.Header>
     <Card.Title>Click to Expand Article Details</Card.Title>
@@ -508,7 +511,6 @@ Notice how we easily moved the badge to the footer and added a custom icon witho
     <Card.Badge color="blue">Tutorial</Card.Badge>
   </Card.Footer>
 </Card>
-
 ```
 
 ---
@@ -534,7 +536,10 @@ Instead of building a single monolithic component or passing props through multi
 .container {
   max-width: 520px;
   margin: 60px auto;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   color: #0f172a;
 }
 
@@ -673,7 +678,6 @@ Instead of building a single monolithic component or passing props through multi
   padding: 24px;
   color: #94a3b8;
 }
-
 ```
 
 ---
@@ -682,7 +686,7 @@ Instead of building a single monolithic component or passing props through multi
 
 Here we create independent layout components that accept `children` so they can be arranged freely:
 
-```tsx
+```js
 // components.tsx
 import React from 'react';
 import styles from './TodoApp.module.css';
@@ -782,7 +786,7 @@ export function TodoItem({
 
 By bringing the composed components together, `App.tsx` reads like a readable layout tree with no prop drilling:
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { Card, InputForm, TodoList, TodoItem } from './components';
@@ -920,7 +924,7 @@ We will introduce a composable `TodoItem.EditField` slot inside `TodoItem`, givi
 
 Update `TodoItem` to accept an `isEditing` state and an optional `editForm` slot:
 
-```tsx
+```js
 // components.tsx
 import React from 'react';
 import styles from './TodoApp.module.css';
@@ -997,7 +1001,7 @@ TodoItem.EditInput = function TodoItemEditInput(
 
 In `App.tsx`, manage the `editingId` and `editText` state, and pass the edit controls dynamically through the `editForm` and `actions` slots:
 
-```tsx
+```js
 // App.tsx
 import React, { useState } from 'react';
 import { Card, InputForm, TodoList, TodoItem } from './components';
@@ -1189,7 +1193,7 @@ By wrapping the application in a `TodoProvider`, all todo state management (addi
 
 This file contains the context, the provider with `localStorage` persistence, and a custom `useTodo` hook for type-safe consumption.
 
-```tsx
+```js
 // src/TodoContext.tsx
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
@@ -1332,7 +1336,7 @@ export function useTodo() {
 
 Now, components consume the context directly using `useTodo()`. Notice how prop drilling for `onToggle`, `onDelete`, `onSave`, and list arrays is completely removed:
 
-```tsx
+```js
 // src/components.tsx
 import React, { useState } from 'react';
 import { useTodo, Filter, Todo } from './TodoContext';
@@ -1519,12 +1523,12 @@ function TodoItem({ todo }: { todo: Todo }) {
 
 Because state and handlers are encapsulated in the Context and consumed directly by the sub-components, `App.tsx` becomes a purely declarative layout tree:
 
-```tsx
+```js
 // src/App.tsx
-import React from 'react';
-import { TodoProvider } from './TodoContext';
-import { Card, InputForm, FilterBar, TodoList } from './components';
-import styles from './TodoApp.module.css';
+import React from "react";
+import { TodoProvider } from "./TodoContext";
+import { Card, InputForm, FilterBar, TodoList } from "./components";
+import styles from "./TodoApp.module.css";
 
 export function App() {
   return (
@@ -1549,7 +1553,6 @@ export function App() {
 }
 
 export default App;
-
 ```
 
 ---

@@ -2,7 +2,7 @@
 
 **Scenario:** You're building a 40-field settings form in React. A teammate wants every field fully controlled (`useState` + `value`/`onChange` for each), citing "it's the React way." Another teammate is concerned about re-render cost given the field count and wants to default to uncontrolled with refs, only reading values on submit. How do you reason about this trade-off, and is there a middle ground?
 
-**Diagnosis:** Neither position is universally correct — it depends on whether any UI in the form actually needs to *react* to keystrokes live.
+**Diagnosis:** Neither position is universally correct — it depends on whether any UI in the form actually needs to _react_ to keystrokes live.
 
 **When controlled is actually necessary:**
 
@@ -17,10 +17,10 @@
 
 **Middle ground: mostly uncontrolled, read via `FormData` on submit**
 
-```jsx
+```js
 function SettingsForm() {
   const formRef = useRef(null);
-  const [country, setCountry] = useState('US'); // ONLY this one is controlled, because it drives conditional UI
+  const [country, setCountry] = useState("US"); // ONLY this one is controlled, because it drives conditional UI
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -35,11 +35,15 @@ function SettingsForm() {
       <input name="displayName" defaultValue={initialData.displayName} />
 
       {/* the ONE field that needs to be controlled, because it drives conditional rendering */}
-      <select name="country" value={country} onChange={(e) => setCountry(e.target.value)}>
+      <select
+        name="country"
+        value={country}
+        onChange={(e) => setCountry(e.target.value)}
+      >
         <option value="US">United States</option>
         <option value="CA">Canada</option>
       </select>
-      {country === 'US' && <input name="state" placeholder="State" />}
+      {country === "US" && <input name="state" placeholder="State" />}
 
       <button type="submit">Save</button>
     </form>
@@ -47,4 +51,4 @@ function SettingsForm() {
 }
 ```
 
-**Why this is the right default for large forms:** each controlled field re-renders (at minimum) its own component on every keystroke; 40 controlled fields in one component means every keystroke in *any* field re-renders the *entire* form unless you've split it into per-field subcomponents — real, measurable cost at that scale, for zero UX benefit on fields nothing else depends on. Native `FormData` at submit time gives you the full payload with no per-keystroke cost at all, and it leans on `name`/`defaultValue` — the same uncontrolled-input model plain HTML forms already use — so you only pay the "React way" (controlled) cost exactly where live reactivity is genuinely required.
+**Why this is the right default for large forms:** each controlled field re-renders (at minimum) its own component on every keystroke; 40 controlled fields in one component means every keystroke in _any_ field re-renders the _entire_ form unless you've split it into per-field subcomponents — real, measurable cost at that scale, for zero UX benefit on fields nothing else depends on. Native `FormData` at submit time gives you the full payload with no per-keystroke cost at all, and it leans on `name`/`defaultValue` — the same uncontrolled-input model plain HTML forms already use — so you only pay the "React way" (controlled) cost exactly where live reactivity is genuinely required.

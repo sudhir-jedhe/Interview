@@ -35,7 +35,7 @@ React re-renders can easily cascade down a component tree. Measuring render dura
 
 React provides a built-in `<Profiler>` component that measures how often a component tree renders and the "cost" of rendering it.
 
-```tsx
+```js
 // src/components/PerformanceProfiler.tsx
 import React, { Profiler, ProfilerOnRenderCallback } from 'react';
 
@@ -73,16 +73,15 @@ Catch unnecessary component re-renders during development and automated integrat
 
 ```typescript
 // src/wdyr.ts (Import at the top of main.tsx/index.tsx in dev/test)
-import React from 'react';
+import React from "react";
 
-if (process.env.NODE_ENV === 'development') {
-  const whyDidYouRender = require('@welldone-software/why-did-you-render');
+if (process.env.NODE_ENV === "development") {
+  const whyDidYouRender = require("@welldone-software/why-did-you-render");
   whyDidYouRender(React, {
     trackAllPureComponents: true,
-    trackExtraHooks: [[require('react-redux'), 'useSelector']],
+    trackExtraHooks: [[require("react-redux"), "useSelector"]],
   });
 }
-
 ```
 
 ---
@@ -97,25 +96,24 @@ Run end-to-end tests under 4x or 6x CPU throttling to simulate low-end mobile de
 
 ```typescript
 // tests/performance-inp.spec.ts
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
 
-test('verify input responsiveness under 4x CPU slowdown', async ({ page }) => {
+test("verify input responsiveness under 4x CPU slowdown", async ({ page }) => {
   // 1. Establish CDP session to throttle CPU
   const client = await page.context().newCDPSession(page);
-  await client.send('Emulation.setCPUThrottlingRate', { rate: 4 }); // 4x Slowdown
+  await client.send("Emulation.setCPUThrottlingRate", { rate: 4 }); // 4x Slowdown
 
-  await page.goto('/complex-dashboard');
+  await page.goto("/complex-dashboard");
 
   const input = page.getByLabel(/filter items/i);
-  
+
   const startTime = Date.now();
-  await input.fill('searching for heavy query');
+  await input.fill("searching for heavy query");
   const duration = Date.now() - startTime;
 
   // Assert processing latency meets performance budget
   expect(duration).toBeLessThan(200); // 200ms INP threshold
 });
-
 ```
 
 ---
@@ -133,9 +131,8 @@ export function measureLongTasks() {
     }
   });
 
-  observer.observe({ type: 'longtask', buffered: true });
+  observer.observe({ type: "longtask", buffered: true });
 }
-
 ```
 
 ---
@@ -172,7 +169,7 @@ React SPAs frequently suffer from memory leaks caused by uncleaned event listene
 
 Rendering 10,000 DOM nodes simultaneously crashes browser rendering engines. Validate that lists use DOM virtualization (`react-window` / `tanstack-virtual`) to render only visible viewport items.
 
-```tsx
+```js
 // src/components/VirtualizedList.tsx
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useRef } from 'react';
@@ -235,7 +232,6 @@ Enforce performance budgets on every Pull Request using **Lighthouse CI (LHCI)**
     }
   }
 }
-
 ```
 
 ---

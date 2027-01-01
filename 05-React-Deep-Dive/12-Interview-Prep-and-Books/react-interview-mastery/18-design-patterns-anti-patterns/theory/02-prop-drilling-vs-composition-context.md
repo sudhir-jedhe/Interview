@@ -2,7 +2,7 @@
 
 Passing a prop through five layers of components that don't use it themselves, just to get it to a deeply nested consumer, couples every intermediate component to a prop it doesn't care about. It also makes refactors and renames expensive, since you have to touch every layer in between.
 
-```jsx
+```js
 // Before: theme drilled through Layout -> Header -> Nav -> UserMenu
 function Layout({ theme }) {
   return <Header theme={theme} />;
@@ -29,7 +29,7 @@ function UserMenu() {
 
 **Composition** — pass pre-built elements as `children` or named slot props, so intermediate components stay generic:
 
-```jsx
+```js
 // Layout no longer needs to know or forward "sidebar" content
 function Layout({ children, sidebar }) {
   return (
@@ -51,10 +51,10 @@ function App() {
 
 **Context** — for values genuinely needed by many distant, unrelated descendants (theme, auth, locale).
 
-| Aspect | Prop drilling | Context | Composition (children/render props) |
-| --- | --- | --- | --- |
-| Coupling | Every intermediate component must know about the prop | Intermediate components stay ignorant of the value | Intermediate components just render `children`, staying generic |
-| Best for | 1-2 levels deep, simple values | Global-ish concerns (theme, auth, locale) needed by many distant descendants | Passing pre-built elements/slots down through a fixed layout structure |
+| Aspect         | Prop drilling                                                   | Context                                                                                   | Composition (children/render props)                                                             |
+| -------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Coupling       | Every intermediate component must know about the prop           | Intermediate components stay ignorant of the value                                        | Intermediate components just render `children`, staying generic                                 |
+| Best for       | 1-2 levels deep, simple values                                  | Global-ish concerns (theme, auth, locale) needed by many distant descendants              | Passing pre-built elements/slots down through a fixed layout structure                          |
 | Common mistake | Drilling props 4+ levels through components that never use them | Overusing context for state that changes often, causing wide re-renders of every consumer | Reaching for context when plain composition (`<Layout sidebar={<X/>}>`) would have been simpler |
 
 Try composition first for layout-shaped problems; reach for context when a value is genuinely needed by many unrelated, deeply nested consumers.

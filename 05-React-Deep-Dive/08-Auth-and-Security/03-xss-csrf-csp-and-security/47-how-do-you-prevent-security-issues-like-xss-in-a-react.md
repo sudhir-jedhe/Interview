@@ -6,13 +6,12 @@ Preventing Cross-Site Scripting (XSS) in a React application relies on leveragin
 
 By default, React automatically escapes all values embedded in JSX expressions before rendering them to the DOM. String values inside `{}` are converted to plain text, preventing malicious HTML or script tags from executing.
 
-```tsx
+```js
 // Malicious user input
 const userInput = '<script>alert("Hacked!")</script>';
 
 // ✅ Safe: React renders this as string text, NOT executable HTML
 return <div>{userInput}</div>;
-
 ```
 
 ---
@@ -21,24 +20,22 @@ return <div>{userInput}</div>;
 
 `dangerouslySetInnerHTML` bypasses React's built-in escaping mechanism and injects raw HTML into the DOM.
 
-```tsx
+```js
 // ❌ Dangerous: Any script in userInput will execute!
 <div dangerouslySetInnerHTML={{ __innerHTML: userInput }} />
-
 ```
 
 ### If You MUST Render HTML (Sanitization)
 
 When rendering rich text or user-generated HTML, always sanitize the content first using a battle-tested library like **DOMPurify**:
 
-```tsx
-import DOMPurify from 'dompurify';
+```js
+import DOMPurify from "dompurify";
 
 // ✅ Safe: DOMPurify strips out <script> tags and malicious attributes
 const cleanHtml = DOMPurify.sanitize(userInput);
 
 return <div dangerouslySetInnerHTML={{ __innerHTML: cleanHtml }} />;
-
 ```
 
 ---
@@ -47,17 +44,16 @@ return <div dangerouslySetInnerHTML={{ __innerHTML: cleanHtml }} />;
 
 React escapes HTML inside JSX text, but **it does NOT automatically sanitize URL attributes** (such as `<a href="...">` or `<iframe src="...">`). If a user provides a URL starting with `javascript:`, clicking the link will execute arbitrary code.
 
-```tsx
+```js
 // ❌ Dangerous: User can supply "javascript:alert('Hacked!')"
 <a href={userProvidedUrl}>User Profile</a>
-
 ```
 
 ### The Fix: Validate URL Protocols
 
 Always validate or sanitize user-supplied URLs to ensure they use safe protocols (`http:`, `https:`, `mailto:`):
 
-```tsx
+```js
 function SafeLink({ url, children }: { url: string; children: React.ReactNode }) {
   const isSafe = url.startsWith('http://') || url.startsWith('https://') || url.startsWith('mailto:');
 
@@ -80,9 +76,9 @@ Content-Security-Policy: default-src 'self'; script-src 'self' https://trusted-c
 
 ```
 
-* **`script-src 'self'`**: Only allow scripts served from the same origin.
-* **Avoid `'unsafe-inline'**`: Prevents execution of inline `<script>` tags injected by attackers.
-* **Use Nonces or Hashes:** For inline scripts required during SSR or bundle bootstrapping, pass a server-generated cryptographically random nonce:
+- **`script-src 'self'`**: Only allow scripts served from the same origin.
+- **Avoid `'unsafe-inline'**`: Prevents execution of inline `<script>` tags injected by attackers.
+- **Use Nonces or Hashes:** For inline scripts required during SSR or bundle bootstrapping, pass a server-generated cryptographically random nonce:
 
 ```http
 Content-Security-Policy: script-src 'self' 'nonce-rAnd0m12345';
@@ -107,15 +103,14 @@ When using Server-Side Rendering (SSR) or React Server Components (RSC), initial
 
 Use libraries like **`serialize-javascript`** instead of raw `JSON.stringify()` to properly escape HTML entities and script boundaries:
 
-```tsx
-import serialize from 'serialize-javascript';
+```js
+import serialize from "serialize-javascript";
 
 <script
   dangerouslySetInnerHTML={{
     __html: `window.__INITIAL_STATE__ = ${serialize(initialState, { isJSON: true })};`,
   }}
-/>
-
+/>;
 ```
 
 ---
@@ -124,8 +119,8 @@ import serialize from 'serialize-javascript';
 
 If an attacker successfully executes an XSS vulnerability, their primary goal is usually stealing sensitive authentication tokens stored in `localStorage` or `sessionStorage`.
 
-* **Use `HttpOnly` Cookies:** Store session tokens or JWTs in HTTP cookies marked with `HttpOnly`, `Secure`, and `SameSite=Strict`. JavaScript cannot access `HttpOnly` cookies via `document.cookie`, preventing attackers from stealing tokens via XSS.
-* **Avoid `localStorage` for Sensitive Auth Tokens:** Tokens stored in `localStorage` are globally accessible to any script running on the page.
+- **Use `HttpOnly` Cookies:** Store session tokens or JWTs in HTTP cookies marked with `HttpOnly`, `Secure`, and `SameSite=Strict`. JavaScript cannot access `HttpOnly` cookies via `document.cookie`, preventing attackers from stealing tokens via XSS.
+- **Avoid `localStorage` for Sensitive Auth Tokens:** Tokens stored in `localStorage` are globally accessible to any script running on the page.
 
 ---
 

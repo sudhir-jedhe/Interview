@@ -33,26 +33,25 @@ By the time the server finishes fetching data and streams the actual HTML payloa
 
 Because RSC streams chunks progressively, multiple independent components might invoke `preinit` for the same asset:
 
-```tsx
+```js
 // Server Component A
-import { preinit } from 'react-dom';
+import { preinit } from "react-dom";
 
 export async function AnalyticsWidget() {
-  preinit('https://cdn.example.com/telemetry.js', { as: 'script' });
+  preinit("https://cdn.example.com/telemetry.js", { as: "script" });
   const data = await fetchAnalytics();
   return <div>{data.summary}</div>;
 }
 
 // Server Component B (rendered in the same tree)
 export async function UserTracker() {
-  preinit('https://cdn.example.com/telemetry.js', { as: 'script' });
+  preinit("https://cdn.example.com/telemetry.js", { as: "script" });
   return <div>Tracking active</div>;
 }
-
 ```
 
-* **Server-Side Registry:** React’s server renderer tracks an internal registry of dispatched resource URLs for the current stream session.
-* **Single Injection:** Even if `AnalyticsWidget` and `UserTracker` are rendered in separate `<Suspense>` boundaries that resolve at different times, React emits `<script async src="[https://cdn.example.com/telemetry.js](https://cdn.example.com/telemetry.js)"></script>` into the stream **only once**.
+- **Server-Side Registry:** React’s server renderer tracks an internal registry of dispatched resource URLs for the current stream session.
+- **Single Injection:** Even if `AnalyticsWidget` and `UserTracker` are rendered in separate `<Suspense>` boundaries that resolve at different times, React emits `<script async src="[https://cdn.example.com/telemetry.js](https://cdn.example.com/telemetry.js)"></script>` into the stream **only once**.
 
 ---
 
@@ -60,14 +59,14 @@ export async function UserTracker() {
 
 When `preinit` is used with stylesheets (`as: 'style'`), React coordinates with streaming `<Suspense>` boundaries:
 
-```tsx
-import { Suspense } from 'react';
-import { preinit } from 'react-dom';
+```js
+import { Suspense } from "react";
+import { preinit } from "react-dom";
 
 async function HeavyReport() {
   // 1. Injects stylesheet with precedence
-  preinit('/styles/report.css', { as: 'style', precedence: 'high' });
-  
+  preinit("/styles/report.css", { as: "style", precedence: "high" });
+
   // 2. Slow server data fetch
   const reportData = await getReportData();
   return <div className="report-grid">{reportData.title}</div>;
@@ -80,12 +79,11 @@ export default function Page() {
     </Suspense>
   );
 }
-
 ```
 
-* While `HeavyReport` is suspended awaiting `getReportData()`, the server emits the `<Suspense>` fallback HTML immediately along with the stylesheet hint.
-* The browser receives the stylesheet link and downloads the CSS.
-* When the server stream flushes the completed `HeavyReport` HTML, the browser already has the styles loaded, preventing Flash of Unstyled Content (FOUC).
+- While `HeavyReport` is suspended awaiting `getReportData()`, the server emits the `<Suspense>` fallback HTML immediately along with the stylesheet hint.
+- The browser receives the stylesheet link and downloads the CSS.
+- When the server stream flushes the completed `HeavyReport` HTML, the browser already has the styles loaded, preventing Flash of Unstyled Content (FOUC).
 
 ---
 
@@ -103,7 +101,7 @@ React emits standard modern HTML tags tailored to script types:
 
 **Key Operational Differences: Server vs. Client**
 
-* **On the Server (RSC / Streaming SSR):**
-Calls to `preinit` write `<script>` and `<link>` tags directly into the streaming HTML output chunks. They do not execute JavaScript or fetch network files on the Node.js/Edge runtime.
-* **On the Client (Hydration & SPA Navigation):**
-If a Client Component triggers `preinit` dynamically during navigation, React checks the DOM for existing elements and dynamically appends the tag to `document.head` if not already present.
+- **On the Server (RSC / Streaming SSR):**
+  Calls to `preinit` write `<script>` and `<link>` tags directly into the streaming HTML output chunks. They do not execute JavaScript or fetch network files on the Node.js/Edge runtime.
+- **On the Client (Hydration & SPA Navigation):**
+  If a Client Component triggers `preinit` dynamically during navigation, React checks the DOM for existing elements and dynamically appends the tag to `document.head` if not already present.

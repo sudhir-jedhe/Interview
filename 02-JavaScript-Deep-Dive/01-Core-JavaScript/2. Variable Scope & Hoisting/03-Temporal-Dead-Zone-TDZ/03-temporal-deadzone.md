@@ -347,7 +347,7 @@ ReferenceError
 
 ## React Bug #1
 
-```jsx
+```js
 function UserList() {
   const users = fetchUsers();
 
@@ -374,7 +374,7 @@ Arrow functions assigned to `const` are subject to TDZ.
 
 ### Fix
 
-```jsx
+```js
 function UserList() {
   const fetchUsers = () => [];
 
@@ -388,7 +388,7 @@ function UserList() {
 
 ## React Bug #2
 
-```jsx
+```js
 function Dashboard() {
   const query = useQuery({
     queryFn: fetchUsers,
@@ -417,7 +417,7 @@ used before initialization
 
 ## React Bug #3
 
-```jsx
+```js
 const value = createTheme();
 
 const createTheme = () => ({
@@ -529,7 +529,7 @@ ReferenceError
 
 ## Example 3 (React)
 
-```jsx
+```js
 function App() {
   const handler = () => {
     console.log(config);
@@ -973,7 +973,7 @@ Architect-Level One-Liner
 
 TDZ bugs usually appear when developers confuse hoisting with initialization. In React, the most common sources are arrow functions, hook callbacks, memoized values, configuration objects, and default parameter evaluation. With closures, the key question is not whether a variable is captured but whether the closure executes before or after the variable leaves its Temporal Dead Zone.
 
-********************
+---
 
 # **2.4.4 Temporal Dead Zone (TDZ) – Senior JavaScript & React Interview Preparation**
 
@@ -1034,7 +1034,7 @@ Why?
 
 Compare this with:
 
-```jsx
+```js
 function App() {
   useEffect(() => {
     loadData();
@@ -1140,7 +1140,7 @@ Common interview scenarios for senior React developers
 
 ### **Scenario 1: useEffect and function declaration**
 
-```jsx
+```js
 function Dashboard() {
   useEffect(() => {
     loadData();
@@ -1164,7 +1164,7 @@ A function declaration is initialized during scope setup and can normally be cal
 
 ### **Scenario 2: useEffect and const arrow function**
 
-```jsx
+```js
 function Dashboard() {
   useEffect(() => {
     loadData();
@@ -1188,12 +1188,9 @@ This also works because the effect callback executes after the component's rende
 
 ### **Scenario 3: useMemo**
 
-```jsx
+```js
 function App() {
-  const config = useMemo(
-    () => createConfig(),
-    []
-  );
+  const config = useMemo(() => createConfig(), []);
 
   const createConfig = () => ({
     theme: "dark",
@@ -1215,16 +1212,13 @@ Why?
 
 Correct:
 
-```jsx
+```js
 function App() {
   const createConfig = () => ({
     theme: "dark",
   });
 
-  const config = useMemo(
-    () => createConfig(),
-    []
-  );
+  const config = useMemo(() => createConfig(), []);
 
   return <div>{config.theme}</div>;
 }
@@ -1232,7 +1226,7 @@ function App() {
 
 ### **Scenario 4: useCallback**
 
-```jsx
+```js
 function App() {
   const handler = useCallback(() => {
     console.log(userId);
@@ -1250,7 +1244,7 @@ The callback is created during rendering, but its body executes later.
 
 ### **Scenario 5: Hook dependency array**
 
-```jsx
+```js
 function App() {
   const result = useMemo(() => userId * 2, [userId]);
 
@@ -1270,14 +1264,11 @@ Both the calculation expression and dependency array are evaluated during render
 
 Correct:
 
-```jsx
+```js
 function App() {
   const userId = 10;
 
-  const result = useMemo(
-    () => userId * 2,
-    [userId]
-  );
+  const result = useMemo(() => userId * 2, [userId]);
 
   return <p>{result}</p>;
 }

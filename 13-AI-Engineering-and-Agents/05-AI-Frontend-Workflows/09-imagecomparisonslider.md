@@ -1,6 +1,6 @@
 # ImageComparisonSlider
 
-```jsx
+```js
 import React, { Component } from "react";
 import PropTypes from "prop-types";
 import styles from "./index.module.css";
@@ -154,7 +154,7 @@ export default ImageComparisonSlider;
     display: inline-block;
     box-shadow: 0 1px 3px #000;
   }
-  
+
   .image {
     position: absolute;
     left: 0;
@@ -163,17 +163,17 @@ export default ImageComparisonSlider;
     height: 100%;
     overflow: hidden;
   }
-  
+
   .image > img {
     display: inline-block;
     vertical-align: middle;
   }
-  
+
   .overlay {
     width: 50%;
     z-index: 1;
   }
-  
+
   .slider {
     position: absolute;
     width: 50px;

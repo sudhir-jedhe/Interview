@@ -2,12 +2,12 @@
 
 When you need to track loading state or capture error messages returned by the server, pair the action with React 19's **`useActionState`**:
 
-```tsx
+```js
 // UpdateProfile.tsx (Client Component)
-'use client';
+"use client";
 
-import { useActionState } from 'react';
-import { updateProfile } from '@/app/actions';
+import { useActionState } from "react";
+import { updateProfile } from "@/app/actions";
 
 export function UpdateProfile() {
   // useActionState wraps the Server Action
@@ -18,19 +18,17 @@ export function UpdateProfile() {
 
   return (
     <form action={formAction}>
-      {state.error && <p style={{ color: 'red' }}>{state.error}</p>}
-      {state.success && <p style={{ color: 'green' }}>Profile updated!</p>}
+      {state.error && <p style={{ color: "red" }}>{state.error}</p>}
+      {state.success && <p style={{ color: "green" }}>Profile updated!</p>}
 
       <input type="text" name="username" disabled={isPending} />
 
       <button type="submit" disabled={isPending}>
-        {isPending ? 'Saving...' : 'Update'}
+        {isPending ? "Saving..." : "Update"}
       </button>
     </form>
   );
 }
-
 ```
 
 ---
-

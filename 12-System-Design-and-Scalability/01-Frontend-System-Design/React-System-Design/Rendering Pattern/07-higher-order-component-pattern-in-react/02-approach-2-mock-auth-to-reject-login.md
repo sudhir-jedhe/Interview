@@ -1,6 +1,6 @@
 ### Approach 2: Mock Auth to reject login
 
-```jsx
+```js
 jest.mock("./useUser", () => ({
   useUser: () => null,
 }));
@@ -11,4 +11,3 @@ expect(screen.getByText(/Please login/)).toBeInTheDocument();
 ```
 
 ---
-

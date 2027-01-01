@@ -7,33 +7,40 @@ Creating a custom hook like `useUrlState()` simplifies reading and updating quer
 This hook handles reading values, casting types (strings, numbers, booleans), updating parameters cleanly, and deleting empty values from the URL.
 
 ```javascript
-import { useCallback, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 /**
  * Custom Hook: Syncs component state with URL search params
- * 
+ *
  * @param {string} key - The query string key (e.g. 'q', 'page')
  * @param {any} defaultValue - Fallback value if key is missing from URL
  * @param {Object} options - Options (e.g., type casting, debounce)
  */
-export function useUrlState(key, defaultValue = '', { type = 'string', debounceMs = 0 } = {}) {
+export function useUrlState(
+  key,
+  defaultValue = "",
+  { type = "string", debounceMs = 0 } = {},
+) {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Helper to parse values from URL strings based on target type
-  const parseValue = useCallback((rawValue) => {
-    if (rawValue === null || rawValue === undefined) return defaultValue;
-    switch (type) {
-      case 'number': {
-        const parsed = Number(rawValue);
-        return isNaN(parsed) ? defaultValue : parsed;
+  const parseValue = useCallback(
+    (rawValue) => {
+      if (rawValue === null || rawValue === undefined) return defaultValue;
+      switch (type) {
+        case "number": {
+          const parsed = Number(rawValue);
+          return isNaN(parsed) ? defaultValue : parsed;
+        }
+        case "boolean":
+          return rawValue === "true";
+        default:
+          return rawValue;
       }
-      case 'boolean':
-        return rawValue === 'true';
-      default:
-        return rawValue;
-    }
-  }, [defaultValue, type]);
+    },
+    [defaultValue, type],
+  );
 
   // Read current value from URL
   const urlValue = parseValue(searchParams.get(key));
@@ -47,21 +54,32 @@ export function useUrlState(key, defaultValue = '', { type = 'string', debounceM
   }, [urlValue]);
 
   // Update URL search parameters
-  const updateUrl = useCallback((newValue) => {
-    setSearchParams((prevParams) => {
-      const nextParams = new URLSearchParams(prevParams);
-      const valueToSet = typeof newValue === 'function' ? newValue(parseValue(nextParams.get(key))) : newValue;
+  const updateUrl = useCallback(
+    (newValue) => {
+      setSearchParams((prevParams) => {
+        const nextParams = new URLSearchParams(prevParams);
+        const valueToSet =
+          typeof newValue === "function"
+            ? newValue(parseValue(nextParams.get(key)))
+            : newValue;
 
-      // Clean up empty, null, or default values from URL string
-      if (valueToSet === '' || valueToSet === null || valueToSet === undefined || valueToSet === defaultValue) {
-        nextParams.delete(key);
-      } else {
-        nextParams.set(key, String(valueToSet));
-      }
+        // Clean up empty, null, or default values from URL string
+        if (
+          valueToSet === "" ||
+          valueToSet === null ||
+          valueToSet === undefined ||
+          valueToSet === defaultValue
+        ) {
+          nextParams.delete(key);
+        } else {
+          nextParams.set(key, String(valueToSet));
+        }
 
-      return nextParams;
-    });
-  }, [key, defaultValue, setSearchParams, parseValue]);
+        return nextParams;
+      });
+    },
+    [key, defaultValue, setSearchParams, parseValue],
+  );
 
   // Handle debounced updates if debounceMs is configured
   useEffect(() => {
@@ -77,18 +95,20 @@ export function useUrlState(key, defaultValue = '', { type = 'string', debounceM
   }, [internalValue, urlValue, updateUrl, debounceMs]);
 
   // Setter function returning standard setState behavior or debounced local updates
-  const setValue = useCallback((val) => {
-    if (debounceMs) {
-      setInternalValue(val);
-    } else {
-      setInternalValue(val);
-      updateUrl(val);
-    }
-  }, [debounceMs, updateUrl]);
+  const setValue = useCallback(
+    (val) => {
+      if (debounceMs) {
+        setInternalValue(val);
+      } else {
+        setInternalValue(val);
+        updateUrl(val);
+      }
+    },
+    [debounceMs, updateUrl],
+  );
 
   return [internalValue, setValue];
 }
-
 ```
 
 ---
@@ -97,19 +117,19 @@ export function useUrlState(key, defaultValue = '', { type = 'string', debounceM
 
 Notice how `useUrlState` abstracts away `URLSearchParams` operations into familiar `[value, setValue]` tuples:
 
-```jsx
-import React from 'react';
-import { useUrlState } from './useUrlState';
+```js
+import React from "react";
+import { useUrlState } from "./useUrlState";
 
 export function FilterControls() {
   // 1. Debounced string search param: ?q=...
-  const [query, setQuery] = useUrlState('q', '', { debounceMs: 400 });
+  const [query, setQuery] = useUrlState("q", "", { debounceMs: 400 });
 
   // 2. Numeric page param: ?page=...
-  const [page, setPage] = useUrlState('page', 1, { type: 'number' });
+  const [page, setPage] = useUrlState("page", 1, { type: "number" });
 
   // 3. Numeric limit param: ?limit=...
-  const [limit, setLimit] = useUrlState('limit', 5, { type: 'number' });
+  const [limit, setLimit] = useUrlState("limit", 5, { type: "number" });
 
   const handleQueryChange = (e) => {
     setQuery(e.target.value);
@@ -117,7 +137,7 @@ export function FilterControls() {
   };
 
   return (
-    <div style={{ display: 'flex', gap: '10px', margin: '20px 0' }}>
+    <div style={{ display: "flex", gap: "10px", margin: "20px 0" }}>
       {/* Search Input */}
       <input
         type="text"
@@ -138,13 +158,10 @@ export function FilterControls() {
         Prev Page
       </button>
       <span>Current Page: {page}</span>
-      <button onClick={() => setPage((p) => p + 1)}>
-        Next Page
-      </button>
+      <button onClick={() => setPage((p) => p + 1)}>Next Page</button>
     </div>
   );
 }
-
 ```
 
 ---
@@ -165,42 +182,52 @@ Here is the updated `useUrlState` hook with **array support**, type casting, and
 ### Refactored Hook with Array Support
 
 ```javascript
-import { useCallback, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 /**
  * Custom Hook: Syncs component state with URL search params (Supports Arrays)
- * 
+ *
  * @param {string} key - The query string key (e.g. 'category', 'tags')
  * @param {any} defaultValue - Fallback value if missing from URL
  * @param {Object} options - Config options ({ type: 'string'|'number'|'boolean'|'array', arraySeparator: ',' })
  */
-export function useUrlState(key, defaultValue = '', { type = 'string', arraySeparator = ',', debounceMs = 0 } = {}) {
+export function useUrlState(
+  key,
+  defaultValue = "",
+  { type = "string", arraySeparator = ",", debounceMs = 0 } = {},
+) {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Helper: Parses raw string from URL into typed value or array
-  const parseValue = useCallback((rawValue) => {
-    if (rawValue === null || rawValue === undefined || rawValue === '') {
-      return defaultValue;
-    }
-
-    if (type === 'array') {
-      // Split comma-separated string into an array and strip empty whitespace
-      const items = rawValue.split(arraySeparator).map((item) => item.trim()).filter(Boolean);
-      return items.length > 0 ? items : defaultValue;
-    }
-
-    switch (type) {
-      case 'number': {
-        const parsed = Number(rawValue);
-        return isNaN(parsed) ? defaultValue : parsed;
+  const parseValue = useCallback(
+    (rawValue) => {
+      if (rawValue === null || rawValue === undefined || rawValue === "") {
+        return defaultValue;
       }
-      case 'boolean':
-        return rawValue === 'true';
-      default:
-        return rawValue;
-    }
-  }, [defaultValue, type, arraySeparator]);
+
+      if (type === "array") {
+        // Split comma-separated string into an array and strip empty whitespace
+        const items = rawValue
+          .split(arraySeparator)
+          .map((item) => item.trim())
+          .filter(Boolean);
+        return items.length > 0 ? items : defaultValue;
+      }
+
+      switch (type) {
+        case "number": {
+          const parsed = Number(rawValue);
+          return isNaN(parsed) ? defaultValue : parsed;
+        }
+        case "boolean":
+          return rawValue === "true";
+        default:
+          return rawValue;
+      }
+    },
+    [defaultValue, type, arraySeparator],
+  );
 
   // Read value from URL
   const urlValue = parseValue(searchParams.get(key));
@@ -214,36 +241,45 @@ export function useUrlState(key, defaultValue = '', { type = 'string', arraySepa
   }, [JSON.stringify(urlValue)]); // Stringify keeps array equality checks stable
 
   // Helper: Formats typed value/array back into string for URL
-  const formatValueForUrl = useCallback((val) => {
-    if (Array.isArray(val)) {
-      return val.filter(Boolean).join(arraySeparator);
-    }
-    return String(val);
-  }, [arraySeparator]);
+  const formatValueForUrl = useCallback(
+    (val) => {
+      if (Array.isArray(val)) {
+        return val.filter(Boolean).join(arraySeparator);
+      }
+      return String(val);
+    },
+    [arraySeparator],
+  );
 
   // Update URL Search Params
-  const updateUrl = useCallback((newValue) => {
-    setSearchParams((prevParams) => {
-      const nextParams = new URLSearchParams(prevParams);
-      const rawResolved = typeof newValue === 'function' 
-        ? newValue(parseValue(nextParams.get(key))) 
-        : newValue;
+  const updateUrl = useCallback(
+    (newValue) => {
+      setSearchParams((prevParams) => {
+        const nextParams = new URLSearchParams(prevParams);
+        const rawResolved =
+          typeof newValue === "function"
+            ? newValue(parseValue(nextParams.get(key)))
+            : newValue;
 
-      const formatted = formatValueForUrl(rawResolved);
+        const formatted = formatValueForUrl(rawResolved);
 
-      // Clean empty strings, empty arrays, or matching default values from URL
-      const isEmptyArray = Array.isArray(rawResolved) && rawResolved.length === 0;
-      const isDefault = JSON.stringify(rawResolved) === JSON.stringify(defaultValue);
+        // Clean empty strings, empty arrays, or matching default values from URL
+        const isEmptyArray =
+          Array.isArray(rawResolved) && rawResolved.length === 0;
+        const isDefault =
+          JSON.stringify(rawResolved) === JSON.stringify(defaultValue);
 
-      if (!formatted || isEmptyArray || isDefault) {
-        nextParams.delete(key);
-      } else {
-        nextParams.set(key, formatted);
-      }
+        if (!formatted || isEmptyArray || isDefault) {
+          nextParams.delete(key);
+        } else {
+          nextParams.set(key, formatted);
+        }
 
-      return nextParams;
-    });
-  }, [key, defaultValue, setSearchParams, parseValue, formatValueForUrl]);
+        return nextParams;
+      });
+    },
+    [key, defaultValue, setSearchParams, parseValue, formatValueForUrl],
+  );
 
   // Debounce handler
   useEffect(() => {
@@ -259,16 +295,18 @@ export function useUrlState(key, defaultValue = '', { type = 'string', arraySepa
   }, [internalValue, urlValue, updateUrl, debounceMs]);
 
   // Setter wrapper
-  const setValue = useCallback((val) => {
-    setInternalValue(val);
-    if (!debounceMs) {
-      updateUrl(val);
-    }
-  }, [debounceMs, updateUrl]);
+  const setValue = useCallback(
+    (val) => {
+      setInternalValue(val);
+      if (!debounceMs) {
+        updateUrl(val);
+      }
+    },
+    [debounceMs, updateUrl],
+  );
 
   return [internalValue, setValue];
 }
-
 ```
 
 ---
@@ -277,17 +315,21 @@ export function useUrlState(key, defaultValue = '', { type = 'string', arraySepa
 
 Using the updated hook for array state allows you to add or remove categories seamlessly:
 
-```jsx
-import React from 'react';
-import { useUrlState } from './useUrlState';
+```js
+import React from "react";
+import { useUrlState } from "./useUrlState";
 
-const CATEGORIES = ['Work', 'Personal', 'Shopping', 'Finance'];
+const CATEGORIES = ["Work", "Personal", "Shopping", "Finance"];
 
 export function CategoryFilter() {
   // Sync category array with URL: ?category=Work,Personal
-  const [selectedCategories, setSelectedCategories] = useUrlState('category', [], {
-    type: 'array',
-  });
+  const [selectedCategories, setSelectedCategories] = useUrlState(
+    "category",
+    [],
+    {
+      type: "array",
+    },
+  );
 
   const handleToggleCategory = (cat) => {
     setSelectedCategories((prev = []) => {
@@ -302,13 +344,15 @@ export function CategoryFilter() {
   };
 
   return (
-    <div style={{ padding: '15px', border: '1px solid #ccc', borderRadius: '8px' }}>
+    <div
+      style={{ padding: "15px", border: "1px solid #ccc", borderRadius: "8px" }}
+    >
       <h4>Filter by Category</h4>
-      <div style={{ display: 'flex', gap: '12px' }}>
+      <div style={{ display: "flex", gap: "12px" }}>
         {CATEGORIES.map((cat) => {
           const isChecked = selectedCategories.includes(cat);
           return (
-            <label key={cat} style={{ cursor: 'pointer' }}>
+            <label key={cat} style={{ cursor: "pointer" }}>
               <input
                 type="checkbox"
                 checked={isChecked}
@@ -321,13 +365,14 @@ export function CategoryFilter() {
       </div>
 
       <p>
-        <strong>Selected in URL:</strong>{' '}
-        {selectedCategories.length ? selectedCategories.join(', ') : 'None (All)'}
+        <strong>Selected in URL:</strong>{" "}
+        {selectedCategories.length
+          ? selectedCategories.join(", ")
+          : "None (All)"}
       </p>
     </div>
   );
 }
-
 ```
 
 ---

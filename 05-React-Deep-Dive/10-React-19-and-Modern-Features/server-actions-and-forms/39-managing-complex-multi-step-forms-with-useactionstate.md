@@ -26,17 +26,17 @@ Define per-step validation schemas and a master accumulated state type:
 
 ```typescript
 // types/wizard.ts
-import { z } from 'zod';
+import { z } from "zod";
 
 export const Step1Schema = z.object({
-  email: z.string().email('Invalid email address'),
-  password: z.string().min(8, 'Password must be at least 8 characters'),
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
 });
 
 export const Step2Schema = z.object({
-  fullName: z.string().min(2, 'Name is required'),
-  role: z.enum(['developer', 'designer', 'manager'], {
-    message: 'Please select a valid role',
+  fullName: z.string().min(2, "Name is required"),
+  role: z.enum(["developer", "designer", "manager"], {
+    message: "Please select a valid role",
   }),
 });
 
@@ -50,7 +50,6 @@ export type WizardState = {
   fieldErrors?: Partial<Record<keyof WizardFormData, string[]>>;
   isComplete?: boolean;
 };
-
 ```
 
 ---
@@ -61,19 +60,24 @@ The action inspects `intent` (e.g., `next`, `back`, `submit`), validates only th
 
 ```typescript
 // app/actions/wizard.ts
-'use server';
+"use server";
 
-import { Step1Schema, Step2Schema, MasterWizardSchema, type WizardState } from '@/types/wizard';
-import db from '@/lib/db';
+import {
+  Step1Schema,
+  Step2Schema,
+  MasterWizardSchema,
+  type WizardState,
+} from "@/types/wizard";
+import db from "@/lib/db";
 
 export async function wizardAction(
   prevState: WizardState,
-  formData: FormData
+  formData: FormData,
 ): Promise<WizardState> {
-  const intent = formData.get('intent') as 'next' | 'back' | 'submit';
+  const intent = formData.get("intent") as "next" | "back" | "submit";
 
   // 1. Handle Backwards Navigation (No validation needed)
-  if (intent === 'back') {
+  if (intent === "back") {
     return {
       ...prevState,
       currentStep: Math.max(1, prevState.currentStep - 1),
@@ -85,8 +89,8 @@ export async function wizardAction(
   // 2. Step 1 Validation & Progression
   if (prevState.currentStep === 1) {
     const rawStep1 = {
-      email: formData.get('email'),
-      password: formData.get('password'),
+      email: formData.get("email"),
+      password: formData.get("password"),
     };
 
     const parsed = Step1Schema.safeParse(rawStep1);
@@ -94,7 +98,7 @@ export async function wizardAction(
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please correct the errors in Step 1.',
+        error: "Please correct the errors in Step 1.",
       };
     }
 
@@ -109,8 +113,8 @@ export async function wizardAction(
   // 3. Step 2 Validation & Progression
   if (prevState.currentStep === 2) {
     const rawStep2 = {
-      fullName: formData.get('fullName'),
-      role: formData.get('role'),
+      fullName: formData.get("fullName"),
+      role: formData.get("role"),
     };
 
     const parsed = Step2Schema.safeParse(rawStep2);
@@ -118,7 +122,7 @@ export async function wizardAction(
       return {
         ...prevState,
         fieldErrors: parsed.error.flatten().fieldErrors,
-        error: 'Please correct the errors in Step 2.',
+        error: "Please correct the errors in Step 2.",
       };
     }
 
@@ -131,14 +135,14 @@ export async function wizardAction(
   }
 
   // 4. Final Submission (Step 3)
-  if (intent === 'submit' && prevState.currentStep === 3) {
+  if (intent === "submit" && prevState.currentStep === 3) {
     const fullValidation = MasterWizardSchema.safeParse(prevState.data);
 
     if (!fullValidation.success) {
       return {
         ...prevState,
         currentStep: 1, // Reset to first invalid step if corrupted
-        error: 'Incomplete form data. Please review your entries.',
+        error: "Incomplete form data. Please review your entries.",
       };
     }
 
@@ -153,14 +157,14 @@ export async function wizardAction(
     } catch (err: any) {
       return {
         ...prevState,
-        error: err.message || 'Database error: Could not complete registration.',
+        error:
+          err.message || "Database error: Could not complete registration.",
       };
     }
   }
 
   return prevState;
 }
-
 ```
 
 ---
@@ -169,7 +173,7 @@ export async function wizardAction(
 
 In the client component, `useActionState` maintains the accumulated state. Hidden inputs preserve previous values, while step-specific fields mount conditionally based on `state.currentStep`:
 
-```tsx
+```js
 // app/components/RegistrationWizard.tsx
 'use client';
 
@@ -333,7 +337,7 @@ export function RegistrationWizard() {
 
 ### Key Best Practices for Multi-Step Forms
 
-* **Single Server Action vs. Multiple Actions:** Consolidating step transitions into a single action handler with an `intent` flag allows the state machine to share context and preserve the unified `WizardState` tuple cleanly without race conditions.
-* **Preserving Uncontrolled Inputs with `defaultValue`:** Use `defaultValue={state.data.field}` so that if a user navigates backwards and forwards, their previously entered inputs are populated without turning inputs into sluggish controlled components.
-* **Server-Side Re-validation on Submit:** Never trust intermediate step data blindly. On the final `'submit'` intent, always run the combined `MasterWizardSchema.safeParse(prevState.data)` to verify that no required properties were dropped or manipulated.
-* **Transient Session Persistence (Optional):** For multi-page reloads or lengthy wizard flows, save `prevState.data` into encrypted HTTP-only session cookies or server-side Redis draft keys between steps.
+- **Single Server Action vs. Multiple Actions:** Consolidating step transitions into a single action handler with an `intent` flag allows the state machine to share context and preserve the unified `WizardState` tuple cleanly without race conditions.
+- **Preserving Uncontrolled Inputs with `defaultValue`:** Use `defaultValue={state.data.field}` so that if a user navigates backwards and forwards, their previously entered inputs are populated without turning inputs into sluggish controlled components.
+- **Server-Side Re-validation on Submit:** Never trust intermediate step data blindly. On the final `'submit'` intent, always run the combined `MasterWizardSchema.safeParse(prevState.data)` to verify that no required properties were dropped or manipulated.
+- **Transient Session Persistence (Optional):** For multi-page reloads or lengthy wizard flows, save `prevState.data` into encrypted HTTP-only session cookies or server-side Redis draft keys between steps.

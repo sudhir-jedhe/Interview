@@ -58,26 +58,19 @@ Use these variables in components:
 
 React can update the theme by changing an attribute on the root HTML element.
 
-```jsx
+```js
 import { useState, useEffect } from "react";
 
 function App() {
   const [theme, setTheme] = useState("light");
 
   useEffect(() => {
-    document.documentElement.setAttribute(
-      "data-theme",
-      theme
-    );
+    document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
   return (
     <div>
-      <button
-        onClick={() =>
-          setTheme(theme === "light" ? "dark" : "light")
-        }
-      >
+      <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
         Switch Theme
       </button>
 
@@ -112,16 +105,16 @@ const lightTheme = {
   colors: {
     primary: "#2563eb",
     background: "#ffffff",
-    text: "#222222"
-  }
+    text: "#222222",
+  },
 };
 
 const darkTheme = {
   colors: {
     primary: "#60a5fa",
     background: "#121212",
-    text: "#ffffff"
-  }
+    text: "#ffffff",
+  },
 };
 ```
 

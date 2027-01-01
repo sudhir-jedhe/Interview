@@ -4,10 +4,10 @@
 
 `React.memo` wraps the child component definition itself. It intercepts props passed by the parent and performs a **shallow prop check**.
 
-```jsx
+```js
 // 1. Wrap the child component definition
 const ExpensiveChild = React.memo(function ExpensiveChild({ user, count }) {
-  console.log('[ExpensiveChild Rendered]');
+  console.log("[ExpensiveChild Rendered]");
   return (
     <div>
       <h3>{user.name}</h3>
@@ -18,14 +18,14 @@ const ExpensiveChild = React.memo(function ExpensiveChild({ user, count }) {
 
 // 2. Parent renders normally
 function Parent() {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState("dark");
   const [count, setCount] = useState(0);
 
-  const user = useMemo(() => ({ name: 'Alice' }), []);
+  const user = useMemo(() => ({ name: "Alice" }), []);
 
   return (
     <div>
-      <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+      <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
         Toggle Theme
       </button>
 
@@ -34,8 +34,6 @@ function Parent() {
     </div>
   );
 }
-
 ```
 
 ---
-

@@ -9,7 +9,7 @@ To implement an icon-only mini-sidebar with hover flyout submenus, the architect
 
 This component handles both modes and uses CSS-based hover popovers when `isCollapsed` is active.
 
-```tsx
+```js
 import React, { useState, useMemo } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { AppRouteRecord } from '../types/routes';
@@ -28,7 +28,7 @@ const resolvePath = (basePath: string, path: string) => {
 
 export const CollapsibleSidebar: React.FC<SidebarProps> = ({ routes }) => {
   const { hasAccess } = useAuth();
-  
+
   // Persist sidebar collapsed status (mini vs expanded)
   const [isCollapsed, setIsCollapsed] = useLocalStorageState<boolean>('sidebar_is_collapsed', false);
   const [expandedMap, setExpandedMap] = useLocalStorageState<Record<string, boolean>>('sidebar_expanded_map', {});
@@ -330,7 +330,7 @@ const CollapsibleSidebarItem: React.FC<ItemProps> = ({
 
 ### 2. Key UX & Technical Considerations
 
-* **`overflow` Switching:** The container uses `overflowY: isCollapsed ? 'visible' : 'auto'`. If the container keeps `overflow: hidden/auto` in collapsed mode, the flyout will get clipped by the sidebar bounds.
-* **Flyout Offset:** `left: calc(100% + 8px)` renders the menu just outside the collapsed edge with a gap, maintaining hover focus across the boundary.
-* **Direct Navigation on Parent Click:** In collapsed mode, clicking a parent folder defaults to its first child route (`fullPath + '/' + navChildren[0].path`) for fast access.
-* **Accessible Tooltip Title:** Even for routes without children, the flyout popover acts as an instant tooltip displaying the title that is otherwise hidden in mini mode.
+- **`overflow` Switching:** The container uses `overflowY: isCollapsed ? 'visible' : 'auto'`. If the container keeps `overflow: hidden/auto` in collapsed mode, the flyout will get clipped by the sidebar bounds.
+- **Flyout Offset:** `left: calc(100% + 8px)` renders the menu just outside the collapsed edge with a gap, maintaining hover focus across the boundary.
+- **Direct Navigation on Parent Click:** In collapsed mode, clicking a parent folder defaults to its first child route (`fullPath + '/' + navChildren[0].path`) for fast access.
+- **Accessible Tooltip Title:** Even for routes without children, the flyout popover acts as an instant tooltip displaying the title that is otherwise hidden in mini mode.

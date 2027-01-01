@@ -2,7 +2,7 @@ Here is a production-ready `useMeasure` React hook that tracks element dimension
 
 It uses a **callback ref** pattern so it works reliably with conditionally rendered elements and dynamic nodes, and returns both the standard `DOMRect` bounds and full dimensions.
 
-```jsx
+```js
 import { useState, useCallback, useRef } from "react";
 
 /**
@@ -58,7 +58,6 @@ export function useMeasure() {
 
   return [ref, dimensions];
 }
-
 ```
 
 ---
@@ -67,7 +66,7 @@ export function useMeasure() {
 
 #### 1. Responsive Container Dimension Tracking
 
-```jsx
+```js
 function ResizableCard() {
   const [measureRef, { width, height }] = useMeasure();
 
@@ -91,33 +90,27 @@ function ResizableCard() {
     </div>
   );
 }
-
 ```
 
 #### 2. Adaptive Rendering Based on Element Width
 
-```jsx
+```js
 function AdaptiveWidget() {
   const [measureRef, { width }] = useMeasure();
 
   return (
     <div ref={measureRef} className="widget-container">
-      {width > 600 ? (
-        <DesktopMultiColumnView />
-      ) : (
-        <MobileCompactView />
-      )}
+      {width > 600 ? <DesktopMultiColumnView /> : <MobileCompactView />}
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Features
 
-* **Callback Ref Pattern:** Handles dynamically mounted or conditional components (`{isOpen && <div ref={measureRef} />}`) without losing measurement synchronization.
-* **`getBoundingClientRect` Accuracy:** Captures exact sub-pixel positions, scroll-relative placement, and borders alongside standard width and height.
-* **Leak-Free Observer Cleanup:** Automatically disconnects the `ResizeObserver` when elements unmount or target nodes change.
-* **Zero Window Thrashing:** Listens directly to element size modifications via browser layout engines without expensive `window.resize` polling.
+- **Callback Ref Pattern:** Handles dynamically mounted or conditional components (`{isOpen && <div ref={measureRef} />}`) without losing measurement synchronization.
+- **`getBoundingClientRect` Accuracy:** Captures exact sub-pixel positions, scroll-relative placement, and borders alongside standard width and height.
+- **Leak-Free Observer Cleanup:** Automatically disconnects the `ResizeObserver` when elements unmount or target nodes change.
+- **Zero Window Thrashing:** Listens directly to element size modifications via browser layout engines without expensive `window.resize` polling.

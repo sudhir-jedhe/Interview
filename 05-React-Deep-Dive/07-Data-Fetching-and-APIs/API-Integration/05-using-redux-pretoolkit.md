@@ -3,26 +3,26 @@ Here is a complete, production-ready implementation of asynchronous API integrat
 ### 1. Axios Instance with Interceptors (`api.js`)
 
 ```javascript
-import axios from 'axios';
+import axios from "axios";
 
 export const api = axios.create({
-  baseURL: 'https://jsonplaceholder.typicode.com',
+  baseURL: "https://jsonplaceholder.typicode.com",
   timeout: 10000,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
 // Request Interceptor: Inject Auth Token
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('app_auth_token');
+    const token = localStorage.getItem("app_auth_token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // Response Interceptor: Global Error Handling
@@ -30,13 +30,12 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      console.warn('Session expired. Clearing token.');
-      localStorage.removeItem('app_auth_token');
+      console.warn("Session expired. Clearing token.");
+      localStorage.removeItem("app_auth_token");
     }
     return Promise.reject(error.response?.data?.message || error.message);
-  }
+  },
 );
-
 ```
 
 ---
@@ -44,15 +43,15 @@ api.interceptors.response.use(
 ### 2. Old Redux Store with Thunk Middleware (`store.js`)
 
 ```javascript
-import { legacy_createStore as createStore, applyMiddleware } from 'redux';
-import { thunk } from 'redux-thunk';
-import { api } from './api';
+import { legacy_createStore as createStore, applyMiddleware } from "redux";
+import { thunk } from "redux-thunk";
+import { api } from "./api";
 
 // 1. Action Types
 const TYPES = {
-  FETCH_USERS_REQUEST: 'FETCH_USERS_REQUEST',
-  FETCH_USERS_SUCCESS: 'FETCH_USERS_SUCCESS',
-  FETCH_USERS_FAILURE: 'FETCH_USERS_FAILURE',
+  FETCH_USERS_REQUEST: "FETCH_USERS_REQUEST",
+  FETCH_USERS_SUCCESS: "FETCH_USERS_SUCCESS",
+  FETCH_USERS_FAILURE: "FETCH_USERS_FAILURE",
 };
 
 // 2. Action Creators
@@ -60,7 +59,7 @@ export const fetchUsers = () => {
   return async (dispatch) => {
     dispatch({ type: TYPES.FETCH_USERS_REQUEST });
     try {
-      const response = await api.get('/users');
+      const response = await api.get("/users");
       dispatch({ type: TYPES.FETCH_USERS_SUCCESS, payload: response.data });
     } catch (err) {
       dispatch({ type: TYPES.FETCH_USERS_FAILURE, payload: err });
@@ -87,21 +86,20 @@ function userReducer(state = initialState, action) {
     default:
       return state;
   }
-};
+}
 
 // 5. Create Store with Thunk Middleware
 export const store = createStore(userReducer, applyMiddleware(thunk));
-
 ```
 
 ---
 
 ### 3. React Component (`UserDirectoryOldRedux.jsx`)
 
-```jsx
-import React, { useEffect } from 'react';
-import { Provider, useSelector, useDispatch } from 'react-redux';
-import { store, fetchUsers } from './store';
+```js
+import React, { useEffect } from "react";
+import { Provider, useSelector, useDispatch } from "react-redux";
+import { store, fetchUsers } from "./store";
 
 function UserList() {
   const dispatch = useDispatch();
@@ -116,7 +114,9 @@ function UserList() {
     return (
       <div className="flex justify-center items-center min-h-[200px]">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-        <span className="ml-3 text-sm text-gray-500 font-medium">Loading via Old Redux & Thunk...</span>
+        <span className="ml-3 text-sm text-gray-500 font-medium">
+          Loading via Old Redux & Thunk...
+        </span>
       </div>
     );
   }
@@ -134,17 +134,23 @@ function UserList() {
   // Render: Success Data State
   return (
     <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg border border-gray-100 font-sans">
-      <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">User Directory (Old Redux)</h1>
-      
+      <h1 className="text-xl font-bold text-gray-800 mb-4 text-center">
+        User Directory (Old Redux)
+      </h1>
+
       <ul className="space-y-3 max-h-80 overflow-y-auto pr-1">
         {users.map((user) => (
           <li
             key={user.id}
             className="p-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors flex flex-col"
           >
-            <span className="text-sm font-semibold text-gray-800">{user.name}</span>
+            <span className="text-sm font-semibold text-gray-800">
+              {user.name}
+            </span>
             <span className="text-xs text-gray-500">{user.email}</span>
-            <span className="text-xs text-blue-600 mt-1">{user.company.name}</span>
+            <span className="text-xs text-blue-600 mt-1">
+              {user.company.name}
+            </span>
           </li>
         ))}
       </ul>
@@ -160,7 +166,6 @@ export default function UserDirectoryOldRedux() {
     </Provider>
   );
 }
-
 ```
 
 Here is a curated set of interview questions based on your **Classic / Old Redux (pre-Toolkit) + `redux-thunk` + Axios** implementation (`api.js`, `store.js`, and `UserDirectoryOldRedux.jsx`), progressing from **fundamentals** to **advanced scenarios** and **security**—matching the structure of your previous guides.
@@ -171,16 +176,16 @@ Here is a curated set of interview questions based on your **Classic / Old Redux
 
 ### Q1. Why do you need `redux-thunk` middleware to dispatch `fetchUsers()`? What happens if you remove `applyMiddleware(thunk)`?
 
-* **Answer:** Plain Redux only accepts plain JavaScript action objects with a `type` property (e.g., `{ type: 'FETCH_USERS_REQUEST' }`). In `store.js`, `fetchUsers()` returns an **async function** `(dispatch) => { ... }` instead of an object.
-* **Without Thunk:** Redux throws an error: *"Actions must be plain objects. Use custom middleware for async actions."* Thunk intercepts dispatched functions, executes them, and injects `dispatch` (and `getState`) as arguments.
+- **Answer:** Plain Redux only accepts plain JavaScript action objects with a `type` property (e.g., `{ type: 'FETCH_USERS_REQUEST' }`). In `store.js`, `fetchUsers()` returns an **async function** `(dispatch) => { ... }` instead of an object.
+- **Without Thunk:** Redux throws an error: _"Actions must be plain objects. Use custom middleware for async actions."_ Thunk intercepts dispatched functions, executes them, and injects `dispatch` (and `getState`) as arguments.
 
 ### Q2. Notice the import: `import { thunk } from 'redux-thunk';` (named import). Why is this notable?
 
-* **Answer:** Older versions of `redux-thunk` (v2.x) used a default export (`import thunk from 'redux-thunk'`). In `redux-thunk` v3.x (released with Redux 5), the default export was removed in favor of the named export `{ thunk }`. Interviewers sometimes test whether you've actually run modern Redux alongside legacy patterns.
+- **Answer:** Older versions of `redux-thunk` (v2.x) used a default export (`import thunk from 'redux-thunk'`). In `redux-thunk` v3.x (released with Redux 5), the default export was removed in favor of the named export `{ thunk }`. Interviewers sometimes test whether you've actually run modern Redux alongside legacy patterns.
 
 ### Q3. Why must `userReducer` return a new object (`{ ...state, loading: true, error: null }`) instead of mutating `state.loading = true` directly?
 
-* **Answer:** Redux checks for state changes using **shallow reference equality** (`oldState === newState`). If you mutate `state` in place and return the same object reference, React-Redux (`useSelector`) won't detect a change and the UI typically won't re-render. It also breaks Redux DevTools time-travel debugging.
+- **Answer:** Redux checks for state changes using **shallow reference equality** (`oldState === newState`). If you mutate `state` in place and return the same object reference, React-Redux (`useSelector`) won't detect a change and the UI typically won't re-render. It also breaks Redux DevTools time-travel debugging.
 
 ---
 
@@ -188,17 +193,17 @@ Here is a curated set of interview questions based on your **Classic / Old Redux
 
 ### Q4. How does `redux-thunk` compare to `redux-saga` (your first file) in terms of unit testing and concurrency control?
 
-* **Testing:** In `store.js`, `fetchUsers()` directly invokes `await api.get('/users')`, so unit testing requires mocking `api.get` (e.g., `jest.mock('./api')`) and creating a mock `dispatch`. With Redux Saga's `call(api.get, '/users')`, you can test the generator step-by-step by asserting plain effect objects without mocking the network module.
-* **Concurrency & Cancellation:** Thunk has no built-in equivalent to `takeLatest`, `takeLeading`, or `cancelled()`. If `fetchUsers()` is dispatched twice, both requests run concurrently and whichever finishes last wins—potentially overwriting newer data with stale data.
+- **Testing:** In `store.js`, `fetchUsers()` directly invokes `await api.get('/users')`, so unit testing requires mocking `api.get` (e.g., `jest.mock('./api')`) and creating a mock `dispatch`. With Redux Saga's `call(api.get, '/users')`, you can test the generator step-by-step by asserting plain effect objects without mocking the network module.
+- **Concurrency & Cancellation:** Thunk has no built-in equivalent to `takeLatest`, `takeLeading`, or `cancelled()`. If `fetchUsers()` is dispatched twice, both requests run concurrently and whichever finishes last wins—potentially overwriting newer data with stale data.
 
 ### Q5. In `UserList`, you wrote `useSelector((state) => state)`. Why is this risky as the store grows?
 
-* **Answer:** Returning the entire `state` object subscribes `UserList` to every update in the Redux store. Once you combine multiple reducers (`combineReducers({ users, auth, theme })`), changing `theme` will force `UserList` to re-render unnecessarily.
-* **Fix:** Select only the fields you need (`useSelector((state) => state.list)`), or use memoized selectors (`reselect`).
+- **Answer:** Returning the entire `state` object subscribes `UserList` to every update in the Redux store. Once you combine multiple reducers (`combineReducers({ users, auth, theme })`), changing `theme` will force `UserList` to re-render unnecessarily.
+- **Fix:** Select only the fields you need (`useSelector((state) => state.list)`), or use memoized selectors (`reselect`).
 
 ### Q6. In your `api.js` Response Interceptor, you wrote `return Promise.reject(error.response?.data?.message || error.message);`. What subtle problem does this create in `store.js`?
 
-* **Answer:** Rejecting with a **string** discards the HTTP status code (`401`, `403`, `404`, `500`), headers, and Axios cancellation flags (`axios.isCancel(err)`). Inside `fetchUsers()`'s `catch (err)` block, you can no longer distinguish a canceled request from a `404` or a `500` server error. Rejecting with a structured object (or handling cancellation before rejecting) is usually safer.
+- **Answer:** Rejecting with a **string** discards the HTTP status code (`401`, `403`, `404`, `500`), headers, and Axios cancellation flags (`axios.isCancel(err)`). Inside `fetchUsers()`'s `catch (err)` block, you can no longer distinguish a canceled request from a `404` or a `500` server error. Rejecting with a structured object (or handling cancellation before rejecting) is usually safer.
 
 ---
 
@@ -206,27 +211,26 @@ Here is a curated set of interview questions based on your **Classic / Old Redux
 
 ### Q7. Scenario: `fetchUsers()` is dispatched, and the user navigates away before the API responds. How do you cancel the request in `redux-thunk`?
 
-* **Answer:** `fetchUsers` can accept an `AbortSignal` (passed from `useEffect` via an `AbortController`) and forward it to Axios:
+- **Answer:** `fetchUsers` can accept an `AbortSignal` (passed from `useEffect` via an `AbortController`) and forward it to Axios:
 
 ```javascript
 export const fetchUsers = (signal) => async (dispatch) => {
   dispatch({ type: TYPES.FETCH_USERS_REQUEST });
   try {
-    const response = await api.get('/users', { signal });
+    const response = await api.get("/users", { signal });
     dispatch({ type: TYPES.FETCH_USERS_SUCCESS, payload: response.data });
   } catch (err) {
     if (axios.isCancel(err)) return; // Ignore intentional abort
     dispatch({ type: TYPES.FETCH_USERS_FAILURE, payload: err });
   }
 };
-
 ```
 
 In `UserList`, return `() => controller.abort()` from `useEffect`.
 
 ### Q8. Scenario: Multiple components need `users`, and each dispatches `fetchUsers()` on mount. How do you avoid duplicate API calls in classic Redux + Thunk?
 
-* **Answer:** Because `redux-thunk` also passes `getState` as the second argument (`async (dispatch, getState) => { ... }`), you can short-circuit if data is already loaded or a request is already in flight:
+- **Answer:** Because `redux-thunk` also passes `getState` as the second argument (`async (dispatch, getState) => { ... }`), you can short-circuit if data is already loaded or a request is already in flight:
 
 ```javascript
 export const fetchUsers = () => async (dispatch, getState) => {
@@ -234,15 +238,14 @@ export const fetchUsers = () => async (dispatch, getState) => {
   if (loading || list.length > 0) return;
   // ...proceed with API call
 };
-
 ```
 
 ### Q9. Scenario: What happens if you migrate this code to modern Redux Toolkit (RTK)? What boilerplate disappears?
 
-* **Answer:** Using `createAsyncThunk` and `createSlice` replaces:
-* Manual `TYPES` constants (`REQUEST` / `SUCCESS` / `FAILURE`).
-* The manual `switch` statement and object-spreading (`{ ...state, ... }`)—RTK uses **Immer** under the hood so you can write safe "mutating" syntax.
-* Manual `legacy_createStore` and `applyMiddleware(thunk)` setup (`configureStore` includes Thunk and Redux DevTools by default).
+- **Answer:** Using `createAsyncThunk` and `createSlice` replaces:
+- Manual `TYPES` constants (`REQUEST` / `SUCCESS` / `FAILURE`).
+- The manual `switch` statement and object-spreading (`{ ...state, ... }`)—RTK uses **Immer** under the hood so you can write safe "mutating" syntax.
+- Manual `legacy_createStore` and `applyMiddleware(thunk)` setup (`configureStore` includes Thunk and Redux DevTools by default).
 
 ---
 
@@ -250,16 +253,16 @@ export const fetchUsers = () => async (dispatch, getState) => {
 
 ### Q10. Your `api.js` reads `localStorage.getItem('app_auth_token')`. What is the primary security risk here?
 
-* **Answer:** **XSS (Cross-Site Scripting)**. Any malicious script running in your origin can read `localStorage` and exfiltrate the auth token.
-* **Mitigation:** Prefer **`HttpOnly`, `Secure`, `SameSite=Lax/Strict` cookies** set by the backend (sent automatically with `withCredentials: true` in Axios).
+- **Answer:** **XSS (Cross-Site Scripting)**. Any malicious script running in your origin can read `localStorage` and exfiltrate the auth token.
+- **Mitigation:** Prefer **`HttpOnly`, `Secure`, `SameSite=Lax/Strict` cookies** set by the backend (sent automatically with `withCredentials: true` in Axios).
 
 ### Q11. In `api.js`, the Request Interceptor attaches `Authorization: Bearer ${token}` to every outgoing request. How can this leak tokens?
 
-* **Answer:** If any thunk calls `api.get('[https://external-service.com/data](https://external-service.com/data)')`, Axios overrides `baseURL`, yet the Request Interceptor **still runs and sends the user's Bearer token** to the third-party domain. Always verify that the request URL is relative or matches your trusted `baseURL` origin before attaching the header.
+- **Answer:** If any thunk calls `api.get('[https://external-service.com/data](https://external-service.com/data)')`, Axios overrides `baseURL`, yet the Request Interceptor **still runs and sends the user's Bearer token** to the third-party domain. Always verify that the request URL is relative or matches your trusted `baseURL` origin before attaching the header.
 
 ### Q12. In `UserList`, you render `{error}` directly in JSX. Is there an XSS or security concern?
 
-* **Answer:** React escapes strings inside `{error}` by default, so raw `<script>` tags won't execute. However, **Information Disclosure** is still a risk: if your backend returns stack traces, SQL errors, or internal paths inside `error.response.data.message`, your interceptor forwards that string straight to the UI. For `5xx` errors, map them to safe, generic user-facing messages.
+- **Answer:** React escapes strings inside `{error}` by default, so raw `<script>` tags won't execute. However, **Information Disclosure** is still a risk: if your backend returns stack traces, SQL errors, or internal paths inside `error.response.data.message`, your interceptor forwards that string straight to the UI. For `5xx` errors, map them to safe, generic user-facing messages.
 
 ---
 
@@ -271,20 +274,20 @@ Here is a curated set of interview questions based on your **Redux Toolkit (`cre
 
 ### Q1. How does `createSlice` let you write `state.loading = true;` without breaking Redux's immutability rule?
 
-* **Answer:** Redux Toolkit uses **Immer** under the hood inside `createSlice` (`reducers` and `extraReducers`). Immer wraps the current state in a `Proxy` ("draft" state), records your mutations, and safely produces a brand-new immutable state object when the reducer finishes.
+- **Answer:** Redux Toolkit uses **Immer** under the hood inside `createSlice` (`reducers` and `extraReducers`). Immer wraps the current state in a `Proxy` ("draft" state), records your mutations, and safely produces a brand-new immutable state object when the reducer finishes.
 
 ### Q2. What is the difference between `reducers` and `extraReducers` in `createSlice`?
 
-* **`reducers`:** Defines synchronous actions that *belong* to this slice and automatically generates corresponding action creators (e.g., `userSlice.actions.clearUsers`).
-* **`extraReducers`:** Lets the slice respond to actions defined **outside** `reducers`—most commonly lifecycle actions generated by `createAsyncThunk` (`pending`, `fulfilled`, `rejected`) or actions from other slices.
+- **`reducers`:** Defines synchronous actions that _belong_ to this slice and automatically generates corresponding action creators (e.g., `userSlice.actions.clearUsers`).
+- **`extraReducers`:** Lets the slice respond to actions defined **outside** `reducers`—most commonly lifecycle actions generated by `createAsyncThunk` (`pending`, `fulfilled`, `rejected`) or actions from other slices.
 
 ### Q3. What three action types does `createAsyncThunk('users/fetchUsers', ...)` automatically generate?
 
-* **Answer:**
-* `users/fetchUsers/pending`
-* `users/fetchUsers/fulfilled`
-* `users/fetchUsers/rejected`
-You no longer have to manually declare a `TYPES` constants object like in classic Redux.
+- **Answer:**
+- `users/fetchUsers/pending`
+- `users/fetchUsers/fulfilled`
+- `users/fetchUsers/rejected`
+  You no longer have to manually declare a `TYPES` constants object like in classic Redux.
 
 ---
 
@@ -292,15 +295,15 @@ You no longer have to manually declare a `TYPES` constants object like in classi
 
 ### Q4. Why did you use `rejectWithValue(err)` inside `fetchUsers` instead of just letting the error throw?
 
-* **Answer:** If you let an error throw normally, RTK serializes only basic fields (`name`, `message`, `stack`, `code`) onto `action.error` and leaves `action.payload` as `undefined`. Using `rejectWithValue(err)` puts your custom error payload directly onto **`action.payload`**, making it available cleanly in `fetchUsers.rejected`.
+- **Answer:** If you let an error throw normally, RTK serializes only basic fields (`name`, `message`, `stack`, `code`) onto `action.error` and leaves `action.payload` as `undefined`. Using `rejectWithValue(err)` puts your custom error payload directly onto **`action.payload`**, making it available cleanly in `fetchUsers.rejected`.
 
 ### Q5. In `UserList`, you wrote `useSelector((state) => state.users)`. What minor performance issue does this still have?
 
-* **Answer:** Selecting the whole `state.users` slice object means `UserList` re-renders whenever *any* field inside `users` changes—even if you later add unrelated metadata like `lastUpdated` or `selectedUserId`. Selecting individual fields (`state.users.list`, `state.users.loading`, `state.users.error`) or using memoized selectors (`createSelector`) keeps renders tighter.
+- **Answer:** Selecting the whole `state.users` slice object means `UserList` re-renders whenever _any_ field inside `users` changes—even if you later add unrelated metadata like `lastUpdated` or `selectedUserId`. Selecting individual fields (`state.users.list`, `state.users.loading`, `state.users.error`) or using memoized selectors (`createSelector`) keeps renders tighter.
 
 ### Q6. In your `api.js` Response Interceptor, rejecting with a string (`error.response?.data?.message || error.message`) hides useful information. How does that affect RTK?
 
-* **Answer:** You lose the HTTP `status` code (`401`, `403`, `404`, `500`) and Axios cancellation metadata (`axios.isCancel(err)`). If you reject with a structured serializable object (e.g., `{ message, status }`), your `fetchUsers.rejected` reducer can still stay serializable for Redux DevTools while letting the UI handle `404` vs `500` differently.
+- **Answer:** You lose the HTTP `status` code (`401`, `403`, `404`, `500`) and Axios cancellation metadata (`axios.isCancel(err)`). If you reject with a structured serializable object (e.g., `{ message, status }`), your `fetchUsers.rejected` reducer can still stay serializable for Redux DevTools while letting the UI handle `404` vs `500` differently.
 
 ---
 
@@ -308,22 +311,21 @@ You no longer have to manually declare a `TYPES` constants object like in classi
 
 ### Q7. Scenario: The user navigates away before `api.get('/users')` finishes. How do you cancel a `createAsyncThunk` request cleanly?
 
-* **Answer:** Every dispatched `createAsyncThunk` returns a promise with a built-in `.abort()` method, and RTK passes an AbortController **`signal`** as the second argument of the payload creator:
+- **Answer:** Every dispatched `createAsyncThunk` returns a promise with a built-in `.abort()` method, and RTK passes an AbortController **`signal`** as the second argument of the payload creator:
 
 ```javascript
 export const fetchUsers = createAsyncThunk(
-  'users/fetchUsers',
+  "users/fetchUsers",
   async (_, { signal, rejectWithValue }) => {
     try {
-      const response = await api.get('/users', { signal });
+      const response = await api.get("/users", { signal });
       return response.data;
     } catch (err) {
-      if (axios.isCancel(err)) return rejectWithValue('Request canceled');
+      if (axios.isCancel(err)) return rejectWithValue("Request canceled");
       return rejectWithValue(err);
     }
-  }
+  },
 );
-
 ```
 
 Then in `UserList`:
@@ -333,14 +335,13 @@ useEffect(() => {
   const promise = dispatch(fetchUsers());
   return () => promise.abort();
 }, [dispatch]);
-
 ```
 
-*Bonus:* If you check `if (action.meta.aborted) return;` in `fetchUsers.rejected`, you avoid flashing an error message when the user simply switched pages.
+_Bonus:_ If you check `if (action.meta.aborted) return;` in `fetchUsers.rejected`, you avoid flashing an error message when the user simply switched pages.
 
 ### Q8. Scenario: In React 18 Strict Mode (or when multiple components mount), `fetchUsers()` dispatches twice. How do you prevent duplicate API calls using `createAsyncThunk`?
 
-* **Answer:** Pass a **`condition`** option as the third argument to `createAsyncThunk`:
+- **Answer:** Pass a **`condition`** option as the third argument to `createAsyncThunk`:
 
 ```javascript
 export const fetchUsers = createAsyncThunk(
@@ -358,7 +359,7 @@ export const fetchUsers = createAsyncThunk(
 
 ### Q9. When should you upgrade from `createAsyncThunk` to **RTK Query (`createApi`)**?
 
-* **Answer:** `createAsyncThunk` is great for custom imperative async workflows, but you still have to manually write `loading`, `error`, `list`, and caching logic. **RTK Query** replaces `userSlice.js` almost entirely by automatically providing caching, request deduplication, cache invalidation (`providesTags`/`invalidatesTags`), polling, and refetch-on-focus.
+- **Answer:** `createAsyncThunk` is great for custom imperative async workflows, but you still have to manually write `loading`, `error`, `list`, and caching logic. **RTK Query** replaces `userSlice.js` almost entirely by automatically providing caching, request deduplication, cache invalidation (`providesTags`/`invalidatesTags`), polling, and refetch-on-focus.
 
 ---
 
@@ -366,16 +367,16 @@ export const fetchUsers = createAsyncThunk(
 
 ### Q10. Your `api.js` reads `localStorage.getItem('app_auth_token')`. What is the main security risk?
 
-* **Answer:** **XSS (Cross-Site Scripting)**. Any malicious script running on your origin can read `localStorage` and exfiltrate the auth token.
-* **Mitigation:** Store tokens in **`HttpOnly`, `Secure`, `SameSite=Lax/Strict` cookies** set by the backend (sent automatically with `withCredentials: true` in Axios).
+- **Answer:** **XSS (Cross-Site Scripting)**. Any malicious script running on your origin can read `localStorage` and exfiltrate the auth token.
+- **Mitigation:** Store tokens in **`HttpOnly`, `Secure`, `SameSite=Lax/Strict` cookies** set by the backend (sent automatically with `withCredentials: true` in Axios).
 
 ### Q11. In `api.js`, your Request Interceptor attaches `Authorization: Bearer ${token}` to every outgoing request. How can this leak tokens?
 
-* **Answer:** If any thunk calls `api.get('[https://external-api.com/data](https://external-api.com/data)')`, Axios overrides `baseURL`, yet the Request Interceptor **still runs and sends your user's Bearer token** to the third-party domain. Always verify that the URL is relative or matches your trusted `baseURL` origin before attaching the header.
+- **Answer:** If any thunk calls `api.get('[https://external-api.com/data](https://external-api.com/data)')`, Axios overrides `baseURL`, yet the Request Interceptor **still runs and sends your user's Bearer token** to the third-party domain. Always verify that the URL is relative or matches your trusted `baseURL` origin before attaching the header.
 
 ### Q12. Is rendering `{error}` directly in `UserList` an XSS risk?
 
-* **Answer:** React escapes strings inside `{error}` by default, so raw `<script>` tags won't execute. However, **Information Disclosure** is still a risk if your backend sends stack traces, SQL errors, or internal paths inside `error.response.data.message`. Map `5xx` errors to safe, generic user-facing messages before storing or displaying them.
+- **Answer:** React escapes strings inside `{error}` by default, so raw `<script>` tags won't execute. However, **Information Disclosure** is still a risk if your backend sends stack traces, SQL errors, or internal paths inside `error.response.data.message`. Map `5xx` errors to safe, generic user-facing messages before storing or displaying them.
 
 ---
 
@@ -399,10 +400,10 @@ Here is a side-by-side comparison of all five of your implementations, highlight
 
 ### Key Takeaways Across All Five
 
-* **Quick bug-fix spotted in your Axios `api.js` files:** In your standalone `axiosInstance.js` (`UserDirectory.jsx`), you returned `Promise.reject(error)` (preserving the HTTP status code), whereas in all three Redux files (`api.js`), you returned `Promise.reject(error.response?.data?.message || error.message)` (a string). Keeping a structured serializable object like `{ message, status }` in the Redux `api.js` gives you the best of both worlds.
-* **Shared next step in production:** If your app is mostly server-state fetching (caching, deduplication, background refetching), **TanStack Query (React Query)** or **RTK Query (`createApi`)** typically replaces most of the manual `loading` / `error` / `list` boilerplate in all five versions.
+- **Quick bug-fix spotted in your Axios `api.js` files:** In your standalone `axiosInstance.js` (`UserDirectory.jsx`), you returned `Promise.reject(error)` (preserving the HTTP status code), whereas in all three Redux files (`api.js`), you returned `Promise.reject(error.response?.data?.message || error.message)` (a string). Keeping a structured serializable object like `{ message, status }` in the Redux `api.js` gives you the best of both worlds.
+- **Shared next step in production:** If your app is mostly server-state fetching (caching, deduplication, background refetching), **TanStack Query (React Query)** or **RTK Query (`createApi`)** typically replaces most of the manual `loading` / `error` / `list` boilerplate in all five versions.
 
-*************
+---
 
 You have shared a comprehensive guide covering **Classic Redux (pre-Toolkit), Redux Thunk, Redux Saga, Redux Toolkit, Axios interceptors, API integration, and security**.
 
@@ -441,9 +442,9 @@ Scenario 1 · Classic Redux + Thunk
 
 A banking dashboard has three components:
 
-* Customer Profile
-* Account Summary
-* Transaction Dashboard
+- Customer Profile
+- Account Summary
+- Transaction Dashboard
 
 All three components dispatch:
 
@@ -497,10 +498,7 @@ The registry stores the active request and its subscriber count:
 
 ```javascript
 {
-  requestId,
-  controller,
-  promise,
-  subscribers
+  (requestId, controller, promise, subscribers);
 }
 ```
 
@@ -600,9 +598,7 @@ function customerReducer(state = initialState, action) {
 All three components select the same Redux entry:
 
 ```javascript
-const customer = useSelector(
-  state => state.customers.byId[101]?.data
-);
+const customer = useSelector((state) => state.customers.byId[101]?.data);
 ```
 
 When the request succeeds, Redux updates once. All three components receive the same customer data through their selectors.
@@ -629,9 +625,7 @@ export const acquireCustomer = (customerId, forceRefresh = false) => {
 
     // 2. Reuse fresh cached data.
     const cached = getState().customers.byId[customerId];
-    const isFresh =
-      cached?.data &&
-      Date.now() - cached.updatedAt < CACHE_TTL;
+    const isFresh = cached?.data && Date.now() - cached.updatedAt < CACHE_TTL;
 
     if (isFresh && !forceRefresh) {
       return cached.data;
@@ -659,7 +653,7 @@ export const acquireCustomer = (customerId, forceRefresh = false) => {
       .get(`/api/customers/${customerId}`, {
         signal: controller.signal,
       })
-      .then(response => {
+      .then((response) => {
         dispatch({
           type: "CUSTOMER_REQUEST_SUCCEEDED",
           payload: {
@@ -671,7 +665,7 @@ export const acquireCustomer = (customerId, forceRefresh = false) => {
 
         return response.data;
       })
-      .catch(error => {
+      .catch((error) => {
         if (axios.isCancel(error) || error.code === "ERR_CANCELED") {
           dispatch({
             type: "CUSTOMER_REQUEST_CANCELLED",
@@ -710,7 +704,7 @@ The important part is checking the registry **before** creating a new request. T
 Create a release Thunk:
 
 ```javascript
-export const releaseCustomer = customerId => dispatch => {
+export const releaseCustomer = (customerId) => (dispatch) => {
   const entry = customerRequests.get(customerId);
 
   if (!entry) return;
@@ -769,10 +763,10 @@ This is reference counting: the request remains active while at least one compon
 
 **Important production considerations:**
 
-* React Strict Mode can run an effect's setup and cleanup again in development. An immediate abort at zero subscribers can cause unnecessary abort/restart cycles. A short cancellation grace period can help.
-* The request registry is module-level, so in server-side rendering you must scope it appropriately rather than sharing it across users.
-* The request ID check prevents an older request from overwriting data from a newer request.
-* Handle aborts separately from genuine API failures; cancellation should not be shown as an error to the user.
+- React Strict Mode can run an effect's setup and cleanup again in development. An immediate abort at zero subscribers can cause unnecessary abort/restart cycles. A short cancellation grace period can help.
+- The request registry is module-level, so in server-side rendering you must scope it appropriately rather than sharing it across users.
+- The request ID check prevents an older request from overwriting data from a newer request.
+- Handle aborts separately from genuine API failures; cancellation should not be shown as an error to the user.
 
 ## **5. Cache expiration and refresh**
 
@@ -841,12 +835,12 @@ This is a custom implementation of functionality that modern data-fetching libra
 
 For a production React application, I would strongly consider **RTK Query** because it provides:
 
-* Request deduplication for identical endpoint arguments.
-* Shared cached responses.
-* Subscription tracking.
-* Cache retention and expiration.
-* Refetching and cache invalidation.
-* Loading and error states.
+- Request deduplication for identical endpoint arguments.
+- Shared cached responses.
+- Subscription tracking.
+- Cache retention and expiration.
+- Refetching and cache invalidation.
+- Loading and error states.
 
 Classic Redux + Thunk is useful to understand the underlying mechanics, but RTK Query is usually the simpler production choice for server-state management.
 
@@ -952,7 +946,7 @@ entry.promise = axios
   .get(`/api/customers/${customerId}`, {
     signal: entry.controller.signal,
   })
-  .then(response => {
+  .then((response) => {
     // Ignore the result if another request replaced this one.
     if (customerRequests.get(customerId) !== entry) {
       return null;
@@ -969,7 +963,7 @@ entry.promise = axios
 
     return response.data;
   })
-  .catch(error => {
+  .catch((error) => {
     if (error.code === "ERR_CANCELED") {
       return null;
     }
@@ -1089,15 +1083,19 @@ The reducer is the final authority. Even if a stale action gets dispatched accid
 1. **R1 starts**
 
    Registry and Redux both identify R1 as active.
+
 2. **All components unmount**
 
    Subscriber count reaches zero. R1 is removed from the registry and aborted.
+
 3. **R2 starts**
 
    A new registry entry is created. Redux now stores R2 as the active request ID.
+
 4. **R2 succeeds**
 
    Registry identity and reducer request ID both match. Data is accepted.
+
 5. **R1 handler executes late**
 
    Registry identity does not match. Its result is ignored. Even if dispatched, the reducer rejects it.
@@ -1130,10 +1128,10 @@ R2 remains authoritative
 
 **Scenario:** A dashboard switches rapidly between customer `101` and customer `102`.
 
-* Request R1 starts for customer `101`.
-* Request R2 starts for customer `102`.
-* R2 completes first.
-* R1 completes later.
+- Request R1 starts for customer `101`.
+- Request R2 starts for customer `102`.
+- R2 completes first.
+- R1 completes later.
 
 **Question:** How would you ensure that the UI displays customer `102` and does not accidentally show customer `101` data, while still allowing the application to cache both customers?
 
@@ -1229,7 +1227,7 @@ function customerReducer(state = initialState, action) {
 Notice that the reducer updates only:
 
 ```javascript
-byId[id]
+byId[id];
 ```
 
 So a response for customer `101` cannot overwrite customer `102`.
@@ -1241,10 +1239,7 @@ This is particularly important.
 Suppose React Router uses:
 
 ```javascript
-<Route
-  path="/customers/:customerId"
-  element={<CustomerDashboard />}
-/>
+<Route path="/customers/:customerId" element={<CustomerDashboard />} />
 ```
 
 The component should read the current customer ID from the URL.
@@ -1257,11 +1252,11 @@ function CustomerDashboard() {
   const { customerId } = useParams();
 
   const customer = useSelector(
-    state => state.customers.byId[customerId]?.data
+    (state) => state.customers.byId[customerId]?.data,
   );
 
   const status = useSelector(
-    state => state.customers.byId[customerId]?.status
+    (state) => state.customers.byId[customerId]?.status,
   );
 
   if (status === "loading" && !customer) {
@@ -1325,7 +1320,7 @@ you might accidentally continue displaying customer `101` while customer `102` i
 Using the route-based Redux selector avoids this because it selects only:
 
 ```javascript
-state.customers.byId[customerId]
+state.customers.byId[customerId];
 ```
 
 If customer `102` has no data yet, the UI shows its loading state rather than customer `101`'s data.
@@ -1339,12 +1334,15 @@ You can also show cached customer `102` data immediately while refreshing it in 
 1. **R1 starts for customer 101**
 
    Redux creates `byId[101]`.
+
 2. **R2 starts for customer 102**
 
    Redux creates `byId[102]`.
+
 3. **R2 completes first**
 
    Only `byId[102]` is updated.
+
 4. **R1 completes later**
 
    Only `byId[101]` is updated.
@@ -1376,8 +1374,8 @@ Both responses are useful. We don't need to discard R1 simply because the user n
 
 ### **Important distinction: Request IDs versus customer IDs**
 
-* **Customer ID** identifies which entity the response belongs to.
-* **Request ID** identifies which request is allowed to update that entity.
+- **Customer ID** identifies which entity the response belongs to.
+- **Request ID** identifies which request is allowed to update that entity.
 
 You need both. Per-customer storage alone does not prevent an older request for customer `101` from overwriting a newer request for customer `101`.
 
@@ -1395,9 +1393,9 @@ You need both. Per-customer storage alone does not prevent an older request for 
 
 **Scenario:** Three components display the same customer data:
 
-* Customer Profile can see name, email and phone.
-* Account Summary can see name and account balance.
-* Transaction Dashboard can see name and transaction history.
+- Customer Profile can see name, email and phone.
+- Account Summary can see name and account balance.
+- Transaction Dashboard can see name and transaction history.
 
 The backend returns the complete customer response, but the logged-in user's permissions can change while the dashboard is open.
 
@@ -1429,11 +1427,11 @@ A better API design separates data according to permissions:
 
 The backend should validate:
 
-* User authentication.
-* Customer-level access.
-* Role and permission.
-* Account ownership or assigned relationship.
-* Resource-level authorization.
+- User authentication.
+- Customer-level access.
+- Role and permission.
+- Account ownership or assigned relationship.
+- Resource-level authorization.
 
 Example:
 
@@ -1442,7 +1440,7 @@ app.get(
   "/customers/:id/account",
   authenticateUser,
   authorize("ACCOUNT_SUMMARY_READ"),
-  getAccountSummary
+  getAccountSummary,
 );
 ```
 
@@ -1517,10 +1515,7 @@ Example:
 
 ```javascript
 {
-  permissions: [
-    "CUSTOMER_PROFILE_READ",
-    "ACCOUNT_SUMMARY_READ"
-  ]
+  permissions: ["CUSTOMER_PROFILE_READ", "ACCOUNT_SUMMARY_READ"];
 }
 ```
 
@@ -1573,12 +1568,12 @@ For example, Customer Profile:
 
 ```javascript
 function CustomerProfile({ customerId }) {
-  const profile = useSelector(state =>
-    selectCustomerProfile(state, customerId)
+  const profile = useSelector((state) =>
+    selectCustomerProfile(state, customerId),
   );
 
-  const allowed = useSelector(state =>
-    selectHasPermission(state, "CUSTOMER_PROFILE_READ")
+  const allowed = useSelector((state) =>
+    selectHasPermission(state, "CUSTOMER_PROFILE_READ"),
   );
 
   if (!allowed) {
@@ -1608,17 +1603,13 @@ This is the most important part of the scenario.
 Suppose initially the user has:
 
 ```javascript
-[
-  "CUSTOMER_PROFILE_READ",
-  "ACCOUNT_SUMMARY_READ",
-  "TRANSACTIONS_READ"
-]
+["CUSTOMER_PROFILE_READ", "ACCOUNT_SUMMARY_READ", "TRANSACTIONS_READ"];
 ```
 
 Later, the administrator removes:
 
 ```javascript
-"ACCOUNT_SUMMARY_READ"
+"ACCOUNT_SUMMARY_READ";
 ```
 
 The frontend must not continue showing the previously cached account balance.
@@ -1659,10 +1650,10 @@ This is illustrative: in a real application, authentication and customer data ma
 
 Also:
 
-* Abort in-flight requests for revoked permissions.
-* Reject late responses from requests started under old permissions.
-* Refetch only after the new permissions have been verified.
-* Clear sensitive data on logout and user/account switching.
+- Abort in-flight requests for revoked permissions.
+- Reject late responses from requests started under old permissions.
+- Refetch only after the new permissions have been verified.
+- Clear sensitive data on logout and user/account switching.
 
 ## **6. Prevent late API responses from restoring revoked data**
 
@@ -1790,7 +1781,7 @@ The key principle is:
 Suppose an administrator revokes:
 
 ```javascript
-ACCOUNT_SUMMARY_READ
+ACCOUNT_SUMMARY_READ;
 ```
 
 The backend publishes a permission-change event to the affected user's active sessions.
@@ -1827,7 +1818,7 @@ Avoid implementing permission-revocation logic separately in every component.
 Create one central action:
 
 ```javascript
-const permissionRevoked = payload => ({
+const permissionRevoked = (payload) => ({
   type: "PERMISSION_REVOKED",
   payload,
 });
@@ -1836,7 +1827,7 @@ const permissionRevoked = payload => ({
 When the WebSocket receives an event:
 
 ```javascript
-socket.onmessage = event => {
+socket.onmessage = (event) => {
   const message = JSON.parse(event.data);
 
   if (message.event === "PERMISSION_REVOKED") {
@@ -1867,10 +1858,7 @@ When account permission is revoked:
 function securityReducer(state = initialState, action) {
   switch (action.type) {
     case "PERMISSION_REVOKED": {
-      const {
-        permission,
-        permissionVersion,
-      } = action.payload;
+      const { permission, permissionVersion } = action.payload;
 
       if (permissionVersion <= state.permissionVersion) {
         return state;
@@ -1883,10 +1871,9 @@ function securityReducer(state = initialState, action) {
 
       if (permission === "ACCOUNT_SUMMARY_READ") {
         nextState.accountById = {};
-        nextState.permissions =
-          state.permissions.filter(
-            item => item !== permission
-          );
+        nextState.permissions = state.permissions.filter(
+          (item) => item !== permission,
+        );
       }
 
       return nextState;
@@ -1908,11 +1895,11 @@ Clearing Redux data is not enough.
 
 Consider this sequence:
 
-* Account API request starts.
-* Administrator revokes permission.
-* Redux account cache is cleared.
-* Previous API request completes.
-* Its response attempts to populate Redux again.
+- Account API request starts.
+- Administrator revokes permission.
+- Redux account cache is cleared.
+- Previous API request completes.
+- Its response attempts to populate Redux again.
 
 We must prevent that.
 
@@ -1930,10 +1917,7 @@ When permission is revoked, the version changes to `6`.
 Before accepting a response:
 
 ```javascript
-if (
-  action.payload.permissionVersion !==
-  state.permissionVersion
-) {
+if (action.payload.permissionVersion !== state.permissionVersion) {
   return state;
 }
 ```
@@ -1955,8 +1939,8 @@ Call this from centralized permission-revocation handling.
 
 This gives us two protections:
 
-* `AbortController` stops unnecessary client-side work where possible.
-* Authorization-version validation prevents late responses from updating Redux.
+- `AbortController` stops unnecessary client-side work where possible.
+- Authorization-version validation prevents late responses from updating Redux.
 
 ## **5. Protect the component immediately**
 
@@ -1964,14 +1948,12 @@ The account component should depend on current permission state.
 
 ```javascript
 function AccountSummary({ customerId }) {
-  const allowed = useSelector(state =>
-    state.security.permissions.includes(
-      "ACCOUNT_SUMMARY_READ"
-    )
+  const allowed = useSelector((state) =>
+    state.security.permissions.includes("ACCOUNT_SUMMARY_READ"),
   );
 
   const account = useSelector(
-    state => state.security.accountById[customerId]
+    (state) => state.security.accountById[customerId],
   );
 
   if (!allowed) {
@@ -2008,7 +1990,7 @@ app.get(
   "/customers/:id/account",
   authenticateUser,
   authorize("ACCOUNT_SUMMARY_READ"),
-  getAccountSummary
+  getAccountSummary,
 );
 ```
 
@@ -2027,10 +2009,10 @@ But the server's current permission version is `6`, the backend must not accept 
 
 Possible strategies:
 
-* Validate the session or permission version against a server-side session store.
-* Use short-lived access tokens with revocation/session checks.
-* Use token introspection where appropriate.
-* Maintain a server-side revocation mechanism for active sessions.
+- Validate the session or permission version against a server-side session store.
+- Use short-lived access tokens with revocation/session checks.
+- Use token introspection where appropriate.
+- Maintain a server-side revocation mechanism for active sessions.
 
 For sensitive banking operations, checking authorization at the service/resource layer is essential, even if the API gateway has already authenticated the request.
 
@@ -2047,26 +2029,30 @@ I would implement a **permission resynchronization mechanism**.
 1. **WebSocket notification**
 
    Receive `PERMISSION_REVOKED` and immediately clear restricted data.
+
 2. **Connection lost**
 
    Mark the permission state as potentially stale. Do not assume the previous permissions remain valid.
+
 3. **Reconnect**
 
    Authenticate the connection and fetch the latest permissions from the backend.
+
 4. **Compare permission versions**
 
    Apply the latest permission snapshot and clear any data no longer authorized.
+
 5. **Resume protected operations**
 
    Allow protected data fetching only after authorization has been revalidated.
 
 I would also use:
 
-* Periodic permission/session validation as a fallback.
-* Revalidation when the browser tab becomes active again.
-* A sequence number or permission version to detect missed events.
-* Server-side session invalidation when the user loses access.
-* A safe default: if authorization cannot be verified, don't display sensitive cached data.
+- Periodic permission/session validation as a fallback.
+- Revalidation when the browser tab becomes active again.
+- A sequence number or permission version to detect missed events.
+- Server-side session invalidation when the user loses access.
+- A safe default: if authorization cannot be verified, don't display sensitive cached data.
 
 For example:
 
@@ -2166,9 +2152,9 @@ This tests authorization timing, database transactions, concurrency control, ide
 
 However, there is an important banking distinction:
 
-* The user's permission to initiate a new transfer can be revoked.
-* An already accepted and debited transfer is a separate business operation.
-* Revoking permission does not automatically reverse an existing financial commitment.
+- The user's permission to initiate a new transfer can be revoked.
+- An already accepted and debited transfer is a separate business operation.
+- Revoking permission does not automatically reverse an existing financial commitment.
 
 I would design this using a **transaction state machine, controlled dispatch, idempotency and compensation**.
 
@@ -2227,8 +2213,8 @@ This distinction is important: permission revocation is not automatically equiva
 
 Consider two concurrent operations:
 
-* Administrator cancels a pending transfer.
-* Outbox worker attempts to dispatch it.
+- Administrator cancels a pending transfer.
+- Outbox worker attempts to dispatch it.
 
 Both must coordinate using the transfer record.
 
@@ -2270,8 +2256,8 @@ WHERE transfer_id = 'TXN-10001'
 
 Only one operation can successfully transition the record from `DISPATCH_PENDING`.
 
-* If cancellation wins, the worker cannot claim it.
-* If the worker wins, cancellation must follow the policy for an already dispatching transfer.
+- If cancellation wins, the worker cannot claim it.
+- If the worker wins, cancellation must follow the policy for an already dispatching transfer.
 
 For stronger coordination, use row-level locking and a short database transaction.
 
@@ -2293,7 +2279,7 @@ const paymentRequest = {
   idempotencyKey: "TXN-10001",
   amount: 50000,
   currency: "INR",
-  beneficiaryAccount: "XXXXXXXX"
+  beneficiaryAccount: "XXXXXXXX",
 };
 ```
 
@@ -2392,11 +2378,11 @@ The system must not assume the payment failed.
 
 It should:
 
-* Query the provider using the original transfer reference.
-* If successful, record `SUCCESS`.
-* If still processing, record or retain `SUBMITTED`.
-* If definitively rejected, initiate compensation.
-* If the outcome is unknown, retain an `UNKNOWN` or reconciliation-pending state and do not submit a new payment with a different idempotency key.
+- Query the provider using the original transfer reference.
+- If successful, record `SUCCESS`.
+- If still processing, record or retain `SUBMITTED`.
+- If definitively rejected, initiate compensation.
+- If the outcome is unknown, retain an `UNKNOWN` or reconciliation-pending state and do not submit a new payment with a different idempotency key.
 
 The permission revocation should not cause a second payment attempt or an automatic refund when the original payment may already have succeeded.
 

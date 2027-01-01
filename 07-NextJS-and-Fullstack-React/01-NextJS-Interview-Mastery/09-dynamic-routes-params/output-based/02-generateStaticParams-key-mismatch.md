@@ -1,6 +1,6 @@
 # What happens at build time?
 
-```tsx
+```js
 // app/blog/[slug]/page.tsx
 export async function generateStaticParams() {
   const posts = await getPosts();

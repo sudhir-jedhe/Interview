@@ -10,10 +10,10 @@ React 19 further refined Callback Refs by introducing **cleanup functions**, bri
 
 `useRef` creates a plain JavaScript object `{ current: initialValue }` that persists across re-renders.
 
-* React updates `ref.current` during the Commit Phase, but **it does not notify your component when `ref.current` changes**.
-* If a DOM node mounts conditionally, `useRef` does not trigger a re-render or callback when the node attaches or detaches.
+- React updates `ref.current` during the Commit Phase, but **it does not notify your component when `ref.current` changes**.
+- If a DOM node mounts conditionally, `useRef` does not trigger a re-render or callback when the node attaches or detaches.
 
-```jsx
+```js
 // ❌ useRef cannot notify you when the DOM node mounts/unmounts
 const nodeRef = useRef(null);
 
@@ -24,14 +24,13 @@ useEffect(() => {
     console.log(nodeRef.current.getBoundingClientRect());
   }
 }, []);
-
 ```
 
 #### Callback Ref (Active Lifecycle Event)
 
 Instead of passing a ref object created by `useRef`, you pass a **function** to the `ref` prop. React calls this function whenever the underlying DOM node mounts or unmounts.
 
-```jsx
+```js
 // ✅ Callback Ref fires as soon as the DOM node is attached
 const measureRef = useCallback((node) => {
   if (node !== null) {
@@ -40,7 +39,6 @@ const measureRef = useCallback((node) => {
 }, []);
 
 return <div ref={measureRef}>Hello</div>;
-
 ```
 
 ---
@@ -50,12 +48,12 @@ return <div ref={measureRef}>Hello</div>;
 During the **Layout Phase** of the Commit Pipeline, React evaluates all `ref` props on host components (`div`, `button`, `input`):
 
 1. **On Mount (Element added to live DOM):**
-React invokes the callback ref, passing the **real DOM node instance** as the first argument:
+   React invokes the callback ref, passing the **real DOM node instance** as the first argument:
 
 $$\text{refCallback}(\text{domNode})$$
 
 1. **On Unmount (Element removed from DOM):**
-Prior to React 19, React invoked the callback ref with `null` as the argument to signal detachment:
+   Prior to React 19, React invoked the callback ref with `null` as the argument to signal detachment:
 
 $$\text{refCallback}(\text{null})$$
 
@@ -64,13 +62,12 @@ $$\text{refCallback}(\text{null})$$
 const refCallback = (node) => {
   if (node !== null) {
     // Mount phase: Node attached
-    node.addEventListener('scroll', handleScroll);
+    node.addEventListener("scroll", handleScroll);
   } else {
     // Unmount phase: Node detached (node is null here!)
     // Problem: You need a cached reference to remove event listeners!
   }
 };
-
 ```
 
 ---
@@ -85,15 +82,15 @@ Prior to React 19, handling cleanups inside callback refs was cumbersome because
 
 Instead of handling `null` checks for unmounting, a callback ref in React 19 can **return a cleanup function**. React calls this cleanup function when the DOM node detaches from the document.
 
-```jsx
-import { useCallback } from 'react';
+```js
+import { useCallback } from "react";
 
 function ResizableBox() {
   // ✅ React 19 Pattern: Return a cleanup function directly
   const refWithCleanup = useCallback((node) => {
     // 1. Mount Phase: Executed when <div /> is inserted into DOM
     const observer = new ResizeObserver((entries) => {
-      console.log('Resized:', entries[0].contentRect);
+      console.log("Resized:", entries[0].contentRect);
     });
 
     observer.observe(node);
@@ -106,7 +103,6 @@ function ResizableBox() {
 
   return <div ref={refWithCleanup}>Resize Me</div>;
 }
-
 ```
 
 #### Important Rule in React 19
@@ -116,7 +112,7 @@ To prevent ambiguities, React 19 strictly expects **either**:
 1. Returning a cleanup function: `(node) => { return () => { ... }; }`
 2. Returning nothing (`undefined`): `(node) => { /* setup without returning */ }`
 
-*If you return a cleanup function, React will **not** invoke the callback ref with `null` on unmount; it will run your cleanup function instead.*
+_If you return a cleanup function, React will **not** invoke the callback ref with `null` on unmount; it will run your cleanup function instead._
 
 ---
 
@@ -124,8 +120,8 @@ To prevent ambiguities, React 19 strictly expects **either**:
 
 | Feature                     | `useRef`                            | Callback Ref (Pre-React 19)       | Callback Ref (React 19+)                   |
 | --------------------------- | ----------------------------------- | --------------------------------- | ------------------------------------------ |
-| **Notification on Mount**   | ❌ No                                | ✅ Fires `cb(node)`                | ✅ Fires `cb(node)`                         |
-| **Notification on Unmount** | ❌ No                                | ✅ Fires `cb(null)`                | ✅ Runs returned cleanup function           |
+| **Notification on Mount**   | ❌ No                               | ✅ Fires `cb(node)`               | ✅ Fires `cb(node)`                        |
+| **Notification on Unmount** | ❌ No                               | ✅ Fires `cb(null)`               | ✅ Runs returned cleanup function          |
 | **Conditional Rendering**   | Fails to detect node appearance     | Detects node appearance instantly | Detects node appearance instantly          |
 | **DOM Observers / Measure** | Requires combining with `useEffect` | Handled inside `cb(node)`         | Handled inline with return cleanup         |
 | **Cleanup Ergonomics**      | Handled in `useEffect` cleanup      | Awkward (`if (node === null)`)    | **Clean & Idiomatic** (`return () => ...`) |

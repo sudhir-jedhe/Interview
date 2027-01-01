@@ -79,7 +79,7 @@ In React applications, state and API responses are often asynchronous. Before da
 
 ### Without Optional Chaining (Old / Verbose Way)
 
-```jsx
+```js
 function UserProfile({ user }) {
   // Defensive checks using logical AND (&&)
   return (
@@ -93,7 +93,7 @@ function UserProfile({ user }) {
 
 ### With Optional Chaining (Clean Way)
 
-```jsx
+```js
 function UserProfile({ user }) {
   return (
     <div>
@@ -112,7 +112,7 @@ function UserProfile({ user }) {
 
 Safe rendering while waiting for async data (e.g., from `fetch` or React Query/SWR):
 
-```jsx
+```js
 function ProductCard({ product }) {
   return (
     <div className="card">
@@ -129,7 +129,7 @@ function ProductCard({ product }) {
 
 If a prop callback might be optional (not passed by the parent component), invoke it safely using `?.()`:
 
-```jsx
+```js
 function CustomButton({ onClick, label }) {
   const handleClick = () => {
     // Only calls onClick if it was passed as a function prop
@@ -146,7 +146,7 @@ function CustomButton({ onClick, label }) {
 
 Use `?.[index]` for arrays or optional methods:
 
-```jsx
+```js
 function TeamList({ team }) {
   // Safe array indexing and length check
   const leaderName = team?.members?.[0]?.name;
@@ -166,7 +166,7 @@ function TeamList({ team }) {
 
 Optional chaining returns `undefined` if a property is missing. Combine it with the **Nullish Coalescing operator (`??`)** to provide fallback default UI values:
 
-```jsx
+```js
 function UserAvatar({ user }) {
   // Fallback to default placeholder if profilePicture is missing
   const avatarUrl = user?.profile?.pictureUrl ?? "/default-avatar.png";
@@ -183,7 +183,7 @@ function UserAvatar({ user }) {
 
 1. **Cannot use on the left side of assignment:**
 
-```jsx
+```js
 // ❌ SyntaxError
 user?.name = "Alice";
 ```
@@ -191,7 +191,7 @@ user?.name = "Alice";
 1. **Short-circuiting behavior:** If the left side is `null` or `undefined`, the rest of the expression to the right is **not** evaluated.
 2. **Event Handler Gotcha:** Don't forget parentheses when calling optional handlers:
 
-```jsx
+```js
 // ❌ Returns the function without invoking it
 <button onClick={() => props.onSave?.}>Save</button>
 
@@ -210,13 +210,16 @@ One major advantage of `?.` over the traditional `&&` chain in React JSX is avoi
 
 When using `&&` for defensive checks with numerical values, JavaScript evaluates to the falsy value itself, causing React to render `0` or `NaN` directly onto the DOM:
 
-```jsx
+```js
 // ❌ Renders "0" to the screen if items array is empty!
-{data && data.items && data.items.length && <List items={data.items} />}
+{
+  data && data.items && data.items.length && <List items={data.items} />;
+}
 
 // ✅ Correct: Only renders when the length condition evaluates to true
-{data?.items?.length > 0 && <List items={data.items} />}
-
+{
+  data?.items?.length > 0 && <List items={data.items} />;
+}
 ```
 
 ### 2. Optional Chaining on Non-Existent Top-Level Variables
@@ -225,11 +228,11 @@ Optional chaining **only checks properties on objects**, not whether a top-level
 
 ```javascript
 // ❌ ReferenceError: myVariable is not defined
-const result = myVariable?.property; 
+const result = myVariable?.property;
 
 // ✅ Correct for global checks
-const result = typeof myVariable !== 'undefined' ? myVariable?.property : undefined;
-
+const result =
+  typeof myVariable !== "undefined" ? myVariable?.property : undefined;
 ```
 
 ### 3. Deep Nesting & Modern Transpilation Cost
@@ -242,17 +245,17 @@ const city = a?.b?.c?.d;
 
 // Output (Transpiled ES5 equivalent)
 var _a, _a$b, _a$b$c;
-var city = (_a = a) === null || _a === void 0 
-  ? void 0 
-  : (_a$b = _a.b) === null || _a$b === void 0 
-    ? void 0 
-    : (_a$b$c = _a$b.c) === null || _a$b$c === void 0 
-      ? void 0 
-      : _a$b$c.d;
-
+var city =
+  (_a = a) === null || _a === void 0
+    ? void 0
+    : (_a$b = _a.b) === null || _a$b === void 0
+      ? void 0
+      : (_a$b$c = _a$b.c) === null || _a$b$c === void 0
+        ? void 0
+        : _a$b$c.d;
 ```
 
-For 99% of apps this has zero noticeable performance impact, but keeping chains strictly to expected potential nullish boundaries (rather than adding `?.` to *every* single dot out of habit) keeps output bundles cleaner.
+For 99% of apps this has zero noticeable performance impact, but keeping chains strictly to expected potential nullish boundaries (rather than adding `?.` to _every_ single dot out of habit) keeps output bundles cleaner.
 
 ### Summary Checklist for React Component Design
 

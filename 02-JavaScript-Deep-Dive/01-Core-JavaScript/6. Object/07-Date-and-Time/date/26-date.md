@@ -9,7 +9,7 @@ Date-related questions are **very common in JavaScript/React interviews** becaus
 ✅ Real-world Scenarios
 ```
 
-***
+---
 
 # 1. Find Difference Between Two Dates
 
@@ -22,31 +22,17 @@ Calculate number of days between two dates
 > **Solution:**
 
 ```javascript
-function getDaysDifference(
-  startDate,
-  endDate
-) {
+function getDaysDifference(startDate, endDate) {
+  const start = new Date(startDate);
 
-  const start =
-    new Date(startDate);
+  const end = new Date(endDate);
 
-  const end =
-    new Date(endDate);
+  const diff = end - start;
 
-  const diff =
-    end - start;
-
-  return Math.floor(
-    diff / (1000 * 60 * 60 * 24)
-  );
+  return Math.floor(diff / (1000 * 60 * 60 * 24));
 }
 
-console.log(
-  getDaysDifference(
-    "2026-07-01",
-    "2026-07-10"
-  )
-);
+console.log(getDaysDifference("2026-07-01", "2026-07-10"));
 ```
 
 Output:
@@ -55,7 +41,7 @@ Output:
 9
 ```
 
-***
+---
 
 # 2. Calculate Age from DOB
 
@@ -67,58 +53,37 @@ Find age from birth date
 
 ```javascript
 function calculateAge(dob) {
+  const birthDate = new Date(dob);
 
-  const birthDate =
-    new Date(dob);
+  const today = new Date();
 
-  const today =
-    new Date();
+  let age = today.getFullYear() - birthDate.getFullYear();
 
-  let age =
-    today.getFullYear() -
-    birthDate.getFullYear();
-
-  const monthDiff =
-    today.getMonth() -
-    birthDate.getMonth();
+  const monthDiff = today.getMonth() - birthDate.getMonth();
 
   if (
     monthDiff < 0 ||
-    (monthDiff === 0 &&
-      today.getDate() <
-      birthDate.getDate())
+    (monthDiff === 0 && today.getDate() < birthDate.getDate())
   ) {
-
     age--;
   }
 
   return age;
 }
 
-console.log(
-  calculateAge(
-    "1990-01-15"
-  )
-);
+console.log(calculateAge("1990-01-15"));
 ```
 
-***
+---
 
 # 3. Check Leap Year
 
 ```javascript
 function isLeapYear(year) {
-
-  return (
-    (year % 4 === 0 &&
-      year % 100 !== 0) ||
-    year % 400 === 0
-  );
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 }
 
-console.log(
-  isLeapYear(2024)
-);
+console.log(isLeapYear(2024));
 ```
 
 Output:
@@ -127,57 +92,32 @@ Output:
 true
 ```
 
-***
+---
 
 # 4. Add N Days to Date
 
 ```javascript
-function addDays(
-  date,
-  days
-) {
+function addDays(date, days) {
+  const result = new Date(date);
 
-  const result =
-    new Date(date);
-
-  result.setDate(
-    result.getDate() + days
-  );
+  result.setDate(result.getDate() + days);
 
   return result;
 }
 
-console.log(
-  addDays(
-    "2026-07-03",
-    30
-  )
-);
+console.log(addDays("2026-07-03", 30));
 ```
 
-***
+---
 
 # 5. Find Last Day of Month
 
 ```javascript
-function lastDayOfMonth(
-  year,
-  month
-) {
-
-  return new Date(
-    year,
-    month,
-    0
-  ).getDate();
+function lastDayOfMonth(year, month) {
+  return new Date(year, month, 0).getDate();
 }
 
-console.log(
-  lastDayOfMonth(
-    2026,
-    2
-  )
-);
+console.log(lastDayOfMonth(2026, 2));
 ```
 
 Output:
@@ -186,7 +126,7 @@ Output:
 28
 ```
 
-***
+---
 
 # 6. Business Days Calculation
 
@@ -199,67 +139,40 @@ Leave Management System
 Calculate weekdays only.
 
 ```javascript
-function businessDays(
-  start,
-  end
-) {
-
+function businessDays(start, end) {
   let count = 0;
 
-  let current =
-    new Date(start);
+  let current = new Date(start);
 
   while (current <= new Date(end)) {
+    const day = current.getDay();
 
-    const day =
-      current.getDay();
-
-    if (
-      day !== 0 &&
-      day !== 6
-    ) {
-
+    if (day !== 0 && day !== 6) {
       count++;
     }
 
-    current.setDate(
-      current.getDate() + 1
-    );
+    current.setDate(current.getDate() + 1);
   }
 
   return count;
 }
 
-console.log(
-  businessDays(
-    "2026-07-01",
-    "2026-07-10"
-  )
-);
+console.log(businessDays("2026-07-01", "2026-07-10"));
 ```
 
-***
+---
 
 # 7. Countdown Timer
 
 ```javascript
-function getRemainingDays(
-  targetDate
-) {
+function getRemainingDays(targetDate) {
+  const today = new Date();
 
-  const today =
-    new Date();
+  const target = new Date(targetDate);
 
-  const target =
-    new Date(targetDate);
+  const diff = target - today;
 
-  const diff =
-    target - today;
-
-  return Math.ceil(
-    diff /
-      (1000 * 60 * 60 * 24)
-  );
+  return Math.ceil(diff / (1000 * 60 * 60 * 24));
 }
 ```
 
@@ -271,47 +184,30 @@ Event Registration
 Subscription Renewal
 ```
 
-***
+---
 
 # 8. Sort Dates
 
 ```javascript
-const dates = [
-  "2026-01-10",
-  "2026-07-03",
-  "2025-12-25"
-];
+const dates = ["2026-01-10", "2026-07-03", "2025-12-25"];
 
-dates.sort(
-  (a, b) =>
-    new Date(a) -
-    new Date(b)
-);
+dates.sort((a, b) => new Date(a) - new Date(b));
 
 console.log(dates);
 ```
 
-***
+---
 
 # 9. Check if Date is Weekend
 
 ```javascript
 function isWeekend(date) {
+  const day = new Date(date).getDay();
 
-  const day =
-    new Date(date).getDay();
-
-  return (
-    day === 0 ||
-    day === 6
-  );
+  return day === 0 || day === 6;
 }
 
-console.log(
-  isWeekend(
-    "2026-07-04"
-  )
-);
+console.log(isWeekend("2026-07-04"));
 ```
 
 Output:
@@ -320,33 +216,20 @@ Output:
 true
 ```
 
-***
+---
 
 # 10. Meeting Duration
 
 ### Real Enterprise Scenario
 
 ```javascript
-function getDuration(
-  start,
-  end
-) {
+function getDuration(start, end) {
+  const diff = new Date(end) - new Date(start);
 
-  const diff =
-    new Date(end) -
-    new Date(start);
-
-  return diff /
-    (1000 * 60);
-
+  return diff / (1000 * 60);
 }
 
-console.log(
-  getDuration(
-    "2026-07-03T10:00:00",
-    "2026-07-03T11:30:00"
-  )
-);
+console.log(getDuration("2026-07-03T10:00:00", "2026-07-03T11:30:00"));
 ```
 
 Output:
@@ -355,7 +238,7 @@ Output:
 90
 ```
 
-***
+---
 
 # 11. Group Records by Month
 
@@ -363,72 +246,50 @@ Output:
 const transactions = [
   {
     amount: 100,
-    date: "2026-01-10"
+    date: "2026-01-10",
   },
   {
     amount: 200,
-    date: "2026-01-25"
+    date: "2026-01-25",
   },
   {
     amount: 300,
-    date: "2026-02-15"
-  }
+    date: "2026-02-15",
+  },
 ];
 
-const grouped =
-  transactions.reduce(
-    (acc, item) => {
+const grouped = transactions.reduce((acc, item) => {
+  const month = new Date(item.date).getMonth() + 1;
 
-      const month =
-        new Date(
-          item.date
-        ).getMonth() + 1;
+  acc[month] = acc[month] || [];
 
-      acc[month] =
-        acc[month] || [];
+  acc[month].push(item);
 
-      acc[month].push(item);
-
-      return acc;
-
-    },
-    {}
-  );
+  return acc;
+}, {});
 
 console.log(grouped);
 ```
 
-***
+---
 
 # 12. Calculate Subscription Expiry
 
 ### Real Interview Scenario
 
 ```javascript
-function getExpiryDate(
-  startDate,
-  months
-) {
+function getExpiryDate(startDate, months) {
+  const expiry = new Date(startDate);
 
-  const expiry =
-    new Date(startDate);
-
-  expiry.setMonth(
-    expiry.getMonth() + months
-  );
+  expiry.setMonth(expiry.getMonth() + months);
 
   return expiry;
 }
 
-console.log(
-  getExpiryDate(
-    "2026-07-03",
-    6
-  )
-);
+console.log(getExpiryDate("2026-07-03", 6));
 ```
 
-***
+---
 
 # Senior Frontend Interview Scenarios
 
@@ -439,18 +300,12 @@ Calculate Years of Experience
 ```
 
 ```javascript
-function yearsOfExperience(
-  joiningDate
-) {
-
-  return (
-    new Date().getFullYear() -
-    new Date(joiningDate).getFullYear()
-  );
+function yearsOfExperience(joiningDate) {
+  return new Date().getFullYear() - new Date(joiningDate).getFullYear();
 }
 ```
 
-***
+---
 
 ### Remaining Leave Days
 
@@ -462,7 +317,7 @@ Used Leaves
 Remaining Leaves
 ```
 
-***
+---
 
 ### Timesheet
 
@@ -471,10 +326,10 @@ Total Working Hours
 ```
 
 ```javascript
-endTime - startTime
+endTime - startTime;
 ```
 
-***
+---
 
 ### Invoice Due Date
 
@@ -482,7 +337,7 @@ endTime - startTime
 Invoice Date + 30 Days
 ```
 
-***
+---
 
 ### SLA Breach
 
@@ -492,30 +347,30 @@ Ticket Creation Date
 Expected Resolution Time
 ```
 
-***
+---
 
 # Must-Know Date APIs
 
 ```javascript
-new Date()
+new Date();
 
-getDate()
-getDay()
-getMonth()
-getFullYear()
+getDate();
+getDay();
+getMonth();
+getFullYear();
 
-setDate()
-setMonth()
-setFullYear()
+setDate();
+setMonth();
+setFullYear();
 
-Date.now()
+Date.now();
 
-toISOString()
+toISOString();
 
-toLocaleDateString()
+toLocaleDateString();
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -549,7 +404,7 @@ Most frequently asked date-related coding questions:
 
 These are commonly used in HR systems, leave portals, payroll, booking systems, subscription platforms, ticketing tools, and enterprise dashboard applications.
 
-*****************
+---
 
 # **JavaScript Date Handling – Senior Interview Preparation**
 
@@ -593,10 +448,7 @@ function getDaysDifference(startDate, endDate) {
   const start = new Date(`${startDate}T00:00:00Z`);
   const end = new Date(`${endDate}T00:00:00Z`);
 
-  if (
-    Number.isNaN(start.getTime()) ||
-    Number.isNaN(end.getTime())
-  ) {
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
     throw new Error("Invalid date");
   }
 
@@ -605,9 +457,7 @@ function getDaysDifference(startDate, endDate) {
   return diff / (24 * 60 * 60 * 1000);
 }
 
-console.log(
-  getDaysDifference("2026-07-01", "2026-07-10")
-); // 9
+console.log(getDaysDifference("2026-07-01", "2026-07-10")); // 9
 ```
 
 This version assumes valid `YYYY-MM-DD` date-only inputs and interprets them as UTC calendar dates.
@@ -676,10 +526,7 @@ function calculateAge(dob, today = new Date()) {
 
   const birthdayNotReached =
     today.getUTCMonth() < month - 1 ||
-    (
-      today.getUTCMonth() === month - 1 &&
-      today.getUTCDate() < day
-    );
+    (today.getUTCMonth() === month - 1 && today.getUTCDate() < day);
 
   if (birthdayNotReached) {
     age--;
@@ -697,10 +544,7 @@ Your solution is correct.
 
 ```javascript
 function isLeapYear(year) {
-  return (
-    (year % 4 === 0 && year % 100 !== 0) ||
-    year % 400 === 0
-  );
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 }
 
 console.log(isLeapYear(2024)); // true
@@ -808,9 +652,7 @@ function businessDays(start, end) {
   return count;
 }
 
-console.log(
-  businessDays("2026-07-01", "2026-07-10")
-); // 8
+console.log(businessDays("2026-07-01", "2026-07-10")); // 8
 ```
 
 The example counts both the start and end dates when they are weekdays.
@@ -846,10 +688,7 @@ function getRemainingDays(targetDate) {
 
   const diff = target.getTime() - Date.now();
 
-  return Math.max(
-    0,
-    Math.ceil(diff / (24 * 60 * 60 * 1000))
-  );
+  return Math.max(0, Math.ceil(diff / (24 * 60 * 60 * 1000)));
 }
 ```
 
@@ -860,15 +699,9 @@ For a subscription or offer expiry, clarify whether expiry happens at the beginn
 Your solution is correct for valid ISO date strings.
 
 ```javascript
-const dates = [
-  "2026-01-10",
-  "2026-07-03",
-  "2025-12-25"
-];
+const dates = ["2026-01-10", "2026-07-03", "2025-12-25"];
 
-dates.sort(
-  (a, b) => new Date(a) - new Date(b)
-);
+dates.sort((a, b) => new Date(a) - new Date(b));
 
 console.log(dates);
 ```
@@ -876,11 +709,7 @@ console.log(dates);
 Output:
 
 ```javascript
-[
-  "2025-12-25",
-  "2026-01-10",
-  "2026-07-03"
-]
+["2025-12-25", "2026-01-10", "2026-07-03"];
 ```
 
 For valid `YYYY-MM-DD` strings, lexical sorting also works:
@@ -928,11 +757,7 @@ function getDuration(start, end) {
   const startTime = new Date(start).getTime();
   const endTime = new Date(end).getTime();
 
-  if (
-    Number.isNaN(startTime) ||
-    Number.isNaN(endTime) ||
-    endTime < startTime
-  ) {
+  if (Number.isNaN(startTime) || Number.isNaN(endTime) || endTime < startTime) {
     throw new Error("Invalid meeting time range");
   }
 
@@ -941,12 +766,7 @@ function getDuration(start, end) {
   return diff / (1000 * 60);
 }
 
-console.log(
-  getDuration(
-    "2026-07-03T10:00:00Z",
-    "2026-07-03T11:30:00Z"
-  )
-); // 90
+console.log(getDuration("2026-07-03T10:00:00Z", "2026-07-03T11:30:00Z")); // 90
 ```
 
 **Interview question:** How do you calculate hours and minutes?
@@ -963,16 +783,11 @@ function getDurationParts(start, end) {
 
   return {
     hours: Math.floor(totalMinutes / 60),
-    minutes: totalMinutes % 60
+    minutes: totalMinutes % 60,
   };
 }
 
-console.log(
-  getDurationParts(
-    "2026-07-03T10:00:00Z",
-    "2026-07-03T11:45:00Z"
-  )
-);
+console.log(getDurationParts("2026-07-03T10:00:00Z", "2026-07-03T11:45:00Z"));
 
 // { hours: 1, minutes: 45 }
 ```
@@ -990,7 +805,7 @@ const transactions = [
   { amount: 100, date: "2026-01-10" },
   { amount: 200, date: "2026-01-25" },
   { amount: 300, date: "2026-02-15" },
-  { amount: 400, date: "2025-01-10" }
+  { amount: 400, date: "2025-01-10" },
 ];
 
 const grouped = transactions.reduce((acc, item) => {
@@ -1001,7 +816,7 @@ const grouped = transactions.reduce((acc, item) => {
   }
 
   const key = `${date.getUTCFullYear()}-${String(
-    date.getUTCMonth() + 1
+    date.getUTCMonth() + 1,
   ).padStart(2, "0")}`;
 
   if (!acc[key]) {
@@ -1054,10 +869,7 @@ If your business rule means "same day where possible, otherwise the last day of 
 function getExpiryDate(startDate, months) {
   const result = new Date(startDate);
 
-  if (
-    Number.isNaN(result.getTime()) ||
-    !Number.isInteger(months)
-  ) {
+  if (Number.isNaN(result.getTime()) || !Number.isInteger(months)) {
     throw new Error("Invalid date or month count");
   }
 
@@ -1069,7 +881,7 @@ function getExpiryDate(startDate, months) {
   const lastDay = new Date(
     result.getFullYear(),
     result.getMonth() + 1,
-    0
+    0,
   ).getDate();
 
   result.setDate(Math.min(originalDay, lastDay));
@@ -1095,22 +907,16 @@ Your original implementation subtracts only the years. It can overestimate exper
 function yearsOfExperience(joiningDate, today = new Date()) {
   const joining = new Date(joiningDate);
 
-  if (
-    Number.isNaN(joining.getTime()) ||
-    joining > today
-  ) {
+  if (Number.isNaN(joining.getTime()) || joining > today) {
     throw new Error("Invalid joining date");
   }
 
-  let years =
-    today.getFullYear() - joining.getFullYear();
+  let years = today.getFullYear() - joining.getFullYear();
 
   const anniversaryNotReached =
     today.getMonth() < joining.getMonth() ||
-    (
-      today.getMonth() === joining.getMonth() &&
-      today.getDate() < joining.getDate()
-    );
+    (today.getMonth() === joining.getMonth() &&
+      today.getDate() < joining.getDate());
 
   if (anniversaryNotReached) {
     years--;
@@ -1147,11 +953,7 @@ function calculateWorkingHours(startTime, endTime) {
   const start = new Date(startTime).getTime();
   const end = new Date(endTime).getTime();
 
-  if (
-    !Number.isFinite(start) ||
-    !Number.isFinite(end) ||
-    end < start
-  ) {
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) {
     throw new Error("Invalid timesheet range");
   }
 
@@ -1159,10 +961,7 @@ function calculateWorkingHours(startTime, endTime) {
 }
 
 console.log(
-  calculateWorkingHours(
-    "2026-07-03T09:00:00Z",
-    "2026-07-03T18:00:00Z"
-  )
+  calculateWorkingHours("2026-07-03T09:00:00Z", "2026-07-03T18:00:00Z"),
 ); // 9
 ```
 
@@ -1174,10 +973,7 @@ If the employee has a one-hour unpaid break, subtract it from the result.
 function getInvoiceDueDate(invoiceDate, days) {
   const dueDate = new Date(invoiceDate);
 
-  if (
-    Number.isNaN(dueDate.getTime()) ||
-    !Number.isInteger(days)
-  ) {
+  if (Number.isNaN(dueDate.getTime()) || !Number.isInteger(days)) {
     throw new Error("Invalid input");
   }
 
@@ -1186,9 +982,7 @@ function getInvoiceDueDate(invoiceDate, days) {
   return dueDate;
 }
 
-console.log(
-  getInvoiceDueDate("2026-07-03", 30)
-);
+console.log(getInvoiceDueDate("2026-07-03", 30));
 ```
 
 ### **E. Calculate SLA breach**
@@ -1224,7 +1018,7 @@ This is one of the most important senior-level interview topics.
 ```javascript
 const date = new Date();
 
-console.log(date);           // Date object representation
+console.log(date); // Date object representation
 console.log(date.toString()); // Local timezone representation
 console.log(date.toISOString()); // UTC representation
 ```
@@ -1259,7 +1053,7 @@ const formatted = new Intl.DateTimeFormat("en-IN", {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  hour12: true
+  hour12: true,
 }).format(date);
 
 console.log(formatted);
@@ -1308,7 +1102,7 @@ This formats the same instant using India's timezone without changing the underl
 
 **Scenario:** An event registration page should show the remaining time until registration closes.
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function Countdown({ targetDate }) {

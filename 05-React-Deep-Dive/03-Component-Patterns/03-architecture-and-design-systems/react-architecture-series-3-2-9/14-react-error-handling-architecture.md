@@ -70,23 +70,20 @@ class ErrorBoundary extends React.Component {
     super(props);
 
     this.state = {
-      hasError: false
+      hasError: false,
     };
   }
 
   static getDerivedStateFromError(error) {
     return {
-      hasError: true
+      hasError: true,
     };
   }
 
   componentDidCatch(error, errorInfo) {
     console.error("React Error:", error);
 
-    console.error(
-      "Component Stack:",
-      errorInfo.componentStack
-    );
+    console.error("Component Stack:", errorInfo.componentStack);
   }
 
   render() {
@@ -108,7 +105,7 @@ export default ErrorBoundary;
 
 ### **Using the Error Boundary**
 
-```jsx
+```js
 function App() {
   return (
     <div>
@@ -156,17 +153,13 @@ Error Boundaries generally do not catch:
 
 ### **Example: Event-handler error**
 
-```jsx
+```js
 function PaymentButton() {
   function handlePayment() {
     throw new Error("Payment failed");
   }
 
-  return (
-    <button onClick={handlePayment}>
-      Pay Now
-    </button>
-  );
+  return <button onClick={handlePayment}>Pay Now</button>;
 }
 ```
 
@@ -174,7 +167,7 @@ An Error Boundary surrounding `PaymentButton` will not catch this event-handler 
 
 Use try/catch:
 
-```jsx
+```js
 function PaymentButton() {
   function handlePayment() {
     try {
@@ -184,11 +177,7 @@ function PaymentButton() {
     }
   }
 
-  return (
-    <button onClick={handlePayment}>
-      Pay Now
-    </button>
-  );
+  return <button onClick={handlePayment}>Pay Now</button>;
 }
 ```
 
@@ -220,7 +209,7 @@ A good strategy is to use multiple boundaries.
 
 ### **Recommended architecture**
 
-```jsx
+```js
 function App() {
   return (
     <ErrorBoundary>
@@ -260,4 +249,3 @@ Consider this banking dashboard:
 **Account Balance**
 
 Available
-

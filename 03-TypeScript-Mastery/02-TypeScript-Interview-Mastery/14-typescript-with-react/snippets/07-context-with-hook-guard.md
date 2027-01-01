@@ -1,6 +1,6 @@
 # Context typed as `T | undefined`, guarded by a custom hook
 
-```tsx
+```js
 // Snippet: standard createContext + throwing hook pattern
 interface ThemeContextValue {
   theme: "light" | "dark";

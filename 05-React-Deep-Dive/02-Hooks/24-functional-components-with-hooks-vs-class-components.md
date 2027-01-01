@@ -59,7 +59,7 @@ Functional components provide more flexibility for optimization through hooks. L
 
 #### Example
 
-```jsx
+```js
 const ExpensiveComponent = ({ num }) => {
   const computedValue = useMemo(() => {
     console.log("Computing...");
@@ -78,7 +78,7 @@ const ExpensiveComponent = ({ num }) => {
 
 #### Example
 
-```jsx
+```js
 const ParentComponent = () => {
   const [count, setCount] = useState(0);
 
@@ -98,7 +98,7 @@ const ParentComponent = () => {
 
 #### Example
 
-```jsx
+```js
 const ChildComponent = React.memo(({ value }) => {
   console.log("Rendering Child");
   return <div>{value}</div>;
@@ -109,7 +109,7 @@ const ChildComponent = React.memo(({ value }) => {
 
 For large applications, lazy loading (using `React.lazy()` and `Suspense`) can be an effective optimization to split the code into smaller chunks, only loading components when needed.
 
-```jsx
+```js
 const LazyComponent = React.lazy(() => import("./LazyComponent"));
 
 function App() {
@@ -131,7 +131,7 @@ function App() {
 
 #### Example
 
-```jsx
+```js
 class MyComponent extends React.Component {
   shouldComponentUpdate(nextProps) {
     if (this.props.value !== nextProps.value) {
@@ -154,7 +154,7 @@ class MyComponent extends React.Component {
 
 #### Example
 
-```jsx
+```js
 class MyComponent extends React.PureComponent {
   render() {
     return <div>{this.props.value}</div>;
@@ -168,7 +168,7 @@ When calling `this.setState`, React may trigger unnecessary re-renders. You can 
 
 #### Example
 
-```jsx
+```js
 this.setState((prevState) => {
   if (prevState.count !== newCount) {
     return { count: newCount };
@@ -201,7 +201,7 @@ In React, **function components** have become the preferred choice over **class 
 
 **Example:**
 
-```jsx
+```js
 // Function Component
 const MyComponent = () => {
   return <h1>Hello World</h1>;
@@ -224,7 +224,7 @@ The function component is cleaner and more concise.
 
 **Example of `useState` and `useEffect` in Function Components:**
 
-```jsx
+```js
 // Function Component with Hooks
 import { useState, useEffect } from "react";
 
@@ -246,7 +246,7 @@ const MyComponent = () => {
 
 - **Class components** would require lifecycle methods for similar functionality, which can be more error-prone and harder to read.
 
-```jsx
+```js
 class MyComponent extends React.Component {
   constructor() {
     super();
@@ -287,7 +287,7 @@ class MyComponent extends React.Component {
 
 **Example of `this` binding in class components:**
 
-```jsx
+```js
 class MyComponent extends React.Component {
   constructor() {
     super();

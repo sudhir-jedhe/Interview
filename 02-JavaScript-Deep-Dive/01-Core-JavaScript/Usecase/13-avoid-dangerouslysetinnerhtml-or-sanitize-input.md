@@ -16,7 +16,7 @@ However, if you **must** render dynamic HTML (such as rich-text output from a CM
 
 ### ❌ Dangerous Code
 
-```jsx
+```js
 // IF userInput contains <img src=x onerror=alert('XSS')>, it executes!
 function Comment({ userInput }) {
   return <div dangerouslySetInnerHTML={{ __html: userInput }} />;
@@ -27,7 +27,7 @@ function Comment({ userInput }) {
 
 Always sanitize dynamic HTML with a library like **DOMPurify** before passing it to `dangerouslySetInnerHTML`.
 
-```jsx
+```js
 import DOMPurify from "dompurify";
 
 function Comment({ userInput }) {
@@ -45,7 +45,7 @@ An attacker can execute JavaScript without HTML tags by passing a `javascript:` 
 
 ### ❌ Vulnerable Code
 
-```jsx
+```js
 // If userUrl is "javascript:alert('Hacked')", clicking the link executes the script!
 function UserLink({ userUrl }) {
   return <a href={userUrl}>Visit Profile</a>;
@@ -56,7 +56,7 @@ function UserLink({ userUrl }) {
 
 Validate that user-provided URLs start strictly with `http://` or `https://` before binding them to anchors, images, or iframes.
 
-```jsx
+```js
 function SafeUserLink({ userUrl }) {
   const isSafeUrl = (url) => {
     try {

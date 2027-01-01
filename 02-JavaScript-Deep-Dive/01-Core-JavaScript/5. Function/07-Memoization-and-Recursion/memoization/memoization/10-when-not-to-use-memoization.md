@@ -4,12 +4,8 @@ Don't use it everywhere.
 
 Bad:
 
-```jsx
-const value =
-  useMemo(
-    () => count + 1,
-    [count]
-  );
+```js
+const value = useMemo(() => count + 1, [count]);
 ```
 
 Reason:
@@ -19,5 +15,4 @@ Calculation is cheap
 useMemo overhead > benefit
 ```
 
-***
-
+---

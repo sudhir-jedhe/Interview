@@ -15,7 +15,7 @@ npm install @radix-ui/react-switch
 
 #### Step 2: Build the Component (`src/components/Switch.tsx`)
 
-```tsx
+```js
 import * as React from "react";
 import * as SwitchPrimitives from "@radix-ui/react-switch";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -71,26 +71,28 @@ Switch.displayName = SwitchPrimitives.Root.displayName;
 
 Because it wraps Radix primitives, the component automatically handles screen reader attributes (`aria-checked`), keyboard activation (`Space` / `Enter`), and form submission behavior:
 
-```tsx
+```js
 import { Switch } from "@/components/Switch";
 
 export function SettingsForm() {
   return (
     <div className="flex items-center space-x-3">
       <Switch id="airplane-mode" size="md" />
-      <label htmlFor="airplane-mode" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+      <label
+        htmlFor="airplane-mode"
+        className="text-sm font-medium text-slate-700 dark:text-slate-300"
+      >
         Airplane Mode
       </label>
     </div>
   );
 }
-
 ```
 
 ---
 
 ### Key Integration Patterns for Radix + Tailwind
 
-* **Targeting Radix States:** Use Tailwind attribute selectors like `data-[state=open]:animate-in`, `data-[state=closed]:animate-out`, or `data-[disabled]:opacity-50` to handle dynamic UI transitions for dropdowns, dialogs, and accordions.
-* **Ref Forwarding:** Always use `React.forwardRef` and spread `...props` to ensure DOM node references and event handlers pass cleanly through Radix primitives.
-* **Slot Composition:** Use Radix's `AsChild` prop combined with `cn()` when you need your accessible wrapper to merge its functionality directly onto custom child elements (like links or buttons).
+- **Targeting Radix States:** Use Tailwind attribute selectors like `data-[state=open]:animate-in`, `data-[state=closed]:animate-out`, or `data-[disabled]:opacity-50` to handle dynamic UI transitions for dropdowns, dialogs, and accordions.
+- **Ref Forwarding:** Always use `React.forwardRef` and spread `...props` to ensure DOM node references and event handlers pass cleanly through Radix primitives.
+- **Slot Composition:** Use Radix's `AsChild` prop combined with `cn()` when you need your accessible wrapper to merge its functionality directly onto custom child elements (like links or buttons).

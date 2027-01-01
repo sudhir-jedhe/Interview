@@ -1,15 +1,15 @@
 # Output-Based: Does `Child` Log on Every Click?
 
-```jsx
+```js
 function Child({ value }) {
-  console.log('Child render');
+  console.log("Child render");
   return <span>{value}</span>;
 }
 function Parent() {
   const [count, setCount] = useState(0);
   return (
     <>
-      <button onClick={() => setCount(c => c + 1)}>+</button>
+      <button onClick={() => setCount((c) => c + 1)}>+</button>
       <Child value="fixed" />
     </>
   );

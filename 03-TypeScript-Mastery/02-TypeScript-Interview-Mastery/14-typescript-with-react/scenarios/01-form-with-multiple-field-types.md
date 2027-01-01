@@ -6,7 +6,7 @@ You're building a settings form with a text input, a select dropdown, and a chec
 
 The core issue is trying to force three genuinely different event/value shapes through a single handler signature. The cleanest fix is to type the state precisely and write per-field-type handlers that each use the correct specific event type, rather than one overly generic handler with unsafe casts sprinkled through it.
 
-```tsx
+```js
 interface SettingsForm {
   displayName: string;
   timezone: string;

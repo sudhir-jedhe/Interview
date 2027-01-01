@@ -2,7 +2,7 @@ For a **Senior React / JavaScript interview (10+ years)**, DOM questions are ver
 
 # Top DOM Interview Questions
 
-***
+---
 
 # 1. What is DOM?
 
@@ -40,7 +40,7 @@ DOM allows JavaScript to:
 ✅ Handle Events
 ```
 
-***
+---
 
 # 2. Difference Between HTML and DOM?
 
@@ -51,12 +51,12 @@ Static markup.
 ### DOM
 
 ```javascript
-document.querySelector("h1")
+document.querySelector("h1");
 ```
 
 Live representation of HTML.
 
-***
+---
 
 # 3. How to Select Elements?
 
@@ -66,17 +66,15 @@ Live representation of HTML.
 document.getElementById("title");
 ```
 
-***
+---
 
 ### By Class
 
 ```javascript
-document.getElementsByClassName(
-  "card"
-);
+document.getElementsByClassName("card");
 ```
 
-***
+---
 
 ### Query Selector
 
@@ -84,7 +82,7 @@ document.getElementsByClassName(
 document.querySelector(".card");
 ```
 
-***
+---
 
 ### Multiple Elements
 
@@ -92,12 +90,12 @@ document.querySelector(".card");
 document.querySelectorAll(".card");
 ```
 
-***
+---
 
 # 4. Difference
 
 ```javascript
-querySelector()
+querySelector();
 ```
 
 Returns:
@@ -106,10 +104,10 @@ Returns:
 First Match
 ```
 
-***
+---
 
 ```javascript
-querySelectorAll()
+querySelectorAll();
 ```
 
 Returns:
@@ -118,53 +116,46 @@ Returns:
 NodeList
 ```
 
-***
+---
 
 # 5. Create Element
 
 ```javascript
-const div =
-  document.createElement("div");
+const div = document.createElement("div");
 
-div.textContent =
-  "Hello";
+div.textContent = "Hello";
 
 document.body.appendChild(div);
 ```
 
-***
+---
 
 # 6. Remove Element
 
 ```javascript
-const element =
-  document.getElementById(
-    "box"
-  );
+const element = document.getElementById("box");
 
 element.remove();
 ```
 
-***
+---
 
 # 7. innerHTML vs innerText vs textContent
 
 ### innerHTML
 
 ```javascript
-element.innerHTML =
-  "<h1>Hello</h1>";
+element.innerHTML = "<h1>Hello</h1>";
 ```
 
 Parses HTML.
 
-***
+---
 
 ### innerText
 
 ```javascript
-element.innerText =
-  "<h1>Hello</h1>";
+element.innerText = "<h1>Hello</h1>";
 ```
 
 Output:
@@ -175,20 +166,19 @@ Output:
 
 Respects CSS and hidden elements.
 
-***
+---
 
 ### textContent
 
 ```javascript
-element.textContent =
-  "<h1>Hello</h1>";
+element.textContent = "<h1>Hello</h1>";
 ```
 
 Faster.
 
 Returns all text.
 
-***
+---
 
 # Interview Question
 
@@ -198,22 +188,14 @@ Which is fastest?
 textContent ✅
 ```
 
-***
+---
 
 # 8. Event Bubbling
 
 ```javascript
-parent.addEventListener(
-  "click",
-  () =>
-    console.log("parent")
-);
+parent.addEventListener("click", () => console.log("parent"));
 
-child.addEventListener(
-  "click",
-  () =>
-    console.log("child")
-);
+child.addEventListener("click", () => console.log("child"));
 ```
 
 Output:
@@ -225,31 +207,22 @@ parent
 
 Event travels upward.
 
-***
+---
 
 # 9. Stop Event Bubbling
 
 ```javascript
-button.addEventListener(
-  "click",
-  event => {
-
-    event.stopPropagation();
-
-  }
-);
+button.addEventListener("click", (event) => {
+  event.stopPropagation();
+});
 ```
 
-***
+---
 
 # 10. Event Capturing
 
 ```javascript
-parent.addEventListener(
-  "click",
-  handler,
-  true
-);
+parent.addEventListener("click", handler, true);
 ```
 
 Output:
@@ -265,7 +238,7 @@ Direction:
 Top → Bottom
 ```
 
-***
+---
 
 # 11. Event Delegation
 
@@ -285,21 +258,11 @@ Use:
 ```
 
 ```javascript
-list.addEventListener(
-  "click",
-  event => {
-
-    if (
-      event.target.tagName ===
-      "LI"
-    ) {
-      console.log(
-        event.target.innerText
-      );
-    }
-
+list.addEventListener("click", (event) => {
+  if (event.target.tagName === "LI") {
+    console.log(event.target.innerText);
   }
-);
+});
 ```
 
 Benefits:
@@ -310,7 +273,7 @@ Benefits:
 ✅ Dynamic Elements
 ```
 
-***
+---
 
 # 12. Difference Between Event Bubbling and Capturing
 
@@ -326,7 +289,7 @@ Child → Parent
 Parent → Child
 ```
 
-***
+---
 
 # 13. How Does React Handle Events?
 
@@ -338,12 +301,8 @@ Synthetic Events
 
 Example:
 
-```jsx
-<button
-  onClick={handleClick}
->
-  Click
-</button>
+```js
+<button onClick={handleClick}>Click</button>
 ```
 
 React doesn't attach listener to every node.
@@ -356,7 +315,7 @@ Event Delegation
 
 behind the scenes.
 
-***
+---
 
 # 14. Reflow vs Repaint
 
@@ -367,13 +326,12 @@ Color Change
 ```
 
 ```javascript
-div.style.color =
-  "red";
+div.style.color = "red";
 ```
 
 Visual update only.
 
-***
+---
 
 ### Reflow
 
@@ -382,15 +340,14 @@ Layout Change
 ```
 
 ```javascript
-div.style.width =
-  "500px";
+div.style.width = "500px";
 ```
 
 Browser recalculates layout.
 
 Expensive.
 
-***
+---
 
 # 15. What Causes Reflow?
 
@@ -405,18 +362,18 @@ font-size
 
 changes.
 
-***
+---
 
 # 16. Difference Between
 
 ```javascript
-event.target
+event.target;
 ```
 
 and
 
 ```javascript
-event.currentTarget
+event.currentTarget;
 ```
 
 ### target
@@ -435,20 +392,17 @@ target = LI
 currentTarget = UL
 ```
 
-***
+---
 
 # 17. Document Fragment
 
 ### Interview Favourite
 
 ```javascript
-const fragment =
-  document.createDocumentFragment();
+const fragment = document.createDocumentFragment();
 
-for(let i=0;i<1000;i++){
-
-  const li =
-    document.createElement("li");
+for (let i = 0; i < 1000; i++) {
+  const li = document.createElement("li");
 
   fragment.appendChild(li);
 }
@@ -463,7 +417,7 @@ Benefits:
 ✅ Better Performance
 ```
 
-***
+---
 
 # 18. What is Virtual DOM?
 
@@ -479,7 +433,7 @@ Updating:
 Expensive
 ```
 
-***
+---
 
 ### React DOM
 
@@ -499,7 +453,7 @@ Diffing
 Update Only Changed Nodes
 ```
 
-***
+---
 
 # 19. Difference Between Virtual DOM and Real DOM
 
@@ -510,7 +464,7 @@ Update Only Changed Nodes
 | Browser Controlled | React Controlled |
 | Reflow Expensive   | Optimized        |
 
-***
+---
 
 # 20. Most Common Senior React DOM Questions
 
@@ -525,16 +479,16 @@ Update Only Changed Nodes
 ### Difference Between
 
 ```javascript
-innerHTML
-innerText
-textContent
+innerHTML;
+innerText;
+textContent;
 ```
 
 ### Explain
 
 ```javascript
-event.target
-event.currentTarget
+event.target;
+event.currentTarget;
 ```
 
 ### How React Handles DOM Updates?
@@ -553,7 +507,7 @@ Reconciliation
 
 This is one of the **most frequently asked JavaScript/React browser performance interview questions**.
 
-***
+---
 
 # Browser Rendering Pipeline
 
@@ -573,7 +527,7 @@ Paint (Repaint)
 Composite
 ```
 
-***
+---
 
 # 1. Reflow (Layout)
 
@@ -591,7 +545,7 @@ Margins
 Padding
 ```
 
-***
+---
 
 ## Example
 
@@ -609,30 +563,29 @@ Recalculate Layout
 Repaint
 ```
 
-***
+---
 
 ## Properties That Cause Reflow
 
 ```javascript
-width
-height
-padding
-margin
-border
-font-size
-display
-position
-top
-left
-right
-bottom
+width;
+height;
+padding;
+margin;
+border;
+font - size;
+display;
+position;
+top;
+left;
+right;
+bottom;
 ```
 
 Example:
 
 ```javascript
-element.style.height =
-  "300px";
+element.style.height = "300px";
 ```
 
 Triggers:
@@ -642,7 +595,7 @@ Reflow ✅
 Repaint ✅
 ```
 
-***
+---
 
 # 2. Repaint
 
@@ -661,7 +614,7 @@ Outline
 
 changes.
 
-***
+---
 
 ## Example
 
@@ -679,22 +632,21 @@ Paint again
 
 No layout recalculation.
 
-***
+---
 
 ## Properties That Cause Repaint
 
 ```javascript
-color
-background-color
-visibility
-outline
+color;
+background - color;
+visibility;
+outline;
 ```
 
 Example:
 
 ```javascript
-element.style.backgroundColor =
-  "blue";
+element.style.backgroundColor = "blue";
 ```
 
 Triggers:
@@ -704,7 +656,7 @@ Reflow ❌
 Repaint ✅
 ```
 
-***
+---
 
 # Visual Example
 
@@ -728,7 +680,7 @@ Hello (red)
 
 Position unchanged.
 
-***
+---
 
 ## Reflow
 
@@ -750,7 +702,7 @@ After:
 
 Layout changed.
 
-***
+---
 
 # Which is More Expensive?
 
@@ -772,17 +724,15 @@ Repaint
 Paint Only
 ```
 
-***
+---
 
 # React Interview Scenario
 
 ## Bad Example
 
 ```javascript
-for(let i=0;i<1000;i++){
-
-  element.style.width =
-    `${i}px`;
+for (let i = 0; i < 1000; i++) {
+  element.style.width = `${i}px`;
 }
 ```
 
@@ -794,18 +744,17 @@ Problem:
 
 Very expensive.
 
-***
+---
 
 ## Better
 
 ```javascript
-element.style.cssText =
-  "width:500px;height:300px";
+element.style.cssText = "width:500px;height:300px";
 ```
 
 Single layout update.
 
-***
+---
 
 # Avoiding Reflow
 
@@ -814,15 +763,13 @@ Single layout update.
 Instead of:
 
 ```javascript
-element.style.left =
-  "100px";
+element.style.left = "100px";
 ```
 
 Use:
 
 ```javascript
-element.style.transform =
-  "translateX(100px)";
+element.style.transform = "translateX(100px)";
 ```
 
 Benefits:
@@ -833,15 +780,15 @@ Better Performance
 GPU Optimisation
 ```
 
-***
+---
 
 # React Example
 
 ### Bad
 
-```jsx
+```js
 setState({
-  width: width + 1
+  width: width + 1,
 });
 ```
 
@@ -855,7 +802,7 @@ resize
 
 can cause many reflows.
 
-***
+---
 
 ### Better
 
@@ -867,20 +814,20 @@ Debouncing
 requestAnimationFrame
 ```
 
-***
+---
 
 # Interview Comparison
 
 | Feature              | Reflow | Repaint |
 | -------------------- | ------ | ------- |
-| Layout Recalculation | ✅      | ❌       |
-| Position Changed     | ✅      | ❌       |
-| Width/Height Changed | ✅      | ❌       |
-| Colour Changed       | ❌      | ✅       |
-| More Expensive       | ✅      | ❌       |
-| Triggers Paint       | ✅      | ✅       |
+| Layout Recalculation | ✅     | ❌      |
+| Position Changed     | ✅     | ❌      |
+| Width/Height Changed | ✅     | ❌      |
+| Colour Changed       | ❌     | ✅      |
+| More Expensive       | ✅     | ❌      |
+| Triggers Paint       | ✅     | ✅      |
 
-***
+---
 
 # Common Interview Questions
 
@@ -896,7 +843,7 @@ Font Size
 Display Changes
 ```
 
-***
+---
 
 ### What causes Repaint?
 
@@ -907,7 +854,7 @@ Visibility
 Outline
 ```
 
-***
+---
 
 ### Which is more expensive?
 
@@ -921,7 +868,7 @@ Layout Calculation
 Paint
 ```
 
-***
+---
 
 ### Does Reflow cause Repaint?
 
@@ -933,7 +880,7 @@ Reflow
 Repaint
 ```
 
-***
+---
 
 ### Does Repaint cause Reflow?
 
@@ -945,7 +892,7 @@ Color Change
 Paint Only
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
@@ -958,41 +905,32 @@ This is a **very common Senior React interview question**.
 ## Traditional DOM Event Handling
 
 ```javascript
-const button =
-  document.getElementById("btn");
+const button = document.getElementById("btn");
 
-button.addEventListener(
-  "click",
-  () => {
-    console.log("Clicked");
-  }
-);
+button.addEventListener("click", () => {
+  console.log("Clicked");
+});
 ```
 
 Every DOM element gets its own event listener.
 
-***
+---
 
 ## React Event Handling
 
-```jsx
+```js
 function App() {
-
   const handleClick = () => {
     console.log("Clicked");
   };
 
-  return (
-    <button onClick={handleClick}>
-      Click
-    </button>
-  );
+  return <button onClick={handleClick}>Click</button>;
 }
 ```
 
 React does not attach listeners to every element individually.
 
-***
+---
 
 # React Uses Event Delegation
 
@@ -1026,7 +964,7 @@ This improves:
 ✅ Event Management
 ```
 
-***
+---
 
 # Synthetic Events
 
@@ -1038,18 +976,16 @@ SyntheticEvent
 
 Example:
 
-```jsx
+```js
 function handleClick(event) {
-
   console.log(event);
-
 }
 ```
 
 React gives:
 
 ```javascript
-SyntheticEvent
+SyntheticEvent;
 ```
 
 Benefits:
@@ -1060,23 +996,13 @@ Benefits:
 ✅ Consistent Behavior
 ```
 
-***
+---
 
 # Event Bubbling in React
 
-```jsx
-<div
-  onClick={() =>
-    console.log("Parent")
-  }
->
-  <button
-    onClick={() =>
-      console.log("Child")
-    }
-  >
-    Click
-  </button>
+```js
+<div onClick={() => console.log("Parent")}>
+  <button onClick={() => console.log("Child")}>Click</button>
 </div>
 ```
 
@@ -1093,19 +1019,17 @@ React follows:
 Event Bubbling
 ```
 
-***
+---
 
 # Stop Propagation
 
-```jsx
+```js
 function handleClick(e) {
-
   e.stopPropagation();
-
 }
 ```
 
-***
+---
 
 # React Event Lifecycle
 
@@ -1121,13 +1045,13 @@ React Event System
 Component Handler
 ```
 
-***
+---
 
 # 2. Optimising Reflow & Repaint in React
 
 First understand:
 
-***
+---
 
 ## Reflow (Layout)
 
@@ -1142,7 +1066,7 @@ Layout
 
 Expensive.
 
-***
+---
 
 ## Repaint
 
@@ -1156,19 +1080,18 @@ Border Color
 
 Cheaper.
 
-***
+---
 
 # Optimisation Techniques
 
-***
+---
 
 ## 1. Use CSS Transform Instead of Top/Left
 
 ### Bad
 
 ```javascript
-element.style.left =
-  "100px";
+element.style.left = "100px";
 ```
 
 Triggers:
@@ -1177,13 +1100,12 @@ Triggers:
 Reflow + Repaint
 ```
 
-***
+---
 
 ### Good
 
 ```javascript
-element.style.transform =
-  "translateX(100px)";
+element.style.transform = "translateX(100px)";
 ```
 
 Triggers:
@@ -1194,13 +1116,13 @@ Repaint Only
 
 GPU Optimised.
 
-***
+---
 
 # 2. Batch State Updates
 
 ### Bad
 
-```jsx
+```js
 setWidth(100);
 setHeight(200);
 setColor("red");
@@ -1208,67 +1130,54 @@ setColor("red");
 
 Multiple renders.
 
-***
+---
 
 ### Better
 
-```jsx
+```js
 setState({
   width: 100,
   height: 200,
-  color: "red"
+  color: "red",
 });
 ```
 
 Single render.
 
-***
+---
 
 # 3. Avoid Excessive Re-renders
 
 ### Bad
 
-```jsx
+```js
 function Parent() {
+  const handleClick = () => {};
 
-  const handleClick =
-    () => {};
-
-  return (
-    <Child
-      onClick={handleClick}
-    />
-  );
+  return <Child onClick={handleClick} />;
 }
 ```
 
 New function every render.
 
-***
+---
 
 ### Better
 
-```jsx
-const handleClick =
-  useCallback(() => {
-
-  }, []);
+```js
+const handleClick = useCallback(() => {}, []);
 ```
 
-***
+---
 
 # 4. Use React.memo
 
 ### Prevent Unnecessary DOM Updates
 
-```jsx
-const Child =
-  React.memo(
-    function Child() {
-
-      return <div />;
-    }
-  );
+```js
+const Child = React.memo(function Child() {
+  return <div />;
+});
 ```
 
 If props don't change:
@@ -1277,20 +1186,14 @@ If props don't change:
 No Re-render
 ```
 
-***
+---
 
 # 5. Debounce Expensive Updates
 
 ### Bad
 
-```jsx
-<input
-  onChange={e =>
-    search(
-      e.target.value
-    )
-  }
-/>
+```js
+<input onChange={(e) => search(e.target.value)} />
 ```
 
 100 keystrokes:
@@ -1299,64 +1202,53 @@ No Re-render
 100 API Calls
 ```
 
-***
+---
 
 ### Better
 
-```jsx
-const debouncedSearch =
-  debounce(
-    search,
-    500
-  );
+```js
+const debouncedSearch = debounce(search, 500);
 ```
 
-***
+---
 
 # 6. Throttle Scroll Events
 
 ### Bad
 
 ```javascript
-window.addEventListener(
-  "scroll",
-  handleScroll
-);
+window.addEventListener("scroll", handleScroll);
 ```
 
 Thousands of executions.
 
-***
+---
 
 ### Better
 
 ```javascript
-const throttledScroll =
-  throttle(
-    handleScroll,
-    500
-  );
+const throttledScroll = throttle(handleScroll, 500);
 ```
 
-***
+---
 
 # 7. Virtualise Large Lists
 
 ### Bad
 
-```jsx
+```js
 10,000 rows
 ```
 
 All rendered.
 
-***
+---
 
 ### Better
 
-```jsx
-react-window
-react-virtualized
+```js
+react - window;
+react - virtualized;
 ```
 
 Only visible rows rendered.
@@ -1369,19 +1261,17 @@ Only visible rows rendered.
 
 Huge performance gain.
 
-***
+---
 
 # 8. Minimise Layout Reads
 
 ### Bad
 
 ```javascript
-for(let i=0;i<100;i++){
-
+for (let i = 0; i < 100; i++) {
   element.offsetWidth;
 
-  element.style.width =
-    `${i}px`;
+  element.style.width = `${i}px`;
 }
 ```
 
@@ -1391,37 +1281,31 @@ Causes:
 Layout Thrashing
 ```
 
-***
+---
 
 ### Better
 
 ```javascript
-const width =
-  element.offsetWidth;
+const width = element.offsetWidth;
 
-for(let i=0;i<100;i++){
-
-  element.style.width =
-    `${width + i}px`;
+for (let i = 0; i < 100; i++) {
+  element.style.width = `${width + i}px`;
 }
 ```
 
 Read once.
 
-***
+---
 
 # 9. Use Document Fragments
 
 Vanilla JS example:
 
 ```javascript
-const fragment =
-  document.createDocumentFragment();
+const fragment = document.createDocumentFragment();
 
-for(let i=0;i<1000;i++){
-
-  const li =
-    document.createElement("li");
+for (let i = 0; i < 1000; i++) {
+  const li = document.createElement("li");
 
   fragment.appendChild(li);
 }
@@ -1435,13 +1319,13 @@ Reduces:
 Reflow Count
 ```
 
-***
+---
 
 # Senior React Interview Answer
 
 > React handles DOM events using a Synthetic Event system and event delegation. Instead of registering listeners on every DOM node, React attaches a small number of listeners at the root and dispatches events internally. This provides better performance and cross-browser consistency. To optimise reflow and repaint in React, minimise unnecessary renders with `React.memo`, `useCallback`, and `useMemo`, use debouncing and throttling for high-frequency events, prefer CSS transforms over layout-changing properties, virtualise large lists, and batch state updates. Reflow is more expensive than repaint because it requires layout recalculation before painting.
 
-**********************
+---
 
 # `dom.md`** – DOM Interview Preparation for Senior React / JavaScript**
 
@@ -1565,11 +1449,9 @@ const allCards = document.querySelectorAll(".card");
 ### **Important interview question: Live vs static collections**
 
 ```javascript
-const liveCollection =
-  document.getElementsByClassName("item");
+const liveCollection = document.getElementsByClassName("item");
 
-const staticCollection =
-  document.querySelectorAll(".item");
+const staticCollection = document.querySelectorAll(".item");
 ```
 
 If a new element with class `item` is added:
@@ -1703,17 +1585,9 @@ Document
 Capturing is the phase where an event travels from the top of the DOM tree toward the target.
 
 ```javascript
-parent.addEventListener(
-  "click",
-  () => console.log("Parent"),
-  true
-);
+parent.addEventListener("click", () => console.log("Parent"), true);
 
-child.addEventListener(
-  "click",
-  () => console.log("Child"),
-  true
-);
+child.addEventListener("click", () => console.log("Child"), true);
 ```
 
 Output:
@@ -1727,7 +1601,7 @@ The third argument `true` enables capture mode. You can also use an options obje
 
 ```javascript
 parent.addEventListener("click", handler, {
-  capture: true
+  capture: true,
 });
 ```
 
@@ -1742,7 +1616,7 @@ parent.addEventListener("click", handler, {
 Example:
 
 ```javascript
-button.addEventListener("click", event => {
+button.addEventListener("click", (event) => {
   event.stopPropagation();
 });
 ```
@@ -1770,7 +1644,7 @@ Example:
 ```javascript
 const list = document.getElementById("list");
 
-list.addEventListener("click", event => {
+list.addEventListener("click", (event) => {
   const item = event.target.closest("li");
 
   if (item && list.contains(item)) {
@@ -1809,13 +1683,10 @@ Example:
 ```
 
 ```javascript
-document.getElementById("parent").addEventListener(
-  "click",
-  event => {
-    console.log("Target:", event.target);
-    console.log("Current:", event.currentTarget);
-  }
-);
+document.getElementById("parent").addEventListener("click", (event) => {
+  console.log("Target:", event.target);
+  console.log("Current:", event.currentTarget);
+});
 ```
 
 If the button is clicked:
@@ -2008,25 +1879,21 @@ React provides a **SyntheticEvent** interface around browser events.
 
 Example:
 
-```jsx
+```js
 function App() {
-  const handleClick = event => {
+  const handleClick = (event) => {
     console.log(event.type);
     console.log(event.target);
     console.log(event.currentTarget);
   };
 
-  return (
-    <button onClick={handleClick}>
-      Click Me
-    </button>
-  );
+  return <button onClick={handleClick}>Click Me</button>;
 }
 ```
 
 React event handlers use camelCase:
 
-```jsx
+```js
 <button onClick={handleClick}>Click</button>
 ```
 
@@ -2072,7 +1939,7 @@ The Virtual DOM is a conceptual representation of the UI that React uses to dete
 
 Example:
 
-```jsx
+```js
 function App() {
   const [count, setCount] = React.useState(0);
 
@@ -2080,9 +1947,7 @@ function App() {
     <div>
       <h1>Counter</h1>
       <p>{count}</p>
-      <button onClick={() => setCount(count + 1)}>
-        Increment
-      </button>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
     </div>
   );
 }
@@ -2168,7 +2033,7 @@ Original notes suggest that multiple `setState` calls necessarily cause multiple
 
 React 18+ supports automatic batching in modern React roots.
 
-```jsx
+```js
 function App() {
   const [width, setWidth] = React.useState(100);
   const [height, setHeight] = React.useState(200);
@@ -2180,11 +2045,7 @@ function App() {
     setColor("blue");
   }
 
-  return (
-    <button onClick={handleClick}>
-      Update
-    </button>
-  );
+  return <button onClick={handleClick}>Update</button>;
 }
 ```
 
@@ -2208,7 +2069,7 @@ If the parent renders again but `name` is unchanged, React can skip rendering `C
 
 ### **4. Use useCallback**
 
-```jsx
+```js
 function Parent() {
   const [count, setCount] = React.useState(0);
 
@@ -2218,9 +2079,7 @@ function Parent() {
 
   return (
     <>
-      <button onClick={() => setCount(count + 1)}>
-        Count: {count}
-      </button>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
 
       <Child onClick={handleClick} />
     </>
@@ -2236,8 +2095,8 @@ It is useful when function identity matters, such as when passing callbacks to m
 
 ```javascript
 const filteredProducts = React.useMemo(() => {
-  return products.filter(product =>
-    product.name.toLowerCase().includes(search.toLowerCase())
+  return products.filter((product) =>
+    product.name.toLowerCase().includes(search.toLowerCase()),
   );
 }, [products, search]);
 ```
@@ -2248,7 +2107,7 @@ This can avoid repeating expensive calculations when dependencies haven't change
 
 ### **6. Debounce search input**
 
-```jsx
+```js
 function Search() {
   const [search, setSearch] = React.useState("");
 
@@ -2265,7 +2124,7 @@ function Search() {
   return (
     <input
       value={search}
-      onChange={event => setSearch(event.target.value)}
+      onChange={(event) => setSearch(event.target.value)}
       placeholder="Search products"
     />
   );
@@ -2294,7 +2153,7 @@ React.useEffect(() => {
   }
 
   window.addEventListener("scroll", handleScroll, {
-    passive: true
+    passive: true,
   });
 
   return () => {
@@ -2321,10 +2180,8 @@ Bad:
 function ProductList({ products }) {
   return (
     <div>
-      {products.map(product => (
-        <div key={product.id}>
-          {product.name}
-        </div>
+      {products.map((product) => (
+        <div key={product.id}>{product.name}</div>
       ))}
     </div>
   );
@@ -2367,7 +2224,7 @@ Sometimes direct DOM access is necessary.
 
 Example: focusing an input.
 
-```jsx
+```js
 function SearchInput() {
   const inputRef = React.useRef(null);
 
@@ -2415,14 +2272,11 @@ These are especially useful for a 10+ years React developer interview.
 
 ### **Scenario 3: A modal is inside a parent with an onClick handler. Clicking the modal closes the parent. How would you fix it?**
 
-```jsx
+```js
 function Parent() {
   return (
     <div onClick={() => console.log("Parent clicked")}>
-      <div
-        className="modal"
-        onClick={event => event.stopPropagation()}
-      >
+      <div className="modal" onClick={(event) => event.stopPropagation()}>
         Modal content
       </div>
     </div>

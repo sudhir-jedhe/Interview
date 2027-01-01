@@ -4,7 +4,7 @@
 
 ### Good
 
-```jsx
+```js
 <label htmlFor="country">
   Country
 </label>
@@ -22,17 +22,17 @@
 
 ### Bad
 
-```jsx
+```js
 <select>
 ```
 
 Screen readers won't know what the dropdown represents.
 
-***
+---
 
 ## ✅ Use `optgroup` for Large Lists
 
-```jsx
+```js
 <select>
   <optgroup label="Frontend">
     <option>React</option>
@@ -58,31 +58,25 @@ Node.js
 Java
 ```
 
-***
+---
 
 ## ✅ Include a Placeholder Option
 
-```jsx
+```js
 <select>
-  <option value="">
-    Select Country
-  </option>
+  <option value="">Select Country</option>
 
-  <option value="in">
-    India
-  </option>
+  <option value="in">India</option>
 
-  <option value="uk">
-    United Kingdom
-  </option>
+  <option value="uk">United Kingdom</option>
 </select>
 ```
 
-***
+---
 
 ## ✅ Indicate Required Fields
 
-```jsx
+```js
 <label htmlFor="country">
   Country
 </label>
@@ -96,11 +90,11 @@ Java
 </select>
 ```
 
-***
+---
 
 ## ✅ Connect Error Messages
 
-```jsx
+```js
 <label htmlFor="country">
   Country
 </label>
@@ -119,13 +113,13 @@ Java
 
 Screen readers read the error automatically.
 
-***
+---
 
 ## ✅ Use Native `<select>` When Possible
 
 Prefer:
 
-```jsx
+```js
 <select>
 ```
 
@@ -141,7 +135,7 @@ Native selects already provide:
 
 ✅ Focus management
 
-***
+---
 
 ## Keyboard Support Checklist
 
@@ -158,5 +152,4 @@ ESC      -> close
 
 Native `<select>` supports this automatically.
 
-***
-
+---

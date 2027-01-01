@@ -21,7 +21,11 @@ type CacheValue<T> = {
   expiry: number; // Timestamp in milliseconds
 };
 
-export class NestedTTLCache<UserId extends string | number, ResourceKey extends string, T> {
+export class NestedTTLCache<
+  UserId extends string | number,
+  ResourceKey extends string,
+  T,
+> {
   // Nested Map structure: Map<UserId, Map<ResourceKey, CacheValue<T>>>
   private store = new Map<UserId, Map<ResourceKey, CacheValue<T>>>();
   private defaultTTL: number;
@@ -89,7 +93,6 @@ export class NestedTTLCache<UserId extends string | number, ResourceKey extends 
     this.store.clear();
   }
 }
-
 ```
 
 ---
@@ -98,13 +101,13 @@ export class NestedTTLCache<UserId extends string | number, ResourceKey extends 
 
 When using in-memory caches outside React's render loop, updating the cache directly won't trigger component re-renders unless hooked into state management or subscriptions:
 
-```tsx
+```js
 // useTTLCache.ts
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { NestedTTLCache } from './NestedTTLCache';
 
 // Single global cache instance across app lifecycle
-const globalCache = new NestedTTLCache<string, string, any>(60000); 
+const globalCache = new NestedTTLCache<string, string, any>(60000);
 
 export function useCachedFetch<T>(userId: string, resourceKey: string, fetcher: () => Promise<T>) {
   const [data, setData] = useState<T | null>(() => globalCache.get(userId, resourceKey));
@@ -146,15 +149,15 @@ export function useCachedFetch<T>(userId: string, resourceKey: string, fetcher: 
 While nested `Map` caching works well for simple temporary state, pay attention to these edge cases:
 
 1. **User Logout & Security Isolation:**
-When switching accounts or logging out, call `cache.clearUser(userId)` explicitly. Leaving previous user data in memory opens potential security risks in shared/public browser environments.
+   When switching accounts or logging out, call `cache.clearUser(userId)` explicitly. Leaving previous user data in memory opens potential security risks in shared/public browser environments.
 2. **Memory Bounding (LRU Eviction):**
-A standard `Map` does not have an upper capacity limit. If thousands of resources are cached, relying purely on TTL can cause memory spikes. Consider adding a maximum capacity ceiling (e.g., max 100 entries per user map) using an **LRU (Least Recently Used)** strategy.
+   A standard `Map` does not have an upper capacity limit. If thousands of resources are cached, relying purely on TTL can cause memory spikes. Consider adding a maximum capacity ceiling (e.g., max 100 entries per user map) using an **LRU (Least Recently Used)** strategy.
 3. **When to use Standard Libraries (TanStack Query / SWR):**
-For server state, standard tools like **TanStack Query (React Query)** or **SWR** handle nested keying (`['users', userId, 'resources', resourceId]`), background revalidation, retry logic, and garbage collection out of the box.
+   For server state, standard tools like **TanStack Query (React Query)** or **SWR** handle nested keying (`['users', userId, 'resources', resourceId]`), background revalidation, retry logic, and garbage collection out of the box.
 
 ---
 
 ### How do you handle temporary caching in your projects?
 
-* Do you use custom in-memory `Map`/`WeakMap` structures for ephemeral state?
-* Or do you rely primarily on **TanStack Query / SWR** for server-state caching and **IndexedDB / Web Storage** for client persistence?
+- Do you use custom in-memory `Map`/`WeakMap` structures for ephemeral state?
+- Or do you rely primarily on **TanStack Query / SWR** for server-state caching and **IndexedDB / Web Storage** for client persistence?

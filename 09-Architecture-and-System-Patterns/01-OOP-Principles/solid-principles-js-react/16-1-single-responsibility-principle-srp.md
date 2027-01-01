@@ -27,7 +27,7 @@ If all these responsibilities are implemented inside one React component, it bec
 
 ### **Example 1: Without SRP**
 
-```jsx
+```js
 import { useEffect, useState } from "react";
 
 function AccountDashboard() {
@@ -38,15 +38,15 @@ function AccountDashboard() {
     setLoading(true);
 
     fetch("/api/account")
-      .then(response => response.json())
-      .then(data => {
+      .then((response) => response.json())
+      .then((data) => {
         if (data.balance < 0) {
           throw new Error("Invalid account balance");
         }
 
         setAccount(data);
       })
-      .catch(error => {
+      .catch((error) => {
         console.error(error);
       })
       .finally(() => {
@@ -54,11 +54,11 @@ function AccountDashboard() {
       });
   }, []);
 
-  const calculateInterest = balance => {
+  const calculateInterest = (balance) => {
     return balance * 0.05;
   };
 
-  const formatCurrency = amount => {
+  const formatCurrency = (amount) => {
     return `₹${amount.toFixed(2)}`;
   };
 
@@ -76,11 +76,7 @@ function AccountDashboard() {
 
       <p>Balance: {formatCurrency(account.balance)}</p>
 
-      <p>
-        Interest: {formatCurrency(
-          calculateInterest(account.balance)
-        )}
-      </p>
+      <p>Interest: {formatCurrency(calculateInterest(account.balance))}</p>
     </div>
   );
 }
@@ -144,11 +140,7 @@ export async function getAccount() {
 // utils/accountValidation.js
 
 export function isValidAccount(account) {
-  return (
-    account &&
-    typeof account.balance === "number" &&
-    account.balance >= 0
-  );
+  return account && typeof account.balance === "number" && account.balance >= 0;
 }
 ```
 
@@ -160,7 +152,7 @@ export function isValidAccount(account) {
 export function formatCurrency(amount) {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "INR"
+    currency: "INR",
   }).format(amount);
 }
 ```
@@ -236,9 +228,7 @@ function AccountDashboard() {
     <div>
       <h2>{account.accountHolder}</h2>
 
-      <p>
-        Balance: {formatCurrency(account.balance)}
-      </p>
+      <p>Balance: {formatCurrency(account.balance)}</p>
     </div>
   );
 }
@@ -255,4 +245,3 @@ export default AccountDashboard;
 - Changes remain localized.
 
 **Senior-level point:** A React component can coordinate multiple operations without necessarily violating SRP. The important question is whether it has multiple unrelated reasons to change.
-

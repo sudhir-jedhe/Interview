@@ -8,7 +8,7 @@ migrate the page without a visual regression.
 
 **Approach:**
 
-```jsx
+```js
 // Before
 export default function LandingPage() {
   return (
@@ -24,9 +24,9 @@ export default function LandingPage() {
 }
 ```
 
-```jsx
+```js
 // After
-import Image from 'next/image';
+import Image from "next/image";
 
 export default function LandingPage() {
   return (
@@ -42,11 +42,11 @@ export default function LandingPage() {
         />
       </div>
       <div className="grid grid-cols-3 gap-4">
-        {['feature-1', 'feature-2', 'feature-3'].map((slug) => (
+        {["feature-1", "feature-2", "feature-3"].map((slug) => (
           <div key={slug} className="relative aspect-square">
             <Image
               src={`/${slug}.jpg`}
-              alt={slug.replace('-', ' ')}
+              alt={slug.replace("-", " ")}
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
               className="object-cover"
@@ -71,7 +71,7 @@ Points worth raising:
    `fill`.
 3. **`sizes="100vw"`** on the hero acknowledges it genuinely spans the full
    viewport width at every breakpoint — a case where treating it as
-   full-width is *correct*, unlike the smaller grid images.
+   full-width is _correct_, unlike the smaller grid images.
 4. **Below-the-fold feature images stay unprioritized** (no `priority`),
    preserving the lazy-loading benefit that was never a problem for these —
    the original CLS/LCP issues were about the hero and about missing

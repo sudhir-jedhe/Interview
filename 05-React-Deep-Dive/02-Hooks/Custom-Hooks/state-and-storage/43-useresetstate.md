@@ -4,7 +4,7 @@ Here is the complete implementation of `useResetState` matching your exact speci
 
 ### Implementation
 
-```tsx
+```js
 import { useState, Dispatch, SetStateAction } from 'react';
 
 /**
@@ -38,7 +38,7 @@ export function useResetState<T>(
 
 ### Usage Example
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useResetState } from './useResetState';
 
@@ -135,7 +135,7 @@ To track whether the state has diverged from its baseline, store the resolved ba
 
 ### Implementation
 
-```tsx
+```js
 import { useState, Dispatch, SetStateAction, useMemo } from 'react';
 
 export interface UseResetStateOptions<T> {
@@ -203,7 +203,7 @@ export function useResetState<T>(
 
 #### 1. Primitive Strings & Numbers
 
-```tsx
+```js
 import React from 'react';
 import { useResetState } from './useResetState';
 
@@ -248,7 +248,7 @@ export const UserNameEditor = ({ user }: { user: User }) => {
 
 When editing nested objects or forms, pass a deep comparator or `JSON.stringify` to avoid false positives from reference changes:
 
-```tsx
+```js
 import React from 'react';
 import { useResetState } from './useResetState';
 
@@ -311,9 +311,9 @@ export const ProfileEditor = ({ profile }: { profile: Profile }) => {
 
 ### Key Architectural Behaviors
 
-* **Render-Time Synchronization:** Changing `user.id` causes the hook to update `baselineValue` and `state` inside the current render before DOM paint, ensuring `isDirty` immediately recalculates to `false` without a 1-frame "dirty" flash.
-* **Reverting Restores Clean State:** If a user types `"Alice"`, deletes it, and types the original value `"Bob"` back, `!isEqual(state, baselineValue)` evaluates to `false`, automatically clearing the dirty badge.
-* **Lazy Baseline Evaluation:** If `initialValue` is passed as a function `() => expensiveInit()`, it is executed only once per source change rather than on every re-render.
+- **Render-Time Synchronization:** Changing `user.id` causes the hook to update `baselineValue` and `state` inside the current render before DOM paint, ensuring `isDirty` immediately recalculates to `false` without a 1-frame "dirty" flash.
+- **Reverting Restores Clean State:** If a user types `"Alice"`, deletes it, and types the original value `"Bob"` back, `!isEqual(state, baselineValue)` evaluates to `false`, automatically clearing the dirty badge.
+- **Lazy Baseline Evaluation:** If `initialValue` is passed as a function `() => expensiveInit()`, it is executed only once per source change rather than on every re-render.
 
 How can I update useResetState to also return a reset() function that reverts state back to the current baseline without changing source?
 
@@ -325,7 +325,7 @@ The return signature can be provided either as an extended tuple `[state, setSta
 
 ### Implementation
 
-```tsx
+```js
 import { useState, Dispatch, SetStateAction, useMemo, useCallback } from 'react';
 
 export interface UseResetStateOptions<T> {
@@ -393,7 +393,7 @@ export function useResetState<T>(
 
 ### Usage Example
 
-```tsx
+```js
 import React from 'react';
 import { useResetState } from './useResetState';
 
@@ -521,8 +521,8 @@ export const DraftEditor = () => {
 
 ### Behavior Details
 
-* **No Re-rendering of Baseline:** `reset()` sets `state` directly back to `baselineValue`, which triggers a single re-render where `isDirty` evaluates to `false` immediately.
-* **Commit on Save:** When changes are committed to the parent record (`article.id` stays the same, but parent `article.title` changes), passing the updated parent value updates the baseline automatically on the next render pass if you pass `article.title` into `initialValue`.
+- **No Re-rendering of Baseline:** `reset()` sets `state` directly back to `baselineValue`, which triggers a single re-render where `isDirty` evaluates to `false` immediately.
+- **Commit on Save:** When changes are committed to the parent record (`article.id` stays the same, but parent `article.title` changes), passing the updated parent value updates the baseline automatically on the next render pass if you pass `article.title` into `initialValue`.
 
 Show me how to adapt useResetState to cache draft edits per source ID in localStorage so switching back restores uncommitted edits.
 
@@ -537,7 +537,7 @@ To cache drafts per source ID in `localStorage`, maintain a keyed registry (`Rec
 
 ### 1. Implementation: `useCachedResetState.ts`
 
-```tsx
+```js
 import { useState, Dispatch, SetStateAction, useMemo, useCallback } from 'react';
 
 export interface UseCachedResetStateOptions<T> {
@@ -697,7 +697,7 @@ export function useCachedResetState<T>(
 
 Switching between users preserves in-progress unsaved text in `localStorage`. Navigating back restores the user's uncommitted text, while clicking **Save** commits the change and purges the draft entry.
 
-```tsx
+```js
 import React, { useState } from 'react';
 import { useCachedResetState } from './useCachedResetState';
 
@@ -814,9 +814,8 @@ The hook stores entries under a single namespaced JSON map in `localStorage`:
   "usr_1": "Pioneered computing routines. (Draft revision)",
   "usr_3": "Directed Apollo flight software... (Work in progress)"
 }
-
 ```
 
-* **Storage Minimisation:** When all drafts are discarded or committed, empty keys are deleted from the registry. If no keys remain, the top-level `user_notes_drafts` key is removed from `localStorage`.
-* **Zero Flash of Old State:** The `if (sourceId !== prevSource)` check updates `snapshot` before painting, preventing brief visual flashes of the previous record's text.
-* **Auto-Revert Cleanup:** If the user modifies text and then manually changes it back to match the pristine baseline, the draft is automatically pruned from `localStorage`.
+- **Storage Minimisation:** When all drafts are discarded or committed, empty keys are deleted from the registry. If no keys remain, the top-level `user_notes_drafts` key is removed from `localStorage`.
+- **Zero Flash of Old State:** The `if (sourceId !== prevSource)` check updates `snapshot` before painting, preventing brief visual flashes of the previous record's text.
+- **Auto-Revert Cleanup:** If the user modifies text and then manually changes it back to match the pristine baseline, the draft is automatically pruned from `localStorage`.
